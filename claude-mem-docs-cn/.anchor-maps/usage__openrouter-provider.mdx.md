@@ -15,6 +15,7 @@
 | Model fallbacks | 模型回退 | 模型回退 |
 | Custom OpenAI-compatible gateways | 自定义 OpenAI 兼容网关 | 自定义-openai-兼容网关 |
 | Extra request fields | 额外请求字段 | 额外请求字段 |
+| Observation batching | 观察记录批处理 | 观察记录批处理 |
 | Model Selection Guide | 模型选择指南 | 模型选择指南 |
 | Free Models | 免费模型 | 免费模型 |
 | Premium Models (Higher Quality/Speed) | 付费模型（更高品质与速度） | 付费模型更高品质与速度 |
@@ -38,4 +39,5 @@
 
 ## 跨页锚点
 
-无
+- 出站：本页「观察记录批处理」节有一条指向 `usage/openai-compatible-provider#observation-batching` 的链接，已改写为 `/usage/openai-compatible-provider#观察记录批处理`（该页同名节锚点）
+- 入站：configuration.mdx 有一条指向本页 `#observation-batching` 的跨页锚点，本节已译作「观察记录批处理」，新锚点 `#观察记录批处理`，待 configuration.mdx 回改

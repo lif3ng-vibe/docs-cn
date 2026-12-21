@@ -1,0 +1,47 @@
+---
+title: 添加组件与特性
+description: 用 nimbus-docs add 从注册表安装组件、工具函数与特性。
+aiGenerated: true
+sidebar:
+  order: 5
+  label: 添加组件
+---
+
+`nimbus-docs add <slug>` 从[注册表](/registry)安装内容。根据安装对象的不同，它有两种工作模式——要么直接复制文件，要么由配方移交给编码智能体处理。
+
+## 组件与工具函数
+
+对于 `registry:ui` 与 `registry:lib` 的 slug，CLI 会解析依赖、把文件复制进你的仓库，并安装它们所需的 npm 包：
+
+<PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="add accordion" />
+
+<Steps>
+  <Step title="解析依赖">
+    CLI 会沿着该 slug 的 `registryDependencies` 与 npm `dependencies` 逐层遍历。
+  </Step>
+  <Step title="复制文件">
+    每个文件都落到其声明的路径——`src/components/ui/<slug>/`、`src/lib/` 等。
+  </Step>
+  <Step title="注册全局组件">
+    在 MDX 中未经导入就使用的组件，必须加入 `src/components.ts`。CLI 会告诉你需要加哪些。
+  </Step>
+</Steps>
+
+安装完成后，组件就位于你的仓库中——随便改。要重装一个已有的组件，传 `--overwrite`：它会替换你没有编辑过的文件，并就编辑过的文件向你确认。只传 `--yes` 仍会保留你的文件；`--overwrite --yes` 则连编辑过的文件也一并替换。所有标志位见 [CLI](/cli#nimbus-docs-add-slug)。
+
+## 特性
+
+对于 `registry:feature` 的 slug，没有文件可复制。配方是一段 Markdown 提示词，由编码智能体读取、按你的项目调整并落地执行：
+
+<PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="add 404-page" />
+
+如果环境中检测到编码智能体，CLI 会把配方打印到 stdout 供其使用。否则请自行通过管道传递：
+
+<PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="add 404-page --print | claude" />
+
+## 浏览可用内容
+
+<PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="list" />
+<PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="list --type ui" />
+
+每个随附的组件在 [/components](/components) 都有展示页——预览、props 与安装命令。全部标志位见 [CLI](/cli) 参考。

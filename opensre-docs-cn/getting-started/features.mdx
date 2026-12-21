@@ -1,0 +1,91 @@
+---
+title: "功能"
+description: "OpenSRE 当下能做什么——工具、Shell、隐私，等等。"
+---
+
+## 亮点
+
+<CardGroup cols={2}>
+  <Card title="CI/CD" icon="code-branch" href="/cicd/overview">
+    借助智能体（agent）度量 CI 可靠性、修复失败的检查项，让 PR 保持绿色。
+  </Card>
+  <Card title="交互式 Shell" icon="terminal" href="/getting-started/interactive-shell-commands">
+    用自然语言描述事件，或通过斜杠命令掌控一切。
+  </Card>
+  <Card title="集成" icon="plug" href="/integrations">
+    覆盖监控、事件、云、代码、聊天与数据等领域的 60+ 款工具。
+  </Card>
+  <Card title="目标" icon="flag" href="/getting-started/goals">
+    给智能体设定终点线，让它跨多个回合持续工作。
+  </Card>
+  <Card title="脱敏" icon="shield" href="/platform/masking">
+    对外部模型隐藏 Pod、主机与账号 ID——并在回答中还原。
+  </Card>
+  <Card title="消息推送" icon="comments" href="/integrations/messaging">
+    将结果投递到 Slack、Discord、Telegram 等平台。
+  </Card>
+  <Card title="API" icon="code" href="/guides/api">
+    用于告警接入与进程内智能体的 HTTP 与 Python API。
+  </Card>
+</CardGroup>
+
+## 完整列表
+
+**CI/CD：**
+
+- 面向单个仓库的 30 天 CI 可靠性报告，包含损失的开发者工时，以及与两个开源项目的对比——[CI/CD 数据分析演示](/cicd/cicd-analytics-demo)
+- 修复 PR 或分支上失败的 GitHub Actions 检查，并推送修复结果——[修复 GitHub CI](/cicd/github-ci-fix)
+- 可定期运行的可靠性智能体、针对单个 PR 的有界修复循环，以及面向组织的托管服务——[用智能体保持 CI 绿色](/cicd/ci-repair-agent)
+- 一次只读扫描，覆盖你所在各组织下所有失败的 PR 与分支——[扫描 CI 健康状况](/cicd/github-ci-health-scan)
+
+**集成：**
+
+- 覆盖可观测性、事件、云、代码、消息、数据库与工作流的 60+ 款工具——[集成概览](/integrations)
+- 使用 `opensre integrations setup` 与 `opensre integrations verify` 完成配置与验证
+- 为生产/预发布环境对提供多实例提供商——[多实例集成](/platform/multi-instance-integrations)
+- 自带 LLM：支持 Anthropic、OpenAI、Gemini、Ollama、Bedrock、OpenRouter 等——[LLM 提供商](/platform/llm-providers)
+- 从 Shell 直连 MCP（`/mcp`）
+
+**交互式 Shell：**
+
+- 以自然语言下达的提示，自动映射到工具与斜杠命令——[助手](/getting-started/interactive-shell-assistant)
+- 通过 `/help` 查看完整的斜杠命令列表——[Shell 命令](/getting-started/interactive-shell-commands)
+- 跨回合持续生效的目标，直到达成终点线——[目标](/getting-started/goals)
+- 可列出、恢复、压缩与分支的会话——[会话](/platform/sessions)
+- 跨对话的长期记忆——[记忆](/platform/memory)
+- 推理力度（reasoning effort）控制（`/effort` 或 `OPENSRE_REASONING_EFFORT`）
+
+**隐私与安全：**
+
+- 在调用外部 LLM 之前进行可逆的标识符脱敏——[脱敏](/platform/masking)
+- 命令历史的隐私控制——[交互式 Shell 隐私](/platform/interactive-shell-privacy)
+- 内置防护机制（guardrail），硬性阻断机密信息与 PII
+
+**消息与自动化：**
+
+- 聊天投递与触发：Slack、Discord、Telegram 等——[消息推送](/integrations/messaging)
+- 定时摘要、周期性提示循环与投递任务——[定时任务（Cron）](/platform/cron)
+
+**API 与部署：**
+
+- 用于健康检查与告警接入的 HTTP API——[HTTP API](/guides/api)
+- 用于进程内智能体的 Python API——[Python API](/guides/python-api)
+- 本地 CLI、组织管理的网关、网关守护进程（`opensre gateway start`），或托管到 Railway / ECS / Vercel——[部署](/guides/deployment)
+- 本地与企业版安装路径——[安装](/install)
+
+## 相关阅读
+
+<CardGroup cols={2}>
+  <Card title="案例展示" icon="photo-film" href="/getting-started/showcase">
+    观看一次首次运行与示例输出。
+  </Card>
+  <Card title="快速开始" icon="rocket" href="/getting-started/quickstart">
+    几分钟内完成安装、登录并提出第一个问题。
+  </Card>
+  <Card title="托管智能体" icon="server" href="/guides/hosting-the-agent">
+    使用你自己的数据汇、工具与提示词嵌入智能体。
+  </Card>
+  <Card title="集成概览" icon="plug" href="/integrations">
+    按类别浏览完整的工具目录。
+  </Card>
+</CardGroup>

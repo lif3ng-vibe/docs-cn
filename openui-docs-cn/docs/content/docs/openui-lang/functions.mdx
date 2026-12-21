@@ -1,0 +1,265 @@
+---
+title: 函数
+description: 调用内置与自定义的 @ 函数，并用 defineFunction 定义你自己的函数。
+---
+
+函数在程序中计算值。模型负责写出调用，渲染器在客户端执行代码。数值来自你的数据，而不是来自模型。
+
+例如，工单仪表盘显示 “Open tickets: 12”。模型写出 `@Count(@Filter(tickets.rows, "status", "==", "open"))`，渲染器在查询返回时统计行数，并在行变化时重新统计。模型始终看不到这些行。
+
+函数调用以 `@` 开头。`@` 标记的是一次调用（函数或动作），而不是组件。OpenUI Lang 提供内置函数；当内置函数不够用时，例如货币格式化或特定领域的计算，可以通过库添加自己的函数（[自定义函数](#自定义函数)）。
+
+## 调用函数
+
+```text
+openTickets = @Filter(tickets.rows, "status", "==", "open")
+```
+
+参数按位置传递，与组件 props 的规则一致。用 `null` 占位可跳过可选参数。调用可以嵌套：
+
+```text
+openCount = @Count(@Filter(tickets.rows, "status", "==", "open"))
+```
+
+`@` 不能省略，`Count(x)` 不是函数调用。
+
+### 非法参数
+
+内置函数会转换参数而不是校验参数。`@Sum(["1", 2])` 的结果是 `3`。
+
+自定义函数的参数经过与组件 props 相同的检查，因此某一次调用的错误不会破坏整个页面。
+
+字面量参数在程序解析时检查：
+
+| 问题                             | 错误码                                | 结果                                             |
+| :------------------------------- | :------------------------------------ | :----------------------------------------------- |
+| 必填参数类型错误                 | `type-mismatch`                       | 该调用求值为 `null`。                            |
+| 必填参数缺失或为 `null`          | `missing-required` 或 `null-required` | 该调用求值为 `null`。                            |
+| 可选参数类型错误                 | `type-mismatch`                       | 该参数被丢弃，改用默认值。                       |
+| 参数多于形参                     | `excess-args`                         | 多余的参数被丢弃，调用照常执行。                 |
+
+只有在运行时才能确定的参数（`$variable`、引用、查询结果、表达式）在调用执行时检查：
+
+- 必填参数为 `null` 或缺失且没有默认值时，该调用求值为 `null`，不报错。这包括未赋值的 `$variable` 和尚未返回的查询。
+- 必填参数类型错误会报告 `runtime-error`，该调用求值为 `null`。
+- 可选参数类型错误会报告 `runtime-error`，改用默认值，调用照常执行。
+- 如果函数抛出异常，该调用会报告 `runtime-error`（`@Percent threw: ...`）并求值为 `null`。
+- 如果结果不符合其 `returns` schema，该调用会报告 `runtime-error` 并求值为 `null`。没有 `returns` 时，结果原样使用。
+
+React 的 `Renderer` 会在流结束后把这些错误发送给 `onError`。
+
+自定义动作（action）更严格：只要有一个参数非法——无论是否可选——该动作就会变成空操作。
+
+### 未知函数
+
+调用一个既不是内置函数、动作，也不是库函数的 `@Name` 时，会报告 `unknown-function` 并求值为 `null`。语句的其余部分仍会渲染：
+
+```text
+root = TextContent("Total: " + @Total(items))
+```
+
+如果库中没有 `Total` 函数，这里会渲染为 “Total: ”。
+
+## 内置函数
+
+当启用 `toolCalls` 或 `bindings`，或设置了 `builtinFunctions` 提示词选项时，系统提示词（system prompt）会列出这些内置函数。它们主要用于过滤、排序和聚合 `Query` 结果。
+
+### 聚合
+
+| 函数            | 作用           | 示例                              |
+| --------------- | --------------- | --------------------------------- |
+| `@Count(array)` | 数组长度        | `@Count(tickets.rows)` → `42`     |
+| `@Sum(array)`   | 数字求和        | `@Sum(data.rows.amount)` → `1250` |
+| `@Avg(array)`   | 平均值          | `@Avg(data.rows.score)` → `4.2`   |
+| `@Min(array)`   | 最小值          | `@Min(data.rows.price)` → `9.99`  |
+| `@Max(array)`   | 最大值          | `@Max(data.rows.price)` → `99.99` |
+| `@First(array)` | 第一个元素      | `@First(data.rows)`               |
+| `@Last(array)`  | 最后一个元素    | `@Last(data.rows)`                |
+
+### 过滤与排序
+
+| 函数                               | 作用                                                                              |
+| ---------------------------------- | --------------------------------------------------------------------------------- |
+| `@Filter(array, field, op, value)` | 保留字段匹配的项。运算符：`==`、`!=`、`>`、`<`、`>=`、`<=`、`contains`            |
+| `@Sort(array, field, direction?)`  | 按字段排序。方向：`"asc"`（默认）或 `"desc"`                                      |
+
+```text
+sorted = @Sort(tickets.rows, "created", "desc")
+```
+
+嵌套使用 `@Count` 和 `@Filter` 是 KPI 卡片的主要模式：
+
+```text
+kpi = Card([
+  TextContent("Open Tickets", "small"),
+  TextContent("" + @Count(@Filter(data.rows, "status", "==", "open")), "large-heavy")
+])
+```
+
+### 数学运算
+
+| 函数                        | 作用                                                            |
+| --------------------------- | --------------------------------------------------------------- |
+| `@Round(number, decimals?)` | 四舍五入到 N 位小数；列表会逐元素处理                           |
+| `@Abs(number)`              | 绝对值；列表会逐元素处理                                        |
+| `@Floor(number)`            | 向下取整；列表会逐元素处理                                      |
+| `@Ceil(number)`             | 向上取整；列表会逐元素处理                                      |
+
+### 使用 @Each 迭代
+
+为数组中的每一项渲染一个模板：
+
+```text
+priorityTags = @Each(tickets.rows, "t", Tag(t.priority, null, "sm"))
+```
+
+第二个参数（`"t"`）是循环变量名，在模板内部使用它。
+
+### 动作不是函数
+
+`@Run`、`@Set`、`@Reset`、`@ToAssistant` 和 `@OpenUrl` 是动作（action），不是函数。函数为 prop 计算值，动作在用户点击时执行。参见 [动作](/docs/openui-lang/actions)。
+
+### 内置函数签名
+
+内置函数同样在 `@openuidev/lang-core` 中用 `defineFunction` 定义，因此它们的提示词行与自定义函数以相同方式生成：
+
+```text
+@Sum(numbers: number[]) → number
+@Round(number: number | number[], decimals?: number) → number | number[]
+@Filter(array: any[], field: string, operator: "==" | "!=" | ">" | "<" | ">=" | "<=" | "contains", value: any) → any[]
+```
+
+## 自定义函数
+
+库可以在内置函数之外添加自己的函数。模型用 `@` 前缀调用它们（如 `@Count`），渲染器在客户端执行你的实现。用它们覆盖内置函数做不到的事，例如格式化，以及模型不该手工完成的领域计算。
+
+### 定义函数
+
+```tsx
+import { createLibrary, defineComponent, defineFunction } from "@openuidev/react-lang";
+import { z } from "zod/v4";
+
+const percent = defineFunction({
+  name: "Percent",
+  description: "Formats part / total as a percentage",
+  params: z.object({
+    part: z.number(),
+    total: z.number().default(100),
+  }),
+  returns: z.string(),
+  fn: ({ part, total }) => `${((part / total) * 100).toFixed(1)}%`,
+});
+
+const TextContent = defineComponent({
+  name: "TextContent",
+  description: "A line of text",
+  props: z.object({ text: z.string() }),
+  component: ({ props }) => <p>{props.text}</p>,
+});
+
+export const library = createLibrary({
+  root: "TextContent",
+  components: [TextContent],
+  functions: [percent],
+});
+```
+
+现在模型可以写出：
+
+```text
+root = TextContent("Done: " + @Percent(42, 120))
+```
+
+渲染结果为 “Done: 35.0%”。
+
+要向现有库（例如 `@openuidev/react-ui` 的 `openuiLibrary`）添加函数，请使用 [`library.extend`](/docs/openui-lang/defining-components#扩展组件库)。
+
+### 字段
+
+| 字段          | 说明                                                                                           |
+| :------------ | :--------------------------------------------------------------------------------------------- |
+| `name`        | 程序中 `@` 后面的名称。按惯例以大写字母开头。                                                  |
+| `description` | 显示在提示词中签名旁边。                                                                       |
+| `params`      | 一个 `z.object(...)`。键的顺序就是参数的位置顺序。                                             |
+| `returns`     | 可选。结果的 Zod schema。它会打印在提示词中，并在运行时检查。                                  |
+| `fn`          | 实现。它接收一个以 `params` 名称作为键的对象，默认值已应用。                                   |
+
+`params` 必须是 `z.object(...)`，传其他值会在调用 `defineFunction` 时抛出异常。
+
+### `fn` 接收什么
+
+参数按键的顺序映射到 `params`，`fn` 以一个对象的形式接收它们：
+
+| 调用                 | `fn` 接收到的值            |
+| :------------------- | :------------------------- |
+| `@Percent(42, 120)`  | `{ part: 42, total: 120 }` |
+| `@Percent(42)`       | `{ part: 42, total: 100 }` |
+| `@Percent(42, null)` | `{ part: 42, total: 100 }` |
+
+缺失的可选参数，或用 `null` 占位的可选参数，会取该形参的默认值。没有默认值的可选形参不会出现在对象中。`fn` 必须保持纯净且同步，因为它可能被执行多次。
+
+## 在应用中使用函数
+
+把库传给 `@openuidev/react-lang` 的 `Renderer`，或传给 `AgentInterface`。渲染器会执行 `fn`，并把错误发送给 `onError`：
+
+```tsx
+<Renderer library={library} response={response} onError={(errors) => console.warn(errors)} />
+```
+
+Vue、Svelte 和 Angular 渲染器仍处于 0.4 版本，尚不支持执行自定义函数。由 `library.toJSONSchema()` 构建的解析器（包括 `@openuidev/server` 中的自动修复）接受这些调用。
+
+## 完整示例
+
+一个销售汇总页面，百分比由渲染器计算。
+
+你的应用把这个函数添加到 `openuiLibrary`，并用扩展后的库渲染：
+
+```tsx
+"use client";
+
+import { defineFunction, Renderer } from "@openuidev/react-lang";
+import { openuiLibrary } from "@openuidev/react-ui";
+import { z } from "zod/v4";
+
+const percent = defineFunction({
+  name: "Percent",
+  description: "Formats part / total as a percentage",
+  params: z.object({ part: z.number(), total: z.number().default(100) }),
+  returns: z.string(),
+  fn: ({ part, total }) => `${((part / total) * 100).toFixed(1)}%`,
+});
+
+// Create the library once, at module scope.
+const library = openuiLibrary.extend({ functions: { add: [percent] } });
+
+export function Summary({ response }: { response: string }) {
+  return <Renderer library={library} response={response} />;
+}
+```
+
+模型输出如下：
+
+```text
+root = Stack([header, tbl, summary])
+header = CardHeader("Q3 sales")
+regions = ["North", "South", "West"]
+sales = [42, 75, 120]
+targets = [120, 100, 100]
+tbl = Table([Col("Region", regions), Col("Sales", sales, "number"), Col("Target", targets, "number")])
+summary = TextContent("North reached " + @Percent(42, 120) + " of its target. The team reached " + @Percent(@Sum(sales), @Sum(targets)) + ".")
+```
+
+用户会看到一张包含三个地区的表格，以及一行文字 “North reached 35.0% of its target. The team reached 74.1%.”。两个数字都是渲染器算出来的，模型只写了调用。
+
+## 何时使用
+
+以下场景适合使用函数：
+
+- 值由数据派生：计数、求和、平均值或过滤后的列表。
+- 值依赖 `Query` 结果或 `$variables`，因此必须在不依赖模型的情况下更新。
+- 应用以固定方式格式化值，例如货币或百分比。为它添加一个自定义函数。
+
+以下场景不要使用：
+
+- 函数会有副作用，例如写数据或打开链接。此时应使用[动作](/docs/openui-lang/actions)。
+- 工作耗时或异步。`fn` 必须是纯净的同步函数。后端数据请使用 `Query`。

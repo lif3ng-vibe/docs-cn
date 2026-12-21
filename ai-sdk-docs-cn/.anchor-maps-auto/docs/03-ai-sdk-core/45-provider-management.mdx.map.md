@@ -18,3 +18,4 @@ Combining Custom Providers, Provider Registry, and Middleware | 组合自定义�
 Global Provider Configuration | 全局提供商配置 | 全局提供商配置
 Customizing the Global Provider | 自定义全局提供商 | 自定义全局提供商
 Experimental decision models | 实验性决策模型 | 实验性决策模型
+Experimental extraction models | 实验性抽取模型 | 实验性抽取模型

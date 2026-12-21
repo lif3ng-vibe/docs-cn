@@ -29,11 +29,13 @@ Build 控制缓存复用、Docker 构建参数和提交元数据。
 
 ### 构建缓存
 
-在 **Build cache**（构建缓存）下选择 **Rebuild from scratch every time**（每次从头重建），可阻止 Coolify 生成的构建在每次部署时复用 Docker 构建缓存。
+在 **Build cache**（构建缓存）下选择 **Rebuild from scratch every time**（每次从头重建），可阻止构建在每次部署时复用 Docker 构建缓存。
 
-正常部署请选择 **Use Docker build cache**（使用 Docker 构建缓存）。如果只有下一次部署需要一次干净的生成构建，则改用 **Force deploy (without cache)**（强制部署，不使用缓存）。
+正常部署请选择 **Use Docker build cache**（使用 Docker 构建缓存）。如果只有下一次部署需要一次干净的构建，则改用 **Deploy (without cache)**（部署，不使用缓存）或 **Redeploy (without cache)**（重新部署，不使用缓存）。
 
-自定义 Docker Compose 构建命令自行控制缓存标志，因此该设置无法为这类命令增删缓存参数。
+对于带有 **Custom Build Command**（自定义构建命令）的 Docker Compose 应用，当命令中还没有 `--no-cache` 时，Coolify 会为该命令添加 `--no-cache`。
+
+当构建设置没有变化时，**Restart**（重启）会直接启动已有镜像，即使选择了 **Rebuild from scratch every time**（每次从头重建）也是如此。必须构建的重启仍会在不带缓存的情况下构建。
 
 ---
 
@@ -57,6 +59,20 @@ Build 控制缓存复用、Docker 构建参数和提交元数据。
 
 在为每次部署都启用它之前，请先阅读[构建缓存](/applications/builds/overview#构建缓存)。
 
+---
+
+<span id="include-network-hosts-in-build" />
+
+### 构建期间的网络主机（Network hosts during build）
+
+**Network hosts during build**（构建期间的网络主机）默认为 **Add network containers as hosts**（把网络容器添加为主机）。Coolify 会用 `--add-host` 把目标网络上的容器加入构建，这样构建就能按名称访问它们。
+
+当资源加入或移出该网络时，主机列表会变化，Docker 会重建缓存的镜像层。构建不需要访问其他容器时，选择 **Do not add (preserves cache)**（不添加，保留缓存）。
+
+Coolify 从不添加预览部署的容器。在[构建服务器](/core/infrastructure/servers/build-servers)上进行的构建不会得到任何主机，因为构建服务器无法访问部署服务器的网络。
+
+对应的 API 字段是 `include_network_hosts_in_build`。
+
 </Tab>
 <Tab value="Deployment" icon={BranchUp}>
 
@@ -67,6 +83,25 @@ Build 控制缓存复用、Docker 构建参数和提交元数据。
 在 **Deployment**（部署）下，把 **Auto deploy**（自动部署）设为 **Deploy on push (webhooks)**（push 时部署，webhook），即可让受支持的 Git webhook 事件触发部署。该选项默认启用，但仓库连接仍需具备可用的 webhook 或提供商集成。
 
 如果部署只应从 Coolify 面板、API、部署 webhook 或外部工作流发起，请选择 **Manual deployments only**（仅手动部署）。
+
+---
+
+<span id="cancel-older-webhook-deployments" />
+
+### 较早的 webhook 部署（Older webhook deployments）
+
+快速推送多个 commit 时，每次 push 都会启动一次 webhook 部署。默认情况下，Coolify 只构建最新的 commit。
+
+| 设置 | 选项 | 默认值 |
+| :--- | :--- | :--- |
+| **Queued webhook deployments**（排队中的 webhook 部署） | **Cancel when a newer push arrives**（有更新的 push 到达时取消）会取消仍在队列中等待的较早 webhook 部署。**Deploy every push**（每次 push 都部署）则会构建每一次 push。 | **Cancel when a newer push arrives**（有更新的 push 到达时取消） |
+| **Building webhook deployments**（构建中的 webhook 部署） | **Stop the build when a newer push arrives**（有更新的 push 到达时停止构建）还会停止仍在构建中的较早 webhook 部署。**Let the build finish**（让构建完成）则让它继续运行。 | **Let the build finish**（让构建完成） |
+
+Coolify 只会取消目标相同的较早 webhook 部署：同一个应用、同一台服务器、同一个生产或预览部署。已开始替换容器的部署一定会完成。手动、API、重启和回滚部署永远不会被取消。
+
+当 **Building webhook deployments** 会停止构建时，Coolify 也会取消排队中的 webhook 部署，因此 **Queued webhook deployments** 无法更改。
+
+对应的 API 字段是 `is_auto_cancel_queued_deployments_enabled` 和 `is_auto_cancel_building_deployments_enabled`。
 
 ---
 
@@ -96,6 +131,8 @@ Build 控制缓存复用、Docker 构建参数和提交元数据。
 ```
 
 相对 URL 会复用已认证的父仓库远程地址，而不是另起一个未认证的 HTTPS 克隆。如果检出仍然失败，请确认 GitHub App 安装或部署密钥能访问两个仓库。
+
+使用 GitHub App、GitLab 或 Gitea 来源时，对于位于该来源主机上、使用 SSH URL 的子模块（例如 `git@github.com:example/prisma.git` 或 `ssh://git@github.com/example/prisma.git`），Coolify 也会把来源的令牌发送给它们。无需修改 `.gitmodules`。
 
 只改子模块仓库并不会更新父仓库记录的提交。部署之前，先把新的子模块指针提交到父仓库。
 
@@ -143,6 +180,8 @@ Build 控制缓存复用、Docker 构建参数和提交元数据。
 此设置只出现在 Docker Compose 应用上。当 Compose 应用中的服务必须与所选 Coolify 目标（Destination）网络上的资源通信时，在 **Docker compose > Predefined network（预定义网络）** 下选择 **Connect to predefined network**（连接到预定义网络）。
 
 Compose 服务本身已获得一个私有网络，用于定义内部的相互通信。加入预定义网络只在需要跨 Coolify 资源通信时才必要，且加入后服务的 DNS 名称可能发生变化。
+
+生产环境及其预览部署会加入同一个预定义网络。此时 `db` 这类服务名会解析到生产环境的容器，从预览内部解析时也是如此。请使用 `${SERVICE_NAME_DB}` 作为主机名来访问同一部署的服务。详情请阅读 [Docker Compose 预览名称](/applications/deployments/preview-deployments#docker-compose-预览名称)。
 
 在配置其他资源的主机名之前，请先阅读 [Compose 网络](/applications/builds/docker-compose#compose-网络)。
 
@@ -211,6 +250,8 @@ Proxy 设置会更改 Coolify Proxy 为应用所配置域名生成的标签。
 
 应用已自行压缩响应，或流式/二进制工作负载不适合被代理压缩时，选择 **Disabled**（禁用）。
 
+使用 Traefik 时，Coolify Proxy 不会压缩视频、音频、图片、PDF 与归档文件以及事件流，因此 Range 请求、进度跳转以及 Safari 中的视频播放都能正常工作。在 Coolify v4.7.7 之前部署的应用会在下一次部署后采用此行为。
+
 ---
 
 <span id="strip-prefixes" />
@@ -251,8 +292,8 @@ Operations 控制优雅停止、崩溃重启上限、日志转发，以及更改
 
 **可接受的取值**：
 
-- 默认为 `10` 次重启。
-- 输入 `0` 表示不限制。
+- 默认为 `0`，即不限制。
+- 旧默认值为 `10` 的应用已被改为 `0`。
 - 输入正整数设置其他上限。
 
 ---
@@ -279,33 +320,69 @@ Operations 控制优雅停止、崩溃重启上限、日志转发，以及更改
 
 GPU 控件只出现在非 Compose 应用上。部署服务器必须已装好可用的 GPU 驱动，并配置了支持 GPU 的容器运行时。
 
+<span id="detected-gpus" />
+
+### 已检测到的 GPU（Detected GPUs）
+
+**Detected GPUs**（已检测到的 GPU）框位于 **GPU** 部分的顶部，会显示应用的每一台服务器：主部署服务器和每台附加服务器。对于每台服务器，它会显示服务器名称、上次检查时间以及 Coolify 找到的 GPU。
+
+Coolify 在收集服务器详情时会查找 GPU：包括你验证服务器时，以及你选择 **Refresh GPUs**（刷新 GPU）时。Coolify 会在服务器上运行以下检查：
+
+- `nvidia-smi` 列出 NVIDIA GPU。对于每块 GPU，Coolify 会显示索引、名称、以 GB 计的显存以及 UUID。
+- Coolify 会查找 `nvidia-container-runtime-hook` 或 `nvidia-ctk` 来发现 NVIDIA Container Toolkit。
+
+只检测 NVIDIA GPU。同一份 GPU 列表也会显示在服务器页面的服务器详情中。
+
+要更新列表，请选择 **Refresh GPUs**（刷新 GPU）。在服务器连接通过验证之前，该按钮为禁用状态。
+
+| 消息 | 含义与处理 |
+| :--- | :--- |
+| **Not checked yet. Refresh to find GPUs.**（尚未检查。请刷新以查找 GPU。） | Coolify 尚未收集该服务器的 GPU 列表。请选择 **Refresh GPUs**（刷新 GPU）。 |
+| **No NVIDIA GPU found**（未找到 NVIDIA GPU） | 未安装 `nvidia-smi`，或者它没有显示任何 GPU。请在服务器上安装 NVIDIA 驱动，确认 `nvidia-smi` 能显示 GPU，然后选择 **Refresh GPUs**（刷新 GPU）。 |
+| **NVIDIA Container Toolkit not found**（未找到 NVIDIA Container Toolkit） | Coolify 找到了 GPU，但容器无法使用它们。请安装 [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)，配置 Docker 使用它，重启 Docker，然后选择 **Refresh GPUs**（刷新 GPU）。 |
+
 <span id="enable-gpu" />
 
 ### GPU 访问
 
 在 **GPU > GPU access** 下选择 **Enabled**（启用），为应用容器添加 GPU 访问。启用后会出现更多 GPU 字段。
 
+Coolify 会向容器添加 Docker Compose GPU 设备请求。更多信息请参阅 [Docker Compose GPU 文档](https://docs.docker.com/compose/gpu-support/)。
+
+启用 GPU 访问后，Coolify 会忽略 [Custom Docker Options](/applications/builds/custom-docker-options#gpu-访问) 中的 `--gpus`。部署日志中会出现一条相关提示。
+
 ---
 
 ### GPU 驱动（GPU Driver）
 
-**GPU driver**（GPU 驱动）选择容器运行时的 GPU 驱动。填写部署服务器上配置的驱动。
+**GPU driver**（GPU 驱动）选择容器运行时的 GPU 驱动，例如 `nvidia`。填写部署服务器上配置的驱动。
+
+把该字段留空时，Coolify 不设置驱动，由 Docker 自行选择。
 
 ---
 
 ### GPU 数量与设备 ID
 
-用 **GPU count**（GPU 数量）申请一定数量的 GPU。留空则容器可以访问所有可用 GPU。
+**GPU count**（GPU 数量）设置容器的 GPU 数量。输入整数，例如 `1`，或输入 `all`。**GPU count** 和 **GPU device ids** 都留空时，容器可以使用所有可用 GPU。
 
-用 **GPU device ids**（GPU 设备 ID）以逗号分隔列表选择特定设备，例如 `0,2`。
+**GPU device ids**（GPU 设备 ID）选择特定的 GPU。输入逗号分隔列表，例如 `0,2`。可以使用 **Detected GPUs**（已检测到的 GPU）中的索引或 UUID。
 
-不要同时设置 **GPU count** 和 **GPU device ids**。两者同时提供时，Coolify 会拒绝该配置并清空这两个值。
+请使用 **GPU count** 或 **GPU device ids**，不要同时使用。同时设置两个值时，Coolify 会拒绝该更改。旧配置中已同时存在两个值时，Coolify 会采用 **GPU count**。
 
 ---
 
 ### GPU 选项
 
-**GPU options**（GPU 选项）接受额外的驱动相关运行时选项。只添加部署服务器上所装 GPU 驱动和容器运行时支持的选项。
+**GPU options**（GPU 选项）设置驱动相关选项。使用以下格式之一：
+
+- 每行一对 `key=value`。
+- YAML 映射，例如 `key: value`。
+
+只添加部署服务器上的 GPU 驱动和容器运行时支持的选项。
+
+取值不属于以上任何格式时，Coolify 会拒绝该更改。旧取值无效时，Coolify 不会使用它，部署日志中会出现一条相关提示。
+
+Coolify 只校验你更改过的 GPU 取值。未更改的旧取值不会阻碍其他更改。
 
 选择 **Save changes**（保存更改），然后重新部署或重启应用，并在容器内验证 GPU 访问。
 

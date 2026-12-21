@@ -1,0 +1,1 @@
+import{t as e}from"./install-controls.3x9pqWKr.js";import{n as t}from"./copy-feedback.C9pP2RQV.js";import{r as n}from"./scroll.D0hc_2q1.js";document.querySelectorAll(`[data-install-tabs]`).forEach(t=>{e(t),n(t)}),t();

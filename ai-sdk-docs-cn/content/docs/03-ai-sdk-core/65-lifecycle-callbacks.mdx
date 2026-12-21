@@ -1,12 +1,12 @@
 ---
 title: 生命周期回调
-description: 在 generateText、streamText、embed、embedMany、rerank 和 experimental_decide 调用中观察 AI SDK 生命周期事件
+description: 在 generateText、streamText、embed、embedMany、rerank、experimental_decide 和 experimental_extract 调用中观察 AI SDK 生命周期事件
 ---
 
 # Lifecycle Callbacks
 
 事件回调让你可以在 AI SDK 调用的重要节点运行自己的代码。
-你可以将它们直接附加到 `generateText`、`streamText`、`embed`、`embedMany`、`rerank` 和 `experimental_decide` 调用上，以观察发生了什么、记录用量、调试多步生成并监控工具执行。
+你可以将它们直接附加到 `generateText`、`streamText`、`embed`、`embedMany`、`rerank`、`experimental_decide` 和 `experimental_extract` 调用上，以观察发生了什么、记录用量、调试多步生成并监控工具执行。
 
 当你想把应用特有的逻辑放在调用点附近时，它们尤其有用：
 
@@ -257,7 +257,7 @@ const { embeddings } = await embedMany({
 });
 
 const { ranking } = await rerank({
-  model: cohere.reranking('rerank-v4.0-pro'),
+  model: cohere.reranking('rerank-v5.0-pro'),
   documents: values,
   query: 'talk about rain',
 
@@ -298,6 +298,10 @@ const { ranking } = await rerank({
 `onStepStart` 和 `onStepEnd` 描述完整的步骤。
 `onLanguageModelCallStart` 和 `onLanguageModelCallEnd` 只描述该步骤内的模型调用。
 当步骤包含本地工具执行时，这一区分很重要：步骤的时长可能长于模型响应的时长。
+
+当一个已开始的步骤在产生步骤结果之前失败时，会调用 `onStepError` 而不是 `onStepEnd`。这发生在提供商调用抛出异常或被拒绝（reject）时，或者当模型流在没有输出的情况下结束时。提供商的 `error` chunk 不会使步骤失败：步骤仍会以 `onStepEnd` 和 `finishReason: 'error'` 结束。
+
+中止与超时在各函数中以不同方式结束步骤。在 `generateText` 和 `agent.generate()` 中，它们以 `onStepError` 结束步骤。其 `error` 是中止或超时错误，或是把该错误作为其 `cause` 的提供商错误。在 `streamText` 和 `agent.stream()` 中，它们以 `onAbort` 结束步骤。
 
 ## 运行时与工具上下文
 
@@ -404,6 +408,12 @@ const result = await generateText({
         '在每个生成步骤完成后调用。接收步骤结果，包括用量和性能。',
     },
     {
+      name: 'onStepError',
+      type: '(event: GenerateTextStepErrorEvent) => void | Promise<void>',
+      description:
+        '当一个已开始的步骤在产生步骤结果之前失败时调用：提供商调用抛出异常或被拒绝，或模型流在没有输出的情况下结束。接收失败步骤的 `onStepStart` 事件以及 `error`。在 `generateText` 中，中止或超时时也会调用它。在 `streamText` 中，中止与超时会改为调用 `onAbort`。',
+    },
+    {
       name: 'onEnd',
       type: '(event: GenerateTextEndEvent) => void | Promise<void>',
       description:
@@ -466,6 +476,25 @@ const result = await generateText({
       name: 'onEnd',
       type: '(event: Experimental_DecideEndEvent) => void | Promise<void>',
       description: '在决策操作成功完成时调用。',
+    },
+  ]}
+/>
+
+### `experimental_extract`
+
+<PropertiesTable
+  content={[
+    {
+      name: 'onStart',
+      type: '(event: Experimental_ExtractStartEvent) => void | Promise<void>',
+      description:
+        '在提取操作开始时调用，位于提取模型被调用之前。',
+    },
+    {
+      name: 'onEnd',
+      type: '(event: Experimental_ExtractEndEvent) => void | Promise<void>',
+      description:
+        '在提取操作成功完成时调用。',
     },
   ]}
 />
@@ -933,6 +962,12 @@ const result = await generateText({
       description: '最后一个步骤结束的统一化原因。',
     },
     {
+      name: 'stoppedBy',
+      type: "'model' | 'stop-condition' | 'tool-without-execute' | 'approval' | undefined",
+      description:
+        '循环停止的原因。与 `finishReason` 不同，它描述的是整个循环，而不是最后一次模型调用。请参阅[循环控制](/docs/agents/loop-control#循环为何停止)。',
+    },
+    {
       name: 'usage',
       type: 'LanguageModelUsage',
       description: '跨所有步骤聚合的 token 用量。',
@@ -1261,6 +1296,109 @@ const result = await generateText({
       type: '{ probabilityDecimals?: number; scoreDecimals?: number } | undefined',
       description:
         '提供商声明的概率与分数的小数精度。',
+    },
+    {
+      name: 'providerMetadata',
+      type: 'ProviderMetadata | undefined',
+      description: '可选的提供商特有元数据。',
+    },
+    {
+      name: 'response',
+      type: '{ id?: string; timestamp: Date; modelId: string; headers?: Record<string, string>; body?: unknown }',
+      description:
+        '响应元数据，包括所解析的模型和时间戳。',
+    },
+  ]}
+/>
+
+### 提取事件
+
+提取回调是实验性的。其导出类型为
+`Experimental_ExtractStartEvent` 和 `Experimental_ExtractEndEvent`。
+
+#### onStart
+
+<PropertiesTable
+  content={[
+    {
+      name: 'callId',
+      type: 'string',
+      description: '本次提取调用的唯一标识。',
+    },
+    {
+      name: 'operationId',
+      type: "'ai.extract'",
+      description: '提取操作标识。',
+    },
+    {
+      name: 'runtimeContext',
+      type: 'RUNTIME_CONTEXT',
+      description: '完整的用户自定义运行时上下文。',
+    },
+    {
+      name: 'provider',
+      type: 'string',
+      description: '提取模型的提供商标识。',
+    },
+    {
+      name: 'modelId',
+      type: 'string',
+      description: '提取模型的模型标识。',
+    },
+    {
+      name: 'state',
+      type: 'string | object | array',
+      description: '用于提取字段值的共享状态。',
+    },
+    {
+      name: 'fields',
+      type: 'Readonly<Record<string, Experimental_ExtractionField>>',
+      description: '要从共享状态中提取的字段。',
+    },
+    {
+      name: 'referenceDate',
+      type: 'string | undefined',
+      description:
+        'YYYY-MM-DD 日期，用于锚定相对日期和没有年份的日期。',
+    },
+    {
+      name: 'maxRetries',
+      type: 'number',
+      description: '模型调用的最大重试次数。',
+    },
+    {
+      name: 'headers',
+      type: 'Record<string, string> | undefined',
+      description: '随请求发送的附加 HTTP 请求头。',
+    },
+    {
+      name: 'providerOptions',
+      type: 'ProviderOptions',
+      description: '提供商特有的选项。',
+    },
+  ]}
+/>
+
+#### onEnd
+
+包含 `onStart` 的所有字段，外加：
+
+<PropertiesTable
+  content={[
+    {
+      name: 'answers',
+      type: 'Record<string, Experimental_ExtractionAnswer>',
+      description: '每个字段 ID 恰好对应一个类型化的答案。',
+    },
+    {
+      name: 'usage',
+      type: '{ inputTokens: number | undefined; outputTokens: number | undefined; totalTokens: number | undefined }',
+      description: '提取操作的 token 用量。',
+    },
+    {
+      name: 'warnings',
+      type: 'Array<Warning>',
+      description: '来自提取模型的警告。',
     },
     {
       name: 'providerMetadata',

@@ -1,0 +1,173 @@
+---
+title: 规范
+description: OpenUI Lang 1.0 语言规范。入口规则、@ 调用、动作表达式、存储消息与错误码。
+---
+
+OpenUI Lang 1.0 在 [v0.5 规范](/docs/openui-lang/specification/v0.5)的基础上扩展。语句语法保持不变，1.0 新增了一种表达式形式——不带 `Action([...])` 包装的单独动作；还新增了明确的入口规则、自定义函数和动作、存储消息的格式以及新的错误码。升级说明参见 [1.0 新特性](/docs/openui-lang/whats-new)。
+
+## 语法概览
+
+程序是若干**赋值语句**的列表，每行一条：
+
+```text
+identifier = Expression
+```
+
+语句种类与 v0.5 相同：组件或值语句、`$variable` 声明，以及 `Query` 或 `Mutation` 语句。1.0 新增了这些表达式形式：
+
+| 形式            | 语法                | 示例                                   |
+| --------------- | ------------------- | -------------------------------------- |
+| 函数调用        | `@Name(args)`       | `@Percent(done, total)`                |
+| 动作            | `@Name(args)`       | `@ToAssistant("Tell me more")`         |
+| 多个动作        | `Action([actions])` | `Action([@Run(save), @Reset($title)])` |
+
+其余表达式和运算符与 v0.5 相同。
+
+## 核心规则
+
+1. **每行一条语句**：`identifier = Expression`
+2. **入口**：名为 `root` 的语句。参见 [入口语句](#入口语句)。
+3. **位置参数**：按 Zod 键顺序映射到 props、函数参数和动作参数。`null` 跳过一个可选参数。
+4. **允许前向引用**：语句可以使用后面才定义的名称。
+5. **函数和动作必须带 `@`**：`Count(x)` 不是调用。只有 `Action([...])` 可以不带 `@`。
+6. **后定义优先**：如果两条语句同名，使用靠后的那条。
+
+## 入口语句
+
+入口是名为 `root` 的语句。它的值必须是一个组件：一次调用、对组件的引用，或能求值为组件的表达式。
+
+```text
+$compact = false
+root = $compact ? compactView : fullView
+compactView = TextContent("3 open")
+fullView = Card([TextContent("3 open tickets")])
+```
+
+没有 `root` 语句时，第一条调用库根组件的语句就是入口，无论它在哪里。它会渲染，并伴随一条 `no-root` 警告：
+
+```text
+title = TextContent("Orders")
+page = Card([title])
+```
+
+其他任何情况下什么都不渲染。解析器每次解析都会报告 `no-root`。渲染器（例如 React 的 `Renderer`）会把错误留到流结束后再报，因此缺少入口在流式传输期间不会作为错误显示。
+
+回退机制需要根组件名称。`Renderer` 从库中获取；服务器端的解析器则需要把它作为第二个参数传入：`createParser(library.toJSONSchema(), library.root)`。
+
+## 函数调用
+
+`@Name(args)` 调用内置函数或库中的自定义函数。内置函数与 v0.5 相同。查找时内置函数优先，库不能复用内置函数或动作的名称。
+
+自定义函数的参数像组件 props 一样检查：
+
+- 字面量参数类型错误，或必填参数缺失/为 `null`，该调用求值为 `null`。错误码为 `type-mismatch`、`missing-required` 或 `null-required`。
+- 可选参数类型错误时被丢弃，改用默认值。多余参数报告 `excess-args` 并被丢弃。
+- 必填参数在运行时为 `null`（例如未赋值的 `$variable`）时，该调用求值为 `null`，不报错。
+- 运行时类型错误、函数抛出异常，或结果不符合 `returns`，报告 `runtime-error`。该调用为 `null`。
+
+自定义函数必须纯净且同步。客户端可以以任意顺序调用任意多次。
+
+调用一个既不是内置函数、动作，也不是库函数的 `@Name` 时，报告 `unknown-function` 并求值为 `null`。语句的其余部分仍会渲染：
+
+```text
+root = Card([total])
+total = TextContent("Total: " + @Total(items))
+```
+
+参见 [函数](/docs/openui-lang/functions)。
+
+## 动作表达式
+
+单个动作不需要包装。多个动作放进 `Action([...])`，按顺序执行：
+
+```text
+askBtn = Button("Tell me more", @ToAssistant("Tell me more about this order"))
+saveBtn = Button("Save", Action([@Run(save), @Run(orders), @Reset($note)]))
+```
+
+`@ToAssistant("Hi")` 等价于 `Action([@ToAssistant("Hi")])`。嵌套的 `Action([...])` 会被展平。动作的普通列表，例如 `[@Set($a, 1), @ToAssistant("Hi")]`，不是动作，只是普通数据，不报错。
+
+### 内置动作
+
+| 动作                               | 说明                                                                     |
+| --------------------------------- | ------------------------------------------------------------------------ |
+| `@ToAssistant(message, context?)` | 发送 `continue_conversation` 事件。`context` 可以是任意值                |
+| `@OpenUrl(url)`                   | 发送 `open_url` 事件                                                     |
+| `@Set($var, value)`               | 设置一个 `$variable`。`value` 在动作执行时求值                           |
+| `@Reset($var1, $var2)`            | 将 `$variables` 恢复为声明时的默认值                                     |
+| `@Run(ref)`                       | 执行一个 Mutation 或重新拉取一个 Query。变更失败会阻止其后的动作         |
+| `@Name(args)`                     | 自定义动作。发送带 `type: "Name"` 和 `params` 的事件                     |
+
+`@ToAssistant` 的 `context` 在 `params.context` 中原样到达宿主：
+
+```text
+approveBtn = Button("Approve", @ToAssistant("Approve this order", {orderId: 42}))
+```
+
+每个事件携带其动作执行时刻的表单状态。
+
+### 非法动作
+
+参数非法的动作被跳过，其余动作照常执行。执行后失败的变更会阻止其后的动作。自定义动作只要有任何一个参数非法——无论必填还是可选——就是空操作，不会回退到默认值。
+
+只有程序中写出的 `@Name(...)` 调用才会成为自定义动作。形状像动作的对象、`$variable` 或查询行，永远不会以动作的身份到达宿主。
+
+### 受限动作槽位
+
+prop 可以只接受部分动作。提示词会把它连同动作名一起打印：
+
+```text
+ShareButton(label: string, share: @CopyToClipboard | @OpenUrl)
+```
+
+在 JSON Schema 中，该 prop 是指向动作名的 `$ref` 组成的 `anyOf`。接受任意动作的 prop 是 `{"$ref": "#/$defs/ActionExpression"}`。在 1.0 中，这种限制只影响提示词和 schema，运行时该槽位接受任何动作。
+
+参见 [动作](/docs/openui-lang/actions)。
+
+## 存储消息
+
+宿主把响应存为文本，附带以 `]]>openui:` 开头的标记行。模型从不写出也看不到这些标记。
+
+```text
+]]>openui:content?library=support%401.2.0
+root = Card([title])
+title = TextContent("Order 42")
+]]>openui:context
+{"formState":{"note":"rush"}}
+]]>openui:end
+```
+
+| 行                  | 含义                                               |
+| ------------------- | -------------------------------------------------- |
+| `]]>openui:content` | 开始程序正文，或带围栏程序的散文                   |
+| `]]>openui:context` | 开始宿主数据，例如表单状态。通常是 JSON            |
+| `]]>openui:end`     | 流已结束                                           |
+
+行中间出现的 `]]>openui:content` 标记会先移到独立的一行。其他标记只有出现在行首才算数。有多个 `content` 部分时，最后一个生效。没有标记的文本就是内容。宿主未把流标记为已结束时，`end` 不存在；没有它消息仍能渲染。参见 [消息协议](/docs/openui-lang/message-protocol)。
+
+## 错误码
+
+| 代码                | 含义                                                     | 结果                                |
+| ------------------- | -------------------------------------------------------- | ----------------------------------- |
+| `unknown-component` | 组件不在库中                                             | 组件被丢弃                          |
+| `missing-required`  | 必填 prop 或参数缺失                                     | 有默认值则用默认值，否则丢弃        |
+| `null-required`     | 必填 prop 或参数为 `null`                                | 与 `missing-required` 相同          |
+| `type-mismatch`     | 类型、枚举值错误，或组件专用槽位中的数据非法             | 有默认值则用默认值，否则丢弃        |
+| `excess-args`       | 参数多于 props 或形参                                    | 多余的丢弃，仍渲染                  |
+| `inline-reserved`   | `Query` 或 `Mutation` 被内联使用                         | 求值为空                            |
+| `unknown-function`  | `@Name` 不是内置函数、动作或库函数                       | 调用为 `null`，语句保留             |
+| `no-root`           | 没有可用入口                                             | 警告并回退，或致命错误              |
+| `parse-failed`      | 文本中没有任何语句                                       | 致命错误                            |
+| `runtime-error`     | 求值或函数调用失败                                       | 该 prop 或调用为 `null`             |
+
+`unknown-function` 和 `no-root` 是 1.0 新增的。查询、变更和渲染错误与 [Renderer](/docs/openui-lang/renderer) 文档中一致。
+
+`severity: "warning"` 的错误没有阻止页面渲染。目前只有 `no-root` 回退属于这一类。把错误回传给模型时，跳过 warning 级别。
+
+## 提示词功能开关
+
+开关与 v0.5 相同，外加 `builtinFunctions`。它让库在没有启用 `toolCalls` 或 `bindings` 时也列出内置函数。库自己的函数和动作始终会列出。参见 [系统提示词](/docs/openui-lang/system-prompts)。
+
+## 流式传输
+
+前向引用和提升与 v0.5 相同。流结束时，结果等价于对完整文本的一次解析：语句、入口、错误和状态默认值。

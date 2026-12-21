@@ -1,0 +1,118 @@
+---
+title: "Google Docs"
+description: "连接 Google Docs，让 OpenSRE 将事件报告写入你的 Google Drive"
+---
+
+## 概览
+
+让 OpenSRE 将事件调查结果以排版好的 Google Docs 文档写入 Google Drive——为事件建立一份持久、可分享的记录，并关联到团队现有的 Drive 文件夹。
+
+## 环境搭建方案
+
+Google Docs 托管于 Google API，没有本地 Docker 环境。你需要一个 Google Cloud 项目、一个服务账号（service account）JSON 密钥，以及一个该账号可编辑的 Drive 文件夹。
+
+### 搭建
+
+1. 在 [Google Cloud Console](https://console.cloud.google.com/) 中创建或选择一个项目。
+2. 启用 **Google Drive API** 和 **Google Docs API**。
+3. 创建一个服务账号（例如 `opensre-docs`），无需分配角色。
+4. 添加一个 JSON 密钥，并将其下载到本仓库**之外**的路径。
+5. 在 Google Drive 中为 OpenSRE 报告创建一个文件夹（或选择现有文件夹）。
+6. 将该文件夹共享给服务账号邮箱（`opensre-docs@<project>.iam.gserviceaccount.com`），权限为 **Editor**（编辑者）。
+7. 从 Drive URL 中复制文件夹 ID：`https://drive.google.com/drive/folders/<folder-id>`。
+
+### 凭据
+
+| 变量 | 是否必填 | 说明 |
+| --- | --- | --- |
+| `GOOGLE_CREDENTIALS_FILE` | 是 | 服务账号 JSON 密钥的绝对路径 |
+| `GOOGLE_DRIVE_FOLDER_ID` | 是 | 用于创建报告的 Drive 文件夹 ID |
+
+身份验证仅使用**服务账号**（Docs + Drive API 权限范围），不使用终端用户 OAuth。
+
+### 清理
+
+```bash
+opensre integrations remove google_docs
+```
+
+然后：
+
+1. 取消该 Drive 文件夹与服务账号的共享（如果该文件夹仅为 OpenSRE 而创建，也可直接删除）。
+2. 在 Google Cloud Console 中删除服务账号密钥（如果没有其他地方使用该服务账号，可一并删除）。
+3. 从磁盘上删除该 JSON 文件。
+
+## 设置
+
+### 方式 1：交互式 CLI
+
+```bash
+opensre integrations setup google_docs
+```
+
+按提示输入凭据文件路径和文件夹 ID。配置在保存前会先验证 Drive 访问权限。
+
+### 方式 2：环境变量
+
+添加到你的 `.env`：
+
+```bash
+GOOGLE_CREDENTIALS_FILE=/path/to/service-account.json
+GOOGLE_DRIVE_FOLDER_ID=your-google-drive-folder-id
+```
+
+### 方式 3：持久化存储
+
+```json
+{
+  "version": 1,
+  "integrations": [
+    {
+      "id": "google-docs-prod",
+      "service": "google_docs",
+      "status": "active",
+      "credentials": {
+        "credentials_file": "/path/to/service-account.json",
+        "folder_id": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgVE2upms"
+      }
+    }
+  ]
+}
+```
+
+## 工具
+
+| 工具 | 功能说明 |
+| --- | --- |
+| `create_google_docs_incident_report` | 在已配置的 Drive 文件夹中创建 Google Docs 文档，并写入事件 / 复盘（postmortem）内容。可选将该文档共享出去（`reader` / `writer` / `owner`）。 |
+
+## 验证
+
+```bash
+opensre integrations verify google_docs
+```
+
+预期输出：
+
+```
+Service: google_docs
+Status: passed
+Detail: Connected to Drive folder 1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgVE2upms (3 items in folder)
+```
+
+验证过程会探测对已配置文件夹的 Drive 访问权限。
+
+## 故障排查
+
+| 现象 | 解决方法 |
+| --- | --- |
+| **凭据文件未找到** | 检查 `GOOGLE_CREDENTIALS_FILE` 中的路径——请使用绝对路径 |
+| **403 Forbidden** | 尚未以 Editor 权限将服务账号添加到该 Drive 文件夹 |
+| **Drive API 未启用** | 在你的 Google Cloud 项目中启用 **Google Drive API** 和 **Google Docs API** |
+| **文件夹未找到** | 确认文件夹 ID 正确，且服务账号拥有访问权限 |
+
+## 安全
+
+- 将服务账号 JSON 文件保存在仓库之外——并将其加入 `.gitignore`。
+- 仅向服务账号授予其所需特定 Drive 文件夹的访问权限。
+- 定期通过 Google Cloud Console 轮换服务账号密钥。

@@ -1,28 +1,25 @@
 ---
 title: "Windmill"
-description: "Open-source developer platform."
+description: "开源的开发者平台。"
 og:
   description: "Build workflows on Coolify with Windmill for scripts, flows, UIs, and developer-centric workflow automation with TypeScript/Python."
 category: "开发工具"
 icon: "/docs-cn/coolify/images/services/windmill-logo.svg"
-disabled: true
 ---
-
-<Callout type="error" title="SERVICE TEMPORARILY DISABLED">
-
-This service's one-click templates are temporarily disabled in Coolify because of the PHP security vulnerabilities **CVE-2026-109618** and **CVE-2026-109619**. New deployments from the service catalog are unavailable while patched container images are verified.
-
-See the [PHP security advisory](/knowledge-base/php-security-advisory-2026) for guidance on existing deployments and [the template disablement PR](https://github.com/coollabsio/coolify/pull/12268) for details and updates.
-
-</Callout>
 
 <ZoomImage src="https://raw.githubusercontent.com/windmill-labs/windmill/main/imgs/windmill-banner.png" alt="Windmill" />
 
-## What is Windmill?
+## Windmill 是什么？
 
-Windmill is an open-source developer platform to power your entire infra and turn scripts into webhooks, workflows and UIs. Fastest workflow engine (13x vs Airflow). Open-source alternative to Retool and Temporal.
+Windmill 是一个开源的开发者平台，可为你的整个基础设施提供动力，并把脚本转化为 webhook、工作流和 UI。它是最快的工作流引擎（比 Airflow 快 13 倍），也是 Retool 与 Temporal 的开源替代品。
 
-## Screenshots
+## 注意事项
+
+新服务使用稳定的 Windmill `1.875.0` 镜像，而非 `main`。各个 worker 会依次启动，且模板不会把 Docker socket 挂载进 worker。
+
+已有服务保留其原有的 Compose 文件和镜像。
+
+## 截图
 
 <ZoomImage src="https://raw.githubusercontent.com/windmill-labs/windmill/main/imgs/windmill-editor.png" alt="Windmill Preview" />
 
@@ -30,7 +27,7 @@ Windmill is an open-source developer platform to power your entire infra and tur
 
 <ZoomImage src="https://raw.githubusercontent.com/windmill-labs/windmill/main/imgs/windmill-flow.png" alt="Windmill Preview 3" />
 
-## Links
+## 相关链接
 
-- [Official Website](https://windmill.dev)
+- [官方网站](https://windmill.dev)
 - [GitHub](https://github.com/windmill-labs/windmill)

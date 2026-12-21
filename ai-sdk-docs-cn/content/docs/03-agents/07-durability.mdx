@@ -1,0 +1,120 @@
+---
+title: 持久化
+description: 跨故障、长时间等待与客户端断开保留智能体的执行进度。
+---
+
+# Durability
+
+智能体循环（agent loop）在模型调用与工具执行之间交替进行。默认情况下，[`ToolLoopAgent`](/docs/agents/building-agents)，或使用 [`generateText`](/docs/reference/ai-sdk-core/generate-text)、[`streamText`](/docs/reference/ai-sdk-core/stream-text) 构建的循环，都运行在启动它的进程之中。如果该进程退出，应用必须自行恢复被中断的工作。
+
+**持久化执行**（durable execution）在进程之外记录进度。持久化运行时会为模型结果和工具结果做检查点记录（checkpoint），并在故障发生后利用这些记录恢复执行。它为智能体循环增加了恢复能力，而不会让模型的决策变得确定性。
+
+## 持久化带来的能力
+
+### 从已完成的步骤恢复
+
+设想一个智能体：它先检索商品目录，然后预订一件商品，最后写入一份摘要。如果 worker 在摘要完成之前崩溃，持久化运行时可以复用已做检查点的检索与预订结果，而不必重复整个循环。
+
+复用已提交（committed）的模型结果，可以避免为同一个已完成的模型步骤再次付费。复用已提交的工具结果，可以避免重复执行已经记录过的副作用。在**结果提交之前**被中断的工作仍可能重新执行；持久化并不提供恰好一次（exactly-once）保证。
+
+### 在进程与请求边界之间存活
+
+执行历史可以在 worker 崩溃、兼容的重新部署以及 HTTP 连接丢失之后保留下来。接替的 worker 可以从已保存的进度继续这次运行。HTTP 请求超时也不必取消智能体。
+
+这并不会移除模型、工具或运行级别的超时。运行时会对未完成的工作应用其配置的重试与失败策略。对正在执行中的智能体代码的改动可能需要版本化或迁移。
+
+### 等待人工审批
+
+工具审批门（approval gate）可以把一次运行挂起数小时甚至数天。运行时会持久化待处理的工具调用并等待外部决策，而无需在整个等待期间一直占用一个 HTTP 请求或阻塞一个 worker 线程。
+
+在持久化集成中，`toolApproval` 或工具的 `needsApproval` 规则会变成一个被持久化的审批门。在获得授权的审批者批准或拒绝该调用之后，智能体会从这个边界继续执行。请根据应用的审批时间窗口配置审批超时与保留期限。
+
+### 重新连接聊天界面
+
+[`useChat`](/docs/ai-sdk-ui/chatbot) 管理浏览器中的对话，它并不是持久化执行引擎。持久化传输层（transport）把它连接到一次独立于页面存在的运行。
+
+在刷新或连接断开之后，浏览器可以重新连接到同一次运行，并从已保存的游标（cursor）开始消费保留的流事件。请把聊天 ID、消息列表和传输层游标一起持久化。不完整的助手消息必须保持其标识，这样恢复后的分块才能追加到该消息上，而不是创建一条重复消息。
+
+持久化执行历史与 UI 流事件的保留是两个独立的关注点。如果流事件已经过期，应从权威的对话状态中恢复，而不是假设流仍然可以重放。
+
+## 持久化方案
+
+AI SDK 生态提供了与不同执行运行时的集成：
+
+| 方案                                                                               | 智能体集成                                                                                                                                                                  | 运行时与托管                                                                                          |
+| ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `@ai-sdk/workflow` 提供的 [WorkflowAgent](/docs/agents/workflow-agent)             | 具备工作流感知能力的智能体，提供持久的模型调用、工具步骤、审批与流式。使用 `WorkflowChatTransport` 实现 `useChat` 重连。                                                       | Workflow DevKit（`workflow`），包含工作流函数与持久化步骤函数。需选择受支持的部署后端。                   |
+| [Azure Durable Task](/docs/agents/azure-durable-task)（`ai-sdk-azure-durable-task`） | 使用 `attachDurability` 包装 `ToolLoopAgent`，或定义一个 `DurableTaskAgent`。在 worker 上执行 AI SDK 的 `generateText` 与 `streamText`；通过 `DurableChatTransport` 连接 `useChat`。 | Azure Durable Task Scheduler 或其本地模拟器，外加一个独立的长驻 Node.js worker。Node.js web 路由仅作为客户端。 |
+| [eve](/docs/agents/eve)                                                            | 基于 AI SDK 的智能体框架，提供持久化运行、检查点、审批与聊天通道。                                                                                                            | 面向持久化、长时间运行工作的生产级智能体框架。参见其部署文档。                                            |
+
+使用 Workflow DevKit 时，请用 `'use step'` 标记工具执行函数，使其获得持久化步骤语义。普通的内存中工具函数不会仅仅因为智能体运行在工作流内部就自动获得这些保证。
+
+使用 Azure Durable Task 扩展时，原生工具默认作为持久化活动（activity）执行。该扩展提供了独立的检查点机制、重试策略、持久化决策存储和流适配器。包装一个智能体返回的是一个新的持久化智能体；它并不会让对原始实例的调用变得持久化。
+
+Azure 扩展已在 npm 上发布为 `ai-sdk-azure-durable-task`，目前处于公开预览（public preview）阶段。包装现有智能体时，如果存在公开的 `ToolLoopAgent.settings` getter，`attachDurability` 会从中继承受支持的设置。较早的 AI SDK 版本则需要显式传入原始设置。[Azure Durable Task 指南](/cookbook/guides/durable-agent-dts#改为包装现有的-toolloopagent)展示了这两种情况。
+
+这些集成并非对所有原生智能体选项或结果形态都是开箱即用的替代品。在选择之前，请比较受支持的设置、部署要求、状态存储与流式行为。
+
+下面的定义示例展示了两种集成方式。Azure 示例需要带有公开 `ToolLoopAgent.settings` getter 的 AI SDK 版本；否则请按上文所述显式传入原始设置。
+
+<table>
+  <thead>
+    <tr>
+      <th>Azure Durable Task</th>
+      <th>WorkflowAgent</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+
+```ts
+import { ToolLoopAgent } from 'ai';
+import { attachDurability } from 'ai-sdk-azure-durable-task';
+
+const nativeAgent = new ToolLoopAgent({
+  model: 'openai/gpt-4.1-mini',
+});
+const agent = attachDurability(nativeAgent, {
+  name: 'assistant',
+});
+```
+
+      </td>
+      <td>
+
+```ts
+import { WorkflowAgent } from '@ai-sdk/workflow';
+
+export async function chat(prompt: string) {
+  'use workflow';
+  const agent = new WorkflowAgent({
+    model: 'openai/gpt-4.1-mini',
+  });
+  return agent.generate({ prompt });
+}
+```
+
+      </td>
+    </tr>
+
+  </tbody>
+</table>
+
+将返回的 Azure 智能体注册到 worker 上，并通过持久化客户端调用它。WorkflowAgent 函数则通过 Workflow 运行时启动。[Azure Durable Task 参考](/docs/agents/azure-durable-task)与 [WorkflowAgent 参考](/docs/agents/workflow-agent)解释了这些接线方式；[Next.js cookbook](/cookbook/guides/durable-agent-dts) 则用共享的 PostgreSQL 历史、Redis 流和审批构建了一个完整的聊天应用。
+
+## 为恢复而设计
+
+- **让外部变更具备幂等性**。被打断的活动在重试或 worker 恢复之后可能再次执行。请使用下游服务的幂等机制。Durable Task 扩展为持久化工具提供了 `options.durable.idempotencyKey`。
+- **让重放代码保持确定性**。把模型调用和外部 I/O 放进运行时的持久化步骤或活动中，而不是放在没有做检查点的编排代码里。
+- **持久化应用状态**。对话历史、待决决策和 UI 事件都需要与你的部署和保留需求相匹配的存储。
+- **在每个边界上都做授权**。运行 ID 或审批令牌不能替代用户认证、归属检查或审批者权限。
+- **测试中断场景**。在把恢复能力用于生产之前，先重启一个 worker、断开一个流，并在重启之后批准一个被搁置的工具调用。
+
+## 下一步
+
+- [探索 Azure Durable Task API](/docs/agents/azure-durable-task)
+- [使用 Azure Durable Task Scheduler 构建持久化智能体](/cookbook/guides/durable-agent-dts)
+- [使用 WorkflowAgent 构建智能体](/docs/agents/workflow-agent)
+- [了解智能体循环控制](/docs/agents/loop-control)
+

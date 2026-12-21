@@ -18,7 +18,7 @@ Trigger 是一个面向 TypeScript 的开源后台任务（Background Jobs）框
 Trigger.dev 在 Coolify 中提供两种部署配置：
 
 ### Trigger.dev（默认）
-- **数据库：** 内置 PostgreSQL
+- **数据库**： 内置 PostgreSQL
 - **适用场景：** 使用托管数据库的标准部署
 - **组件：**
   - Trigger.dev 容器
@@ -26,11 +26,19 @@ Trigger.dev 在 Coolify 中提供两种部署配置：
   - 自动完成数据库配置与健康检查
 
 ### Trigger.dev（外接数据库）
-- **数据库：** 外部（由用户提供）
+- **数据库**： 外部（由用户提供）
 - **适用场景：** 已有数据库基础设施或需要自定义数据库配置的高级部署
 - **组件：**
   - Trigger.dev 容器
   - 需要 `DATABASE_URL` 环境变量指向你的外部数据库
+
+## 升级到 Trigger.dev v4.8
+
+新建的服务使用 Trigger.dev v4.8.5，搭配 ClickHouse 26.2。现有服务会保留其原有镜像，直到你在 **Configuration > General > Edit Compose File**（配置 > 常规 > 编辑 Compose 文件）中修改它。
+
+Trigger.dev v4.8.5 需要 ClickHouse 26.2。其数据库迁移在 ClickHouse 25.8 上会失败。在更换 Trigger.dev 镜像时，请一并把 ClickHouse 镜像更换为 26.2。
+
+参见[官方 Docker 自托管指南](https://trigger.dev/docs/self-hosting/docker?utm_source=coolify.io)。
 
 ## 相关链接
 

@@ -34,7 +34,7 @@ const schema = (coordinate: string) => getApiPageProps(model, coordinate) as Api
 const md = (coordinate: string) => renderApiPageMarkdown(getApiPageProps(model, coordinate));
 
 before(async () => {
-  model = await buildApiModel({ collection: "fidelity", label: "fidelity.yaml", spec: FIXTURE });
+  model = await buildApiModel({ collection: "fidelity", label: "fidelity.yaml", spec: FIXTURE, schemaPages: true });
 });
 
 function inlineSpec(paths: string, components = ""): string {
@@ -65,6 +65,7 @@ describe("request body: required and description", () => {
 
   test("an explicit `required: false` is carried, not dropped", async () => {
     const m = await buildApiModel({
+      schemaPages: true,
       collection: "optional-body",
       spec: inlineSpec(`  /notes:
     post:
@@ -80,25 +81,26 @@ describe("request body: required and description", () => {
     const page = getApiPageProps(m, "addNote") as ApiOperationPage;
     assert.equal(page.bodyRequired, false);
     assert.equal("bodyDescription" in page, false);
-    assert.match(renderApiPageMarkdown(page), /## Request body\n\n_Optional\._\n\n- `addNote\.text`/);
+    assert.match(renderApiPageMarkdown(page), /## Request body\n\n_Optional\._\n\n- `text` \(`addNote\.text`;/);
   });
 
   test("Markdown states required-ness and the description under the body heading", () => {
     const out = md("createWidget");
     assert.match(
       out,
-      /## Request body\n\n_Required\._\n\nThe widget to create\. Names must be \*\*unique\*\* within an account\.\n\nSee \[naming rules\]\(https:\/\/example\.com\/naming\) for details\.\n\n- `createWidget\.name` \(string, required\)/,
+      /## Request body\n\n_Required\._\n\nThe widget to create\. Names must be \*\*unique\*\* within an account\.\n\nSee \[naming rules\]\(https:\/\/example\.com\/naming\) for details\.\n\n- `name` \(`createWidget\.name`; string, required\)/,
     );
   });
 
   test("Markdown for a body with neither is unchanged: no required line, no description", () => {
     const out = md("updateWidget");
-    assert.match(out, /## Request body\n\n- `updateWidget\.name` \(string, optional\)/);
+    assert.match(out, /## Request body\n\n- `name` \(`updateWidget\.name`; string, optional\)/);
     assert.doesNotMatch(out, /_Required\._|_Optional\._/);
   });
 
   test("a described union body and a field-less body keep their facts in Markdown", async () => {
     const m = await buildApiModel({
+      schemaPages: true,
       collection: "meta-bodies",
       spec: inlineSpec(`  /pets:
     post:
@@ -130,9 +132,9 @@ describe("request body: required and description", () => {
     Dog: { type: object, properties: { barks: { type: boolean } } }`),
     });
     const union = renderApiPageMarkdown(getApiPageProps(m, "addPet"));
-    assert.match(union, /## Request body\n\n_Required\._\n\nA cat or a dog\.\n\nOne of:/);
+    assert.match(union, /## Request body\n\n_Required\._\n\nA cat or a dog\.\n\nOne of the following:/);
     const blob = renderApiPageMarkdown(getApiPageProps(m, "putBlob"));
-    assert.match(blob, /## Request body\n\n_Required\._\n\nThe raw bytes\.\n/);
+    assert.match(blob, /## Request body \(application\/octet-stream\)\n\n_Required\._\n\nThe raw bytes\.\n\nType: `string`\n\n- format: `binary`/);
   });
 });
 
@@ -172,7 +174,7 @@ describe("responses: every media type renders", () => {
   });
 
   test("the build no longer warns about multiple response media types", async () => {
-    const { diagnostics } = await parseOpenApi({ collection: "fidelity", spec: FIXTURE, label: "fidelity.yaml" });
+    const { diagnostics } = await parseOpenApi({ collection: "fidelity", spec: FIXTURE, label: "fidelity.yaml", schemaPages: true });
     assert.deepEqual(
       diagnostics.filter((d) => /media type/i.test(d.message)),
       [],
@@ -193,13 +195,13 @@ describe("responses: every media type renders", () => {
     const ok = out.slice(out.indexOf("### 200"), out.indexOf("### 404"));
     assert.match(
       ok,
-      /^### 200\n\nEvery widget, as JSON or CSV\.\n\n#### Body \(application\/json\)\n\n- `exportWidgets\.response\.200\.widgets`/,
+      /^### 200\n\nEvery widget, as JSON or CSV\.\n\n#### Body \(application\/json\)\n\n- `widgets` \(`exportWidgets\.response\.200\.widgets`;/,
     );
     assert.ok(
       ok.indexOf("#### Body (application/json)") < ok.indexOf("#### Body (text/csv)"),
       "primary before additional",
     );
-    assert.match(ok, /#### Body \(text\/csv\)\n\n- `exportWidgets\.response\.200\.text-csv\.id` \(string, optional\) — Widget ID column\./);
+    assert.match(ok, /#### Body \(text\/csv\)\n\n- `id` \(`exportWidgets\.response\.200\.text-csv\.id`; string, optional\) — Widget ID column\./);
     assert.match(ok, /##### Example\n\n```json\n\{\n  "widgets"/);
     assert.match(ok, /##### Example\n\n```text\nid,name\nwgt_1,Gear\n/);
     assert.doesNotMatch(ok, /^#### Example$/m, "single-media example heading is not used");
@@ -260,7 +262,7 @@ ${content(order)}`);
   });
 
   test("both render, with distinct citable coordinates, on the request and the response", async () => {
-    const m = await buildApiModel({ collection: "tokens", spec: spec(TYPES) });
+    const m = await buildApiModel({ collection: "tokens", spec: spec(TYPES), schemaPages: true });
     const page = getApiPageProps(m, "putThing") as ApiOperationPage;
     const media = page.responses[0]!.additionalMedia!;
     const bodies = page.additionalBodies!;
@@ -279,7 +281,7 @@ ${content(order)}`);
 
   test("the tokens do not depend on declaration order", async () => {
     const coords = async (order: string[], collection: string) => {
-      const page = getApiPageProps(await buildApiModel({ collection, spec: spec(order) }), "putThing") as ApiOperationPage;
+      const page = getApiPageProps(await buildApiModel({ collection, spec: spec(order), schemaPages: true }), "putThing") as ApiOperationPage;
       return [
         ...page.responses[0]!.additionalMedia!.map((b) => b.fields[0]!.coordinate),
         ...page.additionalBodies!.map((b) => b.fields[0]!.coordinate),
@@ -321,7 +323,7 @@ describe("media tokens never reuse a primary field's name", () => {
   });
 
   test("the build succeeds and both keep distinct, citable coordinates", async () => {
-    const m = await buildApiModel({ collection: "claimed", spec });
+    const m = await buildApiModel({ collection: "claimed", spec, schemaPages: true });
     const page = getApiPageProps(m, "exportThings") as ApiOperationPage;
     const cited = new Set(getApiFieldCitations(m).map((c) => c.coordinate));
 
@@ -370,11 +372,11 @@ describe("anonymous union branches get readable labels", () => {
   });
 
   test("Markdown shows the new labels, never unknown", () => {
-    assert.match(md("Shape"), /One of:\n\n- `object`\n- `string`\n- `Legacy shape`\n- `integer`\n- `Option 5`\n/);
-    assert.match(md("Level"), /Any of:\n\n- `integer`\n- `number`\n- `string \| null`\n/);
+    assert.match(md("Shape"), /One of the following:\n\n- `object`\n  - `radius` \(.*\n  - `label` \(.*\n- `string`: one of `"small"`, `"medium"`, `"large"`\n- `Legacy shape`\n- `integer`\n- `Option 5`\n/);
+    assert.match(md("Level"), /Any of the following:\n\n- `integer`: one of `1`, `2`\n- `number`: one of `1`, `2.5`\n- `string \| null`: one of `"low"`, `null`\n/);
     assert.match(
       md("getShape"),
-      /- one of: `object`, `string`, `Legacy shape`, `integer`, `Option 5`/,
+      /- one of the following:\n    - `object`\n      - `radius` \(.*\n      - `label` \(.*\n    - `string`: one of `"small"`, `"medium"`, `"large"`\n    - `Legacy shape`\n    - `integer`\n    - `Option 5`\n/,
     );
     for (const coordinate of ["Shape", "Level", "getShape"]) {
       assert.doesNotMatch(md(coordinate), /`unknown`/);
@@ -385,6 +387,7 @@ describe("anonymous union branches get readable labels", () => {
     // The shapes behind every `unknown` branch in a large public API schema,
     // plus typed branches whose labels must not change.
     const m = await buildApiModel({
+      schemaPages: true,
       collection: "shapes",
       spec: inlineSpec(`  /lists:
     get:

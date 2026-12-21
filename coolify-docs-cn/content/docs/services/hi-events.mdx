@@ -1,0 +1,45 @@
+---
+title: "Hi.Events"
+description: "开源的活动管理与售票平台。"
+category: "商业"
+icon: "/docs-cn/coolify/images/services/hi-events-logo.svg"
+---
+
+# Hi.Events
+
+<ZoomImage src="/docs-cn/coolify/images/services/hi-events-logo.svg" alt="Hi.Events logo" />
+
+## Hi.Events 是什么？
+
+Hi.Events 是一个开源平台，用于销售门票并管理会议、音乐会、音乐节等活动。组织者可以掌控自己的品牌、结账流程与客户数据。
+
+- 付费、免费、捐赠和分级门票，支持附加项与优惠码
+- 打款到你自己的 Stripe 账户，支持税费、手续费、发票与退款
+- 支持用手机摄像头或 USB 扫描器签到，并提供 PDF 门票
+- 团队角色、多个组织者、REST API 与 webhook
+
+## 部署前须知
+
+<Callout type="warning" title="使用 HTTPS 域名">
+
+Hi.Events 总是将登录 cookie 设置为 `Secure`。在纯 HTTP 域名上，登录会失败。
+
+</Callout>
+
+Coolify 模板运行 Hi.Events 一体化（all-in-one）镜像，并附带 PostgreSQL 数据库与 Redis。Coolify v4.7.9 使用 `daveearley/hi.events-all-in-one:v2.2.0`，它[提供适用于 AMD64 与 ARM64 的 Linux 镜像](https://hub.docker.com/r/daveearley/hi.events-all-in-one/tags)。
+
+## 环境变量
+
+| 变量 | 默认值 | 说明 |
+| :--- | :--- | :--- |
+| `APP_DISABLE_REGISTRATION` | `false` | 设为 `true` 可阻止新用户注册，例如在创建你自己的账户之后。 |
+| `MAIL_MAILER` | `log` | 使用 `log` 时，Hi.Events 会把邮件写入日志而不实际发送。将其设为 `smtp` 并填写 `MAIL_*` 变量即可发送邮件。 |
+| `MAIL_FROM_ADDRESS` | `noreply@example.com` | 邮件的发件人地址。 |
+| `STRIPE_PUBLIC_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | 空 | Stripe 密钥。填写后即可销售付费门票。 |
+| `APP_SAAS_MODE_ENABLED` | `false` | 将 Hi.Events 作为面向其他组织者的平台运行，并收取 Stripe 应用费（application fee）。 |
+
+## 相关链接
+
+- [官方网站](https://hi.events/?utm_source=coolify.io)
+- [文档](https://hi.events/docs?utm_source=coolify.io)
+- [GitHub](https://github.com/HiEventsDev/Hi.Events?utm_source=coolify.io)

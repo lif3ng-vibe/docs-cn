@@ -1,0 +1,44 @@
+---
+title: "结构化文件读取"
+description: "询问工作流定义了多少个 job 或某个配置段包含什么，答案来自解析器"
+---
+
+## 概述
+
+"这个工作流定义了多少个 job"这类问题有精确答案，而在 Shell 里很容易搞错：搜索缩进的键也会匹配到 `steps`、`env` 与 `permissions`，而只读长文件的前 200 行会漏掉其后的一切。OpenSRE 改用解析器读取 YAML、JSON 与 TOML 文件，因此数出来是多少就是多少。
+
+在交互式 Shell（`opensre`）中提问：
+
+```
+How many top-level jobs does .github/workflows/ci.yml define?
+What triggers .github/workflows/codeql.yml?
+How many dependencies are declared in pyproject.toml?
+```
+
+## 返回内容
+
+回答为一句话，给出数量与条目名称：
+
+```
+7 entries under `jobs` in .github/workflows/ci.yml: quality-static,
+quality-typecheck, test, coverage-report, session-store-locked,
+package-preflight, ci-gate
+```
+
+可以用点分路径指向文件的一部分，例如 `project.dependencies` 或 `jobs.test`。省略该路径则指文件的顶层。
+
+## 它不做的事
+
+它只报告名称与数量，绝不报告值。配置文件中可能存有 token，因此文件内的任何内容都不会被回显到会话记录中。需要某个值时，请用 Shell 命令读取。
+
+它能读取 `.yml`、`.yaml`、`.json` 与 `.toml`。其他任何内容——包括文本与代码——都请交给 Shell 命令处理。
+
+## 工作流文件与 `on` 这个词
+
+YAML 会把单独出现的 `on`、`off`、`yes` 与 `no` 当作 true 或 false。GitHub 工作流的触发器位于 `on:` 之下，因此朴素的读取会把该键报告为 `True`，还可能把两个拼写不同的键合并成一个。OpenSRE 会按文件原有的拼写保留键名，因此 `on` 既会被列出，也可以按名称访问。
+
+## 当答案不在时
+
+- 解析失败的路径会说明是哪种格式失败，而不会暴露解析器内部细节。
+- 文件中不存在的键会被如实告知，而不是猜测一个数字。
+- 统计目录中的文件不属于此工具的职责：请使用 Shell 命令。

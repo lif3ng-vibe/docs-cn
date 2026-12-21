@@ -1,0 +1,79 @@
+---
+title: 自定义组件
+description: 编写你自己的 Astro 组件并在 MDX 页面中使用，带不带脚本皆可。
+aiGenerated: true
+sidebar:
+  order: 6
+---
+
+当[组件目录](/components)里找不到合适的组件时，就自己写一个。Nimbus 组件就是你仓库里一个普通的 Astro 组件；本页介绍如何让它在 MDX 中可用，以及如何为它添加行为。假设你已读过 [Markdown 与 MDX](/writing/markdown-and-mdx)。
+
+## 编写组件
+
+把它放进 `src/components/`，用 Tailwind 类名与站点的设计令牌来写样式，这样它在浅色与深色模式下都会跟随主题：
+
+```astro title="src/components/Stat.astro"
+---
+interface Props {
+  label: string;
+  value: string;
+}
+const { label, value } = Astro.props;
+---
+
+<div class="my-4 rounded-lg border border-border bg-card p-4">
+  <p class="text-sm text-muted-foreground">{label}</p>
+  <p class="text-2xl font-semibold text-foreground">{value}</p>
+</div>
+```
+
+## 在 MDX 中使用
+
+在使用它的页面顶部导入：
+
+```mdx title="src/content/docs/limits.mdx"
+import Stat from "@/components/Stat.astro";
+
+<Stat label="Requests a minute" value="1,000" />
+```
+
+或者在 `src/components.ts` 中注册它，让每个页面无需导入即可使用：
+
+```ts title="src/components.ts"
+import Stat from "./components/Stat.astro";
+
+export const components = {
+  // …the components already listed
+  Stat,
+};
+```
+
+构建会检查 MDX 里的每一个大写开头的标签。既未导入也未注册的标签会让构建失败并报出文件与行号，而不是被当作纯文本渲染。
+
+## 赋予行为
+
+组件里的脚本在每次页面加载时只运行一次。Nimbus 站点切换页面时不会整页刷新，因此请用 `@cloudflare/nimbus-docs/client` 提供的 `mount` 来初始化组件：它会在每个页面上对每个匹配元素运行你的代码，并在读者离开时完成清理：
+
+```astro title="src/components/Counter.astro"
+<button type="button" data-counter>Clicked 0 times</button>
+
+<script>
+  import { mount } from "@cloudflare/nimbus-docs/client";
+
+  mount("[data-counter]", (button) => {
+    let count = 0;
+    const onClick = () => {
+      count += 1;
+      button.textContent = `Clicked ${count} times`;
+    };
+    button.addEventListener("click", onClick);
+    return () => button.removeEventListener("click", onClick);
+  });
+</script>
+```
+
+要做交互式图表，请从现成的图表组件入手；参见[图表与交互式内容](/writing/interactive-content)。
+
+## 分享组件
+
+别的站点也可能用到的组件应放进注册表，由 `nimbus-docs add` 以文件形式安装。[注册表](/registry)描述了它的格式。

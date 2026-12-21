@@ -93,7 +93,7 @@ npx @ai-sdk/codemod v7/rename-system-to-instructions src/
 | `rename-experimental-on-tool-call-start-to-on-tool-execution-start` | 将 `experimental_onToolCallStart` 重命名为 `onToolExecutionStart`                                   |
 | `rename-experimental-on-tool-call-finish-to-on-tool-execution-end`  | 将 `experimental_onToolCallFinish` 重命名为 `onToolExecutionEnd`                                    |
 | `rename-experimental-context-to-context`                            | 将工具回调的 `experimental_context` 访问重命名为 `context`                                          |
-| `rename-google-generative-ai-to-google`                             | 将包含 `GoogleGenerativeAI` 的 Google 提供商类型、类与函数重命名为 `Google`                          |
+| `rename-google-generative-ai-to-google`                             | 将 Google 具名导入和再导出迁移到新 API 名称，同时把本地名称与导出名称保留为别名                      |
 | `replace-image-message-part-with-file`                              | 将图像消息部分替换为使用 `mediaType: 'image'` 的文件部分                                             |
 
 ## 所有包
@@ -1800,6 +1800,8 @@ console.log(result.usage.inputTokenDetails.cacheWriteTokens);
 `@ai-sdk/google` 中每个包含 `GoogleGenerativeAI` 的类型、类和函数都已重命名为直接使用 `Google`——例如 `createGoogleGenerativeAI` → `createGoogle`、`GoogleGenerativeAIProvider` → `GoogleProvider`。
 
 旧名称仍作为已弃用的别名可用，但如果你当前引用了它们，应迁移到新名称。
+
+`rename-google-generative-ai-to-google` codemod 会把具名导入和直接再导出更新为新 API 名称。它将本地绑定名和应用的导出名保留为别名，因此包装层、属性名和被遮蔽的变量仍能正常工作。命名空间成员访问保持不变。
 
 主入口 `google` 常量保持不变，因此如果你只用到提供商的这个入口，则无需任何更改。
 

@@ -1,0 +1,73 @@
+---
+title: "@openuidev/devtools"
+description: 仅用于开发环境的 devtools 调试组件 API 参考。
+---
+
+面向 OpenUI 应用的仅开发环境 UI 调试组件。它会渲染一个浮动按钮，点开后是一个左侧抽屉，列出由 [`@openuidev/observability`](https://github.com/thesysdev/openui/blob/HEAD/packages/observability) 捕获的事件——每条记录包含级别、一行摘要，以及可展开查看的堆栈跟踪。仅在开发环境显示，由环境变量开关控制。
+
+<LazyVideo
+  src="/docs-cn/openui/images/api-reference/devtools.mp4"
+  aria-label="OpenUI DevTools 抽屉，显示 OpenUI 应用中捕获的事件"
+  className="w-full rounded-lg border"
+  autoPlay
+  muted
+  loop
+  playsInline
+/>
+
+## 安装
+
+### CDN（通过 `react-lang`）
+
+如果你的应用使用了 [`@openuidev/react-lang`](/docs/api-reference/react-lang)，该组件会在开发环境中自动出现。
+
+### 通过包安装
+
+安装该包，并在需要自定义 props 时手动渲染 `<OpenUIDevtools />`。手动挂载的实例始终优先于自动挂载：
+
+```bash tab="pnpm" tab-group="pkg"
+pnpm add -D @openuidev/devtools
+```
+
+```bash tab="bun" tab-group="pkg"
+bun add -d @openuidev/devtools
+```
+
+```bash tab="yarn" tab-group="pkg"
+yarn add -D @openuidev/devtools
+```
+
+```bash tab="npm" tab-group="pkg"
+npm install -D @openuidev/devtools
+```
+
+## `OpenUIDevtools`
+
+在组件树的任意位置挂载一次即可。在生产构建（`NODE_ENV === "production"`）中它不会渲染任何内容，除非显式传入 `enabled`。
+
+```tsx
+import { OpenUIDevtools } from "@openuidev/devtools";
+
+function App() {
+  return (
+    <>
+      {/* your app */}
+      {process.env.NODE_ENV === "development" && (
+        <OpenUIDevtools theme="dark" position="bottom-left" maxEvents={100} />
+      )}
+    </>
+  );
+}
+```
+
+### 属性
+
+| Prop              | 默认值           | 说明                                                             |
+| ----------------- | ---------------- | ---------------------------------------------------------------- |
+| `enabled`         | dev-only         | 强制开启或关闭该组件。                                           |
+| `position`        | `"bottom-right"` | 切换按钮所在的角落：`top-left`/`top-right`/`bottom-*`。          |
+| `maxEvents`       | `50`             | 保留的事件数量；超出后优先丢弃最旧的事件。                       |
+| `errorsOnly`      | `false`          | “仅显示错误”显示过滤器的初始状态。                               |
+| `autoOpenOnError` | `false`          | 抽屉内“出错时自动打开”复选框的初始状态。                         |
+| `theme`           | `"light"`        | 抽屉的主题，`"light"` 或 `"dark"`。                              |
+| `version`         | `@latest`        | CDN 版本锁定：`"0"`（主版本）、`"0.1"`（次版本）或 `"0.1.0"`（精确版本）。 |

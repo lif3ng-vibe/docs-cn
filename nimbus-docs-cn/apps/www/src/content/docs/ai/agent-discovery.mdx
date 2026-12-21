@@ -1,0 +1,80 @@
+---
+title: 智能体发现
+description: Nimbus 为让智能体找到你的文档而发布的每个文件与响应头，附路径、内容与提供时机。
+aiGenerated: true
+sidebar:
+  order: 2
+  label: 发现
+---
+
+智能体落到你的域名后，在读取任何页面之前会先查看几个约定俗成的位置。Nimbus 默认把它们全部发布。至于智能体找到站点之后能读到的所有内容，见[面向智能体的文档](/ai/docs-for-agents)。
+
+| 路径 | 它是什么 | 何时提供 |
+| --- | --- | --- |
+| `/.well-known/ard.json` | 发现清单 | 始终提供，除非关闭发现 |
+| `/.well-known/ai-catalog.json` | 同一清单的另一个名字 | 始终提供，除非关闭发现 |
+| `/.well-known/api-catalog` | API 目录（RFC 9727） | 站点有 OpenAPI 参考时提供，除非关闭发现 |
+| `/.well-known/agent-skills/index.json` | Agent Skills 索引 | 项目有 `skills/` 文件夹时提供 |
+| 首页 `Link` 响应头 | 指向上述文件的指针 | 始终提供，除非关闭发现 |
+| `/robots.txt` | 爬虫规则与 Content Signals | 设置了 `site` 时提供 |
+| `/llms.txt` | 文档 Markdown 版本的索引 | 始终提供 |
+
+## 发现清单
+
+**路径**：`/.well-known/ard.json` 与 `/.well-known/ai-catalog.json` · **类型**：`application/json` · **CORS**：`Access-Control-Allow-Origin: *`
+
+清单列出 `/llms.txt`、位于 `/index.md` 的首页 Markdown、每个可见的已发布 API 规格、Agent Skills 索引，以及站点运行[远程 MCP 服务器](/ai/remote-mcp)时它的卡片。两个文件内容相同。如果你的项目在任一路径上已有文件或路由，构建会一直失败，直到你把它挪走——除非关闭了发现。
+
+## API 目录
+
+**路径**：`/.well-known/api-catalog` · **类型**：`application/linkset+json` · **标准**：[RFC 9727](https://www.rfc-editor.org/rfc/rfc9727)
+
+每个可见的 API 参考及其版本各占一条。每条链接参考页、它的 Markdown 版本和它已发布的规格，例如 `/api/openapi.json`。该文件没有扩展名，因此忽略 `_headers` 的主机需要为该媒体类型自行添加规则。要让某个规格保持不发布，见[发布的规范](/api-reference/openapi/options#发布的规范)。
+
+## Agent Skills 索引
+
+**路径**：`/.well-known/agent-skills/index.json` · **类型**：`application/json`
+
+列出项目 `skills/` 文件夹里的每个技能，并附每个文件的 SHA-256 摘要。见[发布 Agent Skills](/ai/agent-skills)。
+
+## 首页 `Link` 响应头
+
+**适用范围**：按请求渲染的首页，以及部署在读取 `_headers` 的主机（包括 Cloudflare）上的静态构建
+
+首页响应头会宣告发现清单（`rel="ard"`）、API 目录（`rel="api-catalog"`），以及每个 API 族的默认参考与规格。你自己的 `_headers` 规则优先：对某条路径已经设置过的响应头，不会重复出现在生成的规则里。在不支持 `_headers` 的主机上，在主机自身的配置里设置同样的响应头。
+
+## Content Signals
+
+**文件**：`src/pages/robots.txt.ts` · **默认值**：`Content-Signal: ai-train=yes, search=yes, ai-input=yes`
+
+告诉爬虫可以怎样使用你的内容：训练、搜索索引，以及回答问题。在起步文件的路由里修改这些值以匹配你的政策；如果其中一项设为 `no`，请在其上方加入来自 [contentsignals.org](https://contentsignals.org/) 的政策文本。信号只是请求，不是访问控制；私有文档仍需要认证。
+
+## `agents.discovery`
+
+**类型**：`boolean` · **默认值**：`true`
+
+当域名归另一个站点所有时设为 `false`——例如文档部署在 `example.com/docs`，主站是 `example.com`：
+
+```ts title="astro.config.ts"
+const nimbusConfig = defineNimbusConfig({
+  // …
+  agents: { discovery: false },
+});
+```
+
+- 移除发现清单、API 目录、它们的 `Link` 响应头条目，以及它们的 `_headers` 规则。
+- 保留 `llms.txt`、Markdown 版本、Markdown 协商、远程 MCP 服务器和 Agent Skills。
+- 保留你在 `public/.well-known/` 里自己的文件。
+
+切换之后，记得清除缓存的首页，因为它的 `Link` 响应头仍列着旧文件。
+
+## 在 base 路径下
+
+发现文件必须位于源站根目录。使用 `base`（例如 `/docs`）时，Cloudflare 适配器会替你放到那里。在其他主机上，把生成的 `.well-known` 文件夹部署到站点旁的根目录：
+
+```text
+host-root/
+├── .well-known/   # discovery and Skills files
+├── docs/          # the site
+└── _headers       # when the host supports it
+```

@@ -20,10 +20,10 @@ description: "claude-mem 如何拦截文件读取，利用观察记录历史节�
 - **会话是 Claude Code**（而非 Qwen Code），且 Read 出自主会话而非 subagent。
 - **文件是 `smart_outline` 能解析的代码**（见下表）。
 - **文件在项目内**，即解析符号链接之后位于会话的工作目录之下。`smart_outline` 和 `smart_unfold` 执行同样的检查，所以项目内指向项目外的符号链接永远不会被拦截：这些工具会直接拒绝它。
-- **文件至少 32 KB。** 更小的、有历史的文件只会把时间线作为上下文附上，从不拦截。参见[大小阈值](#大小阈值)。
+- **文件至少 32 KB**。更小的、有历史的文件只会把时间线作为上下文附上，从不拦截。参见[大小阈值](#大小阈值)。
 - **文件有观察记录历史**，且**自其中最新一条之后未被修改过**。
-- **这次 Read 会返回整个文件。** 只读一部分的 Read 永远放行。参见[整文件读取与定点读取](#整文件读取与定点读取)。
-- **支撑 `smart_outline` 和 `smart_unfold` 的 tree-sitter CLI 已安装。** 没有它时，Read 会放行并附带时间线作为上下文，Claude 永远不会被引导去调用一个解析不了该文件的工具。Claude Code 的插件安装不包含这个可执行文件，因此 claude-mem worker 每次启动发现缺失时，会在后台从 tree-sitter 的 GitHub releases 下载。worker 只运行或安装 SHA-256 与 claude-mem 为对应 tree-sitter 版本和平台固化的摘要相符的下载内容。全新安装时，该门会在首个会话开始几秒后启用。如果下载连不上 GitHub，worker 日志会写明这一点；等网络允许后运行一次 `npx claude-mem repair`。
+- **这次 Read 会返回整个文件**。只读一部分的 Read 永远放行。参见[整文件读取与定点读取](#整文件读取与定点读取)。
+- **支撑 `smart_outline` 和 `smart_unfold` 的 tree-sitter CLI 已安装**。没有它时，Read 会放行并附带时间线作为上下文，Claude 永远不会被引导去调用一个解析不了该文件的工具。Claude Code 的插件安装不包含这个可执行文件，因此 claude-mem worker 每次启动发现缺失时，会在后台从 tree-sitter 的 GitHub releases 下载。worker 只运行或安装 SHA-256 与 claude-mem 为对应 tree-sitter 版本和平台固化的摘要相符的下载内容。全新安装时，该门会在首个会话开始几秒后启用。如果下载连不上 GitHub，worker 日志会写明这一点；等网络允许后运行一次 `npx claude-mem repair`。
 
 该门覆盖的代码文件：
 
@@ -50,7 +50,7 @@ description: "claude-mem 如何拦截文件读取，利用观察记录历史节�
 
 Markdown、YAML、TOML、JSON 以及其他一切文件类型都不会被拦截。对它们来说，Read 才是合适的工具。
 
-Qwen Code 运行 Claude Code 的 hook，Codex CLI 和 Kimi 也运行同一个 hook，但这些宿主都不拦截：hook 把该文件的时间线作为上下文附上后放行。其他宿主不运行这个 hook。
+Qwen Code 运行 Claude Code 的 hook，Codex CLI、Kimi、Muse Code 和 AtomCode 也运行同一个 hook，但这些宿主都不拦截：hook 把该文件的时间线作为上下文附上后放行。其他宿主不运行这个 hook。
 
 ---
 
@@ -90,21 +90,22 @@ Claude calls Read(file_path="/Users/you/code/acme-api/src/billing/invoice-servic
 
 一次 Read 未被拦下、但该文件的历史仍然有效时，时间线会作为上下文附在这次 Read 上：每个文件每个会话一次，该文件产生新的观察记录之后才会再次附上。在图中更早分支离开的 Read 不附加任何内容。
 
-对被门控制的文件，每一次整文件 Read 都会被拦下，而不只是第一次。
+对被门控制的文件，模型的每一次整文件 Read 都会被拦下，而不只是第一次。Code Mode REPL 脚本发起的工具调用不受此限：它们的虚拟 `tool_use` id 以 `repl_` 开头，而 `edit()` 之类的辅助函数在写入前会执行一次模型看不到的整文件 Read——拦截这次 Read 只会中断写入，却省不下任何上下文。
 
 ---
 
 ## Claude 看到什么
 
-当门拦截一次 Read 时，Claude Code 会取消这次调用，把下面这条消息交给 Claude 作为替代。在对话记录中它显示为 `PreToolUse:Read hook error`——这是门在起作用，不是失败。
+当门拦截一次 Read 时，Claude Code 会取消这次调用，把下面这条消息交给 Claude 作为替代。在对话记录中它显示为 `PreToolUse:Read hook error`——这是门在起作用，不是失败。可操作的那句话是第一行，所以只显示这一行的宿主（例如 REPL 工具自己的报错行）也仍然能说明是什么拦下了这次调用。
 
 ```
-Current: 2026-10-05 3:25pm PDT
 Full-file Read blocked by claude-mem: /Users/you/code/acme-api/src/billing/invoice-service.ts has prior observations (listed below). Get what you need without reading the whole file:
 - Current code: call smart_outline(file_path="/Users/you/code/acme-api/src/billing/invoice-service.ts") for its symbols and line numbers, then smart_unfold(file_path="/Users/you/code/acme-api/src/billing/invoice-service.ts", symbol_name="<name>") for the ones you need (MCP tools mcp__plugin_claude-mem_mcp-search__smart_outline / __smart_unfold; load them with ToolSearch if they are deferred).
 - Past work: call get_observations(ids=[41890, 42298, 42301]) for the observations below that matter (~300 tokens each).
-- Exact lines, e.g. before an Edit: call Read on this file again with offset and limit around the lines smart_outline reported. Partial reads are allowed and satisfy Edit's read requirement.
+- Exact lines, e.g. before an Edit: call Read on this file again with offset and limit around the lines smart_outline reported. A bounded Read satisfies the built-in Edit tool's read requirement.
+- To turn the gate off instead, set CLAUDE_MEM_FILE_READ_GATE_ENABLED=false.
 The titles below are history from earlier sessions, not the file's current contents.
+Current: 2026-10-05 3:25pm PDT
 ### Sep 28, 2026
 41890 4:30p 🟣 Added proration for mid-cycle plan changes
 ### Oct 3, 2026
@@ -112,11 +113,52 @@ The titles below are history from earlier sessions, not the file's current conte
 42301 2:15p 🔴 Fixed rounding error in multi-currency invoice totals
 ```
 
-每行时间线的格式是 `<id> <time> <type> <title>`，按天分组，从旧到新。类型图标：🔴 bugfix、🟣 feature、🔄 refactor、🔵 discovery、⚖️ decision、✅ change。
+每行时间线的格式是 `<id> <time> <type> <title>`，按天分组，从旧到新。类型图标：🔴 bugfix、🟣 feature、🔄 refactor、🔵 discovery、⚖️ decision、✅ change。开启[行锚点](#行锚点)后，一行末尾还可能带上该观察记录对应的代码现在的位置（`@L212`）或 `(code changed since)`。
 
 <Note>
 拦截消息发给 Claude，不是发给你。没有任何需要点击的确认弹窗。要让整文件 Read 放行，请[关闭该门](#如何关闭)。
 </Note>
+
+---
+
+## 行锚点
+
+默认关闭。把 `CLAUDE_MEM_LINE_ANCHORS_ENABLED` 设为 `true` 后，时间线还会写明过往工作现在位于文件中的哪些行，Claude 便可以用带 `offset` 和 `limit` 的 Read 读那些行，而不是读取整个文件：
+
+```
+### Oct 3, 2026
+42298 1:50p 🔄 Split invoice totals into calculateSubtotal and applyTaxes @L212,L340
+42301 2:15p 🔴 Fixed rounding error in multi-currency invoice totals @L388 (some code changed since)
+42305 3:02p 🟣 Added a late fee to overdue invoices (code changed since)
+42310 4:40p 🔵 Looked into how invoices are numbered
+```
+
+| 行尾为 | 含义 |
+|------------------|-------|
+| `@L212` 或 `@L212,L340` | 该观察记录记录的每一行都在当前文件中找到了，就在这些行上 |
+| `@L388 (some code changed since)` | 找到了其中一部分，在这些行上；其余的已不存在 |
+| `(code changed since)` | 一行都没找到：那段代码已改动或已删除 |
+| 什么都没有 | 该观察记录在这个文件中没有记录过任何行 |
+
+某一行被找到时，上下文会附上一条围绕 `@L` 行号进行 Read 的指引，拦截消息块也会在时间线之前加一条同样的指引。该指引指名使用带 `offset` 和 `limit` 的 Claude Code `Read`。只有 Claude Code 会话会记录行，因此其他宿主只有在其时间线包含 Claude Code 的观察记录时才会显示这些条目（`CLAUDE_MEM_SESSION_START_INCLUDE_ALL_SOURCES`）。
+
+**行是怎么记录的**。worker 存储观察记录时，行取自同一批次中的工具调用，绝不取自模型输出，而且只在 Claude Code 会话中。对每条 `Edit` 或 `MultiEdit` 编辑，最多取一行，取自该编辑写入的文本之内，优先取它改动的行，且仅当该文本在文件中恰好出现一次时才取。对每次 `offset` 大于 1 的 `Read`，最多从读取窗口（即其 `limit`，或 50 行）中取一行，且只取在存储下来的工具响应中作为完整一行出现的内容，因此 `<private>` 内容以及在 Read 之后被改动的行永远不会被记录。一行要被计入，必须至少含 8 个字母或数字、至多 400 个字符，且在当时的文件中恰好出现一次（忽略空白字符时同样要求恰好一次），这样忽略空白再次查找时就不会落在早已存在的另一份副本上。失败或被拒的调用、整文件 Read、`Write`，以及超过 2 MB 或含有二进制数据的文件都会被跳过。每条观察记录最多保留 3 行，取自它提到的文件，先保证每个文件各有一行，之后才允许给任意文件加第二行，存入其 `metadata`（`cmem_line_anchors_v1`），不涉及 schema 变更。记录下来的文本是源代码，观察记录去哪里它就去哪里，包括云同步（Cloud Sync）在内。只有开启[自动脱敏](/usage/auto-redaction)（`CLAUDE_MEM_REDACT_ENABLED`，默认关闭）时，秘密才会被排除：此时行会与脱敏后的工具输入和响应进行比对，因此含有其能识别出的秘密的行永远不会被记录。
+
+**行是怎么被重新找到的**。每次 Read 之前，为该文件记录的每一行都会在当前文件中查找：先按原文精确匹配，再按压掉空白后的文本匹配，因此重新缩进过的行仍然算数。恰好找到一处，该条目显示其当前行号。一处也找不到，或找到两处及以上，该条目就显示 `(code changed since)`：行号绝不会被猜出来。为其他文件记录的行会被忽略，超过 2 MB 的文件不做查找，因此它的条目行尾什么都没有。
+
+**比自身历史更新的文件**。没有行锚点时，文件在最新一条观察记录之后被改过，就什么都不附加（见[工作原理](#工作原理)）。有了行锚点，时间线会列出在该文件中有记录行的那些观察记录，每条按上文所述标注，并附注 `The file changed after these observations: …`。没有记录行的观察记录继续隐藏，而且这类 Read 永远不会被拦截。
+
+**开启方法**：在 `~/.claude-mem/settings.json` 中：
+
+```json
+{
+  "CLAUDE_MEM_LINE_ANCHORS_ENABLED": "true"
+}
+```
+
+从下一次 Read 和下一条存储的观察记录起生效，无需重启。只有值 `true` 会开启它，关闭期间存储的观察记录不会有记录行。同名环境变量优先于 settings 文件，但 worker 只在启动时读取自己的环境。
+
+**开销**。不增加模型调用，也没有新依赖。开启后，在存储观察记录的每个批次中，worker 会把被 `Edit`、`MultiEdit` 或定点 `Read` 触碰过的每个文件读取一次；当某次 Read 的时间线里含有记录行时，hook 也会为这次 Read 把文件读取一次。每个条目增加几个字符，找到行时再多出一条指引行。
 
 ---
 
@@ -159,7 +201,7 @@ Smart 工具的开销数据来自 [Smart Explore 基准测试](/smart-explore-be
 
 ## 用于时间推理的当前日期/时间
 
-消息以当前日期和时间开头：
+消息在时间线之前、指引与历史说明之后，携带当前日期和时间：
 
 ```
 Current: 2026-10-05 3:25pm PDT
@@ -237,7 +279,7 @@ worker 最多返回该文件的 40 条观察记录，从新到旧。门为每个
 - 从 1,500 字节到 **32 KB** 的文件会把时间线作为上下文附上，但从不拦截。
 - **32 KB 及以上**的代码文件才可能被拦截。
 
-拦截并非没有代价。被拒的 Read 占一个回合，其后的每次 `smart_outline`、`smart_unfold` 或定点读取也各占一个回合，而每个回合都要重读整段对话。拦截省下的，是不让文件进入上下文的那部分。只有文件足够大时，这份节省才能盖过那些回合的开销。read-gate eval（仓库中的 `evals/read-gate`）在开、关门两种状态下问了同样的走查问题：
+拦截并非没有代价。被拒的 Read 占一个回合，其后的每次 `smart_outline`、`smart_unfold` 或定点读取也各占一个回合，而每个回合都要重读整段对话。拦截省下的，是不让文件进入上下文的那部分。只有文件足够大时，这份节省才能盖过那些回合的开销。read-gate eval（仓库中的 `tests/evals/read-gate`）在开、关门两种状态下问了同样的走查问题：
 
 | 文件 | `claude-sonnet-5-5` | `claude-opus-5-5` |
 | --- | --- | --- |
@@ -260,7 +302,7 @@ worker 最多返回该文件的 40 条观察记录，从新到旧。门为每个
 
 以下任意做法都会关闭该门：
 
-- **settings 文件。** 在 `~/.claude-mem/settings.json` 中：
+- **settings 文件**。在 `~/.claude-mem/settings.json` 中：
 
   ```json
   {
@@ -268,14 +310,14 @@ worker 最多返回该文件的 40 条观察记录，从新到旧。门为每个
   }
   ```
 
-- **查看器。** 打开设置（齿轮图标），展开 **Advanced**，关掉 **Block full-file reads**，再点 **Save**。
-- **环境变量。** 在 hook 能看到的地方设置 `CLAUDE_MEM_FILE_READ_GATE_ENABLED=false`：启动 Claude Code 前在 shell 里 export，或在 `~/.claude/settings.json` 的 `env` 下加上它。它优先于 settings 文件。
+- **查看器**。打开设置（齿轮图标），展开 **Advanced**，关掉 **Block full-file reads**，再点 **Save**。
+- **环境变量**。在 hook 能看到的地方设置 `CLAUDE_MEM_FILE_READ_GATE_ENABLED=false`：启动 Claude Code 前在 shell 里 export，或在 `~/.claude/settings.json` 的 `env` 下加上它。它优先于 settings 文件。
 
 settings 文件或查看器里的改动从下一次 Read 起生效，无需重启。只有值 `false` 会关闭该门；其他任何值都保持开启。在 `settings.json` 中要写成字符串 `"false"`，如上所示。
 
 门关闭后，每次 Read 都会放行，文件的时间线仍会作为上下文附上，每个文件每个会话一次。
 
-要把整个 hook（连同时间线）一起关闭，在 hook 的环境里设置 `CLAUDE_MEM_DISABLE_FILE_CONTEXT=1`（见[关闭工具 Hook](/configuration#关闭工具-hook)）。Claude Code 仍会为每次 Read 启动这个 hook，但 hook 会立刻退出。
+要把整个 hook（连同时间线）一起关闭，在 hook 的环境里设置 `CLAUDE_MEM_DISABLE_FILE_CONTEXT=1`（见[关闭工具 Hook](/configuration#关闭工具-hook)）。Claude Code 仍会为每次 Read 启动 `claude-mem` 的 hook 启动器，但它会在启动 Bun 或 worker bundle 之前退出。
 
 <Note>
 门关闭后，Claude 想读整文件就读整文件。这在大文件上花的 token 更多，但省下了额外的工具调用——对小项目或观察记录稀少的情况，这可能反而是更划算的取舍。

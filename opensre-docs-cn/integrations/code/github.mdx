@@ -1,0 +1,113 @@
+---
+title: "GitHub"
+description: "连接 GitHub，让 OpenSRE 能够读写 issue/PR、搜索代码、查看 commit，并将代码变更与事件关联起来"
+---
+
+## 概述
+
+OpenSRE 连接到 GitHub，让智能体（agent）能够处理 issue、PR、仓库、Actions 和代码——并将最近的 commit 与事件关联起来。
+
+连接 GitHub 之后，交互式 Shell 的 **action 智能体**会使用 **`github_cli`**（已认证的 `gh`）进行灵活的读写——创建/列出/查看 issue 和 PR、指派、打标签、评论、合并、搜索、发布（release）、工作流运行以及 `gh api`——无需单独的审批关卡。请优先使用它而不是 shell 中的 `gh` / `!gh`。这些请求都走 action 路径（而非对话式的收集/回答循环）。
+
+| 场景 | OpenSRE 的实现方式 |
+| --- | --- |
+| 临时的 issue、PR、仓库、搜索、API 操作 | `github_cli`（action 智能体） |
+| 工程摘要、PR 就绪度、安全告警 | [GitHub 工作流工具](/integrations/code/github-workflow-tools) |
+| 安全与质量修复及其 PR | [GitHub 安全与质量修复](/integrations/code/github-security-fix) |
+| 失败的 CI 修复与分支推送 | [GitHub CI 修复](/cicd/github-ci-fix) |
+| Slack → GitHub issue 的创建/更新/关闭 | 通过工作流变更工具提出并批准 |
+| 代码、commit、文件、issue 搜索 | 专用 GitHub 工具 |
+| 失败的部署 / 工作流运行 | [GitHub Actions 工具](/integrations/code/github-actions) |
+| 组织的事件运维手册（runbook） | [运维手册引导的调查](/integrations/incidents/runbook-guided-investigations) |
+
+## 前提条件
+
+- 具有仓库访问权限的 GitHub 账号
+- 在 OpenSRE 应用中创建的已授权 GitHub 连接
+- 若要智能体从现有 checkout 拉取与推送，需要 HTTPS 形式的 GitHub remote；SSH 密钥不能替代应用连接
+- 对于聊天中的 `github_cli`：`PATH` 上需要有 `gh` 可执行文件（token 由 OpenSRE 提供）。如果缺失，请参照 [GitHub CLI 安装指南](https://cli.github.com/)。
+
+## 配置
+
+在 [app.opensre.com](https://app.opensre.com) → Integrations 处连接 GitHub。每个已登录的 shell 和 CLI 都会加载你已授权的个人连接与工作区连接。
+
+在可用的应用连接就绪之前，引导演示会一直打开配置菜单。连接完成后，选择 **I've connected GitHub — continue**（我已连接 GitHub——继续）来刷新并继续。
+
+### 在个人连接与工作区连接之间选择
+
+你可以连接多个 GitHub 账号。个人连接只有你自己可见；组织连接则对该工作区的成员可见。列出集成，并从 `SOURCE` 为 `remote` 的 GitHub 行复制 `ID` 列中的 UUID：
+
+```bash
+opensre integrations list
+opensre --github-connection-id <UUID>
+```
+
+`--github-connection-id` 只接受 remote 连接的 UUID，而不是 `local` 行的 ID。该选择会限定当前 shell 的作用范围，并随托管云请求一起转发。如果匹配的连接存在但不可用，或者多个连接使选择变得含糊，OpenSRE 会禁用 GitHub 工具而不是猜测。
+
+### 在 OpenSRE 应用中连接
+
+在 OpenSRE 应用中，通过浏览器登录或应用的 token 表单连接 GitHub。支持个人连接与工作区连接。由旧版 CLI 上传的连接，或来源无法核验的连接，必须在应用中重新连接。
+
+```bash
+opensre integrations setup github
+```
+
+该命令、`/integrations setup github` 以及引导流程会打开或打印应用配置页面。在 OpenSRE 刷新已授权的应用连接之前，配置会一直处于待定状态。在未登录的机器上，运行 `opensre account login` 来加载你的应用连接。在配置菜单中，连接完成后选择 **I've connected GitHub — continue**（我已连接 GitHub——继续）。
+
+本地凭据存储条目以及 `GITHUB_TOKEN`、`GH_TOKEN` 和 `GITHUB_MCP_AUTH_TOKEN` 不会授权智能体的 GitHub 工具或其后台工作。
+
+## 凭据
+
+### 创建个人访问令牌（personal access token）
+
+1. 打开 [New fine-grained personal access token](https://github.com/settings/personal-access-tokens/new)（新建细粒度个人访问令牌）页面。
+2. 将它命名为 **OpenSRE**，选择有效期，并选择 OpenSRE 可以使用的所有者与仓库。
+3. 授予对 Contents、Metadata、Issues、Pull requests 和 Actions 的读取权限。只为你希望 OpenSRE 执行的操作添加写入权限。
+4. 生成 token 并复制到 OpenSRE 应用中。如果你的组织要求审批，请在重新连接之前先完成审批。
+
+## 工具
+
+| 工具 / 领域 | 作用 |
+| --- | --- |
+| `github_cli` | 已认证的 `gh`，用于临时的 issue、PR、搜索、API 操作（action 智能体） |
+| `search_github_issues` | 搜索 issue |
+| `list_github_commits` | 列出最近的 commit |
+| `search_github_code` | 搜索代码 |
+| `get_github_file_contents` | 从仓库中读取文件 |
+| `get_github_repository` | 仓库元数据 |
+| `get_github_repository_tree` | 仓库目录树 |
+| `get_github_star_history` | Star 历史 |
+| `get_git_deploy_timeline` | 部署 / git 时间线信号 |
+| Actions / 工作流 / 修复工具 | 参见 [GitHub Actions](/integrations/code/github-actions)、[工作流工具](/integrations/code/github-workflow-tools)、[CI 修复](/cicd/github-ci-fix)、[安全修复](/integrations/code/github-security-fix) |
+
+## 验证
+
+```bash
+opensre integrations verify github
+```
+
+预期输出：
+
+```
+Service: github
+Status: passed
+Detail: GitHub MCP validated for your-username; discovered 18 tools including repository source helpers
+```
+
+在 REPL 内：使用 `/integrations verify github` 或 `/verify github`。别名：`github_mcp`。
+
+## 故障排查
+
+| 症状 | 解决方法 |
+| --- | --- |
+| **认证失败** | 重新连接 GitHub，或在 OpenSRE 应用中检查仓库访问权限 |
+| **工作区 GitHub 账号不对** | 运行 `opensre integrations list`，复制 remote GitHub 行的 UUID，然后使用 `opensre --github-connection-id <UUID>` 启动 shell |
+| **缺少所需工具** | 确保工具集包含 `repos`——它提供 `get_file_contents`、`list_commits` 等工具 |
+| **`github_cli` 失败 / 找不到 gh** | 安装 [GitHub CLI](https://cli.github.com/)，使 `gh` 位于 `PATH` 上；并在 OpenSRE 应用中检查访问权限 |
+| **Connection refused** | 检查 GitHub 与应用连接是否可达 |
+
+## 安全
+
+- 遵循与你使用 OpenSRE 的方式相匹配的**最小权限**（least privilege）原则（只提问就给只读权限；希望在聊天中创建/编辑 issue 和 PR 就给写入范围）。
+- 把 token 的作用范围限制在 OpenSRE 需要的仓库内。
+- 只在 OpenSRE 应用中输入 token；不要将其放入源代码。

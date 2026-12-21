@@ -1,0 +1,509 @@
+---
+// 首页：设计方向 M「手绘速写本」hero——荧光笔大标题 + 红笔圈注 + 便签 stats
+// + 方格纸流程涂鸦卡（命令→智能体→技能）+ 核心概念手账表。
+// docs 集合不设 index.md，此静态路由即站点首页；正文页从 /readme 开始。
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const go = (p: string) => `${base}/${p}`;
+---
+
+<StarlightPage
+	frontmatter={{
+		title: 'Claude Code 最佳实践',
+		description:
+			'claude-code-best-practice 中文版——从 vibe coding 到 agentic engineering：子代理、命令、技能、钩子的全部原语与真实工作流。非官方翻译。',
+		tableOfContents: false,
+	}}
+>
+	<script is:inline>
+		// StarlightPage 会按 frontmatter.title 渲染一个页首 h1（与 hero 重复）——首页隐藏该面板
+		(() => {
+			const panels = document.querySelectorAll('main > .content-panel');
+			if (panels[0] && panels[0].querySelector('h1#_top')) panels[0].style.display = 'none';
+		})();
+	</script>
+	<div class="hero">
+		<div class="hero-left">
+			<span class="pill">上游 v2.1.348 · 2026-12-16 快照</span>
+			<h1>
+				把 <span class="lat">Claude Code</span> 用成<br />一支<span class="circled">
+					<span class="hlfull">工程团队</span>
+					<svg viewBox="0 0 320 100" preserveAspectRatio="none"
+						><path
+							d="M300 46 C296 20 226 6 152 10 C78 14 16 28 18 50 C20 74 100 90 178 84 C246 78 306 64 292 36"
+							fill="none"
+							stroke="var(--ccbp-red)"
+							stroke-width="3"
+							stroke-linecap="round"
+							vector-effect="non-scaling-stroke"></path></svg
+					></span>
+			</h1>
+			<p class="sub">
+				claude-code-best-practice 最佳实践中文版——从 vibe coding 到 agentic
+				engineering，多加练习，让 Claude 臻于完美。智能体、命令、技能、钩子的全部原语与真实工作流。
+			</p>
+			<div class="cta">
+				<a class="pri" href={go('tutorial/day0')}>开始学习</a>
+				<svg class="psa" viewBox="0 0 52 26" fill="none" stroke="var(--ccbp-pen)" stroke-width="2.2"
+					stroke-linecap="round" stroke-linejoin="round"
+					><path d="M3 18 C16 22 32 16 47 9 C48 8 48 8 47 8"></path><path
+						d="M38 3 L48 8 L39 14"></path></svg
+				>
+				<a class="sec" href="#core-concepts">浏览核心概念</a>
+			</div>
+			<p class="fineprint">非官方中文翻译 · 源仓库
+				<a href="https://github.com/shanraisshan/claude-code-best-practice">shanraisshan/claude-code-best-practice</a>
+			</p>
+		</div>
+
+		<div class="flowcard">
+			<span class="tape"></span><span class="tape r"></span>
+			<div class="head">claude — 编排工作流</div>
+			<div class="prompt"><span class="ps">❯</span> /weather-orchestrator</div>
+			<svg viewBox="0 0 470 212" class="flow-svg">
+				<g transform="rotate(-1.5 70 58)">
+					<path
+						d="M18 32 C55 27 95 29 122 33 C125 50 124 66 121 80 C88 85 50 83 20 79 C16 62 16 46 18 32 Z"
+						fill="rgba(255,255,255,.6)" stroke="var(--ccbp-pen)" stroke-width="2.2" stroke-linecap="round"></path>
+					<text x="70" y="63" text-anchor="middle" font-size="26" fill="var(--ccbp-pen)">命令</text>
+				</g>
+				<text x="70" y="100" text-anchor="middle" font-size="15" fill="var(--ccbp-ink-soft)"
+					>/weather-orchestrator</text
+				>
+				<path d="M128 56 C144 50 154 52 168 50" fill="none" stroke="var(--ccbp-ink)" stroke-width="2"
+					stroke-linecap="round"></path>
+				<path d="M160 44 L170 50 L159 55" fill="none" stroke="var(--ccbp-ink)" stroke-width="2"
+					stroke-linecap="round" stroke-linejoin="round"></path>
+				<g transform="rotate(1.2 237 55)">
+					<path
+						d="M182 26 C218 21 262 23 292 27 C295 46 294 66 291 82 C256 87 214 85 184 81 C180 62 180 42 182 26 Z"
+						fill="rgba(255,255,255,.6)" stroke="var(--ccbp-pen)" stroke-width="2.2" stroke-linecap="round"></path>
+					<text x="237" y="60" text-anchor="middle" font-size="26" fill="var(--ccbp-pen)">智能体</text>
+				</g>
+				<text x="237" y="102" text-anchor="middle" font-size="15" fill="var(--ccbp-ink-soft)">weather-agent</text>
+				<text x="325" y="34" text-anchor="middle" font-size="14" fill="var(--ccbp-ink-soft)"
+					transform="rotate(-3 325 34)">Skill 工具调用</text
+				>
+				<path d="M298 52 C314 46 328 48 344 50" fill="none" stroke="var(--ccbp-ink)" stroke-width="2"
+					stroke-linecap="round"></path>
+				<path d="M336 43 L346 50 L334 55" fill="none" stroke="var(--ccbp-ink)" stroke-width="2"
+					stroke-linecap="round" stroke-linejoin="round"></path>
+				<g transform="rotate(-2 400 55)">
+					<path
+						d="M352 30 C386 25 420 27 448 31 C451 48 450 64 447 78 C416 83 384 81 354 77 C350 61 350 44 352 30 Z"
+						fill="rgba(255,255,255,.6)" stroke="var(--ccbp-pen)" stroke-width="2.2" stroke-linecap="round"></path>
+					<text x="400" y="61" text-anchor="middle" font-size="26" fill="var(--ccbp-pen)">技能</text>
+				</g>
+				<text x="400" y="100" text-anchor="middle" font-size="15" fill="var(--ccbp-ink-soft)"
+					>weather-fetcher</text
+				>
+				<path d="M440 92 C448 126 330 134 84 150" fill="none" stroke="var(--ccbp-ink)" stroke-width="2"
+					stroke-dasharray="7 6" stroke-linecap="round"></path>
+				<path d="M98 142 L84 150 L99 156" fill="none" stroke="var(--ccbp-ink)" stroke-width="2"
+					stroke-linecap="round" stroke-linejoin="round"></path>
+				<g transform="rotate(-1 220 176)">
+					<circle cx="52" cy="176" r="15" fill="none" stroke="#c98a1b" stroke-width="2.2"></circle>
+					<path
+						d="M71 176 L78 176 M65.4 189.4 L70 194 M52 195 L52 202 M38.6 189.4 L34 194 M33 176 L26 176 M38.6 162.6 L34 158 M52 157 L52 150 M65.4 162.6 L70 158"
+						fill="none" stroke="#c98a1b" stroke-width="2" stroke-linecap="round"></path>
+					<rect x="88" y="162" width="272" height="27" rx="6" fill="var(--ccbp-hl)"
+						transform="rotate(-.8 224 176)"></rect>
+					<text x="98" y="182" font-size="15" fill="var(--ccbp-ink)">Dubai 31°C · 晴 · 湿度 54%</text>
+				</g>
+			</svg>
+			<div class="cap">命令 → 智能体 → 技能，一个模板套住<br />从规划到交付的任何开发工作流</div>
+		</div>
+	</div>
+
+	<div class="notes">
+		<div class="note y"><span class="tape w"></span><div class="num">84</div><div class="cap">条技巧</div></div>
+		<div class="note b"><span class="tape"></span><div class="num">8</div><div class="cap">篇最佳实践</div></div>
+		<div class="note g"><span class="tape w"></span><div class="num">12</div><div class="cap">篇研究报告</div></div>
+		<div class="note p"><span class="tape"></span><div class="num">5</div><div class="cap">节上手教程</div></div>
+	</div>
+
+	<section class="dense" id="core-concepts">
+		<h2>核心概念</h2>
+		<p class="lead2">Claude Code 的全部原语，每篇都有对应的最佳实践与实现示例。</p>
+		<div class="jt">
+			<table>
+				<thead>
+					<tr><th>特性</th><th>位置</th><th>说明</th></tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td><a class="feat" href={go('best-practice/claude-subagents')}><b>子代理</b></a> <code>agents</code></td>
+						<td><code>.claude/agents/&lt;name&gt;.md</code></td>
+						<td>专属上下文的专职智能体，可配模型、工具与记忆</td>
+					</tr>
+					<tr>
+						<td><a class="feat" href={go('best-practice/claude-commands')}><b>命令</b></a> <code>commands</code></td>
+						<td><code>.claude/commands/&lt;name&gt;.md</code></td>
+						<td>把高频「内环」工作流固化成斜杠命令，进 git</td>
+					</tr>
+					<tr>
+						<td><a class="feat" href={go('best-practice/claude-skills')}><b>技能</b></a> <code>skills</code></td>
+						<td><code>.claude/skills/&lt;name&gt;/SKILL.md</code></td>
+						<td>文件夹式知识包，渐进式披露，附脚本与参考</td>
+					</tr>
+					<tr>
+						<td><a class="feat" href={go('readme')}><b>钩子</b></a> <code>hooks</code></td>
+						<td><code>.claude/hooks/</code></td>
+						<td>生命周期钩子：自动格式化、权限路由、声音反馈</td>
+					</tr>
+					<tr>
+						<td><a class="feat" href={go('best-practice/claude-memory')}><b>记忆</b></a> <code>memory</code></td>
+						<td><code>CLAUDE.md</code> · <code>.claude/rules/</code></td>
+						<td>每文件控制在 200 行内，大指令拆进 rules 目录</td>
+					</tr>
+					<tr>
+						<td><a class="feat" href={go('best-practice/claude-settings')}><b>设置</b></a> <code>settings</code></td>
+						<td><code>.claude/settings.json</code></td>
+						<td>权限、模型、署名等强制约束的确定性入口</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</section>
+</StarlightPage>
+
+<style>
+	.hero {
+		display: grid;
+		grid-template-columns: 1.06fr 0.94fr;
+		gap: 2.6rem;
+		padding: 2.6rem 1rem 0.5rem;
+		align-items: start;
+		max-width: 78rem;
+		margin: 0 auto;
+	}
+	@media (max-width: 50rem) {
+		.hero {
+			grid-template-columns: 1fr;
+		}
+	}
+	.hero-left .pill {
+		display: inline-block;
+		font-size: 0.8rem;
+		line-height: 1.4;
+		border: 1.8px solid var(--ccbp-ink);
+		border-radius: var(--ccbp-r-chip);
+		padding: 0.1rem 0.8rem;
+		transform: rotate(1.5deg);
+		color: var(--ccbp-ink);
+	}
+	.hero-left h1 {
+		font-size: 3.35rem;
+		line-height: 1.24;
+		margin: 0.7rem 0 0;
+		color: var(--ccbp-ink);
+		font-weight: 700;
+	}
+	html[data-font='hand'] .hero-left h1 {
+		font-family: 'Long Cang', 'Noto Sans SC', cursive;
+		font-weight: 400;
+		font-size: 3.7rem;
+	}
+	.hero-left .lat {
+		color: var(--ccbp-pen);
+		font-size: 0.62em;
+	}
+	.circled {
+		position: relative;
+		display: inline-block;
+	}
+	.circled svg {
+		position: absolute;
+		left: -18px;
+		top: -12px;
+		width: calc(100% + 36px);
+		height: calc(100% + 26px);
+		transform: rotate(-1.6deg);
+		overflow: visible;
+		pointer-events: none;
+	}
+	.hlfull {
+		background-image: linear-gradient(
+			104deg,
+			transparent 0.9%,
+			var(--ccbp-hl) 2.4%,
+			rgba(255, 224, 0, 0.35) 97%,
+			transparent 98%
+		);
+		padding: 2px 8px;
+		border-radius: 5px;
+	}
+	.hero-left .sub {
+		font-size: 0.98rem;
+		color: var(--ccbp-ink-soft);
+		margin: 1.2rem 0 1.6rem;
+		max-width: 34rem;
+	}
+	.cta {
+		display: flex;
+		gap: 1.2rem;
+		align-items: center;
+		flex-wrap: wrap;
+	}
+	.cta a {
+		font-size: 1.5rem;
+		line-height: 1;
+		text-decoration: none;
+		color: var(--ccbp-pen);
+		border: 2.5px solid var(--ccbp-pen);
+		border-radius: var(--ccbp-r);
+		padding: 0.85rem 1.7rem 0.7rem;
+		transform: rotate(-1.2deg);
+		background: rgba(255, 255, 255, 0.35);
+	}
+	html[data-font='hand'] .cta a {
+		font-family: 'Long Cang', 'Noto Sans SC', cursive;
+	}
+	html[data-theme='dark'] .cta a {
+		background: rgba(255, 255, 255, 0.05);
+	}
+	.cta a:hover {
+		color: var(--ccbp-red);
+		border-color: var(--ccbp-red);
+	}
+	.cta a.sec {
+		color: var(--ccbp-ink);
+		border: 2px dashed var(--ccbp-ink);
+		border-radius: var(--ccbp-r-alt);
+		transform: rotate(1deg);
+		padding: 0.9rem 1.5rem 0.75rem;
+		font-size: 1.35rem;
+		background: none;
+	}
+	.cta .psa {
+		width: 3rem;
+		flex: none;
+	}
+	.fineprint {
+		margin-top: 1.6rem;
+		font-size: 0.8rem;
+		color: var(--ccbp-ink-soft);
+	}
+	.fineprint a {
+		color: var(--ccbp-pen);
+	}
+
+	/* 方格纸流程卡 */
+	.flowcard {
+		position: relative;
+		background-color: var(--ccbp-card);
+		background-image:
+			linear-gradient(rgba(96, 130, 185, 0.15) 1px, transparent 1px),
+			linear-gradient(90deg, rgba(96, 130, 185, 0.15) 1px, transparent 1px);
+		background-size: 20px 20px;
+		border: 2px solid var(--ccbp-ink);
+		border-radius: var(--ccbp-r);
+		padding: 1.5rem 1.4rem 1rem;
+		transform: rotate(0.6deg);
+		box-shadow: 3px 6px 12px rgba(53, 52, 47, 0.14);
+	}
+	html[data-theme='dark'] .flowcard {
+		box-shadow: 3px 6px 12px rgba(0, 0, 0, 0.35);
+	}
+	.flowcard .tape {
+		position: absolute;
+		width: 88px;
+		height: 25px;
+		background: rgba(255, 200, 80, 0.55);
+		top: -13px;
+		left: 26px;
+		transform: rotate(-5deg);
+		box-shadow: 0 1px 3px rgba(53, 52, 47, 0.16);
+		z-index: 3;
+	}
+	html[data-theme='dark'] .flowcard .tape {
+		background: rgba(244, 215, 110, 0.28);
+	}
+	.flowcard .tape.r {
+		left: auto;
+		right: 30px;
+		transform: rotate(4deg);
+	}
+	.flowcard .head {
+		font-size: 0.85rem;
+		font-weight: 600;
+		color: var(--ccbp-ink-soft);
+		margin-bottom: 0.4rem;
+	}
+	.flowcard .prompt {
+		font-family: var(--sl-font-mono);
+		font-size: 0.85rem;
+		color: var(--ccbp-ink);
+		margin: 0 0 0.2rem 0.25rem;
+	}
+	.flowcard .prompt .ps {
+		color: var(--ccbp-red);
+		font-weight: 700;
+	}
+	.flow-svg {
+		width: 100%;
+		height: auto;
+	}
+	.flowcard .cap {
+		font-size: 0.95rem;
+		line-height: 1.5;
+		color: var(--ccbp-ink-soft);
+		margin-top: 0.5rem;
+		text-align: center;
+	}
+
+	/* 便签 stats */
+	.notes {
+		display: flex;
+		justify-content: center;
+		gap: 1.7rem;
+		padding: 2rem 1rem 3rem;
+		flex-wrap: wrap;
+	}
+	.note {
+		position: relative;
+		width: 15rem;
+		padding: 1.2rem 1.1rem 1rem;
+		box-shadow: 2px 6px 11px rgba(53, 52, 47, 0.2);
+		border-radius: 3px 10px 4px 8px;
+		color: var(--ccbp-ink);
+	}
+	html[data-theme='dark'] .note {
+		box-shadow: 2px 6px 11px rgba(0, 0, 0, 0.4);
+	}
+	.note .tape {
+		position: absolute;
+		width: 88px;
+		height: 25px;
+		left: 50%;
+		margin-left: -44px;
+		top: -13px;
+		background: rgba(255, 200, 80, 0.55);
+		transform: rotate(-3deg);
+		box-shadow: 0 1px 3px rgba(53, 52, 47, 0.16);
+	}
+	html[data-theme='dark'] .note .tape {
+		background: rgba(244, 215, 110, 0.28);
+	}
+	.note .tape.w {
+		background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.8) 0 7px, rgba(240, 234, 218, 0.35) 7px 14px);
+	}
+	html[data-theme='dark'] .note .tape.w {
+		background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.25) 0 7px, rgba(240, 234, 218, 0.12) 7px 14px);
+	}
+	.note .num {
+		font-size: 3rem;
+		font-weight: 700;
+		line-height: 1;
+	}
+	.note .cap {
+		font-size: 1.15rem;
+		line-height: 1.3;
+		margin-top: 0.2rem;
+		color: var(--ccbp-ink);
+	}
+	.note.y {
+		background: #ffe98a;
+		transform: rotate(-2deg);
+	}
+	.note.b {
+		background: #c3daf3;
+		transform: rotate(1.8deg);
+	}
+	.note.g {
+		background: #cfe8c0;
+		transform: rotate(-1.4deg);
+	}
+	.note.p {
+		background: #f6cbd4;
+		transform: rotate(2.2deg);
+	}
+	html[data-theme='dark'] .note.y {
+		background: rgba(244, 215, 110, 0.2);
+	}
+	html[data-theme='dark'] .note.b {
+		background: rgba(195, 218, 243, 0.16);
+	}
+	html[data-theme='dark'] .note.g {
+		background: rgba(207, 232, 192, 0.14);
+	}
+	html[data-theme='dark'] .note.p {
+		background: rgba(246, 203, 212, 0.16);
+	}
+
+	/* 核心概念 */
+	.dense {
+		max-width: 78rem;
+		margin: 0 auto;
+		padding: 1rem 1rem 3.5rem;
+	}
+	.dense h2 {
+		font-size: 1.9rem;
+		margin: 0 0 0.3rem;
+		color: var(--ccbp-pen);
+		font-weight: 700;
+	}
+	html[data-font='hand'] .dense h2 {
+		font-family: 'Long Cang', 'Noto Sans SC', cursive;
+		font-weight: 400;
+	}
+	.dense .lead2 {
+		color: var(--ccbp-ink-soft);
+		font-size: 0.9rem;
+		margin-bottom: 1rem;
+	}
+	.dense .jt {
+		border: 2px solid var(--ccbp-ink);
+		border-radius: 12px 28px 10px 32px / 30px 12px 26px 10px;
+		background: rgba(255, 255, 255, 0.38);
+		padding: 0.2rem 1.1rem 0.4rem;
+	}
+	html[data-theme='dark'] .dense .jt {
+		background: rgba(255, 255, 255, 0.04);
+	}
+	.dense table {
+		width: 100%;
+		border-collapse: separate;
+		border-spacing: 0;
+		border: none;
+		background: none;
+		border-radius: 0;
+		margin: 0.4rem 0;
+		font-size: 0.88rem;
+	}
+	.dense th {
+		font-weight: 700;
+		color: var(--ccbp-pen);
+		text-align: left;
+		padding: 0.6rem 0.75rem 0.35rem;
+		border-bottom: 2px solid var(--ccbp-pen-soft);
+	}
+	.dense td {
+		padding: 0.55rem 0.75rem;
+		border-bottom: 1.6px dashed var(--ccbp-line);
+		vertical-align: top;
+		line-height: 1.72;
+	}
+	.dense tr:last-child td {
+		border-bottom: none;
+	}
+	.dense td a.feat {
+		color: var(--ccbp-ink);
+		text-decoration-color: var(--ccbp-pen-soft);
+		text-underline-offset: 0.2em;
+	}
+	.dense td a.feat:hover {
+		color: var(--ccbp-red);
+	}
+	.dense :not(pre) > code {
+		font-family: var(--sl-font-mono);
+		font-size: 0.78rem;
+		background: var(--sl-color-bg-inline-code);
+		border: 1px solid var(--ccbp-pen-soft);
+		border-radius: 5px 8px 4px 9px / 8px 4px 9px 5px;
+		padding: 0 0.3rem;
+		color: var(--ccbp-pen);
+		overflow-wrap: anywhere;
+	}
+</style>

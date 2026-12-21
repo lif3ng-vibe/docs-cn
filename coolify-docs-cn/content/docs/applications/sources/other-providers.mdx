@@ -1,18 +1,72 @@
 ---
 title: 其他 Git 提供方
-description: 通过公开 HTTPS 访问或 SSH 部署密钥，从其他兼容 Git 的提供方部署。
+description: 通过公开 HTTPS 访问、HTTPS 凭据或 SSH 部署密钥，从其他兼容 Git 的提供方部署。
 ---
 
 # 其他 Git 提供方
 
-Coolify 可以从其他兼容 Git 的提供方部署，包括 Forgejo、Gogs 与自托管 Git 服务器。
+Coolify 可以从其他兼容 Git 的提供方部署，包括 Azure DevOps、Gogs 与自托管 Git 服务器。Gitea、Forgejo 与 Codeberg 请阅读 [Gitea 和 Forgejo](/applications/sources/gitea)，其中也涵盖 Gitea / Forgejo App。
 
 可选用：
 
 - [Public Repository](/applications/sources/public-repositories)（公开仓库），配合无需身份验证的 HTTPS 克隆 URL
+- [Public Repository](#使用-https-凭据)，配合 HTTPS 克隆 URL 与用户名，以及密码或访问令牌
 - [Private Repository (with deploy key)](/applications/sources/deploy-keys)（私有仓库（带部署密钥）），配合 SSH 克隆 URL
 
 部署服务器必须能解析并访问该 Git 主机。
+
+## 使用 HTTPS 凭据
+
+<Callout type="info" title="HTTPS 凭据需要 Coolify v4.6.0">
+  HTTPS 凭据在 Coolify v4.6.0 及以上版本可用。
+</Callout>
+
+Coolify 可以通过 HTTP(S)，使用用户名以及密码或访问令牌，从自定义 Git 主机克隆私有仓库。请用它代替仓库 URL 中的令牌。Coolify 只会把凭据发送到仓库 URL 的主机，并且绝不会显示已保存的密码或令牌。
+
+这对 `github.com` 仓库无效。这类仓库请改用 [GitHub App](/applications/sources/github/app) 或[部署密钥](/applications/sources/deploy-keys)。
+
+<Steps>
+<Step>
+
+### 创建应用
+
+打开一个项目，选择 **+ New**（新建），再选择 **Public Repository**（公开仓库）。粘贴不带凭据的 HTTPS 克隆 URL，例如 `https://git.example.com/example/application.git`，然后选择 **Check repository**（检查仓库）。
+
+在你添加凭据之前，智能扫描（Smart Scan）无法读取私有仓库，因此它会显示 **Could not read the repository**（无法读取仓库）。请填写 **Branch**（分支），自行选择 **Build pack**（构建包），然后选择 **Continue**（继续）。先不要部署应用。
+
+</Step>
+<Step>
+
+### 添加凭据
+
+打开应用，选择 **Git Source**（Git 来源）。在 **HTTPS credentials**（HTTPS 凭据）中填写：
+
+- **Username**（用户名）。某些主机在配合访问令牌时会接受任意用户名，例如 Azure DevOps。
+- **Password or token**（密码或令牌）。主机支持时，请使用对仓库有读取权限的访问令牌。
+
+选择 **Save changes**（保存更改）。
+
+</Step>
+<Step>
+
+### 部署
+
+部署应用。确认部署日志中克隆了仓库，并检出了所请求的 commit。
+
+</Step>
+</Steps>
+
+要更换密码或令牌，请输入新值并保存。要删除凭据，请选择 **Remove credentials**（移除凭据）。
+
+通过 API 创建应用时，在 `POST /api/v1/applications/public` 中发送 `git_https_username` 和 `git_https_password`；更新应用时，在 `PATCH /api/v1/applications/{uuid}` 中发送。要移除凭据，请把 `git_https_password` 发送为 `null`。API 绝不返回密码或令牌。
+
+## 使用私有 CA 的 Git 服务器
+
+Git 服务器使用来自私有 CA 的证书时，请把该 CA 加入构建该应用的服务器的受信任证书：即部署服务器，或应用使用了构建服务器时的构建服务器。部署的辅助容器会把该服务器的 CA bundle 加入 git、curl 与 Git LFS 的 CA，因此 HTTPS 克隆可以在开启证书校验的情况下正常工作。
+
+<Callout type="info" title="从 Coolify v4.7.6 或更早版本升级">
+  在 Coolify v4.7.7 之前，辅助容器中的 git 与 curl 不信任该服务器的 CA bundle，因此从使用私有 CA 的 Git 服务器进行 HTTPS 克隆会因证书错误而失败。Git LFS 自 Coolify v4.7.0 起信任该服务器的 CA bundle。
+</Callout>
 
 ## 自动部署
 

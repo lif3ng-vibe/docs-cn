@@ -43,6 +43,29 @@ Coolify 支持两种部署方式：使用**预构建**的 Docker 镜像部署，
 </Step>
 <Step>
 
+### 降低构建内存占用（Node.js 示例）
+
+在分流构建之前，先尝试降低构建本身的内存用量。在 2 到 4 GB 内存的服务器上，这样做往往就足以让部署留在同一台服务器上。
+
+- **限制 Node.js 堆内存上限**：在应用的环境变量中添加 `NODE_OPTIONS=--max-old-space-size=<MB>`，取值约为服务器内存的 35% 到 40%。例如，2 GB 服务器用 `768`，4 GB 服务器用 `1536`。如果不设上限，`next build` 这类大型构建可能持续占用内存，直到服务器（包括 SSH 和隧道在内）失去响应、内核终止构建为止。如果上限设得过低，构建会以 `JavaScript heap out of memory` 失败。此时可把数值调高一些，或添加 swap。
+- **把上限限定在构建期**：新变量在构建期间和运行中的容器里都可用。要让上限只作用于构建，请把 **Runtime**（运行时）设为 **Not available in the container**（容器内不可用）。参见[构建与运行时作用域](/applications/configuration/environment-variables#构建与运行时作用域)。
+- **添加 swap**：一个 2 GB 的 swap 文件能在构建峰值期间保持服务器可达。先运行 `swapon --show` 检查是否已有 swap，然后运行：
+
+```bash
+sudo fallocate -l 2G /swapfile
+sudo chmod 600 /swapfile
+sudo mkswap /swapfile
+sudo swapon /swapfile
+grep -q '^/swapfile ' /etc/fstab || echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
+echo 'vm.swappiness=10' | sudo tee /etc/sysctl.d/99-swappiness.conf
+sudo sysctl -p /etc/sysctl.d/99-swappiness.conf
+```
+
+- **前后对比测量**：部署期间运行 `docker stats` 和 `free -m`，查看是构建还是正在运行的应用占用了内存。
+
+</Step>
+<Step>
+
 ### 用 GitHub Actions 分流构建
 
 要降低部署期间服务器的负载，请按以下流程操作：
@@ -66,6 +89,8 @@ Coolify 支持两种部署方式：使用**预构建**的 Docker 镜像部署，
 - **问题排查**：
   - 判断问题是源于应用的资源需求，还是镜像构建过程。
   - 按需升级服务器或分流构建。
+- **内存**：
+  - 在分流构建之前，先用 `NODE_OPTIONS=--max-old-space-size` 限制 Node.js 堆内存上限，并添加 swap。
 - **优化**：
   - 用 GitHub Actions 在外部构建 Docker 镜像能显著降低本地资源占用。
 

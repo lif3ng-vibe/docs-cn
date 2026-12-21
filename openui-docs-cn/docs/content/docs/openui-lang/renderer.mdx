@@ -1,0 +1,161 @@
+---
+title: 渲染器
+description: 在 React 中解析并渲染 OpenUI Lang 流。
+---
+
+`<Renderer />` 使用你的组件库把 OpenUI Lang 文本转换为 React UI。
+
+## 基本用法
+
+```tsx
+import { Renderer } from "@openuidev/react-lang";
+import { openuiLibrary } from "@openuidev/react-ui";
+
+export function AssistantMessage({
+  content,
+  isStreaming,
+}: {
+  content: string | null;
+  isStreaming: boolean;
+}) {
+  return <Renderer library={openuiLibrary} response={content} isStreaming={isStreaming} />;
+}
+```
+
+## Props
+
+| Prop            | 类型                                                                                           | 说明                                                                                                                                                             |
+| :-------------- | :--------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `response`      | `string \| null`                                                                               | 原始 OpenUI Lang 文本，或一条存储的消息。渲染器渲染其内容并忽略上下文。参见[消息协议](/docs/openui-lang/message-protocol)。                                       |
+| `library`       | `Library`                                                                                      | 由 `createLibrary(...)` 创建的组件库。                                                                                                                           |
+| `isStreaming`   | `boolean`                                                                                      | 表示流式传输正在进行。                                                                                                                                           |
+| `onAction`      | `(event: LibraryActionEvent<L>) => void`                                                       | 接收来自交互组件的结构化动作事件。类型来自组件库的自定义动作。                                                                                                   |
+| `onStateUpdate` | `(state: Record<string, any>) => void`                                                         | 表单字段变化时调用，携带原始的字段状态表。                                                                                                                       |
+| `initialState`  | `Record<string, any>`                                                                          | 加载时填充表单状态（例如来自持久化的消息）。                                                                                                                     |
+| `onParseResult` | `(result: ParseResult \| null) => void`                                                        | 调试/查看最近一次解析结果。                                                                                                                                      |
+| `toolProvider`  | `Record<string, (args: Record<string, unknown>) => Promise<unknown>> \| McpClientLike \| null` | 处理 `Query()` / `Mutation()` 工具调用。可传入函数表或 [MCP](https://modelcontextprotocol.io/docs/getting-started/intro) 客户端。                                 |
+| `queryLoader`   | `React.ReactNode`                                                                              | 自定义加载指示器；默认为转圈动画。                                                                                                                               |
+| `children`      | `React.ReactNode`                                                                              | 可选的渲染器插槽组合；省略时内容与加载指示器一起显示。                                                                                                           |
+| `onError`       | `(errors: OpenUIError[]) => void`                                                              | 来自解析器与查询系统的结构化、对 LLM 友好的错误。适合自动纠错循环。问题解决时会以 `[]` 调用。                                                                    |
+
+## 接入工具
+
+对使用 `Query()` 和 `Mutation()` 的界面，传入一个 `toolProvider`。两种方式：
+
+```tsx
+// Function map: one async function per tool
+<Renderer
+  toolProvider={{
+    list_tickets: async (args) => fetch("/api/tickets").then((r) => r.json()),
+    create_ticket: async (args) =>
+      fetch("/api/tickets", { method: "POST", body: JSON.stringify(args) }).then((r) => r.json()),
+  }}
+  library={library}
+  response={code}
+/>;
+
+// MCP client: pass a configured MCP client directly
+import { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
+
+const client = new Client({ name: "my-app", version: "1.0.0" });
+await client.connect(new StreamableHTTPClientTransport(new URL("/api/mcp")));
+<Renderer toolProvider={client} library={library} response={code} />;
+```
+
+这些示例为演示做了简化。在生产环境中，你还需要处理鉴权、错误边界和连接生命周期。
+
+## 错误处理
+
+`onError` 接收结构化错误，适合回传给 LLM 进行纠正：
+
+```tsx
+<Renderer
+  library={library}
+  response={code}
+  toolProvider={mcp}
+  onError={(errors) => {
+    if (!errors.length) return;
+    const msg = errors
+      .map(
+        (e) =>
+          `[${e.source}] ${e.statementId ? `"${e.statementId}": ` : ""}${e.message}${e.hint ? `\nHint: ${e.hint}` : ""}`,
+      )
+      .join("\n\n");
+    // Send back to LLM for self-correction
+    sendToLLM(`Fix these errors:\n\n${msg}`);
+  }}
+/>
+```
+
+错误码：
+
+| 代码                | 来源           | 说明                                                                                               |
+| :------------------ | :------------- | :------------------------------------------------------------------------------------------------- |
+| `unknown-component` | parser         | 组件名不在组件库中                                                                                 |
+| `missing-required`  | parser         | 必填 prop 未提供                                                                                   |
+| `null-required`     | parser         | 必填 prop 被显式置为 null                                                                          |
+| `type-mismatch`     | parser         | 参数与 prop 的类型或枚举不匹配                                                                     |
+| `excess-args`       | parser         | 位置参数多于 schema 参数（多余的被丢弃，仍会渲染）                                                 |
+| `inline-reserved`   | parser         | Query/Mutation 被内联使用，而不是放在顶层                                                          |
+| `unknown-function`  | parser         | `@Name(...)` 不是内置函数、动作或组件库函数                                                        |
+| `no-root`           | parser         | 没有可用的入口语句（参见[入口语句](/docs/openui-lang/specification#入口语句)）              |
+| `parse-failed`      | parser         | 响应文本没有产生任何语句                                                                           |
+| `parse-exception`   | parser         | 解析器在畸形输入上崩溃                                                                             |
+| `tool-not-found`    | query/mutation | toolProvider 中找不到该工具名                                                                      |
+| `tool-error`        | query/mutation | 工具调用失败                                                                                       |
+| `mcp-error`         | query/mutation | MCP 工具返回了错误                                                                                 |
+| `runtime-error`     | runtime        | 表达式求值或组件库函数调用在某个 prop 上失败                                                       |
+| `render-error`      | runtime        | React 组件在渲染过程中抛出异常                                                                     |
+
+`severity: "warning"` 的错误没有阻止页面渲染，例如 `no-root` 回退入口。把错误回传给 LLM 时请跳过 warning。
+
+如果没有提供 `onError` 回调，错误会记录到 `console.warn`，而不是被静默吞掉。
+
+## 流式行为
+
+- 分块到达时解析器会重新运行。
+- 前向引用会在其语句到达时得到解析。
+- 未解析的引用和无效组件会从数组中剔除（不会留下 null 空洞）。
+- `meta.orphaned` 在每个分块上列出已定义但不可达的语句。可在流式过程中用它调试。
+- 当前渲染器 API 中没有 `nodePlaceholder` prop。
+
+## 动作
+
+```tsx
+<Renderer
+  library={openuiLibrary}
+  response={content}
+  onAction={(event) => {
+    if (event.type === "continue_conversation") {
+      // event.humanFriendlyMessage: display label
+      // event.formState: raw field values at time of action
+    }
+  }}
+/>
+```
+
+## 供组件作者使用的 Hook
+
+在用 `defineComponent(...)` 定义的组件内部使用。`$variables` 在语言中的工作方式参见[响应式状态](/docs/openui-lang/reactive-state)。
+
+- `useStateField(name, value?)` —— 响应式 `$variable` 绑定（输入类组件首选）
+- `useIsStreaming()`
+- `useIsQueryLoading()`
+- `useTriggerAction()`
+- `useRenderNode()`
+- `useFormValidation()`
+- `useFormName()` / `useGetFieldValue()` / `useSetFieldValue()`
+
+在组件渲染器中，`renderNode` 也会作为 prop 直接传入。
+
+## 嵌套 children 的示例
+
+```tsx
+const Dashboard = defineComponent({
+  name: "Dashboard",
+  description: "Container",
+  props: z.object({ cards: z.array(StatCard.ref) }),
+  component: ({ props, renderNode }) => <div>{renderNode(props.cards)}</div>,
+});
+```

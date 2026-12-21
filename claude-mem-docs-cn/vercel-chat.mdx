@@ -1,0 +1,85 @@
+---
+title: Vercel Chat SDK
+description: 通过本地 Chat SDK Web 适配器显式保存并召回一个项目的记忆。
+---
+
+## 这个示例做什么
+
+`examples/vercel-chat/` 中的可运行示例使用真实的 Chat SDK 与其官方 Web 适配器。一个本地已认证的聊天接受三条命令：
+
+| 命令 | 结果 |
+| --- | --- |
+| `save <note>` | 通过 worker 的记忆 API 显式保存该文本，并返回其观察记录（observation）ID。 |
+| `search <query>` | 在服务器配置的项目中搜索观察记录。 |
+| `get <ID>` | 取回该项目已保存的观察记录；ID 超出该项目时返回空数组。 |
+
+这是显式保存与召回。它不会自动捕获对话、把记忆注入模型，或连接 Slack 或 Discord 账号。本地 Web 工作流不需要模型或平台账号。
+
+已在 macOS 上用 Bun 1.4.4、`chat` 4.44.0、`@chat-adapter/web` 4.44.0 与 `@chat-adapter/state-memory` 4.44.0 测试。Windows 与 Linux 未测试。
+
+官方参考资料：[Chat SDK](https://chat-sdk.dev/docs)、[Web 适配器与认证](https://chat-sdk.dev/adapters/official/web)与[记忆状态适配器](https://chat-sdk.dev/adapters/official/memory)。
+
+## 设置
+
+使用一个带有正在运行本地 worker 的 Claude-Mem 检出。测试时，请按[开发](/development)中的说明使用单独的 worker/数据库。演示绝不会自行启动或配置 worker。
+
+在 Claude-Mem 检出中，安装该示例独立的依赖：
+
+```bash
+npm install --prefix examples/vercel-chat
+```
+
+从其排除规则应生效的项目目录中启动演示，并使用示例的绝对路径：
+
+```bash
+export CHAT_MEMORY_PROJECT='chat-practice'
+export CLAUDE_MEM_WORKER_URL="http://127.0.0.1:$((37700 + $(id -u) % 100))"
+export CHAT_DEMO_PORT='3210'
+export CHAT_DEMO_TOKEN="$(openssl rand -hex 32)"
+bun /absolute/path/to/claude-mem/examples/vercel-chat/memory.mjs &
+CHAT_DEMO_PID=$!
+```
+
+这行代码在 macOS 与 Linux 上计算 worker 每用户默认端口，即 `37700 + (你的用户 ID % 100)`。如果 `~/.claude-mem/settings.json` 中设置了 `CLAUDE_MEM_WORKER_PORT`，请改用该端口。用 `curl -s "$CLAUDE_MEM_WORKER_URL/api/health"` 检查它。演示没有默认值，且在 `CLAUDE_MEM_WORKER_URL` 未设置时会退出。worker URL 必须是不含凭据、路径或查询参数的纯 `http://127.0.0.1:PORT` 源。演示只监听 `127.0.0.1`。token 必须至少有 24 个字符，且示例不会打印它。请同样把它保留在你 HTTP 客户端的环境中。
+
+Web 适配器官方的 `getUser` 回调会检查 bearer token 并识别唯一的本地拥有者。项目只来自 `CHAT_MEMORY_PROJECT`，而不是来自客户端消息字段或线程名称。不要把这个单拥有者示例当作公开或共享的应用暴露出去。已部署的应用需要自己的、经认证的用户到项目授权。
+
+## 试用这些命令
+
+在同一个终端中，使用 Web 适配器的 AI SDK HTTP 协议发送一条消息：
+
+```bash
+curl --fail-with-body -N "http://127.0.0.1:${CHAT_DEMO_PORT}/chat" \
+  -H "Authorization: Bearer ${CHAT_DEMO_TOKEN}" \
+  -H 'Content-Type: application/json' \
+  --data '{"id":"practice","messages":[{"id":"note-1","role":"user","parts":[{"type":"text","text":"save Restore must reject snapshots missing required tables."}]}]}'
+```
+
+响应是一个 `data:` 事件流。其 `text-delta` 包含 worker 的 JSON 保存回执。请保留这个数字观察记录 ID。
+
+供稍后召回时，请发送同样的请求，使用新的消息 ID，并把 `text` 设为 `search restore snapshots`，然后 `get <返回的数字 ID>`。会话（session）`id` 也可以改变：已保存的记忆归属于配置的项目，并在聊天重启后仍然留存。消息 ID 在重新投递同一事件时应保持稳定，对新命令则应使用新 ID。
+
+只有 `save` 会写入记忆。普通对话会返回帮助。重复投递完全相同的保存会使用 worker 既有的事务性 `sourceFingerprint` 去重。该指纹包含线程、消息 ID 与确切的命令文本。不调用任何模型，且在写入结果含糊后没有自动重试。
+
+演示会把它的工作目录传给显式保存，因此 worker 的项目排除检查会生效。被跳过或未确认的保存会报告为错误。worker 既有的保留与同步设置仍然适用于成功保存的笔记。
+
+## 可重复的验证
+
+在 Claude-Mem 检出中，且示例依赖已安装、当前 bundle 已构建时：
+
+```bash
+BUN_BIN=/absolute/path/to/bun python3 tests/fixtures/vercel-chat-smoke.py
+```
+
+该夹具（fixture）使用临时主目录、设置文件、数据库与空闲的 localhost 端口。它驱动实际的 Web 适配器 HTTP 流与重新构建的 worker。它验证确切的笔记文本、后续线程召回、重复回执处理、一个匹配的外来项目被排除在搜索与选定 ID 取回之外、被拒绝的未认证请求、被排除项目的保存，以及 worker 停止时的显式错误。它不发起任何付费推理调用，并在退出时停止自己的进程。
+
+这检查的是本地 SDK 传输，而不是浏览器 UI 或任何外部聊天平台。
+
+## 故障排查与断开
+
+- **HTTP 401**：确保客户端与服务器使用相同的 token。不会有 token 发送给 worker。
+- **`text-delta` 中的 worker 错误**：HTTP 流可能成功而命令失败。请检查返回的 JSON 中的 `error`；不要把 HTTP 200 单独视为保存成功。
+- **取回为空**：请使用已保存的数字 ID 与同一个服务器配置的项目。来自其他项目的 ID 会被有意不返回。
+- **项目被排除**：请从预期的目录运行，并检查 worker 的排除设置。演示不会覆盖它们。
+
+在同一个终端中运行 `kill "$CHAT_DEMO_PID"` 来停止你启动的演示进程。它的聊天状态只保存在 RAM 中，且消息历史持久化已禁用。已保存的 worker 记忆仍会保留。不会安装或更改任何 Claude、Codex 或平台配置；移除示例依赖不会断开其他任何东西。

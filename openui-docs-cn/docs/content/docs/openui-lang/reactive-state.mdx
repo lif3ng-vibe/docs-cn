@@ -1,0 +1,164 @@
+---
+title: 响应式状态
+description: 将 UI 状态保存在 $变量 中，用户改动界面时无需再次调用模型即可更新生成的 UI。
+---
+
+import { ReactivityDiagram } from "@/components/openui-lang-diagrams";
+
+响应式状态（reactive state）让生成的 UI 具备交互性：筛选器、标签页和输入框可以响应用户操作，而无需再次调用模型。模型声明一个 `$variable`，并在多处使用它。当用户修改它时，渲染器会更新所有读取它的位置。
+
+例如，一个仪表盘包含日期范围选择器、一个标题和一个图表。用户选择了 “30 days”，标题变为 “Showing last 30 days”，图表拉取 30 天的数据。这些联动逻辑是模型在第一次响应中一次性写好的。
+
+<LazyVideo
+  src="/docs-cn/openui/videos/openui-lang/reactive.mp4"
+  autoPlay
+  loop
+  muted
+  playsInline
+  className="w-full rounded-lg"
+/>
+
+## 声明变量
+
+`$variable` 是一条名称以 `$` 开头的语句：
+
+```text
+$days = "7"
+$title = ""
+$showEdit = false
+```
+
+右侧的值就是默认值。
+
+## 绑定到输入框
+
+当 `$variable` 被传给输入框的 `value` prop 时，二者保持同步：用户修改输入框，变量随之更新；变量变化时，输入框显示新值。
+
+```text
+$days = "7"
+filter = Select("days", [SelectItem("7", "7 days"), SelectItem("30", "30 days")], null, null, $days)
+```
+
+在 `openuiLibrary` 中，`value` 是 `Select` 和 `Input` 的第五个参数，因此模型会用 `null` 占位，跳过它不使用的 placeholder 和 rules 参数。
+
+## 在表达式中使用变量
+
+任何表达式都可以读取 `$variable`：
+
+```text
+title = TextContent("Showing last " + $days + " days")
+data = Query("analytics", {days: $days}, {rows: []})
+```
+
+当用户在 Select 中选择 “30” 时，`$days` 随之变化。渲染器会更新标题，并用新值重新拉取 Query。
+
+## 通过按钮改变状态
+
+`@Set` 是一个动作（action），在按钮被点击时为变量赋值：
+
+```text
+btn = Button("Show 30 days", @Set($days, "30"))
+```
+
+要设置多个变量，可以在 `Action([...])` 中放入多个动作，它们会按顺序执行：
+
+```text
+saveBtn = Button("Save", Action([@Set($showEdit, false), @Set($saved, true)]))
+```
+
+## 重置为默认值
+
+`@Reset` 将变量恢复为声明时的默认值：
+
+```text
+$title = ""
+$priority = "medium"
+resetBtn = Button("Clear", @Reset($title, $priority))
+```
+
+点击后，`$title` 恢复为 `""`，`$priority` 恢复为 `"medium"`。
+
+## 条件渲染
+
+三元表达式可以根据状态显示或隐藏部分 UI。与其他表达式一样，其结果必须赋值给一条语句：
+
+```text
+$showHelp = false
+helpBtn = Button("Help", @Set($showHelp, true))
+help = $showHelp ? Callout("info", "Tip", "Pick a range to update the chart.") : null
+root = Stack([helpBtn, help])
+```
+
+## 响应式机制的工作原理
+
+<ReactivityDiagram />
+
+当 `$variable` 变化时，渲染器会：
+
+1. 更新所有绑定到它的输入框。
+2. 重新拉取参数中用到它的所有 `Query`。
+3. 重新求值所有读取它的表达式。
+4. 重新渲染 props 发生变化的组件。
+
+模型只负责声明并使用变量，渲染器负责让所有内容保持同步。
+
+## 完整示例
+
+一个用量仪表盘，日期范围驱动标题和图表。
+
+你的应用使用 `openuiLibrary` 渲染响应，并向渲染器提供一个工具：
+
+```tsx
+"use client";
+
+import { Renderer } from "@openuidev/react-lang";
+import { openuiLibrary } from "@openuidev/react-ui";
+
+export function Dashboard({ response }: { response: string }) {
+  return (
+    <Renderer
+      library={openuiLibrary}
+      response={response}
+      toolProvider={{
+        get_usage: async ({ days }) => fetch(`/api/usage?days=${days}`).then((r) => r.json()),
+      }}
+    />
+  );
+}
+```
+
+模型输出如下：
+
+```text
+root = Stack([header, filter, summary, chart])
+header = CardHeader("Usage")
+$days = "7"
+filter = FormControl("Date range", Select("days", [SelectItem("7", "7 days"), SelectItem("30", "30 days")], null, null, $days))
+usage = Query("get_usage", {days: $days}, {rows: []})
+summary = TextContent("Showing last " + $days + " days, " + @Sum(usage.rows.events) + " events")
+chart = LineChart(usage.rows.day, [Series("Events", usage.rows.events)])
+```
+
+用户会看到一张 “Usage” 卡片，其中的日期范围选择器默认为 “7 days”，还有一行摘要和一个折线图。当用户选择 “30 days” 时，摘要变为 “Showing last 30 days”，渲染器带着 `{ days: "30" }` 调用 `get_usage`，图表用新数据重绘。整个过程不会再次调用模型。
+
+## 你的组件需要做什么
+
+`openuiLibrary` 中的组件已经支持 `$variable` 绑定。你自己库里的组件只要满足以下条件即可支持：
+
+1. 用 `reactive(...)` 标记该 prop，例如 `value: reactive(z.string().optional())`。
+2. 通过 `useStateField(props.name, props.value)` 读写该值，而不是使用本地 React state。
+
+`useStateField` 返回 `{ value, setValue }`。调用 `setValue` 会更新对应的 `$variable`，渲染器会重新求值所有读取它的表达式。完整组件示例参见 [交互](/docs/openui-lang/interactivity#响应式状态variables)。
+
+## 何时使用
+
+以下场景适合使用响应式状态：
+
+- 筛选器、标签页或开关需要改变 UI 展示的内容。
+- 表单输入要作为 `Query` 或 `Mutation` 的输入。
+- 按钮需要打开弹窗或显示某个区块。
+
+以下场景不要使用：
+
+- 改动需要模型重新推理或重新布局。此时应改用 `@ToAssistant` 发送消息。
+- 该值从不变化。直接用普通语句即可，例如 `title = "Usage"`。

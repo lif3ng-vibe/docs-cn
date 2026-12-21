@@ -1,0 +1,61 @@
+---
+title: "HTTP API"
+description: "基于 HTTP 的健康检查与告警接入。"
+---
+
+OpenSRE 后端对外提供一个 HTTP API（FastAPI，`gateway/web/webapp.py`）。所有
+路由都运行在单一端口上（默认 `8000`）。如果你想在自己的代码中以进程内方式驱动
+智能体（agent），请改用 [Python API](/guides/python-api)。在生产环境中，请务必通过 HTTPS 调用
+API——将服务部署在终止 TLS 的负载均衡器之后（后端由 Terraform 管理，独立于
+本仓库）。
+
+在生产环境中，应在应用前置的负载均衡器或反向代理上终止 TLS。
+
+## 认证
+
+| 路由 | 调用方 | 认证方式 |
+| --- | --- | --- |
+| `POST /alerts` | 机器调用（告警来源、CI、调度器） | 设置 `OPENSRE_ALERT_LISTENER_TOKEN` 并发送 `Authorization: Bearer <token>`。若未设置，则仅接受来自回环地址（loopback）的调用方。 |
+| `GET /`、`/health`、`/ok`、`/healthz`、`/readyz` | 健康探针 | 无 |
+
+## 健康检查
+
+| 路由 | 行为 |
+| --- | --- |
+| `GET /healthz` | 存活检查。始终返回 `{"status": "ok"}`。 |
+| `GET /readyz` | 就绪检查。在网关就绪之前，返回 `503` 与 `{"status": "not_ready"}`。 |
+| `GET /`、`/health`、`/ok` | LLM 配置检查。返回版本号与 `llm_configured`。在配置 LLM 之前，状态码为 `503`。 |
+
+```bash
+curl https://<host>/healthz
+curl https://<host>/readyz
+curl https://<host>/health
+```
+
+## 告警接入
+
+将一条告警加入队列，交由后台处理。返回 `202`：
+
+```bash
+curl -X POST "https://<host>/alerts" \
+  -H "Authorization: Bearer $OPENSRE_ALERT_LISTENER_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"text": "CPU above 90% on checkout-db", "source": "grafana"}'
+```
+
+必填字段：`text`。可选字段：`alert_name`、`severity`、`source`、
+`received_at`。请求体超过 1 MiB 时返回 `413`。
+
+入队的告警会由智能体的告警收件箱（alert inbox）接管——交互式 Shell 会通过
+`/alerts` 展示它们，聊天网关则会将其推送到配对的频道。
+
+## 状态码
+
+| 状态码 | 含义 |
+| --- | --- |
+| `202` | 已接受（`POST /alerts`） |
+| `400` | JSON 格式错误或缺少必填字段 |
+| `401` | 缺少 Bearer token 或其无效 |
+| `403` | 未设置 `OPENSRE_ALERT_LISTENER_TOKEN` 的非回环调用方 |
+| `413` | 告警内容超过 1 MiB |
+| `503` | LLM 未配置（`/health`）或网关未就绪（`/readyz`） |

@@ -1,0 +1,52 @@
+---
+title: Gemini CLI
+description: "捕获 Gemini CLI 的工作内容，并在后续会话中召回已保存的记忆"
+icon: terminal
+---
+
+Gemini CLI 可以通过 Claude-Mem 记录实时的提示词与工具事件，并在新会话（session）开始时接收已保存的记忆。该集成与 Gemini 模型提供商（provider）以及 Antigravity CLI 适配器相互独立。
+
+想改用 Antigravity CLI（`agy`）？它有自己的一套设置流程：`npx claude-mem install --ide antigravity`（参见 [Antigravity CLI](/antigravity-cli/setup)）。
+
+## 连接
+
+先安装 Claude-Mem 与 Bun，再配置你想使用的观察者提供商（observer provider）。自动观察记录（observation）与摘要会使用该提供商，并可能消耗其额度。
+
+```bash
+npx claude-mem gemini install
+npx claude-mem gemini status
+```
+
+设置完成后请重启 Gemini CLI。安装器会向 `~/.gemini/settings.json`（设置了 `GEMINI_CLI_HOME` 时则是 `$GEMINI_CLI_HOME/.gemini/settings.json`）写入具名的 hook。它会保留其他设置、hook 与 MCP 服务器，并在首次改动之前把原始文件另存为 `settings.json.claude-mem.bak`。重复安装只替换 Claude-Mem 的捕获 hook。安装与卸载还会移除旧版 Claude-Mem 写入同一文件的 `hook gemini-cli` 与 `hook antigravity-cli` 条目，以免工具调用被捕获两次；`status` 会报告任何残留条目。
+
+现有的 CMEM Pro 远程 MCP 召回（recall）配置不受影响。该命令只安装捕获 hook；MCP 工具访问仍是单独的配置。来自 Claude-Mem 自身召回工具（`cmem` 或 `claude-mem` MCP 服务器）的结果不会被再次观察。
+
+## 捕获哪些内容
+
+| Gemini 事件 | Claude-Mem 行为 |
+| --- | --- |
+| SessionStart | 注入已保存的项目上下文 |
+| BeforeAgent | 记录当前提示词并初始化其会话 |
+| AfterTool | 把当前工具的输入与结果发送给观察者 |
+| AfterAgent | 用最终响应请求一份摘要 |
+| SessionEnd | 记录会话完成的元数据 |
+
+适配器会保留 Gemini 的会话 ID 与工作目录，platform 为 `gemini`。共享的隐私过滤器、排除项目设置与观察者捕获开关同样适用。捕获的文本与工具结果会发送到你配置的观察者提供商；已保存的记忆则遵循你现有的同步设置。
+
+捕获使用现有的有界实时交接（handoff）。worker 不可用期间错过的事件不会自动重放。Gemini CLI 0.44.1 不会在 AfterTool 中提供工具调用 ID，因此在外部重复投递 hook 的场景下，该集成无法保证识别出重复事件。它也不会从工具参数中凭空编造 ID。
+
+## 验证
+
+在一个用完即弃的项目里，让 Gemini CLI 读取一个包含独特事实的无害文件，然后在 Claude-Mem 查看器（viewer）或检索工具中检查保存下来的观察记录。在同一项目里再启动一个新的 Gemini 会话，确认其初始记忆上下文中含有这条观察记录。
+
+Hook 格式基于[官方 Gemini CLI hook 参考](https://geminicli.com/docs/hooks/reference/)。验证工作使用 macOS 上的 Gemini CLI 0.44.1、隔离的合成项目以及本地假模型端点完成，走的是真实的 CLI 与重建后的 worker，没有产生付费调用。该测试并未确立真实 Google 模型的行为，也未确立 Windows/Linux 上的执行情况。
+
+## 故障排查与断开连接
+
+如果没有出现记忆，请运行 `npx claude-mem gemini status`，检查 worker 与所选观察者提供商是否可用，并检查你的隐私排除项。缺少工具调用 ID 是宿主的限制，而不是设置错误。
+
+```bash
+npx claude-mem gemini uninstall
+```
+
+卸载只移除受管的捕获 hook，会保留记忆、MCP 配置以及其他无关的 Gemini 设置。`npx claude-mem uninstall` 会执行同样的清理。如果只想停用自动观察与摘要调用而不移除 hook，请在 Claude-Mem 设置中把 `CLAUDE_MEM_OBSERVER_ENABLED` 设为 `false`。

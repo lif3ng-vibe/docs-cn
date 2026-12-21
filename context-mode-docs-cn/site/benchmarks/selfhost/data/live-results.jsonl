@@ -1,0 +1,4 @@
+{"step": "live_bench", "scenario": "version", "n": 200, "conc": 2, "p50": 112.7, "p95": 146.8, "p99": 207.3, "rps": 17, "errors": 0, "server_ms": {"n": 0, "p50": null, "p95": null, "p99": null}, "placement": {"remote-FRA": 200}}
+{"step": "live_bench", "scenario": "auth401", "n": 200, "conc": 2, "p50": 112.3, "p95": 143.8, "p99": 837.5, "rps": 15.7, "errors": 0, "server_ms": {"n": 0, "p50": null, "p95": null, "p99": null}, "placement": {"remote-FRA": 200}}
+{"step": "live_bench", "scenario": "do_read", "n": 200, "conc": 2, "p50": 137.4, "p95": 545.3, "p99": 722.5, "rps": 10.8, "errors": 0, "server_ms": {"n": 200, "p50": 23, "p95": 413, "p99": 559}, "placement": {"remote-FRA": 200}}
+{"step": "live_bench", "scenario": "do_write", "n": 200, "conc": 2, "p50": 200.1, "p95": 671.5, "p99": 903.9, "rps": 7.6, "errors": 0, "server_ms": {"n": 200, "p50": 81, "p95": 533, "p99": 581}, "placement": {"remote-FRA": 200}}

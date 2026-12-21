@@ -1,0 +1,49 @@
+---
+title: "Monica"
+description: "开源的个人关系管理器。"
+og:
+  description: "Deploy Monica on Coolify to keep track of contacts, conversations, reminders, and important dates for the people in your life."
+category: "效率"
+icon: "/docs-cn/coolify/images/services/monica-logo.svg"
+---
+
+# Monica
+
+<ZoomImage src="/docs-cn/coolify/images/services/monica-logo.svg" alt="Monica 标志" />
+
+## Monica 是什么？
+
+Monica 是一个开源的个人关系管理器（personal relationship manager，即个人 CRM）。它可以帮助你记住生活中每个人的详细信息：对话记录、生日、礼物、欠款、活动，以及重要日期的提醒。
+
+## 部署
+
+Coolify 模板会运行三个容器：
+
+| 容器 | 用途 |
+|---|---|
+| `monica` | Web 应用（Apache，端口 80）。每次启动时都会运行数据库迁移并创建 API 密钥。 |
+| `monica-cron` | 每分钟运行一次 Laravel 调度器，发送提醒并执行计划任务。 |
+| `mariadb` | 数据库。 |
+
+Coolify 会生成应用密钥（application key）、哈希盐值（hash salt）与数据库凭据，部署后无需运行任何设置命令。
+
+1. 部署该服务。
+2. 打开服务 URL。
+3. 在 `/register` 注册第一个账户。
+
+## 持久化存储
+
+| 卷 | 路径 | 内容 |
+|---|---|---|
+| `monica-storage` | `/var/www/html/storage` | 上传的文件、日志与 OAuth 密钥。请备份此卷。 |
+| `mariadb-data` | `/var/lib/mysql` | 数据库。 |
+
+## 邮件
+
+Monica 通过电子邮件发送提醒。若要发送邮件，请将 `MAIL_*` 变量（例如 `MAIL_MAILER`、`MAIL_HOST`、`MAIL_PORT`、`MAIL_USERNAME`、`MAIL_PASSWORD`、`MAIL_FROM_ADDRESS`）添加到 `monica` 与 `monica-cron` 服务中。参见 [Monica 邮件文档](https://github.com/monicahq/monica/blob/4.x/docs/installation/mail.md?utm_source=coolify.io)。
+
+## 相关链接
+
+- [官方网站](https://www.monicahq.com?utm_source=coolify.io)
+- [GitHub](https://github.com/monicahq/monica?utm_source=coolify.io)
+- [Docker 镜像](https://github.com/monicahq/docker?utm_source=coolify.io)

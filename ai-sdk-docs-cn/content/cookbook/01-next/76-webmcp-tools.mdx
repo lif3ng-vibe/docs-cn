@@ -1,0 +1,316 @@
+---
+title: 连接 WebMCP 购物车
+description: 使用 WebMCP 让 AI SDK 智能体读取并更新浏览器中的实时购物车。
+tags: ['next', 'tool use', 'agent', 'mcp', 'webmcp']
+---
+
+# Connect a WebMCP Shopping Cart
+
+[WebMCP](https://webmachinelearning.github.io/webmcp/) 允许网站把 JavaScript 函数暴露为工具。本菜谱将这些工具接入 AI SDK 聊天：模型在服务器上运行，而工具调用会读取并更新当前打开的浏览器标签页中的购物车。
+
+**`createMCPTools` 负责连接两侧**。它把浏览器发送的工具定义转换为 AI SDK 工具，但不附加服务器端执行函数。
+
+这个[可运行的购物车](https://github.com/vercel/ai/tree/main/examples/ai-e2e-next/app/chat/webmcp)包含商品卡片、数量控件和自由输入的聊天。试着说“加两个马克杯”“改成三个”或“移除 T 恤”。按钮和智能体（agent）更新的是同一个购物车。
+
+## 安装
+
+在一个 Next.js App Router 应用中，安装：
+
+<Snippet text="pnpm add ai @ai-sdk/react @ai-sdk/mcp @ai-sdk/openai zod" />
+
+在 `.env.local` 中设置 `OPENAI_API_KEY`，并运行 `pnpm exec next dev --hostname 127.0.0.1`。
+
+<Note>
+  WebMCP 目前是实验性的。在本地开发时，请打开
+  `chrome://flags/#enable-webmcp-testing`，启用 WebMCP testing 并重启
+  Chrome。浏览器必须暴露 `document.modelContext.getTools` 和
+  `executeTool`。
+</Note>
+
+## 暴露站点的购物车工具
+
+使用 `document.modelContext.registerTool` 在浏览器中注册工具。该示例暴露了以下工具：
+
+| 工具             | 输入                      | 操作                              |
+| ---------------- | ------------------------- | --------------------------------- |
+| `getCart`        | `{}`                      | 读取购物车、总价和商品目录。      |
+| `addToCart`      | `{ productId, quantity }` | 添加某个商品的数量。              |
+| `updateCartItem` | `{ productId, quantity }` | 设置精确数量；为 0 时移除该商品。 |
+| `removeFromCart` | `{ productId }`           | 移除某个商品。                    |
+
+例如，读取和添加工具使用站点既有的购物车状态和更新函数：
+
+```ts
+import { z } from 'zod/v4';
+
+const addInput = z.object({
+  productId: z.enum(['t-shirt', 'tote', 'mug']),
+  quantity: z.number().int().min(1).max(20),
+});
+
+await modelContext.registerTool(
+  {
+    name: 'getCart',
+    description: 'Read the current cart, total in USD, and product catalog.',
+    inputSchema: z.toJSONSchema(z.object({})),
+    annotations: { readOnlyHint: true },
+    execute: async () => getCartSnapshot(read()),
+  },
+  { signal },
+);
+
+await modelContext.registerTool(
+  {
+    name: 'addToCart',
+    description: 'Add a quantity of a catalog product to the cart.',
+    inputSchema: z.toJSONSchema(addInput),
+    execute: async input => {
+      const { productId, quantity } = addInput.parse(input);
+      const next = setCartQuantity(
+        read(),
+        productId,
+        read()[productId] + quantity,
+      );
+      write(next);
+      return getCartSnapshot(next);
+    },
+  },
+  { signal },
+);
+```
+
+这里，`read()` 返回当前购物车，`write(next)` 更新店面。`getCartSnapshot` 包含商品目录，因此智能体可以发现尚未加入购物车的商品。`setCartQuantity` 会在写入前校验结果数量。[完整的工具注册](https://github.com/vercel/ai/blob/main/examples/ai-e2e-next/app/chat/webmcp/cart-tools.ts)包含全部四个工具。
+
+在 `'use client'` 组件或 Hook 中，除了 state 之外还要把当前购物车保存在一个 ref 里。同步更新 ref，让连续的工具调用在 React 渲染之前就能看到变更：
+
+```tsx
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { initialCart, type Cart } from './cart-tools';
+
+const [cart, setCart] = useState(initialCart);
+const cartRef = useRef(cart);
+const [ready, setReady] = useState(false);
+const [setupError, setSetupError] = useState<string>();
+const [input, setInput] = useState('');
+
+const writeCart = useCallback((next: Cart) => {
+  cartRef.current = next;
+  setCart(next);
+}, []);
+```
+
+## 连接浏览器 MCP 客户端
+
+在检查浏览器支持之后，于一个 effect 中创建客户端。以普通名称导入实验性传输层（transport）。下方的 `registerCartTools` 是来自[购物车工具模块](https://github.com/vercel/ai/blob/main/examples/ai-e2e-next/app/chat/webmcp/cart-tools.ts)的注册函数。
+
+```tsx
+import {
+  createMCPClient,
+  Experimental_WebMCPTransport as WebMCPTransport,
+  type MCPClient,
+} from '@ai-sdk/mcp';
+import { registerCartTools } from './cart-tools';
+
+const client = useRef<MCPClient>();
+
+useEffect(() => {
+  const modelContext = document.modelContext;
+  if (!modelContext?.getTools || !modelContext.executeTool) return;
+
+  const registration = new AbortController();
+  let mcpClient: MCPClient | undefined;
+
+  async function connect() {
+    await registerCartTools(
+      modelContext,
+      () => cartRef.current,
+      writeCart,
+      registration.signal,
+    );
+    if (registration.signal.aborted) return;
+
+    mcpClient = await createMCPClient({
+      transport: new WebMCPTransport({ modelContext }),
+    });
+    if (registration.signal.aborted) {
+      await mcpClient.close();
+      return;
+    }
+    client.current = mcpClient;
+    setReady(true);
+  }
+
+  connect().catch(error => {
+    if (!registration.signal.aborted) setSetupError(error.message);
+  });
+
+  return () => {
+    registration.abort();
+    void mcpClient?.close();
+  };
+}, [writeCart]);
+```
+
+[完整的浏览器 Hook](https://github.com/vercel/ai/blob/main/examples/ai-e2e-next/app/chat/webmcp/use-cart-agent.ts)包含就绪与错误状态、清理逻辑，以及针对该实验性浏览器 API 的本地类型声明。此外，`webmcp-types` 也为 `document.modelContext` 提供类型定义。
+
+## 在服务器上转换工具定义
+
+使用 **[`createMCPTools`](/docs/reference/ai-sdk-core/create-mcp-tools)** 来校验浏览器的工具定义并构建模型的工具。把得到的工具同时传给 `streamText` 和 `convertToModelMessages`，后者会转换对话历史中返回的 MCP 结果。
+
+这个本地演示会拒绝附件和非本地请求。请把示例中的[本地请求守卫](https://github.com/vercel/ai/blob/main/examples/ai-e2e-next/app/api/code-execution-files/is-local-development-request.ts)复制到下方导入的路径。
+
+```ts filename="app/api/chat/webmcp/route.ts"
+import { createMCPTools, MCPClientError } from '@ai-sdk/mcp';
+import { openai } from '@ai-sdk/openai';
+import {
+  convertToModelMessages,
+  createUIMessageStreamResponse,
+  safeValidateUIMessages,
+  streamText,
+  toUIMessageStream,
+} from 'ai';
+import { isLocalDevelopmentRequest } from '../../code-execution-files/is-local-development-request';
+
+export async function POST(request: Request) {
+  if (!isLocalDevelopmentRequest(request)) {
+    return new Response('WebMCP is only available in local development.', {
+      status: 403,
+      headers: { 'Cache-Control': 'no-store' },
+    });
+  }
+
+  const {
+    messages,
+    tools: definitions,
+  }: {
+    messages: unknown;
+    tools: unknown;
+  } = await request.json();
+
+  if (!Array.isArray(definitions) || definitions.length > 32) {
+    return new Response('Invalid browser tool definitions', { status: 400 });
+  }
+
+  let tools: ReturnType<typeof createMCPTools>;
+  try {
+    tools = createMCPTools(definitions);
+  } catch (error) {
+    if (!MCPClientError.isInstance(error)) throw error;
+    return new Response('Invalid browser tool definitions', { status: 400 });
+  }
+
+  const validatedMessages = await safeValidateUIMessages({ messages, tools });
+  // Reject attachments before conversion can reach the file downloader.
+  if (
+    !validatedMessages.success ||
+    validatedMessages.data.some(
+      message =>
+        (message.role !== 'user' && message.role !== 'assistant') ||
+        message.parts.some(
+          part =>
+            part.type !== 'text' &&
+            (message.role !== 'assistant' ||
+              (part.type !== 'step-start' && part.type !== 'dynamic-tool')),
+        ),
+    )
+  ) {
+    return new Response('Only text and browser tool results are supported.', {
+      status: 400,
+    });
+  }
+
+  const result = streamText({
+    model: openai('gpt-6.2-astra'),
+    instructions:
+      'Help the user shop. Read the cart and catalog before discussing products or totals. Only change the cart when asked. Use the tools to add, update, and remove items. Keep replies short.',
+    messages: await convertToModelMessages(validatedMessages.data, { tools }),
+    tools,
+    abortSignal: request.signal,
+  });
+
+  return createUIMessageStreamResponse({
+    stream: toUIMessageStream({ stream: result.stream }),
+  });
+}
+```
+
+API key 保留在服务器端。这里的工具没有 `execute` 函数：执行由浏览器完成。
+
+## 在浏览器中发送消息并运行工具
+
+在同一个客户端组件中，于每次请求前获取当前的工具。使用浏览器客户端处理模型的工具调用，并通过 `addToolOutput` 返回结果：
+
+```tsx
+import { useChat } from '@ai-sdk/react';
+import {
+  DefaultChatTransport,
+  lastAssistantMessageIsCompleteWithToolCalls,
+} from 'ai';
+
+const { messages, sendMessage, addToolOutput, status } = useChat({
+  transport: new DefaultChatTransport({
+    api: '/api/chat/webmcp',
+    async prepareSendMessagesRequest({ messages }) {
+      const { tools } = await client.current!.listTools();
+      return { body: { messages, tools } };
+    },
+  }),
+  sendAutomaticallyWhen: lastAssistantMessageIsCompleteWithToolCalls,
+  async onToolCall({ toolCall }) {
+    if (!toolCall.dynamic) return;
+    try {
+      const output = await client.current!.callTool({
+        name: toolCall.toolName,
+        arguments: toolCall.input as Record<string, unknown>,
+      });
+      // Do not await this inside onToolCall.
+      addToolOutput({
+        tool: toolCall.toolName,
+        toolCallId: toolCall.toolCallId,
+        output,
+      });
+    } catch (error) {
+      addToolOutput({
+        tool: toolCall.toolName,
+        toolCallId: toolCall.toolCallId,
+        state: 'output-error',
+        errorText: error instanceof Error ? error.message : String(error),
+      });
+    }
+  },
+});
+```
+
+`sendAutomaticallyWhen` 会在工具执行完毕后继续对话，包括模型需要再次进行工具调用的情况。保留一个普通的文本输入框，让用户可以提出追问：
+
+```tsx
+<form
+  onSubmit={event => {
+    event.preventDefault();
+    if (
+      !ready ||
+      status === 'submitted' ||
+      status === 'streaming' ||
+      !input.trim()
+    )
+      return;
+    void sendMessage({ text: input.trim() });
+    setInput('');
+  }}
+>
+  <input
+    aria-label="Message"
+    value={input}
+    onChange={event => setInput(event.target.value)}
+  />
+  <button disabled={!ready || status === 'submitted' || status === 'streaming'}>
+    Send
+  </button>
+</form>
+```
+
+像[完整的店面页面](https://github.com/vercel/ai/blob/main/examples/ai-e2e-next/app/chat/webmcp/page.tsx)那样，将 `messages` 与购物车一起渲染。该演示把购物车状态保存在标签页中，刷新后即重置。部署时，请用身份验证替换仅限本地的守卫，并对浏览器提供的定义和结果应用你自己的策略。
+
+---
+
+<GithubLink link="https://github.com/vercel/ai/tree/main/examples/ai-e2e-next/app/chat/webmcp" />

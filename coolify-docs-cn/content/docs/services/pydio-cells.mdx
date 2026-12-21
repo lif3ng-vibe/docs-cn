@@ -30,6 +30,19 @@ Pydio Cells 的上手引导会要求你输入数据库信息：
 </Callout>
 
 
+## 升级到 Pydio Cells 5
+
+新建的服务使用 Pydio Cells 5.1.1。现有服务会保留其原有镜像，直到你在 **Configuration > General > Edit Compose File**（配置 > 常规 > 编辑 Compose 文件）中修改它。
+
+从 v4 到 v5 的迁移会在首次启动时执行。
+
+- 设置外部 URL。
+- 用户需要重新登录。
+- 个人访问令牌将失效。请创建新的令牌。
+- GCS 数据源会被移除。
+
+详见[官方主版本升级说明](https://docs.pydio.com/cells-v5/admin-guide/run-cells-in-production/upgrades/major-versions-upgrade-informations/?utm_source=coolify.io)。
+
 ## 相关链接
 
 - [官方网站](https://www.pydio.com/en/pydio-cells/overview?utm_source=coolify.io)

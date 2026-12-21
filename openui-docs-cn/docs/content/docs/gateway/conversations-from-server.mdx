@@ -1,0 +1,142 @@
+---
+title: 从服务端管理会话
+description: 使用 openui.conversations 在服务端创建、读取并存储会话轮次，并确认每个线程都属于当前登录用户。
+---
+
+`openui.conversations` 以你的组织身份、使用你的 API 密钥读写会话。可以在服务端路由或后台任务中使用它：例如，确认某个线程属于当前登录用户并存储每个新轮次，而无需签发[前端令牌](/docs/gateway/authentication#frontend-tokens)。
+
+```ts title="lib/openui.ts"
+import { OpenUIClient } from "@openuidev/server";
+
+// Reads THESYS_API_KEY. Pass appId when one key serves several apps.
+export const openui = new OpenUIClient();
+```
+
+```ts title="app/api/chat/route.ts"
+import { getSession } from "@/lib/auth"; // your session lookup
+import { openui } from "@/lib/openui";
+
+export async function POST(request: Request) {
+  const session = await getSession(request);
+  if (!session) return new Response("Unauthorized", { status: 401 });
+  const userId = session.user.id;
+  const { conversationId, message } = await request.json();
+  const conversations = openui.chat.conversations;
+
+  const conversation = conversationId
+    ? await conversations.get(conversationId)
+    : await conversations.create({ title: message.slice(0, 60) }, { userId });
+  // A thread id from the browser isn't proof: check it's the signed-in user's.
+  if (conversation.userId !== userId) return new Response("Not found", { status: 404 });
+
+  // The thread so far, oldest first, as Chat Completions messages.
+  const history = await conversations.items.list(conversation.id);
+  const reply = await runYourModel([...history, { role: "user", content: message }]);
+
+  // Store only the new turn: earlier messages are already there.
+  await conversations.items.create(conversation.id, [
+    { role: "user", content: message },
+    { role: "assistant", content: reply },
+  ]);
+  return Response.json({ conversationId: conversation.id, reply });
+}
+```
+
+## 所有者
+
+每次调用都以你的组织身份、使用你的 API 密钥：按 id 调用会读取或修改该会话，无论其所有者是谁。`userId` 在两处指定所有者：
+
+| 调用                         | `userId`                                                                                                        |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `create(params, { userId })` | 必填。该会话归属于该用户（位于客户端的 `appId` 下），因此该用户的前端令牌也能读取它。                            |
+| `list({ userId })`           | 可选。只返回该用户在所有应用中的会话。不传则返回你组织内的全部会话。                                             |
+
+对于没有登录用户的后台任务，可以用自定义的 id 创建，例如 `"system"`。
+
+<Callout type="warn">
+  来自浏览器的会话 id 并不能证明它属于该用户。在读写之前，先 `get` 该会话并确认其 `userId` 是当前登录用户，如上例所示。`userId` 应取自你的会话，绝不要取自浏览器的查询字符串或请求体。
+</Callout>
+
+## 方法
+
+| 方法                                                        | 说明                                                  |
+| ----------------------------------------------------------- | ----------------------------------------------------- |
+| `list(params?)`                                             | 一页会话，按最新在前排序。                            |
+| `create({ title?, metadata? }, { userId })`                 | 为该用户新建一个会话。                                |
+| `get(id, options?)`                                         | 获取单个会话。                                        |
+| `update(id, { title?, metadata? }, options?)`               | 重命名、替换其元数据，或两者同时进行。                |
+| `delete(id, options?)`                                      | 删除会话。已删除的会话无法恢复。                      |
+| `items.list(id, params?)`                                   | 该会话的一页条目，按最新在前排序。                    |
+| `items.create(id, items, options?)`                         | 按顺序添加条目，并返回存储后的结果。                  |
+| `items.get(id, itemId, options?)`                           | 获取单个条目。                                        |
+| `items.update(id, itemId, { content?, status? }, options?)` | 修改条目的内容或状态。                                |
+
+`options` 接受一个用于取消调用的 `signal`。`list` 和 `items.list` 在 `params` 中接受它，同时支持 `limit`（1 到 100，默认 100），以及用于取 `lastId` 之后或 `firstId` 之前那一页的 `after` 或 `before`。`items.list` 还接受 `order: "asc"`，以便从头读取整个线程。
+
+`list` 和 `items.list` 返回 `{ data, hasMore, firstId, lastId }`。要读取整个线程，请把 `lastId` 作为 `after` 传回：
+
+```ts
+const thread = [];
+let after: string | undefined;
+do {
+  const page = await openui.conversations.items.list(id, { order: "asc", after });
+  thread.push(...page.data);
+  after = page.hasMore ? page.lastId : undefined;
+} while (after);
+```
+
+## Chat Completions 与 LangGraph 消息
+
+`openui.chat.conversations` 和 `openui.langgraph.conversations` 是以你所用 SDK 的消息格式进行输入输出的 `openui.conversations`。它们的会话调用完全相同，只有 `items` 有所不同：
+
+|                                  | `items.create(id, messages, options?)` 接受                      | 并返回                                              | `items.list(id, options?)` 返回                                                 |
+| -------------------------------- | ---------------------------------------------------------------- | --------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `openui.conversations`           | 条目                                                             | 存储后的条目                                        | 一页条目                                                                        |
+| `openui.chat.conversations`      | Chat Completions 消息                                            | 存储后的轮次，以 Chat Completions 消息表示          | 整个线程，最早在前，以 Chat Completions 消息表示                                |
+| `openui.langgraph.conversations` | LangChain 消息（`BaseMessage`），或它返回的普通对象              | 存储后的轮次，以 `{ role, content }` 消息表示       | 整个线程，最早在前，以 LangGraph 可接受的 `{ role, content }` 消息表示          |
+
+系统消息会被跳过：它们是指令，而不是历史记录。工具调用只有连同其结果一起才会被存储，因此在工具调用中途停止的轮次仍会让线程对下一个请求保持有效。被跳过的内容不会存储，所以 `items.create` 也不会返回它。这些消息类型来自 `openai` 和 `@langchain/core`：请安装你实际使用的那一个。
+
+```ts title="LangGraph"
+import { HumanMessage } from "@langchain/core/messages";
+
+const history = await openui.langgraph.conversations.items.list(threadId);
+const { messages } = await graph.invoke({ messages: [...history, new HumanMessage(message)] });
+
+// Store only the new turn: the user's message and what the graph added after it.
+await openui.langgraph.conversations.items.create(threadId, messages.slice(history.length));
+```
+
+`items.list` 和 `items.create` 返回普通对象，例如 `{ role: "ai", content, tool_calls }`，因此它们本身不会加载 LangChain。LangGraph 的 `messages` reducer 会把它们转换为 LangChain 消息；在其他地方，可以使用 `@langchain/core/messages` 的 `coerceMessageLikeToMessage`。`items.create` 也接受这些对象原样传入，可与 LangChain 消息混用。
+
+## 会话对象
+
+| 字段              | 说明                                                               |
+| ----------------- | ------------------------------------------------------------------ |
+| `id`              | `conv_…`。                                                         |
+| `title`           | 会话标题（如果设置了）。                                           |
+| `metadata`        | 最多 16 组字符串键值对：键最长 64 个字符，值最长 512 个字符。      |
+| `userId`, `appId` | 会话所属的用户及其应用。                                           |
+| `createdAt`       | Unix 毫秒时间戳。                                                  |
+
+## 条目
+
+条目保持 [Conversations API](/docs/gateway/api/conversations) 的结构：snake_case 字段，`created_at` 为 Unix 秒。读回的条目可以原样添加到另一个会话。按 `type` 区分：
+
+| `type`                 | 字段                                                                             |
+| ---------------------- | -------------------------------------------------------------------------------- |
+| `message`              | `role` 和 `content`：一个字符串，或形如 `{ type: "input_text", text }` 的分片。   |
+| `function_call`        | `call_id`、`name` 和 `arguments`（JSON 字符串）。                                |
+| `function_call_output` | `call_id` 和 `output`。                                                          |
+
+要添加 Chat Completions 或 LangGraph 消息，请使用 [`openui.chat` 或 `openui.langgraph`](#chat-completions-与-langgraph-消息)。系统消息无法存储：它们是指令，而不是历史记录。`items.create` 最多接受 100 个条目，传 0 个则不发起调用。
+
+## 错误
+
+调用失败时会抛出 `OpenUIApiError`，其中带有 `code` 和 HTTP `status`。
+
+| 状态码 | `code`          | 场景                                                     |
+| ------ | --------------- | -------------------------------------------------------- |
+| 404    | `http_error`    | 会话或条目不存在。                                       |
+| 400    | `invalid_input` | `userId` 或 id 缺失或无效。                              |
+| 400    | `http_error`    | OpenUI Cloud 拒绝了某个条目，例如系统消息。              |

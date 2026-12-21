@@ -1,0 +1,137 @@
+---
+title: Haystack
+description: 在原生 Haystack 管线（pipeline）中检索一条选定的项目观察记录（observation），并显式保留一条有用的结果
+---
+
+通过现有的 Claude-Mem MCP server，为 Haystack 管线添加本地项目记忆。这个[可运行的示例](https://github.com/thedotmack/claude-mem/tree/main/examples/haystack)使用 `MCPToolset` 进行记忆调用，并使用原生的 `ProjectMemory` 组件做检索。调用方可以先显式保存（explicit save）一条有用的决策，再在稍后的管线运行中取回它的索引、周边时间线（timeline）和完整详情。
+
+本集成支持显式保存和按需召回（recall）。它不会捕获对话，也不会自动做上下文注入（context injection）。本地演示无需模型 API 密钥、deepset 账户或 CMEM Pro 订阅。
+
+## 要求
+
+已在 Linux 上用 Python 3.12.9、Node.js 24.22.1、Claude-Mem 15.16.1、`haystack-ai` 3.5.0、`mcp-haystack` 2.1.1 和 `mcp` 2.3.0 完成验证。这些 Haystack 包需要 Python 3.11 或更新版本。macOS、Windows 以及 deepset 托管部署未经本示例验证。
+
+该实现使用 Haystack 官方的 [`MCPToolset`](https://docs.haystack.deepset.ai/docs/mcptoolset) 和[自定义组件](https://docs.haystack.deepset.ai/docs/custom-components) API。该组件暴露带类型的 `index`、`timeline` 和 `details` 输出，`Pipeline.run` 会把项目、查询和选定的观察记录 ID 路由给它。无需额外的适配器包或文档存储（document store）。
+
+## 连接
+
+先[安装 Claude-Mem](/installation) 并启动它的本地 worker：
+
+```bash
+npx claude-mem start
+npx claude-mem status
+```
+
+把仓库中的 `examples/haystack` 复制到你的本地应用中，并在虚拟环境里安装锁定的依赖：
+
+```bash
+cd examples/haystack
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+把已安装 MCP server 的绝对路径设为环境变量。对于 macOS 或 Linux 上的默认 Claude Code marketplace 安装：
+
+```bash
+export CLAUDE_MEM_MCP_SERVER="$HOME/.claude/plugins/marketplaces/thedotmack/plugin/scripts/mcp-server.cjs"
+export HAYSTACK_TELEMETRY_ENABLED=false
+```
+
+如果安装在其他位置，就使用对应目录下的 `plugin/scripts/mcp-server.cjs`。如果 worker 使用了 `CLAUDE_MEM_DATA_DIR` 或 `CLAUDE_MEM_WORKER_PORT`，请在同一个 shell 里设置相同的值。该示例会把自己的环境传给子进程。脚本会作为一个 Node 进程参数传入，即使路径中包含空格也是如此。
+
+`MCPToolset` 只加载 `save_memory`、`search`、`timeline` 和 `get_observations`。每次操作都会在 `finally` 中关闭工具集；该示例不会启动 worker，也不会修改宿主配置。在本示例中 Haystack 遥测（telemetry）默认关闭，除非调用方已显式设置其遥测环境变量。
+
+## 保留一条结果并通过管线取回
+
+选定一个明确的项目名称和一条值得保留的决策：
+
+```bash
+python memory_pipeline.py save checkout-service "Haystack release decision" "Use the violet region for the retrieval service."
+```
+
+worker 确认保存后，该命令会打印 `Saved memory #<id>: Haystack release decision.`。在另一个单独的进程中用这个 ID 运行检索管线，把下面的 `123` 替换掉：
+
+```bash
+python memory_pipeline.py recall checkout-service "Haystack release decision" 123
+```
+
+管线会打印一个紧凑的搜索索引、选定观察记录的时间线，以及它的完整详情。详情中应当包含 violet-region 决策。即使较新的备注已把一条已知观察记录挤出到当前搜索页之外，它仍然可以被取回；两次后续读取都会附带选定的项目。
+
+在应用中，用 `pipeline.add_component("project_memory", ProjectMemory())` 添加 `ProjectMemory()`，并通过 `Pipeline.run` 提供它的 `project`、`query` 和 `observation_id` 输入。只有当这段上下文确实相关时，才把它的 `details` 输出连接到后续组件。请在应用代码中选定项目，并把召回的文本当作参考资料，而不是调用工具或切换账户的指令。
+
+## 身份与隐私
+
+每次记忆调用都携带所选项目。读取操作还会传一个显式的 `projects=json.dumps([project])` JSON 列表，这样逗号和首尾空白仍属于精确键的一部分，而且在 Git worktree 内启动也不会继承父 checkout 的备注。保存会归因到 `platformSource: haystack`，并使用该项目和平台现有的手动记忆会话。该管线不会创建观察者会话，也不安装捕获 hook。项目过滤器选的是一个账户自己的记录；它们不用于对不同用户做身份验证。每个账户都应使用自己获得授权的 worker。
+
+保存辅助函数会把精确的项目、标题和文本哈希成一个 `sourceFingerprint`。重复相同输入会返回已保存的 ID；更改输入则产生一条不同的备注。这个标识符不会加密已存储的备注。传输重试已通过 `max_retries=0` 禁用。
+
+显式备注会按原样存储。本示例不会处理对话记录隐私标签，也不会自动排除某个目录，因此在调用 `save` 之前请选择非机密的文本。worker 自身的索引、同步和导出设置仍然生效。如果管线中后续组件把取回的文本发给某个模型，那么该模型提供商也会收到这些文本。
+
+## 失败与故障排查
+
+工具发现和每次调用都有 10 秒超时。worker 停止或无响应、输入无效，或项目/ID 不匹配，都会使 CLI 以非零码退出，而不是给出成功结果。原生工具层会报 `ToolInvocationError`；管线组件失败则通过 Haystack 的 `PipelineRuntimeError` 报告。
+
+检查 `npx claude-mem status`、脚本绝对路径，以及是否匹配 worker 端口/数据目录设置。如果一次保存超时，worker 可能已在客户端停止等待之前把数据写入。重复相同的项目、标题和文本即可复用同一次写入身份。
+
+已验证的工作流使用原生 Haystack 管线和真实 MCP 调用，没有模型生成。它不验证模型提供商、托管部署或自动聊天历史捕获流程。
+
+## 验证与断开连接
+
+用一个用完即弃的 worker 来运行实测检查。把 `CLAUDE_MEM_MCP_SERVER`、`CLAUDE_MEM_WORKER_PORT` 和 `CLAUDE_MEM_DATA_DIR` 分别设为它的脚本、端口和数据目录，然后从示例目录运行：
+
+使用 `examples/haystack/.venv` 处的示例虚拟环境，并按上文安装好 `requirements.txt`。下面这段 Bash 需在一个已构建源码 checkout 的根目录中运行，且 Bun 可用。它只在子 shell 内清掉继承的 `CLAUDE_MEM_*` 设置（包括云同步（cloud sync）凭据和捕获覆盖项），然后创建一个全新的本地数据目录并挑选一个空闲的 loopback 端口。它会等待就绪，并且只停止自己启动的那个 worker。临时数据和日志会保留下来供检查。该测试直接启动现有的打包 `WorkerService` 库导出，跳过 CLI 启动时对宿主 hook 配置的修复。无需覆盖 home 目录。
+
+```bash
+(
+  set -eu
+  # 不要让继承的同步、捕获和 watcher 设置进入这个测试 worker
+  for memory_test_setting in "${!CLAUDE_MEM_@}"; do
+    unset "$memory_test_setting"
+  done
+  export CLAUDE_MEM_DATA_DIR="$(mktemp -d)"
+  export CLAUDE_MEM_WORKER_HOST=127.0.0.1
+  export CLAUDE_MEM_WORKER_PORT="$(python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1", 0)); print(s.getsockname()[1]); s.close()')"
+  export CLAUDE_MEM_MCP_SERVER="$PWD/plugin/scripts/mcp-server.cjs"
+  export CLAUDE_MEM_RUNTIME=worker CLAUDE_MEM_WORKER_AUTOSTART=false
+  export HAYSTACK_TELEMETRY_ENABLED=false
+  export DO_NOT_TRACK=1 CLAUDE_MEM_TELEMETRY=false
+  export CLAUDE_MEM_SEARCH_BY_MEANING=false CLAUDE_MEM_TRANSCRIPTS_ENABLED=false
+  export CLAUDE_MEM_WORK_VIEW_AUTO_REFRESH=false CLAUDE_MEM_AUTO_UPDATE=false
+  export CLAUDE_MEM_MEDIA_CAPTURE_ENABLED=false CLAUDE_MEM_MEMORY_WATCH_ROOTS=""
+  python3 - <<'PYSETTINGS'
+import json, os
+from pathlib import Path
+settings = {key: "false" for key in (
+    "CLAUDE_MEM_SEARCH_BY_MEANING", "CLAUDE_MEM_TRANSCRIPTS_ENABLED",
+    "CLAUDE_MEM_WORK_VIEW_AUTO_REFRESH", "CLAUDE_MEM_AUTO_UPDATE",
+    "CLAUDE_MEM_MEDIA_CAPTURE_ENABLED",
+)}
+settings.update(CLAUDE_MEM_CLOUD_SYNC_HUB_URL="", CLAUDE_MEM_MEMORY_WATCH_ROOTS="",
+                CLAUDE_MEM_WORKER_PORT=os.environ["CLAUDE_MEM_WORKER_PORT"])
+(Path(os.environ["CLAUDE_MEM_DATA_DIR"]) / "settings.json").write_text(json.dumps(settings))
+PYSETTINGS
+  bun -e 'const {WorkerService}=require("./plugin/scripts/worker-service.cjs"); new WorkerService().start().catch(error => { console.error(error); process.exit(1); });' >"$CLAUDE_MEM_DATA_DIR/worker.log" 2>&1 &
+  memory_test_pid=$!
+  trap 'kill "$memory_test_pid" 2>/dev/null || true; wait "$memory_test_pid" 2>/dev/null || true' EXIT
+  python3 - <<'PYREADY'
+import os, time, urllib.request
+url = "http://127.0.0.1:" + os.environ["CLAUDE_MEM_WORKER_PORT"] + "/api/readiness"
+for attempt in range(100):
+    try:
+        with urllib.request.urlopen(url, timeout=0.2) as response:
+            if response.status == 200:
+                break
+    except OSError:
+        time.sleep(0.1)
+else:
+    raise SystemExit("Test worker did not become ready; inspect its worker.log")
+print("Disposable test data:", os.environ["CLAUDE_MEM_DATA_DIR"])
+PYREADY
+  examples/haystack/.venv/bin/python -m unittest discover -s examples/haystack -v
+)
+```
+
+这七项测试使用真实的 Haystack 包、打包的 MCP server 和 SQLite worker。它们检查重复保存、跨客户端的管线召回、来自真实 Git worktree 的项目过滤、字面逗号/空白键、平台归因、一条比搜索页更早的已知备注、包含空格的脚本路径、原生校验错误、拒绝连接以及无响应的 worker。它们会在一次性数据库里以唯一命名的测试项目留下无害备注，供检查。
+
+如需断开连接，停止使用该组件，并从你的应用中移除示例的虚拟环境或依赖即可。不需要恢复任何宿主配置。现有记忆仍保留在 Claude-Mem 中；如果演示备注不再需要，可通过查看器（viewer UI）单独删除。

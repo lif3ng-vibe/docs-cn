@@ -18,12 +18,12 @@ Forgejo 是一个可自托管的轻量级软件 forge（代码托管协作平台
 Forgejo 在 Coolify 中提供四种部署配置：
 
 ### Forgejo（默认）
-- **数据库：** SQLite（内嵌）
+- **数据库**： SQLite（内嵌）
 - **适用场景：** 简单部署、测试或个人 Git 托管
 - **组件：** 单个 Forgejo 容器，内置 SQLite 数据库
 
 ### Forgejo 搭配 PostgreSQL
-- **数据库：** PostgreSQL
+- **数据库**： PostgreSQL
 - **适用场景：** 需要更好性能和可扩展性的生产部署
 - **组件：**
   - Forgejo 容器
@@ -31,7 +31,7 @@ Forgejo 在 Coolify 中提供四种部署配置：
   - 自动配置数据库并进行健康检查
 
 ### Forgejo 搭配 MySQL
-- **数据库：** MySQL
+- **数据库**： MySQL
 - **适用场景：** 偏好 MySQL 的生产部署
 - **组件：**
   - Forgejo 容器
@@ -39,7 +39,7 @@ Forgejo 在 Coolify 中提供四种部署配置：
   - 自动配置数据库并进行健康检查
 
 ### Forgejo 搭配 MariaDB
-- **数据库：** MariaDB
+- **数据库**： MariaDB
 - **适用场景：** 偏好 MariaDB 的生产部署
 - **组件：**
   - Forgejo 容器
@@ -69,6 +69,18 @@ Forgejo 也兼容第三方 CI 应用和平台。由于 Forgejo 是 Gitea 的分�
 ## 演示
 
 - [在线演示](https://next.forgejo.org/)
+
+## 升级到 Forgejo 17
+
+新服务使用 Forgejo 17.0.1。现有服务会保留其原有镜像，直到你在 **Configuration > General > Edit Compose File**（配置 > 常规 > 编辑 Compose 文件）中修改它。
+
+此变更适用于所有部署变体。请勿使用 17.0.0。
+
+- Forgejo 16：镜像现在不再设置 `REVERSE_PROXY_TRUSTED_PROXIES=*`。如果你使用反向代理认证，请自行设置该值。
+- Forgejo 16：会进行重定向的仓库镜像（mirror）会失效。请更新这些镜像的 URL。
+- Forgejo 17："action run" webhook 事件已弃用，请改用 "workflow run" 事件。
+
+参见 [Forgejo 16](https://forgejo.org/2026-07-release-v16-0/?utm_source=coolify.io) 与 [Forgejo 17](https://forgejo.org/2026-10-release-v17-0/?utm_source=coolify.io) 的官方发布说明。
 
 ## 相关链接
 

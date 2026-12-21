@@ -1,0 +1,10 @@
+{"step":"ctx","label":"ref-haproxy","n":200,"at":"17:48:53","load1":2.20,"mem_avail_mb":23280}
+{"step":"scale200","label":"ref-haproxy","secs":11.2,"load1_end":4.96,"C":16,"N":200,"ports":["8080"],"ok":200,"bad":0,"ex":{}}
+{"step":"ctx","label":"ref-haproxy","n":400,"at":"17:49:29","load1":3.33,"mem_avail_mb":22371}
+{"step":"scale400","label":"ref-haproxy","secs":20.3,"load1_end":7.09,"C":16,"N":400,"ports":["8080"],"ok":400,"bad":0,"ex":{}}
+{"step":"ctx","label":"ref-haproxy","n":1000,"at":"17:50:14","load1":6.71,"mem_avail_mb":19325}
+{"step":"scale1000","label":"ref-haproxy","secs":44.5,"load1_end":7.67,"C":16,"N":1000,"ports":["8080"],"ok":299,"bad":701,"ex":{"net TypeError: fetch failed":1,"503 <html><body><h1>503 Service Unavailable</h1>\nNo server is available to handle this request.\n</body></html>\n":700}}
+{"step":"ctx","label":"ref-haproxy-2","n":1000,"at":"17:51:24","load1":8.04,"mem_avail_mb":16625}
+{"step":"scale1000","label":"ref-haproxy-2","secs":16.3,"load1_end":8.72,"C":16,"N":1000,"ports":["8080"],"ok":27,"bad":973,"ex":{"503 <html><body><h1>503 Service Unavailable</h1>\nNo server is available to handle this request.\n</body></html>\n":973}}
+{"step":"ctx","label":"ref-haproxy-3","n":1000,"at":"17:52:05","load1":8.67,"mem_avail_mb":16671}
+{"step":"scale1000","label":"ref-haproxy-3","secs":87.5,"load1_end":9.37,"C":16,"N":1000,"ports":["8080"],"ok":861,"bad":139,"ex":{"503 <html><body><h1>503 Service Unavailable</h1>\nNo server is available to handle this request.\n</body></html>\n":139}}

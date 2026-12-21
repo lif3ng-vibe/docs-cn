@@ -1,0 +1,402 @@
+---
+title: "别再让 AI 写 JSON 了——我们为什么要做 OpenUI"
+seoTitle: "JSON 与 LLM UI 的 DSL：为什么 AI 不该写 JSON"
+description: "JSON 用于静态的 LLM 生成 UI 还行，但一旦 UI 需要状态、实时数据和动作，它就撑不住了。我们发布过一个基于 JSON 的生成式 UI SDK，撞上了这堵墙，于是构建了 OpenUI Lang——一种面向行的 DSL，模型写起来更可靠，Token 用量约为一半。"
+date: "2026-04-10"
+author: "Thesys Engineering Team"
+featured: false
+---
+
+JSON 是一个假装自己是语言的数据格式。当你需要一个能取数据、管状态、响应用户输入的 UI 时，这个区别就不再是理论问题了。
+
+我们是吃了苦头才懂这一点的。Thesys V1 发布的是一个基于 JSON 的生成式 UI SDK：50 多个组件、一个能渲染部分响应的流式解析器、真实的生产流量。它跑得起来。
+
+然后我们想让 UI 变得可交互（状态、实时数据、条件渲染、表单提交），JSON 就开始处处与我们作对。
+
+这就是我们为什么放弃 JSON、用什么替换了它，以及为什么那个大家反复追问的“最高 67% 的 Token 节省”只是收据，而不是理由。
+
+## 我们从 JSON 起步（当然会这样）
+
+Thesys V1 是我们的第一版，用的是一种直截了当的做法：LLM 生成一棵嵌套的 JSON 树，每个节点是一个带 props 和 children 的组件：
+
+```json
+{
+  "component": "Card",
+  "props": {
+    "children": [
+      {
+        "component": "CardHeader",
+        "props": { "title": "Q4 Revenue" }
+      },
+      {
+        "component": "BarChart",
+        "props": {
+          "data": [120, 150, 180],
+          "labels": ["Oct", "Nov", "Dec"]
+        }
+      }
+    ]
+  }
+}
+```
+
+就它做到的事而言，这完全没问题。LLM 相当熟悉 JSON——它是训练数据中出现最多的结构化格式之一，而且 [GPT](https://platform.openai.com/docs/guides/structured-outputs) 和 [Claude](https://docs.anthropic.com/en/docs/build-with-claude/structured-output) 这类模型有专门的结构化输出模式，可以保证 JSON 合法。这个结构直接映射到组件树。你解析它、渲染它、上线它。
+
+但看看那个图表。数据被烤死在输出里了。`[120, 150, 180]` 在 LLM 写下它的那一刻就被冻结了。没有筛选下拉框，没有日期范围选择器，没有刷新按钮。想改点什么？回去找 LLM。每。一。次。
+
+我们需要的是能真正自己_做事_的 UI：取数据、管状态、响应用户输入、调用 API。而且我们需要 LLM 在一次生成里把这些全部接好线，然后就靠边站。
+
+## 用 JSON 做交互（很快就变得丑陋）
+
+想这件事的不止我们。2025 年 3 月我们以 JSON 发布了 Thesys V1，此后它一直在承载生产环境的生成式 UI 流量。
+Vercel 的 [json-render](https://json-render.dev/) 项目接受了同样的挑战，并走得更远：schema 驱动的目录、干净的扁平元素结构、JSONL 流式传输、对状态管理的一个真正回答。两者都是认真的系统，出自理解这个问题的团队之手。
+
+问题不在工程质量差，而在格式撞上了天花板。
+
+json-render 用一个扁平的元素映射，加上一个状态对象和特殊的 `$` 前缀表达式对象。让我带你看看真正的交互会是什么样子。
+
+### 状态绑定
+
+把“新待办”输入框绑定到一个状态变量：
+
+```json
+{
+  "type": "Input",
+  "props": {
+    "value": { "$bindState": "/newTodo/title" },
+    "placeholder": "What needs to be done?"
+  }
+}
+```
+
+然后在别处读取这个标题：
+
+```json
+{
+  "type": "Text",
+  "props": {
+    "content": { "$state": "/newTodo/title" }
+  }
+}
+```
+
+还行，不算糟。包装对象和 JSON pointer 路径让它有点吵，但尚可用。
+
+### 条件属性
+
+现在试试经典的 TODO 模式：待办完成后给标题加删除线。
+
+```json
+{
+  "type": "Text",
+  "props": {
+    "text": { "$item": "title" },
+    "style": {
+      "textDecoration": {
+        "$cond": { "$item": "completed" },
+        "$then": "line-through",
+        "$else": "none"
+      }
+    }
+  }
+}
+```
+
+本应是 `item.completed ? "line-through" : "none"` 的东西，变成了一个嵌套的 JSON 对象：LLM 需要正确地把 `$cond`、`$then`、`$else` 生成为同级键，把条目引用嵌进条件里，并让所有括号保持配平——而这只是为了一个 CSS 属性。
+
+### 可见性条件
+
+还有更糟的。假设你想只在筛选器匹配时显示某个待办条目。“筛选器为 'all' 时显示；或筛选器为 'active' 且条目未完成时显示；或筛选器为 'completed' 且条目已完成时显示”：
+
+```json
+"visible": {
+  "$or": [
+    { "$state": "/filter", "eq": "all" },
+    {
+      "$and": [
+        { "$state": "/filter", "eq": "active" },
+        { "$item": "completed", "eq": false }
+      ]
+    },
+    {
+      "$and": [
+        { "$state": "/filter", "eq": "completed" },
+        { "$item": "completed" }
+      ]
+    }
+  ]
+}
+```
+
+这是一个布尔表达式：三个条件用 OR 连接，其中两个还带嵌套的 AND。在任何编程语言里这都是一行代码。在 JSON 里它是一棵深嵌套的运算符对象树，LLM 必须完美地把它构造出来。
+
+### 动作处理器
+
+一个创建待办然后清空表单的按钮：
+
+```json
+"on": {
+  "press": {
+    "action": "pushState",
+    "params": {
+      "statePath": "/todos",
+      "value": {
+        "id": { "$computed": "generateId" },
+        "title": { "$state": "/form/title" },
+        "completed": false
+      }
+    },
+    "onSuccess": {
+      "set": { "/form/title": "" }
+    }
+  }
+}
+```
+
+每一个做点事情的按钮都需要这一整套仪式：一个事件映射、一个动作名、一个带状态引用的 params 对象，以及各自带嵌套结构的成功/错误处理器。
+
+### 拉远看全貌
+
+一个可筛选的待办应用，用这种格式要写 100 多行 JSON。每个元素都占据扁平映射里自己的一条记录。每个碰到状态的 prop 都需要一个包装对象。每个条件都是一棵树。每个动作都是一条多级处理器链。而且 LLM 必须以完美的括号配对、正确的 JSON pointer 路径和恰当嵌套的运算符 schema 把这一切产出来。
+
+而且这不只是 json-render。Google 的 [A2UI 协议](https://a2ui.org/specification/v0.9-a2ui/)建立在同样的想法之上。
+同样的扁平组件列表，同样的 JSON Pointer 绑定，同样用嵌套的函数调用对象表达条件。
+他们的按钮校验示例——“接受条款，且提供邮箱或电话”——长这样：
+
+```json
+{
+  "checks": [
+    {
+      "condition": {
+        "call": "and",
+        "args": {
+          "values": [
+            { "call": "required", "args": { "value": { "path": "/formData/terms" } } },
+            {
+              "call": "or",
+              "args": {
+                "values": [
+                  { "call": "required", "args": { "value": { "path": "/formData/email" } } },
+                  { "call": "required", "args": { "value": { "path": "/formData/phone" } } }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "message": "You must accept terms AND provide either email or phone"
+    }
+  ]
+}
+```
+
+这就是 `required(terms) && (required(email) || required(phone))`。一个布尔表达式，LLM 一行就能写完，这里用了 18 行嵌套 JSON。
+
+## 如果 LLM 直接写代码呢？
+
+这个问题把我们引向了 OpenUI Lang。不是外面绑了一圈额外语法的 JSON，而是一门真正的语言，专门为 LLM 描述可交互 UI 而设计。
+
+这是一个带实时数据的 TODO 应用，用 OpenUI Lang 写：
+
+```text
+root = Stack([CardHeader("Todos"), Stack([Input("title", $title, "What needs to be done?"), submitBtn], "row"), tbl, footer])
+todos = Query("list_todos", {}, {rows: []})
+createResult = Mutation("create_todo", {title: $title})
+submitBtn = Button("Add", Action([@Run(createResult), @Run(todos), @Reset($title)]))
+openCount = @Count(@Filter(todos.rows, "completed", "==", false))
+tbl = Table([Col("Title", todos.rows.title), Col("Done", todos.rows.completed)])
+footer = TextContent("" + openCount + " items left", "small")
+```
+
+七行。`root` 放在最前面，流式传输期间 UI 外壳立即渲染。`submitBtn`、`tbl` 和 `footer` 是前向引用，随着后续行的到达逐步填充。`$title` 未经声明就使用了，因为未声明的响应式变量会被自动初始化。查询从你的工具取数，变更在按钮按下时触发，`@Count(@Filter(...))` 计算剩余数量。用户输入、点击 Add，一切随之更新。没有 LLM 往返。
+
+你在上文已经见过 JSON 里状态绑定和条件是什么样子。在 OpenUI Lang 中，把 `$title` 传给一个组件就完成了绑定（未声明的变量会自动创建），而 `item.completed ? "line-through" : "none"` 就是一个三元表达式。这些工作方式 LLM 全都已经知道。
+
+那些_没有_干净 JSON 对应物的功能更有意思。
+
+### 数据变换与函数式组合
+
+想统计未完成的待办？在 json-render 里你会用一个 `$computed` 调用：
+
+```json
+{
+  "text": {
+    "$computed": "countIncomplete",
+    "args": {
+      "items": { "$state": "/todos" }
+    }
+  }
+}
+```
+
+**OpenUI Lang：**
+
+```text
+openCount = @Count(@Filter(todos.rows, "completed", "==", false))
+```
+
+真正的差别不只在语法，而在函数式组合。`@Count` 包住 `@Filter`，内层的输出成为外层的输入。LLM 在训练数据里见过这个模式几百万次。而且它还能同样自然地串下去：
+
+```text
+filtered = @Filter(todos.rows, "title", "contains", $search)
+sorted = @Sort(filtered, $sortBy, "desc")
+emptyState = @Count(filtered) > 0 ? tbl : TextContent("No results.")
+```
+
+筛选、排序、分支。三行，每一行都建立在上一行之上。`@Sum`、`@Avg`、`@Round`、`@Each` 都以同样的方式组合。LLM 不需要学一个新抽象——它早就知道函数调用是怎么工作的。
+
+### 查询与变更
+
+差距在这里拉到最大。json-render 没有原生的“从工具取数据”概念。你要通过外部 Hook、状态管理和动作处理器把数据加载接起来。
+
+**OpenUI Lang：**
+
+```text
+submitBtn = Button("Add", Action([@Run(createResult), @Run(todos), @Reset($title)]))
+todos = Query("list_todos", {}, {rows: []})
+createResult = Mutation("create_todo", {title: $title})
+```
+
+`Query` 在加载时取数。`Mutation` 按需通过 `@Run` 触发。动作以列表形式组合：执行变更、刷新查询、重置表单。运行时直接调用你的工具，没有 LLM 参与。
+
+在 JSON 里，你需要事件处理器调用状态更新、状态更新再调用计算函数、计算函数又调用更多状态更新。LLM 把 Token 花在了管道工程上，而不是设计上。
+
+## 增量编辑就是重新赋值
+
+用户有一个 TODO 应用。他说“加一个筛选器，只显示进行中的条目”。LLM 需要加一个筛选下拉框并更新布局——而不是重新生成整个应用，只补上变化的部分。
+
+在 json-render 里，LLM 要从多种编辑模式中挑一种。下面是 JSON Patch（RFC 6902）：
+
+```json
+{"op":"add","path":"/elements/opt-all","value":{"type":"SelectItem","props":{"value":"all","label":"All"},"children":[]}}
+{"op":"add","path":"/elements/opt-active","value":{"type":"SelectItem","props":{"value":"active","label":"Active"},"children":[]}}
+{"op":"add","path":"/elements/opt-completed","value":{"type":"SelectItem","props":{"value":"completed","label":"Completed"},"children":[]}}
+{"op":"add","path":"/elements/filter-select","value":{"type":"Select","props":{"value":{"$bindState":"/filter"}},"children":["opt-all","opt-active","opt-completed"]}}
+{"op":"replace","path":"/elements/app/children","value":["header","input-row","filter-select","todo-list","footer"]}
+```
+
+加一个下拉框就要 5 个补丁操作。漏了一个括号？格式损坏。元素 ID 写错？静默坏掉。
+
+**在 OpenUI Lang 里，LLM 只写发生变化的那几行：**
+
+```text
+$filter = "all"
+filterBar = Select("filter", $filter, [SelectItem("all", "All"), SelectItem("active", "Active"), SelectItem("completed", "Completed")])
+root = Stack([CardHeader("Todos"), Stack([Input("title", $title, "What needs to be done?"), submitBtn], "row"), filterBar, tbl, footer])
+```
+
+三行。对熟悉代码的人来说，你此刻已经明白发生了什么：这就是重新赋值。`root` 之前存在，但没有 `filterBar`。现在 LLM 重新声明它，把 `filterBar` 包含进来。同名，新值，后者生效。`$filter` 和 `filterBar` 是新名字，所以被添加。其余的一切（`tbl`、`footer`、`submitBtn`）没有被提及，所以原样保留。
+
+这就是全部的编辑模型。没有 RFC 编号，没有编辑模式选择，没有 JSON pointer 运算。只需重新声明你想改的变量，解析器会处理剩下的。
+
+完整重新生成：约 400 tokens，60 tok/s 下约 6.7 秒。<br />
+增量补丁：3 条语句，约 80 tokens，约 1.3 秒。<br />
+结果相同。Token 最多省 80%，编辑快 5 倍。
+
+## 错误变得有用，而不只是更少
+
+从 JSON 切换过来之后，结构性解析错误降到了零。不只是变好了，是降到了**零**。
+原因在于：不存在会在文档层级出错的嵌套。在 JSON 里，第 12 行少一个 `}` 会毁掉它之后的一切。在 OpenUI Lang 里，每一行都是自包含的，括号在开启它的同一行内闭合。LLM 不可能不小心留一个 `{` 不闭合而毁掉 50 行输出，因为第 13 行不依赖第 12 行的括号。
+
+LLM 仍会犯错，但那些是_语义_错误而不是_结构_错误：组件名写错、缺一个必需的 prop、引用了一个不存在的工具。
+而且因为每条语句都有名字，OpenUI 渲染器返回的诊断信息读起来就像 linter 输出：
+
+```json
+{
+  "code": "unknown-component",
+  "statementId": "chart",
+  "message": "Unknown component \"DataTable\"",
+  "hint": "Available components: Card, Header, Table, Stack, PieChart, BarChart"
+}
+```
+
+JSON 解析错误是“位置 4,523 处出现意外 token”。OpenUI 是“语句 `chart` 使用了未知组件 `DataTable`”，并附上可用组件清单。
+你把它作为用户消息喂回去，LLM 通过增量编辑重新声明出错的语句，解析器合并修复。
+
+生成、渲染、lint、修复。这就是生成式 UI 的 `eslint --fix`。
+
+## Token 节省是收据，不是理由
+
+我们的[基准测试](/docs/openui-lang/benchmarks)显示，在 7 个真实 UI 场景中，OpenUI Lang 比 JSON 格式最多少用 67% 的 Token。Token 更少意味着流式更快，意味着用户更早看到 UI。但我们不是为了省 Token 才设计这个格式的。我们设计它，是为了让 LLM 能表达可交互 UI 而不被结构性噪声淹没。当你不再和格式较劲，效率是自然而然掉出来的东西。
+
+## 那就直接用 JavaScript？
+
+问得有理。LLM 写 React 确实非常出色。
+既然已经有一门久经考验的语言，为什么还要发明一门新的？
+
+我们认真想过这个问题。下面是为什么它解决不了这个问题。
+
+**一门真正的语言给了 LLM 太多自由发挥的空间** <br />
+JavaScript 声明一个变量有多种方式，有三套模块系统，状态管理模式无穷无尽，还能写 `while(true)`。每一次生成都变得不可预测：模型会用回调还是 async/await？内联样式还是 CSS modules？它会不会 import 一个你根本没有的库？这些选择引入了变数，却没有给生成的 UI 增加任何价值。
+
+**流式并不是天然就简单** <br />
+OpenUI Lang 逐行解析。
+每条语句都自包含，因此 LLM 还在生成最后一条语句时，渲染器就已经画出了第一个组件——渐进渲染是这个格式免费附送的。
+完整语言也有流式解析器，但那是不简单的机器，而且在 AST 闭合之前它们仍然给不出可渲染的组件。
+在一个感知速度至关重要的聊天界面里，这个差距是能感觉到的。
+
+**约束就是契约** <br />
+没有人用 Python 去查询数据库，不是因为 Python 太强大，而是因为 SQL 把契约写得很明白。
+你知道它能做什么、不能做什么，以及一条合法的查询长什么样。
+OpenUI Lang 押的是同一个注：一组固定的原语——组件、状态、查询、变更、内建函数——没有逃生舱口。
+LLM 不可能跑偏剧本，因为根本没有剧本之外的东西。
+
+这不是限制，这正是重点。
+
+## 完整对比：同一个 TODO 应用，两种格式
+
+下面是同一个 TODO 应用（添加条目、标记完成、显示计数）的两种格式。这才是 LLM 真正要生成的东西。
+
+<div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+<div>
+
+**json-render：**
+
+```jsonl
+{"op":"add","path":"/state","value":{"newTitle":"","todos":[]}}
+{"op":"add","path":"/root","value":"app"}
+{"op":"add","path":"/elements/app","value":{"type":"Stack","props":{"direction":"vertical"},"children":["header","input-row","todo-list","footer"]}}
+{"op":"add","path":"/elements/header","value":{"type":"CardHeader","props":{"title":"Todos"},"children":[]}}
+{"op":"add","path":"/elements/input-row","value":{"type":"Stack","props":{"direction":"horizontal"},"children":["title-input","add-button"]}}
+{"op":"add","path":"/elements/title-input","value":{"type":"Input","props":{"value":{"$bindState":"/newTitle"},"placeholder":"What needs to be done?"},"children":[]}}
+{"op":"add","path":"/elements/add-button","value":{"type":"Button","props":{"label":"Add"},"on":{"press":{"action":"pushState","params":{"statePath":"/todos","value":{"title":{"$state":"/newTitle"},"completed":false}},"onSuccess":{"set":{"/newTitle":""}}}},"children":[]}}
+{"op":"add","path":"/elements/todo-list","value":{"type":"Stack","props":{"direction":"vertical"},"repeat":{"statePath":"/todos"},"children":["todo-item"]}}
+{"op":"add","path":"/elements/todo-item","value":{"type":"Stack","props":{"direction":"horizontal"},"children":["todo-checkbox","todo-text"]}}
+{"op":"add","path":"/elements/todo-checkbox","value":{"type":"Checkbox","props":{"checked":{"$bindItem":"completed"}},"children":[]}}
+{"op":"add","path":"/elements/todo-text","value":{"type":"Text","props":{"text":{"$item":"title"},"style":{"textDecoration":{"$cond":{"$item":"completed"},"$then":"line-through","$else":"none"}}},"children":[]}}
+{"op":"add","path":"/elements/footer","value":{"type":"Text","props":{"text":{"$template":"items left"}},"children":[]}}
+```
+
+</div>
+<div>
+
+**OpenUI Lang：**
+
+```text
+root = Stack([CardHeader("Todos"), Stack([Input("title", $title, "What needs to be done?"), submitBtn], "row"), tbl, footer])
+todos = Query("list_todos", {}, {rows: []})
+createResult = Mutation("create_todo", {title: $title})
+submitBtn = Button("Add", Action([@Run(createResult), @Run(todos), @Reset($title)]))
+openCount = @Count(@Filter(todos.rows, "completed", "==", false))
+tbl = Table([Col("Title", todos.rows.title), Col("Done", todos.rows.completed)])
+footer = TextContent("" + openCount + " items left", "small")
+```
+
+</div>
+</div>
+
+同一个应用。一个是 12 个 JSONL 补丁操作，每一个都是一行稠密的嵌套 JSON，带 pointer 路径、包装对象、repeat 作用域和条件表达式树。另一个是 7 行。而且 OpenUI Lang 版本带实时数据获取，JSONL 版本连试都没试。
+
+## 两者之间的空间
+
+_JSON 是一个假装自己是语言的数据格式。_ <br />
+_JavaScript 是一门能力远超这个问题所需的语言。_ <br />
+有意思的空间在两者之间。
+
+当你把语言特性绑到数据格式上，你最终会在对象字面量里重新发明编程概念：`{ "$cond": { "$state": "/path", "eq": value }, "$then": x, "$else": y }`。当你把一门完整的语言交给 LLM，你得到的是安全上的头疼、流式上的难题，以及模型把 Token 花在偶然复杂度而非 UI 设计上。
+
+OpenUI Lang 就坐落在这个空隙里。它看起来像代码，因为 LLM 是在代码上训练出来的，生成代码是它的本能。但它像数据格式一样受到约束：每行一个赋值、按位置从你的组件 schema 映射参数、一组固定的原语、没有逃生舱口。LLM 用你的设计系统构建，而不是随手 import 它想要的东西。它不可能跑偏剧本，因为根本没有剧本之外的东西。
+
+Token 节省（最多 67%）是真实的，而且对延迟很重要。但它们是收据，不是理由。理由是：对 LLM 来说，`$title` 是比 `{ "$bindState": "/newTodo/title" }` 更好的状态绑定方式，也比 `const [title, setTitle] = useState("")` 更安全。
+
+[亲自试试](/openui-vs-json)，看看你是否认同。

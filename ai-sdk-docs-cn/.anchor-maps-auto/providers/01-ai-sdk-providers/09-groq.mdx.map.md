@@ -1,6 +1,7 @@
 Groq | Groq | groq
 Groq Provider | Groq 提供商 | groq-提供商
-Setup | 安装 | 安装
+Using AI Gateway | 使用 AI Gateway | 使用-ai-gateway
+Using `@ai-sdk/groq` | 使用 `@ai-sdk/groq` | 使用-ai-sdkgroq
 Provider Instance | 提供商实例 | 提供商实例
 Language Models | 语言模型 | 语言模型
 Reasoning Models | 推理模型 | 推理模型

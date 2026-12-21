@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>设计 A — 终端现场手册（暗色）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#16130f; --panel:#1d1915; --line:#2e2a23; --line2:#3a352c;
+    --ink:#e8e4db; --ink2:#a8a29a; --coral:#e8825a; --coral-dim:#b05a3c;
+    --green:#7fb069; --sans:'Noto Sans SC',sans-serif; --mono:'JetBrains Mono','Noto Sans SC',monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--ground);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.75}
+  ::selection{background:rgba(232,130,90,.35)}
+  /* ===== masthead ===== */
+  .mast{display:flex;align-items:center;gap:14px;padding:0 28px;height:58px;border-bottom:1px solid var(--line);background:var(--panel)}
+  .brand{font-family:var(--mono);font-weight:700;font-size:15px;color:var(--ink)}
+  .brand b{color:var(--coral);font-weight:700}
+  .crumb{font-family:var(--mono);font-size:12.5px;color:var(--ink2)}
+  .crumb .sep{margin:0 6px;color:var(--line2)}
+  .crumb .cur{color:var(--coral)}
+  .mast .grow{flex:1}
+  .search{font-family:var(--mono);font-size:12px;color:var(--ink2);border:1px solid var(--line2);padding:6px 12px;width:230px;background:var(--ground);display:flex;justify-content:space-between;gap:20px}
+  .search kbd{font-family:var(--mono);font-size:10.5px;border:1px solid var(--line2);padding:0 5px;color:var(--ink2)}
+  .ver{font-family:var(--mono);font-size:11px;color:var(--green);border:1px solid rgba(127,176,105,.4);padding:3px 9px}
+  /* ===== layout ===== */
+  .shell{display:flex;min-height:742px}
+  /* sidebar file-tree */
+  .side{width:264px;flex:none;border-right:1px solid var(--line);padding:20px 0 24px;background:#191510}
+  .side h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--ink2);padding:14px 24px 6px;font-weight:500}
+  .side a{display:block;padding:6px 24px;font-size:13.5px;color:var(--ink2);text-decoration:none;line-height:1.5}
+  .side a .path{font-family:var(--mono);font-size:12px;margin-right:8px;color:var(--line2)}
+  .side a.on{color:var(--ink);background:#221d16;position:relative}
+  .side a.on::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--coral)}
+  .side a.on .path{color:var(--coral)}
+  .side a:hover{color:var(--ink)}
+  /* reading column */
+  .main{flex:1;min-width:0;display:flex;justify-content:center;padding:44px 48px 60px}
+  .doc{width:100%;max-width:760px}
+  .runhead{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:26px}
+  .runhead .chap{font-family:var(--mono);font-size:12px;color:var(--coral)}
+  .runhead .meta{font-family:var(--mono);font-size:11.5px;color:var(--ink2)}
+  h1{font-size:30px;font-weight:900;line-height:1.3;margin-bottom:6px}
+  h1 .en{color:var(--ink2);font-weight:400;font-size:19px;margin-left:10px}
+  .lead{color:var(--ink2);font-size:16px;margin:10px 0 30px}
+  h2{font-family:var(--mono);font-size:17px;color:var(--coral);margin:38px 0 14px;font-weight:700}
+  h2::before{content:"$ ";color:var(--coral-dim)}
+  p{margin:0 0 16px}
+  strong{color:var(--ink)}
+  em{color:var(--coral);font-style:normal}
+  /* tip callout: full border, no one-sided bar */
+  .tip{border:1px solid rgba(232,130,90,.45);background:rgba(232,130,90,.07);padding:14px 18px;margin:20px 0;font-size:14.5px}
+  .tip .tag{font-family:var(--mono);font-size:11px;color:var(--coral);letter-spacing:.14em;display:block;margin-bottom:4px}
+  /* table */
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:18px 0 8px}
+  th{font-family:var(--mono);font-size:11.5px;color:var(--coral);text-align:left;padding:9px 12px;border-bottom:2px solid var(--line2);white-space:nowrap;font-weight:500;letter-spacing:.06em}
+  td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink2)}
+  td code,.inline{font-family:var(--mono);font-size:12.5px;color:var(--ink);background:#242019;padding:1px 6px}
+  td b{color:var(--ink);font-weight:500}
+  /* code block */
+  .term{margin:16px 0;border:1px solid var(--line);background:#12100c}
+  .term .bar{display:flex;align-items:center;gap:8px;padding:8px 14px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11px;color:var(--ink2)}
+  .term .dot{width:9px;height:9px;border-radius:50%;background:var(--line2)}
+  .term .bar .f{margin-left:6px;color:var(--coral)}
+  pre{font-family:var(--mono);font-size:12.8px;line-height:1.7;padding:16px 18px;overflow:auto;color:#cfd6d3}
+  .c1{color:#5f6b68} .ck{color:var(--coral)} .cs{color:#a3be8c} .cn{color:#b48ead} .cv{color:#8fbcd4}
+  .foot{display:flex;justify-content:space-between;margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-family:var(--mono);font-size:12.5px}
+  .foot a{color:var(--coral);text-decoration:none}
+  /* ===== homepage section ===== */
+  .home{padding:70px 64px 64px;border-top:6px solid var(--coral)}
+  .home-inner{max-width:1060px;margin:0 auto}
+  .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;padding-bottom:54px}
+  .hero h1{font-size:46px;line-height:1.22;font-weight:900}
+  .hero .over{font-family:var(--mono);font-size:14px;color:var(--coral);letter-spacing:.12em;margin-bottom:12px}
+  .hero h1 b{color:var(--coral)}
+  .hero .sub{font-size:17px;color:var(--ink2);margin:18px 0 30px;line-height:1.8}
+  .cta{display:flex;gap:14px}
+  .btn{font-family:var(--mono);font-size:14px;padding:12px 22px;text-decoration:none;font-weight:500}
+  .btn.pri{background:var(--coral);color:#1a120c}
+  .btn.gho{border:1px solid var(--line2);color:var(--ink)}
+  .stats{display:flex;gap:0;margin-top:38px;border-top:1px solid var(--line)}
+  .stats>div{flex:0 0 auto;padding:16px 30px 0 0;margin-right:30px}
+  .stats .n{font-family:var(--mono);font-size:26px;color:var(--coral);font-weight:700}
+  .stats .l{font-size:12.5px;color:var(--ink2);white-space:nowrap}
+  .herocard{border:1px solid var(--line);background:#12100c}
+  .herocard pre{font-size:12.3px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:8px 56px;border-top:1px solid var(--line);padding-top:34px}
+  .col h3{font-family:var(--mono);font-size:13px;color:var(--coral);margin-bottom:12px;font-weight:700}
+  .col h3::before{content:"$ "}
+  .col a{display:flex;justify-content:space-between;text-decoration:none;color:var(--ink);font-size:14.5px;padding:7px 0;border-bottom:1px dashed var(--line)}
+  .col a span.d{font-family:var(--mono);font-size:11.5px;color:var(--ink2)}
+  .col a:hover{color:var(--coral)}
+  .tagline{margin-top:40px;font-family:var(--mono);font-size:12px;color:var(--ink2)}
+  .tagline b{color:var(--green);font-weight:500}
+</style>
+</head>
+<body>
+
+<!-- ===================== 文档页 ===================== -->
+<div class="mast">
+  <div class="brand">claude-code-best<b>-practice</b></div>
+  <div class="crumb">~/docs-cn<span class="sep">/</span>最佳实践<span class="sep">/</span><span class="cur">子代理</span></div>
+  <div class="grow"></div>
+  <div class="search">搜索文档… <kbd>Ctrl K</kbd></div>
+  <div class="ver">v2.1.348</div>
+</div>
+<div class="shell">
+  <nav class="side">
+    <h4>入门</h4>
+    <a href="#"><span class="path">day0/</span>安装与登录</a>
+    <a href="#"><span class="path">day1/</span>第一次对话</a>
+    <h4>最佳实践</h4>
+    <a href="#"><span class="path">bp/</span>命令（Commands）</a>
+    <a href="#" class="on"><span class="path">bp/</span>子代理（Sub-agents）</a>
+    <a href="#"><span class="path">bp/</span>技能（Skills）</a>
+    <a href="#"><span class="path">bp/</span>设置（Settings）</a>
+    <a href="#"><span class="path">bp/</span>MCP 服务器</a>
+    <a href="#"><span class="path">bp/</span>记忆（Memory）</a>
+    <h4>进阶</h4>
+    <a href="#"><span class="path">wf/</span>编排工作流</a>
+    <a href="#"><span class="path">tk/</span>技巧与窍门（84）</a>
+    <a href="#"><span class="path">rp/</span>研究报告</a>
+  </nav>
+  <div class="main">
+    <article class="doc">
+      <div class="runhead"><span class="chap">best-practice/claude-subagents.md</span><span class="meta">最后更新 Dec 16, 2026 · Claude Code v2.1.348</span></div>
+      <h1>子代理<span class="en">Sub-agents</span></h1>
+      <p class="lead">Claude Code 子代理——frontmatter 字段与官方内置 agent 类型。</p>
+
+      <h2>frontmatter 字段（16）</h2>
+      <table>
+        <tr><th>字段</th><th>类型</th><th>必填</th><th>说明</th></tr>
+        <tr><td><code>name</code></td><td>string</td><td>是</td><td>唯一标识符，小写字母与连字符</td></tr>
+        <tr><td><code>description</code></td><td>string</td><td>是</td><td>何时调用。写 <code>"PROACTIVELY"</code> 可让 Claude 自动调用</td></tr>
+        <tr><td><code>tools</code></td><td>string/list</td><td>否</td><td>逗号分隔的工具白名单（如 <code>Read, Write, Edit, Bash</code>）。省略则继承全部工具</td></tr>
+        <tr><td><code>model</code></td><td>string</td><td>否</td><td>所用模型：<code>sonnet</code>、<code>opus</code>、<code>haiku</code>、完整模型 ID 或 <code>inherit</code>（默认）</td></tr>
+        <tr><td><code>skills</code></td><td>list</td><td>否</td><td>启动时预载入 agent 上下文的技能名（全量注入内容）</td></tr>
+        <tr><td><code>memory</code></td><td>string</td><td>否</td><td>持久记忆范围：<code>user</code>、<code>project</code> 或 <code>local</code></td></tr>
+      </table>
+
+      <div class="tip"><span class="tag">TIP</span><b>description 是触发器，不是摘要</b>——为模型而写（"什么情况下该触发我？"）。想让子代理主动干活，就在开头写 <em>Use this agent PROACTIVELY</em>。</div>
+
+      <h2>真实示例：weather-agent</h2>
+      <div class="term">
+        <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="f">.claude/agents/weather-agent.md</span></div>
+<pre><span class="c1">---</span>
+<span class="ck">name:</span> <span class="cv">weather-agent</span>
+<span class="ck">description:</span> <span class="cs">Use this agent PROACTIVELY when you need to fetch weather data for Dubai, UAE.</span>
+<span class="ck">allowedTools:</span>
+  - <span class="cs">"Read"</span>
+  - <span class="cs">"Skill"</span>
+<span class="ck">model:</span> <span class="cv">sonnet</span>
+<span class="ck">maxTurns:</span> <span class="cn">5</span>
+<span class="ck">permissionMode:</span> <span class="cv">acceptEdits</span>
+<span class="ck">memory:</span> <span class="cv">project</span>
+<span class="ck">skills:</span>
+  - <span class="cv">weather-fetcher</span>
+<span class="c1">---</span></pre>
+      </div>
+
+      <div class="foot"><a href="#">← 命令（Commands）</a><a href="#">技能（Skills）→</a></div>
+    </article>
+  </div>
+</div>
+
+<!-- ===================== 首页 ===================== -->
+<div class="home">
+  <div class="home-inner">
+    <div class="hero">
+      <div>
+        <div class="over">claude-code-best-practice</div>
+        <h1><b>最佳实践</b>中文版</h1>
+        <p class="sub">从 vibe coding 到 agentic engineering——多加练习，让 Claude 臻于完美。智能体、命令、技能、钩子，全部原语与真实工作流，一次讲透。</p>
+        <div class="cta">
+          <a class="btn pri" href="#">$ 开始学习</a>
+          <a class="btn gho" href="#">核心概念</a>
+        </div>
+        <div class="stats">
+          <div><div class="n">84</div><div class="l">条技巧与窍门</div></div>
+          <div><div class="n">8</div><div class="l">篇最佳实践</div></div>
+          <div><div class="n">12</div><div class="l">篇研究报告</div></div>
+          <div><div class="n">12+</div><div class="l">个真实工作流</div></div>
+        </div>
+      </div>
+      <div class="herocard">
+        <div class="term" style="margin:0;border:0">
+          <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="f">编排工作流：命令 → 智能体 → 技能</span></div>
+<pre>❯ <span class="ck">/weather-orchestrator</span>
+
+  <span class="c1">┌ 命令 ─────────────┐</span>
+  <span class="c1">│</span> 解析意图, 编排任务 <span class="c1">│</span>
+  <span class="c1">└────────┬─────────┘</span>
+           ▼
+  <span class="c1">┌ 智能体 ───────────┐</span>
+  <span class="c1">│</span> weather-agent     <span class="c1">│</span>
+  <span class="c1">└────────┬─────────┘</span>
+           ▼
+  <span class="c1">┌ 技能 ─────────────┐</span>
+  <span class="c1">│</span> weather-fetcher   <span class="c1">│</span>
+  <span class="c1">└────────┬─────────┘</span>
+           ▼
+  <span class="cs">Dubai 31°C · 晴 · 湿度 54%</span></pre>
+        </div>
+      </div>
+    </div>
+    <div class="cols">
+      <div class="col">
+        <h3>新手起步</h3>
+        <a href="#">Day 0 · 安装与登录<span class="d">tutorial/day0</span></a>
+        <a href="#">Day 1 · 第一次对话<span class="d">tutorial/day1</span></a>
+        <a href="#">核心概念速览<span class="d">CONCEPTS</span></a>
+        <a href="#">编排工作流：命令 → 智能体 → 技能<span class="d">orchestration</span></a>
+      </div>
+      <div class="col">
+        <h3>最佳实践</h3>
+        <a href="#">子代理（Sub-agents）<span class="d">16 个字段</span></a>
+        <a href="#">命令（Commands）<span class="d">斜杠命令</span></a>
+        <a href="#">技能（Skills）<span class="d">渐进式披露</span></a>
+        <a href="#">设置（Settings）<span class="d">172KB 深度报告</span></a>
+      </div>
+      <div class="col">
+        <h3>技巧与窍门</h3>
+        <a href="#">提示词 / 规划 / 上下文<span class="d">15 条</span></a>
+        <a href="#">会话管理 / CLAUDE.md<span class="d">14 条</span></a>
+        <a href="#">技能 / 钩子 / 工作流<span class="d">23 条</span></a>
+        <a href="#">Git / PR / 调试<span class="d">16 条</span></a>
+      </div>
+      <div class="col">
+        <h3>研究报告</h3>
+        <a href="#">Agent SDK 对比 CLI 系统提示词<span class="d">report</span></a>
+        <a href="#">全局设置对比项目设置<span class="d">report</span></a>
+        <a href="#">Harness 为何重要<span class="d">report</span></a>
+        <a href="#">LLM 日常退化观察<span class="d">report</span></a>
+      </div>
+    </div>
+    <div class="tagline">非官方社区翻译 · 上游 shanraisshan/claude-code-best-practice · 快照 <b>v2.1.348</b> · 2026-12-16</div>
+  </div>
+</div>
+
+</body>
+</html>

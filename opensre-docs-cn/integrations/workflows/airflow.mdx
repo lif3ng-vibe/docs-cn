@@ -1,0 +1,166 @@
+---
+title: Airflow
+description: 调查 DAG 失败并从 Apache Airflow 中提取执行上下文。
+---
+
+## 概述
+
+向 OpenSRE 询问一个失败的 DAG，它会查询你的 Airflow REST API，获取失败的 DAG 运行、任务实例和日志——然后将这些证据与你其他集成中的指标和日志进行关联。
+
+它支持：
+
+- DAG 运行检查
+- 任务实例获取
+- 故障检测
+
+## 前置条件
+
+- 一个可访问的 Airflow REST API（Airflow 2.x `/api/v1`）
+- OpenSRE 环境到 Airflow 的网络访问
+- 认证：**token**（`AIRFLOW_AUTH_TOKEN`）**或** basic auth（`AIRFLOW_USERNAME` / `AIRFLOW_PASSWORD`）
+
+## 设置
+
+目前还没有专门的 `opensre integrations setup airflow` 向导。请通过环境变量或持久化存储进行配置。
+
+### 方式 1：环境变量
+
+```bash
+AIRFLOW_BASE_URL=http://localhost:8080
+
+# 身份验证（二选一）
+
+# Basic 认证
+AIRFLOW_USERNAME=your_username
+AIRFLOW_PASSWORD=your_password
+
+# Token 方式（如支持）
+AIRFLOW_AUTH_TOKEN=your_token
+
+# 可选
+AIRFLOW_TIMEOUT_SECONDS=15
+AIRFLOW_VERIFY_SSL=true
+AIRFLOW_MAX_RESULTS=50
+AIRFLOW_DAG_ID=test_fail_dag   # 工具使用的可选默认 DAG
+```
+
+| 变量 | 默认值 | 描述 |
+| --- | --- | --- |
+| `AIRFLOW_BASE_URL` | `http://localhost:8080/api/v1` | Airflow API 基础 URL |
+| `AIRFLOW_USERNAME` | — | Basic 认证用户名（需配合密码） |
+| `AIRFLOW_PASSWORD` | — | Basic 认证密码 |
+| `AIRFLOW_AUTH_TOKEN` | — | Bearer / token 认证（basic 认证的替代方案） |
+| `AIRFLOW_TIMEOUT_SECONDS` | `15` | 请求超时时间 |
+| `AIRFLOW_VERIFY_SSL` | `true` | 是否校验 TLS 证书 |
+| `AIRFLOW_MAX_RESULTS` | `50` | 结果数量上限 |
+| `AIRFLOW_DAG_ID` | — | 工具使用的可选默认 DAG id |
+
+### 方式 2：持久化存储
+
+```json
+{
+  "version": 1,
+  "integrations": [
+    {
+      "id": "airflow-prod",
+      "service": "airflow",
+      "status": "active",
+      "credentials": {
+        "base_url": "http://localhost:8080",
+        "username": "your_username",
+        "password": "your_password"
+      }
+    }
+  ]
+}
+```
+
+### 本地冒烟环境搭建
+
+在本地启动 Airflow：
+
+```bash
+docker run -p 8080:8080 apache/airflow:2.8.1 standalone
+```
+
+创建一个会失败的 DAG：
+
+```python
+from airflow import DAG
+from airflow.operators.python import PythonOperator
+from datetime import datetime
+
+def fail_task():
+    raise Exception("Intentional failure")
+
+with DAG(
+    dag_id="test_fail_dag",
+    start_date=datetime(2024, 1, 1),
+    schedule=None,
+    catchup=False,
+) as dag:
+    PythonOperator(
+        task_id="fail_task",
+        python_callable=fail_task,
+    )
+```
+
+触发该 DAG：
+
+```bash
+airflow dags trigger test_fail_dag
+```
+
+然后向智能体（agent）询问这次失败：
+
+```bash
+uv run opensre
+```
+
+提问：*test_fail_dag 这个 DAG 为什么会失败？*
+
+## 凭据
+
+提供 `AIRFLOW_AUTH_TOKEN` 或 `AIRFLOW_USERNAME` + `AIRFLOW_PASSWORD` 二者之一。建议使用专门的只读 Airflow 用户。
+
+## 工具
+
+| 工具 | 功能 |
+| --- | --- |
+| `get_recent_airflow_failures` | 某个 DAG 近期失败 / 正在重试的任务证据 |
+| `get_airflow_dag_runs` | DAG 运行的执行历史 |
+| `get_airflow_task_instances` | 某次运行的任务级状态 |
+
+这些工具通过 `integrations/airflow` 使用 Airflow REST API。工具选择由 LLM 驱动，没有任何硬编码的 Airflow 绕过路径。
+
+相关（属于 Tracer，而非 Airflow API）：当存在可用的 `trace_id` 时，`get_airflow_metrics` 会从 Tracer 拉取编排指标。连接指引参见[集成配置](/integrations)。
+
+### 行为说明
+
+- 每次运行的失败相互隔离——某个请求失败不会中断整个循环
+- 网络 / API 错误采用防御式处理；只要可能就会保留部分证据
+
+## 验证
+
+目前还没有专门的 `opensre integrations verify airflow` 目标。可以通过向智能体询问某个 DAG，或从同一环境调用 Airflow API（`GET /dags`）来确认认证是否正常。
+
+## 故障排查
+
+| 症状 | 解决方法 |
+| --- | --- |
+| **需要认证 / 401** | 设置 `AIRFLOW_AUTH_TOKEN` 或 `AIRFLOW_USERNAME` + `AIRFLOW_PASSWORD` |
+| **连接被拒绝** | 确认 Airflow 已启动，且 `AIRFLOW_BASE_URL` 与 REST API 相符 |
+| **DAG 运行为空** | 在提问中指明 DAG 名称，或设置 `AIRFLOW_DAG_ID` |
+| **SSL 错误** | 仅对可信的实验室端点设置 `AIRFLOW_VERIFY_SSL=false` |
+
+### 限制
+
+- 需要一个可访问的 Airflow 实例
+- 默认没有 CI 托管的 Airflow 实例（需要本地验证）
+- setup / verify 尚未接入 CLI
+
+## 安全
+
+- 优先使用专门的只读 Airflow 账户，而非管理员凭据
+- 在生产环境中启用 TLS 校验（`AIRFLOW_VERIFY_SSL=true`）
+- 将 token / 密码保存在 `.env` 或集成存储中——不要提交到版本控制

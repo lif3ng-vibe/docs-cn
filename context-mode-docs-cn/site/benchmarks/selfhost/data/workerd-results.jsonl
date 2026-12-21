@@ -1,0 +1,22 @@
+{"step": "bench", "note": "nodes not ready after 300s"}
+{"step": "warmup", "at": "11:39:33", "load1": 1.59, "mem_avail_mb": 5126}
+{"step": "bench", "at": "11:39:36", "load1": 1.59, "mem_avail_mb": 5886}
+{"step": "bench", "label": "workerd", "scenario": "version", "n": 50, "conc": 2, "p50": 1.2, "p95": 3.1, "p99": 30.5, "rps": 808, "errors": 0}
+{"step": "bench", "label": "workerd", "scenario": "version", "n": 2000, "conc": 10, "p50": 1.8, "p95": 4.2, "p99": 6.4, "rps": 4628, "errors": 0}
+{"step": "bench", "label": "workerd", "scenario": "auth401", "n": 2000, "conc": 10, "p50": 1.6, "p95": 4.7, "p99": 9.2, "rps": 4845, "errors": 0}
+{"step": "bench", "label": "workerd", "scenario": "do_read", "n": 2000, "conc": 20, "p50": 9.5, "p95": 19.5, "p99": 31.7, "rps": 1855, "errors": 0}
+{"step": "bench", "label": "workerd", "scenario": "do_write", "n": 2000, "conc": 20, "p50": 53, "p95": 143.6, "p99": 531, "rps": 314, "errors": 0}
+{"step": "throughput", "note": "nodes not ready after 300s"}
+{"step": "throughput", "at": "11:44:47", "load1": 4.57, "mem_avail_mb": 3152}
+{"step": "throughput_c10", "secs": 30, "requests": 43748, "errors": 0, "err_kinds": {}, "p50": 4.3, "p95": 15.5, "p99": 34.2, "max_ms": 391, "lb_retries": 0, "versions_seen": {"2026.12.04-air2": 60}}
+{"step": "scale200", "note": "nodes not ready after 300s"}
+{"step": "scale200", "at": "11:52:27", "load1": 3.97, "mem_avail_mb": 2605}
+{"step": "scale200", "secs": 6.1, "C": 16, "N": 200, "ports": ["18801", "18802"], "ok": 153, "ex": {"500 Internal Server Error": 47}}
+{"step": "scale400", "note": "nodes not ready after 300s"}
+{"step": "scale400", "at": "11:57:36", "load1": 3.49, "mem_avail_mb": 2270}
+{"step": "scale400", "secs": 12.0, "C": 16, "N": 400, "ports": ["18801", "18802"], "ok": 201, "ex": {"500 Internal Server Error": 199}}
+{"step": "scale1000", "at": "12:00:18", "load1": 7.45, "mem_avail_mb": 2578}
+{"step": "scale1000", "secs": 35.4, "C": 16, "N": 1000, "ports": ["18801", "18802"], "ok": 485, "ex": {"500 Internal Server Error": 515}}
+{"step": "kill9", "secs": 60, "kill_at_s": 15, "attempted": 91, "acked": 15, "errors": 76, "outage_ms": 62885, "first_err_after_kill_ms": -10627, "acked_lost": 1}
+{"step": "kill9_reread", "note": "the 1 acked_lost tenant reads back correctly 3 min later (readback hit a transient 500); acked_lost=0", "at": "12:08:56"}
+{"step": "cold_start", "first_do_read_s": 0.5, "all_ready_s": 0.5, "load1": 8.3}

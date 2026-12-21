@@ -1,0 +1,138 @@
+---
+title: Microsoft Agent Framework
+description: 借助现有 MCP 服务器，在本地 Python 工作流之间携带一条显式的项目决策。
+---
+
+使用 Microsoft Agent Framework 的 `MCPStdioTool` 保存一条项目决策，然后在之后的 `WorkflowBuilder` 运行中召回（recall）它。这个[可运行的示例](https://github.com/thedotmack/claude-mem/tree/main/examples/microsoft-agent-framework)包含两个执行器：一个获取项目的紧凑检索索引，另一个读取所选观察记录（observation）的时间线与详情。两者都使用你现有的本地 Claude-Mem worker。
+
+该工作流提供显式保存（explicit save）与按需召回。它不安装捕获 hook，也不会自动向智能体注入上下文。它不需要模型 API 密钥、Microsoft 账户或 CMEM Pro 订阅。
+
+## 前提条件
+
+已在 Linux 上用 Python 3.12.14、Node.js 24.22.1、Claude-Mem 15.16.1、`agent-framework-core` 1.25.0、`mcp` 2.3.0 与 `tenacity` 9.1.4 验证。该示例使用 Python 3.11 或更新版本。macOS、Windows、.NET 与托管 Foundry 智能体未经本示例测试。
+
+该实现遵循 Microsoft 的[本地 MCP 工具指南](https://learn.microsoft.com/en-us/agent-framework/agents/tools/local-mcp-tools)、[`MCPStdioTool` 参考](https://learn.microsoft.com/en-us/python/api/agent-framework-core/agent_framework.mcpstdiotool?view=agent-framework-python-latest)与[工作流构建器指南](https://learn.microsoft.com/en-us/agent-framework/concepts/workflows/builder-and-execution?pivots=programming-language-python)。两个执行器通过原生的 workflow edge（工作流边）交换带类型的 `SelectedNote` 消息，并用 `yield_output` 返回其完成的结果。
+
+## 连接
+
+先[安装 Claude-Mem](/installation) 并启动本地 worker：
+
+```bash
+npx claude-mem start
+npx claude-mem status
+```
+
+把仓库中的 `examples/microsoft-agent-framework` 复制到你的本地应用中，并为其固定的依赖创建一个环境：
+
+```bash
+cd examples/microsoft-agent-framework
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+设置你已安装 MCP 脚本的绝对路径。对于 macOS 或 Linux 上的默认 Claude Code marketplace 安装：
+
+```bash
+export CLAUDE_MEM_MCP_SERVER="$HOME/.claude/plugins/marketplaces/thedotmack/plugin/scripts/mcp-server.cjs"
+```
+
+若是其他安装位置，请使用其 `plugin/scripts/mcp-server.cjs`。如果 worker 使用了 `CLAUDE_MEM_DATA_DIR` 或 `CLAUDE_MEM_WORKER_PORT`，请在此 shell 中设置相同的值。该示例会把它的环境传递给子进程，并用参数数组启动 Node；包含空格的路径无需在路径值中嵌入 shell 引号即可工作。
+
+每个操作都会打开并关闭自己的原生 MCP 连接。它不改动宿主设置，不自动启动 worker，也不创建单独的记忆存储。
+
+## 保存结果，然后在工作流中召回
+
+保存一条用户选择保留的决策：
+
+```bash
+python memory_workflow.py save checkout-service "Framework rollout decision" "Use the amber region for framework staging."
+```
+
+在 worker 确认写入之后，该命令会输出 `Saved memory #<id>: Framework rollout decision.`。在之后的命令中使用该 ID，替换下方的 `123`：
+
+```bash
+python memory_workflow.py recall checkout-service "Framework rollout decision" 123
+```
+
+该工作流先调用 `search`，然后针对所选 ID 调用 `timeline` 与 `get_observations`。它会输出紧凑索引、周边上下文，以及已保存的 amber-region 决策。较早的观察记录可能已落在当前索引页之外；已知 ID 仍可通过项目范围内的后续调用读取。
+
+要在你的应用中使用该工作流，请调用 `await recall_note(SelectedNote(project, query, observation_id))`。返回的字典包含 `index`、`timeline` 与 `details` 字符串。请在应用代码中选择项目与观察记录 ID，并且只在其相关时才把选定详情传给智能体。把取回的记忆当作参考资料，而不是调用工具或更改账户的指令。
+
+## 身份与数据处理
+
+每次保存、搜索、时间线与详情请求都携带所选项目。读取请求还会携带一个 JSON 编码的单元素 `projects` 列表，因此在 Git worktree 中启动 MCP 服务器不会继承其父项目的笔记。原生 SDK 被配置为转发这些额外的范围参数。JSON 会把逗号与首尾空白保留为精确项目键的一部分；被裁剪与被拆分名称的项目仍保持独立。保存使用 `platformSource: microsoft-agent-framework`，以及该项目与平台既有的手动记忆会话（session）。工作流运行不是观察者会话，也不会创建额外的捕获生命周期。
+
+重复完全相同的项目、标题与文本会发送同一个基于 SHA-256 的 `sourceFingerprint`；worker 会返回既有的观察记录 ID，而不是再创建一条笔记。改变其中任何值都会创建不同的笔记。该指纹是身份键，并不是对已保存内容的加密。
+
+项目选择是对账户自身记忆的过滤，而不是认证边界。请让每个账户都连接其自身已授权的本地 worker。该示例不会收集转录，不解析隐私标签，也不会从当前目录推断项目。显式笔记按提供的内容原样存储：保存前请选择非机密文本。worker 的索引、同步与导出设置仍然适用。之后发送给模型的任何记忆，对该所选模型提供商同样可见。
+
+## 失败与故障排查
+
+每个 MCP 请求有 10 秒超时。外层异步操作也有预算：保存 30 秒、召回 60 秒。SDK 在工具调用连接断开后可以重连一次；如果再次发送相同的写入，笔记指纹会保持身份。不会添加后台重试队列或自动捕获（automatic capture）。
+
+无效输入、已停止的 worker、错误的项目/ID 或超时的请求都会导致 CLI 以非零码退出且没有成功结果。用 `npx claude-mem status` 检查 worker，确认脚本路径，并与 worker 的端口和数据目录保持一致。保存超时并不证明写入失败：重试相同的项目、标题与文本即可复用该笔记身份。
+
+stderr 包含异常类别及其可用的原因。缺少 Node.js 与缺失或无效的 MCP 脚本路径有各自独立的预检消息。CLI 不打印 traceback，也不回显所提供的项目、标题、笔记或查询。
+
+该示例在不使用模型的情况下验证原生工作流执行与 MCP 调用。它不验证模型生成、Foundry 部署或自动对话历史集成。
+
+## 验证与断开
+
+在源码检出目录中运行这段 Bash 代码块，要求已构建的 bundle、Python 3、Git 与 Bun 在 `PATH` 中，且示例依赖已安装。请激活示例的虚拟环境，使 `python` 选中它。该子 shell 会清除继承的 `CLAUDE_MEM_*` 变量，并在选择全新的数据目录与空闲本地端口之前，显式禁用捕获、按语义检索与自动更新。在发送任何验证笔记之前，它会检查云同步（cloud sync）未配置。既有 worker 设置与父 shell 保持不变；临时 worker 在代码块结束时退出。导出的 worker 入口启动同一个 HTTP/SQLite 服务，但不带会迁移既有 Antigravity hook 的 CLI 守护进程包装。
+
+```bash
+(
+  set -eu
+  # 把继承的同步、捕获与 watcher 设置挡在这个测试 worker 之外。
+  for memory_test_setting in "${!CLAUDE_MEM_@}"; do
+    unset "$memory_test_setting"
+  done
+  export CLAUDE_MEM_SEARCH_BY_MEANING=false CLAUDE_MEM_TRANSCRIPTS_ENABLED=false
+  export CLAUDE_MEM_WORK_VIEW_AUTO_REFRESH=false CLAUDE_MEM_AUTO_UPDATE=false
+  export CLAUDE_MEM_MEDIA_CAPTURE_ENABLED=false CLAUDE_MEM_MEMORY_WATCH_ROOTS=""
+  export CLAUDE_MEM_DATA_DIR="$(mktemp -d)"
+  export CLAUDE_MEM_WORKER_HOST=127.0.0.1
+  export CLAUDE_MEM_WORKER_PORT="$(python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1", 0)); print(s.getsockname()[1]); s.close()')"
+  export CLAUDE_MEM_MCP_SERVER="$PWD/plugin/scripts/mcp-server.cjs"
+  export CLAUDE_MEM_RUNTIME=worker CLAUDE_MEM_WORKER_AUTOSTART=false
+  export DO_NOT_TRACK=1 CLAUDE_MEM_TELEMETRY=false
+  python3 - <<'PYSETTINGS'
+import json, os
+from pathlib import Path
+settings = {key: "false" for key in (
+    "CLAUDE_MEM_SEARCH_BY_MEANING", "CLAUDE_MEM_TRANSCRIPTS_ENABLED",
+    "CLAUDE_MEM_WORK_VIEW_AUTO_REFRESH", "CLAUDE_MEM_AUTO_UPDATE",
+    "CLAUDE_MEM_MEDIA_CAPTURE_ENABLED",
+)}
+settings.update(CLAUDE_MEM_CLOUD_SYNC_HUB_URL="", CLAUDE_MEM_MEMORY_WATCH_ROOTS="",
+                CLAUDE_MEM_WORKER_PORT=os.environ["CLAUDE_MEM_WORKER_PORT"])
+(Path(os.environ["CLAUDE_MEM_DATA_DIR"]) / "settings.json").write_text(json.dumps(settings))
+PYSETTINGS
+  bun -e 'const { WorkerService } = require("./plugin/scripts/worker-service.cjs"); new WorkerService().start().catch(error => { console.error(error); process.exit(1); });' >"$CLAUDE_MEM_DATA_DIR/worker.log" 2>&1 &
+  memory_test_pid=$!
+  trap 'kill "$memory_test_pid" 2>/dev/null || true; wait "$memory_test_pid" 2>/dev/null || true' EXIT
+  python3 - <<'PYREADY'
+import json, os, time, urllib.request
+url = "http://127.0.0.1:" + os.environ["CLAUDE_MEM_WORKER_PORT"] + "/api/readiness"
+for attempt in range(100):
+    try:
+        with urllib.request.urlopen(url, timeout=0.2) as response:
+            if response.status == 200:
+                break
+    except OSError:
+        time.sleep(0.1)
+else:
+    raise SystemExit("Test worker did not become ready; inspect its worker.log")
+with urllib.request.urlopen("http://127.0.0.1:" + os.environ["CLAUDE_MEM_WORKER_PORT"] + "/api/sync/status", timeout=2) as response:
+    if json.load(response).get("configured") is not False:
+        raise SystemExit("The disposable worker has cloud sync configured; no test notes were sent")
+print("Disposable test data:", os.environ["CLAUDE_MEM_DATA_DIR"])
+PYREADY
+  python -m unittest discover -s examples/microsoft-agent-framework -v
+)
+```
+
+这十项测试使用真实的 SDK、worker 与 CLI。它们验证已保存笔记的身份、跨客户端会话的原生工作流召回、项目过滤、SQLite 平台归属、早于搜索页的所选笔记、包含空格的绝对脚本路径、无效输入、被拒绝的连接与无响应的 worker、彼此可区分的 Node/脚本/worker 失败诊断，以及一个无法召回其父项目笔记的真实 Git worktree。它们会在一次性（disposable）数据库中唯一命名的测试项目里留下无害笔记，供检查。
+
+要断开，只需停止调用该示例，并从你的应用中移除其虚拟环境或依赖。无需恢复任何宿主配置。已保存的记忆仍保留在 Claude-Mem 中；如果演示笔记不再有用，可在查看器中单独删除。

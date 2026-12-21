@@ -1,0 +1,410 @@
+---
+title: 添加到你的智能体
+description: 为智能体提供 create_dashboard、edit_dashboard 和 get_dashboard 工具，并在聊天中渲染仪表盘。
+---
+
+智能体通过三个工具来创建、编辑和读取仪表盘：`create_dashboard` 调用 [`dashboards.create()`](/docs/dashboards/generate)，`edit_dashboard` 调用 [`dashboards.edit()`](/docs/dashboards/edit)，`get_dashboard` 调用 `dashboards.get()`。create 和 edit 工具会原样返回响应，聊天界面再用 `LiveArtifactRenderer` 把它渲染出来。
+
+智能体保留其原有的工具和模型。数据工具仍留在仪表盘定义中：智能体从不直接调用它们。
+
+本页假定[身份验证](/docs/dashboards/authentication)、[定义仪表盘](/docs/dashboards/define-dashboards)和[连接数据](/docs/dashboards/connect-data)已经完成配置。
+
+## 添加 create 工具
+
+该工具接受一个标题和一个提示词，并把它们连同已登录用户一起传给 `dashboards.create()`。
+
+<Tabs items={["OpenAI SDK", "Vercel AI SDK"]}>
+  <Tab value="OpenAI SDK">
+
+```ts title="lib/dashboard-tools.ts"
+import type OpenAI from "openai";
+import { dashboards } from "./openui";
+
+export const createDashboardTool: OpenAI.ChatCompletionTool = {
+  type: "function",
+  function: {
+    name: "create_dashboard",
+    description:
+      "Create a live dashboard. It loads its data every time it opens, so describe which data to show and how, without numbers. Returns as soon as the dashboard has an id.",
+    parameters: {
+      type: "object",
+      properties: {
+        title: { type: "string", description: 'A short title, such as "Orders, last 30 days".' },
+        prompt: {
+          type: "string",
+          description:
+            "What to build: the sections, metrics, charts, tables, and filters, and which data each shows.",
+        },
+      },
+      required: ["title", "prompt"],
+    },
+  },
+};
+```
+
+  </Tab>
+  <Tab value="Vercel AI SDK">
+
+```ts title="lib/dashboard-tools.ts"
+import { tool } from "ai";
+import { z } from "zod";
+import { dashboards } from "./openui";
+
+export function dashboardTools(context: { userId: string }) {
+  return {
+    create_dashboard: tool({
+      description:
+        "Create a live dashboard. It loads its data every time it opens, so describe which data to show and how, without numbers. Returns as soon as the dashboard has an id.",
+      inputSchema: z.object({
+        title: z.string().min(1).describe('A short title, such as "Orders, last 30 days".'),
+        prompt: z
+          .string()
+          .min(1)
+          .describe(
+            "What to build: the sections, metrics, charts, tables, and filters, and which data each shows.",
+          ),
+      }),
+      execute: ({ title, prompt }, { abortSignal }) =>
+        dashboards.create({ title, prompt }, context, { signal: abortSignal }),
+    }),
+    // edit_dashboard and get_dashboard: see below
+  };
+}
+```
+
+  </Tab>
+</Tabs>
+
+## 添加 edit 工具
+
+该工具接受仪表盘的 id 和要做的修改。模型会从之前 `create_dashboard` 的结果中读取 id。
+
+<Tabs items={["OpenAI SDK", "Vercel AI SDK"]}>
+  <Tab value="OpenAI SDK">
+
+```ts title="lib/dashboard-tools.ts"
+export const editDashboardTool: OpenAI.ChatCompletionTool = {
+  type: "function",
+  function: {
+    name: "edit_dashboard",
+    description:
+      "Change a dashboard in place, such as adding a chart or a section. Returns as soon as the change has started.",
+    parameters: {
+      type: "object",
+      properties: {
+        id: { type: "string", description: "The dashboard's id, art_…, from its tool result." },
+        prompt: { type: "string", description: "The change to make." },
+      },
+      required: ["id", "prompt"],
+    },
+  },
+};
+```
+
+  </Tab>
+  <Tab value="Vercel AI SDK">
+
+```ts title="lib/dashboard-tools.ts"
+export function dashboardTools(context: { userId: string }) {
+  return {
+    create_dashboard: tool({/* … */}),
+    edit_dashboard: tool({
+      description:
+        "Change a dashboard in place, such as adding a chart or a section. Returns as soon as the change has started.",
+      inputSchema: z.object({
+        id: z.string().min(1).describe("The dashboard's id, art_…, from its tool result."),
+        prompt: z.string().min(1).describe("The change to make."),
+      }),
+      execute: ({ id, prompt }, { abortSignal }) =>
+        dashboards.edit({ id, prompt }, context, { signal: abortSignal }),
+    }),
+    // get_dashboard: see below
+  };
+}
+```
+
+  </Tab>
+</Tabs>
+
+## 添加 get 工具
+
+该工具接受仪表盘的 id，并把它的名称、程序，以及用户能否编辑它提供给模型。模型用它来回答关于某个仪表盘的问题，或者规划对早前聊天中某个仪表盘的修改。
+
+<Tabs items={["OpenAI SDK", "Vercel AI SDK"]}>
+  <Tab value="OpenAI SDK">
+
+```ts title="lib/dashboard-tools.ts"
+export const getDashboardTool: OpenAI.ChatCompletionTool = {
+  type: "function",
+  function: {
+    name: "get_dashboard",
+    description:
+      "Read a dashboard's name and layout: its sections, charts, and tables, and which data each shows. It has no numbers: the dashboard loads them when it opens.",
+    parameters: {
+      type: "object",
+      properties: {
+        id: { type: "string", description: "The dashboard's id, art_…, from its tool result." },
+      },
+      required: ["id"],
+    },
+  },
+};
+
+export const dashboardTools = [createDashboardTool, editDashboardTool, getDashboardTool];
+
+/** Runs a dashboard tool call and returns its result for the tool message. */
+export async function runDashboardTool(
+  call: OpenAI.ChatCompletionMessageFunctionToolCall,
+  context: { userId: string },
+  signal?: AbortSignal,
+): Promise<string> {
+  const args = JSON.parse(call.function.arguments);
+  switch (call.function.name) {
+    case "create_dashboard":
+      return dashboards.create({ title: args.title, prompt: args.prompt }, context, { signal });
+    case "edit_dashboard":
+      return dashboards.edit({ id: args.id, prompt: args.prompt }, context, { signal });
+    case "get_dashboard": {
+      const dashboard = await dashboards.get({ id: args.id }, context, { signal });
+      const { name, content, isEditable } = dashboard;
+      return JSON.stringify({ name, content, isEditable });
+    }
+    default:
+      throw new Error(`Unknown tool: ${call.function.name}`);
+  }
+}
+```
+
+  </Tab>
+  <Tab value="Vercel AI SDK">
+
+```ts title="lib/dashboard-tools.ts"
+export function dashboardTools(context: { userId: string }) {
+  return {
+    create_dashboard: tool({/* … */}),
+    edit_dashboard: tool({/* … */}),
+    get_dashboard: tool({
+      description:
+        "Read a dashboard's name and layout: its sections, charts, and tables, and which data each shows. It has no numbers: the dashboard loads them when it opens.",
+      inputSchema: z.object({
+        id: z.string().min(1).describe("The dashboard's id, art_…, from its tool result."),
+      }),
+      execute: async ({ id }, { abortSignal }) => {
+        const dashboard = await dashboards.get({ id }, context, { signal: abortSignal });
+        const { name, content, isEditable } = dashboard;
+        return { name, content, isEditable };
+      },
+    }),
+  };
+}
+```
+
+  </Tab>
+</Tabs>
+
+`dashboards.get()` 会以 `context` 中的用户身份读取，因此模型只能读取该用户能打开的仪表盘。不存在或该用户无法打开的仪表盘会抛出状态码为 404 的 `OpenUIApiError`。请只挑选模型需要的字段：完整的仪表盘还会列出它共享给了谁。
+
+get 工具的结果并不是仪表盘响应，所以聊天不会渲染它。如果还想展示仪表盘本身，把它的 id 作为 `id` 传给 `LiveArtifactRenderer`。
+
+## 在聊天路由中调用工具
+
+把工具连同已登录用户一起传给模型，并把每个工具的响应作为它的结果返回。
+
+<Tabs items={["OpenAI SDK", "Vercel AI SDK"]}>
+  <Tab value="OpenAI SDK">
+
+```ts title="app/api/chat/route.ts"
+import OpenAI from "openai";
+import { dashboardTools, runDashboardTool } from "@/lib/dashboard-tools";
+import { getSession } from "@/lib/auth"; // your session lookup
+import { systemPrompt } from "@/lib/prompt";
+
+const gateway = new OpenAI({
+  apiKey: process.env.THESYS_API_KEY,
+  baseURL: "https://api.thesys.dev/v1",
+});
+
+export async function POST(request: Request) {
+  const session = await getSession(request);
+  if (!session) return new Response("Unauthorized", { status: 401 });
+  const context = { userId: session.user.id };
+
+  const { messages } = (await request.json()) as {
+    messages: OpenAI.ChatCompletionMessageParam[];
+  };
+  const history: OpenAI.ChatCompletionMessageParam[] = [
+    { role: "system", content: systemPrompt },
+    ...messages,
+  ];
+
+  for (let step = 0; step < 4; step++) {
+    const completion = await gateway.chat.completions.create({
+      model: "google/gemini-4-neon-free",
+      messages: history,
+      tools: dashboardTools,
+    });
+    const message = completion.choices[0].message;
+    history.push(message);
+    if (!message.tool_calls?.length) break;
+
+    for (const call of message.tool_calls) {
+      if (call.type !== "function") continue;
+      history.push({
+        role: "tool",
+        tool_call_id: call.id,
+        content: await runDashboardTool(call, context, request.signal),
+      });
+    }
+  }
+
+  return Response.json({ messages: history.slice(1) });
+}
+```
+
+  </Tab>
+  <Tab value="Vercel AI SDK">
+
+```ts title="app/api/chat/route.ts"
+import { createOpenAI } from "@ai-sdk/openai";
+import { convertToModelMessages, stepCountIs, streamText, type UIMessage } from "ai";
+import { dashboardTools } from "@/lib/dashboard-tools";
+import { getSession } from "@/lib/auth"; // your session lookup
+import { systemPrompt } from "@/lib/prompt";
+
+const gateway = createOpenAI({
+  apiKey: process.env.THESYS_API_KEY,
+  baseURL: "https://api.thesys.dev/v1",
+});
+
+export async function POST(request: Request) {
+  const session = await getSession(request);
+  if (!session) return new Response("Unauthorized", { status: 401 });
+
+  const { messages } = (await request.json()) as { messages: UIMessage[] };
+  const tools = dashboardTools({ userId: session.user.id });
+
+  const result = streamText({
+    model: gateway.chat("google/gemini-4-neon-free"),
+    system: systemPrompt,
+    messages: await convertToModelMessages(messages, { tools }),
+    tools,
+    stopWhen: stepCountIs(4),
+    abortSignal: request.signal,
+  });
+  return result.toUIMessageStreamResponse();
+}
+```
+
+  </Tab>
+</Tabs>
+
+这些工具在仪表盘有了 id 之后立即返回，因此模型可以马上回复，而仪表盘则在浏览器中生成。
+
+## 指导智能体
+
+在智能体的系统提示词中加入针对仪表盘工具的指引：
+
+```ts title="lib/prompt.ts"
+export const systemPrompt = `You help the team understand the store's orders, customers, and refunds.
+
+Dashboards load their own data from these tools every time they open:
+- get_orders_by_day: order count and revenue per day
+- get_top_customers: customers ranked by revenue
+
+- When the user asks for a dashboard, call create_dashboard with a short title and a prompt describing the sections, metrics, charts, tables, and filters, and which data each shows. Don't put numbers in the prompt.
+- To change a dashboard, call edit_dashboard with the id from the tool result that created it. "It" means the latest dashboard. Create a new one only when asked.
+- To see what a dashboard shows, call get_dashboard with its id.
+- The user watches the dashboard being built. Don't repeat the tool result.
+- After a tool call, reply in one or two sentences: what the dashboard shows and one change they could ask for.
+- You can't see the data, so don't state numbers.`;
+```
+
+列出这些数据工具，可以让智能体知道仪表盘能展示什么，从而拒绝超出该数据范围的请求。
+
+## 渲染工具结果
+
+使用 `LiveArtifactRenderer` 渲染每个仪表盘工具结果，把结果作为 `response` 传入。布局与插槽参见[渲染仪表盘](/docs/dashboards/render)。
+
+<Tabs items={["OpenAI SDK", "Vercel AI SDK"]}>
+  <Tab value="OpenAI SDK">
+
+```tsx title="components/message.tsx"
+"use client";
+
+import { library } from "@openuidev/dashboard-library";
+import { LiveArtifactRenderer } from "@openuidev/react-ui/cloud";
+import type OpenAI from "openai";
+
+const DASHBOARD_TOOLS = new Set(["create_dashboard", "edit_dashboard"]);
+
+export function Messages({ messages }: { messages: OpenAI.ChatCompletionMessageParam[] }) {
+  // Which tool each tool message answers.
+  const toolNames = new Map<string, string>();
+  for (const message of messages) {
+    if (message.role !== "assistant") continue;
+    for (const call of message.tool_calls ?? []) {
+      if (call.type === "function") toolNames.set(call.id, call.function.name);
+    }
+  }
+
+  return messages.map((message, index) => {
+    if (message.role === "tool" && DASHBOARD_TOOLS.has(toolNames.get(message.tool_call_id) ?? "")) {
+      return (
+        <LiveArtifactRenderer
+          key={message.tool_call_id}
+          response={message.content as string}
+          library={library}
+          interpreter={{ url: "/api/interpreter" }}
+        />
+      );
+    }
+    if (message.role === "user" || message.role === "assistant") {
+      return message.content ? <p key={index}>{String(message.content)}</p> : null;
+    }
+    return null;
+  });
+}
+```
+
+  </Tab>
+  <Tab value="Vercel AI SDK">
+
+```tsx title="components/message.tsx"
+"use client";
+
+import { library } from "@openuidev/dashboard-library";
+import { LiveArtifactRenderer } from "@openuidev/react-ui/cloud";
+import type { UIMessage } from "ai";
+
+export function Message({ message }: { message: UIMessage }) {
+  return message.parts.map((part, index) => {
+    if (part.type === "text") return <p key={index}>{part.text}</p>;
+
+    if (part.type === "tool-create_dashboard" || part.type === "tool-edit_dashboard") {
+      if (part.state === "output-available") {
+        return (
+          <LiveArtifactRenderer
+            key={part.toolCallId}
+            response={part.output as string}
+            library={library}
+            interpreter={{ url: "/api/interpreter" }}
+          />
+        );
+      }
+      if (part.state === "output-error") return <p key={index}>Couldn't start the dashboard.</p>;
+      return <p key={index}>Starting the dashboard…</p>;
+    }
+
+    return null;
+  });
+}
+```
+
+  </Tab>
+</Tabs>
+
+编辑的结果会渲染为同一个仪表盘的第二张卡片。新版本就绪后，两张卡片都会显示新版本。
+
+## 重新加载聊天
+
+工具结果保存着仪表盘的引用。把它与其余消息一起保存，聊天加载时卡片就会再次渲染，并显示仪表盘的最新版本。

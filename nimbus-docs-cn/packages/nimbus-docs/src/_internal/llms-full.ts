@@ -7,6 +7,8 @@
  * version/hidden filtering; this module only formats.
  */
 
+import { oneLine } from "./markdown-text.js";
+import { compareByPosition } from "./llms-order.js";
 import { isAbsoluteUrl } from "./url.js";
 
 export interface LlmsFullBlock {
@@ -14,12 +16,21 @@ export interface LlmsFullBlock {
   title: string;
   /** Optional description — rendered as a blockquote under the heading. */
   description?: string | undefined;
-  /** Site-relative page URL; also the deterministic sort key. */
+  /** Site-relative page URL; the sort key after `position`. */
   url: string;
-  /** Site-relative URL of the page's `.md` alternate. */
-  markdownUrl: string;
+  /** The page's place in the sidebar's reading order, when the sidebar shows it. */
+  position?: number;
+  /** Site-relative URL of the page's `.md` alternate; absent when no route serves it. */
+  markdownUrl?: string | undefined;
   /** The page body as clean markdown (already downleveled). */
   markdown: string;
+}
+
+/** An API page's block. Its Markdown already prints the description, and its
+ * title comes from a spec summary that can span lines, which would start a new
+ * heading. */
+export function apiLlmsFullBlock(block: LlmsFullBlock): LlmsFullBlock {
+  return { ...block, title: block.title.replace(/\s+/g, " ").trim(), description: undefined };
 }
 
 export interface LlmsFullHeader {
@@ -34,14 +45,17 @@ export interface LlmsFullHeader {
   site?: string | undefined;
   /** Astro base path applied before URLs are made absolute. */
   base?: string | undefined;
+  /** The `llms.txt` the header links to. Default `/llms.txt`; `null` when no route serves one. */
+  index?: string | null | undefined;
 }
 
 /**
  * Collate prepared page blocks into one Markdown document.
  *
  * Contract:
- *   - Blocks are sorted by `url` — output is deterministic for a given
- *     input set regardless of collection iteration order.
+ *   - Blocks follow the sidebar's reading order (`position`), then `url` —
+ *     output is deterministic for a given input set regardless of
+ *     collection iteration order.
  *   - Each block opens with a `#`-level heading. Page bodies render at
  *     `##` and below, so top-level headings unambiguously delimit entries.
  *   - The header cross-references the sitewide index (`/llms.txt`), making
@@ -52,35 +66,62 @@ export function buildLlmsFullMarkdown(
   blocks: LlmsFullBlock[],
   header: LlmsFullHeader,
 ): string {
-  const abs = (p: string): string => {
-    const base = header.base ?? "/";
-    let end = base.length;
-    while (end > 0 && base[end - 1] === "/") end--;
-    const prefix = base.slice(0, end);
-    const based =
-      isAbsoluteUrl(p) || p.startsWith("#") || p.startsWith("?") || !prefix
-        ? p
-        : `${prefix}${p.startsWith("/") ? p : `/${p}`}`;
-    return header.site ? new URL(based, header.site).href : based;
-  };
+  const sorted = [...blocks].sort(compareByPosition);
+  // Each part ends in a blank line; the document ends with one newline.
+  return (
+    llmsFullHeaderText(header) +
+    sorted.map((block) => llmsFullBlockText(block, header)).join("")
+  ).slice(0, -1);
+}
 
-  const lines: string[] = [`# ${header.title}`, ""];
-  if (header.description) lines.push(`> ${header.description}`, "");
-  lines.push(`Index: ${abs("/llms.txt")}`, "");
+/**
+ * Bytes `block` adds to a document with this header. A document's size is
+ * its header's bytes plus its blocks', minus one (the final blank line).
+ */
+export function llmsFullBlockBytes(block: LlmsFullBlock, header: LlmsFullHeader): number {
+  return utf8Bytes(llmsFullBlockText(block, header));
+}
 
-  const sorted = [...blocks].sort((a, b) =>
-    a.url < b.url ? -1 : a.url > b.url ? 1 : 0,
+/** Bytes of the document's header (see {@link llmsFullBlockBytes}). */
+export function llmsFullHeaderBytes(header: LlmsFullHeader): number {
+  return utf8Bytes(llmsFullHeaderText(header));
+}
+
+const encoder = new TextEncoder();
+function utf8Bytes(text: string): number {
+  return encoder.encode(text).length;
+}
+
+/** `path` as a URL in the document: under the base, absolute with a site. */
+export function llmsFullUrl(header: LlmsFullHeader, p: string): string {
+  const base = header.base ?? "/";
+  let end = base.length;
+  while (end > 0 && base[end - 1] === "/") end--;
+  const prefix = base.slice(0, end);
+  const based =
+    isAbsoluteUrl(p) || p.startsWith("#") || p.startsWith("?") || !prefix
+      ? p
+      : `${prefix}${p.startsWith("/") ? p : `/${p}`}`;
+  return header.site ? new URL(based, header.site).href : based;
+}
+
+function llmsFullHeaderText(header: LlmsFullHeader): string {
+  const lines: string[] = [`# ${oneLine(header.title)}`, ""];
+  if (header.description) lines.push(`> ${oneLine(header.description)}`, "");
+  if (header.index !== null) lines.push(`Index: ${llmsFullUrl(header, header.index ?? "/llms.txt")}`, "");
+  return `${lines.join("\n")}\n`;
+}
+
+function llmsFullBlockText(block: LlmsFullBlock, header: LlmsFullHeader): string {
+  const lines: string[] = [`# ${oneLine(block.title)}`, ""];
+  if (block.description) lines.push(`> ${oneLine(block.description)}`, "");
+  lines.push(
+    block.markdownUrl
+      ? `Source: ${llmsFullUrl(header, block.url)} · Markdown: ${llmsFullUrl(header, block.markdownUrl)}`
+      : `Source: ${llmsFullUrl(header, block.url)}`,
+    "",
   );
-  for (const block of sorted) {
-    lines.push(`# ${block.title}`, "");
-    if (block.description) lines.push(`> ${block.description}`, "");
-    lines.push(
-      `Source: ${abs(block.url)} · Markdown: ${abs(block.markdownUrl)}`,
-      "",
-      block.markdown,
-      "",
-    );
-  }
-
-  return lines.join("\n");
+  // A page with no body adds no blank run.
+  if (block.markdown.trim()) lines.push(block.markdown, "");
+  return `${lines.join("\n")}\n`;
 }

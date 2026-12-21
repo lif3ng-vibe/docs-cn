@@ -64,27 +64,19 @@ Sentinel 提供从已连接服务器到 Coolify 的首选状态链路。
 
 ## Sentinel 的工作方式
 
-<CoolFlow
-  id="sentinel-status-flow"
-  icon={Server}
-  title="从 Sentinel 到 Coolify"
-  description="容器读取本地 Docker 与主机信息，然后把结果发送到 Coolify 控制平面（control plane）。"
-  steps={[
-    '启动 `coolify-sentinel`',
-    '读取主机与 Docker 状态',
-    '发送经过身份验证的更新',
-    '刷新服务器心跳',
-    '在启用时存储指标采样',
-  ]}
-  list={[
-    'Coolify 在选定的已连接服务器上启动 Sentinel。',
-    '容器读取服务器与容器信息，不会把 API 发布到主机端口上。',
-    <>Sentinel 按照配置的 <strong>Push interval</strong>，使用 <strong>Sentinel token</strong> 向 <strong>Coolify URL</strong> 发送更新。</>,
-    <>只要心跳保持最新，Coolify 就显示<strong>Sentinel In Sync</strong>。</>,
-    '需要位于 `/data/coolify/sentinel` 的指标历史时，Coolify 会从容器内部查询 API。',
-  ]}
-  endnote="心跳过期后，Coolify 会把 Sentinel 标记为 Out of Sync，并改用基于 SSH 的检查，直到 Sentinel 恢复。"
-/>
+<SentinelScene />
+
+1. Coolify 在选定的已连接服务器上以 `coolify-sentinel` 容器的形式启动 Sentinel，并通过 SSH 运行该命令。
+2. Sentinel 通过 Docker socket 读取容器的状态，以及服务器的 CPU 与内存。它不在服务器上发布任何端口。
+3. Sentinel 按照配置的 **Push interval**（默认 60 秒），使用 **Sentinel token** 向 **Coolify URL** 发送更新。在更新持续到达期间，Coolify 显示 **In sync**（已同步），并跳过对该服务器的 SSH 检查。
+
+   <SentinelStep state="push" />
+
+4. 如果连续三个推送间隔（至少 2 分钟）都没有更新到达，Coolify 会显示 **Out of sync**（未同步），并改为亲自通过 SSH 读取容器。当 Sentinel 容器未在运行或处于不健康状态时，这次 SSH 检查还会重新启动 Sentinel。
+
+   <SentinelStep state="out-of-sync" />
+
+启用指标后，Sentinel 还会把指标采样存储在 `/data/coolify/sentinel` 下。Coolify 会通过 SSH 从容器内部读取这段历史，因此不会为它发布端口。
 
 新服务器默认启用 Sentinel，但已有服务器可能仍处于禁用状态。指标采集则默认单独禁用。
 
@@ -109,7 +101,7 @@ Sentinel 需要一个能从已连接服务器访问的 URL。如果 **Coolify UR
 | **Coolify URL** | 由 Coolify 实例设置生成 | 一个完整 URL。Sentinel 把更新发送到这个地址。更改实例 URL 会同步更新使用生成 URL 的远程服务器。 |
 | **Sentinel token** | 由 Coolify 生成 | 必需的身份验证令牌。请使用 **Regenerate**（重新生成），不要自建令牌。 |
 
-采集率、历史保留与推送间隔在服务器的**图表（Charts）**页面配置。参见[采样与保留](/core/observability/monitoring/metrics#采样与保留)。
+采集率、历史保留与推送间隔在服务器的**图表**（Charts）页面配置。参见[采样与保留](/core/observability/monitoring/metrics#采样与保留)。
 
 更改 Sentinel 自定义镜像后，请使用 **Apply and restart**（应用并重启）。Sentinel 以 Docker 的 `unless-stopped` 重启策略运行。Coolify 会重启不健康或停止推送的代理，并在 Sentinel 未同步期间显示最近一次推送错误。
 

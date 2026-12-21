@@ -1,6 +1,6 @@
 ---
 title: Wikijs
-description: "Modern and powerful wiki software built on Node.js."
+description: "基于 Node.js 构建的现代化、功能强大的 Wiki 软件。"
 og:
   description: "Deploy Wiki.js on Coolify for modern wiki with markdown, Git sync, powerful search, and beautiful documentation platform interface."
 category: "文档"
@@ -9,12 +9,30 @@ icon: "/docs-cn/coolify/images/services/wikijs-logo.svg"
 
 # Wikijs
 
-<ZoomImage src="/docs-cn/coolify/images/services/wikijs-logo.svg" alt="Wikijs dashboard" />
+<ZoomImage src="/docs-cn/coolify/images/services/wikijs-logo.svg" alt="Wikijs 仪表盘" />
 
-## What is Wikijs
+## Wikijs 是什么
 
-The most powerful and extensible open source Wiki software.
+最强大、可扩展性最高的开源 Wiki 软件。
 
-## Links
+## 升级到 Wiki.js 3
 
-- [Official Documentation](https://docs.requarks.io?utm_source=coolify.io)
+新服务使用 Wiki.js 3.4.0 与 PostgreSQL 18。现有服务保持其原有镜像不变。
+
+<Callout type="warning">
+
+无法就地升级 Wiki.js 2。不要更改现有服务的镜像。
+
+</Callout>
+
+1. 将 Wiki.js 2.x 更新到 2.5.317。
+2. 在 **Administration**（管理）> **Utilities**（工具）> **Export for Wiki.js 3.x**（导出 Wiki.js 3.x 文件）中导出一个 `.wkbackup` 文件。
+3. 新建一个 Wiki.js 3 服务并导入该文件。
+4. 重新配置身份验证、存储、邮件、安全设置、Logo 与主机名。导入内容不包含这些项。
+5. 编辑使用了提示框（admonitions）、图表（diagrams）、选项卡（tabs）或行内数学公式的页面。部分 Markdown 需要手动修改。
+
+参阅[官方升级指南](https://docs.js.wiki/setup/upgrade?utm_source=coolify.io)。
+
+## 相关链接
+
+- [官方文档](https://docs.requarks.io?utm_source=coolify.io)

@@ -13,6 +13,14 @@ icon: "/docs-cn/coolify/images/services/netbird-logo.png"
 
 将你的设备接入基于 WireGuard® 的安全覆盖网络（overlay network），支持 SSO、MFA 和细粒度的访问控制。
 
+## 手动自托管 NetBird
+
+Coolify v4.7.9 服务目录中包含 NetBird Client 模板。该客户端会加入一个私有的 NetBird 网络。若要运行自己的管理服务器和仪表盘，请参阅 [NetBird 自托管指南](https://docs.netbird.io/selfhosted/selfhosted-quickstart)。
+
+可选的 [NetBird 反向代理](https://docs.netbird.io/selfhosted/migration/enable-reverse-proxy) 会将网络服务发布到互联网。如果你使用的 Compose 配置会直接发布主机的 TCP 端口 `80` 和 `443`，请先确认这两个端口未被占用。监听这些端口的 Coolify 代理会与这些端口绑定冲突。对于该配置，请使用一台端口空闲的独立主机。
+
+对于手动配置的新 NetBird 数据存储（datastore），请使用 `openssl rand -base64 32` 生成其加密密钥，并保留末尾的填充字符（padding）。对于已有的数据存储，请备份并原样保留该密钥。在 NetBird v0.83.0 或更高版本上，可将现有值原封不动地[移入 `.env`](https://docs.netbird.io/selfhosted/maintenance/configuration-files#keeping-secrets-out-of-the-config-file)，然后使用 `docker compose up -d netbird-server` 应用 Compose 变更。
+
 ## 相关链接
 
 - [官方网站](https://netbird.io/?utm_source=coolify.io)

@@ -1,41 +1,53 @@
 ---
-title: 覆盖默认行为
+title: 覆盖生成的 Markdown
 description: 自定义 Markdown 版本、llms.txt 索引与 OG 卡片，同时不必放弃共享路由。
 aiGenerated: true
 sidebar:
   order: 3
+  label: 自定义 Markdown
 ---
 
-起步模板（starter）中的 `src/pages/[...slug]/index.md.ts` 和 `src/pages/[...slug]/index.mdx.ts` 路由为每个页面提供 Markdown 版本和源码版本。你可以在三个层级上改变它们的输出：
+起步模板（starter）中的 `src/pages/[...slug]/index.md.ts` 和 `src/pages/[...slug]/index.mdx.ts` 路由为每个页面提供 Markdown 版本和源码版本。你可以在三个层级上改变它们的服务内容：
 
-- 包装共享路由，改变所有页面的输出。
+- 给共享路由传 `body` 改写所有页面的文本，或包装它的 `GET` 来添加响应头。
 - 用自己的代码替换共享路由。
 - 添加更具体的路由文件，接管某个集合。
 
 示例使用 `.md` 路由。`.mdx` 路由用 `markdownSourceRoute()` 以同样方式工作。`llms.txt` 路由和 OG 卡片路由遵循相同的模式；参见[覆盖 `llms.txt` 索引](#覆盖-llmstxt-索引)和[自定义 OG 卡片](#自定义-og-卡片)。
 
+## 改写文本
+
+给共享路由传 `body`。它接收 Nimbus 本要发送的 Markdown 和 Astro 的 `APIContext`，返回要发送的文本（或其 Promise）。下例给每个 Markdown 版本追加一行许可声明：
+
+```ts title="src/pages/[...slug]/index.md.ts"
+import { markdownRoute } from "@cloudflare/nimbus-docs/agent-endpoints";
+
+export const { GET, getStaticPaths } = markdownRoute({
+  body: (markdown) => `${markdown}\nLicensed under CC BY 4.0.\n`,
+});
+```
+
+响应的 `ETag` 以 `body` 返回的文本为准，因此持有旧文本的客户端只在文本未变时收到 `304` 校验。`body` 在请求时运行；对预渲染路由则在构建时运行——每次构建所有页面都会重新渲染，所以它读到的内容是最新的。
+
 ## 包装共享路由
 
-调用共享路由的 `GET`，再修改它的响应。下例为每个 Markdown 版本追加一行许可声明：
+要添加响应头，调用共享路由的 `GET` 并修改它的响应：
 
 ```ts title="src/pages/[...slug]/index.md.ts"
 import type { APIRoute } from "astro";
 import { markdownRoute } from "@cloudflare/nimbus-docs/agent-endpoints";
-
-export const prerender = true;
 
 const route = markdownRoute();
 export const getStaticPaths = route.getStaticPaths;
 
 export const GET: APIRoute = async (context) => {
   const response = await route.GET(context);
-  if (!response.ok) return response;
-  const body = await response.text();
-  return new Response(`${body}\nLicensed under CC BY 4.0.\n`, {
-    headers: response.headers,
-  });
+  response.headers.set("X-Robots-Tag", "noai");
+  return response;
 };
 ```
+
+包装器不得改动响应体：Nimbus 的 `ETag` 是对自己产出的字节计算的，在你的包装器运行之前，它的 `GET` 就可能对持有这些字节的客户端回答 `304`。要改文本请用 `body`。
 
 ## 替换共享路由
 
@@ -50,8 +62,6 @@ import {
   markdownRoute,
   type MarkdownEndpointReference,
 } from "@cloudflare/nimbus-docs/agent-endpoints";
-
-export const prerender = true;
 
 export const { getStaticPaths } = markdownRoute();
 
@@ -76,32 +86,21 @@ export const GET: APIRoute = async ({ props, request }) => {
 
 Astro 会让更具体的路由优先。在某个集合的 URL 前缀下添加路由文件，它就会接管该集合的 Markdown 版本。共享路由会跳过更具体路由的模式所能匹配的所有 URL。
 
-`markdownRoute()` 可用于任何路由文件，且只服务其路由匹配到的 URL。包装它即可自定义某个集合：
+`markdownRoute()` 可用于任何路由文件，且只服务其路由匹配到的 URL。传 `body` 即可自定义某个集合：
 
 ```ts title="src/pages/blog/[...slug]/index.md.ts"
-import type { APIRoute } from "astro";
 import { markdownRoute } from "@cloudflare/nimbus-docs/agent-endpoints";
 
-export const prerender = true;
-
-const route = markdownRoute();
-export const getStaticPaths = route.getStaticPaths;
-
-export const GET: APIRoute = async (context) => {
-  const response = await route.GET(context);
-  if (!response.ok) return response;
-  const body = await response.text();
-  return new Response(`${body}\nSubscribe at https://example.com/blog/rss.xml\n`, {
-    headers: response.headers,
-  });
-};
+export const { GET, getStaticPaths } = markdownRoute({
+  body: (markdown) => `${markdown}\nSubscribe at https://example.com/blog/rss.xml\n`,
+});
 ```
 
-或者用公开辅助函数自己写路由。更新日志配方（`nimbus-docs add changelog`）会添加 `src/pages/changelog/[...slug]/index.md.ts`，它用每个条目的日期和标签构建自己的 frontmatter：
+路由文件的最后一段必须是静态文件名，就像上面这样。形如 `src/pages/blog/[...slug].md.ts` 的文件在 Nimbus 眼里不是 Markdown 路由：它不会发布任何东西，构建与 `nimbus-docs check` 都会说明这一点。如果该文件还是预渲染的，构建会直接报错。
+
+或者用公开辅助函数自己写路由。这条路由自己构建一个 `changelog` 集合的 frontmatter。想加入页面 frontmatter 里的字段，[`markdownFields`](/ai/publish-markdown#添加自己的-frontmatter-字段)不需要任何路由；它产不出的内容才需要自己写路由：
 
 ```ts title="src/pages/changelog/[...slug]/index.md.ts (abridged)"
-export const prerender = true;
-
 export const getStaticPaths = async () =>
   getMarkdownStaticPaths({ collection: "changelog", surface: "markdown" });
 
@@ -122,55 +121,69 @@ export async function GET({ params, props, request }: SlugContext) {
 
 ## 覆盖 `llms.txt` 索引
 
-起步模板的 `llms.txt` 路由调用 `llmsRoute()`、`llmsFullRoute()` 和 `llmsSectionRoute()`。用同样的方式包装返回的 `GET`。下例在 `/llms.txt` 末尾加了一个支持链接：
+起步模板的 `llms.txt` 路由调用 `llmsRoute()`、`llmsFullRoute()` 和 `llmsSectionRoute()`。每一条都以同样的方式接受 `body`。下例在 `/llms.txt` 末尾加了一个支持链接：
 
 ```ts title="src/pages/llms.txt.ts"
-import type { APIRoute } from "astro";
 import { llmsRoute } from "@cloudflare/nimbus-docs/agent-endpoints";
 
-export const prerender = true;
+export const { GET } = llmsRoute({
+  body: (index) => `${index}\n## Support\n\n- [Contact support](https://example.com/support)\n`,
+});
+```
 
-const route = llmsRoute();
+`body` 可以是异步的，并从第二个参数读取请求，因此规格之外的栏目也可以从你自己的数据列出。在拆分式站点上，`llmsFullRoute()` 的 `body` 看到的是分卷索引；分卷本身是 Nimbus 自有路由，不会被改动。没有内容条目的首页会以 `/index.md` 充当 `llms.txt` 索引，并使用该路由的 `body`：按请求渲染时是路由本身，Cloudflare 上则是烘焙好的文件。在其他适配器上，预渲染的 `llms.txt` 无法按请求读取，于是 `/index.md` 提供的是 Nimbus 自己的索引，不带你的 `body`。
 
-export const GET: APIRoute = async (context) => {
-  const response = await route.GET(context);
-  if (!response.ok) return response;
-  const body = await response.text();
-  return new Response(`${body}\n## Support\n\n- [Contact support](https://example.com/support)\n`, {
-    headers: response.headers,
+栏目索引用 `llmsSectionRoute({ body })`，保留其 `getStaticPaths`（它列出所有栏目）。想从零构建响应体，用形如 `{ scope: "section", surface: "index", section: "writing" }` 的 `reference`（嵌套栏目则为 `"reference/functions"`）调用 `getLlmsPayload()`；索引不存在时返回 `null`。
+
+## 自定义 OG 卡片
+
+每页的卡片显示站点 logo、页面所属栏目与标题。绘制它的是两部分：
+
+- `src/pages/og/_card.ts` 是卡片的外观：配色、字体、字号、布局。由你随意编辑。
+- `@cloudflare/nimbus-docs/og` 是机制：加载字体、通过测量把文本排进限定的行数，再用 [Satori](https://github.com/vercel/satori) 与 resvg 渲染出 PNG。它的修复随 Nimbus 发布版本交付。
+
+logo 来自 `src/components/logo.ts`，页头 `Logo.astro` 渲染的也是它。在那里替换，页头与每张卡片就一起变了。请保持单色图形：卡片会用文字颜色为它填色。
+
+### 更改外观
+
+配色与字号是 `_card.ts` 顶部的常量。标题来自 `renderer.fit()`，它会从你允许的字号中选出能放进限定行数的最大字号，并返回一个待放入卡片的文本块：
+
+```ts title="src/pages/og/_card.ts"
+const heading = await renderer.fit(title, { width: COLUMN, sizes: [64, 56, 50, 44], lines: 3, style: TITLE });
+// heading.size, heading.text, and heading.node to put in the card
+```
+
+`style` 只接受排版属性：`fontFamily`、`lineHeight`、`fontWeight`、`fontStyle`、`letterSpacing`、`color`、`textAlign` 和 `textTransform`。间距与定位请放在包裹 `heading.node` 的元素上。想要不同设计，替换 `card()` 里的元素树即可；`fit()` 不是必需的。
+
+### 为其他文字添加字体
+
+卡片默认的 Inter 覆盖拉丁、希腊与西里尔文字。标题若使用其他文字（如中文或日文），请在 `createCardRenderer()` 的 `fonts` 里加一枚覆盖它们的 TTF 或 OTF 字体。首个字体缺字时，会从下一个含该字符的字体取用。在此之前，构建会警告一次：卡片包含字体画不出的文字。从右向左的标题不受支持。
+
+### 更改卡片文字
+
+`src/pages/og/[...slug].ts` 以 `getOgImagePages()` 列出卡片，键的设计保证每张卡片写在其页面的 `ogImageUrl` 处。值是该页的 `IndexedEntry`。标题上方的栏目文字来自 `getPageSection(page)`：即页面在面包屑中最近的父级。下例改为给更新日志卡片加标识：
+
+```ts title="src/pages/og/[...slug].ts"
+export const GET: APIRoute<{ page: Page }> = async ({ props: { page } }) => {
+  const section = page.collection === "changelog" ? "What's new" : await getPageSection(page);
+  return new Response(await renderPageCard({ section, title: page.title }), {
+    headers: { "Content-Type": "image/png" },
   });
 };
 ```
 
-栏目索引则保留 `llmsSectionRoute()` 的 `getStaticPaths`（它列出所有栏目），并包装其 `GET`。想从零构建响应体，用形如 `{ scope: "section", surface: "index", section: "writing" }` 的 `reference` 调用 `getLlmsPayload()`；索引不存在时返回 `null`。
+路由位置 `src/pages/og/[...slug].ts`、作为 `slug` 参数的映射键、PNG 输出格式都要保留。页面路由链接到 `ogImageUrl`，一旦位置、键或格式改变，页面就会指向不存在的卡片。
 
-## 自定义 OG 卡片
-
-起步模板的 `src/pages/og/[...slug].ts` 把 `getOgImagePages()` 传给 astro-og-canvas。这个映射每个页面对应一个条目：键的设计保证每张卡片写在该页的 `ogImageUrl` 处，值则是该页的 `IndexedEntry`。卡片外观可在 `src/pages/og/_og-card-config.ts` 中调整，也可在 `getImageOptions` 中按页面定制。下例为更新日志卡片加上标识：
-
-```ts title="src/pages/og/[...slug].ts"
-import { getOgImagePages } from "@cloudflare/nimbus-docs/runtime";
-import { OGImageRoute } from "astro-og-canvas";
-import { ogCardConfig } from "./_og-card-config";
-
-export const prerender = true;
-
-export const { getStaticPaths, GET } = await OGImageRoute({
-  pages: await getOgImagePages(),
-  getImageOptions: (_path, page) => ({
-    title: page.collection === "changelog" ? `Changelog: ${page.title}` : page.title,
-    description: page.description ?? "",
-    ...ogCardConfig,
-  }),
-});
-```
-
-路由位置 `src/pages/og/[...slug].ts`、映射的键、默认的 `getSlug` 和 PNG 输出格式都要保留：页面路由链接到 `ogImageUrl`，一旦位置、键、slug 或格式改变，页面就会指向不存在的卡片。frontmatter 设置了 `socialImage` 的页面会改用那张图，因为页面路由传入的是 `entry.data.socialImage ?? ogImageUrl`。
+frontmatter 设置了 `socialImage` 的页面会改用那张图，因为页面路由传入的是 `entry.data.socialImage ?? ogImageUrl`。
 
 ## 覆盖会改变什么
 
 覆盖只改变该路由自身提供的输出。`llms-full.txt` 和托管 MCP 仍使用 Nimbus 生成的 Markdown。
 
-共享路由以及使用 `markdownRoute()` 或 `markdownSourceRoute()` 的路由必须保留 `export const prerender = true`。任何一个改为按请求渲染，构建都会失败。
+被服务在自己路径下（如 `/archive`）的集合，若 [`rendering.collections`](/reference/rendering) 给了它与共享路由不同的模式，它得到的是 Nimbus 的 Markdown，不经过该路由的 `body` 或包装器。想改它，在那个路径下加一个路由文件，如 `src/pages/archive/[...slug]/index.md.ts`。
 
-像上面的示例一样，在路由文件本身内部调用工厂函数。与 Astro 自身的 `prerender` 检测一样，Nimbus 通过读取路由文件来发现它，因此从其他模块重新导出的工厂在构建开始时不会被检查到。构建结束时，Nimbus 会为所有没有预渲染路由生成的 Markdown 版本和 `llms.txt` 索引发出警告，并指出负责它们的路由。
+共享路由以及调用智能体工厂的路由，与其描述的页面以同样的方式渲染：静态站点上提前构建，配置了[`渲染策略`](/reference/rendering)时则跟随集合的模式。`nimbus-docs check --fix` 会把该模式写进文件；对它编辑不了的路由（如被包装的），它会说明需要改什么。
+
+请像上面的示例一样，在路由文件本身内部调用工厂函数。与 Astro 对 `prerender` 的检测一样，Nimbus 通过读取路由文件来发现它，因此从其他模块重新导出的工厂在启动时不会被检查到。
+
+构建结束时，Nimbus 会为所有没有任何路由生成的 Markdown 版本和 `llms.txt` 索引发出警告，并指出应添加的路由。

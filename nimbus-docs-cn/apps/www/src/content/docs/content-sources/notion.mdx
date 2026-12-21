@@ -1,0 +1,77 @@
+---
+title: 来自 Notion 的内容
+description: 从 Notion 数据库构建一个集合，草稿、slug 与排序都来自它的属性。
+sidebar:
+  label: Notion
+  order: 2
+---
+
+Notion 数据库可以成为一个页面集合：每一行是一个页面，它的块（block）就是页面正文。Notion 页面是 Markdown：它们像任何页面一样获得路由、侧边栏、搜索、Markdown 版本、`llms.txt`、引用与链接，但没有 MDX 组件、没有提示块、没有编辑链接、也没有最后更新日期。
+
+## 添加它
+
+<PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="add source notion --print | claude" />
+
+这份指南会让你的智能体安装 `@notionhq/client` 与 `notion-to-md`，并编写 `src/loaders/notion.ts`：一个用 Notion SDK 读取数据库、再用 notion-to-md 把每个页面转成 Markdown 的 loader。Nimbus 不内置任何 Notion 代码；loader 归你编辑。其余部分与任何集合一样接线：
+
+```ts title="src/content.config.ts"
+import { defineCollection } from "astro:content";
+import { docsCollection, withNimbusMarkdown } from "@cloudflare/nimbus-docs/content";
+import { notionLoader } from "./loaders/notion";
+
+export const collections = {
+  docs: defineCollection(docsCollection()),
+  handbook: defineCollection({
+    loader: withNimbusMarkdown(notionLoader({ database: "8f2c1e0a9b3d4e5f6a7b8c9d0e1f2a3b" })),
+    schema: docsCollection().schema,
+  }),
+};
+```
+
+再加一个路由文件和一个侧边栏条目，与任何集合一样（`nimbus-docs add new-collection` 会把两者都写好）。
+
+## Token 与数据库
+
+在 [notion.so/profile/integrations](https://www.notion.so/profile/integrations) 创建一个具有读取权限的内部集成（internal connection），从数据库的"Connections"菜单把数据库与它共享，并把 token 放进 `NOTION_TOKEN`：本地放在 `.env`，CI 中放在构建环境里。缺少它时构建会失败，并指明该变量名。
+
+数据库 id 是数据库 URL 里的 32 位十六进制字符串。一个数据库包含一个或多个数据源；loader 会使用唯一的那一个，而含有多个数据源的数据库会构建失败并列出它们，因此请用 `notionLoader({ dataSource: "<id>" })` 选定一个。
+
+## 属性
+
+| 属性（默认名称） | 类型 | 变成 |
+| --- | --- | --- |
+| 标题 | title | `title` |
+| `Description` | rich text | `description` |
+| `Slug` | rich text | 页面的 URL；没有它时，由标题 slug 化而来 |
+| `Order` | number | `sidebar.order` |
+| `Status` | status、select 或 checkbox | 该行是否发布 |
+
+用 `notionLoader({ database, properties: { slug: "URL", status: "State" } })` 重命名它们。你指定了名称的属性若缺失或类型不对，构建会失败，并列出该数据源的属性。
+
+**发布从严（fails closed）。** 只有当某行的 `Status` 为 `Published`、或其复选框被勾选时，该行才会发布。其余每一行都是草稿：在 `astro dev` 中带 Draft 徽章显示，在 `astro build` 中被排除。
+
+- Notion 自带的状态选项是 Not started、In progress 和 Done。如果 Done 意味着已发布，请设置 `publishedValue: "Done"`。
+- 完全没有 status 属性时，所有行都会发布，日志会说明这一点。以其他名称存在的 status 属性则会让构建失败，因此一次重命名绝不会意外发布草稿。
+- 当没有任何行发布时，构建会警告并列出它发现的值。
+
+两行共用一个 slug 会让构建失败，并指明两个 Notion 页面 id，草稿也算在内，且发生在写入任何内容之前。没有 slug 且标题为空的行会失败并指明其页面 id。没有 `Slug` 时，重命名页面会改变它的 URL。
+
+## 渲染成什么
+
+大多数块会变成对应的 Markdown。少数不同：
+
+- 一级标题变成 `##`，因为页面标题就是 `#`。
+- 提示块（callout）变成引用，toggle 变成 `<details>` 块。
+- 音频、目录（table of contents）、面包屑和子页面会被略去，并给出警告。要渲染其中某一项，可在 loader 里给 notion-to-md 一个自定义 transformer。
+
+文本会被转义，因此 `{`、`<`、`*` 与 `$` 会按输入原样渲染。
+
+公式在站点开启数学支持时会变成 math（[Markdown 与 MDX](/writing/markdown-and-mdx#标题-id-与数学公式)）；否则显示为 TeX 源码。图片保留 Notion 的 URL。上传到 Notion 的文件获得的 URL 一小时后过期，因此需要长期有效的图片应放在自己的托管平台上。
+
+## 同步
+
+每次构建都会读取整个数据库，在拿到每一行和每一个块之前不写入任何东西：重试后仍失败的请求会让构建失败，而开发服务器会保留上一次的良好内容。loader 会重试速率限制以及读取页面内容时的服务器错误；仍然失败的构建可以重新运行。
+
+Notion 变化时站点不会跟着变。可以按计划重建，或通过自动化把 Notion 的 webhook 指向你的部署钩子。
+
+`nimbus-docs lint` 和 `check` 读取磁盘上的文件，因此它们会把 Notion 集合标记为未受检查。

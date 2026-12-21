@@ -1,17 +1,66 @@
 ---
 title: Azure OpenAI
-description: 了解如何在 AI SDK 中使用 Azure OpenAI 提供商。
+description: 了解如何通过 AI Gateway 和直连提供商使用 Azure OpenAI。
 ---
 
 # Azure OpenAI 提供商
 
 [Azure OpenAI](https://azure.microsoft.com/en-us/products/ai-services/openai-service) 提供商为 Azure OpenAI chat API 提供语言模型支持。
+对于其目录中的模型，可从 [AI Gateway](/providers/ai-sdk-providers/ai-gateway) 开始（推荐），或使用 `@ai-sdk/azure` 直接连接 Azure OpenAI。
 
-## 安装
+```ts provider="azure" model="openai/gpt-6-astra"
+import { generateText } from 'ai';
+__PROVIDER_IMPORT__;
 
-Azure OpenAI 提供商通过 `@ai-sdk/azure` 模块提供。你可以使用以下命令安装：
+const { text } = await generateText({
+  model: __MODEL__,
+  prompt: 'Write a vegetarian lasagna recipe for 4 people.',
+  __GATEWAY_OPTIONS__,
+});
 
-<InstallPackages packages="@ai-sdk/azure" />
+console.log(text);
+```
+
+## 使用 AI Gateway
+
+对于模型字符串，AI SDK 默认使用 AI Gateway。Gateway 通过单一 API 密钥即可访问跨提供商的模型，并支持用量与成本追踪。安装 `ai`：
+
+<InstallPackages packages="ai" />
+
+在你的环境中设置 [AI Gateway API 密钥](https://vercel.com/docs/ai-gateway/getting-started)：
+
+```bash
+export AI_GATEWAY_API_KEY=your_api_key_here
+```
+
+Vercel 部署也可以使用 [OIDC 认证](/providers/ai-sdk-providers/ai-gateway#oidc-身份验证vercel-部署)。
+配置参见 [AI Gateway 提供商文档](/providers/ai-sdk-providers/ai-gateway)，可用模型参见[模型目录](https://vercel.com/ai-gateway/models)。
+
+示例中把 `providerOptions.gateway.order` 设为 `['azure']`。这会先把请求发送给 Azure OpenAI，如果 Azure OpenAI 不可用或请求失败，再回退到同一模型的其他可用提供商。`order` 只表达偏好；它不会把回退限制在 Azure OpenAI。参见[提供商排序](https://vercel.com/docs/ai-gateway/models-and-providers/provider-filtering-and-ordering)。
+
+下拉列表列出了由 Azure OpenAI 通过 Gateway 服务的模型，并附有相应的直连提供商示例。提供商的可用性取决于模型以及你团队的[提供商允许列表](https://vercel.com/docs/ai-gateway/models-and-providers/provider-filtering-and-ordering)。
+
+## 使用 `@ai-sdk/azure`
+
+如需直接访问 Azure OpenAI，请安装 `ai` 和 `@ai-sdk/azure`：
+
+<InstallPackages packages="ai @ai-sdk/azure" />
+
+设置你的 Azure API 密钥和资源名称：
+
+```bash
+export AZURE_API_KEY=your_api_key_here
+export AZURE_RESOURCE_NAME=your_resource_name
+```
+
+直连示例使用的是 Azure 部署名称。请把它替换为你的资源中配置的部署名称。
+
+使用你自己的 Azure 部署、Microsoft Entra ID 认证或 Azure 专属 API 时，请使用直连提供商。请把 Azure 示例中的部署名称替换为你资源中的部署名称。
+
+<Note>
+  以下各节介绍的是直连的 `@ai-sdk/azure` 提供商，包括其模型工厂与设置。
+  Gateway 上的模型与功能可用性可能有所不同。
+</Note>
 
 ## 提供商实例
 
@@ -72,7 +121,10 @@ const azure = createAzure({
   它必须是单个 DNS 标签（字母、数字和连字符）。
   你也可以改用 `baseURL` 来指定 URL 前缀。
 
-- **apiKey** _string_
+- **apiKey** _string | PromiseLike&lt;string&gt; | (() =&gt; string | PromiseLike&lt;string&gt;)_
+
+  传入回调可在每个请求前解析 API 密钥。回调可以返回字符串或 Promise；
+  令牌的缓存与续期由调用方自行处理。
 
   通过 `api-key` 请求头发送的 API key。
   默认取 `AZURE_API_KEY` 环境变量。
@@ -159,6 +211,18 @@ const model = azure('your-deployment-name');
 
 你需要把部署名称作为第一个参数传入。
 
+你还可以在设置对象中选择性地传入底层模型 ID：
+
+```ts
+const model = azure('production-chat', { modelId: 'gpt-5' });
+```
+
+SDK 会把该模型 ID 用作模型标识（包括遥测中），并用于检测模型能力（例如是否支持推理）。API 请求仍使用部署名称。
+Azure 在响应元数据中返回的模型 ID 会被保留。
+
+如果省略该选项，则将部署名称用作模型标识和能力检测依据。
+请确保提供的模型 ID 与部署中实际运行的模型一致。
+
 ### 推理模型
 
 Azure 会在 `DeepSeek-R1` 生成的文本中用 `<think>` 标签暴露其思考过程。
@@ -200,12 +264,14 @@ OpenAI 语言模型也可以用于 `streamText` 函数，
 （参见 [AI SDK Core](/docs/ai-sdk-core)）。
 
 <Note>
-  Azure OpenAI 发送的分块比 OpenAI 更大。这可能让人感觉响应更慢。参见[故障排查：Azure OpenAI 流式输出缓慢](/docs/troubleshooting/common-issues/azure-stream-slow)。
+  Azure OpenAI 发送的分块比 OpenAI 更大。这可能让人感觉响应更慢。参见[故障排查：Azure OpenAI 流式输出缓慢](/docs/troubleshooting/azure-stream-slow)。
 </Note>
 
 ### 提供商选项
 
 在 Azure 上使用 OpenAI 语言模型时，你可以通过 `providerOptions.openai` 配置提供商专属选项。更多可用配置选项的信息见 [OpenAI 提供商页面](/providers/ai-sdk-providers/openai#语言模型)。
+
+同样的选项也可以通过 `providerOptions.azure` 传入。Responses 模型在 `providerOptions.azure` 存在时使用它，否则使用 `providerOptions.openai`。Chat 和补全模型会合并两者，当二者设置同一选项时以 `providerOptions.azure` 为准。
 
 ```ts highlight="12-14,24-26"
 import { azure, type OpenAILanguageModelResponsesOptions } from '@ai-sdk/azure';
@@ -465,17 +531,22 @@ const result = await generateText({
 参见 [OpenAI 推理力度指南](/providers/ai-sdk-providers/openai#对话中途调整推理力度)。
 
 <Note>
-  SDK 会根据传给 `azure.responses()` 的部署名称推断是否支持力度更新。
-  该名称必须能识别出受支持的 GPT-6 或更新版本的模型家族，例如
-  `gpt-6-astra`。`production` 这样的自定义名称无法被识别，
-  即使底层部署运行的是 GPT-6。此时，
-  消息级更新会抛出异常，请求级更新会被省略并伴随警告。设置
-  `forceReasoning: true` 不能绕过这一能力检查。
+  SDK 会根据传给 `azure.responses()` 的可选 `modelId` 设置推断是否支持力度更新，
+  缺省时回退到部署名称。该 ID 必须能识别出受支持的 GPT-6 或更新版本的模型家族，
+  例如 `gpt-6-astra`。`production` 这样的自定义名称无法被识别，
+  即使底层部署运行的是 GPT-6。对于自定义部署名称，请传入底层模型 ID
+  （例如 `azure.responses('production', { modelId: 'gpt-6-astra' })`）
+  以启用能力检测。
 </Note>
 
 #### 网络搜索工具
 
 Azure OpenAI responses API 通过 `azure.tools.webSearch` 工具支持网络搜索。
+
+<Note>
+  `azure.tools.webSearchPreview()` 已弃用。请改用 `azure.tools.webSearch()`。
+  现有的 `searchContextSize` 和 `userLocation` 选项在两个工具上都受支持。
+</Note>
 
 ```ts
 const result = await generateText({
@@ -644,7 +715,19 @@ const result = await generateText({
 
 代码解释器工具可配置：
 
-- **container**：容器 ID 字符串，或带 `fileIds` 的对象，用于指定应提供给代码解释器的已上传文件
+- **container**：可以是以下之一：
+  - 容器 ID（`string`），用于复用现有容器；或
+  - 配置 `object`，用于创建并配置新容器。
+
+- **container 配置对象**
+  - **fileIds** _string[]_ — 启动时在容器中可用的文件 ID
+  - **memoryLimit** _'1g' | '4g' | '16g' | '64g'_ — 容器的内存上限
+
+<Note type="warning">
+  共享的 `networkPolicy` 容器选项虽由 `azure.tools.codeInterpreter` 暴露，
+  但出站网络的可用性由 Azure OpenAI 控制。你的部署与 API 版本支持哪些选项，
+  请查阅 [Azure Responses API 文档](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/responses)。
+</Note>
 
 <Note>
   使用 Azure OpenAI 的代码解释器功能时，该工具必须命名为
@@ -661,6 +744,352 @@ const result = await generateText({
   处理 Code Interpreter 生成的文件时，引用信息既可以从[文本部件中的批注](#文本部件中的类型化-providermetadata)获取，
   也可以从[源文档部件中的 `providerMetadata`](#源文档部件中的类型化-providermetadata) 获取。
 </Note>
+
+#### 自定义工具
+
+使用 `azure.tools.customTool` 可以随 Azure Responses 模型发送 OpenAI 风格的
+[自定义工具](https://developers.openai.com/api/docs/guides/function-calling/#custom-tools)。
+可用性取决于你的 Azure 模型部署和 API 版本；参见 Microsoft 的
+[推理模型文档](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/reasoning)。
+自定义工具调用包含原始字符串输入而非 JSON，可以选择性地用 regex 或 Lark
+语法加以约束。这适用于 SQL 查询、代码片段或其他必须匹配特定模式的文本。
+
+<Note>
+  请把下方的 `your-deployment-name` 替换为支持自定义工具的 Azure 部署。
+  这些工具使用 Responses API，而非 `azure.chat` 或 `azure.completion`。
+</Note>
+
+```ts
+import { azure } from '@ai-sdk/azure';
+import { generateText, isStepCount } from 'ai';
+
+const result = await generateText({
+  model: azure.responses('your-deployment-name'),
+  tools: {
+    write_sql: azure.tools.customTool({
+      description: 'Write a SQL SELECT query to answer the user question.',
+      format: {
+        type: 'grammar',
+        syntax: 'regex',
+        definition: 'SELECT .+',
+      },
+      execute: async input => {
+        // input is a raw string matching the grammar, e.g. "SELECT * FROM users WHERE age > 25"
+        const rows = await db.query(input);
+        return JSON.stringify(rows);
+      },
+    }),
+  },
+  toolChoice: 'required',
+  prompt: 'Write a SQL query to get all users older than 25.',
+  stopWhen: isStepCount(3),
+});
+```
+
+自定义工具也可以与 `streamText` 配合使用：
+
+```ts
+import { azure } from '@ai-sdk/azure';
+import { streamText } from 'ai';
+
+const result = streamText({
+  model: azure.responses('your-deployment-name'),
+  tools: {
+    write_sql: azure.tools.customTool({
+      description: 'Write a SQL SELECT query to answer the user question.',
+      format: {
+        type: 'grammar',
+        syntax: 'regex',
+        definition: 'SELECT .+',
+      },
+    }),
+  },
+  toolChoice: 'required',
+  prompt: 'Write a SQL query to get all users older than 25.',
+});
+
+for await (const chunk of result.stream) {
+  if (chunk.type === 'tool-call') {
+    console.log(`Tool: ${chunk.toolName}`);
+    console.log(`Input: ${chunk.input}`);
+  }
+}
+```
+
+`tools` 对象中的键（上例中的 `write_sql`）为工具命名。
+自定义工具可配置：
+
+- **description** _string_（可选）- 描述工具的用途，帮助模型理解何时使用它。
+- **format** _object_（可选）- 输出格式约束。省略则为不受约束的文本输出。
+  - **type** _'grammar' | 'text'_ - 格式类型。受限输出用 `'grammar'`，显式的不受限文本用 `'text'`。
+  - **syntax** _'regex' | 'lark'_ -（仅 grammar）语法类型。正则表达式模式用 `'regex'`，[Lark 解析器语法](https://lark-parser.readthedocs.io/)用 `'lark'`。
+  - **definition** _string_ -（仅 grammar）语法定义字符串（正则模式或 Lark 语法）。
+- **execute** _function_（可选）- 接收原始字符串输入并返回工具结果的异步函数。启用多轮工具调用。
+
+#### 应用补丁工具
+
+使用 `azure.tools.applyPatch` 可以为 Azure Responses 模型配置 OpenAI 应用补丁工具。
+可用性取决于你的模型部署、区域和 API 版本；参见
+[Azure Responses API 文档](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/responses)。
+应用补丁工具让模型可以使用结构化 diff 在你的代码库中创建、更新和删除文件。
+模型不只是建议修改，而是发出补丁操作，由你的应用执行并回报结果，
+从而支持迭代式、多步的代码编辑工作流。
+
+请用 `apply_patch` 键注册此工具，这样补丁结果才会以 Responses API 期望的
+格式返回。
+
+```ts
+import { azure } from '@ai-sdk/azure';
+import { generateText, isStepCount } from 'ai';
+
+const result = await generateText({
+  // Use your Azure deployment name with apply-patch support.
+  model: azure.responses('your-deployment-name'),
+  tools: {
+    apply_patch: azure.tools.applyPatch({
+      execute: async ({ callId, operation }) => {
+        // ... your implementation for applying the diffs.
+        return { status: 'completed' };
+      },
+    }),
+  },
+  prompt: 'Create a python file that calculates the factorial of a number',
+  stopWhen: isStepCount(5),
+});
+```
+
+你的 execute 函数必须返回：
+
+- **status** _'completed' | 'failed'_ - 补丁是否应用成功
+- **output** _string_（可选）- 人类可读的日志文本（例如结果或错误信息）
+
+#### Shell 工具
+
+使用 `azure.tools.shell` 为 Azure Responses 模型配置 Shell 工具。
+shell 执行、托管容器、容器引用和 skills 的可用性取决于你的模型部署、
+区域和 API 版本。参见
+[Azure Responses API 文档](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/responses)。
+Shell 工具允许运行 bash 命令并与命令行交互。
+由模型提出 shell 命令；本地模式下由你的应用执行，
+托管模式下由 Azure OpenAI 服务执行。
+
+<Note type="warning">
+  运行任意 shell 命令可能有危险。在将命令转发给系统 shell 之前，请务必进行沙箱化执行或
+  添加严格的允许/拒绝清单。
+</Note>
+
+shell 工具支持三种环境模式，用于控制命令在哪里执行：
+
+##### 本地执行（默认）
+
+未指定 `environment`（或使用 `type: 'local'`）时，命令通过你的 `execute`
+回调在本地执行。请把它接入你的沙箱；下方的占位实现不会执行命令，
+而是返回失败结果：
+
+```ts
+import { azure } from '@ai-sdk/azure';
+import { generateText, isStepCount } from 'ai';
+
+const result = await generateText({
+  model: azure.responses('your-deployment-name'),
+  tools: {
+    shell: azure.tools.shell({
+      execute: async ({ action }) => {
+        // Replace this placeholder with your sandbox integration.
+        return {
+          output: action.commands.map(() => ({
+            stdout: '',
+            stderr: 'No sandbox executor configured.',
+            outcome: { type: 'exit' as const, exitCode: 1 },
+          })),
+        };
+      },
+    }),
+  },
+  prompt: 'List the files in the current directory and show disk usage.',
+  stopWhen: isStepCount(5),
+});
+```
+
+##### 托管容器（auto）
+
+将 `environment.type` 设置为 `'containerAuto'`，即可在 Azure OpenAI 服务托管的容器中运行命令。无需 `execute` 回调——Azure OpenAI 在服务端处理执行：
+
+<Note type="warning">
+  Azure OpenAI Responses API 的 shell 工具目前不支持 `networkPolicy`。
+  共享工厂会接受并转发该选项，因此使用前请确认你的部署的服务端支持情况。
+</Note>
+
+```ts
+import { azure } from '@ai-sdk/azure';
+import { generateText } from 'ai';
+
+const result = await generateText({
+  model: azure.responses('your-deployment-name'),
+  tools: {
+    shell: azure.tools.shell({
+      environment: {
+        type: 'containerAuto',
+        // optional configuration:
+        memoryLimit: '4g',
+        fileIds: ['assistant-abc123'],
+      },
+    }),
+  },
+  prompt: 'Install numpy and compute the eigenvalues of a 3x3 matrix.',
+});
+```
+
+`containerAuto` 环境支持：
+
+- **fileIds** _string[]_ - 在容器中可用的文件 ID
+- **memoryLimit** _'1g' | '4g' | '16g' | '64g'_ - 容器的内存上限
+
+##### 引用现有容器
+
+将 `environment.type` 设置为 `'containerReference'`，即可按 ID 使用现有容器：
+
+```ts
+import { azure } from '@ai-sdk/azure';
+import { generateText } from 'ai';
+
+const result = await generateText({
+  model: azure.responses('your-deployment-name'),
+  tools: {
+    shell: azure.tools.shell({
+      environment: {
+        type: 'containerReference',
+        containerId: 'cntr_abc123',
+      },
+    }),
+  },
+  prompt: 'Check the status of running processes.',
+});
+```
+
+##### execute 回调
+
+对于本地执行（默认或 `type: 'local'`），你的 execute 函数必须返回一个输出数组，其中包含每条命令的结果：
+
+- **stdout** _string_ - 命令的标准输出
+- **stderr** _string_ - 命令的标准错误
+- **outcome** - `{ type: 'timeout' }` 或 `{ type: 'exit', exitCode: number }`
+
+##### Skills
+
+[Skills](https://platform.openai.com/docs/guides/tools-skills) 是带有
+`SKILL.md` 清单的版本化文件包，可以扩展 shell 工具的能力。
+它们既可以附加到 `containerAuto` 环境，也可以附加到 `local` 环境。
+
+<Note type="warning">
+  共享 shell 适配器未实现 Azure skill ID 解析。请使用本地 skill 目录或
+  内联归档，而不是 OpenAI 平台的 skill 引用。
+</Note>
+
+**本地 skills** 指向磁盘上一个包含 `SKILL.md` 文件的目录：
+
+```ts
+import { azure } from '@ai-sdk/azure';
+import { generateText, isStepCount } from 'ai';
+import { resolve } from 'node:path';
+
+const result = await generateText({
+  model: azure.responses('your-deployment-name'),
+  tools: {
+    shell: azure.tools.shell({
+      execute: async ({ action }) => {
+        // Replace this placeholder with your sandbox integration.
+        return {
+          output: action.commands.map(() => ({
+            stdout: '',
+            stderr: 'No sandbox executor configured.',
+            outcome: { type: 'exit' as const, exitCode: 1 },
+          })),
+        };
+      },
+      environment: {
+        type: 'local',
+        skills: [
+          {
+            name: 'my-skill',
+            description: 'What this skill does',
+            path: resolve('path/to/skill-directory'),
+          },
+        ],
+      },
+    }),
+  },
+  prompt: 'Use the skill to solve this problem.',
+  stopWhen: isStepCount(5),
+});
+```
+
+**内联容器 skills** 提供一个 ZIP 归档，其中包含该 skill 的 `SKILL.md`
+和支持文件。对于支持托管 shell skills 的部署：
+
+```ts
+import { azure } from '@ai-sdk/azure';
+import { generateText } from 'ai';
+import { readFileSync } from 'node:fs';
+
+const result = await generateText({
+  model: azure.responses('your-deployment-name'),
+  tools: {
+    shell: azure.tools.shell({
+      environment: {
+        type: 'containerAuto',
+        skills: [
+          {
+            type: 'inline',
+            name: 'my-skill',
+            description: 'What this skill does',
+            source: {
+              type: 'base64',
+              mediaType: 'application/zip',
+              data: readFileSync('my-skill.zip').toString('base64'),
+            },
+          },
+        ],
+      },
+    }),
+  },
+  prompt: 'Use the skill to solve this problem.',
+});
+```
+
+#### 工具搜索工具
+
+Azure OpenAI 提供商通过 `azure.tools.toolSearch` 工具支持
+[工具搜索](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/tool-search)。
+工具搜索让模型只在需要时才加载延迟工具。需要 `gpt-5.4` 或更高版本。
+用 `deferLoading: true` 标记要延迟加载的工具：
+
+```ts
+import { azure } from '@ai-sdk/azure';
+import { generateText, isStepCount, tool } from 'ai';
+import { z } from 'zod';
+
+const result = await generateText({
+  model: azure('gpt-6.1-sol'),
+  prompt: 'What is the weather in San Francisco?',
+  stopWhen: isStepCount(5),
+  tools: {
+    toolSearch: azure.tools.toolSearch(),
+    get_weather: tool({
+      description: 'Get the current weather at a specific location',
+      inputSchema: z.object({ location: z.string() }),
+      execute: async ({ location }) => ({ location, temperature: 64 }),
+      providerOptions: {
+        azure: { deferLoading: true },
+      },
+    }),
+  },
+});
+```
+
+`azure.tools.toolSearch` 接受与
+[`openai.tools.toolSearch`](/providers/ai-sdk-providers/openai#工具搜索)
+相同的选项，包括客户端执行的工具搜索和命名空间。
 
 #### PDF 支持
 
@@ -736,7 +1165,7 @@ const result = await generateText({
     'Create a program that generates five random numbers between 1 and 100 with two decimal places, and show me the execution results. Also save the result to a file.',
   tools: {
     code_interpreter: azure.tools.codeInterpreter(),
-    web_search_preview: azure.tools.webSearchPreview({}),
+    web_search: azure.tools.webSearch({}),
     file_search: azure.tools.fileSearch({ vectorStoreIds: ['vs_1234'] }), // requires a configured vector store
   },
 });
@@ -858,7 +1287,7 @@ const result = await generateText({
     'Create a program that generates five random numbers between 1 and 100 with two decimal places, and show me the execution results. Also save the result to a file.',
   tools: {
     code_interpreter: azure.tools.codeInterpreter(),
-    web_search_preview: azure.tools.webSearchPreview({}),
+    web_search: azure.tools.webSearch({}),
     file_search: azure.tools.fileSearch({ vectorStoreIds: ['vs_1234'] }), // requires a configured vector store
   },
 });
@@ -1028,7 +1457,14 @@ MAI-Image 模型请改用 [MAI 图像 API](#mai-image)。
 const model = azure.image('your-dalle-deployment-name');
 ```
 
-Azure OpenAI 图像模型支持若干附加设置。生成图像时，你可以把它们作为 `providerOptions.openai` 传入：
+<Note type="warning">
+  Azure 图像模型（包括 MAI-Image）会使用 `createAzure` 的 `fetch` 选项下载
+  远程参考图像和蒙版；提供商凭据不会发送到这些主机。在 Node.js 上处理不受信任的
+  URL 时，请在该处传入 `guarded-fetch` 传输实现。参见
+  [安全 URL 抓取](/docs/advanced/secure-url-fetching#在-nodejs-上可选启用-dns-保护)。
+</Note>
+
+Azure OpenAI 图像模型支持若干附加设置。生成图像时，你可以把它们作为 `providerOptions.openai` 或 `providerOptions.azure` 传入（二者设置同一选项时以 `azure` 为准）：
 
 ```ts
 import { azure } from '@ai-sdk/azure';
@@ -1067,12 +1503,23 @@ console.log(image);
 
 ### 模型能力
 
-Azure OpenAI 通过部署支持 DALL-E 2 和 DALL-E 3 模型。具体能力取决于你的部署所使用的模型版本：
+下表列出了受支持的 DALL-E 底层模型和 Azure MAI 图像模型 ID。对于 OpenAI 底层的部署，支持的尺寸取决于你的部署背后的模型版本。
 
-| 模型版本 | 尺寸                            |
-| ------------- | ------------------------------- |
-| DALL-E 3      | 1024x1024, 1792x1024, 1024x1792 |
-| DALL-E 2      | 256x256, 512x512, 1024x1024     |
+{/* model-capabilities:azure-image:start */}
+
+| 模型                  | 尺寸                                   |
+| --------------------- | -------------------------------------- |
+| `dall-e-3`            | 1024x1024, 1792x1024, 1024x1792        |
+| `dall-e-2`            | 256x256, 512x512, 1024x1024            |
+| `mai-image-2.5`       | 边长必须是 16 的倍数且至少 768 像素。 |
+| `mai-image-2.5-flash` | 边长必须是 16 的倍数且至少 768 像素。 |
+| `mai-image-2.5-pro`   | 边长必须是 16 的倍数且至少 768 像素。 |
+| `mai-image-2.6`       | 边长必须是 16 的倍数且至少 768 像素。 |
+| `mai-image-2.6-flash` | 边长必须是 16 的倍数且至少 768 像素。 |
+| `mai-image-2.7`       | 边长必须是 16 的倍数且至少 768 像素。 |
+| `mai-image-2.7-flash` | 边长必须是 16 的倍数且至少 768 像素。 |
+
+{/* model-capabilities:azure-image:end */}
 
 Azure 部署名称由用户自定义，并不能标识其背后的模型。
 因此，Azure 图像模型实例的 `supportsFileInputs` 和 `supportsMaskInputs`
@@ -1092,8 +1539,9 @@ Azure 部署名称由用户自定义，并不能标识其背后的模型。
 
 ### MAI-Image
 
-MAI-Image 模型（`MAI-Image-2.6`、`MAI-Image-2.6-Flash`、`MAI-Image-2.5`、
-`MAI-Image-2.5-Flash`、`MAI-Image-2.5-Pro`）使用位于
+MAI-Image 模型（`MAI-Image-2.7`、`MAI-Image-2.7-Flash`、`MAI-Image-2.6`、
+`MAI-Image-2.6-Flash`、`MAI-Image-2.5`、`MAI-Image-2.5-Flash`、
+`MAI-Image-2.5-Pro`）使用位于
 `https://{resourceName}.services.ai.azure.com/mai/v1` 的 MAI 图像 API（可通过
 `maiBaseURL` 覆盖）。与模型同名的部署会被自动识别，
 不区分大小写。对于其他部署名称，请把
@@ -1115,6 +1563,18 @@ const { image, usage } = await generateImage({
 });
 ```
 
+MAI-Image-2.7 模型可以返回带有透明背景的图像：
+
+```ts
+const { image } = await generateImage({
+  model: azure.image('MAI-Image-2.7'),
+  prompt: 'A red apple sticker',
+  providerOptions: {
+    azure: { background: 'transparent' } satisfies AzureImageModelOptions,
+  },
+});
+```
+
 可以传入参考图像进行编辑或合成（最多五张 JPEG 或 PNG
 图像）。不支持蒙版（mask）。
 
@@ -1130,8 +1590,9 @@ const { image } = await generateImage({
 
 每个请求返回一张 PNG 图像；`generateImage` 会为每张图像发送一个请求。
 `size` 会作为 `width` 和 `height` 发送。每边至少 768 像素，
-MAI-Image-2.6 模型的总像素数至多 2,359,296，
-MAI-Image-2.5 模型至多 1,048,576。不传 `size` 时，`aspectRatio` 会映射为
+MAI-Image-2.7 模型每张输出至多 2048x2048，
+MAI-Image-2.6 模型至多 2,359,296 像素，
+MAI-Image-2.5 模型至多 1,048,576 像素。不传 `size` 时，`aspectRatio` 会映射为
 约一百万像素的尺寸；两者都不传时，模型返回 1024x1024。
 不支持 `seed`。token 用量在 `usage` 中返回，
 输入文本与图像的 token 拆分见 `providerMetadata.azure.images`。
@@ -1144,11 +1605,20 @@ MAI-Image-2.5 模型至多 1,048,576。不传 `size` 时，`aspectRatio` 会映�
 
 - **autoAspectRatio** _boolean_
 
-  让模型根据提示词和参考图像选择输出宽高比。仅限 MAI-Image-2.6 模型。
+  让模型根据提示词和参考图像选择输出宽高比。仅限 MAI-Image-2.6 和
+  MAI-Image-2.7 模型。
 
 - **webGrounding** _boolean_
 
-  以 Bing 网络搜索结果为生成提供依据。仅限 MAI-Image-2.6 模型。
+  以 Bing 网络搜索结果为生成提供依据。仅限 MAI-Image-2.6 和
+  MAI-Image-2.7 模型。
+
+- **background** _'transparent' | 'opaque'_
+
+  生成与编辑时的图像背景。`transparent` 返回带 alpha 通道的 PNG；
+  API 默认为 `opaque`。仅限 MAI-Image-2.7 模型。同一选项也会透传给
+  OpenAI 图像部署（后者还接受 `'auto'`）；在 MAI 图像 API 上，
+  `'auto'` 不会发送并会产生警告。
 
 ## 语音转写模型
 
@@ -1246,13 +1716,23 @@ Speech 请求不使用 `baseURL`、`apiVersion` 或 `useDeploymentBasedUrls`；
 - **phraseList** _object_
   把 `phrases` 设为名称和领域术语列表，使识别偏向这些词。
 
-显式的 `api` 优先于模型 ID。既有的 OpenAI 语音转写
-选项仍位于 `providerOptions.openai` 下。Speech 专属的 Azure 选项
-在配合 OpenAI API 使用时会产生警告。未知的 `providerOptions.azure` 键
+显式的 `api` 优先于模型 ID。OpenAI 语音转写选项（例如 `language` 和
+`prompt`）可以放在 `providerOptions.openai` 或 `providerOptions.azure`
+下传入；二者设置同一选项时以 `azure` 为准。Speech 专属的 Azure 选项
+在配合 OpenAI API 使用时会产生警告，OpenAI 专属选项在配合 Speech 或 MAI
+API 使用时也会产生警告。未知的 `providerOptions.azure` 键
 （例如 `diarization.maxSpeakers`）会在请求发出前被拒绝。
 模型不支持的选项，例如对 MAI-Transcribe-1.5 使用
 `timestamps: 'word'`，会原样发送，随后 Azure 会以指明该选项的
 错误拒绝请求。
+
+对于 Azure Speech，共享的 `timestampGranularities: ['word', 'segment']`
+设置会请求词语时间戳，其中也包含短语时间。
+`providerOptions.azure.timestamps` 优先。被该覆盖项禁用或模型不支持的时间
+请求会产生警告。MAI-Transcribe-2 在 `result.words` 中暴露归一化的词语时间，
+在 `result.segments` 中暴露短语时间，均以秒为单位。
+MAI-Transcribe-1.5 不支持时间戳请求。Azure OpenAI 模型改用 OpenAI 的
+时间设置与优先级。
 
 结果包含转写文本、带时间戳的分段、时长，以及（在所报告的短语语言区域标识出单一语言时的）
 ISO-639-1 语言代码。混合语言结果，以及没有 ISO-639-1 代码的语言
@@ -1273,7 +1753,7 @@ AI Gateway 会转发这些提供商选项，包括 `azure.api`。
 
 MAI-Transcribe-2-Streaming 是来自 Microsoft AI 的低延迟流式语音转文本模型。
 `azure.transcription('mai-transcribe-2-streaming')` 会通过
-[`experimental_streamTranscribe`](/docs/ai-sdk-core/transcription#流式转写)
+[`streamTranscription`](/docs/ai-sdk-core/transcription#流式转写)
 把音频流式发送到 MAI realtime API
 （`wss://{resourceName}.services.ai.azure.com/mai/v1/realtime`）。
 模型 ID 会作为 Foundry 部署名称发送给 Azure，因此请把模型部署为
@@ -1285,7 +1765,7 @@ import {
   type AzureOpenAIProviderSettings,
   type AzureTranscriptionModelOptions,
 } from '@ai-sdk/azure';
-import { experimental_streamTranscribe as streamTranscribe } from 'ai';
+import { streamTranscription } from 'ai';
 import { WebSocket } from 'ws';
 
 const azure = createAzure({
@@ -1293,7 +1773,7 @@ const azure = createAzure({
   webSocket: WebSocket as unknown as AzureOpenAIProviderSettings['webSocket'],
 });
 
-const result = streamTranscribe({
+const result = streamTranscription({
   model: azure.transcription('mai-transcribe-2-streaming'),
   audio, // ReadableStream of 16-bit mono PCM chunks
   inputAudioFormat: { type: 'audio/pcm', rate: 24000 },
@@ -1392,14 +1872,18 @@ const result = await transcribe({
 
 ### 模型能力
 
-| 模型                         | 语音转写              | 时长      | 分段      | 语言      |
-| ---------------------------- | --------------------- | --------- | --------- | --------- |
-| `whisper-1`                  | <Check />             | <Check /> | <Check /> | <Check /> |
-| `gpt-4o-mini-transcribe`     | <Check />             | <Cross /> | <Cross /> | <Cross /> |
-| `gpt-4o-transcribe`          | <Check />             | <Cross /> | <Cross /> | <Cross /> |
-| `mai-transcribe-2`           | <Check />             | <Check /> | <Check /> | <Check /> |
-| `mai-transcribe-1.5`         | <Check />             | <Check /> | <Check /> | <Check /> |
-| `mai-transcribe-2-streaming` | <Check />（流式） | <Check /> | <Cross /> | <Cross /> |
+{/* model-capabilities:azure-transcription:start */}
+
+| 模型                         | 语音转写  | 流式      | 时长                              | 分段      | 语言                        |
+| ---------------------------- | --------- | --------- | --------------------------------- | --------- | --------------------------- |
+| `whisper-1`                  | <Check /> | <Check /> | <Check />                         | <Check /> | <Check />                   |
+| `gpt-4o-mini-transcribe`     | <Check /> | <Check /> | <Cross />                         | <Cross /> | <Cross />                   |
+| `gpt-4o-transcribe`          | <Check /> | <Check /> | <Cross />                         | <Cross /> | <Cross />                   |
+| `mai-transcribe-2`           | <Check /> | <Cross /> | <Check />                         | <Check /> | <Check />                   |
+| `mai-transcribe-1.5`         | <Check /> | <Cross /> | <Check />                         | <Cross /> | <Check />                   |
+| `mai-transcribe-2-streaming` | <Cross /> | <Check /> | 条件支持：需要已知字节率的音频格式。 | <Cross /> | 条件支持：报告所配置的语言提示。 |
+
+{/* model-capabilities:azure-transcription:end */}
 
 ## 语音模型
 
@@ -1458,13 +1942,21 @@ const result = await generateSpeech({
 
 ### 模型能力
 
-Azure OpenAI 通过部署支持 TTS 模型。具体能力取决于你的部署所使用的模型版本：
+下表列出了 OpenAI TTS 底层模型和 Azure MAI 语音模型 ID。对于 OpenAI 底层的部署，是否支持指令取决于你的部署背后的模型版本。
 
-| 模型版本          | Instructions |
-| ----------------- | ------------ |
-| `tts-1`           | <Cross />    |
-| `tts-1-hd`        | <Cross />    |
-| `gpt-4o-mini-tts` | <Check />    |
+{/* model-capabilities:azure-speech:start */}
+
+| 模型                  | Instructions |
+| --------------------- | ------------ |
+| `tts-1`               | <Cross />    |
+| `tts-1-hd`            | <Cross />    |
+| `gpt-4o-mini-tts`     | <Check />    |
+| `mai-voice-2.1-flash` | <Cross />    |
+| `mai-voice-2.1`       | <Cross />    |
+| `mai-voice-2-flash`   | <Cross />    |
+| `mai-voice-2`         | <Cross />    |
+
+{/* model-capabilities:azure-speech:end */}
 
 ### MAI-Voice
 
@@ -1537,5 +2029,34 @@ MAI-Voice 模型要求 Microsoft Foundry（Speech）资源位于其可用的区�
 - **styleDegree** _number_
   风格强度，介于 0.01 到 2。Azure 默认为 1。需要 `style`。
 
+OpenAI 语音选项（`instructions` 和 `speed`）可以放在
+`providerOptions.openai` 或 `providerOptions.azure` 下传入；二者设置同一选项时
+以 `azure` 为准。它们在配合 Speech API 使用时会产生警告。
+
 文本始终按纯文本朗读；不支持 SSML 输入。
 这些模型处于公共预览阶段。AI Gateway 会转发这些提供商选项，包括 `azure.api`。
+
+## 提供商选项参考
+
+以下选项定义由提供商目录生成。
+
+{/* model-capabilities:azure-provider-options:start */}
+
+| 操作          | 选项              | 描述                             |
+| ------------- | ----------------- | -------------------------------- |
+| image         | `api`             | 选择 OpenAI 或 MAI 图像 API。    |
+| image         | `autoAspectRatio` | 自动选择宽高比。                 |
+| image         | `webGrounding`    | 以网络搜索为图像生成提供依据。   |
+| image         | `background`      | 透明或不透明的图像背景。         |
+| speech        | `api`             | 选择 OpenAI 或 Azure Speech API。 |
+| speech        | `style`           | 所选音色支持的说话风格。         |
+| speech        | `styleDegree`     | 说话风格的强度。                 |
+| transcription | `api`             | 选择 OpenAI、Azure Speech 或 MAI API。 |
+| transcription | `language`        | MAI 流式转写的语言提示。         |
+| transcription | `timestamps`      | 词语、分段或无时间戳。           |
+| transcription | `transcribeStyle` | 逐字或清理后的转写。             |
+| transcription | `locales`         | 转写使用的语言。                 |
+| transcription | `diarization`     | 启用说话人分离。                 |
+| transcription | `phraseList`      | 使转写偏向的短语。               |
+
+{/* model-capabilities:azure-provider-options:end */}

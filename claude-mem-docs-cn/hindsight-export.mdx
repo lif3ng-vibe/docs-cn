@@ -1,0 +1,95 @@
+---
+title: Hindsight / Epimetheus 导出
+description: 把每条新的 claude-mem 观察记录（observation）推送到 Epimetheus（pi）可从中召回（recall）的 Hindsight 记忆库
+---
+
+claude-mem 可以在捕获的同时把每条新入库的观察记录保留进 [Hindsight](https://github.com/vectorize-io/hindsight) 记忆库。Hindsight 是 [Epimetheus](https://github.com/noctuid/epimetheus)——pi 编码智能体的记忆扩展——从中召回的记忆后端，因此导出是这两个工具之间的桥梁：在 Claude Code 中捕获的工作，可以在 pi 会话（session）中召回。
+
+这是一条**导出**连接：claude-mem 向外推送观察记录。它不捕获 pi 会话，不把 Hindsight 记忆导入 claude-mem，也不改变 claude-mem 自己的捕获、搜索或召回。导出默认关闭、在后台运行，绝不会拖慢或破坏捕获：如果 Hindsight 服务器宕机或配置有误，错误会被记录，捕获照常进行。
+
+## 工作流
+
+你使用 Claude Code（由 claude-mem 捕获观察记录）与 pi（由 Epimetheus 保留会话并召回记忆），二者指向同一个 Hindsight 服务器。每条新的 claude-mem 观察记录都会保留进 bank，Hindsight 从中提取事实与观察。随后 Epimetheus 在 pi 中召回这些知识——通过自动召回、`hindsight_recall` 工具或 reflect——与它召回 bank 中任何其他内容完全一样。
+
+能力（capability），精确地说：**导出**（新的 claude-mem 观察记录离开你的机器，前往你配置的 Hindsight 服务器）。claude-mem 一侧不添加捕获、显式保存（explicit save）、召回或注入。
+
+## 要求
+
+- 一个由你控制的 Hindsight 服务器：自托管（self-hosted，MIT 许可；默认本地地址为 `http://localhost:8888`）或 Hindsight Cloud。已针对 hindsight-api-slim 1.3.1（1.3 API；[API 参考](https://hindsight.ai/oss/api-reference)、[OpenAPI spec](https://hindsight.ai/oss/openapi.json)）验证。
+- bank 的事实提取在服务器端运行，需要在服务器上配置一个 LLM（任何[受支持的提供商](https://hindsight.ai/oss/developer/models)，包括经 Ollama 接入的本地模型）。
+- 任何能运行 claude-mem 与该服务器的操作系统。自托管服务器无需 Hindsight 账户；云端需要 API key。
+
+## 设置
+
+1. **运行一个 Hindsight 服务器**：自托管安装请按 [quickstart](https://hindsight.ai/oss/developer/api/quickstart) 操作（默认 `http://localhost:8888`）。为事实提取配置一个 LLM 提供商（provider）。
+2. **配置 claude-mem**：在 `~/.claude-mem/settings.json` 中配置，然后重启 worker：
+
+```json
+{
+  "CLAUDE_MEM_HINDSIGHT_ENABLED": "true",
+  "CLAUDE_MEM_HINDSIGHT_URL": "http://localhost:8888",
+  "CLAUDE_MEM_HINDSIGHT_BANK_ID": "claude-mem"
+}
+```
+
+每个设置项也可以用同名环境变量提供。API key 会被 `GET /api/settings` 掩码显示，且无法通过查看器（viewer UI）设置。
+
+| 设置 | 默认值 | 说明 |
+|---------|---------|-------------|
+| `CLAUDE_MEM_HINDSIGHT_ENABLED` | `false` | 开启导出 |
+| `CLAUDE_MEM_HINDSIGHT_URL` | `http://localhost:8888` | 服务器基础 URL（http/https，不带路径） |
+| `CLAUDE_MEM_HINDSIGHT_API_KEY` | — | Bearer key；Hindsight Cloud 或带认证的代理需要它，默认的自托管服务器不需要 |
+| `CLAUDE_MEM_HINDSIGHT_BANK_ID` | `claude-mem` | bank id（字母、数字、点、下划线、连字符）。首次导出时会创建该 bank |
+
+## 发送的内容
+
+每条观察记录一个文本文档：标题、副标题、叙述、以列表项呈现的事实，以及文件/概念清单。保留时附带：
+
+- **`document_id`** `claude-mem-<source id>-obs-<observation id>`——跨重试保持稳定，因此重新保留会**替换**先前的副本，而不是重复生成记忆（Hindsight 文档载明的 upsert 行为）。source id 是每次安装随机生成、保存在 `~/.claude-mem/hindsight-export-source-id` 的 id，因此两台导出到同一 bank 的计算机能让各自的文档互不混淆。
+- **`operation_id`**——每条入队观察记录一个 UUID，在其保留重试中复用。如果 Hindsight 接受了请求但确认丢失，重试指向同一个异步操作，不会再排入一个提取任务。
+- **`tags`** `source:claude-mem` 与 `project:<project>`——Hindsight 的可见性标签。不带标签过滤的 Epimetheus 召回能看到 bank 中的一切；带上标签过滤后，这些标签让 Claude Code 记忆可按来源与项目区分。项目/会话/账户隔离规则：每条观察记录携带自己的项目标签与会话 id；不同项目的记忆绝不合并。
+- **`metadata`** `source`、`project`、`session_id`、`observation_id`、`type`（字符串，随每条被召回的记忆返回，供客户端过滤）。
+- **`timestamp`** 观察记录入库的时间，以及一个指明项目的简短 `context`。
+
+其余一律不发送：无提示词、无 transcript、无设置、无凭据。既有历史不回填，批量记忆文件摄取也不导出——仅限新观察记录。把导出指向一个不受你控制的服务器，会把你的观察记录文本发给那台服务器；URL 就是你的记忆的去处。
+
+## 行为方式
+
+- **重试身份**：保留重试共用同一个 `operation_id`，避免在确认丢失后产生重复的异步提取任务。稳定的 `document_id` 另行防止最终文档重复；新入队的导出会获得新的操作 UUID。
+- **不阻塞**：观察记录进入内存队列（最多 1,000 条；超过后最旧的被丢弃，每次丢弃都作为错误记录），由一个后台循环按顺序发送。worker 停止时仍在等待的条目不会被发送。
+- **异步保留**：保留请求使用 Hindsight 的异步模式，与 Epimetheus 相同：服务器接受文档，在后台提取事实。
+- **重试**：速率限制（429）、冲突（409）、服务器错误（5xx）、超时与网络失败会以指数退避（1s、2s、4s……上限 60s）重试至多 5 次。429 的 `Retry-After` 头会被遵守。其他错误（例如 400 校验错误）会跳过该观察记录。
+- **失效即关**：401 或 403 意味着 API key 错误；导出器会记录一条错误，列出它丢弃的观察记录，并停止调用服务器，直到设置发生变化；期间它跳过的每条观察记录都会记一条警告。缺失的 bank 会在首次导出时自动创建。
+- **保留 claude-mem 的隐私过滤器**：被排除在 claude-mem 追踪之外的项目不会被导出；导出挂接的是与 Notion 导出相同的保存路径，绝不会绕过捕获规则、排除项目或存储规则。
+
+## 验证
+
+启用导出器并重启 worker 后，保存或捕获一条观察记录，然后从 bank 中召回它——也就是 Epimetheus 所做的同一种调用：
+
+```bash
+curl -s http://localhost:8888/v1/default/banks/claude-mem/memories/recall \
+  -H 'content-type: application/json' \
+  -d '{"query": "<a phrase from the observation>"}'
+```
+
+被召回的结果应列出该观察记录的事实，并带有 `metadata.source = "claude-mem"`。在装了 Epimetheus 的 pi 中，用同一短语调用 `hindsight_recall` 会返回同一记忆。事实提取是异步的：召回前稍等片刻，并确保服务器已配置 LLM 提供商（参见故障排查）。
+
+## 断开
+
+把 `CLAUDE_MEM_HINDSIGHT_ENABLED` 设为 `"false"`（或删除这些设置）并重启 worker。导出器不添加任何 hook、插件或 MCP 条目，因此没有其他需要卸载的东西；claude-mem 自己的记忆不受影响。已保留的文档仍留在 bank 中——如果你想删掉它们，请从 Hindsight 一侧删除（用它的 delete API）。
+
+## 限制
+
+- **单向**：只导出。Epimetheus 在 pi 中保留的记忆不会导入 claude-mem。
+- **提取在服务器端且异步**：保留请求返回 200 只表示文档被接受；如果服务器没有配置可用的 LLM，提取会稍后失败，什么都召回不到。请用一次召回验证，并在报告时说明这一步。
+- **仅限新观察记录**：不回填既有历史；队列在内存中，worker 停止即丢失。
+- **不过滤的召回能看到一切**：标签会划分 bank，但不过滤标签就召回的 pi 用户会把 Claude Code 记忆混进来。要硬隔离，请把导出指向一个专用的 `CLAUDE_MEM_HINDSIGHT_BANK_ID`——bank 是完全隔离的存储。
+
+## 故障排查
+
+错误会以 `HINDSIGHT` 组件名义记录在 worker 日志（`~/.claude-mem/logs/`）中。API key 永远不会被记录。
+
+- **`HTTP 401` / 导出被禁用**——对带认证的服务器来说，API key 错误或缺失。修正 `CLAUDE_MEM_HINDSIGHT_API_KEY` 并重启 worker。
+- **连接被拒 / 超时，观察记录被跳过**——服务器宕机或 `CLAUDE_MEM_HINDSIGHT_URL` 有误。检查 `GET <url>/health`。
+- **保留成功但召回不到任何东西**——事实提取用你在服务器上配置的 LLM 在服务器端运行（`HINDSIGHT_API_LLM_*`）；没有它，被接受的文档永远不会变成记忆。检查服务器日志并重新导出。
+- **保留时返回 `HTTP 400`**——服务器拒绝了某个条目（日志里有状态码与服务器细节）。确认服务器版本支持 1.3 API（`POST /v1/default/banks/{bank_id}/memories`）。

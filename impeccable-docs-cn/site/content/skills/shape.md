@@ -1,73 +1,69 @@
 ---
-tagline: "先想清楚再动手。用需求澄清而非瞎猜，产出一份设计简报。"
+tagline: "把想法变成一份可以直接开工的设计简报。"
 ---
 
 <div class="docs-viz-hero">
   <div class="docs-viz-file">
     <div class="docs-viz-file-header">
       <span class="docs-viz-file-name">brief.md</span>
-      <span class="docs-viz-file-status">/impeccable shape 的输出</span>
+      <span class="docs-viz-file-status">已确认简报示例</span>
     </div>
     <div class="docs-viz-file-body">
       <div class="docs-viz-file-row">
-        <span class="docs-viz-file-k">Purpose</span>
-        <span class="docs-viz-file-v">让已订阅的用户调整订阅内容，而不是把他们推向退订。</span>
+        <span class="docs-viz-file-k">任务</span>
+        <span class="docs-viz-file-v">帮订阅者减少邮件，同时不丢掉他们想要的更新。</span>
       </div>
       <div class="docs-viz-file-row">
-        <span class="docs-viz-file-k">User</span>
-        <span class="docs-viz-file-v">赶时间，在手机上，正在开会。快速扫读，耐心有限。</span>
+        <span class="docs-viz-file-k">方向</span>
+        <span class="docs-viz-file-v">单页同时展示主题与频率，配一个保存操作。</span>
       </div>
       <div class="docs-viz-file-row">
-        <span class="docs-viz-file-k">Content</span>
-        <span class="docs-viz-file-v">4 种摘要类型，2 种频率，底部一个全退订入口。</span>
+        <span class="docs-viz-file-k">保留</span>
+        <span class="docs-viz-file-v">一个同样清晰的退订全部邮件的选项。</span>
       </div>
       <div class="docs-viz-file-row">
-        <span class="docs-viz-file-k">Feeling</span>
-        <span class="docs-viz-file-v">平静、可信，没有暗黑模式。</span>
+        <span class="docs-viz-file-k">覆盖</span>
+        <span class="docs-viz-file-v">当前选择、保存、保存失败与确认。出错后保留已选内容。</span>
       </div>
       <div class="docs-viz-file-row">
-        <span class="docs-viz-file-k">Constraints</span>
-        <span class="docs-viz-file-v">移动优先。WCAG AA 对比度。单栏，不用模态框。</span>
+        <span class="docs-viz-file-k">仍待补充</span>
+        <span class="docs-viz-file-v">真实的主题名称与可选的发送频率。</span>
       </div>
     </div>
-    <div class="docs-viz-file-footer">把它交给 <code>/impeccable</code>、<code>/impeccable craft</code>，或任何实现流程。</div>
+    <div class="docs-viz-file-footer">准备好之后，让 Impeccable 依据它开始构建。</div>
   </div>
-  <p class="docs-viz-caption">shape 简报是指南针，不是规格书。它记录意图，而不是 UI。实现类技能在写下第一行代码之前先读它。</p>
+  <p class="docs-viz-caption">简报示例：最初的请求「让人们能少收些邮件」变成一份具体的计划，包含方向与仍待决定的事项。真实简报的篇幅取决于任务。</p>
 </div>
 
-## 什么时候用
+> 大多数智能体使用 `/impeccable`。在 Codex 中则使用 `$impeccable`。
 
-`/impeccable shape` 是一个功能的起点。在任何人写代码之前，在任何人争论 hero 怎么处理之前，在任何人挑字体之前。用它强制开启一场关于目的、用户、内容和约束的需求澄清（discovery）对话，再把答案沉淀成实现类技能可以依靠的设计简报。
+当你知道想做什么、但还需要理清它该怎么运作时，用 `shape`。Impeccable 帮你定义任务、探索方向，并在写代码之前敲定一份简报。
 
-功能即将启动、工单语焉不详，或者你发现自己正靠写 JSX 来搞清产品该是什么的时候，用它。
-
-## 工作原理
-
-大多数 AI 生成的 UI 之所以失败，不是因为代码差，而是因为跳过了思考。模型直接跳到"给你一个卡片网格"，却不问"用户到底想完成什么"。`/impeccable shape` 把这个顺序倒了过来。
-
-技能以对话形式进行一场结构化的需求澄清访谈。这个阶段它不写代码。问题覆盖：
-
-- **目的与语境**：这个功能为谁而做、谁在用、他们当时是什么状态
-- **内容与数据**：展示什么、真实的数据范围、边界情况、哪些是动态的
-- **设计目标**：唯一最重要的事、想传达的感受、参照案例
-- **约束**：技术、内容、无障碍、本地化
-
-你自然作答。技能追问的是对话，不是表单。最后它产出一份设计简报：一个结构化的产物，可以交给 `/impeccable` 或任何其他实现技能。
-
-注意：想要完整流程（需求澄清访谈，然后直接开建），请改用 `/impeccable craft`。它内部会运行 `/impeccable shape`，然后带着视觉迭代一路进入实现。单独用 `/impeccable shape`，适合你只想要简报，之后带去任何你偏好的实现路径。
+你不需要一份写完的规格说明，也不需要设计词汇。带上想法，以及你对使用者的了解即可。
 
 ## 试一试
 
 ```
-/impeccable shape a daily digest email preferences page
+/impeccable shape 一个邮件偏好设置页。订阅者应当能少收邮件，而不必退订所有内容。
 ```
 
-预计 5 到 10 个问题的对话。技能会问诸如"打开这个页面的人是谁，他们已是订户还是仍在观望"、"用户把所有订阅都退光之后会怎样，我们藏起这个功能还是展示点什么"。你作答，一份简报就成形了。
+附上问题是什么、谁会遇到，以及任何必须保留的东西。Impeccable 会复用项目与对话中已有的上下文。
 
-之后你可以把简报交给 `/impeccable`、`/impeccable polish` 或任何其他技能，或者只是手写代码时拿它当参考。
+## 工作原理
 
-## 常见陷阱
+- **澄清任务**：围绕受众、处境与期望结果问几个相关问题。答案留下重要空缺时会继续追问。
+- **划定边界**：确定内容、相关状态、范围与约束。标明构建者不能擅自发明或更改什么。
+- **选定方向**：在结构与交互仍然开放的地方进行探索。对全新的界面或视觉识别的更换，会和你一起理清视觉方向。
+- **确认简报**：记下各项决策，请你核正，然后在实现之前停下。
 
-- **嫌它慢而跳过**。访谈顶多 5 分钟。它能帮你省掉的重写，是以小时计的。
-- **把简报当规格书**。它是指南针，不是核对清单。它记录意图，不是 UI。
-- **回答"标准""普通"**。具体才是一切的关键。用户是"赶时间、在手机上、会议间隙"，就直说。这会改变下游的一切。
+任务已定型时，简报可以只有几条要点；复杂流程则可以是一份更完整的文档。它记录构建者需要的各种选择，包括交互与布局意图，但不规定每一个 CSS 值。
+
+## 接下来会怎样
+
+读一遍简报里关于你的用户、范围与约束的假设。凡是会把构建带偏的地方都要纠正。
+
+shape 以确认的简报收尾。准备好之后，让 Impeccable 依据它开始构建，或把它带进别的实现工作流。已确认的回答会延续下去，你不必把需求澄清的对话重来一遍。
+
+### 能在一次请求里既规划又构建吗？
+
+可以。在一条普通的 Impeccable 请求里描述你想做的东西。它的 New work 工作流会先做需求澄清与设计方向，再进入实现。想停在规划阶段，就用 `shape`。

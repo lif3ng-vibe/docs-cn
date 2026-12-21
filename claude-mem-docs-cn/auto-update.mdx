@@ -1,0 +1,148 @@
+---
+title: "自动更新"
+description: "claude-mem 每天一次、趁你不在时把自己更新到其所有者指定的发布版本"
+---
+
+# 自动更新
+
+claude-mem 会让自己保持最新。它每天检查一次 claude-mem 所有者已指定（promote）了哪个发布版本，并趁你不在使用时安装。该功能默认开启。
+
+## 它做什么，何时做
+
+- **每天只检查一次**：worker（即 claude-mem 的 worker 服务）在启动约 5 分钟后查看一次，之后每小时查看一次。只有距上次检查已满一天，它才会从网络读取指定的发布版本，因此重启不会引发额外检查。唯一的例外是某个一直在等你离开的更新：就在安装之前，claude-mem 会再读一次指定的发布版本，因此所有者在此期间撤回的版本绝不会被安装。
+- **只安装被指定的发布版本**：claude-mem 的更新器只安装所有者在 claude-mem `main` 分支的 `releases/promoted-release.json` 里点名的版本。只有你的 `~/.claude-mem/settings.json` 能把它指向另一个文件（`CLAUDE_MEM_AUTO_UPDATE_PROMOTED_RELEASE_URL`，用于测试）。同名环境变量会被忽略，因此启动 worker 的进程无法左右它安装什么。在新版本被所有者指定之前，你仍可能通过两种方式提前拿到它：一是 Claude Code 针对 claude-mem marketplace 的后台更新处于开启状态（见[下文](#claude-code-的自动更新开关)），二是你手动更新。
+- **只安装已完整发布的版本**：npm 必须能表明该版本是由 claude-mem 的 release workflow 发布的（它携带该 workflow 的 commit 及其 SLSA provenance）。发布失败的版本会被跳过。
+- **只向前更新**：它绝不会安装比你当前更旧的版本。出了坏版本，靠指定一个更新的版本来修复。
+- **只在你离开时安装**：它会等到连续 18 分钟没有任何动静——没有提示（prompt）、没有工具调用、没有排队中的工作、没有正在运行的长任务。如果你很少离开这么久，忙碌满一整天之后它也会照常安装。
+- **与你亲手运行的是同一个安装器**：它在 worker 之外运行 `npx claude-mem@<version> update`，因此 worker 重启不会把它拦腰打断。确切的命令是 `npx --yes --no-workspaces --package=claude-mem@<version> claude-mem update`，在 claude-mem 为每次运行新建的文件夹里执行，位置在 `~/.claude-mem/auto-update-installer/`。该文件夹里只有一个很小的 `package.json`，且只有你能打开它。这样 npx 安装的才是已发布的版本：它绝不会去运行在上层目录里找到的某份 claude-mem 拷贝，也不会从那里继承任何 npm 设置。你自己的 npm 设置照常生效，与你自己运行该命令时一致：你的 `~/.npmrc` 和 npm 的全局 npmrc，以及其中配置的任何代理或证书。
+
+## 关闭自动更新
+
+在 `~/.claude-mem/settings.json` 中加入：
+
+```json
+{
+  "CLAUDE_MEM_AUTO_UPDATE": "false"
+}
+```
+
+如果你的 `settings.json` 把 claude-mem 的 `CLAUDE_MEM_*` 键收在 `env` 对象里，那就放到那里。在这样的文件中，顶层的 `CLAUDE_MEM_*` 键不会被读取：
+
+```json
+{
+  "env": {
+    "CLAUDE_MEM_AUTO_UPDATE": "false"
+  }
+}
+```
+
+或者在 worker 启动所处的环境中设置 `CLAUDE_MEM_AUTO_UPDATE=false`。两处之中任何一处为 off，都会把它关掉：环境里的 `CLAUDE_MEM_AUTO_UPDATE=true` 绝不会重新启用被你的 `settings.json` 记为关闭的更新器。无论哪一处，都只有 `true` 能开启它（`true`、`True` 与 `TRUE` 均算数），因此任何其他取值——比如 `0` 或 `off`——出现在任何一处都会让它保持关闭。worker 每小时会重新读取一次该值，因此无需重启。
+
+这是在每台机器、每种宿主环境上都可靠的开关。如果你管理着一支机群，请在每台机器的 `~/.claude-mem/settings.json` 或环境中设置它。通过 MDM 描述文件、Windows 注册表或 server-managed settings（服务器托管设置）设置的 Claude Code 开关不会被读取（见下文）。
+
+关闭它之后，claude-mem 不会去动 Claude Code 针对其 marketplace 的自身更新设置。只有 claude-mem 的 worker 会关闭那个设置，且仅在 claude-mem 自身更新器处于开启状态并已证明自己能正常工作时才会这么做（见[下文](#claude-code-的自动更新开关)）。
+
+## Claude Code 的开关
+
+当 Claude Code 的某个"禁止后台更新"开关打开时，claude-mem 的自动更新也会保持关闭：
+
+| 变量 | 在以下取值时关闭自动更新 |
+|---|---|
+| `DISABLE_AUTOUPDATER` | 设为除空值、`0`、`false` 之外的任何值 |
+| `DISABLE_UPDATES` | 设为除空值、`0`、`false` 之外的任何值 |
+| `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` | 设为任何非空值，即便是 `0` 或 `false` |
+
+`FORCE_AUTOUPDATE_PLUGINS=1` 能把它找回来：只要它是 `1`，上述三者都无法关闭自动更新，与 Claude Code 自身的插件更新行为一致。若在 claude-mem 读取它的任何位置被设为其他值（例如托管设置文件里的 `0`），它就什么都不强制。
+
+claude-mem 从以下位置读取这些开关：
+
+- worker 运行所处的环境；
+- Claude Code 用户设置 `~/.claude/settings.json` 的 `env` 块（若你设置了 `CLAUDE_CONFIG_DIR`，则在其所指目录下）；
+- Claude Code 各托管设置文件的 `env` 块：macOS 上 `/Library/Application Support/ClaudeCode/`、Linux 与 WSL 上 `/etc/claude-code/`、Windows 上 `C:\Program Files\ClaudeCode\` 中的 `managed-settings.json` 与 `managed-settings.d/*.json`。
+
+对于仅通过 MDM 配置描述文件、Windows 注册表或服务器托管设置设置的开关，它一概不读，项目级 `.claude/settings.json` 也不读。如果你是以这类方式设置 Claude Code 的开关，请同时设置 `CLAUDE_MEM_AUTO_UPDATE=false`。
+
+## 何时自行保持关闭
+
+以下情形中，自动更新什么都不做，且无需任何设置：
+
+- **claude-mem 运行的是 server 运行时**（`CLAUDE_MEM_RUNTIME` 不为 `worker`）。服务器要换版本，就重新构建。
+- **claude-mem 已在 Claude Code 中被关闭或卸载**。一次更新会把它重新打开，或重新装上。
+- **Claude Code 针对 claude-mem marketplace 的自身自动更新已在某个设置文件中开启**（`extraKnownMarketplaces.thedotmack.autoUpdate` 为 `true`）。两个更新器会互相竞争，因此 claude-mem 自己的保持关闭。
+- **你的 claude-mem marketplace 来自其他来源**：fork、某个分支、git URL 或本地文件夹。一次更新会替换掉你的 marketplace 条目。
+- **它运行在 claude-mem 的某个 Docker 镜像里**。这些镜像要么设置了 `CLAUDE_MEM_AUTO_UPDATE=false`，要么运行 server 运行时，因为新版本就意味着新镜像。
+
+此外，在你自行运行 worker 时（`CLAUDE_MEM_WORKER_AUTOSTART=false`）、worker 在另一台机器上时（设置了 `CLAUDE_MEM_WORKER_URL`），以及 claude-mem 从源码检出运行时，它同样保持关闭。
+
+运行 `npx claude-mem doctor` 可以查看它是否开启、若未开启是何原因。它还会显示下一次重试安排在何时。
+
+## 更新失败时
+
+claude-mem 会让你留在能正常工作的版本上：
+
+- **尚未改动任何文件**（例如下载失败）：你当前的版本继续运行，下一次每日检查会再试。如果指定发布文件因为网络尚未就绪而读不到——比如电脑刚唤醒时——claude-mem 会分别在至少 1、5、15 分钟后重试（重启之后的首次重试在 worker 的第一个 tick 运行，即开机后最多 5 分钟内），然后才等待下一次每日检查。
+- **部分文件已改动**：claude-mem 会给新版本的文件夹做上标记，使任何东西都不再使用它，再用先前版本自己的安装器重装该版本，并检查 worker 能否在其上启动。以这种方式失败的版本不会被再次尝试；所有者下一次指定的版本则会被尝试。
+- **数据库已被升级**：如果新版本把数据库迁到了更新的格式，你先前的版本打不开它，因此不会把它放回去。claude-mem 保留新版本，等待它的 worker 启动。
+- **安装器无法在这台机器的 Node.js 上运行**：claude-mem 需要 Node.js `^20.19.0 || >=22.12.0`。安装器 CLI 启动时会检查自己的 Node.js；在过旧、加载不了它的运行时上（缺 `util.styleText` 的那些，例如 Node.js 18 或 20.11），它会打印检测到的版本和受支持的版本区间，以退出码 78 退出，且不做任何改动。这次尝试会被记为 `installer-node-unsupported`（在早于这项检查的 worker 上，尝试日志里是同样的消息，结果仍为退出码 78 的 `installer-exit`）。把受支持的 Node.js 放到运行 claude-mem 的那个环境的 PATH 最前面（对 worker 服务而言，就是修正该服务的 PATH 并重启它），然后重试。下一次每日检查也会再试。
+
+只有当你的安装可能无法使用、需要你动手处理时，你才会在会话中得知一次更新失败。此时你的下一个 Claude Code 会话会显示一条通知，写明要运行什么、何时运行：
+
+- **先前的版本没能被放回**。通知会给出 claude-mem 选定的命令：
+
+  ```
+  claude-mem may not work: the automatic update to 15.13.0 failed. Fix: run `npx claude-mem@15.12.0 update`, then restart Claude Code.
+  ```
+
+  它运行的安装器仍在执行时，修复命令会等它结束：
+
+  ```
+  claude-mem may not work: the automatic update to 15.13.0 failed. Fix: once the update that is still running has finished, run `npx claude-mem@15.12.0 update`, then restart Claude Code.
+  ```
+
+  新版本自己就失败了、而先前的版本又放不回去时（数据库已升级，或 npm 无法表明该版本已完整发布），只有更新的版本能修复它：
+
+  ```
+  claude-mem may not work: the automatic update to 15.13.0 failed. Fix: once a claude-mem release newer than 15.13.0 is out, run `npx claude-mem@latest update`, then restart Claude Code.
+  ```
+
+- **更新被中途打断**（例如一次重启），且快速文件检查发现安装只写了一半：Claude Code 加载 claude-mem 的文件夹缺失、没有 `node_modules`，或已被标记为被替换（`.orphaned_at`），或 claude-mem 的 marketplace 拷贝里没有 `plugin/scripts/worker-service.cjs`。修复办法是用新版本自己的安装器——也就是所有者指定的那个发布版本：
+
+  ```
+  claude-mem may not work: the automatic update to 15.13.0 did not finish (the folder Claude Code loads claude-mem from (/Users/you/.claude/plugins/cache/thedotmack/claude-mem/15.13.0) has no node_modules). Fix: run `npx claude-mem@15.13.0 update`, then restart Claude Code.
+  ```
+
+  更新被打断时如果安装看起来完好，则什么都不显示：worker 会在下一次检查时记录它是如何结束的。
+
+一旦 claude-mem 的 worker 在你安装所用的版本上完成启动——无论你是怎么修好的：用那条命令、通过 Claude Code 的 `/plugin` 界面更新、`npx claude-mem repair`，还是先前版本的 worker 自行恢复——通知即消失。更新仍在进行时，任何东西都不会被标记为已修复。
+
+其余所有失败只出现在 `npx claude-mem doctor` 和日志里。一次让先前版本继续运行的失败更新只是信息，不是警告：那个版本仍能工作，所有者下一次指定的版本会被尝试。
+
+每次尝试还会在 `~/.claude-mem/logs/` 里留下自己的日志，名为 `auto-update-<number>.log`，其中的数字是它开始的时间。
+
+## doctor 显示什么
+
+`npx claude-mem doctor` 的 **Auto-update** 行显示：
+
+- **开或关、原因是什么——按 worker 最近一次的判定**，并附时间。doctor 运行在你的终端里，其环境可能与 worker 的不同，因此它显示的是 worker 自己的判定。在 worker 尚未记录判定之前，doctor 会自行推算，并明说这一点。
+- 已安装的版本、最近一次见到的被指定版本，以及最后一次检查。
+- 最近一次更新，包括它失败在哪个阶段，以及此后是否已有 worker 在能正常工作的版本上启动。更新进行中、被中断或从未开始的状态也在列。
+- Claude Code 针对 claude-mem marketplace 的自身后台更新，按 Claude Code 当前的读取结果显示（先看设置文件里的 `extraKnownMarketplaces` 条目，再看 `known_marketplaces.json`），以及 claude-mem 上一次对它做了什么。
+- 若还没有状态文件，则显示这台机器上从未运行过自动更新检查。安装早于首个带自动更新的发布版本时，需要手动执行一次 `npx claude-mem update`。
+- `npx claude-mem doctor` 的 **Packages** 行显示 claude-mem 在 npm 的 npx 缓存和插件缓存里占用了多少磁盘：claude-mem 的各个条目及其版本、插件缓存里的各版本，每项都给出有上限的大小估算；测量失败或耗时过长时则显示 `size unavailable`。每次经 `npx` 进行的更新都会把该版本留在 npx 缓存里，因此旧版本会一直留存，直到被移除。要预览从 npx 缓存里移除被取代的 claude-mem 拷贝，运行 `npx claude-mem prune --npx --dry-run`；不带 `--dry-run` 就会真的移除。该命令会保留缓存中最新的 claude-mem 版本（其全部条目）、过去 24 小时内被修改过的条目、正在运行该命令的条目，并且在自动更新进行期间不移除任何东西。`--keep <n>` 改变保留多少个最新版本。`--npx` 只动 npm 的 npx 缓存；不带它的 `npx claude-mem prune` 仍会清理插件缓存。如果你在 `npx` 之外运行 claude-mem、且自定义了 npm 的 `cache` 设置，请设置 `npm_config_cache`，让该命令能找到它。
+
+它只在你需要动手时才发出警告：与会话通知相同的两种情形、相同的修复命令行，以及更新器开启状态下最后一次检查失败。
+
+## Claude Code 的自动更新开关
+
+Claude Code 对插件 marketplace 有自己的后台更新：`/plugin` → Marketplaces 下的 **Enable auto-update** 开关。对 claude-mem 的 marketplace 来说，它会在所有者指定之前、在随机的时间安装 claude-mem `main` 分支上的任何内容。它写入的文件夹也与 claude-mem 的更新器相同。
+
+因此，一旦 claude-mem 自身的更新器在这台机器上证明了自己能工作——某次检查已读取指定发布文件与 npm，且 `npx` 位于 worker 的 PATH 上——claude-mem 的 worker 就会为它的 marketplace 关闭 Claude Code 的更新。在此之前，Claude Code 的更新保持开启，这样安装始终有一个更新器可用，即便所在网络封锁了 `raw.githubusercontent.com` 或 `registry.npmjs.org` 也不例外。是哪种情况，`npx claude-mem doctor` 会说明。
+
+安装器绝不会关掉它。`npx claude-mem install` 和 `npx claude-mem update` 在 marketplace 是新注册时，会带着 Claude Code 更新开启的状态注册它；在它已注册时，则保留该设置原样。
+
+如果你重新打开这个开关，结果取决于 Claude Code 把它保存在哪里：
+
+- **只保存在 Claude Code 的 `known_marketplaces.json` 里**（claude-mem 是用 `npx claude-mem install` 安装的）：claude-mem 会在下一次每小时的检查中再次把它关闭。
+- **同时也保存在某个设置文件的 `extraKnownMarketplaces` 下**（marketplace 是用 `claude plugin marketplace add` 添加的，它会在你的用户设置里声明该 marketplace）：claude-mem 会让它保持开启，并关掉自己的更新器。
+
+想改用 Claude Code 的更新而不是 claude-mem 的，请先把 `CLAUDE_MEM_AUTO_UPDATE` 设为 `false`，再打开那个开关。

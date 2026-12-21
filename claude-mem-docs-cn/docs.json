@@ -37,6 +37,8 @@
           "installation",
           "t3code-integration",
           "usage/getting-started",
+          "usage/my-work",
+          "usage/teambrain",
           "usage/openrouter-provider",
           "usage/gemini-provider",
           "usage/openai-compatible-provider",
@@ -48,6 +50,7 @@
           "usage/private-tags",
           "usage/auto-redaction",
           "usage/export-import",
+          "usage/import-providers",
           "usage/memory-ingest",
           "usage/manual-recovery",
           "usage/folder-context"
@@ -70,10 +73,24 @@
         ]
       },
       {
+        "group": "Grok Build 集成",
+        "icon": "terminal",
+        "pages": [
+          "grok-build/index"
+        ]
+      },
+      {
         "group": "Antigravity CLI 集成",
         "icon": "terminal",
         "pages": [
           "antigravity-cli/setup"
+        ]
+      },
+      {
+        "group": "Gemini CLI 集成",
+        "icon": "terminal",
+        "pages": [
+          "gemini-cli/setup"
         ]
       },
       {
@@ -95,12 +112,65 @@
           "configuration/custom-anthropic-backends",
           "modes",
           "telemetry",
+          "auto-update",
           "development",
-          "branches",
           "troubleshooting",
           "platform-integration",
+          "contextforge",
           "openclaw-integration",
-          "kimi-integration"
+          "hermes-integration",
+          "hermes-desktop-integration",
+          "kimi-integration",
+          "omo-native-integration",
+          "cline",
+          "copilot-vscode",
+          "junie",
+          "openhands-agent-canvas",
+          "devin-integration",
+          "zcode-integration",
+          "mcode-integration",
+          "muse-code-integration",
+          "atomcode-integration",
+          "kilo",
+          "kiro",
+          "qoder-integration",
+          "zed-integration",
+          "amp-integration",
+          "screenpipe-integration",
+          "aider-integration",
+          "eve-integration",
+          "agrasandhany-integration",
+          "notion-export",
+          "hindsight-export",
+          "gbrain-export",
+          "gbrain-import",
+          "obsidian"
+        ]
+      },
+      {
+        "group": "智能体框架",
+        "icon": "robot",
+        "pages": [
+          "ag2-integration",
+          "agno-integration",
+          "autogen-integration",
+          "claude-agent-sdk",
+          "crewai-integration",
+          "dify-integration",
+          "elizaos",
+          "google-adk-integration",
+          "haystack",
+          "langgraph-integration",
+          "llamaindex-integration",
+          "microsoft-agent-framework",
+          "n8n",
+          "openai-agents-integration",
+          "pipecat",
+          "pydantic-ai-integration",
+          "smolagents-integration",
+          "strands-agents-integration",
+          "vercel-ai-sdk",
+          "vercel-chat"
         ]
       },
       {
@@ -109,7 +179,8 @@
         "pages": [
           "hosted-server",
           "cloud-sync",
-          "cmem-pro-headless"
+          "cmem-pro-headless",
+          "usage/backups"
         ]
       },
       {
@@ -122,8 +193,7 @@
           "architecture/hooks",
           "architecture/worker-service",
           "architecture/database",
-          "architecture/search-architecture",
-          "architecture/pm2-to-bun-migration"
+          "architecture/search-architecture"
         ]
       }
     ]
@@ -178,5 +248,15 @@
     "telemetry": {
       "enabled": false
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/branches",
+      "destination": "/development"
+    },
+    {
+      "source": "/architecture/pm2-to-bun-migration",
+      "destination": "/architecture-evolution"
+    }
+  ]
 }

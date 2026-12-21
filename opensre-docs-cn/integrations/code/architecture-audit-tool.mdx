@@ -1,0 +1,106 @@
+---
+title: "架构审计工具"
+description: "克隆 GitHub 仓库、运行架构 shell 启发式检查，并从交互式 Shell 持久化完整审计观察结果"
+---
+
+## 概述
+
+OpenSRE 提供基于 GitHub 的**架构审计**（architecture audit）工具，用于审查仓库结构——import 边界、文件放置、大小限制与 shim 模式。当你想在事件调查之前或同时进行一次结构化的架构审查时，可以在交互式 Shell（`opensre`）中使用它们。
+
+## 前提条件
+
+- 已在 OpenSRE 应用中通过 [GitHub 集成](/integrations/code/github) 连接 GitHub
+- 对于私有仓库，请确保 token 具有 `repo` 读取权限范围
+- 保存观察结果时，需要有一个活跃的交互式 Shell 会话
+
+## 配置
+
+无需专门的集成配置。连接 GitHub，然后在 REPL 中使用这些工具即可。
+
+```bash
+opensre integrations setup github
+opensre integrations verify github
+```
+
+典型工作流：
+
+1. 将目标仓库**克隆**到一个固定的临时工作区
+2. 通过 action 智能体（agent）运行架构 **shell 启发式检查**（import、放置、大小、shim）
+3. 将完整、未截断的观察结果列表**保存**到磁盘
+4. 完成后**清理**克隆
+
+在 REPL 中，用自然语言描述你想要做的事：
+
+```text
+> clone Tracer-Cloud/opensre and run an architecture audit on it
+```
+
+或者通过 action 智能体显式调用工具。
+
+## 凭据
+
+使用来自 [GitHub 集成](/integrations/code/github) 的已授权应用连接。
+
+- 每次审计都会克隆到系统临时目录中架构工作区里属于它自己的目录（`opensre/workspace`）
+- 保存的报告位于 `~/.opensre/{session_id}/…` 之下
+
+## 工具
+
+| 工具 | 作用 | 副作用 |
+| --- | --- | --- |
+| `architecture_clone_repo` | 将 `owner/repo` 浅克隆到系统临时目录下的 `opensre/workspace` | 在磁盘上创建文件 |
+| `architecture_cleanup_repo` | 删除位于 `workspace_root` 的克隆，该路径必须是 `architecture_clone_repo` 在同一会话中返回的值（拒绝其他任何路径） | 删除克隆 |
+| `architecture_save_observations` | 将完整观察结果列表写入 `~/.opensre/{session_id}/{repo}-architecture-audit-{uuid}.md` | 写入一个文件 |
+
+### `architecture_clone_repo`
+
+```json
+{
+  "owner": "Tracer-Cloud",
+  "repo": "opensre",
+  "ref": "main"
+}
+```
+
+返回 `workspace_root`——本次审计克隆所在的路径。结束时务必将其传给 `architecture_cleanup_repo`。
+
+### `architecture_save_observations`
+
+在清理**之后**、最终汇总报告**之前**调用。传入四趟 shell 检查（import、放置、大小、shim）的**完整**发现结果——而不是面向用户的简短摘要。
+
+```json
+{
+  "repo_name": "opensre",
+  "observations": "## Import pass\n- ...\n## Placement pass\n- ..."
+}
+```
+
+### 注意事项
+
+- **务必清理**。在 `architecture_cleanup_repo` 运行之前，`architecture_clone_repo` 会在磁盘上留下一个浅克隆。工具描述会强制执行这一工作流。
+- **工作区固定**。克隆位于系统临时目录下的架构工作区——无法把克隆指向任意路径。遗留超过一天的克隆会在下一次审计开始时被移除。
+- **保存完整列表**。`architecture_save_observations` 要求未截断的趟次输出。只保存简短的报告模板会丢失审计证据。
+- **需要会话 id**。保存观察结果需要活跃的交互式 Shell 会话（`~/.opensre/sessions/`）。在运行审计之前先启动 `opensre`。
+
+## 验证
+
+```bash
+opensre integrations verify github
+```
+
+预期输出包含 MCP 工具发现。架构工具需要已授权的应用连接。没有单独的架构审计 verify 目标。
+
+## 故障排查
+
+| 症状 | 解决方法 |
+| --- | --- |
+| **克隆失败 / 认证问题** | 检查 GitHub 凭据以及私有仓库的 `repo` 权限范围 |
+| **缺少会话导致保存失败** | 启动 `opensre`，使 `~/.opensre/sessions/` 下存在会话 id |
+| **磁盘上残留克隆** | 在克隆它的那个会话中，使用该克隆的 `workspace_root` 运行 `architecture_cleanup_repo`。由其他会话或更早一次运行遗留的克隆会在 24 小时后自动移除。 |
+| **只有简短报告** | 将完整的四趟观察结果列表传给 `architecture_save_observations` |
+
+## 安全
+
+- 优先使用只读且权限范围仅限定于所审计仓库的 GitHub token。
+- 完成后务必清理克隆。
+- 相关页面：[GitHub](/integrations/code/github)、[GitHub 工作流工具](/integrations/code/github-workflow-tools)、[Shell 命令](/getting-started/interactive-shell-commands)。

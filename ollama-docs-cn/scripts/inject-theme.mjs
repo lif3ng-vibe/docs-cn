@@ -18,6 +18,23 @@
 import { readdirSync, readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
+// Windows 实时杀毒会逐文件追赶扫描新写文件，紧随其后的读写偶发瞬态冲突
+// （errno -4094 UNKNOWN / EBUSY / EACCES，实测 2026-12-13 issue #14）——
+// 单文件级短重试穿越；非瞬态错误原样抛出
+const TRANSIENT = new Set(['UNKNOWN', 'EBUSY', 'EACCES', 'EPERM', 'EMFILE', 'ENOENT']);
+const sleepSync = (ms) => { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms); };
+function retryIO(label, fn) {
+  for (let a = 1; ; a++) {
+    try {
+      return fn();
+    } catch (e) {
+      if (a >= 8 || !TRANSIENT.has(e.code)) throw e;
+      console.log(`[retry] ${label} 第 ${a}/8 次（${e.code}），1.2s 后重试`);
+      sleepSync(1200);
+    }
+  }
+}
+
 const ROOT = process.cwd();
 const DIST = join(ROOT, process.argv[2] || 'dist');
 const BASE = (process.env.DOCS_BASE || '/docs-cn/ollama').replace(/\/+$/, '');
@@ -83,13 +100,18 @@ const SEARCH_SNIPPET = `
 </script>`;
 
 let pages = 0, injected = 0;
+// 早期路由修正:GitHub Pages 目录形态带尾斜杠(/quickstart/),而新客户端 flight
+// 路由期望无斜杠(/quickstart)——不匹配则路由渲染 404/索引视图。此脚本必须
+// 注入在 <head> 最前(先于一切 async chunk 执行),用 replaceState 去掉尾斜杠
+// (站点根 BASE+/ 不动)。2026-12-16 前缀路径交互修复
+const EARLY_ROUTE_FIX = `<script id="early-route-fix">(function(){var p=location.pathname;if(p.length>1&&p.charAt(p.length-1)==="/"&&p!=="${BASE}/"){history.replaceState(null,"",p.slice(0,-1)+location.search+location.hash)}})();</script>`;
 (function walk(dir) {
   for (const e of readdirSync(dir, { withFileTypes: true })) {
     const p = join(dir, e.name);
     if (e.isDirectory()) walk(p);
     else if (e.name === 'index.html') {
       pages++;
-      const html = readFileSync(p, 'utf8');
+      const html = retryIO(`read ${p}`, () => readFileSync(p, 'utf8'));
       let out = html;
       // 各注入项独立判定、各自幂等（Mintlify 渲染服务可能自带 theme.css link——
       // 不重复注入也不能因它就整页短路，搜索弹层/字体仍要加）
@@ -105,11 +127,15 @@ let pages = 0, injected = 0;
       out = out.replace(/<link rel="alternate" type="text\/markdown"[^>]*\/?>/g, '');
       // 汉化站语义：<html lang> 改 zh-CN（健康产物下实测无害，pagefind 按 zh 索引）
       out = out.replace(/(<html[^>]*?)lang="en"/, '$1lang="zh-CN"');
+      // 早期路由修正（放重置点之后，避免被 hasThemeLink else 分支覆盖）
+      if (!out.includes('id="early-route-fix"')) {
+        out = out.replace(/<head([^>]*)>/i, `<head$1>${EARLY_ROUTE_FIX}`);
+      }
       if (!out.includes('id="pf-overlay"')) {
         if (!out.includes('</body>')) throw new Error(`</body> 未找到: ${p}`);
         out = out.replace('</body>', `${SEARCH_SNIPPET}</body>`);
       }
-      if (out !== html) writeFileSync(p, out);
+      if (out !== html) retryIO(`write ${p}`, () => writeFileSync(p, out));
     }
   }
 })(DIST);
@@ -119,13 +145,15 @@ const fontDir = join(ROOT, 'theme-src', 'fonts');
 if (existsSync(fontDir)) {
   mkdirSync(join(DIST, 'fonts'), { recursive: true });
   for (const f of readdirSync(fontDir)) {
-    copyFileSync(join(fontDir, f), join(DIST, 'fonts', f));
+    retryIO(`copy fonts/${f}`, () => copyFileSync(join(fontDir, f), join(DIST, 'fonts', f)));
     fontCount++;
   }
 }
 
 // 匿名导出不含 _mintlify/export-assets/（fontawesome 图标、google fonts css，
 // 线上由 CDN 供给）——从本地入库副本 _mintlify-assets/ 补齐，防图标 404。
+// 注意：该副本目录严禁放入 fonts.googleapis.com 的 CSS（含 404 错误页缓存）——
+// 渲染器字体打包器会误打包打坏水合，教训见 rebuild.sh 头注（2026-12-13）。
 const mintAssets = join(ROOT, '_mintlify-assets');
 let assetCount = 0;
 if (existsSync(mintAssets)) {
@@ -137,14 +165,14 @@ if (existsSync(mintAssets)) {
       else {
         const d = join(DIST, '_mintlify', 'export-assets', r);
         mkdirSync(join(d, '..'), { recursive: true });
-        copyFileSync(s, d);
+        retryIO(`copy mint/${r}`, () => copyFileSync(s, d));
         assetCount++;
       }
     }
   })(mintAssets, '');
 }
-writeFileSync(join(DIST, 'theme.css'), readFileSync(join(ROOT, 'theme-src', 'theme.css')));
-writeFileSync(join(DIST, 'theme-search.css'), readFileSync(join(ROOT, 'theme-src', 'theme-search.css')));
+retryIO('write theme.css', () => writeFileSync(join(DIST, 'theme.css'), readFileSync(join(ROOT, 'theme-src', 'theme.css'))));
+retryIO('write theme-search.css', () => writeFileSync(join(DIST, 'theme-search.css'), readFileSync(join(ROOT, 'theme-src', 'theme-search.css'))));
 
 // ---------- 生成 sitemap.xml 与 llms.txt（Mintlify 匿名导出不带，页头引用会 404） ----------
 const SITE_URL = (process.env.DOCS_SITE_URL || 'https://lif3ng-vibe.github.io').replace(/\/+$/, '');
@@ -154,7 +182,7 @@ const pagesMeta = [];
     const p = join(dir, e.name);
     if (e.isDirectory()) collect(p, rel ? `${rel}/${e.name}` : e.name);
     else if (e.name === 'index.html') {
-      const t = (readFileSync(p, 'utf8').match(/<title>([^<]*)<\/title>/) || [])[1] || rel || 'Ollama';
+      const t = (retryIO(`title ${p}`, () => readFileSync(p, 'utf8')).match(/<title>([^<]*)<\/title>/) || [])[1] || rel || 'Ollama';
       pagesMeta.push({ path: rel, title: t });
     }
   }
@@ -164,17 +192,21 @@ const urls = pagesMeta.map((p) => {
   const loc = p.path === '' ? `${SITE_URL}${BASE}/` : `${SITE_URL}${BASE}/${p.path}/`;
   return `  <url><loc>${loc}</loc></url>`;
 });
-writeFileSync(
-  join(DIST, 'sitemap.xml'),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`,
+retryIO('write sitemap.xml', () =>
+  writeFileSync(
+    join(DIST, 'sitemap.xml'),
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`,
+  ),
 );
 const lines = pagesMeta.map((p) => {
   const url = p.path === '' ? `${SITE_URL}${BASE}/` : `${SITE_URL}${BASE}/${p.path}/`;
   return `- [${p.title}](${url})`;
 });
-writeFileSync(
-  join(DIST, 'llms.txt'),
-  `# Ollama 中文文档（非官方镜像）\n\n> Ollama 官方文档中文镜像，源 https://docs.ollama.com 。本文件为 LLM 友好的站点索引。\n\n## 文档\n\n${lines.join('\n')}\n`,
+retryIO('write llms.txt', () =>
+  writeFileSync(
+    join(DIST, 'llms.txt'),
+    `# Ollama 中文文档（非官方镜像）\n\n> Ollama 官方文档中文镜像，源 https://docs.ollama.com 。本文件为 LLM 友好的站点索引。\n\n## 文档\n\n${lines.join('\n')}\n`,
+  ),
 );
 
 console.log(`[theme] 页面 ${pages}，注入 ${injected}，theme.css + 搜索弹层 + ${fontCount} 字体 + ${assetCount} mint 资产就位；sitemap.xml ${pagesMeta.length} URL + llms.txt 已生成`);

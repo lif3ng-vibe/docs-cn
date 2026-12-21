@@ -1,0 +1,260 @@
+---
+title: "@openuidev/vue-lang"
+description: Vue 3 组件库、流式渲染、动作、状态、查询与校验的 API 参考。
+---
+
+使用本包定义模型可以渲染的 Vue 组件、基于组件 schema 生成提示词，并渲染流式输出的 OpenUI Lang。它提供 `Renderer` 组件以及可在被渲染组件内部使用的组合式函数（composables）。组件库、样式、聊天界面和模型传输由你自己提供。
+
+可运行的 Nuxt + Vercel AI SDK 聊天集成示例见 [Vue 示例](https://github.com/thesysdev/openui/tree/main/examples/app-frameworks/vue)。
+
+## 安装
+
+```bash
+npm install @openuidev/vue-lang zod
+```
+
+版本 `0.4.1` 要求 Vue `>=3.5.0` 和 Zod `^3.25.0 || ^4.0.0`。定义 schema 时请使用 `zod/v4` API。
+
+<Callout type="info">
+  该渲染器目前处于 0.4 版本。请将 `@openuidev/lang-core` 与其保持为 `^0.4`。OpenUI Lang 1.0
+  的特性（单步动作、自定义函数、自定义动作）目前仍需要 [React
+  渲染器](/docs/api-reference/react-lang)。参见 [1.0 新特性](/docs/openui-lang/whats-new#vue-svelte-与-angular)。
+</Callout>
+
+## 定义组件库
+
+`defineComponent(config)` 接受名称、描述、有序的 Zod object schema 以及 Vue 组件，返回一个 `DefinedComponent`，其 `.ref` 可用于其他组件的 schema 中，例如 `z.array(Child.ref)`。
+
+已注册的组件会收到包含解析后值的 `props` prop，以及一个 `renderNode` prop。两者都要声明，否则 Vue 会把未声明的 `renderNode` 函数作为 attribute 透传到根元素上。模型流式输出过程中 props 可能不完整；模板中请使用可选访问和空数组兜底。
+
+```vue title="Greeting.vue"
+<script setup lang="ts">
+import type { RenderNodeResult } from "@openuidev/vue-lang";
+
+defineProps<{
+  props: { name?: string };
+  renderNode: (value: unknown) => RenderNodeResult;
+}>();
+</script>
+
+<template>
+  <p>Hello, {{ props.name }}!</p>
+</template>
+```
+
+```ts title="library.ts"
+import { createLibrary, defineComponent } from "@openuidev/vue-lang";
+import { z } from "zod/v4";
+import GreetingComponent from "./Greeting.vue";
+
+const Greeting = defineComponent({
+  name: "Greeting",
+  description: "Greet the user by name.",
+  props: z.object({ name: z.string() }),
+  component: GreetingComponent,
+});
+
+export const library = createLibrary({
+  components: [Greeting],
+  root: "Greeting",
+});
+
+const systemPrompt = library.prompt({
+  preamble: "You are a helpful assistant.",
+  examples: ['root = Greeting("Alice")'],
+});
+const schema = library.toJSONSchema();
+```
+
+`createLibrary(definition)` 接受 `components` 以及可选的 `root`、`id` 或 `componentGroups`，返回组件注册表、`prompt(options?)` 和 `toJSONSchema()`。`preamble`、`additionalRules`、`examples` 等提示词选项请使用 `PromptOptions`。
+
+schema 属性的顺序决定了 OpenUI Lang 中位置参数的顺序。请用与渲染器相同的定义来生成模型提示词。对于服务端路由，可以共享 schema 定义并使用 `@openuidev/lang-core` 生成提示词，从而避免导入 `.vue` 文件。
+
+## `Renderer`
+
+流式输出过程中传入累积的响应文本。回调是普通 prop，而不是发出的事件，因此要用 `:on-action` 而非 `@action` 绑定。
+
+```vue title="AssistantMessage.vue"
+<script setup lang="ts">
+import { Renderer, type ActionEvent } from "@openuidev/vue-lang";
+import { library } from "./library";
+
+defineProps<{ response: string | null; isStreaming: boolean }>();
+
+function handleAction(event: ActionEvent) {
+  // Forward continuation actions to your application's normal send-message path.
+  console.log(event.humanFriendlyMessage, event.formState);
+}
+</script>
+
+<template>
+  <Renderer
+    :response="response"
+    :library="library"
+    :is-streaming="isStreaming"
+    :on-action="handleAction"
+  />
+</template>
+```
+
+| Prop            | 类型                                                                  | 用途                                                 |
+| :-------------- | :-------------------------------------------------------------------- | :--------------------------------------------------- |
+| `response`      | `string \| null`                                                      | 累积的 OpenUI Lang 文本                              |
+| `library`       | `Library`                                                             | `createLibrary` 返回的组件库                         |
+| `isStreaming`   | `boolean`                                                             | 模型是否仍在生成文本；默认为 `false`                 |
+| `onAction`      | `(event: ActionEvent) => void`                                        | 组件派发的续聊或 URL 动作                            |
+| `onStateUpdate` | `(state: Record<string, any>) => void`                                | 更新后的 store 快照                                  |
+| `initialState`  | `Record<string, any>`                                                 | 初始 hydration 使用的状态                            |
+| `onParseResult` | `(result: ParseResult \| null) => void`                               | 当前的解析结果                                       |
+| `toolProvider`  | `Record<string, (args) => Promise<unknown>> \| McpClientLike \| null` | 为 `Query()` 和变更提供异步函数映射或类 MCP 客户端   |
+| `queryLoader`   | `Component \| VNode \| null`                                          | 查询加载时显示的指示器；默认为 spinner               |
+| `onError`       | `(errors: OpenUIError[]) => void`                                     | 结构化的解析器、运行时与工具错误                     |
+
+渲染器在挂载时只读取一次 `library`。要切换组件库，请给 `Renderer` 换一个新的 `key`，使其重新挂载。
+
+`onError` 会在流式输出结束时调用一次，之后每当错误集合变化时再次调用；新流开始时会重置为 `[]`。若未提供 `onError`，错误会通过 `console.warn` 记录。渲染时抛出异常的组件会被记录到控制台，并在其节点或 props 变化之前不再渲染任何内容。
+
+## 用 `useRenderNode` 嵌套组件
+
+`useRenderNode()` 返回一个函数，可将解析后的值、数组或元素节点转换为 VNode。用函数式的 `<component>` 渲染该结果：
+
+```vue title="Card.vue"
+<script setup lang="ts">
+import { useRenderNode, type RenderNodeResult } from "@openuidev/vue-lang";
+
+defineProps<{
+  props: { title?: string; children?: unknown[] };
+  renderNode: (value: unknown) => RenderNodeResult;
+}>();
+const renderNode = useRenderNode();
+</script>
+
+<template>
+  <section>
+    <h3 v-if="props.title">{{ props.title }}</h3>
+    <component :is="() => renderNode(props.children)" />
+  </section>
+</template>
+```
+
+用 `defineComponent` 注册该容器，并用子组件的 `.ref` schema 描述其允许的子节点。同一个函数也会作为 `renderNode` prop 传给每个已注册的组件。
+
+表单组件可以调用 `provideFormName(ref(name))`，让后代组件通过 `useFormName()` 读取它。
+
+## 上下文组合式函数
+
+在 `Renderer` 内渲染的组件中，于 `<script setup>` 里调用这些组合式函数。在渲染器之外使用 `useOpenUI()` 会抛出异常。
+
+| 组合式函数             | 返回值                                        |
+| :--------------------- | :-------------------------------------------- |
+| `useOpenUI()`          | 完整的 `OpenUIContextValue`                   |
+| `useRenderNode()`      | `(value: unknown) => RenderNodeResult`        |
+| `useTriggerAction()`   | 运行时的 `triggerAction` 函数                 |
+| `useIsStreaming()`     | `Ref<boolean>`                                |
+| `useIsQueryLoading()`  | `Ref<boolean>`                                |
+| `useGetFieldValue()`   | 运行时的 `getFieldValue` 函数                 |
+| `useSetFieldValue()`   | 运行时的 `setFieldValue` 函数                 |
+| `useFormName()`        | `Ref<string \| undefined>`，或 `undefined`    |
+| `useSetDefaultValue()` | 无返回值；持久化一个默认值（见下文）          |
+
+完整上下文还暴露了底层的 `store` 和 `evaluationContext`。`provideOpenUIContext(value)` 已导出，供自定义渲染器使用；`Renderer` 会自动调用它。
+
+```vue
+<script setup lang="ts">
+import { useIsQueryLoading, useIsStreaming } from "@openuidev/vue-lang";
+
+const isStreaming = useIsStreaming();
+const isQueryLoading = useIsQueryLoading();
+</script>
+
+<template>
+  <button :disabled="isStreaming || isQueryLoading">Submit</button>
+</template>
+```
+
+### 动作
+
+```ts
+triggerAction(
+  userMessage: string,
+  formName?: string,
+  action?: ActionConfig,
+): void;
+```
+
+调用 `triggerAction("Explain the chart")` 会发出一个 `BuiltinActionType.ContinueConversation` 动作。在宿主中处理 `onAction` 以发送新的模型轮次。序列化该轮次时请保留 `humanFriendlyMessage`、相关的 `params.context` 和 `formState`。渲染器本身不会调用 LLM。
+
+`ActionEvent` 包含 `type`、`params`、`humanFriendlyMessage`，以及可选的 `formState` 和 `formName`。`BuiltinActionType.OpenUrl` 是另一个由宿主处理的动作。OpenUI Lang 生成的动作计划还可以设置或重置状态并执行变更；这些步骤在运行时中执行。
+
+### 字段状态与默认值
+
+```ts
+getFieldValue(formName: string | undefined, name: string): any;
+
+setFieldValue(
+  formName: string | undefined,
+  componentType: string | undefined,
+  name: string,
+  value: any,
+  shouldTriggerSaveCallback?: boolean, // defaults to true
+): void;
+```
+
+文本输入框在 change 时应给 `shouldTriggerSaveCallback` 传 `false`，在 blur 时传 `true`。下拉框、单选组等离散输入应传 `true`。
+
+`useSetDefaultValue({ formName?, componentType, name, defaultValue, shouldTriggerSaveCallback? })` 会在流式输出结束后持久化 `defaultValue`，但仅当该字段尚无值时生效。`shouldTriggerSaveCallback` 默认为 `false`。
+
+## 表单校验
+
+以下校验辅助函数可供自定义表单组件按需选用：
+
+| 导出                                 | 用途                                                           |
+| :----------------------------------- | :------------------------------------------------------------- |
+| `createFormValidation()`             | 创建基于 Vue `reactive` 的 `FormValidationContextValue`        |
+| `provideFormValidation(value)`       | 与后代组件共享校验上下文                                       |
+| `useFormValidation()`                | 注入最近的上下文，未提供时返回 `null`                          |
+| `parseRules`, `parseStructuredRules` | 将校验声明转换为解析后的规则                                   |
+| `validate`, `builtInValidators`      | 执行校验或访问内置校验器                                       |
+
+该上下文暴露了响应式的 `errors` 记录、`validateField`、`registerField`、`unregisterField`、`validateForm` 和 `clearFieldError`。用 `registerField(name, rules, getValue)` 注册字段，在 `onUnmounted` 中注销，并在触发提交动作前调用 `validateForm()`。校验上下文只负责报告错误；错误消息的渲染与提交行为的拦截由你的组件完成。
+
+## 工具提供者
+
+`toolProvider` 可以是异步函数映射、`McpClientLike` 对象或 `null`。函数映射的每一项接收一个参数对象并返回 promise。类 MCP 客户端需暴露 `callTool({ name, arguments })`。
+
+```ts
+const toolProvider = {
+  async get_status(args: Record<string, unknown>) {
+    const response = await fetch(`/api/status?id=${encodeURIComponent(String(args.id))}`);
+    if (!response.ok) throw new Error("Could not load status");
+    return response.json();
+  },
+};
+```
+
+通过 `:tool-provider` 传入。运行时会执行动作步骤所调用的 `Query()` 与变更，并在每次调用时读取最新的 `toolProvider` 值。调用函数映射中不存在的名称会抛出 `ToolNotFoundError`。机密信息和特权操作请留在你的服务端接口中。可用 `queryLoader` 和 `useIsQueryLoading()` 提供加载反馈。
+
+## 解析器与错误
+
+`createParser` 和 `createStreamingParser` 由 `@openuidev/lang-core` 重新导出。解析器接受组件库的 JSON schema 和可选的根组件名：
+
+```ts
+import { createParser } from "@openuidev/vue-lang";
+
+const parser = createParser(library.toJSONSchema(), "Greeting");
+const result = parser.parse('root = Greeting("Alice")');
+
+console.log(result.root, result.meta.errors, result.meta.unresolved);
+```
+
+在纯服务端代码中，请直接从 `@openuidev/lang-core` 导入解析器和提示词工具。
+
+检查 `ParseResult.meta.errors` 与渲染器的 `onError` 回调。`OpenUIError.code` 可区分 `parse-failed`、`missing-required`、`null-required`、`unknown-component`、`excess-args`、`tool-not-found`、`tool-error`、`mcp-error` 等错误。在把完整的模型响应视为有效之前，请先检查是否存在未解析引用以及根组件。
+
+## 类型
+
+本包导出 `Library`、`LibraryDefinition`、`DefinedComponent`、`ComponentRenderer`（一个 Vue `Component`）、`ComponentRenderProps`、`RenderNodeResult`、`ComponentGroup`、`SubComponentOf`、`PromptOptions`、`RendererProps`、`OpenUIContextValue`、`ActionConfig`、`FormValidationContextValue`、`ParsedRule`、`ValidatorFn`，以及 Lang Core 共享的 `ActionEvent`、`ElementNode`、`EvaluationContext`、`McpClientLike`、`OpenUIError`、`ParseResult`、`ToolProvider` 和 `LibraryJSONSchema` 类型。
+
+其他值导出包括 `tagSchemaId`、`BuiltinActionType`、`ToolNotFoundError` 和 `extractToolResult`，均由 Lang Core 重新导出。`extractToolResult` 用于解包 MCP 的 `callTool` 结果：存在 `structuredContent` 时返回它，否则尽可能把文本内容按 JSON 解析后返回；结果为错误时抛出异常。
+
+查看全部[集成](/docs/integrations)。

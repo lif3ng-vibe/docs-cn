@@ -1,0 +1,326 @@
+---
+title: Angular
+description: 了解如何使用 AI SDK 和 Angular 构建你的第一个智能体（agent）。
+---
+
+# Angular Quickstart
+
+AI SDK 是一个功能强大的 TypeScript 库，旨在帮助开发者构建 AI 驱动的应用程序。
+
+在本快速上手教程中，你将使用 Angular 和 Express 后端，构建一个带有流式聊天界面的简单智能体（agent）。在此过程中，你将学习在自己的项目中使用 AI SDK 时必不可少的一系列关键概念与技术。
+
+如果你不熟悉[提示词工程（Prompt Engineering）](/docs/advanced/prompt-engineering)和 [HTTP 流式传输](/docs/foundations/streaming)的概念，可以先选择阅读这两篇文档。
+
+## 前置条件
+
+要完成本快速上手教程，你需要：
+
+- 本地开发机器上已安装 Node.js 24.15+（或 [Angular 支持的其他版本](https://angular.dev/reference/versions)）和 pnpm。
+- 一个 [Vercel AI Gateway](https://vercel.com/ai-gateway) API 密钥。
+
+如果你尚未获取 Vercel AI Gateway API 密钥，可以在 Vercel 网站上[注册](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai&title=Go+to+AI+Gateway)获取。
+
+## 创建你的应用
+
+使用 Angular CLI 创建一个新的 Angular 应用：
+
+<Snippet text="pnpm dlx @angular/cli@latest new my-ai-app --defaults --ssr=false --package-manager=pnpm" />
+
+这会创建一个独立的（standalone）Angular 应用。本指南使用客户端渲染，聊天 API 由一个单独的 Express 服务器提供。
+
+进入新创建的目录：
+
+<Snippet text="cd my-ai-app" />
+
+### 安装依赖
+
+安装 `ai` 和 `@ai-sdk/angular`，即 AI 包和 AI SDK 的 Angular 绑定（bindings）。你还将安装用于后端的 `express`、用于加载环境变量的 `dotenv`，以及用于定义工具输入的 `zod`。
+
+<InstallPackages packages="ai @ai-sdk/angular express dotenv zod" />
+
+安装 TypeScript 运行器与服务器类型定义：
+
+<InstallPackages packages="tsx @types/express @types/node" dev />
+
+<Note>
+  本指南使用 Vercel AI Gateway 提供商，它随 `ai` 包一同提供。你用一个 API
+  密钥即可访问数百个模型，也可以切换到任何其他
+  [AI SDK 提供商](/providers/ai-sdk-providers)。
+</Note>
+
+### 配置你的 AI Gateway API 密钥
+
+在项目根目录创建一个 `.env` 文件：
+
+```env filename=".env"
+AI_GATEWAY_API_KEY=xxxxxxxxx
+```
+
+将 `xxxxxxxxx` 替换为你实际的 Vercel AI Gateway API 密钥。Express 服务器会使用 `dotenv` 加载该文件，而 AI SDK 的 Gateway 提供商会自动读取 `AI_GATEWAY_API_KEY`。请将 API 密钥保存在服务器端，并把 `.env` 加入 `.gitignore`。
+
+## 创建 API 路由
+
+在项目根目录创建 `server.ts`，并添加以下代码：
+
+```ts filename="server.ts"
+import {
+  streamText,
+  type UIMessage,
+  convertToModelMessages,
+  pipeUIMessageStreamToResponse,
+  toUIMessageStream,
+} from 'ai';
+__PROVIDER_IMPORT__;
+import 'dotenv/config';
+import express from 'express';
+
+const app = express();
+app.use(express.json());
+
+app.post('/api/chat', async (req, res) => {
+  const { messages }: { messages: UIMessage[] } = req.body;
+
+  const result = streamText({
+    model: __MODEL__,
+    messages: await convertToModelMessages(messages),
+  });
+
+  await pipeUIMessageStreamToResponse({
+    response: res,
+    stream: toUIMessageStream({ stream: result.stream }),
+  });
+});
+
+app.listen(3000, '127.0.0.1', () => {
+  console.log('Chat API listening on http://127.0.0.1:3000');
+});
+```
+
+该服务器监听 `127.0.0.1`，使开发用 API 保持在你的本机上。这会创建一个 `POST /api/chat` 端点。我们来看看它收到请求时会发生什么：
+
+1. `express.json()` 解析请求体，其中包含对话的 `UIMessage` 对象。
+2. [`convertToModelMessages`](/docs/reference/ai-sdk-ui/convert-to-model-messages) 将这些 UI 消息转换为模型期望的格式。
+3. [`streamText`](/docs/reference/ai-sdk-core/stream-text) 通过 AI Gateway 调用模型。
+4. `toUIMessageStream` 将模型输出转换为 UI 消息流格式，`pipeUIMessageStreamToResponse` 则以服务器发送事件（server-sent events）的形式将其写入 Express 响应。
+
+### 配置开发代理
+
+在项目根目录创建 `proxy.conf.json`：
+
+```json filename="proxy.conf.json"
+{
+  "/api/**": {
+    "target": "http://127.0.0.1:3000"
+  }
+}
+```
+
+当你以该代理配置启动 Angular 时，发往 `/api/chat` 的请求会被转发到 Express 服务器。浏览器可以使用相对路径 `/api/chat`，这也是 AI SDK `Chat` 类的默认端点。
+
+<Note>
+  该代理仅用于本地开发。部署时，请将 `/api/chat` 路由到你的后端，
+  或使用 [`DefaultChatTransport`](/docs/ai-sdk-ui/transport) 配置其他 API URL。
+</Note>
+
+## 选择提供商
+
+AI SDK 通过[第一方](/providers/ai-sdk-providers)、[OpenAI 兼容](/providers/openai-compatible-providers)和[社区](/providers/community-providers)包支持数十个模型提供商。
+
+本快速上手教程使用 [Vercel AI Gateway](https://vercel.com/ai-gateway) 提供商，它是默认的[全局提供商](/docs/ai-sdk-core/provider-management#全局提供商配置)。你可以在服务器的配置中用一个字符串来选择模型：
+
+```ts
+model: __MODEL__;
+```
+
+要直接使用某个提供商，请安装其对应的包并创建一个提供商实例。了解更多关于[提供商管理](/docs/ai-sdk-core/provider-management#全局提供商配置)的信息。
+
+## 接入 UI
+
+`@ai-sdk/angular` 包提供了一个 `Chat` 类，用于管理消息、流式返回响应，并暴露当前请求的状态。其状态由 Angular 信号（signal）支撑，因此模板会随着新内容的到达而更新。
+
+用以下组件替换 `src/app/app.ts`：
+
+```ts filename="src/app/app.ts"
+import { JsonPipe } from '@angular/common';
+import { Component, signal } from '@angular/core';
+import { Chat } from '@ai-sdk/angular';
+
+@Component({
+  selector: 'app-root',
+  imports: [JsonPipe],
+  template: `
+    <main>
+      @for (message of chat.messages; track message.id) {
+        <div>
+          <strong>{{ message.role === 'user' ? 'User' : 'AI' }}:</strong>
+          @for (part of message.parts; track $index) {
+            @if (part.type === 'text') {
+              <p style="white-space: pre-wrap">{{ part.text }}</p>
+            } @else if (part.type.startsWith('tool-')) {
+              <pre>{{ part | json }}</pre>
+            }
+          }
+        </div>
+      }
+
+      @if (chat.status === 'submitted') {
+        <p>Waiting for a response...</p>
+      }
+
+      @if (chat.error; as error) {
+        <p role="alert">{{ error.message }}</p>
+      }
+
+      <form (submit)="sendMessage($event)">
+        <label for="message">Your message</label>
+        <input
+          id="message"
+          #messageInput
+          [value]="input()"
+          (input)="input.set(messageInput.value)"
+        />
+        <button
+          type="submit"
+          [disabled]="
+            chat.status === 'submitted' || chat.status === 'streaming'
+          "
+        >
+          Send
+        </button>
+        @if (chat.status === 'submitted' || chat.status === 'streaming') {
+          <button type="button" (click)="chat.stop()">Stop</button>
+        }
+      </form>
+    </main>
+  `,
+})
+export class App {
+  readonly chat = new Chat({});
+  readonly input = signal('');
+
+  sendMessage(event: Event) {
+    event.preventDefault();
+    const text = this.input().trim();
+
+    if (
+      !text ||
+      this.chat.status === 'submitted' ||
+      this.chat.status === 'streaming'
+    ) {
+      return;
+    }
+
+    this.chat.sendMessage({ text });
+    this.input.set('');
+  }
+}
+```
+
+<Note>
+  较旧的 Angular 项目可能将根组件文件命名为 `app.component.ts`，
+  并将其类命名为 `AppComponent`。如果你使用的是现有项目，请保留原有的
+  文件名和类名，以确保 `src/main.ts` 中的导入继续可用。
+</Note>
+
+该组件创建了一个 `Chat` 实例，并使用其响应式属性：
+
+- `messages` 包含对话内容。每条消息都有一个 `role` 和一个有序的 `parts` 数组。
+- `sendMessage` 将用户消息发送到 `/api/chat`，并把响应流式写入 `messages`。
+- `status` 表示聊天处于就绪、已提交、流式传输中还是错误状态。
+- `error` 包含最近一次请求的错误。
+- `stop` 取消当前的响应。
+
+你可以通过 `chat.messages`、`chat.status` 和 `chat.error` 读取这些属性；底层信号由 `Chat` 类负责管理。输入框则使用一个单独的 Angular 信号，通过 `input()` 读取。
+
+模板会在文本部分到达时将其渲染出来，并使用 Angular 的 `JsonPipe` 显示工具调用与结果——你接下来就会添加工具。
+
+## 运行你的应用
+
+在第一个终端中，从项目根目录启动 Express 后端：
+
+<Snippet text="pnpm exec tsx watch server.ts" />
+
+在第二个终端中，在同一目录下启动 Angular 开发服务器：
+
+<Snippet text="pnpm exec ng serve --proxy-config proxy.conf.json" />
+
+打开 [http://localhost:4200](http://localhost:4200)，输入一条消息，然后观察响应流式传输到聊天界面。
+
+<Note>
+  如果你修改了 `proxy.conf.json`，请重启 Angular 开发服务器，
+  以便其加载新配置。
+</Note>
+
+## 用工具增强你的聊天机器人
+
+[工具](/docs/ai-sdk-core/tools-and-tool-calling)让模型可以请求执行某些操作，例如查询天气。服务器会执行该操作，并将结果返回给模型。
+
+用以下代码替换 `server.ts`，添加一个天气工具：
+
+```ts filename="server.ts"
+import {
+  streamText,
+  type UIMessage,
+  convertToModelMessages,
+  pipeUIMessageStreamToResponse,
+  toUIMessageStream,
+  tool,
+  isStepCount,
+} from 'ai';
+__PROVIDER_IMPORT__;
+import 'dotenv/config';
+import express from 'express';
+import * as z4 from 'zod/v4';
+
+const app = express();
+app.use(express.json());
+
+app.post('/api/chat', async (req, res) => {
+  const { messages }: { messages: UIMessage[] } = req.body;
+
+  const result = streamText({
+    model: __MODEL__,
+    messages: await convertToModelMessages(messages),
+    stopWhen: isStepCount(5),
+    tools: {
+      weather: tool({
+        description: 'Get the weather in a location (fahrenheit)',
+        inputSchema: z4.object({
+          location: z4.string().describe('The location to get the weather for'),
+        }),
+        execute: async ({ location }) => {
+          const temperature = Math.round(Math.random() * (90 - 32) + 32);
+          return { location, temperature };
+        },
+      }),
+    },
+  });
+
+  await pipeUIMessageStreamToResponse({
+    response: res,
+    stream: toUIMessageStream({ stream: result.stream }),
+  });
+});
+
+app.listen(3000, '127.0.0.1', () => {
+  console.log('Chat API listening on http://127.0.0.1:3000');
+});
+```
+
+`weather` 工具包含一个描述（description）、一个输入 schema 和一个 `execute` 函数。模型根据描述决定何时调用该工具，并根据 schema 生成其输入。随后服务器执行该函数并返回其结果。
+
+本例返回的是一个模拟的温度。你可以把该函数替换为对天气 API 的调用，从而返回真实数据。
+
+### 启用多步工具调用
+
+默认情况下，一次生成会在一个步骤之后停止。设置 `stopWhen: isStepCount(5)` 后，模型在收到工具结果后可以继续生成，最多五个步骤。这样它就能利用返回的天气数据来回答最初的问题。
+
+在聊天界面中询问“What's the weather in San Francisco?”。模板会将 `tool-weather` 部分显示为 JSON，随后显示模型的文本响应。无需任何前端改动：`Chat` 类已经能在 UI 消息流中处理工具部分。
+
+## 下一步
+
+你已经构建了一个能够流式返回响应、调用工具并在多步生成中利用工具结果的 Angular 聊天界面。
+
+- 探索 [Angular 示例](https://github.com/vercel/ai/tree/main/examples/angular)，查看聊天、补全和结构化输出的示例。
+- 进一步了解 [AI SDK UI](/docs/ai-sdk-ui/overview) 与[工具和工具调用](/docs/ai-sdk-core/tools-and-tool-calling)。
+- 使用 [transport API](/docs/ai-sdk-ui/transport) 将你的 Angular 前端连接到现有后端。

@@ -15,6 +15,12 @@ icon: "/docs-cn/coolify/images/services/librechat-logo.svg"
 
 LibreChat 是一款可自托管、功能强大且注重隐私的多模型 AI 聊天界面，支持 OpenAI GPT、Anthropic Claude、Azure OpenAI 等众多模型。它提供统一界面来对接各类 AI 服务商，同时让你的对话保持私密、尽在掌控。LibreChat 支持会话分线程、消息编辑、插件集成以及可自定义的预设配置。
 
+## 更新现有部署
+
+Coolify v4.7.9 模板锁定的是一个 LibreChat 开发版镜像，它构建于 2026 年 4 月 2 日的一个 commit，版本新于 v0.8.4、旧于 v0.8.5。请查看你已保存的 **Source Compose（源 Compose 定义）**，并将其中的镜像与 [LibreChat 已发布的安全公告](https://github.com/LibreChat-AI/LibreChat/security/advisories)中的版本进行比对。
+
+请备份 MongoDB，并阅读[上游升级说明](https://github.com/LibreChat-AI/LibreChat/blob/v0.8.9/UPGRADING.md#tenant-index-migration-v087-and-earlier-databases)，包括从 v0.8.7 或更早版本升级到 v0.8.9 时的租户索引迁移。在 **Source Compose** 中设置经审查后确定的目标镜像，然后重新部署，并验证登录和已有会话是否正常。**Pull latest and restart**（拉取最新镜像并重启）只会拉取 Service 中已保存的引用；锁定在某个 commit 上的镜像会一直停留在该 commit，直到你更新它的引用。
+
 ## 相关链接
 
 - [官方网站](https://librechat.ai?utm_source=coolify.io)

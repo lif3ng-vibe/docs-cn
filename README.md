@@ -36,15 +36,26 @@
 | Handy | `handy-docs-cn/` | https://handy.computer/docs | https://github.com/cjpais/handy.computer（快照 `main@6e48765b`；13 篇文档+落地页等 18 页全量，Astro 5.8 原班构建；下载引导统一指官方下载页，非官方中文镜像） | 2026-11-02 |
 | Worktrunk | `worktrunk-docs-cn/` | https://worktrunk.dev/ | https://github.com/max-sixty/worktrunk（快照 `main@5bdb832`，docs/ 工程整拷；15 篇文档 18 页全量，Astro 7.4 + Starlight 0.42 原班构建，base-links 插件免 sed，演示 GIF 自 worktrunk-assets 抓取，非官方中文镜像） | 2026-11-04 |
 | gstack | `gstack-docs-cn/` | https://github.com/garrytan/gstack（上游无 web 文档站） | https://github.com/garrytan/gstack（快照 `main@eaf1701`，README 链接面 35 页自建 Starlight 0.42 站；base-links 挂 Astro 顶层 markdown rehype 免 sed；非官方中文翻译） | 2026-11-06 |
+| gstack · 设计版 | `gstack-site-docs-cn/` | https://github.com/garrytan/gstack（上游无 web 文档站） | https://github.com/garrytan/gstack（与 gstack 默认版**并行对照**的设计版并行站，issue #17 选定方向 A「工程操作手册」：49 页中文内容字节级复用 `gstack-docs-cn/` 不重译，Starlight 0.42 主题层 CSS 变量/字体/首页覆写；base-links 免 sed；试用期并行站，保留与否另行决定） | 2026-12-16 |
 | agent-desktop | `agent-desktop-docs-cn/` | https://agent-browser.dev/desktop | https://github.com/vercel-labs/agent-desktop（快照 `main@b43ac4f6`，apps/docs 工程整拷，geistdocs 2.14 + Next.js 16 静态导出原班构建，38 页全量；pnpm patch 桩 Server Action 与静态搜索，pnpm monorepo 免 sed；非官方中文镜像） | 2026-11-08 |
 | agent-browser | `agent-browser-docs-cn/` | https://agent-browser.dev | https://github.com/vercel-labs/agent-browser（快照 `main@4b0e9f01`，docs 工程整拷，geistdocs 2.7.5 + Next.js 16 静态导出原班构建，38 页 + 首页全量；pnpm patch 静态搜索 mandarin tokenizer，免 sed；非官方中文镜像） | 2026-11-08 |
+| OpenWorker | `openworker-docs-cn/` | https://openworker.com | https://github.com/andrewyng/openworker（快照 `main@83dc779`，docs-site Astro 5 工程整拷；SDK 26 篇 + Desktop 21 篇全量，OW_DOCS_BASE 双产品构建免 sed；营销首页与 Desktop 产品页为闭源静态 HTML 就地翻译镜像；非官方中文镜像） | 2026-12-08 |
 | astryx | `astryx-docs-cn/` | https://astryx.atmeta.com | https://github.com/meta/astryx（快照 `main@9624a0b`，pnpm monorepo 整拷，Next.js 16 + StyleX 原班构建，469 页全量：614 个 .doc.mjs 数据文档 + UI + 博客；静态导出 stub 交换 api/search 与 mcp，NEXT_PUBLIC_DOCS_TARGET=latest 消 Canary 横幅，Node 24；非官方中文镜像） | 2026-11-11 |
 | Herdr | `herdr-docs-cn/` | https://herdr.dev | 站点工程闭源（Cloudflare Pages，公开仓库仅 TUI 文档源码 https://github.com/herdrdev/herdr ；HTML 产物镜像汉化，912 页：15 官方页全译 + 888 画廊页模板汉化，社区卡片描述保留英文；TUI 官方自带中文不镜像、链接改指官方 zh-cn 版；非官方中文镜像） | 2026-11-12 |
 | Diagram Design | `diagram-design-docs-cn/` | https://diagramdesign.dev | https://github.com/cathrynlavery/diagram-design（站点工程闭源、纯手写静态站，公开仓库为技能本体；HTML 产物镜像汉化，480 页：官网 9 页全译 + 官方画廊 /gallery/ 471 页并入——导航层 89 类型按钮英中双语，样张双版本（235 张英文原版零改动 + 235 张 -zh 中文变体 SVG 按词典译、技术名词保留英文），顶部 EN/中文 切换默认中文且保持所选图表与风格；资源全相对路径子路径零改写；非官方中文镜像） | 2026-11-20 |
+| Agentic Awesome Skills | `agentic-awesome-skills-docs-cn/` | https://aaskills.tech | https://github.com/sickn33/agentic-awesome-skills（快照 `8d8669e`；官方站 React SPA 原班工具链入仓重建：docs 30 篇 + 站点页/信息页/专题页全译，目录搜索筛选与 Workbench 交互可用；3873 个技能详情页 UI 汉化、目录正文本保留英文，非官方中文镜像） | 2026-12-20 |
 | CLI-Anything Hub | `cli-anything-docs-cn/` | https://clianything.cc/ | https://github.com/HKUDS/CLI-Anything（快照 `main@34f5195`，站点源为仓库内 `docs/hub/` 手写静态站，Apache-2.0；静态镜像汉化，8 个内容文件：index/docs/demos/index-modern 4 个 HTML 全译（含 84KB 注册表浏览应用的 JS UI 文案：分类/调色板全量中文映射、卡片模板、复制反馈）+ index/pricing.md + llms.txt/llms-full.txt；数据 JSON 与 Agent 发现清单按红线不译，4 个注册表 JSON 本地拷入自包含；资源全相对路径子路径零改写；Agent/harness 不译遵官方 README_CN 口径；非官方中文镜像） | 2026-11-25 |
 | App Store Compliance Playbook | `app-store-compliance-docs-cn/` | https://mjmirza.github.io/app-store-compliance/ | https://github.com/mjmirza/app-store-compliance（快照 `5ee6c45c`，2026-11-25，GitHub Pages 内建 Jekyll（docs/ 源目录 + jekyll-theme-primer），MIT；32 篇 md + llms.txt 全译 125,565 词，上游原班 Jekyll 本地构建静态镜像 site/，CI 纯拷贝零构建；法条编号/数据 JSON/代码一律不译；非官方中文镜像） | 2026-11-25 |
 | AG-UI | `ag-ui-docs-cn/` | https://docs.ag-ui.com | https://github.com/ag-ui-protocol/ag-ui（快照 `ed94ca4a`，docs/ 源目录整拷，Mintlify 原班工具链；导航 116 页全量 + omnara/snippets 共 120 文件全译，规范 1.0 与草案双树、TS/.NET/Python SDK；上游未发布的 dart/go/java/kotlin/ruby/rust SDK 树无导航无内链不译；锚点全站回修后仅存上游自身 2 处坏链；匿名导出无搜索索引（原生搜索死钮，同 Mintlify 导出通病）；非官方中文镜像） | 2026-11-26 |
+| OpenSRE | `opensre-docs-cn/` | https://www.opensre.com/docs/ | https://github.com/Tracer-Cloud/opensre（快照 `d3d0af88`，docs/ 源目录整拷，Mintlify 原班工具链；导航 125 页 + snippets 共 128 文件——127 译，1 示例运维手册资产以其上游 GitHub URL 为引用示例按裁定保持英文，44 孤儿页（daily-updates 日报树、工程文档）无导航无入链不译；跨页锚点三方核对全站回修至 verify CLEAN；匿名导出无搜索索引（原生搜索死钮，同 Mintlify 导出通病）；非官方中文镜像） | 2026-12-01 |
 
+| OpenUI | `openui-docs-cn/` | https://www.openui.com | https://github.com/thesysdev/openui（快照 `main@9230764`，docs/ 子包整拷，上游文档站即此包源码：Next.js 16 + Fumadocs 16 pnpm monorepo 静态导出；docs 119 篇 + blog 12 篇 + 营销页/UI ≈125 文件全译，判断键保留英文、推文按第三方引述保留原文；托管 demo 为外部应用，静态站桩页跳转 demo-unavailable；侧栏 separator 等数据驱动文案需与代码硬编码对齐（docs-navigation.ts）；锚点全站回修 ANCHORS OK；非官方中文镜像） | 2026-12-07 |
+
+| GPUI | `gpui-docs-cn/` | https://gpui.rs/ | https://github.com/zed-industries/gpui（快照 `main@96d5a49`，website/ Astro 7 工程 + 仓库根 docs/ mdBook 章节 + crates/gpui/examples 片段源整拷；文档 20 章 + 社区页/示例模式页 + 落地页与全站 UI 全汉化；章节自定义锚点全保留，DOCS_BASE 免 sed + meta refresh 修复脚本，pagefind 中文搜索，.md 原文端点保留，counter wasm 演示为 gpui.rs 已构建镜像产物；非官方中文镜像） | 2026-12-11 |
+| Context Mode | `context-mode-docs-cn/` | https://contextmode.ai | https://github.com/mksglu/context-mode（网站为闭源服务端渲染静态站，公开仓库为免费 Engine 插件而非网站源码；HTML 产物镜像汉化，136 页全量：sitemap 122 + evidence/benchmarks 附属 14，模板层 nav/footer/dialog 全站一次翻译批量回填，机器面向的每页 .md 副本/llms.txt/JSON 数据保留英文；资源与内链带 /docs-cn/context-mode 前缀（herdr 口径），跨页锚点经 tools/check-links.cjs 全站校验零死链；非官方中文镜像） | 2026-12-16 |
+| Claude Code 最佳实践 | `claude-code-best-practice-docs-cn/` | https://github.com/shanraisshan/claude-code-best-practice（上游无 web 文档站） | https://github.com/shanraisshan/claude-code-best-practice（快照 `cee187ab`，v2.1.348；纯 Markdown 仓库 124 篇 md 自建 Astro 7 + Starlight 0.41 站（issue #20 设计方向 M「手绘速写本」，默认标准可读字体 + 头部「字体：标准/手写」切换）：文档核心 48 篇 + CLAUDE.md + README 全译，changelog 12 篇（2.48MB）与播客/演示逐字稿 9 篇英文收录加未译说明条，附录 `.claude/`/`.codex/` 等工具配置 53 篇围栏原样收录；内链/徽章按 `](/`、`src="/`、`href="/` 三形态根绝对化，CI 三模式 sed 补前缀；非官方中文翻译） | 2026-12-17 |
+
+> OpenUI 子站亦为 pnpm monorepo（docs 子包 = Next.js 16 + Fumadocs 16，上游即 www.openui.com 源码）：`pnpm install → build:packages → docs build`，Next 按 `NEXT_BASE_PATH` 自动加前缀**无需 sed**，canonical/sitemap/llms.txt 由 `NEXT_PUBLIC_SITE_URL` 注入；静态导出后 `export-stubs.mjs` 补 redirects 桩页与 /demo/* 桩页（`NEXT_PUBLIC_DEMOS_DISABLED=1`）；产物在 `docs/out/`（见 CI 的 openui 构建段与其 README）。
 > Nimbus 子站与其他不同：上游是 pnpm monorepo（Astro 7 + 自研框架包），构建走 `pnpm install → 框架包 build → apps/www build`（见 `nimbus-docs-cn/README.md` 与 CI 的 nimbus 构建段）。
 > e2e 子站与其他不同：上游是 Mintlify 站（无本地静态构建可用）——CI 用 MINT_CONFIG 凭据跑 `npx mint export`（云端生成）出纯静态产物，`postprocess-export.mjs` 再对其 HTML 内的根绝对引用加 `/docs-cn/tester-army-e2e/` 前缀（见该子站 README 与 CI 构建段）。
 > OpenShip 子站亦为 pnpm monorepo（fumadocs + Next.js 16 静态导出）：Next 按 `NEXT_BASE_PATH` 自动加前缀，**无需 sed**；canonical/sitemap 由 `NEXT_PUBLIC_SITE_URL` 注入；产物在 `apps/web/out/`（见 CI 的 openship 构建段与其 README）。
@@ -97,6 +108,7 @@ node scripts/build.cjs all            # 全部子站 + 入口页
 | `multi-agent` | 多智能体协作 | `cli-tool` | 命令行工具 |
 | `skills` | 技能与提示词 | `sdk-api` | SDK 与 API |
 | `memory` | 记忆系统 | `unofficial-en` | 非官方英文文档（自动附加） |
+| `rust` | Rust 开发 | `gui-framework` | GUI 框架 |
 | `testing` | 测试 | | |
 | `deployment` | 部署运维 | | |
 | `docs-engineering` | 文档工程 | | |
@@ -144,14 +156,22 @@ docs-cn/
 ├── handy-docs-cn/                      # Handy 中文文档（Astro 5.8 + React + Tailwind 4 原班构建，18 页；下载引导指官方）
 ├── worktrunk-docs-cn/                  # Worktrunk 中文文档（Astro 7.4 + Starlight 0.42 原班构建，18 页；base-links 插件免 sed）
 ├── gstack-docs-cn/                     # gstack 中文文档（自建 Starlight 0.42 站，35 页；base-links 挂顶层 markdown rehype 免 sed）
+├── gstack-site-docs-cn/                # gstack 中文文档 · 设计版（并行对照站，issue #17 方向 A「工程操作手册」；49 页内容复用 gstack-docs-cn，主题层 Starlight 0.42 CSS 变量/字体/首页覆写；base-links 免 sed）
 ├── agent-desktop-docs-cn/              # agent-desktop 中文文档（geistdocs 2.14 + Next.js 16 静态导出，38 页；pnpm patch 桩 Server Action 与静态搜索）
 ├── agent-browser-docs-cn/              # agent-browser 中文文档（geistdocs 2.7.5 + Next.js 16 静态导出，38 页 + 首页；静态搜索 mandarin tokenizer 补丁）
+├── openworker-docs-cn/                 # OpenWorker 中文文档（上游 Astro 5 原班构建，SDK 26 + Desktop 21 + 营销 2 页；OW_DOCS_BASE 双产品构建）
+├── gpui-docs-cn/                       # GPUI 中文文档（上游 Astro 7 原班构建，docs/ mdBook 章节 20 篇 + 落地页汉化）
 ├── astryx-docs-cn/                     # Astryx 设计系统中文文档（Meta 开源；Next.js 16 + StyleX pnpm monorepo，469 页；.doc.mjs 数据驱动内容，静态导出 stub 交换）
 ├── herdr-docs-cn/                      # Herdr 官网中文镜像（闭源 Astro 站 HTML 产物镜像汉化，912 页：官方页全译 + 画廊模板汉化；TUI 链接指官方 zh-cn）
 ├── diagram-design-docs-cn/             # Diagram Design 官网中文镜像（闭源手写静态站 HTML 产物镜像汉化，9 页：首页 + 8 示例页全译；资源相对路径零改写）
+├── agentic-awesome-skills-docs-cn/     # Agentic Awesome Skills 官方站中文镜像（上游 React SPA 原班工具链入仓重建，3924 页构建产物：docs 30 篇 + 站点页全译；目录正文 3873 个 SKILL.md 保留英文，锚点映射与回修工具在 .translation-state/）
 ├── cli-anything-docs-cn/               # CLI-Anything Hub 中文镜像（HKUDS/CLI-Anything 仓库内 docs/hub/ 手写静态站静态镜像汉化，8 个内容文件；资源相对路径零改写，注册表 JSON 本地自包含）
 ├── app-store-compliance-docs-cn/       # App Store Compliance Playbook 中文镜像（GitHub Pages 内建 Jekyll 站：翻译 docs/ markdown 源 + 上游原班 Jekyll 本地构建，32 篇 md + llms.txt）
 ├── ag-ui-docs-cn/                      # AG-UI 协议中文文档（Mintlify 原班构建，117 页 + export+prefix 部署链；锚点映射与回修工具在 .anchor-maps-ag-ui/）
+├── opensre-docs-cn/                    # OpenSRE AI 运维智能体中文文档（Mintlify 原班构建，125 页导航 + snippets + export+prefix 部署链；锚点映射与回修工具在 .anchor-maps-opensre/）
+├── openui-docs-cn/                     # OpenUI 中文文档（上游 docs/ 子包整拷：Next.js 16 + Fumadocs 16 静态导出，docs 119 + blog 12 + 营销页/UI ≈125 文件；锚点映射在 openui-docs-cn/.anchor-maps/）
+├── context-mode-docs-cn/               # Context Mode 官网中文镜像（闭源服务端渲染静态站 HTML 产物镜像汉化，136 页；资源与内链带 /docs-cn/context-mode 前缀；抓站/改写/校验/伺服工具在 tools/）
+├── claude-code-best-practice-docs-cn/  # Claude Code 最佳实践中文版（纯 md 上游自建 Astro 7 + Starlight 0.41，124 篇 md：50 篇中文页 + 21 篇英文收录 + 附录 53 篇原样收录；锚点映射在 .translation-state/anchor-maps/）
 └── docs/                  # 翻译流程的设计文档与实施计划
 ```
 
@@ -220,6 +240,7 @@ npm run build        # dist/ 可直接用 npm run preview 预览
 - Hallmark：https://lif3ng-vibe.github.io/docs-cn/hallmark/
 - AI Hero：https://lif3ng-vibe.github.io/docs-cn/aihero/
 - Agent Skills：https://lif3ng-vibe.github.io/docs-cn/agent-skills/
+- Agentic Awesome Skills：https://lif3ng-vibe.github.io/docs-cn/agentic-awesome-skills/
 - Agency Agents：https://lif3ng-vibe.github.io/docs-cn/agency-agents/
 - Agency Agents（英文镜像）：https://lif3ng-vibe.github.io/docs-cn/agency-agents-en/
 - e2e：https://lif3ng-vibe.github.io/docs-cn/tester-army-e2e/
@@ -231,16 +252,26 @@ npm run build        # dist/ 可直接用 npm run preview 预览
 - Handy：https://lif3ng-vibe.github.io/docs-cn/handy/
 - Worktrunk：https://lif3ng-vibe.github.io/docs-cn/worktrunk/
 - gstack：https://lif3ng-vibe.github.io/docs-cn/gstack/
+- gstack · 设计版：https://lif3ng-vibe.github.io/docs-cn/gstack-site/（与 /docs-cn/gstack/ 并行对照）
 - agent-desktop：https://lif3ng-vibe.github.io/docs-cn/agent-desktop/
 - agent-browser：https://lif3ng-vibe.github.io/docs-cn/agent-browser/
+- OpenWorker：https://lif3ng-vibe.github.io/docs-cn/openworker/
 - astryx：https://lif3ng-vibe.github.io/docs-cn/astryx/
 - Herdr：https://lif3ng-vibe.github.io/docs-cn/herdr/
 - Diagram Design：https://lif3ng-vibe.github.io/docs-cn/diagram-design/
+- OpenUI：https://lif3ng-vibe.github.io/docs-cn/openui/
 - CLI-Anything Hub：https://lif3ng-vibe.github.io/docs-cn/cli-anything/
 - App Store Compliance Playbook：https://lif3ng-vibe.github.io/docs-cn/app-store-compliance/
 - AG-UI：https://lif3ng-vibe.github.io/docs-cn/ag-ui/
+- Context Mode：https://lif3ng-vibe.github.io/docs-cn/context-mode/
+- OpenSRE：https://lif3ng-vibe.github.io/docs-cn/opensre/
+- GPUI：https://lif3ng-vibe.github.io/docs-cn/gpui/
+- Claude Code 最佳实践：https://lif3ng-vibe.github.io/docs-cn/claude-code-best-practice/
 
 > 仓库 Settings → Pages 的 Source 需设为 **GitHub Actions**。
+
+检查源站更新：Actions「检查源站更新」手动 dispatch（site=all 或选单站）；发现更新后可开「更新已收录站点」issue 增量跟进（见下行）。
+增量同步更新：检出变更后开「更新已收录站点」issue（check summary 有一键命令），打 sync label 后 CI 只译变更页并重新上线（>200 页回帖分批；上游删页跟随删除）。
 
 ## 许可
 

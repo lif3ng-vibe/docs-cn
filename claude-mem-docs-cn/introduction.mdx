@@ -1,13 +1,15 @@
 ---
 title: "简介"
-description: "Claude Code 的持久记忆压缩系统"
+description: "你的编码智能体在每个会话之间都会失忆。Claude-Mem 替它记住。"
 ---
 
 # Claude-Mem
 
-**Claude Code 的持久记忆压缩系统**
+**你的编码智能体在每个会话之间都会失忆。Claude-Mem 替它记住。**
 
-Claude-Mem 自动捕获工具使用的观察记录（observation）、生成语义摘要（semantic summary），并将其提供给后续会话，从而在会话之间无缝保留上下文。即使会话结束或重新连接，Claude 也能保持对项目认知的连续性。
+每个新会话，你的智能体都从零开始：重读同样的文件、重问同样的问题，重新踩进你们已经一起修好的坑。
+
+Claude-Mem 会在它旁边运行第二个智能体，在工作过程中记笔记。下一个会话从一份简短的重点索引开始，只在需要时才拉取细节。支持 Claude Code、Codex、Cursor、OpenCode 以及另外 11 个智能体。Copilot CLI、Goose、Roo Code 和 Warp 能检索你的记忆，但不会记录它们的会话。
 
 ## 快速开始
 
@@ -30,7 +32,7 @@ npx claude-mem install
 
 - 🧠 **持久记忆**——上下文跨会话保留
 - 📁 **目录上下文文件**——在项目目录自动生成 `CLAUDE.md`，附活动时间线
-- 🌐 **多语言模式**——支持 28 种语言（西班牙语、中文、法语、日语等）
+- 🌐 **多语言模式**——用 30 种语言书写记忆：英语加其他 29 种（西班牙语、中文、法语、日语等）
 - 🎭 **模式系统**——在不同工作流之间切换（Code、Email Investigation、Chill）
 - 🔍 **MCP 检索工具**——用自然语言查询项目历史
 - 🧠 **知识智能体**——基于观察记录历史构建可检索的"大脑"
@@ -69,7 +71,7 @@ npx claude-mem install
 1. **5 个生命周期 Hook**——SessionStart、UserPromptSubmit、PostToolUse、Summary（Stop）、SessionEnd
 2. **worker 服务**——由 Bun 管理的 Express HTTP API，按用户独占端口运行（默认 `37700 + (uid % 100)`）
 3. **SQLite 数据库**——存储 sessions、observations、summaries，配合 FTS5 检索
-4. **Chroma 向量索引**——可选的基于嵌入的语义检索
+4. **本地向量索引**——可选的基于嵌入的语义检索
 5. **MCP / Skill 检索工具**——用自然语言查询历史上下文
 6. **Web 查看器 UI**——支持 SSE 与无限滚动的实时可视化
 
@@ -77,9 +79,8 @@ npx claude-mem install
 
 ## 系统要求
 
-- **Node.js**：20.0.0 或更高版本
-- **Bun** ≥ 1.0（缺失时由 `npx claude-mem install` 自动安装）
-- **uv**（缺失时自动安装——为 Chroma 提供 Python）
+- **Node.js**：20.x 系列需 20.19 或更高版本，或 22.12 及更高版本
+- **Bun** ≥ 1.2.16（Hook 启动器由 Bun 编译，该步骤依赖它；缺失时由 `npx claude-mem install` 安装）。macOS 27 上经签名的启动器需要 1.4.1 或更新版本。
 - **Claude Code**（或其他受支持的 IDE：Cursor、Windsurf、OpenCode、Codex CLI、Antigravity CLI、OpenClaw）
 - **SQLite 3**——通过 `bun:sqlite` 内置捆绑
 

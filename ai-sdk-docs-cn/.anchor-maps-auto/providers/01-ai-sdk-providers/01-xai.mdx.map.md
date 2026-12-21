@@ -1,6 +1,7 @@
 xAI Grok | xAI Grok | xai-grok
 xAI Grok Provider | xAI Grok 提供商 | xai-grok-提供商
-Setup | 安装 | 安装
+Using AI Gateway | 使用 AI Gateway | 使用-ai-gateway
+Using `@ai-sdk/xai` | 使用 `@ai-sdk/xai` | 使用-ai-sdkxai
 Provider Instance | 提供商实例 | 提供商实例
 Language Models | 语言模型 | 语言模型
 Example | 示例 | 示例
@@ -41,6 +42,9 @@ Basic Image Editing | 基本图像编辑 | 基本图像编辑
 Multi-Image Editing | 多图编辑 | 多图编辑
 Style Transfer | 风格迁移 | 风格迁移
 Image Provider Options | 图像提供商选项 | 图像提供商选项
+Image URLs | 图像 URL | 图像-url
+Storing Images in xAI Files | 在 xAI Files 中存储图像 | 在-xai-files-中存储图像
+Image Provider Metadata | 图像提供商元数据 | 图像提供商元数据
 Image Model Capabilities | 图像模型能力 | 图像模型能力
 Video Models | 视频模型 | 视频模型
 Text-to-Video | 文生视频 | 文生视频

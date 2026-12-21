@@ -64,6 +64,8 @@
 # CDNs where page.request.fetch() falls over. | # 会趴窝的反爬 CDN 场景。
 # Combined. | # 组合使用。
 ### Proxy from environment | ### 从环境变量读取代理
+### Public-only mode | ### 仅公网模式 | 仅公网模式
+# or, for every command in a session or harness: | # 或者，对某个会话或宿主里的每条命令：
 ## Side Panel + sidebar agent | ## Side Panel 与侧边栏 agent
 ### The Terminal pane (the headline) | ### 终端面板（招牌功能）
 ### Activity feed | ### 活动流
@@ -78,7 +80,7 @@
 #   POST <tunnel-url>/connect with setup key → gets a scoped token (24h, single client) | #   POST <tunnel-url>/connect 携带设置密钥 → 获得作用域令牌（24 小时，单客户端）
 #   POST <tunnel-url>/command with token → runs allowed commands | #   POST <tunnel-url>/command 携带令牌 → 运行允许的命令
 ### Dual-listener architecture (v1.6.0.0+) | ### 双监听器架构（v1.6.0.0+）
-### The 26-command tunnel allowlist | ### 隧道 26 命令白名单
+### The 25-command tunnel allowlist | ### 隧道 25 命令白名单
 ### Tunnel denial log | ### 隧道拒绝日志
 ### Tunnel egress receipts (v1.63+) | ### 隧道出站回执（v1.63+）
 ### Tab ownership | ### 标签页所有权

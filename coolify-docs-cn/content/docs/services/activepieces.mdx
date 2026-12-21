@@ -128,7 +128,7 @@ icon: "/docs-cn/coolify/images/services/activepieces-logo.png"
 
 ## ActivePieces 是什么
 
-最友好的开源一体化自动化工具，通过 Typescript 编写的类型安全 pieces 框架实现可扩展设计。
+最友好的开源一体化自动化工具，通过 TypeScript 编写的类型安全 pieces 框架实现可扩展设计。
 
 ## 可视化演示
 
@@ -137,3 +137,13 @@ icon: "/docs-cn/coolify/images/services/activepieces-logo.png"
 <br />
 
 <ZoomImage src="/docs-cn/coolify/images/services/activepieces2.gif" alt="Activepieces 仪表盘" />
+
+## 升级到 Activepieces 0.93
+
+新建的服务使用 Activepieces 0.93.0。已有服务会保留其原有镜像，直到你在 **Configuration > General > Edit Compose File**（配置 > 常规 > 编辑 Compose 文件）中修改它。
+
+- 将 `AP_SANDBOX_RUN_TIME_SECONDS` 重命名为 `AP_FLOW_TIMEOUT_SECONDS`。
+- 将 `AP_MAX_CONCURRENT_JOBS_PER_PROJECT` 重命名为 `AP_DEFAULT_CONCURRENT_JOBS_LIMIT`。默认值为 5。
+- 如需连接私有主机，请设置 `AP_SSRF_ALLOW_LIST`。
+
+参见[官方重大变更说明](https://www.activepieces.com/docs/install/reference/breaking-changes?utm_source=coolify.io)。

@@ -159,7 +159,7 @@ export async function POST(request: Request) {
   } = await request.json();
 
   if (!body.id) {
-    throw new Error('Missing chat id');
+    return new Response('Missing chat ID', { status: 400 });
   }
 
   const chatId = body.id;
@@ -188,6 +188,8 @@ export async function POST(request: Request) {
 ```
 
 在获取会话之前先创建 UI 消息流，可以确保沙箱、引导（bootstrap）以及 harness 启动阶段的失败会作为 UI 错误部分发送，而不是变成通用的 HTTP 错误。`getHarnessErrorMessage` 会保留经过审查、对客户端安全的 harness 消息，并屏蔽未知的服务器错误。
+
+由于该路由传入了 `onError`，它还会格式化由 harness 自行报告的失败宿主工具调用的错误。设置 `redactToolErrors: false` 可以原样发送这些错误文本。详情参见[错误处理](/docs/ai-sdk-ui/chatbot-tool-usage#错误)。
 
 不要直接将 `createAgentUIStreamResponse` 与 `HarnessAgent` 搭配使用，除非你包装该智能体以注入所需的会话。`HarnessAgent.stream()` 在每次调用时都需要 `session`。
 

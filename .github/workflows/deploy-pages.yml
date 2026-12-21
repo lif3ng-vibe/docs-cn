@@ -38,6 +38,7 @@ jobs:
           cache-dependency-path: |
             codegraph-docs-cn/package-lock.json
             orca-docs-cn/package-lock.json
+            claude-code-best-practice-docs-cn/package-lock.json
             mattpocock-skills-docs-cn/package-lock.json
             agency-agents-docs-cn/package-lock.json
             agency-agents-docs-en/package-lock.json
@@ -56,6 +57,10 @@ jobs:
             lightpanda-docs-cn/package-lock.json
             handy-docs-cn/package-lock.json
             worktrunk-docs-cn/package-lock.json
+            opensre-docs-cn/package-lock.json
+            openworker-docs-cn/docs-site/package-lock.json
+            agentic-awesome-skills-docs-cn/package-lock.json
+            agentic-awesome-skills-docs-cn/apps/web-app/package-lock.json
 
       - name: Prepare _site
         run: mkdir -p _site
@@ -186,6 +191,15 @@ jobs:
           mkdir -p _site
           cp -r app-store-compliance-docs-cn/site _site/app-store-compliance
 
+      # context-mode 是闭源服务端渲染静态站（contextmode.ai，无框架无构建；上游公开仓库
+      # mksglu/context-mode 为免费 Engine 插件，非网站源码）。
+      # HTML 产物镜像汉化：产物入库（site/ 资源与内链已带 /docs-cn/context-mode 前缀，
+      # herdr 口径），CI 纯拷贝零构建（同 herdr/diagram-design 先例）。
+      - name: Deploy context-mode-docs-cn from repo
+        run: |
+          mkdir -p _site
+          cp -r context-mode-docs-cn/site _site/context-mode
+
       # ag-ui 是 Mintlify 站（docs.ag-ui.com，源 ag-ui-protocol/ag-ui 仓库 docs/ 目录整拷）。
       # 匿名 npx mintlify export 出静态站（同 claude-mem/pi 先例，mintlify@4.2.992 同版），
       # prefix-dist.mjs 加 /docs-cn/ag-ui 前缀（含水合 assetPrefix 修补 + 删 air-gap 启动器）。
@@ -212,6 +226,30 @@ jobs:
           rm -f export.zip
           node scripts/prefix-dist.mjs
           mv dist ../_site/ag-ui
+
+      # opensre 是 Mintlify 站（www.opensre.com/docs，源 Tracer-Cloud/opensre 仓库 docs/ 目录整拷）。
+      # 匿名 mintlify export + prefix-dist.mjs 加 /docs-cn/opensre 前缀（同 ag-ui/pi 先例）。
+      # 已知限制：匿名导出无搜索索引，站内搜索钮为死钮（Mintlify 导出通病）。
+      - name: Restore opensre-docs-cn dist
+        id: dist-opensre
+        uses: actions/cache@v4
+        with:
+          path: _site/opensre
+          key: dist-opensre-${{ hashFiles('opensre-docs-cn/**') }}
+
+      - name: Build opensre-docs-cn
+        if: steps.dist-opensre.outputs.cache-hit != 'true'
+        working-directory: opensre-docs-cn
+        env:
+          DOCS_BASE: /docs-cn/opensre
+        run: |
+          npm ci
+          rm -rf dist
+          npx mintlify export --disable-openapi
+          mkdir dist && (cd dist && unzip -q ../export.zip -x "export.zip" "Start Docs.bat" "Start Docs.command" "serve.js")
+          rm -f export.zip
+          node scripts/prefix-dist.mjs
+          mv dist ../_site/opensre
 
       - name: Restore codegraph-docs-cn dist
         id: dist-codegraph
@@ -622,6 +660,27 @@ jobs:
           npm run build
           mv dist ../_site/gstack
 
+      # gstack-site 是 gstack 的设计版并行站（issue #17，方向 A「工程操作手册」）：
+      # 内容字节级复用 gstack-docs-cn 译文（页面路径两站一致），主题层 =
+      # Starlight 0.42 CSS 变量/字体/首页覆写；base-links 插件构建期加前缀，CI 不做 sed
+      - name: Restore gstack-site-docs-cn dist
+        id: dist-gstack-site
+        uses: actions/cache@v4
+        with:
+          path: _site/gstack-site
+          key: dist-gstack-site-${{ hashFiles('gstack-site-docs-cn/**') }}
+
+      - name: Build gstack-site-docs-cn
+        if: steps.dist-gstack-site.outputs.cache-hit != 'true'
+        working-directory: gstack-site-docs-cn
+        env:
+          DOCS_SITE: https://lif3ng-vibe.github.io
+          DOCS_BASE: /docs-cn/gstack-site/
+        run: |
+          npm ci
+          npm run build
+          mv dist ../_site/gstack-site
+
       # agent-desktop 是 geistdocs 2.14（fumadocs + Next.js 16 静态导出）pnpm monorepo
       # （上游 vercel-labs/agent-desktop@main b43ac4f6）：basePath /docs-cn/agent-desktop
       # 写死在 next.config.mjs / lib/base-path.ts，链接前缀构建期处理，CI 不加 env、不加 sed；
@@ -697,6 +756,139 @@ jobs:
           pnpm --filter @astryxdesign/docsite build:export
           mv apps/docsite/out ../_site/astryx
 
+      # openui 是 pnpm monorepo，上游 docs/ 子包即 www.openui.com 源码
+      # （Next.js 16 + Fumadocs 16）。与其他站不同，无需 sed：Next 按
+      # NEXT_BASE_PATH 自动给资源与内链加前缀，canonical/sitemap/llms.txt 由
+      # NEXT_PUBLIC_SITE_URL 注入。构建链 = 根 build:packages（依赖链）→
+      # docs build（NEXT_OUTPUT=export 静态导出）→ export-stubs.mjs 补
+      # redirects 桩页与 /demo/* 桩页（NEXT_PUBLIC_DEMOS_DISABLED=1，托管
+      # demo 是外部 Vercel 应用）。产物在 docs/out/。
+      - name: Restore openui-docs-cn dist
+        id: dist-openui
+        uses: actions/cache@v4
+        with:
+          path: _site/openui
+          key: dist-openui-${{ hashFiles('openui-docs-cn/**') }}
+
+      - name: Build openui-docs-cn
+        if: steps.dist-openui.outputs.cache-hit != 'true'
+        working-directory: openui-docs-cn
+        env:
+          NEXT_OUTPUT: export
+          NEXT_BASE_PATH: /docs-cn/openui
+          NEXT_PUBLIC_SITE_URL: https://lif3ng-vibe.github.io/docs-cn/openui
+          NEXT_PUBLIC_DEMOS_DISABLED: "1"
+        run: |
+          corepack enable
+          pnpm install --frozen-lockfile
+          pnpm run build:packages
+          pnpm --filter @openuidev/docs build
+          (cd docs && node scripts/export-stubs.mjs)
+          mv docs/out ../_site/openui
+
+      # openworker 是 andrewyng/openworker 仓库内的 Astro 5 静态站（openworker.com，
+      # 上游快照 main@83dc779，docs-site/ 工程整拷）。双产品构建：SDK 文档与 Desktop 指南
+      # 各自 OW_DOCS_BASE（上游自带 base env 机制，免 sed）；营销首页与 Desktop 产品页为
+      # 闭源静态 HTML 就地翻译镜像（marketing/，资产相对路径）。SourceDrawer 示例源码
+      # JSON 由 scripts/prepare.mjs 从仓库内 harness/examples/quickstart 生成。
+      - name: Restore openworker-docs-cn dist
+        id: dist-openworker
+        uses: actions/cache@v4
+        with:
+          path: _site/openworker
+          key: dist-openworker-${{ hashFiles('openworker-docs-cn/**', '.github/workflows/deploy-pages.yml') }}
+
+      - name: Build openworker-docs-cn
+        if: steps.dist-openworker.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p _site/openworker/docs
+          cd openworker-docs-cn/docs-site
+          npm ci
+          OW_DOCS_PRODUCT=sdk OW_DOCS_BASE=/docs-cn/openworker/docs/sdk npm run build
+          OW_DOCS_PRODUCT=desktop OW_DOCS_BASE=/docs-cn/openworker/docs/desktop npm run desktop:build
+          cd ..
+          mv docs-site/dist ../_site/openworker/docs/sdk
+          mv docs-site/dist-desktop ../_site/openworker/docs/desktop
+          cp marketing/index.html ../_site/openworker/index.html
+          cp -r marketing/desktop ../_site/openworker/desktop
+          cp -r marketing/assets ../_site/openworker/assets
+
+      # gpui 是 zed-industries/gpui 仓库内的 Astro 7 静态站（gpui.rs，上游快照
+      # main@96d5a49；website/ 工程 + 仓库根 docs/ mdBook 章节 + crates/gpui/examples
+      # 的 {{#include}} 展开源码，三者在 gpui-docs-cn/ 内保持上游相对布局）。
+      # pnpm 单包；内链前缀由 baseHref 机制免 sed 注入，redirect meta refresh 由
+      # fix-redirect-base.mjs 补前缀（已挂进 build）；counter wasm 演示为入库的
+      # gpui.rs 已构建镜像产物；pagefind 搜索。注意：改 src/lib/*.mjs 后本地重建
+      # 须清 node_modules/.astro（Astro 缓存渲染后的 Markdown，缓存键不含 lib）。
+      - name: Restore gpui-docs-cn dist
+        id: dist-gpui
+        uses: actions/cache@v4
+        with:
+          path: _site/gpui
+          key: dist-gpui-${{ hashFiles('gpui-docs-cn/**', '.github/workflows/deploy-pages.yml') }}
+
+      - name: Build gpui-docs-cn
+        if: steps.dist-gpui.outputs.cache-hit != 'true'
+        working-directory: gpui-docs-cn/website
+        env:
+          DOCS_SITE: https://lif3ng-vibe.github.io
+          DOCS_BASE: /docs-cn/gpui/
+        run: |
+          npm i -g pnpm@10.12.1
+          pnpm install --frozen-lockfile
+          pnpm build
+          mv dist ../../_site/gpui
+
+      # claude-code-best-practice 是纯 Markdown 上游仓库自建的 Astro 7 + Starlight 0.41 站
+      # （shanraisshan/claude-code-best-practice@cee187ab，v2.1.348，issue #20）：标准变体。
+      # authored 内链与徽章/图片按 ](/ 、src="/ 、href="/ 三种形态根绝对化（README 的
+      # HTML 徽章行是 src/href 形态，](/ 一种 sed 盖不住），CI 三模式统一补 base 前缀。
+      - name: Restore claude-code-best-practice-docs-cn dist
+        id: dist-claude-code-best-practice
+        uses: actions/cache@v4
+        with:
+          path: _site/claude-code-best-practice
+          key: dist-claude-code-best-practice-${{ hashFiles('claude-code-best-practice-docs-cn/**') }}
+
+      - name: Build claude-code-best-practice-docs-cn
+        if: steps.dist-claude-code-best-practice.outputs.cache-hit != 'true'
+        working-directory: claude-code-best-practice-docs-cn
+        env:
+          DOCS_BASE: /docs-cn/claude-code-best-practice/
+        run: |
+          find src/content/docs -name '*.md' -exec sed -i 's|\](/|\](/docs-cn/claude-code-best-practice/|g; s|src="/|src="/docs-cn/claude-code-best-practice/|g; s|href="/|href="/docs-cn/claude-code-best-practice/|g' {} +
+          npm ci
+          npm run build
+          mv dist ../_site/claude-code-best-practice
+
+      # agentic-awesome-skills 是上游 sickn33/agentic-awesome-skills 的官方站 aaskills.tech
+      # （React 19 SPA + 3924 页全量预渲染，站点工程 apps/web-app 在上游仓库内）。
+      # 原班工具链入仓重建：汉化改内容源（docs/users md、UI 文案、页面数据 JSON），
+      # CI 用 VITE_BASE_PATH + SEO_SITE_URL 原班构建；setup_web 把 skills_index.json
+      # 与 3873 个 SKILL.md 装进 apps/web-app/public/（构建时进 dist，供技能详情页
+      # 运行时 fetch 正文）。技能目录正文本保留英文（上游第三方技能定义，先例同
+      # herdr/diagram-design：官方页全译、目录样张保英文）。
+      - name: Restore agentic-awesome-skills-docs-cn dist
+        id: dist-agentic-awesome-skills
+        uses: actions/cache@v4
+        with:
+          path: _site/agentic-awesome-skills
+          key: dist-agentic-awesome-skills-${{ hashFiles('agentic-awesome-skills-docs-cn/**') }}
+
+      - name: Build agentic-awesome-skills-docs-cn
+        if: steps.dist-agentic-awesome-skills.outputs.cache-hit != 'true'
+        working-directory: agentic-awesome-skills-docs-cn
+        env:
+          VITE_BASE_PATH: /docs-cn/agentic-awesome-skills/
+          SEO_SITE_URL: https://lif3ng-vibe.github.io/docs-cn/agentic-awesome-skills
+        run: |
+          npm ci --ignore-scripts
+          node tools/scripts/setup_web.js
+          npm --prefix apps/web-app ci --ignore-scripts
+          (cd apps/web-app && npm run build)
+          mkdir -p ../_site
+          mv apps/web-app/dist ../_site/agentic-awesome-skills
+
       - name: Assemble Pages artifact
         run: |
           # 入口页由 sites.json 生成（加新站点改 sites.json 即可）；
@@ -750,6 +942,10 @@ jobs:
           echo '| gstack | ${{ steps.dist-gstack.outputs.cache-hit == 'true' }} |'
           echo '| agent-desktop | ${{ steps.dist-agent-desktop.outputs.cache-hit == 'true' }} |'
           echo '| agent-browser | ${{ steps.dist-agent-browser.outputs.cache-hit == 'true' }} |'
+          echo '| openui | ${{ steps.dist-openui.outputs.cache-hit == 'true' }} |'
+          echo '| openworker | ${{ steps.dist-openworker.outputs.cache-hit == 'true' }} |'
+          echo '| gpui | ${{ steps.dist-gpui.outputs.cache-hit == 'true' }} |'
+          echo '| claude-code-best-practice | ${{ steps.dist-claude-code-best-practice.outputs.cache-hit == 'true' }} |'
           } >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-pages-artifact@v3
@@ -763,8 +959,13 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # Pages 服务端的文件同步（syncing_files）对 2GB+ 站点会超过 action 默认的 10 分钟
+      # 上限：2026-12-11 gpui 上线连续两次仍在 syncing_files 就被超时取消。放宽到 30 分钟，
+      # 慢但在推进的同步不再被掐断（真卡死时也以此封顶，不无限占 pages 并发组）。
       - id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          timeout: 1800000
 
   # hub 部署成功后指名触发各分仓构建：sibling 只放通用 CI（无内容），构建时
   # checkout 本仓 @inputs.ref 按分仓定档分站构建。依赖 fine-grained PAT

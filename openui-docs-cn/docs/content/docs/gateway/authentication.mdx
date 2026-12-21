@@ -1,0 +1,104 @@
+---
+title: 身份验证
+description: 对服务端生成以及浏览器对网关会话的受限访问进行身份验证。
+---
+
+网关应用使用两种信任边界不同的凭据类型。推理 API 密钥用于验证来自你后端的请求，绝不能暴露给浏览器。前端令牌则是限定于特定用户的短期凭据，允许浏览器直接访问该用户的会话。
+
+## 推理 API 密钥
+
+在 [Thesys Console](https://console.thesys.dev/keys) 中创建推理 API 密钥，并以 `THESYS_API_KEY` 的形式存放在你的服务端环境中。
+
+服务端请求使用 Bearer 令牌进行验证：
+
+```http
+Authorization: Bearer $THESYS_API_KEY
+```
+
+推理 API 密钥用于 Responses、Chat Completions、Conversations 操作以及签发前端令牌。绝不要把它打包进客户端代码或发送到浏览器。
+
+```ts
+import OpenAI from "openai";
+
+export const gateway = new OpenAI({
+  apiKey: process.env.THESYS_API_KEY,
+  baseURL: "https://api.thesys.dev/v1",
+});
+```
+
+## 前端令牌
+
+需要直接从浏览器访问持久化会话的应用，应使用短期的前端令牌。每个令牌都限定于特定用户，因此你的后端在签发时必须提供 `user_id`。
+
+<Mermaid
+  chart={`
+sequenceDiagram
+    participant Browser
+    participant App as Application backend
+    participant Gateway as OpenUI Gateway
+
+    Browser->>App: Request frontend token
+    App->>Gateway: Mint token with inference API key
+    Gateway-->>App: Short-lived scoped token
+    App-->>Browser: Frontend token
+    Browser->>Gateway: Read allowed conversations
+
+`}
+/>
+
+### 签发前端令牌
+
+使用推理 API 密钥从你的后端签发令牌：
+
+```ts tab="@openuidev/server" tab-group="mint-token"
+import { OpenUIClient } from "@openuidev/server";
+
+const openui = new OpenUIClient(); // reads THESYS_API_KEY
+
+const { token, expires_at } = await openui.createFrontendToken({ userId }, { signal });
+```
+
+```ts tab="HTTP" tab-group="mint-token"
+const response = await fetch("https://api.thesys.dev/v1/frontend-tokens", {
+  method: "POST",
+  headers: {
+    Authorization: `Bearer ${process.env.THESYS_API_KEY}`,
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({ user_id: userId }),
+  cache: "no-store",
+  signal,
+});
+
+if (!response.ok) {
+  throw new Error("Failed to create a frontend token");
+}
+
+const { token, expires_at } = await response.json();
+```
+
+`userId` 应从已通过验证的服务端会话中派生。不要直接从浏览器接受该值，因为由此生成的令牌会授予对该用户会话的访问权限。
+
+将短期的 `token` 返回给浏览器。绝不要返回 `THESYS_API_KEY`。
+
+### 在浏览器中调用 Conversations API
+
+前端令牌允许浏览器直接调用 [Conversations API](/docs/gateway/api/conversations)：
+
+```ts title="client.ts"
+const response = await fetch("https://api.thesys.dev/v1/conversations", {
+  headers: {
+    "x-thesys-frontend-token": frontendToken,
+  },
+});
+
+const conversations = await response.json();
+```
+
+前端令牌只用于 Conversations 端点。令牌过期后，请向你的后端请求新令牌。
+
+### 从你的服务端访问用户会话
+
+你的服务端读写某个用户的会话时并不需要前端令牌。使用 API 密钥时，[`openui.conversations`](/docs/gateway/conversations-from-server) 可以读取你组织内的任意会话，因此在使用来自浏览器的会话 id 之前，请先确认其 `userId` 就是当前登录的用户。
+
+继续阅读 [Conversations API](/docs/gateway/api/conversations)，了解使用这些凭据的存储端点。

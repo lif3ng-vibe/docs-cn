@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="is-agentic-site-type" content="content">
+<title>编码智能体为什么用掉这么多 token，又该怎么省 — Context Mode</title>
+<meta name="description" content="智能体的 token 去了哪里：工具输出、工具 schema 与缓存重写；Context Mode 折叠什么、绝不碰什么，以及低 10% 到 64% 的成本。">
+<link rel="canonical" href="https://contextmode.ai/docs/how-saving-works">
+<link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/docs/how-saving-works.md" title="Why coding agents use so many tokens — Context Mode (Markdown)">
+<link rel="describedby" href="/docs-cn/context-mode/llms.txt">
+<link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Context Mode">
+<meta property="og:title" content="编码智能体为什么用掉这么多 token，又该怎么省 — Context Mode">
+<meta property="og:description" content="智能体的 token 去了哪里：工具输出、工具 schema 与缓存重写；Context Mode 折叠什么、绝不碰什么，以及低 10% 到 64% 的成本。">
+<meta property="og:url" content="https://contextmode.ai/docs/how-saving-works">
+<meta property="og:image" content="https://contextmode.ai/og/pages/docs-how-saving-works.png">
+<meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/docs-how-saving-works.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="文档 · 节省：编码智能体为什么用掉这么多 token。">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@contextmode">
+<meta name="twitter:title" content="编码智能体为什么用掉这么多 token，又该怎么省 — Context Mode">
+<meta name="twitter:description" content="智能体的 token 去了哪里：工具输出、工具 schema 与缓存重写；Context Mode 折叠什么、绝不碰什么，以及低 10% 到 64% 的成本。">
+<meta name="twitter:image" content="https://contextmode.ai/og/pages/docs-how-saving-works.png">
+<meta name="twitter:image:alt" content="文档 · 节省：编码智能体为什么用掉这么多 token。">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"TechArticle","@id":"https://contextmode.ai/docs/how-saving-works#article","headline":"Why coding agents use so many tokens","description":"Where an agent's tokens go: tool output, tool schemas and cache rewrites. What Context Mode folds, what it never touches, and 10 to 64% lower cost.","url":"https://contextmode.ai/docs/how-saving-works","mainEntityOfPage":"https://contextmode.ai/docs/how-saving-works","inLanguage":"en","image":"https://contextmode.ai/og/pages/docs-how-saving-works.png","author":{"@id":"https://contextmode.ai/#organization"},"publisher":{"@id":"https://contextmode.ai/#organization"},"isPartOf":{"@id":"https://contextmode.ai/#website"}},{"@type":"BreadcrumbList","@id":"https://contextmode.ai/docs/how-saving-works#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://contextmode.ai/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://contextmode.ai/docs"},{"@type":"ListItem","position":3,"name":"How saving works","item":"https://contextmode.ai/docs/how-saving-works"}]}]}</script>
+<link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
+<link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/docs-cn/context-mode/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/docs-cn/context-mode/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/docs-cn/context-mode/site.webmanifest">
+<meta name="theme-color" content="#1a56db">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=IBM+Plex+Sans:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/docs-cn/context-mode/styles/brand.css?v=4c5430e4dd62a1ad">
+<link rel="stylesheet" href="/docs-cn/context-mode/styles/docs.css?v=4c5430e4dd62a1ad">
+</head>
+<body>
+<nav class="topnav">
+  <div class="wrap topnav-inner">
+    <a href="/docs-cn/context-mode/" class="topnav-brand" aria-label="Context Mode 首页">Context Mode<span class="cursor"></span></a>
+    <div class="topnav-menu">
+      <div class="dropdown">
+        <button class="topnav-item" aria-haspopup="true" aria-expanded="false">产品 <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        <div class="dropdown-menu products-menu">
+          <div class="pm-col">
+            <div class="dropdown-label">节省</div>
+            <a href="/docs-cn/context-mode/context-saving" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 4h10M3 8h6M3 12h3"/></svg></span><span><div class="dropdown-item-title">上下文节省</div><div class="dropdown-item-desc">工具输出在模型读取之前先行折叠</div></span></a>
+            <a href="/docs-cn/context-mode/code-mode" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 4L2 8l4 4M10 4l4 4-4 4"/></svg></span><span><div class="dropdown-item-title">代码模式</div><div class="dropdown-item-desc">由脚本读取数据，只有答案回到上下文</div></span></a>
+            <a href="/docs-cn/context-mode/active-context" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M9 3v10"/></svg></span><span><div class="dropdown-item-title">活动上下文</div><div class="dropdown-item-desc">每条线程 200K、500K 或 1M 历史</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">记忆</div>
+            <a href="/docs-cn/context-mode/recall" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 3v5l3 2"/><circle cx="8" cy="8" r="6"/></svg></span><span><div class="dropdown-item-title">召回</div><div class="dropdown-item-desc">保留每一步的长会话</div></span></a>
+            <a href="/docs-cn/context-mode/memory" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><ellipse cx="8" cy="4" rx="5" ry="2"/><path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/></svg></span><span><div class="dropdown-item-title">记忆</div><div class="dropdown-item-desc">智能体学到的事实，以双时钟保管</div></span></a>
+            <a href="/docs-cn/context-mode/skills" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2l1.8 3.7 4 .6-2.9 2.8.7 4L8 11.2 4.4 13.1l.7-4L2.2 6.3l4-.6z"/></svg></span><span><div class="dropdown-item-title">技能</div><div class="dropdown-item-desc">合适的技能，在任务需要时加载</div></span></a>
+            <a href="/docs-cn/context-mode/search" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg></span><span><div class="dropdown-item-title">搜索</div><div class="dropdown-item-desc">每条提示、命令与输出，皆可检索</div></span></a>
+            <a href="/docs-cn/context-mode/session-resume" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="3" width="8" height="6" rx="1"/><rect x="6.5" y="7" width="8" height="6" rx="1"/></svg></span><span><div class="dropdown-item-title">会话续接</div><div class="dropdown-item-desc">从停下的地方继续，换一台机器也行</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">控制</div>
+            <a href="/docs-cn/context-mode/protect" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1.8l5 2v4c0 3-2.2 5.3-5 6.4C5.2 13.1 3 10.8 3 7.8v-4z"/></svg></span><span><div class="dropdown-item-title">保护</div><div class="dropdown-item-desc">约束智能体可读、可运行、可访问的规则</div></span></a>
+            <a href="/docs-cn/context-mode/instructions" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/></svg></span><span><div class="dropdown-item-title">指令</div><div class="dropdown-item-desc">一次写定的常设指令</div></span></a>
+          </div>
+          <div class="pm-col pm-side">
+            <a href="/docs-cn/context-mode/" class="dropdown-item pm-product"><span><div class="dropdown-item-title">Context Mode Gateway</div><div class="dropdown-item-desc">编码智能体与模型<span class="badge-mini">平台</span>之间的统一端点</div></span></a>
+            <div class="dropdown-label">更多产品</div>
+            <a href="/docs-cn/context-mode/engine" class="dropdown-item"><span><div class="dropdown-item-title">Context Mode Engine</div><div class="dropdown-item-desc">免费插件：在你机器上的沙箱与索引，支持十一个编码智能体</div></span></a>
+          </div>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="topnav-item" aria-haspopup="true" aria-expanded="false">解决方案 <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        <div class="dropdown-menu solutions-menu">
+          <div class="pm-col">
+            <div class="dropdown-label">按目标</div>
+            <a href="/docs-cn/context-mode/solutions/cut-agent-spend" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2v12M11 4.5H6.5a2 2 0 000 4h3a2 2 0 010 4H5"/></svg></span><span><div class="dropdown-item-title">削减智能体开销</div><div class="dropdown-item-desc">一次会话的 token 去向</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/secure-coding-agents" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1.8l5 2v4c0 3-2.2 5.3-5 6.4C5.2 13.1 3 10.8 3 7.8v-4z"/><path d="M6 8l1.5 1.5L10.5 6.5"/></svg></span><span><div class="dropdown-item-title">智能体防护栏</div><div class="dropdown-item-desc">在风险调用运行之前将其拦下的规则</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/long-sessions" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 4.5V8l2.5 1.5"/><circle cx="8" cy="8" r="6"/></svg></span><span><div class="dropdown-item-title">长会话</div><div class="dropdown-item-desc">一整天装进一条会话</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/shared-context" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="5.5" cy="8" r="3.5"/><circle cx="10.5" cy="8" r="3.5"/></svg></span><span><div class="dropdown-item-title">共享上下文</div><div class="dropdown-item-desc">你自己的记忆，在每条会话、每台机器上都在</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/team-standards" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 4h10M3 8h10M3 12h6"/><path d="M11 11.5l1.2 1.2L14.5 10"/></svg></span><span><div class="dropdown-item-title">团队规范</div><div class="dropdown-item-desc">团队保护规则。技能仍归各开发者自有</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/agent-visibility" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/></svg></span><span><div class="dropdown-item-title">智能体可见性</div><div class="dropdown-item-desc">智能体运行了什么、拦下了什么、花了多少</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/ci" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 4.5l3 3.5-3 3.5M8 12h5"/></svg></span><span><div class="dropdown-item-title">无头 CI</div><div class="dropdown-item-desc">你的智能体进 CI，只要两行环境变量</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">按团队</div>
+            <a href="/docs-cn/context-mode/solutions/developers" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 4L2 8l4 4M10 4l4 4-4 4"/></svg></span><span><div class="dropdown-item-title">开发者</div><div class="dropdown-item-desc">记得你项目的智能体</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/startups" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 13.5l4-5 3 3 4-7"/><path d="M10.5 4.5h3v3"/></svg></span><span><div class="dropdown-item-title">创业团队</div><div class="dropdown-item-desc">一张账单，一套策略</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/platform-teams" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2l6 3-6 3-6-3z"/><path d="M2 8l6 3 6-3M2 11l6 3 6-3"/></svg></span><span><div class="dropdown-item-title">平台团队</div><div class="dropdown-item-desc">每台机器一条命令，用脚本核验</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/security-teams" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2"/></svg></span><span><div class="dropdown-item-title">安全团队</div><div class="dropdown-item-desc">网关上的一条智能体策略，附审计日志</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/engineering-leaders" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 13.5h11"/><path d="M4.5 11V8M8 11V4.5M11.5 11V6.5"/></svg></span><span><div class="dropdown-item-title">工程负责人</div><div class="dropdown-item-desc">看见并掌控全团队的智能体开销</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/enterprise" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="2.5" width="10" height="11.5" rx="1"/><path d="M6 5.5h1M9 5.5h1M6 8.5h1M9 8.5h1M7 14v-2.5h2V14"/></svg></span><span><div class="dropdown-item-title">大型团队</div><div class="dropdown-item-desc">Standard 之上的年度合约</div></span></a>
+          </div>
+          <div class="sm-feat">
+            <a href="/docs-cn/context-mode/protect" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1.8l5 2v4c0 3-2.2 5.3-5 6.4C5.2 13.1 3 10.8 3 7.8v-4z"/></svg></span><span><div class="dropdown-item-title">团队版保护</div><div class="dropdown-item-desc">每个智能体同一套策略</div></span></a>
+            <span class="sm-links"><a href="/docs-cn/context-mode/use-cases" class="sm-all">浏览 18 个用例 <span aria-hidden="true">→</span></a><a href="/docs-cn/context-mode/solutions" class="sm-all">全部解决方案 <span aria-hidden="true">→</span></a></span>
+          </div>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="topnav-item" aria-haspopup="true" aria-expanded="false">资源 <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        <div class="dropdown-menu resources-menu">
+          <div class="pm-col">
+            <div class="dropdown-label">学习</div>
+            <a href="/docs-cn/context-mode/docs/quick-start" class="dropdown-item"><span><div class="dropdown-item-title">快速开始</div><div class="dropdown-item-desc">一条命令接好你的智能体</div></span></a>
+            <a href="/docs-cn/context-mode/docs/cli" class="dropdown-item"><span><div class="dropdown-item-title">CLI</div><div class="dropdown-item-desc">每条命令及其写入内容</div></span></a>
+            <a href="/docs-cn/context-mode/use-cases" class="dropdown-item"><span><div class="dropdown-item-title">用例</div><div class="dropdown-item-desc">每页一个智能体问题，附解法</div></span></a>
+            <a href="/docs-cn/context-mode/blog" class="dropdown-item"><span><div class="dropdown-item-title">博客</div><div class="dropdown-item-desc">Context Mode 如何构建，改了什么</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">实证</div>
+            <a href="/docs-cn/context-mode/docs/benchmarks" class="dropdown-item"><span><div class="dropdown-item-title">基准测试</div><div class="dropdown-item-desc">与 Claude Code 直连的配对运行对比</div></span></a>
+            <a href="/docs-cn/context-mode/docs/how-saving-works" class="dropdown-item"><span><div class="dropdown-item-title">节省原理</div><div class="dropdown-item-desc">token 去了哪里，Context Mode 折叠了什么</div></span></a>
+            <a href="/docs-cn/context-mode/docs/landscape" class="dropdown-item"><span><div class="dropdown-item-title">生态格局</div><div class="dropdown-item-desc">网关与智能体防火墙格局中的 Context Mode</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">社区</div>
+            <a href="https://github.com/mksglu/context-mode" class="dropdown-item"><span><div class="dropdown-item-title">GitHub</div><div class="dropdown-item-desc">Context Mode Engine、issue 与发布</div></span></a>
+            <a href="mailto:sales@context-mode.com" class="dropdown-item"><span><div class="dropdown-item-title">联系销售</div><div class="dropdown-item-desc">sales@context-mode.com</div></span></a>
+            <a href="/docs-cn/context-mode/partners" class="dropdown-item"><span><div class="dropdown-item-title">合作伙伴计划</div><div class="dropdown-item-desc">向团队销售 Context Mode，按单分成</div></span></a>
+            <a href="/docs-cn/context-mode/llms.txt" class="dropdown-item"><span><div class="dropdown-item-title">llms.txt</div><div class="dropdown-item-desc">每页皆有 Markdown 版，供 AI 智能体使用</div></span></a>
+            <a href="https://status.contextmode.ai" class="dropdown-item"><span><div class="dropdown-item-title">状态</div><div class="dropdown-item-desc">每个组件的实时在线率</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">开源</div>
+            <a href="/docs-cn/context-mode/open-source/resources" class="dropdown-item"><span><div class="dropdown-item-title">免费插件资源</div><div class="dropdown-item-desc">指南、数据、源码与 Discord</div></span></a>
+            <a href="/docs-cn/context-mode/use-cases#open-source" class="dropdown-item"><span><div class="dropdown-item-title">免费插件用例</div><div class="dropdown-item-desc">测试日志、issue 分诊、文档调研</div></span></a>
+            <a href="/docs-cn/context-mode/engine" class="dropdown-item"><span><div class="dropdown-item-title">免费插件</div><div class="dropdown-item-desc">跑在你的智能体里、你的机器上</div></span></a>
+          </div>
+        </div>
+      </div>
+      <a href="/docs-cn/context-mode/engine" class="topnav-item">开源</a>
+      <a href="/docs-cn/context-mode/docs" class="topnav-item">文档</a>
+      <a href="/docs-cn/context-mode/pricing" class="topnav-item">定价</a>
+    </div>
+    <div class="topnav-cta">
+      <a href="https://console.contextmode.ai/app" class="btn btn-ghost">登录</a>
+      <a href="https://console.contextmode.ai/login" class="btn btn-primary" data-cta="nav">免费开始</a>
+    </div>
+    <details class="topnav-mob">
+      <summary aria-label="菜单"><svg class="i-menu" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14"/></svg><svg class="i-close" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg></summary>
+      <div class="topnav-mob-panel">
+        <div class="mob-cta"><a href="https://console.contextmode.ai/app">登录</a><a class="pri" href="https://console.contextmode.ai/login" data-cta="nav-mobile">免费开始</a></div>
+        <details class="mob-acc">
+          <summary>产品 <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></summary>
+          <p class="mob-h">节省</p>
+          <a href="/docs-cn/context-mode/context-saving">上下文节省</a>
+          <a href="/docs-cn/context-mode/code-mode">代码模式</a>
+          <a href="/docs-cn/context-mode/active-context">活动上下文</a>
+          <p class="mob-h">记忆</p>
+          <a href="/docs-cn/context-mode/recall">召回</a>
+          <a href="/docs-cn/context-mode/memory">记忆</a>
+          <a href="/docs-cn/context-mode/skills">技能</a>
+          <a href="/docs-cn/context-mode/search">搜索</a>
+          <a href="/docs-cn/context-mode/session-resume">会话续接</a>
+          <p class="mob-h">控制</p>
+          <a href="/docs-cn/context-mode/protect">保护</a>
+          <a href="/docs-cn/context-mode/instructions">指令</a>
+          <p class="mob-h">产品</p>
+          <a href="/docs-cn/context-mode/">Context Mode</a>
+          <a href="/docs-cn/context-mode/engine">Context Mode Engine</a>
+        </details>
+        <details class="mob-acc">
+          <summary>解决方案 <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></summary>
+          <p class="mob-h">按目标</p>
+          <a href="/docs-cn/context-mode/solutions/cut-agent-spend">削减智能体开销</a>
+          <a href="/docs-cn/context-mode/solutions/secure-coding-agents">智能体防护栏</a>
+          <a href="/docs-cn/context-mode/solutions/long-sessions">长会话</a>
+          <a href="/docs-cn/context-mode/solutions/shared-context">共享上下文</a>
+          <a href="/docs-cn/context-mode/solutions/team-standards">团队规范</a>
+          <a href="/docs-cn/context-mode/solutions/agent-visibility">智能体可见性</a>
+          <a href="/docs-cn/context-mode/solutions/ci">无头 CI</a>
+          <p class="mob-h">按团队</p>
+          <a href="/docs-cn/context-mode/solutions/developers">开发者</a>
+          <a href="/docs-cn/context-mode/solutions/startups">创业团队</a>
+          <a href="/docs-cn/context-mode/solutions/platform-teams">平台团队</a>
+          <a href="/docs-cn/context-mode/solutions/security-teams">安全团队</a>
+          <a href="/docs-cn/context-mode/solutions/engineering-leaders">工程负责人</a>
+          <a href="/docs-cn/context-mode/solutions/enterprise">大型团队</a>
+          <a href="/docs-cn/context-mode/use-cases">浏览 18 个用例</a>
+          <a href="/docs-cn/context-mode/solutions">全部解决方案</a>
+        </details>
+        <details class="mob-acc">
+          <summary>资源 <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></summary>
+          <a href="/docs-cn/context-mode/docs/quick-start">快速开始</a>
+          <a href="/docs-cn/context-mode/docs/cli">CLI</a>
+          <a href="/docs-cn/context-mode/use-cases">用例</a>
+          <a href="/docs-cn/context-mode/blog">博客</a>
+          <a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a>
+          <a href="/docs-cn/context-mode/docs/how-saving-works">节省原理</a>
+          <a href="/docs-cn/context-mode/docs/landscape">生态格局</a>
+          <a href="https://github.com/mksglu/context-mode">GitHub</a>
+          <a href="mailto:sales@context-mode.com">联系销售</a>
+          <a href="/docs-cn/context-mode/partners">合作伙伴计划</a>
+          <a href="/docs-cn/context-mode/llms.txt">llms.txt</a>
+          <a href="https://status.contextmode.ai">状态</a>
+        </details>
+        <a href="/docs-cn/context-mode/engine">开源</a>
+        <a href="/docs-cn/context-mode/docs">文档</a>
+        <a href="/docs-cn/context-mode/pricing">定价</a>
+      </div>
+    </details>
+  </div>
+</nav>
+<main class="wrap doc-grid doc-toc-grid"><nav class="doc-side" aria-label="文档"><p class="section-num doc-group">开始使用</p><a href="/docs-cn/context-mode/docs">这是什么</a><a href="/docs-cn/context-mode/docs/quick-start">快速开始</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><a href="/docs-cn/context-mode/docs/ci">无头 CI</a><p class="section-num doc-group">节省 token</p><a href="/docs-cn/context-mode/docs/how-saving-works" aria-current="page">节省原理</a><a class="sub" href="/docs-cn/context-mode/docs/how-saving-works#概述">概述</a><a class="sub" href="/docs-cn/context-mode/docs/how-saving-works#编码智能体为什么用掉这么多-token">token 去向</a><a class="sub" href="/docs-cn/context-mode/docs/how-saving-works#工作原理">工作原理</a><a class="sub" href="/docs-cn/context-mode/docs/how-saving-works#代码模式">代码模式详解</a><a class="sub" href="/docs-cn/context-mode/docs/how-saving-works#与其他方案对比">其他方案</a><a class="sub" href="/docs-cn/context-mode/docs/how-saving-works#评测">评测</a><a class="sub" href="/docs-cn/context-mode/docs/how-saving-works#成本口径直连取客户端自身结果经-context-mode-取网台账本">成本口径</a><a class="sub" href="/docs-cn/context-mode/docs/how-saving-works#安全与限制">安全与限制</a><a class="sub" href="/docs-cn/context-mode/docs/how-saving-works#复现这些数字">复现</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">代码模式</a><a href="/docs-cn/context-mode/docs/prompt-caching">提示词缓存</a><a href="/docs-cn/context-mode/docs/active-context">活动上下文</a><p class="section-num doc-group">记忆</p><a href="/docs-cn/context-mode/docs/recall">召回</a><a href="/docs-cn/context-mode/docs/memory">记忆</a><a href="/docs-cn/context-mode/docs/search">搜索</a><a href="/docs-cn/context-mode/docs/session-resume">会话续接</a><a href="/docs-cn/context-mode/docs/skills">技能</a><p class="section-num doc-group">控制</p><a href="/docs-cn/context-mode/docs/protect">保护</a><a href="/docs-cn/context-mode/docs/instructions">指令</a><p class="section-num doc-group">账户</p><a href="/docs-cn/context-mode/docs/plans-and-limits">套餐与限制</a><p class="section-num doc-group">参考</p><a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/landscape">生态格局</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">概览</a><a href="/docs-cn/context-mode/docs/engine">为什么选择 Engine</a><a href="/docs-cn/context-mode/docs/engine/install">安装</a><a href="/docs-cn/context-mode/docs/engine/first-session">第一次会话</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">工作原理</a><a href="/docs-cn/context-mode/docs/engine/sandbox">沙箱</a><a href="/docs-cn/context-mode/docs/engine/search">搜索与索引</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">长会话</a><a href="/docs-cn/context-mode/docs/engine/security">安全</a><a href="/docs-cn/context-mode/docs/engine/privacy">隐私</a><a href="/docs-cn/context-mode/docs/engine/agents">智能体</a><a href="/docs-cn/context-mode/docs/engine/tools">九个工具</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/engine/gateway">网关</a><a href="/docs-cn/context-mode/docs/engine/for-agents">智能体简报</a></nav><article class="doc"><details class="doc-mnav"><summary>节省原理</summary><nav class="doc-side" aria-label="文档"><p class="section-num doc-group">开始使用</p><a href="/docs-cn/context-mode/docs">这是什么</a><a href="/docs-cn/context-mode/docs/quick-start">快速开始</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><a href="/docs-cn/context-mode/docs/ci">无头 CI</a><p class="section-num doc-group">节省 token</p><a href="/docs-cn/context-mode/docs/how-saving-works" aria-current="page">节省原理</a><a class="sub" href="/docs-cn/context-mode/docs/how-saving-works#概述">概述</a><a class="sub" href="/docs-cn/context-mode/docs/how-saving-works#编码智能体为什么用掉这么多-token">token 去向</a><a class="sub" href="/docs-cn/context-mode/docs/how-saving-works#工作原理">工作原理</a><a class="sub" href="/docs-cn/context-mode/docs/how-saving-works#代码模式">代码模式详解</a><a class="sub" href="/docs-cn/context-mode/docs/how-saving-works#与其他方案对比">其他方案</a><a class="sub" href="/docs-cn/context-mode/docs/how-saving-works#评测">评测</a><a class="sub" href="/docs-cn/context-mode/docs/how-saving-works#成本口径直连取客户端自身结果经-context-mode-取网台账本">成本口径</a><a class="sub" href="/docs-cn/context-mode/docs/how-saving-works#安全与限制">安全与限制</a><a class="sub" href="/docs-cn/context-mode/docs/how-saving-works#复现这些数字">复现</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">代码模式</a><a href="/docs-cn/context-mode/docs/prompt-caching">提示词缓存</a><a href="/docs-cn/context-mode/docs/active-context">活动上下文</a><p class="section-num doc-group">记忆</p><a href="/docs-cn/context-mode/docs/recall">召回</a><a href="/docs-cn/context-mode/docs/memory">记忆</a><a href="/docs-cn/context-mode/docs/search">搜索</a><a href="/docs-cn/context-mode/docs/session-resume">会话续接</a><a href="/docs-cn/context-mode/docs/skills">技能</a><p class="section-num doc-group">控制</p><a href="/docs-cn/context-mode/docs/protect">保护</a><a href="/docs-cn/context-mode/docs/instructions">指令</a><p class="section-num doc-group">账户</p><a href="/docs-cn/context-mode/docs/plans-and-limits">套餐与限制</a><p class="section-num doc-group">参考</p><a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/landscape">生态格局</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">概览</a><a href="/docs-cn/context-mode/docs/engine">为什么选择 Engine</a><a href="/docs-cn/context-mode/docs/engine/install">安装</a><a href="/docs-cn/context-mode/docs/engine/first-session">第一次会话</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">工作原理</a><a href="/docs-cn/context-mode/docs/engine/sandbox">沙箱</a><a href="/docs-cn/context-mode/docs/engine/search">搜索与索引</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">长会话</a><a href="/docs-cn/context-mode/docs/engine/security">安全</a><a href="/docs-cn/context-mode/docs/engine/privacy">隐私</a><a href="/docs-cn/context-mode/docs/engine/agents">智能体</a><a href="/docs-cn/context-mode/docs/engine/tools">九个工具</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/engine/gateway">网关</a><a href="/docs-cn/context-mode/docs/engine/for-agents">智能体简报</a></nav></details><nav class="crumbs" aria-label="面包屑"><ol><li><a href="/docs-cn/context-mode/">首页</a></li><li><a href="/docs-cn/context-mode/docs">文档</a></li><li><span aria-current="page">节省原理</span></li></ol></nav><div class="doc-tools"><a href="/docs-cn/context-mode/docs/how-saving-works.md">以 Markdown 查看</a><a href="/docs-cn/context-mode/llms.txt">llms.txt</a></div><h1>编码智能体为什么用掉这么多 token，又该怎么省</h1>
+<p class="lede answer">编码智能体要为工具打印的每一个字节付费，之后的每一轮还要再付一次，每次请求还要为它的工具 schema 付费。Context Mode 在工具输出第一次经过时将其折叠，之后的轮次保持原样以便缓存持续命中，并把完整输出归档。</p>
+
+<section class="key-facts" aria-labelledby="关键事实">
+<h2 id="关键事实" class="facts-h">关键事实</h2>
+<dl class="specs facts">
+  <div><dt class="k">这是什么</dt><dd class="v">Context Mode 中决定每次请求携带什么的那部分：折叠工具输出、把数据工作交给代码运行、精简工具 schema、放置缓存标记。</dd></div>
+  <div><dt class="k">适合谁</dt><dd class="v">智能体会跑测试、构建与安装、读长日志和大文件，或频繁启动子智能体的开发者。</dd></div>
+  <div><dt class="k">客户端</dt><dd class="v">Claude Code、Claude Desktop、Codex、Codex Desktop、T3 Code、OpenCode 与 Pi。工具 schema 精简在每次请求上都会运行。实测数字来自 Claude Code。</dd></div>
+  <div><dt class="k">实测结果</dt><dd class="v">Claude Code 于 2026-12-12 至 2026-12-14 的配对运行：经 Context Mode 成本更低的任务，各附其配对。<a href="#评测">评测</a>。</dd></div>
+  <div><dt class="k">限制</dt><dd class="v">问题很短、工具调用少、输出也小时，可省的余地就不大。Codex 成本按请求计；尚无 Codex A/B。</dd></div>
+</dl>
+</section>
+
+<figure class="shot"><a href="/docs-cn/context-mode/console/overview-full.webp"><img src="/docs-cn/context-mode/console/overview.webp" width="1200" height="647" loading="lazy" decoding="async" alt="控制台总览页：30 天的节省金额、AI 开销、提示词缓存折扣与每请求成本，附每日金额柱状图。"></a><figcaption>总览页按天展示节省金额、AI 开销与提示词缓存折扣，并附每请求成本。</figcaption></figure>
+<figure class="shot"><a href="/docs-cn/context-mode/console/analytics-full.webp"><img src="/docs-cn/context-mode/console/analytics.webp" width="1200" height="667" loading="lazy" decoding="async" alt="控制台分析页：节省金额、挡在外的 token 数与请求计数，附按原因拆分的节省走势图。"></a><figcaption>分析页展示节省随时间的走势，按来源拆分：隐藏未用工具、挡下大输出、归档旧结果与裁剪上下文。</figcaption></figure>
+
+
+<h2 id="概述">概述</h2>
+<p>上下文节省是 Context Mode 网关中决定每次发往模型的请求携带什么的那部分。它在工具输出第一次经过时将其缩短，把数据工作交给代码运行，让只有答案进入提示词，并放置缓存标记，让重复文本从供应商缓存读取。Claude Code 经它成本更低的任务（各附配对）见<a href="#评测">评测</a>。</p>
+
+<div class="metrics-row">
+  <a class="metric" href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/facts-from-big-public-documents-haiku"><span class="label">来自大型公开文档的事实 · Claude Haiku 5.5</span><span class="num">22.7%</span><span class="desc">经 Context Mode 后成本更低。Claude Code，15 次配对运行，2026-12-12 至 2026-12-14。</span></a>
+  <a class="metric" href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/questions-about-a-week-of-server-logs-haiku"><span class="label">关于一周服务器日志的问题 · Claude Haiku 5.5</span><span class="num">21.9%</span><span class="desc">经 Context Mode 后成本更低。Claude Code，9 次配对运行中 8 次更便宜，2026-12-13 至 2026-12-14。</span></a>
+  <a class="metric" href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/fix-five-failing-areas-of-one-repo-haiku"><span class="label">修复同一仓库的五个失效部分 · Claude Haiku 5.5</span><span class="num">10.3%</span><span class="desc">经 Context Mode 后成本更低。Claude Code，9 次配对运行中 8 次更便宜，2026-12-12 至 2026-12-14。</span></a>
+  <a class="metric" href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/fix-a-red-test-in-a-ruby-project-opus"><span class="label">修复 Ruby 项目中的一个红测试 · Claude Opus 5.5</span><span class="num">32.2%</span><span class="desc">经 Context Mode 后成本更低。Claude Code，2 次配对运行，2026-12-13。</span></a>
+</div>
+<p class="note">配对运行，Claude Code 2.1.331，2026-12-12 至 2026-12-14，两组共用一个 API key。直连成本取 Claude Code 自身结果；Context Mode 成本取网台账本，含网关自身的模型调用（见<a href="#成本口径直连取客户端自身结果经-context-mode-取网台账本">成本口径</a>）。Codex 成本按请求计；尚无 Codex A/B。完整表格：<a href="#评测">评测</a>与<a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a>。</p>
+
+<h2 id="编码智能体为什么用掉这么多-token">编码智能体为什么用掉这么多 token</h2>
+<p>编码智能体每次调用都把整段会话发给模型。有四件事决定成本。</p>
+<ul>
+  <li><strong>工具输出留下。</strong>一次测试运行、一份日志或智能体读到的 JSON 文件都会进入会话，并在会话此后的每次调用里重复发送。Claude Code 会把超过 30,000 字符的 Bash 输出存进文件并显示预览。低于这条线的输出会原封不动进入提示词。</li>
+  <li><strong>重复读取。</strong>智能体常常把同一内容读两遍。对 WebFetch，Claude Code 把每次抓到的页面交给一个不带缓存标记的小型辅助调用，于是每读一次页面都按全新输入计费。</li>
+  <li><strong>缓存重写。</strong>供应商会缓存提示词的开头。如果某个工具改动了缓存部分里的文本，下一次调用就会把它重新写入缓存。</li>
+  <li><strong>起步成本。</strong>工具 schema 和系统提示词位于每次请求的开头，每个新会话都会把其中一部分重新写入缓存。</li>
+</ul>
+<p>缓存价格决定了游戏规则。Anthropic 每百万 token 的牌价：</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>模型</th><th>输入</th><th>缓存写入（1 小时）</th><th>缓存读取</th><th>输出</th></tr></thead>
+  <tbody>
+    <tr><td>Claude Opus 5.5</td><td class="mono">$4</td><td class="mono">$8</td><td class="mono">$0.20</td><td class="mono">$20</td></tr>
+    <tr><td>Claude Haiku 4.5</td><td class="mono">$1</td><td class="mono">$2</td><td class="mono">$0.10</td><td class="mono">$5</td></tr>
+  </tbody>
+</table></div>
+<p>在 Opus 5.5 上读回一个缓存 token 的价格是新鲜 token 的二十分之一，Haiku 4.5 上是十分之一。写入缓存的 token 在 5 分钟标记下是新鲜 token 的 1.25 倍（Haiku 4.5 为 $1.25），1 小时标记下是 2 倍。所以一次靠重写缓存文本实现的节省，代价可能超过省下的钱。下面每一种机制都围绕这个事实设计。</p>
+
+<h2 id="工作原理">工作原理</h2>
+<p>网关位于你的智能体与模型 API 之间的请求路径上。它在三个点位起作用。它不改你的文件，也不改你智能体的设置。它确实会改变每次请求携带的内容：加入自己的工具和一小段上下文块，缩短工具 schema 与工具输出，还能自己代答某个 shell 调用。每处改动都列在<a href="#对请求的每一处改动">对请求的每一处改动</a>里。</p>
+
+
+<figure class="path" aria-label="请求穿过 Context Mode 网关的路径">
+  <svg viewBox="0 0 720 250" role="img" aria-labelledby="path-title">
+    <title id="path-title">你的智能体把每个请求发给 Context Mode 网关，由它转发给模型 API。网关在每次请求时、工具运行前、以及工具结果返回时起作用。长输出进入你的归档库。</title>
+    <g style="font-family:var(--sans);font-size:13px">
+      <rect x="10" y="20" width="170" height="64" rx="10" style="fill:var(--bg);stroke:var(--border)"/>
+      <text x="95" y="48" text-anchor="middle" style="fill:var(--ink);font-weight:600">你的智能体</text>
+      <text x="95" y="68" text-anchor="middle" style="fill:var(--text-3);font-size:12px">你的编码智能体</text>
+      <rect x="275" y="20" width="170" height="64" rx="10" style="fill:var(--bg);stroke:var(--accent);stroke-width:1.5"/>
+      <text x="360" y="48" text-anchor="middle" style="fill:var(--ink);font-weight:600">Context Mode</text>
+      <text x="360" y="68" text-anchor="middle" style="fill:var(--text-3);font-size:12px">网关</text>
+      <rect x="540" y="20" width="170" height="64" rx="10" style="fill:var(--bg);stroke:var(--border)"/>
+      <text x="625" y="48" text-anchor="middle" style="fill:var(--ink);font-weight:600">模型 API</text>
+      <text x="625" y="68" text-anchor="middle" style="fill:var(--text-3);font-size:12px">Anthropic 或 OpenAI</text>
+      <path d="M180 52 H275 M445 52 H540" style="stroke:var(--text-3);stroke-width:1.5;fill:none"/>
+      <path d="M268 47 L275 52 L268 57 M533 47 L540 52 L533 57" style="stroke:var(--text-3);stroke-width:1.5;fill:none"/>
+      <rect x="275" y="176" width="170" height="54" rx="10" style="fill:var(--bg);stroke:var(--border);stroke-dasharray:4 3"/>
+      <text x="360" y="200" text-anchor="middle" style="fill:var(--ink);font-weight:600">你的归档库</text>
+      <text x="360" y="218" text-anchor="middle" style="fill:var(--text-3);font-size:12px">全文，按 id 回读</text>
+      <path d="M360 84 V176" style="stroke:var(--text-3);stroke-width:1.5;stroke-dasharray:4 3;fill:none"/>
+      <circle cx="248" cy="118" r="11" style="fill:var(--accent)"/><text x="248" y="122" text-anchor="middle" style="fill:#fff;font-size:12px;font-weight:600">1</text>
+      <text x="228" y="122" text-anchor="end" style="fill:var(--text-2);font-size:12px">每次请求：schema、缓存标记</text>
+      <circle cx="472" cy="118" r="11" style="fill:var(--accent)"/><text x="472" y="122" text-anchor="middle" style="fill:#fff;font-size:12px;font-weight:600">2</text>
+      <text x="490" y="122" style="fill:var(--text-2);font-size:12px">工具运行前：保护、代码</text>
+      <circle cx="472" cy="152" r="11" style="fill:var(--accent)"/><text x="472" y="156" text-anchor="middle" style="fill:#fff;font-size:12px;font-weight:600">3</text>
+      <text x="490" y="156" style="fill:var(--text-2);font-size:12px">结果返回：折叠、上限</text>
+    </g>
+  </svg>
+  <figcaption>点位 1 在每次请求时运行。点位 2 在模型请求工具调用时运行。点位 3 在工具结果返回时、模型读取之前运行。</figcaption>
+</figure>
+
+
+<p>下面每种机制都给出其公开名称、做什么、绝不做什么，以及能体现其工作的已公布结果。所有结果都在全部机制开启的情况下跑出，因此没有任何结果单独隔离某一机制。</p>
+
+<h3 id="对请求的每一处改动">对请求的每一处改动</h3>
+<div class="tablewrap"><table class="plain">
+  <thead><tr><th>改动</th><th>时机</th></tr></thead>
+  <tbody>
+    <tr><td>加入自己的工具：run-code、run-local、search、recall 以及完整 schema 查询等。</td><td>每次请求。</td></tr>
+    <tr><td>在首条消息开头加入一小段固定块：你写明的偏好、你的输出风格和你的技能列表。</td><td>每次请求。会话内固定，因此从缓存读取。</td></tr>
+    <tr><td>加入来自你其他会话的记忆。</td><td>会话的首次请求、子智能体的任务，或客户端用摘要替换会话后的首次请求。</td></tr>
+    <tr><td>对 1,500 字节及以上的工具描述，在不超过 420 字符的句子结尾处截断。</td><td>每次请求，Claude Code。</td></tr>
+    <tr><td>在 shell 工具的描述里加一句话，请模型报告脚本读了多少字节但未打印。</td><td>每次请求。</td></tr>
+    <tr><td>延后 search、文件模式匹配、网页抓取、网页搜索与 notebook 读取工具，或将其省去。</td><td>按需加载工具的客户端延后；不按需加载的客户端省去。</td></tr>
+    <tr><td>移动系统提示词与工具列表中的文本和缓存标记，一字不改。</td><td>每次请求，Claude Code。</td></tr>
+    <tr><td>缩短工具结果并归档全文。</td><td>结果第一次经过时。</td></tr>
+    <tr><td>把 WebFetch 页面与其问题拆开，并给页面打 5 分钟缓存标记。</td><td>WebFetch 辅助调用。</td></tr>
+    <tr><td>把辅助调用跑到 Claude Haiku 4.5 上。</td><td>经 claude.ai 登录的辅助调用，与 Claude Code 直连时的做法一致。</td></tr>
+    <tr><td>拒绝一次 shell 调用并要求改用 run-local（转向）。</td><td>预期会大量打印的只读命令。默认开启。</td></tr>
+    <tr><td>把旧历史移入归档库，留一个指针。</td><td>非常大的线程，按固定步长进行。</td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="首见规则">首见规则</h3>
+<p>网关只在工具结果第一次经过时改动它。改动是结果文本的纯函数，因此此后的每次请求都携带相同字节，供应商从缓存读取。只有在线程非常长时的固定步长处，它才重写缓存文本：每个步长由一个请求把历史重新写入缓存，其他因老化产生的改动都搭这同一个请求。携带签名模型思考的消息绝不变动，因为供应商会拒绝签名思考被编辑过的轮次。</p>
+
+<h3 id="输出折叠">输出折叠</h3>
+<p>shell 输出多半是噪音：通过的测试、进度行、重复内容。网关按固定顺序对 shell 与搜索工具的结果跑 15 个过滤器（Claude Code 的 <code>Bash</code> 与 <code>Grep</code>、Codex 的 <code>exec</code> 与 <code>exec_command</code>，以及 <code>context-mode-run-local</code>）。</p>
+<ul>
+  <li><strong>终端清理。</strong>进度重绘只保留最后一帧。颜色码被移除。</li>
+  <li><strong>折叠。</strong>通过的测试折叠成一行计数。安装、测试运行器与浏览器测试进度同样折叠。</li>
+  <li><strong>堆栈追踪。</strong>连续两个及以上的库帧（<code>node_modules</code>、Python 标准库与 site 包等）折叠成一行计数。你自己的帧和报错信息保留。</li>
+  <li><strong>分组。</strong>重复行只计一次。搜索命中、构建报错与文件列表按文件分组。过长的 <code>git log</code> 输出被分组并计数。</li>
+  <li><strong>JSON。</strong>超过 8,192 字符的单一 JSON 文档结果保留所有对象键。超过 20 项的数组保留前 3 项与最后 1 项（无论内容是什么），其余用一行计数。</li>
+  <li><strong>run-local 打印预算。</strong><code>context-mode-run-local</code> 输出超过 16 KB 时保留前 6 KB 与后 2 KB（只保留整行），并用一行计数其余部分。</li>
+</ul>
+<p>测试与构建过滤器保留失败的测试、报错行与汇总行的原样。没有过滤器识别的行保持原样。JSON 过滤器与 run-local 打印预算按位置截断、不看内容，堆栈追踪会丢掉库帧；标签会统计每个过滤器删掉了什么，归档库保留全部内容。低于 1,024 字符的结果直接放行；只有当折叠至少省下 768 字符且占结果的 10% 时才会保留。<code>Read</code> 结果与工具服务器（MCP）结果绝不进入折叠。缩短后的结果以如下形式的标签结尾（取自下面的 600 测试样例）：</p>
+<pre><code>… 599 passing tests folded (&lt;n&gt; lines)
+[context-mode compact — 599 passing tests folded — full output: context-mode-search {"docid":"context-mode-toolcap-&lt;hash&gt;-&lt;length&gt;"} (&lt;length&gt; B archived; every other line is as printed; do NOT re-run the command)]</code></pre>
+<div class="ba">
+  <div><span class="k">npm test 输出，600 个测试，1 个失败</span><div class="n">17.0 KB → 1.2 KB</div><p>失败的测试、其断言与汇总行保持原样。</p></div>
+  <div><span class="k">Ruby minitest -v，401 个测试，1 个失败</span><div class="n">16.2 KB → 0.7 KB</div><p>在折叠 A/B 的测试样例上测得，Claude Haiku 4.5，2026-09-26。</p></div>
+</div>
+<p><strong>体现其工作的已公布结果：</strong>Claude Code 工具调用更少、读取工具输出更少的任务。修复 Ruby 项目中的一个红测试：<a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/fix-a-red-test-in-a-ruby-project-opus">成本降低 32.2%</a>（Claude Code，Claude Opus 5.5，2 次配对运行，2026-12-13）。关于一周服务器日志的问题：<a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/questions-about-a-week-of-server-logs-haiku">成本降低 21.9%</a>（Claude Code，Claude Haiku 5.5，9 次配对运行中 8 次更便宜，2026-12-13 至 2026-12-14）。修复同一仓库的五个失效部分：<a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/fix-five-failing-areas-of-one-repo-haiku">成本降低 10.3%</a>（Claude Code，Claude Haiku 5.5，9 次配对运行中 8 次更便宜，2026-12-12 至 2026-12-14）。见<a href="#评测">评测</a>。产品页：<a href="/docs-cn/context-mode/context-saving">上下文节省</a>。</p>
+
+<h3 id="当轮上限">当轮上限</h3>
+<p>单个结果超过 24,576 字符（例如超大文件读取或工具服务器载荷）时整体归档。模型拿到它的前 4,096 字符、后 2,048 字符，以及一个说明中间被截断并给出归档 id 的标签。报错结果绝不上限。Claude Code 本就会把超过 30,000 字符的 Bash 输出存入文件，因此这条上限实际作用于文件读取与工具服务器结果。</p>
+
+<h3 id="工具-schema-瘦身">工具 schema 瘦身</h3>
+<p>工具 schema 位于每次请求的开头。每个 1,500 字节及以上的工具保留其名称、顶层参数与 required 列表。其描述在不超过 420 字符的句子结尾处截断，并附一句说明告诉模型如何取回其余部分。模型需要完整定义时，就调用 <code>context-mode-tool-schema</code>，它直接用你的智能体在同一请求里发来的 schema 作答。工具顺序与缓存标记保持不变，瘦身后的形态只取决于工具列表，因此每一轮都是相同的字节。</p>
+<p>在 Codex 上，同样的规则覆盖 Codex 声明的工具，涵盖它发送这些工具的两种形态。每个工具保留名称、类型与所属组。参数保留类型、允许取值与 required 列表；只有注释被截断。对 Codex 的 <code>exec</code> 工具，其语法、规则以及它列出的每个工具签名保持不变；只有较长的注释与签名中的注释被截断。strict 工具与 Codex 内置工具不做改动。<code>context-mode-tool-schema</code> 用 Codex 发来的工具作答，同样按组，例如 <code>collaboration.spawn_agent</code>。</p>
+<p>返回大块数据的工具（<code>Grep</code>、<code>Glob</code>、<code>WebFetch</code>、<code>WebSearch</code>、<code>NotebookRead</code>）对按需加载工具的客户端延后，对不按需加载的客户端省去。<code>Read</code> 绝不延后或省去。此机制对 Claude Code 生效，对 Codex 尚未生效。</p>
+
+<h3 id="起步成本布局">起步成本布局</h3>
+<p>五项变换移动文本与缓存标记，让新会话从缓存读取提示词开头，而不是重新写入。它们绝不添加、删除或改写文本。</p>
+<ul>
+  <li><strong>系统提示词拆分。</strong>Claude Code 把系统提示词的固定部分与每会话部分拼成一个块。网关在第一个每会话标题处切开，让固定部分拿到自己的缓存标记。</li>
+  <li><strong>列表移进所属工具。</strong>客户端的技能列表与智能体类型列表逐字节移入它们所描述的工具的描述里，这些工具位于缓存的开头。</li>
+  <li><strong>列表靠后。</strong>携带列表的工具移到工具数组的末尾，这样列表变动不会破坏其他工具的缓存。</li>
+  <li><strong>尾部标记。</strong>尾部系统消息上的缓存标记移到它前一条消息上，让之前的会话内容得以回读。</li>
+  <li><strong>头部钉住。</strong>网关自己在提示词开头的块对会话固定，仅在空闲 65 分钟后才更新，因此网关部署不会改变它。</li>
+</ul>
+<p>供应商最多接受 4 个缓存标记（部分请求为 3 个）。网关绝不移除你的客户端设的标记，只在有空位时才加自己的。如果供应商仍然拒绝标记数量，请求会不带网关标记重试一次。变换 1 至 4 用于 Claude Code；OpenAI 的缓存没有标记。</p>
+<p><strong>体现其工作之处：</strong>会话首次请求时还没有任何工具输出，因此那里的节省全部来自起步成本布局与 schema 瘦身。</p>
+
+<h3 id="页面缓存">页面缓存</h3>
+<p>WebFetch 辅助调用发送整页文本且不带缓存标记，于是对同一页面的第二个问题要再为页面付一次费。网关把这段文本拆成页面与问题两部分，并给页面打 5 分钟缓存标记。两部分拼起来与客户端原文逐字节一致。5 分钟内再次读取该页面即为缓存读取。第一次读取按 5 分钟档价格把页面写入缓存，为新鲜读取的 1.25 倍。</p>
+
+<h3 id="记忆与固定头部块">记忆与固定头部块</h3>
+<p>每个请求开头都有一小段固定块：你写明的偏好、你的输出风格和你的技能列表。它在会话首次请求时确定，并逐字节保持（见上文「头部钉住」），因此后续请求从缓存读取。其他记忆（例如通过搜索找到的事实与过往会话）只在会话首次请求、子智能体任务，或客户端用摘要替换会话后的首次请求时加入。之后的轮次一概不带，因此持续从缓存读取。模型仍可用 <code>context-mode-recall</code> 或 <code>context-mode-search</code> 主动要记忆。见<a href="/docs-cn/context-mode/docs/memory">记忆</a>。</p>
+
+<h3 id="长会话">长会话</h3>
+<ul>
+  <li><strong>超长输入。</strong>在任何请求上，长 shell 命令或脚本（512 字符及以上，且所在工具调用达 2,048 字符及以上）在第一次经过时变为一个指针，附其首尾各 5 行。文件编辑及其携带的文件文本绝不动。</li>
+  <li><strong>旧结果移入归档库。</strong>大约超过 750,000 token 后，2,048 字符及以上的旧工具结果变成带简短摘要的单行指针。同一遍处理中，重复出现的相同报错变成一行，注明首次出现位置与尝试次数；每个工具最新的报错保持完整。边界只在固定步长处移动，因此步长之间缓存仍然有效。</li>
+  <li><strong>整条旧消息。</strong>大约超过 800,000 token，或线程超出模型自身窗口时，整条旧消息（包括更早的用户轮次）带着指针移入归档库。没有这一步，供应商会拒绝请求。第一条用户消息永远保留。</li>
+  <li><strong>预修复。</strong>当供应商以线程过长为由拒绝时，网关从拒绝信息中读出上限，在固定边界处裁剪并为该线程记住这个方案。下一个请求在发出前就已裁剪，因此第一次就能通过，且保留部分仍从缓存读取。在标称 1M token 窗口上，方案从窗口的 60% 起就写好，无需等到任何拒绝。</li>
+  <li><strong>分类器适配。</strong>Claude Code 的 auto 模式安全检查会把整份记录放进一次调用，可能超出窗口。网关按顺序腾挪使其装下：先把最旧的工具输出移入归档库，再是工具调用，再是智能体文本。它绝不移除用户文本或最新条目。装得下的调用原样发送。</li>
+</ul>
+
+<h3 id="转向">转向</h3>
+<p>转向默认开启。只读 shell 命令运行前，网关会查看该类命令此前打印的输出大小。只有当预期节省超过一次额外模型调用成本的两倍时才转向。此时它拒绝该调用一次，回复一句以 <code>context-mode: not run.</code> 开头的简短答复，并请智能体改用 <code>context-mode-run-local</code>、只打印它需要的部分。同一条命令再次发送就会放行，需要完整输出的模型照样拿得到。</p>
+
+<h3 id="归档库与回读">归档库与回读</h3>
+<p>在任何输出被缩短之前，全文先以一个 id 存入你的归档库。工具输出的 id 以 <code>context-mode-toolcap-</code> 开头。缩短版会写明这个 id。智能体带着这个 id（翻页时再加偏移量）调用 <code>context-mode-search</code>，即可读回文本。密钥与邮箱地址在存储前先打码。见<a href="/docs-cn/context-mode/docs/search">搜索</a>。</p>
+
+<h3 id="与直连同等">与直连同等</h3>
+<p>有两个机制并不相对直连产生节省。它们让经 Context Mode 的请求与直连发送的同一请求一样便宜。</p>
+<ul>
+  <li><strong>辅助模型。</strong>Claude Code 会发起小型辅助调用：WebFetch 页面读取、标题、摘要。直连时或使用 Anthropic API key 时，它把这些调用跑在 Claude Haiku 4.5 上。而经任何自定义 base URL 且用 claude.ai 登录时，Claude Code 2.1.283 会把它们跑在主模型上。网关按调用的精确形态识别辅助调用，并像 Claude Code 直连时那样把它跑在 Haiku 4.5 上。它绝不改道携带会话内容的调用。</li>
+  <li><strong>旁路调用。</strong>不带工具的辅助调用不会得到记忆、技能或风格块。真正的会话绝不会被当成旁路调用。</li>
+</ul>
+
+<h3 id="在哪里看到节省">在哪里看到节省</h3>
+<ul>
+  <li><strong>终端。</strong>一行以 <code>context-mode ·</code> 开头的横幅会给出这一轮节省的 token 数与挡在外的字节数。它显示在 Claude Code、Codex 与 Codex Desktop、<code>opencode run</code> 以及 <code>pi -p</code> 里。</li>
+  <li><strong>控制台。</strong><a href="https://console.contextmode.ai">console.contextmode.ai</a> 的 Live 页展示正在运行的会话与每分钟节省。</li>
+</ul>
+<p>控制台的账本对每个请求计价两次：按供应商返回的用量以牌价计一次，再按 Claude Code 直连本会发送的内容、用供应商自己的 token 计数器计一次。节省就是两者之差。只有当计数与供应商的提示词计数相差不超过 5% 时，请求才会得到美元金额。</p>
+
+<div class="doc-demo"><p class="doc-demo-h">试一试</p><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk33" id="pk33-0" checked aria-label="测试驱动调试"><input class="x-tab-in" type="radio" name="pk33" id="pk33-1" aria-label="大型工具输出处理"><input class="x-tab-in" type="radio" name="pk33" id="pk33-2" aria-label="Ruby 项目里的红测试"><div class="x-pick-h"><span>试一试</span><div class="x-pick-opts grid" style="--n:3"><label for="pk33-0">测试驱动调试</label><label for="pk33-1">大型工具输出处理</label><label for="pk33-2">Ruby 项目里的红测试</label></div></div><div class="x-pick-out">
+<div class="x-pick-p"><p class="x-lead">你的智能体跑 600 个测试。1 个失败。</p><div class="x-sz"><div><span>打印出</span><i style="--w:100%"></i><b>17.0 KB</b></div><div><span>发给模型</span><i class="o" style="--w:7.1%"></i><b>1.2 KB</b></div></div><div class="x-ka"><div><p>发给模型</p><ul><li>失败的测试及其报错</li><li>汇总行</li><li>一行概括通过的 599 个</li></ul></div><div class="arc"><p>存进你的归档库</p><ul><li>全部 600 条结果，一字不差</li></ul></div></div></div>
+<div class="x-pick-p"><p class="x-lead">你的智能体读取含 800 笔订单的 API 响应。</p><div class="x-sz"><div><span>打印出</span><i style="--w:100%"></i><b>800 笔订单</b></div><div><span>发给模型</span><i class="o" style="--w:0.5%"></i><b>4 笔订单</b></div></div><div class="x-ka"><div><p>发给模型</p><ul><li>所有字段名</li><li>前 3 笔与最后 1 笔订单</li><li>一行概括其余</li></ul></div><div class="arc"><p>存进你的归档库</p><ul><li>其余 796 笔订单</li></ul></div></div></div>
+<div class="x-pick-p"><p class="x-lead">一个 Ruby 项目，测试运行很长，其中一个红测试。智能体找出 bug，让整轮测试通过。</p><div class="x-sz"><div><span>直连</span><i style="--w:100%"></i><b>100%</b></div><div><span>Context Mode</span><i class="o" style="--w:67.8%"></i><b>低 32.2%</b></div></div><a class="x-res" href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/fix-a-red-test-in-a-ruby-project-opus"><span>修复 Ruby 项目中的一个红测试 · Claude Code，Claude Opus 5.5</span><em>低 32.2%</em><small>2 次配对运行，2026-12-13</small></a></div>
+</div></div></div>
+<h2 id="代码模式">代码模式详解</h2>
+<p>代码模式给模型两个工具。<p>免费插件在你的机器上遵循同一原则：沙箱运行脚本，会话只拿到脚本打印的内容。<a href="/docs-cn/context-mode/docs/engine/sandbox#代码模式看它跑四个任务" data-cta-link="hsw-tic-plugin">在四个任务上看它如何工作 →</a></p>
+ 模型写一段小程序，程序去读数据，只有程序返回的内容进入会话。</p>
+<div class="specs">
+  <div><span class="k">context-mode-run-code</span><span class="v">在 Cloudflare Worker isolate 里运行的 JavaScript，由网关执行。你的智能体看不到这个调用，因此它的权限规则与钩子并不约束它。出口走允许列表，Protect 开启时程序访问的每个主机都会对照你的 <a href="/docs-cn/context-mode/docs/protect">Protect</a> 规则检查。适用于公开网页与 API。</span></div>
+  <div><span class="k">context-mode-run-local</span><span class="v">网关把这个调用转成你的智能体自己的 shell 调用：Claude Code 里是 <code>Bash</code>，Codex 里是 <code>exec</code>。程序以普通 shell 命令的形式跑在你的机器上。它打印的内容经网关送到模型，过长输出会被归档。适用于本地文件与 localhost。</span></div>
+</div>
+
+<h3 id="前后对比">前后对比</h3>
+<p>Data Analysis 基准测试问的是 <code>react</code> 与 <code>express</code> 的 npm registry 文档。下面是其中一个问题，于 2026-09-29（UTC）用附带脚本手工测得。它只是单次查询，不是基准数字。</p>
+<div class="ba">
+  <div><span class="k">fetch 工具传下去的内容</span><div class="n">100,000 字符</div><p>Claude Code 的 fetch 工具把页面前 100,000 字符交给辅助模型：约为 7,011,585 字节的 <code>react</code> 文档（2,959 个版本）的 1.4%。版本更新后尺寸会变。</p></div>
+  <div class="after"><span class="k">脚本返回的内容</span><div class="n">407 字节</div><p>版本总数、dist-tags，以及首个与最新稳定版及其日期，都在整个文档上计算得出。</p></div>
+</div>
+<pre><code>// Node 18 or later, or context-mode-run-code. Prints the bytes in, the bytes out and the answer.
+const r = await fetch("https://registry.npmjs.org/react");
+const t = await r.text(), d = JSON.parse(t);
+const stable = Object.keys(d.versions).filter((v) =&gt; !v.includes("-"))
+  .sort((a, b) =&gt; new Date(d.time[a]) - new Date(d.time[b]));
+const latest = d["dist-tags"].latest;
+const out = JSON.stringify({ versions: Object.keys(d.versions).length, dist_tags: d["dist-tags"],
+  first_stable: { version: stable[0], date: d.time[stable[0]] },
+  latest_stable: { version: latest, date: d.time[latest] } });
+const bytes = (x) =&gt; new TextEncoder().encode(x).length;
+console.log(bytes(t), "bytes in,", bytes(out), "bytes out");
+console.log(out);</code></pre>
+<p>没有代码模式时，智能体有两个选择。要么用 fetch 工具读页面，只能看到文档开头部分；要么在 shell 里自己写下载和脚本，而每条命令及其输出都会留在会话里。有了代码模式，程序在会话之外读完整文档，只返回答案。</p>
+
+<h3 id="模型如何决定">模型如何决定</h3>
+<p>网关把这两个工具加进每个请求。每个工具的描述都写明何时该用、何时不该用：run-code 用于必须抓取并解析的公开页面或 API，或者能算出来而不必读进来的工作；run-local 用于你机器上的文件与 localhost。没有任何东西强迫使用工具，只有一个例外：转向预期到大输出时，会拒绝一次 shell 调用并要求改用 run-local（见<a href="#转向">转向</a>）。其余情况下，任务合适时模型自会选择工具，与它选择其他任何工具的方式相同。</p>
+
+<h3 id="为什么安全">为什么安全</h3>
+<ul>
+  <li><strong>沙箱隔离。</strong>run-code 跑在一个无法访问你机器的 isolate 里。出口走允许列表，Protect 开启时每个网络调用在发出前都对照 Protect 检查。</li>
+  <li><strong>在你的智能体规则之外。</strong>run-code 由网关自己执行，你的应用的权限规则与钩子看不到这个调用。Protect 是唯一检查它的规则集。</li>
+  <li><strong>你的规则约束 run-local。</strong>run-local 会变成你的智能体自己的 shell 调用，因此智能体的权限规则与钩子对它的约束与其他任何 shell 命令相同。</li>
+  <li><strong>只有返回值进入。</strong>超过 60,000 字符的返回值完整归档；模型拿到前 30,000 与后 20,000 字符以及归档 id。run-local 打印输出超过 16 KB 时保留前 6 KB 与后 2 KB（只保留整行），其余用一行概括。</li>
+  <li><strong>什么都不丢。</strong>视图缩短之前全文已归档，<code>context-mode-search</code> 按 id 读回。</li>
+</ul>
+
+<h3 id="实测价值">实测价值</h3>
+<p>这些运行中上下文节省的全部机制都开启。这是代码模式承担大部分工作的任务。</p>
+<div class="tablewrap"><table class="bench">
+  <thead><tr><th>来自大型公开文档的事实</th><th>成本降低</th><th>配对运行</th></tr></thead>
+  <tbody>
+    <tr><td>Claude Code，Claude Haiku 5.5，2026-12-12 至 2026-12-14</td><td><strong><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/facts-from-big-public-documents-haiku">22.7%</a></strong></td><td>15</td></tr>
+  </tbody>
+</table></div>
+<p><strong>业务价值。</strong>你想从大型公开文档里取事实：一个热门包有多少个版本、最早发布于何时、哪几个月最繁忙。然后在同一会话里追问，拿到一份简短摘要。用 Claude Code 配 Claude Haiku 5.5，这个任务经 Context Mode 比直连<a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/facts-from-big-public-documents-haiku">便宜 22.7%</a>（15 次配对运行，2026-12-12 至 2026-12-14）。脚本由 Context Mode 在其沙箱里运行。Claude Code 自己没有发起任何工具调用。Context Mode 的数字包含网关在自己一侧代答 run-code 时额外的模型调用。</p>
+<p><strong>最能省之处。</strong>凡是模型本来会把数据读进提示词的场景，代码模式最划算。</p>
+<p class="note">这一模式是公开的。Anthropic 关于用 MCP 执行代码的工程文章与 Cloudflare 的 Code Mode 文章都描述了模型针对自己的工具写代码、只读回结果。Context Mode 把它搬到你的团队已在用的智能体的请求路径上，带 Protect 检查与完整归档。产品页：<a href="/docs-cn/context-mode/code-mode">代码模式</a>。</p>
+
+<h2 id="5-分钟试一试">5 分钟试一试</h2>
+<p>你跑一个大测试套件，就它问一个问题。智能体拿到答案。完整测试日志不进会话。</p>
+<h3 id="准备">准备</h3>
+<pre class="prereg"><code>npx @context-mode/cli      # sign in and connect Claude Code, then restart Claude Code
+git clone https://github.com/expressjs/express.git &amp;&amp; cd express &amp;&amp; npm install
+claude</code></pre>
+<h3 id="提示词">提示词</h3>
+<pre class="prereg"><code>Run the full test suite and tell me if anything fails.</code></pre>
+<h3 id="你会看到什么">你会看到什么</h3>
+<pre class="prereg"><code>All tests pass — 1261 tests total.
+
+⏺ context-mode · context 67 KB lighter than your raw transcript · kept 71 KB out of what the model read</code></pre>
+<ul>
+  <li><strong>答案。</strong><code>npm test</code> 每个测试打印一行，约 70 KB。计数与 mocha 打印的最后一行一致。</li>
+  <li><strong>kept 71 KB out。</strong>网关把完整日志挡在模型读取的内容之外，只给它需要的部分。智能体之后若要精确查找某一行，完整日志仍在归档库里可查。</li>
+  <li><strong>你的数字会不一样。</strong>另一次运行里这行写的是 <code>kept 65 KB out</code>。当智能体先自己过滤日志（例如用 <code>grep</code>）时，要挡在外的就更少：在有两个失败测试的一次运行里，这行写的是 <code>kept 5 KB out</code>，而智能体仍说出了两个失败测试及其原因。</li>
+  <li><strong>在控制台里。</strong>Value 页逐轮展示挡在外的内容。</li>
+</ul>
+<p class="note">我们在 2026-10-04 于真实的 Claude Code 会话（<code>claude -p</code> 2.1.283，Claude Haiku 4.5）中经网关跑过这个例子，每次都用新的测试账号。共三次运行。三次都给出了正确的测试计数或正确的失败测试。</p>
+<p><strong>为什么重要。</strong>测试运行、构建与日志是智能体一天里读到的最大的东西。模型拿到答案，而上下文在会话其余时间保持很小。</p>
+
+
+<h2 id="与其他方案对比">与其他方案对比</h2>
+<p>下面每种方案都只解决问题的一部分。下表按我们的理解列出每种方案做什么、不做什么。</p>
+<div class="tablewrap"><table class="plain">
+  <thead><tr><th>方案</th><th>它做什么</th><th>它不做什么</th></tr></thead>
+  <tbody>
+    <tr><td><strong>客户端内截断与预览</strong></td><td>把大输出截断，或存进文件并显示预览。</td><td>低于截断线的输出原样进入并驻留整个会话。被截掉的部分不在会话里，预览也不会说明哪些行重要。</td></tr>
+    <tr><td><strong>摘要化旧轮次</strong></td><td>用一段书面摘要替换长会话以腾出空间。</td><td>摘要有损：精确输出、id 与数字可能丢失。下一次请求把新的开头重新写入缓存。</td></tr>
+    <tr><td><strong>RAG 与索引</strong></td><td>存下文档，返回与查询匹配的段落。</td><td>它不会缩小已在会话里的工具输出。模型仍需要正确的查询，而段落不是算出来的答案。</td></tr>
+    <tr><td><strong>你机器上的输出过滤器</strong></td><td>shell 包装器或钩子在智能体看到之前缩短命令输出。</td><td>它们按机器、按客户端各自运行。除非自己留一份副本，被删掉的就没了。它们不能移动缓存标记，也不能把请求适配到窗口大小。</td></tr>
+    <tr><td><strong>只靠供应商提示词缓存</strong></td><td>以更低价格读取重复的提示词开头。</td><td>它不让提示词变小。只有缓存文本保持不变时才划算，因此对早前文本的任何改动都是一次新的缓存写入。</td></tr>
+    <tr><td><strong>Context Mode</strong></td><td>直接作用于请求本身：带完整归档的首见折叠、只返回答案的代码运行、缓存标记布置，以及窗口适配。</td><td>它不编辑你的文件，也不改你的智能体设置。它只在线程非常长时的固定步长处重写缓存文本，每步一个请求。</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="评测">评测</h2>
+<h3 id="方法">方法</h3>
+<ul>
+  <li><strong>同一任务，两组。</strong>每一对都让 Claude Code 直连 Anthropic API 与经 Context Mode 背靠背各跑一次同一任务，二进制、模型、提示词与文件相同。两组先后顺序交替。</li>
+  <li><strong>真实客户端。</strong>两组都用 Claude Code 2.1.331。</li>
+  <li><strong>一把密钥。</strong>每对的两组都由同一个 Anthropic API key 支付：同一账号、同一速率限制。</li>
+  <li><strong>无缓存延续。</strong>每一对在项目的 CLAUDE.md 里有自己的 run id，两组相同，且每对各用新的。</li>
+  <li><strong>网关。</strong>线上网关。证据材料写明每对对应的网关 commit。</li>
+  <li><strong>时间。</strong>2026-12-12 至 2026-12-14。</li>
+  <li><strong>校验。</strong>每个任务都有成功校验。只有两组都通过，这一对才计入。位于 5% 留出集（不经 Context Mode 改动）的会话已列出并剔除。</li>
+</ul>
+
+<h3 id="按任务的结果">按任务的结果</h3>
+<div class="tablewrap"><table>
+  <thead><tr><th>任务</th><th>模型</th><th>配对运行</th><th>日期</th><th>经 Context Mode</th></tr></thead>
+  <tbody>
+    <tr><td>在长网页里查一个事实</td><td>Claude Haiku 5.5</td><td class="mono">10</td><td class="mono">2026-12-12 to 2026-12-14</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/look-up-a-fact-in-a-long-web-page-haiku">成本低 79.3%</a></td></tr>
+    <tr><td>来自三页规范文档的事实</td><td>Claude Haiku 5.5</td><td class="mono">6</td><td class="mono">2026-12-13 to 2026-12-14</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/facts-from-three-spec-pages-haiku">成本低 77.5%</a></td></tr>
+    <tr><td>修复 Ruby 项目中的一个红测试</td><td>Claude Opus 5.5</td><td class="mono">2</td><td class="mono">2026-12-13</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/fix-a-red-test-in-a-ruby-project-opus">成本低 32.2%</a></td></tr>
+    <tr><td>来自大型公开文档的事实</td><td>Claude Haiku 5.5</td><td class="mono">15</td><td class="mono">2026-12-12 to 2026-12-14</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/facts-from-big-public-documents-haiku">成本低 22.7%</a></td></tr>
+    <tr><td>关于一周服务器日志的问题</td><td>Claude Haiku 5.5</td><td class="mono">9</td><td class="mono">2026-12-13 to 2026-12-14</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/questions-about-a-week-of-server-logs-haiku">成本低 21.9%</a></td></tr>
+    <tr><td>关于支付导出文件的问题</td><td>Claude Haiku 5.5</td><td class="mono">2</td><td class="mono">2026-12-13</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/questions-about-a-payments-export-haiku">成本低 12.8%</a></td></tr>
+    <tr><td>修复同一仓库的五个失效部分</td><td>Claude Haiku 5.5</td><td class="mono">9</td><td class="mono">2026-12-12 to 2026-12-14</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/fix-five-failing-areas-of-one-repo-haiku">成本低 10.3%</a></td></tr>
+    <tr><td>安全地修改一个配置文件</td><td>Claude Haiku 5.5</td><td class="mono">10</td><td class="mono">2026-12-12 to 2026-12-14</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/change-a-config-file-safely-haiku">成本低 6.1%</a></td></tr>
+  </tbody>
+</table></div>
+<p class="note">这些是 Claude Code 经 Context Mode 在每 5 对计入配对中至少 4 对、且在总计上成本更低的任务。每行背后的配对：<a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13">证据材料</a>。</p>
+
+<h3 id="成本口径直连取客户端自身结果经-context-mode-取网台账本">成本口径：直连取客户端自身结果，经 Context Mode 取网台账本</h3>
+<p>两组都按 API 牌价、在同一把 Anthropic API key 上计价。</p>
+<ul>
+  <li><strong>直连组。</strong>Claude Code 自身的成本结果（每会话取最大值），对该组的会话求和。</li>
+  <li><strong>Context Mode 组。</strong>网关对该组会话的账本，含网关自己发起的模型调用。</li>
+</ul>
+<p>经网关时，Claude Code 自身的数字看不到网关在自己一侧代答 run-code 或抓取时的调用，因此 Context Mode 组不用它，而由账本计入。</p>
+<p>证据材料里的每一对都带两个美元数字，因此每项加总都可复算。</p>
+
+<h2 id="安全与限制">安全与限制</h2>
+<h3 id="它保留什么">它保留什么</h3>
+<ul>
+  <li><strong>完整归档库。</strong>文本在缩短之前先归档，可按 id 读回。密钥与邮箱地址在存储前打码。</li>
+  <li><strong>用户文本。</strong>压缩、上限与长会话归档的第一级绝不缩短或改写你输入的内容。当线程超出模型窗口（约 800,000 token）时，整条旧消息（含更早的用户轮次）带着指针移入归档库，你的第一轮原地保留。</li>
+  <li><strong>签名思考。</strong>携带签名模型思考的消息绝不变动。</li>
+  <li><strong>缓存。</strong>每处改动都发生在首见或固定步长，且在之后的每次请求上产生相同的字节。</li>
+  <li><strong>失败信息。</strong>测试与构建过滤器保留失败的测试、报错行与汇总行的原样。JSON 过滤器与 run-local 打印预算按位置截断、不管行里是什么，堆栈追踪会丢掉库帧；归档库保留全部内容。报错结果绝不上限。</li>
+</ul>
+<h3 id="节省较小时的情形">节省较小时的情形</h3>
+<ul>
+  <li>问题短、工具调用少、输出也少时，可省的余地就小。</li>
+  <li>本就自己过滤数据的模型，从代码模式得到的节省更少。</li>
+</ul>
+<h3 id="它不做的事">它不做的事</h3>
+<ul>
+  <li>它不还原图片。在线程超过约 750,000 token 后，旧图片被替换为一条已移除的说明。</li>
+  <li>它不编辑你的文件或你的智能体设置，也不转售 token。供应商直接向你收费。</li>
+  <li>我们公布 Claude Code 的配对成本运行（<a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a>），用的是 Anthropic API key。</li>
+  <li>已公布的结果包含基准构建当时开启的每一项功能。少了它们，节省会有出入。</li>
+  <li>部分结果取决于客户端如何构造请求。客户端新版本可能改变它们，因此每份证据文件都注明其客户端版本。</li>
+  </ul>
+
+<h2 id="复现这些数字">复现这些数字</h2>
+<p>本页的每个结果都来自本站的证据材料：<a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13">Claude Code 证据</a>与<a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/pairs.jsonl">以 JSON Lines 呈现的每一对</a>。每行是一对，含两组的美元金额、校验与任务。这个脚本从文件复算其中一行：</p>
+<pre><code>import json, sys
+rows = [json.loads(l) for l in open(sys.argv[1])]   # pairs.jsonl
+c = [r for r in rows if r["task"] == sys.argv[2] and r["model"] == sys.argv[3] and r["counted"]]
+D = sum(r["direct_usd"] for r in c)
+G = sum(r["context_mode_usd"] for r in c)
+print(sys.argv[2], len(c), "pairs:", round(100 * (D - G) / D, 1), "% lower,",
+      sum(r["cheaper"] for r in c), "of", len(c), "cheaper")</code></pre>
+<p>用 <code>pairs.jsonl P-W3 claude-haiku-5-5</code> 运行，它会打印 15 对中低 22.7%。你自己的节省取决于你的工作构成；<a href="https://console.contextmode.ai">控制台</a>会从你的流量里测出来。</p>
+
+<p>与其他工具相比：见<a href="/docs-cn/context-mode/docs/landscape#token-与上下文优化器">生态格局</a>。</p>
+
+<div class="next">
+  <a href="/docs-cn/context-mode/docs/benchmarks" class="btn btn-primary">基准测试 →</a>
+  <a href="/docs-cn/context-mode/code-mode" class="btn btn-ghost">代码模式</a>
+  <a href="/docs-cn/context-mode/context-saving" class="btn btn-ghost">上下文节省</a>
+</div>
+<nav class="doc-pager" aria-label="上一页与下一页"><a class="doc-pg pv" href="/docs-cn/context-mode/docs/ci"><span>上一页</span><b>无头 CI</b></a><a class="doc-pg nx" href="/docs-cn/context-mode/docs/prompt-caching"><span>下一页</span><b>提示词缓存</b></a></nav></article><aside class="doc-toc" aria-label="本页内容"><p>本页内容</p><a href="#关键事实">关键事实</a><a href="#概述">概述</a><a href="#编码智能体为什么用掉这么多-token">编码智能体为什么用掉这么多 token</a><a href="#工作原理">工作原理</a><a href="#代码模式">代码模式详解</a><a href="#5-分钟试一试">5 分钟试一试</a><a href="#与其他方案对比">与其他方案对比</a><a href="#评测">评测</a><a href="#安全与限制">安全与限制</a><a href="#复现这些数字">复现这些数字</a></aside></main>
+<footer>
+  <div class="wrap x-foot-grid">
+    <div class="x-foot-brand">
+      <a href="/docs-cn/context-mode/" class="topnav-brand" aria-label="Context Mode 首页">Context Mode<span class="cursor"></span></a>
+      <p>编码智能体与模型之间的控制面。</p>
+    </div>
+    <div class="x-foot-col">
+      <p class="x-foot-h">产品</p>
+      <a href="/docs-cn/context-mode/">Context Mode</a>
+      <a href="/docs-cn/context-mode/engine">Engine</a>
+      <a href="/docs-cn/context-mode/open-source/stats">开源数据</a>
+      <a href="/docs-cn/context-mode/context-saving">上下文节省</a>
+      <a href="/docs-cn/context-mode/recall">召回</a>
+      <a href="/docs-cn/context-mode/protect">保护</a>
+    </div>
+    <div class="x-foot-col">
+      <p class="x-foot-h">资源</p>
+      <a href="/docs-cn/context-mode/docs">文档</a>
+      <a href="/docs-cn/context-mode/docs/quick-start">快速开始</a>
+      <a href="/docs-cn/context-mode/docs/ci">无头 CI</a>
+      <a href="/docs-cn/context-mode/pricing">定价</a>
+      <a href="/docs-cn/context-mode/blog">博客</a>
+      <a href="https://status.contextmode.ai">状态</a>
+      <a href="/docs-cn/context-mode/brand">品牌</a>
+      <a href="/docs-cn/context-mode/llms.txt">llms.txt</a>
+    </div>
+    <div class="x-foot-col footer-bench">
+      <p class="x-foot-h">基准测试</p>
+      <a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a>
+      <a href="/docs-cn/context-mode/benchmarks/vs-induction">对比 Induction</a>
+      <a href="/docs-cn/context-mode/try">试用</a>
+      <a href="https://github.com/contextmode/ci-agent-bench/generate">复现</a>
+    </div>
+    <div class="x-foot-col footer-guides">
+      <p class="x-foot-h">指南</p>
+      <a href="/docs-cn/context-mode/guides/reduce-claude-code-costs">如何降低 Claude Code 开销</a>
+      <a href="/docs-cn/context-mode/guides/what-is-a-coding-agent-gateway">什么是编码智能体网关？</a>
+    </div>
+    <div class="x-foot-col">
+      <p class="x-foot-h">公司</p>
+      <a href="/docs-cn/context-mode/about">关于</a>
+      <a href="/docs-cn/context-mode/contact">联系</a>
+      <a href="/docs-cn/context-mode/privacy">隐私</a>
+      <a href="/docs-cn/context-mode/security">安全</a>
+      <a href="/docs-cn/context-mode/partners">合作伙伴</a>
+      <a href="https://console.contextmode.ai/app">控制台</a>
+      <a href="https://github.com/mksglu/context-mode">GitHub</a>
+      <a href="mailto:sales@context-mode.com">联系销售</a>
+    </div>
+  </div>
+  <div class="wrap"><div class="x-foot-base">
+    <span>© 2026 MKSF LTD <a class="x-foot-status" href="https://status.contextmode.ai"><i></i><span>状态</span></a></span>
+    <span class="footer-addr">MKSF LTD · Suite 8805 5 Brayford Square · London E1 0SG · United Kingdom</span>
+  </div></div>
+</footer>
+<script>
+(()=>{const ls=[...document.querySelectorAll('.doc-toc a')];if(!ls.length)return;
+const hs=ls.map(a=>document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+const on=()=>{let k=0;hs.forEach((h,i)=>{if(h.getBoundingClientRect().top<120)k=i});ls.forEach((a,i)=>a.classList.toggle('on',i===k))};
+addEventListener('scroll',on,{passive:true});on();})();
+</script>
+
+<dialog class="cm-dlg" id="cm-signup" aria-labelledby="cm-signup-h" aria-describedby="cm-signup-v">
+<div class="cm-dlg-in">
+<span class="cm-grab" aria-hidden="true"></span>
+<button class="cm-x" type="button" data-close aria-label="关闭"><svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg></button>
+<h2 id="cm-signup-h">免费开始</h2>
+<p class="cm-val" id="cm-signup-v">Context Mode Gateway：你的编码智能体记得你的项目，你也看得见它花了多少。Context Mode Engine 从终端即可安装。</p>
+<div class="cm-prov">
+<a class="btn btn-primary" data-provider="github" href="https://console.contextmode.ai/gh-start"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>使用 GitHub 继续</a>
+<a class="btn btn-ghost" data-provider="google" href="https://console.contextmode.ai/g-start"><svg viewBox="0 0 18 18" aria-hidden="true"><path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 01-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62z"/><path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.84.86-3.04.86-2.34 0-4.32-1.58-5.03-3.7H.96v2.33A9 9 0 009 18z"/><path fill="#FBBC05" d="M3.97 10.72A5.4 5.4 0 013.68 9c0-.6.1-1.18.29-1.72V4.95H.96A9 9 0 000 9c0 1.45.35 2.83.96 4.05l3.01-2.33z"/><path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58C13.46.89 11.43 0 9 0A9 9 0 00.96 4.95l3.01 2.33C4.68 5.16 6.66 3.58 9 3.58z"/></svg>使用 Google 继续</a>
+</div>
+<p class="cm-fine">免费开始：10,000 次请求，全功能，无需信用卡。登录后，控制台会给你一条接入编码智能体的命令。</p>
+<a class="cm-docs" href="/docs-cn/context-mode/docs/quick-start">阅读文档</a>
+</div>
+</dialog>
+<script src="/docs-cn/context-mode/attribution.js" defer></script>
+<script src="/docs-cn/context-mode/onboard.js" defer></script>
+<script src="/docs-cn/context-mode/site.js" defer></script>
+</body>
+</html>

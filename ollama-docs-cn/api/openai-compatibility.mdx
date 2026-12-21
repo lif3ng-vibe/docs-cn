@@ -250,7 +250,7 @@ curl -X POST http://localhost:11434/v1/chat/completions \
 - [ ] `user`
 - [ ] `n`
 
-`reasoning_effort` 与 `reasoning.effort` 用于控制模型的思考行为。使用 `/api/show` 可以查询每个模型支持的取值及默认值。当模型使用其元数据来解析命名档位时，受支持的名称会精确生效，不受支持的名称则回退到模型默认值。对于仅支持布尔值但可开启思考的模型，可识别的兼容性档位会映射为 `true`，而 `"none"` 则请求 `false`。没有元数据的模型保留原有兼容性别名：`"minimal"` 映射为 `"low"`，`"xhigh"` 或 `"ultra"` 映射为 `"max"`。GPT-OSS 保持其现有的 OpenAI 兼容转换：`"minimal"` 使用 `"low"`，`"xhigh"` 或 `"ultra"` 使用 `"high"`，`"none"` 表示请求不输出思考内容。
+`reasoning_effort` 与 `reasoning.effort` 用于控制模型的思考行为。使用 `/api/show` 可以查询每个模型支持的取值及默认值。当模型使用其元数据来解析命名档位时，受支持的名称会精确生效，不受支持的名称则回退到模型默认值。对于仅支持布尔值但可开启思考的模型，可识别的兼容性档位会映射为 `true`，而 `"none"` 则请求 `false`。没有元数据的模型保留原有兼容性别名：`"minimal"` 映射为 `"low"`，`"xhigh"` 或 `"ultra"` 映射为 `"max"`。GPT-OSS 保持其现有的 OpenAI 兼容转换：`"minimal"` 使用 `"low"`，`"xhigh"` 或 `"ultra"` 使用 `"high"`，`"none"` 使用 `"low"`，因为 GPT-OSS 无法关闭思考。
 
 ### `/v1/completions`
 

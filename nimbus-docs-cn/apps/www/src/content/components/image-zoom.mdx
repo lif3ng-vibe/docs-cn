@@ -1,0 +1,47 @@
+---
+title: Image zoom
+tagline: "内容图片在单个原生 <dialog> 中以全尺寸打开，并带键盘与屏幕阅读器支持。"
+---
+
+import ComponentInstall from "@/components/showcase/ComponentInstall.astro";
+
+## 安装
+
+<ComponentInstall slug="image-zoom" />
+
+新建站点会在 `src/layouts/DocsLayout.astro` 中渲染一次 `<ImageZoom />`。凡是放大后至少能显示到 1.2 倍的内容图片，都会变成一个按钮，点开时最大可占视口的 95%。
+
+已经差不多达到最大显示尺寸的图片——比如手机上的截图——保持为普通图片。调整窗口大小时，按钮会相应地添加或移除。
+
+- **键盘**：Tab 聚焦到图片，Enter 或 Space 打开，Esc 关闭。焦点会返回图片。
+- **屏幕阅读器**：按钮的名称为“Enlarge image: *alt text*”，放大后的图片仍保留 alt 文本。
+- **动态效果**：图片以淡入方式显示；读者偏好减弱动态效果时，不播放动画。
+- **带链接的图片**和位于按钮内的图片不做处理。
+
+## 让单张图片退出缩放
+
+在图片或其任意外层元素上添加 `data-nb-zoom="off"`：
+
+```mdx
+<div data-nb-zoom="off">
+  ![Architecture diagram](./diagram.png)
+</div>
+```
+
+## 移除组件
+
+从 `src/layouts/DocsLayout.astro` 中删除 `<ImageZoom />` 及其 import。图片恢复为普通图片，脚本也会从页面中移除。
+
+## 添加到现有站点
+
+<PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="add image-zoom" />
+
+然后在 `src/layouts/DocsLayout.astro` 中渲染一次，与其他对话框放在一起：
+
+```astro
+---
+import { ImageZoom } from "@/components/ui/image-zoom";
+---
+
+<ImageZoom />
+```

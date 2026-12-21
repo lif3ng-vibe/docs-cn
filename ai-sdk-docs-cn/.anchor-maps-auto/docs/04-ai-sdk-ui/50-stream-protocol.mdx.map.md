@@ -27,10 +27,12 @@ Tool Approval Request Part | 工具审批请求部分 | 工具审批请求部分
 Tool Approval Response Part | 工具审批响应部分 | 工具审批响应部分
 Tool Output Available Part | 工具输出就绪部分 | 工具输出就绪部分
 Tool Output Denied Part | 工具输出拒绝部分 | 工具输出拒绝部分
+Steering Message Part | 引导消息部分 | 引导消息部分
 Start Step Part | 步骤开始部分 | 步骤开始部分
 Finish Step Part | 步骤完成部分 | 步骤完成部分
 Reset Step Part | 步骤重置部分 | 步骤重置部分
 Finish Message Part | 消息完成部分 | 消息完成部分
+Message Metadata Part | 消息元数据部分 | 消息元数据部分
 Abort Part | 中止部分 | 中止部分
 Stream Termination | 流终止 | 流终止
 UI Message Stream Example | UI 消息流示例 | ui-消息流示例

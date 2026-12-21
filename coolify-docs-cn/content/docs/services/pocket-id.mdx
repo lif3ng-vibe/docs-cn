@@ -63,6 +63,20 @@ https://<your-app-url>/setup
 </Callout>
 
 
+## 升级到 Pocket ID v2
+
+新建的服务使用 Pocket ID v2.19。现有服务会保留其原有镜像，直到你在 **Configuration > General > Edit Compose File**（配置 > 常规 > 编辑 Compose 文件）中修改它。
+
+此变更适用于两种部署变体。
+
+1. 设置 `ENCRYPTION_KEY`。新模板会自动设置该值。
+2. 移除 `KEYS_STORAGE`、`KEYS_PATH` 和 `DB_PROVIDER`。
+3. 将 `LDAP_ATTRIBUTE_ADMIN_GROUP` 重命名为 `LDAP_ADMIN_GROUP_NAME`。
+
+用户可能需要重新登录。每个数据库只能使用一个 Pocket ID 实例。
+
+参见[官方迁移指南](https://pocket-id.org/docs/setup/major-releases/migrate-v2?utm_source=coolify.io)。
+
 ## 相关链接
 
 - [官方网站](https://pocket-id.org?utm_source=coolify.io)

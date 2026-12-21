@@ -4,16 +4,25 @@ tagline: "带图标、标题和插槽的内容卡片——配合 CardGrid 组成
 props:
   - name: title
     type: string
-    required: true
-    description: 渲染在卡片顶部的标题。
+    description: 渲染在卡片顶部的标题。标题需要格式时，改传 `title` 插槽。
   - name: icon
     type: string
-    description: "Iconify 图标名（如 `ph:lightning`），渲染在标题上方。"
+    description: "Iconify 图标名（如 `ph:lightning`），渲染在标题上方。想用自定义图形，传一个 `icon` 插槽。"
+  - name: href
+    type: string
+    description: 让整张卡片成为链接。带链接的卡片标题是文本而不是标题标签，因为链接本身已经指名了它。
 ---
 import Showcase from "@/components/showcase/Showcase.astro";
 import Example from "@/components/showcase/Example.astro";
 import { Card } from "@/components/ui/card";
 import { CardGrid } from "@/components/ui/card-grid";
+import ComponentInstall from "@/components/showcase/ComponentInstall.astro";
+import ComponentProps from "@/components/showcase/ComponentProps.astro";
+
+## 安装
+
+<ComponentInstall slug="card" />
+
 
 ## 预览
 
@@ -57,6 +66,20 @@ Iconify 图标名开箱即用——任意 `ph:*`（Phosphor）名称都可以。
   </div>
 </Example>
 
+### 链接型
+
+配置 `href` 后，整张卡片就是链接，适合做一排起点入口。
+
+<Example code={`<Card title="Quickstart" icon="ph:lightning" href="/quickstart/">
+  Install Nimbus and publish your first page.
+</Card>`} contentClass="w-full">
+  <div class="w-full">
+    <Card title="Quickstart" icon="ph:lightning" href="/quickstart/">
+      Install Nimbus and publish your first page.
+    </Card>
+  </div>
+</Example>
+
 ### 卡片网格
 
 把多张卡片包进 CardGrid，即可组成响应式的落地页区块。
@@ -90,3 +113,9 @@ Iconify 图标名开箱即用——任意 `ph:*`（Phosphor）名称都可以。
     </Card>
   </CardGrid>
 </Example>
+
+## API 参考
+
+组件接受的每一个 prop，全部来自同一处声明。
+
+<ComponentProps slug="card" />

@@ -1,0 +1,123 @@
+---
+title: "My Work：本地实时查看器"
+description: "跟进已记录的工作、核查已完成的成果，并在自己的电脑上接手下一个需要人工处理的环节。"
+---
+
+打开 claude-mem 输出的 worker 服务 URL，通常是 `http://localhost:37777`。**My Work** 是默认的本地查看器。它把已记录的人工请求、进度、下一步与已完成的结果汇入一处，让它们变得可读。
+
+面板在本地运行，读取的是你已保存的记忆数据库。展示你的工作不需要云账号、不需要新的模型调用，也不需要联网。记忆时间线、会话、设置与日志都归在 **Memory** 之下，位于同一 worker 上的 `/viewer` 路径。Memory、setup 与 My Work 共用一条顶栏、一套配色与同一个主题选择。
+
+打开面板以及在页面之间切换，是面板仅有的两类上报：两个匿名的[遥测](/telemetry)计数（`work_view_opened`、`work_view_switched`），只携带页面名，不含任何其他信息。它们绝不包含你的请求、提示词、观察记录（observation）或文件路径；`npx claude-mem telemetry disable` 可关闭这两个计数。
+
+## 页面导航
+
+每个页面都有相同的顶栏：**My Work**、**Focus areas**、**Requests**、**Review Stack** 与 **My Rules**，其后是 **Find work**、**Memory** 与 **…**。在手机上，这些入口位于底栏。worker 响应缓慢时导航栏仍然可用。如果你的工作内容无法读取，页面会显示 **Local work couldn't load**，指明是哪一项没有响应，并提供 **Try again** 与 **Open Memory**。
+
+- **My Work** 首先回答一个问题：有多少请求在等你处理。它会显示"3 requests are waiting on you."（有 3 个请求在等你）或"No request is marked as waiting on you."（没有请求被标记为在等你）。排在最前的是第一个等待中的请求，并附上你必须做的那件事。其余请求依次列在 **Also waiting on you** 与 **Also working** 之下，再往下是你的前三个焦点领域（focus area），配有 **See all**。当没有请求在等你时，由拥有最新 review 的进行中请求领衔。
+- **Find work**（Cmd K 或 Ctrl K）搜索页面已加载的焦点领域、请求与正在使用的规则，因此输入不会发出任何请求。结果按其打开的目标分组。最后一行 **Search loaded memories** 会在 Memory 中用同样的词检索。
+- **…** 打开 **Workspace**：主题、语言与焦点领域图案；Machine and sync、Memory 查看器与 Memory 设置；Team view、帮助与反馈，以及开发者选项。
+- **Machine and sync** 显示这台电脑的记忆来源与实时数据流、云同步（cloud sync）、最近一次焦点 review、worker 版本与最近一次学习运行。当最近一次 review 失败时，页面会在其标题下显示一行"Review failed at …"，而 **Review details** 会打开 Machine and sync。导航栏中没有状态徽标。
+
+每个页面和每个标签页都有自己的地址，因此 Back 会回到同一标签页、同一筛选条件与同一滚动位置。
+
+## 焦点领域与子焦点
+
+**Focus areas** 有三个标签页。**Current** 按你设定的优先级顺序列出各个领域，附有检索框与排序。**Suggested** 每次显示一个建议领域及其目标与依据，可供 **Keep area**、**Dismiss**、重命名或合并，每次选择之后都有 **Undo**。**Past focus** 列出已保存的月份（最新的在前），其后是你标记为完成的领域，并链接到 **Build story**。
+
+当一个焦点领域拥有至少两个子焦点（sub focus）时，它的页面会展开为 **sub focus** 卡片：每个主题一张卡片，各以其名字列出其中一条请求，并显示该子焦点共容纳多少条。不属于任何子焦点的请求列在 **More in**（后接领域名）之下；**All requests** 则以状态标签页列出整个领域。子焦点较少的领域会直接打开其列表。空的领域显示一行提示与 **Find a request to move here**。**Other** 列出不属于任何焦点领域的请求。尚未开始的 ask 单独列出，配有 **Copy prompt**——复制的是你自己的原话。**About this area** 与 **Area options**（重命名、编辑目标、重新排序、合并、分享、标记完成）位于页面底部。
+
+子焦点由应用自行生成。在一次刷新中，拥有至少四条请求的领域会向轻量模型提一个问题：其中哪些请求属于同一组。答案在保存前会经过校验：一组需要两条或更多请求，且一条请求至多归入一组。只有当该领域的请求集合发生变化时才会再次提问。在子焦点页面上，**…** 提供 **Rename** 与 **Merge into**，每一行则提供 **Move to another sub focus**。后续的刷新绝不会覆盖你的编辑。
+
+## 请求
+
+**Requests** 列出每一条请求，每条一行：名称、所属焦点领域（或"Not sorted yet"）以及状态。带计数的标签页按状态筛选：**All**、**Needs you**、**Working**、**Idle** 与 **Shipped**。**Find a request** 按标题与摘要筛选；**Filter and sort** 选择领域、已关闭请求与排序方式；**By agent** 按处理该请求的 agent 分组，其余归入 **Agent not recorded**。长列表每次显示 50 行。
+
+## 浏览器设置与你的提示词
+
+浏览器设置只在本机上读取你的本地 agent 历史记录（最近 30 天）。在扫描完成并且你选择 **Discover My Work, Rules & Focus** 之前，不会上传任何内容。该上传会把你输入的提示词全文，连同 session ID、项目名、目录路径与时间戳，发送到 cmem.ai，由其使用第三方 AI 模型提供商处理。上传前你可以取消勾选任何工具，或选择 **Skip the scan** 不发送任何内容。另一个独立的 **Share anonymous usage statistics to help improve your Claude-mem experience** 复选框默认勾选。你可以在继续之前取消勾选；它不会启动记录分析。
+
+扫描会检查较早的 agent 消息或工具输入是否已经包含某条长提示词的开头。这一检查会在不同文字系统之间保留字母与数字，因此中文、日文、阿拉伯文、俄文等语言中复制而来的指令也能被识别，而不会丢弃区分你这条请求的词语。Python 的 owner-goals 导出使用同样的规范化处理。
+
+## 进行中、等待与已核对
+
+- **Working** 表示最近保存的工作状态显示工作正在进行。它不是在线状态的信号，也不保证此刻真的有 agent 在运行。
+- **Your move** 在已记录的工作明确要求人工输入时出现。当最近一次进度 review 判定该请求在等你确认、回复、审查、决定或合并，且那次 review 之后没有记录到任何新内容时，它同样会出现。review 会记下你必须做的那一件事，请求页面会把这句话放在最前面。打开对话，阅读原始请求与依据，然后在正在进行这项工作的 agent 对话中继续。
+- **Done, not checked** 表示父请求曾被明确报告为已完成。一个已完成的子任务或一个已关闭的 agent 会话并不会使其父请求完成。**Needs you** 会把这些与 **Your move** 合并统计。
+- **Checked** 表示你对该版本的成果按过 **Mark checked**。它记录你对这次请求的审查。核对之后可以使用 **Undo**。
+- **Idle** 表示六小时内没有记录到更新的活动；**Shipped** 表示该工作经审查或被记录为已交付。
+
+只有从现在起写入的 review 才会记录请求在等你这件事。在此之前已 review 过的请求，要等它有新活动并触发下一次 review 之后，才会显示为在等你；较早的请求不会自行重新 review。
+
+新的实质性来源更新会使较早的核对失效。如果请求仍被报告为已完成，它会回到 **Done, not checked**；如果已重新打开，则改为显示已记录的工作状态。对于仅本地的 My Work，Checked 标记保存在 claude-mem 数据目录的私有 `work-view-reviews.db` 附属文件（sidecar）中。启用共享 Work View 后，带版本的核对可以通过你账号的工作状态同步。
+
+## Review Stack
+
+在本机 worker 的 My Work 中选择 **Review Stack**，或在移动端导航中选择 **Review**。Cloud Sync 用户可以在自己登录的账号中打开同一视图。[打开远程 Review Stack](https://cmem.ai/work?view=review-stack)。
+
+用 **Browse** 逐张翻看所有卡片。切换到 **Work** 可以把卡片标记为 **Seen**、用 **Save** 保存、留下 **Follow up**，或先跳过留待之后。长按 **Seen** 三秒可以标记整个焦点领域。**History** 让你重访卡片并撤销一次 review。
+
+选择 **Import** 可以导入现有的 `cards.json`，以及其中以相对路径 `imageFile` 指名的图片。agent 可以把同一份卡片列表分批（每批 1–12 张）发送给 `import_review_cards`。为每张原始卡片或变体给定一个稳定的 `key`、一个 `focus`、3–5 个词的 `title`，以及 `what` 与 `context` 各 10–15 个词。附上一个原始的 HTTPS `source`、一个 HTTPS 图片 `preview`、一段精确的 `excerpt`，或在 `imageData` 中放一个 base64 data URL，用作不超过 160 KiB 的 PNG、JPEG 或 WebP 缩略图。下面的示例导入一张文本卡片。
+
+```json
+{
+  "cards": [{
+    "key": "mac-download-checklist",
+    "focus": "Release",
+    "title": "Mac download checklist",
+    "what": "This checklist records the steps for verifying a published Mac download.",
+    "context": "A release owner uses these checks before sharing the app with testers.",
+    "excerpt": "Open the release ZIP. Verify its version and checksum."
+  }]
+}
+```
+
+让你的 agent 调用 `get_review_stack` 来获取链接与当前卡片数量。在配对了 Cloud Sync 设备且启用共享 Work View 的情况下，卡片、Seen 决定、书签与 follow-up 会同步到你的账号。要让新的本地决定只留在那台电脑上，请使用仅本地 setup，或设置 `CLAUDE_MEM_WORK_VIEW_SHARED_STATE=false`。你在托管查看器中所做的更改会保存到你登录时使用的账号。[云同步设置](/cloud-sync)。
+
+## 实时更新
+
+面板会在新的本地数据到达时立即显示。已应用的卡片保持原有顺序。时间戳会刷新，而不会重建你正在阅读的卡片。
+
+**Machine and sync** 上的 **Live feed** 描述本地数据连接，与云同步相互独立。当连接或数据来源出现故障时，面板会继续显示最后收到的工作内容并标示中断。它绝不会把一个已保存的工作状态做成动画来充当 agent 活动的证明。
+
+## 请求页面
+
+打开一个请求就会进入它自己的页面。无论你从哪个页面过来，面包屑都会标明它的焦点领域与子焦点。在名称与摘要之下，第一个框说明现在轮到谁：**Your move** 附已记录的那句话，**Agent's move** 附已记录的下一步，或 **Shipped** 附已经就绪的内容。旁边的 **Request details** 列出进度、最近一次 review、agent 与各个日期。
+
+在其下方，有三扇入口通往其余内容，各带一个计数：
+
+- **Conversation** 列出关联的会话（session）。有多个会话时，你需要先选择一个才能发送任何内容；只有一个时，这扇入口会直接打开它。会话会完整显示你的原始输入，其后是回复框、在 agent 应用中打开的 **Open in** 与 **Copy resume command**。回复框只在这里出现。
+- **Records** 收纳工作状态更新、观察记录、来源与 workstream，其后是仓库的分支与提交。
+- **Deliverables** 列出这项工作产出的文件、文档、页面、pull request 与链接。pull request 显示为"#number · 标题"，发布链接会写明其所属 release。对已交付的请求，这扇入口排在最前。
+
+一段被捕获的对话通常构成一个请求；显式的 `request_id` 字段可以区分相互独立的目标。面板不会臆测两条不相关的对话描述的是同一个请求。
+
+尚未证实对应人工请求的记录会在 **Machine and sync** 上计数（"work records aren't linked to a request yet"）。实时视图只加载有界的近期片段；完整的已保存历史请用 **Memory**。
+
+对于 iMessage 群聊，Claude-Mem Messages 可以通过你 Mac 上的 Messages 或一条已授权的 Photon 线路，为每个聊天在项目中保存新笔记。[下载并设置 Mac observer](https://github.com/thedotmack/claude-mem/blob/main/docs/imessage-mac-app.md)。
+
+## 交付物
+
+你索要演示文稿、报告、HTML 页面、图片或任何其他文件，它就会列在请求页面 **Deliverables** 入口之后。
+
+当 agent 停止时，claude-mem 的 Stop hook 会把这一轮为你产出的内容复制到项目的 **deliverables bucket**（交付物桶）`~/.claude-mem/deliverables/<project>/` 中，并记录每一次复制。即使文件原先产生的地方（一个 worktree、一个草稿目录、一个临时文件夹）已被删除，桶中仍会保留该文件，因此链接持续有效。每份副本按其内容命名（`report-3f9a1c2b.md`），因此同一文件只会入桶一次，修改后的文件则与旧版本并列存放。如果 agent 之后附加了同一会话中早已收集过的副本，其所选标题与附加细节会更新现有记录；文件保持同一链接。
+
+以下两种情况算作交付物（deliverable）：
+
+- **由 agent 附加**：一条 `work_state_write`，其 `work_product`（或 `deliverable`）字段指名了一个本地文件（扩展名不限），或任何其他字段的值是一个供人打开的文件路径（`output_pdf=/path/slides.pdf`）。claude-mem 的 MCP server 说明要求 agent 把你要的东西写成文件，并在收尾前附加它。
+- **写在源码树之外**：agent 用其文件工具写入被 git 忽略的目录（如 `.scratch/`）或任何仓库之外的演示文稿、文档、页面、图片、视频或表格。源文件绝不凭推测复制，因此 `src/` 里的 `.html` 组件留在原地；如果它是交付物，agent 会把它附加进来。
+
+Markdown 与文本交付物内联打开；页面与图片以沙箱方式打开，与已记录文件的方式相同。当副本在桶中且源文件自那之后未被改写时，副本就充当"该文件在哪里产生"这一记录的替身；在复制之后被修改的文件会以更新版本的形态显示在副本旁边。
+
+文件只从 checkout 或系统临时目录复制——host 的 scratchpad 就在那里；其他位置的路径，或指向其他位置的 symlink，会被排除并记入日志，因为 work-state 字段可以在没有权限提示的情况下指名任意路径。prompt 完全为 `<private>` 的轮次不留副本也不留记录，观察记录与摘要遵循同样的规则。桶只属于本机，不会被云同步上传；当 worker 运行在另一台机器上（`CLAUDE_MEM_WORKER_HOST` 不是这台电脑）时，什么都不会复制，因为那个 worker 打不开副本。`CLAUDE_MEM_DELIVERABLES_ENABLED=false` 可关闭复制；已在桶中的文件保留。
+
+## 可选的 Claude.ai 与 ChatGPT 连接
+
+**Connect Claude.ai** 与 **Connect ChatGPT** 操作会打开现有的 CMEM Cloud 设置。点击本身不会连接账号，也不会上传记忆。在启用任何内容之前，请先登录并查看设置与共享范围。
+
+[云同步](/cloud-sync)可以上传已保存的提示词文本与观察记录叙述。没有它，你的本地查看器也照常工作。
+
+## 与团队协作
+
+在 **Workspace** 中开启 **Team view**，**Requests** 就会以看板形式显示：每个提出请求的人占一列，并标出重叠的工作。个人请求与本地 review 笔记仍留在 My Work 中。当看板上只有你一个人时，看板会如实说明并提供 **Start team plan**，后者会打开团队设置与 plan 页面。
+
+要通过邀请加入，运行 `npx claude-mem teambrain join <invite-link>`，批准该设备，并选择要共享哪些项目。开启 Team view 并不会启用共享。[TeamBrain](/usage/teambrain) 对团队有完整说明。

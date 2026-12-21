@@ -1,17 +1,57 @@
 ---
 title: Voyage AI
-description: 了解如何在 AI SDK 中使用 Voyage AI 提供商进行嵌入和重排序。
+description: 了解如何通过 AI Gateway 与直连提供商使用 Voyage AI。
 ---
 
 # Voyage AI 提供商
 
-[Voyage AI](https://www.voyageai.com/) 提供商为 Voyage AI API 提供嵌入和重排序模型支持。
+[Voyage AI](https://www.voyageai.com/) 提供商为 Voyage AI API 提供嵌入和重排序模型支持。你可以通过 [AI Gateway](/providers/ai-sdk-providers/ai-gateway)（推荐）使用 Voyage AI 模型，或使用 `@ai-sdk/voyage` 直接连接。
 
-## 安装
+```ts provider="voyage" model="voyage/voyage-4"
+import { embed } from 'ai';
+__PROVIDER_IMPORT__;
 
-Voyage AI 提供商包含在 `@ai-sdk/voyage` 模块中，可以通过以下方式安装：
+const { embedding } = await embed({
+  model: __EMBEDDING_MODEL__,
+  value: 'A vegetarian lasagna recipe.',
+});
 
-<InstallPackages packages="@ai-sdk/voyage" />
+console.log(embedding);
+```
+
+## 使用 AI Gateway
+
+对于模型字符串，AI SDK 默认使用 AI Gateway。网关（Gateway）通过单一 API 密钥提供跨提供商的模型访问，并支持用量与成本追踪。安装 `ai`：
+
+<InstallPackages packages="ai" />
+
+在你的环境中设置 [AI Gateway API 密钥](https://vercel.com/docs/ai-gateway/getting-started)：
+
+```bash
+export AI_GATEWAY_API_KEY=your_api_key_here
+```
+
+Vercel 部署还可以使用 [OIDC 认证](/providers/ai-sdk-providers/ai-gateway#oidc-身份验证vercel-部署)。配置请参阅 [AI Gateway 提供商文档](/providers/ai-sdk-providers/ai-gateway)，可用模型请参阅[模型目录](https://vercel.com/ai-gateway/models)。
+
+网关功能与提供商选项的支持情况取决于模型以及处理请求的提供商。参见 [Gateway 提供商选项](https://vercel.com/docs/ai-gateway/models-and-providers/provider-options)。
+
+## 使用 `@ai-sdk/voyage`
+
+如需直接访问 Voyage AI，请安装 `ai` 和 `@ai-sdk/voyage`：
+
+<InstallPackages packages="ai @ai-sdk/voyage" />
+
+在 `VOYAGE_API_KEY` 环境变量中设置你的 Voyage AI API 凭证：
+
+```bash
+export VOYAGE_API_KEY=your_api_key_here
+```
+
+AI Gateway 并不暴露 `@ai-sdk/voyage` 中的所有 API。若需提供商特有的 API 或自定义连接设置，请使用直连提供商。
+
+<Note>
+  以下章节介绍直连的 `@ai-sdk/voyage` 提供商，包括其模型工厂方法与设置。网关侧的模型与功能可用性可能有所不同。
+</Note>
 
 ## 提供商实例
 
@@ -39,7 +79,9 @@ const voyage = createVoyage({
   为 API 调用使用不同的 URL 前缀，例如使用代理服务器。
   默认前缀为 `https://api.voyageai.com/v1`。
 
-- **apiKey** _string_
+- **apiKey** _string | PromiseLike&lt;string&gt; | (() =&gt; string | PromiseLike&lt;string&gt;)_
+
+  可以传入一个函数，在每次请求前解析凭证，包括密钥轮换的情形。该函数可以返回字符串或 Promise。凭证的缓存与刷新由该函数自行管理。
 
   通过 `Authorization` 请求头发送的 API 密钥。
   默认取 `VOYAGE_API_KEY` 环境变量。
@@ -122,23 +164,23 @@ const { embedding } = await embed({
 
 ### 模型能力
 
-| 模型                    | 默认维度           | 上下文长度     |
-| ----------------------- | ------------------ | -------------- |
-| `voyage-4-large`        | 1024               | 32,000         |
-| `voyage-4`              | 1024               | 32,000         |
-| `voyage-4-lite`         | 1024               | 32,000         |
-| `voyage-4-nano`         | 1024               | 32,000         |
-| `voyage-code-3.5`       | 1024               | 32,000         |
-| `voyage-code-3`         | 1024               | 32,000         |
-| `voyage-3-large`        | 1024               | 32,000         |
-| `voyage-3.5`            | 1024               | 32,000         |
-| `voyage-3.5-lite`       | 1024               | 32,000         |
-| `voyage-3`              | 1024               | 32,000         |
-| `voyage-3-lite`         | 512                | 32,000         |
-| `voyage-finance-2`      | 1024               | 32,000         |
-| `voyage-multilingual-2` | 1024               | 32,000         |
-| `voyage-law-2`          | 1024               | 16,000         |
-| `voyage-code-2`         | 1536               | 16,000         |
+可以使用 `@ai-sdk/voyage` 中的 `voyageModelCapabilities(modelId)` 按端点分组查询某个模型声明的能力和提供商选项。
+
+{/* model-capabilities:voyage-embedding:start */}
+
+| 模型              | 默认维度           | 上下文长度     | 自定义维度        | 每次调用最大值      |
+| ----------------- | ------------------ | -------------- | ----------------- | ------------------- |
+| `voyage-4-large`  | 1024               | 32,000         | <Check />         | 128                 |
+| `voyage-4`        | 1024               | 32,000         | <Check />         | 128                 |
+| `voyage-4-lite`   | 1024               | 32,000         | <Check />         | 128                 |
+| `voyage-4-nano`   | 1024               | 32,000         | <Check />         | 128                 |
+| `voyage-code-3.5` | 1024               | 32,000         | <Check />         | 128                 |
+| `voyage-code-3`   | 1024               | 32,000         | <Check />         | 128                 |
+| `voyage-3-large`  | 1024               | 32,000         | <Check />         | 128                 |
+| `voyage-3.5`      | 1024               | 32,000         | <Check />         | 128                 |
+| `voyage-3.5-lite` | 1024               | 32,000         | <Check />         | 128                 |
+
+{/* model-capabilities:voyage-embedding:end */}
 
 <Note>
   上表仅列出热门模型。完整的可用模型列表请参见 [Voyage AI
@@ -208,11 +250,32 @@ const { ranking } = await rerank({
 
 ### 模型能力
 
-| 模型              | 上下文长度     |
-| ----------------- | -------------- |
-| `rerank-2.5`      | 32,000         |
-| `rerank-2.5-lite` | 32,000         |
-| `rerank-2`        | 16,000         |
-| `rerank-2-lite`   | 8,000          |
-| `rerank-1`        | 8,000          |
-| `rerank-lite-1`   | 4,000          |
+{/* model-capabilities:voyage-reranking:start */}
+
+| 模型              | 上下文长度     | 文本文档       | 对象文档         | Top N     |
+| ----------------- | -------------- | -------------- | ---------------- | --------- |
+| `rerank-2.5`      | 32,000         | <Check />      | <Check />        | <Check /> |
+| `rerank-2.5-lite` | 32,000         | <Check />      | <Check />        | <Check /> |
+| `rerank-2`        | 16,000         | <Check />      | <Check />        | <Check /> |
+| `rerank-2-lite`   | 8,000          | <Check />      | <Check />        | <Check /> |
+| `rerank-1`        | 8,000          | <Check />      | <Check />        | <Check /> |
+| `rerank-lite-1`   | 4,000          | <Check />      | <Check />        | <Check /> |
+
+{/* model-capabilities:voyage-reranking:end */}
+
+## 提供商选项参考
+
+以下选项定义由提供商目录生成。
+
+{/* model-capabilities:voyage-provider-options:start */}
+
+| 操作      | 选项              | 说明            |
+| --------- | ----------------- | --------------- |
+| embedding | `inputType`       | inputType       |
+| embedding | `truncation`      | truncation      |
+| embedding | `outputDimension` | outputDimension |
+| embedding | `outputDtype`     | outputDtype     |
+| reranking | `returnDocuments` | returnDocuments |
+| reranking | `truncation`      | truncation      |
+
+{/* model-capabilities:voyage-provider-options:end */}

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.last-sync-sha
+apps/web-app/public/skills.json
+apps/web-app/public/skills.json.backup
+apps/web-app/public/skills/
+apps/web-app/public/api/
+apps/web-app/public/sitemap.xml
+*.log

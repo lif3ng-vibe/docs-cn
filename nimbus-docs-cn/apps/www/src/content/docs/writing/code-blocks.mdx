@@ -3,7 +3,7 @@ title: 代码块
 description: 语法高亮、标题、行标注与包管理器标签页。
 aiGenerated: true
 sidebar:
-  order: 4
+  order: 3
 ---
 
 围栏代码块在构建时由 Shiki 完成高亮，并为明暗双主题做了配置，代码块会随站点主题一起切换——不会向客户端下发任何高亮器。
@@ -46,11 +46,12 @@ const broken = err;     // [!code error]
 `<PackageManagers>` 让同一条命令覆盖 npm、pnpm、yarn 和 bun 四种包管理器。它位于默认注册表（registry）中，无需 import：
 
 ```mdx
-<PackageManagers pkg="@cloudflare/nimbus-docs" type="dlx" args="add badge" />
+<PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="add badge" />
 ```
 
 - `type="create"` → `npm create …`
 - `type="run"` → `npm run …`
-- `type="dlx"` → `npx` / `pnpm dlx` / 等
+- `type="exec"` → 项目内已安装的 CLI：`npx @cloudflare/nimbus-docs` / `pnpm nimbus-docs` / `yarn nimbus-docs` / `bunx @cloudflare/nimbus-docs`
+- `type="dlx"` → 下载即用、不经安装：`npx` / `pnpm dlx` / `yarn dlx` / `bunx`
 
-想在同一示例中展示多种语言时，请从注册表安装 `code-group` 组件——参见[添加组件](/adding-components)。
+想在同一示例中展示多种语言时，请从注册表安装 `code-group` 组件——参见[添加组件](/styling/add-components)。

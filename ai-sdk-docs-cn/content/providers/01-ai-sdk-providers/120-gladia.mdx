@@ -1,17 +1,56 @@
 ---
 title: Gladia
-description: 了解如何在 AI SDK 中使用 Gladia 提供商。
+description: 了解如何设置 Gladia 提供商并检查 AI Gateway 可用性。
 ---
 
 # Gladia 提供商
 
-[Gladia](https://gladia.io/) 提供商为 Gladia 语音转写 API 提供语言模型支持。
+[Gladia](https://gladia.io/) 提供商为 Gladia 语音转写 API 提供语言模型支持。Gladia 模型目前无法通过 [AI Gateway](https://vercel.com/ai-gateway/models) 使用，因此开头的示例直接使用 `@ai-sdk/gladia`。支持的替代方式参见下文的[使用 AI Gateway](#using-ai-gateway)。
 
-## 安装
+```ts
+import { transcribe } from 'ai';
+import { gladia } from '@ai-sdk/gladia';
+import { readFile } from 'node:fs/promises';
 
-Gladia 提供商包含在 `@ai-sdk/gladia` 模块中，可以通过以下方式安装：
+const { text } = await transcribe({
+  model: gladia.transcription(),
+  audio: await readFile('audio.mp3'),
+});
 
-<InstallPackages packages="@ai-sdk/gladia" />
+console.log(text);
+```
+
+该示例会转写你项目中的 `audio.mp3` 文件。
+
+## 使用 AI Gateway
+
+当前的 [AI Gateway 模型目录](https://vercel.com/ai-gateway/models)尚未收录 Gladia 模型。本页介绍的 API 请使用 `@ai-sdk/gladia`。要通过网关使用其他语音转写模型，请安装 `ai` 并配置网关 API 密钥：
+
+<InstallPackages packages="ai" />
+
+在你的环境中设置 [AI Gateway API 密钥](https://vercel.com/docs/ai-gateway/getting-started)：
+
+```bash
+export AI_GATEWAY_API_KEY=your_api_key_here
+```
+
+Vercel 部署还可以使用 [OIDC 认证](/providers/ai-sdk-providers/ai-gateway#oidc-身份验证vercel-部署)。支持的模型和 API 请参阅 [Gateway 文档](/providers/ai-sdk-providers/ai-gateway)。
+
+## 使用 `@ai-sdk/gladia`
+
+如需直接访问 Gladia，请安装 `ai` 和 `@ai-sdk/gladia`：
+
+<InstallPackages packages="ai @ai-sdk/gladia" />
+
+在 `GLADIA_API_KEY` 环境变量中设置你的 Gladia API 凭证：
+
+```bash
+export GLADIA_API_KEY=your_api_key_here
+```
+
+<Note>
+  以下章节介绍直连的 `@ai-sdk/gladia` 提供商，包括其模型工厂方法与设置。网关侧的模型与功能可用性可能有所不同。
+</Note>
 
 ## 提供商实例
 
@@ -34,9 +73,11 @@ const gladia = createGladia({
 
 你可以使用以下可选设置来自定义 Gladia 提供商实例：
 
-- **apiKey** _string_
+- **apiKey** _string | PromiseLike&lt;string&gt; | (() =&gt; string | PromiseLike&lt;string&gt;)_
 
-  通过 `Authorization` 请求头发送的 API 密钥。默认取 `GLADIA_API_KEY` 环境变量。
+  传入同步或异步回调，在每次请求前解析密钥。由回调负责凭证的缓存与刷新。
+
+  通过 `x-gladia-key` 请求头发送的 API 密钥。默认取 `GLADIA_API_KEY` 环境变量。
 
 - **headers** _Record&lt;string,string&gt;_
 
@@ -46,6 +87,14 @@ const gladia = createGladia({
 
   自定义 [fetch](https://developer.mozilla.org/en-US/docs/Web/API/fetch) 实现。默认使用全局 `fetch` 函数。可以把它当作中间件拦截请求，或用于测试等场景提供自定义 fetch 实现。
 
+- **pollIntervalMs** _number_
+
+  转写任务状态检查之间的间隔（毫秒）。默认为 `1000`（1 秒）。可以通过 `providerOptions.gladia.pollIntervalMs` 在每次调用时覆盖。
+
+- **pollTimeoutMs** _number_
+
+  等待异步转写任务完成的最长时间（毫秒），超时会抛出 `TranscriptionJobPollingTimedOut` 错误。默认为 `600000`（10 分钟）。转写长音频文件，或启用会延长任务时长的音频智能（audio intelligence）附加功能时，请调大该值。可以通过 `providerOptions.gladia.pollTimeoutMs` 在每次调用时覆盖。
+
 ## 语音转写模型
 
 你可以使用 `.transcription()` 工厂方法创建调用 [Gladia 语音转写 API](https://docs.gladia.io/chapters/pre-recorded-stt/getting-started) 的模型。
@@ -53,6 +102,19 @@ const gladia = createGladia({
 ```ts
 const model = gladia.transcription();
 ```
+
+你也可以通过向工厂方法传入模型 ID 来选择语音转写模型。省略时，Gladia API 会使用其默认模型（`solaria-1`）。
+
+```ts
+const model = gladia.transcription('solaria-3');
+```
+
+受支持模型的示例包括：
+
+- **solaria-1**（默认）— Gladia 的通用模型，语言覆盖最广（100+ 种语言）。支持语码转换（code switching）和多语言配置，可用于预录制和实时转写。
+- **solaria-3** — Gladia 的最新模型，针对欧洲真实世界音频追求最高准确率。**仅限预录制**（异步）——不支持实时转写。仅支持**单一语言**，可从英语、法语、德语、西班牙语或意大利语中选择：在 `languageConfig` 中只传入一种语言，并且不要启用 `codeSwitching`。
+
+两个模型都支持 Gladia 的全部音频智能附加功能。转写其支持的五种欧洲语言之一且准确率最重要时，请选择 `solaria-3`；否则使用默认的 `solaria-1`，以获得最广的语言覆盖、语码转换或实时转写支持。
 
 你还可以通过 `providerOptions` 参数传入其他提供商特有的选项。例如，提供 `summarization` 选项会为各段内容生成摘要。
 
@@ -73,20 +135,11 @@ const result = await transcribe({
 });
 ```
 
-<Note>
-  Gladia 没有多种模型，因此可以省略标准的 `model` ID 参数。
-</Note>
-
 以下提供商选项可用：
 
-- **contextPrompt** _string_
+- **customVocabulary** _boolean | (string | object)[]_
 
-  提供给转写模型的上下文，可能获得更好的准确率。
-  可选。
-
-- **customVocabulary** _boolean | any[]_
-
-  用于提升转写准确率的自定义词汇表。
+  用于提升转写准确率的自定义词汇表。数组形式已弃用（deprecated）；请改用 `true` 配合 `customVocabularyConfig.vocabulary`。无效的数组条目会被忽略并给出警告。显式的词汇表配置会覆盖旧版数组并给出警告。
   可选。
 
 - **customVocabularyConfig** _object_
@@ -96,26 +149,14 @@ const result = await transcribe({
   - **vocabulary** _Array&lt;string | \{ value: string, intensity?: number, pronunciations?: string[], language?: string \}&gt;_
   - **defaultIntensity** _number_
 
-- **detectLanguage** _boolean_
+- **languageConfig** _object_
 
-  是否自动检测语言。
+  语音转写的语言配置。
   可选。
+  - **languages** _string[]_ — 设置了一种语言时，将使用该语言进行转写；否则自动检测语言。
+  - **codeSwitching** _boolean_ — 为 `true` 时，每句话（utterance）都会自动检测语言。
 
-- **enableCodeSwitching** _boolean_
-
-  为多语言音频启用语码转换（code switching）。
-  可选。
-
-- **codeSwitchingConfig** _object_
-
-  语码转换的配置。
-  可选。
-  - **languages** _string[]_
-
-- **language** _string_
-
-  指定音频的语言。
-  可选。
+  提供该配置时会覆盖所有旧版语言选项。
 
 - **callback** _boolean_
 
@@ -157,7 +198,6 @@ const result = await transcribe({
   - **numberOfSpeakers** _number_
   - **minSpeakers** _number_
   - **maxSpeakers** _number_
-  - **enhanced** _boolean_
 
 - **translation** _boolean_
 
@@ -169,8 +209,12 @@ const result = await transcribe({
   翻译的配置。
   可选。
   - **targetLanguages** _string[]_
-  - **model** _'base' | 'enhanced'_
+  - **model** _'base' | 'batch' | 'enhanced'_
   - **matchOriginalUtterances** _boolean_
+  - **lipsync** _boolean_
+  - **contextAdaptation** _boolean_
+  - **context** _string_
+  - **informal** _boolean_
 
 - **summarization** _boolean_
 
@@ -183,24 +227,9 @@ const result = await transcribe({
   可选。
   - **type** _'general' | 'bullet_points' | 'concise'_
 
-- **moderation** _boolean_
-
-  启用内容审核。
-  可选。
-
 - **namedEntityRecognition** _boolean_
 
   启用命名实体识别。
-  可选。
-
-- **chapterization** _boolean_
-
-  启用转写结果的章节划分。
-  可选。
-
-- **nameConsistency** _boolean_
-
-  启用转写结果中的名称一致性。
   可选。
 
 - **customSpelling** _boolean_
@@ -213,17 +242,6 @@ const result = await transcribe({
   自定义拼写的配置。
   可选。
   - **spellingDictionary** _Record&lt;string, string[]&gt;_
-
-- **structuredDataExtraction** _boolean_
-
-  启用结构化数据提取。
-  可选。
-
-- **structuredDataExtractionConfig** _object_
-
-  结构化数据提取的配置。
-  可选。
-  - **classes** _string[]_
 
 - **sentimentAnalysis** _boolean_
 
@@ -240,6 +258,21 @@ const result = await transcribe({
   音频到 LLM 的配置。
   可选。
   - **prompts** _string[]_
+  - **model** _string_
+
+- **piiRedaction** _boolean_
+
+  启用 PII（个人身份信息）脱敏。
+  可选。
+
+- **piiRedactionConfig** _object_
+
+  PII 脱敏的配置。
+  可选。
+  - **entityTypes** _string[]_
+  - **processedTextType** _'MARKER' | 'MASK'_
+
+  该配置需要 `piiRedaction: true`，否则 SDK 会发出警告。非空的 `entityTypes` 列表会把脱敏限制在所列类型上，并替换默认覆盖范围。省略该列表或使用空列表则采用提供商的默认覆盖范围。实体类型与预设请参见 [Gladia 的 PII 文档](https://docs.gladia.io/chapters/audio-intelligence/pii-redaction)。
 
 - **customMetadata** _Record&lt;string, any&gt;_
 
@@ -251,18 +284,131 @@ const result = await transcribe({
   启用句子检测。
   可选。
 
-- **displayMode** _boolean_
-
-  启用显示模式。
-  可选。
-
 - **punctuationEnhanced** _boolean_
 
   启用增强标点。
   可选。
 
+- **pollIntervalMs** _number_
+
+  本次调用中转写任务状态检查之间的间隔（毫秒）。覆盖提供商级的 `pollIntervalMs` 设置。默认为 `1000`（1 秒）。
+  可选。
+
+- **pollTimeoutMs** _number_
+
+  本次调用中等待转写任务完成的最长时间（毫秒）。覆盖提供商级的 `pollTimeoutMs` 设置。默认为 `600000`（10 分钟）。
+  可选。
+
+这些轮询选项控制的是 SDK 的轮询循环，不会发送给 Gladia API。
+
+### 已弃用选项
+
+旧版选项仍然被接受。SDK 在把这些选项转换为当前请求形态时会发出 `deprecated` 警告：
+
+| 旧版选项                        | 替代方案与行为                                                                              |
+| ------------------------------- | ------------------------------------------------------------------------------------------- |
+| `language`                      | `languageConfig.languages: [language]`                                                      |
+| `detectLanguage`                | 空的 `languageConfig.languages` 会在未配置固定语言时启用检测。                              |
+| `enableCodeSwitching`           | `languageConfig.codeSwitching`                                                              |
+| `codeSwitchingConfig.languages` | `languageConfig.languages`；仅在旧版 `enableCodeSwitching` 为 `true` 时使用。               |
+| `customVocabulary` 数组         | `customVocabulary: true` 和 `customVocabularyConfig.vocabulary`                             |
+
+显式的 `languageConfig`（包括 `{}`）会覆盖所有旧版语言字段。启用旧版语码转换时，其候选语言优先于旧版固定的 `language`。仅有旧版配置对象本身不会启用语码转换。
+
+以下选项不再受 Gladia v2 预录制 API 支持，会被省略并发出 `unsupported` 警告：`contextPrompt`、`moderation`、`chapterization`、`nameConsistency`、`structuredDataExtraction`、`structuredDataExtractionConfig`、`displayMode` 和 `diarizationConfig.enhanced`。
+
+模型注册表使用的标准 `transcriptionModel(id)` 提供商别名也会把所选标识符转发给 Gladia。`default` 标识符会省略 `model`，由 Gladia 选择其默认值；其他标识符由提供商服务校验。
+
+### 提供商元数据
+
+Gladia 的音频智能附加功能会在转写结果旁边返回各自的结果。AI SDK 把解析后的 Gladia 响应暴露在 `result.providerMetadata.gladia` 上，因此启用某个选项时，其输出仍然可以访问：
+
+```ts highlight="11-12"
+const result = await transcribe({
+  model: gladia.transcription(),
+  audio: await readFile('audio.mp3'),
+  providerOptions: {
+    gladia: {
+      summarization: true,
+    },
+  },
+});
+
+const gladiaResult = result.providerMetadata.gladia.result as
+  | { summarization?: { results?: string | null } }
+  | undefined;
+console.log(gladiaResult?.summarization?.results);
+```
+
+`providerMetadata.gladia` 下提供以下值：
+
+- **status** _'done'_ — 任务状态。仅在任务完成时返回元数据；任务失败会改为抛出错误。错误行为见下文。
+- **result.metadata** — `audio_duration`、`number_of_distinct_channels`、`billing_time` 和 `transcription_time`。
+- **result.transcription** — `full_transcript`、`languages` 和 `utterances`，启用对应选项时还包括 `sentences` 和 `subtitles`。
+- **result.translation** — 启用 `translation` 时的翻译结果。
+- **result.summarization** — 启用 `summarization` 时的摘要。
+- **result.named_entity_recognition** — 启用 `namedEntityRecognition` 时检测到的实体。
+- **result.sentiment_analysis** — 启用 `sentimentAnalysis` 时每个分段的情感。
+- **result.audio_to_llm** — 启用 `audioToLlm` 时的 LLM 响应。
+- **result.sentences** — 启用 `sentences` 时的句子结果。Gladia 已弃用该位置；相同内容也可在 `result.transcription.sentences` 中获取。
+
+每个附加功能都会在 `results` 旁边报告 `success`、`is_empty`、`exec_time` 和 `error`；读取结果前请先检查它们。附加功能的有效载荷会按 Gladia 返回的原样透传。当 Gladia 报告 `status: 'error'` 时，`transcribe` 会抛出一个错误，其消息和 `cause` 包含 Gladia 的 `error_code`，即失败请求的 HTTP 状态码（400–599）。返回的元数据中 `error_code` 始终为 `null`。
+
 ### 模型能力
 
-| 模型      | 语音转写   | 时长      | 分段      | 语言      |
-| --------- | ------------- | --------- | --------- | --------- |
-| `Default` | <Check />     | <Check /> | <Check /> | <Check /> |
+你可以使用 `@ai-sdk/gladia` 中的 `gladiaModelCapabilities(modelId)` 按端点查询模型声明的能力与提供商选项。
+
+{/* model-capabilities:gladia-transcription:start */}
+
+| 模型        | 语音转写     | 流式      | 时长      | 分段      | 语言      |
+| ----------- | ------------- | --------- | --------- | --------- | --------- |
+| `solaria-1` | <Check />     | <Cross /> | <Check /> | <Check /> | <Check /> |
+| `solaria-3` | <Check />     | <Cross /> | <Check /> | <Check /> | <Check /> |
+
+{/* model-capabilities:gladia-transcription:end */}
+
+### 提供商选项目录
+
+{/* model-capabilities:gladia-provider-options:start */}
+
+| 操作          | 选项                             | 描述                                                                                              |
+| ------------- | -------------------------------- | -------------------------------------------------------------------------------------------------- |
+| transcription | `contextPrompt`                  | 已弃用，会被忽略并发出不支持警告。                                                                |
+| transcription | `customVocabulary`               | 用于提升转写准确率的自定义词汇表。可以是布尔值或自定义词条数组。                                  |
+| transcription | `customVocabularyConfig`         | 自定义词汇表的配置。                                                                              |
+| transcription | `detectLanguage`                 | 是否自动检测音频的语言。                                                                          |
+| transcription | `enableCodeSwitching`            | 是否启用语码转换（同一段音频中出现多种语言）。                                                    |
+| transcription | `codeSwitchingConfig`            | 语码转换的配置。                                                                                  |
+| transcription | `language`                       | 转写使用的特定语言。                                                                              |
+| transcription | `languageConfig`                 | 语音转写的语言配置。                                                                              |
+| transcription | `callback`                       | 转写完成时是否启用回调。                                                                          |
+| transcription | `callbackConfig`                 | 回调的配置。                                                                                      |
+| transcription | `subtitles`                      | 是否生成字幕。                                                                                    |
+| transcription | `subtitlesConfig`                | 字幕生成的配置。                                                                                  |
+| transcription | `diarization`                    | 是否启用说话人分离（说话人识别）。                                                                |
+| transcription | `diarizationConfig`              | 说话人分离的配置。                                                                                |
+| transcription | `translation`                    | 是否翻译转写结果。                                                                                |
+| transcription | `translationConfig`              | 翻译的配置。                                                                                      |
+| transcription | `summarization`                  | 是否生成转写结果的摘要。                                                                          |
+| transcription | `summarizationConfig`            | 摘要的配置。                                                                                      |
+| transcription | `moderation`                     | 已弃用，会被忽略并发出不支持警告。                                                                |
+| transcription | `namedEntityRecognition`         | 是否启用命名实体识别。                                                                            |
+| transcription | `chapterization`                 | 已弃用，会被忽略并发出不支持警告。                                                                |
+| transcription | `nameConsistency`                | 已弃用，会被忽略并发出不支持警告。                                                                |
+| transcription | `customSpelling`                 | 是否启用自定义拼写。                                                                              |
+| transcription | `customSpellingConfig`           | 自定义拼写的配置。                                                                                |
+| transcription | `structuredDataExtraction`       | 已弃用，会被忽略并发出不支持警告。                                                                |
+| transcription | `structuredDataExtractionConfig` | 已弃用，会被忽略并发出不支持警告。                                                                |
+| transcription | `sentimentAnalysis`              | 是否对转写结果进行情感分析。                                                                      |
+| transcription | `audioToLlm`                     | 是否将音频发送给语言模型处理。                                                                    |
+| transcription | `audioToLlmConfig`               | 音频到语言模型处理的配置。                                                                        |
+| transcription | `piiRedaction`                   | 是否启用 PII 脱敏。                                                                               |
+| transcription | `piiRedactionConfig`             | PII 脱敏的配置。                                                                                  |
+| transcription | `customMetadata`                 | 随转写一起包含的自定义元数据。                                                                    |
+| transcription | `sentences`                      | 是否包含句子级分段。                                                                              |
+| transcription | `displayMode`                    | 已弃用，会被忽略并发出不支持警告。                                                                |
+| transcription | `punctuationEnhanced`            | 是否增强转写结果中的标点。                                                                        |
+| transcription | `pollIntervalMs`                 | 任务状态检查之间的间隔（毫秒）；覆盖提供商设置。                                                  |
+| transcription | `pollTimeoutMs`                  | 最大轮询时长（毫秒）；覆盖提供商设置。                                                            |
+
+{/* model-capabilities:gladia-provider-options:end */}

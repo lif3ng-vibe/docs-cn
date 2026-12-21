@@ -1,0 +1,62 @@
+---
+title: n8n
+description: 在手动 n8n 工作流中显式保存（explicit save）、搜索并取回项目记忆。
+icon: diagram-project
+---
+
+这个[可导入的工作流](https://github.com/thedotmack/claude-mem/blob/main/examples/n8n/memory.workflow.json)使用 n8n 内置的 HTTP Request 节点与 Claude-Mem 既有的本地 API。它显式保存一条笔记，确认该保存，搜索所选项目，并按回执 ID（receipt ID）取回已保存的记录。它不包含任何模型节点、定时计划、自动捕获（automatic capture）或新的存储服务。
+
+## 连接
+
+请使用与 Claude-Mem worker 同一台工作站上的自托管（self-hosted）n8n。本示例面向回环访问，而非 n8n Cloud 或另一个容器的 `localhost`。
+
+导入 `examples/n8n/memory.workflow.json`。该文件不带 workflow ID，因此不会按固定 ID 覆盖无关的工作流。之后的运行请复用已导入的工作流，而不是重复导入副本。它处于未激活状态，且只有一个手动触发器。
+
+运行前先编辑 Configure 节点：
+
+- `baseUrl` 是你实际的 worker 源（origin），包含其端口。其中的 `37700` 只是占位符，不是端口发现。要找到端口，请读取 `~/.claude-mem/settings.json` 中的 `CLAUDE_MEM_WORKER_PORT`。若未设置，worker 会使用其按用户计算的默认值 `37700 + (your user ID % 100)`，在 macOS 与 Linux 上可用 `echo $((37700 + $(id -u) % 100))` 打印。用 `curl -s http://127.0.0.1:PORT/api/health` 检查。
+- `project` 是你想保存和读取的精确 Claude-Mem 项目名称。
+- `text`、`title` 与 `query` 描述显式请求的笔记与查询。
+
+不要把凭据放进 URL 或笔记里。该工作流使用所有者的本地 worker 信任模型。它不添加任何多用户授权边界。
+
+使用 n8n CLI，在执行前完成导入并查出所得的 workflow ID：
+
+```bash
+n8n import:workflow --input examples/n8n/memory.workflow.json
+n8n list:workflow
+n8n execute --id YOUR_IMPORTED_ID --rawOutput
+```
+
+确认执行的 `status` 为 `success`，且 Retrieve 节点包含预期的 ID、项目与文本。n8n CLI 在工作流出错后也可能以零码退出，因此仅凭退出码不能证明成功。
+
+## 行为与数据流
+
+Save 节点把 `text`、`title` 与 `project` 发送到 `/api/memory/save`。Confirm save 节点要求 worker 返回 `success: true` 响应。未经确认的保存会在任何召回（recall）请求之前进入 Stop And Error。Search 节点把结果收窄到已配置的项目。Retrieve 节点用同样的项目过滤器，从已确认的保存回执中取回 ID。
+
+每个 HTTP 请求有 5 秒超时。工作流有 30 秒执行上限，没有重试设置，也没有自动触发器。再次运行它就是又一次显式保存请求。要在不重复保存的情况下召回既有笔记，请改编该工作流以使用那个既有 ID。
+
+已配置的笔记经由 worker 既有的隐私与存储规则保存。已保存内容遵循你既有的同步设置。n8n 还会按你的实例设置保留执行数据，因此被召回的记忆可能出现在其执行历史中。该工作流不发起任何模型提供商调用。
+
+## 已验证的实操流程
+
+已在 macOS 上用 n8n 2.47.4 与 Node 24.15.0 验证。这一经过测试的配置请使用真实的 Node 24 二进制文件；用 `node --version` 检查。这个隔离的 CLI 演练不需要 n8n 账户或付费模型。
+
+在构建 Claude-Mem 之后，把 `NODE_BIN` 设为 Node 24，把 `N8N_CLI` 设为已安装的 `n8n/bin/n8n` 脚本，并把 Bun 加入 PATH，然后运行：
+
+```bash
+python3 tests/fixtures/n8n-smoke.py
+```
+
+该夹具（fixture）用独立的数据库运行真正的导入器与执行引擎。它校验精确的已保存 ID 与文本，排除另一项目的搜索结果，拒绝未确认保存的 HTTP 成功响应，并验证已停止的 worker 会让工作流失败。它检查运行数据，而不依赖进程退出码。所有记录均为合成数据。Windows/Linux、n8n Cloud 与容器网络未经测试。
+
+## 故障排查
+
+- **保存因连接错误失败，或 5 秒后超时**。worker 没有运行，或 `baseUrl` 端口不对。用 `curl -s http://127.0.0.1:PORT/api/health` 检查。如果 n8n 运行在容器中，`127.0.0.1` 指容器本身，而不是你的工作站。
+- **运行停止**，并显示 “The worker did not confirm a saved memory.” worker 未返回 `success: true`，因此没有搜索或取回任何内容。在执行记录中打开 Save 节点的输出，读取 worker 的响应。
+
+## 断开
+
+让工作流保持未激活状态；如果不再需要，只删除已导入的工作流即可。其执行历史请按你的 n8n 保留策略另行删除。断开不会删除 Claude-Mem 的记忆，也不会改动无关的工作流、hook 或 MCP 配置。
+
+该示例遵循 n8n 的 [HTTP Request 节点官方文档](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest/)，不使用任何自定义节点包。

@@ -1,7 +1,7 @@
 ---
 title: "在 Orca 中使用 Claude Code"
-description: "Claude Code 作为 Orca 的一等终端智能体运行——账号感知的会话启动、用量追踪与账号热切换。"
-source: "https://www.onorca.dev/docs/agents/claude-code"
+description: "在 Orca 中运行 Anthropic 的 Claude Code——自动设置 ~/.claude、实时用量追踪、一键账号热切换与子智能体对话记录导航。"
+source: "https://orca.dev/docs/agents/claude-code"
 ---
 
 Claude Code 是 Anthropic 的智能体 CLI。Orca 将其作为一等终端智能体运行，提供账号感知的会话启动、用量追踪和账号热切换。
@@ -18,15 +18,15 @@ Claude Code 是 Anthropic 的智能体 CLI。Orca 将其作为一等终端智能
 
 ## 用量与限流
 
-Orca 读取本地 `~/.claude` 的用量状态，在状态栏显示当前用量以及距离限流的接近程度。参见[用量与限流追踪](/agents/usage-tracking)。
+Orca 通过你现有的 Claude Code 登录从 Anthropic 获取 Claude 用量，在状态栏显示当前用量以及距离限流的接近程度。参见[用量与限流追踪](/agents/usage-tracking)。
 
 ## 账号热切换
 
-Orca 支持多个 Claude 账号，并可一键在它们之间切换，与 Codex 的流程一致。即使有正在运行的 Claude 会话，切换账号也能进行——Orca 会用一道护栏挡住进行中的切换，避免触发重叠的身份验证刷新。参见[热切换 Codex 账号](/agents/codex-hot-swap)——Claude 的流程与之完全同形。
+Orca 支持多个 Claude 账号，并可一键在它们之间切换，与 Codex 的流程一致。即使有正在运行的 Claude 会话，切换账号也能进行——Orca 会用一道护栏挡住进行中的切换，避免触发重叠的身份验证刷新。切换会保留你共享的 MCP 服务器登录状态，因此切换后无需重新对 MCP 服务器进行身份验证。参见[热切换 Codex 账号](/agents/codex-hot-swap)——Claude 的流程与之完全同形。
 
 ## 子智能体与团队
 
-后台子智能体和 Agent Teams 队友可以在 worktree 智能体列表和[智能体仪表盘](/model/agents-sessions#智能体仪表盘)中，以主智能体下方可展开的子行形式显示。选中某个子行会聚焦主终端。
+后台子智能体和 Agent Teams 队友可以在 worktree 智能体列表和[智能体仪表盘](/model/agents-sessions#智能体仪表盘)中，以主智能体下方可展开的子行形式显示。选中一个子项即可在主终端中查看其对话记录，再选中父项即可返回；一个眼睛图标会标出当前显示的对话记录。当 Claude 状态钩子可用时，此导航默认开启。如果你希望主终端始终留在视野内，可以在 **Settings → Agents → Claude subagent navigation**（设置 → 智能体 → Claude 子智能体导航）下将其关闭。更改此设置后，请启动一个全新的 Claude 会话。
 
 ## 钩子与记忆
 

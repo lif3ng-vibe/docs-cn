@@ -5,7 +5,7 @@ description: Experimental_SandboxSession 接口的 API 参考。
 
 # `Experimental_SandboxSession`
 
-`Experimental_SandboxSession` 接口描述了一个工具可用来运行命令的执行环境。通过 `experimental_sandbox` 选项将实验性沙箱传递给 `generateText`、`streamText`、`ToolLoopAgent.generate`、`ToolLoopAgent.stream` 或智能体 UI 流辅助函数，即可让它在工具描述函数与工具执行中可用。
+`Experimental_SandboxSession` 接口描述了一个工具可用来运行命令并访问文件的执行环境。通过 `experimental_sandbox` 选项将实验性沙箱传递给 `generateText`、`streamText`、`ToolLoopAgent.generate`、`ToolLoopAgent.stream` 或智能体 UI 流辅助函数，即可让它在工具描述函数与工具执行中可用。
 
 <Note type="warning">
   该 API 是实验性的，可能在补丁版本中发生变化。传入实验性沙箱并不会把工具本身
@@ -25,18 +25,84 @@ description: Experimental_SandboxSession 接口的 API 参考。
 ```ts
 type Experimental_SandboxSession = {
   readonly description: string;
+
   readonly run: (options: {
     command: string;
     workingDirectory?: string;
     env?: Record<string, string>;
     abortSignal?: AbortSignal;
-  }) => PromiseLike<{
-    exitCode: number;
-    stdout: string;
-    stderr: string;
-  }>;
+  }) => PromiseLike<{ exitCode: number; stdout: string; stderr: string }>;
+  readonly spawn: (options: {
+    command: string;
+    workingDirectory?: string;
+    env?: Record<string, string>;
+    abortSignal?: AbortSignal;
+    stdin?: boolean;
+  }) => PromiseLike<Experimental_SandboxProcess>;
+
+  readonly readFile: (options: {
+    path: string;
+    abortSignal?: AbortSignal;
+  }) => PromiseLike<ReadableStream<Uint8Array> | null>;
+  readonly readBinaryFile: (options: {
+    path: string;
+    abortSignal?: AbortSignal;
+  }) => PromiseLike<Uint8Array | null>;
+  readonly readTextFile: (options: {
+    path: string;
+    encoding?: string;
+    startLine?: number;
+    endLine?: number;
+    abortSignal?: AbortSignal;
+  }) => PromiseLike<string | null>;
+
+  readonly writeFile: (options: {
+    path: string;
+    content: ReadableStream<Uint8Array>;
+    abortSignal?: AbortSignal;
+  }) => PromiseLike<void>;
+  readonly writeBinaryFile: (options: {
+    path: string;
+    content: Uint8Array;
+    abortSignal?: AbortSignal;
+  }) => PromiseLike<void>;
+  readonly writeTextFile: (options: {
+    path: string;
+    content: string;
+    encoding?: string;
+    abortSignal?: AbortSignal;
+  }) => PromiseLike<void>;
+
+  readonly stat: (options: {
+    path: string;
+    abortSignal?: AbortSignal;
+  }) => PromiseLike<Experimental_SandboxFileStat | null>;
+  readonly listDirectory: (options: {
+    path: string;
+    abortSignal?: AbortSignal;
+  }) => PromiseLike<Array<Experimental_SandboxDirectoryEntry> | null>;
+  readonly deleteFile: (options: {
+    path: string;
+    abortSignal?: AbortSignal;
+  }) => PromiseLike<boolean>;
+};
+
+type Experimental_SandboxFileStat = {
+  type: 'file' | 'directory' | 'other';
+  size: number;
+};
+
+type Experimental_SandboxDirectoryEntry = {
+  name: string;
+  type: 'file' | 'directory' | 'symlink' | 'other';
 };
 ```
+
+## 路径
+
+每个方法中的相对路径（包括 `run` 和 `spawn` 的 `workingDirectory` 选项）都会相对于同一个基准目录解析：即 `run` 和 `spawn` 在未给定 `workingDirectory` 时启动所在的目录。基准目录在会话的生命周期内不会改变。在命令内部更改目录（例如使用 `cd`）只影响该命令本身。绝对路径按原样使用。
+
+这使工具可以组合使用各方法。例如，`run` 执行的 `grep` 命令打印出的路径可以传给 `readTextFile`。
 
 ## 属性
 
@@ -84,6 +150,42 @@ type Experimental_SandboxSession = {
           ],
         },
       ],
+    },
+    {
+      name: 'spawn',
+      type: '(options: { command: string; workingDirectory?: string; env?: Record<string, string>; abortSignal?: AbortSignal; stdin?: boolean }) => PromiseLike<Experimental_SandboxProcess>',
+      description:
+        '启动一个长期运行的进程并立即返回一个句柄（handle），该句柄可流式读取标准输出和标准错误、可等待其结束，也可被终止。设置 `stdin: true` 时，标准输入保持打开，句柄上还会多出一个可写的 `stdin` 流；不支持此特性的实现会在启动命令前拒绝。',
+    },
+    {
+      name: 'readFile / readBinaryFile / readTextFile',
+      type: '(options: { path: string; abortSignal?: AbortSignal }) => PromiseLike<ReadableStream<Uint8Array> | Uint8Array | string | null>',
+      description:
+        '将一个文件读取为字节流、原始字节或解码后的文本。文件不存在时以 `null` 完成。`readTextFile` 接受 `encoding`（默认 `utf-8`）以及从 1 开始、含首含尾的 `startLine` 和 `endLine`。',
+    },
+    {
+      name: 'writeFile / writeBinaryFile / writeTextFile',
+      type: '(options: { path: string; content: ReadableStream<Uint8Array> | Uint8Array | string; abortSignal?: AbortSignal }) => PromiseLike<void>',
+      description:
+        '将字节流、原始字节或字符串写入一个文件。会创建父目录并覆盖已存在的文件。路径是目录时拒绝。',
+    },
+    {
+      name: 'stat',
+      type: '(options: { path: string; abortSignal?: AbortSignal }) => PromiseLike<Experimental_SandboxFileStat | null>',
+      description:
+        '返回某个路径的类型（`file`、`directory` 或 `other`）和以字节为单位的大小。目录的大小由实现定义。会跟随符号链接。路径不存在时以 `null` 完成。',
+    },
+    {
+      name: 'listDirectory',
+      type: '(options: { path: string; abortSignal?: AbortSignal }) => PromiseLike<Array<Experimental_SandboxDirectoryEntry> | null>',
+      description:
+        '列出一个目录的条目，不深入子目录。每个条目包含 `name` 和 `type`（`file`、`directory`、`symlink` 或 `other`）；不跟随符号链接。顺序未指定。目录不存在时以 `null` 完成，路径不是目录时拒绝。',
+    },
+    {
+      name: 'deleteFile',
+      type: '(options: { path: string; abortSignal?: AbortSignal }) => PromiseLike<boolean>',
+      description:
+        '删除一个文件。删除符号链接本身，而不是其目标。文件被删除时以 `true` 完成，文件不存在时以 `false` 完成。路径是目录时拒绝。',
     },
   ]}
 />

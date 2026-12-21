@@ -1,0 +1,36 @@
+---
+title: 编码智能体配置
+description: 通过智能体技能或对 LLM 友好的文档，让你的 AI 编码工具接入 OpenUI。
+---
+
+## 智能体技能
+
+OpenUI 提供了一个 [Agent Skill（智能体技能）](https://agentskills.io)，教 AI 编码助手如何用 OpenUI Lang 构建生成式 UI（generative UI）应用。安装之后，你的 AI 助手就能搭建项目骨架、定义组件、生成系统提示词、接好 `Renderer`，并调试格式有误的 LLM 输出。
+
+适用于 Claude Code、Cursor、GitHub Copilot、Codex，以及任何支持 [agentskills.io](https://agentskills.io) 标准的智能体。
+
+该技能及其配套参考资料维护在 [`thesysdev/skills`](https://github.com/thesysdev/skills/tree/main/skills/openui) 仓库中。
+
+### 通过 skills CLI 安装（推荐）
+
+```bash
+npx skills add thesysdev/skills --skill openui
+```
+
+### 技能覆盖的内容
+
+| 领域               | 说明                                                                          |
+| :----------------- | :---------------------------------------------------------------------------- |
+| 组件设计           | `defineComponent`、`createLibrary`、`.ref` 组合、schema 排序                  |
+| OpenUI Lang 语法   | 表达式类型、位置参数、前向引用、流式规则                                      |
+| 系统提示词         | `library.prompt()`、`preamble`、`additionalRules`、`examples`、CLI 生成       |
+| 渲染               | `<Renderer />`、渐进式渲染、`onAction`、`onParseResult`                       |
+| SDK 包             | `react-lang`、`react-headless`、`react-ui`——各自适用的场景                    |
+| 调试               | 诊断格式有误的输出、校验错误、未解析的前向引用                                |
+
+## 对 LLM 友好的文档
+
+对于支持 `llms.txt` 的工具，或者当你想把文档直接加载进上下文时：
+
+- [`/llms.txt`](/llms.txt)——所有文档页面的索引
+- [`/llms-full.txt`](/llms-full.txt)——完整文档合并为单文件

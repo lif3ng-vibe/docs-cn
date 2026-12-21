@@ -1,49 +1,46 @@
 ---
 title: "WordPress"
-description: "Website and blogging platform."
+description: "网站与博客平台。"
 og:
   description: "Run WordPress on Coolify for blogging, CMS, e-commerce with plugins, themes, and world's most popular website building platform."
 category: "CMS"
 icon: "/docs-cn/coolify/images/services/wordpress-logo.svg"
-disabled: true
 ---
 
-<Callout type="error" title="SERVICE TEMPORARILY DISABLED">
+<Callout type="info" title="PHP 安全更新">
 
-This service's one-click templates are temporarily disabled in Coolify because of the PHP security vulnerabilities **CVE-2026-109618** and **CVE-2026-109619**. New deployments from the service catalog are unavailable while patched container images are verified.
-
-See the [PHP security advisory](/knowledge-base/php-security-advisory-2026) for guidance on existing deployments and [the template disablement PR](https://github.com/coollabsio/coolify/pull/12268) for details and updates.
+该服务的一键模板已在 PHP 安全审查后重新启用。更新 Coolify 并不会更新已部署的服务容器。对于现有部署，请按照 [PHP 安全公告](/knowledge-base/php-security-advisory-2026)以及该服务的上游升级说明操作，以应用所需的镜像更新。
 
 </Callout>
 
 <ZoomImage src="https://raw.githubusercontent.com/logo/wordpress/caefc9aa315eafcf8687804564a11a9c5a77a561/images/logo.svg" alt="WordPress" />
 
-## What is WordPress?
+## WordPress 是什么？
 
-WordPress is a free and open-source content management system written in PHP and paired with a MySQL/MariaDB database.
-It is used for creating websites, blogs, and applications.
+WordPress 是一个以 PHP 编写、搭配 MySQL/MariaDB 数据库的免费开源内容管理系统（CMS）。
+它可用于搭建网站、博客与应用。
 
-## Deployment Variants
+## 部署变体
 
-- **WordPress with MariaDB:** Includes a MariaDB database.
-- **WordPress with MySQL:** Includes a MySQL database.
-- **WordPress without Database:** Uses an external database that you configure separately.
+- **WordPress with MariaDB**：包含一个 MariaDB 数据库。
+- **WordPress with MySQL**：包含一个 MySQL 数据库。
+- **WordPress without Database**：使用你单独配置的外部数据库。
 
-## Links
+## 相关链接
 
-- [The official website](https://wordpress.org)
+- [官方网站](https://wordpress.org)
 - [GitHub](https://github.com/WordPress/WordPress)
 
-## FAQ
+## 常见问题
 
 <Accordions type="multiple">
 
-<Accordion title="How to increase the upload size limit?">
+<Accordion title="如何提高上传大小限制？">
 
-You can increase the upload size limit by following these steps:
+你可以按照以下步骤提高上传大小限制：
 
-1. Open the `.htaccess` file through Coolify's Terminal (or through SSH, and docker exec -ti `container_id` /bin/sh)
-2. Add the following lines to the end of the file with `vi` or `nano`:
+1. 通过 Coolify 的 Terminal（终端）（或通过 SSH，执行 docker exec -ti `container_id` /bin/sh）打开 `.htaccess` 文件
+2. 使用 `vi` 或 `nano` 将以下几行追加到文件末尾：
 
 ```php
 # END WordPress - this line already exists in the file
@@ -54,19 +51,19 @@ php_value max_execution_time 300
 php_value max_input_time 300
 ```
 
-3. Save and close the file.
-4. Reload the website in your browser. The changes should be applied automatically.
+3. 保存并关闭文件。
+4. 在浏览器中重新加载网站。更改应会自动生效。
 
 </Accordion>
 
-<Accordion title="How to fix a redirection loop in WordPress?">
+<Accordion title="如何修复 WordPress 的重定向循环？">
 
-If your WordPress site is stuck in a redirection loop, follow these steps to resolve the issue:
+如果你的 WordPress 网站陷入重定向循环，请按照以下步骤解决该问题：
 
-Access the .htaccess file:
+访问 .htaccess 文件：
 
-1. Open the `.htaccess` file through Coolify's Terminal (or through SSH, and docker exec -ti `container_id` /bin/sh)
-2. Navigate to the WordPress root directory and locate the .htaccess file. Edit the .htaccess file:
+1. 通过 Coolify 的 Terminal（终端）（或通过 SSH，执行 docker exec -ti `container_id` /bin/sh）打开 `.htaccess` 文件
+2. 进入 WordPress 根目录并找到 .htaccess 文件，然后编辑该文件：
 
 ```
 <IfModule mod_setenvif.c>
@@ -74,42 +71,67 @@ Access the .htaccess file:
 </IfModule>
 ```
 
-3. Save and close the file.
-4. Reload the website in your browser. The changes should be applied automatically.
+3. 保存并关闭文件。
+4. 在浏览器中重新加载网站。更改应会自动生效。
 
 </Accordion>
 
-<Accordion title="How to set up WordPress Multisite?">
+<Accordion title="为什么更改域名后登录会重定向到旧域名？">
 
-1. **Add WordPress** with the one-click installation.
+WordPress 会把站点地址保存在数据库中，保存的是你安装 WordPress 时所用的地址。当你更改服务的域名时，Coolify 不会更改这个地址。如果两个地址不一致，登录时就会把你重定向到旧域名。
 
-2. **Persist WordPress files on the host.** In the Compose configuration (edited from the UI), change:
+要更改域名，请执行以下步骤：
+
+1. 在 Coolify 中，把新域名添加到旧域名旁边，以逗号分隔（例如 `https://old.example.com,https://new.example.com`），然后重新部署服务。
+2. 在 WordPress 中打开 **Settings → General**（设置 → 常规），将 **WordPress Address (URL)**（WordPress 地址）和 **Site Address (URL)**（站点地址）设置为新域名，然后点击 **Save Changes**（保存更改）。
+3. 在 Coolify 中移除旧域名，然后重新部署服务。
+
+如果你已经更改了域名，而登录仍把你重定向到旧域名，请直接在数据库中修改该地址：
+
+1. 在 Coolify 中，打开数据库容器（`mariadb` 或 `mysql`）的 **Terminal**（终端）。
+2. 运行以下命令，并将 `https://new.example.com` 替换为你的域名。如果使用的是 MySQL 模板，请把 `mariadb` 换成 `mysql`。
+
+```sh
+mariadb -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" "$MYSQL_DATABASE" -e "UPDATE wp_options SET option_value = 'https://new.example.com' WHERE option_name IN ('home', 'siteurl');"
+```
+
+3. 在新域名下登录 WordPress。
+
+这些步骤不会更改文章和页面中已保存的链接（例如图片 URL）。要修改这些链接，请使用 Better Search Replace 这类搜索替换插件。
+
+</Accordion>
+
+<Accordion title="如何设置 WordPress 多站点（Multisite）？">
+
+1. **添加 WordPress**：使用一键安装完成。
+
+2. **将 WordPress 文件持久化到主机**。在 Compose 配置（在 UI 中编辑）中，把：
 
    ```yaml
    volumes:
      - "wordpress-files:/var/www/html"
    ```
 
-   to:
+   改为：
 
    ```yaml
    volumes:
      - "./wordpress:/var/www/html"
    ```
 
-   This mounts the `wordpress` directory inside the service's configuration directory (`/data/coolify/services/<serviceUuid>/`) to `/var/www/html` in the container, so files you edit on the host are reflected in the container.
+   这会把服务配置目录（`/data/coolify/services/<serviceUuid>/`）内的 `wordpress` 目录挂载到容器内的 `/var/www/html`，因此你在主机上编辑的文件会同步反映到容器中。
 
-3. **Configure WordPress.** Start the service and complete the initial setup.
+3. **配置 WordPress**。启动服务并完成初始设置。
 
-4. **Disable all plugins.** In the WordPress admin panel, go to **Plugins → Installed Plugins**, select all plugins, and choose **Deactivate**.
+4. **禁用所有插件**。在 WordPress 管理后台，进入 **Plugins → Installed Plugins**（插件 → 已安装的插件），选中所有插件，然后选择 **Deactivate**（停用）。
 
-5. **Enable Multisite.** Edit `wp-config.php` on the server and add:
+5. **启用多站点**。在服务器上编辑 `wp-config.php` 并添加：
 
    ```php
    define( 'WP_ALLOW_MULTISITE', true );
    ```
 
-   Refresh the WordPress panel; a new **Network Setup** item appears under the **Tools** menu.
+   刷新 WordPress 后台；**Tools**（工具）菜单下会出现一个新的 **Network Setup**（网络设置）项。
 
 </Accordion>
 

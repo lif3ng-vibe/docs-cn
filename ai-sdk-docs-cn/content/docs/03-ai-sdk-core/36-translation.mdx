@@ -5,11 +5,9 @@ description: 了解如何使用 AI SDK 进行语音翻译。
 
 # Translation
 
-<Note type="warning">语音翻译是一项实验性（experimental）功能。</Note>
+AI SDK 提供了 [`streamSpeechTranslation`](/docs/reference/ai-sdk-core/stream-speech-translation) 函数，用于将实时语音翻译成另一种语言。翻译是一种仅支持流式的模态：模型将实时源音频翻译为目标语言的音频和文本。
 
-AI SDK 提供了 [`experimental_streamTranslate`](/docs/reference/ai-sdk-core/stream-translate) 函数，用于将实时语音翻译成另一种语言。翻译是一种仅支持流式的模态：模型将实时源音频翻译为目标语言的音频和文本。
-
-`experimental_streamTranslate` 构建在语音翻译模型规范（`Experimental_SpeechTranslationModelV4`）之上。
+`streamSpeechTranslation` 构建在语音翻译模型规范（`Experimental_SpeechTranslationModelV4`）之上。
 
 <Note>
   语音翻译模型规范的提供商实现单独发布。传入任何实现了 `Experimental_SpeechTranslationModelV4` 的模型实例即可——可用的翻译模型请参阅你所用提供商的文档。
@@ -17,10 +15,10 @@ AI SDK 提供了 [`experimental_streamTranslate`](/docs/reference/ai-sdk-core/st
 
 ```ts
 import { openai } from '@ai-sdk/openai';
-import { experimental_streamTranslate as streamTranslate } from 'ai';
+import { streamSpeechTranslation } from 'ai';
 
-const result = streamTranslate({
-  model: openai.translation('gpt-realtime-translate'),
+const result = streamSpeechTranslation({
+  model: openai.speechTranslation('gpt-realtime-translate'),
   audio: audioStream, // ReadableStream<Uint8Array | string>
   inputAudioFormat: { type: 'audio/pcm', rate: 24000 },
   targetLanguage: 'es',
@@ -85,10 +83,10 @@ const usage = await result.usage; // audio/text token usage, if reported
 
 ```ts highlight="8"
 import { openai } from '@ai-sdk/openai';
-import { experimental_streamTranslate as streamTranslate } from 'ai';
+import { streamSpeechTranslation } from 'ai';
 
-const result = streamTranslate({
-  model: openai.translation('gpt-realtime-translate'),
+const result = streamSpeechTranslation({
+  model: openai.speechTranslation('gpt-realtime-translate'),
   audio: audioStream,
   inputAudioFormat: { type: 'audio/pcm', rate: 24000 },
   outputAudioFormat: { type: 'audio/pcm', rate: 24000 },
@@ -102,10 +100,10 @@ const result = streamTranslate({
 
 ```ts highlight="9-13"
 import { openai } from '@ai-sdk/openai';
-import { experimental_streamTranslate as streamTranslate } from 'ai';
+import { streamSpeechTranslation } from 'ai';
 
-const result = streamTranslate({
-  model: openai.translation('gpt-realtime-translate'),
+const result = streamSpeechTranslation({
+  model: openai.speechTranslation('gpt-realtime-translate'),
   audio: audioStream,
   inputAudioFormat: { type: 'audio/pcm', rate: 24000 },
   targetLanguage: 'es',
@@ -123,10 +121,10 @@ const result = streamTranslate({
 
 ```ts highlight="9"
 import { openai } from '@ai-sdk/openai';
-import { experimental_streamTranslate as streamTranslate } from 'ai';
+import { streamSpeechTranslation } from 'ai';
 
-const result = streamTranslate({
-  model: openai.translation('gpt-realtime-translate'),
+const result = streamSpeechTranslation({
+  model: openai.speechTranslation('gpt-realtime-translate'),
   audio: audioStream,
   inputAudioFormat: { type: 'audio/pcm', rate: 24000 },
   targetLanguage: 'es',
@@ -136,7 +134,7 @@ const result = streamTranslate({
 
 ### 错误处理
 
-当 `experimental_streamTranslate` 无法产生翻译时——未发出任何 `audio` 部分且最终输出文本为空，或流在没有 finish 事件的情况下结束——它会抛出 [`AI_NoTranslationGeneratedError`](/docs/reference/ai-sdk-errors/ai-no-translation-generated-error) 错误。
+当 `streamSpeechTranslation` 无法产生翻译时——未发出任何 `audio` 部分且最终输出文本为空，或流在没有 finish 事件的情况下结束——它会抛出 [`AI_NoTranslationGeneratedError`](/docs/reference/ai-sdk-errors/ai-no-translation-generated-error) 错误。
 
 该错误会保留以下信息，帮助你记录问题：
 
@@ -145,14 +143,11 @@ const result = streamTranslate({
 
 ```ts
 import { openai } from '@ai-sdk/openai';
-import {
-  experimental_streamTranslate as streamTranslate,
-  NoTranslationGeneratedError,
-} from 'ai';
+import { NoTranslationGeneratedError, streamSpeechTranslation } from 'ai';
 
 try {
-  const result = streamTranslate({
-    model: openai.translation('gpt-realtime-translate'),
+  const result = streamSpeechTranslation({
+    model: openai.speechTranslation('gpt-realtime-translate'),
     audio: audioStream,
     inputAudioFormat: { type: 'audio/pcm', rate: 24000 },
     targetLanguage: 'es',

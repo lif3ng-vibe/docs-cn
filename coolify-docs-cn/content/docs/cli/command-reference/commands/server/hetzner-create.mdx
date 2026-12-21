@@ -1,11 +1,11 @@
 ---
 title: "Hetzner create"
-description: "创建 Hetzner 服务器"
+description: "Create a Hetzner server"
 ---
 
 # Hetzner create
 
-创建 Hetzner 服务器
+Create a Hetzner server
 
 ## 用法
 
@@ -17,20 +17,20 @@ coolify server hetzner create
 
 | 选项 | 类型 | 必填 | 默认值 | 说明 |
 | :--- | :--- | :---: | :--- | :--- |
-| `--cloud-init` | `string` | 否 | — | cloud-init YAML |
-| `--cloud-token` | `string` | 否 | — | 云服务商令牌 UUID |
-| `--enable-backups` | `boolean` | 否 | `false` | 启用 Hetzner 备份 |
-| `--enable-ipv4` | `boolean` | 否 | `true` | 启用公网 IPv4 |
-| `--enable-ipv6` | `boolean` | 否 | `true` | 启用公网 IPv6 |
-| `--firewall-ids` | `intSlice` | 否 | — | Hetzner 防火墙 ID |
-| `--image` | `integer` | 否 | `0` | Hetzner 镜像 ID |
-| `--location` | `string` | 否 | — | Hetzner 机房位置名称 |
-| `--name` | `string` | 否 | — | 服务器名称（省略时自动生成） |
-| `--network-ids` | `intSlice` | 否 | — | Hetzner 网络 ID |
-| `--private-key` | `string` | 否 | — | Coolify 私钥 UUID |
-| `--server-type` | `string` | 否 | — | Hetzner 服务器类型 |
-| `--ssh-key-ids` | `intSlice` | 否 | — | 附加的 Hetzner SSH 密钥 ID |
-| `--validate` | `boolean` | 否 | `false` | 创建后验证 |
+| `--cloud-init` | `string` | 否 | — | Cloud-init YAML |
+| `--cloud-token` | `string` | 否 | — | Cloud provider token UUID |
+| `--enable-backups` | `boolean` | 否 | `false` | Enable Hetzner backups |
+| `--enable-ipv4` | `boolean` | 否 | `true` | Enable public IPv4 |
+| `--enable-ipv6` | `boolean` | 否 | `true` | Enable public IPv6 |
+| `--firewall-ids` | `intSlice` | 否 | — | Hetzner firewall IDs |
+| `--image` | `integer` | 否 | `0` | Hetzner image ID |
+| `--location` | `string` | 否 | — | Hetzner location name |
+| `--name` | `string` | 否 | — | Server name (auto-generated if omitted) |
+| `--network-ids` | `intSlice` | 否 | — | Hetzner network IDs |
+| `--private-key` | `string` | 否 | — | Coolify private key UUID |
+| `--server-type` | `string` | 否 | — | Hetzner server type |
+| `--ssh-key-ids` | `intSlice` | 否 | — | Additional Hetzner SSH key IDs |
+| `--validate` | `boolean` | 否 | `false` | Validate after creation |
 
 ## 查看当前帮助
 

@@ -1,0 +1,109 @@
+---
+title: 自定义聊天界面
+description: 在你自己构建的聊天界面中渲染 OpenUI Lang。
+---
+
+本指南假设应用已经有一个能正常工作、可渲染文本或 Markdown 的聊天界面，并且它的后端以流式输出 OpenUI Lang。如果还没有，请先阅读[配置 UI 生成](/docs/build-agents/ui-generation)。
+
+消息列表、输入框、会话状态和传输通道都保持不变，只有助手消息需要改动。
+
+## 安装
+
+如果聊天界面与后端共用一个包，而且你在[配置 UI 生成](/docs/build-agents/ui-generation#1-安装依赖包)时已经装过这些依赖，可以跳过这一步。
+
+```bash tab="pnpm" tab-group="pkg"
+pnpm add @openuidev/react-lang @openuidev/react-ui
+```
+
+```bash tab="bun" tab-group="pkg"
+bun add @openuidev/react-lang @openuidev/react-ui
+```
+
+```bash tab="yarn" tab-group="pkg"
+yarn add @openuidev/react-lang @openuidev/react-ui
+```
+
+```bash tab="npm" tab-group="pkg"
+npm install @openuidev/react-lang @openuidev/react-ui
+```
+
+`@openuidev/react-lang` 负责渲染 OpenUI Lang。`@openuidev/react-ui` 提供内置组件库及其样式；如果智能体只用你自己的组件，可以跳过它和下面的样式导入。
+
+使用内置库时，在应用的全局样式表中导入一次它的样式：
+
+```css title="app/globals.css"
+@import "@openuidev/react-ui/styles/index.css";
+```
+
+下面的示例从 `src/lib/openui.tsx` 导入 `library`，也就是[配置 UI 生成](/docs/build-agents/ui-generation#2-定义组件库)中创建的那个文件。如果聊天界面在单独的包里，就在那边定义同一个组件库，确保它能渲染智能体写出的每个组件。
+
+## 渲染 OpenUI Lang
+
+在助手消息组件里，用 `<Renderer />` 取代 Markdown 渲染器来渲染流式响应：
+
+```tsx title="src/components/assistant-message.tsx"
+"use client";
+
+import { Renderer } from "@openuidev/react-lang";
+import { library } from "@/lib/openui";
+
+export function AssistantMessage({
+  content,
+  isStreaming,
+}: {
+  content: string;
+  isStreaming: boolean;
+}) {
+  return <Renderer response={content} library={library} isStreaming={isStreaming} />;
+}
+```
+
+`content` 是已累积的响应文本。在响应流关闭之前保持 `isStreaming` 为 true，渲染器就会渐进地显示界面。
+
+它的全部属性（包括错误处理）见[渲染器](/docs/openui-lang/renderer)。
+
+## 处理操作
+
+生成界面中的按钮、追问和表单通过渲染器的 `onAction` 回调上报点击。不处理的话，它们不会有任何反应。需要处理这两种内置操作类型：
+
+- `continue_conversation`：发送一个新的用户轮次。要带上表单值，让模型知道用户填了什么，详见[会话历史](/docs/build-agents/conversation-history#用户操作)。
+- `open_url`：在新标签页打开 `event.params.url`。
+
+把聊天现有的发送函数传给助手消息组件，并在 `onAction` 中调用它：
+
+```tsx title="src/components/assistant-message.tsx"
+"use client";
+
+import { BuiltinActionType, Renderer, type ActionEvent } from "@openuidev/react-lang";
+import { library } from "@/lib/openui";
+
+function toModelMessage(event: ActionEvent) {
+  const lines = [`User clicked: ${event.humanFriendlyMessage}`];
+  if (event.formState) lines.push(`Form values: ${JSON.stringify(event.formState)}`);
+  return lines.join("\n");
+}
+
+export function AssistantMessage({
+  content,
+  isStreaming,
+  onSend,
+}: {
+  content: string;
+  isStreaming: boolean;
+  onSend: (message: { display: string; content: string }) => void;
+}) {
+  const onAction = (event: ActionEvent) => {
+    if (event.type === BuiltinActionType.ContinueConversation) {
+      onSend({ display: event.humanFriendlyMessage, content: toModelMessage(event) });
+    } else if (event.type === BuiltinActionType.OpenUrl) {
+      window.open(String(event.params?.url), "_blank", "noopener,noreferrer");
+    }
+  };
+
+  return (
+    <Renderer response={content} library={library} isStreaming={isStreaming} onAction={onAction} />
+  );
+}
+```
+
+`onSend` 代表聊天目前发送消息的任何方式。把 `display` 显示在消息列表里，把 `content` 发给后端，让模型看到表单值。

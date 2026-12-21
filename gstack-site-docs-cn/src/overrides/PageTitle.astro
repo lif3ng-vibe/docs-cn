@@ -1,0 +1,73 @@
+---
+/**
+ * 方向 A「工程操作手册」首页 hero 覆写（issue #17 用户选定方向 A）。
+ *
+ * - slug 为空（首页）→ 渲染 comp design-a.html 的手册 hero：修订铭牌（mono 一行） +
+ *   大标题（信号橙强调）+ lede + CTA 命令条 + 右侧实测数据栏。
+ * - 其余页面 → 保持 Starlight 默认页题（h1#_top），视觉由主题 CSS 接管。
+ *
+ * 文案与数字全部取自源站中文译文 index.md 的实测记分牌与前言（78.9% / 98.1% /
+ * +22.6pp / v1.106.4.0 / 2026-12-02），不引入新事实；正文 md 未做任何改动。
+ */
+const { entry } = Astro.locals.starlightRoute;
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+// 0.42 的 route 对象没有 slug 字段；首页 id 经 normalizeIndexSlug 归一为 ''，
+// 兼容各种形态兜底判断（'index' / 'index.md'）
+const isHome = !entry.id || entry.id === 'index' || entry.id === 'index.md';
+---
+
+{
+	isHome ? (
+		<div class="gs-hero">
+			<p class="gs-hero-meta">
+				<span>手册编号 GST-DOC-01</span>
+				<span>版本 <b>v1.106.4.0</b></span>
+				<span>更新日期 2026-12-02</span>
+			</p>
+			<div class="gs-hero-grid">
+				<div class="gs-hero-main">
+					<h1 id="_top">发布你<em>信得过</em>的 agent 写的代码</h1>
+					<p class="gs-hero-lede">
+						评审能揪出阻塞性 bug，守卫能拦下破坏性命令，PR 自带证据。gstack
+						在公开场合与不带它运行的同一个模型正面比试，<b>并删掉输掉的技能</b>。在 Claude
+						Code、Codex CLI（<code>$</code> 提及）和其他编码 agent 里，gstack
+						给你一套 slash command 角色：<b>/office-hours</b> 质疑你的想法，<b>/review</b>
+						揪出 diff 里的生产环境 bug，<b>/qa</b> 在真实浏览器里测试，<b>/gstack-ship</b>
+						跑评审面板、跑测试并打开 PR。
+					</p>
+					<div class="gs-hero-cta">
+						<a class="gs-btn" href={`${base}/install/`}>
+							<span class="p">$</span>
+							<span>Install gstack from github.com/garrytan/gstack</span>
+						</a>
+						<a class="gs-btn ghost" href={`${base}/install/`}>从四个技能开始 ↓</a>
+					</div>
+					<p class="gs-hero-byline">
+						免费、MIT 许可，由 <a href="https://www.ycombinator.com/" rel="noopener noreferrer">Y Combinator</a>
+						总裁兼 CEO <a href="https://x.com/garrytan" rel="noopener noreferrer">Garry Tan</a> 为日常使用而造。
+					</p>
+				</div>
+				<aside class="gs-hero-side">
+					<p class="tag">实测 · 2026-11-23</p>
+					<p class="big">78.9%</p>
+					<p class="cap">
+						<a href={`${base}/evals-ship-panel-plain-reads-results/`}>/gstack-ship
+						评审面板在 Claude Opus 5.5 上抓住的植入 bug 比例；朴素通读只有 42.2%。</a>
+					</p>
+					<div class="gs-stat-stack">
+						<div class="stat">
+							<div class="n">98.1<i>%</i></div>
+							<p>守卫在 254,322 条 Bash 命令重放中抓住的破坏性命令比例（948 条中的 930 条）。</p>
+						</div>
+						<div class="stat">
+							<div class="n">+22.6<i>pp</i></div>
+							<p>/review 对 42 个已知阻塞性 bug 标出阻塞的比例领先朴素 Opus 5.5 的幅度（26.2% 对 3.6%）。</p>
+						</div>
+					</div>
+				</aside>
+			</div>
+		</div>
+	) : (
+		<h1 id="_top">{entry.data.title}</h1>
+	)
+}

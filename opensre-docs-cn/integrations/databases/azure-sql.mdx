@@ -1,0 +1,123 @@
+---
+title: "Azure SQL"
+description: "连接 Azure SQL，让 OpenSRE 能够诊断数据库问题与查询性能"
+---
+
+## 概述
+
+OpenSRE 连接 Azure SQL 以诊断数据库告警——检查服务器健康状况、查找慢查询、监控资源使用情况，并分析等待统计（wait stats）以定位瓶颈。使用 ODBC（默认为 `ODBC Driver 18 for SQL Server`）。
+
+## 前置条件
+
+- 一个 Azure SQL Database 实例
+- OpenSRE 环境到 Azure SQL 服务器的网络连通性（防火墙 / VNet）
+- SQL 身份验证的用户名和密码
+- 服务器主机名（例如 `myserver.database.windows.net`）
+
+## 设置
+
+### 方式 1：交互式 CLI
+
+```bash
+opensre integrations setup azure_sql
+```
+
+### 方式 2：环境变量
+
+```bash
+AZURE_SQL_SERVER=myserver.database.windows.net
+AZURE_SQL_DATABASE=mydb
+AZURE_SQL_USERNAME=sqladmin
+AZURE_SQL_PASSWORD=your_password
+AZURE_SQL_ENCRYPT=true
+```
+
+| 变量 | 默认值 | 描述 |
+| --- | --- | --- |
+| `AZURE_SQL_SERVER` | — | **必填**。Azure SQL 服务器主机名 |
+| `AZURE_SQL_DATABASE` | — | **必填**。数据库名称 |
+| `AZURE_SQL_USERNAME` | — | **必填**。SQL 身份验证用户名 |
+| `AZURE_SQL_PASSWORD` | — | **必填**。SQL 身份验证密码 |
+| `AZURE_SQL_ENCRYPT` | `true` | 加密连接 |
+| `AZURE_SQL_PORT` | `1433` | SQL Server 端口 |
+| `AZURE_SQL_DRIVER` | `ODBC Driver 18 for SQL Server` | ODBC 驱动名称 |
+
+### 方式 3：持久化存储
+
+```json
+{
+  "version": 1,
+  "integrations": [
+    {
+      "id": "azure-sql-prod",
+      "service": "azure_sql",
+      "status": "active",
+      "credentials": {
+        "server": "myserver.database.windows.net",
+        "database": "mydb",
+        "username": "sqladmin",
+        "password": "your_password",
+        "encrypt": true
+      }
+    }
+  ]
+}
+```
+
+## 凭据
+
+### 查找连接信息
+
+1. 打开 Azure Portal
+2. 导航到你的 SQL Database 资源
+3. 从概览面板复制 **Server name**（服务器名称），必要时补上 `.database.windows.net`
+
+### 网络访问：防火墙
+
+1. 在 Azure Portal 中，前往你的 SQL 服务器 → **Security**（安全性）→ **Firewalls and virtual networks**（防火墙和虚拟网络）
+2. 添加 OpenSRE 环境的 IP 地址
+3. 如果在 Azure 中运行，也可以启用 **Allow Azure services and resources to access this server**（允许 Azure 服务和资源访问此服务器）
+
+<Tip>
+如果不确定自己的 IP，可以先临时设置一条宽松的规则，让 OpenSRE 跑通后再收紧限制。
+</Tip>
+
+## 工具
+
+| 工具 | 功能说明 |
+| --- | --- |
+| `get_azure_sql_server_status` | 服务层级、资源利用率、连接数、数据库大小 |
+| `get_azure_sql_current_queries` | 活动会话和正在运行的查询 |
+| `get_azure_sql_slow_queries` | 来自 Query Store / DMV 的资源消耗大户 |
+| `get_azure_sql_wait_stats` | 累计等待类型（I/O、锁、CPU） |
+| `get_azure_sql_resource_stats` | CPU、内存和 I/O 利用率 |
+
+## 验证
+
+```bash
+opensre integrations verify azure_sql
+```
+
+预期输出：
+
+```
+Service: azure_sql
+Status: passed
+Detail: Connected to Azure SQL Database ...
+```
+
+## 故障排查
+
+| 现象 | 解决方法 |
+| --- | --- |
+| **连接超时** | 将 OpenSRE 的 IP 添加到 Azure SQL 防火墙规则中 |
+| **登录失败** | 确认用户名/密码，并确认已启用 SQL 身份验证 |
+| **SSL/证书错误** | 保持 `AZURE_SQL_ENCRYPT=true`。安装 `ODBC Driver 18 for SQL Server` |
+| **DMV 权限被拒绝** | 向 OpenSRE 用户授予 `VIEW SERVER STATE` 和 `VIEW DATABASE STATE` |
+
+## 安全
+
+- 为 OpenSRE 使用**专用的只读 SQL 用户**——避免使用管理员凭据。
+- 在生产环境中保持加密开启（`AZURE_SQL_ENCRYPT=true`）。
+- 将防火墙规则限制为 OpenSRE 环境的出口 IP。
+- 将凭据存储在 `.env` 或集成存储（integration store）中，绝不要写入源代码。

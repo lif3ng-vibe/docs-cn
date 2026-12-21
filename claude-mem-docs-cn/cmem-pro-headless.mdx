@@ -15,12 +15,12 @@ description: "npx claude-mem install 为 CMEM Pro 写入哪些内容——OAuth 
 
 共三个阶段：
 
-1. **运行时**——按需安装 Bun/uv、IDE 插件文件与 worker 依赖。
-2. **登录**——`--provider claude` 时跳过；不带 `--provider` 的非交互式运行同样跳过（全新安装默认 claude，已有配置则沿用其原提供商）。跳过登录的非交互式安装会在最后一行输出一个可选的登录链接；智能体应把这条链接展示给用户，而不是替用户打开。本地安装只会在注册（signup）环节联系 cmem.ai 一次，以生成登录链接，附带一份仅含数字的用量摘要（观察记录条数与 token 总量，不含提示词、路径或项目名）；除此之外不会向 cmem.ai 发送任何其他内容。此外 CLI **不会**索要电子邮件：
+1. **运行时**——按需安装 Bun、IDE 插件文件与 worker 依赖。
+2. **登录**——`--provider claude` 时跳过；不带 `--provider` 的非交互式运行同样跳过（全新安装默认 claude，已有配置则沿用其原提供商）。本地安装向 cmem.ai 发送的只有：交互式终端安装询问时你愿意分享的电子邮件与可选备注（附带 claude-mem 版本与操作系统），以及设置生成登录链接时的一份仅含数字的用量摘要（观察记录条数与 token 总量，不含提示词、路径或项目名）；除非你在浏览器设置阶段选择上传提示词，否则不会有任何其他内容发往 cmem.ai。电子邮件问题只会由交互式终端安装提出，且只问一次、可跳过：非 TTY（智能体运行）安装、设置了 `CI` 的安装以及 `CLAUDE_MEM_ONLINE_OPTIN=false` 都会跳过它。登录本身从不索要电子邮件：
    - `POST https://cmem.ai/api/installer/oauth/start` 携带 `{ source: "npx-installer", device_name: <hostname>, install_state: "fresh" | "update", usage_summary?: { window_days: 28, active_days, observations, memory_tokens, days: [{ d: "YYYY-MM-DD", obs, tokens }] } }`（无法读取本地数据时省略 `usage_summary`）
    - 打印设备码 `XXXX-XXXX`，并打开 `authorization_url`
    - 轮询 `https://cmem.ai/api/pro/trial/poll`，直至完成认证
-3. **提供商**——**已预选 CMEM Pro**：选择它会打开 `checkout_url`（试用或认领），轮询直至 `status: "ready"`，然后写入设置并重启 worker。
+3. **提供商**——连接已有 Pro 账户时，安装器会轮询直至 `status: "ready"`，然后写入设置并重启 worker。新账户则可使用 [Cloud Sync](https://cmem.ai/cloud-sync) 免卡试用 30 天；之后选择以 $12/月 继续，或试用期自动结束。
 
 `--provider openrouter` 配**个人**密钥是一条不同的路径：`CLAUDE_MEM_OPENROUTER_BASE_URL` 为空（或 `https://openrouter.ai/api/v1`）。绝不要把个人 `sk-or-` 密钥发送到 `https://cmem.ai/api/inference`。
 

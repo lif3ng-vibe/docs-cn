@@ -3,11 +3,15 @@
 
 import { test, describe, before } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { EventEmitter } from "node:events";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { registerHooks } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { apiCollection } from "../src/content.js";
+import { checkEnv } from "../src/check/env.js";
+import { parseNimbusConfig } from "../src/_internal/parse-nimbus-config.js";
 import {
   activatePreparedApiNav,
   isPreparedApiPage,
@@ -16,6 +20,8 @@ import {
   projectApiModelPage,
   projectConfiguredApiPage,
   projectConfiguredApiPageProps,
+  projectConfiguredApiNav,
+  projectConfiguredApiVersionNav,
 } from "../src/_internal/api-loader.js";
 import { registerConfiguredApiProjector } from "../src/_internal/api-projector.js";
 import {
@@ -120,6 +126,44 @@ before(async () => {
     collection: "api",
     spec: fixtureText("smallco.yaml"),
   });
+});
+
+describe("Node runtime requirement", () => {
+  for (const [version, supported] of [
+    ["20.20.0", false],
+    ["22.23.3", false],
+    ["22.23.4-rc.1", false],
+    ["22.23.4", true],
+    ["22.23.4+build.1", true],
+    ["22.23.5-nightly.20261028", true],
+    ["24.0.0", true],
+    ["24.15.0", true],
+    ["25.0.0-rc.1", true],
+    ["26.0.0-rc.1", true],
+    ["27.0.0-nightly.20261028", true],
+    ["28.0.0", true],
+  ] as const) {
+    test(`API loading and environment check ${supported ? "accept" : "reject"} Node ${version}`, async () => {
+      const descriptor = Object.getOwnPropertyDescriptor(process.versions, "node")!;
+      Object.defineProperty(process.versions, "node", { ...descriptor, value: version });
+      try {
+        const report = checkEnv(ROOT, parseNimbusConfig(ROOT));
+        const finding = report.findings.find(({ code }) => code === "nimbus/node-version");
+        const loading = runLoader("api", "test/fixtures/api/smallco.yaml");
+        if (supported) {
+          assert.equal(finding, undefined);
+          const { store } = await loading;
+          assert.ok(store.has("index"));
+        } else {
+          assert.equal(finding?.severity, "error");
+          assert.ok(finding.message.includes(">=22.23.4"));
+          await assert.rejects(loading, /Node >=22\.23\.4 is required/);
+        }
+      } finally {
+        Object.defineProperty(process.versions, "node", descriptor);
+      }
+    });
+  }
 });
 
 describe("apiCollection loader — output-aware index", () => {
@@ -324,22 +368,25 @@ describe("apiCollection loader — output-aware index", () => {
         );
         const { nav } = await projectConfiguredApiPage("api", version, coordinate);
         assert.deepEqual(nav, getApiNav(model, coordinate));
+        // The nav alone, for a page that isn't this one, is the same nav.
+        assert.deepEqual(await projectConfiguredApiNav("api", version, coordinate), nav);
       }
     }
   });
 
   test("thin API Markdown uses page props, not the highlighted HTML projection", async () => {
     // `runtime.ts` reads this global once at module load, and resolves
-    // `virtual:nimbus/config` lazily, so both are stubbed before importing it.
+    // `virtual:nimbus/config` and `astro:config/client` lazily, so all are
+    // stubbed before importing it.
+    const stubs: Record<string, string> = {
+      "virtual:nimbus/config": `export const apiCollections = ["api"];`,
+      "astro:config/client": `export const trailingSlash = "ignore"; export const build = { format: "directory" };`,
+    };
     const hooks = registerHooks({
       resolve(specifier, context, nextResolve) {
-        if (specifier !== "virtual:nimbus/config") {
-          return nextResolve(specifier, context);
-        }
-        return {
-          url: `data:text/javascript,export const apiCollections = ["api"];`,
-          shortCircuit: true,
-        };
+        const stub = stubs[specifier];
+        if (stub === undefined) return nextResolve(specifier, context);
+        return { url: `data:text/javascript,${stub}`, shortCircuit: true };
       },
     });
     const thinGlobal = globalThis as { __NIMBUS_THIN_API_ENTRIES__?: boolean };
@@ -349,9 +396,18 @@ describe("apiCollection loader — output-aware index", () => {
       page: () => {
         throw new Error("Markdown must not request the HTML projection");
       },
+      nav: () => {
+        throw new Error("Markdown must not request navigation");
+      },
+      versionNav: () => {
+        throw new Error("Markdown must not request navigation");
+      },
       pageProps: async (collection, version, coordinate) => {
         calls.push([collection, version, coordinate]);
         return getApiPageProps(smallco, coordinate);
+      },
+      nav: () => {
+        throw new Error("Markdown must not request the navigation");
       },
     });
     try {
@@ -375,6 +431,8 @@ describe("apiCollection loader — output-aware index", () => {
       registerConfiguredApiProjector({
         page: projectConfiguredApiPage,
         pageProps: projectConfiguredApiPageProps,
+        nav: projectConfiguredApiNav,
+        versionNav: projectConfiguredApiVersionNav,
       });
       delete thinGlobal.__NIMBUS_THIN_API_ENTRIES__;
       hooks.deregister();
@@ -443,7 +501,7 @@ describe("canonical routing — one URL per page, no duplicate or /index alias",
   test("the root's Markdown version lives at <root>/index.md without minting an HTML /index route", () => {
     const root = getApiPageSlugs(smallco).find((s) => s.slug === "")!;
     const props = getApiPageProps(smallco, root.coordinate);
-    assert.equal(props.markdownHref, `${props.href}/index.md`);
+    assert.equal(props.markdownHref, `${props.href}index.md`);
   });
 });
 
@@ -902,3 +960,52 @@ function smallcoAsObject(): Record<string, unknown> {
     },
   };
 }
+
+describe("apiCollection loader — an invalid spec is the author's error", () => {
+  const swagger = 'swagger: "2.0"\ninfo: { title: Pets, version: "1" }\npaths: {}\n';
+
+  test("fails with the message and no stack, logged by nobody else", async () => {
+    const dir = mkdtempSync(`${tmpdir()}/nimbus-api-author-`);
+    try {
+      writeFileSync(`${dir}/swagger.yaml`, swagger);
+      const store = makeStore();
+      const { logs, context } = makeContext("pets", store);
+      const { loader } = apiCollection({ collection: "pets", spec: `${dir}/swagger.yaml` });
+      const error = await loader.load(context).then(
+        () => assert.fail("expected the load to fail"),
+        (err: unknown) => err as Error,
+      );
+      assert.equal(error.name, "AstroUserError");
+      assert.equal(error.stack, "");
+      assert.equal(error.cause, undefined);
+      assert.match(error.message, /Failed to build the API reference for "pets"[\s\S]*Swagger 2\.0 isn't supported/);
+      assert.deepEqual(logs.filter((l) => l.level === "error"), []);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  test("in dev, a spec edit that breaks it logs the message once", async () => {
+    const dir = mkdtempSync(`${tmpdir()}/nimbus-api-author-dev-`);
+    try {
+      const spec = `${dir}/api.yaml`;
+      writeFileSync(spec, fixtureText("smallco.yaml"));
+      const store = makeStore();
+      const { logs, context } = makeContext("devapi", store);
+      const watcher = Object.assign(new EventEmitter(), { closed: false, add() {} });
+      const { loader } = apiCollection({ collection: "devapi", spec });
+      await loader.load({ ...context, watcher } as never);
+
+      writeFileSync(spec, swagger);
+      watcher.emit("change", spec);
+      for (let i = 0; i < 100 && !logs.some((l) => l.level === "error"); i++) {
+        await new Promise((resolve) => setTimeout(resolve, 20));
+      }
+      const errors = logs.filter((l) => l.level === "error");
+      assert.equal(errors.length, 1);
+      assert.match(errors[0]!.msg, /^Failed to build the API reference for "devapi":[\s\S]*Swagger 2\.0 isn't supported/);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});

@@ -1,11 +1,11 @@
 ---
 title: "Logs"
-description: "获取服务子资源的日志"
+description: "Get logs for a service sub-resource"
 ---
 
 # Logs
 
-获取服务子资源的日志
+Get logs for a service sub-resource
 
 ## 用法
 
@@ -17,9 +17,9 @@ coolify service logs <uuid>
 
 | 选项 | 类型 | 必填 | 默认值 | 说明 |
 | :--- | :--- | :---: | :--- | :--- |
-| `--lines (-n)` | `integer` | 否 | `100` | 要获取的日志行数 |
-| `--show-timestamps` | `boolean` | 否 | `false` | 日志中包含时间戳 |
-| `--sub-service-name` | `string` | 是 | — | 服务应用或数据库列表中的子服务名称（必填） |
+| `--lines (-n)` | `integer` | 否 | `100` | Number of log lines to retrieve |
+| `--show-timestamps` | `boolean` | 否 | `false` | Include timestamps in logs |
+| `--sub-service-name` | `string` | 是 | — | Sub-service name from the service applications or databases list (required) |
 
 ## 查看当前帮助
 

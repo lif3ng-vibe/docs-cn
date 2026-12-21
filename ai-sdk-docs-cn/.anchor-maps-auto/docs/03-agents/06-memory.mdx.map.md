@@ -9,4 +9,6 @@ Mem0 | Mem0 | mem0
 Supermemory | Supermemory | supermemory
 Hindsight | Hindsight | hindsight
 MongoDB | MongoDB | mongodb
+Redis Agent Memory | Redis Agent Memory | redis-agent-memory
+Upstash AgentKit | Upstash AgentKit | upstash-agentkit
 Custom Tool | 自定义工具 | 自定义工具

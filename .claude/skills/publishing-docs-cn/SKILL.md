@@ -25,7 +25,7 @@ description: Use when the user asks to 汉化并部署 a documentation site, 收
 
 ## CI 模式协议
 
-env 注入参数：`UPSTREAM_REPO`（上游 git 仓库，**可空=闭源站镜像汉化**）、`DOCS_URL`、`SLUG`（可空，workflow 从仓库名/域名自动推导）、`SUBDIR`（monorepo 子目录，可空）、`SCOPE`（范围裁剪，可空）、`GLOSSARY_NOTES`（可空）、`DEPLOY_MODE`（auto=自动合 master 上线 / review=建 PR 等人工，缺省 auto）、`ISSUE_NUMBER`、`RESUME`（1=续跑，0=全新）。
+env 注入参数：`UPSTREAM_REPO`（上游 git 仓库，**可空=闭源站镜像汉化**）、`DOCS_URL`、`SITE_MODE`（`mirror`=在线文档站镜像/翻译，缺省；`from-md`=上游仅仓库 Markdown，走「自建模式」节；`design`=已译 Markdown 站出设计稿自建并行站，走「设计稿模式」节）、`SLUG`（可空，workflow 从仓库名/域名自动推导；design 模式为派生的 `<源站 slug>-site`）、`SOURCE_SLUG`/`SOURCE_DIR`（仅 design：源站 slug 与其中文站目录）、`DESIGN_NOTES`（仅 design：设计倾向补充，可空）、`SUBDIR`（monorepo 子目录，可空）、`SCOPE`（范围裁剪，可空）、`GLOSSARY_NOTES`（可空）、`DEPLOY_MODE`（auto=自动合 master 上线 / review=建 PR 等人工，缺省 auto）、`ISSUE_NUMBER`、`RESUME`（1=续跑，0=全新）。
 
 ### 状态契约（STATUS 文件）
 
@@ -71,9 +71,33 @@ push 一律用 checkout 预配的 origin 凭据（`DOCS_CN_PAT`，fine-grained P
 5. **验证**：静态目录起本地 http server 冒烟（无构建系统的等价动作）；hub 并入按**产物级镜像形态**（CI 纯拷贝零构建，同 herdr/diagram-design 先例），五处同步照常
 6. **排除清单**：多产品分区站（用 sitemap 分区）、带画廊/交互 demo 的站（模板层翻译）这些特例先 grep 记忆/仓库内同名先例站再动手，有先例照抄先例口径
 
+### 自建模式（from-md：上游仅仓库 Markdown，无在线文档站）
+
+上游只有 git 仓库里的 `.md`（README + docs/ 等），没有可镜像的线上站。交付物 = 营销页汉化 + 用上游 md 自建的中文文档站。`DOCS_URL` 若有值仅作参考。首轮 run 内先做完 1-3 再 paused 等设计确认（营销页翻译与设计稿并行交付，互不阻塞）：
+
+1. **探边**：`git clone --depth 1 "$UPSTREAM_REPO"` → 枚举 `.md` 全树，分两类清点：**文档内容**（docs/、content/、guide/ 等）与**营销内容**（README 宣传段、marketing/、www/、landing 类页面）；回帖结构摘要（页数/目录树/图片引用形态）。`SCOPE` 有值按其裁剪，缺省 ≤150 页，超限走不确定点协议
+2. **营销页先行**：有营销内容就先翻（translate-docs-site 常规流程 + 阶段 A 增强），随批 commit + push + 回帖——**不等设计确认**
+3. **技术栈判定**：上游自带站点工程（`astro.config.*` / `.vitepress/` / `docusaurus.config.*` / `mkdocs.yml` 等）→ **跟随上游框架**（内容结构原样保留，只做主题层定制）；纯 md 无工程 → 默认 **Astro Starlight**（hub CI 构建段标准变体最成熟、md 原生、`src/content/docs` 直映射，CI 段走「标准 Starlight」变体）——无明确反证不另选
+4. **impeccable 设计稿（2-3 个方向）**：读 `.github/skills/impeccable/SKILL.md`（workflow 已在翻译前把它升级到上游 [pbakaus/impeccable](https://github.com/pbakaus/impeccable) 最新版并随分支 commit，版本号以 SKILL.md frontmatter 为准；文档站按其 **Read** mode 口径）出设计方向；每个方向 = 单文件 HTML mockup（文档站首页 hero + 文档页：侧边栏/正文/代码块/表格，**用上游真实示例内容**渲染），Playwright 截图（`npx playwright screenshot --viewport-size=1280,800 <file> <out.png>`，首次 `npx playwright install chromium --with-deps`）存 `./$SLUG-docs-cn/.translation-state/design-drafts/design-{a,b,c}.png`
+5. **设计回帖 + paused**：**先 checkpoint push**（截图随分支提交，用户看不到未推送的图）再回帖：三方向各一段（理念/字体/配色/布局要点，注明技术栈与可实现性）+ `<img src="https://raw.githubusercontent.com/<owner>/<repo>/translate/$SLUG/<path>" width="480">` 内嵌（或 `<details>` 折叠大图）+ 指引「回复 `/reply 选 A/B/C`（可带修改意见）」→ needs-input label → STATUS=`paused:needs-input` → 正常退出
+6. **确认后续跑**（新 run，RESUME=1）：线程里 `/reply 选 X` = 指令。按选定方向建站：md 全量翻译入站（阶段 A 常规 + 锚点映射）→ 主题层按选定设计定制（Starlight 控制在 theme CSS 变量/字体/首页布局与 config，**不 fork 框架**，改动量以 mockup 可还原为准）→ 阶段 B/C 照旧 → done
+7. **compare 登记**：自建站上游无线上站可配对，锚点表按 gstack 先例（CI 上线后本地生成），登记步回帖说明留待本地即可，不算死局
+
+### 设计稿模式（design：已译 Markdown 站出设计稿，自建并行站）
+
+面向 hub 里**已翻译完成、上游只有仓库 Markdown 没有文档站**、当前以默认 Starlight 自建的那批站（sites.json `meta.upstreamDocs=md`，见 design-site 表单下拉）。与自建模式的区别：**译文已在 `./${SOURCE_DIR}/`，不翻译、不 clone 上游**，只补设计。并行站 slug 为派生的 `${SLUG}`（`<源站 slug>-site`），目录/分支/sites.json/部署路径全由它派生，因此整条翻译管线零改动复用。首轮 run 内先做 1-2 再 paused 等设计确认：
+
+1. **读源站**：遍历 `./${SOURCE_DIR}/` 的中文内容与目录结构（页面数/层级/代码块与表格密度/图片），作为 mockup 的真实素材；该目录全程只读
+2. **impeccable 设计稿（2-3 个方向）**：口径同自建模式第 4 步（Read mode、单文件 HTML mockup 含首页 hero + 文档页、**用源站真实中文内容**渲染、Playwright 截图存 `./${SLUG}-docs-cn/.translation-state/design-drafts/`）；`DESIGN_NOTES` 有值时作为方向约束。**先 checkpoint push 再回帖**（三方向各一段 + raw 内嵌截图 + 指引 `/reply 选 A/B/C`）→ needs-input label → STATUS=`paused:needs-input` → 正常退出
+3. **确认后续跑**（RESUME=1，`/reply 选 X` = 指令）：在 `./${SLUG}-docs-cn/` 按 Starlight 标准变体建站——**内容直接复用源站中文 md**（原样搬运，不重译、不改写；站内链接改写为本站路径，**页面路径与源站保持一致**便于两站对照）→ 主题层按选定设计定制（theme CSS 变量/字体/首页布局与 config，**不 fork 框架**）→ 阶段 B 带 base 构建演练 → 阶段 C 五处同步（sites.json 条目 `name` 带「设计版」、`desc` 注明与源站并行对照、`orig`/`repo`/`tags` 沿用源站条目；deploy-pages.yml 加构建段）→ done
+4. **compare 登记跳过**：并行站是试用期变体，workflow 在 design 模式下不进对照登记步；用户决定保留后另行登记（`workflow_dispatch mode=compare`）
+5. **源站不动是红线**：任何改动落到 `./${SOURCE_DIR}/` 即违约——并行期间两站同时部署供对照，是否只保留设计版由用户在 issue 里另行决定（届时另开 sync/手动清理，不在本模式范围）
+
 ### 收尾
 
 阶段 C 五处同步提交后、最终 push 前：`git fetch origin master` 并 `git merge --no-edit origin/master` 把最新 master 并进分支——冲突规则：sites.json 双方条目**并存**并重跑 `node scripts/gen-index.cjs`、README 双方段落并存（这是自动合并能 ff 推 master 的前提）。然后最终 push → STATUS 写 `done` → 回帖一行总结即结束。
+
+**STATUS=done 的前置硬条件**：progress.md 与 git log 逐批对齐——批次表**不允许残留 ⬜**（逐行改 ✅ 并补 commit 号）、「下一步」改为收官说明、已译文件清单/锚点状态等段落刷新到终态。只刷头部不回填表格 = 违约（ag-ui 首轮实录：表头写 done、B6 行 ⬜ 混进了合并，workflow 现有 ⬜ 检查会拦）。
 
 上线两模式（workflow 按 `DEPLOY_MODE` 分路，claude 不做合并/PR）：**auto** = workflow 直接合入 master 并触发部署，无 PR；**review** = workflow 建 PR 等人工合并。两者之下用户都可在 issue 里 `/reply 修改：…` 提迭代意见 → 新 run 续跑落实并推同一分支。
 
@@ -212,4 +236,6 @@ curl -s https://github.com/lif3ng-vibe/docs-compare/releases/download/latest/sit
 | 429 静默死亡不打 label | 用户不知道该 /continue | 按 429 协议回帖 quota-blocked 后退出 |
 | 拿不准的事自行猜测硬做 | 整批返工烧额度 | 走不确定点协议：回帖提问 + needs-input，等 /reply |
 | 闭源模式改 script/JSON/flight 数据 | 站点交互全灭（mintlify/AI Hero 先例） | 只译可见正文与 UI 文案，数据层一律不动，拿不准上报 |
+| from-md 设计稿未 push 就回帖 | raw URL 404，用户看不到截图 | 先 checkpoint push 再回帖（截图路径随分支提交） |
+| from-md 无上游工程时另选冷门框架 | CI 构建段无先例可抄，构建段返工 | 默认 Astro Starlight；跟随上游框架仅当其自带站点工程 |
 | 结束不写 STATUS 文件 | workflow 判 unknown 走失败回帖路径 | done/paused:* 状态契约，checkpoint 随带 |

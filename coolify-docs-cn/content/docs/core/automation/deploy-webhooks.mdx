@@ -36,7 +36,7 @@ description: 通过经过身份验证的 webhook URL，从 CI 和外部自动化
 
 ### 配置令牌
 
-填写描述、选择有效期，并勾选 `deploy` 权限。
+填写描述、选择有效期，并勾选 `deploy` 权限。取消勾选 `read` 权限，表单默认会选中该权限。
 
 仅含 deploy 权限的令牌可以触发部署 webhook，而不会获得对 API 的通用读写权限。
 
@@ -104,14 +104,14 @@ https://coolify.shadowarcanist.com/api/v1/deploy?tag=<tag-name>
 
 ## 触发部署
 
-将复制的 URL 存为 `COOLIFY_DEPLOY_WEBHOOK`，然后发送一个在 `Authorization` 头中携带令牌的 `GET` 请求：
+将复制的 URL 存为 `COOLIFY_DEPLOY_WEBHOOK`，然后发送一个在 `Authorization` 头中携带令牌的 `POST` 请求：
 
 ```sh
-curl --request GET "$COOLIFY_DEPLOY_WEBHOOK" \
+curl --request POST "$COOLIFY_DEPLOY_WEBHOOK" \
   --header "Authorization: Bearer $COOLIFY_TOKEN"
 ```
 
-Coolify 也接受 `POST` 请求。该端点要求提供 `uuid` 或 `tag` 之一，不要在同一次请求中同时发送两者。
+`GET` 请求不会触发部署：Coolify 会返回 `405` 和 `This endpoint has changed to a POST request.`。该端点要求提供 `uuid` 或 `tag` 之一，不要在同一次请求中同时发送两者。
 
 <Callout type="warn" title="保护好 API 令牌">
 URL 只负责标识部署目标，真正授权操作的是 Bearer 令牌。一旦泄露，请在 **Keys & Tokens > API Tokens** 中吊销该令牌。
@@ -126,6 +126,15 @@ URL 只负责标识部署目标，真正授权操作的是 Bearer 令牌。一�
 | `uuid` | 部署一个或多个资源 UUID，多个 UUID 用逗号分隔。 | `uuid=abc,def` |
 | `tag` | 部署一个或多个标签组，多个名称用逗号分隔。 | `tag=api,worker` |
 | `force` | 不使用构建缓存重新构建应用。 | `force=true` |
+| `pr` 或 `pull_request_id` | 部署单个拉取请求的预览部署。不能与 `tag` 同用。 | `pr=42` |
+| `docker_tag` | 设置 Docker Image 预览部署的镜像标签。必须搭配 `pr` 或 `pull_request_id` 使用。不能与 `tag` 同用。 | `docker_tag=pr-42` |
+| `cancel_previous` | 取消同一应用、拉取请求和服务器上较早的 webhook、API 和 MCP 部署：`none`（默认）、`queued` 或 `building`。 | `cancel_previous=queued` |
+
+`cancel_previous=queued` 会取消在队列中等待的较早部署。`building` 还会停止仍在构建中的较早部署。已经开始替换容器的部署一定会执行完毕。手动部署、重启和回滚部署永远不会被取消。
+
+针对服务的请求会在启动栈之前拉取其 Compose 文件中的镜像，与服务页面上的 **Deploy** 操作一致。API 的启动端点也是如此。当使用 `latest` 这类可变标签时，拉取操作可能会更新服务。参见[选择生命周期操作](/services/operations/overview#选择生命周期操作)。
+
+对于使用 Docker Image 构建包的应用，携带 `pr` 和 `docker_tag` 的请求可以打开新的预览部署，或更改预览部署的镜像标签。这需要令牌在 `deploy` 之外还具有 `write` 权限。仅含 `deploy` 权限的令牌只能按当前标签重新部署已有的预览部署。对于其他构建包，预览部署必须已经存在。
 
 对于 JSON `POST` 请求，在请求体中发送同样的选项名：
 

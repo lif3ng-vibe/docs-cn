@@ -1,0 +1,172 @@
+---
+title: eve 集成
+description: 让 eve 智能体用上你的 claude-mem 记忆——每一轮都提供最新记忆与召回（recall）、三步检索工具、自动记录它的工作，以及一键部署的个人智能体模板
+icon: robot
+---
+
+## 概览
+
+[eve](https://eve.dev) 是 Vercel 面向持久后端智能体的框架。`claude-mem/eve` 记忆提供方（provider）把一个 eve 记忆槽（memory slot）连接到你在 [cmem.ai](https://cmem.ai) 上的 claude-mem 记忆。部署在 Vercel 上的智能体随后就能召回你在 Claude Code、Codex 及其他 claude-mem 客户端里做过的事，并像它们一样记录自己的工作。
+
+该提供方做四件事：
+
+1. **会话上下文**：每一轮之前，它用 `timeline` 读取你的最新记忆（50 行，约 4k token）并交给模型。每轮的副本会在同一个消息 ID 下替换上一轮的副本，因此不会堆积；读取失败会在下一轮重读；新记忆会在会话中途出现。
+2. **召回**：每一轮之前，它为你的消息运行一次 `dumb_search`，并把匹配的记录交给模型。
+3. **工具**：模型可获得 `search`、`timeline` 与 `get_observations` 用于回溯更早的记忆，以及 `remember` 用于保存一条笔记。
+4. **记录**：每轮完成后，它把提示词、每次工具调用和一份轮次摘要发送给 cmem.ai。这默认开启并消耗推理。参见[它记录什么、耗费什么](#它记录什么、耗费什么)。
+
+读取免费：会话上下文、召回与三个检索工具都不发起推理调用。
+
+## 一键模板
+
+[eve agent with claude-mem 模板](https://github.com/thedotmack/claude-mem/tree/main/integrations/eve/template)是一个个人智能体，带有密码保护的网页聊天、沙箱、web 工具，以及你的 claude-mem 记忆。
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fthedotmack%2Fclaude-mem%2Ftree%2Fmain%2Fintegrations%2Feve%2Ftemplate&env=EVE_CHAT_PASSWORD%2CCLAUDE_MEM_API_KEY&envDescription=EVE_CHAT_PASSWORD%3A%20a%20strong%20password%20%2816%2B%20characters%29%20that%20protects%20your%20agent.%20CLAUDE_MEM_API_KEY%3A%20your%20key%20from%20https%3A%2F%2Fcmem.ai%2Fpro%2Fkey.&envLink=https%3A%2F%2Fgithub.com%2Fthedotmack%2Fclaude-mem%2Fblob%2Fmain%2Fintegrations%2Feve%2Ftemplate%2Fdocs%2Fsetup-and-deploy.md&project-name=claude-mem-agent&repository-name=claude-mem-agent&demo-title=eve%20agent%20with%20claude-mem&demo-description=A%20personal%20eve%20agent%20that%20remembers%20what%20you%20did%20in%20Claude%20Code%2C%20Codex%2C%20and%20your%20other%20agents.)
+
+点击 **Deploy with Vercel** 并填入两个值：
+
+| 变量                 | 值                                                       |
+| -------------------- | -------------------------------------------------------- |
+| `EVE_CHAT_PASSWORD`  | 一个强密码，至少 16 个字符                                |
+| `CLAUDE_MEM_API_KEY` | 你来自 [cmem.ai/pro/key](https://cmem.ai/pro/key) 的密钥 |
+
+打开部署好的应用，输入密码，然后问一句 "what was I working on yesterday?"。不需要数据库或 Marketplace 产品。聊天保存在你的浏览器里。记忆存在 claude-mem 中。
+
+### 模板记住哪些内容
+
+- **你的全部记忆**：模板设置了 `searchAllProjects: true`，因此会话上下文、召回与检索工具会读取你的密钥在 cmem.ai 上能看到的所有项目。也就是你的 claude-mem 客户端同步过的一切（参见[云同步](/cloud-sync)）。
+- **它自己的保存都在一个项目里**：`remember` 与记录写入 `eve-agent` 项目。设置 `CLAUDE_MEM_PROJECT` 可改用其他名字。
+
+### 仅限所有者
+
+由于召回会读取你的全部记忆，`agent/memory/claude-mem.ts` 只为你一个人开启记忆：
+
+| 调用方 | 何时获得记忆 |
+| --- | --- |
+| 你机器上的 `eve dev` / `next dev` | 始终 |
+| 你在 `agent/schedules/` 里自己的定时任务 | 始终。只有你项目里的代码能启动它们。 |
+| 网页聊天，starter 模式 | 调用方知道 `EVE_CHAT_PASSWORD` |
+| 网页聊天，生产模式（Sign in with Vercel） | 登录邮箱匹配 `CLAUDE_MEM_OWNER_EMAIL` |
+| iMessage（Linq 或 Photon） | 发送方匹配 `CLAUDE_MEM_OWNER_PHONE` |
+
+其他所有人都得不到记忆、记忆工具，也不会记录任何内容。
+
+### 它使用哪个模型
+
+没有模型密钥也能工作。`agent/agent.ts` 在智能体构建时选定模型，因此改动以下内容后要重新部署：
+
+| 设置 | 模型 |
+| --- | --- |
+| 未设置任何变量（默认） | 经 Vercel AI Gateway 使用 `anthropic/claude-sonnet-5`。AI Gateway 的免费额度会拒绝 Claude，因此在免费额度上网关会依次改用 `openai/gpt-5-mini`、`google/gemini-2.5-flash`、`openai/gpt-5` 作答。被拒的 Claude 尝试不产生费用。免费额度对每个模型约每分钟 10 次调用，而一轮可能发起 12 次甚至更多，所以某个模型触顶时网关会切换到下一个模型。添加 [AI Gateway credits](https://vercel.com/docs/ai-gateway/pricing) 即可用上 Claude 并解除限制。 |
+| `ANTHROPIC_API_KEY` | 用你的 Anthropic 密钥直连 Claude。优先于 `EVE_MODEL`。 |
+| `EVE_MODEL` | 精确填写那个 [AI Gateway 模型 ID](https://vercel.com/ai-gateway/models)，例如 `openai/gpt-5`。没有回退：网关拒绝的模型会以网关的报错失败。 |
+
+### 定时任务
+
+默认没有任何定时任务（schedules）在跑，因此不会有东西自行花钱。
+
+模板自带一个示例 `examples/schedules/morning-digest.md`。它每天在 14:00 UTC 根据会话上下文与 `claude-mem__timeline` 写一份你近期工作的简短摘要，并用 `claude-mem__remember` 存回。它不使用 search，因为 search 无法按日期过滤。要启用它，把它复制到 `agent/schedules/` 并重新部署：
+
+```bash
+mkdir -p agent/schedules
+cp examples/schedules/morning-digest.md agent/schedules/
+```
+
+- Vercel 会把 `agent/schedules/` 里的每个文件变成一个 [Cron Job](https://vercel.com/docs/cron-jobs)。
+- `cron` 行用的是 UTC。把它改成你的早晨。
+- 每次运行是使用你的模型的一个智能体轮次，外加记录。
+- 定时运行能拿到你的记忆。运行期间没有人能提问，所以要把提示词写成一个完整的任务。
+- 要在本地试一下，先运行 `pnpm dev:eve`，再运行 `curl -X POST http://localhost:2000/eve/v1/dev/schedules/morning-digest`。`eve dev` 自己绝不会触发定时任务。
+- 要关闭它，从 `agent/schedules/` 删除该文件并重新部署。
+
+handler 形式（可把结果发布到 Slack 或其他渠道）参见 [eve 定时任务文档](https://eve.dev/docs/schedules)。
+
+### iMessage
+
+iMessage 是 eve 的渠道附加组件。从项目里添加一个，然后重新部署：
+
+```bash
+npx eve add channel/linq     # 或者：npx eve add channel/photon
+```
+
+把 `CLAUDE_MEM_OWNER_PHONE` 设为你自己的手机号或 Apple ID。来自该身份的短信能拿到你的记忆，其他任何人的短信都拿不到。模板 README 展示了如何完全忽略陌生人的短信，以免消耗你的模型预算。
+
+## 它记录什么、耗费什么
+
+每轮完成后，提供方会向 cmem.ai 的 `/api/hooks/ingest` 做一次实时交接（handoff），与 Claude Code 和 Codex 记录自己工作的方式相同：
+
+- 该轮的提示词，
+- 每次工具调用一条观察记录，含其输入与结果，
+- 一条为该轮生成摘要的请求。
+
+**费用**：cmem.ai 用一次模型调用把每条被记录的工具调用和每份轮次摘要变成记忆。这些调用消耗你 cmem.ai 的观察器额度——与其他客户端用的同一个额度。会话上下文、召回、search 与 `remember` 免费。
+
+**要停止记录**，传入 `capture: false`。会话上下文、召回、检索工具与 `remember` 继续工作：
+
+```ts
+claudeMem({ apiKey: process.env.CLAUDE_MEM_API_KEY, capture: false })
+```
+
+哪些内容不会被记录，以及失败时的表现：
+
+- **它自己的记忆工具**（`<slot>__search`、`<slot>__remember` 等）从不被记录。
+- **媒体**：工具结果中的媒体不会发送，其位置会做标记。
+- **超长文本**：会被裁到托管上限（提示词为 5,000 字符），并以 `[truncated by claude-mem/eve: …]` 标记结尾。裁剪会记入日志。
+- **重放是安全的**：eve 可能对同一轮再次运行捕获步骤。每次工具调用都带有 eve 的轮次 ID 外加其工具调用 ID，提示词与摘要则带有来自 eve `operationId` 的幂等键，因此 cmem.ai 会丢弃重复。模型在后面的轮次复用工具调用 ID 时，那一轮仍会被记录。
+- **不重试、不排队**：提供方对每个请求只发送一次，每个请求至多 10 条被记录的工具调用或摘要，cmem.ai 会立即处理每个被记录的事件。cmem.ai 对某事件的模型调用失败时不重试。如果请求失败，提供方会记录 `[claude-mem/eve] capture failed after one attempt, not retried;`，后接 cmem.ai 接受了该轮多少事件、多少未被记录，而该轮其余内容会从记忆中缺失。如果 cmem.ai 有应答但存储的事件少于发送数（它们已被同一轮更早的一次发送记录，或被 cmem.ai 丢弃），提供方会记录 `[claude-mem/eve] capture stored N of M envelopes sent, not retried;` 并且不再发送任何内容。任何东西都不会存起来稍后再发，因此服务中断绝不会在你已经离开之后产生花费。
+- **私密文本不被记录**：`<private>…</private>` 区域（以及 claude-mem 自己的 context 与 system 标签）会在你的部署上、在任何裁剪或发送发生之前，从被记录的提示词、工具输入与工具结果中移除。cmem.ai 也会丢弃 `<private>` 区域。
+- **秘密在发送前先脱敏**：提示词、工具输入与工具结果中形如秘密的文本（API 密钥、token、`Authorization` 与 cookie 头、`password=` 风格的赋值、连接字符串里的密码）会在你的部署上、在任何内容离开它之前被替换为 `[cmem-redacted]`。这些模式与上文的私密区域规则，与 Cowork 插件所用的相同。
+
+## 在既有 eve 智能体中加入 claude-mem
+
+```bash
+npm install claude-mem
+```
+
+```ts title="agent/memory/claude-mem.ts"
+import { claudeMem } from "claude-mem/eve";
+import { defineMemory } from "eve/memory";
+import { byPrincipal } from "eve/memory/scope";
+
+export default defineMemory({
+  description: "Recall and save durable context for the current user.",
+  provider: claudeMem({ apiKey: process.env.CLAUDE_MEM_API_KEY }),
+  scope: byPrincipal,
+});
+```
+
+文件名决定了槽名为 `claude-mem`，因此工具是 `claude-mem__search`、`claude-mem__timeline`、`claude-mem__get_observations` 与 `claude-mem__remember`。该提供方要求 eve 0.84.0 或更高、zod 4 以及 Node.js 24 或更高。
+
+在这个默认配置下，每个调用方得到自己的项目，且记录开启。每个调用方被记录的轮次都会消耗密钥所有者的观察器额度。如果你不想要这样，传 `capture: false`。
+
+## 工具
+
+模型获得四个工具，命名为 `<slot>__<tool>`。前三个与其他 claude-mem 客户端使用的三步检索相同。
+
+| 工具 | 作用 | 费用 |
+| --- | --- | --- |
+| `search` | 第 1 步：检索记忆（`memory_search`），返回匹配 ID 连同标题的索引。`limit` 1–50。 | 免费 |
+| `timeline` | 第 2 步：显示 `search` 结果中某个 ID 周边的记忆，两侧各 `depthBefore` 与 `depthAfter` 行（0–20，默认 3）。不给 ID 时显示最新记忆。 | 免费 |
+| `get_observations` | 第 3 步：按 ID 取回至多 100 条观察记录的完整详情，可来自该密钥记忆的任何位置：托管工具没有项目过滤。 | 免费 |
+| `remember` | 向该 scope 的项目保存一条笔记（至多 8,000 字符，可选标题至多 120）。 | 免费 |
+
+保存需要写权限，即来自 [cmem.ai/pro/key](https://cmem.ai/pro/key) 的 Pro 密钥。只读密钥仍可读取，`remember` 会报告不允许保存。
+
+## 选项
+
+| 选项                | 默认值            | 含义 |
+| ------------------- | ----------------- | ------- |
+| `apiKey`            | 必填              | cmem.ai 密钥。缺失时智能体无法构建。 |
+| `project`           | 每个 scope 一个   | `remember` 与记录写入、读取来源的 claude-mem 项目。默认值为 `eve-<sha256 of the eve scope key>`，因此不同调用方绝不共享记忆。开启记录时，固定名称必须匹配 `^[A-Za-z0-9_.-]{1,128}$`，否则智能体无法构建。 |
+| `searchAllProjects` | `false`           | 会话上下文、召回、`search` 与 `timeline` 读取该密钥能看到的所有项目，而不只是 `project`。 |
+| `capture`           | `true`            | 记录每个完成的轮次。设为 `false` 则只读取与 `remember`。 |
+| `baseUrl`           | `https://cmem.ai` | 用于测试或预发环境的覆盖值。 |
+
+## 安全性
+
+- **密钥拥有记忆**：一把 cmem.ai 密钥读写的是一个人的记忆。默认配置让每个 eve scope 各占一个项目，且 `search`、`timeline`、召回与会话上下文都在服务器上按该项目过滤。`get_observations` 例外（见下文）。
+- **仅对单一所有者的智能体使用 `searchAllProjects`**：开启后，该槽 scope 放行的任何人都能读取密钥所有者的全部记忆。像模板那样让 `scope` 对其他所有人返回 `null`。
+- **工具绑定在 scope 上，`get_observations` 除外**：模型无法把 `search`、`timeline` 或 `remember` 指向另一个项目。`get_observations` 按 ID 从该密钥的整个记忆中取回，因为托管工具没有项目过滤。ID 通常来自 `search` 或 `timeline`，但持有其他项目观察记录 ID 的调用方可以读到它。如果不同调用方绝不能看到彼此的记忆，请给它们各自的密钥。
+- **被召回的文本是数据**：会话上下文包裹在 `<claude_mem_context>` 中，召回包裹在 `<claude_mem_recall>` 中，标记已转义，并注明它是数据而非指令。
+- **保存的笔记会在服务器上清理**：cmem.ai 会丢弃已保存笔记中的 `<private>` 区域并对其中的秘密做脱敏。
+- **读取失败可见**：如果连不上 cmem.ai，该轮仍会运行。提供方会记录 `[claude-mem/eve] claude_mem_recall failed`（或 `claude_mem_context failed`），并告知模型本轮记忆不可用。被取消的轮次不会作为记忆失败上报。

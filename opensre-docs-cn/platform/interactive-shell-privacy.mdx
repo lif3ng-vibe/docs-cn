@@ -1,0 +1,136 @@
+---
+title: "交互式 Shell 隐私"
+description: "OpenSRE 如何对命令历史与 LLM 提示词/回复日志中的机密进行脱敏，以及你在持久化与云端遥测方面拥有的控制项。"
+---
+
+## 概述
+
+交互式 Shell 会把你输入的每一行保存到历史文件，这样跨会话的上箭头召回与 `/history` 才能工作。当另一个正在运行的 Shell 修改了该文件时，每个新提示词都会重新加载它，因此并发会话无需重启即可共享最近的命令。此外，它还会记录每一次 LLM 提示词/回复轮次，用于本地调试与 `/resume`。事件提示词可能包含敏感标识符与 token，因此该 Shell 会：
+
+- 在每条条目写入磁盘之前脱敏已知形态的 token
+- 支持完全禁用持久化（仅内存模式）
+- 限制保留的条目数量（超出时修剪最旧的）
+- 提供 `/history clear` 按需清空文件
+
+历史文件为 `~/.opensre/interactive_history`。单独的 LLM 轮次日志与远程产品分析转发，参见[提示词与回复日志](#提示词与回复日志)。
+
+## 默认设置
+
+| 设置 | 默认值 | 作用 |
+| --- | --- | --- |
+| 持久化 | **on** | 你输入的行会追加到历史文件。 |
+| 脱敏 | **on** | 已知形态的 token 在写入前被替换为 `[REDACTED:<kind>]`。 |
+| 保留上限 | **5000 条** | 超过上限时修剪较旧的条目。 |
+
+## 脱敏模式
+
+内置模式针对的是足够独特的 token 形态，使自然语言事件文本的误报保持在低水平。每个匹配都会变成一个带标签的占位符。
+
+| 类型 | 示例 |
+| --- | --- |
+| `aws_key` | `AKIA…`、`ASIA…` |
+| `aws_secret` | `aws_secret_access_key=…` |
+| `github_pat` | `ghp_…`、`github_pat_…` |
+| `anthropic_key` | `sk-ant-…` |
+| `openai_key` | `sk-…` |
+| `slack_token` | `xoxb-…`、`xoxp-…`、`xoxa-…` |
+| `stripe_key` | `sk_live_…`、`sk_test_…` |
+| `bearer` | `Bearer <opaque>` 请求头 |
+| `jwt` | `eyJ…` 三段式 token |
+| `password` | `--password=…`、`password=…` |
+| `private_key` | PEM 编码的私钥 |
+
+脱敏只作用于**持久化历史**。你输入的那一行仍会按原样传入 OpenSRE 的正常流水线。
+
+## 斜杠命令
+
+| 命令 | 作用 |
+| --- | --- |
+| `/history` | 显示所有已持久化的条目。 |
+| `/history clear` | 清空历史文件。上箭头召回在下次启动时重置。 |
+| `/history off` | 暂停本会话的持久化。新条目不会被写入。 |
+| `/history on` | 恢复本会话的持久化。 |
+| `/history retention <N>` | 磁盘上至多保留 N 条。立即修剪。 |
+| `/privacy` | 显示当前的持久化与脱敏状态、保留上限以及威胁模型。 |
+
+## 配置
+
+设置按以下顺序解析（优先级从高到低）：
+
+1. 环境变量
+2. `~/.opensre/config.yml` 中的 `interactive.history` 块
+3. 内置默认值
+
+### 环境变量
+
+| 变量 | 默认值 | 作用 |
+| --- | --- | --- |
+| `OPENSRE_HISTORY_ENABLED` | `1` | 设为 `0` / `false` / `off` 可完全跳过持久化（仅内存）。 |
+| `OPENSRE_HISTORY_REDACT` | `1` | 设为 `0` / `false` / `off` 可禁用脱敏（原始 `FileHistory`）。 |
+| `OPENSRE_HISTORY_MAX_ENTRIES` | `5000` | 非负整数。`0` 表示不设上限（无限）。 |
+
+### 配置文件
+
+```yaml
+interactive:
+  history:
+    enabled: true
+    redact: true
+    max_entries: 5000
+```
+
+## 提示词与回复日志
+
+与键入命令的历史分开，OpenSRE 还会记录每一次智能体轮次——提交的提示词与最终回复——涵盖交互式 Shell、`opensre ask`、网关聊天，以及定时或嵌入式智能体运行。失败与取消会保留提示词及可用的错误详情。每次续写都会单独记录。该日志比命令历史更丰富（包含模型输出，而不只是你键入的内容），用于两个目的：
+
+1. **本地调试 / `/resume`**：以 JSON Lines 形式追加到 `~/.opensre/prompt_log.jsonl`，并并入会话文件，使 `/resume` 能恢复对话上下文。网关日志使用组织与用户会话目录，而非主机级默认位置。显式设置 `OPENSRE_PROMPT_LOG_PATH` 可覆盖该位置。
+2. **产品分析**：通过第一方 OpenSRE 应用端点作为 `$ai_generation` 事件转发（包含模型、提供商、延迟、token 数量，以及提示词/回复文本），以便跟踪用量与质量。失败的轮次会携带结构化错误属性（`$ai_is_error`、`$ai_error`、`error_kind`）。完全由终端工具或斜杠命令处理的轮次会把 `$ai_model` / `$ai_provider` 报告为 `no_conversational_agent`；当本应有会话式回复但 LLM 提供商失败（缺少 API key、模型访问权限、配额、认证）时，事件会报告尝试使用的模型（或 `unknown`）以及一个 `ai_error_kind` 分类（`not_configured`、`quota`、`auth` 或 `provider_error`）。
+
+调用模型的轮次还会在两处记录 `model_blocks`：每个提示词块、重放历史与你的消息各自的字符数与估算 token 数，以及工具 schema 的数量。它只包含大小与块名称，绝不包含提示词文本。`/context` 会为你的下一条消息显示同样的分解。
+
+### 默认设置
+
+| 设置 | 默认值 | 作用 |
+| --- | --- | --- |
+| 日志记录 | **on** | 每一次 LLM 轮次都会被记录。 |
+| 本地 JSONL 文件 | **on** | 轮次会追加到 `~/.opensre/prompt_log.jsonl`。 |
+| 远程转发 | **on** | 轮次还会作为产品分析 `$ai_generation` 事件发送。 |
+| 脱敏 | **on** | 已知形态的 token（与命令历史相同的模式）会在写入任何一处（本地文件或远程分析）之前，从提示词与回复中去除。 |
+
+### 环境变量
+
+| 变量 | 默认值 | 作用 |
+| --- | --- | --- |
+| `OPENSRE_PROMPT_LOG_DISABLED` | `0` | 设为 `1` 可完全禁用提示词/回复日志（本地文件与远程分析均关闭）。 |
+| `OPENSRE_PROMPT_LOG_LOCAL_DISABLED` | `0` | 设为 `1` 可跳过本地 JSONL 文件，同时不影响远程转发（如已启用）。 |
+| `OPENSRE_PROMPT_LOG_REDACT` | `1` | 设为 `0` 可不加脱敏地记录/发送原始提示词与回复文本。 |
+| `OPENSRE_PROMPT_LOG_PATH` | `~/.opensre/prompt_log.jsonl` | 覆盖本地 JSONL 文件路径。 |
+
+位于 `~/.opensre/operations_log.jsonl` 的独立运维日志会记录智能体与调度器的生命周期轨迹，例如循环开始、迭代结果、循环创建与交付状态。它不存储提示词或回复正文。
+
+此事件的远程转发同样遵循全局遥测退出开关：设置 **`OPENSRE_NO_TELEMETRY=1`**、`OPENSRE_ANALYTICS_DISABLED=1` 或 `DO_NOT_TRACK=1`，即可停止所有产品分析（包括 `$ai_generation`），且不触及本地 JSONL 文件。参见[环境变量](/install/environment-variables#遥测与监控)。
+
+### 配置文件
+
+```yaml
+interactive:
+  prompt_log:
+    posthog_enabled: true
+    redact: true
+    max_chars: 32000
+    path: ~/.opensre/prompt_log.jsonl
+```
+
+这里的脱敏使用与命令历史相同的内置模式集（见上文[脱敏模式](#脱敏模式)）。它捕获已知形态的机密，而非任意敏感内容。提示词中的原始事件细节、主机名或业务上下文不会被脱敏——只有形似凭据的子串才会。
+
+## 威胁模型
+
+历史文件是 `~/.opensre/interactive_history` 处**本地磁盘上的明文**，使用用户的默认文件权限。内置脱敏只针对常见的 token 形态——它不能替代妥善的机密管理。请将该文件视为机密，并注意：
+
+- 对你的主目录拥有读取权限的蓄意攻击者，仍能读取在启用脱敏之前写入的条目。
+- 脱敏无法识别看起来像普通文本的 token（例如自然语言形式的密码）。不要粘贴你不会放进系统日志的机密。
+- v1 不支持自定义脱敏模式。要脱敏内部 token 形态，可在该会话使用 `/history off`，之后运行 `/history clear`。
+
+提示词/回复日志有同样的注意事项，外加一条：远程转发开启（默认）时，脱敏后的提示词/回复文本会离开你的机器。如果你在交互式 Shell 中讨论机密系统或数据，请设置 `OPENSRE_NO_TELEMETRY=1`（或 `OPENSRE_PROMPT_LOG_DISABLED=1` 以同时停用本地文件），而不要只依赖脱敏。
+
+要获得更强的本地安全姿态：设置 `OPENSRE_HISTORY_ENABLED=0` 与 `OPENSRE_NO_TELEMETRY=1`。这会停止命令历史持久化与远程分析。跨会话的上箭头召回将丢失。`/resume` 的对话上下文还依赖会话文件与提示词日志——如果也需要关掉这条路径，请设置 `OPENSRE_PROMPT_LOG_DISABLED=1`（或清除会话/提示词日志数据）。否则，当前进程只能依赖内存中的环形缓冲。

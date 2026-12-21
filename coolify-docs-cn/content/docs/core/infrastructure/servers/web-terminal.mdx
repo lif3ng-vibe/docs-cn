@@ -56,6 +56,74 @@ pwd
 
 全局 Terminal 页面和这些资源终端都受同一个服务器设置控制。
 
+## 会话何时结束
+
+Coolify 每分钟都会检查你是否仍能使用已打开的终端会话。会话在以下情况下结束：
+
+- 你退出了 Coolify 登录
+- 你不再是团队的所有者或管理员，或者被移出了团队
+- 服务器已禁用 **Terminal Access**
+- 服务器被禁用或转移到了另一个 Coolify 实例
+- 团队要求启用 2FA，而你尚未设置
+
+终端会显示 `Terminal session ended:` 以及原因。如果 Coolify 连续三次无法响应检查（例如在升级期间），会话也会结束。
+
+会话会在 8 小时后结束，即使它仍处于活动状态。
+
+---
+
+## 为容器使用 Console 模式
+
+有些容器的主进程会从标准输入（stdin）读取命令，例如游戏服务器控制台。对这类容器，终端有两种模式：
+
+| 模式 | 作用 |
+|---|---|
+| **Shell** | 在容器中启动一个新 shell（`docker exec`）。用于运行 `ls`、`cat` 等命令。 |
+| **Console** | 连接到容器的主进程（`docker attach`）。你发送的命令会传给该进程。 |
+
+Console 模式并不是 `php artisan tinker` 或 `rails console` 这类框架控制台。要使用框架控制台，请在 **Shell** 模式下启动它。
+
+### Console 模式何时可用
+
+只有当容器保持 stdin 打开时，Coolify 才会显示模式选择器。打开终端时，Coolify 会从容器配置（`OpenStdin`）中读取该值。服务器终端始终使用 shell。
+
+要保持 stdin 打开：
+
+- 对 Docker Compose 资源，在该服务上设置 `stdin_open: true`。
+- 对单容器应用，在[自定义 Docker 选项](/applications/builds/custom-docker-options)中添加 `-i` 或 `--interactive`。
+
+当容器保持 stdin 打开时，终端会以 **Console** 模式启动。如果镜像中没有 shell，则 **Shell** 选项不可用。
+
+### 在 Console 模式中发送命令
+
+1. 打开该容器的终端。
+2. 要切换模式，选择主题选择器旁边的模式选择器，然后选择 **Shell** 或 **Console**。Coolify 会以新模式重新连接。
+3. 在 **Console** 模式下，在输出下方的命令框中输入命令。输出区域是只读的。
+4. 按 <kbd>Enter</kbd> 或选择 **Send**（发送）。
+
+会话打开时，Coolify 会先显示该容器最后 200 行日志，然后显示实时输出。
+
+命令框中的键盘快捷键：
+
+| 按键 | 操作 |
+|---|---|
+| <kbd>Enter</kbd> | 发送命令。 |
+| <kbd>Up</kbd> / <kbd>Down</kbd> | 显示上一条或下一条命令。 |
+| <kbd>Esc</kbd> | 取消粘贴的文本，或清空输入。 |
+| <kbd>Ctrl</kbd>+<kbd>L</kbd> | 清除可见输出。Coolify 不会向进程发送命令。 |
+
+如果粘贴的内容超过一行，Coolify 不会立即发送。按 <kbd>Enter</kbd> 发送，或按 <kbd>Esc</kbd> 取消。Coolify 不会发送控制字符。
+
+命令历史仅保留在当前连接中，Coolify 不会将其保存在浏览器里。
+
+<Callout type="warn">
+Console 模式会连接到让容器保持运行的进程。类似 `stop` 的命令可能让该进程和容器一起停止。
+</Callout>
+
+关闭终端或切换模式时，Coolify 会断开与该进程的连接，但不会停止它。Coolify 也不会向进程发送 <kbd>Ctrl</kbd>+<kbd>C</kbd> 等信号。
+
+Console 模式使用与 shell 相同的权限：你必须拥有团队所有者或管理员身份，并且服务器已启用 **Terminal Access**。
+
 ---
 
 ## 更改终端访问
@@ -71,14 +139,13 @@ pwd
 
 1. 打开 **Servers**。
 2. 选择该服务器。
-3. 选择 **Security**（安全）。
-4. 打开 **Terminal Access**。
-
+3. 选择 **Security > General**（安全 > 通用）。
+4. 找到 **Terminal access**（终端访问）区域。
 5. 选择 **Disable terminal**（禁用终端）。
 6. 在确认窗口中输入服务器名称和你的 Coolify 账号密码。
 7. 完成确认。
 
-更改立即生效。该服务器及其容器会从控制台终端选择器中消失，对所有者和管理员也是如此。
+更改立即生效。该服务器及其容器会从控制台终端选择器中消失，对所有者和管理员也是如此。已打开的终端会话会在一分钟内结束。
 
 禁用此设置不会阻止 Coolify 之外的正常 SSH 连接。
 
@@ -87,7 +154,7 @@ pwd
 
 ### 重新启用终端访问
 
-1. 回到 **Servers > 你的服务器 > Security > Terminal Access**。
+1. 回到 **Servers > 你的服务器 > Security > General**，找到 **Terminal access**。
 2. 选择 **Enable terminal**（启用终端）。
 3. 输入服务器名称和你的 Coolify 账号密码。
 4. 完成确认。

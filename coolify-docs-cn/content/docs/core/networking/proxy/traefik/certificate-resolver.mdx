@@ -1,0 +1,100 @@
+---
+title: 证书解析器
+description: 选择 Coolify 为 HTTPS 路由使用的 Traefik 证书解析器，可按服务器或按资源配置，也可在 Traefik 使用你自己的证书时将其关闭。
+---
+
+# 证书解析器
+
+Coolify 会为它生成的每条 HTTPS 路由添加一个 Traefik 证书解析器。默认值为 `letsencrypt`，即 Coolify 默认 Traefik 配置中的解析器，因此 Traefik 会为每个 HTTPS 域名请求一张 Let's Encrypt 证书。
+
+你可以为整台服务器更改解析器，并为每个应用或服务单独覆盖。适用场景：
+
+- Traefik 使用你自己的证书，例如 [Cloudflare Origin CA](https://developers.cloudflare.com/ssl/origin-configuration/origin-ca/) 证书或来自你所在组织的证书（[自定义 SSL 证书](/core/networking/proxy/traefik/custom-ssl-certs)）。
+- 服务器前方的另一个代理终结 TLS，Traefik 只需要一张本地证书。
+- 你已从 Traefik 配置中移除 `letsencrypt` 解析器，代理日志显示 `Router uses a nonexistent certificate resolver`（[故障排查](/troubleshoot/dns-and-domains/certificate-resolver-doesnt-exist)）。
+- 你的 Traefik 配置中存在名称不同的解析器，例如为部分域名配置的 [DNS challenge](/core/networking/proxy/traefik/dns-challenge) 解析器。
+
+<Callout type="warning" title="需要 Coolify v4.4.7">
+  证书解析器设置在 Coolify v4.4.7 及以上版本中可用，且仅适用于 Traefik 代理。Caddy 没有证书解析器。
+</Callout>
+
+## 取值
+
+| 取值 | 生成的 HTTPS 路由 | 适用场景 |
+| --- | --- | --- |
+| `letsencrypt`（默认） | `tls=true` 和 `tls.certresolver=letsencrypt` | Traefik 获取 Let's Encrypt 证书。 |
+| 留空 / **None** | 仅 `tls=true` | Traefik 使用其动态配置中的证书或默认证书，不会发起证书请求。 |
+| 自定义名称，例如 `cloudflare` | `tls=true` 和 `tls.certresolver=cloudflare` | 你的 Traefik 配置中存在该名称的解析器。 |
+
+解析器名称可以包含字母、数字、连字符（`-`）和下划线（`_`）。
+
+## 为服务器设置解析器
+
+打开 **Servers > 你的服务器 > Proxy > Configuration**，在 **Routing behavior**（路由行为）中设置 **Certificate resolver**（证书解析器）：
+
+- 保留 `letsencrypt` 以维持默认行为。
+- 当这台服务器上不应有任何资源使用证书解析器时，清空该字段。
+- 输入你的 Traefik 配置中另一个解析器的名称。
+
+保存配置。Coolify 会立即更新自身仪表盘路由以及未知主机的兜底（catch-all）路由。请重新部署你的资源以更新它们的路由。
+
+<Callout type="info" title="从旧版本升级">
+  升级到 Coolify v4.4.7 时，Coolify 会检查每台服务器已保存的 Traefik 配置。如果其中没有生效的 `--certificatesresolvers.letsencrypt.*` 选项，该服务器的解析器会被设为空；其他所有服务器则保留 `letsencrypt`。
+</Callout>
+
+## 为资源覆盖解析器设置
+
+资源默认使用服务器级解析器，除非你另选其他值。
+
+- **应用**：打开该应用，然后进入 **Advanced > Proxy > Certificate resolver**。
+- **服务**：打开该服务，选择其中的服务应用，并在其设置中配置 **Certificate resolver**。
+
+可选择以下选项之一：
+
+| 选项 | 结果 |
+| --- | --- |
+| **Server setting** | 使用服务器当前的解析器。该选项会显示当前的服务器值。 |
+| **None (use your own certificates)** | 该资源的 HTTPS 路由上不使用任何解析器。 |
+| **Custom resolver** | 使用你输入的解析器名称。 |
+
+重新部署应用，或重启服务，以应用更改。
+
+仅当服务器使用 Traefik 且由 Coolify 管理容器标签时，才会显示该选项。如果你手动编辑标签（即关闭了只读标签），请改为在标签中修改 `traefik.http.routers.<router>.tls.certresolver`。
+
+在 Docker Compose 应用中，该值适用于应用内的所有服务。在服务栈中，每个服务应用都有各自的值。
+
+## 在一台服务器上混用 Let's Encrypt 与自有证书
+
+同一台服务器上，部分域名可以使用你自己的证书，另一些域名则使用 Let's Encrypt。例如，Cloudflare 以 Origin CA 证书代理部分域名，而其他域名仅使用 DNS（DNS only）。
+
+你可以通过两种方式实现：
+
+- **推荐**：为使用自有证书的资源设置 **None**。这样 Traefik 就不会为这些域名请求 Let's Encrypt 证书。
+- **不更改解析器**：保留 `letsencrypt`，并在[动态配置](/core/networking/proxy/traefik/custom-ssl-certs)中为这些域名各加载一张证书。Traefik 在请求证书之前会先检查自己的证书存储；如果已加载的证书覆盖了某条路由的全部域名，Traefik 就直接使用它，不再发起请求。
+
+第二种方式不适用于默认证书（`tls.stores.default.defaultCertificate`），因为默认证书不会匹配具体域名。这种情况下请使用 **None**。
+
+## 使用 API
+
+该设置也可以通过 [API](/api/overview) 使用：
+
+- 服务器：`GET` 和 `PATCH /api/v1/servers/{uuid}/proxy` 中的 `traefik_certificate_resolver`。要表示不使用解析器，请发送空字符串或 `null`。
+- 应用：创建或更新应用时的 `traefik_certificate_resolver`。
+- 服务应用：更新服务应用时的 `traefik_certificate_resolver`。
+
+对于应用和服务应用，`null` 表示使用服务器设置，`none` 表示不使用解析器。
+
+## 验证路由
+
+重新部署后，检查容器的标签：
+
+```bash
+docker inspect <container> --format '{{json .Config.Labels}}' | tr ',' '\n' | grep 'tls'
+```
+
+使用 **None** 时，你会看到 `tls=true`，且没有 `tls.certresolver` 标签。然后检查 Traefik 所提供的证书：
+
+```bash
+openssl s_client -connect example.com:443 -servername example.com </dev/null 2>/dev/null \
+  | openssl x509 -noout -subject -issuer -dates
+```

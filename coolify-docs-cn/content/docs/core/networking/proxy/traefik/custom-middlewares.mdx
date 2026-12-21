@@ -70,11 +70,13 @@ http:
 打开应用的 **General** 页面并找到 **Container labels**。将 **Label management** 设为 **Managed manually (edit labels yourself)**，然后把中间件名称追加到已有的 HTTPS 路由标签上：
 
 ```ini
-traefik.http.routers.https-0-<resource-id>.middlewares=gzip # [!code --][!code focus]
-traefik.http.routers.https-0-<resource-id>.middlewares=gzip,app-rate-limit@file,security-headers@file # [!code ++][!code focus]
+traefik.http.routers.https-0-<resource-id>.middlewares=gzip-no-media # [!code --][!code focus]
+traefik.http.routers.https-0-<resource-id>.middlewares=gzip-no-media,app-rate-limit@file,security-headers@file # [!code ++][!code focus]
 ```
 
 保留所有已有的中间件名称。保存并重新部署应用。
+
+`gzip-no-media` 是 Coolify 在启用 **Gzip compression** 时添加的压缩中间件。它不压缩视频、音频、图片、PDF 和归档文件，因此 `Accept-Ranges` 得以保留，视频拖动播放也能正常工作。自 Coolify v4.7.7 起，生成的标签使用 `gzip-no-media`；由更早版本部署的资源会在下一次重新部署后改用这个新中间件。
 
 如果路由出问题了，选择 **Reset to defaults**，把 **Label management** 改回 **Managed by Coolify (auto-generated)**，重新部署后再试。
 
@@ -107,6 +109,81 @@ labels: # [!code ++:5][!code focus:5]
 ```
 
 多个资源共享同一个中间件时，用基于文件的配置；中间件只属于一个 Compose 服务时，用标签。
+
+<Callout type="warning" title="Coolify 会挂载服务定义的每一个中间件">
+服务通过 `traefik.http.middlewares.<name>.*` 标签定义的每个中间件，Coolify 都会加到为该服务生成的所有路由上。上面示例中的 `coolify.traefik.middlewares` 一行是可选的，只有当中间件并非由服务自己定义时才需要它，例如 `@file` 中间件。如果某个中间件只想作用于部分请求，请阅读[在 Docker Compose 中使用自己的路由](#在-docker-compose-中使用自己的路由)。
+</Callout>
+
+## 在 Docker Compose 中使用自己的路由
+
+你可以给 Compose 服务添加自己的 Traefik 路由，例如用不同的中间件保护某一个路径或主机名。Coolify 仍会生成自己的路由，因此可能有两条路由匹配同一个请求。
+
+### 路由如何协同工作
+
+对于服务 **Domains** 字段中的每个 URL，Coolify 会生成一个 HTTPS 路由和一个 HTTP 路由。它们的名称以 `https-<n>-<resource-uuid>-<service>` 和 `http-<n>-<resource-uuid>-<service>` 开头，规则为：
+
+```text
+Host(`example.com`) && PathPrefix(`/`)
+```
+
+这些生成的路由会带上服务用标签定义的每一个中间件，Coolify 不会检查你的某条路由是否已经在使用该中间件。
+
+当多条路由匹配同一个请求时，Traefik 使用优先级最高的路由。如果不设置优先级，优先级就是[规则的长度](https://doc.traefik.io/traefik/reference/routing-configuration/http/routing/rules-and-priority/)。对于同一个主机名，生成路由的规则通常比你的规则更长，因此请求会交给生成的路由。
+
+这带来两个结果：
+
+- 挂到你路由上的中间件同样会作用于生成的路由。例如，只针对 `/admin` 的 IP 白名单也会拦截该域名的所有其他路径。
+- 如果请求被生成的路由接走，你路由上的中间件链就不会执行。
+
+### 选择合适的方案
+
+| 目标 | 做法 |
+|---|---|
+| 只想让某个中间件作用于一个路径或一个主机名 | 在[动态配置文件](#定义可复用的中间件)中定义该中间件，并以 `<name>@file` 的形式挂到你的路由上。在路由上把 `priority` 设为一个高于所有生成规则长度的值，例如 `100`。 |
+| 你的路由必须是某个主机名的唯一路由 | 从 **Domains** 字段中移除该主机名。此时你的路由需要自己设置 `entrypoints`、`tls`、`tls.certresolver` 和 `service`。服务其他域名的生成路由仍会带上服务定义的中间件。 |
+| 所有生成路由上都用同一个中间件 | 用标签定义该中间件即可，无需挂载。 |
+
+<Callout type="warning" title="不要只用标签挂载访问控制规则">
+用标签定义的中间件同样会作用于所有生成的路由。只针对某一个路径的 IP 白名单或拒绝规则会因此拦截整个域名。如果你使用 `@file` 中间件且路由上没有设置 `priority`，请求可能被生成的路由接走，你的访问控制规则就不会执行。
+</Callout>
+
+### 示例
+
+这个例子只允许一个 IP 地址访问 `https://example.com` 上的 `/admin`，其余路径保持公开。服务的 **Domains** 字段中填了 `https://example.com`。
+
+在 **Servers > your server > Proxy > Dynamic Configurations** 中添加以下动态配置：
+
+```yaml
+http:
+  middlewares:
+    admin-allow:
+      ipAllowList:
+        sourceRange:
+          - '203.0.113.10/32'
+```
+
+把路由添加到服务上：
+
+```yaml
+services:
+  app:
+    image: nginx:alpine
+    labels:
+      - 'traefik.http.routers.app-admin.rule=Host(`example.com`) && PathPrefix(`/admin`)'
+      - 'traefik.http.routers.app-admin.entrypoints=https'
+      - 'traefik.http.routers.app-admin.tls=true'
+      - 'traefik.http.routers.app-admin.tls.certresolver=letsencrypt'
+      - 'traefik.http.routers.app-admin.priority=100'
+      - 'traefik.http.routers.app-admin.middlewares=admin-allow@file'
+```
+
+由于设置了 `priority=100`，`/admin` 的请求会交给 `app-admin` 并执行 `admin-allow@file`；其余请求则交给生成的路由，不带白名单。
+
+部署后，在服务器上运行以下命令查看每个路由的中间件链：
+
+```bash
+docker inspect <container-name> --format '{{json .Config.Labels}}' | jq 'with_entries(select(.key | endswith(".middlewares")))'
+```
 
 ---
 
@@ -196,13 +273,23 @@ http:
 
 <Accordion title="中间件已定义但没有改变请求">
 
-确认中间件已挂到预期的路由上。只定义中间件而不把它加到路由上，是不会处理流量的。
+确认中间件已挂到预期的路由上。只定义 `@file` 中间件而不把它加到路由上，是不会处理流量的。
+
+如果中间件挂在你自己的路由上，Traefik 可能会把请求交给 Coolify 生成的路由。在你的路由上设置 `priority`。参见[路由如何协同工作](#路由如何协同工作)。
+
+</Accordion>
+
+<Accordion title="某个路由的中间件拦截了整个域名">
+
+Compose 服务用标签定义的每个中间件，Coolify 都会加到为该服务生成的所有路由上。只针对某一个路径的 IP 白名单会因此作用于整个域名，请求返回 `403 Forbidden`。
+
+在动态配置文件中定义该中间件，以 `<name>@file` 的形式挂到你的路由上，并设置 `priority`。参见[在 Docker Compose 中使用自己的路由](#在-docker-compose-中使用自己的路由)。
 
 </Accordion>
 
 <Accordion title="已有中间件失效">
 
-编辑生成的路由链时，保留 `gzip` 等已有中间件。追加新中间件，而不是替换整个值。
+编辑生成的路由链时，保留 `gzip-no-media` 等已有中间件。追加新中间件，而不是替换整个值。
 
 </Accordion>
 

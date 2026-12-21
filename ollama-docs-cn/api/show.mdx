@@ -52,7 +52,8 @@ curl http://localhost:11434/api/show -d '{
 | --- | --- | --- | --- |
 | `thinking` | `Thinking` | 否 | — |
 | `parameters` | `string` | 否 | 序列化为文本的模型参数设置 |
-| `license` | `string` | 否 | 模型的许可证 |
+| `license` | `string` | 否 | 模型的全部许可证文本，多个许可证以换行连接。已弃用，请改用 `licenses` |
+| `licenses` | `array` | 否 | 每个许可证层一项，按清单顺序排列（例如基础模型与草稿模型来自不同发布者时） |
 | `modified_at` | `string` | 否 | 最后修改时间戳（ISO 8601 格式） |
 | `details` | `object` | 否 | 模型概要信息 |
 | `template` | `string` | 否 | 模型渲染提示词所用的模板 |

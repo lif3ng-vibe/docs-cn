@@ -1,0 +1,30 @@
+---
+title: "Metrics"
+description: "Get application CPU and memory metrics"
+---
+
+# Metrics
+
+Get application CPU and memory metrics
+
+## 用法
+
+```sh
+coolify app metrics <uuid>
+```
+
+## 选项
+
+| 选项 | 类型 | 必填 | 默认值 | 说明 |
+| :--- | :--- | :---: | :--- | :--- |
+| `--from` | `string` | 否 | — | Start of the history, ISO 8601 (e.g. 2026-11-20T08:00:00Z) |
+| `--minutes` | `integer` | 否 | `0` | Minutes of history before now (API default: 10). Cannot be used with --from or --to |
+| `--to` | `string` | 否 | — | End of the history, ISO 8601 (default: now). Needs --from |
+
+## 查看当前帮助
+
+```sh
+coolify app metrics --help
+```
+
+已安装 CLI 的帮助信息会反映你的 CLI 版本实际支持的选项。

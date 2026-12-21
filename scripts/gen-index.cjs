@@ -48,6 +48,8 @@ const TAGS = {
 	'design-system':     { en: 'Design System',     zh: '设计系统' },
 	'diagrams':          { en: 'Diagrams',          zh: '图表可视化' },
 	'unofficial-en':     { en: 'Unofficial EN',     zh: '非官方英文文档' },
+	'rust':              { en: 'Rust',              zh: 'Rust 开发' },
+	'gui-framework':     { en: 'GUI Framework',     zh: 'GUI 框架' },
 };
 
 // 皮肤注册表（设置弹窗单选；CSS 按 data-skin 分支）。

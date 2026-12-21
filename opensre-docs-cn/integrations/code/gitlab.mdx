@@ -1,0 +1,115 @@
+---
+title: "GitLab"
+description: "连接 GitLab，让 OpenSRE 能够读取合并请求（merge request）、commit、流水线与文件"
+---
+
+## 概述
+
+OpenSRE 的 GitLab 集成为智能体（agent）提供对合并请求（merge request）、commit、流水线与文件的只读访问，使其能够回答有关最近变更与失败流水线的问题。
+
+## 前提条件
+
+- GitLab.com 或 OpenSRE 可访问的自托管 GitLab 实例
+- 一个**个人访问令牌**（Personal Access Token）或**项目访问令牌**（Project Access Token）
+- 权限范围（scope）：`read_api`（必需）；仅当启用 MR 回写（write-back）时才需要 `api`
+
+## 配置
+
+### 方式 1：交互式 CLI
+
+```bash
+opensre integrations setup gitlab
+```
+
+在提示时输入：
+
+- **GitLab base URL**（GitLab 基础 URL）——GitLab.com 保持 `https://gitlab.com/api/v4` 不变，或改为你的自托管实例 URL（例如 `https://gitlab.example.com/api/v4`）
+- **GitLab access token**（GitLab 访问令牌）——来自下文"凭据"部分
+
+配置过程会调用 GitLab API 验证你的 token，并将凭据写入你的环境/存储。
+
+### 方式 2：环境变量
+
+| 变量 | 说明 |
+| --- | --- |
+| `GITLAB_ACCESS_TOKEN` | 用于所有 GitLab API 调用的 token |
+| `GITLAB_BASE_URL` | API 基础 URL（默认为 `https://gitlab.com/api/v4`） |
+| `GITLAB_PROJECT_ID` | 可选的默认项目作用域辅助项 |
+| `GITLAB_REF` | 可选的默认 ref 辅助项 |
+| `GITLAB_FILE_PATH` | 可选的默认文件路径辅助项 |
+
+```bash
+GITLAB_ACCESS_TOKEN=glpat-...
+GITLAB_BASE_URL=https://gitlab.com/api/v4
+```
+
+GitLab 工具会使用这条已配置的集成来获取基础 URL 与 token。不要把 `gitlab_url` 或 `gitlab_token` 作为工具参数传入；这些值会从集成配置中解析。诸如 `https://gitlab.example.com` 的自托管实例主机地址会被规范化为 `https://gitlab.example.com/api/v4`。
+
+## 凭据
+
+OpenSRE 同时支持**个人访问令牌**（Personal Access Token）与**项目访问令牌**（Project Access Token）。生产环境推荐使用项目访问令牌——它仅作用于单个项目，且不依赖任何用户账户。
+
+### 个人访问令牌（Personal Access Token，本地使用最快捷）
+
+1. 在 GitLab 中，点击你的头像 → **Edit profile**（编辑个人资料） → **Access Tokens**（访问令牌）。
+2. 点击 **Add new token**（添加新令牌）。
+3. 为其命名（例如 `opensre`）并设置过期日期。
+4. 勾选以下权限范围（scope）：
+   - `read_api`——读取 MR、commit、流水线与文件所必需
+   - `api`——仅当启用 MR 回写（将发现结果作为 MR 评论发布）时才需要
+5. 点击 **Create personal access token**（创建个人访问令牌）并立即复制其值——该值只会显示一次。
+
+### 项目访问令牌（Project Access Token，服务器部署推荐）
+
+1. 打开你的 GitLab 项目 → **Settings**（设置） → **Access Tokens**（访问令牌）。
+2. 点击 **Add new token**（添加新令牌）。
+3. 为其命名，将角色设为 **Reporter**（如需回写则设为 **Developer**），并勾选与上文相同的权限范围。
+4. 点击 **Create project access token**（创建项目访问令牌）并复制其值。
+
+<Note>
+如果你的 GitLab 实例是自托管的，请在继续之前确保 OpenSRE 服务器可以通过网络访问到它。
+</Note>
+
+## 工具
+
+| 工具 | 读取内容 |
+| --- | --- |
+| `list_gitlab_mrs` | MR 标题、描述、作者、评审人、标签与 diff 统计 |
+| `list_gitlab_commits` | 分支或 MR 中的 commit 信息、作者与变更文件 |
+| `list_gitlab_pipelines` | 流水线状态、失败作业与作业日志 |
+| `get_gitlab_file` | 特定 ref 处的文件内容，用于 diff 分析 |
+
+### 在交互式 Shell 中使用 GitLab 工具
+
+连接 GitLab 后，在请求中附上 GitLab 项目或文件 URL。OpenSRE 会从当前消息推断项目作用域，并在同一会话的后续提问中沿用。
+
+```text
+Read https://gitlab.com/group/project/-/blob/main/runbooks/api.md and summarize the recovery steps.
+```
+
+项目 URL 会启用 commit、合并请求与流水线工具：
+
+```text
+Check recent changes and failed pipelines for https://gitlab.com/group/project.
+```
+
+当当前消息不包含 URL 时，OpenSRE 还会检查近期对话、`GITLAB_PROJECT_ID`、`GITLAB_REF`、`GITLAB_FILE_PATH`，以及当前仓库的 GitLab origin 远程地址。
+
+## 验证
+
+```bash
+opensre integrations verify gitlab
+```
+
+## 故障排查
+
+| 现象 | 解决办法 |
+| --- | --- |
+| **验证失败并返回 401** | Token 无效或已过期。请在 GitLab 中重新生成，然后重新运行配置。 |
+| **验证失败并返回 403** | 确认已勾选 `read_api`。 |
+| **无法访问自托管实例** | 检查 `GITLAB_BASE_URL` 是否以 `/api/v4` 结尾，以及 OpenSRE 是否能访问该主机。可用 `curl -H "Authorization: Bearer <token>" https://your-gitlab-host/api/v4/user` 测试。 |
+
+## 安全
+
+- 只读访问优先使用具备 **Reporter** 角色的**项目访问令牌**（Project Access Token）。
+- 将 token 存放在 `.env` 或你的密钥管理服务中——不要提交到版本控制。

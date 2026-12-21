@@ -1,6 +1,6 @@
 ---
 title: 应用
-description: 使用 Coolify MCP 列出并查看应用与预览部署。
+description: 使用 Coolify MCP 创建、查看、修改和删除应用与预览部署。
 ---
 
 # 应用
@@ -10,5 +10,21 @@ description: 使用 Coolify MCP 列出并查看应用与预览部署。
 | `list_applications` | 列出应用，可按标签、项目、环境、服务器、状态或名称筛选。 |
 | `get_application` | 按 UUID 查看单个应用。 |
 | `list_application_previews` | 列出某个应用的 pull request 预览部署。 |
+| `get_application_preview` | 查看单个预览部署（`get`、`read`），或读取其容器日志（`logs`、`read:sensitive`）。 |
+| `list_rollback_images` | 列出 `rollback_application` 可使用的镜像。 |
 
 应用详情可能包含配置元数据。环境变量的值及其他敏感字段仍受令牌权限与脱敏规则约束。
+
+## 创建和管理应用
+
+| 工具 | 操作 |
+| :--- | :--- |
+| `create_application` | `public`、`github_app`、`gitea_app`、`deploy_key`、`dockerfile`、`docker_image` 需要 `write`。`instant_deploy` 还需要 `deploy`。 |
+| `manage_application` | 更新（`update`）、克隆（`clone`）与添加服务器（`add_server`）需要 `write`；移动（`move`）需要 `write` 且需 confirm；删除（`delete`）与移除服务器（`remove_server`）需要 `delete` 且需 confirm。`instant_deploy` 与 `clone_volumes` 还需要 `deploy`。 |
+| `manage_preview` | 创建（`create`）需要 `deploy`；更新（`update`）需要 `write`；删除（`delete`）需要 `delete` 且需 confirm。 |
+
+标记为 **confirm** 的操作需要 `confirm=true`。客户端发送前请先询问用户。
+
+`gitea_app` 通过已连接的 Gitea App 从私有仓库创建应用。发送 `gitea_app_uuid`，并以 `owner/name` 形式提供 `git_repository`。参见 [Gitea](/applications/sources/gitea)。
+
+`manage_preview` 的 `create` 操作用于打开新的预览部署，或重新部署已有的预览部署。仅具备 `deploy` 权限的令牌只能在不做更改的情况下重新部署已有的预览部署。要打开预览部署、更改其 pull request URL、git 类型或 Docker 标签，或选择一个提交，令牌还需要 `write`。要回滚应用，参见[部署](/mcp/capabilities/deployments)。

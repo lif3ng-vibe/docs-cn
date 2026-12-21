@@ -1,31 +1,59 @@
 ---
 title: Cartesia
-description: 了解如何在 AI SDK 中使用 Cartesia 提供商。
+description: 了解如何设置 Cartesia 提供商并查看 AI Gateway 的可用性。
 ---
 
 # Cartesia 提供商
 
 [Cartesia](https://cartesia.ai/) 提供商包含 Sonic 语音生成、Ink-Whisper 批量语音转写以及 Ink 2 实时与流式语音转写支持。
+目前 Cartesia 模型尚未通过 [AI Gateway](https://vercel.com/ai-gateway/models) 提供，因此开篇示例直接使用 `@ai-sdk/cartesia`。有关支持的替代方式，参见下方的[使用 AI Gateway](#using-ai-gateway)。
 
-## 安装
+```ts
+import { generateSpeech } from 'ai';
+import { cartesia } from '@ai-sdk/cartesia';
+import { writeFile } from 'node:fs/promises';
 
-Cartesia 提供商可通过 `@ai-sdk/cartesia` 模块获取，可以通过以下方式安装：
+const { audio } = await generateSpeech({
+  model: cartesia.speech('sonic-3.5'),
+  text: 'Hello, world!',
+  outputFormat: 'mp3',
+  voice: '694f9389-aac1-45b6-b726-9d9369183238',
+});
 
-<Tabs items={['pnpm', 'npm', 'yarn', 'bun']}>
-  <Tab>
-    <Snippet text="pnpm add @ai-sdk/cartesia" dark />
-  </Tab>
-  <Tab>
-    <Snippet text="npm install @ai-sdk/cartesia" dark />
-  </Tab>
-  <Tab>
-    <Snippet text="yarn add @ai-sdk/cartesia" dark />
-  </Tab>
+await writeFile('speech.mp3', audio.uint8Array);
+```
 
-  <Tab>
-    <Snippet text="bun add @ai-sdk/cartesia" dark />
-  </Tab>
-</Tabs>
+## 使用 AI Gateway
+
+当前的 [AI Gateway 模型目录](https://vercel.com/ai-gateway/models)尚未收录 Cartesia 模型。本页中的 API 请使用 `@ai-sdk/cartesia`。要通过 Gateway 使用其他语音模型，请安装 `ai` 并配置 Gateway API 密钥：
+
+<InstallPackages packages="ai" />
+
+在环境中设置 [AI Gateway API 密钥](https://vercel.com/docs/ai-gateway/getting-started)：
+
+```bash
+export AI_GATEWAY_API_KEY=your_api_key_here
+```
+
+Vercel 部署还可以使用 [OIDC 身份验证](/providers/ai-sdk-providers/ai-gateway#oidc-身份验证vercel-部署)。
+支持的模型与 API 请参见 [Gateway 文档](/providers/ai-sdk-providers/ai-gateway)。
+
+## 使用 `@ai-sdk/cartesia`
+
+要直接访问 Cartesia，请安装 `ai` 和 `@ai-sdk/cartesia`：
+
+<InstallPackages packages="ai @ai-sdk/cartesia" />
+
+在 `CARTESIA_API_KEY` 环境变量中设置你的 Cartesia API 凭据：
+
+```bash
+export CARTESIA_API_KEY=your_api_key_here
+```
+
+<Note>
+  以下章节介绍的是直接使用的 `@ai-sdk/cartesia` 提供商，
+  包括其模型工厂和设置。Gateway 的模型与特性可用性可能有所不同。
+</Note>
 
 ## 提供商实例
 
@@ -48,7 +76,9 @@ const cartesia = createCartesia({
 
 你可以使用以下可选设置来自定义 Cartesia 提供商实例：
 
-- **apiKey** _string_
+- **apiKey** _string | PromiseLike&lt;string&gt; | (() =&gt; string | PromiseLike&lt;string&gt;)_
+
+  传入一个同步或异步回调，在每个请求之前解析密钥。该回调负责凭据的缓存与刷新。
 
   通过 `Authorization` 请求头发送的 API 密钥。默认取 `CARTESIA_API_KEY` 环境变量。
 
@@ -133,19 +163,49 @@ const result = await generateSpeech({
 
   控制生成语音的速度，范围在 `0.6` 到 `1.5` 之间。可选。
 
+- **volume** _number_
+
+  生成语音的音量，范围在 `0.5` 到 `2` 之间。默认为 `1`。需要 Sonic 3 或更新版本。可选。
+
+- **emotion** _string_
+
+  生成语音的情感，例如 `calm` 或 `sad`。该选项处于 beta 阶段，对英语效果最佳。需要 Sonic 3 或更新版本。取值列表参见 [Cartesia 文档](https://docs.cartesia.ai/build-with-cartesia/capability-guides/volume-speed-emotion#emotion-controls-beta)。可选。
+
 - **language** _string_
 
   生成语音所用的语言（ISO 639-1 代码）。可选。
 
+- **locale** _string_
+
+  区域化 locale，例如 `en-GB` 或 `es-MX`。区域 locale 需要 Sonic 3.6 或更新版本。可选。
+
+  不能与 `providerOptions.cartesia.language` 同时使用。当同时设置了通用 `language` 调用选项时，`locale` 优先生效，被忽略的通用选项会产生不支持警告。
+
+- **normalization** _string_
+
+  控制书面文本在转为语音前的处理方式。使用 `auto`（默认值）、`off`，或 `en-IN` 这类语言/区域代码，以独立于语音语言选择朗读习惯。可选。
+
+  Cartesia 会校验受支持的取值。参见[文本规范化指南](https://docs.cartesia.ai/build-with-cartesia/capability-guides/text-normalization)。
+
+- **pronunciationDictionaryId** _string_
+
+  要应用到文本的[发音词典](https://docs.cartesia.ai/api-reference/pronunciation-dicts/create)的 ID。词典需通过 Cartesia API 创建，而非通过此提供商。需要 Sonic 3 或更新版本。可选。
+
 ### 模型能力
 
-| 模型           |
-| -------------- |
-| `sonic-3.5`    |
-| `sonic-3`      |
-| `sonic-2`      |
-| `sonic-turbo`  |
-| `sonic-latest` |
+可以使用 `@ai-sdk/cartesia` 中的 `cartesiaModelCapabilities(modelId)` 查询某个模型所声明的能力与提供商选项，按端点分组。
+
+{/* model-capabilities:cartesia-speech:start */}
+
+| 模型           | 指令        |
+| -------------- | ----------- |
+| `sonic-3.5`    | <Cross />   |
+| `sonic-3`      | <Cross />   |
+| `sonic-2`      | <Cross />   |
+| `sonic-turbo`  | <Cross />   |
+| `sonic-latest` | <Cross />   |
+
+{/* model-capabilities:cartesia-speech:end */}
 
 ## 实时语音转写模型
 
@@ -178,21 +238,25 @@ Ink 2 产生输入转写事件并支持英语音频。默认启用轮次检测�
 
 ### 模型能力
 
-| 模型    | 流式语音转写        | 轮次检测            |
-| ------- | ------------------- | ------------------- |
-| `ink-2` | <Check size={18} /> | <Check size={18} /> |
+{/* model-capabilities:cartesia-realtime:start */}
+
+| 模型    | 流式语音转写   | 轮次检测    |
+| ------- | -------------- | ----------- |
+| `ink-2` | <Check />      | <Check />   |
+
+{/* model-capabilities:cartesia-realtime:end */}
 
 ## 流式语音转写模型
 
 <Note type="warning">流式语音转写是一项实验性功能。</Note>
 
-Ink 2 也可通过语音转写流式 API 使用。使用 `.transcription()` 创建模型并传给 `experimental_streamTranscribe`：
+Ink 2 也可通过语音转写流式 API 使用。使用 `.transcription()` 创建模型并传给 `streamTranscription`：
 
 ```ts
 import { cartesia } from '@ai-sdk/cartesia';
-import { experimental_streamTranscribe as streamTranscribe } from 'ai';
+import { streamTranscription } from 'ai';
 
-const result = streamTranscribe({
+const result = streamTranscription({
   model: cartesia.transcription('ink-2'),
   audio, // ReadableStream<Uint8Array | string> containing raw audio chunks
   inputAudioFormat: { type: 'audio/pcm', rate: 24000 },
@@ -221,7 +285,7 @@ Ink 2 支持英语音频，默认使用 Cartesia 原生的轮次检测。若只�
 默认情况下，提供商将 `audio/pcm`、`audio/pcmu` 与 `audio/pcma` 分别映射为 16 位 PCM、G.711 μ-law 与 G.711 A-law。若要流式传输其他原始 PCM 表示，请将 `providerOptions.cartesia.streaming.encoding` 设为 `pcm_s32le`、`pcm_f16le` 或 `pcm_f32le`。例如：
 
 ```ts
-const result = streamTranscribe({
+const result = streamTranscription({
   model: cartesia.transcription('ink-2'),
   audio,
   inputAudioFormat: { type: 'audio/pcm', rate: 48000 },
@@ -235,13 +299,35 @@ const result = streamTranscribe({
 });
 ```
 
+要让识别偏向产品名称或专业术语，可在 `providerOptions.cartesia.streaming.keyterms` 中传入最多 100 个词条（总计不超过 1,200 个字符）（[关键词条提示](https://docs.cartesia.ai/use-the-api/stt/keyterms)）。轮次检测可通过 `turnStartThreshold`、`turnEagerEndThreshold`、`turnEndThreshold` 与 `turnEndTimeoutMs` 调整；当 `turnDetection` 为 `false` 时，这些参数会被忽略并产生警告。可接受的取值范围参见 [Cartesia 轮次检测文档](https://docs.cartesia.ai/use-the-api/stt/turns)。
+
+```ts
+const result = streamTranscription({
+  model: cartesia.transcription('ink-2'),
+  audio,
+  inputAudioFormat: { type: 'audio/pcm', rate: 24000 },
+  providerOptions: {
+    cartesia: {
+      streaming: {
+        keyterms: ['Cartesia', 'Sonic'],
+        turnEndTimeoutMs: 800,
+      },
+    },
+  },
+});
+```
+
 有关流式语音转写的更多信息，参见[语音转写](/docs/ai-sdk-core/transcription)。
 
 ### 模型能力
 
-| 模型    | 流式语音转写        | 轮次检测            |
-| ------- | ------------------- | ------------------- |
-| `ink-2` | <Check size={18} /> | <Check size={18} /> |
+{/* model-capabilities:cartesia-streaming-transcription:start */}
+
+| 模型    | 流式语音转写   | 轮次检测    | 关键词条    |
+| ------- | -------------- | ----------- | ----------- |
+| `ink-2` | <Check />      | <Check />   | <Check />   |
+
+{/* model-capabilities:cartesia-streaming-transcription:end */}
 
 ## 批量语音转写模型
 
@@ -299,6 +385,34 @@ const result = await transcribe({
 
 ### 模型能力
 
-| 模型          | 语音转写            | 时长                | 分段                | 语言                |
-| ------------- | ------------------- | ------------------- | ------------------- | ------------------- |
-| `ink-whisper` | <Check size={18} /> | <Check size={18} /> | <Check size={18} /> | <Check size={18} /> |
+{/* model-capabilities:cartesia-transcription:start */}
+
+| 模型          | 语音转写    | 流式        | 时长        | 分段        | 语言        |
+| ------------- | ----------- | ----------- | ----------- | ----------- | ----------- |
+| `ink-whisper` | <Check />   | <Cross />   | <Check />   | <Check />   | <Check />   |
+| `ink-2`       | <Cross />   | <Check />   | <Check />   | <Cross />   | <Check />   |
+
+{/* model-capabilities:cartesia-transcription:end */}
+
+### 提供商选项目录
+
+{/* model-capabilities:cartesia-provider-options:start */}
+
+| 操作          | 选项                        | 描述                                                                                                        |
+| ------------- | --------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| speech        | `container`                 | 输出音频的容器格式（raw、wav、mp3）。                                                                       |
+| speech        | `encoding`                  | 音频输出的编码类型（pcm_f32le、pcm_s16le、pcm_mulaw、pcm_alaw）。                                           |
+| speech        | `sampleRate`                | 输出音频的采样率，单位 Hz（如 8000、16000、22050、24000、44100、48000）。                                   |
+| speech        | `bitRate`                   | mp3 输出的比特率，单位为比特每秒（如 32000、64000、128000、192000）。                                       |
+| speech        | `speed`                     | 控制生成语音的速度。                                                                                        |
+| speech        | `volume`                    | 生成语音的音量，介于 0.5 与 2 之间。需要 Sonic 3 或更新版本。                                               |
+| speech        | `emotion`                   | 生成语音的情感。处于 beta 阶段，对英语效果最佳。需要 Sonic 3 或更新版本。                                   |
+| speech        | `language`                  | 生成语音所用的语言（ISO 639-1 代码）。                                                                      |
+| speech        | `locale`                    | 生成语音所用的区域 locale 代码（如 'en-GB'、'es-MX'）。支持 Sonic 3.6 及更高版本。                          |
+| speech        | `normalization`             | 控制文本规范化（'auto'、'off'，或某种语言/区域代码）。                                                      |
+| speech        | `pronunciationDictionaryId` | 通过 Cartesia API 创建的发音词典的 ID。需要 Sonic 3 或更新版本。                                            |
+| transcription | `language`                  | 音频的语言（ISO 639-1 代码）。默认为英语。                                                                  |
+| transcription | `timestampGranularities`    | 要填充的时间戳粒度。目前仅支持 `word`。                                                                     |
+| transcription | `streaming`                 | 通过 WebSocket 进行 Ink 2 实时转写的选项。                                                                  |
+
+{/* model-capabilities:cartesia-provider-options:end */}

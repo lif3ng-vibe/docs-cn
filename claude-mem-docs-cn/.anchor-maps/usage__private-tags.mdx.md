@@ -9,6 +9,7 @@ Use Cases | 使用场景 | 使用场景
 Technical Details | 技术细节 | 技术细节
 Tag Behavior | 标签行为 | 标签行为
 What Gets Filtered | 会被过滤的内容 | 会被过滤的内容
+Explicit saves | 显式保存 | 显式保存
 What Doesn't Get Filtered | 不会被过滤的内容 | 不会被过滤的内容
 Examples | 示例 | 示例
 Example 1: API Keys | 示例 1：API 密钥 | 示例-1-api-密钥

@@ -138,3 +138,17 @@
    - `**词（gloss）**后文` ✗ → `**词**（gloss）后文` ✓
    - `**标题：**正文` → `**标题**：正文` ✓
 9. 每个文件产出锚点映射：翻译时记录「原英文标题 → 中文标题 → 新锚点」（新锚点用 github-slugger 规则：保留 CJK、空格转连字符、小写、去标点），逐行写入映射文件，行格式 `原英文标题 | 中文标题 | 新锚点`
+## 终检补充批次（2026-12 增量同步定稿）
+
+| 英文 | 中文 | 说明 |
+|---|---|---|
+| steering | 引导（steering） | loop-control 章定名，全站沿用 |
+| compaction | 压缩（compaction） | |
+| extraction / extract | 抽取（extraction）/ 抽取 | experimental_extract 系列 |
+| durability / durable execution | 持久化 / 持久化执行（durable execution） | |
+| stoppedBy | stoppedBy（不译，代码标识符） | finishReason 取值 |
+| 条件性单元格 | 条件性：… | 能力表 Conditional 单元格统一前缀 |
+| Provider Options Reference / Catalog | 提供商选项参考 / 提供商选项目录 | 目录随上游两种命名并存 |
+| Using `<pkg>` | 使用 `<pkg>` | 各提供商页章节统一形态（替换旧「安装」） |
+| model capabilities 表 | 模型能力 / …模型能力 | `model-capabilities:*` 标记内表头译法 |
+| Agent Source | 智能体来源 | acp 页（上游 Implementation source 改名） |

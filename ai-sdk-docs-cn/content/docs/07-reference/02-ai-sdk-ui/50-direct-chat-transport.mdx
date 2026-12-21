@@ -121,7 +121,14 @@ export default function Chat() {
       type: '(error: unknown) => string',
       isOptional: true,
       description:
-        "处理错误，例如记录日志。默认为 `() => 'An error occurred.'`。返回要包含在数据流中的错误消息。",
+        "处理错误，例如记录日志。默认为 `() => 'An error occurred.'`。返回要包含在数据流中的错误消息。处理流错误。在启用 `redactToolErrors` 时（提供此回调时默认启用），也会处理失败的工具调用（工具执行错误和无效工具调用）。",
+    },
+    {
+      name: 'redactToolErrors',
+      type: 'boolean',
+      isOptional: true,
+      description:
+        '将失败工具调用（工具执行错误和无效工具调用）的错误文本替换为 onError 的返回结果。默认情况下，客户端收到的错误文本与模型收到的相同，因为 UI 消息会在下一次请求时回传给模型，不同的文本会改变消息历史。提供 onError 时默认为 true，否则为 false。',
     },
   ]}
 />

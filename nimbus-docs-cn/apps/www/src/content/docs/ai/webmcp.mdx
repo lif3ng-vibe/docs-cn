@@ -1,0 +1,80 @@
+---
+title: 添加 WebMCP 搜索
+description: 把 WebMCP 搜索工具加到它发布之前创建的站点上，让读者浏览器中的智能体可以搜索你的文档。
+aiGenerated: true
+sidebar:
+  order: 7
+  label: WebMCP 搜索
+---
+
+[WebMCP](https://webmachinelearning.github.io/webmcp/) 是一个实验性的浏览器 API，让页面可以向运行在浏览器中的智能体提供工具。Nimbus 注册了一个工具 `search_documentation`，它搜索站点的搜索索引。新站点已经自带。
+
+## 新站点自带什么
+
+智能体调用该工具之前什么都不加载，没有该 API 的浏览器会直接跳过它。结果遵循与站点搜索相同的规则：草稿和隐藏版本被排除，`noindex` 页面也被排除，除非它们设置了 `searchable: true`。
+
+### 输入
+
+| 字段 | 类型 | 默认值 | 约束 |
+| --- | --- | --- | --- |
+| `query` | string | — | 必填，最多 500 个字符 |
+| `limit` | integer | `5` | 1 到 20 |
+| `version` | string | 除已弃用版本外的所有版本 | 仅限带版本的站点；任何可见版本，包括已弃用版本 |
+
+**结果**：匹配项列表，每项含 `title`、`heading`、带锚点的 `url`，以及至多 1,000 个字符的纯文本 `excerpt`。
+
+### 错误
+
+| 代码 | 含义 |
+| --- | --- |
+| `invalid_input` | `query`、`limit` 或 `version` 无效。 |
+| `index_unavailable` | 搜索索引无法加载：检查构建产物中整个 `pagefind/` 文件夹是否已部署。 |
+| `search_failed` | 搜索或其代码加载失败。请重试，或重新加载页面。 |
+
+## 加到旧站点上
+
+### 前提条件
+
+- 站点搜索使用默认提供方（`search` 未设为 `false` 或自定义提供方）
+- Pagefind 1.5.2 或更高版本
+
+### 步骤
+
+<Steps>
+  <Step title="复制组件">
+    把 `src/components/WebMCP.astro` 从[起步模板](https://github.com/cloudflare/nimbus/blob/main/packages/nimbus-starter-source/src/components/WebMCP.astro)复制到你项目的 `src/components/`。
+  </Step>
+  <Step title="在 head 中渲染它">
+    在 `src/layouts/BaseLayout.astro` 中导入组件并在 `<head>` 内渲染：
+
+    ```astro title="src/layouts/BaseLayout.astro"
+    ---
+    import WebMCP from "@/components/WebMCP.astro";
+    ---
+    <head>
+      <!-- … -->
+      <WebMCP />
+    </head>
+    ```
+  </Step>
+  <Step title="构建站点">
+    ```sh
+    npm run build
+    ```
+  </Step>
+</Steps>
+
+### 验证
+
+打开任意构建产物的页面 HTML，在 `<head>` 中找到该工具的设置：
+
+```html
+<meta name="nimbus-webmcp" content="{&quot;search&quot;:&quot;pagefind&quot;,…}">
+```
+
+如果标签缺失，说明站点搜索不是默认提供方。该工具需要生产构建：在 `astro dev` 中它会返回 `index_unavailable`。
+
+## 后续步骤
+
+- [远程 MCP 服务器](/ai/remote-mcp)：让浏览器之外的智能体读取你的文档。
+- [智能体发现](/ai/agent-discovery)：智能体用来找到你站点的文件。

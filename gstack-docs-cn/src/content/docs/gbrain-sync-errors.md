@@ -42,13 +42,14 @@ gstack-config set artifacts_sync_mode_prompted true
 | stale-push | 排空的 `drainable` 计数大于零，却已超过 24 小时没有推送 | `stale-push. Files are ready to sync but nothing has been pushed for over 24 hours. See why: <bin> --status` | 处理 `--status` 点名的等待原因（一组耦合文件在等待一致的生成版本，或 `git add` 失败） |
 | case-collision | 设置了 `case_names`：产物路径仅大小写不同，排空因此扣留其下排队中的文件 | `case-collision held=<N> names=<names>. Artifact paths differ only by letter case, which a Mac or Windows disk stores as one file; sync holds <N> queued file(s) under them and syncs everything else. Repair: https://github.com/garrytan/gstack/blob/main/docs/troubleshooting.md#artifact-case-collision. See the paths: <bin> --status` | 保留一种拼写：按[故障排查](/troubleshooting/#artifact-case-collision)中的手动修复操作 |
 | stale-drain | `last_drain_at` 距今超过 24 小时，而队列中仍有记录 | `stale-drain. The sync has not run for over 24 hours while files wait in the queue. See why: <bin> --status` | 若没有 gstack 进程在运行，删除 `~/.gstack/.brain-sync.lock.d`，然后运行 `<bin> --once` |
+| `pull_failed` | 每日产物拉取未能完成其 fetch 或 fast-forward 合并 | `pull_failed. The daily artifacts pull could not complete; it retries at skill start. See the cause: <bin> --status (retry: <bin> --pull)` | 运行 `<bin> --status` 查明原因，修复远端访问或分支分歧，然后用 `<bin> --pull` 重试 |
 
 `<bin>` 是绝对路径，例如
 `~/.claude/skills/gstack/bin/gstack-brain-sync`。权威出处是 `bin/gstack-brain-sync` 的 usage 头；技能启动时的各项检查即由它生成。
 
-**被扣留的文件**。密钥扫描标记某个文件时，只有该文件（连同与其耦合的文件，例如一条决策日志及其当前快照）被扣留；其余一切照常同步。被扣留的文件留在队列中，每次同步都会重新扫描，因此编辑它即可自动解除扣留。`--status` 会在 `held` 下列出每个被扣留的文件，附命中的扫描规则（绝不会给出命中的文本本身）、与其一同被扣留的文件（`dependents`）以及两条修法：
+**被扣留的文件**。密钥扫描标记某个文件时，只有该文件（连同与其耦合的文件，例如一条决策日志及其当前快照）被扣留；其余一切照常同步。被扣留的文件留在队列中，每次同步都会重新扫描，因此移除一个从未同步过的密钥即可自动解除扣留。已经提交进 `~/.gstack` 的密钥在下一次 diff 中仍留在被删除的行上，因此该文件会一直处于扣留状态，直到你跳过它。`--status` 会在 `held` 下列出每个被扣留的文件，附命中的扫描规则（绝不会给出命中的文本本身）、与其一同被扣留的文件（`dependents`）以及两条修法：
 
-1. **若是真实密钥**：编辑文件将其移除。下一次技能运行会重新扫描并同步它。
+1. **若是真实密钥**：编辑文件将其移除。如果那一行从未同步过，下一次技能运行会重新扫描并同步它。如果它已经提交进 `~/.gstack`，则跳过该文件（修法 2）；并且如果它已被推送，就把该密钥视为已泄露。
 2. **若命中的是误报**，且你永远不想让它同步：
    ```bash
    ~/.claude/skills/gstack/bin/gstack-brain-sync --skip-file <path>
@@ -341,6 +342,26 @@ gbrain sync --source <id>
 /sync-gbrain
 ```
 若仍为零，用 `gstack-gbrain-source-wireup` 重新注册该源。
+
+---
+
+## `artifacts not pushed (push_failed: ...; details: gstack-brain-sync --status)`
+
+**问题**：`/sync-gbrain` 的 brain-sync 阶段为 `ERR`。
+
+**原因**：产物推送失败、被阻塞，或在提交前中止（`push_failed`、`blocked` 或 `error`）。提交与队列都会保留并重试。一次失败的推送会一直保持 `push_failed` 状态，直到某次推送成功——即使后续运行没有新的内容可提交。本版本之前，该阶段只读取退出码并显示 "curated artifacts pushed"。
+
+**修法**：运行 `gstack-brain-sync --status`，按其消息点名的修法处理（通常是 `gh auth status`，或在 `~/.gstack` 中解决一个合并冲突）。
+
+---
+
+## `BRAIN_SYNC: dropped <N> queued record(s) with a malformed path`
+
+**问题**：某条排队中的同步记录写的是绝对路径，或带有空段、`.` 或 `..` 段的路径，例如项目 slug 为空（工作目录为 `/`）时启动技能所产生的 `projects//timeline.jsonl`。
+
+**原因**：git 会以另一种拼写来暂存这类路径，因此排空过去会拒绝整批，后面的每条记录都排在它后面等待。现在排空会丢弃该记录、同步其余内容，并把被丢弃的路径列在 `~/.gstack/.brain-sync-drops.json` 中。`gstack-brain-enqueue` 会拒绝这类路径，因此新的坏路径不会再入队。
+
+**修法**：无需处理。这种运行留下的游离文件 `~/.gstack/projects/timeline.jsonl` 只存在于本地，可以删除。
 
 ---
 

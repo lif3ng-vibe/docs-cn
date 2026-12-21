@@ -26,6 +26,13 @@ props:
 import Showcase from "@/components/showcase/Showcase.astro";
 import Example from "@/components/showcase/Example.astro";
 import { LinkButton } from "@/components/ui/link-button";
+import ComponentInstall from "@/components/showcase/ComponentInstall.astro";
+import ComponentProps from "@/components/showcase/ComponentProps.astro";
+
+## 安装
+
+<ComponentInstall slug="link-button" />
+
 
 ## 预览
 
@@ -50,3 +57,9 @@ import { LinkButton } from "@/components/ui/link-button";
     <LinkButton href="#" variant="minimal">极简</LinkButton>
   </div>
 </Example>
+
+## API 参考
+
+组件接受的每一个 prop，全部来自同一处声明。
+
+<ComponentProps slug="link-button" />

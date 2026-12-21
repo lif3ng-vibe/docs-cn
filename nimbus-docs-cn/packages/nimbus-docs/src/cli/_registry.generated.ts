@@ -8,13 +8,16 @@
 export type RegistryEntryType =
   | "registry:ui"
   | "registry:lib"
-  | "registry:feature";
+  | "registry:feature"
+  | "registry:source";
 
 export interface RegistryIndexEntry {
   name: string;
   type: RegistryEntryType;
   title: string;
   description: string;
+  /** `registry:source` only: other names for the entry, each with the host it names. */
+  aliases?: Record<string, string>;
 }
 
 export interface BundledIndex {
@@ -27,13 +30,25 @@ export const REGISTRY_BASE_URL = "https://nimbus-docs.com/registry";
 
 export const BUNDLED_INDEX: BundledIndex = {
   "version": 1,
-  "registryVersion": "0.15.0",
+  "registryVersion": "0.20.2",
   "items": {
     "cn": {
       "name": "cn",
       "type": "registry:lib",
       "title": "cn",
       "description": "Tailwind-aware className merger built on clsx + tailwind-merge."
+    },
+    "shortcuts": {
+      "name": "shortcuts",
+      "type": "registry:lib",
+      "title": "shortcuts",
+      "description": "The site's keyboard shortcuts in one file, src/lib/shortcuts.ts: change a key or set it to false to remove it. Ships the reader's switch that turns single-key shortcuts off (WCAG 2.1.4). An existing file is kept, so custom keys survive."
+    },
+    "variants": {
+      "name": "variants",
+      "type": "registry:lib",
+      "title": "variants",
+      "description": "Turns a component's variant tables into one class function; Badge and Button pick their look with it."
     },
     "accordion": {
       "name": "accordion",
@@ -46,6 +61,12 @@ export const BUNDLED_INDEX: BundledIndex = {
       "type": "registry:ui",
       "title": "Aside",
       "description": "Generic boxed callout — note, tip, caution, or danger."
+    },
+    "switch": {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "On/off control: a role=\"switch\" button whose aria-checked holds the state; a click flips it and fires change."
     },
     "badge": {
       "name": "badge",
@@ -100,6 +121,12 @@ export const BUNDLED_INDEX: BundledIndex = {
       "type": "registry:ui",
       "title": "Collapsible",
       "description": "Headless show/hide primitive — building block for Accordion and Sidebar groups."
+    },
+    "copy-prompt": {
+      "name": "copy-prompt",
+      "type": "registry:ui",
+      "title": "CopyPrompt",
+      "description": "One-line prompt with a Copy prompt button, for pasting into an AI coding agent."
     },
     "dialog": {
       "name": "dialog",
@@ -197,6 +224,12 @@ export const BUNDLED_INDEX: BundledIndex = {
       "title": "ThemeToggle",
       "description": "Light / dark theme switcher button."
     },
+    "image-zoom": {
+      "name": "image-zoom",
+      "type": "registry:ui",
+      "title": "ImageZoom",
+      "description": "Opens content images at full size in one native dialog. Render it once in the docs layout."
+    },
     "toc": {
       "name": "toc",
       "type": "registry:ui",
@@ -213,7 +246,7 @@ export const BUNDLED_INDEX: BundledIndex = {
       "name": "api-field-row",
       "type": "registry:ui",
       "title": "ApiFieldRow",
-      "description": "One `ApiFieldView` rendered recursively, plus a titled `ApiFieldList` group. Type links, required/nullable/deprecated flags, constraints/enum/default/example, nested children with omitted-count. Anchored by the field's coordinate id. Reads the view-model only."
+      "description": "One `ApiFieldView` rendered recursively, plus a titled `ApiFieldList` group. Type links, required/nullable/deprecated flags, constraints/enum/default, nested children with omitted-count. Anchored by the field's coordinate id. Reads the view-model only."
     },
     "api-sidebar": {
       "name": "api-sidebar",
@@ -227,11 +260,35 @@ export const BUNDLED_INDEX: BundledIndex = {
       "title": "ApiCodeRail",
       "description": "An operation's code rail: a `LayerCard` of server-provided code samples with a synced language switcher, headed by the method chip (`ApiMethodChip`) and operation title, plus a status toggle that swaps between response examples. Reads an `ApiOperationPage`."
     },
+    "api-try-it": {
+      "name": "api-try-it",
+      "type": "registry:ui",
+      "title": "ApiTryIt",
+      "description": "Try it for API operation pages: a full-width button in the code rail (in the method's colour) that opens a panel to send the request, straight from the browser or through the site's proxy, with live code samples and the response. The page carries the button and the panel's stylesheet; the panel's script and the request plan load on click. Needs `tryIt` on the API entry and the api-layout's `try-it` slot."
+    },
     "api-layout": {
       "name": "api-layout",
       "type": "registry:ui",
       "title": "ApiLayout",
       "description": "Three-column reference shell (nav · content · code rail) composing ApiSidebar + ApiFieldRow + ApiCodeRail. Renders any `ApiPageProps` by kind; widths inherit the site's layout tokens."
+    },
+    "api-example": {
+      "name": "api-example",
+      "type": "registry:ui",
+      "title": "ApiExample",
+      "description": "An operation's request and response from the API reference, in a guide: `<ApiExample coordinate=\"api:getDailyForecast\" />`. `samples` picks languages, `response` picks fields of the example or `false` for none. The language choice is shared with the reference's code rails."
+    },
+    "api-fields": {
+      "name": "api-fields",
+      "type": "registry:ui",
+      "title": "ApiFields",
+      "description": "Fields from the API reference as a table, in a guide: a parameter group, a request body, a response or an object field, `fields` keeping only the named ones. Each name links to its field; a union's options are grouped."
+    },
+    "api-operations": {
+      "name": "api-operations",
+      "type": "registry:ui",
+      "title": "ApiOperations",
+      "description": "A list of operations from the API reference, in a guide, rendered like the reference's own operation lists: `<ApiOperations coordinates={[\"api:getAlert\", \"api:listAlerts\"]} />`."
     },
     "diagram": {
       "name": "diagram",
@@ -267,7 +324,7 @@ export const BUNDLED_INDEX: BundledIndex = {
       "name": "changelog",
       "type": "registry:feature",
       "title": "Changelog",
-      "description": "Add a reverse-chronological changelog at /changelog — a dated timeline feed that renders full entries inline, with tag filtering, year-grouped load-more pagination, per-entry permalinks, OG cards, markdown alternates, and an optional RSS feed. Generic: tags are opaque strings you define. For a feed-style changelog; for a docs-shaped tree use `nimbus-docs add new-collection`."
+      "description": "Add a changelog at /changelog: release notes newest first, 10 a page with Newer / Older and a \"More releases\" list, a page per release with its sections in \"On this page\", Markdown versions with each release's date and tags, OG cards, and an optional RSS feed. For a docs-shaped tree use `nimbus-docs add new-collection`."
     },
     "component-showcase": {
       "name": "component-showcase",
@@ -341,6 +398,12 @@ export const BUNDLED_INDEX: BundledIndex = {
       "title": "Mermaid diagrams",
       "description": "Add lazy-loaded, theme-aware Mermaid.js diagram rendering with a skeleton loading state, safe color fallbacks, and a full-screen expand dialog."
     },
+    "migrate": {
+      "name": "migrate",
+      "type": "registry:feature",
+      "title": "Migrate a docs site to Nimbus",
+      "description": "Moves an existing docs site into a freshly scaffolded Nimbus site: pages, frontmatter, navigation, components, reusable snippets, an OpenAPI reference and redirects, with every URL kept and a report of everything it could not carry over. Run it inside the new Nimbus site."
+    },
     "new-collection": {
       "name": "new-collection",
       "type": "registry:feature",
@@ -358,6 +421,29 @@ export const BUNDLED_INDEX: BundledIndex = {
       "type": "registry:feature",
       "title": "Pagefind search",
       "description": "Add static Pagefind indexing and the Nimbus search dialog to an existing docs site."
+    },
+    "try-it": {
+      "name": "try-it",
+      "type": "registry:feature",
+      "title": "Try it",
+      "description": "Let readers send requests from API reference pages: a Try it button in each operation's code rail opens a panel that sends the request, straight from the browser or through the site's own proxy, with live code samples and the response. Needs the OpenAPI reference (`api-reference`)."
+    },
+    "git": {
+      "name": "git",
+      "type": "registry:source",
+      "title": "Git repository",
+      "description": "Pages from another git repository: a pinned commit cached locally, edit links into that repository, previews from its pull requests.",
+      "aliases": {
+        "github": "GitHub",
+        "gitlab": "GitLab",
+        "bitbucket": "Bitbucket"
+      }
+    },
+    "notion": {
+      "name": "notion",
+      "type": "registry:source",
+      "title": "Notion database",
+      "description": "Pages from a Notion database: title, description, slug, order and publishing from its properties."
     }
   }
 };

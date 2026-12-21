@@ -17,6 +17,8 @@ Coolify v5 将用原生 Docker Compose 副本和 Coolify 自己的扩展方案�
 
 在服务器的 **Swarm** 页面上，Coolify 会把服务器标识为 Swarm 管理节点（manager）或工作节点（worker）。在 Coolify 界面中，一个节点不能同时标记为这两种角色。
 
+**Swarm** 菜单会显示在每台具有 Swarm 角色的服务器上，包括构建服务器和 Cloudflare Tunnel 服务器，因此可以在那里关闭该角色。在其他服务器上，该菜单只对使用 Swarm 的团队显示，且不会出现在构建服务器或 Cloudflare Tunnel 服务器上。
+
 对于部署到 Swarm 目标（Destination）的应用，**Swarm Configuration**（Swarm 配置）包括：
 
 - **Replicas**（副本数）：应用的 task 数量

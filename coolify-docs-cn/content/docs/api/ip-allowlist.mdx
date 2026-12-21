@@ -12,21 +12,25 @@ description: 在自托管 Coolify 实例上启用 API，并按来源 IP 地址�
 打开 **Settings > Advanced**（设置 > 高级）。在 **API and MCP** 下，页面包含：
 
 - **API access**（API 访问）：允许或阻止经过认证的 REST API 请求
-- **Allowed API IPs**（允许的 API IP）：接受精确 IP 地址和 CIDR 表示法的网段
+- **Allowed IPs**（允许的 IP）：接受精确 IP 地址和 CIDR 表示法的网段
 
-**API access** 关闭时，即使 Bearer 令牌有效，受保护的 API 请求也会返回 `403 Forbidden`。
+**API access** 关闭时，即使 Bearer 令牌有效，受保护的 REST API 请求也会返回 `403 Forbidden`。REST API 访问请通过仪表板启用；`POST /api/v1/enable` 已被移除。
+
+通过 API，只有实例管理员才能禁用 API 或启用和禁用 MCP 服务器。`POST /api/v1/disable`、`POST /api/v1/mcp/enable` 和 `POST /api/v1/mcp/disable` 需要使用 `write` 或 `root` 令牌，且该令牌须由根团队（Root team）的管理员或所有者在根团队中创建。其他令牌会收到 `403 Forbidden`。
+
+MCP 有自己的 **MCP server** 开关，即使 REST API 访问处于关闭状态，MCP 也可以保持启用。**Allowed IPs** 同时作用于 REST API 和 MCP 请求，包括 API/MCP 控制端点。参见[设置 MCP](/mcp/setup)。
 
 ---
 
 ## 按 IP 地址限制 API 访问
 
-**Allowed API IPs** 是实例级的白名单。当该字段包含一条或多条记录时，只要请求的来源 IP 不匹配某个精确地址或所列网段之一，Coolify 就会拒绝该请求。
+**Allowed IPs** 是实例级的白名单。当该字段包含一条或多条记录时，只要请求的来源 IP 不匹配某个精确地址或所列网段之一，Coolify 就会拒绝该请求。
 
 修改白名单之前，请先确认每个 API 客户端到达 Coolify 时使用的来源地址。如果客户端通过 NAT 连接，请添加其公网出口 IP 地址，而不是私有地址。
 
 1. 打开 **Settings > Advanced**（设置 > 高级）。
 2. 在 **API and MCP** 下，将 **API access** 设为 **Enabled**（启用）。
-3. 在 **Allowed API IPs** 中输入精确的 IPv4 或 IPv6 地址，或 CIDR 表示法的网段。
+3. 在 **Allowed IPs** 中输入精确的 IPv4 或 IPv6 地址，或 CIDR 表示法的网段。
 4. 多条记录之间用逗号分隔。
 5. 选择 **Save changes**（保存更改）。
 
@@ -66,7 +70,7 @@ docker network inspect coolify \
   --format '{{range .IPAM.Config}}{{println .Subnet}}{{end}}'
 ```
 
-将该命令返回的所有 IPv4 和 IPv6 子网以逗号分隔加入 **Allowed API IPs**。
+将该命令返回的所有 IPv4 和 IPv6 子网以逗号分隔加入 **Allowed IPs**。
 
 <Callout type="warning" title="仅在必要时放行整个网段">
 放行整个 Docker 子网意味着该子网上的每个容器都能通过 IP 检查。API 令牌及其权限仍然生效，但你应该只把受信任的容器接入 `coolify` 网络。

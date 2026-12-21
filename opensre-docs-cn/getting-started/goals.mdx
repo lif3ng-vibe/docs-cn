@@ -1,0 +1,153 @@
+---
+title: "目标"
+description: "用 /goal 给 OpenSRE 设定一条终点线，让它自主完成需要多步的问题"
+---
+
+大多数问题在一次回复中就能得到答案，有些则不然——"上周有多少 Windows 用户注册？"可能需要 OpenSRE 先检查 PostHog 是否已连接，再编写查询、执行查询，然后才能作答。
+
+`/goal` 给 OpenSRE 一条**终点线**，而不是单次提示。你只需声明一次条件，OpenSRE 就会不断推进，直到达成目标、耗尽轮次预算（turn budget），或者你手动停止。你可以转身离开，回来时再看进度行。
+
+## 命令一览
+
+| 命令 | 作用 |
+| --- | --- |
+| `/goal` | 显示当前目标，或说明当前没有目标 |
+| `/goal show` | 与单独的 `/goal` 相同（`/goal status` 也可以） |
+| `/goal set <condition>` | 设置一条终点线，并立即开始推进 |
+| `/goal set --max-turns N <condition>` | 同上，但限制可用的轮次数量 |
+| `/goal <condition>` | `/goal set <condition>` 的简写 |
+| `/goal pause` | 停止下一轮，但保留条件与进度 |
+| `/goal resume` | 从暂停处继续推进 |
+| `/goal edit [condition]` | 在不丢失进度的情况下查看或修改条件 |
+| `/goal clear` | 彻底丢弃目标（`/goal unset` 也可以） |
+
+## 试一试
+
+把下面这行粘贴进交互式 Shell：
+
+```text
+/goal set --max-turns 4 How many Windows users in the last 7 days? Prefer live PostHog if connected; otherwise draft the HogQL and end with one setup CTA. Do not ask whether to continue.
+```
+
+OpenSRE 会确认目标并立即开始执行：
+
+```text
+◎ /goal active · 0s · turn 0/4 · +0 tokens
+  condition: How many Windows users in the last 7 days? Prefer live PostHog if connected; otherwise draft the HogQL and end with one setup CTA. Do not ask whether to continue.
+  reason: waiting for an achieved signal
+→ next: condition runs as its own prompt turn (look for [N] ❯ below). /goal · pause · resume · edit · clear
+```
+
+设定目标即**开始执行**——你无需把条件重新输入一遍作为提示。确认轮本身不计入预算，所以第一次真正的尝试是第 1 轮（共 4 轮）。
+
+<Tip>
+  像给同事交代任务那样来写条件：说明"完成"是什么样子，并说明缺少东西时该怎么做（"否则就起草查询，并以一条设置引导（CTA）收尾"）。每一轮结束后，一个独立的小模型会读取 OpenSRE 汇报的内容，判定"已达成""尚未达成"还是"无法达成"，因此终点线必须是回复能够展示出来的东西：一个数字、一张表格，或一项通过的检查。条件中的编号步骤会成为核对清单。
+</Tip>
+
+## 查看进度
+
+随时运行 `/goal`：
+
+```text
+◎ /goal active · 1m 12s · turn 2/4 · +18.4k tokens
+  condition: How many Windows users in the last 7 days? …
+  reason: waiting for an achieved signal
+```
+
+| 行中的部分 | 含义 |
+| --- | --- |
+| `active` | 当前状态——参见[目标如何结束](#目标如何结束) |
+| `1m 12s` | 距你设定目标经过的时间 |
+| `turn 2/4` | 已用轮数与预算之比 |
+| `+18.4k tokens` | 自设定目标以来在该目标上花费的 token |
+| `condition` | 你设定的终点线 |
+| `reason` | OpenSRE 仍在推进或已停止的原因 |
+
+当 OpenSRE 把工作拆分为步骤时，`/goal` 还会打印一份核对清单：已完成项标记 `[x]`，当前项用 `→` 标出。
+
+如果没有设定目标，你会看到空状态：
+
+```text
+no active goal. Set one with /goal set <condition>.
+```
+
+## 暂停与恢复
+
+`/goal pause` 会让下一轮不再触发，但保留其余一切——条件、轮次数以及目前的进度：
+
+```text
+◎ /goal paused · 2m 05s · turn 2/4 · +18.4k tokens
+  condition: How many Windows users in the last 7 days? …
+  reason: paused by you
+paused. /goal · resume · edit · clear
+```
+
+暂停期间你仍然可以正常聊天——OpenSRE 会回答你的消息，然后停在原地，而不是继续推进目标。这正是插问一个小问题而不丢失当前位置的方法。
+
+`/goal resume` 会从相同的轮次数继续推进工作：
+
+```text
+/goal resume
+```
+
+## 修改条件
+
+`/goal edit` 会原地改写终点线，并保留已经花费的轮次。当目标方向大致正确、但你想调整方向时，就用它。
+
+在交互式终端中，单独运行 `/goal edit` 会打开当前条件供你查看。回车键修改条件；**Save changes**（保存修改）应用更改，Esc 取消。轮次预算保持不变。你也可以直接给出替换后的条件：
+
+```text
+/goal edit How many Windows users in the last 7 days, broken down by country?
+```
+
+如果目标处于活动状态，更新后的条件会立即开始执行。如果目标处于暂停状态，则只更新文本并保持暂停，直到你运行 `/goal resume`。超过 400 个字符的条件会被缩短。
+
+## 停止目标
+
+| 你想做什么 | 操作方式 |
+| --- | --- |
+| 暂作休息，但保留目标 | `/goal pause` |
+| 中断正在运行的一轮 | **Ctrl+C** |
+| 彻底忘掉目标 | `/goal clear` |
+
+`/goal clear` 会打印 `goal cleared.` 并移除目标——再没有任何可以恢复的内容。
+
+## 目标如何结束
+
+| 状态 | 发生了什么 |
+| --- | --- |
+| `active` | 仍在推进 |
+| `paused` | 你运行了 `/goal pause`；目标连续两轮没有进展、正在等待你选择；或者某一轮失败了（例如模型调用被拒绝）。先排除原因，再运行 `/goal resume` |
+| `achieved` | 评判（judge）根据 OpenSRE 实际执行和汇报的内容确认条件已达成，且至少有一次成功的工具调用作为依据 |
+| `impossible` | 评判（judge）判定本次会话无法满足条件（缺少权限，或事实相互矛盾）。阅读原因，然后设定一个不同的目标 |
+| `budget_exhausted` | 用尽了所有轮次仍未达成——阅读最后一条回复，然后设定一个更窄的目标，或调大 `--max-turns` |
+| `cancelled` | 你用 **Ctrl+C** 中断了运行 |
+| `cleared` | 你运行了 `/goal clear` |
+
+轮次预算默认为 **5**，其存在是为了让无法达成的条件不会永远循环下去。当工作确实需要更多步骤时，用 `--max-turns` 调大它。
+
+## `/goal`、`/work` 与 `/loops` 的对比
+
+| 用途 | 适用时机 |
+| --- | --- |
+| `/goal` | 一个需要多轮才能回答的问题，而且你希望 OpenSRE 自主持续推进 |
+| [`/work`](/platform/work-management) | 一份比会话更持久的、由人来维护的待办清单 |
+| [`/loops`](/platform/cron) | 按计划周期运行的提示，并把结果投递到 Slack、Telegram 或 Shell 收件箱 |
+
+## 目标存放在哪里
+
+目标归属于设定它的会话，并随会话一起恢复，因此你在 Shell 中设定的目标在 `/resume` 之后依然存在。
+
+在 Slack、Telegram 等聊天渠道中，目标同样会被记住，而且 OpenSRE 工作时，时间线上会出现同样的状态行。`/goal set` 会在当轮开始执行条件——与交互式 Shell 相同——并从那里继续推进。
+
+<Note>
+  运行 `/goal set` 后，OpenSRE 会立即开始工作。你无需再发一条后续消息来启动第一轮。
+</Note>
+
+## 相关阅读
+
+- [交互式 Shell 命令](/getting-started/interactive-shell-commands)——完整的斜杠命令参考
+- [工作管理](/platform/work-management)——`/work` 持久待办
+- [定时投递](/platform/cron)——`/loops` 周期提示
+- [会话历史](/platform/sessions)——会话如何持久化与恢复
+- [PostHog](/integrations/monitoring/posthog)——连接 PostHog，让产品问题可以实时查询

@@ -1,0 +1,1 @@
+import{t as e}from"./install-controls.3x9pqWKr.js";import{n as t}from"./copy-feedback.C9pP2RQV.js";document.querySelectorAll(`[data-install-flow]`).forEach(t=>e(t)),t();

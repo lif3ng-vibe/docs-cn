@@ -1,6 +1,9 @@
 ---
 title: 语音转写
 description: 了解如何使用 AI SDK 转写音频。
+keywords:
+  - speech to text
+  - audio transcription
 ---
 
 # Transcription
@@ -26,16 +29,41 @@ const transcript = await transcribe({
 ```ts
 const text = transcript.text; // transcript text e.g. "Hello, world!"
 const segments = transcript.segments; // array of segments with start and end times, if available
+const words = transcript.words; // word timings, when the provider returns them separately from segments
 const language = transcript.language; // language of the transcript e.g. "en", if available
 const durationInSeconds = transcript.durationInSeconds; // duration of the transcript in seconds, if available
 ```
 
+## 词级与分段时间戳
+
+通过 `timestampGranularities` 请求词级时间戳（用于高亮）和分段时间戳（用于字幕）：
+
+```ts
+const transcript = await transcribe({
+  model: openai.transcription('whisper-1'),
+  audio: await readFile('audio.mp3'),
+  timestampGranularities: ['word', 'segment'],
+});
+
+console.log(transcript.words);
+console.log(transcript.segments);
+console.log(transcript.warnings);
+```
+
+OpenAI、Azure Speech、Vertex Gemini、xAI 和 Cohere 适配器支持该选项。显式的提供商设置优先于共享请求。当请求的粒度不可用或被提供商设置禁用时，这些适配器会发出警告。其他适配器可以独立更新；在它们支持该共享选项之前，请使用各自的提供商选项来控制时间戳。
+
+`words` 是可选的，仅当适配器暴露时才包含时间信息。时间信息也可能无需显式请求而默认返回。`segments` 保持其现有的提供商特有行为：Vertex Gemini 和 xAI 在其中返回词，而 OpenAI 在没有返回分段时会回退为词。SDK 不会从词级时间戳构造字幕分段。
+
+省略 `timestampGranularities` 会保留提供商默认值。空数组表示不请求额外的时间粒度；它不会抑制默认返回的时间信息。较旧的 V2 和 V3 模型适配器会警告不支持该共享选项。
+
+AI Gateway 目前会警告不转发该共享时间戳选项。请在 `providerOptions` 中使用提供商特有的时间戳控制，或使用直接的提供商模型实例。当 Gateway 的响应包含规范化的词级时间戳时，它会暴露 `words`。
+
 ## 遥测
 
-`transcribe` 和 `experimental_streamTranscribe` 接受标准的
-`telemetry` 选项。已注册的集成会收到开始、结束和错误事件，其中包含提供商与模型、音频字节长度与媒体类型、最终转写文本、警告、响应元数据、提供商元数据，以及提供商报告时的用量。由于流式转写是实验性功能，自定义集成会通过
+`transcribe` 和 `streamTranscription` 接受标准的
+`telemetry` 选项。已注册的集成会收到开始、结束和错误事件，其中包含提供商与模型、音频字节长度与媒体类型、最终转写文本、警告、响应元数据、提供商元数据，以及提供商报告时的用量。自定义集成会通过仍属实验性的
 `experimental_onStreamTranscriptionStart` 和
-`experimental_onStreamTranscriptionEnd` 接收其生命周期；错误仍使用 `onError`。
+`experimental_onStreamTranscriptionEnd` 回调接收流式转写的生命周期；错误仍使用 `onError`。
 包装或委托给其他遥测集成的集成必须显式转发这些实验性回调，流式转写才能被观测到。
 
 ```ts highlight="5-7"
@@ -51,19 +79,17 @@ const transcript = await transcribe({
 原始音频不会包含在遥测事件中。对于流式转写，只有在输入流被消费且转写完成后才会发出最终的字节长度。使用 `recordInputs: false` 或
 `recordOutputs: false` 可以阻止集成记录敏感的输入或输出字段。
 
-对于 URL 音频，下载得到的媒体类型会传给提供商，并在成功的遥测事件中报告。如果下载或解码输入音频失败，开始事件仍会在相应的错误事件之前发出，但由于准备工作未完成，其中的音频字节长度和媒体类型可能是 undefined。
+对于由 SDK 下载的 URL 音频，下载得到的媒体类型会传给提供商，并在成功的遥测事件中报告。当提供商原生获取 URL 时，音频字节长度和媒体类型是 undefined，因为 SDK 不会检查该音频。如果下载或解码输入音频失败，开始事件仍会在相应的错误事件之前发出，但由于准备工作未完成，其中的音频字节长度和媒体类型可能是 undefined。
 
 ## 流式转写
 
-<Note type="warning">流式转写是实验性功能。</Note>
-
-当你有实时原始音频、并且需要在完整音频流结束之前获得转写更新时，请使用 `experimental_streamTranscribe`。该函数使用支持流式的语音转写模型；提供商选项用于配置提供商特有的行为，但流式操作由函数本身选择。
+当你有实时原始音频、并且需要在完整音频流结束之前获得转写更新时，请使用 `streamTranscription`。该函数使用支持流式的语音转写模型；提供商选项用于配置提供商特有的行为，但流式操作由函数本身选择。
 
 ```ts
 import { openai } from '@ai-sdk/openai';
-import { experimental_streamTranscribe as streamTranscribe } from 'ai';
+import { streamTranscription } from 'ai';
 
-const result = streamTranscribe({
+const result = streamTranscription({
   model: openai.transcription('gpt-realtime-whisper'),
   audio: audioStream, // ReadableStream<Uint8Array | string>
   inputAudioFormat: { type: 'audio/pcm', rate: 24000 },
@@ -113,10 +139,15 @@ const durationInSeconds = await result.durationInSeconds; // duration in seconds
   为受支持的模型提供流式转写（例如 `openai/gpt-realtime-whisper`、
   `elevenlabs/eleven-scribe-2-realtime`、
   `xai/grok-stt`），因此字符串 ID 可用：
-  `experimental_streamTranscribe({ model: 'openai/gpt-realtime-whisper', ...
+  `streamTranscription({ model: 'openai/gpt-realtime-whisper', ...
   })`。你也可以传入提供商模型实例（例如
   `openai.transcription('gpt-realtime-whisper')`）来直接对提供商进行流式转写。
 </Note>
+
+Deepgram 的 Nova 和 Flux 模型支持流式转写，分别通过
+`deepgram.transcription('nova-3')` 和
+`deepgram.transcription('flux-general-en')`；音频格式和提供商选项请参阅
+[Deepgram 流式转写文档](/providers/ai-sdk-providers/deepgram#流式转写)。
 
 OpenAI 的流式转写使用 `openai.transcription('gpt-realtime-whisper')`。
 Cartesia 的仅流式 Ink 2 转写使用 `cartesia.transcription('ink-2')`。ElevenLabs 的
@@ -124,14 +155,14 @@ Scribe v2 Realtime 使用
 `elevenLabs.transcription('scribe_v2_realtime')`。Azure 的仅流式
 MAI-Transcribe-2-Streaming 使用
 `azure.transcription('mai-transcribe-2-streaming')`。xAI 的请求/响应与流式转写使用同一个
-`xai.transcription()` 模型；`experimental_streamTranscribe`
+`xai.transcription()` 模型；`streamTranscription`
 会选择提供商的 WebSocket STT 传输。
 
 ```ts
 import { xai } from '@ai-sdk/xai';
-import { experimental_streamTranscribe as streamTranscribe } from 'ai';
+import { streamTranscription } from 'ai';
 
-const result = streamTranscribe({
+const result = streamTranscription({
   model: xai.transcription(),
   audio: audioStream,
   inputAudioFormat: { type: 'audio/pcm', rate: 16000 },
@@ -174,8 +205,9 @@ const transcript = await transcribe({
 
 ### 下载大小限制
 
-当 `audio` 是 URL 时，SDK 会以默认 **2 GiB** 的大小限制下载文件。
-你可以使用 `createDownload` 自定义该限制：
+当 `audio` 是 HTTP(S) URL 且模型支持原生 URL 转写（例如 Groq）时，提供商会直接获取该 URL。此时适用提供商的大小限制；SDK 不会下载或检查音频。URL 必须对提供商可访问。提供商可以拒绝不支持的 URL 并回退到本地下载。
+
+否则，SDK 会以默认 **2 GiB** 的大小限制下载文件。你可以使用 `createDownload` 自定义该限制。提供 `download` 时始终使用本地下载，包括对支持原生 URL 的模型：
 
 ```ts highlight="1,7"
 import { transcribe, createDownload } from 'ai';
@@ -224,6 +256,13 @@ try {
   }
 }
 ```
+
+### 音频下载的 DNS 防护
+
+音频下载使用的是 `download` 选项，而不是提供商的 `fetch`。对于
+Node.js 上不受信任的音频 URL，请通过
+`download: createDownload({ fetch })` 传入 `guarded-fetch` 传输。参见[安全 URL
+获取](/docs/advanced/secure-url-fetching#核心文件下载)。
 
 ### 中止信号与超时
 
@@ -325,7 +364,8 @@ try {
 | [ElevenLabs](/providers/ai-sdk-providers/elevenlabs#流式语音转写模型) | `scribe_v2_realtime`         |
 | [Groq](/providers/ai-sdk-providers/groq#语音转写模型)                       | `whisper-large-v3-turbo`     |
 | [Groq](/providers/ai-sdk-providers/groq#语音转写模型)                       | `whisper-large-v3`           |
-| [Mistral](/providers/ai-sdk-providers/mistral#语音转写模型)                 | `voxtral-mini-latest`        |
+| [Mistral](/providers/ai-sdk-providers/mistral#语音转写模型)                 | `voxtral-mini-transcribe-3-0`  |
+| [Mistral](/providers/ai-sdk-providers/mistral#语音转写模型)                 | `voxtral-small-transcribe-3-0` |
 | [Azure OpenAI](/providers/ai-sdk-providers/azure#语音转写模型)              | `whisper-1`                  |
 | [Azure Speech](/providers/ai-sdk-providers/azure#mai-transcribe)                    | `mai-transcribe-2`           |
 | [Azure Speech](/providers/ai-sdk-providers/azure#mai-transcribe)                    | `mai-transcribe-1.5`         |
@@ -340,9 +380,11 @@ try {
 | [Deepgram](/providers/ai-sdk-providers/deepgram#语音转写模型)               | `nova` (+ variants)          |
 | [Deepgram](/providers/ai-sdk-providers/deepgram#语音转写模型)               | `nova-2` (+ variants)        |
 | [Deepgram](/providers/ai-sdk-providers/deepgram#语音转写模型)               | `nova-3` (+ variants)        |
+| [Deepgram](/providers/ai-sdk-providers/deepgram#flux-流式转写) | `flux-general-en`          |
+| [Deepgram](/providers/ai-sdk-providers/deepgram#flux-流式转写) | `flux-general-multi`       |
 | [Gladia](/providers/ai-sdk-providers/gladia#语音转写模型)                   | `default`                    |
-| [AssemblyAI](/providers/ai-sdk-providers/assemblyai#语音转写模型)           | `universal-3-5-pro`          |
-| [AssemblyAI](/providers/ai-sdk-providers/assemblyai#语音转写模型)           | `universal-3-pro`            |
+| [AssemblyAI](/providers/ai-sdk-providers/assemblyai#语音转写模型)           | `assemblyai-stt-3-7`         |
+| [AssemblyAI](/providers/ai-sdk-providers/assemblyai#语音转写模型)           | `universal-2`                |
 | [Fal](/providers/ai-sdk-providers/fal#语音转写模型)                         | `whisper`                    |
 | [Fal](/providers/ai-sdk-providers/fal#语音转写模型)                         | `wizper`                     |
 | [Google Vertex](/providers/ai-sdk-providers/google-vertex#语音转写模型)     | `chirp_2`                    |
@@ -352,5 +394,8 @@ try {
 | [Cartesia](/providers/ai-sdk-providers/cartesia#transcription-models)               | `ink-whisper`                |
 | [Cartesia](/providers/ai-sdk-providers/cartesia#流式语音转写模型)     | `ink-2`                      |
 | [Fish Audio](/providers/ai-sdk-providers/fish-audio#语音转写模型)           | `transcribe-1`               |
+| [Cohere](/providers/ai-sdk-providers/cohere#语音转写模型)           | `cohere-transcribe-2.0`      |
+| [Cohere](/providers/ai-sdk-providers/cohere#语音转写模型)           | `cohere-transcribe-2.0-nano` |
+| [Inworld](/providers/ai-sdk-providers/inworld#语音转写模型)         | `inworld/inworld-stt-1`      |
 
 以上只是 AI SDK 提供商所支持语音转写模型的一小部分。更多信息请参阅各提供商的文档。

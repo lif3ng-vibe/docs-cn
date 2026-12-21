@@ -13,6 +13,8 @@ Service 容器是可替换的。请把必需的文件和数据库数据放到容
 
 从 Service 解析出的存储在持久化存储页面上是只读的。请在**配置 > 常规 > Edit Compose File** 下添加、修改或删除挂载，然后保存并复查解析结果。
 
+只要卷仍在 Compose 文件中，其 **Delete**（删除）操作就会保持禁用状态。请先从 Compose 文件中移除该卷，再在此处删除。
+
 </Callout>
 
 ## 选择挂载类型
@@ -62,7 +64,11 @@ services:
           logLevel: info
 ```
 
+带 `is_directory: false` 且不含 `content:` 的绑定挂载是一个空文件。Coolify 会在 `docker compose up` 之前创建该文件，因此 Docker 不会在其路径上创建目录。请在持久化存储页面上填写其内容。
+
 只有当你确实要依赖所选服务器上的那个精确路径时，才使用绝对来源路径。该路径必须存在，且权限适合容器用户。
+
+短语法卷的主机路径可以使用变量，例如 `${DATA}/config:/config`。该路径会使用 **Environment Variables**（环境变量）中的值，或 `${VAR:-default}` 的默认值。若要了解 Coolify 如何保留 Coolify v4.7.7 之前就已存在的存储中的数据，请阅读[主机路径中的变量](/applications/builds/docker-compose#主机路径中的变量)。
 
 ## 安全地更改挂载
 

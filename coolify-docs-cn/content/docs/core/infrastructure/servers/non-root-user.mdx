@@ -159,15 +159,13 @@ su - cooluser -c 'sudo -n whoami'
 
 Coolify 把应用、数据库、服务、代理和证书文件存放在服务器的 `/data/coolify` 下。
 
-创建目录并把所有权交给非 root 用户：
+在新服务器上，如果 `/data/coolify` 尚不存在，请为 SSH 用户创建它：
 
 ```sh
-mkdir -p /data/coolify
-chown -R cooluser:cooluser /data/coolify
-chmod -R o-rwx /data/coolify
+install -d -m 0750 -o cooluser -g cooluser /data/coolify
 ```
 
-现在 `cooluser` 用户可以管理 `/data/coolify` 下的文件。为非 root 服务器用户创建其他目录时，Coolify 也采用相同的属主模式。
+在已有服务器上，请保持 `/data/coolify` 及其内容的现有属主和权限不变。容器会通过 bind mount 使用那里的宿主机文件，并依赖特定的用户 ID 和权限。请为 Coolify 操作保留免密 `sudo`。如果某个操作报权限错误，先检查具体路径再作调整。
 
 </Step>
 <Step>

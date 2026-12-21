@@ -1,0 +1,322 @@
+---
+title: 快速开始
+description: 用 OpenUI Gateway 在约 10 分钟内构建一个 Recipe Remix 智能体。
+---
+
+import { CopyableDiff } from "@/components/copyable-diff";
+
+构建一个 Recipe Remix 智能体：它会读取你的食材储藏、搜索真实菜谱、找一张配图，并把结果渲染成交互式生成式 UI（Generative UI）。
+
+![Recipe Remix 调用食材储藏工具并渲染三张交互式菜谱卡片](/images/openui-lang/recipe-remix-quickstart.gif)
+
+基于 Gateway 的起步项目已经包含流式聊天、会话历史、网页搜索、图片搜索、报告、演示文稿，以及一个示例函数工具。你将保留这些功能，并新增一个工具和一个组件。
+
+你需要 Node.js 20 或更高版本。
+
+## 1. 创建应用
+
+```bash
+npx @openuidev/cli@latest create --name recipe-remix
+```
+
+按提示操作即可。CLI 会帮你登录、创建项目、安装依赖、启动智能体，并在浏览器中打开它。在编辑器中打开生成的 `recipe-remix` 文件夹，继续后面的步骤。
+
+## 2. 替换起步提示词
+
+打开 `src/lib/starters.tsx`，把现有的 `STARTERS` 数组替换为：
+
+```tsx
+export const STARTERS = [
+  {
+    displayText: "Cook from my pantry",
+    prompt: "What can I make for dinner with what I already have?",
+    icon: <></>,
+  },
+  {
+    displayText: "Find a high-protein dinner",
+    prompt: "What are three quick, high-protein vegetarian dinners I could make?",
+    icon: <></>,
+  },
+  {
+    displayText: "Remix a comfort food",
+    prompt: "Can you give me three lighter or quicker spins on mac and cheese?",
+    icon: <></>,
+  },
+];
+```
+
+更新 `src/components/cloud-chat.tsx` 中的这几行：
+
+<CopyableDiff
+  code={`=<AgentInterface.Welcome
+-  title="Good to see you"
+-  description="What's on your mind today?"
+-  promptTemplates={PROMPT_TEMPLATES}
++  title="Recipe Remix"
++  description="Turn what you have into something delicious."
+=  glowAnimation
+=/>`}
+/>
+
+这样会移除通用提示词模板，同时保留三个菜谱起步建议。
+
+## 3. 添加食材储藏工具
+
+创建 `src/lib/tools/get-recipe-profile.ts`：
+
+```ts
+export const getRecipeProfileTool = {
+  type: "function" as const,
+  name: "get_recipe_profile",
+  description:
+    "Read the cook's pantry and recipe preferences. Call this before recommending pantry recipes.",
+  parameters: {
+    type: "object",
+    properties: {},
+    required: [],
+    additionalProperties: false,
+  },
+  strict: true,
+};
+
+export async function executeGetRecipeProfile(): Promise<string> {
+  return JSON.stringify({
+    pantry: ["black beans", "corn", "canned tomatoes", "rice", "cheddar"],
+    diet: "vegetarian",
+    cuisine: "American",
+    maxMinutes: 30,
+    servings: 2,
+  });
+}
+```
+
+把 `executeGetRecipeProfile()` 里的值改成符合你家厨房的实际情况。
+
+打开 `src/app/api/chat/route.ts` 并更新 import：
+
+<CopyableDiff
+  code={`=import { runFunctionToolLoop } from "@/lib/tool-loop";
++import { executeGetRecipeProfile, getRecipeProfileTool } from "@/lib/tools/get-recipe-profile";
+=import { executeGetWeather, getWeatherTool } from "@/lib/tools/get-weather";`}
+/>
+
+在现有天气工具旁边注册执行器：
+
+<CopyableDiff
+  code={`=const functionTools = {
+=  [getWeatherTool.name]: executeGetWeather,
++  [getRecipeProfileTool.name]: executeGetRecipeProfile,
+=};`}
+/>
+
+然后把它的声明加入现有的 `tools` 数组：
+
+<CopyableDiff
+  code={`=tools: [
+=  artifactTool({ artifacts: ["slides", "report"] }) as unknown as Tool,
+=  { type: "web_search" },
+=  { type: "image_search" } as unknown as Tool,
+=  getWeatherTool,
++  getRecipeProfileTool,
+=],`}
+/>
+
+生成的路由已经在运行工具循环。加上声明和执行器就够了。
+
+## 4. 添加菜谱组件
+
+创建 `src/lib/recipe-library.tsx`：
+
+<div className="[&_.fd-scroll-container]:overflow-x-hidden [&_.fd-scroll-container]:overflow-y-auto [&_pre]:!w-full [&_pre]:!min-w-0 [&_pre]:whitespace-pre-wrap [&_code]:break-words">
+
+```tsx
+import { createLibrary, defineComponent, useTriggerAction } from "@openuidev/react-lang";
+import { openuiLibrary } from "@openuidev/react-ui";
+import { z } from "zod/v4";
+
+const cardStyle = {
+  display: "grid",
+  gridTemplateRows: "120px auto 66px 1fr auto",
+  gap: 8,
+  height: "100%",
+  padding: 12,
+  border: "1px solid #e5e7eb",
+  borderRadius: 12,
+} as const;
+const actionStyle = {
+  padding: "5px 8px",
+  borderRadius: 8,
+  fontSize: 13,
+  fontWeight: 600,
+  textDecoration: "none",
+  cursor: "pointer",
+} as const;
+
+const RecipeRemix = defineComponent({
+  name: "RecipeRemix",
+  description: "Three sourced recipe suggestions.",
+  props: z.object({
+    recipes: z.array(
+      z.object({
+        title: z.string(),
+        time: z.string(),
+        servings: z.number().int().positive(),
+        ingredients: z.array(z.string()),
+        sourceUrl: z.string(),
+        imageUrl: z.string().optional(),
+      }),
+    ),
+  }),
+  component: function RecipeRemix({ props }) {
+    const triggerAction = useTriggerAction();
+
+    return (
+      <section
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+          gap: 12,
+          width: "100%",
+        }}
+      >
+        <h2 style={{ gridColumn: "1 / -1", margin: 0, fontSize: 24, fontWeight: 600 }}>
+          Recipe Remix
+        </h2>
+        {props.recipes.map((recipe) => (
+          <article key={recipe.title} style={cardStyle}>
+            <div style={{ overflow: "hidden", borderRadius: 8, background: "#f3f4f6" }}>
+              {recipe.imageUrl?.startsWith("https://") && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={recipe.imageUrl}
+                  alt={recipe.title}
+                  onError={(event) => (event.currentTarget.hidden = true)}
+                  style={{ display: "block", width: "100%", height: "100%", objectFit: "cover" }}
+                />
+              )}
+            </div>
+            <div style={{ display: "flex", gap: 6 }}>
+              <span
+                style={{
+                  padding: "2px 8px",
+                  borderRadius: 999,
+                  background: "#eff6ff",
+                  color: "#1d4ed8",
+                }}
+              >
+                {recipe.time}
+              </span>
+              <span style={{ padding: "2px 8px", borderRadius: 999, background: "#f3f4f6" }}>
+                Serves {recipe.servings}
+              </span>
+            </div>
+            <h3 style={{ margin: 0 }}>{recipe.title}</h3>
+            <div>
+              <strong>Ingredients</strong>
+              <ul style={{ margin: 0, paddingLeft: 20, fontSize: 14 }}>
+                {recipe.ingredients.map((ingredient) => (
+                  <li key={ingredient}>{ingredient}</li>
+                ))}
+              </ul>
+            </div>
+            <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: "auto" }}>
+              <a
+                href={recipe.sourceUrl}
+                target="_blank"
+                rel="noreferrer"
+                style={{ ...actionStyle, border: "1px solid #d1d5db", color: "#111827" }}
+              >
+                Source ↗
+              </a>
+              <button
+                style={{ ...actionStyle, border: 0, background: "#111827", color: "white" }}
+                onClick={() => triggerAction(`Make ${recipe.title} faster and simpler`)}
+              >
+                Remix this
+              </button>
+            </div>
+          </article>
+        ))}
+      </section>
+    );
+  },
+});
+
+export const recipeLibrary = createLibrary({
+  root: openuiLibrary.root ?? "Stack",
+  componentGroups: openuiLibrary.componentGroups,
+  components: [...Object.values(openuiLibrary.components), RecipeRemix],
+});
+```
+
+</div>
+
+生成 API 路由所使用的可序列化组件规范：
+
+```bash
+npx @openuidev/cli@latest generate \
+  --spec src/lib/recipe-library.tsx \
+  --out src/lib/recipe-library-spec.json
+```
+
+现在更新 `src/app/api/chat/route.ts` 中的 import：
+
+<CopyableDiff
+  code={`=import { requiredEnv } from "@/lib/env";
+=import { resolveRequestedModel } from "@/lib/models";
++import recipeLibrarySpec from "@/lib/recipe-library-spec.json";
+=import { runFunctionToolLoop } from "@/lib/tool-loop";`}
+/>
+
+在 import 下方添加：
+
+```ts
+const recipeInstructions = `
+You are a practical recipe remix assistant.
+Use web search before recommending recipes and include real source URLs.
+Use image search to include a relevant recipe image when available.
+For each recipe, set imageUrl to an HTTPS URL returned by image search when available.
+Call get_recipe_profile when the user asks what they can cook from their pantry.
+Use the profile's servings value for every recipe.
+Return exactly three concise recipes and clearly label substitutions.
+Render the final recipe recommendations using exactly one RecipeRemix component.
+Do not return recipe recommendations as a prose-only response.
+Never claim that a recipe is allergen-safe.
+`;
+```
+
+更新 `createParams` 内的 `instructions` 字段：
+
+<CopyableDiff
+  code={`-instructions: generateSystemPrompt({ cloud: true }),
++instructions: generateSystemPrompt({
++  cloud: true,
++  library: recipeLibrarySpec,
++  instructions: recipeInstructions,
++}),`}
+/>
+
+最后，更新 `src/components/cloud-chat.tsx`：
+
+<CopyableDiff code={`+import { recipeLibrary } from "@/lib/recipe-library";`} />
+
+删除不再使用的 `chatLibrary` import，然后更新 `componentLibrary` prop：
+
+<CopyableDiff
+  code={`-componentLibrary={chatLibrary}
++componentLibrary={recipeLibrary}`}
+/>
+
+<Callout type="info">
+  `recipeLibrary` 扩展了来自 `@openuidev/react-ui` 的标准 `openuiLibrary`，以 `Stack` 作为根组件。标准组件与 `RecipeRemix` 一同可用。Gateway 的搜索工具和工件（artifact）渲染器也保持可用。参见[内置组件库](/docs/api-reference/react-ui#组件库导出)。
+</Callout>
+
+## 5. 试一试
+
+智能体已经在运行。回到浏览器，点击 **Cook from my pantry**。它应当会调用你的食材储藏工具、搜索菜谱，并渲染出三张菜谱卡片。点击 **Remix this** 开启后续对话轮次。
+
+## 下一步
+
+- [添加更多工具](/docs/build-agents/tools)
+- [定义更多组件](/docs/openui-lang/defining-components)
+- [添加组件交互](/docs/openui-lang/interactivity)

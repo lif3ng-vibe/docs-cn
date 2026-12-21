@@ -23,7 +23,7 @@ Coolify 团队成员 **ShadowArcanist** 在一台生产服务器上用 NGINX 替
 
 ## 为什么选 NGINX
 
-ShadowArcanist 先在一台独立的服务器上测试了 NGINX 和 Angie（一个 NGINX 分支）。NGINX 内存占用更低，能处理的请求更多。后来的一次基准测试把 NGINX、Traefik 和 Caddy 放在同一负载下对比：在一台 2 vCPU 的测试服务器上，用一个后端承接 17 个 HTTPS 主机。版本分别是 NGINX 1.31.6（`nginx:1.31-alpine`）、Traefik 3.7.14（`traefik:v3.7`，Coolify 为新服务器默认提供的版本）和 Caddy 2.11.7（`caddy:2`）。
+ShadowArcanist 先在一台独立的服务器上测试了 NGINX 和 Angie（一个 NGINX 分支）。NGINX 内存占用更低，能处理的请求更多。后来的一次基准测试把 NGINX、Traefik 和 Caddy 放在同一负载下对比：在一台 2 vCPU 的测试服务器上，用一个后端承接 17 个 HTTPS 主机。版本分别是 NGINX 1.31.6（`nginx:1.31-alpine`）、Traefik 3.7.14（`traefik:v3.7`，Coolify 当时为新服务器默认提供的版本）和 Caddy 2.11.7（`caddy:2`）。
 
 | 测量项 | NGINX | Traefik | Caddy |
 | :--- | :--- | :--- | :--- |
@@ -429,7 +429,7 @@ server {
         proxy_request_buffering off;
     }
 
-    location /app {
+    location /app/ {
         proxy_pass http://coolify_realtime;
         include /etc/nginx/managed/current/proxy.conf;
         proxy_set_header Upgrade $http_upgrade;
@@ -448,6 +448,8 @@ server {
     }
 }
 ```
+
+保留 `location /app/` 中末尾的斜杠。少了它，NGINX 会把 `/apps` 也转发到 `6001` 端口，从而把 Reverb HTTP API 暴露出去。Coolify 自身的 Traefik 和 Caddy 配置只路由 `/app/`。
 
 三个目标都是 `coolify` 容器，经由 `coolify` 网络访问。近期的 Coolify 版本移除了独立的 `coolify-realtime` 容器，实时更新和终端改由 `coolify` 本身提供；参见 [realtime 迁移](/core/instance-management/reverb-migration)。
 
@@ -652,6 +654,24 @@ fi
 重载不会应用 Docker 层面的更改。`compose.yaml` 中端口、网络、挂载或镜像的更改需要 `docker compose up -d` 来重建容器。
 
 ---
+
+### 更新 NGINX 镜像
+
+配置重载会复用运行中的容器，而 Coolify 升级会让这个独立的 Compose 栈继续停留在当前镜像上。在 `compose.yaml` 中设定目标 NGINX 标签，然后在代理的 Compose 目录中运行以下命令：
+
+```sh
+docker compose pull nginx
+docker compose run --rm --no-deps nginx nginx -t -c /etc/nginx/managed/current/nginx.conf
+```
+
+这次一次性测试使用新镜像，运行中的代理保持原位不动。测试通过后，在维护窗口内重建代理：
+
+```sh
+docker compose up -d --no-deps nginx
+docker compose exec nginx nginx -v
+```
+
+验证由这个代理服务的各域名的 HTTPS 路由。
 
 ## 切换生产流量
 

@@ -1,0 +1,28 @@
+{"step":"warmup","at":"15:28:19","load1":1.78,"mem_avail_mb":28830}
+{"step":"bench","at":"15:28:27","load1":3.00,"mem_avail_mb":28187}
+{"step":"bench","label":"orange","scenario":"version","n":50,"conc":2,"p50":1.4,"p95":5.1,"p99":43.7,"rps":636,"errors":0}
+{"step":"bench","label":"orange","scenario":"version","n":2000,"conc":10,"p50":2.8,"p95":7.5,"p99":12.7,"rps":2632,"errors":0}
+{"step":"bench","label":"orange","scenario":"auth401","n":2000,"conc":10,"p50":2.5,"p95":7.2,"p99":14,"rps":3312,"errors":0}
+{"step":"bench","label":"orange","scenario":"do_read","n":2000,"conc":20,"p50":40.5,"p95":111.5,"p99":697.2,"rps":363,"errors":0}
+{"step":"bench","label":"orange","scenario":"do_write","n":2000,"conc":20,"p50":79.4,"p95":199.5,"p99":2608.4,"rps":153,"errors":0}
+{"step":"throughput","at":"15:29:12","load1":5.78,"mem_avail_mb":28376}
+{"step":"throughput_c10","secs":30,"requests":12636,"errors":0,"err_kinds":{},"p50":14.7,"p95":57.8,"p99":134.2,"max_ms":931,"lb_retries":0,"versions_seen":{"orange-p5":58}}
+{"step":"scale200","at":"15:30:07","load1":4.44,"mem_avail_mb":27472}
+{"step":"scale200","secs":27.6,"C":16,"N":200,"ports":["9917","9927"],"ok":200,"bad":0,"ex":{}}
+{"step":"scale400","at":"15:31:00","load1":6.39,"mem_avail_mb":26742}
+{"step":"scale400","secs":50.7,"C":16,"N":400,"ports":["9917","9927"],"ok":400,"bad":0,"ex":{}}
+{"step":"scale1000","at":"15:35:01","load1":7.60,"mem_avail_mb":24590}
+{"step":"scale1000","secs":265.5,"C":16,"N":1000,"ports":["9917","9927"],"ok":929,"bad":71,"ex":{"502 {\"code\":\"actor_stopped_while_waiting\",\"group\":\"guard\",\"message\":\"Actor stopped before accepting the request.\"}":4,"500 Internal Server Error":63,"502 {\"code\":\"service_unavailable\",\"group\":\"guard\",\"message\":\"Service unavailable (depot_endpoint_unresolved). Retry after 100 ms.\",\"metadata\":{\"reason\":\"depot_endpo":4}}
+{"step":"kill9","at":"15:42:12","load1":8.35,"mem_avail_mb":24281}
+{"step":"kill9","secs":60,"kill_at_s":15,"attempted":374,"acked":361,"errors":13,"outage_ms":30005,"first_err_after_kill_ms":96,"acked_lost":0,"bad":[]}
+{"step":"rolling","at":"15:52:07","load1":11.66,"mem_avail_mb":27452}
+{"step":"rolling","lb":{"secs":330,"requests":119684,"errors":17929,"err_kinds":{"400":2,"500":1009,"502":16893,"TimeoutError":23,"TypeError":2},"p50":9.4,"p95":32.2,"p99":55.8,"max_ms":30004,"lb_retries":0,"versions_seen":{"orange-p5":503}},"rr":"[15:53:36] node 1 restarted and healthy in 79.1s;[15:54:34] node 2 restarted and healthy in 58.2s;"}
+{"step":"scale200","at":"16:11:01","load1":10.80,"mem_avail_mb":26640}
+{"step":"scale200","secs":15.4,"C":16,"N":200,"ports":["9917","9927"],"ok":200,"bad":0,"ex":{}}
+{"step":"scale400","at":"16:13:26","load1":8.90,"mem_avail_mb":25347}
+{"step":"scale400","secs":30.2,"C":16,"N":400,"ports":["9917","9927"],"ok":400,"bad":0,"ex":{}}
+{"step":"scale1000","at":"16:14:49","load1":11.25,"mem_avail_mb":23736}
+{"step":"scale1000","secs":310.6,"C":16,"N":1000,"ports":["9917","9927"],"ok":905,"bad":95,"ex":{"500 Internal Server Error":94,"net TypeError: fetch failed":1}}
+{"step":"cold_start","first_do_read_s":53.1,"all_ready_s":36.5,"load1":16.92}
+{"step":"node_rss_idle","node":1,"rss_mb":987}
+{"step":"node_rss_idle","node":2,"rss_mb":842}

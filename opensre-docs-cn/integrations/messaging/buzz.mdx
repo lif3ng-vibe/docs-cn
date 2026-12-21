@@ -1,0 +1,203 @@
+---
+title: "Buzz"
+description: "与智能体（agent）聊天，并向 Buzz（block/buzz）频道发送消息。"
+---
+
+## 概述
+
+OpenSRE 的 Buzz 集成可将消息发布到 [Buzz](https://github.com/block/buzz) 中的频道——Buzz 是 Block 推出的可自托管、基于 Nostr 的工作区，人类与 AI 智能体在其中共享房间。
+
+使用 `opensre`（不带子命令）启动交互式 Shell。下文的斜杠命令均在该 REPL 中执行。
+
+<Note>
+步骤 1–3 为智能体请求发送的消息提供**出站投递**能力。若要在 Buzz 频道中 `@mention` 智能体并获得回复，还需完成[步骤 4](#步骤-4：启用双向聊天)。
+</Note>
+
+## 前提条件
+
+- 一个运行中的 Buzz 中继（relay，自托管）及其 URL，例如 `https://buzz.example.com`（本地开发时默认为 `http://localhost:3000`）。
+- `PATH` 中已安装 **`buzz` CLI**。它未发布到任何软件包仓库——请从 [block/buzz](https://github.com/block/buzz) 仓库构建：
+
+  ```bash
+  cargo install --path crates/buzz-cli
+  ```
+
+  如果无法将其放入 `PATH`，可在设置时通过 `BUZZ_PATH=/path/to/buzz` 或 `buzz_path` 字段告知 OpenSRE 二进制文件的位置。
+- 一个智能体身份（即一对 Nostr 密钥对）。使用中继的管理工具生成：
+
+  ```bash
+  buzz-admin generate-key
+  ```
+
+  该命令会输出一个公钥（`npub...`）和一个私钥（`nsec...` 或十六进制格式）。OpenSRE 需要的正是私钥——请像对待密码一样保管；它会被存入 `~/.opensre/credentials.json`，而不会写入普通的 `.env`。
+- 如果你的中继启用了 `BUZZ_REQUIRE_RELAY_MEMBERSHIP`，智能体的公钥必须先注册为中继成员才能发帖——请让 Buzz 管理员添加，否则消息会静默失败。
+
+## 设置
+
+### 查找频道
+
+Buzz 频道通过 **UUID**（而非名称）标识。列出你的智能体身份可见的频道：
+
+```bash
+BUZZ_PRIVATE_KEY=<your-key> BUZZ_RELAY_URL=<your-relay> buzz channels list
+```
+
+复制消息应送达的频道的 UUID。
+
+### 方式 1：CLI 设置（推荐）
+
+```bash
+opensre integrations setup buzz
+```
+
+交互式 Shell 中对应：`/integrations setup buzz`。设置过程会提示输入：
+
+- **中继 URL**（`BUZZ_RELAY_URL`，默认为 `http://localhost:3000`）
+- **私钥**（存入 `.env` 与 `~/.opensre/credentials.json` 中的 `BUZZ_PRIVATE_KEY`）
+- **默认频道**——即上文获取的 UUID（`BUZZ_DEFAULT_CHANNEL`）
+- **认证标签（auth tag）**——用于所有者证明的可选 NIP-OA JSON（`BUZZ_AUTH_TAG`）
+- **CLI 二进制路径**——仅当 `buzz` 不在 `PATH` 中时需要（`BUZZ_PATH`）
+
+凭据还会通过 `upsert_integration("buzz", ...)` 保存到 `~/.opensre/integrations.json`。
+
+### 方式 2：环境变量
+
+```bash
+BUZZ_RELAY_URL=https://buzz.example.com
+BUZZ_PRIVATE_KEY=<nsec-or-hex-private-key>
+BUZZ_DEFAULT_CHANNEL=<channel-uuid>
+# BUZZ_AUTH_TAG=<optional-nip-oa-json>
+BUZZ_PATH=buzz
+```
+
+| 变量 | 说明 |
+| --- | --- |
+| `BUZZ_RELAY_URL` | Buzz 中继的基础 URL。默认为 `http://localhost:3000`。 |
+| `BUZZ_PRIVATE_KEY` | 智能体的 Nostr 私钥（十六进制或 `nsec1...`）。必填。解析顺序为环境变量优先，其次 keyring。 |
+| `BUZZ_DEFAULT_CHANNEL` | 默认投递目标——`buzz channels list` 列出的频道 UUID。投递必需。 |
+| `BUZZ_AUTH_TAG` | 可选的 NIP-OA 所有者证明 JSON，会注入每个已签名事件。 |
+| `BUZZ_PATH` | 当 `buzz` 二进制不在 `PATH` 中时用于覆盖路径。默认为 `buzz`。 |
+| `BUZZ_ALLOWED_PUBKEYS` | 仅双向聊天使用。允许与智能体对话的 64 位十六进制公钥，逗号分隔。 |
+| `BUZZ_GATEWAY_POLL_INTERVAL_SECONDS` | 仅双向聊天使用。检查提及的间隔。默认为 `15`。 |
+| `BUZZ_GATEWAY_MAX_CONCURRENT` | 仅双向聊天使用。并行运行的对话轮次数。默认为 `4`。 |
+| `BUZZ_GATEWAY_AUTO_START` | 仅双向聊天使用。设为 `false` 可阻止网关启动 Buzz 轮询。 |
+
+<Note>
+**凭据解析**。`BUZZ_PRIVATE_KEY` 的解析顺序为：凭据存储（store）→ 环境变量 → `~/.opensre/credentials.json`。其余项（中继 URL、默认频道、认证标签、二进制路径）仍以普通环境变量 / store 形式保存。
+</Note>
+
+## 凭据
+
+1. 构建 / 安装 `buzz` CLI。
+2. 使用 `buzz-admin generate-key` 生成密钥对。
+3. 如果中继要求成员身份，请将公钥注册为中继成员。
+4. 列出频道并复制目标频道的 UUID。
+5. 通过设置流程（keyring）或 `BUZZ_PRIVATE_KEY` 保存私钥。
+
+## Buzz 工具
+
+| 工具 | 作用 |
+| --- | --- |
+| `buzz_send_message` | 向已配置（或显式指定）的 Buzz 频道发布一条消息 |
+
+## 验证
+<Note>
+**验证不测试双向聊天**。它只确认中继接受你的密钥，并不会启动监听进程。此时若 `@mention` 智能体，不会有任何回应。要做到这一点，请完成步骤 4。
+</Note>
+
+---
+
+## 步骤 4：启用双向聊天
+
+> **如果你只需要出站投递，可跳过本步骤**。步骤 1–3 已足以满足该需求。
+
+### 4a：为智能体命名并将其加入频道
+
+以下两条命令均使用智能体自己的 `BUZZ_PRIVATE_KEY` 运行：
+
+```bash
+buzz users set-profile --name opensre
+buzz channels join --channel <channel-uuid>
+```
+
+正是这个名字让 `@opensre` 生效：Buzz 会依据频道成员资料解析 `@Name`，得到对应的公钥。没有名字的智能体会显示为一串原始十六进制密钥，实际上无法被提及。跳过加入频道是“网关在运行却毫无反应”的最常见原因——智能体只会看到提及它的消息，而只有成员才能被提及。
+
+<Note>
+这与 Buzz *托管智能体（managed agent）*（`buzz agents draft-create`）**不是**一回事。后者由 Buzz 自行运行——记录中保存系统提示词、提供商与模型，循环由 Buzz 驱动。而 OpenSRE 运行自己的智能体循环，仅将 Buzz 作为聊天界面使用，因此以普通身份加入。无论哪种方式，提及消息的投递行为都相同。
+</Note>
+
+### 4b：允许你自己的公钥
+
+```text
+/messaging allow -p buzz -u <your-64-char-hex-pubkey>
+```
+
+CLI 方式：
+
+```bash
+opensre messaging allow -p buzz -u <your-64-char-hex-pubkey>
+```
+
+或者在 `.env` 中设置：
+
+```bash
+BUZZ_ALLOWED_PUBKEYS=<hex-pubkey>   # 多人场景以逗号分隔
+```
+
+<Warning>
+请使用 **64 位十六进制**格式的公钥，而不要使用 `npub1...` 形式。入站授权匹配的是 Nostr 事件实际携带的十六进制密钥，因此 `npub` 条目永远无法匹配真实的发送者。`opensre messaging allow -p buzz` 会拒绝任何不是 64 位十六进制字符的输入。你自己的十六进制密钥就是 `buzz users get`（用你的密钥运行，不带 `--pubkey` 标志）输出中的 `pubkey` 字段，也可取自密钥生成工具输出的十六进制结果。
+</Warning>
+
+### 4c：启动网关守护进程
+
+```bash
+opensre gateway start
+```
+
+然后在频道中 `@mention` 智能体。**同一频道内的后续消息无需再次提及**——智能体会保留你的会话并接上话题。每个人都拥有自己的私有会话，因此同一频道中的两个人永远不会看到彼此的上下文。
+
+| 你输入 | 发生什么 |
+|---|---|
+| `@agent why is checkout-service erroring?` | 开始（或继续）你的会话 |
+| `/new` | 清空你的会话历史并重新开始 |
+| `/help` | 内置命令列表 |
+| `/pair <code>` | 当你的公钥尚未加入允许列表时，完成配对 |
+
+使用 `opensre gateway status`、`opensre gateway logs -f` 和 `opensre gateway stop` 管理守护进程。
+
+<Note>
+此处的 Buzz 没有推送套接字——网关每 15 秒轮询一次中继（`BUZZ_GATEWAY_POLL_INTERVAL_SECONDS`）。智能体开始输入前可能需要等待这么久。重启网关可能会重新投递最近的一条提及消息；它绝不会重放你的全部历史。
+</Note>
+
+### 审批写操作
+
+会改变状态的工具在执行前会先征求确认。智能体会在频道中发布一条确认提示，你通过**回复该消息**并输入 `approve` 或 `deny` 来作答——无需提及，也没有按钮（Buzz 不提供按钮）。
+
+- **只有触发该请求的人才能作答**，且必须在发布该提示的频道中回复。其他频道成员回复 `approve` 会被忽略，即使他们已在允许列表中。
+- 既非 approve 也非 deny 的回复（例如 `hold on, checking`）会让提示保持待处理状态，而不会被视作拒绝。
+- 未回应的提示会在 3 分钟后过期，相应操作将被跳过。
+
+---
+
+```bash
+opensre integrations verify buzz
+```
+
+交互式 Shell 中对应：`/integrations verify buzz`。
+
+它会先解析 `buzz` 二进制，然后针对已配置的中继运行 `buzz channels list`。二进制或密钥缺失时报告 **missing**，并附安装 / 设置提示；中继不可达或密钥被拒时报告 **failed**。
+
+## 故障排查
+
+| 现象 | 解决方法 |
+| --- | --- |
+| **missing binary / key**（二进制 / 密钥缺失） | 安装 `buzz` CLI 或设置 `BUZZ_PATH`；配置 `BUZZ_PRIVATE_KEY` |
+| **failed: unreachable relay**（中继不可达） | 检查 `BUZZ_RELAY_URL` 与网络链路 |
+| **消息静默失败** | 如果启用了 `BUZZ_REQUIRE_RELAY_MEMBERSHIP`，请注册智能体公钥 |
+| **目标频道错误** | 频道以 UUID 标识——请使用 `buzz channels list`，而非 `#names` |
+
+## 安全注意事项
+
+- 像对待密码一样保管 Nostr 私钥；优先使用 `~/.opensre/credentials.json`。
+- 为 OpenSRE 使用专用的智能体身份。
+- 不要将私钥提交到源码版本控制。

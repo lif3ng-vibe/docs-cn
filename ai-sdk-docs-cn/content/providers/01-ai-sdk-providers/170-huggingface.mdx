@@ -1,19 +1,62 @@
 ---
 title: Hugging Face
-description: 了解如何使用 Hugging Face 提供商。
+description: 了解如何通过 AI Gateway 与直接提供商使用 Hugging Face。
 ---
 
 # Hugging Face 提供商
 
 [Hugging Face](https://huggingface.co/) 提供商通过 [Hugging Face Inference Providers](https://huggingface.co/docs/inference-providers/index) 提供对数千个语言模型的访问，包括来自 Meta、DeepSeek、Qwen 等厂商的模型。
+对于下方列出的共享模型，可以使用 [AI Gateway](/providers/ai-sdk-providers/ai-gateway)（由 Gateway 支持的提供商提供服务），或使用 `@ai-sdk/huggingface` 把请求直接发送给 Hugging Face。Gateway 目前不会把请求路由到 Hugging Face。
+
+```ts provider="huggingface" model="meta/llama-3.3-70b"
+import { generateText } from 'ai';
+__PROVIDER_IMPORT__;
+
+const { text } = await generateText({
+  model: __MODEL__,
+  prompt: 'Write a vegetarian lasagna recipe for 4 people.',
+});
+
+console.log(text);
+```
+
+## 使用 AI Gateway
+
+对于模型字符串，AI SDK 默认使用 AI Gateway。Gateway 通过单一 API 密钥即可访问跨提供商的模型，并提供用量与成本追踪。安装 `ai`：
+
+<InstallPackages packages="ai" />
+
+在环境中设置 [AI Gateway API 密钥](https://vercel.com/docs/ai-gateway/getting-started)：
+
+```bash
+export AI_GATEWAY_API_KEY=your_api_key_here
+```
+
+Vercel 部署还可以使用 [OIDC 身份验证](/providers/ai-sdk-providers/ai-gateway#oidc-身份验证vercel-部署)。
+配置细节请参见 [AI Gateway 提供商文档](/providers/ai-sdk-providers/ai-gateway)，可用模型请参见[模型目录](https://vercel.com/ai-gateway/models)。
+
+当前的 [Gateway 提供商列表](https://vercel.com/docs/ai-gateway/models-and-providers/provider-options#available-providers)并未将 Hugging Face 列为推理提供商。Gateway 页签调用的模型虽然也能从 Hugging Face 获取，但 Gateway 会通过其支持的推理提供商来路由这些请求，并不会把请求发送给 Hugging Face。要调用 Hugging Face，请使用直接连接页签；不要把 `providerOptions.gateway.order` 设为不受支持的提供商 slug。
+
+## 使用 `@ai-sdk/huggingface`
+
+要直接访问 Hugging Face，请安装 `ai` 和 `@ai-sdk/huggingface`：
+
+<InstallPackages packages="ai @ai-sdk/huggingface" />
+
+在 `HUGGINGFACE_API_KEY` 环境变量中设置你的 Hugging Face API 凭据：
+
+```bash
+export HUGGINGFACE_API_KEY=your_api_key_here
+```
+
+使用 `@ai-sdk/huggingface` 可以用你的 Hugging Face 账号完成身份验证，并直接调用其平台 API。上文的 Gateway 方式则会改用受支持的推理提供商。
+
+<Note>
+  以下章节介绍的是直接使用的 `@ai-sdk/huggingface` 提供商，
+  包括其模型工厂和设置。Gateway 的模型与特性可用性可能有所不同。
+</Note>
 
 API 密钥可从 [Hugging Face Settings](https://huggingface.co/settings/tokens) 获取。
-
-## 安装
-
-Hugging Face 提供商包含在 `@ai-sdk/huggingface` 模块中，可以通过以下方式安装：
-
-<InstallPackages packages="@ai-sdk/huggingface" />
 
 ## 提供商实例
 
@@ -40,7 +83,9 @@ const huggingFace = createHuggingFace({
   为 API 调用使用不同的 URL 前缀，例如使用代理服务器。
   默认前缀为 `https://router.huggingface.co/v1`。
 
-- **apiKey** _string_
+- **apiKey** _string | PromiseLike&lt;string&gt; | (() =&gt; string | PromiseLike&lt;string&gt;)_
+
+  传入一个函数，可在每次请求前解析凭证，包括密钥轮换时。该函数可以返回字符串或 Promise。凭证的缓存与刷新由该函数自行管理。
 
   通过 `Authorization` 请求头发送的 API 密钥。默认值为
   `HUGGINGFACE_API_KEY` 环境变量。你可以从
@@ -205,6 +250,10 @@ const result = await generateText({
 
 ## 模型能力
 
+使用 `@ai-sdk/huggingface` 中的 `huggingFaceModelCapabilities(modelId)`，可以按端点分组查询某个模型声明的模型能力与提供商选项。
+
+{/* model-capabilities:huggingface-language:start */}
+
 | 模型                                            | 图像输入    | 对象生成          | 工具使用   | 工具流式       |
 | ----------------------------------------------- | ----------- | ----------------- | ---------- | -------------- |
 | `meta-llama/Llama-3.1-8B-Instruct`              | <Cross />   | <Check />         | <Check />  | <Check />      |
@@ -221,8 +270,25 @@ const result = await generateText({
 | `google/gemma-3-27b-it`                         | <Cross />   | <Check />         | <Check />  | <Check />      |
 | `moonshotai/Kimi-K2-Instruct`                   | <Cross />   | <Check />         | <Check />  | <Check />      |
 
+{/* model-capabilities:huggingface-language:end */}
+
 <Note>
   上表列出的是热门模型。你可以在
   [Hugging Face Inference Models](https://huggingface.co/inference/models)
   页面上探索所有可用模型。模型能力取决于你所使用的具体模型。请在 Hugging Face Hub 上查阅模型文档，了解每个模型功能的详细信息。
 </Note>
+
+## 提供商选项参考
+
+以下选项定义由提供商目录生成。
+
+{/* model-capabilities:huggingface-provider-options:start */}
+
+| 操作      | 选项               | 描述             |
+| --------- | ------------------ | ---------------- |
+| language  | `metadata`         | metadata         |
+| language  | `instructions`     | instructions     |
+| language  | `strictJsonSchema` | strictJsonSchema |
+| language  | `reasoningEffort`  | reasoningEffort  |
+
+{/* model-capabilities:huggingface-provider-options:end */}

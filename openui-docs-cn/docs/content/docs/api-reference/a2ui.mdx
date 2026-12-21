@@ -1,0 +1,563 @@
+---
+title: "@openuidev/a2ui"
+seoTitle: "A2UI v1.0 协议客户端与基于 OpenUI Lang 的 React 渲染器"
+description: 支持 A2UI v1.0 协议，组件更新采用 OpenUI Lang，并附带可选的 React 渲染器。
+---
+
+`@openuidev/a2ui` 实现了 [A2UI v1.0 候选版](https://github.com/a2ui-project/a2ui/blob/main/specification/v1_0/docs/a2ui_protocol.md) 的 surface 生命周期，同时组件载荷使用 OpenUI Lang。
+
+本包有意修改了协议的一处：`createSurface.components` 和 `updateComponents.components` 是 OpenUI Lang 语句数组，而不是 A2UI 组件 JSON。其余所有生命周期与消息信封都保持 A2UI v1.0 的形状，包括 surface 的创建与删除、数据模型更新、动作、函数调用与响应、错误、能力（capabilities）以及渲染器元数据。
+
+```json
+{
+  "version": "v1.0",
+  "updateComponents": {
+    "surfaceId": "main",
+    "components": [
+      "root = Stack([title, save])",
+      "title = TextContent(\"Account settings\")",
+      "save = Button(\"Save\", onClick: @ToAssistant(\"Save these settings\"))"
+    ]
+  }
+}
+```
+
+这样一来，你既拥有 A2UI 有状态、双向的协议，又拥有 OpenUI Lang 紧凑、适合流式的组件表示。
+
+## 包结构
+
+本包有两个公开入口：
+
+| 入口                    | 环境               | 职责                                                                                           |
+| :---------------------- | :----------------- | :--------------------------------------------------------------------------------------------- |
+| `@openuidev/a2ui`       | 框架无关           | 协议校验、surface、语句补丁、数据模型、动作、函数与元数据                                      |
+| `@openuidev/a2ui/react` | React（可选）      | 订阅一个 surface，并用 `@openuidev/react-lang` 渲染其 OpenUI Lang 源码                         |
+
+核心客户端依赖 `@openuidev/lang-core`，不依赖 React。Vue、Svelte、原生或服务端宿主都可以使用同一个客户端，并提供自己的渲染适配器。
+
+## 安装
+
+安装框架中立的客户端及其 Zod 对等依赖：
+
+```bash
+npm install @openuidev/a2ui zod
+```
+
+如需 React 渲染，还要安装可选的渲染器对等依赖：
+
+```bash
+npm install react @openuidev/react-lang
+```
+
+还要安装提供你组件库的包。例如，内置 OpenUI 组件库由 `@openuidev/react-ui` 导出：
+
+```bash
+npm install @openuidev/react-ui
+```
+
+## 协议流程
+
+一个典型的 surface 会经历以下生命周期：
+
+1. 智能体发送 `createSurface` 分配一个 surface，并可选地预置其组件和数据模型。
+2. 智能体发送一条或多条 `updateComponents` 消息。每条消息按语句 ID 对 OpenUI Lang 语句打补丁。
+3. 智能体可以随时发送 `updateDataModel`。渲染器状态变化可以通过动作上下文或渲染器元数据回传。
+4. 用户交互会产出从渲染器到智能体的 A2UI `action` 消息。
+5. 双方都可以用 `callRendererFunction` 或 `callAgentFunction` 调用目录函数，并用对应的 function-response 信封完成结算。
+6. UI 不再需要时，智能体发送 `deleteSurface`。
+
+本包负责协议状态，不负责传输。你的应用负责通过 SSE、NDJSON、WebSocket、AG-UI、某个 agent SDK 或其他渠道承载消息，并把每条解码后的消息传给 `client.process()`。
+
+### 支持的消息
+
+| 方向             | 消息                       | 用途                                                           |
+| :--------------- | :------------------------- | :------------------------------------------------------------- |
+| 智能体 → 渲染器  | `createSurface`            | 创建 surface，可选地包含组件和数据模型                         |
+| 智能体 → 渲染器  | `updateComponents`         | 添加、替换或移除 OpenUI Lang 语句                              |
+| 智能体 → 渲染器  | `updateDataModel`          | 对 surface 数据应用一次 JSON Pointer 更新                      |
+| 智能体 → 渲染器  | `deleteSurface`            | 移除一个 surface，并拒绝其待处理的函数调用                     |
+| 智能体 → 渲染器  | `callRendererFunction`     | 调用一个已注册的渲染器函数                                     |
+| 智能体 → 渲染器  | `agentFunctionResponse`    | 完成渲染器发起的函数调用                                       |
+| 渲染器 → 智能体  | `action`                   | 上报用户或组件交互                                             |
+| 渲染器 → 智能体  | `callAgentFunction`        | 调用一个智能体函数                                             |
+| 渲染器 → 智能体  | `rendererFunctionResponse` | 返回所请求渲染器函数的结果                                     |
+| 渲染器 → 智能体  | `error`                    | 上报校验、生命周期或函数错误                                   |
+
+## 创建客户端
+
+为一个渲染器所处理的 surface 集合创建一个客户端：
+
+```ts
+import { createA2UIClient } from "@openuidev/a2ui";
+import { openuiLibrary } from "@openuidev/react-ui";
+
+const client = createA2UIClient({
+  schema: openuiLibrary.toJSONSchema(),
+  rootName: openuiLibrary.root,
+  rendererCapabilities: {
+    "v1.0": {
+      supportedCatalogIds: ["com.example:openui"],
+    },
+  },
+  onMessage(message, metadata) {
+    transport.send({ message, metadata });
+  },
+});
+```
+
+### `A2UIClientOptions`
+
+| 选项                   | 类型                                       | 说明                                                                                   |
+| :--------------------- | :----------------------------------------- | :------------------------------------------------------------------------------------- |
+| `schema`               | `LibraryJSONSchema`                        | 必填的 OpenUI 组件 schema，通常来自 `library.toJSONSchema()`                           |
+| `rootName`             | `string`                                   | 组件库期望的根组件名                                                                   |
+| `functions`            | `Record<string, function \| registration>` | 传入的 `callRendererFunction` 消息可以调用的渲染器函数                                 |
+| `rendererCapabilities` | `RendererCapabilities`                     | 在外发元数据中声明的目录 ID 和可选内联目录                                            |
+| `onMessage`            | `(message, metadata) => void`              | 接收由动作、函数和协议错误发出的渲染器到智能体消息                                     |
+| `now`                  | `() => Date`                               | 可选的时钟覆盖，便于在测试中得到确定性的动作时间戳                                     |
+| `createId`             | `() => string`                             | 渲染器发起智能体函数调用时可选的 ID 生成器                                             |
+
+schema 与被渲染的组件库必须描述相同的组件。`catalogId` 是协议标识符兼能力检查；客户端不会根据该 ID 下载目录或选择组件库。
+
+## 处理智能体消息
+
+按到达顺序把解码后的智能体到渲染器消息传给 `process()`：
+
+```ts
+await client.process({
+  version: "v1.0",
+  createSurface: {
+    surfaceId: "main",
+    catalogId: "com.example:openui",
+    sendDataModel: true,
+    dataModel: {
+      user: { name: "Alice" },
+    },
+  },
+});
+
+await client.process({
+  version: "v1.0",
+  updateComponents: {
+    surfaceId: "main",
+    components: ["root = Stack([greeting])", 'greeting = TextContent("Hello, " + $user.name)'],
+  },
+});
+```
+
+`process(input)` 会在运行时校验信封并返回：
+
+```ts
+interface ProcessResult {
+  ok: boolean;
+  outbound: RendererToAgentMessage[];
+  issues?: Array<{ path: string; message: string }>;
+}
+```
+
+`outbound` 包含处理该输入期间发出的消息。这些消息同样会送达 `onMessage` 和 `subscribeMessages()` 监听器。宿主可以任选一种机制，但应避免把同一条外发消息发送两次。
+
+## 组件更新
+
+每个 `components` 条目是一条 OpenUI Lang 语句或多行语句块。更新按语句 ID 合并：
+
+```json
+{
+  "version": "v1.0",
+  "updateComponents": {
+    "surfaceId": "main",
+    "components": ["status = Badge(\"Saving\")"]
+  }
+}
+```
+
+- 新 ID 添加一条语句。
+- 已有 ID 替换其先前的语句，但位置不变。
+- `statementId = null` 移除该语句。
+- `root` 始终是 surface 根。
+- 语句可能在从 `root` 尚不可达时就已到达；客户端会保留它们，以便后续补丁将其挂载。
+- 条目按数组顺序应用，因此同一 ID 后到的条目生效。
+
+例如：
+
+```ts
+await client.process({
+  version: "v1.0",
+  updateComponents: {
+    surfaceId: "main",
+    components: [
+      'status = Badge("Saved")', // replace status
+      "oldHelpText = null", // remove oldHelpText
+    ],
+  },
+});
+```
+
+### 流式生成组件
+
+`updateComponents` 消息是语句补丁，不是原始的文本增量事件。当 LLM 正在生成 OpenUI Lang 时，保留当前累积的语句或语句块，并在同一语句 ID 下发送替换内容：
+
+```ts
+for await (const sourceSoFar of generateOpenUILang()) {
+  await client.process({
+    version: "v1.0",
+    updateComponents: {
+      surfaceId: "main",
+      components: [sourceSoFar],
+    },
+  });
+}
+```
+
+要实现真正的渐进式渲染：
+
+- surface 一旦确定就发送 `createSurface`。
+- 模型输出一到达就转发补丁，而不是缓冲完整生成结果。
+- 对某个 ID 发送累积的源码，而不只是最新的 token 增量。这样语句替换才能产生连贯的 surface 快照。
+- 直接流式输出原始 OpenUI Lang，不要包 Markdown 代码围栏。围栏块要等到闭合围栏到达才能被解读。
+- 回合进行期间设置 React 适配器的 `isStreaming` prop。底层 OpenUI 渲染器就能渲染可用的前缀并容忍末尾不完整的语法。
+- 只有在最后一个补丁处理完毕后才标记流式结束。
+
+传输边界与 Lang 语句边界不必一致，但每次 `client.process()` 调用都必须收到一个合法的 A2UI JSON 信封。
+
+## Surface 状态
+
+读取或订阅框架中立的 surface store：
+
+```ts
+const unsubscribe = client.subscribe(() => {
+  const surface = client.getSurface("main");
+  console.log(surface?.source, surface?.dataModel, surface?.revision);
+});
+
+const allSurfaces = client.getSurfaces();
+
+unsubscribe();
+```
+
+每个快照的结构如下：
+
+```ts
+interface SurfaceSnapshot {
+  surfaceId: string;
+  catalogId?: string;
+  metadata?: A2UIMessageMetadata;
+  sendDataModel: boolean;
+  source: string;
+  dataModel: JsonObject;
+  parseResult: ParseResult | null;
+  errors: OpenUIError[];
+  revision: number;
+}
+```
+
+`source` 是合并后的 OpenUI Lang 文档。`parseResult` 和 `errors` 来自 `@openuidev/lang-core`。`revision` 在任何 surface 变化时递增，适合外部 store 订阅使用。
+
+## 数据模型更新
+
+`updateDataModel` 对一个 surface 应用 JSON Pointer 补丁：
+
+```ts
+await client.process({
+  version: "v1.0",
+  updateDataModel: {
+    surfaceId: "main",
+    path: "/user/name",
+    value: "Bob",
+  },
+});
+```
+
+数据模型始终是对象。更新行为如下：
+
+| 输入                           | 结果                                                               |
+| :----------------------------- | :----------------------------------------------------------------- |
+| 缺少 `path`、`""` 或 `"/"`     | 替换根对象                                                         |
+| 嵌套对象路径                   | 按需创建缺失的对象或数组容器                                       |
+| 属性路径上的 `null`            | 删除该属性                                                         |
+| 数组索引上的 `null`            | 以 `splice` 语义移除该项                                           |
+| 根上的 `null`                  | 把模型重置为 `{}`                                                  |
+| 根上是原始值或数组             | 产生校验错误，因为根必须保持为对象                                 |
+
+OpenUI Lang 绑定使用相同的顶层键。形如 `{ user: { name: "Bob" } }` 的数据模型值会以 `$user` 暴露给 Lang，因此 `$user.name` 解析为 `"Bob"`。
+
+React 适配器还会把表单状态同步回 surface 数据模型。构建其他适配器时可直接使用框架中立的方法：
+
+```ts
+client.updateSurfaceFromOpenUIState("main", openUIState);
+```
+
+## 在 React 中渲染 surface
+
+从可选的 React 入口导入渲染器：
+
+```tsx
+import { A2UIRenderer } from "@openuidev/a2ui/react";
+import { openuiLibrary } from "@openuidev/react-ui";
+
+export function Surface({ isStreaming }: { isStreaming: boolean }) {
+  return (
+    <A2UIRenderer
+      client={client}
+      surfaceId="main"
+      library={openuiLibrary}
+      isStreaming={isStreaming}
+      onError={(errors) => console.error(errors)}
+    />
+  );
+}
+```
+
+该组件用 `useSyncExternalStore` 订阅客户端，读取所请求的 surface，并把合并后的源码和数据模型传给 `@openuidev/react-lang` 渲染器。在该 surface 存在之前返回 `null`。
+
+### `A2UIRendererProps`
+
+| Prop            | 类型                            | 说明                                                                                      |
+| :-------------- | :------------------------------ | :---------------------------------------------------------------------------------------- |
+| `client`        | `A2UIClient`                    | 必填的协议客户端                                                                          |
+| `surfaceId`     | `string`                        | 要订阅并渲染的 surface                                                                    |
+| `library`       | `Library`                       | 与传给客户端的 schema 匹配的 React 组件库                                                 |
+| `isStreaming`   | `boolean`                       | 外层传输是否仍在投递当前智能体回合                                                        |
+| `mapAction`     | `(event, surface) => options`   | 把 OpenUI 动作映射为 A2UI 的名称、来源组件、用户消息、上下文与元数据                      |
+| `onAction`      | `(event, surface) => void`      | 在内置处理之后观察动作                                                                    |
+| `onOpenUrl`     | `(url, event, surface) => void` | 处理 `@OpenUrl`；在浏览器中默认为安全的 `window.open`                                     |
+| `onStateUpdate` | `(state, surface) => void`      | 在 OpenUI 状态合并进 A2UI 数据模型后观察它                                                |
+| `onParseResult` | `(result) => void`              | 接收 OpenUI Lang 解析结果                                                                 |
+| `onError`       | `(errors) => void`              | 接收 OpenUI 解析器/运行时错误                                                             |
+| `formStateKeys` | `readonly string[]`             | 添加额外的顶层数据模型键，用于给表单命名空间注水                                          |
+| `toolProvider`  | `RendererProps["toolProvider"]` | 覆盖 OpenUI Lang `Query()` 与 `Mutation()` 调用的默认 A2UI 路由                           |
+| `children`      | `React.ReactNode`               | 可选的渲染器 slot 组合；省略时使用默认的内容、加载与错误视图                              |
+
+`@OpenUrl` 在本地处理，不会作为 A2UI 动作发出。其他 OpenUI 动作会自动转换为 A2UI 动作。
+
+没有提供 `toolProvider` 时，适配器会用 `callAgentFunction` 把 OpenUI Lang 的 `Query()` 与 `Mutation()` 调用路由给智能体。传入 `toolProvider` 则改为在本地执行这些调用。客户端的 `functions` 选项处理相反方向：智能体发来的 `callRendererFunction` 消息。
+
+## 动作
+
+可以从任意渲染器适配器直接派发动作：
+
+```ts
+client.dispatchAction({
+  surfaceId: "main",
+  sourceComponentId: "saveButton",
+  name: "save",
+  context: { section: "profile" },
+});
+```
+
+这会通过 `onMessage` 发出一条 A2UI 渲染器到智能体消息：
+
+```json
+{
+  "version": "v1.0",
+  "action": {
+    "name": "save",
+    "surfaceId": "main",
+    "sourceComponentId": "saveButton",
+    "timestamp": "2026-01-01T12:00:00.000Z",
+    "context": { "section": "profile" }
+  }
+}
+```
+
+React 适配器会替你调用 `dispatchOpenUIAction()`。默认情况下，它以 OpenUI 动作类型作为 `name`，把人类可读的消息作为 `userMessage` 转发，把动作参数和表单状态放进 `context`，并以 `"root"` 作为来源组件。当你的智能体期望更具体的组件 ID 或领域动作名时，可以自定义该映射：
+
+```tsx
+<A2UIRenderer
+  client={client}
+  surfaceId="main"
+  library={openuiLibrary}
+  mapAction={(event) => ({
+    name: event.type === "continue_conversation" ? "submit" : event.type,
+    sourceComponentId: "profileForm",
+    context: { origin: "settings" },
+  })}
+/>
+```
+
+## 智能体函数
+
+当渲染器需要来自智能体侧函数的关联结果时，使用 `callAgentFunction()`：
+
+```ts
+const response = client.callAgentFunction({
+  surfaceId: "main",
+  call: "saveProfile",
+  args: { section: "profile" },
+});
+```
+
+客户端发出当前的渲染器到智能体信封：
+
+```json
+{
+  "version": "v1.0",
+  "callAgentFunction": {
+    "surfaceId": "main",
+    "functionCallId": "generated-call-id",
+    "callFunction": {
+      "call": "saveProfile",
+      "args": { "section": "profile" }
+    }
+  }
+}
+```
+
+把匹配的智能体响应回传给客户端：
+
+```ts
+await client.process({
+  version: "v1.0",
+  agentFunctionResponse: {
+    functionCallId: "generated-call-id",
+    value: { saved: true },
+  },
+});
+
+await response; // { saved: true }
+```
+
+`agentFunctionResponse.error` 会让 promise 以 `A2UIFunctionError` 拒绝。在没有提供本地 `toolProvider` 时，React 适配器对 OpenUI Lang 的 `Query()` 与 `Mutation()` 调用也走同一路径。
+
+## 渲染器函数
+
+注册智能体可能要求渲染器执行的函数：
+
+```ts
+const client = createA2UIClient({
+  schema: openuiLibrary.toJSONSchema(),
+  functions: {
+    getLocation: {
+      catalogId: "com.example:functions",
+      allowedCallers: "agentOnly",
+      async handler() {
+        return { latitude: 37.7749, longitude: -122.4194 };
+      },
+    },
+  },
+  onMessage(message, metadata) {
+    transport.send({ message, metadata });
+  },
+});
+```
+
+传入的调用：
+
+```json
+{
+  "version": "v1.0",
+  "callRendererFunction": {
+    "functionCallId": "call-1",
+    "callFunction": {
+      "call": "getLocation",
+      "catalogId": "com.example:functions",
+      "args": {}
+    }
+  }
+}
+```
+
+客户端总会发出一个关联的结果：
+
+```json
+{
+  "version": "v1.0",
+  "rendererFunctionResponse": {
+    "functionCallId": "call-1",
+    "value": { "latitude": 37.7749, "longitude": -122.4194 }
+  }
+}
+```
+
+注册支持 `"rendererOnly"`、`"agentOnly"` 和 `"rendererOrAgent"`。对象注册默认为 `"rendererOnly"`，因此对可被智能体调用的函数，请显式设置 `allowedCallers` 和 `catalogId`。直接传函数值是仅限渲染器的简写形式，永远不会被传入的智能体消息调用。
+
+未知函数、被禁止的调用和处理器失败都会产生以 `functionCallId` 关联的协议错误消息。
+
+## 能力与渲染器元数据
+
+创建客户端时配置能力：
+
+```ts
+const client = createA2UIClient({
+  schema,
+  rendererCapabilities: {
+    "v1.0": {
+      supportedCatalogIds: ["com.example:openui"],
+      inlineCatalogs: [],
+    },
+  },
+});
+```
+
+如果渲染器声明了至少一个目录 ID，`createSurface` 会拒绝不受支持的 `catalogId`。本包不会自动协商或安装组件库；你的智能体和渲染器必须配置相同的 OpenUI Lang 组件 schema。
+
+当 surface 设置 `sendDataModel: true` 时，`getRendererMetadata()` 会包含其当前数据模型：
+
+```ts
+const metadata = client.getRendererMetadata();
+// {
+//   a2uiRendererCapabilities: { ... },
+//   a2uiRendererDataModel: {
+//     version: "v1.0",
+//     surfaces: { main: { ... } }
+//   }
+// }
+```
+
+元数据作为第二个参数提供给 `onMessage` 和消息订阅者。由你的传输层决定把它附加到模型请求、智能体上下文，还是其他协议特定位置。
+
+## 运行时校验与 TypeScript 类型
+
+Zod 是运行时校验和推断 TypeScript 类型的唯一事实来源。
+
+```ts
+import {
+  agentToRendererMessageSchema,
+  rendererToAgentMessageSchema,
+  validateAgentToRendererMessage,
+  type AgentToRendererMessage,
+  type RendererToAgentMessage,
+} from "@openuidev/a2ui";
+
+const result = agentToRendererMessageSchema.safeParse(input);
+const validated = validateAgentToRendererMessage(input);
+```
+
+本包为每种消息和共享协议结构（包括能力与渲染器数据模型元数据）导出运行时 Zod schema。公开的 TypeScript 消息类型由这些定义推断而来，运行时行为与静态类型保持一致，无需维护第二套 schema 格式。
+
+## 客户端 API
+
+| 方法                                               | 说明                                                                    |
+| :------------------------------------------------- | :---------------------------------------------------------------------- |
+| `process(input)`                                   | 校验并应用一条智能体到渲染器消息                                        |
+| `getSurface(surfaceId)`                            | 返回一个 surface 快照，或 `undefined`                                   |
+| `getSurfaces()`                                    | 返回当前全部 surface 快照                                               |
+| `subscribe(listener)`                              | 订阅 surface store 变化并返回取消订阅函数                               |
+| `subscribeMessages(listener)`                      | 订阅发出的渲染器到智能体消息及元数据                                    |
+| `dispatchAction(input)`                            | 发出一个 A2UI 动作                                                      |
+| `dispatchOpenUIAction(surfaceId, event, options?)` | 把 OpenUI 动作事件转换为 A2UI 动作                                      |
+| `callAgentFunction(input)`                         | 发出 `callAgentFunction` 并返回其关联响应的 promise                     |
+| `updateSurfaceFromOpenUIState(surfaceId, state)`   | 把 OpenUI 绑定和表单状态合并进 surface 数据模型                         |
+| `getRendererDataModel()`                           | 以 A2UI 渲染器数据模型格式返回已加入的 surface 模型                     |
+| `getRendererMetadata()`                            | 返回已配置的能力与已加入的数据模型元数据                                |
+| `dispose()`                                        | 拒绝待处理函数调用、清空 surface 并移除监听器                           |
+
+## 错误与清理
+
+格式错误的信封会在改动状态之前被拒绝。当非法输入能确定某个 surface 或函数调用时，客户端还会发出一条与之关联的 A2UI 错误消息。OpenUI Lang 校验错误会存储在 surface 上，并以 `VALIDATION_FAILED` 消息发出。
+
+不再需要客户端时调用 `dispose()`：
+
+```ts
+client.dispose();
+```
+
+删除 surface 或销毁客户端时，该 surface 上待处理的智能体函数 promise 会以 `A2UIFunctionError` 拒绝。
+
+## 兼容性说明
+
+- 本包目前处于实验阶段，实现的是上文描述的 v1.0 消息子集。
+- 它与期望 `components` 中是 A2UI JSON 组件对象的渲染器在线路上不兼容；双方必须一致认同数组内容是 OpenUI Lang。
+- 协议客户端与框架无关。只有 `@openuidev/a2ui/react` 需要 React 和 `@openuidev/react-lang`。
+- 协议不定义你的传输方式。请保持每个 surface 的消息顺序，并把完整的 JSON 信封传给 `process()`。
+- 智能体和渲染器必须使用相同的 OpenUI 组件库/schema。

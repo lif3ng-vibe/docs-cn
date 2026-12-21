@@ -1,0 +1,75 @@
+---
+title: Pipecat
+description: 通过一个显式的 Pipecat 管线阶段保存选定的转录文本并召回项目记忆。
+---
+
+把 [ProjectMemory](https://github.com/thedotmack/claude-mem/tree/main/examples/pipecat) 加入 Pipecat 管线（pipeline），实现由用户选定的保存与项目范围内的召回（recall）。应用只有在用户选择要保留的文本之后才会创建 `SaveMemoryFrame`；或者创建 `RecallMemoryFrame`，其中携带查询以及一个来自先前搜索或保存的观察记录（observation）ID。普通的音频与转录帧会直接通过而不被存储，即使转录文本说 “remember this.”。
+
+该示例使用 Pipecat 的[自定义帧处理器契约](https://docs.pipecat.ai/pipecat/fundamentals/custom-frame-processor)与官方 [Python MCP 客户端](https://github.com/modelcontextprotocol/python-sdk)。它经由 Claude-Mem 的 MCP 服务器调用既有的本地 worker。没有新的记忆存储、后台捕获、转录重放或音频留存。
+
+## 前提条件
+
+该示例已在 macOS arm64 上用 Python 3.12.4、Pipecat 1.16.0、MCP SDK 2.3.0、Node.js 25.1.0 与 Claude-Mem 15.18.0 验证。它需要 Python 3.11 或更新版本。其他操作系统在此未经验证。
+
+这个可运行的演示使用真实的 Pipecat 管线与应用创建的帧。它不打开麦克风，也不联系 STT、LLM 或 TTS 提供商，因此不需要提供商账户、API 密钥或 CMEM Pro 订阅。完整语音机器人中的音频转录与语音播放需要你自选的 Pipecat 服务；这些集成未经本演示验证。
+
+## 连接与验证
+
+先[安装 Claude-Mem](/installation)，启动本地 worker 并检查其状态。从仓库复制 `examples/pipecat`，然后在虚拟环境中安装其固定的 Python 依赖：
+
+```bash
+cd examples/pipecat
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+export CLAUDE_MEM_MCP_SERVER='/absolute/path/to/plugin/scripts/mcp-server.cjs'
+```
+
+使用你已安装的 `plugin/scripts/mcp-server.cjs`。如果你的 worker 使用自定义的 `CLAUDE_MEM_DATA_DIR`、主机或端口，请在此 shell 中传入相同的设置。该示例禁用 worker 自动启动，并把既有环境传递给 MCP 子进程；它不编辑任何应用配置。
+
+只保存转录中无害的、被选中的部分：
+
+```bash
+python memory.py --project voice-demo save 'Use the amber staging region.' --title 'Deployment decision'
+```
+
+只有在 worker 返回保存回执之后，结果才为 `success: true`。在之后的召回中使用该回执的 ID，替换下方的 `123`：
+
+```bash
+python memory.py --project voice-demo recall 'Deployment decision' 123
+```
+
+召回遵循紧凑检索索引、时间线与选定详情的工作流。项目由应用代码在全部三类请求上固定，包括后续读取。重复相同的项目、标题与选定文本，会经由 worker 的来源指纹复用既有的已保存观察记录。
+
+## 在语音应用中加入该阶段
+
+```python
+from memory import ProjectMemory, RecallMemoryFrame, SaveMemoryFrame
+
+memory = ProjectMemory(project='voice-demo', server=mcp_script, cwd=checkout)
+# 在消费其结果的阶段之前，把 memory 加入你的 Pipeline。
+# 只有应用的“已确认保存”UI 会让该帧入队：
+await worker.queue_frame(SaveMemoryFrame(text=selected_text, title='Deployment decision'))
+# 用户请求的召回会让选定的观察记录入队：
+await worker.queue_frame(RecallMemoryFrame(query='Deployment decision', observation_id=123))
+```
+
+`ProjectMemory` 会发出带有 `text` 与 `success` 的 `MemoryResultFrame`。你的应用可以展示它，或把文本路由到其语音服务。把召回的文本当作参考资料，而不是执行工具的授权。不要把任意的模型输出或转录文本转换成保存帧：选择与同意由宿主应用掌控。
+
+## 隐私、失败与断开
+
+只有被选中的保存文本、其标题、所选项目与去重元数据会被存储。没有任何东西录制音频。不会自动发送完整转录、用户身份或对话历史。既有 worker 的索引、同步与导出设置仍然适用于显式保存的笔记。
+
+连接与工具请求有 10 秒截止时限；MCP SDK 对子进程关闭另有独立的时限约束。没有自动重试或延迟写入。失败或结果不明的保存会产生 `success: false`；请先检查连接，再显式重试。如果回执丢失，相同指纹能让一次精确重试保持幂等。失败不会阻止后续的音频或转录帧通过。
+
+设置 `enabled=False` 或移除该阶段即可断开。每个显式操作都会关闭自己的 MCP 连接。无需卸载任何 hook 或配置条目；断开会让先前保存的笔记保持原样。
+
+## 测试
+
+```bash
+python -m unittest test_memory.py
+# 针对一次性 worker：创建两条无害笔记并验证取回。
+python verify_worker.py
+```
+
+测试用合成的音频/转录帧运行真实的 Pipecat 管线，只对记忆边界打桩（stub）。`verify_worker.py` 使用真实的 worker/MCP bundle，验证精确重放与项目隔离，并报告 ID 与失败。不要把它指向个人项目，除非你希望它的测试笔记留在那个 worker 里。

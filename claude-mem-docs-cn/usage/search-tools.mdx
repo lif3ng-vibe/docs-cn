@@ -1,11 +1,11 @@
 ---
-title: "记忆检索"
+title: "智能记忆检索"
 description: "用 MCP 工具检索你的项目历史"
 ---
 
-# 使用 MCP 工具检索记忆
+# 智能检索（默认）
 
-claude-mem 通过 **4 个 MCP 工具** 提供跨会话的持久记忆，并遵循一套省 token 的 **三层工作流模式**。
+默认使用智能检索（Smart search）：最早的 `mem-search` 技能遵循一套省 token 的**三步工作流**。智能体（agent）在每一步都先审视结果，再决定接下来读什么。不存在自动（auto）或引导（guided）模式。
 
 ## 概览
 
@@ -15,7 +15,7 @@ claude-mem 不把历史数据一次性全部拉出来（那样开销很大），
 2. **时间线（Timeline）** → 查看感兴趣的结果前后的上下文
 3. **获取观察记录（Get Observations）** → 只对筛选出的 ID 拉取完整详情
 
-相比传统 RAG 方案，这样可**节省约 10 倍 token**。
+这样做读取的是每条约 50-100 token 的索引行，只对筛选出的 ID 拉取每条约 500-1,000 token 的完整记录。一行索引大约是完整记录的十分之一：筛选决定的是你拉取多少条记录，而不是单条记录的大小；总量里还包括时间线与所选详情。这是一个体积比例，并不是实测的召回率或端到端节省（[#4138](https://github.com/thedotmack/claude-mem/issues/4138)）。
 
 ## 三层工作流
 
@@ -74,6 +74,16 @@ get_observations(ids=[123, 456, 789])
 - 拉取详情：1,500 token（3 条观察记录）
 - **总计：3,000 token，100% 相关**
 
+## 朴素检索（可选）
+
+**不对结果做推理。快，但浅。要可靠的召回请用智能检索**。
+
+```
+dumb_search(query="authentication token expiry", project="my-project")
+```
+
+朴素检索是一次单次调用的查询，按标题中出现的词来匹配挑选记录。同一个带重音的词，不同的 Unicode 拼写可以互相匹配；标题按保存时的原样展示，不同的重音形式仍然彼此区分。它可能漏掉相关记录，也不会调和相互矛盾的证据。需要完整的三步审视流程，请用智能检索。
+
 ## 可用工具
 
 ### `important_workflow`：工作流文档
@@ -114,6 +124,9 @@ search(query="database migration", type="bugfix", limit=5, orderBy="date_desc")
 - `depth_before` - 锚点之前的观察记录条数（默认 3）
 - `depth_after` - 锚点之后的观察记录条数（默认 3）
 - `project` - 按项目名筛选
+- `projects` - 显式指定项目范围（数组或逗号分隔的项目名，worker 运行时）
+
+在 worker 运行时中，如果没有提供项目范围，观察记录或会话摘要锚点会把周边的观察记录、摘要与提示词（prompt）限定在锚点所属的项目内，包括其合并进来的别名；查询模式则使用被命中的观察记录所属的项目。显式指定的范围优先级更高，包括 MCP server 提供的 checkout 范围；想跨特定项目获取上下文，请传入 `projects`。仅含时间戳的锚点无法确定所属项目，因此在你手动提供范围之前，它会保持不限定范围的状态。
 
 **返回**：按时间排列的列表，展示之前/期间/之后发生了什么
 
@@ -171,8 +184,11 @@ get_observations(ids=[123, 456, 789, 1011])
 第 1 步：search(query="authentication", type="decision", limit=5)
   → 找出决策类观察记录
 
-第 2 步：get_observations(ids=[<relevant_ids>])
-  → 拿到完整的决策理由、权衡与事实
+第 2 步：timeline(anchor=<relevant_id>, depth_before=3, depth_after=3)
+  → 复盘决策的前因与后续
+
+第 3 步：get_observations(ids=[<selected_ids>])
+  → 研读所选决策的理由、权衡与事实
 ```
 
 ### 代码考古
@@ -213,8 +229,11 @@ get_observations(ids=[123, 456, 789, 1011])
 第 1 步：search(type="refactor", limit=10, orderBy="date_desc")
   → 近期的重构工作
 
-第 2 步：get_observations(ids=[<interesting_ids>])
-  → 研读其中用到的模式与方法
+第 2 步：timeline(anchor=<interesting_id>, depth_before=3, depth_after=3)
+  → 挑选记录之前，先看看周边的改动
+
+第 3 步：get_observations(ids=[<selected_ids>])
+  → 研读所选的模式与方法
 ```
 
 ### 上下文恢复
@@ -234,7 +253,7 @@ get_observations(ids=[123, 456, 789, 1011])
 
 ## 查询如何匹配
 
-当向量索引（Chroma）在运行时，`search` 会先**按语义**匹配你的查询，所以请用大白话描述你想找什么，例如 `query="why the worker failed to start after the upgrade"`。关键词匹配负责补齐语义匹配没有覆盖到的记录类别；而当向量索引关闭或不可用时，就完全由关键词匹配来作答。
+当语义检索（search by meaning）可用时，`search` 会把语义匹配与关键词匹配结合起来。请用大白话描述你想找什么，例如 `query="why the worker failed to start after the upgrade"`。当语义检索关闭或不可用时，就只靠关键词匹配来作答。
 
 对观察记录与会话摘要而言，关键词匹配把查询当作普通词语处理，没有任何运算符：
 
@@ -261,7 +280,7 @@ query="security NOT deprecated"  # 三个词全部出现，包括 "not"：没有
 2. **limit 取小值** - 从 3-5 条起步，不够再增加
 3. **先过滤再拉取** - 用 type、date、project 过滤
 4. **批量调用 get_observations** - 多个 ID 永远合并为一次调用
-5. **策略性使用 timeline** - 只在需要叙事脉络时才取上下文
+5. **拉详情前先看 timeline** - 在挑选完整记录之前，先审视相关结果周围的上下文
 
 ### Token 成本估算
 
@@ -286,10 +305,14 @@ search(query="bug fix", limit=20)
 
 # 浏览 ID，挑出 3 条相关的观察记录
 
+# 查看周边上下文：约 300-600 token
+timeline(anchor=12, depth_before=1, depth_after=1)
+# 浏览时间线，只保留相关的 ID
+
 # 只拉取相关条目：约 1,500-3,000 token
 get_observations(ids=[5, 12, 18])
 
-# 总计：2,500-4,000 token（对比 10,000-20,000）
+# 总计：约 2,800-4,600 token（对比 10,000-20,000）
 ```
 
 ## 进阶筛选
@@ -382,10 +405,13 @@ search(query="refactor", limit=10, offset=20)
 
 **解决：**
 ```
-# 确认这些 ID 存在
-search(query="<related-search>")
+# 确认这些 ID 存在于目标项目中
+search(query="<related-search>", project="correct-project-name")
 
-# 使用正确的项目筛选
+# 查看该次检索返回的某个 ID 周边的上下文
+timeline(anchor=<returned_id>, project="correct-project-name")
+
+# 只读取核实过且相关的 ID
 get_observations(ids=[123, 456], project="correct-project-name")
 ```
 
@@ -401,9 +427,11 @@ get_observations(ids=[123, 456], project="correct-project-name")
 
 # 改成这样做：
 search(query="<your-query>", limit=50)  # 约 2,500-5,000 token
-# 浏览索引，挑出 5 条相关的观察记录
+# 浏览索引，并查看某条相关结果周边的上下文
+timeline(anchor=<relevant_id>, depth_before=2, depth_after=2)
+# 看过上下文之后，再挑出所需的 5 条观察记录
 get_observations(ids=[<5-most-relevant>])  # 约 2,500-5,000 token
-# 总计：5,000-10,000 token（节省 50-80%）
+# 只加上挑选这些详情所需的时间线上下文
 ```
 
 ### 检索性能
@@ -419,14 +447,14 @@ get_observations(ids=[<5-most-relevant>])  # 约 2,500-5,000 token
 1. **先索引，后详情** - 始终先用 search 摸清有哪些内容
 2. **先过滤再拉取** - 用搜索参数收窄结果范围
 3. **批量取 ID** - 多个 ID 合并进一次 get_observations 调用
-4. **用 timeline 补上下文** - 需要叙事脉络时，timeline 能讲出完整故事
+4. **拉详情前先用 timeline** - 在挑选完整记录之前，先检查周边事件与后来的修正
 5. **查询要具体** - 查询越具体，相关性越好
 6. **limit 先取小值** - 从 3-5 条起步，需要时再扩大
 7. **深读前先浏览** - 拉取完整详情前，先看看索引
 
 ## 技术细节
 
-**架构**：MCP 工具是本地 worker HTTP API 的薄封装。MCP server 把工具调用翻译成发给 worker 服务的 HTTP 请求；业务逻辑、数据库查询和 Chroma 向量检索全部由 worker 服务承担。
+**架构**：MCP 工具是本地 worker HTTP API 的薄封装。MCP server 把工具调用翻译成发给 worker 服务的 HTTP 请求；业务逻辑、数据库查询和本地向量检索全部由 worker 服务承担。
 
 **MCP server**：位于 `~/.claude/plugins/marketplaces/thedotmack/plugin/scripts/mcp-server.cjs`
 
@@ -434,7 +462,7 @@ get_observations(ids=[<5-most-relevant>])  # 约 2,500-5,000 token
 
 **数据库**：`~/.claude-mem/claude-mem.db` 上的 SQLite FTS5 全文检索
 
-**向量检索**：基于 Chroma 嵌入的语义搜索（底层实现）
+**向量检索**：本地嵌入存储在 SQLite 中（底层实现）
 
 ## 后续步骤
 

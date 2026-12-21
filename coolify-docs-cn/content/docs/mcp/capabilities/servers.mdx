@@ -13,5 +13,20 @@ description: 使用 Coolify MCP 查看服务器、目标（Destination）、域�
 | `get_server_resources` | 列出某个服务器上定义的资源。 |
 | `list_destinations` | 列出 Docker 目标（Destination）；可按服务器筛选。 |
 | `get_destination` | 按 UUID 查看单个 Docker 目标（Destination）。 |
+| `get_server_metrics` | 返回 Sentinel 指标：CPU、内存、磁盘、负载与网络。通过 `minutes` 设置时间范围：默认 `60`，最大 `43200`。服务器上必须已启用指标。 |
 
 如需数量统计和服务器健康状态提示，请先使用 `get_infrastructure_overview`。
+
+## 管理服务器
+
+| 工具 | 操作 |
+| :--- | :--- |
+| `manage_server` | 创建（`create`）、更新（`update`）与校验（`validate`）需要 `write`；删除（`delete`）需要 `delete` 且需 confirm。更改 `proxy_type`、以 `force` 或 `delete_from_provider` 删除、以及带 `install` 进行校验时，还需要 `deploy`。 |
+| `manage_proxy` | 读取（`get`）需要 `read`；更新（`update`）需要 `write` 且需 confirm；`set_configuration` 需要 `write` 和 `deploy` 且需 confirm；重启（`restart`）需要 `deploy` 且需 confirm。 |
+| `docker_cleanup` | 查看（`get`、`executions`）需要 `read`；更新（`update`）需要 `write`；运行（`run`）需要 `write` 和 `deploy` 且需 confirm。 |
+| `manage_destination` | 创建（`create`）与更新（`update`）需要 `write`；删除（`delete`）需要 `delete` 且需 confirm。 |
+| `manage_private_key` | 列出（`list`）与查看（`get`）需要 `read`；创建（`create`）与更新（`update`）需要 `write`；删除（`delete`）需要 `delete` 且需 confirm。私钥内容永远不会返回。 |
+| `manage_registry` | 列出（`list`）需要 `read:sensitive`；登录（`create`）与检查（`check`）需要 `write` 和 `deploy`；登出（`delete`）需要 `delete` 且需 confirm。 |
+| `cloud_provider` | 列出令牌（`list_tokens`）、查看令牌（`get_token`）与查看目录（`catalog`）需要 `read`；创建令牌（`create_token`）、更新令牌（`update_token`）与校验令牌（`validate_token`）需要 `write`；创建服务器（`provision_server`）需要 `write` 且需 confirm；删除令牌（`delete_token`）需要 `delete` 且需 confirm。 |
+
+标记为 **confirm** 的操作需要 `confirm=true`。客户端发送前请先询问用户。`provision_server` 会在云服务商处创建一台付费服务器。

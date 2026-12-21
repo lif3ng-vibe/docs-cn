@@ -1,0 +1,87 @@
+---
+title: 生产环境中的 OpenUI
+description: 跟踪生成失败、修复无效的 OpenUI Lang，让模型请求在生产环境中持续可用。
+---
+
+import { GatewayReliabilityVisualization } from "@/components/gateway-reliability-visualization";
+
+在生产环境中可靠地运行生成式 UI，不只是让界面成功渲染一次。模型可能使用未知组件、提供无效属性、留下未解析的引用，或在响应完成前中断。模型服务商（Model Provider）的故障也可能打断生成过程。
+
+在我们的[**可靠性基准测试**](/blog/generative-ui-benchmark)中，OpenUI 在所有受测框架中取得了最高的整体结构有效性，白屏次数也最少，但没有一个框架能做到零错误。
+
+生产应用需要跟踪这些失败、修复无效输出并从服务商中断中恢复的手段。OpenUI 提供以下工具：
+
+<Cards>
+  <Card title="Gateway" href="/docs/gateway">
+    生成式 UI 领域的 OpenRouter。跨服务商访问模型，自动回退，并在流式传输过程中修正无效的 OpenUI Lang。
+  </Card>
+  <Card title="Autofix" href="/docs/autofix">
+    修复无效的 OpenUI Lang，同时保留你现有的模型服务商和推理配置。
+  </Card>
+  <Card title="Reliability Monitoring" href="/docs/reliability">
+    跟踪生成失败，排查受影响的界面，识别反复出现的错误。
+  </Card>
+</Cards>
+
+## Gateway
+
+OpenUI Gateway 提供统一的 API，通过单一端点访问各家服务商的模型。它位于你的应用与 LLM 之间，校验生成的 OpenUI Lang，并在响应流式传输到你的应用时修复错误。它还提供自动的服务商回退。
+
+<GatewayReliabilityVisualization />
+
+将 OpenUI Gateway 集成到你现有的后端技术栈，包括 LangGraph、Vercel AI SDK 或 OpenAI SDK。Gateway 提供与 OpenAI 兼容的 Chat Completions 和 Responses API：
+
+<Tabs items={["Chat Completions", "Responses API"]}>
+  <Tab value="Chat Completions">
+    ```ts title="server.ts"
+    import OpenAI from "openai";
+
+    const gateway = new OpenAI({
+      apiKey: process.env.THESYS_API_KEY,
+      baseURL: "https://api.thesys.dev/v1",
+    });
+
+    const completion = await gateway.chat.completions.create({
+      model: "openai/gpt-5",
+      messages: [
+        { role: "user", content: "Compare quarterly revenue by region." },
+      ],
+      stream: true,
+    });
+    ```
+
+  </Tab>
+  <Tab value="Responses API">
+    ```ts title="server.ts"
+    import OpenAI from "openai";
+
+    const gateway = new OpenAI({
+      apiKey: process.env.THESYS_API_KEY,
+      baseURL: "https://api.thesys.dev/v1",
+    });
+
+    const response = await gateway.responses.create({
+      model: "openai/gpt-5",
+      input: "Compare quarterly revenue by region.",
+      stream: true,
+    });
+    ```
+
+  </Tab>
+</Tabs>
+
+更多内容参见 [OpenUI Gateway 文档](/docs/gateway)。
+
+## Autofix
+
+直接调用模型服务商时，无效的 OpenUI Lang 会不加任何修正地进入你的应用。Autofix API 可以修复它，同时保留你现有的推理配置。生成完成后，先用 OpenUI Lang 解析器校验输出；如果校验失败，把生成结果、组件规范和会话上下文发送给 Autofix，它会返回修正后的 OpenUI Lang。
+
+更多内容参见 [Autofix 文档](/docs/autofix)。
+
+## Reliability Monitoring
+
+修复错误能让界面继续工作，但不会告诉你失败的原因。Reliability Monitoring 会跟踪生成的界面失败频率以及哪些错误反复出现，并提供修复思路。检查受影响的 OpenUI Lang 找到根本原因，然后改进你的组件库、系统提示词或模型选择。
+
+对于 Gateway 的生成和 Autofix 请求，监控会自动启用。如果两者都没使用，可以接入 Observability SDK 来跟踪应用中的解析和渲染错误。
+
+更多内容参见 [Reliability Monitoring 文档](/docs/reliability)。

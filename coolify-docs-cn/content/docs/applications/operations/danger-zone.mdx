@@ -5,7 +5,7 @@ description: 永久删除应用，并选择 Coolify 要一并移除哪些相关 
 
 # 删除应用
 
-删除应用会把它从 Coolify 中移除，停止其生产和预览容器，并清掉它的环境变量。删除操作无法撤销。
+删除应用会把它从 Coolify 中移除，取消其排队中和正在运行的部署，停止其生产和预览容器，并清掉它的环境变量。删除操作无法撤销。
 
 打开应用，然后选择 **Danger Zone**（危险操作区）。
 
@@ -20,7 +20,7 @@ description: 永久删除应用，并选择 Coolify 要一并移除哪些相关 
 
 应用回滚镜像并不是持久化卷的备份。继续之前，请确认卷的备份保存在受影响卷之外的地方。
 
-删除应用时，其计划任务的卷备份配置以及这些计划生成的备份档案，也会一并从本地和 S3 存储中删除。无论你在删除时勾选了哪些可选项，这一步都会发生。
+删除应用时，其计划任务的卷备份配置一定会被删除。这些计划生成的备份档案会保留在服务器和 S3 上，除非你勾选了备份删除操作。Coolify 不再管理这些保留的档案，因此你需要自行删除。
 
 </Callout>
 
@@ -31,7 +31,7 @@ description: 永久删除应用，并选择 Coolify 要一并移除哪些相关 
 
 ### 查看删除操作
 
-选择 **Delete**（删除），并在确认弹窗中查看各项操作。Coolify 默认勾选全部四个可选项：
+选择 **Delete**（删除），并在确认弹窗中查看各项操作。Coolify 默认勾选前四个可选项：
 
 | 操作 | 结果 |
 | :--- | :--- |
@@ -39,8 +39,11 @@ description: 永久删除应用，并选择 Coolify 要一并移除哪些相关 
 | **Permanently delete all non-predefined networks associated with this resource.**（永久删除该资源关联的所有非预定义网络） | 删除未被定义为共享网络的应用网络。 |
 | **Permanently delete all configuration files from the server.**（永久删除服务器上的所有配置文件） | 从应用所在服务器删除 Coolify 生成的配置文件。 |
 | **Run Docker Cleanup (remove unused images and builder cache).**（运行 Docker 清理，移除未使用的镜像和构建缓存） | 删除完成后在应用服务器上启动 Docker 清理。 |
+| **Permanently delete all database and storage backups of this resource, on the server and on S3.**（永久删除该资源在服务器和 S3 上的所有数据库与存储备份） | 默认不勾选。删除该应用各存储备份计划生成的备份档案，本地和 S3 上均会删除。 |
 
-即使取消勾选所有可选项，应用记录、环境变量、文件挂载记录、计划卷备份配置及其档案、应用容器仍会被移除。
+即使取消勾选所有可选项，应用记录、环境变量、文件挂载记录、计划卷备份配置和应用容器仍会被移除。Coolify 还会取消该应用的部署，并在部署服务器和构建服务器上移除其构建容器。
+
+配置文件操作还会删除该应用各预览部署的文件夹。
 
 </Step>
 <Step>

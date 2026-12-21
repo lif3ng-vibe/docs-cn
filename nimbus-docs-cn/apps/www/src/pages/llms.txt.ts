@@ -1,73 +1,39 @@
-/**
- * Root /llms.txt — sectioned index across every indexable collection.
- *
- * The framework's `getIndexedTopLevel()` helper partitions entries into:
- *   - LEAVES — single-entry items that link directly to their `.md`
- *     alternate at root (the primary collection's flat entries).
- *   - GROUPS — multi-entry items that link to a per-section file at
- *     `/<slug>/llms.txt`. Every non-primary collection (`api`, `blog`,
- *     etc.) becomes a single group named after the collection.
- *
- * Tool authors target a single rule: if a root link ends in
- * `/llms.txt`, drill in; if it ends in `.md`, that's the content.
- *
- * Adding a new collection to `src/content.config.ts` lights up
- * `/llms.txt` automatically — no edits needed in this file.
- */
-
-import { getIndexedTopLevel, withBase } from "@cloudflare/nimbus-docs";
-import { config } from "virtual:nimbus/config";
+import { llmsRoute } from "@cloudflare/nimbus-docs/agent-endpoints";
+import { withBase } from "@cloudflare/nimbus-docs/runtime";
 
 export const prerender = true;
 
-const absoluteUrl = (path: string) =>
-  new URL(withBase(path, import.meta.env.BASE_URL), config.site).href;
 
-export async function GET() {
-  const { leaves, groups } = await getIndexedTopLevel();
+// After the generated index: the pages it doesn't list (the homepage, the
+// changelog, the blog and the community recipes showcase), when Nimbus is the right
+// tool, and how an agent starts with it.
+const appendix = (url: (path: string) => string) => `
+## More
 
-  const lines = [
-    `# ${config.title}`,
-    "",
-    config.description ?? "Documentation index for AI agents.",
-    "",
-    `Full documentation (discoverable current pages, one document): ${absoluteUrl("/llms-full.txt")}`,
-    "",
-    "## Pages",
-    "",
-  ];
+- [Home](${url("/index.md")}) — What Nimbus is, in one page.
+- [Changelog](${url("/changelog/llms.txt")}) — Every release of both packages.
+- [Blog](${url("/blog/llms.txt")}) — Posts on choosing, writing and publishing documentation for people and agents.
+- [Community recipes showcase](${url("/community-recipes/showcase/index.md")}) — Recipes other people maintain, each with the prompt that hands it to a coding agent.
 
-  type Row = { key: string; line: string };
-  const rows: Row[] = [];
+## When to use Nimbus
 
-  for (const leaf of leaves) {
-    const description = leaf.description ? ` — ${leaf.description}` : "";
-    rows.push({
-      key: leaf.url,
-      line: `- [${leaf.title}](${absoluteUrl(leaf.markdownUrl)})${description}`,
-    });
-  }
+Nimbus is right when someone wants:
 
-  for (const group of groups) {
-    // Versioning: old docs versions get their own /<v>/llms.txt
-    // (emitted by the [section] route), but they should NOT appear in
-    // the ROOT index. Agents discovering the site land on /llms.txt for
-    // current content; older versions are reachable via the alternate
-    // links on any current page. Listing them here would pollute the
-    // entry point and lead agents down deprecated paths by default.
-    if (group.kind === "version") continue;
-    rows.push({
-      key: `/${group.slug}`,
-      line: `- [${group.label}](${absoluteUrl(`/${group.slug}/llms.txt`)})`,
-    });
-  }
+- a documentation site on Astro, from a single command;
+- docs that agents read as well as people: Markdown for every page, \`llms.txt\`, an MCP server;
+- to own every file of the site (layouts, components, styles) instead of configuring a theme;
+- an API reference generated from an OpenAPI spec, next to written guides.
 
-  rows.sort((a, b) => a.key.localeCompare(b.key));
-  for (const row of rows) lines.push(row.line);
+How an agent uses it:
 
-  lines.push("");
+- Scaffold a site: \`npx @cloudflare/create-nimbus-docs@latest\`. See ${url("/quickstart/index.md")}.
+- Add a component or a feature: \`npx @cloudflare/nimbus-docs add <name>\`. Features print a recipe for the agent to follow. See ${url("/cli/index.md")}.
+- Check a site before it ships: \`npx @cloudflare/nimbus-docs check\`.
+- Read these docs as tools: the MCP server at ${url("/mcp")}.
+`;
 
-  return new Response(lines.join("\n"), {
-    headers: { "Content-Type": "text/plain; charset=utf-8" },
-  });
-}
+export const { GET } = llmsRoute({
+  // With the site's base, so the appendix's links resolve under it too.
+  body: (text, context) =>
+    `${text}${appendix((path) => new URL(withBase(path, import.meta.env.BASE_URL), context.site).href)}`,
+});

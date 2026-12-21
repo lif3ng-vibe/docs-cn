@@ -1,0 +1,70 @@
+---
+import "@/styles/globals.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "GPUI",
+  description = "由 Zed 与 Delta 的缔造者打造的 Rust UI 框架：混合即时/保留模式，GPU 加速。",
+} = Astro.props;
+
+const pageUrl = new URL(Astro.url.pathname, Astro.site);
+const socialImage = new URL(`${import.meta.env.BASE_URL}og.png`, Astro.site)
+  .href;
+const socialImageAlt = "GPUI：用 Rust 打造轻快的应用，由 GPU 渲染";
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem("gpui-theme");
+        if (theme === "light" || theme === "dark") {
+          document.documentElement.dataset.theme = theme;
+        }
+      } catch {
+        // The default follows the system when storage is unavailable.
+      }
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href={`${import.meta.env.BASE_URL}favicon.svg?v=3`}
+    />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GPUI" />
+    <meta property="og:url" content={pageUrl.href} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={socialImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={socialImage} />
+    <meta name="twitter:image:alt" content={socialImageAlt} />
+  </head>
+  <body
+    class:list={[
+      "bg-neutral-100 font-prose text-neutral-900",
+      "dark:bg-[color-mix(in_oklab,var(--color-neutral-900)_70%,var(--color-neutral-950))] dark:text-neutral-100",
+    ]}
+  >
+    <a
+      href="#main-content"
+      class="sr-only z-20 bg-white px-4 py-2 focus:not-sr-only focus:fixed focus:top-2 focus:left-2 dark:bg-neutral-900"
+      >跳到正文</a
+    >
+    <slot />
+  </body>
+</html>

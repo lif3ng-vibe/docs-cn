@@ -1,0 +1,84 @@
+---
+title: "Docker"
+description: "在 Docker 中运行 OpenSRE，获得可复现的本地或服务器部署。"
+---
+
+当你希望把 OpenSRE 放进容器运行时——例如在笔记本和服务器上使用同一镜像——请使用 Docker。如果只是想在本机日常使用 CLI，直接采用常规[安装](/install)更简单。
+
+## 前提条件
+
+请先安装 Docker：
+
+<CardGroup cols={2}>
+  <Card title="Docker Desktop（Mac）" href="https://docs.docker.com/desktop/install/mac-install/" icon="apple">
+    在 macOS 上安装 Docker Desktop。
+  </Card>
+  <Card title="Docker Engine（Ubuntu）" href="https://docs.docker.com/engine/install/ubuntu/" icon="linux">
+    在 Ubuntu 上安装 Docker Engine。
+  </Card>
+</CardGroup>
+
+请选择 CPU 与内存足以支撑 LLM 调用及所连接工具的机器（大约 4 核 / 8GB 是比较从容的起点）。
+
+## 1. 构建镜像
+
+在克隆好的 OpenSRE 仓库中执行：
+
+```bash
+docker build -t opensre:latest .
+```
+
+镜像内置运行时工具，但不固定 OpenSRE 版本：启动时会安装当前 main 通道的最新构建。在运行中的容器里，`opensre update -y` 会安装更新的 main 构建，并将进程重启到该版本。当 Git、GitHub CLI、Node 或 Codex 需要变更时才重建镜像，应用本身的变更无需重建。
+
+镜像可通过 `MODE` 以两种模式运行：
+
+- **`web`**（默认）——用于健康检查的 HTTP API
+- **`gateway`**——消息网关（Slack / Telegram / Discord / Buzz）及相关服务
+
+## 2. 运行 web 模式
+
+将你的 LLM 密钥（以及各集成的凭据）放入 `.env` 文件——参见仓库中的 `.env.example`——然后执行：
+
+```bash
+docker run --rm -p 8000:8000 --env-file .env opensre:latest
+```
+
+确认服务已启动：
+
+```bash
+curl http://localhost:8000/health
+```
+
+LLM 所需的最小环境变量（示例）：
+
+```bash
+LLM_PROVIDER=anthropic
+ANTHROPIC_API_KEY=...
+```
+
+## 3. 运行 gateway 模式（可选）
+
+如果你希望在网关上启用 Slack Socket Mode、Telegram、Discord 和/或 Buzz：
+
+```bash
+docker run --rm -e MODE=gateway --env-file .env opensre:latest
+```
+
+你需要常规的 LLM 环境变量，以及对应消息平台的 token。详见[部署](/guides/deployment)与[消息集成](/integrations/messaging)。
+
+## 更倾向直接用 CLI？
+
+在宿主机上（而非 Docker 中）执行：
+
+```bash
+curl -fsSL https://install.opensre.com | bash -s -- -dc
+opensre
+```
+
+参见[安装](/install)与[快速入门](/getting-started/quickstart)。
+
+## 下一步
+
+- [部署](/guides/deployment)——托管、网关命令与健康检查
+- [环境变量](/install/environment-variables)——完整配置清单
+- [HTTP API](/guides/api)——健康与状态端点

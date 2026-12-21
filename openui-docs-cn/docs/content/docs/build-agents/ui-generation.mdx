@@ -1,0 +1,123 @@
+---
+title: 配置 UI 生成
+description: 配置智能体后端，使其用由你的组件构建的 OpenUI Lang 进行响应。
+---
+
+保留现有的智能体框架、工具和流式传输方式。要让智能体以生成的 UI 进行响应，只需给它一个可供构建的组件库，以及使用该库编写 OpenUI Lang 的说明。
+
+如果你读过[入门指南](/docs/getting-started)，第 2 到第 4 步会似曾相识。本页从智能体后端的角度介绍同一套配置。
+
+## 1. 安装依赖包
+
+```bash tab="pnpm" tab-group="pkg"
+pnpm add @openuidev/react-lang @openuidev/react-ui @openuidev/lang-core
+```
+
+```bash tab="bun" tab-group="pkg"
+bun add @openuidev/react-lang @openuidev/react-ui @openuidev/lang-core
+```
+
+```bash tab="yarn" tab-group="pkg"
+yarn add @openuidev/react-lang @openuidev/react-ui @openuidev/lang-core
+```
+
+```bash tab="npm" tab-group="pkg"
+npm install @openuidev/react-lang @openuidev/react-ui @openuidev/lang-core
+```
+
+`@openuidev/react-lang` 负责渲染 OpenUI Lang，`@openuidev/react-ui` 提供内置组件库，`@openuidev/lang-core` 在服务端生成系统提示词。如果智能体只用你自己的组件，可以不装 `@openuidev/react-ui`。
+
+## 2. 定义组件库
+
+组件库是智能体可以使用的组件集合。可以为应用的设计系统创建一个，或先使用 OpenUI 的内置库：
+
+```tsx title="src/lib/openui.tsx" tab="Custom" tab-group="component-library"
+import { createLibrary } from "@openuidev/react-lang";
+import { Chart, Metric, Stack } from "./components";
+
+export const library = createLibrary({
+  root: "Stack",
+  components: [Stack, Metric, Chart],
+});
+```
+
+```tsx title="src/lib/openui.tsx" tab="Built-in" tab-group="component-library"
+export {
+  openuiLibrary as library,
+  openuiPromptOptions as promptOptions,
+} from "@openuidev/react-ui";
+```
+
+聊天界面会从这个文件导入 `library` 来渲染响应，因此智能体和渲染器（renderer）始终共享同一套组件。要构建自定义组件库，参见[定义组件](/docs/openui-lang/defining-components)。
+
+## 3. 导出组件库规范
+
+后端并不需要 React 组件本身，只需要对它们的描述。使用 OpenUI CLI 序列化组件库：
+
+```bash
+npx @openuidev/cli@latest generate src/lib/openui.tsx --spec --out src/lib/openui.spec.json
+```
+
+规范（specification）会列出每个组件及其属性。组件库每次变动后都要重新生成，例如放在 `prebuild` 脚本里执行。
+
+## 4. 调用模型
+
+`generateSystemPrompt` 把规范转换成智能体编写 OpenUI Lang 所需的说明。把它们作为系统提示词（system prompt）发送，并把请求路由到 OpenUI Gateway——它会在流式输出时修正无效的 OpenUI Lang，并在某个提供商不可用时切换到其他提供商。
+
+```ts title="server.ts"
+import OpenAI from "openai";
+import { generateSystemPrompt, type LibrarySpec } from "@openuidev/lang-core";
+import library from "./lib/openui.spec.json";
+
+const openuiInstructions = generateSystemPrompt({
+  cloud: true,
+  library: library as LibrarySpec,
+});
+
+const gateway = new OpenAI({
+  apiKey: process.env.THESYS_API_KEY,
+  baseURL: "https://api.thesys.dev/v1",
+});
+
+const completion = await gateway.chat.completions.create({
+  model: "openai/gpt-5",
+  messages: [{ role: "system", content: openuiInstructions }, ...messages],
+  stream: true,
+});
+```
+
+如果智能体已有系统提示词，把 OpenUI 说明追加在它后面即可。
+
+生成 API 密钥并写入 `.env`：
+
+```bash
+npx @openuidev/cli@latest generate-api-key
+```
+
+Gateway 兼容 OpenAI 接口，接受 OpenAI 客户端或 base URL 的智能体框架无需其他改动即可使用。支持的模型和 API 见 [Gateway 文档](/docs/gateway)。
+
+## 5. 把响应流式传给聊天界面
+
+智能体的响应现在是 OpenUI Lang 文本而不是 Markdown。如果智能体框架已经把文本流式传给聊天界面，沿用那条传输通道即可：它不需要任何改动。
+
+如果需要手写路由，就流式输出文本增量：
+
+```ts title="app/api/chat/route.ts"
+const encoder = new TextEncoder();
+
+const body = new ReadableStream({
+  async start(controller) {
+    for await (const chunk of completion) {
+      const text = chunk.choices[0]?.delta?.content;
+      if (text) controller.enqueue(encoder.encode(text));
+    }
+    controller.close();
+  },
+});
+
+return new Response(body, {
+  headers: { "Content-Type": "text/plain; charset=utf-8" },
+});
+```
+
+聊天界面累积文本并交给渲染器，渲染器在某一行文本到达时立即绘制对应组件。

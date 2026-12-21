@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="is-agentic-site-type" content="content">
+<title>Context Mode 与其他编码智能体工具的对比</title>
+<meta name="description" content="Context Mode 与客户端自带功能、token 优化器、LLM 网关、智能体防火墙及记忆工具的对照：各自做什么，附来源。">
+<link rel="canonical" href="https://contextmode.ai/docs/landscape">
+<link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/docs/landscape.md" title="Context Mode compared with other coding agent tools (Markdown)">
+<link rel="describedby" href="/docs-cn/context-mode/llms.txt">
+<link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Context Mode">
+<meta property="og:title" content="Context Mode 与其他编码智能体工具的对比">
+<meta property="og:description" content="Context Mode 与客户端自带功能、token 优化器、LLM 网关、智能体防火墙及记忆工具的对照：各自做什么，附来源。">
+<meta property="og:url" content="https://contextmode.ai/docs/landscape">
+<meta property="og:image" content="https://contextmode.ai/og/pages/docs-landscape.png">
+<meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/docs-landscape.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="文档 · 生态格局：Context Mode 处在什么位置。">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@contextmode">
+<meta name="twitter:title" content="Context Mode 与其他编码智能体工具的对比">
+<meta name="twitter:description" content="Context Mode 与客户端自带功能、token 优化器、LLM 网关、智能体防火墙及记忆工具的对照：各自做什么，附来源。">
+<meta name="twitter:image" content="https://contextmode.ai/og/pages/docs-landscape.png">
+<meta name="twitter:image:alt" content="文档 · 生态格局：Context Mode 处在什么位置。">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"TechArticle","@id":"https://contextmode.ai/docs/landscape#article","headline":"Context Mode compared with other coding agent tools","description":"Context Mode next to built-in agent features, token optimizers, LLM gateways, agent firewalls and memory tools: what each does, with sources.","url":"https://contextmode.ai/docs/landscape","mainEntityOfPage":"https://contextmode.ai/docs/landscape","inLanguage":"en","image":"https://contextmode.ai/og/pages/docs-landscape.png","author":{"@id":"https://contextmode.ai/#organization"},"publisher":{"@id":"https://contextmode.ai/#organization"},"isPartOf":{"@id":"https://contextmode.ai/#website"}},{"@type":"BreadcrumbList","@id":"https://contextmode.ai/docs/landscape#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://contextmode.ai/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://contextmode.ai/docs"},{"@type":"ListItem","position":3,"name":"Landscape","item":"https://contextmode.ai/docs/landscape"}]}]}</script>
+<link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
+<link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/docs-cn/context-mode/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/docs-cn/context-mode/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/docs-cn/context-mode/site.webmanifest">
+<meta name="theme-color" content="#1a56db">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=IBM+Plex+Sans:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/docs-cn/context-mode/styles/brand.css?v=4c5430e4dd62a1ad">
+<link rel="stylesheet" href="/docs-cn/context-mode/styles/docs.css?v=4c5430e4dd62a1ad">
+</head>
+<body>
+<nav class="topnav">
+  <div class="wrap topnav-inner">
+    <a href="/docs-cn/context-mode/" class="topnav-brand" aria-label="Context Mode 首页">Context Mode<span class="cursor"></span></a>
+    <div class="topnav-menu">
+      <div class="dropdown">
+        <button class="topnav-item" aria-haspopup="true" aria-expanded="false">产品 <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        <div class="dropdown-menu products-menu">
+          <div class="pm-col">
+            <div class="dropdown-label">节省</div>
+            <a href="/docs-cn/context-mode/context-saving" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 4h10M3 8h6M3 12h3"/></svg></span><span><div class="dropdown-item-title">上下文节省</div><div class="dropdown-item-desc">工具输出在模型读取之前先行折叠</div></span></a>
+            <a href="/docs-cn/context-mode/code-mode" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 4L2 8l4 4M10 4l4 4-4 4"/></svg></span><span><div class="dropdown-item-title">代码模式</div><div class="dropdown-item-desc">由脚本读取数据，只有答案回到上下文</div></span></a>
+            <a href="/docs-cn/context-mode/active-context" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M9 3v10"/></svg></span><span><div class="dropdown-item-title">活动上下文</div><div class="dropdown-item-desc">每条线程 200K、500K 或 1M 历史</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">记忆</div>
+            <a href="/docs-cn/context-mode/recall" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 3v5l3 2"/><circle cx="8" cy="8" r="6"/></svg></span><span><div class="dropdown-item-title">召回</div><div class="dropdown-item-desc">保留每一步的长会话</div></span></a>
+            <a href="/docs-cn/context-mode/memory" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><ellipse cx="8" cy="4" rx="5" ry="2"/><path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/></svg></span><span><div class="dropdown-item-title">记忆</div><div class="dropdown-item-desc">智能体学到的事实，以双时钟保管</div></span></a>
+            <a href="/docs-cn/context-mode/skills" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2l1.8 3.7 4 .6-2.9 2.8.7 4L8 11.2 4.4 13.1l.7-4L2.2 6.3l4-.6z"/></svg></span><span><div class="dropdown-item-title">技能</div><div class="dropdown-item-desc">合适的技能，在任务需要时加载</div></span></a>
+            <a href="/docs-cn/context-mode/search" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg></span><span><div class="dropdown-item-title">搜索</div><div class="dropdown-item-desc">每条提示、命令与输出，皆可检索</div></span></a>
+            <a href="/docs-cn/context-mode/session-resume" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="3" width="8" height="6" rx="1"/><rect x="6.5" y="7" width="8" height="6" rx="1"/></svg></span><span><div class="dropdown-item-title">会话续接</div><div class="dropdown-item-desc">从停下的地方继续，换一台机器也行</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">控制</div>
+            <a href="/docs-cn/context-mode/protect" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1.8l5 2v4c0 3-2.2 5.3-5 6.4C5.2 13.1 3 10.8 3 7.8v-4z"/></svg></span><span><div class="dropdown-item-title">保护</div><div class="dropdown-item-desc">约束智能体可读、可运行、可访问的规则</div></span></a>
+            <a href="/docs-cn/context-mode/instructions" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/></svg></span><span><div class="dropdown-item-title">指令</div><div class="dropdown-item-desc">一次写定的常设指令</div></span></a>
+          </div>
+          <div class="pm-col pm-side">
+            <a href="/docs-cn/context-mode/" class="dropdown-item pm-product"><span><div class="dropdown-item-title">Context Mode Gateway</div><div class="dropdown-item-desc">编码智能体与模型<span class="badge-mini">平台</span>之间的统一端点</div></span></a>
+            <div class="dropdown-label">更多产品</div>
+            <a href="/docs-cn/context-mode/engine" class="dropdown-item"><span><div class="dropdown-item-title">Context Mode Engine</div><div class="dropdown-item-desc">免费插件：在你机器上的沙箱与索引，支持十一个编码智能体</div></span></a>
+          </div>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="topnav-item" aria-haspopup="true" aria-expanded="false">解决方案 <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        <div class="dropdown-menu solutions-menu">
+          <div class="pm-col">
+            <div class="dropdown-label">按目标</div>
+            <a href="/docs-cn/context-mode/solutions/cut-agent-spend" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2v12M11 4.5H6.5a2 2 0 000 4h3a2 2 0 010 4H5"/></svg></span><span><div class="dropdown-item-title">削减智能体开销</div><div class="dropdown-item-desc">一次会话的 token 去向</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/secure-coding-agents" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1.8l5 2v4c0 3-2.2 5.3-5 6.4C5.2 13.1 3 10.8 3 7.8v-4z"/><path d="M6 8l1.5 1.5L10.5 6.5"/></svg></span><span><div class="dropdown-item-title">智能体防护栏</div><div class="dropdown-item-desc">在风险调用运行之前将其拦下的规则</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/long-sessions" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 4.5V8l2.5 1.5"/><circle cx="8" cy="8" r="6"/></svg></span><span><div class="dropdown-item-title">长会话</div><div class="dropdown-item-desc">一整天装进一条会话</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/shared-context" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="5.5" cy="8" r="3.5"/><circle cx="10.5" cy="8" r="3.5"/></svg></span><span><div class="dropdown-item-title">共享上下文</div><div class="dropdown-item-desc">你自己的记忆，在每条会话、每台机器上都在</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/team-standards" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 4h10M3 8h10M3 12h6"/><path d="M11 11.5l1.2 1.2L14.5 10"/></svg></span><span><div class="dropdown-item-title">团队规范</div><div class="dropdown-item-desc">团队保护规则。技能仍归各开发者自有</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/agent-visibility" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/></svg></span><span><div class="dropdown-item-title">智能体可见性</div><div class="dropdown-item-desc">智能体运行了什么、拦下了什么、花了多少</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/ci" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 4.5l3 3.5-3 3.5M8 12h5"/></svg></span><span><div class="dropdown-item-title">无头 CI</div><div class="dropdown-item-desc">你的智能体进 CI，只要两行环境变量</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">按团队</div>
+            <a href="/docs-cn/context-mode/solutions/developers" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 4L2 8l4 4M10 4l4 4-4 4"/></svg></span><span><div class="dropdown-item-title">开发者</div><div class="dropdown-item-desc">记得你项目的智能体</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/startups" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 13.5l4-5 3 3 4-7"/><path d="M10.5 4.5h3v3"/></svg></span><span><div class="dropdown-item-title">创业团队</div><div class="dropdown-item-desc">一张账单，一套策略</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/platform-teams" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2l6 3-6 3-6-3z"/><path d="M2 8l6 3 6-3M2 11l6 3 6-3"/></svg></span><span><div class="dropdown-item-title">平台团队</div><div class="dropdown-item-desc">每台机器一条命令，用脚本核验</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/security-teams" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2"/></svg></span><span><div class="dropdown-item-title">安全团队</div><div class="dropdown-item-desc">网关上的一条智能体策略，附审计日志</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/engineering-leaders" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 13.5h11"/><path d="M4.5 11V8M8 11V4.5M11.5 11V6.5"/></svg></span><span><div class="dropdown-item-title">工程负责人</div><div class="dropdown-item-desc">看见并掌控全团队的智能体开销</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/enterprise" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="2.5" width="10" height="11.5" rx="1"/><path d="M6 5.5h1M9 5.5h1M6 8.5h1M9 8.5h1M7 14v-2.5h2V14"/></svg></span><span><div class="dropdown-item-title">大型团队</div><div class="dropdown-item-desc">Standard 之上的年度合约</div></span></a>
+          </div>
+          <div class="sm-feat">
+            <a href="/docs-cn/context-mode/protect" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1.8l5 2v4c0 3-2.2 5.3-5 6.4C5.2 13.1 3 10.8 3 7.8v-4z"/></svg></span><span><div class="dropdown-item-title">团队版保护</div><div class="dropdown-item-desc">每个智能体同一套策略</div></span></a>
+            <span class="sm-links"><a href="/docs-cn/context-mode/use-cases" class="sm-all">浏览 18 个用例 <span aria-hidden="true">→</span></a><a href="/docs-cn/context-mode/solutions" class="sm-all">全部解决方案 <span aria-hidden="true">→</span></a></span>
+          </div>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="topnav-item" aria-haspopup="true" aria-expanded="false">资源 <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        <div class="dropdown-menu resources-menu">
+          <div class="pm-col">
+            <div class="dropdown-label">学习</div>
+            <a href="/docs-cn/context-mode/docs/quick-start" class="dropdown-item"><span><div class="dropdown-item-title">快速开始</div><div class="dropdown-item-desc">一条命令接好你的智能体</div></span></a>
+            <a href="/docs-cn/context-mode/docs/cli" class="dropdown-item"><span><div class="dropdown-item-title">CLI</div><div class="dropdown-item-desc">每条命令及其写入内容</div></span></a>
+            <a href="/docs-cn/context-mode/use-cases" class="dropdown-item"><span><div class="dropdown-item-title">用例</div><div class="dropdown-item-desc">每页一个智能体问题，附解法</div></span></a>
+            <a href="/docs-cn/context-mode/blog" class="dropdown-item"><span><div class="dropdown-item-title">博客</div><div class="dropdown-item-desc">Context Mode 如何构建，改了什么</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">实证</div>
+            <a href="/docs-cn/context-mode/docs/benchmarks" class="dropdown-item"><span><div class="dropdown-item-title">基准测试</div><div class="dropdown-item-desc">与 Claude Code 直连的配对运行对比</div></span></a>
+            <a href="/docs-cn/context-mode/docs/how-saving-works" class="dropdown-item"><span><div class="dropdown-item-title">节省原理</div><div class="dropdown-item-desc">token 去了哪里，Context Mode 折叠了什么</div></span></a>
+            <a href="/docs-cn/context-mode/docs/landscape" class="dropdown-item"><span><div class="dropdown-item-title">生态格局</div><div class="dropdown-item-desc">网关与智能体防火墙格局中的 Context Mode</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">社区</div>
+            <a href="https://github.com/mksglu/context-mode" class="dropdown-item"><span><div class="dropdown-item-title">GitHub</div><div class="dropdown-item-desc">Context Mode Engine、issue 与发布</div></span></a>
+            <a href="mailto:sales@context-mode.com" class="dropdown-item"><span><div class="dropdown-item-title">联系销售</div><div class="dropdown-item-desc">sales@context-mode.com</div></span></a>
+            <a href="/docs-cn/context-mode/partners" class="dropdown-item"><span><div class="dropdown-item-title">合作伙伴计划</div><div class="dropdown-item-desc">向团队销售 Context Mode，按单分成</div></span></a>
+            <a href="/docs-cn/context-mode/llms.txt" class="dropdown-item"><span><div class="dropdown-item-title">llms.txt</div><div class="dropdown-item-desc">每页皆有 Markdown 版，供 AI 智能体使用</div></span></a>
+            <a href="https://status.contextmode.ai" class="dropdown-item"><span><div class="dropdown-item-title">状态</div><div class="dropdown-item-desc">每个组件的实时在线率</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">开源</div>
+            <a href="/docs-cn/context-mode/open-source/resources" class="dropdown-item"><span><div class="dropdown-item-title">免费插件资源</div><div class="dropdown-item-desc">指南、数据、源码与 Discord</div></span></a>
+            <a href="/docs-cn/context-mode/use-cases#open-source" class="dropdown-item"><span><div class="dropdown-item-title">免费插件用例</div><div class="dropdown-item-desc">测试日志、issue 分诊、文档调研</div></span></a>
+            <a href="/docs-cn/context-mode/engine" class="dropdown-item"><span><div class="dropdown-item-title">免费插件</div><div class="dropdown-item-desc">跑在你的智能体里、你的机器上</div></span></a>
+          </div>
+        </div>
+      </div>
+      <a href="/docs-cn/context-mode/engine" class="topnav-item">开源</a>
+      <a href="/docs-cn/context-mode/docs" class="topnav-item">文档</a>
+      <a href="/docs-cn/context-mode/pricing" class="topnav-item">定价</a>
+    </div>
+    <div class="topnav-cta">
+      <a href="https://console.contextmode.ai/app" class="btn btn-ghost">登录</a>
+      <a href="https://console.contextmode.ai/login" class="btn btn-primary" data-cta="nav">免费开始</a>
+    </div>
+    <details class="topnav-mob">
+      <summary aria-label="菜单"><svg class="i-menu" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14"/></svg><svg class="i-close" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg></summary>
+      <div class="topnav-mob-panel">
+        <div class="mob-cta"><a href="https://console.contextmode.ai/app">登录</a><a class="pri" href="https://console.contextmode.ai/login" data-cta="nav-mobile">免费开始</a></div>
+        <details class="mob-acc">
+          <summary>产品 <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></summary>
+          <p class="mob-h">节省</p>
+          <a href="/docs-cn/context-mode/context-saving">上下文节省</a>
+          <a href="/docs-cn/context-mode/code-mode">代码模式</a>
+          <a href="/docs-cn/context-mode/active-context">活动上下文</a>
+          <p class="mob-h">记忆</p>
+          <a href="/docs-cn/context-mode/recall">召回</a>
+          <a href="/docs-cn/context-mode/memory">记忆</a>
+          <a href="/docs-cn/context-mode/skills">技能</a>
+          <a href="/docs-cn/context-mode/search">搜索</a>
+          <a href="/docs-cn/context-mode/session-resume">会话续接</a>
+          <p class="mob-h">控制</p>
+          <a href="/docs-cn/context-mode/protect">保护</a>
+          <a href="/docs-cn/context-mode/instructions">指令</a>
+          <p class="mob-h">产品</p>
+          <a href="/docs-cn/context-mode/">Context Mode</a>
+          <a href="/docs-cn/context-mode/engine">Context Mode Engine</a>
+        </details>
+        <details class="mob-acc">
+          <summary>解决方案 <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></summary>
+          <p class="mob-h">按目标</p>
+          <a href="/docs-cn/context-mode/solutions/cut-agent-spend">削减智能体开销</a>
+          <a href="/docs-cn/context-mode/solutions/secure-coding-agents">智能体防护栏</a>
+          <a href="/docs-cn/context-mode/solutions/long-sessions">长会话</a>
+          <a href="/docs-cn/context-mode/solutions/shared-context">共享上下文</a>
+          <a href="/docs-cn/context-mode/solutions/team-standards">团队规范</a>
+          <a href="/docs-cn/context-mode/solutions/agent-visibility">智能体可见性</a>
+          <a href="/docs-cn/context-mode/solutions/ci">无头 CI</a>
+          <p class="mob-h">按团队</p>
+          <a href="/docs-cn/context-mode/solutions/developers">开发者</a>
+          <a href="/docs-cn/context-mode/solutions/startups">创业团队</a>
+          <a href="/docs-cn/context-mode/solutions/platform-teams">平台团队</a>
+          <a href="/docs-cn/context-mode/solutions/security-teams">安全团队</a>
+          <a href="/docs-cn/context-mode/solutions/engineering-leaders">工程负责人</a>
+          <a href="/docs-cn/context-mode/solutions/enterprise">大型团队</a>
+          <a href="/docs-cn/context-mode/use-cases">浏览 18 个用例</a>
+          <a href="/docs-cn/context-mode/solutions">全部解决方案</a>
+        </details>
+        <details class="mob-acc">
+          <summary>资源 <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></summary>
+          <a href="/docs-cn/context-mode/docs/quick-start">快速开始</a>
+          <a href="/docs-cn/context-mode/docs/cli">CLI</a>
+          <a href="/docs-cn/context-mode/use-cases">用例</a>
+          <a href="/docs-cn/context-mode/blog">博客</a>
+          <a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a>
+          <a href="/docs-cn/context-mode/docs/how-saving-works">节省原理</a>
+          <a href="/docs-cn/context-mode/docs/landscape">生态格局</a>
+          <a href="https://github.com/mksglu/context-mode">GitHub</a>
+          <a href="mailto:sales@context-mode.com">联系销售</a>
+          <a href="/docs-cn/context-mode/partners">合作伙伴计划</a>
+          <a href="/docs-cn/context-mode/llms.txt">llms.txt</a>
+          <a href="https://status.contextmode.ai">状态</a>
+        </details>
+        <a href="/docs-cn/context-mode/engine">开源</a>
+        <a href="/docs-cn/context-mode/docs">文档</a>
+        <a href="/docs-cn/context-mode/pricing">定价</a>
+      </div>
+    </details>
+  </div>
+</nav>
+<main class="wrap doc-grid doc-toc-grid"><nav class="doc-side" aria-label="文档"><p class="section-num doc-group">开始使用</p><a href="/docs-cn/context-mode/docs">这是什么</a><a href="/docs-cn/context-mode/docs/quick-start">快速开始</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><a href="/docs-cn/context-mode/docs/ci">无头 CI</a><p class="section-num doc-group">节省 token</p><a href="/docs-cn/context-mode/docs/how-saving-works">节省原理</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">代码模式</a><a href="/docs-cn/context-mode/docs/prompt-caching">提示词缓存</a><a href="/docs-cn/context-mode/docs/active-context">活动上下文</a><p class="section-num doc-group">记忆</p><a href="/docs-cn/context-mode/docs/recall">召回</a><a href="/docs-cn/context-mode/docs/memory">记忆</a><a href="/docs-cn/context-mode/docs/search">搜索</a><a href="/docs-cn/context-mode/docs/session-resume">会话续接</a><a href="/docs-cn/context-mode/docs/skills">技能</a><p class="section-num doc-group">控制</p><a href="/docs-cn/context-mode/docs/protect">保护</a><a href="/docs-cn/context-mode/docs/instructions">指令</a><p class="section-num doc-group">账户</p><a href="/docs-cn/context-mode/docs/plans-and-limits">套餐与限制</a><p class="section-num doc-group">参考</p><a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/landscape" aria-current="page">生态格局</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">概览</a><a href="/docs-cn/context-mode/docs/engine">为什么选择 Engine</a><a href="/docs-cn/context-mode/docs/engine/install">安装</a><a href="/docs-cn/context-mode/docs/engine/first-session">第一次会话</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">工作原理</a><a href="/docs-cn/context-mode/docs/engine/sandbox">沙箱</a><a href="/docs-cn/context-mode/docs/engine/search">搜索与索引</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">长会话</a><a href="/docs-cn/context-mode/docs/engine/security">安全</a><a href="/docs-cn/context-mode/docs/engine/privacy">隐私</a><a href="/docs-cn/context-mode/docs/engine/agents">智能体</a><a href="/docs-cn/context-mode/docs/engine/tools">九个工具</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/engine/gateway">网关</a><a href="/docs-cn/context-mode/docs/engine/for-agents">智能体简报</a></nav><article class="doc"><details class="doc-mnav"><summary>生态格局</summary><nav class="doc-side" aria-label="文档"><p class="section-num doc-group">开始使用</p><a href="/docs-cn/context-mode/docs">这是什么</a><a href="/docs-cn/context-mode/docs/quick-start">快速开始</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><a href="/docs-cn/context-mode/docs/ci">无头 CI</a><p class="section-num doc-group">节省 token</p><a href="/docs-cn/context-mode/docs/how-saving-works">节省原理</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">代码模式</a><a href="/docs-cn/context-mode/docs/prompt-caching">提示词缓存</a><a href="/docs-cn/context-mode/docs/active-context">活动上下文</a><p class="section-num doc-group">记忆</p><a href="/docs-cn/context-mode/docs/recall">召回</a><a href="/docs-cn/context-mode/docs/memory">记忆</a><a href="/docs-cn/context-mode/docs/search">搜索</a><a href="/docs-cn/context-mode/docs/session-resume">会话续接</a><a href="/docs-cn/context-mode/docs/skills">技能</a><p class="section-num doc-group">控制</p><a href="/docs-cn/context-mode/docs/protect">保护</a><a href="/docs-cn/context-mode/docs/instructions">指令</a><p class="section-num doc-group">账户</p><a href="/docs-cn/context-mode/docs/plans-and-limits">套餐与限制</a><p class="section-num doc-group">参考</p><a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/landscape" aria-current="page">生态格局</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">概览</a><a href="/docs-cn/context-mode/docs/engine">为什么选择 Engine</a><a href="/docs-cn/context-mode/docs/engine/install">安装</a><a href="/docs-cn/context-mode/docs/engine/first-session">第一次会话</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">工作原理</a><a href="/docs-cn/context-mode/docs/engine/sandbox">沙箱</a><a href="/docs-cn/context-mode/docs/engine/search">搜索与索引</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">长会话</a><a href="/docs-cn/context-mode/docs/engine/security">安全</a><a href="/docs-cn/context-mode/docs/engine/privacy">隐私</a><a href="/docs-cn/context-mode/docs/engine/agents">智能体</a><a href="/docs-cn/context-mode/docs/engine/tools">九个工具</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/engine/gateway">网关</a><a href="/docs-cn/context-mode/docs/engine/for-agents">智能体简报</a></nav></details><nav class="crumbs" aria-label="面包屑"><ol><li><a href="/docs-cn/context-mode/">首页</a></li><li><a href="/docs-cn/context-mode/docs">文档</a></li><li><span aria-current="page">生态格局</span></li></ol></nav><div class="doc-tools"><a href="/docs-cn/context-mode/docs/landscape.md">以 Markdown 查看</a><a href="/docs-cn/context-mode/llms.txt">llms.txt</a></div><h1>Context Mode 与 LLM 网关、token 优化器和智能体防火墙的对比</h1>
+<p class="lede answer">如果你在用 Claude Code、Codex、OpenCode、Pi 及其桌面版，想要更低的成本和一份所有客户端共享的记忆，并且希望 Claude Code 与 Codex 上的工具调用遵循同一套策略，就选 Context Mode。如果你需要多家模型供应商、自托管或 SSO——这些我们暂时不提供——就选通用 LLM 网关。</p>
+<p>Context Mode 位于 Claude Code、Claude Desktop、Codex、Codex Desktop、T3 Code、OpenCode 与 Pi 的请求路径上。本页把它与十组共 97 条表格条目放在一起对照（一家厂商可能占据多行），Context Mode 在每张表的首行：每款工具做什么、跑在哪里、我们赢在哪。资料查于 2026-09-29 与 2026-09-30，文末列表逐条标注了日期。「未查到记载」表示在我们读过的页面上没有找到。</p>
+
+<section class="key-facts" aria-labelledby="关键事实">
+<h2 id="关键事实" class="facts-h">关键事实</h2>
+<dl class="specs facts">
+  <div><dt class="k">它是什么</dt><dd class="v">一份注明日期的对照：Context Mode 与 LLM 网关、token 优化器、智能体防火墙、沙箱、记忆层、可观测性工具、客户端原生功能及技能体系的对比。</dd></div>
+  <div><dt class="k">适合谁</dt><dd class="v">正在为 Claude Code、Codex、OpenCode、Pi 及其桌面版选型的 CTO 与工程师。</dd></div>
+  <div><dt class="k">支持的客户端</dt><dd class="v">Claude Code、Claude Desktop、Codex、Codex Desktop、T3 Code、OpenCode 与 Pi。模型为 Anthropic 与 OpenAI，由你自己的 Claude 或 OpenAI 账号付费。OpenCode 与 Pi 需要你自己的 API 密钥。</dd></div>
+  <div><dt class="k">实测结果</dt><dd class="v">网关整体的实测数据，见<a href="/docs-cn/context-mode/benchmarks/platforms">基准测试</a>。</dd></div>
+  <div><dt class="k">边界</dt><dd class="v">资料查于 2026-09-29 与 2026-09-30，工具本身也在变化。「未查到记载」表示在我们读过的页面上没有找到。</dd></div>
+</dl>
+</section>
+
+
+<section class="choose" id="why">
+<h2>什么时候选 Context Mode</h2>
+<ul>
+  <li><b>你不止用一个编码智能体，想给它们一套统一的控制。</b>同一份记忆、同一个归档库、同一份技能目录，在每台机器上覆盖每个接入的应用；一条 Protect 策略拦下 Claude Code 与 Codex 上的调用。接入只是给每个智能体改一处配置，由 Context Mode CLI 代写；笔记本上没有任何常驻进程。我们对照 Codex 核验了 28 项网关机制，其中多数附 Codex 实测链路。未完成之处：Codex 上的部分节省尚未计入。见<a href="/docs-cn/context-mode/docs/quick-start">快速开始</a>。</li>
+  <li><b>你想要一份可核验的节省。</b>Claude Code 的配对运行展示了在每组配对中经 Context Mode 都更省的任务，每项任务都附配对数据：例如从三页规格文档中提取事实，<a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/facts-from-three-spec-pages-haiku">成本低 77.5%</a>（Claude Code、Claude Haiku 5.5、6 组配对运行、2026-12-13 至 2026-12-14）。我们跑过的每项任务都在<a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a>里。按 API 计费这是真金白银；走 Claude 或 ChatGPT 套餐时则是按目录价折算的价值，不是现金。</li>
+  <li><b>你想要每台机器同一套工具调用策略，而且不用装 hook。</b><a href="/docs-cn/context-mode/docs/protect">Protect</a> 在网关上于调用运行之前逐条检查，覆盖指向网关的每台机器上的 Claude Code 与 Codex。它按调用的实际行为来读：22 种能力，穿透 <code>sudo</code>、<code>sh -c</code>、<code>xargs</code>、<code>ssh</code> 等 98 个包装词与 33 种载体。每次拦截都进同一份日志，可导出为 CSV 或 JSON Lines。<a href="https://github.com/kenryu42/cc-safety-net">CC Safety Net</a> 与 <a href="https://github.com/Dicklesworthstone/destructive_command_guard">dcg</a> 同样能解析命令的用途，但每台机器各装一个 hook、各留一份日志。</li>
+  <li><b>你想要会淘汰过期事实的记忆。</b>事实变更时会关闭旧行并保留为历史。用网关自身代码对 24 条事实做受控测试：24 个记忆块中 0 个残留旧值，追加式存储则是 24 个中 23 个残留；38 个"当时是什么"的问题全部答对。见<a href="/docs-cn/context-mode/docs/memory#评估封闭旧行改变什么">记忆</a>。</li>
+  <li><b>你想让模型费用继续走自己的账号，token 上不加价。</b>模型由你的 Claude 或 OpenAI 账号付费，我们不在 token 上加价。OpenRouter 的 Standard 档列明 5.5% 平台费，Requesty 则按"你的应用花多少，再加 5%"计费（<a href="https://openrouter.ai/pricing">OpenRouter 定价页</a>、<a href="https://www.requesty.ai/pricing">Requesty 定价页</a>，查于 2026-09-30）。</li>
+</ul>
+<p><b>什么时候选别的工具</b>：你需要多家模型供应商、自己的云、SSO 与团队角色，或任何数据都不出机器时。下面每组都点名了该选哪款，我们的短板则列在<a href="#当前的局限">当前的局限</a>。</p>
+</section>
+
+<h2 id="总结">总结</h2>
+<p>网关的九项功能，对照本页点名最多的七款工具。每个单元格都取自下文分组表格及其来源。"未查到记载"表示在我们读过的页面上没有找到。</p>
+<p id="plans"><b>各套餐包含什么。</b>每个套餐都有全部功能：上下文节省、代码模式、搜索、会话续接、活动上下文、指令、Live（在控制台里实时查看每个请求）、Analytics（一段时间内的 token、成本与节省）、保护、记忆与技能。免费档每月给 10,000 次请求，无需信用卡；到量后请求暂停，直到次月 1 日。Standard 给整个团队每月 10,000,000 次请求的共享池，成员数量不限，并含团队保护规则。到量后请求暂停，直到账单月重置，或管理员在预算内开通额外请求。见<a href="/docs-cn/context-mode/docs/plans-and-limits">套餐与限制</a>。</p>
+<div class="tablewrap"><table class="plain cmp" style="min-width:1180px">
+  <thead><tr><th>功能</th><th class="us">Context Mode</th><th>Claude Code</th><th>Codex</th><th>Cursor</th><th>Headroom</th><th>RTK</th><th>LiteLLM</th><th>Portkey</th></tr></thead>
+  <tbody>
+    <tr><td><a href="/docs-cn/context-mode/docs/how-saving-works">上下文节省</a></td><td class="us">在请求路径上对工具输出只折叠一次；原始输出进归档库</td><td>提示词缓存、自动压缩、MCP 输出上限</td><td>自动压缩、工具输出 token 上限</td><td>未查到记载</td><td>在你的机器上压缩工具输出、日志与历史；保留原件</td><td>在每台机器上过滤 100+ 条 shell 命令的输出；命令失败时保存完整输出</td><td>未查到记载</td><td>缓存</td></tr>
+    <tr><td><a href="/docs-cn/context-mode/code-mode">代码模式</a></td><td class="us">智能体的脚本跑在 Worker isolate 里；它打印的内容送达模型</td><td>客户端没有；Anthropic 的程序化工具调用面向你自己构建的应用</td><td><a href="https://learn.chatgpt.com/docs/config-file/config-reference">统一的 <code>exec</code> 工具</a>在你的机器上运行命令；代码模式默认关闭</td><td>未查到记载</td><td>未查到记载</td><td>未查到记载</td><td>未查到记载</td><td>未查到记载</td></tr>
+    <tr><td><a href="/docs-cn/context-mode/docs/protect">保护</a></td><td class="us">按行为在调用运行前逐条检查；日志可导出</td><td>权限、hook、托管设置；可请示人工</td><td>沙箱、审批、requirements.toml；可请示人工</td><td>运行模式与沙箱</td><td>未查到记载</td><td>RTK Pro：拦截危险命令的全组织策略</td><td>按名称与参数值允许或拒绝工具调用</td><td>针对工具调用参数的 MCP 防护栏；请求防护栏检查最后一条消息</td></tr>
+    <tr><td><a href="/docs-cn/context-mode/docs/memory">记忆</a></td><td class="us">每个接入的应用、每台机器共用一份存储；旧事实关闭而非删除</td><td>CLAUDE.md 与自动记忆，限一台机器</td><td>记忆功能，限一台机器，默认关闭</td><td>未查到记载</td><td>跨智能体共享一份存储，限一台机器</td><td>未查到记载</td><td>未查到记载</td><td>未查到记载</td></tr>
+    <tr><td><a href="/docs-cn/context-mode/docs/skills">技能</a></td><td class="us">网关上一份目录；每轮至多加载一个技能，并在回复中点名</td><td>磁盘上的 SKILL.md；托管设置可统一下发</td><td>技能文件夹与一个管理员文件夹</td><td>规则；团队规则可设为强制</td><td>未查到记载</td><td>RTK Pro 共享技能</td><td>一个 Claude Code 插件市场</td><td>把团队技能同步为 SKILL.md 文件</td></tr>
+    <tr><td><a href="/docs-cn/context-mode/docs/search">搜索</a></td><td class="us">提示、命令与归档的工具输出，供智能体检索</td><td>未查到记载</td><td>未查到记载</td><td>未查到记载</td><td>按需取回原件</td><td>未查到记载</td><td>给人看的请求日志</td><td>给人看的日志</td></tr>
+    <tr><td><a href="/docs-cn/context-mode/docs/session-resume">会话续接</a></td><td class="us">一条命令即可在任意机器上重建 Claude Code 或 Codex 会话</td><td>从本地文件 <code>--resume</code>；网页会话用 <code>--teleport</code></td><td>从本地文件 <code>codex resume</code></td><td>未查到记载</td><td>未查到记载</td><td>未查到记载</td><td>未查到记载</td><td>未查到记载</td></tr>
+    <tr><td><a href="/docs-cn/context-mode/docs/active-context">活动上下文</a></td><td class="us">把每条线程压在你的上限之内；移出的轮次进归档库</td><td>自动压缩；本地会话文件保留完整记录，但客户端不让模型检索它</td><td>自动压缩</td><td>未查到记载</td><td>压缩历史</td><td>未查到记载</td><td>回退到上下文窗口更大的模型</td><td>未查到记载</td></tr>
+    <tr><td><a href="/docs-cn/context-mode/docs/instructions">指令</a></td><td class="us">每个接入的应用同一套指令</td><td>输出样式</td><td>AGENTS.md 里一行可要求某种风格</td><td>规则里可要求某种风格</td><td>也削减输出 token</td><td>未查到记载</td><td>未查到记载</td><td>未查到记载</td></tr>
+    <tr><td>客户端</td><td class="us">Claude Code、Codex、OpenCode、Pi 及其桌面版；Protect 在 Claude Code 与 Codex 上拦截</td><td>Claude Code</td><td>Codex</td><td>Cursor</td><td>Claude Code、Codex、Cursor、Copilot 等</td><td>Claude Code、Codex 等；其 README 称支持 18 款工具</td><td>任何 OpenAI 或 Anthropic API 格式的客户端</td><td>Claude Code、Codex</td></tr>
+    <tr><td>运行位置</td><td class="us">托管网关；每个智能体改一处配置，由 CLI 代写</td><td>你的机器</td><td>你的机器</td><td>你的机器</td><td>你的机器</td><td>你的机器；RTK Pro 也可装在你的云里</td><td>你自己的基础设施</td><td>托管，或其开源网关</td></tr>
+    <tr><td>价格，查于 2026-09-30</td><td class="us">免费起步，每月 10,000 次请求，无需信用卡；团队可上 Standard，或签合约。见<a href="/docs-cn/context-mode/docs/plans-and-limits">套餐与限制</a>。模型费用走你的账号</td><td><a href="https://claude.com/pricing">Claude Pro</a> 的一部分，按月付每月 $20</td><td>未能抓取（HTTP 403）</td><td><a href="https://cursor.com/pricing">Individual</a> 每月 $20；Teams 每用户每月 $40</td><td>Apache 2.0；团队方案：未能抓取</td><td>Apache 2.0；<a href="https://pro.rtk-ai.app/pricing">RTK Pro</a>：Dev 每月 $6 含 1 席，Teams 每月 $100 起；7 天免费试用</td><td>核心 MIT；<a href="https://www.litellm.ai/enterprise">Enterprise</a>：联系销售</td><td><a href="https://portkey.ai/pricing">Developer</a> 免费；Production 每月 $49，每增加 100k 请求另加 $9</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="两款产品">两款产品</h2>
+<ul>
+  <li><b>Context Mode</b>，主打产品，在本页每张表的首行。</li>
+  <li><b>Context Mode Engine</b>，我们的免费插件，归入<a href="#context-mode-engine-在本地优化器中的位置">本地优化器</a>一类。</li>
+</ul>
+
+<h2 id="用同一套维度看-context-mode">用同一套维度看 Context Mode</h2>
+<div class="specs">
+  <div><span class="k">运行位置</span><span class="v">请求路径上的托管网关，部署在 Cloudflare，地址 gateway.context-mode.com。接入只需给每个智能体改一个配置文件：base URL，Claude Code 还要设 <code>ENABLE_TOOL_SEARCH=true</code>，让它走网关时工具搜索保持开启。机器上没有任何常驻进程。</span></div>
+  <div><span class="k">智能体</span><span class="v">Claude Code、Claude Desktop、Codex、Codex Desktop、T3 Code、OpenCode 与 Pi。针对 Codex 逐项核验了 28 项网关机制。Protect 在 Claude Code 与 Codex 上拦截调用，对 Pi 只记录不拦截。</span></div>
+  <div><span class="k">许可与价格</span><span class="v">商业托管服务。免费起步，之后是 Pro、Team 或 Enterprise；详见<a href="#plans">各套餐包含什么</a>。模型费用走你的 Claude 或 OpenAI 账号，token 上不加价。Protect 默认关闭，开启后才生效。</span></div>
+  <div><span class="k">是否改写请求</span><span class="v">会。它折叠工具输出、瘦身工具 schema、注入记忆、技能与你的<a href="/docs-cn/context-mode/docs/instructions">指令</a>，把每条线程压在<a href="/docs-cn/context-mode/docs/active-context">活动上下文</a>上限之内，并用<a href="/docs-cn/context-mode/docs/protect">保护</a>逐条检查工具调用。</span></div>
+  <div><span class="k">记录什么</span><span class="v">每个请求的 token、成本与节省；Codex 上部分节省尚未计入。每次保护拦截，以及一份策略历史——每条记录的哈希都覆盖前一条。</span></div>
+  <div><span class="k">归档库</span><span class="v">网关缩短的工具输出、移出的旧轮次都先存进归档库。智能体可逐字节回读（图片除外）；密钥与邮箱地址在入库前先打码。</span></div>
+  <div><span class="k">你的提示词</span><span class="v">每条提示都经过网关。密钥与邮箱地址在进归档库前打码，保护决策日志不存命令文本。</span></div>
+  <div><span class="k">不做什么</span><span class="v">在操作系统沙箱里运行你的代码。部署到你的云。路由到 Anthropic 与 OpenAI 之外的供应商。目前尚无 SSO、团队角色，保护规则也无分组范围。调用前请示人工。</span></div>
+</div>
+
+<h2 id="市场格局">市场格局</h2>
+<p>行是工具分组，首行是 Context Mode；列是 Context Mode 的功能。Context Mode 一列说明我们如何回应每一组，其余单元格列出该组里承担了部分此项工作的工具。"未查到"表示该组里没有工具记载了这项能力。</p>
+<div class="tablewrap"><table class="plain">
+  <thead><tr><th>分组</th><th class="us">Context Mode</th><th>上下文节省</th><th>代码模式</th><th>保护</th><th>记忆</th><th>技能</th><th>搜索</th><th>会话续接</th><th>活动上下文</th><th>指令</th></tr></thead>
+  <tbody>
+    <tr class="us"><td><a href="/docs-cn/context-mode/docs">Context Mode</a></td><td class="us">九项功能一次到位</td><td>工具输出只折叠一次；原始输出进归档库</td><td>脚本跑在 Worker isolate 里；打印内容返回上下文</td><td>22 种能力、98 个包装词、33 种载体，调用运行前检查</td><td>每账号一份存储；旧事实关闭</td><td>一份目录；每轮至多一个技能，回复中点名</td><td>提示、命令与归档的工具输出</td><td>一条命令，Claude Code 或 Codex，任意机器</td><td>每条线程压在上限内；移出轮次归档</td><td>每个接入的应用同一套指令</td></tr>
+    <tr><td><a href="#llm-网关">LLM 网关</a></td><td class="us">折叠、检查、记忆、度量一次完成，覆盖 Claude Code、Codex、OpenCode、Pi 及其桌面版，token 不加价；Protect 在 Claude Code 与 Codex 上拦截</td><td>OpenRouter 上下文压缩、Kong 提示词压缩器（都是缩短提示词）</td><td>未查到</td><td>LiteLLM 工具权限防护栏；Portkey MCP 与请求防护栏；Cloudflare 与 Kong 基于消息文本的防护栏</td><td>未查到</td><td>LiteLLM 插件市场、Portkey 技能同步</td><td>给人看的请求日志：Helicone、LiteLLM、Vercel、Bifrost</td><td>未查到</td><td>LiteLLM 回退到更大窗口；OpenRouter 上下文压缩</td><td>未查到</td></tr>
+    <tr><td><a href="#token-与上下文优化器">token 与上下文优化器</a></td><td class="us">在请求路径上为每台机器折叠，并归档原始输出</td><td>RTK、Headroom、Caveman、Compresr、LLMLingua；还有我们免费的 Context Mode Engine</td><td>Context Mode Engine</td><td>RTK Pro 命令策略</td><td>Headroom 跨智能体记忆</td><td>RTK Pro 共享技能</td><td>Headroom 按需取回原件；Context Mode Engine 检索自己的存储</td><td>Context Mode Engine 在续接后恢复快照</td><td>Compresr 在压缩前先汇总历史</td><td>Caveman 短回复、Headroom 详略调控</td></tr>
+    <tr><td><a href="#网页与文档检索">网页与文档检索</a></td><td class="us">给每个 WebFetch 页面打 5 分钟缓存标记；不做搜索或爬取</td><td>Firecrawl、Exa、Tavily、Jina Reader 与 Context7 返回更短的页面或文档文本</td><td>未查到</td><td>未查到</td><td>未查到</td><td>Context7 可安装一个技能</td><td>未查到</td><td>未查到</td><td>未查到</td><td>未查到</td></tr>
+    <tr><td><a href="#智能体安全与-mcp-网关">智能体安全与 MCP 网关</a></td><td class="us">Protect 按行为在调用运行前逐条检查</td><td>未查到</td><td>未查到</td><td>CC Safety Net、dcg、Zenity、Lasso、Knostic、Prisma AIRS、Operant、MintMCP、Obot、Docker MCP Gateway</td><td>未查到</td><td>Snyk Agent Scan 与 Cisco mcp-scanner 可扫描技能</td><td>未查到</td><td>未查到</td><td>未查到</td><td>未查到</td></tr>
+    <tr><td><a href="#沙箱与代码执行">沙箱与代码执行</a></td><td class="us">代码模式把脚本跑在 Worker isolate 里；Protect 检查脚本访问的主机</td><td>未查到</td><td>Cloudflare 的 Code Mode，面向你构建的智能体；E2B、Daytona、Modal 与 Docker Sandboxes 负责运行代码</td><td>Claude Code /sandbox、Codex 沙箱、Cursor 沙箱、Docker Sandboxes</td><td>未查到</td><td>未查到</td><td>未查到</td><td>未查到</td><td>未查到</td><td>未查到</td></tr>
+    <tr><td><a href="#记忆层">记忆层</a></td><td class="us">每个接入的应用一份存储；旧事实关闭而非删除</td><td>未查到</td><td>未查到</td><td>未查到</td><td>mem0、Zep 与 Graphiti、supermemory、claude-mem、Basic Memory、Letta Code、Cognee、Headroom</td><td>Letta Code</td><td>claude-mem、Basic Memory</td><td>未查到</td><td>未查到</td><td>未查到</td></tr>
+    <tr><td><a href="#会话历史与续接">会话历史与续接</a></td><td class="us">网关上留一份副本；可在 Claude Code 或 Codex 里续接；还能检索归档</td><td>未查到</td><td>未查到</td><td>未查到</td><td>未查到</td><td>SpecStory Lore 把历史转成技能</td><td>SpecStory Cloud、Entire、cass、Claude Code History Viewer</td><td>Entire、SpecStory、cass</td><td>未查到</td><td>未查到</td></tr>
+    <tr><td><a href="#可观测性与团队分析">可观测性与团队分析</a></td><td class="us">每个请求的 token、成本与节省，从完整请求读出</td><td>Datadog 找出浪费并给出修法</td><td>未查到</td><td>未查到</td><td>未查到</td><td>未查到</td><td>给人看的追踪：Langfuse、LangSmith、Phoenix、Braintrust</td><td>未查到</td><td>未查到</td><td>未查到</td></tr>
+    <tr><td><a href="#原生客户端功能">原生客户端功能</a></td><td class="us">每个接入的应用、每台机器同一套功能</td><td>Claude Code 与 Codex 压缩、Claude Code 工具搜索、Anthropic 上下文编辑、提示词缓存</td><td>Anthropic 程序化工具调用、Codex <code>exec</code></td><td>Claude Code 权限与 hook、Codex 审批与 requirements.toml、Cursor 运行模式</td><td>Claude Code 自动记忆、Codex 记忆、Anthropic 记忆工具</td><td>Claude Code 与 Codex 技能</td><td>未查到</td><td><code>claude --resume</code>、<code>codex resume</code>、网页版 Claude Code 的 <code>--teleport</code></td><td>Claude Code 与 Codex 自动压缩、Anthropic 压缩与上下文编辑</td><td>Claude Code 输出样式</td></tr>
+    <tr><td><a href="#技能与规则">技能与规则</a></td><td class="us">网关上一份目录；每轮至多一个技能，回复中点名</td><td>未查到</td><td>未查到</td><td>规则文件只是请求；Cursor 可把团队规则设为强制</td><td>CLAUDE.md、AGENTS.md</td><td>Agent Skills、skills.sh、anthropics/skills、Cursor、Cline、Roo 与 Continue 规则</td><td>未查到</td><td>未查到</td><td>未查到</td><td>CLAUDE.md 或 AGENTS.md 里一行可要求某种风格</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="对每款工具问四个问题">对每款工具问四个问题</h2>
+<ul>
+  <li><b>它跑在哪里？</b>在客户端里、在你的机器上、在智能体与模型之间的请求路径上，还是在事后读取数据的厂商云里。</li>
+  <li><b>它是强制还是建议？</b>规则文件是模型读到的文本，模型仍可能不照做；在工具调用之前运行的检查，模型无法绕过。</li>
+  <li><b>支持哪些智能体？</b>Claude Code、Codex、Cursor 等。</li>
+  <li><b>它是改写请求，还是只做记录？</b></li>
+</ul>
+
+<section class="cat" id="llm-网关">
+<h2>LLM 网关</h2>
+<p>网关位于智能体与模型供应商之间。多数网关把请求路由到多家供应商、设置预算并留存日志。</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>工具</th><th>运行位置</th><th>声明的智能体</th><th>许可证</th><th>做什么</th><th>不做什么</th></tr></thead>
+  <tbody>
+    <tr class="us"><td><a href="/docs-cn/context-mode/docs"><b>Context Mode</b></a></td><td>托管在 Cloudflare；每个智能体改一处配置</td><td>Claude Code、Codex、OpenCode、Pi 及其桌面版；Protect 在 Claude Code 与 Codex 上拦截</td><td>商业服务；免费起步，团队可上 Standard，或签合约。模型费用走你的 Claude 或 OpenAI 账号，token 不加价</td><td>工具输出只折叠一次并归档原始输出，瘦身工具 schema，把每条线程压在活动上下文之内，用保护逐条检查工具调用，注入记忆、技能与指令。Claude Code 配对运行及各组配对数据见<a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a>。</td><td>只路由到 Anthropic 与 OpenAI，不含其他供应商。仅托管。暂无 SSO 与团队角色。</td></tr>
+    <tr><td><a href="https://docs.litellm.ai/docs/proxy/guardrails/tool_permission">LiteLLM</a></td><td>自托管代理：Docker、Kubernetes、AWS 或 GCP</td><td>Claude Code、Codex CLI、Claude Desktop，及任何 OpenAI 或 Anthropic API 格式的客户端</td><td>核心 MIT；<code>enterprise</code> 目录按商业许可授权</td><td>路由到 100+ 家供应商。提供虚拟密钥、预算与日志。工具权限防护栏按名称允许或拒绝工具调用并检查参数值；配置 <code>on_disallowed_action</code> 时，Block 会中止请求，Rewrite 会剥离被禁工具并在响应内返回错误信息。另提供 MCP 网关与 Claude Code 插件市场。上下文装满时回退到窗口更大的模型。</td><td>工具输出折叠、记忆与会话续接未查到记载。</td></tr>
+    <tr><td><a href="https://portkey.ai/docs/product/guardrails">Portkey</a>，现为 Prisma AIRS AI Gateway</td><td>托管；其开源网关也可跑在 Node、Docker、Workers 或 Kubernetes 上</td><td>Claude Code、Codex</td><td>网关 MIT；平台商业。Palo Alto Networks 于 2026 年 5 月收购 Portkey。</td><td>1,600+ 模型、预算、回退、缓存、RBAC、MCP 网关。MCP 防护栏检查工具调用的参数与结果；Request Parameters Check 决定放行或拦截请求提供的工具。可把团队技能同步为 SKILL.md 文件。</td><td>其对模型请求的防护栏只检查最后一条消息。对内置 shell 工具调用的检查、折叠、记忆与续接均未查到记载。</td></tr>
+    <tr><td><a href="https://docs.helicone.ai/integrations/anthropic/claude-code">Helicone</a></td><td>云，或用 Docker、Helm 自托管</td><td>Claude Code</td><td>Apache 2.0。Helicone 已被 Mintlify 收购。<a href="https://www.helicone.ai/blog/joining-mintlify">其文章</a>（2026 年 3 月 3 日）称服务以维护模式继续运行，安全更新、新模型与缺陷、性能修复仍会发布。</td><td>请求日志、成本、会话、缓存、限流、提示词。</td><td>其会话只是把请求分组供查看，不能续接。Claude Code 接入不再添新功能。工具调用策略未查到记载。</td></tr>
+    <tr><td><a href="https://openrouter.ai/docs/features/message-transforms">OpenRouter</a></td><td>云</td><td>Claude Code（附接入指南）</td><td>商业</td><td>供应商间故障切换、组织预算、分析。其上下文压缩插件从提示词中部删减消息，直到塞进窗口；对上下文不超过 8k（8,192 token）的端点默认开启。</td><td>工具调用策略、删减内容的归档与记忆均未查到记载。</td></tr>
+    <tr><td><a href="https://developers.cloudflare.com/ai-gateway/">Cloudflare AI Gateway</a></td><td>Cloudflare 网络</td><td>Claude Code，经 Anthropic、Bedrock 或 Vertex</td><td>商业，所有套餐可用</td><td>分析、日志、缓存、限流、重试与回退、BYOK。防护栏检查提示与响应中的不安全内容，可标记或拦截。</td><td>对工具调用的检查与折叠未查到记载。</td></tr>
+    <tr><td><a href="https://developer.konghq.com/ai-gateway/">Kong AI Gateway</a></td><td>Konnect 控制面；数据面可自托管或部署在 Kubernetes</td><td>Claude Code、Codex CLI、Qwen Code</td><td>商业</td><td>路由、语义缓存、token 限流、提示词防护、PII 脱敏、MCP 与 A2A。企业档提供的提示词压缩器基于 LLMLingua 2，会删减文本。</td><td>记忆、续接与能读懂 shell 命令的工具调用规则未查到记载。</td></tr>
+    <tr><td><a href="https://vercel.com/docs/ai-gateway/coding-agents">Vercel AI Gateway</a></td><td>Vercel 云</td><td>一条接入命令支持约 30 款智能体；Claude Code 与 Codex 有专属端点</td><td>商业；token 价格不加价</td><td>路由、回退、预算、请求日志、BYOK。可搭配 Claude 订阅使用。</td><td>折叠、工具调用策略、跨机器的记忆与续接未查到记载。</td></tr>
+    <tr><td><a href="https://code.claude.com/docs/en/claude-apps-gateway">Claude 应用网关</a></td><td>你自己的云：Kubernetes、Cloud Run、ECS</td><td>Claude Code 与 Claude Desktop</td><td>第一方（Anthropic）；内置于 <code>claude</code> 二进制</td><td>按身份提供方分组做 SSO、模型白名单、按组下发托管设置（权限规则、hook、出站白名单）、开销上限、OpenTelemetry、审计事件，以及在 Bedrock、Vertex、Foundry 与 Anthropic API 之间故障切换。</td><td>不支持 Codex。策略经托管设置在客户端内运行。改写请求未查到记载。</td></tr>
+    <tr><td><a href="https://docs.getbifrost.ai/cli-agents/overview">Bifrost</a></td><td>本地或自托管。Edge 版（alpha）可跑在公司每台机器上。</td><td>Claude Code、Codex CLI、Gemini CLI、Cursor、Copilot 等</td><td>Apache 2.0，另有企业版</td><td>23+ 供应商、虚拟密钥、预算、语义缓存、MCP 网关、防护栏、审计日志。</td><td>工具调用策略与折叠未查到记载。</td></tr>
+    <tr><td><a href="https://github.com/agentgateway/agentgateway">agentgateway</a></td><td>独立部署或 Kubernetes</td><td>提供 Claude Code、Claude Desktop、Codex、Cursor、Copilot 等客户端指南</td><td>Apache 2.0（Linux 基金会）</td><td>LLM、MCP 与 A2A 流量的代理，带 RBAC 与 CEL 策略引擎。</td><td>折叠、记忆与 shell 命令策略未查到记载。</td></tr>
+    <tr><td><a href="https://github.com/musistudio/claude-code-router">claude-code-router</a></td><td>你的机器</td><td>Claude Code、Codex、Grok CLI、Kimi CLI、OpenCode 等</td><td>MIT</td><td>把每个智能体送到你选的模型与供应商，支持回退与请求日志。</td><td>压缩、工具调用策略与团队策略未查到记载。</td></tr>
+    <tr><td><a href="https://docs.requesty.ai/">Requesty</a></td><td>云，支持欧盟路由</td><td>Claude Code（附接入指南）</td><td>托管服务；许可未查到记载</td><td>路由、回退、负载均衡、缓存、开销上限、防护栏、SSO、RBAC 与 MCP 网关。</td><td>折叠、记忆与 shell 命令策略未查到记载。</td></tr>
+    <tr><td><a href="https://www.truefoundry.com/ai-gateway">TrueFoundry AI Gateway</a></td><td>你的 VPC、本地部署、气隙环境或多云</td><td>我们读的页面上未查到记载</td><td>商业</td><td>1,600+ 模型、策略控制、实时监控与故障切换、SSO、RBAC 与审计日志，另有 MCP 网关、智能体网关与智能体技能注册表。</td><td>编码智能体接入、折叠与 shell 命令策略在我们读的页面上未查到记载。</td></tr>
+    <tr><td><a href="https://learn.microsoft.com/en-us/azure/api-management/genai-gateway-capabilities">Azure API Management AI 网关</a></td><td>Azure</td><td>我们读的页面上未查到记载</td><td>商业</td><td>按 API 消费方设 token 上限与配额、语义缓存、内容安全检查、远程 MCP 服务器与 A2A API。</td><td>折叠与工具调用策略未查到记载。</td></tr>
+    <tr><td><a href="https://aigateway.envoyproxy.io/">Agent Router</a>，前身为 Envoy AI Gateway</td><td>在 Envoy 上自托管，或用 Tetrate 托管服务</td><td>任何 OpenAI 兼容客户端</td><td><a href="https://github.com/envoyproxy/ai-gateway">Apache 2.0</a>（Agentic AI 基金会）</td><td>一套模型 API 加一个 MCP 工具路由，带凭据、限额与故障切换。</td><td>折叠、记忆与工具调用策略未查到记载。</td></tr>
+  </tbody>
+</table></div>
+<p class="note">未收录：<a href="https://github.com/tensorzero/tensorzero">TensorZero</a>（其仓库已于 2026-06-12 归档），以及现已转做其他产品的 Martian 与 Unify。</p>
+<h3 id="gateways-differs">Context Mode 差在哪里</h3>
+<ul>
+  <li><b>它改写请求所携带的内容。</b>上面多数网关做路由、缓存与日志；OpenRouter 与 Kong 能缩短提示词来腾出空间。Context Mode 在模型首次见到工具输出时就把它折叠，后续轮次以同样方式发送，提示词缓存因此能持续命中。它还瘦身工具 schema，并归档原始输出。见<a href="/docs-cn/context-mode/docs/how-saving-works">上下文节省</a>。</li>
+  <li><b>工具调用按 shell 命令来读。</b>LiteLLM 的工具权限防护栏匹配工具名与参数值，Portkey 的 MCP 防护栏检查 MCP 工具调用的参数。Protect 则穿透约 130 个包装词与载体读懂一条 shell 命令，例如 <code>sudo</code>、<code>sh -c</code>、<code>xargs</code> 与 <code>ssh</code>。见<a href="/docs-cn/context-mode/docs/protect">保护</a>。</li>
+  <li><b>每个接入的应用同一套功能。</b>不少网关同时路由 Claude Code 与 Codex。Context Mode 把折叠、记忆、技能、指令与活动上下文用于它接入的全部 7 个应用，把保护用于 Claude Code 与 Codex。</li>
+  <li><b>节省可核验。</b>Claude Code 配对运行中，一周服务器日志问答任务比 Claude Code 直连<a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/questions-about-a-week-of-server-logs-haiku">便宜 21.9%</a>（Claude Code、Claude Haiku 5.5、9 组配对中 8 组更省、2026-12-13 至 2026-12-14）。见<a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a>。</li>
+  <li><b>token 不加价。</b>模型费用走你自己的账号。OpenRouter 的 Standard 档列明 5.5% 平台费、Business 档 8%，Requesty 按开销"再加 5%"计费，Cloudflare 对经 Unified Billing 购买的额度加收 5%（定价页，查于 2026-09-30）。</li>
+</ul>
+<h3 id="gateways-stronger">什么时候选别的工具</h3>
+<p>如果你现在就需要多家模型供应商、自己的云，或 SSO 与角色，请改选 LiteLLM、Portkey、OpenRouter 或 Claude 应用网关。</p>
+</section>
+
+<section class="cat" id="token-与上下文优化器">
+<h2>token 与上下文优化器</h2>
+<p>这类工具削减智能体要读的内容。多数跑在每位开发者的机器上。</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>工具</th><th>运行位置</th><th>声明的智能体</th><th>许可证</th><th>做什么</th><th>不做什么</th></tr></thead>
+  <tbody>
+    <tr class="us"><td><a href="/docs-cn/context-mode/docs/how-saving-works"><b>Context Mode</b></a></td><td>请求路径上，覆盖指向网关的每台机器</td><td>Claude Code、Codex、OpenCode、Pi 及其桌面版</td><td>商业；所有套餐都有</td><td>工具输出首次经过即折叠，缓存因此持续命中，原始输出进归档库。智能体可逐字节回读（图片除外），密钥与邮箱地址已打码。全功能开启的 Claude Code 配对运行，每项任务附配对数据：<a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a>。</td><td>完全离线运行。</td></tr>
+    <tr><td><a href="https://github.com/rtk-ai/rtk">RTK</a></td><td>每台机器一个二进制文件加一个智能体 hook</td><td>Claude Code、Codex、Cursor、Gemini CLI、Windsurf、Cline 等；README 称支持 18 款 AI 编码工具</td><td>Apache 2.0</td><td>把 shell 命令改写成能过滤、分组、删减输出的 <code>rtk</code> 版本，覆盖 100+ 条命令。<code>rtk gain</code> 可看预估节省。</td><td>只处理 shell 输出。README 称 token 计数为估算值。命令失败或被删减时，完整输出存入本地 SQLite 存储，智能体用 <code>rtk recall</code> 读取。成功运行的输出默认不保留，需手动开启。</td></tr>
+    <tr><td><a href="https://pro.rtk-ai.app/">RTK Pro</a></td><td>SaaS 租户、你自己的云（Helm）或本地部署</td><td>"你组织里的每个智能体"；未给出清单</td><td>商业；<a href="https://pro.rtk-ai.app/pricing">Dev 每月 $6 含 1 席</a>，Teams 每月 $100 起含 5 席，Business 每月 $750 起含 50 席，Enterprise 定制；Dev 与 Teams 有 7 天免费试用</td><td>密钥改写、按团队与项目的 token 视图、拦截危险命令的全组织策略、共享技能、沙箱。</td><td>完整输出归档与实测节省未查到记载。</td></tr>
+    <tr><td><a href="https://github.com/headroomlabs-ai/headroom">Headroom</a></td><td>你的机器，可作为库、本地代理或 MCP 服务器；团队另有付费方案</td><td>Claude Code、Codex、Cursor、Copilot、Cline、Aider、Goose 等</td><td>Apache 2.0</td><td>压缩工具输出、日志、文件与历史。原件留在你的机器上，按需取回。缓存前缀保持不变，只压缩新字节。也削减输出 token，并维护一份跨智能体共享的记忆。README 称在四个基于 MCP 输出构造的场景中 token 减少 21%–57%，重复 JSON 与日志行可减少 90%。</td><td>工具调用策略与跨机器共享记忆未查到记载。其节省是 token 计数，不是按目录价的配对成本运行。</td></tr>
+    <tr><td><a href="https://github.com/JuliusBrussee/caveman">Caveman</a></td><td>你的机器：一个技能、一个本地代理或中间件</td><td>30+ 智能体，含 Claude Code、Codex、Cursor 与 Gemini</td><td>技能与 CLI 为 MIT；代理为 BSL 1.1</td><td>让智能体用短文本作答。代理压缩智能体要读的内容。</td><td>README 称尚未发布经审核的 API 基准。</td></tr>
+    <tr><td><a href="https://github.com/Compresr-ai/Context-Gateway">Compresr Context Gateway</a></td><td>本地代理</td><td>Claude Code、Cursor、OpenClaw</td><td>Apache 2.0</td><td>在后台预先构建历史摘要，压缩因此即时完成。</td><td>实测节省、策略与被删文本的找回均未查到记载。</td></tr>
+    <tr><td><a href="https://github.com/microsoft/LLMLingua">LLMLingua</a></td><td>你代码里的一个库</td><td>无直接支持；可与 LangChain、LlamaIndex 配合</td><td>MIT（微软）</td><td>删去模型用不上的 token 来压缩提示词。</td><td>编码智能体接入未查到记载。删掉的文本不可恢复。</td></tr>
+    <tr><td><a href="https://www.augmentcode.com/context-engine">Augment Context Engine</a></td><td>一个 MCP 服务器，本地或托管</td><td>Claude Code、Codex、Cursor、Gemini CLI、Copilot 等</td><td>商业</td><td>跨仓库、历史与文档按语义检索代码，智能体因此少读。其自报基准中 token 减少 32%。</td><td>不改写请求的其余部分。其数字是基准对比，不是配对成本运行。</td></tr>
+    <tr><td><a href="https://github.com/zilliztech/claude-context">Claude Context</a></td><td>一个 MCP 服务器，需搭配 Milvus 或 Zilliz Cloud 与 embedding API</td><td>Claude Code、Codex CLI 及其他 MCP 客户端</td><td>MIT</td><td>按语义检索代码。README 称在相同检索质量下 token 约减少 40%。</td><td>需要向量数据库与 embedding 密钥。仅做检索。</td></tr>
+    <tr><td><a href="https://github.com/oraios/serena">Serena</a></td><td>你机器上的 MCP 服务器，基于语言服务器</td><td>任何 MCP 客户端</td><td>开源；JetBrains 插件收费</td><td>按符号查找和编辑代码，不必读整个文件。</td><td>实测成本数字未查到记载。</td></tr>
+    <tr><td><a href="https://github.com/yamadashy/repomix">Repomix</a></td><td>CLI、网站或 MCP 服务器</td><td>任何 LLM</td><td>开源</td><td>把仓库打包成单文件供模型使用，可选压缩形式并给出每文件 token 数。</td><td>只处理仓库输入；工具输出与历史不在范围内。</td></tr>
+  </tbody>
+</table></div>
+<h3 id="optimizers-differs">Context Mode 差在哪里</h3>
+<ul>
+  <li><b>就在请求路径上。</b>凡是经过网关的请求都会被折叠，来自任意接入的应用、任意指向网关的机器。机器上没有任何常驻进程。</li>
+  <li><b>只折叠一次，缓存才守得住。</b>结果首次经过即折叠。Anthropic 文档指出，事后清除旧工具结果会产生<a href="https://platform.claude.com/docs/en/build-with-claude/context-editing">缓存写入</a>开销。Headroom 也保持缓存前缀不变。</li>
+  <li><b>折叠后的输出有归档。</b>原始输出在缩短之前先进归档库，每处删减都注明删了什么。智能体可在任意机器上逐字节回读（图片除外），密钥与邮箱地址已打码。Headroom 与 RTK 也保留原件，但只留在产生它的那台机器上。</li>
+  <li><b>用美元度量。</b>Claude Code 配对运行按美元计价，每项任务附配对数据：例如修复一个仓库中五处报错区域，<a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/fix-five-failing-areas-of-one-repo-haiku">成本低 10.3%</a>（Claude Code、Claude Haiku 5.5、9 组配对中 8 组更省、2026-12-12 至 2026-12-14）。Headroom 与 Augment 公布的是 token 计数。见<a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a>。</li>
+</ul>
+<h3 id="optimizers-stronger">什么时候选别的工具</h3>
+<p>如果任何数据都不能离开机器，或你用的智能体超出 Context Mode 接入的 7 个应用，请改选 RTK 或 Headroom；一个人一台机器，可以从我们免费的 <a href="/docs-cn/context-mode/engine">Context Mode Engine</a> 起步。</p>
+<h3 id="context-mode-engine-在本地优化器中的位置">Context Mode Engine 在本地优化器中的位置</h3>
+<div class="specs">
+  <div><span class="k">运行位置</span><span class="v">你的机器：一个 MCP 服务器加客户端内的 hook。没有 hook 的工具经由 AGENTS.md 之类的路由文件接入。</span></div>
+  <div><span class="k">智能体</span><span class="v">18 款 AI 编码工具，含 Claude Code、Cursor、Copilot、Codex 与 Gemini CLI。</span></div>
+  <div><span class="k">许可</span><span class="v">免费，Elastic License 2.0 下的源码可得许可。无需账号。GitHub <span data-reach="stars">39K</span> 星。</span></div>
+  <div><span class="k">做什么</span><span class="v">把大体量工具输出放进沙箱运行，索引进本地 SQLite FTS5 存储供智能体检索，让智能体写短脚本、只有脚本输出进入上下文，并在压缩或续接后恢复快照。</span></div>
+  <div><span class="k">不做什么</span><span class="v">跨机器统一策略，或跨机器共享一份存储。网关则为每个接入的应用保留一份存储，并在 Claude Code 与 Codex 上执行同一套策略。</span></div>
+</div>
+<p>RTK 与 Headroom 是它最近的近邻。RTK 改写 shell 命令；Headroom 经本地代理压缩。Context Mode Engine 通过 MCP 工具与 hook 工作，并把完整输出存进智能体可检索的存储。见 <a href="/docs-cn/context-mode/engine">Context Mode Engine</a>。</p>
+</section>
+
+<section class="cat" id="网页与文档检索">
+<h2>网页与文档检索</h2>
+<p>这类工具把网页或库文档的更短文本交给智能体，让它少读。</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>工具</th><th>运行位置</th><th>声明的智能体</th><th>许可证</th><th>做什么</th><th>不做什么</th></tr></thead>
+  <tbody>
+    <tr class="us"><td><a href="/docs-cn/context-mode/docs/how-saving-works#页面缓存"><b>Context Mode</b></a></td><td>请求路径</td><td>Claude Code</td><td>商业</td><td>给每个 Claude Code WebFetch 页面打上 5 分钟缓存标记，5 分钟内再次读取该页即为缓存读。首次读取的代价是一次全新读取的 1.25 倍。</td><td>搜索或爬取网页。请与这些工具搭配使用。</td></tr>
+    <tr><td><a href="https://github.com/firecrawl/firecrawl">Firecrawl</a></td><td>托管 API，或自托管</td><td>Claude Code、Antigravity、OpenCode 与 MCP 客户端</td><td>AGPL-3.0；云版功能更多</td><td>搜索、抓取与爬取，返回干净的 Markdown 或结构化数据。</td><td>改写请求的其余部分与工具调用策略不在范围内。</td></tr>
+    <tr><td><a href="https://github.com/exa-labs/exa-mcp-server">Exa</a></td><td>托管搜索 API 与 MCP 服务器</td><td>Codex、Claude（插件）与 MCP 客户端</td><td>MCP 服务器 MIT；API 收费</td><td>网页搜索，带高亮、摘要与页面爬取。</td><td>改写请求的其余部分不在范围内。</td></tr>
+    <tr><td><a href="https://github.com/tavily-ai/tavily-mcp">Tavily</a></td><td>托管 API 与 MCP 服务器，远程或本地</td><td>Claude Code、Cline 与 MCP 客户端</td><td>MCP 服务器 MIT；API 需密钥</td><td>提供搜索、抽取、建图与爬取工具。</td><td>改写请求的其余部分不在范围内。</td></tr>
+    <tr><td><a href="https://github.com/jina-ai/reader">Jina Reader</a></td><td>托管 API：一个 URL 前缀</td><td>任何能抓取 URL 的智能体</td><td>Apache 2.0</td><td>把 URL 转成对 LLM 友好的文本，把查询转成搜索结果。</td><td>改写请求的其余部分不在范围内。</td></tr>
+    <tr><td><a href="https://github.com/upstash/context7">Context7</a></td><td>托管服务，经带技能的 CLI 或 MCP 服务器接入</td><td>Cursor、Claude Code 及其他编码智能体</td><td>客户端 MIT；其 API、解析器与爬虫不开源</td><td>最新的库文档，智能体需要时才取回。</td><td>只覆盖库文档。</td></tr>
+  </tbody>
+</table></div>
+<h3 id="web-differs">Context Mode 差在哪里</h3>
+<ul>
+  <li><b>它不搜索也不爬取。</b>请与这些工具搭配使用。网关给每个 Claude Code WebFetch 页面打 5 分钟缓存标记。见<a href="/docs-cn/context-mode/docs/how-saving-works#页面缓存">页面缓存</a>。</li>
+</ul>
+<h3 id="web-stronger">什么时候选别的工具</h3>
+<p>智能体必须搜索、爬取或读库文档时，选 Firecrawl、Exa、Tavily、Jina Reader 或 Context7；它们与网关并行不悖。</p>
+</section>
+
+<section class="cat" id="智能体安全与-mcp-网关">
+<h2>智能体安全与 MCP 网关</h2>
+<p>这类工具决定编码智能体可以运行、访问或读取什么。有的挂进客户端，有的代理 MCP 流量，有的在使用前扫描。</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>工具</th><th>运行位置</th><th>声明的智能体</th><th>许可证</th><th>做什么</th><th>不做什么</th></tr></thead>
+  <tbody>
+    <tr class="us"><td><a href="/docs-cn/context-mode/docs/protect"><b>Context Mode Protect</b></a></td><td>网关上，在 Claude Code 或 Codex 运行调用之前</td><td>Claude Code 与 Codex，同一套策略；Pi 只记录</td><td>商业；所有套餐都有</td><td>按调用的实际行为来读：22 种能力，穿透 98 个包装词与 33 种载体。支持监控模式。API 密钥只能收紧策略。日志可导出为 CSV 或 JSON Lines；策略历史按哈希链串联。</td><td>先请示人工。SSO 或分组范围。看穿脚本文件或编译后的程序；请保持沙箱开启。</td></tr>
+    <tr><td><a href="https://github.com/kenryu42/cc-safety-net">CC Safety Net</a></td><td>每台机器一个 hook</td><td>Claude Code、Codex、Cursor、Gemini CLI、GitHub Copilot CLI、OpenCode 等</td><td>MIT</td><td>解析命令的实际用途，包装词或调换顺序的参数都藏不住。拦截 SSH 密钥、<code>.env</code> 文件与编码 CLI 存放的凭据文件。为 Terraform、AWS、gcloud 与 Azure 提供规则集。</td><td>hook 要在每台机器上安装；策略经 git 共享。审计轨迹留在本机。</td></tr>
+    <tr><td><a href="https://github.com/Dicklesworthstone/destructive_command_guard">dcg</a></td><td>每台机器一个 hook</td><td>Claude Code、Codex CLI、Gemini CLI、Copilot CLI、Cursor 等</td><td>基于 MIT 的自定义许可，附 OpenAI/Anthropic 附加条款</td><td>面向数据库、Kubernetes、Docker、云与 Terraform 的 50+ 规则包。扫描 heredoc 与内联脚本。hook 协议支持处可配 <code>ask</code> 规则。</td><td>配置存于每台机器。格式错误的 hook 输入默认放行并记审计警告，除非你选择 fail-closed。</td></tr>
+    <tr><td><a href="https://www.zenity.io/use-cases/agent-type/coding-personal-agents">Zenity</a></td><td>每台机器的 hook，外加一个 MCP 网关</td><td>Claude Code、Codex、Copilot、Cursor</td><td>商业</td><td>拦下内联命令，一份中央策略，经 hook 与 OpenTelemetry 审计。</td><td>改写请求或成本未查到记载。</td></tr>
+    <tr><td><a href="https://www.lasso.security/use-cases/ai-coding-assistants">Lasso</a></td><td>客户端 hook，经托管设置统一下发；扫描在 Lasso 云端进行</td><td>Claude Code、Cursor、Codex、OpenCode</td><td>商业；其 <a href="https://github.com/lasso-security/claude-hooks">Claude Code hook</a> 为 MIT</td><td>扫描内容中的注入指令，在工具调用运行前检查，可标记或拦截，保留审计轨迹。</td><td>其开源 hook 只告警不拦截。改写请求或成本未查到记载。</td></tr>
+    <tr><td><a href="https://www.knostic.ai/ai-coding-security-solution-kirin">Knostic Kirin</a></td><td>一个 IDE 扩展</td><td>Copilot、Cursor、Claude Code、Windsurf</td><td>商业</td><td>拦下风险代码段与不安全操作，附中央审计。</td><td>未点名支持 Codex。</td></tr>
+    <tr><td><a href="https://www.paloaltonetworks.com/prisma/prisma-ai-runtime-security">Prisma AIRS</a>（Palo Alto Networks）</td><td>端点、网络与云；内联 AI 网关来自 Portkey</td><td>Cursor、Claude Code、Codex、Antigravity</td><td>商业</td><td>跨智能体同一套策略，拦截时可申请例外，提供会话时间线。网关覆盖 LLM、MCP 与 A2A 流量。</td><td>上下文节省与归档未查到记载。</td></tr>
+    <tr><td><a href="https://www.sentinelone.com/press/sentinelone-to-acquire-prompt-security/">Prompt Security</a>（SentinelOne）</td><td>一个带 MCP 网关的商业平台</td><td>点名 ChatGPT、Gemini 与 Claude</td><td>商业</td><td>提供可见性，拦截提示词注入与数据泄露。其 MCP 网关覆盖 13,000+ 个已知 MCP 服务器。</td><td>发布说明中未查到对编码智能体工具调用的检查。</td></tr>
+    <tr><td><a href="https://docs.lakera.ai/docs/quickstart">Lakera Guard</a>（Check Point）</td><td>一个筛查 API</td><td>任何应用</td><td>商业</td><td>筛查提示与输出中的注入、个人数据与恶意链接。</td><td>对编码智能体工具调用的检查未查到记载。</td></tr>
+    <tr><td><a href="https://operant.ai">Operant AI</a></td><td>一个 MCP 网关加端点代理</td><td>Claude Code、Cursor</td><td>商业</td><td>实时放行、拦截或脱敏。</td><td>未点名支持 Codex。</td></tr>
+    <tr><td><a href="https://mintmcp.com">MintMCP</a></td><td>托管 MCP 网关与智能体监控</td><td>Claude Code、Cursor、ChatGPT</td><td>商业</td><td>RBAC、审计、个人数据与密钥扫描。</td><td>只覆盖 MCP 与工具调用。</td></tr>
+    <tr><td><a href="https://github.com/obot-platform/obot">Obot</a></td><td>一个 MCP 网关，可自托管或上云</td><td>Claude、Cursor、VS Code</td><td>MIT</td><td>RBAC、工具调用与 LLM 请求审计，能发现无人批准的 MCP 服务器。</td><td>shell 命令不在范围内。</td></tr>
+    <tr><td><a href="https://docs.docker.com/ai/mcp-catalog-and-toolkit/mcp-gateway/">Docker MCP Gateway</a></td><td>本地容器</td><td>VS Code、Cursor、Claude Desktop、Claude Code</td><td>MIT</td><td>每个 MCP 服务器跑在独立容器里，统一管理其凭据与 OAuth。</td><td>只覆盖 MCP 流量；shell 命令与模型请求不在范围内。</td></tr>
+    <tr><td><a href="https://github.com/snyk/agent-scan">Snyk Agent Scan</a></td><td>本地 CLI；需要 Snyk token</td><td>Claude Code、Codex、Cursor、VS Code、Copilot、Gemini CLI 等</td><td>Apache 2.0</td><td>为 MCP 服务器与技能评估提示词注入、破坏性工具与恶意软件风险。</td><td>只扫描，不在运行时拦截。</td></tr>
+    <tr><td><a href="https://github.com/cisco-ai-defense/mcp-scanner">Cisco mcp-scanner</a></td><td>本地 CLI、API 或网关</td><td>读取 Cursor、Claude、VS Code 与 Windsurf 的配置</td><td>Apache 2.0</td><td>用 YARA 规则、LLM 与 API 扫描 MCP 服务器。</td><td>只扫描。</td></tr>
+    <tr><td><a href="https://github.com/invariantlabs-ai/invariant-gateway">Invariant Gateway</a></td><td>代理，托管或自托管</td><td>Swarm、Autogen、OpenHands、SWE-agent 等框架</td><td>Apache 2.0</td><td>追踪，以及可拦截或记录的防护栏。</td><td>未点名 Claude Code 与 Codex。GitHub 最后更新：2025-11-06。</td></tr>
+  </tbody>
+</table></div>
+<h3 id="security-differs">Context Mode 差在哪里</h3>
+<ul>
+  <li><b>检查就在请求路径上。</b>开启保护后，它在 Claude Code 或 Codex 运行调用之前就做判断。被拦的命令根本不会运行，终端里跑的只是一条携带拒绝信息的 echo。每台机器只依赖一处配置改动，由 CLI 代写。没有这处改动的机器不在保护范围内：它的调用根本到不了网关。</li>
+  <li><b>两个客户端同一套策略，无需安装。</b>同样的规则覆盖指向网关的每台机器上的 Claude Code 与 Codex。CC Safety Net 与 dcg 也能读懂命令，但每台机器各装一个 hook、各留一份日志。</li>
+  <li><b>同一跳既节省又记录。</b>检查调用的那一跳，同时折叠输出、归档并度量节省。</li>
+  <li><b>审计轨迹可核验。</b>每次拦截都进可导出的决策日志。每次策略变更都记录谁改的、怎么改的、为什么改，编辑或删除条目都会破坏哈希链。</li>
+</ul>
+<h3 id="security-stronger">什么时候选别的工具</h3>
+<p>想要一台机器上免费、离线的检查，选 CC Safety Net 或 dcg；需要 SSO、分组策略或能识别注入的模型，选 Prisma AIRS、Zenity 或 Lasso。</p>
+</section>
+
+<section class="cat" id="沙箱与代码执行">
+<h2>沙箱与代码执行</h2>
+<p>沙箱限制程序运行后能触达什么：文件、网络、机器的其余部分。面向智能体的代码执行运行模型写的代码，只有结果进入上下文。</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>工具</th><th>运行位置</th><th>声明的智能体</th><th>许可证</th><th>做什么</th><th>不做什么</th></tr></thead>
+  <tbody>
+    <tr class="us"><td><a href="/docs-cn/context-mode/code-mode"><b>Context Mode 代码模式与保护</b></a></td><td>智能体脚本跑在 Cloudflare Worker isolate 里；保护在网关上</td><td>Claude Code、Codex、OpenCode、Pi 及其桌面版，无需改代码；Protect 在 Claude Code 与 Codex 上拦截</td><td>商业</td><td>智能体写一段短脚本；脚本在 Worker isolate 里运行，打印内容送达模型。开启保护后，脚本访问的每个主机都会被检查。</td><td>隔离你的机器。运行长任务或其他语言：脚本只能是简短 JavaScript，本地文件仍走你智能体的 shell。</td></tr>
+    <tr><td><a href="https://code.claude.com/docs/en/sandboxing">Claude Code /sandbox</a></td><td>你的机器：macOS 用 Seatbelt，Linux 用 bubblewrap 与 seccomp</td><td>Claude Code；其 <a href="https://github.com/anthropics/sandbox-runtime">runtime</a> 可包裹任意进程</td><td>runtime 为 Apache 2.0</td><td>经带域名白名单的本地代理限制文件与网络。管理员可强制启用。</td><td>Anthropic 页面称它"不是完整的隔离边界"。缺依赖时命令会在沙箱外运行，除非管理员关掉这一行为。</td></tr>
+    <tr><td><a href="https://developers.openai.com/codex/concepts/sandboxing.md">Codex 沙箱</a></td><td>你的机器：Seatbelt、bubblewrap、seccomp，另有 Windows 沙箱</td><td>Codex</td><td>Apache 2.0</td><td>网络默认关闭。管理员在 requirements.toml 里锁定沙箱模式、审批策略与域名规则。</td><td>其设置不约束网页搜索、浏览器工具、MCP 连接或模型 API 调用。</td></tr>
+    <tr><td><a href="https://cursor.com/docs/agent/security/run-modes">Cursor 沙箱与运行模式</a></td><td>你的机器：macOS 用 Seatbelt，Linux 用 Landlock 与 seccomp</td><td>Cursor</td><td>商业</td><td>自动审查、白名单与全部放行三种模式，网络规则写在 <code>sandbox.json</code>，管理员可在控制台覆写。</td><td>Cursor 自述其自动审查分类器"可能出错"。仅限 Cursor。</td></tr>
+    <tr><td><a href="https://docs.docker.com/ai/sandboxes/">Docker Sandboxes</a></td><td>一个 microVM，本地或云上</td><td>Claude Code、Codex、Copilot、Cursor、Gemini、Kiro、OpenCode 等</td><td>商业；组织策略需付费档</td><td>把智能体隔离在 microVM 里。宿主代理执行网络策略并注入凭据。</td><td>Docker 页面称"智能体在 VM 内拥有完全控制权"。不逐条读取工具调用。</td></tr>
+    <tr><td><a href="https://code.claude.com/docs/en/devcontainer">Claude Code dev container</a></td><td>Docker，本地或 Codespaces</td><td>Claude Code</td><td>开源仓库中的参考配置</td><td>一个隔离环境，附参考防火墙脚本。</td><td>跳过权限确认时，Anthropic 表示它挡不住恶意项目外传容器可读的内容。</td></tr>
+    <tr><td><a href="https://github.com/e2b-dev/E2B">E2B</a></td><td>云端 Linux VM，或用 Terraform 自托管</td><td>任何智能体，经其 SDK</td><td>Apache 2.0</td><td>按需起一台 VM 来运行智能体代码。</td><td>对笔记本上智能体工具调用的策略未查到记载。</td></tr>
+    <tr><td><a href="https://www.daytona.io/docs/en/">Daytona</a></td><td>云</td><td>任何智能体，经其 SDK</td><td>AGPL-3.0（v0.190.0 的 LICENSE）；核心开发自 2026 年 6 月起不再公开</td><td>沙箱自带内核、文件系统与网络栈。</td><td>对笔记本上智能体工具调用的策略未查到记载。</td></tr>
+    <tr><td><a href="https://modal.com/docs/guide/sandboxes">Modal Sandboxes</a></td><td>Modal 云，基于 gVisor</td><td>任何智能体，经其 SDK</td><td>商业</td><td>运行代码时网络可全关，或限定 CIDR 段与域名。</td><td>沙箱默认存活 5 分钟，上限 24 小时。无工具调用策略。</td></tr>
+    <tr><td><a href="https://blog.cloudflare.com/code-mode/">Cloudflare 的 Code Mode</a></td><td>Cloudflare Workers：模型代码跑在与互联网隔绝的沙箱里，只能触达指定的 MCP 服务器</td><td>你用 Cloudflare Agents SDK 构建的智能体</td><td>Agents SDK 的一部分</td><td>把 MCP 工具转成 TypeScript API。模型对着它写代码，只有代码用 <code>console.log</code> 打出的内容回到智能体。发布于 2025-09-26。</td><td>面向你构建的智能体。文中未查到 Claude Code 或 Codex 的接入方式。</td></tr>
+  </tbody>
+</table></div>
+<h3 id="sandboxes-differs">Context Mode 差在哪里</h3>
+<ul>
+  <li><b>给你已经在用的智能体配上代码模式。</b>智能体写一段短脚本，网关在 Cloudflare Worker isolate 里运行它，只有打印内容送达模型。Cloudflare 的 Code Mode 用的是同一模式，但只面向你用 Agents SDK 构建的智能体。网关把这一模式带给 Claude Code，无需改代码。Codex 自带 <code>exec</code>，在你机器上运行 JavaScript 程序；经网关，脚本则离开本机在 Worker isolate 里运行。开启保护后，脚本访问的每个主机都会对照策略检查。见<a href="/docs-cn/context-mode/code-mode">代码模式</a>。</li>
+  <li><b>保护在调用运行前就做判断。</b>沙箱只能约束已运行的程序。保护则让调用根本不运行，拦截记录在决策日志里。</li>
+  <li><b>两个客户端同一套策略。</b>客户端沙箱要按客户端、按机器分别配置。</li>
+</ul>
+<h3 id="sandboxes-stronger">什么时候选别的工具</h3>
+<p>无论如何都请保持 Claude Code、Codex 或 Cursor 沙箱开启；任务需要一整台 Linux 机器时，再加 E2B、Daytona、Modal 或 Docker Sandboxes：沙箱在程序运行后设限，而保护在调用运行前就读懂了它。</p>
+</section>
+
+<section class="cat" id="记忆层">
+<h2>记忆层</h2>
+<p>这类工具把智能体学到的东西带进后续会话。有的在你机器上写文件，有的则是你从自己代码里调用的 API。</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>工具</th><th>运行位置</th><th>声明的智能体</th><th>许可证</th><th>做什么</th><th>不做什么</th></tr></thead>
+  <tbody>
+    <tr class="us"><td><a href="/docs-cn/context-mode/docs/memory"><b>Context Mode 记忆</b></a></td><td>网关：每账号一份存储，机器上什么都不留</td><td>Claude Code、Codex、OpenCode、Pi 及其桌面版</td><td>商业；所有套餐都有</td><td>从对话轮次与工具输出中挑出事实，在会话开始或压缩之后注入。事实变更时关闭旧行。对 24 条事实的受控测试：24 个记忆块中 0 个残留旧值，追加式存储则是 24 个中 23 个；38 个"当时是什么"的问题全部答对。</td><td>暂无"截至某时点"的单一查询。团队记忆与个人记忆也尚未分开。</td></tr>
+    <tr><td><a href="https://code.claude.com/docs/en/memory">Claude Code 记忆</a></td><td>本地文件：你写的 CLAUDE.md，加 <code>~/.claude/projects</code> 下的自动记忆笔记，每次会话加载 MEMORY.md 索引</td><td>Claude Code</td><td>客户端的一部分</td><td>你写的指令，加上 Claude 工作过程中记下的笔记。</td><td>只留在一台机器上。Codex 读不到自动记忆笔记。</td></tr>
+    <tr><td><a href="https://developers.openai.com/codex/memories">Codex 记忆</a></td><td><code>~/.codex/memories/</code> 下的本地文件</td><td>Codex</td><td>客户端的一部分</td><td>早前对话的摘要与条目。默认关闭。</td><td>OpenAI 页面建议把必需的团队规范写进 AGENTS.md，把记忆当作召回层。只留在一台机器上。</td></tr>
+    <tr><td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">Anthropic 记忆工具</a></td><td>你的应用：Claude 请求对 <code>/memories</code> 的文件操作，由你的代码在你选的存储上执行</td><td>基于 Claude API 构建的应用</td><td>API 的一部分</td><td>为你自己的智能体搭建记忆的积木。</td><td>存储由你自己编写与托管。不是 Claude Code 或 Codex 的功能。</td></tr>
+    <tr><td><a href="https://github.com/mem0ai/mem0">mem0</a> 与 <a href="https://mem0.ai/openmemory">OpenMemory</a></td><td>一个库、一个自托管服务器，或 mem0 云</td><td>OpenMemory：Cursor、VS Code、Claude 与 MCP 客户端</td><td>Apache 2.0；云版收费</td><td>在工作中捕捉编码偏好与模式，注入与当前项目匹配的那些。</td><td>工具调用策略与输出折叠未查到记载。</td></tr>
+    <tr><td><a href="https://github.com/getzep/graphiti">Graphiti</a> 与 Zep</td><td>Graphiti 装在你自己的图数据库里；Zep 是托管服务</td><td>任何 MCP 客户端，经其 MCP 服务器</td><td>Graphiti 为 Apache 2.0；Zep 收费</td><td>一张随时间演化的事实图谱。变更的事实标记为失效，不做删除。</td><td>需要 LLM 与图数据库。编码智能体插件未查到记载。</td></tr>
+    <tr><td><a href="https://supermemory.ai/docs/integrations/claude-code">supermemory</a></td><td>云，或自托管</td><td>Claude Code、Codex、Cursor、OpenCode 等，经插件或 MCP</td><td><a href="https://github.com/supermemoryai/supermemory">MIT</a></td><td>hook 保存对话与重要工具使用。抽取事实，处理变更与矛盾，并把团队记忆与个人记忆分开。</td><td>工具调用策略与输出折叠未查到记载。</td></tr>
+    <tr><td><a href="https://github.com/thedotmack/claude-mem">claude-mem</a></td><td>hook 加一个本地 worker（SQLite 与 Chroma）；另有托管档</td><td>为 Claude Code 而建；提供 OpenCode、Antigravity 等安装器</td><td>Apache 2.0</td><td>保存每次会话的观察记录，压缩后经 MCP 工具检索。</td><td>工具调用策略与输出折叠未查到记载。</td></tr>
+    <tr><td><a href="https://github.com/basicmachines-co/basic-memory">Basic Memory</a></td><td>Markdown 文件加本地 SQLite 索引；另有托管版</td><td>Claude、Codex、Cursor、ChatGPT 与 MCP 客户端</td><td>AGPL 3.0</td><td>你与智能体共读共写的笔记，可检索、可互链。</td><td>工具调用策略与输出折叠未查到记载。</td></tr>
+    <tr><td><a href="https://docs.letta.com/letta-code/memory">Letta Code</a></td><td>它自己的智能体：CLI、桌面应用、浏览器</td><td>Letta Code 智能体</td><td>Apache 2.0</td><td>以 git 为底的记忆文件系统。智能体随时间改写自己的记忆与技能。</td><td>是独立的智能体，不是 Claude Code 或 Codex 的记忆层。</td></tr>
+    <tr><td><a href="https://github.com/topoteretes/cognee">Cognee</a></td><td>本地、自托管或 Cognee Cloud</td><td>Claude Code 与 Codex，经插件；以及 MCP 客户端</td><td>Apache 2.0；云版收费</td><td>把文档、代码与对话转成智能体可检索的知识图谱。可在本地用小模型运行，无需 API 密钥。</td><td>工具调用策略与输出折叠未查到记载。</td></tr>
+    <tr><td><a href="https://github.com/headroomlabs-ai/headroom">Headroom</a> 记忆</td><td>你的机器，属 Headroom 的一部分</td><td>Claude、Codex、Gemini 与 Grok</td><td>Apache 2.0</td><td>跨智能体共享一份记忆存储，自动去重。<code>headroom learn</code> 把修正写进 CLAUDE.md 或 AGENTS.md。</td><td>跨机器共享存储未查到记载。</td></tr>
+  </tbody>
+</table></div>
+<h3 id="memory-differs">Context Mode 差在哪里</h3>
+<ul>
+  <li><b>在请求路径上注入。</b>每台机器不用装插件、hook 或 MCP 服务器。网关在会话开始或压缩之后注入记忆。</li>
+  <li><b>每账号一份存储，处处可用。</b>每个接入的应用共享这份存储。Headroom 也跨智能体共享一份存储，但只在运行它的那台机器上。</li>
+  <li><b>旧事实关闭而非删除。</b>被替换的事实留作历史。Graphiti 也是这么做的。</li>
+  <li><b>与替代方案对比实测。</b>用网关自身代码对 24 条事实做受控测试：关闭旧行让 24 个记忆块全部（24/24）挡住旧值，追加式存储则有 23 个被旧值渗入；覆写式存储答不出 38 个"当时是什么"的问题。<a href="/docs-cn/context-mode/docs/memory#评估封闭旧行改变什么">记忆</a>页附含成本的实测核验。</li>
+</ul>
+<h3 id="memory-stronger">什么时候选别的工具</h3>
+<p>一个客户端一台机器的场景，选 Claude Code 记忆或 Codex 记忆即可；需要自托管、团队记忆或给自己应用用的 API，选 Graphiti、mem0 或 supermemory。</p>
+</section>
+
+<section class="cat" id="可观测性与团队分析">
+<h2>可观测性与团队分析</h2>
+<p>这类工具记录编码智能体的行为。追踪类经 hook 或 OpenTelemetry 记录，工程分析类则把它与 git 和工单关联。</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>工具</th><th>运行位置</th><th>声明的智能体</th><th>许可证</th><th>做什么</th><th>不做什么</th></tr></thead>
+  <tbody>
+    <tr class="us"><td><a href="/docs-cn/context-mode/docs/how-saving-works"><b>Context Mode</b></a></td><td>请求路径；每个应用统一记录</td><td>Claude Code、Codex、OpenCode、Pi 及其桌面版</td><td>商业；Analytics 所有套餐都有</td><td>每个请求的 token、成本与节省，从完整请求读出：系统提示词、工具 schema、CLAUDE.md、技能与工具输出。外加每一次保护拦截。</td><td>评测、数据集或提示词管理。不读 git 或工单。Codex 上部分节省尚未计入。</td></tr>
+    <tr><td><a href="https://langfuse.com/coding-agents">Langfuse</a></td><td>云或自托管。每台机器装 hook 或 OpenTelemetry，或接在 LLM 网关后面。</td><td>Claude Code、Codex、Copilot、Cursor、Kiro、OpenCode、Augment Code、VS Code</td><td>MIT，<code>ee</code> 目录除外。现已并入 ClickHouse。</td><td>追踪、评测、提示词管理，按人或按仓库看成本。</td><td>hook 追踪不改写请求。其指南称应把它"当作遥测，而非强制手段"，并说明其 hook 读不到 CLAUDE.md、技能或自动加载上下文给提示词补充的内容。</td></tr>
+    <tr><td><a href="https://docs.langchain.com/langsmith/trace-claude-code">LangSmith</a></td><td>云、混合或自托管。每台机器装一个 Claude Code 插件。</td><td>Claude Code</td><td>商业</td><td>追踪消息、工具调用、压缩与子智能体。上传前在你机器上先脱敏。支持评测。</td><td>系统提示词不入追踪。不改写请求。</td></tr>
+    <tr><td><a href="https://arize.com/docs/phoenix/integrations/coding-agents/claude-code">Arize Phoenix</a></td><td>自托管或云。带 hook 的 Claude Code 插件；OpenTelemetry。</td><td>Claude Code、Claude Agent SDK</td><td>Elastic License 2.0</td><td>追踪、评测、数据集、实验、提示词演练场。</td><td>不代理请求。</td></tr>
+    <tr><td><a href="https://www.braintrust.dev/docs/integrations/sdk-integrations/claude-code">Braintrust</a></td><td>云，或混合部署用自己的数据面。网关功能处于公开预览。</td><td>Claude Code</td><td>商业；其代理代码开源</td><td>日志、评测、演练场。其网关负责缓存、记录与故障切换。</td><td>改写工具输出或检查工具调用未查到记载。</td></tr>
+    <tr><td><a href="https://docs.datadoghq.com/ai_agents_console/">Datadog Agent Console</a></td><td>Datadog 云，数据来自 Claude Code 的 OpenTelemetry 或 Anthropic 用量集成</td><td>Claude Code、Cursor、GitHub Copilot</td><td>商业；预览中</td><td>开销、会话、合并耗时。能发现重试循环、重复读同一文件等问题，逐项给出月度成本与建议修法。</td><td>拦截或改写智能体请求未查到记载。</td></tr>
+    <tr><td><a href="https://jellyfish.co/platform/ai-impact/">Jellyfish AI Impact</a></td><td>SaaS</td><td>Copilot、Cursor、Claude Code、Amazon Q、Gemini Code Assist、Windsurf、CodeRabbit、Devin、Jules</td><td>商业</td><td>从 git 与规划工具统计每款工具、每个团队的使用率、开销与交付。</td><td>请求内容不在其记载的数据来源之列。</td></tr>
+    <tr><td><a href="https://linearb.helpdocs.io/article/p4lfzfnu0w-ai-tools-integrations">LinearB</a></td><td>SaaS</td><td>Copilot、Cursor、Claude Code、Amazon Q Developer、Amazon Kiro</td><td>商业</td><td>使用率、采纳率与 token，并列交付周期与变更失败率。</td><td>请求内容不在其记载的数据来源之列。</td></tr>
+    <tr><td><a href="https://getdx.com/ai-measurement/">DX</a></td><td>SaaS</td><td>Claude Code、Cursor、GitHub Copilot</td><td>商业</td><td>一套度量使用、影响与成本的框架。按 commit、PR 与仓库统计 AI 代码占比。还能找出闲置许可。</td><td>请求内容不在其记载的数据来源之列。</td></tr>
+    <tr><td><a href="https://www.swarmia.com/product/ai-impact/">Swarmia</a></td><td>SaaS</td><td>Claude Code、GitHub Copilot、Cursor、Codex、CodeRabbit</td><td>商业</td><td>按 PR 与专项统计成本，含交付周期与审查智能体。</td><td>自托管未查到记载。</td></tr>
+    <tr><td><a href="https://www.faros.ai/">Faros AI</a></td><td>SaaS</td><td>公开页面上未查到记载</td><td>商业</td><td>把 AI 编码开销与交付成果挂钩，兼及模型路由与治理。</td><td>其文档需登录；细节未公开记载。</td></tr>
+    <tr><td><a href="https://github.com/ccusage/ccusage">ccusage</a></td><td>你机器上的 CLI，读本地会话文件</td><td>Claude Code、Codex、OpenCode、Amp、Droid 等</td><td>MIT</td><td>从本地数据统计按天、按月、按会话的 token 用量与成本。</td><td>只读本机数据。不改写请求。</td></tr>
+  </tbody>
+</table></div>
+<h3 id="observability-differs">Context Mode 差在哪里</h3>
+<ul>
+  <li><b>它看见完整请求。</b>网关读的是模型读到的内容：系统提示词、工具 schema、CLAUDE.md、技能与工具输出。Langfuse 指南自述其 hook 读不到 CLAUDE.md、技能或自动加载上下文补充的内容。</li>
+  <li><b>先改写请求，再记录改动。</b>追踪器与看板只做记录。Datadog 找出浪费并给修法。Context Mode 则在请求路径上直接削掉一部分浪费，并展示每个请求的 token、成本与节省。</li>
+  <li><b>每个应用统一记录。</b>全部 7 个接入的应用，请求都进同一账号。</li>
+</ul>
+<h3 id="observability-stronger">什么时候选别的工具</h3>
+<p>需要评测与提示词管理，选 Langfuse、LangSmith、Phoenix 或 Braintrust；想把 AI 使用情况与 git、工单挂钩，选 Jellyfish、LinearB、DX、Swarmia 或 Faros AI。</p>
+</section>
+
+<section class="cat" id="原生客户端功能">
+<h2>原生客户端功能</h2>
+<p>Claude Code、Codex 与 Cursor 自带上下文、安全、记忆与续接方面的工具。它们免费、出自第一方，并随每个版本改进。</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>工具</th><th>运行位置</th><th>智能体</th><th>许可证</th><th>做什么</th><th>不做什么</th></tr></thead>
+  <tbody>
+    <tr class="us"><td><a href="/docs-cn/context-mode/docs"><b>Context Mode</b></a></td><td>网关，在客户端之外</td><td>Claude Code、Codex、OpenCode、Pi 及其桌面版；针对 Codex 核验了 28 项网关机制</td><td>商业；每个套餐都有全部功能</td><td>每个接入的应用共享同一归档库、记忆存储、技能目录、指令与活动上下文，Claude Code 与 Codex 同受一条保护策略约束，且处处一致。</td><td>调用前请示人工。请求路径上不留第三方地工作。</td></tr>
+    <tr><td><a href="https://code.claude.com/docs/en/costs">Claude Code</a></td><td>客户端，在你机器上</td><td>Claude Code</td><td>商业</td><td>提示词缓存、自动压缩、<a href="https://code.claude.com/docs/en/mcp">MCP 工具搜索</a>、MCP 输出上限、<a href="https://code.claude.com/docs/en/permissions">权限与 hook</a>、托管设置、<code>--resume</code> 与 <code>--continue</code>、技能、<a href="https://code.claude.com/docs/en/analytics">analytics</a>。</td><td>本地会话文件保留完整记录，客户端不让模型检索它。本地会话与记忆只在一台机器上；网页版 Claude Code 的会话可用 <a href="https://code.claude.com/docs/en/claude-code-on-the-web"><code>--teleport</code></a> 挪进终端。仅限 Claude Code。</td></tr>
+    <tr><td><a href="https://learn.chatgpt.com/docs/config-file/config-reference">Codex</a></td><td>客户端，在你机器上</td><td>Codex</td><td>Apache 2.0</td><td><a href="https://developers.openai.com/codex/cli/slash-commands.md">压缩与 <code>resume</code></a>、自动压缩、工具输出 token 上限、记忆、沙箱与审批、requirements.toml 管理员策略、技能、运行命令的<a href="https://learn.chatgpt.com/docs/config-file/config-reference">统一 <code>exec</code> 工具</a>，以及默认关闭的代码模式。</td><td>本地会话文件保存历史；模型能否检索它未查到记载。仅限 Codex。</td></tr>
+    <tr><td><a href="https://cursor.com/docs/agent/security/run-modes">Cursor</a></td><td>编辑器，在你机器上</td><td>Cursor</td><td>商业</td><td>运行模式与沙箱、可设为强制的<a href="https://cursor.com/docs/context/rules">团队规则</a>、<a href="https://cursor.com/docs/account/teams/analytics">团队分析</a>与 Admin API。</td><td>仅限 Cursor。</td></tr>
+    <tr><td><a href="https://platform.claude.com/docs/en/build-with-claude/context-editing">Anthropic 上下文管理</a></td><td>Claude API</td><td>基于该 API 构建的应用</td><td>API 的一部分</td><td>服务端压缩、清除旧工具结果与思考内容、记忆工具。</td><td>面向自建智能体的人。Anthropic 文档称清除工具结果会产生缓存写入开销。</td></tr>
+    <tr><td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling">Anthropic 工具搜索与程序化工具调用</a></td><td>Claude API</td><td>基于该 API 构建的应用；Claude Code 用的是工具搜索</td><td>API 的一部分</td><td>工具按需加载。代码在容器里运行，中间结果不进上下文。</td><td>要由应用开发者自己接进去。</td></tr>
+    <tr><td><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">提示词缓存</a>（Anthropic、<a href="https://developers.openai.com/api/docs/guides/prompt-caching">OpenAI</a>）</td><td>供应商</td><td>所有客户端</td><td>API 的一部分</td><td>重复输入的计价远低于新输入。</td><td>不缩减请求携带的内容。</td></tr>
+    <tr><td><a href="https://code.claude.com/docs/en/output-styles">Claude Code 输出样式</a></td><td>客户端：面向用户、项目或托管设置的 Markdown 文件</td><td>Claude Code</td><td>客户端的一部分</td><td>改变 Claude Code 的应答方式。内置样式：Default、Proactive、Concise、Explanatory 与 Learning，也可自定义。</td><td>仅限 Claude Code。</td></tr>
+  </tbody>
+</table></div>
+<h3 id="native-differs">Context Mode 差在哪里</h3>
+<ul>
+  <li><b>跨客户端、跨机器。</b>每个接入的应用共享同一归档库、记忆存储、技能目录、指令与活动上下文，Claude Code 与 Codex 同受一条保护策略约束，且处处一致。</li>
+  <li><b>折叠后的输出有归档。</b>网关折叠的工具输出、在<a href="/docs-cn/context-mode/docs/active-context">活动上下文</a>之下移出的旧轮次都会归档，可逐字节回读（图片除外）；密钥与邮箱地址入库前先打码。网关把每条线程压在客户端自身的压缩点之下。</li>
+  <li><b>保护在客户端之外运行。</b>每台机器只依赖一处配置改动，由 CLI 代写。没有这处改动的机器不在保护范围内。</li>
+  <li><b>代码模式离开本机。</b>Anthropic 的程序化工具调用需要你自建应用。网关把这一模式带给 Claude Code。Codex 自带的 <a href="https://learn.chatgpt.com/docs/config-file/config-reference"><code>exec</code> 工具</a>在你机器上运行；而经网关，Codex 的脚本离开本机在 Worker isolate 里运行。</li>
+  <li><b>每个接入的应用同一套指令。</b>Claude Code 输出样式只覆盖 Claude Code。<a href="/docs-cn/context-mode/docs/instructions">指令</a>你只写一次，就能到达全部 7 个应用。</li>
+</ul>
+<h3 id="native-stronger">什么时候选别的工具</h3>
+<p>只用一个客户端、不想让请求路径上有第三方，或需要调用前的请示环节时，仅用自带功能即可。</p>
+</section>
+
+<section class="cat" id="会话历史与续接">
+<h2>会话历史与续接</h2>
+<p>这类工具保存智能体在一次会话中的所作所为，供你检索或接着干。</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>工具</th><th>运行位置</th><th>声明的智能体</th><th>许可证</th><th>做什么</th><th>不做什么</th></tr></thead>
+  <tbody>
+    <tr class="us"><td><a href="/docs-cn/context-mode/docs/session-resume"><b>Context Mode</b></a></td><td>网关为每段对话留一份副本</td><td>Claude Code 与 Codex</td><td>商业</td><td>一条命令即可在任意机器上把对话重建为原生的 Claude Code 或 Codex 会话。<a href="/docs-cn/context-mode/docs/search">搜索</a>能找到提示、命令与归档的工具输出。</td><td>取回每一条工具输出：续接只返回消息文本、工具名与一份摘要。团队共享会话也暂不支持。</td></tr>
+    <tr><td><a href="https://github.com/specstoryai/getspecstory">SpecStory</a></td><td>你的机器，存到 <code>.specstory/history/</code>；SpecStory Cloud 需登录</td><td>Claude Code、Codex CLI、Cursor、Copilot、Gemini CLI、Antigravity、OpenCode 等</td><td>CLI 开源（仓库 Apache 2.0）；云版收费</td><td>本地保存每条会话。配合 SpecStory Cloud 可检索与共享会话，并跨智能体、跨电脑、跨成员续接。云版另有分析功能。</td><td>改写请求与工具调用策略未查到记载。</td></tr>
+    <tr><td><a href="https://github.com/entireio/cli">Entire</a></td><td>一个 CLI 加 git hook；检查点是你仓库里的 git ref</td><td>Claude Code、Codex、Cursor、Antigravity、Pi 等</td><td>MIT</td><td>把每条智能体会话连同它那次 commit 一起保存。<code>entire session resume</code> 按分支接起中断的会话，检查点可检索。</td><td>改写请求与工具调用策略未查到记载。</td></tr>
+    <tr><td><a href="https://github.com/Dicklesworthstone/coding_agent_session_search">cass</a></td><td>你机器上的 TUI 与 CLI；经 SSH 同步其他机器</td><td>Codex、Claude Code、Gemini CLI、Cursor、OpenCode、Aider 等</td><td>MIT，附 OpenAI 与 Anthropic 附加条款</td><td>为多个智能体的本地会话历史建一份统一索引，附续接命令。</td><td>改写请求未查到记载。</td></tr>
+    <tr><td><a href="https://github.com/jhlee0409/claude-code-history-viewer">Claude Code History Viewer</a></td><td>桌面应用或无头服务器，可离线</td><td>Claude Code、Codex CLI、Gemini CLI、Cursor、Cline、OpenCode 等</td><td>MIT</td><td>浏览、检索并分析本地对话历史。</td><td>只读历史；续接与改写请求未查到记载。</td></tr>
+    <tr><td><a href="https://code.claude.com/docs/en/claude-code-on-the-web">网页版 Claude Code</a></td><td>Anthropic 云</td><td>Claude Code</td><td>商业；Pro、Max、Team 套餐及部分 Enterprise 席位可用</td><td>在云端运行会话，用 <code>--cloud</code> 与 <code>--teleport</code> 在云端与终端之间来回搬移。</td><td>仅限 Claude Code。</td></tr>
+  </tbody>
+</table></div>
+<h3 id="sessions-differs">Context Mode 差在哪里</h3>
+<ul>
+  <li><b>一份副本，Claude Code 或 Codex 里续接。</b>凡经过网关的对话，网关都留一份副本。一条命令即可在任意机器上把它重建为原生的 Claude Code 或 Codex 会话。见<a href="/docs-cn/context-mode/docs/session-resume">会话续接</a>。</li>
+  <li><b>搜索覆盖归档。</b><a href="/docs-cn/context-mode/docs/search">搜索</a>能找到提示、命令与归档的工具输出，智能体可逐字节回读（图片除外）；密钥与邮箱地址入库前先打码。</li>
+  <li><b>无需同步。</b>副本在请求路径上就地生成，不需要本地文件夹、git ref 或 SSH 同步。</li>
+</ul>
+<h3 id="sessions-stronger">什么时候选别的工具</h3>
+<p>需要取回会话的每一条工具输出、会话绑定 commit，或智能体超出 Claude Code 与 Codex 时，请改用自带续接、SpecStory、Entire 或 cass。</p>
+</section>
+
+<section class="cat" id="技能与规则">
+<h2>技能与规则</h2>
+<p>有两种东西都被叫作"规则"。规则文件是模型读到的文本；权限是在工具调用之前运行的检查。模型可以无视文本，却绕不过检查。</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>工具</th><th>所在位置</th><th>智能体</th><th>许可证</th><th>强制还是建议</th><th>是否团队级</th></tr></thead>
+  <tbody>
+    <tr class="us"><td><a href="/docs-cn/context-mode/docs/skills"><b>Context Mode 技能</b></a></td><td>网关上；可从任何含 SKILL.md 文件的 GitHub 仓库导入</td><td>Claude Code、Codex、OpenCode、Pi 及其桌面版</td><td>商业；所有套餐都有</td><td>网关经二次校验后每轮至多选一个技能，并在回复中点名。策略由保护强制执行，而非靠规则文件。</td><td>每账号一份目录，处处一致。暂无团队角色。</td></tr>
+    <tr><td><a href="https://code.claude.com/docs/en/skills">Claude Code 技能</a>与<a href="https://code.claude.com/docs/en/plugins/org">插件</a></td><td>本地磁盘上的 SKILL.md：个人、项目、插件或托管设置文件夹</td><td>Claude Code</td><td>客户端的一部分</td><td>建议性质。描述匹配时模型自行加载技能。</td><td>可以。托管设置统一下发技能，并可强制或限定插件市场。</td></tr>
+    <tr><td><a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">Codex AGENTS.md</a>与<a href="https://learn.chatgpt.com/docs/build-skills">技能</a></td><td><code>~/.codex</code> 与自 git 根向下每层目录里的 AGENTS.md；技能在 <code>.agents/skills</code> 与 <code>/etc/codex/skills</code></td><td>Codex</td><td>客户端的一部分</td><td>AGENTS.md 会拼进提示词，默认 32 KiB。</td><td>有管理员技能文件夹，插件可向全组织铺开。</td></tr>
+    <tr><td><a href="https://cursor.com/docs/context/rules">Cursor 规则</a></td><td>git 里的 <code>.cursor/rules</code>、用户规则、控制台里的团队规则、AGENTS.md</td><td>Cursor</td><td>商业</td><td>模型读到的建议。</td><td>团队规则可对所有成员设为强制。</td></tr>
+    <tr><td><a href="https://docs.cline.bot/features/cline-rules">Cline 规则</a></td><td><code>.clinerules</code> 与一个全局文件夹；也读 <code>.cursorrules</code>、<code>.windsurfrules</code> 与 AGENTS.md</td><td>Cline：VS Code、JetBrains、CLI 与桌面应用</td><td>Apache 2.0</td><td>建议。</td><td>未查到记载。</td></tr>
+    <tr><td><a href="https://roocodeinc.github.io/Roo-Code/features/custom-instructions">Roo Code 规则</a></td><td><code>.roo/rules</code>、按模式的规则、AGENTS.md</td><td>Roo Code</td><td>Apache 2.0；仓库已于 2026-05-15 归档</td><td>建议。</td><td>未查到记载。</td></tr>
+    <tr><td><a href="https://docs.continue.dev/customize/deep-dives/rules">Continue 规则</a></td><td><code>.continue/rules</code></td><td>Continue</td><td>Apache 2.0；仓库已不再活跃维护</td><td>建议，追加进系统消息。</td><td>未查到记载。</td></tr>
+    <tr><td><a href="https://agentskills.io">Agent Skills</a></td><td>技能文件夹的开放格式，由 Anthropic 率先提出</td><td>Claude Code、Codex、Gemini CLI、OpenCode 等</td><td>开放标准</td><td>不适用。</td><td>不适用。</td></tr>
+    <tr><td><a href="https://skills.sh">skills.sh</a></td><td>Vercel 出品的目录站；用 <code>npx skills add</code> 安装</td><td>Claude Code、Cursor、Copilot、Cline、Gemini 等</td><td>未查到记载</td><td>不适用。</td><td>不适用。</td></tr>
+    <tr><td><a href="https://github.com/anthropics/skills">anthropics/skills</a></td><td>一个 GitHub 仓库，同时是 Claude Code 插件市场</td><td>Claude Code</td><td>Apache 2.0；其文档类技能为源码可得</td><td>不适用。</td><td>不适用。</td></tr>
+  </tbody>
+</table></div>
+<h3 id="skills-differs">Context Mode 差在哪里</h3>
+<ul>
+  <li><b>技能住在网关上，不在磁盘上。</b>一份目录即可覆盖所有经过网关的机器上的每个接入应用。可从任何存有 SKILL.md 文件的 GitHub 仓库导入。见<a href="/docs-cn/context-mode/docs/skills">技能</a>。</li>
+  <li><b>技能由网关来选。</b>它把你的消息与每个技能的名称、描述比对，再做一次校验，每轮至多加载一个技能，并在回复中点名。在 Claude Code 与 Codex 里，则由模型根据描述自行决定。</li>
+  <li><b>策略是检查，不是规则文件。</b>保护在网关上、于 Claude Code 或 Codex 运行调用之前做判断。AGENTS.md 或 CLAUDE.md 里的一行字，模型未必照办。</li>
+  <li><b>代价写明。</b>在我们的基准账号里，技能清单约占 760 token。细节见<a href="/docs-cn/context-mode/docs/skills">技能</a>页。</li>
+</ul>
+<h3 id="skills-stronger">什么时候选别的工具</h3>
+<p>今天就要把技能铺到全组织，请改用 Claude Code 托管设置、插件市场或 Codex 管理员技能文件夹。</p>
+</section>
+
+<h2 id="当前的局限">当前的局限</h2>
+<ul>
+  <li><b>强制拦截只覆盖两个客户端。</b>保护在 Claude Code 与 Codex 上拦截调用；对 Pi 只记录、不拦截。</li>
+  <li><b>两家供应商。</b>Anthropic 与 OpenAI。</li>
+  <li><b>OpenCode 与 Pi 需要你自己的 API 密钥。</b>OpenCode 用 Anthropic API 密钥。Pi 用 Anthropic 或 OpenAI API 密钥；它不会把 Claude 订阅走过网关。</li>
+  <li><b>托管在 Cloudflare，单一账号。</b>没有本地部署版；Enterprise 档网关可跑在你自己的 Cloudflare 账号里。暂无 SSO、SCIM 与团队角色；每账号一条保护策略。</li>
+  <li><b>每条提示都经过网关。</b>密钥与邮箱地址在进归档库前打码，保护决策日志不存命令文本。</li>
+  <li><b>数据保留。</b>存下的提示词暂无自动过期，控制台也没有删除或导出按钮。提出要求，我们会删除你账号的数据；保护策略可以自行导出。</li>
+  <li><b>保护读的是调用，不是程序。</b>脚本文件、编译后的程序或运行时才解码的载荷都能绕过它。请保持智能体的沙箱开启。</li>
+  <li><b>Codex 缺口。</b>Codex 上部分节省尚未计入。我们的配对成本运行都在 Claude Code 上。</li>
+  <li><b>工具搜索要设一个开关。</b>走网关时，Claude Code 会关闭工具搜索，除非设置 <code>ENABLE_TOOL_SEARCH=true</code>（<a href="https://code.claude.com/docs/en/mcp">Claude Code MCP 文档</a>）。Context Mode CLI 会帮你设好。</li>
+</ul>
+
+<h2 id="资料来源">资料来源</h2>
+<p>查于 2026-09-29；标注 2026-09-30 的清单为当天查得或复核。</p>
+<ul>
+  <li>定价页，查于 2026-09-30：<a href="https://claude.com/pricing">Claude</a>、<a href="https://cursor.com/pricing">Cursor</a>、<a href="https://portkey.ai/pricing">Portkey</a>、<a href="https://www.litellm.ai/enterprise">LiteLLM Enterprise</a>、<a href="https://openrouter.ai/pricing">OpenRouter</a>、<a href="https://www.requesty.ai/pricing">Requesty</a>、<a href="https://developers.cloudflare.com/ai-gateway/reference/pricing/">Cloudflare AI Gateway</a>、<a href="https://www.helicone.ai/pricing">Helicone</a>、<a href="https://konghq.com/pricing">Kong</a>、<a href="https://www.truefoundry.com/pricing">TrueFoundry</a>、<a href="https://mem0.ai/pricing">mem0</a>、<a href="https://supermemory.ai/pricing">supermemory</a>、<a href="https://www.getzep.com/pricing">Zep</a>、<a href="https://www.letta.com/pricing">Letta</a>、<a href="https://langfuse.com/pricing">Langfuse</a>、<a href="https://www.langchain.com/pricing">LangSmith</a>、<a href="https://www.braintrust.dev/pricing">Braintrust</a>、<a href="https://www.swarmia.com/pricing/">Swarmia</a>、<a href="https://linearb.io/pricing">LinearB</a>、<a href="https://snyk.io/plans/">Snyk</a>、<a href="https://www.docker.com/pricing/">Docker</a>。ChatGPT、Headroom、RTK Pro、Lasso、Zenity、Prompt Security 与 Lakera 的定价页未公开或未能抓取。</li>
+  <li>2026-09-30 复核：<a href="https://github.com/rtk-ai/rtk">RTK README</a>（18 款 AI 编码工具、<code>rtk recall</code>）、<a href="https://pro.rtk-ai.app/pricing">RTK Pro 定价</a>（Dev 每月 $6；7 天试用）、<a href="https://www.helicone.ai/blog/joining-mintlify">Helicone 并入 Mintlify</a>、<a href="https://learn.chatgpt.com/docs/config-file/config-reference">Codex 配置参考</a>（统一 <code>exec</code> 工具、代码模式）</li>
+  <li>命令防护，查于 2026-09-30：<a href="https://github.com/kenryu42/cc-safety-net">CC Safety Net</a>、<a href="https://github.com/Dicklesworthstone/destructive_command_guard">dcg</a></li>
+  <li>查于 2026-09-30：<a href="https://docs.litellm.ai/docs/proxy/guardrails/tool_permission">LiteLLM 工具权限</a>、<a href="https://portkey.ai/docs/product/mcp-gateway/guardrails">Portkey MCP 防护栏</a>、<a href="https://portkey.ai/docs/product/guardrails/list-of-guardrail-checks">Portkey 防护栏检查项</a>、<a href="https://agentgateway.dev/docs/standalone/latest/integrations/llm/clients/claude-code/">agentgateway 客户端</a>、<a href="https://openrouter.ai/docs/features/message-transforms">OpenRouter 上下文压缩</a>、<a href="https://docs.requesty.ai/">Requesty</a>、<a href="https://www.truefoundry.com/ai-gateway">TrueFoundry AI Gateway</a>、<a href="https://learn.microsoft.com/en-us/azure/api-management/genai-gateway-capabilities">Azure API Management AI 网关</a>、<a href="https://aigateway.envoyproxy.io/">Agent Router</a>、<a href="https://github.com/envoyproxy/ai-gateway">GitHub 上的 Agent Router</a>、<a href="https://github.com/headroomlabs-ai/headroom">Headroom</a>、<a href="https://github.com/firecrawl/firecrawl">Firecrawl</a>、<a href="https://github.com/exa-labs/exa-mcp-server">Exa MCP</a>、<a href="https://github.com/tavily-ai/tavily-mcp">Tavily MCP</a>、<a href="https://github.com/jina-ai/reader">Jina Reader</a>、<a href="https://github.com/upstash/context7">Context7</a>、<a href="https://blog.cloudflare.com/code-mode/">Cloudflare 的 Code Mode</a>、<a href="https://github.com/daytonaio/daytona">GitHub 上的 Daytona</a>、<a href="https://github.com/topoteretes/cognee">Cognee</a>、<a href="https://github.com/specstoryai/getspecstory">SpecStory</a>、<a href="https://docs.specstory.com/integrations/claude-code">SpecStory 文档</a>、<a href="https://github.com/entireio/cli">Entire CLI</a>、<a href="https://entire.io/blog/hello-entire-world/">Entire 发布文</a>、<a href="https://github.com/Dicklesworthstone/coding_agent_session_search">cass</a>、<a href="https://github.com/jhlee0409/claude-code-history-viewer">Claude Code History Viewer</a>、<a href="https://github.com/ccusage/ccusage">ccusage</a>、<a href="https://langfuse.com/blog/joining-clickhouse">Langfuse 并入 ClickHouse</a>、<a href="https://langfuse.com/resources/engineering/coding-agent-tracing">Langfuse 编码智能体追踪</a>、<a href="https://code.claude.com/docs/en/mcp">Claude Code MCP</a>、<a href="https://code.claude.com/docs/en/claude-code-on-the-web">网页版 Claude Code</a>、<a href="https://code.claude.com/docs/en/output-styles">Claude Code 输出样式</a>、<a href="https://code.claude.com/docs/en/claude-apps-gateway">Claude 应用网关</a>，以及我们自己的页面 <a href="/docs-cn/context-mode/context-saving">Context Mode Engine</a></li>
+  <li>LLM 网关：<a href="https://github.com/BerriAI/litellm">GitHub 上的 LiteLLM</a>、<a href="https://docs.litellm.ai/docs/proxy/guardrails/tool_permission">LiteLLM 工具权限</a>、<a href="https://docs.litellm.ai/docs/tutorials/claude_code_plugin_marketplace">LiteLLM 插件市场</a>、<a href="https://docs.litellm.ai/docs/proxy/reliability">LiteLLM 回退</a>、<a href="https://portkey.ai/docs/integrations/libraries/claude-code">Portkey Claude Code</a>、<a href="https://portkey.ai/docs/integrations/libraries/codex">Portkey Codex</a>、<a href="https://portkey.ai/docs/product/guardrails">Portkey 防护栏</a>、<a href="https://github.com/Portkey-AI/gateway">GitHub 上的 Portkey 网关</a>、<a href="https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-completes-acquisition-of-portkey-to-secure-ai-agents">Palo Alto Networks 与 Portkey</a>、<a href="https://github.com/Helicone/helicone">GitHub 上的 Helicone</a>、<a href="https://www.helicone.ai/blog/joining-mintlify">Helicone 并入 Mintlify</a>、<a href="https://docs.helicone.ai/integrations/anthropic/claude-code">Helicone Claude Code</a>、<a href="https://docs.helicone.ai/features/sessions">Helicone 会话</a>、<a href="https://openrouter.ai/docs/guides/guides/claude-code-integration">OpenRouter Claude Code</a>、<a href="https://openrouter.ai/docs/features/message-transforms">OpenRouter transforms</a>、<a href="https://developers.cloudflare.com/ai-gateway/">Cloudflare AI Gateway</a>、<a href="https://developers.cloudflare.com/ai-gateway/features/guardrails/">Cloudflare 防护栏</a>、<a href="https://developer.konghq.com/ai-gateway/">Kong AI Gateway</a>、<a href="https://developer.konghq.com/ai-gateway/ai-clis/">Kong AI CLI</a>、<a href="https://developer.konghq.com/plugins/ai-prompt-compressor/">Kong 提示词压缩器</a>、<a href="https://vercel.com/docs/ai-gateway">Vercel AI Gateway</a>、<a href="https://vercel.com/docs/ai-gateway/coding-agents">Vercel 编码智能体</a>、<a href="https://code.claude.com/docs/en/claude-apps-gateway">Claude 应用网关</a>、<a href="https://code.claude.com/docs/en/llm-gateway">Claude Code LLM 网关</a>、<a href="https://github.com/maximhq/bifrost">GitHub 上的 Bifrost</a>、<a href="https://docs.getbifrost.ai/cli-agents/overview">Bifrost CLI 智能体</a>、<a href="https://docs.getbifrost.ai/edge/overview">Bifrost Edge</a>、<a href="https://github.com/agentgateway/agentgateway">agentgateway</a>、<a href="https://github.com/musistudio/claude-code-router">claude-code-router</a>、<a href="https://github.com/tensorzero/tensorzero">TensorZero</a></li>
+  <li>token 与上下文优化器：<a href="https://github.com/rtk-ai/rtk">RTK</a>、<a href="https://www.rtk-ai.app/">RTK 官网</a>、<a href="https://pro.rtk-ai.app/">RTK Pro</a>、<a href="https://github.com/headroomlabs-ai/headroom">Headroom</a>、<a href="https://github.com/JuliusBrussee/caveman">Caveman</a>、<a href="https://github.com/Compresr-ai/Context-Gateway">Compresr Context Gateway</a>、<a href="https://github.com/microsoft/LLMLingua">LLMLingua</a>、<a href="https://www.augmentcode.com/context-engine">Augment Context Engine</a>、<a href="https://docs.augmentcode.com/context-services/mcp/overview">Augment MCP</a>、<a href="https://github.com/zilliztech/claude-context">Claude Context</a>、<a href="https://github.com/oraios/serena">Serena</a>、<a href="https://github.com/yamadashy/repomix">Repomix</a></li>
+  <li>智能体安全与 MCP 网关：<a href="https://www.zenity.io/use-cases/agent-type/coding-personal-agents">Zenity</a>、<a href="https://www.lasso.security/use-cases/ai-coding-assistants">Lasso</a>、<a href="https://github.com/lasso-security/claude-hooks">Lasso claude-hooks</a>、<a href="https://github.com/lasso-security/mcp-gateway">Lasso mcp-gateway</a>、<a href="https://www.knostic.ai/ai-coding-security-solution-kirin">Knostic Kirin</a>、<a href="https://www.paloaltonetworks.com/prisma/prisma-ai-runtime-security">Prisma AIRS</a>、<a href="https://www.sentinelone.com/press/sentinelone-to-acquire-prompt-security/">SentinelOne 与 Prompt Security</a>、<a href="https://docs.lakera.ai/docs/quickstart">Lakera Guard</a>、<a href="https://operant.ai">Operant AI</a>、<a href="https://mintmcp.com">MintMCP</a>、<a href="https://obot.ai">Obot</a>、<a href="https://github.com/obot-platform/obot">GitHub 上的 Obot</a>、<a href="https://docs.docker.com/ai/mcp-catalog-and-toolkit/mcp-gateway/">Docker MCP Gateway</a>、<a href="https://github.com/docker/mcp-gateway">GitHub 上的 Docker MCP Gateway</a>、<a href="https://github.com/snyk/agent-scan">Snyk Agent Scan</a>、<a href="https://github.com/cisco-ai-defense/mcp-scanner">Cisco mcp-scanner</a>、<a href="https://github.com/cisco-ai-defense/defenseclaw">Cisco DefenseClaw</a>、<a href="https://github.com/invariantlabs-ai/invariant-gateway">Invariant Gateway</a></li>
+  <li>沙箱：<a href="https://code.claude.com/docs/en/sandboxing">Claude Code 沙箱</a>、<a href="https://github.com/anthropics/sandbox-runtime">sandbox-runtime</a>、<a href="https://code.claude.com/docs/en/devcontainer">Claude Code dev container</a>、<a href="https://developers.openai.com/codex/concepts/sandboxing.md">Codex 沙箱</a>、<a href="https://learn.chatgpt.com/docs/sandboxing">Codex 沙箱（ChatGPT 文档）</a>、<a href="https://cursor.com/docs/agent/security/run-modes">Cursor 运行模式</a>、<a href="https://cursor.com/docs/agent/security">Cursor 安全</a>、<a href="https://docs.docker.com/ai/sandboxes/">Docker Sandboxes</a>、<a href="https://docs.docker.com/ai/sandboxes/security/">Docker Sandboxes 安全</a>、<a href="https://github.com/e2b-dev/E2B">E2B</a>、<a href="https://www.daytona.io/docs/en/">Daytona</a>、<a href="https://github.com/daytonaio/daytona">GitHub 上的 Daytona</a>、<a href="https://modal.com/docs/guide/sandboxes">Modal Sandboxes</a>、<a href="https://modal.com/docs/guide/sandbox-networking">Modal 网络</a></li>
+  <li>记忆层：<a href="https://code.claude.com/docs/en/memory">Claude Code 记忆</a>、<a href="https://developers.openai.com/codex/memories">Codex 记忆</a>、<a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">Anthropic 记忆工具</a>、<a href="https://github.com/mem0ai/mem0">mem0</a>、<a href="https://mem0.ai/openmemory">OpenMemory</a>、<a href="https://github.com/getzep/graphiti">Graphiti</a>、<a href="https://supermemory.ai/docs/integrations/claude-code">supermemory Claude Code</a>、<a href="https://github.com/supermemoryai/supermemory">GitHub 上的 supermemory</a>、<a href="https://github.com/thedotmack/claude-mem">claude-mem</a>、<a href="https://github.com/basicmachines-co/basic-memory">Basic Memory</a>、<a href="https://docs.letta.com/letta-code/memory">Letta Code 记忆</a>、<a href="https://github.com/letta-ai/letta-code">GitHub 上的 Letta Code</a></li>
+  <li>可观测性与团队分析：<a href="https://langfuse.com/docs">Langfuse 文档</a>、<a href="https://github.com/langfuse/langfuse">GitHub 上的 Langfuse</a>、<a href="https://langfuse.com/integrations/other/claude-code">Langfuse Claude Code</a>、<a href="https://langfuse.com/coding-agents">Langfuse 编码智能体</a>、<a href="https://langfuse.com/resources/engineering/coding-agent-tracing">Langfuse 编码智能体追踪</a>、<a href="https://docs.langchain.com/langsmith/trace-claude-code">LangSmith Claude Code</a>、<a href="https://github.com/Arize-ai/phoenix">GitHub 上的 Phoenix</a>、<a href="https://arize.com/docs/phoenix/integrations/coding-agents/claude-code">Phoenix Claude Code</a>、<a href="https://www.braintrust.dev/docs/integrations/sdk-integrations/claude-code">Braintrust Claude Code</a>、<a href="https://www.braintrust.dev/docs/deploy/gateway">Braintrust Gateway</a>、<a href="https://docs.datadoghq.com/ai_agents_console/">Datadog Agent Console</a>、<a href="https://docs.datadoghq.com/llm_observability/">Datadog LLM 可观测性</a>、<a href="https://jellyfish.co/platform/ai-impact/">Jellyfish</a>、<a href="https://linearb.helpdocs.io/article/p4lfzfnu0w-ai-tools-integrations">LinearB</a>、<a href="https://getdx.com/ai-measurement/">DX</a>、<a href="https://www.swarmia.com/product/ai-impact/">Swarmia</a>、<a href="https://www.faros.ai/">Faros AI</a></li>
+  <li>原生客户端功能：<a href="https://code.claude.com/docs/en/costs">Claude Code 成本</a>、<a href="https://code.claude.com/docs/en/mcp">Claude Code MCP</a>、<a href="https://code.claude.com/docs/en/permissions">Claude Code 权限</a>、<a href="https://code.claude.com/docs/en/hooks">Claude Code hook</a>、<a href="https://code.claude.com/docs/en/common-workflows.md">Claude Code 工作流</a>、<a href="https://code.claude.com/docs/en/analytics">Claude Code analytics</a>、<a href="https://code.claude.com/docs/en/monitoring-usage">Claude Code OpenTelemetry</a>、<a href="https://developers.openai.com/codex/config-reference">Codex 配置参考</a>、<a href="https://developers.openai.com/codex/cli/slash-commands.md">Codex 斜杠命令</a>、<a href="https://cursor.com/docs/account/teams/analytics">Cursor 分析</a>、<a href="https://cursor.com/docs/account/teams/admin-api">Cursor Admin API</a>、<a href="https://platform.claude.com/docs/en/build-with-claude/context-editing">Anthropic 上下文编辑</a>、<a href="https://platform.claude.com/docs/en/build-with-claude/compaction">Anthropic 压缩</a>、<a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool">Anthropic 工具搜索</a>、<a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling">Anthropic 程序化工具调用</a>、<a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">Anthropic 提示词缓存</a>、<a href="https://developers.openai.com/api/docs/guides/prompt-caching">OpenAI 提示词缓存</a></li>
+  <li>技能与规则：<a href="https://code.claude.com/docs/en/skills">Claude Code 技能</a>、<a href="https://code.claude.com/docs/en/plugin-marketplaces">Claude Code 市场</a>、<a href="https://code.claude.com/docs/en/plugins/org">面向组织的 Claude Code 插件</a>、<a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">Codex AGENTS.md</a>、<a href="https://learn.chatgpt.com/docs/build-skills">Codex 技能</a>、<a href="https://cursor.com/docs/context/rules">Cursor 规则</a>、<a href="https://docs.cline.bot/features/cline-rules">Cline 规则</a>、<a href="https://roocodeinc.github.io/Roo-Code/features/custom-instructions">Roo Code 规则</a>、<a href="https://github.com/RooCodeInc/Roo-Code">GitHub 上的 Roo Code</a>、<a href="https://docs.continue.dev/customize/deep-dives/rules">Continue 规则</a>、<a href="https://github.com/continuedev/continue">GitHub 上的 Continue</a>、<a href="https://agentskills.io">Agent Skills</a>、<a href="https://skills.sh">skills.sh</a>、<a href="https://github.com/anthropics/skills">anthropics/skills</a></li>
+</ul>
+<p>这里的哪条过时了？告诉我们，马上改。</p>
+
+<div class="next">
+  <a class="btn btn-primary" href="/docs-cn/context-mode/docs/quick-start">接入你的智能体</a>
+  <a class="btn btn-ghost" href="/docs-cn/context-mode/docs">它是什么</a>
+  <a class="btn btn-ghost" href="/docs-cn/context-mode/docs/benchmarks">查看基准测试</a>
+</div>
+<nav class="doc-pager" aria-label="上一篇与下一篇"><a class="doc-pg pv" href="/docs-cn/context-mode/docs/benchmarks"><span>上一篇</span><b>基准测试</b></a><a class="doc-pg nx" href="/docs-cn/context-mode/docs/engine"><span>下一篇</span><b>为什么选择 Engine</b></a></nav></article><aside class="doc-toc" aria-label="本页内容"><p>本页内容</p><a href="#关键事实">关键事实</a><a href="#总结">总结</a><a href="#两款产品">两款产品</a><a href="#用同一套维度看-context-mode">用同一套维度看 Context Mode</a><a href="#市场格局">市场格局</a><a href="#对每款工具问四个问题">对每款工具问四个问题</a><a href="#当前的局限">当前的局限</a><a href="#资料来源">资料来源</a></aside></main>
+<footer>
+  <div class="wrap x-foot-grid">
+    <div class="x-foot-brand">
+      <a href="/docs-cn/context-mode/" class="topnav-brand" aria-label="Context Mode 首页">Context Mode<span class="cursor"></span></a>
+      <p>编码智能体与模型之间的控制面。</p>
+    </div>
+    <div class="x-foot-col">
+      <p class="x-foot-h">产品</p>
+      <a href="/docs-cn/context-mode/">Context Mode</a>
+      <a href="/docs-cn/context-mode/engine">Engine</a>
+      <a href="/docs-cn/context-mode/open-source/stats">开源数据</a>
+      <a href="/docs-cn/context-mode/context-saving">上下文节省</a>
+      <a href="/docs-cn/context-mode/recall">召回</a>
+      <a href="/docs-cn/context-mode/protect">保护</a>
+    </div>
+    <div class="x-foot-col">
+      <p class="x-foot-h">资源</p>
+      <a href="/docs-cn/context-mode/docs">文档</a>
+      <a href="/docs-cn/context-mode/docs/quick-start">快速开始</a>
+      <a href="/docs-cn/context-mode/docs/ci">无头 CI</a>
+      <a href="/docs-cn/context-mode/pricing">定价</a>
+      <a href="/docs-cn/context-mode/blog">博客</a>
+      <a href="https://status.contextmode.ai">状态</a>
+      <a href="/docs-cn/context-mode/brand">品牌</a>
+      <a href="/docs-cn/context-mode/llms.txt">llms.txt</a>
+    </div>
+    <div class="x-foot-col footer-bench">
+      <p class="x-foot-h">基准测试</p>
+      <a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a>
+      <a href="/docs-cn/context-mode/benchmarks/vs-induction">对比 Induction</a>
+      <a href="/docs-cn/context-mode/try">试用</a>
+      <a href="https://github.com/contextmode/ci-agent-bench/generate">复现</a>
+    </div>
+    <div class="x-foot-col footer-guides">
+      <p class="x-foot-h">指南</p>
+      <a href="/docs-cn/context-mode/guides/reduce-claude-code-costs">如何降低 Claude Code 开销</a>
+      <a href="/docs-cn/context-mode/guides/what-is-a-coding-agent-gateway">什么是编码智能体网关？</a>
+    </div>
+    <div class="x-foot-col">
+      <p class="x-foot-h">公司</p>
+      <a href="/docs-cn/context-mode/about">关于</a>
+      <a href="/docs-cn/context-mode/contact">联系</a>
+      <a href="/docs-cn/context-mode/privacy">隐私</a>
+      <a href="/docs-cn/context-mode/security">安全</a>
+      <a href="/docs-cn/context-mode/partners">合作伙伴</a>
+      <a href="https://console.contextmode.ai/app">控制台</a>
+      <a href="https://github.com/mksglu/context-mode">GitHub</a>
+      <a href="mailto:sales@context-mode.com">联系销售</a>
+    </div>
+  </div>
+  <div class="wrap"><div class="x-foot-base">
+    <span>© 2026 MKSF LTD <a class="x-foot-status" href="https://status.contextmode.ai"><i></i><span>状态</span></a></span>
+    <span class="footer-addr">MKSF LTD · Suite 8805 5 Brayford Square · London E1 0SG · United Kingdom</span>
+  </div></div>
+</footer>
+<script>
+(()=>{const ls=[...document.querySelectorAll('.doc-toc a')];if(!ls.length)return;
+const hs=ls.map(a=>document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+const on=()=>{let k=0;hs.forEach((h,i)=>{if(h.getBoundingClientRect().top<120)k=i});ls.forEach((a,i)=>a.classList.toggle('on',i===k))};
+addEventListener('scroll',on,{passive:true});on();})();
+</script>
+
+<dialog class="cm-dlg" id="cm-signup" aria-labelledby="cm-signup-h" aria-describedby="cm-signup-v">
+<div class="cm-dlg-in">
+<span class="cm-grab" aria-hidden="true"></span>
+<button class="cm-x" type="button" data-close aria-label="关闭"><svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg></button>
+<h2 id="cm-signup-h">免费开始</h2>
+<p class="cm-val" id="cm-signup-v">Context Mode Gateway：你的编码智能体记得你的项目，你也看得见它花了多少。Context Mode Engine 从终端即可安装。</p>
+<div class="cm-prov">
+<a class="btn btn-primary" data-provider="github" href="https://console.contextmode.ai/gh-start"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>使用 GitHub 继续</a>
+<a class="btn btn-ghost" data-provider="google" href="https://console.contextmode.ai/g-start"><svg viewBox="0 0 18 18" aria-hidden="true"><path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 01-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62z"/><path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.84.86-3.04.86-2.34 0-4.32-1.58-5.03-3.7H.96v2.33A9 9 0 009 18z"/><path fill="#FBBC05" d="M3.97 10.72A5.4 5.4 0 013.68 9c0-.6.1-1.18.29-1.72V4.95H.96A9 9 0 000 9c0 1.45.35 2.83.96 4.05l3.01-2.33z"/><path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58C13.46.89 11.43 0 9 0A9 9 0 00.96 4.95l3.01 2.33C4.68 5.16 6.66 3.58 9 3.58z"/></svg>使用 Google 继续</a>
+</div>
+<p class="cm-fine">免费开始：10,000 次请求，全功能，无需信用卡。登录后，控制台会给你一条接入编码智能体的命令。</p>
+<a class="cm-docs" href="/docs-cn/context-mode/docs/quick-start">阅读文档</a>
+</div>
+</dialog>
+<script src="/docs-cn/context-mode/attribution.js" defer></script>
+<script src="/docs-cn/context-mode/onboard.js" defer></script>
+<script src="/docs-cn/context-mode/site.js" defer></script>
+</body>
+</html>

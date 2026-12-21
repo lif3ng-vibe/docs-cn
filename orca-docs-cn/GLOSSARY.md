@@ -40,6 +40,31 @@
 | vault | vault（不译） |
 | selector | 选择器 |
 | e2e | e2e（不译） |
+| bot | Bot（不译，产品功能名；首次出现可注：AI 队友） |
+| worker | worker（不译，受监督的子智能体会话） |
+| soul | 灵魂（soul），Bot 的人设与指令文件 |
+| structured chat / Chat UI | 结构化聊天 / 聊天界面 |
+| recipe（Cloud VM） | 配方（recipe） |
+| Multi-Repo Project / Task Folder | 不译 UI 名，首次括注（多仓库项目）/（任务文件夹） |
+| passkey | passkey（不译，可注：通行密钥） |
+| pseudonymous | 假名（区别于匿名 anonymous） |
+| managed configuration / MDM | 托管配置（MDM） |
+| gateway（Hermes） | 网关 |
+| orca-ide | orca-ide（不译，Linux 上 CLI 的包名/命令名） |
+| Memory Saver | 内存节省（Memory Saver） |
+| precheck | 预检（precheck） |
+
+## 终检补充批次（2026-12-13 增量同步）
+
+| 英文 | 定稿 |
+|---|---|
+| agent（当指被编排的子任务时） | 智能体（编排上下文沿用「工作者 worker」区分受监督子进程） |
+| dispatch | 调度（Dispatch） |
+| decision gate | 决策门 |
+| delivery | 投递（Delivery） |
+| connector | 连接器 |
+| trigger（自动化） | 触发（trigger） |
+| 编排上下文的子进程 | 工作者（worker） |
 
 ## 不译名单
 
@@ -51,6 +76,8 @@ Orca、Claude Code、Codex、Cursor CLI、GLM、Grok、Gemini、OpenCode、GitHu
 - 引号用 ""（不用「」）；破折号——不带空格。
 - "某次变更"不用"一次变更"；"接入"不用"接线"。
 - 按钮/菜单名保留英文原文加粗（**Settings → General → Updates**），首次出现可括注中文。
+
+产品名不译新增（2026-12-13 增量同步）：Antigravity、Hermes、Muse、CodeBuddy、ZCode、Qoder、Copilot、Droid、Vivaldi、Zed。
 
 ## 已知提取缺陷（翻译时人工修复）
 

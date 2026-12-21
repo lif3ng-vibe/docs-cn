@@ -1,6 +1,9 @@
 ---
 title: 语音生成
 description: 了解如何使用 AI SDK 从文本生成语音。
+keywords:
+  - text to speech
+  - speech generation
 ---
 
 # Speech
@@ -46,6 +49,55 @@ const audioData = result.audio.uint8Array; // audio data as Uint8Array
 // or
 const audioBase64 = result.audio.base64; // audio data as base64 string
 ```
+
+## 流式语音生成
+
+<Note type="warning">流式语音生成是实验性功能。</Note>
+
+当你需要在完整文本合成完成之前就获得音频，或者文本本身是增量到达的（例如来自 `streamText`）时，请使用 `experimental_streamSpeech`。该函数使用支持流式的语音模型。
+
+```ts
+import { elevenLabs } from '@ai-sdk/elevenlabs';
+import { experimental_streamSpeech as streamSpeech, streamText } from 'ai';
+
+const { textStream } = streamText({
+  model: 'openai/gpt-5-mini',
+  prompt: 'Tell me a short story.',
+});
+
+const result = streamSpeech({
+  model: elevenLabs.speech('eleven_flash_v2_5'),
+  text: textStream, // a string, or an array or stream of strings and/or text parts
+  voice: '21m00Tcm4TlvDq8ikWAM',
+  outputFormat: { type: 'audio/mpeg' },
+});
+
+for await (const chunk of result.audioStream) {
+  // chunk is a Uint8Array of audio bytes in generation order
+}
+
+console.log(await result.usage); // e.g. { inputCharacters: 512 }
+```
+
+`text` 接受完整的字符串，也可以接受文本增量的流。具有增量文本传输能力的提供商会在增量到达时即时合成；其他提供商则会先把文本流读完。文本流结束即输入结束。
+
+`text` 还可以包含文本部分（text part），即 `{ type: 'text', text, voice?, providerOptions? }`，在支持每条流使用多个声音的提供商上，可以为文本的不同部分指定各自的声音（例如对话场景）。当某个部分的 `voice` 与调用时的 `voice` 不同时，只支持单一声音的提供商会使流出错。已知完整内容的脚本可以作为数组传入：
+
+```ts
+const result = streamSpeech({
+  model,
+  text: [
+    { type: 'text', text: 'Did you hear? ', voice: alice },
+    { type: 'text', text: 'No, what?', voice: bob },
+  ],
+});
+```
+
+来自提供商的 `error` 部分不是致命的：`fullStream` 会包含它们，`audioStream` 会跳过它们，并且每一个还会被传给 `onError`（默认为 `console.error`）。
+
+当你需要每个块的元数据时，请使用 `fullStream` 而不是 `audioStream`：每个 `audio` 部分都带有该块的 `audioFormat`（例如 `{ type: 'audio/pcm', rate: 24000 }`）和可选的 `providerMetadata`。音频块不是独立的文件；请按顺序拼接它们。
+
+`audioStream` 和 `fullStream` 共享同一条活跃流，因此只能访问其中之一，且仅能访问一次。请在 await `usage`、`warnings`、`responses` 或 `providerMetadata` 之前访问流；先访问结果的 Promise 会在内部消费掉这条流。
 
 ## 设置
 
@@ -157,6 +209,7 @@ try {
 | [OpenAI](/providers/ai-sdk-providers/openai#语音模型)               | `tts-1-hd`                          |
 | [OpenAI](/providers/ai-sdk-providers/openai#语音模型)               | `gpt-4o-mini-tts`                   |
 | [Mistral](/providers/ai-sdk-providers/mistral#语音模型)             | `voxtral-mini-tts-2603`             |
+| [Mistral](/providers/ai-sdk-providers/mistral#语音模型)             | `voxtral-mini-tts-3-0`              |
 | [Azure Speech](/providers/ai-sdk-providers/azure#mai-voice)              | `mai-voice-2.1-flash`               |
 | [Azure Speech](/providers/ai-sdk-providers/azure#mai-voice)              | `mai-voice-2.1`                     |
 | [Azure Speech](/providers/ai-sdk-providers/azure#mai-voice)              | `mai-voice-2-flash`                 |
@@ -182,8 +235,13 @@ try {
 | [Cartesia](/providers/ai-sdk-providers/cartesia#语音模型)           | `sonic-3`                           |
 | [Cartesia](/providers/ai-sdk-providers/cartesia#语音模型)           | `sonic-2`                           |
 | [Cartesia](/providers/ai-sdk-providers/cartesia#语音模型)           | `sonic-turbo`                       |
+| [Deepgram](/providers/ai-sdk-providers/deepgram#语音模型)           | `flux`                              |
+| [Deepgram](/providers/ai-sdk-providers/deepgram#语音模型)           | `aura-2`                            |
 | [Fish Audio](/providers/ai-sdk-providers/fish-audio#语音模型)       | `s1`                                |
 | [Fish Audio](/providers/ai-sdk-providers/fish-audio#语音模型)       | `s2-pro`                            |
 | [Fish Audio](/providers/ai-sdk-providers/fish-audio#语音模型)       | `s2.1-pro`                          |
+| [AssemblyAI](/providers/ai-sdk-providers/assemblyai#语音模型)       | `assemblyai-tts-1`                  |
+| [Inworld](/providers/ai-sdk-providers/inworld#语音模型)             | `inworld-tts-2`                     |
+| [Inworld](/providers/ai-sdk-providers/inworld#语音模型)             | `inworld-tts-2-flash`               |
 
 以上仅是 AI SDK 各提供商所支持的语音模型中的一小部分。更多模型请参阅相应提供商的文档。

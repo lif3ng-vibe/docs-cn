@@ -1,0 +1,67 @@
+---
+title: "工具：智能体侧与界面侧"
+description: 在智能体响应前获取数据，或让生成的界面实时获取数据。
+---
+
+在 OpenUI 中，工具可以在两个位置之一运行：在智能体中、于它写出响应之前；或在生成的界面中、于界面渲染之后。你现有的智能体工具无需改动即可继续工作。界面侧工具是可选的补充。
+
+## 如何选择
+
+只需问一个问题：用户是否需要在不再次询问智能体的情况下让数据发生变化？
+
+- **智能体侧**：快照够用的时候。智能体获取数据、用界面作答，用户想要新数据时再追问。适合回答、摘要和一次性查询。
+- **界面侧**：用户应当就地筛选、刷新或编辑数据的时候。界面自己调用工具，每次变化都是一次函数调用，而不是新的一轮模型调用。适合仪表盘、可筛选的表格，以及创建或更新记录的表单。
+
+大多数智能体先使用智能体侧工具，再为用户持续操作的界面加上界面侧工具。
+
+## 智能体侧工具
+
+模型在自己这一轮调用工具，你的后端执行它，结果返回给模型。随后模型把数据填进去，写出 OpenUI Lang 响应：
+
+```text title="Tool call and result"
+get_weather({ city: "Tokyo" })  →  { tempC: 22, sky: "Clear" }
+```
+
+```text title="OpenUI Lang response"
+root = Card([CardHeader("Tokyo", "Clear"), TextContent("22°C", "large-heavy")])
+```
+
+数值被写进了响应里，所以卡片显示的是作答时刻的天气。
+
+智能体侧工具不需要任何 OpenUI 特有的东西：智能体框架照旧声明并执行它们，实现和提供商密钥也都留在服务端。[智能体框架指南](/docs/build-agents/frameworks/vercel-ai-sdk)逐个框架做了演示。
+
+## 界面侧工具
+
+模型不获取数据。它写出的 OpenUI Lang 会从界面调用工具：用 `Query()` 读取、用 `Mutation()` 写入。渲染器（renderer）在浏览器中执行这些调用，并把结果喂给组件。
+
+```text
+tickets = Query("list_tickets", {}, {rows: []})
+tbl = Table([Col("Title", tickets.rows.title), Col("Priority", tickets.rows.priority)])
+root = Stack([CardHeader("Open tickets"), tbl])
+```
+
+`Query` 接收工具名、参数和一个默认值。表格先用默认值（`{rows: []}`）立即渲染，等 `list_tickets` 返回后再填充数据。
+
+要筛选或写入数据，模型把查询绑定到 `$variable`，并添加一个由按钮触发的 `Mutation`：
+
+```text
+$priority = "high"
+$title = ""
+tickets = Query("list_tickets", {priority: $priority}, {rows: []})
+createTicket = Mutation("create_ticket", {title: $title, priority: $priority})
+filter = Select("priority", [SelectItem("high", "High"), SelectItem("low", "Low")], null, null, $priority)
+addBtn = Button("Add", Action([@Run(createTicket), @Run(tickets), @Reset($title)]))
+form = Form("create", Buttons([addBtn]), [FormControl("Title", Input("title", "Ticket title", "text", null, $title))])
+tbl = Table([Col("Title", tickets.rows.title), Col("Priority", tickets.rows.priority)])
+root = Stack([CardHeader("Tickets"), filter, form, tbl])
+```
+
+更改筛选会用新的优先级重新执行 `list_tickets`。点击 **Add** 会执行 `create_ticket`、重新拉取列表并清空标题。这些都不经过模型。自动刷新、错误状态以及语言的其他部分见[查询与变更](/docs/openui-lang/queries-mutations)。
+
+界面侧工具分布在两处。系统提示词（system prompt）描述每个工具的名称、输入和输出，模型据此写出调用。渲染器的 `toolProvider` 实现这些工具并在浏览器中执行。配置方法见[系统提示词](/docs/openui-lang/system-prompts#2-generatesystemprompt推荐的后端集成方式)和[查询与变更](/docs/openui-lang/queries-mutations#工具如何接入运行时)。
+
+要把它们的参数视为不可信。参数由模型选择，调用又来自浏览器，所以请像对待任何客户端请求一样，在你的 API 路由中校验它们。
+
+## 两者结合使用
+
+这两种工具配合得很好。用户问 “How is the Acme account doing?” 时，智能体先调用智能体侧的 `find_account` 工具，弄清用户指的是哪个账户；然后用一个仪表盘作答，其中的 `Query("account_metrics", {id: "acc_123"}, ...)` 会加载该账户的实时数据，用户因此可以调整日期范围或刷新数字，而不必再发起一轮对话。

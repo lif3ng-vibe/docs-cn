@@ -10,14 +10,22 @@
  * are external in tsdown and resolved at the consumer's build time.
  */
 
+import { llmsSidebarPosition } from "./_internal/llms-order.js";
 import {
   loadApiCollections,
+  loadEmptyCollections,
   loadIndexedCollections,
+  loadMountContext,
+  loadNestedLlmsSections,
   loadNimbusConfig,
+  loadPrimaryCollectionAbsent,
+  loadUnreadCollectionRoutes,
   loadVersionAlternates,
 } from "./_internal/runtime-config.js";
+import { notAPageCollectionMessage } from "./_internal/page-collection-error.js";
 import { loadCollectionOrWarn } from "./_internal/load-collection.js";
 import { runtimeWarn } from "./_internal/runtime-warn.js";
+import { parseContentSourcePath } from "./_internal/source-paths.js";
 import {
   getVisibleEntry,
   getVisibleEntries,
@@ -33,6 +41,8 @@ import {
   applyOverviewLeaf,
   buildSidebarTree,
   collectSidebarCollectionRefs,
+  rewriteSidebarItemsForVersion,
+  sidebarReadsPrimary,
   cloneSidebarTree,
   deriveSidebarSections,
   deriveTransformCtx,
@@ -41,26 +51,41 @@ import {
   markActiveState,
   scopeToCurrentSection,
   sidebarHash,
+  type NestedCollection,
 } from "./_internal/sidebar.js";
 import { entryRouteKey } from "./_internal/astro-slug.js";
 import { ogImagePageKey, pageUrls } from "./_internal/page-urls.js";
-import { stripBase, toBrowserHref, withBase } from "./_internal/url.js";
+import { publishedAgentUrls } from "./_internal/agent-surfaces-runtime.js";
 import {
+  stripBase,
+  toDocumentHref,
+  toRouteKey,
+  withBase,
+  withoutHtmlExtension,
+} from "./_internal/url.js";
+import {
+  COLLECTION_URLS_DOCS,
+  NO_ROUTES,
   PRIMARY_COLLECTION,
   collectionLabel as resolveCollectionSlug,
   collectionMountPrefix as resolveCollectionPrefix,
+  collectionsByFolder,
+  routeFolder,
+  type MountContext,
 } from "./_internal/collection-mount.js";
 import {
+  componentCoordinates,
   renderEntryAsMarkdown,
   type RenderEntryAsMarkdownOptions,
 } from "./_internal/transform.js";
-import { buildLlmsFullMarkdown } from "./_internal/llms-full.js";
+import { apiLlmsFullBlock, buildLlmsFullMarkdown } from "./_internal/llms-full.js";
 import { isDiscoverable } from "./_internal/discoverability.js";
 import {
   assembleBreadcrumbs,
   breadcrumbsFromUrl,
   composeRouteBreadcrumbs,
   getPrevNext as buildPrevNext,
+  segmentLabel,
   type BreadcrumbOptions,
 } from "./_internal/navigation.js";
 import { getHeadings } from "./_internal/toc.js";
@@ -75,9 +100,14 @@ import {
   type PageResolutionContext,
   type ProsePage,
 } from "./_internal/page-resolution.js";
+import { NAV_STATE_KEYS, restoreNavState } from "./client/nav-sidebar.js";
+import { restoreChoice } from "./client/choice.js";
+import { readUrlParam, writeUrlParam } from "./client/url-param.js";
 import {
+  projectConfiguredApiNav,
   projectConfiguredApiPage,
   projectConfiguredApiPageProps,
+  projectConfiguredApiVersionNav,
 } from "./_internal/api-projector.js";
 
 import type {
@@ -138,6 +168,13 @@ export type { Heading } from "./_internal/partial-headings.js";
 export { getHeadingsFromHtml } from "./_internal/rendered-headings.js";
 
 /**
+ * Rendered content set inside another page's outline: `h1` and `h2` become
+ * `headingLevel`, deeper headings follow, ids are dropped, and links to those
+ * sections go to `sourceUrl`. `NestedContent.astro` applies it to its slot.
+ */
+export { nestContent, type NestedContentOptions } from "./_internal/nested-content.js";
+
+/**
  * Define a typed Nimbus config.
  */
 export { defineConfig } from "./config.js";
@@ -158,15 +195,38 @@ export { renderEntryAsMarkdown };
  * `renderEntryAsMarkdown` with the coordinate-citation index loaded and
  * passed through, so `api.ref:` citations resolve. Prerendered routes only.
  */
+/**
+ * A prepared API page with its `markdownHref` only where a route of the site
+ * serves that URL; the view model synthesizes it for every default-version
+ * page.
+ */
+async function withPublishedMarkdownHref<T extends { markdownHref?: string }>(page: T): Promise<T> {
+  if (page.markdownHref === undefined) return page;
+  const publishes = await publishedAgentUrls();
+  if (publishes(page.markdownHref)) return page;
+  const { markdownHref: _unpublished, ...rest } = page;
+  return rest as T;
+}
+
+async function coordinateTargetsOf({ body, filePath }: Parameters<typeof renderEntryAsMarkdown>[0]) {
+  const coordinates = body ? componentCoordinates(body, filePath) : [];
+  if (coordinates.length === 0) return undefined;
+  const { loadComponentTargets } = await import("./_internal/api/coordinate-components.js");
+  return loadComponentTargets(coordinates, runtimeCoordinateSources(undefined));
+}
+
 export async function getEntryMarkdown(
   entry: Parameters<typeof renderEntryAsMarkdown>[0],
   options: Omit<RenderEntryAsMarkdownOptions, "citationIndex"> = {},
 ): Promise<string> {
   const { loadCitationIndex } =
     await import("./_internal/api/load-citation-index.js");
+  // Loading the config sets the link policy, so citations get Astro's URL shape.
+  await loadNimbusConfig();
   return renderEntryAsMarkdown(entry, {
     ...options,
     citationIndex: await loadCitationIndex(),
+    coordinateTargets: options.coordinateTargets ?? (await coordinateTargetsOf(entry)),
   });
 }
 
@@ -234,8 +294,9 @@ export interface IndexedEntry {
    * Site-relative URL of the page's clean-markdown alternate, e.g.
    * `/getting-started/index.md` (or `/index.md` for the root entry).
    * Consumers should use this directly rather than synthesizing from `url`.
+   * `undefined` when no route of the site serves the page's `.md` URL.
    */
-  markdownUrl: string;
+  markdownUrl: string | undefined;
   /**
    * Site-relative URL of the page's raw-source alternate, e.g.
    * `/getting-started/index.mdx`. `index.md` is the clean Markdown version for
@@ -331,26 +392,53 @@ export async function getIndexedEntries(
   const cached = indexedEntriesCache.get(cacheKey);
   if (cached) return cached;
   const { getCollection } = await import("astro:content");
-  const collectionNames = await loadIndexedCollections();
-  // Fall back to the primary collection name if the build-time parse
-  // came up empty. Belt-and-braces: the integration also defaults to
-  // ["docs"] when content.config.ts is missing.
-  const names =
-    collectionNames.length > 0 ? collectionNames : [PRIMARY_COLLECTION];
-  const versions = await getVersions();
+  // The page-collection list: collections made with Nimbus's helpers, plus
+  // configured API collections. Read from the build's registry record via
+  // `virtual:nimbus/config` — a site with none indexes nothing.
+  const names = await loadIndexedCollections();
+  // A partial build's empty collections: skipped here rather than asked of
+  // Astro, which would warn "does not exist or is empty" per call.
+  const empty = new Set(await loadEmptyCollections());
+  // Query-mode API families: discovery is default-only. Non-default entries
+  // have no URLs of their own (their store ids are not routes), so they stay
+  // out of llms indexes, social images, previous/next, and negotiation.
+  const config = await loadNimbusConfig();
+  const queryModeDefaults = new Map<string, string>();
+  for (const entry of config.api ?? []) {
+    if (entry.versionUrl?.in !== "query" || !entry.versions) continue;
+    const fallback = entry.versions.find((v) => v.default) ?? entry.versions[0];
+    queryModeDefaults.set(entry.collection, fallback!.version);
+  }
 
   const indexed: IndexedEntry[] = [];
   for (const name of names) {
     // Surfaces a failed registered collection instead of silently dropping it.
-    const { entries, warning } = await loadCollectionOrWarn<
+    const { hasApiPageAssets, getApiAssetEntries } =
+      await import("./_internal/api/page-assets-runtime.js");
+    // The empty check comes first: an API collection with `bundle: false`
+    // has its asset family staged whether or not the slice holds it.
+    const { entries, warning } = empty.has(name)
+      ? { entries: [], warning: undefined }
+      : (await hasApiPageAssets(name))
+        ? { entries: await getApiAssetEntries(name), warning: undefined }
+        : await loadCollectionOrWarn<
       import("astro:content").CollectionEntry<string>
     >(name, (n) => getCollection(n as any));
     if (warning) runtimeWarn(warning);
-    const prefix = resolveCollectionPrefix(name, versions);
+    const prefix = resolveCollectionPrefix(name, await loadMountContext());
     const collectionVersion = await getCurrentVersion(name);
+    const publishes = await publishedAgentUrls();
     for (const entry of entries) {
       const data = (entry.data ?? {}) as Record<string, unknown>;
       if (data.draft === true) continue;
+      const queryDefault = queryModeDefaults.get(name);
+      if (
+        queryDefault !== undefined &&
+        typeof data.version === "string" &&
+        data.version !== queryDefault
+      ) {
+        continue;
+      }
 
       // A versioned API family stamps a per-entry `data.version`; prefer it over
       // the docs-axis `getCurrentVersion` (which is null for API collections).
@@ -374,7 +462,7 @@ export async function getIndexedEntries(
         collection: name,
         title,
         description,
-        ...pageUrls(prefix, entry),
+        ...pageUrls(prefix, entry, publishes),
         version: entryVersion,
       });
     }
@@ -384,15 +472,13 @@ export async function getIndexedEntries(
 }
 
 /**
- * The `pages` map for astro-og-canvas's `OGImageRoute`: every indexed page,
- * keyed so its card is written at the page's `ogImageUrl`. Pass it straight
- * through from `src/pages/og/[...slug].ts`:
+ * Every indexed page, keyed by its card's path under `/og/` (`.png`
+ * included), so a route that uses each key as its `slug` writes the card at
+ * the page's `ogImageUrl`. The starter's `src/pages/og/[...slug].ts`:
  *
  * ```ts
- * export const { getStaticPaths, GET } = await OGImageRoute({
- *   pages: await getOgImagePages(),
- *   getImageOptions: (_path, page) => ({ title: page.title, ...ogCardConfig }),
- * });
+ * export const getStaticPaths = async () =>
+ *   Object.entries(await getOgImagePages()).map(([slug, page]) => ({ params: { slug }, props: { page } }));
  * ```
  */
 export async function getOgImagePages(): Promise<Record<string, IndexedEntry>> {
@@ -402,6 +488,33 @@ export async function getOgImagePages(): Promise<Record<string, IndexedEntry>> {
       item,
     ]),
   );
+}
+
+/**
+ * The label of a page's nearest parent, as its breadcrumbs name it: the
+ * sidebar group or folder above a docs page, the section above an API page
+ * (its tag, or the API's own root). `undefined` for a top-level page. The
+ * starter's share cards print it above the title.
+ */
+export async function getPageSection(page: IndexedEntry): Promise<string | undefined> {
+  if ((await loadApiCollections()).includes(page.collection)) {
+    // API pages take their trail from the spec's sections, not the sidebar
+    // or the URL, so read it from the page itself.
+    const data = page.entry.data as { coordinate?: string; version?: string; prepared?: unknown };
+    if (typeof data.coordinate !== "string") return undefined;
+    const { isPreparedApiPage } = await import("./_internal/api/prepared.js");
+    if (isPreparedApiPage(data.prepared)) return data.prepared.page.breadcrumbs.at(-1)?.label;
+    const { hasApiPageAssets, getApiAssetPage } = await import("./_internal/api/page-assets-runtime.js");
+    const props = (await hasApiPageAssets(page.collection))
+      ? (await getApiAssetPage(page.collection, data.version ?? null, data.coordinate)).page
+      : THIN_API_ENTRIES
+        ? await projectConfiguredApiPageProps(page.collection, data.version ?? null, data.coordinate)
+        : undefined;
+    return props?.breadcrumbs.at(-1)?.label;
+  }
+  // A docs page's trail ends with the page itself, after the root crumb.
+  const crumbs = await getBreadcrumbs(page.url.replace(/\/$/, "") || "/", { collection: page.collection });
+  return crumbs.length > 2 ? crumbs.at(-2)?.label : undefined;
 }
 
 /**
@@ -420,6 +533,7 @@ export async function getIndexedTopLevel(): Promise<IndexedTopLevel> {
     isDiscoverable(item.entry),
   );
   const versions = await getVersions();
+  const mountContext = await loadMountContext();
 
   // Build two buckets keyed by their URL-facing slug:
   //   - primary: top-level slug under the `docs` collection
@@ -431,16 +545,17 @@ export async function getIndexedTopLevel(): Promise<IndexedTopLevel> {
   const hiddenSlugs = new Set<string>(versions?.hidden ?? []);
 
   for (const item of items) {
-    if (item.collection === PRIMARY_COLLECTION) {
+    const prefix = resolveCollectionPrefix(item.collection, mountContext);
+    if (prefix === "") {
       const top = item.entry.id.split("/")[0]!;
       const bucket = primaryBuckets.get(top);
       if (bucket) bucket.push(item);
       else primaryBuckets.set(top, [item]);
     } else {
-      // Bucket secondary collections by their URL-facing slug (version
-      // slug for `docs-<v>` collections, raw collection ID otherwise) so
-      // the emitted group label and URL prefix match the route shape.
-      const slug = resolveCollectionSlug(item.collection, versions);
+      // Bucket secondary collections by where they're served (`v1` for
+      // `docs-v1`, the route's folder for a moved collection) so the
+      // emitted group label and URL prefix match the route shape.
+      const slug = prefix.slice(1);
       const bucket = secondaryBuckets.get(slug);
       if (bucket) bucket.push(item);
       else secondaryBuckets.set(slug, [item]);
@@ -500,7 +615,7 @@ export async function renderIndexedEntryMarkdown(
 ): Promise<string> {
   const apiCollections = await loadApiCollections();
   if (!apiCollections.includes(item.collection)) {
-    return getEntryMarkdown(item.entry);
+    return getEntryMarkdown(item.entry, { base: options?.base });
   }
   const { renderApiPageMarkdown } = await import("./_internal/api/markdown.js");
   const { isPreparedApiPage } = await import("./_internal/api/prepared.js");
@@ -517,6 +632,16 @@ export async function renderIndexedEntryMarkdown(
   }
   if (isPreparedApiPage(apiData.prepared)) {
     return renderApiPageMarkdown(apiData.prepared.page, { base: options?.base });
+  }
+  const { hasApiPageAssets, getApiAssetPage } =
+    await import("./_internal/api/page-assets-runtime.js");
+  if (await hasApiPageAssets(item.collection)) {
+    const { page } = await getApiAssetPage(
+      item.collection,
+      item.version ?? null,
+      coordinate,
+    );
+    return renderApiPageMarkdown(page, { base: options?.base });
   }
   if (!THIN_API_ENTRIES) {
     throw new Error(
@@ -535,6 +660,67 @@ export async function renderIndexedEntryMarkdown(
     base: options?.base,
   });
 }
+
+/** Each API version's landing page URL, by collection. */
+async function apiLandingsOf(apiCollections: ReadonlySet<string>): Promise<Map<string, string[]>> {
+  const { apiAssetTargets } = await import("./_internal/api/page-assets-runtime.js");
+  const landings = new Map<string, string[]>();
+  for (const collection of apiCollections) {
+    landings.set(collection, (await apiAssetTargets(collection)).map((target) => target.mountPath || "/"));
+  }
+  return landings;
+}
+
+/**
+ * Each API page's index in its version's nav, from wherever the build keeps
+ * that nav: the prepared nav on the overview entry, the page-asset index, or
+ * the model a thin entry renders from.
+ */
+async function apiNavOrderOf(
+  entries: readonly IndexedEntry[],
+  apiCollections: ReadonlySet<string>,
+): Promise<(collection: string, id: string) => number | undefined> {
+  const [{ apiLlmsPlacement }, { isPreparedApiPage }, assets] = await Promise.all([
+    import("./_internal/api/llms-sections.js"),
+    import("./_internal/api/prepared.js"),
+    import("./_internal/api/page-assets-runtime.js"),
+  ]);
+  type Version = { collection: string; version: string | null; navEntryId?: string; pages: Map<string, string> };
+  const versions = new Map<string, Version>();
+  for (const { collection, entry } of entries) {
+    if (!apiCollections.has(collection)) continue;
+    const data = entry.data as { coordinate?: unknown; version?: unknown; prepared?: unknown };
+    if (typeof data.coordinate !== "string") continue;
+    const version = typeof data.version === "string" ? data.version : null;
+    const key = `${collection}\0${version ?? ""}`;
+    let group = versions.get(key);
+    if (!group) versions.set(key, (group = { collection, version, pages: new Map() }));
+    group.pages.set(data.coordinate, entry.id);
+    if (isPreparedApiPage(data.prepared)) group.navEntryId = data.prepared.navEntryId;
+  }
+  const navItems = async ({ collection, version, navEntryId }: Version) => {
+    if (navEntryId !== undefined) {
+      // The nav rides on the API's overview entry, which the indexes may not list.
+      const prepared = ((await getVisibleEntry(collection, navEntryId))?.data as { prepared?: unknown } | undefined)?.prepared;
+      return isPreparedApiPage(prepared) ? prepared.nav?.nav.items : undefined;
+    }
+    if (await assets.hasApiPageAssets(collection)) {
+      const target = (await assets.apiAssetTargets(collection)).find((candidate) => version === null ? candidate.isDefault : candidate.version === version);
+      return target ? assets.apiAssetMetadata(await assets.readApiAssetIndex(target)).nav.nav.items : undefined;
+    }
+    return (await projectConfiguredApiVersionNav(collection, version)).items;
+  };
+  const order = new Map<string, number>();
+  for (const group of versions.values()) {
+    const items = await navItems(group);
+    if (!items) continue;
+    for (const [coordinate, index] of apiLlmsPlacement(items, (coordinate) => group.pages.get(coordinate)).order) {
+      order.set(`${group.collection}\0${group.pages.get(coordinate)}`, index);
+    }
+  }
+  return (collection, id) => order.get(`${collection}\0${id}`);
+}
+
 
 /**
  * Render the full published documentation as one Markdown document for the
@@ -576,21 +762,44 @@ export async function renderLlmsFullMarkdown(options?: {
         !versionSlugs.has(resolveCollectionSlug(item.collection, versions))),
   );
 
+  const apiCollections = new Set(await loadApiCollections());
+  // Blocks follow the sidebar's reading order, as the indexes do.
+  const mountContext = await loadMountContext();
+  const position = llmsSidebarPosition({
+    tree: await buildStructuralTree(),
+    apiMounts: new Map([...apiCollections].map((collection) => [collection, resolveCollectionPrefix(collection, mountContext)])),
+    apiNavOrder: await apiNavOrderOf(entries, apiCollections),
+    apiLandings: await apiLandingsOf(apiCollections),
+    apiUrls: new Map(
+      [...apiCollections].map((collection) => [
+        collection,
+        included.filter((item) => item.collection === collection).map((item) => item.url),
+      ]),
+    ),
+  });
   const blocks = await Promise.all(
-    included.map(async (item) => ({
-      title: item.title,
-      description: item.description,
-      url: item.url,
-      markdownUrl: item.markdownUrl,
-      markdown: await renderIndexedEntryMarkdown(item, { base: options?.base }),
-    })),
+    included.map(async (item) => {
+      const placed = position({ collection: item.collection, id: item.entry.id, url: item.url });
+      const block = {
+        title: item.title,
+        description: item.description,
+        url: item.url,
+        markdownUrl: item.markdownUrl,
+        markdown: await renderIndexedEntryMarkdown(item, { base: options?.base }),
+        ...(placed !== undefined ? { position: placed } : {}),
+      };
+      return apiCollections.has(item.collection) ? apiLlmsFullBlock(block) : block;
+    }),
   );
 
+  // The header links /llms.txt only where a route of the site serves it.
+  const publishes = await publishedAgentUrls();
   return buildLlmsFullMarkdown(blocks, {
     title: config.title,
     description: config.description,
     site: config.site,
     base: options?.base,
+    ...(publishes("/llms.txt") ? {} : { index: null }),
   });
 }
 
@@ -630,6 +839,7 @@ export async function getSidebar(
   currentSlug: string,
   options?: { collection?: string; transform?: SidebarTransform },
 ): Promise<SidebarItem[]> {
+  currentSlug = withoutHtmlExtension(currentSlug);
   const config = await loadNimbusConfig();
   const structural = await buildStructuralTree(options?.collection);
 
@@ -644,9 +854,15 @@ export async function getSidebar(
 
   // 2. Isolate further to a boundary sub-tree (if configured). Runs after
   //    scope, over the already-materialized (mutable) tree.
+  const overviewLabel =
+    config.sidebar?.indexDisplay === "overview-leaf"
+      ? typeof config.sidebar.overviewLabel === "string"
+        ? config.sidebar.overviewLabel
+        : "Overview"
+      : undefined;
   const boundaries = config.sidebar?.isolate?.boundaries;
   if (boundaries && boundaries.length > 0) {
-    tree = isolateToBoundary(tree, currentSlug, boundaries);
+    tree = isolateToBoundary(tree, currentSlug, boundaries, overviewLabel);
   }
 
   // 3. Consumer transform (call-site). Ctx is derived read-only from the
@@ -659,13 +875,9 @@ export async function getSidebar(
   // 4. Overview-leaf display mode (opt-in) — runs last so it sees the
   //    transform's output (e.g. badges keyed off `indexHref`) and only
   //    reshapes this returned tree, never the cached structural one.
-  if (config.sidebar?.indexDisplay === "overview-leaf") {
-    const label =
-      typeof config.sidebar.overviewLabel === "string"
-        ? config.sidebar.overviewLabel
-        : "Overview";
+  if (overviewLabel !== undefined) {
     const sectionSlug = currentSlug.split("/").filter(Boolean)[0] ?? "";
-    tree = applyOverviewLeaf(tree, sectionSlug, label);
+    tree = applyOverviewLeaf(tree, sectionSlug, overviewLabel);
   }
 
   return tree;
@@ -688,6 +900,7 @@ export async function getSidebarSections(
 ): Promise<SidebarSection[]> {
   // Read-only over the frozen structural tree — no per-page clone. Active
   // state is computed from `currentSlug` inside `deriveSidebarSections`.
+  currentSlug = withoutHtmlExtension(currentSlug);
   const tree = await buildStructuralTree(options?.collection);
   return deriveSidebarSections(tree, currentSlug);
 }
@@ -709,6 +922,14 @@ export function clearNavCaches(): void {
   clearValidInternalLinksCache();
   clearContentCaches();
 }
+
+// In `astro dev`, pages render in a module runner (Node's, or workerd's) with
+// its own copy of these caches. Astro tells each runner when the content store
+// changes, and clears its own route cache on the same event.
+(import.meta as { hot?: { on(event: string, cb: () => void): void } }).hot?.on(
+  "astro:content-changed",
+  clearNavCaches,
+);
 
 function deepFreeze(items: readonly SidebarItem[]): void {
   for (const item of items) {
@@ -733,6 +954,7 @@ async function buildStructuralTree(
 ): Promise<SidebarItem[]> {
   const runtimeConfig = await loadNimbusConfig();
   const versions = await getVersions();
+  const mountContext = await loadMountContext();
 
   // Resolve the effective "primary" collection for THIS sidebar build.
   // For pages in a non-current version collection, the primary IS that
@@ -746,7 +968,7 @@ async function buildStructuralTree(
     versions.others.includes(pageCollection.slice("docs-".length))
   ) {
     effectivePrimary = pageCollection;
-    primaryPrefix = resolveCollectionPrefix(pageCollection, versions);
+    primaryPrefix = resolveCollectionPrefix(pageCollection, mountContext);
   }
 
   const cached = structuralTreeCache.get(effectivePrimary);
@@ -770,11 +992,24 @@ async function buildStructuralTree(
   ) as Parameters<typeof collectSidebarCollectionRefs>[0];
 
   const referenced = collectSidebarCollectionRefs(rewrittenItems);
+  // A site without `docs` doesn't query it, unless its sidebar reads it.
+  const skipPrimary =
+    effectivePrimary === PRIMARY_COLLECTION &&
+    !referenced.includes(PRIMARY_COLLECTION) &&
+    !sidebarReadsPrimary(rewrittenItems) &&
+    (await loadPrimaryCollectionAbsent());
   const collections = [
-    effectivePrimary,
+    ...(skipPrimary ? [] : [effectivePrimary]),
     ...referenced.filter((c) => c !== effectivePrimary),
   ];
-  const entriesByCollection = await getVisibleEntriesByCollection(collections);
+  const nestedCandidates =
+    effectivePrimary === PRIMARY_COLLECTION
+      ? await nestedCollectionCandidates(collections, versions?.others ?? [], mountContext)
+      : [];
+  const [entriesByCollection, nestedEntries] = await Promise.all([
+    getVisibleEntriesByCollection(collections),
+    getVisibleEntriesByCollection(nestedCandidates),
+  ]);
   const tree = buildSidebarTree(
     // Cast: `astro:content` `CollectionEntry<string>` has `data: Record<string, unknown>`
     // in our stub; sidebar.ts's local `CollectionEntry` shapes `data` with `title`
@@ -788,6 +1023,17 @@ async function buildStructuralTree(
       ? { ...runtimeConfig.sidebar, items: rewrittenItems }
       : undefined,
     primaryPrefix,
+    new Set([
+      ...(runtimeConfig.api ?? []).map((api) => resolveCollectionPrefix(api.collection, mountContext)).filter(Boolean),
+      ...(versions?.others ?? []).map((version) => `/${version}`),
+      ...collections.map((collection) => resolveCollectionPrefix(collection, mountContext)).filter(Boolean),
+    ]),
+    (collection) => resolveCollectionPrefix(collection, mountContext),
+    nestedCandidates.map((collection) => ({
+      collection,
+      mount: resolveCollectionPrefix(collection, mountContext),
+      entries: nestedEntries[collection] as unknown as NestedCollection["entries"],
+    })),
   );
 
   // Frozen because it's shared across pages and its nodes reach user
@@ -798,37 +1044,25 @@ async function buildStructuralTree(
 }
 
 /**
- * Substitute the primary collection (`docs`) for `effectivePrimary`
- * inside any sidebar item that autogenerates from a named collection.
- * Used by `buildStructuralTree` to make version pages render their
- * own collection's sidebar instead of the current version's.
+ * Page collections served two or more segments deep that the sidebar config
+ * doesn't place: the structural tree puts each inside the autogenerated folder
+ * its URL is in. API collections and docs versions keep their own navigation.
  */
-function rewriteSidebarItemsForVersion(
-  items: unknown[] | undefined,
-  effectivePrimary: string,
-): unknown[] | undefined {
-  if (!items) return items;
-  return items.map((item) => {
-    if (!item || typeof item !== "object") return item;
-    const o = item as Record<string, unknown>;
-    const autogen = o.autogenerate as
-      { collection?: string; directory?: string } | undefined;
-    if (autogen && autogen.collection === PRIMARY_COLLECTION) {
-      return {
-        ...o,
-        autogenerate: { ...autogen, collection: effectivePrimary },
-      };
-    }
-    // Nested groups recurse so per-group autogen items rewrite too.
-    if (Array.isArray(o.items)) {
-      return {
-        ...o,
-        items: rewriteSidebarItemsForVersion(o.items, effectivePrimary),
-      };
-    }
-    return item;
-  });
+async function nestedCollectionCandidates(
+  referenced: readonly string[],
+  versions: readonly string[],
+  mountContext: MountContext,
+): Promise<string[]> {
+  const [indexed, api] = await Promise.all([loadIndexedCollections(), loadApiCollections()]);
+  return indexed.filter(
+    (collection) =>
+      !referenced.includes(collection) &&
+      !api.includes(collection) &&
+      !versions.some((version) => collection === `docs-${version}`) &&
+      resolveCollectionPrefix(collection, mountContext).split("/").filter(Boolean).length >= 2,
+  );
 }
+
 
 /**
  * Resolve prev/next links for the current page.
@@ -851,6 +1085,7 @@ export async function getPrevNext(
     sidebarTree?: SidebarItem[];
   },
 ): Promise<PrevNext> {
+  currentSlug = withoutHtmlExtension(currentSlug);
   const tree = options?.sidebarTree ?? (await getSidebar(currentSlug));
   // Build the set of valid internal route keys (slashless) from indexed
   // entries so object-form `prev: { link: "/x" }` overrides fail loudly
@@ -879,28 +1114,55 @@ export async function getPrevNext(
  * - `root` — the leading crumb (default `{ label: "Home", href: "/" }`).
  * - `resolveLabel` — override a crumb label, or return `null` to drop it.
  *
- * Falls back to URL-segment derivation when the page has no node in the
- * tree, so a stray page still gets a root-anchored trail.
+ * A page with no node in the tree takes the trail of the deepest node above
+ * its URL, then a crumb for each page between there and itself, titled like
+ * the page; with no such node, every crumb comes from the URL.
  */
 export async function getBreadcrumbs(
   currentSlug: string,
   options?: { collection?: string } & BreadcrumbOptions,
 ): Promise<Breadcrumb[]> {
+  currentSlug = withoutHtmlExtension(currentSlug);
   // `findActivePath` matches by href, so the un-marked tree suffices (no clone).
   const tree = await buildStructuralTree(options?.collection);
-  const path = findActivePath(tree, currentSlug);
-
-  if (path.length > 0) {
-    const root = options?.root ?? { label: "Home", href: "/" };
+  const root = options?.root ?? { label: "Home", href: "/" };
+  const trail = async (path: SidebarItem[]) => {
     const labels = await Promise.all(
       path.map((node) =>
         Promise.resolve(options?.resolveLabel?.({ node, slug: currentSlug })),
       ),
     );
     return assembleBreadcrumbs(root, path, labels);
-  }
+  };
+  const path = findActivePath(tree, currentSlug);
+  if (path.length > 0) return trail(path);
 
-  return breadcrumbsFromUrl(currentSlug, options?.root?.label ?? "Home");
+  const parts = currentSlug.split("/").filter(Boolean);
+  for (let depth = parts.length - 1; depth > 0; depth--) {
+    const ancestry = findActivePath(tree, `/${parts.slice(0, depth).join("/")}`);
+    if (ancestry.length === 0) continue;
+    const titles = pageTitles(await getIndexedEntries());
+    const below = parts.slice(depth).flatMap((part, i) => {
+      const key = `/${parts.slice(0, depth + i + 1).join("/")}`;
+      const last = depth + i + 1 === parts.length;
+      const title = titles.get(key);
+      return title !== undefined || last ? [{ label: title ?? segmentLabel(part), href: toDocumentHref(key) }] : [];
+    });
+    return composeRouteBreadcrumbs(await trail(ancestry), below);
+  }
+  const mount = options?.collection ? resolveCollectionPrefix(options.collection, await loadMountContext()) : "";
+  return breadcrumbsFromUrl(currentSlug, options?.root?.label ?? "Home", mount);
+}
+
+const pageTitleCache = new WeakMap<readonly IndexedEntry[], Map<string, string>>();
+
+function pageTitles(indexed: readonly IndexedEntry[]): Map<string, string> {
+  let titles = pageTitleCache.get(indexed);
+  if (!titles) {
+    titles = new Map(indexed.map((item) => [toRouteKey(item.url), item.title]));
+    pageTitleCache.set(indexed, titles);
+  }
+  return titles;
 }
 
 /** Resolves a section's display titles. May be async. */
@@ -929,7 +1191,7 @@ export async function getSectionTitle(
   currentSlug: string,
   resolve: SectionTitleResolver,
 ): Promise<SectionTitle | undefined> {
-  const segs = currentSlug.split("/").filter(Boolean);
+  const segs = withoutHtmlExtension(currentSlug).split("/").filter(Boolean);
   const sectionSlug = segs[0];
   if (!sectionSlug) return undefined;
   return resolve({ sectionSlug, module: segs[1], indexEntryId: undefined });
@@ -999,15 +1261,26 @@ export async function getRouteNavigation(
  *
  * `{path}` is replaced with the entry's source path when Astro provides it,
  * falling back to the default docs collection path convention.
+ *
+ * An entry read from a content source (`docsCollection({ source })`) uses
+ * that source's `editPattern` instead: `{path}` is the file's path inside the
+ * repository and `{ref}` the configured ref. Without one, no edit URL.
  */
 export async function getEditUrl(entry: {
   id: string;
   filePath?: string;
 }): Promise<string | undefined> {
   const runtimeConfig = await loadNimbusConfig();
-  if (!runtimeConfig.editPattern) return undefined;
-
   const path = entry.filePath ?? `src/content/docs/${entry.id}.mdx`;
+
+  const remote = parseContentSourcePath(path);
+  if (remote) {
+    const source = runtimeConfig.sources?.[remote.name];
+    if (!source?.editPattern) return undefined;
+    return source.editPattern.replaceAll("{path}", remote.path).replaceAll("{ref}", source.ref);
+  }
+
+  if (!runtimeConfig.editPattern) return undefined;
   return runtimeConfig.editPattern.replace("{path}", path);
 }
 
@@ -1062,7 +1335,10 @@ export function getTOC(
 
 import type { AstroGlobal, GetStaticPaths } from "astro";
 
-function pageResolutionContext(astro: AstroGlobal): PageResolutionContext {
+/** What page resolution reads from a page's `Astro` or an endpoint's context. */
+type RouteContext = Pick<AstroGlobal, "locals" | "props" | "params" | "url" | "routePattern" | "request">;
+
+function pageResolutionContext(astro: RouteContext): PageResolutionContext {
   const audience = (
     astro.locals as {
       nimbus?: { audience?: NonNullable<ProjectionContext["audience"]> };
@@ -1072,8 +1348,19 @@ function pageResolutionContext(astro: AstroGlobal): PageResolutionContext {
     props: astro.props as Record<string, unknown>,
     params: astro.params,
     url: astro.url,
+    routePattern: astro.routePattern,
     projection: audience ? { audience } : undefined,
   };
+}
+
+let collectionsByRouteFolder: Promise<Map<string, string>> | undefined;
+
+/** The page collection a request route's folder serves, from the route map the build resolved. */
+async function getCollectionAt(folder: string): Promise<string | undefined> {
+  collectionsByRouteFolder ??= Promise.all([loadIndexedCollections(), loadMountContext()]).then(
+    ([collections, context]) => collectionsByFolder(collections, context),
+  );
+  return (await collectionsByRouteFolder).get(folder);
 }
 
 async function resolveAstroProsePage(
@@ -1091,6 +1378,8 @@ async function resolveAstroProsePage(
         ctx?: ProjectionContext,
       ) => Promise<import("astro:content").CollectionEntry<string> | null>,
       getVersions,
+      getCollectionAt,
+      warn: runtimeWarn,
       async render(entry) {
         const { render } = await import("astro:content");
         let rendered: Awaited<ReturnType<typeof render>>;
@@ -1119,7 +1408,7 @@ type ProsePageProps<C extends string> = {
   Content: import("astro/runtime/server/index.js").AstroComponentFactory;
   headings: { depth: number; text: string; slug: string }[];
   /** Same as {@link IndexedEntry.markdownUrl}. */
-  markdownUrl: string;
+  markdownUrl: string | undefined;
   /** Same as {@link IndexedEntry.sourceUrl}. */
   sourceUrl: string | undefined;
   /** Same as {@link IndexedEntry.ogImageUrl}. */
@@ -1139,6 +1428,18 @@ function proseResolutionResponse(
   });
 }
 
+/**
+ * Routing a collection through Nimbus requires a page collection — one made
+ * with `docsCollection()`, `componentsCollection()`, `withNimbusMarkdown()`,
+ * or registered under `api`. Everything else is plain Astro data; routing it
+ * here fails the build (or the request-rendered route) with the fix.
+ */
+async function assertPageCollection(collection: string): Promise<void> {
+  const pageCollections = await loadIndexedCollections();
+  if (pageCollections.includes(collection)) return;
+  throw new Error(notAPageCollectionMessage(collection));
+}
+
 async function resolveProseRoute<C extends string>(
   astro: AstroGlobal,
   collection: string | undefined,
@@ -1155,9 +1456,12 @@ async function resolveProseRoute<C extends string>(
   const result = await resolveAstroProsePage(astro, collection);
   if (result.status !== "found") return proseResolutionResponse(astro, result);
   const { entry: found, Content, headings } = result.page;
+  await assertPageCollection(found.collection);
+  await assertRouteServesCollection(found.collection, astro.routePattern);
   const { markdownUrl, sourceUrl, ogImageUrl } = pageUrls(
-    resolveCollectionPrefix(found.collection, await getVersions()),
+    resolveCollectionPrefix(found.collection, await loadMountContext()),
     found,
+    await publishedAgentUrls(),
   );
   return {
     entry: found as import("astro:content").CollectionEntry<C>,
@@ -1176,10 +1480,12 @@ async function resolveProseRoute<C extends string>(
  * filtered in production. Each path passes `{ entry }` as props so the
  * page component can access it via `getDocsPageProps(Astro)`.
  *
- * A `cacheKey` derived from the entry's `digest` is included on each path
- * so Astro's experimental incremental build cache can skip re-rendering
- * unchanged pages. This is a no-op when `experimental.incrementalBuild` is
- * not enabled in `astro.config.ts`.
+ * Each path carries a `cacheKey` for Astro's experimental incremental build:
+ * the entry's `digest` plus a digest of the collection's navigation tree,
+ * which the sidebar, breadcrumbs and prev/next links are drawn from, so a
+ * sibling's rename rebuilds the pages that show it. An entry without a
+ * `digest` gets no key and is rendered every build. This is a no-op when
+ * `experimental.incrementalBuild` is not enabled in `astro.config.ts`.
  *
  * Usage:
  *
@@ -1187,22 +1493,42 @@ async function resolveProseRoute<C extends string>(
  *   export const prerender = true;
  *   export const getStaticPaths = getDocsStaticPaths;
  *
- * The entry's `id` is used verbatim as the slug. So `docs/index.mdx` →
- * `/index`, `docs/guides/setup.mdx` → `/guides/setup`. If you want a docs
- * entry at the root URL, name it appropriately and decide whether to use
- * a static `pages/index.astro` or let the catch-all handle root.
+ * A route that draws from other inputs appends its own digest, keeping an
+ * undefined key undefined:
+ *
+ *   export const getStaticPaths: GetStaticPaths = async (options) =>
+ *     (await getDocsStaticPaths(options)).map((path) => ({
+ *       ...path,
+ *       cacheKey: path.cacheKey && `${path.cacheKey}:${myDigest}`,
+ *     }));
+ *
+ * The entry's `id` is the slug, with a trailing `index` dropped. So
+ * `docs/index.mdx` → `/`, `docs/guides/index.mdx` → `/guides`, and
+ * `docs/guides/setup.mdx` → `/guides/setup`. A static `pages/index.astro`
+ * also claims `/`, so a site keeps one or the other.
  */
 export const getDocsStaticPaths: GetStaticPaths = async () => {
-  // Docs-specific helper: always reads the `docs` collection. Other
-  // collections require their own `pages/<name>/[...slug].astro` with
-  // a one-line `getCollection("<name>")`-based getStaticPaths.
-  const entries = await getVisibleEntries(["docs"]);
+  // Docs-specific helper: always reads the `docs` collection; other
+  // collections use getCollectionStaticPaths. A site whose content.config.ts
+  // declares no `docs` keeps the starter's route with nothing to serve, so its
+  // URLs are 404s. A `docs` that's declared but isn't a page collection is
+  // still an error.
+  if (await loadPrimaryCollectionAbsent()) return [];
+  await assertPageCollection(PRIMARY_COLLECTION);
+  return collectionPaths(PRIMARY_COLLECTION, await getVisibleEntries(["docs"]));
+};
+
+async function collectionPaths(collection: string, entries: Awaited<ReturnType<typeof getVisibleEntries>>) {
+  const tree = await buildStructuralTree(collection);
+  const bytes = new TextEncoder().encode(JSON.stringify(tree));
+  const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
+  const nav = Array.from(hash.subarray(0, 8), (b) => b.toString(16).padStart(2, "0")).join("");
   return entries.map((entry) => ({
     params: { slug: entryRouteKey(entry.id) },
     props: { entry },
-    cacheKey: String(entry.digest),
+    cacheKey: entry.digest == null ? undefined : `${entry.digest}:${nav}`,
   }));
-};
+}
 
 /**
  * Read the current entry from `Astro.props`, render it, and return the
@@ -1224,10 +1550,10 @@ export const getDocsStaticPaths: GetStaticPaths = async () => {
  * Configure custom partial IDs through `markdown.partialResolver` on the Nimbus
  * integration so the resolver stays out of request-time Worker bundles.
  */
-export async function getDocsPageProps(
-  astro: AstroGlobal,
-): Promise<ProsePageProps<"docs">> {
-  rejectRemovedPartialHeadingOptions("getDocsPageProps", arguments.length);
+export function getDocsPageProps(astro: AstroGlobal): Promise<ProsePageProps<"docs">>;
+export async function getDocsPageProps(astro: AstroGlobal, ...extra: unknown[]): Promise<ProsePageProps<"docs">> {
+  rejectBadPageHelperArgument("getDocsPageProps", extra[0]);
+  rejectExtraArguments("getDocsPageProps", "(Astro)", extra.length > 1 ? extra : []);
   const page = await resolveProseRoute<"docs">(
     astro,
     PRIMARY_COLLECTION,
@@ -1244,10 +1570,10 @@ export async function getDocsPageProps(
   return page;
 }
 
-export function getDocsPage(
-  astro: AstroGlobal,
-): Promise<ProsePageProps<"docs"> | Response> {
-  rejectRemovedPartialHeadingOptions("getDocsPage", arguments.length);
+export function getDocsPage(astro: AstroGlobal): Promise<ProsePageProps<"docs"> | Response>;
+export function getDocsPage(astro: AstroGlobal, ...extra: unknown[]): Promise<ProsePageProps<"docs"> | Response> {
+  rejectBadPageHelperArgument("getDocsPage", extra[0]);
+  rejectExtraArguments("getDocsPage", "(Astro)", extra.length > 1 ? extra : []);
   return resolveProseRoute(
     astro,
     PRIMARY_COLLECTION,
@@ -1287,10 +1613,8 @@ export async function getRouteFlags(entry: {
  * filtered in production (same rule as `getDocsStaticPaths`). Each path
  * passes `{ entry }` as props for `getCollectionPageProps()`.
  *
- * A `cacheKey` derived from the entry's `digest` is included on each path
- * so Astro's experimental incremental build cache can skip re-rendering
- * unchanged pages. This is a no-op when `experimental.incrementalBuild` is
- * not enabled in `astro.config.ts`.
+ * Each path carries a `cacheKey` for Astro's experimental incremental build,
+ * built as in {@link getDocsStaticPaths}.
  *
  * Usage:
  *
@@ -1298,20 +1622,57 @@ export async function getRouteFlags(entry: {
  *   export const prerender = true;
  *   export const getStaticPaths = getCollectionStaticPaths("api");
  *
- * Why a sibling helper instead of an option on `getDocsStaticPaths`: the
- * `Docs` name carries the "primary collection mounted at root" semantic.
- * Non-primary collections mount under their own URL namespace
- * (`/<collection>/...`) by convention; the helper name reflects that.
+ * The collection is served where the route file is: this route at
+ * `src/pages/products/sdk/[...slug].astro` serves it at `/products/sdk`, and
+ * every URL Nimbus builds for it follows. Pass the name as a string literal
+ * in the route's exported `getStaticPaths`, so the build can read it.
  */
-export function getCollectionStaticPaths(collection: string): GetStaticPaths {
-  return async () => {
-    const entries = await getVisibleEntries([collection]);
-    return entries.map((entry) => ({
-      params: { slug: entryRouteKey(entry.id) },
-      props: { entry },
-      cacheKey: String(entry.digest),
-    }));
+export function getCollectionStaticPaths(collection: import("astro:content").CollectionKey | (string & {})): GetStaticPaths {
+  return async (options) => {
+    await assertRouteServesCollection(collection, options?.routePattern);
+    await assertPageCollection(collection);
+    return collectionPaths(collection, await getVisibleEntries([collection]));
   };
+}
+
+/**
+ * A route serving a collection from a folder it isn't served from builds
+ * pages that nothing links to. Checked from `getStaticPaths`, whose options
+ * carry the route's pattern (without `base`), and again when the page
+ * renders, from `Astro.routePattern`, which a wrapper can't drop. A route
+ * whose folder is dynamic isn't checked.
+ */
+async function assertRouteServesCollection(
+  collection: string,
+  routePattern: string | undefined,
+  helper = "getCollectionStaticPaths",
+): Promise<void> {
+  const folder = routePattern === undefined ? undefined : routeFolder(routePattern);
+  if (folder === undefined) return;
+  const context = await loadMountContext();
+  const record = context.routes.get(collection);
+  const served = resolveCollectionPrefix(collection, context);
+  const allowed = new Set([
+    served,
+    resolveCollectionPrefix(collection, { versions: context.versions, routes: NO_ROUTES }),
+    ...(record?.aliases ?? []),
+  ]);
+  // Request rendering serves a docs version's `/v1/…` pages through the root route.
+  if (context.versions?.others.some((version) => collection === `${PRIMARY_COLLECTION}-${version}`)) allowed.add("");
+  if (allowed.has(folder)) return;
+  const unread = (await loadUnreadCollectionRoutes()).find((route) => route.folder === folder);
+  const servedFrom = record?.file ?? (served || "/");
+  throw new Error(
+    (unread
+      ? `nimbus-docs: Nimbus couldn't read the getStaticPaths in ${unread.file}, so "${collection}" is still served from ` +
+        `${servedFrom}. Export it as \`export const getStaticPaths = ${helper}("${collection}")\`, return the helper's ` +
+        `paths from getStaticPaths itself, or pass the name to the page helper, ` +
+        `\`${helper === "getApiStaticPaths" ? "getApiRoute" : "getCollectionPage"}(Astro, "${collection}")\`. ` +
+        `Use a string literal or an exported const holding one.`
+      : `nimbus-docs: the route under ${folder || "/"} serves collection "${collection}", but "${collection}" is served from ` +
+        `${servedFrom}. Call ${helper}("${collection}") in the route file's exported getStaticPaths, or move the route.`) +
+      ` See ${COLLECTION_URLS_DOCS}.`,
+  );
 }
 
 /**
@@ -1325,18 +1686,22 @@ export function getCollectionStaticPaths(collection: string): GetStaticPaths {
  * Headings from public `<Render file="..." />` partials are recursively
  * merged at build time. See `getDocsPageProps`.
  *
- * Pass the collection name as a type parameter for the entry's data
- * shape to narrow correctly:
+ * Pass the collection name for the entry's data shape to narrow, and so a
+ * request-rendered route away from the collection's default URL names it:
  *
- *   const { entry, Content, headings } = await getCollectionPageProps<"api">(Astro);
+ *   const { entry, Content, headings } = await getCollectionPageProps(Astro, "sdk");
  */
+export function getCollectionPageProps<C extends string>(astro: AstroGlobal, collection?: C): Promise<ProsePageProps<C>>;
 export async function getCollectionPageProps<C extends string>(
   astro: AstroGlobal,
+  collection?: C,
+  ...extra: unknown[]
 ): Promise<ProsePageProps<C>> {
-  rejectRemovedPartialHeadingOptions("getCollectionPageProps", arguments.length);
+  rejectBadPageHelperArgument("getCollectionPageProps", collection, true);
+  rejectExtraArguments("getCollectionPageProps", "(Astro, collection)", extra);
   const page = await resolveProseRoute<C>(
     astro,
-    undefined,
+    collection,
     "getCollectionPageProps(): expected `entry` in Astro.props. " +
       "Ensure your route uses `getStaticPaths = getCollectionStaticPaths(<collection>)`.",
   );
@@ -1349,24 +1714,40 @@ export async function getCollectionPageProps<C extends string>(
   return page;
 }
 
+export function getCollectionPage<C extends string>(astro: AstroGlobal, collection?: C): Promise<ProsePageProps<C> | Response>;
 export function getCollectionPage<C extends string>(
   astro: AstroGlobal,
+  collection?: C,
+  ...extra: unknown[]
 ): Promise<ProsePageProps<C> | Response> {
-  rejectRemovedPartialHeadingOptions("getCollectionPage", arguments.length);
+  rejectBadPageHelperArgument("getCollectionPage", collection, true);
+  rejectExtraArguments("getCollectionPage", "(Astro, collection)", extra);
   return resolveProseRoute(
     astro,
-    undefined,
+    collection,
     "getCollectionPageProps(): expected `entry` in Astro.props. " +
       "Ensure your route uses `getStaticPaths = getCollectionStaticPaths(<collection>)`.",
   );
 }
 
-function rejectRemovedPartialHeadingOptions(helper: string, argumentCount: number): void {
-  if (argumentCount <= 1) return;
+/** `second` is the helper's second argument: a collection name, where the helper takes one, or nothing. */
+function rejectBadPageHelperArgument(helper: string, second: unknown, takesCollection = false): void {
+  if (second === undefined || (takesCollection && typeof second === "string")) return;
+  if (typeof second === "string") {
+    const instead = helper.replace("Docs", "Collection");
+    throw new Error(
+      `${helper}(Astro) always serves docs and takes no collection. ` +
+        (second === PRIMARY_COLLECTION ? `Drop the argument: ${helper}(Astro).` : `For "${second}", use ${instead}(Astro, "${second}").`),
+    );
+  }
   throw new Error(
     `${helper}(Astro, options) was removed in Nimbus 0.13. ` +
-      "Run `nimbus-docs migrate` to move partialHeadings.resolvePartialId to the integration's markdown.partialResolver option.",
+      "Run `npx @cloudflare/nimbus-docs migrate` to move partialHeadings.resolvePartialId to the integration's markdown.partialResolver option.",
   );
+}
+
+function rejectExtraArguments(helper: string, takes: string, extra: readonly unknown[]): void {
+  if (extra.length > 0) throw new Error(`${helper} takes ${takes}, but was passed ${extra.length} more argument${extra.length === 1 ? "" : "s"}.`);
 }
 
 // ---------------------------------------------------------------------------
@@ -1408,8 +1789,13 @@ export interface ApiVersionInfo {
  *   export const prerender = true;
  *   export const getStaticPaths = getApiStaticPaths("api");
  */
-export function getApiStaticPaths(collection: string): GetStaticPaths {
-  return async () => {
+export function getApiStaticPaths(
+  collection: import("astro:content").CollectionKey | (string & {}),
+  options: ApiHomeOptions = {},
+): GetStaticPaths {
+  const { homeChunkSize } = options;
+  return async (options) => {
+    await assertRouteServesCollection(collection, options?.routePattern, "getApiStaticPaths");
     const apiCollections = await loadApiCollections();
     if (!apiCollections.includes(collection)) {
       throw new Error(
@@ -1417,23 +1803,41 @@ export function getApiStaticPaths(collection: string): GetStaticPaths {
       );
     }
     const entries = await getVisibleEntries([collection]);
-    return entries.map((entry) => {
+    const paths: Array<{ params: { slug: string | undefined }; props: Record<string, unknown> }> = [];
+    for (const entry of entries) {
       const data = entry.data as { coordinate?: string; version?: string };
       if (!data.coordinate) {
         throw new Error(
           `nimbus-docs: API entry "${entry.id}" in collection "${collection}" is missing its coordinate.`,
         );
       }
-      return {
-        params: { slug: entry.id === "index" ? undefined : entry.id },
-        props: {
-          collection,
-          version: data.version ?? null,
-          coordinate: data.coordinate,
-        },
+      const props = {
+        collection,
+        version: data.version ?? null,
+        coordinate: data.coordinate,
+        ...(homeChunkSize === undefined ? {} : { homeChunkSize }),
       };
-    });
+      paths.push({ params: { slug: entry.id === "index" ? undefined : entry.id }, props });
+      if (homeChunkSize === undefined || data.coordinate !== collection) continue;
+      // The home's later parts, each a page of its own.
+      const { page } = await renderApiEntry(undefined, collection, props.version, collection, entry);
+      if (page.kind !== "api") continue;
+      const { chunkApiIndex, API_HOME_PART_SEGMENT } = await import("./_internal/api/home-index.js");
+      const parts = chunkApiIndex(page.index, { size: homeChunkSize }).length;
+      for (let n = 2; n <= parts; n++) {
+        const slug = `${entry.id === "index" ? "" : `${entry.id}/`}${API_HOME_PART_SEGMENT}/${n}`;
+        paths.push({ params: { slug }, props: { ...props, homePart: n } });
+      }
+    }
+    return paths;
   };
+}
+
+/** How the API home splits its list: `homeChunkSize` endpoints per part.
+ *  Without it, the home lists every endpoint on one page. A built route passes
+ *  the same value to `getApiStaticPaths` and `getApiRoute`. */
+export interface ApiHomeOptions {
+  homeChunkSize?: number;
 }
 
 /**
@@ -1461,14 +1865,34 @@ interface ApiRouteProps {
   collection: string;
   version: string | null;
   coordinate: string;
+  /** On the API home and its later parts: the part shown, and every part. */
+  home?: import("./_internal/api/home-index.js").ApiHome;
 }
 
+declare const __NIMBUS_BUILD_ID__: string;
+/**
+ * Identifies the build that rendered a page, for the sidebar's session
+ * cache: render it as `data-nb-nav-build` on each `data-nb-nav-state`
+ * container, so rows cached before a deploy are never shown. Empty in dev
+ * (no cache).
+ */
+export const navBuildId: string =
+  typeof __NIMBUS_BUILD_ID__ === "string" ? __NIMBUS_BUILD_ID__ : "";
 declare const __NIMBUS_THIN_API_ENTRIES__: boolean;
 const THIN_API_ENTRIES =
   typeof __NIMBUS_THIN_API_ENTRIES__ !== "undefined" &&
   __NIMBUS_THIN_API_ENTRIES__;
 
-export async function getApiPage(astro: AstroGlobal): Promise<ApiRouteProps> {
+export function getApiPage(astro: AstroGlobal, options?: ApiHomeOptions): Promise<ApiRouteProps>;
+export function getApiPage(astro: AstroGlobal, collection: string, options?: ApiHomeOptions): Promise<ApiRouteProps>;
+export async function getApiPage(
+  astro: AstroGlobal,
+  collectionOrOptions?: string | ApiHomeOptions,
+  maybeOptions?: ApiHomeOptions,
+  ...extra: unknown[]
+): Promise<ApiRouteProps> {
+  rejectExtraArguments("getApiPage", "(Astro, collection, options)", extra);
+  const [collection, options] = apiRouteArguments("getApiPage", collectionOrOptions, maybeOptions);
   const props = astro.props as {
     collection?: string;
     version?: string | null;
@@ -1480,7 +1904,7 @@ export async function getApiPage(astro: AstroGlobal): Promise<ApiRouteProps> {
         "Ensure your route uses `getStaticPaths = getApiStaticPaths(<collection>)`.",
     );
   }
-  const result = await resolveApiRoute(astro);
+  const result = await resolveApiRoute(astro, collection, options);
   if (result instanceof Response) {
     throw new Error(
       `getApiPage(): could not resolve request path "${astro.url.pathname}". ` +
@@ -1492,9 +1916,20 @@ export async function getApiPage(astro: AstroGlobal): Promise<ApiRouteProps> {
 
 /** Resolve a static or request-rendered API route, preserving redirects and
  * misses as responses that Astro can pass through to custom error pages. */
+export function getApiRoute(astro: AstroGlobal, options?: ApiHomeOptions): Promise<ApiRouteProps | Response>;
 export function getApiRoute(
   astro: AstroGlobal,
+  collection: string,
+  options?: ApiHomeOptions,
+): Promise<ApiRouteProps | Response>;
+export function getApiRoute(
+  astro: AstroGlobal,
+  collectionOrOptions?: string | ApiHomeOptions,
+  maybeOptions?: ApiHomeOptions,
+  ...extra: unknown[]
 ): Promise<ApiRouteProps | Response> {
+  rejectExtraArguments("getApiRoute", "(Astro, collection, options)", extra);
+  const [collection, options] = apiRouteArguments("getApiRoute", collectionOrOptions, maybeOptions);
   const props = astro.props as {
     collection?: string;
     coordinate?: string;
@@ -1508,85 +1943,578 @@ export function getApiRoute(
         "Ensure your route uses `getStaticPaths = getApiStaticPaths(<collection>)`.",
     );
   }
-  return resolveApiRoute(astro);
+  return resolveApiRoute(astro, collection, options).catch((error: unknown) => {
+    if (error instanceof Error && error.name === "PageAssetReadOverloadError") {
+      return new Response("Temporarily busy", {
+        status: 503,
+        headers: { "Retry-After": "1" },
+      });
+    }
+    throw error;
+  });
+}
+
+export {
+  API_INDEX_CHUNK_SIZE,
+  apiIndexRows,
+  chunkApiIndex,
+} from "./_internal/api/home-index.js";
+export type {
+  ApiHome,
+  ApiHomePartLink,
+  ApiIndexChunk,
+  ApiIndexChunkGroup,
+  ApiIndexChunkList,
+  ApiIndexChunkSection,
+  ApiIndexRow,
+} from "./_internal/api/home-index.js";
+
+/**
+ * The root page of one API version: its servers, sections, and `index` of every
+ * endpoint. Readable from any route, not only the API reference's own, so a
+ * site can build pages from the whole reference. Pass no `version` for the
+ * default. `null` when the collection has no such version.
+ *
+ *   const root = await getApiRoot(Astro, { collection: "api", version: "v2" });
+ */
+export async function getApiRoot(
+  astro: RouteContext | undefined,
+  options: { collection: string; version?: string | null },
+): Promise<import("./api/index.js").ApiRootPage | null> {
+  const { collection } = options;
+  if (!(await loadApiCollections()).includes(collection)) return null;
+  const versions = await getApiVersions(collection);
+  const version = versions
+    ? (versions.find((v) => v.version === options.version) ??
+        (options.version == null ? versions.find((v) => v.isDefault) : undefined))?.version
+    : options.version == null
+      ? null
+      : undefined;
+  if (version === undefined) return null;
+  const { page } = await renderApiEntry(astro, collection, version, collection);
+  return page.kind === "api" ? page : null;
+}
+
+type CoordinateSource = import("./_internal/api/coordinate-components.js").CoordinateSource;
+type CoordinateSources = import("./_internal/api/coordinate-components.js").CoordinateSources;
+type CoordinateTarget = import("./_internal/api/coordinate-components.js").CoordinateTarget;
+type ApiOperationPage = import("./api/index.js").ApiOperationPage;
+
+const requestCoordinateSources = new WeakMap<Request, CoordinateSources>();
+
+function runtimeCoordinateSources(astro: RouteContext | undefined): CoordinateSources {
+  const shared = astro && requestCoordinateSources.get(astro.request);
+  if (shared) return shared;
+  const sources = new Map<string, Promise<CoordinateSource | undefined>>();
+  const read: CoordinateSources = (collection, version) => {
+    const key = `${collection}\0${version ?? ""}`;
+    let source = sources.get(key);
+    if (!source) sources.set(key, (source = coordinateSourceOf(astro, collection, version)));
+    return source;
+  };
+  if (astro) requestCoordinateSources.set(astro.request, read);
+  return read;
+}
+
+async function coordinateSourceOf(
+  astro: RouteContext | undefined,
+  collection: string,
+  version: string | undefined,
+): Promise<CoordinateSource | undefined> {
+  if (!(await loadApiCollections()).includes(collection)) return undefined;
+  const versions = await getApiVersions(collection);
+  const resolved = versions
+    ? (version === undefined ? versions.find((v) => v.isDefault) : versions.find((v) => v.version === version))?.version
+    : version === undefined
+      ? null
+      : undefined;
+  if (resolved === undefined) return undefined;
+  const entries = new Map<string, Awaited<ReturnType<typeof getVisibleEntries>>[number]>();
+  const { hasApiPageAssets, getApiAssetCoordinates } = await import("./_internal/api/page-assets-runtime.js");
+  const coordinates = (await hasApiPageAssets(collection))
+    ? new Set(await getApiAssetCoordinates(collection, resolved, astro?.request))
+    : new Set(
+        (await getVisibleEntries([collection], astro ? pageResolutionContext(astro).projection : undefined)).flatMap((entry) => {
+          const data = entry.data as { coordinate?: string; version?: string };
+          if (data.coordinate === undefined || (data.version ?? null) !== resolved) return [];
+          entries.set(data.coordinate, entry);
+          return [data.coordinate];
+        }),
+      );
+  const operations = new Map<string, Promise<ApiOperationPage | undefined>>();
+  return {
+    coordinates,
+    operation(coordinate) {
+      let operation = operations.get(coordinate);
+      if (!operation) {
+        operation = readApiPage(astro, collection, resolved, coordinate, entries.get(coordinate)).then((page) =>
+          page.kind === "operation" ? page : undefined,
+        );
+        operations.set(coordinate, operation);
+      }
+      return operation;
+    },
+  };
+}
+
+export async function getApiCoordinate(astro: RouteContext, coordinate: string): Promise<CoordinateTarget> {
+  const { resolveComponentCoordinate } = await import("./_internal/api/coordinate-components.js");
+  return resolveComponentCoordinate(coordinate, runtimeCoordinateSources(astro));
+}
+
+export async function highlightedResponse(response: import("./_internal/api/coordinate-components.js").ExampleResponse): Promise<string> {
+  if (response.highlightedHtml) return response.highlightedHtml;
+  const { highlightJson } = await import("./_internal/api/json-highlight.js");
+  return highlightJson(response.source);
+}
+
+export {
+  enumValue,
+  exampleResponse,
+  exampleSamples,
+  fieldHref,
+  fieldList,
+  fieldRows,
+  fieldType,
+  omittedNotes,
+  operationHref,
+  operationOf,
+  optionGroups,
+  sampleLang,
+} from "./_internal/api/coordinate-components.js";
+export type { CoordinateTarget, ExampleResponse, FieldOption, FieldRow } from "./_internal/api/coordinate-components.js";
+
+/**
+ * The API sidebar, opened at one API page, for any route: a site's own pages
+ * can show the same sidebar as its API pages. `href` is the page's nav `href`:
+ * the API's mount path and, in query mode, its `?version=`, without the site
+ * base. The page and its parents come back expanded, with nothing current and
+ * no previous/next links, since the page asking isn't that API page. `version`
+ * is the version `href` resolved to, as `getApiRoute` returns it.
+ *
+ *   const result = await getApiNav(Astro, { collection: "api", href: "/api/d1/" });
+ *   if (result) { result.nav; result.version; }
+ *
+ * `null` when the collection or page doesn't exist, or `href` redirects. It
+ * reads only navigation, never the page. It throws on a broken build, and, under
+ * `bundle: false`, when the server is at its read limit: an error named
+ * `PageAssetReadOverloadError`, which `getApiRoute` answers with a `503`.
+ */
+export async function getApiNav(
+  astro: RouteContext,
+  options: { collection: string; href: string },
+): Promise<ApiNavResult | null> {
+  const { collection, href } = options;
+  if (!(await loadApiCollections()).includes(collection)) return null;
+  // An href that isn't a URL path names no page.
+  let url: URL;
+  let path: string;
+  try {
+    url = new URL(href, "http://nimbus.invalid");
+    path = decodeURI(url.pathname).replace(/\/+$/, "");
+  } catch {
+    return null;
+  }
+  // The slug is the path below the API's family path, the same for every
+  // version, so `/api/v2/d1/` in path mode is the v2 page `v2/d1`.
+  const family = resolveCollectionPrefix(collection, await loadMountContext()).replace(/\/+$/, "");
+  if (path !== family && !path.startsWith(`${family}/`)) return null;
+  const slug = path.slice(family.length).replace(/^\/+/, "");
+  const result = await resolveApiPage(
+    {
+      props: {},
+      params: { slug: slug || undefined },
+      url,
+      routePattern: "",
+      projection: pageResolutionContext(astro).projection,
+    },
+    { collection },
+    apiLookup(astro, (collection, version, coordinate, entry) =>
+      readApiNav(astro, collection, version, coordinate, entry),
+    ),
+  );
+  // A home part (`/index/<n>/`) is no nav `href`.
+  if (result.status !== "found" || result.page.homePart) return null;
+  const { nav, version } = result.page;
+  return { nav: await withNavList(openApiNav(nav), collection, version), version };
+}
+
+/** What `getApiNav` returns. */
+export interface ApiNavResult {
+  nav: import("./api/index.js").ApiNav;
+  version: string | null;
+}
+
+// `(Astro, options)` and `(Astro, collection, options)` both stay valid: the
+// collection lets a request-rendered route away from its default URL name it.
+function apiRouteArguments(
+  helper: string,
+  collectionOrOptions: string | ApiHomeOptions | undefined,
+  options: ApiHomeOptions | undefined,
+): [string | undefined, ApiHomeOptions] {
+  if ((options !== undefined && typeof collectionOrOptions !== "string") || typeof options === "string")
+    throw new Error(`${helper} takes (Astro, collection, options), with options last.`);
+  return typeof collectionOrOptions === "string"
+    ? [collectionOrOptions, options ?? {}]
+    : [undefined, collectionOrOptions ?? {}];
 }
 
 async function resolveApiRoute(
   astro: AstroGlobal,
+  routeCollection: string | undefined,
+  options: ApiHomeOptions,
 ): Promise<ApiRouteProps | Response> {
   const result = await resolveApiPage(
     pageResolutionContext(astro),
-    {},
-    {
-      getApiCollections: loadApiCollections,
-      getVisibleEntry: getVisibleEntry as (
-        collection: string,
-        id: string,
-        ctx?: ProjectionContext,
-      ) => Promise<import("astro:content").CollectionEntry<string> | null>,
-      async render(collection, version, coordinate, resolvedEntry) {
-        const projection = pageResolutionContext(astro).projection;
-        const entry =
-          resolvedEntry ??
-          (await getVisibleEntries([collection], projection)).find(
-            (candidate) => {
-              const data = candidate.data as {
-                coordinate?: string;
-                version?: string;
-              };
-              return (
-                data.coordinate === coordinate &&
-                (data.version ?? null) === version
-              );
-            },
-          );
-        if (!entry) {
-          throw new Error(`Missing prepared API entry for "${coordinate}".`);
-        }
-        const { activatePreparedApiNav, isPreparedApiNav, isPreparedApiPage } =
-          await import("./_internal/api/prepared.js");
-        const prepared = (entry.data as { prepared?: unknown }).prepared;
-        if (!isPreparedApiPage(prepared)) {
-          if (THIN_API_ENTRIES) {
-            return projectConfiguredApiPage(collection, version, coordinate);
-          }
-          throw new Error(
-            `nimbus-docs: API entry "${entry.id}" is missing prepared page data. Rebuild the content collection.`,
-          );
-        }
-        const navEntry =
-          entry.id === prepared.navEntryId
-            ? entry
-            : await getVisibleEntry(
-                collection,
-                prepared.navEntryId,
-                projection,
-              );
-        const preparedNav = (
-          navEntry?.data as { prepared?: { nav?: unknown } } | undefined
-        )?.prepared?.nav;
-        if (!isPreparedApiNav(preparedNav)) {
-          throw new Error(
-            `nimbus-docs: API collection "${collection}" is missing prepared navigation for "${coordinate}".`,
-          );
-        }
-        return {
-          page: prepared.page,
-          nav: activatePreparedApiNav(preparedNav, coordinate),
-        };
-      },
-    },
+    { collection: routeCollection },
+    apiLookup(astro, (collection, version, coordinate, resolvedEntry) =>
+      renderApiEntry(astro, collection, version, coordinate, resolvedEntry),
+    ),
   );
   if (result.status !== "found") {
     return proseResolutionResponse(astro, result);
   }
+  await assertRouteServesCollection(result.page.collection, astro.routePattern, "getApiStaticPaths");
+  const { page, nav, collection, version, coordinate, homePart } = result.page;
+  const { apiLists } = await import("virtual:nimbus/config");
+  let home: ApiRouteProps["home"];
+  if (page.kind === "api") {
+    const { apiHome } = await import("./_internal/api/home-index.js");
+    const props = astro.props as { coordinate?: string; homeChunkSize?: number };
+    const size = options.homeChunkSize;
+    if (props.coordinate !== undefined && props.homeChunkSize !== size) {
+      throw new Error(
+        `nimbus-docs: the API home's homeChunkSize is ${props.homeChunkSize ?? "unset"} in getApiStaticPaths("${collection}") but ${size ?? "unset"} in getApiRoute. Pass API_HOME_CHUNK_SIZE to both, as the api-reference recipe's route does.`,
+      );
+    }
+    home = apiHome(page.index, { homeHref: page.href, part: homePart ?? 1, size, listHref: pageListHref(apiLists, collection, version) }) ?? undefined;
+    if (!home && homePart) return proseResolutionResponse(astro, { status: "not-found" });
+  }
   return {
-    page: result.page.page,
-    nav: result.page.nav,
-    collection: result.page.collection,
-    version: result.page.version,
-    coordinate: result.page.coordinate,
+    // A later part repeats the home's list; it has no Markdown version.
+    page: homePart ? { ...page, markdownHref: undefined } : page,
+    nav: await withNavList(nav, collection, version),
+    collection,
+    version,
+    coordinate,
+    ...(home ? { home } : {}),
   };
+}
+
+// How an API route finds its page: which collections are APIs, query-mode
+// version routing, the entry for a store id (from the version's index under
+// `bundle: false`), and `read`, which turns the found entry into what the
+// caller needs.
+function apiLookup<R extends object>(
+  astro: RouteContext,
+  read: (
+    collection: string,
+    version: string | null,
+    coordinate: string,
+    resolvedEntry?: Awaited<ReturnType<typeof getVisibleEntry>>,
+  ) => Promise<R>,
+) {
+  return {
+    getApiCollections: loadApiCollections,
+    getCollectionAt,
+    warn: runtimeWarn,
+    async getApiQueryRouting(collection: string) {
+      const { apiQueryRouting } = await import("./_internal/api/resolve-versions.js");
+      return apiQueryRouting((await loadNimbusConfig()).api, collection);
+    },
+    async getVisibleEntry(collection: string, id: string, ctx?: ProjectionContext) {
+      const { hasApiPageAssets, getApiAssetEntry } =
+        await import("./_internal/api/page-assets-runtime.js");
+      return (await hasApiPageAssets(collection))
+        ? getApiAssetEntry(collection, id, astro.request)
+        : getVisibleEntry(collection, id, ctx);
+    },
+    render: (
+      collection: string,
+      version: string | null,
+      coordinate: string,
+      resolvedEntry?: Awaited<ReturnType<typeof getVisibleEntry>>,
+    ) => read(collection, version, coordinate, resolvedEntry),
+  };
+}
+
+// A version's page list file, as the site serves it.
+function pageListHref(
+  lists: Record<string, Record<string, string>> | undefined,
+  collection: string,
+  version: string | null,
+): string | undefined {
+  const file = lists?.[collection]?.[version ?? ""];
+  return file ? `/_nimbus/pages/${file}` : undefined;
+}
+
+// The version's page list goes on its nav: an on-demand sidebar's filter
+// searches it for rows not loaded yet.
+type ApiNav = import("./api/index.js").ApiNav;
+
+async function withNavList(nav: ApiNav, collection: string, version: string | null): Promise<ApiNav> {
+  const { navLists } = await import("virtual:nimbus/config");
+  const listHref = pageListHref(navLists, collection, version);
+  return listHref ? { ...nav, listHref } : nav;
+}
+
+/** A `bundle: false` page read from its prepared file, tagged for Astro's route cache. */
+async function readApiPageFile(
+  collection: string,
+  version: string | null,
+  coordinate: string,
+  request: Request,
+  cache: { enabled?: boolean; set(entry: unknown): void } | undefined,
+  tags: (collection: string, version: string | null) => string[],
+) {
+  const { getApiAssetPage } = await import("./_internal/api/page-assets-runtime.js");
+  const data = await getApiAssetPage(collection, version, coordinate, request);
+  if (cache?.enabled) cache.set({ tags: tags(collection, version) });
+  return data;
+}
+
+// Read one prepared API page and its navigation, from whichever store the
+// collection uses: the live collection (`bundle: false`), the prepared content
+// entry, or a projection of the configured model (thin entries). Without
+// `astro` (a `getStaticPaths` call), the live collection isn't readable.
+async function renderApiEntry(
+  astro: RouteContext | undefined,
+  collection: string,
+  version: string | null,
+  coordinate: string,
+  resolvedEntry?: Awaited<ReturnType<typeof getVisibleEntry>>,
+) {
+  const { hasApiPageAssets } =
+    await import("./_internal/api/page-assets-runtime.js");
+  if (await hasApiPageAssets(collection)) {
+    if (!astro) throw new Error(`nimbus-docs: api "${collection}" sets bundle: false, so its pages are only readable while rendering a request.`);
+    // bundle: false reads each page through the site's `apiPages` live
+    // collection when src/live.config.ts registers one (a site may wrap the
+    // loader), and reads the page file directly otherwise. The request keeps
+    // the same-origin fallback for client files served elsewhere.
+    const cache = (
+      astro as {
+        cache?: { enabled?: boolean; set(entry: unknown): void };
+      }
+    ).cache;
+    const [{ API_PAGES_COLLECTION, apiPageCacheTags }, { collections }] = await Promise.all([
+      import("./live.js"),
+      import("virtual:nimbus/live-collections"),
+    ]);
+    // The same test Astro's getLiveEntry makes before it calls a loader.
+    if (!(API_PAGES_COLLECTION in collections))
+      return readApiPageFile(collection, version, coordinate, astro.request, cache, apiPageCacheTags);
+    const { getLiveEntry } = await import("astro:content");
+    const result = await getLiveEntry(API_PAGES_COLLECTION, {
+      collection,
+      version,
+      id: coordinate,
+      request: astro.request,
+    });
+    if (result.error) throw result.error;
+    if (!result.entry)
+      throw new Error(`Missing API page ${coordinate} in ${collection}.`);
+    // Astro's route cache applies the entry's tags when it's enabled.
+    if (cache?.enabled) cache.set(result.entry);
+    return result.entry.data as unknown as Awaited<
+      ReturnType<
+        typeof import("./_internal/api/page-assets-runtime.js").getApiAssetPage
+      >
+    >;
+  }
+  const projection = astro ? pageResolutionContext(astro).projection : undefined;
+  const read = await readPreparedApiEntry(collection, version, coordinate, projection, resolvedEntry);
+  if (read.kind === "projected") {
+    return { ...read.projected, page: await withPublishedMarkdownHref(read.projected.page) };
+  }
+  const { entry, prepared } = read;
+  return {
+    page: await withPublishedMarkdownHref(prepared.page),
+    nav: await preparedEntryNav(entry, prepared.navEntryId, {
+      collection,
+      version,
+      coordinate,
+      projection,
+      overview: prepared.page.kind === "api",
+    }),
+  };
+}
+
+async function readPreparedApiEntry(
+  collection: string,
+  version: string | null,
+  coordinate: string,
+  projection: ProjectionContext | undefined,
+  resolvedEntry?: Awaited<ReturnType<typeof getVisibleEntry>>,
+) {
+  const entry =
+    resolvedEntry ??
+    (await getVisibleEntries([collection], projection)).find((candidate) => {
+      const data = candidate.data as { coordinate?: string; version?: string };
+      return data.coordinate === coordinate && (data.version ?? null) === version;
+    });
+  if (!entry) {
+    throw new Error(`Missing prepared API entry for "${coordinate}".`);
+  }
+  const { isPreparedApiPage } = await import("./_internal/api/prepared.js");
+  const prepared = (entry.data as { prepared?: unknown }).prepared;
+  if (isPreparedApiPage(prepared)) return { kind: "prepared" as const, entry, prepared };
+  if (THIN_API_ENTRIES) {
+    return { kind: "projected" as const, projected: await projectConfiguredApiPage(collection, version, coordinate) };
+  }
+  throw new Error(
+    `nimbus-docs: API entry "${entry.id}" is missing prepared page data. Rebuild the content collection.`,
+  );
+}
+
+async function readApiPage(
+  astro: RouteContext | undefined,
+  collection: string,
+  version: string | null,
+  coordinate: string,
+  resolvedEntry?: Awaited<ReturnType<typeof getVisibleEntry>>,
+) {
+  const { hasApiPageAssets, getApiAssetPage } = await import("./_internal/api/page-assets-runtime.js");
+  if (await hasApiPageAssets(collection)) {
+    return astro
+      ? (await renderApiEntry(astro, collection, version, coordinate, resolvedEntry)).page
+      : (await getApiAssetPage(collection, version, coordinate)).page;
+  }
+  const projection = astro ? pageResolutionContext(astro).projection : undefined;
+  const read = await readPreparedApiEntry(collection, version, coordinate, projection, resolvedEntry);
+  return withPublishedMarkdownHref(read.kind === "projected" ? read.projected.page : read.prepared.page);
+}
+
+// A prepared entry's navigation: the version's prepared nav (on its nav entry),
+// opened at `coordinate` and bounded by the sidebar mode.
+async function preparedEntryNav(
+  entry: NonNullable<Awaited<ReturnType<typeof getVisibleEntry>>>,
+  navEntryId: string,
+  options: {
+    collection: string;
+    version: string | null;
+    coordinate: string;
+    projection?: ProjectionContext;
+    overview: boolean;
+  },
+): Promise<ApiNav> {
+  const { collection, version, coordinate } = options;
+  const navEntry =
+    entry.id === navEntryId
+      ? entry
+      : await getVisibleEntry(collection, navEntryId, options.projection);
+  const { activatePreparedApiNav, isPreparedApiNav } = await import("./_internal/api/prepared.js");
+  const preparedNav = (
+    navEntry?.data as { prepared?: { nav?: unknown } } | undefined
+  )?.prepared?.nav;
+  if (!isPreparedApiNav(preparedNav)) {
+    throw new Error(
+      `nimbus-docs: API collection "${collection}" is missing prepared navigation for "${coordinate}".`,
+    );
+  }
+  const [
+    { applyApiSidebarMode },
+    { resolveApiVersion, targetUrlFields },
+    config,
+  ] = await Promise.all([
+    import("./_internal/api/nav-bounds.js"),
+    import("./_internal/api/resolve-versions.js"),
+    loadNimbusConfig(),
+  ]);
+  const target = resolveApiVersion(config.api, collection, version, await loadMountContext());
+  const nav = activatePreparedApiNav(preparedNav, coordinate);
+  return target
+    ? applyApiSidebarMode(nav, {
+        mode: target.sidebar,
+        mountPath: target.mountPath,
+        ...targetUrlFields(target),
+        overview: options.overview,
+      })
+    : nav;
+}
+
+// One API page's navigation alone, as `renderApiEntry` gives it with the page,
+// from whichever store the collection uses. Never reads, projects or copies the
+// page: under `bundle: false` it reads only the version's index. The overview is
+// the collection's own coordinate.
+async function readApiNav(
+  astro: RouteContext,
+  collection: string,
+  version: string | null,
+  coordinate: string,
+  entry: Awaited<ReturnType<typeof getVisibleEntry>> | undefined,
+): Promise<{ nav: ApiNav }> {
+  const { hasApiPageAssets, getApiAssetNav } = await import("./_internal/api/page-assets-runtime.js");
+  if (await hasApiPageAssets(collection)) {
+    return getApiAssetNav(collection, version, coordinate, astro.request);
+  }
+  if (!entry) throw new Error(`Missing prepared API entry for "${coordinate}".`);
+  const { preparedNavEntryId } = await import("./_internal/api/prepared.js");
+  // Only the envelope is read: the prepared page is left alone.
+  const navEntryId = preparedNavEntryId((entry.data as { prepared?: unknown }).prepared);
+  const overview = coordinate === collection;
+  if (navEntryId === undefined) {
+    if (THIN_API_ENTRIES) return { nav: await projectConfiguredApiNav(collection, version, coordinate) };
+    throw new Error(
+      `nimbus-docs: API entry "${entry.id}" is missing prepared page data. Rebuild the content collection.`,
+    );
+  }
+  const projection = pageResolutionContext(astro).projection;
+  return {
+    nav: await preparedEntryNav(entry, navEntryId, { collection, version, coordinate, projection, overview }),
+  };
+}
+
+// The trail to the page stays open, but nothing is current: the page asking
+// isn't this API page. Its previous/next links go too.
+function openApiNav(nav: ApiNav): ApiNav {
+  const open = (item: ApiNav["items"][number]): ApiNav["items"][number] => {
+    if (!item.active && !item.expanded) return item;
+    const { active: _active, ...rest } = item;
+    return { ...rest, expanded: true, children: item.children.map(open) };
+  };
+  const { prevNext: _prevNext, ...rest } = nav;
+  return { ...rest, items: nav.items.map(open) };
+}
+
+/**
+ * An inline script that keeps a sidebar steady across page loads: it reopens
+ * the groups the reader left open (without animating), shows their cached
+ * rows, and restores scroll, before the page paints. Render it right after
+ * the last sidebar container, unbundled so it runs during parsing:
+ *
+ *   <script is:inline aria-hidden="true" set:html={navStateScript} />
+ *
+ * Pair with `initNavSidebar` from `@cloudflare/nimbus-docs/client`, which
+ * records the state and loads collapsed groups, and `navBuildId`. See `client/nav-sidebar.ts`
+ * for the markup contract.
+ */
+export const navStateScript = `(function(){var __name=function(f){return f};(${restoreNavState.toString()})(${inlineScriptJson(NAV_STATE_KEYS)});})();`;
+
+/**
+ * An inline script that shows each choice group's remembered panel (a URL
+ * param, else the reader's saved kind) before the page paints, and keeps the
+ * param in the address from page to page. Render it right after the group,
+ * unbundled so it runs during parsing:
+ *
+ *   <script is:inline aria-hidden="true" set:html={choiceStateScript} />
+ *
+ * See `client/choice.ts` for the markup contract.
+ */
+export const choiceStateScript = `(function(){var __name=function(f){return f};(${restoreChoice.toString()})(${readUrlParam.toString()},${writeUrlParam.toString()});})();`;
+
+// JSON embedded in an inline <script>: escape what could close the element or
+// break the script (`<`, `>`, `/`, and the U+2028/U+2029 line separators).
+// `__name` (above) is a no-op stand-in for the helper esbuild's keep-names
+// mode (tsx, Vite) inserts into function bodies; the serialized body must not
+// depend on it.
+function inlineScriptJson(value: unknown): string {
+  return JSON.stringify(value)
+    .replace(/</g, "\\u003C")
+    .replace(/>/g, "\\u003E")
+    .replace(/\//g, "\\u002F")
+    .replace(/\u2028/g, "\\u2028")
+    .replace(/\u2029/g, "\\u2029");
 }
 
 /**
@@ -1602,14 +2530,17 @@ export async function getApiVersions(
   if (!entry || !entry.versions) return null;
   const { resolveApiFamily } =
     await import("./_internal/api/resolve-versions.js");
-  return resolveApiFamily(entry).map((t) => ({
+  const { pageUrl } = await import("./_internal/api/resolve-versions.js");
+  return resolveApiFamily(entry, resolveCollectionPrefix(collection, await loadMountContext())).map((t) => ({
     version: t.version!,
     label: t.label,
     isDefault: t.isDefault,
     status: t.status,
     hidden: t.hidden,
-    // Trailing-slashed; a bare `/family/v2` would 307-redirect under directory builds.
-    url: toBrowserHref(t.mountPath),
+    // Trailing-slashed; a bare `/family/v2` would 307-redirect under
+    // directory builds. In query mode this is the version-free landing with
+    // the version's query (`/<family>/?version=<id>` for non-defaults).
+    url: pageUrl(t, ""),
   }));
 }
 
@@ -1683,7 +2614,8 @@ export async function getCurrentVersion(
 }
 
 /**
- * Look up the cross-version alternates for a given Astro entry.
+ * Look up the cross-version alternates for a given Astro entry. For picker
+ * links, prefer {@link getVersionSwitchUrl}.
  *
  * Returns `null` when the entry is not part of a versioning manifest
  * (unversioned site, non-`docs` collection like `blog`/`api`, or the
@@ -1724,21 +2656,159 @@ export async function getVersionAlternates(
  * API-family variant of {@link getVersionAlternates}. API alternates are keyed
  * by `family@version:coordinate`, which the `(collection, entryId)` accessor
  * cannot address. Pass the `version` and `coordinate` from
- * {@link getApiStaticPaths}. Returns `null` for an unversioned family.
+ * {@link getApiStaticPaths}. Returns `null` for an unversioned family. An API
+ * with `bundle: false` doesn't keep this table and throws; use
+ * {@link getVersionSwitchUrl} and {@link getApiVersionHead} there.
  */
 export async function getApiVersionAlternates(
   collection: string,
   version: string | null,
   coordinate: string,
 ): Promise<VersionAlternateRecord | null> {
+  const { hasApiPageAssets } =
+    await import("./_internal/api/page-assets-runtime.js");
+  if (await hasApiPageAssets(collection)) {
+    throw new Error(
+      `NIMBUS_API_EAGER_ALTERNATES: getApiVersionAlternates doesn't work for "${collection}", which sets bundle: false. Use getVersionSwitchUrl for picker links and getApiVersionHead for heads; see upgrade entry api-request-path.`,
+    );
+  }
   if (version == null) return null;
   const config = await loadNimbusConfig();
   const { resolveApiVersion } =
     await import("./_internal/api/resolve-versions.js");
-  const target = resolveApiVersion(config.api, collection, version);
+  const target = resolveApiVersion(config.api, collection, version, await loadMountContext());
   if (!target) return null;
   const table = await loadVersionAlternates();
   return table[`${target.versionKey}:${coordinate}`] ?? null;
+}
+
+export interface VersionSwitchOptions {
+  collection: string;
+  sourceVersion: string;
+  id: string;
+  targetVersion: string;
+}
+
+/** One picker API for both rendering modes. URLs exclude Astro's base; apply withBase at the component boundary. */
+export async function getVersionSwitchUrl(
+  options: VersionSwitchOptions,
+): Promise<string> {
+  const { collection, sourceVersion, id, targetVersion } = options;
+  const { hasApiPageAssets } =
+    await import("./_internal/api/page-assets-runtime.js");
+  if (await hasApiPageAssets(collection)) {
+    // Loading the config installs the link policy toDocumentHref reads.
+    await loadNimbusConfig();
+    const params = new URLSearchParams({
+      collection,
+      sourceVersion,
+      id,
+      targetVersion,
+    });
+    // An injected endpoint follows the site's trailingSlash policy.
+    return `${toDocumentHref("/_nimbus/version-switch")}?${params}`;
+  }
+  const config = await loadNimbusConfig();
+  if (config.api?.some((entry) => entry.collection === collection)) {
+    const { apiPageSlug, resolveApiVersion, pageUrl } =
+      await import("./_internal/api/resolve-versions.js");
+    const mountContext = await loadMountContext();
+    const target = resolveApiVersion(config.api, collection, targetVersion, mountContext);
+    if (!target)
+      throw new Error(
+        `Unknown target version ${targetVersion} for ${collection}.`,
+      );
+    if (!resolveApiVersion(config.api, collection, sourceVersion, mountContext))
+      throw new Error(
+        `Unknown source version ${sourceVersion} for ${collection}.`,
+      );
+    const record = await getApiVersionAlternates(collection, sourceVersion, id);
+    if (!record) {
+      // No alternates record: a single-version family, or a page added since
+      // the dev server built the table. Stay on the page when it exists in
+      // the target version; otherwise land on that version, as pickers did.
+      if (sourceVersion === targetVersion) {
+        const entry = (await getVisibleEntries([collection])).find(
+          (candidate) => {
+            const data = candidate.data as {
+              coordinate?: string;
+              version?: string;
+            };
+            return data.coordinate === id && data.version === sourceVersion;
+          },
+        );
+        // A non-default store id carries its version, which pageUrl adds back.
+        if (entry) return pageUrl(target, apiPageSlug(target, entry.id));
+      }
+      return pageUrl(target, "");
+    }
+    const sibling =
+      record?.self.version === targetVersion
+        ? record.self
+        : record?.alternates.find((entry) => entry.version === targetVersion);
+    return sibling?.url ?? pageUrl(target, "");
+  }
+  const versions = await getVersions();
+  if (!versions?.all.includes(targetVersion))
+    throw new Error(`Unknown target version ${targetVersion}.`);
+  const record = await getVersionAlternates(collection, id);
+  const sibling =
+    record?.self.version === targetVersion
+      ? record.self
+      : record?.alternates.find((entry) => entry.version === targetVersion);
+  return (
+    sibling?.url ??
+    (targetVersion === versions.current
+      ? "/"
+      : ((await getVersionLandingUrl(targetVersion)) ?? `/${targetVersion}/`))
+  );
+}
+
+/** Internal endpoint dispatch; never enumerate the retained versions' page indexes. */
+export async function resolveVersionSwitch(
+  options: VersionSwitchOptions,
+  request?: Request,
+): Promise<string | null> {
+  const { hasApiPageAssets, resolveApiAssetSwitch } =
+    await import("./_internal/api/page-assets-runtime.js");
+  if (!(await hasApiPageAssets(options.collection))) return null;
+  return resolveApiAssetSwitch(
+    options.collection,
+    options.sourceVersion,
+    options.id,
+    options.targetVersion,
+    request,
+  );
+}
+
+/** Head metadata; for an API with `bundle: false` it reads only the selected version's index. */
+export async function getApiVersionHead(
+  collection: string,
+  version: string,
+  coordinate: string,
+  request?: Request,
+): Promise<{
+  canonical: { url: string } | null;
+  alternates: VersionAlternateRecord["alternates"];
+  bundled: boolean;
+}> {
+  const { hasApiPageAssets, getApiAssetCanonical } =
+    await import("./_internal/api/page-assets-runtime.js");
+  if (await hasApiPageAssets(collection)) {
+    const url = await getApiAssetCanonical(
+      collection,
+      version,
+      coordinate,
+      request,
+    );
+    return { canonical: url ? { url } : null, alternates: [], bundled: false };
+  }
+  const record = await getApiVersionAlternates(collection, version, coordinate);
+  return {
+    canonical: record?.canonical ?? null,
+    alternates: record?.alternates ?? [],
+    bundled: true,
+  };
 }
 
 /**
@@ -1756,6 +2826,22 @@ export async function getCanonicalUrl(
 }
 
 /**
+ * The `llms.txt` index a route of the site serves for a page: the page's
+ * collection index when a route serves it, else the site's `/llms.txt`, else
+ * `null`. Agent surfaces follow the route files, so a layout that names the
+ * index reads this rather than {@link getCollectionLlmsUrl}, which only says
+ * where the index would be.
+ */
+export async function getPublishedLlmsUrl(
+  collectionId: import("astro:content").CollectionKey | (string & {}) = PRIMARY_COLLECTION,
+): Promise<string | null> {
+  const publishes = await publishedAgentUrls();
+  const own = await getCollectionLlmsUrl(collectionId);
+  if (publishes(own)) return own;
+  return publishes("/llms.txt") ? "/llms.txt" : null;
+}
+
+/**
  * Return the agent index URL path (the `/llms.txt` route) that
  * corresponds to a given Astro collection. The path is mount-point
  * aware: pages in version collections point at the per-version index,
@@ -1769,7 +2855,9 @@ export async function getCanonicalUrl(
  *   - `"docs-archive"` (unrecognised version slug) → `"/docs-archive/llms.txt"`
  *
  * Returns a path with a leading slash and no trailing slash. Routes
- * resolve it against `Astro.site` to produce a full URL.
+ * resolve it against `Astro.site` to produce a full URL. The path is where
+ * the index would be; {@link getPublishedLlmsUrl} says whether a route of the
+ * site serves it.
  *
  * Used by `BaseLayout` and `AgentDirective` to surface the correct
  * agent index hint on every page — readers landing on `/v1/foo` get
@@ -1777,7 +2865,7 @@ export async function getCanonicalUrl(
  * the wrong section.
  */
 export async function getCollectionLlmsUrl(
-  collectionId: string,
+  collectionId: import("astro:content").CollectionKey | (string & {}),
 ): Promise<string> {
   if (collectionId === PRIMARY_COLLECTION) return "/llms.txt";
   const versions = await getVersions();
@@ -1792,7 +2880,37 @@ export async function getCollectionLlmsUrl(
       return `/${slug}/llms.txt`;
     }
   }
-  return `/${collectionId}/llms.txt`;
+  const prefix = resolveCollectionPrefix(collectionId, await loadMountContext());
+  // A `[section]` route serves one-segment sections only; the root index
+  // lists a nested collection's pages instead.
+  if (prefix.lastIndexOf("/") > 0 && !(await loadNestedLlmsSections())) return "/llms.txt";
+  return `${prefix}/llms.txt`;
+}
+
+/**
+ * Where a collection is served, as a link without `base`, like the other URL
+ * helpers: `"/products/sdk"` for a collection whose route file is
+ * `src/pages/products/sdk/[...slug].astro`, `"/"` for one at the root. Follows
+ * `trailingSlash`. Apply `withBase` before rendering it.
+ *
+ * ```astro
+ * const sdkHref = withBase(await getCollectionUrl("sdk"), import.meta.env.BASE_URL);
+ * ```
+ *
+ * Throws for a name that isn't a page collection, so a typo fails the build
+ * rather than linking nowhere.
+ */
+export async function getCollectionUrl(
+  collection: import("astro:content").CollectionKey | (string & {}),
+): Promise<string> {
+  await loadNimbusConfig();
+  const pageCollections = await loadIndexedCollections();
+  if (!pageCollections.includes(collection))
+    throw new Error(
+      `nimbus-docs: getCollectionUrl("${collection}"): no page collection is named "${collection}". ` +
+        `Page collections: ${pageCollections.join(", ") || "none"}.`,
+    );
+  return toDocumentHref(resolveCollectionPrefix(collection, await loadMountContext()) || "/");
 }
 
 /**
@@ -1862,6 +2980,8 @@ export async function getVersionLandingUrl(
   inVersion.sort((a, b) => a.url.localeCompare(b.url));
   return inVersion[0]!.url;
 }
+
+export { getPageLanguage, type PageLanguage } from "./_internal/page-language.js";
 
 export async function getVersionStatus(
   collectionId: string,

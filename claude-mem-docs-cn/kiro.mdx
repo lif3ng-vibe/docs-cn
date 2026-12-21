@@ -1,0 +1,125 @@
+---
+title: Kiro
+description: 为 Kiro IDE 提供自动捕获、会话启动上下文与 MCP 记忆检索
+---
+
+Kiro IDE 可以把每一次聊天记录进 Claude-Mem，并在下一次聊天开始时取回你的记忆。一条命令即可配置好 Kiro hook 与 Claude-Mem 的 MCP 检索 server。它本地运行，不需要 CMEM Pro 套餐。聊天仍然需要 Kiro 自己的登录与套餐。
+
+官方参考文档：[hook](https://kiro.dev/docs/hooks/)、[MCP 配置](https://kiro.dev/docs/mcp/configuration/)与 [MCP 概览](https://kiro.dev/docs/mcp/)。
+
+## 捕获
+
+测试环境为 macOS（Apple Silicon）与 Kiro IDE 1.6.32。Windows、Linux 与 Kiro CLI 未经测试。
+
+```bash
+npx claude-mem install --ide kiro
+```
+
+或者直接管理本集成：
+
+```bash
+npx claude-mem kiro install
+npx claude-mem kiro status
+npx claude-mem kiro uninstall
+```
+
+安装器会写入两个文件：
+
+- `~/.kiro/hooks/claude-mem.json`：Claude-Mem 自己的 hook 文件。Kiro 会为每个工作区加载 `~/.kiro/hooks` 下的每一个文件。如果同名文件已存在且不是 Claude-Mem 写入的，安装器会中止且不做任何改动。
+- `~/.kiro/settings/mcp.json`：安装器添加 `claude-mem` server，并保留你的其他 server。它会先在旁边保存一份备份（`mcp.json.bak-YYYYMMDD`，每天一次，仅你可读）。如果该文件不是合法 JSON，或 `mcpServers` 不是对象，它会中止且不改动 `mcp.json`。此时 hook 仍会安装，且命令以报错退出。
+
+每个 hook 都按绝对路径运行 Bun runtime 与 Claude-Mem worker。如果你移动或重装了 Bun，请再次运行 `npx claude-mem kiro install`。
+
+### 仅限受信任的工作区
+
+Kiro 只在受信任的工作区中运行 hook，这也包括 `~/.kiro/hooks` 中的全局 hook。Kiro 可能不会就信任与否询问你。在不受信任的工作区中，Kiro 的日志会显示 `hooks.v2.executionDisabledUntrustedWorkspace`，并且不会捕获任何内容。要信任某个文件夹，请在命令面板中运行 **Workspaces: Manage Workspace Trust**。
+
+### 已接线的触发器
+
+| Kiro 触发器 | Claude-Mem 事件 | 作用 |
+| --- | --- | --- |
+| `SessionStart` | `context` | Kiro 会把你的记忆加入模型上下文。若 worker 未运行，处理器会启动它。 |
+| `UserPromptSubmit` | `session-init` | 记录该提示。除非 `CLAUDE_MEM_SEMANTIC_INJECT` 开启或 `CLAUDE_MEM_RULES_INJECT_MODE` 为 `smart`，否则它不打印任何内容；开启后 Kiro 会把相关记忆或匹配的规则加进你的提示。它从不阻止提示。 |
+| `PostToolUse` | `observation` | 把每次工具调用发送给 worker。Kiro 不会把该输出展示给模型。 |
+
+这些 hook 没有 `matcher`，因此每个工具都会被发送。使用 `CLAUDE_MEM_SKIP_TOOLS` 可跳过某些工具。在聊天的第一条提示时，Kiro 会在 `SessionStart` 之前紧接着触发 `UserPromptSubmit`。
+
+Kiro 发送它自己的工具名。Claude-Mem 会把其中与 Claude Code 存在对应关系的那些映射过去（`read_file` → `Read`、`fs_write` → `Write`、`str_replace` → `Edit`、`execute_bash` → `Bash`、`grep_search` → `Grep`、`file_search` → `Glob`、`web_fetch` → `WebFetch`、`remote_web_search` → `WebSearch`）。`execute_pwsh` 保留其 Kiro 名称。
+
+Kiro 的 [hook 文档](https://kiro.dev/docs/hooks/types/)把 MCP 工具名描述为经过清洗的内部工具 ID。例如，Kiro 把已安装 `claude-mem` server 上的 `search` 识别为 `mcp_claude_mem_search`。Claude-Mem 能识别这些 ID，因此召回（recall）结果与显式记忆写入结果不会喂给 observer。在已识别记忆 server 前缀之外的 MCP 工具保留其 Kiro 名称。
+
+### 未接线
+
+- **`Stop`**：Kiro 不发送助手文本，也不发送 transcript，因此没有可总结的内容。
+- **`SessionEnd`**：在我们关闭聊天标签页或退出 Kiro 时它并未触发。
+- **`PreToolUse`**：它的输出可能阻止或改变工具调用，因此 Claude-Mem 不注册它。
+- **`PostFileSave` 及其他文件触发器**：智能体所做的编辑已经通过 `PostToolUse` 到达。
+
+### 上下文大小
+
+Kiro 最多在模型上下文中保留 3,000 个字符的 `SessionStart` 输出。对更长的输出，它保留开头部分，添加 `...[truncated]`，并把完整文本保存到一个文件中，其文件名会在上下文中给出。
+
+### 捕获与发送的内容
+
+- **捕获的内容**：你的提示与每次工具调用（名称、输入与结果）。Kiro 不发送工具调用 ID，也不发送助手消息。
+- **去向**：这些 hook 把它们发送给你计算机上的 Claude-Mem worker。worker 再把它们发送给你通过 `CLAUDE_MEM_PROVIDER` 选择的 observer（默认为 Claude，经由你的 Claude 账户）来撰写观察记录（observation）。记忆存储在 `~/.claude-mem/` 中。如果 worker 不可达，hook 会跳过该事件，不会留待之后保存。
+- **退出捕获**：把文本包进 [`<private>` 标签](/usage/private-tags)（私密标签）可使其不进入记忆；或在 `CLAUDE_MEM_SKIP_TOOLS` 中列出工具。要停止捕获，可运行 `npx claude-mem kiro uninstall`，或在 `~/.kiro/hooks/claude-mem.json` 中为某个 hook 设置 `"enabled": false`（之后再运行 `kiro install` 会重新写入该文件）。
+
+### 状态与卸载
+
+`npx claude-mem kiro status` 会打印 `installed`、`not installed`，或提示 `claude-mem.json` 并非由 Claude-Mem 写入。
+
+`npx claude-mem kiro uninstall` 会删除 `~/.kiro/hooks/claude-mem.json`（仅当它是 Claude-Mem 写入的），并且只从 `mcp.json` 中移除 `claude-mem` 条目。如果 `mcp.json` 无法读取，hook 文件仍会被删除，且命令以报错退出。`npx claude-mem uninstall` 在完整卸载时做同样的处理。已保存的记忆保留在 `~/.claude-mem/` 中。
+
+## 手动 MCP 设置
+
+如果你想要不带自动捕获（automatic capture）的记忆检索，请使用此方式。测试环境为 macOS、Kiro IDE 1.3.0 与 Node 22。
+
+### 连接
+
+1. 将此条目添加到 `~/.kiro/settings/mcp.json`。把两个路径都替换为你机器上的绝对路径。第一个路径可用 `which node` 获取：
+
+```json
+{
+  "mcpServers": {
+    "claude-mem": {
+      "command": "/absolute/path/to/node",
+      "args": ["/absolute/path/to/claude-mem/plugin/scripts/mcp-server.cjs"]
+    }
+  }
+}
+```
+
+Kiro 以桌面应用方式启动，可能没有你 shell 的 `PATH`（例如使用 nvm 时），因此请使用绝对路径。worker 还需要 [Bun](https://bun.sh)。Claude-Mem 会在 `~/.bun/bin`、`/usr/local/bin` 与 `/opt/homebrew/bin` 中查找它。如果你的 Bun 在别处，请向该条目添加 `"env": {"BUN": "/absolute/path/to/bun"}`（可用 `which bun` 获取路径）。保留文件中的其他 server。如果你已有一个不相干的名为 `claude-mem` 的 server，请换一个名字。
+
+2. 如果保存文件时 Kiro 正处于打开状态，请运行 **Developer: Reload Window**。Kiro 在运行中不一定会读取新的 `mcp.json`。
+3. 查看 "Kiro - MCP Logs" 输出。它应显示 `[claude-mem] Connected`。
+
+如果 Claude-Mem worker 未运行，MCP server 会自行启动它。工作区级 `.kiro/settings/mcp.json` 会与用户级文件合并，并以其为准。
+
+如果 worker 运行在别处，请向该条目添加 `"env": {"CLAUDE_MEM_WORKER_URL": "http://127.0.0.1:PORT"}`。此时自动启动即被关闭，已停止的 worker 会导致工具报错。`env` 中请使用字面值，不要用 `${VAR}`：展开变量需要 Kiro 额外授权。
+
+### 保存与召回
+
+例如可以让 Kiro：`Use claude-mem save_memory to save "Restore must reject snapshots missing required tables." with project "memory-practice". Return the saved ID.`
+
+Kiro 会在每次工具调用时请求批准。请逐一审核，并且不要把 `save_memory` 加进 `autoApprove`。在之后的聊天中，请求 `search`（query 为 `restore`、project 为 `memory-practice`），然后用选定的 ID 与同一个项目请求 `get_observations`。请检查实际的工具结果，而不要轻信助手最后的一句话。
+
+project 参数只是限定查询范围；它们不是多用户授权边界。这条本地 MCP 连接可以访问 worker 所有者可用的工具与数据。不要把它暴露给不受信任的用户。
+
+请始终传入 `project`。Kiro 在你的项目文件夹之外启动这个 server，因此不带 `project` 的保存会进入 `unknown-project`，且 `CLAUDE_MEM_EXCLUDED_PROJECTS` 无法匹配到你的 checkout。
+
+### 验证与断开连接
+
+在已构建当前 Claude-Mem bundle 的情况下，运行：
+
+```bash
+NODE_BIN=/absolute/path/to/node BUN_BIN=/absolute/path/to/bun \
+  python3 tests/fixtures/kiro-smoke.py
+```
+
+该夹具（fixture）读取本页中的条目并经 stdio 运行它，路径中带一个空格，并使用临时数据库。它检查保存回执（receipt）、存储的文本、限定范围的检索与细节、外部项目的 ID 被扣留、已停止 worker 的自动启动，以及自动启动关闭时的工具报错（`CLAUDE_MEM_WORKER_AUTOSTART=false` 或 `CLAUDE_MEM_WORKER_URL`）。它只使用合成记录。它不驱动 Kiro 本身。Windows 与 Linux 未经测试。
+
+如果保存 `mcp.json` 之后没有任何反应，请运行 **Developer: Reload Window**。如果聊天仍然无法使用这些工具，请在 Kiro 设置中设置 `"kiroAgent.configureMCP": "Enabled"` 并再次重载。如果某个工具失败，请查看 "Kiro - MCP Logs" 输出。
+
+要断开连接，请从 `mcp.json` 中删除 `claude-mem` 键，或为其设置 `"disabled": true`。已保存的记忆保留在 worker 中。不会改动任何 Claude Code 配置。

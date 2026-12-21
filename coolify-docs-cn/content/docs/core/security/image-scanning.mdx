@@ -1,0 +1,226 @@
+---
+title: 镜像扫描
+description: 扫描应用、数据库和服务的容器镜像以发现已知漏洞，获取版本建议，并阻止有风险的部署。
+---
+
+# 镜像扫描
+
+镜像扫描检查服务器上的容器镜像是否存在已知漏洞。Coolify 会在你的服务器上运行 [Syft](https://github.com/anchore/syft) 和 [Grype](https://github.com/anchore/grype)。Coolify 不会把你的镜像或其软件包清单（SBOM）发送给第三方。
+
+每个应用、数据库和服务都会获得一个安全状态，以及一个能修复这些问题的推荐版本。对于应用，你还可以在新镜像存在安全问题时阻止部署。
+
+镜像扫描默认关闭，需要为每台服务器逐一开启。服务器进行扫描时，其上的每个应用也会一并被扫描，除非你为该应用关闭了扫描。
+
+## 开始之前
+
+- 你必须是团队管理员或所有者，才能为服务器开启镜像扫描。
+- 服务器必须能访问 Docker Hub 以拉取扫描器镜像（`anchore/syft`、`anchore/grype`、`regclient/regctl` 和 `alpine`），并能访问 `grype.anchore.io` 以下载漏洞数据库。
+- 扫描器默认使用 1 个 CPU 和 1 GB 内存限制。你可以调高内存限制，参见[扫描器内存限制](#扫描器内存限制)。扫描器数据大约占用 1.2 GB 磁盘空间，外加单个镜像的临时空间。
+
+Coolify 把扫描器数据保存在服务器上的 `/data/coolify/image-scans` 目录和 Docker 卷 `coolify-grype-db` 中。
+
+## 为服务器开启镜像扫描
+
+<Steps>
+<Step>
+
+### 打开 Vulnerabilities（漏洞）页面
+
+1. 打开 Coolify 侧边栏中的 **Servers**（服务器）。
+2. 选择该服务器。
+3. 在服务器菜单中选择 **Security**（安全）。
+4. 选择 **Vulnerabilities**（漏洞）。
+
+**Vulnerabilities** 仅在服务器通过验证后才会显示。参见[服务器安全](/core/infrastructure/servers/security)。
+
+</Step>
+<Step>
+
+### 开启镜像扫描
+
+1. 在 **Image scanning**（镜像扫描）区块中选择 **Enable**（启用）。
+2. 选择 **Enable image scanning**（启用镜像扫描）以确认。
+
+</Step>
+<Step>
+
+### 等待扫描器就绪
+
+Coolify 分两步获取扫描器：
+
+- **Get scanner**（获取扫描器）：Coolify 拉取扫描器镜像。
+- **Update database**（更新数据库）：Coolify 下载漏洞数据库。
+
+如果某一步失败，请按消息中的提示修复原因，然后选择 **Try again**（重试）。
+
+</Step>
+</Steps>
+
+添加服务器时，你也可以在表单的 **Image scanning**（镜像扫描）区块中设置 **Scan images for vulnerabilities**（扫描镜像漏洞）。团队管理员可以通过 **Team**（团队）> **Image Scanning**（镜像扫描）中的 **Scan images on new servers**（在新服务器上扫描镜像）为所有新服务器预选该选项。
+
+## 为单个应用关闭扫描
+
+开启扫描的服务器上的应用默认都会被扫描。
+
+1. 打开该应用，并在其菜单中选择 **Security**（安全）。
+2. 打开 **Settings**（设置），将 **Scan this app**（扫描此应用）设为 **Off**（关闭）。
+
+对于 Docker 镜像应用，**Who builds this image**（谁构建此镜像）会告诉 Coolify 该镜像是否由你的团队构建。Coolify 会自动检测，仅在检测错误时才需要更改，因为它会影响推荐结果，例如改为在你的 CI 中重新构建，而不是使用更新的标签。
+
+数据库和服务没有自己的扫描设置。当其所在服务器扫描时，Coolify 会一并扫描它们。
+
+## Coolify 何时扫描
+
+| 事件 | Coolify 扫描的内容 |
+| :--- | :--- |
+| 应用部署 | 新镜像。当 **Block deploys**（阻止部署）为 **On**（开启）或 **Strict**（严格）时，在新容器启动之前扫描，否则在启动之后扫描。跳过构建的重启和部署不会再次扫描，回滚则会。 |
+| 数据库或服务启动 | 数据库自身的镜像，或服务中各应用与数据库的镜像，在启动之后扫描。 |
+| 每天 | 服务器上所有运行中的镜像，在服务器时间的 02:00 到 04:59 之间进行。Coolify 会先更新漏洞数据库。 |
+| 每天，以及软件包更新后 | 服务器的操作系统软件包。结果显示在同一服务器页面的 **Vulnerabilities**（漏洞）区块中。参见[服务器补丁](/core/infrastructure/servers/server-patching)。 |
+| **Scan now**（立即扫描） | 单个资源的镜像。在该资源的 **Security**（安全）页面上选择它。Coolify 会拉取服务器上尚不存在的镜像。 |
+
+Coolify 还会为已扫描的镜像寻找更新的版本：同一标签的更新的构建、同一版本线的最新标签，以及仅供参考的下一个大版本。它会在服务器上从镜像仓库扫描这些候选版本。对于 Dockerfile 构建，它还会检查基础镜像。
+
+Compose 文件中的镜像可以用变量设置，例如 `repo:${APP_RELEASE:-v1.0.0}`。扫描会使用该服务或应用的环境变量的值，否则使用引用中的默认值。通过标签和摘要固定的镜像（`name:tag@sha256:<digest>`）会按摘要读取，与 Docker 的行为一致。对于来自 GitLab 依赖代理（dependency proxy）的镜像（没有标签列表），Coolify 会从代理背后的 Docker Hub 镜像读取标签，并在读取摘要和进行扫描时保留该代理。
+
+如果应用使用[构建服务器](/core/infrastructure/servers/build-servers)，也要在构建服务器上开启镜像扫描，否则部署扫描无法运行。
+
+## 阅读结果
+
+打开应用、数据库或服务菜单中的 **Security**（安全）。该页面显示：
+
+- 资源的安全状态，以及上次检查的时间。
+- 推荐操作及其能修复的问题。Coolify 可以通过按钮更新镜像、拉取更新的构建，或开始重新构建。对于其他操作（例如更换 Dockerfile 中的基础镜像），Coolify 会提供可复制的文本。
+- **All findings**（全部发现），带有按修复状态和严重性筛选的过滤器，以及按软件包分组的列表。
+
+服务会显示其所有应用和数据库的镜像。
+
+### 安全状态
+
+| 状态 | 含义 |
+| :--- | :--- |
+| **Update now**（立即更新） | 更新能修复攻击者正在利用或很可能利用的问题。 |
+| **Security update**（安全更新） | 更新能修复严重或高危问题；启用 **Count medium problems**（统计中危问题）后，也包括中危问题。 |
+| **No fix yet**（尚无修复） | 镜像存在攻击者正在利用或很可能利用的问题，且目前还没有已修复的版本。Coolify 每天都会检查。 |
+| **Check needed**（需要检查） | Coolify 需要重新检查该镜像，例如上次结果已超过 2 天，或漏洞数据库已超过 5 天。 |
+
+没有徽标的资源，说明没有需要处理的问题，或尚未被扫描。
+
+“攻击者正在利用”表示该问题已列入 CISA Known Exploited Vulnerabilities 目录。“很可能利用”表示 EPSS 评分为 0.10 或更高，且 CVSS 评分为 7.0 或更高。
+
+### 导出结果
+
+在资源和服务器漏洞列表上，使用 **Export**（导出）可复制 Markdown 或下载 CSV、JSON。导出内容包含当前筛选条件匹配的、跨所有页面的每一条结果。**Copy IDs**（复制 ID）会复制匹配的漏洞 ID。在团队 **Security**（安全）页面上，导出内容为匹配的资源行。
+
+### 团队 Security 页面
+
+在 Coolify 侧边栏中打开 **Monitoring**（监控）> **Security**（安全）。该页面列出团队的资源及其状态，最紧急的排在最前。可以按状态、服务器或项目筛选，也可以在所有已扫描的镜像中搜索漏洞 ID 或软件包。每个资源都链接到其 **Security** 页面。
+
+只能访问部分项目的成员只会看到这些项目的资源。
+
+## 规则与部署阻止
+
+规则分为四个层级。在你更改之前，每一层级都会沿用上一层的值：
+
+1. **Settings**（设置）> **Image Scanning**（镜像扫描）：整个团队的默认值。只有实例管理员可以更改。
+2. **Team**（团队）> **Image Scanning**（镜像扫描）：团队服务器和应用的默认值。
+3. 服务器的 **Vulnerabilities**（漏洞）页面：服务器上应用的默认值。
+4. 应用的 **Security**（安全）页面中的 **Settings**（设置）> **Rules**（规则）。
+
+| 规则 | 选项 | 默认值 |
+| :--- | :--- | :--- |
+| **Block deploys**（阻止部署） | **Off**（关闭）、**On**（开启）、**Strict**（严格） | **Off**（关闭） |
+| **If the scan cannot run**（扫描无法运行时） | **Deploy anyway**（仍然部署）、**Block the deploy**（阻止部署）。在 **Block deploys**（阻止部署）为 **On**（开启）或 **Strict**（严格）时生效。 | **Deploy anyway**（仍然部署） |
+| **Count medium problems**（统计中危问题） | **Yes**（是）、**No**（否）。有更新可修复的中危问题会计入安全更新。 | **No**（否） |
+
+**Block deploys**（阻止部署）仅适用于应用：
+
+- **On**（开启）会在新镜像引入攻击者正在利用或很可能利用的问题时阻止部署。运行中的镜像已有的问题不会阻止部署，它们会在部署日志中以警告形式显示。
+- **Strict**（严格）还会阻止有修复方案的严重、高危和已统计的中危问题，以及不再获得安全修复的操作系统。
+
+被阻止的部署会显示 **Blocked**（已阻止）状态。部署日志会列出这些问题，部署失败通知会说明阻止原因。对应用拥有写权限的用户可以在部署页面上选择 **Deploy anyway**（仍然部署），在不进行检查的情况下部署同一 commit。回滚到之前运行过的镜像永远不会被阻止。
+
+<Callout type="warning" title="使用自定义命令的 Compose 应用">
+当 Docker Compose 应用使用自定义构建或启动命令时，Coolify 无法在启动之前检查镜像。在 **Block deploys**（阻止部署）开启时，由 **If the scan cannot run**（扫描无法运行时）决定。
+</Callout>
+
+## 忽略发现
+
+当某条发现不适用于你时，可以忽略它，例如你的应用并未使用受影响的部分。
+
+1. 在资源的 **Security**（安全）页面上，打开 **All findings**（全部发现）。
+2. 选择某条发现或某个软件包的忽略按钮。
+3. 输入 **Reason**（原因）。
+4. 设置 **Scope**（范围）：**This resource**（此资源），或 **All team resources**（所有团队资源）（仅限团队管理员和所有者）。
+5. 设置忽略的 **Expires**（过期时间），然后选择 **Ignore**（忽略）。
+
+被忽略的发现不会计入状态、通知或 **Block deploys**（阻止部署）。
+
+## 通知
+
+**Image vulnerabilities**（镜像漏洞）事件会发送：
+
+- 有修复方案的新漏洞的每日摘要，在 06:00 到 07:59 之间发送。
+- 扫描发现攻击者正在利用或很可能利用的新问题后立即发出的告警。
+
+该事件对邮件渠道默认开启，对其他渠道默认关闭。参见[通知事件](/core/notifications/events)。
+
+## 扫描失败
+
+当扫描无法运行时，资源的 **Security**（安全）页面会显示 **The last scan could not run**（上次扫描未能运行）及原因。对于操作系统软件包，服务器的 **Vulnerabilities**（漏洞）页面会显示 **The last scan failed**（上次扫描失败）。
+
+选择 **Show error log**（显示错误日志）可以查看失败的步骤、其退出代码以及命令输出的末尾。只有能更改该资源或服务器的用户才能看到错误日志。Coolify 也会把失败写入 Laravel 日志。
+
+| 消息 | 处理方法 |
+| :--- | :--- |
+| Syft 或 Grype 超时 | 通过 **Show error log**（显示错误日志）查看失败的步骤。每一步默认时限为 10 分钟。消息会指明需要在服务器 **Vulnerabilities**（漏洞）页面的 **Scanner limits**（扫描器限制）下调高的设置：镜像的 `docker save` 导出和 Syft 使用 **Syft time limit**（Syft 时间限制），漏洞数据库检查和 Grype 使用 **Grype time limit**（Grype 时间限制）。数据库检查会读取整个数据库文件，因此在慢速磁盘上会很慢。然后使用 **Scan now**（立即扫描）重试。 |
+| 磁盘空间不足 | 释放服务器上的磁盘空间。 |
+| 漏洞数据库尚未存于服务器，或已过期 | 检查服务器能否访问 `grype.anchore.io`。 |
+| 扫描器内存不足 | 调高[扫描器内存限制](#扫描器内存限制)。服务器必须有这么多的空闲内存。 |
+| Coolify 无法从其镜像仓库读取该镜像 | 在服务器上登录该镜像仓库。 |
+| 镜像仓库的证书不受信任 | 版本检查不信任该镜像仓库的证书。请在服务器上安装该镜像仓库的 CA。扫描器信任服务器上的 CA 证书包。 |
+| 镜像不在服务器上 | 选择 **Scan now**（立即扫描）以拉取并扫描它。由 Coolify 构建的镜像需要新的部署。 |
+| 另一个扫描仍在运行 | 请等待。Coolify 在一台服务器上一次只运行一个扫描。 |
+
+## 扫描器内存限制
+
+大镜像可能需要超过默认值 1 GB 的内存。要设置更高的限制：
+
+1. 打开服务器的 **Vulnerabilities**（漏洞）页面。
+2. 在 **Image scanning**（镜像扫描）区块中，将 **Scanner memory limit**（扫描器内存限制）选为 **1 GB**、**2 GB**、**4 GB** 或 **8 GB**。
+
+该限制适用于每一个扫描器步骤。扫描运行期间，服务器必须有这么多的空闲内存。**Image scanning**（镜像扫描）区块的帮助文本也会显示扫描器数据在服务器上占用的磁盘空间。
+
+## 关闭镜像扫描
+
+在服务器的 **Vulnerabilities**（漏洞）页面上，选择 **Disable**（禁用）并确认。Coolify 会停止扫描该服务器的镜像和操作系统软件包。扫描结果和服务器上的扫描器数据会保留。
+
+要移除扫描器数据，选择 **Delete scanner data**（删除扫描器数据）。Coolify 会从服务器上移除已存储的 SBOM、漏洞数据库和扫描器镜像。Coolify 中的扫描结果会保留，下次扫描会重新获取扫描器。当服务器没有扫描器数据时，Coolify 会隐藏该按钮。
+
+## 权限
+
+| 操作 | 谁可以执行 |
+| :--- | :--- |
+| 开启或关闭服务器的镜像扫描，打开服务器的 **Vulnerabilities**（漏洞）页面 | 团队管理员和所有者 |
+| 更改团队规则和 **Scan images on new servers**（在新服务器上扫描镜像） | 团队管理员和所有者。其他成员可以查看。 |
+| 更改实例规则 | 实例管理员 |
+| 更改 **Scan this app**（扫描此应用）和应用规则、执行 **Scan now**（立即扫描）、忽略单个资源的发现、选择 **Deploy anyway**（仍然部署） | 对资源拥有写权限的用户 |
+| 忽略所有团队资源的发现 | 团队管理员和所有者 |
+| 查看资源的结果 | 能查看该资源的用户 |
+
+参见[角色与权限](/core/team/roles-and-permissions)。
+
+## API 与 MCP
+
+| 端点 | 用途 |
+| :--- | :--- |
+| [`GET /api/v1/servers/{uuid}/image-scanning`](/api/endpoints/servers/get-server-image-scanning) | 读取服务器是否扫描、内存限制、扫描器状态以及扫描器数据的磁盘占用（`scanner_disk_used_bytes`）。 |
+| [`PATCH /api/v1/servers/{uuid}/image-scanning`](/api/endpoints/servers/update-server-image-scanning) | 通过 `is_image_scan_enabled` 开启或关闭服务器扫描，并通过 `image_scan_memory_mb`（`1024`、`2048`、`4096` 或 `8192`）设置扫描器内存限制。 |
+| [`GET /api/v1/vulnerabilities`](/api/endpoints/vulnerabilities/list-vulnerabilities) | 列出团队的资源及其安全状态。 |
+| [`GET /api/v1/applications/{uuid}/vulnerabilities`](/api/endpoints/vulnerabilities/get-application-vulnerabilities) | 读取应用的状态、镜像和发现。 |
+| [`GET /api/v1/databases/{uuid}/vulnerabilities`](/api/endpoints/vulnerabilities/get-database-vulnerabilities) | 读取数据库的状态、镜像和发现。 |
+| [`GET /api/v1/services/{uuid}/vulnerabilities`](/api/endpoints/vulnerabilities/get-service-vulnerabilities) | 读取服务的状态、镜像和发现。 |
+
+`GET` 端点需要 `read` 权限，`PATCH` 端点需要 `write` 权限。服务器端点需要团队管理员或所有者。在 applications API 上设置 `is_image_scan_enabled` 可以开启或关闭单个应用的扫描；在 `PATCH /api/v1/team` 上设置 `scan_images_on_new_servers` 作为团队默认值。参见 [API 权限](/api/permissions)。
+
+MCP 工具 `get_vulnerabilities` 和 `manage_image_scanning` 以与 API 相同的权限读取结果并更改扫描设置。参见[镜像扫描 MCP 工具](/mcp/capabilities/image-scanning)。

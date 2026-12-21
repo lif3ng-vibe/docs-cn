@@ -5,6 +5,7 @@
 import { test, describe, before } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { fromMarkdown } from "mdast-util-from-markdown";
 import { fileURLToPath } from "node:url";
 
 import {
@@ -76,6 +77,7 @@ let smallco: ApiModel;
 
 before(async () => {
   smallco = await buildApiModel({
+    schemaPages: true,
     collection: "smallco",
     spec: readFileSync(fixture("smallco.yaml"), "utf8"),
     label: "smallco.yaml",
@@ -152,10 +154,37 @@ describe("api markdown emitter", () => {
   test("each field row is titled by its full coordinate, so an agent can cite it", () => {
     const props = getApiPageProps(smallco, "create") as ApiOperationPage;
     const md = renderApiPageMarkdown(props);
-    // The body field `amount` is addressable as `create.amount`, not bare `amount`.
-    assert.match(md, /- `create\.amount` \(/);
+    // The body field `amount` is named as on the page, with `create.amount` beside it to cite.
+    assert.match(md, /- `amount` \(`create\.amount`; /);
     const amount = props.body.find((f) => f.name === "amount");
     assert.equal(amount!.coordinate, "create.amount");
+  });
+
+  test("code reads back as written: blank lines in samples, spaces around inline code", () => {
+    // Read the Markdown back and collect its code, block and inline.
+    const codeIn = (md: string) => {
+      const found: string[] = [];
+      const walk = (node: { type: string; value?: string; children?: unknown[] }) => {
+        if ((node.type === "code" || node.type === "inlineCode") && node.value !== undefined) found.push(node.value);
+        for (const child of node.children ?? []) walk(child as typeof node);
+      };
+      walk(fromMarkdown(md));
+      return found;
+    };
+    const source = 'def a():\n    pass\n\n\ndef b():\n    text = """x\n\n\n\ny"""';
+    const md = renderApiPageMarkdown(operation({ samples: [{ id: "python", lang: "python", label: "Python", source }] }));
+    assert.ok(codeIn(md).includes(source), "the sample keeps every blank line");
+    assert.doesNotMatch(md.replace(source, ""), /\n{3,}/, "blocks are still one blank line apart");
+
+    // Text that looks like an internal marker is ordinary text.
+    const label = "Before \u0000999\u0000 and \u00000\u0000 After";
+    const labelled = renderApiPageMarkdown(operation({ samples: [{ id: "python", lang: "python", label, source: "x" }] }));
+    assert.ok(labelled.includes(label), "a label is written as it is");
+
+    for (const pattern of [" ^x$ ", "^x$ ", " ", "` x `", " \u2028\u2028 "]) {
+      const page = schema([field({ name: "a", constraints: { pattern } })]);
+      assert.ok(codeIn(renderApiPageMarkdown(page)).includes(pattern), JSON.stringify(pattern));
+    }
   });
 
   test("scalar/enum schema page renders Type + constraints + enum, never 'no fields'", () => {
@@ -165,30 +194,31 @@ describe("api markdown emitter", () => {
     const md = renderApiPageMarkdown(props);
     assert.match(md, /Type: `string`/);
     assert.match(md, /one of `"usd"`/);
-    assert.match(md, /minLength 3/);
-    assert.match(md, /pattern `\^\[a-z\]\{3\}\$`/);
+    assert.match(md, /minLength: `3`/, "worded as the page's field row");
+    assert.match(md, /pattern: `\^\[a-z\]\{3\}\$`/);
     assert.doesNotMatch(md, /No fields documented/);
   });
 
-  test("top-level union renders 'One of:' with a link per named variant, never 'no fields'", () => {
+  test("top-level union renders 'One of the following:' with a link per named variant, never 'no fields'", () => {
     const props = getApiPageProps(smallco, "EitherAccount") as ApiSchemaPage;
     const md = renderApiPageMarkdown(props);
-    assert.match(md, /^One of:$/m);
-    assert.match(md, /- \[Card\]\(\/smallco\/schemas\/Card\)/);
-    assert.match(md, /- \[BankAccount\]\(\/smallco\/schemas\/BankAccount\)/);
+    assert.match(md, /^One of the following:$/m, "worded as the page's union explorer");
+    assert.match(md, /- \[Card\]\(\/smallco\/schemas\/Card\/\)/);
+    assert.match(md, /- \[BankAccount\]\(\/smallco\/schemas\/BankAccount\/\)/);
     assert.doesNotMatch(md, /No fields documented/);
   });
 
   test("mixed union renders a link for the named branch and inline code for the anonymous one", () => {
     const props = getApiPageProps(smallco, "Mixed") as ApiSchemaPage;
     const md = renderApiPageMarkdown(props);
-    assert.match(md, /^Any of:$/m);
-    assert.match(md, /- \[Card\]\(\/smallco\/schemas\/Card\)/);
+    assert.match(md, /^Any of the following:$/m);
+    assert.match(md, /- \[Card\]\(\/smallco\/schemas\/Card\/\)/);
     assert.match(md, /- `string`/);
   });
 
-  test("discriminated union renders the value→variant mapping", async () => {
+  test("a discriminated union lists its mapped branches with their values and fields, then any unmapped branch", async () => {
     const model = await buildApiModel({
+      schemaPages: true,
       collection: "disc",
       spec: {
         openapi: "3.0.0",
@@ -198,8 +228,9 @@ describe("api markdown emitter", () => {
           schemas: {
             A: { type: "object", properties: { k: { type: "string" } } },
             B: { type: "object", properties: { k: { type: "string" } } },
+            C: { type: "object", properties: { k: { type: "string" } } },
             U: {
-              oneOf: [{ $ref: "#/components/schemas/A" }, { $ref: "#/components/schemas/B" }],
+              oneOf: [{ $ref: "#/components/schemas/A" }, { $ref: "#/components/schemas/B" }, { $ref: "#/components/schemas/C" }],
               discriminator: {
                 propertyName: "k",
                 mapping: { a: "#/components/schemas/A", b: "#/components/schemas/B" },
@@ -211,11 +242,106 @@ describe("api markdown emitter", () => {
     });
     const md = renderApiPageMarkdown(getApiPageProps(model, "U"));
     assert.match(md, /Discriminator: `k`/);
-    assert.match(md, /- `a` → \[A\]\(\/disc\/schemas\/A\)/);
-    assert.match(md, /- `b` → \[B\]\(\/disc\/schemas\/B\)/);
+    assert.match(md, /^- \[A\]\(\/disc\/schemas\/A\/\) \(`a`\)$/m);
+    assert.match(md, /^- \[B\]\(\/disc\/schemas\/B\/\) \(`b`\)$/m);
+    assert.match(md, /^- \[C\]\(\/disc\/schemas\/C\/\)$/m, "an unmapped branch is still named");
+
+    // On an operation, a mapping variant carries the preview the page shows.
+    const op = await buildApiModel({
+      schemaPages: true,
+      collection: "disc",
+      spec: {
+        openapi: "3.0.0",
+        info: { title: "D", version: "1" },
+        paths: {
+          "/u": {
+            post: {
+              operationId: "send",
+              requestBody: { content: { "application/json": { schema: { $ref: "#/components/schemas/U" } } } },
+              responses: { "200": { description: "ok" } },
+            },
+          },
+        },
+        components: {
+          schemas: {
+            A: { type: "object", properties: { k: { type: "string" }, amount: { type: "integer" } } },
+            B: { type: "object", properties: { k: { type: "string" }, iban: { type: "string" } } },
+            U: {
+              oneOf: [{ $ref: "#/components/schemas/A" }, { $ref: "#/components/schemas/B" }],
+              discriminator: { propertyName: "k", mapping: { a: "#/components/schemas/A", b: "#/components/schemas/B" } },
+            },
+          },
+        },
+      },
+    });
+    const sent = renderApiPageMarkdown(getApiPageProps(op, "send"));
+    assert.match(sent, /^- \[A\]\(\/disc\/schemas\/A\/\) \(`a`\)\n(?:  - .*\n)*  - `amount`/m, "A's fields under its mapping entry");
+    assert.match(sent, /^- \[B\]\(\/disc\/schemas\/B\/\) \(`b`\)\n(?:  - .*\n)*  - `iban`/m, "B's fields under its mapping entry");
+    assert.equal(sent.match(/`iban`/g)?.length, 1, "each branch prints once");
   });
 
-  test("a union field renders its variants XOR its children — no hidden coordinates leak", () => {
+  test("a nested union prints its branches as a nested list; a named branch with its own page links to it", async () => {
+    const model = await buildApiModel({
+      schemaPages: true,
+      collection: "nest",
+      spec: {
+        openapi: "3.0.0",
+        info: { title: "N", version: "1" },
+        paths: {
+          "/r": {
+            post: {
+              operationId: "create",
+              requestBody: { content: { "application/json": { schema: { anyOf: [{ $ref: "#/components/schemas/Group" }] } } } },
+              responses: { "200": { description: "ok" } },
+            },
+          },
+          "/f": {
+            post: {
+              operationId: "createField",
+              requestBody: {
+                content: {
+                  "application/json": {
+                    schema: {
+                      type: "object",
+                      properties: { source: { anyOf: [{ $ref: "#/components/schemas/Group" }, { type: "object", properties: { x: { type: "string" } } }] } },
+                    },
+                  },
+                },
+              },
+              responses: { "200": { description: "ok" } },
+            },
+          },
+        },
+        components: {
+          schemas: {
+            Group: {
+              oneOf: [
+                { $ref: "#/components/schemas/A" },
+                { type: "string" },
+                { title: "Inline", type: "object", properties: { z: { type: "string" } } },
+              ],
+            },
+            A: { type: "object", properties: { content: { type: "string" } } },
+          },
+        },
+      },
+    });
+    const md = renderApiPageMarkdown(getApiPageProps(model, "create"));
+    assert.match(
+      md,
+      /^Any of the following:\n\n- \[Group\]\(\/nest\/schemas\/Group\/\)\n  - one of the following:\n    - \[A\]\(\/nest\/schemas\/A\/\)\n    - `string`/m,
+      "a named union opens one level, and its named branch links to its own page",
+    );
+    assert.doesNotMatch(md, /`content` \(`A\.content`/, "A's fields are on A's page, not repeated here");
+    const field = renderApiPageMarkdown(getApiPageProps(model, "createField"));
+    assert.match(field, /^- `source` \(.*\)\n  - any of the following:\n    - \[Group\]\(\/nest\/schemas\/Group\/\)\n/m, "the field's named branch keeps its link");
+    assert.match(field, /    - `object`\n      - `x` \(`createField\.source\.2\.x`/m, "the inline branch opens beside it");
+    const group = renderApiPageMarkdown(getApiPageProps(model, "Group"));
+    assert.match(group, /^One of the following:\n\n- \[A\]\(\/nest\/schemas\/A\/\)\n- `string`\n- `Inline`\n  - `z` \(`Group\.3\.z`/m, "the schema page prints its nested list and inline fields");
+    assert.doesNotMatch(group, /`content` \(/, "a schema page's named branch links out, as its page does");
+  });
+
+  test("a union field lists the fields beside its union, then the options they add to", () => {
     const md = renderApiPageMarkdown(
       schema([
         field({
@@ -223,17 +349,17 @@ describe("api markdown emitter", () => {
           coordinate: "c.source",
           type: "one of",
           union: { kind: "oneOf", variants: [{ label: "Card" }, { label: "Bank" }] },
-          children: [field({ name: "leak", coordinate: "c.source.leak" })],
+          children: [field({ name: "id", coordinate: "c.source.id" })],
           childCount: 1,
         }),
       ]),
     );
-    assert.match(md, /one of: `Card`, `Bank`/);
-    assert.doesNotMatch(md, /c\.source\.leak/);
+    assert.match(md, /- `source` [^\n]*\n  - `id` \(`c\.source\.id`[^\n]*\n  - and one of the following: `Card`, `Bank`/);
   });
 
   test("a backtick in a variant's schema name cannot corrupt the link", async () => {
     const model = await buildApiModel({
+      schemaPages: true,
       collection: "inj",
       spec: {
         openapi: "3.0.0",
@@ -252,11 +378,12 @@ describe("api markdown emitter", () => {
     // backtick isn't a route delimiter, so the name is legal; the markdown
     // escaper still has to neutralise it (route-hostile names — backslash,
     // control chars, `\ ? #` — are rejected at build; see api-resilience).
-    assert.match(md, /- \[Ev\\`il\]\(\/inj\/schemas\/Ev%60il\)/);
+    assert.match(md, /- \[Ev\\`il\]\(\/inj\/schemas\/Ev%60il\/\)/);
   });
 
   test("malformed non-string schema `type` is coerced, never crashes the emitter", async () => {
     const model = await buildApiModel({
+      schemaPages: true,
       collection: "weird",
       spec: {
         openapi: "3.0.0",
@@ -270,16 +397,54 @@ describe("api markdown emitter", () => {
       md = renderApiPageMarkdown(getApiPageProps(model, "Weird"));
     });
     assert.match(md, /Type: `unknown`/);
-    assert.match(md, /minLength 1/);
+    assert.match(md, /minLength: `1`/);
   });
 
-  test("section + root pages emit ref links", () => {
+  test("types read as the page reads them, and a nested type's brackets survive Markdown", () => {
+    const md = renderApiPageMarkdown(
+      schema([
+        field({ name: "coords", type: "array<array<array<number>>>", typeShape: { kind: "array", inner: "array<array<number>>" } }),
+        field({ name: "tags", type: "map<string>", typeShape: { kind: "map", inner: "string" } }),
+        field({ name: "limit", type: "integer", constraints: { minimum: 1, maximum: 500 }, default: 50 }),
+      ]),
+    );
+    assert.match(md, /; array of array\\<array\\<number\\>\\>, optional\)/, "escaped, so `<number>` is not read as an HTML tag");
+    assert.match(md, /; map of string, optional\)/);
+    assert.match(md, /- maximum: `500` · minimum: `1` · default: `50`$/m, "constraints then default, as the field row");
+  });
+
+  test("an unlinked tag-group name is literal text, never HTML", async () => {
+    const model = await buildApiModel({
+      schemaPages: true,
+      collection: "g",
+      spec: {
+        openapi: "3.1.0",
+        info: { title: "G", version: "1" },
+        "x-tagGroups": [{ name: "<Widgets> *new* #", tags: ["w"] }],
+        tags: [{ name: "w" }],
+        paths: { "/w": { get: { operationId: "list", tags: ["w"], responses: { "200": { description: "ok" } } } } },
+      },
+    });
+    const md = renderApiPageMarkdown(getApiPageProps(model, "g"));
+    assert.match(md, /^## \\<Widgets\\> \\\*new\\\* \\#$/m, "escaped, so it renders as the page shows it");
+  });
+
+  test("an operation gives its full request URL, as its endpoint card does", () => {
+    const md = renderApiPageMarkdown(operation({ method: "patch", path: "/members/{id}", server: "https://api.example.com/v2?tenant=a" }));
+    assert.match(md, /^URL: `https:\/\/api\.example\.com\/v2\/members\/\{id\}\?tenant=a`$/m);
+    const webhook = renderApiPageMarkdown(operation({ method: "post", path: "alertIssued", server: "https://api.example.com", isWebhook: true }));
+    assert.doesNotMatch(webhook, /^URL:/m, "a webhook is delivered, not called");
+  });
+
+  test("section pages list each operation's method and path; the home lists every endpoint and webhook", () => {
     const section = renderApiPageMarkdown(getApiPageProps(smallco, "tags.charges"));
     assert.match(section, /## Operations/);
-    assert.match(section, /- \[.+\]\(.+\)/);
+    assert.match(section, /^- \[List charges\]\(\/smallco\/charges\/list\/\) — `GET \/charges`$/m);
 
     const root = renderApiPageMarkdown(getApiPageProps(smallco, "smallco"));
-    assert.match(root, /## Sections/);
+    assert.match(root, /^## \[charges\]\(\/smallco\/tags\/charges\/\)\n\nCreate and inspect charges\.\n\n- \[List charges\]\(\/smallco\/charges\/list\/\) — `GET \/charges`$/m, "a section: link, description, endpoints");
+    assert.match(root, /^## Webhooks\n\n- \[.+\]\(\/smallco\/webhooks\/payment\.succeeded\/\) — `POST payment\.succeeded` \(webhook\)$/m, "a webhook keeps its method, as the list shows it");
+    assert.doesNotMatch(root, /## Sections/, "the endpoint list replaces the bare section links");
   });
 
   test("deprecation banner links the successor", () => {
@@ -312,8 +477,8 @@ describe("api markdown emitter", () => {
         }),
       ],
     });
-    assert.match(md, /^- `c\.parent`/m);
-    assert.match(md, /^ {2}- `c\.parent\.child`/m);
+    assert.match(md, /^- `parent` \(`c\.parent`;/m);
+    assert.match(md, /^ {2}- `child` \(`c\.parent\.child`;/m);
   });
 
   test("truncated children emit an omitted-count note", () => {
@@ -368,6 +533,82 @@ describe("api markdown emitter", () => {
       assert.doesNotMatch(md, /^# /m, `H1 leaked for ${JSON.stringify(desc)}`);
       assert.doesNotMatch(md, /^## Fields$/m, `forged ## Fields for ${JSON.stringify(desc)}`);
     }
+  });
+
+  test("description headings are demoted below their section, keeping relative depth", () => {
+    const page = renderApiPageMarkdown(schema([], "# A\n\n## B\n\n### C"));
+    assert.match(page, /^### A$/m);
+    assert.match(page, /^#### B$/m);
+    assert.match(page, /^##### C$/m);
+    const deep = renderApiPageMarkdown(schema([], "#### Only"));
+    assert.match(deep, /^### Only$/m, "the shallowest heading lands at the floor");
+    const response = renderApiPageMarkdown(
+      operation({
+        responses: [
+          { coordinate: "c.200", status: "200", anchor: "r-200", description: "# Notes", headers: [], fields: [] },
+        ],
+      }),
+    );
+    assert.match(response, /^### 200$/m);
+    assert.match(response, /^#### Notes$/m);
+  });
+
+  test("headings in blockquotes and list items are demoted too", () => {
+    const md = renderApiPageMarkdown(schema([], "> # Quoted\n\n- # Listed\n\n1. ## Numbered"));
+    assert.match(md, /^> ### Quoted$/m);
+    assert.match(md, /^- ### Listed$/m);
+    assert.match(md, /^1\. #### Numbered$/m);
+  });
+
+  test("code in a description is left as written", () => {
+    const fenced = "```sh\n# install\nnpm i nimbus\n```";
+    assert.ok(renderApiPageMarkdown(schema([], fenced)).includes(fenced));
+    const indented = "Run:\n\n    # install\n    ---";
+    assert.ok(renderApiPageMarkdown(schema([], indented)).includes(indented));
+  });
+
+  test("a fence left open in a description is closed", () => {
+    const md = renderApiPageMarkdown(schema([], "Example:\n\n~~~~js\nconst a = 1;\n# not a heading"));
+    assert.match(md, /# not a heading\n~~~~\n/);
+  });
+
+  test("a heading inside an HTML block is demoted too", () => {
+    const md = renderApiPageMarkdown(schema([], "<div>\n# Forged\n```\n</div>\n\n# After"));
+    assert.match(md, /^\\# Forged$/m, "raw HTML is escaped, as a looser reader may parse it");
+    assert.match(md, /^\\```$/m);
+    assert.match(md, /^### After$/m);
+  });
+
+  test("deeply nested markers are escaped line by line instead of parsed", () => {
+    const t = performance.now();
+    const md = renderApiPageMarkdown(schema([], `${"- ".repeat(10000)}# hi\n\n>>># Q\n\n- - -`));
+    assert.ok(performance.now() - t < 1000);
+    assert.doesNotMatch(md, /^(?:[-*+>\d.) ]*)#{1,2} /m);
+    assert.match(md, /^>>>\\# Q$/m);
+    assert.match(md, /^\\- - -$/m, "a break isn't read as list markers");
+  });
+
+  test("past the size limit, mixed containers can't hide a heading", () => {
+    const filler = "word ".repeat(7000);
+    const md = renderApiPageMarkdown(schema([], `- > # Forged\n\n1. > - ## Also\n\n${filler}`));
+    assert.ok(md.includes("- > \\# Forged"));
+    assert.ok(md.includes("1. > - \\## Also"));
+  });
+
+  test("a very long description is escaped line by line instead of parsed", () => {
+    const filler = "word ".repeat(8000);
+    const md = renderApiPageMarkdown(schema([], `> # Quoted\n- # Listed\n\`\`\`\nopen fence\n${filler}`));
+    assert.match(md, /^> \\# Quoted$/m);
+    assert.match(md, /^- \\# Listed$/m);
+    assert.match(md, /^\\```$/m, "an open fence can't swallow what follows");
+    const t = performance.now();
+    renderApiPageMarkdown(schema([], "- item `x`\n".repeat(35000)));
+    assert.ok(performance.now() - t < 1000, "a 35,000-item list renders in under a second");
+  });
+
+  test("a description with nothing that could open a block comes back as written", () => {
+    const text = "Creates a charge. Use `amount` in cents; see [pricing](https://example.com).";
+    assert.equal(renderApiPageMarkdown(schema([], text)), `${text}\n`);
   });
 
   test("injection: setext underline in a description is neutralized", () => {

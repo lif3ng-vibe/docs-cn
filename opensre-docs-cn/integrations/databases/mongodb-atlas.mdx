@@ -1,0 +1,114 @@
+---
+title: "MongoDB Atlas"
+description: "连接 MongoDB Atlas，让 OpenSRE 在事件（incident）期间洞察集群健康状况、性能指标、部署状态和运维信息"
+---
+
+## 概述
+
+当告警触发时，OpenSRE 使用 **Atlas Admin API**（而非 MongoDB 连接字符串）来查看集群健康状况、性能指标、慢查询建议和运维事件。
+
+如需直接基于 MongoDB wire 协议的诊断，请参阅 [MongoDB](/integrations/databases/mongodb)。
+
+## 前置条件
+
+- MongoDB Atlas API 公钥（Public Key）
+- MongoDB Atlas API 私钥（Private Key）
+- Atlas 项目 ID（Project ID）
+- 查看集群指标和配置的权限（Project Read Only 或更高）
+
+## 设置
+
+### 方式 1：交互式 CLI
+
+```bash
+opensre integrations setup mongodb_atlas
+```
+
+在提示时输入你的 Atlas API 凭据。
+
+### 方式 2：环境变量
+
+```bash
+MONGODB_ATLAS_PUBLIC_KEY=your_public_key
+MONGODB_ATLAS_PRIVATE_KEY=your_private_key
+MONGODB_ATLAS_PROJECT_ID=your_project_id
+MONGODB_ATLAS_BASE_URL=https://cloud.mongodb.com/api/atlas/v2
+```
+
+| 变量 | 默认值 | 描述 |
+| --- | --- | --- |
+| `MONGODB_ATLAS_PUBLIC_KEY` | — | **必填**。Atlas API 公钥 |
+| `MONGODB_ATLAS_PRIVATE_KEY` | — | **必填**。Atlas API 私钥 |
+| `MONGODB_ATLAS_PROJECT_ID` | — | **必填**。Atlas 项目标识符 |
+| `MONGODB_ATLAS_BASE_URL` | `https://cloud.mongodb.com/api/atlas/v2` | Atlas Admin API 的基础 URL |
+
+### 方式 3：持久化存储
+
+```json
+{
+  "version": 1,
+  "integrations": [
+    {
+      "id": "mongodb-atlas-prod",
+      "service": "mongodb_atlas",
+      "status": "active",
+      "credentials": {
+        "public_key": "your_public_key",
+        "private_key": "your_private_key",
+        "project_id": "your_project_id"
+      }
+    }
+  ]
+}
+```
+
+## 凭据
+
+1. 登录 MongoDB Atlas
+2. 前往 Access Manager（访问管理器）→ API Keys（API 密钥）
+3. 创建一个 Project API Key（项目级 API 密钥）
+4. 复制公钥（Public Key）和私钥（Private Key）
+5. 从 Atlas 项目设置中复制项目 ID（Project ID）
+
+<Info>
+该集成使用的是 **Atlas Admin API**，而不是 MongoDB 连接字符串。请创建一个对集群指标和告警拥有读取权限的 Project API key。
+</Info>
+
+## 工具
+
+| 工具 | 功能说明 |
+| --- | --- |
+| `get_mongodb_atlas_clusters` | 项目中的集群——状态、版本、规格、拓扑 |
+| `get_mongodb_atlas_cluster_metrics` | CPU、磁盘 I/O、连接数、opcounters |
+| `get_mongodb_atlas_alerts` | 处于打开状态的 Atlas 告警 |
+| `get_mongodb_atlas_cluster_events` | 近期项目事件（扩缩容、备份、维护） |
+| `get_mongodb_atlas_performance_advisor` | 慢查询 / 缺失索引建议 |
+
+## 验证
+
+```bash
+opensre integrations verify mongodb_atlas
+```
+
+预期输出：
+
+```
+Service: mongodb_atlas
+Status: passed
+Detail: Connected to MongoDB Atlas project ...
+```
+
+## 故障排查
+
+| 现象 | 解决方法 |
+| --- | --- |
+| **401 Unauthorized** | 重新生成 API 密钥对。确认公钥和私钥复制无误。 |
+| **403 Forbidden** | 为该 API 密钥授予目标项目的 **Project Read Only**（或更高）权限。 |
+| **项目 ID 无效** | 从 Atlas 项目设置中复制项目 ID（Project ID）——而不是集群名称或连接字符串。 |
+| **验证通过但工具失败** | 确认 `MONGODB_ATLAS_PROJECT_ID` 与待排查集群所属的项目一致。 |
+
+## 安全
+
+- 为 OpenSRE 创建**专用的 Atlas API 密钥**，只授予所需的最低项目角色。
+- 定期轮换 API 密钥，并吊销不再使用的密钥。
+- 绝不要把 API 密钥提交到版本控制——请使用 `.env` 或集成存储（integration store）。

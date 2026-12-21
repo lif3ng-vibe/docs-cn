@@ -1,0 +1,265 @@
+---
+title: "Slack"
+description: "通过 webhook 发布消息，并通过 Socket Mode 与智能体聊天。"
+---
+
+## 概述
+
+Slack 集成覆盖两个层面：
+
+1. **入站 webhook（incoming webhook）**——将智能体消息和定时报告出站投递到某个频道。
+2. **Socket Mode 机器人**——与 OpenSRE 智能体双向聊天（提及和 DM），管理方式与 [Telegram 网关](/integrations/messaging/telegram#双向聊天网关（dm-文本）)相同。
+
+## 前提条件
+
+- 一个你可以创建或安装应用（app）的 Slack 工作区（工作区管理员或应用安装权限）。
+- 你希望消息发布到的频道（webhook）和 / 或机器人将被邀请加入的频道（Socket Mode）。
+
+## 设置
+
+### 方式 1：直接设置命令（推荐）
+
+```bash
+opensre integrations setup slack
+```
+
+可选择 **webhook**、**Socket Mode** 或 **both**（两者）。凭据会持久化到 `~/.opensre/integrations.json`（重新运行时可合并）。当你有意切换模式时，选择其中一种会清除另一种。
+
+### 方式 2：环境变量
+
+```bash
+SLACK_WEBHOOK_URL=https://hooks.slack.com/services/<workspace-id>/<binding-id>/<secret>
+# 可选的 Socket Mode 网关：
+SLACK_BOT_TOKEN=xoxb-…
+SLACK_APP_TOKEN=xapp-…
+SLACK_ALLOWED_USERS=U0123ABCD
+# 使用机器人令牌定时投递时的可选默认频道：
+# SLACK_DEFAULT_CHAT_ID=C0123ABCD
+```
+
+| 变量 | 说明 |
+| --- | --- |
+| `SLACK_WEBHOOK_URL` | 入站 webhook URL。出站投递必需。 |
+| `SLACK_BOT_TOKEN` | 用于双向 Slack 机器人的机器人令牌（`xoxb-…`）。来自环境变量或集成存储。 |
+| `SLACK_DEFAULT_CHAT_ID` | 使用机器人令牌定时投递时的默认频道（`C…`）。来自环境变量或集成存储；需与机器人令牌来自同一来源。 |
+| `SLACK_APP_TOKEN` | Socket Mode 所需的应用级令牌（`xapp-…`）。来自环境变量或集成存储。 |
+| `SLACK_ACCESS_TOKEN` | 具有 `search:read` 权限的用户令牌（`xoxp-…`）。仅 `slack_search_messages` 需要——Slack 在该场景下拒绝机器人令牌。 |
+| `SLACK_ALLOWED_USERS` | 允许与机器人对话的 Slack 用户 ID，逗号分隔（除非是开放工作区，否则必填）。 |
+| `SLACK_ALLOW_OPEN_WORKSPACE` | 设为 `1` 可允许任何工作区成员（仅限 dogfood 内部试用场景使用）。 |
+| `SLACK_TEAM_TASKS_LIST_ID` | 可选的 Slack List id（`F…`），供 `slack_read_list` 免去名称搜索。 |
+
+当 `~/.opensre/integrations.json` 中没有 Slack 条目时，OpenSRE 会回退读取环境变量。机器人 / 应用令牌使用 `resolve_env_credential`（先进程环境变量，后凭据文件）。`SLACK_WEBHOOK_URL` 仅存于存储 / 环境变量。
+
+<Note>
+**凭据解析**。存在则优先使用 store。之后：`SLACK_BOT_TOKEN` / `SLACK_APP_TOKEN` → 先环境变量，后 keyring；`SLACK_WEBHOOK_URL` → 仅普通环境变量（绝不写入 keyring）。
+</Note>
+
+Socket Mode 需要**同时具备** `xoxb-` 与 `xapp-` 两种令牌（强制校验前缀）。
+
+## 凭据
+
+### 创建 Slack 入站 webhook
+
+1. 访问 [https://api.slack.com/apps](https://api.slack.com/apps)，点击 **Create New App → From scratch**（创建新应用 → 从零开始）。
+2. 为应用命名（例如 `OpenSRE`）并选择你的工作区。
+3. 在左侧边栏中打开 **Incoming Webhooks**（入站 webhook），将该功能切换为 **On**（开启）。
+4. 点击 **Add New Webhook to Workspace**（向工作区添加新 webhook）。
+5. 选择消息应发布到的频道，然后点击 **Allow**（允许）。
+6. 复制生成的 URL：
+
+   ```text
+   https://hooks.slack.com/services/<workspace-id>/<binding-id>/<secret>
+   ```
+
+<Note>
+请把这个 URL 当作密码对待——任何持有它的人都可以向你的频道发帖。如果你的工作区已有想复用的 Slack 应用，可以在其上添加新 webhook，而不必新建应用；URL 格式完全相同。
+</Note>
+
+### 创建 Socket Mode 令牌
+
+1. 在 Slack 应用设置中启用 **Socket Mode**，并创建一个具有 `connections:write` 权限范围（scope）的应用级令牌（`xapp-…`）。
+2. 在 **OAuth & Permissions**（OAuth 与权限）下授予下述机器人权限范围，然后安装应用并复制机器人令牌（`xoxb-…`）。
+3. 在 **Event Subscriptions**（事件订阅）下订阅机器人事件 `app_mention` 和 `message.im`。再添加 `agent_session_stopped`，让 OpenSRE 回复期间 Slack 的停止按钮可用。
+4. 可选：在 **Interactivity & Shortcuts**（交互与快捷方式）下开启交互功能，创建一个 **On messages**（作用于消息）的快捷方式，命名为 `Stop OpenSRE`，回调 ID 为 `stop_opensre`。它会出现在每条消息的悬停菜单（⋮）中，用于停止该会话线程中正在运行的回复。
+
+**机器人令牌权限范围（Socket Mode 聊天 + 协作工具）**：
+
+| 权限范围（scope） | 用途 |
+| --- | --- |
+| `app_mentions:read` | 网关 `@mention` 入站 |
+| `chat:write` | 网关回复 + `slack_reply_message` |
+| `im:history` | 网关 DM + 读取 DM 历史 |
+| `channels:history` | `slack_read_messages` + 公开频道中的线程预载 |
+| `groups:history` | 私有频道中的 `slack_read_messages` |
+| `mpim:history` | 多人私聊（multi-party DM）中的 `slack_read_messages` |
+| `groups:read` | 解析私有频道名称 |
+| `groups:write` | 管理 / 创建私有频道 |
+| `files:read` | 入站文件附件下载 + 发现 Slack List（`files.list`） |
+| `files:write` | 以机器人身份上传文件 |
+| `lists:read` | `slack_read_list`——读取 Slack List 行（`slackLists.items.list`） |
+| `usergroups:read` | 查看工作区用户组 |
+| `users.profile:read` | 发言者资料详情 |
+| `users:read` | `slack_list_team_members` + 用户查找 |
+
+<Note>
+仅当你使用相应功能时才添加以下权限——它们不在当前应用配置中：`reactions:write`（网关确认 👀 / ✓ 表情回应 + `slack_add_reaction`）、`channels:read` / `im:read` / `mpim:read`（把 `#channel-name` 和 DM 名称解析为 ID）以及 `channels:join`（`slack_join_channel`）。
+</Note>
+
+添加权限范围后请重新安装应用，让机器人令牌获得这些权限。把机器人（`/invite @OpenSRE`）邀请进它需要读取或发帖的私有频道。
+
+<Note>
+`slack_search_messages` 是机器人令牌永远无法运行的工具——无论授予哪些权限范围，Slack 都拒绝机器人令牌执行工作区消息搜索。要启用搜索，需在 **OAuth & Permissions → User Token Scopes**（OAuth 与权限 → 用户令牌权限范围）下添加 `search:read`，重新安装应用，并把 `SLACK_ACCESS_TOKEN` 设为生成的用户令牌（`xoxp-…`）。若不设置，搜索功能对智能体保持隐藏；其余所有 Slack 工具仅凭机器人令牌即可工作。
+</Note>
+
+### 允许你的 Slack 用户
+
+在 Slack 应用中找到你的 **member ID**（成员 ID，`U…`）：个人资料 → **⋯** → **Copy member ID**（复制成员 ID）。
+
+```bash
+opensre messaging allow -p slack -u U0123ABCD
+# 或在 REPL 中：/messaging allow -p slack -u U0123ABCD
+```
+
+或者在 `.env` 中设置 `SLACK_ALLOWED_USERS=U0123ABCD`。两者同时设置时以集成存储为准。
+
+<Warning>
+  请使用从 **Copy member ID**（复制成员 ID）得到的 Slack **member ID**（`U…`），而不是 `@display-name`（显示名）。显示名可能被重新分配；入站授权只匹配稳定的用户 ID。
+</Warning>
+
+仅限 dogfood 内部试用场景时，可以改为设置 `SLACK_ALLOW_OPEN_WORKSPACE=1`。
+
+### DM 配对（可选）
+
+```bash
+opensre messaging pair -p slack
+```
+
+然后给机器人发 DM（或提及它），并发送 `/pair <code>`。
+
+```bash
+opensre messaging status -p slack
+opensre messaging revoke -p slack -u U0123ABCD
+```
+
+## Slack 工具
+
+协作工具（机器人令牌）外加 webhook 群发。凭据在工具内部解析（绝不会出现在工具调用记录中）。共享客户端：`integrations/slack/web_client.py`。
+
+| 工具 | 作用 | 所需凭据 / 权限 | 是否需审批 |
+| --- | --- | --- | --- |
+| `slack_send_message` | 发布到 webhook 绑定的固定频道 | `SLACK_WEBHOOK_URL` | 否 |
+| `slack_reply_message` | 发布到任意频道 / 线程（`C…` 或 `#name`） | 机器人令牌、`chat:write` | 否 |
+| `slack_read_messages` | 读取频道历史或某个线程（`thread_ts`） | 机器人令牌、history + list 权限范围 | 否 |
+| `slack_search_messages` | 工作区消息搜索 | **用户**令牌（`SLACK_ACCESS_TOKEN`）、`search:read` | 否 |
+| `slack_list_team_members` | 列出工作区成员 | 机器人令牌、`users:read` | 否 |
+| `slack_join_channel` | 加入公开频道 | 机器人令牌、`channels:join` | 是 |
+| `slack_add_reaction` | 对某个消息 ts 添加表情回应 | 机器人令牌、`reactions:write` | 否 |
+| `slack_read_list` | 读取 Slack List 行 | 机器人令牌、`lists:read` | 否 |
+| `replay_slack_thread_locally` | 把一个 Slack 线程重放到本地会话中 | 机器人令牌 | 否 |
+
+当已配置机器人令牌且用户指明了频道或线程时，优先使用 `slack_reply_message` / `slack_read_messages`。`slack_send_message` 只用于 webhook 绑定的固定频道。
+
+对于“添加任务”“提醒我”“我们接下来该关注什么”这类请求，请使用 OpenSRE 的工作管理功能。网关回合可以把提醒和周期性检查默认投递到当前 Slack 频道。
+
+示例提示词：
+
+- “读取 #incidents 中的最近 20 条消息并总结。”
+- “在 Slack 中搜索本周提到 ‘Windows install’ 的消息。”
+- “加入 #ops，然后回复缓解措施已上线。”
+- “团队里有哪些人？Vaibhav 负责什么？”
+- “添加任务：就部署窗口提醒相关负责人。”
+- “获取 `your-org/your-repo` 最近 30 天的 GitHub star 增速，并发布到 Slack。”
+- “为 `your-org/your-repo` 生成一份适配 Slack 的工作状态报告并发布。”
+
+最后两条需要已[配置 GitHub](/integrations/code/github)，并且显式给出仓库名（`your-org/your-repo`），GitHub 工具才能解析它——它们能报告哪些内容，参见 [GitHub workflow tools](/integrations/code/github-workflow-tools)。消息类工具发布时无需单独的审批提示；投递结果请到目标频道查看。
+
+### 生产工程师（Production Engineer）排程（Slack）
+
+将晨报、PR 清扫（PR sweep）和 `/loops` 提示词循环接入 Slack。网关守护进程（或 `opensre cron start`）必须保持运行，调度器才能在一个周期结束时完成投递——报告会主动送达，你无需在聊天中询问。
+
+**目标频道选项**：
+
+| 配置方式 | 如何指定 Slack 目标 |
+| --- | --- |
+| 入站 webhook | 省略 `--chat-id`——webhook URL 已绑定到一个频道 |
+| 机器人令牌（Socket Mode） | 设置 `SLACK_DEFAULT_CHAT_ID`（或传入 `--chat-id` / `/loops add --slack-chat-id`） |
+
+从 Slack 频道详情中复制频道 id（`C…`）。在运行 `opensre integrations setup slack`（Socket Mode 或 Both）期间，你可以持久化一个用于定时投递的默认频道 id。默认频道与机器人令牌取自同一来源：如果令牌在 `.env` 中，`SLACK_DEFAULT_CHAT_ID` 也要设在 `.env` 中。仅保存在集成存储中的频道不会与环境变量或任务级令牌配对。
+
+```bash
+opensre sentry digest schedule add \
+  --cron "0 8 * * mon-fri" --tz Europe/London \
+  --provider slack --chat-id C0123ABCD
+
+# webhook：省略 --chat-id
+opensre cron add --kind github_pr_sweep --cron "0 9 * * mon-fri" \
+  --tz Europe/London --provider slack
+
+# 机器人令牌：默认频道或显式 --chat-id
+export SLACK_DEFAULT_CHAT_ID=C0123ABCD
+opensre cron add --kind github_pr_sweep --cron "0 9 * * mon-fri" \
+  --tz Europe/London --provider slack --chat-id C0123ABCD
+```
+
+参见[定时投递](/platform/cron)和 [Sentry 晨报](/integrations/incidents/sentry#晨报摘要（定时）)。
+
+### 双向聊天网关（Socket Mode）
+
+无需公网入站 HTTPS URL——网关持有一条出站 websocket。每个线程都是独立的会话。
+
+```bash
+opensre gateway start
+opensre gateway status
+# 预期输出：slack: connected via socket mode
+```
+
+| 命令 | 作用 |
+| --- | --- |
+| `opensre gateway start` | 启动守护进程（web、Telegram、Slack、调度器） |
+| `opensre gateway status` | 显示守护进程与各组件状态 |
+| `opensre gateway logs -f` | 实时跟踪网关日志 |
+| `opensre gateway stop` | 停止守护进程 |
+
+内置聊天命令：`/new`（全新会话）、`/help`、`/pair <code>`，以及用于停止该线程中正在运行的回复的 `stop`。
+
+在一个回合运行期间，网关会先在入站消息上添加 👀（`eyes`）表情回应，回复定稿后再切换为 ✅（`white_check_mark`）。
+
+如果未配置 Slack，守护进程仍会运行其他组件，`opensre gateway status` 会显示 `slack: not configured`。
+
+### 部署 Slack 网关
+
+Slack 网关后端单独部署与运维——不由本仓库负责。你只需在此配置集成（即上文中的令牌与权限范围）；托管后端的开通不在本仓库的范围内。
+
+EC2 网关路径（`make deploy-gateway`）**仅支持 Telegram**，会忽略 `SLACK_*` 变量并给出校验警告：Slack Socket Mode 是单消费者模式，第二个持有相同令牌的网关会导致事件被分流。
+
+## 验证
+
+```bash
+opensre integrations verify slack
+```
+
+运行成功时集成状态报告为 `passed`。仅 webhook 配置会确认 URL 存在；Socket Mode 配置还会对机器人令牌运行 Slack 的 `auth.test`。若还想确认 webhook 投递，可加上 `--send-slack-test` 标志：
+
+```bash
+opensre integrations verify slack --send-slack-test
+```
+
+这会向已配置的频道发布一条简短的测试消息。
+
+## 故障排查
+
+| 现象 | 解决方法 |
+| --- | --- |
+| **设置时报 `error: webhook_url is required.`** | 你选择了 webhook（或 both）但 URL 留空。重新运行并粘贴包含 `https://` 的完整 URL，或只选择 Socket Mode。 |
+| **网关状态显示 `slack: not configured`** | 缺少 `SLACK_BOT_TOKEN` / `SLACK_APP_TOKEN`，或允许列表为空且未设置 `SLACK_ALLOW_OPEN_WORKSPACE=1`。先把自己加入允许列表，然后 `gateway stop` / `start`。 |
+| **已连接，但回复被拒绝** | 你的 `U…` 不在允许列表中。用 `/pair <code>` 配对或使用 `messaging allow`。 |
+| **`invalid_payload` 或 `channel_not_found`** | 为当前频道重建 webhook，并更新 `SLACK_WEBHOOK_URL`。 |
+| **消息发布到了错误的频道** | webhook 与创建时所针对的频道绑定——请为新频道创建新的 webhook。 |
+| **webhook 返回 `no_service`** | Slack 应用或 webhook 已被删除。重新创建并更新 URL。 |
+
+## 安全注意事项
+
+- 把 webhook URL 和机器人 / 应用令牌当作密码对待。
+- 机器人权限范围遵循最小权限原则；仅在使用相应工具时才添加可选权限范围。
+- 在生产环境中保持设置 `SLACK_ALLOWED_USERS`；开放工作区模式仅作 dogfood 内部试用。
+- 把密钥存入集成存储 / keyring / 密钥管理器——不要提交到源码版本控制。

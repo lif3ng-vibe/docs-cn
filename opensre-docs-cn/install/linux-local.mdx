@@ -1,0 +1,56 @@
+---
+title: "Linux"
+description: "在本地 Linux 机器上安装 OpenSRE，并提出你的第一个问题。"
+---
+
+在 Linux（笔记本、台式机或本地虚拟机）上安装 OpenSRE，登录你的账户，然后向智能体（agent）提出第一个问题。
+
+## 1. 安装
+
+```bash
+curl -fsSL https://install.opensre.com | bash -s -- -dc
+```
+
+无需 `sudo`。安装程序会把 `opensre` 放入 `~/.local/bin`（以 root 运行时为 `/usr/local/bin`），并把该目录写入你的 Shell rc 文件。
+
+- **同一终端**：在免密 `sudo` 可用的环境（EC2 与大多数云镜像）中，安装程序还会把 `opensre` 链接到 `/usr/local/bin`，使其立即可运行；否则请执行它输出的 `source` 命令，或打开一个新终端。
+- **GitHub CLI（`gh`）**：OpenSRE 的 GitHub 聊天工具依赖 `gh`。若缺失，安装程序会在 `opensre` 旁下载 GitHub 官方、经校验和验证的构建版本；若下载失败，会输出适用于你的包管理器的安装命令。在 Ubuntu 与 Debian 上，需要先添加 GitHub 的 apt 仓库，否则直接 `apt install gh` 会失败。设置 `OPENSRE_SKIP_GH_INSTALL=1` 可跳过此步骤。
+- **`--install-dir <path>`**：只安装到该目录，不会创建 `/usr/local/bin` 链接。
+
+### 二进制兼容性
+
+预构建的 Linux 二进制文件要求 **glibc 2.35+**（Ubuntu 22.04+ 或同等发行版），且无法在 Alpine Linux 上运行。请使用受支持的 Linux 发行版，或参阅 [Docker 指南](/install/docker)。
+
+## 2. 完成设置
+
+```bash
+opensre
+```
+
+创建 OpenSRE 账户或登录，以启用托管模型。在服务器上或通过 SSH 时，可在任意设备的浏览器中打开输出的链接，并粘贴页面显示的验证码；参见[通过 SSH 或在服务器上登录](/getting-started/quickstart#通过-ssh-或在服务器上登录)。第一个提示会提供一个演示；可选择对本机某个仓库做 CI/CD 分析，或选择 **E** 跳过。工具可在需要时再添加：
+
+```bash
+opensre integrations setup <service>
+```
+
+然后验证已连接的工具：
+
+```bash
+opensre integrations verify
+```
+
+## 3. 向智能体提问
+
+在 Shell 中与它对话：
+
+```bash
+opensre
+```
+
+例如提问：*为什么结账延迟正在飙升？*
+
+## 下一步
+
+- [快速上手](/getting-started/quickstart)——带截图的完整演练
+- [本地安装](/install/install-local)——共享虚拟机 / 本地化部署说明
+- [集成概览](/integrations)——工具目录

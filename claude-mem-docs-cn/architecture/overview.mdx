@@ -9,9 +9,9 @@ description: "Claude-Mem 的系统组件与数据流"
 
 claude-mem 以 Claude Code 插件的形式运行，由以下核心组件组成：
 
-1. **插件 Hook**——生命周期事件（Setup 版本检查 + 5 个生命周期 Hook：SessionStart、UserPromptSubmit、针对 `Read` 的 PreToolUse、PostToolUse、Stop）
+1. **插件 Hook**——生命周期事件（SessionStart、UserPromptSubmit、PreToolUse、PostToolUse、PostToolUseFailure、Stop 与 SessionEnd 的生命周期 Hook，外加一个 Setup 版本检查），每个都以无 shell 的 `claude-mem hook claude-code <event>` 命令运行
 2. **worker 服务**——按用户端口监听的 Express HTTP API；通过 Claude Agent SDK（或 Gemini / OpenRouter）处理观察记录
-3. **数据库层**——SQLite + FTS5（可选 Chroma 用于语义检索）
+3. **数据库层**——SQLite 配 FTS5，外加可选的本地向量索引（local vector index）
 4. **检索工具**——HTTP API + `mem-search` 技能 / MCP 服务器，实现渐进式披露（progressive disclosure）检索
 5. **查看器 UI**——由 worker 服务提供的基于 React 的实时记忆流
 
@@ -22,7 +22,7 @@ claude-mem 以 Claude Code 插件的形式运行，由以下核心组件组成�
 | **语言** | TypeScript（ES2022，ESNext modules） |
 | **运行时** | Node.js 20+ 与 Bun ≥ 1.0 |
 | **数据库** | SQLite 3，bun:sqlite 驱动 |
-| **向量库** | Chroma（可选，用于语义检索） |
+| **向量库** | SQLite（可选，用于语义检索） |
 | **HTTP 服务器** | Express.js 5 |
 | **实时通信** | Server-Sent Events（SSE） |
 | **UI 框架** | React + TypeScript |
@@ -62,9 +62,9 @@ User Query → MCP Tools Invoked → HTTP API → SessionSearch Service → FTS5
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│ 0. Setup Hook Fires (version-check.js)                          │
-│    Installs missing plugin dependencies (bun install), records  │
-│    .install-version once complete. Always exits 0.              │
+│ 0. Install puts the claude-mem launcher on PATH                 │
+│    npx claude-mem install/update, or the startup SessionStart   │
+│    self-heal (ensure-launcher.cjs) for marketplace-only installs│
 └─────────────────────────────────────────────────────────────────┘
                               ↓
 ┌─────────────────────────────────────────────────────────────────┐
@@ -109,7 +109,7 @@ claude-mem/
 │   ├── sdk/                    # Claude Agent SDK integration
 │   ├── services/
 │   │   ├── worker-service.ts   # Express HTTP + SSE service (worker entry point)
-│   │   ├── sync/ChromaSync.ts  # Optional Chroma vector index
+│   │   ├── vector/VectorIndexer.ts  # Optional local vector index
 │   │   └── sqlite/             # SQLite + FTS5 storage layer
 │   ├── ui/viewer/              # React + TypeScript web viewer
 │   ├── shared/                 # Shared utilities (paths, settings defaults)
@@ -119,13 +119,14 @@ claude-mem/
 │
 ├── plugin/                     # Plugin distribution (synced to marketplace)
 │   ├── .claude-plugin/plugin.json
-│   ├── hooks/hooks.json        # Hook registration (Setup + 5 lifecycle hooks)
+│   ├── hooks/hooks.json        # Hook registration (exec-form `claude-mem` hooks + Setup)
 │   ├── scripts/                # Built executables
-│   │   ├── version-check.js    # Setup phase: dependency check + install marker
-│   │   ├── bun-runner.js       # Resolves Bun and runs worker-service.cjs
+│   │   ├── claude-mem-launcher.cjs # Source of the on-PATH `claude-mem` hook launcher (compiled at install)
+│   │   ├── ensure-launcher.cjs # Startup SessionStart self-heal: places/refreshes the launcher
+│   │   ├── version-check.js    # Setup hook (--init / --maintenance): dependency check + install marker
+│   │   ├── bun-runner.js       # Resolves Bun and runs worker-service.cjs (Codex hooks)
 │   │   ├── worker-service.cjs  # Worker daemon + lifecycle hook dispatcher
 │   │   ├── worker-cli.js       # CLI shim
-│   │   ├── worker-wrapper.cjs  # Process wrapper
 │   │   ├── mcp-server.cjs      # MCP search server
 │   │   ├── statusline-counts.js
 │   │   └── context-generator.cjs
@@ -141,16 +142,17 @@ claude-mem/
 
 ### 1. 插件 Hook
 
-插件注册了一个 Setup 阶段的 `version-check.js` 外加五个生命周期 Hook。每个生命周期事件都会调用 `bun-runner.js`，以 `hook claude-code <event>` 参数启动 `worker-service.cjs`；worker 进程是所有 Hook 逻辑的唯一分发器。各事件如下：
+插件注册了生命周期 Hook，外加一个 Setup 阶段的 `version-check.js`。每个生命周期 Hook 都是一条 exec 形式的命令 `claude-mem hook claude-code <event>`，不经过 shell。`claude-mem` 是 PATH 上的一个小型编译版启动器（launcher）：它找到插件根目录，并在 Bun 下运行 `worker-service.cjs hook claude-code <event>`；worker 进程是所有 Hook 逻辑的唯一分发器。各事件如下：
 
-- **Setup** → `version-check.js`（安装缺失的插件依赖，然后记录安装标记）
-- **SessionStart** → 启动 worker，随后 `hook claude-code context`（上下文注入）
+- **Setup** → `version-check.js`（安装缺失的插件依赖，然后记录安装标记）。它仍是 bash 条目，且 Claude Code 仅在 `claude --init` / `--maintenance` 时触发它
+- **SessionStart** → `claude-mem start`（worker，异步），随后 `hook claude-code context`（上下文注入）；启动时还会执行 `node ${CLAUDE_PLUGIN_ROOT}/scripts/ensure-launcher.cjs`（启动器自愈）
 - **UserPromptSubmit** → `hook claude-code session-init`
 - **PreToolUse**（matcher 为 `Read`）→ `hook claude-code file-context`
 - **PostToolUse**（matcher 为 `*`）→ `hook claude-code observation`
 - **Stop** → `hook claude-code summarize`（生成摘要）
+- **SessionEnd** → `hook claude-code session-end`
 
-运行时安装（Bun、uv、`bun install`）由 `npx claude-mem install` / `npx claude-mem repair` 执行，并带有可见的安装进度动画。对于插件市场安装，当插件依赖缺失时，Setup Hook 会自行运行 `bun install`，完成后再写入 `.install-version` 标记。
+运行时安装（Bun、`bun install`，以及把启动器编译到 `~/.local/bin` 或 `%LOCALAPPDATA%\claude-mem\bin`）由 `npx claude-mem install` / `npx claude-mem update` 执行，并带有可见的安装进度动画。对于插件市场安装，启动时的自愈机制会放置启动器，而 Setup Hook（在 `claude --init` / `--maintenance` 时）会在插件依赖缺失时运行 `bun install`。
 
 Hook 的详细文档见[插件 Hook](/architecture/hooks)。
 
@@ -177,7 +179,7 @@ SQLite3 配 bun:sqlite 驱动，特性包括：
 
 Schema 与 FTS5 检索详见[数据库架构](/architecture/database)。
 
-### 4. mem-search 技能（v5.4.0+）
+### 4. 智能检索：mem-search 技能（默认）
 
 基于技能（skill）的检索采用渐进式披露，共提供 10 种检索操作：
 

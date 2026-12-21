@@ -1,0 +1,121 @@
+---
+title: "AWS CloudTrail"
+description: "在事件处置过程中追溯 AWS 配置变更的因果关系——谁在什么时候改了什么"
+---
+
+## 概述
+
+OpenSRE 利用 AWS CloudTrail 回答每一次云上复盘（postmortem）的第一个问题：**"谁在什么时候改了什么？"** 当 AWS 告警触发时，规划器可以查找最近的管理事件——IAM 变更、安全组修改、EKS/Lambda 配置更新、资源删除——并可按资源、主体（principal）或时间窗口过滤。
+
+CloudTrail 查询是只读的，并经由共享的 `aws_sdk_client` 白名单路由，因此该集成无法改动任何资源。
+
+## 前提条件
+
+- 按照 [AWS 集成](/integrations/cloud/aws) 配置好 AWS 凭据（验证时推荐使用角色 ARN）——CloudTrail 复用同一账户凭据和区域，无需额外配置
+- 拥有下文列出的唯一一个只读 CloudTrail 操作的 IAM 权限
+
+## 配置
+
+CloudTrail 是账户级的，因此只要配置了 [AWS 集成](/integrations/cloud/aws)，规划器就能使用该工具——没有任何资源级的配置要做。区域来自 AWS 集成（或 `AWS_REGION`，默认 `us-east-1`）。
+
+```bash
+opensre integrations setup aws
+```
+
+## 凭据
+
+### IAM 权限
+
+该工具只需要一个只读 CloudTrail 操作：
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "cloudtrail:LookupEvents"
+      ],
+      "Resource": "*"
+    }
+  ]
+}
+```
+
+把这条策略附加到已为 [AWS 集成](/integrations/cloud/aws) 配置好的同一个 IAM 角色或用户上。如果你已经在使用 AWS 托管的 `ReadOnlyAccess` 策略，该操作已被覆盖。
+
+<Note>
+**执行身份**：AWS 集成的 `role_arn` / 凭据决定*可用性*并提供区域，但查询本身走的是
+boto3 的标准凭据链（环境变量、共享配置，或主机的实例角色）——调用时**不会**代入所
+配置的角色。请确保 OpenSRE 进程的运行身份能执行 `cloudtrail:LookupEvents`。这一点与
+其他 AWS 工具（RDS/EKS）一致。
+</Note>
+
+## 工具
+
+| 工具 | AWS API 调用 | 返回内容 |
+| --- | --- | --- |
+| `lookup_cloudtrail_events` | `cloudtrail:LookupEvents` | 最近的管理事件——事件名称、时间、来源、操作用户、受影响资源、AWS 区域、来源 IP 以及错误码（如有）。 |
+
+### 参数
+
+| 参数 | 默认值 | 说明 |
+| --- | --- | --- |
+| `resource_name` | — | 只保留触及特定资源名称/ARN 的事件（最精确的过滤条件）。 |
+| `event_source` | — | 按 AWS 服务事件源过滤，例如 `iam.amazonaws.com`、`ec2.amazonaws.com`。 |
+| `username` | — | 按执行操作的主体（principal）/ IAM 用户名过滤。 |
+| `region` | `us-east-1` | 要查询的 AWS 区域。 |
+| `duration_minutes` | `60` | 回溯时间窗口。CloudTrail 保留 90 天历史（上限）。 |
+| `max_results` | `50` | 返回事件数上限（CloudTrail 每次调用最多 50 条）。 |
+| `next_token` | — | 上一次截断响应返回的分页 token；传入它可获取下一页。 |
+
+<Note>
+CloudTrail 的 `LookupEvents` API 每次调用**只接受一个过滤属性**。如果提供了多个过滤
+条件，工具会按优先级 `resource_name` → `username` → `event_source` 发送最精确的一个。
+不带过滤条件时，返回该时间窗口内账户范围的近期事件。
+</Note>
+
+<Note>
+CloudTrail 每页最多返回 50 个事件。当匹配事件更多时，响应会置 **`truncated: true`** 并
+返回 **`next_token`**——通过 `next_token` 参数把它传回即可获取下一页，因此繁忙的账户
+或宽时间窗口也不会悄悄丢事件。
+</Note>
+
+<Note>
+单个事件触及的资源可能多于传输层内联返回的数量（例如对一个集群批量执行
+`CreateTags`）。当某事件的受影响资源列表被裁剪时，该事件会带上
+**`resources_truncated: true`**，表明实际影响范围比展示的资源更广——大规模扇出的变更
+永远不会被悄悄低估。
+</Note>
+
+### 使用场景
+
+- 查明事件发生前是谁修改了 IAM 策略、角色或安全组
+- 追溯某个特定资源的配置变更（按资源名称）
+- 审计某个主体执行过的所有操作（按用户名）
+- 查看某个 AWS 服务的近期活动（按事件源）
+- 在复盘开始时建立变更因果关系
+
+## 验证
+
+```bash
+opensre integrations verify aws
+```
+
+没有独立的 `cloudtrail` 验证目标。CloudTrail 的可用性以 AWS 集成为前提；查询本身在调用时使用环境凭据链。
+
+## 故障排查
+
+| 症状 | 解决方法 |
+| --- | --- |
+| **AccessDenied on `cloudtrail:LookupEvents`** | 把上面的 IAM 策略附加到 OpenSRE 进程的运行身份上（环境凭据链），而不要只附加到验证时代入的角色。 |
+| **没有返回事件** | 放宽 `duration_minutes`、放松过滤条件，或确认查询的是活动发生的区域。只返回管理事件，不返回数据事件。 |
+| **ThrottlingException** | CloudTrail `LookupEvents` 有每账户每区域每秒两次请求的限流阈值（rate limit）。请用更窄的时间窗口重试。 |
+| **工具报告的区域不对** | 设置 `AWS_REGION`，或检查所配置 AWS 集成的 `region` 字段。 |
+
+## 安全
+
+- CloudTrail 查询是只读的，无法改动资源。
+- 如果不需要更广的 AWS 访问权限，推荐采用最小权限 IAM，只授予 `cloudtrail:LookupEvents`。
+- AWS 凭据存放在 `.env` 或你的密钥管理器中——不要提交到源码版本控制。

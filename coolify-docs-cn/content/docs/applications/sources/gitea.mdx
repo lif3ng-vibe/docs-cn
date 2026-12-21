@@ -1,28 +1,154 @@
 ---
-title: Gitea
-description: 部署 Gitea 仓库，并配置推送与拉取请求 webhook。
+title: Gitea 和 Forgejo
+description: 通过 Gitea / Forgejo App、部署密钥或仓库 URL 部署公开与私有 Gitea、Forgejo 和 Codeberg 仓库。
 ---
 
-# Gitea
+# Gitea 和 Forgejo
 
-公开仓库使用 HTTPS URL（参见[公开仓库](/applications/sources/public-repositories)），私有仓库使用带部署密钥的 SSH URL（参见[部署密钥](/applications/sources/deploy-keys)）。
+Coolify 可以通过公开 HTTPS URL、SSH 部署密钥或 Gitea / Forgejo App 部署 Gitea、Forgejo 和 Codeberg 仓库。Codeberg 运行的是 Forgejo。本页步骤对 Gitea 和 Forgejo 同样适用。
 
-```sh
-https://gitea.example.com/example/application.git
-git@gitea.example.com:example/application.git
-```
+| 方式 | 适用场景 | 仓库访问 |
+| :--- | :--- | :--- |
+| 公开仓库 | 无需身份验证的公开源码 | HTTPS URL |
+| 部署密钥 | 单个私有仓库，或无法使用 OAuth2 应用的 Gitea 或 Forgejo 实例 | SSH URL 与仓库部署密钥 |
+| Gitea / Forgejo App | gitea.com、Codeberg 或自托管 Gitea 或 Forgejo 实例上的私有仓库 | 带仓库浏览的 OAuth2 应用 |
 
-创建私有应用之前，先把部署密钥的公钥添加到仓库中。
+## 设置 Gitea App
 
-## 配置自动部署
+<Callout type="warning" title="Gitea App 需要 Coolify v4.5.0">
+  Gitea App 集成自 Coolify v4.5.0 起可用。
+</Callout>
+
+<Callout type="info" title="Forgejo 和 Codeberg 需要 Coolify v4.7.0">
+  Codeberg 与 Forgejo 实例的 **Provider**（提供方）列表自 Coolify v4.7.0 起可用。
+</Callout>
+
+Gitea / Forgejo App 让 Coolify 能列出仓库与分支、通过 HTTPS 克隆私有源码，并接收 push 与 pull request 事件。Gitea 和 Forgejo 没有类似 GitHub 的可安装 App，因此 Gitea / Forgejo App 是一个需要你连接到 Coolify 的 OAuth2 应用。
+
+<Steps>
+<Step>
+
+### 在 Coolify 中添加来源
+
+打开 **Sources**（来源），选择 **New source**（新建来源）> **Gitea / Forgejo App**。
+
+在 **Provider**（提供方）中选择：
+
+- **Gitea.com**：适用于 gitea.com（默认）
+- **Codeberg (Forgejo)**：适用于 codeberg.org
+- **Self-hosted Gitea or Forgejo**：适用于你自己的实例
+
+对于 Gitea.com 和 Codeberg，Coolify 会自动填写实例 URL 与 API URL。对于自托管实例，在 **Self-hosted Gitea or Forgejo** 区域填写 **Instance URL**（实例 URL）。Coolify 会自动填写 **API URL**（实例 URL 加上 `/api/v1`）。当实例的 SSH 用户或端口不是 `git` 与 `22` 时，修改 **Custom Git user**（自定义 Git 用户）与 **Custom Git port**（自定义 Git 端口）。
+
+填写 **Name**（名称）。若要限制 Coolify 列出的仓库，可在 **Organization**（组织）中填入以逗号分隔的组织名或用户名。
+
+在自托管 Coolify 实例上，只有当所有团队都必须能选用该来源时才启用 **System wide**（全实例），否则保持来源仅对当前团队可用。
+
+选择 **Continue**（继续）。Coolify 会显示 OAuth2 应用所需的 redirect URI。
+
+</Step>
+<Step>
+
+### 在 Gitea 或 Forgejo 中创建 OAuth2 应用
+
+在 Gitea 或 Forgejo 中打开 **Settings > Applications**，进入 **Manage OAuth2 Applications**（管理 OAuth2 应用）。如果不希望应用归属到单个用户名下，组织所有者可以在组织设置中创建该应用，管理员也可以在 **Site Administration > Applications** 中创建。
+
+创建应用时配置：
+
+- Coolify 显示的 redirect URI（原样填写）
+- 勾选 **Confidential client**（机密客户端）
+
+保存应用，然后复制其 **Client ID**（客户端 ID）与 **Client secret**（客户端密钥）。
+
+</Step>
+<Step>
+
+### 连接 Coolify 与 Gitea 或 Forgejo
+
+回到 Coolify 中的来源，填入 **Client ID** 与 **Client secret**，然后选择 **Save**（保存）。
+
+选择 **Connect to Gitea / Forgejo**（连接 Gitea / Forgejo）。实例会要求你授权 `read:user`、`read:repository` 与 `read:organization` scope。选择 **Authorize Application**（授权应用）。
+
+实例把你带回 Coolify 后，来源会显示 **Connected**（已连接）。选择 **Test connection**（测试连接），确认 Coolify 能调用实例的 API。**Test connection** 测试的是已保存的设置，因此表单中还有未保存的更改时该按钮不可用，请先保存更改。
+
+</Step>
+<Step>
+
+### 配置 webhook
+
+从已连接的来源复制 **Webhook URL** 与 **Webhook secret**（Webhook 密钥）。
+
+在 Gitea 或 Forgejo 中添加一个类型为 **Gitea** 或 **Forgejo** 的 webhook。你可以在用户、组织或单个仓库的设置中添加它。用户或组织 webhook 会为该所有者的所有仓库发送事件。设置：
+
+- **Target URL**（目标 URL）：填入 Coolify 的 webhook URL
+- **HTTP Method**（HTTP 方法）：设为 `POST`，**POST Content Type**（POST 内容类型）：设为 `application/json`
+- **Secret**（密钥）：填入 Coolify 的 webhook 密钥
+- **Push**（推送）事件：用于分支部署
+- **Pull Request**（拉取请求）事件：用于预览部署
+
+Coolify 接受 `X-Gitea-*` 与 `X-Forgejo-*` 请求头。当签名缺失或与密钥不匹配时，Coolify 会拒绝 webhook 请求。
+
+</Step>
+<Step>
+
+### 部署仓库
+
+打开一个 Coolify 项目，选择 **+ New**（新建），再选择 **Git Repository (with Gitea / Forgejo App)**（Git 仓库（通过 Gitea / Forgejo App））。
+
+选择服务器和已连接的 Gitea / Forgejo App，选定仓库，选择 **Load repository**（加载仓库），选择分支，然后配置并部署应用。
+
+在部署日志中确认导入的是所选仓库、检出的目标 commit。
+
+</Step>
+</Steps>
+
+### 自托管网络要求
+
+- Coolify 必须能访问实例 URL，以便交换 OAuth2 授权码、刷新令牌并调用 API。部署服务器必须能访问它才能克隆仓库。
+- 你的浏览器必须能访问实例 URL 才能授权该应用。
+- 实例必须能访问 Coolify 的 webhook URL。默认情况下，Gitea 和 Forgejo 会阻止发往私有网络的 webhook。如果 Coolify 运行在私有地址上，请把它加入 `app.ini` 中 `[webhook]` 区域的 `ALLOWED_HOST_LIST`。
+- 把 `app.ini` 中的 `ROOT_URL` 设置为你在 Coolify 中填写的 URL。
+
+Gitea 和 Forgejo 的 OAuth2 访问令牌会在一小时后过期。Coolify 会在每次 API 调用与克隆之前自动刷新令牌。
+
+### 团队访问
+
+仅拥有部分项目、环境或资源访问权限的成员，无法为新应用选择团队级 Gitea / Forgejo App，也无法将其设为某个应用的新来源。这需要对整个团队的写权限，UI 与 API 皆然。应用会保留其已在使用的来源。
+
+### 使用 API
+
+<Callout type="info" title="Gitea App API 需要 Coolify v4.7.0">
+  Gitea App 端点自 Coolify v4.7.0 起可用。
+</Callout>
+
+- [`GET /api/v1/gitea-apps`](/api/endpoints/gitea-apps/list-gitea-apps) 列出团队的 Gitea / Forgejo App 与全实例 App。
+- [`POST /api/v1/applications/private-gitea-app`](/api/endpoints/applications/create-private-gitea-app-application) 从私有仓库创建应用。发送 `gitea_app_uuid`，并以 `owner/name` 形式提供 `git_repository`。
+- `PATCH /api/v1/applications/{uuid}` 中的 `gitea_app_uuid` 用于更换应用的来源。
+
+该来源必须处于已连接状态。请在 UI 中创建并连接 Gitea / Forgejo App。
+
+## 使用部署密钥
+
+当 Coolify 只需要一个私有仓库，或无法通过 OAuth2 连接到实例时，请使用部署密钥。
+
+1. 在 **Keys & Tokens**（密钥与令牌）> **Private Keys**（私钥）下添加一把私钥。
+2. 把对应公钥添加到仓库的 **Settings > Deploy Keys** 下。
+3. 复制仓库 SSH URL，例如 `git@gitea.example.com:example/application.git`。
+4. 在 Coolify 中创建 **Private Repository (with deploy key)**（私有仓库（带部署密钥）），并选择已保存的密钥。
+
+完整的配置与安全建议请阅读[部署密钥](/applications/sources/deploy-keys)。
+
+## 配置手动 Gitea 或 Forgejo webhook
+
+对于通过公开 URL 或部署密钥创建的应用：
 
 1. 在 Coolify 应用中打开 **Webhooks**（Webhook）。
 2. 复制 **Gitea** URL。
 3. 在 **Gitea** 区域填写 **Webhook secret**（Webhook 密钥），然后选择 **Save changes**（保存更改）。
-4. 在 Gitea 中打开仓库的 webhook 设置。
+4. 在 Gitea 或 Forgejo 中打开仓库的 webhook 设置。
 5. 填入该 URL 与相同的密钥。
 6. 启用 **Push**（推送）。
 7. 如使用预览部署，请启用拉取请求事件。
 8. 打开 **Advanced > Deployment**，在 Coolify 的 **Auto deploy**（自动部署）中选择 **Deploy on push (webhooks)**（推送时部署（webhook））。
 
-先验证一次推送部署。随后打开或更新一个拉取请求，检查 **Preview Deployments**（预览部署）。
+先测试一次推送部署。随后打开或更新一个拉取请求，检查 **Preview Deployments**（预览部署）。

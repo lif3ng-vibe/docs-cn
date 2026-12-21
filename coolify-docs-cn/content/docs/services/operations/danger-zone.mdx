@@ -35,6 +35,8 @@ description: 永久删除一个 Service，并选择 Coolify 一并移除哪些�
 | **Permanently delete all configuration files from the server.** | 从服务器上删除生成的 Service 配置目录。 |
 | **Run Docker Cleanup (remove unused images and builder cache).** | 在 Service 所在服务器上排队执行 Docker 清理。 |
 
+该弹窗还提供 **Permanently delete all database and storage backups of this resource, on the server and on S3.**（永久删除该资源在服务器与 S3 上的所有数据库与存储备份）选项。该选项默认关闭。关闭时，数据库与存储备份会保留在服务器与 S3 上，Coolify 不再管理它们，需要你自行删除。API 的删除端点采用与 `delete_backups` 相同的选择，默认为 `false`。
+
 即使清空可选的 Docker 资源动作，Service 记录、组件记录、计划任务、标签和容器仍会被移除。
 
 清空卷动作会保留选中的 Docker 卷；但它不会保留 Coolify Service，也不会自动把这些卷重新接给未来的资源。如果你打算之后手动找回，请在删除前记下它们的实际 Docker 名称。

@@ -77,30 +77,11 @@ Let's Encrypt 证书有效期为 90 天。只要证书仍在有效期内，即�
 </Step>
 <Step>
 
-### 强制重新生成证书
+### 删除已核实过期的证书
 
-如果服务器上保存的证书已损坏或过期，可以将其删除，强制 Coolify 生成新证书。
+删除证书前，先排查 DNS、质询和代理日志中的错误。如果 Traefik 仍在提供旧的 ACME 证书，请打开 **Servers > [你的服务器] > Proxy > TLS Certificates**。核对条目的域名与有效期，然后只删除该条目，并在收到提示时重启代理。Coolify 会在变更前备份 ACME 存储。详见 [Traefik TLS 证书](/core/networking/proxy/traefik/tls-certificates)。
 
-- 打开服务器终端并运行：
-  ```bash
-  rm /data/coolify/proxy/acme.json
-  ```
-- 然后在面板中点击 Restart Proxy（重启代理）按钮，重启 Coolify 代理。
-
-<Accordions type="multiple">
-
-<Accordion title="指南：如何在面板中重启代理？">
-
-
-  1. 在 Coolify 面板中选择你的服务器
-     <ZoomImage src="/docs-cn/coolify/images/troubleshoot/dns-and-domains/lets-encrypt-not-working/1.webp" alt="显示 Let's Encrypt 不工作的截图" />
-
-  2. 点击 Restart Proxy（重启代理）按钮
-     <ZoomImage src="/docs-cn/coolify/images/troubleshoot/dns-and-domains/lets-encrypt-not-working/2.webp" alt="显示 Let's Encrypt 不工作的截图" />
-
-</Accordion>
-
-</Accordions>
+如果是影响整个文件的 ACME 存储问题，请使用 [ACME 备份恢复流程](/core/networking/proxy/traefik/tls-certificates#恢复-acme-存储)。
 
 </Step>
 <Step>
@@ -142,7 +123,7 @@ Let's Encrypt 证书有效期为 90 天。只要证书仍在有效期内，即�
 
 ### 核实 DNS 记录
 
-Let's Encrypt 会通过 DNS 查询解析你服务器的 IP 地址。如果你同时配置了指向服务器的 **IPv4（A 记录）**和 **IPv6（AAAA 记录）**，Let's Encrypt 会在域名所有权质询时同时验证这两条记录。
+Let's Encrypt 会通过 DNS 查询解析你服务器的 IP 地址。如果你同时配置了指向服务器的 **IPv4**（A 记录）和 **IPv6（AAAA 记录）**，Let's Encrypt 会在域名所有权质询时同时验证这两条记录。
 
 - **如果 IPv4 和 IPv6 同时存在**，Let's Encrypt 可能优先使用 **IPv6** 进行质询，但 **IPv4 和 IPv6 都应能独立完成质询**。
 
@@ -150,11 +131,11 @@ Let's Encrypt 会通过 DNS 查询解析你服务器的 IP 地址。如果你同
 
 如果 **IPv4** 或 **IPv6** 地址配置有误，质询就可能失败。例如：
 
-- 如果你的域名同时解析到 **IPv4** 和 **IPv6**，但 **IPv6（AAAA 记录）**上 **80 端口是关闭的**，HTTP 质询就会失败；同样，如果 IPv6 的 **443 端口**关闭，TLS-ALPN 质询也会失败，即使 **IPv4** 能通过质询。
+- 如果你的域名同时解析到 **IPv4** 和 **IPv6**，但 **IPv6**（AAAA 记录）上 **80 端口是关闭的**，HTTP 质询就会失败；同样，如果 IPv6 的 **443 端口**关闭，TLS-ALPN 质询也会失败，即使 **IPv4** 能通过质询。
 
 为确保验证成功：
 
-- **IPv4（A 记录）**和 **IPv6（AAAA 记录）**都必须能正确提供质询文件。
+- **IPv4**（A 记录）和 **IPv6**（AAAA 记录）都必须能正确提供质询文件。
 
 如果不需要 IPv6，可以从 DNS 配置中移除 **AAAA 记录**，这样 Let's Encrypt 会改用 **IPv4** 进行质询。
 

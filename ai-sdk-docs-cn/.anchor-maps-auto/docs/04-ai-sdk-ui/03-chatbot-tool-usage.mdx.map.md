@@ -14,3 +14,6 @@ Tool call streaming | 工具调用流式传输 | 工具调用流式传输
 Step start parts | 步骤开始部分 | 步骤开始部分
 Server-side Multi-Step Calls | 服务端多步调用 | 服务端多步调用
 Errors | 错误 | 错误
+Redacting tool errors | 遮蔽工具错误 | 遮蔽工具错误
+Tool error text and message history | 工具错误文本与消息历史 | 工具错误文本与消息历史
+Stream errors | 流错误 | 流错误

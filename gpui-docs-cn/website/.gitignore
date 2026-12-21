@@ -1,0 +1,36 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+.yarn/install-state.gz
+
+# testing
+/coverage
+
+# astro
+/.astro/
+/dist/
+/demos/counter/target/
+# 镜像站不跑 trunk：counter 演示改为直接入库的 gpui.rs 已构建产物（相对路径改写、去统计信标）
+#/public/demos/counter/
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# local env files
+.env*.local
+
+# typescript
+*.tsbuildinfo
+
+*.env
+
+.wrangler

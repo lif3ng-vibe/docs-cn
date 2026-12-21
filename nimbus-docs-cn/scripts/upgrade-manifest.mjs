@@ -6,7 +6,7 @@ import path from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { fileURLToPath } from "node:url";
 
-import { inc, lt, major, valid } from "semver";
+import { gt, inc, lt, lte, major, rcompare, valid } from "semver";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const MANIFEST = path.join(
@@ -46,6 +46,8 @@ export function validateUpgradeManifest(value) {
       throw new Error(`${entry.id} automatic entries require migrationId.`);
     if (entry.mode === "optional" && entry.migrationId)
       throw new Error(`${entry.id} optional entries cannot have migrationId.`);
+    if (entry.backfill !== undefined && entry.backfill !== true)
+      throw new Error(`${entry.id} backfill must be true when present.`);
     for (const field of ["summary", "affected"]) {
       if (typeof entry[field] !== "string" || !entry[field].trim())
         throw new Error(`${entry.id} requires ${field}.`);
@@ -66,20 +68,33 @@ export function validateUpgradeManifest(value) {
       throw new Error(`${entry.id} has an invalid changeset ID.`);
     }
   }
+  for (const [feature, entryIds] of Object.entries(value.appliesTo ?? {})) {
+    if (feature !== "api")
+      throw new Error(`appliesTo.${feature} is not a known feature (api).`);
+    for (const id of Array.isArray(entryIds) ? entryIds : [null]) {
+      if (!ids.has(id))
+        throw new Error(`appliesTo.${feature} names ${id}, which is not an upgrade entry.`);
+    }
+  }
   return value;
 }
 
+/**
+ * Returns the IDs of the added entries that backfill a shipped release, so the
+ * check can report them for review.
+ */
 export function validateBreakingDeclaration({
   breaking,
   previousEntries,
   currentEntries,
   changesets,
   currentVersion,
+  releasedVersions,
 }) {
-  if (previousEntries === null) return;
+  if (previousEntries === null) return [];
   const previous = new Set(previousEntries.map((entry) => entry.id));
   const added = currentEntries.filter((entry) => !previous.has(entry.id));
-  if (breaking && added.length === 0)
+  if (breaking && !added.some((entry) => !entry.backfill))
     throw new Error(
       "A PR labeled breaking-change must add at least one upgrade manifest entry.",
     );
@@ -92,8 +107,32 @@ export function validateBreakingDeclaration({
         `${entry.id} references missing changeset .changeset/${entry.changeset}.md.`,
       );
     const bump = changesetBump(body, "@cloudflare/nimbus-docs");
+    // A missed entry for a shipped release keeps that release's introducedIn,
+    // so sites upgrading across it are told. It announces nothing new.
+    if (entry.backfill) {
+      if (!currentVersion || !lte(entry.introducedIn, currentVersion) || !releasedVersions?.has(entry.introducedIn))
+        throw new Error(
+          `${entry.id} backfills ${entry.introducedIn}, which is not a shipped @cloudflare/nimbus-docs release.`,
+        );
+      if (entry.mode !== "review-required" || entry.migrationId)
+        throw new Error(
+          `${entry.id} backfills shipped release ${entry.introducedIn}, so it must be review-required without a migrationId.`,
+        );
+      if (!bump)
+        throw new Error(
+          `${entry.id}'s changeset must release @cloudflare/nimbus-docs so users learn about the backfilled entry.`,
+        );
+      continue;
+    }
+    // An optional entry changes nothing until a site takes it, so any release
+    // can carry it. Entries that ask sites to act need a breaking bump.
     const requiredBump = currentVersion && major(currentVersion) > 0 ? "major" : "minor";
-    if (bump !== requiredBump) {
+    if (entry.mode === "optional" && !breaking) {
+      if (!bump)
+        throw new Error(
+          `${entry.id}'s changeset must release @cloudflare/nimbus-docs.`,
+        );
+    } else if (bump !== requiredBump) {
       throw new Error(
         `${entry.id}'s changeset must give @cloudflare/nimbus-docs a breaking-compatible bump (${requiredBump}).`,
       );
@@ -107,9 +146,15 @@ export function validateBreakingDeclaration({
       }
     }
   }
+  return added.filter((entry) => entry.backfill).map((entry) => entry.id);
 }
 
-export function validateManifestContinuity(previousManifest, currentManifest, currentVersion) {
+/**
+ * `baseVersion` is the Nimbus version the PR started from. It differs from
+ * `currentVersion` only on the version-bump PR, which may move each unreleased
+ * entry to the version it is released in (see `settleUnreleasedEntries`).
+ */
+export function validateManifestContinuity(previousManifest, currentManifest, currentVersion, baseVersion = currentVersion) {
   if (previousManifest.oldestSupportedVersion !== currentManifest.oldestSupportedVersion) {
     throw new Error("Upgrade manifest oldestSupportedVersion cannot be changed.");
   }
@@ -122,9 +167,12 @@ export function validateManifestContinuity(previousManifest, currentManifest, cu
       );
     // Unreleased entries may still be refined, but never moved to another
     // release or relinked to another changeset.
-    const unreleased = Boolean(currentVersion) && lt(currentVersion, previous.introducedIn);
+    const unreleased = Boolean(baseVersion) && lt(baseVersion, previous.introducedIn);
+    const settled =
+      entry.introducedIn === previous.introducedIn ||
+      (currentVersion !== baseVersion && entry.introducedIn === currentVersion);
     const changed = unreleased
-      ? entry.introducedIn !== previous.introducedIn || entry.changeset !== previous.changeset
+      ? !settled || entry.changeset !== previous.changeset
       : !isDeepStrictEqual(entry, previous);
     if (changed)
       throw new Error(
@@ -145,44 +193,72 @@ function changesetBump(body, packageName) {
   return null;
 }
 
+function releasedVersions() {
+  const changelog = fs.readFileSync(
+    path.join(ROOT, "packages/nimbus-docs/CHANGELOG.md"),
+    "utf8",
+  );
+  return new Set([...changelog.matchAll(/^## (\S+)$/gm)].map((match) => match[1]));
+}
+
 function loadManifest(file = MANIFEST) {
   return validateUpgradeManifest(JSON.parse(fs.readFileSync(file, "utf8")));
 }
 
-export function loadPreviousManifest(base) {
-  const relative = path.relative(ROOT, MANIFEST).split(path.sep).join("/");
+/**
+ * The manifest the PR started from: at the merge base of the base branch and
+ * HEAD, so a PR behind `main` isn't blamed for entries `main` gained since.
+ * A base with no shared history reads the base tip; an unknown base fails.
+ */
+export function loadPreviousManifest(base, cwd = ROOT) {
+  const text = readAtBase(base, path.relative(ROOT, MANIFEST), cwd);
+  return text === null ? null : validateUpgradeManifest(JSON.parse(text));
+}
+
+/** The Nimbus version at the same commit as `loadPreviousManifest`. */
+function loadPreviousVersion(base, cwd = ROOT) {
+  const text = readAtBase(base, "packages/nimbus-docs/package.json", cwd);
+  return text === null ? undefined : JSON.parse(text).version;
+}
+
+function readAtBase(base, file, cwd) {
+  const relative = file.split(path.sep).join("/");
+  const git = (args, stderr = "ignore") =>
+    execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", stderr] }).trim();
   const refs = [`origin/${base}`, base];
   let commit = null;
   for (const ref of refs) {
     try {
-      commit = execFileSync(
-        "git",
-        ["rev-parse", "--verify", "--end-of-options", `${ref}^{commit}`],
-        {
-          cwd: ROOT,
-          encoding: "utf8",
-          stdio: ["ignore", "pipe", "ignore"],
-        },
-      ).trim();
+      commit = git(["rev-parse", "--verify", "--end-of-options", `${ref}^{commit}`]);
       break;
     } catch {
     }
   }
   if (!commit) throw new Error(`Could not resolve base ref ${base}.`);
   try {
-    execFileSync("git", ["cat-file", "-e", `${commit}:${relative}`], {
-      cwd: ROOT,
-      stdio: "ignore",
-    });
+    commit = git(["merge-base", commit, "HEAD"]);
+  } catch {
+  }
+  try {
+    git(["cat-file", "-e", `${commit}:${relative}`]);
   } catch {
     return null;
   }
-  const raw = execFileSync("git", ["show", `${commit}:${relative}`], {
-    cwd: ROOT,
-    encoding: "utf8",
-    stdio: ["ignore", "pipe", "inherit"],
-  });
-  return validateUpgradeManifest(JSON.parse(raw));
+  return git(["show", `${commit}:${relative}`], "inherit");
+}
+
+/**
+ * Run when the version-bump PR applies the pending changesets. An entry's
+ * `introducedIn` names the release its own changeset makes; when another
+ * changeset raises the release further (a patch entry in a minor), the entry
+ * moves to the version actually released, so upgrades select it.
+ */
+export function settleUnreleasedEntries(text, previousVersion, version) {
+  return text.replace(
+    /("introducedIn": ")([^"]+)(")/g,
+    (match, open, introducedIn, close) =>
+      gt(introducedIn, previousVersion) && lt(introducedIn, version) ? `${open}${version}${close}` : match,
+  );
 }
 
 function pendingChangesets() {
@@ -213,13 +289,15 @@ export function runUpgradeManifestCheck({
       "utf8",
     ),
   ).version;
-  if (previous) validateManifestContinuity(previous, manifest, currentVersion);
-  validateBreakingDeclaration({
+  if (previous)
+    validateManifestContinuity(previous, manifest, currentVersion, loadPreviousVersion(baseRef) ?? currentVersion);
+  return validateBreakingDeclaration({
     breaking,
     previousEntries: previous?.entries ?? null,
     currentEntries: manifest.entries,
     changesets: pendingChangesets(),
     currentVersion,
+    releasedVersions: releasedVersions(),
   });
 }
 
@@ -227,13 +305,29 @@ if (
   process.argv[1] &&
   path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
 ) {
+  if (process.argv.includes("--settle")) {
+    const version = JSON.parse(
+      fs.readFileSync(path.join(ROOT, "packages/nimbus-docs/package.json"), "utf8"),
+    ).version;
+    const previousVersion = [...releasedVersions()]
+      .filter((released) => valid(released) && lt(released, version))
+      .sort(rcompare)[0];
+    if (previousVersion) {
+      fs.writeFileSync(MANIFEST, settleUnreleasedEntries(fs.readFileSync(MANIFEST, "utf8"), previousVersion, version));
+    }
+    console.log("[upgrade-manifest] settled");
+    process.exit(0);
+  }
   try {
-    runUpgradeManifestCheck({
+    const backfills = runUpgradeManifestCheck({
       breaking:
         process.env.BREAKING_CHANGE === "1" ||
         process.env.BREAKING_CHANGE === "true",
       baseRef: resolveUpgradeBaseRef(),
     });
+    for (const id of backfills) {
+      console.log(`[upgrade-manifest] backfill: ${id} is added to a shipped release; review it.`);
+    }
     console.log("[upgrade-manifest] valid");
   } catch (error) {
     console.error(

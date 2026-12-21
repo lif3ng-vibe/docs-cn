@@ -1,0 +1,25 @@
+---
+title: 快速开始
+description: 运行一个可构建 npm 包与 GitHub 仓库实时仪表盘的聊天应用。
+---
+
+assistant-ui 仪表盘示例是一个 Next.js 聊天应用，其中的智能体会构建关于 npm 包和 GitHub 仓库的仪表盘。每个仪表盘会从 npm 加载下载量和发布记录，从 GitHub 加载 star 数和提交动态，并通过一个 MCP 服务器从 OSV.dev 加载已知漏洞。
+
+[在 GitHub 上查看源码 →](https://github.com/thesysdev/openui/tree/main/examples/miscellaneous/assistant-ui-dashboards)
+
+## 运行示例
+
+```bash
+npx @openuidev/cli@latest create --example assistant-ui-dashboards
+```
+
+该命令会创建应用、生成 API 密钥并启动开发服务器。
+
+## 试一试
+
+- “比较 react、vue 和 svelte 过去 6 个月的每周 npm 下载量。”
+- “为 vercel/next.js 做一个健康状态仪表盘：star 数、未关闭 issue、发布节奏和 npm 下载量。”
+- “lodash 的安全概览：按严重程度列出已知漏洞，以及哪些版本修复了它们。”
+- 在仪表盘打开时：“为每个框架添加一行 GitHub star 数。”
+
+刷新页面，即可在 **仪表盘** 分区下看到已保存的仪表盘，每个仪表盘都可以固定、取消固定或删除。

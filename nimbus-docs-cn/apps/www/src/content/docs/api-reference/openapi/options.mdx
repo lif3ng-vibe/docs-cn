@@ -1,0 +1,78 @@
+---
+title: OpenAPI 选项
+description: api 条目与 API 版本接受的每个键：类型、默认值与作用，以及参考发布的路由。
+aiGenerated: true
+sidebar:
+  order: 5
+  label: 选项
+---
+
+Nimbus 配置中的每条 `api` 条目声明一份 API 参考。搭建方法见[搭建 OpenAPI 参考](/api-reference/openapi/setup)。
+
+## `api` 条目
+
+| 键 | 类型 | 默认值 | 作用 |
+| --- | --- | --- | --- |
+| `collection` | `string` | — | **必填。** 内容集合键，与 `src/content.config.ts` 中的 `apiCollection()` 匹配。 |
+| `spec` | `string` \| `{ source, path? }` \| object | — | OpenAPI 3.x 文档：项目相对路径、[内容来源](/content-sources/git#来自来源的-api-规范)中的文件、[URL 来源](/api-reference/openapi/spec-sources)，或内联对象。设置 `versions` 时省略。 |
+| `versions` | `ApiVersion[]` | — | 版本系列，替代单个 `spec`。见 [API 版本](/api-reference/versions)。 |
+| `versionUrl` | `{ in: "path" }` \| `{ in: "query", param? }` | `{ in: "path" }` | 版本在 URL 中的位置。查询模式要求按请求渲染。 |
+| `label` | `string` | `collection` | API 在构建消息中的名字。 |
+| `requireOperationId` | `boolean` | `false` | 操作缺少 `operationId` 时让构建失败，而不是从其方法与路径推导坐标。 |
+| `routes` | `{ convention, stripPathPrefixes?, operations?, sections?, tagSegments? }` | — | 路由约定。见[路由与坐标](/api-reference/openapi/routes)。 |
+| `sidebar` | `"full"` \| `"on-demand"` | `"full"` | 每个页面包含多少导航。见[大型 API](/api-reference/large-apis)。 |
+| `schemaPages` | `boolean` | `false` | 为每个 schema 发布页面，并让 schema 可被引用。 |
+| `samples` | `{ generate?, keepGenerated? }` | 三种语言全开 | Nimbus 生成哪些代码示例。见[代码示例](/api-reference/openapi/code-samples)。 |
+| `tryIt` | `boolean \| { servers?, credentials?, testKey?, limits?, proxy? }` | off | 让读者从操作页面发送请求。见[试一试（Try it）](/api-reference/try-it)。 |
+| `extensions` | `string[]` | — | 要复制到页面上的 `x-*` 字段。见[厂商扩展](/api-reference/openapi/extensions)。 |
+| `publishSpec` | `boolean` | `true` | 以 JSON 发布规范，并列入 API 目录。 |
+| `publishCoordinates` | `boolean` | `true` | 把 API 列入 `/nimbus-api/coordinates.json`，供其他站点读取以引用它。本站自己的 `api.ref:` 引用两种情况下都可用。 |
+| `bundle` | `boolean` | `true` | `false` 把页面数据存为静态资产，按请求读取。要求按请求渲染与 Cloudflare 或 Node 适配器。见[大型 API](/api-reference/large-apis#多版本)。 |
+
+## API 版本
+
+`versions` 中的每一项：
+
+| 键 | 类型 | 默认值 | 作用 |
+| --- | --- | --- | --- |
+| `version` | `string` | — | **必填。** 版本 id：小写字母、数字、点与短横线，以字母或数字开头和结尾。是每个非默认 URL 的一部分。 |
+| `spec` | `string` \| `{ source, path? }` \| object | — | **必填。** 该版本的文档。 |
+| `default` | `boolean` | 第一个版本 | 在系列自身路径上服务该版本。默认版本不能 `hidden`。 |
+| `status` | `"ga"` \| `"beta"` \| `"deprecated"` | — | `deprecated` 会在该版本的每个页面上显示横幅。 |
+| `hidden` | `boolean` | `false` | 把版本排除在切换器、搜索与 sitemap 之外。其页面仍可加载。 |
+| `label` | `string` | `version` | 版本在切换器中的名字。 |
+| `routes` | 同上 | — | 该版本的路由约定。 |
+| `publishSpec` | `boolean` | 条目的值 | 覆盖条目的 `publishSpec`。 |
+| `extensions` | `string[]` | 条目的值 | 替换条目的 `extensions` 列表。 |
+
+## 发布的规范
+
+每个集合把规范发布为 `/api/openapi.json` 处一个自包含的 JSON 文件（参考位于根时为 `/openapi.json`），各版本在其挂载路径下，并把它列入站点的 API 目录。在集合或单个版本上设 `publishSpec: false` 可不发布该规范：
+
+```ts title="astro.config.ts"
+api: [
+  {
+    collection: "api",
+    spec: "./src/api/openapi.yaml",
+    publishSpec: false,
+  },
+],
+```
+
+## 发布的产物
+
+对名为 `api` 的集合，当对应的起步路由存在时，参考会接入以下路由：
+
+| 路由 | 用途 |
+| --- | --- |
+| `/api` | 默认版本的 API 概览。 |
+| `/api/<page-slug>` | 操作、标签或 webhook 页面；[`schemaPages: true`](/api-reference/openapi/routes#schema-页面) 时还有 schema 页面。 |
+| `/api/<page-slug>/index.md` | 干净的 Markdown 版本。 |
+| `/api/llms.txt` | 仅 API 的 `llms.txt` 索引。 |
+| `/llms.txt` 与 `/llms-full.txt` | 全站页面索引与完整 Markdown 文档。 |
+| `/nimbus-api/coordinates.json`、`/nimbus-api/coordinates/…` | 公开的坐标索引与每个 API 版本一个文件，由 Nimbus 在每个站点上服务（无 `api` 时为空索引）。见[引用托管在别处的 API](/api-reference/citations#引用托管在别处的-api)。 |
+| `/api/index/<n>/` | [API 首页](/api-reference/large-apis#api-首页)的后续部分（`noindex`）。 |
+| `/api/openapi.json` | 发布的规范；其他版本在 `/api/<version>/openapi.json`。见[发布的规范](#发布的规范)。 |
+| `/.well-known/api-catalog` 与 `/.well-known/ard.json` | 站点的 API 目录与发现清单，列出每个可见版本。 |
+
+项目中启用了相应特性时，API 条目还会加入既有的 Pagefind 搜索、sitemap 与 OG 图片路由。

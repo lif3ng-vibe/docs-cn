@@ -1,0 +1,58 @@
+---
+title: OmO Native
+description: "在独立的 Oh My OpenAgent CLI 中通过本地 MCP 取回已保存的 Claude-Mem 观察记录。"
+---
+
+## 该连接做什么
+
+OmO Native 可以从正在运行的本地 Claude-Mem worker 取回已有的观察记录（observation）。下方的配置只暴露只读的 `search`、`timeline` 与 `get_observations` 工具。其范围是按需召回（recall）。
+
+请使用独立的 `omo` 命令。[OmO Native 迁移指南](https://github.com/code-yeongyu/oh-my-openagent/blob/dev/docs/guide/migrating-from-opencode.md)说明了如何区分它与 OpenCode 版本。Claude-Mem 的 OpenCode 插件见[平台集成指南](/platform-integration)。
+
+## 设置
+
+你需要一份已有且带本地 worker 的 Claude-Mem 安装、Node.js 24 或更新版本，以及一台已为交互式提示配置好模型的 OmO Native。本地 MCP 连接使用 worker 的现有设置。OmO 可能把返回的记忆传给该会话（session）所选的模型提供商（provider）。
+
+1. 正常启动你的 Claude-Mem worker。找到该安装中 `plugin/scripts/mcp-server.cjs` 的绝对路径。
+2. 备份 OmO 的 `~/.omo/agent/mcp.json`（如果存在）。如果你设置了 `OMO_CODING_AGENT_DIR`，则使用该目录中的 `mcp.json`。
+3. 在 `mcpServers` 内添加 `claude-mem` 条目。保留既有的服务器条目与设置。如果已有 `claude-mem` 条目，替换前请先检查它。
+4. 替换示例路径，然后启动一个新的 OmO 会话。
+
+```json
+{
+  "mcpServers": {
+    "claude-mem": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["/absolute/path/to/claude-mem/plugin/scripts/mcp-server.cjs"],
+      "env": {
+        "CLAUDE_MEM_RUNTIME": "worker",
+        "CLAUDE_MEM_WORKER_AUTOSTART": "false"
+      },
+      "includeTools": ["search", "timeline", "get_observations"],
+      "exposure": "direct",
+      "startupTimeoutMs": 10000
+    }
+  }
+}
+```
+
+对于以自定义 `CLAUDE_MEM_DATA_DIR` 或 `CLAUDE_MEM_WORKER_PORT` 启动的 worker，请在条目的 `env` 中传入相同的值。本地 API token 留在 worker 的设置文件中。详情见 [worker 配置](/configuration)。
+
+## 验证召回
+
+1. 选一条已保存在测试项目中的非敏感观察记录。记下项目名与观察记录 ID。
+2. 在 OmO 中运行 `/mcp`，确认 `claude-mem` 已连接。让 OmO 对该 ID 与项目使用 Claude-Mem 的 `get_observations` 工具。
+3. 将工具结果与已知的观察记录比对。当你只知道一个主题时，先用项目名调用 `search` 发现内容，再用 `timeline` 与 `get_observations` 查看选中的匹配项。
+
+本地冒烟测试（smoke test）使用 Linux x86_64、OmO Native 5.1.69（Senpi 2026.11.10-2）、Claude-Mem 15.18.3、Node.js 24.22.1 与 Bun 1.4.4。OmO 的真实 MCP 客户端从一个独立的本地 worker 与测试数据库返回了一条已知观察记录。同一测试还检查了项目不匹配、worker 已停止以及移除 MCP 条目三种情形。一个回环模型夹具（fixture）请求了该工具并检查其响应，全程无需托管提供商账户。交互式 TUI、Windows 与 macOS 均不在本次测试范围内。
+
+## 故障排查与断开
+
+- **服务器或工具缺失。** 检查 MCP 配置目录、脚本绝对路径，以及 `node` 是否在 OmO 所用的同一 PATH 上。重启会话后再查看 `/mcp`。
+- **worker 不可用。** 确认所配置的 worker 正在运行，且 MCP 条目使用了它的数据目录与端口。该条目把 worker 生命周期管理留给你既有的 Claude-Mem 设置。
+- **没有匹配的观察记录。** 检查项目名与数字形式的观察记录 ID。用一个保存了已知记录的测试项目来区分空结果与连接问题。
+
+断开时，只从 OmO 的配置中移除 `mcpServers.claude-mem` 并重启 OmO。worker 及其保存的观察记录仍可供你的其他客户端使用。
+
+参考 · [OmO Native 文档](https://omo.dev/docs) · [OmO Native 配置迁移](https://github.com/code-yeongyu/oh-my-openagent/blob/dev/docs/guide/migrating-from-opencode.md) · [Claude-Mem 记忆检索](/usage/search-tools)

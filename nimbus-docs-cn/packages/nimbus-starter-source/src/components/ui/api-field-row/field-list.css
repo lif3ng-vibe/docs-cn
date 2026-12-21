@@ -17,7 +17,7 @@
 /* Repeated field icons share paint here instead of repeating five SVG
    presentation attributes on every field and union preview in the HTML. */
 @layer base {
-  :where(.fl-anchor svg, .fl-expand-icon) {
+  :where(.fl-anchor svg) {
     fill: none;
     stroke: currentColor;
     stroke-width: 2;
@@ -36,8 +36,8 @@
 }
 .fl-title {
   font-size: 0.875rem;
-  font-weight: 400;
-  color: var(--color-muted-foreground);
+  font-weight: 550;
+  color: var(--color-foreground);
   display: flex;
   align-items: center;
   gap: 6px;
@@ -45,9 +45,7 @@
 .fl-badge {
   font-family: var(--font-mono, ui-monospace, monospace);
   font-size: 0.6875rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-weight: 500;
   color: var(--color-muted-foreground);
 }
 
@@ -62,7 +60,7 @@
 .fl-item {
   padding: 8px 0;
   border-top: 1px solid color-mix(in oklab, var(--color-border) 40%, transparent);
-  scroll-margin-top: 6rem;
+  scroll-margin-top: calc(var(--nb-header-height) + 2.5rem);
 }
 .fl-item:first-child {
   border-top: none;
@@ -92,14 +90,22 @@
   border: 1px solid var(--color-border);
   color: var(--color-muted-foreground);
   opacity: 0;
-  transition: opacity 0.1s ease, color 0.1s ease;
+  transition: opacity 0.1s ease;
 }
 .fl-anchor svg {
   width: 12px;
   height: 12px;
 }
-.fl-item:hover > .fl-row > .fl-anchor {
-  opacity: 1;
+@media (hover: hover) {
+  .fl-item:hover > .fl-row > .fl-anchor {
+    opacity: 1;
+  }
+}
+/* On touch, a hidden anchor mustn't catch taps in the gutter. */
+@media (hover: none) {
+  .fl-anchor {
+    pointer-events: none;
+  }
 }
 .fl-anchor:hover {
   color: var(--color-foreground);
@@ -109,10 +115,11 @@
   outline: 2px solid var(--color-info);
   outline-offset: 1px;
 }
-@media (hover: none) {
-  .fl-anchor {
-    opacity: 1;
-  }
+/* The linked field shows its anchor; on touch, so does a tapped name. */
+.fl-item:target > .fl-row > .fl-anchor,
+.fl-item[data-anchor-shown] > .fl-row > .fl-anchor {
+  opacity: 1;
+  pointer-events: auto;
 }
 
 /* ---- Body (flex: 1) ---- */
@@ -130,9 +137,12 @@
   line-height: 1.5rem;
 }
 .fl-name {
+  min-width: 0;
   font-size: 0.875rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--color-foreground);
+  /* A long name wraps instead of widening the page. */
+  overflow-wrap: anywhere;
 }
 .fl-name--deprecated {
   color: var(--color-muted-foreground);
@@ -168,23 +178,22 @@
   text-underline-offset: 2px;
 }
 .fl-variant-link {
-  font-weight: 600;
+  font-weight: 500;
 }
 .fl-nullable {
   font-size: 0.8125rem;
   color: var(--color-muted-foreground);
 }
+.fl-sig-tail {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  white-space: nowrap;
+}
 .fl-required {
   font-size: 0.875rem;
   font-weight: 500;
-  color: oklch(0.58 0.22 22);
-}
-[data-mode="dark"] .fl-required {
-  color: oklch(0.7 0.2 22);
-}
-.fl-preview {
-  font-size: 0.8125rem;
-  color: var(--color-muted-foreground);
+  color: var(--color-danger);
 }
 
 /* ---- Description ---- */
@@ -193,6 +202,8 @@
   font-size: 0.875rem;
   color: color-mix(in oklab, var(--color-foreground) 45%, var(--color-muted-foreground));
   line-height: 1.5rem;
+  /* A long token, such as inline code, wraps instead of widening the page. */
+  overflow-wrap: anywhere;
 }
 .fl-desc > :first-child { margin-top: 0; }
 .fl-desc > :last-child { margin-bottom: 0; }
@@ -220,44 +231,114 @@
 .fl-constraint-value {
   font-family: var(--font-mono, ui-monospace, monospace);
   color: var(--color-foreground);
+  /* Unbroken tokens (base64, long IDs) wrap instead of widening the page. */
+  overflow-wrap: anywhere;
 }
 
 /* ---- Nesting ---- */
 .fl-expandable {
   margin-top: 6px;
 }
-.fl-expand-trigger {
-  cursor: pointer;
-  list-style: none;
+/* Fold toggle, after code folding. Closed: "{ 4 properties }" on a faint fill,
+   like an editor's folded block. Open: the title keeps only "{", and "}"
+   closes the block under the children. The toggle is the row's <summary>, so
+   it works without JavaScript. `.fl-count-spacer` is an invisible copy on the
+   signature line that holds the toggle's place there (see below), so the two
+   share a box. */
+.fl-count,
+.fl-count-spacer {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  font-size: 0.75rem;
-  font-weight: 500;
+  gap: 0.25em;
+  border-radius: 0.25rem;
+  background: color-mix(in oklab, var(--color-foreground) 6%, transparent);
+  padding: 0 0.25rem;
+  font-size: 0.8125rem;
+  /* The signature line's, which the <summary> sits outside of. */
+  line-height: 1.5rem;
   color: var(--color-muted-foreground);
-  padding: 2px 0;
-  transition: color 0.1s ease;
 }
-.fl-expand-trigger::-webkit-details-marker { display: none; }
-.fl-expand-trigger:hover { color: var(--color-foreground); }
-.fl-expand-icon {
-  width: var(--fl-icon);
-  height: var(--fl-icon);
+.fl-count {
+  cursor: pointer;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .fl-expand-icon {
-    transition: transform 0.15s ease;
+.fl-count:hover {
+  background: color-mix(in oklab, var(--color-foreground) 10%, transparent);
+  color: var(--color-foreground);
+}
+.fl-count:focus-visible {
+  outline: 2px solid var(--color-info);
+  outline-offset: 1px;
+}
+/* Safari before 18.4 draws its marker even on a flex <summary>. */
+.fl-count::-webkit-details-marker {
+  display: none;
+}
+.fl-expandable[open] > .fl-count {
+  background: none;
+}
+/* Open, the count leaves the screen; the toggle's aria-label still names it. */
+.fl-expandable[open] > .fl-count .fl-count-text,
+.fl-body:has(> .fl-expandable[open]) > .fl-sig .fl-count-spacer .fl-count-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.fl-expandable[open] > .fl-count .fl-count-brace:last-child,
+.fl-body:has(> .fl-expandable[open]) > .fl-sig .fl-count-spacer .fl-count-brace:last-child {
+  display: none;
+}
+/* The toggle sits over its spacer at the end of the signature line, wherever
+   the line wraps. Each row scopes the anchor name, so a toggle finds only its
+   own spacer, and the toggle stays visible although the spacer isn't. */
+@supports (anchor-scope: --fl-count) {
+  .fl-body {
+    position: relative;
+    anchor-scope: --fl-count;
+  }
+  .fl-count-spacer {
+    visibility: hidden;
+    anchor-name: --fl-count;
+  }
+  .fl-expandable > .fl-count {
+    position: absolute;
+    position-anchor: --fl-count;
+    top: anchor(top);
+    inset-inline-start: anchor(start);
+    position-visibility: always;
+  }
+  /* Closed, the details hold only the toggle, which is out of the flow. */
+  .fl-expandable:not([open]) {
+    margin-top: 0;
   }
 }
-details[open] > .fl-expand-trigger .fl-expand-icon {
-  transform: rotate(90deg);
+/* Without anchor positioning, the toggle stays where the <details> is, under
+   the description. */
+@supports not (anchor-scope: --fl-count) {
+  .fl-count-spacer {
+    display: none;
+  }
+}
+.fl-fold-close {
+  display: none;
+}
+.fl-expandable[open] > .fl-fold-close {
+  display: block;
+  margin-top: 4px;
+  /* Centres the glyph on the guide line; "}" ink centre sits 0.208em in. */
+  margin-inline-start: calc(var(--fl-guide) + 0.5px - 0.208em);
+  font-size: 0.8125rem;
+  line-height: 1.5rem;
+  color: var(--color-muted-foreground);
 }
 
 .fl-children {
   margin-top: 4px;
-  margin-left: var(--fl-guide);
-  padding-left: calc(var(--fl-indent) - var(--fl-guide));
-  border-left: 1px solid var(--color-border);
+  margin-inline-start: var(--fl-guide);
+  padding-inline-start: calc(var(--fl-indent) - var(--fl-guide));
+  border-inline-start: 1px solid var(--color-border);
 }
 .fl-children--union {
   border-style: dashed;
@@ -269,7 +350,12 @@ details[open] > .fl-expand-trigger .fl-expand-icon {
 }
 .fl-item--child .fl-name { font-size: 0.8125rem; }
 .fl-item--child .fl-type,
-.fl-item--child .fl-type-link { font-size: 0.75rem; }
+.fl-item--child .fl-type-link,
+.fl-item--child .fl-count,
+.fl-item--child .fl-count-spacer,
+.fl-item--child .fl-expandable[open] > .fl-fold-close {
+  font-size: 0.75rem;
+}
 .fl-item--child .fl-desc {
   font-size: 0.8125rem;
   line-height: 1.4;
@@ -288,7 +374,6 @@ details[open] > .fl-expand-trigger .fl-expand-icon {
   font-weight: 500;
   color: var(--color-muted-foreground);
   cursor: pointer;
-  transition: color 0.1s ease, background-color 0.1s ease;
 }
 .fl-toggle:hover {
   color: var(--color-foreground);

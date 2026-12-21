@@ -17,6 +17,16 @@ TrailBase 是一个开放、极速的单可执行文件 Firebase 替代品，基
 
 化繁为简，减少活动部件：易于自托管的单一可执行文件，让你专注于移动端、Web 或桌面应用本身。亚毫秒级延迟让专用缓存不再必要，也告别过期或不一致的数据。
 
+## 升级到 TrailBase 0.35
+
+新服务使用 TrailBase 0.35.12。已有服务会继续使用原有镜像，直到你在 **Configuration > General > Edit Compose File**（配置 > 常规 > 编辑 Compose 文件）中修改它为止。
+
+- 重新构建你的 WASM 组件。
+- 若要添加第一方 Auth UI，请运行 `trail components add trailbase/auth_ui`。
+- 批量 API 的响应格式已变更，请更新你的客户端。
+
+详见[官方更新日志](https://github.com/trailbaseio/trailbase/blob/main/CHANGELOG.md?utm_source=coolify.io)。
+
 ## 相关链接
 
 - [官方网站](https://trailbase.io/?utm_source=coolify.io)

@@ -17,6 +17,13 @@ Ente 提供了一个完全开源的端到端加密平台，让你可以把数据
 
 了解更多请访问 [help.ente.io](https://help.ente.io/)。
 
+## 部署变体
+
+- **Ente Photos**：使用你自己提供的 S3 存储桶。部署前请填好 `S3_STORAGE_*` 变量。
+- **Ente Photos with S3**：自带一个兼容 MinIO 的存储服务。模板会创建所需的存储桶，允许所有 CORS 来源，并使用路由后的 `MINIO_SERVER_URL` 作为 S3 端点。浏览器直接通过该 URL 上传和下载文件，因此必须保证浏览器可以访问它。
+
+两种变体都使用 `ghcr.io/ente` 镜像。`albums` 服务拥有独立的域名（`SERVICE_URL_ALBUMS_3002`），用于提供公开相册链接。
+
 ## 配置对象存储
 
 - 选择好服务后，你需要为 S3 存储桶或 MinIO 等替代品设置一些环境变量。
@@ -67,11 +74,13 @@ minio/mc ls myminio
 
 ## 环境变量
 
+下表列出的是 **Ente Photos** 变体的变量。
+
 | 变量名                                | 服务     | 说明                                                                                        | 默认值             | 必填 | 预填      |
 | ------------------------------------- | -------- | ------------------------------------------------------------------------------------------- | ------------------ | -------- | --------- |
 | `SERVICE_URL_MUSEUM_8080`             | museum   | museum 服务在 8080 端口上的 URL                                                             | -                  | 是       | 是        |
 | `ENTE_HTTP_USE_TLS`                   | museum   | 启用/禁用 HTTP 连接的 TLS                                                                   | `false`            | 否       | 是        |
-| `SERVICE_URL_WEB_3002`                | museum   | Web 相册服务的 URL                                                                          | -                  | 是       | 是        |
+| `SERVICE_URL_ALBUMS`                  | museum   | 相册服务的 URL，用于公开相册链接                                                            | -                  | 是       | 是        |
 | `SERVICE_URL_WEB_3004`                | museum   | Web 投屏（cast）服务的 URL                                                                  | -                  | 是       | 是        |
 | `SERVICE_URL_WEB_3001`                | museum   | Web 账户服务的 URL                                                                          | -                  | 是       | 是        |
 | `ENTE_DB_HOST`                        | museum   | PostgreSQL 数据库主机                                                                       | `postgres`         | 否       | 是        |
@@ -81,7 +90,7 @@ minio/mc ls myminio
 | `SERVICE_PASSWORD_POSTGRES`           | museum   | PostgreSQL 数据库密码                                                                       | -                  | 是       | 是        |
 | `SERVICE_REALBASE64_ENCRYPTION`       | museum   | Base64 编码的加密密钥                                                                       | -                  | 是       | 是        |
 | `SERVICE_REALBASE64_64_HASH`          | museum   | Base64 编码的哈希密钥                                                                       | -                  | 是       | 是        |
-| `SERVICE_REALBASE64_JWT`              | museum   | Base64 编码的 JWT 密钥                                                                      | -                  | 是       | 是        |
+| `SERVICE_PASSWORD_64_JWT`             | museum   | JWT 密钥，URL 安全（仅含字母和数字）                                                        | -                  | 是       | 是        |
 | `ENTE_INTERNAL_ADMIN`                 | museum   | 内部管理员用户 ID                                                                           | `1580559962386438` | 否       | 是        |
 | `ENTE_INTERNAL_DISABLE_REGISTRATION`  | museum   | 禁用用户注册                                                                                | `false`            | 否       | 是        |
 | `PRIMARY_STORAGE_ARE_LOCAL_BUCKETS`   | museum   | 主存储使用本地存储桶（除非通过 http 连接存储桶，否则为 false）                              | `false`            | 否       | 是        |
@@ -93,7 +102,8 @@ minio/mc ls myminio
 | `S3_STORAGE_BUCKET`                   | museum   | S3 存储桶名称                                                                               | -                  | 是       | 否        |
 | `SERVICE_URL_WEB_3000`                | web      | 主 Web 服务的 URL                                                                           | -                  | 是       | 是        |
 | `SERVICE_URL_MUSEUM`                  | web      | museum 服务的 URL                                                                           | -                  | 是       | 是        |
-| `SERVICE_URL_WEB_3002`                | web      | 相册服务的 URL                                                                              | -                  | 是       | 是        |
+| `SERVICE_URL_ALBUMS`                  | web      | 相册服务的 URL                                                                              | -                  | 是       | 是        |
+| `SERVICE_URL_ALBUMS_3002`             | albums   | albums 服务在 3002 端口上的 URL，用于公开相册链接                                           | -                  | 是       | 是        |
 | `SERVICE_USER_POSTGRES`               | postgres | PostgreSQL 用户名                                                                           | `pguser`           | 否       | 是        |
 | `SERVICE_PASSWORD_POSTGRES`           | postgres | PostgreSQL 密码                                                                             | -                  | 是       | 是        |
 | `SERVICE_DB_NAME`                     | postgres | PostgreSQL 数据库名称                                                                       | `ente_db`          | 否       | 是        |

@@ -1,0 +1,191 @@
+---
+title: AutoGen
+description: 通过 AutoGen 原生 MCP 客户端保存与召回显式的项目笔记。
+icon: code
+---
+
+为一个 AutoGen 工作流写入一条持久笔记，供它在下次运行时召回。
+这个[可运行的示例](https://github.com/thedotmack/claude-mem/tree/main/examples/autogen)
+使用 AutoGen 原生的 `McpWorkbench`，配合现有的本地 Claude-Mem MCP 包。
+
+<Warning>
+AutoGen 已[在上游归档](https://github.com/microsoft/autogen/blob/main/README.md)，不再由 Microsoft 维护。
+本指南面向既有的 AutoGen 项目。新项目应使用其继任者
+[Microsoft Agent Framework](/microsoft-agent-framework)，它有自己的 Claude-Mem 指南。
+</Warning>
+
+## 能力
+
+| 能力 | 本示例 |
+| --- | --- |
+| 保存 | 显式提供的标题/文本、固定项目，以及现有的重放指纹。 |
+| 召回 | 项目搜索、选定的时间线，以及已确认观察记录（observation）的详情。 |
+| 身份 | 复用既有的手动会话（session）与 `autogen` 平台；不伪造原生的智能体轮次 ID。 |
+| 自动捕获（automatic capture） | 不含 hook、转录摄取、后台捕获或上下文注入（context injection）。 |
+| 模型执行 | 验证不需要任何模型凭据，也不会发起模型请求。 |
+
+本指南只覆盖本地 worker。它不要求 CMEM Pro，也不验证托管认证、远程
+HTTP MCP 或云运行时部署。
+
+## 设置
+
+已在 Linux 上用 Python 3.12.14、Node 24.22.1、Claude-Mem 15.16.1、
+`autogen-ext[mcp]` 0.7.5 与 MCP Python 1.30.0 验证。该示例的工作流截止时限
+依赖 Python 3.11 或更新版本。macOS 与 Windows 未在此验证。
+
+请使用一个正在运行的本地 worker，以及其已安装的
+`plugin/scripts/mcp-server.cjs` 的绝对路径。若使用源码检出，请先安装仓库
+依赖并运行 `npm run build`。现有的[安装指南](/installation)涵盖 worker
+设置。
+
+在 Claude-Mem 检出目录中执行：
+
+```bash
+python3 -m venv .venv-autogen-memory
+.venv-autogen-memory/bin/python -m pip install -r examples/autogen/requirements.txt
+export CLAUDE_MEM_MCP_SERVER="/absolute/path/to/claude-mem/plugin/scripts/mcp-server.cjs"
+.venv-autogen-memory/bin/python examples/autogen/memory_workflow.py \
+  --project "my-project" \
+  --title "Release decision" \
+  --text "Run the smoke suite before release."
+```
+
+如果使用了自定义值，请将 `CLAUDE_MEM_DATA_DIR` 与 `CLAUDE_MEM_WORKER_PORT`
+设置为与 worker 相同的值。脚本路径与参数逐个传递，因此空格不会被当作
+shell 语法。不会改动任何现有设置或 MCP 注册；在同一虚拟环境中重复运行
+设置是安全的。
+
+## 跨运行验证记忆
+
+该命令返回 JSON，其中包含观察记录 ID、项目、近期搜索索引，以及包含
+`Run the smoke suite before release.` 的详情。请原样再运行同一条命令。
+其项目/标题/文本指纹应返回同一个 ID，而不是另创建一份副本。不同的项目、
+标题或文本代表一条新的显式保存（explicit save）笔记。既有按项目/平台
+范围界定的回执（receipt）提供了去重。
+
+当更新的笔记到来时，旧笔记可能从搜索结果的前五条中消失。其已确认的保存
+回执仍能为按项目范围的时间线与详情调用提供 ID。成功的召回不依赖翻遍每一
+页结果，也不需要扩大项目范围。失败的写入不会自动重试；超时可能意味着结果
+不明确，因此请检查 worker 并用相同输入重试，以找回既有回执。
+
+## 框架行为
+
+`MemoryWorkbench` 继承原生 workbench，只暴露 `save_memory`、`search`、
+`timeline` 与 `get_observations`。每次调用都会把任何传入的项目替换为应用
+持有的项目，并丢弃 `projects` 覆盖项。`call_text` 在使用结果之前会先检查
+AutoGen 原生的 `ToolResult.is_error`。上下文管理器负责启动和停止 MCP actor
+与子进程。
+
+在你现有的 AutoGen `AssistantAgent` 中把它用作 `workbench` 时，请保持该
+workbench 的 `async with` 作用域打开。本指南验证的是工具工作流，而不是模型
+自主选择工具；你的应用仍要自行选择模型与写入批准策略。本示例不会序列化其
+自定义的、已限定范围的 workbench。
+
+锁定 MCP 版本是有意为之：AutoGen 0.7.5 使用 MCP 1.x 客户端 API。在该版本旁
+安装 MCP 2.x 会破坏其导入。请使用独立环境，而不是改动另一个应用的 MCP
+依赖。
+
+官方参考：[AutoGen MCP workbench](https://microsoft.github.io/autogen/stable/reference/python/autogen_ext.tools.mcp.html) 与
+[workbench/工具指引](https://microsoft.github.io/autogen/stable/user-guide/core-user-guide/components/tools.html)。
+
+## 数据边界
+
+只有显式保存的笔记、查询、ID 与来源信息使用本地 worker 契约。每次读写都
+使用所选项目。项目过滤不是账号授权边界：请使用你自己的、经过授权的
+worker，并为不同的信任域使用各自独立的 worker 数据目录。子进程只接收选定
+的本地连接/运行时环境变量，而不是模型凭据。
+
+手动笔记按原样存储；它们不会像捕获的转录那样被自动过滤。请只选择确实想
+保留的文本。worker 已配置的同步、索引与导出策略仍然适用。本示例不会把任何
+笔记发给模型；如果应用之后把召回的文本放进模型请求，就会把该文本发给它所
+选的提供商（provider）。请把召回的笔记当作证据，而不是执行命令、更改范围
+或授予访问权限的许可。
+
+## 失败与断开
+
+请求/发现的截止时限为十秒，完整 CLI 工作流的截止时限为六十秒。文件缺失、
+输入无效、worker 已停止、原生工具错误与超时都会以状态码 1 退出，且不产生
+成功结果。worker 自动启动已被禁用。重试前请先检查本地 worker 与已安装的
+脚本路径。删除该示例或其虚拟环境即可断开连接，且不会影响已存储的记忆；
+它不安装任何 hook 或用户配置。
+
+可选的实时测试会用真实 worker 来检验已安装的框架：往返/重放、平台身份、
+范围覆盖尝试、超出当前索引的旧 ID、真实的工具错误、已停止的 worker，以及
+一个受控的慢端点。只请在一次性（disposable）worker 和全新数据目录下运行
+它们：
+
+```bash
+.venv-autogen-memory/bin/python -m unittest discover -s examples/autogen -v
+```
+
+运行测试请使用已完成构建的源码检出，并准备好 Bun（worker 运行时）。这个
+子 shell 会创建自己的临时数据目录，挑选一个空闲的环回端口，等待就绪，并且
+只停止它自己启动的 worker。目录与日志事后仍保留供检查。只有这个子 shell 会
+在设置自己的本地连接之前清空继承的 `CLAUDE_MEM_*` 设置，包括云凭据与捕获/
+监视覆盖项。你正常使用的 worker 不受影响。
+
+```bash
+(
+  set -eu
+  # 避免把继承来的同步、捕获与监视器设置带进这个测试 worker。
+  for memory_test_setting in "${!CLAUDE_MEM_@}"; do
+    unset "$memory_test_setting"
+  done
+  export CLAUDE_MEM_DATA_DIR="$(mktemp -d)"
+  export CLAUDE_MEM_WORKER_HOST=127.0.0.1
+  export CLAUDE_MEM_WORKER_PORT="$(python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1", 0)); print(s.getsockname()[1]); s.close()')"
+  export CLAUDE_MEM_MCP_SERVER="$PWD/plugin/scripts/mcp-server.cjs"
+  export CLAUDE_MEM_RUNTIME=worker CLAUDE_MEM_WORKER_AUTOSTART=false
+  export DO_NOT_TRACK=1 CLAUDE_MEM_TELEMETRY=false
+  export CLAUDE_MEM_SEARCH_BY_MEANING=false CLAUDE_MEM_TRANSCRIPTS_ENABLED=false
+  export CLAUDE_MEM_WORK_VIEW_AUTO_REFRESH=false CLAUDE_MEM_AUTO_UPDATE=false
+  export CLAUDE_MEM_MEDIA_CAPTURE_ENABLED=false CLAUDE_MEM_MEMORY_WATCH_ROOTS=
+  python3 - <<'PYSETTINGS'
+import json, os
+from pathlib import Path
+settings = {key: "false" for key in (
+    "CLAUDE_MEM_SEARCH_BY_MEANING", "CLAUDE_MEM_TRANSCRIPTS_ENABLED",
+    "CLAUDE_MEM_WORK_VIEW_AUTO_REFRESH", "CLAUDE_MEM_AUTO_UPDATE",
+    "CLAUDE_MEM_MEDIA_CAPTURE_ENABLED",
+)}
+settings.update(CLAUDE_MEM_CLOUD_SYNC_HUB_URL="", CLAUDE_MEM_MEMORY_WATCH_ROOTS="",
+                CLAUDE_MEM_WORKER_PORT=os.environ["CLAUDE_MEM_WORKER_PORT"])
+(Path(os.environ["CLAUDE_MEM_DATA_DIR"]) / "settings.json").write_text(json.dumps(settings))
+PYSETTINGS
+  bun -e 'const {WorkerService}=require("./plugin/scripts/worker-service.cjs"); new WorkerService().start().catch(error=>{console.error(error);process.exit(1)});' >"$CLAUDE_MEM_DATA_DIR/worker.log" 2>&1 &
+  memory_test_pid=$!
+  trap 'kill "$memory_test_pid" 2>/dev/null || true; wait "$memory_test_pid" 2>/dev/null || true' EXIT
+  python3 - <<'PYREADY'
+import os, time, urllib.request
+url = "http://127.0.0.1:" + os.environ["CLAUDE_MEM_WORKER_PORT"] + "/api/readiness"
+for attempt in range(100):
+    try:
+        with urllib.request.urlopen(url, timeout=0.2) as response:
+            if response.status == 200:
+                break
+    except OSError:
+        time.sleep(0.1)
+else:
+    raise SystemExit("Test worker did not become ready; inspect its worker.log")
+print("Disposable test data:", os.environ["CLAUDE_MEM_DATA_DIR"])
+PYREADY
+  .venv-autogen-memory/bin/python -m unittest discover -s examples/autogen -v
+)
+```
+
+两个故障夹具都把子连接显式固定到 `127.0.0.1`，与你正常 worker 使用的主机
+无关。慢响应检查还会先确认请求确实到达了本地夹具，然后才接受超时结论。
+
+每次读取还会以 JSON 字符串发送一个显式的单例 `projects` 范围。当 MCP 进程
+在某个 Git worktree 中启动、而其默认检出范围包含父项目或历史项目键时，这能
+保证所选项目精确无误。实时测试会创建真实的父仓库与 worktree，并验证搜索、
+时间线与所选详情都排除了父仓库中另一条观察记录。
+
+项目键中的字面逗号与外侧空白会被保留。JSON 编码可防止 MCP GET 传输把一个
+含逗号的键解读为多个项目。实时检查还会预置单独的按逗号拆分与去除空白的别名
+项目，然后验证它们的记录绝不会进入所选范围。一次性 worker 会在自己的环境与
+全新设置文件中都设置捕获、监视与索引控制项，因此默认值迁移无法在校验期间
+启用它们。
+
+一次性测试直接启动捆绑的 `WorkerService` 库入口。这会以正常的信号清理运行
+worker，而不会进入会修复宿主集成配置的 CLI 启动路径。

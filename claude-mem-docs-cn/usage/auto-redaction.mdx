@@ -9,7 +9,7 @@ claude-mem 支持在观察记录和会话摘要存入之前，自动检测并脱
 
 ## 工作机制
 
-启用后，脱敏与 `<private>` 标签剥离在同一个处理点执行，因此一次覆盖所有捕获路径：工具的输入与输出、你的 prompt（包括存储的 prompt 历史），以及用于生成摘要的 assistant 最后一条消息。[托管服务](/hosted-server)在存储事件之前，也会对事件体中的每个文本值先做脱敏；worker 与 hook 的日志在写入工具行（例如一条 `Bash` 命令）时同样先脱敏。内容会按一组精选的高置信度秘密模式扫描，命中处就地替换为自闭合的 `<redacted type='...'/>` 占位符，并保留周边上下文，因此检索质量和观察记录质量都不受影响。
+启用后，脱敏与 `<private>` 标签剥离在同一个处理点执行，因此一次覆盖所有捕获路径：工具的输入与输出、你的 prompt（包括存储的 prompt 历史），以及用于生成摘要的 assistant 最后一条消息。[托管服务](/hosted-server)在存储事件之前，也会对事件体中的每个文本值先做脱敏；worker 与 hook 的日志在写入工具行（例如一条 `Bash` 命令）时同样先脱敏。手动保存的笔记（`save_memory`）也以同样方式覆盖：笔记正文、显式指定的标题以及元数据值都会在存储前脱敏，因此已存笔记下游的每条同步渠道都只会看到清洗后的副本。这条路径上有两处不做脱敏：回放标识（replay-identity）元数据键（`sourceFingerprint`、`platformSource`）——去重依赖它们的值——以及项目名，后者是调用方选定的路由键。一个例外：server 运行时的会话与事件**元数据**（例如会话元数据中的开场 `prompt`）只有在字符串含有标签时才做标签剥离，因此不会对其运行脱敏。内容会按一组精选的高置信度秘密模式扫描，命中处就地替换为自闭合的 `<redacted type='...'/>` 占位符，并保留周边上下文，因此检索质量和观察记录质量都不受影响。
 
 ```
 Before:  curl -H "Authorization: Bearer sk-abc123def456..." …
@@ -28,23 +28,74 @@ After:   curl -H "Authorization: Bearer <redacted type='openai_key'/>" …
 }
 ```
 
-这样就够了，11 个内置模式随即生效。
+这样就够了，42 个内置模式随即生效。再加上 `"CLAUDE_MEM_REDACT_GENERIC_ENABLED": "true"`，可同时开启 4 个[通用模式](#通用模式)。
 
 ## 内置模式
 
 | 名称 | 命中内容 |
 |---|---|
-| `aws_access_key` | `AKIA…`（后接 16 位字母数字） |
-| `aws_secret_key` | 40 位 base64 字符串，锚定于 `AWS_SECRET_ACCESS_KEY=…`（shell / yaml 风格——见[局限](#局限)） |
-| `github_pat` | `ghp_…`、`ghs_…`、`github_pat_…` |
+| `aws_access_key` | `AKIA…` 及临时 `ASIA…` 密钥 ID（后接 16 位字母数字） |
+| `aws_secret_key` | 40 位 base64 字符串，锚定于任意大小写的 `AWS_SECRET_ACCESS_KEY=…`（如 `~/.aws/credentials` 中），或 JSON `"SecretAccessKey": "…"`（`aws sts` 输出） |
+| `aws_session_token` | 100+ 位 base64 字符串，锚定于 `AWS_SESSION_TOKEN=…`、`aws_session_token = …` 或 JSON `"SessionToken": "…"`（临时 STS/SSO 凭证） |
+| `github_pat` | `ghp_…`、`gho_…`、`ghu_…`、`ghs_…`、`ghr_…`、`github_pat_…` |
 | `openai_key` | `sk-…`（≥20 个字符） |
 | `anthropic_key` | `sk-ant-…`（≥20 个字符） |
-| `slack_token` | `xoxb-…`、`xoxp-…`、`xoxa-…`、`xoxr-…`、`xoxs-…` |
+| `slack_token` | `xoxb-…`、`xoxp-…`、`xoxa-…`、`xoxr-…`、`xoxs-…`、`xoxe-…`（刷新 token）、`xapp-…`（应用级） |
 | `jwt` | `eyJ…[.]eyJ…[.]…` 三段式 token |
-| `private_key_pem` | `-----BEGIN [RSA|DSA|EC|OPENSSH|PGP|]PRIVATE KEY-----` 块 |
-| `stripe_key` | `sk_live_…`、`pk_live_…`、`rk_test_…` |
+| `private_key_pem` | `-----BEGIN [RSA\|DSA\|EC\|OPENSSH\|PGP\|ENCRYPTED\|]PRIVATE KEY[ BLOCK]-----` 块 |
+| `stripe_key` | `sk_live_…`、`pk_live_…`、`rk_test_…`、`whsec_…` |
 | `google_api_key` | `AIza…`（后接 35 个字符） |
+| `google_oauth_token` | `ya29.…` Google OAuth 访问 token，包括 `ya29.c.…` metadata-server 形式（后接 ≥20 个字符） |
+| `gitlab_token` | `glpat-…`、`gldt-…` 与 `glrt-…`——GitLab 个人、项目、群组、部署与 runner 访问 token（≥20 个字符，含可路由的 `.` 分段） |
+| `huggingface_token` | `hf_…` Hugging Face 访问 token |
+| `npm_token` | `npm_…` npm 访问 token（后接 36 位字母数字） |
+| `docker_pat` | `dckr_pat_…` Docker Hub 个人访问 token（后接 ≥27 个字符） |
+| `linear_key` | `lin_api_…` Linear 个人 API 密钥（后接 40 位字母数字） |
+| `notion_token` | `ntn_…` Notion 集成 token（后接 46 位字母数字）及旧式 `secret_…` 形式（43 个字符） |
+| `sendgrid_key` | `SG.…` SendGrid API 密钥（`SG.` + 22 + `.` + 43 个字符） |
+| `digitalocean_token` | `dop_v1_…`、`doo_v1_…`、`dor_v1_…`——DigitalOcean 个人访问、OAuth 与刷新 token（64 位十六进制字符） |
+| `shopify_token` | `shpat_…`、`shpca_…`、`shppa_…`、`shpss_…`——Shopify 访问 token 与共享密钥（32 位十六进制字符） |
+| `pypi_token` | `pypi-AgE…` PyPI API token（后接 ≥50 个字符） |
+| `databricks_token` | `dapi…` Databricks 个人访问 token（32 位十六进制字符，可选 `-<digit>` 后缀） |
+| `vault_token` | `hvs.…` HashiCorp Vault 服务 token（后接 90-120 个字符）与 `hvb.…` 批量 token（后接 138-300 个字符） |
+| `nvidia_nim_key` | `nvapi-…` 来自 build.nvidia.com 的 NVIDIA NIM 密钥（后接 ≥32 个字符） |
+| `runcrate_key` | `rc_live_…` Runcrate 密钥（后接 ≥24 个字符） |
+| `groq_key` | `gsk_…` Groq API 密钥（后接 52 位字母数字） |
+| `xai_key` | `xai-…` xAI API 密钥（后接 80 个字符） |
+| `perplexity_key` | `pplx-…` Perplexity API 密钥（后接 48 位字母数字） |
+| `supabase_token` | `sbp_…` Supabase 个人访问 token（40 位十六进制字符） |
+| `sentry_token` | `sntryu_…` Sentry 个人认证 token（64 位十六进制字符）与 `sntrys_…` 组织认证 token |
+| `grafana_token` | `glsa_…` Grafana 服务账号 token（32 个字符 + `_` + 8 位十六进制校验和）与 `glc_…` Grafana Cloud token |
+| `postman_key` | `PMAK-…` Postman API 密钥（24 位十六进制 + `-` + 34 位十六进制） |
+| `pulumi_token` | `pul-…` Pulumi 访问 token（40 位十六进制字符） |
+| `doppler_token` | `dp.pt.…` Doppler 个人 token（后接 43 位字母数字） |
+| `heroku_key` | `HRKU-AA…` Heroku API 密钥（后接 58 个字符） |
+| `atlassian_token` | `ATATT3…` 用于 Jira、Confluence 与 Bitbucket 的 Atlassian API token（后接 186 个字符）。以 base64 编码放进 `Authorization: Basic` 头发送的 token 会隐藏前缀，此时只有通用 `basic_auth` 模式（`CLAUDE_MEM_REDACT_GENERIC_ENABLED`）能命中 |
+| `slack_webhook` | Slack incoming webhook URL 中的秘密（`hooks.slack.com/services/T…/B…/…`，含 workflow 与 trigger URL）；主机名与各 ID 保留 |
+| `discord_webhook` | Discord webhook URL 中的 token（`discord.com/api/webhooks/<id>/<token>`，`discordapp.com` 同样适用）；主机名与 ID 保留 |
 | `claude_mem_key` | claude-mem 自有的服务器 API 密钥（`cmem_…`）与 cmem.ai Pro 记忆密钥（`cm_pro_…`） |
+| `cookie_header` | `Cookie:` 或 `Set-Cookie:` 头的值，无论 cookie 叫什么名字（`curl -v` 输出、代理日志、JSON header 对象）；头名称保留 |
+| `url_credentials` | `scheme://user:password@host` 形式 URL 中的密码（数据库 URL、`git remote -v`）；scheme、用户名与主机名保留 |
+
+## 通用模式
+
+不带厂商前缀的凭证（数据库密码、内部 token）需要依据键名做置信度较低的匹配。以下四个模式默认关闭，需自行开启：
+
+```json
+{
+  "CLAUDE_MEM_REDACT_ENABLED": "true",
+  "CLAUDE_MEM_REDACT_GENERIC_ENABLED": "true"
+}
+```
+
+| 名称 | 命中内容 |
+|---|---|
+| `generic_password` | 赋给 `password` / `passwd` 键或 `*_PWD` 键的值（`DB_PASSWORD=…`、`MYSQL_PWD=…`），shell、yaml 或 JSON 风格均可 |
+| `generic_token` | 赋给 `*_TOKEN` / `*_SECRET` / `*_API_KEY` 键的值（如 `AUTH_TOKEN=…`、`"client_secret": "…"`），以及配置类位置中赋给裸 `token` / `secret` / `api_key` 键的值：带引号的 JSON 键（`"secret": "…"`）、环境变量或查询参数赋值（`api_key=…`、`?token=…`）、CLI 旗标（含带前缀的形式：`--token=…`、`--api-key …`、`--auth-token …`、`--client-secret=…`）、yaml 行（`token: …`）。`const token = getToken();` 这类源代码保持原样 |
+| `bearer_token` | `Authorization: Bearer …` 或 `Proxy-Authorization: Bearer …` 之后的值 |
+| `basic_auth` | `Authorization: Basic …` 或 `Proxy-Authorization: Basic …` 之后的凭证（`user:password` 的 base64） |
+
+它们的执行顺序在**所有厂商模式之后**，因此具有厂商形态的值（`sk-…` 密钥、JWT 等）会保留其专属标记。为避免误报，只有当值不少于 8 个字符、至少含一个字母、且完全由秘密典型字符构成时才会命中——因此 `max_tokens=4096`、短 PIN、纯数字值以及 `PWD` / `OLDPWD` 这类工作目录变量都保持原样。在 server 运行时的事件体中，凭证名称键（`client_secret`、`db_password`、`MYSQL_PWD`、`token` 等）下的字符串值会整体脱敏。与其他内置模式一样，每一个都可以按名称禁用。
 
 ## 禁用单个内置模式
 
@@ -82,10 +133,10 @@ CSV 格式。其余内置模式保持生效。
 
 ## 局限
 
-- **超大字段按整段失败处理**：单个字段超过约 100 万字符（UTF-16 code unit）时，不会不经扫描就存入，而是整段替换为 `<redacted type='oversize'/>`，并记录一条警告。命中次数没有上限：每一处命中都会被脱敏。
-- **`aws_secret_key` 的形态限制**：lookbehind 只锚定 `KEY=val`（shell）与 `KEY: val`（yaml）两种写法。JSON 风格的 `"AWS_SECRET_ACCESS_KEY": "value"` **不会**被命中，因为 lookbehind 要求键名后面紧跟 `=` 或 `:`。如果你常用 JSON 配置，请为它单独写一个自定义模式。
+- **超大字段按整段失败处理**：单个字段超过约 100 万字符（UTF-16 code unit）时，不会不经扫描就存入，而是整段替换为 `<redacted type='oversize'/>`，并记录一条警告。命中次数没有上限：每一处命中都会被脱敏。手动保存的笔记是这条替换规则的例外：其正文会被显式报错拒收（不存储任何内容），而不是被静默替换为标记并报告为已保存——请缩短正文或关闭脱敏。手动笔记中超长的显式标题或元数据值仍会变成标记。
 - **覆盖缺口**：内置模式不覆盖 Azure / GCP 服务账号 JSON / IBM Cloud / 私有 IDC 的 token——这些请用自定义模式。
-- **settings.json 读取失败**：如果文件解析失败（例如手动改坏之后）而脱敏处于开启状态，claude-mem 仍会继续脱敏——沿用最后成功加载的配置或内置模式，并记录一条警告，不会回退到默认的关闭状态。要修改配置，请修复该文件；或在环境变量中设置 `CLAUDE_MEM_REDACT_ENABLED=false` 来关闭脱敏。
+- **结构化值中的通用模式配对**：对凭证名称的键（`db_password`、`Authorization` 等），通用模式会把标量值整体命中。这类键下的数组项，以及内置模式已命中的字符串，不会再与其键配对交给通用模式——内置模式仍会扫描每个字符串，cookie 值则始终整体替换。
+- **settings.json 读取失败**：如果文件解析失败（例如手动改坏之后）而脱敏处于开启状态，claude-mem 仍会继续脱敏——沿用最后成功加载的配置或内置模式，并记录一条警告，不会回退到默认的关闭状态。要修改配置，请修复该文件；或在环境变量中设置 `CLAUDE_MEM_REDACT_ENABLED=false` 来关闭脱敏。设置修改通常在约 5 秒内生效（已加载的配置有缓存），因此关闭脱敏最多滞后这个时长——如果在已加载开启配置之后文件持续不可读，则无限期滞后。
 - **server-beta 范围**：在多租户的 `server-beta` 部署中，脱敏配置目前读取 worker 本地的 `~/.claude-mem/settings.json`，而不是租户级设置。团队部署请在 worker 层级配置脱敏。后续版本将改为读取租户级脱敏配置。
 - **破坏性**：这是破坏性替换，不是加密。被脱敏的字节无法恢复。如果需要可逆的保护，请用 `<private>` 标签，把秘密完全挡在对话之外。
 

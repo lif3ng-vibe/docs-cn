@@ -18,6 +18,42 @@ disabled: true
 
 </Callout>
 
+## 升级到 Huly v7
+
+从 Huly v6 迁移到 v7 会将数据从 MongoDB 迁移到 CockroachDB。在 Coolify 模板停用期间，请按照 [Huly 自托管说明](https://github.com/hcengineering/huly-selfhost#readme)使用一套独立的部署。
+
+<Callout type="warning">
+
+不要直接从 v6 升级到 v7。
+
+</Callout>
+
+请遵循[官方的 v6 迁移至 v7 流程](https://github.com/hcengineering/huly-selfhost/blob/main/MIGRATION.md#v07204)。对于由 Coolify 模板创建的 v6 部署：
+
+1. 使用 `hardcoreeng/tool:v0.6.504` 备份 v6。在服务器上，将备份容器运行在 Service 网络中，该网络以 Service UUID 命名。从 Service 的 **Environment Variables**（环境变量）中获取 `SERVICE_PASSWORD_SECRET`、`SERVICE_USER_MINIO` 和 `SERVICE_PASSWORD_MINIO`：
+
+   ```sh
+   docker run --rm -it \
+     --network SERVICE_UUID \
+     -e SERVER_SECRET="SERVICE_PASSWORD_SECRET" \
+     -e TRANSACTOR_URL="ws://transactor:3333" \
+     -e STORAGE_CONFIG="minio|minio?accessKey=SERVICE_USER_MINIO&secretKey=SERVICE_PASSWORD_MINIO" \
+     -e ACCOUNT_DB_URL="mongodb://mongodb:27017" \
+     -e ACCOUNTS_URL="http://account:3000" \
+     -e DB_URL="mongodb://mongodb:27017" \
+     -v /root/huly-backup:/backup \
+     hardcoreeng/tool:v0.6.504 \
+     -- bundle.js backup-all-to-dir /backup --internal true --blobLimit 4096
+   ```
+
+   将大写占位符替换为你的实际值。备份目录应保存在 v7 部署可以挂载的路径上。
+
+2. 按照 [Huly 自托管说明](https://github.com/hcengineering/huly-selfhost#readme)搭建一个由 CockroachDB 支撑的、独立且空的 Huly v7 部署。恢复到已包含数据的部署中可能会引发冲突。
+
+3. 使用 `hardcoreeng/tool:s0.7.251` 和 `bundle.js restore-from-v6-all /backup` 恢复备份，并挂载同一个备份目录。请使用上游流程中的恢复命令，并代入你 v7 部署的实际值。
+
+4. 在切换流量之前，确认用户能够登录，且其工作区和文件均完好。恢复操作不会改动 v6 数据，因此可以重复执行。在你验证恢复结果之前，请保留 v6 部署和备份。
+
 ## 相关链接
 
 - [官方网站](https://huly.io/)

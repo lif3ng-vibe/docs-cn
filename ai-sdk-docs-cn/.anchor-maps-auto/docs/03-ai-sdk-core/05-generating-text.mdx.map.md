@@ -5,16 +5,17 @@ Accessing response headers & body | 访问响应请求头与响应体 | 访问�
 `onEnd` callback | `onEnd` 回调 | onend-回调
 Lifecycle callbacks (experimental) | 生命周期回调（实验性） | 生命周期回调实验性
 `streamText` | `streamText` | streamtext
-`onError` callback | `onError` callback | onerror-callback
-`onChunk` callback | `onChunk` callback | onchunk-callback
-`onEnd` callback | `onEnd` callback | onend-callback
+`onError` callback | `onError` 回调 | onerror-回调
+`onChunk` callback | `onChunk` 回调 | onchunk-回调
+`onEnd` callback | `onEnd` 回调 | onend-回调
 Lifecycle callbacks (experimental) | 生命周期回调（实验性） | 生命周期回调实验性
-`stream` property | `stream` property | stream-property
-Stream transformation | Stream transformation | stream-transformation
-Smoothing streams | Smoothing streams | smoothing-streams
-Custom transformations | Custom transformations | custom-transformations
-Multiple transformations | Multiple transformations | multiple-transformations
-Sources | Sources | sources
-Examples | Examples | examples
+`stream` property | `stream` 属性 | stream-属性
+Stream transformation | 流式转换 | 流式转换
+Smoothing streams | 平滑流式输出 | 平滑流式输出
+Custom transformations | 自定义转换 | 自定义转换
+Multiple transformations | 多个转换 | 多个转换
+Sources | 来源 | 来源
+Citations | 引用 | 引用
+Examples | 示例 | 示例
 `generateText` | `generateText` | generatetext
 `streamText` | `streamText` | streamtext

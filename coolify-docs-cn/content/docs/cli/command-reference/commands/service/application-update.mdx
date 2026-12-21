@@ -1,11 +1,11 @@
 ---
 title: "Application update"
-description: "更新服务中的应用"
+description: "Update an application in a service"
 ---
 
 # Application update
 
-更新服务中的应用
+Update an application in a service
 
 ## 用法
 
@@ -17,15 +17,15 @@ coolify service application update <service-uuid> <application-uuid>
 
 | 选项 | 类型 | 必填 | 默认值 | 说明 |
 | :--- | :--- | :---: | :--- | :--- |
-| `--description` | `string` | 否 | — | 描述 |
-| `--exclude-from-status` | `boolean` | 否 | `false` | 从服务状态中排除 |
-| `--force-domain-override` | `boolean` | 否 | `false` | 允许冲突或重复的域名 |
-| `--gzip-enabled` | `boolean` | 否 | `false` | 启用 gzip 压缩 |
-| `--human-name` | `string` | 否 | — | 人类可读的名称 |
-| `--image` | `string` | 否 | — | 容器镜像 |
-| `--log-drain-enabled` | `boolean` | 否 | `false` | 启用日志外发 |
-| `--stripprefix-enabled` | `boolean` | 否 | `false` | 启用路径前缀剥离 |
-| `--url` | `string` | 否 | — | 逗号分隔的公开 URL |
+| `--description` | `string` | 否 | — | Description |
+| `--exclude-from-status` | `boolean` | 否 | `false` | Exclude from service status |
+| `--force-domain-override` | `boolean` | 否 | `false` | Allow conflicting or duplicate domains |
+| `--gzip-enabled` | `boolean` | 否 | `false` | Enable gzip compression |
+| `--human-name` | `string` | 否 | — | Human-readable name |
+| `--image` | `string` | 否 | — | Container image |
+| `--log-drain-enabled` | `boolean` | 否 | `false` | Enable log drain |
+| `--stripprefix-enabled` | `boolean` | 否 | `false` | Enable path prefix stripping |
+| `--url` | `string` | 否 | — | Comma-separated public URLs |
 
 ## 查看当前帮助
 

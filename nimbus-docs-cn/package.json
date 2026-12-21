@@ -1,9 +1,9 @@
 {
-  "name": "nimbus-docs-cn",
+  "name": "nimbus-monorepo",
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@9.0.0",
+  "packageManager": "pnpm@10.34.9",
   "scripts": {
     "build": "pnpm -r build",
     "test": "pnpm -r test",
@@ -14,34 +14,34 @@
     "build:templates": "node packages/create-nimbus-docs/scripts/copy-template.mjs",
     "api-reference:check": "node scripts/api-reference-check.mjs",
     "workers-feasibility:check": "node scripts/workers-feasibility-check.mjs",
+    "webmcp:check": "node scripts/webmcp-check.mjs",
     "templates:check": "node scripts/templates-check.mjs",
+    "site-parts:check": "node scripts/site-parts-check.mjs",
     "templates:sync": "node scripts/sync-templates-repo.mjs",
     "upgrades:check": "node scripts/upgrade-manifest.mjs",
-    "test:upgrades": "node --test scripts/upgrade-manifest.test.mjs scripts/sync-reviewed-baselines.test.mjs",
+    "test:upgrades": "node --test scripts/upgrade-manifest.test.mjs scripts/sync-reviewed-baselines.test.mjs scripts/freshness-guard.test.mjs",
     "local": "node scripts/local.mjs",
     "local:auto": "node scripts/local.mjs --auto",
     "local:reset": "node scripts/local.mjs --auto --reset",
     "local:add": "node scripts/local-add.mjs",
     "changeset": "changeset",
-    "changeset:version": "changeset version && node scripts/sync-reviewed-baselines.mjs && pnpm --filter @nimbus/www generate-registry",
+    "changeset:version": "changeset version && node scripts/upgrade-manifest.mjs --settle && node scripts/sync-reviewed-baselines.mjs && pnpm --filter @nimbus/www generate-registry",
     "changeset:publish": "changeset publish"
   },
   "engines": {
-    "node": ">=22.12.0",
-    "npm": ">=9.6.5",
-    "pnpm": ">=7.1.0"
+    "node": "^22.23.4 || ^24.15.0 || >=26.0.0"
   },
   "devDependencies": {
-    "@playwright/test": "1.62.1",
-    "@changesets/changelog-github": "^0.7.0",
+    "@changesets/changelog-github": "^1.0.1",
     "@changesets/cli": "^2.31.0",
     "@eslint/js": "^10.0.1",
-    "cross-spawn": "7.0.6",
-    "eslint": "^10.8.0",
+    "@playwright/test": "1.65.0",
+    "cross-spawn": "7.1.2",
+    "eslint": "^10.14.0",
     "eslint-plugin-react-hooks": "^7.1.1",
-    "pkg-pr-new": "^0.0.79",
-    "semver": "7.8.5",
-    "typescript-eslint": "^8.66.0",
-    "yaml": "2.9.0"
+    "pkg-pr-new": "^0.0.93",
+    "semver": "7.8.6",
+    "typescript-eslint": "^8.72.2",
+    "yaml": "2.9.1"
   }
 }

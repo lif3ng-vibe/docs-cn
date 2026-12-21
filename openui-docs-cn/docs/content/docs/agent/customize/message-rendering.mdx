@@ -1,0 +1,143 @@
+---
+title: 消息渲染
+description: 用自己的 React 组件替换用户消息与智能体消息的渲染方式，这是生成式 UI 之外的逃生通道。
+---
+
+默认情况下，`AgentInterface` 会替你渲染每条消息：智能体文本渲染为 markdown，用户文本按原样显示，工具调用内联展示。[生成式 UI](/docs/agent/core-concepts/generative-ui) 更进一步，让模型能在智能体消息内输出富组件。这两种情况下，渲染都由 `AgentInterface` 掌管。
+
+`components` prop 是越过这两者的逃生通道。把你自己的 `AssistantMessage`、`ToolCallTimeline` 和 `UserMessage` 交给 `AgentInterface`，所有智能体消息及其工具调用、用户消息都会由它们渲染：markdown、布局、头像，一切都归你管。
+
+```tsx
+import { AgentInterface } from "@openuidev/react-ui";
+
+<AgentInterface
+  llm={llm}
+  components={{ AssistantMessage: MyAssistantMessage, UserMessage: MyUserMessage }}
+/>;
+```
+
+这三个键都是可选的。省略的键会保留默认渲染。匹配的工具与工件预览通过 `artifactRenderers` 配置，与时间线相互独立。
+
+## 组件接收到什么
+
+`AssistantMessage` 通过 `message` 接收该轮的回答，外加一个 `isStreaming` 布尔值。当该轮出现回答时它才挂载；在只有工具调用的阶段不会挂载。它的 `message.toolCalls` 是空数组，因为工具渲染由时间线负责。由于回答可能为空，请对 `message.content` 做保护。
+
+```tsx
+import type { AssistantMessage } from "@openuidev/react-ui";
+
+function MyAssistantMessage({
+  message,
+  isStreaming,
+}: {
+  message: AssistantMessage;
+  isStreaming: boolean;
+}) {
+  return <div className="assistant">{message.content ?? ""}</div>;
+}
+```
+
+挂载之后，组件会随着回答逐 Token 增长而重新渲染。`UserMessage` 接收每条用户消息，但没有 `isStreaming`。它的 `content` 可能是字符串，多模态输入时也可能是数组。
+
+## 自定义 AssistantMessage
+
+一个完整的渲染器，在渲染 markdown 的同时增加了一个复制按钮：
+
+```tsx
+import { AgentInterface, type AssistantMessage } from "@openuidev/react-ui";
+import ReactMarkdown from "react-markdown";
+
+function CustomAssistantMessage({ message }: { message: AssistantMessage }) {
+  const text = message.content ?? "";
+  return (
+    <div className="prose">
+      <ReactMarkdown>{text}</ReactMarkdown>
+      <button onClick={() => navigator.clipboard.writeText(text)}>Copy</button>
+    </div>
+  );
+}
+
+<AgentInterface llm={llm} components={{ AssistantMessage: CustomAssistantMessage }} />;
+```
+
+markdown 库由你自己选择；一旦接管渲染，就不会再有任何强加的方案。
+
+<img
+  src="/docs-cn/openui/images/agent/custom-assistant-message.png"
+  alt="自定义的智能体消息气泡带有一个 Copy 按钮，旁边是同一条回复的默认渲染效果"
+  className="w-full rounded-lg border"
+/>
+
+## 自定义工具时间线
+
+`ToolCallTimeline` 会在第一个工具活动出现时立即挂载，早于回答。它在整个轮次期间接收实时更新，并取代内置时间线。轮次结束后它仍然可用。
+
+导出的 `ToolCallTimelineComponent` 类型定义了它的 props：
+
+| Prop               | 类型             | 含义                                                                                                   |
+| ------------------ | ---------------- | ------------------------------------------------------------------------------------------------------ |
+| `activities`       | `ToolActivity[]` | 该轮的工具调用，与其可用的结果和当前状态配对。                                                          |
+| `steps`            | `TimelineStep[]` | 有序的行：`{ type: "text", id, text }` 或 `{ type: "activity", activity }`。                            |
+| `isLast`           | `boolean`        | 该轮当前是否正在进行。已完成的轮次为 `false`，包括最近一轮。                                            |
+| `awaitingResponse` | `boolean`        | 该轮正在进行且回答尚未开始，包括工具结果返回之后的等待时间。                                            |
+
+下面的示例默认折叠，并随活动到达更新工具数量：
+
+```tsx
+import {
+  AgentInterface,
+  MarkDownRenderer,
+  TimelineEntry,
+  type ToolCallTimelineComponent,
+} from "@openuidev/react-ui";
+
+const ResearchSteps: ToolCallTimelineComponent = ({ activities, steps, isLast }) => (
+  <details>
+    <summary>
+      Show research steps · {activities.length} {activities.length === 1 ? "tool" : "tools"}
+    </summary>
+    {steps.map((step) =>
+      step.type === "text" ? (
+        <MarkDownRenderer key={`text-${step.id}`} textMarkdown={step.text} />
+      ) : (
+        <TimelineEntry
+          key={step.activity.id}
+          activity={step.activity}
+          isLast={isLast}
+          forceDefault
+        />
+      ),
+    )}
+  </details>
+);
+
+<AgentInterface
+  llm={llm}
+  components={{
+    AssistantMessage: CustomAssistantMessage,
+    ToolCallTimeline: ResearchSteps,
+  }}
+/>;
+```
+
+`forceDefault` 让每个 `TimelineEntry` 显示原始工具卡片。`AgentInterface` 在时间线之外渲染匹配的工件预览，所以如果让这些条目也渲染那些预览，就会出现重复。如果你的覆盖组件包了一层导出的 `ToolCallTimeline`，同样要加上 `forceDefault`。
+
+在组合自定义线程区域时，直接把同一个组件传给 `AgentInterface.Messages`：
+
+```tsx
+<AgentInterface.Messages
+  assistantMessage={CustomAssistantMessage}
+  toolCallTimeline={ResearchSteps}
+/>
+```
+
+返回 `null` 的覆盖组件会隐藏时间线，同时保留回答和匹配的预览。省略覆盖组件则继续使用内置时间线。
+
+## 优先级
+
+对于智能体回答和用户消息，`AgentInterface` 按顺序选择第一个匹配的渲染器：
+
+1. **`components`**：你显式指定的覆盖，前提是为该消息设置了对应键。
+2. **`componentLibrary`**（生成式 UI）：富渲染，让模型可以内联输出组件。
+3. **内置默认**：智能体回答用 markdown，用户消息用纯文本。
+
+时间线在提供 `components.ToolCallTimeline` 时使用它，否则使用内置时间线。`componentLibrary` 不会选择时间线渲染器。匹配的预览继续使用 `artifactRenderers`。

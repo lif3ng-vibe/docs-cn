@@ -61,17 +61,17 @@ description: 查看资源、重命名目标、选择部署网络，并将资源�
 5. 选择 **Clone resource**。
 6. 打开克隆出的资源，在部署之前核对它的目标与配置。
 
-<Callout type="warning" title="克隆不会复制资源数据">
-克隆会复制环境变量、构建设置等配置，但不会复制数据库内容、持久化存储文件，或由外部服务商保存的数据。原资源保持不变。
+<Callout type="warning" title="数据仅在要求时才复制">
+克隆会复制环境变量、构建设置等配置。选择 **Clone volume data** 即可一并复制指定 Docker 卷的数据，同样也能复制到另一台服务器。复制期间，正在运行的源资源会被停止，完成后会重新启动。绑定挂载（主机路径）和由外部服务商保存的数据不会被复制。
 </Callout>
 
-如果克隆出来的资源也需要已有数据，请使用备份或该资源专属的迁移流程。同一页面上的 **Move Resource** 只会更改项目或环境，不会更改服务器或网络目标。
+对于 **Clone volume data** 未复制的数据，请使用备份或该资源专属的迁移流程。同一页面上的 **Move Resource** 只会更改项目或环境，不会更改服务器或网络目标。
 
 ## 连接 Docker Compose 资源
 
 Docker Compose 应用与服务栈默认使用资源专属的网络，即使该资源已经选定了目标。
 
-如果它的容器必须加入所选目标、并与该 Docker 网络上的其他资源通信，请在资源设置中启用 **Connect To Predefined Network**。Compose 的要求与限制请阅读[Docker Compose 网络](/applications/builds/docker-compose#application-networking)。
+如果它的容器必须加入所选目标、并与该 Docker 网络上的其他资源通信，请在资源设置中启用 **Connect To Predefined Network**。Compose 的要求与限制请阅读[Docker Compose 网络](/applications/builds/docker-compose#compose-网络)。
 
 不要只是为了复现一个 Coolify 目标而添加自定义 Compose 网络。相互冲突的网络配置可能导致 Coolify Proxy 无法访问该资源。
 

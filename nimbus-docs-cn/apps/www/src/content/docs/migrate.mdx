@@ -1,0 +1,92 @@
+---
+title: 迁移到 Nimbus
+description: "把既有的文档站点迁移到 Nimbus，保留每一个 URL：页面、frontmatter、导航、组件、可复用片段、OpenAPI 参考与重定向，可交给编码智能体，也可手工完成。"
+audience: human
+sidebar:
+  order: 0.25
+  label: 迁移到 Nimbus
+---
+
+如果你已经有一个文档站点，其中大部分内容可以原样搬过来：Markdown 还是 Markdown，其余的只是一次映射。每个页面都保留它的 URL。编码智能体可以凭一份配方完成整个迁移；手工做则是七步。
+
+## 移动什么
+
+| 旧站点上的东西 | 在 Nimbus 中 |
+|---|---|
+| 页面，Markdown 或 MDX | `src/content/docs/`，放在能保住其 URL 的路径上 |
+| 导航文件，或旧配置里的侧边栏清单 | `astro.config.ts` 中的 `sidebar.items`，分组与顺序不变（[侧边栏](/navigation/sidebar)） |
+| 由文件夹构成的导航，顺序写在 frontmatter 里 | 照旧使用文件夹与 `sidebar.order` |
+| 导航标签、隐藏页面、徽章 | `sidebar.label`、`sidebar.hidden`、`sidebar.badge`（[Frontmatter](/reference/frontmatter)） |
+| 提示块、标签页、步骤、卡片、折叠面板、代码组、带框图片、文件树 | 起步模板的 `Aside`、`Tabs`、`Steps` 与 `Card`，外加注册表组件（[注册表](/registry)） |
+| 可复用片段 | 局部片段（partial），用 `<Render>` 引入（[可复用片段](/writing/reusable-snippets)） |
+| 由 OpenAPI 文件生成的 API 页面 | [API 参考](/api-reference)，读取同一份文件 |
+| 变动过的旧 URL | `astro.config.ts` 中的 `redirects`（[重定向](/navigation/redirects)） |
+| 图片与文件 | `public/`，路径不变 |
+| 自定义 CSS 与主题颜色 | 不迁移。主题在 `src/styles/globals.css` 中由你编辑（[主题与设计令牌](/styling/theme-and-tokens)） |
+
+其他语言的页面暂且放着不管；智能体的报告会列出它们。
+
+## Nimbus 的不同之处
+
+- **组件归你所有**。脚手架把它们复制进你的仓库；没有需要配置或 fork 的主题（[文件归属](/styling/how-customization-works)）。
+- **每个页面都有 Markdown 孪生版，并在 `llms.txt` 里占一行**。智能体无需插件即可读取你的站点（[Markdown 与 llms.txt](/ai/publish-markdown)）。
+- **搜索内建**。没有需要迁移的搜索服务或密钥（[搜索](/navigation/search)）。
+- **Frontmatter 受校验**。未知键会让构建失败而不是被忽略，因此迁移过程中每一处被丢弃的字段都会浮出水面。
+
+## 用编码智能体迁移
+
+在旧站点旁边脚手架生成一个 Nimbus 站点，然后把配方交给你的智能体。它把旧站点当作数据来读，只写入新站点，最后报告所有没能搬过来的东西。
+
+<PackageManagers type="create" pkg="@cloudflare/nimbus-docs@latest" args="my-docs --yes --content empty" />
+
+```sh
+cd my-docs
+```
+
+<PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="add migrate" />
+
+`add` 会把配方打印给它检测到的智能体，也可以用 `--print` 自行经管道传递。配方同样放在 [registry/features/migrate.md](https://nimbus-docs.com/registry/features/migrate.md)，供能读 URL 的智能体使用。
+
+配方从不运行旧站点的脚本，也不复制任何机密。它只携带同源重定向、安全 URL 与已知资产类型；遇到原始 HTML、嵌入与代码则只列出而不复制。
+
+## 手工迁移
+
+<Steps>
+  <Step title="脚手架生成站点">
+    <PackageManagers type="create" pkg="@cloudflare/nimbus-docs@latest" args="my-docs --yes --content empty" />
+
+    ```sh
+    cd my-docs
+    ```
+  </Step>
+  <Step title="复制页面">
+    把你的 Markdown 与 MDX 文件复制进 `src/content/docs/`，放在能拿到旧 URL 的路径上：`guides/install.mdx` 服务于 `/guides/install/`。
+  </Step>
+  <Step title="改写 frontmatter">
+    每个页面都需要 `title`。把导航字段映射为 `sidebar.order`、`sidebar.label` 与 `sidebar.hidden`，草稿映射为 `draft: true`，并移除 Nimbus 不认识的键（[Frontmatter](/reference/frontmatter)）。构建会告诉你哪些要处理。
+  </Step>
+  <Step title="重建导航">
+    如果旧站点把导航写在一个文件里，把同样的分组写成 `sidebar.items`，页面按 slug 填（[手工编排侧边栏](/navigation/sidebar#手工编排侧边栏)）。如果它跟随你的文件夹，则无需任何操作。
+  </Step>
+  <Step title="映射组件与片段">
+    提示块变成 `:::tip` 指令或 `<Aside>`；标签页、步骤与卡片变成 `<Tabs>`、`<Steps>` 与 `<Card>`（[Markdown 与 MDX](/writing/markdown-and-mdx)）。用到的其他组件用 `nimbus-docs add` 从注册表安装。把片段移到 `src/content/partials/`，用 `<Render>` 引入。
+  </Step>
+  <Step title="迁移 API 参考与重定向">
+    让 [API 参考](/api-reference)指向你的 OpenAPI 文件。把每条变动过的旧路径加进 `astro.config.ts` 的 `redirects`（[重定向](/navigation/redirects)）。
+  </Step>
+  <Step title="检查、构建、再检查">
+    <PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="check" />
+
+    <PackageManagers pkg="build" type="run" />
+
+    <PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="check" />
+
+    第一次 `check` 报告 frontmatter 与内容错误；第二次有了构建写在磁盘上的路由清单，报告死链。
+  </Step>
+</Steps>
+
+## 后续步骤
+
+- [项目结构](/project-structure)：脚手架写了什么，每个文件做什么。
+- [品牌定制](/styling/branding)：logo、配色与字体。
+- [部署](/deploy)：把站点放到线上。

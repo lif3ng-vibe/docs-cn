@@ -39,7 +39,7 @@ curl http://localhost:11434/api/show -d '{
 在 chat 或 generate 请求中设置 `think` 字段：
 
 - `true`：请求输出思考内容。
-- `false`：请求不输出思考内容（若模型允许）。
+- `false`：请求不输出思考内容。无法关闭思考的模型会改用其最低受支持档位。
 - `null`：使用模型默认值。
 - 字符串：从 `thinking.values` 中选择一个受支持的档位。请使用 `/api/show` 返回的确切值。不支持数字。
 

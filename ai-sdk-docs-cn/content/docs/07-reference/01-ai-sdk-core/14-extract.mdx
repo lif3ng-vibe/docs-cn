@@ -1,0 +1,64 @@
+---
+title: experimental_extract
+description: 使用抽取（extraction）模型从共享状态中抽取带类型的字段值。
+---
+
+# `experimental_extract()`
+
+```ts
+import { experimental_extract } from 'ai';
+```
+
+从一份状态中抽取非空的带类型字段映射。示例与语义参见[抽取（Extractions）](/docs/ai-sdk-core/extractions)。
+
+## 参数
+
+| 参数                    | 类型                                                                                           | 描述                                                                                                                                           |
+| ----------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `model`                 | `Experimental_ExtractionModel`                                                                 | 必需，实验性 v4 抽取模型实例；或由默认提供商解析的字符串 ID（未另行配置时为 AI Gateway）。                                                      |
+| `state`                 | `Experimental_ExtractionState`                                                                 | 必需，字符串、JSON 对象，或由文本、文件与 JSON 部分按顺序组成的数组。                                                                          |
+| `fields`                | `Record<string, Experimental_ExtractionField>`                                                 | 必需，非空的字段映射。                                                                                                                         |
+| `referenceDate`         | `string`                                                                                       | 可选，用于锚定相对日期的 `YYYY-MM-DD` 日期。                                                                                                   |
+| `maxOutputTokens`       | `number`                                                                                       | 可选，最大输出 token 数，须为大于等于 1 的整数。                                                                                               |
+| `reasoning`             | `'provider-default' \| 'none' \| 'minimal' \| 'low' \| 'medium' \| 'high' \| 'xhigh' \| 'max'` | 可选，受支持模型的推理（reasoning）强度。                                                                                                      |
+| `maxRetries`            | `number`                                                                                       | 非负整数；默认为 2。                                                                                                                           |
+| `abortSignal`           | `AbortSignal`                                                                                  | 取消本次抽取请求。                                                                                                                             |
+| `experimental_download` | `Experimental_DownloadFunction`                                                                | 当 state 中包含远程文件 URL 时必需。对于不可信的 URL，请将 `createDownload({ fetch })` 与受 DNS 保护的传输层搭配使用。                          |
+| `headers`               | `Record<string, string>`                                                                       | 附加的 HTTP 请求头。                                                                                                                           |
+| `providerOptions`       | `ProviderOptions`                                                                              | 提供商特定选项。                                                                                                                               |
+| `telemetry`             | `TelemetryOptions`                                                                             | 遥测（telemetry）配置，包括每次调用的集成、输入/输出记录以及函数 ID。                                                                          |
+| `runtimeContext`        | `Record<string, unknown>`                                                                      | 生命周期回调可访问的上下文，并可通过 `telemetry.includeRuntimeContext` 选择性地纳入遥测。                                                       |
+| `onStart`               | `(event: Experimental_ExtractStartEvent) => void`                                              | 在抽取操作开始时调用。                                                                                                                         |
+| `onEnd`                 | `(event: Experimental_ExtractEndEvent) => void`                                                | 在抽取操作成功完成时调用。                                                                                                                     |
+
+除非提供 `experimental_download`，否则 state 中的远程文件 URL 会以 `DownloadError` 被拒绝。模型的 `fetch` 选项不适用于这些下载。参见[安全 URL 抓取](/docs/advanced/secure-url-fetching#核心文件下载)。
+
+完整的 `onStart` 与 `onEnd` 事件字段参见[生命周期回调](/docs/ai-sdk-core/lifecycle-callbacks#experimental_extract)。
+
+## 字段
+
+| 类型       | 选项                                                                                              |
+| ---------- | ------------------------------------------------------------------------------------------------- |
+| `text`     | 无                                                                                                |
+| `number`   | `unit`、`integer`、`decimals`（0 到 6）                                                           |
+| `date`     | 无                                                                                                |
+| `time`     | 无                                                                                                |
+| `datetime` | 无                                                                                                |
+| `duration` | `unit`（`seconds`、`minutes`、`hours`、`days`、`weeks`、`months`、`years`）、`integer`、`decimals` |
+| `list`     | 必需 `items`（`text`、`number` 或 `date`）、`integer`、`decimals`                                 |
+
+每个字段都接受可选的 `instructions`，取值可为字符串、JSON 对象或 JSON 数组。参见[字段类型](/docs/ai-sdk-core/extractions#字段类型)。
+
+## 结果
+
+返回 `Promise<Experimental_ExtractionResult<FIELDS>>`：
+
+- `answers`：每个字段 ID 对应一个带类型的答案，其 `value` 的类型由该字段决定。
+- `usage`：`inputTokens`、`outputTokens` 与 `totalTokens`，每一项都可能为 undefined。
+- `warnings`：提供商警告，同时会传给 SDK 的警告日志器。
+- `providerMetadata`：可选的提供商特定元数据。
+- `response`：时间戳、模型 ID，以及可选的响应 ID、请求头与响应体。
+
+## 错误
+
+不受支持的字段类型会抛出 [`Experimental_ExtractionUnsupportedFieldTypeError`](/docs/reference/ai-sdk-errors/ai-extraction-unsupported-field-type-error)——要么在提供商 I/O 之前抛出，要么对于 AI Gateway 模型，在网关拒绝该字段之后抛出。无效输入会抛出 `InvalidArgumentError`；格式错误的答案会抛出 `InvalidResponseDataError`。模型拒绝处理的字段会抛出 [`Experimental_ExtractionRefusalError`](/docs/reference/ai-sdk-errors/ai-extraction-refusal-error)。模型实例必须实现 v4；其他版本会抛出 `UnsupportedModelVersionError`。

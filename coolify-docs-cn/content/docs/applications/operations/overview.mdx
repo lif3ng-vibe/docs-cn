@@ -20,6 +20,7 @@ import { BrowserTerminal, CalendarAdd, Refresh23 } from 'reicon-react';
 | **Backups** | 为符合条件的应用卷和目录挂载配置并检查计划归档。 |
 | **Runtime Logs** | 读取应用当前容器的 stdout 和 stderr 输出。 |
 | **Terminal** | 在选定的运行容器中打开交互式 shell。 |
+| **Files** | [浏览并管理运行容器中的文件](/core/container-file-browser)。需要 Owner 或 Admin 角色；编辑会影响容器文件系统。 |
 
 **Runtime Logs** 可以显示应用所在各台可用部署服务器上的容器，包括预览容器。**Terminal** 只有在终端访问已启用、你的团队角色有权使用、且应用存在符合条件的运行容器时才会出现。部署到 Docker Swarm 的应用没有此功能。
 
@@ -29,8 +30,8 @@ import { BrowserTerminal, CalendarAdd, Refresh23 } from 'reicon-react';
 | :--- | :--- | :--- |
 | 首次部署应用 | **Deploy** | 启动已配置的部署流程。 |
 | 应用源码、镜像、构建期或部署层面的变更 | **Redeploy** | 再次执行正常部署流程，并在支持时采用[滚动更新](/applications/deployments/rolling-updates)。 |
-| 重建运行时但不打算重新构建 | **Restart** | 通过部署队列执行重启路径。Docker Image 应用会重新拉取已保存的镜像引用。 |
-| 不使用构建缓存重建 Coolify 生成的源码镜像 | **Force deploy (without cache)** | 在禁用自动生成构建缓存的情况下发起部署。自定义的 Docker Compose 构建命令自行控制缓存行为。 |
+| 重建运行时但不打算重新构建 | **Restart** | 通过部署队列执行重启路径。构建设置未变化时，它会直接启动现有镜像；弹窗会在必须构建时告知你原因。Docker Image 应用会重新拉取已保存的镜像引用。 |
+| 不使用构建缓存重建镜像 | **Deploy (without cache)** 或 **Redeploy (without cache)** | 在禁用构建缓存的情况下发起部署。对于自定义的 Docker Compose 构建命令，Coolify 会添加 `--no-cache`。 |
 | 让应用下线但不删除其配置 | **Stop** | 停止其容器并清除非持久化的容器数据。持久化挂载和 Coolify 资源保持不变。 |
 
 只改了运行时配置、无需重新构建时，使用 **Restart**（重启）。源码、所选镜像、构建参数或构建期变量发生变化时，使用 **Redeploy**（重新部署）。
@@ -105,7 +106,7 @@ import { BrowserTerminal, CalendarAdd, Refresh23 } from 'reicon-react';
 
 需要按计划在应用容器内运行的命令，使用 **Scheduled Tasks**（计划任务），例如框架调度器、队列维护或缓存清理。
 
-已禁用的任务不会开始计划执行。已启用的任务在应用没有运行容器或部署服务器不可用时执行会失败。命令、频率、超时和目标容器的配置请参阅[应用计划任务](/applications/operations/scheduled-tasks)。
+已禁用的任务不会开始计划执行。应用没有运行容器时，Coolify 会跳过本次运行。部署服务器不可用时，已启用的执行会失败。命令、频率、超时和目标容器的配置请参阅[应用计划任务](/applications/operations/scheduled-tasks)。
 
 使用[标签](/core/automation/tags/overview)跨项目和环境对相关资源分组。
 
@@ -153,3 +154,7 @@ import { BrowserTerminal, CalendarAdd, Refresh23 } from 'reicon-react';
 容器日志查看器将 **Time**、**Type** 和 **Message** 分列显示。展开某一行可以查看格式化后的 JSON。如果容器列表无法加载，请阅读显示的错误信息，不要据此认定没有容器在运行。
 
 查看容器日志需要拥有更新该资源的权限。通过 API 请求日志则需要 `read:sensitive` 或 `root` 权限。
+
+## 显示维护页面
+
+在应用设置侧边栏打开 **Maintenance Mode**（维护模式），选择 **Enable maintenance**（启用维护），然后确认。应用的全部域名都会返回带有 HTTP `503` 的维护页面，容器则继续运行。对于不属于 Docker Swarm 的 Traefik 和 Caddy 服务器，此变更无需重新部署即可生效。参见[维护与错误页面](/core/networking/proxy/maintenance-and-error-pages)。

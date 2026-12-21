@@ -1,0 +1,26 @@
+---
+title: 项目目录树
+---
+import { FileTree } from "@/components/ui/file-tree";
+
+<FileTree>
+- my-docs/
+  - src/
+    - components/
+      - ui/
+    - content/
+      - docs/
+        - **index.mdx**
+    - layouts/
+    - pages/
+    - styles/
+      - globals.css
+    - components.ts
+  - AGENT.md
+  - astro.config.ts
+  - nimbus.json
+  - package.json
+  - wrangler.jsonc
+</FileTree>
+
+你的页面位于 `src/content/docs/`，绘制它们的组件与布局位于 `src/components/` 与 `src/layouts/`，都归你编辑。`src/styles/globals.css` 存放设计令牌，`src/components.ts` 列出每个页面无需导入即可使用的组件。`nimbus.json` 记录你的站点已跟进到的 Nimbus 版本；请保持它随代码提交。`wrangler.jsonc` 只在你部署到 Cloudflare 时才会出现。

@@ -35,6 +35,8 @@ Coolify 会在安装时创建一个名为 `coolify` 的目标。应用默认使�
 
 创建资源时，Coolify 会先要求你选择一台服务器。如果该服务器只有一个目标，Coolify 会自动选中它；如果有多个目标，则由你为新资源选择 Docker 网络。
 
+当 Docker 能够分配 IPv6 子网时，Coolify 会以 IPv6 创建 `coolify` 网络与新目标的网络；无法分配时则不使用 IPv6。Coolify 不会改动已经存在的网络。要为已有网络添加 IPv6，请阅读[应用看到的是 Docker 网关 IP 而不是客户端 IP](/troubleshoot/applications/wrong-client-ip)。
+
 默认的 `coolify` 目标无法从面板中删除。
 
 ## 何时创建其他目标
@@ -47,7 +49,7 @@ Coolify 会在安装时创建一个名为 `coolify` 的目标。应用默认使�
 
 Docker Compose 应用与服务栈默认使用资源专属的 Docker 网络，不会自动加入它们选定的 Coolify 目标。
 
-当 Docker Compose 资源需要通过其 Coolify 目标与其他资源通信时，启用 **Connect To Predefined Network**。启用该设置之前，请先阅读[Docker Compose 网络](/applications/builds/docker-compose#application-networking)。
+当 Docker Compose 资源需要通过其 Coolify 目标与其他资源通信时，启用 **Connect To Predefined Network**。启用该设置之前，请先阅读[Docker Compose 网络](/applications/builds/docker-compose#compose-网络)。
 
 <Callout type="warning" title="Docker Swarm 目标已弃用">
 已有的 Coolify v4 Docker Swarm 目标可能仍会带着 **Deprecated** 标记出现。请不要创建新的 Swarm 部署。维护已有部署时，请阅读[Docker Swarm（已弃用）](/core/infrastructure/scaling/docker-swarm)。

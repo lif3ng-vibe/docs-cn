@@ -1,0 +1,42 @@
+{
+ "read_at": "2026-11-10",
+ "window": {
+  "from": "2026-10-12",
+  "to": "2026-11-10",
+  "days": 30
+ },
+ "signed_up": 699,
+ "connected": 332,
+ "first_request": 240,
+ "active_30d": 216,
+ "active_7d": 114,
+ "requests_30d": 919408,
+ "saved_usd_30d": 10455,
+ "by_app": [
+  [
+   "Claude Code",
+   143
+  ],
+  [
+   "Codex",
+   105
+  ],
+  [
+   "Codex Desktop",
+   61
+  ],
+  [
+   "Claude Desktop",
+   12
+  ],
+  [
+   "T3 Code",
+   4
+  ],
+  [
+   "Pi",
+   1
+  ]
+ ],
+ "note": "Totals only. The founder's own account is left out. An account can use more than one app."
+}

@@ -1,0 +1,8 @@
+{"step":"ctx","label":"ref-haproxy","n":200,"at":"06:24:18","load1":1.12,"mem_avail_mb":6487}
+{"step":"scale200","label":"ref-haproxy","secs":7.6,"load1_end":2.07,"C":16,"N":200,"ports":["8080"],"ok":200,"bad":0,"ex":{}}
+{"step":"ctx","label":"ref-haproxy","n":400,"at":"06:24:51","load1":1.58,"mem_avail_mb":5278}
+{"step":"scale400","label":"ref-haproxy","secs":16.8,"load1_end":6.77,"C":16,"N":400,"ports":["8080"],"ok":400,"bad":0,"ex":{}}
+{"step":"ctx","label":"ref-haproxy","n":1000,"at":"06:25:33","load1":9.33,"mem_avail_mb":3659}
+{"step":"scale1000","label":"ref-haproxy","secs":99.5,"load1_end":32.87,"C":16,"N":1000,"ports":["8080"],"ok":371,"bad":629,"ex":{"net TypeError: fetch failed":1,"503 <html><body><h1>503 Service Unavailable</h1>\nNo server is available to handle this request.\n</body></html>\n":626,"502 {\"code\":\"actor_stopped_while_waiting\",\"group\":\"guard\",\"message\":\"Actor stopped before accepting the request.\"}":2}}
+{"step":"ctx","label":"ref-haproxy-2","n":1000,"at":"06:32:41","load1":8.31,"mem_avail_mb":3057}
+{"step":"scale1000","label":"ref-haproxy-2","secs":53.8,"load1_end":18.26,"C":16,"N":1000,"ports":["8080"],"ok":850,"bad":150,"ex":{"503 <html><body><h1>503 Service Unavailable</h1>\nNo server is available to handle this request.\n</body></html>\n":150}}

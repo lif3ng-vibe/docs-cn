@@ -58,6 +58,7 @@ export default function Chat() {
 接下来，你将创建一个 `LanguageModelMiddleware`，把助手的响应缓存到 KV 存储中。
 `LanguageModelMiddleware` 有两个方法：`wrapGenerate` 和 `wrapStream`。
 使用 [`generateText`](/docs/reference/ai-sdk-core/generate-text) 时会调用 `wrapGenerate`，而使用 [`streamText`](/docs/reference/ai-sdk-core/stream-text) 时会调用 `wrapStream`。
+在缓存键中除了调用参数之外，还要包含提供商（provider）与模型 ID，以便让不同模型和提供商的缓存响应彼此独立。
 
 对于 `wrapGenerate`，你可以直接缓存响应。
 而对于 `wrapStream`，你缓存的是流分片（stream part）组成的数组，之后可以配合 [`simulateReadableStream`](/docs/reference/ai-sdk-core/simulate-readable-stream) 函数创建一个模拟的 `ReadableStream`，返回缓存的响应。
@@ -79,8 +80,12 @@ const redis = new Redis({
 });
 
 export const cacheMiddleware: LanguageModelV4Middleware = {
-  wrapGenerate: async ({ doGenerate, params }) => {
-    const cacheKey = JSON.stringify(params);
+  wrapGenerate: async ({ doGenerate, params, model }) => {
+    const cacheKey = JSON.stringify({
+      provider: model.provider,
+      modelId: model.modelId,
+      params,
+    });
 
     const cached = (await redis.get(cacheKey)) as Awaited<
       ReturnType<LanguageModelV4['doGenerate']>
@@ -104,8 +109,12 @@ export const cacheMiddleware: LanguageModelV4Middleware = {
 
     return result;
   },
-  wrapStream: async ({ doStream, params }) => {
-    const cacheKey = JSON.stringify(params);
+  wrapStream: async ({ doStream, params, model }) => {
+    const cacheKey = JSON.stringify({
+      provider: model.provider,
+      modelId: model.modelId,
+      params,
+    });
 
     // Check if the result is in the cache
     const cached = await redis.get(cacheKey);

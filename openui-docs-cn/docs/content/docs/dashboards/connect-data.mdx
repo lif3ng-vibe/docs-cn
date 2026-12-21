@@ -1,0 +1,160 @@
+---
+title: 连接数据
+description: 定义仪表盘调用的数据工具、连接 MCP 服务器，并通过解释器路由运行查询。
+---
+
+仪表盘通过数据工具加载数据：数据工具是你的服务器上返回 JSON 的函数。构建仪表盘时，模型会看到每个工具的描述、参数和一个示例输出，并[调用这些工具](/docs/dashboards/how-it-works#仪表盘的构建过程)查看真实结果。仪表盘每次打开时，浏览器都会通过你服务器上的解释器路由运行这些工具。
+
+为了派生数据，模型还可以写一个脚本，调用多个工具并组合它们的结果。脚本运行在 [OpenUI JS 解释器](/docs/dashboards/security#js-解释器)中，只能调用传给 `defineDashboard` 的工具。
+
+## 定义数据工具
+
+数据工具有四个字段：
+
+| 字段          | 描述                                                                                     |
+| ------------- | ---------------------------------------------------------------------------------------- |
+| `description` | 工具返回什么，以及何时使用它。                                                           |
+| `parameters`  | 参数的 JSON Schema。                                                                     |
+| `output`      | 示例结果。模型根据它的结构规划查询。它绝不会作为数据展示。                               |
+| `execute`     | `(args, context, { signal })`，返回结果。在你的服务器上运行。                            |
+
+例如，一个返回每天订单数的工具：
+
+```ts title="lib/data.ts"
+import type { DataTool } from "@openuidev/server";
+import { z } from "zod";
+
+const ordersByDay = z.object({
+  days: z.number().int().min(1).max(365).describe("How many days back to include."),
+  status: z.enum(["paid", "refunded", "all"]).optional(),
+});
+
+export const dataTools: Record<string, DataTool> = {
+  get_orders_by_day: {
+    description: "Order count and revenue per day, newest last. Revenue is in USD cents.",
+    parameters: z.toJSONSchema(ordersByDay),
+    output: {
+      days: [
+        { date: "2026-10-30", orders: 412, revenue: 3_840_500 },
+        { date: "2026-10-31", orders: 398, revenue: 3_712_000 },
+      ],
+    },
+    execute: async (args, context, { signal }) => {
+      const { days, status = "all" } = ordersByDay.parse(args);
+      return { days: await db.ordersByDay({ days, status, signal }) };
+    },
+  },
+};
+```
+
+把工具传给 `defineDashboard`：
+
+```ts title="lib/openui.ts"
+export const dashboards = openui.defineDashboard({
+  library: spec,
+  model: "google/gemini-4-neon-free",
+  tools: dataTools,
+});
+```
+
+### 编写准则
+
+- **让 `output` 匹配真实结构**：包含同样的嵌套层级和字段名。模型根据示例规划查询，构建过程会[对照](/docs/dashboards/how-it-works#仪表盘的构建过程)真实结果检查这些查询，因此不匹配就要付出一次修复的代价。如果构建过程没有调用某个工具（例如设置了 `maxToolRounds: 0`），那么针对它的查询完全不会被检查，此时示例就是模型的全部依据。
+- **宽容地读取参数**：还没被用户选过的筛选器会以 `""` 或 `null` 传入。把这些当作未设置处理，对限制值做钳制而不是直接拒绝。
+- **只返回仪表盘需要的内容**：结果会原样发到浏览器，构建期间也会发给模型。
+- **遵守 `signal`**：当仪表盘的请求结束或时间预算耗尽时，它会中止执行。
+- **优先提供只读工具**：模型构建时会调用工具，仪表盘每次展示都会运行查询，脚本则可以调用列表中的任何工具。这些都不会先征求用户同意。
+
+## 使用 context
+
+`execute` 原样收到 `context`：构建期间是传给 `create` 或 `edit` 的那个，仪表盘打开时则是传给解释器的那个。用它只返回登录用户有权看到的数据：
+
+```ts
+execute: async (args, context, { signal }) => {
+  const { days } = ordersByDay.parse(args);
+  return { days: await db.ordersByDay({ days, accountId: context.accountId, signal }) };
+},
+```
+
+用泛型为 context 标注类型，以便对字段做检查：
+
+```ts
+type Context = { userId: string; accountId: string };
+
+export const dataTools: Record<string, DataTool<Context>> = {/* … */};
+
+export const dashboards = openui.defineDashboard<Context>({/* … */});
+```
+
+## MCP 服务器
+
+`mcp` 可以把 MCP 服务器的工具提供给仪表盘，与你的工具并存，也可以取代它们。传入一个已连接的客户端，例如 `@modelcontextprotocol/sdk` 的 `Client`：
+
+```ts title="lib/openui.ts"
+export const dashboards = openui.defineDashboard({
+  library: spec,
+  model: "google/gemini-4-neon-free",
+  tools: dataTools,
+  mcp: {
+    client: mcpClient,
+    outputs: {
+      list_invoices: { invoices: [{ id: "in_1", amount_due: 12000, status: "open" }] },
+    },
+  },
+});
+```
+
+服务器的工具会在首次使用时列出。默认只提供它标记为只读的工具（`readOnlyHint`）。
+
+| 选项      | 描述                                                                                          |
+| --------- | --------------------------------------------------------------------------------------------- |
+| `client`  | MCP 客户端。                                                                                  |
+| `include` | 工具名称或过滤函数，用来取代默认的只读工具集。                                                |
+| `outputs` | 按工具名称给出的示例输出，让模型了解每个结果的结构。                                          |
+| `connect` | `(context) => client`，用于携带登录用户凭证的客户端。默认值：`client`。                       |
+
+传入数组即可连接多个服务器。形如 `""` 或 `null` 的可选参数会在调用前被剔除，因为 MCP 服务器的校验很严格。
+
+## 添加解释器路由
+
+渲染器把仪表盘的每个数据请求都以 POST 请求发给解释器路由。该路由把请求连同登录用户一起传给 `dashboards.interpreter.execute()`，并返回 `{ result }`：
+
+```ts title="app/api/interpreter/route.ts"
+import { OpenUIApiError, ToolExecutionError } from "@openuidev/server";
+import { dashboards } from "@/lib/openui";
+import { getSession } from "@/lib/auth"; // your session lookup
+
+export async function POST(request: Request) {
+  const session = await getSession(request);
+  if (!session) return new Response("Unauthorized", { status: 401 });
+
+  try {
+    const result = await dashboards.interpreter.execute(
+      await request.json(),
+      { userId: session.user.id },
+      { signal: request.signal },
+    );
+    return Response.json({ result });
+  } catch (error) {
+    const known = error instanceof ToolExecutionError || error instanceof OpenUIApiError;
+    return Response.json(
+      {
+        error: {
+          code: known ? error.code : "internal_error",
+          message: error instanceof Error ? error.message : String(error),
+        },
+      },
+      { status: known ? (error.status ?? 500) : 500 },
+    );
+  }
+}
+```
+
+`execute` 直接运行指定名称的数据工具。当名称是生成的脚本时，它会在 [OpenUI JS 解释器](/docs/dashboards/security#js-解释器)中运行该脚本，脚本通过相同的处理器在这台服务器上调用你的工具。脚本只对能打开该仪表盘的用户运行：即所有者，以及被[共享](/docs/dashboards/sharing)给的用户。你的工具会拿到查看者的 `context`，因此每个用户看到的是自己的数据。
+
+| 选项        | 描述                                                          |
+| ----------- | ------------------------------------------------------------- |
+| `signal`    | 取消调用。                                                    |
+| `timeoutMs` | 总时间预算，包含你的工具的耗时。默认值：60000。               |
+
+错误带有稳定的 `code`（例如 `tool_not_found` 或 `tool_timeout`）和 HTTP `status`。渲染器会把消息显示在仪表盘的错误槽位中。

@@ -32,16 +32,56 @@ description: "通过 Cloudflare Tunnel 为 Coolify 服务器启用安全的 SSH 
 
 # 配置方式
 
-有两种配置方式：
-- 自动（Automated）
-- 手动（Manual）
+选择隧道的托管方式：
 
-主要区别在于：手动方式需要你自己安装 cloudflared，而自动方式由 Coolify 代劳。
+- **托管 API（Managed API）**：Coolify 使用 Cloudflare API 令牌创建隧道、SSH 路由、DNS 记录和连接器（connector）。
+- **现有隧道（Existing tunnel）**：在 Cloudflare 中创建隧道和路由，然后让 Coolify 使用其隧道令牌安装连接器。
+- **手动（Manual）**：自己安装并配置连接器，然后在 Coolify 中把设置标记为完成。
 
+这些隧道承载的是 SSH 流量。应用的 HTTP 流量需要使用单独的[资源隧道配置](/integrations/networking/cloudflare/tunnels/all-resource)。
 
-<Tabs items={['自动', '手动']}>
+<Tabs items={['托管 API', '现有隧道', '手动']}>
 
-<Tab value="自动">
+<Tab value="托管 API">
+
+## 从 Coolify 创建并管理隧道
+
+远程服务器必须已经在 Coolify 中有一条可用的 SSH 连接，Coolify 才能安装连接器。在你确认隧道连接可用之前，请保留直连访问。
+
+### 添加 Cloudflare 集成令牌
+
+创建一个具备以下权限的 Cloudflare API 令牌：
+
+| 权限 | 范围 |
+| :--- | :--- |
+| **Account > Cloudflare Tunnel > Edit** | 拥有该主机名所在区域（zone）的账户。 |
+| **Zone > DNS > Edit** | 包含该 SSH 主机名的区域。 |
+| **Zone > Zone > Read** | 同一个区域，Coolify 借此发现它。 |
+
+在 Coolify 中，打开 **Keys & Tokens > Integration Tokens（集成令牌）**，添加一个 Cloudflare 令牌，并选择 **DNS** 和 **Cloudflare Tunnel** 能力。选择隧道能力时也必须选择 DNS。在拥有该服务器的团队中验证并保存令牌。
+
+### 设置隧道
+
+1. 打开 **Servers > [服务器] > Cloudflare Tunnel**。
+2. 选择已保存的 Cloudflare 令牌，也可以在表单中新增一个。
+3. 填入 **SSH hostname（SSH 主机名）**，例如 `ssh.example.com`，不带协议前缀。它必须属于该令牌可管理的区域。
+4. 选择 **Set up tunnel（设置隧道）**，并跟随流程输出操作。
+
+Coolify 会创建或复用其服务器专属的隧道，把主机名配置为转发到服务器的 SSH 端口，创建 DNS 记录，并安装连接器。此后 Coolify 会使用该 SSH 主机名作为这台服务器的连接地址。
+
+如果该主机名已存在冲突的 DNS 记录，Coolify 会显示当前值，并询问是否替换。在确认 **Replace DNS record（替换 DNS 记录）** 之前，请先核查该主机名的现有用途。
+
+在限制直连 SSH 访问之前，请先验证连接并确认隧道运行正常。如果令牌验证或设置失败，请检查全部三项提供商权限、可访问的区域，以及服务器的初始 SSH 连接。
+
+### 停用托管隧道
+
+打开该服务器的 **Cloudflare Tunnel** 页面，选择 **Disable Cloudflare Tunnel（停用 Cloudflare Tunnel）**。查看确认信息，并输入要求的文本。
+
+Coolify 会移除其托管的 Cloudflare 隧道以及它创建的 DNS 记录。保存后会恢复之前的服务器 IP；否则，你需要自行恢复直连地址。停用隧道前请确保直连 SSH 仍然可达，这样服务器管理才能继续。
+
+</Tab>
+
+<Tab value="现有隧道">
 
   要使用 Coolify 的 Cloudflare Tunnel 自动配置：
   
@@ -153,7 +193,7 @@ description: "通过 Cloudflare Tunnel 为 Coolify 服务器启用安全的 SSH 
   <ZoomImage src="/docs-cn/coolify/images/integrations/networking/cloudflare/tunnels/server-ssh/automated/9.webp" />
 
   1. 打开该服务器，在其侧边栏选择 **Cloudflare Tunnel**。
-  2. 在 **Automated setup（自动配置）** 下，填入 **Cloudflare token** 和 **SSH domain**。
+  2. 展开 **Use an existing tunnel with its tunnel token（使用现有隧道及其隧道令牌）**，然后填入 **Tunnel token（隧道令牌）** 和 **SSH domain**。
   3. 选择 **Configure tunnel**。
 
   <Callout type="success" title="提示">

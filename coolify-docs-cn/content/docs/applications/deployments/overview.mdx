@@ -27,12 +27,18 @@ import { BranchUp, History, Refresh23 } from 'reicon-react';
 | :--- | :--- |
 | **Deploy** | 首次部署一个已配置的应用。 |
 | **Redeploy** | 对已有应用再次执行正常的部署流程。 |
-| **Restart** | 通过部署队列重建运行时。基于源码的方式在符合条件时复用现有镜像，必要时也可以重新构建；Docker Image 方式会重新拉取已保存的镜像引用。 |
-| **Force deploy (without cache)** | 对 Coolify 生成的源码构建禁用缓存。自定义的 Docker Compose 构建命令自行控制缓存参数。 |
+| **Restart** | 通过部署队列重建运行时。基于源码的方式在构建设置未变化时直接启动现有镜像，在构建设置已变化或镜像已不在服务器上时重新构建。Docker Image 方式会重新拉取已保存的镜像引用。 |
+| **Deploy (without cache)** 或 **Redeploy (without cache)** | 不使用 Docker 构建缓存进行构建。对于自定义的 Docker Compose 构建命令，Coolify 会附加 `--no-cache`。 |
 | Git webhook | 部署从已连接仓库收到的新提交。 |
 | Deploy webhook 或 API | 从外部 CI 系统或自动化流程发起部署。 |
 
 部署请求会进入队列。Coolify 会记录其状态：排队中、进行中、成功、失败或已取消。
+
+重启之前，**Restart** 对话框会告诉你这次重启是否会构建新镜像，以及是哪项变更的设置需要这次构建。
+
+当运行部署的 worker 停止时（例如 Coolify 宿主机内存耗尽），只要超过服务器部署超时时间再加 10 分钟仍没有任何日志更新，Coolify 就会将该部署判定为失败。随后下一个排队的部署会开始执行。
+
+删除应用会取消其排队中和进行中的部署，并删除部署服务器与构建服务器上的对应构建容器。
 
 ## 查看部署历史
 

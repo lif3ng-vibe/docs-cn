@@ -1,0 +1,231 @@
+---
+title: 渲染仪表盘
+description: 使用 LiveArtifactRenderer，通过工具响应或 id 展示仪表盘。
+---
+
+`LiveArtifactRenderer` 在浏览器中展示仪表盘。它会把仪表盘的数据请求发送到你的 interpreter 路由，并在编辑之后切换到新版本。
+
+```tsx title="components/dashboard.tsx"
+"use client";
+
+import { library } from "@openuidev/dashboard-library";
+import { LiveArtifactRenderer } from "@openuidev/react-ui/cloud";
+
+export function Dashboard({ response }: { response: string }) {
+  return (
+    <LiveArtifactRenderer
+      response={response}
+      library={library}
+      interpreter={{ url: "/api/interpreter" }}
+    />
+  );
+}
+```
+
+渲染器必须位于 [`OpenUICloudProvider`](/docs/dashboards/authentication#连接浏览器) 内部，由它提供用户的前端 token。
+
+## 属性
+
+| 属性                                    | 说明                                                                                      |
+| --------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `response`                              | `create` 或 `edit` 返回的响应，原样传入。                                                 |
+| `id`                                    | 仪表盘的 id，用来代替 `response`。用于打开已保存的仪表盘，例如来自列表中的仪表盘。        |
+| `library`                               | 组件库。使用与服务器上规范来源相同的组件库。                                              |
+| `interpreter`                           | 查询在哪里运行：路由用 `{ url, headers? }`，或是一个接受该请求的异步函数。                |
+| `preview`                               | `true`（默认）：显示一张可打开仪表盘的卡片。`false`：仪表盘就地渲染。                     |
+| `renderInHtmlElement`                   | 仪表盘打开时所在的元素，例如侧边面板。默认：卡片下方。                                    |
+| `isOpen`, `onOpenChange`, `defaultOpen` | 控制仪表盘是否从它的卡片打开。                                                            |
+| `actions`                               | 打开的仪表盘工具栏中的按钮，位于关闭按钮旁边。                                            |
+| `enableProvenance`                      | 展示数据来自哪里：工具栏中的 Sources 按钮、检查模式，以及每个组件的气泡弹窗。参见[数据来源](#数据来源)。 |
+| `onError`                               | 接收渲染、查询和加载错误。                                                                |
+| `pollInterval`                          | 打开的仪表盘检查编辑与访问权限变更的频率，单位毫秒（至少 3s）。`false`：从不检查。        |
+| `className`                             | 附加到根元素上。                                                                          |
+
+## 布局
+
+### 聊天中的卡片
+
+默认情况下，渲染器会显示一张卡片，上面有仪表盘的标题和状态。点击它即可在卡片下方打开仪表盘。
+
+```tsx
+<LiveArtifactRenderer response={response} library={library} interpreter={interpreter} />
+```
+
+### 侧边面板
+
+把面板元素作为 `renderInHtmlElement` 传入。卡片仍留在聊天中，仪表盘则在面板中打开：
+
+```tsx
+const [panel, setPanel] = useState<HTMLElement | null>(null);
+
+<>
+  <Chat>
+    <LiveArtifactRenderer
+      response={response}
+      library={library}
+      interpreter={interpreter}
+      renderInHtmlElement={panel}
+    />
+  </Chat>
+  <aside ref={setPanel} />
+</>;
+```
+
+### 就地渲染
+
+设置 `preview={false}` 后，仪表盘会在渲染器所在的位置渲染，不带卡片。适用于整页展示，或由应用自行管理的面板：
+
+```tsx
+<LiveArtifactRenderer id={id} library={library} interpreter={interpreter} preview={false} />
+```
+
+在此模式下，除非传入 `Chrome` 插槽，否则渲染器不会绘制外框。参见[插槽](#插槽)。
+
+### 工具返回之前
+
+模型会在 `create` 运行之前就写出工具调用的参数，而这可能需要一段时间。在调用开始时便挂载渲染器，不传 `response` 或 `id`。在结果到达之前，它会显示 `Pending` 插槽（一张仪表盘草图），随后由同一个渲染器流式输出仪表盘：
+
+```tsx
+<LiveArtifactRenderer
+  response={toolCall.result} // undefined while the call runs
+  library={library}
+  interpreter={interpreter}
+  preview={false}
+/>
+```
+
+如果调用停止或失败且没有返回结果，请卸载它，否则它会一直停留在 pending 状态。在 `AgentInterface` 中，来自 `@openuidev/react-ui/cloud/agent-interface` 的 `defineLiveArtifactRenderer` 会同时处理这两件事。
+
+结果可能在仪表盘还没写出来时就到达，此时模型仍在调用你的数据工具。这种情况下 `Pending` 会一直显示，直到仪表盘开始流式输出。区域中央的构建动态会说明它当前在做什么：先是 “Thinking…”，随后是按名称显示的各项调用（调用工具时显示 “Calling list_orders…”，编写脚本时显示 “Writing and testing revenueByDay…”），接着在编写仪表盘时显示 “Building dashboard…”。
+
+## 插槽
+
+渲染器的每个部分都是一个插槽，以子组件的形式传入。插槽可以省略以保留默认外观，可以传入 props 来修改默认值，也可以传入 children 来替换它的外观。
+
+| 插槽                                                                          | 区域    | 说明                                                                                                       |
+| ----------------------------------------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------- |
+| `Preview`                                                                     | Preview | 打开仪表盘的卡片。                                                                                         |
+| `PreviewTitle`, `PreviewDescription`, `PreviewLoader`, `PreviewError`         | Preview | 卡片的各个部分。                                                                                           |
+| `Chrome`                                                                      | Chrome  | 打开的仪表盘外框：一条工具栏，然后是内容。                                                                 |
+| `ChromeTitle`, `ChromeLoader`, `EditedNotice`, `ChromeActions`, `CloseButton` | Chrome  | 工具栏的各个部分。                                                                                         |
+| `ProvenanceToggle`                                                            | Chrome  | Sources 按钮。仅在启用 `enableProvenance` 时可用。                                                         |
+| `Content`                                                                     | Chrome  | 仪表盘本身。                                                                                               |
+| `Pending`, `Loading`, `Error`                                                 | Content | 仅在仪表盘尚无内容、正在加载或失败之后显示，即使传入了自定义 children 也会显示。                           |
+| `Provenance`                                                                  | Content | 接受 `describeSource`。仅在启用 `enableProvenance` 时可用。                                                |
+
+例如，一个带有自定义页头的全高面板：
+
+```tsx
+<LiveArtifactRenderer id={id} library={library} interpreter={interpreter} preview={false}>
+  <LiveArtifactRenderer.Chrome>
+    <header className="panel-header">
+      <LiveArtifactRenderer.ChromeTitle />
+      <StatusBadge />
+    </header>
+    <LiveArtifactRenderer.Content className="panel-body">
+      <LiveArtifactRenderer.Pending color="#2c59f5" />
+      <LiveArtifactRenderer.Loading label="Loading live data…" />
+      <LiveArtifactRenderer.Error>
+        <DashboardError />
+      </LiveArtifactRenderer.Error>
+    </LiveArtifactRenderer.Content>
+  </LiveArtifactRenderer.Chrome>
+</LiveArtifactRenderer>
+```
+
+插槽只会在它所属的区域内渲染：`ChromeTitle` 放在 `Chrome` 之外不会渲染任何内容。
+
+## 渲染器状态
+
+`useArtifactRenderer()` 可以在任意插槽内部获取渲染器的状态：
+
+```tsx
+import { useArtifactRenderer } from "@openuidev/react-ui/cloud";
+
+function StatusBadge() {
+  const { isStreaming, isFetching, error } = useArtifactRenderer();
+  if (error) return <span>Couldn't load</span>;
+  if (isStreaming) return <span>Generating</span>;
+  if (isFetching) return <span>Loading data</span>;
+  return <span>Live</span>;
+}
+
+function DashboardError() {
+  const { error, retry } = useArtifactRenderer();
+  return (
+    <div role="alert">
+      <p>
+        {error?.source === "query" ? "Some data didn't load." : "This dashboard couldn't be shown."}
+      </p>
+      {retry && <button onClick={retry}>Try again</button>}
+    </div>
+  );
+}
+```
+
+| 字段                      | 说明                                                                                                        |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `id`, `title`             | 仪表盘的 id 和标题。                                                                                        |
+| `isOwner`, `isEditable`   | 用户是否为所有者，以及能否编辑、重命名和共享。在打开期间保持最新。                                          |
+| `isPending`               | 还没有可显示的内容：创建它的工具调用正在运行，或构建尚未开始写入。                                          |
+| `isStreaming`             | 仪表盘正在生成。                                                                                            |
+| `isEditing`               | 新版本正流式覆盖屏幕上的版本（一次编辑）。                                                                  |
+| `isFetching`              | 它的查询正在运行。                                                                                          |
+| `isLoading`               | 以上三者之一。                                                                                              |
+| `step`                    | 构建期间为 `{ tools, scripts }`：正在调用的数据工具和正在编写的脚本，初始为空。                              |
+| `justUpdated`             | 最近几秒内，更新的版本替换了屏幕上的版本。                                                                  |
+| `error`                   | 加载错误（`source: "artifact"`）或查询错误（`source: "query"`）。                                            |
+| `retry`                   | 重试失败的部分。没有可重试的内容时为 undefined。                                                            |
+| `isOpen`, `open`, `close` | 仪表盘带卡片时的打开状态。                                                                                  |
+| `preview`                 | 渲染器是否带卡片。                                                                                          |
+
+## 数据来源
+
+启用 `enableProvenance` 后，工具栏会出现一个 Sources 按钮。它会开启检查模式，为每个读取查询的组件描边；点击某个组件会打开一个气泡弹窗，列出它的查询、公式和结果。旁边的箭头则会打开 All sources（全部来源），其中列出仪表盘中的每一个查询。
+
+```tsx
+<LiveArtifactRenderer id={id} library={library} interpreter={interpreter} enableProvenance />
+```
+
+把 `describeSource` 传给 `Provenance`，即可标注你的工具名称并展示它们运行的代码：
+
+```tsx
+import type { SourceDescription } from "@openuidev/react-ui/cloud";
+
+function describeSource(toolName: string, args: unknown): SourceDescription | undefined {
+  if (toolName === "postgres_query") {
+    return { kind: "Postgres", codeLabel: "SQL", code: (args as { sql: string }).sql };
+  }
+}
+
+<LiveArtifactRenderer id={id} library={library} interpreter={interpreter} enableProvenance>
+  <LiveArtifactRenderer.Chrome>
+    <LiveArtifactRenderer.ChromeActions />
+    <LiveArtifactRenderer.Content>
+      <LiveArtifactRenderer.Provenance describeSource={describeSource} />
+    </LiveArtifactRenderer.Content>
+  </LiveArtifactRenderer.Chrome>
+</LiveArtifactRenderer>;
+```
+
+在使用了自定义 children 的 `Chrome` 中，用 `ProvenanceToggle` 放置 Sources 按钮，方式与 `CloseButton` 相同。
+
+组件通过 React 自身的组件树来查找，组件库无需任何改动。在无法读取该组件树的地方，只会找到标记了 `bindSource()` 的组件（参见 [`defineComponent`](/docs/api-reference/react-lang#definecomponentconfig)）。每次渲染都传入同一个 `library` 对象，例如在模块层创建的那个：每次渲染都新建组件库会导致整个仪表盘重新渲染。
+
+## 主题
+
+`@openuidev/dashboard-library` 的 `ThemeProvider` 用于设置组件的模式，即 `"light"`（默认）或 `"dark"`，并接受 `lightTheme` 和 `darkTheme` 覆盖项。它是可选的。
+
+## interpreter 作为函数
+
+`interpreter` 也接受一个异步函数，例如 server action。它接收请求并返回结果：
+
+```tsx
+<LiveArtifactRenderer
+  response={response}
+  library={library}
+  interpreter={(request) => runQuery(request)}
+/>
+```
+
+请求中包含 `id`、`version`、`name` 和 `arguments`。把它传给服务器端的 `dashboards.interpreter.execute()`，做法见 [interpreter 路由](/docs/dashboards/connect-data#添加解释器路由)。

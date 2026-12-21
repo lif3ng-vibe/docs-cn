@@ -1,0 +1,31 @@
+---
+title: CopyPrompt
+tagline: "单行提示词，附带“Copy prompt”按钮，供读者粘贴到 AI 编码智能体。"
+props:
+  - name: text
+    type: string
+    required: true
+    description: 展示并复制的提示词。屏幕上截断为单行显示，但复制的始终是完整文本。
+---
+import Showcase from "@/components/showcase/Showcase.astro";
+import { CopyPrompt } from "@/components/ui/copy-prompt";
+import ComponentInstall from "@/components/showcase/ComponentInstall.astro";
+import ComponentProps from "@/components/showcase/ComponentProps.astro";
+
+## 安装
+
+<ComponentInstall slug="copy-prompt" />
+
+## 预览
+
+<Showcase code={`<CopyPrompt text="Read https://nimbus-docs.com/llms.txt then help me set up a docs site with Nimbus." />`}>
+  <div class="w-full text-left">
+    <CopyPrompt text="阅读 https://nimbus-docs.com/llms.txt，然后帮我用 Nimbus 搭建一个文档站。" />
+  </div>
+</Showcase>
+
+## API 参考
+
+组件接受的每一个 prop，全部来自同一处声明。
+
+<ComponentProps slug="copy-prompt" />

@@ -5,10 +5,12 @@ description: "PHP2Shell（CVE-2026-109618 与 CVE-2026-109619）对应的 Coolif
 
 # 2026 年 PHP 安全公告（PHP2Shell）
 
-**最后更新：2026 年 10 月 21 日——修复版本已发布**。
+**最初发布于 2026 年 10 月 21 日**。
+
+下方的版本表和恢复步骤记录的是 10 月 PHP2Shell 事件的应对措施。对于当前的自托管安装，请按照 [Coolify 更新指南](/core/instance-management/update) 操作。[11 月 19 日发布的 v4.7.6 版本](https://github.com/coollabsio/coolify/releases/tag/v4.7.6#security) 包含额外的依赖安全修复。已部署的 PHP 应用请单独更新。
 
 <Callout type="error" title="立即更新自托管的 Coolify">
-PHP2Shell 包含两个严重的 PHP 远程代码执行漏洞，编号分别为 [CVE-2026-109618](https://www.cve.org/CVERecord?id=CVE-2026-109618) 和 [CVE-2026-109619](https://www.cve.org/CVERecord?id=CVE-2026-109619)。所有 v4 版本线中未打补丁的 Coolify 安装均受影响。请安装下文列出的修复版本；**推荐使用 v4.4.7**。
+PHP2Shell 包含两个严重的 PHP 远程代码执行漏洞，编号分别为 [CVE-2026-109618](https://www.cve.org/CVERecord?id=CVE-2026-109618) 和 [CVE-2026-109619](https://www.cve.org/CVERecord?id=CVE-2026-109619)。所有 v4 版本线中未打补丁的 Coolify 安装均受影响。10 月公告针对该事件推荐 **v4.4.7**。
 </Callout>
 
 ## 已修复的 Coolify 版本
@@ -23,9 +25,9 @@ PHP 修复已向后移植到每一条 v4 minor 版本线。如果你需要停留
 | v4.3.x | [v4.3.24](https://github.com/coollabsio/coolify/releases/tag/v4.3.24) |
 | v4.4.x | [v4.4.7](https://github.com/coollabsio/coolify/releases/tag/v4.4.7) |
 
-**我们建议尽可能升级到 v4.4.7**。停留在较旧的 minor 版本线虽然能解决 PHP2Shell，但会错过其他未向后移植的安全修复。
+这些是针对 10 月事件的首批修复版本。后续修复请使用当前稳定版本。
 
-## 自托管 Coolify 用户
+## 自托管 Coolify 的 10 月恢复流程
 
 ### 从仪表盘更新 v4.4
 

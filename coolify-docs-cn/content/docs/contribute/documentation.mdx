@@ -208,6 +208,6 @@ bun run dev
 
 ## 未发布功能的 API schema
 
-API 参考读取 `config/openapi.json`。抓取脚本默认使用上游 Coolify 的 `main` 分支；如果要为未发布的特性撰写文档，请把 `COOLIFY_OPENAPI_URL` 设为对应 release 版本的原始 schema URL。刷新 schema 后，请检查生成的端点路由和重定向。网络故障时会保留本地 spec，因此提交 API 相关改动前，请确认其中包含预期的端点。
+API 参考读取 `config/openapi.json`。抓取脚本会下载最新稳定版 Coolify release 的 schema，因为 Coolify `main` 分支可能包含尚未发布的 API 变更。如果要为未发布的特性撰写文档，请把 `COOLIFY_OPENAPI_URL` 设为对应 release 版本的原始 schema URL。刷新 schema 后，请检查生成的端点路由和重定向。网络故障时会保留本地 spec，因此提交 API 相关改动前，请确认其中包含预期的端点。
 
 </CoolDocsPage>

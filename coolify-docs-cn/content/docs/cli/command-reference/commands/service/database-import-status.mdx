@@ -1,11 +1,11 @@
 ---
 title: "Database import status"
-description: "显示导入状态"
+description: "Show the status of an import"
 ---
 
 # Database import status
 
-显示导入状态
+Show the status of an import
 
 ## 用法
 
@@ -17,8 +17,8 @@ coolify service database import status <service_uuid> <database_uuid> <activity_
 
 | 选项 | 类型 | 必填 | 默认值 | 说明 |
 | :--- | :--- | :---: | :--- | :--- |
-| `--poll-interval` | `duration` | 否 | `3s` | 设置 --wait 时的状态轮询间隔 |
-| `--wait` | `boolean` | 否 | `false` | 等待导入完成；失败时以非零状态退出 |
+| `--poll-interval` | `duration` | 否 | `3s` | Status polling interval when --wait is set |
+| `--wait` | `boolean` | 否 | `false` | Wait until the import finishes; exits non-zero if it fails |
 
 ## 查看当前帮助
 

@@ -1,0 +1,168 @@
+---
+title: 查询与变更
+description: 通过你的工具读取和写入数据。模型负责写好接线，运行时负责执行。
+---
+
+import { QueryFlowDiagram } from "@/components/openui-lang-diagrams";
+
+查询（query）与变更（mutation）把生成的 UI 连接到你的后端。模型写出调用哪个工具、结果放在哪里；运行时直接调用你的工具，不经过模型。
+
+例如，客服智能体要求 “一个展示未关闭工单的表格，外加一个新建工单的表单”。模型写出一个列出工单的 `Query` 和一个创建工单的 `Mutation`。表格由你的 API 填充，用户提交表单后，每个新工单都会出现在表格里。没有任何一次点击经过模型。
+
+<QueryFlowDiagram />
+
+**工具**（tool）是你的应用暴露的任何函数：数据库查询、API 调用或计算。模型生成调用这些工具的 `Query` 和 `Mutation` 语句，运行时执行它们并把结果填入你的 UI。
+
+## 用 Query 读取数据
+
+```text
+data = Query("list_tickets", {}, {rows: []})
+```
+
+各参数含义：
+
+1. `"list_tickets"`：工具名称，对应你的 `toolProvider` 暴露的某个工具。
+2. `{}`：传给工具的参数。
+3. `{rows: []}`：默认值。在工具响应之前，UI 先渲染它。
+
+有了默认值，UI 就能在数据加载期间先渲染出来。
+
+## 使用 Query 结果
+
+查询结果就是数据，用点号访问字段：
+
+```text
+tbl = Table([Col("Title", data.rows.title), Col("Status", data.rows.status)])
+chart = LineChart(data.rows.day, [Series("Views", data.rows.views)])
+```
+
+`data.rows.title` 会取每一行的 `title` 字段，相当于按列提取。
+
+### 响应式查询
+
+在查询参数中传入 `$variable`，变量变化时查询会重新执行：
+
+```text
+$days = "7"
+data = Query("analytics", {days: $days}, {rows: []})
+filter = Select("days", [SelectItem("7", "7 days"), SelectItem("30", "30 days")], null, null, $days)
+```
+
+用户选择 “30” 后，`$days` 更新，Query 带着 `{days: "30"}` 重新拉取，图表随之更新。
+
+### 自动刷新
+
+第四个参数以秒为单位设置刷新间隔：
+
+```text
+health = Query("get_server_health", {}, {cpu: 0, memory: 0}, 30)
+```
+
+它会每 30 秒重新拉取一次数据。
+
+## 用 Mutation 写入数据
+
+```text
+createResult = Mutation("create_ticket", {title: $title, priority: $priority})
+```
+
+Mutation 不会在页面加载时执行，只有在动作（action）用 `@Run` 运行它时才执行：
+
+```text
+submitBtn = Button("Create", Action([@Run(createResult), @Run(tickets), @Reset($title)]))
+```
+
+这个按钮按顺序执行三个动作：
+
+1. `@Run(createResult)` 执行变更并创建工单。
+2. `@Run(tickets)` 重新拉取工单查询，表格随之刷新。
+3. `@Reset($title)` 清空标题字段。
+
+如果变更失败，其后的动作不会执行。
+
+### 错误处理
+
+检查 `result.status` 来展示反馈。把每个检查赋值给一条语句，再放进布局：
+
+```text
+createError = createResult.status == "error" ? Callout("error", "Failed", createResult.error) : null
+createDone = createResult.status == "success" ? Callout("success", "Created", "Ticket added.") : null
+```
+
+## 工具如何接入运行时
+
+`Renderer` 接收一个执行工具的 `toolProvider` prop，可以传入函数映射表或 [MCP](https://modelcontextprotocol.io/docs/getting-started/intro) 客户端。`Renderer` 是客户端组件，因此这些函数在浏览器中运行。把它们指向你的 API 路由：
+
+```tsx
+// Function map
+<Renderer
+  toolProvider={{
+    list_tickets: async () => fetch("/api/tickets").then((r) => r.json()),
+  }}
+  response={code}
+  library={library}
+/>
+
+// Or an MCP client
+<Renderer toolProvider={mcpClient} response={code} library={library} />
+```
+
+## 完整示例
+
+一个工单跟踪页面，包含创建表单和一个表格。
+
+你的应用向渲染器提供两个工具，每个工具调用你服务器上的一个 API 路由：
+
+```tsx
+"use client";
+
+import { Renderer } from "@openuidev/react-lang";
+import { openuiLibrary } from "@openuidev/react-ui";
+
+export function Tickets({ response }: { response: string }) {
+  return (
+    <Renderer
+      library={openuiLibrary}
+      response={response}
+      toolProvider={{
+        list_tickets: async () => fetch("/api/tickets").then((r) => r.json()),
+        create_ticket: async (args) =>
+          fetch("/api/tickets", { method: "POST", body: JSON.stringify(args) }).then((r) =>
+            r.json(),
+          ),
+      }}
+    />
+  );
+}
+```
+
+模型输出如下：
+
+```text
+root = Stack([CardHeader("Tickets"), form, createError, tbl])
+$title = ""
+$priority = "medium"
+tickets = Query("list_tickets", {}, {rows: []})
+createResult = Mutation("create_ticket", {title: $title, priority: $priority})
+form = Form("create", Buttons([submitBtn]), [titleField, priorityField])
+titleField = FormControl("Title", Input("title", "Ticket title", "text", {required: true}, $title))
+priorityField = FormControl("Priority", Select("priority", [SelectItem("low", "Low"), SelectItem("medium", "Medium"), SelectItem("high", "High")], null, null, $priority))
+submitBtn = Button("Create", Action([@Run(createResult), @Run(tickets), @Reset($title, $priority)]), "primary")
+createError = createResult.status == "error" ? Callout("error", "Could not create the ticket", createResult.error) : null
+tbl = Table([Col("Title", tickets.rows.title), Col("Priority", tickets.rows.priority)])
+```
+
+用户会看到一个表单和一张显示当前工单的表格。用户输入标题、选择优先级，然后点击 “Create”。渲染器先调用 `create_ticket`，再调用 `list_tickets`，新工单随即出现在表格中，表单被清空。如果 `create_ticket` 失败，表格上方会出现错误提示框。
+
+## 何时使用
+
+以下场景适合使用查询和变更：
+
+- UI 展示的数据存在于你的系统中，例如工单、订单或指标。
+- 数据在响应之后还会变化，而 UI 应显示最新的数据行。
+- 用户需要在 UI 中创建、更新或删除记录。
+
+以下场景不要使用：
+
+- 数据量小且在模型回答时已固定。模型可以直接把这些值写进程序。
+- 结果需要模型进一步推理。在模型回答前先在后端调用该工具，或改用 `@ToAssistant`。

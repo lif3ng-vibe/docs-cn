@@ -1,7 +1,7 @@
 ---
 title: "活动"
 description: "覆盖所有 worktree 的线程式智能体动态流：完成、阻塞、回复预览与 worktree 创建事件。"
-source: "https://www.onorca.dev/docs/activity"
+source: "https://orca.dev/docs/activity"
 ---
 
 侧边栏的 **Agents** 入口打开一个覆盖所有 worktree 的线程式智能体事件流——完成、阻塞提问、未读状态与 worktree 创建。它补充按 worktree 的[通知](/notifications)视图，给你一个按时间顺序分诊的统一界面。
@@ -9,6 +9,18 @@ source: "https://www.onorca.dev/docs/activity"
 该入口默认开启。自你上次查看后有新事件到达时显示未读徽标；点击某条会跳到对应的 worktree 与窗格——与系统通知的交接方式相同。
 
 在 macOS 上用 `Cmd+F`、Windows 与 Linux 上用 `Ctrl+F` 聚焦动态流过滤器。当内嵌终端持有焦点时，同一快捷键仍留给终端。
+
+动态流头部会反映生效的过滤器。右键智能体行可见其操作；按住 `Cmd`（Windows / Linux 上 `Ctrl`）可多选若干行并一次性批量执行同一操作；对行执行操作后你仍留在活动视图中。
+
+## 实验性活动收件箱
+
+启用 **Settings → Experimental → Activity Center**，再打开 **Activity**，即可得到一个按最新在前排序的统一收件箱。它把已完成的智能体轮次、等待你的智能体、**Needs you** 里的 bot 事项与 bot 访问请求汇集在一起。正在运行的工作与已派发的子 worker 不会出现在这个收件箱里。Activity 按钮上的圆点表示有待审阅的内容；选中条目即可打开。
+
+已读的行会留在收件箱里，直到你清除它们。用 **Unreads** 过滤列表，或用 **Select** 批量标记多行为已读/未读或一起清除。仍需要你输入的条目无法清除。已读、未读与清除状态会跨配对设备同步。
+
+选中一个 bot 事项即可在不离开工作区的情况下在浮层中阅读并回复。在浮层里选 **Open in bot**，或 `Cmd`-点击（Windows / Linux 上 `Ctrl`-点击）该事项，可打开完整的 bot 面板。
+
+实验 rail 关闭时，原有的动态流与头部铃铛仍然可用。
 
 ## 显示什么内容
 

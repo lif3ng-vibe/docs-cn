@@ -1,0 +1,49 @@
+name: 为已译 Markdown 站出设计稿
+description: 上游无文档站、hub 内以默认 Starlight 自建的那批站——用 impeccable 出 2-3 个设计稿截图回帖供选择，/reply 选定后自建 web 端，与现有站并行交付
+title: "[design] <站点名>"
+labels: ["design-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        面向**已翻译完成、但上游只有仓库 Markdown 没有文档站**的那批站（hub 内当前以默认 Starlight 自建）。填完后**不会自动启动**：需由有写权限的人补打 `design` label 触发 CI（防外部 issue 烧 token）。
+        - 下拉只列这类站；译文已在 hub 里，CI **不重译**，直接用现有中文内容出设计稿
+        - CI 用 impeccable 出 2-3 个文档站设计方向（首页 hero + 文档页，用站内真实内容渲染），Playwright 截图回帖内嵌
+        - 看完回复 `/reply 选 A/B/C`（可带修改意见）确认后，CI 按选定方向自建 web 端
+        - **与现有站并行**：并行站 slug 为 `<slug>-site`，建在独立目录 `<slug>-site-docs-cn/`，部署到 `/docs-cn/<slug>-site/`；现有 `<slug>-docs-cn/` 全程不动，两站同时在线可逐页对照（页面路径一致）
+        - 并行站是试用期变体，**不进 docs-compare 对照登记**；满意后决定是否只保留设计版（届时另开 issue 改名/清理，并补做对照登记）
+        - CI 遇到不确定的点会回帖并打 `needs-input` label——**回复 `/reply <你的答复>`（或 `/continue`）即继续执行**，进度不丢
+        - 额度耗尽回帖 quota-blocked，额度恢复后 `/continue` 断点续跑
+  - type: dropdown
+    id: site
+    attributes:
+      label: 站点 slug
+      description: 只列上游无文档站、内容来自仓库 Markdown 的已译站点（列表由 scripts/gen-check-options.cjs 按 sites.json 的 upstreamDocs=md 生成，勿手改）
+      options:
+        # DESIGN_SITE_OPTIONS:BEGIN（scripts/gen-check-options.cjs 重写此区间，勿手改）
+        - mattpocock-skills
+        - agency-agents
+        - ai-coding-dictionary
+        - ai-memory
+        - openrig
+        - gstack
+        # DESIGN_SITE_OPTIONS:END
+    validations:
+      required: true
+  - type: textarea
+    id: design-notes
+    attributes:
+      label: 设计倾向补充
+      description: 可选。如「偏极简、深色优先、强调代码块」「参考某站的风格」；留空则由 impeccable 自行探索方向
+    validations:
+      required: false
+  - type: dropdown
+    id: deploy-mode
+    attributes:
+      label: 上线方式
+      description: 自动合并=选定设计建站完成后直接合入 master 并触发部署（无 PR）；人工 review=交付 PR 等确认后再合并。两者新站都在独立目录，不影响现有站
+      options:
+        - 自动合并上线
+        - 人工 review 后合并
+    validations:
+      required: false

@@ -33,6 +33,7 @@ export interface OpenApiSecurityScheme {
   bearerFormat?: string;
   flows?: Record<string, { scopes?: Record<string, string> }>;
   openIdConnectUrl?: string;
+  "x-displayName"?: unknown;
 }
 
 export interface OpenApiInfo {
@@ -43,6 +44,13 @@ export interface OpenApiInfo {
 
 export interface OpenApiServer {
   url: string;
+  description?: string;
+  variables?: Record<string, OpenApiServerVariable | undefined>;
+}
+
+export interface OpenApiServerVariable {
+  default?: string;
+  enum?: string[];
   description?: string;
 }
 
@@ -73,11 +81,9 @@ export const HTTP_METHODS = [
 
 export type HttpMethod = (typeof HTTP_METHODS)[number];
 
-/** How deep the schema walk descends before linking out. */
-export const SCHEMA_FIELD_DEPTH = 6;
-
 export type OpenApiPathItem = {
   parameters?: OpenApiParameter[];
+  servers?: OpenApiServer[];
 } & Partial<Record<HttpMethod, OpenApiOperation>>;
 
 export interface OpenApiOperation {
@@ -90,9 +96,15 @@ export interface OpenApiOperation {
   requestBody?: OpenApiRequestBody;
   responses?: Record<string, OpenApiResponse>;
   security?: OpenApiSecurityRequirement[];
+  servers?: OpenApiServer[];
   /** The `x-codeSamples` vendor extension; spec-authored samples win over derived. */
   "x-codeSamples"?: unknown;
   "x-code-samples"?: unknown;
+  /** Nimbus's own: the operation's place among its section's operations. Lower
+   *  comes first; operations without it follow, in the spec's order. */
+  "x-nimbus-order"?: number;
+  /** Nimbus's own: `false` leaves the operation out of Try it. */
+  "x-nimbus-try-it"?: boolean;
 }
 
 export interface OpenApiParameter {
@@ -102,6 +114,13 @@ export interface OpenApiParameter {
   required?: boolean;
   deprecated?: boolean;
   schema?: OpenApiSchema;
+  example?: unknown;
+  examples?: Record<string, { value?: unknown; externalValue?: string } | undefined>;
+  style?: string;
+  explode?: boolean;
+  allowReserved?: boolean;
+  /** Instead of `schema`: the value's media type and schema (exactly one entry). */
+  content?: Record<string, OpenApiMediaType | undefined>;
 }
 
 export interface OpenApiRequestBody {
@@ -130,6 +149,16 @@ export interface OpenApiMediaType {
       externalValue?: string;
     }
   >;
+  /** How each property of a form body is serialized. */
+  encoding?: Record<string, OpenApiEncoding | undefined>;
+}
+
+export interface OpenApiEncoding {
+  contentType?: string;
+  headers?: Record<string, OpenApiParameter | undefined>;
+  style?: string;
+  explode?: boolean;
+  allowReserved?: boolean;
 }
 
 export interface OpenApiSchema {
@@ -137,6 +166,8 @@ export interface OpenApiSchema {
   title?: string;
   description?: string;
   deprecated?: boolean;
+  readOnly?: boolean;
+  writeOnly?: boolean;
   format?: string;
   properties?: Record<string, OpenApiSchema>;
   required?: string[];
@@ -148,16 +179,25 @@ export interface OpenApiSchema {
   const?: unknown;
   default?: unknown;
   example?: unknown;
+  /** OAS 3.1 / JSON Schema example list. */
+  examples?: unknown[];
   nullable?: boolean;
   oneOf?: OpenApiSchema[];
   anyOf?: OpenApiSchema[];
   allOf?: OpenApiSchema[];
+  /** JSON Schema conditional; the sampler merges `if` and `then`. */
+  if?: OpenApiSchema;
+  then?: OpenApiSchema;
   discriminator?: { propertyName: string; mapping?: Record<string, string> };
   minimum?: number;
   maximum?: number;
+  uniqueItems?: boolean;
   minLength?: number;
   maxLength?: number;
   pattern?: string;
+  /** OAS 3.1 / JSON Schema: a string's media type (raw bytes, unless `contentEncoding` is set). */
+  contentMediaType?: string;
+  contentEncoding?: string;
   /** Present on schemas the parser could not fully dereference (a cycle). */
   $ref?: string;
   /** Schema name recovered from the components map, when known. */

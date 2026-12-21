@@ -1,0 +1,307 @@
+---
+title: 定义组件
+description: 用 Zod 与 React 渲染器定义 OpenUI 组件。
+---
+
+import { GatewayCallout } from "./components/gateway-callout";
+
+用 `defineComponent(...)` 注册每个组件，再用 `createLibrary(...)` 组装组件库。
+
+<GatewayCallout description="Gateway 会依据这些组件定义校验生成的 OpenUI Lang，并在流式输出中纠正违反 schema 的内容。" />
+
+## 核心 API
+
+```tsx
+import { defineComponent, createLibrary } from "@openuidev/react-lang";
+import { z } from "zod/v4";
+
+const StatCard = defineComponent({
+  name: "StatCard",
+  description: "Displays a metric label and value.",
+  props: z.object({
+    label: z.string(),
+    value: z.string(),
+  }),
+  component: ({ props }) => (
+    <div>
+      <strong>{props.label}</strong>
+      <div>{props.value}</div>
+    </div>
+  ),
+});
+
+export const myLibrary = createLibrary({
+  root: "StatCard",
+  components: [StatCard],
+});
+```
+
+如果你想要一个同时兼容 `zod@3.25.x` 与 `zod@4` 的 import 路径，OpenUI 组件 schema 请使用 `import { z } from "zod/v4"`。
+
+## `defineComponent` 的必填字段
+
+1. `name`：组件在 OpenUI Lang 中的调用名。
+2. `props`：`z.object(...)` schema。键的顺序决定位置参数的顺序。
+3. `description`：用于提示词中的组件签名行。
+4. `component`：接收 `{ props, renderNode }` 的 React 渲染器。
+
+## 用 `.ref` 实现嵌套
+
+```tsx
+import { defineComponent } from "@openuidev/react-lang";
+import { z } from "zod/v4";
+
+const Item = defineComponent({
+  name: "Item",
+  description: "Simple item",
+  props: z.object({ label: z.string() }),
+  component: ({ props }) => <div>{props.label}</div>,
+});
+
+const List = defineComponent({
+  name: "List",
+  description: "List of items",
+  props: z.object({
+    items: z.array(Item.ref),
+  }),
+  component: ({ props, renderNode }) => <div>{renderNode(props.items)}</div>,
+});
+```
+
+## 用 `z.union` 组合多种子组件类型
+
+要定义接受多种子组件的容器组件，可以使用 `z.union` 函数来定义子组件。
+
+```tsx
+import { defineComponent } from "@openuidev/react-lang";
+import { z } from "zod/v4";
+
+const TextBlock = defineComponent({/* ... */});
+const CalloutBlock = defineComponent({/* ... */});
+
+const TabItemSchema = z.object({
+  value: z.string(),
+  trigger: z.string(),
+  content: z.array(z.union([TextBlock.ref, CalloutBlock.ref])),
+});
+```
+
+## 动作 prop
+
+对接受动作的 prop（例如按钮的点击行为），使用 `action()`：
+
+```tsx
+import { action, defineComponent, useTriggerAction } from "@openuidev/react-lang";
+import { z } from "zod/v4";
+
+const Button = defineComponent({
+  name: "Button",
+  description: "Triggers an action",
+  props: z.object({
+    label: z.string(),
+    action: action().optional(),
+  }),
+  component: ({ props }) => {
+    const triggerAction = useTriggerAction();
+    return (
+      <button onClick={() => triggerAction(props.label, undefined, props.action)}>
+        {props.label}
+      </button>
+    );
+  },
+});
+```
+
+提示词会把该 prop 打印为 `action?: ActionExpression`，并教会模型可用的动作。参见[动作](/docs/openui-lang/actions)。
+
+## 为可复用的辅助 schema 命名
+
+用 `tagSchemaId(...)` 给多个 prop 共用的辅助 schema 起名字。这个名字会同时出现在提示词和组件库的 JSON Schema 中。
+
+```tsx
+import { defineComponent, tagSchemaId } from "@openuidev/react-lang";
+import { z } from "zod/v4";
+
+const ValidationRules = z.record(z.string(), z.any());
+tagSchemaId(ValidationRules, "ValidationRules");
+
+const Input = defineComponent({
+  name: "Input",
+  description: "A text input",
+  props: z.object({
+    name: z.string(),
+    rules: ValidationRules.optional(),
+  }),
+  component: ({ props }) => <input name={props.name} />,
+});
+```
+
+提示词会打印 `rules?: ValidationRules` 而不是 `rules?: Record<string, any>`，并且 JSON Schema 只在 `$defs.ValidationRules` 中定义一次该类型，各 prop 通过 `$ref` 指向它。如果这个名字已被组件、动作或另一个 schema 占用，JSON Schema 会改为就地展开该类型。组件已经通过 `defineComponent(...)` 自动获得名字，所以只有非组件的辅助 schema 才需要这样做。
+
+## 函数与动作
+
+组件库也可以添加自己的 `@` 函数和动作：
+
+```ts
+const library = createLibrary({
+  root: "Stack",
+  components: [Stack, Card, TextContent, Button],
+  functions: [percent], // defineFunction(...)
+  actions: [copyToClipboard], // defineAction(...)
+});
+```
+
+参见[函数](/docs/openui-lang/functions)与[动作](/docs/openui-lang/actions)。若要在现有组件库之上追加，参见[扩展组件库](#扩展组件库)。
+
+## `root` 字段
+
+`createLibrary` 的 `root` 选项指定 LLM 必须用哪个组件作为入口。生成的系统提示词会要求模型始终以 `root = <RootName>(...)` 开头。
+
+```ts
+const library = createLibrary({
+  root: "Stack", // → prompt tells LLM: "every program must define root = Stack(...)"
+  components: [Stack, Card, TextContent],
+});
+```
+
+它有两个作用：
+
+1. **约束 LLM**：模型总是把输出包在一个已知的顶层组件里，输出因此可预测。
+2. **支持流式**：root 语句位于最前面，UI 外壳可以立即渲染，子组件随后流式进入。
+
+`root` 必须与组件库中某个组件的 `name` 匹配。如果省略，提示词会用 "Root" 作为占位符。
+
+根组件还决定程序没有 `root` 语句时的回退行为。参见[入口语句](/docs/openui-lang/specification#入口语句)。
+
+内置组件库方面：`openuiLibrary` 使用 `Stack`（灵活的布局容器），而 `openuiChatLibrary` 使用 `Card`（为聊天响应优化的纵向容器）。
+
+## schema 元数据说明
+
+- 位置映射由 Zod 对象的键顺序驱动。
+- 必填/可选状态会被解析器校验使用。
+
+## 在提示词输出中为组件分组
+
+```ts
+const library = createLibrary({
+  root: "Stack",
+  components: [/* ... */],
+  componentGroups: [
+    { name: "Forms", components: ["Form", "FormControl", "Input", "Button", "Buttons"] },
+  ],
+});
+```
+
+### 为什么要分组？
+
+`componentGroups` 把生成的系统提示词组织成若干命名区块（例如 Layout、Forms、Charts）。这有助于 LLM 快速定位相关组件，而不必扫描一个扁平列表。没有分组时，所有组件签名都会出现在同一个 "Ungrouped" 标题下。
+
+分组还能让你把相关组件放在一起，让 LLM 明白哪些组件配合使用（例如 `Form` 与 `FormControl`、`Input`、`Select`）。
+
+### 添加分组说明
+
+每个分组都可以包含一个 `notes` 数组。这些字符串会紧跟在分组组件签名之后追加到生成的提示词里。可以用 notes 给 LLM 使用提示和约束：
+
+```ts
+componentGroups: [
+  {
+    name: "Forms",
+    components: ["Form", "FormControl", "Input", "TextArea", "Select"],
+    notes: [
+      "- Define EACH FormControl as its own reference for progressive streaming.",
+      "- NEVER nest Form inside Form.",
+      "- Form requires explicit buttons: Form(name, buttons, fields).",
+    ],
+  },
+  {
+    name: "Layout",
+    components: ["Stack", "Tabs", "TabItem", "Accordion", "AccordionItem"],
+    notes: [
+      '- For grid-like layouts, use Stack with direction "row" and wrap=true.',
+    ],
+  },
+],
+```
+
+notes 在提示词输出中的样子：
+
+```
+### Forms
+Form(id: string, buttons: Buttons, controls: FormControl[]) — Form container
+FormControl(label: string, field: Input | TextArea | Select) — Single field
+...
+- Define EACH FormControl as its own reference for progressive streaming.
+- NEVER nest Form inside Form.
+- Form requires explicit buttons: Form(name, buttons, fields).
+```
+
+### 提示词选项
+
+生成系统提示词时，可以传入 `PromptOptions` 进一步定制输出：
+
+```ts
+import type { PromptOptions } from "@openuidev/react-lang";
+
+const options: PromptOptions = {
+  preamble: "You are an assistant that outputs only OpenUI Lang.",
+  additionalRules: ["Always use Card as the root for chat responses."],
+  examples: [`root = Stack([title])\ntitle = TextContent("Hello", "large-heavy")`],
+};
+
+const prompt = library.prompt(options);
+```
+
+提示词生成的完整细节参见[系统提示词](/docs/openui-lang/system-prompts)。
+
+## 扩展组件库
+
+`library.extend(...)` 从现有组件库派生出新库，例如从 `@openuidev/react-ui` 的 `openuiChatLibrary` 派生。基础库不会被改动。
+
+```tsx
+export const shopLibrary = openuiChatLibrary.extend({
+  components: {
+    add: [{ component: ProductCard, slots: ["Card.children"] }],
+    override: [CodeBlock],
+    remove: ["RadarChart"],
+  },
+  functions: { add: [formatCurrency] },
+  actions: { add: [addToCart] },
+});
+```
+
+- `add` 接收新组件。`slots` 把组件放进某个父组件的签名中，形如 `"Parent.prop"`。
+- 简写 `"Card"` 只有在父组件恰好只有一个内容插槽时才可用。
+- `override` 替换同名组件；`remove` 把组件从组件库以及所有父组件中移除。
+- 派生库请在模块作用域创建一次。每次渲染都新建一个库会让 `Renderer` 从头重新解析。
+
+## LLM 生成最佳实践
+
+既然写 OpenUI Lang 的是 LLM，组件的设计选择就会直接影响生成质量。
+
+### 保持 schema 扁平
+
+深层嵌套的对象 prop 消耗 Token 并推高错误率。宁可多个简单组件，也不要一个深度嵌套的组件。
+
+### 有意识地排列 Zod 键的顺序
+
+必填 prop 放前面，可选 prop 放最后。最重要或最具区分度的 prop 应该放在第 0 位，因为生成时 LLM 最先看到它。
+
+### 使用有描述力的组件名
+
+LLM 按名字挑选组件。`PricingTable` 比 `Table3` 更清晰。`description` 字段可以进一步强化这一点。
+
+### 控制组件库规模
+
+每个组件都会加进系统提示词。只放这个用例下 LLM 真正需要的组件。组件越少，困惑越少，输出越好。
+
+### 用 `.ref` 组合，而不是深度嵌套
+
+`z.array(ChildComponent.ref)` 是惯用的组合方式。LLM 会把每个子组件生成为单独一行，从而可以独立流式输出、独立校验。
+
+### 在 `PromptOptions` 中提供示例
+
+一到两个具体示例能显著提升输出质量，对复杂或不常见的组件形态尤其如此。细节参见[系统提示词](/docs/openui-lang/system-prompts)。
+
+### 用带 notes 的 `componentGroups`
+
+把相关组件分组，并加上诸如 “比较用 BarChart，趋势用 LineChart” 的说明来引导 LLM 的选择。参见上文[组件分组](#在提示词输出中为组件分组)。

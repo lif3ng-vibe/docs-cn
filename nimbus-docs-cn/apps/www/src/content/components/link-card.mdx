@@ -4,11 +4,10 @@ tagline: "链接样式的卡片，可选前导图标、标题和描述。悬停�
 props:
   - name: title
     type: string
-    required: true
-    description: 渲染为卡片标签的标题。
+    description: 渲染为卡片标签的标题。标题需要格式时，改传 `title` 插槽。
   - name: description
     type: string
-    description: 标题下方的可选副标题。
+    description: 标题下方的可选副标题；也可用 `description` 插槽。
   - name: href
     type: string
     required: true
@@ -20,6 +19,13 @@ props:
 import Showcase from "@/components/showcase/Showcase.astro";
 import Example from "@/components/showcase/Example.astro";
 import { LinkCard } from "@/components/ui/link-card";
+import ComponentInstall from "@/components/showcase/ComponentInstall.astro";
+import ComponentProps from "@/components/showcase/ComponentProps.astro";
+
+## 安装
+
+<ComponentInstall slug="link-card" />
+
 
 ## 预览
 
@@ -68,3 +74,9 @@ import { LinkCard } from "@/components/ui/link-card";
     />
   </div>
 </Example>
+
+## API 参考
+
+组件接受的每一个 prop，全部来自同一处声明。
+
+<ComponentProps slug="link-card" />

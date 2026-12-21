@@ -1,0 +1,173 @@
+---
+title: v0.5
+description: OpenUI Lang v0.5 完整语言规范——响应式状态、查询、变更与内置函数。
+---
+
+<Callout type="info">
+  这是 **v0.5** 规范，按发布时的原样保留。当前版本请参见
+  [规范](/docs/openui-lang/specification)。
+</Callout>
+
+OpenUI Lang v0.5 在 [v0.1 规范](/docs/openui-lang/specification/v0.1)的基础上增加了响应式状态、数据获取和内置函数。这门语言如何从静态 UI 生成演进到交互应用，参见 [演进指南](/docs/openui-lang/evolution-guide)。
+
+## 语法概览
+
+这门语言由**赋值语句**组成——每行一条。
+
+```text
+identifier = Expression
+```
+
+三种语句类型：
+
+| 语句       | 语法                                         | 示例                                   |
+| ----------------- | -------------------------------------------- | -------------------------------------- |
+| 组件       | `name = Component(args...)`                  | `header = CardHeader("Title")`         |
+| 状态声明   | `$name = defaultValue`                       | `$days = "7"`                          |
+| 数据语句   | `name = Query(...)` / `name = Mutation(...)` | `data = Query("tool", {}, {rows: []})` |
+
+## 表达式与类型
+
+| 类型           | 语法                | 示例                          |
+| -------------- | ------------------- | ----------------------------- |
+| 组件调用       | `Type(arg1, arg2)`  | `Header("Title", "Subtitle")` |
+| 内置函数调用   | `@Name(args)`       | `@Count(data.rows)`           |
+| 字符串         | `"text"`            | `"Hello"`                     |
+| 数字           | `123`, `12.5`, `-5` | `42`                          |
+| 布尔值         | `true` / `false`    | `true`                        |
+| Null           | `null`              | `null`                        |
+| 数组           | `[a, b, c]`         | `["Jan", "Feb"]`              |
+| 对象           | `{key: val}`        | `{sql: "SELECT *"}`           |
+| 引用           | `identifier`        | `myHeader`                    |
+| 状态引用       | `$identifier`       | `$days`                       |
+| 成员访问       | `a.b.c`             | `data.rows.title`             |
+| 三元表达式     | `cond ? a : b`      | `$show ? form : null`         |
+| 二元运算       | `a + b`, `a == b`   | `"" + $days + " days"`        |
+
+### 运算符
+
+| 类别   | 运算符                           |
+| ---------- | -------------------------------- |
+| 算术   | `+`, `-`, `*`, `/`, `%`          |
+| 比较   | `==`, `!=`, `>`, `<`, `>=`, `<=` |
+| 逻辑    | `&&`, `\|\|`                     |
+| 一元      | `!`, `-`                         |
+
+### 成员访问与数组提取
+
+对数组使用 `data.rows.title` 会从每个元素中提取 `title` 字段——按列提取。
+
+```text
+data = Query("list", {}, {rows: []})
+tbl = Table([Col("Title", data.rows.title)])   // plucks title from each row
+kpi = TextContent("" + data.total)              // access a single field
+```
+
+## 核心规则
+
+1. **每行一条语句**：`identifier = Expression`
+2. **根入口**：`root = Root([children])`。如果缺失，什么都不渲染。根组件名称来自你的库定义。
+3. **自上而下生成**：布局 → 组件 → 数据，便于渐进式流式输出。
+4. **位置参数**：按 Zod schema 键顺序映射到 props。
+5. **允许前向引用**：`root = Stack([chart])` 可以出现在 `chart = ...` 定义之前。
+6. **只支持位置传参**：写 `Stack([children], "row", "l")`，不要写 `Stack([children], direction: "row", gap: "l")`。
+
+## 响应式状态（`$variables`）
+
+用 `$name = default` 声明：
+
+```text
+$days = "7"
+$title = ""
+$showEdit = false
+```
+
+双向绑定：把 `$days` 传给 `Select("days", $days, [...])` 就把变量绑定到了输入框。用户修改 → 变量更新 → 所有引用它的表达式重新求值。
+
+## 内置函数
+
+所有内置函数都带 `@` 前缀。不支持裸名称（`Count(...)`），只能用 `@Count(...)`。
+
+### 数据类内置函数
+
+| 函数      | 签名                                                                                                         |
+| --------- | ------------------------------------------------------------------------------------------------------------ |
+| `@Count`  | `@Count(array) → number`                                                                                     |
+| `@Sum`    | `@Sum(numbers[]) → number`                                                                                   |
+| `@Avg`    | `@Avg(numbers[]) → number`                                                                                   |
+| `@Min`    | `@Min(numbers[]) → number`                                                                                   |
+| `@Max`    | `@Max(numbers[]) → number`                                                                                   |
+| `@First`  | `@First(array) → element`                                                                                    |
+| `@Last`   | `@Last(array) → element`                                                                                     |
+| `@Filter` | `@Filter(array, field, op, value) → filtered array`. Operators: `==`, `!=`, `>`, `<`, `>=`, `<=`, `contains` |
+| `@Sort`   | `@Sort(array, field, direction?) → sorted array`                                                             |
+| `@Round`  | `@Round(number, decimals?) → number`                                                                         |
+| `@Abs`    | `@Abs(number) → number`                                                                                      |
+| `@Floor`  | `@Floor(number) → number`                                                                                    |
+| `@Ceil`   | `@Ceil(number) → number`                                                                                     |
+
+### 迭代
+
+`@Each(array, varName, template)`——为每个元素渲染模板。循环变量只能在内联处使用。
+
+### 动作步骤（`Action([...])` 内）
+
+| 步骤                   | 说明                                      |
+| ---------------------- | ----------------------------------------- |
+| `@Run(ref)`            | 执行一个 Mutation 或重新拉取一个 Query    |
+| `@Set($var, value)`    | 把 `$variable` 设为某个值                 |
+| `@Reset($var1, $var2)` | 将 `$variables` 恢复为声明时的默认值      |
+| `@ToAssistant("msg")`  | 向 LLM 发送消息                           |
+| `@OpenUrl("url")`      | 在新标签页打开 URL                        |
+
+## Query 与 Mutation
+
+### Query（读取数据）
+
+```text
+data = Query("tool_name", {arg: value}, {rows: []}, 30)
+```
+
+| 位置 | 类型              | 说明                                   |
+| -------- | ----------------- | -------------------------------------- |
+| 1        | string            | 工具名称                               |
+| 2        | object            | 参数（可以引用 `$variables`）          |
+| 3        | object            | 默认值（数据到达前先渲染）             |
+| 4        | number（可选）    | 刷新间隔（秒）                         |
+
+查询在加载时执行。参数中的 `$variables` 变化时，查询会自动重新拉取。
+
+### Mutation（写入数据）
+
+```text
+result = Mutation("tool_name", {title: $title})
+```
+
+Mutation 不会在加载时执行。通过 `Action` 中的 `@Run(result)` 触发。
+
+### 动作组合
+
+```text
+submitBtn = Button("Create", Action([@Run(mutation), @Run(query), @Reset($title)]))
+```
+
+步骤按顺序执行。如果 `@Run(mutation)` 失败，剩余步骤被跳过。
+
+## 组件解析
+
+位置参数按 Zod schema 键顺序映射到命名 props。完整映射逻辑参见 [v0.1 规范](/docs/openui-lang/specification/v0.1#component-resolution)。
+
+## 提示词功能开关
+
+系统提示词（system prompt）在生成时带有功能开关，控制指示 LLM 使用哪些语言特性。配置参见 [系统提示词](/docs/openui-lang/system-prompts)。
+
+| 开关         | 启用的功能                                                          | 默认值                        |
+| ------------ | ------------------------------------------------------------------- | ----------------------------- |
+| `toolCalls`  | `Query()`、`Mutation()`、`@Run`、工具工作流规则                     | 提供了 `tools` 时为 `true`    |
+| `bindings`   | `$variables`、`@Set`、`@Reset`、响应式筛选器                        | `toolCalls` 为 true 时为 `true` |
+| `editMode`   | 增量编辑（LLM 只输出变化的语句）                                    | `false`                       |
+| `inlineMode` | 文字 + 围栏代码的响应（LLM 可以不生成 UI 直接回答）                 | `false`                       |
+
+## 流式传输与提升
+
+允许前向引用。详情参见 [v0.1 规范](/docs/openui-lang/specification/v0.1#streaming--hoisting)。

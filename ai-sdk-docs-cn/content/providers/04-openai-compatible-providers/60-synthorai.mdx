@@ -1,0 +1,86 @@
+---
+title: Synthorai
+description: 在 AI SDK 中使用 Synthorai 的 OpenAI 兼容 API。
+---
+
+# Synthorai Provider
+
+[Synthorai](https://synthorai.io) 是一个 AI 网关（gateway），通过 OpenAI 兼容的 API 提供对多家提供商模型的访问能力。你可以通过 `@ai-sdk/openai-compatible` 模块，将其 Chat Completions 端点与 AI SDK 一起使用。
+
+## 设置
+
+Synthorai 提供商（provider）与 OpenAI API 兼容，因此通过 `@ai-sdk/openai-compatible` 模块提供。安装方式如下：
+
+<InstallPackages packages="@ai-sdk/openai-compatible" />
+
+## 提供商实例
+
+要使用 Synthorai，可以用 `@ai-sdk/openai-compatible` 中的 `createOpenAICompatible` 函数创建一个自定义提供商实例：
+
+```ts
+import { createOpenAICompatible } from '@ai-sdk/openai-compatible';
+
+const synthorai = createOpenAICompatible({
+  name: 'synthorai',
+  baseURL: 'https://synthorai.io/v1',
+  apiKey: process.env.SYNTHORAI_API_KEY,
+});
+```
+
+<Note>
+  请按照 [Synthorai 快速上手](https://synthorai.io/docs/quickstart/)创建 API key。请务必将你的 API key 设置到 `SYNTHORAI_API_KEY` 环境变量中。
+</Note>
+
+## 语言模型
+
+你可以使用提供商实例创建 Synthorai 模型。第一个参数是[模型目录](https://synthorai.io/models/)中的模型 ID，例如 `claude-sonnet-5-5`。
+
+```ts
+const model = synthorai('claude-sonnet-5-5');
+```
+
+### 示例
+
+你可以使用 Synthorai 语言模型，通过 `generateText` 函数生成文本：
+
+```ts
+import { createOpenAICompatible } from '@ai-sdk/openai-compatible';
+import { generateText } from 'ai';
+
+const synthorai = createOpenAICompatible({
+  name: 'synthorai',
+  baseURL: 'https://synthorai.io/v1',
+  apiKey: process.env.SYNTHORAI_API_KEY,
+});
+
+const { text } = await generateText({
+  model: synthorai('claude-sonnet-5-5'),
+  prompt: 'Tell me about yourself in one sentence.',
+});
+
+console.log(text);
+```
+
+Synthorai 语言模型也可以配合 `streamText` 函数以流式方式生成文本：
+
+```ts
+import { createOpenAICompatible } from '@ai-sdk/openai-compatible';
+import { streamText } from 'ai';
+
+const synthorai = createOpenAICompatible({
+  name: 'synthorai',
+  baseURL: 'https://synthorai.io/v1',
+  apiKey: process.env.SYNTHORAI_API_KEY,
+});
+
+const result = streamText({
+  model: synthorai('claude-sonnet-5-5'),
+  prompt: 'Write a short haiku about routing.',
+});
+
+for await (const textPart of result.textStream) {
+  process.stdout.write(textPart);
+}
+```
+
+更多示例与故障排查请参见 [Synthorai AI SDK 集成指南](https://synthorai.io/docs/integrations/ai-sdk/)。

@@ -63,6 +63,14 @@ icon: "/docs-cn/coolify/images/services/beszel-logo.webp"
 </Callout>
 
 
+## 升级到 Beszel 0.21
+
+新服务使用 Beszel 0.21.2。现有服务会保留其原有镜像，直到你在 **Configuration > General > Edit Compose File**（配置 > 常规 > 编辑 Compose 文件）中修改它。
+
+自 0.19.0 起，Agent 会校验 hub 的 HTTPS 证书。如果你的 hub 使用自签名证书，请在 Agent 上设置 `CA_CERT_FILE`。
+
+参见[官方发布说明](https://github.com/henrygd/beszel/releases?utm_source=coolify.io)。
+
 ## 相关链接
 
 - [官方网站](https://beszel.dev?utm_source=coolify.io)

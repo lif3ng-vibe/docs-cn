@@ -53,9 +53,12 @@ Progressive Detail Levels | 渐进式细节层级 | 渐进式细节层级
 Key Takeaways | 核心要点 | 核心要点
 Remember | 谨记 | 谨记
 Further Reading | 延伸阅读 | 延伸阅读
+Optional raw tool evidence search | 可选的原始工具证据检索 | 可选的原始工具证据检索
+Query scope and limits | 查询范围与限制 | 查询范围与限制
+Index lifecycle and errors | 索引生命周期与错误 | 索引生命周期与错误
 
 ## 跨页锚点
 
-无
+- configuration.mdx → /progressive-disclosure#optional-raw-tool-evidence-search（configuration.mdx 指向本页；本页正文已译作 #可选的原始工具证据检索）
 
 （注：延伸阅读小节有两条跨页链接 `context-engineering` 与 `architecture/overview`，均为不带 `#锚点` 的纯路径链接，故按规则登记为「无」。）

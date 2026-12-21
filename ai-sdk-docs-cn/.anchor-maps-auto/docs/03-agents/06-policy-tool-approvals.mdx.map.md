@@ -5,6 +5,8 @@ Best fit: deterministic checks | 最适合：确定性检查 | 最适合确定�
 Install | 安装 | 安装
 pick one (or both) OPA backends: | pick one (or both) OPA backends: | pick-one-or-both-opa-backends
 How it works | 工作原理 | 工作原理
+Several tool calls in one response | 一次响应中的多个工具调用 | 一次响应中的多个工具调用
+Tool calls that a user approved | 用户已批准的工具调用 | 用户已批准的工具调用
 Quick start | 快速上手 | 快速上手
 Writing the Rego policy | 编写 Rego 策略 | 编写-rego-策略
 Default to "not-applicable" so unmatched calls fall through. | Default to "not-applicable" so unmatched calls fall through. | default-to-not-applicable-so-unmatched-calls-fall-through

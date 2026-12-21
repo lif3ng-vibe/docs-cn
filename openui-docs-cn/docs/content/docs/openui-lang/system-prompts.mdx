@@ -1,0 +1,186 @@
+---
+title: 系统提示词
+description: 从你的 OpenUI 组件库生成并定制提示词指令。
+---
+
+系统提示词告诉 LLM 如何输出有效的 OpenUI Lang。在构建时生成一份序列化的组件库 spec，然后在后端把它传给 `generateSystemPrompt`。
+
+## 提示词在哪里生成
+
+| 位置         | 适用场景                                                                        | 代码                                                                                                      |
+| :----------- | :------------------------------------------------------------------------------ | :-------------------------------------------------------------------------------------------------------- |
+| CLI          | 提示词对所有请求都相同。                                                        | `npx @openuidev/cli@latest generate ./src/library.ts --out system-prompt.txt`，然后发送该文件的文本内容。 |
+| 你的后端     | 提示词需要工具、`editMode`、`inlineMode` 或其他按请求定制的选项。                | `generateSystemPrompt({ library: librarySpec, promptOptions })`                                           |
+| Gateway      | 你的后端通过 Gateway 调用模型，由 Gateway 负责构建提示词。                      | `generateSystemPrompt({ cloud: true, library: librarySpec })`                                             |
+
+Gateway 在 `promptOptions` 中只接受 `preamble`、`examples` 和 `additionalRules`，其余选项一律丢弃：`tools`、`toolExamples`、`toolCalls`、`bindings`、`builtinFunctions`、`editMode` 和 `inlineMode`。如果要用 `Query`、`Mutation` 或编辑模式，请在自己的后端构建提示词。
+
+下面分节介绍每条路径。
+
+## 1. CLI（适合大多数场景）
+
+`openui generate` 从同一个组件库产出两份输出：一份预构建的提示词和一份序列化的组件库 spec。请把 **spec** 配合 `generateSystemPrompt` 使用；预构建的提示词只用于静态或旧式集成。
+
+```bash tab="pnpm" tab-group="pkg"
+pnpx @openuidev/cli@latest generate ./src/library.ts
+```
+
+```bash tab="bun" tab-group="pkg"
+bunx @openuidev/cli@latest generate ./src/library.ts
+```
+
+```bash tab="yarn" tab-group="pkg"
+yarn dlx @openuidev/cli@latest generate ./src/library.ts
+```
+
+```bash tab="npm" tab-group="pkg"
+npx @openuidev/cli@latest generate ./src/library.ts
+```
+
+写入文件：
+
+```bash tab="pnpm" tab-group="pkg"
+pnpx @openuidev/cli@latest generate ./src/library.ts --out system-prompt.txt
+```
+
+```bash tab="bun" tab-group="pkg"
+bunx @openuidev/cli@latest generate ./src/library.ts --out system-prompt.txt
+```
+
+```bash tab="yarn" tab-group="pkg"
+yarn dlx @openuidev/cli@latest generate ./src/library.ts --out system-prompt.txt
+```
+
+```bash tab="npm" tab-group="pkg"
+npx @openuidev/cli@latest generate ./src/library.ts --out system-prompt.txt
+```
+
+这会把提示词写入 `system-prompt.txt`，把 spec 写入 `system-prompt.spec.json`。`.spec.json` 文件是 `generateSystemPrompt` 的输入；`--json-schema` 生成的是供其他工具使用的 JSON Schema，并不是用于构建提示词的组件库 spec。
+
+CLI 会自动检测组件库旁导出的 `PromptOptions`（示例、规则）。用 `--prompt-options <name>` 选择特定的导出。
+
+## 2. `generateSystemPrompt`（推荐的后端集成方式）
+
+对于按请求构建提示词，且工具、导语或功能开关各不相同的后端，使用来自 `@openuidev/lang-core` 的 `generateSystemPrompt`。它不依赖 React，可在任何 Node、Edge 或 serverless 后端运行。引入上面命令产出的 spec，并在运行时构建提示词：
+
+```ts
+import { generateSystemPrompt, type LibrarySpec } from "@openuidev/lang-core";
+import librarySpec from "./generated/system-prompt.spec.json";
+
+const systemPrompt = generateSystemPrompt({
+  library: librarySpec as LibrarySpec,
+
+  promptOptions: {
+    // Tool descriptions, so the LLM knows what tools exist
+    tools: myToolSpecs,
+
+    // Examples showing how to use your tools with Query/Mutation
+    toolExamples: [`tickets = Query("list_tickets", {}, {rows: []})\n...`],
+
+    // Feature flags
+    toolCalls: true, // Enable Query(), Mutation(), @Run (default: true if tools provided)
+    bindings: true, // Enable $variables, @Set, @Reset (default: true if toolCalls)
+    editMode: true, // Enable incremental editing (LLM outputs patches, not full regen)
+    inlineMode: true, // Enable text + code responses (LLM can answer questions without code)
+
+    // Preamble and extra rules
+    preamble: "You build dashboards using openui-lang.",
+    additionalRules: ['Use @Reset after form submit, not @Set($var, "")'],
+  },
+});
+```
+
+| 选项               | 启用的功能                                                                             | 默认值                              |
+| ------------------ | -------------------------------------------------------------------------------------- | ----------------------------------- |
+| `toolCalls`        | `Query()`、`Mutation()`、`@Run`、内置函数与工具工作流规则                               | 提供了 `tools` 时为 `true`          |
+| `bindings`         | `$variables`、`@Set`、`@Reset`、内置函数与响应式过滤                                   | `toolCalls` 为 true 时为 `true`     |
+| `editMode`         | 增量编辑：LLM 只输出发生变化的语句                                                     | `false`                             |
+| `inlineMode`       | 文本与围栏代码：LLM 可以不生成 UI 直接回答                                             | `false`                             |
+| `builtinFunctions` | 在没有 `toolCalls` 或 `bindings` 时列出内置函数（`@Count`、`@Sum` 等）                 | `toolCalls` 或 `bindings` 为 true 时为 `true` |
+
+### Gateway 与自动修复
+
+传入 `cloud: true` 和生成的组件库规范，即可输出一个供 Gateway 或自动修复（Autofix）使用的配置块。Gateway 用它来构建系统提示词；自动修复用它对照你的组件库校验并修复生成的 OpenUI Lang。这个选项名是为兼容而保留的。
+
+对于 Gateway 请求，`instructions` 会在配置块之后附加额外的说明文字。
+
+```ts
+import { generateSystemPrompt } from "@openuidev/lang-core";
+import librarySpec from "./generated/system-prompt.spec.json";
+
+const instructions = generateSystemPrompt({
+  cloud: true,
+  library: librarySpec,
+});
+```
+
+Gateway 接受 `preamble`、`examples` 和 `additionalRules`：
+
+```ts
+const instructions = generateSystemPrompt({
+  cloud: true,
+  library: librarySpec,
+  promptOptions: { preamble: "You build dashboards for Acme." },
+});
+```
+
+Gateway 工作流参见[生成式 UI 快速开始](/docs/gateway/generate-openui-lang)；要修复现有模型集成的输出，参见[自动修复 API](/docs/autofix)。
+
+只要启用了 `toolCalls` 或 `bindings`，提示词就会列出内置函数（`@Count`、`@Filter`、`@Sort`、`@Each` 等）。对于不做数据获取的静态 UI 组件库，为保持提示词简洁会省略它们；如仍需要，可设置 `builtinFunctions: true`。组件库自身的[自定义函数](/docs/openui-lang/functions#自定义函数)始终会列出。
+
+### `library.prompt()`（前端简写）
+
+如果你在客户端、或在已经引入了组件库的 Next.js 路由中生成提示词：
+
+```ts
+import { openuiLibrary, openuiPromptOptions } from "@openuidev/react-ui";
+
+const systemPrompt = openuiLibrary.prompt(openuiPromptOptions);
+```
+
+这样很方便，但会引入 React 组件。后端路由更推荐使用生成的 spec 加 `generateSystemPrompt`。
+
+## 生成的内容
+
+生成的提示词包含：
+
+- 语法规则与表达式类型
+- 组件签名（来自你注册的组件）
+- 内置函数参考（`@Count`、`@Filter`、`@Sort` 等），仅在启用 `toolCalls`、`bindings` 或 `builtinFunctions` 时
+- 你的[自定义函数](/docs/openui-lang/functions#自定义函数)，当组件库有自定义函数时
+- Action 区块及可用动作，包括你的[自定义动作](/docs/openui-lang/actions#自定义动作)，当某组件有动作 prop 或组件库有自定义动作时
+- Query/Mutation/Action 工作流（如果启用 `toolCalls`）
+- `$variable` 与响应式绑定规则（如果启用 `bindings`）
+- 工具描述与工具示例（如果提供了 `tools`）
+- 编辑模式指令（如果启用 `editMode`）
+- 内联模式指令（如果启用 `inlineMode`）
+- 提升与流式规则
+- 你可选的示例与规则
+
+## 后端使用示例
+
+```ts
+import OpenAI from "openai";
+import { generateSystemPrompt, type LibrarySpec } from "@openuidev/lang-core";
+import librarySpec from "./generated/system-prompt.spec.json";
+
+const client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+const systemPrompt = generateSystemPrompt({
+  library: librarySpec as LibrarySpec,
+  promptOptions: { preamble: "You are a helpful assistant." },
+});
+
+export async function POST(req: Request) {
+  const { messages } = await req.json();
+
+  const completion = await client.chat.completions.create({
+    model: "gpt-5.4-mini",
+    stream: true,
+    messages: [{ role: "system", content: systemPrompt }, ...messages],
+  });
+
+  return new Response(completion.toReadableStream(), {
+    headers: { "Content-Type": "text/event-stream" },
+  });
+}
+```

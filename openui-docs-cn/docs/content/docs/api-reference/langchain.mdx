@@ -1,0 +1,224 @@
+---
+title: "@openuidev/langchain"
+description: 通过 AG-UI 将 LangChain 和 LangGraph 智能体流式接入 OpenUI 的 API 参考。
+---
+
+使用本包将 LangGraph protocol-v2 的消息与工具事件转换为 AG-UI，并通过 Server-Sent Events（SSE）中继给 OpenUI 前端。
+
+本包在 HTTP 边界上与框架无关。其服务端 API 使用 Web 标准的 `Request`、`Response`、`fetch` 和 `ReadableStream`，而不依赖 Next.js 或 DeepAgents。
+
+## 安装
+
+安装本包以获取 Web 标准的服务端辅助函数：
+
+```bash tab="pnpm" tab-group="pkg"
+pnpm add @openuidev/langchain
+```
+
+```bash tab="bun" tab-group="pkg"
+bun add @openuidev/langchain
+```
+
+```bash tab="yarn" tab-group="pkg"
+yarn add @openuidev/langchain
+```
+
+```bash tab="npm" tab-group="pkg"
+npm install @openuidev/langchain
+```
+
+需要在智能体侧运行转换器的应用，还应安装可选的 LangGraph 对等依赖：
+
+```bash
+npm install @openuidev/langchain @langchain/langgraph
+```
+
+该集成要求 agent-protocol-v2 服务端同时提供 `custom:*` 与根级 `lifecycle` 事件渠道。经过测试的本地服务端基线为 `@langchain/langgraph-cli` 1.4.x。
+
+## 数据流
+
+1. `openUIStreamTransformer()` 将 LangGraph 的 `messages` 和 `tools` 事件转换为远程 `custom:openui` 渠道上的 AG-UI 事件。
+2. `createLangChainStreamResponse()` 启动一次无状态的 LangGraph run，附加 AG-UI 运行生命周期，并将该渠道以 SSE 中继。
+3. OpenUI 的 `agUIAdapter()` 直接消费该响应，无需任何 LangChain 专用的前端代码。
+
+## `openUIStreamTransformer()`
+
+从 `/transformer` 子路径导入该转换器，并在任何接受 LangGraph `streamTransformers` 的智能体上注册：
+
+```ts
+import { openUIStreamTransformer } from "@openuidev/langchain/transformer";
+import { createDeepAgent } from "deepagents";
+
+export const graph = createDeepAgent({
+  model: "openai:gpt-5.5",
+  tools: [getWeather, getStockPrice, searchWeb],
+  systemPrompt: SYSTEM_PROMPT,
+  streamTransformers: [openUIStreamTransformer],
+});
+```
+
+```ts
+function openUIStreamTransformer(): StreamTransformer<{
+  openui: StreamChannel<AGUIEvent>;
+}>;
+```
+
+该转换器负责处理助手文本、工具调用增量、工具结果以及运行错误。LangGraph 会将生成的事件以 `custom:openui` 为名远程发布。转换器子路径是唯一会加载 `@langchain/langgraph` 的入口；根路径的服务端辅助函数则通过 HTTP 与 LangGraph 通信。
+
+## `createLangChainStreamResponse(request, options)`
+
+为无状态聊天路由创建从 AG-UI 请求到 LangGraph 响应的完整链路：
+
+```ts
+function createLangChainStreamResponse(
+  request: Request,
+  options: CreateLangChainStreamResponseOptions,
+): Promise<Response>;
+```
+
+```ts
+interface CreateLangChainStreamResponseOptions {
+  apiUrl: string;
+  assistantId: string;
+  apiKey?: string;
+  debug?: boolean;
+  cleanupThread?: boolean;
+  waitUntil?: (task: Promise<void>) => void;
+  prepareInput?: (context: PrepareLangChainRunInputContext) => unknown | Promise<unknown>;
+}
+```
+
+请求体必须包含非空的 AG-UI 格式 `{ messages: Message[] }` 值。JSON 或消息不合法时返回 JSON `400` 响应，且不会启动 LangGraph run。
+
+该辅助函数会：
+
+- 将文本和多模态用户内容转换为 LangChain 输入消息。
+- 保留完整的助手工具调用与工具结果对。
+- 在启动 run 之前移除不完整的调用和孤立的工具结果。
+- 返回带 `RUN_STARTED` 与 `RUN_FINISHED` 或 `RUN_ERROR` 生命周期事件的 AG-UI SSE。
+- 创建临时 LangGraph thread，并在响应完成后尝试有界清理。
+- 除非受信任的开发代码启用了 `debug`，否则会隐去上游响应详情和已注册的 graph id。
+
+可以直接从 Next.js 路由或任何其他 Web 标准路由处理器中返回该结果：
+
+```ts
+import { createLangChainStreamResponse } from "@openuidev/langchain";
+
+export const runtime = "nodejs";
+
+export async function POST(request: Request) {
+  return createLangChainStreamResponse(request, {
+    apiUrl: process.env.LANGGRAPH_API_URL ?? "http://localhost:2024",
+    assistantId: process.env.LANGGRAPH_ASSISTANT_ID ?? "agent",
+    apiKey: process.env.LANGSMITH_API_KEY,
+    debug: process.env.NODE_ENV !== "production",
+  });
+}
+```
+
+### `prepareInput(context)`
+
+当 graph 除了转换后的消息之外还需要浏览器请求中的字段时，可以使用 `prepareInput`：
+
+```ts
+interface PrepareLangChainRunInputContext {
+  messages: LangChainInputMessage[];
+  requestBody: Record<string, unknown>;
+}
+```
+
+```ts
+return createLangChainStreamResponse(request, {
+  apiUrl: process.env.LANGGRAPH_API_URL ?? "http://localhost:2024",
+  assistantId: "agent",
+  prepareInput: ({ messages, requestBody }) => ({
+    messages: messages.slice(-1),
+    conversationId: requestBody.threadId,
+    model: requestBody.model,
+  }),
+});
+```
+
+如果 `prepareInput` 抛出异常，辅助函数会在 `400` 响应中返回其错误信息，且不会启动 run。
+
+### Serverless 平台上的清理
+
+临时 thread 的清理默认开启。若希望清理在客户端断开连接后仍能继续执行，请传入平台提供的 `waitUntil` 风格注册函数：
+
+```ts
+return createLangChainStreamResponse(request, {
+  apiUrl,
+  assistantId,
+  waitUntil: (task) => executionContext.waitUntil(task),
+});
+```
+
+仅当临时 thread 必须保留以供本地调试时，才设置 `cleanupThread: false`。
+
+## `streamOpenUI(options)`
+
+当路由需要自行构建 LangGraph 输入时，可以使用更底层的中继函数：
+
+```ts
+interface StreamOpenUIOptions {
+  apiUrl: string;
+  assistantId: string;
+  apiKey?: string;
+  input: unknown;
+  signal?: AbortSignal;
+  debug?: boolean;
+  cleanupThread?: boolean;
+  waitUntil?: (task: Promise<void>) => void;
+}
+
+function streamOpenUI(options: StreamOpenUIOptions): ReadableStream<Uint8Array>;
+```
+
+```ts
+import { streamOpenUI } from "@openuidev/langchain";
+
+const body = streamOpenUI({
+  apiUrl: "http://localhost:2024",
+  assistantId: "agent",
+  input: { messages: [{ type: "human", content: "Hello" }] },
+  signal: request.signal,
+});
+
+return new Response(body, {
+  headers: { "Content-Type": "text/event-stream" },
+});
+```
+
+取消返回的流或中止 `signal` 会同时中止两个上游 LangGraph 请求。
+
+## 连接 OpenUI 前端
+
+该路由返回标准 AG-UI SSE，因此浏览器使用 OpenUI 的常规适配器即可：
+
+```tsx
+import { AgentInterface, agUIAdapter, fetchLLM } from "@openuidev/react-ui";
+
+const llm = fetchLLM({
+  url: "/api/chat",
+  streamAdapter: agUIAdapter(),
+});
+
+export function Chat() {
+  return <AgentInterface llm={llm} />;
+}
+```
+
+## 导出
+
+| 入口点                             | 导出                                   | 说明                                       |
+| :--------------------------------- | :------------------------------------- | :----------------------------------------- |
+| `@openuidev/langchain`             | `createLangChainStreamResponse`        | 完整的 Web 标准请求/响应辅助函数           |
+| `@openuidev/langchain`             | `streamOpenUI`                         | 更底层的 protocol-v2 运行器与 AG-UI 中继   |
+| `@openuidev/langchain`             | `CreateLangChainStreamResponseOptions` | 请求辅助函数的配置                         |
+| `@openuidev/langchain`             | `PrepareLangChainRunInputContext`      | 传给 `prepareInput` 的值                   |
+| `@openuidev/langchain`             | `LangChainInputMessage`                | 转换后的 graph 输入消息结构                |
+| `@openuidev/langchain`             | `StreamOpenUIOptions`                  | 底层中继的配置                             |
+| `@openuidev/langchain/transformer` | `openUIStreamTransformer`              | 智能体侧的 protocol-v2 到 AG-UI 转换器     |
+
+本地部署和 LangGraph Platform 部署请参考完整的 [`langgraph-platform`](https://github.com/thesysdev/openui/tree/main/examples/agent-frameworks/langgraph-platform)
+示例。

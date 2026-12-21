@@ -15,30 +15,41 @@ N8N 是一个开源的工作流自动化工具，可以让你把不同的应用�
 
 ## 部署变体
 
-在 Coolify 中，N8N 提供三种部署配置：
+在 Coolify 中，N8N 提供四种部署配置：
 
 ### n8n（默认）
-- **数据库：**SQLite（内嵌）
-- **适用场景：**简单部署、测试或低流量工作流
-- **组件：**单个 n8n 容器，内置 SQLite 数据库
+- **数据库**：SQLite（内嵌）
+- **适用场景**：简单部署、测试或低流量工作流
+- **组件**：单个 n8n 容器，内置 SQLite 数据库
 
 ### 使用 PostgreSQL 的 n8n
-- **数据库：**PostgreSQL（外部）
-- **适用场景：**对性能、可扩展性和数据持久性要求更高的生产部署
+- **数据库**：PostgreSQL（外部）
+- **适用场景**：对性能、可扩展性和数据持久性要求更高的生产部署
 - **组件：**
   - n8n 容器
   - PostgreSQL 16 容器
   - 自动完成数据库配置与健康检查
 
 ### 使用 PostgreSQL 和 Worker 的 n8n
-- **数据库：**PostgreSQL + Redis
-- **适用场景：**需要基于队列执行和并行工作流处理的大规模生产部署
+- **数据库**：PostgreSQL + Redis
+- **适用场景**：需要基于队列执行和并行工作流处理的大规模生产部署
 - **组件：**
   - n8n 主容器
   - 用于分布式执行的 n8n-worker 容器
   - PostgreSQL 16 容器
   - 用于队列管理的 Redis 容器
   - 自动完成数据库配置与健康检查
+
+### 使用 PostgreSQL、Worker 和 AI 助手的 n8n
+- **数据库**：PostgreSQL + Redis
+- **适用场景**：带 n8n Assistant 的队列模式。需要 n8n 2.35 及以上版本。
+- **组件：**
+  - n8n 主容器
+  - n8n-worker 与 task-runners
+  - PostgreSQL 16 与 Redis
+  - sandbox-certs、sandbox-api、sandbox-runner-1（特权 Docker-in-Docker）
+  - SearXNG（仅限内部使用）
+- 设置 `N8N_INSTANCE_AI_MODEL_API_KEY`（或在登录 n8n 后添加模型密钥）。请勿发布 sandbox 或 SearXNG 端口。
 
 ## 截图
 

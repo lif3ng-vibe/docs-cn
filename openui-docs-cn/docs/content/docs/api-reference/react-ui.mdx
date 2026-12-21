@@ -1,0 +1,215 @@
+---
+title: "@openuidev/react-ui"
+description: AgentInterface 聊天界面与默认组件库导出的 API 参考。
+---
+
+使用该包获取预构建的 `AgentInterface` 聊天界面与默认组件库基础组件。
+
+## 导入
+
+```ts
+import { AgentInterface } from "@openuidev/react-ui";
+import "@openuidev/react-ui/styles/index.css";
+```
+
+## 样式
+
+完整的 React UI 样式表只导入一次，通常放在应用的全局入口处。
+
+| 导入路径                                       | 层叠行为                                                                               |
+| ---------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `@openuidev/react-ui/styles/index.css`         | 默认的非分层样式，可用普通 CSS 优先级覆盖。                                            |
+| `@openuidev/react-ui/layered/styles/index.css` | 相同的组件样式包裹在 `@layer openui` 中，适合使用级联图层的应用。                      |
+
+`@openuidev/react-ui/components.css` 和 `@openuidev/react-ui/index.css` 是 `styles/index.css` 的别名：三者内容完全相同，只需导入其中一个。
+
+默认样式表与分层样式表二选一，不要同时使用。非分层 CSS 始终优先于分层 CSS，因此如果同时加载了默认样式表，其中的 OpenUI 规则会覆盖 Tailwind 工具类以及你保留在图层中的其他样式，使分层版本失效。
+
+如果只需要单个组件，可以使用 `@openuidev/react-ui/styles/<Component>.css`，或其分层版本 `@openuidev/react-ui/layered/styles/<Component>.css`，而不必导入完整样式表。
+
+### Tailwind v4
+
+将图层顺序声明和两条导入语句放在应用全局样式表的顶部：
+
+```css
+@layer theme, base, openui, components, utilities;
+@import "tailwindcss";
+@import "@openuidev/react-ui/layered/styles/index.css";
+```
+
+这样 Tailwind Preflight 会位于 `base` 层、在 OpenUI 组件之下，而 Tailwind 的组件类和工具类保持在 OpenUI 之上，可以覆盖它。第一条图层顺序声明决定优先级，因此必须出现在其他会注册这些图层的导入或规则之前。
+
+React UI 的导入应集中在一个全局入口。如果再从某个组件或路由导入，按 chunk 拆分的打包工具可能让 `openui` 先于预期的全局顺序注册，导致开发与生产环境表现不一致。
+
+把应用全局的 reset 样式放在更低的图层，通常是 `base`：
+
+```css
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+}
+```
+
+无论选择器优先级如何，非分层的 reset 都会胜过所有具名图层。上述方案仅适用于 Tailwind v4；如果使用 Tailwind v3，请用其指令与产出的 CSS 保持同样的实际优先级，不要照搬 v4 的导入方式。
+
+分层版本需要浏览器支持 [CSS 级联图层（CSS cascade layers）](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer)。如果需要支持未实现 `@layer` 的浏览器，请使用默认的非分层样式表。
+
+## 聊天界面
+
+`AgentInterface` 是该包的聊天界面——一个全页工件（artifact）聊天，带会话历史侧边栏、输入区和按会话划分的工件工作区。它封装了 `ChatProvider`，因此除了下方的共享 UI props 外，还接受 provider 的 `storage` 与 `llm` props。
+
+### `AgentInterface`
+
+```tsx
+import { AgentInterface, fetchLLM, openAIAdapter, openAIMessageFormat } from "@openuidev/react-ui";
+import { openuiChatLibrary } from "@openuidev/react-ui/genui-lib";
+
+const llm = fetchLLM({
+  url: "/api/chat",
+  streamAdapter: openAIAdapter(),
+  messageFormat: openAIMessageFormat,
+});
+
+<AgentInterface llm={llm} componentLibrary={openuiChatLibrary} />;
+```
+
+## 属性（`AgentInterfaceProps`）
+
+`AgentInterface` 继承自 `ChatProviderProps`（不含 `children`），并添加了共享 UI 与主题 props：
+
+- 聊天 provider props（来自 `@openuidev/react-headless`）：
+  - `storage?: ChatStorage` —— 会话（及可选工件）持久化；默认为内存存储
+  - `llm: ChatLLM` —— 必填；`{ send({ threadId, messages, signal }), streamProtocol }`
+  - `artifactRenderers?: ArtifactRendererConfig[]`
+  - `artifactCategories?: ArtifactCategory[]`
+  - `artifactAutoOpen?: boolean`
+- 共享 UI props：
+  - `componentLibrary?: Library`（来自 `@openuidev/react-lang`）—— 驱动自动 GenUI 渲染
+  - `onAction?: (event: ActionEvent) => void`：聊天未自行处理的行为，例如自定义 action
+  - `components?: AgentInterfaceComponents`：对 `{ AssistantMessage?, UserMessage?, ToolCallTimeline? }` 的覆盖
+  - `logoUrl?: string`
+  - `agentName?: string`
+  - `labels?: AgentInterfaceLabels`
+  - `starters?: ConversationStarterProps[]`
+  - `starterVariant?: ConversationStarterVariant`
+  - `scrollVariant?: ScrollVariant`
+  - `scrollOnLoad?: boolean`
+  - `path?: string`、`defaultPath?: string`、`onNavigate?: (next: string | undefined) => void`
+- 主题包装 props：
+  - `theme?: ThemeProps`
+  - `disableThemeProvider?: boolean`
+
+## UI 定制类型
+
+定制文档中用到的类型：
+
+```ts
+type AssistantMessageComponent = React.ComponentType<{ message: AssistantMessage }>;
+type UserMessageComponent = React.ComponentType<{ message: UserMessage }>;
+
+type ComposerProps = {
+  onSend: (message: string) => void;
+  onCancel: () => void;
+  isRunning: boolean;
+  isLoadingMessages: boolean;
+};
+type ComposerComponent = React.ComponentType<ComposerProps>;
+
+type WelcomeMessageConfig =
+  | React.ComponentType<any>
+  | {
+      title?: string;
+      description?: string;
+      image?: { url: string } | React.ReactNode;
+    };
+
+interface ConversationStartersConfig {
+  variant?: "short" | "long";
+  options: ConversationStarterProps[];
+}
+```
+
+## 组件库导出
+
+`@openuidev/react-ui` 自带两个开箱即用的组件库。从 `genui-lib` 子路径导入：
+
+```ts
+import {
+  // Chat-optimised (root = Card, includes FollowUpBlock, ListBlock, SectionBlock)
+  openuiChatLibrary,
+  openuiChatPromptOptions,
+  openuiChatExamples,
+  openuiChatAdditionalRules,
+  openuiChatComponentGroups,
+
+  // General-purpose (root = Stack, full component suite)
+  openuiLibrary,
+  openuiPromptOptions,
+  openuiExamples,
+  openuiAdditionalRules,
+  openuiComponentGroups,
+} from "@openuidev/react-ui/genui-lib";
+```
+
+**`openuiChatLibrary`**——根组件为 `Card`（垂直排列，无布局参数）。包含聊天专用组件：`FollowUpBlock`、`ListBlock`、`SectionBlock`。不包含 `Stack`。与 `AgentInterface` 聊天界面搭配使用。
+
+**`openuiLibrary`**——根组件为 `Stack`。完整的布局套件，包含 `Stack`、`Tabs`、`Carousel`、`Accordion`、`Modal` 等。与独立的 `Renderer` 或任何非聊天布局搭配使用（例如 playground、嵌入式组件、仪表盘）。
+
+**`openuiPromptOptions`**——包含通用库的示例与附加规则。不含 `toolExamples`——如需使用，请在应用级 `PromptSpec` 中连同工具描述一起传入。
+
+使用 CLI 在构建时生成系统提示词：
+
+```bash tab="pnpm" tab-group="pkg"
+pnpx @openuidev/cli@latest generate ./src/library.ts --out src/generated/system-prompt.txt
+```
+
+```bash tab="bun" tab-group="pkg"
+bunx @openuidev/cli@latest generate ./src/library.ts --out src/generated/system-prompt.txt
+```
+
+```bash tab="yarn" tab-group="pkg"
+yarn dlx @openuidev/cli@latest generate ./src/library.ts --out src/generated/system-prompt.txt
+```
+
+```bash tab="npm" tab-group="pkg"
+npx @openuidev/cli@latest generate ./src/library.ts --out src/generated/system-prompt.txt
+```
+
+```tsx
+// Chat interface — system prompt stays on the server
+<AgentInterface componentLibrary={openuiChatLibrary} ... />
+
+// Standalone renderer
+<Renderer response={message} library={openuiLibrary} />
+```
+
+## Skeleton 组件
+
+`Skeleton` 和 `TableSkeleton` 是加载态占位组件，在数据驱动的 genui 组件等待 `Query()` 结果期间渲染。它们使用感知主题的 CSS 变量和透明度脉冲动画。
+
+```tsx
+import { Skeleton, TableSkeleton } from "@openuidev/react-ui";
+```
+
+### `Skeleton`
+
+通用骨架条。可单独使用，也可通过 `count` 堆叠多根骨架条。
+
+| Prop           | 类型     | 默认值      | 说明                                                 |
+| -------------- | -------- | ----------- | ---------------------------------------------------- |
+| `count`        | `number` | `1`         | 堆叠的骨架条数量                                     |
+| `height`       | `string` | `"16px"`    | 骨架条高度                                           |
+| `width`        | `string` | `"100%"`    | 骨架条宽度                                           |
+| `borderRadius` | `string` | `undefined` | 骨架条圆角（默认为 `--openui-radius-xs`）            |
+
+### `TableSkeleton`
+
+表格形状的占位组件，genui 的 `Table` 组件在查询加载期间会用到它。
+
+| Prop      | 类型     | 默认值  | 说明           |
+| --------- | -------- | ------- | -------------- |
+| `rows`    | `number` | `5`     | 骨架行数量     |
+| `columns` | `number` | `4`     | 骨架列数量     |
+
+当 `useIsQueryLoading()` 为 `true` 且尚无数据行时，`Table` 等 genui 内置组件会自动渲染 `TableSkeleton`。

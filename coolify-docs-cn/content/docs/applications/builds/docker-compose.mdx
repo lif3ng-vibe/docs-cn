@@ -58,6 +58,10 @@ Coolify 支持两种 Docker Compose 使用方式：来自 Git 仓库，或把定
 
 Coolify 定位文件时会把这两个值拼接在一起。
 
+Coolify 会在基础目录中运行 Docker Compose，因此文件中的相对路径（例如 `build.context: ..`）会以基础目录为基准解析。当 Compose 文件位于子目录时，Coolify 会显示警告。如果文件中的路径是相对文件本身的，请选择 **Use `<directory>` as base directory**（使用 `<directory>` 作为基础目录），把文件所在目录移入 **基础目录**。例如，对于带 `context: ..` 的 `/docker/docker-compose.yml`，应把 **基础目录** 设为 `/docker`，把 **Docker Compose 位置** 设为 `/docker-compose.yml`。
+
+当构建上下文指向仓库之外时，部署会在构建开始前停止。如果文件中的路径是相对 Compose 文件的，部署日志会给出应设置的 **基础目录** 和 **Docker Compose 位置**。
+
 <ZoomImage src="/docs-cn/coolify/images/builds/packs/compose/5.webp" alt="Branch（分支）、Base Directory（基础目录）和 Docker Compose Location（Docker Compose 位置）字段" />
 
 </Step>
@@ -151,6 +155,32 @@ https://app.example.com:3000
 
 对于基于 Git 的应用，在仓库中编辑 Compose 文件，然后重新部署所选提交。对于 **Docker Compose Empty**，在服务配置中使用 **Edit Compose File**。
 
+当服务没有 `restart` 键时，Coolify 会为其设置 `restart: unless-stopped`。Docker Compose 本身的默认值是 `no`。对于只需运行一次然后停止的容器（例如迁移或初始化任务），请在该服务上设置 `restart: "no"`。
+
+### 包含其他 Compose 文件
+
+基于 Git 的 Docker Compose 应用可以使用顶层 [`include`](https://docs.docker.com/reference/compose-file/include/) 元素，把定义拆分成多个文件：
+
+```yaml
+include:
+  - ./services/database.yaml
+  - path: ./services/api.yaml
+    project_directory: ./services
+
+services:
+  web:
+    image: nginx:alpine
+```
+
+Coolify 加载 Compose 文件时，会从仓库读取被包含的文件，用 `docker compose config` 把它们合并起来，并保存为一份 Compose 文件。解析器、校验和部署都使用这份合并后的文件。**Docker Compose Content (raw)**（Docker Compose 原始内容）会显示它。
+
+- 嵌套 include、`path` 列表、`project_directory` 和 `env_file` 都受支持。
+- 被包含文件中的相对路径（例如 `build` 上下文和 bind mount）以该被包含文件所在的文件夹为基准。
+- 每个被包含的文件都必须位于仓库内。Coolify 会拒绝绝对路径、超出仓库根目录的路径、符号链接、include 路径中的变量，以及来自 Git、HTTP 或 OCI 的远程 include。
+- 部署服务器需要 Docker Compose 2.25 或更高版本。
+
+不含 `include` 的 Compose 文件不受影响。
+
 <span id="defining-environment-variables" />
 <span id="shared-environment-variables" />
 
@@ -188,9 +218,9 @@ Compose 的变量运算符决定了尚未填写值时的行为：
 | :--- | :--- | :--- |
 | `${VARIABLE}` | 在 Coolify 中创建一个可编辑的空变量。 | 允许为空、或稍后再填的值。 |
 | `${VARIABLE:-text}` | 创建变量并以 `text` 作为初始值。变量未设置或为空时，Compose 采用该回退值。 | 带安全默认值的可选项。 |
-| `${VARIABLE-text}` | 创建变量并以 `text` 作为初始值。仅当变量未设置时，Compose 才采用该回退值。 | 需要保留"故意留空"值的设置项。 |
+| `${VARIABLE-text}` | 创建变量并以 `text` 作为初始值。仅当变量未设置时，Compose 才采用该回退值。 | 需要保留“故意留空”值的设置项。 |
 | `${VARIABLE:?}` | 将变量标记为必填。为空时 Coolify 会高亮提示，并阻止部署，直到填入值。 | 堆栈启动必不可少的凭据或连接值。 |
-| `${VARIABLE?}` | 在 Coolify 中同样标记为必填。在 Compose 插值语义里，不带冒号的形式会区分"未设置"和"空值"。 | 除非有意利用 Compose 的这一区分，否则建议使用 `${VARIABLE:?}`。 |
+| `${VARIABLE?}` | 在 Coolify 中同样标记为必填。在 Compose 插值语义里，不带冒号的形式会区分“未设置”和“空值”。 | 除非有意利用 Compose 的这一区分，否则建议使用 `${VARIABLE:?}`。 |
 
 例如：
 
@@ -242,6 +272,33 @@ services:
     volumes:
       - /data/${TENANT_NAME}:/app/data
 ```
+
+若要了解 Coolify 如何解析这类路径，请阅读[主机路径中的变量](#主机路径中的变量)。
+
+### 仓库中的 env 文件
+
+基于 Git 的 Docker Compose 应用会把各服务的 `env_file` 条目传给容器：
+
+```yaml
+services:
+  api:
+    env_file:
+      - ./config/defaults.env
+```
+
+- 相对的 `env_file` 路径会从 Compose 文件所在目录读取。
+- Coolify 会在每个服务的 env 文件之后附加自己的 `.env` 文件，因此资源的变量会覆盖其中的值。
+- 如果某个 `env_file` 并不是仓库中的文件（例如被 gitignore 的 `.env.local`），Coolify 会跳过它，并向部署日志写入一条警告。
+
+### Coolify 自行设置的变量
+
+引用 Coolify 自行设置的变量（例如 `${COOLIFY_RESOURCE_UUID}`、`${COOLIFY_CONTAINER_NAME}`、`${COOLIFY_BRANCH}`、`${COOLIFY_URL}` 或 `${COOLIFY_FQDN}`）不会创建资源变量。Docker Compose 会从部署的 `.env` 文件读取其值，在网络 `name:` 等字段中同样如此。
+
+<Callout type="info" title="移除旧的 COOLIFY_RESOURCE_UUID 变量">
+
+在 Coolify v4.7.7 之前，引用 `COOLIFY_RESOURCE_UUID` 可能会创建一个值为空或为网络名称的资源变量。请在 **Environment Variables**（环境变量）页面删除此类 `COOLIFY_RESOURCE_UUID` 变量，然后重新部署。
+
+</Callout>
 
 ### 使用共享变量
 
@@ -383,7 +440,7 @@ Coolify 会把解析出的存储显示在 **Persistent Storage**（持久化存�
 
 相对 bind 源路径会基于资源目录解析，包括受支持的 `../` 形式。存储路径会经过校验；受管的文件路径必须留在资源目录之内。删除预览时，只会移除 Coolify 为该预览创建的网络和卷。
 
-对于相对仓库的 bind 源，Coolify 还支持 `is_directory: true` 和 `content:` 扩展。只在部署确实需要创建该目录或文件时才使用它们。
+对于相对仓库的 bind 源，Coolify 还支持 `is_directory` 和 `content:` 扩展。只在部署确实需要创建该目录或文件时才使用它们。不带这些键的 bind 是目录。使用 `is_directory: false` 且不带 `content:` 时，Coolify 会创建一个空文件。之后可以在 **Persistent Storage**（持久化存储）页面添加其内容。
 
 <Callout type="warning" title="文件 bind 源必须先存在">
 
@@ -424,6 +481,29 @@ services:
 
 如果文件 bind mount 失败并报 `not a directory: unknown`，请检查部署服务器上的源路径，确认它以文件而非目录的形式存在，然后重新部署该资源。
 
+### 主机路径中的变量
+
+短语法卷的主机路径可以使用变量，路径中间也可以：
+
+```yaml
+services:
+  app:
+    volumes:
+      - ${DATA_DIR:-./data}/config:/config
+      - /srv/${TENANT_NAME}/uploads:/app/uploads
+```
+
+主机路径会使用 **Environment Variables**（环境变量）中该变量的值；变量没有值时，则使用 `${VAR:-default}` 的默认值。如果主机路径中的变量既没有值也没有默认值，解析会报错停止，错误信息中会指明该变量。容器路径请勿使用变量。
+
+<Callout type="warning" title="从 Coolify v4.7.6 或更早版本升级">
+
+旧版本会忽略短语法主机路径中的变量值：它们使用默认值，或者把 `${DATA}/config:/config` 这类路径变成命名 Docker 卷。升级之后，Coolify 会让数据保持在原处，并向部署日志写入一条警告：
+
+- bind mount 会保留已保存的主机路径。其 **Persistent Storage**（持久化存储）条目会显示变量给出的路径。选择 **Use the variable path**（使用变量路径），即可从下一次部署开始挂载该路径。Coolify 不会复制数据。
+- 只要其条目仍存在于 **Persistent Storage** 中，Docker 卷就会继续使用。该条目会显示变量给出的主机路径。要改用该路径，请先把数据复制过去，再删除条目并重新部署。
+
+</Callout>
+
 ## 健康检查
 
 健康检查应定义在镜像的 Dockerfile 或 Compose 服务中。基于 Git 的 Docker Compose 应用不使用标准应用的 **Healthcheck**（健康检查）页面，用户自定义服务也使用其 Compose 定义中的检查。
@@ -448,6 +528,8 @@ services:
 Coolify 会为 Compose 资源创建一个专属网络。定义中的各个服务可以通过服务名和内部端口互相访问。
 
 在 **高级（Advanced）> Docker compose > Predefined network（预定义网络）** 下，只有当 Compose 服务必须与所选 Coolify 目标上的其他资源通信时，才选择 **Connect to predefined network**（连接到预定义网络）。名称可能会加上前缀以避免冲突，因此在把它当主机名使用之前，请先核实实际生成的容器或服务名。
+
+在预定义网络上，以及在带有 `name:` 或 `external: true` 的网络上，生产环境与其预览共享同一个网络。此时，`db` 这样的服务名会解析到生产环境的容器，从预览中访问也是如此。要访问同一部署中的服务，请使用 `${SERVICE_NAME_DB}` 作为主机名。详情请阅读 [Docker Compose 预览名称](/applications/deployments/preview-deployments#docker-compose-预览名称)。
 
 <ZoomImage src="/docs-cn/coolify/images/builds/packs/compose/6.webp" alt="Docker Compose 应用的 Connect To Predefined Network 选项" />
 
@@ -489,6 +571,8 @@ labels:
 ## 应用 Compose 命令
 
 对于基于 Git 的 Docker Compose 应用，**Custom Build Command**（自定义构建命令）和 **Custom Start Command**（自定义启动命令）字段会取代常规的 Compose 命令。除非自定义命令自带这些参数，否则 Coolify 会注入 Compose 文件和环境文件标志。
+
+对于 **Deploy (without cache)**（不使用缓存部署），以及在 **高级（Advanced）> 构建（Build）> Build cache（构建缓存）** 中设为 **Rebuild from scratch every time**（每次从头重建）的情况，当自定义构建命令本身没有 `--no-cache` 时，Coolify 会为其添加该标志。
 
 路径请保持相对于**基础目录（Base Directory）**，并使用 Coolify 解析的同一份 Compose 定义。否则，生成的域名、标签和变量可能与实际部署的服务对不上。
 

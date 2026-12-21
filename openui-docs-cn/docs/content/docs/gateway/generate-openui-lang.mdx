@@ -1,0 +1,116 @@
+---
+title: 生成式 UI 快速开始
+description: 通过 OpenUI Gateway 生成经过校验的 OpenUI Lang。
+---
+
+import { GatewayQuickstartDiagram } from "@/components/gateway-quickstart-diagram";
+
+OpenUI Gateway 原生支持基于 OpenUI Lang 的生成式 UI（generative UI）。它会对照你的组件库校验模型输出，在响应流式传输的过程中修正可修复的错误，并在某个提供商不可用时自动改用其他提供商重试请求。
+
+<GatewayQuickstartDiagram />
+
+## 1. 创建组件库
+
+创建一个组件库，包含模型可以使用的组件：
+
+```tsx title="src/lib/openui.tsx"
+import { createLibrary } from "@openuidev/react-lang";
+import { Chart, Metric, Stack } from "./components";
+
+export const library = createLibrary({
+  root: "Stack",
+  components: [Stack, Metric, Chart],
+});
+```
+
+更多组件定义方式见 [OpenUI Lang 文档](/docs/openui-lang/defining-components)。
+
+## 2. 导出组件库规范
+
+使用 OpenUI CLI 为你的服务端序列化组件库：
+
+```bash
+npx @openuidev/cli@latest generate src/lib/openui.tsx --spec --out src/lib/openui.spec.json
+```
+
+生成的规范描述了可用的组件及其属性。组件库每次变更后都应重新生成。
+
+## 3. 创建推理 API 密钥
+
+在 [Thesys Console](https://console.thesys.dev/keys) 中创建一个推理密钥（inference key），然后加入服务端的环境变量：
+
+```bash
+THESYS_API_KEY=sk-th-your-key-here
+```
+
+请将密钥保存在服务端，切勿暴露给浏览器代码。
+
+## 4. 选择生成端点
+
+两种端点都接受由导出的组件库规范生成的系统提示词（system prompt）。
+
+```ts title="server.ts" tab="Chat Completions" tab-group="gateway-endpoint"
+import OpenAI from "openai";
+import { generateSystemPrompt } from "@openuidev/lang-core";
+import library from "./openui.spec.json";
+
+const gateway = new OpenAI({
+  apiKey: process.env.THESYS_API_KEY,
+  baseURL: "https://api.thesys.dev/v1",
+});
+
+const completion = await gateway.chat.completions.create({
+  model: "openai/gpt-5",
+  messages: [
+    { role: "system", content: generateSystemPrompt({ cloud: true, library }) },
+    { role: "user", content: "Compare quarterly revenue by region." },
+  ],
+  stream: true,
+});
+```
+
+```ts title="server.ts" tab="Responses API" tab-group="gateway-endpoint"
+import OpenAI from "openai";
+import { generateSystemPrompt } from "@openuidev/lang-core";
+import library from "./openui.spec.json";
+
+const gateway = new OpenAI({
+  apiKey: process.env.THESYS_API_KEY,
+  baseURL: "https://api.thesys.dev/v1",
+});
+
+const response = await gateway.responses.create({
+  model: "openai/gpt-5",
+  input: "Compare quarterly revenue by region.",
+  instructions: generateSystemPrompt({ cloud: true, library }),
+  stream: true,
+});
+```
+
+Gateway 会用同一份组件库规范校验生成的 OpenUI Lang，并在流式输出过程中修正无效内容。
+
+## 5. 渲染 UI
+
+把累积的 OpenUI Lang 文本传给 `<Renderer />`。在服务端流关闭之前保持 `isStreaming` 为真。
+
+```tsx title="src/components/generated-interface.tsx"
+"use client";
+
+import { Renderer } from "@openuidev/react-lang";
+import { library } from "@/lib/openui";
+
+export function GeneratedInterface({ response, isStreaming }) {
+  return (
+    <Renderer
+      response={response}
+      library={library}
+      isStreaming={isStreaming}
+      onAction={(action) => console.log(action)}
+    />
+  );
+}
+```
+
+随着 Gateway 响应的到来，渲染器会逐步呈现界面。
+
+继续阅读 [Chat Completions](/docs/gateway/api/chat-completions) 或 [Responses API](/docs/gateway/api/responses) 文档，了解各端点的专属选项。

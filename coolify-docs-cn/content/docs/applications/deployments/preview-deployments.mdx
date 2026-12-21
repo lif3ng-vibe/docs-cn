@@ -9,6 +9,22 @@ description: 将 pull request 单独部署，具备独立的访问权限、环�
 
 当对应的 pull request 或 merge request 被关闭或合并后，Coolify 会删除自动创建的预览。
 
+## 预览部署的工作原理
+
+<PreviewScene />
+
+1. 打开、重新打开或向 pull request 推送代码时，会向 Coolify 发送一个 webhook。Coolify 会为该 pull request 排队一个预览部署。
+
+   <PreviewStep state="webhook" />
+
+2. Coolify 会把该 pull request 部署为一个独立的容器 `<uuid>-pr-<id>`，并使用[预览 URL 模板](#配置预览域名)生成的域名。生产环境继续运行。如果使用 GitHub App，Coolify 会在 pull request 上发表评论，并在其中更新状态和预览链接。
+
+   <PreviewStep state="ready" />
+
+3. 当该 pull request 被关闭或合并后，Coolify 会移除预览容器以及 Coolify 为其创建的网络和卷（volume）。该评论会保留在 pull request 上。
+
+   <PreviewStep state="closed" />
+
 ## 启用预览部署之前
 
 请确认应用能从已配置的分支成功部署，且部署服务器的资源足以同时运行生产容器和预览容器。
@@ -26,6 +42,8 @@ pull request 可能会在部署服务器上运行代码。不要向预览部署�
 <ZoomImage src="/docs-cn/coolify/images/applications/ci-cd/github/preview-deploy/1.webp" alt="Preview Deployments 与 Allow Public PR Deployments 设置" />
 
 当 **PR deployment access** 设置为 **Repository members only** 时，Coolify 会阻止来自 fork 的 pull request，除非作者是仓库的 owner、member 或 collaborator。只有当你希望任何人都能触发预览时，才选择 **Public (fork PRs allowed)**（公开，允许 fork PR）。来自其他仓库的 GitLab、Gitea 和 Bitbucket pull request 则必须启用公开预览部署。
+
+**PR deployment access** 仅在预览部署处于启用状态时生效。禁用后，手动部署的预览会按 **Repository members only** 部署，而在禁用之前已由 webhook 排队的预览则不会启动。
 
 ## 接入 pull request 事件
 
@@ -213,9 +231,66 @@ Coolify 将生产环境变量和预览环境变量分成独立的两组。
 - **Production Environment Variables** 应用于主部署。
 - **Preview Deployment Environment Variables** 应用于 pull request 和 merge request 部署。
 
-预览用的数据库、存储和外部服务请使用非生产凭据。预览容器是临时的，但写入外部服务的数据在 Coolify 删除预览后可能仍然留存。
+创建生产环境变量时，也可能会同时创建一个取值相同的预览条目。添加凭据时请同时检查这两组变量。
+
+当 **PR deployment access** 设置为 **Public (fork PRs allowed)** 时，预览不会获得与生产环境取值相同的预览变量。Coolify 会在解析共享变量之后再比较取值，因此像 `{{team.API_KEY}}` 这样解析结果与生产取值相同的预览变量同样不会下发给预览。部署日志会列出这些未下发的键。要让这类变量传入预览，请为它单独指定一个预览取值。
+
+<Callout type="info" title="从 Coolify v4.7.6 或更早版本升级">
+
+自 Coolify v4.7.7 起，公开预览不再获得取值仅解析为生产取值的预览变量，例如 `{{team.KEY}}` 或 `{{ team.KEY }}`。升级后，原本使用这类变量的公开预览将拿不到它。请为该预览变量单独设置取值。
+
+</Callout>
+
+当设置为 **Repository members only** 时，只要预览至少有一个运行时预览变量，对于没有预览条目的键，就会回退使用生产的运行时取值。公开预览不会获得这种回退。在 Coolify v4.5.1 之前被标记为保留生产取值的预览仍保留受信任预览（trusted-preview）行为。这种回退只在运行时生效。
+
+预览所用的数据库、存储和外部服务请显式指定范围受限的非生产取值。删除某个预览变量可能导致其生产的运行时取值通过回退机制暴露。请检查部署日志，确认 Coolify 未下发哪些键。预览容器是临时的，但写入外部服务的数据在 Coolify 删除预览后可能仍然留存。
 
 变量的作用域和构建时取值请参阅[环境变量](/applications/configuration/environment-variables)。
+
+## 服务器上的预览文件
+
+每个预览在部署服务器上都有自己独立的文件夹，与应用的文件夹并列：`/data/coolify/applications/<uuid>-pr-<id>`。预览的 Compose 文件、`.env` 文件，以及启用 **Preserve repository during deployment**（部署期间保留仓库）时该 pull request 的检出内容，都保存在这里。预览绝不会替换生产环境的仓库文件或 `.env` 文件。
+
+启用 **Preserve repository during deployment** 时，预览会挂载来自其 pull request 的仓库文件，并且只更新自己那份文件存储副本。删除预览会移除其文件夹。删除应用时若勾选了 **Permanently delete all configuration files from the server.**（永久删除服务器上的所有配置文件），也会一并移除其各预览的文件夹。
+
+## 预览的 Docker Compose 文件
+
+当满足以下所有条件时，Docker Compose 应用的预览会部署其 pull request 中的 Compose 文件：
+
+- **PR deployment access** 为 **Repository members only**。
+- 该 pull request 的分支位于同一个仓库中，而不是 fork 中。
+- Coolify 是通过 webhook 或 **Load Pull Requests** 收到该 pull request 的。
+- **高级（Advanced）> Docker compose > Compose deployment（Compose 部署方式）** 不是 **Raw (deploy file as-is)**（原样部署文件）。
+
+该 pull request 的文件只影响这一个预览，不会改变应用的变量或文件存储。Coolify 解析该文件中 [`include` 条目](/applications/builds/docker-compose#包含其他-compose-文件)的方式与生产环境相同。
+
+不满足以上条件时——例如公开预览或通过 API 创建的预览——预览会使用基础分支的 Compose 文件，部署日志会说明原因。
+
+### Docker Compose 预览名称
+
+Docker Compose 预览运行在自己专属的 Docker Compose 项目和网络中，因此其服务保留 Compose 文件中的名称。服务之间通过这些名称互相访问，例如 `db`。额外的 Compose 文件、`depends_on`，以及 `docker compose up -d web` 这类自定义启动命令，在生产环境和预览中使用的都是同一批名称。每个服务在预览网络上也能以 `<service>-pr-<id>` 访问，其容器名则为 `<service>-<uuid>-pr-<id>`。
+
+当预览加入生产环境也在使用的网络时，它会将自己的服务重命名为 `<service>-pr-<id>`。下列情形会导致加入这类网络：
+
+- 在 **高级（Advanced）> Docker compose > Predefined network（预定义网络）** 下选择了 **Connect to predefined network**（连接到预定义网络）。
+- Compose 文件通过 `name:` 或 `external: true` 声明了网络。
+
+在共享网络上，Docker 会把服务名解析到生产环境的容器。例如，预览中的 `db` 会连接到生产数据库。要连接同一部署中的服务，请使用 `SERVICE_NAME_<SERVICE>` 变量作为主机名。其取值在生产环境中为 `db`，在预览中为 `db-pr-<id>`：
+
+```yaml
+services:
+  web:
+    environment:
+      DB_HOST: ${SERVICE_NAME_DB}
+```
+
+当共享网络上的预览使用其他服务的名称作为主机名时，Coolify 会在部署日志中写入一条警告。
+
+## 预览容器标签
+
+预览容器会获得针对预览域名自己的代理标签。它还会获得应用的自定义容器标签中不属于 Traefik、Caddy 或 `coolify.` 标签的部分，例如 `logging` 标签。用于路由生产域名的标签会被排除在外。
+
+要用密码保护预览，请使用 [HTTP Basic Authentication](/applications/configuration/general#http-basic-authentication)，而不是代理标签。
 
 ## 载入已存在的 pull request
 
@@ -237,21 +312,23 @@ GitHub App 可以把预览部署的状态和域名以评论的形式添加到 pu
 
 填写：
 
-- **Preview ID:** 预览标识，用于预览的命名、域名、日志和清理
-- **Docker Tag:** 要部署的镜像标签，例如 `pr_1234`
+- **Preview ID:** 一个正整数，用于预览的命名、域名、日志和清理
+- **Docker tag:** 要部署的镜像标签，例如 `pr_1234`。必须是有效的镜像标签。
 
-选择 **Deploy Preview**（部署预览）。当外部 CI 系统为每个 pull request 构建一个镜像标签时，这种方式非常有用。
+选择 **Deploy preview**（部署预览）。当外部 CI 系统为每个 pull request 构建一个镜像标签时，这种方式非常有用。
 
 ## 管理预览
 
-打开 **Preview Deployments** 查看每个预览。使用 **Preview links** 打开其域名或 Git 请求，使用 **Preview logs** 查看部署与运行日志，使用 **Preview actions** 执行生命周期操作。
+打开 **Preview Deployments** 查看每个预览。使用 **Links**（链接）打开其域名或 Git 请求，使用 **Logs**（日志）查看部署与运行日志，使用 **Actions**（操作）执行生命周期操作。
 
-根据预览的状态，你可以：
+根据预览的状态，**Actions** 菜单会显示：
 
-- 选择 **Deploy**（部署）或 **Redeploy**（重新部署）
-- 选择 **Force deploy (without cache)**（强制部署，不使用缓存）
-- 选择 **Stop**（停止）以移除其容器和其他非持久化的运行时资源
-- 选择 **Delete**（删除）以永久移除该预览部署
+- **Deploy**（部署）和 **Deploy (without cache)**（部署，不使用缓存），用于已停止的预览
+- **Redeploy**（重新部署）和 **Redeploy (without cache)**（重新部署，不使用缓存），用于运行中的预览
+- **Stop**（停止），移除其容器和其他非持久化的运行时资源
+- **Delete**（删除），永久移除该预览部署
+
+当 Coolify 跳过某个 GitHub pull request 预览时——例如存在跳过标记、公开 PR 部署关闭时的 fork pull request，或 **Watch Paths**（监听路径）中没有变更文件——该预览的部署历史中会显示一条状态为 **Skipped**（已跳过）的部署记录及其原因。
 
 ## 验证预览生命周期
 
@@ -263,7 +340,7 @@ GitHub App 可以把预览部署的状态和域名以评论的形式添加到 pu
 
 ## 通过 API 管理预览
 
-使用 `GET /applications/{uuid}/previews` 列出预览，使用 `GET /applications/{uuid}/previews/{pull_request_id}` 查看单个预览。创建或重新部署预览需要 `deploy` 权限：
+使用 `GET /applications/{uuid}/previews` 列出预览，使用 `GET /applications/{uuid}/previews/{pull_request_id}` 查看单个预览。使用 `POST /applications/{uuid}/previews` 打开或重新部署一个预览：
 
 ```sh
 curl --request POST "https://coolify.example.com/api/v1/applications/<application-uuid>/previews" \
@@ -272,8 +349,16 @@ curl --request POST "https://coolify.example.com/api/v1/applications/<applicatio
   --data '{"pull_request_id":42,"git_type":"github","force":false}'
 ```
 
+拥有 `deploy` 权限的令牌只能在没有任何改动的情况下重新部署一个已存在的预览。以下请求还需要 `write` 权限：
+
+- 打开一个新预览
+- 更改预览的 `pull_request_html_url`、`git_type` 或 `docker_tag`
+- 选择一个 `commit`
+
+没有 `write` 时，Coolify 会返回 `403`。
+
 使用实际托管该请求的提供商。Bitbucket 还需要提供 `commit` SHA。pull request ID 必须是不超过 `2147483647` 的正整数；无效的 ID 会返回校验错误，MCP deploy 工具也不例外。
 
-携带 `pull_request_id` 调用 `POST /deploy` 时，deploy-key 和 public-repository 类型的应用也会部署对应的 pull request 引用。Gitea 预览使用该 pull request 的 head commit。UI 中的 pull request 列表和状态更新仅支持 GitHub App 来源。
+携带 `pull_request_id` 调用 `POST /deploy` 会部署一个已存在的预览。对 deploy-key 和 public-repository 类型的应用，它会部署该 pull request 的引用。对 Docker Image 应用，`docker_tag` 还可以打开一个预览或更改其标签，这需要 `write` 权限。Gitea 预览使用该 pull request 的 head commit。UI 中的 pull request 列表和状态更新仅支持 GitHub App 来源。
 
 请求被接受后，请检查部署历史。关闭或删除预览只会移除其自身的容器以及 Coolify 创建的网络和卷（volume）。

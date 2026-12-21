@@ -198,9 +198,9 @@ h1 {
 	font-size: 0.92rem;
 	margin: 2px 0 0;
 }
-/* 搜索与设置：brand-row 直接子元素，按皮肤用 order 排布
-   mdn —— 设置独占首行右上，大搜索第二行全宽
-   github / vercel —— 搜索 + 设置同行右端，高度与搜索框一致 */
+/* 搜索与操作组：brand-row 直接子元素，按皮肤用 order 排布
+   mdn —— 操作组（设置 + GitHub）独占首行右上，大搜索第二行全宽
+   github / vercel —— 搜索 + 操作组同行右端，高度与搜索框一致 */
 .search-wrap {
 	order: var(--search-order, 2);
 	flex: 1 1 100%;
@@ -259,33 +259,55 @@ h1 {
 [data-skin='github'] .kbd-hint {
 	display: none;
 }
-.settings-btn {
+.head-actions {
 	order: 1;
 	margin-left: auto;
 	display: inline-flex;
 	align-items: center;
+	gap: 8px;
+}
+[data-skin='github'] .head-actions,
+[data-skin='vercel'] .head-actions {
+	order: 2;
+	margin-left: 0;
+}
+.settings-btn,
+.github-btn {
+	display: inline-flex;
+	align-items: center;
 	justify-content: center;
-	gap: 6px;
 	height: 34px;
-	padding: 0 12px;
-	font: inherit;
-	font-size: 0.85rem;
 	color: var(--note);
 	background: var(--surface);
 	border: 1px solid var(--border);
 	border-radius: 6px;
 	cursor: pointer;
-	white-space: nowrap;
 	transition: color 0.15s ease-out, border-color 0.15s ease-out;
+}
+.settings-btn {
+	gap: 6px;
+	padding: 0 12px;
+	font: inherit;
+	font-size: 0.85rem;
+	white-space: nowrap;
+}
+.github-btn {
+	width: 34px;
+	flex: none;
+	text-decoration: none;
 }
 /* 同行时与搜索框严格等高 */
 [data-skin='github'] .settings-btn,
 [data-skin='vercel'] .settings-btn {
-	order: 2;
-	margin-left: 0;
 	height: var(--search-h);
 }
-.settings-btn:hover {
+[data-skin='github'] .github-btn,
+[data-skin='vercel'] .github-btn {
+	width: var(--search-h);
+	height: var(--search-h);
+}
+.settings-btn:hover,
+.github-btn:hover {
 	color: var(--accent);
 	border-color: var(--accent);
 }
@@ -760,15 +782,29 @@ footer a:hover {
 	.brand-row {
 		gap: 10px;
 	}
-	.search-wrap {
+	.search-wrap,
+	[data-skin='github'] .search-wrap,
+	[data-skin='vercel'] .search-wrap {
 		flex: 1 1 100%;
 		order: 2;
 		margin-left: 0;
 		height: 44px;
 	}
-	.settings-btn {
+	.head-actions,
+	[data-skin='github'] .head-actions,
+	[data-skin='vercel'] .head-actions {
 		order: 1;
 		margin-left: auto;
+	}
+	.settings-btn,
+	[data-skin='github'] .settings-btn,
+	[data-skin='vercel'] .settings-btn {
+		height: 44px;
+	}
+	.github-btn,
+	[data-skin='github'] .github-btn,
+	[data-skin='vercel'] .github-btn {
+		width: 44px;
 		height: 44px;
 	}
 	.filterbar {
@@ -854,24 +890,29 @@ footer a:hover {
 				<div class="brand-row">
 					<div class="brand">
 						<h1>docs-cn</h1>
-						<p class="sub">开源项目文档的中文翻译集合 · 收录 38 站 · 非官方翻译。</p>
+						<p class="sub">开源项目文档的中文翻译集合 · 收录 46 站 · 非官方翻译。</p>
 					</div>
 					<div class="search-wrap">
 						<svg class="search-ico" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.2"/><path d="m13.5 13.5-3.8-3.8"/></svg>
-						<input type="search" id="search" placeholder="搜索 38 个文档站…" autocomplete="off" aria-label="搜索站点名称或描述" />
+						<input type="search" id="search" placeholder="搜索 46 个文档站…" autocomplete="off" aria-label="搜索站点名称或描述" />
 						<kbd class="kbd-hint" aria-hidden="true"></kbd>
 					</div>
-					<button class="settings-btn" id="settings-btn" type="button" aria-haspopup="dialog">
-						<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2 4.5h12M2 11.5h12"/><circle cx="6" cy="4.5" r="1.9" fill="#fff"/><circle cx="10.5" cy="11.5" r="1.9" fill="#fff"/></svg>
-						设置
-					</button>
+					<div class="head-actions">
+						<button class="settings-btn" id="settings-btn" type="button" aria-haspopup="dialog">
+							<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2 4.5h12M2 11.5h12"/><circle cx="6" cy="4.5" r="1.9" fill="#fff"/><circle cx="10.5" cy="11.5" r="1.9" fill="#fff"/></svg>
+							设置
+						</button>
+						<a class="github-btn" href="https://github.com/lif3ng-vibe/docs-cn" target="_blank" rel="noopener" title="GitHub 仓库" aria-label="GitHub 仓库">
+							<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+						</a>
+					</div>
 				</div>
 			</div>
 		</header>
 		<nav class="filterbar" aria-label="标签筛选">
 			<div class="wrap">
 				<div class="chips">
-<button class="chip active" data-filter="all">全部</button><button class="chip" data-filter="ai-agent"><span class="chip-zh">智能体</span><span class="chip-en">AI Agent</span></button><button class="chip" data-filter="multi-agent"><span class="chip-zh">多智能体协作</span><span class="chip-en">Multi-Agent</span></button><button class="chip" data-filter="skills"><span class="chip-zh">技能与提示词</span><span class="chip-en">Skills & Prompts</span></button><button class="chip" data-filter="frontend-design"><span class="chip-zh">前端设计</span><span class="chip-en">Frontend Design</span></button><button class="chip" data-filter="memory"><span class="chip-zh">记忆系统</span><span class="chip-en">Memory</span></button><button class="chip" data-filter="testing"><span class="chip-zh">测试</span><span class="chip-en">Testing</span></button><button class="chip" data-filter="deployment"><span class="chip-zh">部署运维</span><span class="chip-en">Deployment</span></button><button class="chip" data-filter="docs-engineering"><span class="chip-zh">文档工程</span><span class="chip-en">Docs Engineering</span></button><button class="chip" data-filter="ai-app-dev"><span class="chip-zh">AI 应用开发</span><span class="chip-en">AI App Dev</span></button><button class="chip" data-filter="code-intelligence"><span class="chip-zh">代码智能</span><span class="chip-en">Code Intelligence</span></button><button class="chip" data-filter="learning"><span class="chip-zh">概念与入门</span><span class="chip-en">Learning</span></button><button class="chip" data-filter="cli-tool"><span class="chip-zh">命令行工具</span><span class="chip-en">CLI Tool</span></button><button class="chip" data-filter="sdk-api"><span class="chip-zh">SDK 与 API</span><span class="chip-en">SDK & API</span></button><button class="chip" data-filter="networking"><span class="chip-zh">网络与安全</span><span class="chip-en">Networking</span></button><button class="chip" data-filter="design-system"><span class="chip-zh">设计系统</span><span class="chip-en">Design System</span></button><button class="chip" data-filter="diagrams"><span class="chip-zh">图表可视化</span><span class="chip-en">Diagrams</span></button><button class="chip" data-filter="unofficial-en"><span class="chip-zh">非官方英文文档</span><span class="chip-en">Unofficial EN</span></button>
+<button class="chip active" data-filter="all">全部</button><button class="chip" data-filter="ai-agent"><span class="chip-zh">智能体</span><span class="chip-en">AI Agent</span></button><button class="chip" data-filter="multi-agent"><span class="chip-zh">多智能体协作</span><span class="chip-en">Multi-Agent</span></button><button class="chip" data-filter="skills"><span class="chip-zh">技能与提示词</span><span class="chip-en">Skills & Prompts</span></button><button class="chip" data-filter="frontend-design"><span class="chip-zh">前端设计</span><span class="chip-en">Frontend Design</span></button><button class="chip" data-filter="memory"><span class="chip-zh">记忆系统</span><span class="chip-en">Memory</span></button><button class="chip" data-filter="testing"><span class="chip-zh">测试</span><span class="chip-en">Testing</span></button><button class="chip" data-filter="deployment"><span class="chip-zh">部署运维</span><span class="chip-en">Deployment</span></button><button class="chip" data-filter="docs-engineering"><span class="chip-zh">文档工程</span><span class="chip-en">Docs Engineering</span></button><button class="chip" data-filter="ai-app-dev"><span class="chip-zh">AI 应用开发</span><span class="chip-en">AI App Dev</span></button><button class="chip" data-filter="code-intelligence"><span class="chip-zh">代码智能</span><span class="chip-en">Code Intelligence</span></button><button class="chip" data-filter="learning"><span class="chip-zh">概念与入门</span><span class="chip-en">Learning</span></button><button class="chip" data-filter="cli-tool"><span class="chip-zh">命令行工具</span><span class="chip-en">CLI Tool</span></button><button class="chip" data-filter="sdk-api"><span class="chip-zh">SDK 与 API</span><span class="chip-en">SDK & API</span></button><button class="chip" data-filter="networking"><span class="chip-zh">网络与安全</span><span class="chip-en">Networking</span></button><button class="chip" data-filter="design-system"><span class="chip-zh">设计系统</span><span class="chip-en">Design System</span></button><button class="chip" data-filter="diagrams"><span class="chip-zh">图表可视化</span><span class="chip-en">Diagrams</span></button><button class="chip" data-filter="unofficial-en"><span class="chip-zh">非官方英文文档</span><span class="chip-en">Unofficial EN</span></button><button class="chip" data-filter="rust"><span class="chip-zh">Rust 开发</span><span class="chip-en">Rust</span></button><button class="chip" data-filter="gui-framework"><span class="chip-zh">GUI 框架</span><span class="chip-en">GUI Framework</span></button>
 				</div>
 				<div class="summary" id="summary" hidden>
 					<span class="sum-parts" id="sum-parts"></span>
@@ -888,7 +929,7 @@ footer a:hover {
 						<div class="row-main">
 							<h2 class="name">codegraph</h2>
 							<p class="desc">把代码库解析成可供 AI 智能体查询的知识图谱。</p>
-							<p class="meta">18 页 · Starlight · 快照 2026-08-18</p>
+							<p class="meta">18 页 · Starlight · 快照 2026-12-12</p>
 							<div class="tags"><span class="tag"><span class="tag-zh">代码智能</span><span class="tag-en">Code Intelligence</span></span><span class="tag"><span class="tag-zh">命令行工具</span><span class="tag-en">CLI Tool</span></span></div>
 						</div>
 						<span class="cta" aria-hidden="true">阅读中文文档 <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8H13"/><path d="M8.5 3.5 13 8l-4.5 4.5"/></svg></span>
@@ -900,7 +941,7 @@ footer a:hover {
 						<div class="row-main">
 							<h2 class="name">Orca</h2>
 							<p class="desc">跨 git worktree 并行编排多个 AI 编码智能体的桌面应用。</p>
-							<p class="meta">Starlight · 快照 2026-08-19</p>
+							<p class="meta">Starlight · 快照 2026-12-13</p>
 							<div class="tags"><span class="tag"><span class="tag-zh">智能体</span><span class="tag-en">AI Agent</span></span><span class="tag"><span class="tag-zh">多智能体协作</span><span class="tag-en">Multi-Agent</span></span></div>
 						</div>
 						<span class="cta" aria-hidden="true">阅读中文文档 <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8H13"/><path d="M8.5 3.5 13 8l-4.5 4.5"/></svg></span>
@@ -972,7 +1013,7 @@ footer a:hover {
 						<div class="row-main">
 							<h2 class="name">Nimbus</h2>
 							<p class="desc">Cloudflare 开源的文档框架——为智能体网络（agentic web）而生的文档。</p>
-							<p class="meta">66 篇 · pnpm monorepo · 快照 2026-09-28</p>
+							<p class="meta">66 篇 · pnpm monorepo · 快照 2026-12-15</p>
 							<div class="tags"><span class="tag"><span class="tag-zh">文档工程</span><span class="tag-en">Docs Engineering</span></span></div>
 						</div>
 						<span class="cta" aria-hidden="true">阅读中文文档 <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8H13"/><path d="M8.5 3.5 13 8l-4.5 4.5"/></svg></span>
@@ -1044,7 +1085,7 @@ footer a:hover {
 						<div class="row-main">
 							<h2 class="name">Claude-Mem</h2>
 							<p class="desc">Claude Code 持久记忆压缩系统中文文档——安装、用法、配置、托管服务与架构全 49 篇。</p>
-							<p class="meta">49 篇 · Mintlify · 快照 2026-10-08</p>
+							<p class="meta">49 篇 · Mintlify · 快照 2026-12-18</p>
 							<div class="tags"><span class="tag"><span class="tag-zh">记忆系统</span><span class="tag-en">Memory</span></span><span class="tag"><span class="tag-zh">智能体</span><span class="tag-en">AI Agent</span></span></div>
 						</div>
 						<span class="cta" aria-hidden="true">阅读中文文档 <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8H13"/><path d="M8.5 3.5 13 8l-4.5 4.5"/></svg></span>
@@ -1056,7 +1097,7 @@ footer a:hover {
 						<div class="row-main">
 							<h2 class="name">AI SDK</h2>
 							<p class="desc">Vercel AI SDK 官方文档全站中文镜像——540 页 v7 全集：入门、Core/UI/智能体、提供商、Cookbook 与 API 参考。</p>
-							<p class="meta">540 页 · geistdocs + Next.js 16 · 快照 2026-10-09</p>
+							<p class="meta">540 页 · geistdocs + Next.js 16 · 快照 2026-12-12</p>
 							<div class="tags"><span class="tag"><span class="tag-zh">AI 应用开发</span><span class="tag-en">AI App Dev</span></span><span class="tag"><span class="tag-zh">SDK 与 API</span><span class="tag-en">SDK & API</span></span></div>
 						</div>
 						<span class="cta" aria-hidden="true">阅读中文文档 <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8H13"/><path d="M8.5 3.5 13 8l-4.5 4.5"/></svg></span>
@@ -1103,8 +1144,8 @@ footer a:hover {
 					<a class="row" href="impeccable/" target="_blank" rel="noopener">
 						<div class="row-main">
 							<h2 class="name">Impeccable</h2>
-							<p class="desc">给 AI 宿主补上设计词汇——1 个技能 24 个命令的完整中文文档：把 AI slop 打磨成可上线的界面（基于上游公开快照重建，内容为 2026-07 版）。</p>
-							<p class="meta">53 页 · Astro 7 · 快照 2026-10-25</p>
+							<p class="desc">给 AI 宿主补上设计词汇——1 个技能 24 个命令的完整中文文档：把 AI slop 打磨成可上线的界面（自建 Astro 工程重建，内容对齐官网 2026-12 新版）。</p>
+							<p class="meta">53 页 · Astro 7 · 快照 2026-12-12</p>
 							<div class="tags"><span class="tag"><span class="tag-zh">技能与提示词</span><span class="tag-en">Skills & Prompts</span></span><span class="tag"><span class="tag-zh">前端设计</span><span class="tag-en">Frontend Design</span></span></div>
 						</div>
 						<span class="cta" aria-hidden="true">阅读中文文档 <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8H13"/><path d="M8.5 3.5 13 8l-4.5 4.5"/></svg></span>
@@ -1115,8 +1156,8 @@ footer a:hover {
 					<a class="row" href="https://lif3ng-vibe.github.io/docs-cn-2/impeccable-mirror/" target="_blank" rel="noopener">
 						<div class="row-main">
 							<h2 class="name">Impeccable（线上镜像）</h2>
-							<p class="desc">impeccable.style 线上版全站镜像汉化——与官方站逐页对照（2026-10 快照，文档页/更新日志/命令台全译）。</p>
-							<p class="meta">49 页 · 构建产物镜像 · 快照 2026-10-25</p>
+							<p class="desc">impeccable.style 线上版全站镜像汉化——与官方站逐页对照（2026-12 快照对齐官方 11 月新版，文档页/更新日志/命令台/Pro 产品线全译）。</p>
+							<p class="meta">64 页 · 构建产物镜像 · 快照 2026-12-12</p>
 							<div class="tags"><span class="tag"><span class="tag-zh">技能与提示词</span><span class="tag-en">Skills & Prompts</span></span><span class="tag"><span class="tag-zh">前端设计</span><span class="tag-en">Frontend Design</span></span></div>
 						</div>
 						<span class="cta" aria-hidden="true">阅读中文文档 <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8H13"/><path d="M8.5 3.5 13 8l-4.5 4.5"/></svg></span>
@@ -1140,7 +1181,7 @@ footer a:hover {
 						<div class="row-main">
 							<h2 class="name">Coolify</h2>
 							<p class="desc">Coolify 自托管 PaaS 官方文档中文镜像——开源的 Heroku/Netlify/Vercel 替代品：服务器管理、应用与数据库部署、反向代理、一键服务、备份恢复与 CLI/API/MCP 参考。</p>
-							<p class="meta">317 页（一期人工内容） · fumadocs + TanStack Start · 快照 main@2026-10-24</p>
+							<p class="meta">317 页（一期人工内容） · fumadocs + TanStack Start · 快照 2026-12-16</p>
 							<div class="tags"><span class="tag"><span class="tag-zh">部署运维</span><span class="tag-en">Deployment</span></span><span class="tag"><span class="tag-zh">网络与安全</span><span class="tag-en">Networking</span></span></div>
 						</div>
 						<span class="cta" aria-hidden="true">阅读中文文档 <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8H13"/><path d="M8.5 3.5 13 8l-4.5 4.5"/></svg></span>
@@ -1164,7 +1205,7 @@ footer a:hover {
 						<div class="row-main">
 							<h2 class="name">AI Hero</h2>
 							<p class="desc">Matt Pocock 的 AI 工程学习平台中文镜像——LLM 基础、Claude Code、MCP、Vercel AI SDK 全站文章、AI 编码词典与技能讲解；视频与报名支付指回原站。</p>
-							<p class="meta">210 页 · Next.js HTML 镜像（flight 同步汉化） · 快照 2026-10-30</p>
+							<p class="meta">210 页 · Next.js HTML 镜像（flight 同步汉化） · 快照 2026-12-04</p>
 							<div class="tags"><span class="tag"><span class="tag-zh">智能体</span><span class="tag-en">AI Agent</span></span><span class="tag"><span class="tag-zh">概念与入门</span><span class="tag-en">Learning</span></span></div>
 						</div>
 						<span class="cta" aria-hidden="true">阅读中文文档 <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8H13"/><path d="M8.5 3.5 13 8l-4.5 4.5"/></svg></span>
@@ -1188,7 +1229,7 @@ footer a:hover {
 						<div class="row-main">
 							<h2 class="name">Ollama</h2>
 							<p class="desc">Ollama 官方文档中文镜像——本地/云端大模型运行平台：快速开始、九大能力（流式、思考、结构化输出、工具调用、视觉、嵌入、语音、网页搜索）与 27 个集成页（Claude Code、ChatGPT、Codex、Cline 等）、完整 API 参考；72 页全量汉化，端点参考页由 OpenAPI 规范生成。</p>
-							<p class="meta">72 页 · Mintlify 原班工具链（匿名 export 静态导出汉化） · 快照 main@c1db5f9 2026-11-02</p>
+							<p class="meta">72 页 · Mintlify 原班工具链（匿名 export 静态导出汉化） · 快照 2026-12-16</p>
 							<div class="tags"><span class="tag"><span class="tag-zh">命令行工具</span><span class="tag-en">CLI Tool</span></span><span class="tag"><span class="tag-zh">AI 应用开发</span><span class="tag-en">AI App Dev</span></span><span class="tag"><span class="tag-zh">SDK 与 API</span><span class="tag-en">SDK & API</span></span></div>
 						</div>
 						<span class="cta" aria-hidden="true">阅读中文文档 <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8H13"/><path d="M8.5 3.5 13 8l-4.5 4.5"/></svg></span>
@@ -1205,7 +1246,7 @@ footer a:hover {
 						</div>
 						<span class="cta" aria-hidden="true">阅读中文文档 <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8H13"/><path d="M8.5 3.5 13 8l-4.5 4.5"/></svg></span>
 					</a>
-					<div class="btns"><a class="mini " href="https://lightpanda.io/docs/" target="_blank" rel="noopener" title="官方文档（上游原站）" aria-label="官方文档（上游原站）"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5H4.5A1.5 1.5 0 0 0 3 5v6.5A1.5 1.5 0 0 0 4.5 13H11a1.5 1.5 0 0 0 1.5-1.5V9"/><path d="M9.5 2.5h4v4"/><path d="M13 3 8 8"/></svg></a><a class="mini " href="https://github.com/lightpanda-io/browser" target="_blank" rel="noopener" title="上游仓库" aria-label="上游仓库"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="4.5" cy="4" r="1.7"/><circle cx="4.5" cy="12" r="1.7"/><circle cx="11.5" cy="5" r="1.7"/><path d="M4.5 5.7v4.6"/><path d="M11.5 6.7c0 2.6-4 2.2-7 3.4"/></svg></a></div>
+					<div class="btns"><a class="mini " href="https://lightpanda.io/docs/" target="_blank" rel="noopener" title="官方文档（上游原站）" aria-label="官方文档（上游原站）"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5H4.5A1.5 1.5 0 0 0 3 5v6.5A1.5 1.5 0 0 0 4.5 13H11a1.5 1.5 0 0 0 1.5-1.5V9"/><path d="M9.5 2.5h4v4"/><path d="M13 3 8 8"/></svg></a><a class="mini " href="https://github.com/lightpanda-io/docs" target="_blank" rel="noopener" title="上游仓库" aria-label="上游仓库"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="4.5" cy="4" r="1.7"/><circle cx="4.5" cy="12" r="1.7"/><circle cx="11.5" cy="5" r="1.7"/><path d="M4.5 5.7v4.6"/><path d="M11.5 6.7c0 2.6-4 2.2-7 3.4"/></svg></a></div>
 				</article>
 				<article class="item" id="s-handy" data-tags="ai-app-dev">
 					<a class="row" href="handy/" target="_blank" rel="noopener">
@@ -1236,7 +1277,19 @@ footer a:hover {
 						<div class="row-main">
 							<h2 class="name">gstack</h2>
 							<p class="desc">gstack 中文文档（非官方翻译）——Garry Tan（YC 总裁）开源的 Claude Code 虚拟工程团队技能集：CEO/设计/工程经理/评审/QA/安全/发布全套 slash command。上游无 web 文档站，本站按 README 链接面自建 Starlight 组织其 README + docs/ 共 35 页：安装与多 Agent 宿主（Codex/Cursor/OpenCode 等 13 个）、技能深度指南、浏览器双引擎（Aside 优先）、GBrain 持久记忆、Captain 编队与合并列车、工厂计分卡、troubleshooting 排查手册（501 条目全量）。</p>
-							<p class="meta">35 页 · Starlight 自建站（上游无文档站工程；base-links 顶层 rehype 免 sed） · 快照 main@eaf1701 2026-11-06</p>
+							<p class="meta">35 页 · Starlight 自建站（上游无文档站工程；base-links 顶层 rehype 免 sed） · 快照 2026-12-14</p>
+							<div class="tags"><span class="tag"><span class="tag-zh">智能体</span><span class="tag-en">AI Agent</span></span><span class="tag"><span class="tag-zh">技能与提示词</span><span class="tag-en">Skills & Prompts</span></span><span class="tag"><span class="tag-zh">命令行工具</span><span class="tag-en">CLI Tool</span></span></div>
+						</div>
+						<span class="cta" aria-hidden="true">阅读中文文档 <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8H13"/><path d="M8.5 3.5 13 8l-4.5 4.5"/></svg></span>
+					</a>
+					<div class="btns"><a class="mini " href="https://github.com/garrytan/gstack" target="_blank" rel="noopener" title="上游仓库" aria-label="上游仓库"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="4.5" cy="4" r="1.7"/><circle cx="4.5" cy="12" r="1.7"/><circle cx="11.5" cy="5" r="1.7"/><path d="M4.5 5.7v4.6"/><path d="M11.5 6.7c0 2.6-4 2.2-7 3.4"/></svg></a></div>
+				</article>
+				<article class="item" id="s-gstack-site" data-tags="ai-agent,skills,cli-tool">
+					<a class="row" href="gstack-site/" target="_blank" rel="noopener">
+						<div class="row-main">
+							<h2 class="name">gstack · 设计版</h2>
+							<p class="desc">gstack 中文文档 · 设计版（非官方翻译）——与默认版 gstack 并行部署对照的设计变体站（issue #17 三方向比稿、用户选定方向 A「工程操作手册」）：内容与 /docs-cn/gstack/ 完全一致（49 页中文 Starlight 站字节级复用、不重译，页面路径两站一致），呈现按 impeccable Read mode 定制——冷调工程纸白 + 墨黑 + 信号橙，Archivo/JetBrains Mono，§ 编号节首 opener、墨条表头规格表、全边框注意框、右页边注栏、手册式首页 hero。试用期并行站，是否只保留设计版由用户另行决定。</p>
+							<p class="meta">49 页 · Starlight 0.42 自建设计版（主题层 CSS 变量/字体/首页覆写；base-links 顶层 rehype 免 sed） · 快照 2026-12-16</p>
 							<div class="tags"><span class="tag"><span class="tag-zh">智能体</span><span class="tag-en">AI Agent</span></span><span class="tag"><span class="tag-zh">技能与提示词</span><span class="tag-en">Skills & Prompts</span></span><span class="tag"><span class="tag-zh">命令行工具</span><span class="tag-en">CLI Tool</span></span></div>
 						</div>
 						<span class="cta" aria-hidden="true">阅读中文文档 <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8H13"/><path d="M8.5 3.5 13 8l-4.5 4.5"/></svg></span>
@@ -1339,6 +1392,90 @@ footer a:hover {
 					</a>
 					<div class="btns"><a class="mini " href="https://docs.ag-ui.com" target="_blank" rel="noopener" title="官方文档（上游原站）" aria-label="官方文档（上游原站）"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5H4.5A1.5 1.5 0 0 0 3 5v6.5A1.5 1.5 0 0 0 4.5 13H11a1.5 1.5 0 0 0 1.5-1.5V9"/><path d="M9.5 2.5h4v4"/><path d="M13 3 8 8"/></svg></a><a class="mini " href="https://github.com/ag-ui-protocol/ag-ui" target="_blank" rel="noopener" title="上游仓库" aria-label="上游仓库"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="4.5" cy="4" r="1.7"/><circle cx="4.5" cy="12" r="1.7"/><circle cx="11.5" cy="5" r="1.7"/><path d="M4.5 5.7v4.6"/><path d="M11.5 6.7c0 2.6-4 2.2-7 3.4"/></svg></a></div>
 				</article>
+				<article class="item" id="s-opensre" data-tags="ai-agent,deployment,testing">
+					<a class="row" href="opensre/" target="_blank" rel="noopener">
+						<div class="row-main">
+							<h2 class="name">OpenSRE</h2>
+							<p class="desc">OpenSRE（Tracer Cloud）AI 运维智能体官方文档全站中文镜像——快速上手与安装、交互式 Shell、CI/CD 修复与分诊、平台能力（LLM 提供商、记忆、定时任务、闭环学习）、云/代码/监控/事件/数据库/协作/消息/工作流全部集成指南。</p>
+							<p class="meta">导航 125 页 + snippets 共 128 文件（127 译，1 示例运维手册资产按裁定保持英文；44 孤儿页不译） · Mintlify 原班工具链（export + prefix-dist 部署链） · 快照 2026-11（d3d0af88）</p>
+							<div class="tags"><span class="tag"><span class="tag-zh">智能体</span><span class="tag-en">AI Agent</span></span><span class="tag"><span class="tag-zh">部署运维</span><span class="tag-en">Deployment</span></span><span class="tag"><span class="tag-zh">测试</span><span class="tag-en">Testing</span></span></div>
+						</div>
+						<span class="cta" aria-hidden="true">阅读中文文档 <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8H13"/><path d="M8.5 3.5 13 8l-4.5 4.5"/></svg></span>
+					</a>
+					<div class="btns"><a class="mini " href="https://www.opensre.com/docs/" target="_blank" rel="noopener" title="官方文档（上游原站）" aria-label="官方文档（上游原站）"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5H4.5A1.5 1.5 0 0 0 3 5v6.5A1.5 1.5 0 0 0 4.5 13H11a1.5 1.5 0 0 0 1.5-1.5V9"/><path d="M9.5 2.5h4v4"/><path d="M13 3 8 8"/></svg></a><a class="mini " href="https://github.com/Tracer-Cloud/opensre" target="_blank" rel="noopener" title="上游仓库" aria-label="上游仓库"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="4.5" cy="4" r="1.7"/><circle cx="4.5" cy="12" r="1.7"/><circle cx="11.5" cy="5" r="1.7"/><path d="M4.5 5.7v4.6"/><path d="M11.5 6.7c0 2.6-4 2.2-7 3.4"/></svg></a></div>
+				</article>
+				<article class="item" id="s-openui" data-tags="ai-agent,ai-app-dev,frontend-design">
+					<a class="row" href="openui/" target="_blank" rel="noopener">
+						<div class="row-main">
+							<h2 class="name">OpenUI</h2>
+							<p class="desc">OpenUI 生成式 UI 框架官方文档全站中文镜像——OpenUI Lang 语言（规范 v0.1/v0.5、核心概念、示例）、Agent Interface 与 Build Agents 指南、OpenUI Gateway、Dashboards、Reliability、API 参考、实战示例与博客；营销页（首页/Cloud/Dashboards/Benchmarks/Appless/Labs/OUI-1/定价）与 docs UI 全量汉化。</p>
+							<p class="meta">docs 119 篇 + blog 12 篇 + 营销页/UI ≈125 文件全译 · 上游原班 Next.js 16 + Fumadocs 16 pnpm monorepo（静态导出 + NEXT_BASE_PATH，免 sed；先 build:packages 再 docs build） · 快照 2026-12-07（main@9230764）</p>
+							<div class="tags"><span class="tag"><span class="tag-zh">智能体</span><span class="tag-en">AI Agent</span></span><span class="tag"><span class="tag-zh">AI 应用开发</span><span class="tag-en">AI App Dev</span></span><span class="tag"><span class="tag-zh">前端设计</span><span class="tag-en">Frontend Design</span></span></div>
+						</div>
+						<span class="cta" aria-hidden="true">阅读中文文档 <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8H13"/><path d="M8.5 3.5 13 8l-4.5 4.5"/></svg></span>
+					</a>
+					<div class="btns"><a class="mini " href="https://www.openui.com" target="_blank" rel="noopener" title="官方文档（上游原站）" aria-label="官方文档（上游原站）"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5H4.5A1.5 1.5 0 0 0 3 5v6.5A1.5 1.5 0 0 0 4.5 13H11a1.5 1.5 0 0 0 1.5-1.5V9"/><path d="M9.5 2.5h4v4"/><path d="M13 3 8 8"/></svg></a><a class="mini " href="https://github.com/thesysdev/openui" target="_blank" rel="noopener" title="上游仓库" aria-label="上游仓库"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="4.5" cy="4" r="1.7"/><circle cx="4.5" cy="12" r="1.7"/><circle cx="11.5" cy="5" r="1.7"/><path d="M4.5 5.7v4.6"/><path d="M11.5 6.7c0 2.6-4 2.2-7 3.4"/></svg></a></div>
+				</article>
+				<article class="item" id="s-openworker" data-tags="ai-agent,ai-app-dev">
+					<a class="row" href="openworker/" target="_blank" rel="noopener">
+						<div class="row-main">
+							<h2 class="name">OpenWorker</h2>
+							<p class="desc">OpenWorker（AI 智能体 harness 与桌面应用）官方文档全站中文镜像——Harness SDK 开发指南 26 篇（入门/架构/工具与 MCP/会话/子智能体/流式/部署与云厂商/护栏/对齐/合规/可观测性/API 参考等）与 Desktop 用户指南 21 篇（协作者/模型/语音/沙盒/机器/审批/隐私/故障排查等）全量汉化，营销首页与 Desktop 产品页就地汉化。</p>
+							<p class="meta">docs 47 页（SDK 26 + Desktop 21）+ 营销 2 页全译 · 上游原班 Astro 5 静态站（OW_DOCS_BASE 双产品构建免 sed，pagefind 搜索）；营销页为闭源静态 HTML 就地翻译镜像 · 快照 2026-12-08（main@83dc779）</p>
+							<div class="tags"><span class="tag"><span class="tag-zh">智能体</span><span class="tag-en">AI Agent</span></span><span class="tag"><span class="tag-zh">AI 应用开发</span><span class="tag-en">AI App Dev</span></span></div>
+						</div>
+						<span class="cta" aria-hidden="true">阅读中文文档 <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8H13"/><path d="M8.5 3.5 13 8l-4.5 4.5"/></svg></span>
+					</a>
+					<div class="btns"><a class="mini " href="https://openworker.com" target="_blank" rel="noopener" title="官方文档（上游原站）" aria-label="官方文档（上游原站）"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5H4.5A1.5 1.5 0 0 0 3 5v6.5A1.5 1.5 0 0 0 4.5 13H11a1.5 1.5 0 0 0 1.5-1.5V9"/><path d="M9.5 2.5h4v4"/><path d="M13 3 8 8"/></svg></a><a class="mini " href="https://github.com/andrewyng/openworker" target="_blank" rel="noopener" title="上游仓库" aria-label="上游仓库"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="4.5" cy="4" r="1.7"/><circle cx="4.5" cy="12" r="1.7"/><circle cx="11.5" cy="5" r="1.7"/><path d="M4.5 5.7v4.6"/><path d="M11.5 6.7c0 2.6-4 2.2-7 3.4"/></svg></a></div>
+				</article>
+				<article class="item" id="s-gpui" data-tags="rust,gui-framework,learning">
+					<a class="row" href="gpui/" target="_blank" rel="noopener">
+						<div class="row-main">
+							<h2 class="name">GPUI</h2>
+							<p class="desc">GPUI 中文文档（非官方翻译）——Zed 与 Delta 缔造者打造的 GPU 加速 Rust UI 框架：快速上手、核心概念（实体与数据流/上下文/视图与元素/焦点/动作与按键绑定/异步/测试）、无障碍与四大平台支持、示例画廊、版本管理与参与贡献全 20 章汉化。</p>
+							<p class="meta">文档 20 章 + 社区页/示例模式页 + 落地页与全站 UI 全汉化（counter wasm 演示镜像入库） · 上游原班 Astro 7 静态站（DOCS_BASE 免 sed + pagefind 中文搜索 + .md 原文端点） · 快照 2026-12-11（main@96d5a49）</p>
+							<div class="tags"><span class="tag"><span class="tag-zh">Rust 开发</span><span class="tag-en">Rust</span></span><span class="tag"><span class="tag-zh">GUI 框架</span><span class="tag-en">GUI Framework</span></span><span class="tag"><span class="tag-zh">概念与入门</span><span class="tag-en">Learning</span></span></div>
+						</div>
+						<span class="cta" aria-hidden="true">阅读中文文档 <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8H13"/><path d="M8.5 3.5 13 8l-4.5 4.5"/></svg></span>
+					</a>
+					<div class="btns"><a class="mini " href="https://gpui.rs/" target="_blank" rel="noopener" title="官方文档（上游原站）" aria-label="官方文档（上游原站）"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5H4.5A1.5 1.5 0 0 0 3 5v6.5A1.5 1.5 0 0 0 4.5 13H11a1.5 1.5 0 0 0 1.5-1.5V9"/><path d="M9.5 2.5h4v4"/><path d="M13 3 8 8"/></svg></a><a class="mini " href="https://github.com/zed-industries/gpui" target="_blank" rel="noopener" title="上游仓库" aria-label="上游仓库"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="4.5" cy="4" r="1.7"/><circle cx="4.5" cy="12" r="1.7"/><circle cx="11.5" cy="5" r="1.7"/><path d="M4.5 5.7v4.6"/><path d="M11.5 6.7c0 2.6-4 2.2-7 3.4"/></svg></a></div>
+				</article>
+				<article class="item" id="s-context-mode" data-tags="ai-agent,cli-tool,memory">
+					<a class="row" href="context-mode/" target="_blank" rel="noopener">
+						<div class="row-main">
+							<h2 class="name">Context Mode</h2>
+							<p class="desc">Context Mode 官网中文镜像（非官方翻译）——编码智能体与模型平台之间的控制面：Gateway 托管网关折叠工具输出、执行保护规则、跨会话记忆/召回/技能；Engine 免费插件在本机沙箱跑于十一个编码智能体；136 页全量汉化（含博客 29 篇与基准证据页）。</p>
+							<p class="meta">136 页（sitemap 122 + evidence/benchmarks 附属 14；每页 .md 副本与 llms.txt 随站镜像保留英文） · 闭源服务端渲染静态站 → HTML 产物镜像汉化（无框架无构建，CI 纯拷贝） · 快照 2026-12-16</p>
+							<div class="tags"><span class="tag"><span class="tag-zh">智能体</span><span class="tag-en">AI Agent</span></span><span class="tag"><span class="tag-zh">命令行工具</span><span class="tag-en">CLI Tool</span></span><span class="tag"><span class="tag-zh">记忆系统</span><span class="tag-en">Memory</span></span></div>
+						</div>
+						<span class="cta" aria-hidden="true">阅读中文文档 <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8H13"/><path d="M8.5 3.5 13 8l-4.5 4.5"/></svg></span>
+					</a>
+					<div class="btns"><a class="mini " href="https://contextmode.ai/" target="_blank" rel="noopener" title="官方文档（上游原站）" aria-label="官方文档（上游原站）"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5H4.5A1.5 1.5 0 0 0 3 5v6.5A1.5 1.5 0 0 0 4.5 13H11a1.5 1.5 0 0 0 1.5-1.5V9"/><path d="M9.5 2.5h4v4"/><path d="M13 3 8 8"/></svg></a><a class="mini " href="https://github.com/mksglu/context-mode" target="_blank" rel="noopener" title="上游仓库" aria-label="上游仓库"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="4.5" cy="4" r="1.7"/><circle cx="4.5" cy="12" r="1.7"/><circle cx="11.5" cy="5" r="1.7"/><path d="M4.5 5.7v4.6"/><path d="M11.5 6.7c0 2.6-4 2.2-7 3.4"/></svg></a></div>
+				</article>
+				<article class="item" id="s-claude-code-best-practice" data-tags="ai-agent,skills,learning">
+					<a class="row" href="claude-code-best-practice/" target="_blank" rel="noopener">
+						<div class="row-main">
+							<h2 class="name">Claude Code 最佳实践</h2>
+							<p class="desc">claude-code-best-practice 中文版——从 vibe coding 到 agentic engineering：子代理、命令、技能、钩子的全部原语与真实工作流。上游纯 Markdown 仓库自建 Starlight 站（手绘速写本主题，方向 M），文档核心 48 篇 + README/CLAUDE.md 全译，changelog/逐字稿 21 篇英文收录、附录工具配置 53 篇原样收录。</p>
+							<p class="meta">124 篇 md：读者内容 71 篇全部入站（50 篇中文页 = 文档核心 48 + CLAUDE.md + README；21 篇英文收录加未译说明条）+ 附录工具配置 53 篇原样收录 · Astro 7 + Starlight 0.41 自建（from-md，标准 Starlight 变体，CI 三模式 sed 补 base 前缀） · 快照 2026-12-16</p>
+							<div class="tags"><span class="tag"><span class="tag-zh">智能体</span><span class="tag-en">AI Agent</span></span><span class="tag"><span class="tag-zh">技能与提示词</span><span class="tag-en">Skills & Prompts</span></span><span class="tag"><span class="tag-zh">概念与入门</span><span class="tag-en">Learning</span></span></div>
+						</div>
+						<span class="cta" aria-hidden="true">阅读中文文档 <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8H13"/><path d="M8.5 3.5 13 8l-4.5 4.5"/></svg></span>
+					</a>
+					<div class="btns"><a class="mini " href="https://github.com/shanraisshan/claude-code-best-practice" target="_blank" rel="noopener" title="上游仓库" aria-label="上游仓库"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="4.5" cy="4" r="1.7"/><circle cx="4.5" cy="12" r="1.7"/><circle cx="11.5" cy="5" r="1.7"/><path d="M4.5 5.7v4.6"/><path d="M11.5 6.7c0 2.6-4 2.2-7 3.4"/></svg></a></div>
+				</article>
+				<article class="item" id="s-agentic-awesome-skills" data-tags="skills,ai-agent,cli-tool">
+					<a class="row" href="agentic-awesome-skills/" target="_blank" rel="noopener">
+						<div class="row-main">
+							<h2 class="name">Agentic Awesome Skills</h2>
+							<p class="desc">aaskills.tech 官方站中文镜像（非官方翻译）——3,873 个智能体技能的目录站与 AAS Core 本地检索/选择/校验/规划：30 篇用户文档、各宿主安装配置指南、目录搜索/筛选/候选清单与 Workbench 审阅交互全汉化；技能目录正文（3873 个 SKILL.md，上游第三方技能定义）保留英文原文，页面内可回跳上游查看。React SPA 原班工具链重建（上游 apps/web-app 入仓，VITE_BASE_PATH 子路径构建 + 全量预渲染）。先例口径同 herdr/diagram-design：官方页全译、目录样张保英文。</p>
+							<p class="meta">3924 页构建产物：站点页 + docs 30 篇 + topics 4 页 + 插件/信任/团队等信息页全译；3873 个技能详情页 UI 汉化、正文保留英文 · 原班工具链（上游 Vite+React 19 SPA 入仓重建；docs md 经 import.meta.glob 打进包、SKILL.md 经 setup_web 入 public/skills 运行时 fetch） · 快照 main@8d8669e 2026-12-20</p>
+							<div class="tags"><span class="tag"><span class="tag-zh">技能与提示词</span><span class="tag-en">Skills & Prompts</span></span><span class="tag"><span class="tag-zh">智能体</span><span class="tag-en">AI Agent</span></span><span class="tag"><span class="tag-zh">命令行工具</span><span class="tag-en">CLI Tool</span></span></div>
+						</div>
+						<span class="cta" aria-hidden="true">阅读中文文档 <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8H13"/><path d="M8.5 3.5 13 8l-4.5 4.5"/></svg></span>
+					</a>
+					<div class="btns"><a class="mini " href="https://aaskills.tech/" target="_blank" rel="noopener" title="官方文档（上游原站）" aria-label="官方文档（上游原站）"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5H4.5A1.5 1.5 0 0 0 3 5v6.5A1.5 1.5 0 0 0 4.5 13H11a1.5 1.5 0 0 0 1.5-1.5V9"/><path d="M9.5 2.5h4v4"/><path d="M13 3 8 8"/></svg></a><a class="mini " href="https://github.com/sickn33/agentic-awesome-skills" target="_blank" rel="noopener" title="上游仓库" aria-label="上游仓库"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="4.5" cy="4" r="1.7"/><circle cx="4.5" cy="12" r="1.7"/><circle cx="11.5" cy="5" r="1.7"/><path d="M4.5 5.7v4.6"/><path d="M11.5 6.7c0 2.6-4 2.2-7 3.4"/></svg></a></div>
+				</article>
 			</div>
 			<div class="empty" id="empty" hidden>
 				<p id="empty-msg"></p>
@@ -1349,7 +1486,7 @@ footer a:hover {
 				</div>
 			</div>
 			<footer>
-				<span>收录 38 站 · main@ea 更新</span>
+				<span>收录 46 站 · main@e4 更新</span>
 				<span><a href="https://github.com/lif3ng-vibe/docs-cn" target="_blank" rel="noopener">GitHub</a> · 翻译遵循各上游许可</span>
 			</footer>
 		</main>

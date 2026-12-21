@@ -1,0 +1,111 @@
+---
+title: "AWS S3"
+description: "在事件期间检查 S3 对象、元数据与流水线标记"
+---
+
+## 概览
+
+当告警指向存储桶（bucket）中的数据时，OpenSRE 使用 AWS S3 读取对象元数据与内容——检查流水线（pipeline）产出的文件、抽样某个对象以发现 schema 变更、拉取审计载荷，或通过检查完成标记确认一次运行已经结束。
+
+所有 S3 访问均为只读，并经由共享的 AWS 客户端路由，因此该集成不会改动或删除你的对象。
+
+## 前置条件
+
+- 具备 S3 读权限的 AWS 凭证，按 [AWS 集成](/integrations/cloud/aws) 配置
+- 你希望 OpenSRE 读取的 S3 存储桶
+- 下列两个 S3 操作所需的 IAM 权限
+
+## 设置
+
+S3 没有自己的凭证——它与其余 [AWS 集成](/integrations/cloud/aws) 使用同一套 AWS 凭证。S3 工具基于 AWS 默认凭证链构建客户端：环境变量密钥、共享凭证 profile，或已附加的实例/任务角色——外加区域。
+
+```bash
+AWS_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE
+AWS_SECRET_ACCESS_KEY=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
+AWS_REGION=us-east-1
+```
+
+<Info>
+`AWS_ROLE_ARN` 只会被 `opensre integrations verify aws` 代入（assume）——S3 工具**不会**代入它。上述凭证本身必须具备 S3 读权限。
+</Info>
+
+OpenSRE 读取的存储桶、key 和前缀**不是**环境变量——它们来自告警解析出的来源（sources）。只有当来源带有各自需要的字段时，对应的 S3 工具才会对规划器（planner）开启：
+
+| 来源键 | 字段 | 开启的工具 |
+| --- | --- | --- |
+| `s3` | `bucket`、`key`、`prefix` | `list_s3_objects`（需要 `bucket`）、`inspect_s3_object` / `get_s3_object`（需要 `bucket` + `key`）、`check_s3_marker`（需要 `bucket` + `prefix`） |
+| `s3_audit` | `bucket`、`key` | `get_s3_object`——获取告警引用的审计载荷 |
+| `s3_processed` | `bucket`（`prefix` 可选） | `check_s3_marker`——检查流水线的输出位置 |
+
+## 凭证
+
+### IAM 权限
+
+该集成只需要两个只读的 S3 操作：
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "s3:ListBucket",
+        "s3:GetObject"
+      ],
+      "Resource": "*"
+    }
+  ]
+}
+```
+
+把这条策略挂到 S3 工具实际使用的同一个 IAM 角色或用户上——即默认凭证链（环境变量密钥或实例/任务角色），而不只是验证器代入的那个角色。如果你已经在用 AWS 托管的 `ReadOnlyAccess` 策略，则这两个操作均已覆盖。
+
+## 工具
+
+| 工具 | IAM 操作 | 返回内容 |
+| --- | --- | --- |
+| `list_s3_objects` | `s3:ListBucket` | 可选前缀下的对象 key 列表，每个对象附带大小、最后修改时间、ETag 和存储类别（最多 100 个 key）。 |
+| `inspect_s3_object` | `s3:GetObject` | 对象元数据——大小、内容类型、ETag、版本 ID、用户元数据——外加开头几 KB 解码后的文本样本。 |
+| `get_s3_object` | `s3:GetObject` | 以文本形式返回完整对象体（最大 1 MB），适用于审计载荷、配置或清单文件。 |
+| `check_s3_marker` | `s3:ListBucket` | 某前缀下是否存在完成标记，以及文件列表——这是流水线一次运行已结束的信号。 |
+
+### 使用场景
+
+- 列出流水线写入存储桶的内容，或确认预期的文件已存在
+- 抽样对象以发现上游输入数据的 schema 或格式变更
+- 读取审计载荷或清单文件，追踪一次外部供应商交互
+- 通过检查 `_SUCCESS` 标记确认批处理任务已完成
+
+## 验证
+
+S3 复用 AWS 集成的验证。使用以下命令验证凭证与区域：
+
+```bash
+opensre integrations verify aws
+```
+
+预期输出：
+
+```
+Service: aws
+Status: passed
+Detail: Connected to AWS STS via static-creds in us-east-1; caller identity account=123456789012 arn=arn:aws:iam::123456789012:user/opensre.
+```
+
+这确认了 S3 所依赖的凭证。它不会测试存储桶级别的访问——那要到工具第一次对某个存储桶运行时才会实际验证。
+
+## 故障排查
+
+| 现象 | 解决方法 |
+| --- | --- |
+| **S3 工具从未运行** | 告警的来源中没有 `s3` 条目，或缺少必需字段——对象级工具需要 `bucket` **和** `key`，仅有 `bucket` 不够。 |
+| **`GetObject` / `ListBucket` 出现 AccessDenied** | 将上面的 IAM 策略挂到 S3 工具实际使用的凭证上——即默认凭证链（环境变量密钥或实例/任务角色），而不只是验证器代入的那个角色。 |
+| **运行已结束但 `check_s3_marker` 报告没有标记** | 它只统计 key 中包含 `_SUCCESS` 或 `marker`（不区分大小写）的文件。完成文件若用了其他名字，则不会被检测到。 |
+| **二进制对象只返回元数据而没有可读文本** | 该对象不是 UTF-8（例如 Parquet 或 gzip）；你仍能拿到大小、类型和 ETag，但没有文本样本可读。 |
+
+## 安全
+
+- 所有 S3 访问均为只读——该集成不会改动或删除对象。
+- 优先使用最小权限 IAM，仅对你希望 OpenSRE 读取的存储桶开放 `s3:ListBucket` 和 `s3:GetObject`。
+- 将 AWS 凭证存放在 `.env` 或你的密钥管理服务中——不要提交到版本控制。

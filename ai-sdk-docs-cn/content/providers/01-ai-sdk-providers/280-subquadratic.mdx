@@ -1,0 +1,311 @@
+---
+title: SubQ
+description: 了解如何在 AI SDK 中使用 SubQ 的 Chat Completions 与 Decisions API。
+---
+
+# SubQ Provider
+
+[SubQ](https://subq.ai) 提供商通过
+[Chat Completions API](https://docs.subq.ai/endpoints/chat-completions-api/)
+提供 SubQ Savant 语言模型支持，并通过
+[Decisions API](https://docs.subq.ai/endpoints/decisions-api/)
+提供 SubQ Snap 决策模型支持。
+
+## 安装
+
+SubQ 提供商包含在 `@ai-sdk/subquadratic` 模块中，可以通过以下方式安装：
+
+<InstallPackages packages="ai @ai-sdk/subquadratic" />
+
+在 [SubQ 控制台](https://console.subq.ai) 中创建 API 密钥，并将其设置到
+`SUBQUADRATIC_API_KEY` 环境变量中：
+
+```bash
+export SUBQUADRATIC_API_KEY=your_api_key_here
+```
+
+## 提供商实例
+
+导入默认实例：
+
+```ts
+import { subquadratic } from '@ai-sdk/subquadratic';
+```
+
+或创建自定义实例：
+
+```ts
+import { createSubquadratic } from '@ai-sdk/subquadratic';
+
+const subquadratic = createSubquadratic({
+  apiKey: process.env.SUBQUADRATIC_API_KEY,
+});
+```
+
+以下设置为可选项：
+
+- **apiKey** _string | PromiseLike&lt;string&gt; | (() =&gt; string | PromiseLike&lt;string&gt;)_：作为 bearer token 通过 `Authorization` 请求头发送的密钥。默认取 `SUBQUADRATIC_API_KEY` 环境变量。
+
+  可以传入一个函数，在每次请求前解析凭证，包括密钥轮换时。该函数可以返回字符串或 promise。凭证的缓存与刷新由该函数自行管理。
+
+- **baseURL** _string_：API URL 前缀。默认为 `https://api.subq.ai/v1`。
+- **headers** _Record&lt;string, string&gt;_：额外的请求头。
+- **fetch** _typeof fetch_：自定义 fetch 实现。
+
+## 模型能力
+
+使用 `@ai-sdk/subquadratic` 中的 `subquadraticModelCapabilities(modelId)` 可以按端点分组查询某个模型
+声明的能力和提供商选项。
+
+## 语言模型
+
+使用提供商实例，或使用 `subquadratic.chatModel()` 或 `subquadratic.languageModel()`
+创建 SubQ Savant 模型：
+
+```ts
+import { subquadratic } from '@ai-sdk/subquadratic';
+import { generateText } from 'ai';
+
+const { text, usage } = await generateText({
+  model: subquadratic('subq-savant-1.4'),
+  prompt:
+    'In three bullets, explain indemnification, limitation of liability, and insurance requirements.',
+});
+```
+
+SubQ Savant 处于抢先体验（early access）阶段，按组织逐个开通。它接受文本、
+图像和 PDF 输入，支持流式、工具调用和 JSON schema 结构化输出。
+
+### 推理
+
+SubQ Savant 在回答之前总会进行推理。顶层 `reasoning` 选项
+映射到 SubQ 的 `reasoning_effort`：
+
+| `reasoning`      | `reasoning_effort` |
+| ---------------- | ------------------ |
+| `minimal`, `low` | `low`              |
+| `medium`, `high` | `high`             |
+| `xhigh`, `max`   | `max`              |
+| `none`           | `low`              |
+
+推理无法关闭，因此 `none` 会以 `low` 发送。未按给定值发送的取值会产生兼容性警告。省略 `reasoning` 时，SubQ
+使用 `high`。推理 token 包含在 `usage.outputTokens.total` 中，
+并在 `usage.outputTokens.reasoning` 中单独报告。`maxOutputTokens` 会将推理
+与回答 token 合并计算。
+
+SubQ 以加密轨迹（trace）的形式返回推理内容，而非可读文本。提供商会将其作为文本为空的推理部分返回，轨迹存放在
+`providerMetadata.subquadratic.encryptedContent` 中，因此 `reasoningText` 为空。
+当响应消息（`responseMessages`）在后续轮次中回传时，
+提供商会把每条轨迹交还给 SubQ，由其解密进提示词，使
+模型保留先前的推理。请使用 `responseMessages` 而不是
+`response.messages`——后者只保留最后一个步骤，因此来自更早
+工具调用步骤的轨迹会被丢弃。SubQ 会为每条助手消息解密一条轨迹，因此
+请按 SDK 返回的原样回传消息。解密后的推理会计入
+该轮的输入 token。SubQ 没有推理
+摘要选项。
+
+要发送原始的 `reasoning_effort`，请在提供商选项中设置 `reasoningEffort`：
+
+```ts
+const result = await generateText({
+  model: subquadratic('subq-savant-1.4'),
+  prompt: 'Summarize the open questions in this contract.',
+  providerOptions: {
+    subquadratic: { reasoningEffort: 'max' },
+  },
+});
+```
+
+### 限制
+
+提供商会将这些设置调整为 SubQ 可接受的取值：
+
+- **temperature**：SubQ 只接受 `1`。其他取值会连同
+  不支持警告一起被省略。
+- **toolChoice**：SubQ 支持 `auto` 和 `none`。`required` 会以 `auto` 发送，
+  指定具体工具时会以 `auto` 加上仅含该工具的形式发送，二者都会产生
+  不支持警告。请在提示词中指示模型使用工具，
+  并验证工具调用确实发生了。
+- **图像**：SubQ 不接受图像 URL，因此 AI SDK 会下载它们并
+  内联发送其数据。
+
+SubQ 不支持工具调用与结构化输出同时使用。当请求设置了响应格式（如 `Output.object()` 或 `Output.json()`）时，
+SubQ 不会调用工具，而是以请求的格式回答，并且可能虚构出
+工具本应返回的值，在 `generateText` 和 `streamText` 中都是如此。
+请在不带 `output` 的情况下运行工具调用，然后在包含工具结果的单独调用中
+请求结构化输出。
+
+### 示例
+
+```ts
+import { subquadratic } from '@ai-sdk/subquadratic';
+import { streamText, tool } from 'ai';
+import { z } from 'zod';
+
+const result = streamText({
+  model: subquadratic('subq-savant-1.4'),
+  tools: {
+    weather: tool({
+      description: 'Get the weather in a location',
+      inputSchema: z.object({ location: z.string() }),
+      execute: async ({ location }) => ({ location, temperature: 72 }),
+    }),
+  },
+  prompt: 'What is the weather in San Francisco? Use the weather tool.',
+});
+
+for await (const part of result.fullStream) {
+  console.log(part);
+}
+```
+
+### 语言模型能力
+
+{/* model-capabilities:subquadratic-language:start */}
+
+| 模型                 | 图像输入    | 对象生成          | 工具使用   | 工具流式       | JSON Schema | 推理      | 推理力度       | 温度                                 |
+| -------------------- | ----------- | ----------------- | ---------- | -------------- | ----------- | --------- | ----------------- | ---------------------------------------------- |
+| `subq-savant-1.4`    | <Check />   | <Check />         | <Check />  | <Check />      | <Check />   | <Check /> | low, high, max    | 条件性：仅支持 1；其他取值会被省略。 |
+| `subq-savant-latest` | <Check />   | <Check />         | <Check />  | <Check />      | <Check />   | <Check /> | low, high, max    | 条件性：仅支持 1；其他取值会被省略。 |
+
+{/* model-capabilities:subquadratic-language:end */}
+
+## 决策模型
+
+将 `subquadratic.decisionModel()` 与
+[`experimental_decide`](/docs/reference/ai-sdk-core/decide) 结合使用即可调用 SubQ Snap。
+该 API 处于实验性阶段，可能在补丁版本中变更。
+
+```ts
+import { subquadratic } from '@ai-sdk/subquadratic';
+import { experimental_decide as decide } from 'ai';
+
+const result = await decide({
+  model: subquadratic.decisionModel('subq-snap-1.2'),
+  state:
+    'I was charged twice for my subscription this month and nobody has answered my emails for a week.',
+  questions: {
+    department: {
+      type: 'choice',
+      instructions: 'Which team should handle this?',
+      criteria: {
+        billing: 'Payments, invoicing, refunds',
+        technical: 'Bugs, outages, integrations',
+        sales: 'Pricing, upgrades, new accounts',
+      },
+    },
+    urgent: {
+      type: 'boolean',
+      instructions: 'Does this convey urgency?',
+    },
+    frustration: {
+      type: 'score',
+      instructions: 'How frustrated is the customer?',
+      criteria: ['Calm', 'Frustrated', 'Very angry'],
+    },
+  },
+});
+
+result.answers.urgent.probability; // P(true), from 0 to 1
+result.answers.department.choice; // 'billing' | 'technical' | 'sales'
+result.answers.frustration.score; // Expected zero-based level, from 0 to 2
+```
+
+提供商会将 SDK 的 `boolean` 问题映射到 SubQ 原生的 `noul` 类型，并
+不进行舍入地返回 Choice 与 Score 的概率分布。每个问题
+都需要 `instructions`。不支持 Box 问题。
+
+### 图像
+
+将图像文件部分添加到 `state` 中。提供商会以 base64 数据的形式把它们放入 SubQ 顶层的
+`images` 数组，并将文本和 JSON 部分保留在原生
+`state` 中。仅包含图像的 `state` 会以 `null` 发送。
+
+```ts
+import { readFileSync } from 'node:fs';
+
+const result = await decide({
+  model: subquadratic.decisionModel('subq-snap-1.2'),
+  state: [
+    { type: 'text', text: 'A photo from a customer upload.' },
+    {
+      type: 'file',
+      mediaType: 'image/png',
+      data: readFileSync('photo.png'),
+    },
+  ],
+  questions: {
+    animal: {
+      type: 'choice',
+      instructions: 'Which animal is shown?',
+      criteria: { cat: null, dog: null, bird: null },
+    },
+  },
+});
+```
+
+图像必须是 JPEG、PNG 或 WebP。SubQ 不接受远程 URL，因此请内联传入文件
+数据。要传入图像 URL，请在
+`experimental_decide` 上设置 `experimental_download`，它会在调用提供商之前下载该图像。
+不设置时，state 中的 URL 会在发送任何请求之前
+抛出 `DownloadError`。对于不受信任的 URL，请使用 `experimental_download: createDownload({ fetch })`
+并在传输层中在建立连接时校验 DNS；参见
+[安全 URL 获取](/docs/advanced/secure-url-fetching#核心文件下载)。
+
+单一文本部分会以字符串发送，单一 JSON 部分则以结构化
+JSON 发送。文本与 JSON 部分的其他组合会用换行符连接。
+
+### 置信度、图例与用量
+
+SubQ 的置信度值和 Score 图例可在
+`providerMetadata.subquadratic` 中按问题 ID 获取。置信度与
+所选选项的概率是两个不同的概念。
+
+```ts
+const metadata = result.providerMetadata?.subquadratic;
+console.log(metadata?.confidence); // Choice and Score confidence by question ID
+console.log(metadata?.legend); // Score index-to-description maps by question ID
+console.log(result.usage.inputTokens);
+```
+
+SubQ 决策仅报告输入 token；`usage.outputTokens` 为 `0`。
+
+### 决策限制
+
+提供商会先校验以下限制，再发送决策请求：
+
+| 输入           | 限制                            |
+| -------------- | ------------------------------- |
+| 问题           | 1–128 个，每个都需要 `instructions` |
+| Choice 选项    | 2–255                           |
+| Score 级别     | 2–10                            |
+
+SubQ 决策模型不接受提供商专属选项、
+`maxOutputTokens` 或 `reasoning`；它们会产生不支持警告，且不会
+发送给 API。
+
+### 决策模型能力
+
+{/* model-capabilities:subquadratic-decision:start */}
+
+| 模型               | 布尔值    | Choice    | Score     | Box       | 图像输入    | 推理      | 最大输出 token     |
+| ------------------ | --------- | --------- | --------- | --------- | ----------- | --------- | ----------------- |
+| `subq-snap-1.2`    | <Check /> | <Check /> | <Check /> | <Cross /> | <Check />   | <Cross /> | <Cross />         |
+| `subq-snap-latest` | <Check /> | <Check /> | <Check /> | <Cross /> | <Check />   | <Cross /> | <Cross />         |
+
+{/* model-capabilities:subquadratic-decision:end */}
+
+## 提供商选项参考
+
+以下选项定义由提供商目录生成。
+
+{/* model-capabilities:subquadratic-provider-options:start */}
+
+| 操作      | 选项               | 描述                                                                                                                                                                                           |
+| --------- | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| language  | `user`             | 代表你终端用户的唯一标识符，可帮助提供商监控和检测滥用行为。                                                                                                                                   |
+| language  | `reasoningEffort`  | 推理力度，按原样以 `reasoning_effort` 发送。SubQ 接受 `low`、`high` 和 `max`；`minimal`、`medium` 和 `xhigh` 会分别按 `low`、`high` 和 `max` 运行。无法禁用推理。 |
+| language  | `textVerbosity`    | 控制生成文本的详细程度。默认为 `medium`。                                                                                                                                                      |
+| language  | `strictJsonSchema` | 是否使用严格的 JSON schema 校验。为 true 时，模型使用受限解码来保证符合 schema。仅在提供了 schema 时使用。                                                                                      |
+
+{/* model-capabilities:subquadratic-provider-options:end */}

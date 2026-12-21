@@ -1,0 +1,66 @@
+---
+title: 升级 Nimbus 站点
+description: 通过更新包、运行迁移并按需采纳起步与注册表变更，把 Nimbus 站点迁移到新版本。
+aiGenerated: true
+sidebar:
+  order: 4
+  label: 升级
+---
+
+一个 Nimbus 版本包含两部分：`@cloudflare/nimbus-docs` 包，你可以像任何依赖那样升级它；以及对起步文件与注册表文件的改动，它们存放在你的仓库里，只有在你采纳时才会变化。本页两者都会讲到，而 `nimbus-docs migrate` 会列出你这次版本跨越所需的每一步。[所有权](/styling/how-customization-works)解释了它们为何分开。
+
+先提交你的工作，这样升级带来的每一处改动都会出现在 `git diff` 里。
+
+<Steps>
+  <Step title="更新包">
+    <PackageManagers pkg="@cloudflare/nimbus-docs@latest" type="add" />
+  </Step>
+  <Step title="运行迁移">
+    <PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="migrate" />
+
+    `migrate` 会把你的站点上次复核过的版本（记录在 `nimbus.json` 里）与你刚安装的版本作比较。它会列出：
+
+    - **迁移**：它能应用到你的代码上的改动，例如某个选项改名。写入之前会先询问；`--dry-run` 与 `--diff` 可在不写入的情况下展示计划。
+    - **必须的升级复核**：你必须手工完成的改动，每条都带有受影响的文件、要做什么，以及如何检查。
+    - **可选的升级条目**：你现在或以后都可以采纳的改进，例如一个重新设计的组件。
+
+    逐条完成必须的复核。然后运行 `migrate` 在末尾打印的命令，即 `migrate --yes`，把新版本记录进 `nimbus.json`。如果 `nimbus.json` 没有写明你来自哪个版本，请传入它：`migrate --from 0.17.0`。
+  </Step>
+  <Step title="采纳起步文件的变更">
+    <PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="outdated" />
+
+    `outdated` 会列出自你的站点创建以来在上游发生了变化的起步文件，例如布局和 `globals.css`。对你没有编辑过的文件，直接采纳新版本：
+
+    <PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="diff src/layouts/DocsLayout.astro --apply" />
+
+    对你编辑过的文件，运行不带 `--apply` 的 `diff` 查看两边的改动，然后手工合并。
+  </Step>
+  <Step title="采纳注册表的变更">
+    对你用 `nimbus-docs add` 安装的组件，把 `outdated` 列出的那些重新安装：
+
+    <PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="add api-layout --overwrite" />
+
+    `--overwrite` 会替换你没有编辑过的文件，并就你编辑过的文件询问。在没有终端的环境中，它会保留编辑过的文件并列出它们。
+  </Step>
+</Steps>
+
+## 验证
+
+<PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="check" />
+
+<PackageManagers pkg="build" type="run" />
+
+`check` 无错误退出，构建通过，`outdated` 没有列出任何必须的包 API 工作。浏览一遍站点，然后提交。
+
+## 如果出了问题
+
+- 指名某个改名的选项或被移除的辅助函数的构建错误，通常有一条对应的迁移：再运行一次 `migrate`，读一读它的输出。
+- 来自你自己的文件（例如布局）的错误，意味着它需要上游的改动：用 `diff <file>` 与之比较。
+
+每个包的 changelog 在 [npm](https://www.npmjs.com/package/@cloudflare/nimbus-docs) 上和仓库里，列出每个版本改了什么。
+
+## 后续步骤
+
+- [排障](/publish/troubleshooting)：按原文逐条列出常见错误。
+- [所有权](/styling/how-customization-works)：一次升级会触及哪些文件。
+- [CLI](/cli)：`outdated`、`diff` 与 `migrate` 的每个标志。

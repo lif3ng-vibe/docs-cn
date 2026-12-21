@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22">
+<!-- Loop's Mac menu bar glyph, Peek (REN-3030, Loop answer 01a24380-0286-72ca-9c38-97b9fdc595ad). A template image: one color, the eyes are holes. 22pt canvas; the head runs to the canvas's bottom edge on purpose. No masks or filters. -->
+<path fill="#000" fill-rule="evenodd" d="M3 22V15Q3 9 9 9H13Q19 9 19 15V22ZM5.9 15.4a2.1 2.6 0 1 0 4.2 0a2.1 2.6 0 1 0-4.2 0ZM11.9 15.4a2.1 2.6 0 1 0 4.2 0a2.1 2.6 0 1 0-4.2 0Z"/>
+<circle cx="8.5" cy="14.8" r="1.15" fill="#000"/>
+<circle cx="14.5" cy="14.8" r="1.15" fill="#000"/>
+<path d="M10.4 9L11.35 6.5" stroke="#000" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+<circle cx="11.55" cy="6.2" r="1.3" fill="#000"/>
+</svg>

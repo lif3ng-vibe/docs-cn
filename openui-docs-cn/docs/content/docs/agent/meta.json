@@ -1,0 +1,26 @@
+{
+  "title": "Agent Interface",
+  "pages": [
+    "---快速开始---",
+    "getting-started/introduction",
+    "getting-started/quickstart",
+    "---核心概念---",
+    "core-concepts/generative-ui",
+    "core-concepts/conversations",
+    "core-concepts/artifacts",
+    "---自定义---",
+    "customize/welcome-and-starters",
+    "customize/sidebar",
+    "customize/message-rendering",
+    "---指南---",
+    "guides/open-ended-html",
+    "guides/custom-artifacts",
+    "---参考---",
+    "reference/agentinterface-props",
+    "reference/components",
+    "reference/hooks",
+    "reference/adapters-and-formats",
+    "reference/define-artifact-renderer",
+    "reference/self-hosting"
+  ]
+}

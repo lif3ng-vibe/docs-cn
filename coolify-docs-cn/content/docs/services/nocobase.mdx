@@ -21,6 +21,17 @@ NocoBase 是扩展性最强的 AI 无代码平台：完全掌控、无限扩展�
 - **插件化架构**：基于插件的微内核架构，天生为扩展而生，所有功能皆为插件。
 - **开源**：核心与基础插件完全开源，使用 TypeScript 编写，基于 Node.js、React 和 Koa。
 
+## 升级到 NocoBase 2
+
+新服务使用 NocoBase 2.2.46。现有服务会保留其原有镜像，直到你在 **Configuration > General > Edit Compose File**（配置 > 常规 > 编辑 Compose 文件）中更改它。
+
+1. 备份数据库。升级之后无法降级。
+2. 确认你没有使用 NocoBase 2.0 已不再提供的 1.x 区块：Calendar（日历）、Multi-step Form（多步表单）和 Public Form（公开表单）。
+
+新模板以 `wal_level=logical` 启动 PostgreSQL。
+
+参见[官方发布说明](https://github.com/nocobase/nocobase/releases/tag/v2.0.0?utm_source=coolify.io)。
+
 ## 相关链接
 
 - [官方网站](https://www.nocobase.com/)

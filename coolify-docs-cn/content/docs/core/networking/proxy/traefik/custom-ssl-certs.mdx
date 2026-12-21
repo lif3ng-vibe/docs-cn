@@ -55,13 +55,23 @@ tls:
 
 保存文件。Traefik 会监视动态配置目录，当请求到达时，根据证书的使用者备用名称（SAN）选出匹配的证书。
 
+## 续期自定义证书
+
+把续期后的证书链及其匹配的私钥暂存为新文件名，然后只更新一次受监视的动态 TLS YAML，让 `certFile` 和 `keyFile` 都指向这对新文件。如果要保留原文件名，请先替换这两个文件，再在主机上 touch 该动态 YAML，使 Traefik 重新加载它。在验证成功之前，请保留旧的一对文件备用。此流程使用的是你在动态配置中自行管理的文件。
+
 ## 验证证书
 
-打开 HTTPS 域名，检查证书颁发者、使用者备用名称（SAN）和有效期。也可以在终端中检查：
+直接逐一检查各源站。把示例 IP 替换为源站地址，并将实际域名作为 TLS 服务器名称（SNI）发送。把 SHA-256 指纹和有效期与续期后的证书进行比对：
 
 ```bash
-openssl s_client -connect example.com:443 -servername example.com </dev/null 2>/dev/null \
-  | openssl x509 -noout -subject -issuer -dates
+openssl s_client -connect 192.0.2.10:443 -servername example.com </dev/null 2>/dev/null \
+  | openssl x509 -noout -fingerprint -sha256 -dates -ext subjectAltName
 ```
 
 如果 Traefik 仍在提供另一张证书，确认证书覆盖了所请求的主机名，并检查 **Servers > your server > Proxy > Logs**，寻找文件或密钥解析错误。
+
+## 停止 Let's Encrypt 证书请求
+
+在默认设置下，Coolify 仍会把 `letsencrypt` 证书解析器添加到路由上。当已加载的证书覆盖了路由的全部域名时，Traefik 就不会请求证书，因此会使用自定义证书。
+
+要把该解析器从路由上移除，可在资源上把[证书解析器](/core/networking/proxy/traefik/certificate-resolver)设置为 **None**，或在整台服务器上将其清空。如果你已从 Traefik 配置中删除了 `letsencrypt` 解析器，或者使用的默认证书（`tls.stores.default.defaultCertificate`）与域名不匹配，则必须这样做。

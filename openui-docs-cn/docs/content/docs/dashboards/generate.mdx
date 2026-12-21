@@ -1,0 +1,51 @@
+---
+title: 生成仪表盘
+description: 使用 dashboards.create 通过标题和提示词创建仪表盘。
+---
+
+`dashboards.create()` 会根据一个标题和一个提示词开始构建仪表盘。它在仪表盘有了 id 之后立即返回，生成过程则在后台继续进行。渲染器会在构建的同时流式输出仪表盘。
+
+```ts
+import { dashboards } from "@/lib/openui";
+
+const response = await dashboards.create(
+  {
+    title: "Orders, last 30 days",
+    prompt:
+      "Daily orders and revenue for the last 30 days as a line chart, a KPI row with total revenue, " +
+      "order count, and refund rate, and a table of the 10 largest orders. Add a status filter.",
+  },
+  { userId: session.user.id },
+  { signal: request.signal },
+);
+```
+
+| 参数      | 说明                                                                     |
+| --------- | ------------------------------------------------------------------------ |
+| `title`   | 简短的标题，显示在渲染器和仪表盘列表中。                                 |
+| `prompt`  | 要构建的内容：包含哪些区块、指标、图表和表格，以及各自展示哪些数据。     |
+
+第二个参数是[上下文](/docs/dashboards/authentication#用户-id)。仪表盘归属于 `context.userId`，该用户之后可以[共享](/docs/dashboards/sharing)它。第三个参数可选，接受一个 `signal`，用于在调用等待期间将其取消。
+
+## 响应
+
+`create` 完成后会返回一个响应字符串。请原样使用它：
+
+- **在智能体中**：将其作为工具结果返回。它包含了仪表盘的元数据（例如 id），智能体之后会用这些信息请求编辑。参见[添加到你的智能体](/docs/dashboards/add-to-your-agent)。
+- **在浏览器中**：将其作为 `response` 传给 `LiveArtifactRenderer`。参见[渲染仪表盘](/docs/dashboards/render)。
+
+## 编写提示词
+
+构建仪表盘的模型能看到提示词、组件库和数据工具，但看不到促成这次构建的会话。
+
+- **指明数据**：说明要展示哪些指标、实体和时间范围，让模型选对工具。
+- **描述布局**：列出要包含的图表、表格、KPI 和筛选器。
+- **不要写数字**：仪表盘每次打开时都会通过数据工具加载数据。
+
+例如，“按套餐统计最近 90 天的收入，用堆叠柱状图展示，并附带一个套餐筛选器”就比“一个收入仪表盘”更能构建出理想的仪表盘。
+
+## 仪表盘何时保存
+
+构建一开始，仪表盘就会保存下来，此时只有标题、还没有内容。从那一刻起，它就会出现在[仪表盘列表](/docs/dashboards/list)中，并且可以通过 id 进行[共享](/docs/dashboards/sharing)、重命名或[渲染](/docs/dashboards/render)，渲染时会流式展示构建过程。内容会在生成结束时保存。在此之前，[编辑](/docs/dashboards/edit)请求会因 409 而被拒绝。
+
+如果生成失败，渲染器会在它的 `Error` 插槽中显示错误，并且新建的仪表盘会被删除。生成开始之前出现的错误（例如缺少 `userId`）则会让 `create` 调用抛出 `OpenUIApiError`，其中带有 `code` 和 HTTP `status`。

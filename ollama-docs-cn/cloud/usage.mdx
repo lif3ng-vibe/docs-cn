@@ -1,0 +1,28 @@
+---
+title: "用量"
+description: "查看 Ollama 云端模型的用量、余额与套餐。"
+---
+
+在[用量页](https://ollama.com/settings)查看近期活动，或对比各[套餐](https://ollama.com/pricing)。
+
+## 用量 API
+
+使用[云端用量端点](/api/cloud-usage)可查询最近 24 小时、7 天或 30 天的请求数、token 用量与花费。
+
+```shell
+curl 'https://ollama.com/api/usage?range=24h' \
+  -H "Authorization: Bearer $OLLAMA_API_KEY"
+```
+
+新的用量数据可能需要一段时间才会出现。
+
+## 余额 API
+
+使用[余额端点](/api/balance)可查询剩余的内含额度与已购额度。
+
+```shell
+curl https://ollama.com/api/balance \
+  -H "Authorization: Bearer $OLLAMA_API_KEY"
+```
+
+两个端点都需要 [API 密钥](/cloud/api)。团队管理员还可以查询整个团队的用量。

@@ -1,0 +1,41 @@
+---
+title: 社区配方
+description: 由他人维护在自己 GitHub 仓库中的配方，用 nimbus-docs add <url> 交给你的编码智能体。
+# Listed in astro.config.ts's sidebar, beside the showcase (an Astro page).
+sidebar:
+  hidden: true
+---
+
+社区配方是由他人维护在自己公开 GitHub 仓库中的 Markdown 配方。它们不属于[注册表](/registry)：安装一份社区配方，只需把它的 URL 交给 `nimbus-docs add`，你的编码智能体会像处理注册表特性那样应用它。
+
+Nimbus 核实的是谁在发布一份配方，而不是它写了什么，而且配方在收录之后仍可能变动。让你的智能体照做之前，请先读一遍。
+
+[展示页](/community-recipes/showcase)列出了每一份配方，各附一段可复制进你的智能体的提示词。
+
+## 分享一个配方
+
+配方就是一个写给编码智能体的 Markdown 指令文件，与注册表的特性一样。要收录你自己的：
+
+1. 把它放进一个你拥有的公开 GitHub 仓库。
+2. 复制它的 URL：在 GitHub 上打开该文件，选择 **Raw** 并复制该 URL。以 release 资产发布的配方也可以：从 release 中复制资产的链接。
+3. 打开一个 PR，向 [`apps/www/src/data/community-recipes.ts`](https://github.com/cloudflare/nimbus/blob/main/apps/www/src/data/community-recipes.ts) 添加一个条目：
+
+```ts title="apps/www/src/data/community-recipes.ts"
+export const communityRecipes = parseRecipes([
+  {
+    name: "MCP chat",
+    description: "A chat panel that answers from your site's MCP server.",
+    url: "https://raw.githubusercontent.com/someone/mcp-chat/main/RECIPE.md",
+  },
+]);
+```
+
+配方会署名给其 URL 中的 GitHub 账号。URL 中的标签或 commit 会钉住某个版本；分支，或位于 `releases/latest/download/` 下的 release 资产，则会跟随你的最新修改。
+
+## 移除
+
+死链，或由作者以外的人收录的配方，会被移除。要举报一份配方，请[打开一个 issue](https://github.com/cloudflare/nimbus/issues)。
+
+## 收编
+
+如果 Nimbus 想把某份社区配方纳入注册表，会先征得作者同意，检查许可证，并在注册表条目与提交的合著者身份中为其署名。

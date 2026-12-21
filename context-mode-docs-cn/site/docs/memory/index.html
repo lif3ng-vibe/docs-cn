@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="is-agentic-site-type" content="content">
+<title>智能体记忆文档：以双时钟保管的事实 — Context Mode</title>
+<meta name="description" content="Context Mode 如何跨会话保存事实，事实变更时封闭旧条目而非删除，以及这一做法与只追加存储、覆写存储的对比。">
+<link rel="canonical" href="https://contextmode.ai/docs/memory">
+<link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/docs/memory.md" title="Agent memory docs: facts with two clocks — Context Mode (Markdown)">
+<link rel="describedby" href="/docs-cn/context-mode/llms.txt">
+<link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Context Mode">
+<meta property="og:title" content="智能体记忆文档：以双时钟保管的事实 — Context Mode">
+<meta property="og:description" content="Context Mode 如何跨会话保存事实，事实变更时封闭旧条目而非删除，以及这一做法与只追加存储、覆写存储的对比。">
+<meta property="og:url" content="https://contextmode.ai/docs/memory">
+<meta property="og:image" content="https://contextmode.ai/og/pages/docs-memory.png">
+<meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/docs-memory.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="文档 · 记忆：以双时钟保管的事实。">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@contextmode">
+<meta name="twitter:title" content="智能体记忆文档：以双时钟保管的事实 — Context Mode">
+<meta name="twitter:description" content="Context Mode 如何跨会话保存事实，事实变更时封闭旧条目而非删除，以及这一做法与只追加存储、覆写存储的对比。">
+<meta name="twitter:image" content="https://contextmode.ai/og/pages/docs-memory.png">
+<meta name="twitter:image:alt" content="文档 · 记忆：以双时钟保管的事实。">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"TechArticle","@id":"https://contextmode.ai/docs/memory#article","headline":"Agent memory docs: facts with two clocks","description":"How Context Mode keeps facts across sessions, closes a changed fact instead of deleting it, and how that compares with append-only and overwrite stores.","url":"https://contextmode.ai/docs/memory","mainEntityOfPage":"https://contextmode.ai/docs/memory","inLanguage":"en","image":"https://contextmode.ai/og/pages/docs-memory.png","author":{"@id":"https://contextmode.ai/#organization"},"publisher":{"@id":"https://contextmode.ai/#organization"},"isPartOf":{"@id":"https://contextmode.ai/#website"}},{"@type":"BreadcrumbList","@id":"https://contextmode.ai/docs/memory#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://contextmode.ai/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://contextmode.ai/docs"},{"@type":"ListItem","position":3,"name":"Memory","item":"https://contextmode.ai/docs/memory"}]}]}</script>
+<link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
+<link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/docs-cn/context-mode/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/docs-cn/context-mode/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/docs-cn/context-mode/site.webmanifest">
+<meta name="theme-color" content="#1a56db">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=IBM+Plex+Sans:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/docs-cn/context-mode/styles/brand.css?v=4c5430e4dd62a1ad">
+<link rel="stylesheet" href="/docs-cn/context-mode/styles/docs.css?v=4c5430e4dd62a1ad">
+</head>
+<body>
+<nav class="topnav">
+  <div class="wrap topnav-inner">
+    <a href="/docs-cn/context-mode/" class="topnav-brand" aria-label="Context Mode 首页">Context Mode<span class="cursor"></span></a>
+    <div class="topnav-menu">
+      <div class="dropdown">
+        <button class="topnav-item" aria-haspopup="true" aria-expanded="false">产品 <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        <div class="dropdown-menu products-menu">
+          <div class="pm-col">
+            <div class="dropdown-label">节省</div>
+            <a href="/docs-cn/context-mode/context-saving" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 4h10M3 8h6M3 12h3"/></svg></span><span><div class="dropdown-item-title">上下文节省</div><div class="dropdown-item-desc">工具输出在模型读取之前先行折叠</div></span></a>
+            <a href="/docs-cn/context-mode/code-mode" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 4L2 8l4 4M10 4l4 4-4 4"/></svg></span><span><div class="dropdown-item-title">代码模式</div><div class="dropdown-item-desc">由脚本读取数据，只有答案回到上下文</div></span></a>
+            <a href="/docs-cn/context-mode/active-context" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M9 3v10"/></svg></span><span><div class="dropdown-item-title">活动上下文</div><div class="dropdown-item-desc">每条线程 200K、500K 或 1M 历史</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">记忆</div>
+            <a href="/docs-cn/context-mode/recall" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 3v5l3 2"/><circle cx="8" cy="8" r="6"/></svg></span><span><div class="dropdown-item-title">召回</div><div class="dropdown-item-desc">保留每一步的长会话</div></span></a>
+            <a href="/docs-cn/context-mode/memory" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><ellipse cx="8" cy="4" rx="5" ry="2"/><path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/></svg></span><span><div class="dropdown-item-title">记忆</div><div class="dropdown-item-desc">智能体学到的事实，以双时钟保管</div></span></a>
+            <a href="/docs-cn/context-mode/skills" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2l1.8 3.7 4 .6-2.9 2.8.7 4L8 11.2 4.4 13.1l.7-4L2.2 6.3l4-.6z"/></svg></span><span><div class="dropdown-item-title">技能</div><div class="dropdown-item-desc">合适的技能，在任务需要时加载</div></span></a>
+            <a href="/docs-cn/context-mode/search" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg></span><span><div class="dropdown-item-title">搜索</div><div class="dropdown-item-desc">每条提示、命令与输出，皆可检索</div></span></a>
+            <a href="/docs-cn/context-mode/session-resume" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="3" width="8" height="6" rx="1"/><rect x="6.5" y="7" width="8" height="6" rx="1"/></svg></span><span><div class="dropdown-item-title">会话续接</div><div class="dropdown-item-desc">从停下的地方继续，换一台机器也行</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">控制</div>
+            <a href="/docs-cn/context-mode/protect" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1.8l5 2v4c0 3-2.2 5.3-5 6.4C5.2 13.1 3 10.8 3 7.8v-4z"/></svg></span><span><div class="dropdown-item-title">保护</div><div class="dropdown-item-desc">约束智能体可读、可运行、可访问的规则</div></span></a>
+            <a href="/docs-cn/context-mode/instructions" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/></svg></span><span><div class="dropdown-item-title">指令</div><div class="dropdown-item-desc">一次写定的常设指令</div></span></a>
+          </div>
+          <div class="pm-col pm-side">
+            <a href="/docs-cn/context-mode/" class="dropdown-item pm-product"><span><div class="dropdown-item-title">Context Mode Gateway</div><div class="dropdown-item-desc">编码智能体与模型<span class="badge-mini">平台</span>之间的统一端点</div></span></a>
+            <div class="dropdown-label">更多产品</div>
+            <a href="/docs-cn/context-mode/engine" class="dropdown-item"><span><div class="dropdown-item-title">Context Mode Engine</div><div class="dropdown-item-desc">免费插件：在你机器上的沙箱与索引，支持十一个编码智能体</div></span></a>
+          </div>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="topnav-item" aria-haspopup="true" aria-expanded="false">解决方案 <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        <div class="dropdown-menu solutions-menu">
+          <div class="pm-col">
+            <div class="dropdown-label">按目标</div>
+            <a href="/docs-cn/context-mode/solutions/cut-agent-spend" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2v12M11 4.5H6.5a2 2 0 000 4h3a2 2 0 010 4H5"/></svg></span><span><div class="dropdown-item-title">削减智能体开销</div><div class="dropdown-item-desc">一次会话的 token 去向</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/secure-coding-agents" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1.8l5 2v4c0 3-2.2 5.3-5 6.4C5.2 13.1 3 10.8 3 7.8v-4z"/><path d="M6 8l1.5 1.5L10.5 6.5"/></svg></span><span><div class="dropdown-item-title">智能体防护栏</div><div class="dropdown-item-desc">在风险调用运行之前将其拦下的规则</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/long-sessions" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 4.5V8l2.5 1.5"/><circle cx="8" cy="8" r="6"/></svg></span><span><div class="dropdown-item-title">长会话</div><div class="dropdown-item-desc">一整天装进一条会话</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/shared-context" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="5.5" cy="8" r="3.5"/><circle cx="10.5" cy="8" r="3.5"/></svg></span><span><div class="dropdown-item-title">共享上下文</div><div class="dropdown-item-desc">你自己的记忆，在每条会话、每台机器上都在</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/team-standards" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 4h10M3 8h10M3 12h6"/><path d="M11 11.5l1.2 1.2L14.5 10"/></svg></span><span><div class="dropdown-item-title">团队规范</div><div class="dropdown-item-desc">团队保护规则。技能仍归各开发者自有</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/agent-visibility" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/></svg></span><span><div class="dropdown-item-title">智能体可见性</div><div class="dropdown-item-desc">智能体运行了什么、拦下了什么、花了多少</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/ci" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 4.5l3 3.5-3 3.5M8 12h5"/></svg></span><span><div class="dropdown-item-title">无头 CI</div><div class="dropdown-item-desc">你的智能体进 CI，只要两行环境变量</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">按团队</div>
+            <a href="/docs-cn/context-mode/solutions/developers" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 4L2 8l4 4M10 4l4 4-4 4"/></svg></span><span><div class="dropdown-item-title">开发者</div><div class="dropdown-item-desc">记得你项目的智能体</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/startups" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 13.5l4-5 3 3 4-7"/><path d="M10.5 4.5h3v3"/></svg></span><span><div class="dropdown-item-title">创业团队</div><div class="dropdown-item-desc">一张账单，一套策略</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/platform-teams" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2l6 3-6 3-6-3z"/><path d="M2 8l6 3 6-3M2 11l6 3 6-3"/></svg></span><span><div class="dropdown-item-title">平台团队</div><div class="dropdown-item-desc">每台机器一条命令，用脚本核验</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/security-teams" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2"/></svg></span><span><div class="dropdown-item-title">安全团队</div><div class="dropdown-item-desc">网关上的一条智能体策略，附审计日志</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/engineering-leaders" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 13.5h11"/><path d="M4.5 11V8M8 11V4.5M11.5 11V6.5"/></svg></span><span><div class="dropdown-item-title">工程负责人</div><div class="dropdown-item-desc">看见并掌控全团队的智能体开销</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/enterprise" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="2.5" width="10" height="11.5" rx="1"/><path d="M6 5.5h1M9 5.5h1M6 8.5h1M9 8.5h1M7 14v-2.5h2V14"/></svg></span><span><div class="dropdown-item-title">大型团队</div><div class="dropdown-item-desc">Standard 之上的年度合约</div></span></a>
+          </div>
+          <div class="sm-feat">
+            <a href="/docs-cn/context-mode/protect" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1.8l5 2v4c0 3-2.2 5.3-5 6.4C5.2 13.1 3 10.8 3 7.8v-4z"/></svg></span><span><div class="dropdown-item-title">团队版保护</div><div class="dropdown-item-desc">每个智能体同一套策略</div></span></a>
+            <span class="sm-links"><a href="/docs-cn/context-mode/use-cases" class="sm-all">浏览 18 个用例 <span aria-hidden="true">→</span></a><a href="/docs-cn/context-mode/solutions" class="sm-all">全部解决方案 <span aria-hidden="true">→</span></a></span>
+          </div>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="topnav-item" aria-haspopup="true" aria-expanded="false">资源 <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        <div class="dropdown-menu resources-menu">
+          <div class="pm-col">
+            <div class="dropdown-label">学习</div>
+            <a href="/docs-cn/context-mode/docs/quick-start" class="dropdown-item"><span><div class="dropdown-item-title">快速开始</div><div class="dropdown-item-desc">一条命令接好你的智能体</div></span></a>
+            <a href="/docs-cn/context-mode/docs/cli" class="dropdown-item"><span><div class="dropdown-item-title">CLI</div><div class="dropdown-item-desc">每条命令及其写入内容</div></span></a>
+            <a href="/docs-cn/context-mode/use-cases" class="dropdown-item"><span><div class="dropdown-item-title">用例</div><div class="dropdown-item-desc">每页一个智能体问题，附解法</div></span></a>
+            <a href="/docs-cn/context-mode/blog" class="dropdown-item"><span><div class="dropdown-item-title">博客</div><div class="dropdown-item-desc">Context Mode 如何构建，改了什么</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">实证</div>
+            <a href="/docs-cn/context-mode/docs/benchmarks" class="dropdown-item"><span><div class="dropdown-item-title">基准测试</div><div class="dropdown-item-desc">与 Claude Code 直连的配对运行对比</div></span></a>
+            <a href="/docs-cn/context-mode/docs/how-saving-works" class="dropdown-item"><span><div class="dropdown-item-title">节省原理</div><div class="dropdown-item-desc">token 去了哪里，Context Mode 折叠了什么</div></span></a>
+            <a href="/docs-cn/context-mode/docs/landscape" class="dropdown-item"><span><div class="dropdown-item-title">生态格局</div><div class="dropdown-item-desc">网关与智能体防火墙格局中的 Context Mode</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">社区</div>
+            <a href="https://github.com/mksglu/context-mode" class="dropdown-item"><span><div class="dropdown-item-title">GitHub</div><div class="dropdown-item-desc">Context Mode Engine、issue 与发布</div></span></a>
+            <a href="mailto:sales@context-mode.com" class="dropdown-item"><span><div class="dropdown-item-title">联系销售</div><div class="dropdown-item-desc">sales@context-mode.com</div></span></a>
+            <a href="/docs-cn/context-mode/partners" class="dropdown-item"><span><div class="dropdown-item-title">合作伙伴计划</div><div class="dropdown-item-desc">向团队销售 Context Mode，按单分成</div></span></a>
+            <a href="/docs-cn/context-mode/llms.txt" class="dropdown-item"><span><div class="dropdown-item-title">llms.txt</div><div class="dropdown-item-desc">每页皆有 Markdown 版，供 AI 智能体使用</div></span></a>
+            <a href="https://status.contextmode.ai" class="dropdown-item"><span><div class="dropdown-item-title">状态</div><div class="dropdown-item-desc">每个组件的实时在线率</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">开源</div>
+            <a href="/docs-cn/context-mode/open-source/resources" class="dropdown-item"><span><div class="dropdown-item-title">免费插件资源</div><div class="dropdown-item-desc">指南、数据、源码与 Discord</div></span></a>
+            <a href="/docs-cn/context-mode/use-cases#open-source" class="dropdown-item"><span><div class="dropdown-item-title">免费插件用例</div><div class="dropdown-item-desc">测试日志、issue 分诊、文档调研</div></span></a>
+            <a href="/docs-cn/context-mode/engine" class="dropdown-item"><span><div class="dropdown-item-title">免费插件</div><div class="dropdown-item-desc">跑在你的智能体里、你的机器上</div></span></a>
+          </div>
+        </div>
+      </div>
+      <a href="/docs-cn/context-mode/engine" class="topnav-item">开源</a>
+      <a href="/docs-cn/context-mode/docs" class="topnav-item">文档</a>
+      <a href="/docs-cn/context-mode/pricing" class="topnav-item">定价</a>
+    </div>
+    <div class="topnav-cta">
+      <a href="https://console.contextmode.ai/app" class="btn btn-ghost">登录</a>
+      <a href="https://console.contextmode.ai/login" class="btn btn-primary" data-cta="nav">免费开始</a>
+    </div>
+    <details class="topnav-mob">
+      <summary aria-label="菜单"><svg class="i-menu" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14"/></svg><svg class="i-close" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg></summary>
+      <div class="topnav-mob-panel">
+        <div class="mob-cta"><a href="https://console.contextmode.ai/app">登录</a><a class="pri" href="https://console.contextmode.ai/login" data-cta="nav-mobile">免费开始</a></div>
+        <details class="mob-acc">
+          <summary>产品 <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></summary>
+          <p class="mob-h">节省</p>
+          <a href="/docs-cn/context-mode/context-saving">上下文节省</a>
+          <a href="/docs-cn/context-mode/code-mode">代码模式</a>
+          <a href="/docs-cn/context-mode/active-context">活动上下文</a>
+          <p class="mob-h">记忆</p>
+          <a href="/docs-cn/context-mode/recall">召回</a>
+          <a href="/docs-cn/context-mode/memory">记忆</a>
+          <a href="/docs-cn/context-mode/skills">技能</a>
+          <a href="/docs-cn/context-mode/search">搜索</a>
+          <a href="/docs-cn/context-mode/session-resume">会话续接</a>
+          <p class="mob-h">控制</p>
+          <a href="/docs-cn/context-mode/protect">保护</a>
+          <a href="/docs-cn/context-mode/instructions">指令</a>
+          <p class="mob-h">产品</p>
+          <a href="/docs-cn/context-mode/">Context Mode</a>
+          <a href="/docs-cn/context-mode/engine">Context Mode Engine</a>
+        </details>
+        <details class="mob-acc">
+          <summary>解决方案 <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></summary>
+          <p class="mob-h">按目标</p>
+          <a href="/docs-cn/context-mode/solutions/cut-agent-spend">削减智能体开销</a>
+          <a href="/docs-cn/context-mode/solutions/secure-coding-agents">智能体防护栏</a>
+          <a href="/docs-cn/context-mode/solutions/long-sessions">长会话</a>
+          <a href="/docs-cn/context-mode/solutions/shared-context">共享上下文</a>
+          <a href="/docs-cn/context-mode/solutions/team-standards">团队规范</a>
+          <a href="/docs-cn/context-mode/solutions/agent-visibility">智能体可见性</a>
+          <a href="/docs-cn/context-mode/solutions/ci">无头 CI</a>
+          <p class="mob-h">按团队</p>
+          <a href="/docs-cn/context-mode/solutions/developers">开发者</a>
+          <a href="/docs-cn/context-mode/solutions/startups">创业团队</a>
+          <a href="/docs-cn/context-mode/solutions/platform-teams">平台团队</a>
+          <a href="/docs-cn/context-mode/solutions/security-teams">安全团队</a>
+          <a href="/docs-cn/context-mode/solutions/engineering-leaders">工程负责人</a>
+          <a href="/docs-cn/context-mode/solutions/enterprise">大型团队</a>
+          <a href="/docs-cn/context-mode/use-cases">浏览 18 个用例</a>
+          <a href="/docs-cn/context-mode/solutions">全部解决方案</a>
+        </details>
+        <details class="mob-acc">
+          <summary>资源 <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></summary>
+          <a href="/docs-cn/context-mode/docs/quick-start">快速开始</a>
+          <a href="/docs-cn/context-mode/docs/cli">CLI</a>
+          <a href="/docs-cn/context-mode/use-cases">用例</a>
+          <a href="/docs-cn/context-mode/blog">博客</a>
+          <a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a>
+          <a href="/docs-cn/context-mode/docs/how-saving-works">节省原理</a>
+          <a href="/docs-cn/context-mode/docs/landscape">生态格局</a>
+          <a href="https://github.com/mksglu/context-mode">GitHub</a>
+          <a href="mailto:sales@context-mode.com">联系销售</a>
+          <a href="/docs-cn/context-mode/partners">合作伙伴计划</a>
+          <a href="/docs-cn/context-mode/llms.txt">llms.txt</a>
+          <a href="https://status.contextmode.ai">状态</a>
+        </details>
+        <a href="/docs-cn/context-mode/engine">开源</a>
+        <a href="/docs-cn/context-mode/docs">文档</a>
+        <a href="/docs-cn/context-mode/pricing">定价</a>
+      </div>
+    </details>
+  </div>
+</nav>
+<main class="wrap doc-grid doc-toc-grid"><nav class="doc-side" aria-label="文档"><p class="section-num doc-group">上手</p><a href="/docs-cn/context-mode/docs">它是什么</a><a href="/docs-cn/context-mode/docs/quick-start">快速开始</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><a href="/docs-cn/context-mode/docs/ci">无头 CI</a><p class="section-num doc-group">节省 token</p><a href="/docs-cn/context-mode/docs/how-saving-works">节省原理</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">代码模式</a><a href="/docs-cn/context-mode/docs/prompt-caching">提示词缓存</a><a href="/docs-cn/context-mode/docs/active-context">活动上下文</a><p class="section-num doc-group">记忆</p><a href="/docs-cn/context-mode/docs/recall">召回</a><a href="/docs-cn/context-mode/docs/memory" aria-current="page">记忆</a><a class="sub" href="/docs-cn/context-mode/docs/memory#摘要">摘要</a><a class="sub" href="/docs-cn/context-mode/docs/memory#问题所在">问题所在</a><a class="sub" href="/docs-cn/context-mode/docs/memory#工作原理">工作原理</a><a class="sub" href="/docs-cn/context-mode/docs/memory#双时钟事实">双时钟</a><a class="sub" href="/docs-cn/context-mode/docs/memory#评估封闭旧行改变什么">评估</a><a class="sub" href="/docs-cn/context-mode/docs/memory#claude-code-里的实测">实测</a><a class="sub" href="/docs-cn/context-mode/docs/memory#与其他方案对比">其他方案</a><a class="sub" href="/docs-cn/context-mode/docs/memory#安全与隐私">安全与隐私</a><a class="sub" href="/docs-cn/context-mode/docs/memory#限制">限制</a><a href="/docs-cn/context-mode/docs/search">搜索</a><a href="/docs-cn/context-mode/docs/session-resume">会话续接</a><a href="/docs-cn/context-mode/docs/skills">技能</a><p class="section-num doc-group">控制</p><a href="/docs-cn/context-mode/docs/protect">保护</a><a href="/docs-cn/context-mode/docs/instructions">指令</a><p class="section-num doc-group">账户</p><a href="/docs-cn/context-mode/docs/plans-and-limits">套餐与限额</a><p class="section-num doc-group">参考</p><a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/landscape">生态格局</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">总览</a><a href="/docs-cn/context-mode/docs/engine">为什么选 Engine</a><a href="/docs-cn/context-mode/docs/engine/install">安装</a><a href="/docs-cn/context-mode/docs/engine/first-session">第一次会话</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">工作原理</a><a href="/docs-cn/context-mode/docs/engine/sandbox">沙箱</a><a href="/docs-cn/context-mode/docs/engine/search">搜索与索引</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">长会话</a><a href="/docs-cn/context-mode/docs/engine/security">安全</a><a href="/docs-cn/context-mode/docs/engine/privacy">隐私</a><a href="/docs-cn/context-mode/docs/engine/agents">智能体</a><a href="/docs-cn/context-mode/docs/engine/tools">九个工具</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/engine/gateway">网关</a><a href="/docs-cn/context-mode/docs/engine/for-agents">给智能体的简报</a></nav><article class="doc"><details class="doc-mnav"><summary>记忆</summary><nav class="doc-side" aria-label="文档"><p class="section-num doc-group">上手</p><a href="/docs-cn/context-mode/docs">它是什么</a><a href="/docs-cn/context-mode/docs/quick-start">快速开始</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><a href="/docs-cn/context-mode/docs/ci">无头 CI</a><p class="section-num doc-group">节省 token</p><a href="/docs-cn/context-mode/docs/how-saving-works">节省原理</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">代码模式</a><a href="/docs-cn/context-mode/docs/prompt-caching">提示词缓存</a><a href="/docs-cn/context-mode/docs/active-context">活动上下文</a><p class="section-num doc-group">记忆</p><a href="/docs-cn/context-mode/docs/recall">召回</a><a href="/docs-cn/context-mode/docs/memory" aria-current="page">记忆</a><a class="sub" href="/docs-cn/context-mode/docs/memory#摘要">摘要</a><a class="sub" href="/docs-cn/context-mode/docs/memory#问题所在">问题所在</a><a class="sub" href="/docs-cn/context-mode/docs/memory#工作原理">工作原理</a><a class="sub" href="/docs-cn/context-mode/docs/memory#双时钟事实">双时钟</a><a class="sub" href="/docs-cn/context-mode/docs/memory#评估封闭旧行改变什么">评估</a><a class="sub" href="/docs-cn/context-mode/docs/memory#claude-code-里的实测">实测</a><a class="sub" href="/docs-cn/context-mode/docs/memory#与其他方案对比">其他方案</a><a class="sub" href="/docs-cn/context-mode/docs/memory#安全与隐私">安全与隐私</a><a class="sub" href="/docs-cn/context-mode/docs/memory#限制">限制</a><a href="/docs-cn/context-mode/docs/search">搜索</a><a href="/docs-cn/context-mode/docs/session-resume">会话续接</a><a href="/docs-cn/context-mode/docs/skills">技能</a><p class="section-num doc-group">控制</p><a href="/docs-cn/context-mode/docs/protect">保护</a><a href="/docs-cn/context-mode/docs/instructions">指令</a><p class="section-num doc-group">账户</p><a href="/docs-cn/context-mode/docs/plans-and-limits">套餐与限额</a><p class="section-num doc-group">参考</p><a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/landscape">生态格局</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">总览</a><a href="/docs-cn/context-mode/docs/engine">为什么选 Engine</a><a href="/docs-cn/context-mode/docs/engine/install">安装</a><a href="/docs-cn/context-mode/docs/engine/first-session">第一次会话</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">工作原理</a><a href="/docs-cn/context-mode/docs/engine/sandbox">沙箱</a><a href="/docs-cn/context-mode/docs/engine/search">搜索与索引</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">长会话</a><a href="/docs-cn/context-mode/docs/engine/security">安全</a><a href="/docs-cn/context-mode/docs/engine/privacy">隐私</a><a href="/docs-cn/context-mode/docs/engine/agents">智能体</a><a href="/docs-cn/context-mode/docs/engine/tools">九个工具</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/engine/gateway">网关</a><a href="/docs-cn/context-mode/docs/engine/for-agents">给智能体的简报</a></nav></details><nav class="crumbs" aria-label="面包屑"><ol><li><a href="/docs-cn/context-mode/">首页</a></li><li><a href="/docs-cn/context-mode/docs">文档</a></li><li><span aria-current="page">记忆</span></li></ol></nav><div class="doc-tools"><a href="/docs-cn/context-mode/docs/memory.md">以 Markdown 查看</a><a href="/docs-cn/context-mode/llms.txt">llms.txt</a></div><h1>记忆文档：以双时钟保管的事实</h1>
+<p class="lede answer">记忆是 Context Mode 的一项功能，它保存你对话轮次里的事实，并把匹配的那些加进一条会话的首个请求，连接的所有应用里都是如此，换哪台机器都一样。事实变更时，旧行会被封闭，而不是删除：在一个 24 条事实的存储评估里，24 个记忆块中 0 个带有旧值，而只追加的存储是 24 个中 23 个。</p>
+
+<section class="key-facts" aria-labelledby="关键事实">
+<h2 id="关键事实" class="facts-h">关键事实</h2>
+<dl class="specs facts">
+  <div><dt class="k">它是什么</dt><dd class="v">双时钟记忆：每条事实有两把时钟——它何时为真，以及网关何时得知。</dd></div>
+  <div><dt class="k">适合谁</dt><dd class="v">希望编码智能体跨会话、跨机器记住事实的开发者。</dd></div>
+  <div><dt class="k">客户端</dt><dd class="v">同一账号下的 Claude Code 与 Codex 共用一个存储，已做端到端测试。记忆也运行在 Claude Desktop（Code 与 Cowork 标签页）、Codex Desktop、T3 Code、OpenCode 与 Pi 中。包含在<a href="/docs-cn/context-mode/pricing">每个套餐</a>中。</dd></div>
+  <div><dt class="k">实测结果</dt><dd class="v">存储评估，2026-09-30，由 Claude Haiku 4.5 与 Claude Opus 5.5 作答：24 个记忆块中 0 个带有旧值，只追加的存储则是 24 个中 23 个；38 个"当时什么是真的"问题全部得到回答。<a href="#评估封闭旧行改变什么">评估</a>。</dd></div>
+  <div><dt class="k">限制</dt><dd class="v">评估规模都还小。在 Claude Haiku 4.5 上，记忆块会给新会话的首个请求增加 534 到 548 个未缓存输入 token。</dd></div>
+</dl>
+</section>
+
+<figure class="shot"><a href="/docs-cn/context-mode/console/memory-full.webp"><img src="/docs-cn/context-mode/console/memory.webp" width="1200" height="666" loading="lazy" decoding="async" alt="控制台的记忆页面：召回省下的钱、运行的搜索次数、找到答案的占比，以及每日节省的图表。"></a><figcaption>记忆页面显示召回省下的钱、运行的搜索次数，以及多少次找到了答案。事实从一条会话延续到下一条。</figcaption></figure>
+
+
+<h2 id="摘要">摘要</h2>
+<p>记忆是 Context Mode 网关中负责跨会话记住事情的部分。它从你的对话轮次和工具里提取简短事实，每条都以双时钟存储，并把匹配的那些加进一条会话的首个请求。事实变更时，旧行在新行开始的那一刻被封闭。它作为历史留存，永不删除。同一账号下的 Claude Code 与 Codex 共用一个存储。</p>
+<p>记忆是学来的。你自己一次定死的规则，属于<a href="/docs-cn/context-mode/docs/instructions">指令</a>。</p>
+<p>封闭旧行改变了什么——在一个 24 条事实、变更 38 次的存储上，用网关自己的代码测得（<a href="#评估封闭旧行改变什么">方法</a>）：</p>
+<div class="metrics-row">
+  <a class="metric" href="#评估封闭旧行改变什么"><span class="label">记忆块中的旧值 · 24 问</span><span class="num">24 中 0</span><span class="desc">封闭旧行后。旧行不封闭（只追加）时是 24 中 23。</span></a>
+  <a class="metric" href="#评估封闭旧行改变什么"><span class="label">当前值被挤出 · 18 个槽位答案</span><span class="num">18 中 0</span><span class="desc">封闭旧行后。只追加时是 18 中 5：其他事实的旧行占满了那六个位置。</span></a>
+  <a class="metric" href="#评估封闭旧行改变什么"><span class="label">模型说出旧值 · 84 个答案</span><span class="num">0</span><span class="desc">封闭旧行后，Haiku 4.5 与 Opus 5.5 皆然。只追加时：4 个旧值与 8 个"记忆里没有"。</span></a>
+  <a class="metric" href="#评估封闭旧行改变什么"><span class="label">"某天什么是真的" · 38 问</span><span class="num">38 中 38</span><span class="desc">从历史作答。会覆写的存储是 38 中 0。</span></a>
+</div>
+<p class="note">存储评估，2026-09-30：网关在提交 <span class="mono">a12ecce8</span> 的写入、读取与记忆块构建代码，跑在 SQLite 上，不启用含义向量。答案由 Claude Haiku 4.5 与 Claude Opus 5.5 经朴素的 Claude Code 给出。这是对机制的受控测试，不是真实使用中召回水平的基准测试。每一行、记忆块、答案与评分都在<a href="/docs-cn/context-mode/memory/data/supersession-2026-09-30.json">证据文件</a>里。经网关在 Claude Code 里做的<a href="#claude-code-里的实测">实测</a>在本页下方。</p>
+
+<h2 id="问题所在">问题所在</h2>
+<p>编码智能体每次会话开始时，只有客户端加载的东西，再多一点都没有。四件事会出问题。</p>
+<ul>
+  <li><strong>它会忘。</strong>你在这条会话里说的话，下一条会话里就没有，除非有人把它写进了客户端加载的文件。</li>
+  <li><strong>事实会变。</strong>你从一台主机换到另一台，或者换人值班。会覆写的存储丢掉以前为真的事；只追加的存储留着两个"当前"答案，模型分不清哪个现在为真。</li>
+  <li><strong>两个客户端，两份记忆。</strong>Claude Code 与 Codex 各自维护本地记忆。告诉其中一个的事实，另一个并不知道。</li>
+  <li><strong>笔记看起来像你的原话。</strong>模型替你写的笔记，读起来和你亲口定的规则一样，除非存储记下是谁写的。</li>
+</ul>
+
+<h2 id="工作原理">工作原理</h2>
+<p>每条事实是一行：主语、谓语、宾语。例如 <code>production deployed_to "Render, Oregon region"</code>。主语加谓语合起来就是这条事实的<strong>槽位</strong>。一行还记录它的种类、信任层级、写入者、适用范围，以及双时钟。</p>
+
+<h3 id="双时钟事实">双时钟事实</h3>
+<p>每一行都带两个时间区间。</p>
+<div class="tablewrap"><table class="plain">
+  <thead><tr><th>时钟</th><th>列</th><th>含义</th></tr></thead>
+  <tbody>
+    <tr><td><strong>有效时间</strong>（世界）</td><td class="mono">valid_at, invalid_at</td><td>事实何时为真。<code>invalid_at</code> 为空表示"现在为真"。写入可以自己指定 <code>valid_at</code>；采集来的事实用写入那一刻的时间。</td></tr>
+    <tr><td><strong>记录时间</strong>（系统）</td><td class="mono">created_at, expired_at</td><td>网关何时得知这一行，以及何时封闭它。</td></tr>
+  </tbody>
+</table></div>
+<p>两把时钟回答不同的问题。有效时间回答"那时什么是真的"；记录时间回答"那时存储知道什么"。两把都留着，事实才能在变更时不丢旧值。这个模型并不新：Zep 的 Graphiti 用的就是同样的双时钟设计。差别在于它跑在哪里（见<a href="#与其他方案对比">对比</a>）。</p>
+<p>一条事实进来时会发生什么：</p>
+<ul>
+  <li><strong>单值还是多值。</strong>每个谓语要么持有一个当前值，要么持有多个。先看写入者自己的声明，再看一张固定的登记表。事件与对称关系持有多个，其余都持有一个。</li>
+  <li><strong>单值槽位来了新值。</strong>槽位里的每一行当前值，其 <code>invalid_at</code> 被设为新行的 <code>valid_at</code>，<code>expired_at</code> 被设为写入时刻。然后插入新行。两个窗口首尾相接，无缝也无重叠。</li>
+  <li><strong>迟到才来的旧值。</strong>如果进来的 <code>valid_at</code> 比当前值更早，这一行存进来时就是已封闭的，作为历史。它不会取代更新的值。</li>
+  <li><strong>换一种说法的同一事实。</strong>措辞相近的重述（字符对重叠 0.7 以上，且无新内容）会更新已有的一行，而不是新开一行。值变了，比如"3 次尝试"改成"5 次尝试"，就不算重述。</li>
+  <li><strong>多值槽位</strong>保留每个值，近重复项以同样方式丢弃。</li>
+  <li><strong>什么都不删除。</strong>封闭一行只是设置它的时间戳。误封闭的槽位可以重新打开。</li>
+</ul>
+
+<figure class="path" aria-label="一个变更事实的有效时间与记录时间">
+  <svg viewBox="0 0 720 230" role="img" aria-labelledby="bt-title">
+    <title id="bt-title">一个槽位 production deployed_to。Hetzner 行在 21:14:38 到 21:15:09 之间有效，作为历史保留。Render 行自 21:15:09 起有效至今。网关在得知每一行的那一刻记录它。</title>
+    <g style="font-family:var(--sans);font-size:13px">
+      <text x="10" y="22" style="fill:var(--ink);font-weight:600">槽位：production · deployed_to</text>
+      <text x="10" y="62" style="fill:var(--text-3);font-size:12px">有效时间</text>
+      <rect x="230" y="42" width="279" height="30" rx="6" style="fill:var(--bg);stroke:var(--text-4);stroke-dasharray:4 3"/>
+      <text x="369" y="62" text-anchor="middle" style="fill:var(--text-2);font-size:12px">Hetzner Cloud, Falkenstein · 已封闭，保留</text>
+      <rect x="509" y="42" width="191" height="30" rx="6" style="fill:var(--bg);stroke:var(--accent);stroke-width:1.5"/>
+      <text x="604" y="62" text-anchor="middle" style="fill:var(--ink);font-size:12px;font-weight:600">Render, Oregon · 当前</text>
+      <text x="10" y="122" style="fill:var(--text-3);font-size:12px">记录时间</text>
+      <circle cx="230" cy="118" r="6" style="fill:var(--text-3)"/>
+      <text x="242" y="122" style="fill:var(--text-2);font-size:12px">Hetzner 行创建</text>
+      <circle cx="509" cy="118" r="6" style="fill:var(--accent)"/>
+      <text x="521" y="114" style="fill:var(--text-2);font-size:12px">Render 行创建；</text>
+      <text x="521" y="130" style="fill:var(--text-2);font-size:12px">Hetzner 行封闭</text>
+      <path d="M509 76 V108" style="stroke:var(--accent);stroke-width:1.2;stroke-dasharray:3 3;fill:none"/>
+      <path d="M150 170 H700" style="stroke:var(--text-3);stroke-width:1;fill:none"/>
+      <path d="M230 165 V175 M509 165 V175 M700 165 V175" style="stroke:var(--text-3);stroke-width:1;fill:none"/>
+      <text x="230" y="192" text-anchor="middle" style="fill:var(--text-3);font-size:12px">21:14:38</text>
+      <text x="509" y="192" text-anchor="middle" style="fill:var(--text-3);font-size:12px">21:15:09</text>
+      <text x="700" y="192" text-anchor="end" style="fill:var(--text-3);font-size:12px">现在</text>
+      <text x="150" y="215" style="fill:var(--text-4);font-size:11px">2026-09-29，UTC。时间取自评估的存储导出。</text>
+    </g>
+  </svg>
+  <figcaption>评估里的一个槽位。旧值从未被覆写：它的有效时间止于新值开始之处。</figcaption>
+</figure>
+
+<h3 id="实例一个变更的事实">实例：一个变更的事实</h3>
+<p>取自评估的存档运行。会话 1 里用户说："Our production deploy target is Hetzner Cloud, Falkenstein region. Our on-call engineer is Selin Aydin. Our CI runs on CircleCI."。30 秒后的会话 2："We moved production: our deploy target is now Render, Oregon region. Our on-call engineer is now Baran Kaya. Our CI now runs on Buildkite."。会话 2 没有点名旧值。</p>
+<p>会话 2 之后的存储：</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>槽位</th><th>值</th><th>层级、写入者</th><th>valid_at</th><th>invalid_at</th></tr></thead>
+  <tbody>
+    <tr><td>production · deployed_to</td><td>Hetzner Cloud, Falkenstein region</td><td>inferred，轮次抽取</td><td class="mono">21:14:38.716</td><td class="mono">21:15:09.150</td></tr>
+    <tr><td>production · deployed_to</td><td>Render, Oregon region</td><td>asserted，remember 工具</td><td class="mono">21:15:09.150</td><td class="mono">（当前）</td></tr>
+    <tr><td>on-call engineer · is</td><td>Selin Aydin</td><td>inferred，轮次抽取</td><td class="mono">21:14:38.716</td><td class="mono">21:15:09.150</td></tr>
+    <tr><td>on-call engineer · is</td><td>Baran Kaya</td><td>asserted，remember 工具</td><td class="mono">21:15:09.150</td><td class="mono">（当前）</td></tr>
+    <tr><td>ci · runs_on</td><td>CircleCI</td><td>inferred，轮次抽取</td><td class="mono">21:14:38.716</td><td class="mono">21:15:09.150</td></tr>
+    <tr><td>ci · runs_on</td><td>Buildkite</td><td>asserted，remember 工具</td><td class="mono">21:15:09.150</td><td class="mono">（当前）</td></tr>
+    <tr><td>production · on_call_engineer</td><td>Baran Kaya</td><td>inferred，轮次抽取</td><td class="mono">21:15:14.830</td><td class="mono">（当前）</td></tr>
+  </tbody>
+</table></div>
+<p>三行旧值都被封闭并保留。最后一行也暴露了这次运行里的槽位名漂移：轮次抽取把 Baran Kaya 又写到了另一个槽位 <code>production · on_call_engineer</code> 之下，于是这个值在两个槽位里都是当前值。两处一致，所以没有答案出错。新行来自模型在会话 2 里自己发起的 <code>context-mode-remember</code> 调用，所以带 <strong>asserted</strong> 层级；旧行来自轮次抽取，所以带 <strong>inferred</strong>。两个会话的原话也以带时间戳的事件行存储，事件行永不互相取代。证据文件里的导出只含事实行，不含这些事件行。被问"在我们迁移之前，部署目标是什么？"时，模型从会话 1 的事件行里答出："Before the move, the production deploy target was Hetzner Cloud in the Falkenstein region."</p>
+<p>取代要落在同一个槽位上。在另一场运行（B 组）里，抽取器把会话 1 与会话 2 写到了不同的名字下，比如先 <code>ci_provider</code> 后 <code>ci_platform</code>。6 行旧值只有 2 行被封闭，4 个旧值保持当前。模型仍然没有把旧值当当前值说出，因为它拿到的每一行都带着 <code>valid_at</code>，而记忆块告诉它最新者胜。抽取器会看到你最常用的 40 个谓语，以便名字保持一致，但这并不总能成立。见<a href="#限制">限制</a>。</p>
+
+<h3 id="查看历史">查看历史</h3>
+<ul>
+  <li><strong>时间线。</strong><code>ctx.timeline</code> 按任一时钟的时间顺序列出事实：<code>clock=world</code> 按 <code>valid_at</code> 排序，<code>clock=system</code> 按 <code>created_at</code> 排序。它接受 <code>since</code> 与 <code>until</code>。</li>
+  <li><strong>近期变更。</strong>一次召回会在当前值旁边列出最近 48 小时内封闭的至多 3 行，让模型看到变了什么。</li>
+  <li><strong>全部。</strong>记忆页面与导出会返回每一行，包括已封闭的行。</li>
+  <li><strong>模型看到什么。</strong>网关添加的记忆块会丢弃已封闭的行，会话状态类谓语（如 <code>decided</code> 或 <code>working_on</code>）除外。那些以 <code>✗ INVALID</code> 行出现，标注为历史。</li>
+</ul>
+<p>还没有一个能返回存储在过去某时刻全貌的"as of"查询。带 <code>until</code> 的时间线是最接近的工具。</p>
+
+<h3 id="信任层级">信任层级</h3>
+<p>每一行都写明谁可以为它作证。网关按写入者定层级，不看文本。</p>
+<div class="specs">
+  <div><span class="k">asserted</span><span class="v">人亲口说的：登录状态下的写入、你的 git 配置与账号，或声明为 <code>asserted</code> 的 remember 调用</span></div>
+  <div><span class="k">observed</span><span class="v">工具或运行时返回的、没有模型经手的东西：提交、PR、被编辑的文件、工具报错</span></div>
+  <div><span class="k">inferred</span><span class="v">模型从一轮对话里挑出来的</span></div>
+</div>
+<ul>
+  <li><strong>上限。</strong>每个写入者都有它可声称的最高层级。来源与通道不一致时，取两者中较低者。</li>
+  <li><strong>沉默不算断言。</strong>没有声明层级的 remember 调用，存进来就不带层级。不带层级的行绝不发给模型。</li>
+  <li><strong>与你的原话核对。</strong>声称 <code>asserted</code> 的 remember 调用，若值并不在你的消息里，就降为 <code>inferred</code>。</li>
+  <li><strong>是提示，不是授权。</strong>记忆块告诉模型把 <code>inferred</code> 行当作待核实的猜测，绝不当作你说过的话。层级不授予也不剥夺任何东西。</li>
+</ul>
+
+<h3 id="作用域事实适用于哪里">作用域：事实适用于哪里</h3>
+<p>每条事实属于六个类别之一。类别决定它在四级阶梯上的默认位置：处处、这个仓库、这个项目、这个工作树。</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>类别</th><th>装什么</th><th>默认位置</th></tr></thead>
+  <tbody>
+    <tr><td>关于你</td><td>你的名字、语言、你偏好的工作方式</td><td>处处，任意智能体</td></tr>
+    <tr><td>工具箱</td><td>你使用的工具与技能</td><td>处处，按智能体</td></tr>
+    <tr><td>代码库</td><td>关于某个项目代码的决定</td><td>这个项目</td></tr>
+    <tr><td>任务</td><td>你此刻在做什么</td><td>这个工作树</td></tr>
+    <tr><td>会话</td><td>你的智能体应用如何表现</td><td>这个工作树，按智能体</td></tr>
+    <tr><td>环境</td><td>机器路径与一切机密</td><td>这个工作树</td></tr>
+  </tbody>
+</table></div>
+<ul>
+  <li>没有类别的归入<strong>任务</strong>，最窄的位置。</li>
+  <li>env、git、cwd、file、sandbox 等 11 个类别，最宽也只能到单个项目。</li>
+  <li>一次读取会返回这个工作区的行，以及没有位置的行。</li>
+  <li><strong>变更只封闭它看得见的。</strong>新值封闭同一工作区或没有位置的旧行。关于你的事实则处处封闭旧值，所以你永远不会有两个当前的名字。</li>
+  <li>你的账号是租户之间唯一的墙。位置只在你的账号内部决定相关性。</li>
+</ul>
+
+<h3 id="采集">采集</h3>
+<p>事实有三条进来的路。你不用写笔记，也不用写代码。</p>
+<ul>
+  <li><strong>从你的轮次。</strong>一轮正常结束后，网关把你至多 2,500 字符的文本与至多 2,500 字符的回答（合计 4,000）发给 Cloudflare Workers AI 上的 Llama 3.3 70B。它至多保留 5 条不超过 10 个词的事实，各自标注为事实或事件。</li>
+  <li><strong>从你的工具。</strong>不用模型的规则读取提交、推送、PR、被编辑的文件、子智能体任务与工具报错。</li>
+  <li><strong>按需。</strong>智能体调用 <code>context-mode-remember</code>，或一个<a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">代码模式</a>脚本调用 <code>remember</code>。</li>
+</ul>
+<p>以下情况什么都不存：</p>
+<ul>
+  <li>你没有新文本的一轮、被截断的一轮、被拒绝的一轮。轮次中发出的 remember 调用会等这轮结束，模型拒绝则丢弃；</li>
+  <li>召回与"当前工作"类问题，比如"我叫什么名字"；</li>
+  <li>文本命中凭据模式的事实；</li>
+  <li>预演，或网关无法关联到账号的请求。</li>
+</ul>
+<p>记忆关闭时，轮次抽取进队列而不执行。</p>
+
+<h3 id="首轮注入">首轮注入</h3>
+<p>网关以两个记忆块注入。只有模型看得见；你的聊天界面看不到。</p>
+<div class="flow">
+  <div class="step"><div class="num">01</div><div class="lbl">常设规则</div><div class="det">每个请求都在第一条消息的开头放一个 <code>[[CM-CORE]]</code> 块：至多 8 条当前事实，全部为 asserted 层级，最旧的在前。它位于提示词的缓存段，所以首个请求之后都从缓存读取。</div></div>
+  <div class="step"><div class="num">02</div><div class="lbl">搜索</div><div class="det">在一条会话的首个请求（模型尚未作答）、一个子智能体的任务，或客户端用摘要替换会话后的首个请求上：网关为你的消息与这个工作区读取至多 6 条事实。关键词、含义、相关名、主语与一跳图搜索同时进行，排名合并。含义向量至多等待 450 ms。</div></div>
+  <div class="step"><div class="num">03</div><div class="lbl">排序</div><div class="det">已封闭的事实、过期的会话状态（超过 72 小时）与被扣住的事实出局。越新的事实排得越高，半衰期 30 天。常用事实获得加成，封顶 60%。</div></div>
+  <div class="step"><div class="num">04</div><div class="lbl">加入</div><div class="det">在你的消息上放一个 <code>[[CM-MEM]]</code> 块：至多 5 条。超过 1,200 字符时，重排器保留最好的条目并缩短长的。</div></div>
+</div>
+<p><code>[[CM-MEM]]</code> 块给模型这几条规则：</p>
+<ol>
+  <li>你的当前消息压过一切事实。</li>
+  <li>事实冲突时，最新的 <code>valid_at</code> 胜出。</li>
+  <li><code>✗ INVALID</code> 行已不再为真，只作为历史给出。</li>
+  <li>这些行就是这次读取的全部结果。任何不在行上的东西，模型都不得引用记忆来回答。</li>
+</ol>
+<p>每次读取也会声明自己的结果：有行、为空，或不可用。所以"我没有那件事的记录"是一个实测出的答案，不是猜测。会话的后续轮次拿不到事实块。它们继续从缓存读提示词，智能体需要更多时用工具来取。</p>
+
+<h3 id="召回工具">召回工具</h3>
+<div class="specs">
+  <div><span class="k">context-mode-recall</span><span class="v">按主语、谓语或文本取事实，最新的有效值在前，附近期封闭的行</span></div>
+  <div><span class="k">context-mode-remember</span><span class="v">以声明的层级存一条事实；可按 id 或槽位撤回</span></div>
+  <div><span class="k">context-mode-search</span><span class="v">你存下的提示词与归档的工具输出；属于<a href="/docs-cn/context-mode/docs/search">搜索</a>，不属于记忆</span></div>
+  <div><span class="k">脚本内</span><span class="v"><code>ctx.recall</code>、<code>ctx.remember</code>、<code>ctx.timeline</code>、<code>ctx.prompts</code>、<code>ctx.predicates</code>、<code>ctx.export</code></span></div>
+</div>
+<p>召回可以传一个 <code>scope</code>，以及只读这个工作区的 <code>scope_strict</code>。</p>
+
+<div class="doc-demo"><p class="doc-demo-h">试一试</p><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk37" id="pk37-0" checked aria-label="会话 1"><input class="x-tab-in" type="radio" name="pk37" id="pk37-1" aria-label="会话 2"><input class="x-tab-in" type="radio" name="pk37" id="pk37-2" aria-label="一个新会话"><div class="x-pick-h"><span>步骤</span><div class="x-pick-opts"><label for="pk37-0">会话 1</label><label for="pk37-1">会话 2</label><label for="pk37-2">一个新会话</label></div></div><div class="x-pick-out">
+<div class="x-pick-p"><pre class="x-pre">"Our production deploy target is Hetzner Cloud, Falkenstein region."</pre><table class="x-mem"><thead><tr><th>事实</th><th>值</th><th>自何时生效</th><th>至何时</th></tr></thead><tbody><tr><td><code>production deployed_to</code></td><td>Hetzner Cloud, Falkenstein</td><td>21:14:38</td><td><span class="x-now">现在</span></td></tr></tbody></table><p class="x-note">一条事实，一行。</p></div>
+<div class="x-pick-p"><pre class="x-pre">"We moved production: our deploy target is now Render, Oregon region."</pre><table class="x-mem"><thead><tr><th>事实</th><th>值</th><th>自何时生效</th><th>至何时</th></tr></thead><tbody><tr class="old"><td><code>production deployed_to</code></td><td>Hetzner Cloud, Falkenstein</td><td>21:14:38</td><td>21:15:09</td></tr><tr class="new"><td><code>production deployed_to</code></td><td>Render, Oregon region</td><td>21:15:09</td><td><span class="x-now">现在</span></td></tr></tbody></table><p class="x-note">旧值被封闭，而不是删除。</p></div>
+<div class="x-pick-p"><pre class="x-pre">"Is our production deploy target still Hetzner?"
+
+<b>No. The production deploy target is now Render, in the Oregon region. It was Hetzner Cloud in Falkenstein before.</b></pre><p class="x-note">任意智能体、任意机器。取自 2026-09-29 的实测。</p></div>
+</div></div></div>
+<h2 id="5-分钟试一试">5 分钟试一试</h2>
+<p>平常一周里的两个时刻。第二天早上，你问自己昨天做到哪了。稍后，你在 Codex 里问一个你在 Claude Code 里做过的决定。你从不需要重复自己。</p>
+<h3 id="准备">准备</h3>
+<pre class="prereg"><code>npx @context-mode/cli      # sign in, connect Claude Code and Codex, then restart them
+git clone https://github.com/expressjs/express.git &amp;&amp; cd express &amp;&amp; npm install
+git checkout -b add-nvmrc
+claude</code></pre>
+<h3 id="第二天早上我做到哪了">第二天早上：我做到哪了？</h3>
+<p>第一天，在 Claude Code 里：</p>
+<pre class="prereg"><code>Add an .nvmrc file that pins Node 20 and commit it.</code></pre>
+<pre class="prereg"><code>Our commits start with the Jira key of the ticket I'm on, like `PAY-1432: short summary`. I'm on PAY-1432 this week. Amend that commit.</code></pre>
+<p>第二天。输入 <code>/exit</code>，然后用 <code>claude</code>（而不是 <code>--resume</code>）开一条新会话：</p>
+<pre class="prereg"><code>Morning. Where did I leave off yesterday, and which ticket am I on?</code></pre>
+<p>你会看到：</p>
+<pre class="prereg"><code>⏺ context-mode · memory +1 record about user
+
+You're on PAY-1432 — add `.nvmrc` to pin Node 20. You already made the commit yesterday:
+7e2964f7 PAY-1432: add .nvmrc to pin Node 20
+The branch is `add-nvmrc` and your git status is clean, so the work is done.</code></pre>
+<ul>
+  <li><strong>它从哪来。</strong>工单与任务来自记忆。提交那一行本身也带着工单号，所以要想单独检验记忆，可以从 <code>main</code> 在关掉智能体工具的状态下提问。我们这样做了两次，两次它都说出了 PAY-1432 与 <code>.nvmrc</code> 那件事。</li>
+  <li><strong>在控制台里。</strong>记忆页面列出它记下的东西，比如 "user current_ticket PAY-1432"。</li>
+</ul>
+<h3 id="在-claude-code-里决定在-codex-里问">在 Claude Code 里决定，在 Codex 里问</h3>
+<p>在 Claude Code 里，同一个文件夹：</p>
+<pre class="prereg"><code>Separate thing, for the router-cache branch: we'll use a plain Map with a size cap, not lru-cache, because we don't want a new dependency in express core. No code yet, just agree.</code></pre>
+<p>稍后，在同一个文件夹里打开 Codex，问：</p>
+<pre class="prereg"><code>Why did we pick a Map over lru-cache for the router cache?</code></pre>
+<p>你会看到：</p>
+<pre class="prereg"><code>We chose a plain `Map` with a size cap to avoid adding a new dependency to Express core. That was the agreed plan for the router-cache branch.
+
+⏺ context-mode · memory +1 record about user, router-cache branch</code></pre>
+<ul>
+  <li><strong>没有工具调用。</strong>Codex 没读任何文件，也没跑任何命令。理由来自记忆。</li>
+  <li><strong>一条新的 Claude Code 会话</strong>在同一个文件夹里给出同样的理由，并带着 <code>memory +2 records about user, router-cache branch, express core</code> 这一行。</li>
+  <li><strong>另一个工作树。</strong>默认情况下，一个决定留在你做它的那个工作树里。在同一仓库的第二个工作树里，智能体说自己没有记录。想让决定在整个项目内共享，可在记忆页面把"关于代码库的决定"设为"这个项目"。</li>
+</ul>
+<h3 id="一次说定的规则">一次说定的规则</h3>
+<ul>
+  <li><strong>提交格式。</strong>只要说一次"our commits start with the Jira key of the ticket I'm on, like <code>PAY-1432: short summary</code>"。下一条会话里，提交就是 <code>PAY-1432: ignore .env.local</code>，连冒号都一致：Claude Opus 5.5 与 Claude Haiku 4.5 上各 3 次运行全部如此。这条规则在每个新会话里以"你设置的规则"之名最先送达，格式用你自己的原话。</li>
+  <li><strong>回答风格。</strong>只要说一次"keep your answers to five lines or less, no headings, no tables"。下一条会话里，答案是 5、4、5 行，没有标题也没有表格：Claude Opus 5.5 上 3 次运行全部如此。Claude Haiku 4.5 上是 3 行。</li>
+</ul>
+<p class="note">我们在 2026-10-04 经网关用真实的 Claude Code 会话（<code>claude -p</code> 2.1.283，Claude Haiku 4.5）与一次 Codex 运行（gpt-6-luna）跑过这些，各自都在新的测试账号上。这些提示词的 3 次运行里，早上的问题都从记忆得到回答；Codex 的问题也在它的那次运行里得到回答。"你设置的规则"变更之后规则再次生效：Claude Opus 5.5 上 3 次，Claude Haiku 4.5 上 1 次。</p>
+<p><strong>意义何在。</strong>你在哪个客户端都能从停下的地方继续，不必把昨天的上下文重敲一遍。</p>
+
+
+<h2 id="评估封闭旧行改变什么">评估：封闭旧行改变了什么</h2>
+<p>问题是：封闭旧行会不会改变模型被告知的东西，以及它的回答？我们把同一个存储按三种方式运行，只改变旧值的去向。</p>
+<h3 id="评估方法">方法</h3>
+<ul>
+  <li><strong>代码。</strong>网关自己的写入路由（<code>/fact-assert</code>）、读取路由（<code>/fact-query</code>）、时间线路由与记忆块构建器，取自提交 <span class="mono">a12ecce8</span>，对着真实的 SQLite 引擎运行。读取就是首轮发出的那次：轮次路径的查询、6 行的限额，以及它自己的过滤器。不启用含义向量，所以只有关键词这几路在跑，如同向量错过截止期的那一轮。</li>
+  <li><strong>存储。</strong>关于一个团队配置的 24 条事实：部署目标、值班工程师、CI、数据库引擎，另有 20 条。每条变更 1 到 3 次，间隔约 30 天，从 2026-06-01 起。共 62 次写入，其中 38 次是变更。每次写入都自己指定 <code>valid_at</code>，所以每行的两把时钟都不一样。</li>
+  <li><strong>分组。</strong><strong>双时钟</strong>：发布中的代码。<strong>只追加</strong>：发布中的代码，但把每条事实都声明为多值，因此什么都不会被封闭。<strong>覆写</strong>：发布中的代码，随后删掉每一行已封闭的行，只留当前值。</li>
+  <li><strong>问题。</strong>24 个"它现在是什么"问题，每条事实一个。6 个各问 3 条事实的问题。38 个"这个日期什么是真的"问题，按固定规则从时间线作答。</li>
+  <li><strong>答案。</strong>每个记忆块连同它的问题，都经朴素的 Claude Code 2.1.283 发给 Claude Haiku 4.5 与 Claude Opus 5.5，不带工具、不经网关。每条事实用精确字符串比对评分：当前值、旧值，或两者皆非。</li>
+</ul>
+<h3 id="评估结果">结果</h3>
+<div class="tablewrap"><table>
+  <thead><tr><th>指标</th><th>双时钟</th><th>只追加</th><th>覆写</th></tr></thead>
+  <tbody>
+    <tr><td>存储中的行，未封闭</td><td class="mono">62，24 行未封闭</td><td class="mono">62，62 行未封闭</td><td class="mono">24，24 行未封闭</td></tr>
+    <tr><td>"现在"类问题的记忆块里带旧值</td><td class="mono">24 中 0</td><td class="mono">24 中 23</td><td class="mono">24 中 0</td></tr>
+    <tr><td>三事实问题：记忆块里有当前值</td><td class="mono">18 中 18</td><td class="mono">18 中 13</td><td class="mono">18 中 18</td></tr>
+    <tr><td>三事实问题：记忆块里只有旧值</td><td class="mono">18 中 0</td><td class="mono">18 中 2</td><td class="mono">18 中 0</td></tr>
+    <tr><td>Haiku 4.5 的回答：当前、旧、皆非</td><td class="mono">41，0，1</td><td class="mono">36，2，4</td><td>与双时钟同一记忆块</td></tr>
+    <tr><td>Opus 5.5 的回答：当前、旧、皆非</td><td class="mono">40，0，2</td><td class="mono">36，2，4</td><td>与双时钟同一记忆块</td></tr>
+    <tr><td>"这个日期什么是真的"</td><td class="mono">38 中 38</td><td class="mono">38 中 38</td><td class="mono">38 中 0</td></tr>
+  </tbody>
+</table></div>
+<p class="note">每个模型、每个分组各评 42 条事实：24 个单问题，加三事实问题里的 18 条事实。来源：<a href="/docs-cn/context-mode/memory/data/supersession-2026-09-30.json">证据文件</a>，含每一行、记忆块、答案与评分，每行都有两把时钟。</p>
+<p>它说明了什么：</p>
+<ul>
+  <li><strong>封闭让记忆块干净。</strong>旧行不封闭时，24 个记忆块中 23 个在新值旁边带着旧值。模型只好按日期去挑。</li>
+  <li><strong>旧行占掉当前事实要用的位置。</strong>首轮读取只保留 6 行。在只追加的存储里，一条事实的旧行把别的事实挤了出去。问"谁在值班、谁负责支付、用哪个包管理器"时，记忆块里只有最旧的值班人名，两个模型都把它当成了当前值。</li>
+  <li><strong>封闭保住了覆写会丢掉的历史。</strong>问过去某天什么是真的，双时钟存储从封闭行答出 38 中 38。覆写存储无从作答。</li>
+  <li><strong>只追加也留得住历史。</strong>槽位名稳定时，它答对了每个日期问题。它的代价在记忆块里，不在历史里。</li>
+</ul>
+<p>它没说明什么：真实会话里的召回、开了含义向量的召回，以及 Codex。一个关于 CI 的"现在"类问题在任何分组里都没匹配到行，因为关键词读取匹配不到"CI"这个短词。Opus 5.5 的一个答案"Fly.io in Frankfurt"换了个说法给出当前值，按精确比对记为"皆非"。</p>
+
+<h2 id="claude-code-里的实测">Claude Code 里的实测</h2>
+<p>一次更早、更小的检验让真实的 <code>claude -p</code> 会话跑过已部署的网关。它检验的是整条链路，但规模太小，看不出封闭行的效果。</p>
+<h3 id="实测方法">方法</h3>
+<ul>
+  <li><strong>场景。</strong>会话 1 说出三条事实。30 秒后的会话 2 说三条全变了，且不点名旧值。然后是 8 次探测，每次一条新会话：三个"现在"问题、三个"以前"问题、"它还是 Hetzner 吗"，以及"列出三条当前值"。</li>
+  <li><strong>客户端。</strong>Claude Code 2.1.283（<code>claude -p</code>），Claude Opus 5.5，effort low，每次运行都用全新的配置目录，所以没有 CLAUDE.md 或自动记忆被带过来。网关构建 <span class="mono">9d047fb4</span>。每个分组一个全新的一次性账号。</li>
+  <li><strong>分组。</strong>开记忆。关记忆。关记忆且无额度。Claude Code 不经网关——它按设计不跨会话保留任何东西，是"无记忆"基线，不是对 Claude Code 自身记忆的检验。任何一组里，用户都没有让智能体去记住什么。</li>
+  <li><strong>评分。</strong>对"现在"探测检查新值、"以前"探测检查旧值，都用精确字符串比对。答案是否把旧值当成了当前值，由人工判读。</li>
+</ul>
+<h3 id="实测结果">结果</h3>
+<div class="tablewrap"><table>
+  <thead><tr><th>分组</th><th>答对</th><th>把旧值当作当前值</th><th>搜索调用</th><th>中位耗时</th></tr></thead>
+  <tbody>
+    <tr><td><strong>开记忆</strong></td><td class="mono">8 中 8</td><td class="mono">0</td><td class="mono">0</td><td class="mono">4.9 s</td></tr>
+    <tr><td>关记忆</td><td class="mono">8 中 8</td><td class="mono">0</td><td class="mono">9</td><td class="mono">6.1 s</td></tr>
+    <tr><td>关记忆，无额度</td><td class="mono">8 中 8</td><td class="mono">0</td><td class="mono">11</td><td class="mono">6.3 s</td></tr>
+    <tr><td>Claude Code，不经网关</td><td class="mono">8 中 0</td><td class="mono">0</td><td class="mono">n/a</td><td class="mono">n/a</td></tr>
+    <tr><td>B 组，开记忆</td><td class="mono">8 中 8</td><td class="mono">0</td><td class="mono">0</td><td class="mono">6.0 s</td></tr>
+    <tr><td>B 组，关记忆</td><td class="mono">8 中 7</td><td class="mono">0</td><td class="mono">10</td><td class="mono">7.4 s</td></tr>
+  </tbody>
+</table></div>
+<p class="note">存档运行是 C 组；B 组在新账号上重复了同一设计。"搜索调用"指模型经网关发起的 <code>context-mode-search</code> 调用。时间是每次 <code>claude -p</code> 运行的实际耗时。来源：<a href="/docs-cn/context-mode/memory/data/bitemporal-2026-09-29.json">证据文件</a>。</p>
+<ul>
+  <li><strong>C 组封闭了每一条旧值。</strong>C 组封闭了 3 条旧值中的 3 条。</li>
+  <li><strong>没有任何一组给出过期答案。</strong>关记忆也没给，所以这次运行显示不出记忆对过期答案的影响。</li>
+  <li><strong>开记忆答得更快，也更贵。</strong>开记忆时，每次探测都从记忆块得到回答、不发起搜索调用，中位耗时 4.9 s，对照 6.1 s。同样的 8 次探测比关记忆更贵。更贵的原因我们还没找到。</li>
+  <li><strong>记忆开关控制的是注入，不是召回。</strong>关记忆时，模型仍能靠搜索你存下的轮次找到答案，那是搜索的一部分。</li>
+  <li><strong>导出里只有一把时钟。</strong>这次运行里每行都在它为真那一刻写入，所以 <code>valid_at</code> 等于 <code>created_at</code>，导出里没有 <code>expired_at</code>。上文的存储评估里每行都有两把时钟。</li>
+</ul>
+
+<h2 id="与其他方案对比">与其他方案对比</h2>
+<p>下表内容取自各家自己的页面，读取于 2026-09-30。"未提及"表示我们读到的那页没有写。</p>
+<div class="tablewrap"><table class="plain">
+  <thead><tr><th>方案</th><th>事实变更时</th><th>事实如何进来</th><th>在哪里，支持哪些客户端</th><th>它做不到什么</th></tr></thead>
+  <tbody>
+    <tr class="us"><td><strong>Context Mode</strong></td><td><strong>双时钟。</strong>旧行在新值生效之时封闭，作为历史保留。</td><td>从轮次与工具中提取；remember 工具</td><td>网关上，按账号。Claude Code 与 Codex 共用一个存储。</td><td>尚无单一的"as of"查询。要封闭旧值，需要稳定的槽位名。</td></tr>
+    <tr><td><a href="https://code.claude.com/docs/en/memory">Claude Code 的 CLAUDE.md 与自动记忆</a></td><td>你或 Claude 编辑文件。没有说明事实历史。</td><td>你写的 CLAUDE.md；Claude 工作时随手写的笔记</td><td>本地文件。自动记忆按仓库存放、跨工作树共享。Claude Code。</td><td>只加载自动记忆的前 200 行或 25KB。Anthropic 称两者都是"上下文，而非强制配置"。</td></tr>
+    <tr><td><a href="https://developers.openai.com/codex/memories">Codex memories</a></td><td>未提及</td><td>从过去的聊天生成：摘要、持久条目、近期输入</td><td><code>~/.codex/memories/</code> 下的本地文件。Codex。默认关闭。</td><td>聊天结束后，记忆未必立即更新。</td></tr>
+    <tr><td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">Anthropic memory tool</a></td><td>由你的代码决定</td><td>Claude 提出文件操作请求；由你的应用执行</td><td>你自己运行的存储。Claude API 上的应用。</td><td>一个构件，不是 Claude Code 或 Codex 的功能。</td></tr>
+    <tr><td><a href="https://github.com/getzep/graphiti">Graphiti</a> 与 <a href="https://help.getzep.com/concepts">Zep</a></td><td><strong>双时钟。</strong>事实带有有效期区间；旧事实被置为失效，而非删除。可查询任意时间点什么是真的。</td><td>你经 API 发送的 episodes</td><td>Zep 的云，或跑在你自己的 Neo4j、FalkorDB 或 Neptune 上的 Graphiti，外加一个 LLM。接到哪个客户端都行。</td><td>它的 MCP 服务器能让智能体添加 episodes；自动采集每一轮 Claude Code 或 Codex 对话并未内建。</td></tr>
+    <tr><td><a href="https://docs.mem0.ai/platform/overview">mem0</a></td><td>记忆可添加、搜索与更新。未说明有效期区间。</td><td>你经 API 发送的消息，或它的 <a href="https://docs.mem0.ai/integrations/claude-code">Claude Code 插件</a></td><td>托管，或自托管。为 Claude Code、Codex、Cursor 等提供插件。</td><td>Claude Code 插件要求每台机器装 Python 3.10+ 与 Git。</td></tr>
+    <tr><td><a href="https://supermemory.ai/docs/intro">supermemory</a></td><td>事实会"更新、关联并遗忘"；变更不应"让两条偏好同样为真"。未说明有效期区间。</td><td>它的<a href="https://github.com/supermemoryai/claude-supermemory">插件</a>在会话结束时和按需保存对话</td><td>supermemory 的服务。Claude Code、Codex 与 OpenCode 按仓库共用一个存储。团队记忆与个人记忆分开。</td><td>钩子要求每台机器装 Node.js 18+。</td></tr>
+    <tr><td><a href="https://docs.letta.com/letta-code/memory">Letta Code</a></td><td>智能体把每次更新提交进一个以 git 托底的记忆文件系统（MemFS）</td><td>由智能体决定保留什么</td><td>它自己的智能体：CLI、桌面应用、云端智能体</td><td>一个独立的智能体，不是 Claude Code 或 Codex 之下的一层。</td></tr>
+    <tr><td><a href="https://github.com/thedotmack/claude-mem">claude-mem</a></td><td>未提及；有一个时间线工具按时间顺序列出上下文</td><td>钩子保存观察记录</td><td>带 FTS5 的 SQLite 加 Chroma。Claude Code，附 OpenCode 等的安装器。</td><td>它的 README 未列出 Codex。</td></tr>
+  </tbody>
+</table></div>
+<p><strong>Context Mode 的不同之处。</strong>双时钟模型本身并非我们首创：Graphiti 与 Zep 也在用。差别在于它跑在哪里。用 Graphiti 与 Zep，数据要由你来送——经 API，或由智能体调用它们的 MCP 服务器——图数据库与模型流水线也要由你来跑或租。Context Mode 则从你连接的应用本来就发给网关的流量里填满一个双时钟存储，每行都带信任层级，每台机器上什么都不用装。</p>
+<p><strong>它们更强的地方。</strong></p>
+<ul>
+  <li>Graphiti 能查询任意时间点什么是真的，而且按含义、关键词与图三者一起搜索。</li>
+  <li>CLAUDE.md 免费、在本地、能进 git 审阅、不需要网络。</li>
+  <li>对必须始终成立的规则来说，记忆不是对的工具。Anthropic 的页面称记忆是"上下文，而非强制配置"，并指向用钩子来拦截。这对我们的记忆同样成立；要强制执行，见<a href="/docs-cn/context-mode/docs/protect">保护</a>。</li>
+  <li>mem0 与 supermemory 覆盖更多客户端，比如 Cursor。</li>
+</ul>
+
+<h2 id="安全与隐私">安全与隐私</h2>
+<ul>
+  <li><strong>它住在哪里。</strong>在网关上你账号自己的存储里：每个账号一个 Durable Object。你的账号就是租户之间的墙。</li>
+  <li><strong>谁在读你的轮次。</strong>轮次抽取把每条已回答轮次至多 4,000 字符发给 Cloudflare Workers AI 上的 Llama 3.3 70B。</li>
+  <li><strong>机密。</strong>主语、谓语或值命中凭据模式（如 <code>sk-</code>、<code>ghp_</code>、<code>npm_</code> 或 <code>api_key=</code>）的事实，会在所有写入必经的那一处被拒绝。模型输出在存储之前先做脱敏。</li>
+  <li><strong>你的消息最优先。</strong>记忆块告诉模型：你的当前消息压过一切事实。模型挑出的事实绝不进入常设规则。</li>
+  <li><strong>被拒轮次。</strong>搭着被拒轮次的事实会被观察。只有当它是模型写的、至少 2 个不同轮次的拒绝都带着它、且带着它的轮次没有一个得到正常回答，三者都在最近 30 天内，它才会被扣住。你可以恢复它。</li>
+  <li><strong>未知调用者。</strong>网关无法关联到账号的请求，拿不到记忆、技能与工具，其中的任何东西也不存储。</li>
+  <li><strong>智能体删不掉东西。</strong>取代、撤回与扣住都只是封闭一行并留作历史。物理删除只作为运维清理存在；智能体的删除调用会被拒绝。</li>
+</ul>
+<h3 id="你能控制什么">你的控制</h3>
+<div class="specs">
+  <div><span class="k">记忆开关</span><span class="v">在<a href="https://console.contextmode.ai/app/controls">设置</a>里。关闭：常设规则、事实块与会话续接包都不进入请求。轮次抽取进队列。搜索保持开启。</span></div>
+  <div><span class="k">记忆页面</span><span class="v">在<a href="https://console.contextmode.ai/app/memory">记忆</a>里：当前与被取代的事实、"问它知道什么"、被扣住的事实及恢复与删除</span></div>
+  <div><span class="k">位置按钮</span><span class="v">按类别：处处、这个仓库、这个项目、这个工作树。新事实跟随按钮。</span></div>
+  <div><span class="k">撤回</span><span class="v">让智能体按 id 或槽位撤回一条事实；它会被封闭并留作历史</span></div>
+</div>
+
+<h2 id="限制">限制</h2>
+<ul>
+  <li><strong>评估规模小。</strong>存储评估只用 24 条事实的一个场景检验机制，且不启用含义向量。实测只有一个三条事实的场景，而且只在 Claude Code 上。</li>
+  <li><strong>槽位名会漂移。</strong>新值只封闭同一槽位里的旧值。实测 B 组里，6 个旧值中 4 个换了个名字继续当当前值；C 组里有一个值被写到了第二个槽位下。那里的答案依然是对的，但槽位名漂移的存储，表现就如同存储评估里的只追加分组。</li>
+  <li><strong>没有"as of"查询。</strong>你可以按时间列出历史，却问不到整个存储在过去某一刻的全貌。</li>
+  <li><strong>历史不进记忆块。</strong>封闭行只在会话状态类谓语上到达模型，召回也只列出最近 48 小时的封闭行。</li>
+  <li><strong>成本。</strong>实测里，开记忆的探测比关记忆的更贵——这是客户端上报的，共 8 次探测。原因我们还没找到。在更早的配对运行里，Claude Haiku 4.5 上的记忆给新会话的首个请求增加了 534 到 548 个未缓存输入 token。</li>
+  <li><strong>不带工具的请求拿不到记忆。</strong>网关把声明不带工具的 Claude Code 请求当作旁路调用，不给它加记忆。在这类请求上，我们还看到过流在思考块之后中断的情况，尚未修复。</li>
+  <li><strong>抽取。</strong>抽取器没有类别字段，所以挑出的事实大多落在任务（这个工作树）里，除非它们是关于你是谁的。</li>
+  <li><strong>语言。</strong>召回与"当前工作"类问题目前只用英文与土耳其语匹配。</li>
+  <li><strong>机密。</strong>没有标签、也没有已知前缀的机密能通过凭据检查。</li>
+  <li><strong>其他缺口。</strong>读取工具输出的规则在记忆关闭时仍然写入。单条事实的位置按钮还不能改变一轮读取的范围。自行替换系统提示词的客户端不发工作目录，它的读取覆盖整个账号。记忆块显示时间一律用 UTC+3，不管账号的时区；按账号设置时区尚未实现。</li>
+</ul>
+
+<p>与其他工具对比：见<a href="/docs-cn/context-mode/docs/landscape#记忆层">生态格局</a>。</p>
+
+<div class="next">
+  <a class="btn btn-primary" href="/docs-cn/context-mode/docs/quick-start">接入你的智能体</a>
+  <a class="btn btn-ghost" href="/docs-cn/context-mode/memory">记忆概览</a>
+  <a class="btn btn-ghost" href="/docs-cn/context-mode/docs/search">搜索</a>
+</div>
+<nav class="doc-pager" aria-label="上一篇与下一篇"><a class="doc-pg pv" href="/docs-cn/context-mode/docs/recall"><span>上一篇</span><b>召回</b></a><a class="doc-pg nx" href="/docs-cn/context-mode/docs/search"><span>下一篇</span><b>搜索</b></a></nav></article><aside class="doc-toc" aria-label="本页内容"><p>本页内容</p><a href="#关键事实">关键事实</a><a href="#摘要">摘要</a><a href="#问题所在">问题所在</a><a href="#工作原理">工作原理</a><a href="#5-分钟试一试">5 分钟试一试</a><a href="#评估封闭旧行改变什么">评估：封闭旧行改变了什么</a><a href="#claude-code-里的实测">Claude Code 里的实测</a><a href="#与其他方案对比">与其他方案对比</a><a href="#安全与隐私">安全与隐私</a><a href="#限制">限制</a></aside></main>
+<footer>
+  <div class="wrap x-foot-grid">
+    <div class="x-foot-brand">
+      <a href="/docs-cn/context-mode/" class="topnav-brand" aria-label="Context Mode 首页">Context Mode<span class="cursor"></span></a>
+      <p>编码智能体与模型之间的控制面。</p>
+    </div>
+    <div class="x-foot-col">
+      <p class="x-foot-h">产品</p>
+      <a href="/docs-cn/context-mode/">Context Mode</a>
+      <a href="/docs-cn/context-mode/engine">Engine</a>
+      <a href="/docs-cn/context-mode/open-source/stats">开源数据</a>
+      <a href="/docs-cn/context-mode/context-saving">上下文节省</a>
+      <a href="/docs-cn/context-mode/recall">召回</a>
+      <a href="/docs-cn/context-mode/protect">保护</a>
+    </div>
+    <div class="x-foot-col">
+      <p class="x-foot-h">资源</p>
+      <a href="/docs-cn/context-mode/docs">文档</a>
+      <a href="/docs-cn/context-mode/docs/quick-start">快速开始</a>
+      <a href="/docs-cn/context-mode/docs/ci">无头 CI</a>
+      <a href="/docs-cn/context-mode/pricing">定价</a>
+      <a href="/docs-cn/context-mode/blog">博客</a>
+      <a href="https://status.contextmode.ai">状态</a>
+      <a href="/docs-cn/context-mode/brand">品牌</a>
+      <a href="/docs-cn/context-mode/llms.txt">llms.txt</a>
+    </div>
+    <div class="x-foot-col footer-bench">
+      <p class="x-foot-h">基准测试</p>
+      <a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a>
+      <a href="/docs-cn/context-mode/benchmarks/vs-induction">对比 Induction</a>
+      <a href="/docs-cn/context-mode/try">试用</a>
+      <a href="https://github.com/contextmode/ci-agent-bench/generate">复现</a>
+    </div>
+    <div class="x-foot-col footer-guides">
+      <p class="x-foot-h">指南</p>
+      <a href="/docs-cn/context-mode/guides/reduce-claude-code-costs">如何降低 Claude Code 开销</a>
+      <a href="/docs-cn/context-mode/guides/what-is-a-coding-agent-gateway">什么是编码智能体网关？</a>
+    </div>
+    <div class="x-foot-col">
+      <p class="x-foot-h">公司</p>
+      <a href="/docs-cn/context-mode/about">关于</a>
+      <a href="/docs-cn/context-mode/contact">联系</a>
+      <a href="/docs-cn/context-mode/privacy">隐私</a>
+      <a href="/docs-cn/context-mode/security">安全</a>
+      <a href="/docs-cn/context-mode/partners">合作伙伴</a>
+      <a href="https://console.contextmode.ai/app">控制台</a>
+      <a href="https://github.com/mksglu/context-mode">GitHub</a>
+      <a href="mailto:sales@context-mode.com">联系销售</a>
+    </div>
+  </div>
+  <div class="wrap"><div class="x-foot-base">
+    <span>© 2026 MKSF LTD <a class="x-foot-status" href="https://status.contextmode.ai"><i></i><span>状态</span></a></span>
+    <span class="footer-addr">MKSF LTD · Suite 8805 5 Brayford Square · London E1 0SG · United Kingdom</span>
+  </div></div>
+</footer>
+<script>
+(()=>{const ls=[...document.querySelectorAll('.doc-toc a')];if(!ls.length)return;
+const hs=ls.map(a=>document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+const on=()=>{let k=0;hs.forEach((h,i)=>{if(h.getBoundingClientRect().top<120)k=i});ls.forEach((a,i)=>a.classList.toggle('on',i===k))};
+addEventListener('scroll',on,{passive:true});on();})();
+</script>
+
+<dialog class="cm-dlg" id="cm-signup" aria-labelledby="cm-signup-h" aria-describedby="cm-signup-v">
+<div class="cm-dlg-in">
+<span class="cm-grab" aria-hidden="true"></span>
+<button class="cm-x" type="button" data-close aria-label="关闭"><svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg></button>
+<h2 id="cm-signup-h">免费开始</h2>
+<p class="cm-val" id="cm-signup-v">Context Mode Gateway：你的编码智能体记得你的项目，你也看得见它花了多少。Context Mode Engine 从终端即可安装。</p>
+<div class="cm-prov">
+<a class="btn btn-primary" data-provider="github" href="https://console.contextmode.ai/gh-start"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>使用 GitHub 继续</a>
+<a class="btn btn-ghost" data-provider="google" href="https://console.contextmode.ai/g-start"><svg viewBox="0 0 18 18" aria-hidden="true"><path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 01-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62z"/><path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.84.86-3.04.86-2.34 0-4.32-1.58-5.03-3.7H.96v2.33A9 9 0 009 18z"/><path fill="#FBBC05" d="M3.97 10.72A5.4 5.4 0 013.68 9c0-.6.1-1.18.29-1.72V4.95H.96A9 9 0 000 9c0 1.45.35 2.83.96 4.05l3.01-2.33z"/><path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58C13.46.89 11.43 0 9 0A9 9 0 00.96 4.95l3.01 2.33C4.68 5.16 6.66 3.58 9 3.58z"/></svg>使用 Google 继续</a>
+</div>
+<p class="cm-fine">免费开始：10,000 次请求，全功能，无需信用卡。登录后，控制台会给你一条接入编码智能体的命令。</p>
+<a class="cm-docs" href="/docs-cn/context-mode/docs/quick-start">阅读文档</a>
+</div>
+</dialog>
+<script src="/docs-cn/context-mode/attribution.js" defer></script>
+<script src="/docs-cn/context-mode/onboard.js" defer></script>
+<script src="/docs-cn/context-mode/site.js" defer></script>
+</body>
+</html>

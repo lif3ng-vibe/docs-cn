@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="is-agentic-site-type" content="content">
+<title>自托管 Durable Objects：celld、workerd、Rivet、Cloudflare</title>
+<meta name="description" content="同一个网关跑在 celld、workerd 集群、Rivet 加 OpenOrange 和 Cloudflare 上，12 月 8 日用新版本重跑一遍。质量不相上下，速度各有高低。">
+<link rel="canonical" href="https://contextmode.ai/blog/four-ways-to-self-host-durable-objects">
+<link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/blog/four-ways-to-self-host-durable-objects.md" title="Self-hosting Durable Objects: celld, workerd, Rivet, Cloudflare (Markdown)">
+<link rel="describedby" href="/docs-cn/context-mode/llms.txt">
+<link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Context Mode">
+<meta property="og:title" content="自托管 Durable Objects：celld、workerd、Rivet、Cloudflare">
+<meta property="og:description" content="同一个网关跑在 celld、workerd 集群、Rivet 加 OpenOrange 和 Cloudflare 上，12 月 8 日用新版本重跑一遍。质量不相上下，速度各有高低。">
+<meta property="og:url" content="https://contextmode.ai/blog/four-ways-to-self-host-durable-objects">
+<meta property="og:image" content="https://contextmode.ai/og/pages/blog-four-ways-to-self-host-durable-objects.png">
+<meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/blog-four-ways-to-self-host-durable-objects.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="工程 · 自托管：自托管 Durable Objects 的四种方式，全部实测。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-04">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@contextmode">
+<meta name="twitter:title" content="自托管 Durable Objects：celld、workerd、Rivet、Cloudflare">
+<meta name="twitter:description" content="同一个网关跑在 celld、workerd 集群、Rivet 加 OpenOrange 和 Cloudflare 上，12 月 8 日用新版本重跑一遍。质量不相上下，速度各有高低。">
+<meta name="twitter:image" content="https://contextmode.ai/og/pages/blog-four-ways-to-self-host-durable-objects.png">
+<meta name="twitter:image:alt" content="工程 · 自托管：自托管 Durable Objects 的四种方式，全部实测。">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"BlogPosting","@id":"https://contextmode.ai/blog/four-ways-to-self-host-durable-objects#article","headline":"Self-hosting Durable Objects: celld, workerd, Rivet, Cloudflare","description":"The same gateway on celld, a workerd cluster, Rivet with OpenOrange and Cloudflare, rerun on Dec 8 on new versions. Same quality, different speed.","url":"https://contextmode.ai/blog/four-ways-to-self-host-durable-objects","mainEntityOfPage":"https://contextmode.ai/blog/four-ways-to-self-host-durable-objects","inLanguage":"en","image":"https://contextmode.ai/og/pages/blog-four-ways-to-self-host-durable-objects.png","author":{"@id":"https://contextmode.ai/#organization"},"publisher":{"@id":"https://contextmode.ai/#organization"},"isPartOf":{"@id":"https://contextmode.ai/#website"},"datePublished":"2026-12-04"}]}</script>
+<link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
+<link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/docs-cn/context-mode/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/docs-cn/context-mode/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/docs-cn/context-mode/site.webmanifest">
+<meta name="theme-color" content="#1a56db">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=IBM+Plex+Sans:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/docs-cn/context-mode/styles/brand.css?v=4c5430e4dd62a1ad">
+<link rel="stylesheet" href="/docs-cn/context-mode/styles/docs.css?v=4c5430e4dd62a1ad">
+</head>
+<body>
+<nav class="topnav">
+  <div class="wrap topnav-inner">
+    <a href="/docs-cn/context-mode/" class="topnav-brand" aria-label="Context Mode 首页">Context Mode<span class="cursor"></span></a>
+    <div class="topnav-menu">
+      <div class="dropdown">
+        <button class="topnav-item" aria-haspopup="true" aria-expanded="false">产品 <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        <div class="dropdown-menu products-menu">
+          <div class="pm-col">
+            <div class="dropdown-label">节省</div>
+            <a href="/docs-cn/context-mode/context-saving" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 4h10M3 8h6M3 12h3"/></svg></span><span><div class="dropdown-item-title">上下文节省</div><div class="dropdown-item-desc">工具输出在模型读取之前先行折叠</div></span></a>
+            <a href="/docs-cn/context-mode/code-mode" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 4L2 8l4 4M10 4l4 4-4 4"/></svg></span><span><div class="dropdown-item-title">代码模式</div><div class="dropdown-item-desc">由脚本读取数据，只有答案回到上下文</div></span></a>
+            <a href="/docs-cn/context-mode/active-context" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M9 3v10"/></svg></span><span><div class="dropdown-item-title">活动上下文</div><div class="dropdown-item-desc">每条线程 200K、500K 或 1M 历史</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">记忆</div>
+            <a href="/docs-cn/context-mode/recall" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 3v5l3 2"/><circle cx="8" cy="8" r="6"/></svg></span><span><div class="dropdown-item-title">召回</div><div class="dropdown-item-desc">保留每一步的长会话</div></span></a>
+            <a href="/docs-cn/context-mode/memory" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><ellipse cx="8" cy="4" rx="5" ry="2"/><path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/></svg></span><span><div class="dropdown-item-title">记忆</div><div class="dropdown-item-desc">智能体学到的事实，以双时钟保管</div></span></a>
+            <a href="/docs-cn/context-mode/skills" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2l1.8 3.7 4 .6-2.9 2.8.7 4L8 11.2 4.4 13.1l.7-4L2.2 6.3l4-.6z"/></svg></span><span><div class="dropdown-item-title">技能</div><div class="dropdown-item-desc">合适的技能，在任务需要时加载</div></span></a>
+            <a href="/docs-cn/context-mode/search" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg></span><span><div class="dropdown-item-title">搜索</div><div class="dropdown-item-desc">每条提示、命令与输出，皆可检索</div></span></a>
+            <a href="/docs-cn/context-mode/session-resume" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="3" width="8" height="6" rx="1"/><rect x="6.5" y="7" width="8" height="6" rx="1"/></svg></span><span><div class="dropdown-item-title">会话续接</div><div class="dropdown-item-desc">从停下的地方继续，换一台机器也行</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">控制</div>
+            <a href="/docs-cn/context-mode/protect" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1.8l5 2v4c0 3-2.2 5.3-5 6.4C5.2 13.1 3 10.8 3 7.8v-4z"/></svg></span><span><div class="dropdown-item-title">保护</div><div class="dropdown-item-desc">约束智能体可读、可运行、可访问的规则</div></span></a>
+            <a href="/docs-cn/context-mode/instructions" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/></svg></span><span><div class="dropdown-item-title">指令</div><div class="dropdown-item-desc">一次写定的常设指令</div></span></a>
+          </div>
+          <div class="pm-col pm-side">
+            <a href="/docs-cn/context-mode/" class="dropdown-item pm-product"><span><div class="dropdown-item-title">Context Mode Gateway</div><div class="dropdown-item-desc">编码智能体与模型<span class="badge-mini">平台</span>之间的统一端点</div></span></a>
+            <div class="dropdown-label">更多产品</div>
+            <a href="/docs-cn/context-mode/engine" class="dropdown-item"><span><div class="dropdown-item-title">Context Mode Engine</div><div class="dropdown-item-desc">免费插件：在你机器上的沙箱与索引，支持十一个编码智能体</div></span></a>
+          </div>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="topnav-item" aria-haspopup="true" aria-expanded="false">解决方案 <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        <div class="dropdown-menu solutions-menu">
+          <div class="pm-col">
+            <div class="dropdown-label">按目标</div>
+            <a href="/docs-cn/context-mode/solutions/cut-agent-spend" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2v12M11 4.5H6.5a2 2 0 000 4h3a2 2 0 010 4H5"/></svg></span><span><div class="dropdown-item-title">削减智能体开销</div><div class="dropdown-item-desc">一次会话的 token 去向</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/secure-coding-agents" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1.8l5 2v4c0 3-2.2 5.3-5 6.4C5.2 13.1 3 10.8 3 7.8v-4z"/><path d="M6 8l1.5 1.5L10.5 6.5"/></svg></span><span><div class="dropdown-item-title">智能体防护栏</div><div class="dropdown-item-desc">在风险调用运行之前将其拦下的规则</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/long-sessions" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 4.5V8l2.5 1.5"/><circle cx="8" cy="8" r="6"/></svg></span><span><div class="dropdown-item-title">长会话</div><div class="dropdown-item-desc">一整天装进一条会话</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/shared-context" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="5.5" cy="8" r="3.5"/><circle cx="10.5" cy="8" r="3.5"/></svg></span><span><div class="dropdown-item-title">共享上下文</div><div class="dropdown-item-desc">你自己的记忆，在每条会话、每台机器上都在</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/team-standards" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 4h10M3 8h10M3 12h6"/><path d="M11 11.5l1.2 1.2L14.5 10"/></svg></span><span><div class="dropdown-item-title">团队规范</div><div class="dropdown-item-desc">团队保护规则。技能仍归各开发者自有</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/agent-visibility" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/></svg></span><span><div class="dropdown-item-title">智能体可见性</div><div class="dropdown-item-desc">智能体运行了什么、拦下了什么、花了多少</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/ci" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 4.5l3 3.5-3 3.5M8 12h5"/></svg></span><span><div class="dropdown-item-title">无头 CI</div><div class="dropdown-item-desc">你的智能体进 CI，只要两行环境变量</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">按团队</div>
+            <a href="/docs-cn/context-mode/solutions/developers" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 4L2 8l4 4M10 4l4 4-4 4"/></svg></span><span><div class="dropdown-item-title">开发者</div><div class="dropdown-item-desc">记得你项目的智能体</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/startups" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 13.5l4-5 3 3 4-7"/><path d="M10.5 4.5h3v3"/></svg></span><span><div class="dropdown-item-title">创业团队</div><div class="dropdown-item-desc">一张账单，一套策略</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/platform-teams" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2l6 3-6 3-6-3z"/><path d="M2 8l6 3 6-3M2 11l6 3 6-3"/></svg></span><span><div class="dropdown-item-title">平台团队</div><div class="dropdown-item-desc">每台机器一条命令，用脚本核验</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/security-teams" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2"/></svg></span><span><div class="dropdown-item-title">安全团队</div><div class="dropdown-item-desc">网关上的一条智能体策略，附审计日志</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/engineering-leaders" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 13.5h11"/><path d="M4.5 11V8M8 11V4.5M11.5 11V6.5"/></svg></span><span><div class="dropdown-item-title">工程负责人</div><div class="dropdown-item-desc">看见并掌控全团队的智能体开销</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/enterprise" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="2.5" width="10" height="11.5" rx="1"/><path d="M6 5.5h1M9 5.5h1M6 8.5h1M9 8.5h1M7 14v-2.5h2V14"/></svg></span><span><div class="dropdown-item-title">大型团队</div><div class="dropdown-item-desc">Standard 之上的年度合约</div></span></a>
+          </div>
+          <div class="sm-feat">
+            <a href="/docs-cn/context-mode/protect" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1.8l5 2v4c0 3-2.2 5.3-5 6.4C5.2 13.1 3 10.8 3 7.8v-4z"/></svg></span><span><div class="dropdown-item-title">团队版保护</div><div class="dropdown-item-desc">每个智能体同一套策略</div></span></a>
+            <span class="sm-links"><a href="/docs-cn/context-mode/use-cases" class="sm-all">浏览 18 个用例 <span aria-hidden="true">→</span></a><a href="/docs-cn/context-mode/solutions" class="sm-all">全部解决方案 <span aria-hidden="true">→</span></a></span>
+          </div>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="topnav-item" aria-haspopup="true" aria-expanded="false">资源 <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        <div class="dropdown-menu resources-menu">
+          <div class="pm-col">
+            <div class="dropdown-label">学习</div>
+            <a href="/docs-cn/context-mode/docs/quick-start" class="dropdown-item"><span><div class="dropdown-item-title">快速开始</div><div class="dropdown-item-desc">一条命令接好你的智能体</div></span></a>
+            <a href="/docs-cn/context-mode/docs/cli" class="dropdown-item"><span><div class="dropdown-item-title">CLI</div><div class="dropdown-item-desc">每条命令及其写入内容</div></span></a>
+            <a href="/docs-cn/context-mode/use-cases" class="dropdown-item"><span><div class="dropdown-item-title">用例</div><div class="dropdown-item-desc">每页一个智能体问题，附解法</div></span></a>
+            <a href="/docs-cn/context-mode/blog" class="dropdown-item"><span><div class="dropdown-item-title">博客</div><div class="dropdown-item-desc">Context Mode 如何构建，改了什么</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">实证</div>
+            <a href="/docs-cn/context-mode/docs/benchmarks" class="dropdown-item"><span><div class="dropdown-item-title">基准测试</div><div class="dropdown-item-desc">与 Claude Code 直连的配对运行对比</div></span></a>
+            <a href="/docs-cn/context-mode/docs/how-saving-works" class="dropdown-item"><span><div class="dropdown-item-title">节省原理</div><div class="dropdown-item-desc">token 去了哪里，Context Mode 折叠了什么</div></span></a>
+            <a href="/docs-cn/context-mode/docs/landscape" class="dropdown-item"><span><div class="dropdown-item-title">生态格局</div><div class="dropdown-item-desc">网关与智能体防火墙格局中的 Context Mode</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">社区</div>
+            <a href="https://github.com/mksglu/context-mode" class="dropdown-item"><span><div class="dropdown-item-title">GitHub</div><div class="dropdown-item-desc">Context Mode Engine、issue 与发布</div></span></a>
+            <a href="mailto:sales@context-mode.com" class="dropdown-item"><span><div class="dropdown-item-title">联系销售</div><div class="dropdown-item-desc">sales@context-mode.com</div></span></a>
+            <a href="/docs-cn/context-mode/partners" class="dropdown-item"><span><div class="dropdown-item-title">合作伙伴计划</div><div class="dropdown-item-desc">向团队销售 Context Mode，按单分成</div></span></a>
+            <a href="/docs-cn/context-mode/llms.txt" class="dropdown-item"><span><div class="dropdown-item-title">llms.txt</div><div class="dropdown-item-desc">每页皆有 Markdown 版，供 AI 智能体使用</div></span></a>
+            <a href="https://status.contextmode.ai" class="dropdown-item"><span><div class="dropdown-item-title">状态</div><div class="dropdown-item-desc">每个组件的实时在线率</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">开源</div>
+            <a href="/docs-cn/context-mode/open-source/resources" class="dropdown-item"><span><div class="dropdown-item-title">免费插件资源</div><div class="dropdown-item-desc">指南、数据、源码与 Discord</div></span></a>
+            <a href="/docs-cn/context-mode/use-cases#open-source" class="dropdown-item"><span><div class="dropdown-item-title">免费插件用例</div><div class="dropdown-item-desc">测试日志、issue 分诊、文档调研</div></span></a>
+            <a href="/docs-cn/context-mode/engine" class="dropdown-item"><span><div class="dropdown-item-title">免费插件</div><div class="dropdown-item-desc">跑在你的智能体里、你的机器上</div></span></a>
+          </div>
+        </div>
+      </div>
+      <a href="/docs-cn/context-mode/engine" class="topnav-item">开源</a>
+      <a href="/docs-cn/context-mode/docs" class="topnav-item">文档</a>
+      <a href="/docs-cn/context-mode/pricing" class="topnav-item">定价</a>
+    </div>
+    <div class="topnav-cta">
+      <a href="https://console.contextmode.ai/app" class="btn btn-ghost">登录</a>
+      <a href="https://console.contextmode.ai/login" class="btn btn-primary" data-cta="nav">免费开始</a>
+    </div>
+    <details class="topnav-mob">
+      <summary aria-label="菜单"><svg class="i-menu" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14"/></svg><svg class="i-close" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg></summary>
+      <div class="topnav-mob-panel">
+        <div class="mob-cta"><a href="https://console.contextmode.ai/app">登录</a><a class="pri" href="https://console.contextmode.ai/login" data-cta="nav-mobile">免费开始</a></div>
+        <details class="mob-acc">
+          <summary>产品 <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></summary>
+          <p class="mob-h">节省</p>
+          <a href="/docs-cn/context-mode/context-saving">上下文节省</a>
+          <a href="/docs-cn/context-mode/code-mode">代码模式</a>
+          <a href="/docs-cn/context-mode/active-context">活动上下文</a>
+          <p class="mob-h">记忆</p>
+          <a href="/docs-cn/context-mode/recall">召回</a>
+          <a href="/docs-cn/context-mode/memory">记忆</a>
+          <a href="/docs-cn/context-mode/skills">技能</a>
+          <a href="/docs-cn/context-mode/search">搜索</a>
+          <a href="/docs-cn/context-mode/session-resume">会话续接</a>
+          <p class="mob-h">控制</p>
+          <a href="/docs-cn/context-mode/protect">保护</a>
+          <a href="/docs-cn/context-mode/instructions">指令</a>
+          <p class="mob-h">产品</p>
+          <a href="/docs-cn/context-mode/">Context Mode</a>
+          <a href="/docs-cn/context-mode/engine">Context Mode Engine</a>
+        </details>
+        <details class="mob-acc">
+          <summary>解决方案 <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></summary>
+          <p class="mob-h">按目标</p>
+          <a href="/docs-cn/context-mode/solutions/cut-agent-spend">削减智能体开销</a>
+          <a href="/docs-cn/context-mode/solutions/secure-coding-agents">智能体防护栏</a>
+          <a href="/docs-cn/context-mode/solutions/long-sessions">长会话</a>
+          <a href="/docs-cn/context-mode/solutions/shared-context">共享上下文</a>
+          <a href="/docs-cn/context-mode/solutions/team-standards">团队规范</a>
+          <a href="/docs-cn/context-mode/solutions/agent-visibility">智能体可见性</a>
+          <a href="/docs-cn/context-mode/solutions/ci">无头 CI</a>
+          <p class="mob-h">按团队</p>
+          <a href="/docs-cn/context-mode/solutions/developers">开发者</a>
+          <a href="/docs-cn/context-mode/solutions/startups">创业团队</a>
+          <a href="/docs-cn/context-mode/solutions/platform-teams">平台团队</a>
+          <a href="/docs-cn/context-mode/solutions/security-teams">安全团队</a>
+          <a href="/docs-cn/context-mode/solutions/engineering-leaders">工程负责人</a>
+          <a href="/docs-cn/context-mode/solutions/enterprise">大型团队</a>
+          <a href="/docs-cn/context-mode/use-cases">浏览 18 个用例</a>
+          <a href="/docs-cn/context-mode/solutions">全部解决方案</a>
+        </details>
+        <details class="mob-acc">
+          <summary>资源 <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></summary>
+          <a href="/docs-cn/context-mode/docs/quick-start">快速开始</a>
+          <a href="/docs-cn/context-mode/docs/cli">CLI</a>
+          <a href="/docs-cn/context-mode/use-cases">用例</a>
+          <a href="/docs-cn/context-mode/blog">博客</a>
+          <a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a>
+          <a href="/docs-cn/context-mode/docs/how-saving-works">节省原理</a>
+          <a href="/docs-cn/context-mode/docs/landscape">生态格局</a>
+          <a href="https://github.com/mksglu/context-mode">GitHub</a>
+          <a href="mailto:sales@context-mode.com">联系销售</a>
+          <a href="/docs-cn/context-mode/partners">合作伙伴计划</a>
+          <a href="/docs-cn/context-mode/llms.txt">llms.txt</a>
+          <a href="https://status.contextmode.ai">状态</a>
+        </details>
+        <a href="/docs-cn/context-mode/engine">开源</a>
+        <a href="/docs-cn/context-mode/docs">文档</a>
+        <a href="/docs-cn/context-mode/pricing">定价</a>
+      </div>
+    </details>
+  </div>
+</nav>
+<main class="wrap blog-main"><article class="doc blog"><h1>自托管 Durable Objects：celld、workerd、Rivet、Cloudflare</h1>
+<p class="blog-meta"><time datetime="2026-12-04">December 4, 2026</time><span class="blog-tag">工程</span><span>阅读约 28 分钟</span></p>
+<p class="x-note"><a href="/docs-cn/context-mode/pricing">套餐已于 2026-11-24 调整，最新套餐见 /pricing。</a></p>
+<p class="x-note"><a href="#2026-年-12-月更新各团队都发了修复于是我们又跑了一遍">2026-12-08 更新：本文发布后，workerd 和 Rivet 都推出了修复。我们把三个系统在各自最新版本上重跑了一遍，请先读更新部分。</a></p>
+<p class="lede answer">我们把同一个 Context Mode 网关跑在四个平台上：celld、workerd 集群、Rivet 加 OpenOrange，以及我们的 Cloudflare 生产部署。四者质量没有差别：在计入的会话里，Claude 在 celld 和 workerd 上通过 13/13，在 Rivet 上 13/14，在 Cloudflare 上 14/14。但速度和运维并不一样。在空闲的测试机上，celld 写入最快（中位数 5.59 ms），每秒吞吐 2,197 个请求；workerd 读取最快（1.55 ms），但负载下会丢掉约一半新租户；Rivet 抗崩溃最好（故障仅 35 秒），却慢了 3 到 5 倍。我们还无法告诉你该选哪个。文末我们向 celld、workerd 和 Rivet 团队请教：我们该选谁，我们又错在哪里。</p>
+
+<h2 id="2026-年-12-月更新各团队都发了修复于是我们又跑了一遍">2026 年 12 月更新：各团队都发了修复，于是我们又跑了一遍</h2>
+<p>感谢 workerd 团队和 Rivet 团队。两家都读了本文的第一版，并在几天之内针对我们发现的问题推出了修复。Rivet 团队还公布了一套参考配置和他们自己的重跑结果。于是我们把整套测试在每 个系统的最新版本上重新跑了一遍。12 月 4 日的原始结果原样保留在下方，作为历史记录。</p>
+<p><strong>时间线</strong></p>
+<ul>
+  <li><strong>12 月 4 日：</strong>我们发布第一版基准测试。celld 0.6.3、workerd 1.20261202.1、Rivet Engine 3.1.2 加 OpenOrange 1.0.8。</li>
+  <li><strong>12 月 7 日，workerd：</strong>release 1.20261207.1 包含 commit 8ecd6d36，即 <a href="https://github.com/cloudflare/workerd/issues/8275">#8275</a> 的修复，也就是我们撞上的那个大事务 bug。该 issue 在 GitHub 上尚未关闭。</li>
+  <li><strong>12 月 5 日至 8 日，Rivet：</strong>12 月 5 日发布 OpenOrange 1.0.9-rc.1，12 月 7 日发布 1.0.9-rc.2 加 Engine 3.1.3-rc.1。两者合计新增了用于安全重启的 readiness 路由、让 Worker fetch 走 HTTPS 代理，并加快了 Durable Objects。12 月 8 日，Rivet 团队还公布了运行我们网关的<a href="https://github.com/eersnington/context-mode-self-host">一套参考配置</a>，附他们自己的数据。</li>
+  <li><strong>celld：</strong>自 10 月的 0.6.3 之后没有新版本，所以仍旧跑 0.6.3。</li>
+  <li><strong>12 月 8 日：</strong>我们用同一个网关构建、同一套脚本和同一台机器重跑了全部测试。结果如下。</li>
+</ul>
+<p><strong>我们的配置对照 Rivet 团队的参考配置。</strong>能照搬的我们都照搬了；没照搬的地方，表里写了原因。</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>部分</th><th>Rivet 团队参考配置</th><th>我们 12 月 8 日的跑法</th></tr></thead>
+  <tbody>
+    <tr><td>引擎与存储</td><td>3 个引擎，Engine 3.1.3-rc.1，RustFS 1.0.7 中的 versioned bucket</td><td>相同</td></tr>
+    <tr><td>节点</td><td>2 个节点运行 <code>orange serve</code>，OpenOrange 1.0.9-rc.2</td><td>相同</td></tr>
+    <tr><td>引擎负载均衡</td><td>haproxy，每秒一次 <code>GET /ready</code></td><td>相同的 haproxy 配置</td></tr>
+    <tr><td>Pool</td><td>在节点启动之前创建</td><td>相同</td></tr>
+    <tr><td>节点失联阈值</td><td>他们的 AGENTS.md 写的是 10 秒；其引擎文件保留默认值 40 秒</td><td>10 秒，遵照他们的 AGENTS.md</td></tr>
+    <tr><td>应用负载均衡</td><td>haproxy 检查 <code>/cdn-cgi/orange/ready</code>，只在请求没能发出时重试</td><td>我们的测试客户端直连两个节点，三个系统一律如此。重启测试检查同一条 ready 路由。</td></tr>
+    <tr><td>引擎磁盘限额</td><td>无</td><td>1 GiB 日志分片、256 MiB 磁盘缓存。引擎要求磁盘保留 10% 空闲，而我们的共享磁盘已用 90%，不设限额就起不来。</td></tr>
+    <tr><td>运行方式</td><td>Docker Compose，Node.js 22</td><td>气隙网络里的裸进程，Node.js 24，与另外两个系统一致</td></tr>
+    <tr><td>应用</td><td>一个小的示例 Worker</td><td>真实的 Context Mode 网关</td></tr>
+    <tr><td>机器</td><td>专用的 8 vCPU VM，无其他负载</td><td>我们共享的 8 vCPU 机器，上面跑着别的任务</td></tr>
+  </tbody>
+</table></div>
+<p>现在每个测试步骤都要等共享机器空闲满 30 秒。哪一步中途机器忙起来了，我们就重跑一次，并且把每次尝试都展示出来。我们移除了自己给 OpenOrange 打的 2 行 egress 补丁。</p>
+<p><strong>表 U1。</strong>12 月 4 日与 12 月 8 日对比。延迟来自空闲机器，每格 3,000 个请求；其余各行取最好的一次尝试。</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>指标（12 月 4 日 → 12 月 8 日）</th><th>celld 0.6.3</th><th>workerd 1.20261207.1</th><th>OpenOrange 1.0.9-rc.2 + Engine 3.1.3-rc.1</th></tr></thead>
+  <tbody>
+    <tr><td>DO 读，中位数 ms</td><td>2.15 → 1.92</td><td>1.55 → 1.47</td><td>7.15 → 6.25</td></tr>
+    <tr><td>DO 写，中位数 ms</td><td>5.59 → 5.21</td><td>9.54 → 8.86</td><td>18.57 → 12.50</td></tr>
+    <tr><td>吞吐，10 客户端、30 秒，请求/秒</td><td>2,197 → 1,728（3 次：253、170、1,728）</td><td>1,458 → 1,525</td><td>462 → 510</td></tr>
+    <tr><td>并行创建 1,000 个新租户</td><td>取决于主机负载（2 次分别为 0% 和 69%）</td><td>48.5% → 100%（1,000/1,000）</td><td>我们的配置下 96.9% → 13.3%，参考配置下 85.0%（见下文）</td></tr>
+    <tr><td>kill -9 之后丢失的已确认写入</td><td>0 → 0</td><td>0 → 0</td><td>0 → 0</td></tr>
+    <tr><td>kill -9 之后的中断时长，秒</td><td>74.3 → 63.6</td><td>62.9 → 1.1</td><td>34.9 → 34.2</td></tr>
+    <tr><td>滚动重启期间的错误率</td><td>0% → 0.16%（248,261 中 389）</td><td>0% → 0%（240,870 中 0）</td><td>14.3% → 0.26%（55,071 中 143）</td></tr>
+
+    <tr><td>Claude 会话通过（不含作废）</td><td>13/13 → 13/14</td><td>13/13 → 13/14</td><td>13/14 → 14/14</td></tr>
+  </tbody>
+</table></div>
+<figure class="shot"><a href="/docs-cn/context-mode/benchmarks/selfhost/fig8-dec8-old-vs-new.webp"><img src="/docs-cn/context-mode/benchmarks/selfhost/fig8-dec8-old-vs-new.webp" width="1950" height="546" loading="lazy" decoding="async" alt="三张图对比 12 月 4 日与 12 月 8 日：各系统吞吐、200/400/1000 规模下新租户创建占比，以及滚动重启错误率——Rivet/OpenOrange 从 14.27% 降到 0.26%"></a><figcaption>图 U1。12 月 4 日（灰色或虚线）与 12 月 8 日。规模一行显示每个量级下最好的一次尝试。</figcaption></figure>
+<figure class="shot"><a href="/docs-cn/context-mode/benchmarks/selfhost/fig7-dec8-latency-cdf.webp"><img src="/docs-cn/context-mode/benchmarks/selfhost/fig7-dec8-latency-cdf.webp" width="1950" height="546" loading="lazy" decoding="async" alt="对数坐标下的延迟分布，覆盖 version、DO 读和 DO 写；12 月 8 日的实线位于 12 月 4 日虚线之上或左侧，OpenOrange 写入的位移最大"></a><figcaption>图 U2。空闲机器上的延迟，2 个客户端，每个系统和测试 3 x 1,000 个请求。实线为 12 月 8 日，虚线为 12 月 4 日。</figcaption></figure>
+<p><strong>我们的发现</strong></p>
+<ul>
+  <li><strong>workerd #8275 在 1.20261207.1 中已修复。</strong>我们跑了 issue 自带的测试：一个事务写入 40 MB，再来两个小插入，然后再来一次 40 MB。在 1.20261202.1 上，第二个大事务返回 “internal error”，日志里出现了 4 次 “capture lost”；在 1.20261207.1 上每一步都正常，日志里再无 “capture lost”。经由网关，workerd 在 26.5 秒内创建了 1,000/1,000 个新租户，任何一次运行都没有再出现 “capture lost”。它第一次规模尝试只到 332/1,000，原因是共享机器的一次负载尖峰让两个节点都退出了集群（租约续期超时）——那是另一个问题。kill -9 之后的中断时长从 63 秒降到 1.1 秒。</li>
+  <li><strong>Rivet / OpenOrange 的重启问题已修复。</strong>有了 readiness 路由，滚动重启期间的错误率从 14.3% 降到 0.26%。写入也变快了：中位数从 18.6 ms 降到 12.5 ms。</li>
+  <li><strong>我们的 egress 补丁不再需要。</strong>原版 OpenOrange 1.0.9-rc.2 把 Claude 运行中的全部 60 次模型调用都送进了 egress 代理，Claude 通过了 14/14。对气隙网络出向流量的抓包显示共 62 次连接尝试，全部指向 egress 代理；仅有的其他数据包是节点重启时对网络自身私有地址的 26 次反向 DNS 查询，都被防火墙丢弃了。</li>
+  <li><strong>OpenOrange 的规模表现在我们机器上更差了。</strong>1,000 个新租户只创建了 54 个，再试 133 个（12 月 4 日：969）。两次尝试里引擎都自我隔离了，因为租约续期在等对象存储，而机器负载升到了 50 左右。</li>
+  <li><strong>我们核查过是不是我们的配置造成的。</strong>我们改用 Rivet 团队的引擎设置（40 秒节点失联阈值）和他们放在节点前面的 haproxy 文件重跑了规模测试，只保留了磁盘限额——因为没有它引擎起不来。结果 7.6 秒创建了 200/200，16.8 秒创建 400/400，随后 1,000 个里只成 371 和 850 个。引擎还是同样地自我隔离。所以节点失联阈值和负载均衡解释不了它。剩下的嫌疑是共享机器（负载升到 33，空闲内存约 3 GB）、磁盘限额、跟繁忙磁盘挤在一起的单个 RustFS 存储，以及更大的网关应用。在带他们示例 Worker 的专用 VM 上，Rivet 团队测到了 34.5 秒创建 1,000/1,000。我们认为那才是空闲机器的公平画像，只是我们在自己的机器上复现不出来。</li>
+  <li><strong>celld 还是同一个版本。</strong>空闲机器上的延迟与 12 月 4 日相差不到 10%。它的带载结果跟着机器负载走：三次运行的吞吐分别为 253、170 和 1,728 请求/秒，其中一个节点多次自我关停以求安全。它没有丢任何已确认的写入。</li>
+  <li><strong>质量依旧没差别。</strong>Claude 各家通过 13 或 14/14；未通过的是 celld 和 workerd 上最难任务的那一个会话。</li>
+</ul>
+<p><strong>这一轮过后我们的立场。</strong>12 月 4 日我们还说不出该选谁。今天，workerd 是我们机器上唯一在至少一次尝试中通过全部规模、崩溃与重启测试的系统。OpenOrange 修好了重启和 egress，它的规模结果在下结论之前需要一台空闲的专用机器，而 Rivet 团队在那样的机器上自己跑出的结果是好兆头。celld 自 0.6.3 之后没有新版本。文末的提问依然有效，如果你能指出我们错在哪里，我们会再更新本文。</p>
+<p>新数据在同一个文件夹里：<a href="/docs-cn/context-mode/benchmarks/selfhost/data/raw-dec8.jsonl.gz">raw-dec8.jsonl.gz</a>；<a href="/docs-cn/context-mode/benchmarks/selfhost/data/celld-results-dec8.jsonl">celld</a>、<a href="/docs-cn/context-mode/benchmarks/selfhost/data/workerd-results-dec8.jsonl">workerd</a> 和 <a href="/docs-cn/context-mode/benchmarks/selfhost/data/orange-results-dec8.jsonl">OpenOrange</a> 的带载运行；<a href="/docs-cn/context-mode/benchmarks/selfhost/data/celld-resources-dec8.jsonl">celld</a>、<a href="/docs-cn/context-mode/benchmarks/selfhost/data/workerd-resources-dec8.jsonl">workerd</a> 和 <a href="/docs-cn/context-mode/benchmarks/selfhost/data/orange-resources-dec8.jsonl">OpenOrange</a> 的内存采样；<a href="/docs-cn/context-mode/benchmarks/selfhost/data/quality-sessions-dec8.jsonl">质量会话</a>；以及 <a href="/docs-cn/context-mode/benchmarks/selfhost/data/workerd-8275-repro-dec8.jsonl">#8275 测试结果</a>和对应的 <a href="/docs-cn/context-mode/benchmarks/selfhost/data/workerd-8275-repro-index.js.txt">Worker</a>。<a href="/docs-cn/context-mode/benchmarks/selfhost/data/tables.md">tables.md</a> 新增了这次重跑的 T9 到 T15 表。参考配置下的规模运行在 <a href="/docs-cn/context-mode/benchmarks/selfhost/data/orange-reference-setup-scale-dec8.jsonl">orange-reference-setup-scale-dec8.jsonl</a>。</p>
+<p>下面是 12 月 4 日的原文。</p>
+
+<h2 id="简短版">简短版</h2>
+<ul>
+  <li><strong>为什么要做这个测试：</strong>有的客户需要把网关放在自己的硬件上，哪怕是气隙环境。Cloudflare 做不到这一点。三个开源运行时声称可以在别处运行 Workers 和 Durable Objects（DO）。</li>
+  <li><strong>质量：</strong>在我们能测的范围内没有差别。Claude 上，celld 和 workerd 通过 13/13，Rivet 13/14，Cloudflare 14/14。</li>
+  <li><strong>速度：</strong>celld 写入和吞吐最好；workerd 读取最好；Rivet 最慢，慢 3 到 5 倍。</li>
+  <li><strong>安全：</strong>用 SIGKILL 杀掉一个节点时，没有任何系统丢失已确认的写入。</li>
+  <li><strong>问题：</strong>workerd 有一个未关闭的 bug（#8275），并行负载下约一半新租户会创建失败（1,000 租户时创建 48.5%，95% 区间 45.4 到 51.6）。Rivet / OpenOrange 没有 readiness 信号，滚动重启出现 14.3% 的错误（283,726 中 40,494，95% 区间 14.1 到 14.4）。celld 项目在测试时已约六周没有公开提交。</li>
+  <li><strong>测试机是共享且超载的。</strong>具体情况及其影响见下文。</li>
+</ul>
+
+<h2 id="质量四者皆同">质量：四者皆同</h2>
+<p>每个系统跑同样的 7 个编码任务、每个任务 2 个会话，一边走网关（G 组），一边直连模型（D 组）。请把它读作“打平”，而不是排名。</p>
+<p><strong>表 1。</strong>同样 7 个任务、每任务 2 个会话下的质量。</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>质量（同样 7 个任务，各 2 个会话）</th><th>celld</th><th>workerd 集群</th><th>Rivet / OpenOrange</th><th>Cloudflare（线上）</th></tr></thead>
+  <tbody>
+
+    <tr><td>Claude：通过会话数（不含作废）</td><td>13/13</td><td>13/13</td><td>13/14</td><td>14/14</td></tr>
+
+  </tbody>
+</table></div>
+<p>Claude 在 Rivet / OpenOrange 上有一个最难任务的会话没跑完。在修掉一个 egress 问题之前（见“气隙”一节），OpenOrange 上更早的两次 Claude 运行因网关连不上模型而作废；它们没有计入，特此说明。Cloudflare 跑的构建比三个自托管系统新，所以它的数字只在大方向上一致，并非逐位相同。</p>
+
+
+<h2 id="性能一览">性能一览</h2>
+<p>自托管的数字来自测试机上的一段空闲窗口（负载 1.3 到 4.0）。我们采集原始样本：每轮 1,000 个请求、共 3 轮，2 个并发客户端，丢弃 50 个预热请求。吞吐、规模和崩溃各行都是单次运行。Cloudflare 的数字来自我们从自己机器经公网发起的低速率请求，各 200 个，不能直接对比。“Cloudflare”一节解释了这层差异。</p>
+<p><strong>表 2。</strong>速度、规模、安全与重启。加粗为该行自托管中的最佳值。</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>性能</th><th>celld</th><th>workerd 集群</th><th>Rivet / OpenOrange</th><th>Cloudflare（线上）</th></tr></thead>
+  <tbody>
+    <tr><td>DO 读，中位数 ms（空闲机器，n=3,000）</td><td>2.15</td><td><strong>1.55</strong></td><td>7.15</td><td>我们这边 137，服务端 23（n=200）</td></tr>
+    <tr><td>DO 读，p99 ms</td><td>9.4</td><td>6.5</td><td>22.2</td><td>客户端 723，服务端 559</td></tr>
+    <tr><td>DO 写，中位数 ms（空闲机器，n=3,000）</td><td><strong>5.59</strong></td><td>9.54</td><td>18.57</td><td>我们这边 200，服务端 81（n=200）</td></tr>
+    <tr><td>DO 写，p99 ms</td><td>23.9</td><td>50.6</td><td>54.7</td><td>客户端 904，服务端 581</td></tr>
+    <tr><td>吞吐，10 客户端、30 秒，请求/秒</td><td><strong>2,197</strong></td><td>1,458</td><td>462</td><td>未测（生产环境）</td></tr>
+    <tr><td>并行创建 1,000 个新租户</td><td>见下文：取决于主机负载</td><td>48.5%（95% 区间 45.4 到 51.6）</td><td>96.9%（95.6 到 97.8）</td><td>未测（生产环境）</td></tr>
+    <tr><td>kill -9 之后丢失的已确认写入</td><td>552 中 0</td><td>15 中 0</td><td>267 中 0</td><td>n/a</td></tr>
+    <tr><td>滚动重启期间的错误率</td><td>155,463 中 0</td><td>92,546 中 0</td><td>283,726 中 40,494（14.3%）</td><td>n/a</td></tr>
+  </tbody>
+</table></div>
+<p>关于规模一行：celld 创建了全部 200 个租户，但在 400 和 1,000 档时机器负载很重（负载 11 到 71，空闲内存不足 1.4 GB），celld 的节点为了自保而关停。更早在空闲机器上的一次运行创建了 400/400 和 984/1,000。我们不知道一台安静的生产主机会给出哪个数字，所以两个都摆出来，也不给 celld 的规模表现排名。</p>
+
+<h2 id="四个系统">四个系统</h2>
+<p>Durable Object 是一个单线程的小对象，带自己的 SQLite 数据库，按名字寻址。网关用了其中 8 类：租户设置、用量账本、全文索引、召回线程等等。它还用了 KV、cron、静态资源和 Dynamic Workers 来支撑一个代码执行功能。三个自托管系统用的都是同一个网关构建（<code>51e8f823c</code>），以自托管配置编译，把 Cloudflare 独占的服务（Analytics Engine、Workers AI、邮件）换成了可移植的实现。</p>
+<p><strong>表 3。</strong>四个系统。</p>
+<div class="tablewrap"><table>
+  <thead><tr><th></th><th>celld</th><th>workerd 集群</th><th>Rivet Engine + OpenOrange</th><th>Cloudflare Workers（线上）</th></tr></thead>
+  <tbody>
+    <tr><td>出品方、许可证</td><td>Deno Land，Apache-2.0</td><td>Cloudflare，Apache-2.0</td><td>Rivet，Apache-2.0</td><td>Cloudflare，托管服务</td></tr>
+    <tr><td>测试版本</td><td>celld 0.6.3（2026-10-22 发布）</td><td>workerd 2026-12-02，实验性集群模式</td><td>Rivet Engine 3.1.2，OpenOrange 1.0.8</td><td>2026-12-04 的生产构建</td></tr>
+    <tr><td>Workers 代码运行在</td><td>每个节点一个 Rust 守护进程内的 V8 isolate</td><td>V8 isolate（Workers 运行时本身）</td><td>实现了 Workers API 的 Node.js 22 进程</td><td>Cloudflare 边缘上的 V8 isolate</td></tr>
+    <tr><td>Durable Object 存储</td><td>每个对象一个 SQLite（一个 cell），变更送到 S3 bucket，所有权由写进 bucket 的租约决定</td><td>每个对象一个本地 SQLite，预写日志在 bucket 落盘并确认后提交</td><td>每个对象一个 SQLite（一个 Rivet Actor），放置与路由由引擎负责，数据在 S3</td><td>由 Cloudflare 托管</td></tr>
+    <tr><td>我们跑的进程</td><td>2 个节点 + 存储</td><td>2 个节点 + 存储</td><td>3 个引擎 + 2 个节点 + 存储</td><td>无</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="我们怎么测的">我们怎么测的</h2>
+<h3 id="公平性规则">公平性规则</h3>
+<ul>
+  <li>同一网关构建、同一个 S3 兼容存储（RustFS 1.0.7，单节点）、同一网络命名空间、同一 egress 代理、同一负载均衡（按健康状态门控，连接错误、502 或 503 时重试一次）。</li>
+  <li>一次只测一个系统。每一步都等主机负载降到 12 到 20 以下才开跑，并在开始时记录负载与空闲内存。</li>
+  <li>线上 Cloudflare 网关只接收测量流量：并发至多 2 个请求、只用测试租户、不部署、不改配置。</li>
+  <li>每个智能体客户端在每个目标上都用非默认 base URL，因此各处的客户端行为都被同样关掉（Claude Code 的工具搜索与全局缓存作用域）。</li>
+  <li>所有租户都是合成的测试租户。没有碰任何客户租户。</li>
+</ul>
+<h3 id="工作负载">工作负载</h3>
+<p><strong>表 4。</strong>我们跑的负载。</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>负载</th><th>测什么</th><th>规模</th><th>客户端</th></tr></thead>
+  <tbody>
+    <tr><td>version</td><td>HTTP 路径与 Worker，不碰存储</td><td>3 x 1,000（空闲）、2,000（带载）</td><td>2（空闲）、10（带载）</td></tr>
+    <tr><td>do_read</td><td>读一个租户的用量对象</td><td>同上</td><td>2（空闲）、20（带载）</td></tr>
+    <tr><td>do_write</td><td>写一个租户的设置对象（一次 SQLite 提交）</td><td>同上</td><td>2（空闲）、20（带载）</td></tr>
+    <tr><td>throughput</td><td>经负载均衡的读写各半混合，闭环压测</td><td>30 秒</td><td>10</td></tr>
+    <tr><td>scale</td><td>一次性创建 N 个全新租户，每个会创建若干 SQLite 对象</td><td>N = 200、400、1,000</td><td>16</td></tr>
+    <tr><td>kill -9</td><td>一个写方在 60 秒内每次写入都创建一个新租户；第 15 秒对两个节点之一发 SIGKILL；回读每一条已确认写入</td><td>90 到 600 次写入</td><td>8</td></tr>
+    <tr><td>rolling restart</td><td>在吞吐负载下依次重启每个节点</td><td>100 到 330 秒</td><td>10</td></tr>
+    <tr><td>quality</td><td>7 个公开编码任务、各 2 个会话，Claude（Haiku），网关对比直连</td><td>每个系统每套 14 个 G 组会话</td><td>1 到 2</td></tr>
+  </tbody>
+</table></div>
+<h3 id="统计方法">统计方法</h3>
+<ul>
+  <li>延迟在客户端测量，用 <code>performance.now()</code> 包住 <code>fetch()</code>，含响应体。</li>
+  <li>百分位用较低最近秩规则。置信区间为 95% 分位 bootstrap（延迟用 2,000 次重采样，固定种子）。成功率与错误率用 Wilson 95% 区间。</li>
+
+  <li>带载运行只保留了测试框架的百分位而非每个样本，因此没有置信区间。空闲复跑保留了每个样本。</li>
+</ul>
+<h3 id="各系统的搭建方式">各系统的搭建方式</h3>
+<p><strong>celld：</strong>2 个节点，挂在 restart-always 守护进程下，内存上限 1,536 MB，租约 30 秒。打了一个补丁：celld 没有 <code>ctx.exports</code>，所以我们把 Dynamic Worker 的 egress 绑定包进了 try/catch（2 行）。</p>
+<p><strong>workerd 集群：</strong>2 个实例，实验性集群模式，停止超时 8 秒，restart-always 守护进程。集群 bucket 必须在启动前就存在。没有改代码。</p>
+<p><strong>Rivet / OpenOrange：</strong>按 Rivet 公开的生产检查清单调优（前一轮未调优的首次尝试之后）。Engine 升到 3.1.2 GA，引擎从 1 个增到 3 个，各自有独立的日志目录和 advertise 地址；使用 versioned bucket；admin token 来自 secret；关闭遥测；负载均衡保持默认；2 个 OpenOrange 节点并设定节点版本；引擎与节点都挂 restart-always 守护进程。两个绕行方案：secrets 只能从 <code>.dev.vars</code> 读；OpenOrange 的 worker <code>fetch()</code> 忽略 <code>HTTPS_PROXY</code>，所以我们补了 2 行（细节见“气隙”）。OpenOrange 没有 readiness 路由，负载均衡改查 <code>/__version</code>。</p>
+<p><strong>Cloudflare：</strong>带 Smart Placement 的生产 Worker。我们的请求从 Ashburn（IAD）边缘进入，响应头显示 Worker 跑在法兰克福。</p>
+
+<h2 id="测试机">测试机</h2>
+<p>这些规格来自机器本身（<code>lscpu</code>、<code>/proc/meminfo</code>、<code>lsblk</code>、<code>uname</code>）。原始输出在<a href="/docs-cn/context-mode/benchmarks/selfhost/data/machine.txt">数据文件</a>里。</p>
+<p><strong>表 5。</strong>测试机。</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>项目</th><th>取值</th></tr></thead>
+  <tbody>
+    <tr><td>类型</td><td>KVM 虚拟机。智能体跑在它里面的一个容器里（<code>systemd-detect-virt</code> 显示 container-other）。</td></tr>
+    <tr><td>CPU</td><td>8 vCPU，Intel Xeon（family 6、model 207），每核 1 线程，1 路，L2 16 MiB，L3 320 MiB</td></tr>
+    <tr><td>内存</td><td>16,386,416 kB（约 15.6 GiB），无 swap，virtio 内存气球</td></tr>
+    <tr><td>磁盘</td><td>3 块 128 GB 的 virtio 块设备。测试数据在其中一块上（125 GB，占用 69% 到 85%）。I/O 调度器为 mq-deadline。宿主未说明介质是 SSD 还是 HDD。</td></tr>
+    <tr><td>内核、系统</td><td>Linux 6.12.113，x86_64，Debian GNU/Linux 13（trixie）</td></tr>
+    <tr><td>工具</td><td>Node.js 22.23.4、Bun 1.4.4、Python 3.13.5、rustc 1.85.1、tcpdump 4.99.5、numpy 2.5.5、matplotlib 3.11.2</td></tr>
+    <tr><td>运行时</td><td>celld 0.6.3、workerd 2026-12-02、Rivet Engine 3.1.2、OpenOrange 1.0.8、RustFS 1.0.7（三者共用的 S3 兼容存储）</td></tr>
+    <tr><td>网络</td><td>所有网关进程处在同一个 Linux 网络命名空间；唯一出口是一个只放行两个模型主机的 egress 代理；内部无 DNS</td></tr>
+  </tbody>
+</table></div>
+<p><strong>它是共享且超售的。</strong>我们测量期间，其他自动化智能体在这台机器上跑构建和测试。8 个 vCPU 上的一分钟平均负载在 0.2 到约 207 之间波动，空闲内存经常跌破 1.5 到 2 GB。内核记录过内存气球耗尽，OOM killer 还对无关进程开过两次枪。这带来三个影响：</p>
+<ul>
+  <li>带载运行给出的尾延迟和吞吐是悲观且嘈杂的。</li>
+  <li>一些失败来自主机内存和磁盘卡顿，而不仅是运行时本身。三个自托管系统在没能及时续上存储租约时都安全地自我关停，也都在守护进程下恢复了。</li>
+  <li>所以我们在一段空闲窗口上用原始样本重测了延迟，并在每个带载数字旁边印出当时的负载。</li>
+</ul>
+
+<h2 id="空闲主机上的延迟">空闲主机上的延迟</h2>
+<figure class="shot"><a href="/docs-cn/context-mode/benchmarks/selfhost/fig1-latency-cdf.webp"><img src="/docs-cn/context-mode/benchmarks/selfhost/fig1-latency-cdf.webp" width="1950" height="546" loading="lazy" decoding="async" alt="对数坐标下的延迟分布三联图，覆盖 version、DO 读与 DO 写；读取最快的是 workerd，写入最快的是 celld，最慢的是 OpenOrange"></a><figcaption>图 2。延迟 CDF，每个系统和场景 3 x 1,000 个请求，2 个客户端，主机负载 1.3 到 4.0。</figcaption></figure>
+<p><strong>表 6。</strong>空闲窗口上的延迟。含 n、均值与标准差，以及带 95% 区间的中位数、p95 和 p99。单位为毫秒。</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>系统</th><th>场景</th><th>n</th><th>错误</th><th>均值 ± 标准差</th><th>p50 [95% CI]</th><th>p95 [95% CI]</th><th>p99 [95% CI]</th><th>每轮 rps（均值 ± 标准差，n=3）</th><th>load1</th></tr></thead>
+  <tbody>
+    <tr><td>celld</td><td>version</td><td class="mono">3000</td><td class="mono">0</td><td>1.21 +/- 0.45</td><td class="mono">1.11 [1.1, 1.1]</td><td class="mono">1.71 [1.7, 1.8]</td><td class="mono">2.61 [2.4, 2.9]</td><td>1651 +/- 82</td><td>1.3–1.9</td></tr>
+    <tr><td>celld</td><td>do_read</td><td class="mono">3000</td><td class="mono">0</td><td>2.52 +/- 2.71</td><td class="mono">2.15 [2.1, 2.2]</td><td class="mono">3.59 [3.4, 3.8]</td><td class="mono">9.40 [6.9, 12.1]</td><td>815 +/- 170</td><td>1.5–2.0</td></tr>
+    <tr><td>celld</td><td>do_write</td><td class="mono">3000</td><td class="mono">0</td><td>6.19 +/- 5.11</td><td class="mono">5.59 [5.5, 5.7]</td><td class="mono">11.62 [10.8, 12.6]</td><td class="mono">23.89 [22.0, 27.9]</td><td>328 +/- 50</td><td>1.6–2.0</td></tr>
+    <tr><td>workerd cluster</td><td>version</td><td class="mono">3000</td><td class="mono">0</td><td>0.69 +/- 0.74</td><td class="mono">0.51 [0.5, 0.5]</td><td class="mono">1.71 [1.6, 1.8]</td><td class="mono">2.95 [2.6, 3.5]</td><td>3088 +/- 907</td><td>1.8–2.1</td></tr>
+    <tr><td>workerd cluster</td><td>do_read</td><td class="mono">3000</td><td class="mono">0</td><td>1.78 +/- 2.28</td><td class="mono">1.55 [1.5, 1.6]</td><td class="mono">2.26 [2.2, 2.4]</td><td class="mono">6.54 [3.9, 9.4]</td><td>1120 +/- 19</td><td>1.8–2.1</td></tr>
+    <tr><td>workerd cluster</td><td>do_write</td><td class="mono">3000</td><td class="mono">0</td><td>10.32 +/- 25.25</td><td class="mono">9.54 [9.4, 9.7]</td><td class="mono">17.53 [16.9, 18.4]</td><td class="mono">50.61 [31.0, 87.6]</td><td>194 +/- 14</td><td>2.0–2.1</td></tr>
+    <tr><td>Rivet/OpenOrange</td><td>version</td><td class="mono">3000</td><td class="mono">0</td><td>0.91 +/- 1.13</td><td class="mono">0.70 [0.7, 0.7]</td><td class="mono">1.51 [1.4, 1.6]</td><td class="mono">3.00 [2.8, 3.3]</td><td>2237 +/- 316</td><td>1.6–3.5</td></tr>
+    <tr><td>Rivet/OpenOrange</td><td>do_read</td><td class="mono">3000</td><td class="mono">0</td><td>7.70 +/- 2.59</td><td class="mono">7.15 [7.1, 7.2]</td><td class="mono">10.09 [9.8, 10.8]</td><td class="mono">22.24 [20.3, 23.8]</td><td>259 +/- 11</td><td>2.4–3.5</td></tr>
+    <tr><td>Rivet/OpenOrange</td><td>do_write</td><td class="mono">3000</td><td class="mono">0</td><td>21.28 +/- 11.53</td><td class="mono">18.57 [18.5, 18.7]</td><td class="mono">39.87 [38.7, 41.8]</td><td class="mono">54.69 [49.7, 58.4]</td><td>94 +/- 6</td><td>2.9–4.0</td></tr>
+  </tbody>
+</table></div>
+<ul>
+  <li><strong>读：</strong>workerd 1.55 ms、celld 2.15 ms、OpenOrange 7.15 ms，区间互不重叠。OpenOrange 比 workerd 慢约 4.6 倍。</li>
+  <li><strong>写：</strong>celld 以 5.59 ms 最快。workerd 的写入有两种速度：约三分之一（33% 到 36%）在 4 ms 内完成，其余要等 8 到 10 ms，因为 bucket 要先收下这笔写入。它的 p99 为 50.6 ms（区间 31 到 88）。OpenOrange 的中位数比 celld 慢约 3.3 倍。</li>
+  <li>不碰存储的路径（<code>version</code>）处处都在 1 ms 上下或更低，这对 LLM 网关无关紧要。</li>
+</ul>
+
+<h2 id="负载下的延迟与吞吐">负载下的延迟与吞吐</h2>
+<p><strong>表 7。</strong>带载运行。这些运行只存了百分位，开跑时的主机负载在最后一列。</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>系统</th><th>场景</th><th>n</th><th>conc</th><th>p50</th><th>p95</th><th>p99</th><th>rps</th><th>错误</th><th>开跑时机器 load1</th></tr></thead>
+  <tbody>
+    <tr><td>celld</td><td>version</td><td class="mono">2000</td><td class="mono">10</td><td class="mono">2.3</td><td class="mono">4.8</td><td class="mono">7.2</td><td class="mono">3828</td><td class="mono">0</td><td class="mono">2.44</td></tr>
+    <tr><td>celld</td><td>auth401</td><td class="mono">2000</td><td class="mono">10</td><td class="mono">1.6</td><td class="mono">4.2</td><td class="mono">6.2</td><td class="mono">5076</td><td class="mono">0</td><td class="mono">2.44</td></tr>
+    <tr><td>celld</td><td>do_read</td><td class="mono">2000</td><td class="mono">20</td><td class="mono">7.3</td><td class="mono">15.7</td><td class="mono">20.1</td><td class="mono">2449</td><td class="mono">0</td><td class="mono">2.44</td></tr>
+    <tr><td>celld</td><td>do_write</td><td class="mono">2000</td><td class="mono">20</td><td class="mono">13.3</td><td class="mono">22.7</td><td class="mono">37.5</td><td class="mono">1447</td><td class="mono">0</td><td class="mono">2.44</td></tr>
+    <tr><td>workerd cluster</td><td>version</td><td class="mono">2000</td><td class="mono">10</td><td class="mono">1.8</td><td class="mono">4.2</td><td class="mono">6.4</td><td class="mono">4628</td><td class="mono">0</td><td class="mono">1.59</td></tr>
+    <tr><td>workerd cluster</td><td>auth401</td><td class="mono">2000</td><td class="mono">10</td><td class="mono">1.6</td><td class="mono">4.7</td><td class="mono">9.2</td><td class="mono">4845</td><td class="mono">0</td><td class="mono">1.59</td></tr>
+    <tr><td>workerd cluster</td><td>do_read</td><td class="mono">2000</td><td class="mono">20</td><td class="mono">9.5</td><td class="mono">19.5</td><td class="mono">31.7</td><td class="mono">1855</td><td class="mono">0</td><td class="mono">1.59</td></tr>
+    <tr><td>workerd cluster</td><td>do_write</td><td class="mono">2000</td><td class="mono">20</td><td class="mono">53</td><td class="mono">143.6</td><td class="mono">531</td><td class="mono">314</td><td class="mono">0</td><td class="mono">1.59</td></tr>
+    <tr><td>Rivet/OpenOrange</td><td>version</td><td class="mono">2000</td><td class="mono">10</td><td class="mono">3</td><td class="mono">7.6</td><td class="mono">13.6</td><td class="mono">2636</td><td class="mono">0</td><td class="mono">4.45</td></tr>
+    <tr><td>Rivet/OpenOrange</td><td>auth401</td><td class="mono">2000</td><td class="mono">10</td><td class="mono">2.1</td><td class="mono">6</td><td class="mono">15.5</td><td class="mono">3792</td><td class="mono">0</td><td class="mono">4.45</td></tr>
+    <tr><td>Rivet/OpenOrange</td><td>do_read</td><td class="mono">2000</td><td class="mono">20</td><td class="mono">36</td><td class="mono">56.1</td><td class="mono">62.4</td><td class="mono">545</td><td class="mono">0</td><td class="mono">4.45</td></tr>
+    <tr><td>Rivet/OpenOrange</td><td>do_write</td><td class="mono">2000</td><td class="mono">20</td><td class="mono">128.3</td><td class="mono">204.3</td><td class="mono">248</td><td class="mono">151</td><td class="mono">0</td><td class="mono">4.45</td></tr>
+    <tr><td>Cloudflare (live)</td><td>version</td><td class="mono">200</td><td class="mono">2</td><td class="mono">112.7</td><td class="mono">146.8</td><td class="mono">207.3</td><td class="mono">17</td><td class="mono">0</td><td>n/a</td></tr>
+    <tr><td>Cloudflare (live)</td><td>auth401</td><td class="mono">200</td><td class="mono">2</td><td class="mono">112.3</td><td class="mono">143.8</td><td class="mono">837.5</td><td class="mono">15.7</td><td class="mono">0</td><td>n/a</td></tr>
+    <tr><td>Cloudflare (live)</td><td>do_read</td><td class="mono">200</td><td class="mono">2</td><td class="mono">137.4</td><td class="mono">545.3</td><td class="mono">722.5</td><td class="mono">10.8</td><td class="mono">0</td><td>n/a</td></tr>
+    <tr><td>Cloudflare (live)</td><td>do_write</td><td class="mono">200</td><td class="mono">2</td><td class="mono">200.1</td><td class="mono">671.5</td><td class="mono">903.9</td><td class="mono">7.6</td><td class="mono">0</td><td>n/a</td></tr>
+  </tbody>
+</table></div>
+<p><strong>表 8。</strong>吞吐：10 个客户端、读写各半混合、30 秒，每个系统跑一次，三者都是零错误。celld 的服务量是 workerd 的 1.5 倍、OpenOrange 的 4.8 倍。请信比值而不是精确数字：每家只跑了一次。</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>系统</th><th>requests</th><th>rps</th><th>错误</th><th>p50</th><th>p95</th><th>p99</th><th>max</th><th>LB 重试</th></tr></thead>
+  <tbody>
+    <tr><td>celld</td><td class="mono">65906</td><td class="mono">2197</td><td class="mono">0</td><td class="mono">3.8</td><td class="mono">9.3</td><td class="mono">13.8</td><td class="mono">542</td><td class="mono">0</td></tr>
+    <tr><td>workerd cluster</td><td class="mono">43748</td><td class="mono">1458</td><td class="mono">0</td><td class="mono">4.3</td><td class="mono">15.5</td><td class="mono">34.2</td><td class="mono">391</td><td class="mono">0</td></tr>
+    <tr><td>Rivet/OpenOrange</td><td class="mono">13845</td><td class="mono">462</td><td class="mono">0</td><td class="mono">16.1</td><td class="mono">52.6</td><td class="mono">74.7</td><td class="mono">282</td><td class="mono">0</td></tr>
+  </tbody>
+</table></div>
+<figure class="shot"><a href="/docs-cn/context-mode/benchmarks/selfhost/fig2-throughput.webp"><img src="/docs-cn/context-mode/benchmarks/selfhost/fig2-throughput.webp" width="780" height="468" loading="lazy" decoding="async" alt="每秒请求数柱状图：celld 约 2,197，workerd 约 1,458，Rivet/OpenOrange 约 462"></a><figcaption>图 3。吞吐，10 客户端、30 秒，每家一次。</figcaption></figure>
+
+<h2 id="租户规模">租户规模</h2>
+<p>这项测试一次性创建 16 个、共 N 个全新租户。每个新租户都要创建若干 SQLite 对象，这正是这些系统最难啃的场景。</p>
+<figure class="shot"><a href="/docs-cn/context-mode/benchmarks/selfhost/fig3-scale.webp"><img src="/docs-cn/context-mode/benchmarks/selfhost/fig3-scale.webp" width="910" height="520" loading="lazy" decoding="async" alt="折线图：各系统在 200、400、1000 租户档的新租户创建成功率"></a><figcaption>图 4。新租户创建占比，每个系统取最好的一次完整运行，带 Wilson 95% 区间。celld 的空心线是更早的一次空闲主机运行。</figcaption></figure>
+<p><strong>表 9。</strong>规模：并行创建 1,000 个新租户。</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>系统</th><th>轮次</th><th>N</th><th>成功</th><th>成功率 % [95% CI]</th><th>秒</th><th>机器 load1</th><th>主要错误</th></tr></thead>
+  <tbody>
+    <tr><td>celld</td><td class="mono">1</td><td class="mono">200</td><td class="mono">101</td><td class="mono">50.5 [43.6, 57.4]</td><td class="mono">35.1</td><td class="mono">6.58</td><td>连接错误</td></tr>
+    <tr><td>celld</td><td class="mono">1</td><td class="mono">400</td><td class="mono">0</td><td class="mono">0.0 [0.0, 1.0]</td><td class="mono">0.3</td><td class="mono">71.23</td><td>连接错误</td></tr>
+    <tr><td>celld</td><td class="mono">1</td><td class="mono">1000</td><td class="mono">0</td><td class="mono">0.0 [0.0, 0.4]</td><td class="mono">0.4</td><td class="mono">71.23</td><td>连接错误</td></tr>
+    <tr><td>celld</td><td class="mono">2</td><td class="mono">200</td><td class="mono">200</td><td class="mono">100.0 [98.1, 100.0]</td><td class="mono">5.8</td><td class="mono">10.92</td><td>n/a</td></tr>
+    <tr><td>celld</td><td class="mono">2</td><td class="mono">400</td><td class="mono">186</td><td class="mono">46.5 [41.7, 51.4]</td><td class="mono">236.3</td><td class="mono">11.08</td><td>连接错误</td></tr>
+    <tr><td>celld</td><td class="mono">2</td><td class="mono">1000</td><td class="mono">0</td><td class="mono">0.0 [0.0, 0.4]</td><td class="mono">0.5</td><td class="mono">70.21</td><td>连接错误</td></tr>
+    <tr><td>celld</td><td class="mono">3</td><td class="mono">400</td><td class="mono">317</td><td class="mono">79.2 [75.0, 82.9]</td><td class="mono">146.5</td><td class="mono">8.84</td><td>连接错误</td></tr>
+    <tr><td>workerd cluster</td><td class="mono">1</td><td class="mono">200</td><td class="mono">153</td><td class="mono">76.5 [70.2, 81.8]</td><td class="mono">6.1</td><td class="mono">3.97</td><td>500 错误</td></tr>
+    <tr><td>workerd cluster</td><td class="mono">1</td><td class="mono">400</td><td class="mono">201</td><td class="mono">50.2 [45.4, 55.1]</td><td class="mono">12.0</td><td class="mono">3.49</td><td>500 错误</td></tr>
+    <tr><td>workerd cluster</td><td class="mono">1</td><td class="mono">1000</td><td class="mono">485</td><td class="mono">48.5 [45.4, 51.6]</td><td class="mono">35.4</td><td class="mono">7.45</td><td>500 错误</td></tr>
+    <tr><td>Rivet/OpenOrange</td><td class="mono">1</td><td class="mono">200</td><td class="mono">151</td><td class="mono">75.5 [69.1, 80.9]</td><td class="mono">61.3</td><td class="mono">5.87</td><td>500 错误</td></tr>
+    <tr><td>Rivet/OpenOrange</td><td class="mono">1</td><td class="mono">400</td><td class="mono">0</td><td class="mono">0.0 [0.0, 1.0]</td><td class="mono">1.1</td><td class="mono">11.16</td><td>500 错误</td></tr>
+    <tr><td>Rivet/OpenOrange</td><td class="mono">1</td><td class="mono">1000</td><td class="mono">0</td><td class="mono">0.0 [0.0, 0.4]</td><td class="mono">2.3</td><td class="mono">11.16</td><td>500 错误</td></tr>
+    <tr><td>Rivet/OpenOrange</td><td class="mono">2</td><td class="mono">200</td><td class="mono">200</td><td class="mono">100.0 [98.1, 100.0]</td><td class="mono">13.8</td><td class="mono">4.06</td><td>n/a</td></tr>
+    <tr><td>Rivet/OpenOrange</td><td class="mono">2</td><td class="mono">400</td><td class="mono">383</td><td class="mono">95.8 [93.3, 97.3]</td><td class="mono">226.3</td><td class="mono">3.97</td><td>502 request_outcome_unknown</td></tr>
+    <tr><td>Rivet/OpenOrange</td><td class="mono">2</td><td class="mono">1000</td><td class="mono">969</td><td class="mono">96.9 [95.6, 97.8]</td><td class="mono">392.0</td><td class="mono">11.95</td><td>502 request_outcome_unknown</td></tr>
+  </tbody>
+</table></div>
+<ul>
+  <li><strong>workerd：</strong>从 200 档起就有一半左右的新租户失败，而当时主机负载并不高。每次失败都是一个 500 “capture lost”。这是上游 issue cloudflare/workerd#8275，我们测试时仍未关闭：SQLite 在复制捕获起点之下重写日志帧头之后，这次捕获就被判为丢失，该对象再也无法提交。已确认的写入从未丢失，但受影响的租户无法继续推进。</li>
+  <li><strong>Rivet / OpenOrange：</strong>引擎挂上守护进程之后是 100%、95.8% 和 96.9%。失败都是引擎重启期间的 <code>request_outcome_unknown</code> 502。第 1 轮没有引擎守护进程，三个引擎一起停了，整轮崩溃。</li>
+  <li><strong>celld：</strong>200 租户时 100%。400 和 1,000 两轮正撞上主机负载 11 到 71。celld 触到内存上限，为求安全把节点关掉了。请先把它当主机问题、其次才是 celld 的结果。</li>
+</ul>
+
+<h2 id="崩溃与重启">崩溃与重启</h2>
+<p><strong>表 10。</strong>韧性：kill -9、主机卡顿与滚动重启。</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>系统</th><th>测试</th><th>尝试 / 请求数</th><th>已确认</th><th>确认后丢失</th><th>错误</th><th>错误率 % [95% CI]</th><th>中断秒数</th><th>备注</th></tr></thead>
+  <tbody>
+    <tr><td>celld</td><td>kill -9 两节点之一</td><td class="mono">574</td><td class="mono">552</td><td class="mono">0</td><td class="mono">22</td><td class="mono">3.8 [2.5, 5.7]</td><td class="mono">74.3</td><td>n/a</td></tr>
+    <tr><td>celld</td><td>rolling restart，10 客户端</td><td class="mono">155463</td><td>n/a</td><td>n/a</td><td class="mono">0</td><td class="mono">0.00 [0.0, 0.0]</td><td>n/a</td><td>LB 重试 17 次；n1 重启并在 17.9 秒内恢复健康；n2 重启并在 21.6 秒内恢复健康</td></tr>
+    <tr><td>workerd cluster</td><td>kill -9 两节点之一</td><td class="mono">91</td><td class="mono">15</td><td class="mono">0</td><td class="mono">76</td><td class="mono">83.5 [74.6, 89.7]</td><td class="mono">62.9</td><td>有 1 笔写入首次回读时被判丢失（瞬时 500），3 分钟后重读时确实存在</td></tr>
+    <tr><td>workerd cluster</td><td>rolling restart，10 客户端</td><td class="mono">92546</td><td>n/a</td><td>n/a</td><td class="mono">0</td><td class="mono">0.00 [0.0, 0.0]</td><td>n/a</td><td>LB 重试 0 次；节点 1 重启并在 7.4 秒内恢复健康；节点 2 重启并在 7.2 秒内恢复健康</td></tr>
+    <tr><td>Rivet/OpenOrange</td><td>kill -9 两节点之一</td><td class="mono">337</td><td class="mono">267</td><td class="mono">0</td><td class="mono">70</td><td class="mono">20.8 [16.8, 25.4]</td><td class="mono">34.9</td><td>n/a</td></tr>
+    <tr><td>Rivet/OpenOrange</td><td>rolling restart，10 客户端</td><td class="mono">283726</td><td>n/a</td><td>n/a</td><td class="mono">40494</td><td class="mono">14.27 [14.1, 14.4]</td><td>n/a</td><td>LB 重试 13,141 次；n1 用时 307.1 秒（收到 TERM 后优雅排空），n2 用时 43.1 秒</td></tr>
+  </tbody>
+</table></div>
+<ul>
+  <li><strong>没有丢失写入：</strong>SIGKILL 杀掉两节点之一后，没有任何系统丢失已确认的写入（552 中 0、15 中 0、267 中 0）。workerd 那次样本太弱：#8275 的错误在 kill 之前就开始了，所以被确认的写入很少。有一笔写入首次回读时不在，3 分钟后重读时又出现了。</li>
+  <li><strong>中断窗口</strong>（首个错误到最后一个错误）：celld 74 秒、workerd 63 秒、Rivet / OpenOrange 35 秒。celld 的窗口由它的 30 秒租约决定。在带载主机上，被杀的 celld 节点花了 183 秒才重新就绪。</li>
+  <li><strong>滚动重启：</strong>celld 和 workerd 零错误。OpenOrange 有 14.3% 的错误。收到 SIGTERM 后它会排空 145 到 307 秒，期间 <code>/__version</code> 一直回答 200，而真实请求拿到的是 500。一条真正的 readiness 路由大概能消掉其中大部分；我们没有自己去造一个，所以这个数字就是 OpenOrange 出厂状态的表现。</li>
+  <li><strong>回滚</strong>（更早几轮，同一台机器）：celld 2.55 秒，靠指针切换；workerd 8.6 秒，靠守护进程重启到上一版本。OpenOrange 和 Cloudflare 未测。</li>
+  <li><strong>冷启动</strong>（完整停止再启动后的第一次 DO 读）：celld 3.1 秒、workerd 0.5 秒。OpenOrange 在节点启动后的第一个请求要等 19 到 23 秒，引擎启动后的放置要等 40 到 60 秒。这些是观察值，不是受控测试。</li>
+</ul>
+<p><strong>主机卡顿时发生了什么。</strong>三家都把自己隔离了——这正是安全行为，而且在这台机器上三家都真做过。celld 以退出码 3 退出（两个节点分别为 7 次和 14 次）。workerd 以退出码 1 退出（5 次和 8 次）；我们查过的案例都说是租约到期而没能续上。Rivet 的三个引擎一起停过两次（“log shard” 写超时，以及 “singleton coordinator fenced this worker's lease”），并在规模运行中各自重启了 7 到 9 次。最后都在守护进程下恢复了。无论选哪家，都要给守护进程以及独享的磁盘和内存做规划。</p>
+
+<h2 id="内存与-cpu">内存与 CPU</h2>
+<figure class="shot"><a href="/docs-cn/context-mode/benchmarks/selfhost/fig4-resources-load.webp"><img src="/docs-cn/context-mode/benchmarks/selfhost/fig4-resources-load.webp" width="1200" height="960" loading="lazy" decoding="async" alt="三张时序图：celld、workerd 与 Rivet/OpenOrange 各进程组的内存，并叠加主机负载"></a><figcaption>图 5。带载运行期间各进程组的内存（实线）与主机负载（虚线）。workerd 的序列里还混入了一个无关的 workerd 进程。</figcaption></figure>
+<p><strong>表 11。</strong>内存与 CPU。</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>系统</th><th>进程组</th><th>样本数 n</th><th>RSS 中位数 (MB)</th><th>RSS 均值 ± 标准差</th><th>RSS p95</th><th>RSS 最大值</th><th>CPU 均值 % ± 标准差</th><th>CPU p95 %</th></tr></thead>
+  <tbody>
+    <tr><td>celld</td><td>bin/celld</td><td class="mono">426</td><td class="mono">1194</td><td>1226 +/- 930</td><td class="mono">2770</td><td class="mono">2845</td><td>79 +/- 137</td><td class="mono">369</td></tr>
+    <tr><td>celld</td><td>rustfs server</td><td class="mono">426</td><td class="mono">210</td><td>199 +/- 36</td><td class="mono">235</td><td class="mono">278</td><td>43 +/- 88</td><td class="mono">159</td></tr>
+    <tr><td>workerd cluster</td><td>rustfs server</td><td class="mono">774</td><td class="mono">359</td><td>360 +/- 20</td><td class="mono">409</td><td class="mono">449</td><td>11 +/- 23</td><td class="mono">64</td></tr>
+    <tr><td>workerd cluster</td><td>workerd serve（已污染：还匹配到了一个无关的 workerd）</td><td class="mono">774</td><td class="mono">1533</td><td>1488 +/- 340</td><td class="mono">1998</td><td class="mono">2297</td><td>19 +/- 35</td><td class="mono">106</td></tr>
+    <tr><td>Rivet/OpenOrange</td><td>engine-cli-linux-x64-musl/rivet-engine</td><td class="mono">532</td><td class="mono">1254</td><td>1087 +/- 692</td><td class="mono">2154</td><td class="mono">2381</td><td>141 +/- 129</td><td class="mono">345</td></tr>
+    <tr><td>Rivet/OpenOrange</td><td>oo-cli/node_modules</td><td class="mono">532</td><td class="mono">2442</td><td>2422 +/- 414</td><td class="mono">3060</td><td class="mono">3250</td><td>81 +/- 93</td><td class="mono">213</td></tr>
+    <tr><td>Rivet/OpenOrange</td><td>rustfs server</td><td class="mono">532</td><td class="mono">732</td><td>779 +/- 185</td><td class="mono">1124</td><td class="mono">1155</td><td>50 +/- 60</td><td class="mono">166</td></tr>
+  </tbody>
+</table></div>
+<p>原始基准（3 x 3,000 个请求、50 个租户）之后的空闲主机快照：workerd 节点服务时 542 MB，空闲时 157 MB。Rivet 引擎分别为 161、209 和 260 MB；OpenOrange 节点进程为 195 + 247 MB 和 200 + 338 MB（server 加 runner）。celld 的中位数约为每节点 0.6 GB，在内存上限附近峰值接近每节点 1.4 GB。不要使用表 7 里 workerd 的时序：它被污染了。更早对 workerd 的逐节点测量是 0.2 到 0.5 GB。</p>
+
+<h2 id="质量细看">质量细看</h2>
+<p><strong>表 12。</strong>表 1 背后的通过数与样本量。Claude 的会话耗时（中位数，网关 / 直连）：celld 6.0 / 7.0 秒，workerd 6.8 / 5.9 秒，Rivet / OpenOrange 6.3 / 7.5 秒，Cloudflare 6.0 / 6.2 秒。这些时间大头是模型，不是网关。</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>套件</th><th>系统</th><th>G 会话数 n</th><th>G 通过</th><th>G 作废</th></tr></thead>
+  <tbody>
+    
+    
+    
+    
+    <tr><td>claude</td><td>celld</td><td class="mono">14</td><td class="mono">13/13</td><td class="mono">1</td></tr>
+    <tr><td>claude</td><td>workerd cluster</td><td class="mono">14</td><td class="mono">13/13</td><td class="mono">1</td></tr>
+    <tr><td>claude</td><td>Rivet/OpenOrange</td><td class="mono">14</td><td class="mono">13/14</td><td class="mono">0</td></tr>
+    <tr><td>claude</td><td>Cloudflare (live)</td><td class="mono">14</td><td class="mono">14/14</td><td class="mono">0</td></tr>
+  </tbody>
+</table></div>
+
+
+<h2 id="cloudflare线上">Cloudflare，线上</h2>
+<p>我们从同一台机器经公网测量生产网关，每个测试 200 个请求、2 个并发客户端。请求从 Cloudflare 的 Ashburn（IAD）边缘进入。因为 Smart Placement，Worker 实际跑在法兰克福（响应头 <code>cf-placement: remote-FRA</code>）。这个网关在收到询问时可以在响应头里返回自己的服务端耗时，所以我们能把网络和网关分开。</p>
+<figure class="shot"><a href="/docs-cn/context-mode/benchmarks/selfhost/fig6-live-decomposition.webp"><img src="/docs-cn/context-mode/benchmarks/selfhost/fig6-live-decomposition.webp" width="910" height="520" loading="lazy" decoding="async" alt="堆叠柱状图：Cloudflare 上 DO 读与 DO 写在 p50、p95、p99 的服务端耗时与客户端剩余耗时"></a><figcaption>图 6。Cloudflare：服务端耗时与其余部分（客户端减服务端）。p95 和 p99 的拆分是近似值，因为它由百分位计算而来。</figcaption></figure>
+<p><strong>表 13。</strong>线上 Cloudflare 网关，每个场景 200 个请求，经公网测量。</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>场景</th><th>客户端 p50 / p95 / p99</th><th>服务端 p50 / p95 / p99 (n)</th><th>p50 处客户端 − 服务端</th></tr></thead>
+  <tbody>
+    <tr><td>version</td><td class="mono">112.7 / 146.8 / 207.3</td><td>该路由不上报（0）</td><td>n/a</td></tr>
+    <tr><td>auth401</td><td class="mono">112.3 / 143.8 / 837.5</td><td>该路由不上报（0）</td><td>n/a</td></tr>
+    <tr><td>do_read</td><td class="mono">137.4 / 545.3 / 722.5</td><td>23 / 413 / 559 (200)</td><td class="mono">114.4</td></tr>
+    <tr><td>do_write</td><td class="mono">200.1 / 671.5 / 903.9</td><td>81 / 533 / 581 (200)</td><td class="mono">119.1</td></tr>
+  </tbody>
+</table></div>
+<p>在中位数处，每个请求约有 114 到 119 ms 花在网关之外：TLS、边缘，以及从 Ashburn 到法兰克福的那一跳。<code>version</code> 路由不碰存储，停在 112.7 ms，是对这个底线的很好估计。服务端 DO 耗时的中位数（读 23 ms、写 81 ms）高于空闲主机上任何自托管系统，p95 也偏长（413 到 533 ms）。在 200 个请求、低速率下，我们分不清这是冷对象、跨区域放置还是噪声。</p>
+<p><strong>有意未测：</strong>吞吐、规模、kill、滚动重启、冷启动、回滚和资源占用。那是生产环境，我们只发了测量流量。线上构建也比三个自托管系统上的新。</p>
+
+<h2 id="气隙">气隙</h2>
+<p>我们的规则：所有网关进程都跑在一个 Linux 网络命名空间里，唯一的外出路由通向一个 egress 代理。代理只对两个模型主机放行 <code>CONNECT</code>，并记录每个请求。命名空间内没有 DNS。我们用真实智能体流量期间的抓包来验证。凡是去往代理、由网关监听端口应答，或是 ARP 的数据包之外，都算违规。DNS 查询即使无人应答也算。Cloudflare 无法气隙隔离，所以不在这项测试里。</p>
+<p><strong>表 14。</strong>气隙测试：从每个系统的网络命名空间里看到的数据包。</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>系统</th><th>抓包</th><th>命名空间发出的数据包</th><th>DNS 查询</th><th>意外数据包</th><th>新的出站连接</th></tr></thead>
+  <tbody>
+    <tr><td>celld</td><td>前一阶段，真实智能体流量</td><td>n/a</td><td>0</td><td>0</td><td>83，全部去往 egress 代理</td></tr>
+    <tr><td>workerd 集群</td><td>前一阶段，真实智能体流量</td><td>n/a</td><td>0</td><td>0</td><td>58，全部去往 egress 代理</td></tr>
+    <tr><td>OpenOrange，打补丁前</td><td>13:27 至 13:33 TRT，Claude</td><td>7,227</td><td>48（无人应答）</td><td>48</td><td>20，全部去往 egress 代理</td></tr>
+    <tr><td>OpenOrange，打补丁后</td><td>13:43 至 13:52 TRT，Claude 套件</td><td>9,201</td><td>0</td><td>0</td><td>62，全部去往 egress 代理</td></tr>
+  </tbody>
+</table></div>
+<p>三家都能被关住。celld 和 workerd 开箱就遵守代理设置。OpenOrange 的 worker <code>fetch()</code> 用自己的 HTTP agent、无视 <code>HTTPS_PROXY</code>，Node 22 又忽略 <code>NODE_USE_ENV_PROXY</code>，于是它在命名空间内对模型主机发起了 DNS 解析。没有任何东西离开命名空间，但功能是坏的。我们在 OpenOrange 里补了 2 行，让设置了代理时 worker fetch 使用 undici 的 <code>EnvHttpProxyAgent</code>。此后抓包再无 DNS，也没有意外数据包。</p>
+
+<h2 id="逐系统的取舍">逐系统的取舍</h2>
+<p><strong>celld。</strong>写入速度和吞吐最好，运维最简单（一个二进制、滚动重启零错误、2.55 秒回滚），气隙干净、代理无需打补丁。代价：两个基于 V8 的运行时里每节点内存最高；内存压力下节点会自我关停；要为缺失的 <code>ctx.exports</code> 打一个小补丁；还有维护风险。我们测试时项目已约六周没有提交，也不接受 pull request，想用的人得做好自己养一个 fork 的准备。</p>
+<p><strong>workerd 集群。</strong>Cloudflare 自家的引擎，保真度最高、内存最低、冷启动最快、重启干净。但集群模式是实验性的，而且因为 #8275，对我们的写入模式来说它根本没法用。写延迟尾巴很长，因为一笔写入要等 bucket 落盘后才算确认。等 #8275 修好，它看起来会是最有吸引力的那个。</p>
+<p><strong>Rivet / OpenOrange。</strong>崩溃表现最好（35 秒，什么都没丢），挂上守护进程后规模也不错，还有一份清晰的公开生产检查清单。作为交换：DO 路径最慢（比 celld 慢 3 到 5 倍）、进程和内存最多、要两个绕行方案，以及因为没有 readiness 路由而在滚动重启中出现 14.3% 的错误。OpenOrange 在 Node.js 上跑 Workers 而非 V8 isolate，这摆脱了 Workers 的限制但降低了保真度。我们测试时项目才三周大，迭代很快。这里的一些发现可能已经被修掉了。</p>
+<p><strong>Cloudflare。</strong>零运维，质量满分。但每个请求都要为 Worker 所在的位置付网络距离（从我们的机器算约 115 ms），低速率下服务端尾巴偏长，而且它满足不了气隙或本地部署的要求。</p>
+
+<h2 id="这项研究的局限">这项研究的局限</h2>
+<ul>
+  <li><strong>共享主机。</strong>最大的威胁。我们逐步记录负载，并在一段空闲窗口上重测了延迟。但规模、韧性和吞吐仍在负载 2 到 71 的情况下运行。</li>
+  <li><strong>一台机器、两个节点。</strong>节点和存储共用一台 VM 和一块磁盘。真实部署会用多台机器和一个带副本的存储。节点间的网络耗时接近零。</li>
+  <li><strong>单项测试只跑一次</strong>：吞吐、规模、kill 和滚动重启都是。区间反映的是单次试验内部的不确定性，不是轮次之间的波动。</li>
+  <li><strong>质量是每任务 n=2</strong>，每套只用一个模型。模型方差占主导。</li>
+  <li><strong>调优并不对等。</strong>前几轮让我们更熟悉 celld 和 workerd。OpenOrange 按文档和检查清单走了一遍，但仍可能漏了东西。它的健康检查（<code>/__version</code>)比其他家用的 readiness 路由弱。</li>
+  <li><strong>Cloudflare 不是同条件对比：</strong>构建更新、网络路径不同、速率更低。服务端计时来自我们自己的响应头，不是 Cloudflare 提供的。</li>
+  <li><strong>测试框架是我们自己写的。</strong>我们公开了数据和分析代码，欢迎别人来找错。</li>
+</ul>
+<h3 id="我们没有测的">我们没有测的</h3>
+<p><strong>表 15。</strong>未测项。</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>未测项</th><th>系统</th><th>原因</th></tr></thead>
+  <tbody>
+    <tr><td>吞吐、规模、kill、滚动重启、回滚、冷启动、资源</td><td>Cloudflare</td><td>生产服务。我们只发了测量流量，没有部署也没有改动任何东西。</td></tr>
+    <tr><td>回滚耗时</td><td>Rivet / OpenOrange</td><td>没有原位换版本的能力，我们也没有搭建回滚流程。</td></tr>
+    <tr><td>正式的冷启动</td><td>Rivet / OpenOrange</td><td>主机过载时跳过了。我们报告的是观察到的首请求耗时。</td></tr>
+    <tr><td>空闲主机上的 1,000 租户规模</td><td>celld，本轮</td><td>那个窗口主机过载。引用了更早的一次空闲主机运行。</td></tr>
+    <tr><td>内存与 CPU 时序</td><td>workerd，本轮</td><td>我们的采样器还匹配到一个无关的 workerd 进程。改用快照和更早的数据。</td></tr>
+    <tr><td>轮次间方差</td><td>吞吐、规模、kill、滚动重启</td><td>每项只跑了一次。</td></tr>
+    <tr><td>多台机器、带副本的存储</td><td>全部自托管</td><td>只有一台 VM、一个单节点存储。</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="我们该选哪个">我们该选哪个？</h2>
+<p>我们做的是产品，不是运行时。上面的数字给不出明确的赢家，与其瞎猜，不如开口问。这些都是开源项目。致 Deno 的 celld 团队、Cloudflare 的 workerd 团队、Rivet 团队，以及这些社区里的每一个人：面向气隙的自托管 Durable Object 运行时，我们该选哪个？我们又错在哪里？</p>
+<p>只要你纠正了任何一条，我们都会更新本文并署上你的名字。</p>
+
+<h2 id="复现方法">复现方法</h2>
+<p>测量脚本、分析和原始数据都列在这里，方便你核对数字。下面的文件是每张表和每张图背后的依据。</p>
+<ul>
+  <li><a href="/docs-cn/context-mode/benchmarks/selfhost/data/raw.jsonl.gz">raw.jsonl.gz</a>：全部空闲主机延迟样本（每个系统和测试 3 轮 x 1,000）。</li>
+  <li>带载运行、规模、kill、滚动重启与冷启动：<a href="/docs-cn/context-mode/benchmarks/selfhost/data/celld-results.jsonl">celld</a>、<a href="/docs-cn/context-mode/benchmarks/selfhost/data/workerd-results.jsonl">workerd</a>、<a href="/docs-cn/context-mode/benchmarks/selfhost/data/orange-results.jsonl">OpenOrange</a>、<a href="/docs-cn/context-mode/benchmarks/selfhost/data/live-results.jsonl">Cloudflare 线上</a>。</li>
+  <li>每 2 秒一次的内存与 CPU 采样：<a href="/docs-cn/context-mode/benchmarks/selfhost/data/celld-resources.jsonl">celld</a>、<a href="/docs-cn/context-mode/benchmarks/selfhost/data/workerd-resources.jsonl">workerd</a>、<a href="/docs-cn/context-mode/benchmarks/selfhost/data/orange-resources.jsonl">OpenOrange</a>。</li>
+  <li><a href="/docs-cn/context-mode/benchmarks/selfhost/data/quality-sessions.jsonl">quality-sessions.jsonl</a>：每个智能体会话一行（套件、系统、组别、任务、成本、是否通过、是否作废、时长）。没有提示词，没有租户名。</li>
+  <li><a href="/docs-cn/context-mode/benchmarks/selfhost/data/analyze.py.txt">analyze.py</a>、<a href="/docs-cn/context-mode/benchmarks/selfhost/data/tables.md">tables.md</a>、<a href="/docs-cn/context-mode/benchmarks/selfhost/data/stats.json">stats.json</a> 和 <a href="/docs-cn/context-mode/benchmarks/selfhost/data/machine.txt">machine.txt</a>。分析用 numpy 和 matplotlib，固定种子（20261204），可重新生成每张表和每张图。</li>
+</ul>
+<p>各系统的运行方式：每个进程挂一个 restart-always 守护进程；把 release <code>deploy</code> 到 celld 机群；workerd 集群连同它的 bucket 和 key 文件；三个 Rivet 引擎，通过 API 创建 <code>default</code> pool，然后是两个 OpenOrange 节点。测试脚本：一个原始延迟脚本（每轮 1,000 个请求、2 个客户端、丢弃 50 个预热请求）、一个挂在按健康门控的负载均衡后面的闭环压测脚本、一个 16 客户端的建租户脚本、一个 kill 脚本（SIGKILL 一个节点，然后回读每条已确认写入）、一个在负载下运行的滚动重启脚本，以及气隙测试用的抓包分类器。智能体运行用 7 个公开任务、各 2 个会话。</p>
+<p>OpenOrange 的补丁位于 <code>dist/runtime/chunks</code>，在 import 里加入 undici 的 <code>EnvHttpProxyAgent</code>，并在设置了 <code>HTTPS_PROXY</code> 时把它选作 worker fetch 的 dispatcher；否则沿用原来的 dispatcher。</p>
+<div class="blog-end"><a class="btn btn-primary" href="https://console.contextmode.ai/login" data-cta="blog-end" data-slug="four-ways-to-self-host-durable-objects">免费开始</a><a class="btn btn-ghost" href="/docs-cn/context-mode/blog" data-cta-link="blog-all-posts" data-install="blog-all-posts">全部文章</a></div>
+</article></main>
+<footer>
+  <div class="wrap x-foot-grid">
+    <div class="x-foot-brand">
+      <a href="/docs-cn/context-mode/" class="topnav-brand" aria-label="Context Mode 首页">Context Mode<span class="cursor"></span></a>
+      <p>编码智能体与模型之间的控制面。</p>
+    </div>
+    <div class="x-foot-col">
+      <p class="x-foot-h">产品</p>
+      <a href="/docs-cn/context-mode/">Context Mode</a>
+      <a href="/docs-cn/context-mode/engine">Engine</a>
+      <a href="/docs-cn/context-mode/open-source/stats">开源数据</a>
+      <a href="/docs-cn/context-mode/context-saving">上下文节省</a>
+      <a href="/docs-cn/context-mode/recall">召回</a>
+      <a href="/docs-cn/context-mode/protect">保护</a>
+    </div>
+    <div class="x-foot-col">
+      <p class="x-foot-h">资源</p>
+      <a href="/docs-cn/context-mode/docs">文档</a>
+      <a href="/docs-cn/context-mode/docs/quick-start">快速开始</a>
+      <a href="/docs-cn/context-mode/docs/ci">无头 CI</a>
+      <a href="/docs-cn/context-mode/pricing">定价</a>
+      <a href="/docs-cn/context-mode/blog">博客</a>
+      <a href="https://status.contextmode.ai">状态</a>
+      <a href="/docs-cn/context-mode/brand">品牌</a>
+      <a href="/docs-cn/context-mode/llms.txt">llms.txt</a>
+    </div>
+    <div class="x-foot-col footer-bench">
+      <p class="x-foot-h">基准测试</p>
+      <a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a>
+      <a href="/docs-cn/context-mode/benchmarks/vs-induction">对比 Induction</a>
+      <a href="/docs-cn/context-mode/try">试用</a>
+      <a href="https://github.com/contextmode/ci-agent-bench/generate">复现</a>
+    </div>
+    <div class="x-foot-col footer-guides">
+      <p class="x-foot-h">指南</p>
+      <a href="/docs-cn/context-mode/guides/reduce-claude-code-costs">如何降低 Claude Code 开销</a>
+      <a href="/docs-cn/context-mode/guides/what-is-a-coding-agent-gateway">什么是编码智能体网关？</a>
+    </div>
+    <div class="x-foot-col">
+      <p class="x-foot-h">公司</p>
+      <a href="/docs-cn/context-mode/about">关于</a>
+      <a href="/docs-cn/context-mode/contact">联系</a>
+      <a href="/docs-cn/context-mode/privacy">隐私</a>
+      <a href="/docs-cn/context-mode/security">安全</a>
+      <a href="/docs-cn/context-mode/partners">合作伙伴</a>
+      <a href="https://console.contextmode.ai/app">控制台</a>
+      <a href="https://github.com/mksglu/context-mode">GitHub</a>
+      <a href="mailto:sales@context-mode.com">联系销售</a>
+    </div>
+  </div>
+  <div class="wrap"><div class="x-foot-base">
+    <span>© 2026 MKSF LTD <a class="x-foot-status" href="https://status.contextmode.ai"><i></i><span>状态</span></a></span>
+    <span class="footer-addr">MKSF LTD · Suite 8805 5 Brayford Square · London E1 0SG · United Kingdom</span>
+  </div></div>
+</footer>
+
+
+<dialog class="cm-dlg" id="cm-signup" aria-labelledby="cm-signup-h" aria-describedby="cm-signup-v">
+<div class="cm-dlg-in">
+<span class="cm-grab" aria-hidden="true"></span>
+<button class="cm-x" type="button" data-close aria-label="关闭"><svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg></button>
+<h2 id="cm-signup-h">免费开始</h2>
+<p class="cm-val" id="cm-signup-v">Context Mode Gateway：你的编码智能体记得你的项目，你也看得见它花了多少。Context Mode Engine 从终端即可安装。</p>
+<div class="cm-prov">
+<a class="btn btn-primary" data-provider="github" href="https://console.contextmode.ai/gh-start"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>使用 GitHub 继续</a>
+<a class="btn btn-ghost" data-provider="google" href="https://console.contextmode.ai/g-start"><svg viewBox="0 0 18 18" aria-hidden="true"><path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 01-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62z"/><path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.84.86-3.04.86-2.34 0-4.32-1.58-5.03-3.7H.96v2.33A9 9 0 009 18z"/><path fill="#FBBC05" d="M3.97 10.72A5.4 5.4 0 013.68 9c0-.6.1-1.18.29-1.72V4.95H.96A9 9 0 000 9c0 1.45.35 2.83.96 4.05l3.01-2.33z"/><path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58C13.46.89 11.43 0 9 0A9 9 0 00.96 4.95l3.01 2.33C4.68 5.16 6.66 3.58 9 3.58z"/></svg>使用 Google 继续</a>
+</div>
+<p class="cm-fine">免费开始：10,000 次请求，全功能，无需信用卡。登录后，控制台会给你一条接入编码智能体的命令。</p>
+<a class="cm-docs" href="/docs-cn/context-mode/docs/quick-start">阅读文档</a>
+</div>
+</dialog>
+<script src="/docs-cn/context-mode/attribution.js" defer></script>
+<script src="/docs-cn/context-mode/onboard.js" defer></script>
+<script src="/docs-cn/context-mode/site.js" defer></script>
+</body>
+</html>

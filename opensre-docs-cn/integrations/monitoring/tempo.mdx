@@ -1,0 +1,195 @@
+---
+title: "Grafana Tempo"
+description: "连接 Grafana Tempo，让 OpenSRE 在事件期间查询分布式追踪"
+---
+
+## 概览
+
+OpenSRE 使用 Grafana Tempo 调查与追踪（trace）相关的告警——按服务搜索 span、按 ID 获取完整追踪、列出已埋点的服务，并按错误状态或延迟过滤。
+
+该集成通过 HTTP API **直接**与 Tempo 通信，不需要 Grafana 实例或数据源代理。如果你运行完整的 Grafana 技术栈，[Grafana](/integrations/monitoring/grafana) 集成已经能通过数据源代理访问 Tempo——当你单独运行 Tempo 时，请使用本集成。
+
+## 前置条件
+
+- Grafana Tempo 1.4+
+- OpenSRE 环境到你的 Tempo 实例的网络访问
+- 仅当你的部署需要认证时才需要凭证（很多部署在网关后面无需认证即可运行）
+
+## 配置
+
+### 方式 1：交互式 CLI
+
+```bash
+opensre integrations setup tempo
+```
+
+系统会提示你输入 Tempo URL 和可选的认证信息。如果 Tempo 无需认证即可运行，认证字段留空即可。
+
+### 方式 2：环境变量
+
+添加到你的 `.env`：
+
+```bash
+TEMPO_URL=http://localhost:3200
+TEMPO_API_KEY=<bearer-token>       # optional
+TEMPO_USERNAME=<username>          # optional (basic auth)
+TEMPO_PASSWORD=<token>             # optional (basic auth)
+TEMPO_ORG_ID=<tenant-id>           # optional (X-Scope-OrgID for multi-tenant)
+```
+
+| 变量 | 默认值 | 说明 |
+| --- | --- | --- |
+| `TEMPO_URL` | — | **必填。** Tempo HTTP API 的基础 URL |
+| `TEMPO_API_KEY` | *（空）* | 用于认证的 Bearer token |
+| `TEMPO_USERNAME` | *（空）* | Basic 认证的用户名 |
+| `TEMPO_PASSWORD` | *（空）* | Basic 认证的密码 |
+| `TEMPO_ORG_ID` | *（空）* | 多租户部署中作为 `X-Scope-OrgID` 发送的租户 ID |
+
+### 方式 3：持久化存储
+
+集成会持久化保存到 `~/.opensre/integrations.json`：
+
+```json
+{
+  "version": 1,
+  "integrations": [
+    {
+      "id": "tempo-prod",
+      "service": "tempo",
+      "status": "active",
+      "credentials": {
+        "url": "http://localhost:3200",
+        "api_key": ""
+      }
+    }
+  ]
+}
+```
+
+## 凭证
+
+认证是可选的。很多 Tempo 部署在网关后面无需认证即可运行。
+
+当需要认证时，提供以下方式之一：
+
+- Bearer token → `TEMPO_API_KEY`
+- Basic 认证 → `TEMPO_USERNAME` / `TEMPO_PASSWORD`
+- 多租户 → 将 `TEMPO_ORG_ID` 作为 `X-Scope-OrgID`
+
+根据你的部署，在 Tempo / 网关的身份提供方（identity provider）中创建令牌或账户。如果 Tempo 无需认证即可运行，配置时认证字段留空即可。
+
+## 工具
+
+OpenSRE 只暴露一个 `query_tempo` 工具，通过 `action` 参数区分操作：
+
+| 操作 | 用途 |
+| --- | --- |
+| `search` | 按服务、span 名称、时长和标签（TraceQL）搜索追踪；每条追踪返回一行摘要 |
+| `get_trace` | 按 ID 获取完整追踪并展平其 span |
+| `list_services` | 列出注册到 Tempo 的服务 |
+| `list_span_names` | 列出注册到 Tempo 的 span 名称 |
+
+### search
+
+```text
+query_tempo(action="search", service="checkout-service", min_duration_ms=500)
+query_tempo(action="search", tags={"http.status_code": "500"})
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `service` | 按 `resource.service.name` 过滤 |
+| `span_name` | 按 span 名称过滤 |
+| `min_duration_ms` | 追踪最小时长 |
+| `max_duration_ms` | 追踪最大时长 |
+| `tags` | 键/值形式的 span 属性 |
+| `time_range_minutes` | 回溯时间窗口（默认 60） |
+| `limit` | 返回追踪的最大数量（默认 20） |
+
+### get_trace
+
+```text
+query_tempo(action="get_trace", trace_id="4f8c...e21")
+```
+
+### list_services
+
+```text
+query_tempo(action="list_services")
+```
+
+### list_span_names
+
+```text
+query_tempo(action="list_span_names")
+```
+
+## 验证
+
+```bash
+opensre integrations verify tempo
+```
+
+预期输出：
+
+```
+Service: tempo
+Status:  passed
+Detail:  Connected to Grafana Tempo HTTP API (/api/search/tags).
+```
+
+### 本地 Docker 验证
+
+使用仓库自带的本地配置启动一个一次性的 all-in-one Tempo：
+
+```bash
+docker run --rm --detach --name opensre-tempo \
+  --publish 127.0.0.1:3200:3200 \
+  --publish 127.0.0.1:4318:4318 \
+  --volume "$PWD/tests/e2e/tempo/tempo-local.yaml:/etc/tempo.yaml:ro" \
+  grafana/tempo:2.7.2 -config.file=/etc/tempo.yaml
+until curl --fail --silent http://127.0.0.1:3200/ready; do sleep 1; done
+```
+
+通过 OTLP/HTTP 注入一条最近的、耗时两秒的 checkout 错误追踪：
+
+```bash
+uv run python -m tests.e2e.tempo.local_seed
+```
+
+在源码检出目录中运行 `uv run opensre integrations setup tempo`。URL 输入 `http://127.0.0.1:3200`，bearer token、用户名、密码和租户提示均留空。然后验证连接：
+
+```bash
+uv run opensre integrations verify tempo
+```
+
+验证器应报告成功连接到搜索 API。通过一轮智能体对话来演练搜索、列出标签和获取追踪这几个操作：
+
+```bash
+uv run opensre ask --allowed-tool query_tempo \
+  "Use query_tempo to list services, list span names, search the last 60 minutes for checkout-service, and fetch the full trace returned by the search. Report the trace ID, root span, duration, HTTP status, and span status."
+```
+
+结果应包含 `checkout-service`、`POST /checkout`、两秒的时长、HTTP 状态 `500` 以及一个错误 span。演练结束后停止这个一次性实例：
+
+```bash
+docker stop opensre-tempo
+```
+
+该实例没有认证和 TLS。两个端口都只绑定到回环地址，所有追踪数据都会随容器一起丢弃。
+
+## 故障排查
+
+| 症状 | 解决方法 |
+| --- | --- |
+| **Connection refused** | 检查 URL 和端口。Tempo 的默认 HTTP 端口是 `3200`。 |
+| **HTTP 401** | 如果你的部署需要认证，请设置 `TEMPO_API_KEY` 或 `TEMPO_USERNAME`/`TEMPO_PASSWORD`。 |
+| **HTTP 404 on verify** | 检查 Tempo 版本——`/api/search/tags` 需要 Tempo 1.4 及以上。 |
+| **No traces returned** | 确认服务已向 Tempo 发送追踪，且时间范围覆盖了关注的时间段。 |
+| **Multi-tenant 400** | 将 `TEMPO_ORG_ID` 设置为正确的租户 ID。 |
+
+## 安全
+
+- 如果 Tempo 支持认证，请使用**只读**的 token 或服务账户。
+- 将凭证保存在 `.env` 中，切勿写入代码。
+- 限制对 Tempo 的网络访问——OpenSRE 只需要 HTTP API 端口（默认为 `3200`）。

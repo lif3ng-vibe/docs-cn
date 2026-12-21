@@ -12,7 +12,7 @@ title: "如何使用 GStack iOS 测试 iOS 应用"
 - 装有 Xcode 16.0+ 的 macOS（`xcrun devicectl --version` 必须能成功运行）。Xcode 16 自带 `devicectl` 经 USB 连接设备所用的 CoreDevice 隧道。
 - 一台运行 iOS/iPadOS 16 或更高版本的真实 iPhone 或 iPad（iPad 的台前调度与多窗口布局尚未在真机上验证）。设备已解锁、已与你的 Mac 配对，并在"设置 → 隐私与安全性"中开启**开发者模式**（Developer Mode）。
 - 一个 Apple 开发者团队——免费的个人团队即可完成真机调试部署。你需要的是团队 ID（如 `623FYQ2M88`），不是证书 ID。在 Xcode → Settings → Accounts → 你的 Apple ID → 团队列表里可以找到。安装配置会在首次部署时通过 `-allowProvisioningUpdates -allowProvisioningDeviceRegistration` 为你的设备签名应用。
-- 已安装 gstack（`./setup` 已完成；`gstack-ios-qa-regen` 和 `gstack-ios-qa-daemon` 必须在 PATH 上）。
+- 已安装 gstack，并装上选择加入的 `ios` 技能（`/ios-qa`、`/ios-fix`、`/ios-design-review`、`/ios-clean`、`/ios-sync` 都不在默认 Core-10 安装之内）：运行 `~/.claude/skills/gstack/setup --add-include ios-qa,ios-fix,ios-design-review,ios-clean,ios-sync`（或者用 `--pack ios` 设置你的激活包列表），并确认 `gstack-ios-qa-regen` 与 `gstack-ios-qa-daemon` 在 PATH 上。
 - PATH 上有 Bun 运行时（`bun --version`）。Mac 侧的守护进程是一个 bun 进程。
 
 如果要使用可选的远程 agent（Tailscale）模式，还需要在 Mac 上安装 Tailscale，并保证 `/var/run/tailscale.sock` 可读。

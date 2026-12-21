@@ -1,0 +1,170 @@
+[
+  {
+    "slug": "getting-started",
+    "title": "快速上手",
+    "group": "从这里开始",
+    "description": "配置 Agentic Awesome Skills，发现你的第一批技能，并用 AAS Core 审阅项目技术栈。比较直接安装、技能包与受支持的智能体。"
+  },
+  {
+    "slug": "aas-core",
+    "title": "AAS Core",
+    "group": "从这里开始",
+    "description": "使用本地 AAS Core CLI 与 MCP 检索技能、记录智能体选择的技术栈、校验其清单，并在单独安装前预览计划。"
+  },
+  {
+    "slug": "usage",
+    "title": "使用指南",
+    "group": "从这里开始",
+    "description": "学习如何编排 AAS 技能栈、在编码智能体中调用技能、写聚焦的提示词，并把多份指令组合成实用的项目工作流。"
+  },
+  {
+    "slug": "walkthrough",
+    "title": "实战演练",
+    "group": "从这里开始",
+    "description": "阅读 AAS v8.2.0 维护清扫的历史演练，涵盖整合的社区 PR、文档更新、经验证的修复与发布步骤。"
+  },
+  {
+    "slug": "visual-guide",
+    "title": "图解指南",
+    "group": "从这里开始",
+    "description": "通过图示了解 AAS 仓库、技能文件解剖、分类与安装路径。跟着可视化示例学习查找、使用和创建技能。"
+  },
+  {
+    "slug": "skills-library-overview",
+    "title": "技能库概览",
+    "group": "核心概念",
+    "description": "理解 Agentic Awesome Skills 技能库的组织方式：能力分区、风险标签、发现选项与可用的分发形态。"
+  },
+  {
+    "slug": "ai-agent-skills",
+    "title": "面向编码智能体的 AI 技能",
+    "group": "核心概念",
+    "description": "了解 AI 技能在 Codex、Claude Code 与 Cursor 中的工作方式。编写一个 SKILL.md 文件，并试用调试、回归测试与规划示例。"
+  },
+  {
+    "slug": "skills-vs-mcp-tools",
+    "title": "技能与 MCP 工具",
+    "group": "核心概念",
+    "description": "比较可复用的技能指令、本地 AAS MCP 目录访问、外部 MCP 工具与 CLI 命令。选一条入门路径，理解预览的边界。"
+  },
+  {
+    "slug": "discovery-manifest",
+    "title": "发现清单",
+    "group": "核心概念",
+    "description": "阅读 AAS 发现清单合约、必填字段与推荐的宿主行为。了解客户端如何定位目录数据并理解镜像文件。"
+  },
+  {
+    "slug": "nextjs-app-router-code-review",
+    "title": "Next.js App Router 代码评审 playbook",
+    "group": "工作流与插件",
+    "description": "用可复用的清单评审 Next.js App Router PR，含一个缓存实战示例与一段面向 Claude Code 或 Codex 的提示词。用证据汇报发现。"
+  },
+  {
+    "slug": "plugins",
+    "title": "Codex 插件与 Claude Code 技能包",
+    "group": "工作流与插件",
+    "description": "使用官方 AAS Core 插件比较技能，在 Codex CLI 安装 Essentials 包，或为你的工作流挑选 Claude Code 插件。"
+  },
+  {
+    "slug": "bundles",
+    "title": "技能包",
+    "group": "工作流与插件",
+    "description": "浏览 AAS 起步技能包与面向开发、设计、安全和维护的专项插件包，为下一个项目挑一组聚焦的技能。"
+  },
+  {
+    "slug": "workflows",
+    "title": "工作流",
+    "group": "工作流与插件",
+    "description": "跟随面向任务的 AAS 工作流：发布应用、安全审计、构建智能体与浏览器测试，含技能序列与已记录的实战案例。"
+  },
+  {
+    "slug": "specialized-plugin-roadmap",
+    "title": "插件路线图",
+    "group": "工作流与插件",
+    "description": "审阅 AAS 专项插件的覆盖范围、组成决策与验证说明。比较相近插件，理解每个技能包成文的范围。"
+  },
+  {
+    "slug": "codex-cli-skills",
+    "title": "Codex 技能安装配置与示例",
+    "group": "宿主集成",
+    "description": "为单个项目安装 Codex 技能，在应用或 CLI 中运行并检查结果。安装前可用本地 AAS Core 审阅更大的选择范围。"
+  },
+  {
+    "slug": "claude-code-skills",
+    "title": "Claude Code",
+    "group": "宿主集成",
+    "description": "把 Claude Code 连接到本地 AAS MCP，检查配置，为项目选择技能，并在审阅计划前校验所选技术栈。"
+  },
+  {
+    "slug": "cursor-skills",
+    "title": "Cursor",
+    "group": "宿主集成",
+    "description": "在 Cursor 中配置 Agentic Awesome Skills，挑选起步指令并试用聚焦的提示词。比较直接安装技能与按项目选定技能。"
+  },
+  {
+    "slug": "gemini-cli-skills",
+    "title": "Gemini CLI",
+    "group": "宿主集成",
+    "description": "安装并在 Gemini CLI 中使用 Agentic Awesome Skills。为你的开发任务和项目找到起步技能、调用示例与聚焦的提示词。"
+  },
+  {
+    "slug": "kiro-integration",
+    "title": "Kiro",
+    "group": "宿主集成",
+    "description": "把 Agentic Awesome Skills 集成进 Kiro：从安装、技能调用到规格驱动的工作流、steering 文件与聚焦的起步技能包。"
+  },
+  {
+    "slug": "local-config",
+    "title": "本地配置",
+    "group": "宿主集成",
+    "description": "查看一份有文档的 AAS 本地配置快照：优先技能、目录组织，以及面向聚焦开发环境的建议。"
+  },
+  {
+    "slug": "security-and-antivirus",
+    "title": "安全与杀毒软件",
+    "group": "帮助与安全",
+    "description": "理解 AAS 的信任边界，在安装前审阅技能，并正确应对杀毒软件告警。为第三方指令采用更安全的默认操作。"
+  },
+  {
+    "slug": "security-skills",
+    "title": "安全技能",
+    "group": "帮助与安全",
+    "description": "浏览 AAS 安全相关技能及其描述与来源链接。在选择工作流前检视每条指令的范围与要求。"
+  },
+  {
+    "slug": "agent-overload-recovery",
+    "title": "智能体过载恢复",
+    "group": "帮助与安全",
+    "description": "从大体积技能目录导致的智能体过载中恢复。按 Linux、macOS 与 Windows 分节操作，再用聚焦选择避免再次过载。"
+  },
+  {
+    "slug": "windows-truncation-recovery",
+    "title": "Windows 恢复",
+    "group": "帮助与安全",
+    "description": "用谨慎的手动步骤、备份指引和可选的批处理助手，从 Windows 智能体截断崩溃循环中恢复，并了解预防建议。"
+  },
+  {
+    "slug": "faq",
+    "title": "常见问题",
+    "group": "帮助与安全",
+    "description": "关于 Agentic Awesome Skills 的常见解答：安装、受支持的智能体、安全、技能使用、故障排查，以及参与共建这个开放技能库。"
+  },
+  {
+    "slug": "agentic-awesome-skills-vs-awesome-claude-skills",
+    "title": "技能库对比",
+    "group": "横向对比",
+    "description": "比较 Agentic Awesome Skills 与 VoltAgent Awesome Agent Skills：发现方式、本地技术栈选择、受支持的智能体与各自的取舍。"
+  },
+  {
+    "slug": "best-claude-code-skills-github",
+    "title": "GitHub 上的 Claude Code 技能",
+    "group": "横向对比",
+    "description": "评估 GitHub 上的 Claude Code 技能仓库，比较发现与分发方式，找到为项目选技能的实用起点。"
+  },
+  {
+    "slug": "best-cursor-skills-github",
+    "title": "GitHub 上的 Cursor 技能",
+    "group": "横向对比",
+    "description": "评估 GitHub 上的 Cursor 技能仓库，比较安装与发现方式，挑选适合你开发工作流的可复用指令。"
+  }
+]

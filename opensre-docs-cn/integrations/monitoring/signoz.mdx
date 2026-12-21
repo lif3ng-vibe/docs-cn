@@ -1,0 +1,237 @@
+---
+title: "SigNoz"
+description: "连接 SigNoz，让 OpenSRE 能够查询日志、指标与追踪"
+---
+
+## 概览
+
+通过 Query Range API 查询 [SigNoz](https://signoz.io) 的日志、指标与追踪数据。
+
+OpenSRE 使用 `POST /api/v5/query_range` 来驱动 `query_signoz_logs`、`query_signoz_metrics` 与 `query_signoz_traces`。请配置 **`SIGNOZ_URL`** 和 **`SIGNOZ_API_KEY`**（服务账户密钥）。
+
+## 前提条件
+
+- 一个正在运行的 SigNoz 实例（Cloud、自托管，或[本地 Docker](#本地-docker-快速上手)）
+- 一个 SigNoz **服务账户 API 密钥**（见[凭据](#凭据)）
+
+## 配置
+
+### 方式 1：交互式 CLI
+
+```bash
+opensre integrations setup signoz
+```
+
+该安装流程只会提示输入 SigNoz URL 和 API 密钥。
+
+### 方式 2：环境变量
+
+```bash
+export SIGNOZ_URL="http://localhost:8080"
+export SIGNOZ_API_KEY="<service-account-api-key>"
+```
+
+| 变量 | 说明 |
+| --- | --- |
+| `SIGNOZ_URL` | SigNoz 基础 URL（本地 Docker：`http://localhost:8080`） |
+| `SIGNOZ_API_KEY` | 服务账户 API 密钥 |
+
+### 本地 Docker 快速上手
+
+如果你已经在运行 SigNoz，请跳过本节，直接进行上文的凭据与环境变量配置。
+
+<Warning>
+SigNoz 已彻底弃用其 `docker-compose.yaml` / `install.sh` 安装路径，转而采用名为
+**Foundry** 的新安装器——检出的 `signoz` 仓库中已完全不存在
+`signoz/docker/docker-compose.yaml` 文件。已对当前 `SigNoz/signoz` 仓库实测确认：
+`deploy/install.sh` 现在只会打印一条弃用通知后退出，并指向
+[signoz.io/docs/install/docker](https://signoz.io/docs/install/docker/)。
+</Warning>
+
+```bash
+curl -fsSL https://signoz.io/foundry.sh | bash
+```
+
+将远程脚本通过管道传入 `bash`，会以你当前 shell 的权限执行该 URL 当前返回的任何内容。
+如果你的环境对此有顾虑，请改为下载并校验一个固定版本的发布包（GitHub 上的
+`SigNoz/foundry` 随每个版本发布校验和文件）：
+
+```bash
+VERSION=v0.2.17
+curl -fsSLO "https://github.com/SigNoz/foundry/releases/download/${VERSION}/foundry_darwin_arm64.tar.gz"
+curl -fsSLO "https://github.com/SigNoz/foundry/releases/download/${VERSION}/foundry_${VERSION#v}_checksums.txt"
+shasum -a 256 -c <(grep darwin_arm64 "foundry_${VERSION#v}_checksums.txt") && \
+  tar -xzf foundry_darwin_arm64.tar.gz && \
+  sudo mv foundryctl /usr/local/bin/
+```
+
+请将 `darwin_arm64` 替换为你的平台（`linux_amd64`、`linux_arm64` 等），并在 Linux 上
+用 `sha256sum` 代替 `shasum -a 256`。
+
+```bash
+cat > casting.yaml << 'EOF'
+apiVersion: v1alpha1
+kind: Installation
+metadata:
+  name: signoz
+spec:
+  deployment:
+    flavor: compose
+    mode: docker
+EOF
+foundryctl cast -f casting.yaml
+```
+
+`foundryctl cast` 会校验环境、在 `pours/` 下生成 Docker Compose 文件，并一步启动
+所有容器。UI 与 API 监听 **http://localhost:8080**（不是 3301）。
+
+```bash
+# ... later, teardown:
+docker compose -f pours/deployment/compose.yaml down
+```
+
+## 凭据
+
+在 SigNoz 中：进入 **Settings → Service Accounts**（设置 → 服务账户）→ 创建一个服务账户 → **Keys**（密钥）→ **Add Key**（添加密钥）。
+复制该密钥（仅显示一次）。
+
+## 工具
+
+| 工具 | 功能说明 |
+| --- | --- |
+| `query_signoz_logs` | 按服务、严重级别与时间窗口搜索日志 |
+| `query_signoz_metrics` | 查询 CPU、内存与请求速率信号 |
+| `query_signoz_traces` | 查询错误 span、延迟分位数与依赖关系 |
+
+### 支持的指标（V1）
+
+| 别名 | 实际的 SigNoz 指标 |
+|-------|---------------------|
+| `cpu_usage` | `system_cpu_usage` |
+| `memory_usage` | `system_memory_usage` |
+| `request_rate` | `signoz_calls_total` |
+
+你也可以传入 SigNoz 已知的任何原始指标名称。
+对于延迟分位数（p95/p99），优先使用 `query_signoz_traces`。
+
+## 验证
+
+```bash
+opensre integrations verify signoz
+```
+
+预期的验证输出会提及 SigNoz Query API（`/api/v2/metrics`、`/api/v5/query_range`）。
+
+## 故障排查
+
+| 现象 | 解决方法 |
+|---|---|
+| `SigNoz configuration is incomplete` | 同时设置 `SIGNOZ_URL` 和 `SIGNOZ_API_KEY`。 |
+| 验证时出现 `HTTP 401` | 重新生成服务账户密钥；检查 URL（本地 Docker：端口 **8080**）。 |
+| `No logs returned` | 确认 SigNoz 中存在遥测数据，且过滤字段匹配（日志对应 `service.name`）。 |
+| `No metrics returned` | 在 SigNoz Metrics Explorer 中核实指标名称；对未知指标，空结果会返回警告。 |
+
+## 安全
+
+- 使用具有查询访问所需最小权限的专用 SigNoz 服务账户密钥。
+- 将 `SIGNOZ_API_KEY` 存放在 `.env` 或密钥管理器中——不要提交到版本控制。
+
+## 补充
+
+### API 参考
+
+- 端点：`POST {SIGNOZ_URL}/api/v5/query_range`
+- 认证头：`SigNoz-Api-Key: <YOUR_API_KEY>`
+- 验证探测：`GET {SIGNOZ_URL}/api/v2/metrics`
+
+### 本地验证流程
+
+已对一个真实的本地 SigNoz 环境（通过上文的 Foundry）实测验证。请先发送一些真实
+遥测数据——空环境只能证明连通性，而不能证明工具能返回数据：
+
+```bash
+python3 -m venv /tmp/signoz-otel-venv && source /tmp/signoz-otel-venv/bin/activate
+pip install opentelemetry-api opentelemetry-sdk opentelemetry-exporter-otlp-proto-http
+
+python3 - << 'PY'
+import logging, time
+from opentelemetry import metrics, trace
+from opentelemetry.exporter.otlp.proto.http.metric_exporter import OTLPMetricExporter
+from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter
+from opentelemetry.exporter.otlp.proto.http._log_exporter import OTLPLogExporter
+from opentelemetry.sdk._logs import LoggerProvider, LoggingHandler
+from opentelemetry.sdk._logs.export import BatchLogRecordProcessor
+from opentelemetry.sdk.metrics import MeterProvider
+from opentelemetry.sdk.metrics.export import PeriodicExportingMetricReader
+from opentelemetry.sdk.resources import Resource
+from opentelemetry.sdk.trace import TracerProvider
+from opentelemetry.sdk.trace.export import BatchSpanProcessor
+
+resource = Resource.create({"service.name": "payment-service-verify"})
+trace_provider = TracerProvider(resource=resource)
+trace_provider.add_span_processor(BatchSpanProcessor(OTLPSpanExporter(endpoint="http://localhost:4318/v1/traces")))
+trace.set_tracer_provider(trace_provider)
+tracer = trace.get_tracer(__name__)
+
+meter_provider = MeterProvider(resource=resource, metric_readers=[
+    PeriodicExportingMetricReader(OTLPMetricExporter(endpoint="http://localhost:4318/v1/metrics"), export_interval_millis=2000)
+])
+metrics.set_meter_provider(meter_provider)
+error_counter = metrics.get_meter(__name__).create_counter("payment_errors_total")
+
+log_provider = LoggerProvider(resource=resource)
+log_provider.add_log_record_processor(BatchLogRecordProcessor(OTLPLogExporter(endpoint="http://localhost:4318/v1/logs")))
+logger = logging.getLogger("payment-service-verify")
+logger.setLevel(logging.ERROR)
+logger.addHandler(LoggingHandler(level=logging.ERROR, logger_provider=log_provider))
+
+with tracer.start_as_current_span("process_payment"):
+    logger.error("Payment gateway timeout: connection refused to billing-api")
+    error_counter.add(1, {"error.type": "gateway_timeout"})
+
+time.sleep(4)
+trace_provider.shutdown(); meter_provider.shutdown(); log_provider.shutdown()
+PY
+```
+
+`opensre integrations verify` 会优先检查已保存的存储记录，其次才是环境变量，而
+Chat 会话只有在存储中完全没有记录时才会回退到环境变量——任何服务的任何现存记录
+都会彻底阻断环境变量解析。请在验证之前将 `OPENSRE_INTEGRATIONS_STORE_PATH` 指向
+一个全新空目录内的路径，这样真实保存的记录就不会遮蔽上文的 `SIGNOZ_*` 变量，
+你的真实配置也永远不会被读取或写入：
+
+```bash
+export OPENSRE_DEMO_STORE_DIR="$(mktemp -d /tmp/opensre-signoz-demo.XXXXXX)"
+export OPENSRE_INTEGRATIONS_STORE_PATH="$OPENSRE_DEMO_STORE_DIR/integrations.json"
+```
+
+验证，然后询问智能体：
+
+```bash
+opensre integrations verify signoz
+```
+
+```
+SERVICE │ SOURCE    │ STATUS   │ DETAIL
+signoz  │ local env │ ✓ passed │ Connected to SigNoz Query API (/api/v2/metrics,
+        │           │          │ /api/v5/query_range for logs/metrics/traces).
+```
+
+```bash
+opensre
+```
+
+提问：*Why is payment-service-verify erroring? Check SigNoz logs, traces, and metrics.*（为什么 payment-service-verify 在报错？检查 SigNoz 的日志、追踪与指标。）
+
+智能体会针对这个确切的本地环境调用 `query_signoz_logs`、`query_signoz_traces` 与
+`query_signoz_metrics`，并找出预置的故障：来自 `payment-service-verify` 的
+一条 ERROR 日志，报告 `connection refused to billing-api`，且整个时间窗口内没有
+任何 `billing-api` 遥测数据——说明该服务并未运行。
+
+清理：
+
+```bash
+docker compose -f pours/deployment/compose.yaml down
+rm -rf "$OPENSRE_DEMO_STORE_DIR" /tmp/signoz-otel-venv
+unset OPENSRE_DEMO_STORE_DIR OPENSRE_INTEGRATIONS_STORE_PATH SIGNOZ_URL SIGNOZ_API_KEY
+```

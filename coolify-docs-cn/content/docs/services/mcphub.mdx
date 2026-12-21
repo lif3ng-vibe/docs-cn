@@ -1,0 +1,62 @@
+---
+title: "MCPHub"
+description: "统一管理并路由多个 MCP 服务器的中心。"
+og:
+  description: "Here you can find the documentation for hosting MCPHub with Coolify."
+category: "AI"
+icon: "/docs-cn/coolify/images/services/mcphub-logo.svg"
+---
+
+# MCPHub
+
+<ZoomImage src="/docs-cn/coolify/images/services/mcphub-logo.svg" alt="MCPHub 标志" />
+
+## MCPHub 是什么？
+
+MCPHub 是一个面向 Model Context Protocol（MCP）服务器的中心（hub）。它可以在一处运行多个 MCP 服务器，并为 Claude Desktop 或 Cursor 等 AI 客户端提供一个统一的连接端点。
+
+你可以将服务器分组，控制谁可以访问每个服务器或分组，并通过 Web 仪表盘添加服务器。可选的智能路由（smart routing）功能利用向量搜索为请求找到合适的工具。
+
+## 部署 MCPHub
+
+1. 在 Coolify 中创建一个新资源，并从服务列表中选择 **MCPHub**。
+2. 点击 **Deploy**（部署）。
+3. 等待 `mcphub` 与 `postgres` 服务显示为健康状态。
+4. 打开该服务的域名并登录：
+   - **Username**（用户名）：`admin`
+   - **Password**（密码）：`SERVICE_PASSWORD_ADMIN` 环境变量的值。
+5. 在仪表盘中添加你的 MCP 服务器。
+
+## 连接 AI 客户端
+
+在你的 MCP 客户端中使用以下端点：
+
+| 端点 | 说明 |
+| :--- | :--- |
+| `https://<your-domain>/mcp` | 所有服务器 |
+| `https://<your-domain>/mcp/<group>` | 单个分组 |
+| `https://<your-domain>/mcp/<server>` | 单个服务器 |
+| `https://<your-domain>/mcp/$smart` | 智能路由（必须启用） |
+
+## 智能路由
+
+智能路由默认处于禁用状态。启用步骤：
+
+1. 将 `SMART_ROUTING_ENABLED` 设置为 `true`。
+2. 将 `OPENAI_API_KEY` 设置为你的 API 密钥。
+3. 可选：设置 `OPENAI_API_BASE_URL` 与 `EMBEDDING_MODEL`，以使用 OpenAI 兼容的服务商或其他嵌入模型。
+4. 重启该服务。
+
+内置的 PostgreSQL 数据库带有 `pgvector` 扩展，智能路由使用它来存储嵌入（embeddings）。
+
+## 注意事项
+
+- MCPHub 仅在首次启动且尚无用户时读取 `SERVICE_PASSWORD_ADMIN`。如果之后更改该变量，`admin` 密码不会随之改变，请在仪表盘中修改。
+- `MCPHUB_CREDENTIAL_ENCRYPTION_KEY` 用于加密已保存的个人凭据。保存凭据之后请勿更改它，否则 MCPHub 将无法用新密钥解密这些凭据。
+- 数据存储在 `mcphub-data` 与 `mcphub-postgres-data` 卷中。
+
+## 相关链接
+
+- [官方文档](https://docs.mcphub.app/?utm_source=coolify.io)
+- [智能路由](https://docs.mcphub.app/features/smart-routing?utm_source=coolify.io)
+- [GitHub](https://github.com/samanhappy/mcphub?utm_source=coolify.io)

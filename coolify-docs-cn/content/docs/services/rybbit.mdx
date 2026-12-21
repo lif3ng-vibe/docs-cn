@@ -1,6 +1,6 @@
 ---
 title: "Rybbit"
-description: "A lightweight, open-source web analytics tool that prioritizes user privacy by not using cookies."
+description: "一款轻量级的开源网站分析工具，不使用 cookie，优先保护用户隐私。"
 og:
   description: "Here you can find the documentation for hosting Rybbit with Coolify."
 category: "分析"
@@ -9,20 +9,29 @@ icon: "/docs-cn/coolify/images/services/rybbit.svg"
 
 <img src="/docs-cn/coolify/images/services/rybbit.svg" alt="Rybbit" />
 
-## What is Rybbit?
+## 什么是 Rybbit？
 
-Rybbit is a next-gen, open source, lightweight, cookieless web & product analytics for everyone.
+Rybbit 是面向所有人的新一代开源、轻量、无 cookie 的网站与产品分析（web & product analytics）工具。
 
-## Configuration
+## 配置
 
-- set frontend URL.
-- set backend URL to `$frontend_URL/api` and uncheck the "Strip Prefixes" option.
+为 `rybbit` 服务设置域名。自 Coolify v4.7.0 起，模板会把同一域名下的 `/api` 路由到端口 3001 上的 `rybbit_backend` 服务，并保留 `/api` 前缀，因此你无需设置后端域名。
 
-# Screenshots
+### 修复现有服务的注册与登录问题
+
+在较旧的 Rybbit 服务中，`/api` 请求可能出现 404 错误，导致注册和登录失败。修复方法如下：
+
+1. 打开 **Configuration > General > Edit Compose File**（配置 > 常规 > 编辑 Compose 文件）。
+2. 在 `rybbit_backend` 的 `environment` 列表中添加 `SERVICE_URL_RYBBIT_3001=/api`。
+3. 在 Compose 文件中把 `rybbit_backend` 服务移到 `rybbit` 服务之前，然后保存。
+4. 打开 `rybbit_backend` 的设置，在 **Advanced**（高级）中把 **Path prefixes**（路径前缀）设为 **Keep prefixes**（保留前缀）。
+5. 重新部署该服务。
+
+# 截图
 
 <ZoomImage src="/docs-cn/coolify/images/services/rybbit-app.webp" />
 
-## Links
+## 相关链接
 
-- [Official Website](https://www.rybbit.io/)
+- [官方网站](https://www.rybbit.io/)
 - [GitHub](https://github.com/rybbit-io/rybbit)

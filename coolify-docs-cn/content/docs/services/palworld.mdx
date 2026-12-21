@@ -19,6 +19,16 @@ Palworld 是一款多人的开放世界生存建造游戏，在广阔的世界�
 - 自定义服务器配置
 - 存档管理
 
+## 升级到 Palworld 服务器 v2
+
+新建的服务使用 palworld-server-docker v2.8.1。现有服务会继续沿用当前镜像，直到你在 **Configuration > General > Edit Compose File**（配置 > 常规 > 编辑 Compose 文件）中更改为止。
+
+1. 备份服务器数据。
+2. 使用端口 8212 上的 REST API。RCON 已弃用。
+3. 使用 `PLAYERS`，而不是 `MAX_PLAYERS`。
+
+参见[官方发布说明](https://github.com/thijsvanloef/palworld-server-docker/releases/tag/2.0.0?utm_source=coolify.io)。
+
 ## 相关链接
 
 - [官方网站](https://www.pocketpair.jp/palworld)

@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280">
+<title>设计 L — 地铁线路图</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;700&family=IBM+Plex+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#ffffff; --ink:#1a1a1a; --ink2:#5c5c5c; --line:#e4e4e4; --panel:#f5f5f7;
+    --l-tut:#00a651; --l-bp:#e5322d; --l-tk:#f7a800; --l-tk-ink:#8a6400; --l-wf:#7b4fa0; --l-rp:#0060a8;
+    --sans:'IBM Plex Sans','Noto Sans SC',sans-serif;
+    --mono:'IBM Plex Mono','Noto Sans SC',monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{max-width:1280px;margin:0 auto;overflow-x:hidden}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.8}
+  ::selection{background:rgba(0,96,168,.18)}
+  .mono{font-family:var(--mono)}
+
+  /* ================= 顶部线路带（全线网图导航） ================= */
+  .netbar{background:var(--paper);border-bottom:2px solid var(--ink)}
+  .netbar .row1{display:flex;align-items:center;gap:18px;padding:12px 40px 6px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;white-space:nowrap}
+  .brand .roundel{width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:-.02em}
+  .brand .en{font-family:var(--mono);font-size:11px;color:var(--ink2);font-weight:400}
+  .netlinks{display:flex;gap:2px;margin-left:10px}
+  .netlinks a{display:flex;align-items:center;gap:7px;text-decoration:none;color:var(--ink2);font-size:12.5px;padding:5px 12px;border-radius:14px}
+  .netlinks a .dot{width:8px;height:8px;border-radius:50%;flex:none}
+  .netlinks a:hover{background:var(--panel);color:var(--ink)}
+  .netlinks a.on{background:var(--ink);color:#fff;font-weight:700}
+  .netbar .grow{flex:1}
+  .shield{display:inline-flex;align-items:center;font-family:var(--mono);font-size:10.5px;border:1px solid var(--ink);border-radius:3px;overflow:hidden;white-space:nowrap}
+  .shield .k{background:var(--ink);color:#fff;padding:3px 7px;letter-spacing:.04em}
+  .shield .v{background:#fff;color:var(--ink);padding:3px 8px;font-weight:700}
+  .netmap{padding:2px 40px 10px}
+  .netmap svg{display:block;width:100%;height:auto}
+  .netmap text{font-family:var(--mono);font-size:8.6px;fill:var(--ink2)}
+  .netmap text.stn{fill:var(--ink);font-weight:700;font-family:var(--sans);font-size:11px}
+  .netmap text.cur{fill:var(--l-bp)}
+
+  /* ================= 布局壳 ================= */
+  .shell{display:grid;grid-template-columns:262px minmax(0,1fr);min-height:760px}
+
+  /* ================= 侧栏 = 线路图导航 ================= */
+  .lnav{border-right:2px solid var(--ink);padding:26px 0 22px;background:#fff}
+  .lnav .route{position:relative;margin-bottom:18px}
+  .lnav .rname{display:flex;align-items:center;gap:9px;padding:0 18px 10px 24px}
+  .lnav .rname .tick{width:22px;height:6px;border-radius:3px;flex:none}
+  .lnav .rname b{font-size:12px;letter-spacing:.06em}
+  .lnav .rname .code{font-family:var(--mono);font-size:9.5px;color:var(--ink2)}
+  .lnav ul{list-style:none;position:relative;margin-left:34px}
+  .lnav ul::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:4px;border-radius:2px;background:var(--rc,#ccc)}
+  .lnav li{position:relative;padding:6px 18px 6px 20px}
+  .lnav li .stn{position:absolute;left:-6px;top:50%;transform:translateY(-50%);width:12px;height:12px;border-radius:50%;background:#fff;border:2.5px solid var(--rc,#888)}
+  .lnav li a{text-decoration:none;color:var(--ink);font-size:13px;line-height:1.5;display:block;text-align:right;padding-right:2px}
+  .lnav li a:hover{color:var(--rc)}
+  .lnav li.cur .stn{width:18px;height:18px;left:-9px;background:var(--rc);border:2.5px solid #fff;box-shadow:0 0 0 2.5px var(--rc)}
+  .lnav li.cur a{background:var(--rc);color:#fff;font-weight:700;border-radius:3px;padding:4px 10px;margin-left:14px;position:relative}
+  .lnav li.cur a::before{content:"";position:absolute;left:-16px;top:50%;transform:translateY(-50%);width:0;height:0;border:5px solid transparent;border-left-color:var(--rc)}
+  .lnav .xfer{margin:20px 24px 0;border:1.5px dashed var(--ink2);border-radius:6px;padding:10px 12px;font-size:11px;color:var(--ink2);background:var(--panel)}
+  .lnav .xfer b{display:flex;align-items:center;gap:7px;font-size:10.5px;letter-spacing:.1em;color:var(--ink);margin-bottom:6px}
+  .lnav .xfer .exit{display:inline-flex;width:15px;height:15px;border-radius:50%;background:var(--ink);color:#fff;align-items:center;justify-content:center;font-family:var(--mono);font-size:9px}
+  .lnav .xfer a{color:var(--ink);text-decoration:none;font-family:var(--mono);font-size:10.5px;border-bottom:1px solid var(--ink2)}
+
+  /* ================= 文档正文 ================= */
+  .main{padding:38px 56px 60px;min-width:0}
+  .stnplate{display:inline-flex;align-items:stretch;border-radius:6px;overflow:hidden;margin-bottom:16px;font-family:var(--mono);box-shadow:0 2px 0 rgba(26,26,26,.12)}
+  .stnplate .code{background:var(--l-bp);color:#fff;font-size:13px;font-weight:700;padding:8px 14px;letter-spacing:.03em;display:flex;align-items:center}
+  .stnplate .name{background:#fff;border:2px solid var(--l-bp);border-left:none;color:var(--ink);font-size:13px;font-weight:700;padding:8px 14px;display:flex;align-items:center;font-family:var(--sans)}
+  .stnplate .arrows{display:flex;align-items:center;gap:0;margin-left:14px}
+  .stnplate .arrows a{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:32px;border:1.5px solid var(--line);border-radius:6px;text-decoration:none;color:var(--ink2);font-size:12px;padding:0 10px;background:#fff;font-family:var(--sans)}
+  .stnplate .arrows a:hover{border-color:var(--l-bp);color:var(--l-bp)}
+  .meta{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+  .meta .pill{font-family:var(--mono);font-size:10.5px;padding:3px 9px;border-radius:12px;background:var(--l-bp);color:#fff;letter-spacing:.05em}
+  .meta .pill2{font-family:var(--mono);font-size:10.5px;padding:3px 9px;border-radius:12px;background:#e6f4ec;color:#00673a;letter-spacing:.05em}
+  .meta .upd{font-family:var(--mono);font-size:11px;color:var(--ink2);margin-left:auto}
+  h1{font-size:30px;font-weight:700;line-height:1.3;margin-bottom:6px}
+  h1 small{font-size:15px;color:var(--ink2);font-weight:400;margin-left:12px;font-family:var(--mono)}
+  .lead{color:var(--ink2);font-size:15px;margin-bottom:20px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+  h2{font-size:19px;font-weight:700;margin:32px 0 12px;display:flex;align-items:center;gap:10px}
+  h2 .stndot{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--l-bp);flex:none}
+  p{margin:0 0 14px}
+  strong{font-weight:700}
+  em{color:#b3211d;font-style:normal}
+  /* 表格 = 细灰线 + 表头线色加重 */
+  table{width:100%;border-collapse:collapse;font-size:13.2px;margin:14px 0}
+  th{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-align:left;color:var(--l-bp);border-bottom:2px solid var(--l-bp);padding:8px 12px;font-weight:700}
+  td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top;color:#3c3c3c}
+  tbody tr:nth-child(odd) td{background:#fafafa}
+  td code{font-family:var(--mono);font-size:12px;background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:0 5px;color:var(--ink)}
+  td b{color:var(--ink);font-weight:700}
+  /* tip = 服务通知 */
+  .notice{display:flex;gap:12px;border-left:6px solid var(--l-bp);background:#fdeeee;padding:13px 16px;margin:18px 0;font-size:14px;border-radius:0 6px 6px 0}
+  .notice .tag{flex:none;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--l-bp);border:1px solid var(--l-bp);border-radius:3px;padding:2px 7px;height:fit-content;margin-top:4px}
+  .notice svg{width:16px;height:16px;flex:none;margin-top:4px;stroke:var(--l-bp);fill:none;stroke-width:2;display:none}
+  /* 代码块 = 站牌面板 */
+  .codeboard{margin:14px 0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
+  .codeboard .cap{display:flex;align-items:center;gap:10px;background:var(--l-bp);color:#fff;height:6px}
+  .codeboard .cap .t{position:relative;top:-14px;left:14px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;background:#fff;color:var(--l-bp);border:1px solid var(--l-bp);border-radius:3px;padding:1px 8px;font-weight:700}
+  .codeboard .cap .r{position:relative;top:-13px;left:auto;margin-left:auto;margin-right:12px;font-family:var(--mono);font-size:9.5px;color:rgba(255,255,255,.85)}
+  .codeboard pre{font-family:var(--mono);font-size:12.6px;line-height:1.7;padding:14px 20px 16px;overflow:auto;margin:0;color:var(--ink)}
+  .k{color:var(--l-bp);font-weight:500} .s{color:#00673a} .c1{color:#9a9a9a} .v{color:var(--l-rp)}
+  /* 上一页/下一页 = 上行/下行 */
+  .prevnext{display:flex;justify-content:space-between;gap:16px;margin-top:38px;padding-top:20px;border-top:2px solid var(--ink)}
+  .prevnext a{display:flex;align-items:center;gap:12px;text-decoration:none;border:1.5px solid var(--ink);border-radius:8px;padding:10px 18px;background:#fff;max-width:48%}
+  .prevnext a .dir{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:#fff;background:var(--l-bp);border-radius:3px;padding:2px 8px;flex:none;font-weight:700}
+  .prevnext a.up .dir{background:var(--l-rp)}
+  .prevnext a .lbl{font-size:12.5px;color:var(--ink2);line-height:1.4}
+  .prevnext a .lbl b{display:block;font-size:14px;color:var(--ink);font-weight:700}
+  .prevnext a:hover{background:var(--panel)}
+  .prevnext a.nx{margin-left:auto}
+
+  /* ================= 首页 ================= */
+  .hero{display:grid;grid-template-columns:400px minmax(0,1fr);gap:40px;align-items:center;padding:52px 56px 44px;border-bottom:2px solid var(--ink);background:#fff}
+  .hero .copy h1{font-size:37px;line-height:1.28;margin-bottom:4px}
+  .hero .copy .stnplate{margin-bottom:18px}
+  .hero .sub{font-size:15px;color:var(--ink2);margin:14px 0 26px;max-width:400px}
+  .cta{display:flex;gap:12px}
+  .cta a{text-decoration:none;font-size:14px;font-weight:700;padding:11px 22px;border-radius:22px}
+  .cta a.pri{background:var(--ink);color:#fff;border:1.5px solid var(--ink)}
+  .cta a.pri:hover{background:var(--l-bp);border-color:var(--l-bp)}
+  .cta a.sec{border:1.5px solid var(--ink);color:var(--ink)}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:24px;font-size:11.5px;color:var(--ink2)}
+  .legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+  .legend .sw{width:18px;height:5px;border-radius:3px}
+  .hero .map svg{display:block;width:100%;height:430px}
+  /* stats = 客流量站牌 */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+  .stat{border-left:1px solid var(--line);padding:20px 26px 18px}
+  .stat:first-child{border-left:none}
+  .stat .bar{width:34px;height:6px;border-radius:3px;margin-bottom:12px}
+  .stat .num{font-family:var(--mono);font-size:38px;font-weight:700;line-height:1;letter-spacing:-.03em}
+  .stat .cap2{display:flex;align-items:center;gap:8px;margin-top:8px}
+  .stat .cap2 .rn{font-size:12.5px;font-weight:700}
+  .stat .cap2 .fl{font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--ink2);border:1px solid var(--line);border-radius:3px;padding:1px 6px}
+  /* 司机室 */
+  .cabsec{padding:40px 56px 8px}
+  .cabsec .h{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  .cabsec .h .stndot{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--l-tut)}
+  .cabsec .h b{font-size:19px}
+  .cabsec .h .code{font-family:var(--mono);font-size:11px;color:var(--ink2)}
+  .cab{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0;border:2px solid var(--ink);border-radius:10px;overflow:hidden}
+  .cab pre{font-family:var(--mono);font-size:12.6px;line-height:1.7;background:#f7f7f5;color:var(--ink);padding:18px 22px;margin:0;overflow:auto}
+  .cab .side{background:#fff;border-left:2px solid var(--ink);padding:16px 18px;font-size:12px}
+  .cab .side .t{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--ink2);margin-bottom:12px}
+  .cab .side .stop{display:flex;align-items:center;gap:10px;padding:6px 0;position:relative}
+  .cab .side .stop .d{width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--rc);flex:none;position:relative;z-index:1}
+  .cab .side .stop::before{content:"";position:absolute;left:5.5px;top:-9px;bottom:-9px;width:3px;background:var(--rc)}
+  .cab .side .stop:first-child::before{top:10px}
+  .cab .side .stop:last-child::before{bottom:10px}
+  .cab .side .stop .n{line-height:1.45}
+  .cab .side .stop .n small{display:block;font-family:var(--mono);font-size:9.5px;color:var(--ink2)}
+  .cab .side .stop.hit .d{background:var(--rc)}
+  .cab .side .stop.hit .n b{color:var(--rc)}
+  .k2{color:var(--l-wf);font-weight:500} .s2{color:#00673a} .c2{color:#9a9a9a}
+  /* 各线站点速查 */
+  .lookup{padding:36px 56px 64px}
+  .lookup .h{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+  .lookup .h b{font-size:21px}
+  .lookup .h .code{font-family:var(--mono);font-size:11px;color:var(--ink2)}
+  .lookup .lead2{color:var(--ink2);font-size:13.5px;margin-bottom:18px}
+  .lkrow{display:grid;grid-template-columns:190px 300px minmax(0,1fr);gap:0;border-top:1px solid var(--line);padding:12px 0;align-items:center}
+  .lkrow:last-child{border-bottom:1px solid var(--line)}
+  .lkrow .who{display:flex;align-items:center;gap:9px}
+  .lkrow .who .d{width:11px;height:11px;border-radius:50%;border:3px solid var(--rc);background:#fff;flex:none}
+  .lkrow .who b{font-size:14.5px}
+  .lkrow .who .ln{font-family:var(--mono);font-size:9px;letter-spacing:.06em;color:#fff;background:var(--rc);border-radius:3px;padding:1px 7px;white-space:nowrap}
+  .lkrow .path{font-family:var(--mono);font-size:12px;color:var(--ink)}
+  .lkrow .desc{font-size:13px;color:#3c3c3c;line-height:1.6}
+  .foot{display:flex;align-items:center;gap:14px;padding:0 56px 40px;font-family:var(--mono);font-size:10.5px;color:var(--ink2)}
+  .foot .exit{display:inline-flex;width:16px;height:16px;border-radius:50%;background:var(--ink);color:#fff;align-items:center;justify-content:center;font-size:9px}
+</style>
+</head>
+<body>
+
+<!-- ===================== 文档页 ===================== -->
+<header class="netbar">
+  <div class="row1">
+    <div class="brand"><span class="roundel">BP</span>最佳实践 <span class="en">claude-code-best-practice</span></div>
+    <nav class="netlinks">
+      <a href="#">教程</a>
+      <a href="#" class="on">最佳实践</a>
+      <a href="#">技巧</a>
+      <a href="#">工作流</a>
+      <a href="#">报告</a>
+    </nav>
+    <div class="grow"></div>
+    <span class="shield"><span class="k">LINE</span><span class="v">v2.1.348</span></span>
+    <a class="shield" href="#" style="text-decoration:none"><span class="k">GH</span><span class="v">shanraisshan/claude-code-best-practice</span></a>
+  </div>
+  <div class="netmap">
+    <svg viewBox="0 0 1200 134" role="img" aria-label="全线网图：五条线路并行横贯，当前位于最佳实践线子代理站">
+      <!-- 5 parallel trunk lines -->
+      <g fill="none" stroke-width="6" stroke-linecap="round">
+        <path d="M64 16 H1060" stroke="#00a651"/>
+        <path d="M64 40 H1060" stroke="#e5322d"/>
+        <path d="M64 64 H1060" stroke="#f7a800"/>
+        <path d="M64 88 H1060" stroke="#7b4fa0"/>
+        <path d="M64 112 H1060" stroke="#0060a8"/>
+      </g>
+      <!-- transfer corridor crossing all lines -->
+      <path d="M560 16 V112" stroke="#c9c9c9" stroke-width="3"/>
+      <!-- line codes at left -->
+      <g font-size="9" font-weight="700" font-family="IBM Plex Mono, monospace">
+        <text x="24" y="19" fill="#00a651">TUT</text>
+        <text x="24" y="43" fill="#e5322d">BP</text>
+        <text x="24" y="67" fill="#8a6400">TK</text>
+        <text x="24" y="91" fill="#7b4fa0">WF</text>
+        <text x="24" y="115" fill="#0060a8">RP</text>
+      </g>
+      <!-- stations -->
+      <g>
+        <!-- green 教程 -->
+        <circle cx="120" cy="16" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+        <circle cx="210" cy="16" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+        <circle cx="330" cy="16" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+        <circle cx="760" cy="16" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+        <!-- red 最佳实践（当前线） -->
+        <circle cx="140" cy="40" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+        <circle cx="250" cy="40" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+        <circle cx="350" cy="40" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+        <circle cx="500" cy="40" r="7" fill="#e5322d" stroke="#1a1a1a" stroke-width="2.2"/>
+        <circle cx="680" cy="40" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+        <circle cx="800" cy="40" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+        <circle cx="920" cy="40" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+        <circle cx="1010" cy="40" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+        <!-- yellow 技巧 -->
+        <circle cx="200" cy="64" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+        <circle cx="380" cy="64" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+        <circle cx="660" cy="64" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+        <circle cx="840" cy="64" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+        <circle cx="980" cy="64" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+        <!-- purple 工作流 -->
+        <circle cx="300" cy="88" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+        <circle cx="700" cy="88" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+        <circle cx="940" cy="88" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+        <!-- blue 报告 -->
+        <circle cx="160" cy="112" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+        <circle cx="320" cy="112" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+        <circle cx="760" cy="112" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+        <circle cx="900" cy="112" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+        <circle cx="1020" cy="112" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+        <!-- interchange double rings on the corridor -->
+        <g>
+          <circle cx="560" cy="16" r="6" fill="#fff" stroke="#1a1a1a" stroke-width="2"/><circle cx="560" cy="16" r="10" fill="none" stroke="#00a651" stroke-width="1.8"/>
+          <circle cx="560" cy="40" r="6" fill="#fff" stroke="#1a1a1a" stroke-width="2"/><circle cx="560" cy="40" r="10" fill="none" stroke="#e5322d" stroke-width="1.8"/>
+          <circle cx="560" cy="64" r="6" fill="#fff" stroke="#1a1a1a" stroke-width="2"/><circle cx="560" cy="64" r="10" fill="none" stroke="#f7a800" stroke-width="1.8"/>
+          <circle cx="560" cy="88" r="6" fill="#fff" stroke="#1a1a1a" stroke-width="2"/><circle cx="560" cy="88" r="10" fill="none" stroke="#7b4fa0" stroke-width="1.8"/>
+          <circle cx="560" cy="112" r="6" fill="#fff" stroke="#1a1a1a" stroke-width="2"/><circle cx="560" cy="112" r="10" fill="none" stroke="#0060a8" stroke-width="1.8"/>
+        </g>
+        <!-- right termini -->
+        <circle cx="1060" cy="16" r="4.5" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
+        <circle cx="1060" cy="40" r="4.5" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
+        <circle cx="1060" cy="64" r="4.5" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
+        <circle cx="1060" cy="88" r="4.5" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
+        <circle cx="1060" cy="112" r="4.5" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
+      </g>
+      <!-- station names below their lines -->
+      <g text-anchor="middle">
+        <text x="120" y="33">Day 0</text>
+        <text x="210" y="33">Day 1</text>
+        <text x="140" y="57" class="stn">命令</text>
+        <text x="250" y="57" class="stn">技能</text>
+        <text x="500" y="57" class="stn cur">子代理</text>
+        <text x="680" y="57" class="stn">设置</text>
+        <text x="800" y="57" class="stn">MCP</text>
+        <text x="920" y="57" class="stn">记忆</text>
+        <text x="1010" y="57" class="stn">CLI 参数</text>
+        <text x="200" y="81">T1</text>
+        <text x="380" y="81">T24</text>
+        <text x="660" y="81">T42</text>
+        <text x="840" y="81">T63</text>
+        <text x="980" y="81">T84</text>
+        <text x="300" y="105">编排</text>
+        <text x="700" y="105">并行</text>
+        <text x="940" y="105">交付</text>
+        <text x="160" y="128">概览</text>
+        <text x="320" y="128">上下文</text>
+        <text x="760" y="128">评测</text>
+        <text x="900" y="128">安全</text>
+        <text x="1020" y="128">路线图</text>
+      </g>
+      <!-- v2 shield at right end -->
+      <g transform="translate(1076,56)">
+        <rect x="0" y="0" width="104" height="16" rx="3" fill="#1a1a1a"/>
+        <rect x="34" y="1.2" width="68.8" height="13.6" rx="2" fill="#fff"/>
+        <text x="17" y="11.4" text-anchor="middle" fill="#fff" font-size="8.4" font-family="IBM Plex Mono, monospace" font-weight="700">LINE</text>
+        <text x="68.4" y="11.4" text-anchor="middle" fill="#1a1a1a" font-size="8.4" font-family="IBM Plex Mono, monospace" font-weight="700">v2.1.348</text>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<div class="shell">
+  <!-- ===== 侧栏：线路图导航 ===== -->
+  <nav class="lnav">
+    <div class="route" style="--rc:var(--l-tut)">
+      <div class="rname"><span class="tick" style="background:var(--l-tut)"></span><b>新手教程线</b><span class="code">TUT</span></div>
+      <ul>
+        <li><span class="stn"></span><a href="#">Day 0 · 安装与登录</a></li>
+        <li><span class="stn"></span><a href="#">Day 1 · 第一次对话</a></li>
+      </ul>
+    </div>
+    <div class="route" style="--rc:var(--l-bp)">
+      <div class="rname"><span class="tick" style="background:var(--l-bp)"></span><b>最佳实践线</b><span class="code">BP</span></div>
+      <ul>
+        <li><span class="stn"></span><a href="#">命令（Commands）</a></li>
+        <li class="cur"><span class="stn"></span><a href="#">子代理（Sub-agents）</a></li>
+        <li><span class="stn"></span><a href="#">技能（Skills）</a></li>
+        <li><span class="stn"></span><a href="#">设置（Settings）</a></li>
+        <li><span class="stn"></span><a href="#">MCP 服务器</a></li>
+        <li><span class="stn"></span><a href="#">记忆（Memory）</a></li>
+        <li><span class="stn"></span><a href="#">CLI 启动参数</a></li>
+      </ul>
+    </div>
+    <div class="route" style="--rc:var(--l-wf)">
+      <div class="rname"><span class="tick" style="background:var(--l-wf)"></span><b>工作流线</b><span class="code">WF</span></div>
+      <ul>
+        <li><span class="stn"></span><a href="#">编排工作流</a></li>
+      </ul>
+    </div>
+    <div class="route" style="--rc:var(--l-tk)">
+      <div class="rname"><span class="tick" style="background:var(--l-tk)"></span><b>技巧线</b><span class="code">TK</span></div>
+      <ul>
+        <li><span class="stn"></span><a href="#">技巧与窍门（84）</a></li>
+      </ul>
+    </div>
+    <div class="route" style="--rc:var(--l-rp)">
+      <div class="rname"><span class="tick" style="background:var(--l-rp)"></span><b>报告线</b><span class="code">RP</span></div>
+      <ul>
+        <li><span class="stn"></span><a href="#">研究报告</a></li>
+      </ul>
+    </div>
+    <div class="xfer">
+      <b><span class="exit">A</span>换乘指南 · 出站口</b>
+      上游仓库：<a href="#">github.com/shanraisshan/claude-code-best-practice</a><br>
+      出站换乘 → 英文原版 · v2.1.348
+    </div>
+  </nav>
+
+  <!-- ===== 正文 ===== -->
+  <main class="main">
+    <div class="meta">
+      <span class="pill">最佳实践线 BP</span><span class="pill2">已实现</span>
+      <span class="upd">最后更新 Dec 16, 2026</span>
+    </div>
+    <div class="stnplate">
+      <span class="code">BP-04</span><span class="name">子代理</span>
+      <span class="arrows">
+        <a href="#" title="上一站">← 上一站</a>
+        <a href="#" title="下一站">下一站 →</a>
+      </span>
+    </div>
+    <h1>子代理<small>Sub-agents</small></h1>
+    <p class="lead">Claude Code 子代理——frontmatter 字段与官方内置 agent 类型。</p>
+
+    <h2><span class="stndot"></span>frontmatter 字段（16）</h2>
+    <table>
+      <tr><th>字段</th><th>类型</th><th>必填</th><th>说明</th></tr>
+      <tr><td><code>name</code></td><td>string</td><td>是</td><td>唯一标识符，小写字母与连字符</td></tr>
+      <tr><td><code>description</code></td><td>string</td><td>是</td><td>何时调用。写 <code>"PROACTIVELY"</code> 可让 Claude 自动调用</td></tr>
+      <tr><td><code>tools</code></td><td>string/list</td><td>否</td><td>逗号分隔的工具白名单（如 <code>Read, Write, Edit, Bash</code>）。省略则继承全部工具</td></tr>
+      <tr><td><code>model</code></td><td>string</td><td>否</td><td><code>sonnet</code>、<code>opus</code>、<code>haiku</code>、完整模型 ID 或 <code>inherit</code>（默认）</td></tr>
+      <tr><td><code>skills</code></td><td>list</td><td>否</td><td>启动时预载入 agent 上下文的技能名（全量注入内容）</td></tr>
+      <tr><td><code>memory</code></td><td>string</td><td>否</td><td>持久记忆范围：<code>user</code>、<code>project</code> 或 <code>local</code></td></tr>
+    </table>
+
+    <div class="notice"><span class="tag">服务通知</span><div><strong>description 是触发器，不是摘要</strong>——为模型而写（"什么情况下该触发我？"）。想让子代理主动干活，开头写 <em>Use this agent PROACTIVELY</em>。</div></div>
+
+    <h2><span class="stndot"></span>真实示例：weather-agent</h2>
+    <div class="codeboard">
+      <div class="cap"><span class="t">站牌 · .claude/agents/weather-agent.md</span><span class="r">YAML</span></div>
+<pre><span class="c1">--- .claude/agents/weather-agent.md ---</span>
+<span class="k">name:</span> <span class="v">weather-agent</span>
+<span class="k">description:</span> <span class="s">Use this agent PROACTIVELY when you need to fetch weather data.</span>
+<span class="k">allowedTools:</span> [<span class="s">"Read"</span>, <span class="s">"Skill"</span>]
+<span class="k">model:</span> <span class="v">sonnet</span>
+<span class="k">maxTurns:</span> 5
+<span class="k">permissionMode:</span> <span class="v">acceptEdits</span>
+<span class="k">memory:</span> <span class="v">project</span>
+<span class="k">skills:</span> [<span class="v">weather-fetcher</span>]</pre>
+    </div>
+
+    <div class="prevnext">
+      <a class="up" href="#"><span class="dir">← 上行</span><span class="lbl">上一站<b>命令（Commands）</b></span></a>
+      <a class="nx" href="#"><span class="dir">下行 →</span><span class="lbl">下一站<b>技能（Skills）</b></span></a>
+    </div>
+  </main>
+</div>
+
+<!-- ===================== 首页 ===================== -->
+<section class="hero">
+  <div class="copy">
+    <h1>把 Claude Code 用成<br>一支工程团队</h1>
+    <p class="sub">claude-code-best-practice 最佳实践中文版——从 vibe coding 到 agentic engineering，多加练习，让 Claude 臻于完美。智能体、命令、技能、钩子的全部原语与真实工作流。</p>
+    <div class="cta"><a class="pri" href="#">开始学习</a><a class="sec" href="#">浏览核心概念</a></div>
+    <div class="legend">
+      <span><span class="sw" style="background:var(--l-tut)"></span>教程线 · 5 站</span>
+      <span><span class="sw" style="background:var(--l-bp)"></span>最佳实践线 · 8 站</span>
+      <span><span class="sw" style="background:var(--l-tk)"></span>技巧线 · 84 站</span>
+      <span><span class="sw" style="background:var(--l-wf)"></span>工作流线 · 12 站</span>
+      <span><span class="sw" style="background:var(--l-rp)"></span>报告线 · 12 站</span>
+    </div>
+  </div>
+  <div class="map">
+    <svg viewBox="0 0 720 430" role="img" aria-label="风格化地铁线网：五条线路在中央换乘环交汇">
+      <defs></defs>
+      <!-- ===== 45-degree folded routes, transit-map style ===== -->
+      <g fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+        <!-- 教程线 green: enters from left, dives to center ring -->
+        <path d="M20 44 H170 L266 140 V186 Q266 196 276 196 H303" stroke="#00a651"/>
+        <!-- 最佳实践线 red: from top-left down, into ring west -->
+        <path d="M20 118 H130 L228 216 V226 Q228 236 238 236 H298" stroke="#e5322d"/>
+        <!-- 技巧线 yellow: from bottom-left up -->
+        <path d="M20 400 H150 L258 292 V266 Q258 256 268 256 H305" stroke="#f7a800"/>
+        <!-- 工作流线 purple: from top-right down into ring -->
+        <path d="M700 40 H560 L464 136 V182 Q464 192 454 192 H425" stroke="#7b4fa0"/>
+        <!-- 报告线 blue: from bottom-right up into ring -->
+        <path d="M700 386 H548 L446 284 V262 Q446 252 436 252 H427" stroke="#0060a8"/>
+        <!-- 红线继续向右下出城 -->
+        <path d="M430 236 H520 L610 326 L654 370" stroke="#e5322d"/>
+      </g>
+      <!-- ===== 中央大换乘环「工程团队」 ===== -->
+      <circle cx="365" cy="224" r="66" fill="#fff" stroke="#1a1a1a" stroke-width="7"/>
+      <circle cx="365" cy="224" r="52" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
+      <g text-anchor="middle" fill="#1a1a1a">
+        <text x="365" y="212" font-size="21" font-weight="700" font-family="Noto Sans SC, IBM Plex Sans, sans-serif">工程团队</text>
+        <text x="365" y="232" font-size="9.5" fill="#5c5c5c" font-family="IBM Plex Mono, monospace">ENGINEERING TEAM</text>
+        <text x="365" y="250" font-size="9.5" fill="#5c5c5c" font-family="IBM Plex Mono, monospace">五线换乘</text>
+      </g>
+      <!-- ring interchange pips (exactly on the ring edge r=66) -->
+      <g>
+        <circle cx="305" cy="196" r="6.5" fill="#00a651" stroke="#1a1a1a" stroke-width="2"/>
+        <circle cx="300" cy="236" r="6.5" fill="#e5322d" stroke="#1a1a1a" stroke-width="2"/>
+        <circle cx="307" cy="256" r="6.5" fill="#f7a800" stroke="#1a1a1a" stroke-width="2"/>
+        <circle cx="423" cy="192" r="6.5" fill="#7b4fa0" stroke="#1a1a1a" stroke-width="2"/>
+        <circle cx="425" cy="252" r="6.5" fill="#0060a8" stroke="#1a1a1a" stroke-width="2"/>
+        <circle cx="430" cy="236" r="6.5" fill="#e5322d" stroke="#1a1a1a" stroke-width="2"/>
+      </g>
+      <!-- ===== branch stations (each pip sits on its line) ===== -->
+      <g>
+        <!-- green branch -->
+        <circle cx="90" cy="44" r="5.5" fill="#fff" stroke="#1a1a1a" stroke-width="2"/>
+        <circle cx="210" cy="84" r="5.5" fill="#fff" stroke="#1a1a1a" stroke-width="2"/>
+        <circle cx="266" cy="150" r="5.5" fill="#fff" stroke="#1a1a1a" stroke-width="2"/>
+        <!-- red branch (west) -->
+        <circle cx="76" cy="118" r="5.5" fill="#fff" stroke="#1a1a1a" stroke-width="2"/>
+        <circle cx="170" cy="158" r="5.5" fill="#fff" stroke="#1a1a1a" stroke-width="2"/>
+        <!-- yellow branch -->
+        <circle cx="84" cy="400" r="5.5" fill="#fff" stroke="#1a1a1a" stroke-width="2"/>
+        <circle cx="188" cy="362" r="5.5" fill="#fff" stroke="#1a1a1a" stroke-width="2"/>
+        <circle cx="258" cy="280" r="5.5" fill="#fff" stroke="#1a1a1a" stroke-width="2"/>
+        <!-- purple branch -->
+        <circle cx="610" cy="40" r="5.5" fill="#fff" stroke="#1a1a1a" stroke-width="2"/>
+        <circle cx="520" cy="80" r="5.5" fill="#fff" stroke="#1a1a1a" stroke-width="2"/>
+        <circle cx="464" cy="150" r="5.5" fill="#fff" stroke="#1a1a1a" stroke-width="2"/>
+        <!-- blue branch -->
+        <circle cx="676" cy="386" r="5.5" fill="#fff" stroke="#1a1a1a" stroke-width="2"/>
+        <circle cx="500" cy="338" r="5.5" fill="#fff" stroke="#1a1a1a" stroke-width="2"/>
+        <circle cx="446" cy="272" r="5.5" fill="#fff" stroke="#1a1a1a" stroke-width="2"/>
+        <!-- red branch (east continuation) -->
+        <circle cx="546" cy="262" r="5.5" fill="#fff" stroke="#1a1a1a" stroke-width="2"/>
+        <circle cx="610" cy="346" r="5.5" fill="#fff" stroke="#1a1a1a" stroke-width="2"/>
+        <circle cx="654" cy="370" r="5.5" fill="#fff" stroke="#1a1a1a" stroke-width="2"/>
+      </g>
+      <!-- ===== station labels ===== -->
+      <g font-size="10.5" font-family="Noto Sans SC, IBM Plex Sans, sans-serif" fill="#1a1a1a">
+        <text x="90" y="32" text-anchor="middle">Day 0 安装</text>
+        <text x="238" y="70" text-anchor="middle">Day 1 对话</text>
+        <text x="288" y="146">教程终点</text>
+        <text x="76" y="106" text-anchor="middle">命令</text>
+        <text x="162" y="176" text-anchor="end">技能</text>
+        <text x="84" y="388" text-anchor="middle">技巧汇总</text>
+        <text x="176" y="340" text-anchor="end">窍门 42</text>
+        <text x="270" y="290">工作流入口</text>
+        <text x="610" y="28" text-anchor="middle">编排</text>
+        <text x="510" y="66" text-anchor="end">并行</text>
+        <text x="482" y="146">评审</text>
+        <text x="682" y="374" text-anchor="middle">报告汇总</text>
+        <text x="512" y="326">评测</text>
+        <text x="462" y="264">路线图</text>
+        <text x="560" y="270">CLI</text>
+        <text x="614" y="336">设置</text>
+        <text x="668" y="360">MCP</text>
+      </g>
+      <!-- ===== line tags ===== -->
+      <g font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700">
+        <g transform="translate(28,60)"><rect width="34" height="14" rx="7" fill="#00a651"/><text x="17" y="10" text-anchor="middle" fill="#fff">TUT</text></g>
+        <g transform="translate(28,134)"><rect width="34" height="14" rx="7" fill="#e5322d"/><text x="17" y="10" text-anchor="middle" fill="#fff">BP</text></g>
+        <g transform="translate(28,384)"><rect width="34" height="14" rx="7" fill="#f7a800"/><text x="17" y="10" text-anchor="middle" fill="#8a6400">TK</text></g>
+        <g transform="translate(658,58)"><rect width="34" height="14" rx="7" fill="#7b4fa0"/><text x="17" y="10" text-anchor="middle" fill="#fff">WF</text></g>
+        <g transform="translate(668,398)"><rect width="34" height="14" rx="7" fill="#0060a8"/><text x="17" y="10" text-anchor="middle" fill="#fff">RP</text></g>
+      </g>
+      <!-- compass tick -->
+      <g transform="translate(676,20)" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#5c5c5c">
+        <circle r="10" fill="none" stroke="#5c5c5c" stroke-width="1"/>
+        <text y="3" text-anchor="middle">N</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<!-- stats：四座客流量站牌 -->
+<section class="stats">
+  <div class="stat" style="--rc:var(--l-tk)">
+    <div class="bar" style="background:var(--l-tk)"></div>
+    <div class="num">84</div>
+    <div class="cap2"><span class="rn">条技巧</span><span class="fl">TK LINE</span></div>
+  </div>
+  <div class="stat" style="--rc:var(--l-bp)">
+    <div class="bar" style="background:var(--l-bp)"></div>
+    <div class="num">8</div>
+    <div class="cap2"><span class="rn">篇最佳实践</span><span class="fl">BP LINE</span></div>
+  </div>
+  <div class="stat" style="--rc:var(--l-rp)">
+    <div class="bar" style="background:var(--l-rp)"></div>
+    <div class="num">12</div>
+    <div class="cap2"><span class="rn">篇研究报告</span><span class="fl">RP LINE</span></div>
+  </div>
+  <div class="stat" style="--rc:var(--l-tut)">
+    <div class="bar" style="background:var(--l-tut)"></div>
+    <div class="num">5</div>
+    <div class="cap2"><span class="rn">节上手教程</span><span class="fl">TUT LINE</span></div>
+  </div>
+</section>
+
+<!-- 司机室 -->
+<section class="cabsec">
+  <div class="h"><span class="stndot"></span><b>司机室</b><span class="code">CAB · 命令 → 智能体 → 技能</span></div>
+  <div class="cab">
+<pre>❯ <span class="k2">/weather-orchestrator</span>
+
+  命令 <span class="c2">──解析意图──▶</span> 智能体
+                      weather-agent
+                         │
+                  Skill 工具调用
+                         ▼
+                      技能
+                  weather-fetcher
+                         │
+                         ▼
+    <span class="s2">Dubai 31°C · 晴 · 湿度 54%</span>
+  <span class="c2">命令 → 智能体 → 技能，一个模板套住
+  从规划到交付的任何开发工作流</span></pre>
+    <aside class="side">
+      <div class="t">本次运行 · 沿线停靠</div>
+      <div class="stop" style="--rc:var(--l-wf)"><span class="d"></span><span class="n"><b>/weather-orchestrator</b><small>命令 · WF 线</small></span></div>
+      <div class="stop" style="--rc:var(--l-bp)"><span class="d"></span><span class="n"><b>weather-agent</b><small>智能体 · BP 线</small></span></div>
+      <div class="stop" style="--rc:var(--l-tk)"><span class="d"></span><span class="n"><b>weather-fetcher</b><small>技能 · TK 线</small></span></div>
+      <div class="stop hit" style="--rc:var(--l-tut)"><span class="d"></span><span class="n"><b>Dubai 31°C · 晴 · 湿度 54%</b><small>终点站 · 已到达</small></span></div>
+    </aside>
+  </div>
+</section>
+
+<!-- 各线站点速查 -->
+<section class="lookup">
+  <div class="h"><b>核心概念</b><span class="code">各线站点速查 STATION INDEX</span></div>
+  <p class="lead2">Claude Code 的全部原语，每篇都有对应的最佳实践与实现示例。</p>
+  <div class="lkrow" style="--rc:var(--l-bp)">
+    <div class="who"><span class="d"></span><b>子代理</b><span class="ln">BP 线</span></div>
+    <div class="path">.claude/agents/&lt;name&gt;.md</div>
+    <div class="desc">专属上下文的专职智能体，可配模型、工具与记忆</div>
+  </div>
+  <div class="lkrow" style="--rc:var(--l-bp)">
+    <div class="who"><span class="d"></span><b>命令</b><span class="ln">BP 线</span></div>
+    <div class="path">.claude/commands/&lt;name&gt;.md</div>
+    <div class="desc">把高频"内环"工作流固化成斜杠命令，进 git</div>
+  </div>
+  <div class="lkrow" style="--rc:var(--l-bp)">
+    <div class="who"><span class="d"></span><b>技能</b><span class="ln">BP 线</span></div>
+    <div class="path">.claude/skills/&lt;name&gt;/SKILL.md</div>
+    <div class="desc">文件夹式知识包，渐进式披露，附脚本与参考</div>
+  </div>
+  <div class="lkrow" style="--rc:var(--l-wf)">
+    <div class="who"><span class="d"></span><b>钩子</b><span class="ln">WF 线</span></div>
+    <div class="path">.claude/hooks/</div>
+    <div class="desc">生命周期钩子：自动格式化、权限路由、声音反馈</div>
+  </div>
+  <div class="lkrow" style="--rc:var(--l-tk)">
+    <div class="who"><span class="d"></span><b>记忆</b><span class="ln">TK 线</span></div>
+    <div class="path">CLAUDE.md · .claude/rules/</div>
+    <div class="desc">每文件控制在 200 行内，大指令拆进 rules 目录</div>
+  </div>
+  <div class="lkrow" style="--rc:var(--l-rp)">
+    <div class="who"><span class="d"></span><b>设置</b><span class="ln">RP 线</span></div>
+    <div class="path">.claude/settings.json</div>
+    <div class="desc">权限、模型、署名等强制约束的确定性入口</div>
+  </div>
+</section>
+
+<footer class="foot">
+  <span class="exit">A</span>
+  <span>最佳实践 claude-code-best-practice 中文版 · v2.1.348 · 出站口 A → github.com/shanraisshan/claude-code-best-practice</span>
+</footer>
+
+</body>
+</html>

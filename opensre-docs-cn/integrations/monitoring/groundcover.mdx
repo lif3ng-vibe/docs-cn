@@ -1,0 +1,145 @@
+---
+title: "groundcover"
+description: "连接 groundcover，让 OpenSRE 能够通过 gcQL 查询日志与追踪"
+---
+
+## 概述
+
+使用 [groundcover](https://groundcover.com) 的日志与追踪排查事件，通过 groundcover 公开的
+只读 **MCP** 端点，以 **gcQL**（groundcover Query Language）进行查询。
+
+OpenSRE 支持配置、验证，以及三个只读工具（日志、追踪和 gcQL 参考）。更多信号（指标、APM、
+Kubernetes 事件/实体、监控器、监控器问题）和告警来源路由将在后续版本中提供。该集成为只读——
+不支持创建监控器、静默或其他写入操作。
+
+## 前提条件
+
+- 一个 groundcover 账户，且有权创建服务账户 API key
+- 一个**只读**的服务账户 token（参见[凭据](#凭据)）
+- 对于多工作区 / 多后端账户：租户 UUID 和/或后端 ID（验证时会提示你需要设置哪些值）
+
+## 设置
+
+### 方式 1：交互式 CLI
+
+```bash
+opensre integrations setup groundcover
+```
+
+### 方式 2：环境变量
+
+```bash
+export GROUNDCOVER_API_KEY="<service-account-token>"   # alias: GROUNDCOVER_MCP_TOKEN
+# Optional — defaults shown:
+export GROUNDCOVER_MCP_URL="https://mcp.groundcover.com/api/mcp"
+export GROUNDCOVER_TIMEZONE="UTC"
+# Only for multi-workspace / multi-backend accounts:
+export GROUNDCOVER_TENANT_UUID="<tenant-uuid>"
+export GROUNDCOVER_BACKEND_ID="<backend-id>"
+```
+
+| 变量 | 别名 / 备注 | 说明 |
+| --- | --- | --- |
+| `GROUNDCOVER_API_KEY` | 别名：`GROUNDCOVER_MCP_TOKEN` | **必填**。服务账户 token（setup 会写入 `GROUNDCOVER_API_KEY`） |
+| `GROUNDCOVER_MCP_URL` | 默认 `https://mcp.groundcover.com/api/mcp` | MCP 端点 |
+| `GROUNDCOVER_TIMEZONE` | 默认 `UTC` | 查询窗口使用的时区 |
+| `GROUNDCOVER_TENANT_UUID` | 仅多工作区 | 要路由到的工作区 / 租户 |
+| `GROUNDCOVER_BACKEND_ID` | 仅多后端 | 存在多个后端时要选择的后端 |
+| `GROUNDCOVER_INSTANCES` | 多实例 JSON | 生产/预发（或其他）实例——见下文 |
+
+单工作区账户只需要 token。如果你的账户有多个工作区或后端，验证时会提示你需要设置哪个值。
+
+多实例：
+
+```bash
+export GROUNDCOVER_INSTANCES='[
+  {"name":"prod","api_key":"...","tenant_uuid":"...","backend_id":"prod"},
+  {"name":"staging","api_key":"...","tenant_uuid":"...","backend_id":"staging"}
+]'
+```
+
+`opensre integrations list` 显示保存到本地存储的集成（通过 `setup`）。
+环境变量配置仍会被 `verify` 和运行时读取。
+
+### 命令
+
+| 命令 | 作用 |
+| --- | --- |
+| `opensre integrations setup groundcover` | 保存 groundcover 服务账户 token 与路由设置 |
+| `opensre integrations verify groundcover` | 连接 MCP 端点、列出工具，并检查工作区路由 |
+
+## 凭据
+
+在 groundcover 中：**Settings → Access → Service Accounts**（设置 → 访问 → 服务账户）→
+创建一个带**只读**策略的服务账户 → 创建一个 **API key** 并复制（仅显示一次）。OpenSRE 从不
+执行写入操作。
+
+## 工具
+
+| 工具 | 用途 |
+| --- | --- |
+| `get_groundcover_query_reference` | gcQL 语法参考——编写查询前先调用一次 |
+| `query_groundcover_logs` | 应用错误、异常和日志事件 |
+| `query_groundcover_traces` | 慢/失败的 span 与请求关联分析 |
+
+## 验证
+
+```bash
+opensre integrations verify groundcover
+```
+
+验证会连接 MCP 端点，确认预期的只读工具集存在，并列出你的工作区。它返回 `passed`、
+`missing`（token 未配置）或 `failed` 并附带可操作的信息——例如，当账户存在歧义时，指明
+缺失或填写错误的 `GROUNDCOVER_TENANT_UUID` / `GROUNDCOVER_BACKEND_ID`。token 永远不会被打印。
+
+## 故障排查
+
+| 现象 | 解决方法 |
+| --- | --- |
+| 验证时返回 `missing` | 设置 `GROUNDCOVER_API_KEY`（或 `GROUNDCOVER_MCP_TOKEN`）。 |
+| `401 Unauthorized` | 重新生成服务账户 token；确保它具有读权限。 |
+| `Account has N workspaces…` | 将 `GROUNDCOVER_TENANT_UUID` 设置为列出的租户。 |
+| `…has N backends…` | 将 `GROUNDCOVER_BACKEND_ID` 设置为列出的后端。 |
+| `failed to query …` | 用 `| fields …` 投影或用 `| stats …` 聚合；缩小时间窗口；避免裸的全量 select-all。 |
+| 结果为空 | 运行 `* | field_names` 找出真实字段名；避免以前导通配符开头的 glob。 |
+| 未出现在 `integrations list` 中 | `list` 只显示本地存储——请运行 `opensre integrations setup groundcover`（环境变量对 `verify`/运行时仍然有效）。 |
+
+## 安全
+
+- 使用**只读**的服务账户 token。OpenSRE 从不执行写入操作。
+- 将 token 保存在 `.env` 或本地集成存储中——不要提交到版本控制。
+- 验证过程永远不会打印 token。
+
+## 附加内容
+
+### 编写高效的 gcQL
+
+gcQL 基于管道：查询以一个过滤条件（或 `*`）开头，再通过管道串联多个操作符。
+以下规则可让查询既快速又有效：
+
+- **把过滤条件放在最前面**——用 `level:error | …`，而不是 `* | filter level:error`。
+  `| filter` 管道用于聚合之后对计算别名的条件过滤。
+- **投影或聚合**——使用 `| fields a, b, …` 或 `| stats …`。裸的全量选择
+  （`<filter> | limit N`）可能被后端拒绝。
+- **保持时间窗口尽量小**。默认是最近 1 小时；只有在结果为空或不确定时才扩大。
+- **始终带上 `| limit N`**——它限制的是返回的行数（而不是扫描的数据量）。对于较大的
+  时间范围，优先使用 `stats` / 聚合。
+- **发现字段**：使用 `* | field_names`（或 `get_groundcover_query_reference`）。
+
+示例：
+
+```text
+# Recent error logs for a workload (projected)
+level:error workload:checkout | fields _time, instance, content | limit 50
+
+# Error count per workload in one query
+level:error | stats by (env, cluster, namespace, workload) count() as errors
+  | sort by (errors desc) | limit 20
+
+# Slowest spans for a service (projected)
+duration_seconds>0.5 workload:checkout
+  | fields _time, span_name, duration_seconds, status_code | limit 50
+
+# 5xx rate per workload (HTTP spans use status_code; status:error is universal)
+status_code>=500 | stats by (workload) count() as errors | sort by (errors desc) | limit 20
+```

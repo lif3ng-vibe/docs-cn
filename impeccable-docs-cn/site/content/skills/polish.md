@@ -1,46 +1,36 @@
 ---
-tagline: "从良好到卓越之间，那一次细致入微的终检。"
+tagline: "让现有页面有完成感，也更好用。"
 ---
 
-## 什么时候用
+> 大多数智能体使用 `/impeccable`。在 Codex 中则使用 `$impeccable`。
 
-`/impeccable polish` 是上线前你跑的最后一件东西。它专猎那些区分"能用的功能"和"打磨过的功能"的小细节：半像素的错位、不一致的间距、被遗忘的焦点状态、一闪而过的加载过渡、语调跑偏的文案。它还把功能对齐到你的设计系统：把硬编码的值换成令牌、把自制组件换成共享组件、修掉一切偏离既有模式的漂移。
-
-功能已功能完备、什么都没坏、却仍觉得哪里不对时，用它。功能偏离了设计系统、需要拉回正轨时，也用它。
-
-## 工作原理
-
-Polish 先探测你的设计系统（令牌、间距刻度、共享组件），然后有条不紊地过六个维度：
-
-1. **视觉对齐与间距**：像素级贴合网格、一致的间距刻度、图标的光学对齐。
-2. **字体排印**：层级一致性、行长、孤行孤字、标题字距。
-3. **颜色与对比度**：令牌使用、主题对等、WCAG 比率、焦点指示。
-4. **交互状态**：hover、focus、active、disabled、loading、error、success。一个状态都不落下。
-5. **过渡与动效**：平滑的缓动、没有布局卡顿、尊重 `prefers-reduced-motion`。
-6. **文案**：语调一致、时态正确、没有占位字符串、没有乱入的 TODO。
-
-技能在一点上说得很明白：polish 是最后一步，不是第一步。功能还没做完就打磨，纯属白干。
+当设计方向是对的、细节还需要打磨时，用 `polish`。它在保留页面目的与视觉个性的前提下，精修间距、字体排版、交互与文案，也会把不一致的元素拉回项目设计系统的轨道。
 
 ## 试一试
 
 ```
-/impeccable polish the pricing page
+/impeccable polish 结账页。保留当前布局与品牌色。
 ```
 
-一次健康的运行长这样：
+点名页面或组件，以及任何你想保留的东西。不必自己把每个问题都诊断一遍。
+
+## 工作原理
+
+Impeccable 会读设计系统和邻近的界面，然后改进现有页面：
+
+- **功能与状态**：修复缺陷、缺失的反馈，以及令人困惑的加载、空状态或错误状态。
+- **交互**：让键盘焦点、触控行为与过渡清晰可用。
+- **视觉细节**：精修间距、字体排版、对齐与响应式布局。
+- **一致性**：让组件与文案同项目既定的约定保持一致。
+
+阻断性问题优先。polish 可以在该功能内补齐缺失的状态；动手之前不需要页面完美无瑕，也不需要先做一次单独的 audit。
+
+## 检查结果
+
+走一遍主任务，在窄屏上检查页面，并在适用的地方核查加载、空状态与错误状态。代码改动也要过目。如果某个选择没打中目标，提出聚焦的调整要求：
 
 ```
-Visual alignment: fixed 3 off-grid elements (8px baseline)
-Typography: tightened h1 kerning, fixed widow on testimonial
-Interaction: added hover state on FAQ items, focus ring on email input
-Motion: softened modal entrance, added reduced-motion fallback
-Copy: removed one "Lorem ipsum" stray, aligned button voice
+错误信息更清楚了，但出现时表单会跳动。让按钮待在原地。
 ```
 
-五个小修复，没有重写。这就是一次好的 polish pass 该有的样子。
-
-## 常见陷阱
-
-- **打磨还没做完的活**。代码里还有 TODO，就说明没到时候。`/impeccable polish` 只用于已完成的功能。
-- **把 polish 当重设计**。Polish 精修已有的东西。如果你发现自己开始重构布局，那你需要的是 `/impeccable critique` 或 `/impeccable layout`。
-- **不先跑 `/impeccable audit` 就跑 `/impeccable polish`**。Polish 抓感觉上的问题，Audit 抓可测量的问题。两个都用。
+polish 可以利用已保存 critique 的现有发现。想要不同的视觉方向，让 Impeccable 做重设计并说明要改什么。要给现有内容一个新的排布，用 `layout`。

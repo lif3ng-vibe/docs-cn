@@ -19,6 +19,20 @@ category: "安全"
 
 <ZoomImage src="/docs-cn/coolify/images/services/cap-dashboard.png" alt="Cap 仪表盘" />
 
+## 升级到 Cap 4
+
+新服务使用 Cap 4.0.15。已有服务会继续使用原有镜像，直到你在 **Configuration > General > Edit Compose File**（配置 > 常规 > 编辑 Compose 文件）中修改它为止。
+
+1. 备份 Valkey。
+2. 将 `REDIS_URL` 重命名为 `VALKEY_URL`。Cap 4 使用新的数据卷。
+3. 升级完成后，请重新登录。
+4. 重置每个 site key（站点密钥）的 secret（机密）。在此之前，`/siteverify` 会返回 403。
+5. 更换你的 API 密钥。
+
+原有的按国家/地区统计数据将会丢失。
+
+详见[官方迁移指南](https://capjs.js.org/guide/capd/migrate-v3-v4.html?utm_source=coolify.io)。
+
 ## 相关链接
 
 - [官方网站](https://capjs.js.org/?utm_source=coolify.io)

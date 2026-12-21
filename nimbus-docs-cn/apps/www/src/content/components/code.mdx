@@ -13,18 +13,17 @@ props:
   - name: meta
     type: string
     description: 'Shiki meta——例如 `title="src/foo.ts" {1,3-5}` 表示文件名 + 高亮。'
-  - name: raw
-    type: boolean
-    defaultValue: "false"
-    description: 按字面渲染源码——跳过 `// [!code ++]`、focus 等标注对应的 transformer。
-  - name: lineNumbers
-    type: boolean
-    defaultValue: "false"
-    description: 渲染带行号的边槽。
 ---
 import Showcase from "@/components/showcase/Showcase.astro";
 import Example from "@/components/showcase/Example.astro";
 import { Code } from "@/components/ui/code";
+import ComponentInstall from "@/components/showcase/ComponentInstall.astro";
+import ComponentProps from "@/components/showcase/ComponentProps.astro";
+
+## 安装
+
+<ComponentInstall slug="code" />
+
 
 export const helloSample = `export function hello(name: string) {
   return \`Hello, \${name}!\`;
@@ -125,16 +124,6 @@ async function load(id: string) {
   </div>
 </Example>
 
-### 行号
-
-传入 `lineNumbers` 即可渲染行号边槽——行号是 Shiki 每行 span 上的 CSS counter，因此与其他 transformer 叠加使用时依然保持同步。
-
-<Example code={'```tsx lineNumbers\nexport function Button({ children }) {\n  return (\n    <button className="btn">\n      {children}\n    </button>\n  );\n}\n```'} lang="md" contentClass="w-full">
-  <div class="w-full">
-    <Code code={highlightSample} lang="tsx" lineNumbers />
-  </div>
-</Example>
-
 ### 词高亮
 
 用 `// [!code word:term]` 高亮某个特定 token 出现的所有位置。
@@ -144,3 +133,9 @@ async function load(id: string) {
     <Code code={wordSample} lang="ts" />
   </div>
 </Example>
+
+## API 参考
+
+组件接受的每一个 prop，全部来自同一处声明。
+
+<ComponentProps slug="code" />

@@ -1,0 +1,235 @@
+---
+title: "Temporal"
+description: "连接 Temporal，让 OpenSRE 能够检查工作流执行、事件历史和 worker 健康状况"
+---
+
+## 概述
+
+OpenSRE 查询 Temporal 的 HTTP API，以获取工作流执行、事件历史、任务队列健康度和命名空间级指标——帮助诊断工作流失败、activity（活动）重试和 worker 中断。
+
+<Note>
+OpenSRE 连接的是 Temporal 的 **HTTP API**（由 frontend 服务提供的 `/api/v1/...` REST 接口）。这是一项**自托管**（self-hosted）服务器功能，需要通过 `--http-port` 标志（开发服务器）或 `frontend.httpPort` 配置启用。
+
+**目前不支持 Temporal Cloud**：Cloud 对工作流数据只暴露 gRPC/mTLS 端点，控制平面管理则通过 HTTP *Ops API*——两者都不是本集成所用的 frontend HTTP API。请将 OpenSRE 指向自托管的 Temporal 部署。
+</Note>
+
+## 前置条件
+
+- 一台启用了 HTTP API 的自托管 Temporal Server
+- HTTP API 基础 URL（仅当你的部署要求 bearer 认证时才需要 API key）
+
+<Warning>
+端口 `7233` 是 **gRPC** frontend 端口，作为 `base_url` 是**行不通**的——HTTP API 监听的是**另一个**端口。在开发服务器上通过 `--http-port` 设置（否则默认为随机空闲端口）。下文示例使用 `7243`。
+</Warning>
+
+## 设置
+
+### 方式 1：交互式 CLI
+
+```bash
+opensre integrations setup temporal
+```
+
+依次提示输入 HTTP API 基础 URL、命名空间（namespace）和可选的 API key。
+
+### 方式 2：环境变量
+
+```bash
+export TEMPORAL_API_URL="http://localhost:7243"
+export TEMPORAL_NAMESPACE="default"
+export TEMPORAL_API_KEY=""   # 仅当你的部署要求 bearer 认证时才需要
+```
+
+| 变量 | 默认值 | 描述 |
+| --- | --- | --- |
+| `TEMPORAL_API_URL` | — | **必填。** Temporal **HTTP API** 基础 URL（`--http-port` 监听端口，而非 gRPC 的 `7233`） |
+| `TEMPORAL_NAMESPACE` | `default` | 要查询的命名空间 |
+| `TEMPORAL_API_KEY` | — | 可选的 bearer token（`Authorization: Bearer <key>`） |
+
+### 方式 3：持久化存储
+
+```json
+{
+  "version": 1,
+  "integrations": [
+    {
+      "id": "temporal-prod",
+      "service": "temporal",
+      "status": "active",
+      "credentials": {
+        "base_url": "http://temporal-frontend:7243",
+        "namespace": "default",
+        "api_key": ""
+      }
+    }
+  ]
+}
+```
+
+## 凭据
+
+将 `base_url` / `TEMPORAL_API_URL` 设置为 frontend 的 HTTP API 端点。未启用认证的集群将 `api_key` 留空。
+
+### 使用 Docker 的本地快速测试
+
+```bash
+docker run -d --rm \
+  --name temporal-dev \
+  -p 127.0.0.1:7233:7233 \
+  -p 127.0.0.1:8233:8233 \
+  -p 127.0.0.1:7243:7243 \
+  temporalio/temporal:latest \
+  server start-dev \
+    --ip 0.0.0.0 \
+    --http-port 7243
+
+i=0
+until curl -sf -o /dev/null http://localhost:7243/api/v1/namespaces/default; do
+  i=$((i + 1))
+  [ "$i" -ge 30 ] && { echo "ERROR: Temporal never became ready" >&2; exit 1; }
+  sleep 2
+done
+[ $i -lt 30 ] || { echo "ERROR: Temporal never became ready" >&2; exit 1; }
+```
+
+| 端口 | 用途 |
+| --- | --- |
+| `7233` | gRPC frontend（SDK、`temporal` CLI） |
+| `8233` | Web UI（`http://localhost:8233`） |
+| `7243` | **HTTP API**——将其设为 `base_url` |
+
+确认 HTTP API 有响应：
+
+```bash
+curl -s http://localhost:7243/api/v1/namespaces/default
+```
+
+```bash
+export TEMPORAL_API_URL="http://localhost:7243"
+```
+
+验证：
+
+```bash
+opensre integrations verify temporal
+```
+
+```
+SERVICE  │ SOURCE    │ STATUS   │ DETAIL
+temporal │ local env │ ✓ passed │ Successfully connected to Temporal.
+```
+
+全新命名空间里没有任何工作流，单凭 `temporal_namespace_info` 返回的 `workflow_count: "0"` 并不是有用的证据。先运行一个真实且刻意失败的工作流：
+
+```bash
+pip install temporalio
+cat > worker.py << 'EOF'
+import asyncio
+from datetime import timedelta
+from temporalio import activity, workflow
+from temporalio.client import Client
+from temporalio.common import RetryPolicy
+from temporalio.worker import Worker
+
+
+@activity.defn
+async def deploy_payment_service() -> str:
+    raise RuntimeError("payment-service deploy failed: connection refused to billing-api")
+
+
+@workflow.defn
+class PaymentServiceDeploy:
+    @workflow.run
+    async def run(self) -> str:
+        return await workflow.execute_activity(
+            deploy_payment_service,
+            start_to_close_timeout=timedelta(seconds=5),
+            retry_policy=RetryPolicy(maximum_attempts=1),
+        )
+
+
+async def main():
+    client = await Client.connect("localhost:7233")
+    worker = Worker(client, task_queue="payment-service-queue",
+                     workflows=[PaymentServiceDeploy], activities=[deploy_payment_service])
+    async with worker:
+        try:
+            await client.execute_workflow(PaymentServiceDeploy.run,
+                id="payment-service-deploy-1", task_queue="payment-service-queue")
+        except Exception as e:
+            print("workflow failed:", e)
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
+EOF
+python worker.py
+```
+
+聊天会话只有在存储解析路径*还有内容*可以向下回退到环境变量时，才会把集成视为已激活——一个原样未动、里面只有不相关集成的 `~/.opensre/integrations.json` 会彻底阻断环境变量回退。因此请把 `OPENSRE_INTEGRATIONS_STORE_PATH` 指向一个空的、有效的存储，这样你的真实配置既不会被读取也不会被写入，上文的 `TEMPORAL_API_URL` 就是唯一的连接信息来源：
+
+```bash
+export OPENSRE_INTEGRATIONS_STORE_PATH=$(mktemp /tmp/opensre-temporal-demo.XXXXXX)
+echo '{"version": 2, "integrations": []}' > "$OPENSRE_INTEGRATIONS_STORE_PATH"
+```
+
+真正的零字节文件在这里行不通——存储加载器要求合法 JSON，读到空内容会直接报错，所以这里写入的是一个显式为空（但合法）的存储，而不是仅用 `mktemp` 创建文件了事。
+
+现在向智能体（agent）询问这次失败的工作流：
+
+```bash
+opensre
+```
+
+提问：*Temporal 工作流 payment-service-deploy-1 为什么失败了？*
+
+在这个真实的本地工作流上，智能体会调用全部 4 个已注册的工具——命名空间信息、工作流列表、工作流历史和任务队列——并找到真实原因：`deploy_payment_service` activity 抛出了 `RuntimeError('payment-service deploy failed: connection refused to billing-api')`，且由于 `maximumAttempts=1`，失败直接传播为 `WORKFLOW_EXECUTION_FAILED`。空存储会让会话对*每一个*集成都回退到环境变量解析，不只是 Temporal——如果你的 shell 已经通过自己的环境变量解析出另一个集成，它也会顺带生效（无害）。
+
+收尾清理：
+
+```bash
+docker rm -f temporal-dev
+rm -f "$OPENSRE_INTEGRATIONS_STORE_PATH"
+unset OPENSRE_INTEGRATIONS_STORE_PATH TEMPORAL_API_URL
+```
+
+## 工具
+
+| 工具 | 功能 |
+| --- | --- |
+| `temporal_namespace_info` | 命名空间状态与按状态统计的工作流数量（Running、Failed、TimedOut） |
+| `temporal_workflows` | 最近的执行，含状态、类型、任务队列和耗时 |
+| `temporal_workflow_history` | 某个具体执行的事件历史 |
+| `temporal_task_queue` | 活动的 poller 与积压统计（深度、新增 / 派发速率） |
+
+### 询问失败工作流时的典型流程
+
+1. **命名空间信息**——有多少工作流在运行、有多少失败？
+2. **工作流**——过滤出失败 / 超时的执行；记下工作流类型和任务队列
+3. **工作流历史**——哪个 activity 失败了、为什么失败？
+4. **任务队列**——worker 是否在 poll？积压是否在增长？
+
+## 验证
+
+```bash
+opensre integrations verify temporal
+```
+
+验证会探测 `GET /api/v1/namespaces/{namespace}`。
+
+## 故障排查
+
+| 症状 | 解决方法 |
+| --- | --- |
+| **连接被拒绝 / 协议错误** | 你可能连到了 gRPC 端口——请使用 HTTP API 端口（`--http-port`，例如 `7243`），而不是 `7233` |
+| **访问 `/api/v1/...` 返回 404** | 启用 HTTP API（`--http-port` 或 `frontend.httpPort`） |
+| **401 Unauthorized** | 将 `TEMPORAL_API_KEY` 设置为有效的 bearer token |
+| **404 Namespace not found** | 确认 `namespace` 完全一致（区分大小写） |
+| **工作流列表为空** | 工作流可能已过保留期（retention）——检查命名空间的保留期设置 |
+| **任务队列上没有 poller** | worker 可能已宕机——检查 worker 部署的健康状况 |
+
+## 安全
+
+- 在部署支持作用域认证（scoped auth）的地方，使用**只读 API key**——OpenSRE 从不写入 Temporal。
+- 将 HTTP API 的网络访问限制在可信 IP。
+- 把凭据保存在 `~/.opensre/integrations.json` 或环境变量中，不要写进源代码。

@@ -7,7 +7,7 @@ title: "在 GStack 中使用 GBrain"
 
 [GBrain](https://github.com/garrytan/gbrain) 是一个为 AI agent 设计的持久化知识库。它存储你的 agent 学到的东西、你做过的决定、哪些做法有效哪些无效，并让 agent 随时按需检索这一切。GStack 给你一条从零到"gbrain 已在运行，我的 agent 能调用它"的单命令路径——无论是本地先试试、与团队共享，还是介于两者之间的任何形态，都有对应方案。
 
-这是完整版指南：覆盖所有场景、所有 flag、所有辅助 bin、所有排障步骤。想要快速了解，请看 [README 的 GBrain 章节](/#gbrain给你的编码-agent-的持久知识)。错误码与同步专项问题请看 [docs/gbrain-sync.md](/gbrain-sync/)。
+这是完整版指南：覆盖所有场景、所有 flag、所有辅助 bin、所有排障步骤。想要快速了解，请看 [docs 索引的 GBrain 章节](/all-docs/#gbrain你的编码-agent-的持久知识库)。错误码与同步专项问题请看 [docs/gbrain-sync.md](/gbrain-sync/)。
 
 ---
 
@@ -17,13 +17,13 @@ title: "在 GStack 中使用 GBrain"
 /setup-gbrain
 ```
 
-就这样。该技能会探测你的当前状态，最多问三个问题，然后带你走完安装、初始化、Claude Code 的 MCP 注册，以及按仓库的信任策略（trust policy）。在一台什么都没装的干净 Mac 上，五分钟内完成。在已经配置过部分的 Mac 上只需几秒（它会检测既有状态并跳过已完成的工作）。
+就这样。该技能会探测你的当前状态，最多问三个问题，然后带你走完安装、初始化、Claude Code 与 Codex 的 MCP 注册，以及按仓库的信任策略（trust policy）。在一台什么都没装的干净 Mac 上，五分钟内完成。在已经配置过部分的 Mac 上只需几秒（它会检测既有状态并跳过已完成的工作）。
 
 ## 配置完成后你会得到什么
 
 `/setup-gbrain` 跑完后，你的编码 agent 拥有了两个此前没有的检索面：
 
-- **跨本仓库的语义代码搜索**。`gbrain search "browser security canary"` 返回的是排序后的文件区域，而不是精确匹配的 grep 命中。`gbrain code-def`、`code-refs`、`code-callers`、`code-callees` 按符号遍历调用图——当你不知道实现藏在哪个文件、但知道它的功能时特别有用。当问题是语义性的，agent 会优先使用这些命令而非 Grep；CLAUDE.md 会写入一个 `## GBrain Search Guidance` 块，教会 agent 这套路由规则。
+- **跨本仓库的语义代码搜索**。`gbrain search "browser security canary"` 返回的是排序后的文件区域，而不是精确匹配的 grep 命中。`gbrain code-def`、`code-refs`、`code-callers`、`code-callees` 按符号遍历调用图——当你不知道实现藏在哪个文件、但知道它的功能时特别有用。当问题是语义性的，agent 会优先使用这些命令而非 Grep；CLAUDE.md（以及 Codex 会读取的 AGENTS.md）会写入一个 `## GBrain Search Guidance` 块，教会 agent 这套路由规则。
 - **跨会话记忆**。过往会话中的计划、复盘（retro）、决定与心得存放在 `~/.gstack/`，并且（如果你开启了产物同步）会被推送到一个由 gbrain 索引的私有 git 仓库。`gbrain search "what did we decide about auth?"` 能真正找到之前那份 CEO 计划，而不是每个会话都要你重新描述一遍背景。
 
 如果你还启用了远程 MCP（下文路径 4），brain 查询会路由到一台其他机器也能写入的共享 brain 服务器——你的笔记本、台式机和队友的机器看到的是同一份记忆。
@@ -70,7 +70,7 @@ title: "在 GStack 中使用 GBrain"
 
 最适合：你的 brain 跑在你可控的另一台机器上（Tailscale、ngrok、内网 LAN）或队友的服务器上。你想要跨机器记忆的好处，又不想在本地搭数据库，同时还想在这台 Mac 上保留符号感知的代码搜索。
 
-**会发生什么**：你粘贴一个 MCP URL（如 `https://wintermute.tail554574.ts.net:3131/mcp`）和一个 bearer token。技能在线验证该 URL，把 gbrain 以 HTTP MCP 形式注册进用户级 `~/.claude.json`，并提议顺便为代码搜索搭一个极小的本地 PGLite（约 30 秒，约 120 MB 磁盘）。
+**会发生什么**：你粘贴一个 MCP URL（如 `https://wintermute.tail554574.ts.net:3131/mcp`）和一个 bearer token。技能在线验证该 URL，把 gbrain 以 HTTP MCP 形式注册进用户级 `~/.claude.json`（Codex 已安装时，还会一并执行 `codex mcp add gbrain --url <URL> --bearer-token-env-var GBRAIN_MCP_TOKEN`，Codex 启动时从 `GBRAIN_MCP_TOKEN` 读取该 token，且绝不把它存进文件），并提议顺便为代码搜索搭一个极小的本地 PGLite（约 30 秒，约 120 MB 磁盘）。
 
 如果你接受了本地 PGLite，你就进入了**双引擎模式（split-engine**）：
 
@@ -81,19 +81,37 @@ title: "在 GStack 中使用 GBrain"
 
 两个引擎相互独立。抹掉本地 PGLite 不会动到远程 brain；轮换远程 MCP 的 bearer 也不影响本地代码搜索。如果你的远程 brain 管理员没法（或不该）索引每个开发者的 checkout，这也是正确的配置形态——本地代码留在本地。
 
-## 为 Claude Code 注册 MCP
+## 为 Claude Code 与 Codex 注册 MCP
 
-默认情况下技能会问"要给 Claude Code 一个 gbrain 的类型化工具面吗？"你答是，它就运行：
+默认情况下技能会问"要给 Claude Code / Codex 一个 gbrain 的类型化工具面吗？"，并指名它探测到装了哪一个。你答"是"，在 macOS 与 Linux 上它会让 gbrain 自己写入该条目：
 
 ```bash
-claude mcp add gbrain -- gbrain serve
+gbrain setup claude-code --no-hooks   # 装了 claude 时
+gbrain setup codex --no-hooks         # 装了 codex 时
 ```
 
-这会把 gbrain 的 stdio MCP 服务器注册进 Claude Code。此后 `gbrain search`、`gbrain put`、`gbrain get` 等在每次会话里都是一等公民工具，而不是 bash 外壳调用。
+这会把 gbrain 的 stdio MCP 服务器注册在用户级，并把该条目登记为 gbrain 自己的，之后 `gbrain setup claude-code --capture` 会认定它仍是现役条目，而不是以 `setup_owner_conflict` 拒绝。`--no-hooks` 不安装任何会话钩子；不过 gbrain 确实会在 Claude Code 的用户级指令文件里加上它那则简短的 brain 优先提示。旧版 `/setup-gbrain` 用 `claude mcp add` 写下的条目会被替换一次；如果 gbrain 仍写不进条目，或你的 gbrain 没有 `gbrain setup`，技能会回退到 `claude mcp add` / `codex mcp add gbrain -- gbrain serve`。在 Windows 上，Claude Code 仍保留 `claude mcp add` 形态。此后 `gbrain search`、`gbrain put`、`gbrain get` 等在每次会话里都是一等公民工具，而不是 bash 外壳调用。
 
-**如果 `claude` 不在 PATH 上**，技能会优雅跳过 MCP 注册并给出手动注册提示。CLI 解析器在任何 shell 调用 `gbrain` 的技能里照常可用——MCP 是增强，不是前置条件。
+**如果 `claude` 和 `codex` 都不在 PATH 上**，技能会优雅跳过 MCP 注册并给出手动注册提示。CLI 解析器在任何 shell 调用 `gbrain` 的技能里照常可用——MCP 是增强，不是前置条件。
 
-**其他本地 agent**（Cursor、Codex CLI 等）需要各自注册 MCP。该技能 v1 以 Claude Code 为目标；其他宿主可在自己的 MCP 配置中手动注册 `gbrain serve`。
+**其他本地 agent**（Cursor 等）需要各自注册 MCP：在自己的 MCP 配置中手动注册 `gbrain serve`。
+
+### 需要削减 MCP 服务器数量吗？
+
+就准确性而言不需要，最多约 300 个工具都撑得住，只要 Claude Code 的 tool search 保持开启。在我们测试的版本里它默认开启，所以唯一要避免的是用 `ENABLE_TOOL_SEARCH=false` 把它关掉。
+
+这些数字来自我们 2026 年 11 月做的跨五个 agent 宿主的 MCP 规模化基准测试。agent 被接到 30 个真实开源 MCP 服务器的仿制品上，工具数分别约 30、75、150 与 300，每种规模下发相同的简短请求，按是否调用了正确的工具打分，共 21,392 次试验。细节因 agent 而异：
+
+- **开启 tool search 的 Claude Code**（Opus 5.5）在 30 个工具时 94.6% 的请求调用了正确的工具，300 个工具时为 92.9%。关掉 tool search 后，300 工具时跌到 85.4%，且每次请求成本约翻倍（$0.240 对 $0.117）。
+- **Codex**（GPT-6.2 Sol）从 30 工具时的 97.5% 走到 300 工具时的 95.4%，**OpenClaw**（Opus 5.5）从 98.3% 走到 98.8%。但两者都很少使用服务器在会话中途才解锁的工具。当 gbrain 以较小工具集启动、再让 agent 通过 `request_tools` 解锁更多工具时，在需要用到已解锁工具的请求上，Codex 在 131 次试验中只调对了 13 次，OpenClaw 为 131 次中 0 次。报告没有说明原因。如果你把 gbrain 与 Codex 或 OpenClaw 搭配使用，请注册它的完整工具集（`gbrain serve --surface full`），而不是 `starter` 或 `verbs` 集。
+- **Hermes 与 Pi**（Opus 5.5 与 particle-1）同样从 30 个工具撑到了 300 个。
+
+该测试用的是单条简短请求，所以长会话与超过 300 个工具的情形未经测试。
+
+出于其他原因，削减服务器仍然值得：
+
+- **成本**。接入的工具越多，每次请求成本越高。同一测试里，开启 tool search 的 Claude Code 在 30 个工具时每次请求 $0.076，300 个工具时 $0.117。
+- **安全**。每个 MCP 服务器都能看到 agent 发给它的内容，并能以你授予它的任何权限行事。移除你不用或不信任的服务器。
 
 ## 按远端的信任策略（三元组）
 
@@ -133,6 +151,7 @@ SSH 与 HTTPS 两种远端形态归并为同一个键：`https://github.com/foo/
 /sync-gbrain --full         # 全量重建索引（大型 Mac 上约 25-35 分钟）
 /sync-gbrain --code-only    # 仅代码阶段；跳过 memory + brain-sync
 /sync-gbrain --dry-run      # 预演将要同步什么；不写任何东西
+/sync-gbrain --embed        # 同步后，变更数 >0 时为全语料的过期页面补嵌入；默认关闭
 ```
 
 该技能运行三个阶段——code、memory、brain-sync——彼此独立。一个阶段失败不阻塞其他阶段。状态持久化到 `~/.gstack/.gbrain-sync-state.json`，重跑可以干净续接。
@@ -142,10 +161,10 @@ SSH 与 HTTPS 两种远端形态归并为同一个键：`https://github.com/foo/
 **在全新 worktree 上它会做什么：**
 
 1. **预检**。检查 `gbrain_local_status`（本地引擎的健康状况）。如果引擎是 `broken-db` 或 `broken-config`，技能会 STOP 并给出修复菜单——它拒绝静默降级。如果本地引擎不存在且你处于远程 MCP 模式（路径 4），代码阶段会干净地 SKIP，只跑 brain-sync。
-2. **代码阶段**。通过 `gbrain sources add` 把当前目录注册为联邦源（federated source），在仓库根写入 `.gbrain-source` pin 文件（kubectl 风格的 context——每个 worktree 有自己的 pin，Conductor 的兄弟 worktree 不会互相冲突），然后运行 `gbrain sync --strategy code`。
+2. **代码阶段**。通过 `gbrain sources add` 把当前目录注册为联邦源（federated source），在仓库根写入 `.gbrain-source` pin 文件（kubectl 风格的 context——每个 worktree 有自己的 pin，Conductor 的兄弟 worktree 不会互相冲突），在已安装的 gbrain 支持时用 `gbrain sources set-strategy <id> code` 登记该源的策略（这样之后受管的 `gbrain sync --all` 就不会把本仓库的 Markdown 页面重复收录一遍），然后运行 `gbrain sync --strategy code`。如果本次 checkout 已位于某个已注册源之内，则复用该源，而不是再叠加一个相互重叠的源。
 3. **记忆阶段**。暂存你的 `~/.gstack/` 转录与精选记忆。本地 stdio MCP 模式下摄取进本地引擎。远程 HTTP MCP 模式下，把暂存的 markdown 持久化到 `~/.gstack/transcripts/run-<pid>-<ts>/`，供远程 brain 管理员的拉取管线处理。摄取超时默认 30 分钟；大型 brain 可用 `GSTACK_INGEST_TIMEOUT_MS` 调高（接受 1 分钟–24 小时）。超时时 gbrain 的 import 检查点会保留，下次 `/sync-gbrain` 从断点续跑而非从头再来。
 4. **Brain-sync 阶段**。如果你配置了私有产物仓库，把精选产物（计划、设计、复盘）推送过去。
-5. **CLAUDE.md 指引**。对往返链路做能力检查（写一页 → 搜索 → 找到它）。绿灯则把 `## GBrain Search Guidance` 块写进你项目的 CLAUDE.md；红灯则移除该块——绝不该告诉 agent 去用一个没安装的工具。
+5. **CLAUDE.md 指引**。对往返链路做能力检查（写一页 → 搜索 → 找到它）。绿灯则把 `## GBrain Search Guidance` 块写进你项目的 CLAUDE.md，并在 AGENTS.md 存在时、或你在 Codex 中运行时也写进 AGENTS.md；红灯则移除该块——绝不该告诉 agent 去用一个没安装的工具。
 
 **水位线（watermark**）。同步状态按 commit hash 前进。如果 gbrain 碰到无法索引的文件（单文件 5 MB 硬限制，或文件在同步中途消失），水位线原地不动，后续同步继续重试。要确认一个无法修复的失败并跨过它：
 
@@ -221,7 +240,8 @@ gstack-artifacts-init
 | `gstack-gbrain-supabase-verify` | URL 结构检查。以退出码 3 拒绝直连 URL（`db.*.supabase.co:5432`） |
 | `gstack-gbrain-supabase-provision` | Management API 封装。子命令：`list-orgs`、`create`、`wait`、`pooler-url`、`list-orphans`、`delete-project`。全部要求环境中有 `SUPABASE_ACCESS_TOKEN`。`create` 与 `pooler-url` 还要求 `DB_PASS`。每个子命令都有 `--json` 模式。 |
 | `gstack-gbrain-repo-policy` | 按远端的信任三元组。子命令：`get`、`set`、`list`、`normalize` |
-| `gstack-gbrain-source-wireup` | 通过 `gbrain sources add` + `git worktree` 把你的 `~/.gstack/` brain 仓库注册为 gbrain 的联邦源，然后跑一次初始 `gbrain sync`。幂等。取代 v1.12.x 已废弃的 `consumers.json + /ingest-repo` HTTP 接线。Flag：`--strict`、`--source-id <id>`、`--no-pull`、`--uninstall`、`--probe`。 |
+| `gstack-gbrain-source-wireup` | 通过 `gbrain sources add` + `git worktree` 把你的 `~/.gstack/` brain 仓库注册为 gbrain 的联邦源，然后跑一次初始 `gbrain sync`。幂等。取代 v1.12.x 已废弃的 `consumers.json + /ingest-repo` HTTP 接线。Flag：`--strict`、`--source-id <id>`、`--no-pull`、`--uninstall`、`--probe`、`--advance-only`，以及 `--check-target`（只读：报告 `TARGET: MATCH` 或 `TARGET: MISMATCH`，说明早前一次设置了 `GBRAIN_HOME` 的运行是否可能用错了 brain；绝不打印数据库 URL）。 |
+| `gstack-gbrain-home.sh` | 被 source 而非被执行。提供 `gstack_gbrain_config_path`，它会打印 gbrain 自己读取的那份 config.json（`$GBRAIN_HOME/.gbrain/config.json`，否则 `~/.gbrain/config.json`），而对 gbrain 拒绝的 `GBRAIN_HOME`（相对路径，或含 `..` 段）不打印任何内容。被源接线与技能启动使用。 |
 
 ### gbrain CLI（上游工具）
 
@@ -237,15 +257,15 @@ gbrain 自带的这些命令由 gstack 封装：
 | `gbrain search "query"` | 搜索 brain |
 | `gbrain put "<slug>" --content "<markdown-with-frontmatter>"` | 写入一页（标题/标签放在 `--content` 内的 YAML frontmatter 里） |
 | `gbrain get "<slug>"` | 取回一页 |
-| `gbrain serve` | 启动 MCP stdio 服务器（`claude mcp add` 所用） |
+| `gbrain serve` | 启动 MCP stdio 服务器（Claude Code 与 Codex 的 MCP 条目运行的就是它） |
 
 ### 配置文件与状态
 
 | 路径 | 存放内容 |
 |---|---|
-| `~/.gbrain/config.json` | 引擎（pglite/postgres）、数据库 URL 或路径、API key。权限 0600。由 `gbrain init` 写入。 |
+| `~/.gbrain/config.json` | 引擎（pglite/postgres）、数据库 URL 或路径、API key。权限 0600。由 `gbrain init` 写入。设置 `GBRAIN_HOME` 时，gbrain 与 gstack 的辅助脚本改为读取 `$GBRAIN_HOME/.gbrain/config.json`。 |
 | `~/.gstack/gbrain-repo-policy.json` | 按远端的信任三元组。Schema v2。权限 0600。 |
-| `~/.gstack/.setup-gbrain.lock.d` | 并发运行锁（原子 mkdir）。正常退出与 SIGINT 时释放。 |
+| `~/.gstack/.setup-gbrain.lock.d` | 并发运行锁：一个目录，其 `pid` 文件以 O_EXCL 创建（`gstack_lock_take`，`bin/gstack-lock.sh`），因此即便在 `mkdir` 误报竞态的地方也锁得住。正常退出与 SIGINT 时释放。 |
 | `~/.gstack/.brain-queue.d/` | gstack 记忆同步的待同步记录——maildir 式 spool，每条记录一个文件。旧版本遗留的 `.brain-queue.jsonl` 会在下次 drain 时自动迁移。 |
 | `~/.gstack/.brain-last-push` | 上次同步推送的时间戳（供 `/health` 评分） |
 | `~/.gstack-artifacts-remote.txt` | gstack 记忆同步远端的 URL（可安全跨机器拷贝；旧名 `~/.gstack-brain-remote.txt` 仍被读取） |

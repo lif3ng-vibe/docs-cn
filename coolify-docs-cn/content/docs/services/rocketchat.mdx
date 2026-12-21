@@ -1,6 +1,6 @@
 ---
 title: "Rocket.Chat"
-description: "Open source team chat software."
+description: "开源的团队聊天软件。"
 og:
   description: "Deploy Rocket.Chat on Coolify for team communication, video conferencing, file sharing, and open-source Slack alternative with federation."
 category: "沟通协作"
@@ -9,17 +9,29 @@ icon: "/docs-cn/coolify/images/services/rocketchat-logo.svg"
 
 <ZoomImage src="https://raw.githubusercontent.com/RocketChat/Rocket.Chat.Artwork/master/Logos/2020/png/logo-horizontal-red.png" alt="Rocket Chat" />
 
-## What is Rocket.Chat?
+## Rocket.Chat 是什么？
 
-Rocket.Chat is an open-source team communication platform that allows you to communicate with your team in a secure and private way. It provides a simple and intuitive interface that allows you to communicate with your team in a secure and private way.
+Rocket.Chat 是一个开源的团队沟通平台，让你能以安全、私密的方式与团队交流。它提供了简洁直观的界面，帮助你以安全、私密的方式与团队进行沟通。
 
-## Screenshots
+## 截图
 
-<ZoomImage src="https://cdn.prod.website-files.com/611a19b9853b7414a0f6b3f6/66d581308d32c005c08e1d32_emergency%20response.avif" alt="Rocket Chat Preview" />
-<ZoomImage src="https://cdn.prod.website-files.com/611a19b9853b7414a0f6b3f6/66d6b552743cdc359b7b9fda_Group%205006.avif" alt="Rocket Chat Preview 2" />
-<ZoomImage src="https://cdn.prod.website-files.com/611a19b9853b7414a0f6b3f6/6298ae98a2113078342a1c9c_team-collaboration.avif" alt="Rocket Chat Preview 3" />
+<ZoomImage src="https://cdn.prod.website-files.com/611a19b9853b7414a0f6b3f6/66d581308d32c005c08e1d32_emergency%20response.avif" alt="Rocket.Chat 预览" />
+<ZoomImage src="https://cdn.prod.website-files.com/611a19b9853b7414a0f6b3f6/66d6b552743cdc359b7b9fda_Group%205006.avif" alt="Rocket.Chat 预览 2" />
+<ZoomImage src="https://cdn.prod.website-files.com/611a19b9853b7414a0f6b3f6/6298ae98a2113078342a1c9c_team-collaboration.avif" alt="Rocket.Chat 预览 3" />
 
-## Links
+## 升级到 Rocket.Chat 9
 
-- [The official website](https://rocket.chat)
+新部署的服务使用 Rocket.Chat 9.0.0 与 MongoDB 8.0。现有服务会保留原有镜像，直到你在 **Configuration > General > Edit Compose File**（配置 > 常规 > 编辑 Compose 文件）中修改为止。
+
+1. 在 MongoDB 7 上，将 `featureCompatibilityVersion` 设置为 `7.0`。
+2. 将 MongoDB 镜像更换为 8.0。
+3. 将 Rocket.Chat 镜像更换为 9.0.0。
+
+LDAP、SAML 与自定义 OAuth 需要 Premium 许可证。部分 OAuth 提供商已被移除。
+
+详见[官方发布说明](https://github.com/RocketChat/Rocket.Chat/releases/tag/9.0.0?utm_source=coolify.io)。
+
+## 相关链接
+
+- [官方网站](https://rocket.chat)
 - [GitHub](https://github.com/RocketChat/Rocket.Chat)

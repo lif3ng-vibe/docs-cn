@@ -74,6 +74,10 @@ description: 配置应用的卷、目录和文件挂载，把数据存放在可�
 
 对于 Docker Compose 应用，Compose 文件是卷和 bind mount 定义的唯一事实来源。在 Compose 文件中定义或修改挂载，然后重新加载 Compose 配置。Coolify 会显示解析出的挂载，但不为 Compose 服务提供同样的挂载编辑器。
 
+Compose 文件仍在定义的卷，其 **Delete**（删除）操作会被禁用。请先从 Compose 文件中移除该卷，再在 **Persistent Storage**（持久化存储）中删除对应条目。
+
+短语法卷的主机路径中的变量，取值来自 **Environment Variables**（环境变量）。详情（包括 Coolify v4.7.7 之前的存量存储如何保留数据）请阅读[主机路径中的变量](/applications/builds/docker-compose#主机路径中的变量)。
+
 ## 重要边界
 
 - 挂载无法找回已写入被移除容器中的数据。

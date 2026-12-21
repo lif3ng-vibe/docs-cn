@@ -1,0 +1,601 @@
+---
+title: "@openuidev/react-lang"
+description: OpenUI Lang 运行时、组件库、解析器与渲染器的 API 参考。
+---
+
+使用本包进行 OpenUI Lang 的编写与渲染。
+
+## 导入
+
+```ts
+import {
+  defineComponent,
+  defineFunction,
+  defineAction,
+  action,
+  steps,
+  createLibrary,
+  Renderer,
+  BuiltinActionType,
+  buildMessage,
+  parseMessage,
+  createParser,
+  createStreamingParser,
+} from "@openuidev/react-lang";
+```
+
+## `defineComponent(config)`
+
+定义单个组件，包括名称、Zod schema、描述和 React 渲染函数。返回一个 `DefinedComponent`，其 `.ref` 可用于在父级 schema 中交叉引用。
+
+```ts
+function defineComponent<T extends z.ZodObject<any>>(config: {
+  name: string;
+  props: T;
+  description: string;
+  component: ComponentRenderer<z.infer<T>>;
+}): DefinedComponent<T>;
+```
+
+```ts
+interface DefinedComponent<T extends z.ZodObject<any> = z.ZodObject<any>> {
+  name: string;
+  props: T;
+  description: string;
+  component: ComponentRenderer<z.infer<T>>;
+  /** Use in parent schemas: `z.array(ChildComponent.ref)` */
+  ref: z.ZodType<SubComponentOf<z.infer<T>>>;
+}
+```
+
+`component` 接收 `{ props, renderNode, statementId, bindSource }`。`bindSource()` 返回用于标记组件根元素的 data 属性，`bindSource("value")` 则标记展示该 prop 的元素，供检查模式（inspect mode）使用，例如 `LiveArtifactRenderer` 的 `enableProvenance`。把它们展开到现有元素上即可；`bindSource` 在类型上是可选的，因此请以 `bindSource?.()` 的方式调用。它们不会改变任何可见内容。写在语句内部的组件会用其组件 id（`lead.2`）标记。
+
+```tsx
+const Metric = defineComponent({
+  name: "Metric",
+  props: z.object({ label: z.string(), value: z.number() }),
+  description: "A number with a label.",
+  component: ({ props, bindSource }) => (
+    <div {...bindSource?.()}>
+      <span {...bindSource?.("label")}>{props.label}</span>
+      <strong {...bindSource?.("value")}>{props.value}</strong>
+    </div>
+  ),
+});
+```
+
+## `createLibrary(input)`
+
+用已定义组件的数组创建一个 `Library`。
+
+```ts
+/** The result has functions, actions, and extend set (Required<Library>). */
+function createLibrary(input: LibraryDefinition): Required<Library>;
+```
+
+核心类型：
+
+```ts
+interface LibraryDefinition {
+  components: DefinedComponent[];
+  componentGroups?: ComponentGroup[];
+  /** Custom functions, called as `@Name(...)` in programs. */
+  functions?: DefinedFunction[];
+  /** Custom action steps, used as `@Name(...)` in action props. */
+  actions?: DefinedAction[];
+  root?: string;
+  /** Optional public id. `toSpec()` includes it. */
+  id?: string;
+}
+
+interface ComponentGroup {
+  name: string;
+  components: string[];
+  notes?: string[];
+}
+
+interface Library {
+  readonly components: Record<string, DefinedComponent>;
+  readonly componentGroups: ComponentGroup[] | undefined;
+  /** Optional, so a hand-built Library object still type-checks. createLibrary always sets it. */
+  readonly functions?: Record<string, DefinedFunction>;
+  /** Optional, like functions. */
+  readonly actions?: Record<string, DefinedAction>;
+  readonly root: string | undefined;
+  readonly id: string | undefined;
+
+  prompt(options?: PromptOptions): string;
+  toJSONSchema(): LibraryJSONSchema;
+  toSpec(): PromptSpec;
+  /** Derive a new library. Optional, like functions. */
+  extend?(extension: LibraryExtension): Required<Library>;
+}
+
+interface PromptOptions {
+  preamble?: string;
+  additionalRules?: string[];
+  examples?: string[];
+  toolExamples?: string[];
+  editMode?: boolean;
+  inlineMode?: boolean;
+  /** Enable Query(), Mutation(), @Run, built-in functions. Default: true if tools provided. */
+  toolCalls?: boolean;
+  /** Enable $variables, @Set, @Reset, built-in functions. Default: true if toolCalls. */
+  bindings?: boolean;
+  /** List the built-in functions (@Count, @Sum, ...). Default: true if toolCalls or bindings. */
+  builtinFunctions?: boolean;
+}
+```
+
+当函数或动作的名称是内置名称、`Action`、`Query`、`Mutation`，或与同一组件库中已有组件、函数或动作重名时，`createLibrary` 会抛出异常。
+
+## `defineFunction(config)`
+
+定义一个自定义函数，在程序中以 `@Name(...)` 形式调用。参见[函数](/docs/openui-lang/functions#自定义函数)。
+
+```ts
+function defineFunction<
+  T extends z.ZodObject,
+  R extends z.ZodType | undefined = undefined,
+>(config: {
+  name: string;
+  description: string;
+  /** Key order is the positional order of the arguments. */
+  params: T;
+  /** Printed in the prompt signature and checked at runtime. */
+  returns?: R;
+  /** Receives one object keyed by the params names, with defaults applied. */
+  fn: (args: z.infer<T>) => R extends z.ZodType ? z.infer<R> : unknown;
+}): DefinedFunction<T, R>;
+```
+
+必填参数非法、`fn` 抛出异常，或结果与 `returns` 不匹配的调用，求值结果为 `null`。可选参数非法时回退到其默认值。
+
+## `defineAction(config)`
+
+定义一个自定义动作步骤。渲染器不执行它：它会以 `{ type: name, params }` 调用 `onAction`。任何参数非法的步骤都是 no-op。参见[动作](/docs/openui-lang/actions#自定义动作)。
+
+```ts
+function defineAction<const N extends string, T extends z.ZodObject>(config: {
+  name: N;
+  description: string;
+  /** Key order is the positional order of the arguments. */
+  params: T;
+}): DefinedAction<T, N>;
+
+interface DefinedAction<T, N> {
+  name: N;
+  description: string;
+  params: T;
+  /** For slots that take only some actions: `z.union([copy.ref, steps.OpenUrl.ref])` */
+  ref: ActionRef;
+}
+```
+
+## `action()` 与 `steps`
+
+`action()` 返回动作 prop 的 schema，并标记为 `ActionExpression`。在 JSON Schema 中，该 prop 为 `{"$ref": "#/$defs/ActionExpression"}`。
+
+```ts
+props: z.object({ label: z.string(), action: action().optional() });
+```
+
+`steps.OpenUrl.ref` 和 `steps.ToAssistant.ref` 可在受限槽位中指名内置步骤，也可以与自定义动作的 `.ref` 搭配。受限槽位只影响提示词和 JSON Schema；运行时接受任何步骤。参见[动作](/docs/openui-lang/actions#只接受部分动作的槽位)。
+
+## `library.extend(extension)`
+
+返回一个包含新增内容的新组件库，原组件库保持不变。参见[扩展组件库](/docs/openui-lang/defining-components#扩展组件库)。
+
+```ts
+interface LibraryExtension {
+  components?: {
+    /** With slots ("Parent.prop", or "Parent" when it has one content slot), it joins those unions. */
+    add?: (DefinedComponent | { component: DefinedComponent; slots: string[] })[];
+    /** Replaces the component of the same name. Every parent points at the new one. */
+    override?: DefinedComponent[];
+    /** Drops it from the library, every parent union, and componentGroups. */
+    remove?: string[];
+  };
+  functions?: { add?: DefinedFunction[] };
+  actions?: { add?: DefinedAction[] };
+}
+```
+
+当新增的名称已存在、被覆盖或被移除的名称不存在、移除的对象是根组件或某个槽位唯一的类型，或某个槽位无法解析出唯一的内容槽位时，`extend` 会抛出异常。派生的组件库没有 `id`。由于解析器按组件库对象缓存，请在模块作用域中只创建一次。
+
+## `buildMessage(input)` 与 `parseMessage(raw, options?)`
+
+用 `]]>openui:` 标记行写入和读取已存储的消息。参见[消息协议](/docs/openui-lang/message-protocol)。
+
+```ts
+function buildMessage(input: {
+  content: string;
+  /** A string is written as is, anything else as JSON. Omitted when null or undefined. */
+  context?: unknown;
+  attributes?: Record<string, string>;
+  end?: boolean;
+}): string;
+
+function parseMessage(
+  raw: string,
+  options?: {
+    /** Hold back a last line that may be a marker cut mid-stream. */ streaming?: boolean;
+  },
+): {
+  content: string;
+  /** Parsed JSON, else raw text. null when absent. */
+  context: unknown;
+  attributes: Record<string, string>;
+  end: boolean;
+};
+```
+
+## `<Renderer />`
+
+解析 OpenUI Lang 文本，并用你的 `Library` 渲染节点。
+
+```ts
+interface RendererProps<L extends Library = Library> {
+  /** OpenUI Lang text, or a stored message with ]]>openui: marker lines. */
+  response: string | null;
+  library: L;
+  isStreaming?: boolean;
+  /** Typed from the library: checking event.type narrows params for custom actions. */
+  onAction?: (event: LibraryActionEvent<L>) => void;
+  onStateUpdate?: (state: Record<string, unknown>) => void;
+  initialState?: Record<string, any>;
+  onParseResult?: (result: ParseResult | null) => void;
+  toolProvider?:
+    Record<string, (args: Record<string, unknown>) => Promise<unknown>> | McpClientLike | null;
+  /** Custom loading indicator. Defaults to a spinner. */
+  queryLoader?: React.ReactNode;
+  children?: React.ReactNode;
+  onError?: (errors: OpenUIError[]) => void;
+}
+```
+
+## 渲染器插槽
+
+`Renderer` 在加载中和失败后都会保持查询默认值或缓存结果可见，并通过 `onError` 上报错误。查询加载期间会显示 spinner；提供 `queryLoader` 可自定义。默认不显示错误/重试视图。要自定义加载反馈并启用错误/重试展示，请使用带以下插槽的 `Renderer.Root`：
+
+| 插槽                      | 用途                                                                                                   |
+| ------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `Renderer.Content`        | 生成的 UI；接受 div props，查询失败期间保持挂载。                                                      |
+| `Renderer.DefaultContent` | `Renderer` 在没有 children 时显示的内容，可与自己的 children 并列渲染。                                |
+| `Renderer.QueryLoading`   | 查询等待或请求期间显示的 children；未提供 children 时使用 `queryLoader` 或默认 spinner。               |
+| `Renderer.QueryError`     | 查询失败时显示的 children；未提供 children 时不渲染任何内容。                                          |
+| `Renderer.Retry`          | 重试按钮；接受标准 button props。                                                                      |
+
+Root 接受与 Renderer 相同的运行时 props，且只渲染它的 children。覆盖层请放在你自己的定位容器中。插槽通过包装组件和 React portal 共享上下文。在该 root 内，`useRendererQuery()` 返回 `{ isLoading, errors, retry, isRetrying }`。查询加载期间，`Renderer.Content` 渲染默认值或缓存数据；失败时隐藏内容，并在重试过程中保持挂载状态。
+
+`Renderer` 接受插槽 children 来替换其默认的内容组合。没有 children 时，Renderer 保持默认视图。在重试按钮的点击处理器中调用 `preventDefault()` 可取消重试。
+
+```tsx
+<Renderer.Root response={response} library={library} toolProvider={tools}>
+  <div style={{ position: "relative" }}>
+    <Renderer.Content />
+    <Renderer.QueryLoading>Loading data…</Renderer.QueryLoading>
+    <Renderer.QueryError>
+      <p role="alert">Data is unavailable.</p>
+      <Renderer.Retry>Try again</Renderer.Retry>
+    </Renderer.QueryError>
+  </div>
+</Renderer.Root>
+```
+
+## 工具提供者
+
+在运行时处理 `Query()` 和 `Mutation()` 工具调用。`toolProvider` prop 接受两种形式：
+
+- **函数映射**：`Record<string, (args) => Promise<unknown>>`。最简单的选项。
+- **MCP 客户端**：任何实现了 `callTool({ name, arguments })` 的对象（例如来自 `@modelcontextprotocol/sdk`）
+
+Renderer 会检测传入的是哪种形式，并在内部归一化。
+
+## 错误类型
+
+```ts
+type OpenUIErrorSource = "parser" | "runtime" | "query" | "mutation";
+
+interface OpenUIError {
+  source: OpenUIErrorSource;
+  code: string;
+  message: string;
+  statementId?: string;
+  component?: string;
+  path?: string;
+  /** Tool name for query and mutation errors. */
+  toolName?: string;
+  hint?: string;
+  /** "warning" when the page still rendered; absent means error. */
+  severity?: "warning";
+}
+
+class ToolNotFoundError extends Error {
+  toolName: string;
+  availableTools: string[];
+}
+```
+
+错误码：`unknown-component`、`missing-required`、`null-required`、`type-mismatch`、`excess-args`、`inline-reserved`、`unknown-function`、`no-root`、`tool-not-found`、`tool-error`、`mcp-error`、`parse-failed`、`parse-exception`、`runtime-error`、`render-error`。
+
+## 动作
+
+```ts
+enum BuiltinActionType {
+  ContinueConversation = "continue_conversation",
+  OpenUrl = "open_url",
+}
+
+interface ActionEvent {
+  type: string;
+  params: Record<string, any>;
+  humanFriendlyMessage: string;
+  formState?: Record<string, any>;
+  formName?: string;
+}
+```
+
+动作步骤（来自求值器的运行时类型）：
+
+```ts
+type ActionStep =
+  | { type: "run"; statementId: string; refType: "query" | "mutation" }
+  | { type: "continue_conversation"; message: string; context?: unknown }
+  | { type: "open_url"; url: string }
+  | { type: "set"; target: string; valueAST: ASTNode }
+  | { type: "reset"; targets: string[] }
+  | { type: "custom_action"; name: string; params: Record<string, unknown> };
+```
+
+每个步骤调用都会求值为一个计划，即 `{ steps: ActionStep[] }`。无法运行的步骤会产出不含任何步骤的计划。
+
+| 步骤类型                  | 触发方式              | 说明                                                               |
+| ------------------------- | --------------------- | ------------------------------------------------------------------ |
+| `"run"`                   | `@Run(ref)`           | 执行一个变更，或重新请求一个查询。`refType` 指明是哪种。           |
+| `"set"`                   | `@Set($var, val)`     | 修改一个 `$variable`。`valueAST` 在点击时求值。                    |
+| `"reset"`                 | `@Reset($a, $b)`      | 把 `$variables` 恢复为声明的默认值。                               |
+| `"continue_conversation"` | `@ToAssistant("msg")` | 把消息发给 LLM。`context` 可选，类型不限。                         |
+| `"open_url"`              | `@OpenUrl("url")`     | 在新标签页打开 URL。                                               |
+| `"custom_action"`         | `@Name(...)`          | 自定义动作。以 `{ type: name, params }` 传给 `onAction`。          |
+
+## 解析器 API
+
+`createParser` 和 `createStreamingParser` 都接受一个 `LibraryJSONSchema`（来自 `library.toJSONSchema()`）。
+
+```ts
+interface LibraryJSONSchema {
+  $defs?: Record<
+    string,
+    {
+      properties?: Record<string, unknown>;
+      required?: string[];
+    }
+  >;
+}
+
+function createParser(schema: LibraryJSONSchema, rootName?: string): Parser;
+function createStreamingParser(schema: LibraryJSONSchema, rootName?: string): StreamParser;
+
+interface Parser {
+  parse(input: string): ParseResult;
+}
+
+interface StreamParser {
+  /** Pass complete once the stream has ended. */
+  push(chunk: string, complete?: boolean): ParseResult;
+  /** Set the full text so far. Only the new part is parsed. */
+  set(fullText: string, complete?: boolean): ParseResult;
+  getResult(complete?: boolean): ParseResult;
+}
+```
+
+把根组件名作为 `rootName` 传入，通常为 `library.root`。这样，没有 `root` 语句的程序会回退到第一条调用该组件的语句。不传 `rootName` 时，这类程序会报告 `no-root` 且没有根。
+
+```ts
+const parser = createParser(library.toJSONSchema(), library.root);
+```
+
+核心解析类型：
+
+```ts
+interface ElementNode {
+  type: "element";
+  typeName: string;
+  props: Record<string, unknown>;
+  partial: boolean;
+}
+
+/**
+ * Parser-level validation errors (schema mismatches).
+ */
+type ValidationErrorCode =
+  | "missing-required"
+  | "null-required"
+  | "unknown-component"
+  | "inline-reserved"
+  | "excess-args"
+  | "type-mismatch"
+  | "unknown-function"
+  | "no-root";
+
+interface ValidationError {
+  code: ValidationErrorCode;
+  component: string;
+  path: string;
+  message: string;
+  statementId?: string;
+  /** "warning" when the program still renders, e.g. a no-root fallback entry. */
+  severity?: "warning";
+}
+
+interface ParseResult {
+  root: ElementNode | null;
+  /** Set when the entry picks a component at runtime (`root = $t ? A : B`). */
+  rootExpression?: ASTNode;
+  meta: {
+    incomplete: boolean;
+    /** References used but not yet defined (dropped as null in output). */
+    unresolved: string[];
+    /** Value statements defined but not reachable from the entry. Excludes $state, Query, and Mutation. Empty when there is no entry. */
+    orphaned: string[];
+    statementCount: number;
+    /**
+     * Validation errors:
+     * - "missing-required" — required prop not provided
+     * - "null-required" — required prop explicitly null
+     * - "unknown-component" — component not in library schema
+     * - "inline-reserved" — Query/Mutation used inline instead of top-level
+     * - "excess-args" — more positional args than schema params (extras dropped, component still renders)
+     */
+    errors: ValidationError[];
+  };
+  /** Extracted Query() statements with tool name, args AST, defaults AST */
+  queryStatements: QueryStatementInfo[];
+  /** Extracted Mutation() statements with tool name, args AST */
+  mutationStatements: MutationStatementInfo[];
+  /** Declared $variables with their default values */
+  stateDeclarations: Record<string, unknown>;
+}
+```
+
+## `readSourceTarget(target, boundary?)`
+
+获取被点击元素下的组件及其 prop，用于检查模式。它会沿 React 的树向上追溯到最近的拥有语句的组件，因此没有 `bindSource()` 的组件也能找到，它通过 portal 渲染的内容也可以。如果无法读取 React 内部结构，则只读取 `bindSource` 属性。
+
+```ts
+function readSourceTarget(
+  target: EventTarget | null,
+  /** The element of the UI that owns the inspect mode: components above it are not returned. */
+  boundary?: Element | null,
+): {
+  /** The component's statement name, or its component id (`lead.2`). */
+  id: string;
+  /** Set when the click landed on an element marked with bindSource("prop"). */
+  prop?: string;
+  /** The component's bindSource() element, or else its first element. */
+  element: Element;
+  propElement?: Element;
+} | null;
+```
+
+写在语句内部的组件解析为它的组件 id，例如 `lead.2`：即 `lead` 内部的第三个组件调用。`@Each` 的每个条目都共享其模板的 id。
+
+## 上下文 Hook（用于被渲染的组件内部）
+
+```ts
+// Reactive state binding — preferred for form inputs and $variable-bound components
+function useStateField(
+  name: string,
+  value?: unknown,
+): {
+  value: unknown;
+  setValue: (value: unknown) => void;
+};
+
+function useRenderNode(): (value: unknown) => React.ReactNode;
+function useTriggerAction(): (
+  userMessage: string,
+  formName?: string,
+  /** An evaluated action prop (ActionPlan), or a legacy { type, params } object. */
+  action?: ActionPlan | { type?: string; params?: Record<string, any> },
+) => void | Promise<void>;
+function useIsStreaming(): boolean;
+function useIsQueryLoading(): boolean;
+// Where the program's data comes from: each component's and prop's queries, the
+// statements in between and the $variables read (a component also what the components in its
+// props read, e.g. a table its columns; each child has its own entry too), and each query's
+// call, loading flag and result. Component ids are a
+// statement's name, or `lead.2` for a component written inside `lead`, as readSourceTarget
+// returns; they hold for one parse. A value with no queries and no state is written in the
+// program (or reads a Mutation's result), not read from data, even if `via` lists constants.
+// lang-core's dataSources(parseResult) is the same without the live values.
+function useDataSources(): {
+  components: Record<
+    string,
+    {
+      queries: string[];
+      via: string[];
+      state: string[];
+      props: Record<
+        string,
+        {
+          /** The argument as written, e.g. `now.revenue`. */
+          expr: string;
+          queries: string[];
+          /** Statements between it and its queries; their text is in `formulas`. */
+          via: string[];
+          state: string[];
+          /** The components written in it, by id. */
+          components: string[];
+        }
+      >;
+    }
+  >;
+  queries: Record<
+    string,
+    {
+      toolName: string | undefined;
+      /** The call it last ran, or is running: while `loading`, `data` is still the previous result (or the query's defaults). */
+      args: unknown;
+      loading: boolean;
+      data: unknown;
+    }
+  >;
+  /** The text of each statement in a `via`, e.g. `{ now: "@First(totals.rows)" }`. */
+  formulas: Record<string, string>;
+  /** Each $variable's current value. */
+  state: Record<string, unknown>;
+} | null;
+// Its return type is exported as DataSources and one query as DataSourceQuery; lang-core exports
+// ComponentSources and PropSources.
+function useGetFieldValue(): (formName: string | undefined, name: string) => any;
+function useSetFieldValue(): (
+  formName: string | undefined,
+  componentType: string | undefined,
+  name: string,
+  value: any,
+  shouldTriggerSaveCallback?: boolean,
+) => void;
+function useFormName(): string | undefined;
+function useSetDefaultValue(options: {
+  formName?: string;
+  componentType?: string;
+  name: string;
+  existingValue: any;
+  defaultValue: any;
+  shouldTriggerSaveCallback?: boolean;
+}): void;
+```
+
+## 表单校验 API
+
+```ts
+interface FormValidationContextValue {
+  errors: Record<string, string | undefined>;
+  getFieldError: (name: string) => string | undefined;
+  validateField: (name: string, value: unknown, rules: ParsedRule[]) => boolean;
+  registerField: (name: string, rules: ParsedRule[], getValue: () => unknown) => void;
+  unregisterField: (name: string) => void;
+  validateForm: () => boolean;
+  clearFieldError: (name: string) => void;
+}
+
+function useFormValidation(): FormValidationContextValue | null;
+function useCreateFormValidation(): FormValidationContextValue;
+function validate(
+  value: unknown,
+  rules: ParsedRule[],
+  customValidators?: Record<string, ValidatorFn>,
+): string | undefined;
+function parseRules(rules: unknown): ParsedRule[];
+function parseStructuredRules(rules: unknown): ParsedRule[];
+const builtInValidators: Record<string, ValidatorFn>;
+```
+
+供高级用法使用的上下文 Provider：
+
+```ts
+const FormValidationContext: React.Context<FormValidationContextValue | null>;
+const FormNameContext: React.Context<string | undefined>;
+```

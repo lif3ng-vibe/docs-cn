@@ -111,4 +111,5 @@ webhook URL 授权向其目标频道发送消息。请将它作为机密保存�
 3. 如果应用或 webhook 被重新安装或重建，请把新 URL 复制到 Coolify 并保存。
 4. 在 Slack 中，确认该应用对工作区和频道仍然保持授权。
 5. 在 Mattermost 中，确认服务器的集成设置里 incoming webhook 仍然启用。
-6. 在启用生产事件之前，再发送一次测试。
+6. 如果 Coolify 拒绝自托管 Mattermost 服务器的 URL（处于私有网络，或主机名以 `.local` 或 `.internal` 结尾），请让实例管理员把该主机添加到 **Allowed internal targets**（允许的内部目标）。参见[端点要求](/core/notifications/channels/webhook/setup#端点要求)。
+7. 在启用生产事件之前，再发送一次测试。

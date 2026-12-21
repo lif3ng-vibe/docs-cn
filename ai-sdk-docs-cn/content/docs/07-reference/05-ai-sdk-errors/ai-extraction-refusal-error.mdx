@@ -1,0 +1,29 @@
+---
+title: AI_ExtractionRefusalError
+description: 识别提取（extraction）模型拒绝提取的字段。
+---
+
+# AI_ExtractionRefusalError
+
+此实验性（experimental）错误用于标识提取模型拒绝提取的字段，例如被提供商安全策略拒答的字段。它以 `Experimental_ExtractionRefusalError` 的名称从 `ai` 与 `@ai-sdk/provider` 导出。
+
+提取模型以 `type: 'refusal'` 的答案形式报告拒绝。当任一答案为拒绝时，`experimental_extract` 会在提供商调用完成之后抛出此错误，且不会重试该调用。
+
+## 属性
+
+- `fieldIds`：被拒绝字段的 ID。
+- `provider`：提取模型的提供商。
+- `modelId`：提取模型 ID。
+- `message`：对被拒绝字段与模型的描述。
+
+## 排查此错误
+
+使用基于标记的 `isInstance` 检查，它可跨包副本工作：
+
+```typescript
+import { Experimental_ExtractionRefusalError as ExtractionRefusalError } from 'ai';
+
+if (ExtractionRefusalError.isInstance(error)) {
+  console.log(error.fieldIds, error.modelId);
+}
+```

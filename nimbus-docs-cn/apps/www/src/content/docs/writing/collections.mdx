@@ -1,0 +1,94 @@
+---
+title: 集合
+description: 在 docs 旁边添加一个集合，例如博客或 SDK 指南，并选择它服务所在的 URL。
+aiGenerated: true
+sidebar:
+  order: 2
+---
+
+## 添加一个集合
+
+`src/content/docs/` 是主集合，挂载在站点根路径。其他集合（一个 `blog`、一个 `api`、一个版本化的 `docs-v2`）则服务在自己的 URL 上：由它们的路由文件所在位置决定，默认是 `/<name>`（参见[集合 URL](#集合-url)）。用 `@cloudflare/nimbus-docs/content` 提供的工厂函数在 `src/content.config.ts` 中注册它们。
+
+Nimbus 的 `docsCollection()`、`partialsCollection()` 与 `componentsCollection()` 工厂会自动为内容准备好链接、Markdown/MDX 替代版本、`llms-full.txt` 与分节标题。如果你注册的 loader 直接存储 Markdown 正文，请用 `withNimbusMarkdown()` 包一层：
+
+```ts title="src/content.config.ts"
+import { defineCollection } from "astro:content";
+import { glob } from "astro/loaders";
+import { withNimbusMarkdown } from "@cloudflare/nimbus-docs/content";
+
+export const collections = {
+  blog: defineCollection({
+    loader: withNimbusMarkdown(
+      glob({ base: "./src/content/blog", pattern: "**/*.{md,mdx}" }),
+    ),
+  }),
+};
+```
+
+这层包装会保留 loader 的方法与生命周期。凡是以 Markdown `body` 存储条目的 loader，都适用它。
+
+页面集合的文件可以放在任何地方。来自另一个仓库或 CMS 的内容，参见[来自另一个仓库的内容](/content-sources/git)。
+
+- **`src/` 之外的文件夹**，例如 monorepo 里的共享文件夹，工作方式与 `src/content` 下的页面完全相同。
+- **没有文件的 loader**，例如一个 CMS，同样会得到路由、侧边栏、引用、链接、Markdown 版本、`llms.txt` 与搜索。它的页面只有 Markdown，因此没有提示块与组件，lint 也会跳过它。它必须自行拒绝重复的 id，因为没有文件时，Nimbus 分不清一次碰撞和一次更新。
+
+两个文件 slug 相同会让构建失败。
+
+用 `docsCollection()`、`componentsCollection()` 或 `withNimbusMarkdown()` loader 创建的集合会成为页面：有路由，并进入搜索、sitemap、`llms.txt` 与 Markdown 版本。`apiCollection()` 对 API 参考做同样的事，并使用 Nimbus 的渲染器。
+
+其余所有集合都是普通的 Astro 数据。Nimbus 不碰它们，`getCollection()` 照常工作。集合的名字本身不携带任何含义。
+
+## 集合 URL
+
+集合服务在其路由文件所在的位置。把路由放在 `src/pages/products/sdk/[...slug].astro`，`sdk` 集合就服务在 `/products/sdk/…`：页面、侧边栏、面包屑、Markdown 版本、`llms.txt`、sitemap、搜索、社交卡片，对 API 而言还有 `openapi.json` 与 API 目录。没有配置键；移动一个栏目就是移动它的文件夹。
+
+```astro title="src/pages/products/sdk/[...slug].astro"
+---
+import DocsLayout from "../../../layouts/DocsLayout.astro";
+import { getCollectionPage, getCollectionStaticPaths } from "@cloudflare/nimbus-docs/runtime";
+
+export const getStaticPaths = getCollectionStaticPaths("sdk");
+
+const page = await getCollectionPage(Astro, "sdk");
+if (page instanceof Response) return page;
+const { entry, Content, headings, markdownUrl, ogImageUrl } = page;
+// The rest matches your root src/pages/[...slug].astro: sidebar, previous and next, layout.
+---
+```
+
+`nimbus-docs add new-collection` 会替你写好整条路由。布局那类相对导入每深一层目录就多一个 `../`。
+
+Nimbus 从路由导出的 `getStaticPaths` 读出集合：直接赋值的 `getCollectionStaticPaths("…")`、`getApiStaticPaths("…")` 或 `getDocsStaticPaths`（`export const getStaticPaths = …`），或由 `export async function getStaticPaths()` 返回。每条集合路由还会在自己的页面辅助函数里点名集合：`getCollectionPage(Astro, "sdk")`，`getCollectionPageProps`、`getApiRoute` 与 `getApiPage` 同理。按请求渲染的路由没有 `getStaticPaths`，全靠这一点；构建路由也点名，文件在两种模式下就能保持一致。两处名字必须一致。docs 路由用的是 `getDocsPage(Astro)`，名字本身就说明了集合。集合名要以字符串字面量传入，或传入持有它的导出常量。Astro 会把 `getStaticPaths` 与 frontmatter 的其余部分分开运行，所以它在顶层用到的东西都必须是导入或导出的（`export const name = "sdk"`）；`export { getStaticPaths }` 无法编译。
+
+Nimbus 读不出来的路由——例如从别的模块导入的包装器——会让集合留在默认 URL。构建与 `check` 会对嵌套文件夹里的这种情况发出警告（`nimbus/collection-unread-route`），其页面在渲染时会让构建失败并点名该路由。
+
+规则如下：
+
+- `docs` 服务在站点根路径，docs 版本（`docs-v1`）服务在 `/v1`。离开根路径的 docs 路由尚不支持；对整站都是同一根路径下 docs 的站点，请设置 Astro 的 `base`（`base: "/docs"`）。
+- 其他任何拥有路由的集合都服务在路由所在的文件夹，根路径也不例外。没有路由时，照旧服务在 `/<name>`。
+- 一条路由文件服务一个集合。动态文件夹下的路由（`src/pages/[locale]/sdk/[...slug].astro`）无法确定 URL；`docs` 以外的集合若只能由这类路由服务，则是错误。按请求渲染时，这类路由以页面之前的 URL 段找到集合，所以它只能服务位于单段 URL（`/sdk`）的集合。
+- 同一集合的多条静态路由：位于默认 URL 的那条服务它。其余路由仍会构建自己的页面（按请求渲染的集合则照常服务），从而在 sitemap 与搜索中与该集合重复，构建与 `check` 会警告（`nimbus/collection-alias-route`）；删除或重定向它们。没有一条位于默认 URL 时，则是错误。
+- 被路由移动过的集合拥有其 URL 之下的一切。`/products/sdk` 下出现另一个集合的页面即是错误——除非属于嵌套更深的集合（`/products/sdk/cli` 自成一体）。位于默认 URL（`/sdk`）的集合则不干涉其下的页面。
+- API 集合可以服务在站点根路径，适用于整站只有一份 API 参考的情况：把它的路由放在 `src/pages/[...slug].astro`，并不要有 `docs`。
+
+某条路由移动了集合时，`nimbus-docs check` 会列出每个集合服务在哪里；`check --json` 始终以 `collections` 给出这份清单。
+
+想在组件中链接到一个集合，用 `getCollectionUrl`，它返回不带 `base` 的 URL。不是页面集合的名字会让构建失败：
+
+```astro
+---
+import { getCollectionUrl, withBase } from "@cloudflare/nimbus-docs/runtime";
+const sdkHref = withBase(await getCollectionUrl("sdk"), import.meta.env.BASE_URL);
+---
+```
+
+移动路由会移动该集合中的每一个 URL，所以请为旧 URL 添加一条[重定向](/navigation/redirects)。在添加之前，`nimbus-docs lint` 会把指向它们的链接报告为死链，并给出新 URL。之后，[`nimbus/redirected-link`](/writing/linting) 会找出仍在绕行重定向的链接。
+
+在 `astro dev` 中，移动路由文件会重启服务器并记录下需要添加的重定向。这次重启之后，如果内容修改不再生效，请自行再重启一次开发服务器。
+
+嵌套在 docs 文件夹内的集合，会出现在侧边栏、面包屑以及上一页/下一页链接中该文件夹的内部；参见[让集合出现在某个文件夹里](/navigation/sidebar#让集合出现在某个文件夹里)。
+
+嵌套集合自己的 `llms.txt` 需要起步模板的 `src/pages/[...section]/llms.txt.ts` 路由。若用的是 `[section]` 路由，根 `llms.txt` 会列出该集合的页面。
+
+构建与 `nimbus-docs check` 会带着文件与修法报告集合路由错误。每个代码的含义见[构建与 check 的发现](/reference/lint-rules#构建与-check-的发现)。

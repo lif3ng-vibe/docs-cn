@@ -71,6 +71,8 @@ GitLab App 让 Coolify 能列出仓库与分支、通过 HTTPS 克隆私有源�
 
 secret token 缺失或不匹配时，Coolify 会拒绝 GitLab 的 webhook 请求。
 
+在自建 GitLab 实例上，管理员可以添加一个系统钩子（system hook）来代替为每个项目单独添加 webhook。请阅读[使用 GitLab 系统钩子](#使用-gitlab-系统钩子)。
+
 </Step>
 <Step>
 
@@ -84,6 +86,26 @@ secret token 缺失或不匹配时，Coolify 会拒绝 GitLab 的 webhook 请求
 
 </Step>
 </Steps>
+
+## 使用 GitLab 系统钩子
+
+在 GitLab Self-Managed 与 GitLab Dedicated 上，管理员可以添加[系统钩子](https://docs.gitlab.com/administration/system_hooks/)。系统钩子会为 GitLab 实例上的所有项目发送事件。可以用它替代为每个项目单独添加 webhook。
+
+1. 在 Coolify 中打开已连接的 GitLab 来源，复制 **Webhook URL**（Webhook URL）与 **Webhook secret token**（webhook 密钥令牌）。该 URL 以 `/webhooks/source/gitlab/events` 结尾。
+2. 在 GitLab 中选择 **Admin > System hooks**，然后选择 **Add new webhook**（新建 webhook）。
+3. 在 **URL** 中填入 Coolify 的 URL，并在 **Secret token**（密钥令牌）中填入相同的令牌。
+4. 在 **Trigger**（触发器）中启用：
+   - **Push events**（push 事件）用于分支部署
+   - **Merge request events**（merge request 事件）用于预览部署
+5. 选择 **Add system hook**（添加系统钩子）。
+
+Coolify 只使用 push 与 merge request 事件，会忽略其他系统钩子事件，例如 project、user、tag push 与 repository update 事件。
+
+secret token 用于标识 GitLab 来源。Coolify 只会部署使用该来源、且事件所指向的 GitLab 项目与之匹配的应用。其他项目的事件不会触发部署。令牌缺失或与任何 GitLab 来源都不匹配时，Coolify 会拒绝该请求。
+
+<Callout type="info" title="一次推送包含大量分支时">
+  默认情况下，如果一次 push 更改的分支或标签超过 3 个，GitLab 不会发送对应的系统钩子事件。GitLab 管理员可以通过 `push_event_hooks_limit` 设置更改此限制。
+</Callout>
 
 ## 使用部署密钥
 
@@ -122,3 +144,7 @@ echo "$GITLAB_REGISTRY_TOKEN" | \
 ```
 
 在 Docker Image 或 Docker Compose 应用中使用完整的镜像引用（含标签）。服务器身份验证与构建服务器的要求请阅读 [Docker 镜像仓库](/applications/builds/docker-registries)。
+
+## 检测构建配置
+
+GitLab App 创建表单包含[智能扫描](/applications/builds/smart-scan)。请先审阅检测到的 Dockerfile 或 Compose 文件、内部端口以及环境变量模板导入，然后再继续。部署子目录时，请设置 **Base directory**（基础目录）并重新扫描。

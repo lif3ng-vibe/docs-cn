@@ -5,9 +5,9 @@ description: 在 Coolify 上部署并运维 Redis，涵盖生成的凭据、持�
 
 # Redis
 
-Coolify 将 Redis 作为独立的内存数据存储部署到所选的服务器与目标（Destination）上。新建的资源会获得自动生成的密码、位于 `/data` 的持久化卷、内部连接 URL 和一个健康检查。
+Coolify 将 Redis 或 Valkey 作为独立的内存数据存储部署到所选的服务器与目标（Destination）上。新建的资源会获得自动生成的密码、位于 `/data` 的持久化卷、内部连接 URL 和一个健康检查。
 
-Redis 是一种键值（key-value）数据存储，常用于缓存、队列、流和短生命周期的应用状态。
+Redis 是一种键值（key-value）数据存储，常用于缓存、队列、流和短生命周期的应用状态。[Valkey](https://valkey.io) 是 Redis 的开源分支（fork），可与相同的客户端、命令和配置协同工作。Coolify 在 Redis 数据库类型下同时提供这两种镜像。
 
 ## 创建 Redis 数据库
 
@@ -23,7 +23,7 @@ Redis 是一种键值（key-value）数据存储，常用于缓存、队列、�
 
 ### 选择 Redis
 
-在 **Databases**（数据库）下选择 **Redis**，也可以按名称搜索 **Redis**。
+在 **Databases**（数据库）下选择 **Redis / Valkey**，也可以按名称搜索 **Redis** 或 **Valkey**，或在全局搜索中输入 `new redis` 或 `new valkey`。
 
 </Step>
 <Step>
@@ -38,6 +38,13 @@ Redis 是一种键值（key-value）数据存储，常用于缓存、队列、�
 ### 选择目标
 
 选择 Redis 要加入的 Docker 网络目标。
+
+</Step>
+<Step>
+
+### 选择 Redis 或 Valkey 镜像
+
+选择 **Valkey 9**（`valkey/valkey:9-alpine`，默认）或 **Redis 8**（`redis:8`）。
 
 </Step>
 <Step>
@@ -61,7 +68,7 @@ Coolify 会创建资源并打开 **General**（通用）页面。检查镜像、
 | 设置 | 默认值或行为 |
 | :--- | :--- |
 | Internal port | `6379`；TLS 使用 `6380` |
-| 默认镜像 | `redis:7.2` |
+| 默认镜像 | `valkey/valkey:9-alpine`。现有数据库保留其镜像。 |
 | Username | `default` |
 | 数据挂载 | `/data` |
 | 数据库计划备份 | Coolify 不支持 |
@@ -82,7 +89,7 @@ redis://:<password>@<database-container>:6379/0
 
 ## 配置 Redis
 
-打开 **General**（通用）页面，可修改镜像、凭据、**Port mappings**（端口映射）、公共代理、**Custom Redis configuration**（自定义 Redis 配置）以及受支持的自定义 Docker 选项。设置了 **Custom Redis configuration** 后，Coolify 会将其写入 Redis 配置文件并用该文件启动 Redis。请把所需的持久化与认证指令写进去；只有当文件尚未定义 `requirepass` 时，Coolify 才会补上密码。
+打开 **General**（通用）页面，可修改镜像、凭据、**Port mappings**（端口映射）、公共代理、**Custom Redis / Valkey configuration**（自定义 Redis / Valkey 配置）以及受支持的自定义 Docker 选项。设置了 **Custom Redis / Valkey configuration** 后，Coolify 会将其写入 Redis 配置文件并用该文件启动 Redis。请把所需的持久化与认证指令写进去；只有当文件尚未定义 `requirepass` 时，Coolify 才会补上密码。
 
 打开 **Persistent Storage**（持久化存储）可管理 `/data` 卷。持久化存储能让 Redis 数据在容器重建后保留，但它不是计划备份。
 
@@ -94,10 +101,14 @@ Redis、Dragonfly 和 KeyDB 不支持 Coolify 的数据库计划备份页面。�
 
 Redis 直接提供 **SSL** 开关，没有 SSL 模式选择器。生成的 TLS URL 使用 `rediss` 方案和端口 `6380`；如有需要，请在客户端库中配置 CA 校验。用 TLS 连接应用前，请先阅读[数据库 SSL](/databases/ssl)。
 
-在 **Healthcheck**（健康检查）下配置 Docker 健康检查，保存后重启 Redis。
+在 **Healthcheck**（健康检查）下配置 Docker 健康检查，保存后重启 Redis。检查会不经 shell 直接运行 `redis-cli`，当 **Custom Redis / Valkey configuration** 设置了 `port` 时，检查会连接到该端口。参见[探测的连接方式](/databases/configuration/health-checks#探测的连接方式)。
 
 ## Redis 官方资源
 
 - [Redis 文档](https://redis.io/docs/)
 - [Redis 源码](https://github.com/redis/redis)
 - [Redis Docker 镜像](https://hub.docker.com/_/redis)
+
+## 清空所有数据
+
+使用 **Danger Zone**（危险区域）> **Flush all data**（清空所有数据），可在容器保持运行的情况下永久移除所有逻辑数据库中的全部键。使用前请先阅读[清空 Redis、KeyDB 或 Dragonfly](/databases/operations/danger-zone#清空-rediskeydb-或-dragonfly)；队列、会话和其他应用状态也可能被一并移除。

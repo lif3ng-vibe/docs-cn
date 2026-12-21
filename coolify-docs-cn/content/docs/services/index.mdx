@@ -7,7 +7,7 @@ import { Box2, BranchUp, Settings } from 'reicon-react';
 
 # 服务
 
-Coolify 把一个服务（Service）作为 Docker Compose 堆栈部署到一台已连接服务器和网络目标（Destination）上。你可以从现成的一键模板起步，也可以选择 **Docker Compose Empty（空 Docker Compose）**并提交自己的 Compose 定义。
+Coolify 把一个服务（Service）作为 Docker Compose 堆栈部署到一台已连接服务器和网络目标（Destination）上。你可以从现成的一键模板起步，也可以选择 **Docker Compose Empty**（空 Docker Compose）并提交自己的 Compose 定义。
 
 每个 Service 可以包含多个应用和数据库容器。Coolify 会解析 Compose 定义，为识别到的组件生成控制项、生成必需的值、配置域名和存储，并用 Docker Compose 运行整套堆栈。
 
@@ -44,7 +44,7 @@ Coolify 把一个服务（Service）作为 Docker Compose 堆栈部署到一台�
 
 一键 Service 从 Coolify 服务库维护的 Compose 模板起步。Coolify 会把模板复制到新资源并生成初始值。
 
-部署后的 Service 保留自己的 Compose 定义。之后服务库的变更不会重写这份定义。**Pull Latest Images & Restart（拉取最新镜像并重启）**只会按 Service 中当前保存的标签拉取镜像；它不会用新版本的模板替换已存储的模板。
+部署后的 Service 保留自己的 Compose 定义。之后服务库的变更不会重写这份定义。**Pull latest and restart**（拉取最新镜像并重启）只会按 Service 中当前保存的标签拉取镜像；它不会用新版本的模板替换已存储的模板。
 
 打开[可搜索的目录](/services/overview)找到某个 Service，然后阅读它的专属指南了解特定服务的设置、凭据或限制。
 

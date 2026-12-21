@@ -9,6 +9,7 @@ import {
   mediaTypeTokens,
   operationCoordinate,
   parameterCoordinate,
+  parameterFieldCoordinate,
   RESERVED_ROUTE_SEGMENTS,
   responseCoordinate,
   responseFieldCoordinate,
@@ -18,10 +19,12 @@ import {
   sectionCoordinate,
   tagRouteSegment,
 } from "./coordinates.js";
+import { buildRequestPlan, stagedPlan } from "./request-plan.js";
+import { pointer, pointerAt } from "./pointer.js";
+import { bodyScalarShape } from "./schemas.js";
 import { resolveOperationRoute, routeSlugFault } from "./route-policy.js";
 import {
   HTTP_METHODS,
-  SCHEMA_FIELD_DEPTH,
   type HttpMethod,
   type OpenApiMediaType,
   type OpenApiOperation,
@@ -40,31 +43,75 @@ import type {
 import { dedupeParameters, mediaExample, resolveAuth } from "./facts.js";
 import {
   buildOperationSamples,
+  sampleParamValues,
   resolveExampleValue,
   resolveNamedExampleValues,
 } from "./samples.js";
-import { addField, walkFields } from "./field-walk.js";
+import { addField, extensionValues, walkFields, warnFieldCeiling, type FieldRole } from "./field-walk.js";
 import {
   asString,
   constraintsOf,
+  foldAllOf,
   isPlainObject,
   itemsOf,
   orderedMediaEntries,
+  parameterDeprecated,
   primaryMediaEntry,
   typeLabel,
 } from "./schema-algebra.js";
 import type { ParseContext } from "./parse-context.js";
 
 export function parseOperations(ctx: ParseContext): void {
+  const operations: [order: number, args: [HttpMethod, string, OpenApiOperation, OpenApiParameter[]]][] = [];
   for (const [path, item] of Object.entries(ctx.doc.paths ?? {})) {
     if (item === null || typeof item !== "object") continue;
+    if (ORDER in item) warnOrderPlace(ctx, pointer("paths", path, ORDER));
     const sharedParams = Array.isArray(item.parameters) ? item.parameters : [];
     for (const method of HTTP_METHODS) {
       const op = item[method];
       if (!op || typeof op !== "object") continue;
-      addOperation(ctx, method, path, op, sharedParams);
+      const order: unknown = op[ORDER];
+      if (ORDER in op && !(typeof order === "number" && Number.isFinite(order))) {
+        ctx.registry.addWarning(
+          `${ORDER} must be a number; ${shownValue(order)} is ignored`,
+          undefined,
+          pointer("paths", path, method, ORDER),
+          "nimbus-extension",
+        );
+      }
+      // Sections are minted in path order; the sort below never moves them.
+      const tag = op.tags?.[0];
+      if (typeof tag === "string") ctx.ensureSection(tag);
+      operations.push([operationOrder(op), [method, path, op, sharedParams]]);
     }
   }
+  // Mint order is list order everywhere; the sort is stable, so unordered
+  // operations keep the spec's.
+  operations.sort((a, b) => a[0] - b[0]);
+  for (const [, args] of operations) addOperation(ctx, ...args);
+}
+
+const ORDER = "x-nimbus-order";
+export const ROUTE_EXTENSION = "x-nimbus-route";
+
+/** An ignored value as a warning shows it; never serializes an object, which
+ *  a `$ref` can make circular. */
+function shownValue(value: unknown): string {
+  if (typeof value === "string") return JSON.stringify(value);
+  if (Array.isArray(value)) return "an array";
+  if (value !== null && typeof value === "object") return "an object";
+  return String(value);
+}
+
+/** `x-nimbus-order` somewhere Nimbus doesn't read it. Checked where the parse
+ *  already visits each place, so it costs no extra pass over the spec. */
+export function warnOrderPlace(ctx: ParseContext, source: string): void {
+  ctx.registry.addWarning(`${ORDER} is read on path operations only; ignored here`, undefined, source, "nimbus-extension");
+}
+
+function operationOrder(op: OpenApiOperation): number {
+  const order = op["x-nimbus-order"];
+  return typeof order === "number" && Number.isFinite(order) ? order : Number.MAX_SAFE_INTEGER;
 }
 
 function addOperation(
@@ -75,7 +122,7 @@ function addOperation(
   sharedParams: OpenApiParameter[],
 ): void {
   let opCoord: Coordinate;
-  const sourceBase = `#/paths/${path}/${method}`;
+  const sourceBase = pointer("paths", path, method);
   const operationId =
     typeof op.operationId === "string" && op.operationId ? op.operationId : undefined;
   if (operationId !== undefined) {
@@ -138,12 +185,12 @@ function addOperation(
   const parentSection = tag ? sectionCoordinate(tag) : apiCoordinate(ctx.collection);
   ctx.node(opCoord, "operation", parentSection, facts, sourceBase);
 
-  resolveSlug(ctx, { method, path, operationId, opCoord, sourceBase, tag });
+  resolveSlug(ctx, { method, path, operationId, opCoord, sourceBase, tag, op });
   ctx.attachToNav(tag, opCoord, asString(op.summary) ?? opCoord);
 }
 
 /**
- * Record the operation's page slug. Under a `resource-action-v1` policy the slug is
+ * Record the operation's page slug. Under a route policy the slug is
  * resolved by `override → derivation → normalized coordinate fallback`, then
  * route-safety and reserved-route checks run on that final slug (the
  * `operationId` faced neither). Legacy (no policy) keeps the exact
@@ -158,22 +205,37 @@ function resolveSlug(
     opCoord: Coordinate;
     sourceBase: string;
     tag: string | undefined;
+    op: OpenApiOperation;
   },
 ): void {
-  const { method, path, operationId, opCoord, sourceBase, tag } = input;
+  const { method, path, operationId, opCoord, sourceBase, tag, op } = input;
+  const raw = (op as Record<string, unknown>)[ROUTE_EXTENSION];
+  const extensionSource = `${sourceBase}/${ROUTE_EXTENSION}`;
 
   if (!ctx.routePolicy) {
+    if (raw !== undefined) ctx.warnIgnoredRouteExtension(extensionSource);
     const slug = tag ? `${tagRouteSegment(tag)}/${opCoord}` : opCoord;
     ctx.page(opCoord, slug);
     return;
   }
 
   const label = `${method.toUpperCase()} ${path}`;
+  const convention = ctx.routePolicy.convention;
+  if (raw !== undefined && typeof raw !== "string") {
+    ctx.registry.addError(
+      `${ROUTE_EXTENSION} on ${label} must be a string slug, such as "pets/list"; got ${shownValue(raw)}.`,
+      opCoord,
+      extensionSource,
+      "route-slug-invalid",
+    );
+    return;
+  }
   const outcome = resolveOperationRoute(ctx.routePolicy, {
     method,
     path,
     operationId,
     coordinate: opCoord,
+    ...(typeof raw === "string" ? { extension: raw } : {}),
   });
 
   if (outcome.kind === "fallback-empty") {
@@ -181,7 +243,7 @@ function resolveSlug(
     // skip page registration (the build fails on this error, so the partial
     // model is discarded before any consumer reads it).
     ctx.registry.addError(
-      `Operation ${label} (coordinate "${opCoord}") has no unambiguous resource-action-v1 route and its ` +
+      `Operation ${label} (coordinate "${opCoord}") has no unambiguous ${convention} route and its ` +
         `coordinate normalizes to an empty slug. Add an explicit route in \`routes.operations\` ` +
         `keyed by its operationId.`,
       opCoord,
@@ -196,7 +258,7 @@ function resolveSlug(
     ctx.noteOverrideConsumed(operationId!);
   } else if (outcome.kind === "fallback") {
     ctx.registry.addWarning(
-      `Operation ${label} (coordinate "${opCoord}") has no unambiguous resource-action-v1 route; falling back ` +
+      `Operation ${label} (coordinate "${opCoord}") has no unambiguous ${convention} route; falling back ` +
         `to the normalized coordinate slug "${slug}". Add an explicit route in \`routes.operations\` ` +
         `to pin a stable URL.`,
       opCoord,
@@ -209,12 +271,13 @@ function resolveSlug(
   // Derived/fallback slugs are kebab-safe by construction; an override was
   // validated at config time — this is the single enforcement point and a net.
   const fault = routeSlugFault(slug);
+  const fromExtension = outcome.kind === "extension";
   if (fault) {
     ctx.registry.addError(
       `Operation ${label} resolves to route slug "${slug}", which ${fault}. ` +
-        `Fix the \`routes.operations\` override.`,
+        (fromExtension ? `Fix its \`${ROUTE_EXTENSION}\`.` : `Fix the \`routes.operations\` override.`),
       opCoord,
-      sourceBase,
+      fromExtension ? extensionSource : sourceBase,
       "route-slug-invalid",
     );
   } else if (RESERVED_ROUTE_SEGMENTS.has(slug.split("/")[0]!)) {
@@ -222,9 +285,11 @@ function resolveSlug(
     ctx.registry.addError(
       `Operation ${label} resolves to route slug "${slug}", whose top-level segment "${seg}" is a ` +
         `reserved route ([${[...RESERVED_ROUTE_SEGMENTS].join(", ")}] and the API root). ` +
-        `Add a \`routes.operations\` override so it stays distinct.`,
+        (fromExtension
+          ? `Change its \`${ROUTE_EXTENSION}\` so it stays distinct.`
+          : `Add a \`routes.operations\` override so it stays distinct.`),
       opCoord,
-      sourceBase,
+      fromExtension ? extensionSource : sourceBase,
       "route-reserved-collision",
     );
   }
@@ -261,6 +326,9 @@ export interface OperationSite {
  */
 export function assembleOperation(ctx: ParseContext, site: OperationSite): OperationFacts {
   const { coord, op, sourceBase, rawOp, sharedParams } = site;
+  // A webhook's body is sent by the API, so it reads like a response: its
+  // readOnly fields show and its writeOnly ones don't.
+  const bodyRole: FieldRole = site.sampleTarget ? "request" : "response";
   const request: Coordinate[] = [];
   const responses: Coordinate[] = [];
 
@@ -269,7 +337,7 @@ export function assembleOperation(ctx: ParseContext, site: OperationSite): Opera
   // operation-wins so an override does not mint the coordinate twice.
   const allParams = dedupeParameters(sharedParams, op.parameters ?? []);
   for (const param of allParams) {
-    request.push(addParameter(ctx, coord, param, sourceBase, rawOp, site.rawSharedParams));
+    request.push(addParameter(ctx, coord, param, parameterSource(sourceBase, param, op.parameters, sharedParams), rawOp, site.rawSharedParams));
   }
 
   // Every declared media type renders. The primary (deterministic precedence)
@@ -280,11 +348,11 @@ export function assembleOperation(ctx: ParseContext, site: OperationSite): Opera
   const bodySchema = primaryEntry?.media.schema;
   const rawBodySchema = ctx.resolver.rawContentSchema(rawOp?.requestBody);
   const bodyUnion = bodySchema
-    ? ctx.resolver.unionPreferRaw(rawBodySchema, bodySchema, itemsOf(bodySchema))
+    ? ctx.resolver.unionPreferRaw(rawBodySchema, bodySchema, itemsOf(bodySchema), coord)
     : undefined;
   const bodyFieldPaths: string[] = [];
   if (bodySchema) {
-    for (const c of addBodyFields(ctx, coord, bodySchema, sourceBase, rawBodySchema)) {
+    for (const c of addBodyFields(ctx, coord, bodySchema, sourceBase, bodyRole, rawBodySchema)) {
       request.push(c);
       bodyFieldPaths.push(c.slice(coord.length + 1));
     }
@@ -297,12 +365,12 @@ export function assembleOperation(ctx: ParseContext, site: OperationSite): Opera
     leadingSegments(bodyFieldPaths),
   );
   bodyEntries.forEach((entry, i) => {
-    addMediaBody(ctx, coord, entry, bodyTokens[i]!, sourceBase, rawOp?.requestBody);
+    addMediaBody(ctx, coord, entry, bodyTokens[i]!, sourceBase, bodyRole, rawOp?.requestBody);
   });
 
   for (const [status, response] of Object.entries(op.responses ?? {})) {
     const respCoord = responseCoordinate(coord, status);
-    const respSource = `${sourceBase}/responses/${status}`;
+    const respSource = pointerAt(sourceBase, "responses", status);
     ctx.registry.register(respCoord, "response", { source: respSource });
     // Every declared media type renders, as on the request side: the primary
     // (same deterministic precedence) keeps the response's own coordinates, and
@@ -332,15 +400,19 @@ export function assembleOperation(ctx: ParseContext, site: OperationSite): Opera
       facts.example = { mediaType: respEntry.mediaType, value: respExample };
     }
     const respUnion = respSchema
-      ? ctx.resolver.unionPreferRaw(rawRespSchema, respSchema, itemsOf(respSchema))
+      ? ctx.resolver.unionPreferRaw(rawRespSchema, respSchema, itemsOf(respSchema), responseFieldCoordinate(coord, status, ""))
       : undefined;
     if (respUnion) facts.union = respUnion;
+    else if (respSchema) {
+      const scalar = bodyScalarShape(respSchema);
+      if (scalar) facts.scalar = scalar;
+    }
     if (respEntry) facts.mediaType = respEntry.mediaType;
     ctx.node(respCoord, "response", coord, facts);
     responses.push(respCoord);
     const respFieldPaths: string[] = [];
     if (respSchema) {
-      walkFields(ctx.resolver, respSchema, SCHEMA_FIELD_DEPTH, new Set(), (fieldPath, fieldSchema, required, _topLevelName, parentPath, rawField) => {
+      if (walkFields(ctx.resolver, respSchema, new Set(), (fieldPath, fieldSchema, required, _topLevelName, parentPath, rawField, kind, repeat) => {
         respFieldPaths.push(fieldPath);
         const fieldCoord = responseFieldCoordinate(coord, status, fieldPath);
         // A nested response field parents to its container field; a top-level
@@ -348,8 +420,8 @@ export function assembleOperation(ctx: ParseContext, site: OperationSite): Opera
         const parent = parentPath
           ? responseFieldCoordinate(coord, status, parentPath)
           : respCoord;
-        addField(ctx, fieldCoord, parent, fieldSchema, required, "field", respSource, rawField);
-      }, rawRespSchema);
+        addField(ctx, fieldCoord, parent, fieldSchema, required, kind, respSource, rawField, repeat);
+      }, rawRespSchema, "response")) warnFieldCeiling(ctx.registry, respCoord, respSource, `${status} response`);
     }
     const extraMedia = respEntries.slice(1);
     const extraTokens = mediaTypeTokens(
@@ -366,7 +438,9 @@ export function assembleOperation(ctx: ParseContext, site: OperationSite): Opera
     // schema in a later pass.
   }
 
-  const auth = resolveAuth(op.security ?? ctx.doc.security);
+  // A webhook is a request the API sends you, so the API's own top-level
+  // security isn't what the receiver checks; only the webhook's own applies.
+  const auth = resolveAuth(site.sampleTarget ? (op.security ?? ctx.doc.security) : op.security);
   const facts: OperationFacts = {
     kind: "operation",
     summary: asString(op.summary),
@@ -379,6 +453,10 @@ export function assembleOperation(ctx: ParseContext, site: OperationSite): Opera
     protocol: site.protocol,
   };
   if (bodyUnion) facts.bodyUnion = bodyUnion;
+  else if (bodySchema) {
+    const scalar = bodyScalarShape(bodySchema);
+    if (scalar) facts.bodyScalar = scalar;
+  }
   if (primaryEntry) facts.bodyMediaType = primaryEntry.mediaType;
   // `required` and `description` belong to the Request Body Object itself, so
   // every media type shares them. Only what the spec states is carried.
@@ -397,7 +475,7 @@ export function assembleOperation(ctx: ParseContext, site: OperationSite): Opera
   const requestEntry = primaryMediaEntry(op.requestBody?.content);
   const requestExample = resolveExampleValue(
     mediaExample(requestEntry),
-    "request",
+    bodyRole,
     ctx.sampleTools,
   );
   if (requestEntry && requestExample !== undefined) {
@@ -409,57 +487,135 @@ export function assembleOperation(ctx: ParseContext, site: OperationSite): Opera
     ).map((example) => ({ ...example, mediaType: requestEntry.mediaType }));
     if (requestExamples.length > 0) facts.requestExamples = requestExamples;
   }
-  if (site.sampleTarget && ctx.sampleTools) {
+  if (site.sampleTarget) {
     facts.samples = buildOperationSamples(ctx.sampleTools, {
       method: site.sampleTarget.method,
       path: site.sampleTarget.path,
-      server: ctx.firstServer,
+      openapiVersion: ctx.doc.openapi,
+      server: ctx.sampleServer,
       params: allParams,
       body: facts.example
-        ? { mediaType: facts.example.mediaType, value: facts.example.value }
+        ? {
+          mediaType: facts.example.mediaType,
+          value: facts.example.value,
+          ...(requestEntry?.media.schema ? { schema: requestEntry.media.schema } : {}),
+          ...(requestEntry?.media.encoding ? { encoding: requestEntry.media.encoding } : {}),
+        }
         : undefined,
       securitySchemes: ctx.doc.components?.securitySchemes,
       auth,
       xCodeSamples: op["x-codeSamples"] ?? op["x-code-samples"],
+      generate: ctx.samples.generate,
+      keepGenerated: ctx.samples.keepGenerated,
     });
   }
+  if (site.sampleTarget && ctx.tryIt && op["x-nimbus-try-it"] !== false) {
+    const pathItem = ctx.doc.paths?.[site.sampleTarget.path];
+    facts.tryIt = stagedPlan(buildRequestPlan({
+      id: {
+        family: ctx.tryIt.family,
+        ...(ctx.tryIt.version ? { version: ctx.tryIt.version } : {}),
+        coordinate: coord,
+      },
+      send: {
+        ...ctx.tryIt.limits,
+        credentials: ctx.tryIt.credentials,
+        servers: ctx.tryIt.servers,
+        ...(ctx.tryIt.testKey ? { testKey: ctx.tryIt.testKey } : {}),
+      },
+      method: site.sampleTarget.method,
+      path: site.sampleTarget.path,
+      ...(ctx.doc.openapi ? { openapiVersion: ctx.doc.openapi } : {}),
+      servers: [op.servers, pathItem?.servers, ctx.doc.servers],
+      params: allParams,
+      sampleValues: sampleParamValues(ctx.sampleTools, allParams),
+      media: mediaEntries,
+      bodyRequired: facts.bodyRequired === true,
+      ...(facts.bodyDescription ? { bodyDescription: facts.bodyDescription } : {}),
+      ...(facts.example ? { bodyExample: facts.example } : {}),
+      ...(facts.requestExamples ? { bodyExamples: facts.requestExamples.map(({ id, label, value }) => ({ id, label, value })) } : {}),
+      auth,
+      ...(ctx.doc.components?.securitySchemes ? { securitySchemes: ctx.doc.components.securitySchemes } : {}),
+    }));
+  }
+  const extensions = extensionValues(ctx.extensions, op);
+  if (extensions) facts.extensions = extensions;
   return facts;
+}
+
+/** A parameter's example for its row, in order: its own `example`; the first
+ *  `examples` entry with an inline `value` (an `externalValue` is never
+ *  fetched); its schema's `example`, then the first of its schema's
+ *  `examples` (OAS 3.1). Falsy values, `null` included, count. */
+function parameterExample(param: OpenApiParameter): unknown {
+  if (param.example !== undefined) return param.example;
+  for (const entry of Object.values(param.examples ?? {})) {
+    if (entry && typeof entry === "object" && "value" in entry && entry.value !== undefined) return entry.value;
+  }
+  if (param.schema?.example !== undefined) return param.schema.example;
+  return Array.isArray(param.schema?.examples) ? param.schema.examples[0] : undefined;
+}
+
+/** Where a parameter is declared: its index in the operation's list, or in the
+ *  path item's shared list when the operation doesn't override it. */
+function parameterSource(
+  sourceBase: string,
+  param: OpenApiParameter,
+  own: OpenApiParameter[] | undefined,
+  shared: OpenApiParameter[],
+): string {
+  const same = (p: OpenApiParameter) => p.name === param.name && p.in === param.in;
+  const i = (own ?? []).findIndex(same);
+  if (i !== -1) return pointerAt(sourceBase, "parameters", i);
+  const j = shared.findIndex(same);
+  const pathItem = sourceBase.slice(0, sourceBase.lastIndexOf("/"));
+  return j !== -1 ? pointerAt(pathItem, "parameters", j) : sourceBase;
 }
 
 function addParameter(
   ctx: ParseContext,
   opCoord: Coordinate,
   param: OpenApiParameter,
-  sourceBase: string,
+  source: string,
   rawOp: Record<string, unknown> | undefined,
   rawSharedParams: unknown[] | undefined,
 ): Coordinate {
   const location = param.in as ParameterLocation;
   const coord = parameterCoordinate(opCoord, location, param.name);
-  ctx.registry.register(coord, "parameter", {
-    source: `${sourceBase}/parameters/${param.name}`,
-  });
+  ctx.registry.register(coord, "parameter", { source });
+  // Fold `allOf` first, as a field's schema is, so a wrapped array or object
+  // keeps its type and fields.
+  const schema = param.schema && foldAllOf(param.schema);
   const facts: ParameterFacts = {
     kind: "parameter",
     location,
-    type: typeLabel(param.schema),
+    type: typeLabel(schema),
     required: param.required ?? location === "path",
-    description: asString(param.description) ?? asString(param.schema?.description),
-    deprecated: param.deprecated,
-    constraints: constraintsOf(param.schema),
-    default: param.schema?.default,
-    enum: param.schema?.enum,
-    example: param.schema?.example,
+    description: asString(param.description) ?? asString(schema?.description),
+    deprecated: parameterDeprecated(param),
+    constraints: constraintsOf(schema),
+    default: schema?.default,
+    enum: schema?.enum,
+    example: parameterExample(param),
   };
-  const union = param.schema
-    ? ctx.resolver.unionPreferRaw(
-        ctx.resolver.rawParameterSchema(rawOp?.parameters, rawSharedParams, param.name, location),
-        param.schema,
-        itemsOf(param.schema),
-      )
+  if (param.name.includes(".")) facts.name = param.name;
+  const rawSchema = ctx.resolver.rawParameterSchema(rawOp?.parameters, rawSharedParams, param.name, location);
+  const union = schema
+    ? ctx.resolver.unionPreferRaw(rawSchema, schema, itemsOf(schema), coord)
     : undefined;
   if (union) facts.union = union;
-  ctx.node(coord, "parameter", opCoord, facts);
+  // The parameter object's own value wins over its schema's.
+  const extensions = extensionValues(ctx.extensions, param, schema);
+  if (extensions) facts.extensions = extensions;
+  ctx.node(coord, "parameter", opCoord, facts, source);
+
+  // An object (or array of objects) parameter lists its fields, as a body does.
+  if (schema) {
+    if (walkFields(ctx.resolver, schema, new Set(), (fieldPath, fieldSchema, required, _topLevelName, parentPath, rawField, kind, repeat) => {
+      const parent = parentPath ? parameterFieldCoordinate(coord, parentPath) : coord;
+      addField(ctx, parameterFieldCoordinate(coord, fieldPath), parent, fieldSchema, required, kind, source, rawField, repeat);
+    }, rawSchema, "request")) warnFieldCeiling(ctx.registry, coord, source, `parameter ${param.name}`);
+  }
   return coord;
 }
 
@@ -468,10 +624,11 @@ function addBodyFields(
   opCoord: Coordinate,
   schema: OpenApiSchema,
   sourceBase: string,
+  role: FieldRole,
   rawSchema?: OpenApiSchema,
 ): Coordinate[] {
   const coords: Coordinate[] = [];
-  walkFields(ctx.resolver, schema, SCHEMA_FIELD_DEPTH, new Set(), (fieldPath, fieldSchema, required, topLevelName, parentPath, rawField) => {
+  if (walkFields(ctx.resolver, schema, new Set(), (fieldPath, fieldSchema, required, topLevelName, parentPath, rawField, kind, repeat) => {
     const coord = bodyFieldCoordinate(opCoord, fieldPath);
     // A nested body field parents to its container field; a top-level one
     // parents to the operation. Nesting is minted here because coordinates are
@@ -482,9 +639,9 @@ function addBodyFields(
     if (topLevelName && isShadowingBodyProperty(topLevelName)) {
       ctx.registry.warnShadowing(coord, topLevelName, sourceBase);
     }
-    addField(ctx, coord, parent, fieldSchema, required, "field", `${sourceBase}/requestBody`, rawField);
+    addField(ctx, coord, parent, fieldSchema, required, kind, `${sourceBase}/requestBody`, rawField, repeat);
     coords.push(coord);
-  }, rawSchema);
+  }, rawSchema, role)) warnFieldCeiling(ctx.registry, opCoord, pointerAt(sourceBase, "requestBody"), "request body");
   return coords;
 }
 
@@ -494,29 +651,34 @@ function addMediaBody(
   entry: { mediaType: string; media: OpenApiMediaType },
   token: string,
   sourceBase: string,
+  role: FieldRole,
   rawRequestBody: unknown,
 ): void {
   const mediaCoord = bodyMediaCoordinate(opCoord, token);
-  const source = `${sourceBase}/requestBody/content/${entry.mediaType}`;
+  const source = pointerAt(sourceBase, "requestBody", "content", entry.mediaType);
   ctx.registry.register(mediaCoord, "requestBody", { source });
 
   const schema = entry.media.schema;
   const rawSchema = ctx.resolver.rawMediaSchema(rawRequestBody, entry.mediaType);
   const facts: RequestBodyFacts = { kind: "requestBody", mediaType: entry.mediaType };
   const union = schema
-    ? ctx.resolver.unionPreferRaw(rawSchema, schema, itemsOf(schema))
+    ? ctx.resolver.unionPreferRaw(rawSchema, schema, itemsOf(schema), mediaCoord)
     : undefined;
   if (union) facts.union = union;
-  const example = resolveExampleValue(mediaExample(entry), "request", ctx.sampleTools);
+  else if (schema) {
+    const scalar = bodyScalarShape(schema);
+    if (scalar) facts.scalar = scalar;
+  }
+  const example = resolveExampleValue(mediaExample(entry), role, ctx.sampleTools);
   if (example !== undefined) facts.example = { mediaType: entry.mediaType, value: example };
   ctx.node(mediaCoord, "requestBody", opCoord, facts, source);
 
   if (schema) {
-    walkFields(ctx.resolver, schema, SCHEMA_FIELD_DEPTH, new Set(), (fieldPath, fieldSchema, required, _topLevelName, parentPath, rawField) => {
+    if (walkFields(ctx.resolver, schema, new Set(), (fieldPath, fieldSchema, required, _topLevelName, parentPath, rawField, kind, repeat) => {
       const coord = bodyMediaFieldCoordinate(opCoord, token, fieldPath);
       const parent = parentPath ? bodyMediaFieldCoordinate(opCoord, token, parentPath) : mediaCoord;
-      addField(ctx, coord, parent, fieldSchema, required, "field", source, rawField);
-    }, rawSchema);
+      addField(ctx, coord, parent, fieldSchema, required, kind, source, rawField, repeat);
+    }, rawSchema, role)) warnFieldCeiling(ctx.registry, mediaCoord, source, `request body (${entry.mediaType})`);
   }
 }
 
@@ -529,27 +691,31 @@ function addResponseMedia(
 ): void {
   const { opCoord, status, respCoord, respSource } = response;
   const mediaCoord = responseMediaCoordinate(opCoord, status, token);
-  const source = `${respSource}/content/${entry.mediaType}`;
+  const source = pointerAt(respSource, "content", entry.mediaType);
   ctx.registry.register(mediaCoord, "responseMedia", { source });
 
   const schema = entry.media.schema;
   const rawSchema = ctx.resolver.rawMediaSchema(rawResponse, entry.mediaType);
   const facts: ResponseMediaFacts = { kind: "responseMedia", mediaType: entry.mediaType };
   const union = schema
-    ? ctx.resolver.unionPreferRaw(rawSchema, schema, itemsOf(schema))
+    ? ctx.resolver.unionPreferRaw(rawSchema, schema, itemsOf(schema), mediaCoord)
     : undefined;
   if (union) facts.union = union;
+  else if (schema) {
+    const scalar = bodyScalarShape(schema);
+    if (scalar) facts.scalar = scalar;
+  }
   const example = resolveExampleValue(mediaExample(entry), "response", ctx.sampleTools);
   if (example !== undefined) facts.example = { mediaType: entry.mediaType, value: example };
   ctx.node(mediaCoord, "responseMedia", respCoord, facts, source);
 
   if (schema) {
-    walkFields(ctx.resolver, schema, SCHEMA_FIELD_DEPTH, new Set(), (fieldPath, fieldSchema, required, _topLevelName, parentPath, rawField) => {
+    if (walkFields(ctx.resolver, schema, new Set(), (fieldPath, fieldSchema, required, _topLevelName, parentPath, rawField, kind, repeat) => {
       const coord = responseMediaFieldCoordinate(opCoord, status, token, fieldPath);
       const parent = parentPath
         ? responseMediaFieldCoordinate(opCoord, status, token, parentPath)
         : mediaCoord;
-      addField(ctx, coord, parent, fieldSchema, required, "field", source, rawField);
-    }, rawSchema);
+      addField(ctx, coord, parent, fieldSchema, required, kind, source, rawField, repeat);
+    }, rawSchema, "response")) warnFieldCeiling(ctx.registry, mediaCoord, source, `${status} response (${entry.mediaType})`);
   }
 }

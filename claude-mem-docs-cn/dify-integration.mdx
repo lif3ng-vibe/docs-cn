@@ -1,0 +1,47 @@
+---
+title: Dify
+description: 在 Dify 工作流（workflow）中召回（recall）一条 Claude-Mem 项目观察记录（observation），并显式保存（explicit save）一条交接（handoff）
+icon: diagram-project
+---
+
+导入这份 [Dify 工作流](https://github.com/thedotmack/claude-mem/blob/main/examples/dify/memory.workflow.yml)，即可召回一条已保存的项目观察记录，并为你的下一个会话留下一条交接备注。该工作流会搜索你选定的观察记录，然后保存你输入的备注。它使用 Dify 内置的 [HTTP Request 节点](https://docs.dify.ai/en/self-host/use-dify/nodes/http-request)和 [Claude-Mem Server API](/hosted-server)。无需模型，也无需模型凭据。
+
+本示例只做一次显式保存。它不会捕获 Dify 对话，也不会自动把记忆加进提示词。Dify 在其后端发起这些请求，因此必须能从后端访问到 Claude-Mem server。在共享部署中请使用经过身份验证的 HTTPS。该服务器的远程 MCP 端点提供只读召回；本工作流对这两个操作都使用 REST API，以便确认保存结果。
+
+## 连接
+
+准备一个可导入工作流的自托管（self-hosted）Dify workspace，以及一个 Claude-Mem Server 项目，其中已保存有一条你已知的观察记录。本工作流需要 Claude-Mem Server（PostgreSQL 运行时）。本地 worker 返回的 `/v1/search` 响应结构不同，因此工作流会在召回这一步停下。创建一把限定在该项目、具有 `memories:read` 和 `memories:write` 权限的 server 密钥。你需要能同时访问这两套部署和该项目。CMEM Pro 账户是可选的，本示例不会用到。
+
+在 Dify Studio 中选择 **Import DSL File** 并导入 `examples/dify/memory.workflow.yml`。打开该工作流的环境变量，填入：
+
+| 变量 | 取值 |
+| --- | --- |
+| `CLAUDE_MEM_BASE_URL` | 服务器源地址（origin），结尾不带斜杠，例如 `https://memory.example.com` |
+| `CLAUDE_MEM_PROJECT_ID` | Server 项目的项目 ID，而非其显示名称 |
+| `CLAUDE_MEM_API_KEY` | 该项目密钥，保存为 Secret 类型变量 |
+
+不要把密钥放进工作流输入、导出的 DSL 文件或 URL 中。修改这些值时请复用同一份已导入的工作流；再次导入会创建另一个应用。如果 Dify 无法访问私有 server，请让部署管理员在其现有网络策略中放行该具体目标地址。
+
+已验证的组合为：Windows 上 Docker Desktop 中的自托管 Dify 1.20.0，以及以 PostgreSQL 16 作为后端的 Claude-Mem Server 17.3.0。该示例通过 Dify 的 console API 完成导入并运行。Dify Cloud 及其他操作系统未经测试。
+
+## 执行一次交接
+
+在工作流编辑器中打开 **Test Run**。输入一条来自已保存观察记录的搜索词、该观察记录 ID、一条交接备注，以及为这条备注指定的唯一请求 ID。搜索最多返回五条观察记录；请使用足够具体的搜索词，让选定的观察记录出现在这批结果里。
+
+做冒烟测试（smoke test）时，请用一个用完即弃的项目。先通过你现有的 Claude-Mem 设置（setup）保存一条诸如 `The quokkaharbor scheduler always writes dates in UTC.` 的备注，然后把 `quokkaharbor` 和已保存的观察记录 ID 传给工作流。检查召回的文本是否一致，以及结果里是否包含为你这次交接生成的保存 ID。用相同输入再跑一遍，验证保存的 ID 保持不变。
+
+输出会显示召回的文本和保存的记忆 ID。如果选定的 ID 不存在或属于其他项目，工作流会在保存之前停止。保存会附加到所配置的 Claude-Mem 项目上，不关联任何智能体会话。工作流绝不会用召回观察记录中的文本来决定要保存什么。
+
+如果某次运行在保存时超时，请先查看运行详情再重试。重试时复用**相同的请求 ID 和备注**。若该 ID 已被使用过，Claude-Mem 会返回原来的保存回执（save receipt），此时工作流会把 `reused_save` 置为 true。换一条备注时请使用新的请求 ID。请求的超时时间较短，且该工作流没有计划触发器，也不会自动重试写入。
+
+## 故障排查
+
+- **HTTP 401 或 403**。检查密钥是否处于启用状态、其项目 ID 是否与工作流设置一致，以及是否具备所需的两个权限范围（scope）。
+- **未返回选定的观察记录**。请使用所配置项目搜索结果中的 ID，并使用能匹配该观察记录的查询词。
+- **Dify 无法连接**。请从 Dify 后端一侧检查服务器源地址。在容器内，`localhost` 指向该容器自身。请检查部署的网络策略和 TLS 配置中的服务器地址。
+
+## 数据与断开连接
+
+Claude-Mem server 会收到项目 ID、搜索查询和备注。召回的文本和保存回执会出现在 Dify 的运行历史中。在用真实记忆运行之前，请先检查该 workspace 的访问与数据保留（retention）设置。该工作流没有模型节点，也不会向任何模型提供商发送文本。
+
+如需断开连接，可移除该 Secret 值或删除已导入的工作流，并吊销对应的 Claude-Mem server 密钥。已保存的观察记录仍保留在 Claude-Mem 中。

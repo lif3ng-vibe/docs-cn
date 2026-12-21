@@ -1,0 +1,40 @@
+---
+title: "Airbyte"
+description: "面向 ELT 管道与 AI 智能体的开源数据移动平台。"
+category: "分析"
+icon: "/docs-cn/coolify/images/services/airbyte-logo.svg"
+---
+
+# Airbyte
+
+<ZoomImage src="/docs-cn/coolify/images/services/airbyte-logo.svg" alt="Airbyte 标志" />
+
+## Airbyte 是什么？
+
+Airbyte 是一个开源数据复制平台，也是面向 AI 智能体的上下文层。你可以让智能体实时查询、搜索并处理你的数据，也可以把数百个数据源的数据复制到数据仓库、数据湖和数据库中。
+
+## 部署注意事项
+
+Airbyte 已[弃用 Docker Compose 部署，转而推荐 `abctl`](https://docs.airbyte.com/platform/deploying-airbyte/migrating-from-docker-compose)。
+
+因此，本 Coolify 模板基于社区维护的 [airbyte-compose](https://github.com/nktnet1/airbyte-compose) 仓库，而非官方维护的 Docker Compose 部署。
+
+## 使用方法
+
+### 初始设置
+
+部署模板后，打开 Web UI 链接，输入你的电子邮箱地址和公司名称以完成设置。
+
+随后即可使用环境变量 `SERVICE_PASSWORD_AIRBYTEADMIN` 中设置的值登录。
+
+### 连接到 Coolify 网络上的其他数据库
+
+如果你想连接托管在 Coolify 上、但位于 Airbyte 服务模板之外的数据库，需要启用 [Connect To Predefined Network（连接到预定义网络）](/services/configuration/networking) 选项。
+
+但这可能导致与网络上其他服务发生主机名冲突。强烈建议你[创建一个新的 Coolify 目标（Destination）](/core/networking/destinations/create)，并将 Airbyte 服务和其他数据库部署到该目标上。
+
+## 相关链接
+
+- [官方网站](https://airbyte.com?utm_source=coolify.io)
+- [GitHub](https://github.com/airbytehq/airbyte?utm_source=coolify.io)
+- [Airbyte Compose 模板](https://github.com/nktnet1/airbyte-compose)

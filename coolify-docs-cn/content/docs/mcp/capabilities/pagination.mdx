@@ -5,7 +5,7 @@ description: 处理 Coolify MCP 列表响应的分页，并在大型结果集中
 
 # 分页
 
-列表类工具接受 `page` 与 `per_page` 参数。
+大多数列表类工具接受 `page` 与 `per_page` 参数。
 
 | 参数 | 默认值 | 最大值 |
 | :--- | :---: | :---: |
@@ -22,10 +22,17 @@ description: 处理 Coolify MCP 列表响应的分页，并在大型结果集中
     "total": 120,
     "total_pages": 3,
     "next": {
+      "tool": "list_applications",
       "args": { "page": 2, "per_page": 50 }
     }
   }
 }
 ```
 
-请使用响应中返回的 `next.args` 值，不要自行假设每页大小或总页数。部分工具在特定筛选条件下会使用更小的输入上限。
+调用 `next.tool` 并传入响应中返回的 `next.args` 值，不要自行假设每页大小或总页数。`next.args` 还会重复首次调用中的筛选条件。
+
+例外情况：
+
+- `list_unhealthy_resources` 默认 `per_page` 为 `20`。
+- `search_resources` 不分页。改用 `limit` 参数：默认 `25`，最大 `50`。
+- 以下工具一次性返回全部结果，不分页：`list_env_keys`、`list_shared_env_keys`、`list_storages`、`list_resource_tags`、`list_scheduled_tasks`、`list_database_backups`、`list_service_applications`、`list_service_databases`、`list_github_repositories`、`list_github_branches`。

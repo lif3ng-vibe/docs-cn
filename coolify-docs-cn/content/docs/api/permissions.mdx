@@ -1,25 +1,72 @@
 ---
 title: 权限
-description: 选择 Coolify API 令牌权限，了解团队、角色与敏感数据方面的限制。
+description: 选择 Coolify API 令牌权限和访问范围，了解团队、角色与敏感数据方面的限制。
 ---
 
 # API 权限
 
-每个 API 令牌都属于创建它的用户和当前团队。其权限决定了它可以使用哪些端点，以及受支持的响应能否包含敏感值。
+每个 API 令牌都属于创建它的用户和当前团队。其权限决定了它可以使用哪些端点，以及受支持的响应能否包含敏感值。其访问范围决定了它可以访问哪些项目、环境和资源。
 
-请选择集成所需的最小权限集。
+请选择集成所需的最小权限集和最窄的访问范围。
 
 ## 权限级别
 
 | 权限 | 允许的操作 | 重要限制 |
 | :--- | :--- | :--- |
 | `read` | 列出和查看资源。 | 敏感响应值仍会被脱敏。 |
-| `read:sensitive` | 读取受支持端点返回的机密、日志、密码、私钥、环境变量值和 Compose 内容。 | Coolify 会同时附加 `read`。令牌所有者必须是团队管理员或所有者。 |
-| `write` | 通过写入端点创建、更新和删除资源。 | 请求执行时，令牌所有者必须仍是团队管理员或所有者。 |
-| `deploy` | 触发部署、重启、停止、取消和部署 webhook。 | 在仪表盘中勾选它会创建仅部署令牌。令牌所有者必须是团队管理员或所有者。 |
-| `root` | 绕过 API 端点上的 `read`、`write` 和 `deploy` 检查。 | 仍然绑定团队，且不能绕过实例级 API 访问开关或 IP 白名单。令牌所有者必须是团队管理员或所有者。 |
+| `read:sensitive` | 读取受支持端点返回的机密、日志、密码、私钥、环境变量值和 Compose 内容。 | Coolify 会同时附加 `read`。大多数敏感值只有在令牌所有者是团队管理员或所有者时才会返回。容器日志只需要这一权限。 |
+| `write` | 通过写入端点创建和更新资源。 | 它不能删除。每个 `DELETE` 请求都需要 `delete` 或 `root`。 |
+| `delete` | 删除资源、环境变量、存储、备份、计划任务和标签，以及解除标签关联。 | 每个 `DELETE` 端点都需要 `delete` 或 `root`。 |
+| `deploy` | 触发部署、重启、停止、取消，以及[部署 webhook](/core/automation/deploy-webhooks)（`/api/v1/deploy`）。 | 某些会立即在服务器上执行的写入操作也需要 `deploy`。参见[特定操作的检查](#特定操作的检查)。 |
+| `root` | 绕过 API 端点上的 `read`、`read:sensitive`、`write`、`write:sensitive`、`delete` 和 `deploy` 检查。 | 仍然绑定团队，且不能绕过实例级 API 访问开关、IP 白名单、令牌自身的访问范围或令牌所有者的角色检查。 |
 
 在仪表盘中勾选 `root` 会移除其他权限，因为它们已无必要。但它不能访问属于其他团队的资源。
+
+令牌获得的访问权限永远不会超过其所有者。团队管理员和所有者可以选择所有权限。成员只能选择团队授予其自身的访问范围内所包含的权限。参见[角色与权限](/core/team/roles-and-permissions)。
+
+### `write:sensitive`
+
+`write:sensitive` 仅用于 `PATCH /api/v1/settings/email`，该端点用于修改实例的邮件设置。只有团队管理员和所有者才能把它授予令牌。仪表盘中没有它的复选框，因此请对这个端点使用 `root` 令牌。
+
+---
+
+如果你是从 v4.6.0 之前的版本升级而来，请审查现有会发送 `DELETE` 请求的集成。编辑受影响的令牌，为其仍需要的操作添加 `delete`。令牌所有者的角色和资源访问范围是分开校验的。
+
+## 访问范围
+
+每个令牌都具有以下两种 **Resources**（资源）设置之一：
+
+- **All resources in the team**（团队全部资源）允许令牌在其权限范围内使用所有项目、资源和团队级端点。
+- **Selected projects, environments, or resources**（选定项目、环境或资源）将令牌限制为 **Selected**（已选定）中的条目。选定的项目包含其环境和资源，选定的环境包含其资源。
+
+受限令牌只能使用 `/applications`、`/services`、`/databases`、`/projects`、`/deploy`、`/deployments`、`/resources`、`/version` 和 `/vulnerabilities` 下的端点。其他端点，例如服务器、密钥、Git 源、S3 存储、云令牌、通知和团队，会返回 `403 Forbidden`：
+
+```json
+{
+  "message": "This API token is limited to selected projects, environments, or resources, so it cannot use this endpoint."
+}
+```
+
+列表端点只返回令牌可访问的项目、环境和资源。Coolify 在变更时也会应用令牌的访问范围。当令牌的限制阻止某项变更时，响应消息会加以说明。
+
+受限令牌还会：
+
+- 无法读取或引用团队和服务器的共享变量。
+- 无法使用其资源尚未使用的团队凭据，例如私钥、Git 源和 S3 存储。
+- 只能把资源放置到其范围内已有资源运行的服务器上。
+
+<Callout type="warn">
+限制不是服务器边界。带 `write` 的令牌可以部署带宿主机文件系统 bind mount 或特权容器的 Docker Compose 文件，因此它对运行其范围内资源的每一台服务器都拥有 root 权限。当预发布和生产共用同一台服务器时，用于预发布的 `write` 令牌可以触及生产环境。
+</Callout>
+
+要让受限令牌远离其他资源：
+
+- 当它不需要修改配置时，只授予它 `read` 和 `deploy`。
+- 让每个环境的资源运行在各自的服务器上。
+
+只拥有部分项目或资源访问权限的成员只能创建受限令牌。
+
+如果你删除了选定的项目、环境或资源，**Issued tokens**（已签发令牌）中的令牌访问列表会把它显示为 `Unavailable project`、`Unavailable environment` 或 `Unavailable resource`。此后成员的令牌会停止工作，并返回 `This API token has more access than you have in this team. Revoke it and create a new token.`。请[编辑令牌](/core/security/credentials/api-tokens#管理令牌)并移除已不可用的条目。
 
 ---
 
@@ -29,8 +76,10 @@ Coolify 在创建令牌时记录当前团队，之后切换团队不会改变已
 
 - 为集成需要访问的每个团队分别创建令牌。
 - 将令牌所有者移出团队会使令牌失效。
-- 执行特权操作的令牌，要求其所有者始终保持团队管理员或所有者身份。
-- 实例级的 [API 访问与 IP 白名单控制](/api/ip-allowlist)对每个自托管令牌都生效，包括 `root`。
+- Coolify 会在每次请求时对照其所有者的当前访问范围校验令牌。如果所有者失去了令牌所使用的访问权限，令牌会停止工作，并返回带 `This API token has more access than you have in this team. Revoke it and create a new token.` 的 `403 Forbidden`。
+- 某些端点还要求令牌所有者是团队管理员或所有者，与令牌权限无关。例如，云令牌（`/cloud-tokens`）和审计事件（`/audit-events`）对成员的令牌返回 `403 Forbidden`。
+- 实例级的 [API 访问与 IP 白名单控制](/api/ip-allowlist)对每个自托管 REST API 请求都生效，包括使用 `root` 时。实例管理员端点和 [MCP 服务器](/mcp/security)只检查 IP 白名单。即使 **API access**（API 访问）已禁用，它们也能正常工作。
+- 要求[双因素认证（2FA）](/core/security/authentication/2fa)的团队不会阻止其 API 令牌。该要求仅适用于仪表盘登录。
 
 ---
 
@@ -38,7 +87,11 @@ Coolify 在创建令牌时记录当前团队，之后切换团队不会改变已
 
 端点访问与敏感数据访问是两项独立的检查。带 `read` 的请求可能成功，但密码、私钥、环境变量值、日志或 Compose 内容仍会被脱敏。
 
-只有当集成确实需要受支持的敏感字段时才添加 `read:sensitive`。令牌必须具备该权限，且其所有者必须是团队管理员或所有者。`root` 令牌也能收到受支持的敏感数据，但应保留给需要完整 API 访问能力的集成。
+只有当集成确实需要受支持的敏感字段时才添加 `read:sensitive`。对大多数字段而言，令牌必须具备该权限，且其所有者必须是团队管理员或所有者。当 Member 的[访问范围](/core/team/members/set-member-access)包含该资源上的 **Read secrets**（读取机密）时，Member 的令牌也能获取应用、服务、数据库或环境变量的机密。团队凭据和服务器机密始终对 Member 隐藏。容器日志是例外：即使是成员的令牌，也只需要 `read:sensitive`。`root` 令牌也能收到受支持的敏感数据，但应保留给需要完整 API 访问能力的集成。
+
+已锁定的环境变量值永远不会返回，对 `read:sensitive` 或 `root` 令牌也不例外。Coolify 还会在生成的 Compose 内容中隐藏它们，并隐藏密码已锁定的数据库的连接 URL。
+
+应用、服务和数据库响应中的服务器数据（例如嵌套的服务器设置、Sentinel 令牌、日志转发密钥和已保存的代理配置）只会返回给既能读取敏感数据、又拥有 **All resources in the team**（团队全部资源）访问权限的令牌。服务器属于团队级，因此限制为选定项目、环境或资源的令牌不会收到这些值。
 
 ---
 
@@ -47,17 +100,53 @@ Coolify 在创建令牌时记录当前团队，之后切换团队不会改变已
 - 清点、监控和状态检查使用 `read`。
 - 仅部署的 CI 或自动化工作流使用 `deploy`。
 - 只有当集成必须修改资源配置时才使用 `write`。
+- 只有当集成必须删除资源或其设置时才添加 `delete`。
 - 只有当脱敏后的响应不够用时才添加 `read:sensitive`。
+- 当集成不使用团队级端点时，将令牌限制为它需要的项目、环境或资源。
 - 只有当集成必须跨权限级别调用端点，或管理实例级 API 功能时才使用 `root`。
 
-令牌的创建、存放、轮换与撤销请遵循 [API 令牌](/core/security/credentials/api-tokens)。**Endpoints** 下的每个端点都标明了该操作所需的权限。
+令牌的创建、存放、编辑、重置（Roll）与撤销请遵循 [API 令牌](/core/security/credentials/api-tokens)。**Endpoints** 下的每个端点都标明了该操作所需的权限。
 
 ## 特定操作的检查
 
-- 容器日志端点和计划任务输出需要 `read:sensitive` 或 `root`，而不是普通 `read`。
-- 已保存的代理配置和服务器验证日志只有 `read:sensitive` 或 `root` 才能获取。
-- 数据库导入的上传与启动需要 `write`；服务器路径导入还需要 `deploy`。
-- 带 `instant_deploy` 创建资源时，除创建权限外还需要 `deploy`。
-- 资源目录之外的 API 挂载需要 `deploy`。
+以下操作需要的权限超出了其 HTTP 方法通常要求的权限。`root` 能通过本表中的每一项权限检查。在路径中，`{type}` 为 `applications`、`services` 或 `databases`。
+
+| 操作 | 端点 | 权限 |
+| :--- | :--- | :--- |
+| 读取容器日志 | `GET /{type}/{uuid}/logs`、`GET /applications/{uuid}/previews/{pull_request_id}/logs`、`GET /services/{uuid}/applications/{app_uuid}/logs`、`GET /services/{uuid}/databases/{database_uuid}/logs` | `read:sensitive` |
+| 列出服务器的镜像仓库登录 | `GET /servers/{uuid}/registries` | `read:sensitive` |
+| 读取计划任务的命令和输出 | `GET /applications/{uuid}/scheduled-tasks` 和 `GET /services/{uuid}/scheduled-tasks`，及其 `/executions` | `read`。命令和输出只有在同时满足 `read:sensitive` 与令牌所有者为团队管理员或所有者，或 Member 在该资源上拥有 **Read secrets**（读取机密）时才会返回。 |
+| 读取已保存的代理配置和服务器验证日志 | 响应中的服务器数据，例如 `GET /servers/{uuid}` 和 `GET /servers/{uuid}/proxy` | `read`。这些字段只有在同时满足 `read:sensitive` 与令牌所有者为团队管理员或所有者时才会返回。 |
+| 列出机密管理器的密钥 | `GET /{type}/{uuid}/secret-manager/keys` | `write` |
+| 上传数据库导入文件 | `POST /databases/{uuid}/imports/uploads`、`POST /services/{uuid}/databases/{database_uuid}/imports/uploads` | `write` |
+| 从任意来源（上传、S3 或服务器路径）启动数据库导入 | `POST /databases/{uuid}/imports`、`POST /services/{uuid}/databases/{database_uuid}/imports` | `write` 和 `deploy` |
+| 带 `instant_deploy` 创建或更新资源 | 应用、数据库和服务的创建端点，以及 `PATCH /{type}/{uuid}` | `write` 和 `deploy` |
+| 将数据库设为公开或私有 | `PATCH /databases/{uuid}` 或 `PATCH /services/{uuid}/databases/{database_uuid}`，且 `is_public` 发生变化 | `write` 和 `deploy` |
+| 添加资源目录之外的挂载，或带 `content` 的文件挂载 | `POST /{type}/{uuid}/storages` | `write` 和 `deploy` |
+| 更改文件挂载的内容 | `PATCH /{type}/{uuid}/storages`，且 `content` 发生变化 | `write` 和 `deploy` |
+| 连同卷数据克隆资源 | `POST /{type}/{uuid}/clone`，带 `clone_volumes` | `write` 和 `deploy` |
+| 创建或更新已启用的计划任务 | `/applications/{uuid}/scheduled-tasks` 和 `/services/{uuid}/scheduled-tasks` 下的 `POST` 和 `PATCH`。新任务默认启用。 | `write` 和 `deploy` |
+| 带 `backup_now` 创建或更新数据库备份 | `POST /databases/{uuid}/backups`、`PATCH /databases/{uuid}/backups/{scheduled_backup_uuid}` | `write` 和 `deploy` |
+| 带 `stop_during_backup` 保存卷备份 | `PUT /{type}/{uuid}/storages/{storage_uuid}/backups` | `write` 和 `deploy` |
+| 立即运行卷备份 | `POST /{type}/{uuid}/storages/{storage_uuid}/backups/run` | `write` 和 `deploy` |
+| 打开预览，或更改其 PR URL、Git 类型、Docker Tag 或 commit | `POST /applications/{uuid}/previews` | `deploy` 和 `write`。仅有 `deploy` 时，令牌只能重新部署已有的预览。 |
+| 通过部署请求打开预览或更改其 Docker Tag | 带 `pr` 和新 `docker_tag` 的 `/api/v1/deploy` | `deploy` 和 `write` |
+| 登录镜像仓库或检查镜像仓库登录 | `POST /servers/{uuid}/registries`、`POST /servers/{uuid}/registries/{registry}/check` | `write` 和 `deploy` |
+| 立即运行 Docker 清理 | `POST /servers/{uuid}/docker-cleanup/run` | `write` 和 `deploy` |
+| 开启删除未使用的卷 | 带 `delete_unused_volumes` 的 `PATCH /servers/{uuid}/docker-cleanup` | `write` 和 `deploy` |
+| 更改日志转发或 Sentinel 设置 | `PATCH /servers/{uuid}/log-drains`、`PATCH /servers/{uuid}/sentinel` | `write` 和 `deploy` |
+| 保存并应用代理配置 | `PUT /servers/{uuid}/proxy/configuration` | `write` 和 `deploy` |
+| 更改代理类型 | `PATCH /servers/{uuid}` 或 `PATCH /servers/{uuid}/proxy`，带新的 `proxy_type` | `write` 和 `deploy` |
+| 验证服务器并安装 | 带 `install` 的 `POST /servers/{uuid}/validate` | `write` 和 `deploy` |
+| 创建带 cloud-init 或安装后脚本、额外 SSH 密钥或 `instant_validate` 的云服务器 | `POST /servers/hetzner`、`POST /servers/vultr`、`POST /servers/digitalocean`、`POST /servers/hostinger` | `write` 和 `deploy` |
+| 检查或启动服务器导入 | `GET /servers/import/check`、`POST /servers/import` | `write` 和 `deploy` |
+| 删除服务器（连同其资源，或从云服务商删除） | 带 `force` 或 `delete_from_provider` 的 `DELETE /servers/{uuid}` | `delete` 和 `deploy` |
+| 禁用 API，或启用/禁用 MCP 服务器 | `POST /api/v1/disable`、`POST /api/v1/mcp/enable`、`POST /api/v1/mcp/disable` | `write`，需使用实例管理员的根团队（Root team）令牌 |
+| 读取实例邮件设置 | `GET /settings/email` | `read`，需使用实例管理员的根团队令牌 |
+| 更改实例邮件设置 | `PATCH /settings/email` | `write:sensitive`，需使用实例管理员的根团队令牌 |
+
+实例管理员是根团队的管理员或所有者。根团队令牌是在根团队处于活动状态时创建的令牌。其他令牌访问实例端点时会收到 `403 Forbidden`。
+
+Git 提供商的 webhook 机密（GitHub App 的 webhook secret、GitLab App 的 webhook token，以及应用的手动 webhook 机密）属于配置，需要 `write`。使用其中某个机密签名的 push webhook 可以启动部署，因此只应把 `write` 授予你信任、能够更改资源部署内容的集成。
 
 系统只接受已识别的令牌权限。资源与凭据的归属按资源所属团队校验，即使用户在另一个浏览器标签页里切换了团队也一样。

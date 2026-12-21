@@ -13,6 +13,20 @@ icon: "/docs-cn/coolify/images/services/litellm-logo.svg"
 
 LiteLLM 是一个开源 LLM 网关，可用于统一管理 100 多个 LLM 的身份验证、负载均衡与开销追踪，全部采用 OpenAI 格式。
 
+## 凭据
+
+创建服务时，Coolify 会生成以下值：
+
+- **管理界面（Admin UI）登录**：使用 `SERVICE_USER_UI` 和 `SERVICE_PASSWORD_UI` 的值。
+- **主密钥（Master key，即管理 API 密钥）**：使用 `sk-` 加上 `SERVICE_PASSWORD_MASTERKEY` 的值。只有以 `sk-` 开头时，LiteLLM 才会接受该主密钥。
+- **盐值密钥（Salt key）**：`LITELLM_SALT_KEY` 会取 `SERVICE_PASSWORD_SALTKEY` 的值。LiteLLM 用它来加密存储在数据库中的模型凭据。添加模型后请勿再更改，否则 LiteLLM 将无法读取已存储的模型凭据。
+
+`STORE_MODEL_IN_DB` 默认为 `True`，因此你可以在 LiteLLM 界面中添加和编辑模型。
+
+<Callout type="warning" title="此修复前创建的服务">
+在此变更之前创建的服务，使用不带 `sk-` 前缀的主密钥，并直接将主密钥用作盐值密钥。要修复这类服务，请先把 `LITELLM_SALT_KEY` 设置为当前的主密钥，然后再为主密钥加上 `sk-` 前缀。如果你设置了新的盐值密钥，则需要重新添加已存储的模型。
+</Callout>
+
 ## 截图
 
 <br />

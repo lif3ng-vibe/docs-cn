@@ -7,22 +7,40 @@ description: 添加 Cloudflare 集成令牌，从 Coolify 管理应用的 DNS �
 
 Coolify 可以使用团队的 Cloudflare 集成令牌，为应用与服务域名创建 DNS 记录。它会把每个主机名匹配到一个可访问的 Cloudflare zone，并把记录指向资源所在的服务器。
 
+记录在已设置时会使用服务器的 [**Public IPv4** 和 **Public IPv6**](/core/infrastructure/servers/manage-server#公网-ip-地址)，否则使用服务器 IP 地址。Coolify 不会发布私有、保留、CGNAT 或链路本地（link-local）地址。如果 Coolify 通过私有网络连接服务器，请先在服务器的 **General** 页面上设置这些公网地址。
+
 ## 添加令牌
 
 1. 创建一个 Cloudflare API 令牌，为你希望 Coolify 管理的 zone 授予 **Zone > DNS > Edit** 与 **Zone > Zone > Read** 权限。
 2. 在 Coolify 中打开 **Keys & Tokens > Integration Tokens**，选择 **New token**，然后在 **Provider（提供商）** 中选择 **Cloudflare**。
 3. 填写 **Token name**，粘贴 **API token**，并勾选 **DNS** 能力。
-4. 可选：启用 **Automatically configure DNS**。当存在唯一无歧义的匹配凭据时，新域名会自动完成配置。
+4. 可选：启用 **Automatically configure DNS**。当存在唯一无歧义的匹配凭据时，新增和编辑过的域名会自动完成配置。
 5. 选择 **Validate and add**。打开已保存令牌的编辑图标，即可查看 **Domains this token can manage**。更改提供商权限后使用 **Refresh zones**，编辑凭据时使用 **Validate and save**。
 
 集成令牌属于团队。请把令牌添加到拥有该资源的团队。这套令牌流程与为代理配置 DNS 验证（用于签发证书）是相互独立的。
 
 ## 管理域名
 
-打开应用或服务的 **Domains（域名）** 页面并添加主机名。Coolify 会把它匹配到团队令牌可用的 zone，并提供针对该服务器的 DNS 配置。
+打开应用或服务的 **Domains（域名）** 页面并添加主机名，或把现有域名改为该主机名。Coolify 会把它匹配到团队令牌可用的 zone。启用自动 DNS 时，Coolify 会创建记录；否则会为该服务器打开 **Configure DNS（配置 DNS）** 对话框。
 
-如果某条记录已经指向别处，请在使用替换操作前先核对现有值。通过这套流程创建的记录会显示 **Managed by Coolify**。删除受管理的域名时，会在确认后提供一并删除其 DNS 记录的选项；批准删除前，请先确认该主机名没有其他用途。
+克隆出的应用或服务，以及通过 API 创建的应用或服务，也会为启用了自动 DNS 的 zone 中的每个域名各获得一条记录。克隆只会为源对象未使用的域名获得记录。
+
+如果某条记录已经指向别处，只有当该记录由 Coolify 创建且没有其他资源使用它时，自动 DNS 才会替换它。否则该域名会显示冲突，并打开 **Configure DNS** 对话框。请在使用替换操作前先核对现有值。通过这套流程创建的记录会显示 **Managed by Coolify**。删除受管理的域名时，会在确认后提供一并删除其 DNS 记录的选项；批准删除前，请先确认该主机名没有其他用途。
 
 更改记录后请重新检查 DNS。Coolify 会覆盖上一次的检查结果，包括预览域名的检查。IPv6 地址按值比较，而不是按书写形式比较。
 
 如果没有匹配的 zone，请检查令牌的 zone 范围与权限、刷新可用 zone，或按照 [DNS](/core/networking/dns) 手动配置记录。
+
+指向另一台服务器的代理记录会显示 **DNS mismatch（DNS 不匹配）**。参见[配置 Coolify DNS 验证](/core/networking/dns#配置-coolify-dns-验证)。
+
+## 通过 API 或 MCP 管理
+
+你也可以通过 [API](/api/overview) 与 [MCP 服务器](/mcp/overview)管理 DNS 记录和集成令牌：
+
+- `GET` 与 `POST /api/v1/{applications|services}/{uuid}/dns`、`POST .../dns/replace` 和 `DELETE .../dns/{hostname}` 用于查看、创建、替换和释放资源域名对应的 Cloudflare 记录。只有当记录由 Coolify 创建且没有其他对象使用它时，释放操作才会在 Cloudflare 侧删除该记录。对应的 MCP 工具为 `manage_dns`。
+- `PATCH /api/v1/applications/{uuid}` 和 `PATCH /api/v1/services/{uuid}` 会为其新增的域名创建记录，前提是这些域名恰好由一个启用了自动 DNS 的 zone 管理，行为与 **Domains** 页面一致。
+- `/api/v1/security/integration-tokens` 用于列出、添加、更新、轮换和删除集成令牌，`POST .../{uuid}/sync-zones` 会重新读取 zone。新的 Cloudflare 令牌可以获得 `dns` 和 `tunnel` 能力。对应的 MCP 工具为 `manage_integration_tokens`。
+
+## 将令牌用于 SSH 隧道
+
+要让 Coolify 创建并管理服务器 SSH 隧道，还需在 Cloudflare 中授予 **Account > Cloudflare Tunnel > Edit** 权限，并在该令牌的 Coolify 能力中，在 **DNS** 之外同时勾选 **Cloudflare Tunnel**。仅含 DNS 的令牌无法管理隧道。设置方法、DNS 冲突处理与清理请参见[服务器 SSH 隧道](/integrations/networking/cloudflare/tunnels/server-ssh)。

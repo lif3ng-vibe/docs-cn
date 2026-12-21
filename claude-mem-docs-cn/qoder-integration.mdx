@@ -1,0 +1,36 @@
+---
+title: Qoder 集成
+description: "把 claude-mem 安装为面向 CLI 或 IDE 的原生 Qoder 插件"
+icon: terminal
+---
+
+claude-mem 附带一个原生 Qoder 插件。它加载与 Claude Code 插件相同的记忆技能（skills）与 MCP 检索服务器，并通过 Qoder 的生命周期 hook 记录会话（session）。
+
+## 在 Qoder CLI 中安装
+
+```bash
+qoder plugins marketplace add thedotmack/claude-mem
+qoder plugins install claude-mem@thedotmack
+```
+
+要校验本地检出（checkout），请运行 `qoder plugins validate .`。
+
+## 在 Qoder IDE 中安装
+
+从已构建的检出中创建一个压缩包：
+
+```bash
+git archive --format=zip --output=claude-mem-qoder.zip HEAD
+```
+
+然后在 **Extensions → Plugins → Add Plugins → Upload Plugin** 中导入它。
+
+## 工作原理
+
+- Qoder 暴露与 Codex 相同的 hook 载荷（payload）与输出契约（output contract），因此 Qoder 的 hook 通过 claude-mem 既有的 Codex 结构化 hook 适配器运行。Qoder 会话存储并显示在 Codex 来源之下。
+- Qoder 没有 Setup 事件。在首个 Qoder 会话上，SessionStart 启动器会在记忆开始之前运行插件的依赖检查。如果此后依赖仍然缺失，每个 hook 都会返回无害的 no-op，而不是启动 worker。
+- 必须已安装 Bun，如系统要求所述。
+
+## 来自其他工具的上下文
+
+默认情况下，SessionStart 上下文只包含当前 hook 命名空间。要包含来自每个工具的观察记录（observation），请在 `~/.claude-mem/settings.json` 中设置 `"CLAUDE_MEM_SESSION_START_INCLUDE_ALL_SOURCES": "true"`，或在查看器设置中打开 **Include all sources at session start**（会话开始时包含所有来源）。

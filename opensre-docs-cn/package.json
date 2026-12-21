@@ -1,0 +1,17 @@
+{
+  "name": "opensre-docs-cn",
+  "version": "0.1.0",
+  "private": true,
+  "description": "OpenSRE 文档中文镜像（非官方），源：https://www.opensre.com/docs 上游快照 Tracer-Cloud/opensre@d3d0af888005dd6ed29cb5a5ec7223c6150b1fdf",
+  "scripts": {
+    "dev": "mintlify dev --port=4000",
+    "export": "mintlify export --disable-openapi",
+    "validate": "mintlify validate"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "mintlify": "^4.2.992"
+  }
+}

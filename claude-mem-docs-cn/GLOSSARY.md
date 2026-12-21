@@ -65,6 +65,33 @@ Claude-Mem、claude-mem、Claude Code、Claude Desktop、Claude Agent SDK、MCP�
 | self-hosted | 自托管 |
 | air-gapped | 隔离网络 |
 
+## 终检补充批次（2026-12-18 增量同步 B1–B8 定稿）
+
+| 英文 | 中文 |
+|---|---|
+| smart search / dumb search | 智能检索 / 朴素检索 |
+| stall pacer（response-stall pacer） | 停滞调步器（响应停滞调步器） |
+| handoff | 交接（交接文本/交接备注等组词照常） |
+| attribution | 归属 |
+| line anchors | 行锚点 |
+| explicit save | 显式保存 |
+| receipt ID | 回执 ID |
+| focus area | 焦点领域 |
+| local vector index | 本地向量索引 |
+| generic patterns | 通用模式 |
+| quota guard / usage guard | 配额守护 / （Claude）用量守护——上游两词并存，按原文区分不合并 |
+| disposable | 一次性 |
+| fixture | 夹具 |
+| test lane（fast lane / integration lane） | 测试通道（快速通道 / 集成通道） |
+| teardown | 拆除（如会话缓冲区拆除） |
+| drain | 排空 |
+| promote（release） | 指定（promote）的发布版本 |
+| work-state | work-state（不译） |
+| vault / bank | vault / bank（不译，仿 worktree 先例） |
+| observer（指实时观察者组件） | 实时观察者（live observer） |
+
+排版补充：frontmatter description 含「单词:」（冒号+空格）时整个值用双引号包裹（YAML）；正文禁止 `<URL>` autolink（MDX 按 JSX 解析会报错），一律 `[文字](URL)`。
+
 ## 排版与组件规范（Mintlify MDX 特有）
 
 - 中文全角标点（，。：；？！、（）""——）；中英文/数字之间一个半角空格；引号统一 ""；破折号——不带空格。

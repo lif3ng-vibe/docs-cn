@@ -1,23 +1,36 @@
 ---
 title: CLI
-description: 使用 nimbus-docs CLI 安装注册表特性、迁移包 API、审查复制来的代码并检查内容。
+description: nimbus-docs 的全部命令，以及各自的标志位与改动内容。
 sidebar:
-  order: 2
+  order: 0.4
 ---
 
 `nimbus-docs` CLI 列出注册表里有什么并负责安装，把你拥有的东西记录在 [`nimbus.json`](/project-structure) 里，显示哪些内容落后于上游，还能对你的 MDX 内容跑 lint。
 
+| 命令 | 作用 |
+| --- | --- |
+| [`list`](#nimbus-docs-list) | 列出注册表里有什么。 |
+| [`add <slug>`](#nimbus-docs-add-slug) | 安装组件、工具函数、特性或服务器适配器。 |
+| [`add source <name\|url>`](#nimbus-docs-add-source-nameurl) | 把一份内容来源的指南交给你的编码智能体。 |
+| [`init`](#nimbus-docs-init) | 为没有 `nimbus.json` 的项目补写一份。 |
+| [`migrate`](#nimbus-docs-migrate) | 应用包 API 迁移，并列出升级复核项。 |
+| [`outdated`](#nimbus-docs-outdated) | 列出上游有变动的起步文件、组件和包 API 工作。 |
+| [`diff [file]`](#nimbus-docs-diff-file) | 查看（或采纳）某起步文件的上游变更。 |
+| [`check`](#nimbus-docs-check) | 不经构建地检查项目环境、配置与内容。 |
+| [`lint`](#nimbus-docs-lint) | 运行你启用的创作规则。 |
+
 ## `nimbus-docs list`
 
-列出所有可安装的组件、工具函数和特性。
+列出所有可安装的组件、工具函数、特性和内容来源。
 
-<PackageManagers pkg="@cloudflare/nimbus-docs" type="dlx" args="list" />
+<PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="list" />
 
 按类型筛选：
 
-<PackageManagers pkg="@cloudflare/nimbus-docs" type="dlx" args="list --type ui" />
-<PackageManagers pkg="@cloudflare/nimbus-docs" type="dlx" args="list --type lib" />
-<PackageManagers pkg="@cloudflare/nimbus-docs" type="dlx" args="list --type feature" />
+<PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="list --type ui" />
+<PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="list --type lib" />
+<PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="list --type feature" />
+<PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="list --type source" />
 
 不带 slug 运行 `nimbus-docs add` 也会显示同样的列表。
 
@@ -29,7 +42,7 @@ sidebar:
 
 对 `registry:ui` 和 `registry:lib` slug，CLI 解析依赖、把文件复制进你的仓库，并安装所需的 npm 包。
 
-<PackageManagers pkg="@cloudflare/nimbus-docs" type="dlx" args="add badge" />
+<PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="add badge" />
 
 <Steps>
   <Step title="解析依赖">
@@ -43,34 +56,61 @@ sidebar:
   </Step>
 </Steps>
 
-如果组件已安装，`add` 会保留你手上的版本——绝不覆盖你拥有的文件。传 `--overwrite` 才会用注册表版本替换（即升级路径）；改动可用 `git diff` 审查：
+#### 已安装过
 
-<PackageManagers pkg="@cloudflare/nimbus-docs" type="dlx" args="add badge --overwrite" />
+`add` 绝不覆盖你拥有的文件。它补齐缺失的文件，保留与注册表有差异的文件，并把两者都列出来。与注册表副本完全一致的组件会被报告为已是最新。
 
-对 `add` 来说，`--yes` 只是同意依赖安装之类的交互提示，仍会保留既有文件。真想"替换我的文件"时，用 `--overwrite`。
+#### 替换你的副本
 
-安装完成后，组件就住进你的仓库。随便改——不存在会被你改坏的上游 API。每次 `add` 还会向 [`nimbus.json`](/project-structure) 追加一条记录——slug、来源注册表、所出自的注册表发布版本，外加一个内容哈希——让之后的升级能追踪你拥有什么。
+`--overwrite` 用注册表版本替换有差异的文件，并逐个列出。在终端里，它会先询问你是否改过该组件或其依赖。
+
+在没有终端的环境（智能体、CI、管道）里，改过的组件会保留原样，与替换它们所需的命令一起列出，命令以退出码 `1` 结束。`--overwrite --yes` 才会替换它们，并报告其中有多少个带改动。
+
+`add` 通过 `nimbus.json` 里的安装记录识别你的改动。对随起步模板而来的组件，它会与从 GitHub 下载的你的起步模板发布版本比对。若下载被限流，可把 `GIGET_AUTH` 设为一个 GitHub token，或传 `--template-dir <path>` 使用本地检出。两者都没有时，它在终端里询问，否则保留原文件。
+
+先提交，再运行，然后用 `git diff` 审查改动：
+
+<PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="add badge --overwrite" />
+
+对 `add` 来说，`--yes` 只是同意依赖安装之类的交互提示，仍会保留既有文件。真想"替换我的文件"时用 `--overwrite`；只有在你已决定丢弃自己的改动时才用 `--overwrite --yes`。
+
+安装完成后，组件就归你随意修改——不存在会被你改坏的上游 API。每次 `add` 还会在 [`nimbus.json`](/project-structure) 里记录它的 slug、来源注册表、发布版本和内容哈希，让升级能识别你改过什么。
 
 ### 特性
 
 对 `registry:feature` slug，没有文件可复制。配方是一段 Markdown 提示词，智能体阅读它、按你的项目调整后应用。
 
-<PackageManagers pkg="@cloudflare/nimbus-docs" type="dlx" args="add 404-page" />
+<PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="add 404-page" />
 
 如果 CLI 在环境中检测到编码智能体，就把配方打印到 stdout 供其读取；否则会打印一条管道指令，你可以自己运行：
 
-<PackageManagers pkg="@cloudflare/nimbus-docs" type="dlx" args="add 404-page --print | claude" />
-<PackageManagers pkg="@cloudflare/nimbus-docs" type="dlx" args="add 404-page --print | codex" />
+<PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="add 404-page --print | claude" />
+<PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="add 404-page --print | codex" />
 
 用 `--print` 跳过检测，强制输出 Markdown。
 
+#### 来自 URL 的配方
+
+`add <url>` 以同样的方式把任意 https URL 上的 Markdown 配方交给你的智能体。它不出自 Nimbus 注册表：在你的智能体照做之前，先自己读一遍。
+
+配方上方有一条注记，告诉你的智能体它来自哪里（包括重定向最终落在的主机）与所返回内容的摘要，并要求它在改动 CI、部署配置、密钥、环境文件、git 钩子或 package 脚本之前先征求你的同意。
+
+[社区配方展示](/community-recipes/showcase)收录了其他人维护的配方。
+
+<PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="add https://raw.githubusercontent.com/someone/mcp-chat/main/RECIPE.md" />
+
+`add source <url>` 是另一条命令：它把某个提供商的文档添加为[内容来源](/content-sources)。
+
 ### 服务器适配器
 
-对 `adapter-cloudflare`、`adapter-vercel`、`adapter-netlify` 和 `adapter-node`，CLI 安装对应的 Astro 适配器，并重写 `astro.config` 中被标记的 `output` 块。若现有适配器不同或 `output` 不是字面量，它会拒绝替换。
+为你部署的主机安装对应适配器：`adapter-cloudflare`、`adapter-netlify`、`adapter-node` 或 `adapter-vercel`。CLI 安装对应的 Astro 适配器，并重写 `astro.config` 中被标记的 `output` 块。若现有适配器不同或 `output` 不是字面量，它会拒绝替换。
 
-<PackageManagers pkg="@cloudflare/nimbus-docs" type="dlx" args="add adapter-cloudflare" />
+<PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="add adapter-cloudflare" />
 
-当 Nimbus 配置没有显式渲染策略时，`adapter-cloudflare` 会加入按请求渲染。已有策略原样保留；import 进来或语义含糊的配置不会贸然重写，而是转为编码智能体交接。命令在 `wrangler.jsonc` 不存在时创建一个兼容服务器输出的版本，或替换未被改动的 Nimbus 静态配置；自定义 JSONC 以及 JSON/TOML 等其他格式配置一概不动。
+`adapter-cloudflare` 还会做两件事：
+
+- **渲染策略。** Nimbus 配置没有渲染策略时，它会加入按请求渲染。已有策略原样保留；import 进来或语义含糊的配置不会贸然重写，而是转为编码智能体交接。
+- **`wrangler.jsonc`。** 不存在时写一份兼容服务器输出的版本；Nimbus 提供的静态版未被改动时则替换之。被定制过的 `wrangler.jsonc`，以及 JSON 或 TOML 配置，一概不动。
 
 适配器装完后，配置大致如下：
 
@@ -87,19 +127,35 @@ export default defineConfig({
 });
 ```
 
-当命令运行在被识别出的编码智能体内时，它会产出一份带版本号的配方，让智能体安全地调整项目自有或拆分式的配置。在普通终端里，用 `--print` 显式索取该配方：
+在编码智能体里运行适配器命令，得到的编辑与在 shell 里相同。
 
-<PackageManagers pkg="@cloudflare/nimbus-docs" type="dlx" args="add adapter-cloudflare --print | claude" />
+有些时候 `adapter-cloudflare` 无法安全地编辑配置：没有被标记的 `output` 块、`output` 不是字面量、配置是 CommonJS 或符号链接、写入失败，或 Nimbus 配置是 import 进来的。此时它会说明原因，打印一份配方交给你的智能体收尾，并以退出码 `0` 结束。`--print` 不做任何改动、只打印那份配方：
 
-完成后务必跑一次项目生产构建。按集合覆盖构建/请求渲染的方式参见[渲染策略](/configuration#渲染策略)。
+<PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="add adapter-cloudflare --print | claude" />
+
+完成后务必跑一次项目生产构建。按集合覆盖构建/请求渲染的方式参见[渲染策略](/reference/rendering)。
 
 等价的长形式是 `nimbus-docs add server-output --adapter <cloudflare|vercel|netlify|node>`。
+
+## `nimbus-docs add source <name|url>`
+
+添加一个内容来源：站点的一部分构建自另一个 git 仓库、一个 Notion 数据库或任意提供商。参见[来自其他来源的内容](/content-sources/git)。
+
+<PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="add source github --print | claude" />
+
+| 名称 | 来源 |
+|---|---|
+| `git`、`github`、`gitlab`、`bitbucket` | 另一个 git 仓库。这些别名打印同一份指南，并填入对应主机自己的取值。 |
+| `notion` | 一个 Notion 数据库。智能体安装 `@notionhq/client` 与 `notion-to-md`，并写出 `src/loaders/notion.ts`。 |
+| URL | 某个提供商的文档：一份从该 URL 开始、教你写其 loader 的指南。 |
+
+单独运行 `add source` 会列出它们。与特性一样，指南交给你的编码智能体，来源所需的代码也由智能体编写；`add source` 本身不写任何文件。只给来源名（如 `add notion`）会被指向 `add source notion`。
 
 ## `nimbus-docs init`
 
 为没有 [`nimbus.json`](/project-structure) 的项目补写一份——可能是在这条记录诞生前脚手架生成的仓库、正在接入 Nimbus 的既有 Astro 站点，或者记录被删了。新脚手架的项目自带一份，所以 `init` 服务于其余所有情形。
 
-<PackageManagers pkg="@cloudflare/nimbus-docs" type="dlx" args="init" />
+<PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="init" />
 
 它会扫描已安装的组件，逐个与注册表比对，写出能恢复的信息——只做标记，绝不瞎猜：
 
@@ -109,18 +165,12 @@ export default defineConfig({
 
 起步模板版本、`templates-v*` 标签和上次已复核的 Nimbus 版本无法仅凭仓库恢复，因此留空（并标记为 `reconstructed`）。用 `migrate --from <version>` 确立升级区间。
 
-<PackageManagers pkg="@cloudflare/nimbus-docs" type="dlx" args="init --root packages/docs" comment="扫描嵌套的包（monorepo）" />
-<PackageManagers pkg="@cloudflare/nimbus-docs" type="dlx" args="init --force" comment="重建既有记录" />
+<PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="init --root packages/docs" comment="扫描嵌套的包（monorepo）" />
+<PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="init --force" comment="重建既有记录" />
 
 ## 保持最新
 
-包管理器负责更新 Nimbus 本身；Nimbus 负责更新已知的 API 用法并审查复制来的代码：
-
-```sh
-pnpm up @cloudflare/nimbus-docs --latest
-pnpm exec nimbus-docs migrate
-pnpm exec nimbus-docs outdated
-```
+这些命令让站点保持最新。[升级 Nimbus 站点](/publish/upgrading)给出了它们的先后顺序。
 
 ### `nimbus-docs migrate`
 
@@ -129,55 +179,99 @@ pnpm exec nimbus-docs outdated
 没有已复核基线的既有项目，必须提供上次完整执行迁移时对应的 Nimbus 版本：
 
 ```sh
-pnpm exec nimbus-docs migrate --from PREVIOUS_VERSION
+pnpm nimbus-docs migrate --from PREVIOUS_VERSION
 ```
 
-`--dry-run` 或 `--diff` 输出只读计划，`--yes --json` 供智能体安全地循环应用，`--print` 产出一份自包含的 Markdown 交接文档。自动推算的 Astro `srcDir` 也可以用 `--src-dir <relative-dir>` 显式指定。
+| 标志 | 作用 |
+|---|---|
+| `--dry-run`、`--diff` | 展示计划，不改任何文件。 |
+| `--yes --json` | 应用并以 JSON 报告，供智能体使用。 |
+| `--print` | 把剩余工作打印成一份完整的 Markdown 交接文档。 |
+| `--src-dir <relative-dir>` | 配置自动推算 `srcDir` 时，用它显式指定 Astro 的 `srcDir`。 |
 
-Nimbus 只在认得出源码、且能证明改动安全时才应用编辑。被定制或语义含糊的代码保持原样，以审查任务的形式返回。`migrate --print` 会把任务输出给任何智能体或工作流；Nimbus 自己不会去启动一个智能体。
+输出包括所选版本区间、需要复核的项、计划的 diff、阻塞项和错误。报告的扫描边界之外的文件不会被声称为已检查。
 
-迁移输出包括所选版本区间、需要复核的项、计划的 diff、阻塞项和错误。报告的扫描边界之外的文件不会被声称为已检查。
-
-标记为可选的升级条目排在 `migrate` 中必做项之后，在 `outdated` 里则以 Package API 参考注记的形式出现。它们描述的改进任何既有站点都可以跳过，不影响构建和输出，因此绝不会卡住构建。准备就绪后运行 `migrate --yes` 把它们登记为已复核。
+可选升级条目排在必做项之后。它们绝不会卡住构建，但每条都要读一读：有些描述的是发布版本自己会做的变更，比如新发布的文件。`migrate --yes` 把它们登记为已复核。
 
 完成所有报告的工作后，显式确认，并推进提交在案的已复核基线：
 
 ```sh
-pnpm exec nimbus-docs migrate --from PREVIOUS_VERSION --yes
+pnpm nimbus-docs migrate --from PREVIOUS_VERSION --yes
 ```
 
-只有项目没有在案基线时才需要重复 `--from`。干净的交互式重跑会先询问再记录已复核版本；智能体用 `--yes` 给出该确认。只要还有检测得到的迁移未完成，Nimbus 就绝不会记录完成状态。随后运行 `outdated` 审查用户自有的起步文件与注册表代码，再依次跑 `nimbus-docs check`、`astro check` 和生产构建。`migrate` 的输出本身就是按版本筛选好的升级指南。
+只有项目没有在案基线时才需要传 `--from`。在终端里，`migrate` 记录已复核版本到 `nimbus.json` 之前会先询问；没有终端时，只有带 `--yes` 才会记录。只要还有迁移未完成，它绝不会记录。
+
+待处理的必做复核项也会拦住 `astro dev`。用 `astro dev --background` 时，服务器只会报告自己退出了，跑一次 `nimbus-docs check` 就能看到卡住的是哪条复核。
+
+接下来运行 `outdated`，再依次跑 `nimbus-docs check`、`astro check` 和生产构建。
 
 ### `nimbus-docs outdated`
 
 只读的"我是不是落后了"总览，覆盖包 API、起步文件和注册表组件：
 
-<PackageManagers pkg="@cloudflare/nimbus-docs" type="dlx" args="outdated" />
+<PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="outdated" />
 
-- **Package APIs**——待处理的源码迁移和按版本筛选的复核项，指向 `migrate`。
-- **注册表组件**——把记录的内容哈希与当前注册表比对，并归类本地留存的文件状态。注册表更新始终保持仅复核模式，因为覆盖也会波及依赖。
-- **起步文件**——把脚手架生成的文件与上游 `templates-v*` 标签比对，包括新增和删除。这些文件来自一个从未进入你 git 历史的标签，普通的 `git diff` 看不到这种差异。内容文件默认隐藏（`--all` 可包含）。
+- **Package APIs**——待处理的迁移和复核项，由 `migrate` 处理。npm 上有更新的 Nimbus 发布版本时它也会提示。`src/content.config.*` 明确未使用 `apiCollection` 时，与 API 参考页相关的复核会被跳过。
+- **注册表组件**——上游有变动的组件，以及低于组件所需的 npm 依赖，附更新命令。更新始终保持仅复核模式，因为覆盖也会波及依赖。
+- **起步文件**——你的 `src/` 文件、`AGENT.md`、`CLAUDE.md` 和 `tsconfig.json`，与上游 `templates-v*` 标签比对。`git diff` 看不到这种差异，因为这个标签从未进入你的历史。内容文件默认隐藏（传 `--all` 才包含）。每个站点都会重写的文件，如 `package.json`、`wrangler.jsonc` 和 `nimbus.json`，不参与比对。
 
-传 `--json` 可获得确定性的、智能体可读的结果。`nimbus.json` 溯源信息不完整的项目仍会得到包 API 结果，外加一个明确的部分覆盖结果。
+`--json` 给出智能体可读的结果。`summary.packageApis` 统计全部迁移与复核项，`summary.requiredPackageApis` 统计其中的必做项。`starter-needs-newer-package` 警告表示新版起步模板需要比你已有的更新的包，并且会阻止 `diff --apply`。`nimbus.json` 溯源信息不完整时，你仍会得到包 API 结果，但会标记为部分覆盖。
 
 ### `nimbus-docs diff [file]`
 
 起步文件的只读详情——你改了什么，上游改了什么：
 
-<PackageManagers pkg="@cloudflare/nimbus-docs" type="dlx" args="diff" comment="所有有改动的起步文件" />
-<PackageManagers pkg="@cloudflare/nimbus-docs" type="dlx" args="diff src/components/ui/aside/Aside.astro" comment="单个文件" />
+<PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="diff" comment="所有有改动的起步文件" />
+<PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="diff src/components/ui/aside/Aside.astro" comment="单个文件" />
 
-每个文件必属其一：**可干净拉取**（上游改了，你没改）、**上游新增/删除**、**需手工合并**（双方都改了）或**你有本地改动**（你改了，上游没改）。对于干净的更新、新增和删除，可以让 CLI 应用单个已复核的变更：
+| 状态 | 含义 |
+|---|---|
+| clean to pull | 上游改了，你没改。 |
+| added or removed upstream | 该文件是上游新增的，或已被删除。 |
+| hand-merge | 双方都改了。 |
+| your changes | 你改了，上游没改。无可拉取。 |
 
-<PackageManagers pkg="@cloudflare/nimbus-docs" type="dlx" args="diff src/components/ui/aside/Aside.astro --apply" />
+对于干净的更新、新增或删除，可以让 CLI 替你应用单个文件的变更：
 
-`--apply` 是显式且逐文件的操作，拒绝符号链接和路径逃逸，写入前会重新校验文件仍与干净原像一致（或确实不存在）——它从不做合并。事后用 `git diff` 审查。传 `--to <templates-vX.Y.Z>` 指定目标标签，或 `--template-dir <path>` 离线对比本地检出。
+<PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="diff src/components/ui/aside/Aside.astro --apply" />
+
+`--apply` 一次只处理一个文件，从不做合并：写入前会重新校验文件仍未被改动。它会把标签记录进 `nimbus.json`（`templatesTagByFile`），之后的 diff 就从这里起步。事后用 `git diff` 审查。起步路由文件按你站点的渲染模式比对，因此被 `check --fix` 更新过的路由不会显示为你的改动。
+
+`--to <templates-vX.Y.Z>` 与指定标签比对，`--template-dir <path>` 与本地检出比对。
+
+## `nimbus-docs check`
+
+一次免构建的预检。它检查环境、项目结构、待处理的迁移、创作规则和类型，然后报告站点能否构建：
+
+```sh
+pnpm nimbus-docs check
+```
+
+传 `--env`、`--structure`、`--migrations`、`--lint` 或 `--types` 只运行对应类别。`--fix` 应用它能安全完成的修复，任何需要补充取值或安装依赖的修复都会先询问。没有终端时跳过提问，只有带 `--yes` 才安装。`--quiet` 只报错误。
+
+`check` 会报告 Nimbus 管理的每一路由文件中与 [`rendering`](/reference/rendering) 模式不一致的项（`nimbus/route-file-mode`）。没有 `rendering` 时，即逐个预构建。`--fix` 更新文件并列出它写过的每个文件。对无法完整编辑的路由，它完成能做的部分并列出剩余项。
+
+`--types` 用你自己的 TypeScript 对 `.ts` 和 `.tsx` 文件做类型检查。它不读 `.astro` 文件——那些交给 `astro check`。
+
+`check` 在仍有 `error` 级别发现时以 `1` 退出，否则为 `0`。警告、信息级发现和未能运行的检查都不会改变退出码。
+
+传 `--json` 可获得智能体可读的输出。`status` 为 `passed`、`failed` 或 `partial`（部分检查未能运行），`readiness` 为 `buildable`、`blocked` 或 `unknown`。每个发现属于三种严重级别之一：
+
+| 严重级别 | 含义 |
+|---|---|
+| `error` | 必须修复。计入 `summary.errors` 并把退出码置为 `1`。 |
+| `warn` | 提示性质，如占位用的 `site` URL。计入 `summary.warnings`。 |
+| `info` | 纯信息，如来自 `migrate` 的可选升级条目。不计入汇总。 |
+
+未能运行的检查以 `notes` 的形式挂在对应作用域下，而不是作为发现列出，并附跳过原因。在终端里，带 notes 的作用域显示为 `◐ ok, partly checked`。
+
+`check` 只有在此前的 `astro build` 留下了 `.nimbus/routes.json` 时才检查链接；没有它，链接检查是一条 note 而非错误。想让 CI 以链接为门槛，先跑 `astro build` 再跑 `nimbus-docs lint`；参见[检查链接](/writing/linting#检查链接)。
 
 ## `nimbus-docs lint`
 
-遍历 `src/content/`，运行你启用的每条创作规则，输出诊断信息，只要还有 `error` 级别的发现就以非零码退出。构建永远不会被 lint 拦截——没过 lint 的草稿在 `astro dev` 下照常渲染。
+在 `src/content/` 以及从别处加载的集合（如[内容来源](/content-sources/git)）上运行你启用的创作规则。只要还有 `error` 级别的发现就以非零码退出。构建永远不会被 lint 拦截。
 
-<PackageManagers pkg="@cloudflare/nimbus-docs" type="dlx" args="lint" />
+<PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="lint" />
 
 可用标志——与 `lint` 搭配：
 
@@ -188,9 +282,13 @@ pnpm exec nimbus-docs migrate --from PREVIOUS_VERSION --yes
 | `--fix` | 原位应用自动修复 |
 | `--quiet` | 只报错误，隐藏警告 |
 
-严重级别覆盖写在集成配置里（`nimbus(config, { rules })`）；文件内禁用（`nimbusDisableRules` frontmatter、行内注释）则无需任何配置即可生效。
+规则写在集成配置里（`nimbus(config, { rules })`），`astro build`、`astro dev` 或 `astro sync` 会把它们写入 `.nimbus/lint.json`。没有这个文件时，`lint` 以 `1` 退出并要求先构建——除非 `--rule` 指定了单条规则。若规则此后又变过，它会要求你运行 `astro sync`。
+
+`nimbusDisableRules` frontmatter 和行内注释可以在单个文件里关掉规则，无需任何配置。
+
+`nimbus/internal-link` 和 `nimbus/redirected-link` 需要先跑 `astro build`。没有构建写出的路由清单时，lint 会对 `.nimbus/routes.json` 报一个错误并以 `1` 退出。
 
 ## 帮助与版本
 
-<PackageManagers pkg="@cloudflare/nimbus-docs" type="dlx" args="--help" />
-<PackageManagers pkg="@cloudflare/nimbus-docs" type="dlx" args="--version" />
+<PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="--help" />
+<PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="--version" />

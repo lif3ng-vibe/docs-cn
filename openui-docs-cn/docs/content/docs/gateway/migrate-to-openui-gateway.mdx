@@ -1,0 +1,74 @@
+---
+title: 迁移到 OpenUI Gateway
+description: 以最小的改动将现有 OpenAI 兼容应用迁移到 Gateway。
+---
+
+只需修改 API 密钥、base URL 和模型标识符，就能把现有的 OpenAI Chat Completions 集成迁移到 OpenUI Gateway。原有的消息、流式传输和函数工具工作流都可以保持不变。
+
+已经在 Gateway 上使用 `https://api.thesys.dev/v1/embed`？参见[从 /v1/embed 迁移](#从-v1embed-迁移)。
+
+## 开始之前
+
+- 在 [Thesys Console](https://console.thesys.dev/keys) 中创建推理 API 密钥。
+- 从[模型](/docs/gateway/models)中选择一个受支持的模型。
+- 决定使用托管推理，还是[自带提供商密钥（BYOK）](/docs/gateway/byok)。
+
+## 更新客户端
+
+替换 OpenAI API 密钥并添加 Gateway 的 base URL：
+
+```diff title="lib/gateway.ts"
+import OpenAI from "openai";
+
+export const client = new OpenAI({
+-  apiKey: process.env.OPENAI_API_KEY,
++  apiKey: process.env.THESYS_API_KEY,
++  baseURL: "https://api.thesys.dev/v1",
+});
+```
+
+推理 API 密钥应保存在服务端。凭证要求参见[身份验证](/docs/gateway/authentication)。
+
+## 更新模型标识符
+
+Gateway 模型标识符使用 `{provider}/{model}` 格式。在现有请求使用的模型前加上提供商前缀：
+
+```ts
+// Before
+model: "gpt-5";
+
+// After
+model: "openai/gpt-5";
+```
+
+Chat Completions 的请求和响应结构仍与 OpenAI API 兼容。现有的消息历史、流式处理逻辑和函数工具循环都无需重写。
+
+## 添加生成式 UI
+
+完成客户端迁移后，现有的模型流量就会经由 Gateway 转发。要生成界面，需添加 OpenUI 系统提示词，并把响应流接到渲染器上。
+
+按照[生成式 UI 快速开始](/docs/gateway/generate-openui-lang)配置组件库，生成你的第一个界面。
+
+## 从 /v1/embed 迁移
+
+`https://api.thesys.dev/v1/embed` 已弃用。如果你的客户端仍在使用它，请将 base URL 改为 `https://api.thesys.dev/v1`：
+
+```diff title="lib/gateway.ts"
+export const gateway = new OpenAI({
+  apiKey: process.env.THESYS_API_KEY,
+-  baseURL: "https://api.thesys.dev/v1/embed",
++  baseURL: "https://api.thesys.dev/v1",
+});
+```
+
+两个 base URL 下的请求、响应、模型和计费完全相同。改用 `/v1` 后，同一个客户端还能访问 [Conversations API](/docs/gateway/api/conversations)，原先为会话功能单独保留第二个客户端的应用现在只需一个即可。
+
+如果不通过 SDK 直接调用端点，请将 `/v1/embed/...` 路径替换为 `/v1/chat/completions`、`/v1/responses` 和 `/v1/models`。
+
+## 验证迁移结果
+
+- 确认请求使用 `THESYS_API_KEY` 完成身份验证。
+- 确认所选模型使用 `{provider}/{model}` 标识符。
+- 验证流式响应仍能增量到达应用。
+- 运行一个现有的函数工具流程，确认工具调用行为不变。
+- 如果启用了生成式 UI，确认生成的界面渲染正常。

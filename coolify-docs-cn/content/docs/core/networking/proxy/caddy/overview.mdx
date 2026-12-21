@@ -34,6 +34,30 @@ Coolify 可以生成普通的 Caddy 路由和自动 HTTPS 设置。高级 Caddy 
 
 代理会从其动态目录导入 `*.caddy` 文件。Coolify 生成的文件（如 `Caddyfile`、`coolify.caddy` 和默认请求处理器）在面板中显示为只读。
 
+每次代理启动时，Coolify 都会重新写入 `Caddyfile`。请勿手动编辑该文件。当 Caddy 拒绝你在面板中保存的某个动态文件时，Coolify 会保留该文件的上一个版本。
+
+---
+
+## 全局选项与访问日志
+
+Caddy 只从 Caddyfile 的第一个块读取[全局选项（global options）](https://caddyserver.com/docs/caddyfile/options)。动态文件会在其他块之后导入，因此无法把全局选项放进动态文件。请改为把它们作为代理容器的标签添加：
+
+1. 在服务器上，打开 `Proxy` > `Configuration`。
+2. 把全局选项作为 `caddy.*` 标签添加到 `caddy` 服务。每个标签对应一个选项。嵌套选项用点号表示：
+
+   ```yaml
+   labels:
+     - coolify.managed=true
+     - coolify.proxy=true
+     - caddy.email=admin@example.com
+     - caddy.log.output=stdout
+     - caddy.log.format=console
+   ```
+
+3. 重启代理。
+
+全局 `log` 选项用于配置 Caddy 的日志，但不会开启访问日志。要记录某个资源的请求，请在该资源的站点中添加 `log` 指令，并在资源上加一个标签，例如 `caddy_0.log.output=stdout`。然后重新部署该资源。
+
 <Callout type="warning" title="Caddy 与 Traefik 的配置不可互换">
 切换代理会替换代理类型和默认配置。请用 Caddy 语法重建自定义路由，并重新部署资源，让它们的 Caddy 标签生效。
 </Callout>

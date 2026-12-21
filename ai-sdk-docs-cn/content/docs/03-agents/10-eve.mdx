@@ -1,0 +1,102 @@
+---
+title: eve
+description: 使用 eve（一个基于 AI SDK 构建、面向持久化长时间运行工作的开源智能体框架）构建生产级 AI 智能体。
+---
+
+# eve
+
+[eve](https://eve.dev) 是一个面向持久化、长时间运行工作的开源智能体（agent）框架。
+借助内置的渠道（channel）、持久化运行、审批与测试能力，你可以构建、治理并持续演进
+可规模化扩展的企业级智能体。
+
+eve 构建于 AI SDK 之上：
+
+- `defineTool` 与 [`tool()`](/docs/ai-sdk-core/tools-and-tool-calling) 使用相同的结构：
+  一个 `description`、一个 `inputSchema`（Zod、任意 Standard Schema 或 JSON Schema 对象），
+  以及一个 `execute` 函数。
+- `defineAgent` 接受 [AI Gateway](https://vercel.com/ai-gateway) 的模型 ID
+  （例如 `openai/gpt-6-luna-fast`），也可以接受来自[提供商包](/providers)的任意
+  AI SDK `LanguageModel`。
+- 诸如 `reasoning` 之类的选项会映射到 AI SDK 的模型设置。
+- [Chat SDK](/docs/agents/chat-platforms) 渠道可以把任意 Chat SDK 适配器接入你的智能体。
+
+## 为生产环境而构建
+
+- **渠道**（Channels）——支持跨 Slack、Teams、iMessage、WhatsApp 和 Web 的多人与单人聊天。渠道是一种框架原语。
+- **持久化运行**（durable runs）——每一步都会设置检查点。即使面对崩溃、重启乃至长达数天的等待，运行也能存活。还支持以 cron 定时任务运行。
+- **智能体式或确定性**——完全智能体式的循环、确定性的工作流，或二者兼有的同一次运行，由你按任务选择。
+- **人机协作**（human in the loop）——暂停以等待审批，审批到达后持久化地恢复运行。
+- **任意提供商**——修改一行代码即可更换模型，并内置提供商回退（fallback）。还可以把不同的模型路由到不同的任务。
+- **每用户能力**（per-user capabilities）——技能、日程、记忆和工具在运行时按用户逐个解析。
+- **MCP、OpenAPI 与子智能体**——通过 MCP 和 OpenAPI 连接各类服务，或把任务委托给职责单一的子智能体（subagent）。凭证始终保留在运行时中。
+- **测试**——在每次变更前后测试智能体的行为。
+
+## 快速上手
+
+创建一个新的智能体项目：
+
+```bash
+npx eve@latest init my-agent
+```
+
+这会创建 `my-agent` 目录、安装依赖、初始化 Git，并启动交互式终端 UI。要向现有项目
+添加智能体，请传入一个路径：
+
+```bash
+cd myapp
+npx eve@latest init .
+```
+
+<Note>
+  与 `ai` 包一样，`eve` 也打包了完整的文档，编码智能体（coding agent）可以在本地从
+  `node_modules/eve/docs` 读取。要让 AI SDK 采用相同的工作流，请参阅
+  [编码智能体](/docs/getting-started/coding-agents)。
+</Note>
+
+## 一个最小示例
+
+eve 智能体位于一个 `agent/` 目录中。请替换 `agent/instructions.md` 中的系统提示词（prompt）：
+
+```md filename="agent/instructions.md"
+You are a concise weather demo assistant. Tell users that the weather data is mocked.
+```
+
+在 `agent/tools/get_weather.ts` 处添加一个工具。文件名就是模型看到的工具名称：
+
+```ts filename="agent/tools/get_weather.ts"
+import { defineTool } from 'eve/tools';
+import { z } from 'zod';
+
+export default defineTool({
+  description: 'Return mock weather data for a city.',
+  inputSchema: z.object({ city: z.string().min(1) }),
+  async execute({ city }) {
+    return { city, condition: 'Sunny', temperatureF: 72 };
+  },
+});
+```
+
+在 `agent/agent.ts` 中选择模型：
+
+```ts filename="agent/agent.ts"
+import { defineAgent } from 'eve';
+
+export default defineAgent({
+  model: 'openai/gpt-6-luna-fast',
+  reasoning: 'high',
+});
+```
+
+## 何时选择 eve
+
+AI SDK 为你提供原语，而 eve 是围绕这些原语的生产级框架。
+
+- 当你想要一个完整的生产级智能体——跨渠道、日程与审批的持久化长时间运行工作——而不必自己组装这些组件时，请使用 eve。
+- 当你想在应用内部组装自己的“模型 + 工具”循环时，请使用 [`ToolLoopAgent`](/docs/agents/building-agents)。
+- 当你需要具备显式工作流步骤、可持久化恢复的执行时，请使用 `@ai-sdk/workflow` 提供的 [`WorkflowAgent`](/docs/agents/workflow-agent)。
+- 当你要把智能体接入聊天平台时，请使用 [Chat SDK](/docs/agents/chat-platforms)。
+
+## 下一步
+
+- [eve 文档](https://eve.dev/docs)——完整的项目布局与指南
+- [GitHub 上的 eve](https://github.com/vercel/eve)——源代码与讨论区

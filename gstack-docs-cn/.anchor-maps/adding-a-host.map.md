@@ -17,6 +17,6 @@
 ### 3. Add to .gitignore and the render table | ### 3. 加进 .gitignore 与渲染表 | 3-加进-gitignore-与渲染表
 ### 4. Generate and verify | ### 4. 生成并验证 | 4-生成并验证
 ### 5. Run tests | ### 5. 跑测试 | 5-跑测试
-### 6. Update README.md and docs/hosts.md | ### 6. 更新 README.md 与 docs/hosts.md | 6-更新-readmemd-与-docshostsmd
+### 6. Update docs/hosts.md | ### 6. 更新 docs/hosts.md | 6-更新-docshostsmd
 ## Config field reference | ## 配置字段参考 | 配置字段参考
 ## Validation | ## 校验 | 校验

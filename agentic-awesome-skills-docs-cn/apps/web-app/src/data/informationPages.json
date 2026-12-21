@@ -1,0 +1,563 @@
+[
+  {
+    "path": "/teams/",
+    "title": "面向团队",
+    "description": "用一次小型试点、可审阅的选择与清晰的采用边界，评估可复用的智能体技能。",
+    "intro": "给你的团队一个共同的起点。",
+    "lede": "为你已在用的编码智能体准备可复用的 playbook。从一个工作流开始，检视指令，让团队始终掌控。",
+    "sections": [
+      {
+        "title": "选一个实用的首个工作流",
+        "body": "探索聚焦的技能包：构建 Web 应用、安全审阅、软件测试或自动化重复劳动。技能包只是起点：采用之前先检视其中的技能与要求。",
+        "links": [
+          {
+            "label": "比较领域技能包",
+            "href": "/plugins/"
+          },
+          {
+            "label": "浏览单个技能",
+            "href": "/core/"
+          }
+        ]
+      },
+      {
+        "title": "跑一次小型试点",
+        "body": "在一个非敏感项目里挑一个任务。阅读相关 SKILL.md 文件，检查外部工具与凭据，按你所用智能体的指南操作。审阅拟议动作，并用你自己的验收标准判断结果。",
+        "links": [
+          {
+            "label": "快速上手",
+            "href": "/docs/getting-started/"
+          },
+          {
+            "label": "智能体配置指南",
+            "href": "/docs/"
+          }
+        ]
+      },
+      {
+        "title": "分享一份可审阅的选择",
+        "body": "用目录候选清单比较技能，并把确切 ID 分享给同事。分享链接只包含目录版本与 ID；它不是私密链接，也不是旧技能内容的快照。项目细节不要放进 URL。",
+        "links": [
+          {
+            "label": "建立候选清单",
+            "href": "/core/"
+          }
+        ]
+      },
+      {
+        "title": "让采用可复现",
+        "body": "把确切的技能 ID 与目录版本记录进团队工作流。使用 AAS Core 时，由你的智能体选择技能；校验环节检查清单与目录，规划环节产出可审阅的产物。Workbench 在浏览器内存中检视导入的产物。",
+        "links": [
+          {
+            "label": "Core 工作流与边界",
+            "href": "/docs/aas-core/"
+          },
+          {
+            "label": "在 Workbench 中审阅",
+            "href": "/workbench/"
+          }
+        ]
+      },
+      {
+        "title": "扩大使用前要检查什么",
+        "body": "审阅每个技能的来源、许可、声明的风险、限制与所需服务。AAS 是社区维护的开源项目；不提供服务等级协议、合规认证或智能体效果保证。模型提供商与可选服务各有自己的条款与费用。",
+        "links": [
+          {
+            "label": "信任与透明",
+            "href": "/trust/"
+          },
+          {
+            "label": "向社区提问",
+            "href": "https://github.com/sickn33/agentic-awesome-skills/discussions/new?category=q-a"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "path": "/trust/",
+    "title": "信任与透明",
+    "description": "了解 AAS 的来源、许可、浏览器数据与分析。审阅技能安全边界、第三方服务，以及私下报告安全问题的途径。",
+    "intro": "清楚你在采用什么。",
+    "lede": "AAS 是一个独立、社区共建的项目。检视来源，自行判断每个技能是否适合你的环境。",
+    "sections": [
+      {
+        "title": "来源与评审",
+        "body": "GitHub 仓库是权威来源。技能详情在可用时展示已记录的来源、要求与声明的风险。元数据与 schema 校验是有用的检查；它们不能证明安全、合规或适配你的项目。使用前请审阅指令与附带文件。",
+        "links": [
+          {
+            "label": "来源仓库",
+            "href": "https://github.com/sickn33/agentic-awesome-skills"
+          },
+          {
+            "label": "贡献标准",
+            "href": "https://github.com/sickn33/agentic-awesome-skills/blob/main/CONTRIBUTING.md"
+          }
+        ]
+      },
+      {
+        "title": "许可与署名",
+        "body": "原创代码与工具采用 MIT。原创文档及其他非代码文字内容采用 CC BY 4.0，除非上游有更具体的声明。导入的技能可能带有额外的许可与署名要求。再分发或商用前请检查相关文件。",
+        "links": [
+          {
+            "label": "代码许可",
+            "href": "https://github.com/sickn33/agentic-awesome-skills/blob/main/LICENSE"
+          },
+          {
+            "label": "内容许可",
+            "href": "https://github.com/sickn33/agentic-awesome-skills/blob/main/LICENSE-CONTENT"
+          },
+          {
+            "label": "来源与署名",
+            "href": "https://github.com/sickn33/agentic-awesome-skills/blob/main/docs/sources/sources.md"
+          }
+        ]
+      },
+      {
+        "title": "浏览器数据与分析",
+        "body": "已保存的技能与候选清单保存在本浏览器的本地存储中。Workbench 的导入只驻留内存。分享链接包含所选 ID 与目录版本，任何拿到链接的人都能读取。在线目录使用 Vercel Web Analytics 统计聚合访问量；AAS 会从分析 URL 中移除查询串与片段。目录还会向 Supabase 请求公开的聚合技能保存计数。",
+        "links": [
+          {
+            "label": "隐私政策",
+            "href": "https://github.com/sickn33/agentic-awesome-skills/blob/main/PRIVACY.md"
+          },
+          {
+            "label": "Vercel 分析隐私",
+            "href": "https://vercel.com/docs/analytics/privacy-policy"
+          }
+        ]
+      },
+      {
+        "title": "本地工具与第三方",
+        "body": "纯技能插件是本地指令包，不会自行收集遥测。AAS Core 的本地目录发现是只读且可离线的。你的智能体客户端、模型提供商以及你启用的任何服务，都按其各自政策处理数据。技能里提到某个服务，并不代表获得访问授权，也不包含其费用。",
+        "links": [
+          {
+            "label": "Core 参考",
+            "href": "/docs/aas-core/"
+          },
+          {
+            "label": "使用条款",
+            "href": "https://github.com/sickn33/agentic-awesome-skills/blob/main/TERMS.md"
+          }
+        ]
+      },
+      {
+        "title": "报告问题",
+        "body": "可复现的 bug 用 GitHub issues，支持求助用 Discussions。敏感漏洞报告请走私密安全上报渠道；公开帖子里不要包含凭据或私有项目信息。",
+        "links": [
+          {
+            "label": "报告 bug",
+            "href": "https://github.com/sickn33/agentic-awesome-skills/issues/new/choose"
+          },
+          {
+            "label": "私密安全报告",
+            "href": "https://github.com/sickn33/agentic-awesome-skills/security/advisories/new"
+          },
+          {
+            "label": "安全政策",
+            "href": "https://github.com/sickn33/agentic-awesome-skills/blob/main/SECURITY.md"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "path": "/plugins/aas-core/",
+    "title": "面向 Codex 与 ChatGPT 的 AAS Core",
+    "description": "使用官方 AAS Core 插件（Codex 与 ChatGPT）检索智能体技能、比较指令，并在安装任何文件之前检查你的选择。",
+    "intro": "找到并比较智能体技能",
+    "lede": "官方 AAS Core 插件让 Codex 与 ChatGPT 无需本地配置即可检索 Agentic Awesome Skills。这个只读的免费预览由 Niccolò Lucioli 发布。",
+    "action": {
+      "label": "为 Codex 与 ChatGPT 安装 AAS Core",
+      "href": "https://chatgpt.com/plugins/plugin_asdk_app_6ae34d602f74819183e75f3190913fd3"
+    },
+    "sections": [
+      {
+        "title": "在对话里试试",
+        "body": "安装插件后，让你的智能体使用 AAS Core。可以问：「找两个用于测试 React 表单的技能，比较它们的安装步骤，并给我技能 ID 和源文件。」技能由你的智能体选择，Core 只校验选择，不给结果排序。",
+        "links": [
+          {
+            "label": "浏览目录",
+            "href": "/core/"
+          },
+          {
+            "label": "阅读 Core 指南",
+            "href": "/docs/aas-core/"
+          }
+        ]
+      },
+      {
+        "title": "插件能访问什么",
+        "body": "远程 MCP 服务读取公开的目录文件，并检查你的客户端发送的数据。它无法读取你的本地文件、运行脚本或安装技能。安装任何文件之前，请先审阅指令、要求与许可。",
+        "links": [
+          {
+            "label": "安装选定的技能",
+            "href": "/docs/getting-started/"
+          },
+          {
+            "label": "信任与透明",
+            "href": "/trust/"
+          }
+        ]
+      },
+      {
+        "title": "目录访问与限制",
+        "body": "任何技能 ID 都可以检索；只有经过评审的技能包会通过插件暴露其文件，其余条目仅可发现。要访问完整目录，请用通用 MCP 客户端以 Streamable HTTP 连接 https://aas-core.aas-core-remote.workers.dev/mcp/full。会话最长 20 分钟，且有用量限制。免费额度耗尽时，服务可能暂时不可用。",
+        "links": [
+          {
+            "label": "支持",
+            "href": "/plugins/aas-core/support/"
+          }
+        ]
+      },
+      {
+        "title": "费用与隐私",
+        "body": "AAS Core 没有购买、订阅或付费 AI API。你选择的 AI 客户端与可选服务各有自己的条款，可能产生费用。远程服务运行在独立的 Cloudflare Workers 免费账户中，与 AAS 网站相互独立。",
+        "links": [
+          {
+            "label": "隐私",
+            "href": "/plugins/aas-core/privacy/"
+          },
+          {
+            "label": "使用条款",
+            "href": "/plugins/aas-core/terms/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "path": "/plugins/aas-core/privacy/",
+    "title": "AAS Core 隐私",
+    "description": "AAS Core 远程预览如何处理工具参数、临时会话与防滥用计数器。",
+    "intro": "AAS Core 远程预览的隐私说明。",
+    "lede": "发布者：Niccolò Lucioli。更新于 2026 年 11 月 24 日。本说明覆盖远程 MCP 服务；本地 AAS 技能包与本网站另有各自的数据流。",
+    "sections": [
+      {
+        "title": "你的客户端发送的数据",
+        "body": "你的客户端会把 MCP 工具参数发送到 Cloudflare 托管的服务。其中可能包括搜索查询、项目目标、技能 ID、清单与可选的选择证据。请不要发送凭据、机密或敏感的项目信息。该服务无法读取你的本地文件系统，也无法执行目录脚本。",
+        "links": []
+      },
+      {
+        "title": "临时会话",
+        "body": "参数与选择追踪只保存在隔离会话的内存中，不会被有意持久化。会话可用 20 分钟，可通过 MCP DELETE 请求删除，也可能因资源回收提前结束。服务会安排过期报警以丢弃内存中的服务实例；基础设施调度可能延迟清理。可选的已审计选择使用一个私有的句柄，对应另一段最长 20 分钟的内存内追踪；它可以在传输会话被替换后继续存在，并独立过期。",
+        "links": []
+      },
+      {
+        "title": "防滥用",
+        "body": "服务会处理连接方 IP 地址，并将 SHA-256 哈希与用量计数器一起保存到下一个 UTC 日界。过期计数器会在后续守卫请求时删除。这些哈希是假名的，不是匿名的。应用代码不会把原始 IP 地址写入存储。",
+        "links": []
+      },
+      {
+        "title": "服务提供商与本网站",
+        "body": "每日服务计数器记录工具名、结果、错误码、调用次数与总处理时长。空搜索只计次数、不记录查询内容。这些聚合数据不包含参数、响应、IP 地址或选择句柄。30 天后的旧数据会在下一次统计请求时删除。应用请求日志已关闭。远程应用不使用广告、支付服务或付费 AI 模型 API。Cloudflare 按其自身政策处理连接元数据；你的 AI 客户端按其自身政策处理提示词与输出。aaskills.tech 上的这些信息页面使用网站现有的托管与聚合 Vercel Web Analytics；分析事件发送前会移除查询串与片段。远程应用不会把工具参数发送给该分析服务。",
+        "links": [
+          {
+            "label": "Cloudflare 隐私政策",
+            "href": "https://www.cloudflare.com/privacypolicy/"
+          },
+          {
+            "label": "网站隐私政策",
+            "href": "https://github.com/sickn33/agentic-awesome-skills/blob/main/PRIVACY.md"
+          }
+        ]
+      },
+      {
+        "title": "问题与删除",
+        "body": "隐私问题请使用支持页面。公开讨论中不要披露隐私数据。活跃客户端可以通过 MCP 删除自己的会话；清除会话不会删除你的 AI 客户端、Cloudflare 或 GitHub 按其各自政策独立保存的记录。",
+        "links": [
+          {
+            "label": "AAS Core 支持",
+            "href": "/plugins/aas-core/support/"
+          },
+          {
+            "label": "返回 AAS Core",
+            "href": "/plugins/aas-core/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "path": "/plugins/aas-core/terms/",
+    "title": "AAS Core 条款",
+    "description": "免费的 AAS Core 远程预览的服务条款：可用性、可接受使用与只读边界。",
+    "intro": "远程预览的使用条款。",
+    "lede": "发布者：Niccolò Lucioli。更新于 2026 年 10 月 29 日。以下条款适用于 AAS Core 远程 MCP 服务。",
+    "sections": [
+      {
+        "title": "免费的实验性服务",
+        "body": "AAS Core 是免费、实验性的只读目录服务。不提供任何购买或支付流程。用量限制、短时会话与基础设施故障都可能使其不可用。不作任何可用性保证。",
+        "links": []
+      },
+      {
+        "title": "可接受使用",
+        "body": "仅在获得授权且遵守适用法律与平台规则的前提下使用本服务。不得滥用端点、规避配额、暴露机密，或将其用于有害或违法活动。",
+        "links": []
+      },
+      {
+        "title": "使用前先审阅",
+        "body": "返回的技能文本属于不可信内容。结构性校验不能证明适用性、安全性或兼容性。使用前请审阅指令、许可、前置条件与生成的输出。本服务不安装技能、不执行脚本，也不提供专业建议。",
+        "links": []
+      },
+      {
+        "title": "许可与第三方",
+        "body": "AAS 原创代码采用 MIT 许可。文字内容与各个技能可能带有其他声明，这些声明优先。你对宿主 AI 客户端与 Cloudflare 的使用仍受其各自条款与政策约束。",
+        "links": [
+          {
+            "label": "来源与许可",
+            "href": "https://github.com/sickn33/agentic-awesome-skills"
+          },
+          {
+            "label": "内容许可",
+            "href": "https://github.com/sickn33/agentic-awesome-skills/blob/main/LICENSE-CONTENT"
+          }
+        ]
+      },
+      {
+        "title": "无担保与支持",
+        "body": "本服务及其输出按“现状”提供，不含任何担保。求助请使用支持页面。你的客户端与可选第三方服务可能有自己的收费；AAS Core 不就本远程预览收费。",
+        "links": [
+          {
+            "label": "支持",
+            "href": "/plugins/aas-core/support/"
+          },
+          {
+            "label": "隐私",
+            "href": "/plugins/aas-core/privacy/"
+          },
+          {
+            "label": "返回 AAS Core",
+            "href": "/plugins/aas-core/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "path": "/plugins/aas-core/support/",
+    "title": "AAS Core 支持",
+    "description": "获取 AAS Core 远程插件的帮助，或私下报告安全问题。",
+    "intro": "获取 AAS Core 的帮助。",
+    "lede": "发布者：Niccolò Lucioli。免费远程预览的社区支持。",
+    "sections": [
+      {
+        "title": "提问或报告问题",
+        "body": "一般支持请使用 AAS GitHub Discussions。请附上失效的工具名、一份非敏感的复现步骤和错误信息。不要贴出凭据、私有项目文件、会话 ID 或敏感个人信息。",
+        "links": [
+          {
+            "label": "打开 GitHub Discussions",
+            "href": "https://github.com/sickn33/agentic-awesome-skills/discussions"
+          }
+        ]
+      },
+      {
+        "title": "报告敏感安全问题",
+        "body": "敏感漏洞请使用 GitHub 私密安全上报。公开讨论中不要披露利用细节或隐私数据。",
+        "links": [
+          {
+            "label": "私密安全报告",
+            "href": "https://github.com/sickn33/agentic-awesome-skills/security/advisories/new"
+          }
+        ]
+      },
+      {
+        "title": "如果服务暂时不可用",
+        "body": "预览使用免费基础设施，会话与用量都有配额。429 响应表示触达用量上限，请稍后再试。会话缺失或过期需要重新进行 MCP 初始化。每日免费额度耗尽后，远程服务可能一直不可用直至重置，这与 AAS 网站无关。",
+        "links": [
+          {
+            "label": "使用条款",
+            "href": "/plugins/aas-core/terms/"
+          },
+          {
+            "label": "返回 AAS Core",
+            "href": "/plugins/aas-core/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "path": "/sponsors/",
+    "title": "赞助者与支持者",
+    "description": "认识支持 Agentic Awesome Skills 的开源计划：Codex、Vercel、Snyk、Atlas Cloud、BrowserStack 与 bf16.ai。",
+    "intro": "赞助者与支持者",
+    "lede": "这些组织帮助 Agentic Awesome Skills 保持免费、开放与独立维护。",
+    "sections": [
+      {
+        "title": "资金赞助",
+        "body": "资金捐助用于持续维护、技能评审与发布工作。帮助 AAS 保持免费与独立维护。",
+        "links": [
+          {
+            "label": "赞助 AAS",
+            "href": "https://github.com/sponsors/sickn33"
+          },
+          {
+            "label": "Buy Me a Coffee",
+            "href": "https://buymeacoffee.com/sickn33"
+          }
+        ]
+      },
+      {
+        "title": "基础设施与工具支持者",
+        "body": "通过开源计划获得的工具、平台访问与额度。",
+        "links": []
+      },
+      {
+        "title": "面向开源的 Codex",
+        "body": "OpenAI 的计划为开源维护者提供 Codex 访问权限，用于编码、评审与维护工作。感谢你对 AAS 的支持。",
+        "links": [
+          {
+            "label": "了解 Codex for OSS",
+            "href": "https://developers.openai.com/community/codex-for-oss"
+          }
+        ]
+      },
+      {
+        "title": "Vercel 开源计划",
+        "body": "Vercel 为开源项目提供平台额度与 Web 构建资源。AAS 是 2026 年计划的成员。",
+        "links": [
+          {
+            "label": "了解 Vercel for OSS",
+            "href": "https://vercel.com/open-source-program"
+          }
+        ]
+      },
+      {
+        "title": "Snyk 开源计划",
+        "body": "Snyk 为开源项目提供安全工具。其支持帮助 AAS 维护者检查代码与依赖中的漏洞。",
+        "links": [
+          {
+            "label": "了解 Snyk for OSS",
+            "href": "https://snyk.io/open-source/"
+          }
+        ]
+      },
+      {
+        "title": "Atlas Cloud 开源计划",
+        "body": "Atlas Cloud 为 AAS 提供 AI 算力与模型额度，包括 atlas-cloud-media 技能中记录的图像与视频生成工作流。",
+        "links": [
+          {
+            "label": "了解 Atlas Cloud for OSS",
+            "href": "https://www.atlascloud.ai/oss-program"
+          }
+        ]
+      },
+      {
+        "title": "BrowserStack 开源计划",
+        "body": "BrowserStack 为开源项目提供真实浏览器与设备的访问。本项目使用 BrowserStack 进行测试。",
+        "links": [
+          {
+            "label": "了解 BrowserStack for OSS",
+            "href": "https://www.browserstack.com/open-source"
+          }
+        ]
+      },
+      {
+        "title": "bf16.ai 开源推理资助",
+        "body": "API 额度帮助我们测试智能体能否选对技能，并在长提示词中发现缺失依赖与冲突。",
+        "links": [
+          {
+            "label": "推理算力由 bf16.ai 提供",
+            "href": "https://bf16.ai"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "path": "/contribute/",
+    "title": "支持与参与贡献",
+    "description": "赞助 AAS、贡献技能与代码、改进指南或帮助测试本项目。",
+    "sections": [
+      {
+        "title": "赞助 AAS",
+        "body": "资金支持用于日常维护、技能评审与版本发布。",
+        "links": [
+          {
+            "label": "GitHub Sponsors",
+            "href": "https://github.com/sponsors/sickn33"
+          },
+          {
+            "label": "Buy me a coffee",
+            "href": "https://buymeacoffee.com/sickn33"
+          }
+        ]
+      },
+      {
+        "title": "参与方式",
+        "body": "分享技能、改进文档、贡献代码，或报告可复现的问题。",
+        "links": [
+          {
+            "label": "贡献者指南",
+            "href": "https://github.com/sickn33/agentic-awesome-skills/blob/main/CONTRIBUTING.md"
+          }
+        ]
+      },
+      {
+        "title": "基础设施与工具支持者",
+        "body": "通过开源计划获得的工具、访问与额度，与资金赞助分开。",
+        "links": [
+          {
+            "label": "认识支持者",
+            "href": "/sponsors/"
+          }
+        ]
+      }
+    ],
+    "intro": "支持并参与共建 AAS",
+    "lede": "赞助 AAS、贡献技能与代码、改进指南或帮助测试本项目。"
+  },
+  {
+    "path": "/changelog/",
+    "title": "更新日志",
+    "intro": "AAS 更新日志",
+    "description": "浏览已发布的 AAS 版本与原始发布说明。",
+    "lede": "按版本或年份浏览 AAS 的已发布版本。",
+    "sections": [
+      {
+        "title": "发布存档",
+        "body": "按版本、技能或变更搜索。每个条目都链接到原始 GitHub release。",
+        "links": [
+          {
+            "label": "GitHub 发布",
+            "href": "https://github.com/sickn33/agentic-awesome-skills/releases"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "path": "/aas-core/",
+    "title": "AAS Core",
+    "intro": "AAS Core",
+    "description": "从 GitHub release 检出配置 AAS Core，让你的编码智能体检索完整目录、选择技能并预览计划。",
+    "lede": "AAS Core 在安装之前校验选择并预览计划。",
+    "sections": [
+      {
+        "title": "已记录示例",
+        "body": "审阅一份含智能体所选技术栈与已保存计划的 MCP 合约。",
+        "links": [
+          {
+            "label": "打开 Workbench",
+            "href": "/workbench/"
+          }
+        ]
+      },
+      {
+        "title": "使用 AAS Core",
+        "body": "从 GitHub release 检出配置本地 MCP，即可配合 Codex 或 Claude Code 使用完整目录。aas_core 已永久停止发布到 npm。",
+        "links": [
+          {
+            "label": "配置本地 AAS Core",
+            "href": "/docs/getting-started/#prepare-the-github-release-checkout"
+          },
+          {
+            "label": "了解远程 MCP 插件",
+            "href": "/plugins/aas-core/"
+          }
+        ]
+      }
+    ]
+  }
+]

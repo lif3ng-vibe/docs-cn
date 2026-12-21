@@ -1,0 +1,135 @@
+---
+title: "Amazon EKS"
+description: "用你的 AWS 凭据检查 EKS 集群、节点组、插件与工作负载，无需 kubeconfig"
+---
+
+## 概述
+
+OpenSRE 用你的 AWS 凭据排查 Amazon EKS 集群。它从 EKS API 读取集群、节点组与插件状态，并从集群的 Kubernetes API 读取 Pod、日志、事件、部署（deployment）、命名空间与节点。它使用 STS 签发的 token 向 Kubernetes 认证，方式与 `aws eks get-token` 相同，因此不需要 `kubectl` 二进制文件或 kubeconfig 文件。
+
+所有调用均为只读。
+
+<Note>
+本页面适用于用 AWS 凭据访问的 EKS 集群。凡是经 kubeconfig 访问的集群（GKE、AKS、
+本地化部署（on-premises）、kind，或你手上已有 kubeconfig 的 EKS），请使用
+[Kubernetes 集成](/integrations/cloud/kubernetes)。
+</Note>
+
+## 前提条件
+
+- 已配置 [AWS 集成](/integrations/cloud/aws)，且 `opensre integrations verify aws` 通过
+- EKS 集群的 Kubernetes API 端点可以从 OpenSRE 的运行位置访问
+- OpenSRE 所用的 IAM 身份已映射到只读的 Kubernetes 权限（参见 [Kubernetes 访问权限](#kubernetes-访问权限)）
+
+## 配置
+
+EKS 没有独立的配置入口，它使用 AWS 集成的凭据：
+
+```bash
+AWS_ROLE_ARN=arn:aws:iam::123456789012:role/OpenSREReadOnly
+AWS_EXTERNAL_ID=your-external-id     # optional
+AWS_REGION=us-east-1
+```
+
+| 变量 | 是否必填 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `AWS_ROLE_ARN` | 角色或静态密钥二选一 | — | OpenSRE 调用 EKS 与 Kubernetes API 时代入的角色 |
+| `AWS_EXTERNAL_ID` | 可选 | — | 代入角色时使用的外部 ID（External ID） |
+| `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` | 角色或静态密钥二选一 | — | 静态密钥，未设置角色时使用 |
+| `AWS_REGION` | 可选 | `us-east-1` | EKS 集群所在区域 |
+
+AWS 连接验证通过且排查目标中指明了集群（`cluster_name`）后，EKS 工具即可使用。部署与 Pod 工具还需要 `deployment` 或 `pod_name`。工作负载列表的 `namespace` 默认为 `all`；事件的 `namespace` 默认为 `default`，因此要读取整个集群的警告事件，请把 `namespace` 设为 `all`。Pod 日志与部署状态需要资源所在的命名空间。
+
+## 凭据
+
+### IAM 权限
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "eks:ListClusters",
+        "eks:DescribeCluster",
+        "eks:ListNodegroups",
+        "eks:DescribeNodegroup",
+        "eks:ListAddons",
+        "eks:DescribeAddon"
+      ],
+      "Resource": "*"
+    }
+  ]
+}
+```
+
+如果设置了 `AWS_ROLE_ARN`，运行 OpenSRE 的身份还需要对该角色持有 `sts:AssumeRole` 权限。
+
+### Kubernetes 访问权限
+
+IAM 权限只覆盖 EKS API。要读取 Pod、日志与事件，同一个 IAM 角色还必须映射到一个 Kubernetes 身份，方式是 [EKS 访问条目（access entry）](https://docs.aws.amazon.com/eks/latest/userguide/access-entries.html)（推荐）或 `aws-auth` ConfigMap。
+
+覆盖所有 EKS 工具的最小权限只读 `ClusterRole`：
+
+```yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: opensre-read-only
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "pods/log", "events", "namespaces", "nodes"]
+    verbs: ["get", "list"]
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    verbs: ["get", "list"]
+```
+
+把它绑定到你的访问条目分配给 OpenSRE 角色的 Kubernetes 组或用户名。
+
+## 工具
+
+| 工具 | 读取来源 | 返回内容 |
+| --- | --- | --- |
+| `list_eks_clusters` | EKS API | 账户与区域内的集群 |
+| `describe_eks_cluster` | EKS API | 状态、版本、端点与日志配置 |
+| `get_eks_nodegroup_health` | EKS API | 每个节点组的实例类型、伸缩配置、AMI 版本与健康问题 |
+| `describe_eks_addon` | EKS API | 插件状态与版本（coredns、kube-proxy、vpc-cni、aws-ebs-csi-driver 等） |
+| `get_eks_node_health` | Kubernetes API | 节点状况、容量、可分配资源与 Pod 数量 |
+| `list_eks_namespaces` | Kubernetes API | 命名空间及其状态 |
+| `list_eks_pods` | Kubernetes API | 某个命名空间（或全部）内的 Pod，故障 Pod 会单独列出 |
+| `get_eks_pod_logs` | Kubernetes API | Pod 的近期日志行（`tail_lines`，默认 100） |
+| `get_eks_events` | Kubernetes API | 某个命名空间内的警告事件 |
+| `list_eks_deployments` | Kubernetes API | 各 Deployment 的副本数与可用性 |
+| `get_eks_deployment_status` | Kubernetes API | 单个 Deployment 的期望/就绪/不可用副本数 |
+
+### 使用场景
+
+- 找出哪些 Pod 在反复崩溃或被 `OOMKilled`，以及原因
+- 检查发布是否卡住、是否存在不可用副本
+- 在升级后发现不健康的节点、降级的节点组或损坏的插件
+
+## 验证
+
+```bash
+opensre integrations verify aws
+```
+
+`eks` 是这项检查的别名。验证通过只确认 AWS 凭据。Kubernetes 访问权限要等 Kubernetes API 工具实际运行时才会检查，因此缺失的访问条目或 RBAC 绑定会表现为 `Unauthorized` 或 `Forbidden` 的工具结果。
+
+## 故障排查
+
+| 症状 | 解决方法 |
+| --- | --- |
+| **始终未选中 EKS 工具** | 确认 `opensre integrations verify aws` 通过，且告警或提问中指明了集群 |
+| **Kubernetes API 工具报 `Unauthorized`** | IAM 角色在该集群上没有访问条目（或 `aws-auth` 映射） |
+| **访问 Pod、日志或节点时报 `Forbidden`** | 映射出的 Kubernetes 身份缺少上面的 RBAC 规则 |
+| **连接集群超时** | 集群端点是私有的；请在 VPC 内运行 OpenSRE，或为 OpenSRE 的 IP 开启公网端点 |
+| **找不到集群** | 将 `AWS_REGION` 设为集群所在区域 |
+
+## 安全
+
+- 所有 EKS 与 Kubernetes 调用均为只读。
+- 上面的 `ClusterRole` 不授予 `secrets` 或 `configmaps` 的访问权限；除非确有需要，请保持这一限制。
+- 为 OpenSRE 使用专用的 IAM 角色，这样其集群访问可以被单独审计和吊销。

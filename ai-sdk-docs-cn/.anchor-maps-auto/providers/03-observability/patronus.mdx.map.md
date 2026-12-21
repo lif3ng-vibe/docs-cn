@@ -1,5 +1,5 @@
 Patronus | Patronus | patronus
-Patronus Observability | Patronus 可观测性 | patronus-可观测性
+Patronus Integration | Patronus 集成 | patronus-集成
 Setup | 安装 | 安装
 1. OpenTelemetry | 1. OpenTelemetry | 1-opentelemetry
 Environment variables (recommended) | 环境变量（推荐） | 环境变量推荐

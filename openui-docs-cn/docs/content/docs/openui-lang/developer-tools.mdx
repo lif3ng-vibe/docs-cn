@@ -1,0 +1,65 @@
+---
+title: 开发者工具
+description: 在开发阶段使用 Inspect 与 Debug 观察流、捕获错误，并针对你自己的组件试用 OpenUI Lang。
+---
+
+OpenUI 开发者工具叠加在开发环境里运行的应用之上，不会改变生产行为。两个面板共用一个悬浮按钮：**Inspect** 展示运行时正在做什么，**Debug** 让你针对用户所见的那份组件库试用 OpenUI Lang。
+
+安装方式、props 与组件的完整介绍见 [`@openuidev/devtools` API 参考](/docs/api-reference/devtools)。
+
+## 安装
+
+用 `@openuidev/cli` 创建的应用已经挂载了该组件。如果你使用 `@openuidev/react-lang`，它也会在开发环境自动挂载——在右下角找 OpenUI 标志即可。
+
+要把它加进现有应用，请作为 dev dependency 安装：
+
+```bash tab="pnpm" tab-group="pkg"
+pnpm add -D @openuidev/devtools
+```
+
+```bash tab="bun" tab-group="pkg"
+bun add -d @openuidev/devtools
+```
+
+```bash tab="yarn" tab-group="pkg"
+yarn add -D @openuidev/devtools
+```
+
+```bash tab="npm" tab-group="pkg"
+npm install -D @openuidev/devtools
+```
+
+然后在组件树中的任意位置挂载一次。手动实例会替换自动挂载的那个，因此你可以设置角落位置、主题或其他 props：
+
+```tsx
+import { OpenUIDevtools } from "@openuidev/devtools";
+
+export function App() {
+  return (
+    <>
+      {/* your app */}
+      <OpenUIDevtools position="bottom-right" theme="light" />
+    </>
+  );
+}
+```
+
+除非传入 `enabled`，生产构建不会包含该组件。完整列表见 [`OpenUIDevtools` props](/docs/api-reference/devtools)。
+
+## Inspect
+
+当流的表现异常，而你想要的是实时记录而不是从控制台猜测时，使用 Inspect。
+
+每次 OpenUI Lang 渲染都会在流式进行和结束时发布事件：响应文本、解析器问题、错误和计时。Inspect 在应用内列出这些事件。展开某个流即可阅读 Lang、复制它，或在 Debug 中打开。
+
+顶部设置可以控制出错时自动打开、仅显示错误的过滤，以及浅色或深色主题。用 X 或 Escape 关闭面板；背后的页面保持可用。
+
+## Debug
+
+当你已经有了一份响应，想看_这个应用_如何解析、校验并渲染它时，使用 Debug。
+
+在 Inspect 中展开一个已结束的流并点击 **Debug**。编辑器会加载那条响应。渲染使用产生该流的那个 `createLibrary()` 实例，包括你的组件和 CSS。`Query()` 和 `Mutation()` 会针对模拟工具运行，因此无需访问后端就能迭代。
+
+其余面板用于诊断：Validation 汇总解析错误，Tree 和 JSON 展示解析结果，Stream 则像模型仍在生成那样逐块重放编辑器。需要更多空间时，可以把 Debug 弹出到独立窗口。
+
+[在这里试用 Debug](/debug)。

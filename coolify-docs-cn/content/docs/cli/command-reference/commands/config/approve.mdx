@@ -1,0 +1,29 @@
+---
+title: "Approve"
+description: "Approve a revision that waits for approval"
+---
+
+# Approve
+
+Approve a revision that waits for approval
+
+## 用法
+
+```sh
+coolify config approve <revision_uuid>
+```
+
+## 选项
+
+| 选项 | 类型 | 必填 | 默认值 | 说明 |
+| :--- | :--- | :---: | :--- | :--- |
+| `--delete-data` | `stringSlice` | 否 | — | Key of a removed resource whose data is deleted too (repeatable) |
+| `--force (-f)` | `boolean` | 否 | `false` | Skip confirmation prompt for --delete-data |
+
+## 查看当前帮助
+
+```sh
+coolify config approve --help
+```
+
+已安装 CLI 的帮助信息会反映你的 CLI 版本实际支持的选项。

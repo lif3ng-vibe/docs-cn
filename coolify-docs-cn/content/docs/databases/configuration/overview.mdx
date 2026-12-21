@@ -9,7 +9,7 @@ import { BranchUp, Pulse, Settings } from 'reicon-react';
 
 打开数据库资源，从资源侧边栏选择一个页面。**General**（常规）包含引擎设置、凭据和网络；存储、健康检查、环境变量和资源限制各有独立页面。
 
-可用页面取决于数据库引擎和资源状态。例如，**Backups**（备份）只对 Coolify 数据库备份流程支持的引擎可用，而 **Import Backup**（导入备份）对所有数据库都显示，且只支持恢复 PostgreSQL、MySQL、MariaDB、MongoDB 和 SQLite。
+可用页面取决于数据库引擎和资源状态。例如，**Backups**（备份）只对 Coolify 数据库备份流程支持的引擎可用。**Backups** 页面还包含 **Import backup**（导入备份），用于恢复 PostgreSQL、MySQL、MariaDB、MongoDB 和 SQLite 备份。
 
 ## 配置页面
 
@@ -19,7 +19,7 @@ import { BranchUp, Pulse, Settings } from 'reicon-react';
 | **Environment Variables** | 传给数据库容器的运行时变量。 | [配置环境变量](/databases/configuration/environment-variables) |
 | **Servers** | 数据库运行所在的服务器和目标。 | [配置多服务器部署](/core/infrastructure/scaling/multi-server-deployments) |
 | **Persistent Storage** | 挂载进数据库容器的卷、目录和文件。 | [配置持久化存储](/databases/configuration/persistent-storage) |
-| **Import Backup** | 恢复受支持的 PostgreSQL、MySQL、MariaDB、MongoDB 或 SQLite 备份。该页面在不支持的引擎上也会显示，并说明不支持恢复。 | [恢复数据库](/databases/restore) |
+| **Backups** | 计划备份，以及用于恢复 PostgreSQL、MySQL、MariaDB、MongoDB 或 SQLite 备份的 **Import backup**（导入备份）。Redis、Dragonfly 和 KeyDB 不显示该页面。 | [备份数据库](/databases/backups) 与[恢复数据库](/databases/restore) |
 | **Webhooks** | 供外部自动化调用数据库操作的经过认证的请求。 | [部署 webhook](/core/automation/deploy-webhooks) |
 | **Healthcheck** | 用于上报数据库健康状态的 Docker 健康探测。 | [配置健康检查](/databases/configuration/health-checks) |
 | **Resource Limits** | 应用到数据库容器的 CPU 和内存限制。 | [配置资源限制](/databases/configuration/resource-limits) |

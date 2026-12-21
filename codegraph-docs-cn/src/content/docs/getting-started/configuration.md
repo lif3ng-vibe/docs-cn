@@ -1,15 +1,15 @@
 ---
 title: 配置
-description: CodeGraph 默认零配置，仅一个可选的 codegraph.json，用于自定义文件扩展名、排除已跟踪目录、索引被 gitignore 的源码以及索引嵌套 git 仓库。
+description: CodeGraph 默认零配置，仅一个可选的 codegraph.json，用于自定义文件扩展名、排除已跟踪目录、索引被 gitignore 的源码、索引嵌套 git 仓库以及命名 PHP 站点的 web 根目录。
 ---
 
-几乎没有——CodeGraph **默认零配置**，起步阶段没有任何需要编写或保持同步的东西。语言支持依据文件扩展名自动启用，无需按语言单独接入。唯一的可选文件是 `codegraph.json`，它覆盖四种场景：[自定义文件扩展名](#自定义文件扩展名)、[排除已跟踪目录](#排除已跟踪目录)、[索引被 gitignore 的源码](#索引被-gitignore-的源码)以及[索引嵌套 git 仓库](#索引嵌套-git-仓库)。
+几乎没有——CodeGraph **默认零配置**，起步阶段没有任何需要编写或保持同步的东西。语言支持依据文件扩展名自动启用，无需按语言单独接入。唯一的可选文件是 `codegraph.json`，它覆盖五种场景：[自定义文件扩展名](#自定义文件扩展名)、[排除已跟踪目录](#排除已跟踪目录)、[索引被 gitignore 的源码](#索引被-gitignore-的源码)、[索引嵌套 git 仓库](#索引嵌套-git-仓库)，以及在 CodeGraph 自己推不出来时[命名 PHP 站点的 web 根目录](#php-include-的-web-根目录)。
 
 ## 开箱即跳过的内容
 
-- **依赖、构建和缓存目录**——`node_modules`、`vendor`、`dist`、`build`、`target`、`.venv`、`Pods`、`.next` 之类，覆盖每一个[受支持的技术栈](/reference/languages/)——这样图谱里装的是你的代码，而不是第三方噪声。即便没有 `.gitignore` 也同样生效。
+- **依赖、构建和缓存目录**——`node_modules`、`vendor`、`dist`、`build`、`target`、`.venv`、`Pods`、`.next` 之类，覆盖每一个[受支持的技术栈](/reference/languages/)——这样图谱里装的是你的代码，而不是第三方噪声。即便没有 `.gitignore` 也同样生效。`src/` 里面的 `build` 目录是例外：没有任何构建步骤会把 TypeScript、JSX、Vue、Svelte、Astro、Go、C# 或 Rust 文件写进去，所以其中的这类文件会被索引；名为 `build` 的 Java、Kotlin 或 Scala 包也会整个被索引。
 - **`.gitignore` 中列出的所有内容**——在 git 仓库中经由 git 生效，在非 git 项目中则直接读取 `.gitignore`（根目录与嵌套目录皆可）。
-- **大于 1 MB 的文件**——生成产物、压缩混淆过的 JS、内嵌的第三方大文件。
+- **大于 4 MB 的文件**——生成产物、压缩混淆过的 JS、内嵌的第三方大文件。`codegraph status` 会点名因体积而被排除的源码文件。
 
 ## 排除或纳入更多
 
@@ -69,6 +69,27 @@ description: CodeGraph 默认零配置，仅一个可选的 codegraph.json，用
 每个值都是一个受支持语言的 id。这些映射叠加在内置默认值之上，冲突时以这些映射为准，因此你也可以改写内置映射（例如 `".h": "cpp"`）。把文件提交进仓库，即可与团队共享这套映射。
 
 语言名写错或文件格式非法时，CodeGraph 会给出警告并跳过——绝不会让索引中断——而没有 `codegraph.json` 的项目行为与从前完全一致。新增或修改映射后，请重新索引（`codegraph index`）。
+
+## PHP include 的 web 根目录
+
+PHP 代码常常从 web 服务器所服务的那个文件夹加载文件，例如 `require $_SERVER['DOCUMENT_ROOT'] . '/inc/header.php'`。这个文件夹配置在服务器的配置里（Apache 的 `DocumentRoot`、nginx 的 `root`），而不是写在你的代码中，所以 CodeGraph 从你的 include 语句里把它推算出来：它是这样一个文件夹——各条 include 的路径以它为起点，能指到你项目里实际存在的文件。以 `public/` 为 web 根目录时，上面这条 include 就会链接到 `public/inc/header.php`。
+
+include 语句自己能说明问题时，无需任何配置。CodeGraph 只有在证据明确指向某个文件夹时才会选中它：至少三条不同的路径指到它下面，而且数量至少是指入文件所在目录之上其他任何文件夹的两倍。当 include 说不清，或者你更愿意直说时，就在 `codegraph.json` 里把文件夹命名为 `webRoot`：
+
+```json
+{
+  "webRoot": "public"
+}
+```
+
+这个文件夹相对项目根目录，比如 `"public"`、`"web"` 或 `"htdocs"`；项目根目录本身就是 web 根目录时写 `"."`。你设置的 `webRoot` 永远优先。两者都没有时，这类 include 宁可什么都不链接，也不瞎猜：假设项目根目录是 web 根目录，会把 `public/index.php` 链接到根目录下的 `config.php`，而 PHP 实际加载的是 `public/config.php`。
+
+几点须知：
+
+- 从 include 所在文件自己的文件夹拼出来的路径，如 `__DIR__ . '/inc/a.php'` 或 `dirname(__FILE__) . '/inc/a.php'`，无需任何设置即可链接到对应文件，与朴素的 `require_once 'lib.php'` 一样。
+- CodeGraph 推算 web 根目录时，一个装了两个站点的项目会各得其所；而位于服务器所服务文件夹之外的文件（`public_html/` 旁边的 `includes/` 目录）则一个都得不到。你设置的 `webRoot` 对每个文件一律生效。
+- 绝对路径（服务器自己的，如 `/var/www/html`）或项目之外的文件夹会收到警告并被忽略，如同没有设置 `webRoot`。
+- 下一次 `sync`，或文件监听器，会应用 `webRoot` 的变更或 include 语句显示出的变化；无需重新索引。
 
 ## 索引嵌套 git 仓库
 

@@ -3,7 +3,7 @@ title: 可复用片段
 description: 内容以局部片段（partial）的形式一次编写，随处通过 Render 引用。
 aiGenerated: true
 sidebar:
-  order: 5
+  order: 4
 ---
 
 局部片段（partial）是可复用的内容碎片。片段只写一次，可在多个页面中引用，修改时也只需改一处。
@@ -22,7 +22,7 @@ export const collections = {
 ```
 
 ```md title="src/content/partials/install-note.md"
-Nimbus requires Node 22.12 or later and any package manager.
+Nimbus requires Node 22.23.4 or later and any package manager.
 ```
 
 ## 引用片段
@@ -62,9 +62,9 @@ nimbus(config, {
 
 ## 参数
 
-在片段的 frontmatter 中声明接受的参数——可选参数加 `?` 后缀。它们以 props 的形式传入：
+在片段的 frontmatter 中声明接受的参数——可选参数加 `?` 后缀。它们以 props 的形式传入，且只有 `.mdx` 片段能读取：`.md` 片段是纯 Markdown，`{props.runtime}` 会原样显示。
 
-```md title="src/content/partials/runtime-note.md"
+```mdx title="src/content/partials/runtime-note.mdx"
 ---
 params: [runtime, version?]
 ---

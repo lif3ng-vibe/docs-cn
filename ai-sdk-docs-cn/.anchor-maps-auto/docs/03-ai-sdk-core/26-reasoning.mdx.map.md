@@ -4,6 +4,7 @@ Basic Usage | 基本用法 | 基本用法
 Streaming | 流式 | 流式
 Precedence Rules | 优先级规则 | 优先级规则
 Provider Support | 提供商支持 | 提供商支持
+How values are mapped | 取值映射方式 | 取值映射方式
 Migrating from `providerOptions` | 从 `providerOptions` 迁移 | 从-provideroptions-迁移
 Before (Anthropic) | 迁移前（Anthropic） | 迁移前anthropic
 After (Anthropic) | 迁移后（Anthropic） | 迁移后anthropic

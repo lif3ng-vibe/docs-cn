@@ -1,0 +1,335 @@
+---
+title: "@openuidev/channels"
+description: 在 Slack、Microsoft Teams、Discord、Telegram 和 WhatsApp 中把 OpenUI Lang 渲染为原生交互消息的 API 参考。
+---
+
+使用本包在聊天平台上以原生交互卡片（而非 markdown）作答。模型编写 OpenUI Lang 程序，本包将其编译为对应平台自身的格式。
+
+本包只负责载荷层。它从不接管 webhook、token 或投递，因此可与任何传输方式配合：[Bolt](https://tools.slack.dev/bolt-js)、Vercel 的 [Chat SDK](https://vercel.com/chat)、Bot Framework 或原生 HTTP。
+
+## 安装
+
+```bash tab="pnpm" tab-group="pkg"
+pnpm add @openuidev/channels
+```
+
+```bash tab="bun" tab-group="pkg"
+bun add @openuidev/channels
+```
+
+```bash tab="yarn" tab-group="pkg"
+yarn add @openuidev/channels
+```
+
+```bash tab="npm" tab-group="pkg"
+npm install @openuidev/channels
+```
+
+`zod` 是必需的对等依赖。`react`、`react-dom`、`recharts` 2 和 `@resvg/resvg-js` 是可选对等依赖，仅在需要[栅格化图表](#图表)时用到。请安装 `recharts@^2.15`：recharts 3 在服务端会渲染出空图表。
+
+## 入口点
+
+| 入口点                          | 渲染目标                      | 渠道              | `output` 类型    | 其他导出                                            |
+| :------------------------------ | :---------------------------- | :---------------- | :--------------- | :-------------------------------------------------- |
+| `@openuidev/channels`           |                               |                   |                  | `createEngine`、`MemoryStore`、共享类型             |
+| `@openuidev/channels/slack`     | Slack Block Kit               | `slackChannel`    | `SlackBlock[]`   | `createSlackUI`、`inputValue`、`viewValues`         |
+| `@openuidev/channels/teams`     | Teams Adaptive Cards 1.5      | `teamsChannel`    | `TeamsCard`      | `decodeSubmit`                                      |
+| `@openuidev/channels/discord`   | Discord Components V2         | `discordChannel`  | `DiscordMessage` | `decodeComponent`、`formModal`、`decodeModalSubmit` |
+| `@openuidev/channels/telegram`  | Telegram Rich Messages        | `telegramChannel` | `TgCard`         | `decodeCallback`、`encodeCallback`、`callbackFits`  |
+| `@openuidev/channels/whatsapp`  | WhatsApp 交互消息             | `whatsappChannel` | `WaMessage[]`    | `decodeReplyId`、`encodeReplyId`、`typingIndicator` |
+| `@openuidev/channels/ui`        |                               |                   |                  | `ChartSpec`、`FieldSpec`、`FormSpec` 类型           |
+| `@openuidev/channels/ui/charts` | PNG                           |                   |                  | `renderChartPng`。需要可选对等依赖                  |
+
+Slack 提供高层 API [`createSlackUI`](#createslackuioptions)。其他平台则导出一个渠道和一个提示词构建器，由你通过 [`createEngine`](#createenginechannel-options) 驱动。
+
+## 快速开始
+
+一个用流式交互卡片回应每次提及的 Slack 机器人。它以 Socket Mode 使用 Bolt，并通过 [OpenUI Gateway](/docs/gateway) 配合 [AI SDK](https://ai-sdk.dev) 调用模型：
+
+```ts
+import { App } from "@slack/bolt";
+import { streamText } from "ai";
+import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
+import { createSlackUI } from "@openuidev/channels/slack";
+
+const app = new App({
+  token: process.env.SLACK_BOT_TOKEN,
+  appToken: process.env.SLACK_APP_TOKEN,
+  socketMode: true,
+});
+const gateway = createOpenAICompatible({
+  name: "openui",
+  baseURL: "https://api.thesys.dev/v1",
+  apiKey: process.env.THESYS_API_KEY,
+});
+const ui = createSlackUI();
+
+app.event("app_mention", async ({ event, client }) => {
+  const { textStream } = streamText({
+    model: gateway("openai/gpt-5.5"),
+    system: ui.prompt,
+    prompt: event.text,
+  });
+  await ui.streamCard(client, { channel: event.channel, thread_ts: event.ts }, textStream);
+});
+
+// Clicks and input changes render the card again in place.
+app.action(/.*/, async ({ ack, body, client }) => {
+  await ack();
+  await ui.handleAction(client, body);
+});
+
+// Submitting a form modal runs the form's action.
+app.view("openui_form", async ({ ack, body, client }) => {
+  await ack();
+  await ui.handleViewSubmission(client, body);
+});
+
+await app.start();
+```
+
+本包的 [README](https://github.com/thesysdev/openui/tree/main/packages/channels#full-workflow) 在此基础上为机器人补充了工具、线程历史和 Chat SDK。
+
+## 卡片的工作方式
+
+- **状态**：程序的 `$variables` 就是卡片的状态。按钮携带动作（`@Set`、`@Reset`、`@Run`），输入则绑定到变量。
+- **交互不调用模型**：点击时，本包会基于更新后的状态重新运行同一程序并更新消息。程序与状态会按消息保存在 [`MessageStore`](#messagestore) 中。
+- **数据来自你的工具**：`Query(tool, args, defaults)` 在每次渲染时运行；`Mutation(tool, args)` 在动作通过 `@Run` 触发时运行。查询失败或没有工具提供者时，会求值为它的 `defaults`，因此卡片总能渲染出来。
+
+语言本身请参见 [OpenUI Lang](/docs/openui-lang)。
+
+## `createSlackUI(options?)`
+
+创建 Slack 集成。一个实例负责管理系统提示词、渲染引擎和按消息存储的状态仓库。
+
+```ts
+function createSlackUI(options?: SlackUIOptions): SlackUI;
+```
+
+| 选项       | 默认值              | 说明                                                                                           |
+| :--------- | :------------------ | :--------------------------------------------------------------------------------------------- |
+| `tools`    | 无                  | `{ specs, provider }`。在提示词和渲染器中都启用 `Query()` 与 `Mutation()`                      |
+| `store`    | `new MemoryStore()` | 每张卡片的程序与状态的保存位置                                                                 |
+| `interval` | `500`               | 流式更新之间的最小毫秒数。`chat.update` 每分钟限制约 50 次                                     |
+| `rules`    | 无                  | 附加到系统提示词末尾的额外行，用于团队风格或工具约定                                           |
+| `deliver`  | `chat.update`       | 替换完成卡片写入消息的方式，例如把图表作为图片上传                                             |
+
+`tools.specs` 是编译进提示词的工具描述（`name`、`description`、`inputSchema` 和可选的 `outputSchema`）。`tools.provider` 只有一个方法 `callTool(name, args)`，用于运行工具。任何 MCP 服务器都适用：把它的 `listTools()` 结果映射到 `specs`，把 `callTool()` 映射到 `provider`。
+
+返回的 `SlackUI` 有四个成员。`client` 是任意 Slack `WebClient`：Bolt 的 `client`、Chat SDK 的 `slack.client`，或 `new WebClient(token)`。
+
+```ts
+type SlackUI = {
+  prompt: string;
+  streamCard(
+    client: any,
+    target: { channel: string; thread_ts?: string },
+    textStream: AsyncIterable<string>,
+  ): Promise<StreamedCard>;
+  handleAction(client: any, payload: unknown): Promise<void>;
+  handleViewSubmission(client: any, payload: unknown): Promise<void>;
+};
+```
+
+- `prompt` 是系统提示词，由 Slack 组件库、工具 specs 和 `rules` 生成。
+- `streamCard` 先发送占位消息，随着 `textStream` 产出文本不断用部分卡片更新它，最后写入完成的卡片并保存到 store。
+- `handleAction` 处理原始的 `block_actions` 载荷。它会原位重新渲染卡片，或为表单的触发按钮打开模态框。
+- `handleViewSubmission` 处理原始的 `view_submission` 载荷。它把字段值写入状态、运行表单的动作，然后重新渲染。表单模态框使用回调 id `"openui_form"`，已导出为 `FORM_CALLBACK_ID`。
+
+`streamCard` 解析为 [`RenderResult`](#renderresult)，外加 `ts`（消息时间戳）和 `source`（模型编写的程序）。把 `source` 作为助手轮次回传到线程历史中。
+
+需要了解的行为：
+
+- 卡片流式输出期间，查询显示默认值；程序完成后才会真正运行。
+- 如果流出错，`streamCard` 会删除占位消息并把异常抛给调用方。
+- `handleAction` 会忽略：store 中不存在的消息的载荷、链接按钮点击，以及缺少 `trigger_id` 的表单触发。
+
+## `MessageStore`
+
+只有当卡片的程序和状态可以被查到时，卡片才保持可交互。默认的 `MemoryStore` 把它们保存在 `Map` 中，因此重启前发送的卡片会停止响应。生产环境请在 Redis 或数据库上实现这两个方法：
+
+```ts
+interface MessageStore {
+  get(ref: MessageRef): Promise<MessageState | undefined>;
+  save(ref: MessageRef, state: MessageState): Promise<void>;
+}
+
+interface MessageRef {
+  platform: string;
+  conversationId: string;
+  messageId: string;
+}
+
+type MessageState = { source: string; state: Record<string, unknown> };
+```
+
+`createSlackUI` 用 `"slack"` 作为平台、频道 id 作为 `conversationId`、消息时间戳作为 `messageId`。
+
+## `createEngine(channel, options?)`
+
+引擎是 `createSlackUI` 的底层实现，也是 Teams、Discord、Telegram 和 WhatsApp 的 API。它绑定一个平台的渠道，返回围绕程序及其状态的一组函数。它不存储任何内容，也不对接任何传输层：输出由你发送，状态由你保存。
+
+```ts
+function createEngine<Out>(
+  channel: ChannelLibrary<Out>,
+  options?: { toolProvider?: ToolProvider | null; quiet?: boolean },
+): Engine<Out>;
+
+interface Engine<Out> {
+  renderState(source: string, state?: Snapshot): Promise<RenderResult<Out>>;
+  applyInteraction(
+    source: string,
+    state: Snapshot,
+    interaction?: Interaction,
+  ): Promise<RenderResult<Out>>;
+  applyAction(
+    source: string,
+    state: Snapshot,
+    actionId: string,
+    value?: unknown,
+  ): Promise<RenderResult<Out>>;
+  submitForm(
+    source: string,
+    state: Snapshot,
+    formId: string,
+    patch: Snapshot,
+  ): Promise<RenderResult<Out>>;
+}
+```
+
+- `toolProvider` 负责 `Query()` 与 `Mutation()` 调用。没有它时，查询求值为默认值。
+- `quiet` 屏蔽解析警告，适用于流式期间渲染部分程序的引擎。
+- 不带 `state` 的 `renderState` 从程序的 `$variable` 声明出发。
+- `applyAction` 和 `submitForm` 是 `applyInteraction` 的简写。
+
+`ToolProvider` 和 `ToolSpec` 是 `@openuidev/lang-core` 中的类型。本包不会重新导出它们。
+
+### `Interaction`
+
+各平台的事件模型最终都归约为一种形状：
+
+```ts
+type Interaction = {
+  actionId?: string;
+  value?: unknown;
+  patch?: Record<string, unknown>;
+};
+```
+
+| 形状                  | 场景                                                         |
+| :-------------------- | :----------------------------------------------------------- |
+| `{ actionId }`        | 按钮点击                                                     |
+| `{ actionId, value }` | 控件变化，如下拉选择或日期选择器                             |
+| `{ actionId, patch }` | 批量提交，如 Slack 模态框或 Teams 的 `Action.Submit`         |
+
+`patch` 会先合并进状态。随后 `actionId` 解析为按钮的动作、被设置为 `value` 的绑定输入，或按表单 id 查到的表单动作。
+
+### `RenderResult`
+
+| 字段        | 类型                          | 说明                                                         |
+| :---------- | :---------------------------- | :----------------------------------------------------------- |
+| `output`    | `Out`                         | 平台载荷。类型取决于渠道                                     |
+| `text`      | `string`                      | 用于通知的纯文本回退内容                                     |
+| `actionMap` | `Record<string, ActionEntry>` | 每个交互元素的行为，按动作 id 索引                           |
+| `charts`    | `ChartSpec[]`                 | 卡片中的全部图表，供以图片形式投递图表的平台使用             |
+| `forms`     | `Record<string, FormSpec>`    | 按表单 id 索引的表单 spec。只有 Slack 库有 `Form`            |
+| `state`     | `Snapshot`                    | 为下一次交互保存的状态                                       |
+
+如果模型输出无法解析为根组件，`output` 会是渠道的错误消息，而不是抛出异常。
+
+## Teams、Discord、Telegram 和 WhatsApp
+
+每个平台子路径都会导出自己的渠道、[入口点](#入口点)表中的辅助函数，以及一个提示词构建器：
+
+```ts
+function buildSystemPrompt(tools?: ToolSpec[], extraRules?: string[]): string;
+```
+
+传入 `tools` 会在提示词中启用 `Query()` 与 `Mutation()`。与 `createSlackUI` 不同，这里接受 lang-core 的 `ToolSpec`，其中 `outputSchema` 是必填项。没有输出的工具传 `{}`。每个子路径还导出 `systemPrompt`（不含工具的提示词）和 `library`（该平台的组件库）。
+
+一个 Teams 机器人把这些部件接到自己的传输层和存储上：
+
+```ts
+import { createEngine, MemoryStore } from "@openuidev/channels";
+import { buildSystemPrompt, decodeSubmit, teamsChannel } from "@openuidev/channels/teams";
+
+const engine = createEngine(teamsChannel, { toolProvider });
+const store = new MemoryStore();
+const system = buildSystemPrompt(toolSpecs);
+
+// A new message: generate a program with `system`, then render and send it.
+const result = await engine.renderState(source);
+const messageId = await sendAdaptiveCard(conversationId, result.output);
+const ref = { platform: "teams", conversationId, messageId };
+await store.save(ref, { source, state: result.state });
+
+// An Action.Submit: restore the card, apply the interaction, and update the message.
+const saved = await store.get(ref);
+if (saved) {
+  const next = await engine.applyInteraction(
+    saved.source,
+    saved.state,
+    decodeSubmit(activity.value),
+  );
+  await updateAdaptiveCard(conversationId, messageId, next.output);
+  await store.save(ref, { source: saved.source, state: next.state });
+}
+```
+
+`sendAdaptiveCard` 和 `updateAdaptiveCard` 代表你自己的传输实现。Discord、Telegram 和 WhatsApp 遵循相同模式，使用各自的渠道和解码器。
+
+每个平台需要规划的事项：
+
+- **Teams**：`output` 是一张完整的 Adaptive Card，原位更新。表单是内联的：按下任何按钮都会提交卡片上的所有输入。`decodeSubmit` 把 `$variable` 输入作为 `patch` 返回，并把数字字符串转换为数字。
+- **Discord**：`output` 是 Components V2 消息体（`flags` 加一个容器）。用 `POST /channels/{id}/messages` 发送，并以 `UPDATE_MESSAGE`（type 7）响应每个组件交互来原位更新。`decodeComponent(interaction.data)` 返回该交互，对 Form 按钮则返回 `{ formId }`：用数据为 `formModal(formId, result.forms[formId])` 的 `MODAL`（type 9）响应它，然后把模态框提交传给 `decodeModalSubmit`。消息没有文本或数字输入，因此键入的值要通过模态框传递。表格渲染为对齐的等宽文本。一条消息容纳 40 个组件和 4000 个文本字符；超出内容会被丢弃并输出控制台警告。需在 3 秒内响应交互，否则先 defer。`createCardPreview(edit, render)` 通过编辑消息来流式输出部分卡片，最终渲染前不附带图表附件。每条消息都设置 `allowed_mentions: { parse: [] }`，因此卡片中的文本永远不会 @ 任何人。
+- **Telegram**：`output` 是 `{ blocks, keyboard }`。用 `sendRichMessage` 发送，`keyboard` 作为内联键盘，并原位编辑。回调数据限制为 64 字节。放不下的按钮或选项会被跳过并输出控制台警告，因此选项值必须是短 id。
+- **WhatsApp**：`output` 是一组 Cloud API 消息载荷。为每条加上 `messaging_product` 和 `to` 并按顺序发送。消息无法编辑，因此每次交互都会把更新后的卡片作为新消息发送。一张卡片容纳 3 个按钮，一个列表容纳 10 个选项，超出部分会被丢弃并输出控制台警告。列表选项可以携带第二行文字（`Option(value, label, description?)`），列表和卡片可以带可选的页眉和页脚。卡片还可以在文字上方显示照片（`Card(text, buttons?, footer?, image?)`），`Location(latitude, longitude, name?, address?)` 会发送原生地图标记。模型生成期间，POST `typingIndicator(messageId)` 可在用户消息上显示“正在输入…”。
+
+## 图表
+
+模型编写 `Chart(type, labels, values, title?, series?, xLabel?, yLabel?)`，其中 `type` 是 `bar`、`line`、`pie` 或 `area`。
+
+在 Slack 上，图表以 `data_visualization` 块原生渲染。每条消息最多允许两个，更多图表会变成占位块，默认的 `deliver` 会将其丢弃。如果工作区拒绝原生图表块，默认的 `deliver` 会发送不带图表的卡片。
+
+Teams、Discord、Telegram 和 WhatsApp 以图片形式接收图表。每个图表以 `ChartSpec` 出现在 `result.charts` 中，并在 `output` 中以一个标记出现，由你的传输实现替换为上传后的图片：
+
+```ts
+import { renderChartPng } from "@openuidev/channels/ui/charts";
+
+for (const spec of result.charts) {
+  const png: Buffer = renderChartPng(spec);
+  // Upload `png`, then replace the marker for `spec.id` in `result.output`.
+}
+```
+
+传入 `renderChartPng(spec, { theme: "dark" })` 可获得适合深色模式聊天的深色背景。
+
+| 平台     | `output` 中的标记                                                               |
+| :------- | :------------------------------------------------------------------------------ |
+| Slack    | 占位图片块，用 `isChartPlaceholder` 检测。其 `block_id` 是图表 id               |
+| Teams    | `Image` 元素，URL 为 `CHART_MARKER_PREFIX` 加图表 id                            |
+| Discord  | 媒体画廊项，URL 为 `attachment://` 加图表 id 和 `.png`                          |
+| Telegram | 引用 `attach://` 加图表 id 的照片块                                             |
+| WhatsApp | 携带 `chartId` 的消息                                                           |
+
+## 其他导出
+
+以下内容可用于自定义投递、存储布局、组件或平台：
+
+| 入口点                         | 导出                                                            | 说明                                                                                |
+| :----------------------------- | :-------------------------------------------------------------- | :---------------------------------------------------------------------------------- |
+| `@openuidev/channels`          | `defineBlockComponent`                                          | 由名称、Zod props、描述和一个 `render` 函数定义组件                                 |
+| `@openuidev/channels`          | `walkTree`、`WalkResult`                                        | 遍历解析后的树，把每个节点分派给其组件的 `render` 函数                              |
+| `@openuidev/channels`          | `ChannelLibrary`、`RenderFn`、`RenderArgs`、`WalkCtx`           | 平台库需要实现的契约                                                                |
+| `@openuidev/channels`          | `Snapshot`、`ActionEntry`、`MessageRef`、`MessageState`         | 状态与 store 类型                                                                   |
+| `@openuidev/channels/slack`    | `createCardPreview`、`CardPreview`、`CardPreviewOptions`        | 用防抖的 `chat.update` 调用把部分渲染流式写入消息                                   |
+| `@openuidev/channels/slack`    | `buildModal`、`fieldSpec`                                       | 从 `FormSpec` 构建模态框视图，从表单字段节点构建 `FieldSpec`                        |
+| `@openuidev/channels/slack`    | `chartBlock`、`chartPlaceholderBlock`、`CHART_PLACEHOLDER_URL`  | 构建原生图表块或其占位块                                                            |
+| `@openuidev/channels/slack`    | `isChartBlock`、`isChartPlaceholder`                            | 检测原生图表块和图表占位块                                                          |
+| `@openuidev/channels/slack`    | `SlackUIOptions`、`SlackTools`、`SlackToolSpec`、`StreamedCard` | `createSlackUI` 所需的类型，含 `SlackUI` 和 `SlackDeliverArgs`                      |
+| `@openuidev/channels/telegram` | `richText`                                                      | 把轻量行内 markdown 转换为 Telegram 富文本                                          |
+| `@openuidev/channels/discord`  | `createCardPreview`、`DiscordCardPreview`、`IS_COMPONENTS_V2`   | 通过你的编辑函数把部分渲染流式写入消息                                              |
+
+自己调用 `createCardPreview` 时，请传入用 `quiet: true` 且不带工具提供者创建的引擎，这样部分程序会使用查询默认值，而不会在每次更新时调用工具。
+
+渲染管线和 Slack 组件清单见本包的 [`ARCHITECTURE.md`](https://github.com/thesysdev/openui/blob/main/packages/channels/ARCHITECTURE.md)。

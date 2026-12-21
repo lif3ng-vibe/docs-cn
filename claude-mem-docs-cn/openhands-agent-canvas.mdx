@@ -1,0 +1,75 @@
+---
+title: OpenHands Agent Canvas
+description: "在 OpenHands Agent Canvas 中通过其 MCP 服务器设置检索、召回（recall）并显式保存（explicit save）Claude-Mem 记忆。"
+---
+
+OpenHands Agent Canvas 可以把 Claude-Mem 自带的 stdio MCP 服务器作为自定义 MCP 服务器运行。本指南覆盖检索、时间线、选定观察记录（observation）取回与显式保存。它不添加自动捕获（automatic capture），也不添加上下文注入（context injection）。
+
+已在 macOS 上测试：Agent Canvas 1.48.0（`npx @openhands/agent-canvas`，本地后端）及其默认 OpenHands 智能体，对照以 Node.js v24.22.1 启动的 Claude-Mem 17.2.4。未测试：Windows、Linux、Canvas 桌面应用、Docker 镜像、云端后端，以及包含空格的路径。官方参考：[安装 Agent Canvas](https://docs.openhands.dev/openhands/usage/agent-canvas/setup) 与 [MCP 设置](https://docs.openhands.dev/openhands/usage/settings/mcp-settings)。
+
+OpenHands CLI 不在覆盖范围内：其[安装页](https://docs.openhands.dev/openhands/usage/cli/installation)说明它已不再积极维护，并指向 Agent Canvas。
+
+## 要求
+
+- 运行于**本地**后端的 Agent Canvas，并在其自身的 LLM 设置中配置了模型。在云端后端上，stdio 服务器在对话沙箱内启动，你的本地 worker 在那里不可达。
+- 一个 Claude-Mem worker。未设置 `CLAUDE_MEM_WORKER_URL` 时，MCP 服务器会在 worker 未运行时尝试启动本地 worker。如果你设置了 `CLAUDE_MEM_WORKER_URL`，自动启动即被关闭，因此请先自行启动该 worker。
+- Node.js，以及 Claude-Mem 的 `plugin/scripts/mcp-server.cjs` 绝对路径。通过插件市场安装时，它通常位于 `~/.claude/plugins/marketplaces/thedotmack/plugin/scripts/mcp-server.cjs`；请使用你的机器上实际存在的路径，并写全。
+- 无需 CMEM Pro 账户，也无需在 Agent Canvas 中填入任何 Claude-Mem 凭据：这条连接直接与你的本地 worker 通信。Agent Canvas 仍需要自己的模型设置。
+
+## 连接
+
+在 Agent Canvas 中打开 **Customize → MCP Servers**。如果已有 `claude-mem` 条目，选择 **Edit claude-mem** 并更新它；服务器名必须唯一。否则选择 **Add custom server** 并填写：
+
+| 字段 | 值 |
+| --- | --- |
+| Server Type | `STDIO` |
+| Name | `claude-mem` |
+| Command | `node` 的绝对路径（例如 `which node` 的输出） |
+| Command Arguments | `mcp-server.cjs` 的绝对路径 |
+| Environment Variables | 可选：当你的 worker 不在默认地址时，设置 `CLAUDE_MEM_WORKER_URL=http://127.0.0.1:<port>` |
+
+选择 **Test connection**，再选择 **Add Server**。测试中它报告 `Connected — 21 tool(s) available`；该数字取决于启用了哪些 Claude-Mem 功能。Agent Canvas 会把该条目存储在其针对该后端自己的设置中；请从该页面管理它，而不要直接编辑设置文件。更改对新对话生效。
+
+已测试的配置把 `CLAUDE_MEM_WORKER_URL` 指向一个隔离的 worker。未设置该变量、直接通过默认 worker 地址连接的情形未测试。
+
+## 保存与召回
+
+启动一个新对话并检查完整往返，显式点名所用工具与项目。下面会在你指定的项目中保存一条测试记忆：
+
+> 只使用 claude-mem 的 MCP 工具。调用 `save_memory`，文本为 "Restore must reject snapshots missing required tables."，项目为 "memory-practice"。然后调用 `search`，查询为 "restore"、项目为 "memory-practice"；调用 `timeline`，查询为 "restore"、项目为 "memory-practice"；再以 `search` 返回的 ID 调用 `get_observations`。
+
+当 `save_memory` 返回一个已保存的 ID，且 `get_observations` 返回该 ID 连同你保存的文本时，检查即通过。请阅读工具结果本身：测试中，智能体的摘要有一次描述了一个工具实际并未应用的项目过滤器。
+
+Agent Canvas 会拒绝工具 schema 未声明的参数，因此请与已声明的参数保持一致：
+
+- `search` 与 `timeline` 声明了 `project`。请传入它以限定读取范围。
+- 17.2.5 之后的版本中，`get_observations` 声明了 `project`（[#6791](https://github.com/thedotmack/claude-mem/pull/6791)）。在那里也请传入相同的 `project`。
+- 在 17.2.5 及更早版本中，`get_observations` 只声明 `ids` 与 `projectId`，Agent Canvas 会把其上的 `project` 当作多余输入而拒绝。在这些版本上请只用 `ids` 调用它。该读取不按项目过滤，因此只传入你刚从限定项目的 `search` 或 `timeline` 中挑出的 ID。
+- 不要在本地 worker 上使用 `projectId`：worker 不会把它作为项目过滤器应用。17.2.5 之后的版本在 `search`、`timeline` 与 `get_observations` 上会拒绝只给 `projectId` 而不给 `project` 的调用，并返回错误而不是执行读取。
+
+## 数据与访问
+
+- 被召回的记忆会成为 Agent Canvas 对话的一部分，因此会被发送给该对话所用的任何模型提供商（provider）。
+- `save_memory` 写入你的本地 worker。已保存记忆此后的走向遵循你既有的 Claude-Mem 设置，例如开启了的云同步（cloud sync）。
+- 项目参数只限定查询范围；它们不是多用户授权边界。这条本地 MCP 连接可以使用 worker 所有者可用的工具与数据。
+- 要停用它，请按[断开](#断开)所述禁用或删除该服务器。
+
+## 可用功能
+
+| 能力（capability） | 状态 |
+| --- | --- |
+| 检索、时间线、`get_observations` | 是，通过 MCP |
+| 显式 `save_memory` | 是，通过 MCP |
+| 自动捕获 Agent Canvas 对话 | 否 |
+| 自动上下文注入 | 否 |
+| 通知或导出 | 本集成不设置 |
+
+## 故障排查
+
+- **Test connection 失败**：检查两个路径都是绝对路径，且 `node` 能在终端中运行。
+- **工具报错**：确认 worker 正在运行，并阅读工具的错误文本。如果 worker 不在默认地址，请在服务器的环境变量中设置 `CLAUDE_MEM_WORKER_URL`。
+- **`Extra inputs are not permitted`**：调用传入了工具未声明的参数，通常是 17.2.5 或更早版本中 `get_observations` 上的 `project`。参见[保存与召回](#保存与召回)。
+
+## 断开
+
+在 **Customize → MCP Servers** 中，关闭 `claude-mem` 卡片上的开关即可禁用它；或选择 **Edit claude-mem** 再选择 **Delete** 将其移除。之后请启动一个新对话；已在运行的对话保留其工具。其他服务器保留各自配置。已保存的记忆仍留在 worker 中。

@@ -32,7 +32,33 @@ description: 重新部署仍保留在部署服务器上的旧版应用镜像。
 
 能否回滚取决于镜像保留策略。在 **Image retention** 下设置 **Images to keep**，然后选择 **Save changes**（保存更改）。服务器级别的设置可以禁用镜像保留，并覆盖应用层面的取值。
 
-被清理掉的镜像不会再出现在回滚目标中。镜像仓库里可能还留有另一份副本，但要恢复它，只能部署一个可用的镜像引用，而不是依赖本地已经缺失的回滚条目。
+当应用不推送镜像到 Docker 镜像仓库时，被清理掉的镜像不会再出现在回滚目标中。
+
+## Docker 镜像仓库中的镜像
+
+当应用把镜像推送到 [Docker 镜像仓库](/applications/builds/docker-registries)时，**Available images** 中还会显示最近 10 次成功生产部署的 commit 镜像。这样，即使清理已经把某个镜像从服务器上移除，你也能回滚到它。
+
+Coolify 在满足以下条件时显示这些镜像：
+
+- **常规（General）> Docker Registry > Docker Image** 中有值
+- 应用从 Git 源构建（而不是 Docker Image 或 Docker Compose 构建包）
+- 应用没有使用你粘贴到 Coolify 的 Dockerfile，因为这类部署总是推送 `latest` 标签
+
+Coolify 对每个 commit 只计一次。预览部署不包含在内。
+
+仅存在于镜像仓库中的镜像带有 **In registry**（在镜像仓库中）标记，其日期显示的是 Coolify 部署它的时间（**Deployed**），而不是 Docker 构建它的时间（**Built**）。当服务器和镜像仓库存在相同的标签时，列表显示服务器上的那个镜像。
+
+回滚到服务器上没有的镜像时，部署会先从镜像仓库拉取它。部署日志会显示 `not found on the server. Pulling it from the Docker registry.` 字样。对私有镜像仓库，请在回滚前先在服务器上登录该镜像仓库。参见[认证私有镜像仓库](/applications/builds/docker-registries#认证私有镜像仓库)。
+
+<Callout type="info" title="镜像仓库保留">
+
+Coolify 不会检查镜像仓库中是否仍然存在该镜像。如果拉取失败，例如镜像仓库已删除该标签，部署会基于 Git 源重新构建该 commit。
+
+</Callout>
+
+API 端点 `GET /applications/{uuid}/rollback-images` 返回同样的列表。每个镜像都有一个 `source` 字段：`local` 表示服务器上的镜像，`registry` 表示仅存在于 Docker 镜像仓库中的镜像。
+
+要通过 API 回滚，请把镜像标签作为 `commit` 发送到 `POST /applications/{uuid}/rollback`。令牌需要 `deploy` 权限。`commit` 必须是该列表中的标签，或某次成功生产部署的 commit。否则，Coolify 会返回 `422`。
 
 <Callout type="warning" title="状态数据需单独备份">
 

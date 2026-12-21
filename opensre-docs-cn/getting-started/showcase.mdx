@@ -1,0 +1,41 @@
+---
+title: "案例展示"
+description: "看看 OpenSRE 实际运行起来是什么样子——安装、对话，再分享。"
+---
+
+想知道 OpenSRE 真正跑起来是什么样子吗？这里带你完整走一遍：首次安装、与智能体（agent）的首次对话，以及把自己的演示放上本页的方法。
+
+## 观看首次运行
+
+安装、登录，然后提出第一个问题。大多数人十分钟内即可完成。
+
+```bash
+curl -fsSL https://install.opensre.com | bash -s -- -dc
+opensre
+```
+
+首次启动时会提供一个演示：推荐的演示会分析你机器上的一个仓库，报告 CI/CD 可靠性以及因此损失的开发者时间。按 **E** 跳过演示，直接进入提问界面。
+
+<Frame>
+  ![推荐演示生成的 CI/CD 可靠性报告](/images/onboarding-ci-analysis-report.png)
+</Frame>
+
+试着提问：*为什么生产环境里的 payments-api pod 一直崩溃重启（crash-looping）？* 智能体会调用你已连接的工具，并直接在 Shell 中给出答案。
+
+更喜欢带截图的分步教程？从[快速开始](/getting-started/quickstart)入手。
+
+<CardGroup cols={2}>
+  <Card title="完整快速开始" icon="rocket" href="/getting-started/quickstart">
+    安装、登录，并提出你的第一个问题。
+  </Card>
+  <Card title="安装并启动" icon="play" href="/getting-started/quickstart#步骤-1：安装并启动-opensre">
+    从 curl 命令和 OpenSRE 欢迎界面开始。
+  </Card>
+</CardGroup>
+
+## 展示你构建的成果
+
+有用 OpenSRE 做过演示、运维手册（runbook）或复盘（postmortem）吗？
+
+1. 在 [GitHub Discussions](https://github.com/Tracer-Cloud/opensre/discussions) 中带上 **Showcase** 标签发帖——附上你运行过的命令、连接了哪些工具，以及（如有可能）已脱敏的输出。
+2. 分享内容时不妨参加[双周抽奖](/guides/bi-weekly-giveaway)——其中就有 OpenSRE 周边礼品。

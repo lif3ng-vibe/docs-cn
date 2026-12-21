@@ -1,0 +1,70 @@
+---
+title: "Orbit"
+description: "面向团队的自托管工作区，集任务、文档、聊天于一体，并为 AI 客户端提供 MCP 服务器。"
+category: "效率"
+icon: "/docs-cn/coolify/images/services/orbit-logo.svg"
+---
+
+# Orbit
+
+<ZoomImage src="/docs-cn/coolify/images/services/orbit-logo.svg" alt="Orbit 徽标" />
+
+## Orbit 是什么？
+
+Orbit 是一个面向团队的自托管（self-hosted）工作区。它将任务、文档与聊天整合到你自己服务器上的同一个应用中。AI 客户端连接其 MCP 服务器后即可读写你的任务与文档，数据不会离开你的服务器。
+
+- **任务（Tasks）**：支持自定义工作流的项目，提供列表、看板与时间线视图，包含子任务（sub-issues）、标签、GitHub 同步，并可从 Asana、Linear、Trello 导入。
+- **文档（Docs）**：带实时协同编辑的页面树，支持版本历史、搜索与 Notion 导入。
+- **聊天（Chat）**：频道、私信、话题串与文件。
+- **AI**：提供 MCP 服务器，OAuth 地址为 `<your domain>/mcp`。
+
+Coolify 模板运行 `ghcr.io/coollabsio/orbit` 镜像，并将 SQLite 数据库存放在持久化卷（volume）上。
+
+## 在 Coolify 上部署
+
+1. 进入 **Projects → New Resource**（项目 → 新建资源）。
+2. 从服务列表中选择 **Orbit**。
+3. 为 Orbit 服务设置一个 `https://` 域名。Orbit 以生产（production）模式运行，没有 HTTPS origin 时无法启动。
+4. 点击 **Deploy**（部署）。
+
+<Callout type="warning">
+请在服务器之外另存一份 `ORBIT_APP_KEY`。Orbit 使用该密钥加密已保存的机密（Secret）（SMTP 密码、集成令牌、双因素数据）。恢复数据库时若缺少相同密钥，将无法读取这些机密。
+</Callout>
+
+## 首次设置
+
+在全新的数据库上，Orbit 会在日志中输出一条 `Initial setup URL`。
+
+1. 在 Coolify 中打开 Orbit 服务的 **Logs**（日志）。
+2. 找到 `Initial setup URL` 这一行，并在浏览器中打开该 URL。
+3. 填写所有者与工作区表单。你在此创建的账户将成为 root 用户。
+
+如果设置令牌在你使用前过期，请重启该服务。启动时，Orbit 会移除过期令牌，并向日志输出一条新的 `Initial setup URL`。
+
+首次设置完成后，注册即关闭，成员只能通过邀请加入。root 用户可以在 **Admin → Settings**（管理 → 设置）中配置邮件，在 **Admin → Storage**（管理 → 存储）中配置 S3 存储。
+
+## 环境变量
+
+Coolify 会为你设置以下变量：
+
+| 变量 | 说明 |
+|----------|-------------|
+| `ORBIT_ENV` | 设置为 `production`。 |
+| `ORBIT_PUBLIC_ORIGIN` | 服务的公开 URL。必须以 `https://` 开头。 |
+| `ORBIT_TRUSTED_PROXIES` | 反向代理所在网络及用于健康检查的环回地址。默认值覆盖 Docker 私有网络。 |
+| `ORBIT_APP_KEY` | 自动生成的 base64 密钥（32 个随机字节），用于已保存的机密。 |
+
+当发现以 `ORBIT_` 开头的未知变量时，Orbit 将拒绝启动。所有受支持的变量请参阅 [Orbit 运维指南](https://github.com/coollabsio/orbit/blob/main/docs/operations.md?utm_source=coolify.io)。
+
+## 持久化存储
+
+| 卷 | 路径 | 内容 |
+|--------|------|---------|
+| `orbit-data` | `/var/lib/orbit` | SQLite 数据库与附件 |
+| `orbit-backups` | `/var/backups/orbit` | 本地备份，包括 Orbit 在迁移前创建的备份 |
+
+## 相关链接
+
+- [GitHub](https://github.com/coollabsio/orbit?utm_source=coolify.io)
+- [运维指南](https://github.com/coollabsio/orbit/blob/main/docs/operations.md?utm_source=coolify.io)
+- [MCP 设置](https://github.com/coollabsio/orbit/blob/main/docs/mcp.md?utm_source=coolify.io)

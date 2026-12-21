@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>设计 M — 手绘速写本</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Long+Cang&family=Caveat:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6f2e7; --card:#fdfaf2; --ink:#35342f; --pen:#2d3a8c; --red:#c9342b;
+    --hl:rgba(255,224,0,.4); --mut:#6b675e;
+    --hand:'Long Cang','Noto Sans SC',cursive;
+    --lat:'Caveat','Long Cang',cursive;
+    --sans:'Noto Sans SC',sans-serif;
+    --mono:'JetBrains Mono','Noto Sans SC',monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{overflow-x:hidden}
+  body{
+    background-color:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.85;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");
+  }
+  .page{width:1280px;margin:0 auto}
+  ::selection{background:rgba(255,224,0,.45)}
+  a{color:inherit}
+  /* 手绘歪斜框 */
+  .sk{border:2px solid var(--ink);border-radius:255px 15px 225px 15px/15px 225px 15px 255px}
+  /* 纸胶带 */
+  .tape{position:absolute;width:88px;height:25px;background:rgba(255,200,80,.55);top:-13px;left:26px;transform:rotate(-5deg);box-shadow:0 1px 3px rgba(53,52,47,.16);z-index:3}
+  .tape.w{background:repeating-linear-gradient(90deg,rgba(255,255,255,.8) 0 7px,rgba(240,234,218,.35) 7px 14px)}
+  .tape.r{left:auto;right:30px;transform:rotate(4deg)}
+  /* 荧光笔 */
+  .hl{background-image:linear-gradient(104deg,transparent 0.9%,var(--hl) 2.4%,rgba(255,224,0,.35) 97%,transparent 98%);background-size:100% 44%;background-position:0 94%;background-repeat:no-repeat;padding:0 5px}
+  .hlfull{background-image:linear-gradient(104deg,transparent 0.9%,var(--hl) 2.4%,rgba(255,224,0,.35) 97%,transparent 98%);padding:2px 8px;border-radius:5px}
+
+  /* ===== 顶栏 ===== */
+  .top{display:flex;align-items:center;gap:16px;height:66px;padding:0 30px;border-bottom:2px solid rgba(53,52,47,.65);position:relative}
+  .top::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:2px;background:repeating-linear-gradient(90deg,rgba(53,52,47,.32) 0 10px,transparent 10px 17px)}
+  .logo{display:flex;align-items:center;gap:10px}
+  .logo .mark{width:32px;height:32px;flex:none;border:2px solid var(--pen);border-radius:10px 4px 12px 5px/5px 11px 4px 12px;display:inline-flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px;font-weight:700;color:var(--pen);transform:rotate(-2deg);background:rgba(255,255,255,.4)}
+  .logo .cn{font-family:var(--hand);font-size:25px;line-height:1;color:var(--pen)}
+  .logo .en{font-family:var(--lat);font-size:17px;font-weight:600;color:var(--mut);margin-top:4px}
+  .toplinks{display:flex;gap:10px;margin-left:14px}
+  .toplinks a{font-family:var(--hand);font-size:22px;line-height:1;text-decoration:none;color:#57544c;padding:5px 12px;position:relative}
+  .toplinks a.on{color:var(--pen)}
+  .toplinks a.on::after{content:"";position:absolute;inset:-1px -3px;border:2px solid var(--red);border-radius:55% 45% 60% 48%/58% 52% 48% 60%;transform:rotate(-2deg)}
+  .grow{flex:1}
+  .pill{font-family:var(--lat);font-size:16px;font-weight:600;line-height:1.4;border:1.8px solid var(--ink);border-radius:12px 4px 14px 5px/5px 13px 4px 12px;padding:1px 13px;transform:rotate(1.5deg);color:var(--ink)}
+  .gh{margin-left:8px;display:flex;align-items:center;gap:8px;font-family:var(--lat);font-size:17px;font-weight:600;text-decoration:none;color:var(--ink);border-bottom:2px solid rgba(53,52,47,.4);padding-bottom:2px;transform:rotate(-.5deg)}
+  .gh svg{width:18px;height:18px;fill:var(--ink)}
+
+  /* ===== 文档页两栏 ===== */
+  .doc{display:grid;grid-template-columns:274px minmax(0,1fr)}
+  .lnav{padding:20px 18px 34px 34px;border-right:2px solid rgba(201,52,43,.35);position:relative}
+  .holes{position:absolute;left:10px;top:46px;display:flex;flex-direction:column;gap:158px}
+  .holes i{width:15px;height:15px;border-radius:50%;background:#ece6d5;border:1.6px solid rgba(53,52,47,.3);box-shadow:inset 0 2px 3px rgba(53,52,47,.28)}
+  .lgrp{font-family:var(--hand);font-size:22px;line-height:1.2;color:var(--pen);margin:22px 0 6px;position:relative;width:max-content}
+  .lgrp::after{content:"";position:absolute;left:0;right:-8px;bottom:0;height:3px;background:repeating-linear-gradient(90deg,rgba(45,58,140,.42) 0 8px,transparent 8px 13px)}
+  .lnav a{display:flex;align-items:center;gap:9px;text-decoration:none;font-family:var(--hand);font-size:19.5px;line-height:1.4;color:#4a4841;padding:5px 4px;position:relative}
+  .bx{flex:none;width:11px;height:11px;border:1.7px solid rgba(53,52,47,.6);border-radius:3px 5px 2px 6px/5px 3px 6px 2px;transform:rotate(-2deg);margin-top:2px}
+  .bx svg{display:block;width:15px;height:15px;margin:-4px 0 0 -4px}
+  .tag{margin-left:auto;font-family:var(--lat);font-size:13.5px;font-weight:600;line-height:1.5;color:var(--mut);border:1.4px solid rgba(53,52,47,.42);border-radius:8px 3px 9px 4px/4px 8px 3px 9px;padding:0 6px;transform:rotate(2deg)}
+  .lnav a.on{color:var(--pen)}
+  .lnav a.on::after{content:"";position:absolute;inset:-4px -8px;border:2.2px solid var(--red);border-radius:52% 48% 58% 46%/58% 52% 46% 58%;transform:rotate(-1.6deg)}
+
+  .main{padding:32px 48px 64px 44px;position:relative}
+  .meta{display:flex;align-items:center;gap:14px;margin-bottom:4px}
+  .meta .m1{font-family:var(--hand);font-size:18px;line-height:1.5;color:var(--pen);border:1.8px solid var(--pen);border-radius:12px 4px 14px 5px/5px 13px 4px 12px;padding:0 13px;transform:rotate(-1.5deg)}
+  .meta .m2{font-family:var(--hand);font-size:17px;line-height:1.5;color:#3d6b35;border:1.8px dashed #3d6b35;border-radius:10px 4px 12px 5px/5px 11px 4px 12px;padding:0 11px;transform:rotate(1deg)}
+  .meta .upd{margin-left:auto;font-family:var(--lat);font-size:16.5px;font-weight:600;color:var(--mut)}
+  h1{font-family:var(--hand);font-size:56px;font-weight:400;line-height:1.18;color:var(--ink);margin:8px 0 2px}
+  h1 .lat{font-family:var(--lat);font-size:31px;font-weight:600;color:var(--mut);margin-left:12px}
+  .lead{color:#57544c;font-size:15.5px;max-width:660px;margin-bottom:16px;padding-bottom:13px;border-bottom:2px dashed rgba(53,52,47,.35)}
+  h2{font-family:var(--hand);font-size:29px;font-weight:400;line-height:1.3;color:var(--pen);margin:30px 0 10px;display:flex;align-items:center;gap:11px}
+  h2 svg{width:38px;height:20px;flex:none}
+  p{margin:0 0 14px}
+  strong{font-weight:700}
+  em{font-style:normal;color:var(--red);font-family:var(--lat);font-size:1.18em;line-height:1;font-weight:600}
+
+  /* 手账表格 */
+  .jt{border:2px solid var(--ink);border-radius:26px 10px 30px 12px/12px 28px 10px 32px;background:rgba(255,255,255,.38);padding:2px 18px 6px;margin:12px 0 18px}
+  .jt.alt{border-radius:12px 28px 10px 32px/30px 12px 26px 10px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th{font-family:var(--hand);font-size:20px;font-weight:400;line-height:1.5;color:var(--pen);text-align:left;padding:10px 12px 5px;border-bottom:2px solid rgba(45,58,140,.55)}
+  td{padding:9px 12px;border-bottom:1.6px dashed rgba(53,52,47,.42);vertical-align:top;color:#3c3a34;line-height:1.75}
+  tr:last-child td{border-bottom:none}
+  td code,.ic{font-family:var(--mono);font-size:12px;background:rgba(45,58,140,.07);border:1px solid rgba(45,58,140,.3);border-radius:5px 8px 4px 9px/8px 4px 9px 5px;padding:0 5px;color:var(--pen);overflow-wrap:anywhere}
+  td b{color:var(--ink);font-weight:700}
+  .cc{position:relative;display:inline-block;padding:0 3px}
+  .cc::after{content:"";position:absolute;inset:-4px -8px;border:1.8px solid rgba(45,58,140,.6);border-radius:58% 45% 60% 48%/52% 60% 45% 58%;transform:rotate(-2deg)}
+  .cc.r::after{border-color:rgba(201,52,43,.62);border-radius:48% 58% 46% 60%/58% 48% 60% 45%;transform:rotate(1.6deg)}
+
+  /* 便利贴 tip */
+  .tip{position:relative;background:#ffe98a;box-shadow:2px 5px 10px rgba(53,52,47,.18);padding:18px 20px 14px;margin:26px 8px 24px;transform:rotate(-1deg);font-size:14.5px;max-width:820px}
+  .tip .tape{left:50%;margin-left:-44px;top:-13px;transform:rotate(-2deg)}
+  .tip em{font-size:1.15em}
+
+  /* 方格纸代码卡 */
+  .codecard{position:relative;background-color:var(--card);
+    background-image:linear-gradient(rgba(96,130,185,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(96,130,185,.16) 1px,transparent 1px);
+    background-size:20px 20px;border:2px solid var(--ink);border-radius:255px 15px 225px 15px/15px 225px 15px 255px;
+    padding:22px 28px 16px;margin:16px 0;box-shadow:3px 6px 12px rgba(53,52,47,.13)}
+  .codecard pre{font-family:var(--mono);font-size:12.5px;line-height:1.8;color:var(--ink);background:none;padding:0;margin:0;overflow:visible}
+  .k{color:var(--pen);font-weight:500}
+  .s{color:#a24936}
+  .v{color:#3d6b5a}
+  .c1{color:#8f897b}
+  .vital{position:absolute;top:-17px;right:34px;width:58px;height:58px;border-radius:50%;background:#d0392e;border:2px dashed rgba(255,255,255,.55);color:#fdf6e3;font-family:var(--lat);font-size:21px;font-weight:700;display:flex;align-items:center;justify-content:center;transform:rotate(9deg);box-shadow:1px 3px 6px rgba(53,52,47,.28)}
+  .yamlcap{position:absolute;right:116px;top:-16px;font-family:var(--lat);font-size:19px;font-weight:600;color:var(--red);transform:rotate(-4deg)}
+
+  /* 上一页 / 下一页 */
+  .prevnext{display:flex;justify-content:space-between;align-items:center;margin-top:40px;padding-top:18px;border-top:2px dashed rgba(53,52,47,.35)}
+  .prevnext a{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--pen)}
+  .prevnext a .t{font-family:var(--hand);font-size:24px;line-height:1.2}
+  .prevnext a small{display:block;font-family:var(--lat);font-size:14px;font-weight:600;color:var(--mut);line-height:1.1}
+  .prevnext svg{width:46px;height:22px;flex:none}
+
+  /* 铅笔涂鸦 */
+  .doodle{position:absolute;pointer-events:none}
+  .doodle g{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.5}
+  .dr{top:128px;right:56px;width:56px;height:56px;transform:rotate(9deg)}
+  .dg{bottom:30px;right:340px;width:42px;height:42px;transform:rotate(-7deg)}
+
+  /* 翻页分隔 */
+  .pagediv{display:flex;align-items:center;gap:16px;padding:28px 60px 20px}
+  .pagediv .ln{flex:1;border-top:2px dashed rgba(53,52,47,.4)}
+  .pagediv .tg{font-family:var(--lat);font-size:20px;font-weight:600;color:var(--mut);transform:rotate(-1.2deg);white-space:nowrap}
+
+  /* ===== 首页 ===== */
+  .hero{display:grid;grid-template-columns:1.06fr .94fr;gap:42px;padding:50px 60px 12px;align-items:start}
+  .hero h1{font-size:61px;line-height:1.24;margin:4px 0 0}
+  .hero h1 .lat{font-family:var(--lat);font-size:47px;font-weight:600;color:var(--pen);margin:0 6px}
+  .circled{position:relative;display:inline-block}
+  .circled svg{position:absolute;left:-18px;top:-12px;width:calc(100% + 36px);height:calc(100% + 26px);transform:rotate(-1.6deg);overflow:visible;pointer-events:none}
+  .hero .sub{font-size:15.5px;color:#57544c;margin:20px 0 28px;max-width:545px}
+  .cta{display:flex;gap:20px;align-items:center}
+  .cta a{font-family:var(--hand);font-size:26px;line-height:1;text-decoration:none;color:var(--pen);border:2.5px solid var(--pen);border-radius:255px 15px 225px 15px/15px 225px 15px 255px;padding:14px 30px 12px;transform:rotate(-1.2deg);background:rgba(255,255,255,.35)}
+  .cta a.sec{color:var(--ink);border:2px dashed var(--ink);border-radius:15px 225px 15px 255px/255px 15px 225px 15px;transform:rotate(1deg);padding:15px 26px 13px;font-size:24px}
+  .cta .psa{width:52px;height:26px;flex:none;transform:rotate(-4deg)}
+
+  /* 流程涂鸦卡（方格纸） */
+  .flowcard{position:relative;background-color:var(--card);
+    background-image:linear-gradient(rgba(96,130,185,.15) 1px,transparent 1px),linear-gradient(90deg,rgba(96,130,185,.15) 1px,transparent 1px);
+    background-size:20px 20px;border:2px solid var(--ink);border-radius:255px 15px 225px 15px/15px 225px 15px 255px;
+    padding:26px 24px 18px;transform:rotate(.6deg);box-shadow:3px 6px 12px rgba(53,52,47,.14)}
+  .flowcard .head{font-family:var(--lat);font-size:19px;font-weight:600;color:var(--mut);margin-bottom:6px}
+  .flowcard .prompt{font-family:var(--mono);font-size:13.5px;color:var(--ink);margin:0 0 2px 4px}
+  .flowcard .prompt .ps{color:var(--red);font-weight:700}
+  .flowcard .cap{font-family:var(--hand);font-size:20px;line-height:1.5;color:#57544c;margin-top:8px;text-align:center}
+
+  /* 便签 stats */
+  .notes{display:flex;justify-content:center;gap:28px;padding:34px 60px 58px}
+  .note{position:relative;width:248px;padding:20px 18px 16px;box-shadow:2px 6px 11px rgba(53,52,47,.2);border-radius:3px 10px 4px 8px}
+  .note .tape{left:50%;margin-left:-44px}
+  .note .num{font-family:var(--lat);font-weight:700;font-size:50px;line-height:1;color:var(--ink)}
+  .note .cap{font-family:var(--hand);font-size:21px;line-height:1.3;color:#3c3a34;margin-top:3px}
+  .note.y{background:#ffe98a;transform:rotate(-2deg)}
+  .note.b{background:#c3daf3;transform:rotate(1.8deg)}
+  .note.g{background:#cfe8c0;transform:rotate(-1.4deg)}
+  .note.p{background:#f6cbd4;transform:rotate(2.2deg)}
+
+  /* 核心概念 */
+  .dense{padding:34px 64px 74px;position:relative}
+  .dense h2{font-size:34px;margin:0 0 4px}
+  .dense .lead2{color:#57544c;font-size:14.5px;margin-bottom:16px}
+  .dense .jt{margin-top:14px}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ===== 文档页 ===== -->
+<header class="top">
+  <div class="logo"><span class="mark">&gt;_</span><span class="cn">最佳实践</span><span class="en">claude-code-best-practice</span></div>
+  <nav class="toplinks">
+    <a href="#">教程</a><a href="#" class="on">最佳实践</a><a href="#">技巧</a><a href="#">工作流</a><a href="#">报告</a>
+  </nav>
+  <div class="grow"></div>
+  <span class="pill">v2.1.348</span>
+  <a class="gh" href="#"><svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>shanraisshan/claude-code-best-practice</a>
+</header>
+
+<div class="doc">
+  <nav class="lnav">
+    <span class="holes"><i></i><i></i><i></i></span>
+    <div class="lgrp">新手教程</div>
+    <a href="#"><span class="bx"><svg viewBox="0 0 14 14"><path d="M2 8 C4 9 5 11 6 12 C8 8 10 5 12 2" fill="none" stroke="#3d6b35" stroke-width="2.2" stroke-linecap="round"/></svg></span>Day 0 · 安装与登录</a>
+    <a href="#"><span class="bx"><svg viewBox="0 0 14 14"><path d="M2 8 C4 9 5 11 6 12 C8 8 10 5 12 2" fill="none" stroke="#3d6b35" stroke-width="2.2" stroke-linecap="round"/></svg></span>Day 1 · 第一次对话</a>
+    <div class="lgrp">最佳实践</div>
+    <a href="#"><span class="bx"></span>命令（Commands）<span class="tag">bp</span></a>
+    <a href="#" class="on"><span class="bx"></span>子代理（Sub-agents）<span class="tag">bp</span></a>
+    <a href="#"><span class="bx"></span>技能（Skills）<span class="tag">bp</span></a>
+    <a href="#"><span class="bx"></span>设置（Settings）<span class="tag">bp</span></a>
+    <a href="#"><span class="bx"></span>MCP 服务器<span class="tag">bp</span></a>
+    <a href="#"><span class="bx"></span>记忆（Memory）<span class="tag">bp</span></a>
+    <a href="#"><span class="bx"></span>CLI 启动参数<span class="tag">bp</span></a>
+    <div class="lgrp">进阶</div>
+    <a href="#"><span class="bx"></span>编排工作流<span class="tag">wf</span></a>
+    <a href="#"><span class="bx"></span>技巧与窍门（84）<span class="tag">tk</span></a>
+    <a href="#"><span class="bx"></span>研究报告<span class="tag">rp</span></a>
+  </nav>
+
+  <main class="main">
+    <svg class="doodle dr" viewBox="0 0 60 60"><g><path d="M30 6 C38 14 40 26 36 38 L24 38 C20 26 22 14 30 6 Z"/><circle cx="30" cy="22" r="4.5"/><path d="M24 38 L18 48 L26 43 M36 38 L42 48 L34 43"/><path d="M28 42 C28 48 30 52 30 55 C30 52 32 48 32 42"/></g></svg>
+
+    <div class="meta">
+      <span class="m1">最佳实践</span><span class="m2">已实现</span>
+      <span class="upd">最后更新 Dec 16, 2026</span>
+    </div>
+    <h1><span class="hl">子代理</span><span class="lat">Sub-agents</span></h1>
+    <p class="lead">Claude Code 子代理——frontmatter 字段与官方内置 agent 类型。</p>
+
+    <h2><svg viewBox="0 0 38 20" fill="none" stroke="#2d3a8c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13 C11 17 24 14 34 8"/><path d="M26 4 L35 8 L25 13"/></svg>frontmatter 字段（16）</h2>
+    <div class="jt">
+      <table>
+        <tr><th>字段</th><th>类型</th><th>必填</th><th>说明</th></tr>
+        <tr><td><code>name</code></td><td>string</td><td>是</td><td>唯一标识符，小写字母与连字符</td></tr>
+        <tr><td><code>description</code></td><td>string</td><td>是</td><td>何时调用。写 <code>"PROACTIVELY"</code> 可让 Claude 自动调用</td></tr>
+        <tr><td><code>tools</code></td><td>string/list</td><td>否</td><td>逗号分隔的工具白名单（如 <code>Read, Write, Edit, Bash</code>）。省略则继承全部工具</td></tr>
+        <tr><td><code>model</code></td><td>string</td><td>否</td><td><code>sonnet</code>、<code>opus</code>、<code>haiku</code>、完整模型 ID 或 <code>inherit</code>（默认）</td></tr>
+        <tr><td><code>skills</code></td><td>list</td><td>否</td><td>启动时预载入 agent 上下文的技能名（全量注入内容）</td></tr>
+        <tr><td><code>memory</code></td><td>string</td><td>否</td><td>持久记忆范围：<code>user</code>、<code>project</code> 或 <code>local</code></td></tr>
+      </table>
+    </div>
+
+    <div class="tip"><span class="tape w"></span><div><strong><span class="hl">description 是触发器，不是摘要</span></strong>——为模型而写（"什么情况下该触发我？"）。想让子代理主动干活，开头写 <em>Use this agent PROACTIVELY</em>。</div></div>
+
+    <h2><svg viewBox="0 0 38 20" fill="none" stroke="#2d3a8c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7 C11 3 24 6 34 12"/><path d="M25 16 L35 12 L27 5"/></svg>真实示例：weather-agent</h2>
+    <div class="codecard">
+      <span class="tape"></span>
+      <span class="vital">vital</span><span class="yamlcap">yaml!</span>
+<pre><span class="c1">--- .claude/agents/weather-agent.md ---</span>
+<span class="k">name:</span> <span class="v">weather-agent</span>
+<span class="k">description:</span> <span class="s">Use this agent PROACTIVELY when you need to fetch weather data.</span>
+<span class="k">allowedTools:</span> [<span class="s">"Read"</span>, <span class="s">"Skill"</span>]
+<span class="k">model:</span> <span class="v">sonnet</span>
+<span class="k">maxTurns:</span> 5
+<span class="k">permissionMode:</span> <span class="v">acceptEdits</span>
+<span class="k">memory:</span> <span class="v">project</span>
+<span class="k">skills:</span> [<span class="v">weather-fetcher</span>]</pre>
+    </div>
+
+    <div class="prevnext">
+      <a href="#"><svg viewBox="0 0 46 22" fill="none" stroke="#2d3a8c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M43 13 C31 17 17 15 5 10"/><path d="M13 4 L4 10 L14 17"/></svg><span><small>prev</small>命令（Commands）</span></a>
+      <a href="#"><span><small>next</small>技能（Skills）</span><svg viewBox="0 0 46 22" fill="none" stroke="#2d3a8c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9 C15 4 29 6 41 12"/><path d="M33 4 L42 12 L32 18"/></svg></a>
+    </div>
+    <svg class="doodle dg" viewBox="0 0 60 60"><g><circle cx="30" cy="30" r="12"/><circle cx="30" cy="30" r="4"/><path d="M30 14 L30 8 M30 52 L30 46 M14 30 L8 30 M52 30 L46 30 M19 19 L14.5 14.5 M41 41 L45.5 45.5 M41 19 L45.5 14.5 M19 41 L14.5 45.5"/></g></svg>
+  </main>
+</div>
+
+<!-- 翻页 -->
+<div class="pagediv"><span class="ln"></span><span class="tg">翻页 ↓ 首页 · Homepage</span><span class="ln"></span></div>
+
+<!-- ===== 首页 ===== -->
+<section class="hero">
+  <div>
+    <h1>把 <span class="lat">Claude Code</span> 用成<br>一支<span class="circled"><span class="hlfull">工程团队</span><svg viewBox="0 0 320 100" preserveAspectRatio="none"><path d="M300 46 C296 20 226 6 152 10 C78 14 16 28 18 50 C20 74 100 90 178 84 C246 78 306 64 292 36" fill="none" stroke="#c9342b" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span></h1>
+    <p class="sub">claude-code-best-practice 最佳实践中文版——从 vibe coding 到 agentic engineering，多加练习，让 Claude 臻于完美。智能体、命令、技能、钩子的全部原语与真实工作流。</p>
+    <div class="cta">
+      <a class="pri" href="#">开始学习</a>
+      <svg class="psa" viewBox="0 0 52 26" fill="none" stroke="#2d3a8c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18 C16 22 32 16 47 9 C48 8 48 8 47 8"/><path d="M38 3 L48 8 L39 14"/></svg>
+      <a class="sec" href="#">浏览核心概念</a>
+    </div>
+  </div>
+
+  <div class="flowcard">
+    <span class="tape"></span><span class="tape r"></span>
+    <div class="head">claude — 编排工作流</div>
+    <div class="prompt"><span class="ps">❯</span> /weather-orchestrator</div>
+    <svg viewBox="0 0 470 212" font-family="'Long Cang','Noto Sans SC',cursive">
+      <g transform="rotate(-1.5 70 58)">
+        <path d="M18 32 C55 27 95 29 122 33 C125 50 124 66 121 80 C88 85 50 83 20 79 C16 62 16 46 18 32 Z" fill="rgba(255,255,255,.6)" stroke="#2d3a8c" stroke-width="2.2" stroke-linecap="round"/>
+        <text x="70" y="63" text-anchor="middle" font-size="26" fill="#2d3a8c">命令</text>
+      </g>
+      <text x="70" y="100" text-anchor="middle" font-family="Caveat,cursive" font-size="15" fill="#6b675e">/weather-orchestrator</text>
+      <path d="M128 56 C144 50 154 52 168 50" fill="none" stroke="#35342f" stroke-width="2" stroke-linecap="round"/>
+      <path d="M160 44 L170 50 L159 55" fill="none" stroke="#35342f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <g transform="rotate(1.2 237 55)">
+        <path d="M182 26 C218 21 262 23 292 27 C295 46 294 66 291 82 C256 87 214 85 184 81 C180 62 180 42 182 26 Z" fill="rgba(255,255,255,.6)" stroke="#2d3a8c" stroke-width="2.2" stroke-linecap="round"/>
+        <text x="237" y="60" text-anchor="middle" font-size="26" fill="#2d3a8c">智能体</text>
+      </g>
+      <text x="237" y="102" text-anchor="middle" font-family="Caveat,cursive" font-size="15" fill="#6b675e">weather-agent</text>
+      <text x="325" y="34" text-anchor="middle" font-family="Caveat,cursive" font-size="14" fill="#8f897b" transform="rotate(-3 325 34)">Skill 工具调用</text>
+      <path d="M298 52 C314 46 328 48 344 50" fill="none" stroke="#35342f" stroke-width="2" stroke-linecap="round"/>
+      <path d="M336 43 L346 50 L334 55" fill="none" stroke="#35342f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <g transform="rotate(-2 400 55)">
+        <path d="M352 30 C386 25 420 27 448 31 C451 48 450 64 447 78 C416 83 384 81 354 77 C350 61 350 44 352 30 Z" fill="rgba(255,255,255,.6)" stroke="#2d3a8c" stroke-width="2.2" stroke-linecap="round"/>
+        <text x="400" y="61" text-anchor="middle" font-size="26" fill="#2d3a8c">技能</text>
+      </g>
+      <text x="400" y="100" text-anchor="middle" font-family="Caveat,cursive" font-size="15" fill="#6b675e">weather-fetcher</text>
+      <path d="M440 92 C448 126 330 134 84 150" fill="none" stroke="#35342f" stroke-width="2" stroke-dasharray="7 6" stroke-linecap="round"/>
+      <path d="M98 142 L84 150 L99 156" fill="none" stroke="#35342f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <g transform="rotate(-1 220 176)">
+        <circle cx="52" cy="176" r="15" fill="none" stroke="#c98a1b" stroke-width="2.2"/>
+        <path d="M71 176 L78 176 M65.4 189.4 L70 194 M52 195 L52 202 M38.6 189.4 L34 194 M33 176 L26 176 M38.6 162.6 L34 158 M52 157 L52 150 M65.4 162.6 L70 158" fill="none" stroke="#c98a1b" stroke-width="2" stroke-linecap="round"/>
+        <rect x="88" y="162" width="272" height="27" rx="6" fill="rgba(255,224,0,.4)" transform="rotate(-.8 224 176)"/>
+        <text x="98" y="182" font-family="'JetBrains Mono','Noto Sans SC',monospace" font-size="15" fill="#35342f">Dubai 31°C · 晴 · 湿度 54%</text>
+      </g>
+    </svg>
+    <div class="cap">命令 → 智能体 → 技能，一个模板套住<br>从规划到交付的任何开发工作流</div>
+  </div>
+</section>
+
+<div class="notes">
+  <div class="note y"><span class="tape w"></span><div class="num">84</div><div class="cap">条技巧</div></div>
+  <div class="note b"><span class="tape"></span><div class="num">8</div><div class="cap">篇最佳实践</div></div>
+  <div class="note g"><span class="tape w"></span><div class="num">12</div><div class="cap">篇研究报告</div></div>
+  <div class="note p"><span class="tape"></span><div class="num">5</div><div class="cap">节上手教程</div></div>
+</div>
+
+<section class="dense">
+  <svg class="doodle" style="top:26px;right:70px;width:52px;height:40px;transform:rotate(-5deg)" viewBox="0 0 60 46"><g><rect x="6" y="6" width="48" height="34" rx="4"/><path d="M14 18 L22 24 L14 30 M26 31 L38 31"/></g></svg>
+  <h2><svg viewBox="0 0 38 20" fill="none" stroke="#2d3a8c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13 C11 17 24 14 34 8"/><path d="M26 4 L35 8 L25 13"/></svg>核心概念</h2>
+  <p class="lead2">Claude Code 的全部原语，每篇都有对应的最佳实践与实现示例。</p>
+  <div class="jt alt">
+    <table>
+      <tr><th>特性</th><th>位置</th><th>说明</th></tr>
+      <tr><td><span class="cc"><b>子代理</b></span> <span class="ic">agents</span></td><td><code>.claude/agents/&lt;name&gt;.md</code></td><td>专属上下文的专职智能体，可配模型、工具与记忆</td></tr>
+      <tr><td><span class="cc r"><b>命令</b></span> <span class="ic">commands</span></td><td><code>.claude/commands/&lt;name&gt;.md</code></td><td>把高频"内环"工作流固化成斜杠命令，进 git</td></tr>
+      <tr><td><span class="cc"><b>技能</b></span> <span class="ic">skills</span></td><td><code>.claude/skills/&lt;name&gt;/SKILL.md</code></td><td>文件夹式知识包，渐进式披露，附脚本与参考</td></tr>
+      <tr><td><span class="cc r"><b>钩子</b></span> <span class="ic">hooks</span></td><td><code>.claude/hooks/</code></td><td>生命周期钩子：自动格式化、权限路由、声音反馈</td></tr>
+      <tr><td><span class="cc"><b>记忆</b></span> <span class="ic">memory</span></td><td><code>CLAUDE.md</code> · <code>.claude/rules/</code></td><td>每文件控制在 200 行内，大指令拆进 rules 目录</td></tr>
+      <tr><td><span class="cc r"><b>设置</b></span> <span class="ic">settings</span></td><td><code>.claude/settings.json</code></td><td>权限、模型、署名等强制约束的确定性入口</td></tr>
+    </table>
+  </div>
+</section>
+
+</div>
+</body>
+</html>

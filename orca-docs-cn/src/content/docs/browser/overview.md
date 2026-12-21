@@ -1,39 +1,67 @@
 ---
 title: "概览"
 description: "每个 worktree 专属的内置浏览器——地址栏、历史、开发者工具，标签页按 worktree 隔离。"
-source: "https://www.onorca.dev/docs/browser/overview"
+source: "https://orca.dev/docs/browser/overview"
 ---
-
-$undefined
 
 每个 Orca worktree 都有自己专属的浏览器。这是一个真正的 Chromium 窗口——地址栏、历史记录、开发者工具——内嵌在窗格里。标签页以 worktree（工作树）为作用域，你正在开发的应用不会干扰其他工作。
 
-按 worktree 隔离的浏览器窗格，带地址栏与标签页栏
+*按 worktree 隔离的浏览器窗格，带地址栏与标签页栏*
 
 ## 控件
 
-- 地址栏带历史记录与模糊 URL 补全。非 URL 文本会用你的[默认搜索引擎](/settings)搜索——与[新标签页 omnibox](/model/quick-open#新标签页-omnibox) 使用同一引擎。在 **+** 输入框里给查询加 `?` 前缀可强制搜索。
+- 地址栏带历史记录与模糊 URL 补全。非 URL 文本会用你的[默认搜索引擎](/settings)搜索——与[新标签页 omnibox](/model/quick-open#新标签页-omnibox) 使用同一引擎。在 **+** 输入框里给查询加 `?` 前缀可强制搜索。双击词语即可选中，与其他浏览器一致。
 - 后退 / 前进 / 重新加载 / 停止。悬停重新加载控件可见普通重载快捷键；右键（或长按）可见 **Reload** 与 **Hard Reload** 及各自快捷键——在迭代本地前端资源时，强制刷新会绕过缓存。
 - `Cmd-F`——页内查找。
-- `Cmd-T`——新建标签页，作用域为本 worktree。
+- 打开 **⋯ → Open browser devtools** 检查当前页面。可以把工具停靠到窗格一侧、调整大小，或在需要给页面腾地方时弹出。
+- 正在播放声音的标签页会显示扬声器指示；选中它即可对该标签页静音或取消静音。悬停或聚焦链接时，Orca 会在页面底部显示其目标地址。
+- 用 **Annotate** 及其箭头菜单标注或抓取页面元素，或在截图上作画。**⋯** 菜单包含浏览器动作：缩放、**Fit to Width**（适配宽度）、视口尺寸、浏览器配置与扩展。**Fit to Width** 把当前站点内容缩放到窗格宽度，并按站点与浏览器配置记忆；再次点击或用地址栏芯片关闭。非默认的缩放与视口尺寸会显示在地址栏里；点芯片即可重置。见[设计模式](/browser/design-mode)。
+- `Cmd-T`——新建标签页，作用域为本 worktree。macOS 上 `Cmd-Option-B` 会在右侧分屏打开浏览器标签页；快捷键可在 Settings → Keyboard 里改。
 - `Cmd-Shift-T`——重新打开最近关闭的标签页。
+- 使用 `target=_blank` 的页面链接与普通的匿名弹窗会在新的 Orca 标签页打开，沿用发起标签页的浏览器配置。命名弹窗或 OAuth 式弹窗仍可打开在独立窗口。
+- 新标签页即使未激活也在后台加载，切换过去时 URL、标题与导航状态都已就绪。恢复的非活跃标签页可能仍懒加载。
+- HTML 预览会在地址栏显示其文档路径。输入一个 web URL 可把预览就地转换为浏览器标签页；在浏览器标签页输入工作区 HTML 路径则转换回预览。标签页没有中间历史时，**Back** 会跨过这次转换。
+
+页面获得焦点时，Orca 快捷键、分屏焦点与鼠标前进/后退键仍然有效。从终端或聊天打开的链接会出现在供链窗格旁边。智能体使用浏览器时，页面上会显示它的光标与活动角标；点聊天里的浏览器链接可跳到那一页。
 
 ## Worktree 作用域
 
 标签页按 worktree 过滤。切换 worktree 会恢复该 worktree 的浏览器标签页与滚动位置。
 
-按 worktree 隔离的浏览器标签页，会话持久——一键即可从 Chrome 或 Edge 导入 Cookie。Google 登录态不导入；请在 Orca 中直接登录 Google。
+*按 worktree 隔离的浏览器标签页，会话持久——一键即可从 Chrome、Edge 或 Vivaldi 导入 Cookie。Google 登录态不导入；请在 Orca 中直接登录 Google。*
+
+## 内存节省（Memory Saver）
+
+内存节省默认把离开视野四小时以上的符合条件的页面释放掉。标签页保持打开，回来时重新加载；其标题、历史、Cookie 与已保存的站点数据保留，但滚动位置与页面级状态可能重置。有未保存编辑的桌面页面、或无法安全评估其编辑状态的页面会保持加载。空闲时长可在 **Settings → Browser** 调整或整体关闭。它也适用于更新后的 `orca serve` 主机上符合条件的标签页，以及配对服务器隐藏的 **This device** 标签页；智能体需要时这些标签页同样会重新加载。
+
+## 远程工作区
+
+标签页的作用域同样适用于 SSH 与远程主机上的 worktree。
 
 ## 链接路由
 
 在 [Settings → Browser → Link Routing](/settings) 里，选择来自终端、markdown 与编辑器的 http(s) 链接在 Orca 的按 worktree 浏览器还是系统浏览器中打开。
+
+在 Orca 中打开的链接首先复用同一工作区、同一执行主机、同一浏览器配置下目标完全一致的既有页面；否则在已经显示浏览器的窗格里开新标签页。可见多个浏览器窗格时，聚焦的优先，其次最近使用的。被其他标签页挡住的浏览器标签页不会吸引新页面。没有可见浏览器时，会在供链窗格旁新开一个分屏，保持其内容可见。显式的 **Open in new tab** 动作则按请求的窗格来。
 
 嵌套的 **Hold Shift…** 开关可以让单次带平台修饰键的点击反转该默认行为（macOS 上是 `⇧⌘-click`，Windows / Linux 上是 `Shift+Ctrl+click`）：
 
 - 当链接在 **Orca** 中打开时，修饰键会把这一个链接发给系统浏览器。
 - 当链接在**系统浏览器**中打开时，开启该开关后，修饰键会改为把这一个链接放进 Orca 的内置浏览器（普通点击仍走系统浏览器）。
 
-远程/SSH 来源的链接即使带修饰键也绝不会在 Orca 浏览器内打开。终端链接还能弹出一个带 **Orca Browser** / **System Browser** 的点击浮层——见[终端 → 链接操作](/terminal#链接操作)。
+经能力校验的配对运行时可以为其终端链接提供同样的 Orca/系统浏览器选择；较旧运行时的链接仍只能走系统浏览器。主机被路由的 SSH 链接遵循链接路由：当该主机的 SSH 浏览设为 **This device** 时，它们会在 Orca 标签页中打开，且仅在 Orca 打开链接期间从本机浏览；否则仍然只能走系统浏览器。见[终端 → 链接操作](/terminal#链接操作)。
+
+## 密码管理器
+
+在 **Settings → Browser** 里启用密码管理器，即可在 Orca 浏览器中保存并填充登录。登录之后，可以从地址栏的密码提示里保存该登录；在登录输入框里选中已保存的登录即可填充。用浏览器设置里的 **Manage** 编辑登录，或从 Chrome 等受支持的浏览器或 CSV 文件导入密码。
+
+每个浏览器配置有自己的保险库，用操作系统的安全存储加密。安全存储不可用时保险库不可用。它适用于桌面浏览器中的本地与 SSH 工作区页面；流式传输的配对服务器页面与 Web 客户端没有保险库。见[浏览器配置](/browser/profiles)。
+
+## Chrome 扩展
+
+要安装扩展，先打开 **Settings → Experimental → Browser extensions** 并重启 Orca。在 Orca 浏览器标签页中打开 Chrome Web Store，选择 **Add to Orca**。扩展也会在使用桌面配置的 SSH 工作区标签页中运行，并在配对服务器的 **This device** 标签页中（用服务器的 Default 配置与桌面的 Default 配置扩展）运行。其他配对服务器配置与 **Server (streamed)** 页面不运行这些扩展。广告拦截扩展可以安装但目前不会拦截，Tampermonkey 等部分扩展不工作。
+
+在本地工作区中，使用侧边面板的扩展可以在页面旁打开一个可调宽度的面板。SSH 或 **This device** 标签页不支持侧边面板。点扩展的工具栏按钮即可打开其面板。扩展弹窗也支持粘贴、复制与全选。
 
 ## 下载
 
@@ -41,7 +69,7 @@ $undefined
 
 ## 分享为 artifact
 
-在 worktree 浏览器中打开的本地 HTML 文件，可用工具栏中的 **Share as artifact** 通过已登录的 Orca 账号生成公开查看链接（与 Markdown 使用同一开关和管理界面）。相对引用的 HTML 资源不会上传——请分享自包含文件或使用资源的绝对 URL。见 [Settings → Artifacts](/settings#artifacts) 与 [CLI 参考 → Artifacts](/cli/reference#artifacts)。
+在 worktree 浏览器中打开的本地 HTML 文件，可用地址栏里的 **Share as artifact** 通过已登录的 Orca 账号生成公开查看链接（与 Markdown 使用同一发布开关和管理界面）。每个文件分享内容上限 **10 MiB**。相对引用的 HTML 资源不会上传——请分享自包含文件或使用资源的绝对 URL。见 [Settings → Artifacts](/settings#artifacts) 与 [CLI 参考 → Artifacts](/cli/reference#artifacts)。
 
 ## 视口尺寸仿真
 
@@ -51,9 +79,9 @@ $undefined
 
 智能体也可以通过 [Orca CLI](/cli/overview) 脚本化驱动这个浏览器——`orca snapshot`、`orca click`、`orca fill` 等等。就是你正在用的那个浏览器，同样的标签页。
 
-智能体通过 CLI 驱动 Orca 内置浏览器——同样的标签页、同样的会话
+*智能体通过 CLI 驱动 Orca 内置浏览器——同样的标签页、同样的会话*
 
 ## 后续步骤
 
 - [设计模式](/browser/design-mode)——把浏览器变成"指针到代码"的反馈回路。
-- [浏览器配置](/browser/profiles)——让浏览器以特定的登录身份、Cookie 集合或 user agent 运行。
+- [浏览器配置](/browser/profiles)——让浏览器以特定的登录身份、Cookie 集合或浏览器身份运行。

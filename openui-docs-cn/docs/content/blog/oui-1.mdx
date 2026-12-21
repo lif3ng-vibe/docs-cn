@@ -1,0 +1,131 @@
+---
+title: "OUI-1 发布：全球首个生成式 UI 模型"
+description: "基于 DiffusionGemma 微调，在生成式 UI 基准上取得 71.7% 的成绩，是基座的 5.5 倍。"
+date: "2026-09-08"
+author: "Thesys Engineering Team"
+featured: true
+---
+
+OUI-1 是一个经过微调的 [DiffusionGemma](https://blog.google/innovation-and-ai/technology/developers-tools/diffusion-gemma-faster-text-generation/) 模型，用 [openui-lang](/docs/openui-lang) 编写用户界面。它是一个 26BA4B 模型，可以在消费级 GPU（RTX 5090，FP8 精度）上运行，权重以 Apache 2.0 许可（与基座模型相同）发布在 [Hugging Face](https://huggingface.co/thesysdev/OUI-1) 上。
+
+<iframe
+  src="/docs-cn/openui/blog/dg-reveal.html"
+  title="一份需求，两个模型：DiffusionGemma 与 OUI-1 并排生成同一个 UI"
+  style={{
+    width: "100%",
+    aspectRatio: "1200 / 675",
+    border: 0,
+    borderRadius: 14,
+    overflow: "hidden",
+    margin: "1.5rem 0",
+  }}
+  scrolling="no"
+  loading="lazy"
+/>
+
+## 为什么我们做 OUI-1
+
+由智能体驱动的界面是软件的未来。但要走到那一步，归结起来是三个约束：界面必须在一秒内生成；必须可靠到可以当作软件使用；模型必须小到能在消费级硬件上本地运行。
+
+借助 [AppLess](https://github.com/thesysdev/appless)，我们用 Cerebras 上的 Gemma 4 探索了那种体验。但它依赖云端的专用硬件。把它搬到设备上意味着解决一个更难的问题：在算力大幅减少的情况下保持响应速度，同时不牺牲生成界面的质量或正确性。
+
+OUI-1 是我们迈向解决这个问题的一步：一个专为在消费级硬件上生成可靠界面而打造的开源权重模型。我们的目标是让可靠、由智能体驱动的界面以传统软件的速度在本地生成。
+
+## 找到符合约束的模型
+
+协议已经就绪。OpenUI Lang 比 JSON 少消耗最多 67% 的 Token，而且是流式的，所以界面在模型还没生成完毕时就开始出现了。更难的部分是找到一个速度和硬件特性都合适的模型。
+
+这就是我们选择 DiffusionGemma 的原因。自回归模型一次生成一个 Token，瓶颈在内存带宽上。DiffusionGemma 一次写出一个 256 Token 的块，从噪声出发，一旦对某个 Token 有把握就立刻敲定。据 Google 报告，单个 H100 上每秒可超过 1000 个 Token，RTX 5090 上超过 700 个<sup><a href="#source-1" style={{ color: "#3978e6", textDecoration: "none", fontWeight: 600 }}>[1]</a></sup>。
+
+DiffusionGemma 给了我们想要的速度。但光有速度还不成其为软件：界面还必须能正常工作。这正是我们需要补上的差距。
+
+## 差距成了我们的北极星
+
+基准测试把差距变得具体。DiffusionGemma 在[生成式 UI 基准（Generative UI Benchmark）](https://www.openui.com/benchmarks)上得分 **13.0%**。它有我们想要的速度和硬件特性，却没有可靠性。
+
+OpenUI Lang 解析器让这些失败一目了然。模式（schema）错误是指枚举值不对、缺少必需的 prop，或凭空发明组件；接线（wiring）错误是指用了一个从未定义的名称，或某个区块定义了却从未挂到根节点上。
+
+<DgErrorExample />
+
+这就是我们的北极星：在不放弃速度的前提下，把这两类错误都降下来。
+
+## 我们如何训练它
+
+训练分两个阶段展开。首先，我们通过监督微调教会 DiffusionGemma 写 OpenUI Lang。然后我们用自蒸馏（self-distillation）找回它的速度并提升可靠性。当这一套在单个组件库上奏效后，我们又把同样的流程复制到 27 个组件库上。
+
+### 第一阶段：监督微调
+
+我们从约 700 条由更大模型编写的 OpenUI Lang 样例起步，覆盖 7 个组件库，在单张 A100 上跑了一次 LoRA 微调。损失降下去了，但基准分数也跟着降了下去。模型学会了写更长、更密集的程序，却几乎没有一个能顺利通过解析。
+
+我们把问题收窄到单个组件库：也就是基准所用的那个。分数从 **13.0% 提升到 28.8%**，但进展伴随着取舍：某次运行降低了接线错误却推高了模式错误，下一次又恰好相反：
+
+| 运行  | 模式错误        | 孤立区块          |
+| ----- | ------------- | ----------------- |
+| n     | 78            | 66                |
+| n + 1 | 112           | 40                |
+| n + 2 | 51            | 65                |
+
+这两类错误像跷跷板一样此起彼伏。我们已经远远领先基座模型，但没有任何一次运行能把两者同时降下来。我们以为 LoRA 已到容量极限：它一次只能学会一种规范，等以后做全量微调再来化解这个取舍。
+
+<DgAnatomy />
+
+随后我们发现了第二个问题：模型变慢了。我们原本以为微调会让它更快。采样器在某个 Token 的熵低于阈值时就敲定它，所以一个掌握了这门语言的模型理应更早变得确定。然而在同样 20 份简短需求上，生成时间从**每次输出 1.6 秒涨到了 4.3 秒**。
+
+基座模型之所以快，是因为它的输出又短又泛化，每条语句平均 22 个 Token。微调后的模型写的是真实的名称和取值，每条语句平均 32 个 Token，而且敲定每个 Token 需要大约两倍的去噪步数。我们教会了它产出更有用的界面，却丢掉了最初让 DiffusionGemma 出彩的速度。
+
+<DgSpeedArc />
+
+### 第二阶段：自蒸馏
+
+突破来自于意识到 OpenUI Lang 有一个可验证的奖励信号。解析器能判断一个界面在结构上是否有效，无效时还能指出具体是哪些模式或接线错误。这意味着模型可以成为自己的老师：生成程序，借助解析器的反馈保留或修复它们，并从结果中学习。自蒸馏也提供了找回速度的路径，因为它是缩短扩散语言模型去噪步数的一种已知方法<sup><a href="#source-2" style={{ color: "#3978e6", textDecoration: "none", fontWeight: 600 }}>[2]</a></sup><sup><a href="#source-3" style={{ color: "#3978e6", textDecoration: "none", fontWeight: 600 }}>[3]</a></sup>。
+
+我们的版本采用带修复的拒绝采样自训练。模型写出几百个 OpenUI Lang 程序，解析器保留它接受的部分；差一点能过的程序则进入一轮修复，只修复解析器报告的缺陷——任何改写或凭空发明的编辑都会被拒绝。修复的中位数改动是一处语句。随后由一个评审检查每个存活下来的程序是否符合它的需求。这些程序成为下一轮运行的训练集：500 步，在单张 A100 上耗时一到两个小时。得到的模型再去生成下一批程序，循环重新开始。
+
+<DgLoop />
+
+速度回来了：在同样 20 份简短需求上，生成时间从**每次输出 4.3 秒降到 1.9 秒**，尽管输出所含的 Token 比 DiffusionGemma 多了 28%。接着，跷跷板停了下来。同一模型在基准上的分数达到 **57.1%**，模式错误从 292 降到 **76**，接线错误从 971 降到 **484**。此前每一次运行都是拿一类错误换另一类；自蒸馏则把两者都改善了。
+
+实际上，这就是最简形态的强化学习：拒绝采样，以解析器作为奖励。我们的假设——尚未单独验证——是：用模型自己的文本做训练，能让损失在几乎所有位置保持低位，从而把梯度集中到少数真正变化的地方：被修复的语句，以及被推向众数的采样选择。前者教会它接线修复；后者把模型磨得更锐利，使熵阈值能更早敲定 Token。而由老师写的数据会把这份梯度摊薄到一种完全不同的写作风格上。
+
+### 第三阶段：泛化到 27 个组件库
+
+单库的结果留下另一个疑问：模型学会的是生成界面，还是只学会了一个组件库？我们把同一套配方——先监督微调、再自蒸馏——应用到 27 个组件库上。
+
+## 结果
+
+最终产物就是 OUI-1。在[生成式 UI 基准](https://www.openui.com/benchmarks)上，它拿到 **71.7%**，而 DiffusionGemma 只有 **13.0%**。所有激活参数不超过 31B 的开放模型得分都比它低，包括得分 **46.7%** 的 Gemma 4 31B——唯一的例外是得分 **78.8%** 的 Qwen3.8 27B。Qwen3.8 是稠密模型，每个 Token 都要用上 27B 参数，而 OUI-1 只有 **4B 激活参数**。在 4B 及以下激活参数的模型中，没有谁得分更高；要再上一个分数台阶，就得用稠密的 27B。
+
+<DgScoreboard />
+
+这份提升也泛化到了基准库之外。在 AppLess 库上，我们测试了 60 个模型在训练中从未见过的需求。OUI-1 产出了 55 个有效结果；DiffusionGemma 只产出了 23 个。
+
+<DgCrossLibrary />
+
+OUI-1 带给我们的不只是回到起点。AppLess 最初依赖跑在 Cerebras 上的 Gemma 4，如今它跑在 OUI-1 上。在基准上，OUI-1 的 **71.7%** 同时超过了得分 **46.7%** 的 Gemma 4 31B 和得分 **29.9%** 的 Gemma 4 26B-A4B。这段最初需要专用推理硬件才能实现的体验，如今可以由一个为消费级硬件打造的开源权重、4B 激活模型来驱动。
+
+<ModelReleaseCards />
+
+## 未来的方向
+
+从这里出发，有三个重要的方向：
+
+- **个人设备**：让 OUI-1 这样的模型更贴近用户运行，把更多上下文留在设备上。
+- **[OpenUI Lang 0.5](/docs/openui-lang/specification/v0.5)**：生成自带状态、查询和变更的界面，让运行时处理每次交互，而不是靠模型。
+- **更低延迟**：迈向在一秒内抵达的、可靠的本地生成界面。
+
+## 参考资料
+
+<ol style={{ fontSize: "0.9em" }}>
+  <li id="source-1">
+    Google, [DiffusionGemma: faster text
+    generation](https://blog.google/innovation-and-ai/technology/developers-tools/diffusion-gemma-faster-text-generation/)
+  </li>
+  <li id="source-2">
+    Deschenaux and Gulcehre, [Beyond Autoregression: Fast LLMs via Self-Distillation Through
+    Time](https://arxiv.org/abs/2410.21035)
+  </li>
+  <li id="source-3">
+    Zhang et al., [T3D: Few-Step Diffusion Language Models via Trajectory Self-Distillation with
+    Direct Discriminative Optimization](https://arxiv.org/abs/2602.12262)
+  </li>
+</ol>

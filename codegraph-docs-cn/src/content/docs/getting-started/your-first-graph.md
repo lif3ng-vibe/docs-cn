@@ -33,7 +33,10 @@ codegraph status
 
 ```bash
 codegraph explore "how does login work"
+codegraph explore "who calls handleRequest?"
 ```
+
+针对单个符号的提问（比如第二条）会得到该符号的源码，以及每一处用到它的代码行——每行都附带它所在的函数。
 
 更窄、可脚本化的查询则有专门命令：
 

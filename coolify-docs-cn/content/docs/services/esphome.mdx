@@ -15,6 +15,20 @@ icon: "/docs-cn/coolify/images/services/esphome-logo.svg"
 
 ESPHome 是一个开源固件框架，简化了为常见支持 WiFi 的微控制器创建自定义固件的过程。
 
+## 升级到 ESPHome 2026.10
+
+新建的服务使用 ESPHome 2026.10.2。现有服务会保留其原有镜像，直到你在 **Configuration > General > Edit Compose File**（配置 > 常规 > 编辑 Compose 文件）中修改它。
+
+将 `USERNAME` 重命名为 `ESPHOME_USERNAME`，将 `PASSWORD` 重命名为 `ESPHOME_PASSWORD`。
+
+<Callout type="warning">
+
+如果只保留旧变量名，仪表盘可能无需登录即可启动。
+
+</Callout>
+
+参见 [ESPHome Device Builder 官方仓库](https://github.com/esphome/device-builder?utm_source=coolify.io)。
+
 ## 相关链接
 
 - [官方网站](https://esphome.io/?utm_source=coolify.io)

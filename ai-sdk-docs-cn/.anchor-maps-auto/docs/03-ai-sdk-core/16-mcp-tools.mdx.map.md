@@ -1,10 +1,13 @@
 Model Context Protocol (MCP) | Model Context Protocol (MCP) | model-context-protocol-mcp
 Model Context Protocol (MCP) | Model Context Protocol (MCP) | model-context-protocol-mcp
 Initializing an MCP Client | 初始化 MCP 客户端 | 初始化-mcp-客户端
+Securing remote server URLs | 保障远程服务器 URL 的安全 | 保障远程服务器-url-的安全
 HTTP Transport (Recommended) | HTTP 传输（推荐） | http-传输推荐
 SSE Transport | SSE 传输 | sse-传输
 Stdio Transport (Local Servers) | Stdio 传输（本地服务器） | stdio-传输本地服务器
+WebMCP Transport | WebMCP 传输 | webmcp-传输
 Custom Transport | 自定义传输 | 自定义传输
+OAuth Resource Binding | OAuth 资源绑定 | oauth-资源绑定
 Shared OAuth Credential Storage | 共享 OAuth 凭据存储 | 共享-oauth-凭据存储
 OAuth Authorization Server Validation | OAuth 授权服务器验证 | oauth-授权服务器验证
 OAuth Callback Issuer Validation | OAuth 回调签发方验证 | oauth-回调签发方验证

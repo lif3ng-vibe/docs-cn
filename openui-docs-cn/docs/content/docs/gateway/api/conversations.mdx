@@ -1,0 +1,71 @@
+---
+title: Conversations API
+description: 创建 Gateway 持久化会话，并配合 Responses API 使用。
+---
+
+Conversations API 存储持久化的会话线程及其条目。Responses 可以读取会话并向其追加内容，应用就不必在每一轮都重发完整历史。
+
+**Base URL**：`https://api.thesys.dev/v1`
+
+Conversations 与 Chat Completions、Responses 共用同一个 base URL，一个客户端即可覆盖三者：
+
+```ts title="lib/gateway.ts"
+import OpenAI from "openai";
+
+export const gateway = new OpenAI({
+  apiKey: process.env.THESYS_API_KEY,
+  baseURL: "https://api.thesys.dev/v1",
+});
+```
+
+## 创建并使用会话
+
+```ts
+import { generateSystemPrompt } from "@openuidev/lang-core";
+import library from "./openui.spec.json";
+
+const conversation = await gateway.conversations.create({
+  metadata: { workspace: "acme" },
+});
+
+const response = await gateway.responses.create({
+  model: "openai/gpt-5",
+  conversation: conversation.id,
+  input: "Compare quarterly revenue by region.",
+  instructions: generateSystemPrompt({ cloud: true, library }),
+  store: true,
+  stream: true,
+});
+```
+
+之后的 Responses 调用可以复用 `conversation.id`，只发送新一轮内容。
+
+## 读取会话条目
+
+```ts
+const page = await gateway.conversations.items.list(conversation.id, {
+  order: "asc",
+  limit: 100,
+});
+
+for (const item of page.data) {
+  console.log(item.type, item.id);
+}
+```
+
+## 端点一览
+
+| Method                    | Path                                                  | 用途                     |
+| ------------------------- | ----------------------------------------------------- | ------------------------ |
+| `GET` / `POST`            | `/v1/conversations`                                   | 列出或创建会话。         |
+| `GET` / `POST` / `DELETE` | `/v1/conversations/{conversation_id}`                 | 获取、更新或删除会话。   |
+| `GET` / `POST`            | `/v1/conversations/{conversation_id}/items`           | 列出或添加会话条目。     |
+| `GET` / `POST`            | `/v1/conversations/{conversation_id}/items/{item_id}` | 获取或更新单个条目。     |
+
+服务端调用使用[身份验证](/docs/gateway/authentication)中介绍的 API 密钥。浏览器访问应使用作用域受限、短期的前端 token，而不是服务端密钥。
+
+## 从你的服务端设置所有者
+
+使用 API 密钥时，每次调用都作用于你的整个组织。要让某个会话归属于单个用户，请在 `POST /v1/conversations` 请求体中传入 `user_id`（如果该用户的前端 token 带有 `app_id`，也一并传入）：此后其前端 token 即可读取该会话。`GET /v1/conversations?user_id=<id>` 会列出该用户在所有应用中的会话。
+
+使用 API 密钥按 id 调用时并不局限于单个用户。在浏览器端基于某个会话 id 执行操作之前，请检查该会话的 `user_id` 是否就是当前登录用户。在你的服务端，[`openui.conversations`](/docs/gateway/conversations-from-server) 会设置所有者，并以 `userId` 返回。

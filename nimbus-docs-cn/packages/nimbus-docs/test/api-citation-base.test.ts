@@ -13,7 +13,6 @@ import {
   symlink,
   writeFile,
 } from "node:fs/promises";
-import os from "node:os";
 import path from "node:path";
 import { afterEach, test } from "node:test";
 import { pathToFileURL } from "node:url";
@@ -22,6 +21,7 @@ import { build, type AstroIntegration } from "astro";
 
 import nimbus from "../src/index.ts";
 import { runningNimbusVersion } from "../src/_internal/upgrades.ts";
+import { TEST_TMP } from "./fixtures/temp-root.js";
 
 const roots: string[] = [];
 
@@ -92,7 +92,7 @@ async function buildFixture(
 ): Promise<Built> {
   // Deliberately not realpath'd: macOS tmpdir is a symlink, so this also
   // proves citation scoping survives a symlinked project root.
-  const root = await mkdtemp(path.join(os.tmpdir(), "nimbus-citation-base-"));
+  const root = await mkdtemp(path.join(TEST_TMP, "nimbus-citation-base-"));
   roots.push(root);
   const write = async (relative: string, contents: string) => {
     await mkdir(path.dirname(path.join(root, relative)), { recursive: true });
@@ -216,15 +216,15 @@ function hrefs(html: string): Record<string, string> {
 }
 
 const EXPECTED_ROOT = {
-  "bare link": "/api/charges/create",
-  "angle link": "/api/charges/list",
-  "jsx link": "/api/disputes/openDispute",
-  "versioned link": "/api/v1/search/search",
+  "bare link": "/api/charges/create/",
+  "angle link": "/api/charges/list/",
+  "jsx link": "/api/disputes/openDispute/",
+  "versioned link": "/api/v1/search/search/",
   "plain link": "/guide",
-  "md bare link": "/api/charges/create",
-  "md angle link": "/api/charges/list",
-  "md html link": "/api/disputes/openDispute",
-  "md versioned link": "/api/v1/search/search",
+  "md bare link": "/api/charges/create/",
+  "md angle link": "/api/charges/list/",
+  "md html link": "/api/disputes/openDispute/",
+  "md versioned link": "/api/v1/search/search/",
 };
 
 function expected(prefix: string): Record<string, string> {
@@ -241,16 +241,16 @@ test("prose citations carry a non-root base in HTML, Markdown, and llms-full.txt
   assert.match(built.html, /<code>\[kept\]\(api\.ref:api:create\)<\/code>/);
 
   for (const markdown of [built.markdown, built.llmsFull]) {
-    assert.match(markdown, /\[bare link\]\(\/docs\/api\/charges\/create\)/);
-    assert.match(markdown, /\[angle link\]\(\/docs\/api\/charges\/list\)/);
-    assert.match(markdown, /href="\/docs\/api\/disputes\/openDispute"/);
-    assert.match(markdown, /\[versioned link\]\(\/docs\/api\/v1\/search\/search\)/);
+    assert.match(markdown, /\[bare link\]\(https:\/\/example\.test\/docs\/api\/charges\/create\/\)/);
+    assert.match(markdown, /\[angle link\]\(https:\/\/example\.test\/docs\/api\/charges\/list\/\)/);
+    assert.match(markdown, /href="\/docs\/api\/disputes\/openDispute\/"/);
+    assert.match(markdown, /\[versioned link\]\(https:\/\/example\.test\/docs\/api\/v1\/search\/search\/\)/);
   }
   for (const markdown of [built.mdMarkdown, built.llmsFull]) {
-    assert.match(markdown, /\[md bare link\]\(\/docs\/api\/charges\/create\)/);
-    assert.match(markdown, /\[md angle link\]\(\/docs\/api\/charges\/list\)/);
-    assert.match(markdown, /href="\/docs\/api\/disputes\/openDispute">md html link/);
-    assert.match(markdown, /\[md versioned link\]\(\/docs\/api\/v1\/search\/search\)/);
+    assert.match(markdown, /\[md bare link\]\(https:\/\/example\.test\/docs\/api\/charges\/create\/\)/);
+    assert.match(markdown, /\[md angle link\]\(https:\/\/example\.test\/docs\/api\/charges\/list\/\)/);
+    assert.match(markdown, /href="\/docs\/api\/disputes\/openDispute\/">md html link/);
+    assert.match(markdown, /\[md versioned link\]\(https:\/\/example\.test\/docs\/api\/v1\/search\/search\/\)/);
   }
   for (const output of [
     built.html,
@@ -267,8 +267,8 @@ test("prose citations resolve without a prefix on a root base", async () => {
   const built = await buildFixture("/");
 
   assert.deepEqual(hrefs(built.html), expected(""));
-  assert.match(built.markdown, /\[bare link\]\(\/api\/charges\/create\)/);
-  assert.match(built.markdown, /\[versioned link\]\(\/api\/v1\/search\/search\)/);
-  assert.match(built.llmsFull, /\[angle link\]\(\/api\/charges\/list\)/);
-  assert.match(built.mdMarkdown, /\[md bare link\]\(\/api\/charges\/create\)/);
+  assert.match(built.markdown, /\[bare link\]\(https:\/\/example\.test\/api\/charges\/create\/\)/);
+  assert.match(built.markdown, /\[versioned link\]\(https:\/\/example\.test\/api\/v1\/search\/search\/\)/);
+  assert.match(built.llmsFull, /\[angle link\]\(https:\/\/example\.test\/api\/charges\/list\/\)/);
+  assert.match(built.mdMarkdown, /\[md bare link\]\(https:\/\/example\.test\/api\/charges\/create\/\)/);
 });

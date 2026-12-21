@@ -4,7 +4,7 @@ description: 脚手架会往你的仓库里写什么、你的文件与框架的�
 audience: human
 aiGenerated: true
 sidebar:
-  order: 2
+  order: 0.3
 ---
 import { FileTree } from "@/components/ui/file-tree";
 
@@ -14,19 +14,27 @@ import { FileTree } from "@/components/ui/file-tree";
 
 <FileTree>
 - my-docs/
+  - public/
   - src/
     - components/
       - ui/
     - content/
       - docs/
     - layouts/
+    - lib/
     - pages/
     - styles/
       - globals.css
     - components.ts
+    - content.config.ts
+  - AGENT.md
+  - CLAUDE.md
   - astro.config.ts
   - nimbus.json
   - package.json
+  - tsconfig.json
+  - pnpm-workspace.yaml
+  - wrangler.jsonc
 </FileTree>
 
 - **`src/components/`**——UI 组件，任你编辑或替换。
@@ -35,13 +43,27 @@ import { FileTree } from "@/components/ui/file-tree";
 - **`src/pages/`**——路由，包括文档 catch-all 路由、备用 Markdown/MDX 版本，以及 `llms.txt` 索引。
 - **`src/styles/globals.css`**——设计令牌（design token）和 Tailwind 图层。
 - **`src/components.ts`**——[MDX 全局组件注册表](/writing/markdown-and-mdx)。
+- **`src/content.config.ts`**——你的内容集合。
+- **`AGENT.md`**——供在此项目中工作的编码智能体阅读的指南。`CLAUDE.md` 指向它。
 - **`nimbus.json`**——一份随代码提交的记录，说明你的项目由什么构成（见下文）。
+- **`pnpm-workspace.yaml`**——仅 pnpm 使用，存放其依赖构建脚本设置。Yarn 站点则是 `.yarnrc.yml`。
+- **`wrangler.jsonc`**——只有部署到 Cloudflare 时才有。
+
+带 API 参考的站点还会有：位于 `src/api/` 的规格、位于 `src/pages/api/[...slug].astro` 的路由，以及 `src/components/ui/` 里的参考组件——与 `nimbus-docs add` 的组件一样记录在 `nimbus.json` 里。只有参考本身的站点没有 `src/content/docs/`，其路由是 `src/pages/[...slug].astro`。配置方法参见 [API 参考](/api-reference/)。
 
 ## `nimbus.json`——内容溯源记录
 
-脚手架在写入文件的同时，还会写一个由 CLI 管理的小文件 **`nimbus.json`**。它记录 `create-nimbus-docs` 的版本和你起步模板所来自的 `templates-v*` 标签、组件的安装位置（`install.root`），以及你 [`add`](/cli) 过的每个组件的条目——每个条目含来源注册表、所出自的注册表发布版本和一个内容哈希。
+脚手架在写入文件的同时，还会写一个由 CLI 管理的小文件 **`nimbus.json`**。它记录：
 
-它是成对配置中机器的那一半：你的**行为**配置（版本、特性、侧边栏）由人在 `astro.config.ts` 里通过 `nimbus(...)` 编写；**`nimbus.json`** 则是 CLI 读取和重写的界面。[`nimbus-docs add`](/cli) 向它追加条目；[`nimbus-docs init`](/cli) 为早于该记录或正在接入 Nimbus 的项目重建它。**务必提交它**——升级靠它知道你拥有什么（它不是 `.nimbus/`，那是被 gitignore 的构建草稿目录）。
+- `version` 与 `templatesTag`：`create-nimbus-docs` 的版本，以及你的起步模板所来自的 `templates-v*` 标签。
+- `lastReviewedNimbusVersion`：站点最后一次用 [`nimbus-docs migrate`](/cli) 复核过升级步骤的 Nimbus 版本。
+- `templatesTagByFile`：经 `nimbus-docs diff --apply` 取来的每个文件各自来自的标签。
+- `install.root`：组件安装到哪里。
+- `components`：你 [`add`](/cli) 过的每个组件的条目，含来源注册表、所出自的注册表发布版本和一个内容哈希。
+
+站点的行为配置（版本、特性、侧边栏）由你写在 `astro.config.ts` 里。**`nimbus.json`** 是 CLI 的那一份：[`nimbus-docs add`](/cli) 向它写入，[`nimbus-docs init`](/cli) 为没有它的项目创建一份。
+
+**务必提交它**——升级靠它知道你拥有什么。（`.nimbus/` 是另一回事：被 gitignore 的构建草稿。）
 
 ## 框架边界
 

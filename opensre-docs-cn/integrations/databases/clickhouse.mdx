@@ -1,0 +1,109 @@
+---
+title: "ClickHouse"
+description: "连接 ClickHouse，让 OpenSRE 能够查看查询活动与系统健康状况"
+---
+
+## 概述
+
+OpenSRE 查询 ClickHouse 系统表以呈现查询活动和系统健康状况——帮助诊断数据库性能问题。使用 HTTP 客户端（`clickhouse_connect`）。所有操作均为只读，且结果数量有上限。
+
+## 前置条件
+
+- ClickHouse 21.x 或更高版本
+- OpenSRE 环境到 ClickHouse 实例的网络访问
+- 一个对系统表拥有读取权限的用户
+
+## 设置
+
+目前没有专门的 `opensre integrations setup clickhouse` 向导。请先通过环境变量或持久化存储完成配置，然后再验证。
+
+### 方式 1：环境变量
+
+```bash
+CLICKHOUSE_HOST=your-clickhouse-host
+CLICKHOUSE_PORT=8123
+CLICKHOUSE_DATABASE=default
+CLICKHOUSE_USER=default
+CLICKHOUSE_PASSWORD=your-password
+CLICKHOUSE_SECURE=false   # 设为 true 以使用 HTTPS
+```
+
+| 变量 | 默认值 | 描述 |
+| --- | --- | --- |
+| `CLICKHOUSE_HOST` | — | **必填**。ClickHouse 主机名或 IP |
+| `CLICKHOUSE_PORT` | `8123` | HTTP(S) 端口（HTTP 用 8123，HTTPS 用 8443） |
+| `CLICKHOUSE_DATABASE` | `default` | 默认数据库 |
+| `CLICKHOUSE_USER` | `default` | 用户名 |
+| `CLICKHOUSE_PASSWORD` | — | 密码 |
+| `CLICKHOUSE_SECURE` | `false` | 是否使用 HTTPS（`true`/`false`） |
+
+### 方式 2：持久化存储
+
+```json
+{
+  "version": 1,
+  "integrations": [
+    {
+      "id": "clickhouse-prod",
+      "service": "clickhouse",
+      "status": "active",
+      "credentials": {
+        "host": "your-clickhouse-host",
+        "port": 8443,
+        "database": "default",
+        "username": "opensre_readonly",
+        "password": "your-password",
+        "secure": true
+      }
+    }
+  ]
+}
+```
+
+## 凭据
+
+### 创建只读用户
+
+```sql
+CREATE USER opensre_readonly IDENTIFIED BY 'secure-password';
+GRANT SELECT ON system.* TO opensre_readonly;
+GRANT SELECT ON default.* TO opensre_readonly;
+```
+
+## 工具
+
+| 工具 | 功能说明 |
+| --- | --- |
+| `get_clickhouse_system_health` | 连接数、查询数、副本状态、运行时长等指标 |
+| `get_clickhouse_query_activity` | 来自 `system.query_log` 的近期慢查询 / 失败查询 |
+
+工具要求在验证成功后处于 `connection_verified` 状态。
+
+## 验证
+
+```bash
+opensre integrations verify clickhouse
+```
+
+预期输出：
+
+```
+Service: clickhouse
+Status: passed
+Detail: Connected to ClickHouse 23.8.1; database: default
+```
+
+## 故障排查
+
+| 现象 | 解决方法 |
+| --- | --- |
+| **连接被拒绝** | 检查主机、端口和防火墙。使用 `CLICKHOUSE_SECURE=true` 时端口用 `8443` |
+| **身份验证失败** | 核对用户名和密码 |
+| **SSL 错误** | 设置 `CLICKHOUSE_SECURE=true` 并使用端口 `8443` |
+| **系统表访问被拒绝** | 向 OpenSRE 用户授予 `SELECT ON system.*` |
+
+## 安全
+
+- 创建一个**专用的只读用户**，仅授予 `system.*` 以及 OpenSRE 所需数据库的访问权限。
+- 在生产环境中使用 **HTTPS**（`CLICKHOUSE_SECURE=true`）。
+- 将凭据存储在 `.env` 或你的密钥管理服务中——不要提交到版本控制。

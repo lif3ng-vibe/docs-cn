@@ -100,6 +100,15 @@ SigNoz 在两个场景下会使用邮件：邀请用户和[发送告警](https:/
 
 解决办法是让这些文件对所有用户可读。在服务器上打开终端，进入 `/data/coolify/services/<SERVICE ID>/` 下的 clickhouse 目录，执行命令 `chmod o+r *`。这样 ClickHouse 就能按需访问这些文件了。
 
+## 升级到 SigNoz v0.150
+
+新服务使用 SigNoz v0.150.0。现有服务会保留其原有镜像，直到你在 **Configuration > General > Edit Compose File**（配置 > 常规 > 编辑 Compose 文件）中修改它。
+
+- SigNoz 会自动将告警规则迁移到 `v2alpha1`。
+- SigNoz 以 2 种格式写入日志。这需要更多的 CPU、内存和磁盘空间。
+
+详见[官方升级指南](https://signoz.io/docs/operate/migration/upgrade-0-150/?utm_source=coolify.io)。
+
 ## 相关链接
 
 - [官方文档](https://signoz.io/docs/introduction/)

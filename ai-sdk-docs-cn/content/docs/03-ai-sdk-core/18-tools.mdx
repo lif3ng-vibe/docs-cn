@@ -1,0 +1,277 @@
+---
+title: 工具
+description: 使用 AI SDK 官方工具为智能体和应用添加能力。
+---
+
+# Tools
+
+AI SDK 为智能体和应用提供了官方（first-party）工具。每个工具都包含输入 schema、面向模型的描述以及执行逻辑，可直接配合 `generateText`、`streamText` 或 `ToolLoopAgent` 使用。这些工具适用于任何支持函数调用的模型。
+
+从各自的 `@ai-sdk/tool-*` 包中安装工具。
+
+关于如何定义自己的工具以及配置工具执行，请参阅[工具调用](/docs/ai-sdk-core/tools-and-tool-calling)。
+
+## Bash 工具
+
+`createBashTool` 让智能体能够运行 Bash 命令来搜索、分析和转换文件。通过智能体或生成调用上的 `experimental_sandbox` 传入一个 `Experimental_SandboxSession`，即可选择命令的运行位置。可以使用 `@ai-sdk/sandbox-just-bash` 获得内存中的环境，使用 `@ai-sdk/sandbox-vercel` 获得 Vercel Sandbox，或者使用你自己的实现。该工具对这两种运行时都没有直接依赖。
+
+### 安装
+
+安装该工具以及你想使用的沙箱适配器。以下示例使用 just-bash：
+
+<InstallPackages packages="ai @ai-sdk/tool-bash @ai-sdk/sandbox-just-bash" />
+
+需要 Node.js 22.13 或更高版本。
+
+### 用法
+
+```ts
+import { createJustBashNetworkSandboxSession } from '@ai-sdk/sandbox-just-bash';
+import { createBashTool } from '@ai-sdk/tool-bash';
+import { generateText, isStepCount } from 'ai';
+
+const bash = createBashTool();
+const session = await createJustBashNetworkSandboxSession();
+
+try {
+  const sandbox = session.restricted();
+  await sandbox.writeTextFile({
+    path: 'notes.txt',
+    content: 'Apples: 10\nPears: 20\n',
+  });
+
+  const result = await generateText({
+    model, // Your configured model with function calling support.
+    tools: { bash },
+    experimental_sandbox: sandbox,
+    stopWhen: isStepCount(5),
+    prompt: 'Read notes.txt and write a summary to summary.txt.',
+  });
+
+  console.log(result.text);
+  console.log(await sandbox.readTextFile({ path: 'summary.txt' }));
+} finally {
+  await session.destroy();
+}
+```
+
+### Vercel Sandbox
+
+安装 `@ai-sdk/sandbox-vercel` 和 `@vercel/sandbox`，即可使用已有的原生（native）Vercel Sandbox。用适配器将其包装，并通过 `experimental_sandbox` 传入：
+
+```ts
+import { createVercelSandboxSessionFromNativeSandbox } from '@ai-sdk/sandbox-vercel';
+import { createBashTool } from '@ai-sdk/tool-bash';
+import { Sandbox } from '@vercel/sandbox';
+import { generateText, isStepCount } from 'ai';
+
+const bash = createBashTool();
+const nativeSandbox = await Sandbox.create();
+
+try {
+  const sandbox = createVercelSandboxSessionFromNativeSandbox(nativeSandbox);
+  await sandbox.writeTextFile({
+    path: 'notes.txt',
+    content: 'Hello from Vercel Sandbox',
+  });
+
+  const result = await generateText({
+    model,
+    tools: { bash },
+    experimental_sandbox: sandbox,
+    stopWhen: isStepCount(5),
+    prompt: 'Read notes.txt.',
+  });
+  console.log(result.text);
+} finally {
+  await nativeSandbox.stop();
+}
+```
+
+你也可以使用 `@ai-sdk/sandbox-vercel` 中的 `createVercelNetworkSandboxSession()` 创建托管会话，并将 `session.restricted()` 通过 `experimental_sandbox` 传入。对于已有的原生 just-bash `Sandbox`，则使用 `@ai-sdk/sandbox-just-bash` 中的 `createJustBashSandboxSessionFromNativeSandbox()`。原始运行时实例需要各自对应的适配器；自定义的 `Experimental_SandboxSession` 可以直接作为 `experimental_sandbox` 传入。
+
+### 选项
+
+`createBashTool()` 接受一个可选的选项对象：
+
+<PropertiesTable
+  content={[
+    {
+      name: 'workingDirectory',
+      type: 'string',
+      isOptional: true,
+      description:
+        '每条命令的绝对起始目录，如需要会在执行沙箱中创建。省略时使用沙箱的默认目录。',
+    },
+    {
+      name: 'maxOutputLength',
+      type: 'number',
+      isOptional: true,
+      description:
+        '正整数，限制每条输出流在截断提示之前保留的字符数。默认为 `30000`。',
+    },
+    {
+      name: 'timeout',
+      type: 'number',
+      isOptional: true,
+      description:
+        '每次命令执行的超时时间，单位为毫秒（`1` 到 `2147483647` 之间的整数）。默认没有工具级超时。',
+    },
+  ]}
+/>
+
+模型以 `{ command: string }` 调用该工具，并收到 `{ stdout, stderr, exitCode }`。非零退出码会被返回，以便模型检查失败并自行恢复。AI SDK 的取消操作会转发到会话。该工具会保留 stdout 和 stderr 的前 `maxOutputLength` 个字符，并报告它省略了多少字符。命令仍会运行到完成。
+
+Vercel Sandbox 会在额外输出到达时将其丢弃。just-bash 会在自身限制范围内缓冲输出，而自定义沙箱可能在工具截断之前返回完整输出。此设置不限制命令时长或沙箱内使用的内存。
+
+### 命令超时
+
+设置 `timeout` 可以取消运行时间超过配置时长的命令：
+
+```ts
+const bash = createBashTool({ timeout: 10_000 });
+```
+
+每条命令都有独立的全新超时，从其执行开始时（包括工作目录设置）计时。等待模型输出或审批的时间不计入。该超时会与调用方的中止信号（abort signal）合并，两者都可以取消命令。沙箱必须支持取消。命令的结果或错误会透传；例如，just-bash 在运行中的命令被取消时返回退出码 `124`。省略此选项时，SDK 与沙箱的超时仍然生效。
+
+### 文件与生命周期
+
+除非提供了 `workingDirectory`，否则命令会使用沙箱的默认工作目录。创建工具不需要沙箱，也不会运行任何命令。如果提供了显式工作目录，会在每次执行前按需在该次调用所提供的沙箱中创建。在运行工具之前，先通过 `sandbox.writeTextFile({ path, content })` 预置文件。使用显式工作目录时，请用绝对路径向其中写入文件。
+
+沙箱决定了命令可以访问哪些文件。可用的程序、网络访问、shell 状态以及持久化都取决于所提供的沙箱。其描述会从当前的 `experimental_sandbox` 解析，并包含在工具的指令中。
+
+使用同一会话的工具共享文件。创建工具不会重置已有文件，也不会创建新的沙箱。独立的工作流请使用各自的会话。同一个工具可以在不同调用中搭配不同沙箱复用。沙箱的创建、重连和销毁由调用方负责。如果缺少 `experimental_sandbox`，执行会以明确的错误失败。
+
+`createBashTool()` 同步返回工具，可直接用作 `tools: { bash }`。可以使用所提供沙箱的 `readTextFile({ path })` 读取生成的文本文件；文件不存在时返回 `null`。相对读取路径的行为取决于沙箱适配器；just-bash 会基于其默认目录解析。使用显式工作目录时，请用绝对路径从该目录读取文件。同一会话还提供其他文件操作。
+
+## 网页抓取工具
+
+`createWebFetchTool` 让智能体能够通过 URL 读取网页和文档。
+
+### 安装
+
+<InstallPackages packages="ai @ai-sdk/tool-web-fetch" />
+
+需要 Node.js 22.13 或更高版本。
+
+### 用法
+
+```ts
+import { createWebFetchTool } from '@ai-sdk/tool-web-fetch';
+import { generateText, isStepCount } from 'ai';
+
+const result = await generateText({
+  model, // Your configured model with function calling support.
+  tools: { webFetch: createWebFetchTool() },
+  stopWhen: isStepCount(5),
+  prompt: 'Summarize https://ai-sdk.dev/docs/introduction.',
+});
+```
+
+### 选项
+
+`createWebFetchTool()` 接受一个可选的选项对象：
+
+<PropertiesTable
+  content={[
+    {
+      name: 'allowedDomains',
+      type: 'string[]',
+      isOptional: true,
+      description:
+        "仅从这些域名及其子域名抓取，例如 `['example.com']`。列出 `docs.example.com` 这样的子域名则只允许该子域名。同样适用于重定向。不能与 `blockedDomains` 组合使用。",
+    },
+    {
+      name: 'blockedDomains',
+      type: 'string[]',
+      isOptional: true,
+      description:
+        '绝不从这些域名及其子域名抓取。同样适用于重定向。',
+    },
+    {
+      name: 'requireUrlInUserMessage',
+      type: 'boolean',
+      isOptional: true,
+      description:
+        '只允许模型请求出现在用户消息中的 URL。指令、系统消息、助手消息和工具结果中的 URL 不包括在内。来自允许 URL 的 HTTP 重定向仍会被跟随，但需通过域名过滤和地址校验。默认为 `false`。',
+    },
+    {
+      name: 'maxLength',
+      type: 'number',
+      isOptional: true,
+      description:
+        '每次调用返回的最大字符数。更长内容可用 `offset` 读取。默认为 `50000`。',
+    },
+    {
+      name: 'maxBytes',
+      type: 'number',
+      isOptional: true,
+      description: '响应的最大字节数。默认为 10 MiB。',
+    },
+    {
+      name: 'timeout',
+      type: 'number',
+      isOptional: true,
+      description:
+        '抓取每个 URL 的超时时间（毫秒），包括重定向。默认为 `30000`。',
+    },
+    {
+      name: 'fetch',
+      type: 'FetchFunction',
+      isOptional: true,
+      description:
+        '自定义 fetch 实现，例如让请求经过代理。它必须自行校验解析出的地址。',
+    },
+    {
+      name: 'defuddleOptions',
+      type: 'DefuddleOptions',
+      isOptional: true,
+      description:
+        '[defuddle](https://github.com/kepano/defuddle) HTML 内容抽取器（extractor）的选项，例如 `contentSelector`。',
+    },
+  ]}
+/>
+
+模型以 `{ url: string, offset?: number }` 调用该工具，并收到以下结果之一：
+
+- `{ type: 'document', url, finalUrl, contentType, title?, content, offset, totalLength, nextOffset? }`，对应 HTML 和文本。
+- `{ type: 'error', url, errorCode, message, statusCode? }`，在抓取失败时返回。
+
+错误会被返回，以便模型自行恢复，例如尝试另一个 URL。模型收到的文档是文本形式，包含 URL、标题和内容类型，其后是内容。AI SDK 的取消操作会中止请求。
+
+`createWebFetchTool()` 直接返回工具，可直接用作 `tools: { webFetch }`。
+
+### 内容处理
+
+请求会使用 `Accept: text/markdown` 请求头优先获取 markdown，许多文档站点都支持它。否则，HTML 页面会用 [defuddle](https://github.com/kepano/defuddle) 转换为 markdown，它会移除导航、页脚和其他样板内容。纯文本、JSON、XML 和 CSV 等文本格式会原样返回。不支持 PDF、图像、音频、视频及其他二进制格式。
+
+JavaScript 不会被执行。在浏览器中渲染内容的页面可能返回很少甚至没有内容，此时会告知模型该页面可能需要 JavaScript。
+
+抽取器有时会选中页面中错误的部分。如果你抓取的是结构已知的页面，可以设置 `defuddleOptions.contentSelector` 来选择主要内容元素：
+
+```ts
+const webFetch = createWebFetchTool({
+  defuddleOptions: { contentSelector: 'article' },
+});
+```
+
+超过 `maxLength` 的内容会被截断。模型会被告知再次调用工具并传入 `offset` 以继续读取。转换后的文档会在每个工具实例内缓存几分钟，因此按 offset 读取不会再次抓取页面。
+
+### 安全
+
+该工具发出的 GET 请求不携带 cookie 或凭据，并会拒绝包含凭据的 URL。当 `localhost` 等私有和保留地址以及云元数据端点以 IP 字面量或被封锁的本地主机名形式出现时，每个请求和重定向都会针对它们进行校验。默认传输不校验 DNS 结果。在 Node.js 上，请注入 `guarded-fetch` 来阻止解析到私有地址的主机名和 DNS 重绑定，除非你的应用控制了目标地址，或已通过其 fetch 实现或网络出站策略实施了同等的 SSRF 防护。由模型选择的 URL 仍然是不可信的：
+
+```ts
+import { createGuardedFetch } from 'guarded-fetch';
+import { createWebFetchTool } from '@ai-sdk/tool-web-fetch';
+
+const fetch = createGuardedFetch();
+const webFetch = createWebFetchTool({ fetch });
+// Reuse the transport and call await fetch.close() at application shutdown.
+```
+
+在平台层面限制网络出站，尤其是在其他运行时上。参见[安全 URL 抓取](/docs/advanced/secure-url-fetching)。
+
+抓取到的内容是不可信的，可能包含提示词注入（prompt injection）。当智能体可以访问私有数据时，模型也可能被指示把这些数据发送到另一个站点，例如放在 URL 查询字符串中。可以用 `allowedDomains` 限制抓取、启用 `requireUrlInUserMessage` 让模型只能请求来自用户消息的 URL，或要求[工具执行审批](/docs/ai-sdk-core/tools-and-tool-calling#工具执行审批)。
+
+`requireUrlInUserMessage` 只检查模型最初请求的 URL，并忽略来自工具结果的 URL，因此在该模式下模型无法跟随来自搜索结果或已抓取页面的链接。来自用户提供的 URL 的 HTTP 重定向仍会被跟随（需通过 `allowedDomains`、`blockedDomains` 和地址校验）。如果你还想限制重定向目标，请将 `requireUrlInUserMessage` 与 `allowedDomains`（以及在 Node.js 上使用 `guarded-fetch`）组合使用。

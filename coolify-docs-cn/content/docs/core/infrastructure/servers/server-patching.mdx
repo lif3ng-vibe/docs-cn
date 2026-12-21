@@ -1,16 +1,18 @@
 ---
 title: 服务器补丁
-description: 在 Coolify 控制台中检查操作系统软件包更新，并安装选定的更新。
+description: 在 Coolify 控制台中检查操作系统软件包更新、安装选定的更新，并开启自动安全更新。
 ---
 
 # 修补服务器软件包
 
-**Server Patching**（服务器补丁）让你可以在 Coolify 控制台中检查操作系统软件包更新并安装。
+**Server Patching**（服务器补丁）让你可以在 Coolify 控制台中检查操作系统软件包更新并安装。服务器补丁目前标记为 **Beta**。
 
-Coolify 不会自动安装更新。单个软件包还是全部可用包、何时更新，都由你决定。
+默认情况下，Coolify 不会自动安装更新。单个软件包还是全部可用包、何时更新，都由你决定。在 Debian、Ubuntu 和 RHEL 系服务器上，你还可以开启[自动安全更新](#自动安全更新)。
+
+Coolify 会在[审计日志](/core/team/audit-log)中记录软件包更新、重启以及补丁设置的变更。
 
 <Callout type="error" title="安装前先评估更新">
-Docker、内核和系统更新可能重启服务，或要求重启服务器。选择 **Update All Packages**（更新所有软件包）之前，请备份重要数据并选定维护窗口。
+Docker、内核和系统更新可能重启服务，或要求重启服务器。选择 **Update all packages**（更新所有软件包）之前，请备份重要数据并选定维护窗口。
 
 较新的软件包版本（尤其是 Docker 版本）可能引入破坏 Coolify 或应用的变更。更新前请仔细阅读发布说明。
 </Callout>
@@ -29,18 +31,29 @@ Docker、内核和系统更新可能重启服务，或要求重启服务器。�
 1. 在 Coolify 侧边栏打开 **Servers**。
 2. 选择要更新的服务器。
 3. 在服务器菜单中选择 **Security**（安全）。
-4. 选择 **Server Patching**。
+4. 选择 **Patching**（补丁）。
 
 </Step>
 <Step>
 
 ### 检查更新
 
-选择 **Check for Updates**（检查更新）。
+选择 **Check for updates**（检查更新）。
 
-Coolify 会连接服务器并刷新软件包列表。检查完成前保持页面打开。
+Coolify 会在后台运行检查。检查可能需要几分钟，你可以离开页面。Coolify 会保存结果，再次打开页面时随 **Last checked**（上次检查时间）一起显示。
 
-有可用更新时，页面会列出软件包名称和可安装的版本。如果检查成功但没有显示任何软件包，说明服务器已是最新。
+有可用更新时，**Package updates**（软件包更新）区块会列出软件包名称、新版本和当前版本。没有可用更新时，页面会显示 **Up to date**（已是最新）。
+
+Coolify 会标记这些软件包：
+
+- **Security**（安全）：该更新是安全更新。APT、DNF 和 Zypper 会报告安全更新；APK 和 Pacman 不会，因此 Coolify 不为它们显示安全更新数量。
+- 警告图标：该更新可能重启 Docker 和正在运行的容器、重启核心系统服务，或需要重启服务器。将鼠标悬停在图标上可查看风险。
+
+如果必须重启服务器才能应用更新，页面会显示 **Reboot required**（需要重启）。
+
+<Callout type="info" title="Amazon Linux 2023 版本">
+Amazon Linux 2023 会让服务器保持在已安装的版本上，因此更新列表和自动安全更新都只来自该版本。有更新的版本可用时，页面会显示一条通知，说明该版本以及升级到它所用的命令：`dnf upgrade --releasever=<release>`。在服务器上运行该命令之前，请先阅读通知中链接的发布说明。
+</Callout>
 
 </Step>
 <Step>
@@ -64,11 +77,13 @@ Coolify 会连接服务器并刷新软件包列表。检查完成前保持页面
 选择以下方式之一：
 
 - 点击某个软件包旁的 **Update**（更新），只安装该更新。
-- 选择 **Update All Packages**（更新所有软件包），安装列表中的全部内容。
+- 选择 **Update all packages**（更新所有软件包），安装列表中的全部内容。
 
-Coolify 要求确认时完成确认。更新运行期间，活动窗口会显示服务器的输出。
+Coolify 要求确认时完成确认。更新运行期间，活动窗口会显示服务器的输出。更新完成后，Coolify 会再次检查服务器的更新。
 
-命令执行完成前不要关闭活动窗口。
+<Callout type="info" title="Arch Linux">
+Arch Linux 不支持部分升级。在使用 Pacman 的服务器上，你只能选择 **Update all packages**（更新所有软件包）。
+</Callout>
 
 </Step>
 <Step>
@@ -77,14 +92,53 @@ Coolify 要求确认时完成确认。更新运行期间，活动窗口会显示
 
 更新完成后：
 
-1. 再次选择 **Check for Updates**。
-2. 确认已安装的软件包不再出现在列表中。
-3. 回到 **Servers**，确认服务器可达。
-4. 打开该服务器上承载的重要应用和数据库。
-5. 如果更新需要重启，用你常用的服务器管理方式重启服务器，并等待它重新连上 Coolify。
+1. 确认已安装的软件包不再出现在列表中。
+2. 回到 **Servers**，确认服务器可达。
+3. 打开该服务器上承载的重要应用和数据库。
+4. 如果页面显示 **Reboot required**（需要重启），选择 **Reboot server**（重启服务器）并输入服务器名称进行确认。服务器上的所有容器都会停止；带有重启策略的容器会在重启后再次启动。Coolify 会在五分钟后再次检查服务器的更新。
 
 </Step>
 </Steps>
+
+---
+
+## 自动安全更新
+
+在使用 APT（Debian、Ubuntu）或 DNF（RHEL 系）的服务器上，服务器可以每天自动安装安全更新，无需你操作。
+
+- APT：Coolify 会安装 `unattended-upgrades`，并只允许安全更新源（security origins）。
+- DNF：Coolify 会安装 `dnf-automatic`，并设置 `upgrade_type = security`。
+
+其他软件包管理器不支持自动安全更新，这些服务器上不会显示 **Automatic security updates**（自动安全更新）字段。
+
+要开启自动安全更新：
+
+1. 打开该服务器的 **Patching**（补丁）页面。
+2. 在 **Maintenance window**（维护窗口）中，按 24 小时制 `HH:MM` 格式输入每天的开始时间，例如 `03:00`。该时间使用服务器所在时区。
+3. 在 **Automatic security updates**（自动安全更新）中选择 **Turn on**（开启）。
+4. 阅读确认内容并选择 **Turn on**（开启）。
+
+<Callout type="warn" title="自动更新可能重启你的资源">
+- 如果 Docker 来自操作系统软件包（例如 `docker.io` 或 `moby-engine`），安全更新会重启 Docker。服务器上的所有容器都会停止并再次启动。Coolify 安装的来自 Docker 仓库的 Docker CE 不会被更新。
+- 使用了被更新的库（例如 OpenSSL 或 glibc）的服务可能会重启。
+- 服务器会安装新内核，但不会重启。之后 Coolify 会显示 **Reboot required**（需要重启）。
+</Callout>
+
+要关闭自动安全更新，选择 **Turn off**（关闭）并确认。Coolify 会从服务器上移除自己的配置，服务器重新使用操作系统的默认行为。如果你完全不想要任何自动更新，请先核实这一默认行为。
+
+---
+
+## 检查频率
+
+默认情况下，Coolify 每周日检查一次已连接服务器的软件包更新。要更改这一频率，在 **Check frequency**（检查频率）中输入 cron 表达式或 `daily`、`weekly`、`monthly` 等预设值，然后保存。检查每小时最多运行一次。
+
+---
+
+## 服务器列表中的补丁状态
+
+**Servers**（服务器）页面会显示每台服务器在上次检查时的补丁状态，例如 **2 security updates**（2 个安全更新）、**3 updates**（3 个更新）、**Reboot required**（需要重启）或 **Patch check failed**（补丁检查失败）。列表上方的一行汇总信息会显示有多少服务器存在更新、存在安全更新或需要重启。
+
+补丁状态只对能够打开该服务器安全页面的用户显示。
 
 ---
 
@@ -92,16 +146,16 @@ Coolify 要求确认时完成确认。更新运行期间，活动窗口会显示
 
 <ZoomImage src="/docs-cn/coolify/images/core/infrastructure/servers/server-patching/notification-setting.webp" alt="Server Patching 通知设置" />
 
-Coolify 每周检查一次已连接服务器的软件包更新。有可用更新或检查失败时，会发送 **Server Patching** 通知。
+当计划检查发现可用更新，或检查开始失败时，Coolify 会发送 **Server patching**（服务器补丁）通知。你通过 **Check for updates**（检查更新）手动发起的检查不会为可用更新发送通知。
 
 查看通知设置：
 
 1. 在 Coolify 中打开 **Notifications**（通知）。
 2. 选择你使用的通知渠道。
-3. 找到 **Server Patching**。
+3. 找到 **Server patching**（服务器补丁）。
 4. 开启或关闭该通知，并保存渠道设置。
 
-每周检查只报告可用更新，不会安装它们。
+计划检查只报告可用更新，不会安装它们。
 
 ---
 
@@ -113,6 +167,6 @@ Server Patching 目前支持 APK、APT、DNF、Pacman 和 Zypper。Coolify 通�
 | --- | --- |
 | APK | Alpine Linux |
 | APT | Ubuntu, Debian, Raspberry Pi OS, Pop!_OS, Linux Mint, Zorin OS |
-| DNF | Fedora, CentOS, RHEL, Rocky Linux, AlmaLinux, Oracle Linux, Amazon Linux |
+| DNF | Fedora, CentOS, RHEL, Rocky Linux, AlmaLinux, Oracle Linux, Amazon Linux 2023 |
 | Pacman | Arch Linux, Manjaro, EndeavourOS |
 | Zypper | SLES, openSUSE Leap, openSUSE Tumbleweed |

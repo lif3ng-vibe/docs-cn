@@ -1,0 +1,152 @@
+---
+title: "Neon"
+description: "连接 Neon，让 OpenSRE 在事件期间检查计算（compute）状态、控制面操作和 Object Storage 存储桶"
+---
+
+## 概述
+
+OpenSRE 通过 Neon API 读取你的 Neon 项目，回答 Postgres 事件中最先冒出来的那些问题：计算是在运行还是已缩容到零、重启或分支操作是否失败、应用指向的是哪个分支、预期的文件是否已经写入 Neon Object Storage。
+
+该集成是只读的。它绝不会启动、挂起、重置或删除任何东西。
+
+Neon 还接入 OpenSRE 的另外两个部分：
+
+- **Postgres 诊断**（活动查询、锁、慢查询、表统计）来自指向你的 Neon 计算的 [PostgreSQL 集成](/integrations/databases/postgresql)。参见 [Neon 上的 Postgres 诊断](#neon-上的-postgres-诊断)。
+- **远程同步**（remote sync）可以将会话和记忆镜像到 Neon Object Storage 存储桶。参见 [远程同步到 Neon Object Storage](#远程同步到-neon-object-storage)。
+
+## 前置条件
+
+- 一个 Neon 项目
+- 一个能读取该项目的 Neon API key
+- 项目 ID（例如 `little-lab-10567887`）
+
+## 设置
+
+### 方式 1：交互式 CLI
+
+```bash
+opensre integrations setup neon
+```
+
+在提示时提供 API key、项目 ID，也可以选择提供分支 ID。设置流程会在保存之前针对项目验证该 key。
+
+### 方式 2：环境变量
+
+添加到你的 `.env`：
+
+```bash
+NEON_API_KEY=your-neon-api-key
+NEON_PROJECT_ID=little-lab-10567887
+NEON_BRANCH_ID=br-summer-art-bdbz1xg2   # 可选
+```
+
+| 变量 | 默认值 | 描述 |
+| --- | --- | --- |
+| `NEON_API_KEY` | | **必填**。Neon API key |
+| `NEON_PROJECT_ID` | | **必填**。OpenSRE 要排查的项目 |
+| `NEON_BRANCH_ID` | 项目默认分支 | 当调用未指定分支时，Object Storage 工具读取的分支 |
+
+### 方式 3：持久化存储
+
+```json
+{
+  "version": 1,
+  "integrations": [
+    {
+      "id": "neon-prod",
+      "service": "neon",
+      "status": "active",
+      "credentials": {
+        "api_key": "your-neon-api-key",
+        "project_id": "little-lab-10567887",
+        "branch_id": ""
+      }
+    }
+  ]
+}
+```
+
+## 凭据
+
+1. 在 Neon Console 中，打开 **Organization settings**（组织设置）→ **API keys**（API 密钥）。
+2. 创建一个 key，并在项目选项下将其限定为 OpenSRE 应读取的项目。
+3. 复制该 key。它只会显示一次。
+4. 从 **Project settings**（项目设置）→ **General**（常规）中复制项目 ID，也可以从项目页面的 URL 中获取。
+
+个人 API key（**Account settings**（账户设置）→ **API keys**（API 密钥））也可以使用，但其读取权限覆盖你能访问的所有项目。
+
+<Info>
+该 key 由 OpenSRE 注入到每次工具调用中、对模型不可见，且项目 ID 固定为配置的那个。模型可以在该项目内选择分支，但不能把 key 指向其他项目。
+</Info>
+
+OpenSRE 调用的 Neon API 地址为 `https://console.neon.tech/api/v2`。
+
+## 工具
+
+| 工具 | 功能说明 |
+| --- | --- |
+| `get_neon_project_status` | 区域、Postgres 版本、IP 白名单、分支及其状态、计算端点（active 或 idle、自动伸缩 CU 上限、缩容到零超时、最近活跃时间），以及近期操作——失败和进行中的操作单独列出。可选的 `branch_id` 可将计算和操作范围缩小到单个分支。 |
+| `get_neon_storage_buckets` | 某分支上是否启用了 Object Storage、其 S3 端点和区域，以及每个存储桶及其访问级别。公开存储桶单独列出。 |
+| `list_neon_storage_objects` | 存储桶中一页对象（key、size、last modified、ETag），可带可选的 `prefix`。除非 `recursive` 为 true，否则文件夹会折叠在 `/` 下。若还有更多对象，则返回 `next_cursor`。 |
+
+这些工具在聊天和调查环节均可用。
+
+## Neon 上的 Postgres 诊断
+
+使用你的 Neon 连接信息配置 [PostgreSQL 集成](/integrations/databases/postgresql)，即可获得活动查询、锁、复制、服务器状态、慢查询和表统计：
+
+```bash
+POSTGRESQL_HOST=ep-sparkling-lake-bd31vdlv.c-8.us-east-2.aws.neon.tech
+POSTGRESQL_DATABASE=neondb
+POSTGRESQL_USERNAME=neondb_owner
+POSTGRESQL_PASSWORD=your-password
+POSTGRESQL_SSL_MODE=require
+```
+
+- 使用**直连**（direct）计算主机。连接池主机（名称中带 `-pooler` 的那个）会拒绝连接，因为 OpenSRE 会在建立连接时设置语句超时，而 Neon 的连接池不接受该启动参数。
+- 设置 `POSTGRESQL_SSL_MODE=require`。Neon 只接受 TLS 连接。
+- 对于慢查询，在数据库中执行一次 `CREATE EXTENSION pg_stat_statements;` 即可。Neon 已经预加载了该库。
+- 缩容到零的计算会在首次连接时启动，因此空闲一段时间后的第一次诊断调用会稍微慢一些。
+
+## 远程同步到 Neon Object Storage
+
+[远程同步](/install/remote-sync)（remote sync）可以把你的会话和记忆镜像到 Neon Object Storage 存储桶：
+
+```bash
+neon env pull   # 写入 AWS_ENDPOINT_URL_S3、AWS_ACCESS_KEY_ID、AWS_SECRET_ACCESS_KEY、AWS_REGION
+opensre remote-sync setup --provider neon --bucket opensre-sync
+opensre remote-sync status
+```
+
+保持存储桶私有。当存储桶的访问级别为 `public_read` 时，`opensre remote-sync status` 会发出警告。
+
+## 验证
+
+```bash
+opensre integrations verify neon
+```
+
+预期输出：
+
+```
+SERVICE │ SOURCE    │ STATUS   │ DETAIL
+neon    │ local env │ ✓ passed │ Connected to Neon project opensre-neon-test (little-lab-10567887, aws-us-east-2).
+```
+
+在 REPL 中：使用 `/integrations verify neon` 或 `/verify neon`。
+
+## 故障排查
+
+| 现象 | 解决方法 |
+| --- | --- |
+| **API key 被 Neon 拒绝（HTTP 401）** | key 已被吊销或输入有误。创建一个新 key。 |
+| **未找到 Neon 资源（HTTP 404）** | 检查 `NEON_PROJECT_ID`。项目作用域（project-scoped）的 key 访问其他项目时也会返回 404。 |
+| **该分支未启用 Object Storage** | 先在该分支上创建存储桶（通过 Console 或 `neon buckets create`）。 |
+| **未找到存储桶** | 存储桶属于分支。传入应用所用的分支，或设置 `NEON_BRANCH_ID`。 |
+| **PostgreSQL 工具报 "unsupported startup parameter" 错误** | `POSTGRESQL_HOST` 指向了 `-pooler` 主机。请使用直连主机。 |
+
+## 安全
+
+- 优先使用项目作用域的 API key，让 OpenSRE 只能读取它要排查的项目。
+- 把 key 存放在 `.env` 或 OpenSRE 凭据存储中，不要写进源代码。
+- 定期轮换 key，并在移除该集成时吊销它。

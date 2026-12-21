@@ -32,12 +32,12 @@ OpenRouter 积极推动 AI 普惠，提供了不少免费模型。这些模型�
 
 | 模型 | ID | 参数规模 | 上下文 | 适用场景 |
 |-------|------|------------|---------|----------|
-| **Cohere North Mini Code** | `cohere/north-mini-code:free` | 30B (3B active, MoE) | 256K | 默认；智能体编码 |
-| **Poolside Laguna XS 2.1** | `poolside/laguna-xs-2.1:free` | 33B (3B active, MoE) | 256K | 编码智能体 |
+| **Meta Muse Ember 1.1** | `meta/muse-ember-1.1:free` | — | 1M | 默认；高并发编码与智能体工作 |
+| **Google Gemma 4 31B** | `google/gemma-4-31b-it:free` | 31B | 256K | 编码与一般性观察记录 |
 | **NVIDIA Nemotron 3 Ultra** | `nvidia/nemotron-3-ultra-550b-a55b:free` | 550B (55B active, MoE) | 1M | 推理、编排 |
 
 <Note>
-**默认模型**：Claude-Mem 默认使用 `cohere/north-mini-code:free`——一个具备 256K 上下文窗口的稀疏混合专家（MoE）编码模型。
+**默认模型**：Claude-Mem 默认使用 `meta/muse-ember-1.1:free`——一个轻量执行模型，为高并发编码与智能体工作调优，具备 1M token 上下文窗口。
 </Note>
 
 ### 使用免费模型的注意事项
@@ -74,12 +74,14 @@ OpenRouter 积极推动 AI 普惠，提供了不少免费模型。这些模型�
 |---------|--------|---------|-------------|
 | `CLAUDE_MEM_PROVIDER` | `claude`, `codex`, `gemini`, `openrouter`, `openai-compatible` | `claude` | 用于观察记录抽取的 AI 提供商 |
 | `CLAUDE_MEM_OPENROUTER_API_KEY` | string | — | 你的 OpenRouter API Key |
-| `CLAUDE_MEM_OPENROUTER_MODEL` | string or array | `cohere/north-mini-code:free` | 模型标识符，或一个用于逐级回退的列表（参见[模型回退](#模型回退)） |
-| `CLAUDE_MEM_OPENROUTER_BASE_URL` | string | — | 可选：自定义 OpenAI 兼容 base URL（参见[自定义 OpenAI 兼容网关](#自定义-openai-兼容网关)） |
+| `CLAUDE_MEM_OPENROUTER_MODEL` | string or array | `meta/muse-ember-1.1:free` | 模型标识符，或一个用于逐级回退的列表（参见[模型回退](#模型回退)） |
+| `CLAUDE_MEM_OPENROUTER_BASE_URL` | string | — | 可选：自定义 OpenAI 兼容 base URL，仅支持在设置文件或环境变量中设置（参见[自定义 OpenAI 兼容网关](#自定义-openai-兼容网关)） |
 | `CLAUDE_MEM_OPENROUTER_SITE_URL` | string | — | 可选：用于分析归因的 URL |
-| `CLAUDE_MEM_OPENROUTER_REASONING_EFFORT` | `none`, `minimal`, `low`, `medium`, `high` | — | 可选：openrouter.ai 模型的推理力度（reasoning effort）。`none` 表示关闭推理，可解决模型把输出预算全花在思考上、最后什么都答不出来的问题；不设置则不发送该字段。此字段永不会发送到自定义 base URL 或 claude-mem observer |
+| `CLAUDE_MEM_OPENROUTER_REASONING_EFFORT` | `none`, `minimal`, `low`, `medium`, `high` | — | 可选：openrouter.ai 模型的推理力度（reasoning effort）。`none` 表示关闭推理，可解决模型把输出预算全花在思考上、最后什么都答不出来的问题。其余每个取值都会作为推理 token 上限（`reasoning.max_tokens`：455、1,024、4,096 或 16,384 token，对应默认 4,096 token 回答上限下 OpenRouter 各力度档的占比）发送，并加到 `max_tokens` 上，因此思考无法占用回答的预算。摘要轮次会把已设置的力度压到 `low`。不设置则不发送该字段。此字段永不会发送到自定义 base URL 或 claude-mem observer |
 | `CLAUDE_MEM_OPENROUTER_APP_NAME` | string | `claude-mem` | 可选：用于统计分析的应用名 |
+| `CLAUDE_MEM_OPENROUTER_TEMPERATURE` | Number, 0–2 | Unset (0.3) | 可选：worker 的采样温度，例如 `0.7` 或 `"0.7"`。可在设置文件或环境变量中设置，环境变量优先。设置后会覆盖 extra body 里的 temperature。留空或取值无效时保持现有行为 |
 | `CLAUDE_MEM_OPENROUTER_EXTRA_BODY` | JSON object | — | 可选：额外的请求字段（参见[额外请求字段](#额外请求字段)）。仅支持设置文件或环境变量 |
+| `CLAUDE_MEM_OPENROUTER_OBSERVATION_BATCH_SIZE` | integer, 1–32 | `1` | 可选：每个请求合并处理的排队观察记录数（参见[观察记录批处理](#观察记录批处理)）。仅支持设置文件或环境变量 |
 
 ### 通过设置界面使用
 
@@ -91,6 +93,8 @@ OpenRouter 积极推动 AI 普惠，提供了不少免费模型。这些模型�
 
 设置即刻生效，无需重启。
 
+base URL 在查看器中是只读的。请在 `~/.claude-mem/settings.json` 或 worker 环境中的 `CLAUDE_MEM_OPENROUTER_BASE_URL` 里配置。它决定你的 API Key 与提示内容发往何处，因此设置的 HTTP API 不能改动它；保存其他设置时也会原样保留。
+
 ### 手动配置
 
 编辑 `~/.claude-mem/settings.json`：
@@ -99,7 +103,7 @@ OpenRouter 积极推动 AI 普惠，提供了不少免费模型。这些模型�
 {
   "CLAUDE_MEM_PROVIDER": "openrouter",
   "CLAUDE_MEM_OPENROUTER_API_KEY": "sk-or-v1-your-key-here",
-  "CLAUDE_MEM_OPENROUTER_MODEL": "cohere/north-mini-code:free"
+  "CLAUDE_MEM_OPENROUTER_MODEL": "meta/muse-ember-1.1:free"
 }
 ```
 
@@ -150,7 +154,7 @@ OpenRouter 提供商本质上是一个通用的 OpenAI 兼容客户端。把 `CL
 }
 ```
 
-模型 id 是来自 [IO Intelligence 模型列表](https://api.intelligence.io.solutions/api/v1/models)的「组织/名称」对，例如 `deepseek-ai/DeepSeek-R1-0528` 或 `zai-org/GLM-4.6`。base URL 带不带尾部斜杠都可以，`/chat/completions` 会自动补上。
+模型 id 是来自 [IO Intelligence 模型列表](https://api.intelligence.io.solutions/api/v1/models)的「组织/名称」对，例如 `deepseek-ai/DeepSeek-R1-0528` 或 `zai-org/GLM-4.6`。base URL 带不带尾部斜杠都可以，`/chat/completions` 会自动补上。遇到 HTTP 400 而拒绝 `temperature` 的固定温度模型，会自动去掉该参数重试（并按 `(endpoint, model)` 组合记住这一情况）；推理模型内联输出的前导 `<think>…</think>` 块也会在解析前剥掉。
 
 ### 额外请求字段
 
@@ -170,17 +174,31 @@ OpenRouter 提供商本质上是一个通用的 OpenAI 兼容客户端。把 `CL
 - 设置了 `CLAUDE_MEM_OPENROUTER_REASONING_EFFORT` 时，由它决定 `reasoning`，extra body 里的 `reasoning` 字段会被忽略。
 - 在 `~/.claude-mem/settings.json` 或环境变量中设置。设置界面与 API 不会写入它。
 
+### 观察记录批处理
+
+默认情况下，观察器每个请求只发送一条排队的工具事件。当事件到达的速度快过观察器回答的速度时，可以选择开启批处理：
+
+```json
+{
+  "CLAUDE_MEM_PROVIDER": "openrouter",
+  "CLAUDE_MEM_OPENROUTER_OBSERVATION_BATCH_SIZE": "4"
+}
+```
+
+观察器最多取会话队列中已在等待的这么多事件，而不会停下来等凑满一批。不同的 prompt 序号、agent ID/类型、工作目录，或一条摘要请求，都会结束本批；追加进来的事件必须能装进模型每字段字符上限的两倍以内。需要压缩的大事件会等自己的轮次，携带图片的事件同样等自己的轮次。默认值为 `1`；超出整数范围 1–32 的取值会使用该默认值。在 `~/.claude-mem/settings.json` 或环境变量中设置；环境变量优先于文件，设置界面不会写入它。
+
+这对该提供商服务的每个端点都适用：openrouter.ai、claude-mem observer 以及自定义的 `CLAUDE_MEM_OPENROUTER_BASE_URL`。针对 [OpenAI 兼容提供商](/usage/openai-compatible-provider#观察记录批处理)记录的批处理取舍在这里完全相同：模型可能把相关发现合并，返回的观察记录共享本批的文件证据与归属（attribution），回复无效时沿用现有策略——重试一次，仍无效则整批丢弃。
+
 ## 模型选择指南
 
 ### 免费模型
 
-**推荐**：`cohere/north-mini-code:free`（即默认模型）
-- 256K 上下文窗口可容纳较大的观察记录
-- 最大补全 64K token
-- 稀疏混合专家（MoE）架构，激活参数 3B
+**推荐**：`meta/muse-ember-1.1:free`（即默认模型）
+- 1M token 上下文窗口可容纳较大的观察记录
+- 由两家提供商（Meta 与 Google）共同提供服务，单一提供商下架该模型也不会导致默认模型不可用
 
 **备选**：
-- `poolside/laguna-xs-2.1:free`——编码智能体模型，256K 上下文
+- `google/gemma-4-31b-it:free`——密集（dense）31B 模型，256K 上下文
 - `nvidia/nemotron-3-ultra-550b-a55b:free`——1M 上下文，推理能力强
 
 ### 付费模型（更高品质与速度）
@@ -203,7 +221,7 @@ OpenRouter 提供商本质上是一个通用的 OpenAI 兼容客户端。把 `CL
 
 ```
 OpenRouter API usage: {
-  model: "cohere/north-mini-code:free",
+  model: "meta/muse-ember-1.1:free",
   inputTokens: 2500,
   outputTokens: 1200,
   totalTokens: 3700,
@@ -259,7 +277,7 @@ For each message:
   → Call OpenRouter API with FULL history
   → Parse XML response
   → Store observations in database
-  → Sync to Chroma vector DB
+  → Index saved observations locally
   ↓
 Session complete
 ```
@@ -291,7 +309,7 @@ Session complete
 - 免费模型加上 `:free` 后缀
 - 模型 id 区分大小写
 
-如果你的设置里装的还是已下架的默认模型 `xiaomi/mimo-v2-flash:free`，claude-mem 在第一次加载设置时就已经帮你迁移到 `cohere/north-mini-code:free`。
+如果你的设置里装的还是已下架的旧默认模型（`xiaomi/mimo-v2-flash:free` 或 `cohere/north-mini-code:free`），claude-mem 在第一次加载设置时就已经帮你迁移到 `meta/muse-ember-1.1:free`。
 
 ### Token 用量过高
 
@@ -323,7 +341,7 @@ Content-Type: application/json
 **请求格式**：
 ```json
 {
-  "model": "cohere/north-mini-code:free",
+  "model": "meta/muse-ember-1.1:free",
   "messages": [
     {"role": "system", "content": "..."},
     {"role": "user", "content": "..."}
@@ -345,7 +363,7 @@ Content-Type: application/json
 | **配置** | 自动 | 需要 API Key | 需要 API Key |
 
 <Tip>
-**推荐**：安装时选择 claude-mem observer，是让记忆不占计划用量的最简便方式。想自带密钥？先从免费的 `cohere/north-mini-code:free` 开始。如果需要更高品质或遇到速率限制，再切换到付费模型或 Claude 提供商。
+**推荐**：安装时选择 claude-mem observer，是让记忆不占计划用量的最简便方式。想自带密钥？先从免费的 `meta/muse-ember-1.1:free` 开始。如果需要更高品质或遇到速率限制，再切换到付费模型或 Claude 提供商。
 </Tip>
 
 ## 后续步骤

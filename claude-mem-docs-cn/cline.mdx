@@ -1,0 +1,67 @@
+---
+title: Cline CLI
+description: 利用 Cline 既有的 MCP 支持，进行显式保存（explicit save）与按项目范围的召回（recall）。
+---
+
+Cline CLI 可以使用 Claude-Mem 既有的 stdio MCP 服务器。本指南涵盖显式保存、检索与选定观察记录（observation）的取回。它不添加自动捕获（automatic capture）或模型上下文注入。IDE 扩展未经测试。
+
+已在 macOS 上用 Cline 3.0.74 与 Bun 1.4.4 测试。官方参考：[CLI](https://docs.cline.bot/cli/cli-reference)、[MCP 配置](https://docs.cline.bot/mcp/mcp-overview)、[配置隔离](https://docs.cline.bot/getting-started/config)。
+
+## 连接
+
+先启动本地 Claude-Mem worker。URL 请用实际值；默认端口为 `37700 + (uid % 100)`，除非 `CLAUDE_MEM_WORKER_PORT` 另有指定。本设置不会替你启动 worker。
+
+练习时请使用一个独立的 Cline 数据目录。把下文中的可执行文件路径与检出路径替换为你机器上的绝对路径：
+
+```bash
+export CLINE_MEMORY_DATA="$PWD/.scratch/cline-memory"
+export CLINE_MCP_SETTINGS_PATH="$CLINE_MEMORY_DATA/settings/cline_mcp_settings.json"
+export CLAUDE_MEM_WORKER_URL="http://127.0.0.1:$((37700 + $(id -u) % 100))"
+cline --data-dir "$CLINE_MEMORY_DATA" mcp add claude-mem --yes -- \
+  /usr/bin/env "CLAUDE_MEM_WORKER_URL=$CLAUDE_MEM_WORKER_URL" \
+  /absolute/path/to/bun /absolute/path/to/claude-mem/plugin/scripts/mcp-server.cjs
+```
+
+该注册保存的是 worker URL 与可执行文件参数，而不是提供商凭据。重复执行会替换同名条目，并保留无关条目。如果你已有一个名为 `claude-mem` 但不相干的服务器，请换一个名字。
+
+在这个隔离的数据目录里配置你偏好的提供商。隔离参数同样要放在 `auth` 子命令**之后**：
+
+```bash
+cline auth --data-dir "$CLINE_MEMORY_DATA"
+```
+
+提供商设置按 Cline 官方文档操作。正常使用中的模型调用可能产生费用。下文的验证夹具（fixture）只用一个本地确定性提供商，不需要账号或付费调用。
+
+## 保存与召回
+
+在目标项目里运行 Cline，并保持相同的数据目录与 MCP 设置环境变量：
+
+```bash
+cline --data-dir "$CLINE_MEMORY_DATA" --cwd "$PWD" --auto-approve false \
+  'Use claude-mem save_memory to save "Restore must reject snapshots missing required tables." with project "memory-practice". Return the saved ID.'
+```
+
+批准前先审查该工具调用。在随后的一次运行中，请求 `search`（query 为 `restore`、project 为 `memory-practice`），再用选定的 ID 和同一个 project 请求 `get_observations`。要检查实际的工具结果，而不是轻信助手最后的一句话。
+
+project 参数只是限定查询范围，并不是多用户授权边界。这条本地 MCP 连接能访问 worker 所有者可用的工具与数据。不要把它暴露给不可信的用户。只批准你明确想要的记忆操作。显式 MCP 保存遵循 `CLAUDE_MEM_EXCLUDED_PROJECTS`：来自被排除检出的 `save_memory` 调用会被跳过，并回答 “Not saved: this checkout is excluded by CLAUDE_MEM_EXCLUDED_PROJECTS.”（[#6105](https://github.com/thedotmack/claude-mem/pull/6105)，15.18.5 之后的版本）。
+
+## 验证与断开连接
+
+在已安装 Cline 3.0.74 并已构建当前 Claude-Mem bundle 的前提下：
+
+```bash
+CLINE_BIN=/absolute/path/to/cline BUN_BIN=/absolute/path/to/bun \
+  python3 tests/fixtures/cline-smoke.py
+```
+
+该夹具会创建临时设置、一个数据库、一个项目和一个本地模型端点。它驱动真实的 CLI，验证保存回执（receipt）、存储文本、按范围检索与详情、外项目 ID 被扣留、worker 停止时的工具报错、重复注册，以及移除时保留无关条目。它只使用合成记录。Windows 与 Linux 未测试。
+
+如果召回失败，检查 worker URL 并查看 MCP 工具的报错。Cline 一次运行完成并不代表其工具调用成功。夹具会显式检查工具结果。
+
+用相同的环境与数据目录，只移除这条连接：
+
+```bash
+cline --data-dir "$CLINE_MEMORY_DATA" mcp remove claude-mem
+```
+
+已保存的记忆保留在 worker 中。Claude Code 与 Codex 的配置均不改动。

@@ -59,7 +59,7 @@ $B domain-skill rm linkedin.com
 
 技能存放在两处：
 
-- **逐项目**：`~/.gstack/projects/<slug>/learnings.jsonl` —— 与 `/learn` 技能用的是同一个 JSONL 文件。站点技能是其中的 `type:"domain"` 行。
+- **逐项目**：`~/.gstack/projects/<slug>/learnings.jsonl` —— 与 `/learn` 技能用的是同一个 JSONL 文件。站点技能是其中的 `type:"domain"` 行。守护进程取 `<slug>` 的顺序是：设置了 `$GSTACK_PROJECT_SLUG` 就用它；否则取自己检出中的 `gstack-slug`，接着是 Claude Code 安装中的那份，再是 git remote。在没有 `~/.claude` 的安装上，旧构建保存的行会落在 `~/.gstack/projects/unknown/learnings.jsonl`；把你要的那些复制进该项目的文件即可。
 - **全局**：`~/.gstack/global-domain-skills.jsonl` —— 只存 `state:"global"` 行。
 
 两个文件都是仅追加的 JSONL。删除采用墓碑记录；一个空闲时运行的压缩器会周期性重写文件。宽容解析器在读取时丢弃不完整的末行，因此写入中途崩溃不会污染后续读取。

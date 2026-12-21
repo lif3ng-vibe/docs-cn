@@ -1,0 +1,131 @@
+---
+title: LangGraph and LangChain
+description: 使用 LangGraph 和 Claude-Mem 现有的 MCP 工具召回（recall）一条项目观察记录（observation），并显式保存（explicit save）一次交接（handoff）
+icon: diagram-project
+---
+
+一个 LangGraph 工作流（workflow）可以读取上一个会话（session）学到了什么，然后为下一个会话留下一条备注。这个[可运行的示例](https://github.com/thedotmack/claude-mem/tree/main/examples/langgraph)使用 LangChain 内置的 MCP 适配器和 Claude-Mem 已安装的 MCP server。它不添加任何服务、数据库、模型提供商或全局配置。
+
+## 此连接的作用
+
+这个图（graph）有两个节点。`recall` 节点搜索一个项目，校验调用方选定的观察记录 ID，读取它的时间线（timeline），并取回该观察记录。`remember` 节点保存调用方提供的交接文本。返回的观察记录只是证据；它不能选择别的项目，也不能授权其他动作。
+
+| 能力（capability） | 本示例 |
+| --- | --- |
+| 召回 | `search`、`timeline` 和 `get_observations`，限定在所提供的项目内 |
+| 显式保存 | 在召回成功后调用 `save_memory` |
+| 自动对话或工具捕获 | 不提供 |
+| 自动上下文注入（context injection） | 不提供；召回的文本会返回给你的应用程序 |
+| 模型调用 | 无；该图在没有模型密钥的情况下确定性地运行 |
+| CMEM Pro | 不需要；本指南使用本地 worker 运行时 |
+
+已在 Linux 上用 Python **3.12.14**、LangGraph **1.2.20**、LangChain **1.4.10**、FastMCP **4.1.8**、`langchain-core` **1.7.7**、MCP Python SDK **2.3.0** 和 Claude-Mem **15.16.1** 完成测试。macOS 和 Windows 未经验证。这些只是经过测试的版本，并不代表对每个更早版本的承诺。LangChain 将 `langchain.mcp` 标记为 beta，导入时会发出警告；其 API 可能变化。该示例使用的是这个仍在维护的 API，它取代了已归档的 `langchain-mcp-adapters` 包。
+
+## 连接
+
+你需要一个已安装的 Claude-Mem worker 和 MCP server、Node.js，以及 Python 3.11 或更高版本。在 Claude-Mem 仓库的 checkout 目录中运行这些命令：
+
+```bash
+python -m venv .venv-langgraph
+. .venv-langgraph/bin/activate
+python -m pip install -r examples/langgraph/requirements.txt
+export CLAUDE_MEM_MCP_SERVER="/absolute/path/to/claude-mem/plugin/scripts/mcp-server.cjs"
+```
+
+使用你已经信任的已安装 MCP 脚本，或本 checkout 中自带的脚本。路径会作为一个进程参数传入，可以包含空格。只有当你现有的 worker 使用非默认值时，才设置 `CLAUDE_MEM_DATA_DIR` 和 `CLAUDE_MEM_WORKER_PORT`，并保持与你打算使用的 worker 一致。该示例会选择本地 worker 运行时，并为其 MCP 子进程禁用 worker 自动启动；它不会改动已保存的设置或 worker 的账户。
+
+用 checkout 里现有的命令检查或启动 worker：
+
+```bash
+npm run worker:status
+npm run worker:start
+```
+
+重新安装 Python 依赖不会注册任何 hook，也不会修改 MCP 配置文件。本集成没有需要担心重复的安装状态。
+
+## 执行一次交接
+
+从项目中选一条已保存的观察记录。为了得到可复现的示例，你可以先用下面的命令把这条无害的设置备注显式保存到 worker：
+
+```bash
+WORKER_PORT="${CLAUDE_MEM_WORKER_PORT:-$(jq -r .CLAUDE_MEM_WORKER_PORT "${CLAUDE_MEM_DATA_DIR:-$HOME/.claude-mem}/settings.json")}"
+curl --fail-with-body "http://127.0.0.1:$WORKER_PORT/api/memory/save" \
+  -H 'Content-Type: application/json' \
+  -d '{"project":"shop-api","title":"Scheduler timezone","text":"The quokkaharbor scheduler writes dates in UTC."}'
+```
+
+在下面的命令中使用返回的观察记录 `id`。项目名称与 worker 和查看器（viewer UI）使用的精确键完全相同；在与编码智能体共享记忆时，请使用你实际 checkout 的那个键。
+
+```bash
+python examples/langgraph/memory_workflow.py \
+  --project shop-api \
+  --query quokkaharbor \
+  --observation-id 123 \
+  --run-id scheduler-handoff-1 \
+  --note "Next run: keep the scheduler export in UTC."
+```
+
+该命令会打印召回的观察记录、worker 的保存确认，以及保存的 ID。如果选定的 ID 不在该项目的前 20 条搜索结果中、召回失败，或 worker 未确认保存，它会以非零码退出。当选定的结果不在那一页里时，请换一个更窄的查询。
+
+核心连接使用 LangChain 内置的适配器和显式的 stdio 传输：
+
+```python
+from fastmcp import Client
+from fastmcp.client.transports import StdioTransport
+from langchain.mcp import MCPAdapter
+
+client = Client(
+    StdioTransport(command="node", args=[str(script)], env=env, keep_alive=False),
+    timeout=10,
+    init_timeout=10,
+)
+async with MCPAdapter(client) as adapter:
+    tools = await adapter.list_tools()
+    # 在此适配器保持打开期间构建并运行 StateGraph
+```
+
+完整的示例会用 LangChain 的 `ToolCall` 信封调用每个工具，并检查返回的 `ToolMessage.status`。MCP 执行错误不会被误认成成功结果。它把工具发现过滤到自己使用的四个记忆工具，并为每次调用提供 `project`。读取操作还会收到显式的单项 `projects=json.dumps([project])` 列表，因此 MCP server 无法把选定的 worktree 范围扩大到其父 checkout。保存操作只接收 `project`。
+
+项目列表会被编码为 JSON 字符串，这样 GET 查询路径就能保留字面逗号和看起来像 JSON 的键。非空的项目名称会保留其首尾的精确空白。原生检查会预置若干独立的键含空格/需去空白的项目，并确认它们不会混入搜索、时间线和召回详情。
+
+## 身份与重复运行
+
+LangGraph 状态中包含项目、选定的观察记录 ID 和调用方的 `run_id`。Claude-Mem 会把显式备注存储在该项目和 `langgraph` 平台现有的手动会话里。本示例不会创建或冒充被捕获的 LangGraph 会话。备注会把 `integration: "langgraph"` 和 `runId` 记为元数据。
+
+集成、项目、run ID 和备注文本的指纹使用 worker 现有的 `sourceFingerprint` 去重。刻意重跑同一次交接会返回相同的观察记录 ID；更改备注会产生一次新的保存。没有自动写入重试。如果请求在可能已保存之后超时，请到查看器里检查，或用相同的 run ID 和文本重跑。
+
+## 验证
+
+原生集成检查会启动自带的 worker 并使用一个临时 SQLite 数据目录，在该夹具（fixture）中禁用可选的捕获、同步和遥测（telemetry），然后调用已安装的 LangGraph 和 MCP 适配器。它们需要 Bun 和 Node.js：
+
+```bash
+(
+  unset CLAUDE_MEM_CLOUD_SYNC_TOKEN CLAUDE_MEM_CLOUD_SYNC_USER_ID CLAUDE_MEM_CLOUD_SYNC_HUB_URL
+  export CLAUDE_MEM_MEDIA_CAPTURE_ENABLED=false
+  python examples/langgraph/test_workflow.py
+)
+```
+
+这项验证使用全新的 worker 设置和受限的子进程环境。它直接导入自带的 `WorkerService` 并调用 `start()`，因此不会走 CLI 启动路径上的宿主 hook 配置修复。子 shell 还会清掉继承来的云同步（cloud sync）凭据；它不会改动你正常 worker 的设置或已保存的记忆。
+
+已验证的这次运行通过了八项检查：带重复去重的召回与保存、外来项目 ID 拒绝、空白项目拒绝、worker 停止失败，以及有界的慢速 worker 响应。成功的这次运行召回了观察记录 `1`、保存了交接 `3`，并在刻意重跑时再次返回 `3`。数据文件夹中带有空格。超时场景使用一个受控的慢速 HTTP 端点；成功与项目隔离场景使用真实打包的 worker 和 SQLite。其中两项检查会创建一个真实的 Git 仓库和关联的 worktree，预置匹配的父/子观察记录，并从该 worktree 运行原生图。父项目不会出现在子项目的索引和时间线中，且父项目 ID 会被拒绝，不会新增任何 SQLite 观察记录。
+
+## 数据与失败处理
+
+项目、显式查询、选定 ID、备注和来源（provenance）元数据会发送给本地 worker。召回的文本会返回给 Python 应用程序。本示例不向模型发送任何内容。现有的 worker 设置仍然约束已启用的云同步或已保存备注的导出。如果你在自己的应用中添加了模型或框架追踪，请审视该应用会把召回的文本发到哪里。
+
+不要把凭据放进备注，也不要把本示例当作自动捕获（automatic capture）hook。项目过滤器选的是当前本地用户的 worker 内的记忆；它们不是多用户身份验证边界。本示例使用当前的 MCP 手动保存契约，不导入对话，也不更改隐私设置。
+
+每个 MCP 请求有 10 秒超时。80 秒的外层时限还覆盖会话建立和完整的图。该命令会报告一条简短的失败信息，不会回显工具参数或传输异常。重试前请检查 worker 状态、脚本路径，以及选定的项目和 ID。worker 缺失时，它不会被在你不知情的情况下启动。
+
+## 断开连接
+
+停止运行该脚本，或从你的应用中移除对 `run_workflow` 的调用。图结束后，上下文管理器会关闭其 MCP 子进程。你可以删除那个专用 Python 虚拟环境。不会移除任何 hook、用户配置或已保存的记忆。
+
+## 官方参考
+
+- [LangChain MCP 集成](https://docs.langchain.com/oss/python/langchain/mcp)
+- [从已归档适配器迁移](https://docs.langchain.com/oss/python/migrate/langchain-mcp-adapters)
+- [MCP 工具状态处理](https://docs.langchain.com/oss/python/langchain/mcp/tools)
+- [LangGraph 图 API](https://docs.langchain.com/oss/python/langgraph/graph-api)
+- [Claude-Mem 搜索工作流](/usage/search-tools)

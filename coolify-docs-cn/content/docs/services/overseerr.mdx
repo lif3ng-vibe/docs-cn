@@ -11,7 +11,20 @@ icon: "/docs-cn/coolify/images/services/overseerr-logo.svg"
 
 ## Overseerr 是什么？
 
-Overseerr 是一个请求管理与媒体发现工具，专为与你现有的 Plex 生态协同工作而设计。
+Overseerr 是一个面向 Jellyfin、Plex 和 Emby 的请求管理与媒体发现工具。
+
+Overseerr 已归档（archived）。[Seerr](https://github.com/seerr-team/seerr) 取代了它，并合并了 Overseerr 与 Jellyseerr。Coolify 中新建的 Overseerr 服务均使用官方 Seerr 镜像。
+
+## 将现有 Overseerr 服务迁移到 Seerr
+
+现有服务会保留其当前镜像。要将服务迁移到 Seerr：
+
+1. 备份 `overseerr-config` 卷。
+2. 在该服务的 Docker Compose 文件中，将镜像更改为 `ghcr.io/seerr-team/seerr`，并添加 `init: true`。
+3. Seerr 容器以 UID 为 1000 的用户运行。请确保该用户对配置卷具有写入权限。
+4. 部署该服务。Seerr 会在首次启动时自动迁移数据。
+
+更多信息请参阅 [Seerr 迁移指南](https://docs.seerr.dev/migration-guide)。
 
 ## 界面截图
 
@@ -19,5 +32,6 @@ Overseerr 是一个请求管理与媒体发现工具，专为与你现有的 Ple
 
 ## 相关链接
 
-- [官方网站](https://overseerr.dev/)
-- [GitHub](https://github.com/sct/overseerr)
+- [官方网站](https://seerr.dev/)
+- [文档](https://docs.seerr.dev/)
+- [GitHub](https://github.com/seerr-team/seerr)

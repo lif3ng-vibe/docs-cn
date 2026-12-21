@@ -1,0 +1,93 @@
+---
+title: "PR 评审流程"
+description: "Greptile、人工评审与 CI 如何作用于 OpenSRE 的 PR。"
+---
+
+本页介绍你提交 PR（pull request）之后会发生什么：Greptile 评审、必需的 CI
+检查，以及维护者评审。
+
+Greptile 帮助维护者管理评审队列，但它不能取代维护者的批准。
+
+## 概览
+
+1. 提交一个聚焦单一问题的 PR，并完整填写
+   [PR 模板](https://github.com/Tracer-Cloud/opensre/blob/main/.github/PULL_REQUEST_TEMPLATE.md)。
+2. 在 fork PR 上保持勾选 **Allow edits from maintainers**（允许维护者编辑）。
+3. 等待 CI 运行。必需检查项为 **CI Gate**（CI 门禁）。
+4. 触发 Greptile 评审，并达到 **Confidence Score: 5/5**（置信度评分：5/5），
+   且没有未解决的讨论串。
+5. 由维护者评审，然后合并或要求修改。
+
+贡献规则参见
+[CONTRIBUTING.md](https://github.com/Tracer-Cloud/opensre/blob/main/CONTRIBUTING.md)。
+推送前的本地检查参见
+[CI.md](https://github.com/Tracer-Cloud/opensre/blob/main/CI.md)。
+
+## Greptile（AI 评审）
+
+OpenSRE 使用 [Greptile](https://greptile.com) 进行自动化评审。创建或重新打开
+PR 时会发布一条提醒评论。请把 Greptile 当作人工门禁来对待：在请求维护者合并
+之前，先争取达到 **5/5**。
+
+在 PR 中发表评论以触发评审：
+
+```text
+@greptile review
+```
+
+评审通常需要 5–10 分钟（有时更久）。处理完反馈、解决（resolve）已修复项对应的
+讨论串，然后再次评论 `@greptile review`，直到达到 **5/5** 且没有未关闭的
+讨论串。
+
+可选：[greploop 技能](https://skills.sh/greptileai/skills/greploop)
+可以替你自动跑完这个循环。
+
+请像对待普通评审评论一样对待 Greptile 的评论。只有在需要人工决策时才回复并
+保持讨论串不关闭。
+
+## CI
+
+合并前必需检查项必须全部通过。分支保护中的聚合检查项为 **CI Gate**
+（CI 门禁），覆盖质量检查与单元测试。
+
+如果 CI 变红，先修复分支，再请求下一轮 Greptile 或维护者评审。不要仅仅为了
+追赶 `main` 上已经变红的失败而打开只改测试或只改 CI 的 PR，除非维护者要求
+这样做——参见
+[CONTRIBUTING.md](https://github.com/Tracer-Cloud/opensre/blob/main/CONTRIBUTING.md)。
+
+## 人工评审
+
+PR 何时就绪由维护者决定。Greptile 5/5 与绿色 CI 是必要信号，但不等于自动获得
+合并批准。
+
+维护者通常会关注：
+
+- PR 正文中的问题描述与证据（演示、截图或日志）
+- 如果你使用了 AI 辅助，对应的 AI 使用披露
+- 改动范围（每个 PR 只关注一个问题；避免无关的重构）
+- 行为变更是否附带测试
+
+当问题、方案或证据发生变化时，请同步更新 PR 描述。评论用于讨论，评审者反复
+重读的是正文。
+
+如需协调帮助，请在 Discord 的
+[#contribute](https://discord.gg/opensre) 频道提问。
+
+## 评审期间改进 PR
+
+1. 把 Greptile 与维护者的评论当作待办清单。
+2. 推送修复；当问题脉络或证据变化时，同步更新 PR 描述。
+3. 解决（resolve）已处理完毕的讨论串。
+4. 只有在分支与描述都已更新到位后，才重新运行 `@greptile review`。
+5. 讨论尽量留在 PR 内。需要维护者协调，或认为自动化流程卡住时，再使用
+   Discord。
+
+## 如果进展停滞
+
+- Greptile 可能需要几分钟；不要反复刷 `@greptile review`。
+- 如果 CI 尚在运行，请等待下一次绿色通过。
+- 如果 PR 落后于 `main`，请更新分支（或请维护者协助），然后再次等待 CI。
+- 如果维护者正在编辑该分支，请等其完成后再推送会产生竞争的提交。
+
+如果 CI 已全绿、Greptile 已达 5/5 却仍被卡住，请在
+[#contribute](https://discord.gg/opensre) 中附上 PR 链接并说明你在等待什么。

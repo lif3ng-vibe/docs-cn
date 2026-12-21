@@ -1,36 +1,196 @@
 ---
 title: 面向智能体的文档
-description: 通过 Markdown/MDX 替代版本、llms.txt 索引与结构化元数据，让 AI 工具读到你的文档。
+description: 发布可发现的文档、Agent Skills、浏览器智能体搜索与 Markdown 替代版本，供 AI 工具使用。
 aiGenerated: true
 sidebar:
-  order: 1
+  order: 8
+  label: 智能体指南
 ---
 
 Nimbus 通过一组端点提供文档，AI 工具无需解析 HTML 站点即可读取。
 
+## 与发布版本匹配的指南
+
+每个框架包都随包附带这份指南，位于 `node_modules/@cloudflare/nimbus-docs/dist/docs-for-agents.md`。查看预发布版本时请使用随包副本：它与你正在测试的包匹配，即使公开网站描述的还是较旧的稳定版本。起步模板的 `AGENT.md` 会把编码智能体指向它。
+
 ## 内置内容
 
-- **每个可发现的页面都有 Markdown/MDX 替代版本**——`/<slug>/index.md` 是干净的 Markdown，组件被转换为文字；`/<slug>/index.mdx` 则保留 import、JSX 和指令。Nimbus 会在构建时解析链接和可复用片段。`.md` 版本会链接到对应的 `.mdx` 源文件。API 参考页只有 `.md` 版本。隐藏版本两种文件都不生成。
+- **每个可发现的页面都有 Markdown/MDX 替代版本**——`/<slug>/index.md` 是干净的 Markdown，组件被转换为文字；`/<slug>/index.mdx` 保留 import、JSX 和指令，`.md` 版本会链接到它。API 参考页只有 `.md` 版本，隐藏版本两种文件都没有。
 - **站点级 `llms.txt` 索引**——列出当前文档的顶级页面与各栏目索引。每个栏目索引会把其中可发现的页面链接到各自的 Markdown 替代版本。旧版文档不会出现在其中；每个版本在 `/<version>/llms.txt` 有自己的索引。
-- **`llms-full.txt`**——把可发现的页面合并成一个 Markdown 文档，不含非当前版本的正文。AI 工具和索引系统一个请求即可取回当前站点的全部内容。Nimbus 在构建期间生成它，因此每次重建的结果逐字节一致。
-- **`/<section>/llms.txt` 的分栏目索引**——每个顶级分组和集合（例如 `blog` 或某个文档版本）都有自己的索引。
+- **`llms-full.txt`**——当前站点的全部页面汇成一份 Markdown 文档，供一个请求取回全部内容的工具使用。超过 25 MiB 时，它会变成一个索引，指向每个栏目各自的文件，因此没有文件会超限。参见[添加 llms-full.txt](/ai/publish-markdown#3-添加-llms-fulltxt)。
+- **`/<section>/llms.txt` 的分栏目索引**——每个顶级分组和集合（例如 `blog` 或某个文档版本）都有自己的索引；其下每个文件夹也有（`/reference/functions/llms.txt`），从父级链接可达。API 操作会像侧边栏那样列在其资源或标签的索引里；docs 文件夹照旧算作栏目。
 - **版本标签**——在多版本文档站上，每个 Markdown 替代版本的 frontmatter 都带有 `version:` 键（从你的 `versions` 清单解析），智能体据此锁定版本。未分版本的站点不输出该键。
 - **每个页面 head 中的 JSON-LD**——结构化数据，让搜索和智能体工具认得出眼前是什么。
 - **`/robots.txt` 与 sitemap**——设置了 `site` 即自动接好。
+- **远程 MCP 服务器**——在带服务器适配器的站点上设置 `agents: { mcp: true }` 后，`/mcp` 基于已发布的 Markdown 页面提供 `list_pages` 与 `get_page`，并在 `/mcp/server-card` 提供 Server Card。参见[远程 MCP 服务器](/ai/remote-mcp)。
 
 ```text title="/llms.txt"
 # Nimbus
 
-A way to build documentation sites on top of Astro.
+> A way to build documentation sites on top of Astro.
 
 ## Pages
-- [Get started](https://nimbus-docs.com/get-started/index.md)
-- [Installation](https://nimbus-docs.com/installation/index.md)
+- [Quickstart](https://nimbus-docs.com/quickstart/index.md)
+- [Why Nimbus](https://nimbus-docs.com/why-nimbus/index.md)
 ```
+
+## 智能体发现
+
+每个站点都会在 `/.well-known/ard.json` 和 `/.well-known/ai-catalog.json` 提供内容一致的发现文件。它们列出 `/llms.txt`、位于 `/index.md` 的首页 Markdown，以及（站点运行时）[远程 MCP 服务器](/ai/remote-mcp)的卡片。域名归另一个站点所有时可以关闭它们（[共享域名](#共享域名)）。
+
+首页通过 HTTP `Link` 头为这些文件和每个可见的 API 参考做宣传。按请求渲染的首页直接发送；静态构建则写入 `_headers` 规则，Cloudflare 与部分其他宿主会读取它；其他宿主请在宿主配置里设置同样的头。
+
+你自己的 `_headers` 优先。如果你的规则已经为某个路径（精确或经 `/*` 之类的通配）设置了某个头，Nimbus 会省略该头——宿主会拼接重复的值，而浏览器会拒绝 `Access-Control-Allow-Origin: *, *` 这样的组合。
+
+`Link` 是例外，拼接的 `Link` 值本身合法。如果你的规则只覆盖了生成的通配的一部分，构建会警告并指出还需覆盖的路径。
+
+`/index.md` 在有根内容条目时是它，否则是 `llms.txt` 的内容。`noindex: true` 的根条目仍会被服务，但不进入发现。
+
+如果站点在这两个 `.well-known` 路径上已有文件或路由，构建会失败，以便你先迁移自己的条目——除非发现功能已关闭。
+
+发现文件应放在源（origin）根。配置了 `base` 时，Cloudflare 适配器会替你放好；其他宿主请把生成的 `.well-known` 目录与站点一起部署在根上。静态输出 + Cloudflare 适配器 + `base` 的组合需要 `wrangler deploy --assets ./dist/client`。
+
+对把站点服务在 `/docs` 之下的静态宿主，公开布局是：
+
+```text
+host-root/
+├── .well-known/        # 生成的发现文件与 Skills 文件
+├── docs/               # 站点的 HTML、Markdown、索引与 Pagefind 文件
+└── _headers            # 宿主支持该格式时
+```
+
+用宿主的挂载或部署配置得到这个布局。发现 JSON 以 `application/json` 和 `Access-Control-Allow-Origin: *` 提供；Skills 产物应用同样的 CORS 头。首页 Markdown 使用 `text/markdown; charset=utf-8`；Skills 压缩包使用 `application/gzip`。请验证实际部署后的响应，而不要只检查生成的文件：
+
+```sh
+curl -I https://docs.example.com/.well-known/ard.json
+curl -I https://docs.example.com/docs/
+curl -I https://docs.example.com/docs/index.md
+```
+
+### 共享域名
+
+域名归另一个站点所有时——比如 `example.com/docs` 的文档与 `example.com` 的主站并存——根部的 `.well-known` 文件属于那个站点。把 Nimbus 的关掉：
+
+```ts title="astro.config.ts"
+const nimbusConfig = defineNimbusConfig({
+  // …
+  agents: { discovery: false },
+});
+```
+
+此后 Nimbus 不再发布 `ard.json`、`ai-catalog.json` 和 `api-catalog`，也不再为它们生成首页 `Link` 或 `_headers` 规则。你在 `public/.well-known/` 里的自有文件会保留；配置 base 时它们在 base 之下被服务，如 `/docs/.well-known/ard.json`。
+
+切换后请清掉缓存的首页——它的 `Link` 头仍列着旧文件。在会保留历史部署文件的宿主上（如不带 `--delete` 的 S3 同步），也要把它们删掉。
+
+其余一切照常运行：`llms.txt`、Markdown 版本、Markdown 协商与远程 MCP 服务器都保持开启，智能体仍能通过 `llms.txt` 找到它们。
+
+Agent Skills 照常发布。用 Cloudflare 适配器或不带 base 时，它们落在源根的 `/.well-known/agent-skills/`，所以除非本站确有该路径，否则不要自建 `skills/` 文件夹。站点自带 `api-catalog` 时，需在自己的 `_headers` 里设置它的 `Content-Type`——这个文件没有扩展名。
+
+### Content Signals
+
+起步模板的 `src/pages/robots.txt.ts` 声明了 `Content-Signal: ai-train=yes, search=yes, ai-input=yes`。请按自己的政策修改取值；把某项设为 `no` 时，在其上方加入来自 [contentsignals.org](https://contentsignals.org/) 的政策文本。既有站点保留自己的 `robots.txt`；`nimbus-docs migrate` 会描述这项变更。Content Signals 与 `robots.txt` 是对爬虫的请求，不是访问控制。私密的文档需要真正的鉴权。
+
+## API 目录与已发布的规格
+
+带 API 集合的站点会在 `/.well-known/api-catalog` 提供一份 [RFC 9727](https://www.rfc-editor.org/rfc/rfc9727) 目录，除非 `agents.discovery` 为 `false`。每个可见的集合与版本对应一个条目，链接参考页、其 Markdown 与已发布的规格。经查询参数选择的版本列在其查询 URL 上（如 `/pets/?version=v1`），非默认版本不带 Markdown 链接。
+
+每份规格以一个自包含的 JSON 文件发布在其挂载路径上（如 `/pets/openapi.json`），被引用的文件内嵌在 `x-ext` 之下。发现清单列出每份可见规格。首页 `Link` 头只列出每个系列的默认参考与规格，外加目录。
+
+在集合或单个版本上设置 `publishSpec: false` 可不发布其规格；目录仍会链接它的文档。无法打包的规格会跳过并发出警告。隐藏版本会发布文件，但不会列在任何地方。
+
+目录文件没有扩展名，忽略 `_headers` 的宿主需要为它的媒体类型与 HEAD 请求上的 `Link` 头自行添加规则。
+
+## Markdown 协商
+
+在服务器输出下，按请求渲染的页面收到 `Accept: text/markdown` 时，会在同一 URL 上返回与其 `index.md` 相同的 Markdown。两种形式都发送 `Vary: Accept`。只有当 Markdown 在头中的优先级高于所有 HTML 与通配类型时才生效，因此浏览器的 `*/*` 和 `text/plain` 得到的仍是 HTML。集合一旦按请求渲染，首页也会参与协商。
+
+Cloudflare 通过 assets binding 读取已发布的 Markdown。其他适配器从 Nimbus `site` 配置的源站取用，绝不从请求的 Host 取用——所以请把静态 Markdown 与服务器一起部署，并把 `site` 设为部署的源站（预览环境也不例外）。
+
+按请求渲染的 API 集合需要 Cloudflare。其他适配器上，请把 API 集合放在构建期渲染、正文集合按请求渲染。
+
+例如，Node 部署使用官方的 [Astro Node 适配器](https://docs.astro.build/en/guides/integrations-guide/node/)：
+
+```ts title="astro.config.ts"
+import node from "@astrojs/node";
+import { defineConfig } from "astro/config";
+import nimbus, { defineConfig as defineNimbusConfig } from "@cloudflare/nimbus-docs";
+
+export default defineConfig({
+  output: "server",
+  adapter: node({ mode: "standalone" }),
+  integrations: [nimbus(defineNimbusConfig({
+    site: "https://docs.example.com",
+    title: "Example",
+    rendering: { collections: { docs: "request" } },
+  }))],
+});
+```
+
+官方的 Netlify 或 Vercel 适配器也可用，使用同一套 Nimbus 渲染策略，部署步骤遵循各自适配器的说明。静态输出、发现资源、Skills 与浏览器搜索都不需要服务器适配器。
+
+```sh
+curl -i -H 'Accept: text/markdown, text/html;q=0.9' https://docs.example.com/guide/
+curl -I -H 'Accept: text/markdown' https://docs.example.com/guide/
+```
+
+预渲染页面与静态站点返回 HTML：宿主在任何中间件运行之前就把文件送出去了。对它们，Cloudflare 的 [Markdown for Agents](https://developers.cloudflare.com/fundamentals/reference/markdown-for-agents/) 在平台层协商并转换 HTML。资源、API 端点与未知路由原样放行。
+
+## Agent Skills
+
+在项目根添加 `skills/<name>/SKILL.md` 文件夹（[Agent Skills](https://agentskills.io/specification) 格式），Nimbus 就会把它们发布到 `/.well-known/agent-skills/`。索引遵循发现 RFC v0.2.0，并为每个条目附 SHA-256 摘要。
+
+单文件 skill 以其 `SKILL.md` 发布；多文件 skill 以 `.tar.gz` 发布，`SKILL.md` 位于压缩包根部。发现清单会列出该索引，除非 `agents.discovery` 为 `false`。
+
+frontmatter 违反规格的 skill 会被跳过，构建警告会点名文件夹与违反的规则。点文件不进压缩包，符号链接被跳过。没有 `skills/` 文件夹时什么都不发布。
+
+例如，创建 `skills/getting-started/SKILL.md`：
+
+```md
+---
+name: getting-started
+description: Help a user install and configure the example project.
+---
+
+# Getting started
+
+Read the installation guide before changing project configuration.
+```
+
+运行生产构建，然后检查 `/.well-known/agent-skills/index.json` 并逐个抓取其列出的产物。删掉 skill 文件夹后，下次构建即撤销其发布。生成的发现与 Skills 路径上若已有公开文件或路由，构建会报错并给出迁移/删除指引。
+
+## 浏览器智能体搜索
+
+起步模板用 `document.modelContext`（[WebMCP](https://webmachinelearning.github.io/webmcp/)，一套实验性浏览器 API）注册了一个 `search_documentation` 工具。它搜索站点的 Pagefind 索引，返回栏目标题、带锚点的 URL 和纯文本摘录，可见性规则与站内搜索一致。智能体调用该工具之前什么都不会加载；没有这套 API 的浏览器不会有任何动作。
+
+设置了 `search: false` 或自定义搜索提供方的站点不注册工具。索引来自生产构建，因此开发环境中该工具返回 `index_unavailable`。需要 Pagefind 1.5.2 或更新版本。既有站点请从起步模板复制 `WebMCP.astro`，并在 `BaseLayout.astro` 的 `<head>` 内渲染它。
+
+浏览器工具与部署提供商无关。它使用实验性的 `Document.modelContext` API，而非 `Navigator.modelContext`；它不是远程 MCP 服务器，也不是浏览器 polyfill。没有该 API 的浏览器照常用普通搜索，不注册任何智能体工具。
+
+智能体以如下 JSON 调用注册的工具：
+
+```json
+{ "query": "installation", "limit": 5 }
+```
+
+| 字段 | 规则 |
+|---|---|
+| `query` | 必填。不能为空白，至多 500 字符。 |
+| `limit` | 1 到 20 的整数。默认 5。 |
+| `version` | 仅多版本文档站：取可见版本之一。缺省时排除已弃用的版本。 |
+
+草稿、隐藏版本和 `noindex` 页面不在搜索范围内，除非页面设置了 `searchable: true`。每条结果带 `title`、`heading`、带锚点的 `url` 和至多 1,000 字符的纯文本 `excerpt`。
+
+### 搜索失败与恢复
+
+| 代码 | 含义与处理 |
+|---|---|
+| `invalid_input` | 修正 query、limit 或可见版本后重试。 |
+| `index_unavailable` | 搜索资源加载失败，或 Pagefind 不兼容。检查连接并重载页面。站点维护者应确认生产构建的完整 Pagefind 输出确已部署；按提示升级到 Pagefind 1.5.2 或更新版本。 |
+| `search_failed` | 搜索执行、结果加载或懒加载的搜索代码导入失败。资源恢复后重试执行失败；代码仍加载不了就重载页面。
 
 ## 页面如何被索引
 
-索引默认覆盖多个集合并容忍 schema 差异——`src/content.config.ts` 中注册的每个已准备好的集合（`partials` 和保留名除外）都会被遍历，有 `title` 和 `description` 就读取。没有页面级的选择加入；所有可发现的页面都会列出。隐藏版本被排除，`/llms-full.txt` 也不含非当前版本的正文。
+每个页面集合都会被索引：用 `docsCollection()`、`componentsCollection()` 或 `withNimbusMarkdown()` 加载器创建的集合，以及 API 集合。Nimbus 读取每个页面的 `title` 和 `description`（如存在）。纯数据集合不索引，隐藏版本被排除。
 
 Markdown/MDX 替代版本和 `llms.txt` 索引属于公开的智能体端点资源。靠请求时鉴权无法让私密内容在这里保持安全。私密内容请放在公开内容集合之外。Nimbus 会略过被排除的条目；无法判断内容是否公开时，会让构建直接失败。
 
@@ -38,11 +198,11 @@ Markdown/MDX 替代版本和 `llms.txt` 索引属于公开的智能体端点资�
 
 ### 自定义内容加载器
 
-Nimbus 的集合工厂会自动准备 Markdown。如果自定义加载器想保留 Markdown 正文，以供 Markdown 替代版本或 `llms-full.txt` 使用，用 `@cloudflare/nimbus-docs/content` 导出的 `withNimbusMarkdown()` 包一层。完整示例见[其他集合](/writing/pages-and-routing#other-collections)。
+Nimbus 的集合工厂会自动准备 Markdown。如果自定义加载器想保留 Markdown 正文，以供 Markdown 替代版本或 `llms-full.txt` 使用，用 `@cloudflare/nimbus-docs/content` 导出的 `withNimbusMarkdown()` 包一层。完整示例见[其他集合](/writing/collections#添加一个集合)。
 
 ## 路由搭建
 
-新项目已内置这些路由。要在现有项目中添加或更新，参见 [Markdown 与 llms.txt 端点](/ai/publish-markdown)。
+新项目已内置这些路由。要在现有项目中添加或更新，参见 [Markdown 与 llms.txt](/ai/publish-markdown)。
 
 ## AGENT.md
 
@@ -50,4 +210,4 @@ Nimbus 的集合工厂会自动准备 Markdown。如果自定义加载器想保�
 
 ## 为什么重要
 
-在智能体网络（agentic web）上成为死胡同，代价真实存在且与日俱增。由于这些文件和元数据都是默认提供的，Nimbus 站点从上线第一天起就能被智能体读懂——面向人类搜索的那一面参见[元数据与 SEO](/ai/metadata-and-seo)。
+在智能体网络（agentic web）上成为死胡同，代价真实存在且与日俱增。由于这些文件和元数据都是默认提供的，Nimbus 站点从上线第一天起就能被智能体读懂——面向人类搜索的那一面参见[元数据与 SEO](/publish/metadata-and-seo)。

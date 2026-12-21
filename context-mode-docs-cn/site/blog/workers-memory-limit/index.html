@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="is-agentic-site-type" content="content">
+<title>Worker exceeded memory limit：Cloudflare Workers 上的 18 天修复记</title>
+<meta name="description" content="智能体会话每轮发送 36 MB，压垮 128 MB 的 Worker 隔离实例。原因、迁往 Rust 与 Wasm，以及被杀请求从每小时 35.2 降到 0。">
+<link rel="canonical" href="https://contextmode.ai/blog/workers-memory-limit">
+<link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/blog/workers-memory-limit.md" title="Worker exceeded memory limit: 18 days on Cloudflare Workers (Markdown)">
+<link rel="describedby" href="/docs-cn/context-mode/llms.txt">
+<link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Context Mode">
+<meta property="og:title" content="Worker exceeded memory limit：Cloudflare Workers 上的 18 天修复记">
+<meta property="og:description" content="智能体会话每轮发送 36 MB，压垮 128 MB 的 Worker 隔离实例。原因、迁往 Rust 与 Wasm，以及被杀请求从每小时 35.2 降到 0。">
+<meta property="og:url" content="https://contextmode.ai/blog/workers-memory-limit">
+<meta property="og:image" content="https://contextmode.ai/og/pages/blog-workers-memory-limit.png">
+<meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/blog-workers-memory-limit.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="工程 · Cloudflare Workers：Worker exceeded memory limit，18 天修复记。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-10-23">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@contextmode">
+<meta name="twitter:title" content="Worker exceeded memory limit：Cloudflare Workers 上的 18 天修复记">
+<meta name="twitter:description" content="智能体会话每轮发送 36 MB，压垮 128 MB 的 Worker 隔离实例。原因、迁往 Rust 与 Wasm，以及被杀请求从每小时 35.2 降到 0。">
+<meta name="twitter:image" content="https://contextmode.ai/og/pages/blog-workers-memory-limit.png">
+<meta name="twitter:image:alt" content="工程 · Cloudflare Workers：Worker exceeded memory limit，18 天修复记。">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"BlogPosting","@id":"https://contextmode.ai/blog/workers-memory-limit#article","headline":"Worker exceeded memory limit: 18 days on Cloudflare Workers","description":"Agent sessions sent 36 MB per turn and killed 128 MB Worker isolates. The causes, the move to Rust and Wasm, and killed requests from 35.2 an hour to 0.","url":"https://contextmode.ai/blog/workers-memory-limit","mainEntityOfPage":"https://contextmode.ai/blog/workers-memory-limit","inLanguage":"en","image":"https://contextmode.ai/og/pages/blog-workers-memory-limit.png","author":{"@id":"https://contextmode.ai/#organization"},"publisher":{"@id":"https://contextmode.ai/#organization"},"isPartOf":{"@id":"https://contextmode.ai/#website"},"datePublished":"2026-10-23"}]}</script>
+<link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
+<link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/docs-cn/context-mode/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/docs-cn/context-mode/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/docs-cn/context-mode/site.webmanifest">
+<meta name="theme-color" content="#1a56db">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=IBM+Plex+Sans:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/docs-cn/context-mode/styles/brand.css?v=4c5430e4dd62a1ad">
+<link rel="stylesheet" href="/docs-cn/context-mode/styles/docs.css?v=4c5430e4dd62a1ad">
+</head>
+<body>
+<nav class="topnav">
+  <div class="wrap topnav-inner">
+    <a href="/docs-cn/context-mode/" class="topnav-brand" aria-label="Context Mode 首页">Context Mode<span class="cursor"></span></a>
+    <div class="topnav-menu">
+      <div class="dropdown">
+        <button class="topnav-item" aria-haspopup="true" aria-expanded="false">产品 <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        <div class="dropdown-menu products-menu">
+          <div class="pm-col">
+            <div class="dropdown-label">节省</div>
+            <a href="/docs-cn/context-mode/context-saving" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 4h10M3 8h6M3 12h3"/></svg></span><span><div class="dropdown-item-title">上下文节省</div><div class="dropdown-item-desc">工具输出在模型读取之前先行折叠</div></span></a>
+            <a href="/docs-cn/context-mode/code-mode" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 4L2 8l4 4M10 4l4 4-4 4"/></svg></span><span><div class="dropdown-item-title">代码模式</div><div class="dropdown-item-desc">由脚本读取数据，只有答案回到上下文</div></span></a>
+            <a href="/docs-cn/context-mode/active-context" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M9 3v10"/></svg></span><span><div class="dropdown-item-title">活动上下文</div><div class="dropdown-item-desc">每条线程 200K、500K 或 1M 历史</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">记忆</div>
+            <a href="/docs-cn/context-mode/recall" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 3v5l3 2"/><circle cx="8" cy="8" r="6"/></svg></span><span><div class="dropdown-item-title">召回</div><div class="dropdown-item-desc">保留每一步的长会话</div></span></a>
+            <a href="/docs-cn/context-mode/memory" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><ellipse cx="8" cy="4" rx="5" ry="2"/><path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/></svg></span><span><div class="dropdown-item-title">记忆</div><div class="dropdown-item-desc">智能体学到的事实，以双时钟保管</div></span></a>
+            <a href="/docs-cn/context-mode/skills" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2l1.8 3.7 4 .6-2.9 2.8.7 4L8 11.2 4.4 13.1l.7-4L2.2 6.3l4-.6z"/></svg></span><span><div class="dropdown-item-title">技能</div><div class="dropdown-item-desc">合适的技能，在任务需要时加载</div></span></a>
+            <a href="/docs-cn/context-mode/search" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg></span><span><div class="dropdown-item-title">搜索</div><div class="dropdown-item-desc">每条提示、命令与输出，皆可检索</div></span></a>
+            <a href="/docs-cn/context-mode/session-resume" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="3" width="8" height="6" rx="1"/><rect x="6.5" y="7" width="8" height="6" rx="1"/></svg></span><span><div class="dropdown-item-title">会话续接</div><div class="dropdown-item-desc">从停下的地方继续，换一台机器也行</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">控制</div>
+            <a href="/docs-cn/context-mode/protect" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1.8l5 2v4c0 3-2.2 5.3-5 6.4C5.2 13.1 3 10.8 3 7.8v-4z"/></svg></span><span><div class="dropdown-item-title">保护</div><div class="dropdown-item-desc">约束智能体可读、可运行、可访问的规则</div></span></a>
+            <a href="/docs-cn/context-mode/instructions" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/></svg></span><span><div class="dropdown-item-title">指令</div><div class="dropdown-item-desc">一次写定的常设指令</div></span></a>
+          </div>
+          <div class="pm-col pm-side">
+            <a href="/docs-cn/context-mode/" class="dropdown-item pm-product"><span><div class="dropdown-item-title">Context Mode Gateway</div><div class="dropdown-item-desc">编码智能体与模型<span class="badge-mini">平台</span>之间的统一端点</div></span></a>
+            <div class="dropdown-label">更多产品</div>
+            <a href="/docs-cn/context-mode/engine" class="dropdown-item"><span><div class="dropdown-item-title">Context Mode Engine</div><div class="dropdown-item-desc">免费插件：在你机器上的沙箱与索引，支持十一个编码智能体</div></span></a>
+          </div>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="topnav-item" aria-haspopup="true" aria-expanded="false">解决方案 <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        <div class="dropdown-menu solutions-menu">
+          <div class="pm-col">
+            <div class="dropdown-label">按目标</div>
+            <a href="/docs-cn/context-mode/solutions/cut-agent-spend" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2v12M11 4.5H6.5a2 2 0 000 4h3a2 2 0 010 4H5"/></svg></span><span><div class="dropdown-item-title">削减智能体开销</div><div class="dropdown-item-desc">一次会话的 token 去向</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/secure-coding-agents" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1.8l5 2v4c0 3-2.2 5.3-5 6.4C5.2 13.1 3 10.8 3 7.8v-4z"/><path d="M6 8l1.5 1.5L10.5 6.5"/></svg></span><span><div class="dropdown-item-title">智能体防护栏</div><div class="dropdown-item-desc">在风险调用运行之前将其拦下的规则</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/long-sessions" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 4.5V8l2.5 1.5"/><circle cx="8" cy="8" r="6"/></svg></span><span><div class="dropdown-item-title">长会话</div><div class="dropdown-item-desc">一整天装进一条会话</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/shared-context" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="5.5" cy="8" r="3.5"/><circle cx="10.5" cy="8" r="3.5"/></svg></span><span><div class="dropdown-item-title">共享上下文</div><div class="dropdown-item-desc">你自己的记忆，在每条会话、每台机器上都在</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/team-standards" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 4h10M3 8h10M3 12h6"/><path d="M11 11.5l1.2 1.2L14.5 10"/></svg></span><span><div class="dropdown-item-title">团队规范</div><div class="dropdown-item-desc">团队保护规则。技能仍归各开发者自有</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/agent-visibility" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/></svg></span><span><div class="dropdown-item-title">智能体可见性</div><div class="dropdown-item-desc">智能体运行了什么、拦下了什么、花了多少</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/ci" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 4.5l3 3.5-3 3.5M8 12h5"/></svg></span><span><div class="dropdown-item-title">无头 CI</div><div class="dropdown-item-desc">你的智能体进 CI，只要两行环境变量</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">按团队</div>
+            <a href="/docs-cn/context-mode/solutions/developers" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 4L2 8l4 4M10 4l4 4-4 4"/></svg></span><span><div class="dropdown-item-title">开发者</div><div class="dropdown-item-desc">记得你项目的智能体</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/startups" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 13.5l4-5 3 3 4-7"/><path d="M10.5 4.5h3v3"/></svg></span><span><div class="dropdown-item-title">创业团队</div><div class="dropdown-item-desc">一张账单，一套策略</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/platform-teams" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2l6 3-6 3-6-3z"/><path d="M2 8l6 3 6-3M2 11l6 3 6-3"/></svg></span><span><div class="dropdown-item-title">平台团队</div><div class="dropdown-item-desc">每台机器一条命令，用脚本核验</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/security-teams" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2"/></svg></span><span><div class="dropdown-item-title">安全团队</div><div class="dropdown-item-desc">网关上的一条智能体策略，附审计日志</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/engineering-leaders" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 13.5h11"/><path d="M4.5 11V8M8 11V4.5M11.5 11V6.5"/></svg></span><span><div class="dropdown-item-title">工程负责人</div><div class="dropdown-item-desc">看见并掌控全团队的智能体开销</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/enterprise" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="2.5" width="10" height="11.5" rx="1"/><path d="M6 5.5h1M9 5.5h1M6 8.5h1M9 8.5h1M7 14v-2.5h2V14"/></svg></span><span><div class="dropdown-item-title">大型团队</div><div class="dropdown-item-desc">Standard 之上的年度合约</div></span></a>
+          </div>
+          <div class="sm-feat">
+            <a href="/docs-cn/context-mode/protect" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1.8l5 2v4c0 3-2.2 5.3-5 6.4C5.2 13.1 3 10.8 3 7.8v-4z"/></svg></span><span><div class="dropdown-item-title">团队版保护</div><div class="dropdown-item-desc">每个智能体同一套策略</div></span></a>
+            <span class="sm-links"><a href="/docs-cn/context-mode/use-cases" class="sm-all">浏览 18 个用例 <span aria-hidden="true">→</span></a><a href="/docs-cn/context-mode/solutions" class="sm-all">全部解决方案 <span aria-hidden="true">→</span></a></span>
+          </div>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="topnav-item" aria-haspopup="true" aria-expanded="false">资源 <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        <div class="dropdown-menu resources-menu">
+          <div class="pm-col">
+            <div class="dropdown-label">学习</div>
+            <a href="/docs-cn/context-mode/docs/quick-start" class="dropdown-item"><span><div class="dropdown-item-title">快速开始</div><div class="dropdown-item-desc">一条命令接好你的智能体</div></span></a>
+            <a href="/docs-cn/context-mode/docs/cli" class="dropdown-item"><span><div class="dropdown-item-title">CLI</div><div class="dropdown-item-desc">每条命令及其写入内容</div></span></a>
+            <a href="/docs-cn/context-mode/use-cases" class="dropdown-item"><span><div class="dropdown-item-title">用例</div><div class="dropdown-item-desc">每页一个智能体问题，附解法</div></span></a>
+            <a href="/docs-cn/context-mode/blog" class="dropdown-item"><span><div class="dropdown-item-title">博客</div><div class="dropdown-item-desc">Context Mode 如何构建，改了什么</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">实证</div>
+            <a href="/docs-cn/context-mode/docs/benchmarks" class="dropdown-item"><span><div class="dropdown-item-title">基准测试</div><div class="dropdown-item-desc">与 Claude Code 直连的配对运行对比</div></span></a>
+            <a href="/docs-cn/context-mode/docs/how-saving-works" class="dropdown-item"><span><div class="dropdown-item-title">节省原理</div><div class="dropdown-item-desc">token 去了哪里，Context Mode 折叠了什么</div></span></a>
+            <a href="/docs-cn/context-mode/docs/landscape" class="dropdown-item"><span><div class="dropdown-item-title">生态格局</div><div class="dropdown-item-desc">网关与智能体防火墙格局中的 Context Mode</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">社区</div>
+            <a href="https://github.com/mksglu/context-mode" class="dropdown-item"><span><div class="dropdown-item-title">GitHub</div><div class="dropdown-item-desc">Context Mode Engine、issue 与发布</div></span></a>
+            <a href="mailto:sales@context-mode.com" class="dropdown-item"><span><div class="dropdown-item-title">联系销售</div><div class="dropdown-item-desc">sales@context-mode.com</div></span></a>
+            <a href="/docs-cn/context-mode/partners" class="dropdown-item"><span><div class="dropdown-item-title">合作伙伴计划</div><div class="dropdown-item-desc">向团队销售 Context Mode，按单分成</div></span></a>
+            <a href="/docs-cn/context-mode/llms.txt" class="dropdown-item"><span><div class="dropdown-item-title">llms.txt</div><div class="dropdown-item-desc">每页皆有 Markdown 版，供 AI 智能体使用</div></span></a>
+            <a href="https://status.contextmode.ai" class="dropdown-item"><span><div class="dropdown-item-title">状态</div><div class="dropdown-item-desc">每个组件的实时在线率</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">开源</div>
+            <a href="/docs-cn/context-mode/open-source/resources" class="dropdown-item"><span><div class="dropdown-item-title">免费插件资源</div><div class="dropdown-item-desc">指南、数据、源码与 Discord</div></span></a>
+            <a href="/docs-cn/context-mode/use-cases#open-source" class="dropdown-item"><span><div class="dropdown-item-title">免费插件用例</div><div class="dropdown-item-desc">测试日志、issue 分诊、文档调研</div></span></a>
+            <a href="/docs-cn/context-mode/engine" class="dropdown-item"><span><div class="dropdown-item-title">免费插件</div><div class="dropdown-item-desc">跑在你的智能体里、你的机器上</div></span></a>
+          </div>
+        </div>
+      </div>
+      <a href="/docs-cn/context-mode/engine" class="topnav-item">开源</a>
+      <a href="/docs-cn/context-mode/docs" class="topnav-item">文档</a>
+      <a href="/docs-cn/context-mode/pricing" class="topnav-item">定价</a>
+    </div>
+    <div class="topnav-cta">
+      <a href="https://console.contextmode.ai/app" class="btn btn-ghost">登录</a>
+      <a href="https://console.contextmode.ai/login" class="btn btn-primary" data-cta="nav">免费开始</a>
+    </div>
+    <details class="topnav-mob">
+      <summary aria-label="菜单"><svg class="i-menu" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14"/></svg><svg class="i-close" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg></summary>
+      <div class="topnav-mob-panel">
+        <div class="mob-cta"><a href="https://console.contextmode.ai/app">登录</a><a class="pri" href="https://console.contextmode.ai/login" data-cta="nav-mobile">免费开始</a></div>
+        <details class="mob-acc">
+          <summary>产品 <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></summary>
+          <p class="mob-h">节省</p>
+          <a href="/docs-cn/context-mode/context-saving">上下文节省</a>
+          <a href="/docs-cn/context-mode/code-mode">代码模式</a>
+          <a href="/docs-cn/context-mode/active-context">活动上下文</a>
+          <p class="mob-h">记忆</p>
+          <a href="/docs-cn/context-mode/recall">召回</a>
+          <a href="/docs-cn/context-mode/memory">记忆</a>
+          <a href="/docs-cn/context-mode/skills">技能</a>
+          <a href="/docs-cn/context-mode/search">搜索</a>
+          <a href="/docs-cn/context-mode/session-resume">会话续接</a>
+          <p class="mob-h">控制</p>
+          <a href="/docs-cn/context-mode/protect">保护</a>
+          <a href="/docs-cn/context-mode/instructions">指令</a>
+          <p class="mob-h">产品</p>
+          <a href="/docs-cn/context-mode/">Context Mode</a>
+          <a href="/docs-cn/context-mode/engine">Context Mode Engine</a>
+        </details>
+        <details class="mob-acc">
+          <summary>解决方案 <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></summary>
+          <p class="mob-h">按目标</p>
+          <a href="/docs-cn/context-mode/solutions/cut-agent-spend">削减智能体开销</a>
+          <a href="/docs-cn/context-mode/solutions/secure-coding-agents">智能体防护栏</a>
+          <a href="/docs-cn/context-mode/solutions/long-sessions">长会话</a>
+          <a href="/docs-cn/context-mode/solutions/shared-context">共享上下文</a>
+          <a href="/docs-cn/context-mode/solutions/team-standards">团队规范</a>
+          <a href="/docs-cn/context-mode/solutions/agent-visibility">智能体可见性</a>
+          <a href="/docs-cn/context-mode/solutions/ci">无头 CI</a>
+          <p class="mob-h">按团队</p>
+          <a href="/docs-cn/context-mode/solutions/developers">开发者</a>
+          <a href="/docs-cn/context-mode/solutions/startups">创业团队</a>
+          <a href="/docs-cn/context-mode/solutions/platform-teams">平台团队</a>
+          <a href="/docs-cn/context-mode/solutions/security-teams">安全团队</a>
+          <a href="/docs-cn/context-mode/solutions/engineering-leaders">工程负责人</a>
+          <a href="/docs-cn/context-mode/solutions/enterprise">大型团队</a>
+          <a href="/docs-cn/context-mode/use-cases">浏览 18 个用例</a>
+          <a href="/docs-cn/context-mode/solutions">全部解决方案</a>
+        </details>
+        <details class="mob-acc">
+          <summary>资源 <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></summary>
+          <a href="/docs-cn/context-mode/docs/quick-start">快速开始</a>
+          <a href="/docs-cn/context-mode/docs/cli">CLI</a>
+          <a href="/docs-cn/context-mode/use-cases">用例</a>
+          <a href="/docs-cn/context-mode/blog">博客</a>
+          <a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a>
+          <a href="/docs-cn/context-mode/docs/how-saving-works">节省原理</a>
+          <a href="/docs-cn/context-mode/docs/landscape">生态格局</a>
+          <a href="https://github.com/mksglu/context-mode">GitHub</a>
+          <a href="mailto:sales@context-mode.com">联系销售</a>
+          <a href="/docs-cn/context-mode/partners">合作伙伴计划</a>
+          <a href="/docs-cn/context-mode/llms.txt">llms.txt</a>
+          <a href="https://status.contextmode.ai">状态</a>
+        </details>
+        <a href="/docs-cn/context-mode/engine">开源</a>
+        <a href="/docs-cn/context-mode/docs">文档</a>
+        <a href="/docs-cn/context-mode/pricing">定价</a>
+      </div>
+    </details>
+  </div>
+</nav>
+<main class="wrap blog-main"><article class="doc blog"><h1>“Worker exceeded memory limit”：在 Cloudflare Workers 上修了 18 天</h1>
+<p class="blog-meta"><time datetime="2026-10-23">October 23, 2026</time><span class="blog-tag">工程</span><span>阅读约 8 分钟</span></p>
+<p class="x-note"><a href="/docs-cn/context-mode/pricing">套餐已于 2026-11-24 调整，最新套餐见 /pricing。</a></p>
+<p class="lede answer">你的编码智能体报出“API Error”，而你什么都没做错。有 18 天时间，一些 Context Mode 用户看到的就是这个。我们的网关跑在 Cloudflare Workers 上，长的智能体会话每一轮要发送 20 到 36&nbsp;MB。当其中一个请求把隔离实例推过 128&nbsp;MB，Cloudflare 就杀掉这个隔离实例，连同它上面的每个请求一起带走。下面是病因、无效的尝试、我们搬去 Rust 的部分，以及给所有在 Workers 上扛大请求体的人的清单。被杀请求从每小时 35.2 降到了 0。</p>
+
+<h2 id="简短版本">简短版本</h2>
+<ul>
+  <li>隔离实例不是死于它持有什么，而是死于它的分配速度——快到垃圾回收器来不及释放。</li>
+  <li>25&nbsp;MB 字符串上一个 64 字符的 <code>slice</code> 会让整个 25&nbsp;MB 都活着。我们在每个隔离实例里存了 128 个这样的切片。</li>
+  <li>读取请求体的热路径现在跑在 Rust 和 Wasm 里：CPU 少 55% 到 58%，在我们的测试里内存少 52% 到 77%。</li>
+  <li>有两次，我们在一个小时的平静之后宣布修好了。并没有。判断要基于 3 小时以上的白天流量。</li>
+</ul>
+
+<h2 id="问题所在">问题所在</h2>
+<p>编码智能体每一轮都会发送整段对话。一个长会话能达到 2,000 到 7,000 条消息、每条请求 20 到 36&nbsp;MB。同一隔离实例上的每个请求共享同一份 128&nbsp;MB。于是一个大请求可以杀死它旁边的所有小请求。October 22 当天，一次隔离实例死亡带走了 64 个请求。</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>日期（UTC）</th><th>被杀请求数</th><th>隔离实例死亡数</th></tr></thead>
+  <tbody>
+    <tr><td>October 17</td><td class="mono">212</td><td class="mono">43</td></tr>
+    <tr><td>October 18</td><td class="mono">148</td><td class="mono">43</td></tr>
+    <tr><td>October 19</td><td class="mono">33</td><td class="mono">11</td></tr>
+    <tr><td>October 20</td><td class="mono">282</td><td class="mono">61</td></tr>
+    <tr><td>October 21</td><td class="mono">248</td><td class="mono">55</td></tr>
+    <tr><td>October 22</td><td class="mono">1,054</td><td class="mono">101</td></tr>
+    <tr><td>October 23, to 09:40</td><td class="mono">3</td><td class="mono">1</td></tr>
+  </tbody>
+</table></div>
+<p>我们统计两个数字。一次死亡是一个隔离实例被杀；一个被杀请求是当时落在它上面的每一个请求。一个数字会遮住另一个。</p>
+
+<h2 id="在一个隔离实例里看个明白">在一个隔离实例里看个明白</h2>
+<style>.x-mm{display:grid;gap:8px;margin:4px 0 2px}.x-mm div{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 70px;gap:12px;align-items:center;font-size:12.5px;color:var(--text-3)}.x-mm .t{position:relative;height:12px;border-radius:3px;background:var(--bg-code)}.x-mm .t i{position:absolute;inset:0 auto 0 0;width:var(--w);border-radius:3px;background:#a1a1aa;transform-origin:left;animation:x-grow .6s ease-out both}.x-mm .t i.ok{background:#10b981}.x-mm .t i.no{background:#ef4444}.x-mm .t:after{content:'';position:absolute;top:-4px;bottom:-4px;left:80%;border-left:2px dashed #ef4444}.x-mm b{font:500 12px/1 var(--mono);color:var(--ink);text-align:right}.x-pick p.x-mm-k{font-size:11.5px;line-height:1.4;color:var(--text-4);margin:6px 0 10px}@media(max-width:560px){.x-mm div{grid-template-columns:minmax(0,1fr) 64px}.x-mm div .t{grid-column:1/-1;grid-row:2}}</style><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk121" id="pk121-0" checked aria-label="一次 36 MB 的轮次"><input class="x-tab-in" type="radio" name="pk121" id="pk121-1" aria-label="一个 64 字符的尾巴"><input class="x-tab-in" type="radio" name="pk121" id="pk121-2" aria-label="队列没有上限"><input class="x-tab-in" type="radio" name="pk121" id="pk121-3" aria-label="Rust 与 Wasm"><div class="x-pick-h"><span>选一个场景</span><div class="x-pick-opts"><label for="pk121-0">一次 36 MB 的轮次</label><label for="pk121-1">一个 64 字符的尾巴</label><label for="pk121-2">队列没有上限</label><label for="pk121-3">Rust 与 Wasm</label></div></div><div class="x-pick-out">
+<div class="x-pick-p"><p class="x-lead">一个长会话发送 36 MB。留下的堆不大，这一路顺手造出来的才大。</p><div class="x-mm"><div><span>GC 后的存活堆</span><span class="t"><i style="--w:23.8%"></i></span><b>38 MB</b></div><div><span>把请求体解码成文本</span><span class="t"><i class="no" style="--w:90.0%"></i></span><b>144 MB</b></div><div><span>统计它的字节数</span><span class="t"><i style="--w:63.1%"></i></span><b>101 MB</b></div><div><span>一次 toLowerCase</span><span class="t"><i style="--w:31.9%"></i></span><b>51 MB</b></div></div><p class="x-mm-k">按比例绘制。红线是一个隔离实例的 128 MB 上限。</p><p class="x-note">隔离实例上的每个请求共享同一份 128 MB。这一轮制造垃圾的速度比 GC 释放的速度快，于是隔离实例死亡，它上面的每个请求都失败。</p></div>
+<div class="x-pick-p"><p class="x-lead">我们把每个请求体的最后 64 个字符存进了一个 map。</p><pre class="x-pre"><span class="x-bad">// a view: keeps the whole body alive</span>
+tail = raw.slice(N - 64, N)
+
+<span class="x-mut">// a new string: the body can go</span>
+tail = copy(raw, N - 64, N)</pre><div class="x-mm"><div><span>80 次对话后仍存留，slice</span><span class="t"><i class="no" style="--w:35.6%"></i></span><b>57 MB</b></div><div><span>80 次对话后仍存留，copy</span><span class="t"><i class="ok" style="--w:1.5%"></i></span><b>2.4 MB</b></div><div><span>峰值，slice</span><span class="t"><i style="--w:61.3%"></i></span><b>98 MB</b></div><div><span>峰值，copy</span><span class="t"><i class="ok" style="--w:22.5%"></i></span><b>36 MB</b></div></div><p class="x-mm-k">按比例绘制。红线是一个隔离实例的 128 MB 上限。</p><p class="x-note">每个隔离实例 128 条。此后连正常的 1 MB 请求都能杀死隔离实例。</p></div>
+<div class="x-pick-p"><p class="x-lead">大请求体排队等一份内存预算。一个定时器却把它们放了进来。</p><div class="x-mm"><div><span>24.9 MB 请求体</span><span class="t"><i style="--w:15.6%"></i></span><b>24.9 MB</b></div><div><span>24.9 MB 请求体</span><span class="t"><i style="--w:15.6%"></i></span><b>24.9 MB</b></div><div><span>9.0 MB 请求体</span><span class="t"><i style="--w:5.6%"></i></span><b>9 MB</b></div><div><span>7.2 MB 请求体</span><span class="t"><i style="--w:4.5%"></i></span><b>7.2 MB</b></div><div><span>死亡时仍持有，仅请求体</span><span class="t"><i class="no" style="--w:41.3%"></i></span><b>66 MB</b></div></div><p class="x-mm-k">按比例绘制。红线是一个隔离实例的 128 MB 上限。</p><p class="x-note">一个隔离实例死亡时四个全攥在手里。没有上限时，一次死亡带走 64 个排队的请求。现在：定时器不再放行超预算的请求，最多 4 个大请求体等待，其余拿到一个客户端会重试的 408。</p></div>
+<div class="x-pick-p"><p class="x-lead">同一个 35.5 MiB 请求体，4 个请求并发。</p><div class="x-mm"><div><span>JavaScript，堆</span><span class="t"><i class="no" style="--w:69.6%"></i></span><b>111.4 MB</b></div><div><span>Rust 与 Wasm，堆加 Wasm</span><span class="t"><i class="ok" style="--w:15.8%"></i></span><b>25.3 MB</b></div></div><p class="x-mm-k">按比例绘制。红线是一个隔离实例的 128 MB 上限。</p><pre class="x-pre">CPU per request  471.0 → 211.0 ms <span class="x-mut">−55.2%</span>
+Wasm memory      2.9 MB, 10 bodies</pre><p class="x-note">请求体从不整个进入 Wasm。它经过一个 1 MiB 缓冲，分片通过。</p></div>
+</div></div>
+
+<h2 id="六条决定一切的平台事实">六条决定一切的平台事实</h2>
+<ol>
+  <li><strong>每个隔离实例 128&nbsp;MB，由其上的所有请求共享</strong>。</li>
+  <li><strong>垃圾要到 GC 运行才不再计数</strong>。在一个 36&nbsp;MB 请求上，强制 GC 之后的存活堆约为 38&nbsp;MB。但这一轮为了把请求体解码成文本分配了约 144&nbsp;MB，统计字节用了约 101&nbsp;MB，还有一次 <code>toLowerCase</code> 用掉 51&nbsp;MB。</li>
+  <li><strong>V8 的 slice 会让母字符串一直活着</strong>。<code>raw.slice(N-64, N)</code> 只是整个字符串的一个 64 字符视图。</li>
+  <li><strong>Wasm 内存只增不减</strong>。实例一旦增长，这份内存会留到隔离实例生命的尽头。把一个 30&nbsp;MB 请求体拷进去一次，你就永远丢了 30&nbsp;MB。</li>
+  <li><strong>隔离实例之间的内存不共享</strong>。一个隔离实例里的 map 或缓存，到下一个实例就是空的。Cache API 按数据中心隔离，寿命比隔离实例长。</li>
+  <li><strong><code>waitUntil</code> 会让它引用的东西一直活着</strong>。答案返回之后，后台写入在一个 36&nbsp;MB 轮次上仍握着 26.7&nbsp;MB。300 到 500&nbsp;ms 后就没了：是排队的工作，不是泄漏。</li>
+</ol>
+<p>另有两个来自外部的限制。模型提供商每条请求最多收 32&nbsp;MB，所以网关必须读取请求体才能裁剪它。而 Workers 跑在 V8 上，Bun 不在选项之内。Worker 里唯一原生速度的路径是 Wasm。</p>
+
+<h2 id="无效的尝试">无效的尝试</h2>
+<div class="tablewrap"><table>
+  <thead><tr><th>我们试过</th><th>为什么没用</th></tr></thead>
+  <tbody>
+    <tr><td>把控制台 UI 拆到独立的 Worker</td><td>用不上。UI 占 3.95&nbsp;MiB 堆；改成懒加载省下 3.78&nbsp;MiB。死亡来自请求体，不是代码体积。</td></tr>
+    <tr><td>在 JSON 扫描器里做惰性解码</td><td>每个消费方反正都要把元素解码一遍。成本只是挪了位置，没有消失。</td></tr>
+    <tr><td>手写一个 JSON 写出器</td><td>更糟：峰值 +8.6&nbsp;MB，CPU +21%。</td></tr>
+    <tr><td>回滚到上一个版本</td><td>旧版本同样会死，下午负载下每小时 7.2 次。病根比新提交更早。</td></tr>
+    <tr><td>无上限的等待队列</td><td>死亡规模反而更大。一次死亡带走所有排队的请求：一次 64 个。</td></tr>
+    <tr><td>把 SHA-256 放进 Wasm</td><td>它吃掉了收益：CPU 只省 12% 到 16%。JavaScript 里的原生 SHA-256 解决了问题。</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="我们找到并修掉的原因">我们找到并修掉的原因</h2>
+<p>本地的数字来自一次堆探查，请求体按真实流量的形状构造。每个修复都直接上了生产。</p>
+
+<h3>1. 归档每一轮都把整段对话重写一遍</h3>
+<p>“This message is already stored”的判断只活在隔离实例内存里。新起的隔离实例会把全部 7,700 条消息重新归档一遍。现在每段对话在 Cache API 里有一条记录，只有存储确认之后才写入。在一个新隔离实例里处理 24&nbsp;MB 对话：CPU 从 2.7&nbsp;s 降到 0.74&nbsp;s，峰值从 92 降到 51&nbsp;MB，查询从 7,746 次降到 16 次。</p>
+
+<h3>2. 分词器一个字符一个字符地攒词</h3>
+<p>每个字符都执行 <code>cur += fold(c)</code>。一个 36&nbsp;MB 轮次仅在归档写入里就分配了 1,473&nbsp;MB。把无需变更的连续字符整段切片，把它砍到了 141&nbsp;MB。</p>
+
+<h3>3. 一个定时器把超预算的请求体放了进来</h3>
+<p>大请求体排队等待内存预算。但超时之后（2&nbsp;s 到 240&nbsp;s），等待中的请求体还是被放了进来。一个隔离实例死亡时手里攥着两个 24.9&nbsp;MB 请求体，外加 9.0 和 7.2&nbsp;MB 的各一个。现在没有任何定时器能放行超预算的请求。</p>
+
+<h3>4. 队列没有上限</h3>
+<p>修复 3 之后，等待的请求体会在同一个隔离实例上一滞留就是几个小时，一次死亡就把它们全带走。现在一个隔离实例最多持有 4 个等待中的大请求体，其余拿到带 <code>retry-after</code> 和 <code>x-should-retry: true</code> 的 408。我们最初用的是 503，但智能体客户端会把某些过载应答当成切换模型的理由。我们查了真实的客户端代码，并测试确认它会重试 408。</p>
+
+<h3>5. 64 个字符的尾巴让整个请求体活着</h3>
+<p>我们用 <code>slice</code> 把每个请求体的最后 64 个字符存进一个 map。V8 于是让每个完整请求体都活着，每个隔离实例 128 份。此后连正常的 1&nbsp;MB 请求都能杀死隔离实例。修法是把尾巴拷贝成一个新字符串。连续 80 段对话：存留内存从 57 降到 2.4&nbsp;MB，峰值从 98 降到 36&nbsp;MB。</p>
+
+<h3>6. 大请求体被整个解析</h3>
+<p>超过 12&nbsp;MiB 的请求体现在由 Rust 扫描器逐项读出，绝不再用一次 <code>JSON.parse</code> 解决。30&nbsp;MiB 请求体的峰值：从 95 降到 32&nbsp;MB。</p>
+
+<h2 id="迁往-rust-与-wasm">迁往 Rust 与 Wasm</h2>
+<p>规则是：凡是围绕请求体做内存或 CPU 功夫的部分，一律搬到 Rust。JavaScript 只留 I/O：Worker 入口、绑定、<code>fetch</code>、存储调用和 <code>waitUntil</code>。我们先做了原型，在 workerd 上用 35.5&nbsp;MiB 请求体跑了 3 轮：</p>
+<div class="tablewrap"><table>
+  <thead><tr><th></th><th>JavaScript</th><th>Rust 与 Wasm</th><th>变化</th></tr></thead>
+  <tbody>
+    <tr><td>每请求 CPU，2 并发</td><td class="mono">486.7 ms</td><td class="mono">205.0 ms</td><td class="mono">−57.9%</td></tr>
+    <tr><td>每请求 CPU，4 并发</td><td class="mono">471.0 ms</td><td class="mono">211.0 ms</td><td class="mono">−55.2%</td></tr>
+    <tr><td>堆加 Wasm，2 并发</td><td class="mono">49.7 MB</td><td class="mono">23.9 MB</td><td class="mono">−51.8%</td></tr>
+    <tr><td>堆加 Wasm，4 并发</td><td class="mono">111.4 MB</td><td class="mono">25.3 MB</td><td class="mono">−77.3%</td></tr>
+  </tbody>
+</table></div>
+<p>51 条请求里 51 条的转发字节与归档 id 完全一致。连续 10 个请求体，Wasm 内存稳定在 2.9&nbsp;MB。Rust 现在负责 JSON 扫描、流式裁剪、哈希、归档记录、长度统计和密钥检查，每个隔离实例共享一个 Wasm 实例。Workers Builds 从源码编译；我们不提交二进制。</p>
+<ul>
+  <li><strong>绝不把请求体整个拷进 Wasm</strong>。让它经过一个固定的 1&nbsp;MiB 缓冲，分片通过。</li>
+  <li><strong>SHA-256 保持原生</strong>，留在 JavaScript 里。</li>
+  <li><strong>每个 Rust 部件都对照 JavaScript 输出做测试</strong>：转发字节、归档 id 和落库行，覆盖 CJK 文本、图片、thinking 块以及 1 到 36&nbsp;MB 的请求体。</li>
+</ul>
+<p>一部分 JavaScript 留了下来，位置也说清楚：1 到 12&nbsp;MiB 请求体上的 <code>JSON.parse</code>，以及 Recall 里每条消息一次的解析。要挪走它们，这些处理就得直接改字节，而不是改对象。</p>
+
+<h2 id="线上结果">线上结果</h2>
+<figure class="bl-fig" aria-label="每小时被杀请求：之前 35.2，有界队列之后 3.4，尾巴拷贝与 Rust 密钥检查上线后，05:31 到 09:31 UTC 之间为 0">
+  <div class="bl-bars">
+    <div class="bl-bar"><b>之前</b><span class="t"><i style="--w:100%"></i></span><em>35.2</em></div>
+    <div class="bl-bar"><b>有界队列，408 重试</b><span class="t"><i style="--w:9.7%"></i></span><em>3.4</em></div>
+    <div class="bl-bar now"><b>尾巴拷贝，Rust 密钥检查</b><span class="t"><i style="--w:0%"></i></span><em>0</em></div>
+  </div>
+  <figcaption>每小时被杀请求数，来自 Workers Observability。最后一根是 October 23 的 05:31 到 09:31 UTC。</figcaption>
+</figure>
+<div class="tablewrap"><table>
+  <thead><tr><th>时间窗（UTC）</th><th>每小时被杀</th><th>每小时死亡</th><th>CPU p99</th><th>CPU max</th></tr></thead>
+  <tbody>
+    <tr><td>Oct 22, 17:19 to 21:19，之前</td><td class="mono">35.2</td><td class="mono">4.0</td><td class="mono">977 ms</td><td class="mono">11,314 ms</td></tr>
+    <tr><td>Oct 22, 21:20 to 23:07，有界队列</td><td class="mono">3.4</td><td class="mono">1.1</td><td class="mono">456 ms</td><td class="mono">1,570 ms</td></tr>
+    <tr><td>Oct 23, 03:27 to 08:50</td><td class="mono">0.6</td><td class="mono">0.2</td><td class="mono">590 ms</td><td class="mono">1,415 ms</td></tr>
+    <tr><td>Oct 23, 05:31 to 09:31</td><td class="mono">0</td><td class="mono">0</td><td class="mono">574 ms</td><td class="mono">1,041 ms</td></tr>
+  </tbody>
+</table></div>
+<p>夜里流量比白天小，所以要拿同一时段的窗口来比。04:32 的一次死亡（一个请求）我们还没能复现。</p>
+
+<h2 id="我们错在哪">我们错在哪</h2>
+<ul>
+  <li><strong>我们用第一个小时来判断修复</strong>。两次看到 20 到 47 分钟零死亡就宣布修好。其中一个版本随后在 3.6 小时里死了 40 次。</li>
+  <li><strong>堆测试从没跑过 Rust 代码</strong>。测试包把 Wasm 模块换成了桩，于是“heap test passed”量到的是 JavaScript 回退路径。现在测试加载的就是生产加载的那个模块。</li>
+  <li><strong>探查环境掩盖了共享缓存</strong>。它给每个隔离实例都发一个新的 Cache API。生产里缓存是按数据中心共享的。</li>
+  <li><strong>我们怪了最新的提交</strong>。按租户拆的数字显示，两个版本上大多数死亡都来自同一个客户端的请求。</li>
+  <li><strong>一次 push 不一定触发构建</strong>。现在我们会核对那个确切的 commit 有没有构建，没有就补一个。</li>
+</ul>
+
+<h2 id="workers-上大请求体的排查清单">Workers 上大请求体的排查清单</h2>
+<ol>
+  <li>按版本统计隔离实例死亡数和被杀请求数。</li>
+  <li>盯着分配，别只看存留堆。用贴近真实流量形状的请求体做剖析。</li>
+  <li>永远不要把大字符串的 <code>slice</code> 存进长命 map。要拷贝一份。</li>
+  <li>把“已经做过”的记录放进 Cache API，等存储确认之后再写。隔离实例的内存到下一个实例就没了。</li>
+  <li>按字节预算放行大请求体。绝不让定时器越过预算放行。给队列设上限，其余请求用一个客户端真的会重试的状态码来应答。</li>
+  <li>能扫描字节，就别把 20&nbsp;MB 的 JSON 请求体解析成对象。</li>
+  <li>在 Wasm 里：一个可复用的缓冲，永不整个请求体，哈希走 JavaScript 原生路径，每个部件都对照旧输出做测试。</li>
+  <li>让堆测试加载与生产相同的模块。</li>
+  <li>用 3 小时以上的白天流量做判断，别信第一个安静的钟头。</li>
+</ol>
+<div class="blog-end"><a class="btn btn-primary" href="https://console.contextmode.ai/login" data-cta="blog-end" data-slug="workers-memory-limit">免费开始</a><a class="btn btn-ghost" href="/docs-cn/context-mode/blog" data-cta-link="blog-all-posts" data-install="blog-all-posts">全部文章</a></div>
+</article></main>
+<footer>
+  <div class="wrap x-foot-grid">
+    <div class="x-foot-brand">
+      <a href="/docs-cn/context-mode/" class="topnav-brand" aria-label="Context Mode 首页">Context Mode<span class="cursor"></span></a>
+      <p>编码智能体与模型之间的控制面。</p>
+    </div>
+    <div class="x-foot-col">
+      <p class="x-foot-h">产品</p>
+      <a href="/docs-cn/context-mode/">Context Mode</a>
+      <a href="/docs-cn/context-mode/engine">Engine</a>
+      <a href="/docs-cn/context-mode/open-source/stats">开源数据</a>
+      <a href="/docs-cn/context-mode/context-saving">上下文节省</a>
+      <a href="/docs-cn/context-mode/recall">召回</a>
+      <a href="/docs-cn/context-mode/protect">保护</a>
+    </div>
+    <div class="x-foot-col">
+      <p class="x-foot-h">资源</p>
+      <a href="/docs-cn/context-mode/docs">文档</a>
+      <a href="/docs-cn/context-mode/docs/quick-start">快速开始</a>
+      <a href="/docs-cn/context-mode/docs/ci">无头 CI</a>
+      <a href="/docs-cn/context-mode/pricing">定价</a>
+      <a href="/docs-cn/context-mode/blog">博客</a>
+      <a href="https://status.contextmode.ai">状态</a>
+      <a href="/docs-cn/context-mode/brand">品牌</a>
+      <a href="/docs-cn/context-mode/llms.txt">llms.txt</a>
+    </div>
+    <div class="x-foot-col footer-bench">
+      <p class="x-foot-h">基准测试</p>
+      <a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a>
+      <a href="/docs-cn/context-mode/benchmarks/vs-induction">对比 Induction</a>
+      <a href="/docs-cn/context-mode/try">试用</a>
+      <a href="https://github.com/contextmode/ci-agent-bench/generate">复现</a>
+    </div>
+    <div class="x-foot-col footer-guides">
+      <p class="x-foot-h">指南</p>
+      <a href="/docs-cn/context-mode/guides/reduce-claude-code-costs">如何降低 Claude Code 开销</a>
+      <a href="/docs-cn/context-mode/guides/what-is-a-coding-agent-gateway">什么是编码智能体网关？</a>
+    </div>
+    <div class="x-foot-col">
+      <p class="x-foot-h">公司</p>
+      <a href="/docs-cn/context-mode/about">关于</a>
+      <a href="/docs-cn/context-mode/contact">联系</a>
+      <a href="/docs-cn/context-mode/privacy">隐私</a>
+      <a href="/docs-cn/context-mode/security">安全</a>
+      <a href="/docs-cn/context-mode/partners">合作伙伴</a>
+      <a href="https://console.contextmode.ai/app">控制台</a>
+      <a href="https://github.com/mksglu/context-mode">GitHub</a>
+      <a href="mailto:sales@context-mode.com">联系销售</a>
+    </div>
+  </div>
+  <div class="wrap"><div class="x-foot-base">
+    <span>© 2026 MKSF LTD <a class="x-foot-status" href="https://status.contextmode.ai"><i></i><span>状态</span></a></span>
+    <span class="footer-addr">MKSF LTD · Suite 8805 5 Brayford Square · London E1 0SG · United Kingdom</span>
+  </div></div>
+</footer>
+
+
+<dialog class="cm-dlg" id="cm-signup" aria-labelledby="cm-signup-h" aria-describedby="cm-signup-v">
+<div class="cm-dlg-in">
+<span class="cm-grab" aria-hidden="true"></span>
+<button class="cm-x" type="button" data-close aria-label="关闭"><svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg></button>
+<h2 id="cm-signup-h">免费开始</h2>
+<p class="cm-val" id="cm-signup-v">Context Mode Gateway：你的编码智能体记得你的项目，你也看得见它花了多少。Context Mode Engine 从终端即可安装。</p>
+<div class="cm-prov">
+<a class="btn btn-primary" data-provider="github" href="https://console.contextmode.ai/gh-start"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>使用 GitHub 继续</a>
+<a class="btn btn-ghost" data-provider="google" href="https://console.contextmode.ai/g-start"><svg viewBox="0 0 18 18" aria-hidden="true"><path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 01-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62z"/><path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.84.86-3.04.86-2.34 0-4.32-1.58-5.03-3.7H.96v2.33A9 9 0 009 18z"/><path fill="#FBBC05" d="M3.97 10.72A5.4 5.4 0 013.68 9c0-.6.1-1.18.29-1.72V4.95H.96A9 9 0 000 9c0 1.45.35 2.83.96 4.05l3.01-2.33z"/><path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58C13.46.89 11.43 0 9 0A9 9 0 00.96 4.95l3.01 2.33C4.68 5.16 6.66 3.58 9 3.58z"/></svg>使用 Google 继续</a>
+</div>
+<p class="cm-fine">免费开始：10,000 次请求，全功能，无需信用卡。登录后，控制台会给你一条接入编码智能体的命令。</p>
+<a class="cm-docs" href="/docs-cn/context-mode/docs/quick-start">阅读文档</a>
+</div>
+</dialog>
+<script src="/docs-cn/context-mode/attribution.js" defer></script>
+<script src="/docs-cn/context-mode/onboard.js" defer></script>
+<script src="/docs-cn/context-mode/site.js" defer></script>
+</body>
+</html>

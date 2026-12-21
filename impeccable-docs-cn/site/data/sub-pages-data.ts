@@ -55,8 +55,8 @@ export const COMMAND_RELATIONSHIPS: Record<string, {
   pairs?: string;
   combinesWith?: string[];
 }> = {
-  generate: {},
-  shape: {},
+  generate: { pairs: 'live', combinesWith: ['bolder', 'quieter', 'layout'] },
+  shape: { combinesWith: ['init'] },
   audit: { leadsTo: ['harden', 'optimize', 'adapt', 'clarify'] },
   critique: { leadsTo: ['polish', 'distill', 'bolder', 'quieter', 'typeset', 'layout'] },
   typeset: { combinesWith: ['bolder', 'polish'] },
@@ -74,8 +74,8 @@ export const COMMAND_RELATIONSHIPS: Record<string, {
   optimize: {},
   harden: { combinesWith: ['optimize'] },
   onboard: { combinesWith: ['clarify', 'delight'] },
-  teach: { combinesWith: ['document'] },
-  document: { combinesWith: ['teach', 'extract'] },
+  document: { combinesWith: ['init', 'extract'] },
+  init: { leadsTo: ['document', 'shape'], combinesWith: ['document'] },
   extract: { combinesWith: ['document'] },
-  live: {},
+  live: { pairs: 'generate' },
 };

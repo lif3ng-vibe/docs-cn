@@ -1,0 +1,232 @@
+---
+title: 来自另一个仓库的内容
+description: 从另一个 git 仓库、Notion 数据库或任意提供方构建站点的部分内容，其页面的表现与站点自有的页面一致。
+sidebar:
+  label: Git 仓库
+  order: 1
+---
+
+拥有多个仓库的产品会把文档放在代码旁边：SDK 的指南放在 SDK 仓库里，API 的规范跟着 API 走。Nimbus 可以从它们构建站点的部分内容，而无需把任何东西复制进来。从 CLI 开始，它会把你指定的来源的指南交给你的编码智能体：
+
+<PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="add source github --print | claude" />
+
+| `add source …` | 添加的内容 |
+| --- | --- |
+| `git`，或 `github`、`gitlab`、`bitbucket` | 来自另一个 git 仓库的页面，在构建时检出（本页） |
+| `notion` | 来自 Notion 数据库的页面，经由你的智能体写进站点的 loader（[来自 Notion 的内容](/content-sources/notion)） |
+| 一个 URL | 为任意其他提供方编写 loader 的指南，从其文档出发 |
+
+单独运行 `add source` 会列出它们。
+
+## 声明一个 git 来源
+
+**内容来源**（content source）是 Nimbus 在内容同步之前检出的一个 git 仓库。在 Nimbus 配置里声明一次：
+
+```ts title="astro.config.ts"
+const nimbusConfig = defineNimbusConfig({
+  site: "https://docs.example.com",
+  title: "Acme",
+  sources: {
+    sdk: {
+      repo: "https://github.com/acme/sdk.git",
+      ref: process.env.SDK_DOCS_REF ?? "4f2c1e9a0b3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f",
+      path: "docs",
+      editPattern: "https://github.com/acme/sdk/edit/main/{path}",
+    },
+  },
+});
+```
+
+| 键 | 说明 |
+| --- | --- |
+| `repo` | 任何 `git clone` 能接受的地址：`https` 或 `ssh` URL，或本地路径（相对项目根目录）。绝不能包含凭据；参见[私有仓库](#私有仓库)。 |
+| `ref` | 40 个字符的 commit，或分支、标签名。 |
+| `path` | 要检出的文件夹，相对仓库根目录。`""` 表示整个仓库。其外的内容不会被拉取。 |
+| `editPattern` | 可选的来源页面编辑链接。参见[编辑链接](#编辑链接)。 |
+
+名称（`sdk`）由小写字母、数字和短横线组成。
+
+然后为每个挂载注册一个集合。`base` 是来源 `path` 里的一个文件夹（默认：全部内容）：
+
+```ts title="src/content.config.ts"
+export const collections = {
+  docs: defineCollection(docsCollection()),
+  "sdk-guides": defineCollection(docsCollection({ source: "sdk", base: "guides" })),
+  "sdk-reference": defineCollection(docsCollection({ source: "sdk", base: "reference" })),
+};
+```
+
+与任何集合一样，每个集合都需要一个路由文件和一个侧边栏条目；`nimbus-docs add new-collection --print` 会打印这两者的步骤。一个来源可以在一次检出之上供养任意数量的集合。
+
+- **侧边栏。** 不写 `sidebar.items` 时，侧边栏只显示 `docs`。一旦添加 `sidebar.items`，也要把 `docs` 列进去，因为该列表会取代默认值。
+- **落地页。** 集合自身的 URL，例如 `/sdk-guides/`，就是它的 `index.md`。没有的话，栏目标签会指向一个不存在的页面。
+
+## 为 GitHub 编写的文档
+
+仓库的 docs 文件夹通常无需改动就能直接工作：
+
+- **标题。** frontmatter 里没有 `title` 的页面会取它的第一个标题（`## Promise API`），否则取文件名。该标题仍显示在页面上，位于 title 之下。
+- **页面之间的链接。** 指向集合内另一页面的相对链接，例如 `2-options.md#signal`，会变成该页面在站点上的 URL。指向集合未发布文件的相对链接，例如 `../readme.md` 或被集合 `pattern` 排除的文件，会保持原样，并且构建会发出警告，以便你把它指向某个页面或完整 URL。
+- **lint。** `nimbus-docs lint` 读取 `.mdx` 文件；它会说明这样会遗漏多少 `.md` 页面。
+
+这些页面在方方面面都与本地页面无异：提示块、组件（包括与页面放在一起导入的那些）、图片、`api.ref:` 引用、链接检查、冲突检查、MDX 校验、Markdown 版本、`llms.txt` 与搜索。两个解析到同一 URL 的条目会让构建失败，无论它们来自哪些集合。
+
+## 构建时会发生什么
+
+每个来源都会解析为一个**快照**（snapshot）：`.nimbus/sources/` 之下、`path` 在某一 commit 上的稀疏、无历史的检出，其 `.git` 文件夹已被移除。构建日志会写明来源与 commit：
+
+```text
+nimbus: source "sdk" (https://github.com/acme/sdk.git @ 4f2c1e9…): fetched commit 4f2c1e9a0b3d.
+```
+
+`.nimbus/` 被 git 忽略（在通过 `nimbus-docs init` 接管的站点上，把它加进 `.gitignore`）。快照归属于产生它的仓库、ref 和 path；正在运行的开发服务器或构建会保留它正在读取的那一份，直到退出；后续构建会清掉没有任何东西读取或声明的快照。
+
+来自来源的页面没有自己的 git 历史，因此除非其 frontmatter 设置了 `lastUpdated`，否则不会有最后更新日期。
+
+## 固定 commit，或跟随分支
+
+**commit** 只拉取一次，之后复用时不再有网络请求。把来源固定下来的站点每次都构建出相同的页面，且可离线。这是应当追求的默认形态。
+
+**分支或标签**会在每次构建时用一次 `git ls-remote` 解析，因此页面可能在不同构建之间变化；`nimbus-docs check` 会将其报告为 `nimbus/source-floating-ref`。
+
+当远端不可达时，分支会从它上一次的快照构建，并给出指明 commit 的警告。以下情况则会失败：
+
+- 自那次快照以来 `path` 或 `ref` 发生了变化的来源；
+- 从未拉取过的固定 commit；
+- 该 commit 上不存在的 `path`。
+
+像上面那样对 ref 做模板化，可让预览构建任意 commit，而生产环境保持固定；`check` 会经由其回退值读取模板化的 ref。
+
+## 私有仓库
+
+Nimbus 从不接收凭据。`repo` 里带 token 或密码（`https://<token>@github.com/…`、`https://user:<token>@…`）会在 git 运行之前就未通过配置校验，且报错信息会把 URL 显示为 `https://***@…`。请改为把凭据交给 git：
+
+- **本地：** git 的凭据助手，或 SSH 远端（`git@github.com:acme/sdk.git`），本来就可用。
+- **CI 中：** 通过环境变量设置 git 的 `extraHeader`，这正是 `actions/checkout` 的认证方式：
+
+  ```yaml
+  env:
+    GIT_CONFIG_COUNT: "1"
+    GIT_CONFIG_KEY_0: http.https://github.com/.extraHeader
+    GIT_CONFIG_VALUE_0: "Authorization: Basic ${{ secrets.SDK_DOCS_BASIC_AUTH }}"
+  ```
+
+  这个 secret 在 GitHub 上是 `x-access-token:<token>` 的 base64，在 GitLab 上是 `gitlab-ci-token:<token>` 的 base64，在 Bitbucket 上是 `x-token-auth:<access token>` 的 base64。
+
+git 运行时不会弹出终端提示，因此缺失凭据会立刻以 git 自身的错误失败，而不会等待超时。
+
+<Aside type="caution" title="来源是受信任的代码">
+来自来源的 MDX 在构建时的运行方式与本地 MDX 完全相同：它可以导入模块并渲染组件。在你无法掌控的仓库上请固定 commit；分支会运行任何能在那里合并代码的人推送的内容。
+</Aside>
+
+## 来自来源的 API 规范
+
+`api` 条目可以从来源读取它的规范（spec）。`path` 是文件在仓库内的路径，且必须位于来源的 `path` 之下：
+
+```ts title="astro.config.ts"
+api: [{ collection: "api", spec: { source: "sdk", path: "docs/openapi.json" } }],
+```
+
+以文件形式发布的规范（例如 release 资产）可以改为从其 URL 读取。参见[来自 URL 的规范与转换](/api-reference/openapi/spec-sources)。
+
+## 编辑链接
+
+站点的 `editPattern` 指向文档仓库，因此来源需要自己的 `editPattern`。`{path}` 是文件在来源仓库中的路径，`{ref}` 是配置的 `ref`。没有配置的话，来源的页面就没有编辑链接。
+
+使用固定 commit 时，请把分支名写进模式里，例如 `edit/main/{path}`：在多数托管平台上，带 commit 的编辑 URL 会以只读方式打开。
+
+| 托管平台 | `editPattern` |
+| --- | --- |
+| GitHub | `https://github.com/<owner>/<repo>/edit/main/{path}` |
+| GitLab | `https://gitlab.com/<group>/<project>/-/edit/main/{path}` |
+| Bitbucket | `https://bitbucket.org/<workspace>/<repo>/src/main/{path}?mode=edit` |
+
+## 开发服务器、lint 与 check
+
+`astro dev` 在启动时解析每个来源并保留那份快照；要跟随已经前进的分支，请重启它。`.nimbus/sources` 不会被监听。某个既拉取不到又没有快照的来源会让它的集合为空：参见[没有来源时的构建](#没有来源时的构建)。
+
+`nimbus-docs lint` 和 `check` 读取上一次构建或开发服务器启动所选定的快照，并按来源和仓库路径报告其中的问题（`sdk: docs/guides/intro.mdx:12`），由其作者在那里修复。`--fix` 永远不会写入快照：可修复的问题仍留在报告里。首次构建之前没有快照，lint 会说明该集合未受检查。
+
+不经构建，`check` 还会报告：
+
+- `nimbus/source-floating-ref`（警告）：字面量的分支或标签 `ref`。
+- `nimbus/source-unreferenced`（警告）：没有任何集合和任何 `api` 条目读取的来源。
+
+若 `sources` 映射的计算超出模板化 ref 的范畴，则只有依赖它的那些检查会被推迟。
+
+## 没有来源时的构建
+
+`astro build` 是严格的；其他所有命令在拉取不到某个来源时仍会启动。
+
+**局部构建只拉取它读取的内容。** 借助 [`NIMBUS_BUILD_ONLY`](/publish/partial-builds)，只有当切片中的某个集合读取某来源、或任何 `api` 条目读取它时，构建才会拉取该来源。其他来源保留它们上一次的快照，因此 `lint` 和下一次完整构建仍能找到它们：
+
+```text
+nimbus: source "acme-sdk" not fetched: no collection in NIMBUS_BUILD_ONLY=docs reads it.
+```
+
+构建会把 `src/content.config.ts` 当作文本读取，而不运行它，因此请在 `docsCollection()` 里把 `source` 写成字符串字面量。变量、辅助函数、导入的集合或展开语法都会遮蔽这一读取，于是切片会拉取所有来源，并指出是什么遮蔽了它：
+
+```text
+nimbus: NIMBUS_BUILD_ONLY fetches every source: collection "sdk" sets its source in a way the build can't read without running src/content.config.ts. Write source as a string literal to let slices skip it.
+```
+
+名为 `source` 的 schema 字段也算一次读取；`schema: docsCollection().schema` 则什么也读不到。从其他模块导入的 loader（`defineCollection({ loader: sdkLoader })`）完全不可见：跳过其来源的切片会失败，并指明该集合与该来源。
+
+**没有来源时构建会失败。** 既拉取不到又没有快照的来源会让 `astro build` 失败，并给出 git 的错误、读取该来源的对象，以及在哪里为 git 提供凭据：
+
+```text
+nimbus-docs: could not fetch source "acme-sdk" (https://github.com/acme/acme-sdk.git @ main): <git's error>. No snapshot of this repo, ref and path exists under .nimbus/sources/acme-sdk/.
+  Read by: collection "sdk".
+  Give git a credential: https://nimbus-docs.com/content-sources/git/#private-repositories
+```
+
+**其余一切都能在没有它的情况下启动。** `astro dev` 和 `astro sync`（`astro check` 会运行它）在缺少这样的来源时照样启动：它的集合为空，站点其余部分正常工作，日志会在每次启动时说明一次：
+
+```text
+nimbus: source "acme-sdk" (https://github.com/acme/acme-sdk.git @ main) is unavailable; collections "sdk", "sdk-guides" are empty until it can be fetched (restart to retry). A full build fails until then. git: <git's error>
+```
+
+`astro preview` 不运行任何 git 命令，而是读取现有的快照；没有快照的来源会让其集合为空。
+
+被某个 `api` 条目读取的来源仍会让这些命令失败，因为缺少规范就无法渲染 API 参考。配置错误也一样，例如该 commit 上不存在的 `path`。首次拉取大型仓库可能要等满整个超时时长；缺失凭据则几秒内就会失败。
+
+## 超时
+
+解析分支或标签有 30 秒，拉取 commit 有 10 分钟。`NIMBUS_SOURCES_RESOLVE_TIMEOUT` 与 `NIMBUS_SOURCES_FETCH_TIMEOUT`（单位秒）可修改它们。
+
+## 运维一个多仓库站点
+
+**固定的生产环境配合升级 PR。** 让生产环境停留在某个 commit 上，由来源仓库提议下一个。来源仓库中的工作流会在其文档变化时向文档仓库发起 pull request；diff 就是评审本身：
+
+```yaml title=".github/workflows/bump-docs.yml (in the source repository)"
+on:
+  push:
+    branches: [main]
+    paths: ["docs/**"]
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: acme/docs
+          token: ${{ secrets.DOCS_REPO_TOKEN }}
+      - run: |
+          sed -i -E 's/(SDK_DOCS_REF \?\? ")[0-9a-f]{40}/\1${{ github.sha }}/' astro.config.ts
+          git switch -c bump-sdk-docs-${{ github.sha }}
+          git commit -am "bump sdk docs to ${{ github.sha }}"
+          git push origin HEAD
+          gh pr create --fill --repo acme/docs
+        env:
+          GH_TOKEN: ${{ secrets.DOCS_REPO_TOKEN }}
+```
+
+**浮动的预发布环境。** 预发布（staging）部署可以设置 `SDK_DOCS_REF=main`，并由来源仓库在推送时调用的部署钩子触发重建。
+
+**来自来源仓库的预览。** 来源仓库中的 pull request 可以在文档站点上预览其文档。触发文档站点的预览构建时，把 `SDK_DOCS_REF` 设为该 pull request 的头 commit；在 GitHub 上则是 `refs/pull/<number>/head`。以 `refs/` 开头的 `ref` 会按原样使用。
+
+对于私有来源，按上面的方式给预览环境一个 git 的读取 token，而不是 Nimbus 的。
+
+**缓存。** 在各次 CI 运行之间缓存 `.nimbus/sources`；固定 commit 由此成为无需拉取的缓存命中。构建只保留其自身声明所选中的快照，因此使用另一个 ref 的预览构建会从共享缓存中清掉生产的快照。请以 ref 作为缓存键（例如 `sources-${{ env.SDK_DOCS_REF }}`），让预览与生产不共用同一份。
+
+**构建镜像上的 git。** 构建会运行 `git`。多数 CI 与托管镜像都自带它；请检查你所用镜像。

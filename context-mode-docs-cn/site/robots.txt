@@ -1,0 +1,8 @@
+# contextmode.ai: every crawler may read every page.
+# One group for all. Under RFC 9309 a crawler with no group of its own obeys this one.
+# Do not add a group for one crawler: it would follow only that group and drop these rules.
+# AI agents: the site in one Markdown index is https://contextmode.ai/llms.txt, and every page in one file is https://contextmode.ai/llms-full.txt
+User-agent: *
+Allow: /
+
+Sitemap: https://contextmode.ai/sitemap.xml

@@ -1,0 +1,104 @@
+---
+title: Frontmatter
+description: docs schema 认识的每个 frontmatter 字段，附类型与默认值。
+aiGenerated: true
+sidebar:
+  order: 2
+---
+
+Frontmatter 在构建时按 Zod schema 校验，错误信息为内容作者而写——缺失字段会被点名，出问题的值会回显。只有 `title` 是必填。
+
+## 字段
+
+| 字段 | 类型 | 默认值 | 说明 |
+|---|---|---|---|
+| `title` | string | — | **必填。** 页面标题与默认侧边栏标签。 |
+| `description` | string | — | meta description 与搜索片段。 |
+| `slug` | string | — | 覆盖 Astro 的条目 ID。以页面 URL 取代文件路径，例如保留 `1.2.3/` 文件夹里的点号——否则 Astro 会把它服务为 `/123/`。 |
+| `mode` | `"doc"` \| `"custom"` | `"doc"` | `custom` 去掉全部文档视觉外壳。 |
+| `sidebar` | `false` \| object | — | `false` 在本页移除侧边栏栏位；用 `sidebar.hidden` 把页面从栏位中隐藏。见下文。 |
+| `hideChildren` | boolean | — | `sidebar.hideChildren` 的顶层别名——把一节折叠成单个链接。 |
+| `head` | array | `[]` | 额外的 `<head>` 元素；与 `config.head` 合并。 |
+| `banner` | object | — | 页面头部上方展示的每页公告。见下文。 |
+| `draft` | boolean | `false` | 从生产构建与 `llms.txt` 索引中排除。 |
+| `noindex` | boolean | `false` | 输出 `<meta name="robots" content="noindex">`。 |
+| `searchable` | boolean | 由 `noindex` 推导 | 是否纳入站点搜索索引。 |
+| `tableOfContents` | `false` \| object | — | `{ minHeadingLevel, maxHeadingLevel }`（默认 2–3）。 |
+| `lastUpdated` | date | — | 覆盖由 git 推导的日期。 |
+| `socialImage` | string | — | 每页 OG 图片，绝对 URL 或不带 base 的逻辑路径。 |
+| `prev` / `next` | string \| object \| `false` | — | 覆盖或禁用分页链接。 |
+| `previousSlug` | string \| string[] | — | 版本化重命名通道——参见[重定向](/navigation/redirects)。 |
+| `external_link` | URL \| `/path` | — | 重写侧边栏链接目标。 |
+| `nimbusDisableRules` | string[] | — | 本页要跳过的规则代码，例如 `["nimbus/bare-url"]`。参见 [Linting](/writing/linting#文件内禁用)。 |
+
+## `sidebar` 对象
+
+```yaml
+sidebar:
+  order: 2
+  label: Quickstart           # overrides title in the rail
+  badge:
+    text: 新
+    variant: tip              # default | info | note | success | tip | warning | caution | danger
+  hidden: false               # keep the page but hide it from the rail
+  hideChildren: false         # collapse a section to a single link
+  group:                      # when this page is a directory index.mdx
+    label: Getting started
+    badge: Beta
+    icon: ph:rocket-launch    # astro-icon name, shown before the label
+    hideIndex: false          # true: the group heading doesn't link to this page
+```
+
+## 横幅（banner）
+
+用 `banner` 发布页面专属公告，例如发布、迁移通知或弃用警告：
+
+```yaml
+---
+title: Workers
+banner:
+  content: This API is in beta and may change.
+  type: caution
+---
+```
+
+`content` 是按原样插入的 HTML：`<a>`、`<code>` 等行内标签有效，Markdown 无效。它与站点其余内容一样受信任；绝不要用外部输入拼装它。`type` 接受 `note`、`tip`、`caution` 或 `danger`。
+
+加上 `dismissible` 让读者可以关闭横幅：
+
+```yaml
+banner:
+  content: v2 is out — see the migration guide.
+  type: tip
+  dismissible:
+    id: v2-release
+    days: 7
+```
+
+`id` 标识这次关闭。消息变了就换一个 `id`，横幅才会重新出现。`days` 控制关闭状态持续多久；省略则无限期记住这次关闭。
+
+站点级公告请改为在 `BaseLayout` 中渲染 `Banner` 组件。参见[布局](/styling/layouts)。
+
+## 示例
+
+```yaml
+---
+title: Configuration
+description: Every option defineConfig accepts.
+sidebar:
+  order: 9
+  badge:
+    text: 新
+    variant: tip
+tableOfContents:
+  maxHeadingLevel: 2
+---
+```
+
+## 已移除的键
+
+一些旧键现在会抛出带迁移指引的错误，而不是静默失效：
+
+- `template` → `mode`（`splash` → `custom`）
+- `pagefind` → `searchable`
+- `llms`、`aiDeprioritize`、`hero`——已移除；改用 `noindex`，或在正文中组合实现。

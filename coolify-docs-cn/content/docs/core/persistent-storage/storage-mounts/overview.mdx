@@ -24,6 +24,22 @@ import { CloudStorage, HardDrive, Package, Server } from 'reicon-react';
 
 例如，应用可能把上传内容写入容器内的 `/app/uploads`。在该目标位置建立挂载后，上传内容会存放在可替换的容器之外，并在重新部署后依然可用。
 
+<StorageScene />
+
+1. 应用把上传内容写入 `/app/uploads`，该路径由一个卷挂载而来。这些文件会进入部署服务器上的卷。而没有挂载的路径（例如 `/app/cache`）中的文件则留在容器自身的文件系统里。
+
+   <StorageStep state="write" />
+
+2. 重新部署时，Coolify 会把同一个卷挂载到新容器中的同一目标路径。Coolify 将新卷命名为 `<resource UUID>-<name>`，并在每次部署时都使用这个名称。
+
+   <StorageStep state="redeploy" />
+
+3. Coolify 会移除旧容器。容器自身文件系统中的文件随之删除，但卷及其中的文件仍保留在服务器上。绑定挂载的工作方式与此相同，只是用服务器上的一个目录替代了卷。
+
+   <StorageStep state="replaced" />
+
+卷会一直保留，直到你删除它。删除资源时，**Permanently delete all volumes associated with this resource.**（永久删除与此资源关联的所有卷。）选项默认被选中，它会删除该资源的所有卷。
+
 只有写在挂载目标路径下的数据才是持久的。事后添加挂载无法找回 Docker 已移除容器中的数据。
 
 ## 选择存储挂载

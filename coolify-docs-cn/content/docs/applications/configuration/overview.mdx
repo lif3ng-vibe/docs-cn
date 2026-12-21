@@ -54,8 +54,8 @@ import { BranchUp, Pulse, Settings } from 'reicon-react';
 
 - **Deploy**（部署）：用于首次部署
 - **Redeploy**（重新部署）：再次执行部署流程
-- **Restart**（重启）：通过部署队列重建运行时；基于源码的方式在符合条件时复用现有镜像，Docker Image 则重新拉取已保存的镜像引用
-- **Force deploy (without cache)**（强制部署，不使用缓存）：对 Coolify 生成的源码构建禁用缓存；自定义 Docker Compose 构建命令自行控制缓存标志
+- **Restart**（重启）：通过部署队列重建运行时；基于源码的方式在构建设置未变化时直接启动现有镜像，Docker Image 则重新拉取已保存的镜像引用
+- **Deploy (without cache)**（不使用缓存部署）或 **Redeploy (without cache)**（不使用缓存重新部署）：禁用缓存构建；Coolify 会为自定义 Docker Compose 构建命令附加 `--no-cache`
 
 镜像准备与容器替换的区别，请阅读[构建与部署模型](/core/build-deployment-model)。
 

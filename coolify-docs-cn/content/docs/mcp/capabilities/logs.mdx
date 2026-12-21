@@ -8,8 +8,11 @@ description: 使用 Coolify MCP 获取最近的容器日志，并支持敏感数
 | 工具 | 权限 | 用途 |
 | :--- | :--- | :--- |
 | `get_logs` | `read:sensitive` | 获取应用、数据库、服务或服务子资源最近的日志。 |
-| `get_deployment` | `read:sensitive` | 通过 `include_log_summary=true` 可选返回条数封顶、尽力脱敏的部署日志摘要。 |
+| `get_deployment` | `read:sensitive` | 通过 `include_log_summary=true` 可选返回条数封顶、尽力脱敏的部署日志摘要。用 `log_lines` 设置长度：默认 `40`，最大 `100`。 |
+| `get_application_preview` | `read:sensitive` | 用 `logs` 操作获取预览部署的容器日志。 |
 
-`get_logs` 要求目标容器正在运行且所在服务器可达。它最多返回 500 行日志，并可能在失败时返回结构化的失败原因以及建议接下来调用的工具。
+`get_logs` 要求目标容器正在运行且所在服务器可达。它默认返回 100 行、最多返回 500 行日志，并可能在失败时返回结构化的失败原因以及建议接下来调用的工具。
 
 日志脱敏只是尽力而为，并非保证。除非确有必要，请不要把未加过滤的生产日志发给 AI 客户端。
+
+资源的 **Environment values in logs**（日志中的环境值）设置同样适用于受支持的 MCP 日志输出。即使管理员选择 **Hide locked values only**（仅隐藏锁定值），已锁定的值和可识别的机密格式仍会保持脱敏。参见[日志中的环境值](/applications/configuration/environment-variables#日志中的环境值)。

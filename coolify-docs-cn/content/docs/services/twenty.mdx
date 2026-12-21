@@ -9,11 +9,23 @@ icon: "/docs-cn/coolify/images/services/twenty-logo.svg"
 
 # Twenty
 
-<ZoomImage src="/docs-cn/coolify/images/services/twenty-logo.svg" alt="Twenty logo" />
+<ZoomImage src="/docs-cn/coolify/images/services/twenty-logo.svg" alt="Twenty 标志" />
 
 ## Twenty 是什么？
 
-Twenty 是一个开源 CRM，为你提供按业务所需自由搭建的基础模块。
+Twenty 是一个开源 CRM，为你提供基础模块，让你精确搭建出业务所需的功能。
+
+## 升级到 Twenty v2.58
+
+新服务使用 Twenty v2.58。现有服务会保留原有镜像，直到你在 **Configuration > General > Edit Compose File**（配置 > 常规 > 编辑 Compose 文件）中修改为止。
+
+Twenty 2 需要 PostgreSQL 15 或更高版本。
+
+1. 从 v1.15 开始，逐个版本升级至 v1.23，然后直接升级到最新版本。
+2. 在执行 v2.5 步骤之前设置 `ENCRYPTION_KEY`。如果之后更改此密钥，必须进行密钥轮换（key rotation）。
+3. 不要更改 `APP_SECRET`。
+
+请参阅[官方升级指南](https://docs.twenty.com/developers/self-host/capabilities/upgrade-guide?utm_source=coolify.io)与[密钥轮换](https://docs.twenty.com/developers/self-host/capabilities/key-rotation?utm_source=coolify.io)。
 
 ## 相关链接
 

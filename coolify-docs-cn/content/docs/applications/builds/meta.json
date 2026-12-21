@@ -2,6 +2,7 @@
   "title": "构建",
   "pages": [
     "overview",
+    "smart-scan",
     "nixpacks",
     "railpack",
     "static",

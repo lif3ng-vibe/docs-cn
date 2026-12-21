@@ -1,7 +1,8 @@
+## Install on another agent | ## 在另一个 agent 上安装 | 在另一个-agent-上安装
 ## Agent harnesses | ## agent 宿主 | agent-宿主
-### Start hook (OpenClaw and Hermes, opt-in) | ### 启动钩子（OpenClaw 与 Hermes，可选） | 启动钩子openclaw-与-hermes可选
+### Start hook (OpenClaw and Hermes, on by default for new registrations) | ### 启动钩子（OpenClaw 与 Hermes，新注册默认开启） | 启动钩子openclaw-与-hermes新注册默认开启
 ## OpenClaw | ## OpenClaw | openclaw
-## Native OpenClaw Skills (via ClawHub) | ## OpenClaw 原生技能（经 ClawHub） | openclaw-原生技能经-clawhub
+## /office-hours, /plan-ceo-review and /retro in OpenClaw | ## OpenClaw 里的 /office-hours、/plan-ceo-review 与 /retro | openclaw-里的-office-hoursplan-ceo-review-与-retro
 ## Which agents a checkout renders for | ## 一份检出为哪些 agent 渲染 | 一份检出为哪些-agent-渲染
 ## Per-host notes | ## 各宿主备注 | 各宿主备注
 ## Instruction-only agents | ## 仅指令型 agent | 仅指令型-agent

@@ -1,0 +1,40 @@
+---
+title: "用量与账单"
+description: "查看用量、充值共享额度并管理账单。"
+---
+
+团队成员共享内含额度与已购额度。来自团队账户与团队所有 API 密钥的请求都会消耗这些余额。
+
+## 查看用量
+
+切换到你的团队账户并打开[用量](https://ollama.com/settings)页。
+
+- 成员可以看到自己的用量与共享余额。
+- 管理员可以选择 **Team** 查看整个团队的用量，或选择 **You** 查看自己的用量。团队视图会按模型、密钥与成员细分用量。
+
+## 共享额度
+
+套餐内含的额度先消耗，之后消耗已购额度。现行 Team 套餐的内含额度在订阅每个续费日按月重置，未用完的内含额度不结转。额度数量与模型费率见[定价](https://ollama.com/pricing)。
+
+管理员可以在[控制台](https://ollama.com/dashboard)页面选择 **Add credits** 充值，或设置 **Auto-reload** 自动充值：选择充值金额、触发充值的余额阈值与每月上限。成员可以查看其状态；只有管理员可以更改。
+
+## 管理账单
+
+管理员打开 [Billing](https://ollama.com/settings/billing) 可以：
+
+- 查看团队的套餐与续费日期。
+- 更新支付方式，或通过 **Manage subscription** 更改订阅。
+- 查看发票记录。
+
+如果团队处于非活动状态或付款逾期，请在此页面续费或解决付款问题。
+
+## 用量与余额 API
+
+[用量 API](/api/cloud-usage) 默认返回你自己的用量。管理员可以加 `scope=team` 查询团队总计：
+
+```shell
+curl 'https://ollama.com/api/usage?range=7d&scope=team' \
+  -H "Authorization: Bearer $OLLAMA_API_KEY"
+```
+
+该请求请使用你管理员账户的 API 密钥。[余额 API](/api/balance) 对所有成员返回相同的共享余额。

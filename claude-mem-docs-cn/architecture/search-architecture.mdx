@@ -13,14 +13,22 @@ claude-mem 采用**基于 MCP 的检索架构**，通过 4 个精简的 MCP 工�
 
 **核心组件**：
 
-1. **MCP 工具**（4 个）——`search`、`timeline`、`get_observations`、`important_workflow`
+1. **MCP 工具**——智能检索（Smart search，默认）：`search`、`timeline`、`get_observations`、`important_workflow`
 2. **MCP 服务器**（`plugin/scripts/mcp-server.cjs`）——HTTP API 之上的薄封装
 3. **HTTP API 端点**——在配置的 worker 服务端口上执行快速检索
 4. **worker 服务**——带 FTS5 全文检索（full-text search）的 Express.js 服务器
 5. **SQLite 数据库**——持久化存储，含 FTS5 虚拟表
-6. **Chroma 向量数据库**——语义检索，支持混合检索（hybrid search）
+6. 同一 SQLite 数据库中的**本地向量索引**（local vector index），embedding 由一个 Bun 子进程计算
 
-**Token 效率**：借助三层工作流模式，token 节省约 10 倍
+worker 在后台为已存储的观察记录（observation）、会话摘要与 prompt 建立索引。Granite 多语言模型采用 q8 权重。一条记录会被切分成不超过 512 token 的分块（chunk），每个分块在 SQLite 中对应一个 int8 向量，因此一条长记录的文本有多长，向量就有多少。记录按其最佳分块的余弦相似度（cosine similarity）参与排序。SQLite 对当前记录应用 project 等过滤条件，worker 再以倒数排名融合（reciprocal rank fusion）合并向量与关键词排名。
+
+worker 会优先索引最新的记录，因为庞大的历史可能要花上数小时。在索引建完之前，仍在等待向量的关键词命中会与已有向量的记录轮流参与排序，因此部分建成的索引不会把前者压到后面。
+
+当可检索文本发生变化或记录被删除时，触发器会移除相应向量。索引器在保存向量之前会重新读取当前文本。worker 在第一次 embedding 调用时启动 `embedding-host.cjs`，并以子进程的形式加以监督。宿主进程五分钟没有 embedding 调用即退出，有查询或索引任务时按需再次拉起。若它意外停止，下一次调用会再启动一个。五分钟内出现第二次停止，语义检索（search by meaning）会暂停五分钟，期间由关键词检索应答。
+
+检索最多等 2.5 秒以获取查询 embedding。到时限宿主进程仍在加载时，worker 会连同一条状态行一起返回关键词结果，并让加载继续完成。`GET /api/search/status` 报告当前状态与已索引的记录数。关闭 **Settings → Search → Search by meaning** 即可在不下载模型、不建索引的情况下使用关键词检索。[搜索配置](/configuration#按语义搜索)介绍了该设置，以及用 `cleanup --chroma` 移除旧向量缓存的方法。
+
+**Token 效率**：一条索引行约 50–100 token，一条完整记录约 500–1,000 token，大小约为十分之一。过滤决定的是抓取多少条记录，而不是每条有多大；工作流的总开销还包括 timeline 与所选详情的消耗。这是单条记录的大小比例，并非实测的召回率或端到端节省（[#4138](https://github.com/thedotmack/claude-mem/issues/4138)）。
 
 ## 工作原理
 
@@ -65,15 +73,7 @@ const response = await fetch(url);
 
 ### 4. worker 处理
 
-worker 服务执行 FTS5 查询：
-
-```sql
-SELECT * FROM observations_fts
-WHERE observations_fts MATCH ?
-AND type = 'bugfix'
-ORDER BY rank
-LIMIT 10
-```
+worker 用 SQLite FTS5 找出关键词命中。中文与日文查询可以使用带排序的子串检索。语义检索就绪时，worker 还会对查询做 embedding，为作用范围内的向量打分，并在应用输出条数上限之前融合两份结果列表。
 
 ### 5. 返回结果
 
@@ -90,7 +90,7 @@ worker 返回结构化数据 → MCP 服务器 → Claude：
 
 ### 6. Claude 处理结果
 
-Claude 查看索引，判断哪些观察记录（observation）相关，然后可以：
+Claude 查看索引，判断哪些观察记录相关，然后可以：
 
 - 使用 `timeline` 获取上下文
 - 使用 `get_observations` 获取所选 ID 的完整详情
@@ -108,7 +108,7 @@ Claude 查看索引，判断哪些观察记录（observation）相关，然后�
 1. search(query) → Get index with IDs (~50-100 tokens/result)
 2. timeline(anchor=ID) → Get context around interesting results
 3. get_observations([IDs]) → Fetch full details ONLY for filtered IDs
-NEVER fetch full details without filtering first. 10x token savings.
+NEVER fetch full details without filtering first: an index row is ~50-100 tokens, about a tenth of a ~500-1,000-token record, so filtering decides how many records you fetch, not how large each one is.
 ```
 
 **目的**：确保 Claude 遵循省 token 的检索模式
@@ -253,6 +253,7 @@ NEVER fetch full details without filtering first. 10x token savings.
 
 ```typescript
 GET  /api/search           # 主检索（MCP search 工具使用）
+GET  /api/search/status    # 语义检索状态与索引进度
 GET  /api/timeline         # 时间线上下文（MCP timeline 工具使用）
 POST /api/observations/batch  # 按 ID 批量获取（MCP get_observations 工具使用）
 GET  /api/health           # 健康检查
@@ -262,7 +263,7 @@ GET  /api/health           # 健康检查
 
 - 使用 `SessionSearch` 服务执行 FTS5 查询
 - 使用 `SessionStore` 执行结构化查询
-- 与 ChromaDB 协同，做语义相似度的混合检索
+- 将本地语义相似度与关键词排序相结合
 
 **FTS5 全文检索**：
 
@@ -276,7 +277,7 @@ ORDER BY rank
 LIMIT ? OFFSET ?
 ```
 
-## 三层工作流模式
+## 智能检索：默认的三步工作流
 
 ### 设计理念
 
@@ -317,12 +318,13 @@ Waste: 18,000 tokens on irrelevant context
 
 ```
 Step 1: search (20 results)        ~1,000-2,000 tokens
-Step 2: Review index, filter to 3 relevant IDs
+Step 2: timeline around relevant IDs ~300-600 tokens
+        Review context, select 3 relevant IDs
 Step 3: get_observations (3 IDs)   ~1,500-3,000 tokens
-Total: 2,500-5,000 tokens (50-75% savings)
+Total: ~2,800-5,600 tokens
 ```
 
-**10 倍节省**：在索引层先过滤，再获取完整详情
+**索引行约为完整记录大小的十分之一**：每条索引行约 50–100 token，完整记录约 500–1,000 token。过滤决定的是抓取多少条记录，而不是每条有多大；总开销还包括 timeline 与所选详情的消耗。
 
 ## 架构演进
 
@@ -370,7 +372,7 @@ Total: 2,500-5,000 tokens (50-75% savings)
 - 无重叠操作
 - schema 简单（`additionalProperties: true`）
 - 工作流模式清晰
-- token 节省约 10 倍
+- 索引行约 50–100 token，约为 500–1,000 token 完整记录的十分之一（这是大小比例，并非实测节省）
 
 **代码量**：mcp-server.ts 约 312 行（缩减 88%）
 
@@ -456,7 +458,7 @@ function escapeFTS5Query(query: string): string {
 **三层 MCP**：
 
 - 只抓取真正需要的内容
-- token 节省约 10 倍
+- 索引行约 50–100 token，约为 500–1,000 token 完整记录的十分之一（这是大小比例，并非实测节省）
 - 100% 相关（由 Claude 决定抓什么）
 
 ### 对比此前的 MCP 实现（v5.x）

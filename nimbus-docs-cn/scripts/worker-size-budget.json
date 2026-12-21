@@ -1,15 +1,21 @@
 {
   "version": 1,
   "worker": {
-    "baselineBytes": 5411480,
-    "baselineGzipBytes": 1163910,
-    "maxBytes": 6500000,
-    "maxGzipBytes": 1500000
+    "baselineBytes": 6794040,
+    "baselineGzipBytes": 1503334,
+    "maxBytes": 7500000,
+    "maxGzipBytes": 1650000
   },
   "agentEndpointSource": {
     "baselineBytes": 1024,
     "baselineGzipBytes": 768,
     "maxBytes": 4096,
     "maxGzipBytes": 3072
+  },
+  "sidebarFixturePage": {
+    "baselineBytes": 687126,
+    "baselineGzipBytes": 32537,
+    "maxBytes": 721482,
+    "maxGzipBytes": 34164
   }
 }

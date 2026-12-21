@@ -1,0 +1,24 @@
+---
+title: 可靠性监控
+description: 在生产流量中发现并理解 OpenUI 的生成与渲染错误。
+---
+
+可靠性监控（Reliability Monitoring）会展示生成的界面有多频繁地失败、哪些错误反复出现，以及每次失败对应的生成内容，并提供修复建议。你可以用它来判断哪些组件、提示词规则或模型选择需要改进。
+
+![OpenUI 可靠性监控仪表盘](/images/observability/reliability-dashboard.png)
+
+## 启用监控
+
+如何接入取决于你如何生成 OpenUI Lang：
+
+| 生成路径                                              | 配置方式                                                                                               |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| [Gateway](/docs/gateway) 或 [Autofix](/docs/autofix)  | 经由这些服务进行的生成和请求会自动启用监控。                                                           |
+| 不使用 Autofix 的自有推理                             | 安装[可观测性 SDK](/docs/reliability/installation)，由你的应用上报错误。                               |
+
+## 排查失败
+
+打开[可靠性仪表盘](https://console.thesys.dev/reliability)查看错误，并检查每次出现错误时对应的生成内容。
+
+- [仪表盘指南](/docs/reliability/dashboard)解释了各个视图和错误详情。
+- [提升可靠性](/docs/reliability/optimizing)展示了如何把反复出现的失败转化为对组件、提示词和模型选择的改进。

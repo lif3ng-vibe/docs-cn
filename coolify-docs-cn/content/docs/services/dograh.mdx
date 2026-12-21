@@ -1,0 +1,69 @@
+---
+title: "Dograh"
+description: "开源语音 AI 平台，Vapi 与 Retell 的替代方案。"
+category: "AI"
+icon: "/docs-cn/coolify/images/services/dograh-logo.png"
+---
+
+# Dograh
+
+<ZoomImage src="/docs-cn/coolify/images/services/dograh-logo.png" alt="Dograh 徽标" />
+
+## 什么是 Dograh？
+
+Dograh 是一个开源、可自托管（self-hostable）的语音 AI 平台。你可以将其用作 Vapi、Retell 等托管平台的替代方案。
+
+借助 Dograh，你可以在可视化工作流构建器（visual workflow builder）中构建语音代理（voice agent）。这些代理可以通过电话集成拨打和接听电话，可以通过 WebRTC 接听网络通话，还可以通过 MCP 使用工具。
+
+## 组件
+
+Coolify 模板会启动以下容器：
+
+- **ui**：Dograh 仪表盘（端口 3010）。
+- **api**：Dograh 后端（端口 8000）。电话服务提供商会向此 URL 发送 webhook。
+- **postgres**：带 pgvector 的 PostgreSQL。
+- **redis**：用于队列和缓存的 Redis。
+- **minio**：用于存储通话录音的对象存储。浏览器从此 URL 加载录音。
+- **coturn**：用于 NAT 后 WebRTC 通话的 STUN/TURN 服务器。
+
+## 部署前
+
+### 设置公网 IP 地址
+
+将 `TURN_EXTERNAL_IP` 设置为服务器的公网 IPv4 地址。缺少此值时部署将无法启动。coturn 会将此地址发送给 WebRTC 客户端。如果该值不正确，网络通话将无法连接。
+
+### 开放防火墙端口
+
+coturn 在主机上使用固定端口。请在服务器防火墙以及云服务商的防火墙中开放以下端口：
+
+| 端口 | 协议 | 用途 |
+| :--- | :--- | :--- |
+| 3478 | TCP 和 UDP | STUN/TURN |
+| 5349 | TCP 和 UDP | TLS 上的 TURN |
+| 49152-49200 | UDP | 媒体中继 |
+
+<Callout type="warning">
+由于 coturn 端口是固定的，每台服务器上只能运行一个 Dograh 服务。
+</Callout>
+
+### 域名
+
+模板为 **ui**、**api** 和 **minio** 服务分配了域名。这三者都必须可以从互联网访问：
+
+- 用户打开 **ui** 域名。
+- 电话服务提供商调用 **api** 域名。
+- 浏览器从 **minio** 域名加载通话录音。
+
+## 部署后
+
+1. 打开 **ui** 域名。
+2. 创建一个账户。
+3. 若要阻止其他人注册，请将 `ENABLE_SIGNUP` 设置为 `false` 并重新部署。
+
+Dograh 默认发送匿名使用数据。若要关闭此功能，请将 `ENABLE_TELEMETRY` 设置为 `false` 并重新部署。
+
+## 相关链接
+
+- [官方网站](https://www.dograh.com?utm_source=coolify.io)
+- [文档](https://docs.dograh.com?utm_source=coolify.io)
+- [GitHub](https://github.com/dograh-hq/dograh?utm_source=coolify.io)

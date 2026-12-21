@@ -59,6 +59,15 @@ php artisan schedule:run
 </Step>
 <Step>
 
+### 选择命令的运行方式
+
+保持 **Run in a shell** 开启，命令将通过 `sh -c` 执行，此时可以使用变量、管道和重定向。
+
+当容器没有 shell（例如 distroless 或 scratch 镜像）时，请将其关闭。此时 Coolify 会把命令拆分为参数直接运行，不具备 shell 特性。包含空格的参数请用引号括起来。
+
+</Step>
+<Step>
+
 ### 设置执行频率
 
 输入五字段 cron 表达式（如 `0 0 * * *`），或命名调度（如 `daily`）。
@@ -120,6 +129,11 @@ php artisan schedule:run
 <Accordion title="任务提示存在多个容器">
 
 打开任务，将 **Container** 设置为应当执行该命令的应用容器或服务组件。
+
+</Accordion>
+<Accordion title="任务失败，提示找不到 sh">
+
+容器没有 shell，例如 distroless 或 scratch 镜像。打开任务，关闭 **Run in a shell**，保存更改，然后再次点击 **Execute now**。
 
 </Accordion>
 <Accordion title="任务提示没有正在运行的容器">

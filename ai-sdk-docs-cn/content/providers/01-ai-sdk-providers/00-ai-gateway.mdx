@@ -88,7 +88,9 @@ const gateway = createGateway({
 
   为 API 调用使用不同的 URL 前缀。默认前缀为 `https://ai-gateway.vercel.sh/v4/ai`。
 
-- **apiKey** _string_
+- **apiKey** _string | PromiseLike&lt;string&gt; | (() =&gt; string | PromiseLike&lt;string&gt;)_
+
+  传入一个回调，在每个请求之前解析 API key。回调可以返回字符串或 promise；token 的缓存与续期由调用方负责。回调或 promise 会选择 API key 身份验证，且必须解析为非空字符串；查找失败不会切换身份验证方式。
 
   通过 `Authorization` 请求头发送的 API key 或 Vercel 访问令牌。默认取 `AI_GATEWAY_API_KEY` 环境变量。支持 AI Gateway API key、Vercel 个人访问令牌和 Vercel 应用访问令牌。
 
@@ -129,6 +131,8 @@ const gateway = createGateway({
   apiKey: 'your_api_key_here',
 });
 ```
+
+你也可以创建一个可选的 Token Pass 专属 API key，将请求限制为 [Vercel Token Pass](#vercel-token-pass) 精选模型，且不会回退到 AI Gateway 额度。
 
 ### 模型请求的 Vercel 访问令牌身份验证
 
@@ -185,6 +189,44 @@ const gateway = createGateway({
 
 更多信息请参阅 [BYOK 文档](https://vercel.com/docs/ai-gateway/byok)。
 
+## Vercel Token Pass
+
+[Vercel Token Pass](https://vercel.com/docs/ai-gateway/token-pass) 是面向 Vercel Pro 团队的月度订阅，为通过 AI Gateway 提供的精选开放权重模型提供每月额度，并带有零数据保留（zero data retention，ZDR）承诺，不会将提示词用于训练。
+
+Token Pass 可与任何 AI Gateway 凭证（`AI_GATEWAY_API_KEY`、Vercel OIDC 令牌或 Vercel 访问令牌）自动配合使用。只要你的团队还有 Token Pass 额度，AI Gateway 就会自动优先使用 `token-pass` 提供商来服务精选模型，无需更改任何代码：
+
+```ts
+import { generateText } from 'ai';
+
+const { text } = await generateText({
+  model: 'zai/glm-5.3',
+  prompt: 'Explain how zero data retention works.',
+});
+```
+
+- **标准凭证**（API key、OIDC 或 Vercel 访问令牌）：精选模型请求会先从你的 Token Pass 余额中扣减；当 Token Pass 额度用尽或 Token Pass 提供商返回错误时，会自动回退到你的 AI Gateway 额度。
+- **Token Pass 专属 API key**：创建一个可选的专属 key，勾选 **Restrict to Token Pass only**（或使用 `vercel ai-gateway api-keys create --token-pass`），即可将用量严格限制在 Token Pass 余额内。对非精选模型的请求、排除 `token-pass` 的请求，以及在额度用尽之后发起的请求都会返回 HTTP `403`，且不会回退到 AI Gateway 额度。
+- **路由覆盖**：使用标准凭证时，设置 `providerOptions.gateway.order` 或 `providerOptions.gateway.only`（不含 `'token-pass'`）会路由到指定的提供商，并改为计费到你的 AI Gateway 额度：
+
+```ts
+import type { GatewayProviderOptions } from '@ai-sdk/gateway';
+import { generateText } from 'ai';
+
+const { text } = await generateText({
+  model: 'zai/glm-5.3',
+  prompt: 'Reply with one short sentence.',
+  providerOptions: {
+    gateway: {
+      only: ['zai'], // Bypasses Token Pass and bills AI Gateway credits
+    } satisfies GatewayProviderOptions,
+  },
+});
+```
+
+- **数据处理**：Token Pass 请求带有零数据保留承诺，且不会基于提示词进行训练，因此在启用 `zeroDataRetention` 或 `disallowPromptTraining` 时仍然符合条件。
+
+当前的精选模型、定价和计费详情请参阅 [Vercel Token Pass 文档](https://vercel.com/docs/ai-gateway/token-pass)和[模型与路由指南](https://vercel.com/docs/ai-gateway/token-pass/models-and-routing)。
+
 ## 语言模型
 
 你可以使用提供商实例创建语言模型。第一个参数是 `creator/model-name` 格式的模型 ID：
@@ -204,6 +246,31 @@ AI Gateway 语言模型也可用于 `streamText` 函数，并支持通过 [`Outp
 [`StreamProviderError`](/docs/reference/ai-sdk-errors/ai-stream-provider-error)。
 使用其 `type`、`code`、`statusCode` 和 `isRetryable` 元数据对失败进行分类，
 而无需检查 Gateway 序列化的错误负载。
+
+## 图像模型
+
+AI Gateway 通过 `generateImage` 支持图像生成。为了在接收大图时降低峰值内存占用，可以选择启用流式 base64 解码：
+
+```ts
+import { generateImage } from 'ai';
+import type { GatewayProviderOptions } from '@ai-sdk/gateway';
+
+const { image } = await generateImage({
+  model: 'bfl/flux-kontext-pro',
+  prompt: 'A mountain lake at sunrise',
+  providerOptions: {
+    gateway: {
+      experimental_streamingImageDecoding: true,
+    } satisfies GatewayProviderOptions,
+  },
+});
+
+console.log(image.uint8Array.byteLength);
+```
+
+该选项默认为 `false`，会在提供商结果中保留 base64 字符串。启用后，不小于 64 KiB 的规范 base64 图像会在响应到达时解码。模型以 `Uint8Array` 形式返回这些图像；如果某个响应混合了提取出的字节与较小的图像，该结果中的所有图像都会变为字节。无法提取的图像会保留常规解码路径。
+
+这个实验性选项会改变图像模型中间件在 `result.images` 中看到的内容。`GeneratedFile` 仍然同时提供 `uint8Array` 和 `base64`，但读取 `base64` 可能需要重新编码。校验错误会为已提取的数据包含简短的占位符。该选项由客户端处理，不会发送给 Gateway 服务。
 
 ## 批处理
 
@@ -445,7 +512,92 @@ console.log(ranking);
 
 重排序模型可用于改进检索增强生成（RAG）管线中的搜索结果：在初始检索步骤之后对候选文档重新打分。
 
+## 提取模型
+
+<Note type="warning">
+  提取（extraction）为实验性功能，API 可能在补丁版本中变更。
+</Note>
+
+你可以使用提供商实例上的 `extractionModel` 方法创建提取模型，并将其与 [`experimental_extract`](/docs/ai-sdk-core/extractions) 搭配使用：
+
+```ts
+import { gateway } from '@ai-sdk/gateway';
+import { experimental_extract } from 'ai';
+
+const { answers } = await experimental_extract({
+  model: gateway.extractionModel('scaledown/extract-1'),
+  state: 'Invoice INV-2041 from Acme Corp. Contacts: Ana, Bo.',
+  fields: {
+    invoiceNumber: { type: 'text', instructions: 'The invoice number' },
+    contacts: { type: 'list', items: 'text', instructions: 'Contact names' },
+  },
+});
+
+console.log(answers.invoiceNumber.value); // 'INV-2041'
+console.log(answers.contacts.value); // ['Ana', 'Bo']
+```
+
+- **语言模型**：`gateway.extractionModel()` 也接受支持结构化输出的语言模型 ID（例如 `'openai/gpt-6-luna'`），既可以直接传入，也可以放在 `providerOptions.gateway.models` 中。语言模型支持全部七种字段类型（当模型支持视觉或文件输入时，还支持图像和 PDF 输入），并且只返回 `value`，不含 `pNull`、`confidence`、`guess` 或 `source`。
+- **字段类型**：支持哪些字段类型取决于模型。模型无法提取的字段会在请求到达 gateway 之后抛出 `Experimental_ExtractionUnsupportedFieldTypeError`，并携带 `fieldId` 和 `fieldType`。
+- **文件**：内联发送文件状态，可按字节或 base64 给出。以 URL 形式提供的文件会在你传入 `experimental_download` 时由 `experimental_extract` 下载。文件引用会原样发给 gateway，而 gateway 目前会拒绝它们，因此这类请求会在发出后失败。
+- **提供商选项**：[网关提供商选项](#网关提供商选项)（例如 `user`、`tags` 和 `models`）放在 `providerOptions.gateway` 下。
+
+## 流式语音模型
+
+<Note type="warning">
+  流式语音为实验性功能，API 可能在补丁版本中变更。
+</Note>
+
+支持流式的语音模型可以与 `experimental_streamSpeech` 搭配使用。gateway 提供商通过 WebSocket 连接到 AI Gateway，在文本增量到达时逐个转发，并将音频块流式传回。Gateway 的 WebSocket 身份验证由子协议承载，因此不需要支持自定义请求头的 WebSocket 实现。
+
+流式语音只能用于 [AI Gateway 模型目录](https://vercel.com/ai-gateway/models)中列为支持流式语音的模型。下文的模型 ID 仅为示意；请查阅目录确认当前可用性。
+
+```ts
+import { experimental_streamSpeech as streamSpeech } from 'ai';
+
+const result = streamSpeech({
+  model: 'elevenlabs/eleven-flash-v2.5',
+  text: textStream, // a string, or an array or stream of strings and/or text parts
+  outputFormat: { type: 'audio/pcm', rate: 24000 },
+});
+
+for await (const chunk of result.audioStream) {
+  // Uint8Array audio bytes
+}
+
+console.log(await result.usage); // { inputCharacters: ... }
+```
+
+### 浏览器中的流式语音
+
+要在浏览器代码中进行流式语音合成而不暴露你的 Gateway 凭证，可以在你的服务器上用 `gateway.experimental_speech.getToken()` 铸造一个短效客户端密钥（client secret），并将该令牌传给浏览器。该令牌绑定到流式语音这一用途以及所请求的模型。
+
+```ts
+// Server
+import { gateway } from '@ai-sdk/gateway';
+
+const { token } = await gateway.experimental_speech.getToken({
+  model: 'elevenlabs/eleven-flash-v2.5',
+  expiresAfterSeconds: 60,
+});
+```
+
+```ts
+// Browser
+import { createGateway } from '@ai-sdk/gateway';
+import { experimental_streamSpeech as streamSpeech } from 'ai';
+
+const gateway = createGateway({ apiKey: token });
+
+const result = streamSpeech({
+  model: gateway.experimental_speech('elevenlabs/eleven-flash-v2.5'),
+  text: textStream,
+});
+```
+
 ## 实时模型
+
+对于可信的[服务器持有的连接](/docs/ai-sdk-core/realtime#服务器自有连接)，`getServerWebSocketConfig()` 会复用 Gateway 的 HTTP 身份验证、协议、团队和自定义请求头。仅支持会话意图（conversation intent）。identity codec 仅在 Gateway 路由在其事件中包含归一化用量时才透传该用量；连接设置中的凭证仍保留在你的服务器上。
 
 <Note type="warning">
   实时支持为实验性功能，API 可能在补丁版本中变更。
@@ -500,6 +652,58 @@ export default function RealtimePage() {
 
 <Note>
   Gateway 的 WebSocket 路由通过带版本的 `Sec-WebSocket-Protocol` 子协议传输短效身份验证令牌，并通过 `?ai-model-id=` 查询参数传输模型 ID——也就是 HTTP 路由所用的 `Authorization` 和 `ai-model-id` 请求头的 WebSocket 传输形式。子协议值必须符合 WebSocket token 语法，且完整的 `Sec-WebSocket-Protocol` 请求头应保持紧凑（在 8 KiB 安全请求头预算之内）。
+</Note>
+
+### Live 模型
+
+诸如 `openai/gpt-live-1.1` 之类的 Live 模型会维持一段连续的对话：`session-start` 事件开启会话，PCM16 音频双向流式传输，`session-close` 以最终用量结束会话。对于已知的 Live 模型 ID，`gateway.experimental_realtime()` 会返回 Live 模型。它会连接 Gateway 的 Live 路由，并使用归一化的 Live 协议。对于 SDK 尚不认识的 Live 模型 ID，可传入 `{ api: 'live' }`；传入 `{ api: 'realtime' }` 则强制使用 realtime 路由。
+
+```ts
+import { gateway } from '@ai-sdk/gateway';
+
+const live = gateway.experimental_realtime('openai/gpt-live-1.1');
+const newerLive = gateway.experimental_realtime('openai/gpt-live-2', {
+  api: 'live',
+});
+```
+
+对于 Live 模型，`getToken()` 会铸造一个绑定到 Live 路由的客户端密钥，浏览器因此可以直接连接 Gateway：
+
+```ts filename='app/api/live/setup/route.ts'
+import { gateway } from '@ai-sdk/gateway';
+
+export async function POST() {
+  const token = await gateway.experimental_realtime.getToken({
+    model: 'openai/gpt-live-1.1',
+  });
+
+  return Response.json(token);
+}
+```
+
+```tsx filename='app/live/page.tsx'
+'use client';
+
+import { gateway } from '@ai-sdk/gateway';
+import { experimental_useRealtime } from '@ai-sdk/react';
+
+const model = gateway.experimental_realtime('openai/gpt-live-1.1');
+
+export default function LivePage() {
+  const live = experimental_useRealtime({
+    model,
+    api: { token: '/api/live/setup' },
+    sessionConfig: { instructions: 'Keep replies brief.' },
+  });
+
+  // live.connect(), live.close(), live.session?.usage, ...
+}
+```
+
+Live 会话接受 `instructions`、`voice`、`inputAudioFormat`、`outputAudioFormat` 和 `providerOptions`（`gateway`，以及带 `delegation`、`input`、`store` 和 `voice` 的 `openai`）。音频为 16000 或 24000 Hz 的 `audio/pcm`，两个方向使用相同格式。Live 使用客户端委托（client delegation）：你的应用程序通过 `context-append` 提交上下文，而不是基于回合的工具循环，并且 `sendTextMessage()` 和 `addToolOutput()` 不可用。Live 模型 ID 必须完整限定（`creator/model-name`）。
+
+<Note>
+  通过 Gateway 提供商使用 Live 仅支持 WebSocket。需要 WebRTC 时，请直接使用 `@ai-sdk/openai`。不支持 Responses 委托。
 </Note>
 
 ### 提供商选项
@@ -588,6 +792,10 @@ console.log(`Team total used: ${credits.total_used} credits`);
 - **balance** _number_ - 团队当前可用的额度余额
 - **total_used** _number_ - 团队已消耗的额度总量
 
+<Note>
+  `getCredits()` 报告的是你的标准 AI Gateway 额度余额。[Vercel Token Pass](#vercel-token-pass) 使用单独的月度余额，可在 Vercel 控制台中追踪。
+</Note>
+
 ## 生成记录查询
 
 按 ID 查询某次生成的详细信息，包括成本、token 用量、延迟和提供商详情。生成 ID 可从 `generateText` 和 `streamText` 响应的 `providerMetadata.gateway.generationId` 获取。
@@ -675,6 +883,9 @@ await generateText({
 
 - **id** _string_ - 生成 ID
 - **totalCost** _number_ - 总成本（美元）
+- **marketCost** _number (optional)_ - 市场成本（美元），不含附加费
+- **surchargeCost** _number (optional)_ - 已应用的附加费总额（美元）
+- **gatewayCost** _number (optional)_ - 实际扣减的总金额（美元）
 - **upstreamInferenceCost** _number_ - 上游推理成本（美元）（BYOK 场景相关）
 - **usage** _number_ - 用量成本（美元）（与 totalCost 相同）
 - **createdAt** _string_ - 生成创建时间的 ISO 8601 时间戳
@@ -691,6 +902,8 @@ await generateText({
 - **cachedTokens** _number_ - 使用的缓存 token 数（如适用）
 - **cacheCreationTokens** _number_ - 缓存创建输入 token 数
 - **billableWebSearchCalls** _number_ - 可计费的网页搜索调用次数
+
+这些可选的成本明细字段包含 AI Gateway 报告的值。API 响应中缺失或为 `null` 的字段不会出现在结果中，因此不可用的成本与报告为 0 的成本保持区分。SDK 不会根据其他成本计算这些字段。
 
 ## 示例
 
@@ -1106,7 +1319,7 @@ console.log('Tool calls:', JSON.stringify(result.toolCalls, null, 2));
 console.log('Tool results:', JSON.stringify(result.toolResults, null, 2));
 ```
 
-配置搜索的力度、来源选择和本地化默认值。这些默认值会覆盖模型在工具调用中包含的值：
+配置搜索的力度、来源选择和本地化默认值。这些默认值会覆盖模型在工具调用中包含的值。`variableCost`、`maxVariableCostUsd` 和 `extraBody` 仅为开发者可用：模型看不到也无法设置它们。
 
 ```ts
 import { gateway, generateText } from 'ai';
@@ -1161,6 +1374,43 @@ Tako 搜索工具支持以下可选配置项：
 - **timezone** _string_ - IANA 时区，例如 `'America/New_York'`。
 - **outputSettings** _object_ - 卡片渲染控制。`forceRefresh` 仅在 `'instant'` 力度下可用。
 - **includeRelated** _number_ - 包含的相关搜索建议数量（1-20）。
+- **variableCost** _boolean_ - 从按单位计价的来源（例如网页流量和 SEO）获取数据。每张此类卡片都会产生一笔费用，每次调用的总额由 `maxVariableCostUsd` 封顶。默认为 `true`。设为 `false` 可选择退出；此时这些卡片会以占位符形式返回。只有包含数据索引的搜索（设置了 `sources.data`，或省略了 `sources`）才会返回这些卡片。
+- **maxVariableCostUsd** _number | null_ - 单次搜索调用可被收取的可变成本上限（美元）。
+  - 默认为 `0.25`，设为 `null` 则取消上限。
+  - Tako 按排名顺序检查每张卡片的最大费用（`content.export_pricing.variable_cost_max_usd`）。放不下的卡片会以 `reason: 'over_cap'` 的占位符返回，即使其实际费用本可以放得下。
+  - `0` 只返回其费用已被基础价格覆盖的卡片。
+  - 不能与 `variableCost: false` 组合使用。
+- **extraBody** _Record&lt;string, unknown&gt;_ - 额外的 Tako 请求字段，snake_case 形式，最后深度合并进请求体。对象合并，标量和数组替换。用于该工具尚未建模的 Tako 参数。其限制：
+  - 不能设置工具已建模的字段，包括 `sources.data` 的可变成本字段。gateway 会返回 `invalid_input`。
+  - Tako 拒绝未知键，因此拼写错误会以 `api_error` 返回。
+  - 序列化后最多 16,384 个字符。
+
+当 Tako 扣留某张卡片的数据时，它会返回一张占位卡片。占位卡片保留标题和描述，但不携带数据。`placeholder.withheld_source` 标明来源，`placeholder.reason` 为 `'not_served'`（可变成本已关闭，或该账户未开通该来源）或 `'over_cap'`。`usage.variable_cost.cost_usd` 报告本次调用的可变成本费用：
+
+```ts
+import { gateway, generateText } from 'ai';
+
+const result = await generateText({
+  model: 'openai/gpt-5.4-nano',
+  prompt: 'How much monthly web traffic does vercel.com get?',
+  tools: {
+    tako_search: gateway.tools.takoSearch({
+      sources: { data: {}, web: {} },
+      maxVariableCostUsd: 0.1,
+    }),
+  },
+});
+
+for (const toolResult of result.toolResults) {
+  if (toolResult.dynamic || 'error' in toolResult.output) continue;
+  for (const card of toolResult.output.cards ?? []) {
+    if (card.placeholder) {
+      const reason = card.placeholder.reason ?? 'not_served';
+      console.log(`Withheld (${reason}):`, card.title);
+    }
+  }
+}
+```
 
 要精确匹配实体，请在查询中给短语加引号，并可选附加标签：`"Tesla":PRODUCT price`。Tako 在搜索前会把带引号的短语视为一个实体。
 
@@ -1192,9 +1442,131 @@ for await (const part of result.stream) {
 }
 ```
 
+#### Tako Contents
+
+Tako Contents 工具使用 [Tako 的 Contents API](https://docs.tako.com/documentation/integrating-tako/contents/overview) 获取某条 Tako 结果背后的数据。传入一张卡片的 `webpage_url` 可获取该卡片的行数据，传入某条网页结果的 `url` 可获取该页面提取出的文本。该工具由 AI Gateway 执行。请与 Tako 搜索搭配使用，让模型可以先搜索、再获取它需要的结果：
+
+```ts
+import { gateway, generateText, isStepCount } from 'ai';
+
+const result = await generateText({
+  model: 'openai/gpt-5.4-nano',
+  prompt:
+    'Find a Tako card for Nvidia quarterly revenue, fetch its rows, and report the largest quarter-over-quarter increase.',
+  tools: {
+    tako_search: gateway.tools.takoSearch(),
+    tako_contents: gateway.tools.takoContents(),
+  },
+  stopWhen: isStepCount(5),
+});
+
+console.log(result.text);
+```
+
+内容默认内联返回；对于由模型请求的内联导出，AI Gateway 将其限制在 2,000 行。较长的卡片导出可能会填满模型的上下文。若要让这些数据不进入上下文，可设置 `mode: 'url'`。此时每个内容项都会在 `url` 中携带一个签名下载链接，由你的应用程序保存该文件：
+
+```ts
+import { writeFile } from 'node:fs/promises';
+import { gateway, generateText, isStepCount } from 'ai';
+import { guardedFetch } from 'guarded-fetch';
+
+const result = await generateText({
+  model: 'openai/gpt-5.4-nano',
+  prompt:
+    'Find a Tako card for US monthly unemployment since 1990 and export its data.',
+  tools: {
+    tako_search: gateway.tools.takoSearch(),
+    tako_contents: gateway.tools.takoContents({
+      mode: 'url',
+      contentFormat: 'csv',
+      maxRows: 10_000,
+      maxCostUsd: 0.5,
+    }),
+  },
+  stopWhen: isStepCount(3),
+});
+
+for (const toolResult of result.steps.flatMap(step => step.toolResults)) {
+  if (toolResult.dynamic || toolResult.toolName !== 'tako_contents') continue;
+  if ('error' in toolResult.output) continue;
+
+  for (const item of toolResult.output.contents ?? []) {
+    if (item.delivery !== 'url' || !item.url) continue;
+    const response = await guardedFetch(item.url, { httpsOnly: true });
+    if (!response.ok) throw new Error(`Download failed: ${response.status}`);
+    await writeFile('unemployment.csv', await response.text());
+  }
+}
+```
+
+下载链接来自工具结果，因此获取该链接的服务器应将其视为不可信输入。`guardedFetch` 会阻止私有网络地址并检查每一次重定向；参见[安全 URL 抓取](/docs/advanced/secure-url-fetching)。
+
+卡片导出按卡片的 `content.export_pricing` 计费：一个基价加上每导出 1,000 行的费率。揭示高级单元格（premium cells）的费用更高，并且设置了 `export_pricing.variable_cost_max_usd` 的卡片还可能产生最高不超过该金额的可变成本费用。设置 `quote_only` 可在请求导出之前免费获取其报价。费率参见 [Tako 的 Contents 定价](https://docs.tako.com/documentation/integrating-tako/contents/pricing)。
+
+Tako Contents 工具支持以下可选配置项。它们会覆盖模型在工具调用中包含的值。`premium`、`maxCostUsd` 和 `extraBody` 仅为开发者可用：模型看不到也无法设置它们。
+
+- **mode** _'inline' | 'url'_ - 交付模式。默认的 `'inline'` 在工具结果中返回内容。`'url'` 返回一个几分钟内过期的签名下载链接。不带 `maxRows` 的 `'url'` 导出会导出并计费整张卡片，最多 100,000 行。
+- **contentFormat** _'csv' | 'json_compact' | 'json_records' | 'card_json'_ - 卡片数据的序列化格式。`'card_json'` 返回卡片自身的结构，并非每种卡片类型都支持。网页始终返回文本。
+- **maxRows** _number_ - 每次卡片导出的行数上限。带日期列的卡片会保留最新的行。每导出 1,000 行会产生数据附加费，因此较低的值成本更低。2,000 行的内联上限只适用于模型设置的值，不适用于此处。网页会忽略它。
+- **maxChars** _number_ - 网页完整提取文本的字符上限。省略则返回整页。它不适用于高亮（highlights），高亮使用 `highlights.max_characters`。Tako 卡片会忽略它。
+- **premium** _boolean_ - 揭示卡片的高级单元格并对其计费。
+  - 默认为 `false`。此时高级单元格被扣留：被扣留的单元格在 CSV 中显示为 `[premium: withheld]`，在 `'json_records'` 和 `'json_compact'` 中为 `null`。
+  - 内容项的 `redacted_cells` 将每个列名映射到已交付行中值为被扣留的零起点位置。在 `'json_records'` 和 `'json_compact'` 中，这是区分被扣留的 `null` 与空值的唯一方法。内联 `'json_compact'` 导出的 `dataset.redacted_cells` 保持为 `null`。
+  - `'card_json'` 遵循卡片自身的结构，因此被扣留的高级字段可能不出现在记录中，而是在该记录的 `withheld_fields` 中命名，而不是为 `null`。
+  - 存在时，`premium_rows` 会针对每个高级类别（premium class）统计已交付行中持有其值的去重公司或人员数量（无论已揭示还是被扣留）。使用 `premium: true` 时，每个类别在行费率之上单独计费：`premium_rows[class] * export_pricing.premium_row_cpm_usd[class] / 1000`。
+  - `'card_json'` 拒绝 `premium: true`，网页会忽略它。
+- **maxCostUsd** _number_ - 每次导出报价的上限（美元），范围为 0 到 1,000,000。
+  - 默认为 `1`。
+  - Tako 在运行导出前先报价，方式与 `quote_only` 相同。当报价超过上限时，调用会以 `invalid_input` 错误失败，且不收取任何费用。错误中可能包含报价金额。
+  - 它只适用于导出。`quote_only` 调用会忽略它，因此它可以对超过上限的导出定价。
+  - 报价是一个上限值，因此本可以放得下的调用也可能被拒绝。
+  - 高级导出和较大的 `'url'` 导出通常需要更高的上限。
+- **extraBody** _Record&lt;string, unknown&gt;_ - 额外的 Tako 请求字段，snake_case 形式，最后深度合并进请求体。它不能设置工具已建模的字段（gateway 会返回 `invalid_input`），且 Tako 拒绝未知键，因此拼写错误会以 `invalid_input` 错误返回。序列化后最多 16,384 个字符。
+
+模型还可以在每次调用中设置以下内容：
+
+- **offset** _number_ - 导出开始前要跳过的卡片行数。与 `max_rows` 配合使用可对长列表分页。带日期列的卡片、体育卡片以及 `card_json` 导出会拒绝大于 0 的 offset。
+- **highlights** _object_ - 只返回网页中回答 `highlights.query` 的段落，而非其全文。`highlights.max_characters` 限制这些段落的长度，默认为 4,000 字符；`maxChars` 对它们不适用。
+- **quote_only** _boolean_ - 只返回导出的价格，不获取内容，也不收费。内容项的 `delivery` 为 `'quote'`，其 `cost` 是价格而非实际扣费，其载荷和 `url` 字段为 `null`。
+
+每个工具结果包含一个 `request_id`、一个通常只含一个条目的可选 `contents` 数组，以及（当 Tako 有报告时）一个 `usage` 对象，其 `total_cost_usd` 是本次调用的费用。每个条目携带所请求的 `source_url`、一个 `delivery`（当前为 `'inline'`、`'url'` 或 `'quote'`；可能会新增取值），以及 Tako 搜索在卡片 `content` 中使用的内容字段。卡片数据还可以包含 `array` 列（其单元格为对象数组），`manifest` 条目会用 `premium_class` 标记高级列。
+
+工具失败（包括被 `maxCostUsd` 拒绝的调用）会以 `tool-error` 部分的形式出现在 `result.content`（`generateText`）或 `result.stream`（`streamText`）中。
+
+该工具可与 `generateText` 和 `streamText` 配合使用：
+
+```ts
+import { gateway, isStepCount, streamText } from 'ai';
+
+const result = streamText({
+  model: 'openai/gpt-5.4-nano',
+  prompt:
+    'Find recent reporting on US inflation, read the passages of the most relevant article that discuss the next Fed meeting, and summarize them.',
+  tools: {
+    tako_search: gateway.tools.takoSearch(),
+    tako_contents: gateway.tools.takoContents(),
+  },
+  stopWhen: isStepCount(5),
+});
+
+for await (const part of result.stream) {
+  switch (part.type) {
+    case 'text-delta':
+      process.stdout.write(part.text);
+      break;
+    case 'tool-result':
+      console.log('\nTool result:', JSON.stringify(part, null, 2));
+      break;
+    case 'tool-error':
+      console.log('\nTool error:', JSON.stringify(part, null, 2));
+      break;
+  }
+}
+```
+
 #### Parallel 搜索
 
-Parallel 搜索工具让模型能够使用 [Parallel AI 的 Search API](https://docs.parallel.ai/api-reference/search-beta/search) 搜索网页。该工具针对 LLM 消费优化，一次调用即可返回来自网页的相关摘录，从而取代多次关键词搜索。
+Parallel 搜索工具让模型能够使用 [Parallel AI 的 Search API](https://docs.parallel.ai/api-reference/search/search) 搜索网页。模型提供一个研究目标和若干关键词查询，该工具返回来自网页的相关摘录，针对 LLM 消费优化。
 
 ```ts
 import { gateway, generateText } from 'ai';
@@ -1222,7 +1594,8 @@ const result = await generateText({
   prompt: 'Find detailed information about TypeScript 5.0 features.',
   tools: {
     parallel_search: gateway.tools.parallelSearch({
-      mode: 'agentic',
+      mode: 'advanced',
+      location: 'us',
       maxResults: 5,
       sourcePolicy: {
         includeDomains: ['typescriptlang.org', 'github.com'],
@@ -1241,11 +1614,15 @@ console.log('Tool results:', JSON.stringify(result.toolResults, null, 2));
 
 Parallel 搜索工具支持以下可选配置项：
 
-- **mode** _'one-shot' | 'agentic'_
+- **mode** _'turbo' | 'fast' | 'basic' | 'advanced'_
 
-  面向不同用例的模式预设：
-  - `'one-shot'` - 摘录更长的全面结果，适用于单次响应回答（默认）
-  - `'agentic'` - 精简、节省 token 的结果，为多步智能体工作流优化
+  搜索模式。默认为 `'basic'`。定价参见 [AI Gateway 网页搜索文档](https://vercel.com/docs/ai-gateway/models-and-providers/web-search#using-parallel-search)。
+  - `'turbo'` - 延迟最低，摘录较短。仅支持英语和日语。
+  - `'fast'` - 低延迟，摘录较短。
+  - `'basic'` - 延迟与摘录深度均衡（默认）。
+  - `'advanced'` - 检索最彻底，延迟更高。
+
+  `'one-shot'` 和 `'agentic'` 已弃用但仍被接受：`'one-shot'` 按 `'basic'` 运行，`'agentic'` 按 `'advanced'` 运行。
 
 - **maxResults** _number_
 
@@ -1254,20 +1631,34 @@ Parallel 搜索工具支持以下可选配置项：
 - **sourcePolicy** _object_
 
   控制包含/排除哪些域名的来源策略：
-  - `includeDomains` - 包含在搜索结果中的域名列表
-  - `excludeDomains` - 从搜索结果中排除的域名列表
-  - `afterDate` - 只包含在此日期之后发布的结果（ISO 8601 格式）
+  - `includeDomains` - 要包含的域名或域名/路径前缀，例如 `'wikipedia.org'` 或 `'docs.python.org/3'`。设置后 `excludeDomains` 会被忽略。
+  - `excludeDomains` - 要排除的域名或域名/路径前缀
+  - `afterDate` - 只包含在此日期（`YYYY-MM-DD`）当日或之后发布的结果
+
+  包含和排除列表合计最多可容纳 200 个条目。
+
+- **maxCharsTotal** _number_
+
+  所有结果摘录的最大总字符数。
 
 - **excerpts** _object_
 
   控制结果长度的摘录配置：
   - `maxCharsPerResult` - 每条结果的最大字符数
-  - `maxCharsTotal` - 所有结果的最大总字符数
+  - `maxCharsTotal` - 已弃用；请使用顶层的 `maxCharsTotal`
 
 - **fetchPolicy** _object_
 
   控制内容新鲜度的抓取策略：
-  - `maxAgeSeconds` - 缓存内容的最大时长（秒）（设为 0 表示始终获取最新）
+  - `maxAgeSeconds` - 缓存内容的最大时长（秒），超过该时长后才会尝试实时抓取。最小值为 600；更低的值会被提升到 600。
+  - `timeoutSeconds` - 实时抓取的超时时间（秒）。gateway 会为其设置上限，以保持在其自身的工具超时范围内。
+  - `disableCacheFallback` - 实时抓取失败时返回错误，而不是返回较旧的缓存内容。默认为 `false`。
+
+- **location** _string_
+
+  用于本地化结果的 ISO 3166-1 alpha-2 国家代码，例如 `'us'`。无效的代码会被忽略并给出警告。
+
+每个工具结果包含一个 `search_id` 和一个 `results` 数组（按相关度递减排序），并可能包含一个 `session_id`。每条结果都有一个 `url`、一个 `title`（两者均可能为 `null`）以及 `excerpts`（markdown 字符串数组）。结果还可能包含 `warnings`，例如无效的 `location` 被忽略时。
 
 该工具可与 `generateText` 和 `streamText` 配合使用：
 
@@ -1296,6 +1687,86 @@ for await (const part of result.stream) {
   }
 }
 ```
+
+#### DeepSeek 搜索与抓取
+
+使用 `gateway.tools.deepseekSearch()` 搜索网页，使用 `gateway.tools.deepseekFetch()` 将页面检索为 Markdown。这两个工具从 AI Gateway 调用 DeepSeek 独立的 Search/Fetch API，可与任何提供商的支持工具调用的模型配合使用。它们与模型内置的网页搜索相互独立。无需额外的模型提供商包。
+
+```ts
+import { gateway, generateText } from 'ai';
+
+const result = await generateText({
+  model: 'openai/gpt-6-luna',
+  prompt: 'Search for DeepSeek API documentation and fetch a relevant page.',
+  tools: {
+    deepseek_search: gateway.tools.deepseekSearch({
+      count: 5,
+      needContent: true,
+    }),
+    deepseek_fetch: gateway.tools.deepseekFetch(),
+  },
+});
+
+console.log(result.text);
+console.log(result.toolResults);
+for (const part of result.content) {
+  if (part.type === 'tool-error') console.error('Tool error:', part.error);
+}
+```
+
+搜索工具支持以下可选配置项：
+
+- **query** _string_
+
+  固定搜索查询；否则由模型选择。查询包含 1–128 个 Unicode 字符，且不能全为空白字符。
+
+- **count** _number_
+
+  结果数量，1–50（默认：10）。
+
+- **needContent** _boolean_
+
+  包含可用的页面内容（默认：false）。
+
+- **oriQuestion** _string | null_
+
+  原始问题，1–128 个 Unicode 字符。`null` 表示未提供。
+
+- **localization** _string_
+
+  用于本地化结果的 IP 地址；仅为开发者配置。
+
+模型侧的输入使用 `query`、`count`、`need_content` 和 `ori_question`。查询支持搜索运算符，包括 `site:`、`-site:`、`lang:`、`after:`、`before:` 以及带引号的短语。搜索返回 `{ results }`，包含排好序的 URL、标题、摘要片段、总结、可选的页面内容，以及可为空的站点/日期元数据。空的 `results` 数组表示一次没有匹配项的成功搜索。
+
+抓取接受最长 8,192 个字符的 HTTP(S) `url`，不接受用户名或密码，并返回 `{ content, title? }`。内容为 Markdown。你可以用 `gateway.tools.deepseekFetch({ url: 'https://example.com' })` 固定 URL。抓取工具支持以下可选配置项：
+
+- **url** _string_
+
+  固定 HTTP(S) URL；否则由模型选择。
+
+工具失败会以 `tool-error` 部分的形式出现在 `result.content`（`generateText`）或 `result.stream`（`streamText`）中；在其中检查 `part.error` 即可，失败不会包含在 `result.toolResults` 中。
+
+这些工具也可与 `streamText` 配合使用：
+
+```ts
+import { gateway, streamText } from 'ai';
+
+const result = streamText({
+  model: 'openai/gpt-6-luna',
+  prompt: 'Search for DeepSeek API documentation and fetch a relevant page.',
+  tools: {
+    deepseek_search: gateway.tools.deepseekSearch(),
+    deepseek_fetch: gateway.tools.deepseekFetch(),
+  },
+});
+
+for await (const part of result.stream) {
+  if (part.type === 'text-delta') process.stdout.write(part.text);
+  if (part.type === 'tool-error') console.error('Tool error:', part.error);
+}
+```
+
+底层 API 参见 [DeepSeek API 指南](https://api-docs.deepseek.com/guides/search/)。
 
 ### 自定义用量报告
 
@@ -1402,7 +1873,7 @@ AI Gateway 提供商接受用于控制路由行为和提供商特定配置的提
 
 ### 网关提供商选项
 
-你可以使用 `providerOptions` 中的 `gateway` 键控制 AI Gateway 如何路由请求：
+你可以使用 `providerOptions` 中的 `gateway` 键控制 AI Gateway 如何路由请求。在不设置任何路由选项时，AI Gateway 会根据近期的正常运行时间和延迟选择提供商，并回退到其他服务同一模型的提供商，因此大多数应用程序无需设置它们。
 
 ```ts
 import type { GatewayProviderOptions } from '@ai-sdk/gateway';
@@ -1413,8 +1884,7 @@ const { text } = await generateText({
   prompt: 'Explain quantum computing',
   providerOptions: {
     gateway: {
-      order: ['vertex', 'anthropic'], // Try Vertex AI first, then Anthropic
-      only: ['vertex', 'anthropic'], // Only use these providers
+      order: ['vertex', 'anthropic'], // Try Vertex AI first, then Anthropic, then other providers
     } satisfies GatewayProviderOptions,
   },
 });
@@ -1432,7 +1902,11 @@ const { text } = await generateText({
 
   将路由限制为仅指定的提供商。设置后，gateway 绝不会路由到不在此列表中的提供商，即使它们本来可用。
 
+  由于未列出的提供商永远不会被尝试，当列出的提供商不可用时，请求会直接失败而不是回退。如果需求关乎数据处理或模型能力，可改用 `zeroDataRetention`、`disallowPromptTraining` 或 `has` 按该需求过滤，同时让所有符合条件的提供商保持可选。
+
   示例：`only: ['anthropic', 'vertex']` 只允许路由到 Anthropic 或 Vertex AI。
+
+  如果你的团队有剩余额度的有效 [Vercel Token Pass](#vercel-token-pass)，只要 `order` 或 `only` 未排除 `'token-pass'`，AI Gateway 就会自动为精选模型优先使用 `'token-pass'`。
 
 - **sort** _'cost' | 'ttft' | 'tps'_
 
@@ -1451,7 +1925,7 @@ const { text } = await generateText({
 
   按尝试顺序指定回退模型。字符串条目保持现有行为：当主模型失败或不可用时，gateway 会尝试它们。决策请求还可以在列表开头放一个条件式 `{ model, when }` 条目，用另一个模型重试一次成功但不确定的决策。只有第一个条目可以是条件式，且最多只允许一个条件式条目。如果主模型失败，gateway 也会按其现有的错误回退行为推进到条件式条目。非决策请求会拒绝条件式条目。
 
-  示例：`models: ['openai/gpt-5.4-nano', 'google/gemini-3.8-flash']` 会在主模型失败时按顺序尝试回退模型。
+  示例：`models: ['openai/gpt-5.4-nano', 'google/gemini-4-hydrogen']` 会在主模型失败时按顺序尝试回退模型。
 
   直接条件对 Choice 和 Score 问题使用 `{ question, confidenceBelow }`，对 Boolean 问题使用 `{ question, probabilityBetween: [minimum, maximum] }`。省略 `question` 则检查该类型的每个问题：`{ confidenceBelow: 0.6 }` 在任意 Choice 或 Score 答案低于 0.6 时匹配，而没有 Choice 或 Score 问题的请求永远不会匹配它。Boolean 概率是 P(true)，不是对所选布尔结果的置信度。边界为闭区间、有限、有序且在 `[0, 1]` 内。
 
@@ -1490,6 +1964,10 @@ const { text } = await generateText({
 - **disallowPromptTraining** _boolean_
 
   将路由限制为与 Vercel 就 AI Gateway 达成“不将提示词用于模型训练”协议的提供商。使用 BYOK 凭证时不应用此过滤器。如果 BYOK 凭证失败且请求回退到系统凭证，则只会使用不使用提示词数据训练的提供商。如果该模型没有禁止提示词训练的可用提供商，请求将失败。
+
+- **headquarters** _string[]_
+
+  将路由限制为母公司总部位于所列国家的提供商，国家以 ISO 3166-1 alpha-2 代码给出（例如 `['US', 'DE']`）。要改为排除国家，请给每个代码加 `!` 前缀，如 `['!US']`。列表不能混合允许和排除的国家。该过滤器同时适用于 BYOK 和系统凭证，因为它关乎提供商而非凭证。没有记录总部国家的提供商总是被排除。如果该模型没有任何提供商总部位于允许的国家，请求会失败。
 
 - **quotaEntityId** _string_
 
@@ -1540,7 +2018,7 @@ const { text } = await generateText({
   });
   ```
 
-你可以组合这些选项，对路由和追踪进行细粒度控制：
+你可以组合这些选项，对路由和追踪进行细粒度控制。例如，优先使用 Vertex AI 同时保留回退，并要求零数据保留：
 
 ```ts
 import type { GatewayProviderOptions } from '@ai-sdk/gateway';
@@ -1552,7 +2030,7 @@ const { text } = await generateText({
   providerOptions: {
     gateway: {
       order: ['vertex'], // Prefer Vertex AI
-      only: ['anthropic', 'vertex'], // Only allow these providers
+      zeroDataRetention: true, // Only route to providers with zero data retention agreements
     } satisfies GatewayProviderOptions,
   },
 });
@@ -1571,7 +2049,7 @@ const { text } = await generateText({
   prompt: 'Write a TypeScript haiku',
   providerOptions: {
     gateway: {
-      models: ['openai/gpt-5.4-nano', 'google/gemini-3.8-flash'], // Fallback models
+      models: ['openai/gpt-5.4-nano', 'google/gemini-4-hydrogen'], // Fallback models
     } satisfies GatewayProviderOptions,
   },
 });
@@ -1579,7 +2057,7 @@ const { text } = await generateText({
 // This will:
 // 1. Try openai/gpt-6-astra first
 // 2. If it fails, try openai/gpt-5.4-nano
-// 3. If that fails, try google/gemini-3.8-flash
+// 3. If that fails, try google/gemini-4-hydrogen
 // 4. Return the result from the first model that succeeds
 ```
 
@@ -1780,3 +2258,13 @@ AI Gateway 支持路由到 20 多家提供商。
 
 - [AI Gateway 提供商选项](https://vercel.com/docs/ai-gateway/provider-options#available-providers)：可用提供商概览
 - 各个 [AI SDK 提供商页面](/providers/ai-sdk-providers)：具体模型能力与特性
+
+## 从其他 AI 网关迁移
+
+如果你已经在使用其他 AI 网关，可以通过更新端点、凭证和模型 ID（改为 `creator/model-name` 格式），将受支持的模型调用迁移到 Vercel AI Gateway。你的应用程序可以留在当前宿主上，同时通过 Vercel AI Gateway 路由模型请求。
+
+以下指南提供了分步迁移说明，包括如何替换缓存、速率限制、支出上限和防护栏（guardrails）等提供商特有功能：
+
+- [从 Cloudflare AI Gateway 迁移到 Vercel AI Gateway](https://vercel.com/kb/guide/cloudflare-aig-to-vercel-aig)：替换 Cloudflare 的 base URL 和 `cf-aig-*` 请求头，将模型映射为 `creator/model-name` slug，并迁移响应缓存、速率限制和 Guardrails。
+- [从 Netlify AI Gateway 迁移到 Vercel AI Gateway](https://vercel.com/kb/guide/netlify-aig-to-vercel-aig)：替换 Netlify 运行时注入的提供商密钥和 base URL，将模型映射为 `creator/model-name` slug，并调整 Google Gen AI 调用和基于额度的速率限制。
+- [从 Neon AI Gateway 迁移到 Vercel AI Gateway](https://vercel.com/kb/guide/neon-aig-to-vercel-aig)：将 Neon 按分支限定的 base URL 和令牌替换为 Vercel AI Gateway 凭证，将短模型 ID 映射为 `creator/model-name` slug，并替换原生 Gemini 端点、速率限制和每日支出上限。

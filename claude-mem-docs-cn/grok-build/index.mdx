@@ -1,0 +1,99 @@
+---
+title: "Grok Build 集成"
+description: "用召回的记忆启动 Grok Build 会话：捕获经由 Claude 插件，上下文经由项目规则文件"
+---
+
+# Grok Build 集成
+
+> **你的下一个 Grok Build 会话会从上一个会话停下的地方继续。**
+
+Grok Build 是 xAI 的编程 CLI。它能读取 Claude Code 插件，因此在捕获与检索方面，Claude-Mem 在其中已经可以直接工作。本页只讲唯一需要单独设置的一环：会话（session）开始时把召回（recall）的笔记送进模型。
+
+| 功能 | 在 Grok Build 上的状态 |
+| --- | --- |
+| 工具使用与会话摘要的捕获 | 经由 Claude 插件即可工作，无需额外设置。 |
+| 检索过去的会话（`mem-search`、MCP 工具） | 经由插件即可工作。 |
+| 会话开始时的记忆 | 经由一个项目规则文件实现，用 `claude-mem grok install` 开启。 |
+| 注入每条提示词的记忆 | 不可用。Grok Build 会忽略 hook 在 `SessionStart` 与 `UserPromptSubmit` 上打印的内容。 |
+
+已在 Grok Build 1.0.77（Windows 11）上完成测试。下述行为来自 Grok Build 的文档：公开的 [hooks](https://docs.x.ai/build/features/hooks) 与 [project rules](https://docs.x.ai/build/features/project-rules) 页面，外加 Grok Build 1.0.77 随附安装在 `~/.grok/docs/user-guide/` 的更完整用户指南（`10-hooks.md`、`12-project-rules.md`）。公开的 hooks 页面只说了一句"被动事件的 stdout 会被忽略"；已安装的指南则点名了具体事件：只有 `PreToolUse`、`PostToolUse` 与 `PostToolUseFailure` 能添加上下文，"其余所有事件都是被动的"。
+
+## 为什么用规则文件
+
+Grok Build 会运行 `SessionStart` 与 `UserPromptSubmit` hook，但从不把这些 hook 的输出交给模型。它的文档说只有 `PreToolUse`、`PostToolUse` 与 `PostToolUseFailure` 能添加上下文，其余事件都仅用于观察。因此 Claude-Mem 的会话开始笔记在那里永远到不了模型。
+
+不过 Grok Build 确实会在会话开始时从 `<project>/.grok/rules/` 加载 Markdown 文件。Claude-Mem 会在其中写入一个文件——`claude-mem-context.md`，并在每次会话摘要之后刷新它。
+
+## 开始设置
+
+在项目文件夹中执行以下命令，并保持 Claude-Mem worker 正在运行：
+
+```bash
+claude-mem grok install
+```
+
+（用 `npx claude-mem grok install` 也行。）
+
+它会：
+
+- 写入 `.grok/rules/claude-mem-context.md`，内容由该项目已有的笔记填充（若还没有笔记则是一段简短的占位内容）；
+- 把这一个文件加进 `.git/info/exclude`，这样它不会出现在 `git status` 里，你的 `.gitignore` 也不受影响；
+- 记住该文件夹，以便在每次会话摘要之后刷新文件。
+
+然后在该文件夹中启动 Grok Build。Grok Build 只在受信任的文件夹中读取项目规则，所以要用 `grok --trust` 启动，或接受信任提示。
+
+验证一下：
+
+```bash
+claude-mem grok status
+grok inspect
+```
+
+`claude-mem grok status` 会检查 worker 是否在当前项目中记录了一条标记为 `grok-build` 的提示词。它还会显示本地规则文件的最后写入时间，并在文件尚未跟上进度时报告有更新的会话摘要。在受信任的文件夹中运行 `grok inspect`，确认 Grok 已把 `claude-mem-context.md` 加载为项目指令。
+
+<Note>
+Grok Build 在会话**启动**时读取该文件。会话进行期间落地的刷新要到下一个会话才会生效，而在上一次摘要存入之前开启的新会话则还拿不到那些笔记。
+</Note>
+
+## 存储与发送的内容
+
+- 文件里存放的正是 Claude-Mem 在会话开始时交给 Claude Code 的同一批召回笔记，且只针对这个项目。它只留在你的机器上。
+- Claude-Mem 会跳过排除项目列表中的文件夹，只向你运行过 `grok install` 的文件夹写入。如果你在安装之后才排除某个项目，那么在下一个任意项目完成会话摘要时，该项目的笔记就会被替换为一行简短的"已排除"字样——它不会等待被排除的项目自己去完成摘要。在此之前启动的 Grok 会话仍会加载旧笔记。想立即生效，可在该文件夹中运行 `claude-mem grok uninstall`。
+- Grok Build 会把规则文件作为**项目指令**加载，因此模型会赋予召回笔记与你亲自撰写的指令同等的权重。文件头虽然把这些笔记称为参考资料，但文件头拦不住模型对笔记里的文本采取行动。Claude Code 的会话开始上下文同样存在这种风险。请只在捕获内容可信的项目里安装，并记住笔记可能引用网页、工具输出以及你打开过的文件。
+- 不要提交该文件。安装时已自动把它加进 `.git/info/exclude`。如果你改为通过 `.gitignore` 排除它，Grok Build 会跳过它，你的笔记也就不再加载。
+
+## 记忆不可用时
+
+刷新属于尽力而为。如果 worker 停止或响应缓慢，Claude-Mem 会让上一个文件保持原样，不做任何其他事：不重试、不排队、也没有留待日后重放的内容。Grok Build 永远不会被阻塞，会话会用文件里已有的内容启动。
+
+## 故障排查
+
+| 症状 | 解决办法 |
+| --- | --- |
+| 模型不知道你的笔记 | 开一个新会话。检查 `grok inspect` 是否列出该文件，以及文件夹是否受信任。 |
+| 文件没有列出 | 你可能是在与安装时不同的文件夹里启动的 Grok Build。在那里运行 `claude-mem grok status`。 |
+| `grok status` 提示刷新被关联到另一个项目 | 文件夹的项目名变了（文件夹改名、更换了 remote，或处于项目环境中）。重新运行 `claude-mem grok install`。 |
+| 文件只有占位内容 | 项目还没有笔记。完成一个会话并等待其摘要。 |
+| 文件出现在 `git status` 里 | 它是在 git 仓库之外创建的，或者创建时 `PATH` 里没有 `git`。把 `**/.grok/rules/claude-mem-context.md` 加进 `.git/info/exclude`。 |
+| 出现了别的项目的笔记 | 每个项目文件夹都有自己的文件。检查文件所在的文件夹。 |
+
+## 停用
+
+```bash
+claude-mem grok uninstall
+```
+
+这会移除规则文件、该文件夹的刷新注册以及排除行。如果同一仓库中还有其他文件夹装着它，排除行会保留到那个文件夹也卸载为止。在从未安装过的文件夹里运行不会有任何改变。它不会动你的其他规则、你的记忆，以及插件的捕获 hook。
+
+## 限制
+
+- 记忆只在会话开始时送达模型，而不是每条提示词都注入。
+- 上下文落后一个会话：它在一次摘要之后重建，并在下一次启动时读取。
+- 该设置按文件夹生效。在仓库根目录安装后，在其子文件夹中启动的会话也会加载该文件，因为 Grok Build 会从仓库根目录一路读取规则直到启动它的文件夹。
+- 当前版本把 Grok Build 会话标识为 `grok-build`。更早的记录可能仍被标为 Claude 会话。
+
+## 后续步骤
+
+- [智能记忆检索](/usage/search-tools)——询问过去会话的细节
+- [Grok Bot 集成](/grok-bot)——另一个产品，有自己的一套设置
+- [配置](/configuration)——设置与排除项目

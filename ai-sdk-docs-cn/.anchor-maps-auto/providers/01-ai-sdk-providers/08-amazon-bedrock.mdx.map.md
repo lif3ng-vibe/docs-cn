@@ -1,6 +1,7 @@
 Amazon Bedrock | Amazon Bedrock | amazon-bedrock
 Amazon Bedrock Provider | Amazon Bedrock 提供商 | amazon-bedrock-提供商
-Setup | 安装 | 安装
+Using AI Gateway | 使用 AI Gateway | 使用-ai-gateway
+Using `@ai-sdk/amazon-bedrock` | 使用 `@ai-sdk/amazon-bedrock` | 使用-ai-sdkamazon-bedrock
 Prerequisites | 前置条件 | 前置条件
 Authentication | 身份验证 | 身份验证
 Using an API Key (Recommended) | 使用 API 密钥（推荐） | 使用-api-密钥推荐
@@ -16,6 +17,7 @@ Citations | 引用 | 引用
 Cache Points | 缓存点 | 缓存点
 Provider Metadata | 提供商元数据 | 提供商元数据
 Reasoning | 推理 | 推理
+Amazon Ergo | Amazon Ergo | amazon-ergo
 Service Tiers | 服务层级 | 服务层级
 Extended Context Window | 扩展上下文窗口 | 扩展上下文窗口
 Computer Use | 计算机使用（Computer Use） | 计算机使用computer-use
@@ -59,3 +61,4 @@ Language Models | 语言模型 | 语言模型
 Provider Options | 提供商选项 | 提供商选项
 Model Capabilities | 模型能力 | 模型能力
 Migrating to `@ai-sdk/amazon-bedrock` 2.x | 迁移到 `@ai-sdk/amazon-bedrock` 2.x | 迁移到-ai-sdkamazon-bedrock-2x
+Provider Option Reference | 提供商选项参考 | 提供商选项参考

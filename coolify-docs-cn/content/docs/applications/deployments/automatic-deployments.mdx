@@ -160,6 +160,10 @@ packages/shared/**
 
 在把它用于生产自动化之前，先用一个只改动文档的提交来验证这些模式。
 
+## 取消较早的 webhook 部署
+
+当更新的推送到达时，Coolify 会取消该应用仍在队列中等待的较早 webhook 部署，因此只有最新的 commit 会被构建。要构建每一次推送，或同时停止较早的构建，请在 **高级 > 部署**（Advanced > Deployment）中更改。参见[较早的 webhook 部署](/applications/configuration/advanced#cancel-older-webhook-deployments)。
+
 ## 禁用自动 Git 部署
 
 在 **高级 > 部署**（Advanced > Deployment）的 **Auto deploy** 中选择 **Manual deployments only**（仅手动部署），即可在保留源码连接的同时，忽略来自 Git 提供商事件的自动提交部署。

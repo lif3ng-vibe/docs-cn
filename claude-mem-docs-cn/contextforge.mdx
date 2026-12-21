@@ -1,0 +1,78 @@
+---
+title: ContextForge
+description: 通过一条私有的 ContextForge 连接召回（recall）本地 Claude-Mem 观察记录（observation）。
+icon: network-wired
+---
+
+ContextForge 可以通过一个私有虚拟服务器对外提供 Claude-Mem 既有的 search、timeline 与观察记录取回工具。这条连接只提供召回。它不捕获对话，也不发起自动模型调用。
+
+本指南面向与 Claude-Mem 同一台工作站上的 ContextForge 1.1.1。本地 MCP 监听绑定在 loopback 上。远程托管的网关（gateway）无法通过 `localhost` 访问它。
+
+## 连接既有工具
+
+1. 构建 Claude-Mem，启动你配置好的 worker，并启动本地 HTTP MCP 传输：
+
+```bash
+npm run build
+bun plugin/scripts/mcp-server.cjs --http --host 127.0.0.1 --port 37790
+```
+
+如果你把 Claude-Mem 作为插件安装（而不是在检出里工作），可跳过构建，直接运行已安装的副本：`bun ~/.claude/plugins/marketplaces/thedotmack/plugin/scripts/mcp-server.cjs --http --host 127.0.0.1 --port 37790`。
+
+2. 使用一个已认证且绑定 loopback 的 ContextForge 实例。其文档中的本地服务器设置必须允许该 loopback MCP 地址。保持网关认证开启。通过其支持的认证流程获取你既有的网关 token，并以 `Authorization` 请求头提供——绝不要放进 URL 或模型提示词。
+
+3. 注册前先查 `GET /v1/gateways`。如果已有同名且 URL 相同的私有注册，就复用它。否则，把下面这个请求体发给 `POST /v1/gateways`：
+
+```json
+{
+  "name": "claude-mem-local",
+  "url": "http://127.0.0.1:37790/mcp",
+  "transport": "STREAMABLEHTTP",
+  "visibility": "private"
+}
+```
+
+4. 用同一个 token 读取 `GET /v1/tools`。挑选属于所返回网关 ID、且 `originalName` 为 `search`、`timeline` 或 `get_observations` 的条目。用它们返回的 ID 通过 `POST /v1/servers` 创建一个私有虚拟服务器：
+
+```json
+{
+  "server": {
+    "name": "claude-mem-recall",
+    "associated_tools": ["SEARCH_TOOL_ID", "TIMELINE_TOOL_ID", "DETAIL_TOOL_ID"]
+  },
+  "visibility": "private"
+}
+```
+
+重复设置时，先列出 `GET /v1/servers`，复用匹配的私有服务器，而不是再建一个。不要把写入类工具或原始工具历史工具关联到这条仅供召回的连接上。
+
+## 召回一条已知记忆
+
+把一个已认证的 MCP 客户端连接到网关上的 `/servers/SERVER_ID/mcp`。这条 MCP 路径与带版本号的 `/v1` 管理 API 相互独立。请先发现工具，不要臆测工具名：ContextForge 会给上游名称加前缀并做规范化。
+
+用 `query` 和你确切的 `project` 调用发现的 search 工具。查看索引，用选定的 `anchor` 和同一个 project 调用 timeline，再用选定的 `ids` 和 project 调用观察记录取回。要检查返回的观察记录文本，而不是只看工具是否没报错。
+
+在这三次调用中都要在 `project` 之外同时传入 `projects: ["<project>"]`。当 MCP 服务器从一个 git worktree 运行时，等于该检出自身键的裸 `project` 会被扩大到该检出读取的每一个键。单项列表能把读取限定在那个确切项目上。
+
+project 参数只是收窄结果；它不是本地 worker 的多用户授权边界。请把这个属于本机所有者的虚拟服务器保持为私有。共享它，就等于通过你 worker 既有的本地信任模型授予访问权。ContextForge 存储网关配置与工具元数据。被请求的记忆内容会经由网关传给它的调用方。凭据只留在认证请求头与网关自己的凭据存储中。
+
+## 重复已验证的实操流程
+
+自带的测试会创建临时凭据、一个已认证的 loopback 网关和一个独立的 Claude-Mem 数据库。它显式保存合成笔记，只发现那三个已发布的召回工具，走完 search 与 timeline 流程，在排除另一个项目的同时取回确切的笔记，拒绝一次未认证的 API 请求，然后移除创建的连接且不删除记忆。
+
+```bash
+python3.12 -m venv /tmp/claude-mem-contextforge
+/tmp/claude-mem-contextforge/bin/python -m pip install \
+  -r examples/contextforge/requirements.txt
+/tmp/claude-mem-contextforge/bin/python tests/fixtures/contextforge-smoke.py
+```
+
+在构建之后运行，并保证 Bun 在 PATH 中。该测试固定使用 ContextForge 1.1.1、MCP Python client 2.3.0 与 httpx2 2.16.0。它只为新建的测试实例签发一个短生命周期的开发 token，绝不使用你的账号，也不发起付费模型请求。已在 macOS 与 Python 3.12 上验证。Windows/Linux 与共享生产网关未测试。
+
+## 断开连接与故障排查
+
+只用 `DELETE /v1/servers/SERVER_ID` 删除你自己创建的虚拟服务器 ID，再用 `DELETE /v1/gateways/GATEWAY_ID` 删除其网关 ID。不再需要本地 MCP 监听时请停掉它。这些操作不会删除已保存的 Claude-Mem 观察记录，也不会改动其他网关注册。
+
+连接报错时，检查 worker 与本地 MCP 监听是否在运行、网关是否允许该本地地址、transport 是否为 `STREAMABLEHTTP`，以及请求是否携带正确的网关 token。召回为空时，核对确切的项目与观察记录 ID。不要为了解决被拒请求而关闭认证。
+
+参见 ContextForge 的[官方项目](https://github.com/IBM/mcp-context-forge)与 [API 指南](https://github.com/IBM/mcp-context-forge/blob/main/llms/api.md)。本页的 API 路径已对照已安装的 1.1.1 OpenAPI schema 核对过。

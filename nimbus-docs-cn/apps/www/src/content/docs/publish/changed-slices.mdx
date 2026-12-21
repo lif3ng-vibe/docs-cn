@@ -1,0 +1,149 @@
+---
+title: 只构建有改动的切片
+description: 只构建并预览某个 pull request 触及的切片，每个切片都从 main 部署。
+aiGenerated: true
+sidebar:
+  order: 3.5
+  label: 改动切片
+---
+
+在拆分为[局部构建](/publish/partial-builds)的大型站点上，改动某一个切片的 pull request 无需重建其余部分。一个脚本把改动的路径映射到切片，一个工作流逐个构建它们。
+
+## 前提条件
+
+- 站点已拆分为切片，并部署在同一个主机名之下：参见[局部构建](/publish/partial-builds)
+- GitHub Actions
+
+## 把改动的路径映射到切片
+
+把切片的映射放在一处：
+
+```js title="scripts/pick-slice.mjs"
+// Reads changed paths on stdin (git diff --name-only --no-renames, so a
+// page moved between collections names both) and prints the slices to
+// build as JSON. A path outside a collection's content folder (a component,
+// the config, a partial, an API spec, public/) touches every slice; `--all`
+// picks every slice.
+import { readFileSync } from "node:fs";
+
+// `preview` and `deploy` are your host's commands; these are Cloudflare's.
+const SLICES = [
+  {
+    name: "docs-site",
+    only: "docs,api",
+    preview: "npx wrangler versions upload --config wrangler.jsonc",
+    deploy: "npx wrangler deploy --config wrangler.jsonc",
+  },
+  {
+    name: "docs-site-es",
+    only: "sdk",
+    preview: "npx wrangler versions upload --config wrangler.sdk.jsonc",
+    deploy: "npx wrangler deploy --config wrangler.sdk.jsonc",
+  },
+];
+
+const paths = process.argv.includes("--all")
+  ? ["astro.config.ts"]
+  : readFileSync(0, "utf8").split("\n").filter(Boolean);
+const picked = new Set();
+for (const path of paths) {
+  const collection = /^src\/content\/([^/]+)\//.exec(path)?.[1];
+  const slice =
+    collection && collection !== "partials"
+      ? SLICES.find((candidate) => candidate.only.split(",").includes(collection))
+      : undefined;
+  if (slice) picked.add(slice);
+  else for (const candidate of SLICES) picked.add(candidate);
+}
+console.log(JSON.stringify([...picked]));
+```
+
+```yaml title=".github/workflows/slices.yml"
+name: Slices
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  pick:
+    runs-on: ubuntu-latest
+    outputs:
+      slices: ${{ steps.pick.outputs.slices }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: pick
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            git diff --name-only --no-renames "origin/${{ github.base_ref }}...HEAD" | node scripts/pick-slice.mjs
+          else
+            node scripts/pick-slice.mjs --all
+          fi | sed 's/^/slices=/' >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: pick
+    if: needs.pick.outputs.slices != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        slice: ${{ fromJSON(needs.pick.outputs.slices) }}
+    name: ${{ matrix.slice.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      # The previous whole-site build's routes, for links into other slices.
+      - uses: actions/cache/restore@v4
+        with:
+          path: .nimbus/routes.json
+          key: routes-${{ github.event.pull_request.base.sha || github.sha }}
+          restore-keys: routes-
+
+      - run: pnpm build
+        env:
+          NIMBUS_BUILD_ONLY: ${{ matrix.slice.only }}
+      - run: pnpm nimbus-docs lint
+
+      - if: github.event_name == 'pull_request'
+        run: ${{ matrix.slice.preview }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      - if: github.event_name == 'push'
+        run: ${{ matrix.slice.deploy }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+
+  # The whole site, once per push: the route truth every slice build borrows.
+  routes:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - uses: actions/cache/save@v4
+        with:
+          path: .nimbus/routes.json
+          key: routes-${{ github.sha }}
+```
+
+只触及 `src/content/sdk/` 的 pull request 会构建并预览 `sdk` 切片；触及某个组件的 pull request 会构建所有切片。推送到 `main` 会部署每个切片，并为下一个 pull request 保存整站的路由。
+
+## 后续步骤
+
+- [局部构建](/publish/partial-builds)：切片写什么，以及跨切片的搜索与链接。
+- [元数据与 SEO](/publish/metadata-and-seo)：整站一份 sitemap。

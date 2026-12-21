@@ -27,7 +27,7 @@ Coolify 把每个独立数据库作为一个容器部署到你选定的服务器
 | [ClickHouse](/databases/clickhouse) | 分析型与列式工作负载 | 支持 | 不支持 | `9000` |
 | [SQLite](/databases/sqlite) | 同一服务器上的文件型数据库；实验性 | 支持 | 支持 | 无 |
 
-"计划备份"指 Coolify 可以从数据库的 **Backups**（备份）页面执行针对该引擎的导出；"面板恢复"指 **Import Backup**（导入备份）可以在数据库运行时加载备份。Redis、Dragonfly、KeyDB 和 ClickHouse 仍会打开 **Import Backup** 页面，页面会说明不支持恢复。Redis、Dragonfly 和 KeyDB 不显示 **Backups**，但它们仍有持久化存储。
+“计划备份”指 Coolify 可以从数据库的 **Backups**（备份）页面执行针对该引擎的导出；“面板恢复”指 **Backups** 页面上的 **Import backup**（导入备份）按钮可以在数据库运行时加载备份。对 ClickHouse，导入对话框会说明不支持恢复。Redis、Dragonfly 和 KeyDB 不显示 **Backups**，因此没有导入功能。它们仍有持久化存储。
 
 ClickHouse 和 SQLite 的计划只适用于独立数据库资源。[Service](/services)（服务）内的 PostgreSQL、MySQL、MariaDB 或 MongoDB 数据库可以使用同一套计划备份流程，参见[备份服务内的数据库](/databases/backups#备份服务内的数据库)。
 
@@ -37,10 +37,10 @@ ClickHouse 和 SQLite 的计划只适用于独立数据库资源。[Service](/se
 2. 打开一个项目并选择 **Create New Resource**（新建资源），然后从上表中选择支持计划备份的引擎。选择服务器和 Docker 网络。构建服务器无法选择，因为它们不承载运行中的数据库资源。镜像选项跟随当前 Coolify 版本；更换大版本前请先阅读[选择数据库](/databases/choose-a-database)。
 3. 检查生成的凭据和持久化卷，然后选择 **Start**（启动）。等数据库进入运行且健康的状态后，把 **Internal URL**（内部 URL）复制给同一目标网络中的应用。新数据库没有公开端点。发布端口前，请阅读[网络访问](#网络访问)和[数据库 SSL](/databases/ssl)。
 4. 打开 **Backups**，选择 **+ Add**（添加），输入五段式 cron 表达式或以下名称之一：`every_minute`、`hourly`、`daily`、`weekly`、`monthly`、`yearly`。计划使用服务器时区；服务器没有时区时使用 Coolify 实例时区。计划触发时数据库若处于停止状态，Coolify 会跳过该次执行。范围与各引擎的导出命令见[数据库备份](/databases/backups)。
-5. 设置保留策略。**Backups to keep**（保留备份数）、**Days to keep**（保留天数）和 **Maximum storage (GB)**（最大存储空间，GB）都可用 `0` 表示不限制。这几项限制彼此独立：任一限制达到阈值时，Coolify 就会删除备份，并优先保留最近的备份。S3 保留策略使用同样三个字段，且与本地限制互不影响。本地文件写在数据库服务器的 `/data/coolify/backups` 之下。
-6. 把副本送到服务器之外。添加并验证一个 [S3 兼容存储](/core/s3-storage/overview)。存储桶必须已经存在。Coolify 为 Amazon S3、Cloudflare R2、Neon Object Storage 和 Supabase Storage 提供了配置指南，还支持 DigitalOcean Spaces、MinIO、Backblaze B2、Scaleway Object Storage、Hetzner S3 Storage、Wasabi Hot Cloud Storage、Vultr、CloudPe Object Storage 和 IDrive e2。在计划中选择该存储并 **Enable S3**（启用 S3）。**Delete after S3 upload**（S3 上传后删除）只在上传成功后才删除本地文件。
+5. 设置保留策略。**Backups to keep**（保留备份数）、**Days to keep**（保留天数）和 **Maximum storage (GB)**（最大存储空间，GB）都可用 `0` 表示不限制。前两项适用于计划中的每个数据库，**Maximum storage (GB)** 则适用于所有数据库合计。这几项限制彼此独立：任一限制达到阈值时，Coolify 就会删除备份，并优先保留最近的备份。S3 保留策略使用同样三个字段，且与本地限制互不影响。本地文件写在数据库服务器的 `/data/coolify/backups` 之下。
+6. 把副本送到服务器之外。添加并验证一个 [S3 兼容存储](/core/s3-storage/overview)，或一个 [SFTP、FTPS 或 WebDAV 存储](/core/s3-storage/sftp-ftps-webdav)。S3 存储桶必须已经存在。Coolify 为 Amazon S3、Cloudflare R2、Neon Object Storage 和 Supabase Storage 提供了配置指南，还支持 DigitalOcean Spaces、MinIO、Backblaze B2、Scaleway Object Storage、Hetzner S3 Storage、Wasabi Hot Cloud Storage、Vultr、CloudPe Object Storage 和 IDrive e2。在计划中选择该存储并 **Enable S3**（启用 S3）。**Delete after S3 upload**（S3 上传后删除）只在上传成功后才删除本地文件。
 7. 在数据库运行期间选择 **Back up now**（立即备份）。确认执行状态为 **Success**（成功）、数据库名称与所选范围一致、文件大小大于零，以及启用了 S3 时上传成功。
-8. 信任备份之前先恢复一次。对 PostgreSQL、MySQL、MariaDB、MongoDB 和 SQLite，**Import Backup** 接受来自你电脑的文件、服务器上的绝对路径或 S3 存储中的对象。先停止应用写入，并对目标单独做一次备份。ClickHouse 没有内置导入，需用 ClickHouse 客户端恢复该归档。参见[恢复数据库](/databases/restore)。
+8. 信任备份之前先恢复一次。在 **Backups** 页面上选择 **Import backup**。对 PostgreSQL、MySQL、MariaDB、MongoDB 和 SQLite，它接受来自你电脑的文件、服务器上的绝对路径或备份存储中的文件。先停止应用写入，并对目标单独做一次备份。ClickHouse 没有内置导入，需用 ClickHouse 客户端恢复该归档。参见[恢复数据库](/databases/restore)。
 
 ## 仍需你自己负责的事项
 
@@ -66,7 +66,7 @@ PostgreSQL、MySQL、MariaDB、MongoDB、ClickHouse 和实验性的 SQLite。Red
 
 <Accordion title="哪些数据库可以从面板恢复？">
 
-PostgreSQL、MySQL、MariaDB、MongoDB 和 SQLite。**Import Backup** 接受来自你电脑的文件、服务器上的路径或 S3 存储。Redis、Dragonfly、KeyDB 和 ClickHouse 会打开同样的页面并说明不支持恢复。参见[恢复数据库](/databases/restore)。
+PostgreSQL、MySQL、MariaDB、MongoDB 和 SQLite。在 **Backups** 页面上选择 **Import backup**。它接受来自你电脑的文件、服务器上的路径或备份存储中的文件。对 ClickHouse，导入对话框会说明不支持恢复。Redis、Dragonfly 和 KeyDB 没有 **Backups** 页面，也没有导入功能。参见[恢复数据库](/databases/restore)。
 
 </Accordion>
 
@@ -78,7 +78,7 @@ PostgreSQL、MySQL、MariaDB、MongoDB 和 SQLite。**Import Backup** 接受来�
 
 <Accordion title="备份会保留多久？">
 
-由你决定。本地和 S3 的保留策略相互独立，各自都有 **Backups to keep**、**Days to keep** 和 **Maximum storage (GB)**。`0` 表示不限制。任一配置的限制达到阈值时，Coolify 就会删除备份，并优先保留最近的备份。
+由你决定。本地和 S3 的保留策略相互独立，各自都有 **Backups to keep**、**Days to keep** 和 **Maximum storage (GB)**。`0` 表示不限制。**Backups to keep** 和 **Days to keep** 适用于计划中的每个数据库。**Maximum storage (GB)** 适用于计划内所有数据库的合计，并保留每个数据库的最新一份备份。任一配置的限制达到阈值时，Coolify 就会删除备份，并优先保留最近的备份。
 
 </Accordion>
 
@@ -189,7 +189,7 @@ Coolify 可以为每个独立数据库附加 Docker 健康检查。打开 **Heal
 | **Environment Variables** | 管理传给数据库容器的运行时变量。 | [环境变量](/databases/configuration/environment-variables) |
 | **Servers** | 查看或更改所选的服务器和目标。 | [配置多服务器部署](/core/infrastructure/scaling/multi-server-deployments) |
 | **Persistent Storage** | 管理跨容器重建保留数据库数据的命名卷和挂载。 | [持久化存储](/databases/configuration/persistent-storage) |
-| **Import Backup** | 在数据库运行时恢复受支持的 PostgreSQL、MySQL、MariaDB、MongoDB 或 SQLite 备份。其他引擎会显示不支持恢复。 | [恢复数据库](/databases/restore) |
+| **Backups** | 制定备份计划，并选择 **Import backup** 在数据库运行时恢复受支持的 PostgreSQL、MySQL、MariaDB、MongoDB 或 SQLite 备份。Redis、Dragonfly 和 KeyDB 不显示该页面。 | [数据库备份](/databases/backups) 和 [恢复数据库](/databases/restore) |
 | **Webhooks** | 创建供外部自动化调用数据库操作的认证请求。 | [部署 webhook](/core/automation/deploy-webhooks) |
 | **Healthcheck** | 配置 Docker 就绪与存活探测。 | [健康检查](/databases/configuration/health-checks) |
 | **Resource Limits** | 为数据库容器设置 CPU 和内存限制。 | [资源限制](/databases/configuration/resource-limits) |

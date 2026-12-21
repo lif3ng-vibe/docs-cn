@@ -1,0 +1,64 @@
+---
+title: Obsidian
+description: "把选定的项目记忆复制到所选 vault（仓库）中，而不替换你的笔记。"
+---
+
+把选定的 Claude-Mem 观察记录（observation）导出为已有 Obsidian vault 中的 Markdown 笔记。这是一次显式（explicit）的单向导出：它不会扫描或导入 vault，不会捕获对话，不会安装插件，也不会在后台运行。它使用本地 worker 现有的已选定观察记录（selected-observation）API。
+
+Obsidian 把笔记存储为[本地 Markdown 文件](https://help.obsidian.md/data-storage)，因此无需社区插件、Obsidian API token 或 CMEM Pro 订阅。来源项目与观察记录 ID 都由你指定。传入其他项目中某条笔记的 ID 无法选中它。
+
+## 要求
+
+需要一份已安装依赖的 Claude-Mem 源码检出（source checkout）、Bun 1.4.4，以及一个正在运行的本地 worker。该仓库脚本不是已安装的 `claude-mem` 包内置的命令。worker 与文件系统检查已在 macOS arm64 上以 Claude-Mem 15.18.0 和 Node.js 25.1.0 验证；其他操作系统未在此验证。
+
+选择一个使用默认 `.obsidian` 配置目录的已有 vault。导出目录必须是常规目录而非符号链接（symlink），且 vault 所在文件系统必须支持硬链接（hard link），以实现原子的、不覆盖的发布。
+
+## 导出选定的笔记
+
+使用 [mem-search](/usage/search-tools) 在所选项目中找到相关的观察记录 ID。在源码检出目录中，填入你选定的 ID 并替换示例值后运行：
+
+```bash
+bun scripts/export-obsidian.ts \
+  --vault '/absolute/path/to/My Vault' \
+  --source laptop \
+  --project checkout-service \
+  --ids 12,34
+```
+
+`--vault` 必须是绝对路径。`--project` 是一个字面项目键（包括其中的逗号或空格）；导出器不会把它扩展到 worktree 父项目或被采纳的项目。每次调用选择 1 到 100 个 ID。
+
+`--source` 是你为此次 worker 安装选择的稳定标签，只能用小写字母、数字、下划线或连字符。另一个数据库要使用不同的标签：观察记录 ID 是本地性的，两台计算机都可能各有一条编号为 `12` 的记忆。从同一安装重跑导出时保持同一标签。它不会选择 worker 或账户。
+
+脚本会使用你现有的 `CLAUDE_MEM_DATA_DIR`、worker URL、主机与端口配置。请传入与启动该 worker 时相同的设置。它不会自动启动或重新配置 worker。请求有 10 秒的时限，且从不自动重试。
+
+输出会报告已创建与已跳过的 ID：
+
+```json
+{"created":[12,34],"skipped":[]}
+```
+
+生成的文件是所选 vault 下的 `Claude-Mem/laptop/12.md` 与 `Claude-Mem/laptop/34.md`。从 Obsidian 的文件资源管理器中打开它们。每个文件都在 frontmatter 中包含加引号的标题、来源、项目与原始观察记录 ID，其后是所选观察记录的可读正文。原始工具主体、内部记录元数据与整个会话都不会导出。
+
+正文位于一个字面文本块中，因此来自被召回（recall）记忆的 Markdown 图片链接、HTML 与 Obsidian 嵌入在打开笔记时不会生效。记忆仍只是参考资料，而不是要执行工具的指令。如果标准正文投影会缩短某条记录，导出器会拒绝该条目而不是悄悄丢失文本；对该条记录请使用 [JSON 记忆导出](/usage/export-import)。
+
+## 保留编辑并处理重试
+
+已存在的目标文件总是被跳过，包括其 frontmatter 与你在 Obsidian 中所做的任何编辑。即使源记忆后来发生变化，脚本也从不更新或删除先前的笔记。每个新文件都会先完整生成，再以不覆盖目标的方式发布。因此重复执行该命令不会创建重复笔记，也不会破坏 vault 中无关的文件。
+
+缺失的 ID、错误的项目或格式非法的 worker 结果都会在任何笔记写入之前被拒绝。文件系统故障可能留下先前已完成的笔记；请检查 vault 并在解决问题后用相同的选择重跑，已存在的目标文件会被跳过。被删除的笔记只有在你在之后的导出中显式选中该 ID 时才会重建；没有任何机制监视删除，也不会把笔记悄悄导回 Claude-Mem。
+
+## 隐私与断开
+
+导出的笔记是纯文本。虽然只会复制你选定的记录，但 vault 的 Obsidian Sync 或其他同步服务随后可能把它们复制到别处。请审慎选择目标位置，并在共享 vault 前检查笔记。任何 vault 内容、用户编辑或 frontmatter 都不会发送给 Claude-Mem。
+
+没有需要卸载的持久连接。停止运行脚本即断开。导出的笔记由你自己在 Obsidian 中保留或删除；移除脚本不会影响你的 vault 与已保存的 Claude-Mem 记忆。
+
+## 验证与故障排查
+
+```bash
+bun test tests/scripts/export-obsidian.test.ts
+```
+
+测试覆盖项目/ID 范围、重复导出、frontmatter 保留、惰性嵌入、路径穿越与符号链接拒绝，以及拒绝缩短内容。要做一次真实 worker 检查：在一个一次性（disposable）项目中保存一条无害的笔记，导出其已确认的 ID，在一个测试 vault 中打开它，添加一个个人属性，然后重复同样的导出。第二次结果应把该 ID 列在 `skipped` 之下，且文件保持不变。
+
+如果某个 ID 没有返回，请检查其所属项目以及它是否仍然存在。如果无法连接 worker，请检查其状态与匹配的连接设置。遇到符号链接或文件系统错误时，请在支持硬链接的文件系统上选择一个常规可写的导出目录；脚本不会回退到覆盖笔记。

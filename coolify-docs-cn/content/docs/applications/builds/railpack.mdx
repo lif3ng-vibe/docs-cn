@@ -80,6 +80,12 @@ Coolify 将 Railpack 标记为 **Beta**。在替换现有生产构建之前，�
 
 </Callout>
 
+## 内置版本与构建器生命周期
+
+Coolify v4.5 在其辅助镜像中内置了 Railpack `0.40.1`。部署时会使用与之匹配的 Railpack frontend 镜像，因此在更新 Coolify 时请保持辅助镜像为最新。自定义辅助镜像可能内置不同的版本。
+
+当没有构建在使用时，Coolify 会停止其 Railpack BuildKit 构建器，释放空闲构建器占用的内存。下一次 Railpack 构建会重新启动它。空闲且已停止的构建器属于预期行为，并不代表上一次部署失败。并发构建会让构建器保持运行，直至全部完成。
+
 ## 命令覆盖
 
 Coolify 可以把安装、构建和启动命令的覆盖传给 Railpack。

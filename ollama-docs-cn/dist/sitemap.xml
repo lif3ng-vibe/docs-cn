@@ -22,6 +22,7 @@
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/ollama/api/tags/</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/ollama/api/usage/</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/ollama/api/version/</loc></url>
+  <url><loc>https://lif3ng-vibe.github.io/docs-cn/ollama/capabilities/audio/</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/ollama/capabilities/decision/</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/ollama/capabilities/embeddings/</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/ollama/capabilities/speech/</loc></url>
@@ -33,12 +34,16 @@
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/ollama/capabilities/web-search/</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/ollama/cli/</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/ollama/cloud/</loc></url>
+  <url><loc>https://lif3ng-vibe.github.io/docs-cn/ollama/cloud/api/</loc></url>
+  <url><loc>https://lif3ng-vibe.github.io/docs-cn/ollama/cloud/faq/</loc></url>
+  <url><loc>https://lif3ng-vibe.github.io/docs-cn/ollama/cloud/model-lifecycle/</loc></url>
+  <url><loc>https://lif3ng-vibe.github.io/docs-cn/ollama/cloud/models/</loc></url>
+  <url><loc>https://lif3ng-vibe.github.io/docs-cn/ollama/cloud/usage/</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/ollama/context-length/</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/ollama/docker/</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/ollama/faq/</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/ollama/gpu/</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/ollama/import/</loc></url>
-  <url><loc>https://lif3ng-vibe.github.io/docs-cn/ollama/index/</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/ollama/integrations/</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/ollama/integrations/chatgpt/</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/ollama/integrations/claude-code/</loc></url>
@@ -70,6 +75,11 @@
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/ollama/macos/</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/ollama/modelfile/</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/ollama/quickstart/</loc></url>
+  <url><loc>https://lif3ng-vibe.github.io/docs-cn/ollama/teams/</loc></url>
+  <url><loc>https://lif3ng-vibe.github.io/docs-cn/ollama/teams/api-keys/</loc></url>
+  <url><loc>https://lif3ng-vibe.github.io/docs-cn/ollama/teams/members/</loc></url>
+  <url><loc>https://lif3ng-vibe.github.io/docs-cn/ollama/teams/settings/</loc></url>
+  <url><loc>https://lif3ng-vibe.github.io/docs-cn/ollama/teams/usage/</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/ollama/troubleshooting/</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/ollama/v1/systemone/</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/ollama/windows/</loc></url>

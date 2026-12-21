@@ -6,4 +6,5 @@ Why Use the ToolLoopAgent? | 为什么使用 ToolLoopAgent？ | 为什么使用-
 HarnessAgent Class | HarnessAgent 类 | harnessagent-类
 Terminal UI | 终端 UI | 终端-ui
 Structured Workflows | 结构化工作流 | 结构化工作流
+Agent Frameworks | 智能体框架（Agent Frameworks） | 智能体框架agent-frameworks
 Next Steps | 下一步 | 下一步

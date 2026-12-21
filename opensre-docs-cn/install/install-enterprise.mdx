@@ -1,0 +1,55 @@
+---
+title: "企业版设置（OpenSRE Cloud）"
+description: "在托管的 OpenSRE Cloud Web 应用中为你的组织完成 OpenSRE 设置。"
+---
+
+本指南面向使用托管 OpenSRE 账户，并可选配组织托管网关（位于
+[app.opensre.com](https://app.opensre.com)）的团队。
+
+## 1）创建组织账户
+
+在 [app.opensre.com](https://app.opensre.com) 注册，创建或加入你的组织工作区。当工程师从
+CLI 登录时，同一账户即会启用托管模型。
+
+## 2）完成工作区引导配置
+
+在 Web 应用中，完成可用的工作区引导配置，以便：
+
+- 确认组织与成员身份
+- 查看账户用量
+- 开通组织托管网关（如套餐包含）
+
+## 3）运行本地 CLI
+
+每位工程师安装 OpenSRE，并使用组织账户登录：
+
+```bash
+curl -fsSL https://install.opensre.com | bash -s -- -dc
+opensre
+```
+
+浏览器登录会启用账户托管模型。GitHub 与生产系统仍是可选集成；账户登录并不会连接它们。
+
+## 4）管理组织网关
+
+由组织管理员在
+[Agent Backend 设置](https://app.opensre.com/settings/agent-backend)中开通网关。网关开通后，已登录的
+Shell 用户可以让 OpenSRE 检查其健康状态。管理员也可以让 Shell 启动或停止网关；这两种操作都需要审批。
+
+停止网关会保留其配置与凭据。在管理员重新启动之前，远程循环与聊天集成将保持停止状态。参见
+[部署](/guides/deployment#opensre-cloud-托管网关)。
+
+## 5）在本地配置集成
+
+当前 CLI 版本尚不提供组织级的托管连接器。请在相应机器上配置该工程师或自托管网关所需的集成：
+
+```bash
+opensre integrations setup <service>
+opensre integrations verify <service>
+```
+
+从[集成概览](/integrations)开始。已登录的 Shell 使用账户托管模型。只有无人登录的场景才需要自带（bring-your-own）提供商：自托管网关，以及
+CI 机器上无头（headless）的 `opensre ask` 任务，参见 [LLM 提供商](/platform/llm-providers)。
+
+如果要完全自托管网关而非使用托管服务，请参照
+[部署](/guides/deployment#自托管容器)。

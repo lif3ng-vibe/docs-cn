@@ -1,0 +1,86 @@
+---
+title: Agrasandhany 集成
+description: 把选定的 Claude-Mem 观察记录（observation）以笔记形式导出到一个 agrasandhany vault；agy 守护进程（daemon）再把它们变成任何 MCP 客户端都能召回（recall）的记忆
+icon: book-bookmark
+---
+
+## 这条连接做什么
+
+[Agrasandhany](https://github.com/yugandhar-maram/agrasandhany)（"agy"）把本地 Markdown 笔记变成面向 AI 智能体的长期记忆：一个守护进程监视你的 vault 文件夹，通过本地 [Hindsight](https://hindsight.vectorize.io/) 引擎提取记忆，并经 [MCP](https://github.com/yugandhar-maram/agrasandhany/blob/main/docs/usage.md#mcp-server) 提供给智能体。
+
+本集成把选定的 Claude-Mem 观察记录送进那条管线。`scripts/export-agrasandhany.ts` 会把你选中的观察记录以 Markdown 笔记的形式写入一个既有的 agrasandhany vault，agy 守护进程再从中提取出你的其他智能体可以召回的记忆。这是一种显式的单向导出：它不扫描、不导入 vault，不捕获对话，不在后台运行，也不改动 Claude-Mem 内的任何东西。它使用本地 worker 既有的选定观察记录 API。
+
+<Warning>
+**没有自动捕获（automatic capture），召回也只在 agrasandhany 一侧**：导出只复制你按 ID 选中的观察记录，别无其他。Agrasandhany 的 MCP 工具是只读的：智能体可以检索并读取 vault 已同步的内容，但无法通过 MCP 保存新记忆。Agrasandhany 看不到你的 Claude Code 对话；它只能看到这次导出写入的笔记。
+</Warning>
+
+## 能力
+
+| 能力（capability） | Agrasandhany |
+|---|---|
+| 自动捕获 | **否** — 只有你运行时导出才会运行 |
+| 显式保存（explicit save） | **仅写入 vault** — 每次导出写入新的 `.md` 笔记；其余由 agy 守护进程完成 |
+| 召回 | **是，经 agrasandhany 的 MCP 工具**（`search_user_memories`、`read_memory_source`、`list_memory_scopes`），对任何 MCP 客户端可用 |
+| 注入 | **否** — agrasandhany 不向会话注入上下文 |
+| 导出 | **这正是导出本身** — Claude-Mem → vault，单向 |
+
+目录条目描述（catalog-ready description）：Agrasandhany 作为导出目的地接入 Claude-Mem。由你选定观察记录；导出器把它们作为笔记写进你的 vault，agy 守护进程再将其提取为带 scope 标签的记忆，任何 MCP 客户端都能召回。没有任何内容被自动捕获，vault 也从不被扫描。
+
+## 要求
+
+- 一份 [agrasandhany](https://github.com/yugandhar-maram/agrasandhany) 检出（v0.1.0 或更新，MIT 许可），其守护进程正在运行：`uv run agy daemon start`。Agrasandhany 需要 [uv](https://docs.astral.sh/uv/getting-started/installation/)、Python 3.11–3.13，以及一个为 Hindsight 提取配置好的 LLM 提供商（见其[配置文档](https://github.com/yugandhar-maram/agrasandhany/blob/main/docs/configuration.md)）。
+- 一份装好依赖的 Claude-Mem 源码检出、Bun 1.4.4 或更新，以及一个正在运行的本地 worker（`npx claude-mem start`）。与 Obsidian 导出一样，这个仓库脚本并不是随安装好的 `claude-mem` 包一起分发的命令。
+
+## 导出选定的笔记
+
+先用 agy 守护进程注册目标文件夹，然后导出：
+
+```bash
+uv run agy vault add /absolute/path/to/vault --name notes
+
+bun scripts/export-agrasandhany.ts \
+  --vault '/absolute/path/to/vault' \
+  --source laptop \
+  --project my-app \
+  --ids 12,34
+```
+
+用 [mem-search](/usage/search-tools) 在选定的项目里找到观察记录 ID。`--vault` 必须是一个已存在目录的绝对路径；agrasandhany vault 就是没有标记文件的普通文件夹，因此是在 agy 一侧注册才让这个文件夹成为 vault。`--project` 是一个字面的项目键，包含其中的逗号或空格；导出器不会把它扩展到 worktree 父项目或被采纳的项目。每次调用选择 1 到 100 个 ID。`--source` 是你为这套 worker 安装选定的稳定标签，用小写字母、数字、下划线或连字符。它把来自两台电脑、编号同为 `12` 的记忆区分开。
+
+输出会报告已创建与已跳过的 ID：
+
+```json
+{"created":[12,34],"skipped":[]}
+```
+
+生成的文件是 vault 下的 `Claude-Mem/laptop/12.md` 与 `Claude-Mem/laptop/34.md`。每个文件的 frontmatter 中都记录了带引号的标题、来源、项目与原始观察记录 ID，随后在一个字面文本块中给出选定观察记录的可读正文——这样当读者或模型打开笔记时，Markdown 图片链接、HTML 与嵌入都不会被激活。写入是原子的且拒绝覆盖：已在 vault 中的文件会被报告为 `skipped` 并保持原样，因此重复运行导出绝不会破坏你的编辑，守护进程也永远不会看到写了一半的笔记。
+
+## 召回导出的记忆
+
+agy 守护进程会在下一次同步时收起新笔记（`uv run agy sync run --vault notes` 可强制立即同步），并提取出以笔记所在文件夹为 scope 的记忆。导出的笔记落在 `/claude-mem/<source>` scope 中，与你自己笔记比邻但绝不混杂。任何为 agrasandhany 配置好的 MCP 客户端——其 README 给出了 `mcpServers` 条目——随后都可以：
+
+- `list_memory_scopes` — 在你的 scope 列表中看到 `/claude-mem/laptop`
+- `search_user_memories` — 召回某条导出观察记录的内容
+- `read_memory_source` — 逐字取回原始笔记，包括 `claude_mem_id`、`claude_mem_source` 与 `claude_mem_project` frontmatter
+
+已保存的 Claude-Mem 观察记录仍留在 Claude-Mem 里供你的编码会话使用；导出的笔记把它加进你的其他智能体共享的长期记忆。从 vault 删除笔记后，下一次同步会清除其记忆——文件系统是 agrasandhany 的事实来源。
+
+## 端到端验证
+
+1. 为一个隔离的数据目录启动 worker（`CLAUDE_MEM_DATA_DIR=/tmp/demo-data CLAUDE_MEM_WORKER_PORT=37771 npx claude-mem start`），通过 `POST /api/memory/save` 保存一条笔记，并记下它的观察记录 ID。
+2. 对一个已注册的 vault 文件夹运行导出器。
+3. 同步 vault（`uv run agy sync run --vault <name>`），等待守护进程完成提取。
+4. 从任意 MCP 客户端，用关于这条笔记的查询调用 `search_user_memories`，再用返回的 `doc_id` 调用 `read_memory_source`，并把 frontmatter 与第 1 步比对。
+
+这条连接已在 Linux x86_64 上验证：Claude-Mem 17.3.2（源码检出，Bun 1.4.5）、agrasandhany v0.1.0（commit `0078d39`）、uv 0.13.13、Python 3.13.18、hindsight-all 0.8.2、Ollama 0.40.21（配 `qwen2.5:3b-instruct` 模型），以及 Hindsight 的本地嵌入（embedding）模型。真实的导出器把一个真实 worker 的观察记录写进了真实 vault，一个真实的 MCP stdio 客户端召回了提取出的记忆与逐字笔记，frontmatter 完全一致。Windows 与 macOS 未在此验证。Hindsight 提取质量取决于配置的 LLM 提供商；同一个笔记在弱本地模型下只能得到单薄的记忆。
+
+## 故障排查与断开连接
+
+- **导出器拒绝这个 vault 路径**：它必须是绝对路径、必须存在，且必须是一个目录。用 `uv run agy vault add` 注册它并不会改变导出器的接受条件——文件夹只需在导出之前存在。
+- **召回中什么都没出现**：检查 `uv run agy daemon status`，用 `uv run agy sync run --vault <name>` 强制同步一次，并给提取模型在首次运行时留出时间——嵌入模型只需下载一次。如果模型从 huggingface.co 的下载在你的网络上超时，`HF_ENDPOINT` 可以接受诸如 `https://hf-mirror.com` 的镜像。
+- **某条笔记显示 `skipped`**：导出文件夹里已存在该编号的文件。导出器从不覆盖；想要全新副本就删掉 vault 里的那条笔记。
+- **记忆单薄或有误**：提取是 agrasandhany 的职责，不是导出的。检查 agrasandhany 的 `.env` 中的提供商配置，以及守护进程日志（`~/.agy/logs`、`~/.hindsight/profiles`）。
+
+要断开连接，停止导出即可——没有安装任何东西，没有动过任何配置，也没有任何进程残留。要从 agrasandhany 中移除导出的记忆，删除 vault 内的 `Claude-Mem/` 文件夹并运行 `uv run agy sync run --vault <name>`；守护进程会在下一次同步时清除它们的记忆。Claude-Mem 自己的记忆、worker 与设置绝不会被导出器改动。
+
+参考 · [Agrasandhany](https://github.com/yugandhar-maram/agrasandhany) · [Agrasandhany 用法与 MCP 设置](https://github.com/yugandhar-maram/agrasandhany/blob/main/docs/usage.md) · [Hindsight](https://hindsight.vectorize.io/) · [Claude-Mem 记忆检索](/usage/search-tools) · [Obsidian 导出](/obsidian)

@@ -1,5 +1,5 @@
 Generating Structured Data | 生成结构化数据 | 生成结构化数据
-Generating Structured Data | Generating Structured Data | generating-structured-data
+Generating Structured Data | 生成结构化数据 | 生成结构化数据
 Generating Structured Outputs | 生成结构化输出 | 生成结构化输出
 Accessing response headers & body | 访问响应的请求头与响应体 | 访问响应的请求头与响应体
 Stream Structured Outputs | 流式生成结构化输出 | 流式生成结构化输出
@@ -10,11 +10,11 @@ Output Types | Output 类型 | output-类型
 `Output.array()` | `Output.array()` | outputarray
 `Output.choice()` | `Output.choice()` | outputchoice
 `Output.json()` | `Output.json()` | outputjson
-Generating Structured Outputs with Tools | Generating Structured Outputs with Tools | generating-structured-outputs-with-tools
-Property Descriptions | Property Descriptions | property-descriptions
-Output Name and Description | Output Name and Description | output-name-and-description
-Accessing Reasoning | Accessing Reasoning | accessing-reasoning
-Error Handling | Error Handling | error-handling
-More Examples | More Examples | more-examples
-`generateText` with Output | `generateText` with Output | generatetext-with-output
-`streamText` with Output | `streamText` with Output | streamtext-with-output
+Generating Structured Outputs with Tools | 使用工具生成结构化输出 | 使用工具生成结构化输出
+Property Descriptions | 属性描述 | 属性描述
+Output Name and Description | 输出名称与描述 | 输出名称与描述
+Accessing Reasoning | 访问推理内容 | 访问推理内容
+Error Handling | 错误处理 | 错误处理
+More Examples | 更多示例 | 更多示例
+`generateText` with Output | 使用 Output 的 `generateText` | 使用-output-的-generatetext
+`streamText` with Output | 使用 Output 的 `streamText` | 使用-output-的-streamtext

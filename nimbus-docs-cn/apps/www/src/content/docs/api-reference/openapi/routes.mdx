@@ -1,0 +1,144 @@
+---
+title: 路由与坐标
+description: Nimbus 如何命名每个 OpenAPI 条目并为其选择 URL，以及如何保持 URL 稳定。
+aiGenerated: true
+sidebar:
+  order: 2
+---
+
+Nimbus 把身份与路由分开处理。**坐标**在引用、跨版本匹配、锚点与坐标清单中标识一个 API 条目。**路由**是其生成页面的 URL。
+
+操作用其 OpenAPI `operationId` 作为坐标：
+
+```yaml
+paths:
+  /v1/events/{event_id}:
+    get:
+      operationId: retrieveEvent
+      summary: Retrieve an event
+      tags: [Events]
+```
+
+该操作的坐标是 `retrieveEvent`。没有路由策略时，其首个标签与 operation ID 生成 `/api/Events/retrieveEvent`。配置不含 `routes` 时保留这些 URL，现有站点因此永不变动。
+
+用配方搭建的站点得到的是 `resource-action-v2` 策略，它改为从 HTTP 方法与路径推导路由：
+
+```ts
+api: [
+  {
+    collection: "api",
+    spec: "./src/api/openapi.yaml",
+    requireOperationId: true,
+    routes: {
+      convention: "resource-action-v2",
+      stripPathPrefixes: ["/v1"],
+    },
+  },
+],
+```
+
+这里 Nimbus 去掉 `/v1`，把操作发布在 `/api/events/retrieve`；其坐标仍是 `retrieveEvent`。
+
+推导在前缀移除后识别 `/<resource>` 与 `/<resource>/{parameter}`。它把集合级 `GET`/`POST` 映射为 `list`/`create`，把成员级 `GET`/`PUT`/`PATCH`/`DELETE` 映射为 `retrieve`/`update`/`update`/`delete`。标签不影响两种约定推导出的操作路由。其他形状或不受支持的方法/形状组合通常会回退为规范化的坐标并给出构建警告；若该坐标得不出非空路由，构建失败。
+
+标签页面也遵循约定。`resource-action-v2` 把它们小写，所以 `User Management` 位于 `/api/tags/user-management`。更早的 `resource-action-v1` 保留标签的大小写：`/api/tags/User-Management`。标签的坐标——例如 `tags.Locations`——在两者之下相同。
+
+在 `resource-action-v2` 下，`sections: "hierarchical"` 改为在标签层级的路径上服务标签页面。标签的父级来自 `tag.parent` 或 `x-tagGroups`；`zero-trust` 之下的标签 `zero-trust-devices` 会去掉父级前缀，因此服务在 `/api/zero-trust/devices/`。本身不是标签的 `x-tagGroups` 分类没有页面，也不增加段。坐标与操作 URL 不变。页面的首段不得使用 Nimbus 为自己页面保留的段：`tags`、`schemas`、`webhooks`、`errors`、`changelog` 与 `index`；更深的段不受限，所以 `zones/schemas/` 没问题。两种设置下 `tagSegments` 都能替换某个标签的段，与保留段同名的标签就是靠它获得 URL：
+
+```ts
+routes: {
+  convention: "resource-action-v2",
+  sections: "hierarchical",
+  tagSegments: { tags: "tagging" },
+},
+```
+
+约定一经发布绝不改变；新路由以新名称发布。
+
+以确切可用的 `operationId` 为键的显式操作覆盖优先级最高，既能保住既有 URL，也能处理无法推导的路径：
+
+```ts
+routes: {
+  convention: "resource-action-v2",
+  operations: {
+    retrieveEvent: "events/get",
+  },
+},
+```
+
+操作也可以在规范里用 [`x-nimbus-route`](/api-reference/openapi/extensions#操作与小节的-url) 携带自己的 URL，标签则携带其段。顺序是：`routes.operations`（或 `routes.tagSegments`），然后 `x-nimbus-route`，最后是约定。
+
+没有可用 `operationId` 时，Nimbus 从方法与路径推导兜底坐标。`requireOperationId: true` 会拒绝该兜底，但改动既有 operation ID 仍会改变坐标。webhook 始终以其映射键为坐标，并发布在 `webhooks/<key>` 之下；为 webhook 配置操作覆盖会让构建失败。
+
+重命名坐标需要同步更新引用，并影响跨版本匹配。只改路由不会动基于坐标的引用，但会让指向旧 URL 的直链失效。Nimbus 不会自动创建该重定向；请在 Astro 或部署平台上加。
+
+### 切换约定
+
+从 `resource-action-v1` 迁移到 `resource-action-v2` 只改变标签页面 URL。给原本没有 `routes` 的集合加上 `routes` 则连操作 URL 也变。引用照常工作，因为它们命名的是坐标，但要为旧 URL 补重定向。
+
+系列中的每个版本可以用不同约定；版本切换器仍按坐标配对页面。
+
+### 坐标形态
+
+可寻址的不只是操作。Nimbus 为页面及其内部细节分配坐标：
+
+| API 条目 | 坐标示例 |
+| --- | --- |
+| API 根 | `api` |
+| 标签 | `tags.Events` |
+| 操作 | `retrieveEvent` |
+| 请求体字段 | `retrieveEvent.name` |
+| 参数 | `retrieveEvent.path.event_id` |
+| 响应 | `retrieveEvent.response.200` |
+| 附加媒体类型中的响应字段 | `retrieveEvent.response.200.text-csv.id` |
+| Schema（开启 [schema 页面](#schema-页面)时） | `Event` |
+| Schema 字段（开启 schema 页面时） | `Event.created_at` |
+| Webhook | `delivery.succeeded` |
+
+请求字段列表省略 `readOnly` 属性，响应字段列表省略 `writeOnly` 属性，因此这些字段在那里没有坐标。webhook 的载荷遵循响应规则。
+
+`readOnly` 字段请在它出现的地方——响应中——引用。在请求下引用它会让构建失败，并点名该响应字段。
+
+构建后的站点把坐标列在 `/nimbus-api/coordinates.json` 指名的文件里：见[站点发布的内容](/api-reference/citations#从正文按坐标链接)。
+
+## Schema 页面
+
+默认情况下，类型只在用到它们的操作上内联出现：请求与响应字段、以及每个联合变体下预览的属性都来自 `components/schemas`，但 schema 没有自己的页面。在大型 API 中，schema 页面的数量会超过操作页面。
+
+要为每个 schema 在 `/api/schemas/<Name>` 发布页面，设 `schemaPages: true`：
+
+```ts title="astro.config.ts"
+api: [
+  {
+    collection: "api",
+    spec: "./src/api/openapi.yaml",
+    schemaPages: true,
+  },
+],
+```
+
+此后每个 schema 还会获得：
+
+- 一个 Markdown 版本与一张 OG 图片；
+- sitemap、搜索与 `llms.txt` 条目；
+- 坐标——针对 schema 及其字段——出现在引用与 `coordinates.json` 中。
+
+联合变体、判别式映射与 `map<Name>` 值类型这类类型名会链接到其 schema 页面；没有页面时按文本渲染。
+
+关闭 schema 页面时，内容里指向 schema 或 schema 字段的 `api.ref:` 引用会让构建失败，并点名该设置。请改为引用用到该类型的操作。无论如何，schema 名都会占用其 `schemas/<Name>` 路由，因此开启 schema 页面不会与操作冲突。该设置作用于系列的每个版本。
+
+## 联合类型
+
+`oneOf`/`anyOf` 在其声明处展开，内联分支随规范嵌套一路展开：
+
+- 本身是联合的分支以 `union` 携带其分支。具名的在操作页面上展开一层：其分支中的具名联合仍显示为标签。
+- 是具名 schema 的分支以其键标注（`label`，也有 `name`），并在声明了 `title` 时携带 schema 的 `title`；起步模板的联合浏览器显示 `title ?? label`。存在 schema 页面时它会链接过去，并在操作页面上预览 schema 的属性，嵌套对象在内：其中的联合显示其分支，具名的显示为标签，内联的带其字段。预览的任何部分都不带锚点：schema 的字段以及字段里的分支属于它自己的页面，因此不带 `anchor`。组件渲染 `id={field.anchor}` 时不需要自己的规则。
+- 不是以 `$ref` 声明、而是内联声明的分支按其从 1 开始的位置寻址：`source` 字段的第二个分支是 `source.2`，其 `iban` 属性是 `source.2.iban`。它的字段始终展开、在页面上带锚点、可被引用。位置跟随文档，插入分支会让其后的分支重新编号。
+- 已在上方展开过的分支仍显示为标签，因此自引用 schema 在第一次重复处停止。
+- 内联的标量分支——例如多种字符串格式之一——携带其 `description`，并像字段一样以 `descriptionHtml` 携带其净化后的 HTML。起步模板的联合浏览器渲染 `descriptionHtml`。
+
+与联合并列声明的字段——如 `allOf: [{ oneOf: [A, B] }, { properties: { id } }]`——先显示，然后是附加其上的选项。此时请求体、字段、分支或 schema 页面同时携带 `fields`（或 `children`）与 `union`，组件两者都渲染，字段在前。
+
+Markdown 版本打印页面所展示的内容：嵌套分支作为嵌套列表、每个分支的字段，以及判别式的取值标在它选中的分支旁。具名分支存在 schema 页面时链接过去。开启 schema 页面时，只有当页面自身的字段在多个具名 schema 之间选择时才预览其字段，其余情况只链接。没有 schema 页面时则始终预览，因为没有别的地方展示其字段。
+
+深度没有上限。字段列表在 25,000 个字段处截断——远超实测过的任何规范——此时构建发出警告，点名被截断列表所属的操作或 schema。页面展示截至截断处的字段。

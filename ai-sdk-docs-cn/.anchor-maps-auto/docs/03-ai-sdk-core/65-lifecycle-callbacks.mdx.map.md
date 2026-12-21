@@ -14,6 +14,7 @@ Available Callbacks | 可用回调 | 可用回调
 `embed` and `embedMany` | `embed` 与 `embedMany` | embed-与-embedmany
 `rerank` | `rerank` | rerank
 `experimental_decide` | `experimental_decide` | experimental_decide
+`experimental_extract` | `experimental_extract` | experimental_extract
 Event Data Reference | 事件数据参考 | 事件数据参考
 Text Generation Events | 文本生成事件 | 文本生成事件
 onStart | onStart | onstart
@@ -31,5 +32,8 @@ Rerank Events | 重排序事件 | 重排序事件
 onStart | onStart | onstart
 onEnd | onEnd | onend
 Decision Events | 决策事件 | 决策事件
+onStart | onStart | onstart
+onEnd | onEnd | onend
+Extraction Events | 提取事件 | 提取事件
 onStart | onStart | onstart
 onEnd | onEnd | onend

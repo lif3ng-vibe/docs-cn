@@ -402,6 +402,27 @@ components:
         done:
           type: boolean
           description: 流中的最后一个事件为 true
+        done_reason:
+          type: string
+          description: 流结束的原因（如 "stop"、"length"）
+        total_duration:
+          type: integer
+          description: 生成响应所花费的时间（纳秒）
+        load_duration:
+          type: integer
+          description: 加载模型所花费的时间（纳秒）
+        prompt_eval_count:
+          type: integer
+          description: 提示词中的输入 token 数量
+        prompt_eval_duration:
+          type: integer
+          description: 评估未缓存提示词 token 所花费的时间（纳秒）
+        eval_count:
+          type: integer
+          description: 响应中生成的输出 token 数量
+        eval_duration:
+          type: integer
+          description: 生成 token 所花费的时间（纳秒）
     ThinkValue:
       description: 控制模型的思考输出。使用 `/api/show` 可查询所选模型支持的取值及默认值。`true` 表示请求思考，`false` 表示请求不输出思考内容，`null` 使用模型默认值。字符串取值由模型自定义；受支持的名称必须与 `/api/show` 完全一致。不支持数字。
       oneOf:
@@ -624,7 +645,13 @@ components:
           description: 序列化为文本的模型参数设置
         license:
           type: string
-          description: 模型的许可证
+          deprecated: true
+          description: 模型的全部许可证文本，多个许可证以换行连接。请改用 `licenses`
+        licenses:
+          type: array
+          items:
+            type: string
+          description: 每个许可证层一项，按清单顺序排列（例如基础模型与草稿模型来自不同发布者时）
         modified_at:
           type: string
           description: 最后修改时间戳（ISO 8601 格式）
@@ -1790,6 +1817,8 @@ paths:
               example:
                 parameters: "temperature 0.7\nnum_ctx 2048"
                 license: "Gemma Terms of Use \n\nLast modified: February 21, 2024..."
+                licenses:
+                  - "Gemma Terms of Use \n\nLast modified: February 21, 2024..."
                 capabilities:
                   - "completion"
                   - "thinking"

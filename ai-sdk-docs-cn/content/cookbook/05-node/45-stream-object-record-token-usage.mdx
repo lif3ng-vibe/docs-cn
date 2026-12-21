@@ -34,7 +34,12 @@ const result = streamText({
     console.log('Token usage:', usage);
   },
 });
+
+// Consume the stream so onEnd can record usage.
+await result.consumeStream();
 ```
+
+`onEnd` 回调只有在流被消费之后才会触发——例如通过迭代 `partialOutputStream`、用管道传输它，或调用 `result.consumeStream()`。如果不消费流，结果对象虽然已经创建，但回调永远不会被调用。
 
 ## `usage` Promise
 

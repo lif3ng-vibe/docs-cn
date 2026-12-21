@@ -9,6 +9,8 @@ description: WorkflowAgent 类的 API 参考。
 
 与 `ai` 包中的 [`ToolLoopAgent`](/docs/reference/ai-sdk-core/tool-loop-agent) 不同，`WorkflowAgent` 旨在经受住进程重启、暂停以等待人工审批，并与 Workflow DevKit 的步骤机制集成。
 
+`WorkflowAgent` 并未实现 `Agent` 接口，其选项、回调与结果都与 `ToolLoopAgent` 不同。完整清单请参阅[与 ToolLoopAgent 的差异](/docs/agents/workflow-agent#与-toolloopagent-的差异)。
+
 `WorkflowAgent` 支持 `runtimeContext`（共享的智能体状态）和 `toolsContext`（每个工具各自的上下文）。由于这些值可能跨越工作流与步骤边界，请保持它们为可序列化的持久化数据。与 `ToolLoopAgent` 不同，不要在上下文中放置函数、类实例、symbol、数据库客户端或 SDK 客户端；请传递标识符或配置，并在步骤函数内部重建不可序列化的资源。
 
 ```ts
@@ -102,11 +104,32 @@ console.log(result.messages);
         '智能体循环的默认停止条件。省略时，generate 默认最多 20 个步骤，而 stream 没有最大步数限制。使用 `isStepCount()` 来限定执行。每次调用的值会覆盖此默认值。',
     },
     {
+      name: 'toolCallConcurrency',
+      type: 'number',
+      isOptional: true,
+      description:
+        '步骤内本地工具调用的最大并发数，包括已批准的调用。必须是正整数。设为 1 可按模型顺序串行执行。默认无并发上限。可通过 prepareCall 修改；显式的 generate/stream 调用选项优先。由提供商执行的工具不受影响。',
+    },
+    {
+      name: 'includeMessagesInToolExecution',
+      type: 'boolean',
+      isOptional: true,
+      description:
+        '工具是否在其执行选项中以 `messages` 的形式接收对话。默认为 true。当工具的 execute 函数是工作流步骤时，其参数会作为步骤输入存储，因此每次工具调用都会重新存储一遍对话。当你的工具不读取 `messages` 时请设为 false；此时它们会收到一个空数组。每次调用的值会覆盖此默认值。',
+    },
+    {
       name: 'activeTools',
       type: 'ActiveTools<TTools>',
       isOptional: true,
       description:
         '默认的活跃工具集合。在不改变工具调用与结果类型的前提下，限制模型可以调用哪些工具。每次流式调用的值会覆盖此默认值。',
+    },
+    {
+      name: 'toolOrder',
+      type: 'ToolOrder<TTools>',
+      isOptional: true,
+      description:
+        '控制发送给提供商的工具顺序。列表可以是不完整的。未列在 `toolOrder` 中的工具会按字母顺序排在已列出的工具之后发送。工具名称仅限于工具集的字符串键。',
     },
     {
       name: 'output',
@@ -123,11 +146,18 @@ console.log(result.messages);
         "用于修复解析失败的工具调用的默认函数。在工作流中使用时，请为该函数标记 'use step'。每次流式调用的值会覆盖此默认值。",
     },
     {
+      name: 'experimental_refineToolInput',
+      type: 'ToolInputRefinement<TTools>',
+      isOptional: true,
+      description:
+        '可选映射，将工具名称映射到对已解析工具输入进行精修（refine）的函数。每个函数接收其工具的类型化输入，并且必须返回相同的输入类型形态。精修后的输入会用于 `generate()` 与 `stream()` 中的工具执行、输出部分、生命周期回调与遥测。每次流式调用的值会覆盖此默认值。',
+    },
+    {
       name: 'experimental_download',
       type: 'DownloadFunction',
       isOptional: true,
       description:
-        '用于 URL 的默认自定义下载函数。每次流式调用的值会覆盖此默认值。',
+        "用于 URL 的默认自定义下载函数。在工作流中使用时，请为该函数标记 'use step'，并在步骤内部创建所需的 fetch 传输，而不是让其跨越工作流边界传递。每次流式调用的值会覆盖此默认值。不可信的 URL 请参见[安全 URL 抓取](/docs/advanced/secure-url-fetching#核心文件下载)。",
     },
     {
       name: 'experimental_sandbox',
@@ -135,6 +165,13 @@ console.log(result.messages);
       isOptional: true,
       description:
         '默认的沙箱会话，会以 `experimental_sandbox` 的形式传递给工具描述与工具执行，并暴露给 `prepareStep`。每次流式调用的值会覆盖此默认值。',
+    },
+    {
+      name: 'toolApproval',
+      type: 'ToolApprovalConfiguration<TTools, TRuntimeContext>',
+      isOptional: true,
+      description:
+        "工具调用的默认审批配置。传入一个 `GenericToolApprovalFunction`，即可在单个回调中借助 `toolCall`、`tools`、`toolsContext`、`messages` 与 `runtimeContext` 处理所有工具调用；或者传入一个逐工具对象，其中每个键可以是一个状态（'not-applicable'、'approved'、'denied' 或 'user-approval'）、一个对象形式（例如 { type: 'denied', reason: 'blocked by policy' }），或者一个接收工具输入以及 `toolCallId`、`messages`、`toolContext` 与 `runtimeContext` 选项的 `SingleToolApprovalFunction`。此设置的优先级高于工具的 `needsApproval` 默认值。配置中的函数运行在工作流上下文中、持久化模型步骤之外，并且绝不会跨越步骤边界传递。每次流式调用的值会覆盖此默认值。",
     },
     {
       name: 'experimental_toolApprovalSecret',
@@ -388,6 +425,20 @@ console.log(result.messages);
         '在所有智能体步骤完成、响应结束时调用的回调。接收步骤、消息、文本、完成原因、总用量与上下文。如果 `stream()` 中也指定了，则两个回调都会触发（先构造函数中的）。',
     },
     {
+      name: 'onError',
+      type: 'WorkflowAgentOnErrorCallback',
+      isOptional: true,
+      description:
+        '发生错误时调用的回调。中止不会被上报。如果 `generate()` 或 `stream()` 中也指定了，则两个回调都会触发（先构造函数中的）。回调抛出的错误会被忽略。',
+    },
+    {
+      name: 'onAbort',
+      type: 'WorkflowAgentOnAbortCallback',
+      isOptional: true,
+      description:
+        '操作被中止时调用的回调。会接收之前所有已完成的步骤。如果 `generate()` 或 `stream()` 中也指定了，则两个回调都会触发（先构造函数中的）。回调抛出的错误会被忽略。',
+    },
+    {
       name: 'maxOutputTokens',
       type: 'number',
       isOptional: true,
@@ -455,6 +506,27 @@ console.log(result.messages);
       isOptional: true,
       description: '额外的提供商特定配置。',
     },
+    {
+      name: 'reasoning',
+      type: "LanguageModelV4CallOptions['reasoning']",
+      isOptional: true,
+      description:
+        '模型的推理（reasoning）力度。控制模型在生成响应之前进行多少推理。',
+    },
+    {
+      name: 'abortSignal',
+      type: 'AbortSignal',
+      isOptional: true,
+      description:
+        '此智能体上每次调用的默认中止信号。传递给 `generate()` 或 `stream()` 的 `abortSignal` 会覆盖它。',
+    },
+    {
+      name: 'allowSystemInMessages',
+      type: 'boolean',
+      isOptional: true,
+      description:
+        '是否允许在 `prompt` 或 `messages` 字段中出现系统消息。为 `false` 时，`prompt` 或 `messages` 中的系统消息会被拒绝，必须通过 `instructions` 提供。默认值：false。',
+    },
   ]}
 />
 
@@ -488,7 +560,7 @@ console.log(result.text);
 console.log(result.usage);
 ```
 
-接受 `WorkflowAgentGenerateOptions`，与 `stream()` 共享提示词/消息、指令、生成设置、工具与运行时上下文、准备、停止、输出以及生命周期选项。它不接受 `writable`、`includeRawChunks`、`experimental_transform`、`sendFinish` 或 `preventClose`。在没有配置停止条件的情况下，生成最多 20 个步骤后停止。`stream()` 保留其现有的无上限默认值。
+接受 `WorkflowAgentGenerateOptions`，与 `stream()` 共享提示词/消息、指令、生成设置、工具与运行时上下文、准备、停止、输出以及生命周期选项。它不接受 `writable`、`includeRawChunks`、`sendFinish` 或 `preventClose`。在没有配置停止条件的情况下，生成最多 20 个步骤后停止。`stream()` 保留其现有的无上限默认值。
 
 `include` 选项接受 `requestBody`、`responseBody` 和 `requestMessages` 布尔值，默认均为 `false`。仅当需要额外的请求/响应数据时才启用它们。当模型提供时，响应 ID、时间戳、模型 ID、请求头与提供商元数据都会保留。
 
@@ -502,7 +574,7 @@ console.log(result.usage);
 - `responseMessages` 包含生成的消息，即使 `prepareStep` 替换了输入历史。
 - `output` 默认为文本，或遵循构造函数/每次调用指定的输出规范。当输出不可用时（例如最终响应为 `tool-calls`），读取它会抛出 `NoOutputGeneratedError`。
 
-在工作流内部，`timeout` 限定模型调用，包括重试与暂停后的派发。它不会取消工具正在等待的 Hook。请使用 Workflow 运行时的 `run.cancel()` 来停止已暂停的运行。参见[截止时间、取消与重放](/docs/agents/workflow-agent#deadlines-cancellation-and-replay)。
+在工作流内部，`timeout` 限定模型调用，包括重试与暂停后的派发。它不会取消工具正在等待的 Hook。请使用 Workflow 运行时的 `run.cancel()` 来停止已暂停的运行。参见[截止时间、取消与重放](/docs/agents/workflow-agent#截止时间取消与重放)。
 
 生成失败会导致 Promise 被 reject。结束回调在完整输出解析之前运行；因此解析失败可能在 `onEnd` 已经运行后才导致 reject。现有的 Workflow 回调形态与准备优先级仍然适用；它们并非都与核心的回调 API 完全相同。
 
@@ -512,7 +584,7 @@ console.log(result.usage);
   模型响应；完整的工具/步骤耗时尚未上报。
 </Note>
 
-审批请求会出现在 `content` 与 `responseMessages` 中，无需 writable。要继续执行，请将 `responseMessages` 追加到原始历史中，并添加一条包含用户 `tool-approval-response` 的工具消息。请保留请求签名与工具调用输入；在续跑时使用相同的 `experimental_toolApprovalSecret` 环境变量引用。本地审批会在执行前校验，而由提供商执行的审批响应会被转发给提供商。参见[无需流式传输的审批往返](/docs/agents/workflow-agent#approval-round-trips-without-streaming)。
+审批请求会出现在 `content` 与 `responseMessages` 中，无需 writable。要继续执行，请将 `responseMessages` 追加到原始历史中，并添加一条包含用户 `tool-approval-response` 的工具消息。请保留请求签名与工具调用输入；在续跑时使用相同的 `experimental_toolApprovalSecret` 环境变量引用。本地审批会在执行前校验，而由提供商执行的审批响应会被转发给提供商。参见[无需流式传输的审批往返](/docs/agents/workflow-agent#无流式的审批往返)。
 
 ### `stream()`
 
@@ -523,6 +595,8 @@ const result = await agent.stream({
   messages: [{ role: 'user', content: [{ type: 'text', text: 'Hello' }] }],
 });
 ```
+
+除表格中的选项外，`stream()` 还接受构造函数的生成设置（`maxOutputTokens`、`temperature`、`topP`、`topK`、`presencePenalty`、`frequencyPenalty`、`stopSequences`、`seed`、`reasoning`、`maxRetries`、`headers`、`providerOptions`）以及 `abortSignal`。传递给 `stream()` 的值会覆盖构造函数中的值。
 
 <PropertiesTable
   content={[
@@ -569,10 +643,31 @@ const result = await agent.stream({
       description: "为此次调用覆盖工具选择策略。默认值：'auto'。",
     },
     {
+      name: 'toolCallConcurrency',
+      type: 'number',
+      isOptional: true,
+      description:
+        '为此次调用覆盖本地工具调用并发上限。必须是正整数。设为 1 可按模型顺序串行执行，包括已批准的调用。优先级高于构造函数与 prepareCall。',
+    },
+    {
+      name: 'includeMessagesInToolExecution',
+      type: 'boolean',
+      isOptional: true,
+      description:
+        '此次调用中，工具是否在其执行选项中以 `messages` 的形式接收对话。设为 false 则改为传入一个空数组。覆盖构造函数的值。',
+    },
+    {
       name: 'activeTools',
       type: 'ActiveTools<TTools>',
       isOptional: true,
       description: '在不改变工具调用与结果类型的前提下，限制此次调用可用的工具子集。',
+    },
+    {
+      name: 'toolOrder',
+      type: 'ToolOrder<TTools>',
+      isOptional: true,
+      description:
+        '控制发送给提供商的工具顺序。列表可以是不完整的。未列在 `toolOrder` 中的工具会按字母顺序排在已列出的工具之后发送。工具名称仅限于工具集的字符串键。',
     },
     {
       name: 'output',
@@ -583,9 +678,9 @@ const result = await agent.stream({
     },
     {
       name: 'timeout',
-      type: 'number',
+      type: 'WorkflowAgentTimeoutConfiguration',
       isOptional: true,
-      description: '模型调用的截止时间（毫秒）。在工作流内部，该绝对截止时间会在派发与重试时检查，并在暂停期间持续生效。它不会取消正在等待 Workflow Hook 的工具；请使用 run.cancel() 停止已暂停的运行。',
+      description: '模型调用的超时。数字形式，或对象形式中的 `totalMs`，是整个运行的一个截止时间（毫秒）。在工作流内部，该绝对截止时间会在派发与重试时检查，并在暂停期间持续生效。`stepMs` 限制每次模型调用。`firstChunkMs` 限制对每次模型调用首个输出的等待，`chunkMs` 限制两次输出之间的等待。超时不会取消正在等待 Workflow Hook 的工具；请使用 run.cancel() 停止已暂停的运行。',
     },
     {
       name: 'sendFinish',
@@ -612,16 +707,18 @@ const result = await agent.stream({
       description: "当工具调用无法解析时尝试自动恢复的回调。在工作流中使用时，请为该函数标记 'use step'。",
     },
     {
-      name: 'experimental_transform',
-      type: 'StreamTextTransform | Array<StreamTextTransform>',
+      name: 'experimental_refineToolInput',
+      type: 'ToolInputRefinement<TTools>',
       isOptional: true,
-      description: "流转换工厂，会在模型处理与可写输出之前按顺序应用于原始提供商事件。每个工厂必须同步返回一个 TransformStream 并保持流结构。在工作流中使用时，请为每个工厂标记 'use step'。",
+      description:
+        '可选映射，将工具名称映射到对已解析工具输入进行精修（refine）的函数。每个函数接收其工具的类型化输入，并且必须返回相同的输入类型形态。精修后的输入会用于 `generate()` 与 `stream()` 中的工具执行、输出部分、生命周期回调与遥测。覆盖构造函数默认值。',
     },
     {
       name: 'experimental_download',
       type: 'DownloadFunction',
       isOptional: true,
-      description: '用于获取文件/URL 的自定义下载函数。',
+      description:
+        "用于获取文件/URL 的自定义下载函数。在工作流中使用时，请为该函数标记 'use step'。不可信的 URL 请参见[安全 URL 抓取](/docs/advanced/secure-url-fetching#核心文件下载)。",
     },
     {
       name: 'experimental_sandbox',
@@ -629,6 +726,13 @@ const result = await agent.stream({
       isOptional: true,
       description:
         '沙箱会话，会以 `experimental_sandbox` 的形式传递给工具描述与工具执行，并暴露给 `prepareStep`。覆盖构造函数默认值。',
+    },
+    {
+      name: 'toolApproval',
+      type: 'ToolApprovalConfiguration<TTools, TRuntimeContext>',
+      isOptional: true,
+      description:
+        "工具调用的审批配置。传入一个 `GenericToolApprovalFunction`，即可在单个回调中借助 `toolCall`、`tools`、`toolsContext`、`messages` 与 `runtimeContext` 处理所有工具调用；或者传入一个逐工具对象，其中每个键可以是一个状态（'not-applicable'、'approved'、'denied' 或 'user-approval'）、一个对象形式（例如 { type: 'denied', reason: 'blocked by policy' }），或者一个接收工具输入以及 `toolCallId`、`messages`、`toolContext` 与 `runtimeContext` 选项的 `SingleToolApprovalFunction`。此设置的优先级高于工具的 `needsApproval` 默认值。配置中的函数运行在工作流上下文中、持久化模型步骤之外，并且绝不会跨越步骤边界传递。覆盖构造函数默认值。",
     },
     {
       name: 'experimental_toolApprovalSecret',
@@ -731,13 +835,15 @@ const result = await agent.stream({
       name: 'onError',
       type: 'WorkflowAgentOnErrorCallback',
       isOptional: true,
-      description: '在流式传输过程中发生错误时调用的回调。',
+      description:
+        '发生错误时调用的回调。中止不会被上报。如果构造函数中也指定了，则两个回调都会触发（先构造函数中的）。回调抛出的错误会被忽略。',
     },
     {
       name: 'onAbort',
       type: 'WorkflowAgentOnAbortCallback',
       isOptional: true,
-      description: '在操作被中止时调用的回调。会接收之前所有已完成的步骤。',
+      description:
+        '在操作被中止时调用的回调。会接收之前所有已完成的步骤。如果构造函数中也指定了，则两个回调都会触发（先构造函数中的）。回调抛出的错误会被忽略。',
     },
 
 ]}
@@ -772,6 +878,16 @@ const result = await agent.stream({
         '最后一个步骤的工具结果。只包括已执行的工具的结果。',
     },
     {
+      name: 'finishReason',
+      type: 'FinishReason',
+      description: '最后一个步骤的完成原因。',
+    },
+    {
+      name: 'totalUsage',
+      type: 'LanguageModelUsage',
+      description: '所有步骤合计的 token 用量。',
+    },
+    {
       name: 'error',
       type: 'unknown | undefined',
       description:
@@ -797,47 +913,6 @@ Workflow 会保存对已注册函数的引用，并在模型步骤内部加载�
 
 该回调可以是异步的。返回修复后的工具调用；如果无法完成修复则返回 `null`。
 修复策略请参见[工具调用修复](/docs/ai-sdk-core/tools-and-tool-calling#工具调用修复)。
-
-### `experimental_transform` 在工作流中
-
-将一个转换工厂或工厂数组传递给 `stream()`。
-为每个工厂标记 `'use step'`，以便 Workflow 能在模型步骤内部加载它。工厂必须
-同步返回一个 `TransformStream`。请保持捕获的值是可序列化的。
-
-```ts
-import type { LanguageModelV4StreamPart } from '@ai-sdk/provider';
-import { WorkflowAgent } from '@ai-sdk/workflow';
-import { getWritable } from 'workflow';
-
-function uppercaseText() {
-  'use step';
-
-  return new TransformStream<
-    LanguageModelV4StreamPart,
-    LanguageModelV4StreamPart
-  >({
-    transform(part, controller) {
-      controller.enqueue(
-        part.type === 'text-delta'
-          ? { ...part, delta: part.delta.toUpperCase() }
-          : part,
-      );
-    },
-  });
-}
-
-export async function uppercaseWorkflow() {
-  'use workflow';
-
-  const agent = new WorkflowAgent({ model: 'openai/gpt-5' });
-
-  return agent.stream({
-    messages: [{ role: 'user', content: 'Write a short greeting.' }],
-    writable: getWritable(),
-    experimental_transform: uppercaseText,
-  });
-}
-```
 
 ## 工具函数
 
@@ -867,15 +942,21 @@ UI 消息块并非一一对应，因此不要将 UI 块索引传递给
 `getReadable`。负数尾部索引要求持久化流已经
 存储了 `UIMessageChunk` 对象。
 
-### `toUIMessageChunk()`
+此外还接受 AI SDK Core 的 `toUIMessageChunk` 所提供的逐部分选项：
+`sendReasoning`（默认 `true`）、`sendSources`（默认 `false`）、`onError`
+和 `redactToolErrors`。
 
-将单个 `ModelCallStreamPart` 转换为 `UIMessageChunk`。对于无法映射为 UI 块的部分返回 `undefined`。
+### `toUIMessageChunk(part, options?)`
+
+使用 AI SDK Core 的 `toUIMessageChunk` 将单个 `ModelCallStreamPart` 转换为 `UIMessageChunk`。对于无法映射为 UI 块的部分返回 `undefined`。
 
 ```ts
 import { toUIMessageChunk } from '@ai-sdk/workflow';
 
-const uiChunk = toUIMessageChunk(modelCallPart);
+const uiChunk = toUIMessageChunk(modelCallPart, { sendSources: true });
 ```
+
+接受可选的 `sendReasoning`、`sendSources`、`onError` 和 `redactToolErrors` 选项（与 AI SDK Core 的默认值一致）。
 
 ## 类型
 
@@ -888,6 +969,21 @@ type ActiveTools<TTools extends ToolSet> =
 ```
 
 将工作流智能体调用限制在列出的工具名称内。`undefined` 表示不应用任何工具限制。
+
+### `WorkflowAgentTimeoutConfiguration`
+
+```ts
+type WorkflowAgentTimeoutConfiguration =
+  | number
+  | {
+      totalMs?: number;
+      stepMs?: number;
+      firstChunkMs?: number;
+      chunkMs?: number;
+    };
+```
+
+`generate()` 与 `stream()` 的 `timeout` 选项。数字表示整个运行的总截止时间（毫秒）。`generate()` 使用 `totalMs` 与 `stepMs`。`stream()` 使用全部四个值。参见[截止时间、取消与重放](/docs/agents/workflow-agent#截止时间取消与重放)。
 
 ### `InferWorkflowAgentUIMessage`
 
@@ -1056,10 +1152,8 @@ console.log(result.output);
 
 ### 带工具审批的智能体
 
-对于 `WorkflowAgent`，工具审批是在工具定义上通过
-`needsApproval` 配置的。对于 `generateText`、`streamText` 和 `ToolLoopAgent`，
-请改用
-`toolApproval`。
+工具审批可以在工具定义上通过 `needsApproval` 配置，也可以在智能体上通过
+`toolApproval` 配置。`toolApproval` 配置的优先级高于 `needsApproval`。
 
 ```ts
 import { WorkflowAgent } from '@ai-sdk/workflow';

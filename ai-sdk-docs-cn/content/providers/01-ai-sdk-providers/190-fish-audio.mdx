@@ -1,32 +1,60 @@
 ---
 title: Fish Audio
-description: 了解如何在 AI SDK 中使用 Fish Audio 提供商。
+description: 了解如何通过 AI Gateway 与直连提供商使用 Fish Audio。
 ---
 
 # Fish Audio 提供商
 
 [Fish Audio](https://fish.audio/) 提供商包含语音生成（S1 与
-S2 模型）和语音转文本（speech-to-text）转写支持。
+S2 模型）和语音转文本（speech-to-text）转写支持。你可以通过 [AI Gateway](/providers/ai-sdk-providers/ai-gateway)（推荐）使用 Fish Audio 模型，或使用 `@ai-sdk/fish-audio` 直接连接。
 
-## 安装
+```ts provider="fish-audio" model="fish-audio/s2.1-pro"
+import { generateSpeech } from 'ai';
+__PROVIDER_IMPORT__;
+import { writeFile } from 'node:fs/promises';
 
-Fish Audio 提供商包含在 `@ai-sdk/fish-audio` 模块中，可以通过以下方式安装：
+const { audio } = await generateSpeech({
+  model: __SPEECH_MODEL__,
+  text: 'Hello, world!',
+  outputFormat: 'mp3',
+});
 
-<Tabs items={['pnpm', 'npm', 'yarn', 'bun']}>
-  <Tab>
-    <Snippet text="pnpm add @ai-sdk/fish-audio" dark />
-  </Tab>
-  <Tab>
-    <Snippet text="npm install @ai-sdk/fish-audio" dark />
-  </Tab>
-  <Tab>
-    <Snippet text="yarn add @ai-sdk/fish-audio" dark />
-  </Tab>
+await writeFile('speech.mp3', audio.uint8Array);
+```
 
-  <Tab>
-    <Snippet text="bun add @ai-sdk/fish-audio" dark />
-  </Tab>
-</Tabs>
+## 使用 AI Gateway
+
+对于模型字符串，AI SDK 默认使用 AI Gateway。网关（Gateway）通过单一 API 密钥提供跨提供商的模型访问，并支持用量与成本追踪。安装 `ai`：
+
+<InstallPackages packages="ai" />
+
+在你的环境中设置 [AI Gateway API 密钥](https://vercel.com/docs/ai-gateway/getting-started)：
+
+```bash
+export AI_GATEWAY_API_KEY=your_api_key_here
+```
+
+Vercel 部署还可以使用 [OIDC 认证](/providers/ai-sdk-providers/ai-gateway#oidc-身份验证vercel-部署)。配置请参阅 [AI Gateway 提供商文档](/providers/ai-sdk-providers/ai-gateway)，可用模型请参阅[模型目录](https://vercel.com/ai-gateway/models)。
+
+网关功能与提供商选项的支持情况取决于模型以及处理请求的提供商。参见 [Gateway 提供商选项](https://vercel.com/docs/ai-gateway/models-and-providers/provider-options)。
+
+## 使用 `@ai-sdk/fish-audio`
+
+如需直接访问 Fish Audio，请安装 `ai` 和 `@ai-sdk/fish-audio`：
+
+<InstallPackages packages="ai @ai-sdk/fish-audio" />
+
+在 `FISH_AUDIO_API_KEY` 环境变量中设置你的 Fish Audio API 凭证：
+
+```bash
+export FISH_AUDIO_API_KEY=your_api_key_here
+```
+
+AI Gateway 并不暴露 `@ai-sdk/fish-audio` 中的所有 API。若需提供商特有的 API 或自定义连接设置，请使用直连提供商。
+
+<Note>
+  以下章节介绍直连的 `@ai-sdk/fish-audio` 提供商，包括其模型工厂方法与设置。网关侧的模型与功能可用性可能有所不同。
+</Note>
 
 ## 提供商实例
 
@@ -49,7 +77,9 @@ const fishAudio = createFishAudio({
 
 你可以使用以下可选设置来定制 Fish Audio 提供商实例：
 
-- **apiKey** _string_
+- **apiKey** _string | PromiseLike&lt;string&gt; | (() =&gt; string | PromiseLike&lt;string&gt;)_
+
+  可以传入同步或异步回调，在每次请求前解析密钥。缓存与刷新凭证由该回调负责。
 
   通过 `Authorization` 请求头发送的 API 密钥。
   默认值为 `FISH_AUDIO_API_KEY` 环境变量。
@@ -244,12 +274,19 @@ Fish Audio 支持 `wav`、`pcm`、`mp3` 和 `opus` 输出格式。任何其他
 
 ### 模型能力
 
-| 模型            | 多说话人             | 说明                                                                      |
-| --------------- | ------------------- | ------------------------------------------------------------------------- |
-| `s1`            |                     | 忽略 `normalizeLoudness`                                                  |
-| `s2-pro`        | <Check size={18} /> | 支持 `normalizeLoudness`                                                  |
-| `s2.1-pro`      | <Check size={18} /> | 推荐的默认模型；支持 `normalizeLoudness`                                   |
-| `s2.1-pro-free` |                     | 免费开发者档；不保证出声延迟或数据处理                                     |
+可以使用 `@ai-sdk/fish-audio` 中的 `fishAudioModelCapabilities(modelId)` 按端点分组查询某个模型声明的能力和提供商选项。
+
+{/* model-capabilities:fish-audio-speech:start */}
+
+| 模型       | 多说话人    | 响度归一化 | 指令       |
+| ---------- | ----------- | ---------- | ---------- |
+| `s1`       | <Cross />   | <Cross />  | <Cross />  |
+| `s2-pro`   | <Check />   | <Check />  | <Cross />  |
+| `s2.1-pro` | <Check />   | <Check />  | <Cross />  |
+
+{/* model-capabilities:fish-audio-speech:end */}
+
+`s2.1-pro` 是推荐的默认模型。`s2.1-pro-free` 开发者档不保证出声延迟（time-to-first-audio）或数据处理；多说话人与响度归一化支持未在此声明。
 
 <Note>
   目前不支持流式文本转语音（Fish Audio 的 TTS-live WebSocket 与带时间戳的
@@ -336,6 +373,38 @@ console.log(result.providerMetadata?.fishAudio?.language); // 'English'
 
 ### 模型能力
 
-| 模型           | 语音转写             | 时长                | 分段                | 语言                |
-| -------------- | ------------------- | ------------------- | ------------------- | ------------------- |
-| `transcribe-1` | <Check size={18} /> | <Check size={18} /> | <Check size={18} /> | <Check size={18} /> |
+{/* model-capabilities:fish-audio-transcription:start */}
+
+| 模型           | 语音转写    | 流式       | 时长      | 分段                                                     | 语言      |
+| -------------- | ----------- | --------- | --------- | ------------------------------------------------------ | --------- |
+| `transcribe-1` | <Check />   | <Cross /> | <Check /> | 条件性：除非 ignoreTimestamps 为 true，否则会返回。 | <Check /> |
+
+{/* model-capabilities:fish-audio-transcription:end */}
+
+### 提供商选项目录
+
+{/* model-capabilities:fish-audio-provider-options:start */}
+
+| 操作          | 选项                        | 说明                                                                                                                                                                                                                                                                                                                                    |
+| ------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| speech        | `referenceId`               | 语音模型 ID。单个 ID 选择一位说话人；数组则启用多说话人对话（S2-Pro 模型），此时文本必须使用 `<\|speaker:0\|>` 这样的说话人 token 标记发言轮次。说话人索引对应其在数组中的位置。优先级高于顶层的 `voice` 选项。                                                                                             |
+| speech        | `sampleRate`                | 输出采样率（Hz）。未设置时回退为该格式的默认值（wav/pcm/mp3 为 44100 Hz，opus 为 48000 Hz）。                                                                                                                                                                                                                     |
+| speech        | `mp3Bitrate`                | mp3 输出的比特率（kbps）。其他格式会忽略该选项。                                                                                                                                                                                                                                                                            |
+| speech        | `opusBitrate`               | opus 输出的比特率（bps），其中 `-1000` 表示自动。其他格式会忽略该选项。                                                                                                                                                                                                                                                     |
+| speech        | `latency`                   | 延迟/质量权衡。`normal` 质量最好，`balanced` 降低延迟，`low` 速度最快。                                                                                                                                                                                                                                                  |
+| speech        | `volume`                    | 音量偏移（dB）。负值更安静。                                                                                                                                                                                                                                                                                        |
+| speech        | `normalizeLoudness`         | 响度归一化。S2 家族（`s2-pro` 与 `s2.1-pro`）支持该选项。Fish Audio 会在 `s1` 上接受它但直接忽略，因此这种情况下提供商会发出警告。                                                                                                                                                               |
+| speech        | `temperature`               | 控制表现力。取值越高变化越丰富，越低则越稳定。                                                                                                                                                                                                                                                                          |
+| speech        | `topP`                      | 通过核采样（nucleus sampling）控制多样性。                                                                                                                                                                                                                                                                          |
+| speech        | `chunkLength`               | 处理时的文本分段大小。                                                                                                                                                                                                                                                                                              |
+| speech        | `minChunkLength`            | 拆分为新分段前所需的最小字符数。                                                                                                                                                                                                                                                                                    |
+| speech        | `normalize`                 | 英文和中文的文本归一化。有助于提升数字的稳定性。                                                                                                                                                                                                                                                                |
+| speech        | `maxNewTokens`              | 每个文本分段最多生成的音频 token 数。                                                                                                                                                                                                                                                                           |
+| speech        | `repetitionPenalty`         | 大于 1.0 的值会抑制重复的音频模式。                                                                                                                                                                                                                                                                                 |
+| speech        | `conditionOnPreviousChunks` | 复用先前音频作为上下文，以保证各分段之间声音的一致性。                                                                                                                                                                                                                                                              |
+| speech        | `earlyStopThreshold`        | 批处理中使用的提前停止阈值。                                                                                                                                                                                                                                                                                        |
+| speech        | `features`                  | 透传给推理后端的请求级开关，例如 `['quality-guard']`。                                                                                                                                                                                                                                                           |
+| transcription | `language`                  | 音频的语言。仅作提示。Fish Audio 会把它传给模型，但自动检测的结果是权威的，会覆盖它，因此它既不会改变转写文本，也不会改变报告的语言。检测到的语言通过 `result.language` 报告。                                                                                                                 |
+| transcription | `ignoreTimestamps`          | 是否跳过精确时间戳。对应 Fish Audio 的 `ignore_timestamps` 参数，其 API 默认值为 `true`。本提供商默认将其设为 `false`，以便填充 `result.segments`。Fish Audio 文档说明对短于 30 秒的音频会带来额外延迟；将其设为 `true` 可用分段换取更低延迟。 |
+
+{/* model-capabilities:fish-audio-provider-options:end */}

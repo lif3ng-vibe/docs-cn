@@ -1,0 +1,189 @@
+---
+title: "Dagster"
+description: "连接 Dagster，让 OpenSRE 能够排查流水线运行失败、资产物化（asset materialization）错误以及传感器（sensor）或调度（schedule）未触发问题"
+---
+
+## 概述
+
+OpenSRE 使用 Dagster GraphQL API 排查数据流水线故障——获取最近的运行及其状态、失败运行的完整事件日志与根因异常、资产物化历史，以及传感器或调度 tick 历史。既适用于 Dagster OSS（`dagster dev` 与自托管的 dagster-webserver），也适用于 Dagster+（SaaS 版）。
+
+## 前置条件
+
+- 一个可访问的 dagster-webserver 实例：
+  - **Dagster OSS**：在本地运行 `dagster dev -f jobs.py`，或部署 `dagster-webserver`。默认端口 `3000`。
+  - **Dagster+**：一个处于活动状态的部署（deployment），例如 `https://<org>.dagster.cloud/<deployment>` 或 `https://<org>.<region>.dagster.cloud/<deployment>`。
+- OpenSRE 环境到 webserver 的网络访问
+- 对于 Dagster+：需要 **Organization Settings → Tokens → User Tokens**（组织设置 → 令牌 → 用户令牌）中的 **User Token**（用户令牌）——不能用 Agent Token，GraphQL 端点会拒绝 Agent Token
+
+## 设置
+
+### 方式 1：交互式 CLI
+
+```bash
+opensre integrations setup dagster
+```
+
+系统会提示你输入：
+
+- **Dagster webserver URL**——OSS 本地开发用 `http://localhost:3000`，Dagster+ 用 `https://<deployment>.dagster.cloud/<env>`（客户端会自行追加 `/graphql`）
+- **Dagster API token**——Dagster+ 必填；未启用认证的 OSS 留空即可
+
+设置过程会通过 GraphQL `version` 探测进行校验，把 `DAGSTER_ENDPOINT` 写入 `.env`，并将 API token（如提供）持久化到 `~/.opensre/credentials.json`。
+
+### 方式 2：环境变量
+
+```bash
+DAGSTER_ENDPOINT=https://your-org.dagster.cloud/prod
+DAGSTER_API_TOKEN=...
+```
+
+| 变量 | 默认值 | 描述 |
+| --- | --- | --- |
+| `DAGSTER_ENDPOINT` | — | **必填。** dagster-webserver 的基础 URL。末尾带 `/graphql` 也可以，会被自动去除 |
+| `DAGSTER_API_TOKEN` | _（空）_ | Dagster+ 必填。未启用认证的本地 OSS 留空。以 `Dagster-Cloud-Api-Token` 头发送 |
+
+### 方式 3：持久化存储
+
+```json
+{
+  "version": 1,
+  "integrations": [
+    {
+      "id": "dagster-prod",
+      "service": "dagster",
+      "status": "active",
+      "credentials": {
+        "endpoint": "https://your-org.dagster.cloud/prod",
+        "api_token": "..."
+      }
+    }
+  ]
+}
+```
+
+## 凭据
+
+**端点**（Endpoint）：浏览器地址栏中截至部署名称的那段 URL，例如 `https://acme.dagster.cloud/prod`（取自 `…/prod/runs`）。欧盟（EU）账户使用区域子域名，例如 `https://acme.eu.dagster.cloud/prod`。
+
+**API token（Dagster+）：**
+
+1. 用户菜单 → **Organization Settings**（组织设置）
+2. **Tokens**（令牌）标签页 → **+ Create user token**（创建用户令牌）
+3. 立即复制 token（只显示一次）
+
+User Token 沿用用户在每个部署中的角色。对于 OpenSRE 发出的只读查询，Viewer（查看者）角色就足够了。
+
+> **Token 类型很重要。** 请使用 **User Token**（用户令牌），而非 **Agent Token**（代理令牌）。Agent Token 用于 Hybrid agent 的认证，在 GraphQL 上会返回 HTTP 401。
+
+### 本地快速测试
+
+```bash
+uv pip install dagster dagster-webserver   # 或者：pip install ...
+cat > jobs.py << 'EOF'
+from dagster import job, op
+
+
+@op
+def deploy_payment_service():
+    raise RuntimeError("payment-service deploy failed: connection refused to billing-api")
+
+
+@job
+def payment_service_deploy():
+    deploy_payment_service()
+EOF
+
+dagster dev -f jobs.py -p 3001
+```
+
+在第二个终端里发起一次真实的运行，这样才有可供排查的对象：
+
+```bash
+curl -s -X POST http://localhost:3001/graphql -H "Content-Type: application/json" -d '{
+  "query": "mutation { launchRun(executionParams: {selector: {repositoryLocationName: \"jobs.py\", repositoryName: \"__repository__payment_service_deploy\", jobName: \"payment_service_deploy\"}}) { __typename ... on LaunchRunSuccess { run { runId status } } } }"
+}'
+```
+
+```bash
+export DAGSTER_ENDPOINT="http://localhost:3001"
+export OPENSRE_INTEGRATIONS_STORE_PATH="$(mktemp /tmp/opensre-dagster-demo.XXXXXX)"
+```
+
+这个空的临时集成存储可以避免已保存的集成覆盖演示用的端点。
+
+验证：
+
+```bash
+opensre integrations verify dagster
+```
+
+```
+SERVICE │ SOURCE    │ STATUS   │ DETAIL
+dagster │ local env │ ✓ passed │ Connected to Dagster version 1.13.18.
+```
+
+导出的端点也会让 Dagster 在聊天中可用，无需单独的设置步骤。
+
+现在向智能体（agent）询问这次失败的运行：
+
+```bash
+opensre
+```
+
+提问：*payment_service_deploy 这个 Dagster 作业为什么失败了？*
+
+智能体会列出失败的运行并拉取该运行的事件日志，在这个本地作业上找到真实原因：`deploy_payment_service` op 在 `jobs.py:6` 处抛出了 `RuntimeError('payment-service deploy failed: connection refused to billing-api')`。
+
+收尾时，在运行 `dagster dev` 的终端里按 `Ctrl-C`，然后在第二个终端里删除临时存储并取消演示变量：
+
+```bash
+rm -f "$OPENSRE_INTEGRATIONS_STORE_PATH"
+unset DAGSTER_ENDPOINT OPENSRE_INTEGRATIONS_STORE_PATH
+```
+
+`dagster dev` 退出时，临时的 `DAGSTER_HOME` 会被移除。
+
+## 工具
+
+| 工具 | 功能 |
+| --- | --- |
+| `list_dagster_runs` | 最近的运行，含状态、作业名、时间戳和时长；可按状态 / 作业过滤 |
+| `get_dagster_run_logs` | 某次运行的事件日志；从 `error.cause` 中提取用户代码异常 |
+| `list_dagster_assets` | 资产列表，含最近一次物化时间戳和 run id |
+| `list_dagster_sensor_ticks` | 通过完整的 `SensorSelector` 三元组获取 tick 历史 |
+| `list_dagster_schedule_ticks` | 通过完整的 `ScheduleSelector` 三元组获取 tick 历史 |
+
+OpenSRE 发出的 GraphQL 查询均为**只读**（不含 mutation）。
+
+## 验证
+
+```bash
+opensre integrations verify dagster
+```
+
+预期输出：
+
+```
+SERVICE    SOURCE       STATUS    DETAIL
+dagster    local env    passed    Connected to Dagster version 1.13.6.
+```
+
+验证器会发出 `query { version }`，成功时报告正在运行的 Dagster 版本。
+
+## 故障排查
+
+| 症状 | 解决方法 |
+| --- | --- |
+| **返回 HTTP 401 且响应体为 HTML** | 通常是：(1) 用了 Agent Token 而不是 User Token；(2) 用户在该部署上没有角色；(3) token 已被吊销——请检查 Organization Settings → Tokens（组织设置 → 令牌） |
+| **响应中的 JSON 无效** | URL 不对（用了 UI 路径而非 GraphQL）。只粘贴截至部署名称的基础地址；`/graphql` 会自动追加 |
+| **连接被拒绝** | 在本地启动 `dagster dev -f jobs.py`，或检查 Dagster+ 部署状态 |
+| **`InvalidPipelineRunsFilterError`** | 使用有效的 `RunStatus`：`QUEUED`、`NOT_STARTED`、`MANAGED`、`STARTING`、`STARTED`、`SUCCESS`、`FAILURE`、`CANCELING`、`CANCELED` |
+| **`RunNotFoundError`** | 确认 run id 与部署 slug 相互匹配 |
+| **`SensorNotFoundError` / `ScheduleNotFoundError`** | 确认 selector 三元组中的名称与 UI 中完全一致 |
+
+## 安全
+
+- 优先在服务型用户账户上使用专用的 User Token（Dagster+ 没有一等的服务账户）。
+- 不要把 token 提交到版本控制——请使用 `.env` 或 `~/.opensre/integrations.json`。
+- 在 Organization Settings → Tokens（组织设置 → 令牌）中轮换 / 吊销 token。
+- 对于未启用认证的本地 OSS，请把 webserver 限制在 localhost 或私有网络内。

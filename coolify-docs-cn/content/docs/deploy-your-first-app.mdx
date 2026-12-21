@@ -433,11 +433,11 @@ Coolify MCP 可以检查和启动现有资源，但其当前的工具无法创�
 
 </Callout>
 
-完成[设置 Coolify MCP](/mcp/setup) 后，为这个端到端工作流创建一个 `root` 令牌，然后把应用 UUID 或其准确名称告诉你的 MCP 客户端。提示词需要检查应用、启动应用、再次检查应用。`deploy` 令牌无法执行这些读取操作，因为选择 `deploy` 会创建仅能部署的令牌。
+完成[设置 Coolify MCP](/mcp/setup) 后，为这个端到端工作流创建一个 `root` 令牌，然后把应用 UUID 或其准确名称告诉你的 MCP 客户端。提示词需要检查应用、启动应用、再次检查应用。仅含 `deploy` 的令牌无法执行这些读取操作。
 
 <Callout type="warning" title="教程结束后请吊销 root 令牌">
 
-`root` 令牌会绕过 `read`、`write` 和 `deploy` 端点检查，并能返回支持的敏感数据。它仍然只限于当前团队使用，但其权限超出了日常 MCP 使用所需。完成这次首次部署后请吊销它。
+`root` 令牌会绕过 `read`、`write`、`delete` 和 `deploy` 端点检查，并能返回支持的敏感数据。它仍然只限于当前团队使用，但其权限超出了日常 MCP 使用所需。完成这次首次部署后请吊销它。
 
 </Callout>
 

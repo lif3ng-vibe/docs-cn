@@ -19,7 +19,7 @@ npx claude-mem@latest install --ide t3code
 
 ## 配置了什么
 
-安装器会读取 `~/.t3/userdata/settings.json`，其中可能同时包含 `providerInstances` 和旧版 `providers`。显式实例会覆盖其默认槽位上的旧版条目。已禁用的提供商会直接跳过。
+安装器会读取 `~/.t3/userdata/settings.json`，其中可能同时包含 `providerInstances` 和旧版 `providers`。显式实例会覆盖其默认槽位上的旧版条目。已禁用的提供商会直接跳过。T3 只保存与默认值不同的内容，因此没有已保存条目的内置 Codex 或 Claude Code 提供商，只要其主目录存在就视为启用；若其 CLI 缺失，则跳过并给出提示。
 
 | T3 提供商 | Claude-Mem 安装动作 |
 | --- | --- |
@@ -52,7 +52,7 @@ npx claude-mem t3code uninstall
 
 status 命令检查提供商配置、插件启用状态、插件市场注册以及运行时资源。它不会声明 hook 已获信任或捕获已经生效：请在服务器机器上打开 Claude-Mem 查看器（`http://localhost:37777`），确认新会话确实产出了观察记录。
 
-卸载只在已配置的原生主目录中停用 Claude-Mem，保留其他插件和提供商设置。这也会一并停用共享这些主目录的独立 CLI 里的 Claude-Mem。卸载后请重启 T3 Code。主命令 `npx claude-mem uninstall` 同样会执行这套清理；记忆数据会保留。
+卸载只在已配置的原生主目录中停用 Claude-Mem，保留其他插件和提供商设置。这也会一并停用共享这些主目录的独立 CLI 里的 Claude-Mem。T3 仅作为未保存默认值使用的主目录会保持开启，`t3code uninstall` 会逐一指出这些目录。卸载后请重启 T3 Code。主命令 `npx claude-mem uninstall` 同样会执行这套清理；记忆数据会保留。
 
 ## 故障排查
 

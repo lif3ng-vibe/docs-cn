@@ -1,7 +1,7 @@
 ---
 title: "在 Orca 中使用 GLM-5.2"
 description: "配置 Claude Code 及其他 CLI 智能体外壳，在 Orca worktree 中运行 GLM-5.2。"
-source: "https://www.onorca.dev/docs/agents/glm-agent"
+source: "https://orca.dev/docs/agents/glm-agent"
 ---
 
 GLM-5.2 通过你既有的智能体外壳（agent harness）在 Orca 中运行。在 Claude Code、OpenCode、Cline、Kilo Code、Roo Code、Droid、OpenClaw 或其他 CLI 智能体中配置好 GLM-5.2，然后从 Orca 的选择器启动该智能体即可。

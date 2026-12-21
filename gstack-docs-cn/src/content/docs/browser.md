@@ -5,7 +5,8 @@ title: "浏览器——Aside 优先，gstack 自带浏览器作回退"
 
 gstack 的浏览器门面，一册讲完。每一个会打开网页的技能——`/browse`、`/qa`、
 `/qa-only`、`/design-review`、`/canary`、`/benchmark`、`/scrape`、
-`/devex-review`，以及 `/ship`、`/spec`、`/land-and-deploy`、`/setup-deploy`、
+`/devex-review`，以及 `/gstack-ship`、`/spec`、`/land-and-deploy`、
+`/setup-deploy`、
 `/office-hours` 内的第三方网页操作——都优先驱动 [Aside](https://aside.com) AI
 浏览器（macOS 15+）。它是你真实的浏览器：真实的 cookie、真实已登录的账号、你实际
 开着的标签页。agent 只在自己打开的标签页里干活，干完就关掉，除非你点名，否则绝不
@@ -57,10 +58,14 @@ cookie 导入，以及 `/pair-agent` 隧道。什么都没有删掉；它如今�
    它开过的每个标签页都被关闭。一个流程——打开、操作、留证——放在一个脚本里
    （120 秒预算）。退出码恒为 0，因此每个脚本都以 `console.log("GSTACK_STEP_OK")`
    收尾，缺少这个哨兵值（或出现以 `[error` 开头的行）即失败。
-8. **产物经会话目录流出。** 相对路径的 `screenshot`/`pdf` 落在 Aside 的逐运行
-   目录里；脚本打印 `ASIDE_DIR=<pwd>`，bash 再把文件拷进报告目录。绝不打印图像
-   数据——stdout 会截断。
-9. **给用户看。** 拷出的截图用 Read 工具打开，内联呈现。JPEG 质量 60 可控制
+8. **产物经 stdout 流出。** 一次性 `aside repl` 在脚本结束时会删掉自己的会话
+   目录，其沙箱拒绝该目录之外的每一个路径，因此存在那里的文件在 bash 来得及
+   拷走之前就没了（#4784）。要保存文件的脚本须经
+   `bin/gstack-aside-repl --out <dir>` 运行，它为脚本提供
+   `saveArtifact(name, bytes)`：每次调用把字节作为一行 base64 打印在逐运行
+   标记之后，封装层把它们写到 `<dir>/<name>`，并在原位置打印
+   `SAVED=<path>`。绝不亲自打印图像数据。
+9. **给用户看。** 保存的截图用 Read 工具打开，内联呈现。JPEG 质量 60 可控制
    体积。
 10. **确定性优先。** 凡能表达成步骤的一律用 `aside repl`；`aside exec "<task>"`
     （Aside 自带的 agent）只用于开放式的只读阅读——同样的会话、同样的同意规则，
@@ -74,8 +79,9 @@ cookie 导入，以及 `/pair-agent` 隧道。什么都没有删掉；它如今�
 screenshot/pdf/waitForSelector/waitForURL/waitForLoadState/reload/goBack/content`，
 经 `pg._sendToTarget(method, params)` 的原生 CDP，locator 的
 `click/fill/check/selectOption/press/hover/textContent/innerText/isVisible/
-count/screenshot/waitFor`，以及全局对象 `fs`（promises，仅限会话目录）、
-`path`、`Buffer`、`pwd`、`fetch`（带用户 cookie）、`sleep`。仅此而已：没有
+count/screenshot/waitFor`、`saveArtifact`（由 `gstack-aside-repl` 添加），以及
+全局对象 `fs`（promises，仅限会话目录）、`path`、`Buffer`、`pwd`、`fetch`
+（带用户 cookie）、`sleep`。仅此而已：没有
 `process`、`require`、`import`，没有视口设置接口（用 CDP
 `Emulation.setDeviceMetricsOverride`），没有控制台事件钩子（像范例集里那样，在
 `goto` 之前经 CDP 装一个），也没有 `file://` 导航。
@@ -91,8 +97,8 @@ count/screenshot/waitFor`，以及全局对象 `fs`（promises，仅限会话目
 | `/benchmark` | 在真实加载中，从页面自身的 `performance` 条目读出导航与资源耗时。 |
 | `/scrape` | 用 `aside repl` 做提取原型，把表格、列表或价格作为结构化数据交回。只读。 |
 | `/devex-review` | 走真实的上手流程并计时，内联携带范例集。 |
-| `/ship`、`/spec`、`/land-and-deploy`、`/setup-deploy`、`/office-hours` | 第三方网页操作（供应商控制台、API 密钥、webhook）以 Aside 驱动的方式贯穿你的真实会话提供，任何变更类操作都要过一问式同意门禁。 |
-| `/plan-ceo-review`、`/plan-eng-review`、`/plan-devex-review`、`/design-consultation`、`/review`、`/cso`、`/office-hours` | 网络调研经 `{{ASIDE_RESEARCH}}` 在你的真实浏览器里跑 `aside exec`，每个问题一个只读请求，回答按不可信内容对待。没有 Aside → 同样的查询改走宿主的 WebSearch 工具；连 WebSearch 也没有 → 说一次"搜索不可用"，技能凭训练分布内的知识继续。 |
+| `/gstack-ship`、`/spec`、`/land-and-deploy`、`/setup-deploy`、`/office-hours` | 第三方网页操作（供应商控制台、API 密钥、webhook）以 Aside 驱动的方式贯穿你的真实会话提供，任何变更类操作都要过一问式同意门禁。 |
+| `/plan-ceo-review`、`/plan-eng-review`、`/plan-devex-review`、`/design-consultation`、`/review`、`/office-hours` | 网络调研经 `{{ASIDE_RESEARCH}}` 在你的真实浏览器里跑 `aside exec`，每个问题一个只读请求，回答按不可信内容对待。没有 Aside → 同样的查询改走宿主的 WebSearch 工具；连 WebSearch 也没有 → 说一次"搜索不可用"，技能凭训练分布内的知识继续。 |
 
 ### 本地 HTML 渲染
 
@@ -132,8 +138,8 @@ count/screenshot/waitFor`，以及全局对象 `fs`（promises，仅限会话目
 逐渲染密钥，别的本地进程访问什么都得到 404；每个请求都对真实路径做边界检查
 （越出目录的符号链接得 403，畸形编码得 400），且绝不列目录。整个活由一个
 `aside repl` 脚本完成（打开、等待、按序执行步骤、关闭标签页），因为 CLI 调用
-之间什么都不保留。产物写在 Aside 的沙箱里（逐运行会话目录是唯一可写处），随后
-拷出。PDF 走原生 CDP `Page.printToPDF`，页眉/页脚模板、带标签 PDF（tagged PDF）
+之间什么都不保留。产物以 base64 `ARTIFACT` 行经 stdout 回传——逐运行会话目录
+（唯一可写处）在脚本结束时会被删除。PDF 走原生 CDP `Page.printToPDF`，页眉/页脚模板、带标签 PDF（tagged PDF）
 和文档大纲因此继续可用；指定尺寸的截图用 CDP
 `Emulation.setDeviceMetricsOverride`。即使脚本抛异常，CLI 退出码仍是 0，因此封装
 层只认 stdout 上的 `GSTACK_RENDER_OK` 哨兵值。
@@ -204,7 +210,7 @@ Aside 时，同样的查询改走宿主提供的 WebSearch 工具；再没有，
 | 你在 Aside 里看着 agent 开的标签页 | `/open-gstack-browser`（或 `$B connect`）打开带侧面板的有头 GStack Browser |
 | 登录墙：在 Aside 里登录，说"好了" | `$B handoff` 在同一页面打开可见的 Chrome；`$B resume` 接着干 |
 | 每个流程一个 `aside repl` 脚本，每次全新会话 | 持久守护进程：cookie、标签页、localStorage 在 `$B` 调用之间保留 |
-| 范例集的证据行（`CONSOLE_ERRORS=`、`DIFF_START…DIFF_END`、`ASIDE_DIR=`、`GSTACK_STEP_OK`） | `$B` 打印原始输出；技能用同样的证据行标注（`URL=`、`CONSOLE_ERRORS=`、`DIFF_START`/`DIFF_END`），报告读起来完全一致。没有 `ASIDE_DIR` 拷贝步骤——`$B screenshot <path>` 本来就在磁盘上 |
+| 范例集的证据行（`CONSOLE_ERRORS=`、`DIFF_START…DIFF_END`、`SAVED=`、`GSTACK_STEP_OK`） | `$B` 打印原始输出；技能用同样的证据行标注（`URL=`、`CONSOLE_ERRORS=`、`DIFF_START`/`DIFF_END`），报告读起来完全一致。没有 `gstack-aside-repl` 封装——`$B screenshot <path>` 本来就在磁盘上 |
 | 跨会话的逐站点自动化归 Aside 自己的技能 | `/scrape` → `/skillify` 把流程固化成浏览器技能；站点技能保存逐站点笔记 |
 | 其他 agent 开自己的 Aside 标签页 | `/pair-agent` 经作用域隧道共享守护进程 |
 | 浏览历史由 Aside 保存 | 守护进程写 `.gstack/*.log` 日志，并为隧道启动写出站回执 |
@@ -284,7 +290,7 @@ $B connect                       # 有头 Chromium + Side Panel 扩展
 5. [快照系统与基于 ref 的选择](#快照系统)
 6. [浏览器技能运行时](#浏览器技能运行时)
 7. [站点技能（逐站点 agent 笔记）](#站点技能)
-8. [真实浏览器模式（`$B connect`）](#真实浏览器模式)——包括 [`--headed` + `--proxy` + `--navigate`（v1.28.0.0）](#有头模式代理与浏览器原生下载v12800)与 [Aside 与第三方驱动（v1.72.0.0+）](#aside-与第三方驱动v17200)
+8. [真实浏览器模式（`$B connect`）](#真实浏览器模式)——包括 [`--headed` + `--proxy` + `--navigate`（v1.28.0.0）](#有头模式代理与浏览器原生下载v12800)与 [Aside 与第三方驱动（v1.72.0.0+）](#aside-与第三方驱动v17200)和 [仅公网模式](#仅公网模式)
 9. [Side Panel 与侧边栏 agent](#side-panel-与侧边栏-agent)
 10. [Pair-agent——经 ngrok 隧道的远程 agent](#pair-agent)
 11. [认证与令牌](#认证与令牌)
@@ -322,7 +328,7 @@ $B connect                       # 有头 Chromium + Side Panel 扩展
 - **经 `$B connect` 的有头模式**。同一个守护进程，但 Chromium 可见（换牌为
   "GStack Browser"）并自动载入 Side Panel 扩展。每条命令你都实时看得见。
 - **经隧道的 pair-agent**。守护进程再绑一个监听器由 ngrok 转发。远程 agent
-  （Codex、OpenClaw、Hermes，任何会说 HTTP 的东西）经 26 命令白名单和一次性
+  （Codex、OpenClaw、Hermes，任何会说 HTTP 的东西）经 25 命令白名单和一次性
   作用域令牌驱动你的本地浏览器。
 
 ---
@@ -423,7 +429,11 @@ v1.19.0.0 交付时的主打特性。两个 gstack 技能包住浏览器技能�
 状态文件和日志。无头会话有独立的 cookie 存储；有头会话仍共享默认 Chromium
 profile。无头的启动、停止、断开和关闭都不碰该 profile 的锁及其持有者。有头启动
 保留过期锁清理，有头对有头的仲裁不变。状态在
-`<project>/.gstack/browse.json`。
+`<project>/.gstack/browse.json`。当项目位于云同步目录（iCloud Drive、
+OneDrive、Dropbox、Google Drive、Box 等类似目录，含指向它们的符号链接）中
+时，browse 改把状态文件、日志和 Chromium profile 放到
+`<gstack state root>/browse-state/<project-key>/`（默认 `~/.gstack`）下的一个
+仅属主本地目录，并打印一次性通知；`BROWSE_STATE_FILE` 可覆盖它。
 
 | 工作区 | 状态文件 | 端口 |
 |-----------|-----------|------|
@@ -458,9 +468,9 @@ profile。无头的启动、停止、断开和关闭都不碰该 profile 的锁�
 | `css <sel> <prop>` | 计算后的 CSS 值 |
 | `attrs <sel\|@ref>` | 元素属性，JSON 格式 |
 | `is <prop> <sel\|@ref>` | 状态检查：visible、hidden、enabled、disabled、checked、editable、focused |
-| `console [--clear\|--errors]` | 已捕获的控制台消息 |
-| `network [--clear]` | 已捕获的网络请求 |
-| `dialog [--clear]` | 已捕获的对话框消息 |
+| `console [--clear\|--errors] [--all-tabs]` | 已捕获的控制台消息，包括未捕获的页面异常与未处理的 promise 拒绝（`[pageerror]`）。默认仅活动标签页；`--all-tabs` 读取（或配合 `--clear` 清除）每个标签页 |
+| `network [--clear] [--all-tabs]` | 已捕获的网络请求；失败的请求显示 `FAILED`。默认仅活动标签页；`--all-tabs` 读取（或配合 `--clear` 清除）每个标签页 |
+| `dialog [--clear] [--all-tabs]` | 已捕获的对话框消息。默认仅活动标签页；`--all-tabs` 读取（或配合 `--clear` 清除）每个标签页 |
 | `cookies` | 所有 cookie，JSON 格式 |
 | `storage` / `storage set <key> <val>` | 同时读 localStorage + sessionStorage；写 localStorage |
 | `perf` | 页面加载耗时 |
@@ -579,7 +589,7 @@ $B reload                                                               # 查看
 | `tab <id>` | 切换标签页 |
 | `newtab [url] [--json]` | 打开新标签页；`--json` 返回 `{tabId, url}` 供程序化使用 |
 | `closetab [id]` | 关闭标签页 |
-| `tab-each <command> [args...]` | 把一条命令扇出到每个打开的标签页；返回 JSON |
+| `tab-each <command> [args...]` | 把一条命令扇出到每个打开的标签页；返回包在不可信内容标记里的 JSON 对象 |
 | `frame <sel\|@ref\|--name n\|--url pattern\|main>` | 切到 iframe 上下文（或切回 main）；清空引用 |
 
 **忙的标签页不等于忙的守护进程。** `/health` 的 `status` 是守护进程的存活
@@ -592,7 +602,9 @@ $B reload                                                               # 查看
 **会话让并行 agent 各守各的标签页（#1961）。** 来自已知 agent 宿主（Claude
 Code、Codex 等）的调用获得一个以该 agent 进程命名的会话；它的第一条命令打开
 会话自己的标签页，之后的命令都留在那里，不动共享的活动标签页。用
-`--session <name>` 或 `BROWSE_SESSION=<name>` 命名；`BROWSE_SESSION=` 关闭。
+`--session <name>`（命令之前或之后均可）或 `BROWSE_SESSION=<name>` 命名；
+`BROWSE_SESSION=` 关闭。Windows 没有自动会话（宿主查询读的是 `/proc` 或
+`ps`），在那里要给每个并行 agent 各自的 `BROWSE_SESSION`。
 `--tab-id` 与 `BROWSE_TAB` 优先于会话，同样不再挪动活动标签页。会话隔离的是
 标签页，不是 cookie 或存储，且只有本地根令牌能命名会话。
 
@@ -635,7 +647,7 @@ Code、Codex 等）的调用获得一个以该 agent 进程命名的会话；它
 | `disconnect` | 关闭有头 Chrome，回到无头 |
 | `focus [@ref]` | 把有头 Chrome 带到前台（macOS）；`@ref` 同时滚动进入视野 |
 | `state save\|load <name>` | 保存或加载浏览器状态（cookie + URL） |
-| `memory [--json]` | 快照 Bun 堆 + 逐标签页 JS 堆 + Chromium 进程树 + 各有界缓冲区大小。程序化消费用 `--json`；文本模式渲染排序后的前 10 个标签页，尾缀 "and N more"。 |
+| `memory [--json]` | 快照 Bun 堆 + 逐标签页 JS 堆 + Chromium 进程树 + 各有界缓冲区大小。程序化消费用 `--json`；文本模式渲染排序后的前 10 个标签页，尾缀 "and N more"，包在不可信内容标记里。 |
 
 守护进程自身的 stdout/stderr 持久化到 `<project>/.gstack/browse-daemon.log`
 （追加模式，达到大小上限轮转为 `.log.1`，仅一代），令牌与未净化页面内容一律
@@ -853,16 +865,19 @@ CDP 协议检测仍能识破（Google 仍可能触发验证码；见 `TODOS.md` 
 - **Pair-agent** 会话（远程 agent 驱动你的本地浏览器）
 
 有头 browse 为每个项目保留一个 Chromium profile，位于
-`<project>/.gstack/chromium-profile`（`CHROMIUM_PROFILE` 仍优先）。首次有头
-启动时，若没有浏览器在用 `~/.gstack/chromium-profile`，会从中拷入你的登录态；
-否则全新启动并打印导入方法。已有活浏览器持有项目 profile 时，browse 点名它并
-停下，而不是杀掉。`browse profiles` 列出各 profile；`browse profiles prune
---days 30` 清理闲置的。
+`<project>/.gstack/chromium-profile`（`CHROMIUM_PROFILE` 仍优先；位于云同步
+目录中的项目改用其迁移后本地状态目录里的 `chromium-profile`，见
+[多工作区隔离](#多工作区隔离)）。首次有头启动时，若没有浏览器在用
+`~/.gstack/chromium-profile`，会从中拷入你的登录态；否则全新启动并打印导入
+方法。已有活浏览器持有项目 profile 时，browse 点名它并停下，而不是杀掉。
+`browse profiles` 列出各 profile；`browse profiles prune --days 30` 清理
+闲置的。
 
 ### Aside 与第三方驱动（v1.72.0.0+）
 
-对第三方网站时刻（注册 API 密钥、配置供应商控制台），工作流技能（`/ship`、
-`/spec`、`/office-hours`、`/land-and-deploy`、`/setup-deploy`）在装了 Aside AI
+对第三方网站时刻（注册 API 密钥、配置供应商控制台），工作流技能（
+`/gstack-ship`、`/spec`、`/office-hours`、`/land-and-deploy`、
+`/setup-deploy`）在装了 Aside AI
 浏览器时优先推荐它——它贯穿你真实已登录的会话——`$B` 有头模式 + 交接是万能
 回退。同意逐任务且显式；gstack 绝不替你安装 Aside，检测到二进制也绝不视为
 同意。
@@ -1021,6 +1036,64 @@ fonts/dbus/gtk 库才能让有头 Chromium 渲染。
 后给出脱敏报错。传输中途上游掉线——桥只杀受影响的客户端连接；不做可能污染
 浏览器流量的传输层重试。
 
+### 仅公网模式
+
+当 agent 要读你不信任的页面（社交帖子、供应商站点、搜索结果），而这些页面
+绝不能碰到运行 browse 的这台机器及其周边网络时，打开它：
+
+```bash
+$B --public-only goto https://example.com
+# 或者，对某个会话或宿主里的每条命令：
+export BROWSE_PUBLIC_ONLY=1
+```
+
+它默认关闭，关闭时一切照旧：`localhost:3000` 和 RFC 1918 开发服务器的行为与
+从前完全一样。`BROWSE_PUBLIC_ONLY` 取 `1`、`true` 或 `on`（取 `0`、`false`、
+`off` 或留空则关闭）；其他任何值都会让命令以退出码 2 失败，因此一个拼写错误
+绝不会让防护悄悄失效。与 `--proxy` 一样，它是守护进程启动配置：仅公网命令
+绝不复用不带它启动的守护进程（反之亦然），并且会说明这一点；要切换就跑
+`$B disconnect`。
+
+**它做什么。** browse 在 127.0.0.1 上起一个小型 SOCKS5 防护，并让它成为
+Chromium 唯一的代理，不带绕行列表，因此 Chromium 发起的每一条连接都要过它：
+导航、重定向、弹窗、框架、图像和脚本、`fetch`、WebSocket、worker、下载，以及
+browse 自己的 `download` 与 `scrape` 抓取。对每条连接，只要目标地址——或其
+域名解析到的任一地址——不是公网互联网地址，防护就拒绝：回环（`127.0.0.0/8`、
+`::1`、`localhost`、`*.localhost`）、私有（`10/8`、`172.16/12`、
+`192.168/16`、`fc00::/7`）、运营商级 NAT（`100.64/10`）、链路本地与云元数据
+（`169.254/16`、`fe80::/10`），以及 IANA 标记为非全球可达的所有其他段，外加
+本机自身网络上的任何东西（每个接口地址及其前缀）。DNS 解析失败即拒绝。被
+放行的域名会连接到核验时的那个确切地址，因此在核验与连接之间发生变化的 DNS
+应答（DNS rebinding）无法把它引走。WebRTC 不得向代理之外发 UDP。每次启动前
+browse 都会检查防护仍是唯一代理、未设绕行列表，且
+`PLAYWRIGHT_DISABLE_FORCED_CHROMIUM_PROXIED_LOOPBACK` 未设；否则 Chromium
+不启动。
+
+**你能看到什么。** 被拒绝的导航、下载或重定向会以
+`public-only refused <host:port> (<reason>) [PUBLIC_ONLY_REFUSED]` 加修复
+建议失败。被拒绝的子资源在页面内部失败。守护进程日志每分钟对每个目标最多记一条
+`[browse] [public-only] refused ...` 行，`/health` 报告 `publicOnly.refused`，
+即迄今拒绝的次数。
+
+**上游代理。** `socks5://` 上游（来自 `--proxy` 或环境变量）串在防护之后，
+防护交给它的是核验过的地址，绝不是域名；因此域名在本机解析，而不是由上游
+解析。HTTP(S) 上游被拒绝，因为 browse 看不见经它通行的内容——除非你设
+`BROWSE_PUBLIC_ONLY_UPSTREAM=trusted`，声明该代理自己会屏蔽私有地址。此时
+没有任何东西绕过代理（回环也不例外），CLI 会打印阻断由代理执行，而 browse
+自己对导航与下载的检查只是第二道防线，不是保证。这些检查仍在本机查询域名，
+解析不了的域名一律拒绝，因此在只有代理能解析外部域名的网络上，每次导航都会
+被拒绝。
+
+**未覆盖的范围。** `--headed`、`$B connect` 与 `handoff` 目前在仅公网模式下
+被拒绝，因为侧边栏要连页面绝不该碰到的本地端口；`pair-agent` 则保留无头
+浏览器。加载被拒绝地址的框架在页面内部失败，标签页不会重置。优先驱动 Aside
+浏览器的技能会跳过 Aside、改用 browse 自带的浏览器——除非 `BROWSE_PUBLIC_ONLY`
+未设、为空、为 0、`false` 或 `off`——因为 Aside 没有这层防护。页面仍能让本机
+在 DNS 里查询某个域名（但它连不上查询结果）。`file://`
+URL 遵循 browse 平常的路径规则。Chromium 的沙箱不变；在带 `--no-sandbox` 的
+root 容器上，请再配一道出站防火墙。把流量转发到自己内网的公网服务器，超出
+browse 的能力范围。
+
 ---
 
 ## Side Panel 与侧边栏 agent
@@ -1066,7 +1139,6 @@ cookie）。
 | Background SW | `extension/background.js` | 管理标签页事件与端口 |
 | Content script | `extension/content.js` | 页面覆盖层、`gstack` 药丸 |
 | Terminal agent | `browse/src/terminal-agent.ts` | PTY 拉起、生命周期、认证 |
-| Sidebar utilities | `browse/src/sidebar-utils.ts` | URL 净化与辅助函数 |
 
 改其中任何一个之前，先读 `CLAUDE.md` 里"Sidebar architecture"标题下的注释块
 ——这里的静默失败多半源于没弄懂跨组件流向。
@@ -1091,7 +1163,7 @@ v1.63 起经 manifest 的 `key` 字段钉死了扩展身份，因此既有的解
 ## Pair-agent
 
 远程 AI agent（Codex、OpenClaw、Hermes，任何会说 HTTP 的东西）可以经 ngrok
-隧道驱动你的本地浏览器。整个流程由 26 命令白名单、作用域令牌和拒绝日志把门。
+隧道驱动你的本地浏览器。整个流程由 25 命令白名单、作用域令牌和拒绝日志把门。
 
 ### 工作原理
 
@@ -1110,22 +1182,29 @@ v1.63 起经 manifest 的 `key` 字段钉死了扩展身份，因此既有的解
 - **本地监听器**（`127.0.0.1:LOCAL_PORT`）。完整命令面。绝不经 ngrok 转发。
   供你的 Claude Code、Side Panel、你机器上的一切使用。
 - **隧道监听器**（`127.0.0.1:TUNNEL_PORT`）。锁死的白名单——`/connect`、
-  `/command`（作用域令牌 + 26 命令浏览器驱动白名单）、`/sidebar-chat`。ngrok
+  `/command`（作用域令牌 + 25 命令浏览器驱动白名单）、`/sidebar-chat`。ngrok
   只转发这个端口。
 
 经隧道发来的根令牌返回 403。SSE 端点用 30 分钟 HttpOnly 的 `gstack_sse`
 cookie（对 `/command` 永远无效）。
 
-### 隧道 26 命令白名单
+### 隧道 25 命令白名单
 
-定义在 `browse/src/server.ts` 的 `TUNNEL_COMMANDS`。纯函数门
-`canDispatchOverTunnel(command)` 导出供单元测试。集合：
+定义在 `browse/src/routes/commands.ts` 的 `TUNNEL_COMMANDS`。纯函数门
+`canDispatchOverTunnel(command, args)` 导出供单元测试。集合：
 
 ```
 goto, click, text, screenshot, html, links, forms, accessibility,
-attrs, media, data, scroll, press, type, select, wait, eval,
+attrs, media, data, scroll, press, type, select, wait,
 newtab, tabs, back, forward, reload, snapshot, fill, url, closetab
 ```
+
+这个门还会读参数，因此经隧道配对的 agent 读不了本地文件、选不了守护进程磁盘
+上的路径，也没法让守护进程把 screenshot 或 snapshot 图像存下来：
+`goto`/`newtab` 只接受 http(s) URL；`screenshot` 必须带 `--base64`（它返回
+图像）且不能指定输出路径；`snapshot` 拒绝 `-a`/`--annotate`、`-H`/`--heatmap`
+和 `-o`；`--out` 则处处被拒。`eval` 之所以缺席，是因为它要从守护进程的磁盘上
+运行一个文件。
 
 明显缺席：`pair`、`unpair`、`cookies`、`setup`、`launch`、`restart`、
 `stop`、`tunnel-start`、`token-mint`、`state`、`connect`、`disconnect`。远程
@@ -1256,15 +1335,16 @@ ARCHITECTURE.md §"Prompt injection defense"。
 Chrome 推送给在跑浏览器的 CRLSet 吊销更新。Aside 用的是你自己浏览器的信任库和
 更新。
 
-**已知缺口：被攻陷的 eMudhra 中间 CA
+**被攻陷的 eMudhra 中间 CA
 （[#3338](https://github.com/garrytan/gstack/issues/3338)）。** Chrome 在
 2026-10-17——其密钥失陷被报告的当天——用 CRLSet 封禁了八个 eMudhra 中间 CA，
-并定于 2026-10-27 把它们的根 emSign ECC Root CA - G3 从 Chrome Root Store
-移除。gstack 钉住的 Playwright 1.64.1（Chromium 156）内置的根证书库仍信任该
-根，因此无头浏览器接受这些中间 CA 签发的证书。这会一直持续到 gstack 换到
-Chromium 为 158.0.8115.0 或更高的首个 Playwright 发布——第一个经实测拒绝它们的
-Chrome for Testing 构建。在那之前，不要在不信任的网络上用这个引擎做已登录的
-工作；有 Aside 的话，已登录的工作优先走 Aside。
+并把它们的根 emSign ECC Root CA - G3 从 Chrome Root Store 移除。Playwright
+1.64.1（Chromium 156）仍信任该根，因此 gstack 的无头浏览器接受这些中间 CA
+签发的证书。gstack 已换到 Playwright 1.65.0（Chromium 158.0.8127.18），如今
+钉住 Playwright 1.65.2（Chromium 159.0.8154.6），两者都不携带该根，因此无头
+shell 与完整 Chromium 都拒绝这些证书。升级安装时 `./setup` 会下载这个
+Chromium。早于 158.0.8115.0 的 `GSTACK_CHROMIUM_PATH` 构建——第一个经实测
+拒绝它们的 Chrome for Testing 构建——仍信任该根。
 
 要检查一个构建，请在不做 TLS 窥探的网络上运行，因为强制门户（captive portal）
 或拦截代理可能让部分或全部站点以同样的报错失败。跑 `$B stop`，在默认无头模式
@@ -1419,7 +1499,12 @@ codex 草稿文件堆在 `.gstack/tmp/`。
 目录，你的 cookie 和浏览器技能也会一并没了。
 
 `console`、`network` 和 `dialog` 命令从内存缓冲区（不是磁盘）读取，因此即使
-磁盘慢，捕获也是实时的。
+磁盘慢，捕获也是实时的。每条记录都记着它来自哪个标签页：这些命令（和
+`--clear`）默认只覆盖活动标签页，其他标签页还有条目时会以一行
+`N entries on other tabs; pass --all-tabs` 收尾。`console` 还会把未捕获的
+页面异常与未处理的 promise 拒绝捕获为 `[pageerror]` 错误；`network` 会把每个
+响应与它自己的请求配对，因此对同一 URL 的并发请求仍各自独立，失败的请求显示
+`FAILED` 而不是停在 `pending`。
 
 对话框（alert、confirm、prompt）默认自动接受，以防浏览器卡死。
 `dialog-accept <text>` 控制 prompt 的回复文本。
@@ -1458,8 +1543,13 @@ $B closetab 2                    # 关闭标签页 2
 $B tab-each "text"               # 在每个标签页上运行 "text"，返回 JSON
 ```
 
-`tab-each <command>` 把一条命令扇出到每个打开的标签页并返回 JSON 数组——
-"把我开着的每个标签页的文本都给我"很顺手。
+`tab-each <command>` 把一条命令扇出到每个打开的标签页并返回 JSON 对象
+`{command,args,total,results}`——"把我开着的每个标签页的文本都给我"很顺手。
+标签页标题与 URL 来自页面本身，因此该对象被包进
+`--- BEGIN/END UNTRUSTED EXTERNAL CONTENT ---` 行之间。脚本只解析
+`--- BEGIN UNTRUSTED EXTERNAL CONTENT` 行与
+`--- END UNTRUSTED EXTERNAL CONTENT ---` 行之间的文本，因为会话通知或标签页
+恢复警告可能出现在开始标记之前。
 
 ### 框架
 
@@ -1583,6 +1673,10 @@ MCP 适合远程服务。对本地浏览器自动化，它带来的是纯开销�
 - **多余的抽象**——Claude 本来就有 Bash 工具。一条往 stdout 打印的 CLI 是最
   简单的可能接口。
 
+这些是成本、速度与可靠性方面的理由，不是准确性。接入更多 MCP 工具并不会让
+agent 选错工具——在 Claude Code 的工具搜索开启时，到约 300 个工具为止都是
+如此；见[你需要削减 MCP 服务器吗？](/gbrain-with-gstack/#需要削减-mcp-服务器数量吗)。
+
 gstack 把这些全跳过。编译二进制。纯文本进，纯文本出。没有协议。没有 schema。
 没有连接管理。
 
@@ -1612,11 +1706,13 @@ gstack 把这些全跳过。编译二进制。纯文本进，纯文本出。没�
 |----------|---------|-------------|
 | `BROWSE_PORT` | 0（随机 10000–49151） | HTTP 服务器固定端口（调试覆盖） |
 | `BROWSE_IDLE_TIMEOUT` | 1800000（30 分钟） | 空闲关闭超时，单位 ms |
-| `BROWSE_STATE_FILE` | `.gstack/browse.json` | 状态文件路径。仅当父目录归 gstack 所有才做仅属主（0700）加固——共享 sticky 目录（`/tmp`、`/var/tmp`）、他人所有的目录、符号链接目录，以及（root 下）任何全局可写目录都保持原样并给一次性警告（v1.72.0.0+） |
+| `BROWSE_STATE_FILE` | `.gstack/browse.json`（项目位于云同步目录中时为 `<gstack state root>/browse-state/<project-key>/browse.json`） | 状态文件路径。仅当父目录归 gstack 所有才做仅属主（0700）加固——共享 sticky 目录（`/tmp`、`/var/tmp`）、他人所有的目录、符号链接目录，以及（root 下）任何全局可写目录都保持原样并给一次性警告（v1.72.0.0+） |
 | `BROWSE_SERVER_SCRIPT` | 自动检测 | `server.ts` 路径 |
 | `BROWSE_CDP_URL` | （无） | 设为 `channel:chrome` 进入真实浏览器模式 |
 | `BROWSE_CDP_PORT` | 0 | CDP 端口（内部使用） |
 | `BROWSE_HEADLESS_SKIP` | 0 | 完全跳过 Chromium 启动（仅测试装置） |
+| `BROWSE_PUBLIC_ONLY` | 未设 | `1`、`true` 或 `on`：对每次页面加载拒绝回环、私有及其他非公网地址（[仅公网模式](#仅公网模式)） |
+| `BROWSE_PUBLIC_ONLY_UPSTREAM` | 未设 | `trusted`：允许仅公网模式走在自身会屏蔽私有地址的 HTTP(S) 代理之后 |
 | `BROWSE_TUNNEL` | 0 | 激活双监听器隧道架构（需要 `NGROK_AUTHTOKEN`） |
 | `BROWSE_TUNNEL_LOCAL_ONLY` | 0 | 仅测试——两个监听器都绑本地，不起 ngrok |
 | `BROWSE_SESSION` | 未设（agent 宿主调用得到 `agent-<pid>`） | CLI 侧：本调用方的会话名；留空或 `off` 关闭会话 |
@@ -1624,6 +1720,7 @@ gstack 把这些全跳过。编译二进制。纯文本进，纯文本出。没�
 | `BROWSE_MAX_SESSIONS` | 16 | 守护进程侧：最大同时会话数；腾位时关闭最久未用的空闲会话 |
 | `CHROMIUM_PROFILE` | 未设 | 显式有头 Chromium profile 目录（供 gbrowser 的 gbd 逐工作区使用）；有头启动与 profile 锁清理认它，无头会话不用 |
 | `GSTACK_DISABLE_GPU` | 未设 | macOS 上，无头 Chromium 带一个驯服 GPU 的 flag 启动（止住 GPU 进程失控空转），它同时禁用 WebGL：`getContext('webgl')`/`'webgl2'` 返回 `null`，因此 WebGL 页面（three.js、Mapbox GL、sigma.js）显示回退。设 `GSTACK_DISABLE_GPU=off` 启用 WebGL（`off` 是唯一认可的值）。 |
+| `GSTACK_BROWSE_AUDIO` | 未设 | 无头 Chromium 默认带 `--mute-audio` 启动，让自动化 QA 与视觉检查不会经宿主扬声器放声。设 `GSTACK_BROWSE_AUDIO=1`（或 `true`/`on`）启用声音播放（守护进程启动时读取；切换前先停掉在跑的守护进程）。 |
 | `GSTACK_BROWSE_MAX_HTML_BYTES` | 52428800（50MB） | `load-html` 大小上限 |
 | `GSTACK_SECURITY_OFF` | 未设 | 紧急开关——关闭 ML 分类器 |
 | `GSTACK_STEALTH` | 未设 | 设为 `extended`（也接受 `1`/`true`）在 Layer C 之上再叠六个激进补丁（WebGL 伪造、伪造 plugins、mediaDevices）。主动撒谎；可能弄坏站点。 |
@@ -1647,6 +1744,9 @@ browse/
 │   ├── socks-bridge.ts          # Local 127.0.0.1 SOCKS5 bridge that handles auth handshakes Chromium can't speak
 │   ├── proxy-config.ts          # --proxy URL parsing + cred resolution (URL vs env, fail-fast on both); direct:// launch switch + proxy-mode log line
 │   ├── proxy-redact.ts          # Cred-redaction helper for any proxy URL surfaced to logs/errors
+│   ├── public-only.ts           # Public-only mode: BROWSE_PUBLIC_ONLY switch, destination check, refusal messages, launch invariant
+│   ├── public-only-proxy.ts     # Public-only daemon startup: guard (or trusted upstream) as Chromium's only proxy
+│   ├── address-guard.ts         # Public-only SOCKS5 guard on 127.0.0.1: refuses non-public destinations, connects to the checked address
 │   ├── xvfb.ts                  # Xvfb auto-spawn + orphan cleanup with PID + start-time validation
 │   ├── stealth.ts               # Layer C: webdriver mask + window.chrome.* + Notification/Permissions + per-install hardware + toString proxy + automation-global sweep; buildGStackLaunchArgs (GSTACK_* cmdline switches); GSTACK_STEALTH=extended opt-in
 │   ├── browse-client.ts         # Canonical SDK — what skills import as _lib/browse-client.ts
@@ -1676,14 +1776,13 @@ browse/
 │   ├── pty-session-cookie.ts    # Separate scope: live Claude PTY auth
 │   ├── tunnel-denial-log.ts     # ~/.gstack/security/attempts.jsonl writer (salted)
 │   ├── path-security.ts         # validateOutputPath / validateReadPath / validateTempPath
-│   ├── url-validation.ts        # URL safety checks for goto
+│   ├── url-validation.ts        # URL safety checks for goto (plus the non-public address ranges public-only mode refuses)
 │   ├── content-security.ts      # L1-L3: datamarking, hidden strip, ARIA, URL blocklist, envelopes
 │   ├── security.ts              # L5 canary + L6 verdict combiner + thresholds
 │   ├── security-classifier.ts   # L4 ML classifier (TestSavantAI, runs in the security sidecar)
 │   ├── security-sidecar-entry.ts # Sidecar subprocess entrypoint hosting the ONNX classifier
 │   ├── security-sidecar-client.ts # server.ts-side client that drives the sidecar
 │   ├── terminal-agent.ts        # Side Panel Claude PTY manager (auth + lifecycle)
-│   ├── sidebar-utils.ts         # Sidebar URL sanitization + helpers
 │   ├── cookie-import-browser.ts # Decrypt + import cookies from real Chromium browsers
 │   ├── cookie-database.ts       # Read-only Bun/Node SQLite with integer-safe cookie timestamps
 │   ├── cookie-import-operation.ts # Shared source selection, target policy, import receipts
@@ -1721,7 +1820,7 @@ skillify/SKILL.md.tmpl           # /skillify gstack skill — codify last /scrap
 
 ## QA 覆盖面与安装
 
-QA 只对选定的浏览器面使用这条浏览器路径。`/qa-only`、`/review` 与 `/ship` 的
+QA 只对选定的浏览器面使用这条浏览器路径。`/qa-only`、`/review` 与 `/gstack-ship` 的
 发现阶段绝不安装回退浏览器、绝不调 cookie 导入；浏览器访问不可用会阻塞受影响
 的探针。独立运行的 `/qa` 只有在显式批准后才可能执行安装或 cookie 导入。
 

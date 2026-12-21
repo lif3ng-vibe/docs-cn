@@ -1,0 +1,157 @@
+---
+title: lint 规则
+description: nimbus-docs lint 与构建检查涉及的全部规则：各自标记什么、有哪些选项、能否自动修复。
+aiGenerated: true
+sidebar:
+  order: 3
+---
+
+Nimbus 用两种方式检查内容。**构建校验器**捕捉会弄坏页面的东西；它们始终运行，并让构建失败。**创作规则**捕捉能渲染但不该发布的东西；在你开启之前它们处于关闭状态，由 `nimbus-docs lint` 运行。[Linting](/writing/linting) 介绍了如何开启规则、按集合设置严重级别，以及使用 `--fix`。
+
+| 规则 | 类别 | 可自动修复 | 选项 |
+| --- | --- | --- | --- |
+| [`nimbus/mdx-syntax`](#nimbusmdx-syntax) | 构建校验器 | — | — |
+| [`nimbus/component-pascalcase`](#nimbuscomponent-pascalcase) | 构建校验器 | — | — |
+| [`nimbus/partial-exists`](#nimbuspartial-exists) | 构建校验器 | — | — |
+| [`nimbus/duplicate-slug`](#nimbusduplicate-slug) | 构建校验器 | — | — |
+| [`nimbus/frontmatter-shape`](#nimbusfrontmatter-shape) | 创作规则 | — | — |
+| [`nimbus/description-required`](#nimbusdescription-required) | 创作规则 | — | — |
+| [`nimbus/internal-link`](#nimbusinternal-link) | 创作规则 | — | allowRelative, components, ignore |
+| [`nimbus/redirected-link`](#nimbusredirected-link) | 创作规则 | — | components, ignore |
+| [`nimbus/image-ref`](#nimbusimage-ref) | 创作规则 | — | aliases, components, ignore |
+| [`nimbus/single-h1`](#nimbussingle-h1) | 创作规则 | — | — |
+| [`nimbus/heading-hierarchy`](#nimbusheading-hierarchy) | 创作规则 | — | — |
+| [`nimbus/heading-punctuation`](#nimbusheading-punctuation) | 创作规则 | 是 | — |
+| [`nimbus/duplicate-heading-text`](#nimbusduplicate-heading-text) | 创作规则 | — | — |
+| [`nimbus/code-block-lang`](#nimbuscode-block-lang) | 创作规则 | — | — |
+| [`nimbus/code-block-prompt-prefix`](#nimbuscode-block-prompt-prefix) | 创作规则 | — | — |
+| [`nimbus/no-self-host-url`](#nimbusno-self-host-url) | 创作规则 | — | hosts |
+| [`nimbus/bare-url`](#nimbusbare-url) | 创作规则 | — | — |
+| [`nimbus/list-marker-style`](#nimbuslist-marker-style) | 创作规则 | 是 | style |
+| [`nimbus/emphasis-style`](#nimbusemphasis-style) | 创作规则 | 是 | style |
+
+## 构建校验器
+
+它们在每次构建期间运行，无法在配置中关闭。要在单个页面上跳过某一条，用 `nimbusDisableRules` frontmatter 项或行内禁用注释；见 [Linting](/writing/linting)。
+
+### nimbus/mdx-syntax
+
+页面的 MDX 无法解析，例如未闭合的标签或多余的 `{`。
+
+### nimbus/component-pascalcase
+
+一个大写开头的标签，既未在 `src/components.ts` 中注册，也未在页面中导入。MDX 会把它当文本打印，所以构建直接停止。
+
+### nimbus/partial-exists
+
+`<Render file="…" />` 指向的局部片段在 `src/content/partials/` 中不存在。
+
+### nimbus/duplicate-slug
+
+两个页面解析到同一个 URL。
+
+## 创作规则
+
+在 Nimbus 集成选项的 `rules` 中用 `"error"` 或 `"warn"` 开启它们。标注**可自动修复**的规则由 `nimbus-docs lint --fix` 应用。
+
+### nimbus/frontmatter-shape
+
+页面的 frontmatter 不是合法 YAML。它会在其他规则运行前报告解析错误。内容 schema 本身——例如未知键与错误类型——由构建检查。
+
+### nimbus/description-required
+
+页面缺少 `description`，而搜索结果、分享卡片与智能体索引都要用到它。对局部片段可用集合覆盖把它关掉。
+
+### nimbus/internal-link
+
+指向站内不存在页面或文件的链接。它从上一次构建读取路由，所以先运行 `astro build`。选项：`ignore`（要跳过的路径）、`allowRelative`、`components`（props 里带链接的额外组件）。
+
+### nimbus/redirected-link
+
+只能靠永久重定向才生效的链接；消息里给出应改写的 URL。选项：`ignore`、`components`。
+
+### nimbus/image-ref
+
+图片文件不存在：以 `/` 开头的路径在 `public/` 中查找，相对路径在页面旁查找。选项：`aliases`、`ignore`、`components`。
+
+### nimbus/single-h1
+
+页面上出现多于一个 `#` 标题。页面标题已经渲染为 H1，所以页面通常从 `##` 开始。
+
+### nimbus/heading-hierarchy
+
+跳级的标题，例如 `#` 之后直接跟 `###`，会破坏阅读器与屏幕阅读器依赖的大纲结构。
+
+### nimbus/heading-punctuation
+
+以 `.`、`,`、`:`、`;` 或 `!` 结尾的标题。问号允许。**可自动修复。**
+
+### nimbus/duplicate-heading-text
+
+同一页上两个标题文字相同。它们的锚点冲突，链接会落到错误的那一个。
+
+### nimbus/code-block-lang
+
+没有语言的围栏代码块，会失去高亮与语言徽章。
+
+### nimbus/code-block-prompt-prefix
+
+行首带 `$ ` 的 shell 代码块。读者会把提示符连同命令一起复制走。
+
+### nimbus/no-self-host-url
+
+把站内链接写成自身主机上的绝对 URL，例如 `https://docs.example.com/guide`，在预览环境会失效。它始终标记所配置的 `site` 与 localhost。选项：`hosts`（同一站点的其他主机名）。
+
+### nimbus/bare-url
+
+正文中的裸 URL，或文字就是 URL 本身的链接。请改用有描述性的链接文字。
+
+### nimbus/list-marker-style
+
+与其他列表使用不同标记符的列表。选项：`style`，`"dash"`（默认）或 `"asterisk"`。**可自动修复。**
+
+### nimbus/emphasis-style
+
+与其余文本使用不同定界符的斜体。选项：`style`，`"asterisk"`（默认）或 `"underscore"`。**可自动修复。**
+
+## 构建与 check 的发现
+
+构建与 `nimbus-docs check` 会报告这些代码，并附上文件与修复方式。它们不是 lint 规则，因此无法关闭。
+
+### 集合路由
+
+错误。参见[集合 URL](/writing/collections#集合-url)。
+
+| 代码 | 原因 |
+|---|---|
+| `nimbus/collection-two-routes` | 一个集合有多条静态路由，且没有一条在其默认 URL 上。保留一条。 |
+| `nimbus/collection-same-url` | 两个集合共用一个 URL。移走其中一条路由。 |
+| `nimbus/collection-dynamic-folder` | `docs` 以外的集合只从动态文件夹下的路由服务。给它一条静态路由。 |
+| `nimbus/collection-docs-route` | `docs` 被路由到站点根之外。把路由移到 `src/pages/[...slug].astro`，或设置 Astro 的 `base`。 |
+| `nimbus/collection-version-route` | docs 版本被路由到 `/<version>` 之外。把路由移到那里。 |
+| `nimbus/collection-route-param` | 路由辅助函数所在路由的参数不是 `slug`（`[...path].astro`）。把它重命名为 `[...slug].astro`。 |
+| `nimbus/collection-owns-url` | 页面落在另一集合移走后的 URL 下。移动该页面。 |
+
+页面若从其集合并未经由的路由渲染，构建会失败，并指出该路由所在文件夹与集合的路由文件。
+
+按请求模式下，这类路由返回 not found 并记录同样的建议。动态文件夹下的路由——例如 `src/pages/[locale]/kit/[...slug].astro`——不会被报告，因为其文件夹取决于 URL。
+
+警告：
+
+| 代码 | 原因 |
+|---|---|
+| `nimbus/collection-unread-route` | 嵌套文件夹中的路由，其 `getStaticPaths` Nimbus 无法读取。集合仍停留在默认 URL。 |
+| `nimbus/collection-alias-route` | 一个集合有多条静态路由；多余的那些会在 sitemap 与搜索中重复其页面。删除它们或做重定向。 |
+
+### 内容来源
+
+来自 `nimbus-docs check` 的警告。参见[来自另一仓库的内容](/content-sources/git)。
+
+| 代码 | 原因 |
+|---|---|
+| `nimbus/source-floating-ref` | 来源固定在字面分支或标签上，其页面可能在两次构建之间变动。 |
+| `nimbus/source-unreferenced` | 没有任何集合和 `api` 条目读取的来源。 |
+
+## 保留代码
+
+`nimbus/orphan-page` 与 `nimbus/sidebar-entry` 为未来的规则保留。把其中任何一个配置为 `"error"` 或 `"warn"` 都会让构建停止并提示这一点；`"off"` 可以接受。

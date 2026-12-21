@@ -1,0 +1,271 @@
+---
+title: "@openuidev/angular-lang"
+description: Angular 组件库、流式渲染、动作、状态与校验的 API 参考。
+---
+
+使用本包定义模型可以渲染的 Angular 组件、基于组件 schema 生成提示词，并渲染流式输出的 OpenUI Lang。它提供独立的 Angular 组件和注入辅助函数。组件库、样式、聊天界面和模型传输由你自己提供。
+
+可运行的 NG-ZORRO X 聊天集成示例见 [Angular 示例](https://github.com/thesysdev/openui/tree/main/examples/app-frameworks/angular)。
+
+## 安装
+
+```bash
+npm install @openuidev/angular-lang zod rxjs
+```
+
+版本 `0.4.1` 要求 `@angular/core` 与 `@angular/common` 为 `^22.1.5`、RxJS `^7.8.2`、Zod `^3.25.0 || ^4.0.0`。定义 schema 时请使用 `zod/v4` API。Angular 应用自带常规的编译器和构建工具链；渲染器不依赖 `zone.js` 或 `@angular/platform-browser-dynamic`。
+
+<Callout type="info">
+  该渲染器目前处于 0.4 版本。请将 `@openuidev/lang-core` 与其保持为 `^0.4`。OpenUI Lang 1.0
+  的特性（单步动作、自定义函数、自定义动作）目前仍需要 [React
+  渲染器](/docs/api-reference/react-lang)。参见 [1.0 新特性](/docs/openui-lang/whats-new#vue-svelte-与-angular)。
+</Callout>
+
+## 定义组件库
+
+`defineComponent(config)` 接受名称、描述、有序的 Zod object schema 以及 Angular 组件类，返回一个 `DefinedComponent`，其 `.ref` 可用于其他组件的 schema 中，例如 `z.array(Child.ref)`。
+
+已注册的组件应接受 `props`、`renderNode` 和 `statementId` 输入。模型流式输出过程中 props 可能不完整；模板中请使用可选访问和空数组兜底。
+
+```ts
+import { Component, Input } from "@angular/core";
+import { createLibrary, defineComponent } from "@openuidev/angular-lang";
+import { z } from "zod/v4";
+
+@Component({
+  selector: "demo-greeting",
+  template: `<p>Hello, {{ props?.name }}!</p>`,
+})
+export class GreetingComponent {
+  @Input() props: { name?: string } | null = null;
+  @Input() renderNode: ((value: unknown) => unknown) | null = null;
+  @Input() statementId: string | undefined;
+}
+
+const Greeting = defineComponent({
+  name: "Greeting",
+  description: "Greet the user by name.",
+  props: z.object({ name: z.string() }),
+  component: GreetingComponent,
+});
+
+export const library = createLibrary({
+  components: [Greeting],
+  root: "Greeting",
+});
+
+const systemPrompt = library.prompt({
+  preamble: "You are a helpful assistant.",
+  examples: ['root = Greeting("Alice")'],
+});
+const schema = library.toJSONSchema();
+```
+
+`createLibrary(definition)` 接受 `components` 以及可选的 `root`、`id` 或 `componentGroups`，返回组件注册表、`prompt(options?)` 和 `toJSONSchema()`。`preamble`、`additionalRules`、`examples` 等提示词选项请使用 `PromptOptions`。
+
+schema 属性的顺序决定了 OpenUI Lang 中位置参数的顺序。请用与渲染器相同的定义来生成模型提示词。对于 Node 后端，可以共享 schema 定义并使用 `@openuidev/lang-core` 生成提示词，从而避免导入 Angular 组件类。示例展示了这种拆分方式。
+
+## `Renderer`
+
+`Renderer` 是 `OpenUiRendererComponent` 的别名。在宿主组件的 `imports` 中导入它，并使用 `<openui-renderer>` 选择器。流式输出过程中传入累积的响应文本。
+
+```ts
+import { Component, Input } from "@angular/core";
+import { Renderer, type ActionEvent } from "@openuidev/angular-lang";
+import { library } from "./library";
+
+@Component({
+  selector: "assistant-message",
+  imports: [Renderer],
+  template: `
+    <openui-renderer
+      [response]="response"
+      [library]="library"
+      [isStreaming]="isStreaming"
+      (action)="handleAction($event)"
+    />
+  `,
+})
+export class AssistantMessageComponent {
+  @Input() response: string | null = null;
+  @Input() isStreaming = false;
+  readonly library = library;
+
+  handleAction(event: ActionEvent): void {
+    // Forward continuation actions to your application's normal send-message path.
+    console.log(event.humanFriendlyMessage, event.formState);
+  }
+}
+```
+
+### 输入
+
+| 输入           | 类型                                   | 用途                                                 |
+| :------------- | :------------------------------------- | :--------------------------------------------------- |
+| `response`     | `string \| null`                       | 累积的 OpenUI Lang 文本；默认为 `null`               |
+| `library`      | `Library \| null`                      | `createLibrary` 返回的组件库；必须提供才能渲染组件   |
+| `isStreaming`  | `boolean`                              | 模型是否仍在生成文本；默认为 `false`                 |
+| `initialState` | `Record<string, unknown> \| undefined` | 初始 hydration 使用的状态                            |
+| `toolProvider` | `OpenUiToolProvider`                   | 异步函数映射或类 MCP 客户端；默认为 `null`           |
+| `queryLoader`  | `Type<unknown> \| null`                | 查询加载时显示的 Angular 组件                        |
+
+### 输出
+
+| 输出            | 载荷                      | 用途                                                 |
+| :-------------- | :------------------------ | :--------------------------------------------------- |
+| `(action)`      | `ActionEvent`             | 组件派发的续聊或 URL 动作                            |
+| `(stateUpdate)` | `Record<string, unknown>` | 更新后的 store 快照                                  |
+| `(parseResult)` | `ParseResult \| null`     | 当前的解析结果                                       |
+| `(error)`       | `OpenUIError[]`           | 结构化的解析器、工具与渲染错误                       |
+
+请使用 `(action)` 这类 Angular 事件绑定，而不是 React 风格的回调属性。导出的 `RendererProps` / `OpenUiRendererProps` 接口也描述了宿主集成可用的回调名称；Angular 组件本身暴露的则是上述输出。
+
+流式输出过程中，props 变化时渲染器会保留对应的组件实例。组件渲染失败会发出 `render-error`，并保留上一次成功渲染的子树。
+
+## 用 `RenderNode` 嵌套组件
+
+`RenderNode` 是 `OpenUiRenderNodeComponent` 的别名，选择器为 `<openui-render-node>`。它用于渲染值、数组和解析后的元素节点。输入包括 `value`、`library`、`context` 和可选的 `formName`。
+
+渲染嵌套子节点时使用父渲染器的上下文：
+
+```ts
+import { Component, Input } from "@angular/core";
+import { RenderNode, injectOpenUiContext } from "@openuidev/angular-lang";
+
+@Component({
+  selector: "demo-container",
+  imports: [RenderNode],
+  template: `
+    <section>
+      <openui-render-node
+        [value]="openUi.renderNode(props?.children)"
+        [library]="openUi.library"
+        [context]="openUi"
+      />
+    </section>
+  `,
+})
+export class ContainerComponent {
+  @Input() props: { children?: unknown[] } | null = null;
+  @Input() renderNode: ((value: unknown) => unknown) | null = null;
+  @Input() statementId: string | undefined;
+  readonly openUi = injectOpenUiContext();
+}
+```
+
+用 `defineComponent` 注册该容器，并用子组件的 `.ref` schema 描述其允许的子节点。给 `RenderNode` 传入 `formName` 后，该名称会通过 `OPENUI_FORM_NAME` 提供给其后代组件。
+
+## 上下文与信号
+
+请在渲染器子树内组件的构造函数或字段初始化器中调用这些注入辅助函数。它们依赖 `OPENUI_CONTEXT`。
+
+| 辅助函数                    | 返回值                            |
+| :-------------------------- | :-------------------------------- |
+| `injectOpenUiContext()`     | 完整的 `OpenUiContextValue`       |
+| `injectRenderNode()`        | `(value: unknown) => unknown`     |
+| `injectTriggerAction()`     | 运行时的 `triggerAction` 函数     |
+| `injectIsStreaming()`       | `Signal<boolean>`                 |
+| `injectIsQueryLoading()`    | `Signal<boolean>`                 |
+| `injectGetFieldValue()`     | 运行时的 `getFieldValue` 函数     |
+| `injectSetFieldValue()`     | 运行时的 `setFieldValue` 函数     |
+| `injectFormName()`          | 当前表单名，或 `undefined`        |
+| `injectStore()`             | 底层运行时 store                  |
+| `injectEvaluationContext()` | 运行时求值上下文                  |
+
+一次性捕获这些信号，然后在模板或事件处理器中调用：
+
+```ts
+readonly isStreaming = injectIsStreaming();
+readonly isQueryLoading = injectIsQueryLoading();
+// Template: <button [disabled]="isStreaming() || isQueryLoading()">Submit</button>
+```
+
+完整上下文的 `isStreaming` 和 `isQueryLoading` 属性是响应式布尔 getter。`getFieldValue(formName, name)` 在模板或 `computed()` 中读取时会跟踪 store 变化。当 UI 需要更新时，不要只保存其初始值。
+
+### 动作
+
+```ts
+triggerAction(
+  userMessage: string,
+  formName?: string,
+  action?: ActionPlan | ActionConfig,
+): void | Promise<void>;
+```
+
+调用 `triggerAction("Explain the chart")` 会发出一个 `BuiltinActionType.ContinueConversation` 动作。在宿主中处理 `(action)` 以发送新的模型轮次。序列化该轮次时请保留 `humanFriendlyMessage`、相关的 `params.context` 和 `formState`。渲染器本身不会调用 LLM。
+
+`ActionEvent` 包含 `type`、`params`、`humanFriendlyMessage`，以及可选的 `formState` 和 `formName`。`BuiltinActionType.OpenUrl` 是另一个由宿主处理的动作。`ActionPlan` 的步骤还可以更新/重置状态，或执行查询和变更；这些步骤在运行时中执行。
+
+### 字段状态与默认值
+
+上下文提供以下函数：
+
+```ts
+getFieldValue(formName: string | undefined, name: string): unknown;
+
+setFieldValue(
+  formName: string | undefined,
+  componentType: string | undefined,
+  name: string,
+  value: unknown,
+  shouldTriggerSaveCallback?: boolean,
+): void;
+```
+
+当 `existingValue` 为 `undefined`、`defaultValue` 已定义且 `isStreaming` 为 false 时，`setDefaultValue(options, context?)` 会持久化该默认值。`SetDefaultValueOptions` 接受这三个值，外加 `name`、可选的 `formName`、`componentType` 和 `shouldTriggerSaveCallback`（默认为 `false`）。
+
+在 `ngOnChanges` 等生命周期钩子中，请传入已注入的上下文：`setDefaultValue(options, this.openUi)`。生命周期钩子不是 Angular 注入上下文。为流式字段应用默认值时，请显式传入当前的流式状态。
+
+## 表单校验
+
+以下校验辅助函数可供自定义表单组件按需选用：
+
+| 导出                                 | 用途                                                                   |
+| :----------------------------------- | :--------------------------------------------------------------------- |
+| `createFormValidation()`             | 创建 `FormValidationContextValue`                                      |
+| `provideFormValidation(value)`       | 返回与后代组件共享校验上下文的 Angular providers                       |
+| `injectFormValidation()`             | 注入最近的上下文，未提供时返回 `null`                                  |
+| `OPENUI_FORM_VALIDATION`             | 校验上下文的注入令牌                                                   |
+| `parseRules`, `parseStructuredRules` | 将校验声明转换为解析后的规则                                           |
+| `validate`, `builtInValidators`      | 执行校验或访问内置校验器                                               |
+
+该上下文暴露了 `errors` 可写信号、`getFieldError`、`validateField`、`registerField`、`unregisterField`、`validateForm` 和 `clearFieldError`。用 `registerField(name, rules, getValue)` 注册字段，销毁时注销，并在触发提交动作前调用 `validateForm()`。校验上下文只负责报告错误；错误消息的渲染与提交行为的拦截由你的组件完成。
+
+## 工具提供者
+
+`OpenUiToolProvider` 可以是异步函数映射、`McpClientLike` 对象或 `null`。函数映射的每一项接收一个参数对象并返回 promise。类 MCP 客户端需暴露 `callTool({ name, arguments })`。
+
+```ts
+toolProvider = {
+  async get_status(args: Record<string, unknown>) {
+    const response = await fetch(`/api/status?id=${encodeURIComponent(String(args["id"]))}`);
+    if (!response.ok) throw new Error("Could not load status");
+    return response.json();
+  },
+};
+```
+
+通过 `[toolProvider]` 传入。运行时会执行动作步骤所调用的 `Query()` 与变更。机密信息和特权操作请留在你的服务端接口中。可用 `[queryLoader]` 和 `injectIsQueryLoading()` 提供加载反馈。
+
+## 解析器与错误
+
+解析器和提示词工具由 `@openuidev/lang-core` 重新导出。解析器接受组件库的 JSON schema 和可选的根组件名：
+
+```ts
+import { createParser } from "@openuidev/angular-lang";
+
+const parser = createParser(library.toJSONSchema(), "Greeting");
+const result = parser.parse('root = Greeting("Alice")');
+
+console.log(result.root, result.meta.errors, result.meta.unresolved);
+```
+
+其他导出还包括 `createStreamingParser`、`parse`、`mergeStatements`、`generatePrompt` 和 `generateSystemPrompt`。在纯服务端代码中，请直接从 `@openuidev/lang-core` 导入这些工具。
+
+检查 `ParseResult.meta.errors` 与渲染器的 `(error)` 输出。`OpenUIError.code` 可区分 `missing-required`、`null-required`、`unknown-component`、`excess-args`、`tool-not-found`、`tool-error`、`mcp-error`、`render-error` 等错误。在把完整的模型响应视为有效之前，请先检查是否存在未解析引用以及根组件。
+
+## 类型
+
+本包导出 `Library`、`LibraryDefinition`、`DefinedComponent`、`ComponentRenderer`（一个 Angular `Type<unknown>`）、`ComponentRenderProps`、`ComponentGroup`、`PromptOptions`、`RendererProps`、`OpenUiRendererProps`、`OpenUiToolProvider`、`OpenUiContextValue`、`SetDefaultValueOptions`、`FormValidationContextValue`，以及 Lang Core 共享的动作、解析器、schema 和错误类型。
+
+查看全部[集成](/docs/integrations)。

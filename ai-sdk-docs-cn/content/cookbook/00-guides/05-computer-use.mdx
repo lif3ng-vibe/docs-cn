@@ -118,7 +118,7 @@ const computerTool = anthropic.tools.computer_20250124({
 
 `computerTool` 处理两个主要操作：通过 `getScreenshot()` 截图，以及通过 `executeComputerAction()` 执行鼠标移动和点击等计算机操作。记住，你必须自己实现这些执行逻辑（例如 `getScreenshot` 和 `executeComputerAction` 函数）来处理实际的计算机交互。`execute` 函数应当处理与操作系统的所有底层交互。
 
-最后，要把工具结果发回给模型，可以使用 [`toModelOutput()`](/docs/foundations/prompts#multi-modal-tool-results) 函数把文本和图像响应转换为模型可处理的格式。在使用 Anthropic 模型时，AI SDK 对这类多模态工具结果提供了实验性支持。
+最后，要把工具结果发回给模型，可以使用 [`toModelOutput()`](/docs/foundations/prompts#多模态工具结果) 函数把文本和图像响应转换为模型可处理的格式。在使用 Anthropic 模型时，AI SDK 对这类多模态工具结果提供了实验性支持。
 
 <Note>
   Computer Use 需要适当的安全措施，比如使用虚拟机、限制对敏感数据的访问，以及对关键操作实施人工监督。

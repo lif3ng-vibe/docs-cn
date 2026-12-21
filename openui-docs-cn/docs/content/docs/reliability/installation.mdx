@@ -1,0 +1,52 @@
+---
+title: 安装
+description: 通过 Gateway、Autofix 或可观测性 SDK 启用可靠性跟踪。
+---
+
+## 使用 Gateway 或 Autofix
+
+通过 [Gateway](/docs/gateway) 进行的生成和发送到 [Autofix](/docs/autofix) 的请求会自动启用可靠性跟踪。打开[可靠性仪表盘](https://console.thesys.dev/reliability)即可查看这些请求。这种跟踪无需安装 SDK。
+
+## 使用自有模型集成
+
+如果 Gateway 和 Autofix 你都没有使用，请在渲染 OpenUI 界面的应用中安装 `@openuidev/observability-cloud`。可观测性 SDK（Observability SDK）会把支持的运行时遥测数据发送到可靠性监控。
+
+你也可以在 Gateway 或 Autofix 之外同时使用该 SDK，从应用中捕获受支持的解析与渲染信号。
+
+### 1. 安装 SDK
+
+```bash tab="pnpm" tab-group="pkg"
+pnpm add @openuidev/observability-cloud
+```
+
+```bash tab="bun" tab-group="pkg"
+bun add @openuidev/observability-cloud
+```
+
+```bash tab="yarn" tab-group="pkg"
+yarn add @openuidev/observability-cloud
+```
+
+```bash tab="npm" tab-group="pkg"
+npm install @openuidev/observability-cloud
+```
+
+### 2. 创建客户端密钥
+
+在 [Thesys Console](https://console.thesys.dev/client-api-keys) 中创建一个客户端 API 密钥。客户端密钥用于应用运行时遥测；不要用 Gateway 服务器 API 密钥代替。
+
+### 3. 初始化一次
+
+在应用根目录、渲染 OpenUI 响应之前初始化 SDK：
+
+```ts
+import * as Observability from "@openuidev/observability-cloud";
+
+Observability.init({
+  apiKey: "pk-th-…",
+});
+```
+
+部署应用，并实际运行有代表性的生成式 UI（generative UI）流程。运行时错误就会开始出现在 Console 的可靠性视图中。
+
+继续阅读[仪表盘](/docs/reliability/dashboard)一文，了解如何解读这些数据。

@@ -1,0 +1,181 @@
+---
+title: "在你的应用中上线 AI 仪表盘需要什么"
+seoTitle: "如何在你的应用中构建类似 OpenDashboards、Claude Dashboards 和 Claude Data 的 AI 仪表盘"
+description: "Claude Dashboards 能把一个关于你数据的问题变成 AI 仪表盘。本文将讲清要把同样的能力构建进你自己的应用需要什么：确保每个仪表盘都能用、保证数字准确、让用户编辑而不破坏已有内容、安全分享，并压低 Token 成本，以及在 OpenUI Dashboards API 中我们如何逐一解决这些问题。"
+author: Thesys Engineering Team
+date: 2026-11-27
+featured: false
+---
+
+Claude Dashboards 让你可以向 Claude 提一个关于数据的问题，然后得到一个 AI 仪表盘。Claude 只生成一次仪表盘，之后每次有人打开它，它都会加载新鲜数据，而无需再次调用模型。本月早些时候，我们[拆解过它的实现原理](https://www.openui.com/blog/how-claude-dashboards-work)。在这篇文章中，我们来看看要在你自己的应用里构建类似的东西，需要做些什么。
+
+让 LLM 生成一个仪表盘出人意料地简单。但要让它可靠地跑在生产环境里，就是另一回事了。你需要确保：
+
+- 每个 AI 仪表盘都能真正跑起来。
+- 它展示的数字是准确的。
+- 用户可以编辑仪表盘，而不会破坏已有的内容。
+- 仪表盘可以在不危及数据、安全性和访问权限的前提下被分享。
+- 这一切都不会消耗大量 Token。
+
+我们会逐一分析这些挑战：它们为什么会出现，以及我们在 [OpenUI Dashboards API](https://openui.com/dashboards) 中是如何解决它们的。
+
+我们还基于这个 API 构建了 [OpenDashboards](https://opendashboards.com)，用来展示一个完整的产品可以是什么样子。可以把它想象成 Metabase，但你不用手动搭建仪表盘，而是连接你的数据库或分析工具，用自然语言描述你想要什么，然后通过对话不断打磨。
+
+<div className="not-prose my-6 overflow-hidden rounded-xl border border-fd-border">
+  <LazyVideo
+    src="/docs-cn/openui/videos/dashboards/openui-dashboards.mp4"
+    poster="/docs-cn/openui/videos/dashboards/openui-dashboards-poster.jpg"
+    aria-label="一个智能体根据聊天请求构建 AI 仪表盘"
+    autoPlay
+    muted
+    loop
+    playsInline
+    preload="metadata"
+    className="block h-auto w-full"
+  />
+</div>
+
+## AI 仪表盘建立在声明式程序之上，而非生成的代码
+
+OpenUI Dashboards API 用 [OpenUI Lang](https://www.openui.com/docs/openui-lang/overview) 生成仪表盘。模型不去写 HTML 或 JavaScript，而是写一段简短的程序，点名你组件库里的组件。程序中的 `Query` 指向你的某个数据工具，因此每次打开仪表盘时，渲染器都会加载新鲜数据。自 4 月的 v0.5 起，OpenUI Lang 就一直是这样工作的。
+
+这一点对后文的所有内容都很关键。这段程序只描述仪表盘，而不执行任何东西。正因如此，我们才能在任何人看到仪表盘之前对它做检查、只编辑其中的一部分，以及安全地分享它。
+
+## 模型有时会写出一个跑不起来的仪表盘
+
+无论模型写的是什么格式——HTML、JSON 还是 OpenUI Lang——即使是好模型，有时也会把标记写错、把查询写错，或者两者都错。一旦发生这种情况，打开仪表盘的人就会看到报错或空白页面。更便宜的模型出错得更频繁。
+
+在演示里，你可以不断重试直到成功。但在你的应用里，你不能把一个坏掉的仪表盘丢给用户，再让他们重试一次。
+
+在 OpenUI Dashboards API 中，我们会在仪表盘保存之前捕获无效的 OpenUI Lang 和无效的查询并修复它们，因此你的用户拿到的仪表盘永远都是能用的。
+
+在我们最难的一组请求（漏斗、留存队列、web vitals、对照目标的营收）上，Claude Haiku 5.5 自己生成的仪表盘大约每 7 个就有 1 个跑不起来。加上这些检查之后，一个都没有。
+
+## 能跑起来的仪表盘也可能展示错误的数字
+
+一个仪表盘可以毫无报错地加载出来，却依然展示错误的内容：图表读取了一个不存在的列，或者对错误的行做了求和。这比跑不起来的仪表盘更糟，因为没有任何东西提醒用户哪里不对，而他们会照着这些数字行动。
+
+这正是我们投入最多精力的地方，也是 [OpenUI Dashboards API 的工作方式](https://www.openui.com/docs/dashboards/how-it-works)：
+
+- **针对仪表盘调优的提示词**。我们根据你的组件库生成它，其中包含关于什么样才算好仪表盘的规则：如何排版页面、何时添加筛选器和上一周期对比，以及如何标注数字。
+- **在模型写入前后都做检查**。写入之前，模型会通过调用你的工具来查看你的数据，因此它的图表会绑定到真实存在的字段。写入之后，我们会检查它写的每一条查询和每个脚本是否与你工具返回的数据结构匹配。当行数据里只有 `amount` 却有图表去读 `rows.revenue` 时，这个问题会在任何人看到之前被拦下。
+- **保存前先重放一遍**。我们会用你的真实数据在服务器上把完成后的仪表盘及其脚本再跑一遍。任何输出为空或出错的地方都会退回给模型修复，因此你永远不必对它说“这个图表是空的，修一下”。
+
+有了这些检查，Claude Haiku 5.5 在针对我们最难请求的盲评中拿到 120 分中的 110 分，而它自己生成时只有 94 分。
+
+<figure>
+
+![Claude Haiku 5.5 在我们最难的仪表盘请求上的表现。质量按盲评打分，满分 120：自己生成 94 分，加检查 110 分。跑不起来的仪表盘：自己生成约 14%，加检查为 0。](/images/blog/build-ai-dashboards-into-your-app/haiku-harness.svg)
+
+</figure>
+
+## 人们从来不会只建一次仪表盘
+
+你的用户不会建好一个仪表盘就一劳永逸。他们会反复打磨它、分享它，并把它挂在第二块屏幕上。
+
+**编辑时保留已有内容**。当有人要求“按支付方式加一个饼图”时，他们期望的是添加一个饼图，而不是整个仪表盘被重建、调好的筛选器丢失。如果模型在每次编辑时都重写整个仪表盘——无论它写的是什么格式——这种情况就完全可能发生。
+
+在 OpenUI Dashboards API 中，[编辑仪表盘](https://www.openui.com/docs/dashboards/edit)使用 OpenUI Lang 的[增量编辑](https://www.openui.com/docs/openui-lang/incremental-editing)：模型只写发生变化的部分，我们再将其合并进仪表盘。每次编辑都要通过与全新构建相同的检查，在新版本就绪之前所有人都停留在当前版本，而且两个人同时编辑也不会互相覆盖。
+
+<div className="not-prose my-6 overflow-hidden rounded-xl border border-fd-border">
+  <LazyVideo
+    src="/docs-cn/openui/videos/blog/build-ai-dashboards-into-your-app/edit.mp4"
+    poster="/docs-cn/openui/videos/blog/build-ai-dashboards-into-your-app/edit-poster.webp"
+    aria-label="以 8 倍速展示对周注册量仪表盘的一次编辑：输入添加第三个 KPI 的请求后，编辑构建期间当前仪表盘保持显示在屏幕上，随后一个包含 4 周平均值的新卡片出现在另外两个旁边。"
+    autoPlay
+    muted
+    loop
+    playsInline
+    preload="metadata"
+    className="block h-auto w-full"
+  />
+</div>
+
+<div className="text-sm text-fd-muted-foreground">
+  OpenDashboards 中的一次编辑，8 倍速播放：新 KPI 构建期间仪表盘保持显示，随后新卡片就位。
+</div>
+
+**为所有观看者实时更新**。仪表盘构建期间，所有正在查看的人都会看到它同时出现，并随着写入逐步填充。他们看到的只有仪表盘，绝不会看到模型的解说或脚本代码。
+
+## 分享让每个仪表盘都成为一道安全边界
+
+分享让仪表盘真正有用。它同时也意味着：一个人让模型写的仪表盘，会在另一个人的浏览器里、以另一个人的权限打开。这里可能出三种问题，每一种你都要处理。
+
+### 数据泄露
+
+如果共享的仪表盘携带了创建者所看到的结果，或者以创建者的身份运行查询，那么无论谁打开它，看到的都是不属于他们的数据。
+
+在 OpenUI Dashboards API 中，把仪表盘共享给某个人或某个团队时，共享的是它的布局和查询，绝不是它的结果。你的[数据工具](https://www.openui.com/docs/dashboards/connect-data)始终运行在你自己的服务器上，并带上当前查看者的鉴权上下文。因此两个人可以打开同一个仪表盘，却各自只看到自己的数据。
+
+### 代码执行
+
+如果仪表盘能在浏览器里运行代码，那么任何能创建仪表盘的人都可以在里面塞进一个恶意脚本，然后把链接发给你。光是打开它，就可能盗走你的 cookie，或是在你的浏览器里挖矿。在多租户应用中，这是一场合规噩梦。
+
+生成 HTML 或 JavaScript 是默认做法，自有其道理：它很灵活。但一旦仪表盘可以被分享，这种灵活性恰恰就成了问题。
+
+OpenUI Lang 里没有 HTML 或 JavaScript。模型点名你组件库里的组件，数据通过 `Query` 进来——它调用你的某个工具，并把结果直接放进这些组件。在你的数据和屏幕之间没有任何代码，因此共享的仪表盘在查看者的浏览器里无代码可执行。
+
+有些数字仍然需要真正的逻辑，比如按年龄段对客户分组，或把两个工具组合成一个指标。对于这些情况，模型会写一段小的 JavaScript 脚本。在 OpenUI Dashboards API 中，脚本只在服务器上运行，运行在一个这样的沙箱里：
+
+- **每次都以全新的空环境启动**：无网络、无文件系统，每次运行结束后即被丢弃，并对时间和内存设置了硬性上限，从而让失控的脚本停下来；
+- **可以安全地调用你的其他工具**：仅限你注册的工具，每次调用都在你的服务器上以查看者自身的权限运行，因此脚本可以组合数据，却碰不到不该碰的东西；
+- **把代码留在服务器上**：浏览器拿到的是仪表盘，绝不是脚本，也没人能换上自己的代码。
+
+由于仪表盘的其他部分无法运行代码，这个沙箱可以保持轻量。每个脚本都在一个编译为 WebAssembly 的全新 QuickJS 虚拟机中运行，因此不需要维护完整的沙箱设施，比如每次运行都起一个容器。
+
+### 访问控制
+
+“共享”并不只是一种权限。拥有 `view` 权限的人应该能打开仪表盘，拥有 `edit` 权限的人应该能修改它。如果你没有把这些权限明确建模，或者在某个环节漏掉了检查，就可能出现有人编辑或再分享了本只能查看的仪表盘。
+
+OpenUI Dashboards API 在每次请求上都检查[访问权限](https://www.openui.com/docs/dashboards/sharing)，因此取消共享在下一次请求就会生效，而没有权限的人根本无法得知这个仪表盘的存在。
+
+浏览器这一侧同样需要小心。它必须在不持有你的 API key 的前提下加载用户的仪表盘。有了这个 API，你的服务器会为每个用户签发一个短期的 [Token](https://www.openui.com/docs/dashboards/authentication)，经过签名因而无法被篡改成他人的身份，并在过期前自动刷新。
+
+## 在你的应用里，每个 Token 都计入你的账单
+
+在 Claude 里，Token 成本是 Anthropic 的事，与你无关。但当你在自己的应用里上线仪表盘时，每一次构建和每一次编辑都要你付费，所以值得从一开始就为成本做设计。
+
+有几件事能把账单压下来：
+
+- **打开仪表盘不花一分钱**。有人打开它时不会有任何模型调用；渲染器运行你的查询来获取新鲜数据。你为构建付费，而不是为每次查看付费。
+- **编辑比重建便宜**。有了增量编辑，模型只写发生变化的部分，而不是把整个仪表盘重写一遍。
+- **你可以用更小的模型**。我们把 API 设计成可以搭配任意规模的模型，因此你可以按成本选择。正是上面的那些检查让更便宜的模型变得可用：DeepSeek v4.1 Flash 以每次构建约 0.3 美分的价格正确构建了每一个测试仪表盘。
+
+实际效果如下。我们用同一个模型（中等推理力度的 Claude Sonnet 5.5）给 Claude Dashboards 和 OpenUI Dashboards API 下达了同一个请求（八周的注册数据：上周的数字、相对前一周的变化，以及每周一根柱状图），各跑三次：
+
+|                                | 完成仪表盘耗时（3 次的中位数） | 每次构建的输出 Token 数 |
+| ------------------------------ | ------------------------------ | ----------------------- |
+| claude.ai 上的 Claude Dashboards | 84 s                         | 约 3,900                |
+| OpenUI Dashboards API          | **5 s**                        | **约 420**              |
+
+两者每次都算对了数字。差别在于模型必须写什么：每个仪表盘，Claude 都要写一个完整的 HTML 页面，附带自己的 JavaScript 和 d3 代码；而 API 的模型只写几行 OpenUI Lang，点名你已有的组件。输出 Token 更少，意味着构建更快、账单更小。
+
+<div className="text-sm text-fd-muted-foreground">
+  Claude 的 Token 数是它为仪表盘和回复所写的内容，用 Anthropic 的 token 计数器统计；它的思考过程在 claude.ai 上不可见，因此实际数字更高。API 的统计是精确的，来自它的用量数据。
+</div>
+
+## 把它构建进你的应用
+
+在 [OpenUI Dashboards API](https://openui.com/dashboards) 中，这一切我们都已替你处理好。它只要求你提供组件库、一个模型和你的数据工具：
+
+```ts title="lib/openui.ts"
+import { OpenUIClient } from "@openuidev/server";
+import spec from "../generated/spec.json"; // generated from your component library by the OpenUI CLI
+import { dataTools } from "./data"; // functions on your server that return data
+
+export const dashboards = new OpenUIClient().defineDashboard({
+  library: spec,
+  model: "anthropic/claude-sonnet-5.5",
+  tools: dataTools,
+});
+```
+
+要开始使用，请让你的编码智能体执行以下指令：
+
+```text
+Install the OpenUI skill with `npx skills add thesysdev/skills`. Ask me whether to build a new app with live dashboards (scaffold it with `npx @openuidev/cli@latest create --example assistant-ui-dashboards`) or add them to my existing one, then follow the skill's dashboards guide to complete it.
+```
+
+想看它在完整产品中的样子，可以试试 [OpenDashboards](https://opendashboards.com)，或阅读[它在 GitHub 上的源码](https://github.com/thesysdev/opendashboards)。
+
+Dashboards API 是 OpenUI Cloud 的一部分，后者提供[免费额度](https://www.openui.com/docs/gateway/pricing-credits)。

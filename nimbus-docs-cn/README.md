@@ -1,57 +1,65 @@
-# nimbus-docs-cn — Nimbus 文档中文版（非官方）
+# Nimbus
 
-[Cloudflare Nimbus](https://github.com/cloudflare/nimbus) 官方文档站（[nimbus-docs.com](https://nimbus-docs.com)）的完整中文翻译，本地可运行、可构建。Nimbus 是 Cloudflare 开源的文档框架（"Docs for the agentic web"，基于 Astro），本仓库翻译的是该框架自己的文档站。
+Nimbus is a documentation framework for Astro: docs for humans and agents, in your repo. It scaffolds the site into your repository, checks the content you and your agents write, and publishes it as HTML for people and Markdown for agents.
 
-> **非官方声明**：本项目为社区翻译快照，与 Cloudflare 无关；内容以[英文原站](https://nimbus-docs.com)为准。
+Docs: [nimbus-docs.com](https://nimbus-docs.com)
 
-## 快照信息
+## Quickstart
 
-| 项 | 值 |
-| --- | --- |
-| 上游仓库 | https://github.com/cloudflare/nimbus |
-| 快照 commit | `4bec97a`（main 分支 tarball） |
-| 快照日期 | 2026-09-28 |
-| 上游文档站 | https://nimbus-docs.com |
-| 翻译范围 | `apps/www` 全站 65 篇 MDX（docs 37 + components 28）+ 站点 UI 文案 + aria-label |
-
-上游为一次性快照，不做持续同步。日后要跟上游：下载新版 tarball，对照 `git diff` 与 `.anchor-maps/` 里的锚点映射手动迁移。上游源 commit 记录在首个基线 commit（`e0a13c5`）的提交信息里。
-
-## 本地运行
-
-前置要求：**Node ≥ 22.12.0**（Astro 7 实测要求）、**pnpm ≥ 7.1**（仓库锁定 `pnpm@9`，建议 `corepack enable` 后直接用）。
+Requires Node.js 22.23.4 or later.
 
 ```sh
-pnpm install                              # 仓库根目录
-pnpm --filter @cloudflare/nimbus-docs build   # 先构建框架包（www 依赖其 dist/）
-cd apps/www
-pnpm dev                                  # 开发服务器（自动先生成 registry）
+npx @cloudflare/create-nimbus-docs@latest my-docs --yes --package-manager npm
+cd my-docs
+npm run dev
 ```
 
-## 构建
+Pages live in `src/content/docs/` as [MDX or Markdown](https://nimbus-docs.com/writing/markdown-and-mdx). Start with `src/content/docs/index.mdx`, and set the site's URL, title and description in `astro.config.ts`; they ship as placeholders.
 
-```sh
-# 仓库根目录（或保持上一步的 apps/www 内直接 pnpm build）
-pnpm --filter @cloudflare/nimbus-docs build
-cd apps/www && pnpm build                 # 产物在 apps/www/dist/
-```
+## How it works
 
-`apps/www` 的 build 不会自动构建框架包——这是上游的设计（部署走 `predeploy` 钩子）。裸跑 `pnpm --filter @nimbus/www build` 前必须先构建框架包。
+- **Your repo** holds the site: layouts, components, styles, routes and content, copied in by the scaffolder. Edit any of it.
+- **`@cloudflare/nimbus-docs`** is the dependency: the Astro integration, the helpers your routes call, and the `nimbus-docs` CLI.
+- **[The registry](https://nimbus-docs.com/registry)** holds optional components and features. `nimbus-docs add` copies components in as source; features are Markdown recipes a coding agent applies to your project.
 
-## 仓库导航
+## Features
 
-| 位置 | 内容 |
+Writing:
+
+- MDX components: code blocks, tabs, steps, cards, file trees, reusable snippets and interactive diagrams. Some install on demand with `nimbus-docs add`.
+- An API reference generated from OpenAPI 3.x, including multiple API versions.
+- Docs versions, search, and pages loaded from other Git repositories or Notion.
+
+Checking:
+
+- Config, frontmatter and MDX components are validated during the build.
+- `nimbus-docs lint` reports authoring mistakes with rules configured in `astro.config.ts`. It doesn't block the build.
+- `nimbus-docs check` checks the environment, structure, content, types and pending upgrades without building. `--fix` applies safe fixes; `--json` gives an agent the findings.
+
+Publishing for agents:
+
+- Markdown versions of docs and API reference pages, plus `llms.txt` and `llms-full.txt`. Hidden versions are left out.
+- Optional Agent Skills, WebMCP search and a remote MCP server.
+
+## Deploy
+
+Sites are static by default: `npm run build`, then host the output anywhere. Rendering pages on request and the remote MCP server need a server adapter (Cloudflare, Netlify, Vercel or Node); see [Deploy](https://nimbus-docs.com/deploy).
+
+## Packages
+
+| Package | What it is |
 | --- | --- |
-| `apps/www/` | 文档站本体（Astro 7 + React + Tailwind v4 + Pagefind）；翻译主体在 `src/content/`、`src/components/ui/`、`src/pages/`、`src/layouts/` |
-| `packages/nimbus-docs/` | Nimbus 框架包（仅中文化了 `src/client/code-copy.ts` 的复制按钮文案；其余保持上游原样） |
-| `GLOSSARY.md` | 翻译术语表——所有译名的唯一依据，补译/修订先改这里 |
-| `.anchor-maps/` | 每篇文档的「原英文标题 → 中文标题 → 新锚点」映射，供上游同步与锚点回修使用（不入库） |
+| [`@cloudflare/create-nimbus-docs`](./packages/create-nimbus-docs) | Creates a new site. |
+| [`@cloudflare/nimbus-docs`](./packages/nimbus-docs) | The Astro integration and the `nimbus-docs` CLI. |
 
-## 已知限制
+## Status
 
-- **OG 分享卡片**（`/og/*.png`）：生成图用的 Inter/Belleza 字体不含中文字形，中文标题在卡片上会显示为方框。修复需给 `apps/www/src/pages/og/_renderer.ts` 补充 CJK 字体，暂未处理。
-- **部署配置未动**：`astro.config.ts` 的 `site`、`wrangler.jsonc`、`public/_redirects` 保持上游原样，部署时自行调整。
-- **站内搜索**：Pagefind 对中文按字匹配，不支持词形还原（英文亦然），属上游行为。
+Pre-1.0. The public API can change between minor releases. Pin your versions and read each package's changelog ([nimbus-docs](./packages/nimbus-docs/CHANGELOG.md), [create-nimbus-docs](./packages/create-nimbus-docs/CHANGELOG.md)) before upgrading. [Upgrade a Nimbus site](https://nimbus-docs.com/publish/upgrading/) walks through one.
 
-## 许可
+## Contributing
 
-上游代码 MIT License（见 `LICENSE`）。翻译内容同样以 MIT 发布。
+Pull requests are welcome; for anything bigger than a small fix, start with an issue or a discussion. See [CONTRIBUTING.md](./CONTRIBUTING.md), and [CLAUDE.md](./CLAUDE.md) for the architecture and agent context.
+
+## License
+
+[MIT](./LICENSE)

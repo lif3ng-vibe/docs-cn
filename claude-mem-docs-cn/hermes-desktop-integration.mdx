@@ -1,0 +1,161 @@
+---
+title: Hermes Desktop 集成
+description: 在 Hermes One 中查找项目记忆并显式保存笔记，全程使用本地 Claude-Mem worker
+icon: feather
+---
+
+将 Hermes One 连接到 Claude-Mem 的 MCP 工具，即可查找早前的项目决策，并为另一个聊天显式保存（explicit save）一条笔记。
+
+本指南覆盖社区版 [Hermes One / Hermes Desktop 应用](https://github.com/fathah/hermes-desktop#readme)。它并不表明与另一款独立产品 Nous Desktop 兼容。
+
+## 验证情况
+
+| 组件 | 11 月 17 日指南中报告的配置 |
+| --- | --- |
+| 桌面端 | Hermes One 0.7.8，Windows x64 |
+| 智能体后端 | Hermes Agent 0.23.1，commit `3b421578588243f920886e6fe79a6faa87ea026e` |
+| 后端 Python | 3.14.9 |
+| Claude-Mem | 15.19.0，本地 worker 服务与内置 MCP bundle |
+| 模型连接 | Hermes `openai-codex` OAuth，`gpt-6.1-sol`，默认 Hermes runtime |
+
+原指南报告了 2026 年 11 月 17 日的一次 Desktop 运行，覆盖显式保存、项目范围内的召回（recall），以及在第二个项目下的一次检索。[仅 MCP 的安装器 pull request](https://github.com/thedotmack/claude-mem/pull/6284) 则单独记录了来自 Claude Code 的那些检查，并将一次 Desktop 聊天轮次列为未验证。
+
+2026 年 12 月 9 日，Windows x64 上一次全新的 Hermes One 0.7.9 聊天通过 `get_observations` 取回了一条预先植入的观察记录（observation），并从工具结果中原样返回了该值。该次运行使用 Hermes Agent 0.23.1、Python 3.14.10，以及 Claude-Mem 17.3.1 的 worker 与 MCP bundle。它通过一个 Ollama 测试适配器使用本地 Qwen3 1.7B 模型，该适配器把模型生成的工具调用转发给 Hermes。观察记录是在聊天开始前通过 worker 保存的。
+
+<Info>
+此连接提供按需召回与显式保存。它不会启用自动捕获（automatic capture）、自动的会话启动上下文注入，也不会镜像 Desktop 原生记忆编辑器的保存操作。
+</Info>
+
+## 连接之前
+
+在 `HERMES_HOME` 指向 Desktop 后端所选 profile 的前提下运行 `npx claude-mem hermes status`。其输出会显示该 profile 是选择了原生 Claude-Mem provider，还是仅持有 MCP 注册。请用一个全新的 Desktop 聊天确认正在运行的后端已加载该配置。
+
+1. 安装 Hermes One 及其本地 Hermes Agent 后端。先用一个独立的测试 profile。
+2. 安装 Claude-Mem 并确认其本地 worker 可用。找到 Node 可执行文件的绝对路径，以及已安装的 `plugin/scripts/mcp-server.cjs` bundle。
+3. 找到 Desktop 实际使用的后端主目录（backend home）与活动 profile。编辑该 profile 的 `config.yaml`；Desktop 可执行文件所在目录并不是后端主目录。命名 profile 各有各的配置。备份该文件，包括任何已有的 `memory.provider` 与 `mcp_servers.claude-mem` 条目。
+4. 选定一个绝对路径的 checkout 目录。在一条已有的已保存观察记录或 worker 的项目列表中找到它的 Claude-Mem 项目键（project key）；worktree 与已配置的覆盖项可能使其与文件夹名不同。
+
+请使用下文的仅 MCP 命令进行显式召回与保存。Hermes One 以 Hermes Agent 作为后端，因此当你把 `HERMES_HOME` 指向该 profile 的主目录时，[Hermes Agent provider 安装器](/hermes-integration)（即 `npx claude-mem install --ide hermes`）会作用于同一个 profile。安装器会选择 `memory.provider: claude-mem`，Agent 后端则从该主目录加载 provider。来自 Desktop 聊天的自动捕获不在本次验证范围之内。
+
+## 使用命令连接
+
+将 `HERMES_HOME` 指向你在上文中找到的 profile 主目录，然后运行：
+
+```powershell
+$env:HERMES_HOME = "C:/path/to/selected-hermes-profile"
+npx claude-mem hermes install --mcp-only --project-cwd "C:/path/to/your-project"
+```
+
+该命令只添加 `mcp_servers.claude-mem`（含 `cwd` 与 `CLAUDE_MEM_RUNTIME: worker`），并记录一条所有权回执（receipt）。它不改动 `memory.provider`，也不安装任何 provider 文件。如果 `memory.provider` 已是 `claude-mem`、`--project-cwd` 不是已存在的绝对路径目录，或已存在一条不属于它的 `mcp_servers.claude-mem` 条目，它都会不做任何改动而中止。之后请重启后端。下文的手动步骤会产出相同的条目。
+
+## 配置模型
+
+已验证的记忆工作流（workflow）使用 Hermes 自带的 `openai-codex` OAuth 连接与默认工具循环。仅有已存在的 Codex CLI 登录并不足以初始化全新的 Hermes 凭据存储。请在你上文选定的同一个后端/profile 主目录中进行认证：
+
+```powershell
+$env:HERMES_HOME = "C:/path/to/selected-hermes-profile"
+hermes auth add openai-codex --type oauth --no-browser
+```
+
+使用该后端对应的已安装 Hermes CLI。在浏览器中完成所显示的 OpenAI 设备授权。不要把 token 与设备码写进诊断报告。这会创建 Hermes 自己的登录，而无需手动复制 Codex 凭据。
+
+将模型设置合并进该 profile 现有的配置：
+
+```yaml
+model:
+  provider: openai-codex
+  default: gpt-6.1-sol
+  openai_runtime: auto
+```
+
+这里 `auto` 保留 Hermes 自己的工具循环。可选的 `codex_app_server` runtime 则改为运行 Codex CLI 智能体；纯聊天在该模式下可用，但本指南的记忆工作流是用默认 Hermes runtime 验证的。此设置下不要运行 Codex-runtime 迁移命令：它们可能改动 Codex 独立的 MCP 配置。
+
+Desktop 将 `openai-codex` 识别为免密钥的模型 provider。如果 Desktop 索要其独立的本地后端 API key，请使用它支持的密钥生成 UI；该 key 用于向后端认证，并不是模型 provider 的 API key。在测试记忆之前，先重启后端并确认普通聊天可用。
+
+## 手动连接
+
+如果你已用命令连接，请跳过本节。将该条目合并进活动 profile 现有的 [`mcp_servers` 映射](https://hermesagent.com/docs/user-guide/features/mcp)。替换其中的三个绝对路径。Windows 正斜杠可避免带引号 YAML 字符串中的反斜杠转义。
+
+```yaml
+mcp_servers:
+  claude-mem:
+    command: "C:/path/to/node.exe"
+    args:
+      - "C:/path/to/claude-mem/plugin/scripts/mcp-server.cjs"
+    cwd: "C:/path/to/your-project"
+    enabled: true
+    env:
+      CLAUDE_MEM_RUNTIME: worker
+```
+
+如果你的 worker 使用自定义数据目录，请在该条目的 `env` 下添加对应的 `CLAUDE_MEM_DATA_DIR`。保留任何已有的 worker 连接设置。TypeScript 源文件并不是已安装的 MCP bundle。
+
+如果 `claude-mem` 已存在，请比较并一次性更新该条目；不要创建重复的 YAML 键。保留其原有内容以便日后断开连接。保留无关的 MCP 条目与设置。
+
+对于全新 profile，省略外部 `memory.provider` 键以保留 Hermes 内置记忆。如果它选择了 `claude-mem`，请备份该设置，并在此仅 MCP 工作流中只移除 provider 键。保留 `memory` 映射的其余部分。其他外部 provider 有各自的捕获行为；使用该 profile 前请单独评估。不要删除记忆文件或记录。
+
+重启后端并打开一个全新的 Desktop 聊天。只重启窗口可能会让旧的后端或 MCP 进程仍在运行。确认发现的 Claude-Mem 工具包括 `search`、`timeline`、`get_observations` 与 `save_memory`。
+
+MCP 的 `cwd` 在该连接的生命周期内是固定的。每个 checkout 使用一个已配置的 profile，更改后请重启后端。在聊天中选择上下文文件夹不会改变这个 MCP 目录。这个固定目录提供默认的保存归属（attribution）与排除检查；它不会自动限定每一次检索的范围。
+
+## 跨会话验证笔记
+
+请使用无害的内容。先让智能体在你的精确项目键下检索是否已有重复内容。然后让它在不带 project 参数的情况下调用 `save_memory`：
+
+```json
+{"text":"The integration test color is amber.","title":"Desktop memory check"}
+```
+
+确认成功响应中包含一条已保存观察记录的 ID 以及你预期的项目。这一步检验的是实际配置的目录。报错、被跳过的响应或排队中的动作都不算已确认的存储。
+
+打开一个全新的聊天，让智能体召回这条测试事实。每次检索调用都使用精确的项目键：
+
+```json
+{"query":"integration test color","project":"YOUR_PROJECT_KEY"}
+```
+
+调用 `search`，查看其返回的 ID，然后围绕选定的结果使用 `timeline`：
+
+```json
+{"anchor":123,"depth_before":1,"depth_after":1,"project":"YOUR_PROJECT_KEY"}
+```
+
+用 `get_observations` 只取回选定的那条笔记：
+
+```json
+{"ids":[123],"project":"YOUR_PROJECT_KEY"}
+```
+
+将 `123` 替换为已保存的 ID。确认项目与事实一致。用另一个项目键重复检索；第一个项目的笔记不得出现在那个限定范围的检索结果中。Hermes 可能会给 MCP 工具名加前缀；请使用实际发现的工具并配合这些 schema。
+
+## 隐私与限制
+
+- 本地 worker 可以存放来自多个项目与多个智能体的记忆。显式的项目过滤器只是筛选结果；它们不是账户或授权边界。连接到同一存储的 profile 有意共享访问权。未加过滤的检索可能查到其他项目。
+- 被选中的记忆会进入模型对话，并由所配置的模型 provider 处理。本地存储并不会让远程模型推理变成本地进行。
+- `save_memory` 在存储所提交笔记时不经过 observer 推理调用。不要在显式保存的笔记里包含秘密，也不要指望自动捕获的 `<private>` 标签（私密标签）会对其进行脱敏。已有的云同步（cloud sync）或导出设置可能把已保存的记录带到别处。
+- 排除 checkout 的检查使用的是 MCP 请求目录。请保持 `cwd` 正确：仅一个项目标签不会改变那个目录。Desktop 的排除 profile/checkout 矩阵未经实测；在录入私密材料之前请先验证你的排除策略。
+- 远程后端、托管版（hosted）Claude-Mem、其他操作系统，以及未配置 profile 的隔离测试仍未验证。worker 中断期间普通聊天的可用性未经测试。在 worker 停止时，所配置的内置 MCP transport 在约 2.9 秒内返回了显式保存报错；这是一次独立的 transport 检查。
+- Claude 订阅插件可经由 Desktop 后端网关（bridge）工作，但常规引导（onboarding）仍被其 API key 门槛挡住。本地 Ollama 的引导可行；在可用机器的有界测试内，受测的 8B 模型未能完成一次记忆工具轮次。
+
+## 故障排查
+
+| 症状 | 检查点 |
+| --- | --- |
+| 找不到 Claude-Mem 工具 | 实际使用的后端/profile、YAML 缩进、Node/bundle 的绝对路径、enabled 条目以及完整的后端重启 |
+| 项目不对 | 检索用的精确项目键，以及 MCP 条目中绝对路径的 `cwd`；聊天里的上下文文件夹选择器并不够用 |
+| Codex 报告缺少凭据 | 在选定的 profile 主目录中运行独立的 Hermes OAuth 登录；对全新的 Hermes 凭据存储而言，仅有 Codex CLI 登录并不足够 |
+| 模型不可用 | 选择认证账户可用的模型 |
+| 保存失败 | 检查 worker 连接与返回的报错；在报告成功之前先确认已保存的 ID |
+| 记忆界面未显示 Claude-Mem provider | 此仅 MCP 设置不会选择外部记忆 provider；请改为检查工具发现情况 |
+
+## 断开连接
+
+如果你当时是用命令连接的，请以相同的 `HERMES_HOME` 运行它，然后重启后端：
+
+```powershell
+npx claude-mem hermes uninstall
+```
+
+它只移除自己写入的条目（依据其回执），并保留其他设置与全部记忆。对手动设置而言，只恢复你改动过的 `mcp_servers.claude-mem` 条目；如果这个条目是本设置新建的，则直接移除。仅当你改动过 `memory.provider` 且此后没有再被有意改动时，才恢复之前的 `memory.provider`。保留所有其他设置与条目。重启后端，并确认被移除的连接不再通告其工具。
+
+不要删除 Desktop profile、原生记忆文件、Claude-Mem 数据库或已保存的观察记录。手动设置没有安装器的所有权回执，因此 `hermes uninstall` 不管理它；请手动回滚。手动回滚已与一次性（disposable）配置快照逐项比对，四条已保存的测试记录在事后全部仍可读取。

@@ -1,0 +1,78 @@
+---
+title: Chat Completions
+description: 通过 OpenAI 兼容的 Chat Completions 端点，让现有 OpenAI 客户端库使用 Gateway。
+---
+
+Gateway 提供 OpenAI 兼容的 Chat Completions API 端点，让你通过熟悉的接口使用多个 AI 提供商。你可以继续使用现有的 OpenAI 客户端库，只需改一个 URL 就能切换到 Gateway，并保留当前的工具和工作流，无需重写代码。
+
+Chat Completions API 实现了与 [**OpenAI Chat Completions API**](https://platform.openai.com/docs/api-reference/chat) 相同的规范。
+
+**端点**：`POST https://api.thesys.dev/v1/chat/completions`
+
+<Callout type="warn" title="/v1/embed base URL 已弃用">
+  `https://api.thesys.dev/v1/embed` 已弃用。请改用 `https://api.thesys.dev/v1` 作为 base URL。
+  参见[从 /v1/embed 迁移](/docs/gateway/migrate-to-openui-gateway#从-v1embed-迁移)。
+</Callout>
+
+## 配置客户端
+
+```ts title="lib/gateway.ts"
+import OpenAI from "openai";
+
+export const gateway = new OpenAI({
+  apiKey: process.env.THESYS_API_KEY,
+  baseURL: "https://api.thesys.dev/v1",
+});
+```
+
+在服务端路由中使用该客户端之前，请先阅读[身份验证](/docs/gateway/authentication)。
+
+## 生成 OpenUI Lang
+
+为 OpenUI 生成配置系统消息，然后按 OpenAI SDK 的消息结构发送请求：
+
+```ts title="server.ts"
+import { generateSystemPrompt } from "@openuidev/lang-core";
+import { gateway } from "./lib/gateway";
+import library from "./openui.spec.json";
+
+const completion = await gateway.chat.completions.create({
+  model: "openai/gpt-5",
+  messages: [
+    { role: "system", content: generateSystemPrompt({ cloud: true, library }) },
+    { role: "user", content: "Compare quarterly revenue by region." },
+  ],
+  stream: true,
+});
+```
+
+assistant 消息中包含 OpenUI Lang。当请求配置为 OpenUI 生成时，Gateway 会在流式输出过程中对该语言进行校验和修正。
+
+## 纯文本请求
+
+该端点也支持普通模型请求。发送你自己的系统提示词而不带 OpenUI 生成指令，Gateway 就会按面向文本的请求转发，不应用 OpenUI Lang 修正。
+
+```ts
+const completion = await gateway.chat.completions.create({
+  model: "anthropic/claude-sonnet-5",
+  messages: [{ role: "user", content: "Summarize this support ticket." }],
+});
+```
+
+不受直接支持的提供商在可能的情况下可经由 OpenRouter 路由。标准提供商命名约定见[模型](/docs/gateway/models)。
+
+## 流式输出到智能体界面
+
+原样转发服务端响应，不要改变其 SSE 结构。在浏览器端，为 Chat Completions 流配置[智能体接口的适配器与消息格式](/docs/agent/reference/adapters-and-formats)。
+
+Chat Completions 基于消息。会话历史由你的应用自己管理，每一轮都要发送相关的 `system`、`user`、`assistant` 和 `tool` 消息。如果想让 Gateway 托管持久化会话，请使用 [Responses API](/docs/gateway/api/responses)。
+
+## 函数工具
+
+Chat Completions 把函数工具调用返回给应用，而不代为执行。请运行标准循环：
+
+1. 发送消息和函数声明。
+2. 从 assistant 消息中读取 `tool_calls`。
+3. 在你的应用中执行每个函数。
+4. 追加 assistant 的工具调用消息和每个工具结果。
+5. 持续循环，直到模型返回最终的 OpenUI Lang 响应。

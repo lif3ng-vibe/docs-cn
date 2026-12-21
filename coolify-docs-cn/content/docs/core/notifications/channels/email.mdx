@@ -1,6 +1,6 @@
 ---
 title: 邮件
-description: 使用托管邮件、自托管实例级事务邮件、SMTP 或 Resend 配置 Coolify 邮件通知。
+description: 使用托管邮件、自托管实例级事务邮件、一个或多个 SMTP 服务器或 Resend 配置 Coolify 邮件通知。
 ---
 
 import { Cloud, Rocket2, Server, ServerCloud } from 'reicon-react';
@@ -12,7 +12,7 @@ Coolify 可以通过托管邮件服务、团队专属的 SMTP 服务器或 Resen
 打开 **Notifications > Email** 配置该通道。
 
 <Callout type="info" title="全实例邮件仅限自托管">
-**Email service > Use system-wide settings** 选项仅出现在自托管 Coolify 中。它使用在 [**Settings > Email**](/core/instance-management/instance-settings#transactional-email) 下为 Coolify 实例配置的发件人和 SMTP 或 Resend 服务商。
+**Email service > Use system-wide settings** 选项仅出现在自托管 Coolify 中。它使用在 [**Settings > Email**](/core/instance-management/instance-settings#email-delivery) 下为 Coolify 实例配置的服务商。如果实例配置了[通知发件人](/core/instance-management/instance-settings#notification-sender)，团队通知将使用该发件人。
 
 Coolify Cloud 显示的是 **Use hosted email service**。Cloud 用户无需配置全实例服务商。
 </Callout>
@@ -25,15 +25,15 @@ Coolify Cloud 显示的是 **Use hosted email service**。Cloud 用户无需配�
 | :--- | :--- | :--- |
 | **Use hosted email service** | Coolify Cloud | 无需任何服务商凭据。 |
 | **Use system-wide settings** | 自托管 Coolify | **Settings > Email** 下已有可用的邮件服务商。 |
-| **SMTP server** | Coolify Cloud 与自托管 Coolify | SMTP 发件人、主机、端口、加密方式，以及可选的认证信息。 |
-| **Resend** | Coolify Cloud 与自托管 Coolify | 发件人名称、发件地址和 Resend API 密钥。 |
+| **SMTP** | Coolify Cloud 与自托管 Coolify | 一个或多个 SMTP 服务器，每个服务器各自拥有发件人、主机、端口、加密方式，以及可选的认证信息。 |
+| **Resend** | Coolify Cloud 与自托管 Coolify | Resend API 密钥、发件人名称和发件地址。 |
 
-一个团队同一时间只能使用一种邮件方式。托管和全实例选项会停用团队专属的 SMTP 与 Resend；启用团队 SMTP 会停用 Resend，启用 Resend 则会停用 SMTP。
+同一时间只有一个服务商负责发送团队的邮件。在 **Email provider** 下选择 **None**、**SMTP** 或 **Resend**。更改 **Email service** 时，Coolify 会停用该团队的 SMTP 或 Resend 服务商。改回 **Use team email settings** 后，请重新选择服务商。
 
 开始之前，先准备好所选方式需要的值：
 
 - **SMTP**：从邮件服务商处复制主机、端口、加密方式、用户名和密码。确认服务商允许你使用的发件地址。
-- **Resend**：在 Resend 中验证发信域名或发件人，并创建 API 密钥。
+- **Resend**：在 Resend 中验证发信域名，并创建 API 密钥。
 - **全实例邮件**：先配置并测试实例级服务商。这需要自托管实例设置的访问权限。
 
 ---
@@ -50,7 +50,7 @@ Coolify Cloud 显示的是 **Use hosted email service**。Cloud 用户无需配�
 
 ### 配置实例服务商
 
-以实例管理员身份打开 [**Settings > Email**](/core/instance-management/instance-settings#transactional-email)。填写共享发件人信息，配置 SMTP 或 Resend 之一，启用该服务商并保存。
+以实例管理员身份打开 [**Settings > Email**](/core/instance-management/instance-settings#email-delivery)。在 **Email delivery** 旁选择 **SMTP** 或 **Resend**，填写其设置并保存。可选：为团队通知设置一个[通知发件人](/core/instance-management/instance-settings#notification-sender)。
 
 在实例设置页使用 **Send test**。测试送达后再继续。这样能先确认全实例服务商可用，再让团队复用它。
 
@@ -61,7 +61,7 @@ Coolify Cloud 显示的是 **Use hosted email service**。Cloud 用户无需配�
 
 打开团队的 **Notifications > Email**，将 **Email service** 设为 **Use system-wide settings**。
 
-团队此后使用实例的发件人和服务商凭据。它不会获得这些凭据的独立副本，团队成员也无法在 Notifications 页面修改它们。
+团队此后使用实例的服务商和发件人。它不会获得这些凭据的独立副本，团队成员也无法在 Notifications 页面修改它们。
 
 </Step>
 <Step>
@@ -99,22 +99,26 @@ Coolify Cloud 显示的是 **Use hosted email service**。Cloud 用户无需配�
 填入 SMTP 服务商提供的连接信息。
 
 1. 打开 **Notifications > Email**，将 **Email service** 设为 **Use team email settings**。
-2. 填写 **From name** 和有效的 **From address**。两项都必填；任一为空时保存会报错，例如 `From Address is required. (and 1 more error)`。
-3. 在 **SMTP server** 下填入邮件服务商提供的连接信息：
+2. 在 **Email provider** 下选择 **SMTP**。页面会显示 **SMTP server** 列表中当前服务器的设置。第一个服务器名为 `Default`。
+3. 可选：选择 **Add server**，输入 **Name**，并为你的服务商选择一个 **Template**。模板会自动填入 **Host**、**Port** 和 **Encryption**。提供模板的服务商有 PostShiba、Amazon SES（us-east-1）、Brevo、Gmail、Mailgun、Mailjet、Microsoft 365、Postmark、Proton Mail、Resend、SendGrid 和 Zoho Mail。
+4. 填写该服务器的各项设置：
 
-   | 字段 | 值 |
-   | :--- | :--- |
-   | **Host** | SMTP 主机名，例如 `smtp.example.com`。 |
-   | **Port** | 服务商的 SMTP 端口。常见值为 `587`、`465` 和 `25`；Coolify 接受 `1` 到 `65535` 之间的端口。 |
-   | **Encryption** | `StartTLS`、`TLS/SSL` 或 `None`。端口 `587` 通常使用 StartTLS，端口 `465` 通常使用 TLS/SSL，但请以服务商的说明为准。 |
-   | **SMTP username** | 认证用户名（如需要）。 |
-   | **SMTP password** | 认证密码（如需要）。 |
-   | **Timeout** | 可选的发送超时时间，单位为秒。 |
-   | **EHLO domain** | 可选。Coolify 在 SMTP `EHLO` 命令中发送的完整限定域名，例如 `coolify.example.com`。留空则使用系统默认值。 |
+   | 分组 | 字段 | 值 |
+   | :--- | :--- | :--- |
+   | **Sender** | **From name** | 该服务器发出的邮件中显示的名称。必填。 |
+   | | **From address** | 该服务器的发件地址。必须位于该服务器可以用来发信的域名上。必填。 |
+   | **Connection** | **Host** | SMTP 主机名，例如 `smtp.example.com`。必填。Coolify 会[检查该主机](#smtp-主机检查)。 |
+   | | **Port** | 服务商的 SMTP 端口。常见值为 `587`、`465` 和 `25`。必填。 |
+   | | **Encryption** | **StartTLS**、**TLS / SSL** 或 **None**。端口 `587` 通常使用 StartTLS，端口 `465` 通常使用 TLS / SSL，但请以服务商的说明为准。 |
+   | **Authentication** | **Username** | SMTP 用户名。仅当中继服务器无需登录时才留空。如果主机是某个模板的主机，则必填。 |
+   | | **Password** | SMTP 密码。填写用户名时必填。 |
+   | **Advanced** | **Timeout** | 可选的最长投递时间，单位为秒。 |
+   | | **EHLO domain** | 可选。Coolify 在 SMTP `EHLO` 命令中发送的完整限定域名，例如 `coolify.example.com`。留空则使用系统默认值。 |
 
-4. 将各项值与服务商文档核对。端口与加密方式不匹配会导致 Coolify 无法建立连接。
-5. 在 **SMTP server** 区块中选择 **Save changes**。
-6. 将 **SMTP delivery** 设为 **Enabled**，然后选择 **Save changes**。SMTP 启用后，Coolify 会停用 Resend。
+5. 将各项值与服务商文档核对。端口与加密方式不匹配会导致 Coolify 无法建立连接。
+6. 选择 **Save changes**。Coolify 会启用 SMTP 并停用 Resend。在保存完整设置之前，页面会显示 **Not active yet**。
+
+如果必填字段为空，保存会失败并报错，例如 `From Address is required.`。
 
 <Callout type="warning" title="不要在不可信网络上使用未加密的 SMTP">
 只有当邮件服务商明确要求且连接始终处于可信网络中时，才选择 **None**。优先选择服务商支持的加密方式。
@@ -123,17 +127,49 @@ Coolify Cloud 显示的是 **Use hosted email service**。Cloud 用户无需配�
 </Tab>
 <Tab value="Resend" icon={Rocket2}>
 
-先创建 Resend API 密钥，并使用 Resend 已验证的发件地址。
+先创建 Resend API 密钥，并使用 Resend 已验证域名下的发件地址。
 
 1. 在 [Resend 控制台](https://resend.com/api-keys)创建 API 密钥。
-2. 在 Resend 中验证 Coolify 将要使用的域名或发件地址。
+2. 在 Resend 中验证 Coolify 将用来发信的域名。
 3. 打开 **Notifications > Email**，将 **Email service** 设为 **Use team email settings**。
-4. 填写 **From name** 和已验证的 **From address**。Resend 同样要求这两项。
-5. 在 **Resend** 下填入 **API key**，选择 **Save changes**。
-6. 将 **Resend delivery** 设为 **Enabled**，然后选择 **Save changes**。Resend 启用后，Coolify 会停用 SMTP。
+4. 在 **Email provider** 下选择 **Resend**。
+5. 填写 **Resend API key**、**From name** 和 **From address**。三项均必填。该地址必须位于已在 Resend 验证的域名上。
+6. 选择 **Save changes**。Coolify 会启用 Resend 并停用 SMTP。
+
+Resend 有自己的发件人，不使用 SMTP 服务器的发件人。通过 API，可在向 `/api/v1/notifications/email` 发送的 `PATCH` 请求中用 `resend_from_name` 和 `resend_from_address` 设置发件人。从 v4.7.0 之前的版本升级时，Coolify 会把旧的共享发件人复制到这两个字段中。
 
 </Tab>
 </Tabs>
+
+---
+
+## 管理多个 SMTP 服务器
+
+一个团队可以保存多个 SMTP 服务器，每个服务器有各自的发件人。Coolify 通过 **SMTP server** 列表当前显示的服务器发送邮件。
+
+- **添加服务器**：选择 **Add server**，输入 **Name**，可选地选择一个 **Template**，然后选择 **Add server**。填写各项设置，再选择 **Save changes**。原服务器会保留在列表中。选择 **Cancel** 可放弃新服务器。
+- **切换服务器**：在 **SMTP server** 列表中选择另一个服务器。Coolify 会立即保存更改。
+- **重命名服务器**：选择列表旁边的编辑图标，输入新的 **Name**，然后选择 **Save**。
+- **删除服务器**：选择列表旁边的删除图标。之后 Coolify 会改用列表中的下一个服务器。你无法删除唯一的服务器。要停用 SMTP，请选择其他服务商。
+
+---
+
+## SMTP 主机检查
+
+当你保存新主机时，Coolify 会检查团队 SMTP 服务器的 **Host**，并在每次发送邮件前再次检查。它只会连接已检查的地址，因此之后的 DNS 变更无法把连接引向另一个地址。
+
+| 主机 | 自托管 Coolify | Coolify Cloud |
+| :--- | :--- | :--- |
+| 公网地址 | 接受 | 接受 |
+| 私网地址，例如 `10.0.0.0/8` 或 `192.168.0.0/16`，以及 Docker 服务名 | 接受 | 拒绝 |
+| 回环地址，例如 `localhost` 或 `127.0.0.1` | 拒绝，除非实例管理员允许 | 拒绝 |
+| 链路本地地址，例如 `169.254.0.0/16`（云元数据） | 一律拒绝 | 一律拒绝 |
+
+要在自托管实例上允许被拒绝的内部主机，实例管理员需要把它添加到 [**Allowed internal targets**](/core/instance-management/instance-settings#allowed-internal-targets) 中。回环主机还需要将 **Localhost targets** 设为 **Allowed**。
+
+当 Coolify 拒绝某个主机时，错误信息会说明原因，例如 `The SMTP host points to a local or private address that is not allowed.`。对实例管理员来说，错误信息会链接到 **Allowed internal targets** 设置。如果主机无法解析，错误为 `The SMTP host could not be resolved.`
+
+这些检查适用于团队 SMTP 服务器。**Settings > Email** 下的实例邮件设置不使用这些检查。
 
 ---
 
@@ -145,13 +181,39 @@ Coolify Cloud 显示的是 **Use hosted email service**。Cloud 用户无需配�
 
 ---
 
+## 在部署邮件中包含提交详情
+
+部署成功和失败邮件可以显示 Coolify 所部署的提交。该设置默认关闭。
+
+要启用它，打开 **Notifications > Email**，选择 **Notification events** 下方的 **Include commit details in deployment emails**。Coolify 会立即保存更改。只有团队管理员和所有者可以更改此设置。
+
+该设置启用后，部署邮件会显示：
+
+| 项目 | 说明 |
+| :--- | :--- |
+| **Commit** | 提交 SHA 的前 7 个字符。 |
+| 提交链接 | 当 Coolify 能够生成链接时，SHA 会链接到 Git 服务商的提交页面。Coolify 使用 Git 源的 URL，或 HTTP(S) 或 SSH 仓库 URL。Bitbucket 链接使用 `/commits/` 路径。如果 Coolify 无法生成链接，SHA 会以文本显示。 |
+| 分支 | 应用的分支，显示在 SHA 之后（例如 `on main`）。Pull request 预览部署不显示分支。 |
+| **Commit message** | 提交信息以纯文本显示。Coolify 不会渲染提交信息中的 Markdown 或 HTML，并会把超过 1,000 个字符的信息截短。 |
+
+如果部署既没有提交 SHA 也没有提交信息，邮件就不会显示提交区块。例如，当部署使用 `HEAD` 而不是特定提交时就会出现这种情况。
+
+<Callout type="info" title="仅限邮件">
+此设置只影响部署邮件。Discord、Telegram、Slack、Pushover 和 webhook 通知不使用它。
+</Callout>
+
+要通过 API 更改此设置，请在向 `/api/v1/notifications/email` 发送的 `PATCH` 请求中传入 `deployment_commit_details_email_notifications`（`true` 或 `false`）。API 令牌必须具有 `write` 权限。向同一端点发送 `GET` 请求可返回当前值。
+
+---
+
 ## 排查邮件投递问题
 
 如果测试邮件没有送达：
 
-1. 确认目标服务商已启用。SMTP、Resend 和托管（或全实例）选项互斥。
-2. 对于 SMTP，将主机、端口和加密方式与服务商的当前设置核对。同时确认 Coolify 服务器能在该端口建立出站连接。
-3. 确认服务商是否要求验证 **From address** 或其域名。
-4. 查看服务商的投递或活动日志。请求被接受后仍可能因发件人策略或收件方过滤而被拒绝。
-5. 检查收件人的垃圾或垃圾邮件文件夹。
-6. 使用自托管全实例服务商时，先从 **Settings > Email** 发送一封测试邮件。如果同样失败，请先修复实例级服务商，再排查团队通道。
+1. 确认 **Email service** 和 **Email provider** 显示的是你想用的服务商，且页面没有显示 **Not active yet**。只有在保存服务商之后，**Send test** 才可用。
+2. 对于 SMTP，确认 **SMTP server** 列表显示的是你想用的服务器。将其主机、端口和加密方式与服务商的当前设置核对。同时确认 Coolify 服务器能在该端口建立出站连接。
+3. 如果 Coolify 拒绝了 SMTP 主机，请阅读错误信息，并参见 [SMTP 主机检查](#smtp-主机检查)。
+4. 确认服务商是否要求验证 **From address** 或其域名。
+5. 查看服务商的投递或活动日志。请求被接受后仍可能因发件人策略或收件方过滤而被拒绝。
+6. 检查收件人的垃圾或垃圾邮件文件夹。
+7. 使用自托管全实例服务商时，先从 **Settings > Email** 发送一封测试邮件。如果同样失败，请先修复实例级服务商，再排查团队通道。

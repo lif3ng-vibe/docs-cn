@@ -346,8 +346,8 @@ siblings:
 
 - `getCollectionStaticPaths("docs-<slug>")` — takes the collection
   name as an argument
-- `getCollectionPage<"docs-<slug>">(Astro)` — takes the
-  collection name as a TypeScript generic
+- `getCollectionPage(Astro, "docs-<slug>")` — takes the
+  collection name as its second argument
 
 The snippet below uses the correct helpers. Copy it verbatim and
 substitute `<slug>` — do not be tempted to "match" the primary
@@ -373,10 +373,9 @@ import {
 } from "@cloudflare/nimbus-docs";
 import { components } from "../../components";
 
-export const prerender = true;
 export const getStaticPaths = getCollectionStaticPaths("docs-<slug>");
 
-const page = await getCollectionPage<"docs-<slug>">(Astro);
+const page = await getCollectionPage(Astro, "docs-<slug>");
 if (page instanceof Response) return page;
 const { entry, Content, headings, markdownUrl, ogImageUrl } = page;
 
@@ -425,6 +424,15 @@ the snippet above (the directory name in the file path, plus the
 several references inside the file body). Don't ship literal angle
 brackets to the user's repo.
 
+The route is written for a site built ahead of time on
+`output: "static"`. Then run `nimbus-docs check --fix`, so it matches the
+site's `rendering` and `output`: a request-rendered route drops
+`getStaticPaths`, and a built route on `output: "server"` gets
+`export const prerender = true`.
+If it reports a file it can't edit, apply the same rule by hand: a `prerender`
+line only when the route's mode differs from `output`'s default, and
+`getStaticPaths` only on a built route.
+
 The `collection={entry.collection}` and `entryId={entry.id}` props on
 `<DocsLayout>` are required — they're what drives the picker, the
 deprecation banner, the cross-version alternates, and the canonical
@@ -459,7 +467,7 @@ step — the component is already installed.
 Otherwise, install it via the registry CLI:
 
 ```sh
-pnpm exec nimbus-docs add version-switcher --yes
+npx @cloudflare/nimbus-docs add version-switcher --yes
 ```
 
 That command copies three files into the user's project:
@@ -488,7 +496,7 @@ recover in this priority order:**
    ```sh
    # Terminal 2
    export NIMBUS_REGISTRY_URL=http://localhost:8901
-   pnpm exec nimbus-docs add version-switcher --yes
+   npx @cloudflare/nimbus-docs add version-switcher --yes
    ```
 
 2. **You're a fresh user and the live registry is down or stale.**
@@ -574,42 +582,38 @@ import { VersionSwitcher } from "@/components/ui/version-switcher";
 ```
 
 Find the mobile sidebar drawer — the `<dialog data-mobile-sidebar>`
-block. Inside it, there's a `<nav>` that renders the sidebar. The
-starter ships this with a `hasSidebar` slot conditional that lets
-parent layouts override the sidebar entirely:
+block. Its panel has a "Navigation" header bar, then an empty
+`data-nb-sidebar-drawer-slot` div. The rail's sidebar tree moves into
+that slot while the drawer is open, so don't put anything inside it:
 
 ```astro
-<nav class="px-4 pb-8 pt-5">
-  {hasSidebar ? <slot name="sidebar" /> : (
-    <Fragment>
-      <SidebarFilter />
-      <Sidebar items={sidebar} />
-    </Fragment>
-  )}
-</nav>
+<div data-mobile-sidebar-panel class="...">
+  <div class="sticky top-0 ...">
+    <span class="...">Navigation</span>
+    <button data-close-sidebar ...>...</button>
+  </div>
+  <div data-nb-sidebar-drawer-slot class="..."></div>
+</div>
 ```
 
-Add the picker as the **first child of the `<nav>`, BEFORE the
-conditional.** That way it shows on every page regardless of
-whether the parent provides a custom sidebar slot — matching the
-desktop header's unconditional render:
+Add the picker **between the header bar and the slot**. It shows on
+every page, matching the desktop header's unconditional render:
 
 ```astro
-<nav class="px-4 pb-8 pt-5">
-  <VersionSwitcher collection={collection} entryId={entryId} variant="sidebar" />
-  {hasSidebar ? <slot name="sidebar" /> : (
-    <Fragment>
-      <SidebarFilter />
-      <Sidebar items={sidebar} />
-    </Fragment>
-  )}
-</nav>
+<div data-mobile-sidebar-panel class="...">
+  <div class="sticky top-0 ...">
+    <span class="...">Navigation</span>
+    <button data-close-sidebar ...>...</button>
+  </div>
+  <VersionSwitcher collection={collection} entryId={entryId} variant="sidebar" class="mx-4 mt-4" />
+  <div data-nb-sidebar-drawer-slot class="..."></div>
+</div>
 ```
 
-If the layout you're editing has NO `hasSidebar` conditional (older
-starter or custom layout), just add the picker above the existing
-sidebar/filter render. The placement principle is the same: picker
-at the top of the drawer's nav region.
+If the layout you're editing has no drawer slot (older starter or
+custom layout), add the picker above the drawer's sidebar render
+instead. The placement principle is the same: picker at the top of
+the drawer's navigation.
 
 Confirm the layout already forwards `collection` and `entryId` to
 `<Header />`:

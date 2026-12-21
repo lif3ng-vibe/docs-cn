@@ -11,6 +11,7 @@ const body = readFileSync(process.argv[2], 'utf8');
 const LABELS = [
   ['上游 git 仓库 URL', 'UPSTREAM_REPO'],
   ['文档站 URL', 'DOCS_URL'],
+  ['站点形态', 'SITE_MODE'],
   ['站点 slug', 'SLUG'],
   ['仓库内文档子目录', 'SUBDIR'],
   ['范围裁剪', 'SCOPE'],
@@ -88,10 +89,19 @@ if (!out.SLUG) {
 const dm = (out.DEPLOY_MODE || '').toLowerCase();
 out.DEPLOY_MODE = /review|人工/.test(dm) ? 'review' : 'auto';
 
+// 站点形态归一：含「自建」= from-md（上游仅仓库 Markdown，DOCS_URL 可空、UPSTREAM_REPO 必填）；
+// 其余/留空（旧 issue 无此字段）= mirror（在线文档站镜像，DOCS_URL 必填）
+const FROM_MD = /自建/.test(out.SITE_MODE);
+out.SITE_MODE = FROM_MD ? 'from-md' : 'mirror';
+
 const errs = [];
 if (out.UPSTREAM_REPO && !/^https?:\/\//i.test(out.UPSTREAM_REPO))
   errs.push('「上游 git 仓库 URL」必须是 http(s) 地址（闭源站请留空）');
-if (!out.DOCS_URL) errs.push('缺少「文档站 URL」');
+if (FROM_MD) {
+  if (!out.UPSTREAM_REPO) errs.push('「站点形态=仅仓库 Markdown」必须填「上游 git 仓库 URL」');
+} else if (!out.DOCS_URL) {
+  errs.push('缺少「文档站 URL」（站点形态=在线文档站时必填；上游没有线上站请把「站点形态」改为「仅仓库 Markdown」）');
+}
 if (!/^[A-Za-z0-9][A-Za-z0-9_-]*$/.test(out.SLUG))
   errs.push('无法推导出合法 slug——请在「站点 slug」字段直接填写（只允许字母/数字/连字符）');
 if (errs.length) {
@@ -107,6 +117,6 @@ for (const [, key] of LABELS) {
 }
 console.error(
   `表单解析成功：slug=${out.SLUG}${slugDerived ? '（自动推导）' : ''} ` +
-    `mode=${out.UPSTREAM_REPO ? 'git 源翻译' : '闭源站镜像汉化'} scope=${out.SCOPE || '全站'} deploy=${out.DEPLOY_MODE}` +
+    `mode=${out.UPSTREAM_REPO ? 'git 源翻译' : '闭源站镜像汉化'} site=${out.SITE_MODE} scope=${out.SCOPE || '全站'} deploy=${out.DEPLOY_MODE}` +
     (swapped ? '【已自动对调填反的两个 URL 字段】' : ''),
 );

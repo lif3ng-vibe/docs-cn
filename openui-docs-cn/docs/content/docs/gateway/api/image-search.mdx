@@ -1,0 +1,114 @@
+---
+title: Image Search API
+description: 为任何模型或智能体框架实现图片搜索工具。
+---
+
+Image Search API 针对查询返回图片，并附上显示每张图片的页面。结果来自 Google 图片搜索。可以用它为任何模型或智能体框架实现图片搜索工具：模型调用你的工具，你的后端调用该端点，结果再返回给模型。
+
+**端点**：`POST https://api.thesys.dev/v1/search/images`
+
+该端点与 OpenAI 不兼容，请用 `fetch` 或其他 HTTP 客户端调用。服务端调用使用[身份验证](/docs/gateway/authentication)中介绍的 API 密钥。
+
+## 发起请求
+
+```ts title="lib/search-images.ts"
+export async function searchImages(query: string) {
+  const response = await fetch("https://api.thesys.dev/v1/search/images", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${process.env.THESYS_API_KEY}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ query, num_results: 5 }),
+  });
+
+  if (!response.ok) {
+    throw new Error(`Image search failed: ${response.status}`);
+  }
+
+  return response.json();
+}
+```
+
+## 请求参数
+
+| 字段          | 类型    | 必填 | 说明                                          |
+| ------------- | ------- | ---- | --------------------------------------------- |
+| `query`       | string  | 是   | 要搜索的图片内容，1 到 2,048 个字符           |
+| `num_results` | integer | 否   | 返回的图片数量，1 到 10，默认 5               |
+
+## 读取结果
+
+`results` 存放匹配结果，数量可能少于 `num_results`。`usage.search_units` 报告计费的搜索次数，恒为 1。
+
+| 字段            | 类型    | 是否必有 | 内容                            |
+| --------------- | ------- | -------- | ------------------------------- |
+| `title`         | string  | 是       | 图片或其所在页面的标题          |
+| `image_url`     | string  | 是       | 图片文件的 URL                  |
+| `page_url`      | string  | 是       | 显示该图片的页面 URL            |
+| `source`        | string  | 是       | 该页面的域名                    |
+| `width`         | integer | 否       | 图片宽度（像素）                |
+| `height`        | integer | 否       | 图片高度（像素）                |
+| `thumbnail_url` | string  | 否       | 缩小副本的 URL                  |
+| `mime_type`     | string  | 否       | 图片类型，例如 `image/jpeg`     |
+
+一个只含单条结果的搜索：
+
+```json
+{
+  "query": "golden gate bridge at night",
+  "results": [
+    {
+      "title": "Golden Gate Bridge at night",
+      "image_url": "https://images.example.com/ggb-night.jpg",
+      "page_url": "https://example.com/san-francisco-at-night",
+      "source": "example.com",
+      "width": 1200,
+      "height": 800,
+      "thumbnail_url": "https://thumbs.example.com/ggb-night.jpg",
+      "mime_type": "image/jpeg"
+    }
+  ],
+  "usage": { "search_units": 1 }
+}
+```
+
+## 作为函数工具使用
+
+在模型请求中声明该工具。此示例使用 Chat Completions 格式。当模型调用工具时，在你的后端调用 `searchImages`，并把结果作为工具结果返回。循环流程与其他函数工具相同。参见[函数工具](/docs/gateway/api/chat-completions#函数工具)。
+
+```ts title="lib/search-images-tool.ts"
+export const searchImagesTool = {
+  type: "function",
+  function: {
+    name: "search_images",
+    description: "Find images on the web.",
+    parameters: {
+      type: "object",
+      properties: { query: { type: "string", description: "What to search for" } },
+      required: ["query"],
+    },
+  },
+} as const;
+```
+
+Responses API 还可以在 Gateway 内部直接运行图片搜索，无需函数工具。参见[托管工具](/docs/gateway/api/responses/hosted-tools)。
+
+## 数据
+
+你发送的查询会传给搜索提供商 Google。除请求日志外，查询和结果都不会被存储。
+
+## 定价
+
+每次成功调用都会按固定价格从你的额度中扣费，也不消耗套餐内的 API 调用次数。没有找到结果的调用同样计费。调用失败则免费。当前费率参见[定价](/docs/gateway/pricing-credits)。
+
+## 错误
+
+该端点返回与 Chat Completions 和 Responses API 相同的错误结构。对于 `400`，`message` 是一个列出所有问题的列表。
+
+| 状态码 | 类型                    | 触发条件                                                                                                                                                                                                                    |
+| ------ | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `400`  | `invalid_request_error` | `query` 缺失、为空或超过 2,048 个字符，或 `num_results` 不在 1 到 10 之间                                                                                                                                                    |
+| `401`  | `invalid_api_key`       | API 密钥缺失或无效                                                                                                                                                                                                          |
+| `429`  | `rate_limit_error`      | 组织没有额度、已达到限额，或计费已暂停。`message` 会指明解决该问题的 Console 页面：[Limits](https://console.thesys.dev/limits) 或 [Credits](https://console.thesys.dev/credits)                                              |
+| `500`  | `internal_server_error` | 搜索提供商出错，不收取任何费用                                                                                                                                                                                              |

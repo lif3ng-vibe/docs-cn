@@ -1,0 +1,255 @@
+---
+title: ZeroGPU
+description: 了解如何使用面向 AI SDK 的 ZeroGPU 提供商。
+---
+
+# ZeroGPU
+
+[ZeroGPU](https://zerogpu.ai) 是一个面向应用与智能体（agent）的高算力效率推理提供商。我们在边缘网络上运行专为这类场景打造的小型与 nano 级语言模型（language model），处理你持续运转的大批量任务——分类、抽取、审核、路由、摘要——相比前沿模型工作流，延迟约降低 10 倍、成本降低 50% 以上。自动扩缩容，无需管理任何 GPU 基础设施。接入即可上线。
+
+面向 AI SDK 的 ZeroGPU 提供商支持：
+
+- **文本生成**：流式传输、工具调用、结构化输出与图像输入
+- **分类与抽取**：IAB 分类体系、信号抽取、GLiNER 实体抽取与零样本分类模型
+- **嵌入（embedding）**：384 维句子与检索嵌入
+- **语音**：文本转语音与语音转文本
+
+更多信息请参阅 [ZeroGPU 文档](https://docs.zerogpu.ai)。
+
+## 设置
+
+ZeroGPU 提供商包含在 `@zerogpu/ai-sdk-provider` 模块中，可通过以下方式安装：
+
+<InstallPackages packages="@zerogpu/ai-sdk-provider" />
+
+在 [ZeroGPU 控制台](https://platform.zerogpu.ai/dashboard)获取 API Key，并将其设置为环境变量：
+
+```bash
+ZEROGPU_API_KEY=your-api-key
+```
+
+## 提供商实例
+
+你可以从 `@zerogpu/ai-sdk-provider` 导入默认的提供商实例 `zerogpu`：
+
+```ts
+import { zerogpu } from '@zerogpu/ai-sdk-provider';
+```
+
+如果需要自定义配置，可以使用 `createZeroGPU` 创建一个带你自己设置的提供商实例：
+
+```ts
+import { createZeroGPU } from '@zerogpu/ai-sdk-provider';
+
+const zerogpu = createZeroGPU({
+  apiKey: process.env.ZEROGPU_API_KEY ?? '',
+});
+```
+
+你可以使用以下可选设置来自定义 ZeroGPU 提供商实例：
+
+- **baseURL** _string_
+
+  为 API 调用使用不同的 URL 前缀，例如使用代理服务器。
+  默认前缀为 `https://api.zerogpu.ai/v1`。
+
+- **apiKey** _string_
+
+  通过 `Authorization` 请求头发送的 API Key。
+  默认取 `ZEROGPU_API_KEY` 环境变量。
+
+- **headers** _Record&lt;string,string&gt;_
+
+  请求中包含的自定义请求头。
+
+- **fetch** _(input: RequestInfo, init?: RequestInit) => Promise&lt;Response&gt;_
+
+  自定义 [fetch](https://developer.mozilla.org/en-US/docs/Web/API/fetch) 实现。
+  可以把它当作中间件（middleware）拦截请求，
+  或用于提供自定义 fetch 实现（例如测试场景）。
+
+## 语言模型
+
+你可以使用提供商实例创建语言模型。
+第一个参数是模型 ID，例如：
+
+```ts
+const model = zerogpu('gpt-oss-120b');
+```
+
+### 示例
+
+你可以使用 ZeroGPU 语言模型配合 `generateText` 函数生成文本：
+
+```ts
+import { zerogpu } from '@zerogpu/ai-sdk-provider';
+import { generateText } from 'ai';
+
+const { text } = await generateText({
+  model: zerogpu('gpt-oss-120b'),
+  prompt: 'Write a vegetarian lasagna recipe for 4 people.',
+});
+```
+
+ZeroGPU 语言模型也可以用在 `streamText` 函数中
+（参见 [AI SDK Core](/docs/ai-sdk-core)）。
+
+### 分类与抽取模型
+
+ZeroGPU 的分类与抽取模型通过 `generateText` 调用，并以 JSON 字符串的形式返回结果。
+它们不支持流式传输。
+
+```ts
+import { zerogpu } from '@zerogpu/ai-sdk-provider';
+import { generateText } from 'ai';
+
+const { text } = await generateText({
+  model: zerogpu('zlm-v1-iab-classify-edge'),
+  prompt: 'Apple released a new MacBook laptop today.',
+});
+
+const classification = JSON.parse(text);
+```
+
+GLiNER 模型通过 `metadata` 提供商选项传入任务配置：
+
+```ts
+const { text } = await generateText({
+  model: zerogpu('gliner2.5-base-v1'),
+  prompt: 'The app is built with Python 3.11 and uses PostgreSQL 15.',
+  providerOptions: {
+    zerogpu: {
+      metadata: {
+        usecase: 'ner',
+        labels: ['programming language', 'database'],
+        threshold: 0.3,
+      },
+    },
+  },
+});
+```
+
+`deberta-v3-small` 会根据你以指令（instructions）形式传入的标签对文本进行分类，例如 `instructions: '[Sports,Technology,Finance]'`。
+
+### 提供商选项
+
+ZeroGPU 语言模型支持以下可选提供商选项：
+
+- **reasoningEffort** _'none' | 'minimal' | 'low' | 'medium' | 'high'_
+
+  支持可调节推理（reasoning）的模型的推理力度。
+  也可以使用 AI SDK 的 `reasoning` 选项。
+
+- **metadata** _Record&lt;string, unknown&gt;_
+
+  GLiNER 模型的任务配置：`usecase`（`ner`、`json` 或 `classification`）、`labels`、`schema` 与 `threshold`。
+
+- **categories** _string[]_
+
+  使用 `zlm-v1-signal-extract` 抽取的信号类别。
+
+- **maxKeywords** _number_
+
+  `zlm-v1-signal-extract` 返回的关键词数量上限。
+
+### 模型能力
+
+| 模型                         | 图像输入            | 对象生成            | 工具使用            | 工具流式传输        |
+| ---------------------------- | ------------------- | ------------------- | ------------------- | ------------------- |
+| `deepseek-v4.1-flash`        | <Cross size={18} /> | <Check size={18} /> | <Check size={18} /> | <Check size={18} /> |
+| `glm-5.3-flash`              | <Check size={18} /> | <Check size={18} /> | <Check size={18} /> | <Check size={18} /> |
+| `gpt-4.1-mini`               | <Check size={18} /> | <Check size={18} /> | <Check size={18} /> | <Check size={18} /> |
+| `gpt-5.4-nano`               | <Check size={18} /> | <Check size={18} /> | <Check size={18} /> | <Check size={18} /> |
+| `gpt-5.6-luna`               | <Check size={18} /> | <Check size={18} /> | <Check size={18} /> | <Check size={18} /> |
+| `gpt-6-luna`                 | <Check size={18} /> | <Check size={18} /> | <Check size={18} /> | <Check size={18} /> |
+| `gpt-oss-120b`               | <Cross size={18} /> | <Check size={18} /> | <Check size={18} /> | <Check size={18} /> |
+| `qwen3-30b-a3b-fp8`          | <Cross size={18} /> | <Check size={18} /> | <Check size={18} /> | <Check size={18} /> |
+| `qwen3.6-35b-a3b`            | <Check size={18} /> | <Check size={18} /> | <Check size={18} /> | <Check size={18} /> |
+| `llama-3.1-8b-instruct-fast` | <Cross size={18} /> | <Check size={18} /> | <Check size={18} /> | <Check size={18} /> |
+| `llama-3.2-3b-instruct-fast` | <Cross size={18} /> | <Cross size={18} /> | <Cross size={18} /> | <Cross size={18} /> |
+| `LFM2.5-1.2B-Instruct`       | <Cross size={18} /> | <Cross size={18} /> | <Cross size={18} /> | <Cross size={18} /> |
+| `LFM2.5-1.2B-Thinking`       | <Cross size={18} /> | <Cross size={18} /> | <Cross size={18} /> | <Cross size={18} /> |
+| `zlm-v1-tool-decisions`      | <Cross size={18} /> | <Check size={18} /> | <Check size={18} /> | <Check size={18} /> |
+
+分类与抽取模型包括 `zlm-v1-iab-classify-edge`、`zlm-v2-iab-classify-edge-enriched`、`zlm-v1-iab-domain-classifier`、`zlm-v1-signal-extract`、`gliner2.5-base-v1`、`gliner2.5-multi-v1`、`gliner2.5-decide-v1` 与 `deberta-v3-small`。
+
+<Note>
+  完整的可用模型列表及其输入输出格式请参阅 [ZeroGPU 模型
+  目录](https://docs.zerogpu.ai/docs/model-catalog)。如有需要，你也可以把任何
+  可用的提供商模型 ID 以字符串形式传入。
+</Note>
+
+## 嵌入模型
+
+你可以使用 `.embeddingModel()` 工厂方法创建调用 ZeroGPU 嵌入 API 的模型。
+
+```ts
+import { zerogpu } from '@zerogpu/ai-sdk-provider';
+import { embed } from 'ai';
+
+const { embedding } = await embed({
+  model: zerogpu.embeddingModel('bge-small-en-v1.5'),
+  value: 'sunny day at the beach',
+});
+```
+
+| 模型                | 默认维度 |
+| ------------------- | -------- |
+| `bge-small-en-v1.5` | 384      |
+| `all-minilm-l6-v2`  | 384      |
+
+## 语音模型
+
+你可以使用 `.speech()` 工厂方法创建调用 ZeroGPU 语音 API 的模型。
+
+```ts
+import { zerogpu } from '@zerogpu/ai-sdk-provider';
+import { generateSpeech } from 'ai';
+import { writeFile } from 'node:fs/promises';
+
+const { audio } = await generateSpeech({
+  model: zerogpu.speech('chatterbox-nano'),
+  text: 'Hello from ZeroGPU!',
+  voice: 'alloy',
+});
+
+await writeFile('./speech.mp3', audio.uint8Array);
+```
+
+| 模型              | 指令                | 速度                | 语言                | 输出格式                       |
+| ----------------- | ------------------- | ------------------- | ------------------- | ------------------------------ |
+| `chatterbox-nano` | <Cross size={18} /> | <Cross size={18} /> | <Cross size={18} /> | mp3, wav, opus, aac, flac, pcm |
+
+`outputFormat` 可以是 `mp3`（默认）、`wav`、`opus`、`aac`、`flac` 或 `pcm`。
+还提供可选的提供商选项 `seed`、`temperature`、`topP`、`topK` 与 `repetitionPenalty`。
+
+## 语音转写模型
+
+你可以使用 `.transcription()` 工厂方法创建调用 ZeroGPU 语音转写（transcription）API 的模型。
+
+```ts
+import { zerogpu } from '@zerogpu/ai-sdk-provider';
+import { transcribe } from 'ai';
+import { readFile } from 'node:fs/promises';
+
+const result = await transcribe({
+  model: zerogpu.transcription('whisper-tiny'),
+  audio: await readFile('./audio.mp3'),
+});
+
+console.log(result.text);
+```
+
+| 模型           | 语音转写            | 时长                | 分段                | 语言                |
+| -------------- | ------------------- | ------------------- | ------------------- | ------------------- |
+| `whisper-tiny` | <Check size={18} /> | <Check size={18} /> | <Check size={18} /> | <Check size={18} /> |
+
+还提供可选的提供商选项 `language`（ISO-639-1，例如 `en`）与 `temperature`。
+
+## 更多资源
+
+- [ZeroGPU 提供商仓库](https://github.com/zerogpu/ai-sdk-provider)
+- [NPM 包](https://www.npmjs.com/package/@zerogpu/ai-sdk-provider)
+- [ZeroGPU 文档](https://docs.zerogpu.ai)
+- [ZeroGPU 模型目录](https://docs.zerogpu.ai/docs/model-catalog)
+- [ZeroGPU 控制台](https://platform.zerogpu.ai/dashboard)

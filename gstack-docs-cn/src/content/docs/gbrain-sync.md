@@ -46,6 +46,10 @@ gstack-artifacts-init
    （绝不自动执行——你自己跑，或者在你自己的机器上
    `bin/gstack-gbrain-source-wireup` 会完成同样的接线），这样
    `gbrain search` 就能索引你同步过去的心得、计划与设计。
+   当 brain 宿主就是这台机器本身、而源放在 `~/.gstack-brain-worktree` 以外时
+   （`--url` 或 `--path ~/<id>` 的 clone），把 `GSTACK_BRAIN_SOURCE_ID` 设成
+   该源的 id，这样 `/sync-gbrain` 就不会把你的计划与设计再导入一遍，
+   `gstack-decision-search --semantic` 也会搜索该源。
    旧的 `gstack-brain-reader add --ingest-url ...` HTTP 路径已在
    v1.15.1.0 中移除——它依赖的 `/ingest-repo` 端点 gbrain 从未发布过。
 
@@ -145,6 +149,33 @@ gstack-brain-sync --publish-removals --yes  # 提交并推送其删除
 - PEM 块（`-----BEGIN …-----`）
 - JWT（`eyJ…`）
 - JSON 中的 Bearer token（`"authorization": "…"`、`"api_key": "…"` 等）
+- Stripe 生产密钥与受限密钥（`sk_live_…`、`rk_live_…`）
+- Slack token（`xoxb-…`、`xoxp-…` 及其余 `xox?-` 形态）
+- npm token（`npm_…`）
+- 带密码的数据库 URL（`postgres://app:<password>@host`，MySQL、MongoDB、
+  Redis 与 AMQP 同理）
+
+最后四类遵循 gstack 的脱敏（redaction）规则，所以 `sk_live_EXAMPLE…`、
+`${DB_PASSWORD}` 或 `postgres:postgres@localhost` 这类占位符不会被扣下。
+
+扫描会把整个暂存 diff 读两遍：一遍按 `git diff` 呈现给你的样子读（你的
+`diff.context` 与任何 textconv 驱动都生效），一遍按原始文本读、每个编辑块
+周围带三行未改动行。任何一遍命中都会扣下该文件。两遍读法都包含文件名。
+每个新增行还会以其 JSON 字符串解码后的形式扫描，所以用 `\u` 转义写入、
+或藏在转义 JSON 字符串里的秘密照样会被抓到。每个编辑块还会按新文件全文
+再读一遍，因此未改动行上的一个 key 与紧随其下新增的 value 会被一起匹配，
+无论你的 git `diff.context` 设成多少。git 视为二进制的文件（含 NUL 字节、
+UTF-16 文本）按字节扫描，分别以原样、去掉 NUL、按 UTF-16 三种读法读取。
+如果 git 仍把某个文件报成二进制而不显示其字节，该文件会以
+`binary-not-scanned` 被扣下。以上任何读法都转不成文本的字节（比如压缩
+文件），只要没有模式命中就不会被扣。
+
+由于未改动行与被删除行也会被扫描，一个已含有被标记行的文件，只要该行还在
+diff 里，每次编辑都会被扣下。如果那行从未同步过，删掉它下一次同步就能通过。
+如果它已经提交进 `~/.gstack`，删掉后它会出现在下一次 diff 的被删除行上，
+文件仍被扣着，只有 `--skip-file` 能解除。跳过（skip）会让该文件停止同步，
+所以已推送出去的副本仍留在远端；如果它被推送过，请把这个秘密当作已泄露
+处理。
 
 如果扫描命中，只有被标记的文件（连同与它耦合的文件）被扣下；
 其余照常同步。被扣的文件留在队列中，每次同步都会重新扫描，
@@ -161,10 +192,15 @@ ARTIFACTS_SYNC: attention: status=held held=1. Sync is holding back 1 file(s) th
 2. 如果匹配是对你永远不想同步的内容的误报，运行
    `gstack-brain-sync --skip-file <path>` 永久排除该路径；
    `gstack-brain-sync --unskip-file <path>` 可撤销。
-3. 否则，编辑该文件移除秘密；下一次技能运行就会同步它。
+3. 否则，编辑该文件移除秘密。如果那行从未同步过，下一次技能运行就会同步
+   该文件。如果它已经提交进 `~/.gstack`，文件会一直被扣着，只有
+   `--skip-file` 能解除；如果它被推送过，请把这个秘密当作已泄露处理。
 
-`~/.gstack/.git/hooks/pre-commit` 处还有一个纵深防御钩子，
-在你对该仓库手动 `git commit` 时运行同样的扫描。
+`~/.gstack/.git/hooks/pre-commit` 处还有一个纵深防御钩子，在你对该仓库手动
+`git commit` 时运行同一个扫描器（`bin/gstack-brain-secret-scan.py`）。
+`gstack-artifacts-init` 与 `gstack-brain-restore` 会安装该钩子并把扫描器拷到
+它旁边，所以即使 gstack 挪了位置，钩子也照样可用。旧版 gstack 写的钩子只
+检查前六种模式；重跑一次 `gstack-artifacts-init` 即可刷新。
 
 另外（v1.63.0.0 起），每次推送都会在发出任何内容*之前*向出站台账
 （`~/.gstack/security/egress.jsonl`）写入一条防篡改回执，
@@ -198,19 +234,43 @@ commit。会因合并而改变的文件的本地编辑会先被搁置、事后�
 不过的扣下（状态 `held`，规则 `invalid-json`）直到你修复它；
 当已同步的画像或决策快照持有冲突标记时，`gstack-doctor` 会告警。
 
+项目的决策快照 `decisions.active.json` 永不参与合并：它从该项目的
+`decisions.jsonl` 重建而来，而后者与其他任何 `.jsonl` 文件一样合并。当两台
+机器在两次推送之间各自记录了一条决策，它们的快照就会冲突；如果 brain-sync
+这次合并中的所有冲突都是这种快照，brain-sync 会从合并后的日志重建每一份，
+提交合并并推送，无论你的 `.gitattributes` 是否早于这一行为。唯一的例外，
+是自两台机器上次一致以来有一侧丢了行的日志——`gstack-decision-log
+--compact` 对已脱敏决策做的就是这种事：合并后的日志是两边的并集，重建会把
+已脱敏的决策带回来，所以 brain-sync 仍像从前一样中止这次合并。由
+`gstack-artifacts-init` 建立的仓库还会把快照标成 `merge=binary`，这样你手动
+执行的合并会保留你这一侧、不产生冲突标记；用
+`gstack-decision-log --rebuild-snapshot <project-slug>` 收尾，并在提交前
+`git add -f` 该快照。
+
 ## 跨机器拉取节奏
 
-preamble 每 24 小时运行一次 `git fetch` + `git merge --ff-only`
-（通过 `~/.gstack/.brain-last-pull` 缓存）。你无需操心——
+preamble 每 24 小时运行一次 `gstack-brain-sync --pull`（带回执的 `git fetch` +
+`git merge --ff-only`；经 `~/.gstack/.brain-last-pull` 缓存）。你无需操心——
 它每天在第一次技能调用时自动发生。
+
+只有 fetch 与快进合并都成功时才会写 `.brain-last-pull`。如果一次拉取失败
+（远端不可达、鉴权错误、回执拒绝或非快进分叉），`gstack-brain-sync` 会把一份
+脱敏的诊断记进 `~/.gstack/.brain-pull-status.json`，并不给 `.brain-last-pull`
+打戳，这样技能启动会在 5 分钟冷却后自动重试（`GSTACK_PULL_RETRY_COOLDOWN_S`，
+默认 300 秒；fetch 截止 `GSTACK_PULL_TIMEOUT_S`，默认 60 秒），不必等满
+24 小时，同时发出 `ARTIFACTS_SYNC: attention: pull_failed`，并在
+`gstack-brain-sync --status` 与 `gstack-doctor` 中报告该警告。你也可以用
+`gstack-brain-sync --pull` 手动重试。
 
 历史注记（#2516）：那次的每日拉取只刷新了 `~/.gstack` 本身——
 而没有刷新 gbrain 实际索引的、位于 `~/.gstack-brain-worktree` 的
 分离 worktree，于是 brain 静默地继续供出陈旧页面，直到下一次
-setup-gbrain/sync-gbrain 运行。自该修复起，每日同步也会推进
-brain worktree（`gstack-gbrain-source-wireup --advance-only`，经
-`~/.gstack/.brain-worktree-last-advance` 限频）；推进失败会告警
-而非静默失败，且绝不强推重置一个脏 worktree。
+setup-gbrain/sync-gbrain 运行。自该修复起，每次同步结束时都会把 brain
+worktree 推进到它刚做出的那个 commit
+（`gstack-gbrain-source-wireup --advance-only`），gbrain 索引到的就是这次
+同步发布的内容。一次推进若失败、或因 worktree 太脏而拒绝推进，会告警一次
+并等待 24 小时再试（`~/.gstack/.brain-worktree-last-advance`）；它绝不强推
+重置一个脏 worktree。
 
 ## 卸载
 

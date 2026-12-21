@@ -1,0 +1,106 @@
+---
+title: "欢迎使用 OpenSRE"
+description: "安装 OpenSRE、运行你的第一个 CI/CD 演示，并从单台笔记本扩展到面向组织的托管网关。"
+---
+
+<div className="index-actions">
+  <a className="index-action" href="/getting-started/quickstart">快速入门指南 →</a>
+  <a className="index-action index-action-secondary" href="https://app.opensre.com">创建账号 →</a>
+</div>
+
+## 选择你的路径
+
+可以从一个 CI/CD 成果、一个事件问题，或面向组织的推广落地开始。选择与你的目标最匹配的一项。
+
+<CardGroup cols={3}>
+  <Card title="度量和修复 CI" icon="code-branch" href="/cicd/overview">
+    一份面向仓库的 30 天可靠性报告、针对失败检查的修复，以及一个能让 PR 保持绿色的智能体（agent）。
+
+    **运行 CI/CD 演示 →**
+  </Card>
+  <Card title="调查一个事件" icon="magnifying-glass-chart" href="/getting-started/quickstart">
+    粘贴一条告警，或描述哪里出了问题。OpenSRE 会从你已连接的工具中读取日志、指标和部署信息，并用平实的语言给出答案。
+
+    **运行快速入门 →**
+  </Card>
+  <Card title="向你的团队推广" icon="building" href="/install/install-enterprise">
+    为组织提供一个账号，以及一台托管网关——即使笔记本合上，修复仍会持续运行。Slack 和其他集成在每位工程师自己的机器上配置。
+
+    **查看企业版安装 →**
+  </Card>
+</CardGroup>
+
+## 从一个入口开始
+
+同一个 `opensre` 二进制文件可以在任何地方运行。选择一个入口，完成安装，然后开始你的第一个会话。
+
+<Tabs>
+  <Tab title="交互式 Shell">
+    一条命令完成安装，登录后选择一个演示，或直接输入请求。
+
+    ```bash
+    curl -fsSL https://install.opensre.com | bash -s -- -dc
+    opensre
+    ```
+
+    Windows 使用 PowerShell；参见[安装](/install)。第一个提示会提供对你本机仓库的 CI/CD 分析，也可以按 **E** 跳过。
+
+    <Frame>
+      ![首个演示生成的 CI/CD 可靠性报告](/images/onboarding-ci-analysis-report.png)
+    </Frame>
+  </Tab>
+  <Tab title="无头（headless）CLI">
+    在脚本或 CI 任务中运行单个智能体回合，输出 JSON 并返回退出码。
+
+    ```bash
+    opensre --json ask "how many PRs currently have failing CI in Tracer-Cloud?"
+    ```
+
+    关于 `--allowed-tool` 和 stdin 提示，参见[无头 CLI](/guides/headless-cli)。
+  </Tab>
+  <Tab title="Slack">
+    在频道里提及 OpenSRE 或私聊它，把 DevOps 琐事交给团队智能体处理。
+
+    Shell 中的演示选项 **D** 用于连接 Slack；参见 [Slack](/integrations/messaging/slack)。
+  </Tab>
+  <Tab title="托管网关">
+    组织管理员可在 app.opensre.com 开通一台托管网关；修复与定时循环会使用组织的凭证在那里运行。
+
+    参见[用智能体保持 CI 绿色](/cicd/ci-repair-agent#托管服务)和[部署](/guides/deployment#opensre-cloud-托管网关)。
+  </Tab>
+</Tabs>
+
+<Tip>
+  按照[快速入门](/getting-started/quickstart)操作，几分钟内即可完成安装、登录并运行你的第一个演示。
+</Tip>
+
+## 探索文档
+
+- [快速上手](/getting-started/quickstart)：在 macOS、Linux、Windows 或 Docker 上安装、登录，以及企业版安装。
+- [CI/CD](/cicd/overview)：可靠性报告、修复失败检查、修复智能体，以及全组织健康扫描。
+- [使用 Shell](/getting-started/interactive-shell-commands)：所有斜杠命令、提示如何映射到工具，以及可跨回合运行的目标。
+- [随处运行](/guides/deployment)：网关守护进程、无头 CLI、HTTP 和 Python API，以及托管网关。
+- [平台](/platform/llm-providers)：LLM 提供商、脱敏（masking）、会话、记忆、定时循环与闭环学习。
+- [集成](/integrations)：覆盖监控、事件、云、代码、聊天、数据库和工作流的 60 多款工具。
+- [社区](/guides/bi-weekly-giveaway)：展示抽奖活动和 PR 评审流程。
+
+## 一个回合如何运行
+
+假设一条告警触发了，你把它粘贴进来：
+
+1. OpenSRE 读取告警，判断它面对的是哪一类问题。
+2. 它收集上下文：谁负责这个服务、最近有什么变更、什么才是正常状态。
+3. 它在你连接的工具中查找日志、指标和追踪数据。
+4. 它持续深挖并验证各种假设，直到能够给出答案。
+5. 它在 Shell 中给出答案，并把结果发送到你指定的地方：Slack、Telegram 或文件。
+
+<div className="index-diagram-frame">
+  <div className="index-diagram-kicker">智能体工作流</div>
+  <img
+    src="/images/how_tracer_works.png"
+    alt="OpenSRE 的工作原理"
+    className="index-diagram-image"
+  />
+</div>
+
+OpenSRE 是开源的。它能与你现有的技术栈协同工作，既可以在本地运行，也可以托管给整个团队使用，并且会展示它是如何得出每一个答案的。[FAQ](/guides/faq) 中有简明扼要的答案。

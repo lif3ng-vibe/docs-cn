@@ -1,0 +1,105 @@
+---
+title: 厂商扩展
+description: 在 API 页面上以类型化方式展示规范自带的 x-* 字段——就在你自己的 API 组件副本中——并可为一节的操作排序。
+aiGenerated: true
+sidebar:
+  order: 4
+---
+
+OpenAPI 允许规范用 `x-*` 字段携带自己的事实，例如哪些套餐能用某个操作、操作是否不可撤销。除非你列出想要的字段，Nimbus 会忽略你自己的字段。被列出的字段原样复制到声明它们的页面上，由你自己的组件展示。Nimbus 不自行渲染它们。
+
+少数常用扩展无需列出 Nimbus 就会读取，例如下文的 `x-nimbus-order` 与 `x-tagGroups`。安全方案的 `x-displayName` 是其中之一：它在 Authorization 小节与 Markdown 版本中命名该方案（作为每个 `auth` 条目的 `label`），Markdown 里键名标在其旁。没有它时，方案以其键名相称。现有站点先升级 `@cloudflare/nimbus-docs`，再用 `nimbus-docs add api-layout --overwrite` 更新组件，或对自定义副本按 `api-auth-scheme-names` 升级条目操作。
+
+```ts title="astro.config.ts"
+api: [{
+  collection: "api",
+  spec: "./src/api/openapi.yaml",
+  extensions: ["x-acme-plans", "x-acme-confirm", "x-acme-sensitive"],
+}],
+```
+
+版本可以设置自己的 `extensions`，它会替换条目的列表。名称必须以 `x-` 开头；`x-nimbus-*` 保留。版本中没有任何操作或字段声明的列名会为该版本记一条警告。
+
+值出现在：
+
+- 操作页面（包括 webhook），以 `page.extensions` 形式，取自操作对象；
+- 每个字段，以 `field.extensions` 形式：参数、请求体、响应字段、附加媒体类型，以及 schema 页面上的字段。参数自身的值优先于其 schema 的值，属性自身的值优先于其引用的 schema。
+
+标签页面、schema 页面头部、响应对象、侧边栏、Markdown 版本与 `llms.txt` 不携带它们。一个字段或操作若不含任何列名，就没有 `extensions`。
+
+[发布的规范](/api-reference/openapi/options#发布的规范)保留每一个 `x-*` 字段，无论是否列出；设 `publishSpec: false` 可不发布。
+
+在你自己的 API 组件副本中读取它们。`ApiBody.astro` 已导入 `Banner`，把两行加进 frontmatter，并把标记放在提示应出现的位置，例如页面操作按钮之下：
+
+```astro title="src/components/ui/api-layout/ApiBody.astro"
+---
+const extensions = page.kind === "operation" ? page.extensions : undefined;
+const plans = extensions?.["x-acme-plans"];
+---
+{extensions?.["x-acme-confirm"] && (
+  <Banner variant="caution" content="This action can't be undone." />
+)}
+{Array.isArray(plans) && <p>Available on {plans.join(", ")}.</p>}
+```
+
+在 `ApiFieldRow.astro` 中导入 `Badge`，把徽章加在字段其他标记旁边：
+
+```astro title="src/components/ui/api-field-row/ApiFieldRow.astro"
+---
+import { Badge } from "@/components/ui/badge";
+---
+{field.extensions?.["x-acme-sensitive"] === true && <Badge>Sensitive</Badge>}
+```
+
+值是 JSON。要给它们加类型，把扩展声明一次，放在单独的文件里：
+
+```ts title="src/nimbus-api.d.ts"
+export {}; // makes this file a module, so the block below adds to Nimbus's types
+
+declare module "@cloudflare/nimbus-docs/types" {
+  interface ApiExtensions {
+    "x-acme-plans": string[];
+    "x-acme-confirm": boolean;
+  }
+}
+```
+
+此后 `page.extensions?.["x-acme-plans"]` 的类型是 `string[] | undefined`；未声明的名称保持 JSON 值。
+
+## 操作与小节的 URL
+
+操作上的 `x-nimbus-route` 设定其页面的 URL（相对于集合）；标签上的则设定该小节自己的段。它要求 `api` 条目上有 `routes` 策略，标签段还要求 `resource-action-v2`。没有 `routes` 时，Nimbus 忽略它并给出一条构建警告，保留旧式 URL。webhook 页面始终路由在 `webhooks/<key>`，因此在 webhook 上它会被忽略并警告。
+
+```yaml title="openapi.yaml"
+tags:
+  - name: users
+    x-nimbus-route: people
+paths:
+  /zones/{zone_id}/dns_records:
+    get:
+      operationId: listDnsRecords
+      x-nimbus-route: dns/records/list   # → /api/dns/records/list/
+```
+
+配置中的 `routes.operations` 或 `routes.tagSegments` 条目优先于该扩展，扩展又优先于约定自身的 URL。其值按覆盖来检查：小写 kebab-case 段、首段不得保留、标签一段、且不能两页同 URL。当你的 URL 来自路由约定不读取的数据（例如 SDK 方法名）时，把它写在规范里，或在准备规范的步骤中写入。参见[路由](/api-reference/openapi/routes)。
+
+## 操作排序
+
+分节页面、侧边栏、[API 首页的索引](/api-reference/large-apis#api-首页)与 Markdown 版本按规范的路径顺序列出一节的操作。操作上的 `x-nimbus-order` 让它前移：数字小的在前，没有该值的操作按路径顺序跟随；取值相同时也保持路径顺序。小节保持自身顺序，webhook 保持规范的顺序。
+
+非数字的取值，或出现在路径操作之外任何地方的 `x-nimbus-order`，都会被忽略并给出点名位置的构建警告。把它写在规范里，或在 Nimbus 读取规范前的准备步骤中写入，例如按 CRUD 排名设置，让 list、get、create、update 与 delete 领跑每一节。
+
+```yaml title="openapi.yaml"
+paths:
+  /users:
+    get:
+      operationId: listUsers
+      x-nimbus-order: 1
+    post:
+      operationId: createUser
+      x-nimbus-order: 3
+  /users/{id}:
+    get:
+      operationId: getUser
+      x-nimbus-order: 2
+```

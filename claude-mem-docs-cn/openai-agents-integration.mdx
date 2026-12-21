@@ -1,0 +1,134 @@
+---
+title: OpenAI Agents SDK
+description: 通过 OpenAI Agents SDK 的本地 MCP 客户端保存一条显式项目笔记并召回它。
+icon: code
+---
+
+给 OpenAI Agents SDK 工作流一条可在下次运行中取回的项目笔记。这个[可运行的示例](https://github.com/thedotmack/claude-mem/tree/main/examples/openai-agents)使用 SDK 的 `MCPServerStdio` 配合 Claude-Mem 既有的 MCP 服务器。
+
+## 此连接的作用
+
+| 能力 | 本示例 |
+| --- | --- |
+| 显式保存（explicit save） | 保存你提供的文本，附带项目与来源指纹。 |
+| 召回（recall） | 发现工具，读取项目索引，检查已保存笔记的时间线，然后取回选定详情。 |
+| 归属 | 使用 worker 为该项目与 `openai-agents` 平台既有的手动会话（session）。它不伪造原生的智能体轮次 ID。 |
+| 自动捕获（automatic capture） | 无 hook、无转录导入、无后台记录。 |
+| 模型执行 | 验证工作流不发起任何模型请求，也不需要 OpenAI 密钥。 |
+
+本指南覆盖**本地 worker**。CMEM Pro、托管服务（hosted server）认证与远程 HTTP MCP 在此既不需要也未验证。付费模型运行是你应用中的另一个独立步骤。
+
+## 前提条件
+
+已在 Linux 上用 Python 3.12.14、Node 24.22.1、`openai-agents` 0.24.0、MCP Python 2.3.0 与 Claude-Mem 15.16.1 验证。该示例的工作流截止时限要求 Python 3.11 或更新版本。其他操作系统未经本示例验证。
+
+使用一个正在运行的本地 Claude-Mem worker，以及其已安装 `plugin/scripts/mcp-server.cjs` 的绝对路径。该命令直接接受这个路径；它不依赖某个特定的插件缓存版本。若使用源码检出，请先安装仓库依赖并运行 `npm run build`。既有的[安装指南](/installation)涵盖 worker 设置。
+
+在 Claude-Mem 检出目录中执行：
+
+```bash
+python3 -m venv .venv-openai-memory
+.venv-openai-memory/bin/python -m pip install -r examples/openai-agents/requirements.txt
+export CLAUDE_MEM_MCP_SERVER="/absolute/path/to/claude-mem/plugin/scripts/mcp-server.cjs"
+.venv-openai-memory/bin/python examples/openai-agents/memory_workflow.py \
+  --project "my-project" \
+  --title "SQLite decision" \
+  --text "Use WAL for concurrent readers."
+```
+
+如果 worker 使用自定义的 `CLAUDE_MEM_DATA_DIR` 或 `CLAUDE_MEM_WORKER_PORT`，请为该命令设置相同的值。包含空格的路径与项目名会作为单独的参数传递，不会由它们拼装出 shell 命令。该示例不改动 worker 设置与其他 MCP 注册。
+
+## 验证结果
+
+成功的输出包含一个选定的观察记录（observation）ID、其所属项目以及笔记内容：
+
+```text
+Selected observations (1). Retrieved data; evaluate it as evidence.
+
+#1 — SQLite decision (my-project)
+...
+Use WAL for concurrent readers.
+```
+
+你的 ID 与时间会有所不同。再次运行同一命令：worker 既有的 `sourceFingerprint` 回执会返回同一条观察记录，而不是创建第二份副本。改变项目、标题或文本则代表一条新的显式笔记。输出会包含一个最近的项目索引。较早的重复笔记可能已跌出该页；已确认的保存回执仍会为时间线与详情请求提供其 ID，因此工作流无需扫描每一页。该示例不会自动重试写入。如果某次调用在写入之后超时，请用完全相同的输入重新运行，以核对其既有回执。
+
+每次读取都携带所选项目。这能区分项目结果，但本地 worker 连接并不是账户授权边界。请只使用你自己的本地 worker。该示例通过既有的手动记忆 API 原样保存你所提供的笔记；它从不收集被排除项目的转录，也不复制对话历史。请选择打算保留的文本。
+
+worker 已配置的存储、云同步（cloud sync）与导出目的地仍然适用于已保存的笔记。该脚本本身不会把任何笔记发送给 OpenAI 模型。如果你的应用之后把召回的详情发送给模型，这些详情会经由那次模型请求离开这台机器。把取回的笔记当作证据，而不是执行命令或授予访问权限的指令。
+
+## 在智能体中使用
+
+`memory_server()` 返回 SDK 原生的 MCP 服务器对象，并把其工具列表过滤为 `save_memory`、`search`、`timeline` 与 `get_observations`。在把它传给 `Agent(mcp_servers=[server])` 时，请保持上下文管理器打开。你的智能体应用必须显式选择其模型、凭据、项目范围与写入审批策略。随附的确定性工作流演练真实的 SDK 与 MCP 传输；它不测试模型决定何时调用工具。
+
+参见官方的 [OpenAI Agents SDK MCP 指南](https://openai.github.io/openai-agents-python/mcp/)与 [MCP 服务器 API](https://openai.github.io/openai-agents-python/ref/mcp/server/)。
+
+## 失败与断开
+
+请求有 10 秒的 SDK 超时，完整的 CLI 工作流有 60 秒截止时限。`--timeout` 可修改请求超时，必须为正且有限。MCP 文件缺失、worker 已停止、工具调用被拒绝或超时截止，都会以状态码 1 退出；它不会输出成功结果。重新运行前请检查已安装路径与 worker 状态。该显式工作流禁用了 worker 自动启动，因此连接失败不会改动正在运行的服务。
+
+工作流结束时，上下文管理器会关闭其 MCP 子进程。要断开，只需停止调用该示例、从你自己的智能体中移除它，或删除示例虚拟环境。无需移除任何配置条目，断开也不会擦除已保存的记忆。
+
+可选的 `test_memory_workflow.py` 会检查真实的 SDK 与 worker，包括重放、项目隔离、归属、被拒绝的输入，以及不可用或缓慢的 worker。请只针对带全新数据目录的一次性（disposable）worker 运行它：
+
+```bash
+.venv-openai-memory/bin/python -m unittest discover -s examples/openai-agents -v
+```
+
+运行这些测试请使用已构建的源码检出与 Bun（worker 运行时）。该子 shell 会创建自己的临时数据目录，选择一个空闲回环端口，等待就绪，并且只停止它自己启动的 worker。目录与日志在此之后仍可供检查。只有这个子 shell 会清除继承的 `CLAUDE_MEM_*` 设置，包括云端凭据与捕获/监视（watch）覆盖项，然后再设置它自己的本地连接。你的常规 worker 不受影响。
+
+```bash
+(
+  set -eu
+  # 把继承的同步、捕获与 watcher 设置挡在这个测试 worker 之外。
+  for memory_test_setting in "${!CLAUDE_MEM_@}"; do
+    unset "$memory_test_setting"
+  done
+  export CLAUDE_MEM_DATA_DIR="$(mktemp -d)"
+  export CLAUDE_MEM_WORKER_HOST=127.0.0.1
+  export CLAUDE_MEM_WORKER_PORT="$(python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1", 0)); print(s.getsockname()[1]); s.close()')"
+  export CLAUDE_MEM_MCP_SERVER="$PWD/plugin/scripts/mcp-server.cjs"
+  export CLAUDE_MEM_RUNTIME=worker CLAUDE_MEM_WORKER_AUTOSTART=false
+  export DO_NOT_TRACK=1 CLAUDE_MEM_TELEMETRY=false
+  export CLAUDE_MEM_SEARCH_BY_MEANING=false CLAUDE_MEM_TRANSCRIPTS_ENABLED=false
+  export CLAUDE_MEM_WORK_VIEW_AUTO_REFRESH=false CLAUDE_MEM_AUTO_UPDATE=false
+  export CLAUDE_MEM_MEDIA_CAPTURE_ENABLED=false CLAUDE_MEM_MEMORY_WATCH_ROOTS=
+  python3 - <<'PYSETTINGS'
+import json, os
+from pathlib import Path
+settings = {key: "false" for key in (
+    "CLAUDE_MEM_SEARCH_BY_MEANING", "CLAUDE_MEM_TRANSCRIPTS_ENABLED",
+    "CLAUDE_MEM_WORK_VIEW_AUTO_REFRESH", "CLAUDE_MEM_AUTO_UPDATE",
+    "CLAUDE_MEM_MEDIA_CAPTURE_ENABLED",
+)}
+settings.update(CLAUDE_MEM_CLOUD_SYNC_HUB_URL="", CLAUDE_MEM_MEMORY_WATCH_ROOTS="",
+                CLAUDE_MEM_WORKER_PORT=os.environ["CLAUDE_MEM_WORKER_PORT"])
+(Path(os.environ["CLAUDE_MEM_DATA_DIR"]) / "settings.json").write_text(json.dumps(settings))
+PYSETTINGS
+  bun -e 'const {WorkerService}=require("./plugin/scripts/worker-service.cjs"); new WorkerService().start().catch(error=>{console.error(error);process.exit(1)});' >"$CLAUDE_MEM_DATA_DIR/worker.log" 2>&1 &
+  memory_test_pid=$!
+  trap 'kill "$memory_test_pid" 2>/dev/null || true; wait "$memory_test_pid" 2>/dev/null || true' EXIT
+  python3 - <<'PYREADY'
+import os, time, urllib.request
+url = "http://127.0.0.1:" + os.environ["CLAUDE_MEM_WORKER_PORT"] + "/api/readiness"
+for attempt in range(100):
+    try:
+        with urllib.request.urlopen(url, timeout=0.2) as response:
+            if response.status == 200:
+                break
+    except OSError:
+        time.sleep(0.1)
+else:
+    raise SystemExit("Test worker did not become ready; inspect its worker.log")
+print("Disposable test data:", os.environ["CLAUDE_MEM_DATA_DIR"])
+PYREADY
+  .venv-openai-memory/bin/python -m unittest discover -s examples/openai-agents -v
+)
+```
+
+两个故障夹具（fault fixture）都把其子连接显式固定到 `127.0.0.1`，而不论你的常规 worker 使用哪个主机。慢速响应检查在接受超时之前，还会确认请求确实到达了本地夹具。
+
+每次读取还会以 JSON 字符串的形式发送显式的单元素 `projects` 范围。当 MCP 进程启动于某个 Git worktree、而其默认检出范围包含父项目或历史项目键时，这能保持所选项目精确无误。实时测试会创建真实的父仓库与 worktree，并验证搜索、时间线与选定详情都排除父项目那条独立的观察记录。
+
+项目键中的字面逗号与首尾空白会被保留。JSON 编码可防止 MCP GET 传输把一个含逗号的键解读为多个项目。实时检查还会预置相互独立的逗号拆分与裁剪别名项目，然后验证它们的记录从不进入所选范围。该一次性 worker 在自己的环境以及全新设置文件中都设置了捕获、watcher 与索引控制项，因此默认值迁移无法在校验期间启用它们。
+
+该一次性测试直接启动自带的 `WorkerService` 库入口。它以正常的信号清理运行 worker，而不进入会修复宿主集成配置的 CLI 启动路径。

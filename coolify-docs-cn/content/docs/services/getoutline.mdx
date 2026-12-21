@@ -2,7 +2,7 @@
 title: "Outline"
 description: "开源协作工具。"
 og:
-  description: "在 Coolify 上托管 Outline 知识库，为团队提供知识库、文档协作、实时协同编辑与美观有序的信息共享。"
+  description: "Host Outline wiki on Coolify for team knowledge base, documentation, real-time collaboration, and beautifully organized information sharing."
 category: "效率"
 icon: "/docs-cn/coolify/images/services/getoutline-logo.jpeg"
 ---
@@ -12,6 +12,77 @@ icon: "/docs-cn/coolify/images/services/getoutline-logo.jpeg"
 <ZoomImage src="/docs-cn/coolify/images/services/outline.webp" alt="Outline 仪表盘" />
 
 Outline 是一款开源协作工具，让你可以与团队一起创建和共享文档。
+
+## 升级现有服务的 PostgreSQL 12
+
+从 Coolify v4.7.0 起，新建的 Outline 服务使用 PostgreSQL 16。较早的服务则保留 `postgres:12-alpine`。当前版本的 Outline 无法在 PostgreSQL 12 上启动：`outline` 容器会陷入循环重启，并报 `syntax error at or near "TRIGGER"` 错误。
+
+Coolify 不会替你升级数据库。PostgreSQL 16 无法读取 PostgreSQL 12 的数据目录，因此需要通过导出（dump）与恢复（restore）来迁移数据。这些步骤会保留旧卷（volume），即使某一步失败，你也可以退回使用它。
+
+请在该服务所在的服务器上，以能运行 `docker` 的用户身份执行以下命令。将 `<uuid>` 替换为该服务的 UUID：它位于 Coolify 中服务页 URL 的 `/service/` 之后。容器名称为 `postgres-<uuid>` 和 `outline-<uuid>`。
+
+<Steps>
+<Step>
+
+### 导出 PostgreSQL 12 数据库
+
+```bash
+docker exec postgres-<uuid> sh -c 'pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB"' > outline-pg12.sql
+```
+
+请确认 `outline-pg12.sql` 不是空文件，且以 `PostgreSQL database dump complete` 结尾：
+
+```bash
+tail -n 3 outline-pg12.sql
+```
+
+</Step>
+<Step>
+
+### 修改数据库镜像与卷
+
+1. 在 Coolify 中停止该服务。
+2. 打开 **Configuration > General > Edit Compose File**（配置 > 常规 > 编辑 Compose 文件）。
+3. 在 `postgres` 服务中，把镜像改为 `postgres:16-alpine`，并为数据卷取一个新名称，例如 `database-data-16`：
+
+   ```yaml
+   postgres:
+     image: postgres:16-alpine
+     volumes:
+       - database-data-16:/var/lib/postgresql/data
+   ```
+
+4. 保存 Compose 文件并启动该服务。
+
+PostgreSQL 16 会在新卷中创建一个空数据库，并沿用相同的用户名和密码。旧卷 `<uuid>_database-data` 仍保留在服务器上，其中保存着 PostgreSQL 12 的数据。
+
+</Step>
+<Step>
+
+### 恢复转储数据
+
+Outline 会在启动时于空数据库中创建自己的数据表。请先停止 Outline 并重新创建数据库，以便让转储数据写入一个空数据库：
+
+```bash
+docker stop outline-<uuid>
+docker exec postgres-<uuid> sh -c 'dropdb -U "$POSTGRES_USER" "$POSTGRES_DB" && createdb -U "$POSTGRES_USER" "$POSTGRES_DB"'
+docker exec -i postgres-<uuid> sh -c 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < outline-pg12.sql
+```
+
+</Step>
+<Step>
+
+### 重启并验证
+
+1. 在 Coolify 中重启该服务。
+2. 登录 Outline，确认你的文档都还在。
+
+数据验证无误后，你可以用 `docker volume rm <uuid>_database-data` 删除旧卷，并删除 `outline-pg12.sql`。
+
+</Step>
+</Steps>
+
+如果某一步失败，请停止该服务，把镜像改回 `postgres:12-alpine`、卷名改回 `database-data`，然后重新启动服务。
 
 ## 截图
 

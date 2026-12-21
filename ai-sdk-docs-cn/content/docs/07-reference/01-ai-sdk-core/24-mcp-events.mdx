@@ -96,8 +96,10 @@ if (nextCursor != null) {
 
 ## 托管订阅
 
-配置 `experimental_events: { adapter }` 可以将订阅生命周期操作委托给后端。适配器实现
-`@ai-sdk/mcp` 的 `Experimental_MCPEventsAdapter`；它由你的应用或集成包绑定到已授权的账户与目的地。
+配置 `experimental_events: { adapter }` 可以将订阅生命周期操作委托给后端。`adapter`
+配置需要一个来自 `@ai-sdk/mcp` 的 `Experimental_MCPEventAdapter`。它的
+`createAdapter({ transport })` 方法返回 `Experimental_MCPEventOperations`，由你的应用或
+集成包将其绑定到已授权的账户、端点与目的地。
 
 ```ts
 import { createMCPClient } from '@ai-sdk/mcp';
@@ -116,7 +118,7 @@ try {
     name: 'comment.created',
     arguments: { document_id: 'doc_123' },
     context: { bindingId: 'saved_intent_123' },
-    expiresAt: null,
+    ttlMs: null,
     idempotencyKey: 'saved_intent_123',
   });
 
@@ -139,7 +141,113 @@ try {
 发现与订阅管理应使用同一个已授权账户。
 绝不根据模型参数推导账户身份、目的地或授权。
 
-### 适配器契约
+### 使用适配器辅助函数
+
+后端 SDK 或应用辅助函数可以直接返回 `Experimental_MCPEventAdapter`。把辅助函数的
+结果作为 `adapter` 传入即可；不需要再包一层对象，也不需要内联的 `createAdapter`
+回调：
+
+```ts
+import { createMCPClient } from '@ai-sdk/mcp';
+import { createBackendEventsAdapter } from './my-events-adapter';
+
+const client = await createMCPClient({
+  transport: { type: 'http', url: 'https://service.example/mcp' },
+  experimental_events: {
+    adapter: createBackendEventsAdapter({
+      accountId: authenticatedUser.id,
+      destination: { path: '/hooks' },
+    }),
+  },
+});
+```
+
+该辅助函数持有已授权的账户与投递配置。AI SDK 会在内部把传输（transport）类型与
+URL 提供给它的 `createAdapter` 方法，因此应用只需配置一次该 URL。当后端 SDK 导出
+这个辅助函数时，应从该 SDK 导入它，而不是从应用模块导入。MCP 传输与后端的订阅
+操作应使用同一个已授权账户。
+
+### 实现适配器辅助函数
+
+后端集成的作者会在其辅助函数内部实现 `createAdapter`：
+
+```ts filename="my-events-adapter.ts"
+import type { Experimental_MCPEventAdapter } from '@ai-sdk/mcp';
+import { createBackendEventOperations } from './my-events-backend';
+
+type BackendEventsConfig = {
+  accountId: string;
+  destination: { path: string };
+  mcpUrl?: string;
+};
+
+export function createBackendEventsAdapter(
+  config: BackendEventsConfig,
+): Experimental_MCPEventAdapter {
+  return {
+    createAdapter({ transport }) {
+      return createBackendEventOperations({
+        ...config,
+        mcpUrl:
+          config.mcpUrl ??
+          (transport.type === 'custom' ? undefined : transport.url),
+      });
+    },
+  };
+}
+```
+
+这些辅助函数与 `BackendEventsConfig` 只是示例性的应用或后端 SDK 代码，并非 AI SDK
+的导出。`createBackendEventOperations` 返回绑定到已授权账户、端点与目的地的
+`Experimental_MCPEventOperations`。上面的辅助函数允许用显式的 `mcpUrl` 为后端操作
+覆盖传输 URL；它不会改变 MCP 客户端的传输或目录发现。后端仍需对所选端点进行授权。
+
+AI SDK 的适配器契约是：
+
+```ts
+interface MCPEventAdapter {
+  createAdapter(context: {
+    transport: { type: 'http' | 'sse'; url: string } | { type: 'custom' };
+  }): MCPEventOperations;
+}
+```
+
+该接口以 `Experimental_MCPEventAdapter` 导出。客户端会在启动传输之前调用一次
+`createAdapter`，并把返回的操作用于托管订阅。返回值必须是一个对象，其
+`subscribe`、`getSubscription`、`listSubscriptions` 与 `unsubscribe` 方法都必须可调用。
+空值、缺失或不可调用的方法，以及 Promise/thenable 形式的结果，都会让 `createMCPClient`
+在传输启动之前以 `MCPClientError` 拒绝。`createAdapter` 抛出的错误同样会让初始化被
+拒绝，且不会启动传输。已绑定的操作不再被直接接受为 `experimental_events.adapter`。
+要迁移现有的订阅操作，请显式包裹它们：
+
+```ts
+experimental_events: {
+  adapter: {
+    createAdapter: () => existingOperations,
+  },
+}
+```
+
+只有当已绑定操作的账户、端点与目的地对每个使用它们的客户端都正确时，才可以复用它们。原先的订阅操作接口现在以
+`Experimental_MCPEventOperations` 导出；`Experimental_MCPEventAdapter`
+则通过 `createAdapter` 命名已配置的集成。
+
+对于 HTTP 与 SSE 传输配置，上下文包含一个全新的
+`transport: { type, url }` 对象。`url` 是配置的字符串，包含其路径与查询参数，
+而不是解析后的重定向目标。自定义 `MCPTransport` 实例会收到
+`transport: { type: 'custom' }`，没有 `url` 属性；实例上的任意属性都不会被检查。
+
+这是对传输的描述，而不是完整配置或活动实例。请求头、认证提供方、fetch 函数、
+会话回调以及 `start`/`send`/`close` 方法都不会传给适配器。`transport`
+分组为其他客户端上下文留出了空间，不会与传输元数据混在一起。初始化之前不会提供
+已协商的协议版本。
+
+应为每个客户端返回单独绑定的操作，而不是改动共享的端点状态。适配器可以偏好自己的显式端点覆盖，或在
+`transport.type` 为 `'custom'` 时解析某个已配置的端点。该策略属于适配器；它不会改变
+客户端的传输或目录发现。托管后端在向某个端点发送凭据之前，仍必须先对该端点进行授权。
+收到传输 URL 并不等于获得了该授权。
+
+### 托管操作契约
 
 ```ts
 import type { JSONObject } from '@ai-sdk/provider';
@@ -164,23 +272,24 @@ type ManagedSubscribeInput = {
   arguments: JSONObject;
   context?: JSONObject;
   idempotencyKey: string;
+  ttlMs: number | null;
   options?: {
     signal?: AbortSignal;
     timeout?: number;
     maxTotalTimeout?: number;
   };
-} & (
-  | { ttlMs: number; expiresAt?: never }
-  | { expiresAt: string | null; ttlMs?: never }
-);
+};
 ```
 
 这些类型以 `Experimental_ManagedSubscription` 和
-`Experimental_ManagedSubscribeInput` 导出。必须恰好提供一种监控期限：
-正数 `ttlMs`、`expiresAt` 中的 ISO 截止时间，或 `expiresAt: null`
-表示持续监控直到停止。后端会校验这些值并执行其自身的限制。
+`Experimental_ManagedSubscribeInput` 导出。创建时需要 `ttlMs`：一个以毫秒为单位的
+正整数时长，或 `null` 表示持续监控直到停止。后端会校验这些值并执行其自身的限制。
+`expiresAt` 仅出现在响应中。
 
-`Experimental_MCPEventsAdapter` 有四个操作：
+在重试一个创建结果不确定的请求时，应复用相同的时长与幂等键（idempotency key）。
+截止时间由后端一次性计算；重试不得延长它。
+
+`Experimental_MCPEventOperations` 有四个操作：
 
 | 操作                | 输入                                              | 结果                               |
 | ------------------- | ------------------------------------------------- | ---------------------------------- |
@@ -257,55 +366,55 @@ const subscription = await client.experimental_events.subscribe({
 console.log(subscription.id, subscription.refreshBefore);
 ```
 
-### \u53c2\u6570
+### 参数
 
-`options` \u7684\u7c7b\u578b\u4e3a [`Experimental_SubscribeEventOptions`](/docs/reference/ai-sdk-core/mcp-events#subscription-options)\uff1a
+`options` 的类型为 [`Experimental_SubscribeEventOptions`](/docs/reference/ai-sdk-core/mcp-events#subscription-options)：
 
 <PropertiesTable
   content={[
     {
       name: 'name',
       type: 'string',
-      description: '\u8981\u8ba2\u9605\u7684\u4e8b\u4ef6\u540d\u79f0\u3002',
+      description: '要订阅的事件名称。',
     },
     {
       name: 'arguments',
       type: 'JSONObject',
       description:
-        '\u4e8b\u4ef6\u8fc7\u6ee4\u53c2\u6570\u3002\u9ed8\u8ba4\u4e3a {}\u3002SDK \u4e0d\u4f1a\u81ea\u52a8\u4f9d\u636e inputSchema \u6821\u9a8c\u5b83\u4eec\uff1bexperimental_events.validateArguments \u53ef\u63d0\u4f9b\u5e94\u7528\u5c42\u6821\u9a8c\u3002',
+        '事件过滤参数。默认为 {}。SDK 不会自动依据 inputSchema 校验它们；experimental_events.validateArguments 可提供应用层校验。',
       isOptional: true,
     },
     {
       name: 'delivery',
       type: "{ mode: 'webhook'; url: string; secret?: string; allowInsecureLocalhost?: boolean }",
-      description: 'Webhook \u6295\u9012\u914d\u7f6e\u3002',
+      description: 'Webhook 投递配置。',
       properties: [
         {
-          type: 'Webhook \u6295\u9012',
+          type: 'Webhook 投递',
           parameters: [
             {
               name: 'mode',
               type: "'webhook'",
-              description: '\u552f\u4e00\u652f\u6301\u7684\u6295\u9012\u6a21\u5f0f\u3002',
+              description: '唯一支持的投递模式。',
             },
             {
               name: 'url',
               type: 'string',
               description:
-                '\u53ef\u8bbf\u95ee\u7684 HTTPS \u56de\u8c03 URL\uff0c\u4e0d\u542b\u51ed\u636e\u6216\u7247\u6bb5\u3002SDK \u4f1a\u6dfb\u52a0 mcp_event_subscription \u67e5\u8be2\u53c2\u6570\uff1b\u8f6c\u53d1\u8bf7\u6c42\u65f6\u8bf7\u4fdd\u7559\u8be5\u53c2\u6570\u3002',
+                '可访问的 HTTPS 回调 URL，不含凭据或片段。SDK 会添加 mcp_event_subscription 查询参数；转发请求时请保留该参数。',
             },
             {
               name: 'secret',
               type: 'string',
               description:
-                'whsec_ \u683c\u5f0f\u7684 Standard Webhooks \u5bc6\u94a5\uff0c\u5305\u542b 24\u201364 \u4e2a base64 \u7f16\u7801\u7684\u968f\u673a\u5b57\u8282\u3002\u7701\u7565\u65f6\uff0cSDK \u4f1a\u751f\u6210 32 \u5b57\u8282\u5bc6\u94a5\u3002\u5728\u53d1\u9001 events/subscribe \u4e4b\u524d\uff0c\u4f1a\u79c1\u5bc6\u5730\u4fdd\u5b58\u5728 delivery.secret \u4e0b\u3002',
+                'whsec_ 格式的 Standard Webhooks 密钥，包含 24–64 个 base64 编码的随机字节。省略时，SDK 会生成 32 字节密钥。在发送 events/subscribe 之前，会私密地保存在 delivery.secret 下。',
               isOptional: true,
             },
             {
               name: 'allowInsecureLocalhost',
               type: 'boolean',
               description:
-                '\u9ed8\u8ba4\u4e3a false\u3002\u4ec5\u5728\u672c\u5730\u5f00\u53d1\u65f6\u5141\u8bb8\u5bf9\u5b57\u9762\u91cf 127.0.0.1 \u6216 [::1] \u56de\u8c03\u5730\u5740\u4f7f\u7528 HTTP\u3002\u8be5\u9009\u9879\u4e0d\u4f1a\u53d1\u9001\u5230\u670d\u52a1\u5668\u3002',
+                '默认为 false。仅在本地开发时允许对字面量 127.0.0.1 或 [::1] 回调地址使用 HTTP。该选项不会发送到服务器。',
               isOptional: true,
             },
           ],
@@ -315,40 +424,40 @@ console.log(subscription.id, subscription.refreshBefore);
     {
       name: 'cursor',
       type: 'string | null',
-      description: '\u91cd\u653e\u4f4d\u7f6e\u3002\u9ed8\u8ba4\u4e3a null\u3002',
+      description: '重放位置。默认为 null。',
       isOptional: true,
     },
     {
       name: 'ttlMs',
       type: 'number | null',
       description:
-        '\u4ee5\u6beb\u79d2\u4e3a\u5355\u4f4d\u7684\u8bf7\u6c42\u6709\u6548\u671f\uff0c\u5fc5\u987b\u662f\u6b63\u7684\u5b89\u5168\u6574\u6570\u3002\u7701\u7565\u65f6\u4f7f\u7528\u670d\u52a1\u5668\u9ed8\u8ba4\u503c\uff1bnull \u8868\u793a\u8bf7\u6c42\u6c38\u4e0d\u8fc7\u671f\u3002\u6388\u4e88\u7684\u622a\u6b62\u65f6\u95f4\u7531\u670d\u52a1\u5668\u51b3\u5b9a\u3002',
+        '以毫秒为单位的请求有效期，必须是正的安全整数。省略时使用服务器默认值；null 表示请求永不过期。授予的截止时间由服务器决定。',
       isOptional: true,
     },
     {
       name: 'maxAgeMs',
       type: 'number',
       description:
-        '\u4ee5\u6beb\u79d2\u4e3a\u5355\u4f4d\u7684\u53ef\u9009\u91cd\u653e\u65f6\u9650\u4e0a\u9650\uff0c\u5fc5\u987b\u662f\u975e\u8d1f\u5b89\u5168\u6574\u6570\u3002',
+        '以毫秒为单位的可选重放时限上限，必须是非负安全整数。',
       isOptional: true,
     },
     {
       name: 'options',
       type: '{ signal?: AbortSignal; timeout?: number; maxTotalTimeout?: number }',
       description:
-        'MCP \u8bf7\u6c42\u7684\u53d6\u6d88\u4e0e\u8d85\u65f6\u8bbe\u7f6e\u3002\u76ee\u5f55\u53d1\u73b0\u53ef\u80fd\u53d1\u8d77\u591a\u4e2a\u8bf7\u6c42\u3002',
+        'MCP 请求的取消与超时设置。目录发现可能发起多个请求。',
       isOptional: true,
     },
   ]}
 />
 
-\u8ba2\u9605\u521b\u5efa\u5931\u8d25\u65f6\u4f1a\u4fdd\u7559 pending \u8bb0\u5f55\uff0c\u56e0\u4e3a\u8d85\u65f6\u7684
-\u8bf7\u6c42\u53ef\u80fd\u5df2\u5728\u8fdc\u7a0b\u6ce8\u518c\u3002\u4ece\u4f60\u5e94\u7528\u7684 store \u4e2d\u53d6\u51fa\u8be5 pending \u8bb0\u5f55\u7684 `key`\uff0c
-\u7528 `refresh({ key })` \u6062\u590d\uff0c\u6216
-\u7528 `unsubscribe({ key })` \u53d6\u6d88\u3002\u5373\u4f7f\u6ca1\u6709\u4fdd\u5b58\u670d\u52a1\u5668 ID\uff0c
-\u4e24\u8005\u4e5f\u4f1a\u590d\u7528\u5df2\u4fdd\u5b58\u7684\u56de\u8c03
-\u8eab\u4efd\u3002\u518d\u6b21\u8c03\u7528 `subscribe`
-\u4f1a\u521b\u5efa\u65b0\u7684\u56de\u8c03\u8eab\u4efd\u3002
+订阅创建失败时会保留 pending 记录，因为超时的
+请求可能已在远程注册。从你应用的 store 中取出该 pending 记录的 `key`，
+用 `refresh({ key })` 恢复，或
+用 `unsubscribe({ key })` 取消。即使没有保存服务器 ID，
+两者也会复用已保存的回调
+身份。再次调用 `subscribe`
+会创建新的回调身份。
 
 ```ts
 // pending is the record retained by your application's store after a failed subscribe.
@@ -530,7 +639,7 @@ await client.experimental_events.unsubscribe({ id: subscription.id });
 
 ## 错误
 
-客户端会拒绝向不具备 `events` 能力的服务器发起请求。
+客户端会拒绝向既未声明 `io.modelcontextprotocol/events` 扩展、也未声明旧版 `events` 能力的服务器发起请求。
 订阅生命周期方法需要 `experimental_events.store`；refresh 与 unsubscribe
 还需要已知的订阅 ID 或存储键。subscribe 会拒绝未知
 的事件名称、不支持的投递模式、无效的回调 URL、签名密钥
@@ -692,7 +801,7 @@ export const POST = experimental_createMCPEventWebhook({
 服务器必须包含 `webhook-id`、`webhook-timestamp`、`webhook-signature`
 与 `X-MCP-Subscription-Id`。该辅助函数验证 Standard Webhooks v1 HMAC-SHA256
 签名，并接受距当前时间五分钟以内的签名时间戳。
-事件的 `eventId` 必须与 `webhook-id` 一致，其名称必须与订阅一致。
+事件的名称必须与订阅一致。
 
 ## 事件类型
 

@@ -61,7 +61,7 @@ Coolify 创建资源并打开 **General**（常规）。请检查镜像、root �
 | 设置 | 默认值或行为 |
 | :--- | :--- |
 | 内部端口 | `27017` |
-| 默认镜像 | `mongo:7` |
+| 默认镜像 | `mongo:9`。已有数据库保持原有镜像。 |
 | root 用户名 | `root` |
 | 初始数据库 | `default` |
 | 数据挂载 | `/data/db` 与 `/data/configdb` |
@@ -85,7 +85,7 @@ Coolify 生成的内部 URL 在端口后带有 `/?directConnection=true`。请�
 
 ## 配置 MongoDB
 
-打开 **General** 修改镜像、root 凭据、**Port mappings**（端口映射）、公开代理、自定义 Docker 选项和 **Custom MongoDB configuration**（自定义 MongoDB 配置）。更改生成的容器配置后请重启资源。
+打开 **General** 修改镜像、root 凭据、**Port mappings**（端口映射）、公开代理、自定义 Docker 选项和 **Custom MongoDB configuration**（自定义 MongoDB 配置）。更改生成的容器配置后请重启资源。Coolify 会确保配置文件和创建初始数据库的脚本对容器用户可读，在 umask 严格的服务器上也是如此。
 
 ## 备份 MongoDB
 
@@ -99,13 +99,13 @@ app:events,logs|analytics
 
 这表示包含 `app` 中除 `events` 和 `logs` 之外的所有集合，以及 `analytics` 中的全部集合。计划、保留策略和 S3 副本通过[数据库备份](/databases/backups)配置。
 
-数据库运行时，内置的 **Import Backup**（导入备份）表单接受 MongoDB 归档。请按[恢复数据库](/databases/restore)操作，再通过受控的客户端流程验证恢复出的集合。
+数据库运行时，**Backups**（备份）页面上的内置 **Import backup**（导入备份）对话框接受 MongoDB 归档。请按[恢复数据库](/databases/restore)操作，再通过受控的客户端流程验证恢复出的集合。
 
 ## SSL 与健康检查
 
 MongoDB 支持 `allow`、`prefer`、`require` 和 `verify-full`。`verify-full` 要求客户端信任 Coolify CA 证书。参见[数据库 SSL](/databases/ssl)。
 
-在 **Healthcheck**（健康检查）下配置 Docker 健康检查，保存后重启 MongoDB。
+在 **Healthcheck**（健康检查）下配置 Docker 健康检查，保存后重启 MongoDB。当 **Custom MongoDB configuration** 设置了 `port` 时，检查会连接到该端口。参见[探测的连接方式](/databases/configuration/health-checks#探测的连接方式)。
 
 ## MongoDB 官方资源
 

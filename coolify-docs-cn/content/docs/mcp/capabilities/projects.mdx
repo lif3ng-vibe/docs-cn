@@ -11,6 +11,15 @@ description: 使用 Coolify MCP 列出项目、查看环境并搜索团队资源
 | `get_project` | 查看某个项目、其环境及资源数量。 |
 | `get_environment` | 按名称或 UUID 查找环境，并返回资源摘要。 |
 | `list_resources` | 将应用、服务和数据库合并在一个列表中返回。 |
-| `search_resources` | 按名称、UUID 或域名模糊搜索项目与资源。 |
+| `search_resources` | 按名称、UUID 或域名模糊搜索项目、服务器与资源。 |
 | `list_tags` | 列出团队拥有的标签。 |
 | `list_resource_tags` | 列出附加在某个应用、数据库或服务上的标签。 |
+
+## 管理项目与标签
+
+| 工具 | 操作 |
+| :--- | :--- |
+| `manage_project` | 创建（`create`）、更新（`update`）、创建环境（`create_environment`）、更新环境（`update_environment`）需要 `write`；删除（`delete`）与删除环境（`delete_environment`）需要 `delete` 且需 confirm。仅可删除空项目与空环境。 |
+| `manage_tags` | 创建（`create`）、更新（`update`）、附加（`attach`）需要 `write`；移除（`detach`）需要 `delete`；删除（`delete`）需要 `delete` 且需 confirm。 |
+
+标记为 **confirm** 的操作需要 `confirm=true`。客户端发送前请先询问用户。

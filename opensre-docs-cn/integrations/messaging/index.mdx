@@ -1,0 +1,135 @@
+---
+title: "消息集成"
+description: "通过 Slack、Discord、Telegram、Rocket.Chat、WhatsApp、Twilio SMS、Buzz 或电子邮件（SMTP）与 OpenSRE 智能体对话并接收定时报告。"
+---
+
+## 概览
+
+OpenSRE 可以在部分平台上进行双向对话，并通过消息渠道和电子邮件发布消息——包括智能体回复和定时报告。请选择你的团队已在其中响应事件的渠道。
+
+## 前提条件
+
+- 在你选择的平台上拥有管理员或安装权限
+- 一台能访问平台 API 的 OpenSRE 主机（若需双向对话，还要能运行 `opensre gateway start`）
+
+## 设置
+
+| 平台 | 最适合 | 支持双向对话？ | 配置方式 | 配置耗时 |
+| --- | --- | --- | --- | --- |
+| [**Slack**](/integrations/messaging/slack) | 已经在 Slack 频道中接收告警的团队 | ✅ 通过 `opensre gateway start` 的 Socket Mode 对话（+ webhook 投递） | `opensre integrations setup slack` | 约 10 分钟 |
+| [**Discord**](/integrations/messaging/discord) | 使用 Discord 服务器的社区和团队 | ✅ 通过 `opensre gateway start` 的 gateway 对话 | `opensre integrations setup discord` | 约 10 分钟 |
+| [**Telegram**](/integrations/messaging/telegram) | 移动优先的场景和值班（on-call）轮换 | ✅ 通过 `opensre gateway start` 的私信文本对话 | `opensre integrations setup telegram` | 约 5 分钟 |
+| [**Rocket.Chat**](/integrations/messaging/rocketchat) | 自托管的开源工作区 | ❌ 仅投递 | `opensre integrations setup rocketchat` | 约 5 分钟 |
+| [**WhatsApp**](/integrations/messaging/whatsapp) | 通过 Twilio WhatsApp 进行移动端告警 | ❌ 仅投递 | `opensre integrations setup whatsapp` | 约 5 分钟 |
+| [**Twilio SMS**](/integrations/messaging/twilio-sms) | 通过 Twilio 进行短信告警（与 WhatsApp 相互独立） | ❌ 仅投递 | `opensre integrations setup twilio` | 约 5 分钟 |
+| [**Buzz**](/integrations/messaging/buzz) | Block Buzz / Nostr 工作区 | ✅ 通过 `opensre gateway start` 的频道提及 | `opensre integrations setup buzz` | 约 5 分钟 |
+| [**SMTP**](/integrations/messaging/smtp) | 对外发送电子邮件 | ❌ 仅电子邮件 | `opensre integrations setup smtp` | 约 5 分钟 |
+
+如果不确定，先从 Slack 开始。如果想要带线程跟进的对话，选 Discord。如果团队已经通过 Twilio 接收告警，选 WhatsApp 或 Twilio SMS。
+
+你可以同时配置多个平台。它们相互独立，各自使用自己的凭据。
+
+双向配对（`opensre messaging pair|allow|revoke`）仅适用于 **Telegram、Slack、Discord 和 Buzz**。
+
+在交互式 Shell 中，运行 `/messaging` 选择操作和平台；
+`allow` 和 `revoke` 还会收集用户 ID。在 Shell 之外，请传入 `--platform`，
+并在需要时传入 `--user-id`。
+
+## 凭据
+
+每个平台指南都包含：
+
+1. **前提条件**——工作区 / 服务器管理员权限、Twilio 账号等
+2. **创建 Bot / 应用**——BotFather、Discord Developer Portal、Slack App 等
+3. **凭据**——需要复制的具体 token、ID 和密钥
+4. **OpenSRE 配置**——`opensre integrations setup …`
+5. **验证**——如何确认投递正常工作
+6. **故障排查**——常见失败情形
+
+### 通用环境变量
+
+```bash
+# Slack——webhook 投递和 / 或 Socket Mode gateway
+SLACK_WEBHOOK_URL=
+SLACK_BOT_TOKEN=
+SLACK_APP_TOKEN=
+SLACK_ALLOWED_USERS=
+
+# Discord
+DISCORD_BOT_TOKEN=
+DISCORD_APPLICATION_ID=
+DISCORD_PUBLIC_KEY=
+DISCORD_DEFAULT_CHANNEL_ID=
+
+# Telegram
+TELEGRAM_BOT_TOKEN=
+TELEGRAM_DEFAULT_CHAT_ID=
+TELEGRAM_ALLOWED_USERS=
+
+# Rocket.Chat（token 模式和 / 或 webhook 模式）
+ROCKETCHAT_SERVER_URL=
+ROCKETCHAT_AUTH_TOKEN=
+ROCKETCHAT_USER_ID=
+ROCKETCHAT_DEFAULT_CHANNEL=
+ROCKETCHAT_WEBHOOK_URL=
+
+# WhatsApp（Twilio）
+TWILIO_ACCOUNT_SID=
+TWILIO_AUTH_TOKEN=
+TWILIO_WHATSAPP_FROM=
+WHATSAPP_DEFAULT_TO=
+
+# Twilio SMS（共用 TWILIO_ACCOUNT_SID / TWILIO_AUTH_TOKEN）
+TWILIO_SMS_FROM=
+TWILIO_SMS_MESSAGING_SERVICE_SID=
+TWILIO_SMS_DEFAULT_TO=
+
+# Buzz
+BUZZ_RELAY_URL=
+BUZZ_PRIVATE_KEY=
+BUZZ_DEFAULT_CHANNEL=
+
+# SMTP（电子邮件）
+SMTP_HOST=
+SMTP_PORT=587
+SMTP_FROM_ADDRESS=
+SMTP_DEFAULT_TO=
+```
+
+## 智能体工具
+
+各平台专属的发送 / 读取工具和 gateway 行为记录在各自页面上（例如 `slack_send_message`、`telegram_send_message`、`buzz_send_message`、`twilio_notify`）。
+
+## 验证
+
+编辑 `.env` 或存储后，运行：
+
+```bash
+opensre integrations verify <service>
+```
+
+例如：`telegram`、`slack`、`whatsapp`、`twilio`、`buzz`、`smtp`。
+
+注意，`opensre doctor` 只检查集成存储（`~/.opensre/integrations.json`），因此**不会**检测仅通过环境变量的配置。
+
+### 重新运行配置
+
+```bash
+opensre integrations setup <service>
+```
+
+已有值通常会预填充，直接按 Enter 即可保留现有配置。如上表所列，Slack、Telegram、Discord、Rocket.Chat、Buzz、WhatsApp、Twilio SMS 和 SMTP 都有各自的专用配置路径。
+
+## 故障排查
+
+| 现象 | 解决方法 |
+| --- | --- |
+| **doctor 检测不到仅环境变量的配置** | 属预期行为——请使用 `opensre integrations verify <service>` |
+| **gateway 忽略对话** | 配对 / 允许名单仅适用于 Telegram、Slack、Discord 和 Buzz——参见对应平台的页面 |
+| **不确定选哪个平台** | 先用 Slack webhook 做投递；之后需要双向对话时再加 Socket Mode / Telegram |
+
+## 安全
+
+- 像对待密码一样对待 webhook 和 bot token。
+- 优先使用专用 bot 账号和最小权限 scope。
+- 将密钥存储在集成存储 / `~/.opensre/credentials.json` / 密钥管理服务中——不要提交到源码仓库。

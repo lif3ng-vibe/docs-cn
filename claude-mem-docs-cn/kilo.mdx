@@ -1,0 +1,70 @@
+---
+title: Kilo CLI
+description: 通过 Kilo 既有的 MCP 支持显式保存记忆，并按项目范围召回
+---
+
+Kilo CLI 可以使用 Claude-Mem 的 stdio MCP server 来保存一条笔记，并在之后的会话（session）中找到它、取回选定的细节。此连接不会自动捕获对话，也不会注入记忆。IDE 扩展未经测试。
+
+测试环境为 macOS，Kilo CLI 7.8.27 与 Bun 1.4.4。官方参考文档：[OpenAI 兼容 provider](https://kilo.ai/docs/ai-providers/openai-compatible)、[MCP 配置](https://kilo.ai/docs/automate/mcp/using-in-cli)与[权限](https://kilo.ai/docs/customize/agent-permissions)。
+
+## 在专用练习工作区中连接
+
+先启动一个隔离的 Claude-Mem worker；如果你打算把笔记保存进现有本地 worker 的数据库，也可以直接使用它。请使用它的实际 URL。默认端口为 `37700 + (uid % 100)`，除非 `CLAUDE_MEM_WORKER_PORT` 覆盖了它。在本示例中，Kilo 不会启动或配置 worker。
+
+Kilo 从 `kilo.json` 读取项目配置。在一个新的练习目录中，创建这个仅含记忆功能的配置，并替换其中的三个绝对路径/URL 值：
+
+```json
+{
+  "mcp": {
+    "claudemem": {
+      "type": "local",
+      "command": ["/absolute/path/to/bun", "/absolute/path/to/claude-mem/plugin/scripts/mcp-server.cjs"],
+      "environment": {
+        "CLAUDE_MEM_WORKER_URL": "http://127.0.0.1:YOUR_WORKER_PORT"
+      }
+    }
+  },
+  "permission": {
+    "*": "deny",
+    "claudemem_save_memory": "allow",
+    "claudemem_search": "allow",
+    "claudemem_get_observations": "allow"
+  }
+}
+```
+
+这些规则刻意只放行本练习工作区中的三个记忆工具。它们不是一份通用的编码智能体权限配置。不要覆盖已有项目的配置：应在保留无关条目的前提下，合并这条具名 MCP 条目与相应的权限规则。重复应用同名的条目时应替换它，而不是再追加一个 server。
+
+请使用 worker 的 `127.0.0.1` URL。对于使用独立数据目录的 worker，还要在 MCP 环境中传入其 `CLAUDE_MEM_DATA_DIR`。provider 凭据不要放进共享的项目配置。通过 Kilo 支持的 provider 设置来配置你偏好的模型；正常使用模型可能产生费用。下文的夹具（fixture）则改用一个确定性的本地端点，且不需要任何账户。
+
+## 保存、检索与检查
+
+在练习目录中，用你配置的模型运行 Kilo：
+
+```bash
+kilo run --pure --model YOUR_PROVIDER/YOUR_MODEL \
+  'Use claudemem_save_memory to save "Restore snapshots must contain required tables." with project "memory-practice". Return its observation ID.'
+```
+
+在之后的一次运行中，让 `claudemem_search` 以项目 `memory-practice` 检索 `restore snapshots`。检查返回的索引是否包含已保存的 ID 与标题。然后让 `claudemem_get_observations` 以相同项目取回那个选定的 ID，并核对文本是否与原文一致。
+
+project 是一个查询/写入范围，不是多用户授权边界。这个可信的本地 MCP server 可能暴露 worker 所有者的数据。只把它连接到你信任的客户端。显式的 MCP 保存会遵守 `CLAUDE_MEM_EXCLUDED_PROJECTS`：来自被排除 checkout 的 `save_memory` 调用会被跳过，并回答 "Not saved: this checkout is excluded by CLAUDE_MEM_EXCLUDED_PROJECTS."（[#6105](https://github.com/thedotmack/claude-mem/pull/6105)，位于 15.18.5 之后的版本中）。
+
+助手最后的一句话并不能证明操作成功。请检查实际的工具结果，确认已保存的回执（receipt）或报错。此连接不会添加任何自动重放。手动重试一次显式保存（explicit save）是一次新操作，除非现有的 worker 去重机制认出了它。
+
+## 可重复验证
+
+在一个已构建当前 bundle 并安装了 Kilo 7.8.27 的 Claude-Mem checkout 中：
+
+```bash
+KILO_BIN=/absolute/path/to/kilo BUN_BIN=/absolute/path/to/bun \
+  python3 tests/fixtures/kilo-smoke.py
+```
+
+该夹具使用临时 home/XDG 目录、一个合成的项目/数据库、一个空闲的 worker 端口和一个本地模型端点。它驱动真实的 CLI 与打包好的 MCP server。它检查持久化保存的文本、精确的检索 ID/标题、后续会话中的细节、匹配的其他项目被排除的情况、被拒绝工具的行为、worker 停止时的报错以及配置保留情况。不使用付费推理或私有 transcript。Windows 与 Linux 未经测试。
+
+## 断开连接与故障排查
+
+从练习配置中只移除 `mcp.claudemem` 及其三个 `permission.claudemem_*` 条目，保留无关设置。重启 Kilo 会话。已保存的 worker 记忆保持不变。不会改动任何 Claude Code 或 Codex 设置。
+
+如果 MCP 无法连接，请核对可执行文件路径与 worker URL。如果某个工具不可用，请检查 server 名称与对应的权限键。被拒绝的工具不应返回任何记忆内容。如果 worker 停止，记忆调用应返回报错，而不是一次成功的保存或召回（recall）。

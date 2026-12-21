@@ -7,7 +7,7 @@ import { BranchUp, Refresh23, Server } from 'reicon-react';
 
 # 备份
 
-Coolify 可以针对 PostgreSQL、MySQL、MariaDB、MongoDB、ClickHouse 和 SQLite 创建按计划执行、感知数据库引擎的备份。每条备份计划都会在数据库所在服务器上生成备份，并可将副本上传到 S3 兼容的存储服务商。要部署数据库并开启备份，请从[数据库](/databases#借助备份自托管数据库)开始。
+Coolify 可以针对 PostgreSQL、MySQL、MariaDB、MongoDB、ClickHouse 和 SQLite 创建按计划执行、感知数据库引擎的备份。每条备份计划都会在数据库所在服务器上生成备份，并可将副本上传到 S3 兼容、SFTP、FTPS 或 WebDAV 存储。要部署数据库并开启备份，请从[数据库](/databases#借助备份自托管数据库)开始。
 
 Redis、Dragonfly 和 KeyDB 不支持这套计划备份数据库的流程。这几类数据库请使用引擎自带的持久化与备份工具，或者单独部署一个具备备份能力的服务。
 
@@ -16,6 +16,22 @@ Redis、Dragonfly 和 KeyDB 不支持这套计划备份数据库的流程。这�
 备份成功只能证明 Coolify 创建了一个文件。在把备份当作可恢复的保障之前，请先[恢复一份副本](/databases/restore)到一次性数据库中，并确认应用能够正常读取。
 
 </Callout>
+
+## 备份的执行方式
+
+每条备份计划都在数据库部署所在的服务器上运行。命令由 Coolify 下发，但备份数据不会经过 Coolify 实例。
+
+<BackupScene />
+
+1. 备份到期且数据库正在运行时，Coolify 会在数据库容器内运行该引擎的导出工具，例如 PostgreSQL 的 `pg_dump`。导出内容会写入服务器上 `/data/coolify/backups` 之下的一个文件。
+
+   <BackupStep state="local" />
+
+2. 如果该计划启用了 S3，服务器上的一个辅助容器会把文件上传到每个选定的存储。
+
+   <BackupStep state="upload" />
+
+3. Coolify 会把保留策略应用于本地文件和每个存储。参见[将备份保存在本地](#将备份保存在本地)。
 
 ## 创建备份计划
 
@@ -31,6 +47,8 @@ SQLite 备份使用其已配置的数据库文件。应用连接与文件恢复�
 
 备份任务只在数据库运行期间执行。如果计划触发时数据库处于停止状态，Coolify 会跳过该次执行。
 
+**Backups** 页面会在 **Schedules**（计划列表）下列出该数据库的各条计划，并在 **Executions**（执行记录）下列出所有计划的运行情况。选择一条计划，即可在 **Edit backup schedule**（编辑备份计划）对话框中打开其设置，其中包含 **General**（常规）和 **Danger Zone**（危险区域）两个标签页。指向某条计划页面的旧链接也会打开这个对话框。
+
 ## 备份服务内的数据库
 
 部署在 Service（服务）内部的数据库组件，使用的是其运行容器所在环境的凭据。这与独立的数据库资源不同——后者的连接信息由 Coolify 直接保存。
@@ -39,9 +57,9 @@ Coolify 读取的是下表中解析后的容器变量。这些变量名不必与
 
 | 数据库 | Coolify 使用的变量 | 回退行为 |
 | :--- | :--- | :--- |
-| PostgreSQL | `POSTGRES_PASSWORD`、`POSTGRES_USER`、`POSTGRES_DB` | `POSTGRES_USER` 默认为 `postgres`。`POSTGRES_DB` 默认为解析出的用户名。当 `POSTGRES_PASSWORD` 缺失时，Coolify 会在不设置 `PGPASSWORD` 的情况下执行导出；使用密码认证的数据库必须提供该值。 |
-| MySQL | `MYSQL_ROOT_PASSWORD`、`MYSQL_DATABASE` | `MYSQL_DATABASE` 没有回退值。缺少它时，备份会在运行 `mysqldump` 之前中止。使用密码认证的标准数据库还需要 `MYSQL_ROOT_PASSWORD`。 |
-| MariaDB | `MARIADB_ROOT_PASSWORD` 或 `MYSQL_ROOT_PASSWORD`；`MARIADB_DATABASE` 或 `MYSQL_DATABASE` | Coolify 会先检查 `MARIADB_*` 名称，再回退到对应的 `MYSQL_*` 名称。标准的密码认证备份至少需要一个密码变量和一个数据库变量。 |
+| PostgreSQL | `POSTGRES_PASSWORD`、`POSTGRES_USER`、`POSTGRES_DB` | Coolify 会从 `POSTGRES_USER`、`PGUSER` 或 `POSTGRESQL_USERNAME` 读取用户名，缺省为 `postgres`。使用 Supabase 镜像的数据库会通过 `127.0.0.1` 而非 socket 访问。`POSTGRES_DB` 默认为解析出的用户名。当 `POSTGRES_PASSWORD` 缺失时，Coolify 会在不设置 `PGPASSWORD` 的情况下执行导出；使用密码认证的数据库必须提供该值。 |
+| MySQL | `MYSQL_ROOT_PASSWORD`、`MYSQL_USER`、`MYSQL_PASSWORD`、`MYSQL_DATABASE` | Coolify 会使用数据库接受的第一个账号：先试带 `MYSQL_ROOT_PASSWORD` 的 root，再试无密码的 root，最后是带 `MYSQL_PASSWORD` 的 `MYSQL_USER`。未设置 **Databases to back up**（要备份的数据库）或 **All databases**（所有数据库）时，备份会使用 `MYSQL_DATABASE`，未设置该变量则失败。 |
+| MariaDB | `ROOT_PASSWORD`、`USER`、`PASSWORD` 和 `DATABASE` 的 `MARIADB_*` 或 `MYSQL_*` 版本 | Coolify 会先检查 `MARIADB_*` 名称，再回退到对应的 `MYSQL_*` 名称。它会按照与 MySQL 相同的顺序，使用数据库接受的第一个账号。未设置 **Databases to back up** 或 **All databases** 时，备份会使用 `MARIADB_DATABASE` 或 `MYSQL_DATABASE`，两者都未设置则失败。 |
 | MongoDB | `MONGO_INITDB_ROOT_USERNAME`、`MONGO_INITDB_ROOT_PASSWORD` | Coolify 会用这两个值构造服务数据库的连接 URL。任一值缺失时备份都会失败。 |
 
 例如，PostgreSQL 组件可以把 Service 变量映射为 Coolify 读取的名称：
@@ -69,7 +87,7 @@ services:
 
 生成、引用和硬编码 Compose 值的详细说明见 [Service 环境变量](/services/configuration/environment-variables)。
 
-缺少 MySQL 或 MariaDB 数据库名变量时，任务可能在 Coolify 生成正常执行记录之前就中止。如果 **Back up now** 没有产生任何执行记录，请确认数据库正在运行，并对照表格复查变量。
+当 Coolify 找不到要备份的 MySQL 或 MariaDB 数据库时，该次执行会以 `No database to back up` 失败，并且 Coolify 会发送 **Backup failure**（备份失败）通知。请设置数据库名变量，或在计划中选择 **All databases** 或 **Databases to back up**。如果 **Back up now** 没有产生任何执行记录，请确认数据库正在运行。
 
 ## 设置备份范围
 
@@ -106,34 +124,50 @@ Coolify 接受标准的五段式 cron 表达式，也接受以下命名计划：
 | `monthly` | `0 0 1 * *` |
 | `yearly` | `0 0 1 1 *` |
 
-当数据库导出需要更长时间时，把 **Timeout**（超时时间）设置为不低于 `60` 秒。该超时作用于备份任务；未设置时任务内默认为 `3600` 秒。
+当数据库导出需要更长时间时，把 **Timeout**（超时时间）设置为不低于 `60` 秒。该超时是整次备份运行的最长执行时间，包括该计划中所有数据库的导出与 S3 上传。未设置时任务内默认为 `3600` 秒。超出该时限的运行会以一个指明超时的错误失败，例如 `The backup timeout of 3600 seconds has passed.`
 
 ## 将备份保存在本地
 
-Coolify 把本地数据库备份写在部署服务器的 `/data/coolify/backups` 之下。具体子目录包含团队、数据库和执行名称等信息；请用 **Executions**（执行记录）页查看结果，不要依赖手工拼出的路径。
+Coolify 把本地数据库备份写在部署服务器的 `/data/coolify/backups` 之下。具体子目录包含团队、数据库和执行名称等信息；请在 **Executions** 中打开对应执行并复制其 **Backup path**（备份路径），不要依赖手工拼出的路径。
 
 本地保留策略可能在上次执行完成后清理掉成功的备份文件。在 **Retention**（保留策略）中，把以下任意一项设为 `0` 即表示不限制：
 
-- **Backups to keep**（保留备份数）
-- **Days to keep**（保留天数）
-- **Maximum storage (GB)**（最大存储空间，GB）
+| 设置 | 适用范围 |
+| :--- | :--- |
+| **Backups to keep**（保留备份数） | 计划中的每个数据库。Coolify 会为每个数据库保留这么多的最近备份。 |
+| **Days to keep**（保留天数） | 计划中的每个数据库。Coolify 会删除早于这个天数的备份，天数从同一数据库的最新备份起算。 |
+| **Maximum storage (GB)**（最大存储空间，GB） | 计划中的所有数据库合计。总大小超过限制时，Coolify 会删除最旧的备份，但始终保留每个数据库的最新一份备份。 |
 
-这几项限制彼此独立。任一配置的限制达到阈值时，Coolify 就会删除备份，并优先保留最近的备份。
+这几项限制彼此独立。任一配置的限制达到阈值时，Coolify 就会删除备份，并优先保留最近的备份。计划不再备份的数据库，其备份会计入整个计划的额度，因此会随着新备份的到来而过期。
+
+如果 Coolify 无法删除某个已过期的本地文件（例如服务器不可达），该备份会保留在 **Executions** 中，下一轮保留策略运行时会再次尝试。
 
 ## 将备份上传到 S3
 
-1. 在 [S3 存储](/core/s3-storage/overview)下配置并验证一个 S3 兼容存储。
+1. 在 [S3 存储](/core/s3-storage/overview)下配置并验证一个 S3 兼容存储，或一个 [SFTP、FTPS 或 WebDAV 存储](/core/s3-storage/sftp-ftps-webdav)。
 2. 打开数据库计划，进入 **S3 storage**（S3 存储）。
-3. 选择已验证的 **S3 storage**，选择 **Enable S3**（启用 S3），然后选择 **Save changes**。
+3. 在 **S3 storages** 中选择一个或多个目标，选择 **Enable S3**（启用 S3），然后选择 **Save changes**。
 4. 可选：把 **Local copy**（本地副本）设为 **Delete after S3 upload**（S3 上传后删除）。
 
-本地导出成功后，Coolify 会把本地备份文件上传到所选的 S3 存储。上传失败时本地备份通常仍然可用，执行记录会报告 S3 警告。
+**S3 storages** 列表也会显示团队的 SFTP、FTPS 和 WebDAV 存储。上传、保留策略、下载和恢复对每种存储类型都同等适用。
 
-**Local copy > Delete after S3 upload** 会在 S3 上传成功后删除本地文件，但不会删除 S3 上的副本。S3 保留策略要在 **S3 backups**（S3 备份）下单独设置，同样使用 **Backups to keep**、**Days to keep** 和 **Maximum storage (GB)**，`0` 表示不限制。本地与 S3 的保留规则互不影响。
+访问权限仅限于部分项目或资源的成员无法向备份计划添加新存储；这需要对整个团队的写入权限，通过 API 操作时同样如此。
+
+本地导出成功后，Coolify 会把本地备份文件上传到每个选定的 S3 存储。该次执行会显示每个目标及其上传结果。**S3 warning**（S3 警告）表示至少有一次上传失败；其他目标可能仍保存着可用的副本。
+
+**Local copy > Delete after S3 upload** 只有在所有选定的 S3 目标都成功获得副本后才会删除本地文件。任何一次上传失败时，Coolify 都会保留本地文件。它不会删除 S3 上的副本。S3 保留策略要单独设置；本地与 S3 的保留规则互不影响。S3 的各项限制与本地限制的运作方式相同，并按每个目标分别计算。
+
+<BackupStep state="upload-failed" />
+
+Coolify 如何重试 S3 上传、何时会把一次失败的上传视为成功，参见[上传失败](/core/s3-storage/overview#上传失败)。
+
+通过 API 时，使用 `s3_storage_uuids` 选择多个目标。单数形式的 `s3_storage_uuid` 仍然受支持；与列表一同发送时，它必须是列表中的一项，并会选择主目标。创建与更新行为参见 [API 参考](/api/overview)。
 
 ## 运行并验证备份
 
-在数据库运行期间打开一条计划并选择 **Back up now**。Coolify 会把备份任务加入队列，并在计划中显示执行情况。
+在数据库运行期间，在 **Schedules** 中某条计划的操作里选择 **Back up now**，或在计划对话框中选择它。Coolify 会把备份任务加入队列，并在 **Executions** 中显示这次运行。
+
+**Executions** 的 **Time** 列会显示一次运行何时结束、距现在多久，以及耗时多长。将鼠标悬停其上可查看开始和结束时间。选择某次运行可打开 **Backup execution**，其中包含状态、时间、大小、**Backup path** 和输出内容。
 
 打开执行记录，确认：
 
@@ -144,6 +178,36 @@ Coolify 把本地数据库备份写在部署服务器的 `/data/coolify/backups`
 - 未把 **Local copy** 设为 **Delete after S3 upload** 时，本地副本仍然存在
 
 S3 上传失败不一定意味着本地数据库导出失败。请阅读执行消息和通知，确认哪一份副本可用。
+
+## 下载备份副本
+
+在 **Executions** 中，对一次成功的备份选择 **Download backup**（下载备份）。本地文件可用时 Coolify 会使用本地文件；本地文件已不存在时，会重定向到一个短期链接来下载可用的 S3 副本。S3 下载链接会在 15 分钟后过期；链接过期后请重新发起下载。存放在 SFTP、FTPS 或 WebDAV 存储中的副本会通过 Coolify 下载。备份下载需要 Admin 或 Owner 角色。
+
+要验证 SFTP、FTPS 或 WebDAV 目标，请[测试一次真实上传并从远端副本恢复](/core/s3-storage/sftp-ftps-webdav#验证上传与恢复)。
+
+如果实例管理员配置了用 S3 进行文件下载，Coolify 可能会先把本地备份预备到该存储中。请等待预备完成，并允许浏览器打开下载。
+
+更改计划的存储目标会影响之后的上传。已有副本仍会记录在接收它们的各目标名下。
+
+## 删除备份与执行记录
+
+有权删除数据库的用户可以在 **Executions** 中移除备份：
+
+- 某一行上的 **Delete backup**（删除备份）会删除该备份的本地文件及其执行记录。当存在 S3 副本时，可选择 **Delete the selected backup permanently from every S3 storage**，把其副本也从每个 S3 目标中移除。
+- **Clean failed backups**（清理失败的备份）会移除失败执行的记录。
+- **Clean deleted entries**（清理已删除的条目）会移除本地文件已被删除的执行的记录。**Delete after S3 upload** 之后的纯 S3 备份也包括在内。远端文件仍留在存储中，但仪表盘无法再通过被移除的记录下载它们。
+
+通过 API，即使服务器不可达，也可以删除备份计划或某次执行。此时本地备份文件会留在服务器上。
+
+## 已删除数据库的备份
+
+删除数据库或包含数据库的 Service 时，删除对话框中有一个选项用于删除其数据库备份和存储备份。该选项默认关闭。
+
+选择该选项后，Coolify 会删除服务器上以及每个 S3 目标上的备份文件，并连同各条备份计划一起删除。
+
+不选择该选项时，备份文件会留在服务器的 `/data/coolify/backups/` 下和 S3 上。Coolify 会删除计划与执行历史，因此不再显示、清理或删除这些文件。不需要时请自行删除。
+
+通过 API 时，向删除端点发送 `delete_backups=true` 即可删除这些文件。该参数默认为 `false`。
 
 ## 相关指南
 
@@ -172,6 +236,10 @@ S3 上传失败不一定意味着本地数据库导出失败。请阅读执行�
 
 ## 调度与失败的执行
 
+自 Coolify v4.7.4 起，每日清理会移除超过 60 天的失败数据库备份执行记录。成功的备份文件遵循上文的本地与远端保留策略设置。
+
 到期的数据库备份每分钟派发一次，独立于其他类型的计划。排队任务丢失的计划备份会在 60 分钟后重新入队。数据库正在启动、重启或导入时会跳过备份；超出超时时间的备份会以超时错误失败。
+
+备份失败时，团队会在首次失败时收到通知，之后在持续失败期间每天至多收到一次通知。S3 上传持续失败的备份同样如此。失败后的首次成功运行会发送一条“恢复正常”通知。Coolify 绝不会自动停用备份计划，因此中断结束后它会自行重新开始。
 
 对多个数据库的备份，每个数据库都有各自的结果和完成时间。PostgreSQL、MySQL 和 MariaDB 的全库备份在导出命令失败时会直接失败，不会保留不完整的归档。依赖一组备份之前，请逐项核对每个结果。

@@ -8,17 +8,29 @@ description: 解决常见的 Coolify MCP 连接、身份验证、权限与资源
 <Accordions type="multiple">
 <Accordion title="MCP 端点返回 404">
 
-在**设置 > 高级 > API and MCP** 中，把 **MCP server** 设为 **Enabled（已启用）**，然后选择 **Save changes（保存更改）**。该设置被禁用时，实例端点会返回 `404`。
+这是自托管实例上最常见的问题。MCP 默认处于禁用状态。
+
+打开**设置 > 高级**。在 **API and MCP** 部分，把 **MCP server** 设为 **Enabled（已启用）**。Coolify 会立即保存该更改。该设置被禁用时，端点会返回 `404`。只有实例管理员才能看到此页面。
+
+**API access**（API 访问）设置并不控制 MCP。在 Coolify Cloud 上，MCP 始终处于启用状态。
 
 </Accordion>
 <Accordion title="MCP 端点返回 403">
 
-打开令牌所属团队的 **Team > General**。把 **MCP server** 设为 **Enabled for this team（对此团队启用）**，然后选择 **Save changes（保存更改）**。
+请查看响应中的消息：
+
+- `MCP server is disabled for this team.`：打开令牌所属团队的 **Team > General**。把 **MCP server** 设为 **Enabled for this team（对此团队启用）**，然后选择 **Save changes（保存更改）**。
+- `You are not allowed to access the API.`：客户端 IP 不在**设置 > 高级**中的 **Allowed IPs**（允许的 IP）列表内。请添加运行客户端的那台机器的 IP 地址。此检查仅适用于自托管实例。
 
 </Accordion>
 <Accordion title="客户端返回 401 或身份验证失败">
 
-确认 `Bearer` 之后跟的是完整令牌、令牌未过期且未被撤销，并且令牌属于某位团队成员。再确认客户端在每一次 MCP 请求上都带上了该请求头。
+确认 `Bearer` 之后跟的是完整令牌、令牌未过期、未暂停且未被撤销，并且令牌所有者仍是令牌所属团队的成员。再确认客户端在每一次 MCP 请求上都带上了该请求头。在这些情况下，Coolify 会返回 `401` 与 `Invalid token.`。
+
+</Accordion>
+<Accordion title="客户端报告错误 -32003：This API token has more access than you have in this team">
+
+令牌的权限超出了其所有者在令牌所属团队中的权限。例如，所有者的访问权限在令牌创建之后发生了变化。请撤销该令牌，并按你当前拥有的权限创建一个新令牌，或者请团队管理员或所有者授予你更多权限。
 
 </Accordion>
 <Accordion title="客户端无法连接">
@@ -28,7 +40,7 @@ description: 解决常见的 Coolify MCP 连接、身份验证、权限与资源
 </Accordion>
 <Accordion title="工具报告缺少权限">
 
-检查类操作用 `read`，受支持的敏感输出用 `read:sensitive`，部署或生命周期操作用 `deploy`。执行受限操作时，令牌所有者必须保有所需的团队角色。
+检查类操作用 `read`，受支持的敏感输出用 `read:sensitive`，部署或生命周期操作用 `deploy`，`create_*` 与 `manage_*` 工具用 `write`，删除操作用 `delete`。`write` 不包含 `delete`。MCP 会隐藏令牌无权使用的工具。被限定到选定项目、环境或资源的令牌也看不到团队级工具，例如服务器类工具。调用 `coolify_help` 即可查看该令牌可以使用的工具。
 
 </Accordion>
 <Accordion title="找不到某个资源">
@@ -39,6 +51,16 @@ MCP 只返回令牌所属团队拥有的资源。请为拥有该资源的团队�
 <Accordion title="日志不可用">
 
 `get_logs` 需要 `read:sensitive` 权限、一个正在运行的容器和一台可达的服务器。对于失败的部署，请先调用 `get_deployment`，仅在确有需要时才请求可选的日志摘要。
+
+</Accordion>
+<Accordion title="环境变量值缺失">
+
+`list_env_keys` 只用于获取键名。要获取值，请使用 `get_env_values` 并同时具备 `read` 与 `read:sensitive` 权限；令牌所有者必须是该团队的管理员或所有者。已锁定的值绝不会返回。
+
+</Accordion>
+<Accordion title="操作需要确认">
+
+请核对目标与该操作的影响，如果你确实要执行该变更，再允许客户端提交 `confirm=true` 重试。这适用于破坏性操作、部分会中断工作负载的操作，以及创建付费云服务器。
 
 </Accordion>
 </Accordions>

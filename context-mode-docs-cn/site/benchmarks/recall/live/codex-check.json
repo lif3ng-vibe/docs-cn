@@ -1,0 +1,21 @@
+{
+ "at": "2026-10-03T20:16:10.296Z",
+ "codex_runs": 2,
+ "gw": "the deployed gateway",
+ "model": "gpt-6-luna",
+ "ops": {
+  "error_statuses": [400],
+  "exits": {"ok": 600, "upstream-error": 1},
+  "requests": 601
+ },
+ "pass": false,
+ "rows": {
+  "n": 50,
+  "recall_keys": {}
+ },
+ "runs": [
+  {"banner": true, "completed": true, "execs": 2, "exit": 0, "failed": false, "rate_limited": false, "run": 1},
+  {"answer_has_marker": true, "banner_context_mode": true, "banner_recalled": false, "completed": true, "execs": 0, "exit": 0, "failed": false, "rate_limited": false, "run": 2}
+ ],
+ "tenant": "withheld (disposable test tenant)"
+}

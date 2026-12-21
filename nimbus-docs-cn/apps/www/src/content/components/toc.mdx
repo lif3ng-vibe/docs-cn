@@ -9,27 +9,42 @@ props:
 ---
 import Showcase from "@/components/showcase/Showcase.astro";
 import { TOC } from "@/components/ui/toc";
+import ComponentInstall from "@/components/showcase/ComponentInstall.astro";
+import ComponentProps from "@/components/showcase/ComponentProps.astro";
+
+## 安装
+
+<ComponentInstall slug="toc" />
+
 
 ## 预览
 
 <Showcase code={`<TOC
   headings={[
-    { depth: 2, text: "Getting started", slug: "getting-started" },
-    { depth: 2, text: "Configuration", slug: "configuration" },
-    { depth: 3, text: "Sidebar", slug: "sidebar" },
-    { depth: 3, text: "Search", slug: "search" },
-    { depth: 2, text: "Deployment", slug: "deployment" },
+    { depth: 2, text: "Installation", slug: "installation" },
+    { depth: 2, text: "Preview", slug: "preview" },
+    { depth: 3, text: "Nested headings", slug: "nested-headings" },
+    { depth: 2, text: "API reference", slug: "api-reference" },
   ]}
 />`}>
   <div class="w-full max-w-xs text-left">
     <TOC
       headings={[
-        { depth: 2, text: "快速开始", slug: "getting-started" },
-        { depth: 2, text: "配置", slug: "configuration" },
-        { depth: 3, text: "侧边栏", slug: "sidebar" },
-        { depth: 3, text: "搜索", slug: "search" },
-        { depth: 2, text: "部署", slug: "deployment" },
+        { depth: 2, text: "安装", slug: "installation" },
+        { depth: 2, text: "预览", slug: "preview" },
+        { depth: 3, text: "嵌套标题", slug: "nested-headings" },
+        { depth: 2, text: "API 参考", slug: "api-reference" },
       ]}
     />
   </div>
 </Showcase>
+
+### 嵌套标题
+
+三级标题缩进显示在其所属章节之下——预览里的"嵌套标题"就是这样。
+
+## API 参考
+
+组件接受的每一个 prop，全部来自同一处声明。
+
+<ComponentProps slug="toc" />

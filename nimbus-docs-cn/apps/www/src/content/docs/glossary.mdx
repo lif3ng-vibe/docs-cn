@@ -1,0 +1,81 @@
+---
+title: 术语表
+description: 这些文档使用的术语，按字母顺序排列。
+aiGenerated: true
+next: false
+sidebar:
+  order: 6
+  hidden: true
+---
+
+### 集合
+
+一类页面组成的集合，在 `src/content.config.ts` 中定义：docs、一份更新日志、一个旧版本，或一份 API 参考。每个集合有自己的文件夹、schema 与路由。
+
+### 组件
+
+页面界面的一个部件，例如标签页或卡片。起步组件随站点附带；其他组件从[注册表](#注册表)安装。参见[组件目录](/components)。
+
+### 内容来源
+
+`src/content` 之外、供集合读取页面的地方，例如另一个 git 仓库或一个 Notion 数据库。参见[来自其他来源的内容](/content-sources/git)。
+
+### 坐标（coordinate）
+
+API 页面的稳定名称，例如某个操作的 `operationId`。指向 API 页面的链接使用坐标，因此不随 URL 变动而失效。参见[引用 API 页面](/api-reference/citations)。
+
+### 特性
+
+一种注册表条目，会在多处改变你的站点，例如添加一份更新日志。`nimbus-docs add` 不复制文件，而是把[配方](#配方)交给你的编码智能体。
+
+### llms.txt
+
+位于 `/llms.txt` 的站点页面纯文本索引，面向 AI 工具。参见 [Markdown 与 llms.txt](/ai/publish-markdown)。
+
+### Markdown 版本
+
+Nimbus 随 HTML 一同发布的页面 Markdown 副本，位于 `<page>/index.md`。
+
+### nimbus.json
+
+随代码提交的记录，说明你的站点文件来自哪里、你安装过什么。参见 [`nimbus.json`](/project-structure#nimbusjson内容溯源记录)。
+
+### 局部片段（partial）
+
+在 `src/content/partials/` 中写一次、可在多个页面用 `<Render>` 引入的段落。参见[可复用片段](/writing/reusable-snippets)。
+
+### 预备页面（prepared page）
+
+API 页面的数据，构建期即从规范算好，因此按请求服务时不必再解析一遍规范。
+
+### 配方
+
+编码智能体遵循的一组 Markdown 指令，用你站点自己的风格为站点添加一个[特性](#特性)。也指[内容风格指南](/style-guide)中的各内容类型指南。
+
+### 注册表
+
+`nimbus-docs add` 从中安装内容的目录。其条目包括组件、库、特性与内容来源。参见[注册表](/registry)。
+
+### 按请求渲染
+
+在读者发出请求时于服务器上构建页面，而不是在构建期一次性生成。参见[选择构建或请求渲染](/reference/rendering)。
+
+### Sätteri
+
+Nimbus 使用的 Markdown 解析器。它很快，但也意味着传给 `mdx()` 的 remark 插件不生效；参见 [Markdown 与 MDX](/writing/markdown-and-mdx)。
+
+### 切片（slice）
+
+单独构建与部署的站点的一部分，例如某一个产品的指南。参见[部分构建](/publish/partial-builds)。
+
+### 起步模板
+
+脚手架写进新站点的那些文件：布局、组件、样式、路由与示例内容。从那以后它们就归你所有。参见[文件归属](/styling/how-customization-works)。
+
+### 模板标签（templates tag）
+
+Nimbus 仓库中形如 `templates-v0.7.0` 的标签，标记一次脚手架发布所对应的起步文件。`outdated --to <tag>` 把你的文件与指定发布版本比较。
+
+### 升级条目
+
+`nimbus-docs migrate` 在你升级到较新发布时列出的一步：要么必需，要么可选（供你日后采纳的改进）。参见[升级](/publish/upgrading)。

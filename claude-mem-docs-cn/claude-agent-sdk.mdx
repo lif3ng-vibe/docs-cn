@@ -1,0 +1,38 @@
+---
+title: Claude Agent SDK
+description: 从 Claude Agent SDK 应用中显式保存并召回项目记忆。
+icon: code
+---
+
+这个[可运行的 TypeScript 示例](https://github.com/thedotmack/claude-mem/blob/main/examples/claude-agent-sdk/memory.ts)把 Claude Agent SDK 连接到 Claude-Mem 现有的本地 MCP 服务器。它会显式保存一条合成的笔记，搜索其项目，查看匹配的时间线，并取回选定的观察记录（observation）。
+
+## 运行示例
+
+在一个已安装 Bun 与 npm 依赖的 Claude-Mem 源码检出中：
+
+```bash
+npm run build
+bun examples/claude-agent-sdk/memory.ts \
+  --project sdk-practice \
+  --server plugin/scripts/mcp-server.cjs
+```
+
+请使用你现有的、受支持的 Claude Agent SDK 认证。绝不要把密钥放进示例、提示词或命令参数中。这次运行会把合成笔记、工具结果与召回的记忆发送给你选定的 Claude 模型，并消耗该模型的额度。设置 `CLAUDE_MEM_EXAMPLE_MODEL` 可改用另一个受支持的模型。显式保存（explicit save）不需要后台观察器运行。
+
+所选项目由命令固定。权限回调会拒绝其他项目名与服务器-项目 ID，把所选项目加入基于 ID 的读取，并只授权保存、搜索、时间线与观察记录取回。它不授权原始工具历史读取、shell 命令或文件编辑。不会加载设置文件或其他 MCP 服务器。
+
+这是显式的记忆访问，不是自动捕获（automatic capture）。它不改动任何 IDE 配置，也不存储任何 SDK 会话（session）转录。已保存的记忆会一直保留，直到你通过 Claude-Mem 删除它。断开连接的方法是：停止该示例，并从你自己的应用中移除其 MCP 配置。
+
+## 验证与失败
+
+已在 macOS 上用 `@anthropic-ai/claude-agent-sdk` 0.3.322 验证。一个可重复运行的测试会用本地假模型跑真实的 SDK 与重新构建的 MCP 服务器，不需要账号，也不产生付费调用：
+
+```bash
+python3 tests/fixtures/claude-agent-sdk-smoke.py
+```
+
+该测试会保存并取回一条已知笔记，同时扣下另一个项目的记录——即使模型请求了两个 ID 也一样。它会在自己的隔离数据库中禁用自动捕获。假模型验证的是集成管线是否通畅，而不是真实模型的质量。Windows 与 Linux 未测试。
+
+缺少 MCP 包会在运行开始前就失败。工具错误或四工具工作流未完整执行会让示例以失败告终，而不是报告完成。运行失败时，请检查 worker、所选项目与 SDK 认证。
+
+在改造它时，请参阅官方的 [SDK MCP 指南](https://code.claude.com/docs/en/agent-sdk/mcp)与[权限指南](https://code.claude.com/docs/en/agent-sdk/permissions)。

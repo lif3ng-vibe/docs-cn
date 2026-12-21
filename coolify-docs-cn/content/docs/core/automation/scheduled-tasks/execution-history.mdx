@@ -7,12 +7,14 @@ description: 在 Coolify 中查看计划任务的状态、耗时、输出和可�
 
 Coolify 会在 **Recent executions** 下记录每一次计划执行和手动执行。借助这些记录，你可以确认命令是否执行完毕，并在失败时检查其输出。
 
+当同一任务持有锁时，到达 worker 的重叠执行会被丢弃，不会生成执行记录，包括通过 **Execute now** 启动的执行。**Skipped** 则属于会被记录的执行，例如 Coolify 找不到正在运行的目标容器时。
+
 ## 打开执行历史
 
 1. 打开应用或服务。
 2. 选择 **Scheduled Tasks**。
 3. 选择一个任务。
-4. 滚动到 **Recent executions**。
+4. 在任务弹窗中，选择 **Executions**，然后查看 **Recent executions**。
 
 Coolify 显示最近 20 条执行记录，按时间倒序排列。
 
@@ -22,9 +24,10 @@ Coolify 显示最近 20 条执行记录，按时间倒序排列。
 
 | <span className="inline-block min-w-28 whitespace-nowrap">状态</span> | 含义 | 处理方式 |
 | --- | --- | --- |
-| <span className="whitespace-nowrap"><strong>In Progress</strong></span> | 命令仍在运行。 | 在 Coolify 刷新记录期间保持任务页面打开。 |
+| <span className="whitespace-nowrap"><strong>In Progress</strong></span> | 命令仍在运行。 | 在 Coolify 刷新记录期间保持任务弹窗打开。 |
 | <span className="whitespace-nowrap"><strong>Success</strong></span> | 命令已退出且未报告错误。 | 打开输出，确认命令产生了预期结果。 |
 | <span className="whitespace-nowrap"><strong>Failed</strong></span> | 命令失败、超时，或无法在所选容器中运行。 | 打开输出，从第一条报错看起。 |
+| <span className="whitespace-nowrap"><strong>Skipped</strong></span> | 资源没有正在运行的容器，因此 Coolify 未运行该命令。被跳过的执行不会发送通知，也不计入失败。 | 如果任务应当运行，请启动相应的应用或服务。 |
 
 已完成的记录还会显示开始时间、结束时间和耗时。时间按运行资源的服务器所配置的时区显示。
 
@@ -57,7 +60,7 @@ Coolify 显示最近 20 条执行记录，按时间倒序排列。
 </Accordion>
 <Accordion title="执行因找不到有效容器而失败">
 
-确认资源正在运行，且 **Container name** 或 **Service name** 与目标组件一致。保存任务后，再点击 **Execute Now**。
+确认资源正在运行，且 **Container name** 或 **Service name** 与目标组件一致。保存任务后，再选择 **Execute now**。
 
 </Accordion>
 </Accordions>

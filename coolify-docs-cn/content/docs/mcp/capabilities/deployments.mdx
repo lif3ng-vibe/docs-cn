@@ -1,6 +1,6 @@
 ---
 title: 部署
-description: 使用 Coolify MCP 查看、排队、控制与取消部署。
+description: 使用 Coolify MCP 查看、排队、控制、取消与回滚部署。
 ---
 
 # 部署
@@ -9,10 +9,22 @@ description: 使用 Coolify MCP 查看、排队、控制与取消部署。
 | :--- | :--- | :--- |
 | `list_deployments` | `read` | 列出排队中、进行中的部署，或某个应用的部署历史。 |
 | `get_deployment` | `read` | 查看单个部署；不返回构建日志。 |
-| `deploy` | `deploy` | 按 UUID 将一个应用部署加入队列。支持强制重新构建和预览 ID。 |
+| `deploy` | `deploy` | 按 `uuid` 将部署加入队列，或通过 `tag` 部署带有该标签的所有资源。二者提供其一即可。`tag` 部署需要 `confirm=true`。支持 `force` 重新构建、预览 ID 和 `cancel_previous`。 |
 | `cancel_deployment` | `deploy` | 取消排队中或进行中的部署。 |
-| `control` | `deploy` | 启动、停止或重启应用、数据库或服务。`stop` 需要 `confirm=true`。 |
+| `control` | `deploy` | 启动、停止或重启应用、数据库、服务，或服务内的单个应用或数据库（`service_uuid` 搭配 `uuid`）。`stop` 需要 `confirm=true`。 |
+| `list_rollback_images` | `read` | 列出应用可回滚到的镜像。 |
+| `rollback_application` | `deploy` | 将应用回滚到较早的镜像。需要 `confirm=true`。 |
 
 在授予 `deploy` 权限之前，请先阅读[安全](/mcp/security)。
 
-预览的 pull request ID 必须是不大于 `2147483647` 的正整数，无效的 ID 会触发校验错误。相关 API 工作流参见[预览部署](/applications/deployments/preview-deployments#通过-api-管理预览)。
+`cancel_previous` 会取消同一应用、pull request 和服务器上较早的 webhook、API 和 MCP 部署：
+
+| 取值 | 效果 |
+| :--- | :--- |
+| `none` | 不取消任何部署。这是默认值。 |
+| `queued` | 取消排队中的部署。 |
+| `building` | 取消排队中的部署和仍在构建中的部署。 |
+
+已经开始替换容器的部署一定会执行完毕。手动部署、重启和回滚部署永远不会被取消。
+
+预览的 pull request ID 必须是 `0` 到 `2147483647` 之间的整数，`0` 表示无预览。无效的 ID 会触发校验错误。相关 API 工作流参见[预览部署](/applications/deployments/preview-deployments#通过-api-管理预览)。

@@ -10,11 +10,11 @@ order: 6
 
 **生成的视觉稿**
 
-[![Neo Mirai 视觉稿：插画感未来城市上方的细腻字标，随后是一个不对称的议程区块。](/docs-cn/impeccable/assets/openai_image_2_hifi.jpg))](/docs-cn/impeccable/assets/openai_image_2_hifi.jpg))
+[![Neo Mirai 视觉稿：插画感未来城市上方的细腻字标，随后是一个不对称的议程区块。](/docs-cn/impeccable/assets/openai_image_2_hifi.jpg)](/docs-cn/impeccable/assets/openai_image_2_hifi.jpg)
 
 **实现的页面**
 
-[![Neo Mirai 实现：城市构图保留了下来，但字标更重、更棱角分明，插画不同，区块比例也有变化。](/docs-cn/impeccable/assets/cases/neo-mirai/live-page.png))](/docs-cn/impeccable/assets/cases/neo-mirai/live-page.png))
+[![Neo Mirai 实现：城市构图保留了下来，但字标更重、更棱角分明，插画不同，区块比例也有变化。](/docs-cn/impeccable/assets/cases/neo-mirai/live-page.png)](/docs-cn/impeccable/assets/cases/neo-mirai/live-page.png)
 
 **同一个设计，从图像转译成代码。** 虚构的 Neo Mirai 大会保住了整体构图，但字体、插画和比例都变了。点开任一张图可看整页，或[浏览案例](/docs-cn/impeccable/cases/neo-mirai))。
 

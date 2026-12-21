@@ -1,0 +1,124 @@
+---
+title: 1.0 新特性
+description: 自定义函数与动作、无需包装器的动作、library.extend，以及消息格式。
+---
+
+OpenUI Lang 1.0 为组件库提供了成长方式（自定义函数、自定义动作、`library.extend`），并引入了用于存储响应的消息格式。动作的写法也更简洁了。
+
+## 自定义函数
+
+组件库可以用 `defineFunction` 添加自己的 `@` 函数。模型像调用内置函数一样调用它们，由客户端来执行。
+
+```ts
+const percent = defineFunction({
+  name: "Percent",
+  description: "Formats part / total as a percentage",
+  params: z.object({ part: z.number(), total: z.number().default(100) }),
+  returns: z.string(),
+  fn: ({ part, total }) => `${((part / total) * 100).toFixed(1)}%`,
+});
+
+const library = createLibrary({ root: "Card", components, functions: [percent] });
+```
+
+```text
+share = TextContent("Share: " + @Percent(done, total))
+```
+
+参数会像组件 props 一样被校验，调用失败时求值结果为 `null`，而不会弄垮页面。内置函数现在也以同样的方式定义，因此它们的提示词行带有类型，例如 `@Sum(numbers: number[]) → number`。参见[函数](/docs/openui-lang/functions#自定义函数)。
+
+## 自定义动作
+
+组件库可以用 `defineAction` 添加自己的动作。模型可以像使用 `@OpenUrl` 那样使用它们，你的 `onAction` 处理器会收到带类型的 `params`。
+
+```text
+copyBtn = Button("Copy", @CopyToClipboard(order.id))
+```
+
+```tsx
+<Renderer
+  library={library}
+  response={response}
+  onAction={(event) => {
+    if (event.type === "CopyToClipboard") void navigator.clipboard.writeText(event.params.text);
+  }}
+/>
+```
+
+`AgentInterface` 也接受 `onAction` prop，用途相同。参见[动作](/docs/openui-lang/actions#自定义动作)。
+
+## 单个动作无需包装器
+
+单个动作不再需要 `Action([...])`：
+
+```text
+askBtn = Button("Tell me more", @ToAssistant("Tell me more about this order"))
+saveBtn = Button("Save", Action([@Run(save), @Run(orders), @Reset($note)]))
+```
+
+多个动作仍然要放进 `Action([...])`。提示词会同时讲解这两种写法。参见[动作](/docs/openui-lang/actions)。
+
+## `@ToAssistant` 的上下文
+
+`@ToAssistant` 的第二个参数可以是任意值，宿主应用会在 `event.params.context` 中原样收到它：
+
+```text
+approveBtn = Button("Approve", @ToAssistant("Approve this order", {orderId: 42}))
+```
+
+## 动作 prop
+
+- `action()` 返回动作 prop 的 schema：`action: action().optional()`。它取代了 `tagSchemaId(z.any(), "ActionExpression")`。
+- 在 JSON Schema 中，动作 prop 表现为 `{"$ref": "#/$defs/ActionExpression"}`，与组件插槽类似。
+- prop 可以声明它接受哪些动作，例如 `z.union([copyToClipboard.ref, steps.OpenUrl.ref])`，在提示词中打印为 `@CopyToClipboard | @OpenUrl`。这只影响提示词与 JSON Schema 的生成，运行时尚不强制校验。
+
+参见[动作](/docs/openui-lang/actions#组件中的动作-prop)。
+
+## `library.extend`
+
+从现有组件库派生出一个新库。可以添加、覆盖或移除组件，并添加函数与动作：
+
+```ts
+const shopLibrary = openuiChatLibrary.extend({
+  components: {
+    add: [{ component: ProductCard, slots: ["Card"] }],
+    override: [CodeBlock],
+    remove: ["RadarChart"],
+  },
+  functions: { add: [formatCurrency] },
+  actions: { add: [addToCart] },
+});
+```
+
+派生出的库没有 `id`。请在模块作用域创建一次即可。参见[扩展组件库](/docs/openui-lang/defining-components#扩展组件库)。
+
+## 入口规则
+
+入口是名为 `root` 的语句。如果没有，则使用第一条调用组件库根组件的语句，并给出 `no-root` 警告。参见[入口语句](/docs/openui-lang/specification#入口语句)。
+
+在服务端，把根组件名传给解析器，该回退逻辑才能生效：
+
+```ts
+const parser = createParser(library.toJSONSchema(), library.root);
+```
+
+`createStreamingParser` 接受相同的第二个参数。不传的话，没有 `root` 语句的程序会报告 `no-root`，且不渲染任何内容。
+
+## 消息格式
+
+`buildMessage` 和 `parseMessage` 读写以 `]]>openui:` 标记行包裹的响应，并可携带可选上下文（例如表单值）。`Renderer` 可以把存储的消息作为 `response` 接受。
+
+```text
+]]>openui:content
+root = Card([title])
+title = TextContent("Order 42")
+]]>openui:context
+{"formState":{"note":"rush"}}
+]]>openui:end
+```
+
+参见[消息协议](/docs/openui-lang/message-protocol)。
+
+## Vue、Svelte 与 Angular
+
+`@openuidev/vue-lang`、`@openuidev/svelte-lang` 和 `@openuidev/angular-lang` 仍停留在 0.4 版本。使用它们时，请把 `@openuidev/lang-core` 保持为 `^0.4`。1.0 的语言特性（无需包装器的动作、自定义函数、自定义动作）目前需要 React 渲染器。

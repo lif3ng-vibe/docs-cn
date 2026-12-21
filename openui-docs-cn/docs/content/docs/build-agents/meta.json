@@ -1,0 +1,20 @@
+{
+  "title": "构建智能体",
+  "root": true,
+  "pages": [
+    "index",
+    "how-it-works",
+    "---后端---",
+    "ui-generation",
+    "tools",
+    "conversation-history",
+    "frameworks",
+    "---聊天界面---",
+    "chat-ui",
+    "assistant-ui",
+    "copilotkit",
+    "custom-chat-ui",
+    "---生产环境---",
+    "[Production overview](/docs/production)"
+  ]
+}

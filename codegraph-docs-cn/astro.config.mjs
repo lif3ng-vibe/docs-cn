@@ -78,6 +78,7 @@ export default defineConfig({
 						{ label: '索引一个项目', slug: 'guides/indexing' },
 						{ label: '框架路由', slug: 'guides/framework-routes' },
 						{ label: 'CI 中的受影响测试', slug: 'guides/affected-tests' },
+					{ label: '在浏览器里查看你的图谱', slug: 'guides/viewer' },
 					],
 				},
 				{

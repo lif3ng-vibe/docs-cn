@@ -17,7 +17,7 @@ Coolify 内置的 New Relic 日志转发会把已开启转发的资源日志发�
 
 <CoolCallout icon={ArrowsRight} title="简要版本">
 
-复制一个采集许可密钥（ingest license key），选择你的 New Relic 区域对应的 Log API 端点，把这两个值保存到服务器的**日志转发（Log Drains）**页面，然后按照[为资源启用日志转发](/core/observability/log-drains/overview#为资源启用日志转发)中的说明配置**日志转发（Log drain）**，并重启每一个需要转发的资源。
+复制一个采集许可密钥（ingest license key），选择你的 New Relic 区域对应的 Log API 端点，把这两个值保存到服务器的**日志转发**（Log Drains）页面，然后按照[为资源启用日志转发](/core/observability/log-drains/overview#为资源启用日志转发)中的说明配置**日志转发（Log drain）**，并重启每一个需要转发的资源。
 
 </CoolCallout>
 
@@ -46,7 +46,7 @@ Coolify 内置的 New Relic 日志转发会把已开启转发的资源日志发�
   ]}
 />
 
-创建或复制一个 New Relic [ingest license key](https://docs.newrelic.com/docs/apis/intro-apis/new-relic-api-keys/#ingest-license-key)。**License key（许可密钥）**字段接受字母、数字、下划线、连字符和句点。
+创建或复制一个 New Relic [ingest license key](https://docs.newrelic.com/docs/apis/intro-apis/new-relic-api-keys/#ingest-license-key)。**License key**（许可密钥）字段接受字母、数字、下划线、连字符和句点。
 
 ---
 
@@ -77,7 +77,7 @@ Coolify 内置的 New Relic 日志转发会把已开启转发的资源日志发�
 />
 </CoolCompare>
 
-Coolify 要求 **Endpoint（端点）**必须是有效 URL。
+Coolify 要求 **Endpoint**（端点）必须是有效 URL。
 
 ---
 
@@ -156,7 +156,7 @@ Coolify 只检查必填字段的格式并启动 Fluent Bit。它不会验证许�
 COOLIFY_APP_NAME=worker
 ```
 
-内置过滤器会排除消息中包含 `127.0.0.1` 的日志记录，因此本地健康检查请求可能不会出现在 New Relic 中。
+内置过滤器会排除消息以 `127.0.0.1` 开头（后跟一个空格）的日志记录，例如本地健康检查请求的访问日志行。这些请求不会出现在 New Relic 中。其他提及 `127.0.0.1` 的行仍会正常转发。
 
 ---
 
@@ -182,7 +182,7 @@ COOLIFY_APP_NAME=worker
 
 ## 排查日志缺失
 
-1. 确认 New Relic 是已启用的服务器级转发，且资源的**日志转发（Log drain）**设置已打开。
+1. 确认 New Relic 是已启用的服务器级转发，且资源的**日志转发**（Log drain）设置已打开。
 2. 确认你在启用该设置之后重启或重新部署过资源。
 3. 确认密钥是与端点同一 New Relic 账户、同一区域的 ingest license key。
 4. 确认服务器能在 `443` 端口访问所选端点。

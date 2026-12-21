@@ -1,6 +1,10 @@
 ---
-title: "常见问题"
+title: "本地常见问题"
+sidebarTitle: "本地常见问题"
+description: "关于在本地安装、配置与运行 Ollama 的常见问题。"
 ---
+
+关于账户、API 密钥、隐私与云端模型的问题，请参阅[云端常见问题](/cloud/faq)。
 
 ## 如何升级 Ollama？
 
@@ -11,6 +15,27 @@ macOS 和 Windows 上的 Ollama 会自动下载更新。点击任务栏或菜单
 ```shell
 curl -fsSL https://ollama.com/install.sh | sh
 ```
+
+## 如何安装预发布版本？
+
+使用 preview 渠道安装最新的预发布版本。如果没有可用的预发布版本，则会安装最新的稳定版本。
+
+在 macOS 或 Linux 上：
+
+```shell
+curl -fsSL 'https://ollama.com/install.sh?channel=preview' | OLLAMA_CHANNEL=preview sh
+```
+
+在 Windows 上，在 PowerShell 中运行：
+
+```powershell
+$env:OLLAMA_CHANNEL = "preview"; irm "https://ollama.com/install.ps1?channel=preview" | iex
+```
+
+你也可以直接下载安装器：
+
+- [macOS](https://ollama.com/download/Ollama.dmg?channel=preview)
+- [Windows](https://ollama.com/download/OllamaSetup.exe?channel=preview)
 
 ## 如何查看日志？
 
@@ -184,7 +209,7 @@ OLLAMA_NO_CLOUD=1
 
 Ollama 默认绑定 127.0.0.1 的 11434 端口。可以使用 `OLLAMA_HOST` 环境变量更改绑定地址。
 
-如何在你使用的平台上设置环境变量，请参阅[上文](#如何配置-ollama-服务器)章节。
+如何在你使用的平台上设置环境变量，请参阅[上文](#如何配置-ollama-服务器？)章节。
 
 ## 如何搭配代理服务器使用 Ollama？
 
@@ -228,7 +253,7 @@ Ollama 默认允许来自 `127.0.0.1` 和 `0.0.0.0` 的跨域请求。可以使�
 OLLAMA_ORIGINS=chrome-extension://*,moz-extension://*,safari-web-extension://* ollama serve
 ```
 
-如何在你使用的平台上设置环境变量，请参阅[上文](#如何配置-ollama-服务器)章节。
+如何在你使用的平台上设置环境变量，请参阅[上文](#如何配置-ollama-服务器？)章节。
 
 ## 模型存储在哪里？
 
@@ -244,7 +269,7 @@ OLLAMA_ORIGINS=chrome-extension://*,moz-extension://*,safari-web-extension://* o
   在 Linux 上使用标准安装器时，`ollama` 用户需要对指定目录有读写权限。要把目录分配给 `ollama` 用户，请运行 `sudo chown -R ollama:ollama <directory>`。
 </Note>
 
-如何在你使用的平台上设置环境变量，请参阅[上文](#如何配置-ollama-服务器)章节。
+如何在你使用的平台上设置环境变量，请参阅[上文](#如何配置-ollama-服务器？)章节。
 
 ## 如何在 Visual Studio Code 中使用 Ollama？
 
@@ -313,13 +338,35 @@ curl http://localhost:11434/api/generate -d '{"model": "llama3.2", "keep_alive":
 curl http://localhost:11434/api/generate -d '{"model": "llama3.2", "keep_alive": 0}'
 ```
 
-另外，你可以在启动 Ollama 服务器时设置 `OLLAMA_KEEP_ALIVE` 环境变量，来更改所有模型的内存保留时长。`OLLAMA_KEEP_ALIVE` 使用的参数类型与上述 `keep_alive` 参数相同。要正确设置该环境变量，请参阅[如何配置 Ollama 服务器](#如何配置-ollama-服务器)的说明。
+另外，你可以在启动 Ollama 服务器时设置 `OLLAMA_KEEP_ALIVE` 环境变量，来更改所有模型的内存保留时长。`OLLAMA_KEEP_ALIVE` 使用的参数类型与上述 `keep_alive` 参数相同。要正确设置该环境变量，请参阅[如何配置 Ollama 服务器](#如何配置-ollama-服务器？)的说明。
 
 `/api/generate` 和 `/api/chat` API 端点上的 `keep_alive` API 参数会覆盖 `OLLAMA_KEEP_ALIVE` 设置。
 
+## 如何控制 MLX 会话缓存？
+
+MLX 会缓存会话状态，让返回长对话时更快——包括切换模型或重启 Ollama 之后。Ollama 会自动管理缓存的内存与磁盘占用。
+
+使用 `OLLAMA_KV_CACHE_POLICY` 选择适合你系统的平衡点：
+
+- `balanced`（默认）：在内存占用与响应速度之间取得平衡。
+- `lean`：更早释放内存，供其他应用与模型使用。
+- `warm`：在内存中保留更多会话状态，让后续请求更快。
+
+在磁盘上，未使用的会话会在 24 小时后过期，缓存最多可占用文件系统总大小的 10%（在模型与构建之间共享）。可将 `OLLAMA_KV_CACHE_DISK_SIZE` 设为字节数、`20GiB` 这样的尺寸值，或 `10%` 这样的整数百分比；设为 `0` 可禁用磁盘缓存。Ollama 会移除较旧的检查点或跳过新写入，以保持文件系统至少 5% 的可用空间。如果运行器启动时配置的上限低于 1 GiB，磁盘分页将被禁用并给出警告。
+
+使用 `OLLAMA_KV_CACHE_DISK_TTL` 更改过期周期（例如 `12h`），用 `OLLAMA_KV_CACHE_DIR` 选择存储位置。清理会在 Ollama 运行期间定期进行。这些变量需在启动 Ollama 之前设置。
+
+设为 `OLLAMA_NOPRUNE=1` 可跳过启动时与后台的清理。打开模型缓存或保存新的会话状态仍会执行缓存上限与过期检查，并可能移除较旧的条目。
+
 ## 如何管理 Ollama 服务器可排队的最大请求数？
 
-如果发送到服务器的请求过多，服务器会返回 503 错误，表示已过载。可以通过设置 `OLLAMA_MAX_QUEUE` 来调整可排队的请求数量。
+如果发送到本地 Ollama 服务器的请求过多，它会返回 `503` 过载错误。可在启动服务器前设置 `OLLAMA_MAX_QUEUE` 来更改可排队请求的最大数量：
+
+```shell
+OLLAMA_MAX_QUEUE=1024 ollama serve
+```
+
+针对不同操作系统设置环境变量的具体方法，参见[如何配置 Ollama 服务器？](#如何配置-ollama-服务器？)。
 
 ## Ollama 如何处理并发请求？
 
@@ -332,7 +379,7 @@ Ollama 支持两个层级的并发处理。如果你的系统有足够的可用�
 在大多数平台上，可以用以下服务器设置来调整 Ollama 处理并发请求的方式：
 
 - `OLLAMA_MAX_LOADED_MODELS` - 在可用内存放得下的前提下，可并发加载的最大模型数。默认为 3 \* GPU 数量，CPU 推理默认为 3。
-- `OLLAMA_NUM_PARALLEL` - 每个模型同一时间处理的最大并行请求数，默认 1。所需内存将按 `OLLAMA_NUM_PARALLEL` * `OLLAMA_CONTEXT_LENGTH` 扩展。
+- `OLLAMA_NUM_PARALLEL` - 每个模型同一时间处理的最大并行请求数。未设置或为 0 时，Metal 上的 MLX 会根据可用内存与模型的缓存需求选择一个保守默认值；其他后端默认为 1。设置显式值可覆盖该选择。并行请求越多，需要的内存越多。
 - `OLLAMA_MAX_QUEUE` - Ollama 忙碌时在拒绝更多请求前可排队的最大请求数。默认为 512
 
 注意：由于 ROCm v5.7 在可用显存上报方面的限制，配备 Radeon GPU 的 Windows 目前默认最多加载 1 个模型。待 ROCm v6.2 可用后，Windows Radeon 将遵循上述默认值。你可以在 Windows 的 Radeon 上启用并发模型加载，但请确保加载的模型数量不超过 GPU 显存的容纳能力。

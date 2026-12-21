@@ -7,6 +7,8 @@ description: 使用 Amazon S3、Cloudflare R2、Neon Object Storage、Supabase S
 
 Coolify 连接 S3 兼容存储来存放备份文件。你先在存储提供商处创建存储桶，然后把它作为 S3 存储添加到 Coolify。
 
+Coolify 也可以把备份存放到 SFTP、FTPS 或 WebDAV 服务器上。参见 [SFTP、FTPS 与 WebDAV 存储](/core/s3-storage/sftp-ftps-webdav)。
+
 ## 添加 S3 存储之前的准备
 
 先在提供商处创建存储桶，并收集以下连接信息：
@@ -54,12 +56,32 @@ Coolify 还支持以下 S3 兼容存储提供商：
 
 准备好存储桶和凭证之后：
 
-1. 在 Coolify 侧边栏打开 **S3 Storage**。
+1. 在 Coolify 侧边栏打开 **Storage**。
 2. 选择 **New storage**。
-3. 填写 **Name**、可选的 **Description**、**Bucket**、**Region**、**Access Key** 和 **Secret Key**。端点需拆分为 **Protocol**、**Host**、可选的 **Port** 和可选的 **Path**。存储桶名称与端点分开填写。
-4. 选择 **Validate Connection & Continue**。
+3. **Type** 保持为 **S3**。
+4. 填写 **Name**、可选的 **Description**、**Bucket**、**Region**、**Access Key** 和 **Secret Key**。端点需拆分为 **Protocol**、**Host**、可选的 **Port** 和可选的 **Path**。存储桶名称与端点分开填写。
+5. 仅当端点使用自签名或私有 CA 证书时，才开启 **Skip TLS certificate verification**。参见[自签名证书](#自签名证书)。
+6. 选择 **Validate Connection & Continue**。
 
-验证通过后，Coolify 会打开该存储的详情页面。此后配置备份时即可选择这个 S3 存储。
+验证通过后，Coolify 会打开该存储的详情页面。此后配置备份时即可选择这个 S3 存储。数据库和卷备份计划可以选择多个目标；Coolify 会把每份备份上传到每个选中的目标，并分别跟踪每一份副本。
+
+## 上传失败
+
+当数据库或存储备份上传到 S3 存储失败时，Coolify 会再重试最多两次，分别在 10 秒和 30 秒后。超时不会重试，因为再次尝试可能会超过备份的超时限制。
+
+一次尝试失败后，Coolify 会检查存储桶。如果对象已存在且大小与本地文件一致，该次上传即视为成功，不会再上传。例如，上传已完成之后提供商仍报错，就会出现这种情况。端点带有 **Path** 的存储（例如 Supabase Storage）不适用此检查。
+
+AWS 上启用了 Object Lock 的存储桶要求每次上传都带有 Content-MD5 校验和。当存储桶因缺少校验和而拒绝上传时，Coolify 会附带 Content-MD5 重新上传备份。即使访问密钥无权读取存储桶的锁定配置，这一机制也能正常工作。
+
+## 自签名证书
+
+端点使用自签名或私有 CA 证书时，请开启 **Skip TLS certificate verification**。开启后，Coolify 在连接测试、备份、恢复以及删除旧备份时都会接受任意证书。
+
+<Callout type="warning" title="网络上的攻击者可以读取或篡改你的备份">
+开启此设置后，Coolify 不会校验端点的证书。仅在端点无法使用受信任证书时才开启。
+</Callout>
+
+该设置不影响浏览器。备份下载会打开指向该存储的链接，因此浏览器仍须信任该证书。通过 API 时，请在 S3 存储上设置 `skip_tls_verification`。
 
 ## 恢复不可用的存储
 

@@ -1,0 +1,111 @@
+---
+// Starlight SiteTitle 覆盖：站标（>_; 最佳实践 / claude-code-best-practice）
+// + 「字体：标准/手写」切换按钮（设计方向 M 的手写点缀开关，默认标准可读字体）。
+const { siteTitle } = Astro.locals.starlightRoute;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<div class="ccbp-titlebar">
+	<a href={`${base}/`} class="ccbp-logo" translate="no">
+		<span class="mark">&gt;_</span>
+		<span class="cn">最佳实践</span>
+		<span class="en">{siteTitle === 'Claude Code 最佳实践' ? 'claude-code-best-practice' : siteTitle}</span>
+	</a>
+	<button id="ccbp-font-toggle" type="button" class="ccbp-font-btn" title="手写体点缀开关：默认标准字体保证可读性">
+		字体：标准
+	</button>
+</div>
+
+<script is:inline>
+	(() => {
+		const KEY = 'ccbp-font';
+		const root = document.documentElement;
+		const btn = document.getElementById('ccbp-font-toggle');
+		if (!btn) return;
+		const set = (v) => {
+			root.dataset.font = v;
+			btn.textContent = v === 'hand' ? '字体：手写' : '字体：标准';
+		};
+		set(localStorage.getItem(KEY) || 'std');
+		btn.addEventListener('click', () => {
+			const v = root.dataset.font === 'hand' ? 'std' : 'hand';
+			try {
+				localStorage.setItem(KEY, v);
+			} catch {
+				/* 隐私模式忽略 */
+			}
+			set(v);
+		});
+	})();
+</script>
+
+<style>
+	.ccbp-titlebar {
+		display: flex;
+		align-items: center;
+		gap: 0.9rem;
+	}
+	.ccbp-logo {
+		display: flex;
+		align-items: baseline;
+		gap: 0.55rem;
+		text-decoration: none;
+		color: var(--ccbp-ink);
+		white-space: nowrap;
+	}
+	.ccbp-logo .mark {
+		align-self: center;
+		flex: none;
+		width: 2rem;
+		height: 2rem;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		border: 2px solid var(--ccbp-pen);
+		border-radius: 10px 4px 12px 5px / 5px 11px 4px 12px;
+		font-family: var(--sl-font-mono);
+		font-size: 0.8rem;
+		font-weight: 700;
+		color: var(--ccbp-pen);
+		transform: rotate(-2deg);
+		background: rgba(255, 255, 255, 0.4);
+	}
+	html[data-theme='dark'] .ccbp-logo .mark {
+		background: rgba(255, 255, 255, 0.06);
+	}
+	.ccbp-logo .cn {
+		font-weight: 700;
+		font-size: 1.18rem;
+		line-height: 1;
+		color: var(--ccbp-pen);
+		letter-spacing: 0.02em;
+	}
+	.ccbp-logo:hover .cn {
+		color: var(--ccbp-red);
+	}
+	.ccbp-logo .en {
+		font-size: 0.72rem;
+		color: var(--ccbp-ink-soft);
+		letter-spacing: 0.01em;
+	}
+	.ccbp-font-btn {
+		flex: none;
+		font-family: var(--sl-font);
+		font-size: 0.78rem;
+		line-height: 1;
+		padding: 0.32rem 0.6rem;
+		color: var(--ccbp-ink);
+		background: rgba(255, 255, 255, 0.35);
+		border: 1.8px solid var(--ccbp-ink);
+		border-radius: var(--ccbp-r-chip, 12px 4px 14px 5px / 5px 13px 4px 12px);
+		transform: rotate(1.2deg);
+		cursor: pointer;
+	}
+	html[data-theme='dark'] .ccbp-font-btn {
+		background: rgba(255, 255, 255, 0.05);
+	}
+	.ccbp-font-btn:hover {
+		color: var(--ccbp-red);
+		border-color: var(--ccbp-red);
+	}
+</style>

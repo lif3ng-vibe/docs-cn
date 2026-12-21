@@ -1,0 +1,59 @@
+---
+title: "集成概览"
+description: "为智能体连接可观测性、云、数据与消息传递工具。"
+---
+
+OpenSRE 通过查询你的团队已经在使用的工具来回答生产环境的问题。连接集成（integration）后，OpenSRE 即可拉取日志与指标、查看最近的部署，并把结论送达你的渠道。
+
+目前支持 60+ 个集成。连接你的技术栈，让 OpenSRE 能够拉取日志、查看最近的部署，并把结论送到团队日常协作的地方。
+
+## 两种配置途径
+
+| 途径 | 最适合 | 配置方式 |
+| --- | --- | --- |
+| 本地 CLI | 在你的笔记本或服务器上自托管的 `opensre` | `opensre integrations setup`，外加环境变量 |
+| 托管（OpenSRE Cloud） | 跨用户共享的组织级连接器 | 在 [app.opensre.com](https://app.opensre.com) → Integrations（集成）处连接 |
+
+两种途径各自独立可用。当你已登录且同一服务在两处都完成连接时，以 OpenSRE 应用的连接为准。
+
+## 本地 CLI
+
+```bash
+opensre integrations setup
+```
+
+你也可以设置环境变量；OpenSRE 会在下一次运行时读取它们。各集成所需的变量见其对应页面，或参考[环境变量](/install/environment-variables)。
+
+### 验证
+
+```bash
+opensre integrations verify
+opensre integrations verify datadog
+```
+
+在交互式 Shell 中可使用：`/integrations list`、`/integrations verify <name>`、`/verify` 和 `/health`。
+
+若要注册同一提供商的多个实例（例如生产与预发环境的 Grafana），参见[多实例集成](/platform/multi-instance-integrations)。
+
+## 目录
+
+可在侧边栏按类别浏览，或使用下方链接。模型提供商在 [LLM 提供商](/platform/llm-providers)下单独配置。
+
+| 类别 | 集成 |
+| --- | --- |
+| **监控** | [Azure Monitor](/integrations/monitoring/azure-monitor), [Better Stack](/integrations/monitoring/betterstack), [Coralogix](/integrations/monitoring/coralogix), [Datadog](/integrations/monitoring/datadog), [Grafana](/integrations/monitoring/grafana), [Groundcover](/integrations/monitoring/groundcover), [Honeycomb](/integrations/monitoring/honeycomb), [New Relic](/integrations/monitoring/new_relic), [OpenObserve](/integrations/monitoring/openobserve), [PostHog](/integrations/monitoring/posthog), [PostHog MCP](/integrations/monitoring/posthog-mcp), [SignOz](/integrations/monitoring/signoz), [Splunk](/integrations/monitoring/splunk), [Tempo](/integrations/monitoring/tempo), [Victoria Logs](/integrations/monitoring/victoria_logs) |
+| **事件** | [Alertmanager](/integrations/incidents/alertmanager), [Incident.io](/integrations/incidents/incident_io), [PagerDuty](/integrations/incidents/pagerduty), [Sentry](/integrations/incidents/sentry), [Sentry MCP](/integrations/incidents/sentry-mcp), [ServiceNow](/integrations/incidents/servicenow) |
+| **云** | [Argo CD](/integrations/cloud/argocd), [AWS](/integrations/cloud/aws), [Helm](/integrations/cloud/helm), [Kubernetes](/integrations/cloud/kubernetes), [Railway](/integrations/cloud/railway), [SQS](/integrations/cloud/sqs_queues), [Vercel](/integrations/cloud/vercel) |
+| **代码与 CI** | [Bitbucket](/integrations/code/bitbucket), [GitHub](/integrations/code/github), [GitHub Actions](/integrations/code/github-actions), [GitLab](/integrations/code/gitlab), [Jenkins](/integrations/code/jenkins) |
+| **协作** | [Google Docs](/integrations/collaboration/google-docs), [Jira](/integrations/collaboration/jira), [Trello](/integrations/collaboration/trello) |
+| **消息传递** | [Slack](/integrations/messaging/slack), [Discord](/integrations/messaging/discord), [Telegram](/integrations/messaging/telegram), [Rocket.Chat](/integrations/messaging/rocketchat), [Buzz](/integrations/messaging/buzz), [WhatsApp](/integrations/messaging/whatsapp), [Twilio SMS](/integrations/messaging/twilio-sms), [SMTP](/integrations/messaging/smtp) |
+| **数据库** | [Azure SQL](/integrations/databases/azure-sql), [ClickHouse](/integrations/databases/clickhouse), [Elasticsearch](/integrations/databases/elasticsearch), [MariaDB](/integrations/databases/mariadb), [MongoDB](/integrations/databases/mongodb), [MongoDB Atlas](/integrations/databases/mongodb-atlas), [MySQL](/integrations/databases/mysql), [Neon](/integrations/databases/neon), [OpenSearch](/integrations/databases/opensearch), [PostgreSQL](/integrations/databases/postgresql), [RDS](/integrations/databases/rds), [Redis](/integrations/databases/redis), [Snowflake](/integrations/databases/snowflake), [Supabase](/integrations/databases/supabase) |
+| **工作流** | [Airflow](/integrations/workflows/airflow), [Dagster](/integrations/workflows/dagster), [Kafka](/integrations/workflows/kafka), [Prefect](/integrations/workflows/prefect), [RabbitMQ](/integrations/workflows/rabbitmq), [Temporal](/integrations/workflows/temporal) |
+
+## 托管（OpenSRE Cloud）
+
+只需在 [app.opensre.com](https://app.opensre.com) → Integrations（集成）处连接一次服务，所有已登录的入口都会使用它们：网关、交互式 Shell（interactive shell），以及任何已登录机器上的 `opensre` CLI。每台笔记本都无需再做本地配置。
+
+如果同一服务也在本地做了配置，则以 OpenSRE 应用的连接优先。若想改用本地凭据，请在 Web 应用中断开该服务的连接。`opensre integrations list` 会显示每条连接的来源（`remote` 或 `local`）。
+
+未登录或离线的机器则只会回退到本地集成。

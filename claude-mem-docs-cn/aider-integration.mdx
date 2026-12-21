@@ -1,0 +1,162 @@
+---
+title: Aider 集成
+description: "为 Aider 提供持久记忆——通过 .aider.conf.yml 的 read: 实现基于文件的上下文注入（context injection）；无自动捕获（automatic capture），无 MCP 客户端"
+icon: code
+---
+
+## 概览
+
+Aider 集成借助 Aider 实际提供的唯一接入面——它在每次会话（session）中只读加载的约定文件——把 Aider 的终端会话接入 claude-mem。安装器会向项目 `.aider.conf.yml` 的 `read:` 列表添加一个条目，即按项目的记忆文件 `.claude-mem/aider-memory.md`，而 `aider sync` 会在会话开始前从 claude-mem worker 刷新该文件。此后 Aider 无需你重新解释，就能基于过去的决策作答。
+
+<Warning>
+**无自动捕获**：Aider 不提供 hook、工具调用事件、插件 API，也没有 MCP 客户端（截至 0.86.x），因此 Aider 会话不会被记录。除非你通过 worker API 显式保存（explicit save，见下文），否则任何内容都不会保存；除非你运行 `aider sync`，否则任何内容都不会刷新。基于文件的上下文注入并不等于捕获。
+</Warning>
+
+## 能力
+
+| 能力（capability） | Aider |
+|---|---|
+| 自动捕获 | **否** — Aider 不提供 hook 或 transcript 事件；本集成不附带 transcript 监视器 |
+| 显式保存 | **仅限 worker API** — `POST /api/memory/save`（见下文）。手动笔记立即可检索，并会在下一次 `aider sync` 时纳入。 |
+| 召回（recall） | **通过注入的记忆文件** + 在 Aider 之外使用 `npx claude-mem search <query>` |
+| 注入 | **是** — `.claude-mem/aider-memory.md` 通过 `.aider.conf.yml` 的 `read:` 加载（只读，带缓存） |
+| 导出 | **`aider sync`** — 从 `GET /api/context/inject` 刷新记忆文件 |
+| MCP 召回客户端 | **否** — 截至 0.86.x，Aider 没有 MCP 客户端 |
+
+目录条目描述（catalog-ready description）：Aider 以基于文件的上下文集成方式接入 claude-mem。它通过 `.aider.conf.yml` 的 `read:` 在每次会话中注入按项目记忆；它不会自动捕获会话，也没有 MCP 客户端。
+
+## 工作原理
+
+安装器会向项目 `.aider.conf.yml` 的 `read:` 列表合并一个条目：
+
+```yaml
+read:
+  - CONVENTIONS.md
+  - .claude-mem/aider-memory.md  # claude-mem (managed)
+```
+
+如果项目还没有 `read:` 键，安装器会改为追加一个托管块：
+
+```yaml
+# >>> claude-mem aider (managed by claude-mem; do not edit) >>>
+read:
+  - .claude-mem/aider-memory.md
+# <<< claude-mem aider <<<
+```
+
+Aider 会把每个 `read:` 文件只读加载进会话（带缓存，文件变化时会重新读取）。记忆文件本身由 worker 刷新——用的是 `GET /api/context/inject`，与 Cursor 的上下文刷新相同的端点——因此其他智能体为本项目保存的决策会出现在 Aider 中。该文件位于项目的 `.claude-mem/` 目录下，那里不存放任何属于你的文件：它不会与你的文件冲突，并保持在本地（见下文「让记忆文件保持在本地」）。
+
+合并发生在文本层面：你的其他键、注释、键顺序与 API 密钥都逐字节保留。如果配置的 `read:` 区域有歧义（重复的 `read:` 键、未闭合的 flow 列表、tab 缩进），安装会拒绝——文件保持原样，安装器会说明原因，而不是用一个空对象替换它。
+
+## 安装
+
+前提条件（prerequisites）：Aider 0.86.x（`pip install aider-chat`）、一个模型密钥或本地模型（Aider 运行需要其一），以及已安装 claude-mem 且 worker 正在运行（`npx claude-mem start`）。
+
+Aider 的设置按项目进行，且仅在你主动要求时才配置。全局 `npx claude-mem install` 不会提供或预选该选项。在项目根目录运行：
+
+```bash
+npx claude-mem aider install
+```
+
+安装器会做以下事情：
+
+- 按 Aider 的优先级选择已有的 `.aider.conf.yml`：先工作目录，再 Git 根目录，最后 `~/.aider.conf.yml`。如果都不存在，则在 Git 根目录创建一个；在 Git 仓库之外则在当前工作目录创建。
+- 会先备份已有的 `.aider.conf.yml`，备份名为 `.aider.conf.yml.bak-YYYYMMDD`（仅所有者可读，权限 `0600`，每天一份）。
+- 把 `.claude-mem/aider-memory.md` 合并进 `read:`，保留其他所有键、注释和条目。重复运行安装是无操作（no-op）。
+- 先用占位内容创建 `.claude-mem/aider-memory.md`，然后尽力从 worker 刷新。如果 worker 未运行，安装仍然成功——等它启动后运行 `npx claude-mem aider sync` 即可。
+- 当项目文件夹是你的主目录时拒绝运行：记忆文件会落进 `~/.claude-mem/`，即 claude-mem 自己的数据目录。
+
+### 让记忆文件保持在本地
+
+记忆文件保存的是本项目过往会话的上下文。在 git 仓库中，安装会向仓库的 `.git/info/exclude` 添加这一行，因此该文件永远不会出现在 `git status` 里，`git add -A` 也不会提交它。你的 `.gitignore` 不会被改动：
+
+```
+**/.claude-mem/aider-memory.md
+```
+
+在 git 仓库之外则不会添加任何内容；请把 `.claude-mem/` 排除在你使用的任何版本控制之外。
+
+### 手动设置
+
+如果你不想运行安装器，可以自行把该条目添加到项目的 `.aider.conf.yml`（文件不存在就先创建）：
+
+```yaml
+read:
+  - .claude-mem/aider-memory.md
+```
+
+然后创建 `.claude-mem/aider-memory.md`，并运行 `npx claude-mem aider sync` 填充内容。该路径相对于你运行 Aider 的目录——请从项目根目录运行 Aider。
+
+## 刷新记忆
+
+会话开始前，从 worker 刷新记忆文件：
+
+```bash
+npx claude-mem aider sync
+```
+
+该命令会请求 `GET /api/context/inject?projects=<key>&projects=<key>…&cwd=<project>`（该检出读取的每个项目键，包括 worktree 的父项目），并把结果写入 `.claude-mem/aider-memory.md` 的托管 `<claude-mem-context>` 块。你在该文件中写在块外的笔记会得到保留。如果 worker 不可达，sync 会如实地报错失败并保持文件原样——它绝不会谎报一次没有发生的刷新。空结果（还没有记忆）则不动文件。
+
+## 验证
+
+1. 运行 `npx claude-mem aider status`——它会报告已安装以及记忆文件路径。
+2. 用下文的 worker API 为本项目保存一条笔记，或在另一个会记录决策的智能体里结束一次会话。例如保存 “The project uses SQLite for local persistence.”。
+3. 运行 `npx claude-mem aider sync`，然后打开 `.claude-mem/aider-memory.md`，确认决策标题已列在其中。该文件承载 SessionStart 索引——决策标题与时间线（timeline），而非完整叙述（worker 只对全量观察记录（observation）集合渲染全文，该集合默认为零）。全文通过检索或查看器（viewer UI）获取。
+4. 从项目根目录启动 Aider（`aider`）。Aider 会把记忆文件只读加入聊天——`.aider.chat.history.md` 会记录这一行 `Added .claude-mem/aider-memory.md to the chat (read-only).`。
+5. 向 Aider 询问这条已知决策（“关于本项目的本地持久化，我们做了什么决定？”）——它应当基于注入的上下文作答。然后在 Aider 之外检索，确认同一条记忆仍在：
+
+```bash
+npx claude-mem search "SQLite local persistence"
+```
+
+### 显式保存（worker API）
+
+Aider 无法自行保存记忆，所以要从会话外部保存。worker API 接受一条显式笔记：
+
+```bash
+curl -X POST http://127.0.0.1:<worker-port>/api/memory/save \
+  -H 'Content-Type: application/json' \
+  -d '{"text": "The project uses SQLite for local persistence.", "project": "my-project"}'
+```
+
+（worker 端口默认为 `37700 + uid % 100`；你的端口请查看 `~/.claude-mem/settings.json` 或 `CLAUDE_MEM_WORKER_PORT`。）
+
+笔记立即可用 `npx claude-mem search` 检索。运行 `npx claude-mem aider sync` 刷新文件。手动笔记以 `discovery` 观察记录的形式存储，且不需要概念标签即可进入 SessionStart。时间线在展示笔记前会移除 `<private>` 块，并省略正文整体私密的笔记。原始的显式保存仍保留这些块，因此仍可能出现在检索结果中。
+
+## 故障排查
+
+- **Aider 没有加载记忆文件**：从项目根目录运行 Aider——`read:` 路径相对于 Aider 的运行位置。检查 `npx claude-mem aider status`，并确认 `.claude-mem/aider-memory.md` 存在。
+- **安装后 `read:` 条目缺失**：检查安装器是否指向了你预期的配置（`npx claude-mem aider status` 会打印路径）。Aider 依次查找 git 根目录、cwd、`$HOME`——`~/.aider.conf.yml` 与项目里的 `.aider.conf.yml` 是两个不同的文件。
+- **安装失败并报错**：报错为 “Duplicate top-level `read:` key”。你的 `.aider.conf.yml` 里有两个 `read:` 键。删掉一个（你的原始内容也保存在 `.aider.conf.yml.bak-YYYYMMDD` 备份里），再重新运行安装。
+- **安装失败并报 flow 列表或缩进错误**：把 `read:` 写成带空格缩进的块列表（YAML 禁止 tab），再重新运行安装。
+- **`aider sync` 失败并报错**：报错为 “Worker is not running”。用 `npx claude-mem start` 启动 worker，然后重新 sync。失败时记忆文件不会被改动。
+- **sync 后记忆文件为空**：检查保存的笔记是否属于本项目、是否包含公开文本，以及你的观察记录类型过滤器是否包含 `discovery`。然后再运行一次 `npx claude-mem aider sync`。
+- **`.aider.conf.yml` 里的 API 密钥**：只要能避免，就不要把密钥放在配置文件本身——改用环境变量或 `.env` 文件。安装器从不打印配置内容，但 Aider 会把命令行传入的 `--api-key` 写进 `.aider.chat.history.md`，所以那里也优先用环境变量。
+
+## 卸载
+
+在项目根目录运行：
+
+```bash
+npx claude-mem aider uninstall
+```
+
+它只从 `read:` 中移除 claude-mem 的条目——即托管块，或带 `# claude-mem (managed)` 注释的列表条目。你自己写的 `read:` 条目不受影响，其他所有设置也一样。你的记忆文件保持原样（记忆绝不会作为副作用被删除），它的 `.git/info/exclude` 行也保持原样，因此文件仍留在 git 之外。如果不再需要，可自行删除 `.claude-mem/aider-memory.md`，再运行一次 `npx claude-mem aider uninstall` 移除 exclude 行；或者手动从 `.aider.conf.yml` 删除该条目。
+
+## 已知限制
+
+- 不自动捕获 Aider 会话（宿主没有 hook 接入面）。在 #5893 的范围评论中曾提议对 `.aider.chat.history.md` 做 transcript 文件监视器，目前仍在等待维护者裁决——本集成有意未予发布。
+- 截至 0.86.x，Aider 没有 MCP 客户端，因此没有聊天内召回工具，也没有聊天内显式保存。召回依赖注入的文件加上在 Aider 之外运行的 `npx claude-mem search`。
+- 注入的文件使用 SessionStart 时间线。默认列出近期观察记录与手动笔记的标题。全量观察记录数默认为零。较旧的条目可能落在时间线窗口之外，但仍可通过检索获取。
+- 不存在 `save-note` CLI 包装命令；显式保存就是上文的 worker API 调用。
+- 在本机上的实机 Aider 运行未能获得模型回答（没有可用的模型密钥，也不随附或代为获取）：使用假密钥时，Aider 0.86.2 加载了生成的 `.aider.conf.yml`（verbose 输出：`read: ['.claude-mem/aider-memory.md']`），并把记忆文件只读加入聊天（`.aider.chat.history.md`：`Added .claude-mem/aider-memory.md to the chat (read-only).`），随后如预期在模型调用处失败。会话内回答这一步需要用真实模型密钥（你自己的或维护者的）再运行一次。
+- Aider 的发布已停滞——最新包为 0.86.2（2026 年 2 月），main 分支自 2026 年 5 月 22 日起没有新提交。如果原生 MCP 支持落地，应把本集成作为 MCP 召回客户端重新审视。
+- `.aider.conf.yml` 中的 Windows 路径（`C:\...` 条目）会在合并中保留，但未在 Windows 上运行 Aider 验证过。
+
+## 官方参考
+
+- Aider 约定 / `read:` 文件：https://aider.chat/docs/usage/conventions
+- Aider 配置文件（`.aider.conf.yml`）：https://aider.chat/docs/config/aider_conf.html
+- Aider 聊天历史文件：https://aider.chat/docs/faq.html
+- Aider 的 MCP 状态（截至 0.86.x 无原生客户端；RFC 仍开放）：https://github.com/Aider-AI/aider/issues/4506
+- claude-mem worker API / 平台集成：https://docs.claude-mem.ai/platform-integration

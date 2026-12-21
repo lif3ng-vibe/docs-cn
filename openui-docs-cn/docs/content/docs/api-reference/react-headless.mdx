@@ -1,0 +1,211 @@
+---
+title: "@openuidev/react-headless"
+description: 聊天状态、Hook、流式适配器与消息类型的 API 参考。
+---
+
+当你需要 headless 的聊天状态与流式传输时使用该包，无论是否搭配预构建 UI。
+
+## 导入
+
+```ts
+import {
+  ChatProvider,
+  fetchLLM,
+  restStorage,
+  useThread,
+  useThreadList,
+  openAIAdapter,
+  openAIResponsesAdapter,
+  openAIReadableStreamAdapter,
+  vercelAIAdapter,
+  agUIAdapter,
+  langGraphAdapter,
+  eveAdapter,
+  openAIMessageFormat,
+  openAIConversationMessageFormat,
+  vercelAIMessageFormat,
+  langGraphMessageFormat,
+  identityMessageFormat,
+  processStreamedMessage,
+  MessageProvider,
+  useMessage,
+  EventType,
+  type ArtifactCategory,
+  type ArtifactRendererConfig,
+  type ChatLLM,
+  type ChatStorage,
+} from "@openuidev/react-headless";
+```
+
+## `ChatProvider`
+
+为子组件提供聊天、会话、流式以及可选的工件状态。
+
+```ts
+interface ChatProviderProps {
+  llm: ChatLLM;
+  storage?: ChatStorage;
+  artifactRenderers?: ReadonlyArray<ArtifactRendererConfig>;
+  artifactCategories?: ArtifactCategory[];
+  artifactAutoOpen?: boolean;
+  children: React.ReactNode;
+}
+```
+
+`llm` 为必填。它负责把消息发送到你的后端，并指定用于解析流式响应的适配器。可以用 `fetchLLM()` 创建，也可以自行实现 `ChatLLM` 接口。
+
+```tsx
+const llm = fetchLLM({
+  url: "/api/chat",
+  streamAdapter: agUIAdapter(),
+});
+
+function App() {
+  return (
+    <ChatProvider llm={llm}>
+      <YourChatUI />
+    </ChatProvider>
+  );
+}
+```
+
+`storage` 为可选。不传时会话保存在内存中，页面刷新后即被清除。可以使用遵循内置 REST 约定的 `restStorage()`，也可以自行提供 `ChatStorage` 实现：
+
+```tsx
+const storage = restStorage({ baseUrl: "/api/threads" });
+
+<ChatProvider llm={llm} storage={storage}>
+  <YourChatUI />
+</ChatProvider>;
+```
+
+## `useThread()`
+
+聊天文档各处都会用到的会话级状态与操作。
+
+```ts
+function useThread(): ThreadState & ThreadActions;
+function useThread<T>(selector: (state: ThreadState & ThreadActions) => T): T;
+```
+
+结构如下：
+
+```ts
+type ThreadState = {
+  messages: Message[];
+  isRunning: boolean;
+  isLoadingMessages: boolean;
+  threadError: Error | null;
+};
+
+type ThreadActions = {
+  processMessage: (message: CreateMessage) => Promise<void>;
+  appendMessages: (...messages: Message[]) => void;
+  updateMessage: (message: Message) => void;
+  setMessages: (messages: Message[]) => void;
+  deleteMessage: (messageId: string) => void;
+  cancelMessage: () => void;
+};
+```
+
+## `useThreadList()`
+
+用于侧边栏与历史的会话列表状态与操作。
+
+```ts
+function useThreadList(): ThreadListState & ThreadListActions;
+function useThreadList<T>(selector: (state: ThreadListState & ThreadListActions) => T): T;
+```
+
+## `useMessage()`
+
+在消息组件内访问当前消息。
+
+```ts
+function useMessage(): { message: Message };
+```
+
+通过 `MessageProvider` / `MessageContext` 提供。
+
+## 流式适配器
+
+集成指南中引用的适配器：
+
+```ts
+function openAIAdapter(): StreamProtocolAdapter; // OpenAI Chat Completions stream
+function openAIResponsesAdapter(): StreamProtocolAdapter; // OpenAI Responses stream
+function openAIReadableStreamAdapter(): StreamProtocolAdapter; // OpenAI ReadableStream
+function vercelAIAdapter(): StreamProtocolAdapter; // Vercel AI SDK v6 or v7 UIMessage stream
+function agUIAdapter(): StreamProtocolAdapter; // AG-UI protocol stream
+function langGraphAdapter(options?: LangGraphAdapterOptions): StreamProtocolAdapter; // LangGraph named-event SSE
+function eveAdapter(options?: EveAdapterOptions): StreamProtocolAdapter; // Vercel Eve NDJSON session stream
+```
+
+相关类型：
+
+```ts
+interface StreamProtocolAdapter {
+  parse(response: Response): AsyncIterable<AGUIEvent>;
+}
+```
+
+## 消息格式适配器
+
+集成指南中引用的转换器：
+
+```ts
+const openAIMessageFormat: MessageFormat; // Chat Completions format
+const openAIConversationMessageFormat: MessageFormat; // Responses/Conversations item format
+const vercelAIMessageFormat: MessageFormat; // Vercel AI SDK v6 or v7 UIMessage format
+const langGraphMessageFormat: MessageFormat; // LangGraph / LangChain message format
+const identityMessageFormat: MessageFormat; // Pass-through (no conversion)
+```
+
+基础类型：
+
+```ts
+interface MessageFormat {
+  toApi(messages: Message[]): unknown;
+  fromApi(data: unknown): Message[];
+}
+```
+
+Vercel AI SDK 集成支持由应用执行的工具。由 provider 执行的工具（`providerExecuted: true`）会被拒绝，因为 AG-UI 消息无法保留其结果包含在 assistant 消息中的语义。
+
+## 消息类型
+
+```ts
+type Message =
+  | UserMessage
+  | AssistantMessage
+  | SystemMessage
+  | DeveloperMessage
+  | ToolMessage
+  | ActivityMessage
+  | ReasoningMessage;
+```
+
+关键消息结构：
+
+```ts
+interface UserMessage {
+  role: "user";
+  id: string;
+  content: InputContent[];
+}
+
+interface AssistantMessage {
+  role: "assistant";
+  id: string;
+  content: string | null;
+  toolCalls?: ToolCall[];
+}
+```
+
+## 流式工具
+
+```ts
+function processStreamedMessage(/* ... */): Promise<void>;
+```
+
+在 `ChatProvider` 之外处理流式响应的底层工具。

@@ -9,7 +9,7 @@ import { LaptopCode, Settings, Sparkles } from 'reicon-react';
 
 Coolify 的 Model Context Protocol（MCP）服务器让兼容的 AI 客户端能够通过一条标准 HTTP 连接，检查并操作 Coolify 团队中的资源。
 
-MCP 为 AI 客户端提供对 Coolify 数据的结构化访问。客户端可以询问基础设施状况、查找资源、检查部署、读取受支持的日志，并执行其 API 令牌所允许的生命周期操作。
+MCP 为 AI 客户端提供对 Coolify 数据的结构化访问。客户端可以询问基础设施状况、查找资源、检查部署、读取受支持的日志、执行其 API 令牌所允许的生命周期操作，以及创建或更改资源。
 
 ## MCP 提供什么
 
@@ -22,7 +22,7 @@ MCP 为 AI 客户端提供对 Coolify 数据的结构化访问。客户端可以
 
 ## MCP 不做什么
 
-MCP 不会绕过 Coolify 的身份验证、团队作用域、API 访问、令牌权限或敏感值脱敏。每个请求都使用 API 令牌，每个资源都属于该令牌绑定的团队。
+MCP 不会绕过 Coolify 的身份验证、团队作用域、IP 限制、令牌权限或敏感值脱敏。每个请求都使用 API 令牌，每个资源都属于该令牌绑定的团队。
 
 ## 继续学习
 

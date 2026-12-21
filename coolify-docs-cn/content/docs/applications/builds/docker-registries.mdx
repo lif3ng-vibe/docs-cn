@@ -36,6 +36,10 @@ digest 标识固定的镜像内容。而标签（tag）在仓库发布同名标�
 
 部署应用，并确认仓库中出现了预期的镜像和标签。
 
+<Callout type="warning" title="每个应用只使用一个 Docker 镜像名称">
+Coolify 为基于 Git 的构建打上 commit SHA 标签（在 Coolify 中设置 Dockerfile 时则打 `latest` 标签），容器运行的正是这个标签。**Docker Image Tag** 是在此之外附加推送的。两个应用把同一个 commit 构建到同一个镜像名称，就会得到相同的标签，其中一个应用可能运行另一个应用的镜像。Coolify 会拒绝同一团队内 **Docker Image** 相同的两个应用，即使它们的 **Docker Image Tag** 不同。请为每个应用使用独立的镜像名称，例如 `ghcr.io/example/api` 与 `ghcr.io/example/api-staging`。
+</Callout>
+
 <span id="docker-credentials" />
 
 ## 认证私有镜像仓库

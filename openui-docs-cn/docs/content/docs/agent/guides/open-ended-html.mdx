@@ -1,0 +1,60 @@
+---
+title: 开放式 HTML
+description: 生成自包含的 HTML 体验，并在 AgentInterface 详细视图中渲染。
+---
+
+OpenUI 通常要求模型从组件库中组合组件。而在开放式生成场景下，模型可以改为产出一个完整的 HTML/CSS/JavaScript 体验，作为单个 OpenUI 组件的 props。
+
+[在 GitHub 上查看完整示例 →](https://github.com/thesysdev/openui/tree/main/examples/miscellaneous/html-artifact)
+
+## 工作原理
+
+该示例定义了一个小型组件库：`Response` 根组件、用于普通回复的 `Markdown` 组件，以及只在被要求构建交互式内容时才由模型使用的 `HtmlArtifact` 组件。
+
+```tsx
+const HtmlArtifactSchema = z.object({
+  title: z.string(),
+  document: z.string(),
+});
+
+export const HtmlArtifact = defineComponent({
+  name: "HtmlArtifact",
+  description: "Renders a self-contained HTML/CSS/JavaScript experience.",
+  props: HtmlArtifactSchema,
+  component: HtmlArtifactRenderer,
+});
+
+export const library = createLibrary({
+  root: "Response",
+  components: [Response, Markdown, HtmlArtifact],
+});
+```
+
+模型对每条回复自行判断：大多数响应是带单个 `Markdown` 子元素的 `Response`；而像“给我做一个排序可视化器”这样的请求则会产出 `HtmlArtifact`。
+
+`HtmlArtifactRenderer` 复用现有的聊天流：
+
+1. `useIsStreaming()` 跟踪文档是否仍在传输中。
+2. 紧凑的预览保持内嵌在会话中。
+3. `DetailedViewPanel` 在右侧打开结果。
+4. **Raw** 标签页显示传输中的源码。
+5. **Rendered** 标签页先显示加载状态，流结束后切换到沙箱化的 iframe。
+
+不需要额外的流式端点或工具调用。
+
+## 教会模型
+
+用 `openui generate` 生成系统提示词。提示词规则应告诉模型：
+
+- 普通对话使用 `Markdown`，只有被要求构建交互式内容时才使用 `HtmlArtifact`；
+- 产出自包含的 HTML 文档或片段；
+- 使用内联 CSS 和 JavaScript；
+- 避免外部脚本、样式、字体、图片和网络请求；
+- 省略 Markdown 围栏；
+- 在 OpenUI Lang 字符串中正确转义 HTML。
+
+完整的提示词选项参见示例中的 [`library.tsx`](https://github.com/thesysdev/openui/blob/main/examples/miscellaneous/html-artifact/src/library.tsx)。
+
+## 上生产环境之前
+
+生成的 HTML 是不可信内容。请对文档做规范化与校验，实施内容安全策略（CSP），限制网络访问，尽量收窄 iframe 沙箱权限，并对所有跨越 iframe 边界的消息进行校验。

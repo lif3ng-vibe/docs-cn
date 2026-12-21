@@ -1,0 +1,64 @@
+---
+title: Notion 导出
+description: 把每条新的 claude-mem 观察记录（observation）实时推送到 Notion 数据库
+---
+
+claude-mem 可以在捕获的同时把每条新入库的观察记录复制到 Notion 数据库。导出默认关闭、在后台运行，绝不会拖慢或破坏捕获：如果 Notion 宕机或配置有误，错误会被记录，捕获照常进行。
+
+## 设置
+
+1. **创建一个集成**：前往 [notion.so/profile/integrations](https://www.notion.so/profile/integrations)，选择 **New integration**，选定你的工作区，然后复制 **Internal Integration Secret**（以 `ntn_` 或 `secret_` 开头）。该集成需要 *Read content*、*Update content*、*Insert content* 三项权限。
+2. **创建一个数据库**：整页或 inline 数据库都可以；其标题列会成为观察记录的标题。
+3. **把数据库共享给集成**：打开该数据库，点击 **•••** → **Connections** → 添加你的集成。没有这一步，Notion 会回答 404，导出会自行关闭。
+4. **复制数据库 id**：它是数据库 URL 中的 32 位 id（`https://www.notion.so/<workspace>/<id>?v=...`）。你可以粘贴整个 URL；claude-mem 会提取 id。
+5. **配置 claude-mem**：在 `~/.claude-mem/settings.json` 中配置，然后重启 worker：
+
+```json
+{
+  "CLAUDE_MEM_NOTION_ENABLED": "true",
+  "CLAUDE_MEM_NOTION_TOKEN": "ntn_...",
+  "CLAUDE_MEM_NOTION_DATABASE_ID": "0123456789abcdef0123456789abcdef"
+}
+```
+
+每个设置项也可以用同名环境变量提供。token 会被 `GET /api/settings` 掩码显示，且无法通过查看器（viewer UI）设置。
+
+| 设置 | 默认值 | 说明 |
+|---------|---------|-------------|
+| `CLAUDE_MEM_NOTION_ENABLED` | `false` | 开启导出 |
+| `CLAUDE_MEM_NOTION_TOKEN` | — | integration secret |
+| `CLAUDE_MEM_NOTION_DATABASE_ID` | — | 数据库 id（带连字符或不带）或数据库 URL |
+| `CLAUDE_MEM_NOTION_AUTO_CREATE_PROPERTIES` | `true` | 首次运行时补建下文列出的缺失属性 |
+
+## 数据库 schema
+
+数据库现有的标题属性（无论叫什么名字，例如 `Name`）存放观察记录标题。如果标题列与下文某个属性同名，标题优先，该属性不会被写入。开启自动创建时，导出器会在首次运行时补建其余属性；关闭时则需自行创建。名称与类型必须完全一致；已存在但类型不同的属性会被跳过并记录。
+
+| 属性 | 类型 | 内容 |
+|----------|------|---------|
+| *(title)* | Title | 观察记录标题 |
+| `Export Key` | Text | `<source id>:<observation id>`，用于去重 |
+| `Observation ID` | Number | 本机上的 claude-mem 观察记录 id |
+| `Type` | Select | `bugfix`、`feature`、`discovery` 等 |
+| `Project` | Select | 项目名 |
+| `Subtitle` | Text | 观察记录副标题 |
+| `Concepts` | Multi-select | 概念标签 |
+| `Files Read` | Text | 每行一个路径 |
+| `Files Modified` | Text | 每行一个路径 |
+| `Created` | Date | 观察记录入库时间 |
+| `Session ID` | Text | claude-mem 记忆会话（session）id |
+
+页面正文以段落形式存放叙述内容，随后是一个 **Facts** 标题，每条事实各占一个列表项。过长的正文按每次 100 个 block 发送，因此不会有内容被截断。
+
+source id 是导出首次运行时在 `~/.claude-mem/notion-export-source-id` 中创建的随机 id。观察记录 id 是每台计算机本地的，因此 source id 能避免两台导出到同一数据库的计算机互相覆盖对方的页面。它不与任何账户绑定。
+
+## 行为方式
+
+- **只写一次**：创建页面前，导出器会查找具有相同 `Export Key` 的页面。如果找到，它保持该页面原样，因此重试或重放的观察记录绝不会产生重复页，也不会改写第一份副本。没有 `Export Key` 属性时它只能创建。
+- **不阻塞**：观察记录进入内存队列——最多 1,000 条，按 Notion 的速率限制（rate limiting）约相当于 11 分钟的积压；超过后最旧的被丢弃，每次丢弃都作为错误记录——由一个后台循环按顺序发送。
+- **受速率限制约束**：请求之间至少间隔 334 ms（约每秒 3 个，Notion 文档载明的上限）。
+- **重试**：速率限制（429）、冲突（409）、服务器错误（5xx）、超时与网络失败会以指数退避（1s、2s、4s……上限 60s）重试至多 5 次。429 的 `Retry-After` 头会被遵守。其他错误（例如 400 校验错误）会跳过该观察记录。
+- **失效即关**：401、403 或 404 意味着 token 错误或数据库未共享；导出器会记录一条错误，列出它丢弃的观察记录，并停止调用 Notion，直到设置发生变化；期间它跳过的每条观察记录都会记一条警告。
+- **仅限新观察记录**：从会话中捕获的、以及用 `save_memory` 保存的观察记录会被导出。既有历史不会回填，批量记忆摄取（memory ingest）也不会导出。队列驻留在内存中，因此 worker 停止时仍在等待的条目不会被发送。
+
+超过 Notion 单个属性允许长度（200,000 字符）的文字会在该处截断，并给出警告。如果各属性合计超过 500 KB 的请求上限，导出器会缩短最长的文本字段，并记录它裁剪了哪些字段。这种请求大小调整不会改动导出键。错误会以 `NOTION` 组件名义记录在 worker 日志（`~/.claude-mem/logs/`）中。token 永远不会被记录。

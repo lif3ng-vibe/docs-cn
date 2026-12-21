@@ -23,12 +23,12 @@ Coolify 会单独展示硬编码的 Compose 值，并把生成的 URL、FQDN 和
 
 ## 添加与编辑值
 
-使用**普通视图（Normal view）**一次管理一个变量。Service 变量可以是多行的或字面的：
+使用**普通视图**（Normal view）一次管理一个变量。Service 变量可以是多行的或字面的：
 
 - 证书、私钥或带换行的配置值，请开启 **Is Multiline?**
 - 当 `$` 引用必须保持为文本而不被展开时，请开启 **Is Literal?**
 
-使用**开发者视图（Developer view）**可以按 `.env` 格式一次编辑多条条目：
+使用**开发者视图**（Developer view）可以按 `.env` 格式一次编辑多条条目：
 
 ```dotenv
 APP_ENV=production
@@ -37,6 +37,17 @@ LOG_LEVEL=info
 ```
 
 保存开发者视图会创建、更新和删除受管变量，使其与文本保持一致。已锁定的机密和多行值无法在开发者视图中修改。
+
+当变量为空且其 Compose 引用带有默认值时，部署会使用该默认值。开发者视图会在变量上方以一行注释显示该默认值：
+
+```dotenv
+# Compose default: info
+LOG_LEVEL=
+```
+
+Coolify 只向有权修改 Service 的用户显示这行注释，且默认值超过一行时不会显示。
+
+要在开发者视图中设置 `literal`、`buildtime` 或 `runtime` 标志，请在变量行的正上方添加一行 `# coolify:`，例如 `# coolify: literal`。详见[在开发者视图中设置标志](/applications/configuration/environment-variables#在开发者视图中设置标志)。
 
 ## 必填值与默认值
 
@@ -103,3 +114,7 @@ DATABASE_URL={{environment.DATABASE_URL}}
 5. 验证消费该值的行为是否符合预期。
 
 不要把生产机密粘贴到支持消息或截图里。即使团队成员能查看 Service，其对机密值的访问也可能受到限制。
+
+## 日志中的环境值
+
+Owner 和 Admin 可以将 **Environment values in logs**（日志中的环境值）设为 **Hide all values**（隐藏所有值，默认）或 **Hide locked values only**（仅隐藏锁定值）。无论使用哪种模式，已锁定的变量和可识别的机密格式都会受到保护。该设置适用于受支持的部署/任务输出，以及复制、下载、API 或 MCP 方式获取的日志；实时日志流不受影响。相关限制与 API 设置参见[日志中的环境值](/applications/configuration/environment-variables#日志中的环境值)。

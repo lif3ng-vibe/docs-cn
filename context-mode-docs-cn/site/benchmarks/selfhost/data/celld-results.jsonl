@@ -1,0 +1,26 @@
+{"step": "warmup", "at": "10:25:39", "load1": 2.44, "mem_avail_mb": 3707}
+{"step": "bench", "at": "10:25:44", "load1": 2.44, "mem_avail_mb": 3163}
+{"step": "bench", "label": "celld", "scenario": "version", "n": 50, "conc": 2, "p50": 1.6, "p95": 4.3, "p99": 36.4, "rps": 626, "errors": 0}
+{"step": "bench", "label": "celld", "scenario": "version", "n": 2000, "conc": 10, "p50": 2.3, "p95": 4.8, "p99": 7.2, "rps": 3828, "errors": 0}
+{"step": "bench", "label": "celld", "scenario": "auth401", "n": 2000, "conc": 10, "p50": 1.6, "p95": 4.2, "p99": 6.2, "rps": 5076, "errors": 0}
+{"step": "bench", "label": "celld", "scenario": "do_read", "n": 2000, "conc": 20, "p50": 7.3, "p95": 15.7, "p99": 20.1, "rps": 2449, "errors": 0}
+{"step": "bench", "label": "celld", "scenario": "do_write", "n": 2000, "conc": 20, "p50": 13.3, "p95": 22.7, "p99": 37.5, "rps": 1447, "errors": 0}
+{"step": "throughput", "at": "10:25:47", "load1": 2.49, "mem_avail_mb": 3195}
+{"step": "throughput_c10", "secs": 30, "requests": 65906, "errors": 0, "err_kinds": {}, "p50": 3.8, "p95": 9.3, "p99": 13.8, "max_ms": 542, "lb_retries": 0, "versions_seen": {"2026.12.04-c6": 58}}
+{"step": "scale200", "at": "10:26:17", "load1": 6.58, "mem_avail_mb": 2365}
+{"step": "scale200", "secs": 35.1, "C": 16, "N": 200, "ports": ["9877", "9887"], "ok": 101, "ex": {"net TypeError: fetch failed": 99}}
+{"step": "scale400", "at": "10:26:52", "load1": 71.23, "mem_avail_mb": 3145}
+{"step": "scale400", "secs": 0.3, "C": 16, "N": 400, "ports": ["9877", "9887"], "ok": 0, "ex": {"net TypeError: fetch failed": 400}}
+{"step": "scale1000", "at": "10:26:52", "load1": 71.23, "mem_avail_mb": 2913}
+{"step": "scale1000", "secs": 0.4, "C": 16, "N": 1000, "ports": ["9877", "9887"], "ok": 0, "ex": {"net TypeError: fetch failed": 1000}}
+{"step": "scale200", "at": "10:28:58", "load1": 10.92, "mem_avail_mb": 3128}
+{"step": "scale200", "secs": 5.8, "C": 16, "N": 200, "ports": ["9877", "9887"], "ok": 200, "ex": {}}
+{"step": "scale400", "at": "10:29:04", "load1": 11.08, "mem_avail_mb": 1757}
+{"step": "scale400", "secs": 236.3, "C": 16, "N": 400, "ports": ["9877", "9887"], "ok": 186, "ex": {"500 Worker failed: rejected: Error: route failed: CapacityExhausted": 42, "500 Worker failed: rejected: Error: route failed: DurabilityUnproven": 4, "net TypeError: fetch failed": 167, "500 Worker failed: rejected: Error: route failed: ResolveFailed": 1}}
+{"step": "scale1000", "at": "10:33:00", "load1": 70.21, "mem_avail_mb": 4043}
+{"step": "scale1000", "secs": 0.5, "C": 16, "N": 1000, "ports": ["9877", "9887"], "ok": 0, "ex": {"net TypeError: fetch failed": 1000}}
+{"step": "scale400", "note": "nodes not ready after 300s"}
+{"step": "scale400", "at": "10:42:12", "load1": 8.84, "mem_avail_mb": 2652}
+{"step": "scale400", "secs": 146.5, "C": 16, "N": 400, "ports": ["9877", "9887"], "ok": 317, "ex": {"500 Worker failed: rejected: Error: route failed: RuntimeFailed": 5, "500 Worker failed: rejected: Error: route failed: CapacityExhausted": 2, "net TypeError: fetch failed": 73, "500 Worker failed: rejected: Error: route failed: ResolveFailed": 3}}
+{"step": "kill9", "secs": 60, "kill_at_s": 15, "attempted": 574, "acked": 552, "errors": 22, "outage_ms": 74303, "first_err_after_kill_ms": 113, "acked_lost": 0}
+{"step": "cold_start", "first_do_read_s": 3.1, "both_ready_s": 0.5, "load1": 6.84}

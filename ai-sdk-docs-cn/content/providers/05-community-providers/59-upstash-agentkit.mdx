@@ -1,0 +1,288 @@
+---
+title: Upstash AgentKit
+description: 了解如何在 AI SDK 中使用 Upstash AgentKit，实现 Upstash Redis 上的智能体（agent）记忆、RAG、聊天历史、速率限制与工具缓存。
+---
+
+# Upstash AgentKit
+
+[Upstash AgentKit](https://github.com/upstash/agentkit) 在 [Upstash Redis](https://upstash.com/docs/redis/overall/getstarted) 之上提供了智能体（agent）记忆、搜索、聊天历史、速率限制与工具缓存能力。
+这些语义化功能运行在 [Upstash Redis Search](https://upstash.com/docs/redis/search/introduction) 上，因此你不需要单独的向量数据库。
+
+由 Upstash 维护的 [`@upstash/agentkit-ai-sdk`](https://www.npmjs.com/package/@upstash/agentkit-ai-sdk) 包是 AI SDK 的适配器。
+它不提供语言模型（language model），而是提供可与 `generateText`、`streamText` 以及任何模型配合使用的工具与辅助函数：
+
+| 导出项              | 描述                                                                        |
+| ------------------- | --------------------------------------------------------------------------- |
+| `createMemoryTools` | `recall_memory` 与 `save_memory` 工具，让模型能够读写长期记忆。             |
+| `createSearchTools` | 基于 Redis Search 索引的 `search`、`aggregate` 与 `count` 工具，可用于 RAG。 |
+| `createChatHistory` | 面向 `UIMessage` 对话记录的聊天历史，支持保存、列出与搜索。                  |
+| `createRateLimit`   | 一个配置好的 [Upstash Ratelimit](https://upstash.com/docs/redis/sdks/ratelimit-ts/overview)，请在调用模型之前使用。 |
+| `cachedTools`       | 包装一组 AI SDK 工具，并将它们的结果缓存到 Redis 中。                        |
+
+该包仅支持 ESM，且要求 AI SDK 7。
+
+更多信息请参阅 [Upstash AgentKit 的 AI SDK 文档](https://upstash.com/docs/redis/sdks/agentkit/ai-sdk)。
+
+## 设置
+
+<InstallPackages packages="@upstash/agentkit-ai-sdk @upstash/redis" />
+
+在 [Upstash Console](https://console.upstash.com) 中创建一个 Redis 数据库，并将其 REST 凭证设置为环境变量：
+
+```bash
+UPSTASH_REDIS_REST_URL=your-redis-rest-url
+UPSTASH_REDIS_REST_TOKEN=your-redis-rest-token
+```
+
+所有辅助函数默认都会通过 `Redis.fromEnv()` 读取这些变量。
+若要使用其他客户端，请把你自己的 `@upstash/redis` 实例作为 `redis` 传入：
+
+```ts
+import { createMemoryTools } from '@upstash/agentkit-ai-sdk';
+import { Redis } from '@upstash/redis';
+
+const redis = new Redis({
+  url: process.env.MY_REDIS_REST_URL,
+  token: process.env.MY_REDIS_REST_TOKEN,
+});
+
+const tools = createMemoryTools({ redis, userId: 'user-123' });
+```
+
+## 智能体记忆
+
+`createMemoryTools` 返回一个 `recall_memory` 工具和一个 `save_memory` 工具。由模型自行决定何时保存记忆、何时查找记忆。
+
+```ts
+import { createMemoryTools } from '@upstash/agentkit-ai-sdk';
+import { generateText, isStepCount } from 'ai';
+
+const { text } = await generateText({
+  model: 'anthropic/claude-sonnet-5.5',
+  tools: createMemoryTools({ userId: 'user-123' }),
+  stopWhen: isStepCount(5),
+  prompt: 'Remember that my favorite editor is Neovim.',
+});
+```
+
+记忆存储在 `agentkit:memory:<userId>:<id>`。
+
+| 参数             | 描述                                                                                        |
+| ---------------- | ------------------------------------------------------------------------------------------- |
+| `userId`         | 必填。记忆所属的用户。可以是字符串，也可以是函数 `(input, options) => string`，为每次工具调用返回用户 ID。 |
+| `redis`          | Upstash Redis 客户端。默认为 `Redis.fromEnv()`。                                             |
+| `topK`           | `recall_memory` 返回的记忆数量上限。                                                         |
+| `minScore`       | 召回记忆的最低 BM25 相关性分数。                                                             |
+| `recallToolName` | 召回工具的名称。默认为 `recall_memory`。                                                     |
+| `saveToolName`   | 保存工具的名称。默认为 `save_memory`。                                                       |
+
+## 搜索工具
+
+`createSearchTools` 返回基于 Upstash Redis Search 索引的 `search`、`aggregate` 与 `count` 工具。可以用它们让模型查询你自己的文档，实现 RAG。
+工具描述会根据你的 schema 自动生成，因此模型能了解可用字段、字段类型以及每个字段支持的过滤运算符。
+
+```ts
+import { createSearchTools } from '@upstash/agentkit-ai-sdk';
+import { s } from '@upstash/redis';
+import { generateText, isStepCount } from 'ai';
+
+const schema = s.object({
+  name: s.string(),
+  age: s.number(),
+  city: s.string().noTokenize(),
+});
+
+const { text } = await generateText({
+  model: 'anthropic/claude-sonnet-5.5',
+  tools: createSearchTools({ schema, indexName: 'users' }),
+  stopWhen: isStepCount(5),
+  prompt: 'How many users named Ada live in London?',
+});
+```
+
+索引在首次使用时自动创建，无需额外的设置步骤。
+
+| 参数           | 描述                                                                     |
+| -------------- | ------------------------------------------------------------------------ |
+| `schema`       | 必填。使用 `@upstash/redis` 中的 `s` 构建的 Redis Search schema。         |
+| `redis`        | Upstash Redis 客户端。默认为 `Redis.fromEnv()`。                          |
+| `indexName`    | 索引名称。默认为 `agentkit:search`。                                      |
+| `prefix`       | 被索引 JSON 文档的键前缀。默认为 `<indexName>:`。                         |
+| `defaultLimit` | `search` 工具的默认分页大小。默认为 `10`。                                |
+
+## 聊天历史
+
+`createChatHistory` 将 `UIMessage` 对话记录存储在 Redis 中。在流式传输结束时保存完整对话：
+
+```ts
+// app/api/chat/route.ts
+import { createChatHistory } from '@upstash/agentkit-ai-sdk';
+import {
+  convertToModelMessages,
+  createUIMessageStreamResponse,
+  streamText,
+  toUIMessageStream,
+  type UIMessage,
+} from 'ai';
+
+const history = createChatHistory();
+
+export async function POST(req: Request) {
+  // read the user ID from your auth session, not from the request
+  const userId = await getSessionUserId(req);
+
+  // useChat sends its chat ID and the full transcript
+  const { id, messages }: { id: string; messages: UIMessage[] } =
+    await req.json();
+
+  const result = streamText({
+    model: 'anthropic/claude-sonnet-5.5',
+    messages: await convertToModelMessages(messages),
+  });
+
+  return createUIMessageStreamResponse({
+    stream: toUIMessageStream({
+      stream: result.stream,
+      originalMessages: messages,
+      onEnd: async ({ messages }) => {
+        await history.saveChat({ userId, sessionId: id, messages });
+      },
+    }),
+  });
+}
+```
+
+`saveChat` 会用你传入的数组整体替换已存储的消息，不做合并，因此请始终传入完整的对话记录。你也可以传入 `title`。
+
+要加载某个聊天，可在服务端读取它，并将其消息传给 `useChat`：
+
+```ts
+// full transcript, or null if the user has no chat with this ID
+const chat = await history.getChat({ userId, sessionId: chatId });
+
+// summaries without messages, most recently updated first
+const chats = await history.listChats({ userId, limit: 50 });
+
+// fuzzy search over what the user said, what the model said, or both
+const hits = await history.searchChats({
+  userId,
+  query: 'headphones',
+  target: 'both',
+  limit: 20,
+});
+```
+
+```tsx
+const { messages, sendMessage } = useChat({
+  id: chatId,
+  messages: chat?.messages ?? [],
+});
+```
+
+使用 `deleteChat({ userId, sessionId })` 删除某个聊天。
+
+每个聊天都是存储在 `agentkit:chat:<userId>:<sessionId>` 的一个 JSON 文档。由于键中包含用户 ID，两个用户不会在同一个会话 ID 上发生冲突。
+
+| 参数         | 描述                                                       |
+| ------------ | ---------------------------------------------------------- |
+| `redis`      | Upstash Redis 客户端。默认为 `Redis.fromEnv()`。            |
+| `prefix`     | 基础键前缀。默认为 `agentkit:chat`。                        |
+| `indexName`  | 搜索索引的名称。默认与前缀相同。                            |
+| `ttlSeconds` | 每个聊天的存活时间（秒）。聊天默认不过期。                  |
+
+## 速率限制
+
+`createRateLimit` 返回一个配置好的 [Upstash Ratelimit](https://upstash.com/docs/redis/sdks/ratelimit-ts/overview)。它并不包装模型。在调用模型之前，先用一个标识符调用 `limit`，达到限制时即停止：
+
+```ts
+import { createRateLimit, Ratelimit } from '@upstash/agentkit-ai-sdk';
+
+const ratelimit = createRateLimit({
+  limiter: Ratelimit.slidingWindow(20, '1 m'),
+});
+
+export async function POST(req: Request) {
+  const userId = await getSessionUserId(req);
+
+  const { success } = await ratelimit.limit(userId);
+  if (!success) {
+    return new Response('Rate limited', { status: 429 });
+  }
+
+  // call the model
+}
+```
+
+| 参数      | 描述                                                                                            |
+| --------- | ------------------------------------------------------------------------------------------------ |
+| `limiter` | 必填。限制器算法，例如 `Ratelimit.slidingWindow(20, '1 m')` 或 `Ratelimit.fixedWindow(...)`。    |
+| `redis`   | Upstash Redis 客户端。默认为 `Redis.fromEnv()`。                                                 |
+| `prefix`  | 基础键前缀。键形如 `<prefix>:<identifier>`。默认为 `agentkit:rateLimit`。                        |
+
+## 工具缓存
+
+`cachedTools` 接收一组 AI SDK 工具，并把每次 `execute` 调用的结果缓存到 Redis 中。它返回的还是同一组工具，因此输入与输出类型都保持不变。
+
+```ts
+import { cachedTools } from '@upstash/agentkit-ai-sdk';
+import { generateText, isStepCount, tool } from 'ai';
+import { z } from 'zod';
+
+const tools = cachedTools(
+  {
+    getWeather: tool({
+      description: 'Get the weather for a city',
+      inputSchema: z.object({ city: z.string() }),
+      execute: async ({ city }) => fetchWeather(city),
+    }),
+  },
+  { userId: 'user-123', ttlSeconds: 60 * 10 },
+);
+
+const { text } = await generateText({
+  model: 'anthropic/claude-sonnet-5.5',
+  tools,
+  stopWhen: isStepCount(5),
+  prompt: 'What is the weather in Paris?',
+});
+```
+
+缓存键为 `agentkit:toolCache:<userId>:<toolName>:<hash-of-input>`。其中的工具名是该工具在这一组工具中的键名。
+
+| 参数         | 描述                                                                                                  |
+| ------------ | ------------------------------------------------------------------------------------------------------ |
+| `userId`     | 必填。缓存条目所属的用户范围。可以是字符串，也可以是函数 `(input, options) => string`，为每次工具调用返回用户 ID。 |
+| `redis`      | Upstash Redis 客户端。默认为 `Redis.fromEnv()`。                                                        |
+| `ttlSeconds` | 每个缓存结果的存活时间（秒）。                                                                          |
+
+## 功能组合
+
+这些辅助函数相互独立，因此可以在同一次请求中使用其中多个。把各个工具集合展开到一个 `tools` 对象中即可：
+
+```ts
+const tools = {
+  ...createMemoryTools({ userId }),
+  ...createSearchTools({ schema, indexName: 'books' }),
+  ...cachedTools({ convertPrice }, { userId }),
+};
+```
+
+Upstash 文档提供了一个[完整路由示例](https://upstash.com/docs/redis/sdks/agentkit/ai-sdk#how-to-put-it-all-together-with-the-ai-sdk)：先检查速率限制，再携带记忆、搜索与缓存工具调用 `streamText`，并在流式传输结束时保存聊天。
+
+## 用户隔离
+
+`userId` 是记忆、聊天历史与缓存工具结果的唯一租户边界。
+请从经过验证的服务端会话中读取它（例如 Clerk、Auth.js、Supabase Auth 或 Auth0），绝不要从客户端可控的请求头、查询参数或请求体中读取。
+
+`userId` 为必填项，不能为空，也不能包含 `:`。
+
+## 遥测
+
+该包会通过 Redis 客户端所发起请求中的一个请求头，向 Upstash 上报自己的名称与版本。
+若要关闭此行为，可以给辅助函数传入 `enableTelemetry: false`，或设置 `UPSTASH_DISABLE_TELEMETRY` 环境变量。
+
+## 更多信息
+
+- [Upstash AgentKit 的 AI SDK 文档](https://upstash.com/docs/redis/sdks/agentkit/ai-sdk)
+- [GitHub 上的 Upstash AgentKit](https://github.com/upstash/agentkit)
+- [Next.js 示例应用](https://github.com/upstash/agentkit/tree/main/examples/ai-sdk-demo)

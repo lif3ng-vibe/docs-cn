@@ -7,7 +7,7 @@ title: "教程：90 秒内为一个功能生成文档"
 
 ## 你需要准备什么
 
-- 已安装 gstack（`git clone --single-branch --depth 1 https://github.com/garrytan/gstack.git ~/.claude/skills/gstack && cd ~/.claude/skills/gstack && ./setup`）
+- 已安装 gstack，并装上选择加入的 `dev-tools` 包（`/document-generate` 不在默认 Core-10 安装之内；结尾提到的 `/document-release` 位于 `release` 包）：`git clone --single-branch --depth 1 https://github.com/garrytan/gstack.git ~/.claude/skills/gstack && cd ~/.claude/skills/gstack && ./setup --pack dev-tools`（已有安装则用 `~/.claude/skills/gstack/setup --add-include document-generate`）
 - Claude Code 运行在任意至少有一处公开接口面（public surface）的项目里（一个 CLI 命令、一个导出函数、一个配置项、一个技能、一个 API 端点都算）
 - 大约 90 秒时间
 

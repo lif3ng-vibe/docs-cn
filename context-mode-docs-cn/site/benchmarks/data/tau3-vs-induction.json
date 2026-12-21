@@ -1,0 +1,273 @@
+{
+ "schema": "tau3-vs-induction/1",
+ "benchmark": "tau3-bench banking_knowledge",
+ "induction": {
+  "read_on": "2026-11-01",
+  "source": [
+   "https://www.induction.ai/docs/benchmarks",
+   "https://www.induction.ai/docs/benchmarks/tau3"
+  ],
+  "model": "gpt-5.6-sol",
+  "tasks": 97,
+  "trials": "not stated",
+  "user_simulator_model": "not stated",
+  "cost_basis": "Change at list prices, including the proxy's own model calls (their methodology page).",
+  "points": [
+   {
+    "effort": "medium",
+    "cost_change_pct": -37,
+    "accuracy_change_pct": 9,
+    "usd_per_run": {
+     "direct": 59,
+     "proxy": 37
+    },
+    "pass_pct": {
+     "direct": 28.6,
+     "proxy": 31.3
+    }
+   },
+   {
+    "effort": "xhigh",
+    "cost_change_pct": -60,
+    "accuracy_change_pct": -1,
+    "usd_per_run": {
+     "direct": 130,
+     "proxy": 52
+    },
+    "pass_pct": {
+     "direct": 40.0,
+     "proxy": 39.7
+    }
+   },
+   {
+    "effort": "max",
+    "cost_change_pct": -67,
+    "accuracy_change_pct": 7,
+    "usd_per_run": {
+     "direct": 225,
+     "proxy": 74
+    },
+    "pass_pct": {
+     "direct": 43.8,
+     "proxy": 47.1
+    }
+   }
+  ],
+  "toolathlon_cost_change_pct": {
+   "medium": -40,
+   "xhigh": -58,
+   "max": -55
+  },
+  "not_published": [
+   "number of trials",
+   "raw data",
+   "run logs",
+   "pre-registered plan",
+   "a way to rerun it",
+   "95% CI on the cost change",
+   "user simulator model"
+  ]
+ },
+ "context_mode": {
+  "status": "exploratory: these runs were not pre-registered. A pre-registered replication is running.",
+  "model": "claude-haiku-5-5 (agent and user simulator)",
+  "tasks": 96,
+  "excluded": [
+   "task_102: failed in both arms with an infrastructure error (OpenAI invalid_api_key in the harness), so it has no valid pair"
+  ],
+  "harness": {
+   "repo": "https://github.com/sierra-research/tau2-bench",
+   "commit": "122e2432b82d740e8f313f46f0a071729c404f39",
+   "domain": "banking_knowledge",
+   "retrieval": "bm25",
+   "seed": 300,
+   "trials": 1
+  },
+  "cost_basis": "Agent cost: the token counts Anthropic returned on each agent call, at Claude Haiku 5.5 list price (summarize.py). The user simulator cost is counted apart and is not in the change. The dedup step makes no model call of its own.",
+  "ci_method": "Paired bootstrap over tasks, 10,000 resamples, seed 1. Pass: Wilson 95% interval; exact McNemar test on the discordant pairs.",
+  "gateway_setting": "Repeated tool-output dedup on (off by default today).",
+  "direct": {
+   "date": "2026-10-30",
+   "raw": "/benchmarks/tau3/ce_1-direct.json.gz",
+   "source_doc": "docs/bench/tau3-cache-equal-1030.md"
+  },
+  "runs": [
+   {
+    "id": "dd_1",
+    "date": "2026-10-31",
+    "dedup_min_run_bytes": 1024,
+    "source_doc": "docs/bench/tau3-dedup-1030.md",
+    "tasks_paired": 96,
+    "trials": 1,
+    "cost_change_pct": -31.9,
+    "cost_change_ci95_pct": [
+     -46.7,
+     -11.3
+    ],
+    "agent_usd": {
+     "direct": 5.1727,
+     "gateway": 3.5201
+    },
+    "usd_per_task": {
+     "direct": 0.05388,
+     "gateway": 0.03667
+    },
+    "passed": {
+     "direct": 17,
+     "gateway": 21
+    },
+    "pass_pct": {
+     "direct": 17.7,
+     "gateway": 21.9
+    },
+    "pass_ci95_pct": {
+     "direct": [
+      11.4,
+      26.5
+     ],
+     "gateway": [
+      14.8,
+      31.1
+     ]
+    },
+    "discordant": {
+     "direct_only": 4,
+     "gateway_only": 8
+    },
+    "mcnemar_exact_p": 0.3877,
+    "raw_gateway": "/benchmarks/tau3/dd_1-gateway.json.gz",
+    "analysis": "/benchmarks/tau3/dd_1-paired-vs-direct.json"
+   },
+   {
+    "id": "n1_1",
+    "date": "2026-11-01",
+    "dedup_min_run_bytes": 1024,
+    "source_doc": "docs/bench/tau3-night-1101-r1.md",
+    "tasks_paired": 96,
+    "trials": 1,
+    "cost_change_pct": -33.2,
+    "cost_change_ci95_pct": [
+     -47.3,
+     -15.9
+    ],
+    "agent_usd": {
+     "direct": 5.1727,
+     "gateway": 3.4574
+    },
+    "usd_per_task": {
+     "direct": 0.05388,
+     "gateway": 0.03601
+    },
+    "passed": {
+     "direct": 17,
+     "gateway": 20
+    },
+    "pass_pct": {
+     "direct": 17.7,
+     "gateway": 20.8
+    },
+    "pass_ci95_pct": {
+     "direct": [
+      11.4,
+      26.5
+     ],
+     "gateway": [
+      13.9,
+      30.0
+     ]
+    },
+    "discordant": {
+     "direct_only": 8,
+     "gateway_only": 11
+    },
+    "mcnemar_exact_p": 0.6476,
+    "raw_gateway": "/benchmarks/tau3/n1_1-gateway.json.gz",
+    "analysis": "/benchmarks/tau3/n1_1-paired-vs-direct.json"
+   },
+   {
+    "id": "n2",
+    "date": "2026-11-01",
+    "dedup_min_run_bytes": 256,
+    "source_doc": "docs/bench/tau3-n2-1101.md",
+    "tasks_paired": 96,
+    "trials": 1,
+    "cost_change_pct": -43.6,
+    "cost_change_ci95_pct": [
+     -58.3,
+     -23.7
+    ],
+    "agent_usd": {
+     "direct": 5.1727,
+     "gateway": 2.9189
+    },
+    "usd_per_task": {
+     "direct": 0.05388,
+     "gateway": 0.0304
+    },
+    "passed": {
+     "direct": 17,
+     "gateway": 14
+    },
+    "pass_pct": {
+     "direct": 17.7,
+     "gateway": 14.6
+    },
+    "pass_ci95_pct": {
+     "direct": [
+      11.4,
+      26.5
+     ],
+     "gateway": [
+      8.9,
+      23.0
+     ]
+    },
+    "discordant": {
+     "direct_only": 8,
+     "gateway_only": 5
+    },
+    "mcnemar_exact_p": 0.5811,
+    "raw_gateway": "/benchmarks/tau3/n2-gateway.json.gz",
+    "analysis": "/benchmarks/tau3/n2-paired-vs-direct.json"
+   }
+  ],
+  "files": [
+   {
+    "url": "/benchmarks/tau3/analyze.py",
+    "sha256": "467fb93713bf6a2fca31bd41b237193a600a1828e22166039c68c9bfa5aede86"
+   },
+   {
+    "url": "https://github.com/contextmode/ci-agent-bench/releases/download/tau3-1101/ce_1-direct.json.gz",
+    "sha256": "82b84d9063b076b8fd8650b95547cc6546aa1bd3babb4dcdf6fea63b067cc165"
+   },
+   {
+    "url": "https://github.com/contextmode/ci-agent-bench/releases/download/tau3-1101/dd_1-gateway.json.gz",
+    "sha256": "445139c2479ef4e9cb544077ab01d1a9348cf2cc2b5582f06e8452d0094010d4"
+   },
+   {
+    "url": "/benchmarks/tau3/dd_1-paired-vs-direct.json",
+    "sha256": "88214604a1bf36dd94f6523b289300d0adea5257cd20ff9f2494aa70ea6db836"
+   },
+   {
+    "url": "https://github.com/contextmode/ci-agent-bench/releases/download/tau3-1101/n1_1-gateway.json.gz",
+    "sha256": "ce5b84591037a9c24c435334ce470596a97328fce0994c0b171aeb359f408197"
+   },
+   {
+    "url": "/benchmarks/tau3/n1_1-paired-vs-direct.json",
+    "sha256": "7fd9ce3fe99805585f79e615dfb89c7affc32bf5bfbedf1ca59ef44f49033a47"
+   },
+   {
+    "url": "https://github.com/contextmode/ci-agent-bench/releases/download/tau3-1101/n2-gateway.json.gz",
+    "sha256": "3ec4b78a3e58e359f6eaf38881633970118c05e3b6412db3965fd820e82457dd"
+   },
+   {
+    "url": "/benchmarks/tau3/n2-paired-vs-direct.json",
+    "sha256": "7278dd9920675ca306fa8633b3cd5c5ad99b76fb90e991eac24c4c6ac843e1ac"
+   },
+   {
+    "url": "/benchmarks/tau3/summarize.py",
+    "sha256": "14c4c9a2225e7e87f7f662402d807bb488574f8d53f9ee1aa58c142d76d6c8ee"
+   }
+  ]
+ }
+}

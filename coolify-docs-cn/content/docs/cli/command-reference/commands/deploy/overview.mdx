@@ -1,0 +1,35 @@
+---
+title: "Deploy"
+description: "Deploy a folder as a static site, or deploy resources and manage deployments"
+---
+
+# Deploy
+
+Deploy a folder as a static site, or deploy resources and manage deployments
+
+## 用法
+
+```sh
+coolify deploy [folder]
+```
+
+## 选项
+
+| 选项 | 类型 | 必填 | 默认值 | 说明 |
+| :--- | :--- | :---: | :--- | :--- |
+| `--app` | `string` | 否 | — | Deploy to this static site application UUID instead of the linked one |
+| `--domain` | `string` | 否 | — | Domains of a new application, comma-separated (default: a generated domain) |
+| `--environment` | `string` | 否 | `production` | Environment name for a new application |
+| `--name` | `string` | 否 | — | Name of a new application (default: the current folder name plus a random ID) |
+| `--no-link` | `boolean` | 否 | `false` | Do not write the link file .coolify.json |
+| `--project` | `string` | 否 | — | Project UUID for a new application (default: the only project) |
+| `--server` | `string` | 否 | — | Server UUID for a new application (default: the only usable server) |
+| `--spa` | `boolean` | 否 | `false` | Serve index.html for unknown paths of a new application (single-page app) |
+
+## 查看当前帮助
+
+```sh
+coolify deploy --help
+```
+
+已安装 CLI 的帮助信息会反映你的 CLI 版本实际支持的选项。

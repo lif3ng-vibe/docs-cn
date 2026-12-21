@@ -3,7 +3,17 @@ title: "参与贡献 gstack"
 ---
 
 
-感谢你想让 gstack 变得更好。无论你是在技能提示里修一个错别字，还是在搭建一个全新的工作流，本指南都能让你快速上手。
+感谢你想让 gstack 变得更好。无论你是在提交带最小复现的 bug 报告、分享一个参考修法，还是在本地原型化一个新工作流，本指南都会解释贡献如何运作、以及如何快速搭好环境。
+
+## 贡献如何运作
+
+**响应是开放的；代码供应链是封闭的。**
+
+- **Issue、最小复现与生产环境 bug 报告是杠杆最高的贡献**。我们快速分诊收到的报告，并快速修真实的 bug。
+- **外部 PR 作为高信噪比的 bug 报告、最小复现、参考实现与设计提案受到欢迎——不保证直接合并**。外部分支不跑我们同一套内部评测套件、长期稳定性测试或安全不变量。当外部 PR 指认了一个有效修法，我们会在自己的已验证内部管线里干净地重新实现它，以 handle 给你署名（`Co-authored-by:` 尾注与发布说明），并干净地关闭你的参考 PR、附上指向已验证修法与发布的链接。
+- **窄例外**：直接合并只发生在显式受信的维护者、或经完整内部评审与 CI 的小型、机械化核验的错别字与面向人类的文档修复上。
+
+响应目标、什么样的报告容易落地、署名如何运作，见[提交报告或 PR](#提交报告或-pr)。
 
 ## 快速开始
 
@@ -33,7 +43,7 @@ bun run typecheck:test   # expect "test typecheck ratchet: N known diagnostics, 
 
 （译注：typecheck 应无输出且退出码 0、约一秒；typecheck:test 应打印"N 条已知诊断、无新增"。）
 
-`typecheck` 覆盖产品代码（`browse/src`、`lib`、`scripts`、`bin`、`hosts` 及 `tsconfig.json` 的其他条目）且必须保持零错误。`typecheck:test` 把测试代码约束在提交的 `scripts/typecheck-test-baseline.json`：新的或重复的诊断都失败并点名文件、TS 码与消息；修好诊断也会失败，直到你用 `bun run typecheck:test --write-baseline` 锁进更小的额度。在改 `lib/cso/*.ts`？提交前跑 `bun run format:cso`；CI 跑 `format:cso:check`。三者都在必需的 `free-tests` 检查里。
+`typecheck` 覆盖产品代码（`browse/src`、`lib`、`scripts`、`bin`、`hosts` 及 `tsconfig.json` 的其他条目）且必须保持零错误。`typecheck:test` 把测试代码约束在提交的 `scripts/typecheck-test-baseline.json`：新的或重复的诊断都失败并点名文件、TS 码与消息；修好诊断也会失败，直到你用 `bun run typecheck:test --write-baseline` 锁进更小的额度。二者都跑在必需的 `free-tests` 检查里。
 
 现在编辑任意 `SKILL.md`，在 Claude Code 里调用它（如 `/review`），看着你的改动实时生效。开发完之后：
 
@@ -45,9 +55,11 @@ bin/dev-teardown               # deactivate — back to your global install
 
 gstack 自动从失败中学习。每个技能会话结束时，agent 复盘哪里出了问题（CLI 错误、走错的路、项目怪癖），把运营学习记进 `~/.gstack/projects/{slug}/learnings.jsonl`。后续会话自动浮出这些学习，所以 gstack 在你的代码库上随时间越来越聪明。
 
-无需设置。学习自动记录。用 `/learn` 查看。
+无需设置。学习自动记录。用 `/learn` 查看。要关掉自动记录，跑 `gstack-config set operational_learnings off`（细节见 [docs/troubleshooting.md](/troubleshooting/)）；显式的 `/learn` 条目照常工作。
 
 ### 贡献者工作流
+
+撞到 bug 时，让修法最快落地的办法是提一个聚焦的 issue，附最小复现与你的 doctor 输出（见 [Bug report](https://github.com/garrytan/gstack/blob/main/.github/ISSUE_TEMPLATE/bug_report.md)）。想先在自己的项目里原型化并实测一个修法：
 
 1. **正常使用 gstack**——运营学习自动捕获
 2. **查看你的学习**：`/learn` 或 `ls ~/.gstack/projects/*/learnings.jsonl`
@@ -59,18 +71,17 @@ gstack 自动从失败中学习。每个技能会话结束时，agent 复盘哪�
    cd .claude/skills/gstack && bun install && bun run build && ./setup
    ```
    Setup 创建逐技能目录、内含 SKILL.md 符号链接（`qa/SKILL.md -> gstack/qa/SKILL.md`），把每个技能的运行时资产（sections/、templates、checklists——SKILL.md、测试、构建产物与 `.tmpl` 源之外的一切）链在旁边，并询问你的前缀偏好。传 `--no-prefix` 跳过提示用短名。
-5. **修 issue**——你的改动在这个项目里立即生效
-6. **用真实使用来测试**——做那件烦你的事，验证它修好了
-7. **从你的 fork 开 PR**
+5. **原型化修法**——你的改动在这个项目里立即生效
+6. **用真实使用来测试**——验证 bug 在你改动之前复现、之后消失
+7. **从你的 fork 开 issue 或参考 PR**，附复现步骤与实机证据
 
-这是最好的贡献方式：在你真实的工作里、在真正感到疼痛的项目里修 gstack。
+我们把外部 PR 当作高信噪比的 bug 报告、复现、参考实现与设计提案。被接受的修法在我们的已验证内部管线里干净地重新实现、给你署名（`Co-authored-by:` 与发布说明），并在关闭你的参考 PR 时附上链接（见[提交报告或 PR](#提交报告或-pr)）。
 
-**CI 对 fork PR 做什么**。GitHub 绝不给 fork PR 本仓库的密钥，所以 CI 跑一切不需要密钥的东西：必需的 `free-tests` 检查（Linux 免费套件、typecheck、macOS 与 Windows 门）、Windows Smoke、Skill Docs Freshness、Workflow Lint、Version Gate、Quality gate、make-pdf gate，以及你的改动触及的路径触发门。E2E Evals 仍从你的 `Dockerfile.ci` 构建 CI 镜像但不发布，并跳过需要提供方 API key 的付费评测作业。那个跳过是预期的、不挡你的 PR。它也不是通过：维护者从本仓库的分支跑付费评测后才合并。首次贡献者的运行要等维护者批准。
+**CI 对 fork PR 做什么**。GitHub 绝不给 fork PR 本仓库的密钥，所以 CI 只跑不需要密钥的检查：`free-tests`（Linux 免费套件、typecheck、macOS 与 Windows 检查）、Windows Smoke、Skill Docs Freshness、Workflow Lint、Version Gate、Quality gate、make-pdf gate，以及你的改动触及的路径触发免费检查。E2E Evals 仍从你的 `Dockerfile.ci` 构建 CI 镜像但不发布，并跳过需要提供方 API key 的付费评测作业。首次贡献者的工作流运行要等维护者批准。因为外部 fork 分支不跑我们的内部评测套件、长期稳定性测试或安全不变量，fork PR 的代码或技能变更不会被直接合并；被接受的修法在内部重新实现并验证、给你完整署名，你的参考 PR 被干净地关闭并附指向已落地修法的链接（窄例外只适用于显式受信的维护者或小型、机械化核验的错别字与文档修复）。
 
 ### 会话感知
 
 同时开着 3 个以上 gstack 会话时，每个问题都会告诉你哪个项目、哪个分支、正在发生什么。不用再盯着问题想"这是哪个窗口来着？"格式在所有技能间一致。
-
 ## 在 gstack 仓库里开发 gstack
 
 当你编辑 gstack 技能又想在同一个仓库里用 gstack 实测它们时，`bin/dev-setup` 搞定接线。它创建指回你工作树的 `.claude/skills/` 符号链接（gitignored），让 Claude Code 用你的本地修改而不是全局安装。
@@ -99,7 +110,7 @@ gstack/                          <- your working tree
 └── ...
 ```
 
-Setup 在顶层创建真实目录（非符号链接）、内含 SKILL.md 符号链接，外加指向每个技能运行时资产（sections/、templates、checklists）的链接。别名技能（`_gstack-command`、`connect-chrome`）以改写副本安装、绝不做符号链接——编辑符号链接的别会损坏生成源。这确保 Claude 把它们发现为顶层技能而不是嵌套在 `gstack/` 下。名字取决于你的前缀设置（`~/.gstack/config.yaml`）。短名（`/review`、`/ship`）是默认。偏好命名空间名（`/gstack-review`、`/gstack-ship`）就跑 `./setup --prefix`。
+Setup 在顶层创建真实目录（非符号链接）、内含 SKILL.md 符号链接，外加指向每个技能运行时资产（sections/、templates、checklists）的链接。别名技能（`_gstack-command`、`connect-chrome`）以改写副本安装、绝不做符号链接——编辑符号链接的别会损坏生成源。这确保 Claude 把它们发现为顶层技能而不是嵌套在 `gstack/` 下。名字取决于你的前缀设置（`~/.gstack/config.yaml`）。短名（`/review`、`/gstack-ship`）是默认。偏好命名空间名（`/gstack-review`、`/gstack-ship`）就跑 `./setup --prefix`。
 
 ## 日常工作流
 
@@ -129,12 +140,12 @@ gbrain 已安装且可用（`bin/gstack-gbrain-detect --is-ok` 退出码 0）时
 
 ## 测试与评测
 
-Codex 评测与 GPT benchmark 适配器默认 `gpt-6-astra`：显式模型 > `GSTACK_CODEX_MODEL` > 默认。被测 Claude 模型（capture）默认 `claude-opus-5-5`、评审模型（judge）默认 `claude-fable-5-1`，经 `lib/eval-model.ts` 解析。被测模型换人时评审模型不动，因为它的标定 fixture 与它绑定：
+Codex 评测与 GPT benchmark 适配器默认 `gpt-6.3-astra`：显式模型 > `GSTACK_CODEX_MODEL` > 默认。被测 Claude 模型（capture）默认 `claude-opus-5-5`、评审模型（judge）默认 `claude-fable-5-2`，经 `lib/eval-model.ts` 解析。二者都是各自家族最新的模型（`lib/model-families.ts`），且评审模型与被测模型保持分开：
 
 - Claude 会话、PTY、Agent SDK 评测运行器与 Claude benchmark 适配器：显式模型 > `EVALS_MODEL` > `GSTACK_EVAL_MODEL_CAPTURE` > `GSTACK_EVAL_MODEL` > 默认。
 - 共享评审调用（含 benchmark 质量打分）：显式模型 > `GSTACK_EVAL_MODEL_JUDGE` > `GSTACK_EVAL_MODEL` > 默认。`EVALS_MODEL` 只作用于 capture 运行器，不作用于评审。
 
-预热保持 `claude-haiku-4-5`；蒸馏保持 `claude-haiku-4-5-20251001`。显式测试与历史 benchmark 模型选择仍然优先。这些评测默认独立于[运行时模型层级](https://github.com/garrytan/gstack/blob/main/docs/model-policy.md)钉定；层级新鲜度工作流不自动发现或更改评测模型。下方付费运行成本是默认值变更前的历史估算，不是新默认的实测。
+预热与蒸馏保持 `claude-haiku-5-5`。显式测试与历史 benchmark 模型选择仍然优先。这些评测默认独立于[运行时模型层级](https://github.com/garrytan/gstack/blob/main/docs/model-policy.md)钉定；层级新鲜度工作流不自动发现或更改评测模型。下方付费运行成本是这次默认值变更之前的历史估算，不是新默认的实测。
 
 ### 我该跑哪条命令？
 
@@ -144,9 +155,9 @@ Codex 评测与 GPT benchmark 适配器默认 `gpt-6-astra`：显式模型 > `GS
 | 修复期间跑单个免费测试文件 | `bun test <file>` | 免费、秒级 | 套件绝不裸跑 `bun test` |
 | 发布前跑完整免费验收 | `bun run test` | 免费、几分钟 | Bun 1.4.2 |
 | 从小机器跑完整免费套件 | `bun run test:ubicloud` | 计费 16-vCPU VM 上的免费套件、约 5 分钟 | `UBICLOUD_API_KEY`、`UBI_OWNER` |
-| 8 核以下机器上从 CI 清预门禁测试档——gstack 的默认（[CI 搬运](https://github.com/garrytan/gstack/blob/main/docs/pregate.md#ci-carry)） | 推送、`gstack-ci-carry wait --base main`，然后 `gstack-pregate --allow-repo-commands`（落后于 main 的分支先跑 `gh workflow run free-tests.yml --ref <branch>`） | 免费；复用你推送树上的绿色 Free Tests 运行 | 已推送分支、`gh` |
+| 8 核以下机器上从 CI 清预门禁测试档——gstack 的默认（[CI 搬运](https://github.com/garrytan/gstack/blob/main/docs/pregate.md#ci-carry)） | 推送、`gstack-ci-carry wait --base main`，然后 `gstack-pregate --allow-repo-commands`（落后于 main 的分支上，当 main 没改你的任何一行时，一次绿色的 pull request 运行仍算数；当某行 `CARRY_DIAGNOSIS:` 说不算时，先跑 `gh workflow run free-tests.yml --ref <branch>`） | 免费；复用你推送树上的绿色 Free Tests 运行 | 已推送分支、`gh` |
 | 无 CI 运行覆盖你的树时在 8 核以下机器清测试档（[远程门禁](https://github.com/garrytan/gstack/blob/main/docs/pregate.md#remote-gate)，选择性开启） | `gstack-pregate --stage tests --remote --spend-cap 2 --timeout 2700 --allow-repo-commands`（同一命令，带键或不带键） | 带键：一台计费 16-vCPU VM，整个免费档约 7 分钟 $0.06、最坏 $0.38；无键：免费、本地并行分片、只适合小选组（98 个文件 4 核 103 秒） | 带键：`UBICLOUD_API_KEY`、`UBI_OWNER`；无键：无 |
-| 跑策展的 Windows 安全子集 | `bun run test:windows`（CI：六个 `windows-latest` 作业、main 上每晚；PR 跑更短的 `windows-smoke` 检查，碰路径/文件名/进程代码的 PR 还会在 `Windows Scoped Tests` 里跑其改动的 Windows 安全测试文件） | 免费 | Windows、Git Bash |
+| 跑策展的 Windows 安全子集 | `bun run test:windows`（CI：八个 `windows-latest` 作业、main 上每晚；PR 跑更短的 `windows-smoke` 检查，碰路径/文件名/进程代码的 PR 还会在 `Windows Scoped Tests` 里跑其改动的 Windows 安全测试文件） | 免费 | Windows、Git Bash |
 | 在 Windows CI 上重跑选定的 Windows 安全测试文件 | `gh workflow run windows-scoped-tests.yml --ref <branch> -f files='<file> <file>'`（文件从 `bun run test:windows --list` 挑） | 免费 CI runner | 已推送分支、有工作流权限的 `gh` |
 | 刷新 Windows 时长种子 | `gh workflow run windows-free-tests.yml --ref <branch> -f record_durations=true`，然后提交 `free-test-durations-windows` 工件 | 免费 CI runner | 已推送分支、有工作流权限的 `gh` |
 | 跑原生 Windows 资格战役 | `gh workflow run native-qualification.yml --ref <branch> -f mode=<mode>`（[模式](https://github.com/garrytan/gstack/blob/main/docs/TESTING_INTERNALS.md#windows-free-lane)） | 免费 CI runner | 已推送分支、有工作流权限的 `gh` |
@@ -166,11 +177,10 @@ Codex 评测与 GPT benchmark 适配器默认 `gpt-6-astra`：显式模型 > `GS
 | 看某用例近几周运行的通过率 | `bun run eval:pass-rates --case <case-id>` | 免费 | 有仓库读权限的 `gh` |
 | 单测一个红用例对照 ship 门槛（MEETS 9/10） | `bun run scripts/ship-measure.ts measure --case <case-id> --round baseline`（[门槛](https://github.com/garrytan/gstack/blob/main/docs/TESTING_INTERNALS.md#ship-measure)） | 10 次试验（行为类 12 次）的 API 花费；单试验超 $2 先问、单用例 $25 止步 | 同付费覆盖 |
 | 测 main 最 flaky 的门禁用例（每周清扫） | `gh workflow run eval-sweep.yml --ref main [-f k=5] [-f cap_usd=150] [-f dry_run=true]`，或本地 `bun run scripts/ship-measure.ts sweep --dry-run`（[清扫](https://github.com/garrytan/gstack/blob/main/docs/TESTING_INTERNALS.md#ship-measure-sweep)） | 每 7 天至多 $150 API 花费（`ship_measure_sweep_budget_usd`）；`--dry-run` 免费 | 有仓库读权限的 `gh`；CI 分发需工作流权限 |
-| 回放付费门禁花了什么、以及每种选择或列车策略本会花多少（[回放](https://github.com/garrytan/gstack/blob/main/docs/TESTING_INTERNALS.md#replay-gate-cost)） | `bun run scripts/gate-cost-replay.ts --runs <完整门禁运行 id> --since <日期> --until <日期>`（筛查数字印为 screen-provisional、T2 落地前为启发式） | 免费；`gh` 读取、缓存在 `.context/gate-cost-cache` | 有仓库读权限的 `gh` |
+| 回放付费门禁花了什么、以及每种选择或列车策略本会花多少（[回放](https://github.com/garrytan/gstack/blob/main/docs/TESTING_INTERNALS.md#replay-gate-cost)） | `bun run crew/scripts/gate-cost-replay.ts --runs <full-gate run ids> --since <date> --until <date>`（筛查数字印为 screen-provisional、T2 落地前为启发式） | 免费；`gh` 读取、缓存在 `.context/gate-cost-cache` | 有仓库读权限的 `gh` |
 | 看审计成功指标与每周健康 | `bun run test:health [--since-days 7] [--json] [--enforce]` | 免费；5–20 分钟 `gh` 读取 | 有仓库读权限的 `gh` |
 
 旧命令名列在[已退役命令](#已退役命令)下。
-
 ### 设置
 
 开发与测试需要 Bun 1.4.2+；CI 钉定并测试 1.4.2。更早的 Linux 版本会在子进程垃圾回收期间关闭无关的活文件描述符，造成间歇性的浏览器与 HTTP fixture 失败（[上游诊断](https://github.com/oven-sh/bun/issues/34785#issuecomment-5020318035)）。
@@ -226,7 +236,7 @@ PR 付费门禁用显式的短行为 profile。每个被选中的质量评审仍
 | 本地完整免费套件 | 全部 993 文件、六 worker | 4m 35s |
 | 完整 Linux CI | 全部 993 文件、20 个隔离 runner | 测试步骤合计 1m 40s；含安装与汇总 3m 7s |
 
-2026-09-29 测试审计之后（[证据](https://github.com/garrytan/gstack/blob/main/docs/test-audit-2026-09.md)）：
+2026-09-29 测试审计之后（[证据](https://github.com/garrytan/gstack/blob/main/docs/archive/test-audit-2026-09.md)）：
 
 | 运行 | 覆盖 | 耗时 |
 |---|---|---|
@@ -242,7 +252,7 @@ PR 付费门禁用显式的短行为 profile。每个被选中的质量评审仍
 
 ### 第 1 层：静态校验（免费）
 
-`bun run test` 运行，它经 `scripts/test-free-shards.ts` 路由：N 个并发分片进程、严格输出契约——没有 bun 自身终端摘要行就退出的分片、或崩溃的 worker 都让运行失败，所以静默截断永远报不了绿。传 `--verbose` 转发完整子进程流；`--wall-timeout <秒>` 覆盖逐分片击杀期限。`GSTACK_FREE_JOBS=<n>` 覆盖分片数（只收数字、垃圾值大声报错），`GSTACK_FREE_RETRY_FLAKY=1` 选择性开启一次串行重试轮（面向系统调用监督的沙箱；本地默认关——开发机应该看得见 flake；必需的 CI 免费车道开启它并把每次 flake 通过上传为 `flake-ledger-<shard>` JSONL 工件；每周 test-health 运行在某文件于至少 20 次 main 运行中 flake 超过 5% 时失败，见[flake 台账](https://github.com/garrytan/gstack/blob/main/docs/TESTING_INTERNALS.md#flake-ledger)）。在云沙箱里？每次开机跑一次 `scripts/sandbox-doctor.sh` 让套件变绿（细节见 [docs/TESTING_INTERNALS.md](https://github.com/garrytan/gstack/blob/main/docs/TESTING_INTERNALS.md)），或干脆用 `bun run test:ubicloud` 绕开沙箱限制。套件绝不裸打 `bun test`：它会走遍全仓库、加载付费评测文件、且错过严格分类器。无需 API key。
+`bun run test` 运行，它经 `scripts/test-free-shards.ts` 路由：N 个并发分片进程、严格输出契约——没有 bun 自身终端摘要行就退出的分片、或崩溃的 worker 都让运行失败，所以静默截断永远报不了绿。传 `--verbose` 转发完整子进程流；`--wall-timeout <秒>` 覆盖逐分片击杀期限。`GSTACK_FREE_JOBS=<n>` 覆盖分片数（只收数字、垃圾值大声报错），`GSTACK_FREE_RETRY_FLAKY=1` 选择性开启一次串行重试轮（面向系统调用监督的沙箱；本地默认关——开发机应该看得见 flake；必需的 CI 免费车道开启它并把每次 flake 通过上传为 `flake-ledger-<shard>` JSONL 工件；每周 test-health 运行在某文件于 main 运行中 flake 超过 5% 时失败，见[flake 台账](https://github.com/garrytan/gstack/blob/main/docs/TESTING_INTERNALS.md#flake-ledger)）。在云沙箱里？每次开机跑一次 `scripts/sandbox-doctor.sh` 让套件变绿（细节见 [docs/TESTING_INTERNALS.md](https://github.com/garrytan/gstack/blob/main/docs/TESTING_INTERNALS.md)），或干脆用 `bun run test:ubicloud` 绕开沙箱限制。套件绝不裸打 `bun test`：它会走遍全仓库、加载付费评测文件、且错过严格分类器。无需 API key。
 
 - **技能解析器测试**（`test/skill-parser.test.ts`）——从 SKILL.md bash 块提取每条 `$B` 命令并对照 `browse/src/commands.ts` 的命令注册表校验。抓错拼、已删命令与非法快照旗标。
 - **技能校验测试**（`test/skill-validation.test.ts`）——校验 SKILL.md 只引用真实的命令与旗标、命令描述达到质量门槛。还交叉核对 AGENTS.md 与 docs/skills.md 的技能清单。
@@ -250,13 +260,12 @@ PR 付费门禁用显式的短行为 profile。每个被选中的质量评审仍
 - **Aside 渲染包装器**（`test/aside-render.test.ts`）——钉住 `lib/aside-render.ts` 的选项映射与生成脚本，并用假 `aside`/`browse` 可执行文件密闭驱动两台引擎（探测分类、stdout 契约、回环服务器策略、失败路径、超时击杀、引擎选择与运行中回退）；实机渲染（经真实 Aside 的 PDF + 截图）只在 Aside 开着的地方跑、别处自跳过。make-pdf 的渲染门（`make-pdf/test/e2e/*-gate.test.ts`）与 `test/skill-e2e-diagram.test.ts` 与引擎无关：走解析出的任一引擎（`browserAvailable()`——Aside，或 `bun run build:gates` 编译的 browse 二进制，Linux CI 就这么干），只在两者皆无时跳过。
 - **渲染 CLI**（`test/gstack-render-cli.test.ts`）——用假守护进程钉住 `bin/gstack-render.ts`（`GSTACK_SKIP_ASIDE=1` + `GSTACK_BROWSE_BIN`）：argv 守卫以用法行退出 1、`--help` 退出 0、先 `ENGINE=` 再 `OK <path>` 再围栏的 `EVAL`/`PAGE_ERRORS`、`--serve-root` 遏制、无浏览器首行、成功渲染后的提示退出。`make-pdf/test/cli-exit-codes.test.ts` 与 `make-pdf/test/setup-smoke.test.ts` 钉住 `pdf` 二进制的错误到退出码映射与 `$P setup` 的引擎报告。
 - **生成器测试**（`test/gen-skill-docs.test.ts`）——测模板系统：占位符正确解析、输出含旗标的值提示（如 `-d <N>` 而非只有 `-d`）、关键命令的增强描述（如 `is` 列合法状态、`press` 列按键示例）、以及模板的 `codex_default_prompt:` frontmatter 键到达 Codex `agents/openai.yaml` 的 `default_prompt`（无键的模板保持 `Use <name> for this task.`）且没有任何宿主的 SKILL.md 渲染携带该键。
-- **设计检测器、目录与 DESIGN.md**（`test/gstack-design-detect.test.ts`、`test/design-detect-contract.test.ts`、`test/design-catalog.test.ts`、`test/design-checklist-sync.test.ts`、`test/design-md.test.ts`、`test/frontend-scope.test.ts`、`test/impeccable-fixtures.test.ts`）——经 `test/fixtures/fake-impeccable.ts` 的假引擎驱动 `bin/gstack-design-detect.ts`（探测顺序、绝不执行仓库文件规则、`--changed` 目标白名单、`design_detector: off`、分析行、输出消毒），钉住目录不变量与生成的 `review/design-checklist.md`、往返 open DESIGN.md 读写器，并把真实引擎捕获（`test/fixtures/impeccable-*.json`、引擎 0.1.3）对照契约检查。`test/dom-dump-hygiene.test.ts` 经构建的 browse 二进制在真实 Chromium 页面里跑 `lib/dom-dump.js`；无二进制自跳过、CI 之外选择性开启（`GSTACK_DOM_DUMP_HYGIENE=1`）。
+- **设计检测器、目录与 DESIGN.md**（`test/gstack-design-detect.test.ts`、`test/design-detect-contract.test.ts`、`test/design-catalog.test.ts`、`test/design-checklist-sync.test.ts`、`test/design-md.test.ts`、`test/frontend-scope.test.ts`、`test/impeccable-fixtures.test.ts`）——经 `test/fixtures/fake-impeccable.ts` 的假引擎驱动 `bin/gstack-design-detect.ts`（探测顺序、绝不执行仓库文件规则、`--changed` 目标白名单、`design_detector: off`、分析行、输出消毒），钉住目录不变量与生成的 `review/design-checklist.md`、往返 open DESIGN.md 读写器，并把真实引擎捕获（`test/fixtures/impeccable-*.json`、引擎 0.1.3）对照契约检查。`test/dom-dump-hygiene.test.ts` 直接经 Playwright（绕过 browse 守护进程）在真实 Chromium 页面里跑 `lib/dom-dump.js`；只要装了 Playwright Chromium（或 `GSTACK_CHROMIUM_PATH`）就在 POSIX 上跑，Windows 或无 Chromium 时自跳过。
 - **层级对齐不变量**（`test/e2e-tier-alignment.test.ts`）——对 touchfiles 依赖清单点名的每个自门控 `test/skill-e2e-*.test.ts`，文件 `EVALS_TIER` 自门控必须与其在 `E2E_TIERS` 声明的层级一致。杀掉"惰性降级"这类：测试在 `touchfiles.ts` 里换了层、文件还门控在旧层、继续在错车道跑。未映射或混合层级的文件被报告、绝不静默跳过。
-- **目录预算**（`test/catalog-budget.test.ts`）——给聚合发现面上限：每个技能 frontmatter `name` + `description`（每个宿主每次会话加载的东西）之和须低于 1,452 token 等价物、每技能 260 字节。计数经 `test/helpers/skill-census.ts` 的共享清点（物理文件、编写技能与注册条目——三个刻意不同的计数）。加技能？失败消息带重测 + 棘轮协议。
+- **目录预算**（`test/catalog-budget.test.ts`）——给聚合发现面上限：每个技能 frontmatter `name` + `description`（每个宿主每次会话加载的东西）之和须低于 2,356 token 等价物，每技能 260 字节上限、每条 description（折叠空白后）160 字符上限——因为 Claude Code 会在技能列表里截断更长的 description。计数经 `test/helpers/skill-census.ts` 的共享清点（物理文件、编写技能与注册条目——三个刻意不同的计数）。加技能？失败消息带重测 + 棘轮协议。
 - **上下文预算棘轮**（`test/context-budget-ratchet.test.ts`）——对目录预算盖不住的两本 token 账设 CI 天花板：常开的全 frontmatter 聚合与每技能每次调用的急切 token（SKILL.md + 强制读取引用），经 `lib/context-bill.ts` 对照 `test/fixtures/context-budget.json` 评分。新技能没有天花板就失败；删掉的技能的天花板必须修剪。正当增长或已落地的削减：重跑 `bun test/helpers/capture-context-budget.ts` 并在同一提交里交刷新的 fixture，让这个变更在 diff 里是一个看得见的决定。
 - **技能到 bin 漂移棘轮**（`test/skill-bin-drift.test.ts`）——`scripts/skill-bin-drift.ts` 静态读取技能模板、雕刻小节、references 与 Claude 宿主渲染里的每个 gstack bin 调用（绝不执行 bin），技能点名 `bin/` 里没有的 bin 或该 bin 解析器不收的旗标时以 `DRIFT_UNKNOWN_BIN` 或 `DRIFT_UNKNOWN_FLAG` 在 file:line 失败。已知漏网住在 `test/fixtures/skill-bin-drift-allowlist.json`，它只缩不涨：新发现失败，不再复现的条目也失败。单个技能用 `bun run scripts/skill-bin-drift.ts --skill <名>` 检查；解析器宽松或无用法文本的 bin 被报告、不失败。
-- **依赖安全回归**（`test/dependency-security.test.ts`）——跑 `bun test test/dependency-security.test.ts` 检查解析出的 `sharp`、`adm-zip`、`qs` 与 `@hono/node-server` 版本下限、加载 Sharp、验证普通 ZIP 解压、并拒绝经目标文件或目标目录符号链接的解压。符号链接用例在 Windows 跳过。这些检查补充 OSV 扫描；不改变其既有豁免。
-
+- **依赖安全回归**（`test/dependency-security.test.ts`）——跑 `bun test test/dependency-security.test.ts` 检查解析出的 `sharp`、`adm-zip`、`qs`、`@hono/node-server` 与 `hono` 版本下限、加载 Sharp、验证普通 ZIP 解压、并拒绝经目标文件或目标目录符号链接的解压。符号链接用例在 Windows 跳过。这些检查补充 OSV 扫描；不改变其既有豁免。
 ### 第 2 层：经 `claude -p` 的 E2E
 
 以 `--output-format stream-json --verbose` 把 `claude -p` 拉成子进程、流式读 NDJSON 拿实时进度、扫浏览器错误。这是最接近"这技能端到端真的能用吗"的东西。
@@ -329,7 +338,7 @@ bun run eval:bg:periodic     # periodic tier (CI: evals-periodic.yml)
 
 没有任何测试让模型给技能文字打分。留下的评审模型给 agent 产出的东西打分，在各自的付费用例里（如 `test/llm-judge-recommendation.test.ts` 与 QA、设计 E2E 文件里的结果评审）。多个技能必须以同一方式陈述的事实改为免费检查，例如 `test/review-bot-history-facts.test.ts`。
 
-评审模型默认 `claude-fable-5-1`；每次运行用 `GSTACK_EVAL_MODEL_JUDGE` 覆盖（经 `lib/eval-model.ts` 按上述顺序解析）。每个被打分维度是同一 prompt 的 3 份并发采样面板；每维度面板中位数（至少 2/3 采样）须达到该用例的阈值。出错样本让面板失败。需要 `ANTHROPIC_API_KEY`。`test/helpers/llm-judge.ts` 直接调 Anthropic API（不经 `claude -p`），所以在哪都能跑、包括 Claude Code 里。
+评审模型默认 `claude-fable-5-2`；每次运行用 `GSTACK_EVAL_MODEL_JUDGE` 覆盖（经 `lib/eval-model.ts` 按上述顺序解析）。每个被打分维度是同一 prompt 的 3 份并发采样面板；每维度面板中位数（至少 2/3 采样）须达到该用例的阈值。出错样本让面板失败。需要 `ANTHROPIC_API_KEY`。`test/helpers/llm-judge.ts` 直接调 Anthropic API（不经 `claude -p`），所以在哪都能跑、包括 Claude Code 里。
 
 ### 付费测试 touchfiles
 
@@ -382,7 +391,6 @@ bun run eval:bg:periodic     # periodic tier (CI: evals-periodic.yml)
 每个工作流把第三方 action 钉到提交 SHA（`test/workflow-action-pins.test.ts`）。PR 模板（`.github/PULL_REQUEST_TEMPLATE.md`）要证据——跑过的测试、评测输出——而不是承诺。
 
 测试直接对 browse 二进制跑——不需要 dev mode。需要 Aside 本体的（`test/skill-e2e-aside.test.ts`、Aside 的 qa/设计用例、`test/aside-render.test.ts` 的实机渲染）只在开着 Aside 应用的 Mac 上跑、别处自跳过；make-pdf 的渲染门与 `/diagram` E2E 走解析出的任一引擎，所以 CI 在它用 `bun run build:gates` 构建的 browse 二进制上跑。
-
 ## 编辑 SKILL.md 文件
 
 SKILL.md 文件是**从 `.tmpl` 模板生成的**。不要直接编辑 `.md`——你的改动会在下次构建被覆盖。
@@ -500,7 +508,7 @@ bun run skill:check
 3. 动态模板发现为每个宿主渲染与 `gstack/llms.txt` 接上它。它填不上的两处：`lib/doctor-components.ts` 里 `SKILL_REQUIREMENTS` 的行（诊断器的 `--for <skill>` 表；`test/doctor-components.test.ts` 对没有行的技能目录失败，同一次生成重渲染 `bin/gstack-doctor-components.sh`），以及读者找到该技能的目录行（README.md、AGENTS.md、`docs/skills.md`、`docs/PROJECT_STRUCTURE.md`、根 `SKILL.md.tmpl` 路由器）
 4. 预算它：跑 `bun test/helpers/capture-context-budget.ts` 并提交刷新的 `test/fixtures/context-budget.json`——上下文预算棘轮对没有天花板的技能失败；目录预算（`test/catalog-budget.test.ts`）直到按其失败消息里的协议棘轮上限才通过，数字引用在 CLAUDE.md、本文件与 `docs/CONTRIBUTOR_REFERENCE.md`
 5. 提交 `{skill}/SKILL.md`（模板 `preamble-tier` ≥2 时连同生成的 `{skill}/sections/preamble.md`）；外部宿主输出在安装期生成且被 gitignore
-6. 给证据台账 `docs/inventory/evidence.json` 加行（[ETHOS.md 第 9 条：赚得位置](/ethos/#9-赚得位置earn-its-place)）：前沿模型上有帮助的证据（`sources`、`models`、`prompt: preset`、`scope`、`masked: true` 与结果限制的 `caveats`），或 `status: untested` 加 `reason`、具体 `plan`（`test/fixtures/skill-evals/<skill>/tasks.json` 或 /eval-plan 预注册）、`owner` 与 `measure_by` 日期。`test/inventory.test.ts` 对没有有效行的技能失败；`bin/gstack-inventory --check` 点名问题，`bin/gstack-inventory` 刷新 `docs/inventory.md` 的带日期快照
+6. 给证据台账 `docs/inventory/evidence.json` 加行（[ETHOS.md 第 9 条：赚得位置](/ethos/#9-赚得位置earn-its-place)）：前沿模型上有帮助的证据（`sources`、`models`、`prompt: preset`、`scope`、`masked: true` 与结果限制的 `caveats`），或 `status: untested` 加 `reason`、具体 `plan`（`test/fixtures/skill-evals/<skill>/tasks.json` 或 /eval-plan 预注册）、`owner` 与 `measure_by` 日期。`test/inventory.test.ts` 对没有有效行的技能失败；`bin/gstack-inventory --check` 点名问题（含 `docs/inventory.md` 或 `docs/skills.md` 的漂移），`bin/gstack-inventory` 刷新 `docs/inventory.md` 的带日期快照与 `docs/skills.md` 的 `Evidence` 列
 
 ## Conductor 工作区
 
@@ -521,18 +529,17 @@ Conductor 创建新工作区时 `bin/dev-setup` 自动跑。它探测主 worktre
 
 ## 需要知道的事
 
-- **SKILL.md 文件是生成的**。改 `.tmpl` 模板，不是 `.md`。跑 `bun run gen:skill-docs` 重新生成。同一次运行从 `lib/design-catalog.ts` 生成 `review/design-checklist.md`、从 `lib/dom-dump-script.ts` 生成 `lib/dom-dump.js`：改那些源，绝不改生成文件（`test/design-checklist-sync.test.ts` 对漂移失败）。tier 2+ 技能还得到生成的 `sections/preamble.md`——`scripts/resolvers/preamble-hoist.ts` 渲染的共享 preamble：改 preamble resolver，绝不该文件。
-- **TODOS.md 是统一待办**。按技能/组件组织、P0–P4 优先级。`/ship` 自动检测完成项。所有规划/评审/复盘技能读它取上下文。
-- **browse、make-pdf、design 与 `lib/` 源变更需要重建**。碰了 `browse/src/*.ts`、`make-pdf/src/*.ts`、`design/src/*.ts` 或 `lib/` 下任何东西（二进制内嵌的正式 `claude-bin.ts`、`error-handling.ts`、`aside-render.ts`，加 `design-catalog.ts`——其 `MOCKUP_NEVER_NAMES` 内嵌进 design 二进制的模型稿 prompt；`browse/src` 再导出前三个）就跑 `bun run build`。`./setup` 自己也做同样判断：三个二进制缺一、或那些源/`package.json`/`bun.lock` 比 browse 二进制新时就重建（`test/setup-needs-build.test.ts` 钉住该决策）。
+- **SKILL.md 文件是生成的**。改 `.tmpl` 模板，不是 `.md`。跑 `bun run gen:skill-docs` 重新生成。同一次运行从 `lib/design-catalog.ts` 生成 `review/design-checklist.md`、从 `lib/dom-dump-script.ts` 生成 `lib/dom-dump.js`、并生成 `docs/context-bill.md`（由 `lib/context-bill.ts` 从技能树与 `docs/context-bill-measured.json` 渲染）：改那些源，绝不改生成文件（`test/design-checklist-sync.test.ts` 与 `test/context-bill-doc.test.ts` 对漂移失败）。tier 2+ 技能还得到生成的 `sections/preamble.md`——`scripts/resolvers/preamble-hoist.ts` 渲染的共享 preamble：改 preamble resolver，绝不该文件。
+- **TODOS.md 是统一待办**。按技能/组件组织、P0–P4 优先级。`/gstack-ship` 自动检测完成项。所有规划/评审/复盘技能读它取上下文。
+- **browse、make-pdf、design 与 `lib/` 源变更需要重建**。碰了 `browse/src/*.ts`、`make-pdf/src/*.ts`、`design/src/*.ts` 或 `lib/` 下任何东西（二进制内嵌的正式 `claude-bin.ts`、`error-handling.ts`、`aside-render.ts`，加 `design-catalog.ts`——其 `MOCKUP_NEVER_NAMES` 内嵌进 design 二进制的视觉稿 prompt；`browse/src` 再导出前三个）就跑 `bun run build`。`./setup` 自己也做同样判断：三个二进制缺一、或那些源/`package.json`/`bun.lock` 比 browse 二进制新时就重建（`test/setup-needs-build.test.ts` 钉住该决策）。
 - **dev mode 遮蔽你的全局安装**。项目本地技能优先于 `~/.claude/skills/gstack`。`bin/dev-teardown` 恢复全局的。
 - **Conductor 工作区独立**。每个工作区是自己的 git worktree。`bin/dev-setup` 经 `conductor.json` 自动跑。
 - **`.env` 跨 worktree 传播**。主仓库设一次，所有 Conductor 工作区都有。
 - **`.claude/skills/` 被 gitignore**。符号链接绝不进库。
 - **绝不在 `setup` 里写裸 `ln -snf`**。setup 的每个链接点必须经 `IS_WINDOWS` 探测旁的 `_link_or_copy SRC DST` 辅助。辅助在 Unix 保持 `ln -snf`、在无开发者模式的 Windows 切到 `cp -R` / `cp -f`——那里裸 `ln -snf` 产出 `git pull` 后不刷新的冻结副本。`test/setup-windows-fallback.test.ts` 用静态不变量强制——辅助体之外一次裸 `ln` 调用即 CI 失败。
 - **同步子 agent 分发必须声明旗标**。Claude Code 默认后台运行 Agent 工具子 agent（v2.1.198 起），所以任何分发子 agent 并消费其输出的模板步骤必须带 `run_in_background: false`。用 `{{FOREGROUND_DISPATCH_NOTE}}` 占位符（`scripts/resolvers/constants.ts`）而不是手写指引，并在同一提交把生成的携带文件加进 `test/run-in-background-guidance.test.ts` 的 `GENERATED_WITH_GUIDANCE`——其结构扫描器对缺旗标的生成分发祈使句让 CI 失败。
-- **绝不删除或覆盖 setup 证明不了是 gstack 的技能条目**。setup（链接器、别名安装器、两个前缀切换清理）与 `bin/gstack-relink` 的每个破坏性站点都经所有权辅助（setup 的 `_claude_entry_is_ours` / `_claude_entry_owned_strongly`、relink 的 `_entry_is_ours` / `_entry_owned_strongly`）。退役技能修剪（`_prune_stale_generated`）经自己的门应用同样的强弱切分：真实宿主目录只有当其 SKILL.md 带生成横幅（`_owned_for_windows_refresh`）才是候选；宿主符号链接只在解析进 gstack（`_gstack_target_is_ours`）时移除；带横幅的真实目录经 `_cleanup_weak_dir` 清理；渲染树内的符号链接绝不跟随。指向 gstack 的符号链接或 `.gstack-owned` 标记证明整个目录；逐字节相同或带生成横幅的 SKILL.md 只证明那个文件，有出入的先挪到 `~/.gstack/backups/skills/<ts>/`。`test/setup-link-ownership.test.ts`、`test/setup-cleanup-orphans.test.ts`、`test/setup-prune-stale-generated.test.ts` 与 `test/relink.test.ts` 钉住它。在 TODOS.md 里立案的共享辅助落地之前，规则在两个脚本里各有一份：两处都要改。宿主渲染修剪（`bin/gstack-host-renders.sh` 的 `gstack_prune_host_renders`，#1694）对检出不服务的宿主渲染目录应用同样切分：指向检出的链接走、被证明生成的文件挪 `~/.gstack/backups/host-renders/<ts>-<id>/`、其余留下、只有清空的目录移除（`test/host-renders-prune.test.ts`）。
+- **绝不删除或覆盖 setup 证明不了是 gstack 的技能条目**。setup（链接器、别名安装器、两个前缀切换清理）与 `bin/gstack-relink` 的每个破坏性站点都经所有权辅助（setup 的 `_claude_entry_is_ours` / `_claude_entry_owned_strongly`、relink 的 `_entry_is_ours` / `_entry_owned_strongly`）。退役技能修剪（`_prune_stale_generated`）经自己的门应用同样的强弱切分：真实宿主目录只有当其 SKILL.md 带生成横幅（`_owned_for_windows_refresh`）才是候选；宿主符号链接只在解析进 gstack（`_gstack_target_is_ours`）时移除；带横幅的真实目录经 `_cleanup_weak_dir` 清理；既没有 SKILL.md 也没有标记（早前升级搁浅留下的）的真实目录只丢 gstack 的链接；渲染树内的符号链接绝不跟随。这些清理还会向 `sections/` 这类真实子目录里看一层，找 gstack 的链接与逐字节相同的副本，且只移除被它们清空的子目录（`test/retired-skill-sections-cleanup.test.ts`）。指向 gstack 的符号链接或 `.gstack-owned` 标记证明整个目录；逐字节相同或带生成横幅的 SKILL.md 只证明那个文件，有出入的先挪到 `~/.gstack/backups/skills/<ts>/`。`test/setup-link-ownership.test.ts`、`test/setup-cleanup-orphans.test.ts`、`test/setup-prune-stale-generated.test.ts` 与 `test/relink.test.ts` 钉住它。在 TODOS.md 里立案的共享辅助落地之前，规则在两个脚本里各有一份：两处都要改。宿主渲染修剪（`bin/gstack-host-renders.sh` 的 `gstack_prune_host_renders`，#1694）对检出不服务的宿主渲染目录应用同样切分：指向检出的链接走、被证明生成的文件挪 `~/.gstack/backups/host-renders/<ts>-<id>/`、其余留下、只有清空的目录移除（`test/host-renders-prune.test.ts`）。
 - **`./setup` 绝不因 Chromium 失败**。Playwright 引导（setup 第 `# 2` 节）尽力而为且有界：每次失败变成原因码（`skipped`、`chromium-install`、`chromium-install-timeout`、`chromium-install-locked`、`windows-no-node`、`windows-node-modules`、`post-install-launch`），与依赖浏览器的技能一起打印在最终摘要里，技能注册照常跑。`GSTACK_PLAYWRIGHT_INSTALL_TIMEOUT=<秒>`（默认 600）限下载；`GSTACK_SKIP_PLAYWRIGHT=1` 跳过它——无浏览器机器或 setup-only 测试循环的正确旋钮。`GSTACK_SKIP_ASIDE=1` 让浏览器摘要（如同技能的探测与渲染器）把 Aside 当缺席，所以摘要绝不承诺引导没交付的回退（`test/setup-browser-hint.test.ts`）。引导之后加的任何东西必须保持不依赖浏览器。`test/setup-playwright-best-effort.test.ts` 钉住该块。
-
 ## 在真实项目里测试你的改动
 
 **这是开发 gstack 的推荐方式**。把你的 gstack 检出符号链接进你实际使用它的项目，改动在你做真实工作时实时生效。
@@ -573,7 +580,7 @@ rm .claude/skills/gstack
 以一种前缀设置安装后想切换：
 
 ```bash
-cd .claude/skills/gstack && ./setup --no-prefix   # switch to /qa, /ship
+cd .claude/skills/gstack && ./setup --no-prefix   # switch to /qa, /gstack-ship
 cd .claude/skills/gstack && ./setup --prefix       # switch to /gstack-qa, /gstack-ship
 ```
 
@@ -596,29 +603,43 @@ bun install && bun run build && ./setup
 
 issue 处于开放、parked 或关闭；关闭意味着修复、重复或不予修复，各自理由写在关闭评论里。我们打算以后修的 issue 保持开放、挂 `parked` 标签、留一条评论说明它在哪里被跟踪（TODOS.md 主题或追踪 issue）以及什么能修好它。替维护者分流的 agent 以其 bot 身份（Capy 上的 `capy-ai[bot]`）发这些评论，绝不用维护者本人账号。Capy 上只经 `tools.pr.comment` 评论，绝不用 `gh pr comment`、`gh issue comment` 或 `gh api`——`gh` 以维护者身份运行。完整规则（含标签与关闭理由）在 [docs/triage.md](https://github.com/garrytan/gstack/blob/main/docs/triage.md)。
 
-## 社区 PR 分流（波次流程）
+## 提交报告或 PR
 
-社区 PR 积压时，把它们攒成主题波次：
+**响应是开放的；代码供应链是封闭的。** Issue、最小复现与生产 bug 报告是对 gstack 杠杆最高的贡献方式。我们快速分诊报告、在内部发布已验证的修法。
 
-1. **归类**——按主题分组（安全、功能、基础设施、文档）
-2. **去重**——两个 PR 修同一件事时，选改动行数少的。另一个带指向胜者的说明关闭。
-3. **收集分支**——创建 `pr-wave-N`，合并干净的 PR、为脏的解冲突、用 `bun run test && bun run build` 验证
-4. **带着上下文关闭**——每个被关闭的 PR 得到一条解释为什么、以及（若有）什么取代它的评论。贡献者做了真实的工作；用清晰的沟通尊重它。跑波次的 agent 以其 bot 身份发这些说明，绝不用维护者本人账号。
-5. **作为一个 PR 发布**——单 PR 进 main，全部署名保留在合并提交里。附一张什么合并了、什么关闭了的汇总表。
+gstack 的日常维护由为 Garry Tan 工作的 AI agent 完成。它们分诊 issue 与 PR，把被接受的修法在我们已验证的内部管线里干净地重新实现在当前 main 上（完整测试、评测套件、长期稳定性测试、安全不变量与发布门禁），并以 handle 给贡献者署名（`Co-authored-by:` 尾注、PR 链接与发布说明）。这就是为什么 main 上几乎每个提交都署名 Garry，也是为什么被采纳的外部 PR 通常显示"Closed"而不是"Merged"。
 
-第一波示例见 [PR #205](https://github.com/garrytan/gstack/pull/205)（v0.8.3）。
+**你的 PR 会经历什么**。外部 PR 作为高信噪比的 bug 报告、复现、参考实现与设计提案受到欢迎——不保证直接合并。外部代码按不可信对待。我们只把你的 diff 当文本读，绝不 checkout、运行或构建它。然后三件事之一会发生：
 
-## 移植贡献者的 PR
+- **小型、机械化核验的错别字或面向人类的文档修复**（比如 README），或显式受信维护者的 PR，可在完整内部评审、对照 main 核验每个链接/命令/安装步骤、以及 CI 之后直接合并。
+- **一个显然正确的小修**——不含其测试约 40 行以内——即便收益不大也会采纳。我们在当前 main 上干净地重新实现并给你署名（`Co-authored-by:` 与发布说明）。这类每天至多采纳一个。
+- **其余一切**，包括任何会运行的东西、以及任何 agent 会加载的 Markdown（`SKILL.md` 文件及其模板、`AGENTS.md`、`CLAUDE.md`、prompt），通过下列标准时在我们已验证的内部管线里干净地重新实现并署名，不通过则以简短清晰的解释关闭。
 
-有时落地外部 PR 的正确方式是移植：diff 是对的，但它坐在旧基点上、测试需要我们的 fixture、或仓库的门（生成渲染、体积钉、CHANGELOG 条目）只有维护者能收尾。移植保留贡献者的署名并给他们清楚的答复；以下步骤是维护者编队所循规则的仓库版（[docs/captain.md](/captain/#编队之外的贡献)）。
+修法在内部重新实现后，我们会在你的 PR 上评论已验证修法与发布的链接，并干净地关闭你的参考 PR。到 2026 年 11 月 15 日为止的一个月里，这里开出的 124 个外部 PR 中有 4 个按原样合并，54 位外部贡献者作为共同作者出现在 main 的提交里。
 
-1. **在任何东西运行它之前，把 diff 当不可信输入**。读它的范围、网络出站、凭据、新依赖、CI 权限变更与被弱化或删除的测试。fork 的绿色检查证明不了本检出的事：移植头在 PR 开启前得到自己的聚焦评审与免费档（迭代时 `bun run test:quick`、最终树上一次 `bun run test`）。
-2. **他们的提交保持他们的**。把贡献者的提交 cherry-pick 或 rebase 到当前基点、署名完好（`git cherry-pick -x` 在消息里保留源 SHA）。必须改写的提交保留他们作 author、为编辑者加 `Co-authored-by:` 尾注。绝不把他们的工作折进你名下的提交，绝不猜邮箱：用他们提交上的身份。
-3. **你的修复合在其上、作独立提交**。基础合并、生成文件、测试修理、CHANGELOG 条目与版本打戳是你的提交、排在他们的之后，所以 `git log` 与 PR 的提交清单显示谁做了什么。squash 合并在 squash 消息携带其 `Co-authored-by:` 行时保住署名；说"已落地"之前检查合并提交。
-4. **在移植里说明**。PR 正文第一段点名原 PR 与作者、列出你在其 diff 之上改了什么。移植的 `## Approvals` 节（仓库使用时）记录谁要求的移植。
-5. **以具体的致谢关闭原件**。移植落地后，在他们的 PR 上评论：落了什么（移植的编号与版本）、你改了什么为什么、并就他们修的具体那件事具名致谢。然后关闭。agent 以其 bot 身份发那条评论，绝不用维护者本人账号。不落地就关闭一个贡献是维护者的决定、绝不是车道的：先问；答案是"不"时，在同一条评论里说为什么。
+**什么样的报告或 PR 容易被采纳。**
 
-移植不是重写。贡献者的方案是你不会落地的那种时，在他们的 PR 上直说，并按 [issue 分流](#issue-分流)关闭或搁置，而不是以他们的名义发布另一个变更。
+1. 证据：能在当前 main 上复现它的步骤，或一个修复之前失败的测试。
+2. 真实后果：坏了什么、对谁。
+3. 它对多数 gstack 用户或维护者自己的环境要紧。Windows 与 Gemini 模型只有[最小支持](/support-tiers/)，所以那边的报告得坏掉安装、启动或一个核心技能才算数。
+
+**什么时候有回音**。我们的目标是 48 小时内由 `capy-ai[bot]` 发出第一次回复。它说明我们会做什么：已修复（附 PR 与版本）、重复（附链接）、还差某一个具体事实、不打算做（附原因）、或已采纳。
+
+**开放 PR 上限**。多数人碰不到它。如果最近 30 天里你有 3 个或更多 PR 在这里未被采纳地关闭、且你已裁决的 PR 里被采纳的不足四分之一、且最近 90 天没有任何一个被采纳，那么你同时最多开 3 个 PR，多余的会带说明关闭。它绝不适用于最近 90 天内有 PR 被采纳（合并或重建）的人，所以只要你的一个 PR 被采纳它就解除。
+
+## 贡献者的 PR 如何落地
+
+以下是维护者的步骤；[提交报告或 PR](#提交报告或-pr) 是同一政策从贡献者一侧的表述。维护者编队遵循同一条规则（[crew/docs/captain.md](/crew-captain/#编队之外的贡献)）。
+
+1. **把 diff 当不可信输入**。只当文本读：看范围、网络出站、凭据、新依赖、CI 权限变更、以及被弱化或删除的测试。绝不 checkout、运行或构建它。fork 的绿色检查证明不了这个检出的任何事。
+2. **48 小时内回复，7 天内裁决**。每个外部 issue 与 PR 都在 48 小时内得到来自 bot 身份的第一次回复，说明接下来会发生什么，并在一周内得到裁决：采纳、重复（附链接）、还差某一个点名的事实、或不打算做。只有通过[提交报告或 PR](#提交报告或-pr) 里的检验才采纳；其余以简短、友善的理由关闭。检验定不了的个案交给维护者。
+3. **直接合并只限窄的、已验证的例外**。外部直接合并只发生在显式受信的维护者、或小型机械化核验的错别字与面向人类的文档修复上，且前提是对照 main 核验了每个链接、命令与安装步骤，并通过完整内部评审与 CI。任何会运行的东西、任何 agent 会加载的 Markdown（`SKILL.md` 文件与模板、`AGENTS.md`、`CLAUDE.md`、`CREW.md`、prompt），永远在内部重建。
+4. **其余一切从当前 main 重写**。车道在自己的分支上用自己的测试、仓库的门禁与一份 CHANGELOG 片段写出该变更。贡献者的提交一个都不进树。一个显然正确的、约 40 行以内（算修法、不算其测试）的小修即便收益不大也会采纳，这类 PR 每天至多一个。每个由外部 PR 驱动的被接受修法都给贡献者带 `Co-authored-by:` 尾注。把他们的 PR head 作为 ref 取回但不 checkout（`git fetch origin +pull/<n>/head:refs/contrib/<n>`；`+` 让重新取回能跟上 force-push），然后跑 `crew/bin/gstack-coauthor-trailers origin/main..refs/contrib/<n>` 列出其提交的作者；默认范围只含你自己的提交、找不到共同作者。fork 的提交可以点名任何人，所以用 `--message <msgfile>` 重跑时只保留 PR 背后的贡献者、用 `--exclude <email>` 丢掉无关的提交作者。绝不猜邮箱；用他们提交上的身份。
+5. **在修法里给他们署名**。PR 正文在第一段点名原 PR 与作者，并说明与他们的 diff 有何不同。CHANGELOG 片段以 handle 致谢。
+6. **以具体的致谢关闭原件**。修法落地后，在他们的 PR 上评论：落了什么（PR 号与版本）、与他们的 diff 改了什么、为什么，并就他们发现的那件具体的事具名致谢。然后关闭。该评论由 agent 以其 bot 身份发出，绝不用维护者本人账号。
+7. **开放 PR 上限只用于惯犯作者**。只有当最近 30 天里其 3 个或更多 PR 未被采纳地关闭、已裁决 PR 中被采纳的不足四分之一、且最近 90 天没有任何 PR 被采纳时，作者才被限为同时最多 3 个开放 PR。被采纳指被合并、或由编队重建。关闭多余 PR 时附一条说明，点明该上限、并说其中一个 PR 被采纳即解除。
+
+如果我们不修 PR 报告的问题，在 PR 上说明原因并关闭，或按 [Issue 分流](#issue-分流)搁置。
 
 ## 升级迁移
 
@@ -661,10 +682,19 @@ SCRIPT_DIR="$(cd "$(dirname "$0")/../.." && pwd)"
 
 ## 发布你的改动
 
+把 PR 标题写成"对 gstack 的使用者来说什么变了"，用日常用语，例如 "Stop gstack from hitting GitHub's rate limit while it waits on PRs"。跳过 `type(scope):` 前缀；引用 issue 就放在结尾的括号里。每个 PR 上的"Plain title"检查会点名它拒绝的词；改标题会重跑该检查。完整规则见 [docs/ship-policy.md](https://github.com/garrytan/gstack/blob/main/docs/ship-policy.md#plain-titles)。
+
 技能编辑满意后：
 
 ```bash
-/ship
+/gstack-ship
 ```
 
 它跑测试、评审 diff、分流你配置的每个评审机器人的评论（Greptile 的带两级升级）、管理 TODOS.md、升版本、开 PR。完整工作流见 `ship/SKILL.md`。
+
+之后维护者用 `gstack-ship-queue land` 合并 PR。想在自己仓库里、哪怕只有一位维护者，也用同样方式合并，见 [Merge with land](https://github.com/garrytan/gstack/blob/main/docs/ship-policy.md#land-normal)。
+
+
+
+
+

@@ -1,11 +1,11 @@
 ---
 title: "Env sync"
-description: "从 .env 文件同步环境变量"
+description: "Sync environment variables from a .env file"
 ---
 
 # Env sync
 
-从 .env 文件同步环境变量
+Sync environment variables from a .env file
 
 ## 用法
 
@@ -17,8 +17,8 @@ coolify database env sync <database_uuid>
 
 | 选项 | 类型 | 必填 | 默认值 | 说明 |
 | :--- | :--- | :---: | :--- | :--- |
-| `--file (-f)` | `string` | 是 | — | .env 文件路径（必填） |
-| `--is-literal` | `boolean` | 否 | `false` | 将所有值视为字面量（不插值变量） |
+| `--file (-f)` | `string` | 是 | — | Path to .env file (required) |
+| `--is-literal` | `boolean` | 否 | `false` | Treat all values as literal (don't interpolate variables) |
 
 ## 查看当前帮助
 

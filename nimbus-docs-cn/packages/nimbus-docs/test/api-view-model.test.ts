@@ -15,12 +15,19 @@ import {
   getApiPageIndex,
   getApiPageSlugs,
   apiSchemaVersion,
+  type ApiFieldView,
+  type ApiVariant,
   type ApiModel,
   type ApiNavItem,
   type ApiOperationPage,
+  type ApiRootPage,
   type ApiSchemaPage,
+  type ApiSectionPage,
+  renderApiPageMarkdown,
 } from "../src/api/index.js";
-import { coordinateAnchor } from "../src/_internal/api/view-model.js";
+import { coordinateAnchor, fieldCitations } from "../src/_internal/api/view-model.js";
+import { unwrapModel } from "../src/_internal/api/model-handle.js";
+import { setLinkPolicy } from "../src/_internal/url.js";
 
 function fixture(rel: string): string {
   return fileURLToPath(new URL(`./fixtures/api/${rel}`, import.meta.url));
@@ -67,6 +74,7 @@ let smallco: ApiModel;
 
 before(async () => {
   smallco = await buildApiModel({
+    schemaPages: true,
     collection: "smallco",
     spec: readFileSync(fixture("smallco.yaml"), "utf8"),
     label: "smallco.yaml",
@@ -88,9 +96,30 @@ describe("seam: serializable + version-stamped across page kinds", () => {
     });
   }
 
+  test("API links follow trailingSlash: never, like the rest of the site", async (t) => {
+    t.after(() => setLinkPolicy({ trailingSlash: "ignore", format: "directory" }));
+    setLinkPolicy({ trailingSlash: "never", format: "directory" });
+    // Its own model: the nav is cached per model, and the policy is fixed per build.
+    const model = await buildApiModel({
+      schemaPages: true,
+      collection: "never",
+      spec: readFileSync(fixture("smallco.yaml"), "utf8"),
+      label: "smallco.yaml",
+    });
+    const create = getApiPageProps(model, "create");
+    const links = [
+      create.href,
+      ...create.breadcrumbs.map((crumb) => crumb.href),
+      ...flattenNavItems(getApiNav(model).items).map((item) => item.href),
+    ].filter((href): href is string => href !== undefined);
+    assert.ok(links.length > 3);
+    for (const href of links) assert.ok(!href.endsWith("/"), href);
+    assert.equal(create.markdownHref, "/never/charges/create/index.md");
+  });
+
   test("markdownHref is the pre-resolved .md version of href", () => {
     const create = getApiPageProps(smallco, "create");
-    assert.equal(create.markdownHref, `${create.href}/index.md`);
+    assert.equal(create.markdownHref, `${create.href}index.md`);
   });
 
   test("prepares sanitized HTML for page, response, and field descriptions", () => {
@@ -200,8 +229,8 @@ describe("nesting: children, childCount, required-first", () => {
     assert.deepEqual(
       p.union!.variants.map((v) => [v.label, v.href]),
       [
-        ["Card", "/smallco/schemas/Card"],
-        ["BankAccount", "/smallco/schemas/BankAccount"],
+        ["Card", "/smallco/schemas/Card/"],
+        ["BankAccount", "/smallco/schemas/BankAccount/"],
       ],
     );
     assert.doesNotThrow(() => structuredClone(p.union));
@@ -221,7 +250,7 @@ describe("nesting: children, childCount, required-first", () => {
     const p = getApiPageProps(smallco, "Mixed") as ApiSchemaPage;
     assert.equal(p.union!.kind, "anyOf");
     const [card, inline] = p.union!.variants;
-    assert.deepEqual(card, { label: "Card", href: "/smallco/schemas/Card" });
+    assert.deepEqual(card, { label: "Card", name: "Card", href: "/smallco/schemas/Card/" });
     assert.equal(inline.label, "string");
     assert.equal(inline.href, undefined);
   });
@@ -241,8 +270,8 @@ describe("nesting: children, childCount, required-first", () => {
     assert.deepEqual(
       mapping!.map((m) => [m.value, m.variant.label, m.variant.href]),
       [
-        ["card", "Card", "/smallco/schemas/Card"],
-        ["bank_account", "BankAccount", "/smallco/schemas/BankAccount"],
+        ["card", "Card", "/smallco/schemas/Card/"],
+        ["bank_account", "BankAccount", "/smallco/schemas/BankAccount/"],
       ],
     );
     const card = mapping!.find((m) => m.value === "card")!.variant;
@@ -265,9 +294,9 @@ describe("nesting: children, childCount, required-first", () => {
     assert.deepEqual(
       p.bodyUnion!.mapping!.map((m) => [m.value, m.variant.label, m.variant.href]),
       [
-        ["fraudulent", "DisputeFraud", "/smallco/schemas/DisputeFraud"],
-        ["duplicate", "DisputeDuplicate", "/smallco/schemas/DisputeDuplicate"],
-        ["product_not_received", "DisputeNotReceived", "/smallco/schemas/DisputeNotReceived"],
+        ["fraudulent", "DisputeFraud", "/smallco/schemas/DisputeFraud/"],
+        ["duplicate", "DisputeDuplicate", "/smallco/schemas/DisputeDuplicate/"],
+        ["product_not_received", "DisputeNotReceived", "/smallco/schemas/DisputeNotReceived/"],
       ],
     );
     const fraud = p.bodyUnion!.mapping!.find((m) => m.value === "fraudulent")!.variant;
@@ -300,6 +329,7 @@ describe("nesting: children, childCount, required-first", () => {
 describe("unions: enrichment edge cases", () => {
   test("a top-level `oneOf` RESPONSE projects onto response.bodyUnion (symmetric with the request)", async () => {
     const model = await buildApiModel({
+      schemaPages: true,
       collection: "u",
       spec: `
 openapi: 3.1.0
@@ -343,6 +373,7 @@ components:
 
   test("an `anyOf` body recovers named, linked branches from the raw doc", async () => {
     const model = await buildApiModel({
+      schemaPages: true,
       collection: "u",
       spec: `
 openapi: 3.1.0
@@ -391,6 +422,7 @@ components:
 
   test("a self-referential union terminates: a variant's OWN nested union links out (allowInline=false), not inlined", async () => {
     const model = await buildApiModel({
+      schemaPages: true,
       collection: "u",
       spec: `
 openapi: 3.1.0
@@ -446,6 +478,7 @@ components:
 describe("unions: raw-ref recovery for bodies, responses, and nested fields", () => {
   test("a nested FIELD anyOf recovers a linked branch (the id-or-object pattern)", async () => {
     const model = await buildApiModel({
+      schemaPages: true,
       collection: "rr",
       spec: `
 openapi: 3.1.0
@@ -482,6 +515,7 @@ components:
 
   test("a body that is a $ref to a union component links its branches (the DNS shape)", async () => {
     const model = await buildApiModel({
+      schemaPages: true,
       collection: "rr",
       spec: `
 openapi: 3.1.0
@@ -522,6 +556,7 @@ components:
     // cycle-guarded by resolved-node identity, so `Node.next -> Node` terminates
     // while `Node.child`'s anyOf still resolves to named, linkable branches.
     const model = await buildApiModel({
+      schemaPages: true,
       collection: "rec",
       spec: `
 openapi: 3.1.0
@@ -564,6 +599,7 @@ components:
     // page: the `allOf` folds are cycle-guarded, so the spec still renders and
     // the composed field's own properties survive.
     const model = await buildApiModel({
+      schemaPages: true,
       collection: "cyc",
       spec: `
 openapi: 3.1.0
@@ -607,6 +643,7 @@ describe("allOf folding: leaf field facts survive a single-member allOf wrapper"
   let page: ApiOperationPage;
   before(async () => {
     const model = await buildApiModel({
+      schemaPages: true,
       collection: "af",
       spec: `
 openapi: 3.1.0
@@ -695,6 +732,7 @@ describe("additionalProperties: a typed map reads as map<T>, not empty object", 
   let page: ApiOperationPage;
   before(async () => {
     const model = await buildApiModel({
+      schemaPages: true,
       collection: "ap",
       spec: `
 openapi: 3.1.0
@@ -768,6 +806,7 @@ describe("schema pages: pure-map components and composed unions no longer render
   let model: Awaited<ReturnType<typeof buildApiModel>>;
   before(async () => {
     model = await buildApiModel({
+      schemaPages: true,
       collection: "sp",
       spec: `
 openapi: 3.1.0
@@ -826,6 +865,7 @@ describe("field typeShape: compound `type` labels split into { kind, inner }", (
   let page: ApiOperationPage;
   before(async () => {
     const model = await buildApiModel({
+      schemaPages: true,
       collection: "ts",
       spec: `
 openapi: 3.1.0
@@ -886,6 +926,7 @@ describe("response statusClass: RFC 9110 class of the status", () => {
   let page: ApiOperationPage;
   before(async () => {
     const model = await buildApiModel({
+      schemaPages: true,
       collection: "sc",
       spec: `
 openapi: 3.1.0
@@ -978,6 +1019,7 @@ describe("nav: active + ancestor-expanded + verb chips", () => {
 
   test("a dotted operation identifier is treated as a document route", async () => {
     const dotted = await buildApiModel({
+      schemaPages: true,
       collection: "dotted",
       spec: {
         openapi: "3.1.0",
@@ -1000,6 +1042,7 @@ describe("nav: active + ancestor-expanded + verb chips", () => {
 
   test("nested API mounts retain one trailing slash", async () => {
     const mounted = await buildApiModel({
+      schemaPages: true,
       collection: "mounted",
       spec: readFileSync(fixture("smallco.yaml"), "utf8"),
       mountPath: "/core/v1",
@@ -1024,6 +1067,50 @@ describe("nav: active + ancestor-expanded + verb chips", () => {
     const nav = getApiNav(smallco);
     const anyFlagged = JSON.stringify(nav).match(/"(active|expanded)":true/);
     assert.equal(anyFlagged, null);
+  });
+});
+
+describe("x-displayName labels a tag without changing its identity", () => {
+  const spec = {
+    openapi: "3.1.0",
+    info: { title: "Labels", version: "1" },
+    tags: [
+      { name: "workers", "x-displayName": "Workers" },
+      { name: "workers:scripts", "x-displayName": "Scripts", parent: "workers" },
+      { name: "plain" },
+    ],
+    paths: {
+      "/scripts": {
+        get: { operationId: "scriptsList", summary: "List scripts", tags: ["workers:scripts"], responses: { "200": { description: "ok" } } },
+      },
+      "/plain": {
+        get: { operationId: "plainGet", summary: "Get plain", tags: ["plain"], responses: { "200": { description: "ok" } } },
+      },
+    },
+  } as Record<string, never>;
+
+  let model: ApiModel;
+  before(async () => {
+    model = await buildApiModel({ collection: "labels", spec, label: "labels", schemaPages: true });
+  });
+
+  test("nav, page title, breadcrumbs, and Markdown use the display name", () => {
+    const workers = getApiNav(model).items.find((i) => i.coordinate === "tags.workers")!;
+    assert.equal(workers.label, "Workers");
+    assert.equal(workers.children.find((c) => c.coordinate === "tags.workers:scripts")?.label, "Scripts");
+    const page = getApiPageProps(model, "tags.workers:scripts") as ApiSectionPage;
+    assert.equal(page.title, "Scripts");
+    assert.deepEqual(
+      getApiPageProps(model, "scriptsList").breadcrumbs.map((b) => b.label),
+      ["Labels", "Workers", "Scripts"],
+    );
+    assert.match(renderApiPageMarkdown(page), /^Path: Labels › Workers$/m);
+  });
+
+  test("the tag name still decides the coordinate and route; tags without one keep their name", () => {
+    const slugs = new Map(getApiPageSlugs(model).map((s) => [s.coordinate, s.slug]));
+    assert.equal(slugs.get("tags.workers"), "tags/workers");
+    assert.equal(getApiNav(model).items.find((i) => i.coordinate === "tags.plain")?.label, "plain");
   });
 });
 
@@ -1054,7 +1141,7 @@ describe("nav hierarchy: x-tagGroups categories + tag.parent subresources", () =
 
   let grouped: ApiModel;
   before(async () => {
-    grouped = await buildApiModel({ collection: "grouped", spec: groupedSpec, label: "grouped" });
+    grouped = await buildApiModel({ collection: "grouped", spec: groupedSpec, label: "grouped", schemaPages: true });
   });
 
   test("x-tagGroups becomes a top-level category over its member resources", () => {
@@ -1098,6 +1185,21 @@ describe("nav hierarchy: x-tagGroups categories + tag.parent subresources", () =
     assert.equal(byLabel(category.children, "Members"), undefined);
     const accounts = byLabel(category.children, "Accounts")!;
     assert.ok(byLabel(accounts.children, "Members"));
+  });
+
+  test("a section page lists its subsections, so they stay reachable without the sidebar", () => {
+    const accounts = getApiPageProps(grouped, "tags.Accounts") as ApiSectionPage;
+    assert.deepEqual(accounts.sections, [{ label: "Members", href: "/grouped/tags/Members/" }]);
+    const members = getApiPageProps(grouped, "tags.Members") as ApiSectionPage;
+    assert.equal(members.sections, undefined, "a leaf section carries no empty list");
+    const md = renderApiPageMarkdown(accounts);
+    assert.match(md, /## Sections\n\n- \[Members\]\(\/grouped\/tags\/Members\/\)/);
+  });
+
+  test("the root lists a category's member sections, never a link to itself", () => {
+    const root = getApiPageProps(grouped, "grouped") as ApiRootPage;
+    assert.deepEqual(root.sections, [{ label: "Accounts", href: "/grouped/tags/Accounts/" }]);
+    assert.ok(root.sections.every((s) => s.href !== root.href));
   });
 
   test("an active subresource operation expands its whole ancestor chain", () => {
@@ -1179,6 +1281,7 @@ describe("descriptions surface from the spec", () => {
 describe("value coercion at the boundary", () => {
   test("non-finite constraints dropped; Date default → ISO", async () => {
     const edge = await buildApiModel({
+      schemaPages: true,
       collection: "edge",
       spec: {
         openapi: "3.1.0",
@@ -1274,5 +1377,688 @@ describe("opaque handle + page-only projection", () => {
     const create = slugs.find((s) => s.coordinate === "create");
     assert.ok(create);
     assert.equal(typeof create!.slug, "string");
+  });
+});
+
+describe("unions: a branch that is itself a union opens", () => {
+  const spec = `
+openapi: 3.1.0
+info: { title: T, version: "1" }
+paths:
+  /records:
+    post:
+      operationId: createRecord
+      requestBody:
+        content:
+          application/json:
+            schema:
+              anyOf:
+                - $ref: "#/components/schemas/WithoutData"
+                - $ref: "#/components/schemas/WithData"
+      responses:
+        "200":
+          description: ok
+          content:
+            application/json:
+              schema:
+                anyOf:
+                  - $ref: "#/components/schemas/WithoutData"
+                  - $ref: "#/components/schemas/WithData"
+  /mapped:
+    post:
+      operationId: createMapped
+      requestBody:
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - $ref: "#/components/schemas/WithoutData"
+                - $ref: "#/components/schemas/WithData"
+              discriminator:
+                propertyName: kind
+                mapping:
+                  plain: "#/components/schemas/WithoutData"
+                  data: "#/components/schemas/WithData"
+      responses:
+        "200": { description: ok }
+  /exprs:
+    post:
+      operationId: createExpr
+      requestBody:
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/Expr" }
+      responses:
+        "200": { description: ok }
+components:
+  schemas:
+    WithoutData:
+      oneOf:
+        - $ref: "#/components/schemas/ARecord"
+        - $ref: "#/components/schemas/TXTRecord"
+    WithData:
+      oneOf:
+        - $ref: "#/components/schemas/SRVRecord"
+    ARecord: { type: object, properties: { content: { type: string } } }
+    TXTRecord: { type: object, properties: { content: { type: string } } }
+    SRVRecord: { type: object, properties: { data: { type: object } } }
+    Expr:
+      oneOf:
+        - $ref: "#/components/schemas/Expr"
+        - type: string
+`;
+
+  test("a nested named union is carried as `variant.union`, down to the branch fields, with schema pages off", async () => {
+    const model = await buildApiModel({ collection: "n", spec });
+    const page = getApiPageProps(model, "createRecord") as ApiOperationPage;
+    const [without, withData] = page.bodyUnion!.variants;
+    assert.equal(without!.href, undefined);
+    assert.equal(without!.fields, undefined, "a union branch carries its union, not fields");
+    assert.equal(without!.union!.kind, "oneOf");
+    assert.deepEqual(without!.union!.variants.map((v) => v.label), ["ARecord", "TXTRecord"]);
+    assert.ok(without!.union!.variants[0]!.fields?.some((f) => f.name === "content"), "the inner branch inlines its fields");
+    assert.equal(withData!.union!.variants.length, 1);
+    const response = page.responses.find((r) => r.status === "200")!;
+    assert.equal(response.bodyUnion!.variants[0]!.union!.variants.length, 2, "a response body nests the same way");
+    assert.doesNotThrow(() => structuredClone(page.bodyUnion));
+  });
+
+  test("with a discriminator mapping, the mapping opens and the raw variants stay links", async () => {
+    const model = await buildApiModel({ collection: "n", spec });
+    const page = getApiPageProps(model, "createMapped") as ApiOperationPage;
+    const union = page.bodyUnion!;
+    assert.deepEqual(union.variants, [
+      { label: "WithoutData", name: "WithoutData" },
+      { label: "WithData", name: "WithData" },
+    ]);
+    assert.equal(union.mapping![0]!.variant.union!.variants.length, 2);
+  });
+
+  test("a cyclic union stops at its first repeat, on the operation and on the schema page", async () => {
+    const model = await buildApiModel({ collection: "n", spec, schemaPages: true });
+    const page = getApiPageProps(model, "createExpr") as ApiOperationPage;
+    const expr = page.bodyUnion!.variants[0]!;
+    assert.equal(expr.label, "Expr");
+    assert.equal(expr.union!.variants[0]!.label, "Expr");
+    assert.equal(expr.union!.variants[0]!.union, undefined, "the repeat is a label");
+    const schema = getApiPageProps(model, "Expr") as ApiSchemaPage;
+    assert.equal(schema.union!.variants[0]!.union, undefined, "a schema page does not nest into itself");
+  });
+});
+
+describe("unions: an inline branch with structure opens in place", () => {
+  const spec = `
+openapi: 3.1.0
+info: { title: T, version: "1" }
+paths:
+  /pay:
+    post:
+      operationId: pay
+      requestBody:
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - title: Card
+                  type: object
+                  properties:
+                    number: { type: string }
+                - type: string
+                - oneOf:
+                    - title: Wire
+                      type: object
+                      properties:
+                        iban: { type: string }
+                    - $ref: "#/components/schemas/Named"
+      responses:
+        "200":
+          description: ok
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  "1": { type: string }
+                  choice:
+                    anyOf:
+                      - type: object
+                        properties:
+                          flag: { type: boolean }
+  /pick:
+    post:
+      operationId: pick
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                "1": { type: string }
+              oneOf:
+                - type: object
+                  properties:
+                    y: { type: string }
+      responses:
+        "200": { description: ok }
+components:
+  schemas:
+    Named: { title: Named Thing, type: object, properties: { id: { type: string } } }
+    Choice:
+      oneOf:
+        - title: Card
+          type: object
+          properties:
+            number: { type: string }
+        - type: integer
+`;
+  let model: ApiModel;
+  before(async () => {
+    model = await buildApiModel({ collection: "n", spec, schemaPages: true });
+  });
+
+  test("an inline object branch carries its fields under `<op>.<position>`; a scalar branch stays a label", () => {
+    const page = getApiPageProps(model, "pay") as ApiOperationPage;
+    assert.equal(page.body.length, 0, "variants are not top-level fields");
+    const [card, scalar, nested] = page.bodyUnion!.variants;
+    assert.equal(card!.label, "Card");
+    assert.equal(card!.href, undefined);
+    assert.deepEqual(card!.fields!.map((f) => [f.name, f.coordinate]), [["number", "pay.1.number"]]);
+    assert.deepEqual(scalar, { label: "string" });
+    const [wire, named] = nested!.union!.variants;
+    assert.deepEqual(wire!.fields!.map((f) => f.coordinate), ["pay.3.1.iban"]);
+    assert.equal(named!.label, "Named", "a named branch is labelled by its key");
+    assert.equal(named!.title, "Named Thing", "and carries its schema title for components to show");
+    assert.equal(named!.name, "Named");
+    assert.equal(named!.href, "/n/schemas/Named/");
+    assert.equal(named!.fields![0]!.coordinate, "Named.id");
+  });
+
+  test("a field union's inline branch opens under the field, beside a sibling property", () => {
+    const page = getApiPageProps(model, "pay") as ApiOperationPage;
+    const response = page.responses.find((r) => r.status === "200")!;
+    assert.deepEqual(response.fields.map((f) => f.name), ["1", "choice"]);
+    const choice = response.fields[1]!;
+    assert.equal(choice.union!.variants[0]!.fields![0]!.coordinate, "pay.response.200.choice.1.flag");
+  });
+
+  test("a position that is also a property name is not minted", () => {
+    const page = getApiPageProps(model, "pick") as ApiOperationPage;
+    assert.deepEqual(page.body.map((f) => f.coordinate), ["pick.1"]);
+    assert.equal(page.bodyUnion!.variants[0]!.fields, undefined);
+  });
+
+  test("a response body's inline branch opens under the response", () => {
+    const page = getApiPageProps(model, "pay") as ApiOperationPage;
+    const response = page.responses.find((r) => r.status === "200")!;
+    assert.equal(response.fields[1]!.union!.variants[0]!.fields![0]!.coordinate, "pay.response.200.choice.1.flag");
+  });
+
+  test("a union the raw document cannot see keeps its branches as labels", async () => {
+    const only = await buildApiModel({
+      collection: "n",
+      spec: `
+openapi: 3.1.0
+info: { title: T, version: "1" }
+paths:
+  /x:
+    post:
+      operationId: xml
+      requestBody:
+        content:
+          application/json:
+            schema: { type: object, properties: { ok: { type: boolean } } }
+          application/xml:
+            schema:
+              oneOf:
+                - $ref: "#/components/schemas/Named"
+                - type: object
+                  properties:
+                    y: { type: string }
+      responses:
+        "200": { description: ok }
+components:
+  schemas:
+    Named: { type: object, properties: { id: { type: string } } }
+`,
+    });
+    const page = getApiPageProps(only, "xml") as ApiOperationPage;
+    const xml = page.additionalBodies!.find((b) => b.mediaType === "application/xml")!;
+    assert.ok(xml.union!.variants.every((v) => v.fields === undefined && v.union === undefined));
+  });
+
+  test("a self-referential inline branch stops at its repeat", async () => {
+    const cyclic = await buildApiModel({
+      collection: "n",
+      spec: `
+openapi: 3.1.0
+info: { title: T, version: "1" }
+paths:
+  /t:
+    post:
+      operationId: tree
+      requestBody:
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/Tree" }
+      responses:
+        "200": { description: ok }
+components:
+  schemas:
+    Tree:
+      oneOf:
+        - type: object
+          properties:
+            next: { $ref: "#/components/schemas/Tree" }
+        - type: string
+`,
+    });
+    const page = getApiPageProps(cyclic, "tree") as ApiOperationPage;
+    const node = page.bodyUnion!.variants[0]!;
+    assert.equal(node.fields![0]!.name, "next");
+    assert.deepEqual(node.fields![0]!.union!.variants[0], { label: "object" }, "the repeat is a label");
+  });
+
+  test("a schema page's inline branch opens too", () => {
+    const page = getApiPageProps(model, "Choice") as ApiSchemaPage;
+    assert.equal(page.fields.length, 0);
+    assert.deepEqual(page.union!.variants[0]!.fields!.map((f) => f.coordinate), ["Choice.1.number"]);
+    assert.deepEqual(page.union!.variants[1], { label: "integer" });
+  });
+});
+
+describe("unions: branch labels", () => {
+  const spec = {
+    openapi: "3.1.0",
+    info: { title: "L", version: "1" },
+    paths: {
+      "/r": {
+        post: {
+          operationId: "create",
+          requestBody: {
+            content: {
+              "application/json": {
+                schema: {
+                  anyOf: [{ $ref: "#/components/schemas/Titled" }, { $ref: "#/components/schemas/Plain" }],
+                },
+              },
+            },
+          },
+          responses: { "200": { description: "ok" } },
+        },
+      },
+    },
+    components: {
+      schemas: {
+        Titled: {
+          title: "Titled Thing",
+          type: "object",
+          properties: { kind: { anyOf: [{ $ref: "#/components/schemas/Plain" }, { type: "string" }] } },
+        },
+        Plain: { type: "object", properties: { id: { type: "string" } } },
+      },
+    },
+  };
+
+  test("a $ref branch is labelled by its key and carries `title` only when the schema declares one", async () => {
+    const model = await buildApiModel({ collection: "l", spec });
+    const page = getApiPageProps(model, "create") as ApiOperationPage;
+    const [titled, plain] = page.bodyUnion!.variants;
+    assert.equal(titled!.label, "Titled");
+    assert.equal(titled!.title, "Titled Thing");
+    assert.equal(titled!.name, "Titled");
+    assert.equal(plain!.label, "Plain");
+    assert.equal(plain!.title, undefined);
+    assert.equal(plain!.name, "Plain");
+  });
+
+  test("`anyOf` survives into a nested union's kind, and a union among previewed properties shows branches without fields", async () => {
+    const model = await buildApiModel({ collection: "l", spec });
+    const page = getApiPageProps(model, "create") as ApiOperationPage;
+    assert.equal(page.bodyUnion!.kind, "anyOf");
+    const kind = page.bodyUnion!.variants[0]!.fields!.find((f) => f.name === "kind")!;
+    assert.equal(kind.union!.kind, "anyOf");
+    assert.deepEqual(kind.union!.variants[0], { label: "Plain", name: "Plain" });
+  });
+});
+
+describe("anchors: a page anchors only the fields it owns", () => {
+  test("nothing beneath a named branch carries an anchor; an inline branch's fields do, at any depth", async () => {
+    const model = await buildApiModel({
+      collection: "a",
+      spec: {
+        openapi: "3.1.0",
+        info: { title: "A", version: "1" },
+        paths: {
+          "/r": {
+            post: {
+              operationId: "create",
+              requestBody: {
+                content: {
+                  "application/json": {
+                    schema: {
+                      type: "object",
+                      properties: {
+                        source: {
+                          oneOf: [
+                            { $ref: "#/components/schemas/Node" },
+                            { type: "object", properties: { a: { oneOf: [{ type: "object", properties: { b: { type: "string" } } }] } } },
+                            // A second named option: a field previews named options only when
+                            // it chooses between several.
+                            { $ref: "#/components/schemas/Other" },
+                          ],
+                        },
+                      },
+                    },
+                  },
+                },
+              },
+              responses: { "200": { description: "ok" } },
+            },
+          },
+        },
+        components: {
+          schemas: {
+            Node: {
+              type: "object",
+              properties: {
+                name: { type: "string" },
+                link: { oneOf: [{ $ref: "#/components/schemas/Other" }, { type: "object", properties: { url: { type: "string" } } }] },
+              },
+            },
+            Other: { type: "object", properties: { q: { type: "string" } } },
+          },
+        },
+      },
+    });
+    const page = getApiPageProps(model, "create") as ApiOperationPage;
+    const source = page.body.find((f) => f.name === "source")!;
+    const [named, inline] = source.union!.variants;
+    const anchors: string[] = [];
+    const collect = (f: ApiFieldView): void => {
+      if (f.anchor) anchors.push(f.coordinate);
+      f.children.forEach(collect);
+      for (const v of f.union?.variants ?? []) (v.fields ?? []).forEach(collect);
+    };
+    named.fields!.forEach(collect);
+    assert.ok(named.fields!.some((f) => f.name === "link"), "the named branch still previews its fields");
+    assert.deepEqual(anchors, [], "a named branch's preview, and any inline branch inside it, is unanchored");
+    inline.fields!.forEach(collect);
+    assert.deepEqual(anchors, ["create.source.2.a", "create.source.2.a.1.b"]);
+  });
+});
+
+describe("citations: a page owns the fields of its inline branches", () => {
+  test("an inline branch's field is a citation target on the operation page; a named branch's is not", async () => {
+    const model = await buildApiModel({
+      collection: "c",
+      spec: {
+        openapi: "3.1.0",
+        info: { title: "C", version: "1" },
+        paths: {
+          "/r": {
+            post: {
+              operationId: "create",
+              requestBody: {
+                content: {
+                  "application/json": {
+                    schema: {
+                      type: "object",
+                      properties: {
+                        source: {
+                          oneOf: [
+                            { $ref: "#/components/schemas/Card" },
+                            { type: "object", properties: { iban: { type: "string" } } },
+                          ],
+                        },
+                      },
+                    },
+                  },
+                },
+              },
+              responses: { "200": { description: "ok" } },
+            },
+          },
+        },
+        components: { schemas: { Card: { type: "object", properties: { number: { type: "string" } } } } },
+      },
+    });
+    const targets = new Map(fieldCitations(unwrapModel(model)).map((t) => [t.coordinate, t]));
+    assert.ok(targets.has("create.source"));
+    assert.ok(targets.has("create.source.2.iban"), "inline branch field is anchored on the page");
+    assert.equal(targets.get("create.source.2.iban")!.slug, targets.get("create.source")!.slug);
+    assert.equal(targets.has("Card.number"), false, "a named branch's field belongs to its own page");
+  });
+
+  test("a named branch that is itself a union keeps its inline branches on its own page", async () => {
+    const spec = {
+      openapi: "3.1.0",
+      info: { title: "C", version: "1" },
+      paths: {
+        "/r": {
+          post: {
+            operationId: "create",
+            requestBody: {
+              content: {
+                "application/json": {
+                  schema: { type: "object", properties: { source: { oneOf: [{ $ref: "#/components/schemas/Group" }] } } },
+                },
+              },
+            },
+            responses: { "200": { description: "ok" } },
+          },
+        },
+      },
+      components: {
+        schemas: { Group: { oneOf: [{ type: "object", properties: { kind: { type: "string" } } }] } },
+      },
+    };
+    const off = new Map(fieldCitations(unwrapModel(await buildApiModel({ collection: "c", spec }))).map((t) => [t.coordinate, t]));
+    assert.ok(off.has("create.source"));
+    assert.equal(off.has("Group.1.kind"), false, "without a schema page the branch is unpublished, not the operation's");
+    const on = new Map(fieldCitations(unwrapModel(await buildApiModel({ collection: "c", spec, schemaPages: true }))).map((t) => [t.coordinate, t]));
+    assert.ok(on.has("Group.1.kind"), "with a schema page the branch is cited there");
+    assert.notEqual(on.get("Group.1.kind")!.slug, on.get("create.source")!.slug);
+  });
+});
+
+describe("a named schema with its own page links; without one, it previews", () => {
+  // An option with an inline object (`inner`) and a field that is itself one of two
+  // named schemas (`link`).
+  const Deep = {
+    type: "object",
+    properties: {
+      inner: { type: "object", properties: { z: { type: "string" } } },
+      link: { oneOf: [{ $ref: "#/components/schemas/C" }, { $ref: "#/components/schemas/D" }] },
+    },
+  };
+  const Leaf = { type: "object", properties: { q: { type: "string" } } };
+  const spec = {
+    openapi: "3.1.0",
+    info: { title: "P", version: "1" },
+    paths: {
+      "/r": {
+        post: {
+          operationId: "create",
+          requestBody: {
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  properties: {
+                    record: { oneOf: [{ $ref: "#/components/schemas/A" }, { $ref: "#/components/schemas/B" }] },
+                    owner: { oneOf: [{ type: "string" }, { $ref: "#/components/schemas/A" }] },
+                    wrap: { type: "object", properties: { record: { oneOf: [{ $ref: "#/components/schemas/A" }, { $ref: "#/components/schemas/B" }] } } },
+                    mapped: {
+                      oneOf: [{ type: "object", properties: { kind: { type: "string" } } }],
+                      discriminator: { propertyName: "kind", mapping: { a: "#/components/schemas/A", b: "#/components/schemas/B" } },
+                    },
+                  },
+                },
+              },
+            },
+          },
+          responses: { "200": { description: "ok", content: { "application/json": { schema: { oneOf: [{ $ref: "#/components/schemas/A" }, { $ref: "#/components/schemas/B" }] } } } } },
+        },
+      },
+    },
+    components: { schemas: { A: Deep, B: Deep, C: Leaf, D: Leaf } },
+  };
+  const load = async (schemaPages: boolean) => {
+    const model = await buildApiModel({ collection: "p", spec, schemaPages });
+    const page = getApiPageProps(model, "create") as ApiOperationPage;
+    return { page, field: (name: string) => page.body.find((f) => f.name === name)! };
+  };
+  const opens = (v: ApiVariant | undefined) => Boolean(v?.fields || v?.union);
+
+  test("with schema pages, a top-level field choosing between named schemas previews them; every other named use links", async () => {
+    const { page, field } = await load(true);
+    const option = field("record").union!.variants[0]!;
+    assert.ok(opens(option), "a record type previews");
+    assert.deepEqual(option.fields!.find((f) => f.name === "inner")!.children.map((c) => c.name), ["z"], "its inline objects open");
+    const link = option.fields!.find((f) => f.name === "link")!;
+    assert.ok(link.union!.variants.every((v) => !opens(v) && v.href), "named schemas inside it link");
+
+    const owner = field("owner").union!.variants[1]!;
+    assert.ok(!opens(owner) && owner.href, "an id-or-object field links to the object");
+    const nested = field("wrap").children.find((f) => f.name === "record")!;
+    assert.ok(nested.union!.variants.every((v) => !opens(v) && v.href), "a nested field links");
+    assert.ok(field("mapped").union!.mapping!.every((m) => opens(m.variant)), "options named only by the mapping count");
+    const root = page.responses.find((r) => r.status === "200")!.bodyUnion!;
+    assert.ok(root.variants.every(opens), "a page-root union previews");
+  });
+
+  test("without schema pages, every named schema previews, since nothing else shows its fields", async () => {
+    const { field } = await load(false);
+    assert.ok(opens(field("owner").union!.variants[1]), "an id-or-object field previews the object");
+    const nested = field("wrap").children.find((f) => f.name === "record")!;
+    assert.ok(nested.union!.variants.every(opens), "a nested field previews");
+    assert.ok(JSON.stringify(field("record").union).includes('"name":"q"') === false, "a preview's own named unions stay labels, as before");
+  });
+
+  // A union option that is itself a named union, reaching a named union through a
+  // discriminator mapping, whose inline option holds `deep`; and a named object `C`.
+  const nestedSpec = {
+    openapi: "3.1.0",
+    info: { title: "N", version: "1" },
+    paths: {
+      "/r": {
+        post: {
+          operationId: "create",
+          requestBody: {
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  properties: { record: { oneOf: [{ $ref: "#/components/schemas/Group" }, { $ref: "#/components/schemas/B" }] } },
+                },
+              },
+            },
+          },
+          responses: { "200": { description: "ok", content: { "application/json": { schema: { $ref: "#/components/schemas/Group" } } } } },
+        },
+      },
+    },
+    components: {
+      schemas: {
+        Group: {
+          oneOf: [{ $ref: "#/components/schemas/C" }, { $ref: "#/components/schemas/M" }],
+          discriminator: { propertyName: "kind", mapping: { m: "#/components/schemas/M" } },
+        },
+        M: { oneOf: [{ type: "object", properties: { kind: { type: "string" }, deep: { type: "string" } } }] },
+        C: { type: "object", properties: { q: { type: "string" } } },
+        B: { type: "object", properties: { b: { type: "string" } } },
+      },
+    },
+  };
+
+  test("without schema pages, a union reached through a mapping keeps its inline fields", async () => {
+    const model = await buildApiModel({ collection: "n", spec: nestedSpec, schemaPages: false });
+    const page = getApiPageProps(model, "create") as ApiOperationPage;
+    const record = JSON.stringify(page.body.find((f) => f.name === "record")!.union);
+    assert.ok(record.includes('"name":"deep"'), "the mapped union's inline option opens, as on main");
+  });
+
+  test("with schema pages, a named schema inside a named option's union links", async () => {
+    const model = await buildApiModel({ collection: "n", spec: nestedSpec, schemaPages: true });
+    const page = getApiPageProps(model, "create") as ApiOperationPage;
+    const group = page.body.find((f) => f.name === "record")!.union!.variants[0]!;
+    const c = group.union!.variants.find((v) => v.label === "C")!;
+    assert.ok(!c.fields && c.href, "C links to its page instead of previewing");
+  });
+});
+
+test("an HTTP auth scheme carries its scheme lowercased; other types carry none", async () => {
+  const model = await buildApiModel({
+    collection: "auth",
+    spec: {
+      openapi: "3.1.0",
+      info: { title: "Auth", version: "1" },
+      paths: { "/r": { get: { operationId: "read", security: [{ b: [] }, { B: [] }, { basic: [] }, { key: [] }], responses: { "200": { description: "ok" } } } } },
+      components: {
+        securitySchemes: {
+          b: { type: "http", scheme: "bearer" },
+          B: { type: "http", scheme: "Bearer" },
+          basic: { type: "http", scheme: "basic" },
+          key: { type: "apiKey", in: "header", name: "X-Key" },
+        },
+      },
+    },
+  });
+  const page = getApiPageProps(model, "read") as ApiOperationPage;
+  assert.deepEqual(page.auth.map(([a]) => [a!.scheme, a!.httpScheme]), [["b", "bearer"], ["B", "bearer"], ["basic", "basic"], ["key", undefined]]);
+  const md = renderApiPageMarkdown(page);
+  assert.match(md, /`b`, http bearer, header `Authorization`/, "the Markdown names the scheme, as the page does");
+  assert.match(md, /`basic`, http basic, header `Authorization`/);
+  assert.match(md, /`key`, apiKey, in header, header `X-Key`/);
+});
+
+describe("a dotted name is the field's whole name", () => {
+  const spec = {
+    openapi: "3.1.0",
+    info: { title: "Dotted", version: "1" },
+    paths: {
+      "/records": {
+        post: {
+          operationId: "recordsCreate",
+          parameters: [
+            { name: "name.exact", in: "query", schema: { type: "string" } },
+            { name: "name", in: "query", schema: { type: "string" } },
+          ],
+          requestBody: {
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  properties: {
+                    "meta.tag": { type: "string" },
+                    settings: { type: "object", properties: { enabled: { type: "boolean" } } },
+                  },
+                },
+              },
+            },
+          },
+          responses: { "200": { description: "ok" } },
+        },
+      },
+    },
+  } as Record<string, never>;
+
+  let page: ApiOperationPage;
+  before(async () => {
+    const model = await buildApiModel({ collection: "dotted", spec, label: "dotted" });
+    page = getApiPageProps(model, "recordsCreate") as ApiOperationPage;
+  });
+
+  test("parameters and body properties keep their dots; nested fields stay short", () => {
+    const query = page.parameters.find((g) => g.location === "query")!.fields.map((f) => f.name);
+    assert.deepEqual(query, ["name.exact", "name"]);
+    assert.deepEqual(page.body.map((f) => f.name), ["meta.tag", "settings"]);
+    assert.deepEqual(page.body[1]!.children.map((f) => f.name), ["enabled"]);
+  });
+
+  test("the Markdown names them the same way", () => {
+    const markdown = renderApiPageMarkdown(page);
+    assert.match(markdown, /`name\.exact`/);
+    assert.match(markdown, /`meta\.tag`/);
+    assert.doesNotMatch(markdown, /`exact`/);
   });
 });

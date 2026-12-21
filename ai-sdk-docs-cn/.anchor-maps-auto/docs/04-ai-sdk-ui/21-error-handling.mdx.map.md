@@ -6,6 +6,7 @@ Warning Messages | 警告消息 | 警告消息
 Turning Off Warnings | 关闭警告 | 关闭警告
 Turn Off All Warnings | 关闭全部警告 | 关闭全部警告
 Custom Warning Handler | 自定义警告处理器 | 自定义警告处理器
+Per-Call Warning Handler | 单次调用的警告处理器 | 单次调用的警告处理器
 Deprecation Warnings | 弃用警告 | 弃用警告
 Error Handling | 错误处理 | 错误处理
 Error Helper Object | 错误辅助对象 | 错误辅助对象

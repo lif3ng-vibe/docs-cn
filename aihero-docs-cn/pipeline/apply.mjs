@@ -5,6 +5,7 @@
 //       data/translations/_chrome.json（全站 UI 通用译文）+ data/translations/<page>.json（各页译文）
 // 产物：site/mirror.js、site/sitemap.xml、data/apply-report.json
 import fs from 'node:fs';
+import { repair } from './lib-repair.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -27,6 +28,13 @@ function copyRecursive(src, dest) {
 }
 // 基线管理：首次运行时存底稿；之后每次运行先还原（apply 可安全重跑）
 if (!fs.existsSync(BASELINE)) {
+  // 护栏：baseline 缺失（如全新 checkout）且 site/ 已是翻译产物时，快照会把中文当英文底稿
+  const probe = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
+  if (/lang="zh-CN"/.test(probe) || /[一-龥]/.test(probe.replace(/<script[\s\S]*?<\/script>/g, ''))) {
+    console.error('拒绝运行：data/site-en-baseline 缺失而 site/ 已是翻译产物——全量 apply 会把译文误存为英文底稿。');
+    console.error('增量更新请用 pipeline/apply-pages.mjs（定向回填）；确需全量重建请先跑 pipeline/download.mjs 抓英文底稿。');
+    process.exit(1);
+  }
   console.log('creating english baseline copy …');
   copyRecursive(SITE, BASELINE);
 } else {
@@ -299,6 +307,8 @@ for (const page of pages) {
 
   // --- 8. 语言与注入 ---
   out = out.replace(/<html lang="en"/, '<html lang="zh-CN"');
+  // 后置修复：级联产物确定性还原（见 lib-repair.mjs）
+  out = repair(out);
   const inject = `<script>window.__MIRROR_BASE__="${P}";</script><script src="${P}/mirror.js" defer></script></body>`;
   out = out.replace(/<\/body>/, inject);
 

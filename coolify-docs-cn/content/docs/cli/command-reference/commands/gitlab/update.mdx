@@ -1,11 +1,11 @@
 ---
 title: "Update"
-description: "更新现有 GitLab App 集成。提供应用 ID 或 UUID 以及要更新的字段。"
+description: "Update an existing GitLab App integration. Provide the app ID or UUID and the fields you want to update."
 ---
 
 # Update
 
-更新现有 GitLab App 集成。提供应用 ID 或 UUID 以及要更新的字段。
+Update an existing GitLab App integration. Provide the app ID or UUID and the fields you want to update.
 
 ## 用法
 
@@ -18,16 +18,16 @@ coolify gitlab update <app_id_or_uuid>
 | 选项 | 类型 | 必填 | 默认值 | 说明 |
 | :--- | :--- | :---: | :--- | :--- |
 | `--api-url` | `string` | 否 | — | GitLab API URL |
-| `--client-id` | `string` | 否 | — | GitLab OAuth 应用 ID |
-| `--client-secret` | `string` | 否 | — | GitLab OAuth 应用密钥 |
-| `--custom-port` | `integer` | 否 | `0` | 自定义 SSH 端口 |
-| `--custom-user` | `string` | 否 | — | 自定义 SSH 用户 |
-| `--group-name` | `string` | 否 | — | 可选的逗号分隔分组过滤器 |
-| `--html-url` | `string` | 否 | — | GitLab 实例 URL |
-| `--name` | `string` | 否 | — | GitLab App 名称 |
-| `--redirect-uri` | `string` | 否 | — | OAuth 重定向 URI |
-| `--system-wide` | `boolean` | 否 | `false` | 该应用是否系统级 |
-| `--webhook-token` | `string` | 否 | — | webhook 密钥令牌 |
+| `--client-id` | `string` | 否 | — | GitLab OAuth Application ID |
+| `--client-secret` | `string` | 否 | — | GitLab OAuth Application Secret |
+| `--custom-port` | `integer` | 否 | `0` | Custom SSH port |
+| `--custom-user` | `string` | 否 | — | Custom SSH user |
+| `--group-name` | `string` | 否 | — | Optional comma-separated group filter |
+| `--html-url` | `string` | 否 | — | GitLab instance URL |
+| `--name` | `string` | 否 | — | GitLab App name |
+| `--redirect-uri` | `string` | 否 | — | OAuth redirect URI |
+| `--system-wide` | `boolean` | 否 | `false` | Is this app system-wide |
+| `--webhook-token` | `string` | 否 | — | Webhook secret token |
 
 ## 查看当前帮助
 

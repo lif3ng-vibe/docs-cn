@@ -32,6 +32,14 @@ go install github.com/coollabsio/coolify-cli/coolify@latest
 2. For Coolify Cloud: `coolify context set-token cloud <token>`
 3. For self-hosted: `coolify context add -d <context_name> <url> <token>`
 
+### CI (trusted publishing, no stored token)
+
+Set `COOLIFY_URL=<instance_url>` and leave the token empty. When no `--token` and no context token is set, the CLI exchanges the OIDC ID token of the CI job for a short-lived API token (in memory only):
+- GitHub Actions: add `permissions: id-token: write` to the job
+- GitLab CI and others: put the ID token in `COOLIFY_ID_TOKEN` (GitLab `id_tokens:`)
+- The audience defaults to the instance URL; override it with `COOLIFY_OIDC_AUDIENCE`
+- Add the trusted publisher in Coolify at `Security` > `API Tokens` > `Trusted publishers`; check it with `coolify context verify`
+
 ## Configuration
 
 Config file location:
@@ -135,6 +143,7 @@ coolify app env create <uuid> --key API_KEY --value secret123
 coolify app env sync <uuid> --file .env.production --build-time --preview
 
 # Deploy workflows
+coolify deploy ./dist --project <project-uuid> --server <server-uuid>
 coolify deploy name my-application
 coolify deploy batch api,worker,frontend --force
 coolify deploy list
@@ -172,7 +181,7 @@ coolify team members list
 
 - All resource identifiers use UUIDs (not internal database IDs)
 - API base path: `/api/v1/`
-- Authentication: Bearer token via `--token` flag or context configuration
+- Authentication: Bearer token via `--token` flag or context configuration, else a trusted publishing token from the CI OIDC token
 - `app env sync` behavior: updates existing variables, creates missing ones, does NOT delete variables not in the file
 - `app start` aliases to `app deploy` and also accepts `--force` and `--instant-deploy` flags
 - Deployment logs support `--follow` for real-time streaming and `--debuglogs` for internal operations
@@ -1578,6 +1587,23 @@ Parameters:
     required: false
     default: false
 
+Command: coolify app metrics <uuid>
+Description: 获取应用的 CPU 与内存指标
+Parameters:
+  - name: --from
+    type: string
+    description: 历史的起点，ISO 8601 格式（例如 2026-11-20T08:00:00Z）
+    required: false
+  - name: --minutes
+    type: integer
+    description: Minutes of history before now (API default: 距当前时刻的历史分钟数（API 默认：10）。不能与 --from 或 --to 同用
+    required: false
+    default: 0
+  - name: --to
+    type: string
+    description: End of the history, ISO 8601 (default: 历史的终点，ISO 8601 格式（默认：当前时间）。需要搭配 --from
+    required: false
+
 Command: coolify app move <uuid>
 Description: 将应用移动到其他环境
 Parameters:
@@ -1965,6 +1991,15 @@ Parameters:
     required: false
     default: 300
 
+Command: coolify app traffic <uuid>
+Description: 获取应用的流量分析
+Parameters:
+  - name: --range
+    type: string
+    description: Time range: 时间范围：24h、7d、30d
+    required: false
+    default: 24h
+
 Command: coolify app update <uuid>
 Description: 更新应用配置
 Parameters:
@@ -2280,7 +2315,151 @@ Description: 输出指定 shell 的自动补全代码
 Parameters: (None)
 
 Command: coolify config
-Description: 显示 Coolify CLI 配置文件的路径
+Description: 显示配置文件位置并管理 coolify.json
+Parameters: (None)
+
+Command: coolify config apply <link_uuid>
+Description: 对 coolify.json 进行计划并应用
+Parameters:
+  - name: --file (-f)
+    type: string
+    description: api 链接的 coolify.json 文件路径（- 表示读取标准输入）
+    required: false
+    default: coolify.json
+
+Command: coolify config approve <revision_uuid>
+Description: 审批一个等待审批的修订版本
+Parameters:
+  - name: --delete-data
+    type: stringSlice
+    description: 已移除资源的键名，其数据一并删除（可重复）
+    required: false
+  - name: --force (-f)
+    type: boolean
+    description: 跳过 --delete-data 的确认提示
+    required: false
+    default: false
+
+Command: coolify config export <environment_uuid>
+Description: 将一个环境导出为 coolify.json 文件
+Parameters:
+  - name: --output (-o)
+    type: string
+    description: 将文件写入该路径而非标准输出
+    required: false
+
+Command: coolify config link create
+Description: 把一个环境链接到 coolify.json
+Parameters:
+  - name: --auto-apply
+    type: boolean
+    description: 自动应用安全的变更
+    required: false
+    default: false
+  - name: --branch
+    type: string
+    description: 分支（git 模式）
+    required: false
+  - name: --destination-uuid
+    type: string
+    description: 该服务器上的目标（Destination），当它有多个时
+    required: false
+  - name: --environment
+    type: string
+    description: 环境名称（必填）
+    required: true
+  - name: --file-path
+    type: string
+    description: 仓库中文件的路径（默认 coolify.json）
+    required: false
+  - name: --mode
+    type: string
+    description: Link mode: 链接模式：api 或 git
+    required: false
+    default: api
+  - name: --project
+    type: string
+    description: 项目名称（必填）
+    required: true
+  - name: --repository
+    type: string
+    description: 仓库 URL（git 模式）
+    required: false
+  - name: --server-uuid
+    type: string
+    description: 读取该文件并运行未指明服务器资源的服务器（git 模式）
+    required: false
+  - name: --source-type
+    type: string
+    description: Git 来源：public、github_app、gitea_app 或 deploy_key（git 模式）
+    required: false
+  - name: --source-uuid
+    type: string
+    description: GitHub App、Gitea App 或部署密钥的 UUID
+    required: false
+
+Command: coolify config link delete <link_uuid>
+Description: 断开一个环境与 coolify.json 的链接
+Parameters:
+  - name: --force (-f)
+    type: boolean
+    description: 跳过确认提示
+    required: false
+    default: false
+
+Command: coolify config link get <link_uuid>
+Description: 显示一个 coolify.json 链接
+Parameters: (None)
+
+Command: coolify config link update <link_uuid>
+Description: 修改 coolify.json 链接的自动应用设置或服务器
+Parameters:
+  - name: --auto-apply
+    type: boolean
+    description: 自动应用安全的变更
+    required: false
+    default: false
+  - name: --destination-uuid
+    type: string
+    description: 新服务器上的目标（Destination），当它有多个时
+    required: false
+  - name: --server-uuid
+    type: string
+    description: 该链接的新的默认服务器
+    required: false
+
+Command: coolify config plan <environment_uuid>
+Description: 将 coolify.json 文件与一个环境进行比较
+Parameters:
+  - name: --file (-f)
+    type: string
+    description: coolify.json 文件的路径（- 表示读取标准输入）
+    required: false
+    default: coolify.json
+
+Command: coolify config release <revision_uuid>
+Description: 解除某个修订版本卡住的 apply（团队管理员）
+Parameters: (None)
+
+Command: coolify config resume <link_uuid>
+Description: 恢复一个 coolify.json 链接的同步
+Parameters:
+  - name: --confirm
+    type: boolean
+    description: 恢复并应用文件
+    required: false
+    default: false
+
+Command: coolify config retry <revision_uuid>
+Description: 重新计划某个修订版本的文件
+Parameters: (None)
+
+Command: coolify config revisions <link_uuid>
+Description: 列出一个 coolify.json 链接的修订版本，最新的在前
+Parameters: (None)
+
+Command: coolify config suspend <link_uuid>
+Description: 暂停一个 coolify.json 链接的同步。暂停后资源可在 Coolify 中重新编辑。仅团队管理员可执行暂停。
 Parameters: (None)
 
 Command: coolify context add <context_name> <url> <token>
@@ -2885,6 +3064,23 @@ Parameters:
     required: false
     default: false
 
+Command: coolify database metrics <uuid>
+Description: 获取数据库的 CPU 与内存指标
+Parameters:
+  - name: --from
+    type: string
+    description: 历史的起点，ISO 8601 格式（例如 2026-11-20T08:00:00Z）
+    required: false
+  - name: --minutes
+    type: integer
+    description: Minutes of history before now (API default: 距当前时刻的历史分钟数（API 默认：10）。不能与 --from 或 --to 同用
+    required: false
+    default: 0
+  - name: --to
+    type: string
+    description: End of the history, ISO 8601 (default: 历史的终点，ISO 8601 格式（默认：当前时间）。需要搭配 --from
+    required: false
+
 Command: coolify database move <uuid>
 Description: 将数据库移动到其他环境
 Parameters:
@@ -3113,7 +3309,46 @@ Parameters:
     description: 逗号分隔的 SQLite 数据库文件名（仅 SQLite）
     required: false
 
-Command: coolify deploy batch <name1,name2,...>
+Command: coolify deploy [folder]
+Description: 将文件夹部署为静态站点，或部署资源并管理部署
+Parameters:
+  - name: --app
+    type: string
+    description: 部署到该静态站点应用 UUID，而不是已链接的应用
+    required: false
+  - name: --domain
+    type: string
+    description: Domains of a new application, comma-separated (default: 新应用的域名，逗号分隔（默认：自动生成的域名）
+    required: false
+  - name: --environment
+    type: string
+    description: 新应用的环境名称
+    required: false
+    default: production
+  - name: --name
+    type: string
+    description: Name of a new application (default: 新应用的名称（默认：当前文件夹名加一个随机 ID）
+    required: false
+  - name: --no-link
+    type: boolean
+    description: 不写入链接文件 .coolify.json
+    required: false
+    default: false
+  - name: --project
+    type: string
+    description: Project UUID for a new application (default: 新应用的项目 UUID（默认：唯一的项目）
+    required: false
+  - name: --server
+    type: string
+    description: Server UUID for a new application (default: 新应用的服务器 UUID（默认：唯一可用的服务器）
+    required: false
+  - name: --spa
+    type: boolean
+    description: 为新应用的未知路径提供 index.html（单页应用）
+    required: false
+    default: false
+
+Command: coolify deploy [folder] batch <name1,name2,...>
 Description: 按名称部署多个资源
 Parameters:
   - name: --docker-tag
@@ -3131,7 +3366,7 @@ Parameters:
     required: false
     default: 0
 
-Command: coolify deploy cancel <uuid>
+Command: coolify deploy [folder] cancel <uuid>
 Description: 取消进行中的部署。此操作会停止部署过程并清理所有临时资源。
 Parameters:
   - name: --force (-f)
@@ -3140,15 +3375,15 @@ Parameters:
     required: false
     default: false
 
-Command: coolify deploy get <uuid>
+Command: coolify deploy [folder] get <uuid>
 Description: 通过 UUID 获取指定部署的详细信息。
 Parameters: (None)
 
-Command: coolify deploy list
+Command: coolify deploy [folder] list
 Description: 列出所有资源当前正在进行的部署。
 Parameters: (None)
 
-Command: coolify deploy name <resource_name>
+Command: coolify deploy [folder] name <resource_name>
 Description: 按资源名称部署
 Parameters:
   - name: --docker-tag
@@ -3166,7 +3401,7 @@ Parameters:
     required: false
     default: 0
 
-Command: coolify deploy uuid <uuid>
+Command: coolify deploy [folder] uuid <uuid>
 Description: 按 UUID 部署
 Parameters:
   - name: --docker-tag
@@ -4117,6 +4352,27 @@ Parameters:
   - name: --json
     type: string
     description: 要补丁更新的 JSON 字段
+    required: false
+
+Command: coolify server metrics <server_uuid>
+Description: 获取服务器的指标
+Parameters:
+  - name: --from
+    type: string
+    description: 历史的起点，ISO 8601 格式（例如 2026-11-20T08:00:00Z）
+    required: false
+  - name: --minutes
+    type: integer
+    description: Minutes of history before now (API default: 距当前时刻的历史分钟数（API 默认：10）。不能与 --from 或 --to 同用
+    required: false
+    default: 0
+  - name: --to
+    type: string
+    description: End of the history, ISO 8601 (default: 历史的终点，ISO 8601 格式（默认：当前时间）。需要搭配 --from
+    required: false
+  - name: --types
+    type: string
+    description: Comma-separated metric types: cpu, memory, disk, network, load (API default: 逗号分隔的指标类型：cpu、memory、disk、network、load（API 默认：cpu,memory）
     required: false
 
 Command: coolify server proxy get <server_uuid>
@@ -5131,6 +5387,15 @@ Parameters:
     required: false
     default: 300
 
+Command: coolify service traffic <uuid>
+Description: 获取服务的流量分析
+Parameters:
+  - name: --range
+    type: string
+    description: Time range: 时间范围：24h、7d、30d
+    required: false
+    default: 24h
+
 Command: coolify settings email get
 Description: 获取实例邮件设置
 Parameters: (None)
@@ -5479,4 +5744,3 @@ Parameters: (None)
 Command: coolify version
 Description: 当前 Coolify CLI 版本
 Parameters: (None)
-

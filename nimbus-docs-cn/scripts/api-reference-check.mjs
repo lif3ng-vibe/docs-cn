@@ -79,7 +79,6 @@ const GLOBAL_TIMEOUT_MS = Number(
 );
 const DEFAULT_PHASE_TIMEOUT_MS = 10 * 60_000;
 const PEERS = {
-  "@readme/httpsnippet": "11.4.0",
   "@scalar/openapi-parser": "0.28.12",
   "openapi-sampler": "1.7.4",
 };
@@ -587,7 +586,7 @@ async function assertNoSourceShortcut() {
   );
 }
 
-// Drop the config-derived, registry-npmjs `tarball:` field (pinned pnpm 9.0.0
+// Drop the config-derived, registry-npmjs `tarball:` field (pnpm
 // format) so the frozen-lock invariant holds regardless of the runner's registry.
 function normalizeLockForComparison(lock) {
   return lock.replace(
@@ -659,6 +658,12 @@ async function assertRecipeFixtureParity() {
       `${path} drifted from its marked block in apps/www/registry/features/api-reference.md`,
     );
   }
+  // The scaffolder writes the same route for \`--api\` and \`--template api\`.
+  const scaffolded = join(ROOT, "packages", "nimbus-starter-source", "parts", "api", "src", "pages", "api", "[...slug].astro");
+  assert(
+    (await readFile(scaffolded, "utf8")) === (await readFile(join(OVERLAY, "src/pages/api/[...slug].astro"), "utf8")),
+    "the starter's API part route drifted from the api-reference recipe's route",
+  );
 }
 
 async function applyOverlay() {
@@ -679,6 +684,11 @@ async function applyOverlay() {
     await cp(join(OVERLAY, file), target);
   }
   await forceTrailingSlash(join(site, "astro.config.ts"));
+  // Two endpoints a part, so the small spec builds the home's later parts.
+  const homeSize = join(site, "src", "components", "ui", "api-layout", "home.ts");
+  const homeSource = await readFile(homeSize, "utf8");
+  assert(homeSource.includes("API_HOME_CHUNK_SIZE = 150"), "api-layout/home.ts no longer sets API_HOME_CHUNK_SIZE = 150");
+  await writeFile(homeSize, homeSource.replace("API_HOME_CHUNK_SIZE = 150", "API_HOME_CHUNK_SIZE = 2"));
   await mkdir(join(site, "src", "api"), { recursive: true });
   await cp(SPEC, join(site, "src", "api", "smallco.yaml"));
   await writeFile(
@@ -820,7 +830,7 @@ async function assertProvenance(registryItems, registryUrl, initialNimbus) {
     const conflicts = await Promise.all(
       item.files.map((file) => exists(join(site, "src", file.path))),
     );
-    // This runs after add, so use the initial scaffold inventory captured on each item.
+    // This runs after add, so use the scaffold's conflicts captured on each item before it.
     if (!item.hadConflict) expectedAdded.push(item);
     assert(
       conflicts.every(Boolean),
@@ -916,12 +926,14 @@ async function startStaticServer(dist) {
 async function assertArtifactsAndSmoke(dist) {
   const expectedRoutes = EXPECTED.pages.map((page) => page.route).sort();
   const apiFiles = await walk(join(dist, "api"));
-  const htmlRoutes = apiFiles
+  const isHomePart = (route) => /^\/api\/index\/\d+$/.test(route);
+  const allHtmlRoutes = apiFiles
     .filter((file) => file.endsWith(`${sep}index.html`))
     .map((file) =>
       normalizeRoute(`/${relative(dist, dirname(file)).split(sep).join("/")}`),
     )
     .sort();
+  const htmlRoutes = allHtmlRoutes.filter((route) => !isHomePart(route));
   const markdownRoutes = apiFiles
     .filter((file) => file.endsWith(`${sep}index.md`))
     .map((file) =>
@@ -959,6 +971,60 @@ async function assertArtifactsAndSmoke(dist) {
     join(dist, "api", "charges", "create", "index.html"),
     "utf8",
   );
+  const titleOf = (html) => /<title>([^<]*)<\/title>/.exec(html)?.[1];
+  const overviewTitle = titleOf(
+    await readFile(join(dist, "api", "index.html"), "utf8"),
+  );
+  assert(
+    overviewTitle && !overviewTitle.includes(" · API |"),
+    "the API overview title must not append \" · API\"",
+  );
+  assert(
+    titleOf(operationHtml)?.includes(" · API |"),
+    "API leaf page titles must end with \" · API\"",
+  );
+  // The home's later parts: pages of their own under the API route, linked in
+  // order from the home, kept out of search and the sitemap.
+  const homeParts = allHtmlRoutes.filter(isHomePart);
+  assert(homeParts.includes("/api/index/2"), "the API home built no later parts");
+  const homeHtml = await readFile(join(dist, "api", "index.html"), "utf8");
+  assert(homeHtml.includes('href="/api/index/2/"'), "the API home doesn't link its second part");
+  for (const route of homeParts) {
+    const html = await readFile(join(dist, route.slice(1), "index.html"), "utf8");
+    assert(html.includes('<meta name="robots" content="noindex"'), `${route} is not noindex`);
+    assert(html.includes("data-api-home-chunk"), `${route} has no list for the home to fetch`);
+    assert(!html.includes("data-pagefind-body"), `${route} is in the search index`);
+    const next = `/api/index/${Number(route.split("/").at(-1)) + 1}`;
+    assert(
+      html.includes(`href="${next}/"`) === homeParts.includes(next),
+      `${route} doesn't link the next part, or links one that doesn't exist`,
+    );
+  }
+  const sitemaps = (await walk(dist)).filter((file) => /sitemap-\d+\.xml$/.test(file));
+  for (const file of sitemaps)
+    assert(!(await readFile(file, "utf8")).includes("/api/index/"), "a later part of the API home is in the sitemap");
+
+  // The API home lists every endpoint, name first, and its filter reads the
+  // version's page list. An unversioned API shows no version picker.
+  const overviewHtml = homeHtml;
+  const listed = [overviewHtml, ...(await Promise.all(homeParts.map((route) => readFile(join(dist, route.slice(1), "index.html"), "utf8"))))];
+  assert(
+    overviewHtml.includes("data-api-home-chunk") &&
+      listed.some((html) => html.includes('href="/api/charges/create/"')),
+    "the API home does not list its endpoints",
+  );
+  const filterSrc = /data-filter-src="([^"]+)"/.exec(overviewHtml)?.[1];
+  assert(filterSrc?.startsWith("/_nimbus/pages/"), "the API home's filter has no page list");
+  const homeRows = JSON.parse(await readFile(join(dist, filterSrc.slice(1)), "utf8"));
+  assert(
+    Array.isArray(homeRows) &&
+      homeRows.some((row) => row.method === "POST" && row.url === "/api/charges/create/"),
+    "the API home's filter list is missing an endpoint",
+  );
+  assert(
+    !operationHtml.includes('data-slot="version-switcher"'),
+    "an unversioned API must not show a version picker",
+  );
   const apiNav = /<nav[^>]*data-nb-api-nav[^>]*>([\s\S]*?)<\/nav>/.exec(
     operationHtml,
   )?.[1];
@@ -994,7 +1060,24 @@ async function assertArtifactsAndSmoke(dist) {
     occurrences(rootIndex, apiLlmsUrl) === 1,
     "root llms.txt must link /api/llms.txt exactly once",
   );
-  const apiIndex = await readFile(join(dist, "api", "llms.txt"), "utf8");
+  // The API's section index nests: /api/llms.txt links each sub-folder's
+  // own llms.txt. Every page appears once across them, every nested index is
+  // linked once from its parent.
+  const apiIndexFiles = (await readdir(join(dist, "api"), { recursive: true }))
+    .filter((file) => file === "llms.txt" || file.endsWith(`${sep}llms.txt`))
+    .sort();
+  const apiIndexTexts = await Promise.all(
+    apiIndexFiles.map((file) => readFile(join(dist, "api", file), "utf8")),
+  );
+  const apiIndex = apiIndexTexts.join("\n");
+  assert(apiIndexFiles.includes("llms.txt"), "api/llms.txt is missing");
+  for (const file of apiIndexFiles.filter((file) => file !== "llms.txt")) {
+    const nestedUrl = absoluteUrl(`/api/${file.split(sep).join("/")}`);
+    assert(
+      occurrences(apiIndex, nestedUrl) === 1,
+      `the API's section indexes must link ${nestedUrl} exactly once`,
+    );
+  }
   const llmsFull = await readFile(join(dist, "llms-full.txt"), "utf8");
   const expectedMarkdownUrls = expectedRoutes
     .map((route) => absoluteUrl(`${route}/index.md`))
@@ -1003,7 +1086,7 @@ async function assertArtifactsAndSmoke(dist) {
     const markdownUrl = absoluteUrl(`${route}/index.md`);
     assert(
       occurrences(apiIndex, markdownUrl) === 1,
-      `api/llms.txt must contain ${markdownUrl} exactly once`,
+      `the API's section indexes must contain ${markdownUrl} exactly once`,
     );
     assert(
       occurrences(llmsFull, markdownUrl) === 1,
@@ -1013,7 +1096,7 @@ async function assertArtifactsAndSmoke(dist) {
   assert(
     JSON.stringify(extractApiMarkdownUrls(apiIndex)) ===
       JSON.stringify(expectedMarkdownUrls),
-    "api/llms.txt API Markdown URL set differs from expected.json",
+    "the API's section indexes' Markdown URL set differs from expected.json",
   );
   assert(
     JSON.stringify(extractApiMarkdownUrls(llmsFull)) ===
@@ -1024,14 +1107,32 @@ async function assertArtifactsAndSmoke(dist) {
   const manifest = JSON.parse(
     await readFile(join(dist, "nimbus-api", "coordinates.json"), "utf8"),
   );
-  assert(manifest.version === 2, "coordinate manifest version is not 2");
-  const pages = manifest.collections?.api?.pages;
-  assert(Array.isArray(pages), "coordinate manifest has no api page groups");
-  const entries = Object.fromEntries(pages.flatMap(page =>
-    Object.entries(page.entries).map(([coordinate, fragment]) => [coordinate, {
-      url: page.url + (fragment === null ? "" : "#" + (fragment === 0 ? coordinate : fragment)),
-    }]),
-  ));
+  assert(manifest.version === 3, "coordinate index version is not 3");
+  // The index names each version's file and where its pages are served; the
+  // file lists each page's slug, its own coordinate and the ones under it.
+  const api = manifest.collections?.api;
+  const published = api?.versions?.find(({ version }) => version === api.defaultVersion);
+  assert(published, "coordinate index lists no default api version");
+  const document = JSON.parse(
+    await readFile(join(dist, "nimbus-api", ...published.file.split("/")), "utf8"),
+  );
+  assert(document.version === 3 && Array.isArray(document.pages), "the api version's coordinate file has no pages");
+  const urlOf = (slug, coordinate, marker) =>
+    ((slug === "" ? published.path : `${published.path}/${slug}`) || "/") + published.query +
+    (marker === null ? "" : "#" + (marker === 0 ? coordinate : marker));
+  const entries = Object.fromEntries([
+    ...document.pages.flatMap(([slug, coordinate, fields]) => [
+      [coordinate, { url: urlOf(slug, coordinate, null) }],
+      ...Object.entries(fields).map(([suffix, marker]) => [
+        coordinate + suffix,
+        { url: urlOf(slug, coordinate + suffix, marker) },
+      ]),
+    ]),
+    ...Object.entries(document.other ?? {}).map(([coordinate, [slug, marker]]) => [
+      coordinate,
+      { url: urlOf(slug, coordinate, marker) },
+    ]),
+  ]);
   assert(
     entries && typeof entries === "object",
     "coordinate manifest has no api collection",
@@ -1150,7 +1251,9 @@ async function assertArtifactsAndSmoke(dist) {
         JSON.stringify({
           main: 1,
           codeRail: 1,
-          apiNav: 2,
+          // One nav tree since the sidebar rework: the drawer borrows the
+          // rail's tree instead of rendering its own copy.
+          apiNav: 1,
           searchTrigger: 1,
           searchDialog: 1,
           themeControl: 1,
@@ -1208,7 +1311,7 @@ async function assertArtifactsAndSmoke(dist) {
     );
 
     await page.setViewportSize({ width: 1600, height: 1000 });
-    const language = page.locator("[data-nb-lang-select]");
+    const language = page.locator("[data-nb-api-coderail] [data-nb-choice-select]");
     const options = await language.locator("option").count();
     assert(
       options >= 2,
@@ -1221,7 +1324,7 @@ async function assertArtifactsAndSmoke(dist) {
     await language.selectOption(secondLanguage);
     assert(
       await page
-        .locator(`[data-nb-lang-panel][data-nb-lang-value="${secondLanguage}"]`)
+        .locator(`[data-nb-choice-panel="${secondLanguage}"]`)
         .isVisible(),
       "sample language did not switch",
     );
@@ -1250,6 +1353,43 @@ async function assertArtifactsAndSmoke(dist) {
       resultLinks.some((href) => href?.includes("/api/charges/create")),
       "Pagefind cannot find the representative operation",
     );
+
+    // Scrolling the home loads every later part, even ones too short to move
+    // its link out of range.
+    await page.goto(`${staticSite.origin}/api/`, { waitUntil: "networkidle" });
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    const parts = homeParts.length + 1;
+    await page
+      .waitForFunction((n) => document.querySelectorAll("[data-nb-ix-feed] [data-api-home-chunk]").length === n, parts, { timeout: 10_000 })
+      .catch(() => {});
+    const shown = await page.locator("[data-nb-ix-feed] [data-api-home-chunk]").count();
+    assert(shown === parts, `scrolling the API home showed ${shown} of its ${parts} parts`);
+
+    // A part that arrives while a filter hides the list doesn't pull in the
+    // rest; clearing the filter resumes loading.
+    assert(parts >= 3, "the API home needs three parts to check loading under a filter");
+    let release;
+    const held = new Promise((resolve) => (release = resolve));
+    const requested = [];
+    await page.route("**/api/index/*/", async (route) => {
+      requested.push(new URL(route.request().url()).pathname);
+      if (requested.length === 1) await held;
+      await route.continue();
+    });
+    await page.goto(`${staticSite.origin}/api/`);
+    await page.waitForFunction(() => document.querySelector("[data-nb-ix-more-label]")?.textContent?.startsWith("Loading"));
+    await page.locator("[data-nb-ix-input]").fill("charge");
+    release();
+    await page.waitForFunction(() => document.querySelectorAll("[data-nb-ix-feed] [data-api-home-chunk]").length >= 2);
+    await page.waitForTimeout(500);
+    assert(requested.length === 1, `filtering the API home still loaded ${requested.join(", ")}`);
+    await page.locator("[data-nb-ix-input]").fill("");
+    await page
+      .waitForFunction((n) => document.querySelectorAll("[data-nb-ix-feed] [data-api-home-chunk]").length === n, parts, { timeout: 10_000 })
+      .catch(() => {});
+    const resumed = await page.locator("[data-nb-ix-feed] [data-api-home-chunk]").count();
+    assert(resumed === parts, `clearing the API home's filter showed ${resumed} of its ${parts} parts`);
+    await page.unroute("**/api/index/*/");
     assert(
       browserErrors.length === 0,
       `Chromium reported errors: ${browserErrors.join("; ")}`,
@@ -1379,8 +1519,8 @@ async function assertBasePathMetadata() {
     "utf8",
   );
   for (const [surface, html, href] of [
-    ["MDX", ordinaryHtml, "/docs/api/charges/create"],
-    ["Markdown", referenceHtml, "/docs/api/charges/list"],
+    ["MDX", ordinaryHtml, "/docs/api/charges/create/"],
+    ["Markdown", referenceHtml, "/docs/api/charges/list/"],
   ]) {
     assert(
       html.includes(`href="${href}"`),
@@ -1408,7 +1548,7 @@ async function assertBasePathMetadata() {
     "non-root homepage is not classified as a website",
   );
   assert(
-    ordinaryHtml.includes('href="/docs/favicon.ico"'),
+    ordinaryHtml.includes('href="/docs/favicon.svg"'),
     "non-root favicon URL is malformed",
   );
   assert(
@@ -1422,6 +1562,15 @@ async function assertBasePathMetadata() {
     ],
     "API agent index": [
       await readFile(join(site, "dist-base", "api", "llms.txt"), "utf8"),
+      [absoluteUrl("/docs/api/tags/llms.txt")],
+    ],
+    "API tags agent index": [
+      await readFile(join(site, "dist-base", "api", "tags", "llms.txt"), "utf8"),
+      [absoluteUrl("/docs/api/tags/charges/llms.txt")],
+    ],
+    // An operation is listed under its tag, as the sidebar groups it.
+    "nested API agent index": [
+      await readFile(join(site, "dist-base", "api", "tags", "charges", "llms.txt"), "utf8"),
       [absoluteUrl("/docs/api/charges/create/index.md")],
     ],
     "full documentation": [
@@ -1502,16 +1651,19 @@ async function assertBasePathMetadata() {
 
 async function execute() {
   const started = Date.now();
+  const workspacePackage = JSON.parse(await readFile(join(ROOT, "package.json"), "utf8"));
   assert(
-    satisfies(process.versions.node, ">=22.12.0"),
-    `Node 22.12 or newer is required; found ${process.version}`,
+    satisfies(process.versions.node, workspacePackage.engines.node, {
+      includePrerelease: true,
+    }),
+    `Node ${workspacePackage.engines.node} is required; found ${process.version}`,
   );
   const pnpmVersion = (
     await run("pnpm", ["--version"], { timeoutMs: 30_000 })
   ).stdout.trim();
   assert(
-    pnpmVersion === "9.0.0",
-    `ambient pnpm 9.0.0 is required; found ${pnpmVersion}. If upgrading pnpm intentionally, update packageManager and regenerate scripts/fixtures/api-reference/pnpm-lock.yaml.template together`,
+    `pnpm@${pnpmVersion}` === workspacePackage.packageManager.split("+")[0],
+    `ambient ${workspacePackage.packageManager} is required; found pnpm ${pnpmVersion}. Regenerate scripts/fixtures/api-reference/pnpm-lock.yaml.template when upgrading pnpm`,
   );
   ok(`preflight Node ${process.version}, pnpm ${pnpmVersion}`);
 
@@ -1617,10 +1769,15 @@ async function execute() {
   const initialNimbus = JSON.parse(
     await readFile(join(site, "nimbus.json"), "utf8"),
   );
+  // `add` keeps a component, unrecorded, only when a file it would write
+  // already exists with different content; identical files are up to date.
   for (const item of registryItems) {
     item.hadConflict = (
       await Promise.all(
-        item.files.map((file) => exists(join(site, "src", file.path))),
+        item.files.map(async (file) => {
+          const target = join(site, "src", file.path);
+          return (await exists(target)) && (await readFile(target, "utf8")) !== file.content;
+        }),
       )
     ).some(Boolean);
   }
@@ -1788,7 +1945,7 @@ async function execute() {
   }
   ok("registry UI, exact optional peers, and provenance are installed");
 
-  phase("applying thin API overlay and SmallCo fixture");
+  phase("applying API fixture and thin route overlay");
   await applyOverlay();
   phase("statically checking generated consumer");
   await assertStaticCheck();

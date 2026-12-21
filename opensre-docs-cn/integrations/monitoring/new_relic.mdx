@@ -1,0 +1,111 @@
+---
+title: "New Relic"
+description: "连接 New Relic，让 OpenSRE 在事件期间查询告警与 NRQL 指标"
+---
+
+OpenSRE 在调查告警时会查询 New Relic——拉取未关闭与近期的告警事件（包含触发告警的条件与策略），并运行与事件相关的 NRQL 指标查询。
+
+## 前置条件
+
+- New Relic 账户
+- 一个 **User key**（用户密钥，以 `NRAK-` 开头）——**而非** License key。这是最常见的配置错误：License key 用于验证向 New Relic *发送*数据的 agent，而 OpenSRE 读取的是 NerdGraph API。使用 License key 将无法通过验证。
+- 你的账户 ID
+
+## 配置
+
+### 方式 1：交互式 CLI
+
+```bash
+opensre integrations setup new_relic
+```
+
+系统会提示你输入 API 密钥、账户 ID 以及 API URL。
+
+### 方式 2：环境变量
+
+添加到你的 `.env`：
+
+```bash
+NEW_RELIC_API_KEY=NRAK-your-user-key
+NEW_RELIC_ACCOUNT_ID=your-account-id
+NEW_RELIC_API_URL=https://api.newrelic.com   # optional — default US endpoint; use https://api.eu.newrelic.com (EU) or https://api.jp.newrelic.com (JP) otherwise
+```
+
+| 变量 | 默认值 | 说明 |
+| --- | --- | --- |
+| `NEW_RELIC_API_KEY` | — | **必填。** New Relic User key（`NRAK-...`） |
+| `NEW_RELIC_ACCOUNT_ID` | — | **必填。** New Relic 账户 ID |
+| `NEW_RELIC_API_URL` | `https://api.newrelic.com` | 欧洲（`https://api.eu.newrelic.com`）或日本（`https://api.jp.newrelic.com`）账户的覆盖配置 |
+
+`NEW_RELIC_API_KEY` 与 `NEW_RELIC_ACCOUNT_ID` 必须同时设置——只设其中一个，集成仍处于未配置状态。
+
+如果有多个 New Relic 账户，可使用[多实例](/platform/multi-instance-integrations)配置，并通过 `NEW_RELIC_INSTANCES` 指定。
+
+### 方式 3：持久化存储
+
+```json
+{
+  "version": 1,
+  "integrations": [
+    {
+      "id": "new-relic-prod",
+      "service": "new_relic",
+      "status": "active",
+      "credentials": {
+        "api_key": "NRAK-your-user-key",
+        "account_id": "your-account-id",
+        "base_url": "https://api.newrelic.com"
+      }
+    }
+  ]
+}
+```
+
+## 创建 User key
+
+1. 在 New Relic 中，进入你的用户菜单 → **API keys**（API 密钥）
+2. 点击 **Create a key**（创建密钥）
+3. 将密钥类型设为 **User key**（用户密钥，而非 **License key**）
+4. 复制密钥——它以 `NRAK-` 开头
+
+## 查找你的账户 ID
+
+在 New Relic 的 **Administration**（管理）→ **Account settings**（账户设置）下可以看到账户 ID；浏览账户范围页面（`.../accounts/<account_id>/...`）时，URL 中也会显示该 ID。
+
+## 验证
+
+```bash
+opensre integrations verify new_relic
+```
+
+预期输出：
+
+```
+Service: new_relic
+Status: passed
+Detail: Connected to https://api.newrelic.com and validated account access
+```
+
+在 REPL 中：使用 `/integrations verify new_relic` 或 `/verify new_relic`。
+
+## 告警需要已存在的告警条件
+
+只有在至少一个已配置的告警条件触发之后，New Relic 的告警数据才可用。如果你的账户还没有任何告警策略与条件，OpenSRE 会正确地返回零条事件——这并非配置错误，只是目前还没有可读取的数据。如果希望告警调查能返回数据，请先在 New Relic 中设置一个告警条件。
+
+## 故障排查
+
+| 症状 | 解决方法 |
+| --- | --- |
+| **401 Unauthorized / invalid key** | 确认你使用的是 User key（`NRAK-...`），而非 License key |
+| **Valid key but account unreachable** | 仔细核对 `NEW_RELIC_ACCOUNT_ID`——密钥本身有效，但无权访问该账户 |
+| **429 Too Many Requests** | 已触及 NerdGraph 的限流阈值（rate limit）；稍等片刻后重试 |
+| **Alerts tool returns no incidents** | 该账户尚无告警条件触发——参见上文 |
+| **Metrics query fails or times out** | 通过 API 发起的 NRQL 查询有 5 秒超时限制；请缩小时间窗口或简化查询 |
+| **EU account unreachable** | 设置 `NEW_RELIC_API_URL=https://api.eu.newrelic.com` |
+| **JP account unreachable** | 设置 `NEW_RELIC_API_URL=https://api.jp.newrelic.com` |
+| **Multiple New Relic accounts** | 使用 `NEW_RELIC_INSTANCES`——参见[多实例集成](/platform/multi-instance-integrations) |
+
+## 安全最佳实践
+
+- 该集成是只读的：OpenSRE 对你的账户只会执行 NerdGraph 的 `query` 操作，绝不会执行 `mutation`。
+- 将 User key 保存在 `.env` 或你的密钥管理工具中——不要纳入源码管理。

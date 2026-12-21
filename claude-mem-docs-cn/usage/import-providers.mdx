@@ -1,0 +1,77 @@
+---
+title: "从 Mem0 或 Supermemory 导入"
+description: "用一条命令把既有记忆导入 Claude-Mem"
+---
+
+保留你的智能体（agent）已经掌握的知识。Claude-Mem 可以直接从 Mem0 平台或 Supermemory 拉取记忆，并把它们保存为你所选项目中可检索的观察记录（observation）。你既不需要导出文件，也不需要让模型改写你的笔记。
+
+## 开始之前
+
+请使用包含 `npx claude-mem import` 的 claude-mem 版本。在写入记忆之前，先用 `npx claude-mem start` 启动本地 worker 服务。源 API 密钥必须能读取你所选的 user 或命名空间（namespace）。该命令每次只读取一个源范围（source scope）；它不会自动发现并导入所有账号。源数据不会被更改或删除。
+
+为源账号选定一个稳定的 `--source-account` 标签，例如 `personal-mem0` 或 `company-supermemory`。轮换密钥或重复导入时，请保持该标签不变。它的作用是区分不同源账号中恰好 ID 相同的记录。这个标签由你自己定义，并不是账号凭据。
+
+## Mem0
+
+在环境变量或密钥管理器中设置 `MEM0_API_KEY`，然后运行：
+
+```bash
+npx claude-mem import --from mem0 --source-account personal-mem0 --user my-user-id --project imported-memory
+```
+
+该命令会拉取该 Mem0 user 的每一个分页，跳过已过期或已被取代的记忆，然后把其余记忆保存到 `imported-memory` 中。带有 `expiration_date` 的记忆会在 UTC 当天全天内被导入（与 Mem0 的展示方式一致），从第二天起被跳过。Mem0 无法解析的过期日期会被视为没有过期日期（在 Mem0 中也是如此），因此该记忆会按永不过期导入；运行结果会报告它找到了多少条这样的记忆。如果你使用 Mem0 的 Synthesis 功能，其模式记忆（pattern memories）会作为普通记忆导入；其源记录会保留 `synthesized: true`。
+
+## Supermemory
+
+在环境变量或密钥管理器中设置 `SUPERMEMORY_API_KEY`，然后运行：
+
+```bash
+npx claude-mem import --from supermemory --source-account personal-supermemory --namespace my_namespace --project imported-memory
+```
+
+默认导入当前已提取的记忆；已遗忘的记忆和旧版本会被跳过。若要改为导入源文档，请加上 `--documents`：
+
+```bash
+npx claude-mem import --from supermemory --source-account personal-supermemory --namespace my_namespace --project imported-documents --documents
+```
+
+文档模式导入的是已发布的提取文本，而不是最初上传的二进制文件。仍在处理中、已失败或没有文本的文档会在任何写入发生之前终止导入。文档与已提取记忆是两个相互独立的选项；两者同时导入可能产生重叠的信息。
+
+一份文档的身份由提供商（provider）、你的账号标签、命名空间、类型（document）、文档 ID 及其已发布文本共同构成。之后再运行 `--documents` 时，只有已发布文本发生了变化，该文档才会被重新导入。仅编辑文档标题或元数据会被计为已导入，原因有二：
+
+- Supermemory 会自行更新所列文档：它会让记忆数量、记忆生成状态和处理时间戳保持最新，并且能自行提取标题。它不为文档列出修订号，因此不存在只在编辑文档时才变化的字段。
+- 观察记录就是文本本身。如果仅因标题或标签变化就重新保存相同文本，只会造成记忆重复。首次导入时看到的标题与元数据会保留在已存储的源记录中。
+
+用 15.19.0 导入过的文档同样能被重新识别：对每份文档，该命令还会发送 15.19.0 为它保存的指纹，因此没有变化的文档会被计为已导入。该指纹覆盖的是所列文档的整体，因此如果某文档的 Supermemory 处理字段自 15.19.0 导入之后发生了变化，它就与指纹不匹配，会被再次导入；之后的运行会把它计为已导入。识别没有变化的 15.19.0 文档需要本版本自带的 worker 服务；较旧的 worker 会把它再导入一次。
+
+## 预览与验证
+
+在任一命令后加上 `--dry-run`，即可在不写入 Claude-Mem 的情况下拉取并校验所选源。这种试运行（dry run）预览无需 worker 处于运行状态，也不会检查 worker 连接或身份验证。它只输出数量，不输出记忆文本或密钥。每次运行都会在读完第一页之后、继续读取其余分页之前，先输出源自身报告的总数。
+
+导入完成后，你可以在查看器 UI 中搜索某条记忆里的短语，或使用 `npx claude-mem search "a phrase you imported"`。导入的记忆会保存到默认宿主（host，即 `claude`）名下，因此 Claude Code 的记忆检索能找到它们。若要归入其他宿主，请加上 `--platform <host>`，例如 `--platform codex` 或 `--platform cursor`。导入的观察记录会在自身元数据中保留原始源记录、ID、时间戳、元数据、账号标签和源范围。Claude-Mem 观察记录拥有一个新的本地创建时间；源时间戳仅作为溯源信息（provenance）保留。
+
+## 重新执行被中断的导入
+
+重新运行同一条命令即可。完全一致的源记录会经过 worker 的事务性指纹检查，因此已保存的记录会被计为已存在。没有后台任务，也没有自动写入重试。如果某次保存的响应在返回前丢失，下一次显式运行会检查同一个指纹。
+
+有两种中止情形无法靠重新运行解决，命令会直接说明这一点，而不是提供重跑选项：
+
+- 你运行命令所在的文件夹命中了 `CLAUDE_MEM_EXCLUDED_PROJECTS`，worker 因此拒绝每一次写入。请换到未被排除的文件夹运行；记忆仍会写入 `--project` 指定的项目。
+- worker 以体积过大为由（HTTP 413）拒绝某次写入，尽管本命令的每一次写入都应处于 worker 的 5 MiB 请求上限之内。这说明 worker（或它前面的某个环节）实际接受的体积更小。请检查 worker 是否与命令运行相同的 claude-mem 版本。
+
+源内容的编辑会创建新的观察记录，而不是修改先前的导入：对记忆而言，指源记录的任何变化；对文档而言，指已发布文本的变化。导入之后，源内容的删除与过期不会被同步。Mem0 未来的过期日期会作为元数据保留，而不是排定的删除规则。这是单向导入，不是持续同步，也不是图谱迁移（graph migration）。
+
+## 限制与故障排查
+
+- 分页使用各厂商的最大页大小：Mem0 为 200 条记录，Supermemory 为 100 条。页大小是固定的，因为每一页反正都要读取。单页最大可达到 Node 能作为单个字符串解析的规模（约 512 MiB）。
+- 除非你自行设置，否则没有记录数上限：`--max-records <n>` 会在任何写入之前拒绝记录数超过 `n` 的源。
+- 源分页会在任何写入之前先在内存中收集并校验。装不下的源会以内存溢出（out-of-memory）错误中止，同样发生在任何写入之前。这个上限取决于 Node 的堆内存，而不是你计算机的内存：即使计算机内存更大，Node 默认也把 JavaScript 堆上限限制在几个 GiB，可以通过 `NODE_OPTIONS=--max-old-space-size=<MiB>` 调高。重复 ID、总数变化、分页不完整、记录数超过源报告的总数、游标重复，都会让运行中止。导入期间请保持源端安静；这些 API 不提供快照锁。
+- 每条记录必须能放进一条云同步（cloud sync）记录，上限 256,000 字节。文本会被计算两次，因为除源元数据之外，原始源记录也会作为溯源信息保留。折算下来约为 126,000 个英文字符，或约 42,000 个中文或日文字符。超限的记录虽然能保存在这台计算机上，却永远无法同步到 cmem.ai 或你的其他设备，因此无论你是否使用云同步，命令都会在任何写入之前拒绝它——15.19.0 的 100,000 字符上限也是这样处理的。这类记录请在源端拆分。本命令绝不会悄悄截断文本。
+- `--timeout-ms` 以毫秒为单位设置每个源请求和每次写入 worker 的截止时间。未设置时，源请求最长可能耗时 60 秒（两家厂商自有 JavaScript 客户端的默认值），写入则采用 worker API 的截止时间 `CLAUDE_MEM_API_TIMEOUT_MS`（默认 30 秒，Windows 上为 45 秒）。请求失败会让运行以非零退出码中止。
+- 目标端使用现有的 worker URL 和本地身份验证设置，且只读取、不修改：该命令不会在 claude-mem 数据目录中写入任何设置或其他文件；只有 worker 才会写入那里。提供商密钥不会发送给 worker。Postgres 服务器的 `/v1` API 与托管的 CMEM Pro MCP 端点不是这里的导入目标。
+- 现有的 worker 索引、云同步和导出设置仍然适用于导入的观察记录。该命令不执行任何模型调用。
+- 不会安装任何配置。若要断开连接，把源密钥从你的环境中移除即可。已导入的记忆会一直保留，直到你通过 Claude-Mem 现有的管理功能删除它们。
+
+## 维护者验证
+
+使用 `bun test tests/npx-cli/import-memory.test.ts` 运行契约测试（contract test）。执行 `npm run build` 之后，运行 `python3 tests/fixtures/import-provider-smoke.py`。CI 也会针对打包后的 npm 包运行该测试，方式是把 `CLAUDE_MEM_IMPORT_TEST_PACKAGE` 设为已安装包所在文件夹。冒烟测试（smoke test）使用合成的提供商响应、实际随包分发的 CLI，以及一个配备全新 SQLite 的一次性内置 worker。它绝不会访问真实的提供商账号，也不会运行模型。夹具（fixture）测试通过并不代表已验证与所有账号、套餐或厂商线上响应的兼容性。

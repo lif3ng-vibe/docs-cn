@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>设计 E — 瑞士国际主义海报</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#e2231a; --ink:#111111; --paper:#ffffff;
+    --g70:#3c3c3c; --g60:#666666; --g80:#8a8a8a; --hair:#d8d8d8;
+    --sans:'Noto Sans SC',sans-serif;
+    --disp:'Archivo','Noto Sans SC',sans-serif;
+    --mono:'JetBrains Mono','Noto Sans SC',monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{overflow-x:hidden}
+  body{position:relative;background:var(--paper);color:var(--ink);font-family:var(--sans);
+       font-size:14.5px;line-height:1.75;text-align:left;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--red);color:#fff}
+  b,strong{font-weight:900}
+  em{font-style:normal;color:var(--red);font-weight:700}
+  code{font-family:var(--mono);font-size:12.5px;font-weight:500;background:#f1f1f1;padding:2px 6px}
+
+  /* ===== 极淡 12 列排版网格参考线 ===== */
+  .gridbg{position:absolute;top:0;bottom:0;left:0;right:0;z-index:60;pointer-events:none;
+          display:grid;grid-template-columns:repeat(12,1fr);padding:0 40px}
+  .gridbg i{border-left:1px solid rgba(0,0,0,.045)}
+
+  /* ===== 黑色粗条 header ===== */
+  .bar{display:flex;align-items:center;gap:24px;height:62px;padding:0 40px;background:var(--ink);color:#fff}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand .sq{width:13px;height:13px;background:var(--red);flex:none}
+  .brand .bn{font-family:var(--sans);font-weight:900;font-size:16px;letter-spacing:.02em}
+  .brand .bm{font-family:var(--mono);font-weight:400;font-size:11px;color:rgba(255,255,255,.62);letter-spacing:.08em}
+  .nav{display:flex;gap:26px;margin-left:16px}
+  .nav a{font-size:13px;font-weight:500;color:rgba(255,255,255,.58)}
+  .nav a.on{color:#fff;font-weight:700;position:relative;padding-left:15px}
+  .nav a.on::before{content:"";position:absolute;left:0;top:50%;margin-top:-4px;width:8px;height:8px;background:var(--red)}
+  .bar .grow{flex:1}
+  .ver{font-family:var(--mono);font-weight:700;font-size:11px;letter-spacing:.1em;background:#fff;color:var(--ink);padding:5px 10px}
+  .gh{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.12em;color:#fff;border:1px solid rgba(255,255,255,.45);padding:5px 12px}
+
+  /* ===== 粗规则线 ===== */
+  .r5{height:5px;background:var(--ink)}
+  .r5red{height:5px;background:var(--red)}
+
+  /* ===================== 文档页 ===================== */
+  .cols{display:grid;grid-template-columns:238px minmax(0,1fr)}
+  /* 极简文字侧栏 */
+  .snav{border-right:1px solid var(--ink);padding:28px 20px 44px 40px}
+  .snav .grp{font-family:var(--mono);font-weight:500;font-size:9.5px;letter-spacing:.24em;color:var(--g80);margin:24px 0 8px;text-transform:uppercase}
+  .snav .grp:first-child{margin-top:0}
+  .snav a{display:flex;align-items:baseline;gap:9px;padding:5px 0;font-size:13px;line-height:1.55;font-weight:500;color:var(--ink)}
+  .snav a .no{font-family:var(--mono);font-weight:400;font-size:10px;color:var(--g80);letter-spacing:.05em;flex:none;width:20px}
+  .snav a .tt{position:relative;padding-left:15px;display:block}
+  .snav a.on{font-weight:900}
+  .snav a.on .no{color:var(--red);font-weight:700}
+  .snav a.on .tt::before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;background:var(--red)}
+
+  .main{padding:36px 64px 62px 56px;min-width:0}
+  .mmeta{display:flex;gap:12px;align-items:baseline;font-family:var(--mono);font-weight:500;font-size:10.5px;letter-spacing:.14em;color:var(--g60);margin-bottom:30px}
+  .mmeta .rr{color:var(--red);font-weight:700}
+  .mmeta i{font-style:normal;color:#bdbdbd}
+
+  /* 巨型章节数字 + h1 共基线 */
+  .h1row{display:flex;align-items:baseline;gap:34px}
+  .gnum{font-family:var(--disp);font-weight:900;font-size:180px;line-height:.72;letter-spacing:-.05em;color:var(--ink)}
+  h1{font-family:var(--disp);font-weight:900;font-size:52px;line-height:1.08;letter-spacing:-.01em}
+  h1 .lat{font-family:var(--mono);font-weight:700;font-size:12px;color:var(--red);letter-spacing:.28em;margin-left:18px}
+  .h1rule{height:5px;background:var(--ink);margin:22px 0 18px}
+  .lead{font-size:15.5px;color:var(--g70);max-width:700px}
+
+  h2{display:flex;align-items:baseline;gap:14px;font-family:var(--disp);font-weight:900;font-size:23px;line-height:1.3;
+     border-top:1px solid var(--ink);padding-top:15px;margin:36px 0 12px}
+  h2 .sn{font-family:var(--mono);font-weight:700;font-size:13px;color:var(--red);letter-spacing:.1em}
+
+  /* 表格：无竖框线，表头下 4px 黑粗线 */
+  table{width:100%;border-collapse:collapse;margin:14px 0 6px}
+  th{font-family:var(--mono);font-weight:700;font-size:10px;letter-spacing:.18em;text-align:left;color:var(--ink);
+     border-bottom:4px solid var(--ink);padding:0 24px 9px 0}
+  td{padding:10px 24px 10px 0;border-bottom:1px solid var(--hair);vertical-align:top;font-size:13.5px;color:#262626}
+  th:first-child,td:first-child{padding-left:0}
+  td b{font-weight:900;color:var(--ink)}
+  .spec th:nth-child(1){width:170px}.spec th:nth-child(2){width:112px}.spec th:nth-child(3){width:72px}
+  td .tg{font-family:var(--mono);font-style:normal;font-weight:400;font-size:10px;letter-spacing:.14em;color:var(--g80);margin-left:8px}
+
+  /* tip：红色上边 3px，无底色 */
+  .tip{border-top:3px solid var(--red);padding:11px 20px 13px 0;margin:24px 0 6px;font-size:14px;max-width:820px}
+  .tip .tl{display:block;font-family:var(--mono);font-weight:700;font-size:10px;letter-spacing:.24em;color:var(--red);margin-bottom:3px}
+
+  /* 代码块：白底黑字 + 左 6px 红条 + 顶部细黑线 */
+  pre{font-family:var(--mono);font-weight:400;font-size:12.6px;line-height:1.72;color:#1a1a1a;background:#fff;
+      border-top:1px solid var(--ink);border-left:6px solid var(--red);padding:14px 22px 16px 18px;margin:16px 0;overflow:auto}
+  .main pre{max-width:880px}
+  pre .cm{color:var(--g80)}
+  pre .k{font-weight:700;color:var(--ink)}
+  pre .v{color:#444}
+  pre .rd{color:var(--red);font-weight:700}
+
+  .prevnext{display:flex;justify-content:space-between;border-top:1px solid var(--ink);margin-top:40px;padding-top:14px}
+  .prevnext a{display:flex;flex-direction:column;gap:1px;font-size:13.5px;font-weight:700}
+  .prevnext a .dir{font-family:var(--mono);font-weight:500;font-size:9.5px;letter-spacing:.22em;color:var(--g80)}
+  .prevnext a.nx{text-align:right;align-items:flex-end}
+  .prevnext a.nx .dir{color:var(--red)}
+
+  /* ===== 张与张之间的分隔 ===== */
+  .pagediv{border-top:5px solid var(--ink);border-bottom:5px solid var(--ink);padding:9px 40px;margin:52px 0 0;
+           display:flex;justify-content:space-between;font-family:var(--mono);font-weight:500;font-size:10.5px;letter-spacing:.18em;color:var(--g60)}
+
+  /* ===================== 首页：海报 ===================== */
+  .hero{padding:0 40px}
+  .hmeta{display:flex;justify-content:space-between;font-family:var(--mono);font-weight:500;font-size:10.5px;letter-spacing:.18em;
+         color:var(--g60);border-bottom:1px solid var(--ink);padding:13px 0}
+  .hbody{display:grid;grid-template-columns:minmax(0,1fr) 330px;column-gap:56px;padding:38px 0 46px}
+  .t1{grid-column:1/3;display:flex;align-items:baseline;gap:30px}
+  .t1 .num{font-family:var(--disp);font-weight:900;font-size:198px;line-height:.72;letter-spacing:-.04em;
+           color:#fff;-webkit-text-stroke:1.5px var(--ink)}
+  .ht{font-family:var(--disp);font-weight:900;font-size:92px;line-height:1.04;letter-spacing:-.015em}
+  .l2{grid-column:1/2;margin-top:6px}
+  .fsq{display:inline-block;width:13px;height:13px;background:var(--red);margin-left:16px}
+  .hright{grid-column:2/3;grid-row:2;align-self:end;padding-bottom:5px}
+  .hsub{font-size:14.5px;color:var(--g70);margin-bottom:22px}
+  .cta{display:flex;gap:12px;margin-bottom:26px}
+  .cta .pri{background:var(--red);color:#fff;font-weight:700;font-size:14px;padding:13px 26px}
+  .cta .sec{border:2px solid var(--ink);font-weight:700;font-size:14px;padding:11px 22px}
+  .stats{border-top:1px solid var(--ink)}
+  .stats>div{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--hair);padding:7px 2px 6px 0}
+  .stats b{font-family:var(--disp);font-weight:900;font-size:26px;line-height:1;letter-spacing:-.02em}
+  .stats span{font-family:var(--mono);font-weight:500;font-size:10px;letter-spacing:.18em;color:var(--g60)}
+
+  /* 黑底白字信息带 */
+  .band{background:var(--ink);color:#fff;display:flex;justify-content:space-between;align-items:center;
+        padding:15px 40px;font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.2em}
+  .band .st{color:var(--red)}
+
+  /* 首页下半：终端卡 + 核心概念 */
+  .hsec{display:grid;grid-template-columns:430px minmax(0,1fr);column-gap:58px;padding:42px 40px 54px}
+  .kick{font-family:var(--mono);font-weight:500;font-size:10px;letter-spacing:.2em;color:var(--g60);margin-bottom:10px}
+  .kick .rd{color:var(--red);font-weight:700}
+  .hsec pre{margin:0}
+  .r5w{height:5px;background:var(--ink);margin-bottom:20px}
+  .hh{border-top:none;padding-top:0;margin:0 0 6px;font-family:var(--disp);font-weight:900;font-size:27px;line-height:1.2}
+  .hh .lat{font-family:var(--mono);font-weight:700;font-size:11px;color:var(--red);letter-spacing:.26em;margin-left:14px}
+  .hlead{color:var(--g70);margin-bottom:6px}
+  .idx th:nth-child(1){width:158px}.idx th:nth-child(2){width:236px}
+
+  .foot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--ink);padding:15px 40px 17px}
+  .foot .l{font-size:12.5px;font-weight:500;color:var(--ink)}
+  .foot .r{font-family:var(--mono);font-weight:500;font-size:9.5px;letter-spacing:.2em;color:var(--g80)}
+</style>
+</head>
+<body>
+
+<div class="gridbg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<!-- ===== 文档页 ===== -->
+<header class="bar">
+  <div class="brand"><span class="sq"></span><span class="bn">最佳实践</span><span class="bm">claude-code-best-practice</span></div>
+  <nav class="nav">
+    <a href="#">教程</a><a href="#" class="on">最佳实践</a><a href="#">技巧</a><a href="#">工作流</a><a href="#">报告</a>
+  </nav>
+  <div class="grow"></div>
+  <span class="ver">v2.1.348</span>
+  <a class="gh" href="#">GITHUB ↗</a>
+</header>
+<div class="r5red"></div>
+<div class="cols">
+  <nav class="snav">
+    <div class="grp">新手教程 — Tutorial</div>
+    <a href="#"><span class="no">01</span><span class="tt">Day 0 · 安装与登录</span></a>
+    <a href="#"><span class="no">02</span><span class="tt">Day 1 · 第一次对话</span></a>
+    <div class="grp">最佳实践 — Practice</div>
+    <a href="#"><span class="no">03</span><span class="tt">命令（Commands）</span></a>
+    <a href="#" class="on"><span class="no">04</span><span class="tt">子代理（Sub-agents）</span></a>
+    <a href="#"><span class="no">05</span><span class="tt">技能（Skills）</span></a>
+    <a href="#"><span class="no">06</span><span class="tt">设置（Settings）</span></a>
+    <a href="#"><span class="no">07</span><span class="tt">MCP 服务器</span></a>
+    <a href="#"><span class="no">08</span><span class="tt">记忆（Memory）</span></a>
+    <a href="#"><span class="no">09</span><span class="tt">CLI 启动参数</span></a>
+    <div class="grp">进阶 — Advanced</div>
+    <a href="#"><span class="no">10</span><span class="tt">编排工作流</span></a>
+    <a href="#"><span class="no">11</span><span class="tt">技巧与窍门（84）</span></a>
+    <a href="#"><span class="no">12</span><span class="tt">研究报告</span></a>
+  </nav>
+  <main class="main">
+    <div class="mmeta"><span class="rr">最佳实践</span><i>/</i><span>已实现</span><i>/</i><span>最后更新 Dec 16, 2026</span></div>
+    <div class="h1row">
+      <div class="gnum">04</div>
+      <h1>子代理<span class="lat">Sub-agents</span></h1>
+    </div>
+    <div class="h1rule"></div>
+    <p class="lead">Claude Code 子代理——frontmatter 字段与官方内置 agent 类型。</p>
+
+    <h2><span class="sn">04.1</span>frontmatter 字段（16）</h2>
+    <table class="spec">
+      <tr><th>字段</th><th>类型</th><th>必填</th><th>说明</th></tr>
+      <tr><td><code>name</code></td><td>string</td><td>是</td><td>唯一标识符，小写字母与连字符</td></tr>
+      <tr><td><code>description</code></td><td>string</td><td>是</td><td>何时调用。写 <code>"PROACTIVELY"</code> 可让 Claude 自动调用</td></tr>
+      <tr><td><code>tools</code></td><td>string/list</td><td>否</td><td>逗号分隔的工具白名单（如 <code>Read, Write, Edit, Bash</code>）。省略则继承全部工具</td></tr>
+      <tr><td><code>model</code></td><td>string</td><td>否</td><td><code>sonnet</code>、<code>opus</code>、<code>haiku</code>、完整模型 ID 或 <code>inherit</code>（默认）</td></tr>
+      <tr><td><code>skills</code></td><td>list</td><td>否</td><td>启动时预载入 agent 上下文的技能名（全量注入内容）</td></tr>
+      <tr><td><code>memory</code></td><td>string</td><td>否</td><td>持久记忆范围：<code>user</code>、<code>project</code> 或 <code>local</code></td></tr>
+    </table>
+
+    <div class="tip"><span class="tl">TIP</span><div><b>description 是触发器，不是摘要</b>——为模型而写（"什么情况下该触发我？"）。想让子代理主动干活，开头写 <em>Use this agent PROACTIVELY</em>。</div></div>
+
+    <h2><span class="sn">04.2</span>真实示例：weather-agent</h2>
+<pre><span class="cm">--- .claude/agents/weather-agent.md ---</span>
+<span class="k">name:</span> <span class="v">weather-agent</span>
+<span class="k">description:</span> <span class="v">Use this agent PROACTIVELY when you need to fetch weather data.</span>
+<span class="k">allowedTools:</span> [<span class="v">"Read"</span>, <span class="v">"Skill"</span>]
+<span class="k">model:</span> <span class="v">sonnet</span>
+<span class="k">maxTurns:</span> 5
+<span class="k">permissionMode:</span> <span class="v">acceptEdits</span>
+<span class="k">memory:</span> <span class="v">project</span>
+<span class="k">skills:</span> [<span class="v">weather-fetcher</span>]</pre>
+
+    <div class="prevnext">
+      <a href="#"><span class="dir">← 上一篇</span>命令（Commands）</a>
+      <a href="#" class="nx"><span class="dir">下一篇 →</span>技能（Skills）</a>
+    </div>
+  </main>
+</div>
+
+<!-- ===== 首页 ===== -->
+<div class="pagediv"><span>设计 E — 瑞士国际主义海报 · INTERNATIONAL TYPOGRAPHIC STYLE</span><span>① 文档页 ↑ · ② 首页 ↓</span></div>
+
+<header class="bar">
+  <div class="brand"><span class="sq"></span><span class="bn">最佳实践</span><span class="bm">claude-code-best-practice</span></div>
+  <nav class="nav">
+    <a href="#">教程</a><a href="#">最佳实践</a><a href="#">技巧</a><a href="#">工作流</a><a href="#">报告</a>
+  </nav>
+  <div class="grow"></div>
+  <span class="ver">v2.1.348</span>
+  <a class="gh" href="#">GITHUB ↗</a>
+</header>
+
+<section class="hero">
+  <div class="hmeta"><span>claude-code-best-practice — 中文版</span><span>best practice guide ★ v2.1.348</span></div>
+  <div class="hbody">
+    <div class="t1">
+      <span class="num">01</span>
+      <span class="ht">把 Claude Code</span>
+    </div>
+    <div class="ht l2">用成一支<span style="color:var(--red)">工程团队</span><span class="fsq"></span></div>
+    <div class="hright">
+      <p class="hsub">claude-code-best-practice 最佳实践中文版——从 vibe coding 到 agentic engineering，多加练习，让 Claude 臻于完美。智能体、命令、技能、钩子的全部原语与真实工作流。</p>
+      <div class="cta"><a class="pri" href="#">开始学习</a><a class="sec" href="#">浏览核心概念</a></div>
+      <div class="stats">
+        <div><b>84</b><span>条技巧</span></div>
+        <div><b>8</b><span>篇最佳实践</span></div>
+        <div><b>12</b><span>篇研究报告</span></div>
+        <div><b>5</b><span>节上手教程</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="band">
+  <span>BEST PRACTICE</span><span class="st">★</span><span>84 TIPS</span><span class="st">★</span><span>12 REPORTS</span><span class="st">★</span><span>中文版</span><span class="st">★</span><span>v2.1.348</span>
+</div>
+
+<section class="hsec">
+  <div>
+    <div class="kick"><span class="rd">TERMINAL</span> / 编排工作流 — /weather-orchestrator</div>
+<pre>❯ <span class="rd">/weather-orchestrator</span>
+
+  命令 <span class="cm">──解析意图──▶</span> 智能体
+                      weather-agent
+                         <span class="cm">│</span>
+                  Skill 工具调用
+                         <span class="cm">▼</span>
+                      技能
+                  weather-fetcher
+                         <span class="cm">│</span>
+                         <span class="cm">▼</span>
+    <span class="rd">Dubai 31°C · 晴 · 湿度 54%</span>
+  <span class="cm">命令 → 智能体 → 技能，一个模板套住
+  从规划到交付的任何开发工作流</span></pre>
+  </div>
+  <div>
+    <div class="r5w"></div>
+    <h2 class="hh">核心概念<span class="lat">Core Primitives</span></h2>
+    <p class="hlead">Claude Code 的全部原语，每篇都有对应的最佳实践与实现示例。</p>
+    <table class="idx">
+      <tr><th>特性</th><th>位置</th><th>说明</th></tr>
+      <tr><td><b>子代理</b><i class="tg">agents</i></td><td><code>.claude/agents/&lt;name&gt;.md</code></td><td>专属上下文的专职智能体，可配模型、工具与记忆</td></tr>
+      <tr><td><b>命令</b><i class="tg">commands</i></td><td><code>.claude/commands/&lt;name&gt;.md</code></td><td>把高频"内环"工作流固化成斜杠命令，进 git</td></tr>
+      <tr><td><b>技能</b><i class="tg">skills</i></td><td><code>.claude/skills/&lt;name&gt;/SKILL.md</code></td><td>文件夹式知识包，渐进式披露，附脚本与参考</td></tr>
+      <tr><td><b>钩子</b><i class="tg">hooks</i></td><td><code>.claude/hooks/</code></td><td>生命周期钩子：自动格式化、权限路由、声音反馈</td></tr>
+      <tr><td><b>记忆</b><i class="tg">memory</i></td><td><code>CLAUDE.md</code> · <code>.claude/rules/</code></td><td>每文件控制在 200 行内，大指令拆进 rules 目录</td></tr>
+      <tr><td><b>设置</b><i class="tg">settings</i></td><td><code>.claude/settings.json</code></td><td>权限、模型、署名等强制约束的确定性入口</td></tr>
+    </table>
+  </div>
+</section>
+
+<footer class="foot">
+  <span class="l">把 Claude Code 用成一支工程团队 — 中文版</span>
+  <span class="r">DESIGN E ★ INTERNATIONAL TYPOGRAPHIC STYLE ★ 12-COL GRID</span>
+</footer>
+
+</body>
+</html>

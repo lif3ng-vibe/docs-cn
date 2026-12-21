@@ -2,6 +2,11 @@
 title: "如何在文档中放图表（并导出为 PDF 之外的格式）"
 ---
 
+> **前提**：`/make-pdf` 与 `/diagram` 位于选择加入的 `dev-tools` 包里（在
+> 默认 Core-10 安装之外）。用
+> `~/.claude/skills/gstack/setup --add-include make-pdf,diagram`
+> 添加它们而不替换已保存的包（或者用 `--pack dev-tools` 设置你的激活包
+> 列表）。
 
 本指南介绍随 `/make-pdf` 与 `/diagram`（v1.58.0.0+）发布的图表与多格式
 引擎。这里的一切都完全离线运行：mermaid 与 excalidraw 运行时内嵌在
@@ -58,8 +63,9 @@ fence 会渲染为**矢量**图（任意缩放都清晰、文字可选中），`
 
 图片安全默认值：远程（http/https）图片默认**以可见占位符拦截**，除非
 你传 `--allow-network`。解析到 markdown 目录之外的图片路径（即使经由
-符号链接）仍会内联，但会大声警告。超过 64MB 的文件与非普通文件
-（fifo、设备）降级为占位符，而不是挂死渲染。
+符号链接）也绝不读取：它会渲染为带警告的可见占位符。只有图片文件
+（png、jpeg、gif、webp、svg）会内联；其他文件、超过 64MB 的文件与非
+普通文件（fifo、设备）降级为占位符，而不是挂死渲染。
 
 逐图指令紧跟在图片后面：
 
@@ -117,6 +123,29 @@ make-pdf generate doc.md out.docx --to docx
 写文档时，请在 markdown 里内嵌 `.mmd` 源码而不是 PNG——`/make-pdf`
 会渲染成矢量，图表永远保持可编辑。
 
+## 校验图表的裁切与重叠（`--verify`）
+
+给 `bin/gstack-render.ts` 传可选的 `--verify` flag，即可在离线图表
+渲染器里运行一次确定性的 SVG 几何检查与分阶段溢出释放式裁切检查
+（零额外依赖、零 AI 调用）：
+
+```bash
+# 校验一次渲染过程中产出的 SVG
+bun --no-env-file --config=/dev/null run ~/.claude/skills/gstack/bin/gstack-render.ts "<staged>" \
+  --wait-selector '#done' --verify \
+  --eval "window.__renderMermaid('diagram-1', atob('$SRC')).then(s => (window.__svg = s))" --out diagram.svg
+
+# 或直接校验一个已有的 SVG 文件（加 --verify-json 可得结构化输出）
+bun --no-env-file --config=/dev/null run ~/.claude/skills/gstack/bin/gstack-render.ts diagram.svg --verify
+```
+
+该检查会捕捉被裁到 `viewBox` 之外的笔画与箭头头部、溢出所在盒子或
+裁剪路径的文字、兄弟节点之间及簇标签之间的碰撞，以及面积塌缩为零的
+节点，同时保留嵌套 subgraph 与装饰性的 `clip-path` / `mask` 渐变。
+退出码：`0` 通过，`1` 发现缺陷，`2` SVG 无效或运行时错误，`3` 光栅
+面积超过 `16 MP` 上限时输出 `skipped: too_large`（`--verify-max-pixels`
+可覆盖该上限；`--verify-width` 设置校验宽度）。
+
 ## CI：宁可大声失败，不悄悄发占位符
 
 ```bash
@@ -124,8 +153,9 @@ make-pdf generate docs.md --strict
 ```
 
 缺失的本地图片、被拦截的远程图片、树外图片读取（路径或符号链接解析到
-markdown 目录之外）、超大文件（>64MB）与非普通文件，全部以非零码退出，
-而不是降级为警告或占位符——适用于"坏图片就该搞挂构建"的文档流水线。
+markdown 目录之外）、非图片文件、超大文件（>64MB）与非普通文件，全部
+以非零码退出，而不是降级为警告或占位符——适用于"坏图片就该搞挂构建"
+的文档流水线。
 
 ## 排障
 

@@ -1,0 +1,161 @@
+---
+title: 代码示例
+description: 每个操作页面上的请求示例：值从哪里来，以及如何替换它们。
+aiGenerated: true
+sidebar:
+  order: 3
+---
+
+每个操作页面都以 cURL、TypeScript 与 Python 展示请求，全部由规范生成。
+
+## 参数值
+
+- 参数自身的 `example`，或其第一个 `examples` 条目，优先使用。
+- 否则值从参数的 schema 生成，方式与请求体相同。没有声明值时是类型猜测，例如 `string`、`0`，或某种格式的默认值。
+- 没有声明值的路径参数以尖括号显示其名称，例如 `<account_id>`：猜出来的标识符指不到真实资源。
+- 必填的查询参数与头部保留生成的值，猜测也在内。没有 schema 的、或生成值为数组或对象的，显示 `<name>`。
+- 可选的查询参数与头部不进示例，即使带 `example`。
+
+## 服务器与凭据
+
+- **凭据**渲染为占位符：`Bearer <token>`、`Basic <credentials>`，或 API 密钥的名称，例如 `<X-API-Key>`。占位符绝不做 URL 编码；声明的值会。
+- **服务器**。示例使用规范的第一个服务器，每个变量取其 `default`。没有默认值的变量显示为 `<region>`。
+- **没有服务器**，或相对服务器（如 `/v1`）：示例以 `<base-url>` 开头，由读者自行填入。
+
+## 请求体
+
+请求体使用请求示例，或从 schema 生成的值。
+
+字符串示例按原样发送，除非媒体类型是 JSON（`application/json` 或 `+json` 类型），后者将其作为 JSON 字符串发送。所以 `application/x-ndjson` 下的字符串原样到达。
+
+显式的 JSON `null` 按字面 `null` 发送，这与没有请求体不同。
+
+### 表单请求体
+
+`application/x-www-form-urlencoded` 请求体按表单字段发送。没有 `encoding` 条目时，属性使用多数表单 API 期望的括号约定：
+
+| 值 | 发送为 |
+|---|---|
+| 嵌套对象 | `metadata[plan]=pro` |
+| 标量数组 | `tags=a&tags=b` |
+| 对象数组 | `items[0][price]=p_1` |
+| `null` 或 `""` | `name=` |
+| 空对象或空数组 | 无字段 |
+
+带 `encoding` 条目的属性遵循它。`style`、`explode` 或 `allowReserved` 选择查询风格的序列化，`deepObject` 为每个数组加索引，例如 `expand[0]=customer`。只含 `contentType` 的条目把值按该类型发送，对象便以 JSON 发送。
+
+例如，该媒体类型把 `tags` 用逗号连接、`metadata` 用括号发送：
+
+```yaml
+application/x-www-form-urlencoded:
+  schema:
+    type: object
+    properties:
+      tags: { type: array, items: { type: string } }
+      metadata: { type: object, additionalProperties: { type: string } }
+  encoding:
+    tags: { style: form, explode: false }
+  example:
+    tags: ["a,b", "c"]
+    metadata: { plan: pro }
+```
+
+```text
+tags=a%2Cb,c&metadata%5Bplan%5D=pro
+```
+
+- **`explode: false`** 用 `,`（`form`）、`|`（`pipeDelimited`）或 `%20`（`spaceDelimited`）连接各项。每项先编码，所以项内的分隔符保持独立。
+- **`explode: true`** 每项重复一次字段。
+- **`allowReserved: true`** 按 OpenAPI 的规定不编码项内的 `,`，因此 `["a,b", "c"]` 与 `["a", "b,c"]` 发送相同的字节。表单定界符（`=`、`&`、`+`）与不安全字符仍保持编码。
+- **JSON `contentType`** 先对每个值做 JSON 序列化，所以 `abc` 发送为 `%22abc%22`，`null` 发送为 `null`。
+
+字符串示例按已编码的表单读取。
+
+### multipart 请求体
+
+`multipart/form-data` 请求体每个字段一个部分：
+
+- **文件**。带 `format: binary` 的字符串作为名为 `<file>` 的文件发送（括号内是字段名）。文件数组每项一个部分，生成的示例有两个。文件部分默认 `application/octet-stream`。
+- **带 `encoding` 条目的字段**。在 OpenAPI 3.1 中，`style`、`explode` 与 `allowReserved` 把字段按表单字段序列化，`deepObject` 会给出 `link_options[create]` 这样的名称。`contentType` 以该类型发送该部分。OpenAPI 3.0 在 multipart 下忽略这些。
+- **其他字段**。对象或对象数组是一个 JSON 部分。标量数组重复该字段。其余为文本部分，按原样发送，即使以 `@` 开头。
+
+只有 `format: binary` 能把字段变成文件；在 OpenAPI 3.1 中，用 `encoding.contentType` 设置部分的类型。其他 multipart 类型（如 `multipart/mixed`）没有生成的示例，页面改为展示请求示例。
+
+例如，带一个文本字段的文件上传：
+
+```sh
+curl --request POST \
+  --url https://api.example.com/v1/files \
+  --form 'file=@<file>;type=application/octet-stream' \
+  --form-string 'purpose=identity_document'
+```
+
+以及一个无请求体、带路径参数与 bearer 令牌的请求：
+
+```sh
+curl --request GET \
+  --url 'https://api.example.com/accounts/<account_id>' \
+  --header 'Authorization: Bearer <token>'
+```
+
+## 手写示例
+
+操作的 `x-codeSamples` 替换生成的示例，Nimbus 绝不改动其文本。每个条目是 `{ lang, label?, source }`。所有条目按顺序展示，同一语言可以有多个。手写示例不需要 `openapi-sampler`；全部示例都手写的站点可以设 `samples.generate: []` 并在没有它的情况下构建。它是可选 peer 依赖，所以在 pnpm 下，锁文件不再列出它时移除才生效。
+
+每个条目的 `label` 是它在代码栏与 Markdown 版本中的名字。没有时用其 `lang`，重复则编号：`Python`、`Python (2)`。
+
+当手写示例的 `lang`（不分大小写）是 Shiki 认识的语言——例如 `hcl`、`rust` 或 `kotlin`——时会被高亮；其他 `lang` 按纯文本渲染。`curl` 示例按 `bash` 高亮，其 Markdown 围栏也写 `bash`；其余围栏保留手写的 `lang`。
+
+请求体出现在代码示例内部，Markdown 版本还把它列为示例请求。完全没有示例的操作改为在页面上展示其请求示例。
+
+## 选择语言
+
+`api` 条目上的两个设置控制生成的示例，作用于系列的每个版本：
+
+- **`samples.generate`** 选择要生成的语言。默认全部三种，`[]` 则一个都不生成。
+- **`samples.keepGenerated`** 把生成的语言保留在手写示例旁边。每种也必须出现在 `generate` 中。
+
+有效值为 `"curl"`、`"typescript"` 与 `"python"`。例如只生成 cURL，并把它显示在手写的 SDK 示例旁：
+
+```ts title="astro.config.ts"
+api: [
+  {
+    collection: "api",
+    spec: "./src/api/openapi.yaml",
+    samples: { generate: ["curl"], keepGenerated: ["curl"] },
+  },
+],
+```
+
+保留的示例排在手写示例之后。同语言的手写示例会替换生成的示例：`curl`、`python` 或 `py`、`typescript` 或 `ts`，不分大小写。`shell` 或 `bash` 示例不替换 cURL。
+
+代码栏记住的是读者的语言，而非确切示例。`?lang=` 链接打开该 id 的示例（如 `python-2`），或该语言的第一个示例（如 `python`）。
+
+## 在自己的组件中渲染准备好的代码
+
+`apiCollection()` 在构建内容索引时高亮请求示例、主要与具名请求示例、响应，以及附加请求体与响应媒体类型的示例。OpenAPI 的 `requestBody.content.*.examples` 条目以 `ApiOperationPage.requestExamples` 提供，保留每个键、summary、description、媒体类型与内联值。仅外部引用的示例不会被抓取。
+
+用户自有的渲染器应该用 Astro 的 `set:html` 渲染 `highlightedHtml`，而不是把 Shiki 或 Astro 的 `Code` 组件导入按请求渲染的路由：
+
+```astro
+---
+import type { ApiOperationPage } from "@cloudflare/nimbus-docs/api";
+
+interface Props extends Pick<ApiOperationPage, "samples"> {}
+
+const { samples } = Astro.props;
+
+function preparedCode(value: { highlightedHtml?: string }): string {
+  if (!value.highlightedHtml) {
+    throw new Error("Nimbus API code was not prepared during content sync.");
+  }
+  return value.highlightedHtml;
+}
+---
+
+{samples.map((sample) => (
+  <Fragment set:html={preparedCode(sample)} />
+))}
+```
+
+把缺失的准备值当作过期或构建不当的 API 索引。修改规范或 API 渲染器类型后请重新构建。

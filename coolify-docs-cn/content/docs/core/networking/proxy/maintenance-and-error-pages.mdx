@@ -1,0 +1,58 @@
+---
+title: 维护与错误页面
+description: 展示资源维护页面，并自定义服务器代理的回退 503 响应。
+---
+
+# 维护与错误页面
+
+Coolify 可以为应用或服务的域名显示维护页面，并为没有可用资源的请求显示服务器级错误页面。两者都使用集成 Traefik 或 Caddy 代理，且要求服务器不在 Docker Swarm 中。
+
+| 设置 | 作用范围 | 结果 |
+| :--- | :--- | :--- |
+| 维护模式 | 单个应用或服务及其域名 | 在容器继续运行的同时返回 HTTP `503` 维护页面。 |
+| 自定义错误页面 | 服务器的代理回退 | 用你的 HTML 替换回退响应正文，并保持 HTTP `503`。 |
+| Redirect URL（重定向 URL） | 服务器的代理回退 | 将访问者重定向到该 URL，并优先于错误页面。 |
+
+通过已发布容器端口的直接访问会绕过这些代理页面。数据库连接同样不经过这一 HTTP 流程。
+
+## 启用维护模式
+
+1. 打开应用或服务，选择 **Maintenance Mode**（维护模式）。
+2. 选择 **Enable maintenance**（启用维护）。
+3. 查看对话框中的操作，然后选择 **Enable maintenance** 进行确认。
+4. 打开该资源的一个域名，确认出现维护页面和 HTTP `503` 响应。
+
+**Maintenance mode** 旁边的徽标会变为 **On**。更改无需重新部署即可生效。现有容器和后台任务会继续运行；如果你的维护需要暂停写入或任务，请单独暂停它们。对于服务，该设置会应用于该服务栈配置的全部域名。
+
+要恢复流量，选择 **Disable maintenance**（禁用维护）并在对话框中确认。请确认资源健康，且其域名返回预期内容。
+
+如果资源所在的服务器没有使用 Traefik 或 Caddy，或者属于 Docker Swarm，**Maintenance Mode** 页面会显示维护模式不可用。
+
+### 使用自定义容器标签的应用
+
+当你手动编辑应用的容器标签（即关闭了只读标签）时，维护模式会使用这些标签而不是域名。Traefik 会为标签中每个 router 的规则显示维护页面，Caddy 则针对标签中的每个 site address 显示维护页面。泛域名和自定义 router 规则也涵盖在内。Docker Compose 应用始终使用其域名。
+
+### 自定义维护页面
+
+在 **Custom maintenance page (HTML)**（自定义维护页面）中输入一份自包含的 HTML 文档，然后选择 **Save changes**（保存更改）。请使用内联 CSS 和图片；大小上限为 1 MiB。无论内容是什么，页面都保持 HTTP `503`。
+
+将该字段留空，或选择 **Reset to default**（重置为默认），即可使用 Coolify 的维护页面。
+
+## 自定义服务器错误页面
+
+1. 打开 **Servers > [server] > Proxy**。
+2. 在 **Routing behavior**（路由行为）下，将 **Unknown requests**（未知请求）设为 **Use custom request handling**（使用自定义请求处理）。
+3. 将 **Redirect URL** 留空。
+4. 在 **Custom error page (HTML)**（自定义错误页面）中输入你的文档，然后选择 **Save changes**。
+
+HTML 必须自包含，使用内联 CSS 和图片，且大小不超过 1 MiB。将其留空，或选择 **Reset to default**，即可使用 Coolify 的默认页面。设置了 **Redirect URL** 时，重定向优先。
+
+访问者在访问未知域名或不可用的资源路由时可能遇到此页面，包括已停止、正在部署或不健康的资源。它自定义的是代理的回退 `503` 响应，并不会取代你的应用返回的每一个错误。
+
+选择 **Return the default 503 response**（返回默认 503 响应）即可停止使用自定义回退处理。Docker Swarm 使用原始响应，而不是自定义页面容器。
+
+## 排查意外的 503
+
+在排查部署失败之前，先检查资源的 **Maintenance Mode** 页面是否显示 **On**。如果维护模式已关闭，请检查资源的状态、健康检查、域名和监听端口。自定义错误页面改变的只是访问者看到的内容，底层的路由问题依然存在。
+
+按照 [No Available Server（503）错误](/troubleshoot/applications/no-available-server)排查不可用的后端。

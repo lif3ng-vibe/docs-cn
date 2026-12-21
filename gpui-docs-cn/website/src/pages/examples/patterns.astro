@@ -1,0 +1,57 @@
+---
+import Sidebar from "@/components/Sidebar.astro";
+import Eyebrow from "@/components/Eyebrow.astro";
+import Markdown from "@/components/Markdown.astro";
+import { Content as Examples } from "@/markdown/examples.md";
+import DocsLayout from "@/layouts/DocsLayout.astro";
+import Section from "@/components/Section.astro";
+import TextLink from "@/components/TextLink.astro";
+
+// 上游此导航指向不存在的小节锚点（#start-here 等）；镜像改为指向 examples.md
+// 实际标题的显式锚点，保证「本页内容」导航可用。
+const sections = [
+  { href: "#gpui-basics", label: "从这里开始" },
+  { href: "#views-and-state", label: "视图与状态" },
+  { href: "#layout-and-styling", label: "布局与样式" },
+  { href: "#events-and-application-logic", label: "事件与应用逻辑" },
+  { href: "#accessibility", label: "无障碍" },
+  { href: "#try-it-out", label: "动手试试" },
+];
+---
+
+<DocsLayout
+  title="GPUI — 示例"
+  description="面向 Rust UI 与桌面应用的 GPUI 实战模式。"
+>
+  <Section
+    as="main"
+    id="main-content"
+    tabindex="-1"
+    class="grid grid-cols-1 gap-8 xl:grid-cols-[minmax(0,1fr)_12rem]"
+  >
+    <nav
+      aria-label="本页示例"
+      class="flex flex-wrap items-center gap-x-4 gap-y-2 self-start border-t pt-3 text-sm xl:sticky xl:top-8 xl:col-start-2 xl:row-start-1 xl:flex-col xl:items-start xl:border-t-0 xl:border-l xl:pl-4 xl:pt-0"
+    >
+      <Eyebrow as="span">本页内容</Eyebrow>
+      {
+        sections.map((section) => (
+          <TextLink
+            href={section.href}
+            class="opacity-80 transition-opacity hover:opacity-100"
+          >
+            {section.label}
+          </TextLink>
+        ))
+      }
+    </nav>
+    <article
+      class="mx-auto w-full min-w-0 max-w-[42rem] xl:col-start-1 xl:row-start-1"
+    >
+      <Markdown>
+        <Examples />
+      </Markdown>
+    </article>
+    <Sidebar class="mx-auto w-full max-w-[42rem] border-t pt-6" />
+  </Section>
+</DocsLayout>

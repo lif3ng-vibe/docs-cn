@@ -1,0 +1,310 @@
+---
+title: "Kubernetes"
+description: "通过 kubeconfig 连接任意 Kubernetes 集群，让 OpenSRE 调查 Pod、Deployment 与事件"
+---
+
+## 概览
+
+OpenSRE 使用标准 kubeconfig 连接 Kubernetes。适用于任何集群——GKE、AKS、EKS、本地化部署（on-premises）、kind 或 minikube——无需 AWS 凭证或特定云厂商的工具。
+
+## 前置条件
+
+- kubeconfig 文件（通常是 `~/.kube/config`）或其原始 YAML 内容
+- 对想调查的命名空间拥有读权限（对 pods、deployments、events、logs 的 `get`/`list`）
+
+## 设置
+
+### 方式 1：交互式 CLI
+
+```bash
+opensre integrations setup kubernetes
+```
+
+向导会依次询问：
+
+1. **kubeconfig**——粘贴原始 kubeconfig YAML，或提供一个文件路径（会被读取并内联存储）
+2. **Context**——可选；留空则使用 kubeconfig 的当前 context
+3. **默认命名空间**——默认为 `default`
+
+### 方式 2：环境变量
+
+```bash
+# Point to a kubeconfig file
+KUBECONFIG=/home/user/.kube/config
+
+# Or provide the raw YAML directly (useful in CI / Docker)
+KUBECONFIG_CONTENT="$(cat ~/.kube/config)"
+
+# Optional overrides
+KUBECONFIG_CONTEXT=my-context
+KUBECONFIG_NAMESPACE=production
+KUBECONFIG_NAMESPACES=production,staging
+```
+
+### 方式 3：持久化存储
+
+在 `~/.opensre/integrations.json` 中存储一条 `status` 为 `active` 的 `kubernetes` 记录，包含 kubeconfig 内容（或由 setup 解析为内容的路径），以及可选的 context、命名空间和 `allowed_namespaces` 列表。
+
+## 凭证
+
+| 字段 | 环境变量 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `kubeconfig` | `KUBECONFIG_CONTENT` 或从 `KUBECONFIG` 读取 | — | 原始 kubeconfig YAML（必填） |
+| `context` | `KUBECONFIG_CONTEXT` | 当前 context | 要激活的 kubeconfig context |
+| `namespace` | `KUBECONFIG_NAMESPACE` | `default` | 工具查询使用的默认命名空间 |
+| `allowed_namespaces` | `KUBECONFIG_NAMESPACES` | 仅 `namespace` | 逗号分隔的额外命名空间，智能体可以指向这些命名空间；`namespace` 始终被允许 |
+
+### 命名空间白名单
+
+命名空间作用域的工具接受 `namespace` 参数，因此智能体在调查过程中可以在不同命名空间之间移动。它能访问哪些命名空间由运维人员设定：
+
+- 未设置 `KUBECONFIG_NAMESPACES` 时，智能体只能访问 `KUBECONFIG_NAMESPACE`，与之前相同。
+- 设置 `KUBECONFIG_NAMESPACES=production,staging` 后，智能体可以指向其中任一命名空间。`KUBECONFIG_NAMESPACE` 始终被允许，省略命名空间的调用仍使用它。
+- 其他任何命名空间都会在联系集群之前被拒绝，并返回 `namespace "<name>" is not in the configured allowlist (allowed: ...)`。
+
+该白名单由 OpenSRE 在 RBAC 之上强制执行，不能替代 RBAC。拥有集群级读权限的服务账号仍然只能访问列出的命名空间。集群级查询（`kubernetes_list_nodes`，以及针对 nodes 的 `kubernetes_get_resource`）不受影响。
+
+kubeconfig 的服务账号或用户需要以下 Kubernetes RBAC 权限：
+
+```yaml
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "pods/log", "events", "namespaces", "nodes", "services", "configmaps", "persistentvolumeclaims"]
+    verbs: ["get", "list"]
+  - apiGroups: ["apps"]
+    resources: ["deployments", "statefulsets", "daemonsets", "replicasets"]
+    verbs: ["get", "list"]
+  - apiGroups: ["networking.k8s.io"]
+    resources: ["ingresses"]
+    verbs: ["get", "list"]
+```
+
+## 工具
+
+| 工具 | 作用 |
+| --- | --- |
+| `kubernetes_list_pods` | 列出某命名空间内的 Pod 及其 phase、就绪状态和重启次数 |
+| `kubernetes_get_pod_logs` | 获取 Pod 容器最近的日志行 |
+| `kubernetes_list_deployments` | 列出 Deployment 及其期望/就绪/可用副本数 |
+| `kubernetes_get_events` | 列出集群事件——崩溃循环（crash loop）、OOM 终止、调度失败 |
+| `kubernetes_describe_pod` | 获取单个 Pod 的完整 spec、status 和容器状态 |
+| `kubernetes_list_nodes` | 列出集群节点及其 conditions、容量和可分配资源 |
+| `kubernetes_list_services` | 列出 Service 及其类型、clusterIP、端口和 selector |
+| `kubernetes_list_statefulsets` | 列出 StatefulSet 及其期望/就绪/当前/已更新副本数 |
+| `kubernetes_list_daemonsets` | 列出 DaemonSet 及其期望/当前/就绪/可用数量 |
+| `kubernetes_list_ingresses` | 列出 Ingress 资源及其路由规则、host→service 路径映射和 TLS 配置 |
+| `kubernetes_list_configmaps` | 列出 ConfigMap 及其键值数据 |
+| `kubernetes_get_resource` | 按类型和名称获取单个命名资源（pods、deployments、statefulsets、daemonsets、services、ingresses、configmaps、replicasets、pvcs、nodes） |
+
+### 示例：调查崩溃循环的 Pod
+
+```
+> What's wrong with the payments-api pod in the production namespace?
+```
+
+OpenSRE 会：
+
+1. 调用 `kubernetes_list_pods` 并限定在 `production`，找出重启次数偏高的 Pod
+2. 调用 `kubernetes_get_pod_logs` 读取容器最近的输出
+3. 调用 `kubernetes_get_events` 并带上 `involvedObject.name=payments-api`，浮出 Warning 级事件
+4. 将证据关联成根因摘要
+
+### 本地验证方案
+
+已在真实的本地 `kind` 集群上实测验证全部 12 个已注册工具，集群中带有一组代表性工作负载——一个 Deployment、StatefulSet、DaemonSet、Service、Ingress、ConfigMap，以及一个故意配置为崩溃循环的裸 Pod。
+
+```bash
+kind create cluster --name opensre-k8s-demo
+
+cat > /tmp/k8s-demo-workload.yaml << 'YAML'
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: demo
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: demo-config
+  namespace: demo
+data:
+  APP_MODE: "verify"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: demo-web
+  namespace: demo
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: demo-web}
+  template:
+    metadata:
+      labels: {app: demo-web}
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:alpine
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: demo-cache
+  namespace: demo
+spec:
+  serviceName: demo-cache
+  replicas: 1
+  selector:
+    matchLabels: {app: demo-cache}
+  template:
+    metadata:
+      labels: {app: demo-cache}
+    spec:
+      containers:
+      - name: redis
+        image: redis:alpine
+---
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: demo-agent
+  namespace: demo
+spec:
+  selector:
+    matchLabels: {app: demo-agent}
+  template:
+    metadata:
+      labels: {app: demo-agent}
+    spec:
+      containers:
+      - name: agent
+        image: busybox
+        command: ["sh", "-c", "while true; do sleep 3600; done"]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: demo-web
+  namespace: demo
+spec:
+  selector: {app: demo-web}
+  ports:
+  - {port: 80, targetPort: 80}
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: demo-ingress
+  namespace: demo
+spec:
+  rules:
+  - host: demo.local
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service: {name: demo-web, port: {number: 80}}
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: demo-crashloop
+  namespace: demo
+spec:
+  restartPolicy: Always
+  containers:
+  - name: crasher
+    image: busybox
+    command: ["sh", "-c", "echo 'payment-service: connection refused to billing-api'; exit 1"]
+YAML
+
+i=0
+until kubectl apply -f /tmp/k8s-demo-workload.yaml; do
+  i=$((i + 1))
+  if [ "$i" -ge 10 ]; then
+    echo "workload apply never succeeded; check: kubectl get events -n demo" >&2
+    break
+  fi
+  sleep 2
+done
+```
+
+<Warning>
+裸 Pod 的 `apply` 在第一次尝试时可能失败，报 `error looking up service
+account demo/default: serviceaccount "default" not found`——Namespace 的默认
+ServiceAccount 由控制器在 Namespace 本身创建后不久异步创建，因此同一批 `kubectl apply`
+中的 Pod 可能与它产生竞态。直接重试整个 apply（已创建的对象只会被报告为 `unchanged`）
+比单独加一个等待步骤更简单，而且等 ServiceAccount 控制器跟上后，下一次尝试即可解决。
+</Warning>
+
+```bash
+export KUBECONFIG_CONTENT="$(cat ~/.kube/config)"
+export KUBECONFIG_CONTEXT="kind-opensre-k8s-demo"
+export KUBECONFIG_NAMESPACE="demo"
+```
+
+`opensre integrations verify` 会先检查已保存的存储记录再查环境变量，而对话会话只有在存储中完全没有记录时才会回退到环境变量——任何服务的任何已有记录都会完全阻断环境变量解析。请在验证之前把 `OPENSRE_INTEGRATIONS_STORE_PATH` 指向一个全新空目录内的路径，以免真实保存的记录遮蔽上述 `KUBECONFIG_*` 环境变量，也保证你的真实配置不会被读取或写入：
+
+```bash
+export OPENSRE_DEMO_STORE_DIR="$(mktemp -d /tmp/opensre-k8s-demo.XXXXXX)"
+export OPENSRE_INTEGRATIONS_STORE_PATH="$OPENSRE_DEMO_STORE_DIR/integrations.json"
+```
+
+验证：
+
+```bash
+opensre integrations verify kubernetes
+```
+
+```
+SERVICE    │ SOURCE    │ STATUS   │ DETAIL
+kubernetes │ local env │ ✓ passed │ Connected to Kubernetes cluster
+           │           │          │ namespace 'demo' accessible (1 pod(s)
+           │           │          │ visible).
+```
+
+现在向智能体询问这个崩溃循环的 Pod：
+
+```bash
+opensre
+```
+
+提问：*demo 命名空间里的 demo-crashloop Pod 为什么在崩溃循环？*
+
+在这个本地集群上，智能体会列出 Pod、describe `demo-crashloop`、拉取其事件与日志，并找到容器命令中硬编码的 `exit 1`。全部 12 个已注册工具均已确认在该集群上返回真实数据。
+
+清理：
+
+```bash
+kind delete cluster --name opensre-k8s-demo
+rm -rf "$OPENSRE_DEMO_STORE_DIR"
+unset OPENSRE_DEMO_STORE_DIR OPENSRE_INTEGRATIONS_STORE_PATH KUBECONFIG_CONTENT KUBECONFIG_CONTEXT KUBECONFIG_NAMESPACE
+```
+
+## 验证
+
+```bash
+opensre integrations verify kubernetes
+```
+
+验证成功后会列出所配置凭证可见的命名空间。
+
+在 REPL 内：`/integrations verify kubernetes` 或 `/verify kubernetes`。
+
+## 故障排查
+
+| 现象 | 解决方法 |
+| --- | --- |
+| **状态：缺失** | 运行 `opensre integrations setup kubernetes` 或设置 `KUBECONFIG` / `KUBECONFIG_CONTENT` |
+| **Unauthorized / Forbidden** | 确认 kubeconfig 的用户/服务账号具备凭证一节列出的 RBAC verbs |
+| **集群或命名空间不对** | 设置 `KUBECONFIG_CONTEXT` 和 `KUBECONFIG_NAMESPACE`，或重新运行 setup |
+| **`namespace "..." is not in the configured allowlist`** | 这是配置问题而非 RBAC：把该命名空间加入 `KUBECONFIG_NAMESPACES` |
+| **无法连接 API server** | 检查到 kubeconfig 中集群端点的 VPN / 网络路径 |
+
+## 安全
+
+- 为 OpenSRE 使用专用的只读服务账号或用户。
+- 将 kubeconfig 内容存放在集成存储或密钥管理服务中——不要提交到版本控制。
+- 将 RBAC 限定在需要调查的命名空间（仅 `get` / `list`）。

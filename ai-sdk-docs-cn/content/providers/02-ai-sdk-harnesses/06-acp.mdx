@@ -54,18 +54,22 @@ try {
 
 - `harnessId`：该 profile 的稳定 kebab-case 标识。
 - `version`：ACP 协议版本。默认且目前仅支持 `'v1'`。
-- `source`：如何获取 ACP 实现：简单 NPM 包、锁定（locked）的 NPM 安装，或受信任的 Bash 安装命令。
-- `executable`：从所获取的实现中启动的裸命令名。
+- `source`：如何获取 ACP 智能体（agent）：锁定（locked）的 NPM 安装，或受信任的 Bash 安装命令。
+- `executable`：从所获取的智能体中启动的裸命令名。
 - `args`：传给可执行文件的可选参数。
 - `forwardEnv`：要转发进沙箱的非凭据宿主环境变量名。
 - `credentialEnv`：宿主凭据环境变量名。需与 `credentialBrokering` 一起配置。
 - `credentialBrokering`：函数，接收生效的宿主运行时环境作为 `env`、转发给沙箱的环境作为 `sandboxEnv`，然后返回附加式出站请求变换。在精确请求头匹配中使用来自 `sandboxEnv` 的凭据，在变换后的请求头中使用来自 `env` 的真实凭据。
 - `credentialForwarding`：可选的同步或异步回调，在 harness 适配器将每个凭据转发进沙箱进程之前对其进行定制。它会收到本应转发的凭据值（真实凭据或掩码值）以及用于暴露该凭据的环境变量名。该回调只控制转发进沙箱进程的值，不会限制 harness 适配器能在宿主进程中发现、读取或以其他方式访问哪些凭据。
+- `prepareSandbox`：可选的同步或异步回调，用于运行时专属的沙箱配置。接收 `{ sandbox, workDir, abortSignal }`，其中 `sandbox` 是受限的沙箱会话，`workDir` 是会话工作目录。它在身份验证文件写入之后、每个新桥接进程启动之前运行，包括恢复性启动。重新连接到存活桥接时会跳过它。出错时会在不启动桥接的情况下拒绝启动。请把 `abortSignal` 转发给沙箱操作以支持启动取消。
 - `env`：在自举（bootstrap）时写入的持久环境值。
 - `builtinTools`：可选的原生工具定义，用于静态类型标注与精确名称匹配。
 - `mcpServers`：以服务器名为键的 MCP 服务器定义。
+- `resolveHostToolCall`：必填函数，把 ACP 工具调用解析为它所调用的宿主工具；如果不是宿主工具调用则返回 `undefined`。
+- `isMcpToolCall`：必填函数，接收一个被 `resolveHostToolCall` 判定为**不是**宿主工具调用的 ACP 工具调用，并返回它是否调用了某个已配置 MCP 服务器上的工具。匹配的工具调用会作为动态工具调用上报，而不是提供商执行的内置工具调用。
 - `hostToolMcpTransport`：用于向 ACP 实现暴露宿主工具的 harness 自有 MCP 服务器的传输方式。默认为 `'stdio'`。对于只接受客户端提供 HTTP 或 SSE MCP 服务器的实现，将其设为 `'http'`，这要求实现声明 `agentCapabilities.mcpCapabilities.http`。
 - `authentication`：所声明的 ACP 身份验证方法、元数据与客户端能力。
+- `nonTextContentTypes`：ACP 提示词与工具模型输出中支持的非文本图像内容。目前接受 `['image']`。当智能体声明了 `agentCapabilities.promptCapabilities.image`、或该设置包含 `'image'` 时，支持图像提示词；当该能力标志缺失或不正确时，可以通过该设置显式加入。来自工具 `toModelOutput()` 回调的图像内容只有在该设置包含 `'image'` 时才会被传递；否则会被省略并记录警告。默认为空列表。
 - `auth`：下游提供商身份验证模式：
   - `auto`（默认）：当网关凭据与 `providerAuthentication` 配置可用时使用 AI Gateway；否则使用直接身份验证。
   - `direct`：始终使用直接身份验证，即使网关凭据可用。
@@ -78,11 +82,14 @@ try {
 - `outputSchemaMapping`：可选的实现专属映射，把结构化输出 JSON Schema 映射到 ACP `session/prompt` 请求 `_meta` 字段下的路径。ACP 并未标准化结构化输出，因此除非所选实现记录了该私有扩展，否则请省略。
 - `askUserQuestions`：在实现专属的 ACP 客户端提问请求与 Harness `askUserQuestions` 工具之间进行可选转换。仅当 ACP 实现暴露了等待客户端响应的原生请求时才配置它。
 - `permissionModeMapping`：把三种 Harness 权限模式映射到所声明的 ACP 会话模式或配置选项。ACP 实现不支持某模式时，把对应条目设为 `null`。省略时，适配器按工具类别把 `permissionMode` 应用到 ACP 权限请求。
+- `writeProtectedPaths`：可选路径，相对于会话工作目录，例如保存实现自身配置的文件或目录，智能体未经 Harness 审批不得写入。在 `allow-edits` 下，触及这些路径的 `edit`、`delete` 与 `move` 权限请求始终需要审批。`.agents/skills` 始终受保护。条目不得是绝对路径，也不得包含 `.` 或 `..` 段。
 - `session.meta`：用于会话创建与恢复的可序列化的实现专属元数据。
 - `port`：覆盖暴露的桥接端口。
 - `startupTimeoutMs`：桥接启动超时。默认为 120 秒。
+- `hostDisconnectTimeoutMs`：当宿主断开连接且在此毫秒数内没有宿主重新连接时，中止运行中的回合。挂起的回合不会被中止。未设置时，宿主断开连接后回合仍会在沙箱中继续运行——即使宿主进程已经彻底消失——直到回合完成或沙箱停止。
+- `keepAliveMs`：WebSocket ping 间隔（毫秒），默认为 `20_000`。用于让静默的桥接连接保持存活。两次 ping 未得到响应后，套接字会被终止，并转由配置的重连策略接管。设为 `0` 可禁用。不支持 ping 的套接字不受影响。
 - `reconnect`：已建立的桥接 WebSocket 连接断开后的重连时机。`maxElapsedMs` 控制总重试窗口（包括建立连接与退避延迟），默认为 30 秒。`initialDelayMs` 默认为 50 毫秒，`maxDelayMs` 默认为 2 秒。这些重试采用指数退避，与 `startupTimeoutMs` 相互独立。当沙箱、桥接进程或桥接端点永久不可用时，重试无法恢复。
-- `mintBridgeToken`：同步函数，接收沙箱 id 并返回桥接身份验证令牌。默认情况下，适配器会生成随机的 32 字节令牌。自定义实现必须返回足够保密的令牌。
+- `mintBridgeToken`：已弃用且被忽略。传入它会记录一条警告。适配器会为每个桥接生成密钥对，只将公钥传入沙箱，私钥保留在宿主侧的恢复状态中。
 - `clientApp`：可选的客户端归因信息，含 `name` 与 `version`。默认为所安装的 `ai-sdk-harness-acp/<version>` 标识，可用于网关环境占位符。
 
 特定运行时的包名、环境变量、模式与会话元数据应放在内联 profile 中，而不是通用适配器里。
@@ -93,16 +100,7 @@ ACP 版本 1 未定义结构化输出能力。带有私有提示词元数据扩�
 
 ```ts
 const harness = createACP({
-  harnessId: 'example-acp',
-  source: {
-    type: 'npm-simple',
-    packageName: '@example/acp-agent',
-  },
-  executable: 'example-acp',
-  modelMapping: {
-    type: 'session-config-option',
-    path: 'model',
-  },
+  // ...implementation settings
   outputSchemaMapping: {
     type: 'session-prompt-meta',
     path: ['outputSchema'],
@@ -112,21 +110,9 @@ const harness = createACP({
 
 对于配置了 `output` 的 `HarnessAgent`，这会把生成的 JSON Schema 写入 `session/prompt.params._meta.outputSchema`。没有该映射的 profile 会抛出 `HarnessCapabilityUnsupportedError`，而不会假定任意的 ACP 实现都能理解该 schema；Codex ACP 不受支持，而 Grok Build harness 自带其经过验证的映射。
 
-### 实现来源
+### 智能体来源
 
-简单 NPM 来源按名称安装单个包：
-
-```ts
-const source = {
-  type: 'npm-simple',
-  packageName: '@agentclientprotocol/codex-acp',
-  packageVersion: '1.1.4',
-} as const;
-```
-
-`packageVersion` 可选，提供时必须是精确版本。省略它将安装该包的 `latest` dist-tag。省略版本也不会进入 harness 标识，因此上游发布新版本不会使既有生命周期状态失效。
-
-简单来源只锁定所请求的 ACP 包，其传递依赖则在沙箱自举时解析。要冻结完整安装，请使用锁定来源并提供 `package.json` 与其 `pnpm-lock.yaml` 的内容：
+锁定来源会冻结完整安装。提供 `package.json` 与其 `pnpm-lock.yaml` 的内容：
 
 ```ts
 const source = {
@@ -139,9 +125,11 @@ const source = {
 
 锁定来源使用 `pnpm install --frozen-lockfile` 安装所提供的文件。`pnpmWorkspaceYaml` 可选；当锁定安装需要工作区级 pnpm 配置时提供它，例如为必需的依赖构建脚本指定精确版本的 `allowBuilds` 策略。
 
+锁定的 `package.json` 还必须以相同版本声明 `@ai-sdk/harness-acp` 桥接清单（`dist/bridge/package.json`）的每一个依赖。
+
 清单、锁文件与可选的工作区配置是持久化的自举产物，并参与生命周期标识。不要在这些字符串中包含凭据。
 
-安装命令来源在 harness 确定性的自举目录中运行受信任的 Bash 命令：
+安装命令来源运行一条受信任的 Bash 命令：
 
 ```ts
 const cursorSource = {
@@ -155,7 +143,7 @@ const fxSource = {
 } as const;
 ```
 
-命令以 `set -euo pipefail` 运行，工作目录设为 `.harness-bootstrap/<harnessId>/implementation`，`HOME` 设为其紧下方的 `home` 目录。所有持久安装文件都必须保留在该 `HOME` 之下。命令必须把 `executable` 安装到 `$HOME/.local/bin`；适配器直接以无 shell 的方式启动该确定性路径，不会回退到沙箱中已存在的命令。
+命令以 `set -euo pipefail` 和一个私有的 `HOME` 运行。所有持久安装文件都必须保留在该 `HOME` 之下。命令必须把 `executable` 安装到 `$HOME/.local/bin`；适配器直接以无 shell 的方式启动该确定性路径，不会回退到沙箱中已存在的命令。
 
 安装命令不提供自动版本锁定。成功的自举会保持缓存，且确切的命令会参与自举与生命周期标识。请把命令视为可执行配置，不要在其中嵌入凭据，因为自举配方会被持久化。
 
@@ -213,116 +201,48 @@ const sandboxSession = await createVercelNetworkSandboxSession({
 
 当 ACP 实现暴露原生权限控制时，请映射全部三种 Harness 权限模式，并把不支持的模式设为 `null`。选择 `null` 映射会抛出 `HarnessCapabilityUnsupportedError`。适配器会对照会话响应校验具体模式或配置选项。配置映射后，仍然出现的任何 ACP 权限请求都会变成 Harness 审批请求。没有映射时，适配器会为 `permissionMode` 允许的工具类别自动选择 `allow_once`，其余请求 Harness 审批。拒绝时选择 `reject_once`；绝不推断持久选择。宿主工具审批保持独立。
 
+在 `allow-reads` 与 `allow-edits` 下，自动批准的文件操作还必须声明可解析到会话工作目录之内的位置。每个位置都会被检查，包括符号链接目标以及新文件对应的既有父目录。位于外部、缺失或无法解析的文件位置需要 Harness 审批。`allow-all` 保留不受限的自动批准。这些检查适用于从 ACP 实现收到的权限请求；当任务需要文件系统隔离时，请使用独立的沙箱。
+
+在 `allow-edits` 下，触及 `.agents/skills` 或所配置 `writeProtectedPaths` 条目的 `edit`、`delete` 与 `move` 权限请求也需要 Harness 审批，即使位于会话工作目录之内。位置在以下情况匹配：它本身是受保护路径、位于某个受保护路径之内，或者是某个受保护路径的父级。符号链接会双向解析：通过指向受保护路径的别名进行的写入会匹配，对受保护目录内符号链接目标的写入同样会匹配。只要存在受保护路径，对硬链接文件的写入也需要审批。对受保护路径的读取仍会被自动批准，`allow-all` 不受影响。
+
 ## 完整的 ACP Harness 实现
 
 除非另有说明，这些 profile 支持通过下文所示运行时专属环境变量进行直接身份验证，以及通过 `AI_GATEWAY_API_KEY` 或 `VERCEL_OIDC_TOKEN` 进行 AI Gateway 身份验证。
-
-### Claude Code ACP
-
-Claude Code 接受不带 `/v1` 的 Anthropic 兼容网关根 URL。该 profile 使用运行时支持的启动环境：
-
-```ts
-import { createACP, type ACPPermissionModeMapping } from '@ai-sdk/harness-acp';
-import { createCredentialRequestTransformation } from '@ai-sdk/harness/utils';
-
-export const claudeCodeACPHarness = createACP({
-  harnessId: 'acp-claude-code',
-  // Define the runtime's built-in tool names and input schemas to expose
-  // provider-executed calls as typed HarnessAgent tools.
-  // builtinTools: { ... },
-  source: {
-    type: 'npm-simple',
-    packageName: '@agentclientprotocol/claude-agent-acp',
-    packageVersion: '0.61.0',
-  },
-  executable: 'claude-agent-acp',
-  modelMapping: {
-    type: 'session-config-option',
-    path: 'model',
-  },
-  skillsDirectory: '.claude/skills',
-  credentialEnv: ['ANTHROPIC_API_KEY', 'ANTHROPIC_AUTH_TOKEN'],
-  credentialBrokering: ({ env, sandboxEnv }) => {
-    const apiKey = env.ANTHROPIC_API_KEY;
-    const authToken = env.ANTHROPIC_AUTH_TOKEN;
-    const sandboxApiKey = sandboxEnv?.ANTHROPIC_API_KEY;
-    const sandboxAuthToken = sandboxEnv?.ANTHROPIC_AUTH_TOKEN;
-    if (!apiKey && !authToken) return [];
-
-    const transformations = [];
-    if (apiKey && sandboxApiKey) {
-      transformations.push(
-        createCredentialRequestTransformation({
-          matchUrl: env.ANTHROPIC_BASE_URL ?? 'https://api.anthropic.com',
-          matchHeaders: { 'x-api-key': sandboxApiKey },
-          transformHeaders: { 'x-api-key': apiKey },
-        }),
-      );
-    }
-    if (authToken && sandboxAuthToken) {
-      transformations.push(
-        createCredentialRequestTransformation({
-          matchUrl: env.ANTHROPIC_BASE_URL ?? 'https://api.anthropic.com',
-          matchHeaders: {
-            Authorization: `Bearer ${sandboxAuthToken}`,
-          },
-          transformHeaders: { Authorization: `Bearer ${authToken}` },
-        }),
-      );
-    }
-    return transformations;
-  },
-  env: {
-    IS_SANDBOX: '1',
-  },
-  instructionMapping: {
-    type: 'session-meta',
-    path: ['systemPrompt', 'append'],
-  },
-  permissionModeMapping: {
-    'allow-reads': { type: 'session-mode', modeId: 'default' },
-    'allow-edits': { type: 'session-mode', modeId: 'acceptEdits' },
-    'allow-all': { type: 'session-mode', modeId: 'bypassPermissions' },
-  } as const satisfies ACPPermissionModeMapping,
-  providerAuthentication: {
-    gateway: {
-      env: {
-        ANTHROPIC_API_KEY: { $source: 'gateway-api-key' },
-        ANTHROPIC_AUTH_TOKEN: { $source: 'gateway-api-key' },
-        ANTHROPIC_BASE_URL: { $source: 'gateway-base-url' },
-        CLAUDE_AGENT_SDK_CLIENT_APP: { $source: 'client-app' },
-      },
-    },
-  },
-});
-```
-
-没有网关凭据时，该 profile 使用直接 `ANTHROPIC_API_KEY` 或 `ANTHROPIC_AUTH_TOKEN` 身份验证。网关环境通过 Claude 支持的 `CLAUDE_AGENT_SDK_CLIENT_APP` 设置提供带版本的归因。`IS_SANDBOX` 允许 Claude Code ACP 在沙箱进程以 root 运行时声明 `bypassPermissions`。
 
 ### Codex ACP
 
 Codex ACP 通过其启动环境接受 API 密钥与 JSON 会话配置。其 OpenAI 兼容端点必须以 `/v1` 结尾：
 
 ```ts
+import { readFileSync } from 'node:fs';
 import { createACP, type ACPPermissionModeMapping } from '@ai-sdk/harness-acp';
 import { createCredentialRequestTransformation } from '@ai-sdk/harness/utils';
 import { secureJsonParse } from '@ai-sdk/provider-utils';
 
 export const codexACPHarness = createACP({
   harnessId: 'acp-codex',
+  nonTextContentTypes: ['image'],
   // Define the runtime's built-in tool names and input schemas to expose
   // provider-executed calls as typed HarnessAgent tools.
   // builtinTools: { ... },
   source: {
-    type: 'npm-simple',
-    packageName: '@agentclientprotocol/codex-acp',
-    packageVersion: '1.1.4',
+    type: 'npm-locked',
+    packageJson: readFileSync(
+      new URL('./codex-acp/package.json', import.meta.url),
+      'utf8',
+    ),
+    pnpmLockYaml: readFileSync(
+      new URL('./codex-acp/pnpm-lock.yaml', import.meta.url),
+      'utf8',
+    ),
   },
   executable: 'codex-acp',
   modelMapping: {
     type: 'session-config-option',
     path: 'model',
   },
+  resolveHostToolCall: resolveCodexACPHostToolCall,
+  isMcpToolCall: toolCall => toolCall._meta?.is_mcp_tool_call === true,
   forwardEnv: ['CODEX_CONFIG'],
   credentialEnv: ['CODEX_API_KEY', 'OPENAI_API_KEY'],
   credentialBrokering: ({ env, sandboxEnv }) => {
@@ -411,6 +331,7 @@ import { createACP } from '@ai-sdk/harness-acp';
 
 export const cursorACPHarness = createACP({
   harnessId: 'cursor-acp',
+  nonTextContentTypes: ['image'],
   source: {
     type: 'install-command',
     command: 'curl https://cursor.com/install -fsS | bash',
@@ -423,6 +344,37 @@ export const cursorACPHarness = createACP({
   },
   clientCapabilities: {
     _meta: { parameterizedModelPicker: true },
+  },
+  // Cursor reports MCP tool calls with a
+  // `{ providerIdentifier, toolName, args }` raw input.
+  resolveHostToolCall: ({ toolCall, serverName, toolNames }) => {
+    const rawInput = toolCall.rawInput as
+      | { providerIdentifier?: unknown; toolName?: unknown; args?: unknown }
+      | undefined;
+    if (
+      rawInput?.providerIdentifier !== serverName ||
+      typeof rawInput.toolName !== 'string' ||
+      !toolNames.includes(rawInput.toolName) ||
+      rawInput.args == null ||
+      typeof rawInput.args !== 'object'
+    ) {
+      return undefined;
+    }
+    return {
+      toolName: rawInput.toolName,
+      input: rawInput.args as Record<string, unknown>,
+    };
+  },
+  isMcpToolCall: toolCall => {
+    const rawInput = toolCall.rawInput as
+      | { providerIdentifier?: unknown; toolName?: unknown; args?: unknown }
+      | undefined;
+    return (
+      typeof rawInput?.providerIdentifier === 'string' &&
+      typeof rawInput.toolName === 'string' &&
+      rawInput.args != null &&
+      typeof rawInput.args === 'object'
+    );
   },
   credentialEnv: ['CURSOR_API_KEY'],
   credentialBrokering: ({ env, sandboxEnv }) => {
@@ -469,15 +421,43 @@ export const grokBuildACPHarness = createACP({
   // provider-executed calls as typed HarnessAgent tools.
   // builtinTools: { ... },
   source: {
-    type: 'npm-simple',
-    packageName: '@xai-official/grok',
-    packageVersion: '0.2.111',
+    type: 'install-command',
+    command:
+      'curl -fsSL https://x.ai/cli/install.sh | GROK_BIN_DIR="$HOME/.local/bin" bash',
   },
   executable: 'grok',
   args: ['agent', 'stdio'],
   modelMapping: {
     type: 'session-model',
     path: 'modelId',
+  },
+  // Grok Build calls MCP tools through its `use_tool` meta-tool, with a
+  // `{ tool_name, tool_input }` raw input where `tool_name` is
+  // `${serverName}__${toolName}`.
+  resolveHostToolCall: ({ toolCall, serverName, toolNames }) => {
+    const rawInput = toolCall.rawInput as
+      | { tool_name?: unknown; tool_input?: unknown }
+      | undefined;
+    const toolName = toolNames.find(
+      name => rawInput?.tool_name === `${serverName}__${name}`,
+    );
+    if (
+      toolName == null ||
+      rawInput?.tool_input == null ||
+      typeof rawInput.tool_input !== 'object'
+    ) {
+      return undefined;
+    }
+    return {
+      toolName,
+      input: rawInput.tool_input as Record<string, unknown>,
+    };
+  },
+  isMcpToolCall: toolCall => {
+    const metadata = toolCall._meta?.['x.ai/tool'] as
+      | { namespace?: unknown }
+      | undefined;
+    return metadata?.namespace === 'mcp';
   },
   credentialEnv: ['XAI_API_KEY'],
   credentialBrokering: ({ env, sandboxEnv }) => {

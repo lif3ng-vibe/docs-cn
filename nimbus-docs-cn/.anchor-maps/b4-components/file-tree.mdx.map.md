@@ -1,3 +1,4 @@
+Installation | 安装 | #安装
 Preview | 预览 | #预览
 Examples | 示例 | #示例
 Flat | 扁平结构 | #扁平结构

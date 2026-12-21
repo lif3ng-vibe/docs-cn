@@ -1,0 +1,51 @@
+---
+title: 提示词缓存
+description: 复用稳定的提示词前缀，降低模型成本与响应延迟。
+---
+
+OpenUI Embed 路由通过 OpenAI 的[显式缓存选项](https://developers.openai.com/api/docs/guides/prompt-caching#how-caching-works)支持提示词缓存。
+
+## 提示词缓存的意义
+
+当请求共享相同的提示词前缀时，提示词缓存可以复用已完成的计算。它带来三个主要好处：
+
+- **计算更高效**：避免重新计算模型已处理过的提示词前缀。
+- **输入 Token 更便宜**：被复用的 Token 按模型更低的缓存输入费率计费。
+- **更快**：缩短响应开始前处理输入所花的时间。
+
+## 启用缓存
+
+在相应的内容块上用 `prompt_cache_breakpoint` 标记可复用前缀的结尾。该块及其之前的内容会被缓存。
+
+```python
+client.chat.completions.create(
+    model="anthropic/claude-sonnet-5",
+    messages=[
+        {
+            "role": "system",
+            "content": [
+                {
+                    "type": "text",
+                    "text": SYSTEM_PROMPT,
+                    "prompt_cache_breakpoint": {"mode": "explicit"},
+                }
+            ],
+        },
+        {"role": "user", "content": "..."},
+    ],
+)
+```
+
+## 各提供商的行为
+
+| 提供商                     | 行为                                                                                                        |
+| :------------------------- | :---------------------------------------------------------------------------------------------------------- |
+| Anthropic（Claude）        | 会缓存标记块及其之前的内容。没有断点时，你的内容不会被缓存。                                                |
+| OpenAI（GPT）              | 稳定的提示词前缀会自动缓存。显式缓存需要 GPT-5.6 或更高版本（不支持）。                                     |
+| Google（Gemini）及其他     | 在提供商支持的地方，前缀会自动缓存。断点会被忽略。                                                          |
+
+对于 Anthropic 模型，缓存你的内容需要主动开启。OpenAI 和 Gemini 会自动缓存符合条件的前缀。
+
+## 限制
+
+- 不支持在单个断点上设置缓存生存期（`ttl`）。缓存生存期是固定的。

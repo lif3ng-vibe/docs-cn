@@ -1,0 +1,156 @@
+---
+title: 设置成员访问权限
+description: 限制 Coolify 团队成员只能访问选定的项目、环境或资源，并选择他们在其中获得的访问级别。
+---
+
+# 设置成员访问权限
+
+让拥有 **Member** 角色的人获得超出只读范围的访问权限，或者把此人限制在团队的部分项目、环境或资源内。
+
+Owner 和 Admin 始终对其团队的项目和资源拥有完全访问权限。访问设置只对拥有 **Member** 角色的人生效。
+
+## 成员访问权限的工作原理
+
+Member 的访问权限是一份作用域（scope）列表。每个作用域包含两部分：
+
+- **Applies to**（应用于）：整个团队，或一个或多个项目、环境、资源
+- 该成员在这些范围内获得的访问级别
+
+作用域可以叠加。项目上的某个级别会作用于该项目中的所有环境和资源；环境上的某个级别会作用于该环境中的所有资源。
+
+新建的 Member 在整个团队上拥有 **Read**（读取）权限。对于你邀请的人，邀请表单和成员列表会将其显示为 `Team: read`。没有已保存访问权限的 Member（例如经过 **Make member**（转为成员）操作后）则显示为 `Team-wide read (default)`。两者提供的访问权限相同。
+
+### 访问级别
+
+| 级别 | 成员可以做什么 | 同时授予 | API 能力 |
+| :--- | :--- | :--- | :--- |
+| **Read**（读取） | 查看资源及其设置。机密、日志和计划任务输出保持隐藏。 | - | `read` |
+| **Read secrets**（读取机密） | 还可在仪表盘中查看环境变量及其他机密。 | Read | `read:sensitive` |
+| **Deploy**（部署） | 部署、启动、停止和重启应用与服务。 | Read | `deploy` |
+| **Write**（写入） | 更改设置并创建资源。启动、停止和重启数据库。查看日志和计划任务输出。 | Deploy、Read secrets、Read | `write` |
+| **Delete**（删除） | 删除资源及其存储和备份。要删除计划任务，Member 还需要 **Write**。 | Read | `delete` |
+| **Full access**（完全访问） | 所有级别。 | 所有级别 | `root` |
+
+**Write** 会同时授予 **Read secrets**，因为能够更改资源的人总能把该资源的机密读回来。**Write** 不会授予 **Delete**。如果 Member 必须能删除资源，请同时选择 **Delete**。
+
+访问权限编辑器中的级别描述在某些细节上有所不同。例如，编辑器称 **Read** 可以查看日志，但 Coolify 只有在 **Write** 下才显示容器日志、部署调试输出以及计划任务的命令和输出，因为这些内容可能包含机密。
+
+对资源拥有 **Write** 还让 Member 可以为该资源添加和移除标签、下载其备份，并在 **Developer view**（开发者视图）中保存其环境变量。对整个团队拥有 **Write** 还让 Member 可以创建、重命名和删除标签，并更改团队的镜像扫描设置与忽略规则。
+
+### 访问级别不授予的内容
+
+访问级别只作用于项目、环境和资源。即使对整个团队拥有 **Full access**，Member 也不能：
+
+- 打开资源终端、容器文件浏览器或 [Web Terminal](/core/infrastructure/servers/web-terminal)
+- 添加、更改或移除服务器、目标（Destination）、私钥、Git 源、S3 存储或通知设置
+- 更改团队或服务器的共享变量、团队设置或成员
+- 读取团队审计日志
+- 把资源放置到 localhost 服务器上
+- 通过 API 读取团队凭据或服务器机密，或给令牌授予 `write:sensitive`
+
+拥有 **Write** 或 **Full access** 的 Member 永远无法打开资源终端、文件浏览器或 Web Terminal。如果对方需要这些控制功能，请将其设为 **Admin**。参见[角色与权限](/core/team/roles-and-permissions)。
+
+### 预设
+
+预设会为常见场景填好作用域。选择预设后，你仍可以修改作用域。
+
+| 预设 | 作用域 |
+| :--- | :--- |
+| **Viewer**（查看者） | 在整个团队上拥有 **Read** |
+| **Developer**（开发者） | 在一个项目中拥有 **Write** 和 **Deploy**。从列表中选择该项目。只有团队存在项目时才会显示此预设。 |
+| **Operator**（操作者） | 在整个团队上拥有 **Write**、**Deploy** 和 **Delete** |
+| **Full access**（完全访问） | 在整个团队上拥有 **Full access** |
+
+---
+
+## 邀请时设置访问权限
+
+在邀请表单中选择 **Member** 作为角色，然后选择 **Scopes**（作用域）来指定访问权限。对方接受邀请后即获得这些作用域。完整步骤参见[添加成员](/core/team/members/add-a-member)。
+
+## 更改 Member 的访问权限
+
+你必须是当前激活团队中的 **Owner** 或 **Admin**。
+
+<Steps>
+<Step>
+
+### 打开成员列表
+
+1. 确认目标团队处于激活状态。
+2. 在 Coolify 侧边栏选择 **Team**（团队）。
+3. 选择 **Members**（成员）。
+
+</Step>
+<Step>
+
+### 打开访问权限编辑器
+
+找到该成员，打开其所在行的 `...` 菜单，然后选择 **Edit access**（编辑访问权限）。
+
+**Edit access** 只对拥有 **Member** 角色的人显示。对话框标题为 **Access for**（访问权限），后跟对方姓名，对话框中会显示其当前访问权限。
+
+</Step>
+<Step>
+
+### 选择作用域
+
+在 **Start from a preset**（从预设开始）下选择一个预设，或在 **Scopes**（作用域）下修改作用域：
+
+1. 在 **Applies to**（应用于）中，选择整个团队，或一个或多个项目、环境、资源。
+2. 为该作用域选择访问级别。已被所选级别包含的级别会处于勾选并锁定状态。
+3. 选择 **Add scope**（添加作用域）可添加一个包含其他级别的作用域。选择垃圾桶图标可移除某个作用域。
+
+</Step>
+<Step>
+
+### 保存访问权限
+
+选择 **Save**（保存）。Coolify 会重新加载页面。
+
+确认对方电子邮箱地址下方的摘要已显示新的访问权限，例如 `Access: Team: read + 2 projects`。
+
+</Step>
+</Steps>
+
+如果移除所有作用域，该 Member 将没有任何访问权限。此人看不到该团队的任何项目、环境或资源，成员列表会显示 `No access`。
+
+<Callout type="warning" title="根团队中的写入权限">
+在根团队中，对运行在 localhost 服务器上的资源拥有写入权限，会让 Member 能在该服务器上运行特权容器。这相当于获得了运行 Coolify 的服务器的 root 权限，并能访问所有团队的数据。只应把根团队中的 **Write** 或 **Full access** 授予你信任、可担任实例管理员的人。
+</Callout>
+
+---
+
+## 访问受限的 Member 能看到什么
+
+Member 只能看到其作用域覆盖的项目、环境、资源、部署和搜索结果。当某个项目或环境包含该 Member 的某个作用域时才会显示，并且此时只显示该 Member 可以访问的环境和资源。
+
+在整个团队上没有作用域的 Member 无法打开团队级页面。这些页面包括服务器、目标、私钥及其他凭据、Git 源、S3 存储、通知、标签、团队与服务器的共享变量，以及团队设置、成员和审计日志页面。Coolify 会显示 `Your access in this team is limited to some projects.`。API 也会以 `403` 拒绝该 Member 访问团队级端点。
+
+## 服务器与团队凭据
+
+获得访问授权的 Member 只能使用部分服务器和团队凭据：
+
+- 要在服务器上创建、克隆或迁移资源，Member 需要对整个团队拥有 **Write**，或对已运行在该服务器上的某个资源拥有 **Write**。服务器列表只会显示该 Member 可以使用的服务器。
+- 只有实例管理员才能把资源放置到 localhost 服务器（即运行 Coolify 的服务器）上。
+- 要使用团队凭据，Member 需要对整个团队拥有 **Write**。API 同样如此。资源会保留其已在使用的密钥或源。团队凭据包括：
+  - 团队私钥
+  - GitHub App、GitLab App 和 Gitea App
+  - 机密管理器链接（使用团队的集成令牌）
+  - 用于数据库或卷备份计划的全新 S3 存储
+  - 当 Member 向数据库导入文件时，非同一数据库备份的服务器文件或 S3 文件
+
+当 Member 不具备该访问权限时，Coolify 会显示提示消息，例如 `You need write access on the whole team to use team credentials, such as private keys, git sources, and S3 storages.` 或 `You need write access on the whole team to add an S3 storage to this backup.`
+
+只有 Owner 和 Admin 可以添加、更改或移除服务器和团队凭据。参见[角色与权限](/core/team/roles-and-permissions)。
+
+## Member 的 API 令牌
+
+Member 创建 [API 令牌](/core/security/credentials/api-tokens)时，只能使用自己拥有的级别和作用域。令牌获得的访问权限永远不会超过其所有者。在整个团队上没有作用域的 Member 必须为令牌选择 **Selected projects, environments, or resources**（选定项目、环境或资源）。Member 不能给令牌授予 `write:sensitive`。
+
+当 Member 对某资源拥有 **Read secrets** 时，其持有 `read:sensitive` 的令牌就能获取相应应用、服务、数据库或环境变量的机密。团队凭据和服务器机密（例如 Sentinel 令牌、日志转发密钥和已保存的代理配置）始终对 Member 隐藏。
+
+如果 Member 的访问权限变小，超出该 Member 访问权限的令牌将停止工作。API 会返回 `403`，并附带 `This API token has more access than you have in this team. Revoke it and create a new token.`
+
+当令牌所选的项目、环境或资源被删除时，也会发生同样的情况。令牌列表会把该项显示为 `Unavailable project`、`Unavailable environment` 或 `Unavailable resource`。请编辑令牌将其移除。
+
+当 Owner 或 Admin 通过 **Make member** 变为 Member 时，Coolify 会将其访问权限重置为 `Team-wide read (default)`，并吊销其在该团队的 API 令牌。更改角色请遵循[管理成员](/core/team/members/manage-members)。

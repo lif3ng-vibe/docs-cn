@@ -1,0 +1,87 @@
+---
+title: GBrain 导入
+description: 把你的 gbrain 页面变成 claude-mem 观察记录（observation），并用 mem-search 搜索它们
+---
+
+`claude-mem gbrain import` 会读取你的 [gbrain](https://github.com/garrytan/gbrain) brain 中的页面，并把每个新增或变更的页面作为一条观察记录发送给本地 claude-mem worker。观察者以 **gbrain** 模式读取它们，因此这些笔记关注的是人物、公司、项目、会议、决策、想法与事实，且每条都引用页面 slug。它们落在 `gbrain` 项目中，与你的编码记忆并列，mem-search 能找到它们。
+
+这与 [GBrain 导出](/gbrain-export) 是相反的方向——导出把新的 claude-mem 观察记录写入 gbrain。两者可以同时运行：导入会跳过导出写入的页面（参见[循环防护](#循环防护)）。
+
+## 要求
+
+- 已安装 gbrain，且有一个你已经在用的 brain。`gbrain list` 必须能在运行该命令的账户下工作。
+- 你的 `PATH` 上有 `gbrain` 二进制，或在 `CLAUDE_MEM_GBRAIN_BIN` 中给出绝对路径（与导出用的是同一个设置）。
+- `--apply` 需要本地 claude-mem worker。若 worker 未运行，命令会启动已安装的 worker。
+
+## 先预览，再应用
+
+先预览。它会列出你的页面，统计自上次导入以来新增、变更与未变的数量，并打印它下次将发送的至多 10 个 slug。它不向 worker 发送任何东西，也不做任何模型调用。
+
+```bash
+npx claude-mem gbrain import
+```
+
+然后发送它们：
+
+```bash
+npx claude-mem gbrain import --apply              # 至多 50 页
+npx claude-mem gbrain import --apply --limit 200  # 至多 200 页
+npx claude-mem gbrain import --apply --all        # 所有新增或变更的页面
+```
+
+| 选项 | 说明 |
+|--------|-------------|
+| `--apply` | 把页面发送给 worker。不带它时命令只做预览 |
+| `--limit N` | 本次运行至多发送 `N` 页（默认 50）。须为正整数 |
+| `--all` | 发送所有新增或变更的页面。不能与 `--limit` 同用 |
+| `--project NAME` | 把观察记录归入该项目（默认 `gbrain`） |
+| `--type T` | 只要该 gbrain 类型的页面（传给 `gbrain list --type`） |
+| `--slug-prefix P` | 只要 slug 以 `P` 开头的页面（传给 `gbrain list --slug-prefix`） |
+
+列在 `CLAUDE_MEM_EXCLUDED_PROJECTS` 中的项目会在读取任何内容之前被拒绝。
+
+## 费用
+
+发送的每个页面都是一次观察者调用，按你设置的提供商（provider）像其他观察记录一样计费。这就是默认是预览、且 `--apply` 在 50 页处停下（除非你传 `--limit` 或 `--all`）的原因。没有正文的页面不会被发送。超过 16,000 字符的页面会在该处截断，并带上一行可见的 `[truncated]`，因此一个巨大的页面挤不掉其余页面。
+
+## 发送的内容
+
+对每个页面，命令会运行 `gbrain get <slug> --json --source-id <source>`（source 为列表所指的那个），并发送一份简短的 Markdown 文档：标题、slug、类型、标签、若干 frontmatter 字段（日期、status、role、company、URL 之类）、compiled truth 与 timeline。gbrain 的其他内容一律不发送，也不会有任何内容写回 gbrain。
+
+页面以每批 20 个的会话（session）发往 worker，每个会话标题为 "GBrain import"。会话结束时不会生成摘要，因此导入不会额外购买摘要调用。
+
+gbrain 模式只记录页面明确陈述的内容。它会跳过空页面、存根页面，以及它已记录过其知识的页面；也不会记录他人的隐私细节（健康、家庭、财务困难、家庭住址之类）。
+
+## 循环防护
+
+导出会在 `CLAUDE_MEM_GBRAIN_SLUG_PREFIX`（默认 `claude-mem`）之下把 claude-mem 观察记录写入 gbrain。导入绝不读取 slug 为该前缀或在其之下的页面，无论字母大小写如何。读取它们就要花钱观察 claude-mem 自己的笔记，而导出开启时又会把它们写回去。预览把这些页面计为「已作为 Claude-Mem 自己的导出跳过」。
+
+## 重复运行与状态文件
+
+导入为每个目标项目保留一个状态文件 `~/.claude-mem/gbrain-import/state-<project>-<hash>.json`，记录 worker 排队的每个页面的 source、slug 与更新时间（以及 gbrain revision，如果它有的话）。用 `--project` 导入第二个项目时，每个页面也会发到那里。两个 gbrain source 中 slug 相同的页面会被分开追踪、分开发送。状态文件在每页排队后写入，因此中途停止的运行会保留它已发送的内容；对同一项目的两次重叠导入会合并彼此的记录，而不是互相覆盖。
+
+- **再运行一次即可继续**：已发送的页面会被跳过，除非它们在 gbrain 中的更新时间变了。在 50 页默认值下，每次运行接续下一批 50 页，最早更新的优先。
+- **被 worker 跳过的页面不会入册**：worker 的回答对当次运行是最终结论（例如该项目变成了被排除的项目）。你下次运行时会再次发送它。
+- **提供商暂停可能丢弃已接受的页面**：如果你的 AI 提供商在运行期间配额用尽或登出，worker 可能丢弃它已接受的页面，而导入仍会把它们记录为已发送。删除状态文件可重新发送。
+- **没有任何自动重试**：没有后台导入、队列或重放。如果 worker 无法连接，运行会停止并说明有多少页面未发送。
+- **节奏控制**（pacing）：每个页面之前，命令会检查 worker 的队列，等待中的观察记录超过 8 条时就会等待，因此它绝不会填满观察者的缓冲区，它发送的内容也不会滞留到过期。如果队列持续满 10 分钟，运行会停止；稍后再运行即可。
+- **从头再来**：删除状态文件即可在下一次运行时重新发送每个页面（每条都是又一次观察者调用）。
+
+无法读取的状态文件会在下一次 `--apply` 时以 `.corrupt-<time>` 后缀移到一旁，导入会在未记录任何页面的状态下重新开始。
+
+## 搜索
+
+观察者会在 `--apply` 返回后不久写出这些笔记。用 mem-search 搜索它们，并把项目设为 `gbrain`（或你传给 `--project` 的名字）：
+
+```text
+search(query="who runs Acme", project="gbrain")
+```
+
+然后照常使用 `timeline` 与 `get_observations`。每条观察记录都写明其页面 slug，因此 `gbrain get <slug>` 可在 gbrain 中打开该页面。内置的 `gbrain` 技能会引导智能体走完预览、应用与搜索。
+
+## 故障排查
+
+- **`gbrain is not installed or cannot be started`**——从 https://github.com/garrytan/gbrain 安装 gbrain，或把 `CLAUDE_MEM_GBRAIN_BIN` 设为 `which gbrain` 给出的绝对路径。
+- **`gbrain list failed: ...`**——消息来自 gbrain 本身。在同一终端运行 `gbrain list --limit 1` 检查 brain。
+- **`Stopped: The Claude-Mem worker is not reachable`**——用 `npx claude-mem start` 启动它，再运行导入。
+- **搜索不到任何东西**——观察者可能仍在工作，或者它把这些页面当作空页面跳过了。在查看器（viewer UI）中检查 `gbrain` 项目。

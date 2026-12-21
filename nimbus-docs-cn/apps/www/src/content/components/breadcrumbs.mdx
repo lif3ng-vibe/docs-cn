@@ -14,6 +14,13 @@ props:
 import Showcase from "@/components/showcase/Showcase.astro";
 import Example from "@/components/showcase/Example.astro";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
+import ComponentInstall from "@/components/showcase/ComponentInstall.astro";
+import ComponentProps from "@/components/showcase/ComponentProps.astro";
+
+## 安装
+
+<ComponentInstall slug="breadcrumbs" />
+
 
 ## 预览
 
@@ -45,10 +52,10 @@ import { Breadcrumbs } from "@/components/ui/breadcrumbs";
   maxVisible={3}
   items={[
     { label: "Docs", href: "/" },
-    { label: "Reference", href: "/ref" },
-    { label: "API", href: "/ref/api" },
-    { label: "Payments", href: "/ref/api/payments" },
-    { label: "Webhooks", href: "/ref/api/payments/webhooks" },
+    { label: "API reference", href: "/api-reference" },
+    { label: "OpenAPI", href: "/api-reference/openapi" },
+    { label: "Setup", href: "/api-reference/openapi/setup" },
+    { label: "Install with the recipe", href: "/api-reference/openapi/setup#install-with-the-recipe" },
   ]}
 />`} contentClass="w-full">
   <div class="w-full">
@@ -56,11 +63,17 @@ import { Breadcrumbs } from "@/components/ui/breadcrumbs";
       maxVisible={3}
       items={[
         { label: "文档", href: "/" },
-        { label: "参考", href: "/ref" },
-        { label: "API", href: "/ref/api" },
-        { label: "Payments", href: "/ref/api/payments" },
-        { label: "Webhooks", href: "/ref/api/payments/webhooks" },
+        { label: "API 参考", href: "/api-reference" },
+        { label: "OpenAPI", href: "/api-reference/openapi" },
+        { label: "设置", href: "/api-reference/openapi/setup" },
+        { label: "用配方安装", href: "/api-reference/openapi/setup#install-with-the-recipe" },
       ]}
     />
   </div>
 </Example>
+
+## API 参考
+
+组件接受的每一个 prop，全部来自同一处声明。
+
+<ComponentProps slug="breadcrumbs" />

@@ -17,7 +17,7 @@ const { providerReference } = await uploadSkill({
   files: [
     {
       path: 'my-skill/SKILL.md',
-      content: readFileSync('./SKILL.md'),
+      data: readFileSync('./SKILL.md'),
     },
   ],
   displayTitle: 'My Skill',
@@ -42,9 +42,9 @@ const { providerReference } = await uploadSkill({
     },
     {
       name: 'files',
-      type: 'SkillsV4File[]',
+      type: 'UploadSkillFile[]',
       description:
-        '构成技能的文件。每个文件有相对 `path` 和 `content`（`Uint8Array` 或 base64 编码字符串）。',
+        "构成技能的文件。每个文件必须有相对 `path` 和 `data`。`data` 可以是字符串、`Uint8Array`，或是带 `type: 'text'` 与字符串 `text` 值、或 `type: 'data'` 与字符串 `data` 值的对象。",
     },
     {
       name: 'displayTitle',

@@ -1,0 +1,50 @@
+Linux celesto 7.3.0 #1 SMP PREEMPT_DYNAMIC Tue Nov 24 18:27:47 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           40 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  8
+On-line CPU(s) list:                     0-7
+Vendor ID:                               AuthenticAMD
+BIOS Vendor ID:                          Bochs
+Model name:                              AMD EPYC-Milan Processor
+BIOS Model name:                           CPU @ 2.0GHz
+BIOS CPU family:                         1
+CPU family:                              25
+Model:                                   1
+Thread(s) per core:                      1
+Core(s) per socket:                      8
+Socket(s):                               1
+Stepping:                                1
+BogoMIPS:                                4799.99
+Virtualization:                          AMD-V
+Hypervisor vendor:                       KVM
+Virtualization type:                     full
+L1d cache:                               512 KiB (8 instances)
+L1i cache:                               512 KiB (8 instances)
+L2 cache:                                4 MiB (8 instances)
+L3 cache:                                128 MiB (8 instances)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-7
+
+               total        used        free      shared  buff/cache   available
+Mem:            29Gi       490Mi        25Gi        75Mi       3.6Gi        28Gi
+Swap:             0B          0B          0B
+
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        92G  4.5G   83G   6% /
+
+v24.16.0
+HAProxy version 3.0.32-1ppa1~noble 2026/11/26 - https://haproxy.org/
+rustfs 1.0.7
+open-orange 1.0.9
+rivetkit-in-open-orange 3.1.3-rc.1
+Rivet 3.1.3
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+## storage: RustFS volume + Rivet engine state + OpenOrange node dirs on tmpfs /mnt/cmram; logs on root disk
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs            20G   76M   20G   1% /mnt/cmram
+tmpfs on /mnt/cmram type tmpfs (rw,relatime,size=20971520k)
+## ulimit in go.sh: 524288
+Sat Dec 12 17:21:28 UTC 2026

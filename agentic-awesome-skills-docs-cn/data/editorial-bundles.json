@@ -1,0 +1,2899 @@
+{
+  "bundles": [
+    {
+      "id": "essentials",
+      "name": "基础必备",
+      "group": "Essentials & Core",
+      "emoji": "🚀",
+      "tagline": "The \"Essentials\" Starter Pack",
+      "audience": "适合所有人，建议最先安装。",
+      "description": "适合所有人，建议最先安装。",
+      "skills": [
+        {
+          "id": "concise-planning",
+          "summary": "Always start with a plan."
+        },
+        {
+          "id": "test-driven-development",
+          "summary": "Build features and fixes through a red-green-refactor loop."
+        },
+        {
+          "id": "lint-and-validate",
+          "summary": "Keep your code clean automatically."
+        },
+        {
+          "id": "systematic-debugging",
+          "summary": "Debug from evidence instead of guesses."
+        },
+        {
+          "id": "git-pushing",
+          "summary": "Save your work safely."
+        }
+      ],
+      "notFor": [
+        "项目与该领域不匹配时，请改用其他技能包。"
+      ],
+      "defaultPrompts": [
+        "在本项目中使用基础必备技能包。只选用相关技能，检查现有技术栈，并汇报已执行的检查与限制。在执行外部操作前先准备好草稿。"
+      ]
+    },
+    {
+      "id": "indie-game-dev",
+      "name": "独立游戏开发",
+      "group": "🎮 Game Development",
+      "emoji": "🎮",
+      "tagline": "The \"Indie Game Dev\" Pack",
+      "audience": "适合用 AI 助手开发游戏。",
+      "description": "适合用 AI 助手开发游戏。",
+      "skills": [
+        {
+          "id": "game-development/game-design",
+          "summary": "Mechanics and loops."
+        },
+        {
+          "id": "game-development/2d-games",
+          "summary": "Sprites and physics."
+        },
+        {
+          "id": "game-development/3d-games",
+          "summary": "Models and shaders."
+        },
+        {
+          "id": "unity-developer",
+          "summary": "Unity 6 LTS development."
+        },
+        {
+          "id": "godot-gdscript-patterns",
+          "summary": "Godot 4 GDScript patterns."
+        },
+        {
+          "id": "game-development/game-audio",
+          "summary": "Design sound effects, music systems, and adaptive game audio."
+        },
+        {
+          "id": "algorithmic-art",
+          "summary": "Generate assets with code."
+        }
+      ],
+      "notFor": [
+        "项目与该领域不匹配时，请改用其他技能包。"
+      ],
+      "defaultPrompts": [
+        "在本项目中使用独立游戏开发技能包。只选用相关技能，检查现有技术栈，并汇报已执行的检查与限制。在执行外部操作前先准备好草稿。"
+      ]
+    },
+    {
+      "id": "systems-programming",
+      "name": "系统编程",
+      "group": "🐍 Backend & Languages",
+      "emoji": "🦀",
+      "tagline": "The \"Systems Programming\" Pack",
+      "audience": "适合底层与性能敏感的代码。",
+      "description": "适合底层与性能敏感的代码。",
+      "skills": [
+        {
+          "id": "rust-pro",
+          "summary": "Rust 1.75+ with async patterns."
+        },
+        {
+          "id": "go-concurrency-patterns",
+          "summary": "Go concurrency mastery."
+        },
+        {
+          "id": "golang-pro",
+          "summary": "Go development expertise."
+        },
+        {
+          "id": "memory-safety-patterns",
+          "summary": "Memory-safe programming."
+        },
+        {
+          "id": "cpp-pro",
+          "summary": "Modern C++ development."
+        }
+      ],
+      "notFor": [
+        "项目与该领域不匹配时，请改用其他技能包。"
+      ],
+      "defaultPrompts": [
+        "在本项目中使用系统编程技能包。只选用相关技能，检查现有技术栈，并汇报已执行的检查与限制。在执行外部操作前先准备好草稿。"
+      ]
+    },
+    {
+      "id": "web-app",
+      "name": "AAS Web 应用构建器",
+      "group": "⭐ Specialized Product Plugins",
+      "emoji": "🌐",
+      "tagline": "The \"AAS Web App Builder\" Plugin",
+      "audience": "适合交付现代 Web 应用的前端与全栈开发者。",
+      "description": "用 JavaScript 或 TypeScript 构建网页界面，连接 API，并在浏览器中验证可访问的界面状态。",
+      "skills": [
+        {
+          "id": "frontend-developer",
+          "summary": "Build production React and Next.js interfaces."
+        },
+        {
+          "id": "frontend-design",
+          "summary": "Apply strong UI layout and visual design patterns."
+        },
+        {
+          "id": "react-best-practices",
+          "summary": "Optimize React performance and maintainability."
+        },
+        {
+          "id": "nextjs-app-router-patterns",
+          "summary": "Use Next.js App Router patterns safely."
+        },
+        {
+          "id": "browser-automation",
+          "summary": "Verify user journeys through observed browser state and bounded checks."
+        },
+        {
+          "id": "tailwind-patterns",
+          "summary": "Style efficiently with Tailwind CSS patterns."
+        },
+        {
+          "id": "shadcn",
+          "summary": "Build polished interfaces with shadcn/ui."
+        },
+        {
+          "id": "form-cro",
+          "summary": "Improve form conversion and usability."
+        },
+        {
+          "id": "seo-audit",
+          "summary": "Audit technical SEO and discoverability."
+        },
+        {
+          "id": "ui-a11y",
+          "summary": "Audit WCAG, contrast, focus, labels, motion, and semantic HTML."
+        },
+        {
+          "id": "build-ui",
+          "summary": "Implement the chosen UI from a concrete brief and existing project conventions."
+        },
+        {
+          "id": "ui-states",
+          "summary": "Design loading, empty, error and success states with accessible feedback."
+        },
+        {
+          "id": "frontend-api-integration-patterns",
+          "summary": "Connect client UI to APIs with explicit state, validation and error handling."
+        },
+        {
+          "id": "react-patterns",
+          "summary": "Modern React patterns and principles."
+        },
+        {
+          "id": "nextjs-best-practices",
+          "summary": "Next.js App Router patterns."
+        },
+        {
+          "id": "accessibility-compliance-accessibility-audit",
+          "summary": "Audit WCAG issues and plan concrete remediation."
+        },
+        {
+          "id": "typescript-expert",
+          "summary": "TypeScript mastery and advanced types."
+        },
+        {
+          "id": "javascript-pro",
+          "summary": "Modern JavaScript with ES6+."
+        },
+        {
+          "id": "nodejs-best-practices",
+          "summary": "Node.js development principles."
+        }
+      ],
+      "why": "Build web interfaces in JavaScript or TypeScript, connect APIs and verify accessible interface states in the browser.",
+      "positioning": "Web implementation, language guidance and browser verification.",
+      "recommendedFor": [
+        "Frontend teams",
+        "Full-stack builders",
+        "Startup product engineers"
+      ],
+      "notFor": [
+        "原生移动应用：请使用 AAS 移动应用构建器",
+        "共享 API 契约与后端平台：请使用 AAS 后端与 API 平台"
+      ],
+      "defaultPrompts": [
+        "检查这个 React/Next.js 项目，并基于其现有设计系统实现所需的用户路径。在浏览器中验证加载、空态、错误与键盘操作状态；汇报实际执行的检查与尚未覆盖的部分。",
+        "使用这个插件构建一个响应式落地页，覆盖表单、SEO 与无障碍检查。",
+        "使用这个插件从性能、UX、无障碍与可维护性角度评审这个 React 组件。",
+        "用以下新增能力评审本项目：依据具体需求简报与既有项目约定实现选定的 UI；设计加载、空态、错误与成功状态并提供无障碍反馈；以明确的状态、校验和错误处理把客户端 UI 接入 API。只使用相关技能与现有技术栈。汇报已执行的检查与限制；在外部或生产操作前先准备草稿。"
+      ],
+      "aliases": [
+        "web-wizard",
+        "Web Wizard",
+        "typescript-javascript",
+        "TypeScript & JavaScript",
+        "aas-web-app-builder"
+      ]
+    },
+    {
+      "id": "design-studio",
+      "name": "AAS 产品设计工作室",
+      "group": "⭐ Specialized Product Plugins",
+      "emoji": "🎨",
+      "tagline": "The \"AAS Product Design Studio\" Plugin",
+      "audience": "想在 UI、品牌、作品集与视觉产品上更进一步的开发者。",
+      "description": "在动手实现之前，把视觉需求转化为设计规则、创意素材、润色后的内容与响应式界面状态。",
+      "skills": [
+        {
+          "id": "ui-ux-pro-max",
+          "summary": "Use advanced UI/UX reasoning and design systems."
+        },
+        {
+          "id": "high-end-visual-design",
+          "summary": "Raise visual polish for premium interfaces."
+        },
+        {
+          "id": "frontend-design",
+          "summary": "Apply strong UI layout and visual design patterns."
+        },
+        {
+          "id": "mobile-design",
+          "summary": "Design mobile-first interaction patterns."
+        },
+        {
+          "id": "3d-web-experience",
+          "summary": "Create immersive Three.js web experiences."
+        },
+        {
+          "id": "canvas-design",
+          "summary": "Generate visual assets, posters, and diagrams."
+        },
+        {
+          "id": "scroll-experience",
+          "summary": "Design scroll-driven web experiences."
+        },
+        {
+          "id": "interactive-portfolio",
+          "summary": "Create compelling interactive portfolios."
+        },
+        {
+          "id": "ui-a11y",
+          "summary": "Audit WCAG, contrast, focus, labels, motion, and semantic HTML."
+        },
+        {
+          "id": "ui-review",
+          "summary": "Review UI quality, usability, and product fit."
+        },
+        {
+          "id": "write-design-md",
+          "summary": "Record visual decisions and reusable interface rules in a design document."
+        },
+        {
+          "id": "ui-from-screenshot",
+          "summary": "Translate a supplied screenshot into an interface with explicit assumptions."
+        },
+        {
+          "id": "ui-states",
+          "summary": "Design loading, empty, error and success states with accessible feedback."
+        },
+        {
+          "id": "accessibility-compliance-accessibility-audit",
+          "summary": "Audit WCAG issues and plan concrete remediation."
+        },
+        {
+          "id": "content-creator",
+          "summary": "SEO-optimized blog posts."
+        },
+        {
+          "id": "copy-editing",
+          "summary": "Polish your prose."
+        },
+        {
+          "id": "algorithmic-art",
+          "summary": "Code-generated masterpieces."
+        }
+      ],
+      "why": "Turn a visual brief into design rules, creative assets, edited content and responsive interface states before implementation.",
+      "positioning": "Product visual direction, creative production and design review.",
+      "recommendedFor": [
+        "Product designers",
+        "Frontend teams",
+        "Founders polishing a product surface"
+      ],
+      "notFor": [
+        "应用功能实现：请使用 AAS Web 应用构建器或 AAS 移动应用构建器。",
+        "未经授权复用素材，或擅自发布。"
+      ],
+      "defaultPrompts": [
+        "评审这份产品需求与现有界面。提出视觉方向，实现一个有代表性的响应式页面，并检查排版、间距、对比度与动效。只有需求明确提出时才加入 3D 或定制美术。",
+        "使用这个插件设计响应式无障碍产品界面，并整理交付实现的交接说明。",
+        "使用这个插件提升这个界面的视觉质感、动效与无障碍表现。",
+        "用以下新增能力评审本项目：在设计文档中记录视觉决策与可复用的界面规则；把提供的截图转化为界面并写明假设；设计加载、空态、错误与成功状态并提供无障碍反馈。只使用相关技能与现有技术栈。汇报已执行的检查与限制；在外部或生产操作前先准备草稿。"
+      ],
+      "aliases": [
+        "web-designer",
+        "Web Designer",
+        "creative-director",
+        "Creative Director",
+        "aas-product-design-studio"
+      ]
+    },
+    {
+      "id": "aas-security-engineer",
+      "name": "AAS 安全工程师",
+      "group": "⭐ Specialized Product Plugins",
+      "emoji": "🛡️",
+      "tagline": "The \"AAS Security Engineer\" Plugin",
+      "audience": "适合获得授权的安全测试、审计与加固团队。",
+      "description": "梳理威胁与智能体技能风险，评估已明确授权的目标，产出可复现的发现、修复优先级与复测步骤。",
+      "skills": [
+        {
+          "id": "ethical-hacking-methodology",
+          "summary": "Follow an authorized pentest methodology."
+        },
+        {
+          "id": "burp-suite-testing",
+          "summary": "Test web apps with Burp Suite workflows."
+        },
+        {
+          "id": "top-web-vulnerabilities",
+          "summary": "Cover OWASP-aligned vulnerability classes."
+        },
+        {
+          "id": "api-security-testing",
+          "summary": "Test REST and GraphQL API security."
+        },
+        {
+          "id": "linux-privilege-escalation",
+          "summary": "Assess Linux privilege escalation paths."
+        },
+        {
+          "id": "cloud-penetration-testing",
+          "summary": "Assess AWS, Azure, and GCP environments."
+        },
+        {
+          "id": "security-auditor",
+          "summary": "Run comprehensive security audits."
+        },
+        {
+          "id": "vulnerability-scanner",
+          "summary": "Analyze and validate vulnerability findings."
+        },
+        {
+          "id": "sast-configuration",
+          "summary": "Configure static application security testing."
+        },
+        {
+          "id": "web-security-testing",
+          "summary": "Test web application security defensively."
+        },
+        {
+          "id": "threat-modeling-expert",
+          "summary": "Map trust boundaries, threats and mitigations before active assessment."
+        },
+        {
+          "id": "skill-security-audit",
+          "summary": "Inspect agent skill instructions and bundled files for unsafe authority or data flows."
+        }
+      ],
+      "why": "Map threats and agent-skill risks, assess explicitly authorized targets, and produce reproducible findings, remediation priorities and retest steps.",
+      "positioning": "Run authorized security testing, audit, vulnerability validation, web testing, and hardening workflows.",
+      "recommendedFor": [
+        "Authorized security teams",
+        "Maintainers validating reported findings",
+        "Cloud and app security reviewers"
+      ],
+      "notFor": [
+        "未获明确授权的目标",
+        "常规防御性功能实现：请使用 AAS 安全应用构建器"
+      ],
+      "defaultPrompts": [
+        "审阅提供的资产、书面授权与许可范围。准备安全评估计划与报告模板。在任何主动测试之前，确认确切的目标、命令与预期效果；用证据和复测步骤记录发现。",
+        "使用这个插件验证这份漏洞报告，区分已确认的风险与误报。",
+        "使用这个插件检查这个系统在 Web、API、云与 SAST 方面的覆盖缺口。",
+        "用以下新增能力评审本项目：在主动评估之前梳理信任边界、威胁与缓解措施；检查智能体技能指令与附带文件中不安全的权限或数据流。只使用相关技能与现有技术栈。汇报已执行的检查与限制；在外部或生产操作前先准备草稿。"
+      ],
+      "aliases": [
+        "security-engineer",
+        "Security Engineer"
+      ]
+    },
+    {
+      "id": "aas-secure-app-builder",
+      "name": "AAS 安全应用构建器",
+      "group": "⭐ Specialized Product Plugins",
+      "emoji": "🔐",
+      "tagline": "The \"AAS Secure App Builder\" Plugin",
+      "audience": "希望在开发功能时就内嵌安全的应用开发者。",
+      "description": "把威胁转化为安全需求，实现认证、访问控制与数据保护，并配以负面测试。",
+      "skills": [
+        {
+          "id": "api-security-best-practices",
+          "summary": "Design secure APIs from the start."
+        },
+        {
+          "id": "auth-implementation-patterns",
+          "summary": "Implement auth, sessions, JWT, and OAuth2 safely."
+        },
+        {
+          "id": "backend-security-coder",
+          "summary": "Apply secure backend coding practices."
+        },
+        {
+          "id": "frontend-security-coder",
+          "summary": "Prevent XSS and client-side security bugs."
+        },
+        {
+          "id": "cc-skill-security-review",
+          "summary": "Review features with a security checklist."
+        },
+        {
+          "id": "pci-compliance",
+          "summary": "Handle payment security and PCI expectations."
+        },
+        {
+          "id": "sast-configuration",
+          "summary": "Configure static application security testing."
+        },
+        {
+          "id": "secrets-management",
+          "summary": "Manage application and CI/CD secrets with least privilege and rotation."
+        },
+        {
+          "id": "django-access-review",
+          "summary": "Review Django access control and authorization behavior."
+        },
+        {
+          "id": "security-requirement-extraction",
+          "summary": "Turn identified threats into testable security requirements."
+        },
+        {
+          "id": "threat-modeling-expert",
+          "summary": "Map trust boundaries, threats and mitigations before active assessment."
+        },
+        {
+          "id": "dependency-management-deps-audit",
+          "summary": "Audit dependency vulnerabilities, licenses, and supply-chain risk."
+        }
+      ],
+      "why": "Translate threats into security requirements and implement authentication, access control and data protection with negative tests.",
+      "positioning": "Build application features with auth, access control, API security, PCI, SAST, and defensive review baked in.",
+      "recommendedFor": [
+        "Application developers",
+        "Product engineering teams",
+        "Security-conscious backend and frontend builders"
+      ],
+      "notFor": [
+        "攻击性安全评估：请使用 AAS 安全工程师",
+        "正式合规认证或法律建议"
+      ],
+      "defaultPrompts": [
+        "检查这个功能，追踪不可信输入、认证、授权与敏感数据。实现所需的防御性控制，为绕过场景补充负面测试，并汇报残余风险。仅当项目需要时才使用 PCI 或 Django 指南。",
+        "使用这个插件设计一个带校验、授权与可审计性的安全 API 功能。",
+        "使用这个插件在发布前加固这条支付、认证或用户数据流程。",
+        "用以下新增能力评审本项目：把已识别的威胁转化为可测试的安全需求；在主动评估之前梳理信任边界、威胁与缓解措施。只使用相关技能与现有技术栈。汇报已执行的检查与限制；在外部或生产操作前先准备草稿。"
+      ],
+      "aliases": [
+        "security-developer",
+        "Security Developer"
+      ]
+    },
+    {
+      "id": "aas-documents-presentations",
+      "name": "AAS 文档与演示",
+      "group": "⭐ Specialized Product Plugins",
+      "emoji": "📄",
+      "tagline": "The \"AAS Documents & Presentations\" Plugin",
+      "audience": "需要创建、编辑、转换与自动化办公文档的用户。",
+      "description": "协作撰写与编辑内容，生成可编辑的办公文件与 PDF，并复查源内容与渲染结果。",
+      "skills": [
+        {
+          "id": "office-productivity",
+          "summary": "Coordinate document, spreadsheet, and slide workflows."
+        },
+        {
+          "id": "pdf-conversion-router",
+          "summary": "Choose high-fidelity PDF conversion routes."
+        },
+        {
+          "id": "google-docs-automation",
+          "summary": "Automate Google Docs creation and updates."
+        },
+        {
+          "id": "google-sheets-automation",
+          "summary": "Automate Google Sheets reads and writes."
+        },
+        {
+          "id": "google-slides-automation",
+          "summary": "Automate Google Slides updates."
+        },
+        {
+          "id": "doc-coauthoring",
+          "summary": "Develop document structure through drafting and reader review."
+        },
+        {
+          "id": "copy-editing",
+          "summary": "Edit supplied content for clarity, consistency and supported claims."
+        }
+      ],
+      "why": "Coauthor and edit content, produce editable office files and PDFs, and review both source content and rendered output.",
+      "positioning": "Create, edit, convert, and automate DOCX, XLSX, PPTX, PDF, Google Docs, Sheets, and Slides deliverables.",
+      "recommendedFor": [
+        "Operators producing reports",
+        "Analysts packaging findings",
+        "Teams automating office documents"
+      ],
+      "notFor": [
+        "不随安装附带可用的 Google Workspace 连接",
+        "仪表盘流水线与数据平台：请使用 AAS 数据工程平台"
+      ],
+      "defaultPrompts": [
+        "使用提供的素材与模板生成所需的可编辑文档、工作簿、演示文稿或 PDF。先确认可用的格式库；按需检查文本、表格、公式或引用，并复查渲染结果。Google Workspace 操作需要单独配置已授权的连接器。",
+        "使用这个插件检查这个工作表中的公式与格式问题。",
+        "使用这个插件把这份 PDF 内容转换为可编辑的演示大纲。",
+        "用以下新增能力评审本项目：通过草稿与读者评审打磨文档结构；编辑现有内容，确保清晰、一致且有依据。只使用相关技能与现有技术栈。汇报已执行的检查与限制；在外部或生产操作前先准备草稿。"
+      ],
+      "aliases": [
+        "documents-presentations",
+        "Documents & Presentations"
+      ]
+    },
+    {
+      "id": "aas-data-analytics",
+      "name": "AAS 数据分析与商业智能",
+      "group": "⭐ Specialized Product Plugins",
+      "emoji": "📊",
+      "tagline": "The \"AAS Data Analytics & Business Intelligence\" Plugin",
+      "audience": "从事产品分析、SQL、仪表盘与实验的运营、分析师与开发者。",
+      "description": "校验业务指标与数据，分析 SQL 与实验，并以可追溯的假设解读仪表盘、市场规模与财务模型。",
+      "skills": [
+        {
+          "id": "analytics-tracking",
+          "summary": "Set up reliable product analytics."
+        },
+        {
+          "id": "analytics-product",
+          "summary": "Model product analytics and product metrics."
+        },
+        {
+          "id": "sql-pro",
+          "summary": "Query and model data with modern SQL."
+        },
+        {
+          "id": "postgres-best-practices",
+          "summary": "Optimize Postgres schemas and queries."
+        },
+        {
+          "id": "data-quality-frameworks",
+          "summary": "Validate dataset assumptions, data contracts and analytical transformations."
+        },
+        {
+          "id": "dbt-transformation-patterns",
+          "summary": "Build dbt transformation pipelines."
+        },
+        {
+          "id": "claude-d3js-skill",
+          "summary": "Create custom D3 visualizations."
+        },
+        {
+          "id": "kpi-dashboard-design",
+          "summary": "Design dashboards for decision-making."
+        },
+        {
+          "id": "ab-test-setup",
+          "summary": "Plan and validate experiments."
+        },
+        {
+          "id": "business-analyst",
+          "summary": "Analyze business context, requirements, and tradeoffs."
+        },
+        {
+          "id": "sql-optimization-patterns",
+          "summary": "Review analytical query performance without changing metric semantics."
+        },
+        {
+          "id": "data-storytelling",
+          "summary": "Explain verified analytical results with context, uncertainty and clear visuals."
+        },
+        {
+          "id": "database-architect",
+          "summary": "Database design from scratch."
+        },
+        {
+          "id": "startup-metrics-framework",
+          "summary": "SaaS metrics and unit economics."
+        },
+        {
+          "id": "startup-financial-modeling",
+          "summary": "3-5 year financial projections."
+        },
+        {
+          "id": "market-sizing-analysis",
+          "summary": "TAM/SAM/SOM calculations."
+        }
+      ],
+      "why": "Validate business metrics and data, analyze SQL and experiments, and explain dashboards, market sizing and financial models with traceable assumptions.",
+      "positioning": "Business intelligence, metric definitions and analytical evidence.",
+      "recommendedFor": [
+        "Product analysts",
+        "Data-informed product teams",
+        "Founders measuring funnels"
+      ],
+      "notFor": [
+        "生产级数据摄取与编排：请使用 AAS 数据工程平台",
+        "在源数据或口径定义缺失时凭空编造证据"
+      ],
+      "defaultPrompts": [
+        "检查提供的数据集与业务问题。在编写 SQL 或搭建仪表盘之前，先检查缺失值、重复项、关联基数与指标口径。交付分析、校验结果与决策边界；仅当任务需要时才提出埋点方案。",
+        "使用这个插件评审这个 SQL 模型，并提出更稳妥的指标与关联方式。",
+        "使用这个插件设计 A/B 测试以及解读结果所需的 KPI 仪表盘。",
+        "用以下新增能力评审本项目：在不改变指标语义的前提下评审分析查询性能；结合背景、不确定性与清晰的图表解读已验证的分析结论。只使用相关技能与现有技术栈。汇报已执行的检查与限制；在外部或生产操作前先准备草稿。"
+      ],
+      "aliases": [
+        "data-analytics",
+        "Data & Analytics",
+        "business-analyst",
+        "Business Analyst",
+        "AAS Data Analytics"
+      ]
+    },
+    {
+      "id": "aas-agent-mcp-builder",
+      "name": "AAS 智能体与 MCP 构建器",
+      "group": "⭐ Specialized Product Plugins",
+      "emoji": "🤖",
+      "tagline": "The \"AAS Agent & MCP Builder\" Plugin",
+      "audience": "构建智能体应用、MCP 工具、RAG 系统与评估回路的开发者。",
+      "description": "构建有边界的智能体或 MCP 工具，审查技能信任边界，演练受控故障，并汇报行为评估证据。",
+      "skills": [
+        {
+          "id": "ai-agents-architect",
+          "summary": "Design autonomous AI agent systems."
+        },
+        {
+          "id": "agent-evaluation",
+          "summary": "Evaluate agent reliability and performance."
+        },
+        {
+          "id": "mcp-builder",
+          "summary": "Create MCP interfaces for agents."
+        },
+        {
+          "id": "mcp-tool-developer",
+          "summary": "Build MCP servers and tools."
+        },
+        {
+          "id": "llm-app-patterns",
+          "summary": "Use production LLM application patterns."
+        },
+        {
+          "id": "rag-engineer",
+          "summary": "Build retrieval-augmented generation systems."
+        },
+        {
+          "id": "langgraph",
+          "summary": "Implement stateful agent workflows."
+        },
+        {
+          "id": "langfuse",
+          "summary": "Trace, evaluate, and monitor LLM apps."
+        },
+        {
+          "id": "context-window-management",
+          "summary": "Manage long context effectively."
+        },
+        {
+          "id": "prompt-engineering",
+          "summary": "Design effective prompts and LLM interaction patterns."
+        },
+        {
+          "id": "skill-security-audit",
+          "summary": "Inspect agent skill instructions and bundled files for unsafe authority or data flows."
+        },
+        {
+          "id": "agent-harness-fault-injection",
+          "summary": "Exercise bounded agent failures with controlled fault scenarios."
+        },
+        {
+          "id": "agent-evaluation-reporting",
+          "summary": "Report observed agent results, limitations and reproduction evidence."
+        },
+        {
+          "id": "agent-memory-systems",
+          "summary": "Design durable short- and long-term memory for agents."
+        },
+        {
+          "id": "rag-implementation",
+          "summary": "Retrieval-Augmented Generation."
+        },
+        {
+          "id": "prompt-caching",
+          "summary": "Cache strategies for LLM prompts."
+        },
+        {
+          "id": "llm-evaluation",
+          "summary": "Measure LLM quality with automated and human evaluation."
+        }
+      ],
+      "why": "Build a bounded agent or MCP tool, inspect skill trust boundaries, exercise controlled failures and report behavioral evaluation evidence.",
+      "positioning": "Build agentic apps, MCP tools, RAG systems, eval loops, tracing, prompts, and context-aware workflows.",
+      "recommendedFor": [
+        "Agent engineers",
+        "MCP tool builders",
+        "LLM app teams"
+      ],
+      "notFor": [
+        "AI 功能优先级与产品评估方案：请使用 AAS AI 产品与评估运营",
+        "本技能包不内置预配置的 MCP 服务器或托管模型访问"
+      ],
+      "defaultPrompts": [
+        "检查现有智能体或 MCP 项目，实现所需能力。定义工具输入、权限、错误行为与上下文限制；补充有代表性的行为检查。只在需要时才选择 RAG、LangGraph 或链路追踪，并指明需要单独部署的运行时或服务。",
+        "使用这个插件为这个智能体制定评估计划，并定义可靠性指标。",
+        "使用这个插件评审这个 RAG 或 LangGraph 架构在工具、记忆、提示词与可观测性方面的缺口。",
+        "用以下新增能力评审本项目：检查智能体技能指令与附带文件中不安全的权限或数据流；用受控故障场景演练有边界的智能体失败；汇报观察到的智能体结果、限制与复现证据。只使用相关技能与现有技术栈。汇报已执行的检查与限制；在外部或生产操作前先准备草稿。"
+      ],
+      "aliases": [
+        "agent-architect",
+        "Agent Architect",
+        "llm-application-developer",
+        "LLM Application Developer"
+      ]
+    },
+    {
+      "id": "aas-qa-test-automation",
+      "name": "AAS QA 与测试自动化",
+      "group": "⭐ Specialized Product Plugins",
+      "emoji": "🧪",
+      "tagline": "The \"AAS QA & Test Automation\" Plugin",
+      "audience": "编写、调试并稳定测试套件的工程师与 QA 团队。",
+      "description": "复现失败，测试提供方与消费方契约，补充有价值的单元、异步、Python 与浏览器回归覆盖。",
+      "skills": [
+        {
+          "id": "test-driven-development",
+          "summary": "Use red-green-refactor development loops."
+        },
+        {
+          "id": "systematic-debugging",
+          "summary": "Trace failures to root cause."
+        },
+        {
+          "id": "browser-automation",
+          "summary": "Automate browsers for testing and scraping."
+        },
+        {
+          "id": "e2e-testing-patterns",
+          "summary": "Build reliable end-to-end suites."
+        },
+        {
+          "id": "playwright-skill",
+          "summary": "Use Playwright for browser test automation."
+        },
+        {
+          "id": "webapp-testing",
+          "summary": "Test local web applications with Playwright."
+        },
+        {
+          "id": "k6-load-testing",
+          "summary": "Run load and scalability tests."
+        },
+        {
+          "id": "test-fixing",
+          "summary": "Fix failing tests systematically."
+        },
+        {
+          "id": "code-review-checklist",
+          "summary": "Catch common bugs in reviews."
+        },
+        {
+          "id": "screen-reader-testing",
+          "summary": "Test interfaces with screen-reader expectations."
+        },
+        {
+          "id": "testing-patterns",
+          "summary": "Write isolated unit tests and correctly await asynchronous outcomes."
+        },
+        {
+          "id": "api-contract-testing",
+          "summary": "Test provider and consumer runtime contracts, invalid fixtures and version compatibility."
+        },
+        {
+          "id": "python-testing-patterns",
+          "summary": "Build Python fixtures, parametrized cases and async regression tests."
+        },
+        {
+          "id": "ci-cd-and-automation",
+          "summary": "Run automated test gates consistently in CI/CD."
+        }
+      ],
+      "why": "Reproduce failures, test provider and consumer contracts and add meaningful unit, async, Python and browser regression coverage.",
+      "positioning": "Plan test strategy, automate browser checks, debug failures, stabilize suites, and verify accessibility regressions.",
+      "recommendedFor": [
+        "QA engineers",
+        "Frontend and full-stack teams",
+        "Maintainers fixing flaky CI"
+      ],
+      "notFor": [
+        "视觉方向与品牌设计：请使用 AAS 产品设计工作室",
+        "把未执行的测试宣称为已覆盖"
+      ],
+      "defaultPrompts": [
+        "从这个失败或关键用户路径入手。先复现，选用现有测试框架，补充最小但有意义的回归覆盖。汇报原始失败、已执行的检查与剩余盲区；仅在相关时才加入压测或读屏测试。",
+        "使用这个插件稳定这套不稳定的 Playwright 用例，并解释根本原因。",
+        "使用这个插件用最小的有效用例为这个缺陷补充回归覆盖。",
+        "用以下新增能力评审本项目：编写隔离的单元测试并正确等待异步结果；追踪契约变更在各客户端与服务间的影响，找出遗漏的消费方；构建 Python fixture、参数化用例与异步回归测试。只使用相关技能与现有技术栈。汇报已执行的检查与限制；在外部或生产操作前先准备草稿。"
+      ],
+      "aliases": [
+        "qa-testing",
+        "QA & Testing"
+      ]
+    },
+    {
+      "id": "aas-devops-cloud",
+      "name": "AAS DevOps 与云",
+      "group": "⭐ Specialized Product Plugins",
+      "emoji": "☁️",
+      "tagline": "The \"AAS DevOps & Cloud\" Plugin",
+      "audience": "交付基础设施、部署与运维流程的团队。",
+      "description": "准备 AWS 或 Azure 基础设施、容器、CI/CD、身份与密钥，配套验证、回滚与明确的部署边界。",
+      "skills": [
+        {
+          "id": "docker-expert",
+          "summary": "Build and operate containers cleanly."
+        },
+        {
+          "id": "aws-serverless",
+          "summary": "Ship serverless workloads on AWS."
+        },
+        {
+          "id": "kubernetes-architect",
+          "summary": "Design Kubernetes and GitOps systems."
+        },
+        {
+          "id": "terraform-specialist",
+          "summary": "Manage infrastructure as code."
+        },
+        {
+          "id": "github-actions-templates",
+          "summary": "Use production GitHub Actions patterns."
+        },
+        {
+          "id": "environment-setup-guide",
+          "summary": "Standardize team environments."
+        },
+        {
+          "id": "deployment-procedures",
+          "summary": "Roll out changes safely."
+        },
+        {
+          "id": "bash-linux",
+          "summary": "Use Linux shell workflows effectively."
+        },
+        {
+          "id": "incident-responder",
+          "summary": "Respond to incidents with clear procedure."
+        },
+        {
+          "id": "devops-troubleshooter",
+          "summary": "Diagnose infrastructure and deployment issues."
+        },
+        {
+          "id": "secrets-management",
+          "summary": "Plan least-privilege secret storage, access and rotation without exposing values."
+        },
+        {
+          "id": "ci-cd-and-automation",
+          "summary": "Build CI/CD pipelines with automated quality gates."
+        },
+        {
+          "id": "azd-deployment",
+          "summary": "Ship Azure apps with Azure Developer CLI workflows."
+        },
+        {
+          "id": "azure-functions",
+          "summary": "Build serverless workloads with Azure Functions."
+        },
+        {
+          "id": "azure-ai-openai-dotnet",
+          "summary": "Use Azure OpenAI from .NET applications."
+        },
+        {
+          "id": "azure-search-documents-py",
+          "summary": "Build search, hybrid search, and indexing in Python."
+        },
+        {
+          "id": "azure-identity-py",
+          "summary": "Handle Azure authentication flows in Python services."
+        },
+        {
+          "id": "azure-monitor-opentelemetry-ts",
+          "summary": "Add telemetry and tracing from TypeScript apps."
+        }
+      ],
+      "why": "Prepare AWS or Azure infrastructure, containers, CI/CD, identity and secrets with validation, rollback and explicit deployment boundaries.",
+      "positioning": "Cloud delivery, infrastructure and operational recovery.",
+      "recommendedFor": [
+        "Platform teams",
+        "Startup engineers owning deployment",
+        "Cloud and DevOps maintainers"
+      ],
+      "notFor": [
+        "以进行中的事故处理为主要任务：请使用 AAS 可观测性与事件响应",
+        "插件不提供云账号、凭据或托管基础设施"
+      ],
+      "defaultPrompts": [
+        "检查部署目标、基础设施与 CI 配置。基于现有平台准备所需变更，尽量在本地验证，并给出发布、回滚与部署后检查。生产变更留待获得授权的部署步骤执行。",
+        "使用这个插件为小团队设计包含 Terraform、CI 与运维手册步骤的云部署方案。",
+        "使用这个插件排查这次失败的部署，并准备一份事件响应清单。",
+        "用以下新增能力评审本项目：在不暴露密钥值的前提下规划最小权限的密钥存储、访问与轮换。只使用相关技能与现有技术栈。汇报已执行的检查与限制；在外部或生产操作前先准备草稿。"
+      ],
+      "aliases": [
+        "devops-cloud",
+        "DevOps & Cloud",
+        "azure-ai-cloud",
+        "Azure AI & Cloud"
+      ]
+    },
+    {
+      "id": "aas-marketing-seo-growth",
+      "name": "AAS 营销、SEO 与增长",
+      "group": "🧩 Specialized Product Plugins - Next Wave",
+      "emoji": "📈",
+      "tagline": "The \"AAS Marketing, SEO & Growth\" Plugin",
+      "audience": "产出内容、搭建 SEO 体系、做实验与邮件营销的创始人与增长团队。",
+      "description": "沉淀产品与受众背景，排定内容优先级，基于可验证的搜索与产品证据产出经过润色的获客素材。",
+      "skills": [
+        {
+          "id": "content-creator",
+          "summary": "Create SEO-aware marketing content."
+        },
+        {
+          "id": "seo-audit",
+          "summary": "Audit technical SEO and discoverability."
+        },
+        {
+          "id": "seo-fundamentals",
+          "summary": "Apply durable SEO principles."
+        },
+        {
+          "id": "seo-content-planner",
+          "summary": "Plan SEO content clusters and calendars."
+        },
+        {
+          "id": "programmatic-seo",
+          "summary": "Create scalable SEO page systems."
+        },
+        {
+          "id": "analytics-tracking",
+          "summary": "Set up reliable product analytics."
+        },
+        {
+          "id": "ab-test-setup",
+          "summary": "Plan and validate experiments."
+        },
+        {
+          "id": "email-sequence",
+          "summary": "Write automated email campaigns."
+        },
+        {
+          "id": "copywriting",
+          "summary": "Write conversion-focused copy."
+        },
+        {
+          "id": "schema-markup",
+          "summary": "Add structured data for search visibility."
+        },
+        {
+          "id": "product-marketing-context",
+          "summary": "Capture verified audience, product and positioning inputs for channel work."
+        },
+        {
+          "id": "copy-editing",
+          "summary": "Edit supplied content for clarity, consistency and supported claims."
+        },
+        {
+          "id": "content-strategy",
+          "summary": "Prioritize audience-relevant content and define an editorial plan."
+        },
+        {
+          "id": "seo-content-writer",
+          "summary": "Produce search-aware content drafts with intent alignment."
+        },
+        {
+          "id": "seo-structure-architect",
+          "summary": "Improve hierarchy, internal links, and structure."
+        },
+        {
+          "id": "seo-cannibalization-detector",
+          "summary": "Find overlapping pages competing for the same intent."
+        },
+        {
+          "id": "seo-content-auditor",
+          "summary": "Audit existing content quality and optimization gaps."
+        }
+      ],
+      "why": "Capture product and audience context, prioritize content and create edited acquisition assets grounded in verified search and product evidence.",
+      "positioning": "Plan, write, measure, test, and improve content, SEO, email, and acquisition workflows.",
+      "recommendedFor": [
+        "Founders",
+        "Growth teams",
+        "Content and SEO operators"
+      ],
+      "notFor": [
+        "定价与产品激活策略：请使用 AAS SaaS 发布与营收",
+        "保证排名、流量或转化提升"
+      ],
+      "defaultPrompts": [
+        "审阅提供的受众、报价、站点与现有获客证据。找出主要瓶颈，准备相应的 SEO、内容或邮件交付物，并说明如何验证效果。区分观察到的事实与假设，把发布或发送留给明确授权的步骤。",
+        "使用这个插件建立增长实验清单，包含度量方式与邮件跟进。",
+        "使用这个插件规划程序化 SEO 集群，以及评估效果所需的埋点。",
+        "用以下新增能力评审本项目：为渠道工作沉淀经验证的受众、产品与定位输入；编辑现有内容，确保清晰、一致且有依据；排定与受众相关的内容优先级并制定编辑计划。只使用相关技能与现有技术栈。汇报已执行的检查与限制；在外部或生产操作前先准备草稿。"
+      ],
+      "aliases": [
+        "marketing-growth",
+        "Marketing & Growth",
+        "seo-specialist",
+        "SEO Specialist"
+      ]
+    },
+    {
+      "id": "aas-automation-builder",
+      "name": "AAS 自动化构建器",
+      "group": "🧩 Specialized Product Plugins - Next Wave",
+      "emoji": "⚙️",
+      "tagline": "The \"AAS Automation Builder\" Plugin",
+      "audience": "在工具、数据存储与沟通平台之间设计可靠自动化的团队。",
+      "description": "构建工作流与 CRM 自动化，明确触发条件、使用已认证的集成、限制重试并保留可复核的测试运行。",
+      "skills": [
+        {
+          "id": "workflow-automation",
+          "summary": "Design durable automation workflows."
+        },
+        {
+          "id": "mcp-builder",
+          "summary": "Create MCP interfaces for agents."
+        },
+        {
+          "id": "make-automation",
+          "summary": "Build Make/Integromat automations."
+        },
+        {
+          "id": "zapier-make-patterns",
+          "summary": "Design Zapier and Make automation patterns."
+        },
+        {
+          "id": "airtable-automation",
+          "summary": "Automate Airtable data and views."
+        },
+        {
+          "id": "notion-automation",
+          "summary": "Automate Notion pages and databases."
+        },
+        {
+          "id": "slack-automation",
+          "summary": "Automate Slack workflows."
+        },
+        {
+          "id": "googlesheets-automation",
+          "summary": "Automate Google Sheets operations."
+        },
+        {
+          "id": "github-automation",
+          "summary": "Automate GitHub issues and repository work."
+        },
+        {
+          "id": "n8n-workflow-patterns",
+          "summary": "Choose proven architectures for webhook, sync, scheduled, and AI-agent workflows."
+        },
+        {
+          "id": "api-integration",
+          "summary": "Design API adapters and authenticated webhook handling with explicit boundaries."
+        },
+        {
+          "id": "api-rate-limit-handler",
+          "summary": "Implement replay-safe bounded retries that respect provider wait hints."
+        },
+        {
+          "id": "browser-automation",
+          "summary": "Automate workflows when a service has no suitable API."
+        },
+        {
+          "id": "hubspot-automation",
+          "summary": "Automate contacts, companies, deals, and tickets."
+        },
+        {
+          "id": "sendgrid-automation",
+          "summary": "Automate email sends, contacts, and templates."
+        },
+        {
+          "id": "zendesk-automation",
+          "summary": "Automate support tickets and reply workflows."
+        },
+        {
+          "id": "google-calendar-automation",
+          "summary": "Schedule events and manage availability."
+        },
+        {
+          "id": "outlook-calendar-automation",
+          "summary": "Automate Outlook meetings and invitations."
+        },
+        {
+          "id": "stripe-automation",
+          "summary": "Automate billing, invoices, and subscriptions."
+        },
+        {
+          "id": "shopify-automation",
+          "summary": "Automate products, orders, customers, and inventory."
+        }
+      ],
+      "why": "Build workflow and CRM automations with explicit triggers, authenticated integrations, bounded retries and reviewable test runs.",
+      "positioning": "Workflow automation, CRM and operational integrations.",
+      "recommendedFor": [
+        "Ops teams",
+        "Automation builders",
+        "Teams connecting SaaS workflows"
+      ],
+      "notFor": [
+        "本技能包不负责安装和认证账号或连接器",
+        "生产基础设施开通：请使用 AAS DevOps 与云"
+      ],
+      "defaultPrompts": [
+        "把这个流程拆解为触发器、动作、字段映射、去重与故障恢复。检查实际可用的连接器与账号，然后用非生产数据准备一次测试。在启用正式流程之前，展示计划中的外部写入。",
+        "使用这个插件设计一个基于 MCP 的自动化及其所需的工具模式。",
+        "使用这个插件检查这个自动化在幂等性、权限、表达式与可观测性方面的缺口。",
+        "用以下新增能力评审本项目：以明确的边界设计 API 适配器与已认证的 webhook 处理；实现可重放安全、有界且遵循提供方等待提示的重试。只使用相关技能与现有技术栈。汇报已执行的检查与限制；在外部或生产操作前先准备草稿。"
+      ],
+      "aliases": [
+        "automation-builder",
+        "Automation Builder",
+        "revops-crm-automation",
+        "RevOps & CRM Automation"
+      ]
+    },
+    {
+      "id": "aas-observability-ir",
+      "name": "AAS 可观测性与事件响应",
+      "group": "🧩 Specialized Product Plugins - Next Wave",
+      "emoji": "📡",
+      "tagline": "The \"AAS Observability & Incident Response\" Plugin",
+      "audience": "监控系统、排查生产问题并撰写复盘的工程团队。",
+      "description": "把日志、指标与链路接入事故诊断（含 AI 服务成本与已批准的降级方案），并准备恢复检查与值班交接。",
+      "skills": [
+        {
+          "id": "observability-engineer",
+          "summary": "Design monitoring and observability systems."
+        },
+        {
+          "id": "observability-and-instrumentation",
+          "summary": "Instrument production code with useful logs, metrics, traces, and alerts."
+        },
+        {
+          "id": "distributed-tracing",
+          "summary": "Trace requests across services."
+        },
+        {
+          "id": "slo-implementation",
+          "summary": "Define and operate service level objectives."
+        },
+        {
+          "id": "grafana-dashboards",
+          "summary": "Create useful Grafana dashboards."
+        },
+        {
+          "id": "performance-engineer",
+          "summary": "Diagnose and improve application performance."
+        },
+        {
+          "id": "incident-responder",
+          "summary": "Respond to incidents with clear procedure."
+        },
+        {
+          "id": "devops-troubleshooter",
+          "summary": "Diagnose infrastructure and deployment issues."
+        },
+        {
+          "id": "postmortem-writing",
+          "summary": "Write clear blameless postmortems."
+        },
+        {
+          "id": "langfuse",
+          "summary": "Trace, evaluate, and monitor LLM apps."
+        },
+        {
+          "id": "on-call-handoff-patterns",
+          "summary": "Draft an evidence-based shift handoff with owners and unresolved risks."
+        },
+        {
+          "id": "ai-sre-incident-response",
+          "summary": "Investigate AI service incidents with latency, cost and fallback constraints."
+        }
+      ],
+      "why": "Connect logs, metrics and traces to incident diagnosis, including AI service costs and approved fallbacks, then prepare recovery checks and shift handoff.",
+      "positioning": "Design observability, SLOs, traces, dashboards, monitoring, incident response, troubleshooting, and postmortem workflows.",
+      "recommendedFor": [
+        "SRE teams",
+        "Backend teams owning production",
+        "Incident responders"
+      ],
+      "notFor": [
+        "初始基础设施交付：请使用 AAS DevOps 与云",
+        "未经所需运维授权变更生产环境"
+      ],
+      "defaultPrompts": [
+        "审阅提供的事故时间线、日志、指标与近期变更。区分证据与假设，提出下一步诊断方向与可回退的缓解措施，再定义恢复检查与复盘行动。LLM 专属追踪仅用于 LLM 系统。",
+        "使用这个插件为这个系统制定事件响应计划与回滚清单。",
+        "使用这个插件基于这份时间线起草一份对事不对人的复盘，并整理行动项。",
+        "用以下新增能力评审本项目：起草以证据为依据的值班交接，明确负责人与未解决风险；在延迟、成本与降级约束下调查 AI 服务事故。只使用相关技能与现有技术栈。汇报已执行的检查与限制；在外部或生产操作前先准备草稿。"
+      ],
+      "aliases": [
+        "observability-monitoring",
+        "Observability & Monitoring",
+        "AAS Observability IR"
+      ]
+    },
+    {
+      "id": "aas-python-api-builder",
+      "name": "AAS Python 开发",
+      "group": "🧩 Specialized Product Plugins - Next Wave",
+      "emoji": "🐍",
+      "tagline": "The \"AAS Python Development\" Plugin",
+      "audience": "构建 API、服务与测试的 Python 开发者。",
+      "description": "实现并测试 Python 代码、异步流程与 FastAPI 或 Django 服务，配套 schema 校验与有界的外部 API 重试。",
+      "skills": [
+        {
+          "id": "python-pro",
+          "summary": "Write modern, idiomatic Python."
+        },
+        {
+          "id": "python-patterns",
+          "summary": "Apply Python architecture and design patterns."
+        },
+        {
+          "id": "fastapi-pro",
+          "summary": "Build high-performance FastAPI services."
+        },
+        {
+          "id": "fastapi-templates",
+          "summary": "Start production-ready FastAPI projects."
+        },
+        {
+          "id": "django-pro",
+          "summary": "Build robust Django applications."
+        },
+        {
+          "id": "python-testing-patterns",
+          "summary": "Test Python code with pytest patterns."
+        },
+        {
+          "id": "async-python-patterns",
+          "summary": "Use asyncio and async Python safely."
+        },
+        {
+          "id": "api-design-principles",
+          "summary": "Design clear and maintainable APIs."
+        },
+        {
+          "id": "pydantic-models-py",
+          "summary": "Design Pydantic models for Python APIs."
+        },
+        {
+          "id": "openapi-spec-generation",
+          "summary": "Generate and maintain OpenAPI specifications."
+        },
+        {
+          "id": "api-security-best-practices",
+          "summary": "Apply authorization, validation and security checks to service boundaries."
+        },
+        {
+          "id": "sql-optimization-patterns",
+          "summary": "Review analytical query performance without changing metric semantics."
+        },
+        {
+          "id": "api-rate-limit-handler",
+          "summary": "Implement replay-safe bounded retries that respect provider wait hints."
+        }
+      ],
+      "why": "Implement and test Python code, async workflows and FastAPI or Django services with schema validation and bounded external API retries.",
+      "positioning": "Python language and framework implementation.",
+      "recommendedFor": [
+        "Python backend teams",
+        "FastAPI and Django builders",
+        "API maintainers"
+      ],
+      "notFor": [
+        "跨栈架构与 API 生命周期决策：请使用 AAS 后端与 API 平台。",
+        "未经单独明确授权的生产部署。"
+      ],
+      "defaultPrompts": [
+        "检查这个 Python 服务并沿用其现有 FastAPI 或 Django 技术栈。用 Pydantic 或框架原生校验实现所需端点，涵盖认证边界、错误响应与测试。更新 API 契约，并汇报实际执行的检查。",
+        "使用这个插件从结构、性能、OpenAPI 覆盖与测试覆盖角度评审这个 Django API。",
+        "使用这个插件重构这个 Python 服务，让 API 与异步模式更清晰。",
+        "用以下新增能力评审本项目：在服务边界落实授权、校验与安全检查；在不改变指标语义的前提下评审分析查询性能；实现可重放安全、有界且遵循提供方等待提示的重试。只使用相关技能与现有技术栈。汇报已执行的检查与限制；在外部或生产操作前先准备草稿。"
+      ],
+      "aliases": [
+        "python-pro",
+        "Python Pro",
+        "AAS Python API Builder"
+      ]
+    },
+    {
+      "id": "aas-mobile-app-builder",
+      "name": "AAS 移动应用构建器",
+      "group": "🧩 Specialized Product Plugins - Next Wave",
+      "emoji": "📱",
+      "tagline": "The \"AAS Mobile App Builder\" Plugin",
+      "audience": "交付 Expo、React Native、Flutter 与 iOS 应用的移动团队。",
+      "description": "用 React Native、Expo、Flutter 或 iOS 构建移动功能，涵盖平台设计、API 状态与发布检查。",
+      "skills": [
+        {
+          "id": "mobile-developer",
+          "summary": "Build cross-platform mobile applications."
+        },
+        {
+          "id": "react-native-architecture",
+          "summary": "Structure production React Native apps."
+        },
+        {
+          "id": "expo-api-routes",
+          "summary": "Build Expo Router API routes."
+        },
+        {
+          "id": "expo-dev-client",
+          "summary": "Create Expo development clients."
+        },
+        {
+          "id": "expo-cicd-workflows",
+          "summary": "Automate Expo builds and releases."
+        },
+        {
+          "id": "expo-deployment",
+          "summary": "Deploy and release Expo applications."
+        },
+        {
+          "id": "flutter-expert",
+          "summary": "Build Flutter multi-platform apps."
+        },
+        {
+          "id": "ios-developer",
+          "summary": "Develop iOS apps with Swift."
+        },
+        {
+          "id": "app-store-optimization",
+          "summary": "Improve App Store and Play Store visibility."
+        },
+        {
+          "id": "multi-platform-apps-multi-platform",
+          "summary": "Plan and build multi-platform app experiences."
+        },
+        {
+          "id": "ios-screens",
+          "summary": "Build native iOS screens using the existing navigation and UI conventions."
+        },
+        {
+          "id": "frontend-api-integration-patterns",
+          "summary": "Connect client UI to APIs with explicit state, validation and error handling."
+        },
+        {
+          "id": "expo-tailwind-setup",
+          "summary": "Set up Tailwind and NativeWind in Expo apps."
+        },
+        {
+          "id": "hig-foundations",
+          "summary": "Learn the core Apple Human Interface Guidelines."
+        },
+        {
+          "id": "hig-patterns",
+          "summary": "Apply Apple interaction and UX patterns correctly."
+        },
+        {
+          "id": "hig-components-layout",
+          "summary": "Use Apple layout and navigation components well."
+        },
+        {
+          "id": "hig-inputs",
+          "summary": "Design for gestures, keyboards, Pencil, focus, and controllers."
+        },
+        {
+          "id": "hig-components-system",
+          "summary": "Work with widgets, live activities, and system surfaces."
+        },
+        {
+          "id": "hig-platforms",
+          "summary": "Adapt experiences across Apple device families."
+        }
+      ],
+      "why": "Build mobile features with React Native, Expo, Flutter or iOS, including platform design, API states and release checks.",
+      "positioning": "Mobile implementation and platform interface guidance.",
+      "recommendedFor": [
+        "Mobile teams",
+        "Expo and React Native builders",
+        "Cross-platform app maintainers"
+      ],
+      "notFor": [
+        "仅面向桌面的应用",
+        "插件不提供应用商店提交、签名凭据或真机测试"
+      ],
+      "defaultPrompts": [
+        "检查这个移动应用及其选定的 Expo、React Native、Flutter 或原生 iOS 技术栈。实现所需功能，检查平台特有行为与离线/错误状态，并准备构建与上架就绪检查。在宣称已验证之前，先明确设备、SDK 与签名要求。",
+        "使用这个插件规划一个 React Native 功能，从路由与状态一直到测试与发布。",
+        "使用这个插件为这个应用比较 Flutter、React Native、原生 iOS 与多平台的取舍。",
+        "用以下新增能力评审本项目：沿用现有导航与 UI 约定构建原生 iOS 页面；以明确的状态、校验和错误处理把客户端 UI 接入 API。只使用相关技能与现有技术栈。汇报已执行的检查与限制；在外部或生产操作前先准备草稿。"
+      ],
+      "aliases": [
+        "mobile-developer",
+        "Mobile Developer",
+        "expo-react-native",
+        "Expo & React Native",
+        "apple-platform-design",
+        "Apple Platform Design"
+      ]
+    },
+    {
+      "id": "architecture-design",
+      "name": "架构与领域建模",
+      "group": "🔧 Specialized Packs",
+      "emoji": "🎯",
+      "tagline": "The \"Architecture & Domain Modeling\" Plugin",
+      "audience": "适合系统设计与技术决策。",
+      "description": "运用领域驱动设计、CQRS、事件溯源与分布式工作流模式，为系统边界与架构决策建模。",
+      "skills": [
+        {
+          "id": "senior-architect",
+          "summary": "Comprehensive software architecture."
+        },
+        {
+          "id": "architecture-patterns",
+          "summary": "Clean Architecture, DDD, Hexagonal."
+        },
+        {
+          "id": "microservices-patterns",
+          "summary": "Microservices architecture."
+        },
+        {
+          "id": "event-sourcing-architect",
+          "summary": "Event sourcing and CQRS."
+        },
+        {
+          "id": "architecture-decision-records",
+          "summary": "Document technical decisions."
+        },
+        {
+          "id": "domain-driven-design",
+          "summary": "Route DDD work from strategic modeling to implementation patterns."
+        },
+        {
+          "id": "ddd-strategic-design",
+          "summary": "Subdomains, bounded contexts, and ubiquitous language."
+        },
+        {
+          "id": "ddd-context-mapping",
+          "summary": "Cross-context integration and anti-corruption boundaries."
+        },
+        {
+          "id": "ddd-tactical-patterns",
+          "summary": "Aggregates, value objects, repositories, and domain events."
+        },
+        {
+          "id": "cqrs-implementation",
+          "summary": "Read/write model separation."
+        },
+        {
+          "id": "event-store-design",
+          "summary": "Event persistence and replay architecture."
+        },
+        {
+          "id": "saga-orchestration",
+          "summary": "Cross-context long-running transaction coordination."
+        },
+        {
+          "id": "projection-patterns",
+          "summary": "Materialized read models from event streams."
+        }
+      ],
+      "notFor": [
+        "具体框架的实现细节或已授权的部署操作。"
+      ],
+      "defaultPrompts": [
+        "在本项目中使用架构与设计技能包。只选用相关技能，检查现有技术栈，并汇报已执行的检查与限制。在执行外部操作前先准备好草稿。"
+      ],
+      "aliases": [
+        "ddd-evented-architecture",
+        "DDD & Evented Architecture",
+        "Architecture & Design"
+      ],
+      "why": "Model system boundaries and architecture decisions using domain-driven design, CQRS, event sourcing and distributed workflow patterns.",
+      "positioning": "System architecture and domain modeling."
+    },
+    {
+      "id": "commerce-payments",
+      "name": "支付与服务集成",
+      "group": "🔧 Specialized Packs",
+      "emoji": "💳",
+      "tagline": "The \"Payments & Service Integrations\" Plugin",
+      "audience": "适合商业化变现、支付与电商流程。",
+      "description": "集成支付与服务 API，明确提供方配置、核实账号权限，并约束交易流程。",
+      "skills": [
+        {
+          "id": "stripe-integration",
+          "summary": "Build robust checkout, subscription, and webhook flows."
+        },
+        {
+          "id": "paypal-integration",
+          "summary": "Integrate PayPal payments and related flows."
+        },
+        {
+          "id": "plaid-fintech",
+          "summary": "Link bank accounts and handle ACH-related use cases."
+        },
+        {
+          "id": "hubspot-integration",
+          "summary": "Connect CRM data into product and revenue workflows."
+        },
+        {
+          "id": "algolia-search",
+          "summary": "Add search and discovery to commerce experiences."
+        },
+        {
+          "id": "monetization",
+          "summary": "Design pricing and monetization systems deliberately."
+        },
+        {
+          "id": "api-integration",
+          "summary": "Design service contracts, webhooks, and integration pipelines."
+        },
+        {
+          "id": "twilio-communications",
+          "summary": "SMS, voice, WhatsApp."
+        }
+      ],
+      "notFor": [
+        "工作流或 CRM 触发自动化：请使用 AAS 自动化构建器。",
+        "未经明确授权的支付、购买或账号变更。"
+      ],
+      "defaultPrompts": [
+        "在本项目中使用电商与支付技能包。只选用相关技能，检查现有技术栈，并汇报已执行的检查与限制。在执行外部操作前先准备好草稿。"
+      ],
+      "aliases": [
+        "integration-apis",
+        "Integration & APIs",
+        "Commerce & Payments"
+      ],
+      "why": "Integrate payment and service APIs with explicit provider setup, verified account permissions and bounded transaction workflows.",
+      "positioning": "Payments, billing and external service integration."
+    },
+    {
+      "id": "odoo-erp",
+      "name": "Odoo ERP",
+      "group": "🔧 Specialized Packs",
+      "emoji": "🏢",
+      "tagline": "The \"Odoo ERP\" Pack",
+      "audience": "适合围绕 Odoo 构建或运营业务系统的团队。",
+      "description": "适合围绕 Odoo 构建或运营业务系统的团队。",
+      "skills": [
+        {
+          "id": "odoo-module-developer",
+          "summary": "Create custom Odoo modules cleanly."
+        },
+        {
+          "id": "odoo-orm-expert",
+          "summary": "Work effectively with Odoo ORM patterns and performance."
+        },
+        {
+          "id": "odoo-sales-crm-expert",
+          "summary": "Optimize sales pipelines, leads, and forecasting."
+        },
+        {
+          "id": "odoo-ecommerce-configurator",
+          "summary": "Configure storefront, catalog, and order flows."
+        },
+        {
+          "id": "odoo-performance-tuner",
+          "summary": "Diagnose and improve slow Odoo instances."
+        },
+        {
+          "id": "odoo-security-rules",
+          "summary": "Apply secure access controls and rule design."
+        },
+        {
+          "id": "odoo-docker-deployment",
+          "summary": "Deploy and run Odoo in Docker-based environments."
+        }
+      ],
+      "notFor": [
+        "项目与该领域不匹配时，请改用其他技能包。"
+      ],
+      "defaultPrompts": [
+        "在本项目中使用Odoo ERP技能包。只选用相关技能，检查现有技术栈，并汇报已执行的检查与限制。在执行外部操作前先准备好草稿。"
+      ]
+    },
+    {
+      "id": "makepad-builder",
+      "name": "Makepad 构建器",
+      "group": "🔧 Specialized Packs",
+      "emoji": "🧩",
+      "tagline": "The \"Makepad Builder\" Pack",
+      "audience": "适合用 Makepad 生态开发界面密集型应用。",
+      "description": "适合用 Makepad 生态开发界面密集型应用。",
+      "skills": [
+        {
+          "id": "makepad-basics",
+          "summary": "Start with Makepad fundamentals and mental model."
+        },
+        {
+          "id": "makepad-layout",
+          "summary": "Handle sizing, flow, alignment, and layout composition."
+        },
+        {
+          "id": "makepad-widgets",
+          "summary": "Build interfaces from Makepad widgets."
+        },
+        {
+          "id": "makepad-event-action",
+          "summary": "Wire interaction and event handling correctly."
+        },
+        {
+          "id": "makepad-shaders",
+          "summary": "Create GPU-driven visual effects and custom drawing."
+        },
+        {
+          "id": "makepad-deployment",
+          "summary": "Package and ship Makepad projects."
+        }
+      ],
+      "notFor": [
+        "项目与该领域不匹配时，请改用其他技能包。"
+      ],
+      "defaultPrompts": [
+        "在本项目中使用Makepad 构建器技能包。只选用相关技能，检查现有技术栈，并汇报已执行的检查与限制。在执行外部操作前先准备好草稿。"
+      ]
+    },
+    {
+      "id": "oss-maintainer",
+      "name": "OSS 维护者",
+      "group": "🧰 Maintainer & OSS",
+      "emoji": "🛠️",
+      "tagline": "The \"OSS Maintainer\" Pack",
+      "audience": "适合在公开仓库中交付干净的变更。",
+      "description": "适合在公开仓库中交付干净的变更。",
+      "skills": [
+        {
+          "id": "commit",
+          "summary": "High-quality conventional commits."
+        },
+        {
+          "id": "create-branch",
+          "summary": "Create a safe topic branch before committing."
+        },
+        {
+          "id": "create-pr",
+          "summary": "PR creation with review-ready context."
+        },
+        {
+          "id": "pr-writer",
+          "summary": "Write and open structured pull requests."
+        },
+        {
+          "id": "requesting-code-review",
+          "summary": "Ask for targeted, high-signal reviews."
+        },
+        {
+          "id": "receiving-code-review",
+          "summary": "Apply feedback with technical rigor."
+        },
+        {
+          "id": "changelog-automation",
+          "summary": "Keep release notes and changelogs consistent."
+        },
+        {
+          "id": "git-advanced-workflows",
+          "summary": "Rebase, cherry-pick, bisect, recovery."
+        },
+        {
+          "id": "documentation-templates",
+          "summary": "Standardize docs and handoffs."
+        },
+        {
+          "id": "finishing-a-development-branch",
+          "summary": "Close a branch with verified integration, merge, and cleanup options."
+        }
+      ],
+      "notFor": [
+        "项目与该领域不匹配时，请改用其他技能包。"
+      ],
+      "defaultPrompts": [
+        "在本项目中使用OSS 维护者技能包。只选用相关技能，检查现有技术栈，并汇报已执行的检查与限制。在执行外部操作前先准备好草稿。"
+      ]
+    },
+    {
+      "id": "skill-author",
+      "name": "技能作者",
+      "group": "🧰 Maintainer & OSS",
+      "emoji": "🧱",
+      "tagline": "The \"Skill Author\" Pack",
+      "audience": "适合创建和维护高质量的 SKILL.md 技能资产。",
+      "description": "适合创建和维护高质量的 SKILL.md 技能资产。",
+      "skills": [
+        {
+          "id": "skill-creator",
+          "summary": "Design effective new skills."
+        },
+        {
+          "id": "effective-agent-skills",
+          "summary": "Design portable triggers, progressive disclosure, and safe skill workflows."
+        },
+        {
+          "id": "writing-skills",
+          "summary": "Improve clarity and structure of skill instructions."
+        },
+        {
+          "id": "documentation-generation-doc-generate",
+          "summary": "Generate maintainable technical docs."
+        },
+        {
+          "id": "lint-and-validate",
+          "summary": "Validate quality after edits."
+        },
+        {
+          "id": "verification-before-completion",
+          "summary": "Confirm changes before claiming done."
+        }
+      ],
+      "notFor": [
+        "项目与该领域不匹配时，请改用其他技能包。"
+      ],
+      "defaultPrompts": [
+        "在本项目中使用技能作者技能包。只选用相关技能，检查现有技术栈，并汇报已执行的检查与限制。在执行外部操作前先准备好草稿。"
+      ]
+    },
+    {
+      "id": "aas-accessibility-inclusive-ux",
+      "name": "AAS 无障碍与包容性 UX",
+      "group": "⭐ Specialized Product Plugins",
+      "emoji": "♿",
+      "tagline": "The \"AAS Accessibility & Inclusive UX\" Plugin",
+      "audience": "致力于改进无障碍用户体验的设计、前端、QA 与产品团队。",
+      "description": "用 WCAG 标准、键盘操作、自动化与读屏检查，发现并修复各界面状态下的障碍。",
+      "skills": [
+        {
+          "id": "accesslint-audit",
+          "summary": "Audit accessibility issues with AccessLint workflows."
+        },
+        {
+          "id": "accesslint-scan",
+          "summary": "Scan interfaces for accessibility regressions."
+        },
+        {
+          "id": "screen-reader-testing",
+          "summary": "Test interfaces with screen-reader expectations."
+        },
+        {
+          "id": "accesslint-diff",
+          "summary": "Review accessibility changes and regressions in diffs."
+        },
+        {
+          "id": "fixing-accessibility",
+          "summary": "Fix accessibility issues in product UI."
+        },
+        {
+          "id": "ui-a11y",
+          "summary": "Audit WCAG, contrast, focus, labels, motion, and semantic HTML."
+        },
+        {
+          "id": "webapp-testing",
+          "summary": "Use webapp-testing in this workflow."
+        },
+        {
+          "id": "playwright-skill",
+          "summary": "Use playwright-skill in this workflow."
+        },
+        {
+          "id": "wcag-audit-patterns",
+          "summary": "Map accessibility findings to criteria and verify fixes manually and with tools."
+        },
+        {
+          "id": "ui-states",
+          "summary": "Design loading, empty, error and success states with accessible feedback."
+        }
+      ],
+      "why": "Find and fix barriers across interface states using WCAG criteria, keyboard, automated and screen-reader checks.",
+      "positioning": "Audit, test, and fix accessible product experiences across WCAG, automated scans, screen readers, contrast, and browser QA.",
+      "recommendedFor": [
+        "Frontend teams",
+        "Product designers",
+        "QA teams"
+      ],
+      "notFor": [
+        "法律层面的无障碍认证",
+        "用自动化扫描替代全部人工测试"
+      ],
+      "defaultPrompts": [
+        "用现有浏览器与源码审计这个页面或组件。记录可复现的键盘、焦点、标签、对比度与动效问题；实现既定修复并复测。区分自动化结果与实际执行的读屏检查。",
+        "使用这个插件制定无障碍回归计划，包含自动化扫描、读屏检查与 Playwright 覆盖。",
+        "使用这个插件检查这个 UI 的对比度、键盘、焦点、标签、动效与语义化 HTML。",
+        "用以下新增能力评审本项目：把无障碍发现对应到具体条款，并用人工与工具双重验证修复；设计加载、空态、错误与成功状态并提供无障碍反馈。只使用相关技能与现有技术栈。汇报已执行的检查与限制；在外部或生产操作前先准备草稿。"
+      ]
+    },
+    {
+      "id": "aas-api-platform-builder",
+      "name": "AAS 后端与 API 平台",
+      "group": "⭐ Specialized Product Plugins",
+      "emoji": "🔌",
+      "tagline": "The \"AAS Backend & API Platform\" Plugin",
+      "audience": "设计 API、契约、认证、安全、压测与可观测性的后端与平台团队。",
+      "description": "设计后端服务与 API 契约，集成数据库、认证与支付，并验证消费方、性能与安全迁移。",
+      "skills": [
+        {
+          "id": "api-design-principles",
+          "summary": "Design clear and maintainable APIs."
+        },
+        {
+          "id": "api-patterns",
+          "summary": "Choose REST, GraphQL, tRPC, and API patterns."
+        },
+        {
+          "id": "openapi-spec-generation",
+          "summary": "Generate and maintain OpenAPI specifications."
+        },
+        {
+          "id": "api-documentation",
+          "summary": "Document APIs for users and maintainers."
+        },
+        {
+          "id": "api-endpoint-builder",
+          "summary": "Build API endpoints with sound boundaries."
+        },
+        {
+          "id": "auth-implementation-patterns",
+          "summary": "Implement auth, sessions, JWT, and OAuth2 safely."
+        },
+        {
+          "id": "api-security-best-practices",
+          "summary": "Apply secure API design practices."
+        },
+        {
+          "id": "backend-architect",
+          "summary": "Architect backend services and platform boundaries."
+        },
+        {
+          "id": "k6-load-testing",
+          "summary": "Run API and service load tests."
+        },
+        {
+          "id": "observability-engineer",
+          "summary": "Design monitoring and observability systems."
+        },
+        {
+          "id": "api-contract-testing",
+          "summary": "Test provider and consumer runtime contracts, invalid fixtures and version compatibility."
+        },
+        {
+          "id": "api-rate-limit-handler",
+          "summary": "Implement replay-safe bounded retries that respect provider wait hints."
+        },
+        {
+          "id": "deprecation-and-migration",
+          "summary": "Plan consumer migration and verified removal of obsolete API behavior."
+        },
+        {
+          "id": "senior-fullstack",
+          "summary": "Complete fullstack development guide."
+        },
+        {
+          "id": "frontend-developer",
+          "summary": "React 19+ and Next.js 15+ expertise."
+        },
+        {
+          "id": "backend-dev-guidelines",
+          "summary": "Node.js/Express/TypeScript patterns."
+        },
+        {
+          "id": "database-design",
+          "summary": "Schema design and ORM selection."
+        },
+        {
+          "id": "stripe-integration",
+          "summary": "Payments and subscriptions."
+        },
+        {
+          "id": "e2e-testing-patterns",
+          "summary": "Verify critical user journeys with reliable E2E tests."
+        }
+      ],
+      "why": "Design backend services and API contracts, integrate databases, authentication and payments, and validate consumers, performance and safe migration.",
+      "positioning": "Backend service design and cross-stack API lifecycle.",
+      "recommendedFor": [
+        "Backend teams",
+        "Platform teams",
+        "Full-stack teams designing shared APIs"
+      ],
+      "notFor": [
+        "Python 语法与框架级实现：请使用 AAS Python 开发。",
+        "前端视觉设计与浏览器界面实现：请使用 AAS Web 应用构建器。"
+      ],
+      "defaultPrompts": [
+        "审阅这些 API 需求与现有服务。定义契约、认证与资源授权、分页与错误处理；实现所需端点并更新其文档。按预期负载规划压测与可观测性检查。",
+        "使用这个插件检查这个 API 在版本管理、端点设计、安全与压测方面的缺口。",
+        "使用这个插件把这些产品需求转化为 API 端点与契约优先的实现计划。",
+        "用以下新增能力评审本项目：追踪契约变更在各客户端与服务间的影响，找出遗漏的消费方；实现可重放安全、有界且遵循提供方等待提示的重试；规划消费方迁移并经验证地下线过时的 API 行为。只使用相关技能与现有技术栈。汇报已执行的检查与限制；在外部或生产操作前先准备草稿。"
+      ],
+      "aliases": [
+        "full-stack-developer",
+        "Full-Stack Developer",
+        "AAS API Platform Builder"
+      ]
+    },
+    {
+      "id": "aas-saas-launch-revenue",
+      "name": "AAS SaaS 发布与营收",
+      "group": "⭐ Specialized Product Plugins",
+      "emoji": "💸",
+      "tagline": "The \"AAS SaaS Launch & Revenue\" Plugin",
+      "audience": "发布、定价、变现、衡量并改进 SaaS 产品的创始人与产品团队。",
+      "description": "把产品定位、MVP 范围、用量定价、支付与激活串联成一次具体的发布就绪评审。",
+      "skills": [
+        {
+          "id": "saas-mvp-launcher",
+          "summary": "Launch SaaS MVPs with practical product flow."
+        },
+        {
+          "id": "micro-saas-launcher",
+          "summary": "Plan and ship micro-SaaS products."
+        },
+        {
+          "id": "pricing-strategy",
+          "summary": "Design pricing and packaging strategy."
+        },
+        {
+          "id": "monetization",
+          "summary": "Design monetization systems deliberately."
+        },
+        {
+          "id": "stripe-integration",
+          "summary": "Integrate Stripe payments and subscriptions."
+        },
+        {
+          "id": "analytics-product",
+          "summary": "Model product analytics and product metrics."
+        },
+        {
+          "id": "launch-strategy",
+          "summary": "Plan product launches and go-to-market steps."
+        },
+        {
+          "id": "referral-program",
+          "summary": "Design referral and growth loops."
+        },
+        {
+          "id": "email-sequence",
+          "summary": "Write automated lifecycle email campaigns."
+        },
+        {
+          "id": "seo-audit",
+          "summary": "Audit technical SEO and discoverability."
+        },
+        {
+          "id": "usage-based-pricing",
+          "summary": "Model usage meters, unit economics and cost limits with verified inputs."
+        },
+        {
+          "id": "onboarding-cro",
+          "summary": "Review activation journeys while preserving verification and consent controls."
+        },
+        {
+          "id": "product-marketing-context",
+          "summary": "Capture verified audience, product and positioning inputs for channel work."
+        },
+        {
+          "id": "product-manager-toolkit",
+          "summary": "RICE prioritization, PRD templates."
+        },
+        {
+          "id": "competitive-landscape",
+          "summary": "Competitor analysis."
+        },
+        {
+          "id": "competitor-alternatives",
+          "summary": "Create comparison pages."
+        },
+        {
+          "id": "copywriting",
+          "summary": "Marketing copy that converts."
+        }
+      ],
+      "why": "Connect product positioning, MVP scope, usage pricing, payments and activation into a concrete launch-readiness review.",
+      "positioning": "Launch, price, monetize, measure, and grow SaaS products from MVP to revenue loops.",
+      "recommendedFor": [
+        "Founders",
+        "Product teams",
+        "Growth-minded builders"
+      ],
+      "notFor": [
+        "以获客内容为主要任务：请使用 AAS 营销、SEO 与增长",
+        "保证营收或虚构客户验证"
+      ],
+      "defaultPrompts": [
+        "审阅这个 SaaS 产品、受众与阶段。产出一份发布就绪计划，覆盖 MVP 范围、定价、支付失败场景与生命周期素材。营收假设只用提供的证据支撑，并把实现、发布准备与需要发布审批的动作分开。",
+        "使用这个插件从这个定价页与激活漏斗中寻找营收机会。",
+        "使用这个插件制定发布清单，覆盖推荐、邮件、埋点与 Stripe 就绪。",
+        "用以下新增能力评审本项目：用经验证的输入建模用量计量、单位经济与成本上限；在保留验证与同意控制的前提下评审激活路径；为渠道工作沉淀经验证的受众、产品与定位输入。只使用相关技能与现有技术栈。汇报已执行的检查与限制；在外部或生产操作前先准备草稿。"
+      ],
+      "aliases": [
+        "startup-founder",
+        "Startup Founder"
+      ]
+    },
+    {
+      "id": "aas-ai-product-evaluation-ops",
+      "name": "AAS AI 产品与评估运营",
+      "group": "⭐ Specialized Product Plugins",
+      "emoji": "🧠",
+      "tagline": "The \"AAS AI Product & Evaluation Ops\" Plugin",
+      "audience": "定义、衡量并改进 AI 功能的产品经理、创始人与 AI 产品团队。",
+      "description": "定义 AI 功能的成功标准，审查指令信任边界，校准评审量规，并产出基于证据的错误报告。",
+      "skills": [
+        {
+          "id": "ai-wrapper-product",
+          "summary": "Shape AI wrapper products with clearer value."
+        },
+        {
+          "id": "agent-evaluation",
+          "summary": "Evaluate agent reliability and performance."
+        },
+        {
+          "id": "langfuse",
+          "summary": "Trace, evaluate, and monitor LLM apps."
+        },
+        {
+          "id": "llm-app-patterns",
+          "summary": "Use production LLM application patterns."
+        },
+        {
+          "id": "context-window-management",
+          "summary": "Manage long context effectively."
+        },
+        {
+          "id": "kpi-dashboard-design",
+          "summary": "Design dashboards for decision-making."
+        },
+        {
+          "id": "analytics-product",
+          "summary": "Model product analytics and product metrics."
+        },
+        {
+          "id": "product-manager",
+          "summary": "Apply product management judgment and planning."
+        },
+        {
+          "id": "ab-test-setup",
+          "summary": "Plan and validate experiments."
+        },
+        {
+          "id": "hugging-face-evaluation",
+          "summary": "Evaluate AI models and datasets with Hugging Face workflows."
+        },
+        {
+          "id": "advanced-evaluation",
+          "summary": "Design judge rubrics, position swaps and human-calibrated evaluation."
+        },
+        {
+          "id": "skill-security-audit",
+          "summary": "Inspect agent skill instructions and bundled files for unsafe authority or data flows."
+        },
+        {
+          "id": "agent-evaluation-reporting",
+          "summary": "Report observed agent results, limitations and reproduction evidence."
+        }
+      ],
+      "why": "Define AI feature success criteria, inspect instruction trust boundaries, calibrate judge rubrics and produce an evidence-based error report.",
+      "positioning": "Define, evaluate, instrument, and improve AI product features with metrics, tracing, experiments, and model evals.",
+      "recommendedFor": [
+        "AI PMs",
+        "Founders building AI features",
+        "LLM product teams"
+      ],
+      "notFor": [
+        "以 MCP 服务器或智能体实现为主要任务：请使用 AAS 智能体与 MCP 构建器",
+        "没有指明数据集、流程与实际运行的评估分数"
+      ],
+      "defaultPrompts": [
+        "审阅这个 AI 功能及其目标用户。定义成功与失败标准、代表性样例、评估量规以及错误调查流程。结论只用可获得的观察支撑，并区分“提议的评估”与“实际运行过的评估”。",
+        "使用这个插件检查这个 AI 功能在产品风险、上下文限制、评估覆盖与 KPI 方面的缺口。",
+        "使用这个插件为改进这个 LLM 工作流设计仪表盘与反馈回路。",
+        "用以下新增能力评审本项目：设计评审量规、位置交换与人工校准的评估；检查智能体技能指令与附带文件中不安全的权限或数据流；汇报观察到的智能体结果、限制与复现证据。只使用相关技能与现有技术栈。汇报已执行的检查与限制；在外部或生产操作前先准备草稿。"
+      ]
+    },
+    {
+      "id": "aas-data-engineering-platform",
+      "name": "AAS 数据工程平台",
+      "group": "🧩 Specialized Product Plugins - Next Wave",
+      "emoji": "🛠️",
+      "tagline": "The \"AAS Data Engineering Platform\" Plugin",
+      "audience": "构建流水线、数仓、转换、嵌入与 RAG 就绪数据基础的数据与 AI 平台团队。",
+      "description": "构建带数据契约与恢复规划的摄取与转换流水线，并按粒度与溯源校验数仓分析。",
+      "skills": [
+        {
+          "id": "data-engineer",
+          "summary": "Design and operate data pipelines."
+        },
+        {
+          "id": "airflow-dag-patterns",
+          "summary": "Build maintainable Airflow DAGs."
+        },
+        {
+          "id": "dbt-transformation-patterns",
+          "summary": "Build dbt transformation pipelines."
+        },
+        {
+          "id": "postgres-best-practices",
+          "summary": "Optimize Postgres schemas and queries."
+        },
+        {
+          "id": "database-architect",
+          "summary": "Design robust database structures."
+        },
+        {
+          "id": "vector-database-engineer",
+          "summary": "Design vector database systems."
+        },
+        {
+          "id": "embedding-strategies",
+          "summary": "Choose and operate embedding strategies."
+        },
+        {
+          "id": "rag-engineer",
+          "summary": "Build retrieval-augmented generation systems."
+        },
+        {
+          "id": "sql-pro",
+          "summary": "Query and model data with modern SQL."
+        },
+        {
+          "id": "data-quality-frameworks",
+          "summary": "Implement data contracts, validation, dbt tests, and quality monitoring."
+        },
+        {
+          "id": "warehouse",
+          "summary": "Review read-only warehouse analysis for grain, privacy and provenance."
+        }
+      ],
+      "why": "Build ingestion and transformation pipelines with data contracts and recovery planning, then validate warehouse analysis for grain and provenance.",
+      "positioning": "Build data platforms with pipelines, dbt, Postgres, vector databases, embeddings, RAG data, SQL, and transforms.",
+      "recommendedFor": [
+        "Data engineers",
+        "Analytics engineers",
+        "AI platform teams"
+      ],
+      "notFor": [
+        "以业务分析与仪表盘解读为主要任务：请使用 AAS 数据分析与商业智能",
+        "未经授权访问生产数据或变更流水线"
+      ],
+      "defaultPrompts": [
+        "检查这些数据源、目标模型与现有流水线。结合 schema 契约、数据质量检查、回填与故障恢复，准备所需的摄取或转换变更。只有检索需求确实需要时才引入嵌入或向量存储。",
+        "使用这个插件评审这条流水线的可靠性、转换质量、SQL 建模与 RAG 就绪度。",
+        "使用这个插件为这个产品数据集规划嵌入与向量数据库层。",
+        "用以下新增能力评审本项目：按粒度、隐私与溯源评审只读的数仓分析。只使用相关技能与现有技术栈。汇报已执行的检查与限制；在外部或生产操作前先准备草稿。"
+      ],
+      "aliases": [
+        "data-engineering",
+        "Data Engineering"
+      ]
+    },
+    {
+      "id": "aas-privacy-compliance-engineering",
+      "name": "AAS 隐私与合规工程",
+      "group": "🧩 Specialized Product Plugins - Next Wave",
+      "emoji": "🧾",
+      "tagline": "The \"AAS Privacy & Compliance Engineering\" Plugin",
+      "audience": "构建重视隐私与合规的 SaaS、AI、金融与云系统的团队。",
+      "description": "把数据流映射到控制措施、负责人与未决的合规决策，并为限定范围的隐私评审起草空白证据清单。",
+      "skills": [
+        {
+          "id": "privacy-by-design",
+          "summary": "Apply privacy-by-design principles."
+        },
+        {
+          "id": "gdpr-data-handling",
+          "summary": "Handle GDPR-sensitive data safely."
+        },
+        {
+          "id": "pci-compliance",
+          "summary": "Handle payment security and PCI expectations."
+        },
+        {
+          "id": "fsi-compliance-checker",
+          "summary": "Check financial-services compliance requirements."
+        },
+        {
+          "id": "cc-skill-security-review",
+          "summary": "Review features with a security checklist."
+        },
+        {
+          "id": "data-privacy-controls",
+          "summary": "Draft empty control registers with owners and unresolved policy decisions."
+        }
+      ],
+      "why": "Map data flows to controls, owners and unresolved policy decisions, and draft empty evidence registers for a scoped privacy review.",
+      "positioning": "Engineer privacy and compliance controls with GDPR, PCI, control checks, evidence gaps, and security review.",
+      "recommendedFor": [
+        "SaaS teams",
+        "AI app teams",
+        "Compliance-sensitive engineering teams"
+      ],
+      "notFor": [
+        "法律建议或正式合规认证",
+        "攻击性测试：请使用 AAS 安全工程师，且须获得明确授权"
+      ],
+      "defaultPrompts": [
+        "审阅提供的数据流、部署上下文与适用要求。把每项工程控制对应到实施证据与缺口，再提出数据最小化、保留与访问方面的调整。标明仍需法律或合格评估人员介入的位置；不得宣称已获认证。",
+        "使用这个插件梳理合规敏感的数据流，并在上线前确定所需的工程调整。",
+        "使用这个插件检查这个实现是否满足预期的隐私与合规控制。",
+        "用以下新增能力评审本项目：起草带负责人与未决合规决策的空白控制清单。只使用相关技能与现有技术栈。汇报已执行的检查与限制；在外部或生产操作前先准备草稿。"
+      ]
+    },
+    {
+      "id": "aas-localization-international-growth",
+      "name": "AAS 本地化与国际化增长",
+      "group": "🧩 Specialized Product Plugins - Next Wave",
+      "emoji": "🌍",
+      "tagline": "The \"AAS Localization & International Growth\" Plugin",
+      "audience": "让站点与产品跨语言、跨市场扩张的增长、内容与产品团队。",
+      "description": "准备多语言界面与润色后的内容，刷新经验证的市场表述，并检查语言、路由与国际化 SEO。",
+      "skills": [
+        {
+          "id": "i18n-localization",
+          "summary": "Internationalize and localize product interfaces."
+        },
+        {
+          "id": "seo-hreflang",
+          "summary": "Implement hreflang and international SEO signals."
+        },
+        {
+          "id": "seo-fundamentals",
+          "summary": "Apply durable SEO principles."
+        },
+        {
+          "id": "seo-content-planner",
+          "summary": "Plan SEO content clusters and calendars."
+        },
+        {
+          "id": "seo-content-writer",
+          "summary": "Write search-aware content drafts."
+        },
+        {
+          "id": "schema-markup",
+          "summary": "Add structured data for search visibility."
+        },
+        {
+          "id": "content-creator",
+          "summary": "Create SEO-aware marketing content."
+        },
+        {
+          "id": "copywriting",
+          "summary": "Write conversion-focused copy."
+        },
+        {
+          "id": "analytics-tracking",
+          "summary": "Set up reliable product analytics."
+        },
+        {
+          "id": "apify-market-research",
+          "summary": "Research markets and competitors with Apify workflows."
+        },
+        {
+          "id": "copy-editing",
+          "summary": "Edit supplied content for clarity, consistency and supported claims."
+        },
+        {
+          "id": "seo-content-refresher",
+          "summary": "Refresh verified locale-specific claims without inventing freshness signals."
+        }
+      ],
+      "why": "Prepare locale-aware interfaces and edited content, refresh verified market claims, and check language, routing and international SEO.",
+      "positioning": "Grow internationally with i18n, hreflang, multilingual SEO, content, copy, schema, analytics, and market research.",
+      "recommendedFor": [
+        "Growth teams",
+        "International SEO teams",
+        "Product teams localizing UI"
+      ],
+      "notFor": [
+        "具法律效力的认证翻译",
+        "无本地化需求的一般获客规划：请使用 AAS 营销、SEO 与增长"
+      ],
+      "defaultPrompts": [
+        "审阅提供的目标市场、源内容与多语言实现。准备相应的翻译结构、区域路由、hreflang 与内容调整；检查语言一致性与技术链接。标出需要母语审校的文化或语言判断，以及需要单独配置的调研工具。",
+        "使用这个插件审计这个站点在 i18n、本地化内容、结构化数据、埋点与市场调研方面的缺口。",
+        "使用这个插件制定面向特定市场的内容计划，覆盖文案、SEO 与效果度量。",
+        "用以下新增能力评审本项目：编辑现有内容，确保清晰、一致且有依据；在不虚构新鲜度信号的前提下刷新经验证的区域性表述。只使用相关技能与现有技术栈。汇报已执行的检查与限制；在外部或生产操作前先准备草稿。"
+      ]
+    },
+    {
+      "id": "design-how",
+      "name": "Design.how",
+      "group": "🎨 Design",
+      "emoji": "🎨",
+      "tagline": "Design-system workflows and creative tools",
+      "audience": "适合构建 UI 体系、字体、产品视频与原创标志的团队。",
+      "description": "九个 design.how 技能，附脚本、操作手册、参考资料与 Remotion 起步模板。",
+      "skills": [
+        {
+          "id": "design-how-build-design-system",
+          "summary": "Extract semantic tokens and reusable components from an existing app, check behavior and visual parity, and validate one pilot flow."
+        },
+        {
+          "id": "design-how-component-docs",
+          "summary": "Write one component entry from implementation, stories and real call sites, including states, behavior and usage constraints."
+        },
+        {
+          "id": "design-how-design-system-boss",
+          "summary": "Route a whole-app UI consistency request to a design-system build or adoption audit, then verify a representative flow."
+        },
+        {
+          "id": "design-how-make-font",
+          "summary": "Fit a modifiable open typeface to aggregate reference measurements, then verify glyph coverage, spacing and web distribution."
+        },
+        {
+          "id": "design-how-make-logo",
+          "summary": "Develop original mark and wordmark directions from a brief, compare legibility and similarity, and prepare a reviewed asset package."
+        },
+        {
+          "id": "design-how-make-motion",
+          "summary": "Turn an approved product story into a short motion video with a timing sheet, review cuts and measured export checks."
+        },
+        {
+          "id": "design-how-migrate-design-system",
+          "summary": "Audit or replace legacy UI with an existing design system in bounded waves while preserving route behavior and rendering."
+        },
+        {
+          "id": "design-how-token-mapping",
+          "summary": "Produce a read-only mapping from hardcoded styling to semantic design tokens with exact, near, ambiguous and missing matches."
+        },
+        {
+          "id": "design-how-ui-review",
+          "summary": "Review a rendered screen or flow and rank reproducible usability, accessibility and responsive defects with evidence."
+        }
+      ],
+      "notFor": [
+        "项目与这些工具不匹配时，请改用其他技能包。"
+      ],
+      "defaultPrompts": [
+        "使用相关的 Design.how 技能及其本地资源。在项目工作区中执行检查，并汇报观察到的结果。"
+      ]
+    },
+    {
+      "id": "sybil-solutions",
+      "name": "Sybil Solutions",
+      "group": "🛠️ Development",
+      "emoji": "🛠️",
+      "tagline": "Local inference, T3 Code, Effect and vgpu",
+      "audience": "适合对本地模型做基准测试，或在兼容的 T3 Code、Effect 与 WebGPU 项目中工作的开发者。",
+      "description": "整理自 Sybil Solutions 公开仓库的十八个工作流，附其安装的工具与参考资料。",
+      "skills": [
+        {
+          "id": "effect-smol-ai-docs",
+          "summary": "Update Effect AI documentation sources and verify generated LLMS.md, examples and coverage."
+        },
+        {
+          "id": "effect-smol-bundle-analysis",
+          "summary": "Compare Effect bundle fixtures across revisions and identify verified changes in bytes and composition."
+        },
+        {
+          "id": "effect-smol-changesets",
+          "summary": "Audit Effect package changes for consumer-visible impacts and record the appropriate changeset and migration notes."
+        },
+        {
+          "id": "effect-smol-ci-maintenance",
+          "summary": "Review or update Effect GitHub Actions with a job-by-job trigger, revision, permission and artifact trust inventory."
+        },
+        {
+          "id": "effect-smol-dependency-maintenance",
+          "summary": "Synchronize Effect workspace dependency changes across manifests, lockfile and the affected validation matrix."
+        },
+        {
+          "id": "effect-smol-effect-development",
+          "summary": "Implement or review Effect integrations using targeted repository API guidance and version-matched runtime or type checks."
+        },
+        {
+          "id": "effect-smol-jsdocs",
+          "summary": "Write or review Effect public JSDoc against declaration, implementation, call-site and doctest evidence."
+        },
+        {
+          "id": "effect-smol-migration-guidance",
+          "summary": "Keep Effect v3-to-v4 migration annotations and generated guidance aligned with verified public API replacements."
+        },
+        {
+          "id": "effect-smol-package-development",
+          "summary": "Create or move an Effect workspace package while checking registration, exports, generated barrels and packed contents."
+        },
+        {
+          "id": "effect-smol-performance-analysis",
+          "summary": "Compare Effect runtime performance or TypeScript checker cost with matched fixtures and repeatable measurements."
+        },
+        {
+          "id": "effect-smol-test-development",
+          "summary": "Add focused Vitest and Tstyche coverage for Effect runtime behavior and public type inference."
+        },
+        {
+          "id": "effect-smol-vendored-assets",
+          "summary": "Refresh Effect vendored assets with pinned sources, retained notices, deterministic generation and verified consumer impact."
+        },
+        {
+          "id": "sybil-glm53-offload-setup",
+          "summary": "Select, verify and benchmark a GLM-5.3-Flash EXL3 offload mode on a single supported Linux NVIDIA host."
+        },
+        {
+          "id": "sybil-inference-optimisation",
+          "summary": "Benchmark and tune local LLM serving against a measured ceiling with controlled comparisons, resource limits and quality gates."
+        },
+        {
+          "id": "sybil-local-studio-contribution-triage",
+          "summary": "Evaluate PR eligibility from pinned T3 Code policy and immutable submission evidence before any authorised moderation."
+        },
+        {
+          "id": "sybil-local-studio-test-t3-app",
+          "summary": "Verify a T3 Code web or desktop flow through its Browser panel against isolated checkout state."
+        },
+        {
+          "id": "sybil-local-studio-test-t3-mobile",
+          "summary": "Verify the native T3 Code client through its Device panel, an isolated backend and the returned target-specific controls."
+        },
+        {
+          "id": "vercel-vgpu",
+          "summary": "Build and profile WGSL shaders and WebGPU passes using the installed vgpu package and version-matched documentation."
+        }
+      ],
+      "notFor": [
+        "项目与这些工具不匹配时，请改用其他技能包。"
+      ],
+      "defaultPrompts": [
+        "使用相关的 Sybil Solutions 技能及其本地资源。在项目工作区中执行检查，并汇报观察到的结果。"
+      ]
+    }
+  ],
+  "migrations": [
+    {
+      "from": "security-engineer",
+      "name": "Security Engineer",
+      "to": "aas-security-engineer",
+      "preservedSkills": [
+        "ethical-hacking-methodology",
+        "threat-modeling-expert",
+        "top-web-vulnerabilities",
+        "burp-suite-testing",
+        "cloud-penetration-testing",
+        "linux-privilege-escalation",
+        "vulnerability-scanner",
+        "security-auditor"
+      ]
+    },
+    {
+      "from": "security-developer",
+      "name": "Security Developer",
+      "to": "aas-secure-app-builder",
+      "preservedSkills": [
+        "api-security-best-practices",
+        "auth-implementation-patterns",
+        "backend-security-coder",
+        "frontend-security-coder",
+        "dependency-management-deps-audit",
+        "cc-skill-security-review",
+        "pci-compliance"
+      ]
+    },
+    {
+      "from": "web-wizard",
+      "name": "Web Wizard",
+      "to": "web-app",
+      "preservedSkills": [
+        "frontend-design",
+        "tailwind-patterns",
+        "react-patterns",
+        "react-best-practices",
+        "nextjs-best-practices",
+        "form-cro",
+        "accessibility-compliance-accessibility-audit",
+        "seo-audit"
+      ]
+    },
+    {
+      "from": "web-designer",
+      "name": "Web Designer",
+      "to": "design-studio",
+      "preservedSkills": [
+        "ui-ux-pro-max",
+        "frontend-design",
+        "mobile-design",
+        "accessibility-compliance-accessibility-audit",
+        "canvas-design",
+        "3d-web-experience",
+        "scroll-experience"
+      ]
+    },
+    {
+      "from": "agent-architect",
+      "name": "Agent Architect",
+      "to": "aas-agent-mcp-builder",
+      "preservedSkills": [
+        "prompt-engineering",
+        "ai-agents-architect",
+        "mcp-builder",
+        "langgraph",
+        "rag-engineer",
+        "agent-memory-systems",
+        "agent-evaluation"
+      ]
+    },
+    {
+      "from": "llm-application-developer",
+      "name": "LLM Application Developer",
+      "to": "aas-agent-mcp-builder",
+      "preservedSkills": [
+        "llm-app-patterns",
+        "rag-implementation",
+        "prompt-caching",
+        "context-window-management",
+        "langfuse",
+        "llm-evaluation"
+      ]
+    },
+    {
+      "from": "python-pro",
+      "name": "Python Pro",
+      "to": "aas-python-api-builder",
+      "preservedSkills": [
+        "python-pro",
+        "python-patterns",
+        "fastapi-pro",
+        "fastapi-templates",
+        "django-pro",
+        "python-testing-patterns",
+        "async-python-patterns"
+      ]
+    },
+    {
+      "from": "startup-founder",
+      "name": "Startup Founder",
+      "to": "aas-saas-launch-revenue",
+      "preservedSkills": [
+        "product-manager-toolkit",
+        "competitive-landscape",
+        "pricing-strategy",
+        "competitor-alternatives",
+        "launch-strategy",
+        "copywriting",
+        "stripe-integration"
+      ]
+    },
+    {
+      "from": "marketing-growth",
+      "name": "Marketing & Growth",
+      "to": "aas-marketing-seo-growth",
+      "preservedSkills": [
+        "content-strategy",
+        "content-creator",
+        "seo-audit",
+        "programmatic-seo",
+        "analytics-tracking",
+        "ab-test-setup",
+        "email-sequence"
+      ]
+    },
+    {
+      "from": "devops-cloud",
+      "name": "DevOps & Cloud",
+      "to": "aas-devops-cloud",
+      "preservedSkills": [
+        "environment-setup-guide",
+        "bash-linux",
+        "docker-expert",
+        "terraform-specialist",
+        "kubernetes-architect",
+        "aws-serverless",
+        "ci-cd-and-automation",
+        "deployment-procedures"
+      ]
+    },
+    {
+      "from": "observability-monitoring",
+      "name": "Observability & Monitoring",
+      "to": "aas-observability-ir",
+      "preservedSkills": [
+        "observability-engineer",
+        "distributed-tracing",
+        "slo-implementation",
+        "incident-responder",
+        "postmortem-writing",
+        "performance-engineer"
+      ]
+    },
+    {
+      "from": "data-analytics",
+      "name": "Data & Analytics",
+      "to": "aas-data-analytics",
+      "preservedSkills": [
+        "analytics-tracking",
+        "data-quality-frameworks",
+        "sql-pro",
+        "postgres-best-practices",
+        "ab-test-setup",
+        "database-architect",
+        "data-storytelling"
+      ]
+    },
+    {
+      "from": "data-engineering",
+      "name": "Data Engineering",
+      "to": "aas-data-engineering-platform",
+      "preservedSkills": [
+        "data-engineer",
+        "airflow-dag-patterns",
+        "dbt-transformation-patterns",
+        "data-quality-frameworks",
+        "vector-database-engineer"
+      ]
+    },
+    {
+      "from": "qa-testing",
+      "name": "QA & Testing",
+      "to": "aas-qa-test-automation",
+      "preservedSkills": [
+        "test-driven-development",
+        "e2e-testing-patterns",
+        "browser-automation",
+        "test-fixing",
+        "systematic-debugging",
+        "code-review-checklist",
+        "ci-cd-and-automation"
+      ]
+    },
+    {
+      "from": "mobile-developer",
+      "name": "Mobile Developer",
+      "to": "aas-mobile-app-builder",
+      "preservedSkills": [
+        "mobile-developer",
+        "react-native-architecture",
+        "flutter-expert",
+        "ios-developer",
+        "app-store-optimization"
+      ]
+    },
+    {
+      "from": "automation-builder",
+      "name": "Automation Builder",
+      "to": "aas-automation-builder",
+      "preservedSkills": [
+        "workflow-automation",
+        "mcp-builder",
+        "browser-automation",
+        "make-automation",
+        "airtable-automation",
+        "notion-automation",
+        "slack-automation",
+        "googlesheets-automation"
+      ]
+    },
+    {
+      "from": "documents-presentations",
+      "name": "Documents & Presentations",
+      "to": "aas-documents-presentations",
+      "preservedSkills": [
+        "office-productivity",
+        "google-docs-automation",
+        "google-slides-automation",
+        "google-sheets-automation"
+      ]
+    },
+    {
+      "from": "seo-specialist",
+      "name": "SEO Specialist",
+      "to": "aas-marketing-seo-growth",
+      "preservedSkills": [
+        "seo-fundamentals",
+        "seo-content-planner",
+        "seo-content-writer",
+        "seo-structure-architect",
+        "seo-cannibalization-detector",
+        "seo-content-auditor",
+        "schema-markup"
+      ]
+    },
+    {
+      "from": "expo-react-native",
+      "name": "Expo & React Native",
+      "to": "aas-mobile-app-builder",
+      "preservedSkills": [
+        "react-native-architecture",
+        "expo-api-routes",
+        "expo-dev-client",
+        "expo-tailwind-setup",
+        "expo-cicd-workflows",
+        "expo-deployment",
+        "app-store-optimization"
+      ]
+    },
+    {
+      "from": "creative-director",
+      "name": "Creative Director",
+      "to": "design-studio",
+      "preservedSkills": [
+        "canvas-design",
+        "frontend-design",
+        "content-creator",
+        "copy-editing",
+        "algorithmic-art",
+        "interactive-portfolio"
+      ]
+    },
+    {
+      "from": "business-analyst",
+      "name": "Business Analyst",
+      "to": "aas-data-analytics",
+      "preservedSkills": [
+        "business-analyst",
+        "startup-metrics-framework",
+        "startup-financial-modeling",
+        "market-sizing-analysis",
+        "kpi-dashboard-design"
+      ]
+    },
+    {
+      "from": "ddd-evented-architecture",
+      "name": "DDD & Evented Architecture",
+      "to": "architecture-design",
+      "preservedSkills": [
+        "domain-driven-design",
+        "ddd-strategic-design",
+        "ddd-context-mapping",
+        "ddd-tactical-patterns",
+        "cqrs-implementation",
+        "event-store-design",
+        "saga-orchestration",
+        "projection-patterns"
+      ]
+    },
+    {
+      "from": "integration-apis",
+      "name": "Integration & APIs",
+      "to": "commerce-payments",
+      "preservedSkills": [
+        "api-integration",
+        "stripe-integration",
+        "twilio-communications",
+        "hubspot-integration",
+        "plaid-fintech",
+        "algolia-search"
+      ]
+    },
+    {
+      "from": "full-stack-developer",
+      "name": "Full-Stack Developer",
+      "to": "aas-api-platform-builder",
+      "preservedSkills": [
+        "senior-fullstack",
+        "frontend-developer",
+        "backend-dev-guidelines",
+        "api-patterns",
+        "database-design",
+        "auth-implementation-patterns",
+        "stripe-integration",
+        "e2e-testing-patterns"
+      ]
+    },
+    {
+      "from": "revops-crm-automation",
+      "name": "RevOps & CRM Automation",
+      "to": "aas-automation-builder",
+      "preservedSkills": [
+        "hubspot-automation",
+        "sendgrid-automation",
+        "zendesk-automation",
+        "google-calendar-automation",
+        "outlook-calendar-automation",
+        "stripe-automation",
+        "shopify-automation"
+      ]
+    },
+    {
+      "from": "apple-platform-design",
+      "name": "Apple Platform Design",
+      "to": "aas-mobile-app-builder",
+      "preservedSkills": [
+        "hig-foundations",
+        "hig-patterns",
+        "hig-components-layout",
+        "hig-inputs",
+        "hig-components-system",
+        "hig-platforms"
+      ]
+    },
+    {
+      "from": "azure-ai-cloud",
+      "name": "Azure AI & Cloud",
+      "to": "aas-devops-cloud",
+      "preservedSkills": [
+        "azd-deployment",
+        "azure-functions",
+        "azure-ai-openai-dotnet",
+        "azure-search-documents-py",
+        "azure-identity-py",
+        "azure-monitor-opentelemetry-ts"
+      ]
+    },
+    {
+      "from": "typescript-javascript",
+      "name": "TypeScript & JavaScript",
+      "to": "web-app",
+      "preservedSkills": [
+        "typescript-expert",
+        "javascript-pro",
+        "react-best-practices",
+        "nodejs-best-practices",
+        "nextjs-app-router-patterns"
+      ]
+    },
+    {
+      "from": "aas-web-app-builder",
+      "name": "AAS Web App Builder",
+      "to": "web-app",
+      "preservedSkills": [
+        "frontend-developer",
+        "frontend-design",
+        "react-best-practices",
+        "nextjs-app-router-patterns",
+        "browser-automation",
+        "tailwind-patterns",
+        "shadcn",
+        "form-cro",
+        "seo-audit",
+        "ui-a11y",
+        "build-ui",
+        "ui-states",
+        "frontend-api-integration-patterns",
+        "react-patterns",
+        "nextjs-best-practices",
+        "accessibility-compliance-accessibility-audit",
+        "typescript-expert",
+        "javascript-pro",
+        "nodejs-best-practices"
+      ]
+    },
+    {
+      "from": "aas-product-design-studio",
+      "name": "AAS Product Design Studio",
+      "to": "design-studio",
+      "preservedSkills": [
+        "ui-ux-pro-max",
+        "high-end-visual-design",
+        "frontend-design",
+        "mobile-design",
+        "3d-web-experience",
+        "canvas-design",
+        "scroll-experience",
+        "interactive-portfolio",
+        "ui-a11y",
+        "ui-review",
+        "write-design-md",
+        "ui-from-screenshot",
+        "ui-states",
+        "accessibility-compliance-accessibility-audit",
+        "content-creator",
+        "copy-editing",
+        "algorithmic-art"
+      ]
+    }
+  ]
+}

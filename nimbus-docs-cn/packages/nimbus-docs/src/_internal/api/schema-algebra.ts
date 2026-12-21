@@ -4,7 +4,7 @@
  */
 
 import type { Constraints } from "./model.js";
-import type { OpenApiSchema, OpenApiMediaType } from "./openapi-types.js";
+import type { OpenApiMediaType, OpenApiParameter, OpenApiSchema } from "./openapi-types.js";
 
 /**
  * Coerce a spec-supplied scalar to a display string (numbers/booleans
@@ -33,6 +33,7 @@ export function foldAllOf(schema: OpenApiSchema): OpenApiSchema {
   const properties: Record<string, OpenApiSchema> = {};
   const required = new Set<string>();
   const seen = new Set<OpenApiSchema>();
+  let deprecated = false;
   const apply = (s: OpenApiSchema): void => {
     if (seen.has(s)) return;
     seen.add(s);
@@ -40,12 +41,20 @@ export function foldAllOf(schema: OpenApiSchema): OpenApiSchema {
     Object.assign(merged, s);
     Object.assign(properties, s.properties);
     for (const r of s.required ?? []) required.add(r);
+    if (s.deprecated === true) deprecated = true;
   };
   apply(schema);
   delete merged.allOf;
   if (Object.keys(properties).length > 0) merged.properties = properties;
   if (required.size > 0) merged.required = [...required];
+  if (deprecated) merged.deprecated = true;
   return merged;
+}
+
+export function parameterDeprecated(param: OpenApiParameter): boolean | undefined {
+  if (param.deprecated !== undefined) return param.deprecated;
+  const schema = param.content ? Object.values(param.content)[0]?.schema : param.schema;
+  return schema && foldAllOf(schema).deprecated === true ? true : undefined;
 }
 
 /** An array schema's folded item schema, or undefined for a non-array. */
@@ -73,6 +82,13 @@ export function collectObjectShape(schema: OpenApiSchema): {
   };
   visit(schema);
   return { properties, required };
+}
+
+/** A schema's `oneOf`/`anyOf` branches after folding `allOf`, when it has any. */
+export function branchesOf(schema: OpenApiSchema): OpenApiSchema[] | undefined {
+  const folded = foldAllOf(schema);
+  const branches = folded.oneOf ?? folded.anyOf;
+  return Array.isArray(branches) && branches.length > 0 ? branches : undefined;
 }
 
 export function hasProperties(schema: OpenApiSchema): boolean {

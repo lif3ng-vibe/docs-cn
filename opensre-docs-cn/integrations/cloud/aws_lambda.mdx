@@ -1,0 +1,98 @@
+---
+title: "AWS Lambda"
+description: "连接 AWS Lambda，让 OpenSRE 能够检查函数配置、调用日志与运行时错误。"
+---
+
+## 概述
+
+OpenSRE 与 AWS Lambda 集成，用于检查函数配置、从 CloudWatch 获取最近的调用日志，并在事件响应过程中排查运行时故障。所有操作均为只读。
+
+## 前提条件
+
+- 一个拥有 AWS Lambda 函数的 AWS 账户
+- 运行环境已配置 AWS 凭据（参见 [AWS](/integrations/cloud/aws)）
+- 拥有访问 Lambda 与 CloudWatch Logs 的权限
+
+## 配置
+
+Lambda 没有独立的配置入口，请配置 [AWS 集成](/integrations/cloud/aws)：
+
+```bash
+opensre integrations setup aws
+```
+
+### 环境变量
+
+在 `.env` 中添加以下内容（Lambda 工具使用的环境凭据链）：
+
+```bash
+AWS_ACCESS_KEY_ID=your-access-key
+AWS_SECRET_ACCESS_KEY=your-secret-key
+AWS_REGION=us-east-1
+AWS_SESSION_TOKEN=your-session-token    # optional
+```
+
+| 变量 | 是否必填 | 说明 |
+| --- | --- | --- |
+| `AWS_ACCESS_KEY_ID` | 是\* | AWS 访问密钥 ID |
+| `AWS_SECRET_ACCESS_KEY` | 是\* | AWS 秘密访问密钥 |
+| `AWS_REGION` | 否 | AWS 区域（默认 `us-east-1`） |
+| `AWS_SESSION_TOKEN` | 否 | 使用临时凭据时的会话 token |
+
+\*也可以改用实例/任务角色或共享配置文件代替静态密钥。没有 Lambda 专属的环境变量。
+
+## 凭据
+
+Lambda 工具通过环境中的 boto3 凭据链构建客户端。发起 API 调用时它们**不会**代入 `AWS_ROLE_ARN`——设置该变量后，它只被 `opensre integrations verify aws` 使用。
+
+为运行身份授予以下权限：
+
+- 调用 Lambda 只读 API（`lambda:List*`、`lambda:Get*`，以及你的账户会用到的相关 describe/get 操作）
+- 读取 CloudWatch Logs（`logs:FilterLogEvents`、`logs:GetLogEvents`）以获取调用历史
+
+如果该身份已经在使用 AWS 托管的 `ReadOnlyAccess` 策略，以上两条都已覆盖。另可参见 [AWS](/integrations/cloud/aws) 页面上的最小权限示例。
+
+## 工具
+
+| 工具 | 作用 |
+| --- | --- |
+| `get_lambda_configuration` | 检查运行时（runtime）、handler、超时时间、内存、IAM 角色、环境变量以及已部署版本 |
+| `inspect_lambda_function` | 获取部署包元数据，并在可用时检查函数内容 |
+| `get_lambda_invocation_logs` | 从 CloudWatch Logs 获取最近的调用日志 |
+| `get_lambda_errors` | 排查最近的运行时故障与执行错误 |
+
+### 注意事项
+
+Lambda 调用历史是从 **CloudWatch Logs** 获取的。请确保所配置的 AWS 凭据同时拥有访问 **AWS Lambda** 和 **CloudWatch Logs** 的权限，否则即使 Lambda 访问成功，日志获取也可能失败。
+
+## 验证
+
+```bash
+opensre integrations verify aws
+```
+
+没有独立的 `aws_lambda` 验证目标。AWS 验证通过即确认 OpenSRE 所用的账户凭据；之后 Lambda 工具在调用时使用环境凭据链。
+
+预期输出（示例）：
+
+```text
+Service: aws
+Status: passed
+Detail: Connected to AWS STS via static-creds in us-east-1; caller identity account=123456789012 arn=arn:aws:iam::123456789012:user/opensre.
+```
+
+## 故障排查
+
+| 症状 | 解决方法 |
+| --- | --- |
+| **验证通过后 Lambda 工具失败** | 验证会代入 `AWS_ROLE_ARN`（若设置）；Lambda 工具走的是环境凭据链——请把 Lambda 与 Logs 权限附加到该身份上 |
+| **配置能读取但日志/错误为空** | 授予 CloudWatch Logs 读取权限（`logs:FilterLogEvents`、`logs:GetLogEvents`） |
+| **区域不对** | 将 `AWS_REGION` 设为函数部署所在的区域 |
+| **AccessDenied on Lambda APIs** | 为环境身份附加 `lambda:Get*` / `lambda:List*`（或更宽的只读权限） |
+
+## 安全
+
+- 所有 Lambda 工具均为只读。
+- 优先使用 IAM 角色，而非长期静态密钥。
+- 将权限限定在你希望 OpenSRE 检查的函数与日志组范围内。
+- 凭据存放在 `.env` 或你的密钥管理器中——不要提交到源码版本控制。

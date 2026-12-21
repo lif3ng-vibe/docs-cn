@@ -96,6 +96,8 @@ networks:
     name: existing-shared-network
 ```
 
+每个组件只加入它自己声明的网络，外加 Service 网络。在本例中，只有 `api` 加入 `existing-shared-network`。
+
 <Callout type="warning" title="外部网络属于进阶的 Compose 责任">
 
 Coolify 不会创建或管理以这种方式声明的外部网络。该网络必须存在于所选服务器上，删除或重命名它会断开连接。声明外部 Compose 网络也不会改变仪表盘中 Service 的预定义目标。

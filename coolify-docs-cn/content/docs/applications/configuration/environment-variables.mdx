@@ -11,7 +11,7 @@ description: 为构建阶段、运行容器和预览部署配置应用取值。
 
 <Callout type="info" title="预览部署有独立的取值">
 
-生产变量和预览变量显示在各自独立的分组中。应当不同的取值（例如预览数据库或回调 URL）请放在预览分组里。
+生产变量和预览变量显示在各自独立的分组中。应当不同的取值（例如预览数据库或回调 URL）请放在预览分组里。删除预览取值之前，请先阅读[运行时回退规则](/applications/deployments/preview-deployments#将预览变量与生产环境隔离)。
 
 </Callout>
 
@@ -29,13 +29,53 @@ LOG_LEVEL=info
 API_URL=https://api.example.com
 ```
 
-以 `#` 开头的行会被忽略。保存 Developer view 时，Coolify 会按其内容创建、更新和删除条目。
+以 `#` 开头的行会被忽略，`# coolify:` 行除外。保存 Developer view 时，Coolify 会按其内容创建、更新和删除条目，并把变量的顺序设置为行的顺序。
+
+与 `.env` 文件一样，Developer view 会去掉未加引号的取值前后的空格。要保留空格，请给取值加上引号，例如 `GREETING=" hello "`。
 
 已锁定的机密和多行取值无法在 Developer view 中编辑，请在 Normal view 中修改这些条目。
 
+应用为 Docker Compose 时，取值为空且 Compose 文件中有默认值的变量，会在其上方得到一行 `# Compose default: <value>`。取值为空期间，部署会使用该默认值。保存时 Coolify 会忽略这一行。
+
+### 在开发者视图中设置标志
+
+要设置变量的标志，请在变量行的正上方放一行 `# coolify:`：
+
+```dotenv
+# coolify: literal buildtime=false
+DATABASE_URL=postgres://db:5432/app
+```
+
+| 标志 | 默认值 | 含义 |
+| :--- | :--- | :--- |
+| `literal` | `false` | 把 `$` 引用按文本保留。 |
+| `buildtime` | `true` | 让变量在构建期间可用。 |
+| `runtime` | `true` | 让变量在运行中的容器内可用。 |
+
+- 只写标志名即设为 `true`，也可以写 `=true` 或 `=false`。
+- Developer view 只为标志不是默认值的变量显示 `# coolify:` 行。
+- 变量没有 `# coolify:` 行时，保存不会更改其标志。没有这一行的新变量取默认值。
+- `# coolify:` 行必须紧位于变量行上方。两者之间出现空白行、另一条注释或第二条 `# coolify:` 行都会让保存报错中止。未知标志或 `true`、`false` 以外的取值同样会让保存中止。保存中止时不会做任何改动。
+- 对已锁定或多行变量，其上方的 `# coolify:` 行不生效。
+
+## 日志中的环境值
+
+Owner 或 Admin 可以在资源的 **Environment Variables**（环境变量）页修改 **Environment values in logs**（日志中的环境值）。应用、服务和独立数据库都有这一设置。
+
+| 选项 | 效果 |
+| :--- | :--- |
+| **Hide all values**（隐藏所有值） | 默认。把该资源的环境值纳入日志脱敏。 |
+| **Hide locked values only**（仅隐藏锁定值） | 允许普通环境值出现在日志中，同时继续对已锁定值和可识别的机密格式脱敏。 |
+
+该设置适用于部署日志、计划任务输出、复制或下载的日志，以及通过 API 和 MCP 返回的日志。它不会改变实时日志流，也不会清理应用自身存储的日志或外部日志转发。
+
+脱敏是尽力而为。普通未锁定值的精确匹配要求最少 8 字节；较短或经过变换的取值可能仍然可见。已锁定值和已解析的远程机密采用更严格的匹配，但机密提供方查询失败可能导致其解析值未被脱敏。请避免在工作负载自身把机密写入日志。
+
+通过应用、数据库或服务的 API，把 `redact_all_env_values_in_logs` 设为 `true` 表示所有取值，设为 `false` 表示仅锁定值。修改该字段需要团队管理员权限。
+
 ## 构建与运行时作用域
 
-**Build time**（构建时机）和 **Runtime**（运行时）是两个独立的下拉框。新变量默认为 **Available during build**（构建期间可用）和 **Available in the container**（容器内可用）。
+**Build time**（构建时机）和 **Runtime**（运行时）是两个独立的下拉框。新变量默认为 **Available during build (a change needs a rebuild)**（构建期间可用，变更需要重新构建）和 **Available in the container**（容器内可用）。
 
 | 设置 | 镜像构建 | 运行容器 |
 | :--- | :---: | :---: |
@@ -47,7 +87,7 @@ API_URL=https://api.example.com
 
 <Callout type="warning" title="构建参数可能仍然可见">
 
-传统的 Docker 构建参数可能出现在镜像元数据中。构建服务器支持 Docker BuildKit 时，敏感的构建期取值请把 **Build secrets**（构建机密）设为 **Docker BuildKit secrets**。BuildKit 不可用时，Coolify 会回退为构建参数。
+传统的 Docker 构建参数可能出现在镜像元数据中。构建服务器支持 Docker BuildKit 时，敏感的构建期取值请把 **Build secrets**（构建机密）设为 **Docker BuildKit secrets**。BuildKit 不可用时，Coolify 会回退为构建参数。BuildKit 挂载是临时的，但构建命令仍可能把机密打印出来，或把它写入镜像文件或构建产物。例如，Next.js 可能把静态引用的 `NEXT_PUBLIC_*` 取值嵌入浏览器 JavaScript。
 
 </Callout>
 
@@ -61,7 +101,7 @@ API_URL=https://api.example.com
    //registry.npmjs.org/:_authToken=${NPM_TOKEN}
    ```
 
-2. 添加 `NPM_TOKEN`，把 **Build time** 设为 **Available during build**（构建期间可用）（该令牌只在 `npm install` 期间需要），并把它的值设为你的仓库令牌。
+2. 添加 `NPM_TOKEN`，把 **Build time** 设为 **Available during build**（构建期间可用）（该令牌只在 `npm install` 期间需要），把 **Runtime** 设为 **Not available in the container**（容器内不可用），并把它的值设为你的仓库令牌。
 
 3. 部署应用。构建过程会读取 `NPM_TOKEN` 并向仓库认证。
 
@@ -70,6 +110,22 @@ API_URL=https://api.example.com
 取值包含换行（例如私钥、证书或配置文件）时，把 **Value type**（值类型）设为 **Multiline**（多行）。
 
 `$` 等字符必须保持原样时，把 **Interpolation**（插值）设为 **Literal (keep $ characters as-is)**（字面量，$ 字符保持原样）。不这样做的话，Coolify 可能会展开取值中包含的引用。多行取值本身就按字面量处理。
+
+取值超过一行时，Coolify 会完全按你的输入保存它（在 UI 和 API 中都是如此），包括末尾的换行。单行取值时，Coolify 只去掉其前后的换行，并保留前导和尾随的空格与制表符。取值以空格开头或结尾时，**Value**（值）字段会显示警告。
+
+保存时，Coolify 会拒绝包含 NUL 字符的取值，因为容器无法以它启动。
+
+<Callout type="info" title="重新保存旧的多行取值">
+
+v4.7.0 之前，Coolify 会去掉多行取值末尾的换行。某些工具会拒绝这样的取值，例如 OpenSSH 以 `error in libcrypto` 拒绝私钥。请重新输入该取值并保存，以恢复末尾换行。
+
+</Callout>
+
+## 锁定变量
+
+选择变量上的 **Lock**（锁定），然后确认，即可隐藏其取值。锁定变量之后，任何人都无法在 UI 或 API 中查看或复制其取值。
+
+锁定是永久的。你无法在 UI、API 或 MCP 中解锁变量。要更改已锁定的取值，请在 **Value**（值）中输入新值并选择 **Update variable**（更新变量）。把 **Value** 留空则保持当前取值。
 
 ## 共享变量
 
@@ -130,6 +186,19 @@ URL、用户名、密码和随机字符串等生成的堆栈值，请阅读 [Doc
 保存变量后，重新部署或重启应用，让 Coolify 重建运行时环境。
 
 构建期取值有变化时使用一次新的部署；只有运行时取值变化时使用 **Restart**（重启）。基于源码的方式在符合条件时复用现有镜像；Docker Image 则重新拉取已保存的镜像引用。
+
+构建期可用的变量发生变化时需要一次新的构建，因为变量可能改变镜像。**Changes pending**（待生效变更）弹出框会标记这类变更，**Restart**（重启）对话框会告知你重启何时会构建新镜像以及原因。
+
+## 变量顺序
+
+**Environment variable order**（环境变量顺序）设置列表以及部署写入的 `.env` 文件的顺序：
+
+- **Creation order**（创建顺序）按 **Environment Variables**（环境变量）页的顺序写入变量。在 **Developer view**（开发者视图）中更改顺序。
+- **Alphabetical**（按字母排序）按名称排序变量。
+
+变量可以引用 `.env` 文件中位于它之前的变量。请把被引用的变量放在使用它的变量之上。
+
+Docker Compose 应用不显示这一设置。
 
 ## 命名与复制取值
 

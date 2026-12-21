@@ -2,6 +2,33 @@
  * Public type surface for `nimbus-docs/types`.
  */
 
+/** Published resources exposed through virtual:nimbus/agent-capabilities. */
+export interface AgentApiPublication {
+  collection: string;
+  version?: string;
+  /** False for a non-default version; homepage headers link only defaults. Absent means default. */
+  isDefault?: boolean;
+  /** The HTML reference. */
+  docsUrl: string;
+  /** The reference's Markdown representation, when the version has one. */
+  markdownUrl?: string;
+  /** The published self-contained spec, when publishing is on and bundling succeeded. */
+  spec?: { url: string; type: string };
+}
+
+export interface AgentCapabilities {
+  search: "pagefind" | "unavailable";
+  versions: string[];
+  apis: AgentApiPublication[];
+  homepageMarkdownUrl?: string;
+  homepageDiscoverable?: boolean;
+  llmsUrl?: string;
+  /** The Agent Skills discovery index, when the site publishes skills. */
+  skillsIndexUrl?: string;
+  /** The remote MCP endpoint, when `agents.mcp` is on. Its Server Card is at `server-card` under it. */
+  mcpUrl?: string;
+}
+
 // ---------------------------------------------------------------------------
 // Config
 // ---------------------------------------------------------------------------
@@ -121,11 +148,23 @@ export interface NimbusConfig {
    * imports this list and maps it through `apiCollection()`, and the render
    * side reads it back to re-derive the model. Absent means no API reference.
    *
-   * `spec` is a **local file path** (resolved from the project root) or an
-   * **inline OpenAPI object**. Remote URLs are out of scope in v1 (builds stay
-   * hermetic/offline-safe).
+   * `spec` is a **local file path** (resolved from the project root), a
+   * file in a declared source (a git repository, or a URL), or an **inline
+   * OpenAPI object**. A URL is never read directly: declare it in `sources`,
+   * where `integrity` pins it.
    */
   api?: ApiSpec[];
+  /**
+   * Git repositories, and single files fetched by URL, that this site reads
+   * at build time, by name. A collection reads a repository with
+   * `docsCollection({ source: "<name>" })`; an API spec reads a file in one
+   * with `api[].spec: { source: "<name>", path }`, or a URL source with
+   * `{ source: "<name>" }`. Each resolves before content sync to a snapshot
+   * under `.nimbus/sources/`: a pinned commit or `integrity` is fetched once
+   * and reused with no network call; a branch, tag or unpinned URL is
+   * checked at every build. The name: lowercase letters, digits, dashes.
+   */
+  sources?: Record<string, ContentSource | UrlContentSource>;
   /**
    * Remote API references this site only *cites* — it does not build or publish
    * them. Each entry names a `collection` and points at another Nimbus site's
@@ -144,6 +183,29 @@ export interface NimbusConfig {
    * default. Overrides are collection names, not URL patterns or API versions.
    */
   rendering?: RenderingConfig;
+  /**
+   * Agent-facing services the site runs, and what it publishes for agents.
+   *
+   *   - `mcp` — serve a remote MCP server at `/mcp` from the site's own
+   *     server, with `get_page` and `list_pages` over the published
+   *     Markdown. Needs a server adapter and the
+   *     `@modelcontextprotocol/server` package in the project.
+   *   - `discovery` — `false` leaves the origin root's discovery files to
+   *     the site that owns it, on a domain shared with other sites.
+   */
+  agents?: AgentsConfig;
+}
+
+export interface AgentsConfig {
+  /** Serve a remote MCP server at `/mcp`. Default `false`. */
+  mcp?: boolean;
+  /**
+   * Origin-root discovery: `/.well-known/{ard.json, ai-catalog.json, api-catalog}`
+   * and the homepage `rel="ard"` / `rel="api-catalog"` links. Default `true`.
+   * `false`: none of these; your own `.well-known` files are kept.
+   * `llms.txt`, Markdown links, skills and MCP are unaffected.
+   */
+  discovery?: boolean;
 }
 
 export type RenderingMode = "build" | "request";
@@ -156,28 +218,59 @@ export interface RenderingConfig {
 }
 
 /**
- * The published coordinate manifest — the cross-repo citation-index contract a
- * Nimbus site serves at `/nimbus-api/coordinates.json` and a consumer folds in
- * via {@link NimbusConfig.apiReferences}. Bump `version` only on a breaking read
+ * The published coordinate index: the cross-repo citation contract a Nimbus
+ * site serves at `/nimbus-api/coordinates.json` (Nimbus serves the route; a
+ * project file at that path overrides it), and a consumer reads through
+ * {@link NimbusConfig.apiReferences}. It is small and rebuilt on every build:
+ * it names each version's {@link CoordinateDocument} and says where that
+ * version's pages are served today. Bump `version` only on a breaking read
  * change.
  */
 export interface CoordinatesManifest {
-  version: 2;
+  version: 3;
   collections: Record<string, {
     /** The family-default version id, or null for an unversioned collection. */
     defaultVersion: string | null;
-    /** Explicit bare targets; not inferred from defaultVersion. */
-    pages: CoordinatePageGroup[];
-    /** Explicit version-qualified targets, independent of bare targets. */
-    versions?: Record<string, CoordinatePageGroup[]>;
+    /** One entry per published version; an unversioned collection has one, with `version: null`. */
+    versions: CoordinateManifestVersion[];
   }>;
 }
 
-export interface CoordinatePageGroup {
-  /** Exact URL before the first #, including any query string. */
-  url: string;
-  /** null: no fragment; 0: fragment equals coordinate; string: exact fragment. */
-  entries: Record<string, null | 0 | string>;
+export interface CoordinateManifestVersion {
+  version: string | null;
+  /** The version's document, relative to the index's own URL. Never leaves its folder. */
+  file: string;
+  /** `sha256-<base64>` of the document's bytes. */
+  hash: string;
+  /** The path the version's pages mount under today, without a trailing slash. */
+  path: string;
+  /** The version's query string today (`?version=v1`), or empty. */
+  query: string;
+}
+
+/** null: no fragment; 0: the fragment is the coordinate; string: the exact fragment. */
+export type CoordinateMarker = null | 0 | string;
+
+/**
+ * A page: its slug under the version's path, its own coordinate, and the
+ * coordinates that extend it. Each key is what follows the page's coordinate,
+ * as a literal string starting with `.`; it is never split or interpreted.
+ */
+export type CoordinateDocumentPage = [
+  slug: string,
+  coordinate: string,
+  entries: Record<string, CoordinateMarker>,
+];
+
+/**
+ * One version's coordinates. Version-neutral: it holds slugs and anchors,
+ * never URLs, so it doesn't change when another version becomes the default.
+ */
+export interface CoordinateDocument {
+  version: 3;
+  pages: CoordinateDocumentPage[];
+  /** Coordinates that don't extend their page's own, whole. */
+  other?: Record<string, [slug: string, marker: CoordinateMarker]>;
 }
 
 /**
@@ -193,11 +286,17 @@ export interface ApiReference {
    */
   collection: string;
   /**
-   * The remote manifest: an `https:` URL fetched at build, or a local file path
-   * (relative to the project root) for a vendored/offline copy. The manifest
-   * shape is the `coordinates.json` this framework publishes.
+   * The remote index: an `https:` URL fetched at build, or a local file path
+   * (relative to the project root) for a checked-in copy. The index is the
+   * `coordinates.json` this framework publishes; each version's document is
+   * read from beside it.
    */
   manifest: string;
+  /**
+   * The versions cited here besides the remote's default, which is always
+   * read. A citation to a version not listed fails with the fix.
+   */
+  versions?: string[];
   /**
    * Absolute origin (e.g. `https://api.example.com`) prepended to the manifest's
    * site-absolute paths, so cross-repo citations resolve to fully-qualified
@@ -210,12 +309,14 @@ export interface ApiReference {
  * An opt-in, explicitly versioned route convention for a collection's generated
  * pages. `resource-action-v1` derives concise `<resource>/<action>` slugs from the OpenAPI
  * path (see the API route convention docs); the `operationId` stays the
- * permanent coordinate. Existing collections omit `routes` and keep today's
- * `operationId`-based URLs unchanged.
+ * permanent coordinate. `resource-action-v2` derives the same operation slugs
+ * and also routes tag pages at lowercase kebab-case URLs (`tags/user-management`).
+ * Existing collections omit `routes` and keep today's `operationId`-based URLs
+ * unchanged.
  */
 export interface ApiRoutePolicy {
   /** The convention name. Its rules are frozen; a change ships as a new name. */
-  convention: "resource-action-v1";
+  convention: "resource-action-v1" | "resource-action-v2";
   /**
    * Base path prefixes stripped (whole-segment, longest-match, case-sensitive)
    * before classification, e.g. `["/v1"]` so `/v1/charges` derives `charges/…`.
@@ -227,7 +328,116 @@ export interface ApiRoutePolicy {
    * intentional vocabulary, and already-published routes.
    */
   operations?: Record<string, string>;
+  /**
+   * Where tag pages live under `resource-action-v2`. `"flat"` (default) is
+   * `tags/<segment>`. `"hierarchical"` follows the tag hierarchy (`tag.parent`,
+   * `x-tagGroups`): a tag `devices` under `zero-trust` is served at
+   * `zero-trust/devices`. A tag whose segment starts with its parent's
+   * (`zero-trust-devices`) drops that prefix. Coordinates do not change.
+   */
+  sections?: "flat" | "hierarchical";
+  /**
+   * Tag name → its own URL segment (one lowercase kebab-case segment), replacing
+   * the derived one. How a tag named like a reserved segment (`tags`) gets a URL.
+   */
+  tagSegments?: Record<string, string>;
 }
+
+/**
+ * A git repository whose files the site reads at build time. Declared by name
+ * in {@link NimbusConfig.sources}.
+ */
+export interface ContentSource {
+  /**
+   * Anything `git clone` accepts: an https or ssh URL, or a local path
+   * (relative to the project root). Never a credential: a URL with a token
+   * or password in it is refused. Give credentials to git instead (a
+   * credential helper, an SSH key, or `http.<url>.extraHeader` in CI).
+   */
+  repo: string;
+  /**
+   * A 40-character commit, or a branch or tag name. A commit is fetched once
+   * and reused; a branch or tag is resolved at every build, so pages can
+   * change under it (`nimbus-docs check` reports it as floating). Template it
+   * for previews: `process.env.SDK_DOCS_REF ?? "<commit>"`.
+   */
+  ref: string;
+  /**
+   * Folder inside the repository to check out, relative to its root. `""`
+   * (the default) is the whole repository. Collections read inside it.
+   */
+  path?: string;
+  /**
+   * Edit-link pattern for pages read from this source, used by `getEditUrl`.
+   * `{path}` is the file's repository-relative path and `{ref}` is `ref` as
+   * written here. Without it, pages from this source get no edit link.
+   * Example: `"https://github.com/acme/sdk/edit/{ref}/{path}"`.
+   */
+  editPattern?: string;
+}
+
+/**
+ * One file fetched over HTTP at build time, such as an OpenAPI spec published
+ * as a release asset. Declared by name in {@link NimbusConfig.sources}; an
+ * `api[].spec` reads it as `{ source: "<name>" }`.
+ */
+export interface UrlContentSource {
+  /**
+   * An `https` URL (`http` only for `localhost`). Redirects are followed.
+   * Never a credential: a URL with a user or password is refused, and
+   * messages leave out its query string.
+   */
+  url: string;
+  /**
+   * The file's digest, as `sha256-<base64>` (the Subresource Integrity
+   * format). With it, the file is fetched once and reused with no network
+   * call, and a file that doesn't match fails the build. Without it, the
+   * source floats: each build asks the server whether the file changed
+   * (`ETag`, else `Last-Modified`), and `nimbus-docs check` reports it.
+   */
+  integrity?: string;
+}
+
+/**
+ * What the page bundle (`virtual:nimbus/config`) carries of a content source:
+ * the inputs of `getEditUrl`, never `repo` or `path`.
+ */
+export type RuntimeContentSource = Pick<ContentSource, "ref" | "editPattern">;
+
+/** The Nimbus config as the runtime helpers read it: `sources` reduced to {@link RuntimeContentSource}. */
+export type RuntimeNimbusConfig = Omit<NimbusConfig, "sources"> & {
+  sources?: Record<string, RuntimeContentSource>;
+};
+
+/**
+ * An `api[].spec` that lives in a declared content source. A type alias, not
+ * an interface, so it stays assignable where the inline-object form is.
+ */
+export type ApiSpecSource = {
+  /** A key of {@link NimbusConfig.sources}. */
+  source: string;
+  /**
+   * The spec file, relative to the repository root, inside the source's
+   * `path`. Omitted for a URL source, which is the file.
+   */
+  path?: string;
+};
+
+/**
+ * Prepares an API spec before Nimbus reads it: gets the parsed document and
+ * returns the one Nimbus renders. Set per collection in the integration's
+ * `api` option. It runs in Node once per spec (each version of a family) on
+ * every build, dev start and `astro sync`, never at request time.
+ */
+export type ApiSpecTransform = (
+  document: Record<string, unknown>,
+  context: {
+    /** The `api` entry's collection. */
+    collection: string;
+    /** The configured version id, or `null` for an entry without `versions`. */
+    version: string | null;
+  },
+) => Record<string, unknown> | Promise<Record<string, unknown>>;
 
 /**
  * One OpenAPI reference spec, mounted as a content collection named
@@ -243,10 +453,12 @@ export interface ApiSpec {
   /** Collection name + base URL prefix, e.g. `"api"` → routes under `/api`. */
   collection: string;
   /**
-   * Local file path (relative to the project root) or an inline OpenAPI
-   * document object. Not a remote URL in v1. Omit when `versions` is set.
+   * Local file path (relative to the project root), a declared content
+   * source (`{ source, path }` for a file in a repository, `{ source }` for a
+   * URL source), or an inline OpenAPI document object. Omit when `versions`
+   * is set.
    */
-  spec?: string | Record<string, unknown>;
+  spec?: string | ApiSpecSource | Record<string, unknown>;
   /** Human label for build diagnostics (falls back to `collection`). */
   label?: string;
   /**
@@ -256,6 +468,18 @@ export interface ApiSpec {
    */
   versions?: ApiVersionSpec[];
   /**
+   * Where a version sits in URLs. `{ in: "path" }` (the default) mounts each
+   * non-default version at `/<collection>/<version>`. `{ in: "query" }` gives
+   * every operation one URL: `/<collection>/<slug>` with the version in
+   * `?version=<id>` (`param` renames it) — absent means the default, unknown
+   * or repeated is a 404, and a hidden version's pages are reachable only by
+   * query. Query URLs require `versions` and the family's effective rendering
+   * mode to be `"request"`: a static site serves the same file whatever the
+   * query says. Links using 0.17's `?api-version=` redirect to the configured
+   * parameter.
+   */
+  versionUrl?: ApiVersionUrl;
+  /**
    * Require every operation to declare a stable `operationId`. When `false` (the
    * default), an operation missing one warns and falls back to a path-derived
    * coordinate so the spec still renders; that coordinate moves if the method,
@@ -263,6 +487,64 @@ export interface ApiSpec {
    * missing case a build error. A coordinate/URL collision is always fatal.
    */
   requireOperationId?: boolean;
+  /** Code sample policy. Applies to every version of a family. */
+  samples?: ApiSamples;
+  /**
+   * Let readers send requests from this API's pages with the `api-try-it`
+   * panel. `true` turns it on with the defaults; an object loosens them.
+   * Applies to every version of a family. Default off: pages are unchanged.
+   *
+   * On an adapter that serves on-request routes, requests can also go through
+   * the site's own proxy at `/_nimbus/try`, for APIs that don't answer browser
+   * (CORS) requests. Set `proxy: false` to send directly from the browser only.
+   */
+  tryIt?: boolean | ApiTryIt;
+  /**
+   * OpenAPI specification extensions (`x-*` fields) to keep, by name, such as
+   * `["x-acme-plans"]`. Each listed field's value is copied unchanged onto the
+   * operation or field that declares it (`page.extensions`,
+   * `field.extensions`), for your own components to render. Nimbus renders
+   * nothing from them. A version can set its own list. Declare value types by
+   * augmenting {@link ApiExtensions}.
+   */
+  extensions?: string[];
+  /**
+   * Publish this collection's spec as one self-contained JSON file at
+   * `/<collection>/openapi.json` (each version at its own mount path) and
+   * list it in the API catalog. Default `true`. A version can override it.
+   * Opting out keeps the catalog entry with documentation links only.
+   */
+  publishSpec?: boolean;
+  /**
+   * List this API in the published coordinate manifest
+   * (`/nimbus-api/coordinates.json`), which other sites read to cite it through
+   * `apiReferences`. Default `true`. Applies to every version. This site's own
+   * `api.ref:` citations work either way.
+   */
+  publishCoordinates?: boolean;
+  /**
+   * Bundle this API's page data into the server. Default `true`.
+   *
+   * Set `false` for a large API or one that keeps many versions: its pages
+   * are then stored as static assets beside the site and read on request, so
+   * the server bundle stays small however many versions you add. Requires the
+   * collection to render on request (`rendering`) and the Cloudflare or Node
+   * adapter. Search, `llms.txt`, the sitemap and Markdown versions then cover
+   * the default version only; older versions stay readable as HTML.
+   */
+  bundle?: boolean;
+  /**
+   * Publish a page for each `components/schemas` entry, at
+   * `/<collection>/schemas/<Name>`. Default `false`. Applies to every version
+   * of a family.
+   *
+   * By default, types show only inline: schemas shape operation pages (fields,
+   * union previews) but get no page, Markdown file, sitemap or search entry, or
+   * citation coordinate, type names render as text, and a citation to a schema
+   * fails the build. Set `true` to publish schema pages, link type names to
+   * them, and make schemas citable.
+   */
+  schemaPages?: boolean;
   /**
    * Route convention for this collection's pages. Omit to keep the default
    * `operationId`-based URLs. For a version family, set `routes` on each
@@ -270,10 +552,123 @@ export interface ApiSpec {
    * there is no implicit family/version merge.
    */
   routes?: ApiRoutePolicy;
+  /**
+   * How much of the API navigation each page includes. Applies to every
+   * version of a family.
+   *
+   * - `"full"` (default): every page includes the whole tree.
+   * - `"on-demand"`: a page includes the top-level items plus its own branch.
+   *   A collapsed group links to its page, and with JavaScript it opens in
+   *   place, loading its rows from that page's sidebar.
+   *
+   * Use `"on-demand"` for large APIs, where the full tree dominates page size.
+   */
+  sidebar?: ApiSidebarMode;
 }
+
+/**
+ * The value types of your API's `x-*` extensions, keyed by name. Empty by
+ * default, so every value is a plain JSON value. Declare your own once, in a
+ * file of its own such as `src/nimbus-api.d.ts`:
+ *
+ * ```ts
+ * export {};
+ *
+ * declare module "@cloudflare/nimbus-docs/types" {
+ *   interface ApiExtensions {
+ *     "x-acme-plans": string[];
+ *   }
+ * }
+ * ```
+ */
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type -- empty until a site augments it
+export interface ApiExtensions {}
+
+/** A JSON value, as an `x-*` extension holds. */
+export type ApiJsonValue =
+  | string
+  | number
+  | boolean
+  | null
+  | ApiJsonValue[]
+  | { [key: string]: ApiJsonValue };
+
+/** The listed `x-*` values an operation or field declares: the types you
+ *  declared in {@link ApiExtensions}, and JSON for any other name. */
+export type ApiExtensionValues = { [K in keyof ApiExtensions]?: ApiExtensions[K] } & Record<string, ApiJsonValue>;
+
+/** Try it's settings for one API. Each loosens a conservative default. See {@link ApiSpec.tryIt}. */
+export interface ApiTryIt {
+  /**
+   * `"spec"` (default): requests go to the spec's servers. `"editable"`: the
+   * reader may enter another origin (direct: any; through the proxy: one it
+   * allows). The spec server's path is always kept.
+   */
+  servers?: "spec" | "editable";
+  /**
+   * Whether direct requests carry the browser's cookies for the API.
+   * `"omit"` (default) or `"include"`, for an API on the docs' own site that
+   * uses a session cookie. With `"include"`, direct is the default delivery.
+   * The proxy never carries browser cookies.
+   */
+  credentials?: "omit" | "include";
+  /**
+   * A public test key the API key and bearer token fields start with, so a
+   * reader can send at once. It is published with each operation's request
+   * plan: never a secret.
+   */
+  testKey?: string;
+  /** Bounds on both delivery modes. Host limits still apply on top. */
+  limits?: {
+    /** Seconds for the whole exchange, body included. Default 30. */
+    timeout?: number;
+    /** Bytes of response body kept. Default 2,000,000. */
+    responseBytes?: number;
+    /** Bytes of request body sent. Default 4,000,000. */
+    uploadBytes?: number;
+  };
+  /**
+   * The site's proxy route for this API: on by default wherever the site
+   * serves on-request routes. `false` turns it off. `extraOrigins` adds
+   * origins it may reach beyond the spec's servers; one leading wildcard label
+   * is allowed (`https://*.api.example.com`), never a bare `*`.
+   */
+  proxy?: boolean | { extraOrigins?: string[] };
+}
+
+/** A language Nimbus generates code samples for. */
+export type ApiSampleLang = "curl" | "typescript" | "python";
+
+/** Code sample policy for one API collection. See {@link ApiSpec.samples}. */
+export interface ApiSamples {
+  /**
+   * Languages Nimbus generates samples in, on every operation. Default: all
+   * three. `[]` generates none, so operations show only authored samples.
+   */
+  generate?: ApiSampleLang[];
+  /**
+   * Generated languages kept when an operation has authored `x-codeSamples`.
+   * They follow the authored samples; an authored sample in the same language
+   * replaces the generated one. Each must also be in `generate`. Default `[]`:
+   * authored samples replace all generated ones.
+   */
+  keepGenerated?: ApiSampleLang[];
+}
+
+/** How much of the API navigation each page includes. See {@link ApiSpec.sidebar}. */
+export type ApiSidebarMode = "full" | "on-demand";
 
 /** Maturity/deprecation status for one API version. */
 export type ApiVersionStatus = "ga" | "beta" | "deprecated";
+
+/** Where an API family's version sits in its URLs. */
+export type ApiVersionUrl =
+  | { in: "path" }
+  | {
+      in: "query";
+      /** The query parameter. Default `"version"`. */
+      param?: string;
+    };
 
 /**
  * One version within an {@link ApiSpec} family. Each version parses its own
@@ -288,8 +683,12 @@ export interface ApiVersionSpec {
    * once shipped (it becomes part of every non-default URL).
    */
   version: string;
-  /** Local file path (relative to the project root) or inline OpenAPI object. */
-  spec: string | Record<string, unknown>;
+  /**
+   * Local file path (relative to the project root), a declared content
+   * source (`{ source, path }`, or `{ source }` for a URL source), or an
+   * inline OpenAPI object.
+   */
+  spec: string | ApiSpecSource | Record<string, unknown>;
   /**
    * Marks the family default — mounts at the bare `/<collection>` and is the
    * canonical target for cross-version links. At most one version may set this;
@@ -306,6 +705,10 @@ export interface ApiVersionSpec {
   hidden?: boolean;
   /** Display label override for the picker (defaults to `version`). */
   label?: string;
+  /** Override the family's {@link ApiSpec.publishSpec} for this version. */
+  publishSpec?: boolean;
+  /** Replace the family's {@link ApiSpec.extensions} list for this version. */
+  extensions?: string[];
   /**
    * Route convention for this version's pages. Each version carries its own
    * policy; a shared route map may be imported into several versions, but every
@@ -711,6 +1114,8 @@ export interface TOCItem {
   depth: number;
   text: string;
   slug: string;
+  /** Where the link goes, when the heading isn't on this page (`#slug` otherwise). */
+  href?: string;
 }
 
 export interface Breadcrumb {
@@ -796,6 +1201,20 @@ export interface BasePageProps {
    * when absent.
    */
   socialImage?: string;
+  /**
+   * Pixel size of `socialImage`, for `og:image:width`/`height`, when it's an
+   * image Nimbus can't measure (a remote URL, a per-page file). Generated
+   * cards and files in `public/` referenced by the config are sized already.
+   */
+  socialImageSize?: { width: number; height: number };
+  /** Alt text for `socialImage`. Falls back to `config.socialImageAlt`. */
+  socialImageAlt?: string;
+  /**
+   * The page's language as a BCP 47 tag (`fr`, `ar-SA`), when it differs from
+   * `config.locale`. Sets `<html lang>`, `dir` for a right-to-left language,
+   * `og:locale` and JSON-LD `inLanguage`.
+   */
+  locale?: string;
   /**
    * ISO date for `article:modified_time`. Today this is sourced from
    * frontmatter `lastUpdated`; a future git-based source can populate the

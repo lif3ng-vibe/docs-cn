@@ -1,0 +1,89 @@
+---
+title: Switch
+tagline: "用于立即生效设置的开/关控件。"
+props:
+  - name: checked
+    type: boolean
+    defaultValue: "false"
+    description: 开关初始是否为打开状态。当前状态由按钮的 `aria-checked` 表达。
+  - name: size
+    type: '"sm" | "base" | "lg"'
+    defaultValue: '"base"'
+    description: 轨道尺寸。`sm` 适合搭配小号文字，比如对话框页脚。
+  - name: disabled
+    type: boolean
+    defaultValue: "false"
+    description: 将开关变暗并禁止切换。
+---
+import Showcase from "@/components/showcase/Showcase.astro";
+import Example from "@/components/showcase/Example.astro";
+import { Switch } from "@/components/ui/switch";
+import ComponentInstall from "@/components/showcase/ComponentInstall.astro";
+import ComponentProps from "@/components/showcase/ComponentProps.astro";
+
+## 安装
+
+<ComponentInstall slug="switch" />
+
+## 预览
+
+<Showcase code={`<Switch checked>Email notifications</Switch>`}>
+  <div class="flex items-center justify-center text-sm">
+    <Switch checked>电子邮件通知</Switch>
+  </div>
+</Showcase>
+
+## 示例
+
+### 状态
+
+关、开与禁用三种状态。标签就是插槽内容，与开关位于同一个按钮内，因此点击标签也能切换开关。
+
+<Example code={`<Switch>Off</Switch>
+<Switch checked>On</Switch>
+<Switch disabled>Disabled</Switch>`} minHeight="6rem">
+  <div class="flex flex-wrap items-center justify-center gap-6 text-sm">
+    <Switch>关</Switch>
+    <Switch checked>开</Switch>
+    <Switch disabled>禁用</Switch>
+  </div>
+</Example>
+
+### 尺寸
+
+<Example code={`<Switch size="sm" checked>Small</Switch>
+<Switch checked>Base</Switch>
+<Switch size="lg" checked>Large</Switch>`} minHeight="6rem">
+  <div class="flex flex-wrap items-center justify-center gap-6 text-sm">
+    <Switch size="sm" checked>小号</Switch>
+    <Switch checked>中号</Switch>
+    <Switch size="lg" checked>大号</Switch>
+  </div>
+</Example>
+
+### 响应变化
+
+点击会翻转 `aria-checked`，并触发一个可冒泡的 `change` 事件。若状态由别处的脚本掌控，则由该脚本自行设置 `aria-checked`。
+
+```astro
+<Switch id="compact-mode">Compact mode</Switch>
+
+<script>
+  const toggle = document.getElementById("compact-mode")!;
+  toggle.addEventListener("change", () => {
+    document.documentElement.dataset.compact = toggle.getAttribute("aria-checked")!;
+  });
+</script>
+```
+
+## 无障碍访问
+
+- 它是带 `aria-checked` 的 `<button role="switch">`，因此屏幕阅读器会播报“switch, on”或“switch, off”。
+- Space 和 Enter 可切换开关，与任何按钮一样。
+- 若没有可见标签，请为其提供 `aria-label`。
+
+## API 参考
+
+组件接受的每一个 prop，全部来自同一处声明。
+
+<ComponentProps slug="switch" />

@@ -1,0 +1,230 @@
+---
+title: "@openuidev/assistant-ui"
+description: 在 assistant-ui 应用中渲染 OpenUI Lang 工具调用的 API 参考。
+---
+
+当 assistant-ui 负责会话与工具生命周期、而需要 OpenUI 在 assistant 消息内渲染流式交互界面时，使用该包。
+
+## 安装
+
+```bash tab="pnpm" tab-group="pkg"
+pnpm add @openuidev/assistant-ui @assistant-ui/react @openuidev/react-ui @openuidev/react-lang @openuidev/react-headless react react-dom zod zustand@^4.5.5
+```
+
+```bash tab="bun" tab-group="pkg"
+bun add @openuidev/assistant-ui @assistant-ui/react @openuidev/react-ui @openuidev/react-lang @openuidev/react-headless react react-dom zod zustand@^4.5.5
+```
+
+```bash tab="yarn" tab-group="pkg"
+yarn add @openuidev/assistant-ui @assistant-ui/react @openuidev/react-ui @openuidev/react-lang @openuidev/react-headless react react-dom zod zustand@^4.5.5
+```
+
+```bash tab="npm" tab-group="pkg"
+npm install @openuidev/assistant-ui @assistant-ui/react @openuidev/react-ui @openuidev/react-lang @openuidev/react-headless react react-dom zod zustand@^4.5.5
+```
+
+在应用中导入一次 OpenUI 样式：
+
+```css
+@import "@openuidev/react-ui/layered/styles/index.css";
+```
+
+## `openuiIntegration`
+
+默认集成把工具集（toolkit）与模型指令组合起来，二者都基于同一套 `openuiChatLibrary` 组件词汇生成：
+
+```ts
+interface OpenUIIntegration {
+  toolkit: Toolkit;
+  instructions: string;
+  toolNames: {
+    present: string;
+    prompt: string;
+  };
+}
+
+const openuiIntegration: OpenUIIntegration;
+```
+
+在 assistant 运行时的 model-context 客户端中注册这两个值：
+
+```tsx
+"use client";
+
+import {
+  AssistantRuntimeProvider,
+  AuiConfig,
+  AuiProvider,
+  Tools,
+  useAui,
+  useAssistantInstructions,
+} from "@assistant-ui/react";
+import { openuiIntegration } from "@openuidev/assistant-ui";
+
+function OpenUIModelInstructions() {
+  useAssistantInstructions(openuiIntegration.instructions);
+  return null;
+}
+
+function OpenUIConfigProvider({ children }: { children: React.ReactNode }) {
+  const aui = useAui();
+  const config = AuiConfig({
+    tools: Tools({ toolkit: openuiIntegration.toolkit }),
+  });
+
+  return (
+    <AuiProvider extends={aui} config={config}>
+      <OpenUIModelInstructions />
+      {children}
+    </AuiProvider>
+  );
+}
+
+export function OpenUIRuntimeProvider({ runtime, children }) {
+  return (
+    <AssistantRuntimeProvider runtime={runtime}>
+      <OpenUIConfigProvider>{children}</OpenUIConfigProvider>
+    </AssistantRuntimeProvider>
+  );
+}
+```
+
+默认工具集注册了两个独立工具：
+
+| 工具             | assistant-ui 类型 | 行为                                                                                                                                                  |
+| :--------------- | :---------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `present_openui` | `frontend`        | 渲染完整的 OpenUI Lang 响应。追问（follow-up）和可选的列表下钻动作会开启新的用户回合；工具在 `ui` 就绪后即完成。                                       |
+| `prompt_openui`  | `human`           | 等待必需的 OpenUI `@ToAssistant` 动作，然后提交其消息与表单状态。                                                                                     |
+
+## `createOpenUIIntegration(options)`
+
+为自定义组件库、工具名、渲染器或提示词配置创建配套的工具集与指令字符串。
+
+```ts
+interface CreateOpenUIIntegrationOptions extends OpenUIToolUIOptions {
+  promptOptions?: PromptOptions;
+  presentToolName?: string;
+  promptToolName?: string;
+  presentDescription?: string;
+  promptDescription?: string;
+  preamble?: string;
+  additionalRules?: string[];
+}
+
+function createOpenUIIntegration(options?: CreateOpenUIIntegrationOptions): OpenUIIntegration;
+```
+
+```ts
+import { createOpenUIIntegration } from "@openuidev/assistant-ui";
+import { library } from "./library";
+
+const openui = createOpenUIIntegration({
+  library,
+  presentToolName: "show_panel",
+  promptToolName: "ask_panel",
+});
+```
+
+## 工具集 API
+
+```ts
+function createOpenUIToolkit(options?: CreateOpenUIToolkitOptions): Toolkit;
+function createOpenUIToolParameters(root?: string): z.ZodObject;
+
+const openuiToolkit: Toolkit;
+const openuiToolParameters: z.ZodObject;
+const OPENUI_PRESENT_TOOL_NAME = "present_openui";
+const OPENUI_PROMPT_TOOL_NAME = "prompt_openui";
+```
+
+`CreateOpenUIToolkitOptions` 接受组件库、工具名与描述，以及下文描述的渲染器选项。展示工具与 prompt 工具必须使用不同且非空的名称。
+
+## 渲染器 API
+
+```ts
+function OpenUIContent(props: OpenUIContentProps): React.ReactNode;
+function OpenUIPresent(props: OpenUIPresentProps): React.ReactNode;
+function OpenUIPrompt(props: OpenUIPromptProps): React.ReactNode;
+
+function createOpenUIPresent(options?: OpenUIToolUIOptions): ToolCallMessagePartComponent;
+
+function createOpenUIPrompt(options?: OpenUIToolUIOptions): ToolCallMessagePartComponent;
+```
+
+共享配置：
+
+```ts
+interface OpenUIToolUIOptions {
+  library?: Library;
+  rendererProps?: OpenUIRendererProps;
+  ErrorFallback?: OpenUIErrorFallback | null;
+  onError?: (errors: OpenUIError[]) => void;
+}
+```
+
+`OpenUIContent` 会把受支持的 props 转发给 OpenUI `Renderer`。`ui` 流式输出期间解析错误可能是暂时的，因此默认的错误回退（fallback）只在流式结束后才显示。将 `ErrorFallback` 设为 `null` 可将其禁用。
+
+`OpenUIPresent` 会把 `FollowUpBlock` 的点击和可选的 `ListBlock` `@ToAssistant` 动作作为新的用户消息追加到 assistant-ui 会话中。OpenUI `@OpenUrl` 动作会在新的隔离标签页中打开。
+
+`OpenUIPrompt` 会针对终止性的 `@ToAssistant` 动作调用一次 assistant-ui 的 `addResult`。结果包含动作类型、消息、参数、可选的表单名和表单状态。消息重放时使用保存的表单状态作为渲染器的初始状态。
+
+## 指令 API
+
+```ts
+function createOpenUIInstructions(options?: CreateOpenUIInstructionsOptions): string;
+function useOpenUIInstructions(options?: UseOpenUIInstructionsOptions): void;
+function OpenUIInstructions(options: UseOpenUIInstructionsOptions): null;
+
+const openuiInstructions: string;
+```
+
+生成的指令会告诉模型何时使用每个工具，包含所选组件库的 OpenUI Lang 提示词，并让展示工具与交互工具的契约保持区分。
+
+## 运行时支持与续聊
+
+`@openuidev/assistant-ui` 的核心入口与运行时无关。其工具集、渲染器和指令可与任何转发工具 schema 与结果的 assistant-ui 运行时配合使用。
+
+`prompt_openui` 收到结果后，运行时适配器应在当前步骤的所有工具完成后继续会话。已完成的 `present_openui` 调用仍是最终展示响应，不应自动开启新一轮模型步骤。
+
+### Vercel AI SDK
+
+可选的 `/ai-sdk` 子路径为 Vercel AI SDK 运行时实现了该续聊策略。`ai` 包是可选的 peer dependency，核心入口不依赖它。
+
+```tsx
+import { useChatRuntime } from "@assistant-ui/react-ai-sdk";
+import { shouldContinueAfterOpenUIPrompt } from "@openuidev/assistant-ui/ai-sdk";
+
+const runtime = useChatRuntime({
+  sendAutomaticallyWhen: shouldContinueAfterOpenUIPrompt,
+});
+```
+
+如需自定义工具名：
+
+```ts
+import { createShouldContinueAfterOpenUIPrompt } from "@openuidev/assistant-ui/ai-sdk";
+
+const shouldContinue = createShouldContinueAfterOpenUIPrompt({
+  promptToolName: "ask_panel",
+});
+```
+
+其他运行时可以通过各自的续聊 API 实现相同策略。更多运行时专属辅助函数可以作为独立的子路径导出发布，而不把核心集成耦合到某一种传输方式或模型 SDK 上。
+
+## 导出
+
+| 导出项                                  | 说明                                                            |
+| :-------------------------------------- | :-------------------------------------------------------------- |
+| `openuiIntegration`                     | 默认的配套工具集与指令                                          |
+| `createOpenUIIntegration`               | 面向自定义组件库与工具名的集成工厂                              |
+| `openuiToolkit` / `createOpenUIToolkit` | 默认工具集与工具集工厂                                          |
+| `openuiInstructions`                    | 默认生成的模型指令                                              |
+| `createOpenUIInstructions`              | 指令工厂                                                        |
+| `OpenUIInstructions`                    | 注册生成指令的组件                                              |
+| `useOpenUIInstructions`                 | 注册生成指令的 Hook                                             |
+| `OpenUIContent`                         | 面向流式工具参数的 OpenUI 渲染器包装                            |
+| `OpenUIPresent` / `createOpenUIPresent` | 展示工具渲染器及其工厂                                          |
+| `OpenUIPrompt` / `createOpenUIPrompt`   | human 工具渲染器及其工厂                                        |
+| `DefaultOpenUIErrorFallback`            | 流式结束后的默认渲染器错误消息                                  |
+| `shouldContinueAfterOpenUIPrompt`       | 来自 `/ai-sdk` 子路径的 Vercel AI SDK 续聊判定函数              |
+| `createShouldContinueAfterOpenUIPrompt` | 来自 `/ai-sdk` 子路径的 Vercel AI SDK 判定函数工厂              |

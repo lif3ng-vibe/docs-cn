@@ -1,0 +1,116 @@
+---
+title: 服务器安全
+description: 使用服务器的 Security 页面查看已固定的 SSH 主机密钥、控制终端访问、修补软件包并扫描镜像。
+---
+
+# 服务器安全
+
+打开 **Servers**（服务器），选择一台服务器，再选择 **Security**（安全）。**Security** 菜单包含以下页面：
+
+| 页面 | 内容 |
+| :--- | :--- |
+| **General**（通用） | 服务器的 [SSH 主机密钥](#ssh-主机密钥)以及[终端访问](/core/infrastructure/servers/web-terminal#更改终端访问)。 |
+| **Patching**（补丁） | 操作系统软件包更新。参见[服务器补丁](/core/infrastructure/servers/server-patching)。 |
+| **Vulnerabilities**（漏洞） | 针对该服务器的容器镜像扫描。参见[镜像扫描](/core/security/image-scanning)。 |
+
+**Patching** 和 **Vulnerabilities** 仅在服务器通过验证后才会显示。只有团队所有者和管理员可以打开 **Security** 页面。
+
+---
+
+## SSH 主机密钥
+
+SSH 主机密钥用于标识服务器。Coolify 用它来确保连接的是正确的机器，而不是同一地址上的另一台机器。
+
+Coolify 在首次连接服务器时保存主机密钥，此后一直信任它（首次使用即信任，trust on first use）。之后如果服务器发来不同的密钥，Coolify 会报告这一变更，并且在强制（enforce）模式下拒绝连接。
+
+**SSH host key**（SSH 主机密钥）区块显示：
+
+- 受信任密钥的指纹；首次连接之前显示 **No key yet**（尚无密钥）
+- Coolify 如何获得该密钥，例如 **Saved on the first connection**（首次连接时保存）或 **Moved with the server transfer**（随服务器转移而变更），以及它被信任的时间
+- 当前模式
+
+徽标显示检查的状态：
+
+| 徽标 | 含义 |
+| :--- | :--- |
+| **Trusted, warn mode**（已信任，警告模式）或 **Trusted, enforce mode**（已信任，强制模式） | Coolify 信任某个密钥，且服务器发来的正是该密钥。 |
+| **Key changed**（密钥已变更） | 服务器发来的密钥与受信任的密钥不匹配。 |
+| **Check off**（检查已关闭） | Coolify 不检查该服务器的主机密钥。 |
+| **No key yet**（尚无密钥） | Coolify 会在下次连接时保存密钥。 |
+
+更改服务器的 IP 地址或 SSH 端口后，Coolify 会移除受信任的密钥，并在下次连接时保存新密钥。
+
+### 检查模式
+
+| 模式 | 主机密钥变更时 Coolify 的行为 |
+| :--- | :--- |
+| `warn` | Coolify 仍会连接，显示新密钥并通知团队。这是默认值。 |
+| `enforce` | Coolify 拒绝连接，直到你信任或重置新密钥。该服务器上的部署、备份和服务器检查都会停止。 |
+| `off` | Coolify 不检查主机密钥。 |
+
+要在单台服务器上拒绝已变更的密钥，请将 **When the host key changes**（主机密钥变更时）设置为 **Refuse to connect (enforce)**（拒绝连接）。选择 **Warn and connect**（警告并连接）可重新使用警告模式。该设置会立即保存。仅当实例使用警告模式且该服务器未禁用检查时，才会显示此设置。
+
+### 主机密钥变更时
+
+当服务器发来不同的主机密钥时：
+
+- Coolify 会在 **Security** 页面和服务器 **General** 页面上显示一个提示框，其中包含新密钥的指纹。
+- 团队会在接收 **Server unreachable**（服务器不可达）事件的渠道上收到通知。Coolify 对每台服务器每小时最多发送一条通知。
+- Coolify 会将此次变更写入[审计日志](/core/team/audit-log)。
+
+重新安装服务器后出现新的主机密钥属于正常情况。如果你没有改动过这台服务器，那么可能是另一台机器在应答它的地址。在与服务器上的密钥比对之前，不要信任新密钥。
+
+<Steps>
+<Step>
+
+### 在服务器上比对密钥
+
+在受信任的终端或提供商控制台中，于服务器上运行：
+
+```sh
+for f in /etc/ssh/ssh_host_*_key.pub; do ssh-keygen -lf "$f"; done
+```
+
+将 `SHA256:` 指纹与 Coolify 提示框中的指纹进行比对。
+
+</Step>
+<Step>
+
+### 信任新密钥
+
+1. 打开 **Servers > 你的服务器 > Security**。
+2. 在 **SSH host key**（SSH 主机密钥）区块中，选择 **Trust new key**（信任新密钥）。
+3. 输入服务器名称和你的 Coolify 账号密码，然后确认。
+
+Coolify 会信任新密钥、不再信任旧密钥，并重新检查连接。
+
+</Step>
+</Steps>
+
+### 其他操作
+
+| 操作 | 结果 |
+| :--- | :--- |
+| **Reset**（重置） | 移除受信任的密钥和新密钥。Coolify 会信任服务器下次连接时发来的密钥。 |
+| **Disable check**（禁用检查） | 关闭该服务器的主机密钥检查。仅用于主机密钥经常变化的服务器，例如负载均衡器地址或你经常重建的服务器。 |
+| **Enable check**（启用检查） | 重新开启该服务器的主机密钥检查。 |
+
+每项操作都会要求输入服务器名称和你的 Coolify 账号密码。
+
+### 为实例设置模式
+
+在自托管实例上，实例管理员通过 `/data/coolify/source/.env` 中的 `SSH_HOST_KEY_CHECKING` 为所有服务器设置模式。可选值为 `warn`（默认）、`enforce` 和 `off`。其他任何值都按 `warn` 处理。
+
+```sh
+SSH_HOST_KEY_CHECKING=enforce
+```
+
+重新创建 Coolify 容器以应用更改。操作步骤参见[环境变量](/core/instance-management/environment-variables#应用更改)。
+
+实例设为 `enforce` 或 `off` 时，每台服务器的模式跟随实例。实例为 `warn` 时，你可以为单台服务器设置强制模式。
+
+### 通过 API 重置主机密钥
+
+`POST /servers/{uuid}/host-key/reset` 会移除该服务器受信任的密钥。此后 Coolify 会信任服务器下次连接时发来的密钥。
+
+如果要改为信任一个已知密钥，请在 `ssh_host_key` 中传入该密钥，格式为公钥行（`type base64`）或 `known_hosts` 行。响应会在 `ssh_host_key_fingerprints` 中包含指纹。该请求需要拥有 `write` 权限、且身份为团队管理员或所有者的令牌。参见 [API](/api/overview)。

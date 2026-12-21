@@ -1,0 +1,125 @@
+---
+title: "Sentry (MCP)"
+description: "连接 Sentry 的托管 MCP 服务器，让 OpenSRE 能够查询 issue、事件、追踪、发布与 Seer 根因分析"
+---
+
+## 概述
+
+OpenSRE 会连接到 Sentry 的托管[模型上下文协议（Model Context Protocol，MCP）](https://mcp.sentry.dev)服务器。它把 Sentry 的各类产品——issue、事件、追踪、回放、发布（release）、监控器以及 Seer AI 根因分析——暴露为智能体可以调用的工具。
+
+它不同于 [Sentry issue 集成](/integrations/incidents/sentry)——后者是一个更窄的 REST 客户端，只用于 issue 与事件查询。当你想让智能体直接探索 Sentry 数据（包括借助 Seer 辅助调试）时，就使用 MCP。
+
+这里的“托管 MCP”指 **Sentry** 的 `mcp.sentry.dev` 端点——而非 OpenSRE Cloud。
+
+## 前提条件
+
+- 一个 Sentry 账号（托管 SaaS，或通过 `SENTRY_MCP_HOST` 覆盖接入自托管实例）
+- 一个 Sentry **用户认证 token（user auth token）**。所需作用域取决于你使用的技能：
+  - `org:read`——对 issue、事件、追踪、发布、监控器的只读查看（默认）
+  - `event:write`、`team:write`、`project:write`——用于分诊（triage）与项目管理类技能
+
+## 配置
+
+### 方式 1：交互式 CLI
+
+```bash
+opensre integrations setup sentry_mcp
+```
+
+在提示时选择 **Sentry (MCP)**，然后粘贴你的用户认证 token。配置默认使用托管的 Streamable HTTP 传输；除非你运行的是自托管 Sentry，否则请保留默认 URL。若想改用本地服务器，可通过环境变量设置 `SENTRY_MCP_MODE=stdio`。
+
+### 方式 2：环境变量
+
+```bash
+SENTRY_MCP_MODE=streamable-http
+SENTRY_MCP_URL=https://mcp.sentry.dev/mcp
+SENTRY_MCP_AUTH_TOKEN=your_sentry_user_auth_token
+SENTRY_MCP_HOST=                       # optional, self-hosted Sentry host
+SENTRY_MCP_ORGANIZATION_SLUG=          # optional, scope to one organization
+SENTRY_MCP_PROJECT_SLUG=               # optional, scope to one project
+SENTRY_MCP_SKILLS=                     # optional, comma-separated skill filter
+```
+
+| 变量 | 默认值 | 说明 |
+| --- | --- | --- |
+| `SENTRY_MCP_AUTH_TOKEN` | — | **必填**（托管模式）。Sentry 用户认证 token |
+| `SENTRY_MCP_URL` | `https://mcp.sentry.dev/mcp` | MCP 服务器 URL |
+| `SENTRY_MCP_MODE` | `streamable-http` | 传输方式：`streamable-http`、`sse` 或 `stdio` |
+| `SENTRY_MCP_HOST` | — | 自托管 Sentry 的主机名（例如 `sentry.example.com`） |
+| `SENTRY_MCP_ORGANIZATION_SLUG` | — | 将工具限定到某个具体组织 |
+| `SENTRY_MCP_PROJECT_SLUG` | — | 将工具限定到某个具体项目 |
+| `SENTRY_MCP_SKILLS` | — | 以逗号分隔的技能过滤器（`inspect`、`seer`、`triage`、`project-management`） |
+| `SENTRY_MCP_COMMAND` | — | 启动本地 MCP 服务器的命令（仅 `stdio` 模式） |
+| `SENTRY_MCP_ARGS` | — | 本地 MCP 命令的参数（仅 `stdio` 模式） |
+
+若要运行本地 Sentry MCP 服务器而非托管端点：
+
+```bash
+SENTRY_MCP_MODE=stdio
+SENTRY_MCP_COMMAND=npx
+SENTRY_MCP_ARGS=@sentry/mcp-server@latest
+SENTRY_MCP_AUTH_TOKEN=your_sentry_user_auth_token
+```
+
+<Info>
+`search_events` 与 `search_issues` 工具会翻译自然语言查询，因此要求在 MCP 服务器的环境中配置 `OPENAI_API_KEY`。MCP 服务器的其余功能无需该变量即可工作。
+</Info>
+
+### 方式 3：持久化存储
+
+```json
+{
+  "version": 1,
+  "integrations": [
+    {
+      "id": "sentry-mcp-prod",
+      "service": "sentry_mcp",
+      "status": "active",
+      "credentials": {
+        "url": "https://mcp.sentry.dev/mcp",
+        "mode": "streamable-http",
+        "auth_token": "your_sentry_user_auth_token",
+        "organization_slug": "my-org"
+      }
+    }
+  ]
+}
+```
+
+## 凭证
+
+在账号设置中创建一个 Sentry **用户认证 token（user auth token）**，至少授予 `org:read` 以进行只读调查。仅当你启用分诊或项目管理类技能时，才额外添加写入作用域。
+
+## 工具
+
+| 工具 | 用途 |
+| --- | --- |
+| `list_sentry_tools` | 列出所连接 Sentry MCP 服务器暴露的工具 |
+| `call_sentry_tool` | 调用指定的 Sentry MCP 工具（issue 查询、追踪获取、Seer 分析等） |
+
+典型流程：先调用 `list_sentry_tools`，再用选定的名称与参数调用 `call_sentry_tool`。
+
+同一条连接还会把每个 Sentry MCP 工具以独立的类型化工具形式提供给智能体，命名为 `mcp__sentry__<tool>`（例如 `mcp__sentry__search_issues`），并沿用服务器自带的描述与参数 schema。服务器标记为只读的工具可像普通读取操作一样直接执行；其余工具则会像 `call_sentry_tool` 一样请求批准。无需额外配置。如果你还配置了一个名为 `sentry` 的[自定义 MCP 服务器](/integrations/mcp-servers)，该名称将保留给它，上述类型化工具则不会添加。
+
+## 验证
+
+```bash
+opensre integrations verify sentry_mcp
+```
+
+检查成功时会连接到 MCP 服务器，并报告它发现了多少个工具（详情格式：`Sentry MCP connected via {mode} ({endpoint}); discovered N tool(s).`）。
+
+## 故障排查
+
+| 现象 | 解决办法 |
+| --- | --- |
+| token 缺失或无效 | 确认用户认证 token 至少具有 `org:read` |
+| 无法访问托管 MCP | 允许对 `mcp.sentry.dev` 的出站 HTTPS 访问 |
+| 自托管工具缺失 | 设置 `SENTRY_MCP_HOST`（并按需设置 URL / mode） |
+| `search_events` / `search_issues` 失败 | 在 MCP 服务器环境中设置 `OPENAI_API_KEY` |
+
+## 安全
+
+- 除非你需要写入类技能，否则尽量只授予 `org:read`。
+- 将 `SENTRY_MCP_AUTH_TOKEN` 存放在 `.env` 或你的密钥管理服务中，不要放进版本控制。
+- 尽可能用 `SENTRY_MCP_ORGANIZATION_SLUG` / `SENTRY_MCP_PROJECT_SLUG` 缩小作用域。

@@ -1,0 +1,48 @@
+---
+title: "常见问题（FAQ）"
+description: "关于 OpenSRE 的常见问题。"
+---
+
+<AccordionGroup>
+  <Accordion title="什么是 OpenSRE？">
+    OpenSRE 是一个面向 AI SRE 智能体（agent）的开源框架，用于解答关于生产系统的问题。它会利用你的可观测性（observability）技术栈、云端上下文和运维手册（runbook），并将结果发送到 Slack、本地文件或其他消息渠道。受支持的工具请参阅[集成总览](/integrations)。
+  </Accordion>
+
+  <Accordion title="如何入门？">
+    安装 OpenSRE，登录，然后向它提问：
+
+    ```bash
+    curl -fsSL https://install.opensre.com | bash -s -- -dc
+    opensre
+    opensre ask "why did checkout latency increase today?"
+    ```
+
+    完整流程参见[快速上手](/getting-started/quickstart)。
+  </Accordion>
+
+  <Accordion title="应该选择哪种部署方式？">
+    大多数用户从本地 CLI 开始（先用 `curl` 安装，再运行 `opensre` 登录，并使用 `opensre integrations setup` 配置你希望 OpenSRE 查询的工具）。如果需要由组织托管的运行环境，请使用 [app.opensre.com](https://app.opensre.com) 上的[企业版设置](/install/install-enterprise)。在 Web 应用中连接的集成同样会被所有已登录的 Shell 和 CLI 使用，并且对于同一服务，其优先级高于本地配置。
+
+    托管与自托管网关选项见[部署](/guides/deployment)。
+  </Accordion>
+
+  <Accordion title="可以自行托管 OpenSRE 吗？">
+    可以。以 `web`、`gateway` 或 `scheduler` 模式部署仓库中的 Docker 镜像，并设置 `LLM_PROVIDER` 及对应提供商的 API 密钥（例如 `LLM_PROVIDER=anthropic` 时设置 `ANTHROPIC_API_KEY`）。参见[部署](/guides/deployment)与[环境变量](/install/environment-variables)。
+  </Accordion>
+
+  <Accordion title="支持哪些模型提供商？">
+    已登录的交互式 Shell（interactive shell）使用由账户托管的模型。其他主机以及不依赖账户的 CLI 工作流则通过 `LLM_PROVIDER` 支持 Anthropic、OpenAI、OpenRouter、TrustedRouter、DeepSeek、Gemini、Bedrock、Azure OpenAI，以及基于 CLI 的提供商。提供商矩阵与故障排查见 [LLM 提供商](/platform/llm-providers)。
+  </Accordion>
+
+  <Accordion title="OpenSRE 能与现有工具集成吗？">
+    大多数情况下可以。OpenSRE 可与可观测性平台（Datadog、Grafana、Sentry）、云环境（AWS、Kubernetes）、事件（incident）工具（PagerDuty、incident.io）、数据库以及消息渠道（Slack、Telegram）集成。浏览[集成总览](/integrations)，并在配置完成后运行 `opensre integrations verify`。
+  </Accordion>
+
+  <Accordion title="不带参数运行 opensre 会发生什么？">
+    运行 `opensre` 会（首次）为你完成登录并启动交互式 Shell。首个提示会提供一个演示：你可以选择对其中一个仓库进行 CI/CD 分析，也可以按 **E** 跳过。之后即可用自然语言描述问题。`/help`、`/status`、`/demo`、`/verify datadog` 等斜杠命令记录在 [Shell 命令](/getting-started/interactive-shell-commands)。
+  </Accordion>
+
+  <Accordion title="安全与遥测是如何处理的？">
+    OpenSRE 支持在调用外部 LLM 之前进行可逆的[脱敏](/platform/masking)，并通过[交互式 Shell 隐私](/platform/interactive-shell-privacy)对命令历史进行脱敏。匿名产品遥测可通过 `OPENSRE_NO_TELEMETRY=1` 禁用。安全漏洞请报告至 `support@opensre.com`。
+  </Accordion>
+</AccordionGroup>
