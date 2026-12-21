@@ -13,6 +13,8 @@ import { pathToFileURL } from 'node:url';
 
 export const TRIGGER_LABELS = ['translate', 'sync', 'design'];
 export const AWAITING_DEPLOY_LABEL = 'awaiting-deploy';
+// request 需求单（repo-request 表单 + request label）归 request-on-issue.yml 管线
+export const REQUEST_LABEL = 'request';
 const MODES = ['run', 'sync', 'design', 'compare'];
 
 // Windows Git Bash 下 gh CLI 发的 /continue 会被 MSYS 路径转换成 C:/Program Files/Git/continue
@@ -62,6 +64,9 @@ export function route({ event, label = '', comment = '', mode = 'run', title = '
   }
   if (event === 'issue_comment') {
     if (!isCommandComment(comment)) return skip('非 /continue、/reply 评论');
+    // request 需求单由 request-on-issue.yml 管线处理（其续跑词是裸 continue/继续）：
+    // 防止 /continue 在需求单上误触本管线回「表单解析失败」噪音并误打 blocked label
+    if (labels.includes(REQUEST_LABEL)) return skip('request 需求单，由 request-on-issue 管线处理');
   } else if (event !== 'workflow_dispatch') {
     return skip(`未知事件 ${event}`);
   }

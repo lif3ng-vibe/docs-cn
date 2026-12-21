@@ -272,6 +272,7 @@ npm run build        # dist/ 可直接用 npm run preview 预览
 
 检查源站更新：Actions「检查源站更新」手动 dispatch（site=all 或选单站）；发现更新后可开「更新已收录站点」issue 增量跟进（见下行）。
 增量同步更新：检出变更后开「更新已收录站点」issue（check summary 有一键命令），打 sync label 后 CI 只译变更页并重新上线（>200 页回帖分批；上游删页跟随删除）。
+任意需求：开「任意需求（全库修改）」issue 描述任何仓库级需求（管线/工具链/文档/工作流皆可），打 `request` label 后 CI 全库分析并回帖 2-3 个修改方案；回复 `continue`（可带方案号与修订，如 `continue 2`）CI 在 `request/issue-<编号>` 分支自动执行，完成后按表单「执行方式」自动合并 master 或开 PR——全程 CI 运行不占本地算力（触发词与翻译管线的 `/continue` 区分：这里是裸 `continue`）。
 
 ## 许可
 
