@@ -24,7 +24,7 @@
 
 | 批次 | 内容 | 页数 | 规模 | 状态 |
 |---|---|---|---|---|
-| 1 | 改+增「运行 Pi」：models +94/-18、llama-cpp +69/-39、terminal-setup +58/-1、windows +44/-2、sessions +20/-4、tmux +6、usage 2/2、shell-aliases 1/1；新增 nvidia-rtx-llama-cpp（96 行） | 9 | ~+390/-66 | ⬜ |
+| 1 | 改+增「运行 Pi」：models +94/-18、llama-cpp +69/-39、terminal-setup +58/-1、windows +44/-2、sessions +20/-4、tmux +6、usage 2/2、shell-aliases 1/1；新增 nvidia-rtx-llama-cpp（96 行） | 9 | ~+390/-66 | ✅（2026-12-21 批 1，commit 号见 git log 同日「批次 1」提交） |
 | 2 | 改「自定义 Pi」+「快速开始」：quickstart +7/-3、mcp +41/-12、packages +24、prompt-templates 1/1、skills 1/1、themes 2/2 | 6 | ~+77/-21 | ⬜ |
 | 3 | 改+增「参考」：cli +41/-16、codemode +37/-11、providers +28/-4、settings +18/-11、environment-variables 9/5、compaction 5/5、keybindings 5/4、slash-commands 3/2、rpc 4/2、rpc-commands 2/2、message-types 2/1、session-format 1/1；新增 models-configuration（324 行）、subscriptions（118 行） | 14 | ~+178/-51 +442 新 | ⬜ |
 | 4 | 改「基于 Pi 构建」（除 extensions）：tui +74、custom-provider +60/-2、sdk 2/2、cli-integration 1/1 | 4 | ~+137/-5 | ⬜ |
@@ -39,4 +39,8 @@
 
 ## 下一步
 
-STATUS=`paused:needs-input`：已在 issue #25 回帖变更清单与分批方案，等用户 `/reply` 确认（或调整）批方案后，新 run RESUME=1 按批次 1→6 执行，每批 commit+push+回帖。
+用户已 `/reply 按推荐执行`（2026-12-21）。RESUME=1 按批次 1→6 执行中：批次 1 已完成（9 页：8 改 + 1 新增；models「使用分类模型」节改名「使用决策模型」并留 `<a id="use-classifier-models">` 兼容锚；llama-cpp 默认端口 8080→9931 等；GLOSSARY 已补 10 条术语）。下一步：批次 2（quickstart、mcp、packages、prompt-templates、skills、themes）。
+
+## 追加阶段（用户 2026-12-21 /reply 指示）
+
+批次 1-6 翻译全部完成后：**出 10 个设计候选**（impeccable 风格 mockup + Playwright 截图，checkpoint push 后 raw 内嵌回帖）→ needs-input 暂停等用户选择 → 用户选定后新 run 按选定方向做新 UI 开发，完成后才进入上线（STATUS=done → workflow auto 合并）。**本轮翻译完不直接 done。**

@@ -55,3 +55,9 @@ set -g extended-keys on
 Pi 支持这些版本所使用的 xterm `modifyOtherKeys` 格式。重启 tmux 并重复上述验证步骤。
 
 对于更旧的版本，请升级 tmux 或在 tmux 之外使用 Pi，不要依赖修饰键 Enter 快捷键。
+
+## 已知问题
+
+| 问题 | 影响版本 | 解决办法 |
+|---|---|---|
+| 启动时编辑器中出现 `c0c/0c0c/0c0c` 之类的文本（[tmux#4749](https://github.com/tmux/tmux/issues/4749)） | tmux 3.6 | 升级 tmux。更换 Pi 的主题没有帮助。 |

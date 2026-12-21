@@ -70,6 +70,17 @@ Pi、pi（命令名）、pi-coding-agent、MCP、RPC、SDK、CLI、TUI、JSON、
 | read-only | 只读 |
 | approval | 批准 |
 | changelog | 更新日志 |
+| decision model | 决策模型 |
+| chat model | 对话模型 |
+| reasoning effort level | 思考投入级别 |
+| draft model | 草稿模型 |
+| system tray | 系统托盘 |
+| conhost | 控制台主机（conhost），后文径用 conhost |
+| Program Resume Protocol | 程序恢复协议 |
+| alternate screen | 备用屏幕 |
+| fullscreen / regular mode | 全屏模式 / 常规模式 |
+
+> 以上 2026-12-21 增量同步批次 1 补充（原表之下新增，术语首现仍附英文原词）。
 
 ## 排版规范（全站统一）
 

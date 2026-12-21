@@ -17,6 +17,7 @@ Pi 使用扩展按键协议（extended-key protocol），让终端能够把 `Shi
 | 未检测到内联图片或颜色 | [覆盖自动检测的能力](#覆盖自动检测的能力) |
 | 输入法候选窗口出现在错误位置 | [WezTerm](#wezterm) 或 [IntelliJ IDEA](#intellij-idea-集成终端) |
 | 修饰键只在 tmux 中失效 | [在 tmux 中运行 Pi](tmux.md) |
+| Pi 退出后，移动鼠标或输入时会把 `[<35;12;5M` 或 `[;;;129:3u` 之类的文本输入到 shell 提示符中 | [Pi 被杀死后恢复终端](#pi-被杀死后恢复终端) |
 
 使用 `/hotkeys` 查看 Pi 当前生效的快捷键。要修改它们，参见[按键绑定](keybindings.md)。
 
@@ -42,7 +43,7 @@ Kitty 无需额外配置即可支持所需的键盘协议。
 
 ## Apple Terminal
 
-只要终端支持，Pi 就会启用增强按键上报。如果 Terminal.app 对 `Shift+Enter` 仍然只发送普通的 Return，Pi 会启用 macOS 本地修饰键回退，将其视为 `Shift+Enter`。
+只要终端支持，Pi 就会启用增强按键上报。如果 Terminal.app 对 `Shift+Enter` 仍然只发送普通的 Return 或 `ESC` + Return，Pi 会启用 macOS 本地修饰键回退，将其视为 `Shift+Enter`。不按住 Shift 的 `ESC` + Return 仍然是 `Alt+Enter`。
 
 该回退仅在 Pi 与 Terminal.app 运行在同一台 Mac 上时有效。当 Pi 通过 SSH 运行在另一台机器上时，它无法读取本地修饰键状态。
 
@@ -172,6 +173,8 @@ Windows Terminal 使用 Pi 在 Windows 和 WSL 上的默认快捷键。完整列
 
 ### 转发 Shift+Enter
 
+当 Pi 在 Windows 上原生运行时，它会检查本地 Shift 键的状态，在按住 Shift 期间把普通的 Return 或 `ESC` + Return 视为 `Shift+Enter`。该回退在 WSL 或 SSH 中不起作用。如果 `Shift+Enter` 仍然被当作提交，请显式转发它。
+
 使用 `Ctrl+Shift+,` 或通过 **Settings > Open JSON file** 打开 Windows Terminal 的 `settings.json`。将以下对象加入其 `actions` 数组：
 
 ```json
@@ -218,7 +221,33 @@ Pi 会自动检测 OSC 8 超链接、内联图片协议和真彩色（truecolor�
 
 设置项优先于环境变量。未设置或取值为 `auto` 时保留自动检测。
 
+GNU screen 只有在 `~/.screenrc` 中设置 `truecolor on`（screen 4.7 或更高版本）后才会转发真彩色，因此当 `TERM` 以 `screen` 开头时，Pi 使用 256 色。如果你已启用该选项，请设置 `PI_TRUE_COLOR=1`。
+
 只在整个终端链路都支持某个能力时才强制启用。不支持的转义序列可能破坏渲染。权威取值定义参见[环境变量](environment-variables.md#pi-%E8%BF%9B%E7%A8%8B%E9%85%8D%E7%BD%AE)与[设置](settings.md)。
+
+## Pi 被杀死后恢复终端
+
+Pi 在运行期间会开启按键、鼠标和粘贴上报，在全屏模式下还会启用备用屏幕（alternate screen）。退出时它会把它们全部关闭。如果 Pi 被杀死（`kill -9`、任务管理器、内存不足），这些模式会保持开启，shell 会把上报内容当作输入打进提示符。
+
+真正的解决办法是找出是什么杀死了 Pi 并让它停下来。在终端里查找 `JavaScript heap out of memory`，或者查找会结束这个进程的脚本或 IDE，并把你发现的内容[提交 issue](https://github.com/earendil-works/pi/issues)。
+
+要重置终端，请在受影响的窗格中运行以下命令。重新启动并退出一次 Pi 是不够的。
+
+bash 或 zsh：
+
+```bash
+printf '\e[<16u\e[=0;1u\e[>4;0m\e[?2004;1000;1002;1003;1004;1006l\e[?7;25h'
+```
+
+PowerShell：
+
+```powershell
+$e = [char]27; [Console]::Write("$e[<16u$e[=0;1u$e[>4;0m$e[?2004;1000;1002;1003;1004;1006l$e[?7;25h")
+```
+
+如果提示符仍然显示 Pi 退出前的最后一个画面，请再运行 `printf '\e[?1049l'` 或 `[Console]::Write("$([char]27)[?1049l")`。仅限这种情况使用：否则它会干扰 shell 的行编辑器。
+
+如果无法在这个窗格中输入，可以在另一个标签页里启动 Pi 并让它执行：“用 Pi 终端设置文档里的重置序列，重置我的另一个终端标签页。”然后在修好的那个标签页里按 `Ctrl+C` 清空这一行。
 
 ## 程序状态
 
@@ -233,3 +262,31 @@ Pi 通过[程序状态协议（Program Status Protocol，OSC 7501）](https://ww
 | `idle` | Pi 已启动，或你取消了运行。 |
 
 上报内容绝不包含提示词或模型输出。Pi 只在终端应答了协议的能力询问之后才发送上报；tmux 和 screen 不会转发这些上报。设置 `PI_PROGRAM_STATUS=1` 可跳过询问直接发送，设置 `PI_PROGRAM_STATUS=0` 可将其关闭。
+
+## 程序恢复
+
+Pi 通过[程序恢复协议（Program Resume Protocol，OSC 7577）](https://www.superlogical.com/rex/docs/build/program-resume)告诉终端，在终端重启之后如何把会话恢复回来。支持该协议的终端会在环境中设置 `OSC7577_TOKEN`；只有在该变量已设置时 Pi 才会上报。
+
+这条命令包含恢复会话所需的一切信息，因为终端运行它时并没有 Pi 的环境：会话 ID（如果会话是从会话目录之外打开的，则是其文件路径）；当相关文件夹不是默认位置时的 `--agent-dir` 和 `--session-dir`；以及 Pi 启动时使用的限制与资源标志，按输入原样记录（工具、扩展、技能、提示词模板、主题、上下文文件、系统提示词、项目信任、`--models`）。例如 `pi --session <id> -t read,grep`。终端会在会话所在目录中运行这条命令。其余标志都被省略，因为会话本身保存着模型、思考级别和名称。Pi 在你退出时打印的命令与此相同，只是不会重复列出这些标志。
+
+当你启动、恢复或分叉一个会话时，以及新会话产生第一条消息后，Pi 会更新这条命令。在新会话还没有任何消息时、在你退出时（`Ctrl+D`、连按两次 `Ctrl+C`、`/quit`），以及——如果 Pi 启动时带了标志——在你从另一个目录打开会话时（因为标志里的相对路径会指向别处），Pi 会移除这条命令。当终端关闭或重启并因此结束 Pi 时，Pi 会保留这条命令不动，以便终端之后恢复它。
+
+只有存在信任该命令的规则时，终端才会恢复它。带 `flags` 表的 Rex 规则目前对 Pi 还不生效（Node 会覆盖 Rex 用来比对的命令行），所以要为你使用的每种标志组合各添加一条规则，标志顺序与你输入时完全一致。在 Rex 的 `init.lua` 中：
+
+```lua
+-- One rule per command: the words after `pi`, as Pi reports them.
+local function trust_pi(name, ...)
+	rex.set("resume.trust.pi_" .. name, { command = { "pi", ... } })
+end
+
+local id = rex.match.uuid
+trust_pi("plain", "--session", id)
+trust_pi("readonly", "--session", id, "-t", "read,grep,find,ls")
+trust_pi("readonly_noext", "--session", id, "-t", "read,grep,find,ls", "--no-extensions")
+-- A separate profile set with PI_CODING_AGENT_DIR and PI_CODING_AGENT_SESSION_DIR: absolute paths, before --session
+trust_pi("work", "--agent-dir", "/home/you/.pi/work/agent", "--session-dir", "/home/you/.pi/work/agent/sessions", "--session", id)
+```
+
+以任何规则都没有列出的标志组合启动的 Pi，恢复后会变成一个普通的 shell，而不是去掉标志后再恢复。
+
+Pi 在启动时会从自己的环境中移除 `OSC7577_TOKEN`，因此它启动的 shell、编辑器和扩展进程无法替换它的命令，也无法注册自己的命令。终端是否恢复命令、何时恢复，由终端自行决定。
