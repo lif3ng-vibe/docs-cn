@@ -29,7 +29,7 @@
 | 3 | 改+增「参考」：cli +41/-16、codemode +37/-11、providers +28/-4、settings +18/-11、environment-variables 9/5、compaction 5/5、keybindings 5/4、slash-commands 3/2、rpc 4/2、rpc-commands 2/2、message-types 2/1、session-format 1/1；新增 models-configuration（324 行）、subscriptions（118 行） | 14 | ~+178/-51 +442 新 | ✅（2026-12-21 批 3，commit 号见 git log 同日「批次 3」提交） |
 | 4 | 改「基于 Pi 构建」（除 extensions）：tui +74、custom-provider +60/-2、sdk 2/2、cli-integration 1/1 | 4 | ~+137/-5 | ✅（2026-12-21 批 4，commit 号见 git log 同日「批次 4」提交） |
 | 5 | 重写 `extensions.md`：上游 6 节 300 行 → 17 节 3410 行，整页重译（单回复装不下，分节子代理拼接）+ 锚点回修 | 1 | ~3410 行重译 | ✅（2026-12-21 批 5，commit 号见 git log 同日「批次 5」提交） |
-| 6 | 终检收尾：docs.json 导航 3 条中文落位 + 残留扫描 + CJK 粗体闭合扫描 + `mintlify validate` + 带 base 构建演练 + progress 对齐 → done | — | — | ⬜ |
+| 6 | 终检收尾：docs.json 导航 3 条中文落位 + 残留扫描 + CJK 粗体闭合扫描 + `mintlify validate` + 带 base 构建演练 + progress 对齐 → done | — | — | ✅（2026-12-21 批 6：锚点校验修复 extensions.md 出链 27 处——17 处批 5 拼装 `((#…))` 双括号语法 + 5 处跨页 EN 锚 + 5 处页内方法锚，全部回修到 dist 实测中文 slug 后 CLEAN；models-configuration.md 删上游 HTML 注释消 MDX parse warning；残留扫描仅预期类别（兼容锚/UI 保留文案/代码示例）；粗体字面 CLEAN；带 base 构建演练 export 0 退出 44 页、45891 引用加前缀、llms.txt/sitemap 绝对 URL 正确；validate 仅剩 .translation-state 状态文件无害告警） |
 
 排序逻辑：先小改后大改（extensions 留到倒数第二），额度中断时已落地批次价值最大；批次 1-4 旧译文增量复用 + 新增段翻译，批次 5 全新翻译。
 
@@ -39,7 +39,9 @@
 
 ## 下一步
 
-用户已 `/reply 按推荐执行`（2026-12-21）。RESUME=1 按批次 1→6 执行中：批次 1（commit 01bd3bd5）、批次 2（commit 58be4237）、批次 3 已完成（参考组 12 改 + models-configuration/subscriptions 两新页；docs.json 导航 3 条新页落位已提前在本批完成：nvidia-rtx-llama-cpp 入「运行 Pi」、models-configuration/subscriptions 入「参考」，JSON 校验通过；settings「更新、遥测与警告」节改名「更新与警告」无入链；GLOSSARY 补 plan/套餐、session affinity、guardrails、worker、multiplexer 等）。备忘：mcp.md 查找工具锚已回补 `codemode.md#%E6%9F%A5%E6%89%BE%E5%B7%A5%E5%85%B7`。批次 4 已完成（tui 新增最小自定义屏幕节、custom-provider 新增重定向/兼容端点/混合操作模型三节与设备码登录、sdk 模型运行时释放与空闲排队语义、cli-integration length 停止原因；GLOSSARY 补 loader/blocked）。批次 5 已完成：extensions.md 按 12 分节子代理并行重译后脚本拼装（139 标题与 EN 一一对齐、242 代码围栏配平、20 个 `<a id>` 兼容锚保留、页内锚全解析、站内 4 处入链锚全部保活：工具暴露/MCP 服务器/ui-与模式/interact-with-the-user；ToC 按中文锚重生成）。下一步：批次 6（终检收尾：validate + 带 base 构建演练 + progress 对齐），随后进入设计候选阶段。
+用户已 `/reply 按推荐执行`（2026-12-21）。翻译批次 1→6 全部完成：批次 1（commit 01bd3bd5）、批次 2（58be4237）、批次 3（0d4e7452，参考组 12 改 + models-configuration/subscriptions 两新页；docs.json 导航 3 条新页落位）、批次 4（131d3ea0）、批次 5（86c631c2，extensions.md 整页重写重译）、批次 6（终检收尾：extensions.md 出链 27 处断锚回修至 CLEAN + models-configuration MDX 注释清理 + 带 base 构建演练全绿，commit 号见本日「批次 6」提交）。中途曾于 08:00 额度耗尽暂停，用户 08:16 `/continue` 续跑完成批次 6。
+
+**当前下一步：追加设计阶段**——出 10 个设计候选（impeccable Read mode 口径，单文件 HTML mockup：文档站首页 hero + 文档页侧边栏/正文/代码块/表格，用站内真实中文内容渲染），Playwright 1280×800 截图存 `.translation-state/design-drafts/`，checkpoint push 后 raw 内嵌回帖 → needs-input 暂停等用户 `/reply 选 X`。用户选定后新 run 按选定方向做新 UI 开发，完成后才进入上线（STATUS=done）。**本轮翻译完不直接 done。**
 
 ## 追加阶段（用户 2026-12-21 /reply 指示）
 

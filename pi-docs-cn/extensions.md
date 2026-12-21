@@ -156,7 +156,7 @@ pi -e ./my-extension.ts
 }
 ```
 
-设置也接受以 `builtin:<name>` 条目形式出现的内置扩展；参见 [设置](settings.md#resources)。要通过 npm 或 git 以 Pi 包的形式分享扩展，参见 [Pi 包](packages.md)。
+设置也接受以 `builtin:<name>` 条目形式出现的内置扩展；参见 [设置](settings.md#%E8%B5%84%E6%BA%90)。要通过 npm 或 git 以 Pi 包的形式分享扩展，参见 [Pi 包](packages.md)。
 
 ## 可用导入
 
@@ -173,7 +173,7 @@ Pi 会把这些导入映射到自己的副本，因此扩展与 Pi 共享同一�
 
 npm 依赖同样可用。在扩展旁边（或父目录中）放一个 `package.json`，运行 `npm install`，来自 `node_modules/` 的导入就会被自动解析。
 
-对于用 `pi install`（npm 或 git）安装的分布式 Pi 包，运行时依赖必须放在 `dependencies` 中；`devDependencies` 不会被安装。不要把上面由宿主提供的包列进 `dependencies`。参见 [声明依赖](packages.md#declare-dependencies)。
+对于用 `pi install`（npm 或 git）安装的分布式 Pi 包，运行时依赖必须放在 `dependencies` 中；`devDependencies` 不会被安装。不要把上面由宿主提供的包列进 `dependencies`。参见 [声明依赖](packages.md#%E5%A3%B0%E6%98%8E%E4%BE%9D%E8%B5%96)。
 
 ### 工具参数 Schema 与 TypeBox
 
@@ -253,7 +253,7 @@ export default async function (pi: ExtensionAPI) {
 }
 ```
 
-这种模式让获取到的模型在正常启动期间可用，也能供 `pi --list-models` 使用。如果模型列表在 Pi 运行期间会变化，请改为实现 `refreshModels`；参见 [pi.registerProvider()](#piregisterprovidername-config)。
+这种模式让获取到的模型在正常启动期间可用，也能供 `pi --list-models` 使用。如果模型列表在 Pi 运行期间会变化，请改为实现 `refreshModels`；参见 [pi.registerProvider()](#pi-registerprovider-name-config)。
 
 ### 长期存续的资源与关闭
 
@@ -472,7 +472,7 @@ pi.on("resources_discover", async (event, _ctx) => {
 
 #### mcp_servers_change
 
-在扩展绑定完成之后，当某个扩展注册或注销 MCP 服务器时触发。`event.servers` 列出变更之后所有已注册的服务器。处理此事件会将该扩展标记为负责连接已注册服务器的扩展；参见 [MCP 服务器]((#mcp-servers))。
+在扩展绑定完成之后，当某个扩展注册或注销 MCP 服务器时触发。`event.servers` 列出变更之后所有已注册的服务器。处理此事件会将该扩展标记为负责连接已注册服务器的扩展；参见 [MCP 服务器](#mcp-%E6%9C%8D%E5%8A%A1%E5%99%A8)。
 
 ### 会话事件
 
@@ -818,7 +818,7 @@ pi.on("tool_execution_end", async (event, ctx) => {
 });
 ```
 
-当调用来自另一个工具时，这三个事件以及 `tool_call`、`tool_result` 都会携带 `parentToolCallId`；参见[调用其他工具]((#calling-other-tools))。
+当调用来自另一个工具时，这三个事件以及 `tool_call`、`tool_result` 都会携带 `parentToolCallId`；参见[调用其他工具](#%E8%B0%83%E7%94%A8%E5%85%B6%E4%BB%96%E5%B7%A5%E5%85%B7)。
 
 #### context
 
@@ -1175,11 +1175,11 @@ pi.on("input", async (event, ctx) => {
 
 ## ExtensionContext
 
-所有处理器都会收到 `ctx: ExtensionContext`。工具的 `execute()` 收到的是 `ExtensionToolContext`，它在后者基础上增加了 `ctx.tools` 与 `ctx.executeTool()`（见 [调用其他工具]((#calling-other-tools))）。命令处理器收到的则是 [`ExtensionCommandContext`](#extensioncommandcontext)。
+所有处理器都会收到 `ctx: ExtensionContext`。工具的 `execute()` 收到的是 `ExtensionToolContext`，它在后者基础上增加了 `ctx.tools` 与 `ctx.executeTool()`（见 [调用其他工具](#%E8%B0%83%E7%94%A8%E5%85%B6%E4%BB%96%E5%B7%A5%E5%85%B7)）。命令处理器收到的则是 [`ExtensionCommandContext`](#extensioncommandcontext)。
 
 ### ctx.ui
 
-用于用户交互的 UI 方法。完整说明见 [自定义 UI]((#custom-ui))。
+用于用户交互的 UI 方法。完整说明见 [自定义 UI](#%E8%87%AA%E5%AE%9A%E4%B9%89-ui)。
 
 ### ctx.mode
 
@@ -1238,7 +1238,7 @@ ctx.sessionManager.getLeafId()              // Current leaf entry ID
 
 `streamSimple()` 返回一个 `AssistantMessageEventStream`。遍历它即可接收响应事件，await `.result()` 即可得到最终消息。初始化失败会产生错误事件和错误结果。
 
-对于非对话模型，`findOfType()`、`getModelsOfType()`、`getAvailableOfType()` 和 `getModelOfType()` 用于查找图像模型（image model）与决策模型（decision model，即 `"classifier"`），`classify()` 和 `generateImages()` 则会调用它们。参见 [使用决策模型](models.md#use-decision-models) 和 [使用图像模型](models.md#use-image-models)。
+对于非对话模型，`findOfType()`、`getModelsOfType()`、`getAvailableOfType()` 和 `getModelOfType()` 用于查找图像模型（image model）与决策模型（decision model，即 `"classifier"`），`classify()` 和 `generateImages()` 则会调用它们。参见 [使用决策模型](models.md#%E4%BD%BF%E7%94%A8%E5%86%B3%E7%AD%96%E6%A8%A1%E5%9E%8B) 和 [使用图像模型](models.md#%E4%BD%BF%E7%94%A8%E5%9B%BE%E5%83%8F%E6%A8%A1%E5%9E%8B)。
 
 ### ctx.signal
 
@@ -1391,7 +1391,7 @@ if (result.cancelled) {
 选项：
 - `parentSession`：要记录在新会话头部（header）的父会话文件
 - `setup`：在 `withSession` 运行前修改新会话的 `SessionManager`
-- `withSession`：在一个全新的替换会话上下文中执行切换后的工作。不要使用捕获的旧 `pi` / 命令 `ctx`；参见[会话替换生命周期与易错点]((#session-replacement-lifecycle-and-footguns))。
+- `withSession`：在一个全新的替换会话上下文中执行切换后的工作。不要使用捕获的旧 `pi` / 命令 `ctx`；参见[会话替换生命周期与易错点](#%E4%BC%9A%E8%AF%9D%E6%9B%BF%E6%8D%A2%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F%E4%B8%8E%E6%98%93%E9%94%99%E7%82%B9)。
 
 ### ctx.fork(entryId, options?)
 
@@ -1417,7 +1417,7 @@ if (cloneResult.cancelled) {
 选项：
 - `position`：`"before"`（默认）在所选用户消息之前分叉，并把该提示词恢复到编辑器中
 - `position`：`"at"` 复制穿过所选条目的活动路径，但不恢复编辑器文本
-- `withSession`：在一个全新的替换会话上下文中执行切换后的工作。不要使用捕获的旧 `pi` / 命令 `ctx`；参见[会话替换生命周期与易错点]((#session-replacement-lifecycle-and-footguns))。
+- `withSession`：在一个全新的替换会话上下文中执行切换后的工作。不要使用捕获的旧 `pi` / 命令 `ctx`；参见[会话替换生命周期与易错点](#%E4%BC%9A%E8%AF%9D%E6%9B%BF%E6%8D%A2%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F%E4%B8%8E%E6%98%93%E9%94%99%E7%82%B9)。
 
 ### ctx.navigateTree(targetId, options?)
 
@@ -1454,7 +1454,7 @@ if (result.cancelled) {
 ```
 
 选项：
-- `withSession`：在一个全新的替换会话上下文中执行切换后的工作。不要使用捕获的旧 `pi` / 命令 `ctx`；参见[会话替换生命周期与易错点]((#session-replacement-lifecycle-and-footguns))。
+- `withSession`：在一个全新的替换会话上下文中执行切换后的工作。不要使用捕获的旧 `pi` / 命令 `ctx`；参见[会话替换生命周期与易错点](#%E4%BC%9A%E8%AF%9D%E6%9B%BF%E6%8D%A2%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F%E4%B8%8E%E6%98%93%E9%94%99%E7%82%B9)。
 
 要发现可用的会话，可使用静态方法 `SessionManager.list()` 或 `SessionManager.listAll()`：
 
@@ -1583,7 +1583,7 @@ pi.on("agent_settled", () => {
 
 ### pi.on(event, handler)
 
-订阅事件。返回一个取消订阅函数，且只移除该次注册。事件类型与返回值参见 [事件]((#events))。
+订阅事件。返回一个取消订阅函数，且只移除该次注册。事件类型与返回值参见 [事件](#%E4%BA%8B%E4%BB%B6)。
 
 ```typescript
 const unsubscribe = pi.on("agent_end", async (event) => {
@@ -1596,9 +1596,9 @@ const unsubscribe = pi.on("agent_end", async (event) => {
 
 ### pi.registerTool(definition)
 
-注册一个可供 LLM 调用的自定义工具。完整细节参见 [自定义工具]((#custom-tools))。
+注册一个可供 LLM 调用的自定义工具。完整细节参见 [自定义工具](#%E8%87%AA%E5%AE%9A%E4%B9%89%E5%B7%A5%E5%85%B7)。
 
-`pi.registerTool()` 在扩展加载期间和启动之后均可调用。你可以在 `session_start`、命令处理器或其他事件处理器内部调用它。新工具会在同一会话中立即刷新，因此无需 `/reload` 就会出现在 `pi.getAllTools()` 中。注册工具即激活它，除非它设置了 `defaultActive: false`，或设置了 `direct`、`model-only` 以外的 [exposure]((#tool-exposure))。
+`pi.registerTool()` 在扩展加载期间和启动之后均可调用。你可以在 `session_start`、命令处理器或其他事件处理器内部调用它。新工具会在同一会话中立即刷新，因此无需 `/reload` 就会出现在 `pi.getAllTools()` 中。注册工具即激活它，除非它设置了 `defaultActive: false`，或设置了 `direct`、`model-only` 以外的 [exposure](#%E5%B7%A5%E5%85%B7%E6%9A%B4%E9%9C%B2)。
 
 用 `pi.setActiveTools()` 在运行时启用或禁用工具（包括动态添加的工具）。
 
@@ -1641,7 +1641,7 @@ pi.registerTool({
 
 ### pi.sendMessage(message, options?)
 
-向会话注入一条自定义消息。自定义消息参与 LLM 上下文。对于不应发送给 LLM 的持久化纯 TUI 内容，请改用 [`pi.appendEntry()`](#piappendentrycustomtype-data) 搭配 [`pi.registerEntryRenderer()`](#piregisterentryrenderercustomtype-renderer)。
+向会话注入一条自定义消息。自定义消息参与 LLM 上下文。对于不应发送给 LLM 的持久化纯 TUI 内容，请改用 [`pi.appendEntry()`](#pi-appendentry-customtype-data) 搭配 [`pi.registerEntryRenderer()`](#pi-registerentryrenderer-customtype-renderer)。
 
 ```typescript
 pi.sendMessage({
@@ -1834,7 +1834,7 @@ const userScoped = commands.filter((command) => command.sourceInfo.scope === "us
 
 ### pi.registerMessageRenderer(customType, renderer)
 
-为带有你的 `customType` 的自定义消息注册自定义 TUI 渲染器。自定义消息通过 `pi.sendMessage()` 创建，参与 LLM 上下文。参见 [自定义 UI]((#custom-ui))。
+为带有你的 `customType` 的自定义消息注册自定义 TUI 渲染器。自定义消息通过 `pi.sendMessage()` 创建，参与 LLM 上下文。参见 [自定义 UI](#%E8%87%AA%E5%AE%9A%E4%B9%89-ui)。
 
 ### pi.registerMarkdownTransformer(transformer, options?)
 
@@ -1969,7 +1969,7 @@ pi.setActiveTools(["read", "bash"]); // Only read and bash
 
 ### pi.registerPendingNamespace(namespace, ready) / pi.getPendingNamespaces()
 
-声明一个[命名空间]((#tool-exposure))，其工具尚未就绪、仍在陆续注册，例如仍在启动中的服务器所带的工具。工具必须命名为 `<namespace.name>__<tool>`。在 `ready` 落定（settle）之前，该命名空间处于待定（pending）状态：`ready` 兑现即表示工具已注册完毕；拒绝则说明工具为何不会到来。再次声明同名命名空间会替换先前的声明。`pi.getPendingNamespaces()` 以 `{ namespace, ready }` 的形式返回待定的命名空间。
+声明一个[命名空间](#%E5%B7%A5%E5%85%B7%E6%9A%B4%E9%9C%B2)，其工具尚未就绪、仍在陆续注册，例如仍在启动中的服务器所带的工具。工具必须命名为 `<namespace.name>__<tool>`。在 `ready` 落定（settle）之前，该命名空间处于待定（pending）状态：`ready` 兑现即表示工具已注册完毕；拒绝则说明工具为何不会到来。再次声明同名命名空间会替换先前的声明。`pi.getPendingNamespaces()` 以 `{ namespace, ready }` 的形式返回待定的命名空间。
 
 ```typescript
 const lab = { name: "lab", description: "Lab tools" };
@@ -2163,7 +2163,7 @@ pi.registerCommand("my-setup-teardown", {
 
 ### pi.registerMcpServer(name, config) / pi.unregisterMcpServer(name) / pi.getMcpServers()
 
-为当前会话注册一个 MCP 服务器。参见 [MCP 服务器]((#mcp-servers))。
+为当前会话注册一个 MCP 服务器。参见 [MCP 服务器](#mcp-%E6%9C%8D%E5%8A%A1%E5%99%A8)。
 
 ### pi.registerToolRenderer(resolver)
 
@@ -2218,7 +2218,7 @@ export default function (pi: ExtensionAPI) {
 }
 ```
 
-请从 `getBranch()` 重建，而不是从每个条目重建：被弃置的分支代表的是另一段历史。不应送达模型的持久数据请改用 [`pi.appendEntry()`](#piappendentrycustomtype-data)。
+请从 `getBranch()` 重建，而不是从每个条目重建：被弃置的分支代表的是另一段历史。不应送达模型的持久数据请改用 [`pi.appendEntry()`](#pi-appendentry-customtype-data)。
 
 <a id="register-tools"></a>
 
@@ -2352,8 +2352,8 @@ async execute(toolCallId, params) {
 | 字段 | 用途 |
 |---|---|
 | `defaultActive` | 设为 `false` 可将工具注册为未激活；`--tools`、`defaultTools` 设置或 `pi.setActiveTools()` 会激活它 |
-| `exposure`、`namespace`、`annotations`、`reachesTools`、`prepareLoadout`、`directCallError` | 控制模型和其他工具如何触达该工具；参见 [工具暴露]((#tool-exposure)) |
-| `renderShell`、`renderCall`、`renderResult` | 自定义渲染；参见 [自定义渲染]((#custom-rendering)) |
+| `exposure`、`namespace`、`annotations`、`reachesTools`、`prepareLoadout`、`directCallError` | 控制模型和其他工具如何触达该工具；参见 [工具暴露](#%E5%B7%A5%E5%85%B7%E6%9A%B4%E9%9C%B2) |
+| `renderShell`、`renderCall`、`renderResult` | 自定义渲染；参见 [自定义渲染](#%E8%87%AA%E5%AE%9A%E4%B9%89%E6%B8%B2%E6%9F%93) |
 | `constrainedSampling` | 针对工具参数的可选提供商侧约束采样（constrained sampling）请求 |
 
 如果在注册前先把工具定义赋给一个变量，请使用 `defineTool()` 以保留参数类型推断。
@@ -2463,7 +2463,7 @@ pi.registerTool({
 
 文件工具会先按原样使用给定的路径。当这个路径什么都指不到时，`read`、`edit`、`ls`、`grep` 和 `find` 会尝试那些模型经常写错的拼法（macOS 截图文件名中的 U+202F 写成普通空格、U+00A0 或 U+3000 写成普通空格、分解重音符号、弯引号）；`write` 永远不会这样做。使用自定义 operations 时，它们通过 `exists` 返回 `false`（`ls`、`find`），或通过 `access`（`read`、`edit`）与 `isDirectory`（`grep`）以 `code` 为 `ENOENT` 的错误拒绝，来得知某个路径什么都指不到；其他任何拒绝（包括 `ENOTDIR`）都会终止这次查找，并按当时所用的拼法上报。没有自定义 operations 时，这些工具通过 `lstat` 在本地查找，因此按原样拼写就能命中的文件夹或悬空链接同样会直接胜出。上文中的 `test -r` 对缺失文件和不可读文件都会失败，所以它的读取不会尝试其他拼法。
 
-`create*ToolDefinition()` 工厂函数（如 `createReadToolDefinition()`）返回完整的工具定义——包括内置的提示词条目和准则——可服务于同样的目的。渲染无需复制：以内置名称注册的工具，对其省略的每个槽位都会继承内置渲染器（参见 [覆盖内置工具]((#overriding-built-in-tools))）。
+`create*ToolDefinition()` 工厂函数（如 `createReadToolDefinition()`）返回完整的工具定义——包括内置的提示词条目和准则——可服务于同样的目的。渲染无需复制：以内置名称注册的工具，对其省略的每个槽位都会继承内置渲染器（参见 [覆盖内置工具](#%E8%A6%86%E7%9B%96%E5%86%85%E7%BD%AE%E5%B7%A5%E5%85%B7)）。
 
 **Operations 接口**：`ReadOperations`、`WriteOperations`、`EditOperations`、`BashOperations`、`PowerShellOperations`、`LsOperations`、`GrepOperations`、`FindOperations`
 
@@ -2493,7 +2493,7 @@ const bashTool = createBashTool(cwd, {
 });
 ```
 
-变量语义参见 [Shell 工具的会话环境](environment-variables.md#shell-tool-session-environment)。带 `--ssh` 标志的完整 SSH 示例参见 [examples/extensions/ssh.ts](../examples/extensions/ssh.ts)。
+变量语义参见 [Shell 工具的会话环境](environment-variables.md#shell-%E5%B7%A5%E5%85%B7%E7%9A%84%E4%BC%9A%E8%AF%9D%E7%8E%AF%E5%A2%83)。带 `--ssh` 标志的完整 SSH 示例参见 [examples/extensions/ssh.ts](../examples/extensions/ssh.ts)。
 
 ### 输出截断
 
@@ -2707,7 +2707,7 @@ renderResult(result, { expanded }, theme, context) {
 2. 保持加载器工具（如 `search_tools`）处于活动状态。
 3. 在加载器执行期间，用期望的活动工具名调用 `pi.setActiveTools()`。名称必须已经注册；未知名称与 `hidden` 名称会被忽略。
 
-Pi 还内置了一个 `tool_search` 工具。用 `exposure: "deferred"` 注册工具即可让它被 `tool_search` 找到，而不必自己编写加载器；参见[工具暴露]((#tool-exposure))。
+Pi 还内置了一个 `tool_search` 工具。用 `exposure: "deferred"` 注册工具即可让它被 `tool_search` 找到，而不必自己编写加载器；参见[工具暴露](#%E5%B7%A5%E5%85%B7%E6%9A%B4%E9%9C%B2)。
 
 #### 搜索工具示例
 
@@ -2834,7 +2834,7 @@ pi.on("tool_call", async (event, ctx) => {
 
 编排其他工具的工具可以在自身活动期间用 `prepareLoadout(loadout)` 调整模型看到的内容。每当活动工具变化时它都会运行，并接收已声明的工具、可调用的工具，以及每个已注册工具及其暴露方式、命名空间与提示词指引。它返回已声明工具（包括它自己）的替换 `descriptions`，以及 `hiddenDeclarations`：请求省略其声明、但仍保持活动且可调用的活动工具。在它活动期间，`directCallError(name, loadout)` 提供模型调用本轮所没有的工具时的错误文本，取代 `Tool <name> not found`，例如指示应通过脚本调用某个工具（对它一无所知的工具返回 undefined）；它在调用发生时被调用，传入当时的装载。在轮次期间被激活的工具（由 `tool_search` 在顺序批次中激活）会出现在 `loadout.declared` 中，但本轮仍然缺失，因此对已声明的工具应返回 undefined。默认系统提示词会在工具列表与规则中省略被隐藏的工具，并在文件读取器被隐藏时不在技能提示中点名任何工具，因此编排工具应当自行展示这些工具的指引。`codemode` 只使用这些钩子、`exposure`、`reachesTools` 与 `ctx.executeTool()`，因此另一个工具可以用不同的名称实现相同的行为。
 
-触达其他工具的工具用 `reachesTools(input)` 声明一次调用可能触达哪些工具：返回 `"all"`，或输入中可能指名这些工具的词语，其中一个词会匹配名称包含它的每个工具或命名空间。`tool_search` 返回 `"all"`。延迟注册工具的扩展会在其 `tool_call` 处理器中使用它，在调用运行前完成注册该调用所需的工具，就像 MCP 扩展对仍在连接中的服务器所做的那样。自身需要等待[待定命名空间](#piregisterpendingnamespacenamespace-ready--pigetpendingnamespaces)的工具则返回 `[]`，`codemode` 就是如此：其脚本的调用会等待它们所需的工具。MCP 扩展也只有在同名工具声明了 `reachesTools` 时，才会为 MCP 工具激活 `codemode` 或 `tool_search`。
+触达其他工具的工具用 `reachesTools(input)` 声明一次调用可能触达哪些工具：返回 `"all"`，或输入中可能指名这些工具的词语，其中一个词会匹配名称包含它的每个工具或命名空间。`tool_search` 返回 `"all"`。延迟注册工具的扩展会在其 `tool_call` 处理器中使用它，在调用运行前完成注册该调用所需的工具，就像 MCP 扩展对仍在连接中的服务器所做的那样。自身需要等待[待定命名空间](#pi-registerpendingnamespace-namespace-ready-/-pi-getpendingnamespaces)的工具则返回 `[]`，`codemode` 就是如此：其脚本的调用会等待它们所需的工具。MCP 扩展也只有在同名工具声明了 `reachesTools` 时，才会为 MCP 工具激活 `codemode` 或 `tool_search`。
 
 ### 调用其他工具
 

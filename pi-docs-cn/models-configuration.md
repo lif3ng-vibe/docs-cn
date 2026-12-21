@@ -2,7 +2,6 @@
 title: "模型配置"
 ---
 
-<!-- This file is generated from TypeScript source. Do not edit it manually; run npm run generate:references. -->
 
 本参考列出 `models.json` 的所有字段。示例见[配置兼容端点](models.md#%E9%85%8D%E7%BD%AE%E5%85%BC%E5%AE%B9%E7%AB%AF%E7%82%B9)，文件位置见[配置](configuration.md#%E6%99%BA%E8%83%BD%E4%BD%93%E7%9B%AE%E5%BD%95)。
 
