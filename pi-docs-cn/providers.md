@@ -9,6 +9,8 @@ title: "提供商"
 
 用 `/login [provider]` 查看某提供商支持的方式。Amazon Bedrock 和 Google Vertex AI 还可以使用隐式云凭据（ambient cloud credentials）。
 
+要使用你已付费的套餐，参见[订阅](subscriptions.md)。
+
 ## 交互式认证
 
 运行 `/login` 并选择一个提供商。Pi 会引导你完成其 OAuth 或 API 密钥流程，并把得到的凭据保存在 [`auth.json`](configuration.md#%E6%99%BA%E8%83%BD%E4%BD%93%E7%9B%AE%E5%BD%95) 中。
@@ -49,7 +51,7 @@ pi
 | ZAI Coding Plan（中国版） | `ZAI_CODING_CN_API_KEY` |
 | OpenCode Zen 与 Go | `OPENCODE_API_KEY` |
 | Radius | `RADIUS_API_KEY` |
-| TypeSafe（[分类模型](models.md#%E4%BD%BF%E7%94%A8%E5%88%86%E7%B1%BB%E6%A8%A1%E5%9E%8B)） | `TYPESAFE_API_KEY` |
+| TypeSafe（[决策模型](models.md#%E4%BD%BF%E7%94%A8%E5%86%B3%E7%AD%96%E6%A8%A1%E5%9E%8B)） | `TYPESAFE_API_KEY` |
 | Hugging Face | `HF_TOKEN` |
 | Fireworks | `FIREWORKS_API_KEY` |
 | Together AI | `TOGETHER_API_KEY` |
@@ -59,8 +61,10 @@ pi
 | MiniMax | `MINIMAX_API_KEY` |
 | MiniMax（中国版） | `MINIMAX_CN_API_KEY` |
 | Moonshot AI（国际与中国） | `MOONSHOT_API_KEY` |
-| Qwen Token Plan 与个人版 | `QWEN_TOKEN_PLAN_API_KEY` |
-| Qwen Token Plan（中国版） | `QWEN_TOKEN_PLAN_CN_API_KEY` |
+| Qwen Token Plan 团队版 | `QWEN_TOKEN_PLAN_TEAM_API_KEY` |
+| Qwen Token Plan 团队版（中国版） | `QWEN_TOKEN_PLAN_TEAM_CN_API_KEY` |
+| Qwen Token Plan 个人版 | `QWEN_TOKEN_PLAN_INDIVIDUAL_API_KEY` |
+| Qwen Token Plan 个人版（中国版） | `QWEN_TOKEN_PLAN_INDIVIDUAL_CN_API_KEY` |
 | Xiaomi MiMo | `XIAOMI_API_KEY` |
 | Xiaomi MiMo Token Plan（中国版） | `XIAOMI_TOKEN_PLAN_CN_API_KEY` |
 | Xiaomi MiMo Token Plan（阿姆斯特丹） | `XIAOMI_TOKEN_PLAN_AMS_API_KEY` |
@@ -83,7 +87,7 @@ Anthropic 还把 `ANTHROPIC_OAUTH_TOKEN` 识别为 API 凭据，把 `ANTHROPIC_A
 }
 ```
 
-Pi 在首次需要该密钥时运行命令，并为其标准输出缓存整个进程生命周期。输出为空、超时或非零退出都会让密钥保持未解析状态，直到 Pi 重启。
+Pi 在首次需要该密钥时运行命令，并为其标准输出缓存整个进程生命周期。输出为空、超时或非零退出都会让密钥保持未解析状态：`/login` 会把该提供商显示为 `stored key did not resolve`。要重试（例如在登录密钥管理器之后），可在 `/login` 中再次输入同一条 `!command`，或重启 Pi。
 
 ## 提供商专属配置
 
@@ -114,6 +118,26 @@ Radius 还提供 MCP 服务器，Pi 可以为你管理 Radius。
 Radius 目前处于早期 alpha 阶段，迭代迅速。详情参见[radius.earendil.com](https://radius.earendil.com)。
 
 Radius 认证使用其网关目录，并缓存刷新后的模型元数据以供日后离线启动。在 `models.json` 中配置的自定义 Radius 网关使用自己的目录，而不是继承公开的 `radius.pi.dev` 目录。
+
+### OpenRouter
+
+用 `/login openrouter` 或 `OPENROUTER_API_KEY` 进行认证。
+
+有密钥时，Pi 只列出该密钥可使用的 OpenRouter 对话模型，并附上该密钥的上下文大小、最大输出与价格。这些信息来自 OpenRouter 的 `/models/user` 端点，反映的是在 OpenRouter 中设置的防护措施（guardrails）与提供商限制。图像模型与决策模型不做过滤。
+
+Pi 会在后台刷新该列表：交互模式下启动时、打开 `/model` 时、`/login` 之后，以及执行 `pi update --models` 时。最后一次列表会被保存，供离线、`pi -p` 与 RPC 模式使用。在 `/login` 之外切换密钥后，前一个密钥的列表会保留到下次刷新为止。
+
+区域端点会把模型过滤到其所在区域。要使用某个区域端点，请在[`models.json`](models.md#%E9%85%8D%E7%BD%AE%E5%85%BC%E5%AE%B9%E7%AB%AF%E7%82%B9)中设置 base URL：
+
+```json
+{
+  "providers": {
+    "openrouter": { "baseUrl": "https://us.openrouter.ai/api/v1" }
+  }
+}
+```
+
+如果 base URL 在 `/models/user` 处拒绝该密钥，或没有该端点（例如把某个代理配置成了 OpenRouter 的 base URL），Pi 会列出所有 OpenRouter 模型。
 
 ### Azure OpenAI
 

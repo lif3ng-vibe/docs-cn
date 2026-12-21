@@ -80,6 +80,14 @@ Pi、pi（命令名）、pi-coding-agent、MCP、RPC、SDK、CLI、TUI、JSON、
 | alternate screen | 备用屏幕 |
 | fullscreen / regular mode | 全屏模式 / 常规模式 |
 | stateless revision | 无状态修订版 |
+| guardrails | 防护措施 |
+| multiplexer | 多路复用器 |
+| worker（codemode/Bun） | worker（暂不译） |
+| reasoning items | 推理条目 |
+| plan（付费套餐） | 套餐 |
+| session affinity | 会话亲和性 |
+| message threads | 消息线程 |
+| adaptive thinking | 自适应思考 |
 
 > 以上 2026-12-21 增量同步批次 1 补充（原表之下新增，术语首现仍附英文原词）。
 

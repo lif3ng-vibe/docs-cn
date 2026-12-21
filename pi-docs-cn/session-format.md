@@ -114,7 +114,7 @@ interface SessionEntryBase {
 
 ### UsageEntry
 
-记录不对应助手消息、也不参与 LLM 上下文的按模型归类的用量。`kind` 是标识该操作的任意字符串；例如，缓存预热使用 `"cache_warm"`。
+记录不对应助手消息、也不参与 LLM 上下文的按模型归类的用量。`kind` 是标识该操作的任意字符串；例如，缓存预热使用 `"cache_warm"`。扩展可以通过 [`pi.appendUsage()`](extensions.md) 写入用量条目。
 
 ```json
 {"type":"usage","id":"f6g7h8i9","parentId":"e5f6g7h8","timestamp":"2024-12-03T14:08:00.000Z","kind":"cache_warm","provider":"anthropic","model":"claude-sonnet-4-5","usage":{"input":0,"output":0,"cacheRead":50000,"cacheWrite":0,"totalTokens":50000,"cost":{"input":0,"output":0,"cacheRead":0.015,"cacheWrite":0,"total":0.015}}}

@@ -4,6 +4,8 @@ title: "设置参考"
 
 本参考列出用户可配置的设置项、类型、默认值和用途。项目设置覆盖 agent 目录设置。资源列表则会合并。文件位置与信任行为参见[配置](configuration.md)。
 
+在 `settings.json` 中添加 `"$schema": "https://pi.dev/schemas/settings.schema.json"`，即可获得编辑器校验与补全。
+
 ## 模型与思考
 
 <a id="model-cycling"></a>
@@ -17,8 +19,11 @@ title: "设置参考"
 | `thinkingBudgets` | object | 内置预算 | `minimal`、`low`、`medium` 和 `high` 思考级别的 token 预算。 |
 | `enabledModels` | `string[]` | 所有可用模型 | 用于启动选择和模型循环切换的模型模式。格式与 `--models` 相同。 |
 | `hideThinkingBlock` | boolean | `false` | 在对话记录中隐藏思考块。 |
-| `showCacheMissNotices` | boolean | `false` | 显示重大缓存未命中、缓存预热成功、压缩用量以及提供商恢复的通知。 |
-| `cacheWarming` | `"off" \| "streaming" \| "idle"` | `"streaming"` | 在运行期间保持符合条件的提供商提示词缓存热度；设为 `"idle"` 则在运行间隙保持。仅限全局设置。 |
+| `notices.cacheMisses` | boolean | `false` | 当响应重新计费提示词缓存的相当一部分时显示通知，例如切换模型或出现空闲间隔之后。 |
+| `notices.cacheWarming` | boolean | `false` | 显示缓存预热请求的成本。 |
+| `notices.compactionCosts` | boolean | `false` | 显示压缩和分支摘要的成本。 |
+| `notices.reasoningDrops` | boolean | `false` | 当提供商从请求中丢弃推理条目（reasoning items）时显示通知，例如前缀不匹配后的 OpenAI 推理条目，或恢复期间的 Anthropic 思考块。 |
+| `cacheWarming` | `"off" \| "streaming" \| "idle"` | `"idle"` | 在运行期间保持符合条件的提供商提示词缓存热度；设为 `"idle"` 时，运行间隙仍最多保持 30 分钟。`"streaming"` 仅在运行期间预热。仅限全局设置。 |
 
 只有当模型声明了缓存有效期、且 Pi 估算可避免的缓存未命中成本不低于 $0.05 时，缓存预热才会运行。刷新用量计入会话总量，但不进入模型上下文。`/session` 会显示下一次决定；扩展可以用 `cache_warming_decision` 覆盖它。参见[提示词缓存有效期](models.md#prompt-cache-lifetimes)。
 
@@ -40,8 +45,8 @@ title: "设置参考"
 | 设置 | 类型 | 默认值 | 说明 |
 |---|---|---|---|
 | `defaultTools` | `string[]` | `read`、`bash`、`edit`、`write` | 启动时启用的工具。普通名称替换默认值；`+name` 添加工具，`-name` 移除工具。空数组禁用所有内置工具，但不影响扩展或 SDK 工具。 |
-| `codemode.mode` | `"on"` \| `"only"` | `"on"` | `codemode` 工具激活时如何呈现其他工具。`on`：已声明的工具在其描述后附加从脚本调用它们的说明，`codemode` 只列出未声明的工具。`only`：`codemode` 列出脚本可调用的所有工具，已启用的内置与扩展工具对模型隐藏，模型只能通过 `codemode` 访问它们。 |
-| `codemode.inlineBudget` | number | `3000` | `codemode` 工具描述可用于工具声明的估算 token 数（字符数 / 4）。放不下的工具会被略过，用 `searchTools()` 查找。`0` 表示只列出命名空间。 |
+| `codemode.mode` | `"on"` \| `"only"` | `"on"` | `codemode` 工具激活时如何呈现其他工具。`on`：已声明的工具在其描述后附加从脚本调用它们的说明，`codemode` 提示词区块只列出未声明的工具。`only`：该区块还会连同各自声明一起列出已启用的内置与扩展工具，它们对模型隐藏，模型只能通过 `codemode` 访问它们。 |
+| `codemode.inlineBudget` | number | `0` | `codemode` 提示词区块可用于工具声明的估算 token 数（字符数 / 4）。放不下的工具只列出名称，或只列出其命名空间，脚本用 `api()` 查找它们的 API。 |
 
 可用的内置工具是 `read`、`bash`、`powershell`、`edit`、`write`、`grep`、`find` 和 `ls`。`defaultTools` 还可以指名 `codemode` 和 `tool_search`（由内置扩展注册为非激活状态），以及其他注册为非激活状态的扩展工具。
 
@@ -64,13 +69,14 @@ CLI 工具选项只对一次调用覆盖此设置。仅含 `+name` 和 `-name` �
 | 设置 | 类型 | 默认值 | 说明 |
 |---|---|---|---|
 | `sessionDir` | string | agent 会话目录 | 会话存储目录。相对路径从工作目录解析。`PI_CODING_AGENT_SESSION_DIR` 和 `--session-dir` 会覆盖此设置。 |
+| `sessionShareDestination` | `"auto" \| "gist" \| "radius"` | `"auto"` | `/share` 使用的目的地。`auto` 在已通过认证时使用 Radius，否则创建 GitHub gist。`gist` 始终使用 gist。`radius` 需要 Radius 认证，且绝不回退到 gist。 |
 
 ### 压缩
 
 | 设置 | 类型 | 默认值 | 说明 |
 |---|---|---|---|
 | `compaction.enabled` | boolean | `true` | 启用自动压缩。 |
-| `compaction.reserveTokens` | number | `16384` | 为模型响应预留的 token 数。 |
+| `compaction.reserveTokens` | number | `16384` | 空闲上下文 token 数低于该值时开始自动压缩。 |
 | `compaction.keepRecentTokens` | number | `20000` | 不做摘要而保留的近期 token 数。 |
 | `compaction.modelOverrides` | object | 无 | 按精确 `provider/modelId` 键控的各模型 token 设置。 |
 
@@ -104,7 +110,7 @@ CLI 工具选项只对一次调用覆盖此设置。仅含 `+name` 和 `-name` �
 | `showHardwareCursor` | boolean | `false` | 使用终端光标而非 Pi 绘制的光标。Pi 仍会为输入法定位它。 |
 | `terminal.showImages` | boolean | `true` | 受支持时显示内联图片。 |
 | `terminal.imageWidthCells` | number | `60` | 内联图片的首选宽度（以终端单元格计）。 |
-| `terminal.clearOnShrink` | boolean | `false` | 渲染内容缩小时清空空行。 |
+| `terminal.clearOnShrink` | boolean | `false` | 渲染内容缩小时清空空行。未设置时，`PI_CLEAR_ON_SHRINK=1` 可启用它。 |
 | `terminal.showTerminalProgress` | boolean | `false` | 在终端标签页显示 OSC 9;4 进度。 |
 | `terminal.hyperlinks` | `boolean \| "auto"` | `"auto"` | 覆盖 OSC 8 超链接检测。 |
 | `terminal.images` | `"kitty" \| "iterm2" \| "auto" \| false` | `"auto"` | 覆盖内联图片协议检测。 |
@@ -113,6 +119,7 @@ CLI 工具选项只对一次调用覆盖此设置。仅含 `+name` 和 `-name` �
 | `images.blockImages` | boolean | `false` | 阻止图片发送给模型。 |
 | `markdown.codeBlockIndent` | string | `"  "` | 用于缩进渲染后代码块的前缀。 |
 | `markdown.mermaid` | `"off" \| "final" \| "streaming"` | `"streaming"` | Mermaid 渲染模式。 |
+| `markdown.showLinkUrls` | boolean | `false` | 在链接文字之后打印链接目标，即便终端已使链接可点击也是如此。 |
 
 格式与平台细节参见[主题](themes.md)和[终端设置](terminal-setup.md)。
 
@@ -122,8 +129,8 @@ CLI 工具选项只对一次调用覆盖此设置。仅含 `+name` 和 `-name` �
 |---|---|---|---|
 | `transport` | `"auto" \| "sse" \| "websocket" \| "websocket-cached"` | `"auto"` | 支持多种传输方式的 AI 提供商的首选传输方式。 |
 | `httpProxy` | string | 无 | 作为 `HTTP_PROXY` 和 `HTTPS_PROXY` 应用于 Pi 管理的 HTTP 客户端的代理 URL。**只能在 agent 目录设置中设置**。 |
-| `httpIdleTimeoutMs` | number | `300000` | HTTP 头与响应体的空闲超时（毫秒）。设为 `0` 禁用。 |
-| `websocketConnectTimeoutMs` | number | `15000` | WebSocket 连接超时（毫秒）。设为 `0` 禁用。 |
+| `httpIdleTimeoutMs` | number \| `"disabled"` | `300000` | HTTP 头与响应体的空闲超时（毫秒）。设为 `0` 或 `"disabled"` 禁用。 |
+| `websocketConnectTimeoutMs` | number \| `"disabled"` | `15000` | WebSocket 连接超时（毫秒）。设为 `0` 或 `"disabled"` 禁用。 |
 | `retry.enabled` | boolean | `true` | 为瞬时故障启用自动的智能体级重试。 |
 | `retry.maxRetries` | number | `3` | 智能体级重试的最大次数。 |
 | `retry.baseDelayMs` | number | `2000` | 指数退避的初始延迟（毫秒）。 |
@@ -141,6 +148,7 @@ CLI 工具选项只对一次调用覆盖此设置。仅含 `+name` 和 `-name` �
 | `shellPath` | string | 平台默认值 | 自定义 shell 可执行文件路径。支持开头的 `~`。 |
 | `shellCommandPrefix` | string | 无 | 前置到每条 shell 命令的前缀。 |
 | `npmCommand` | `string[]` | `npm` | 用于 npm 包查找与安装的命令和参数。 |
+| `selfUpdateCommand` | `string[]` | 无 | `pi update` 更新 Pi 自身时运行的命令和参数，含 `{packageName}`、`{version}` 和 `{installSpec}` 占位符。`PI_SELF_UPDATE_COMMAND` 优先。**只能在 agent 目录设置中设置**。参见[自定义更新命令](cli.md#%E8%87%AA%E5%AE%9A%E4%B9%89%E6%9B%B4%E6%96%B0%E5%91%BD%E4%BB%A4)。 |
 
 shell 配置参见[shell 别名](shell-aliases.md)，包管理器行为参见[Pi 包](packages.md)。
 
@@ -161,11 +169,10 @@ shell 配置参见[shell 别名](shell-aliases.md)，包管理器行为参见[Pi
 
 内置扩展在 `extensions` 中名为 `builtin:mcp`、`builtin:llama.cpp`、`builtin:codemode` 和 `builtin:tool-search`。它们默认加载；`-builtin:mcp` 可禁用其中一个。项目设置中的 `+builtin:<name>` 或 `-builtin:<name>` 条目会覆盖用户设置。`pi config` 在 Built-in 下列出它们。`--no-extensions` 也会禁用它们，`-e builtin:<name>` 则显式加载其中一个。
 
-## 更新、遥测与警告
+## 更新与警告
 
 | 设置 | 类型 | 默认值 | 说明 |
 |---|---|---|---|
-| `collapseChangelog` | boolean | `false` | 更新后显示精简的更新日志。 |
-| `enableInstallTelemetry` | boolean | `true` | 启用匿名的安装/更新上报和所选提供商归因头。不控制更新检查。 |
+| `collapseChangelog` | boolean | `false` | 更新后显示精简的更新日志。还会把扩展包的更新日志压缩为每个包一行。 |
 | `enableAnalytics` | boolean | `false` | 选择加入分析数据共享。目前仅由实验性的首次运行设置使用。 |
 | `warnings.anthropicExtraUsage` | boolean | `true` | 当 Anthropic 订阅认证可能使用付费超额用量时发出警告。 |

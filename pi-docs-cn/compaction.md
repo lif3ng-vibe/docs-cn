@@ -34,7 +34,7 @@ Pi 有两种摘要机制：
 contextTokens > contextWindow - reserveTokens
 ```
 
-默认情况下，`reserveTokens` 为 16384 token（可在 `~/.pi/agent/settings.json` 或 `<project-dir>/.pi/settings.json` 中配置）。这是为 LLM 的响应预留的空间。
+默认情况下，`reserveTokens` 为 16384 token（可在 `~/.pi/agent/settings.json` 或 `<project-dir>/.pi/settings.json` 中配置）。它只决定压缩何时开始。摘要请求使用模型的输出上限，必要时会下调，使输入与输出都能装进上下文窗口。
 
 在多轮智能体运行期间，Pi 会在工具执行完毕、其结果被追加之后、开始下一条助手响应之前，检查规范的投影上下文。如果越过阈值，Pi 会在 `prepareNextTurn` 期间执行压缩，然后在 `turn_start` 之前执行既有的追赶式引导轮询。当已完成的工具批次终止了运行、且没有排队消息需要再次响应时，会跳过这一轮间检查。Pi 还会在新的用户提示词之前进行检查，并在底层运行结束后执行最后的溢出恢复尝试。
 
@@ -281,13 +281,14 @@ path/to/changed.ts
 
 ```
 [User]: What they said
-[Assistant thinking]: Internal reasoning
 [Assistant]: Response text
 [Assistant tool calls]: read(path="foo.ts"); edit(path="bar.ts", ...)
 [Tool result]: Output from tool
 ```
 
 这可以防止模型把它当作一段要继续的对话。
+
+思考块会被省略。提供商返回的是对真实推理内容的摘要，而重放的思考通常并不属于模型实时上下文的一部分，因此纳入它可能使摘要请求比它所摘要的上下文还要大。
 
 序列化时，工具结果会被截断到 2000 字符。超出该限制的内容会被替换为一个标记，指明被截断的字符数。这样可以把摘要请求控制在合理的 token 预算内，因为工具结果（尤其是来自 `read` 和 `bash` 的结果）通常是上下文体积的最大贡献者。
 
@@ -348,7 +349,6 @@ pi.on("session_before_compact", async (event, ctx) => {
   );
   // Returns:
   // [User]: message text
-  // [Assistant thinking]: thinking content
   // [Assistant]: response text
   // [Assistant tool calls]: read(path="..."); bash(command="...")
   // [Tool result]: output text
@@ -433,7 +433,7 @@ pi.on("session_before_tree", async (event, ctx) => {
 | 设置项 | 默认值 | 说明 |
 |---------|---------|-------------|
 | `enabled` | `true` | 启用自动压缩 |
-| `reserveTokens` | `16384` | 为 LLM 响应预留的 token 数 |
+| `reserveTokens` | `16384` | 空闲上下文 token 数低于该值时启动自动压缩 |
 | `keepRecentTokens` | `20000` | 保留（不摘要）的近期 token 数 |
 
 设置 `"enabled": false` 即可禁用自动压缩。你仍然可以用 `/compact` 手动压缩。
@@ -456,7 +456,7 @@ pi.on("session_before_tree", async (event, ctx) => {
 }
 ```
 
-对于具有 1M 上下文窗口的模型，这一覆盖会在超过 600K token 时触发压缩，并保留常规的 20000 近期 token。其他模型仍使用常规的 16384 token 预留。`reserveTokens` 还会影响摘要输出上限（以模型的最大输出 token 为上限）；它不仅仅是触发阈值。
+对于具有 1M 上下文窗口的模型，这一覆盖会在超过 600K token 时触发压缩，并保留常规的 20000 近期 token。其他模型仍使用常规的 16384 token 预留。
 
 键是精确且区分大小写的 `provider/modelId` 值，包括模型 ID 中的任何斜杠。`reserveTokens` 和 `keepRecentTokens` 各自独立回退：从模型覆盖到常规设置，再到内置默认值。取值必须是非负安全整数。匹配的模型覆盖中若存在无效值，读取时会报错；只有被省略的字段才回退到常规设置。模型覆盖条目必须是对象。常规 token 设置无效时，读取即报错，即使活动模型有有效的覆盖也一样。只有被省略的常规值才使用内置默认值。`enabled` 始终是全局的，不区分模型。
 

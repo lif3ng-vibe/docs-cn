@@ -142,7 +142,7 @@ interface AssistantMessage {
 }
 ```
 
-`responseModel` 在具体响应模型与所请求的模型不同时记录该提供商响应模型。`responseId`、`providerThinkingLevel`、`thinkingLevel`、`diagnostics` 和 `rawStopReason` 保留提供商或运行时细节。
+`responseModel` 记录提供商上报的具体模型（当提供商有上报时）。它可能与所请求的模型相同。`responseId`、`providerThinkingLevel`、`thinkingLevel`、`diagnostics` 和 `rawStopReason` 保留提供商或运行时细节。
 
 `"pending"` 用于流式传输中的部分助手消息。`message_end` 中已完成的消息带有终止性的停止原因，且 Pi 不会把 `"pending"` 的助手消息持久化到会话 JSONL 中。
 
@@ -212,6 +212,7 @@ interface BashExecutionMessage {
   cancelled: boolean;
   truncated: boolean;
   fullOutputPath?: string;
+  fullOutputError?: string; // why the full output could not be saved, when truncated
   excludeFromContext?: boolean;
   timestamp: number;
 }

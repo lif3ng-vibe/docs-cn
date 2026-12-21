@@ -14,6 +14,7 @@ Pi 暴露可分配按键绑定的命名动作，例如 `app.session.new`。你�
 
 ```json
 {
+  "$schema": "https://pi.dev/schemas/keybindings.schema.json",
   "app.session.new": "ctrl+shift+n",
   "app.session.tree": ["ctrl+shift+t", "alt+shift+t"]
 }
@@ -72,8 +73,8 @@ Pi 暴露可分配按键绑定的命名动作，例如 `app.session.new`。你�
 
 | 按键绑定 ID | 默认值 | 说明 |
 |---|---|---|
-| `tui.editor.deleteCharBackward` | `backspace` | 向后删除一个字符 |
-| `tui.editor.deleteCharForward` | `delete`, `ctrl+d` | 向前删除一个字符 |
+| `tui.editor.deleteCharBackward` | `backspace`, `shift+backspace` | 向后删除一个字符 |
+| `tui.editor.deleteCharForward` | `delete`, `shift+delete`, `ctrl+d` | 向前删除一个字符 |
 | `tui.editor.deleteWordBackward` | `ctrl+w`, `alt+backspace` | 向后删除一个词 |
 | `tui.editor.deleteWordForward` | `alt+d`, `alt+delete` | 向前删除一个词 |
 | `tui.editor.deleteToLineStart` | `ctrl+u` | 删除到行首 |
@@ -99,7 +100,7 @@ Pi 暴露可分配按键绑定的命名动作，例如 `app.session.new`。你�
 
 #### 全屏
 
-全屏模式下，这些动作控制对话记录，并优先于使用相同按键的编辑器动作。
+全屏模式下，这些动作控制对话记录，并优先于使用相同按键的编辑器动作。当浮层（overlay）或可滚动列表——如自动补全、`/settings` 或模型选择器——获得焦点时，滚动与提示词跳转动作会作用于它们而不是对话记录，因此 `tui.select.pageUp` 和 `tui.select.pageDown` 会移动列表选择。对话记录搜索动作继续可用。
 
 | 按键绑定 ID | 默认值 | 说明 |
 |---|---|---|
@@ -127,7 +128,7 @@ Pi 暴露可分配按键绑定的命名动作，例如 `app.session.new`。你�
 | `app.exit` | `ctrl+d` | 退出（编辑器为空时） |
 | `app.suspend` | `ctrl+z`（Windows 上为无） | 挂起到后台 |
 | `app.editor.external` | `ctrl+g` | 在外部编辑器中打开（`externalEditor`、`$VISUAL`、`$EDITOR`、Windows 上的 Notepad，或其他平台的 `nano`） |
-| `app.clipboard.pasteImage` | `ctrl+v`（Windows 和 WSL 上为 `alt+v`） | 从剪贴板粘贴 macOS 上的文件、图片或文本 |
+| `app.clipboard.pasteImage` | `ctrl+v`（Windows 和 WSL 上为 `alt+v`、`ctrl+v`） | 从剪贴板粘贴 macOS 上的文件、图片或文本 |
 
 在原生 Windows 上，`app.suspend` 没有默认绑定，因为 Windows 终端不支持 Unix 作业控制。手动指定后，Pi 会显示状态消息而不是挂起。WSL 使用正常的 `ctrl+z` 与 `fg` 行为。
 

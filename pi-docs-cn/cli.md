@@ -15,8 +15,10 @@ pi uninstall <source> [options]
 pi update [target] [options]
 pi list
 pi config [options]
+pi auth login <provider> [--api-key] [--no-browser]
+pi auth logout <provider>
 pi auth <check|print-api-key|print-bearer-token> [options]
-pi mcp <list|login|logout> [options]
+pi mcp <add|remove|list|login|logout> [options]
 ```
 
 <a id="modes"></a>
@@ -66,13 +68,13 @@ pi --model sonnet:high
 - `--provider <name>`<br />
   将 `--model` 的查找限制到单一提供商。必须与 `--model` 同用。
 - `--model <pattern>`<br />
-  按精确 ID 或 ID/名称模糊匹配选择模型。接受 `provider/id` 以及可选的 `:<thinking>` 后缀。
+  按精确 ID 或 ID/名称模糊匹配选择模型。接受 `provider/id` 以及可选的 `:<thinking>` 后缀。如果多个提供商都匹配，Pi 优先选择有凭据的那个，否则会要求提供 `--provider`。
 - `--api-key <key>`<br />
-  使用非持久化的 API 密钥覆盖。要求模型通过 `--model` 或 `--models` 选择。
+  使用非持久化的 API 密钥覆盖。要求模型通过 `--model` 或 `--models` 选择。它不会在提供同一模型的提供商之间做出选择。
 - `--thinking <level>`<br />
   设置为 `off`、`minimal`、`low`、`medium`、`high`、`xhigh` 或 `max`。它会覆盖 `--model` 后缀，并被限制在模型能力范围内。
 - `--models <patterns>`<br />
-  为启动与循环切换设置以逗号分隔的范围。接受精确 ID、模糊匹配、大小写不敏感的 glob 以及可选的 `:<thinking>` 后缀。
+  为启动与循环切换设置以逗号分隔的范围。接受精确 ID、模糊匹配、大小写不敏感的 glob 以及可选的 `:<thinking>` 后缀。若多个提供商都提供同一模型，会为每个提供商各添加一次，并给出警告。
 - `--list-models [search]`<br />
   列出可用模型，可选用模糊搜索过滤，然后退出。
 
@@ -87,17 +89,19 @@ pi --continue
 会话的恢复、分叉、命名与存储参见[会话与上下文](sessions.md)。
 
 - `-c`, `--continue`<br />
-  继续当前项目最近的会话。
+  继续当前目录最近的会话。
 - `-r`, `--resume`<br />
-  打开会话选择器。
+  打开会话选择器，并在所选会话的工作目录中恢复它。按 Tab 可纳入来自其他目录的会话。
 - `--session <path|id>`<br />
-  按文件路径、精确 ID 或部分 ID 打开。Pi 优先搜索当前项目，遇到跨项目匹配时会提供分叉选项。
+  按文件路径或完整/部分 ID 打开会话，并在其工作目录中恢复它。如果该 ID 只匹配存储在其他目录下的会话，Pi 会改为提供把它分叉到当前目录的选项。
 - `--session-id <id>`<br />
-  打开精确的项目会话 ID，不存在则创建。ID 可包含字母、数字、`.`、`_` 和 `-`。
+  打开当前目录中具有该 ID 的现有会话，不存在则创建。ID 可包含字母、数字、`.`、`_` 和 `-`。
 - `--fork <path|id>`<br />
-  将现有会话分叉为当前项目的一个新会话。
+  将按文件路径或完整/部分 ID 选定的会话分叉为当前目录中的一个新会话。
 - `--session-dir <dir>`<br />
   覆盖存储与查找位置。优先级高于 `PI_CODING_AGENT_SESSION_DIR` 和 `sessionDir` 设置。
+- `--agent-dir <dir>`<br />
+  用 `<dir>` 代替 `~/.pi/agent` 作为配置目录（设置、认证、模型、资源与默认会话存储）。优先级高于 `PI_CODING_AGENT_DIR`，并且会传递给 Pi 启动的进程。子命令同样适用，例如 `pi --agent-dir <dir> install <source>`。
 - `--no-session`<br />
   使用不持久化的内存会话。
 - `-n`, `--name <name>`<br />
@@ -174,7 +178,7 @@ MCP 资源工具（`list_mcp_resources`、`list_mcp_resource_templates`、`read_
 pi --tools +codemode
 ```
 
-没有 MCP 时 Codemode 也很有用：脚本可以并行运行多个工具调用，在大量输出到达模型前先行过滤，通过 `models.classify()` 调用分类模型（例如 TypeSafe 的 Jev，参见[分类模型](models.md#%E4%BD%BF%E7%94%A8%E5%88%86%E7%B1%BB%E6%A8%A1%E5%9E%8B)），并通过 `models.generateImages()` 生成图片（参见[图像模型](models.md#%E4%BD%BF%E7%94%A8%E5%9B%BE%E5%83%8F%E6%A8%A1%E5%9E%8B)）。
+没有 MCP 时 Codemode 也很有用：脚本可以并行运行多个工具调用，在大量输出到达模型前先行过滤，通过 `models.classify()` 调用决策模型（例如 TypeSafe 的 Jev，参见[使用决策模型](models.md#%E4%BD%BF%E7%94%A8%E5%86%B3%E7%AD%96%E6%A8%A1%E5%9E%8B)），并通过 `models.generateImages()` 生成图片（参见[使用图像模型](models.md#%E4%BD%BF%E7%94%A8%E5%9B%BE%E5%83%8F%E6%A8%A1%E5%9E%8B)）。
 
 ### codemode 的工作原理
 
@@ -285,6 +289,16 @@ pi install npm:@scope/package
 
 当 Pi 由其他包管理器（例如 Nix）提供时，`pi update` 无法更新 Pi。请用该包管理器更新 Pi，例如 `nix profile upgrade pi`。包与模型目录的更新仍然可用。
 
+#### 自定义更新命令
+
+如果 Pi 由某个包装器或其他包管理器提供，可设置 `PI_SELF_UPDATE_COMMAND`，让 `pi update` 运行对应的更新命令：
+
+```sh
+export PI_SELF_UPDATE_COMMAND="mise use -g npm:{packageName}@{version}"
+```
+
+`pi update` 只在 pi.dev 上存在更新的发行版时才运行它，并将 `{packageName}`、`{version}` 与 `{installSpec}`（`{packageName}@{version}`）替换为该发行版的值。该值会按空格拆分。对于含空格的参数，请改用 `~/.pi/agent/settings.json` 中的 `selfUpdateCommand` 设置，它是一个 argv 数组，例如 `["nix", "profile", "upgrade", "pi"]`。
+
 ### 别名与命令选项
 
 - `pi uninstall <source>` 是 `pi remove <source>` 的别名。
@@ -295,11 +309,22 @@ pi install npm:@scope/package
 
 ## 凭据命令
 
+`pi auth login <provider>` 在终端中登录某个提供商然后退出，不会启动会话。它通过账户登录并打开浏览器，类似于 `/login <provider>`。不支持账户登录的提供商会要求输入 API 密钥。登录 Radius 时，如果还没有全局服务器使用该登录，还会把 Radius MCP 服务器加入 `~/.pi/agent/mcp.json`。它需要交互式终端。
+
+| 选项 | 说明 |
+|---|---|
+| `--api-key` | 保存 API 密钥而不是用账户登录；读取密钥时不回显 |
+| `--no-browser` | 不打开浏览器；改用该提供商的其他登录方式，例如设备码（比如通过 SSH 时）。有多种方式时会询问。不能与 `--api-key` 同用 |
+
+`pi auth logout <provider>` 移除 `pi auth login` 或 `/login` 存储的凭据，类似于 `/logout`。环境变量与 `models.json` 配置不受影响。没有存储任何凭据时以状态码 `0` 退出，因此可以安全地重复执行。
+
 ```sh
+pi auth login radius
+pi auth logout radius
 pi auth check --provider openai --json
 ```
 
-认证命令需要 `--provider <provider>` 或 `--model <model>`。支持的认证方式参见[提供商](providers.md)。
+其余认证命令需要 `--provider <provider>` 或 `--model <model>`。支持的认证方式参见[提供商](providers.md)。
 
 | 命令 | 说明 |
 |---|---|
@@ -325,11 +350,11 @@ pi auth check --provider openai --json
 | 命令 | 说明 |
 |---|---|
 | `pi mcp add <server> [options] -- <command> [args...]` | 在 `mcp.json` 中添加或替换 stdio 服务器；`--env KEY=VALUE`（可重复）和 `--cwd <dir>` 设置其环境变量与工作目录。命令之后的参数会传给它 |
-| `pi mcp add <server> [options] --url <url>` | 添加或替换 streamable HTTP 服务器；`--header KEY=VALUE`（可重复）、`--bearer-token-env-var <NAME>`（发送 `Authorization: Bearer ${NAME}`）、`--oauth-client-id`、`--oauth-client-secret`、`--oauth-callback-port` 和 `--oauth-client-name` 用于配置认证 |
+| `pi mcp add <server> [options] --url <url>` | 添加或替换 streamable HTTP 服务器；`--header KEY=VALUE`（可重复）、`--bearer-token-env-var <NAME>`（发送 `Authorization: Bearer ${NAME}`）、`--oauth-client-id`、`--oauth-client-secret`、`--oauth-callback-port`、`--oauth-client-name` 和 `--oauth-client-registration`（`auto`、`cimd` 或 `dcr`）用于配置认证 |
 | `pi mcp remove <server>` | 从 `mcp.json` 移除服务器；已存储的 OAuth 凭据会保留 |
 | `pi mcp list [--json]` | 连接每个已启用的服务器并打印其状态、工具与错误；当配置条目无效或某已启用服务器未连接时以 `1` 退出 |
-| `pi mcp login <server> [--timeout <seconds>]` | 登录 OAuth 服务器：打开授权页面并等待浏览器（默认 300 秒）；在终端中也可以粘贴重定向 URL |
-| `pi mcp logout <server>` | 删除某服务器已存储的 OAuth 凭据 |
+| `pi mcp login <server> [-l] [--timeout <seconds>]` | 登录 OAuth 服务器：打开授权页面并等待浏览器；在终端中也可以粘贴重定向 URL。`--timeout` 限制整个登录过程，包括对授权服务器的请求（默认 300 秒）。`-l` 要求该服务器定义在项目的 `.pi/mcp.json` 中 |
+| `pi mcp logout <server> [-l]` | 删除某服务器已存储的 OAuth 凭据 |
 
 `add` 和 `remove` 修改 `~/.pi/agent/mcp.json`；加 `--local`（`-l`）时修改当前目录的 `.pi/mcp.json`。`add` 还接受 `--exposure <mode>`（参见[暴露方式](mcp.md#控制工具暴露方式)）和 `--description <text>`，且不会立即连接；请运行 `pi mcp list` 检查服务器。
 

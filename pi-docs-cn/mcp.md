@@ -230,7 +230,7 @@ Pi 会把该提供商当前的凭据作为 bearer 形式的 `Authorization` 头�
 
 `codemode-deferred` 可作为 `codemode` 的别名。
 
-带 `codemode` 或 `deferred` 工具的服务器会列在系统提示词的 `mcp_servers` 区块中，包含其工具的访问方式，以及配置的 `description` 中的一行文字（连接后则取自服务器指令）。Pi 会在提示词开始时更新该区块，且是在等待带 `direct` 工具的服务器之后。当区块发生变化时（例如某服务器连上后其摘要变为可用），Pi 会把新区块追加到对话中，而不是更改工具声明，从而让早前消息保持缓存。当 `codemode` 激活时，正在连接或已连接的服务器会改列在 `codemode` 区块中，作为具有相同摘要的命名空间（参见[查找工具](codemode.md)）；`mcp_servers` 区块则保留失败或需要登录的服务器。`api()`、`describeNamespace()` 和 `searchTools()` 的 `namespace` 选项接受 `mcp__dev-radius`、`mcp__dev_radius`、`dev-radius` 或 `dev_radius`。
+带 `codemode` 或 `deferred` 工具的服务器会列在系统提示词的 `mcp_servers` 区块中，包含其工具的访问方式，以及配置的 `description` 中的一行文字（连接后则取自服务器指令）。Pi 会在提示词开始时更新该区块，且是在等待带 `direct` 工具的服务器之后。当区块发生变化时（例如某服务器连上后其摘要变为可用），Pi 会把新区块追加到对话中，而不是更改工具声明，从而让早前消息保持缓存。当 `codemode` 激活时，正在连接或已连接的服务器会改列在 `codemode` 区块中，作为具有相同摘要的命名空间（参见[查找工具](codemode.md#%E6%9F%A5%E6%89%BE%E5%B7%A5%E5%85%B7)）；`mcp_servers` 区块则保留失败或需要登录的服务器。`api()`、`describeNamespace()` 和 `searchTools()` 的 `namespace` 选项接受 `mcp__dev-radius`、`mcp__dev_radius`、`dev-radius` 或 `dev_radius`。
 
 当 `codemode` 暴露方式的服务器连接时，Pi 会激活 `codemode`。对 `deferred` 暴露方式的服务器，它会激活 `tool_search`。要让模型不经搜索就看到某个工具，可用 `toolExposure` 给它 `direct` 暴露方式。如果某个 `direct` 工具的参数名被某些提供商拒绝（字母、数字、`_`、`.` 和 `-` 之外的任何字符，例如 `$vectorSearch`），则会改为从 codemode 访问，因为声明它会导致每次请求都失败；Pi 会把它与其他需要关注的问题一并说明。
 

@@ -476,7 +476,7 @@ title: "RPC 命令"
 }
 ```
 
-如果输出被截断，则包含 `fullOutputPath`：
+如果输出被截断，则包含 `fullOutputPath`；若完整输出未能保存（例如临时目录已满），则包含 `fullOutputError` 及其原因：
 ```json
 {
   "type": "response",
@@ -748,7 +748,7 @@ drwxr-xr-x ...
 
 ### get_last_assistant_text
 
-获取最后一条助手消息的文本内容。
+获取最后一条助手消息的文本内容。已中止或失败的轮次中不含文本的消息，以及只调用了工具的消息，都会被跳过。
 
 ```json
 {"type": "get_last_assistant_text"}

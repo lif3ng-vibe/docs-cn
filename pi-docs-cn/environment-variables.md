@@ -80,18 +80,22 @@ const powershellTool = createPowerShellTool(cwd, {
 
 | 变量 | 说明 |
 |----------|-------------|
-| `PI_CODING_AGENT_DIR` | 覆盖配置目录；默认为 `~/.pi/agent` |
+| `PI_CODING_AGENT_DIR` | 覆盖配置目录；默认为 `~/.pi/agent`；会被 `--agent-dir` 覆盖 |
 | `PI_CODING_AGENT_SESSION_DIR` | 覆盖会话存储；会被 `--session-dir` 覆盖 |
 | `PI_PACKAGE_DIR` | 覆盖包目录，适用于 Nix/Guix store 路径 |
-| `PI_OFFLINE` | 禁用自动网络活动，包括模型目录刷新 |
-| `PI_SKIP_VERSION_CHECK` | 禁用对 `pi.dev` 的最新版本请求 |
-| `PI_TELEMETRY` | 覆盖安装/更新遥测与提供商归因头：`1`/`true`/`yes` 或 `0`/`false`/`no` |
+| `PI_OFFLINE` | 禁用对 `pi.dev` 的自动启动网络请求，包括最新版本检查与模型目录刷新 |
+| `PI_SKIP_VERSION_CHECK` | 禁用交互式启动时对 `pi.dev` 的最新版本检查（不会阻止模型目录刷新） |
+| `PI_SELF_UPDATE_COMMAND` | `pi update` 更新 Pi 本身时运行的命令，按空白字符拆分，支持 `{packageName}`、`{version}` 和 `{installSpec}` 占位符。优先级高于 `selfUpdateCommand` 设置。参见[自定义更新命令](cli.md#%E8%87%AA%E5%AE%9A%E4%B9%89%E6%9B%B4%E6%96%B0%E5%91%BD%E4%BB%A4) |
+| `PI_CODEMODE_MAX_WORKERS` | 进程内所有会话同时存活的最大 codemode worker 数；默认为 `2`。每个 worker 的脚本最多可用 256 MB。当一个进程运行多个会话（例如进程内子智能体）时调大该值。后续脚本会等待空闲 worker。参见[Codemode](codemode.md) |
 | `PI_CACHE_RETENTION` | 在受支持时设为 `long` 以启用扩展的提供商提示词缓存 |
 | `PI_SHARE_VIEWER_URL` | 覆盖 `/share` 使用的基 URL |
-| `PI_RADIUS_GATEWAY` | 覆盖 `/bug` 上传与 Radius 中继连接使用的 Radius 网关源（origin） |
+| `PI_RADIUS_GATEWAY` | 覆盖 `/bug` 上传使用的 Radius 网关源（origin） |
+| `PI_CLEAR_ON_SHRINK` | 设为 `1` 以在渲染内容收缩时清除空行；`terminal.clearOnShrink` 设置优先。参见[设置](settings.md) |
 | `PI_HARDWARE_CURSOR` | 设为 `1` 显示硬件光标；参见[终端设置](terminal-setup.md) |
+| `PI_CLIPBOARD_OSC52` | 设为 `1` 以在写入本地剪贴板之后，同时通过 OSC 52 将复制的文本发送到终端，与 Pi 经 SSH 运行时的行为一致。当远程客户端在没有 SSH 变量的情况下连接 Pi 时使用，例如从另一台机器接入的多路复用器（multiplexer）或远程 IDE 守护进程 |
 | `PI_HYPERLINKS` | 用 `1`、`0` 或 `auto` 覆盖 OSC 8 超链接检测 |
 | `PI_PROGRAM_STATUS` | 覆盖 OSC 7501 程序状态检测：`1` 总是上报，`0` 从不上报；其他情况下 Pi 只在终端确认支持后才上报。参见[终端设置](terminal-setup.md#%E7%A8%8B%E5%BA%8F%E7%8A%B6%E6%80%81) |
+| `OSC7577_TOKEN` | 由支持 OSC 7577 程序恢复的终端设置，而非由你设置。Pi 会上报如何恢复该会话，并从它启动的每个进程的环境中移除该变量。参见[终端设置](terminal-setup.md#%E7%A8%8B%E5%BA%8F%E6%81%A2%E5%A4%8D) |
 | `PI_IMAGE_PROTOCOL` | 用 `kitty`、`iterm2`、`none` 或 `auto` 覆盖内联图片检测 |
 | `PI_TRUE_COLOR` | 用 `1`、`0` 或 `auto` 覆盖真彩检测 |
 | `PI_TUI_ESC_TIMEOUT` | 单独一个 ESC 之后等待多久才当作 Escape 键，单位毫秒；经 SSH 时默认 `100`，其他情况默认 `10`。若 Alt 键输入被误读为 Escape，可调大 |
