@@ -57,7 +57,7 @@ const { session } = await createAgentSession({
 
 `session.dispose()` 中止活动工作、使扩展上下文失效、断开与智能体的连接并移除事件监听器。会话不再需要时调用它。
 
-`AgentSessionRuntime` 额外提供 `newSession()`、`switchSession()`、`fork()` 和 `importFromJsonl()`。每个操作都会替换活动的 `AgentSession`，并为目标工作目录重建各服务。
+`AgentSessionRuntime` 额外提供 `newSession()`、`switchSession()`、`fork()` 和 `importFromJsonl()`。每个操作都会替换活动的 `AgentSession`，并为目标工作目录重建各服务。被替换的模型运行时会随之释放，因此工厂函数每次必须返回一个新的或同一个模型运行时，绝不能返回更早之前的那个。
 
 运行时被替换后，订阅仍属于旧的 `AgentSession`，必须重新绑定。见[会话运行时示例](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/examples/sdk/13-session-runtime.ts)。
 
@@ -65,7 +65,7 @@ const { session } = await createAgentSession({
 
 `prompt()` 在普通用户消息进入智能体之前处理扩展命令并展开基于文件的提示词模板（prompt template）。对于已被接受的智能体运行，它在该运行结束后 resolve，包括自动重试。
 
-会话已在流式运行时发送的提示词必须指明是引导（steer）当前运行还是跟进。不作选择直接调用 `prompt()` 会被拒绝，而不是猜测。
+会话已在流式运行时发送的提示词必须指明是引导（steer）当前运行还是跟进。不作选择直接调用 `prompt()` 会被拒绝，而不是猜测。这对会话空闲时发送的提示词同样适用：如果在当前提示词运行其 `input` 处理器或鉴权检查期间，另一个提示词启动了运行（例如同一 tick 内的两次 `prompt()` 调用），它会被排队进该运行，或以同样的方式被拒绝。
 
 引导消息在当前助手轮次及其工具调用之后进入。追问消息在当前运行完成待办工作后进入。`steer()` 和 `followUp()` 直接暴露这两种行为：输入被排队（包括被扩展转换之后）时返回 `"queued"`，被扩展消费时返回 `"handled"`。
 

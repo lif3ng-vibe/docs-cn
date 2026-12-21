@@ -23,6 +23,8 @@ title: "终端 UI"
 
 组件为给定的可用宽度渲染一组终端行。它可以选择性地处理键盘和鼠标输入，并且在其状态或依赖主题的内容变化时必须使缓存的输出失效。
 
+请把 `render()` 返回的行视为只读，子类中的 `super.render()` 返回值也不例外。`Container`、`Box`、`Text`、`Markdown` 等内置组件在内容未变化时会返回同一个缓存数组，因此原地修改它会破坏后续的帧。请先复制一份，例如 `const lines = [...super.render(width)]`，如果复制开销较大就缓存结果。当你的输出变化时，请返回一个新数组：父组件会直接复用未变化的数组，而不会再次读取它。
+
 每个渲染行都必须落在给定宽度内。请测量可见终端列数而不是字符串长度，因为 ANSI 转义序列、宽字符、emoji 和组合字符都会改变显示宽度。
 
 请使用 `visibleWidth()`、`truncateToWidth()`、`sliceByColumn()` 和 `wrapTextWithAnsi()`，不要自己实现终端宽度处理。Pi 在每行之后都会重置样式和超链接，因此要在每个渲染行上重新应用样式。
@@ -66,6 +68,78 @@ title: "终端 UI"
 ## 使用自定义屏幕与浮层
 
 `ctx.ui.custom()` 临时把交互区域交给一个组件控制，并在该组件调用给定的完成回调时 resolve。
+
+### 构建最小自定义屏幕
+
+这个完整的扩展示例展示了自定义组件的生命周期：在给定宽度内渲染、使用注入的按键绑定、在状态变化后使缓存的输出失效、请求渲染，并通过 `done()` 结束。
+
+```typescript
+import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
+import { truncateToWidth } from "@earendil-works/pi-tui";
+
+export default function (pi: ExtensionAPI) {
+  pi.registerCommand("pick-target", {
+    description: "Pick a deployment target",
+    handler: async (_args, ctx) => {
+      if (ctx.mode !== "tui") {
+        ctx.ui.notify("pick-target requires interactive mode", "error");
+        return;
+      }
+
+      const choices = ["development", "staging", "production"];
+      const selected = await ctx.ui.custom<string | undefined>((tui, theme, keybindings, done) => {
+        let selectedIndex = 0;
+        let cachedWidth: number | undefined;
+        let cachedLines: string[] | undefined;
+
+        const invalidate = () => {
+          cachedWidth = undefined;
+          cachedLines = undefined;
+        };
+
+        return {
+          render(width: number): string[] {
+            if (cachedLines && cachedWidth === width) return cachedLines;
+
+            cachedWidth = width;
+            cachedLines = [
+              theme.fg("accent", "Choose a deployment target"),
+              ...choices.map((choice, index) => `${index === selectedIndex ? "> " : "  "}${choice}`),
+              theme.fg("dim", "up/down move, enter selects, escape cancels"),
+            ].map((line) => truncateToWidth(line, width));
+            return cachedLines;
+          },
+          handleInput(data: string): void {
+            if (keybindings.matches(data, "tui.select.up")) {
+              selectedIndex = (selectedIndex - 1 + choices.length) % choices.length;
+            } else if (keybindings.matches(data, "tui.select.down")) {
+              selectedIndex = (selectedIndex + 1) % choices.length;
+            } else if (keybindings.matches(data, "tui.select.confirm")) {
+              done(choices[selectedIndex]);
+              return;
+            } else if (keybindings.matches(data, "tui.select.cancel")) {
+              done(undefined);
+              return;
+            } else {
+              return;
+            }
+
+            invalidate();
+            tui.requestRender();
+          },
+          invalidate,
+        };
+      });
+
+      if (selected) ctx.ui.notify(`Selected ${selected}`, "info");
+    },
+  });
+}
+```
+
+该组件不显示文本光标，因此不需要实现 `Focusable`。包含 `Input` 或 `Editor` 的组件必须实现 `Focusable`，并把自身的 `focused` 值传播给该子组件。
+
+自定义组件不会把 Pi 上报为正在等待用户，因为 `ctx.ui.custom()` 也会承载加载指示器（loader）等非阻塞 UI。当组件在等待用户回答时，请传入 `blocked: { kind: "question", message: "Pick a color" }`，支持[程序状态](terminal-setup.md#%E7%A8%8B%E5%BA%8F%E7%8A%B6%E6%80%81)的终端就会把 Pi 显示为阻塞（blocked）。`kind` 的取值为 `"question"`、`"permission"` 或 `"auth"`。内联组件在可见期间上报为阻塞：由更新的对话框或组件替代它显示时，则改为上报后者自身的状态。浮层从显示时起直到调用 `done()` 都上报为阻塞，即使它已被 `setHidden()` 隐藏或被另一个浮层遮盖也不例外。当多个阻塞式提示同时打开时，由最近显示的那个提供 `kind` 和 `message`。
 
 传入 `overlay: true` 可在现有内容之上绘制。浮层选项控制尺寸、锚点、偏移、边距和响应式可见性。浮层句柄可以更改焦点，或在交互仍处于活动状态时用 `setHidden()` 临时隐藏和显示浮层。
 

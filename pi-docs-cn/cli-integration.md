@@ -29,7 +29,7 @@ pi --print "Summarize the changes in this repository"
 
 只需要最终文本时使用打印模式，包括命令替换、管道和一次性任务。中间事件不会暴露。
 
-打印模式把错误写入 stderr。最终助手响应的停止原因为 `error` 或 `aborted` 时，会产生非零退出状态。
+打印模式把错误写入 stderr。最终助手响应的停止原因为 `error` 或 `aborted` 时，会产生非零退出状态。响应在模型输出 token 上限处被截断（`length` 停止原因）时，仍会把部分文本打印到 stdout，向 stderr 写入一条警告，并产生非零退出状态。
 
 未显式选择模式时，非 TTY 的 stdin 或 stdout 也会选中打印模式。这样即使不加 `--print`，管道输入输出也能工作。
 

@@ -27,7 +27,7 @@
 | 1 | 改+增「运行 Pi」：models +94/-18、llama-cpp +69/-39、terminal-setup +58/-1、windows +44/-2、sessions +20/-4、tmux +6、usage 2/2、shell-aliases 1/1；新增 nvidia-rtx-llama-cpp（96 行） | 9 | ~+390/-66 | ✅（2026-12-21 批 1，commit 号见 git log 同日「批次 1」提交） |
 | 2 | 改「自定义 Pi」+「快速开始」：quickstart +7/-3、mcp +41/-12、packages +24、prompt-templates 1/1、skills 1/1、themes 2/2 | 6 | ~+77/-21 | ✅（2026-12-21 批 2，commit 号见 git log 同日「批次 2」提交） |
 | 3 | 改+增「参考」：cli +41/-16、codemode +37/-11、providers +28/-4、settings +18/-11、environment-variables 9/5、compaction 5/5、keybindings 5/4、slash-commands 3/2、rpc 4/2、rpc-commands 2/2、message-types 2/1、session-format 1/1；新增 models-configuration（324 行）、subscriptions（118 行） | 14 | ~+178/-51 +442 新 | ✅（2026-12-21 批 3，commit 号见 git log 同日「批次 3」提交） |
-| 4 | 改「基于 Pi 构建」（除 extensions）：tui +74、custom-provider +60/-2、sdk 2/2、cli-integration 1/1 | 4 | ~+137/-5 | ⬜ |
+| 4 | 改「基于 Pi 构建」（除 extensions）：tui +74、custom-provider +60/-2、sdk 2/2、cli-integration 1/1 | 4 | ~+137/-5 | ✅（2026-12-21 批 4，commit 号见 git log 同日「批次 4」提交） |
 | 5 | 重写 `extensions.md`：上游 6 节 300 行 → 17 节 3410 行，整页重译（单回复装不下，分节子代理拼接）+ 锚点回修 | 1 | ~3410 行重译 | ⬜ |
 | 6 | 终检收尾：docs.json 导航 3 条中文落位 + 残留扫描 + CJK 粗体闭合扫描 + `mintlify validate` + 带 base 构建演练 + progress 对齐 → done | — | — | ⬜ |
 
@@ -39,7 +39,7 @@
 
 ## 下一步
 
-用户已 `/reply 按推荐执行`（2026-12-21）。RESUME=1 按批次 1→6 执行中：批次 1（commit 01bd3bd5）、批次 2（commit 58be4237）、批次 3 已完成（参考组 12 改 + models-configuration/subscriptions 两新页；docs.json 导航 3 条新页落位已提前在本批完成：nvidia-rtx-llama-cpp 入「运行 Pi」、models-configuration/subscriptions 入「参考」，JSON 校验通过；settings「更新、遥测与警告」节改名「更新与警告」无入链；GLOSSARY 补 plan/套餐、session affinity、guardrails、worker、multiplexer 等）。备忘：mcp.md 查找工具锚已回补 `codemode.md#%E6%9F%A5%E6%89%BE%E5%B7%A5%E5%85%B7`。下一步：批次 4（tui、custom-provider、sdk、cli-integration）。
+用户已 `/reply 按推荐执行`（2026-12-21）。RESUME=1 按批次 1→6 执行中：批次 1（commit 01bd3bd5）、批次 2（commit 58be4237）、批次 3 已完成（参考组 12 改 + models-configuration/subscriptions 两新页；docs.json 导航 3 条新页落位已提前在本批完成：nvidia-rtx-llama-cpp 入「运行 Pi」、models-configuration/subscriptions 入「参考」，JSON 校验通过；settings「更新、遥测与警告」节改名「更新与警告」无入链；GLOSSARY 补 plan/套餐、session affinity、guardrails、worker、multiplexer 等）。备忘：mcp.md 查找工具锚已回补 `codemode.md#%E6%9F%A5%E6%89%BE%E5%B7%A5%E5%85%B7`。批次 4 已完成（tui 新增最小自定义屏幕节、custom-provider 新增重定向/兼容端点/混合操作模型三节与设备码登录、sdk 模型运行时释放与空闲排队语义、cli-integration length 停止原因；GLOSSARY 补 loader/blocked）。下一步：批次 5（extensions.md 整页重写重译）。
 
 ## 追加阶段（用户 2026-12-21 /reply 指示）
 

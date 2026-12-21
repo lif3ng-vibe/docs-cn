@@ -29,9 +29,61 @@ title: "自定义提供商"
 
 新集成若不只是静态端点和模型元数据，应优先选择完整的提供商。Pi 会在已注册的原生提供商之上叠加 `models.json` 覆盖项。
 
-为现有提供商只注册 `baseUrl` 或 `headers` 会保留其内置模型。在旧式形式中提供 `models` 会替换该提供商在聊天、图像和分类器操作下的全部模型。省略 `type` 即视为 `"chat"`；图像和分类器模型需要显式的判别字段，以及按其 `api` 值通过 `images` 和 `classifiers` 字段键入的实现。
+为现有提供商只注册 `baseUrl` 或 `headers` 会保留其内置模型。在旧式形式中提供 `models` 会替换该提供商在聊天、图像和分类器操作下的全部模型。省略 `type` 即视为 `"chat"`；图像和分类器模型需要显式的判别字段。它们的实现来自 `images` 和 `classifiers` 字段，按 `api` 键入；使用内置图像或分类器 API（如 `typesafe-system-one`）的模型无需提供实现即可工作。使用其他类型内置 API 的模型会被拒绝。
 
-例如，混合操作的提供商可以一次性注册非聊天模型及其实现：
+### 重定向现有提供商
+
+只注册需要更改的字段。这样可以保留该提供商内置的目录、身份验证、API 实现和兼容性设置：
+
+```typescript
+import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
+
+export default function (pi: ExtensionAPI) {
+  pi.registerProvider("anthropic", {
+    baseUrl: "https://gateway.example.com/anthropic",
+    headers: {
+      "X-Gateway-Key": "$GATEWAY_API_KEY",
+    },
+  });
+}
+```
+
+当代理或网关会保留上游协议时，使用这种形式。不要把内置模型列表复制进扩展，因为这样做会把一个很小的端点覆盖变成可能逐渐漂移的目录替换。
+
+### 注册兼容端点
+
+当某个服务实现的是受支持的协议、但拥有自己的模型目录时，注册该端点以及该服务实际暴露的模型：
+
+```typescript
+import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
+
+export default function (pi: ExtensionAPI) {
+  pi.registerProvider("acme", {
+    name: "Acme AI",
+    baseUrl: "https://api.acme.example/v1",
+    apiKey: "$ACME_API_KEY",
+    api: "openai-completions",
+    models: [
+      {
+        type: "chat",
+        id: "acme-chat",
+        name: "Acme Chat",
+        reasoning: false,
+        input: ["text"],
+        cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
+        contextWindow: 128000,
+        maxTokens: 8192,
+      },
+    ],
+  });
+}
+```
+
+如果不需要可执行的扩展行为，这种情况应优先使用 `models.json`。当注册依赖于运行时发现、自定义身份验证或与其他扩展功能共享的代码时，才使用扩展。
+
+### 注册混合操作模型
+
+混合操作的提供商可以一次性注册非聊天模型及其实现：
 
 ```typescript
 pi.registerProvider("media-tools", {
@@ -88,6 +140,8 @@ OAuth 提供商提供显示名称、登录流程、令牌刷新和访问令牌�
 
 OAuth 回调与 UI 无关。它们可以打开授权 URL、显示设备码、报告进度、请求输入，或请用户选择登录方式。网络请求期间要尊重取消操作和给定的中止信号。
 
+按 Enter（`tui.select.confirm`）即可打开设备登录 URL 并复制代码，也可以手动登录。提供商可以在 `onDeviceCode` 或原生 `AuthEvent` 通知中，通过 `openBrowserOnConfirm: false` 或 `copyCodeOnConfirm: false` 禁用其中任一操作。
+
 绝不要把访问令牌、刷新令牌、授权请求头或完整的提供商响应写入普通日志。
 
 ## 提供与刷新模型
@@ -95,6 +149,10 @@ OAuth 回调与 UI 无关。它们可以打开授权 URL、显示设备码、报
 每个模型都需要 ID、显示名称、输入能力和成本元数据。聊天和分类器模型还需要上下文窗口；聊天模型需要输出上限和思考支持；图像模型要声明其输出模态。除非某个模型需要单独覆盖，否则在提供商层级选定 API 实现。
 
 当 Pi 应当为空闲的提示词缓存保温时，把 `promptCache.short` 或 `promptCache.long` 设为该提供商尽力而为的缓存生存秒数。留空即对相应保留层级禁用缓存保温。
+
+当目录把同一个模型列出多次，或列出了用户很少需要的条目时，可设置 `rank` 和 `label`。`/model` 和 `/scoped-models` 会在模型 ID 旁边显示 `label`，模型搜索也会匹配它。更大的 `rank`（默认 0）会把模型排到相似搜索匹配之下，而明显更优的匹配仍然胜出。`--list-models` 在每个提供商内部按 `rank` 排序，匹配到多个模型的模糊 `--model` 模式会优先选择 `rank` 最低的那个。例如 Pi 的 llama.cpp 提供商把其条目标注为 `preset` 和 `hf cache`，并把预设模型文件的缓存副本排在预设之后。
+
+`rank` 是跨所有提供商的统一标度，而不是你自己提供商内部的排序：搜索和 `--model` 会在不同提供商的模型之间比较它。`rank` 为 1 的模型会排在所有未设置 `rank` 的提供商给出的相似匹配之下，而不带提供商前缀的模糊 `--model` 模式只有在没有更低 `rank` 的模型匹配时才会选中它。只给那些对所有人而言都是次选的条目设置 `rank`，例如重复项和辅助模型。
 
 兼容性标志描述的是某个本已受支持的 API 中经过验证的差异。不要仅凭端点自称兼容就启用它们。
 

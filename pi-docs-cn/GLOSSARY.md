@@ -88,6 +88,8 @@ Pi、pi（命令名）、pi-coding-agent、MCP、RPC、SDK、CLI、TUI、JSON、
 | session affinity | 会话亲和性 |
 | message threads | 消息线程 |
 | adaptive thinking | 自适应思考 |
+| loader | 加载指示器 |
+| blocked（状态） | 阻塞 |
 
 > 以上 2026-12-21 增量同步批次 1 补充（原表之下新增，术语首现仍附英文原词）。
 
