@@ -41,11 +41,12 @@
 
 用户已 `/reply 按推荐执行`（2026-12-21）。翻译批次 1→6 全部完成：批次 1（commit 01bd3bd5）、批次 2（58be4237）、批次 3（0d4e7452，参考组 12 改 + models-configuration/subscriptions 两新页；docs.json 导航 3 条新页落位）、批次 4（131d3ea0）、批次 5（86c631c2，extensions.md 整页重写重译）、批次 6（终检收尾：extensions.md 出链 27 处断锚回修至 CLEAN + models-configuration MDX 注释清理 + 带 base 构建演练全绿，commit 号见本日「批次 6」提交）。中途曾于 08:00 额度耗尽暂停，用户 08:16 `/continue` 续跑完成批次 6。
 
-**当前下一步（暂停等输入）**：设计候选 10 方向已交付并回帖（raw 内嵌截图），等用户 `/reply 选 X`（可带修改意见）。选定后新 run（RESUME=1）按选定方向做新 UI 开发（Mintlify + inject-theme 皮肤层定制，不 fork 框架），完成带 base 构建演练后才进入上线（STATUS=done → workflow auto 合并）。**翻译部分（批次 1-6）已全部完成，勿重做。**
+**下一步（已收官）**：无待办。翻译批次 1-6 + 设计候选 + 主题切换器（A/B/G 下拉）全部完成并验证；STATUS=done，workflow 按 DEPLOY_MODE=auto 合并 translate/pi → master 并触发部署，随后自动做对照登记（E/F）。上线后如需迭代主题（换默认、增删方向、调整配色），在 issue #25 `/reply 修改：…` 即可，皮肤层改动只涉 `theme-src/` 与 `scripts/inject-theme.mjs`。**翻译部分（批次 1-6）与已 commit 主题实现勿重做。**
 
 ## 追加阶段（用户 2026-12-21 /reply 指示）
 
-批次 1-6 翻译全部完成后：**出 10 个设计候选**（impeccable 风格 mockup + Playwright 截图，checkpoint push 后 raw 内嵌回帖）→ needs-input 暂停等用户选择 → 用户选定后新 run 按选定方向做新 UI 开发，完成后才进入上线（STATUS=done → workflow auto 合并）。**本轮翻译完不直接 done。**
+批次 1-6 翻译全部完成后：**出 10 个设计候选**（impeccable 风格 mockup + Playwright 截图，checkpoint push 后 raw 内嵌回帖）→ needs-input 暂停等用户选择 → 用户选定后按选定方向做新 UI 开发，完成后才进入上线（STATUS=done → workflow auto 合并）。**本轮翻译完不直接 done。**
+→ **终态（2026-12-21）**：候选已交付；用户 `/reply` 选定 A/B/G 并要求做成下拉切换器；切换器已实现、验证、随本 run commit（见下节）。追加阶段 ✅ 全部闭环。
 
 ### 设计候选交付记录（2026-12-21，本 run）
 
@@ -53,3 +54,14 @@
 - 方向：A 暖纸书坊（官方同族精修）/ B 磷光终端 / C 工装手册 / D 工程蓝图 / E 瑞士网格 / F 午夜霓虹 / G 暖阳学院 / H 石墨信号 / I 琥珀 CRT / J 杂志编辑
 - 渲染修复（CI 机器无本地中文字体踩坑）：①等宽/自定义属性字体栈批量补 `'Noto Sans SC'` 回落（fix-cjk-fallback 脚本口径：font-family 声明 + --font/--mono/--sans/--serif/--deco 自定义属性 + css2 链接兜底）②UA 对 `code` 的默认 monospace 压过继承 → 注入 `pre code{font-family:inherit}` ③c/d 的 `font:` 简写补回落
 - 中途 G+H 代理曾 429 一次（重派成功）；本阶段后 STATUS=paused:needs-input，等用户 `/reply 选 X`
+- **用户答复（2026-12-21）**：「是否可以实现几个主题可以下拉选择，试一下。选择A B G这三个」→ 按指令实现 A/B/G 三主题下拉切换器（见下节），无需再等选择
+
+### 主题切换器实现记录（2026-12-21，本 run，✅ 完成）
+
+用户指令：做可下拉切换的多主题，选 A/B/G 三方向。实现 = 皮肤注入层扩展（不 fork Mintlify 框架）：
+
+- **`theme-src/themes.css`（新增）**：B 磷光终端（近黑绿底 #0b0e0c + 磷绿 #7fd962/琥珀 #e0af68 + 等宽标题辉光 + `//` 分组侧栏 + 全页扫描线）与 G 暖阳学院（奶油底 #faf6ee + 橙棕 #b4552d/苔绿 #8a9a5b + 衬线标题 + 白页深色代码卡）两套完整覆盖 + 切换器 UI + 搜索弹层随主题变体。全部规则以 `html[data-theme='b'|'g']` 为键（不依赖 dark 类，翻转边界不塌）
+- **`scripts/inject-theme.mjs`（扩展）**：①`</head>` 前注入 themes.css 链接 + THEME_BOOT 早执行脚本（首帧前读 `localStorage('piDocsTheme')` 恢复选择，b 强锁 dark 类 / g 强锁 light 类 / a 交还 Mintlify 原生亮暗逻辑；DOMContentLoaded/load 各重申 + 3 秒 MutationObserver 守护窗，防 Mint 后置 isDarkMode 脚本翻类）②`</body>` 前注入右下角悬浮切换器（原生 select：暖纸书坊/磷光终端/暖阳学院，键盘读屏可用；点 Mint 自带亮暗菜单时自动回落主题 A）③CSS 落盘与页内 `url(fonts/…)` 一律定稿为带 DOCS_BASE 绝对路径（消既有 404 噪音）
+- **关键实测发现（已绕过）**：Mintlify 导出把 `<link>` 样式表内容内联进 RSC payload，React 水合后作为内联 `<style>` 重插 head 队尾——同特异性「加载在后取胜」不可靠（theme.css 副本排到 themes.css 之后，现网既有行为）。解法：themes.css 竞争性声明全部 `!important`（皮肤层自有内容，无外争）
+- **验证（Playwright 本地带 base 产物，6 场景 × 3 页 + 交互实测）**：21 项断言全 PASS——A 亮/暗（默认零回归，`data-theme` 缺省）、B（dark 锁定 + 页头 h1 磷绿）、G（light 锁定 + 页头 h1 墨色）、B+Mint 亮翻 / G+Mint 暗翻两个边界场景配色均不塌；切换器 selectOption 即时生效、localStorage 持久、刷新保持；搜索弹层 ⌘K 随主题；390px 移动端 pill 不遮正文；全站 0 个 404（含字体）、字体全 200；`verify-anchors-cn.mjs` 44 页锚点 CLEAN、`check-bold-literal.mjs` CLEAN、`mintlify validate` 仅剩 .translation-state 状态文件既有无害告警
+- 带 base 构建演练按 hub workflow 配方原样执行：`mintlify export --disable-openapi` → unzip → `pagefind --site dist` → `inject-theme.mjs` → `prefix-dist.mjs`（44 页 / 45938 引用加前缀），CI 构建段零改动即可上线

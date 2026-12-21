@@ -1,0 +1,456 @@
+/*
+ * themes.css —— 多主题切换层（inject-theme.mjs 注入，加载在 theme.css 之后）
+ *
+ * 机制：<html data-theme="a|b|g">（缺省 = a）。切换器 JS（inject-theme.mjs 注入）
+ *   写 localStorage('piDocsTheme') 并设属性/联动 Mintlify 的 dark 类：
+ *     a 暖纸书坊 —— theme.css 原班皮肤（亮/暗跟随站内原生切换），本文件不碰；
+ *     b 磷光终端 —— 强制暗类 + 磷绿单色系 + 等宽字标题辉光（design-b mockup）；
+ *     g 暖阳学院 —— 强制亮类 + 奶油底白卡 + 橙棕/苔绿双色 + 衬线标题（design-g mockup）。
+ *   b/g 的全部规则都以 html[data-theme=…] 为键（不依赖 dark 类），即使有人用
+ *   Mintlify 原生亮/暗菜单翻到对立侧，配色也不塌；shiki 代码高亮 token 同理
+ *   按 data-theme 强锁（镜像 Mintlify 官方 .dark 镜像规则）。
+ */
+
+/* ============================================================= *
+ * 切换器 UI（三主题通用骨架，配色随 data-theme 走）
+ * ============================================================= */
+
+#pi-theme-picker {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 2147482000; /* 低于搜索弹层 2147483000 */
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px 7px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  line-height: 1;
+  background: rgb(37 47 61 / 0.92);
+  color: #ebe7e4;
+  border: 1px solid rgb(139 132 125 / 0.5);
+  box-shadow: 0 6px 24px rgb(24 30 39 / 0.3);
+  backdrop-filter: blur(6px);
+}
+#pi-theme-picker label {
+  font-family: var(--font-family-body-custom, sans-serif);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  user-select: none;
+  cursor: pointer;
+}
+#pi-theme-picker select {
+  appearance: none;
+  -webkit-appearance: none;
+  font-family: var(--font-family-body-custom, sans-serif);
+  font-size: 12.5px;
+  line-height: 1;
+  color: inherit;
+  background: transparent;
+  border: 1px solid rgb(235 231 228 / 0.28);
+  border-radius: 999px;
+  padding: 4px 22px 4px 10px;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5' viewBox='0 0 8 5'%3E%3Cpath d='M0 0l4 5 4-5z' fill='%23ebe7e4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+}
+#pi-theme-picker select:focus-visible {
+  outline: 1.5px solid #7fa5c8;
+  outline-offset: 1px;
+}
+html[data-theme='b'] #pi-theme-picker {
+  background: rgb(17 22 19 / 0.94);
+  color: #d8e4d8;
+  border-color: #263628;
+  box-shadow: 0 0 18px rgb(127 217 98 / 0.12), 0 6px 24px rgb(0 0 0 / 0.5);
+}
+html[data-theme='b'] #pi-theme-picker select {
+  border-color: #263628;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5' viewBox='0 0 8 5'%3E%3Cpath d='M0 0l4 5 4-5z' fill='%237fd962'/%3E%3C/svg%3E");
+}
+html[data-theme='b'] #pi-theme-picker select:focus-visible { outline-color: #7fd962; }
+html[data-theme='g'] #pi-theme-picker {
+  background: rgb(255 255 255 / 0.94);
+  color: #2d2a26;
+  border-color: #eae0cc;
+  box-shadow: 0 2px 10px rgb(45 42 38 / 0.14);
+}
+html[data-theme='g'] #pi-theme-picker select {
+  border-color: #eae0cc;
+  color: #2d2a26;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5' viewBox='0 0 8 5'%3E%3Cpath d='M0 0l4 5 4-5z' fill='%23b4552d'/%3E%3C/svg%3E");
+}
+html[data-theme='g'] #pi-theme-picker select:focus-visible { outline-color: #b4552d; }
+@media print {
+  #pi-theme-picker { display: none; }
+}
+
+/* ============================================================= *
+ * B · 磷光终端（暗 · TUI 延伸）—— 近黑绿底 + 磷绿主强调 + 辅琥珀
+ * ============================================================= */
+
+/* 字体钩子：标题/界面骨架转等宽，正文转无衬线（CJK 走系统黑体系） */
+html[data-theme='b'] {
+  --font-family-body-custom: -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Roboto,
+    Arial, sans-serif;
+  --font-family-headings-custom: 'Commit Mono', 'Noto Sans SC', ui-monospace,
+    SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* 配色 token：底色两态都锁近黑绿；灰阶倒置（亮端=暗面板，暗端=亮文字），
+ * 让 light 系 utility 在被翻到亮类时也输出亮字暗面 */
+html[data-theme='b'] {
+  --primary: 127 217 98;           /* #7fd962 磷绿 */
+  --primary-light: 11 14 12;
+  --primary-dark: 11 14 12;
+  --background-light: 11 14 12;    /* #0b0e0c 近黑绿 */
+  --background-dark: 11 14 12;
+  --gray-50: 17 22 19;             /* #111613 面板 */
+  --gray-100: 19 25 21;
+  --gray-200: 31 42 34;            /* #1f2a22 线 */
+  --gray-300: 38 54 40;            /* #263628 代码描边 */
+  --gray-400: 94 112 96;           /* #5e7060 暗字 */
+  --gray-500: 122 138 124;         /* #7a8a7c 次级字 */
+  --gray-600: 154 170 152;
+  --gray-700: 182 196 178;         /* #b6c4b2 */
+  --gray-800: 216 228 216;         /* #d8e4d8 正文 */
+  --gray-900: 238 245 234;         /* #eef5ea 高亮字 */
+  --gray-950: 246 250 243;
+}
+
+/* 正文：磷绿系 prose（attr 键，不依赖 dark 类）。
+ * 自定义属性全部 !important：Next 水合会重排非托管样式表的层叠序，
+ * 同特异性「加载在后取胜」不可靠（实测 html.dark .prose 会排到本文件之后）。 */
+html[data-theme='b'] .prose {
+  --tw-prose-body: #d8e4d8 !important;
+  --tw-prose-headings: #a5e58c !important;
+  --tw-prose-lead: #b6c4b2 !important;
+  --tw-prose-links: #7fd962 !important;
+  --tw-prose-bold: #eef5ea !important;
+  --tw-prose-code: #a5e58c !important;
+  --tw-prose-quotes: #9fb49b !important;
+  --tw-prose-quote-borders: #263628 !important;
+  --tw-prose-counters: #7a8a7c !important;
+  --tw-prose-bullets: #3f5c40 !important;
+  --tw-prose-hr: #1f2a22 !important;
+  --tw-prose-captions: #7a8a7c !important;
+  --tw-prose-th-borders: #263628 !important;
+  --tw-prose-td-borders: #1f2a22 !important;
+}
+html[data-theme='b'] .prose code:not(pre *) {
+  background-color: #131a13 !important;
+  border: 1px solid #263628 !important;
+  color: #a5e58c !important;
+}
+html[data-theme='b'] .prose a {
+  text-decoration-color: rgb(127 217 98 / 0.45);
+}
+html[data-theme='b'] .prose a:hover {
+  color: #a5e58c;
+  text-decoration-color: #a5e58c;
+}
+html[data-theme='b'] .prose h1,
+html[data-theme='b'] .prose h2,
+html[data-theme='b'] .prose h3 {
+  text-shadow: 0 0 14px rgb(127 217 98 / 0.26);
+}
+html[data-theme='b'] .prose h1 {
+  padding-bottom: 14px;
+  border-bottom: 1px solid #1f2a22;
+}
+/* 页头组件的 h1（在 .prose 外，吃 text-gray-900/dark:text-gray-200 utility） */
+html[data-theme='b'] h1 {
+  color: #a5e58c !important;
+}
+
+/* 暗字保底（同 theme.css 的 dark 保底口径，attr 键） */
+html[data-theme='b'] .mdx-content :where(p, li, td, th, blockquote figcaption) {
+  color: #d8e4d8 !important;
+}
+html[data-theme='b'] .mdx-content :where(a) { color: #7fd962 !important; }
+html[data-theme='b'] .mdx-content :where(code:not(pre *)) {
+  color: #a5e58c !important;
+  background-color: #131a13 !important;
+  border-color: #263628 !important;
+}
+html[data-theme='b'] .mdx-content :where(h1, h2, h3, h4, h5, h6, strong) {
+  color: #dcedd6 !important;
+}
+
+/* 代码块：与页面同底描边卡；shiki 强锁 dark token（镜像 Mintlify 官方规则） */
+html[data-theme='b'] .code-block {
+  border-color: #263628 !important;
+  background-color: #0b0e0c !important;
+}
+html[data-theme='b'] .code-block-background {
+  background-color: #0e120f !important;
+}
+html[data-theme='b'] .code-block-fade-overlay {
+  --fade-color-light: #0e120f !important;
+  --fade-color-dark: #0e120f !important;
+}
+html[data-theme='b'] .shiki,
+html[data-theme='b'] .shiki span {
+  color: var(--shiki-dark) !important;
+  font-weight: var(--shiki-dark-font-weight) !important;
+  text-decoration: var(--shiki-dark-text-decoration) !important;
+  -webkit-text-decoration: var(--shiki-dark-text-decoration) !important;
+}
+html[data-theme='b'] .has-line-numbers pre.shiki > code > .line:before {
+  color: var(--shiki-dark) !important;
+}
+html[data-theme='b'] .shiki .line-highlight span {
+  background-color: transparent !important;
+}
+/* 代码块头部（文件名/tab/语言角标）：琥珀角标 */
+html[data-theme='b'] .code-block [class*='language'],
+html[data-theme='b'] .code-block [data-language] {
+  color: #e0af68;
+}
+
+/* 侧边栏：等宽骨架 + `//` 分组前缀 + 活动项磷光 */
+html[data-theme='b'] #sidebar {
+  border-color: #1f2a22;
+}
+html[data-theme='b'] #sidebar a {
+  font-family: 'Commit Mono', 'Noto Sans SC', ui-monospace, Menlo, Consolas, monospace;
+  color: #7a8a7c !important;
+}
+html[data-theme='b'] #sidebar a:hover { color: #d8e4d8 !important; }
+html[data-theme='b'] .sidebar-group-header {
+  font-family: 'Commit Mono', 'Noto Sans SC', ui-monospace, Menlo, Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5e7060 !important;
+}
+html[data-theme='b'] .sidebar-group-header::before {
+  content: '// ';
+  color: #3f5c40;
+}
+
+/* 顶栏/分页/右栏目录骨架 */
+html[data-theme='b'] #navbar {
+  border-color: #1f2a22;
+}
+html[data-theme='b'] nav#pagination,
+html[data-theme='b'] nav#pagination a {
+  color: #7a8a7c !important;
+}
+html[data-theme='b'] nav#pagination a:hover { color: #a5e58c !important; }
+html[data-theme='b'] [data-layout-item='toc-item-link'] {
+  color: #7a8a7c !important;
+}
+html[data-theme='b'] [data-layout-item='toc-item-link']:hover,
+html[data-theme='b'] [data-layout-item='toc-item-link'][aria-current='true'],
+html[data-theme='b'] [data-layout-item='toc-item'][data-active='true'] [data-layout-item='toc-item-link'] {
+  color: #a5e58c !important;
+}
+html[data-theme='b'] [data-layout-item='toc-title'] {
+  color: #5e7060 !important;
+}
+
+/* 全页扫描线（极淡，磷光屏质感；不拦交互） */
+html[data-theme='b'] body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 2147481000;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgb(127 217 98 / 0.035) 0 1px,
+    transparent 1px 4px
+  );
+}
+
+/* ============================================================= *
+ * G · 暖阳学院（亮 · 亲和教程）—— 奶油底 + 白卡圆角 + 橙棕/苔绿双色
+ * ============================================================= */
+
+/* 字体钩子：正文转无衬线，标题保持衬线（Source Serif 4 已随 theme.css 载入） */
+html[data-theme='g'] {
+  --font-family-body-custom: -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Roboto,
+    Arial, sans-serif;
+  --font-family-headings-custom: 'Source Serif 4', Georgia, 'Times New Roman',
+    'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', SimSun, serif;
+  --font-weight-body-custom: 400;
+}
+
+/* 配色 token：奶油底两态都锁（翻到暗类也不塌）；灰阶全暖化 */
+html[data-theme='g'] {
+  --primary: 180 85 45;            /* #b4552d 橙棕 */
+  --primary-light: 250 246 238;
+  --primary-dark: 250 246 238;
+  --background-light: 250 246 238; /* #faf6ee 奶油 */
+  --background-dark: 250 246 238;
+  --gray-50: 255 252 245;
+  --gray-100: 247 241 226;         /* #f7f1e2 */
+  --gray-200: 236 227 206;         /* #ece3ce */
+  --gray-300: 218 205 180;
+  --gray-400: 158 148 128;
+  --gray-500: 111 104 92;          /* #6f685c 次级字 */
+  --gray-600: 87 80 66;
+  --gray-700: 69 63 53;
+  --gray-800: 55 50 42;
+  --gray-900: 45 42 38;            /* #2d2a26 墨 */
+  --gray-950: 27 25 22;
+}
+
+/* 正文：橙棕链接 + 暖墨文字（!important 同 B：抗水合重排） */
+html[data-theme='g'] .prose {
+  --tw-prose-body: #3b362f !important;
+  --tw-prose-headings: #2d2a26 !important;
+  --tw-prose-lead: #4a443b !important;
+  --tw-prose-links: #b4552d !important;
+  --tw-prose-bold: #2d2a26 !important;
+  --tw-prose-code: #9c4a26 !important;
+  --tw-prose-quotes: #57503f !important;
+  --tw-prose-quote-borders: #e0d3b8 !important;
+  --tw-prose-counters: #6f685c !important;
+  --tw-prose-bullets: #8a9a5b !important;
+  --tw-prose-hr: #eae0cc !important;
+  --tw-prose-captions: #6f685c !important;
+  --tw-prose-th-borders: #e6dbc2 !important;
+  --tw-prose-td-borders: #f1e9d7 !important;
+}
+html[data-theme='g'] .prose code:not(pre *) {
+  background-color: #f4ecdb !important;
+  border: 1px solid #e7dcc2 !important;
+  color: #9c4a26 !important;
+  font-weight: 500;
+}
+html[data-theme='g'] .prose a {
+  text-decoration-color: rgb(180 85 45 / 0.4);
+}
+html[data-theme='g'] .prose a:hover {
+  color: #9c4a26;
+  text-decoration-color: #9c4a26;
+}
+html[data-theme='g'] .prose h1 {
+  padding-bottom: 12px;
+  border-bottom: 1px solid #eae0cc;
+}
+html[data-theme='g'] h1 {
+  color: #2d2a26 !important;
+}
+
+/* 暗类兜底（被翻到暗类时强锁亮面文字） */
+html[data-theme='g'] .mdx-content :where(p, li, td, th, blockquote figcaption) {
+  color: #3b362f !important;
+}
+html[data-theme='g'] .mdx-content :where(a) { color: #b4552d !important; }
+html[data-theme='g'] .mdx-content :where(code:not(pre *)) {
+  color: #9c4a26 !important;
+  background-color: #f4ecdb !important;
+  border-color: #e7dcc2 !important;
+}
+html[data-theme='g'] .mdx-content :where(h1, h2, h3, h4, h5, h6, strong) {
+  color: #2d2a26 !important;
+}
+
+/* 代码块：深暖卡（白页上的 mac 圆点深色卡是 G 的招牌） */
+html[data-theme='g'] .code-block {
+  border-color: #1b1916 !important;
+  background-color: #23201c !important;
+}
+html[data-theme='g'] .code-block-background {
+  background-color: #23201c !important;
+}
+html[data-theme='g'] .code-block-fade-overlay {
+  --fade-color-light: #23201c !important;
+  --fade-color-dark: #23201c !important;
+}
+html[data-theme='g'] .shiki,
+html[data-theme='g'] .shiki span {
+  color: var(--shiki-light) !important;
+  font-weight: var(--shiki-light-font-weight) !important;
+  text-decoration: var(--shiki-light-text-decoration) !important;
+  -webkit-text-decoration: var(--shiki-light-text-decoration) !important;
+}
+html[data-theme='g'] .code-block {
+  --tw-prose-quotes: #a89e8c;
+  color: #e9e1d3 !important;
+}
+
+/* 表格：白底 + 奶油表头 */
+html[data-theme='g'] .prose table {
+  --tw-prose-th-borders: #e6dbc2;
+}
+
+/* 顶栏/骨架线暖化 */
+html[data-theme='g'] #navbar {
+  border-color: #eae0cc;
+}
+html[data-theme='g'] #sidebar {
+  border-color: #eae0cc;
+}
+html[data-theme='g'] #sidebar a {
+  color: #5d574c !important;
+}
+html[data-theme='g'] #sidebar a:hover {
+  color: #2d2a26 !important;
+}
+html[data-theme='g'] .sidebar-group-header {
+  color: #6e7d3c !important;
+}
+html[data-theme='g'] nav#pagination,
+html[data-theme='g'] nav#pagination a {
+  color: #6f685c !important;
+}
+html[data-theme='g'] nav#pagination a:hover { color: #b4552d !important; }
+html[data-theme='g'] [data-layout-item='toc-item-link'] {
+  color: #6f685c !important;
+}
+html[data-theme='g'] [data-layout-item='toc-item-link']:hover,
+html[data-theme='g'] [data-layout-item='toc-item-link'][aria-current='true'],
+html[data-theme='g'] [data-layout-item='toc-item'][data-active='true'] [data-layout-item='toc-item-link'] {
+  color: #b4552d !important;
+}
+html[data-theme='g'] [data-layout-item='toc-title'] {
+  color: #8a9a5b !important;
+}
+
+/* ============================================================= *
+ * 搜索弹层随主题（特异性压过 theme-search.css 的 html.dark 变体）
+ * ============================================================= */
+
+html[data-theme='b'] #pf-panel {
+  background: #111613;
+  border-color: #263628;
+  box-shadow: 0 0 24px rgb(127 217 98 / 0.1), 0 18px 60px rgb(0 0 0 / 0.55);
+}
+html[data-theme='b'] #pf-backdrop {
+  background: rgb(5 8 6 / 0.62);
+}
+html[data-theme='b'] #pf-search {
+  --pagefind-ui-primary: #7fd962;
+  --pagefind-ui-text: #d8e4d8;
+  --pagefind-ui-border: #263628;
+  --pagefind-ui-tag: #131a13;
+}
+html[data-theme='b'] #pf-search .pagefind-ui__result-link { color: #a5e58c; }
+html[data-theme='b'] #pf-search input { color: #d8e4d8; }
+
+html[data-theme='g'] #pf-panel {
+  background: #fffdf8;
+  border-color: #eae0cc;
+  box-shadow: 0 18px 60px rgb(45 42 38 / 0.22);
+}
+html[data-theme='g'] #pf-backdrop {
+  background: rgb(45 42 38 / 0.4);
+}
+html[data-theme='g'] #pf-search {
+  --pagefind-ui-primary: #b4552d;
+  --pagefind-ui-text: #2d2a26;
+  --pagefind-ui-border: #eae0cc;
+  --pagefind-ui-tag: #f4ecdb;
+  --pagefind-ui-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC',
+    'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+html[data-theme='g'] #pf-search .pagefind-ui__result-link { color: #b4552d; }
+html[data-theme='g'] #pf-search input { color: #2d2a26; }
