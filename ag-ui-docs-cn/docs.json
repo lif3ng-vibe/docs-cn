@@ -8,6 +8,10 @@
     "dark": "#09090b"
   },
   "favicon": "/favicon.svg",
+  "banner": {
+    "content": "**OpenBot** 在开放的智能体工作区中运行你的 AG-UI 智能体。[了解更多](/openbot)",
+    "dismissible": true
+  },
   "navigation": {
     "tabs": [
       {
@@ -18,7 +22,6 @@
             "pages": [
               "introduction",
               "agentic-protocols",
-              "openbot",
               {
                 "group": "快速上手",
                 "pages": [
@@ -34,6 +37,7 @@
                   "quickstart/clients"
                 ]
               },
+              "openbot",
               "migrating-to-1-0",
               "talk-to-us"
             ]

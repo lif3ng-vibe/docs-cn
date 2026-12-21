@@ -1,6 +1,17 @@
 # progress — ag-ui-docs-cn（CI 模式续跑）
 
-- 上游快照：ag-ui-protocol/ag-ui@ed94ca4a（B0 已拷入并 commit 3c65caf2）
+## 增量同步 run（2026-12-21，issue #24，基线 ed94ca4a → 116e5c5c）
+
+- 全量翻译 A/B/C 已于上一 run 收官（见下方历史记录）；本 run 为增量同步，只动 sync-changes.json 清单内页面
+- 上游 docs/ 树实际差异（git diff ed94ca4a..116e5c5c -- docs/，与清单一致）：docs.json（banner+openbot 移位）、integrations/introduction/openbot/quickstart×2 共 5 个 .mdx、style.css +618 行、新增字体/图片/openbot-stars.js/snippets/openbot-card.jsx；removed=无
+- 清单内其余变更（.github、integrations/* 代码包、sdks/*、AGENTS.md、根 README 等）均在 docs/ 树外=站点外，仅参考不译
+- openbot.mdx 上一 run 为重写说明页（上游原页指向 open.bot 营销站）；本上游版本已改为正式文档页，按新上游全文重译，旧重写页废弃
+- 批次：
+  - S1 资产与结构同步（style.css、fonts/、images/agents/* 等 12 个资产、openbot-stars.js、docs.json banner[译文]+openbot 导航移位）——✅
+  - S2 页面翻译（introduction、integrations、quickstart/clients、quickstart/server、openbot 全重译 + snippets/openbot-card.jsx 可见文案汉化）——⬜ 进行中
+- 验证：npm install + `mintlify validate` + export + prefix-dist + 冒烟（S2 提交前完成）
+
+- 上游快照：ag-ui-protocol/ag-ui@ed94ca4a（B0 已拷入并 commit 3c65caf2）→ 本 run 推进至 116e5c5c（基线字段由 workflow 收尾步推进）
 - 阶段：**C 完成（STATUS=done）**——A/B/C 全链收官
 - 交付：导航 116 页 + omnara + snippets 共 120 文件全译；锚点三轮回修 427 处；validate 全绿；dist CJK-邻接 ** 扫描归零；prefix+冒烟 200/含 CJK；五处同步（sites.json/gen-index/deploy-pages.yml/README×3）完成
 - 已知上游自身缺陷（忠实保留）：subscriber 页 2 处坏锚点（EN 基线同坏）；匿名导出无搜索索引（搜索钮死）
