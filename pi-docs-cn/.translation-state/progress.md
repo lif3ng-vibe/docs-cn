@@ -25,7 +25,7 @@
 | 批次 | 内容 | 页数 | 规模 | 状态 |
 |---|---|---|---|---|
 | 1 | 改+增「运行 Pi」：models +94/-18、llama-cpp +69/-39、terminal-setup +58/-1、windows +44/-2、sessions +20/-4、tmux +6、usage 2/2、shell-aliases 1/1；新增 nvidia-rtx-llama-cpp（96 行） | 9 | ~+390/-66 | ✅（2026-12-21 批 1，commit 号见 git log 同日「批次 1」提交） |
-| 2 | 改「自定义 Pi」+「快速开始」：quickstart +7/-3、mcp +41/-12、packages +24、prompt-templates 1/1、skills 1/1、themes 2/2 | 6 | ~+77/-21 | ⬜ |
+| 2 | 改「自定义 Pi」+「快速开始」：quickstart +7/-3、mcp +41/-12、packages +24、prompt-templates 1/1、skills 1/1、themes 2/2 | 6 | ~+77/-21 | ✅（2026-12-21 批 2，commit 号见 git log 同日「批次 2」提交） |
 | 3 | 改+增「参考」：cli +41/-16、codemode +37/-11、providers +28/-4、settings +18/-11、environment-variables 9/5、compaction 5/5、keybindings 5/4、slash-commands 3/2、rpc 4/2、rpc-commands 2/2、message-types 2/1、session-format 1/1；新增 models-configuration（324 行）、subscriptions（118 行） | 14 | ~+178/-51 +442 新 | ⬜ |
 | 4 | 改「基于 Pi 构建」（除 extensions）：tui +74、custom-provider +60/-2、sdk 2/2、cli-integration 1/1 | 4 | ~+137/-5 | ⬜ |
 | 5 | 重写 `extensions.md`：上游 6 节 300 行 → 17 节 3410 行，整页重译（单回复装不下，分节子代理拼接）+ 锚点回修 | 1 | ~3410 行重译 | ⬜ |
@@ -39,7 +39,7 @@
 
 ## 下一步
 
-用户已 `/reply 按推荐执行`（2026-12-21）。RESUME=1 按批次 1→6 执行中：批次 1 已完成（9 页：8 改 + 1 新增；models「使用分类模型」节改名「使用决策模型」并留 `<a id="use-classifier-models">` 兼容锚；llama-cpp 默认端口 8080→9931 等；GLOSSARY 已补 10 条术语）。下一步：批次 2（quickstart、mcp、packages、prompt-templates、skills、themes）。
+用户已 `/reply 按推荐执行`（2026-12-21）。RESUME=1 按批次 1→6 执行中：批次 1（commit 01bd3bd5）、批次 2 已完成（quickstart Windows 安装 tab、mcp 协议版本/提供商令牌两新节、packages 失败降级/-e 缓存/展示更新日志新节、prompt-templates 引号解析、skills allowed-tools 注记、themes schema 链接换 pi.dev；GLOSSARY 补 stateless revision）。备忘：mcp 子代理把 `codemode.md#find-tools` 暂降级为页级链接，批次 3 更新 codemode.md 时回补节锚。下一步：批次 3（参考组 14 页）。
 
 ## 追加阶段（用户 2026-12-21 /reply 指示）
 

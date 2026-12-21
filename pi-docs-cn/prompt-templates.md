@@ -48,7 +48,7 @@ Pi 会在最终文本进入智能体（agent）之前先展开模板。除非有
 | `${@:N}` | 从位置 `N` 开始的参数 |
 | `${@:N:L}` | 从位置 `N` 开始的 `L` 个参数 |
 
-参数遵循类似 shell 的引号规则，因此 `/review "API compatibility"` 会提供一个包含空格的参数。
+参数遵循类似 shell 的引号规则，因此 `/review "API compatibility"` 会提供一个包含空格的参数。引号只在参数开头才开始起引号的作用，因此 `doesn't` 这类词中的撇号会按原样保留为文本，没有配对闭合的引号也会按原样保留。在带引号的参数内部，同一引号字符前的反斜杠会使其按文本保留，例如 `/review "the \"fast\" path"` 会提供 `the "fast" path`；其他反斜杠则按输入原样保留。
 
 <a id="choose-where-it-loads"></a>
 

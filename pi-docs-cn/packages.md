@@ -18,6 +18,8 @@ pi install ./local-package
 
 `pi list` 显示已配置的包。用 `pi remove <source>` 移除一个包，用 `pi update --extensions` 校准包的安装状态。所有包相关命令与选项参见[命令行](cli.md#%E5%8C%85%E5%91%BD%E4%BB%A4)。
 
+如果某个已配置的包在启动时安装失败（例如 npm 无法访问 registry），Pi 会发出警告，跳过该包的资源，并继续运行。Pi 会在下次启动或 `/reload` 时再次尝试安装。`pi install` 与 `pi update --extensions` 仍会报告该失败并以非零状态退出。
+
 个人级安装会写入 `~/.pi/agent/settings.json`。加上 `--local` 或 `-l` 可把包声明写入 `.pi/settings.json`。Pi 只在授予项目信任后才读取该文件中的声明。
 
 项目级包只在项目信任判定完成后才会安装和加载。包可以执行扩展代码，也可能包含指示模型运行程序的技能。安装第三方包之前请先审查其源码；授予项目信任之前请先审查项目包声明。
@@ -27,6 +29,8 @@ pi install ./local-package
 ```bash
 pi -e npm:@example/pi-tools
 ```
+
+Pi 会把 `-e` 包缓存在 `~/.pi/agent/tmp/extensions/` 下，并在每次启动和 `/reload` 时检查它们。当 registry 存在符合规格的更新版本时，npm 包会被重新安装。钉死到精确版本号（如 `@1.2.3`）的包不做检查。git 包会被拉取并重置到远程分支或 ref；若 ref 是一个已检出的 commit hash，则不再拉取。检查失败或处于离线模式时，Pi 加载缓存副本。
 
 ## 选择来源
 
@@ -74,6 +78,26 @@ my-pi-package/
 路径相对于包根目录。数组接受 glob 模式和排除项。当通过 glob 遍历无法发现点前缀或符号链接的资源根目录时，请直接列出它们。
 
 `pi-package` 关键字让 npm 包有资格被 [Pi 包画廊](https://pi.dev/packages)发现。可选的 `pi.image` 与 `pi.video` 字段可为画廊添加预览。
+
+## 展示更新日志
+
+包更新后，Pi 可以展示变化内容。在下一次全新启动时，Pi 会读取包的更新日志，并在「扩展更新」（Extension Updates）下显示比上次所见版本更新的条目，方式与展示 Pi 自身更新日志相同。Pi 第一次看到某个包时，只记录其版本号，不显示任何内容。
+
+这适用于至少加载一个扩展的包。只提供技能、提示词模板或主题的包不显示更新日志。
+
+默认情况下，Pi 从包根目录读取 `CHANGELOG.md`。可将 `pi.changelogPath` 指向包内的其他文件，或将其设为 `""` 以禁用更新日志：
+
+```json
+{
+  "name": "my-pi-package",
+  "version": "1.2.0",
+  "pi": {
+    "changelogPath": "./docs/CHANGELOG.md"
+  }
+}
+```
+
+更新日志请使用与 Pi 自身更新日志相同格式的版本标题，例如 `## [1.2.0]` 或 `## 1.2.0 - 2026-01-01`。条目会与 `package.json` 中的 `version` 字段匹配，因此 git 包只有在该字段增大时才显示更新日志。`collapseChangelog` 设置可将该节压缩为每个包一行，例如 `Updated my-pi-package to v1.2.0.`。与 Pi 自身的更新日志不同，`/changelog` 不显示包的更新日志，细节请阅读包的更新日志文件或其仓库。
 
 ## 声明依赖
 

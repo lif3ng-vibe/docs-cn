@@ -61,13 +61,16 @@ Pi 从 `~/.pi/agent/mcp.json` 读取用户级服务器，从 `.pi/mcp.json` 读�
 }
 ```
 
+在 `mcp.json` 中添加 `"$schema": "https://pi.dev/schemas/mcp.schema.json"`，编辑器即可进行校验和补全。Pi 在加载时会保留未知字段，因此字段名打错会悄然改变行为；schema 会在编辑器中把它标出来。
+
 stdio 服务器使用 `command`、`args`、`env` 和 `cwd`。相对的 `cwd` 值以会话目录为基准解析。`command`、参数或 `cwd` 中以 `~/` 开头时表示主目录。
 
-HTTP 服务器使用 `url`、`headers` 和 `oauth`（参见[使用 OAuth 认证](#%E4%BD%BF%E7%94%A8-oauth-%E8%AE%A4%E8%AF%81)）。不支持旧式的 SSE 传输。
+HTTP 服务器使用 `url`、`headers`、`oauth`（参见[使用 OAuth 认证](#%E4%BD%BF%E7%94%A8-oauth-%E8%AE%A4%E8%AF%81)）和 `auth`（参见[发送提供商令牌代替 OAuth](#%E5%8F%91%E9%80%81%E6%8F%90%E4%BE%9B%E5%95%86%E4%BB%A4%E7%89%8C%E4%BB%A3%E6%9B%BF-oauth)）。不支持旧式的 SSE 传输。
 
 两类服务器都支持：
 
 - `timeout`：每请求超时（秒），默认 60。进度通知会重置它。
+- `protocol`：`"2026-07-28"` 表示只使用无状态（stateless）的 MCP 修订版（revision），参见[协议版本](#%E5%8D%8F%E8%AE%AE%E7%89%88%E6%9C%AC)。默认：`"auto"`。
 - `enabled: false`：保留该条目但不连接。
 - `exposure` 与 `toolExposure`：控制工具以何种方式到达模型（参见[控制工具暴露方式](#%E6%8E%A7%E5%88%B6%E5%B7%A5%E5%85%B7%E6%9A%B4%E9%9C%B2%E6%96%B9%E5%BC%8F)）。
 - `description`：一句话说明服务器提供什么。它会让该服务器出现在系统提示词（system prompt）中（参见[控制工具暴露方式](#%E6%8E%A7%E5%88%B6%E5%B7%A5%E5%85%B7%E6%9A%B4%E9%9C%B2%E6%96%B9%E5%BC%8F)），工具搜索会依据它为服务器的工具排序，codemode 的 `describeNamespace()` 也会返回它。若省略，服务器连接后会使用服务器指令的第一行。
@@ -99,9 +102,19 @@ shell 命令无需会话即可使用：`pi mcp add`、`pi mcp remove`、`pi mcp 
 
 Pi 会在启动后一次性报告配置错误、连接失败和需要登录的情况。服务器的日志通知会以 `<time> [<server>] <level> <logger>: <message>` 的格式追加到 `~/.pi/agent/mcp.log`。文件超过 5 MB 后会转移到 `mcp.log.1`。
 
-会话启动时，Pi 会在后台连接每个已启用的服务器。服务器一旦连接，其工具即会出现；`codemode` 描述不列出工具，因此不会随服务器连接而变化。首个提示词最多等待 10 秒，且只等待带 `direct` 工具的服务器，因为这些工具必须在其请求中声明。其他服务器在需要时才等待：codemode 脚本会等待它点名的服务器（`mcp__<server>`）；当它调用 `searchTools()` 或读取 `ALL_TOOLS` 时，则等待所有服务器；`tool_search` 和资源工具同样会等待所有服务器。HTTP 网络错误和瞬态状态码（408、429 和 5xx）会重试两次。掉线的连接会显示为已断开，并在下次调用时重连。当服务器宣告工具列表发生变化时，新工具会被加入，被撤下的工具将不可达。
+会话启动时，Pi 会在后台连接每个已启用的服务器。服务器一旦连接，其工具即会出现；服务器连接时，`codemode` 工具的描述不会变化。首个提示词最多等待 10 秒，且只等待带 `direct` 工具的服务器，因为这些工具必须在其请求中声明。其他服务器在需要时才等待。当带 `codemode` 或 `deferred` 工具的服务器在尚未注册任何工具的状态下连接时（包括首次连接，以及失败后的重连或登录），它会以正在连接的状态列在 `codemode` 区块中，脚本对该服务器某个工具的调用（`tools.mcp__<server>__<tool>`）会等待它，最多一分钟；`api()` 以及其他点名该服务器的查询同样如此。对连接失败的服务器发起调用时会说明原因。`tool_search` 和资源工具会等待所有服务器。HTTP 网络错误和瞬态状态码（408、429 和 5xx）会重试两次。掉线的连接会显示为已断开，并在下次调用时重连。当服务器宣告工具列表发生变化时，新工具会被加入，被撤下的工具将不可达。
 
 停止 stdio 服务器时会关闭其 stdin，先发送 SIGTERM，再向其进程组发送 SIGKILL。这也会停止通过 `npx` 或 `uvx` 等包装器启动的服务器。
+
+### 协议版本
+
+MCP `2026-07-28` 是一个无状态的修订版，去掉了早期修订版的 `initialize` 握手。Pi 仍以 `initialize` 发起每一次连接，因为早期修订版的服务器期望如此，所以它们照常工作。同时支持两个修订版的服务器会响应它并使用早期修订版：旧服务器收到自己不认识的任何请求都会失效（mcp 1.9.4 之前的 Python 服务器会停止应答），因此 Pi 不会去询问它们是否也支持 `2026-07-28`。
+
+拒绝 `initialize` 的服务器会收到 `server/discover` 询问，之后 Pi 用 `2026-07-28` 与其通信。拒绝 `initialize` 后退出的 stdio 服务器，或在该进程中拒绝 `server/discover` 的服务器，会被以 `2026-07-28` 再启动一次。
+
+要把无状态修订版用于同时支持两个版本的服务器，请设置 `"protocol": "2026-07-28"`。
+
+对 `2026-07-28` 服务器，Pi 会响应它们对工作区根目录的请求；对于请求其他输入（elicitation 或 sampling）的工具调用则会使其失败，因为 Pi 不支持这些输入。Pi 通过 `subscriptions/listen` 流跟踪它们的工具列表变化，该流结束时 Pi 会重新打开它。
 
 ## 从其他客户端迁移配置
 
@@ -128,11 +141,11 @@ Pi 会在启动后一次性报告配置错误、连接失败和需要登录的�
 
 当服务器拒绝未认证的连接时，`/mcp` 会显示需要登录。选择 "Sign in"、运行 `/mcp login sentry`，或运行 `pi mcp login sentry`。Pi 会打开授权页面并等待批准。如果浏览器运行在另一台机器上（例如通过 SSH），请把重定向 URL 粘贴到登录界面。正在运行的会话会在下一轮使用新凭据。
 
-Pi 会向授权服务器注册自身，把令牌存储在 `~/.pi/agent/mcp-auth.json`，并在访问令牌过期或被服务器拒绝时刷新。如果服务器之后请求额外的 scope，Pi 会再次要求登录。登出会删除存储的凭据。
+Pi 会用它的 Client ID Metadata Document 标识自身，或注册一个客户端，把令牌存储在 `~/.pi/agent/mcp-auth.json`，并在访问令牌过期或被服务器拒绝时刷新。如果服务器之后请求额外的 scope，Pi 会再次要求登录。登出会删除存储的凭据。
 
 凭据与服务器名称和 URL 绑定。URL 相同但名称不同的服务器（例如每个账号一个）需要分别登录；名称和 URL 都相同、但位于不同 `mcp.json` 文件中的服务器共享一次登录。
 
-OAuth 适用于没有 `Authorization` 头的 HTTP 服务器。对于不支持动态客户端注册的服务器，请配置一个已注册的客户端：
+OAuth 适用于既没有配置 `Authorization` 头、也没有配置 `auth` 的 HTTP 服务器。对于不支持动态客户端注册的服务器，请配置一个已注册的客户端：
 
 ```json
 {
@@ -161,17 +174,19 @@ Pi 以 `pi` 注册。有些服务器只接受来自已知客户端的注册。�
 
 该名称只在 Pi 注册客户端时发送。若要以新名称重新注册，请先登出。
 
-有些授权服务器通过客户端的 Client ID Metadata Document URL 来认可客户端，而不是要求注册。把 `clientRegistration` 设为 `cimd` 可以用 Pi 在 pi.dev 上的文档标识自身，而不是注册：
+未设置 `clientId` 时，如果授权服务器宣告支持文档和公共客户端，Pi 会用它在 pi.dev 上的 Client ID Metadata Document 标识自身；否则会动态注册一个客户端。之前注册过的客户端只要其重定向 URI 仍然匹配，就会一直使用到登出为止。使用文档时，客户端 ID 为 `https://pi.dev/oauth/client.json`，重定向 URI 为 `http://127.0.0.1:<port>/callback`。如果授权服务器没有在授权响应中发送 `iss` 参数（RFC 9207），Pi 会改用针对该 MCP 服务器专门的文档和重定向路径：`https://pi.dev/oauth/<id>/client.json` 与 `http://127.0.0.1:<port>/callback/<id>`。
+
+当设置了 `clientName`，或 `callbackUrl` 不是 `localhost` 或 `127.0.0.1` 上的 `/callback` 时，Pi 会注册客户端而不是使用文档。设置 `clientRegistration` 可以选择方式：`auto`（默认，如上所述）、`dcr`（始终注册）或 `cimd`（始终使用文档）。使用 `cimd` 时，如果授权服务器不支持面向公共客户端的文档，登录会失败。当授权页面报告客户端无效时，请使用 `dcr`：
 
 ```json
 {
   "mcpServers": {
-    "example": { "url": "https://mcp.example.com/mcp", "oauth": { "clientRegistration": "cimd" } }
+    "example": { "url": "https://mcp.example.com/mcp", "oauth": { "clientRegistration": "dcr" } }
   }
 }
 ```
 
-客户端 ID 为 `https://pi.dev/oauth/client.json`，重定向 URI 为 `http://127.0.0.1:<port>/callback`。如果授权服务器没有在授权响应中发送 `iss` 参数（RFC 9207），Pi 会改用针对该 MCP 服务器专门的文档和重定向路径：`https://pi.dev/oauth/<id>/client.json` 与 `http://127.0.0.1:<port>/callback/<id>`。授权服务器必须宣告支持 Client ID Metadata Document 和公共客户端，否则登录会失败。`cimd` 不能与 `clientId` 或 `clientName` 同时使用，且 `callbackUrl` 必须使用 `localhost` 或 `127.0.0.1` 并带 `/callback` 路径。
+`pi mcp add --oauth-client-registration <mode>` 会在添加服务器时设置它。`cimd` 不能与 `clientId` 或 `clientName` 同时使用，且 `callbackUrl` 必须使用 `localhost` 或 `127.0.0.1` 并带 `/callback` 路径。
 
 Pi 通过服务器的受保护资源元数据（RFC 9728）找到授权服务器，并检查授权服务器的元数据是否指明了预期的签发者（RFC 8414）。有些服务器宣告的授权服务器有误或没有宣告，导致登录打开一个不存在的页面。把 `authServerMetadataUrl` 设为正确授权服务器的元数据文档：
 
@@ -188,22 +203,36 @@ Pi 通过服务器的受保护资源元数据（RFC 9728）找到授权服务器
 
 Pi 会使用该文档代替自动发现，并按配置信任它，所以只应把它指向你信任的文档。该 URL 必须使用 HTTPS，`localhost`、`127.0.0.1` 或 `[::1]` 除外。
 
+### 发送提供商令牌代替 OAuth
+
+如果服务器接受某个 Pi [提供商（provider）](providers.md)的凭据——即你用 `/login` 登录过或为其配置了密钥的提供商——请设置 `auth` 而不是配置 OAuth：
+
+```json
+{
+  "mcpServers": {
+    "internal": { "url": "https://mcp.example.com/mcp", "auth": { "provider": "mycompany" } }
+  }
+}
+```
+
+Pi 会把该提供商当前的凭据作为 bearer 形式的 `Authorization` 头发送，并在每次 MCP 调用时重新查找，因此凭据刷新后无需重连即可生效。当服务器返回 401 时，Pi 会报告需要 `/login <provider>`。凭据会发往 `url` 指向的服务器：因此 `auth` 只允许出现在用户级 `mcp.json` 中，这样项目配置就无法把存储的凭据指向它自行选择的 URL；同时 `url` 必须使用 HTTPS，`localhost`、`127.0.0.1` 或 `[::1]` 除外。
+
 ## 控制工具暴露方式
 
 每个服务器工具都注册为 `mcp__<server>__<tool>`。服务器的 `exposure` 决定模型以何种方式访问它：
 
 | 暴露方式 | 行为 | 典型用途 |
 |---|---|---|
-| `codemode`（默认） | 可从 [`codemode`](cli.md#%E5%B7%A5%E5%85%B7) 脚本中调用，但既不向模型声明，也不列入 codemode 描述。脚本通过 `searchTools()`、`describeTool()` 或 `ALL_TOOLS` 查找工具。 | 通用 MCP 服务器，尤其适合需要脚本组合或筛选调用的场景。 |
+| `codemode`（默认） | 可从 [`codemode`](cli.md#%E5%B7%A5%E5%85%B7) 脚本中调用，但不向模型声明。脚本通过 `api()` 查找工具。 | 通用 MCP 服务器，尤其适合需要脚本组合或筛选调用的场景。 |
 | `deferred` | 在 [`tool_search`](cli.md#%E5%B7%A5%E5%85%B7) 为下一次模型调用加载到匹配项之前不声明。 | 大型服务器，其工具应在发现后直接调用。 |
 | `direct` | 像内置工具一样向模型声明，也可从 codemode 调用。 | 小型、常用的工具集。 |
 | `hidden` | 已注册但不可达。 | 应保持不可用的服务器或工具。 |
 
 `codemode-deferred` 可作为 `codemode` 的别名。
 
-带 `codemode` 或 `deferred` 工具的服务器会列在系统提示词的 `mcp_servers` 区块中，包含其工具的访问方式，以及配置的 `description` 中的一行文字（连接后则取自服务器指令）。Pi 会在提示词开始时更新该区块，且是在等待带 `direct` 工具的服务器之后。当区块发生变化时（例如某服务器连上后其摘要变为可用），Pi 会把新区块追加到对话中，而不是更改工具声明，从而让早前消息保持缓存。`describeNamespace()` 和 `searchTools()` 的 `namespace` 选项接受 `mcp__dev-radius`、`mcp__dev_radius`、`dev-radius` 或 `dev_radius`。
+带 `codemode` 或 `deferred` 工具的服务器会列在系统提示词的 `mcp_servers` 区块中，包含其工具的访问方式，以及配置的 `description` 中的一行文字（连接后则取自服务器指令）。Pi 会在提示词开始时更新该区块，且是在等待带 `direct` 工具的服务器之后。当区块发生变化时（例如某服务器连上后其摘要变为可用），Pi 会把新区块追加到对话中，而不是更改工具声明，从而让早前消息保持缓存。当 `codemode` 激活时，正在连接或已连接的服务器会改列在 `codemode` 区块中，作为具有相同摘要的命名空间（参见[查找工具](codemode.md)）；`mcp_servers` 区块则保留失败或需要登录的服务器。`api()`、`describeNamespace()` 和 `searchTools()` 的 `namespace` 选项接受 `mcp__dev-radius`、`mcp__dev_radius`、`dev-radius` 或 `dev_radius`。
 
-当 `codemode` 暴露方式的服务器连接时，Pi 会激活 `codemode`。对 `deferred` 暴露方式的服务器，它会激活 `tool_search`。要让模型不经搜索就看到某个工具，可用 `toolExposure` 给它 `direct` 暴露方式。
+当 `codemode` 暴露方式的服务器连接时，Pi 会激活 `codemode`。对 `deferred` 暴露方式的服务器，它会激活 `tool_search`。要让模型不经搜索就看到某个工具，可用 `toolExposure` 给它 `direct` 暴露方式。如果某个 `direct` 工具的参数名被某些提供商拒绝（字母、数字、`_`、`.` 和 `-` 之外的任何字符，例如 `$vectorSearch`），则会改为从 codemode 访问，因为声明它会导致每次请求都失败；Pi 会把它与其他需要关注的问题一并说明。
 
 `toolExposure` 可针对单个工具覆盖服务器的暴露方式。键为精确的服务器工具名或模式，模式中 `*` 匹配任意字符。精确名优先于模式；模式之间先匹配者胜。`hidden` 暴露方式的服务器可以只暴露选定的工具：
 
@@ -233,7 +262,7 @@ Pi 会使用该文档代替自动发现，并按配置信任它，所以只应�
 
 超过 20 KB 的文本结果送达模型时会移除中段，代之以 `…N chars truncated…` 标记。完整文本会保存到结果中注明的临时文件。Codemode 脚本收到的是完整结果，可以在把输出返回给模型之前先行缩减。
 
-Codemode 脚本收到的是完整的 MCP `CallToolResult`，包括 `content`、`structuredContent` 和 `isError`。带 `isError` 的结果在脚本内部正常解析，但对直接调用则作为错误报告。`image(result.content[0])` 可以转发图像块。服务器指令不属于任何工具描述；脚本用 `describeNamespace("mcp__<server>")` 读取它们，该调用同时返回服务器的工具名列表。
+Codemode 脚本收到的是完整的 MCP `CallToolResult`，包括 `content`、`structuredContent` 和 `isError`。带 `isError` 的结果在脚本内部正常解析，但对直接调用则作为错误报告。`image(result.content[0])` 可以转发图像块。服务器指令不属于任何工具描述；`api("<server>")` 在指令较短时会同服务器的工具一起展示它们，`describeNamespace("mcp__<server>")` 则完整返回它们以及服务器的工具名列表。
 
 ## 使用资源
 
@@ -267,7 +296,7 @@ MCP Apps 的资源（以 `ui://` URI 或 `text/html;profile=mcp-app` 标识）�
 
 已安装的扩展若注册了 `/mcp`（例如 `pi-mcp-adapter`），会在会话中取代内置的 MCP 支持。此后 Pi 在会话中不再读取 `mcp.json` 或连接其中的服务器，`/mcp` 也归该扩展所有。移除该扩展即可恢复内置行为。若想在没有替代品的情况下禁用内置 MCP 支持，可在 `pi config` 的 Built-in 下禁用 `mcp`，或在[设置](settings.md#%E8%B5%84%E6%BA%90)中设置 `"extensions": ["-builtin:mcp"]`。`--no-mcp` 会在单次运行中禁用它。
 
-注册 `codemode` 或 `tool_search` 的扩展同样会以同名取代内置工具。shell 层面的 `pi mcp` 命令始终使用内置实现。
+注册 `codemode` 或 `tool_search` 的扩展同样会以同名取代内置工具。只有当该扩展声明了 [`reachesTools`](extensions.md#%E5%B7%A5%E5%85%B7%E6%9A%B4%E9%9C%B2) 时，Pi 才会为 MCP 服务器激活替代工具，并等待其调用所需的服务器。shell 层面的 `pi mcp` 命令始终使用内置实现。
 
 ### 在 SDK 中使用 MCP
 

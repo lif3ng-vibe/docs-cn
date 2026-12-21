@@ -77,7 +77,7 @@ Agent Skills 规范定义了以下字段：
 | `license` | 许可证名称或随附的许可证文件 |
 | `compatibility` | 环境要求 |
 | `metadata` | 额外的键值元数据 |
-| `allowed-tools` | 实验性的预批准工具列表 |
+| `allowed-tools` | 实验性的预批准工具列表（Pi 会解析但忽略它） |
 | `disable-model-invocation` | 在模型的自动选择中隐藏该技能 |
 
 名称使用小写字母、数字和连字符，开头与结尾不能是连字符，也不能出现连续连字符。名称最多 64 个字符；描述最多 1024 个字符。

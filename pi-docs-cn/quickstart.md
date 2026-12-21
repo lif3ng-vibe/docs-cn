@@ -9,13 +9,17 @@ Windows 原生安装请阅读 [Windows 安装指南](windows.md)。Android 请�
 
 ## 1. 安装 Pi
 
-在 macOS 或 Linux 上，可以使用安装脚本：
+在 macOS、Linux 或 Windows 上，可以使用安装脚本安装 Pi：
 
-```bash
+```bash tab="macOS / Linux"
 curl -fsSL https://pi.dev/install.sh | sh
 ```
 
-安装脚本会锁定全部依赖，并可通过 `pi update` 更新 Pi。另一种方式是从 npm 安装 Pi，但这种方式不会锁定间接依赖。它要求 Node.js 22.19 或更高版本：
+```powershell tab="Windows"
+powershell -c "irm https://pi.dev/install.ps1 | iex"
+```
+
+两种安装脚本都会锁定全部依赖，并可通过 `pi update` 更新 Pi。另一种方式是从 npm 安装 Pi，但这种方式不会锁定间接依赖。它要求 Node.js 22.19 或更高版本：
 
 ```bash
 npm install -g --ignore-scripts @earendil-works/pi-coding-agent

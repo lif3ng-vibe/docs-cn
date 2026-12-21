@@ -60,7 +60,7 @@ pi --use-theme light/dark
 
 ## 创建自定义主题
 
-复制某个[内置主题](https://github.com/earendil-works/pi/tree/main/packages/coding-agent/src/modes/interactive/theme)，或者新建一个符合该 [schema](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/schemas/theme.schema.json) 的 JSON 文件。内置主题使用 OKHSL 颜色，并为多个角色共用的颜色定义了变量，因此你可以直接调整色相、饱和度或明度。
+复制某个[内置主题](https://github.com/earendil-works/pi/tree/main/packages/coding-agent/src/modes/interactive/theme)，或者新建一个符合该 [schema](https://pi.dev/schemas/theme.schema.json) 的 JSON 文件。内置主题使用 OKHSL 颜色，并为多个角色共用的颜色定义了变量，因此你可以直接调整色相、饱和度或明度。
 
 1. 将文件保存为 `<agent-dir>/themes/my-theme.json`。智能体目录默认为 `~/.pi/agent`。
 2. 将其 `name` 设为 `my-theme`。
@@ -97,7 +97,7 @@ pi --use-theme light/dark
 
 Pi 会解析链式变量引用。变量缺失或循环引用会使主题无效。Pi 在可用时使用真彩色（truecolor），将 OKLCH 映射到 sRGB 色域，并为 256 色终端近似颜色。HTML 导出会将 OKHSL 值转换为十六进制，因为 CSS 不支持它们。如果颜色与源值不一致，请检查终端的真彩色检测与对比度设置。参见[配置你的终端](terminal-setup.md#%E8%A6%86%E7%9B%96%E8%87%AA%E5%8A%A8%E6%A3%80%E6%B5%8B%E7%9A%84%E8%83%BD%E5%8A%9B)。
 
-确切的属性、必填颜色和可接受的值类型，请参考[主题 JSON schema](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/schemas/theme.schema.json)。
+确切的属性、必填颜色和可接受的值类型，请参考[主题 JSON schema](https://pi.dev/schemas/theme.schema.json)。
 
 Pi 会在启动时和 `/reload` 时报告无效的主题文件。
 

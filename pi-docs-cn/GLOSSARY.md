@@ -79,6 +79,7 @@ Pi、pi（命令名）、pi-coding-agent、MCP、RPC、SDK、CLI、TUI、JSON、
 | Program Resume Protocol | 程序恢复协议 |
 | alternate screen | 备用屏幕 |
 | fullscreen / regular mode | 全屏模式 / 常规模式 |
+| stateless revision | 无状态修订版 |
 
 > 以上 2026-12-21 增量同步批次 1 补充（原表之下新增，术语首现仍附英文原词）。
 
