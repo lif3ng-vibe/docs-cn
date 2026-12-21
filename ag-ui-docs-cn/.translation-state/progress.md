@@ -7,9 +7,9 @@
 - 清单内其余变更（.github、integrations/* 代码包、sdks/*、AGENTS.md、根 README 等）均在 docs/ 树外=站点外，仅参考不译
 - openbot.mdx 上一 run 为重写说明页（上游原页指向 open.bot 营销站）；本上游版本已改为正式文档页，按新上游全文重译，旧重写页废弃
 - 批次：
-  - S1 资产与结构同步（style.css、fonts/、images/agents/* 等 12 个资产、openbot-stars.js、docs.json banner[译文]+openbot 导航移位）——✅
-  - S2 页面翻译（introduction、integrations、quickstart/clients、quickstart/server、openbot 全重译 + snippets/openbot-card.jsx 可见文案汉化）——⬜ 进行中
-- 验证：npm install + `mintlify validate` + export + prefix-dist + 冒烟（S2 提交前完成）
+  - S1 资产与结构同步（style.css、fonts/、images/agents/* 等 12 个资产、openbot-stars.js、docs.json banner[译文]+openbot 导航移位）——✅ commit e1327164（fonts 目录误拷为单文件已 amend 修正）
+  - S2 页面翻译（introduction、integrations、quickstart/clients、quickstart/server、openbot 全重译 + snippets/openbot-card.jsx 可见文案汉化 + GLOSSARY S1 补充）——✅
+- 验证（S2 提交前全绿）：`mintlify validate` passed（49 条良性 duplicate-h1=上游基线不变）；export + prefix-dist（7757 refs 重写）；冒烟 /、/openbot/、/introduction/、/integrations/、/quickstart/{clients,server}/ 全 200 且含中文；字体/agents 图标/openbot-stars.js/openbot-card.jsx 产物 200；横幅渲染为 data-streamdown="strong"+前缀化内链；剥 script/style/code 后正文字面 ** = 0（仅 flight 数据里的横幅 markdown 源串，属正常）
 
 - 上游快照：ag-ui-protocol/ag-ui@ed94ca4a（B0 已拷入并 commit 3c65caf2）→ 本 run 推进至 116e5c5c（基线字段由 workflow 收尾步推进）
 - 阶段：**C 完成（STATUS=done）**——A/B/C 全链收官
@@ -51,7 +51,7 @@
 
 ## 下一步
 
-A/B/C 全部完成、master 已合并上线（https://lif3ng-vibe.github.io/docs-cn/ag-ui/ 已验证 200 + 含中文）。唯一剩余项 = **docs-compare 对照登记（阶段 E/F）**：上一 run 的 compare 第二 claude 调用因额度 429 中断，用户已 /continue——本 run 以 STATUS=done 干净退出后，由 workflow「运行对照登记」步骤在 docs-compare 工作副本内自动重试，hub 侧无待办。再挂则按 workflow 边界回帖 + blocked，用户 /continue 重试。
+增量同步 run（issue #24）S1+S2 全部完成、构建演练全绿、分支已推送；STATUS=done 退出，由 workflow 收尾步自动合并上线并推进基线（upstreamSha→116e5c5c / manifest / updatedAt）。removed=无（上游本轮 docs/ 树无删除）。锚点映射：本轮各页标题结构未变（openbot 为新标题页、无入站深链），无需锚点回修；docs-compare 对照登记由 workflow 阶段 E/F 步骤执行，hub 侧无待办。
 
 ## 结构勘误
 

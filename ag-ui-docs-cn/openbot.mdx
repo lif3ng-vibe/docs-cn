@@ -1,16 +1,67 @@
 ---
 title: "OpenBot"
-description: "各有一台电脑的 AI 同事"
+description: "面向 AG-UI 智能体的开放智能体工作区与组织级元框架（meta-harness），出自 AG-UI 背后团队。"
+tag: "新"
 ---
 
-OpenBot 是 CopilotKit 团队推出的智能体工作台产品——模块化、可自托管、面向企业的 AI 同事工作区。它把 AG-UI 协议用于产品实践：智能体在各自的"电脑"上完成任务，人类掌握审批与决策权。
+import { OpenBotCard, OpenBotActions } from "/snippets/openbot-card.jsx";
 
-<div style={{textAlign: 'center', margin: '2rem 0'}}>
+<OpenBotActions placement="openbot-page-top" stars />
 
-[**前往 OpenBot 产品站 →**](https://open.bot)
+<OpenBotCard variant="page" />
+
+AG-UI 把智能体连接到人们日常使用的应用。OpenBot 就是这样一个应用。它可以运行你已构建好的 AG-UI 智能体——无论基于什么框架——并为它备齐在公司里服务每个人、每个团队所需的一切：
+
+<div className="ob-caps">
+
+- **每位用户各自的认证工具**，以每个人自身的访问权限执行操作
+- **每位用户与每个 Bot 各有一台专属的持久电脑**——一个能保留自身状态的私有沙盒
+- **每个 Bot 各自学习**，从对话与浏览器操作中学习，或由你亲自教导
+- **组织内共享**，面向团队（免费本地版不含此项）
+- **开源、可嵌入的前端**，采用 MIT 许可证
+- **你自己的 SSO 与 SAML**，支持 SCIM（OpenBot Cloud 与 Business 版）
+- **完整的企业治理**：每个动作都有审计，外加组织级访问控制（OpenBot Cloud 与 Business 版）
+- **例行任务与触发器**，按计划或在事件发生时运行
+- **主动性**：Bot 会主动提出需要你处理的事务，无需你开口
 
 </div>
 
+它支持 Web、Mac 与 Windows。iOS、Android、Slack 与 Microsoft Teams 处于抢先体验（early access）阶段。
+
+## 如果你基于 AG-UI 构建，这件事为什么重要
+
+**你的智能体原样保留**。它的提示词、工具与编排都留在原处。OpenBot 通过 AG-UI 连接到你的智能体，而不是取而代之。
+
+**你得到环绕它的整套元框架**（meta-harness）。登录、每个人的访问权限、他们的"电脑"、学习、共享与日程，都随 OpenBot 一并奉上。你的智能体的流式输出、工具活动与输入请求都是 AG-UI 事件，因此它们在 OpenBot 里开箱即用，无需任何开发。
+
+**每个 Bot 都可以拥有自己的 UI**。可以为每个 Bot 配备自定义 UI 与生成式 UI。例如，一个商业智能（BI）Bot 可以运行在为数据分析调校的承载框架上，用生成式 UI 绘制的仪表盘与图表来回答问题。
+
+**你的用户有了一个统一的智能体入口**。无论你的用户在哪里打开 OpenBot，你的智能体都与 OpenBot 内置的 Bot 并列呈现。
+
+## 接入你的智能体
+
+<Steps>
+  <Step title="以 AG-UI 对外提供你的智能体">
+    把你的智能体运行在 OpenBot 可访问的 AG-UI 端点上，托管在哪里都可以。如果你使用的框架带有
+    [AG-UI 集成](/integrations)，该集成已经替你完成了这一步。若要手写一个，参见[构建服务端](/quickstart/server)。
+  </Step>
+  <Step title="把它添加为 Bot">
+    在 OpenBot 中打开 **Bots → 新建 Bot**，选择 **连接自定义智能体**。
+    填入智能体的地址，以及（如果需要）访问密钥。OpenBot 对密钥只写存储（write-only），并以 authorization 请求头的形式发送。
+  </Step>
+  <Step title="试一个小任务">
+    给 Bot 布置一个简短的任务，确认它的回复与工具活动都能正常呈现。
+  </Step>
+</Steps>
+
 <Note>
-本页在官方文档站指向 OpenBot 的独立产品站点（open.bot）。该站点为产品营销页而非协议文档，不在本中文镜像的翻译范围内。关于 AG-UI 协议本身，请从[协议概览](/introduction)开始阅读。
+  如果你自托管 OpenBot，而你的智能体运行在私有地址上，请把它的主机名加入
+  `AGENT_ENDPOINT_ALLOWED_HOSTS`。参见
+  [配置指南](https://github.com/CopilotKit/OpenBot/blob/main/docs/configuration.md)。
 </Note>
+
+## 按你的方式运行
+
+OpenBot 开源，可以在你自己的电脑上免费运行。OpenBot for Business 则额外提供一个共享工作区，由你在自己的云中自托管。
+
+<OpenBotActions placement="openbot-page-get" />

@@ -203,3 +203,19 @@ AG-UI、CopilotKit、LangGraph、LangChain、CrewAI、Mastra、AG2、Pydantic AI
 | audio transcription | 音频转写 |
 | todo list | 待办清单 |
 | Event Schemas | 事件 schema |
+
+### S1 增量同步补充（2026-12-21，OpenBot 产品页批次）
+
+| 英文 | 中文 |
+|---|---|
+| meta-harness | 元框架（meta-harness），首次出现附英文 |
+| harness（OpenBot 承载语境） | 承载框架 |
+| Bot / Bots（OpenBot 产品术语） | 不译（Bot） |
+| OpenBot Cloud / OpenBot for Business | 不译（产品名） |
+| early access | 抢先体验（early access） |
+| write-only（密钥存储） | 只写存储（write-only） |
+| routine / trigger（OpenBot 语境） | 例行任务 / 触发器 |
+| proactivity | 主动性 |
+| shared workspace | 共享工作区 |
+
+- 本 run 起 snippets/*.jsx 组件沿用 B6 snippet 口径：**可见文案汉化**（COPY 文案对象、面板标签、状态文字、按钮），逻辑/UTM/类名/注释保持上游原样；openbot-stars.js 属纯逻辑 JS，整文件不译。
