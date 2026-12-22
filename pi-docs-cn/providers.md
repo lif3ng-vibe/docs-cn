@@ -117,7 +117,9 @@ Radius 还提供 MCP 服务器，Pi 可以为你管理 Radius。
 
 Radius 目前处于早期 alpha 阶段，迭代迅速。详情参见[radius.earendil.com](https://radius.earendil.com)。
 
-Radius 认证使用其网关目录，并缓存刷新后的模型元数据以供日后离线启动。在 `models.json` 中配置的自定义 Radius 网关使用自己的目录，而不是继承公开的 `radius.pi.dev` 目录。
+Pi 会先尝试使用恢复会话中的模型，其次是你保存的 `/model` 选择。两者都不可用时，Pi 会向 Radius 询问你账户的推荐模型。Pi 缓存的是模型列表，而不是推荐结果。若目录无法刷新，Pi 会在有内置默认值时改用它。
+
+Pi 将每个自定义 Radius 网关的目录与公共目录分开维护。如果你使用自定义网关，请显式配置其凭据：否则它可能会从你的环境中继承 `RADIUS_API_KEY`。
 
 ### OpenRouter
 

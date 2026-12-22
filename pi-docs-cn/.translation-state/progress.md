@@ -41,7 +41,7 @@
 
 用户已 `/reply 按推荐执行`（2026-12-21）。翻译批次 1→6 全部完成：批次 1（commit 01bd3bd5）、批次 2（58be4237）、批次 3（0d4e7452，参考组 12 改 + models-configuration/subscriptions 两新页；docs.json 导航 3 条新页落位）、批次 4（131d3ea0）、批次 5（86c631c2，extensions.md 整页重写重译）、批次 6（终检收尾：extensions.md 出链 27 处断锚回修至 CLEAN + models-configuration MDX 注释清理 + 带 base 构建演练全绿，commit 号见本日「批次 6」提交）。中途曾于 08:00 额度耗尽暂停，用户 08:16 `/continue` 续跑完成批次 6。
 
-**下一步（已收官）**：无待办。翻译批次 1-6 + 设计候选 + 主题切换器（A/B/G 下拉）全部完成并验证；STATUS=done，workflow 按 DEPLOY_MODE=auto 合并 translate/pi → master 并触发部署，随后自动做对照登记（E/F）。上线后如需迭代主题（换默认、增删方向、调整配色），在 issue #25 `/reply 修改：…` 即可，皮肤层改动只涉 `theme-src/` 与 `scripts/inject-theme.mjs`。**翻译部分（批次 1-6）与已 commit 主题实现勿重做。**
+**下一步（已收官，2026-12-22 二次续跑后再次）**：无待办。翻译批次 1-6 + 设计候选 + 主题切换器（A/B/G 下拉）+ providers.md Radius 段尾差补译（2026-12-22）全部完成并验证；STATUS=done，workflow 按 DEPLOY_MODE=auto 合并 translate/pi → master 并触发部署，随后自动做对照登记（E/F）。上线后如需迭代主题（换默认、增删方向、调整配色），在 issue #25 `/reply 修改：…` 即可，皮肤层改动只涉 `theme-src/` 与 `scripts/inject-theme.mjs`。**翻译部分（批次 1-6 + 本轮尾差）与已 commit 主题实现勿重做。**
 
 ## 追加阶段（用户 2026-12-21 /reply 指示）
 
@@ -65,3 +65,13 @@
 - **关键实测发现（已绕过）**：Mintlify 导出把 `<link>` 样式表内容内联进 RSC payload，React 水合后作为内联 `<style>` 重插 head 队尾——同特异性「加载在后取胜」不可靠（theme.css 副本排到 themes.css 之后，现网既有行为）。解法：themes.css 竞争性声明全部 `!important`（皮肤层自有内容，无外争）
 - **验证（Playwright 本地带 base 产物，6 场景 × 3 页 + 交互实测）**：21 项断言全 PASS——A 亮/暗（默认零回归，`data-theme` 缺省）、B（dark 锁定 + 页头 h1 磷绿）、G（light 锁定 + 页头 h1 墨色）、B+Mint 亮翻 / G+Mint 暗翻两个边界场景配色均不塌；切换器 selectOption 即时生效、localStorage 持久、刷新保持；搜索弹层 ⌘K 随主题；390px 移动端 pill 不遮正文；全站 0 个 404（含字体）、字体全 200；`verify-anchors-cn.mjs` 44 页锚点 CLEAN、`check-bold-literal.mjs` CLEAN、`mintlify validate` 仅剩 .translation-state 状态文件既有无害告警
 - 带 base 构建演练按 hub workflow 配方原样执行：`mintlify export --disable-openapi` → unzip → `pagefind --site dist` → `inject-theme.mjs` → `prefix-dist.mjs`（44 页 / 45938 引用加前缀），CI 构建段零改动即可上线
+
+## 二次增量续跑（2026-12-22，本 run，用户 /continue ×2 触发）
+
+背景：上次 run STATUS=done 后 workflow 收尾阶段失败（issue 线程「翻译中断 ⛔」回帖），sites.json upstreamSha 未推进（仍 `42a3497d`）。检查脚本据此重出 sync-changes.json（`42a3497d` → 上游新 head `d9f5a45b395f596a66cda82b8e61e053978149e6`，OVER_THRESHOLD=1）。
+
+- **范围复核（上游仓库树对比实测）**：本轮 sync-changes.json 站点口径（`packages/coding-agent/docs/`）= 3 added + 31 changed + docs.json，文件集与 2026-12-21 已确认并执行完的分批方案（批次 1–6）完全一致；分支实况（已推进到 `8c9aa787`）的真实剩余增量只有 `8c9aa787` → `d9f5a45b` 之间 **providers.md 一处 Radius 段改写（+3/-1）**，docs.json 两点间零变化
+- **不重开暂停的依据（RESUME 纪律）**：分批方案已获用户 `/reply 按推荐执行` 确认、批次 1–6 已 commit——OVER_THRESHOLD 暂停协议不针对已确认已执行的方案重开；2 行尾差按批次 3（参考组）同口径直接补译
+- **补译内容**：providers.md Radius 段按上游 `d9f5a45b` 新文重写——模型选择顺序（恢复会话 → 保存的 `/model` → Radius 账户推荐模型）、目录缓存口径（缓存列表而非推荐、刷新失败回落内置默认）、自定义网关目录隔离与凭据显式配置提示（否则可能继承环境 `RADIUS_API_KEY`）；旧段（认证/离线启动缓存 + `models.json` 自定义网关继承 `radius.pi.dev` 目录）随之替换
+- **removed**：站点口径 0 篇，无删除清单、无引用清理
+- **验证（带 base 构建演练全绿）**：npm ci → `mintlify export --disable-openapi`（44 页）→ pagefind → inject-theme → prefix-dist（45938 引用）→ `verify-anchors-cn.mjs dist`（DOCS_BASE=/docs-cn/pi）CLEAN（注意：该脚本 DOCS_BASE 缺省残留他站前缀，不带 env 会假报 119 处跨页未命中）+ `check-bold-literal.mjs` CLEAN + `mintlify validate` 仅剩 .translation-state 既有无害告警；产物内新译文已核、旧文案无残留
