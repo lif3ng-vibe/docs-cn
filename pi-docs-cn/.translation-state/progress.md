@@ -41,7 +41,7 @@
 
 用户已 `/reply 按推荐执行`（2026-12-21）。翻译批次 1→6 全部完成：批次 1（commit 01bd3bd5）、批次 2（58be4237）、批次 3（0d4e7452，参考组 12 改 + models-configuration/subscriptions 两新页；docs.json 导航 3 条新页落位）、批次 4（131d3ea0）、批次 5（86c631c2，extensions.md 整页重写重译）、批次 6（终检收尾：extensions.md 出链 27 处断锚回修至 CLEAN + models-configuration MDX 注释清理 + 带 base 构建演练全绿，commit 号见本日「批次 6」提交）。中途曾于 08:00 额度耗尽暂停，用户 08:16 `/continue` 续跑完成批次 6。
 
-**下一步（已收官，2026-12-22 二次续跑后再次）**：无待办。翻译批次 1-6 + 设计候选 + 主题切换器（A/B/G 下拉）+ providers.md Radius 段尾差补译（2026-12-22）全部完成并验证；STATUS=done，workflow 按 DEPLOY_MODE=auto 合并 translate/pi → master 并触发部署，随后自动做对照登记（E/F）。上线后如需迭代主题（换默认、增删方向、调整配色），在 issue #25 `/reply 修改：…` 即可，皮肤层改动只涉 `theme-src/` 与 `scripts/inject-theme.mjs`。**翻译部分（批次 1-6 + 本轮尾差）与已 commit 主题实现勿重做。**
+**下一步（已收官，2026-12-22 三次续跑确认零增量）**：无待办。翻译批次 1-6 + 设计候选 + 主题切换器（A/B/G 下拉）+ providers.md Radius 段尾差补译（2026-12-22）全部完成并验证；STATUS=done，workflow 按 DEPLOY_MODE=auto 合并 translate/pi → master 并触发部署，随后自动做对照登记（E/F）。上线后如需迭代主题（换默认、增删方向、调整配色），在 issue #25 `/reply 修改：…` 即可，皮肤层改动只涉 `theme-src/` 与 `scripts/inject-theme.mjs`。**翻译部分（批次 1-6 + 本轮尾差）与已 commit 主题实现勿重做。**
 
 ## 追加阶段（用户 2026-12-21 /reply 指示）
 
@@ -75,3 +75,13 @@
 - **补译内容**：providers.md Radius 段按上游 `d9f5a45b` 新文重写——模型选择顺序（恢复会话 → 保存的 `/model` → Radius 账户推荐模型）、目录缓存口径（缓存列表而非推荐、刷新失败回落内置默认）、自定义网关目录隔离与凭据显式配置提示（否则可能继承环境 `RADIUS_API_KEY`）；旧段（认证/离线启动缓存 + `models.json` 自定义网关继承 `radius.pi.dev` 目录）随之替换
 - **removed**：站点口径 0 篇，无删除清单、无引用清理
 - **验证（带 base 构建演练全绿）**：npm ci → `mintlify export --disable-openapi`（44 页）→ pagefind → inject-theme → prefix-dist（45938 引用）→ `verify-anchors-cn.mjs dist`（DOCS_BASE=/docs-cn/pi）CLEAN（注意：该脚本 DOCS_BASE 缺省残留他站前缀，不带 env 会假报 119 处跨页未命中）+ `check-bold-literal.mjs` CLEAN + `mintlify validate` 仅剩 .translation-state 既有无害告警；产物内新译文已核、旧文案无残留
+
+## 三次增量续跑（2026-12-22，本 run，用户 /continue 触发）
+
+背景：二次续跑 STATUS=done 后 workflow 收尾「产物校验」步误报（progress.md 图例行 ⬜ 被整文件 grep 误判为未完成项，issue #27 F1），基线仍未推进（`42a3497d`）；修复 adc1c4368 已合 master，过期 `blocked` 已换 `awaiting-continue`，用户 `/continue` 触发本 run。检查脚本重出 sync-changes.json（`42a3497d` → 上游新 head `14d98e6e82607ed83574badc76bfd1f91b005351`，OVER_THRESHOLD=1）。
+
+- **范围复核（上游仓库树对比实测）**：本轮 sync-changes.json 站点口径（`packages/coding-agent/docs/`）= 31 changed + 3 added（models-configuration / subscriptions / nvidia-rtx-llama-cpp）+ removed 0，与 2026-12-21 已确认并执行完的分批方案（批次 1–6）文件集**完全一致**；真实剩余增量 `d9f5a45b`（分支已译点）→ `14d98e6e`（新目标）之间 docs 目录 **零变化**——上游该区间 9 commit / 117 文件变更全部落在 apps/roam、CHANGELOG、src、test，`packages/coding-agent/docs/` 0 diff，docs.json 0 diff
+- **OVER_THRESHOLD 不重开暂停的依据**：文件集与已确认已执行方案一致且真实增量为 0（同 2026-12-22 二次续跑先例，第三次同形）
+- **分支实况核验**：`git diff e8796402..HEAD -- pi-docs-cn/` = 0 行——分支站点内容与上次全绿验证点（e8796402：44 页 export、锚点/粗体/前缀 CLEAN、全站 0 个 404、主题切换器 21 项断言 PASS）逐字节一致；其后两 commit 仅 push 权限预检临时文件 `.push-preflight.yml`（加了又删，净零，未触站点内容）。零内容变更，无需重跑构建演练，既有验证结论直接适用
+- **removed**：站点口径 0 篇（删除清单为空，无引用清理）
+- **本 run 零翻译动作**：按 RESUME 纪律不重做已 commit 批次，仅刷新本进度文件并收官；STATUS=done，workflow 按 auto 合并 translate/pi → master
