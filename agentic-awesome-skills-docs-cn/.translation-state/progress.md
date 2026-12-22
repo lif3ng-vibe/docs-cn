@@ -1,10 +1,11 @@
-# progress.md — agentic-awesome-skills 汉化进度（终态）
+# progress.md — agentic-awesome-skills 汉化进度
 
 - 上游快照：https://github.com/sickn33/agentic-awesome-skills @ 8d8669e867541f05c3f4de63ccd7d3a15f497452（2026-12-20 clone）
 - 站点：https://aaskills.tech/（React 19 SPA + 3924 页全量预渲染；上游站点工程 apps/web-app 原班入仓）
 - 站点 slug：agentic-awesome-skills；Pages 路径 /docs-cn/agentic-awesome-skills/
-- 任务 issue：#23；DEPLOY_MODE=auto；SCOPE=全站（范围裁定见下）
-- 终态：**STATUS=done** —— 30/30 篇文档 + 全部站点页/信息页/专题页/数据文件汉化完成，
+- 任务 issue：#23（首轮全量，已收官）；#26（增量同步，进行中，见文末「增量同步 run」节）
+- DEPLOY_MODE=auto；SCOPE=全站（首轮范围裁定见下）
+- 首轮终态：**STATUS=done** —— 30/30 篇文档 + 全部站点页/信息页/专题页/数据文件汉化完成，
   跨页锚点全解析，构建全链绿（typecheck + vite + 3924 页预渲染 + verify:docs + verify-discovery）
 
 ## 架构裁定（mirror 模式 + 上游带站点工程）
@@ -84,4 +85,54 @@ agentic-awesome-skills-docs-cn/
 ## 收官说明
 
 全部计划批次（B0-B10、B12、阶段 C）已完成并逐批 checkpoint push；B11 按额度裁定 deferred
-并已回帖说明。本 run 以 STATUS=done 收官，workflow 将自动合并 master 并部署。
+并已回帖说明。首轮 run 以 STATUS=done 收官，workflow 自动合并 master 并部署。
+
+---
+
+## 增量同步 run（issue #26，2026-12-22）
+
+- 基线：`8d8669e8`（首轮站点快照，2026-12-19）→ 目标：`4d26a7ef`（上游 v22.8.0 → v23.0.0 大版本）
+- 检查清单：sync-changes.json（compare API 口径，**truncated=true**——上游仓库 >100k 条目，
+  清单只有字母序前 300 文件，窗口外变更已用子树 tree 对比实测补齐，见下）
+- removed：0 页
+
+### 变更清单（页级口径 = md/mdx/mdoc，23 页，全在 docs/users/）
+
+- **modified 20 页**（无标题增删 → 既有锚点不受影响）：
+  aas-core(+36/-7)、agent-overload-recovery(+16/-35)、agentic-awesome-skills-vs-awesome-claude-skills(+11/-36)、
+  ai-agent-skills(+2/-1)、best-claude-code-skills-github(+14/-58)、bundles(+2/-2)、catalog-revisions(+10/0)、
+  claude-code-skills(+20/-12)、codex-cli-skills(+22/-14)、cursor-skills(+1/-1)、faq(+5/-1)、gemini-cli-skills(+1/-1)、
+  getting-started(+7/-5)、kiro-integration(+1/-1)、plugins(+1/-1)、security-and-antivirus(+14/-5)、
+  skills-library-overview(+29/-41)、skills-vs-mcp-tools(+18/-84)、usage(+5/-5)、visual-guide(+4/-4)
+- **added 3 页**（需同步 docs.json 新条目）：
+  choosing-agent-skills.md(+45，「Start here」组)、marketing-skills.md(+53，「Workflows and plugins」组)、
+  aas-vs-skills-sh.md(+36，「Comparisons」组)
+- **docs.json**（站点导航数据）：上游 3 新条目 + 6 条 title/description 改动
+  （aas-core、skills-vs-mcp-tools、specialized-plugin-roadmap、security-and-antivirus、faq、best-cursor-skills-github）
+
+### 非页面变更（仅参考/裁定项）
+
+- 窗口外实测（子树 tree diff）：`skills/` 2130 个 SKILL.md 改 + 27 新技能（3873→3899，0 删）+ 1306 个
+  LICENSE/NOTICE 等伴生文件；根 `skills_index.json` 全量换（新增 license 三字段，2130 条元数据变更）；
+  `tools/` 40 改 + 54 新（发布脚本/测试为主，setup_web.js 与 seo-content.js 未动）；`schemas/` 0 变
+- plugins/：上游 27k 文件树大改，但镜像只收录 aasb-essentials（实测 0 变更）→ 不适用；
+  aasb-aas-agent-mcp-builder UPSTREAM-NOTICE.md 等新增文件属未收录 bundle → 不适用
+- docs_zh-CN/*（上游自带中文目录 12 文件）——镜像未收录该目录 → 不适用
+- 根 README/CATALOG/CHANGELOG/CONTRIBUTING/PRIVACY、docs/integrations、docs/maintainers、docs/research、
+  docs/sources、apps/core-remote/README——镜像内上游原件（verify-docs 链接目标，非站点页面）
+- **站点工程 apps/web-app v23 大改**（~135 文件）：新 Research 页、ThordataSponsor/ConfirmRemoval 新组件、
+  agentLinks/similarSkills/skillReferences/coreComparison/pageMetadata 新模块、prerender/verify 脚本与
+  vite.config 改动；已汉化数据文件上游同步改动：agentSetups.json、informationPages.json、
+  seoLandingPages.json、projectIdentity.json
+
+### 批次表（S1/S2 待用户确认，S3 建议另立 run）
+
+| 批次 | 内容 | 规模 | 状态 | commit |
+|---|---|---|---|---|
+| S1 | docs/users 23 页增量翻译（20 改 + 3 新）+ docs.json 同步（3 新条目 + 6 条改动重译）+ 锚点/构建全链校验 | 24 文件 | ⬜ 待确认 | — |
+| S2 | 上游原件数据刷新：skills/ + skills_index.json 按 4d26a7ef 全树同步（零翻译，27 新技能 + 2130 页正文更新）+ 构建/目录 UI 校验 | ~3500 文件级 | ⬜ 待确认 | — |
+| S3 | 站点工程跟进 v23：apps/web-app 升级 + 新 UI 文案/数据文件翻译（Research 页、agentSetups/informationPages/seoLandingPages/projectIdentity 增量重译） | 大 | ⬜ 需裁定（建议另立 run） | — |
+
+### 下一步
+
+等 issue #26 /reply 确认批方案后按批执行（RESUME=1，每批 commit+push+回帖）。
