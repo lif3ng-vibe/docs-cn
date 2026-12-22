@@ -541,11 +541,16 @@ jobs:
           if [ "${SYNC_MODE:-false}" != "true" ]; then
             SLUG="$SLUG" node -e 'const j=JSON.parse(require("fs").readFileSync("sites.json","utf8"));const a=Array.isArray(j)?j:(j.sites||[]);if(!a.some(x=>x.slug===process.env.SLUG)){console.error("sites.json 未含 "+process.env.SLUG+"（阶段C 未完成）");process.exit(1)}'
           fi
-          # progress.md 终态纪律：STATUS=done 时批次表不允许残留未完成标记（ag-ui 首轮实录：表头 done、B6 行 ⬜ 混进合并）
-          if [ -f "${SITE_DIR}/.translation-state/progress.md" ] && grep -q '⬜' "${SITE_DIR}/.translation-state/progress.md"; then
-            echo "::error::progress.md 仍有 ⬜ 未完成项但 STATUS=done——收尾必须把批次表/段落与 git log 逐批对齐后再写 done"
-            grep -n '⬜' "${SITE_DIR}/.translation-state/progress.md"
-            exit 1
+          # progress.md 终态纪律：STATUS=done 时批次表不允许残留未完成标记（ag-ui 首轮实录：表头 done、B6 行 ⬜ 混进合并）。
+          # 行级匹配：只把「进度行」里的 ⬜ 判未完成——表格行（行首 |）与列表项（行首 -/* + 空格，含缩进）；
+          # 图例行与标题行豁免——pi/#25 实录：整文件 grep 把「> … ⬜ = 未做 …」图例行误判成未完成项，三次假失败卡死合并
+          if [ -f "${SITE_DIR}/.translation-state/progress.md" ]; then
+            HITS="$(grep -n '⬜' "${SITE_DIR}/.translation-state/progress.md" 2>/dev/null | grep -E '^[0-9]+:[[:space:]]*([|]|[-*][[:space:]])' || true)"
+            if [ -n "$HITS" ]; then
+              echo "::error::progress.md 批次表/列表仍有 ⬜ 未完成项但 STATUS=done——收尾必须把批次表/段落与 git log 逐批对齐后再写 done"
+              printf '%s\n' "$HITS"
+              exit 1
+            fi
           fi
           echo "产物校验通过"
 
