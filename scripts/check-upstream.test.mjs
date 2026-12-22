@@ -117,3 +117,85 @@ test('localMirrorPaths：html 目录枚举，忽略 node_modules/.translation-st
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+// ---- checkGitSite：可注入 gh 的 git 站检查（tree 超限降级 compare）----
+// gh mock：固定两时点（BASESHA01 → HEADSHA0001），tree/compare 行为由用例覆写
+const GIT_SITE = { slug: 'a', repo: 'https://github.com/up/a', meta: { upstreamSha: 'BASESHA01' } };
+function ghGit({ baseTree, newTree, compare }) {
+  return async (p) => {
+    if (p === 'repos/up/a') return { default_branch: 'main' };
+    if (p === 'repos/up/a/commits/main') return { sha: 'HEADSHA0001', commit: { committer: { date: '2026-12-22T00:00:00Z' } } };
+    if (p === 'repos/up/a/commits/BASESHA01') return { commit: { tree: { sha: 'TBASE' } } };
+    if (p === 'repos/up/a/commits/HEADSHA0001') return { commit: { tree: { sha: 'TNEW' } } };
+    if (p === 'repos/up/a/git/trees/TBASE?recursive=1') return baseTree();
+    if (p === 'repos/up/a/git/trees/TNEW?recursive=1') return newTree();
+    if (p.includes('/compare/')) return compare();
+    throw new Error('unexpected gh path: ' + p);
+  };
+}
+
+test('checkGitSite：tree 超限降级回落 compare API——truncated=true、renamed 旧路径按删除计', async () => {
+  // #26 实录回归钉子：aaskill 上游（3873 技能页仓库）tree 必然超限，旧实现抛错 → sync 永久红
+  const gh = ghGit({
+    baseTree: () => ({ truncated: false, tree: [{ type: 'blob', path: 'docs/a.md', sha: 's1' }] }),
+    newTree: () => ({ truncated: true, tree: [{ type: 'blob', path: 'docs/a.md', sha: 's1' }] }), // >100k 条目超限
+    compare: () => ({
+      files: [
+        { status: 'added', filename: 'docs/new.md' },
+        { status: 'modified', filename: 'docs/a.md' },
+        { status: 'removed', filename: 'docs/gone.md' },
+        { status: 'renamed', filename: 'docs/b.md', previous_filename: 'docs/old-a.md' },
+      ],
+    }),
+  });
+  const r = await cu.checkGitSiteForTest(GIT_SITE, gh);
+  assert.equal(r.verdict, 'updated');
+  assert.equal(r.currentSha, 'HEADSHA0001');
+  assert.equal(r.truncated, true); // 超限降级一律置 truncated → sync 管线 OVER_THRESHOLD=1 分批确认接管
+  assert.deepEqual(r.added, ['docs/new.md']);
+  assert.deepEqual(r.changed.sort(), ['docs/a.md', 'docs/b.md']);
+  assert.deepEqual(r.removed.sort(), ['docs/gone.md', 'docs/old-a.md']); // renamed 旧路径按删除计
+  assert.equal(r.mdCount, 4);
+});
+
+test('checkGitSite：tree 未超限走全量快照对比（回归钉子）——diff 出自 blob sha，不落 compare', async () => {
+  const gh = ghGit({
+    baseTree: () => ({
+      truncated: false,
+      tree: [
+        { type: 'blob', path: 'docs/a.md', sha: 's1' },
+        { type: 'blob', path: 'docs/del.md', sha: 's9' },
+        { type: 'tree', path: 'docs', sha: 'tdir' }, // 目录条目不入映射
+      ],
+    }),
+    newTree: () => ({
+      truncated: false,
+      tree: [
+        { type: 'blob', path: 'docs/a.md', sha: 's2' }, // sha 变 → modified
+        { type: 'blob', path: 'docs/new.md', sha: 'sn' }, // 新路径 → added
+      ],
+    }),
+    compare: () => { throw new Error('不应走 compare 降级'); },
+  });
+  const r = await cu.checkGitSiteForTest(GIT_SITE, gh);
+  assert.equal(r.verdict, 'updated');
+  assert.equal(r.truncated, false);
+  assert.deepEqual(r.files, [
+    { status: 'modified', filename: 'docs/a.md' },
+    { status: 'added', filename: 'docs/new.md' },
+    { status: 'removed', filename: 'docs/del.md' },
+  ]);
+  assert.deepEqual(r.removed, ['docs/del.md']);
+});
+
+test('checkGitSite：tree 超限且 compare 也失败 → verdict=error，不静默出全', async () => {
+  const gh = ghGit({
+    baseTree: () => ({ truncated: false, tree: [] }),
+    newTree: () => ({ truncated: true, tree: [] }),
+    compare: () => { throw new Error('HTTP 500'); }, // 降级路径自身故障仍须如实报错
+  });
+  const r = await cu.checkGitSiteForTest(GIT_SITE, gh);
+  assert.equal(r.verdict, 'error');
+  assert.match(r.note, /快照对比失败/);
+  assert.match(r.note, /HTTP 500/);
+});

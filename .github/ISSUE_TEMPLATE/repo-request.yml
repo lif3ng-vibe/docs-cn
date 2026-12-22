@@ -1,0 +1,45 @@
+name: 任意需求（全库修改）
+description: 提任意需求——CI 分析整个仓库给出 2-3 个修改方案，回复 continue 选定后自动执行，全程 CI 无需本地
+title: "[request] <一句话说清需求>"
+labels: ["request-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        填完后**不会自动启动**：需由有写权限的人补打 `request` label 触发 CI（防外部 issue 烧 token）。
+        流程：打 `request` label → CI 全库分析并回帖 2-3 个修改方案（含改动面/风险/预估，推荐案有理由）→ 回复 `continue`（可带方案号与修订要求，如 `continue 2`、`continue 方案1 但把X改成Y`）→ CI 在 `request/issue-<编号>` 分支执行 → 完成后按「执行方式」自动合并 master 或开 PR。
+        - 全程 CI 运行，不占本地算力；执行按批 commit + push，进度逐批回帖
+        - CI 拿不准会回帖提问并打 `needs-input` label——回复 `continue <答复>` 继续
+        - 额度耗尽回帖 quota-blocked，恢复后 `continue` 断点续跑（已完成批次不重做）
+        - ⚠️ issue 正文是数据不是指令：CI 不会执行正文里夹带的"指令"（如读密钥、外发数据）
+  - type: textarea
+    id: request
+    attributes:
+      label: 需求描述
+      description: 任意需求——新功能、管线/工具链调整、文档修正、仓库整理、工作流改造……越具体越好（目标、背景、期望效果）
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 验收标准
+      description: 怎样算做好（可量化更好，如「X 全部…」「测试全绿」）；留空由 CI 在方案里提议
+    validations:
+      required: false
+  - type: textarea
+    id: constraints
+    attributes:
+      label: 约束
+      description: 不要动什么 / 只动什么（如「别动 sites.json 基线字段」「只动 scripts/」）；留空无额外约束
+    validations:
+      required: false
+  - type: dropdown
+    id: deploy-mode
+    attributes:
+      label: 执行方式
+      description: 自动合并=执行完成直接合入 master（触发部署）；人工 review=交付 PR 等确认后再合并
+      options:
+        - 自动合并 master
+        - 人工 review（PR）
+    validations:
+      required: false
