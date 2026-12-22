@@ -563,15 +563,28 @@ jobs:
           ISSUE_NUMBER: ${{ env.ISSUE_NUMBER }}
         run: |
           set -euo pipefail
+          # 工作区自愈：claude 退出后的 hub 工作区可能是坏树（#24 实录：上游仓库树被 checkout 进
+          # hub 工作区，scripts/ 随之消失，gen-check-options 直接把本步打红）。HEAD = claude 最后
+          # 的 checkpoint，scripts/ 缺失时从它恢复；恢复不了也不阻塞交付，下方命令各自兜底
+          if [ ! -f scripts/check-upstream.mjs ]; then
+            git checkout HEAD -- scripts \
+              && echo "✅ scripts/ 已从 HEAD 自愈" \
+              || echo "⚠️ scripts/ 自愈失败（HEAD 亦无 scripts/）——基线命令按兜底跳过，可本地补跑"
+          fi
+          # 本步声明「不阻塞交付」：全部命令兜底，任何失败只警告不转红交付（#24 实录：唯一没有
+          # || 兜底的 gen-check-options 一处失败就毁掉整次交付收官，逼得 /continue 多跑一轮）
           node scripts/check-upstream.mjs --post-delivery --site "$SLUG" \
             || echo "⚠️ 检查基线写入失败（不阻塞交付，可本地补跑 --post-delivery）"
-          node scripts/gen-check-options.cjs
-          git add -A -- sites.json .github/workflows/check-upstream.yml .github/ISSUE_TEMPLATE/sync-site.yml
+          node scripts/gen-check-options.cjs \
+            || echo "⚠️ 下拉选项生成失败（不阻塞交付，可本地补跑 gen-check-options.cjs）"
+          git add -A -- sites.json .github/workflows/check-upstream.yml .github/ISSUE_TEMPLATE/sync-site.yml \
+            || echo "⚠️ 基线文件 git add 失败（不阻塞交付）"
           for f in "${SITE_DIR}/.translation-state/upstream-manifest.json"; do
-            if [ -f "$f" ]; then git add -A -- "$f"; fi
+            if [ -f "$f" ]; then git add -A -- "$f" || echo "⚠️ 清单 git add 失败（不阻塞交付）"; fi
           done
           if ! git diff --cached --quiet; then
-            git commit -q -m "ci: 写源站检查基线（issue #${ISSUE_NUMBER}）"
+            git commit -q -m "ci: 写源站检查基线（issue #${ISSUE_NUMBER}）" \
+              || echo "⚠️ 基线 commit 失败（不阻塞交付，改动留在工作区随兜底步提交）"
           fi
 
       - name: 兜底残留提交 + 最终 push
