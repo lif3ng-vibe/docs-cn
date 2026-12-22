@@ -91,34 +91,43 @@ function repoSlug(site) {
   return m ? `${m[1]}/${m[2].replace(/\.git$/, '')}` : null;
 }
 
-async function upstreamHead(repo) {
-  const info = await ghApi(`repos/${repo}`);
-  const head = await ghApi(`repos/${repo}/commits/${info.default_branch}`);
+async function upstreamHead(repo, gh = ghApi) {
+  const info = await gh(`repos/${repo}`);
+  const head = await gh(`repos/${repo}/commits/${info.default_branch}`);
   return { sha: head.sha, date: head.commit.committer.date };
 }
 
 // 两时点 tree 快照 → path→blobsha 映射。compare API files 上限 300 且按路径字母序截断
 // （impeccable 实录：窗口全被 .agent/.claude 等点前缀 skill 副本目录吃光，skill/ 核心
-// 变更全在窗外，且基线推进会把这些窗口外变更永久吞掉）——改用 git trees API 拿全量
+// 变更全在窗外，且基线推进会把这些窗口外变更永久吞掉）——主路径用 git trees API 拿全量
 // 文件清单做快照对比；renamed 在 tree 视角天然拆成 removed+added，classifyCompareFiles
-// 既有语义兼容。tree API 响应超限（>100k 条目）时 truncated=true，保守报 error 不静默出全
-async function treeFileMap(repo, sha) {
-  const c = await ghApi(`repos/${repo}/commits/${sha}`);
-  const t = await ghApi(`repos/${repo}/git/trees/${c.commit.tree.sha}?recursive=1`);
-  if (t.truncated) throw new Error(`tree 超限截断（${sha.slice(0, 7)}，仓库文件数超出 tree API 上限）`);
+// 既有语义兼容。tree API 响应超限（>100k 条目，如 aaskill 上游 3873 技能页仓库）不再抛错——
+// 抛错会让该类仓库的 sync 永久 verdict=error（#26 实录每次重试都红）——返回 truncated=true
+// 由 checkGitSite 降级回落 compare API
+async function treeFileMap(repo, sha, gh = ghApi) {
+  const c = await gh(`repos/${repo}/commits/${sha}`);
+  const t = await gh(`repos/${repo}/git/trees/${c.commit.tree.sha}?recursive=1`);
   const m = new Map();
   for (const e of t.tree || []) {
     if (e.type === 'blob') m.set(e.path, e.sha);
   }
-  return m;
+  return { map: m, truncated: Boolean(t.truncated) };
 }
 
-async function checkGitSite(site) {
+// 降级路径：compare API 直接出 files（status 含 added/removed/modified/renamed，
+// classifyCompareFiles 既有语义兼容——renamed 旧路径按删除计）
+async function compareFiles(repo, base, head, gh = ghApi) {
+  const c = await gh(`repos/${repo}/compare/${base}...${head}`);
+  return Array.isArray(c.files) ? c.files : [];
+}
+
+// 可注入 gh API 的 git 站检查核心（测试走 checkGitSiteForTest；生产 checkGitSite 直连 ghApi）
+async function checkGitSiteCore(site, gh) {
   const repo = repoSlug(site);
   if (!repo) return { verdict: 'error', note: `repo 非 GitHub 仓库：${site.repo}` };
   let head;
   try {
-    head = await upstreamHead(repo);
+    head = await upstreamHead(repo, gh);
   } catch (e) {
     return { verdict: 'error', note: `上游 API 失败：${String(e.message).split('\n')[0]}` };
   }
@@ -131,22 +140,31 @@ async function checkGitSite(site) {
     };
   }
   if (base === head.sha) return { verdict: 'clean', currentSha: head.sha, added: [], changed: [], removed: [] };
-  let oldM, newM;
+  let files, truncated;
   try {
-    [oldM, newM] = [await treeFileMap(repo, base), await treeFileMap(repo, head.sha)];
+    const [oldT, newT] = [await treeFileMap(repo, base, gh), await treeFileMap(repo, head.sha, gh)];
+    if (oldT.truncated || newT.truncated) {
+      // 超限仓库全量快照不可得 → compare API 降级。清单按 compare 口径（files 上限 300、
+      // 超窗即 truncated）——但 tree 超限本身就意味着两时点全量对比不可证全，一律置
+      // truncated=true 走 sync 管线的 OVER_THRESHOLD=1 分批确认流程，不做静默出全
+      //（宁可多一轮分批确认，不让窗口外变更被基线推进吞掉）
+      files = await compareFiles(repo, base, head.sha, gh);
+      truncated = true;
+    } else {
+      files = [];
+      for (const [p, s] of newT.map) {
+        const os = oldT.map.get(p);
+        if (os === undefined) files.push({ status: 'added', filename: p });
+        else if (os !== s) files.push({ status: 'modified', filename: p });
+      }
+      for (const p of oldT.map.keys()) {
+        if (!newT.map.has(p)) files.push({ status: 'removed', filename: p });
+      }
+      truncated = false; // tree 快照对比拿全量，无 compare API 的 300 截断
+    }
   } catch (e) {
-    return { verdict: 'error', note: `tree 对比失败（基线 ${base.slice(0, 7)}）：${String(e.message).split('\n')[0]}` };
+    return { verdict: 'error', note: `快照对比失败（基线 ${base.slice(0, 7)}）：${String(e.message).split('\n')[0]}` };
   }
-  const files = [];
-  for (const [p, s] of newM) {
-    const os = oldM.get(p);
-    if (os === undefined) files.push({ status: 'added', filename: p });
-    else if (os !== s) files.push({ status: 'modified', filename: p });
-  }
-  for (const p of oldM.keys()) {
-    if (!newM.has(p)) files.push({ status: 'removed', filename: p });
-  }
-  const truncated = false; // tree 快照对比拿全量，无 compare API 的 300 截断
   const mdCount = files.filter((f) => /\.(md|mdx|mdoc)$/i.test(f.filename)).length;
   const { added, changed, removed } = lib.classifyCompareFiles(files);
   return {
@@ -154,6 +172,9 @@ async function checkGitSite(site) {
     added, changed, removed,
   };
 }
+
+const checkGitSiteForTest = (site, gh) => checkGitSiteCore(site, gh);
+const checkGitSite = (site) => checkGitSiteCore(site, ghApi);
 
 // ---------- sitemap / 清单 / HTML 检查 ----------
 // 抓 orig 的 sitemap：返回原始 loc 列表 + 归一化路径集合；找不到返回 pages:null
@@ -451,7 +472,7 @@ async function postDeliveryMain(sites, slug, { acceptOnly = false } = {}) {
   return 0;
 }
 
-export { buildManifestFromUrls, checkHtmlSiteForTest, applyDeliveryMeta, localMirrorPathsForTest };
+export { buildManifestFromUrls, checkHtmlSiteForTest, checkGitSiteForTest, applyDeliveryMeta, localMirrorPathsForTest };
 
 if (isMain) {
   main().then(code => process.exit(code)).catch(e => {
