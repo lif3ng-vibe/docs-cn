@@ -1,36 +1,36 @@
 ---
-title: Sessions
+title: 会话
 ---
 
-# Sessions
+# 会话
 
-A session keeps its working directory and conversation history alive between turns. `litellm.agent()` creates a session for one turn and closes it afterwards. Use `litellm.agent_session()` when you need more than one turn
+会话让工作目录与对话历史跨回合保持存活。`litellm.agent()` 为单回合创建会话，结束后关闭；需要多回合时用 `litellm.agent_session()`
 
-## Multi-turn
+## 多回合
 
 ```python
 with litellm.agent_session(Harness.CODEX, sandbox=box, model="litellm_proxy/coder") as s:
     s.run("Install dev deps.")
     s.run("Run the router unit tests and summarize failures.")
     r = s.run("Fix the first failure. Keep the diff small.")
-    print(s.cost)  # running total across all turns
+    print(s.cost)  # 跨所有回合的累计值
 ```
 
-Options you pass to `agent_session()` apply to every turn.
+传给 `agent_session()` 的选项作用于每个回合。
 
-## Ending a session
+## 结束会话
 
-| Method | Runtime | Sandbox | Resumable |
+| 方法 | 运行时 | 沙箱 | 可恢复 |
 |---|---|---|---|
-| `s.close()` | stopped | closed if the session created it | no |
-| `s.detach()` returns `State` | parked | left running | yes |
-| `s.stop()` returns `State` | stopped | closed if the session created it | yes |
+| `s.close()` | 已停止 | 会话自建则关闭 | 否 |
+| `s.detach()` 返回 `State` | 挂起 | 保持运行 | 是 |
+| `s.stop()` 返回 `State` | 已停止 | 会话自建则关闭 | 是 |
 
-Leaving a `with` block calls `close()` unless you already called `detach()` or `stop()`. If you passed in the sandbox, it belongs to you.
+离开 `with` 块时会调用 `close()`，除非你已经调用过 `detach()` 或 `stop()`。沙箱是你自己传入的，则归你所有。
 
-## Across processes
+## 跨进程
 
-For harnesses that support resume, `State` holds the harness, its native session id, the working directory and the model. It never holds credentials. `state.dumps()` gives you bytes to store anywhere
+对支持恢复的 harness，`State` 保存 harness、其原生会话 id、工作目录与模型，永不保存凭据。`state.dumps()` 返回可存到任意位置的 bytes
 
 ```python title="app.py"
 from litellm import Harness
@@ -52,12 +52,12 @@ async def chat(chat_id: str, msg: str):
     return {"text": r.text, "cost": r.cost}
 ```
 
-`agent_resume()` raises `StateIncompatible` when the state came from a different harness or can't be read. Tool Loop does not support resume
+状态来自其他 harness 或无法读取时，`agent_resume()` 会抛 `StateIncompatible`。Tool Loop 不支持恢复
 
-## History
+## 历史
 
 ```python
-messages = s.history()  # OpenAI-format messages
+messages = s.history()  # OpenAI 格式消息
 ```
 
-Deep Agents and Tool Loop support history in this release. On the other harnesses `history()` raises `CapabilityUnsupported`. Tool Loop keeps its OpenAI-format messages through a stop/start in the same session, but it does not support detaching and resuming
+本版本中 Deep Agents 与 Tool Loop 支持历史。其余 harness 上 `history()` 会抛 `CapabilityUnsupported`。Tool Loop 在同一会话内停止再启动后仍保留其 OpenAI 格式消息，但不支持挂起再恢复

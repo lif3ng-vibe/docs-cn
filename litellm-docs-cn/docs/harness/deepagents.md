@@ -5,17 +5,17 @@ sidebar_label: Deep Agents
 
 # Deep Agents
 
-`Harness.DEEPAGENTS` runs LangChain's [Deep Agents](https://docs.langchain.com/oss/python/deepagents/overview) in your Python process. There's no process to launch and nothing to install in the sandbox
+`Harness.DEEPAGENTS` 在你的 Python 进程内运行 LangChain 的 [Deep Agents](https://docs.langchain.com/oss/python/deepagents/overview)。不需要启动任何进程，沙箱里也不用装东西
 
-## Install
+## 安装
 
 ```bash
 pip install litellm deepagents langchain-litellm
 ```
 
-Deep Agents needs Python 3.11 or newer and doesn't need `starlette` or `uvicorn`. If `deepagents` or `langchain-litellm` is missing, the call raises `HarnessInstallFailed` with the install command. {/* keep-python-version */}
+Deep Agents 需要 Python 3.11 或更高版本，且不需要 `starlette` 与 `uvicorn`。缺 `deepagents` 或 `langchain-litellm` 时，调用会抛 `HarnessInstallFailed` 并给出安装命令。{/* keep-python-version */}
 
-## Usage
+## 用法
 
 ```python
 import litellm
@@ -36,9 +36,9 @@ result = litellm.agent(
 )
 ```
 
-## Use with LiteLLM AI Gateway
+## 配合 LiteLLM AI 网关
 
-Deep Agents works with any model group that supports tool calling. A strong model pays off for the planning step, so a Claude or GPT group is a good default, with a cheaper group for subagents.
+Deep Agents 可与任何支持工具调用的模型组搭配。规划步骤吃模型能力，所以默认配 Claude 或 GPT 组，子智能体用更便宜的组。
 
 ```yaml title="config.yaml"
 model_list:
@@ -56,7 +56,7 @@ general_settings:
   database_url: os.environ/DATABASE_URL
 ```
 
-Create a virtual key scoped to those groups.
+创建一把作用域限定到这些组的虚拟密钥。
 
 ```bash
 curl -X POST http://localhost:4000/key/generate \
@@ -65,7 +65,7 @@ curl -X POST http://localhost:4000/key/generate \
   -d '{"models": ["claude", "gpt-mini"], "key_alias": "deepagents"}'
 ```
 
-Then run with the `litellm_proxy/` prefix. Set the gateway in the environment, or pass it on the call.
+然后带 `litellm_proxy/` 前缀运行。网关地址可以放进环境变量，也可以在调用时传入。
 
 ```python
 import litellm
@@ -76,29 +76,29 @@ result = litellm.agent(
     "Triage the failing test and file a ticket.",
     sandbox=sandbox.local("./repo"),
     model="litellm_proxy/claude",
-    api_base="http://localhost:4000",  # or LITELLM_PROXY_API_BASE
-    api_key="sk-...",                  # or LITELLM_PROXY_API_KEY
+    api_base="http://localhost:4000",  # 或 LITELLM_PROXY_API_BASE
+    api_key="sk-...",                  # 或 LITELLM_PROXY_API_KEY
     tools=[lookup_owner, open_ticket],
     metadata={"ticket": "ENG-412"},
 )
 ```
 
-Deep Agents calls `/v1/chat/completions` through a `ChatLiteLLM` model with `model="litellm_proxy/claude"`. The gateway sees each request with `model` set to `claude`, the header `x-litellm-tags: harness,deepagents`, and your `metadata` as `x-litellm-spend-logs-metadata`, the same attribution the CLI harnesses get.
+Deep Agents 经 `ChatLiteLLM` 模型（`model="litellm_proxy/claude"`）调用 `/v1/chat/completions`。网关看到的每个请求 `model` 为 `claude`，带 `x-litellm-tags: harness,deepagents` 请求头，你的 `metadata` 以 `x-litellm-spend-logs-metadata` 传递——与 CLI harness 相同的归因方式。
 
-Unlike the other harnesses, Deep Agents runs in your Python process and calls the gateway itself. There is no local endpoint and no session token, so the virtual key lives in your process, and your process needs network access to the gateway. Its packages, `pip install deepagents langchain-litellm`, go on the machine running your code rather than in the sandbox.
+与其他 harness 不同，Deep Agents 跑在你的 Python 进程里并直接调用网关：没有本地端点，也没有会话令牌，所以虚拟密钥存在于你的进程中，且进程需要能访问网关。它的依赖包（`pip install deepagents langchain-litellm`）装在运行你代码的机器上，而不是沙箱里。
 
-## Options
+## 选项
 
 ```python
 @dataclass(frozen=True)
 class DeepAgentsOptions:
-    subagents: Sequence[SubAgent] = ()   # deepagents SubAgent dicts, passed through
-    recursion_limit: int | None = None   # LangGraph recursion limit per turn
+    subagents: Sequence[SubAgent] = ()   # deepagents 的 SubAgent 字典，原样透传
+    recursion_limit: int | None = None   # 每回合的 LangGraph 递归上限
 ```
 
-## How it maps
+## 参数映射
 
-The adapter calls `create_deep_agent()` once per session.
+适配器每个会话调用一次 `create_deep_agent()`。
 
 | `litellm.agent()` | `create_deep_agent` |
 |---|---|
@@ -107,28 +107,28 @@ The adapter calls `create_deep_agent()` once per session.
 | `instructions=` | `system_prompt=` |
 | `tools=` | `tools=` |
 | `output=` | `response_format=` |
-| `sandbox=` | `backend=`, which runs file and shell tools through the sandbox |
-| sessions | `checkpointer=InMemorySaver()` with one thread per session |
+| `sandbox=` | `backend=`，文件与 shell 工具经沙箱执行 |
+| 会话 | `checkpointer=InMemorySaver()`，每会话一个线程 |
 
-## Models
+## 模型
 
-The model is a `ChatLiteLLM` chat model. With a `litellm_proxy/` model, calls go straight to the gateway with your virtual key and don't need the local endpoint. Cost and tokens come from LangChain's `usage_metadata`.
+模型是一个 `ChatLiteLLM` 对话模型。带 `litellm_proxy/` 模型时，调用携你的虚拟密钥直达网关，不需要本地端点。花费与 token 数取自 LangChain 的 `usage_metadata`。
 
-## Sandbox
+## 沙箱
 
-The agent loop runs in your process, but its file tools and its `execute` shell tool run against your sandbox. With `sandbox.local(path)`, file access is limited to `path`.
+智能体循环跑在你的进程里，但它的文件工具与 `execute` shell 工具作用于你的沙箱。用 `sandbox.local(path)` 时，文件访问被限制在 `path` 内。
 
-## Built-in tools
+## 内置工具
 
-`read_file`, `write_file`, `edit_file`, `ls`, `glob`, `grep` and `execute` appear as `read`, `write`, `edit`, `ls`, `glob`, `grep` and `bash`. `write_todos` and `task` keep their native names. `disable_tools=` removes tools by their normalized name.
+`read_file`、`write_file`、`edit_file`、`ls`、`glob`、`grep`、`execute` 分别以 `read`、`write`、`edit`、`ls`、`glob`、`grep`、`bash` 出现。`write_todos` 与 `task` 保留原生名称。`disable_tools=` 按归一化名称移除工具。
 
-## Permissions
+## 权限
 
-`"read-only"`, `"edit"` and `"full"` (the default) are supported. `"read-only"` removes the write, edit and execute tools, and `"edit"` removes `execute`.
+支持 `"read-only"`、`"edit"` 与 `"full"`（默认）。`"read-only"` 移除写入、编辑与执行工具，`"edit"` 移除 `execute`。
 
-## Sessions and history
+## 会话与历史
 
-Deep Agents and Tool Loop support custom Python tools and history in this release. A Deep Agents session keeps a LangGraph checkpointer and a thread id, and `s.history()` returns the thread's messages in OpenAI format
+本版本中 Deep Agents 与 Tool Loop 支持自定义 Python 工具与历史。Deep Agents 会话维护一个 LangGraph checkpointer 与线程 id，`s.history()` 以 OpenAI 格式返回该线程的消息
 
 ```python
 with litellm.agent_session(Harness.DEEPAGENTS, sandbox=box, model="litellm_proxy/claude") as s:

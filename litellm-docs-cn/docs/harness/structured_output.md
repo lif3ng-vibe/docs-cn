@@ -1,10 +1,10 @@
 ---
-title: Structured output
+title: 结构化输出
 ---
 
-# Structured output
+# 结构化输出
 
-Pass a Pydantic model as `output=`. The runtime does its normal work, and its final answer is validated into `result.output`.
+把 Pydantic 模型作为 `output=` 传入。运行时照常工作，最终答案会被校验进 `result.output`。
 
 ```python
 from typing import Literal
@@ -25,12 +25,12 @@ r = litellm.agent(
 r.output.verdict  # "request_changes"
 ```
 
-| Harness | How the schema is enforced |
+| Harness | schema 的执行方式 |
 |---|---|
-| `CLAUDE_CODE` | instruction to answer with one JSON object matching the schema, then validated |
-| `CODEX` | Codex's native `--output-schema` |
-| `OPENCODE` | instruction to answer with one JSON object matching the schema, then validated |
+| `CLAUDE_CODE` | 指示模型以一个符合 schema 的 JSON 对象作答，然后校验 |
+| `CODEX` | Codex 原生的 `--output-schema` |
+| `OPENCODE` | 指示模型以一个符合 schema 的 JSON 对象作答，然后校验 |
 | `DEEPAGENTS` | `create_deep_agent(response_format=Review)` |
 | `TOOL_LOOP` | `litellm.acompletion(response_format=Review)` |
 
-If validation fails, the call raises `OutputInvalid`. The exception carries `.raw` with the model's text and `.result` with the rest of the turn, so the work isn't lost.
+校验失败时调用会抛 `OutputInvalid`。异常携带 `.raw`（模型原文）与 `.result`（回合的其余部分），工作不会丢失。

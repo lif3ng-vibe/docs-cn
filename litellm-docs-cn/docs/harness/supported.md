@@ -1,11 +1,11 @@
 ---
-title: Supported harnesses
-sidebar_label: Supported harnesses
+title: 支持的 harness
+sidebar_label: 支持的 harness
 ---
 
-# Supported harnesses
+# 支持的 harness
 
-This release supports five harnesses. Each one is driven through its own programmatic interface, never by scraping a terminal
+本版本支持五个 harness。每个都通过自己的编程接口驱动，绝不靠解析终端输出
 
 ```python
 from enum import Enum
@@ -18,23 +18,23 @@ class Harness(Enum):
     TOOL_LOOP = "tool_loop"
 ```
 
-`Harness` is a plain `Enum`. A `StrEnum` member would compare equal to its string and let `"codex"` through, so `litellm.agent()` and the other entry points check `isinstance(harness, Harness)` and raise `TypeError` otherwise.
+`Harness` 是普通的 `Enum`。`StrEnum` 成员会与其字符串相等，从而放过 `"codex"`；所以 `litellm.agent()` 与其他入口都用 `isinstance(harness, Harness)` 校验，不满足即抛 `TypeError`。
 
-## Capabilities
+## 能力对照
 
-| Capability | Claude Code | Codex | OpenCode | Deep Agents | Tool Loop |
+| 能力 | Claude Code | Codex | OpenCode | Deep Agents | Tool Loop |
 |---|:-:|:-:|:-:|:-:|:-:|
-| Any gateway model group | yes | yes | yes | yes | yes |
-| Cost tracking | yes | yes | yes | yes | yes |
-| Skills | yes | yes | yes | yes | no |
-| Structured output | yes | yes | yes | yes | yes |
-| Detach and resume | yes | yes | yes | yes | no |
-| Built-in tool filtering (`disable_tools=`) | yes | no | yes | yes | no |
-| Custom Python tools (`tools=`) | no | no | no | yes | yes |
-| History (`s.history()`) | no | no | no | yes | yes |
-| Permission modes | `read-only`, `edit`, `full` | `read-only`, `full` | `read-only`, `edit`, `full` | `read-only`, `edit`, `full` | `ask`, `full` |
+| 任意网关模型组 | 是 | 是 | 是 | 是 | 是 |
+| 成本追踪 | 是 | 是 | 是 | 是 | 是 |
+| 技能 | 是 | 是 | 是 | 是 | 否 |
+| 结构化输出 | 是 | 是 | 是 | 是 | 是 |
+| 挂起与恢复 | 是 | 是 | 是 | 是 | 否 |
+| 内置工具过滤（`disable_tools=`） | 是 | 否 | 是 | 是 | 否 |
+| 自定义 Python 工具（`tools=`） | 否 | 否 | 否 | 是 | 是 |
+| 历史（`s.history()`） | 否 | 否 | 否 | 是 | 是 |
+| 权限模式 | `read-only`, `edit`, `full` | `read-only`, `full` | `read-only`, `edit`, `full` | `read-only`, `edit`, `full` | `ask`, `full` |
 
-`permissions="ask"` with interactive approval isn't available on the CLI harnesses in this release. Asking a harness for something it doesn't support raises `CapabilityUnsupported` before the runtime starts, and it never falls back to a looser mode. You can read the same table in code.
+本版本中 CLI harness 不支持 `permissions="ask"` 交互审批。向 harness 要求它不支持的能力会在运行时启动前抛 `CapabilityUnsupported`，绝不会回退到更宽松的模式。同一张表也可以从代码读取。
 
 ```python
 caps = litellm.agent_capabilities(Harness.CODEX)
@@ -42,19 +42,19 @@ caps.tool_filtering     # False
 caps.permission_modes   # frozenset({'read-only', 'full'})
 ```
 
-## How each one is driven
+## 各自的驱动方式
 
-| Harness | Driven through | Speaks to its model | Runs in | Needs in sandbox |
+| Harness | 驱动方式 | 与模型的对话协议 | 运行位置 | 沙箱内需要 |
 |---|---|---|---|---|
-| `CLAUDE_CODE` | `claude -p --output-format stream-json` | Anthropic Messages | sandbox | `claude` |
-| `CODEX` | `codex exec --json` | OpenAI Responses | sandbox | `codex` |
-| `OPENCODE` | `opencode run --format json` | OpenAI Chat Completions | sandbox | `opencode` |
-| `DEEPAGENTS` | `deepagents` Python API | LangChain chat model | your process | nothing |
-| `TOOL_LOOP` | LiteLLM tool loop | OpenAI Chat Completions | your process | nothing |
+| `CLAUDE_CODE` | `claude -p --output-format stream-json` | Anthropic Messages | 沙箱 | `claude` |
+| `CODEX` | `codex exec --json` | OpenAI Responses | 沙箱 | `codex` |
+| `OPENCODE` | `opencode run --format json` | OpenAI Chat Completions | 沙箱 | `opencode` |
+| `DEEPAGENTS` | `deepagents` Python API | LangChain 对话模型 | 你的进程 | 无 |
+| `TOOL_LOOP` | LiteLLM 工具循环 | OpenAI Chat Completions | 你的进程 | 无 |
 
-The runtime binaries aren't installed for you in this release. Put them in your sandbox image, or on your `PATH` for `sandbox.local`. If the binary is missing, the call raises `HarnessInstallFailed` naming it.
+本版本不代装运行时二进制：请放进沙箱镜像，`sandbox.local` 则放进你的 `PATH`。二进制缺失时抛 `HarnessInstallFailed` 并指明缺的是哪个。
 
-Every harness takes a typed options class for settings that only make sense for that runtime. Passing another harness's options raises `OptionsMismatch`.
+每个 harness 都接受一个专属的类型化选项类，用于只对它有意义的设置；传其他 harness 的选项会抛 `OptionsMismatch`。
 
 ```python
 from litellm import Harness, CodexOptions

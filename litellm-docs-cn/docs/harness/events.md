@@ -1,10 +1,10 @@
 ---
-title: Events
+title: 事件
 ---
 
-# Events
+# 事件
 
-`litellm.agent(..., stream=True)` yields eight kinds of event. Each adapter translates its runtime's native events into these.
+`litellm.agent(..., stream=True)` 产出八种事件。每个适配器把自己运行时的原生事件翻译成它们。
 
 ```python
 from litellm.harness import (
@@ -33,24 +33,24 @@ for event in litellm.agent(Harness.CLAUDE_CODE, "Add type hints to utils.py", sa
             print(f"\n${cost:.4f}")
 ```
 
-That `match` has no `case _`. `Event` is a closed union, so mypy and pyright both treat it as exhaustive.
+这个 `match` 没有写 `case _`：`Event` 是封闭联合，mypy 与 pyright 都能判定其穷尽性。
 
-| Event | Fields | Notes |
+| 事件 | 字段 | 说明 |
 |---|---|---|
-| `Text` | `delta` | Assistant text, streamed. |
-| `Reasoning` | `delta` | Only when the model and the harness emit it. |
-| `ToolCall` | `id`, `name`, `native_name`, `input`, `builtin` | `builtin` is `False` for your own `tools=`. |
-| `ToolResult` | `id`, `output`, `is_error` | Paired with `ToolCall.id`. |
-| `FileChange` | `path`, `kind`, `diff` | `kind` is `"created"`, `"modified"` or `"deleted"`. `diff` is a unified diff for text files up to 256 KB, else `None`. |
-| `Compaction` | `tokens_before`, `tokens_after` | The runtime summarized its own history. |
-| `Approval` | `tool`, `input`, `allow()`, `deny(reason)` | Only from harnesses with tool approval. |
-| `Done` | `result`, `usage`, `cost`, `stop_reason` | Always the last event, exactly once. |
+| `Text` | `delta` | 助手文本，流式输出。 |
+| `Reasoning` | `delta` | 仅当模型与 harness 都支持时才有。 |
+| `ToolCall` | `id`, `name`, `native_name`, `input`, `builtin` | 你自己的 `tools=` 时 `builtin` 为 `False`。 |
+| `ToolResult` | `id`, `output`, `is_error` | 与 `ToolCall.id` 配对。 |
+| `FileChange` | `path`, `kind`, `diff` | `kind` 为 `"created"`、`"modified"` 或 `"deleted"`；`diff` 是 256 KB 以内文本文件的统一 diff，否则为 `None`。 |
+| `Compaction` | `tokens_before`, `tokens_after` | 运行时对自己的历史做了摘要压缩。 |
+| `Approval` | `tool`, `input`, `allow()`, `deny(reason)` | 仅来自支持工具审批的 harness。 |
+| `Done` | `result`, `usage`, `cost`, `stop_reason` | 永远是最后一个事件，且恰好出现一次。 |
 
-`FileChange` events come from diffing a sandbox snapshot taken before and after each turn, so edits appear even when the runtime doesn't report them as a tool call.
+`FileChange` 事件来自每回合前后两次沙箱快照的差分，因此即使运行时没有把编辑报告为工具调用，改动也会出现。
 
-## Tool names
+## 工具名称 {#tool-names}
 
-Built-in tools that do the same thing get the same `name` on every harness, so UI code doesn't need a branch per runtime. `native_name` always has the runtime's original name.
+做同一件事的内置工具在所有 harness 上共享同一个 `name`，UI 代码不必按运行时分支处理。`native_name` 始终保留运行时的原始名称。
 
 | `name` | Claude Code | Codex | OpenCode | Deep Agents | Tool Loop |
 |---|---|---|---|---|---|
@@ -63,13 +63,13 @@ Built-in tools that do the same thing get the same `name` on every harness, so U
 | `ls` | `LS` | | `list` | `ls` | |
 | `web_search` | `WebSearch` | web search | `webfetch` | | |
 
-Tools that aren't in this table keep their native name in `name`.
+不在上表中的工具在 `name` 里保留原生名称。
 
-## Stream result
+## 流结果
 
 ```python
 stream = litellm.agent(Harness.OPENCODE, prompt, sandbox=box, model="litellm_proxy/coder", stream=True)
 for event in stream:
     render(event)
-result = stream.result  # the same Result the Done event carries
+result = stream.result  # 与 Done 事件携带的 Result 相同
 ```

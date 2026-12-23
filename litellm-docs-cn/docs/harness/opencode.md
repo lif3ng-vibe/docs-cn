@@ -5,18 +5,18 @@ sidebar_label: OpenCode
 
 # OpenCode
 
-`Harness.OPENCODE` runs the OpenCode CLI with `opencode run --format json` inside your sandbox and turns its JSON events into events.
+`Harness.OPENCODE` 在你的沙箱里以 `opencode run --format json` 运行 OpenCode CLI，并把它的 JSON 事件转换为事件。
 
-## Install
+## 安装
 
 ```bash
 pip install litellm starlette uvicorn
-npm install -g opencode-ai   # inside the sandbox
+npm install -g opencode-ai   # 在沙箱内执行
 ```
 
-The `opencode` binary must already be on the sandbox's `PATH`. If it isn't, the call raises `HarnessInstallFailed`.
+`opencode` 二进制必须已经在沙箱的 `PATH` 上，否则调用会抛 `HarnessInstallFailed`。
 
-## Usage
+## 用法
 
 ```python
 import litellm
@@ -32,9 +32,9 @@ result = litellm.agent(
 )
 ```
 
-## Use with LiteLLM AI Gateway
+## 配合 LiteLLM AI 网关
 
-OpenCode speaks plain Chat Completions, so any model group works: Gemini, Claude, GPT, or a self-hosted model. This makes it the natural harness for models the other CLIs aren't built for.
+OpenCode 说标准 Chat Completions，所以任何模型组都能用：Gemini、Claude、GPT 或自托管模型。其他 CLI 不适合的模型，自然交给它。
 
 ```yaml title="config.yaml"
 model_list:
@@ -52,7 +52,7 @@ general_settings:
   database_url: os.environ/DATABASE_URL
 ```
 
-Create a virtual key scoped to those groups.
+创建一把作用域限定到这些组的虚拟密钥。
 
 ```bash
 curl -X POST http://localhost:4000/key/generate \
@@ -61,7 +61,7 @@ curl -X POST http://localhost:4000/key/generate \
   -d '{"models": ["gemini", "qwen-coder"], "key_alias": "opencode"}'
 ```
 
-Then run with the `litellm_proxy/` prefix. Set the gateway in the environment, or pass it on the call.
+然后带 `litellm_proxy/` 前缀运行。网关地址可以放进环境变量，也可以在调用时传入。
 
 ```python
 import litellm
@@ -72,43 +72,43 @@ result = litellm.agent(
     "Add a /health endpoint with a test.",
     sandbox=sandbox.docker("my-agents:latest", mounts={"./api": "/workspace"}),
     model="litellm_proxy/qwen-coder",
-    api_base="http://localhost:4000",  # or LITELLM_PROXY_API_BASE
-    api_key="sk-...",                  # or LITELLM_PROXY_API_KEY
+    api_base="http://localhost:4000",  # 或 LITELLM_PROXY_API_BASE
+    api_key="sk-...",                  # 或 LITELLM_PROXY_API_KEY
     permissions="edit",
     metadata={"ticket": "ENG-412"},
 )
 ```
 
-OpenCode calls `/v1/chat/completions` with `stream: true`. The gateway sees each request with `model` set to your group, the header `x-litellm-tags: harness,opencode`, and your `metadata` as `x-litellm-spend-logs-metadata`, so the spend log row carries both.
+OpenCode 以 `stream: true` 调用 `/v1/chat/completions`。网关看到的每个请求 `model` 为你的组，带 `x-litellm-tags: harness,opencode` 请求头，你的 `metadata` 以 `x-litellm-spend-logs-metadata` 传递，因此花费日志行会同时带上两者。
 
-Because every response is streamed, `result.cost` and token counts come from the usage chunk at the end of each stream. Hosted providers send one. For a self-hosted group, check that the server returns usage when asked with `stream_options: {"include_usage": true}`; otherwise tokens and cost for that group read as zero. OpenCode also sends its small background calls (titles, summaries) to the same group, since LiteLLM sets its `small_model` to `model`.
+由于每个响应都是流式返回，`result.cost` 与 token 数取自每条流末尾的 usage 块。托管提供商会发送该块；自托管组请确认服务端在收到 `stream_options: {"include_usage": true}` 时会返回 usage，否则该组的 token 与花费会记为零。OpenCode 的少量后台调用（标题、摘要）也发往同一个组，因为 LiteLLM 把它的 `small_model` 设为了 `model`。
 
-## Options
+## 选项
 
 ```python
 @dataclass(frozen=True)
 class OpenCodeOptions:
-    agent: str = "build"                                     # which OpenCode agent runs the turn
-    config: Mapping[str, Any] = field(default_factory=dict)  # extra opencode.json keys, merged under LiteLLM's
+    agent: str = "build"                                     # 由哪个 OpenCode agent 执行本回合
+    config: Mapping[str, Any] = field(default_factory=dict)  # 额外的 opencode.json 键，合并到 LiteLLM 配置之下
     env: Mapping[str, str] = field(default_factory=dict)
 ```
 
-## Models
+## 模型
 
-The adapter writes an `opencode.json` with one provider, `litellm`, using `@ai-sdk/openai-compatible` with its base URL set to the session's local endpoint, and points `OPENCODE_CONFIG` at it. `XDG_CONFIG_HOME` and `XDG_DATA_HOME` point at temporary directories, so your own OpenCode providers and auth are never used. OpenCode speaks OpenAI Chat Completions. With a `litellm_proxy/` model the endpoint forwards `/v1/chat/completions` to the gateway with the `harness,opencode` tags; without a gateway it calls `litellm.acompletion`, so every LiteLLM provider works.
+适配器会写出一个只含 `litellm` 一个提供商的 `opencode.json`，使用 `@ai-sdk/openai-compatible` 并把 base URL 指向会话本地端点，同时把 `OPENCODE_CONFIG` 指向它。`XDG_CONFIG_HOME` 与 `XDG_DATA_HOME` 指向临时目录，因此你自己的 OpenCode 提供商配置与登录不会被使用。OpenCode 说 OpenAI Chat Completions：带 `litellm_proxy/` 模型时，端点把 `/v1/chat/completions` 转发给网关并附带 `harness,opencode` 标签；不带网关时调用 `litellm.acompletion`，所以所有 LiteLLM 提供商都可用。
 
-## Built-in tools
+## 内置工具
 
-`read`, `write`, `edit`, `bash`, `glob` and `grep` keep their names, and `webfetch` appears as `web_search`. Other tools keep their native names. `disable_tools=` turns tools off in the generated config.
+`read`、`write`、`edit`、`bash`、`glob`、`grep` 保留原名，`webfetch` 以 `web_search` 出现。其他工具保留原生名称。`disable_tools=` 在生成的配置中关闭对应工具。
 
-## Permissions
+## 权限
 
-`"read-only"`, `"edit"` and `"full"` (the default) map to OpenCode's `permission` config. `"ask"` raises `CapabilityUnsupported` in this release, and permission keys in `config` are rejected so they can't loosen the mode you set.
+`"read-only"`、`"edit"` 与 `"full"`（默认）映射到 OpenCode 的 `permission` 配置。本版本中 `"ask"` 会抛 `CapabilityUnsupported`；`config` 里的权限键会被拒绝，以免它们放松你设定的模式。
 
-## Skills, output and sessions
+## 技能、输出与会话
 
-Skills are copied into `.opencode/skill/<name>/` in the working directory. Structured output works by instructing the model to answer with one JSON object matching your schema. Sessions resume with OpenCode's session id when it reports one.
+技能会被复制到工作目录的 `.opencode/skill/<name>/`。结构化输出的实现方式是：指示模型以一个符合你 schema 的 JSON 对象作答。当 OpenCode 报告会话 id 时，会话用它恢复。
 
-## Limits
+## 限制
 
-Custom Python `tools=` and `history()` raise `CapabilityUnsupported`.
+自定义 Python `tools=` 与 `history()` 会抛 `CapabilityUnsupported`。

@@ -1,19 +1,19 @@
 ---
-title: Models and routing
-sidebar_label: Models and routing
+title: 模型与路由
+sidebar_label: 模型与路由
 ---
 
-# Models and routing
+# 模型与路由
 
-`model=` follows the same convention as `litellm.completion`. A model prefixed with `litellm_proxy/` goes to the gateway, and anything else is called directly through the LiteLLM SDK.
+`model=` 遵循与 `litellm.completion` 相同的约定。带 `litellm_proxy/` 前缀的模型发往网关，其余模型经 LiteLLM SDK 直接调用。
 
-## Gateway mode
+## 网关模式 {#gateway-mode}
 
-With `model="litellm_proxy/coder"`, `coder` is a model group on the gateway. The gateway address and virtual key come from `api_base=` and `api_key=` on the call, or from `LITELLM_PROXY_API_BASE` and `LITELLM_PROXY_API_KEY`. Setting `litellm.use_litellm_proxy = True` sends every call to the gateway, even without the prefix. A gateway model with no base URL or key raises `ValueError` at call time. Load balancing, fallbacks and rate limits on the key all happen on the gateway. See [Using with LiteLLM AI Gateway](./gateway.md).
+`model="litellm_proxy/coder"` 中的 `coder` 是网关上的一个模型组。网关地址与虚拟密钥来自调用上的 `api_base=` 与 `api_key=`，或来自 `LITELLM_PROXY_API_BASE` 与 `LITELLM_PROXY_API_KEY`。设置 `litellm.use_litellm_proxy = True` 后，即使不带前缀，所有调用也会发往网关。不带 base URL 或密钥的网关模型会在调用时抛 `ValueError`。负载均衡、回退与密钥上的速率限制都在网关侧生效。见[配合 LiteLLM AI 网关使用](./gateway.md)。
 
-## SDK mode
+## SDK 模式 {#sdk-mode}
 
-`model` is any LiteLLM model string, and the provider key is read on your host the same way `litellm.completion` reads it.
+`model` 为任意 LiteLLM 模型字符串，提供商密钥在你的宿主机上读取，方式与 `litellm.completion` 相同。
 
 ```python
 litellm.agent(Harness.CODEX, task, sandbox=box, model="bedrock/us.anthropic.claude-sonnet-4-5-20250929-v1:0")
@@ -25,22 +25,22 @@ litellm.agent(
 )
 ```
 
-In SDK mode `api_key=` and `api_base=` apply to the provider. With `model=None`, CLI runtimes use their own default model name. Tool Loop requires an explicit model
+SDK 模式下 `api_key=` 与 `api_base=` 作用于提供商。`model=None` 时，CLI 运行时使用它们自己的默认模型名。Tool Loop 要求显式传模型
 
-## The local model endpoint
+## 本地模型端点
 
-The CLI harnesses need an HTTP endpoint to call. For each session, `litellm.agent()` starts a small Starlette app on `127.0.0.1` with a random port, makes it reachable from the sandbox, and points the runtime at it.
+CLI harness 需要一个可调用的 HTTP 端点。每个会话开始时，`litellm.agent()` 会在 `127.0.0.1` 的随机端口上启动一个小型 Starlette 应用，让沙箱可以访问它，并把运行时指向它。
 
-| Harness | Configured with | Route | Gateway mode | SDK mode |
+| Harness | 配置方式 | 路由 | 网关模式 | SDK 模式 |
 |---|---|---|---|---|
-| `CLAUDE_CODE` | `ANTHROPIC_BASE_URL` | `/v1/messages` | forwarded to gateway | `litellm.anthropic.messages.acreate` |
-| `CODEX` | `model_providers.litellm` | `/v1/responses` | forwarded to gateway | `litellm.aresponses` |
-| `OPENCODE` | `litellm` provider in `opencode.json` | `/v1/chat/completions` | forwarded to gateway | `litellm.acompletion` |
+| `CLAUDE_CODE` | `ANTHROPIC_BASE_URL` | `/v1/messages` | 转发给网关 | `litellm.anthropic.messages.acreate` |
+| `CODEX` | `model_providers.litellm` | `/v1/responses` | 转发给网关 | `litellm.aresponses` |
+| `OPENCODE` | `opencode.json` 里的 `litellm` 提供商 | `/v1/chat/completions` | 转发给网关 | `litellm.acompletion` |
 
-The runtime's API key is a random per-session token. The endpoint rejects any other token with 401, and the token stops working when the session closes. In gateway mode the endpoint swaps the token for your virtual key, adds `x-litellm-tags: harness,<name>`, sends `metadata=` as `x-litellm-spend-logs-metadata`, and streams responses through unchanged.
+运行时的 API 密钥是随机的每会话令牌。端点对其他令牌一律返回 401，会话关闭后令牌即失效。网关模式下，端点把令牌换你的虚拟密钥、附加 `x-litellm-tags: harness,<name>`、以 `x-litellm-spend-logs-metadata` 发送 `metadata=`，并把响应原样透传回来。
 
-Deep Agents and Tool Loop run in your process and don't use the endpoint. Deep Agents uses a `ChatLiteLLM` model, while Tool Loop calls `litellm.acompletion()` directly
+Deep Agents 与 Tool Loop 在你的进程内运行，不使用该端点：Deep Agents 使用 `ChatLiteLLM` 模型，Tool Loop 直接调用 `litellm.acompletion()`
 
-## Cost and usage
+## 成本与用量
 
-`Result.usage` has `input_tokens`, `output_tokens`, `calls` and `total_tokens`, and `Result.cost` is in USD. `Session.cost` is the running total. In gateway mode cost comes from the gateway's `x-litellm-response-cost` header, so it matches the gateway's spend logs. In SDK mode it's computed from LiteLLM's model cost map, and counts as 0.0 for models without a price.
+`Result.usage` 含 `input_tokens`、`output_tokens`、`calls` 与 `total_tokens`，`Result.cost` 以美元计。`Session.cost` 为累计值。网关模式下成本取自网关的 `x-litellm-response-cost` 响应头，与网关花费日志一致；SDK 模式下由 LiteLLM 模型价格表计算，没有定价的模型记 0.0。

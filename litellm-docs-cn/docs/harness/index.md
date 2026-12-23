@@ -1,28 +1,28 @@
 ---
 title: Agents (litellm.agent)
 slug: /harness
-sidebar_label: Overview
-description: Run Claude Code, Codex, OpenCode, Deep Agents and Tool Loop from Python with litellm.agent(), with model calls routed through the LiteLLM AI Gateway.
+sidebar_label: 概览
+description: 用 Python 通过 litellm.agent() 驱动 Claude Code、Codex、OpenCode、Deep Agents 与 Tool Loop，模型调用统一经 LiteLLM AI 网关路由。
 ---
 
-# Agents (`litellm.agent`)
+# Agents（`litellm.agent`）
 
 :::info Beta
-`litellm.agent()` is in beta. The API may change between releases.
+`litellm.agent()` 目前处于 beta 阶段。API 可能在版本之间发生变化。
 :::
 
-Run an agent with `litellm.agent()` to drive Claude Code, Codex, OpenCode, Deep Agents or Tool Loop from Python with one API. Route model calls through the LiteLLM AI Gateway so all five harnesses can share one virtual key, one set of model groups and fallbacks, and one place to see spend
+用 `litellm.agent()` 启动一个智能体，以同一套 Python API 驱动 Claude Code、Codex、OpenCode、Deep Agents 或 Tool Loop。模型调用统一经 LiteLLM AI 网关路由，五个 harness 共享同一把虚拟密钥、同一组模型组与回退机制，并在同一处查看花费
 
 ```python title="fix_flaky.py"
 import litellm
 from litellm import Harness, sandbox
 
-# LITELLM_PROXY_API_BASE and LITELLM_PROXY_API_KEY point at your gateway
+# LITELLM_PROXY_API_BASE 与 LITELLM_PROXY_API_KEY 指向你的网关
 result = litellm.agent(
     Harness.CLAUDE_CODE,
     "Find why tests/test_router.py is flaky and fix it.",
     sandbox=sandbox.local("./repo"),
-    model="litellm_proxy/claude",  # a model group on the gateway
+    model="litellm_proxy/claude",  # 网关上的一个模型组
 )
 
 print(result.text)
@@ -31,29 +31,29 @@ for f in result.files:
     print(f.kind, f.path)  # modified tests/test_router.py
 ```
 
-The `litellm_proxy/` prefix works the same way it does for `litellm.completion`: the call goes to the gateway at `LITELLM_PROXY_API_BASE` with the virtual key in `LITELLM_PROXY_API_KEY`, or at the `api_base=` and `api_key=` you pass. To run the same task on Codex, change `Harness.CLAUDE_CODE` to `Harness.CODEX`. Streaming is `litellm.agent(..., stream=True)`, async is `await litellm.aagent(...)`, and multi-turn work uses `litellm.agent_session()`.
+`litellm_proxy/` 前缀的语义与 `litellm.completion` 完全一致：请求发往 `LITELLM_PROXY_API_BASE` 指向的网关，虚拟密钥取自 `LITELLM_PROXY_API_KEY`，也可以用你显式传入的 `api_base=` 与 `api_key=`。要把同一个任务换到 Codex 上跑，只需把 `Harness.CLAUDE_CODE` 改成 `Harness.CODEX`。流式输出用 `litellm.agent(..., stream=True)`，异步用 `await litellm.aagent(...)`，多轮任务用 `litellm.agent_session()`。
 
-See [Using with LiteLLM AI Gateway](./gateway.md) for the proxy config, virtual keys, which harness to pick, and spend by harness. Without the prefix, the model is called directly through the LiteLLM SDK; see [Models and routing](./models.md#sdk-mode).
+代理配置、虚拟密钥、如何挑选 harness 以及按 harness 查看花费，见 [配合 LiteLLM AI 网关使用](./gateway.md)。不带前缀时模型会经 LiteLLM SDK 直接调用，见 [模型与路由](./models.md#sdk-mode)。
 
-## Supported harnesses
+## 支持的 harness
 
-| Harness | Runtime | Runs in |
+| Harness | 运行时 | 运行位置 |
 |---|---|---|
-| [`Harness.CLAUDE_CODE`](./claude_code.md) | Anthropic's Claude Code CLI | your sandbox |
-| [`Harness.CODEX`](./codex.md) | OpenAI's Codex CLI | your sandbox |
-| [`Harness.OPENCODE`](./opencode.md) | OpenCode CLI | your sandbox |
-| [`Harness.DEEPAGENTS`](./deepagents.md) | LangChain Deep Agents | your Python process, tools act on your sandbox |
-| [`Harness.TOOL_LOOP`](./tool_loop.md) | LiteLLM tool-calling loop | your Python process, calls your tools |
+| [`Harness.CLAUDE_CODE`](./claude_code.md) | Anthropic 的 Claude Code CLI | 你的沙箱 |
+| [`Harness.CODEX`](./codex.md) | OpenAI 的 Codex CLI | 你的沙箱 |
+| [`Harness.OPENCODE`](./opencode.md) | OpenCode CLI | 你的沙箱 |
+| [`Harness.DEEPAGENTS`](./deepagents.md) | LangChain Deep Agents | 你的 Python 进程，工具作用于你的沙箱 |
+| [`Harness.TOOL_LOOP`](./tool_loop.md) | LiteLLM 工具调用循环 | 你的 Python 进程，调用你的工具 |
 
-[Supported harnesses](./supported.md) has the full capability table.
+完整能力对照表见 [支持的 harness](./supported.md)。
 
-## What a harness is
+## 什么是 harness
 
-A harness gives you a defined way to run agent turns, with capabilities that vary by harness. `litellm.agent()` starts the runtime, sends it prompts, and turns what it does into typed Python events. Tool Loop handles model tool calls for your Python functions without adding built-in file or shell tools
+harness 为你提供一种定义清晰的智能体回合执行方式，具体能力因 harness 而异。`litellm.agent()` 负责启动运行时、向其发送提示词，并把运行时的行为转换为带类型的 Python 事件。Tool Loop 会为你的 Python 函数处理模型工具调用，但不内置文件或 shell 工具
 
-With `litellm.completion` you get one model call and write the loop yourself. With a harness you get a finished loop that somebody else maintains. Use a harness when you want a coding agent working on a repo or a container, and `completion` when you need exact control over each model call.
+用 `litellm.completion` 你得到的是一次模型调用，循环要自己写；用 harness 你得到的是一个由别人负责维护的成品循环。想让编码智能体在一个仓库或容器里干活，就用 harness；需要对每次模型调用做精确控制时，用 `completion`。
 
-## How it works
+## 工作原理
 
 ```mermaid
 flowchart LR
@@ -65,20 +65,20 @@ flowchart LR
     E --> F[any provider]
 ```
 
-For each session, `litellm.agent()` starts a small model endpoint on the host and points the runtime at it with the runtime's own base URL setting, such as `ANTHROPIC_BASE_URL` for Claude Code. The runtime gets a random token that only works for that session. The endpoint forwards each request to the gateway with your virtual key and tags it `harness,<name>`. Neither your virtual key nor any provider key enters the sandbox.
+每个会话开始时，`litellm.agent()` 会在宿主机上启动一个小型模型端点，并用该运行时自己的 base URL 设置（例如 Claude Code 的 `ANTHROPIC_BASE_URL`）把运行时指向它。运行时会拿到一个仅对该会话有效的随机令牌。端点把每个请求转发给网关，附带你的虚拟密钥并打上 `harness,<name>` 标签。你的虚拟密钥和任何提供商密钥都不会进入沙箱。
 
-Deep Agents and Tool Loop run in your process and don't need the local endpoint. Deep Agents uses a `ChatLiteLLM` model, while Tool Loop calls `litellm.acompletion()`
+Deep Agents 与 Tool Loop 在你的进程内运行，不需要本地端点。Deep Agents 使用 `ChatLiteLLM` 模型，Tool Loop 则调用 `litellm.acompletion()`
 
-## Core concepts
+## 核心概念
 
-`Harness` is an enum of the supported runtimes. It's a plain `Enum`, and passing a string like `"codex"` raises `TypeError` with a hint pointing at `Harness.CODEX`.
+`Harness` 是受支持运行时的枚举。它是一个普通的 `Enum`，传入 `"codex"` 这类字符串会抛出 `TypeError`，并提示你改用 `Harness.CODEX`。
 
-A `Sandbox` is required by every call. CLI harnesses run there, but Python tools for in-process harnesses run in your process and are not restricted by the sandbox automatically. In this release CLI runtime binaries must already be installed in the sandbox
+每次调用都必须传 `Sandbox`。CLI harness 在沙箱里运行，但进程内 harness 的 Python 工具跑在你自己的进程里，不会自动受沙箱限制。本版本要求 CLI 运行时的二进制文件已预先安装在沙箱内
 
-A `Session` is a live runtime with its sandbox, working directory and history. `litellm.agent()` opens one for a single turn and closes it after. `litellm.agent_session()` keeps it open across turns.
+`Session` 是一个带沙箱、工作目录与历史记录的存活运行时。`litellm.agent()` 为单回合打开一个会话，结束后即关闭；`litellm.agent_session()` 则让会话跨回合保持打开。
 
-An `Event` is one of eight frozen dataclasses: `Text`, `Reasoning`, `ToolCall`, `ToolResult`, `FileChange`, `Compaction`, `Approval` and `Done`. The set is closed, so a `match` statement over it can be exhaustive.
+`Event` 是八个冻结 dataclass 之一：`Text`、`Reasoning`、`ToolCall`、`ToolResult`、`FileChange`、`Compaction`、`Approval` 与 `Done`。集合是封闭的，因此用 `match` 语句覆盖它可以做到穷尽。
 
-## Install
+## 安装
 
-`litellm.agent()` ships in the normal `litellm` package and adds no dependencies to it. You install only what the harness you use needs; the [Quickstart](./quickstart.md#1-install) has the table.
+`litellm.agent()` 随常规 `litellm` 包发布，不为它新增任何依赖。你只需安装所用 harness 需要的部分，对照表见 [快速上手](./quickstart.md#1-install)。

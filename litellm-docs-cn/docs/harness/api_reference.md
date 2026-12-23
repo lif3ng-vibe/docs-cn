@@ -1,10 +1,10 @@
 ---
-title: API reference
+title: API 参考
 ---
 
-# API reference
+# API 参考
 
-The entry points live on the top-level `litellm` module, next to `litellm.completion`. Each one has an async version with an `a` prefix.
+各入口函数都挂在顶层 `litellm` 模块上，与 `litellm.completion` 并列。每个入口都有一个加 `a` 前缀的异步版本。
 
 ```python
 import litellm
@@ -20,9 +20,9 @@ from litellm import (
 from litellm.harness import Text, ToolCall, FileChange, Done, Result, State
 ```
 
-## Functions
+## 函数
 
-| Function | Async | Returns |
+| 函数 | 异步 | 返回值 |
 |---|---|---|
 | `litellm.agent(harness, prompt, *, sandbox, **options)` | `aagent` | `Result` |
 | `litellm.agent(harness, prompt, *, sandbox, stream=True, **options)` | `aagent(..., stream=True)` | `EventStream` |
@@ -30,9 +30,9 @@ from litellm.harness import Text, ToolCall, FileChange, Done, Result, State
 | `litellm.agent_resume(state, *, sandbox)` | `aagent_resume` | `Session` |
 | `litellm.agent_capabilities(harness)` | | `Capabilities` |
 
-## Options
+## 选项
 
-All options are keyword-only, and only `sandbox` is required.
+所有选项均为仅限关键字参数，只有 `sandbox` 是必填。
 
 ```python
 def agent(
@@ -40,9 +40,9 @@ def agent(
     prompt: str,
     *,
     sandbox: Sandbox,
-    model: str | None = None,                # "litellm_proxy/<group>" for the gateway, else any LiteLLM model
-    api_key: str | None = None,              # gateway virtual key, or provider key in SDK mode
-    api_base: str | None = None,             # gateway root without /v1, or provider base in SDK mode
+    model: str | None = None,                # "litellm_proxy/<group>" 走网关，否则为任意 LiteLLM 模型
+    api_key: str | None = None,              # 网关虚拟密钥，SDK 模式下为提供商密钥
+    api_base: str | None = None,             # 网关根地址（不带 /v1），SDK 模式下为提供商地址
     stream: bool = False,
     instructions: str | None = None,
     tools: Sequence[Callable[..., Any]] = (),
@@ -53,7 +53,7 @@ def agent(
     output: type[BaseModel] | None = None,
     max_turns: int | None = None,
     timeout: float | None = None,
-    metadata: Mapping[str, Any] | None = None,   # sent as x-litellm-spend-logs-metadata
+    metadata: Mapping[str, Any] | None = None,   # 以 x-litellm-spend-logs-metadata 发送
     options: (
         ClaudeCodeOptions
         | CodexOptions
@@ -62,7 +62,7 @@ def agent(
         | ToolLoopOptions
         | None
     ) = None,
-    install: bool = False,                   # runtimes must already be in the sandbox
+    install: bool = False,                   # 运行时必须已装进沙箱
 ) -> Result | EventStream: ...
 ```
 
@@ -83,23 +83,23 @@ class Result:
 
 ## `Session`
 
-| Member | Description |
+| 成员 | 说明 |
 |---|---|
-| `cost: float` | running total across turns |
-| `run(prompt)` / `arun(prompt)` | one turn, returns `Result` |
-| `stream(prompt)` / `astream(prompt)` | one turn, returns `EventStream` |
-| `history()` | the runtime's transcript as OpenAI-format messages (Deep Agents and Tool Loop) |
-| `detach()` | parks the runtime and keeps the sandbox; returns `State` |
-| `stop()` | stops the runtime but stays resumable; returns `State` |
-| `close()` / `aclose()` | stops everything the session owns |
+| `cost: float` | 跨回合累计的花费 |
+| `run(prompt)` / `arun(prompt)` | 执行一个回合，返回 `Result` |
+| `stream(prompt)` / `astream(prompt)` | 执行一个回合，返回 `EventStream` |
+| `history()` | 以 OpenAI 格式消息返回运行时的对话记录（Deep Agents 与 Tool Loop） |
+| `detach()` | 挂起运行时并保留沙箱，返回 `State` |
+| `stop()` | 停止运行时但保持可恢复，返回 `State` |
+| `close()` / `aclose()` | 停止会话拥有的所有资源 |
 
 ## `EventStream`
 
-An iterator of `Event` (an async iterator from `aagent(..., stream=True)`). After it's exhausted, `.result` holds the `Result`.
+`Event` 的迭代器（`aagent(..., stream=True)` 返回异步迭代器）。耗尽后 `.result` 保存 `Result`。
 
 ## `State`
 
-`state.dumps()` returns `bytes`, `State.loads(data)` returns a `State`, and `state.harness` tells you which harness it belongs to. It contains no credentials.
+`state.dumps()` 返回 `bytes`，`State.loads(data)` 返回一个 `State`，`state.harness` 标明它属于哪个 harness。其中不含任何凭据。
 
 ## `Capabilities`
 

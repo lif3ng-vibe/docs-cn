@@ -1,21 +1,21 @@
 ---
-title: Tools and skills
-sidebar_label: Tools and skills
+title: 工具与技能
+sidebar_label: 工具与技能
 ---
 
-# Tools and skills
+# 工具与技能
 
-## Turning off built-in tools
+## 关闭内置工具
 
 ```python
 litellm.agent(Harness.CLAUDE_CODE, task, sandbox=box, model="litellm_proxy/coder", disable_tools=["web_search", "bash"])
 ```
 
-Use the normalized names from [Events](./events.md#tool-names). Codex can't filter its built-in tools, so this raises `CapabilityUnsupported` there.
+使用[事件](./events.md#tool-names)里的归一化名称。Codex 无法过滤自己的内置工具，因此在该 harness 上会抛 `CapabilityUnsupported`。
 
-## Custom tools
+## 自定义工具
 
-Custom Python tools are supported on Deep Agents and Tool Loop. They're plain functions that run in your process
+Deep Agents 与 Tool Loop 支持自定义 Python 工具。它们就是在你的进程内运行的普通函数
 
 ```python
 from typing import Literal
@@ -37,22 +37,22 @@ litellm.agent(
 )
 ```
 
-The type hints and docstring become the tool's schema. Synchronous functions run in a worker thread and asynchronous functions are awaited. Passing `tools=` to Claude Code, Codex or OpenCode raises `CapabilityUnsupported`
+类型注解与 docstring 会成为工具的 schema。同步函数在 worker 线程中运行，异步函数会被 await。给 Claude Code、Codex 或 OpenCode 传 `tools=` 会抛 `CapabilityUnsupported`
 
-## Skills
+## 技能
 
-A skill is a local folder containing a `SKILL.md` and any files it needs. Pass folder paths, and the adapter copies each one into the sandbox where the runtime looks for skills.
+技能是一个包含 `SKILL.md` 及其所需文件的本地文件夹。传入文件夹路径，适配器会把每个文件夹复制到运行时查找技能的位置。
 
 ```python
 litellm.agent(Harness.CLAUDE_CODE, "Ship the fix.", sandbox=box, model="litellm_proxy/coder", skills=["./skills/release-checklist"])
 ```
 
-| Harness | Installed to |
+| Harness | 安装位置 |
 |---|---|
-| `CLAUDE_CODE` | `.claude/skills/<name>/` in the working directory |
+| `CLAUDE_CODE` | 工作目录下的 `.claude/skills/<name>/` |
 | `CODEX` | `$CODEX_HOME/skills/<name>/` |
-| `OPENCODE` | `.opencode/skill/<name>/` in the working directory |
-| `DEEPAGENTS` | passed to the agent |
-| `TOOL_LOOP` | not supported |
+| `OPENCODE` | 工作目录下的 `.opencode/skill/<name>/` |
+| `DEEPAGENTS` | 直接传给智能体 |
+| `TOOL_LOOP` | 不支持 |
 
-Skills are copied once when the session starts.
+技能在会话启动时复制一次。

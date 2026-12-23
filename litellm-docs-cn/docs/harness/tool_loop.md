@@ -5,15 +5,15 @@ sidebar_label: Tool Loop
 
 # Tool Loop
 
-`Harness.TOOL_LOOP` runs a minimal tool-calling loop in your Python process. It calls `litellm.acompletion()`, validates tool arguments against your Python function signatures, runs the functions, and sends their results back to the model until it returns a final answer
+`Harness.TOOL_LOOP` 在你的 Python 进程内运行一个最小的工具调用循环：调用 `litellm.acompletion()`、按你的 Python 函数签名校验工具参数、执行函数，再把结果回传给模型，直到它给出最终答案
 
-## Install
+## 安装
 
-Tool Loop needs only the regular `litellm` package. There are no additional packages or runtime binaries to install
+Tool Loop 只需要常规 `litellm` 包，没有额外的包或运行时二进制要装
 
-## Use your own Python tools
+## 使用你自己的 Python 工具
 
-Pass synchronous or asynchronous Python functions in `tools=`. Type hints and docstrings define each tool's schema. Tool Loop runs synchronous functions in a worker thread and awaits asynchronous functions
+在 `tools=` 传入同步或异步 Python 函数，类型注解与 docstring 定义各工具的 schema。Tool Loop 在 worker 线程中运行同步函数，并 await 异步函数
 
 ```python
 from typing import Literal
@@ -48,13 +48,13 @@ result = litellm.agent(
 print(result.output)
 ```
 
-The loop returns tool exceptions, unknown tool names, and invalid arguments to the model as tool errors, so the model can recover or explain the problem. Tool calls are run sequentially
+工具异常、未知工具名与非法参数会作为工具错误返回给模型，模型可以据此自我纠正或解释问题。工具调用按顺序执行
 
-Your functions execute in the Python process running LiteLLM, not inside the sandbox. Pass a sandbox because it is part of the common agent API, and have your tools enforce any file or network boundaries they need
+你的函数在运行 LiteLLM 的 Python 进程中执行，不在沙箱内。沙箱参数是通用智能体 API 的一部分所以要传，但文件或网络边界要靠你的工具自行强制
 
-## Use with LiteLLM AI Gateway
+## 配合 LiteLLM AI 网关
 
-Prefix a gateway model group with `litellm_proxy/`. Requests go through LiteLLM's Chat Completions API and carry the `harness,tool_loop` tags. The virtual key is used by the Python process running Tool Loop
+网关模型组加 `litellm_proxy/` 前缀即可。请求走 LiteLLM 的 Chat Completions API 并携带 `harness,tool_loop` 标签；虚拟密钥由运行 Tool Loop 的 Python 进程使用
 
 ```python
 result = litellm.agent(
@@ -67,11 +67,11 @@ result = litellm.agent(
 )
 ```
 
-Without the prefix, Tool Loop calls the provider through the LiteLLM SDK. Pass provider credentials with `api_key=` and `api_base=`, or use the standard provider environment variables
+不带前缀时，Tool Loop 经 LiteLLM SDK 调用提供商。用 `api_key=` 与 `api_base=` 传提供商凭据，或使用标准的提供商环境变量
 
-## Completion options
+## Completion 选项
 
-Use `ToolLoopOptions` to pass additional keyword arguments to every `litellm.acompletion()` call. Model and routing values managed by the harness take precedence over values in `completion_kwargs`
+用 `ToolLoopOptions` 给每次 `litellm.acompletion()` 调用附加关键字参数；harness 托管的模型与路由取值优先于 `completion_kwargs` 里的值
 
 ```python
 import litellm
@@ -89,10 +89,10 @@ result = litellm.agent(
 )
 ```
 
-`ToolLoopOptions` is frozen and defaults to an empty mapping. The loop supports structured output with a Pydantic model passed through `output=`, approval with `permissions="ask"`, and OpenAI-format conversation history through `session.history()`
+`ToolLoopOptions` 是冻结的，默认空映射。循环支持经 `output=` 传 Pydantic 模型的结构化输出、`permissions="ask"` 审批，以及经 `session.history()` 的 OpenAI 格式对话历史
 
-## Permissions and limitations
+## 权限与限制
 
-Tool Loop supports `permissions="full"` and `permissions="ask"`. In ask mode, each call to a custom tool requires approval through `on_approval` or an `Approval` event in a stream
+Tool Loop 支持 `permissions="full"` 与 `permissions="ask"`。ask 模式下，每次自定义工具调用都要经 `on_approval` 或流中的 `Approval` 事件审批
 
-Tool Loop does not provide built-in file or shell tools, skills, session resume, or `disable_tools=`. Add the Python functions your task needs in `tools=`
+Tool Loop 不提供内置文件或 shell 工具、技能、会话恢复与 `disable_tools=`；任务需要的函数请在 `tools=` 里自行传入

@@ -1,16 +1,16 @@
 ---
-title: Using with LiteLLM AI Gateway
-sidebar_label: Using with AI Gateway
-description: Run agents with litellm.agent() against one LiteLLM AI Gateway virtual key, pick the right harness for each job, and track spend per harness.
+title: 配合 LiteLLM AI 网关使用
+sidebar_label: 配合 AI 网关使用
+description: 用 litellm.agent() 对着一把 LiteLLM AI 网关虚拟密钥运行智能体，为每类任务挑对 harness，并按 harness 追踪花费。
 ---
 
-# Using with LiteLLM AI Gateway
+# 配合 LiteLLM AI 网关使用
 
-The recommended way to run an agent with `litellm.agent()` is against a [LiteLLM AI Gateway](/docs/proxy/docker_quick_start). Claude Code, Codex, OpenCode, Deep Agents and Tool Loop use different model APIs and ways to pass credentials. With the gateway they share one virtual key, the same model groups and fallbacks, and every call lands in the gateway's spend logs tagged with the harness that made it
+推荐把 `litellm.agent()` 对着一个 [LiteLLM AI 网关](/docs/proxy/docker_quick_start)运行。Claude Code、Codex、OpenCode、Deep Agents 与 Tool Loop 使用不同的模型 API 与凭据传递方式；经网关后它们共享同一把虚拟密钥、同一组模型组与回退机制，且每次调用都会带着发起它的 harness 标签落入网关花费日志
 
-The CLI runtimes only see a per-session token for a local endpoint on your host, and that endpoint adds your virtual key when it forwards to the gateway. Deep Agents and Tool Loop call the gateway from your Python process with the virtual key. Provider keys live on the gateway and never reach your machine
+CLI 运行时只看得到宿主机上本地端点的每会话令牌，端点在转发给网关时附加你的虚拟密钥。Deep Agents 与 Tool Loop 则从你的 Python 进程携虚拟密钥直接调用网关。提供商密钥只放在网关上，永远不会到达你的机器
 
-## How requests flow
+## 请求如何流转
 
 ```mermaid
 flowchart LR
@@ -23,15 +23,15 @@ flowchart LR
     G --> P3[OpenAI]
 ```
 
-Every forwarded request carries `x-litellm-tags: harness,<name>` (see [request tags](/docs/proxy/request_tags)), where `<name>` is `claude_code`, `codex`, `opencode`, `deepagents` or `tool_loop`, and your `metadata=` is sent as `x-litellm-spend-logs-metadata`. The `model` in each request is rewritten to the model group you passed, so a runtime's own default model name never reaches the gateway
+每个转发请求都带 `x-litellm-tags: harness,<name>`（见[请求标签](/docs/proxy/request_tags)），`<name>` 为 `claude_code`、`codex`、`opencode`、`deepagents` 或 `tool_loop`；你的 `metadata=` 以 `x-litellm-spend-logs-metadata` 发送。请求中的 `model` 会被改写为你传入的模型组，运行时自带的默认模型名不会到达网关
 
-## 1. Configure the gateway
+## 1. 配置网关 {#1-configure-the-gateway}
 
-Give each kind of harness a model group that suits it. Claude Code is tuned for Claude, Codex for OpenAI reasoning models, and OpenCode, Deep Agents and Tool Loop work with any group that supports their API
+为每类 harness 配一个适合它的模型组：Claude Code 为 Claude 调优，Codex 为 OpenAI 推理模型调优，OpenCode、Deep Agents 与 Tool Loop 可与任何支持其 API 的组搭配
 
 ```yaml title="config.yaml"
 model_list:
-  # Claude, load-balanced across Anthropic and Bedrock
+  # Claude，跨 Anthropic 与 Bedrock 负载均衡
   - model_name: claude
     litellm_params:
       model: anthropic/claude-sonnet-4-5
@@ -44,12 +44,12 @@ model_list:
     litellm_params:
       model: anthropic/claude-haiku-4-5
       api_key: os.environ/ANTHROPIC_API_KEY
-  # OpenAI reasoning model with native Responses API support
+  # 原生支持 Responses API 的 OpenAI 推理模型
   - model_name: gpt
     litellm_params:
       model: openai/gpt-5
       api_key: os.environ/OPENAI_API_KEY
-  # a cheaper general model for OpenCode, Deep Agents and Tool Loop
+  # 供 OpenCode、Deep Agents 与 Tool Loop 使用的更便宜通用模型
   - model_name: gemini
     litellm_params:
       model: gemini/gemini-2.5-pro
@@ -67,9 +67,9 @@ general_settings:
 litellm --config config.yaml --port 4000
 ```
 
-The gateway exposes every group on `/v1/messages`, `/v1/responses` and `/v1/chat/completions`, and translates between formats when a harness calls a group from another provider. A database is needed for virtual keys and spend logs.
+网关在 `/v1/messages`、`/v1/responses` 与 `/v1/chat/completions` 上暴露所有组，并在 harness 调用其他提供商的组时在格式间做翻译。虚拟密钥与花费日志需要数据库。
 
-## 2. Create a virtual key
+## 2. 创建虚拟密钥 {#2-create-a-virtual-key}
 
 ```bash
 curl -X POST http://localhost:4000/key/generate \
@@ -78,11 +78,11 @@ curl -X POST http://localhost:4000/key/generate \
   -d '{"models": ["claude", "claude-haiku", "gpt", "gemini"], "key_alias": "agents", "max_budget": 50}'
 ```
 
-The response contains a `key` starting with `sk-`. The key can only call the groups in `models`, and stops working once it has spent `max_budget` dollars. See [Virtual keys](/docs/proxy/virtual_keys) for rate limits and team keys.
+响应里包含以 `sk-` 开头的 `key`。这把密钥只能调用 `models` 里的组，花费达到 `max_budget` 美元后即失效。速率限制与团队密钥见[虚拟密钥](/docs/proxy/virtual_keys)。
 
-## 3. Point litellm.agent() at it
+## 3. 把 litellm.agent() 指向网关 {#3-point-litellm-agent-at-it}
 
-Gateway calls follow the same convention as `litellm.completion`: prefix the model group with `litellm_proxy/` and set the gateway's address and key.
+网关调用遵循与 `litellm.completion` 相同的约定：模型组加 `litellm_proxy/` 前缀，并设置网关地址与密钥。
 
 ```bash
 export LITELLM_PROXY_API_BASE=http://localhost:4000
@@ -101,25 +101,25 @@ result = litellm.agent(
 )
 ```
 
-You can pass `api_base=` and `api_key=` on the call instead of using the environment. `api_base` is the gateway root, without `/v1`. Setting `litellm.use_litellm_proxy = True` sends every call through the gateway, even without the prefix. A model without the prefix is otherwise called directly through the LiteLLM SDK (see [Without a gateway](#without-a-gateway)).
+也可以不用环境变量，在调用上直接传 `api_base=` 与 `api_key=`。`api_base` 是网关根地址，不带 `/v1`。设置 `litellm.use_litellm_proxy = True` 后，即使不带前缀，所有调用也会经网关发送；不带前缀的模型默认经 LiteLLM SDK 直接调用（见[不经网关](#without-a-gateway)）。
 
-## 4. Choosing a harness
+## 4. 挑选 harness {#4-choosing-a-harness}
 
-All five harnesses take the same call, but they are good at different jobs and use the gateway route that fits each runtime
+五个 harness 接受同一套调用，但各自擅长的工作不同，且使用与各自运行时匹配的网关路由
 
-| Harness | Gateway route | Best model group | Pick it for |
+| Harness | 网关路由 | 最佳模型组 | 适用场景 |
 |---|---|---|---|
-| Claude Code | `/v1/messages` | Claude (Anthropic, Bedrock or Vertex) | long, multi-file changes in a real repo |
-| Codex | `/v1/responses` | OpenAI reasoning model | hard, well-specified tasks where reasoning depth pays off |
-| OpenCode | `/v1/chat/completions` | any | running a coding agent on non-Claude or self-hosted models |
-| Deep Agents | `/v1/chat/completions` via `litellm_proxy/` | any | agents that call your own Python functions |
-| Tool Loop | `/v1/chat/completions` via `litellm_proxy/` | any tool-calling model | a minimal loop around your own Python functions |
+| Claude Code | `/v1/messages` | Claude（Anthropic、Bedrock 或 Vertex） | 真实仓库里跨多文件的大改动 |
+| Codex | `/v1/responses` | OpenAI 推理模型 | 规格明确、推理深度能换来收益的硬任务 |
+| OpenCode | `/v1/chat/completions` | 任意 | 在非 Claude 或自托管模型上跑编码智能体 |
+| Deep Agents | `/v1/chat/completions`（经 `litellm_proxy/`） | 任意 | 需要调用你自己的 Python 函数的智能体 |
+| Tool Loop | `/v1/chat/completions`（经 `litellm_proxy/`） | 任意支持工具调用的模型 | 围绕你自己的 Python 函数的最小循环 |
 
 ### Claude Code
 
-Claude Code is the most capable general coding agent of the CLI harnesses. It plans, reads widely before editing, runs tests and recovers from its own mistakes, which makes it the default for refactors, bug hunts and changes that span many files. It is also the most expensive per task
+在 CLI harness 中，Claude Code 是能力最强的通用编码智能体。它会做规划、在编辑前广泛阅读代码、运行测试并从自己的错误中恢复，因此是重构、捉虫和跨文件改动的默认选择。它也是每个任务成本最高的
 
-Its prompts are written for Claude, so point it at a Claude group. Bedrock and Vertex Claude behave the same as Anthropic direct; other models work through gateway translation but lose quality. Use `permissions="edit"` on your laptop, or `"full"` inside `sandbox.docker` when it needs to install packages and run the suite.
+它的提示词为 Claude 编写，所以指向 Claude 组。Bedrock 与 Vertex 的 Claude 与 Anthropic 直连行为一致；其他模型经网关翻译也能用，但质量会下降。在笔记本上用 `permissions="edit"`，在需要安装依赖、跑测试套件时于 `sandbox.docker` 内用 `"full"`。
 
 ```python
 litellm.agent(
@@ -133,9 +133,9 @@ litellm.agent(
 
 ### Codex
 
-Codex is strongest on self-contained, well-specified problems where a reasoning model can think hard before acting: migrations, tricky algorithms, making a failing suite pass. It is weaker at open-ended exploration, and it can't turn off individual built-in tools.
+Codex 最适合自包含、规格明确、推理模型可以先行深挖的问题：迁移、复杂算法、让失败的测试套件通过。开放式探索是它的短板，而且它无法单独关闭某个内置工具。
 
-It speaks the Responses API, so the best fit is an OpenAI group like `gpt`. Other providers work because the gateway translates Responses into their native format, though Codex-specific features such as reasoning summaries may not survive. Codex supports only `"read-only"` and `"full"`, so run changes inside `sandbox.docker`.
+它说的是 Responses API，所以最佳搭配是 `gpt` 这类 OpenAI 组。其他提供商也能用——网关会把 Responses 翻译成各自的原生格式——但推理摘要等 Codex 专属特性可能传不过去。Codex 只支持 `"read-only"` 与 `"full"`，改动请在 `sandbox.docker` 里跑。
 
 ```python
 litellm.agent(
@@ -149,9 +149,9 @@ litellm.agent(
 
 ### OpenCode
 
-OpenCode is a capable coding agent that works with any model. It is the right pick when you want an agent loop on Gemini, Qwen, DeepSeek, a fine-tune or a self-hosted vLLM group. Its tool use is less polished than Claude Code's on long tasks.
+OpenCode 是一个能与任何模型搭配的编码智能体。想在 Gemini、Qwen、DeepSeek、微调模型或自托管 vLLM 组上跑智能体循环，选它。长任务上它的工具使用不如 Claude Code 老练。
 
-It speaks plain Chat Completions, so any group works without translation. `"edit"` is a good default, and OpenCode enforces it through its own permission config.
+它说标准 Chat Completions，所以任何组都无需翻译即可使用。`"edit"` 是不错的默认值，OpenCode 通过自己的权限配置强制执行。
 
 ```python
 litellm.agent(
@@ -165,9 +165,9 @@ litellm.agent(
 
 ### Deep Agents
 
-Deep Agents and Tool Loop both run in your process, call your Python functions and support `s.history()`. Deep Agents also has built-in file and shell tools, which makes it useful when a task combines your internal APIs with sandbox access. It is less polished at pure coding than the CLI agents
+Deep Agents 与 Tool Loop 都在你的进程内运行、调用你的 Python 函数并支持 `s.history()`。Deep Agents 还内置文件与 shell 工具，适合把你的内部 API 与沙箱访问结合起来的任务。纯编码方面它不如 CLI 智能体老练
 
-It calls the gateway directly with `litellm_proxy/<group>` and never uses the local endpoint, and it works with any group that supports tool calling. Its file and shell tools act on the sandbox; use `"edit"` unless it needs a shell.
+它携 `litellm_proxy/<group>` 直接调用网关，不使用本地端点，可与任何支持工具调用的组搭配。它的文件与 shell 工具作用于沙箱；不需要 shell 时用 `"edit"`。
 
 ```python
 litellm.agent(
@@ -182,7 +182,7 @@ litellm.agent(
 
 ### Tool Loop
 
-Tool Loop is a minimal in-process loop around `litellm.acompletion()`. Use it when your task can be handled by your own Python functions and you don't need built-in file or shell tools
+Tool Loop 是围绕 `litellm.acompletion()` 的最小进程内循环。当任务能由你自己的 Python 函数完成、且不需要内置文件或 shell 工具时用它
 
 ```python
 litellm.agent(
@@ -194,39 +194,39 @@ litellm.agent(
 )
 ```
 
-The gateway sees Chat Completions requests tagged `harness,tool_loop`. See [Tool Loop](./tool_loop.md) for its SDK, options and permission behavior
+网关看到的 Chat Completions 请求带 `harness,tool_loop` 标签。SDK、选项与权限行为见 [Tool Loop](./tool_loop.md)
 
-## 5. Comparing harnesses
+## 5. 对比 harness {#5-comparing-harnesses}
 
-Each harness's requests carry its own tag, so if you try more than one on the same kind of task, the gateway already has the numbers to compare spend, request count and failure rate per harness. Pass a shared `metadata={"experiment": "..."}` to group the runs.
+每个 harness 的请求都带自己的标签，因此在同类任务上多试几个时，网关已经为你记下了按 harness 对比花费、请求数与失败率所需的数据。传一个共享的 `metadata={"experiment": "..."}` 即可把各次运行归为一组。
 
-## 6. See spend by harness
+## 6. 按 harness 查看花费 {#6-see-spend-by-harness}
 
-In the gateway UI, open **Usage** and switch to the tag view. Each harness shows up as its own tag (`claude_code`, `codex`, `opencode`, `deepagents`, `tool_loop`) next to the shared `harness` tag. The same data is available from the API
+在网关 UI 里打开 **Usage** 并切到标签视图。每个 harness 都以自己的标签（`claude_code`、`codex`、`opencode`、`deepagents`、`tool_loop`）显示在共享的 `harness` 标签旁边。同样的数据也可以从 API 拿到
 
 ```bash
-# daily spend and tokens for each harness tag
+# 每个 harness 标签的每日花费与 token
 curl "http://localhost:4000/tag/daily/activity?tags=claude_code,codex,opencode,deepagents,tool_loop&start_date=2026-09-01&end_date=2026-09-30" \
   -H "Authorization: Bearer $LITELLM_MASTER_KEY"
 
-# individual requests made with the agents key
+# agents 密钥发起的单条请求
 curl "http://localhost:4000/spend/logs?api_key=sk-...&start_date=2026-09-30&end_date=2026-10-01&summarize=false" \
   -H "Authorization: Bearer $LITELLM_MASTER_KEY"
 ```
 
-Each spend log row has `request_tags` set to `["harness", "codex"]` (or the matching harness) and your `metadata=` under `metadata.spend_logs_metadata`, so you can filter by a run id or a user id you passed in. `result.cost` comes from the gateway's `x-litellm-response-cost` header, so it matches what the gateway records.
+每条花费日志行的 `request_tags` 为 `["harness", "codex"]`（或对应 harness），你的 `metadata=` 在 `metadata.spend_logs_metadata` 下，因此可以按你传入的 run id 或用户 id 过滤。`result.cost` 取自网关的 `x-litellm-response-cost` 响应头，与网关记录一致。
 
-## Without a gateway
+## 不经网关 {#without-a-gateway}
 
-Without the `litellm_proxy/` prefix, the model is called directly through the LiteLLM SDK. Set the usual provider variable on your host and pass a full LiteLLM model string.
+不带 `litellm_proxy/` 前缀时，模型经 LiteLLM SDK 直接调用。在宿主机上设好常用的提供商环境变量，并传入完整的 LiteLLM 模型字符串。
 
 ```python
 result = litellm.agent(
     Harness.CODEX,
     "Add type hints to utils.py",
     sandbox=sandbox.local("./repo"),
-    model="anthropic/claude-sonnet-4-5",  # reads ANTHROPIC_API_KEY on the host
+    model="anthropic/claude-sonnet-4-5",  # 读取宿主机上的 ANTHROPIC_API_KEY
 )
 ```
 
-CLI harnesses still use the per-session endpoint to keep provider keys on the host. In-process harnesses call the LiteLLM SDK from your Python process. Cost is computed locally from LiteLLM's model cost map. You lose central spend logs, shared keys and gateway-side fallbacks. See [Models and routing](./models.md#sdk-mode) for details
+CLI harness 仍使用每会话端点，让提供商密钥留在宿主机上。进程内 harness 从你的 Python 进程直接调用 LiteLLM SDK。成本用 LiteLLM 的模型价格表在本地计算；你将失去集中花费日志、共享密钥与网关侧回退。细节见[模型与路由](./models.md#sdk-mode)

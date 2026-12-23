@@ -1,41 +1,41 @@
 ---
-title: Quickstart
+title: 快速上手
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Quickstart
+# 快速上手
 
-## 1. Install
+## 1. 安装 {#1-install}
 
-`litellm.agent()` is part of the regular `litellm` package and adds no dependencies to it. Install what your harness needs:
+`litellm.agent()` 包含在常规 `litellm` 包里，不为它新增任何依赖。按你的 harness 需要安装：
 
-| Harness | Python packages | Runtime on the sandbox's `PATH` |
+| Harness | Python 包 | 沙箱 `PATH` 上的运行时 |
 |---|---|---|
 | Claude Code | `pip install litellm starlette uvicorn` | `npm install -g @anthropic-ai/claude-code` |
 | Codex | `pip install litellm starlette uvicorn` | `npm install -g @openai/codex` |
 | OpenCode | `pip install litellm starlette uvicorn` | `npm install -g opencode-ai` |
-| Deep Agents | `pip install litellm deepagents langchain-litellm` (Python 3.11+) {/* keep-python-version */} | nothing |
-| Tool Loop | `pip install litellm` | nothing |
+| Deep Agents | `pip install litellm deepagents langchain-litellm`（Python 3.11+）{/* keep-python-version */} | 无 |
+| Tool Loop | `pip install litellm` | 无 |
 
-`starlette` and `uvicorn` run the small per-session model endpoint the CLI harnesses call. If something is missing, the call raises `HarnessInstallFailed` with the exact install command.
+`starlette` 与 `uvicorn` 用于运行 CLI harness 调用的那个每会话小型模型端点。缺了什么，调用会抛 `HarnessInstallFailed`，并给出确切的安装命令。
 
-## 2. Point at your gateway
+## 2. 指向你的网关
 
-Use a virtual key from your [LiteLLM AI Gateway](./gateway.md). It stays on your host. Models prefixed with `litellm_proxy/` are sent to this gateway.
+使用你 [LiteLLM AI 网关](./gateway.md)里的虚拟密钥。它留在你的宿主机上。带 `litellm_proxy/` 前缀的模型都会发往这个网关。
 
 ```bash
 export LITELLM_PROXY_API_BASE=https://litellm.example.com
 export LITELLM_PROXY_API_KEY=sk-...
 ```
 
-To skip the gateway, export a provider key such as `ANTHROPIC_API_KEY` instead and use a model string without the prefix, like `anthropic/claude-sonnet-4-5`.
+想跳过网关，可以改为导出 `ANTHROPIC_API_KEY` 这类提供商密钥，并使用不带前缀的模型字符串，如 `anthropic/claude-sonnet-4-5`。
 
-## 3. Run one turn
+## 3. 运行一个回合
 
 <Tabs>
-<TabItem value="sync" label="Sync">
+<TabItem value="sync" label="同步">
 
 ```python title="fix_flaky.py"
 import litellm
@@ -53,7 +53,7 @@ print(f"${result.cost:.4f}")
 ```
 
 </TabItem>
-<TabItem value="async" label="Async">
+<TabItem value="async" label="异步">
 
 ```python title="fix_flaky.py"
 import asyncio
@@ -75,9 +75,9 @@ asyncio.run(main())
 </TabItem>
 </Tabs>
 
-Permissions default to `"full"`, because the sandbox is the boundary. Use `permissions="read-only"` for reviews, or a Docker sandbox for code you don't trust.
+权限默认为 `"full"`，因为沙箱本身就是边界。做代码评审用 `permissions="read-only"`，跑不受信任的代码用 Docker 沙箱。
 
-## 4. Stream events
+## 4. 流式接收事件
 
 ```python
 import litellm
@@ -102,6 +102,6 @@ for event in litellm.agent(
             pass
 ```
 
-## 5. Pick a harness
+## 5. 挑选 harness
 
-Every harness takes the same call, but each suits different work and a different kind of model group. [Choosing a harness](./gateway.md#4-choosing-a-harness) covers when to use which, and the gateway tags every request with the harness that made it, so you can compare their spend.
+每个 harness 都接受同一套调用，但各自适合不同的工作与不同的模型组形态。[挑选 harness](./gateway.md#4-choosing-a-harness) 讲了各自的适用场景；网关还会给每个请求打上发起它的 harness 标签，方便你对比各自的花费。
