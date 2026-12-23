@@ -129,9 +129,16 @@ agentic-awesome-skills-docs-cn/
 
 | 批次 | 内容 | 规模 | 状态 | commit |
 |---|---|---|---|---|
-| S1 | docs/users 23 页增量翻译（20 改 + 3 新）+ docs.json 同步（3 新条目 + 6 条改动重译）+ 锚点/构建全链校验 | 24 文件（实际 26 文件 touched：23 md + docs.json + GLOSSARY + progress） | ✅ | 本批（sync(aaskill) S1） |
-| S2 | 上游原件数据刷新：skills/ + skills_index.json 全树同步（零翻译，40 新技能 + 2130 页正文更新）+ 构建/目录 UI 校验 | 2171 文件 | ⬜ 待执行 | — |
+| S1 | docs/users 23 页增量翻译（20 改 + 3 新）+ docs.json 同步（3 新条目 + 6 条改动重译）+ 锚点/构建全链校验 | 39 文件（23 md + docs.json + 11 张锚点映射 + GLOSSARY + progress + 2 个上游链接目标原件） | ✅ | ad2500a5 |
+| S2 | 上游原件数据刷新：skills/ + skills_index.json 全树同步（零翻译，40 新技能 + 2130 页正文更新）+ 构建/目录 UI 校验 | 2171 文件 | ✅ | 本批（sync(aaskill) S2） |
 | S3 | 站点工程跟进 v23：apps/web-app 升级 + 新 UI 文案/数据文件翻译（Research 页、agentSetups/informationPages/seoLandingPages/projectIdentity 增量重译） | 大 | ✅（裁定：用户确认 S1+S2，S3 留待另立 run，见 #26） | — |
+
+### S2 执行记录（2026-12-23）
+
+- skills/：40 个新 SKILL.md（agent-reach、anyapp-to-personalagents 等，含 agent-squad 嵌套子技能）+ 2130 篇正文更新，0 删除；3873 → **3913** 个 SKILL.md。
+- skills_index.json（根）：整文件换版至上游 6cf6489（镜像基线件与上游 8d8669e8 逐字节一致，已先行校验后整换；新增 license / license_attribution / license_source 三字段为加法）。
+- 目录 UI 与 setup_web.js（上游构建链 8d8669e8→6cf6489 零变更，已实测）按加法字段处理；构建/目录校验以全链绿为准。
+- removed 清单：**0 页 / 0 文件**（上游 skills 树 0 删，docs/users 0 删）。
 
 ### S1 执行记录（2026-12-23）
 
@@ -141,6 +148,10 @@ agentic-awesome-skills-docs-cn/
 - docs.json：28→31 条（3 新条目中文化入位）+ 6 条 title/description 重译（aas-core、skills-vs-mcp-tools、specialized-plugin-roadmap、security-and-antivirus、faq、agentic-vs-awesome）。
 - 首次构建发现 docs-metadata.js 要求 docs 页有 git 历史 → 新页需先 commit 再构建（见下"构建验证"）。
 
-### 下一步
+### 收官说明（issue #26 增量同步 run）
 
-S1 commit → 构建全链验证（typecheck + vite + 预渲染 + verify:docs + verify-discovery + 粗体闭合）→ push + 回帖 → 执行 S2（skills/ 40 新 + 2130 更 + skills_index.json 换版）→ 再构建验证 → push + 回帖 → 收官对齐（STATUS=done）。
+S1（ad2500a5）+ S2（本批）两批全部完成并逐批 checkpoint push；S3 按用户裁定留待另立 run。
+两批构建全链绿（typecheck + vite + 预渲染 + verify:docs + verify-discovery + docs-runtime verify + CJK 粗体闭合），
+锚点映射与 git log 逐批对齐，批次表全部 ✅ 无未完成项。STATUS=done，基线推进（upstreamSha/manifest/updatedAt）由 workflow 收尾步完成。
+S3 未实施项（apps/web-app v23 工程升级、新 Research 页与数据文件翻译、llms.txt/robots.txt/sitemap 模板刷新）
+为用户已确认的范围裁定，不影响本轮交付完整性：文档与技能目录数据均为 v23.1.0，站点 UI 仍为 v22.8.0 汉化版。
