@@ -1,14 +1,14 @@
 import Image from '@theme/IdealImage';
 
-# Claude Code - WebSearch Across All Providers
+# Claude Code - 跨所有提供商的 WebSearch
 
-Enable Claude Code's web search tool to work with any provider (Bedrock, Azure, Vertex, etc.). LiteLLM automatically intercepts web search requests and executes them server-side.
+让 Claude Code 的网页搜索工具能在任何提供商（Bedrock、Azure、Vertex 等）上使用。LiteLLM 会自动拦截网页搜索请求并在服务端执行。
 
 <Image img={require('../../img/claude_code_websearch.png')} />
 
-## Proxy Configuration
+## 代理配置
 
-Add WebSearch interception to your `litellm_config.yaml`:
+在你的 `litellm_config.yaml` 中加入 WebSearch 拦截：
 
 ```yaml showLineNumbers title="litellm_config.yaml"
 model_list:
@@ -35,11 +35,11 @@ search_tools:
       api_key: os.environ/PERPLEXITY_API_KEY
 ```
 
-## Quick Start
+## 快速上手
 
-### 1. Configure LiteLLM Proxy
+### 1. 配置 LiteLLM 代理
 
-Create `config.yaml`:
+创建 `config.yaml`：
 
 ```yaml showLineNumbers title="config.yaml"
 model_list:
@@ -60,7 +60,7 @@ search_tools:
       api_key: os.environ/PERPLEXITY_API_KEY
 ```
 
-To use Parallel Search instead, set `PARALLEL_API_KEY` and replace the `litellm_settings` and `search_tools` sections:
+想改用 Parallel Search，请设置 `PARALLEL_API_KEY`，并替换 `litellm_settings` 与 `search_tools` 两段：
 
 ```yaml showLineNumbers title="Parallel Search configuration"
 litellm_settings:
@@ -76,7 +76,7 @@ search_tools:
       api_key: os.environ/PARALLEL_API_KEY
 ```
 
-### 2. Start Proxy
+### 2. 启动代理
 
 ```bash showLineNumbers title="Start LiteLLM Proxy"
 # For Parallel Search, export PARALLEL_API_KEY=your-key instead.
@@ -84,7 +84,7 @@ export PERPLEXITY_API_KEY=your-key
 litellm --config config.yaml
 ```
 
-### 3. Use with Claude Code
+### 3. 配合 Claude Code 使用
 
 ```bash showLineNumbers title="Configure Claude Code"
 export ANTHROPIC_BASE_URL=http://localhost:4000
@@ -92,15 +92,15 @@ export ANTHROPIC_API_KEY=sk-<your-api-key>
 claude
 ```
 
-Now use web search in Claude Code - it works with any provider!
+现在就可以在 Claude Code 中使用网页搜索了——任何提供商都适用！
 
-## How It Works
+## 工作原理
 
-When Claude Code sends a web search request, LiteLLM:
-1. Intercepts the native `web_search` tool
-2. Converts it to LiteLLM's standard format
-3. Executes the search using the configured provider, such as Parallel, Perplexity, or Tavily
-4. Returns the final answer to Claude Code
+当 Claude Code 发出网页搜索请求时，LiteLLM 会：
+1. 拦截原生的 `web_search` 工具
+2. 把它转换为 LiteLLM 的标准格式
+3. 使用配置的搜索提供商（如 Parallel、Perplexity 或 Tavily）执行搜索
+4. 把最终答案返回给 Claude Code
 
 ```mermaid
 sequenceDiagram
@@ -121,57 +121,57 @@ sequenceDiagram
     LP-->>CC: Final answer with search results
 ```
 
-**Result**: One API call from Claude Code → Complete answer with search results
+**结果**：Claude Code 一次 API 调用 → 带搜索结果的完整答案
 
-## Supported Providers
+## 支持的提供商
 
-| Provider | Native Web Search | With LiteLLM |
+| 提供商 | 原生网页搜索 | 经由 LiteLLM |
 |----------|-------------------|--------------|
-| **Anthropic** | ✅ Yes | ✅ Yes |
-| **Bedrock** | ❌ No | ✅ Yes |
-| **Azure** | ❌ No | ✅ Yes |
-| **Vertex AI** | ❌ No | ✅ Yes |
-| **Other Providers** | ❌ No | ✅ Yes |
+| **Anthropic** | ✅ 是 | ✅ 是 |
+| **Bedrock** | ❌ 否 | ✅ 是 |
+| **Azure** | ❌ 否 | ✅ 是 |
+| **Vertex AI** | ❌ 否 | ✅ 是 |
+| **其他提供商** | ❌ 否 | ✅ 是 |
 
-## Search Providers
+## 搜索提供商
 
-Configure which search provider to use. LiteLLM supports multiple search providers:
+配置使用哪个搜索提供商。LiteLLM 支持多个搜索提供商：
 
-| Provider | `search_provider` Value | Environment Variable |
+| 提供商 | `search_provider` 取值 | 环境变量 |
 |----------|------------------------|----------------------|
 | **Perplexity AI** | `perplexity` | `PERPLEXITYAI_API_KEY` |
 | **Tavily** | `tavily` | `TAVILY_API_KEY` |
 | **Exa AI** | `exa_ai` | `EXA_API_KEY` |
 | **Parallel AI** | `parallel_ai` | `PARALLEL_AI_API_KEY` |
-| **Google PSE** | `google_pse` | `GOOGLE_PSE_API_KEY`, `GOOGLE_PSE_ENGINE_ID` |
-| **DataForSEO** | `dataforseo` | `DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORD` |
+| **Google PSE** | `google_pse` | `GOOGLE_PSE_API_KEY`、`GOOGLE_PSE_ENGINE_ID` |
+| **DataForSEO** | `dataforseo` | `DATAFORSEO_LOGIN`、`DATAFORSEO_PASSWORD` |
 | **Firecrawl** | `firecrawl` | `FIRECRAWL_API_KEY` |
-| **SearXNG** | `searxng` | `SEARXNG_API_BASE` (required) |
+| **SearXNG** | `searxng` | `SEARXNG_API_BASE`（必填） |
 | **Linkup** | `linkup` | `LINKUP_API_KEY` |
 
-See [all supported search providers](../search/index.md) for detailed setup instructions and provider-specific parameters.
+详细的配置说明与各提供商特有参数见[所有支持的搜索提供商](../search/index.md)。
 
-## Configuration Options
+## 配置选项
 
-### WebSearch Interception Parameters
+### WebSearch 拦截参数
 
-| Parameter | Type | Required | Description | Example |
+| 参数 | 类型 | 必填 | 说明 | 示例 |
 |-----------|------|----------|-------------|---------|
-| `enabled_providers` | List[String] | Yes | List of providers to enable web search interception for | `[bedrock, azure, vertex_ai]` |
-| `search_tool_name` | String | No | Specific search tool from `search_tools` config. If not set, uses first available search tool. | `perplexity-search` |
+| `enabled_providers` | List[String] | 是 | 要启用网页搜索拦截的提供商列表 | `[bedrock, azure, vertex_ai]` |
+| `search_tool_name` | String | 否 | `search_tools` 配置中的特定搜索工具。未设置时使用第一个可用的搜索工具 | `perplexity-search` |
 
-### Supported Provider Values
+### 支持的提供商取值
 
-Use these values in `enabled_providers`:
+在 `enabled_providers` 中使用这些取值：
 
-| Provider | Value | Description |
+| 提供商 | 取值 | 说明 |
 |----------|-------|-------------|
-| AWS Bedrock | `bedrock` | Amazon Bedrock Claude models |
-| Azure OpenAI | `azure` | Azure-hosted models |
+| AWS Bedrock | `bedrock` | Amazon Bedrock 上的 Claude 模型 |
+| Azure OpenAI | `azure` | Azure 托管的模型 |
 | Google Vertex AI | `vertex_ai` | Google Cloud Vertex AI |
-| Any Other | Provider name | Any LiteLLM-supported provider |
+| 其他任意 | 提供商名称 | 任何 LiteLLM 支持的提供商 |
 
-### Complete Configuration Example
+### 完整配置示例
 
 ```yaml showLineNumbers title="Complete config.yaml"
 model_list:
@@ -208,13 +208,13 @@ search_tools:
       api_key: os.environ/TAVILY_API_KEY
 ```
 
-**How search tool selection works:**
-- If `search_tool_name` is specified → Uses that specific search tool
-- If `search_tool_name` is not specified → Uses first search tool in `search_tools` list
-- In example above: Without `search_tool_name`, would use `perplexity-search` (first in list)
+**搜索工具的选择逻辑**：
+- 指定了 `search_tool_name` → 使用该特定搜索工具
+- 未指定 `search_tool_name` → 使用 `search_tools` 列表中的第一个搜索工具
+- 在上面的示例中：不设 `search_tool_name` 时会使用 `perplexity-search`（列表第一个）
 
-## Related
+## 相关文档
 
-- [Claude Code Quickstart](./claude_responses_api.md)
-- [Claude Code Cost Tracking](./claude_code_customer_tracking.md)
-- [Using Non-Anthropic Models](./claude_non_anthropic_models.md)
+- [Claude Code 快速上手](./claude_responses_api.md)
+- [Claude Code - 细粒度成本追踪](./claude_code_customer_tracking.md)
+- [Claude Code 使用非 Anthropic 模型](./claude_non_anthropic_models.md)

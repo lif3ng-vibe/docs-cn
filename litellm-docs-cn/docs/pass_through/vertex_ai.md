@@ -4,37 +4,37 @@ import TabItem from '@theme/TabItem';
 
 # Vertex AI SDK
 
-Pass-through endpoints for Vertex AI - call provider-specific endpoint, in native format (no translation).
+面向 Vertex AI 的透传端点——以原生格式调用提供商特有的端点（不做任何转换）。
 
-| Feature | Supported | Notes | 
+| 功能 | 支持情况 | 说明 | 
 |-------|-------|-------|
-| Cost Tracking | ✅ | supports all models on `/generateContent` endpoint |
-| Logging | ✅ | works across all integrations |
-| End-user Tracking | ❌ | [Tell us if you need this](https://github.com/BerriAI/litellm/issues/new) |
-| Streaming | ✅ | |
+| 成本追踪 | ✅ | 支持 `/generateContent` 端点上的所有模型 |
+| 日志 | ✅ | 适用于所有集成 |
+| 终端用户追踪 | ❌ | [如果你需要这个功能请告诉我们](https://github.com/BerriAI/litellm/issues/new) |
+| 流式 | ✅ | |
 
-## Supported Endpoints
+## 支持的端点
 
-LiteLLM supports 3 vertex ai passthrough routes:
+LiteLLM 支持 3 条 Vertex AI 透传路由：
 
-1. `/vertex_ai` → routes to `https://{vertex_location}-aiplatform.googleapis.com/`
-2. `/vertex_ai/discovery` → routes to [`https://discoveryengine.googleapis.com`](https://discoveryengine.googleapis.com/) - [See Search Datastores Guide](./vertex_ai_search_datastores.md)
-3. `/vertex_ai/live` → upgrades to the Vertex AI Live API WebSocket (`google.cloud.aiplatform.v1.LlmBidiService/BidiGenerateContent`) - [See Live WebSocket Guide](./vertex_ai_live_websocket.md)
+1. `/vertex_ai` → 路由到 `https://{vertex_location}-aiplatform.googleapis.com/`
+2. `/vertex_ai/discovery` → 路由到 [`https://discoveryengine.googleapis.com`](https://discoveryengine.googleapis.com/) - [查看搜索数据存储指南](./vertex_ai_search_datastores.md)
+3. `/vertex_ai/live` → 升级为 Vertex AI Live API WebSocket（`google.cloud.aiplatform.v1.LlmBidiService/BidiGenerateContent`）- [查看 Live WebSocket 指南](./vertex_ai_live_websocket.md)
 
-## How to use
+## 如何使用
 
-Just replace `https://REGION-aiplatform.googleapis.com` with `LITELLM_PROXY_BASE_URL/vertex_ai`
+只需把 `https://REGION-aiplatform.googleapis.com` 替换为 `LITELLM_PROXY_BASE_URL/vertex_ai`
 
-LiteLLM supports 3 flows for calling Vertex AI endpoints via pass-through:
+LiteLLM 支持 3 种经由透传调用 Vertex AI 端点的流程：
 
-1. **Specific Credentials**: Admin sets passthrough credentials for a specific project/region.
+1. **指定凭据**：管理员为特定项目/区域设置透传凭据。
 
-2. **Default Credentials**: Admin sets default credentials.
+2. **默认凭据**：管理员设置默认凭据。
 
-3. **Client-Side Credentials**: User can send client-side credentials through to Vertex AI (default behavior - if no default or mapped credentials are found, the request is passed through directly).
+3. **客户端凭据**：用户可以把客户端侧凭据透传给 Vertex AI（默认行为——如果没有找到默认凭据或映射凭据，请求会被直接透传）。
 
 
-## Example Usage
+## 用法示例
 
 <Tabs>
 <TabItem value="specific_credentials" label="Specific Project/Region">
@@ -76,7 +76,7 @@ export DEFAULT_GOOGLE_APPLICATION_CREDENTIALS="/path/to/credentials.json"
 </TabItem>
 <TabItem value="client_credentials" label="Client Credentials">
 
-Try Gemini 3.8 Flash (curl)
+试用 Gemini 3.8 Flash（curl）
 
 ```
 MODEL_ID="{{gemini_flash}}"
@@ -111,7 +111,7 @@ curl \
 </Tabs>
 
 
-#### **Example Usage**
+#### **用法示例**
 
 <Tabs>
 <TabItem value="curl" label="curl">
@@ -173,11 +173,11 @@ generateContent();
 
 ## Vertex AI Live API WebSocket
 
-LiteLLM can now proxy the Vertex AI Live API to help you experiment with streaming audio/text from Gemini Live models without exposing Google credentials to clients.
+LiteLLM 现在可以代理 Vertex AI Live API，让你在无需把 Google 凭据暴露给客户端的情况下，试用 Gemini Live 模型的流式音频/文本。
 
-- Configure default Vertex credentials via `default_vertex_config` or environment variables (see examples above).
-- Connect to `wss://<PROXY_URL>/vertex_ai/live`. LiteLLM will exchange your saved credentials for a short-lived access token and forward messages bidirectionally.
-- Optional query params `vertex_project`, `vertex_location`, and `model` let you override defaults for multi-project setups or global-only models.
+- 通过 `default_vertex_config` 或环境变量配置默认 Vertex 凭据（见上文示例）。
+- 连接到 `wss://<PROXY_URL>/vertex_ai/live`。LiteLLM 会把你保存的凭据换成短期有效的访问令牌，并在两个方向上转发消息。
+- 可选的查询参数 `vertex_project`、`vertex_location` 和 `model` 让你为多项目环境或仅提供全局端点的模型覆盖默认值。
 
 ```python title="client.py"
 import asyncio
@@ -215,11 +215,11 @@ if __name__ == "__main__":
 ```
 
 
-## Quick Start
+## 快速上手
 
-Let's call the Vertex AI [`/generateContent` endpoint](https://cloud.google.com/vertex-ai/generative-ai/docs/model-reference/inference)
+我们来调用 Vertex AI 的 [`/generateContent` 端点](https://cloud.google.com/vertex-ai/generative-ai/docs/model-reference/inference)
 
-1. Add Vertex AI Credentials to your environment 
+1. 把 Vertex AI 凭据加入你的环境 
 
 ```bash
 export DEFAULT_VERTEXAI_PROJECT="" # "adroit-crow-413218"
@@ -227,7 +227,7 @@ export DEFAULT_VERTEXAI_LOCATION="" # "us-central1"
 export DEFAULT_GOOGLE_APPLICATION_CREDENTIALS="" # "/Users/Downloads/adroit-crow-413218-a956eef1a2a8.json"
 ```
 
-2. Start LiteLLM Proxy 
+2. 启动 LiteLLM 代理 
 
 ```bash
 litellm
@@ -235,9 +235,9 @@ litellm
 # RUNNING on http://0.0.0.0:4000
 ```
 
-3. Test it! 
+3. 测试一下！ 
 
-Let's call the Google AI Studio token counting endpoint
+我们来调用 Google AI Studio 的 Token 计数端点
 
 ```bash
 curl http://localhost:4000/vertex-ai/v1/projects/${PROJECT_ID}/locations/us-central1/publishers/google/models/{{gemini_pro}}:generateContent \
@@ -253,7 +253,7 @@ curl http://localhost:4000/vertex-ai/v1/projects/${PROJECT_ID}/locations/us-cent
 
 
 
-## Supported API Endpoints
+## 支持的 API 端点
 
 - Gemini API
 - Embeddings API
@@ -263,18 +263,18 @@ curl http://localhost:4000/vertex-ai/v1/projects/${PROJECT_ID}/locations/us-cent
 - Tuning API
 - CountTokens API
 
-#### Authentication to Vertex AI
+#### Vertex AI 认证
 
-LiteLLM Proxy Server supports two methods of authentication to Vertex AI:
+LiteLLM 代理服务器支持两种 Vertex AI 认证方式：
 
-1. Pass Vertex Credentials client side to proxy server
+1. 把 Vertex 凭据从客户端传给代理服务器
 
-2. Set Vertex AI credentials on proxy server
+2. 在代理服务器上设置 Vertex AI 凭据
 
 
-## Usage Examples
+## 用法示例
 
-### Gemini API (Generate Content)
+### Gemini API（Generate Content）
 
 
 
@@ -308,7 +308,7 @@ curl http://localhost:4000/vertex_ai/v1/projects/${PROJECT_ID}/locations/us-cent
 ```
 
 
-### Count Tokens API
+### Token 计数 API {#count-tokens-api}
 
 ```shell
 curl http://localhost:4000/vertex_ai/v1/projects/${PROJECT_ID}/locations/us-central1/publishers/google/models/{{gemini_flash}}:countTokens \
@@ -318,7 +318,7 @@ curl http://localhost:4000/vertex_ai/v1/projects/${PROJECT_ID}/locations/us-cent
 ```
 ### Tuning API 
 
-Create Fine Tuning Job
+创建微调作业
 
 
 ```shell
@@ -333,16 +333,16 @@ curl http://localhost:4000/vertex_ai/v1/projects/${PROJECT_ID}/locations/us-cent
 }'
 ```
 
-## Advanced
+## 高级
 
-Pre-requisites
-- [Setup proxy with DB](../proxy/virtual_keys.md#设置)
+前置条件
+- [带数据库部署代理](../proxy/virtual_keys.md#设置)
 
-Use this, to avoid giving developers the raw Anthropic API key, but still letting them use Anthropic endpoints.
+使用它可以避免把原始的 Anthropic API 密钥交给开发者，同时仍然让他们能用 Anthropic 端点。
 
-### Use with Virtual Keys 
+### 配合虚拟密钥使用 
 
-1. Setup environment
+1. 配置环境
 
 ```bash
 export DATABASE_URL=""
@@ -360,7 +360,7 @@ litellm
 # RUNNING on http://0.0.0.0:4000
 ```
 
-2. Generate virtual key 
+2. 生成虚拟密钥 
 
 ```bash
 curl -X POST 'http://0.0.0.0:4000/key/generate' \
@@ -369,7 +369,7 @@ curl -X POST 'http://0.0.0.0:4000/key/generate' \
 -d '{}'
 ```
 
-Expected Response 
+预期响应 
 
 ```bash
 {
@@ -378,7 +378,7 @@ Expected Response
 }
 ```
 
-3. Test it! 
+3. 测试一下！ 
 
 
 ```bash
@@ -393,11 +393,11 @@ curl http://localhost:4000/vertex_ai/v1/projects/${PROJECT_ID}/locations/us-cent
   }'
 ```
 
-### Send `tags` in request headers
+### 在请求头中发送 `tags`
 
-Use this if you wants `tags` to be tracked in the LiteLLM DB and on logging callbacks
+如果你想让 `tags` 被记录进 LiteLLM 数据库并出现在日志回调上，可以用这个功能。
 
-Pass `tags` in request headers as a comma separated list. In the example below the following tags will be tracked 
+把 `tags` 以逗号分隔的形式放进请求头。在下面的示例中，下列 tags 会被追踪：
 
 ```
 tags: ["vertex-js-sdk", "pass-through-endpoint"]
@@ -462,11 +462,11 @@ generateContent();
 </TabItem>
 </Tabs>
 
-### Using Anthropic Beta Features on Vertex AI
+### 在 Vertex AI 上使用 Anthropic Beta 特性
 
-When using Anthropic models via Vertex AI passthrough (e.g., Claude on Vertex), you can enable Anthropic beta features like extended context windows.
+经由 Vertex AI 透传使用 Anthropic 模型时（例如 Vertex 上的 Claude），你可以启用扩展上下文窗口等 Anthropic beta 特性。
 
-The `anthropic-beta` header is automatically forwarded to Vertex AI when calling Anthropic models.
+调用 Anthropic 模型时，`anthropic-beta` 请求头会被自动转发给 Vertex AI。
 
 ```bash
 curl http://localhost:4000/vertex_ai/v1/projects/${PROJECT_ID}/locations/us-east5/publishers/anthropic/models/{{anthropic}}:rawPredict \
@@ -480,15 +480,15 @@ curl http://localhost:4000/vertex_ai/v1/projects/${PROJECT_ID}/locations/us-east
   }'
 ```
 
-### Forwarding Custom Headers with `x-pass-` Prefix
+### 使用 `x-pass-` 前缀转发自定义请求头
 
-You can forward any custom header to the provider by prefixing it with `x-pass-`. The prefix is stripped before the header is sent to the provider.
+任何自定义请求头只要加上 `x-pass-` 前缀，就可以转发给提供商。该前缀会在请求头发送给提供商之前被剥掉。
 
-For example:
-- `x-pass-anthropic-beta: value` becomes `anthropic-beta: value`
-- `x-pass-custom-header: value` becomes `custom-header: value`
+例如：
+- `x-pass-anthropic-beta: value` 变成 `anthropic-beta: value`
+- `x-pass-custom-header: value` 变成 `custom-header: value`
 
-This is useful when you need to send provider-specific headers that aren't in the default allowlist.
+当你需要发送默认允许清单之外的提供商特有请求头时，这个功能很有用。
 
 ```bash
 curl http://localhost:4000/vertex_ai/v1/projects/${PROJECT_ID}/locations/us-east5/publishers/anthropic/models/{{anthropic}}:rawPredict \
@@ -504,5 +504,5 @@ curl http://localhost:4000/vertex_ai/v1/projects/${PROJECT_ID}/locations/us-east
 ```
 
 :::info
-The `x-pass-` prefix works for all LLM pass-through endpoints, not just Vertex AI.
+`x-pass-` 前缀对所有 LLM 透传端点都有效，不限于 Vertex AI。
 :::

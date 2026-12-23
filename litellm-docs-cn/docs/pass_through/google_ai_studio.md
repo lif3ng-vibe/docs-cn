@@ -5,19 +5,19 @@ import TabItem from '@theme/TabItem';
 
 # Google AI Studio SDK
 
-Pass-through endpoints for Google AI Studio - call provider-specific endpoint, in native format (no translation).
+面向 Google AI Studio 的透传端点——以原生格式调用提供商特有的端点（不做任何转换）。
 
-| Feature | Supported | Notes | 
+| 功能 | 支持情况 | 说明 | 
 |-------|-------|-------|
-| Cost Tracking | ✅ | supports all models on `/generateContent` endpoint |
-| Logging | ✅ | works across all integrations |
-| End-user Tracking | ❌ | [Tell us if you need this](https://github.com/BerriAI/litellm/issues/new) |
-| Streaming | ✅ | |
+| 成本追踪 | ✅ | 支持 `/generateContent` 端点上的所有模型 |
+| 日志 | ✅ | 适用于所有集成 |
+| 终端用户追踪 | ❌ | [如果你需要这个功能请告诉我们](https://github.com/BerriAI/litellm/issues/new) |
+| 流式 | ✅ | |
 
 
-Just replace `https://generativelanguage.googleapis.com` with `LITELLM_PROXY_BASE_URL/gemini`
+只需把 `https://generativelanguage.googleapis.com` 替换为 `LITELLM_PROXY_BASE_URL/gemini`
 
-#### **Example Usage**
+#### **用法示例**
 
 <Tabs>
 <TabItem value="curl" label="curl">
@@ -81,21 +81,21 @@ main();
 </TabItem>
 </Tabs>
 
-Supports **ALL** Google AI Studio Endpoints (including streaming).
+支持**全部** Google AI Studio 端点（包括流式）。
 
-[**See All Google AI Studio Endpoints**](https://ai.google.dev/api)
+[**查看所有 Google AI Studio 端点**](https://ai.google.dev/api)
 
-## Quick Start
+## 快速上手
 
-Let's call the Gemini [`/countTokens` endpoint](https://ai.google.dev/api/tokens#method:-models.counttokens)
+我们来调用 Gemini 的 [`/countTokens` 端点](https://ai.google.dev/api/tokens#method:-models.counttokens)
 
-1. Add Gemini API Key to your environment 
+1. 把 Gemini API 密钥加入你的环境 
 
 ```bash
 export GEMINI_API_KEY=""
 ```
 
-2. Start LiteLLM Proxy 
+2. 启动 LiteLLM 代理 
 
 ```bash
 litellm
@@ -103,9 +103,9 @@ litellm
 # RUNNING on http://0.0.0.0:4000
 ```
 
-3. Test it! 
+3. 测试一下！ 
 
-Let's call the Google AI Studio token counting endpoint
+我们来调用 Google AI Studio 的 Token 计数端点
 
 ```bash
 http://0.0.0.0:4000/gemini/v1beta/models/{{gemini_flash}}:countTokens?key=anything' \
@@ -120,21 +120,21 @@ http://0.0.0.0:4000/gemini/v1beta/models/{{gemini_flash}}:countTokens?key=anythi
 ```
 
 
-## Examples
+## 示例
 
-Anything after `http://0.0.0.0:4000/gemini` is treated as a provider-specific route, and handled accordingly.
+`http://0.0.0.0:4000/gemini` 之后的内容都会被当作提供商特有的路由，并按相应方式处理。
 
-Key Changes: 
+关键改动： 
 
-| **Original Endpoint**                                | **Replace With**                  |
+| **原始端点**                                | **替换为**                        |
 |------------------------------------------------------|-----------------------------------|
-| `https://generativelanguage.googleapis.com`          | `http://0.0.0.0:4000/gemini` (LITELLM_PROXY_BASE_URL="http://0.0.0.0:4000")      |
-| `key=$GOOGLE_API_KEY`                                 | `key=anything` (use `key=LITELLM_VIRTUAL_KEY` if Virtual Keys are setup on proxy)                    |
+| `https://generativelanguage.googleapis.com`          | `http://0.0.0.0:4000/gemini`（LITELLM_PROXY_BASE_URL="http://0.0.0.0:4000"）      |
+| `key=$GOOGLE_API_KEY`                                 | `key=anything`（若代理上已配置虚拟密钥，请使用 `key=LITELLM_VIRTUAL_KEY`）                    |
 
 
-### **Example 1: Counting tokens**
+### **示例 1：Token 计数**
 
-#### LiteLLM Proxy Call 
+#### LiteLLM 代理调用 
 
 ```bash
 curl http://0.0.0.0:4000/gemini/v1beta/models/{{gemini_flash}}:countTokens?key=anything \
@@ -149,7 +149,7 @@ curl http://0.0.0.0:4000/gemini/v1beta/models/{{gemini_flash}}:countTokens?key=a
       }'
 ```
 
-#### Direct Google AI Studio Call 
+#### 直接调用 Google AI Studio 
 
 ```bash
 curl https://generativelanguage.googleapis.com/v1beta/models/{{gemini_flash}}:countTokens?key=$GOOGLE_API_KEY \
@@ -164,9 +164,9 @@ curl https://generativelanguage.googleapis.com/v1beta/models/{{gemini_flash}}:co
       }'
 ```
 
-### **Example 2: Generate content**
+### **示例 2：生成内容**
 
-#### LiteLLM Proxy Call 
+#### LiteLLM 代理调用 
 
 ```bash
 curl "http://0.0.0.0:4000/gemini/v1beta/models/{{gemini_flash}}:generateContent?key=anything" \
@@ -179,7 +179,7 @@ curl "http://0.0.0.0:4000/gemini/v1beta/models/{{gemini_flash}}:generateContent?
        }' 2> /dev/null
 ```
 
-#### Direct Google AI Studio Call 
+#### 直接调用 Google AI Studio 
 
 ```bash
 curl "https://generativelanguage.googleapis.com/v1beta/models/{{gemini_flash}}:generateContent?key=$GOOGLE_API_KEY" \
@@ -192,7 +192,7 @@ curl "https://generativelanguage.googleapis.com/v1beta/models/{{gemini_flash}}:g
        }' 2> /dev/null
 ```
 
-### **Example 3: Caching**
+### **示例 3：缓存**
 
 
 ```bash
@@ -211,7 +211,7 @@ curl -X POST "http://0.0.0.0:4000/gemini/v1beta/models/{{gemini_flash}}:generate
     }'
 ```
 
-#### Direct Google AI Studio Call 
+#### 直接调用 Google AI Studio 
 
 ```bash
 curl -X POST "https://generativelanguage.googleapis.com/v1beta/models/{{gemini_flash}}:generateContent?key=$GOOGLE_API_KEY" \
@@ -230,23 +230,23 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/models/{{gemini_f
 ```
 
 
-## **Example 4: Video Generation with Veo**
+## **示例 4：使用 Veo 生成视频** {#example-4-video-generation-with-veo}
 
-Generate videos using Google's Veo model through LiteLLM pass-through routes.
+通过 LiteLLM 透传路由，使用 Google 的 Veo 模型生成视频。
 
-[**→ Complete Veo Video Generation Guide**](../proxy/veo_video_generation.md)
+[**→ Veo 视频生成完整指南**](../proxy/veo_video_generation.md)
 
 
-## Advanced 
+## 高级 
 
-Pre-requisites
-- [Setup proxy with DB](../proxy/virtual_keys.md#设置)
+前置条件
+- [带数据库部署代理](../proxy/virtual_keys.md#设置)
 
-Use this, to avoid giving developers the raw Google AI Studio key, but still letting them use Google AI Studio endpoints.
+使用它可以避免把原始的 Google AI Studio 密钥交给开发者，同时仍然让他们能用 Google AI Studio 端点。
 
-### Use with Virtual Keys
+### 配合虚拟密钥使用
 
-1. Setup environment
+1. 配置环境
 
 ```bash
 export DATABASE_URL=""
@@ -260,7 +260,7 @@ litellm
 # RUNNING on http://0.0.0.0:4000
 ```
 
-2. Generate virtual key 
+2. 生成虚拟密钥 
 
 ```bash
 curl -X POST 'http://0.0.0.0:4000/key/generate' \
@@ -269,7 +269,7 @@ curl -X POST 'http://0.0.0.0:4000/key/generate' \
 -d '{}'
 ```
 
-Expected Response 
+预期响应 
 
 ```bash
 {
@@ -278,7 +278,7 @@ Expected Response
 }
 ```
 
-3. Test it! 
+3. 测试一下！ 
 
 
 ```bash
@@ -294,11 +294,11 @@ http://0.0.0.0:4000/gemini/v1beta/models/{{gemini_flash}}:countTokens?key=sk-<vi
 ```
 
 
-### Send `tags` in request headers
+### 在请求头中发送 `tags`
 
-Use this if you want `tags` to be tracked in the LiteLLM DB and on logging callbacks.
+如果你想让 `tags` 被记录进 LiteLLM 数据库并出现在日志回调上，可以用这个功能。
 
-Pass tags in request headers as a comma separated list. In the example below the following tags will be tracked
+把 tags 以逗号分隔的形式放进请求头。在下面的示例中，下列 tags 会被追踪：
 
 ```
 tags: ["gemini-js-sdk", "pass-through-endpoint"]

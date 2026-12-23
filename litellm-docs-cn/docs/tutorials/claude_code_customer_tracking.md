@@ -1,35 +1,35 @@
-# Claude Code - Granular Cost Tracking
+# Claude Code - 细粒度成本追踪
 
-Track Claude Code usage by customer or tags using LiteLLM proxy. This enables granular cost attribution for billing, budgeting, and analytics.
+使用 LiteLLM 代理按客户或标签追踪 Claude Code 的用量。这可以为计费、预算与分析提供细粒度的成本归集。
 
-## How It Works
+## 工作原理
 
-Claude Code supports custom headers via `ANTHROPIC_CUSTOM_HEADERS`. LiteLLM automatically tracks requests with specific headers for cost attribution.
+Claude Code 支持通过 `ANTHROPIC_CUSTOM_HEADERS` 使用自定义请求头。LiteLLM 会自动按这些特定请求头追踪请求，完成成本归集。
 
-## Why Set a Customer Header
+## 为什么要设置客户请求头
 
-Without one, Claude Code still reaches customer tracking on its own. It sends a per-session JSON blob in `metadata.user_id`, which LiteLLM reads as a customer ID, so every session shows up as a separate customer and picks up its own copy of any default customer budget you have configured. Setting `x-litellm-customer-id` overrides that, since headers are checked before any request body field. If you would rather have that traffic carry no customer at all, see [Restricting Which IDs Become Customers](../proxy/customers.md#限制哪些-id-会成为客户).
+不设置也能用：Claude Code 自身就会触达客户追踪。它会在 `metadata.user_id` 里发送一个每次会话的 JSON 串，LiteLLM 把它读作客户 ID，因此每个会话都会以一个独立客户出现，并继承你所配置的默认客户预算。设置 `x-litellm-customer-id` 可以覆盖这一行为，因为请求头的检查先于任何请求体字段。如果你宁愿这些流量完全不挂任何客户，参见[限制哪些 ID 会成为客户](../proxy/customers.md#限制哪些-id-会成为客户)。
 
-## Tracking Options
+## 追踪选项
 
-Choose how you want to attribute costs:
+选择你想用的成本归集方式：
 
-| Track By | Header | Use Case |
+| 追踪维度 | 请求头 | 适用场景 |
 |----------|--------|----------|
-| Customer | `x-litellm-customer-id` | Bill customers, per-user budgets |
-| Tags | `x-litellm-tags` | Project tracking, cost centers, environments |
+| 客户 | `x-litellm-customer-id` | 向客户计费、按用户设预算 |
+| 标签 | `x-litellm-tags` | 项目追踪、成本中心、环境区分 |
 
-## Environment Variables
+## 环境变量
 
-| Variable | Description | Example |
+| 变量 | 说明 | 示例 |
 |----------|-------------|---------|
-| `ANTHROPIC_BASE_URL` | LiteLLM proxy URL | `http://localhost:4000` |
-| `ANTHROPIC_API_KEY` | LiteLLM API key | `sk-<your-api-key>` |
-| `ANTHROPIC_CUSTOM_HEADERS` | Custom headers (`header-name: value` format) | See examples below |
+| `ANTHROPIC_BASE_URL` | LiteLLM 代理 URL | `http://localhost:4000` |
+| `ANTHROPIC_API_KEY` | LiteLLM API 密钥 | `sk-<your-api-key>` |
+| `ANTHROPIC_CUSTOM_HEADERS` | 自定义请求头（`header-name: value` 格式） | 见下方示例 |
 
-## Option 1: Track by Customer
+## 方式 1：按客户追踪
 
-Use this to attribute costs to specific customers or end-users.
+用于把成本归集到特定客户或终端用户。
 
 ```bash
 export ANTHROPIC_BASE_URL=http://localhost:4000
@@ -37,9 +37,9 @@ export ANTHROPIC_API_KEY=sk-<your-api-key>
 export ANTHROPIC_CUSTOM_HEADERS="x-litellm-customer-id: claude-ishaan-local"
 ```
 
-## Option 2: Track by Tags
+## 方式 2：按标签追踪
 
-Use this to attribute costs to projects, cost centers, or environments. Pass comma-separated tags.
+用于把成本归集到项目、成本中心或环境。标签以逗号分隔传递。
 
 ```bash
 export ANTHROPIC_BASE_URL=http://localhost:4000
@@ -48,9 +48,9 @@ export ANTHROPIC_CUSTOM_HEADERS="x-litellm-tags: project:acme,env:prod,team:back
 ```
 
 
-## Quick Start
+## 快速上手
 
-### 1. Set Environment Variables
+### 1. 设置环境变量
 
 ```bash
 export ANTHROPIC_BASE_URL=http://localhost:4000
@@ -58,13 +58,13 @@ export ANTHROPIC_API_KEY=sk-<your-api-key>
 export ANTHROPIC_CUSTOM_HEADERS="x-litellm-customer-id: claude-ishaan-local"
 ```
 
-### 2. Use Claude Code
+### 2. 使用 Claude Code
 
 ```bash
 claude
 ```
 
-All requests will now be tracked under the customer ID `claude-ishaan-local`.
+现在所有请求都会被记录到客户 ID `claude-ishaan-local` 名下。
 
 ![](https://colony-recorder.s3.amazonaws.com/files/2026-01-16/8f45872e-2d00-4d01-bf3d-4d6ae11d1396/ascreenshot_d2a745b8da4f4a56aaf2cac02871ef53_text_export.jpeg)
 
@@ -72,33 +72,32 @@ All requests will now be tracked under the customer ID `claude-ishaan-local`.
 
 ![](https://colony-recorder.s3.amazonaws.com/files/2026-01-16/0c30309e-7117-4999-a3df-d22a2d5629c1/ascreenshot_d76a48c53b9a4fad8f6727baf4aa6a9c_text_export.jpeg)
 
-### 3. View Usage in LiteLLM UI
+### 3. 在 LiteLLM UI 中查看用量
 
-Navigate to the **Logs** tab in the LiteLLM UI.
+进入 LiteLLM UI 的 **Logs** 标签页。
 
 ![](https://colony-recorder.s3.amazonaws.com/files/2026-01-16/ff774392-69f5-483e-83e2-fb749c94ee90/ascreenshot_d264fc04c9ee47edb047f61b6eb8c4d7_text_export.jpeg)
 
-Click on a request to see details.
+点击某个请求查看详情。
 
 ![](https://colony-recorder.s3.amazonaws.com/files/2026-01-16/5f71589b-5fdd-4759-9b6e-e6874be0eb21/ascreenshot_92dd86dadccb4764b1169c29c10dfe65_text_export.jpeg)
 
-Filter by customer ID to see all requests for that customer.
+按客户 ID 过滤，即可看到该客户的所有请求。
 
 ![](https://colony-recorder.s3.amazonaws.com/files/2026-01-16/dd1c8aba-e75b-4714-9eee-c785e9db99af/ascreenshot_36aaec0fe12f4189b64f704a551e6729_text_export.jpeg)
 
-## Supported Headers
+## 支持的请求头
 
-| Header | Description |
+| 请求头 | 说明 |
 |--------|-------------|
-| `x-litellm-customer-id` | Track by customer/end-user ID |
-| `x-litellm-end-user-id` | Alternative customer ID header |
-| `x-litellm-tags` | Comma-separated tags for cost attribution |
+| `x-litellm-customer-id` | 按客户/终端用户 ID 追踪 |
+| `x-litellm-end-user-id` | 备选的客户 ID 请求头 |
+| `x-litellm-tags` | 用于成本归集的逗号分隔标签 |
 
-## Related
+## 相关文档
 
-- [Claude Code Quickstart](./claude_responses_api.md)
-- [Codex CLI - Granular Cost Tracking](./codex_customer_tracking.md)
-- [Customer Budgets](../proxy/customers.md)
-- [Tag Budgets](../proxy/tag_budgets.md)
-- [Track Usage for Coding Tools](./cost_tracking_coding.md)
-
+- [Claude Code 快速上手](./claude_responses_api.md)
+- [Codex CLI - 细粒度成本追踪](./codex_customer_tracking.md)
+- [客户预算](../proxy/customers.md)
+- [标签预算](../proxy/tag_budgets.md)
+- [追踪编程工具的用量](./cost_tracking_coding.md)

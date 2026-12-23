@@ -1,34 +1,34 @@
-# Claude Code with Okta SSO (JWT Auth)
+# Claude Code with Okta SSO（JWT 认证）
 
-Route Claude Code through LiteLLM using each developer's Okta identity. Claude Code sends the developer's own Okta access token with every request, LiteLLM validates it against your Okta authorization server and creates the user automatically on first request, and usage, spend, and logs are attributed to that user. There are no per-user API keys to issue and no manual provisioning, so the setup works the same for 10 developers or 10,000.
+让 Claude Code 经由 LiteLLM 使用每位开发者自己的 Okta 身份。Claude Code 会在每个请求上携带开发者本人的 Okta 访问令牌，LiteLLM 向你的 Okta 授权服务器校验该令牌并在首次请求时自动创建用户，用量、花费与日志都归属到该用户名下。无需为每个用户发放 API 密钥，也无需手动预配，10 个开发者和 10,000 个开发者的配置方式完全一样。
 
 <EnterpriseFeature feature="JWT authentication" />
 
-This guide uses Okta, but any OIDC provider that issues JWT access tokens (Azure AD, Keycloak, Auth0, etc.) works the same way; only the issuer URLs and app setup differ.
+本指南以 Okta 为例，但任何签发 JWT 访问令牌的 OIDC 提供商（Azure AD、Keycloak、Auth0 等）做法都一样；只有 issuer URL 和应用配置有所不同。
 
-## How it works
+## 工作原理
 
-The first time a developer uses Claude Code, a small `apiKeyHelper` script opens an Okta sign-in page. After that, everything is silent: the script serves cached tokens and refreshes them in the background, Claude Code sends the token as its API key, and LiteLLM verifies the token signature against Okta's published JWKS keys. Because `user_id_upsert` is enabled, LiteLLM creates an internal user record from the token's `sub` and `email` claims on first request, so per-user spend tracking starts immediately without an admin issuing anything.
+开发者第一次使用 Claude Code 时，一个小的 `apiKeyHelper` 脚本会打开 Okta 登录页。此后一切都在后台静默进行：脚本提供缓存的令牌并在后台刷新，Claude Code 把令牌当作 API 密钥发送，LiteLLM 则用 Okta 公布的 JWKS 密钥校验令牌签名。由于启用了 `user_id_upsert`，LiteLLM 会在首次请求时根据令牌的 `sub` 和 `email` 声明创建内部用户记录，因此按用户的花费追踪立即生效，管理员无需发放任何东西。
 
-## 1. Create an Okta app
+## 1. 创建 Okta 应用
 
-In the Okta Admin Console, create an **OIDC Native Application** for Claude Code:
+在 Okta Admin Console 中为 Claude Code 创建一个 **OIDC Native Application**：
 
-1. **Applications > Create App Integration**, choose **OIDC** and **Native Application**.
-2. Under **Grant type**, enable **Device Authorization** (best for CLI tools; no client secret and no localhost redirect needed) and **Refresh Token**.
-3. Assign the app to the Okta groups that should have access.
-4. Note the **Client ID**.
+1. **Applications > Create App Integration**，选择 **OIDC** 和 **Native Application**。
+2. 在 **Grant type** 下，启用 **Device Authorization**（最适合 CLI 工具；无需 client secret，也无需 localhost 重定向）和 **Refresh Token**。
+3. 把应用分配给应拥有访问权限的 Okta 组。
+4. 记下 **Client ID**。
 
-Tokens must come from a **custom authorization server** (for example the built-in one named `default`), not the org authorization server, because only custom authorization server access tokens are JWTs you can verify against a JWKS endpoint. Under **Security > API > Authorization Servers**, confirm the `default` server exists and note two values:
+令牌必须来自 **custom authorization server**（例如名为 `default` 的内置授权服务器），而不是组织级授权服务器，因为只有自定义授权服务器的访问令牌才是可以对照 JWKS 端点校验的 JWT。在 **Security > API > Authorization Servers** 下确认 `default` 服务器存在，并记下两个值：
 
-- JWKS URL: `https://<your-okta-domain>/oauth2/default/v1/keys`
-- Audience: `api://default` (or whatever your server's audience is set to)
+- JWKS URL：`https://<your-okta-domain>/oauth2/default/v1/keys`
+- Audience：`api://default`（或你的服务器实际设置的 audience）
 
-Access tokens from custom authorization servers include `sub` by default. To also get the user's email in the access token, add a claim under **Security > API > Authorization Servers > default > Claims**: name `email`, include in **Access Token**, value `user.email`.
+自定义授权服务器的访问令牌默认包含 `sub`。想让访问令牌中也带上用户邮箱，请在 **Security > API > Authorization Servers > default > Claims** 下添加一条 claim：名称为 `email`，包含在 **Access Token** 中，值为 `user.email`。
 
-## 2. Configure LiteLLM
+## 2. 配置 LiteLLM
 
-Enable JWT auth in your proxy config:
+在代理配置中启用 JWT 认证：
 
 ```yaml
 model_list:
@@ -51,7 +51,7 @@ general_settings:
     user_id_upsert: true
 ```
 
-Set the environment variables. User upsert writes to the database, so `DATABASE_URL` is required:
+设置环境变量。用户 upsert 会写数据库，所以必须设置 `DATABASE_URL`：
 
 ```bash
 export JWT_PUBLIC_KEY_URL="https://<your-okta-domain>/oauth2/default/v1/keys"
@@ -62,7 +62,7 @@ export ANTHROPIC_API_KEY="sk-ant-..."
 export LITELLM_MASTER_KEY="sk-<paste-a-long-random-key>"
 ```
 
-Start the proxy:
+启动代理：
 
 ```bash
 litellm --config /path/to/config.yaml
@@ -70,13 +70,13 @@ litellm --config /path/to/config.yaml
 
 :::tip
 
-To restrict access to your corporate domain, add `user_allowed_email_domain: "yourcompany.com"` under `litellm_jwtauth`. See [JWT-based Auth](../proxy/token_auth) for all available claim mappings and access controls.
+想限制只有你的公司域名可以访问，请在 `litellm_jwtauth` 下添加 `user_allowed_email_domain: "yourcompany.com"`。所有可用的 claim 映射与访问控制见[基于 JWT 的认证](../proxy/token_auth)。
 
 :::
 
-## 3. Verify with a token
+## 3. 用令牌验证
 
-Get an access token for your own Okta user, for example by running the helper script from step 4 once, then call the proxy with it:
+先为你自己的 Okta 用户获取一枚访问令牌（例如把第 4 步的辅助脚本跑一遍），然后用它调用代理：
 
 ```bash
 export OKTA_TOKEN="<your-okta-access-token>"
@@ -91,11 +91,11 @@ curl -X POST http://0.0.0.0:4000/v1/messages \
   }'
 ```
 
-A successful response means the token validated against Okta's JWKS. Open the Admin UI under **Internal Users** and you will see a user created from your token's `sub` claim, with this request's spend already attributed to it.
+响应成功说明令牌已通过 Okta 的 JWKS 校验。打开管理界面（Admin UI）的 **Internal Users**，你会看到一个根据你令牌 `sub` 声明创建的用户，这次请求的花费已经归属到他名下。
 
-## 4. Configure Claude Code
+## 4. 配置 Claude Code
 
-Claude Code supports a dynamic credential via [`apiKeyHelper`](https://code.claude.com/docs/en/settings): a script it runs to get a fresh API key instead of using a static one. Save this as `~/.claude/okta-token.sh` (fill in your Okta domain and the Client ID from step 1):
+Claude Code 支持通过 [`apiKeyHelper`](https://code.claude.com/docs/en/settings) 使用动态凭据：一个由它运行来获取新鲜 API 密钥的脚本，而不是使用静态密钥。把下面的内容保存为 `~/.claude/okta-token.sh`（填入你的 Okta 域名和第 1 步的 Client ID）：
 
 ```bash
 #!/usr/bin/env bash
@@ -157,9 +157,9 @@ while true; do
 done
 ```
 
-The script prints only the access token to stdout, which is what `apiKeyHelper` requires; sign-in prompts go to stderr. Make it executable with `chmod +x ~/.claude/okta-token.sh`.
+脚本只把访问令牌打印到 stdout（这正是 `apiKeyHelper` 的要求），登录提示走 stderr。用 `chmod +x ~/.claude/okta-token.sh` 赋予可执行权限。
 
-Then point Claude Code at LiteLLM in `~/.claude/settings.json`:
+然后在 `~/.claude/settings.json` 中把 Claude Code 指向 LiteLLM：
 
 ```json
 {
@@ -171,20 +171,20 @@ Then point Claude Code at LiteLLM in `~/.claude/settings.json`:
 }
 ```
 
-`CLAUDE_CODE_API_KEY_HELPER_TTL_MS` controls how long Claude Code caches the helper's output; set it just under your Okta access token lifetime (Okta's default is 1 hour, so 55 minutes here). On first launch the developer completes one Okta sign-in in the browser, and every request after that carries their identity automatically.
+`CLAUDE_CODE_API_KEY_HELPER_TTL_MS` 控制 Claude Code 缓存脚本输出的时长；把它设得刚好低于 Okta 访问令牌的有效期（Okta 默认 1 小时，这里取 55 分钟）。首次启动时开发者在浏览器中完成一次 Okta 登录，之后的每个请求都自动带上他的身份。
 
-## 5. Roll out to your org
+## 5. 在组织中推广
 
-Nothing above requires per-user admin work, so rollout is just distributing two files through your device management tooling: the helper script and the Claude Code settings. To enforce the settings centrally instead of relying on each developer's `~/.claude/settings.json`, deploy them as [managed settings](https://code.claude.com/docs/en/settings) (`/Library/Application Support/ClaudeCode/managed-settings.json` on macOS, `/etc/claude-code/managed-settings.json` on Linux), which take precedence and cannot be overridden locally.
+以上步骤都不需要逐个用户做管理操作，因此推广只需通过设备管理工具分发两个文件：辅助脚本和 Claude Code 设置。想集中强制这些设置而不是依赖每个开发者的 `~/.claude/settings.json`，可以把它们部署为[托管设置](https://code.claude.com/docs/en/settings)（macOS 上是 `/Library/Application Support/ClaudeCode/managed-settings.json`，Linux 上是 `/etc/claude-code/managed-settings.json`），它们优先生效且无法在本地覆盖。
 
-## Optional: teams, budgets, and per-user keys
+## 可选：团队、预算与按用户密钥
 
-Two extensions are common once the basic flow works. To attribute spend to teams, add a `groups` claim to your Okta access tokens and map it with `team_ids_jwt_field: "groups"`; the group values must match LiteLLM team IDs, which you can sync from Okta via [SCIM](../tutorials/scim_litellm) or create manually. To give each developer their own budget, rate limits, and model access instead of shared team settings, use [JWT to Virtual Key Mapping](../proxy/jwt_key_mapping) with `unregistered_jwt_client_behavior: "auto_register"`, which provisions a virtual key per user on their first request.
+基础流程跑通之后，常见的扩展有两种。想把花费归属到团队，可以在 Okta 访问令牌中加入 `groups` claim，并用 `team_ids_jwt_field: "groups"` 做映射；组值必须与 LiteLLM 的团队 ID 一致，你可以通过 [SCIM](../tutorials/scim_litellm) 从 Okta 同步，也可以手动创建。想让每位开发者拥有自己的预算、速率限制和模型访问，而不是共享团队设置，可以使用 [JWT → 虚拟密钥映射](../proxy/jwt_key_mapping)并设置 `unregistered_jwt_client_behavior: "auto_register"`，它会在用户首次请求时为其预配一把虚拟密钥。
 
-## Related docs
+## 相关文档
 
-- [JWT-based Auth](../proxy/token_auth): all `litellm_jwtauth` options
-- [JWT to Virtual Key Mapping](../proxy/jwt_key_mapping): per-user keys, budgets, and model access
-- [Provisioning identities and issuing keys](../proxy/identity_provisioning): how JWT auth, SCIM, and key auto-registration fit together
-- [Claude Code Gateway (SSO sign-in)](./claude_code_gateway): developers sign in with `/login` through the proxy's SSO, with no helper script
-- [Claude Code Quickstart](./claude_responses_api): basic Claude Code with LiteLLM setup
+- [OIDC - 基于 JWT 的认证](../proxy/token_auth)：所有 `litellm_jwtauth` 选项
+- [JWT → 虚拟密钥映射](../proxy/jwt_key_mapping)：按用户密钥、预算与模型访问
+- [预配身份与签发密钥](../proxy/identity_provisioning)：JWT 认证、SCIM 与密钥自动注册如何配合
+- [Claude Code Gateway（SSO 登录）](./claude_code_gateway)：开发者经由代理的 SSO 用 `/login` 登录，无需辅助脚本
+- [Claude Code 快速上手](./claude_responses_api)：基础的 Claude Code + LiteLLM 配置

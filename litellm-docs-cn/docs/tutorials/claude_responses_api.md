@@ -2,38 +2,38 @@ import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Claude Code Quickstart
+# Claude Code 快速上手
 
-This tutorial shows how to call Claude models through LiteLLM proxy from Claude Code.
+本教程演示如何让 Claude Code 通过 LiteLLM 代理调用 Claude 模型。
 
 :::info 
 
-This tutorial is based on [Anthropic's official LiteLLM configuration documentation](https://code.claude.com/docs/en/llm-gateway#litellm-configuration). This integration allows you to use any LiteLLM supported model through Claude Code with centralized authentication, usage tracking, and cost controls.
+本教程基于 [Anthropic 官方的 LiteLLM 配置文档](https://code.claude.com/docs/en/llm-gateway#litellm-configuration)。通过这套集成，你可以在 Claude Code 中使用任何 LiteLLM 支持的模型，并获得统一的认证、用量统计与成本控制。
 
 :::
 
 <br />
 
-### Video Walkthrough
+### 视频演示
 
 <iframe width="840" height="500" src="https://www.loom.com/embed/3c17d683cdb74d36a3698763cc558f56" frameBorder="0" allowFullScreen></iframe>
 
-## Prerequisites
+## 前置要求
 
-- [Claude Code](https://docs.anthropic.com/en/docs/claude-code/overview) installed
-- API keys for your chosen providers
+- 已安装 [Claude Code](https://docs.anthropic.com/en/docs/claude-code/overview)
+- 所选提供商的 API 密钥
 
-## Installation
+## 安装
 
-First, install LiteLLM with proxy support:
+首先，安装带代理支持的 LiteLLM：
 
 ```bash
 uv tool install 'litellm[proxy]'
 ```
 
-### 1. Setup config.yaml
+### 1. 配置 config.yaml
 
-Create a secure configuration using environment variables:
+使用环境变量创建一份安全的配置：
 
 ```yaml
 model_list:
@@ -57,7 +57,7 @@ general_settings:
   master_key: os.environ/LITELLM_MASTER_KEY
 ```
 
-Set your environment variables:
+设置环境变量：
 
 ```bash
 export ANTHROPIC_API_KEY="your-anthropic-api-key"
@@ -65,10 +65,10 @@ export LITELLM_MASTER_KEY="sk-<paste-a-long-random-key>"  # Generate a secure ke
 ```
 
 :::tip
-Alternatively, you can store `ANTHROPIC_API_KEY` in a `.env` file in your proxy directory. LiteLLM will automatically load it when starting.
+你也可以把 `ANTHROPIC_API_KEY` 存放在代理目录下的 `.env` 文件里，LiteLLM 启动时会自动加载它。
 :::
 
-### 2. Start proxy
+### 2. 启动代理
 
 ```bash
 litellm --config /path/to/config.yaml
@@ -76,9 +76,9 @@ litellm --config /path/to/config.yaml
 # RUNNING on http://0.0.0.0:4000
 ```
 
-### 3. Verify Setup
+### 3. 验证安装
 
-Test that your proxy is working correctly:
+测试代理是否正常工作：
 
 ```bash
 curl -X POST http://0.0.0.0:4000/v1/messages \
@@ -91,41 +91,41 @@ curl -X POST http://0.0.0.0:4000/v1/messages \
 }'
 ```
 
-### 4. Configure Claude Code
+### 4. 配置 Claude Code
 
-#### Static API key
+#### 静态 API 密钥
 
-Set a fixed LiteLLM key as `ANTHROPIC_AUTH_TOKEN`:
+把一个固定的 LiteLLM 密钥设为 `ANTHROPIC_AUTH_TOKEN`：
 
 ```bash
 export ANTHROPIC_AUTH_TOKEN="$LITELLM_KEY"
 ```
 
 :::tip
-`$LITELLM_KEY` can be your proxy **master key** or a **virtual key**. A master key gives Claude Code access to all proxy models. A virtual key is limited to the models that key has access to.
+`$LITELLM_KEY` 可以是代理的**主密钥**（master key），也可以是**虚拟密钥**（virtual key）。主密钥让 Claude Code 能访问代理上的所有模型；虚拟密钥则只能访问该密钥有权访问的模型。
 :::
 
-#### Method 1: Unified Endpoint (Recommended)
+#### 方法 1：统一端点（推荐）
 
-Configure Claude Code to use LiteLLM's unified endpoint:
+把 Claude Code 配置为使用 LiteLLM 的统一端点：
 
 ```bash
 export ANTHROPIC_BASE_URL="http://0.0.0.0:4000"
 ```
 
-#### Method 2: Provider-specific Pass-through Endpoint
+#### 方法 2：提供商专属透传端点
 
-Alternatively, use the Anthropic pass-through endpoint:
+也可以改用 Anthropic 透传（passthrough）端点：
 
 ```bash
 export ANTHROPIC_BASE_URL="http://0.0.0.0:4000/anthropic"
 ```
 
-#### Dynamic API key with helper
+#### 用辅助脚本动态获取 API 密钥
 
-For rotating keys or per-user authentication, Claude Code can run a script to fetch a key (for example, a JWT) instead of a static `ANTHROPIC_AUTH_TOKEN`.
+如果需要轮换密钥或按用户认证，Claude Code 可以改为运行一个脚本来获取密钥（例如 JWT），而不是使用静态的 `ANTHROPIC_AUTH_TOKEN`。
 
-1. Create an API key helper script:
+1. 创建一个 API 密钥辅助脚本：
 
 ```bash
 #!/bin/bash
@@ -138,7 +138,7 @@ jwt encode \
   '{"user":"'${USER}'","team":"engineering"}'
 ```
 
-2. Configure Claude Code settings to use the helper:
+2. 配置 Claude Code 设置以使用该辅助脚本：
 
 ```json
 {
@@ -146,18 +146,18 @@ jwt encode \
 }
 ```
 
-3. Set token refresh interval:
+3. 设置令牌刷新间隔：
 
 ```bash
 # Refresh every hour (3600000 ms)
 export CLAUDE_CODE_API_KEY_HELPER_TTL_MS=3600000
 ```
 
-This value will be sent as `Authorization` and `X-Api-Key` headers. The `apiKeyHelper` has lower precedence than `ANTHROPIC_AUTH_TOKEN` or `ANTHROPIC_API_KEY`.
+这个值会作为 `Authorization` 和 `X-Api-Key` 请求头发送。`apiKeyHelper` 的优先级低于 `ANTHROPIC_AUTH_TOKEN` 或 `ANTHROPIC_API_KEY`。
 
-### 5. Use Claude Code
+### 5. 使用 Claude Code
 
-Start Claude Code with the model you want to use:
+以想用的模型启动 Claude Code：
 
 ```bash
 # Specify model at startup (Opus 4.7 — newest Claude Code model)
@@ -172,7 +172,7 @@ claude
 /model claude-opus-4-7
 ```
 
-Alternatively, set default models with environment variables:
+也可以用环境变量设置默认模型：
 
 ```bash
 export ANTHROPIC_DEFAULT_OPUS_MODEL=claude-opus-4-7
@@ -181,9 +181,9 @@ export ANTHROPIC_DEFAULT_HAIKU_MODEL=claude-haiku-4-5-20251001
 claude
 ```
 
-### Using 1M Context Window
+### 使用 1M 上下文窗口
 
-Claude Code supports extended context (1 million tokens) using the `[1m]` suffix:
+Claude Code 支持通过 `[1m]` 后缀使用扩展上下文（100 万 token）：
 
 ```bash
 # Use Opus 4.7 with 1M context (requires quotes in shell)
@@ -194,52 +194,52 @@ claude --model 'claude-opus-4-7[1m]'
 ```
 
 :::warning
-**Important:** When using `--model` with `[1m]` in the shell, you must use quotes to prevent the shell from interpreting the brackets.
+**重要**：在 shell 中把 `--model` 与 `[1m]` 一起使用时，必须加引号，以免 shell 把方括号当作模式解释。
 :::
 
-**How it works:**
-- Claude Code strips the `[1m]` suffix before sending to LiteLLM
-- Claude Code automatically adds the header `anthropic-beta: context-1m-2025-08-07`
-- Your LiteLLM config should **NOT** include `[1m]` in model names
+**工作原理：**
+- Claude Code 在发送给 LiteLLM 之前会先剥掉 `[1m]` 后缀
+- Claude Code 会自动添加 `anthropic-beta: context-1m-2025-08-07` 请求头
+- LiteLLM 配置中的模型名**不要**包含 `[1m]`
 
-**Verify 1M context is active:**
+**验证 1M 上下文已生效：**
 ```bash
 /context
 # Should show: 21k/1000k tokens (2%)
 ```
 
-Example conversation:
+示例对话：
 
-## Troubleshooting
+## 故障排查
 
-Common issues and solutions:
+常见问题与解决方法：
 
-**Claude Code not connecting:**
-- Verify your proxy is running: `curl http://0.0.0.0:4000/health`
-- Check that `ANTHROPIC_BASE_URL` is set correctly
-- Ensure your `ANTHROPIC_AUTH_TOKEN` matches your LiteLLM master key
+**Claude Code 连不上：**
+- 确认代理正在运行：`curl http://0.0.0.0:4000/health`
+- 检查 `ANTHROPIC_BASE_URL` 是否设置正确
+- 确认 `ANTHROPIC_AUTH_TOKEN` 与你的 LiteLLM 主密钥一致
 
-**Authentication errors:**
-- Verify your environment variables are set: `echo $LITELLM_MASTER_KEY`
-- Check that your API keys are valid and have sufficient credits
-- Ensure the `ANTHROPIC_AUTH_TOKEN` matches your LiteLLM master key
+**认证错误：**
+- 确认环境变量已设置：`echo $LITELLM_MASTER_KEY`
+- 检查 API 密钥是否有效、额度是否充足
+- 确认 `ANTHROPIC_AUTH_TOKEN` 与你的 LiteLLM 主密钥一致
 
-**Model not found:**
-- Ensure the model name in Claude Code matches exactly with your `config.yaml`
-- Use `--model` flag or environment variables to specify the model
-- Check LiteLLM logs for detailed error messages
+**找不到模型：**
+- 确保 Claude Code 里的模型名与 `config.yaml` 中的完全一致
+- 用 `--model` 参数或环境变量指定模型
+- 查看 LiteLLM 日志获取详细报错信息
 
-**MCP tools filling the context window:**
-- Claude Code turns its tool search off when `ANTHROPIC_BASE_URL` is not a first-party Anthropic host, so `/context` shows every MCP tool schema inlined instead of `loaded on-demand`
-- Set the `ENABLE_TOOL_SEARCH=true` environment variable, ideally in the `env` block of `.claude/settings.json`; see [Keep MCP tools out of the context window](./claude_mcp.md#keep-mcp-tools-out-of-the-context-window-tool-search)
+**MCP 工具塞满上下文窗口：**
+- 当 `ANTHROPIC_BASE_URL` 不是 Anthropic 第一方主机时，Claude Code 会关闭自己的工具搜索，于是 `/context` 显示的是全部内联进来的 MCP 工具 schema，而不是 `loaded on-demand`
+- 设置 `ENABLE_TOOL_SEARCH=true` 环境变量，最好放在 `.claude/settings.json` 的 `env` 块里；参见[让 MCP 工具不占用上下文窗口](./claude_mcp.md#keep-mcp-tools-out-of-the-context-window-tool-search)
 
-## Using Bedrock/Vertex AI/Azure Foundry Models
+## 使用 Bedrock/Vertex AI/Azure Foundry 模型
 
-Expand your configuration to support multiple providers and models:
+扩展你的配置，支持多个提供商和模型：
 
-:::tip[Check live compatibility before you wire up a provider]
+:::tip[接入提供商之前，先查看实时兼容性]
 
-Compatibility between Claude Code features and each provider (Anthropic, Bedrock, Vertex AI, Azure) changes as Claude Code and LiteLLM ship updates. The [Claude Code × LiteLLM compatibility matrix](https://docs.litellm.ai/docs/claude_code_compatibility) is regenerated daily against the latest stable LiteLLM proxy across Haiku 4.5, Sonnet 4.6, and Opus 4.7. Check it first to see which `(feature, provider)` cells are currently green.
+Claude Code 各功能与每个提供商（Anthropic、Bedrock、Vertex AI、Azure）之间的兼容性，会随 Claude Code 和 LiteLLM 的版本更新而变化。[Claude Code × LiteLLM 兼容性矩阵](https://docs.litellm.ai/docs/claude_code_compatibility)每天针对最新的稳定版 LiteLLM 代理重新生成，覆盖 Haiku 4.5、Sonnet 4.6 与 Opus 4.7。接入之前请先查看哪些 `(feature, provider)` 单元格目前是绿色。
 
 :::
 
@@ -300,7 +300,7 @@ general_settings:
   master_key: os.environ/LITELLM_MASTER_KEY
 ```
 
-Switch between models without code changes:
+无需改动代码即可切换模型：
 
 ```bash
 # Use Anthropic API directly (newest Claude Code model)
@@ -319,35 +319,35 @@ claude --model claude-opus-vertex
 </TabItem>
 </Tabs>
 
-### Bedrock-specific setup for Claude Code
+### Claude Code 的 Bedrock 专属设置
 
-Two extra steps make Claude Code work cleanly against Bedrock through LiteLLM today. Please do both before launching `claude` against a Bedrock-backed model.
+当前要让 Claude Code 通过 LiteLLM 顺畅地使用 Bedrock，还需要两步额外设置。请在针对 Bedrock 后端模型启动 `claude` 之前，把两步都做完。
 
-:::note[Temporary workaround]
+:::note[临时变通方案]
 
-The Invoke preference and the beta-header flag below are temporary. LiteLLM already re-implements many Anthropic-API features on top of Bedrock inside the gateway, and we're steadily extending that coverage on the Converse path. Soon, these workarounds will no longer be necessary.
+下面这对 Invoke 偏好和 beta 请求头开关都是临时措施。LiteLLM 已经在网关内基于 Bedrock 重新实现了许多 Anthropic API 功能，并且正在稳步扩展 Converse 路径上的覆盖范围。用不了多久，这些变通方法就不再需要了。
 
 :::
 
-#### 1. Prefer Bedrock Invoke
+#### 1. 优先使用 Bedrock Invoke
 
-In the config above, Bedrock models use the `bedrock/invoke/<model-id>` prefix, currently the smoother path for Claude Code traffic. If you'd like to try Converse, swap the prefix from `bedrock/invoke/` to `bedrock/converse/` and check the matrix for the feature you need.
+在上面的配置中，Bedrock 模型使用了 `bedrock/invoke/<model-id>` 前缀，这是当前对 Claude Code 流量更顺畅的路径。如果你想尝试 Converse，把前缀从 `bedrock/invoke/` 换成 `bedrock/converse/`，并在兼容性矩阵中查看你需要的功能。
 
-#### 2. Disable Claude Code's experimental beta headers for Bedrock
+#### 2. 关闭 Claude Code 针对 Bedrock 的实验性 beta 请求头
 
-Claude Code attaches Anthropic experimental beta headers (e.g. `anthropic-beta: prompt-caching-scope-2026-01-05,advanced-tool-use-2025-11-20`) on every request. These work great against Anthropic's first-party API, but Bedrock doesn't currently accept all of them and might return a `400 invalid beta flag` error. Set the **`CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS`** environment variable to `1` to strip those headers.
+Claude Code 会在每个请求上附加 Anthropic 的实验性 beta 请求头（例如 `anthropic-beta: prompt-caching-scope-2026-01-05,advanced-tool-use-2025-11-20`）。这些请求头对 Anthropic 第一方 API 效果很好，但 Bedrock 目前并不接受其中全部，可能返回 `400 invalid beta flag` 错误。把 **`CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS`** 环境变量设为 `1`，即可剥掉这些请求头。
 
-The recommended place to set it is your **global Claude Code user settings file** at:
+推荐把它设置在你的 **Claude Code 全局用户设置文件**里，路径为：
 
 ```
 ~/.claude/settings.json
 ```
 
-(That's `/Users/<you>/.claude/settings.json` on macOS / Linux, or `C:\Users\<you>\.claude\settings.json` on Windows. All Claude Code clients, incl. CLI, VS Code extension, JetBrains plugin, etc., read from this file.)
+（macOS / Linux 上是 `/Users/<you>/.claude/settings.json`，Windows 上是 `C:\Users\<you>\.claude\settings.json`。所有 Claude Code 客户端——包括 CLI、VS Code 扩展、JetBrains 插件等——都会读取这个文件。）
 
-**How to edit it:**
+**编辑方法：**
 
-1. Open `~/.claude/settings.json` in your editor of choice. If it doesn't exist yet, create it.
+1. 用你顺手的编辑器打开 `~/.claude/settings.json`。如果它还不存在，就新建一个。
 
    ```bash
    # macOS / Linux - open with your default editor
@@ -357,7 +357,7 @@ The recommended place to set it is your **global Claude Code user settings file*
    code ~/.claude/settings.json
    ```
 
-2. Add (or merge into the existing) `env` block:
+2. 添加（或合并进已有的）`env` 块：
 
    ```json title="~/.claude/settings.json"
    {
@@ -367,13 +367,13 @@ The recommended place to set it is your **global Claude Code user settings file*
    }
    ```
 
-3. **Fully quit and reopen Claude Code** so the new setting is picked up. For IDE plugins (VS Code, JetBrains), restart your IDE.
+3. **彻底退出并重新打开 Claude Code**，让新设置生效。对 IDE 插件（VS Code、JetBrains），请重启你的 IDE。
 
-:::tip[Alternative: project-scoped or shell-scoped]
+:::tip[替代方案：项目级或 shell 级]
 
-If you only want to disable beta headers for a single project, put the same `env` block in `.claude/settings.json` (committed) or `.claude/settings.local.json` (gitignored, personal) at the project root.
+如果你只想在单个项目中禁用 beta 请求头，把同样的 `env` 块放进项目根目录的 `.claude/settings.json`（纳入版本控制）或 `.claude/settings.local.json`（被 gitignore，属个人配置）。
 
-Shell-level exports also work for the CLI (`export CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1` before launching `claude`), but **not** IDE plugins.
+shell 层面的 export 对 CLI 也有效（启动 `claude` 前执行 `export CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1`），但对 **IDE 插件无效**。
 
 :::
 

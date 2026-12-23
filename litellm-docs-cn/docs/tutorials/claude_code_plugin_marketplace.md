@@ -2,65 +2,65 @@ import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Claude Code Plugin Marketplace (Managed Skills)
+# Claude Code 插件市场（受管技能）
 
-LiteLLM AI Gateway acts as a central registry for Claude Code plugins. Admins can govern which plugins are available across the organization, and engineers can discover and install approved plugins from a single source.
+LiteLLM AI 网关充当 Claude Code 插件的中央注册中心。管理员可以管控整个组织内可用的插件，工程师则可以从单一来源发现并安装经过批准的插件。
 
-## Prerequisites
+## 前置要求
 
-- LiteLLM Proxy running with database connected
-- Admin access to LiteLLM UI
-- Plugins hosted on GitHub, GitLab, any git-accessible URL, or as a zip archive on an HTTPS host
+- LiteLLM 代理已在运行并连接数据库
+- 拥有 LiteLLM UI 的管理员权限
+- 插件托管在 GitHub、GitLab、任何可通过 git 访问的 URL 上，或以 zip 压缩包形式放在 HTTPS 主机上
 
-## Admin Guide: Managing the Marketplace
+## 管理员指南：管理市场
 
-### Step 1: Navigate to Skills
+### 第 1 步：进入 Skills
 
-In the LiteLLM Admin UI, click on **Skills** in the left navigation menu. Only proxy admins can add, edit, enable, disable, or delete plugins.
+在 LiteLLM 管理界面（Admin UI）中，点击左侧导航菜单里的 **Skills**。只有代理管理员可以添加、编辑、启用、停用或删除插件。
 
 <Image img={require('../../img/claude_code_marketplace/step1_navigate_plugins.jpeg')} style={{ width: '800px', height: 'auto' }} />
 
-### Step 2: View the Plugins List
+### 第 2 步：查看插件列表
 
-You'll see the list of all registered plugins. From here you can add, enable, disable, or delete plugins.
+你会看到所有已注册插件的列表。在这里可以添加、启用、停用或删除插件。
 
 <Image img={require('../../img/claude_code_marketplace/step3_plugins_list.jpeg')} style={{ width: '800px', height: 'auto' }} />
 
-### Step 3: Add a New Plugin
+### 第 3 步：添加新插件
 
-Click **+ Add Skill** to register a plugin in your marketplace.
+点击 **+ Add Skill**，把一个插件注册进你的市场。
 
 <Image img={require('../../img/claude_code_marketplace/step4_add_plugin.jpeg')} style={{ width: '800px', height: 'auto' }} />
 
-### Step 4: Fill in Plugin Details
+### 第 4 步：填写插件详情
 
-Paste the source URL first. It can be a GitHub URL, a git clone URL over HTTPS or SSH, a `tree/<branch>/<path>` link to a subdirectory, or an HTTPS link to a zip file. LiteLLM detects the source type and suggests a name. Then fill in the name (kebab-case, e.g. `my-plugin`) and any optional fields: domain, namespace, description, category, keywords, version, and author.
+先粘贴来源 URL。它可以是 GitHub URL、通过 HTTPS 或 SSH 的 git clone URL、指向子目录的 `tree/<branch>/<path>` 链接，或指向 zip 文件的 HTTPS 链接。LiteLLM 会识别来源类型并给出名称建议。然后填写名称（kebab-case，例如 `my-plugin`）以及各可选项：domain、namespace、description、category、keywords、version 和 author。
 
 <Image img={require('../../img/claude_code_marketplace/step5_plugin_form.jpeg')} style={{ width: '800px', height: 'auto' }} />
 
-### Step 5: Submit the Plugin
+### 第 5 步：提交插件
 
-After filling in the details, click **Add Skill** to register it.
+填完详情后，点击 **Add Skill** 完成注册。
 
 <Image img={require('../../img/claude_code_marketplace/step9_submit.jpeg')} style={{ width: '800px', height: 'auto' }} />
 
-### Step 6: Enable/Disable Plugins
+### 第 6 步：启用/停用插件
 
-New plugins are enabled as soon as they are added. Toggle plugins on or off to control what appears in the public marketplace. Enabled plugins are visible to everyone. A disabled plugin is only visible to keys or teams granted it through **Allowed Skills** (`object_permission.skills`), as described in [Private skills](../skills_gateway.md#私有技能).
+新插件一经添加即处于启用状态。通过开关控制哪些插件出现在公开市场中。启用的插件对所有人可见。被停用的插件只对通过 **Allowed Skills**（`object_permission.skills`）获得授权的密钥或团队可见，详见[私有技能](../skills_gateway.md#私有技能)。
 
 <Image img={require('../../img/claude_code_marketplace/step11_enable_plugin.jpeg')} style={{ width: '800px', height: 'auto' }} />
 
-## Engineer Guide: Installing Plugins
+## 工程师指南：安装插件
 
-### Step 1: Add the LiteLLM Marketplace
+### 第 1 步：添加 LiteLLM 市场
 
-Add your company's LiteLLM marketplace to Claude Code:
+把你们公司的 LiteLLM 市场添加到 Claude Code：
 
 ```bash
 claude plugin marketplace add http://your-litellm-proxy:4000/claude-code/marketplace.json
 ```
 
-If you were granted private plugins, add your key so they appear too:
+如果你被授予了私有插件，请附上你的密钥，让它们也出现在列表里：
 
 ```bash
 claude plugin marketplace add "http://your-litellm-proxy:4000/claude-code/marketplace.json?key=sk-..."
@@ -68,17 +68,17 @@ claude plugin marketplace add "http://your-litellm-proxy:4000/claude-code/market
 
 <Image img={require('../../img/claude_code_marketplace/step12_cli_marketplace.jpeg')} style={{ width: '800px', height: 'auto' }} />
 
-### Step 2: Browse Available Plugins
+### 第 2 步：浏览可用插件
 
-Run `/plugin` inside Claude Code to browse plugins from the `litellm` marketplace, or list them from the proxy:
+在 Claude Code 中运行 `/plugin` 浏览 `litellm` 市场中的插件，或直接从代理列出：
 
 ```bash
 curl http://your-litellm-proxy:4000/claude-code/marketplace.json
 ```
 
-### Step 3: Install a Plugin
+### 第 3 步：安装插件
 
-Install any plugin from the marketplace:
+从市场安装任意插件：
 
 ```bash
 claude plugin install my-plugin@litellm
@@ -86,25 +86,26 @@ claude plugin install my-plugin@litellm
 
 <Image img={require('../../img/claude_code_marketplace/step15_cli_paste.jpeg')} style={{ width: '800px', height: 'auto' }} />
 
-### Step 4: Verify Installation
+### 第 4 步：确认安装
 
-The plugin is now installed and ready to use:
+插件此时已安装完毕、可以使用了：
 
 <Image img={require('../../img/claude_code_marketplace/step16_cli_complete.jpeg')} style={{ width: '800px', height: 'auto' }} />
 
-## API Reference
+## API 参考
 
-### Public Endpoint (No Auth Required)
+### 公开端点（无需认证）
 
 #### GET `/claude-code/marketplace.json`
 
-Returns the marketplace catalog for Claude Code discovery. Without a key it lists enabled plugins. With `?key=sk-...` it also lists the disabled plugins granted to that key or its team.
+返回供 Claude Code 发现用的市场目录。不带密钥时只列出启用的插件；带上 `?key=sk-...` 时还会列出授予该密钥或其团队的已停用插件。
 
 ```bash
 curl http://localhost:4000/claude-code/marketplace.json
 ```
 
-**Response:**
+**响应**：
+
 ```json
 {
   "name": "litellm",
@@ -128,13 +129,13 @@ curl http://localhost:4000/claude-code/marketplace.json
 }
 ```
 
-### Management Endpoints (Auth Required)
+### 管理端点（需要认证）
 
-Every write endpoint below requires a proxy admin key and rejects any other key with a `401` or `403`. The read endpoints accept any key and only return plugins visible to it.
+下述每个写端点都要求代理管理员密钥，其他任何密钥都会被拒绝并收到 `401` 或 `403`。读端点接受任何密钥，只返回该密钥可见的插件。
 
 #### POST `/claude-code/plugins`
 
-Register a new plugin. This only creates; a name that already exists returns `409`.
+注册一个新插件。该操作只创建；名称已存在时返回 `409`。
 
 ```bash
 curl -X POST http://localhost:4000/claude-code/plugins \
@@ -152,7 +153,7 @@ curl -X POST http://localhost:4000/claude-code/plugins \
 
 #### GET `/claude-code/plugins`
 
-List the plugins visible to the caller: everything for a proxy admin, otherwise enabled plugins plus the ones granted to the key. Add `?enabled_only=true` to return only enabled plugins.
+列出调用者可见的插件：代理管理员能看到全部，其他密钥则看到启用的插件加上授予该密钥的那些。加 `?enabled_only=true` 可只返回启用的插件。
 
 ```bash
 curl http://localhost:4000/claude-code/plugins \
@@ -161,7 +162,7 @@ curl http://localhost:4000/claude-code/plugins \
 
 #### GET `/claude-code/plugins/{name}`
 
-Get one plugin. Returns `403` for a disabled plugin that is not granted to the caller.
+获取单个插件。对未授予调用者的已停用插件返回 `403`。
 
 ```bash
 curl http://localhost:4000/claude-code/plugins/my-plugin \
@@ -170,7 +171,7 @@ curl http://localhost:4000/claude-code/plugins/my-plugin \
 
 #### PUT `/claude-code/plugins/{name}`
 
-Replace an existing plugin. The name comes from the path and cannot change. This is a full replace, so omitted fields reset to their defaults and `version` is cleared if omitted.
+替换一个已有插件。名称来自路径，不可更改。这是整体替换，省略的字段会重置为默认值，`version` 省略时会被清空。
 
 ```bash
 curl -X PUT http://localhost:4000/claude-code/plugins/my-plugin \
@@ -187,7 +188,7 @@ curl -X PUT http://localhost:4000/claude-code/plugins/my-plugin \
 
 #### POST `/claude-code/plugins/{name}/enable`
 
-Enable a plugin.
+启用一个插件。
 
 ```bash
 curl -X POST http://localhost:4000/claude-code/plugins/my-plugin/enable \
@@ -196,7 +197,7 @@ curl -X POST http://localhost:4000/claude-code/plugins/my-plugin/enable \
 
 #### POST `/claude-code/plugins/{name}/disable`
 
-Disable a plugin.
+停用一个插件。
 
 ```bash
 curl -X POST http://localhost:4000/claude-code/plugins/my-plugin/disable \
@@ -205,14 +206,14 @@ curl -X POST http://localhost:4000/claude-code/plugins/my-plugin/disable \
 
 #### DELETE `/claude-code/plugins/{name}`
 
-Delete a plugin.
+删除一个插件。
 
 ```bash
 curl -X DELETE http://localhost:4000/claude-code/plugins/my-plugin \
   -H "Authorization: Bearer sk-..."
 ```
 
-## Plugin Source Formats
+## 插件来源格式
 
 <Tabs>
 <TabItem value="github" label="GitHub">
@@ -240,7 +241,7 @@ curl -X DELETE http://localhost:4000/claude-code/plugins/my-plugin \
 }
 ```
 
-Use this format for GitLab, Bitbucket, or self-hosted git repositories.
+GitLab、Bitbucket 或自托管 git 仓库使用这种格式。
 
 </TabItem>
 <TabItem value="git-subdir" label="Git Subdir">
@@ -256,7 +257,7 @@ Use this format for GitLab, Bitbucket, or self-hosted git repositories.
 }
 ```
 
-Use this format when your plugin lives in a subdirectory of a git repository. The `path` field must be a relative path of slash-separated segments (alphanumeric, dots, hyphens, underscores only).
+插件位于 git 仓库的子目录时使用这种格式。`path` 字段必须是以斜杠分隔的相对路径（只允许字母数字、点、连字符和下划线）。
 
 </TabItem>
 <TabItem value="archive" label="Zip Archive">
@@ -272,16 +273,16 @@ Use this format when your plugin lives in a subdirectory of a git repository. Th
 }
 ```
 
-Use this format for a plugin packaged as a zip file on any HTTPS host, such as S3. The `url` must use HTTPS, and `sha256`, when set, must be a 64-character hex digest of the archive.
+插件以 zip 文件形式打包并放在任意 HTTPS 主机（例如 S3）上时使用这种格式。`url` 必须使用 HTTPS；`sha256` 一旦设置，必须是该压缩包的 64 字符十六进制摘要。
 
 </TabItem>
 </Tabs>
 
-## Example: Setting Up an Internal Plugin Marketplace
+## 示例：搭建内部插件市场
 
-### 1. Create Internal Plugins
+### 1. 创建内部插件
 
-Structure your plugin repository:
+按如下结构组织你的插件仓库：
 
 ```
 my-company-plugin/
@@ -292,7 +293,7 @@ my-company-plugin/
 └── README.md
 ```
 
-### 2. Register Plugins via API
+### 2. 通过 API 注册插件
 
 ```bash
 # Register your internal tools plugin
@@ -310,9 +311,9 @@ curl -X POST http://localhost:4000/claude-code/plugins \
   }'
 ```
 
-### 3. Use in Claude Code
+### 3. 在 Claude Code 中使用
 
-Send engineers the marketplace URL:
+把市场 URL 发给工程师们：
 
 ```bash
 # One-time setup for each engineer
@@ -322,17 +323,17 @@ claude plugin marketplace add http://litellm.internal.company.com/claude-code/ma
 claude plugin install internal-tools@litellm
 ```
 
-## Troubleshooting
+## 故障排查
 
-**Plugin not appearing in marketplace:**
-- Verify the plugin is **enabled** in the admin UI, or that it is granted to your key and you added the marketplace with `?key=`
-- Run `claude plugin marketplace update litellm` to refresh the local copy of the catalog
+**插件没有出现在市场中**：
+- 确认插件在管理界面中处于**启用**状态，或者它已授予你的密钥，并且你添加市场时带了 `?key=`
+- 运行 `claude plugin marketplace update litellm` 刷新目录的本地副本
 
-**Installation fails:**
-- Ensure the git repository is accessible from the engineer's machine
-- For private repos, engineers need appropriate git credentials configured
-- For `git-subdir` sources, check that `path` matches the skill's directory in the repository; Claude Code reports `Subdirectory '<path>' not found` otherwise
+**安装失败**：
+- 确认工程师的机器能访问该 git 仓库
+- 私有仓库需要工程师配置好相应的 git 凭据
+- 对 `git-subdir` 来源，检查 `path` 是否与仓库中该技能的目录一致；否则 Claude Code 会报 `Subdirectory '<path>' not found`
 
-**Database errors:**
-- Verify LiteLLM proxy is connected to the database
-- Check proxy logs for detailed error messages
+**数据库错误**：
+- 确认 LiteLLM 代理已连接数据库
+- 查看代理日志获取详细错误信息

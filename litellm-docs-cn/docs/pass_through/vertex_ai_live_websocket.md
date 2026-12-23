@@ -1,21 +1,22 @@
-# Vertex AI Live API WebSocket Passthrough
+# Vertex AI Live API WebSocket 透传
 
-LiteLLM now supports WebSocket passthrough for the Vertex AI Live API, enabling real-time bidirectional communication with Gemini models.
+LiteLLM 现已支持 Vertex AI Live API 的 WebSocket 透传，可与 Gemini 模型进行实时双向通信。
 
-## Overview
+## 概览
 
-The Vertex AI Live API WebSocket passthrough allows you to:
-- Connect to Vertex AI Live API through LiteLLM proxy
-- Use existing Vertex AI authentication methods
-- Pass through all WebSocket messages bidirectionally
-- Support text, audio, video, and multimodal interactions
-- Track costs automatically for all usage types
+Vertex AI Live API WebSocket 透传让你可以：
 
-## Configuration
+- 经由 LiteLLM 代理连接 Vertex AI Live API
+- 使用既有的 Vertex AI 认证方式
+- 双向透传所有 WebSocket 消息
+- 支持文本、音频、视频与多模态交互
+- 自动追踪所有用量类型的成本
 
-### Environment Variables
+## 配置
 
-Set the following environment variables for Vertex AI authentication:
+### 环境变量
+
+为 Vertex AI 认证设置以下环境变量：
 
 ```bash
 # Required
@@ -27,9 +28,9 @@ DEFAULT_GOOGLE_APPLICATION_CREDENTIALS=/path/to/service-account.json
 # OR run: gcloud auth application-default login
 ```
 
-### Configuration File
+### 配置文件
 
-Alternatively, configure in your `config.yaml`:
+也可以在 `config.yaml` 中配置：
 
 ```yaml
 default_vertex_config:
@@ -38,21 +39,21 @@ default_vertex_config:
   vertex_credentials: "os.environ/GOOGLE_APPLICATION_CREDENTIALS"
 ```
 
-`default_vertex_config` is a top-level key, not a child of `litellm_settings`.
+`default_vertex_config` 是一个顶层键，不是 `litellm_settings` 的子项。
 
-## Usage
+## 用法
 
-### WebSocket Endpoint
+### WebSocket 端点
 
 - `ws://your-proxy-host/vertex_ai/live`
 
-### Query Parameters
+### 查询参数
 
-- `vertex_project` (optional): Google Cloud project ID (can be set in config)
-- `vertex_location` (optional): Vertex AI location (can be set in config, default: us-central1)
-- `model` (optional): model name, used to determine the Vertex region for global models
+- `vertex_project`（可选）：Google Cloud 项目 ID（可在 config 中设置）
+- `vertex_location`（可选）：Vertex AI 区域（可在 config 中设置，默认：us-central1）
+- `model`（可选）：模型名称，用于确定全局模型对应的 Vertex 区域
 
-### Example Connection
+### 连接示例
 
 ```javascript
 // If vertex_project and vertex_location are set in config, you can connect without query params
@@ -62,42 +63,45 @@ const ws = new WebSocket('ws://localhost:4000/vertex_ai/live');
 const ws = new WebSocket('ws://localhost:4000/vertex_ai/live?vertex_project=your-project-id&vertex_location=us-central1');
 ```
 
-## Cost Tracking
+## 成本追踪
 
-The WebSocket passthrough automatically tracks costs for all usage types based on the [Vertex AI pricing](https://cloud.google.com/vertex-ai/generative-ai/pricing#model-optimizer-pricing):
+WebSocket 透传会按照 [Vertex AI 定价](https://cloud.google.com/vertex-ai/generative-ai/pricing#model-optimizer-pricing)自动追踪所有用量类型的成本：
 
-### Supported Cost Tracking
+### 支持的成本追踪
 
-- **Text**: Character-based or token-based pricing depending on model
-- **Audio**: Per-second pricing for audio input/output
-- **Video**: Per-second pricing for video input
-- **Images**: Per-image pricing for image input
+- **文本**：按模型不同采用按字符或按 Token 计价
+- **音频**：音频输入/输出按秒计价
+- **视频**：视频输入按秒计价
+- **图像**：图像输入按张计价
 
-### Cost Calculation
+### 成本计算
 
-Costs are calculated using the same methods as other Vertex AI models in LiteLLM:
-- Uses `cost_per_character` for Gemini models
-- Uses `cost_per_token` for partner models (Claude, Llama, etc.)
-- Includes audio, video, and image costs when applicable
+成本的计算方式与 LiteLLM 中其他 Vertex AI 模型一致：
 
-### Cost Logging
+- Gemini 模型使用 `cost_per_character`
+- 合作伙伴模型（Claude、Llama 等）使用 `cost_per_token`
+- 适用时包含音频、视频与图像成本
 
-Costs are automatically logged to:
-- LiteLLM proxy logs
-- Database (if configured)
-- Spend tracking system
-- Admin dashboard
+### 成本日志
 
-Example log output:
+成本会自动记录到：
+
+- LiteLLM 代理日志
+- 数据库（如已配置）
+- 花费追踪系统
+- 管理仪表板
+
+日志输出示例：
+
 ```
 Vertex AI Live WebSocket session cost: $0.001234 (input: $0.000800, output: $0.000434) tokens: 150, characters: 1200, duration: 45.2s
 ```
 
-## API Reference
+## API 参考
 
-### Setup Message
+### Setup 消息
 
-Send this message first to initialize the session:
+先发送这条消息来初始化会话：
 
 ```json
 {
@@ -110,7 +114,7 @@ Send this message first to initialize the session:
 }
 ```
 
-### Text Input
+### 文本输入
 
 ```json
 {
@@ -126,7 +130,7 @@ Send this message first to initialize the session:
 }
 ```
 
-### Audio Input
+### 音频输入
 
 ```json
 {
@@ -141,29 +145,29 @@ Send this message first to initialize the session:
 }
 ```
 
-## Supported Features
+## 支持的功能
 
-### Response Modalities
+### 响应模态
 
-- **TEXT**: Text responses
-- **AUDIO**: Audio responses with voice synthesis
+- **TEXT**：文本响应
+- **AUDIO**：带语音合成的音频响应
 
-### Tools
+### 工具
 
-- **Function Calling**: Define and use custom functions
-- **Code Execution**: Execute Python code
-- **Google Search**: Search the web
-- **Voice Activity Detection**: Detect when user is speaking
+- **函数调用**：定义并使用自定义函数
+- **代码执行**：执行 Python 代码
+- **Google 搜索**：搜索网页
+- **语音活动检测**：检测用户何时在说话
 
-### Advanced Features
+### 高级功能
 
-- **Audio Transcription**: Transcribe input and output audio
-- **Proactive Audio**: Model responds only when relevant
-- **Affective Dialog**: Understand emotional expressions
+- **音频转写**：转写输入与输出音频
+- **主动音频**：模型只在与用户相关时响应
+- **情感对话**：理解情绪表达
 
-## Examples
+## 示例
 
-### Python Client
+### Python 客户端
 
 ```python
 import asyncio
@@ -207,7 +211,7 @@ async def chat_with_gemini():
 asyncio.run(chat_with_gemini())
 ```
 
-### JavaScript Client
+### JavaScript 客户端
 
 ```javascript
 const ws = new WebSocket('ws://localhost:4000/vertex_ai/live?vertex_project=your-project-id');
@@ -241,45 +245,45 @@ ws.onmessage = function(event) {
 };
 ```
 
-## Error Handling
+## 错误处理
 
-If the proxy cannot resolve Vertex AI credentials or a project ID (no `use_in_pass_through` Vertex model, no `default_vertex_config`, and no `DEFAULT_VERTEXAI_*` env vars), it accepts the connection and then closes it with code `1011` and the reason:
+如果代理无法解析 Vertex AI 凭据或项目 ID（没有启用 `use_in_pass_through` 的 Vertex 模型、没有 `default_vertex_config`，也没有 `DEFAULT_VERTEXAI_*` 环境变量），它会先接受连接，然后以代码 `1011` 和以下原因关闭连接：
 
 ```
 Vertex AI auth failed: set a use_in_pass_through vertex model, default_vertex_config, or DEFAULT_VERTEXAI_* env
 ```
 
-## Authentication
+## 认证
 
-The WebSocket passthrough uses the same authentication as other LiteLLM endpoints:
+WebSocket 透传使用与其他 LiteLLM 端点相同的认证方式：
 
-1. **API Key**: Pass `Authorization: Bearer your-api-key` header
-2. **Vertex AI Credentials**: Set environment variables or config file
+1. **API 密钥**：传入 `Authorization: Bearer your-api-key` 请求头
+2. **Vertex AI 凭据**：设置环境变量或配置文件
 
-## Limitations
+## 限制
 
-- Requires valid Google Cloud project with Vertex AI API enabled
-- WebSocket connections are not persistent across server restarts
-- Rate limits apply based on your Google Cloud quotas
+- 需要一个启用了 Vertex AI API 的有效 Google Cloud 项目
+- WebSocket 连接无法在服务器重启后保持
+- 速率限制受你的 Google Cloud 配额约束
 
-## Troubleshooting
+## 故障排查
 
-### Common Issues
+### 常见问题
 
-1. **Authentication Error**: Ensure Vertex AI credentials are properly configured
-2. **Project Not Found**: Verify the project ID exists and has Vertex AI enabled
-3. **Connection Refused**: Check that the LiteLLM proxy server is running
+1. **认证报错**：确认 Vertex AI 凭据已正确配置
+2. **找不到项目**：确认项目 ID 存在且已启用 Vertex AI
+3. **连接被拒绝**：确认 LiteLLM 代理服务器正在运行
 
-### Debug Mode
+### 调试模式
 
-Enable debug logging to see detailed connection information:
+开启调试日志以查看详细的连接信息：
 
 ```bash
 export LITELLM_LOG=DEBUG
 ```
 
-## Related Documentation
+## 相关文档
 
-- [Vertex AI Live API Reference](https://cloud.google.com/vertex-ai/generative-ai/docs/model-reference/multimodal-live)
-- [LiteLLM Proxy Configuration](/docs/proxy/configs)
-- [Vertex AI Passthrough Endpoints](./vertex_ai.md)
+- [Vertex AI Live API 参考](https://cloud.google.com/vertex-ai/generative-ai/docs/model-reference/multimodal-live)
+- [LiteLLM 代理配置](/docs/proxy/configs)
+- [Vertex AI 透传端点](./vertex_ai.md)

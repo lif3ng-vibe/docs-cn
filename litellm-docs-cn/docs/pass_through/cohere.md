@@ -1,17 +1,17 @@
 # Cohere SDK
 
-Pass-through endpoints for Cohere - call provider-specific endpoint, in native format (no translation).
+面向 Cohere 的透传端点——以原生格式调用提供商特有的端点（不做任何转换）。
 
-| Feature | Supported | Notes | 
+| 功能 | 支持情况 | 说明 | 
 |-------|-------|-------|
-| Cost Tracking | ✅ | Supported for `/v1/chat`, and `/v2/chat` |
-| Logging | ✅ | works across all integrations |
-| End-user Tracking | ❌ | [Tell us if you need this](https://github.com/BerriAI/litellm/issues/new) |
-| Streaming | ✅ | |
+| 成本追踪 | ✅ | 支持 `/v1/chat` 与 `/v2/chat` |
+| 日志 | ✅ | 适用于所有集成 |
+| 终端用户追踪 | ❌ | [如果你需要这个功能请告诉我们](https://github.com/BerriAI/litellm/issues/new) |
+| 流式 | ✅ | |
 
-Just replace `https://api.cohere.com` with `LITELLM_PROXY_BASE_URL/cohere` 🚀
+只需把 `https://api.cohere.com` 替换为 `LITELLM_PROXY_BASE_URL/cohere` 🚀
 
-#### **Example Usage**
+#### **用法示例**
 ```bash
 curl --request POST \
   --url http://0.0.0.0:4000/cohere/v1/chat \
@@ -28,21 +28,21 @@ curl --request POST \
   }'
 ```
 
-Supports **ALL** Cohere Endpoints (including streaming).
+支持**全部** Cohere 端点（包括流式）。
 
-[**See All Cohere Endpoints**](https://docs.cohere.com/reference/chat)
+[**查看所有 Cohere 端点**](https://docs.cohere.com/reference/chat)
 
-## Quick Start
+## 快速上手
 
-Let's call the Cohere [`/rerank` endpoint](https://docs.cohere.com/reference/rerank)
+我们来调用 Cohere 的 [`/rerank` 端点](https://docs.cohere.com/reference/rerank)
 
-1. Add Cohere API Key to your environment 
+1. 把 Cohere API 密钥加入你的环境 
 
 ```bash
 export COHERE_API_KEY=""
 ```
 
-2. Start LiteLLM Proxy 
+2. 启动 LiteLLM 代理 
 
 ```bash
 litellm
@@ -50,9 +50,9 @@ litellm
 # RUNNING on http://0.0.0.0:4000
 ```
 
-3. Test it! 
+3. 测试一下！ 
 
-Let's call the Cohere /rerank endpoint
+我们来调用 Cohere 的 /rerank 端点
 
 ```bash
 curl --request POST \
@@ -73,21 +73,21 @@ curl --request POST \
 ```
 
 
-## Examples
+## 示例
 
-Anything after `http://0.0.0.0:4000/cohere` is treated as a provider-specific route, and handled accordingly.
+`http://0.0.0.0:4000/cohere` 之后的内容都会被当作提供商特有的路由，并按相应方式处理。
 
-Key Changes: 
+关键改动： 
 
-| **Original Endpoint**                                | **Replace With**                  |
+| **原始端点**                                | **替换为**                        |
 |------------------------------------------------------|-----------------------------------|
-| `https://api.cohere.com`          | `http://0.0.0.0:4000/cohere` (LITELLM_PROXY_BASE_URL="http://0.0.0.0:4000")      |
-| `bearer $CO_API_KEY`                                 | `bearer anything` (use `bearer LITELLM_VIRTUAL_KEY` if Virtual Keys are setup on proxy)                    |
+| `https://api.cohere.com`          | `http://0.0.0.0:4000/cohere`（LITELLM_PROXY_BASE_URL="http://0.0.0.0:4000"）      |
+| `bearer $CO_API_KEY`                                 | `bearer anything`（若代理上已配置虚拟密钥，请使用 `bearer LITELLM_VIRTUAL_KEY`）                    |
 
 
-### **Example 1: Rerank endpoint**
+### **示例 1：Rerank 端点**
 
-#### LiteLLM Proxy Call 
+#### LiteLLM 代理调用 
 
 ```bash
 curl --request POST \
@@ -107,7 +107,7 @@ curl --request POST \
   }'
 ```
 
-#### Direct Cohere API Call 
+#### 直接调用 Cohere API 
 
 ```bash
 curl --request POST \
@@ -127,9 +127,9 @@ curl --request POST \
   }'
 ```
 
-### **Example 2: Chat API**
+### **示例 2：Chat API**
 
-#### LiteLLM Proxy Call 
+#### LiteLLM 代理调用 
 
 ```bash
 curl --request POST \
@@ -147,7 +147,7 @@ curl --request POST \
   }'
 ```
 
-#### Direct Cohere API Call 
+#### 直接调用 Cohere API 
 
 ```bash
 curl --request POST \
@@ -165,9 +165,9 @@ curl --request POST \
   }'
 ```
 
-### **Example 3: Embedding**
+### **示例 3：嵌入**
 
-#### LiteLLM Proxy Call 
+#### LiteLLM 代理调用 
 
 ```bash
 curl --request POST \
@@ -182,7 +182,7 @@ curl --request POST \
   }'
 ```
 
-#### Direct Cohere API Call 
+#### 直接调用 Cohere API 
 
 ```bash
 curl --request POST \
@@ -198,16 +198,16 @@ curl --request POST \
 ```
 
 
-## Advanced - Use with Virtual Keys 
+## 高级——配合虚拟密钥使用 
 
-Pre-requisites
-- [Setup proxy with DB](../proxy/virtual_keys.md#设置)
+前置条件
+- [带数据库部署代理](../proxy/virtual_keys.md#设置)
 
-Use this, to avoid giving developers the raw Cohere API key, but still letting them use Cohere endpoints.
+使用它可以避免把原始的 Cohere API 密钥交给开发者，同时仍然让他们能用 Cohere 端点。
 
-### Usage
+### 用法
 
-1. Setup environment
+1. 配置环境
 
 ```bash
 export DATABASE_URL=""
@@ -221,7 +221,7 @@ litellm
 # RUNNING on http://0.0.0.0:4000
 ```
 
-2. Generate virtual key 
+2. 生成虚拟密钥 
 
 ```bash
 curl -X POST 'http://0.0.0.0:4000/key/generate' \
@@ -230,7 +230,7 @@ curl -X POST 'http://0.0.0.0:4000/key/generate' \
 -d '{}'
 ```
 
-Expected Response 
+预期响应 
 
 ```bash
 {
@@ -239,7 +239,7 @@ Expected Response
 }
 ```
 
-3. Test it! 
+3. 测试一下！ 
 
 
 ```bash

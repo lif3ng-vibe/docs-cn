@@ -1,14 +1,14 @@
-# Claude Code - Cut Costs
+# Claude Code - 削减成本
 
-Claude Code is one of the heaviest consumers of input tokens in a modern engineering org. Long tool loops, large file reads, and MCP catalogs with hundreds of tools push every request toward the top of the context window, and the bill scales with it.
+Claude Code 是现代工程组织里输入 Token 消耗最大的来源之一。冗长的工具循环、大体积的文件读取、以及带数百个工具的 MCP 目录，会把每个请求推向上下文窗口的顶部，账单也随之水涨船高。
 
-If Claude Code already points at a LiteLLM proxy (via `ANTHROPIC_BASE_URL`), there are five levers the platform admin can pull to bring that cost down. None of them require a client-side change.
+如果 Claude Code 已经指向一个 LiteLLM 代理（通过 `ANTHROPIC_BASE_URL`），平台管理员有五个可以拉动的杠杆来压低成本。这些手段都不需要改动客户端。
 
-## 1. Budget windows + budget fallbacks
+## 1. 预算窗口 + 预算回退
 
-Two knobs on the virtual key.
+都在虚拟密钥上的两个旋钮。
 
-**Budget windows** cap how much the key can spend inside a rolling time period. Set `max_budget` (dollars) and `budget_duration` ("24h", "7d", "30d", etc). LiteLLM resets the counter automatically at the end of every window. You can stack windows too, e.g. $10/day AND $100/month, so one bad afternoon can't burn the whole month:
+**预算窗口**限制密钥在一个滚动时间周期内能花多少钱。设置 `max_budget`（美元）和 `budget_duration`（"24h"、"7d"、"30d" 等）。LiteLLM 会在每个周期结束时自动重置计数器。窗口还可以叠加，例如每天 $10 与每月 $100 同时生效，这样某个糟糕的下午烧不掉整月的额度：
 
 ```bash
 curl 'http://0.0.0.0:4000/key/generate' \
@@ -22,7 +22,7 @@ curl 'http://0.0.0.0:4000/key/generate' \
   }'
 ```
 
-**Budget fallbacks** decide what happens once a per-model budget is exhausted. Instead of erroring at the developer's terminal, attach `model_max_budget` per model and a `budget_fallbacks` chain naming the cheaper models to reroute to. The request silently falls to the first fallback still under its own budget:
+**预算回退**决定按模型的预算耗尽之后会发生什么。与其在开发者的终端里直接报错，不如给每个模型挂上 `model_max_budget`，再配置一条 `budget_fallbacks` 链，指明要改道到哪些更便宜的模型。请求会静默落到第一个自身预算还没用完的回退模型上：
 
 ```bash keep-model-ids
 curl -X POST http://localhost:4000/key/generate \
@@ -41,13 +41,13 @@ curl -X POST http://localhost:4000/key/generate \
   }'
 ```
 
-Once the developer burns $20 of Opus in a day, subsequent Opus requests silently reroute to Sonnet; if Sonnet is also tapped out, Haiku picks up. Fallback models without a `model_max_budget` entry are treated as unlimited.
+一旦开发者一天之内烧完 $20 的 Opus 额度，后续 Opus 请求会静默改道到 Sonnet；如果 Sonnet 也用尽了，就由 Haiku 接手。没有 `model_max_budget` 条目的回退模型会被视为不设上限。
 
-Learn more: [Budget Windows](../proxy/users#在密钥上设置多个预算窗口) and [Budget Fallbacks](../proxy/budget_fallbacks).
+了解更多：[预算窗口](../proxy/users#在密钥上设置多个预算窗口)与[预算回退](../proxy/budget_fallbacks)。
 
-## 2. Automatic Prompt Caching
+## 2. 自动提示词缓存
 
-Claude's prompt cache reads a cache hit for roughly 10% of the price of a fresh input token, but only if the request marks the right message with `cache_control`. LiteLLM injects that marker for you: point `cache_control_injection_points` at the system message (or the second-to-last user turn), and every Claude Code call through the proxy carries the checkpoint without any client-side edit.
+Claude 的提示词缓存读取一次缓存命中只需约一个全新输入 Token 价格的 10%，但前提是请求用 `cache_control` 标记了正确的消息。LiteLLM 会替你注入这个标记：把 `cache_control_injection_points` 指向系统消息（或倒数第二个用户轮次），经由代理的每次 Claude Code 调用就都带上缓存检查点，客户端无需任何改动。
 
 ```yaml title="config.yaml"
 model_list:
@@ -63,7 +63,7 @@ router_settings:
   optional_pre_call_checks: ["prompt_caching"]
 ```
 
-for automatically injecting this in all requests, do this
+若想在所有请求中自动注入，改用如下配置
 
 ```yaml title="config.yaml"
 model_list:
@@ -80,15 +80,15 @@ router_settings:
   optional_pre_call_checks: ["prompt_caching"]
 ```
 
-Turning on 'prompt_caching' as a pre call check, means if you run multiple deployments of the same Claude model, LiteLLM will intelligently route to the model deployment which was initially used for the request.
+把 'prompt_caching' 作为 pre call check 打开后，如果你为同一个 Claude 模型运行了多个部署，LiteLLM 会智能路由回最初处理该请求的那个部署。
 
-Learn more: [Auto-Inject Prompt Caching Checkpoints](./prompt_caching) and [Claude Code - Prompt Cache Routing](./claude_code_prompt_cache_routing).
+了解更多：[自动注入提示词缓存检查点](./prompt_caching)与[Claude Code - 提示词缓存路由](./claude_code_prompt_cache_routing)。
 
-## 3. Prompt Compression (Headroom)
+## 3. 提示词压缩（Headroom）
 
-Prompt cache trims the static prefix; Headroom trims the dynamic middle. Tool outputs, file reads, database dumps, and RAG payloads get rewritten into a compressed form before they reach the model, and if the model actually needs the original bytes, a `retrieve_headroom` tool call fetches them on demand. Reported savings run 60-95% on the compressible portion of Claude Code traffic.
+提示词缓存修剪静态前缀，Headroom 修剪动态中段。工具输出、文件读取、数据库转储和 RAG 负载会在到达模型之前被改写成压缩形式；如果模型确实需要原始字节，一次 `retrieve_headroom` 工具调用就能按需取回。据反馈，Claude Code 流量中可压缩部分能省下 60-95%。
 
-Headroom runs as a sidecar container next to LiteLLM. Register it as a `pre_call` guardrail and either flip `default_on: true` or attach it to per-developer virtual keys.
+Headroom 以 sidecar 容器的形式跑在 LiteLLM 旁边。把它注册为 `pre_call` 防护栏，然后要么打开 `default_on: true`，要么把它挂到每个开发者自己的虚拟密钥上。
 
 ```yaml title="config.yaml"
 guardrails:
@@ -100,15 +100,15 @@ guardrails:
       default_on: true
 ```
 
-The developer still exports `ANTHROPIC_BASE_URL` and runs `claude`; the only thing they notice is a smaller number on the spend log.
+开发者照旧导出 `ANTHROPIC_BASE_URL` 并运行 `claude`；他们唯一能察觉的变化是花费日志上的数字变小了。
 
-Learn more: [Headroom guardrail setup guide](../proxy/headroom).
+了解更多：[Headroom 防护栏配置指南](../proxy/headroom)。
 
-## 4. Defer MCP tools
+## 4. 延迟加载 MCP 工具
 
-A Claude Code session that connects to five or six MCP servers can easily surface a few hundred tools, and every one of those tool schemas ships on every `tools/list` call. That is pure input-token overhead on a workload where the model uses two or three tools per turn.
+一个连着五六台 MCP 服务器的 Claude Code 会话，很容易暴露出几百个工具，而这些工具 schema 会在每次 `tools/list` 调用时全部发送。在一个模型每轮只用两三个工具的负载上，这是纯粹的输入 Token 开销。
 
-Turn on `mcp_tool_search_enabled` on the virtual key, and LiteLLM replaces the full catalog with two virtual tools, `mcp_tool_search` and `mcp_tool_call`. The model searches by keyword, gets the ranked matches back, and calls the one it wants. The token cost of tool listing collapses from hundreds of schemas to two.
+在虚拟密钥上打开 `mcp_tool_search_enabled`，LiteLLM 就会把完整目录替换成两个虚拟工具：`mcp_tool_search` 和 `mcp_tool_call`。模型按关键词搜索，拿回按相关度排序的匹配结果，然后调用它想要的那个。工具列举的 Token 成本从几百个 schema 缩减到两个。
 
 ```bash
 curl -X POST http://localhost:4000/key/generate \
@@ -122,15 +122,15 @@ curl -X POST http://localhost:4000/key/generate \
   }'
 ```
 
-Ranking is token-overlap over `name + description`, so there is no embedding dependency to run. The access surface does not widen; search only returns tools the key was already allowed to call.
+排序基于 `name + description` 的 Token 重合度，因此没有需要维护的嵌入依赖。访问面也不会扩大；搜索只返回这把密钥本来就被允许调用的工具。
 
-Learn more: [MCP Tool Search](../mcp_tool_search).
+了解更多：[MCP Tool Search](../mcp_tool_search)。
 
-## 5. Auto routing
+## 5. 自动路由
 
-Send every request to the smallest model that can handle it, so cheap requests never touch the expensive model. LiteLLM ships three flavors: Semantic (embedding match), Complexity (rule-based, zero external call), and Adaptive (learns from live traffic, beta).
+把每个请求都交给能处理它的最小模型，便宜的请求就永远不会碰到昂贵的模型。LiteLLM 提供三种形态：Semantic（嵌入匹配）、Complexity（基于规则，零外部调用）和 Adaptive（从真实流量中学习，beta）。
 
-Complexity router is the fastest to set up. Point Claude Code at `smart-router` and it classifies each request into a tier:
+Complexity router 上手最快。把 Claude Code 指向 `smart-router`，它会为每个请求划分层级：
 
 ```yaml title="config.yaml"
 model_list:
@@ -164,14 +164,14 @@ model_list:
       complexity_router_default_model: {{openai_large}}
 ```
 
-Name the router `claude-auto` (or another name containing `claude`/`anthropic`, so gateway discovery finds it) and add that name to your organization's `availableModels` allowlist before rolling it out, otherwise Claude for Teams and Enterprise refuse to select it. [Auto Router with Claude Code and Claude Desktop](./claude_code_autorouter.md) covers both requirements.
+把路由器命名为 `claude-auto`（或其他包含 `claude`/`anthropic` 的名字，这样网关发现才能找到它），并在上线前把该名称加进组织的 `availableModels` 允许清单，否则 Claude for Teams 和 Enterprise 会拒绝选中它。[搭配 Claude Code 与 Claude Desktop 使用 Auto Router](./claude_code_autorouter.md)覆盖了这两项要求。
 
-Learn more: [Complexity Router](../proxy/auto_routing#分类), [Semantic Auto Routing](../proxy/auto_routing), and [Adaptive Router](../adaptive_router).
+了解更多：[Complexity Router](../proxy/auto_routing#分类)、[Semantic Auto Routing](../proxy/auto_routing)与[Adaptive Router](../adaptive_router)。
 
-## Stacking the levers
+## 叠加这些手段
 
-The five features compose. Budget-based fallbacks bound the total spend regardless of what else you do. Prompt cache checkpoints and Headroom compression each shave a different slice of the request payload before it hits the model. MCP tool search cuts the tool schema overhead at the front of every turn. Auto routing sends every request to the smallest model that can handle it. Turn them on together and the same Claude Code workload runs on a fraction of the input tokens it did before, without touching a single developer machine.
+这五项能力可以组合使用。基于预算的回退不管你做不做其他优化都会兜住总花费。提示词缓存检查点与 Headroom 压缩各自削掉请求负载的不同片段，然后才送到模型。MCP 工具搜索削减每一轮开头的工具 schema 开销。自动路由把每个请求都交给能处理它的最小模型。一起打开之后，同样的 Claude Code 负载只需要原先零头的输入 Token，而且不必碰任何一台开发者的机器。
 
-## Help us make this better
+## 帮我们把它做得更好
 
-We're actively investing in cost optimization across the whole stack. If you've got ideas, on auto routing, better cache heuristics, smarter budget policies, anything, join the discussion at [litellm#32172](https://github.com/BerriAI/litellm/discussions/32172).
+我们正在全栈范围内持续投入成本优化。如果你对自动路由、更好的缓存启发式、更聪明的预算策略或其他任何方面有想法，欢迎到 [litellm#32172](https://github.com/BerriAI/litellm/discussions/32172) 参与讨论。

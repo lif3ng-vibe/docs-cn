@@ -1,36 +1,36 @@
 # AssemblyAI
 
-Pass-through endpoints for AssemblyAI - call AssemblyAI endpoints, in native format (no translation).
+面向 AssemblyAI 的透传端点——以原生格式调用 AssemblyAI 端点（不做任何转换）。
 
-| Feature | Supported | Notes |
+| 功能 | 支持情况 | 说明 |
 |-------|-------|-------|
-| Cost Tracking | ✅ | works across all integrations |
-| Logging | ✅ | works across all integrations |
+| 成本追踪 | ✅ | 适用于所有集成 |
+| 日志 | ✅ | 适用于所有集成 |
 
 
-Supports **ALL** AssemblyAI Endpoints
+支持**全部** AssemblyAI 端点
 
-[**See All AssemblyAI Endpoints**](https://www.assemblyai.com/docs/api-reference)
+[**查看所有 AssemblyAI 端点**](https://www.assemblyai.com/docs/api-reference)
 
 
-## Supported Routes
+## 支持的路由
 
-| AssemblyAI Service | LiteLLM Route | AssemblyAI Base URL |
+| AssemblyAI 服务 | LiteLLM 路由 | AssemblyAI Base URL |
 |-------------------|---------------|---------------------|
-| Speech-to-Text (US) | `/assemblyai/*` | `api.assemblyai.com` |
-| Speech-to-Text (EU) | `/eu.assemblyai/*` | `eu.api.assemblyai.com` |
+| 语音转文字（美国区） | `/assemblyai/*` | `api.assemblyai.com` |
+| 语音转文字（欧洲区） | `/eu.assemblyai/*` | `eu.api.assemblyai.com` |
 
-## Quick Start
+## 快速上手
 
-Let's call the AssemblyAI [`/v2/transcripts` endpoint](https://www.assemblyai.com/docs/api-reference/transcripts)
+我们来调用 AssemblyAI 的 [`/v2/transcripts` 端点](https://www.assemblyai.com/docs/api-reference/transcripts)
 
-1. Add AssemblyAI API Key to your environment
+1. 把 AssemblyAI API 密钥加入你的环境
 
 ```bash
 export ASSEMBLYAI_API_KEY=""
 ```
 
-2. Start LiteLLM Proxy
+2. 启动 LiteLLM 代理
 
 ```bash
 litellm
@@ -38,9 +38,9 @@ litellm
 # RUNNING on http://0.0.0.0:4000
 ```
 
-3. Test it!
+3. 测试一下！
 
-Let's call the AssemblyAI [`/v2/transcripts` endpoint](https://www.assemblyai.com/docs/api-reference/transcripts). Includes commented-out [Speech Understanding](https://www.assemblyai.com/docs/speech-understanding) features you can toggle on.
+我们来调用 AssemblyAI 的 [`/v2/transcripts` 端点](https://www.assemblyai.com/docs/api-reference/transcripts)。其中包含若干注释掉的[语音理解](https://www.assemblyai.com/docs/speech-understanding)功能，需要时可自行打开。
 
 ```python
 import assemblyai as aai
@@ -80,7 +80,7 @@ print(f"\nFull Transcript:\n\n{transcript.text}")
 #     print(f"Speaker {utterance.speaker}: {utterance.text}")
 ```
 
-4. [Prompting with Universal-3 Pro](https://www.assemblyai.com/docs/speech-to-text/prompting) (optional)
+4. [使用 Universal-3 Pro 进行提示词引导](https://www.assemblyai.com/docs/speech-to-text/prompting)（可选）
 
 ```python
 import assemblyai as aai
@@ -101,9 +101,9 @@ transcript = aai.Transcriber().transcribe(audio_file, config)
 print(transcript.text)
 ```
 
-## Calling AssemblyAI EU endpoints
+## 调用 AssemblyAI 欧洲端点
 
-If you want to send your request to the AssemblyAI EU endpoint, you can do so by setting the `LITELLM_PROXY_BASE_URL` to `<your-proxy-base-url>/eu.assemblyai`
+如果你想把请求发往 AssemblyAI 欧洲端点，只需把 `LITELLM_PROXY_BASE_URL` 设置为 `<your-proxy-base-url>/eu.assemblyai`
 
 
 ```python
@@ -124,13 +124,13 @@ print(transcript)
 print(transcript.id)
 ```
 
-## LLM Gateway
+## LLM 网关
 
-Use AssemblyAI's [LLM Gateway](https://www.assemblyai.com/docs/llm-gateway) as an OpenAI-compatible provider: a unified API for Claude, GPT, and Gemini models with full LiteLLM logging, guardrails, and cost tracking support.
+把 AssemblyAI 的 [LLM Gateway](https://www.assemblyai.com/docs/llm-gateway) 当作 OpenAI 兼容的提供商来使用：它为 Claude、GPT 与 Gemini 模型提供统一 API，并完整支持 LiteLLM 的日志、防护栏与成本追踪。
 
-[**See Available Models**](https://www.assemblyai.com/docs/llm-gateway#available-models)
+[**查看可用模型**](https://www.assemblyai.com/docs/llm-gateway#available-models)
 
-### Usage
+### 用法
 
 #### LiteLLM Python SDK
 
@@ -148,9 +148,9 @@ response = litellm.completion(
 print(response.choices[0].message.content)
 ```
 
-#### LiteLLM Proxy
+#### LiteLLM 代理
 
-1. Config
+1. 配置
 
 ```yaml
 model_list:
@@ -160,7 +160,7 @@ model_list:
       api_key: os.environ/ASSEMBLYAI_API_KEY
 ```
 
-2. Start proxy
+2. 启动代理
 
 ```bash
 litellm --config config.yaml
@@ -168,7 +168,7 @@ litellm --config config.yaml
 # RUNNING on http://0.0.0.0:4000
 ```
 
-3. Test it!
+3. 测试一下！
 
 ```python
 import requests

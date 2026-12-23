@@ -1,20 +1,20 @@
 import Image from '@theme/IdealImage';
 
-# Claude Code Gateway (SSO sign-in)
+# Claude Code Gateway（SSO 登录）
 
-Let developers sign in to Claude Code with your SSO provider instead of an API key. LiteLLM serves the same gateway protocol Anthropic's self-hosted [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway) speaks: Claude Code's `/login` opens on a **Cloud gateway** screen, the developer signs in through your identity provider in the browser, and every request after that carries a LiteLLM token tied to that developer's user and team, so spend, budgets, and logs are attributed per person with nothing to issue or rotate
+让开发者用你的 SSO 提供商登录 Claude Code，而不是用 API 密钥。LiteLLM 实现了与 Anthropic 自托管的 [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway) 相同的网关协议：Claude Code 的 `/login` 会打开 **Cloud gateway** 界面，开发者在浏览器中通过你的身份提供商登录，之后的每个请求都携带一张绑定该开发者用户与团队的 LiteLLM 令牌，因此花费、预算和日志都能归到个人名下，无需发放或轮换任何密钥
 
-<EnterpriseFeature feature="SSO">From v1.76.0, SSO is free for up to 5 users. Beyond that, an enterprise license is required.</EnterpriseFeature>
+<EnterpriseFeature feature="SSO">从 v1.76.0 起，SSO 对最多 5 个用户免费。超过之后需要企业版许可证。</EnterpriseFeature>
 
-The flow works with any SSO provider LiteLLM supports (Google, Microsoft Entra ID, Okta, or any OIDC provider through the generic client). It differs from [Claude Code with Okta SSO (JWT Auth)](./claude_code_okta_sso), where a helper script fetches an IdP token and Claude Code sends that token as its API key: here there is no script to distribute, the sign-in is Claude Code's own, and the proxy can push [managed settings](#4-push-managed-settings-from-the-proxy) to every signed-in client. Claude Code v2.1.195 or later is required on developer machines
+这套流程支持 LiteLLM 的任何 SSO 提供商（Google、Microsoft Entra ID、Okta，或通过通用客户端接入的任何 OIDC 提供商）。它与 [Claude Code with Okta SSO (JWT Auth)](./claude_code_okta_sso) 不同——后者靠一个辅助脚本获取 IdP 令牌、再由 Claude Code 把该令牌当作 API 密钥发送；这里没有需要分发的脚本，登录本身就是 Claude Code 的功能，而且代理可以把[托管设置](#4-push-managed-settings-from-the-proxy)推送给每个已登录的客户端。开发者的机器上需要 Claude Code v2.1.195 或更高版本
 
-## How it works
+## 工作原理
 
-Claude Code reads the gateway URL from a managed settings file, fetches the gateway's OAuth discovery document, and asks the developer once to trust the gateway. It then starts an [OAuth device authorization](https://www.rfc-editor.org/rfc/rfc8628) flow: the terminal shows a short code and opens the browser on LiteLLM's SSO login, the developer signs in with your identity provider and confirms the code, and Claude Code, which has been polling the token endpoint, receives a LiteLLM CLI token and a refresh token. The CLI token is a JWT scoped to the developer's user and team, valid for 24 hours by default, and Claude Code renews it with the refresh token before it expires, so a developer who keeps using Claude Code is not sent back to the browser (see [Session lifetime and sign-out](#session-lifetime-and-sign-out)). Claude Code stores both, fetches managed settings with the CLI token, and sends every inference request to `/claude_code_gateway/v1/messages` with it as the bearer token. Under the hood the gateway reuses the proxy's existing [CLI SSO device flow](../proxy/cli_sso), so anything that works for `lite login` (SSO providers, team membership, model access, budgets) works here
+Claude Code 从托管设置文件读取网关 URL，获取网关的 OAuth discovery 文档，并请开发者确认一次信任该网关。随后它发起 [OAuth device authorization](https://www.rfc-editor.org/rfc/rfc8628) 流程：终端显示一个短码并打开浏览器进入 LiteLLM 的 SSO 登录页，开发者用你的身份提供商登录并确认短码，而一直在轮询令牌端点的 Claude Code 便收到一张 LiteLLM CLI 令牌和一个刷新令牌。CLI 令牌是一张限定在该开发者用户与团队上的 JWT，默认 24 小时有效，Claude Code 会在过期前用刷新令牌续期，所以持续使用 Claude Code 的开发者不会被踢回浏览器（见[会话生命周期与登出](#session-lifetime-and-sign-out)）。Claude Code 把两者都保存下来，用 CLI 令牌拉取托管设置，并把它作为 bearer 令牌把每个推理请求发往 `/claude_code_gateway/v1/messages`。底层上，该网关复用了代理既有的 [CLI SSO device flow](../proxy/cli_sso)，因此凡是适用于 `lite login` 的东西（SSO 提供商、团队成员关系、模型访问、预算）在这里同样适用
 
-## 1. Turn the gateway on
+## 1. 打开网关
 
-Enable the gateway in `general_settings`. The `anthropic/*` wildcard matters: Claude Code asks for model names by itself (`claude-opus-4-7` for the current release), so the proxy needs to resolve whatever it sends, and a named alias next to it gives you a stable name to grant on teams
+在 `general_settings` 中启用网关。`anthropic/*` 通配很关键：Claude Code 会自己请求模型名（当前版本是 `claude-opus-4-7`），所以代理必须能解析它发来的任何名称，而在通配旁边放一个具名别名还能给你一个稳定的名字用于授予团队
 
 ```yaml
 model_list:
@@ -33,7 +33,7 @@ general_settings:
   enable_claude_code_gateway: true
 ```
 
-The browser leg is the proxy's SSO login, so configure your SSO provider the way [SSO for Admin UI](../proxy/admin_ui_sso) describes and register `<proxy base url>/sso/callback` as the redirect URI. For Google that is two variables; Microsoft, Okta, and generic OIDC have their own set on that page
+浏览器侧的登录走的是代理的 SSO 登录，所以请按 [SSO for Admin UI](../proxy/admin_ui_sso) 的说明配置你的 SSO 提供商，并把 `<proxy base url>/sso/callback` 注册为重定向 URI。对 Google 来说只需要两个变量；Microsoft、Okta 和通用 OIDC 在那一页各有自己的配置集
 
 ```bash
 export GOOGLE_CLIENT_ID="<client id>"
@@ -42,15 +42,15 @@ export PROXY_BASE_URL="https://litellm.internal.example.com"
 litellm --config config.yaml
 ```
 
-`PROXY_BASE_URL` is the origin developers reach. The gateway builds the discovery document, the token endpoint, and the browser verification URL from it, so behind a load balancer or TLS terminator it must name the public-facing origin, not the pod. Claude Code only signs in to a gateway whose hostname resolves to private addresses (RFC 1918, link-local, CGNAT `100.64.0.0/10`, IPv6 ULA `fc00::/7`, or loopback), because a trusted gateway can push settings that run commands on developer machines. Put the proxy on an internal hostname behind TLS; the CLI pins the TLS certificate per hostname on first connect. Plain `http://` on loopback, as in the screenshots below, is accepted for local testing
+`PROXY_BASE_URL` 是开发者实际访问的源站。网关会从它构造 discovery 文档、令牌端点和浏览器验证 URL，因此在负载均衡器或 TLS 终结器后面，它必须写面向公网的源站名，而不是 pod 地址。Claude Code 只会登录主机名解析为私有地址的网关（RFC 1918、链路本地、CGNAT `100.64.0.0/10`、IPv6 ULA `fc00::/7` 或回环地址），因为受信任的网关可以推送会在开发者机器上执行命令的设置。请把代理放在 TLS 之后的内部主机名上；CLI 会在首次连接时按主机名固定 TLS 证书。回环地址上的明文 `http://`（如下文截图所示）可用于本地测试
 
-Two optional settings tune the flow. `LITELLM_CLI_JWT_EXPIRATION_HOURS` sets the session token's lifetime between renewals (default `24`). Claude Code renews the session token with the refresh token before it expires, so a developer stays signed in past that lifetime. A session ends when 14 days pass without a renewal, when a renewal is refused, or when the developer runs `/logout` (see [Session lifetime and sign-out](#session-lifetime-and-sign-out)). Keep it at or below `336`, since a session token that lives longer than the 14-day refresh token outlives the token that would renew it, and the developer is back to `/login` when it expires. `allow_cli_sso_verification_uri_complete: true` under `general_settings` adds `verification_uri_complete` to the device authorization response, which carries the code in the URL so a client that honors it opens the browser page with the code already filled in. It is off by default because typing the code is what ties the browser page to the terminal that started the login; see [Pre-fill the verification code](../proxy/cli_sso#预填验证码)
+有两个可选设置可以调整流程。`LITELLM_CLI_JWT_EXPIRATION_HOURS` 设定会话令牌在两次续期之间的有效期（默认 `24`）。Claude Code 会在过期前用刷新令牌续期会话令牌，因此开发者的登录状态可以延续超过这个时长。当 14 天没有任何续期、某次续期被拒绝，或开发者执行 `/logout` 时，会话结束（见[会话生命周期与登出](#session-lifetime-and-sign-out)）。请把它保持在 `336` 及以下，否则会话令牌活得比 14 天的刷新令牌还久，就超出了本应续期它的那张令牌的寿命，开发者会在它过期后重新回到 `/login`。`general_settings` 下的 `allow_cli_sso_verification_uri_complete: true` 会在设备授权响应里附加 `verification_uri_complete`，它把短码带在 URL 中，支持的客户端打开浏览器页面时就已自动填好短码。它默认关闭，因为手输短码正是把浏览器页面与发起登录的终端绑定的环节；参见[预填验证码](../proxy/cli_sso#预填验证码)
 
-With more than one worker or replica, the browser leg and the terminal's polling can land on different processes, and the sign-in state lives in the proxy's CLI SSO cache. The record of which refresh tokens were already used or revoked lives in the proxy's cache too, and a process that never saw that record accepts a refresh token another process already rotated or revoked. Configure Redis (`REDIS_HOST`, `REDIS_PORT`, and `REDIS_PASSWORD` in the environment, or `general_settings.coordination_redis`) so that cache is shared, or run a single worker. While Redis is unreachable a renewal or a sign-out answers `503 temporarily_unavailable` rather than guessing, and Claude Code keeps using the session token it has and renews again later
+当存在多个 worker 或副本时，浏览器侧登录与终端轮询可能落在不同进程上，而登录状态保存在代理的 CLI SSO 缓存里。哪些刷新令牌已被使用或撤销的记录同样保存在这个缓存中，一个从未见过该记录的进程会接受另一个进程已经轮换或撤销过的刷新令牌。请配置 Redis（在环境中设置 `REDIS_HOST`、`REDIS_PORT` 和 `REDIS_PASSWORD`，或在 `general_settings.coordination_redis` 中配置）让这个缓存被共享，或者只运行单个 worker。Redis 不可用时，续期和登出会回答 `503 temporarily_unavailable` 而不是贸然猜测，Claude Code 会继续使用手上的会话令牌并稍后再次续期
 
-## 2. Verify from the command line
+## 2. 在命令行上验证
 
-The discovery document is served without authentication. The `issuer` is the URL to put in every developer's managed settings file in the next step
+Discovery 文档无需认证即可获取。`issuer` 就是下一步要写进每个开发者的托管设置文件的 URL
 
 ```bash
 curl http://localhost:4000/claude_code_gateway/.well-known/oauth-authorization-server
@@ -66,7 +66,7 @@ curl http://localhost:4000/claude_code_gateway/.well-known/oauth-authorization-s
 }
 ```
 
-Starting a device authorization by hand shows what Claude Code sees at `/login`: a code for the developer, the browser URL, a ten-minute window, and a five-second polling interval
+手动发起一次设备授权，就能看到 Claude Code 在 `/login` 时看到的东西：给开发者的短码、浏览器 URL、十分钟有效期和五秒轮询间隔
 
 ```bash
 curl -X POST http://localhost:4000/claude_code_gateway/oauth/device_authorization
@@ -82,7 +82,7 @@ curl -X POST http://localhost:4000/claude_code_gateway/oauth/device_authorizatio
 }
 ```
 
-Polling the token endpoint before the browser sign-in has finished answers `authorization_pending`, which is what Claude Code waits on
+在浏览器登录完成之前轮询令牌端点会回答 `authorization_pending`，Claude Code 正是在等待这个
 
 ```bash
 curl -X POST http://localhost:4000/claude_code_gateway/oauth/token \
@@ -94,7 +94,7 @@ curl -X POST http://localhost:4000/claude_code_gateway/oauth/token \
 {"error": "authorization_pending"}
 ```
 
-Once the developer has approved the code in the browser (the next section shows that leg), the same poll answers the session token with a refresh token next to it, served with `cache-control: no-store`. `expires_in` is `LITELLM_CLI_JWT_EXPIRATION_HOURS` in seconds, and `user_id` and `team_id` name the user and team the session is scoped to
+开发者在浏览器中批准短码之后（下一节展示这一步），同样的轮询就会回答会话令牌，旁边还带着一张刷新令牌，响应带 `cache-control: no-store`。`expires_in` 是以秒表示的 `LITELLM_CLI_JWT_EXPIRATION_HOURS`，`user_id` 与 `team_id` 标明会话限定的用户和团队
 
 ```json
 {
@@ -107,7 +107,7 @@ Once the developer has approved the code in the browser (the next section shows 
 }
 ```
 
-Renewal is the `refresh_token` grant on the same endpoint, with no `client_id`, which is exactly what Claude Code sends. The response has the same shape with a new session token and a new refresh token, and the refresh token just presented is spent
+续期是对同一端点的 `refresh_token` 授权，且不带 `client_id`，这正是 Claude Code 发送的内容。响应结构相同，包含新的会话令牌和新的刷新令牌，而刚出示的那张刷新令牌随即作废
 
 ```bash
 curl -X POST http://localhost:4000/claude_code_gateway/oauth/token \
@@ -115,7 +115,7 @@ curl -X POST http://localhost:4000/claude_code_gateway/oauth/token \
   -d refresh_token="$REFRESH_TOKEN"
 ```
 
-A refresh token presented a second time, one that was revoked, or a value that was never a refresh token answers `400 invalid_grant`
+第二次出示的刷新令牌、已被撤销的令牌，或从来不是刷新令牌的值，都会回答 `400 invalid_grant`
 
 ```json
 {
@@ -124,7 +124,7 @@ A refresh token presented a second time, one that was revoked, or a value that w
 }
 ```
 
-Sign-out is [RFC 7009](https://www.rfc-editor.org/rfc/rfc7009) revocation on the `revocation_endpoint`. `/logout` posts the session token and the refresh token there, one request each. Revoking the refresh token is what ends the sign-in; the session token is stateless and expires on its own, so its request changes nothing. The endpoint answers `200` with `{}` whether or not it recognizes the token, so calling it twice is safe
+登出是 `revocation_endpoint` 上的 [RFC 7009](https://www.rfc-editor.org/rfc/rfc7009) 撤销。`/logout` 会把会话令牌和刷新令牌各发一次请求到那里。撤销刷新令牌才是真正终结登录的动作；会话令牌是无状态的、会自行过期，所以它的请求没有任何效果。无论端点是否认识这个令牌，它都回答 `200` 和 `{}`，因此调用两次也是安全的
 
 ```bash
 curl -X POST http://localhost:4000/claude_code_gateway/oauth/revoke \
@@ -132,9 +132,9 @@ curl -X POST http://localhost:4000/claude_code_gateway/oauth/revoke \
   -d token_type_hint=refresh_token
 ```
 
-## 3. Point Claude Code at the proxy
+## 3. 把 Claude Code 指向代理
 
-Claude Code opens `/login` on the gateway screen only when the gateway URL comes from a managed settings file. Those keys are ignored in a developer's own `~/.claude/settings.json`, so deploy this file through your device management tooling or write it directly: `/Library/Application Support/ClaudeCode/managed-settings.json` on macOS, `/etc/claude-code/managed-settings.json` on Linux and WSL, `C:\Program Files\ClaudeCode\managed-settings.json` on Windows
+只有当网关 URL 来自托管设置文件时，Claude Code 的 `/login` 才会打开网关界面。这些键在开发者自己的 `~/.claude/settings.json` 里会被忽略，所以请通过设备管理工具下发这个文件，或直接写入：macOS 上是 `/Library/Application Support/ClaudeCode/managed-settings.json`，Linux 与 WSL 上是 `/etc/claude-code/managed-settings.json`，Windows 上是 `C:\Program Files\ClaudeCode\managed-settings.json`
 
 ```json
 {
@@ -143,47 +143,47 @@ Claude Code opens `/login` on the gateway screen only when the gateway URL comes
 }
 ```
 
-The URL is the `issuer` from the discovery document, with the `/claude_code_gateway` path. If developer machines route HTTPS through a corporate proxy, add the LiteLLM host to `NO_PROXY` so the CLI connects to it directly, and if your internal network is numbered from public IPv4 space you own, list those blocks in the `gatewayInternalNetworks` managed setting (Claude Code v2.1.268 or later); both are covered in Anthropic's [gateway prerequisites](https://code.claude.com/docs/en/claude-apps-gateway#prerequisites)
+这个 URL 就是 discovery 文档中的 `issuer`，带上 `/claude_code_gateway` 路径。如果开发者的机器经由公司代理走 HTTPS，请把 LiteLLM 主机加进 `NO_PROXY`，让 CLI 直连它；如果你的内网使用了你自有的公网 IPv4 段，请在 `gatewayInternalNetworks` 托管设置中列出这些网段（需要 Claude Code v2.1.268 或更高版本）；这两点在 Anthropic 的[网关前置条件](https://code.claude.com/docs/en/claude-apps-gateway#prerequisites)中都有说明
 
-With the file in place, run `claude` (or `/login` in a running session). The gateway screen shows the URL from managed settings
+文件就位后，运行 `claude`（或在运行中的会话里执行 `/login`）。网关界面会显示托管设置里的 URL
 
 <Image img={require('../../img/claude_code_gateway/gateway_detected.png')} style={{ width: '800px', height: 'auto' }} />
 
-On the first connection Claude Code asks the developer to trust the gateway, since a trusted gateway can push settings to the machine. This is asked once per gateway host
+首次连接时，Claude Code 会请开发者信任该网关，因为受信任的网关可以向这台机器推送设置。每个网关主机只询问一次
 
 <Image img={require('../../img/claude_code_gateway/trust_gateway.png')} style={{ width: '800px', height: 'auto' }} />
 
-Claude Code then shows the verification code and opens the browser on the proxy's SSO login. If the browser does not open, the developer visits the URL shown
+随后 Claude Code 显示验证码，并打开浏览器进入代理的 SSO 登录页。如果浏览器没有自动打开，开发者可以手动访问显示的 URL
 
 <Image img={require('../../img/claude_code_gateway/device_code.png')} style={{ width: '800px', height: 'auto' }} />
 
-The browser goes through your identity provider (a browser already signed in to the provider lands on the next page without a prompt) and then asks for the code from the terminal
+浏览器走完你的身份提供商（已在该提供商登录过的浏览器会直接进入下一页，无需再次输入）之后，会要求输入终端上的验证码
 
 <Image img={require('../../img/claude_code_gateway/browser_verification_code.png')} style={{ width: '800px', height: 'auto' }} />
 
-After Continue, the browser confirms the login and the terminal picks it up on its next poll
+点击 Continue 后，浏览器确认登录，终端在下一次轮询时收到结果
 
 <Image img={require('../../img/claude_code_gateway/browser_login_complete.png')} style={{ width: '800px', height: 'auto' }} />
 
 <Image img={require('../../img/claude_code_gateway/connected.png')} style={{ width: '800px', height: 'auto' }} />
 
-From here Claude Code continues with its usual first-run prompts (security notes and workspace trust) and lands on the prompt, showing **Cloud gateway** next to the model. Requests hit `POST /claude_code_gateway/v1/messages` on the proxy with the developer's token, and each one shows up in the proxy's logs and spend under that developer's user and team
+从这里开始，Claude Code 继续它的常规首次运行提示（安全说明与工作区信任），最后停在提示符上，模型旁边显示 **Cloud gateway**。请求会带着开发者的令牌命中代理上的 `POST /claude_code_gateway/v1/messages`，每一条都会以该开发者的用户和团队出现在代理的日志与花费中
 
 <Image img={require('../../img/claude_code_gateway/signed_in_session.png')} style={{ width: '800px', height: 'auto' }} />
 
-### Session lifetime and sign-out
+### 会话生命周期与登出 {#session-lifetime-and-sign-out}
 
-Claude Code stores the session token together with the refresh token. Five minutes before the session token expires (24 hours by default), it posts the refresh token to the token endpoint and stores the new session token and refresh token it gets back, so a developer who keeps using Claude Code is not sent back to the browser. Each refresh token is single-use and lives 14 days, and every renewal issues a new one, so a session ends after 14 days without a renewal, and Claude Code asks for `/login` once the session token it holds expires. Two Claude Code terminals on one machine share the stored credential but renew on their own, so the second one to renew presents the refresh token the first already rotated, is refused (one or more `400`s on `/claude_code_gateway/oauth/token` in the proxy's access log) and carries on with the credential the first terminal saved
+Claude Code 会把会话令牌和刷新令牌一起保存。在会话令牌过期前五分钟（默认 24 小时），它会向令牌端点提交刷新令牌，并保存返回的新会话令牌与新刷新令牌，因此持续使用 Claude Code 的开发者不会被踢回浏览器。每张刷新令牌只能用一次、有效期 14 天，且每次续期都会发一张新的，所以一个会话在 14 天没有续期后结束，Claude Code 会在它持有的会话令牌过期后要求重新 `/login`。同一台机器上的两个 Claude Code 终端共享保存的凭据，但各自独立续期，因此后续期的那个会出示前者已经轮换过的刷新令牌、被拒绝（代理访问日志里出现一次或多次 `400`，来自 `/claude_code_gateway/oauth/token`），然后继续使用前者保存的凭据
 
-Every renewal re-reads the developer's user record and team membership in LiteLLM. Deactivating or deleting the user in LiteLLM, or removing them from the team the session was issued for, refuses the next renewal with `400 invalid_grant`, and Claude Code asks for `/login` once the current session token expires, within `LITELLM_CLI_JWT_EXPIRATION_HOURS`. A deleted user's requests to `/claude_code_gateway/v1/messages` answer `401` right away, before that session token expires. Deprovisioning a developer at the identity provider alone does not end a session in progress, because renewal checks LiteLLM's own user and team state and not the identity provider, so that session keeps renewing until 14 days pass without a renewal. Deactivate the user in LiteLLM as well to end it sooner
+每次续期都会重新读取开发者在 LiteLLM 中的用户记录和团队成员关系。在 LiteLLM 中停用或删除该用户，或把他移出会话所归属的团队，都会让下一次续期以 `400 invalid_grant` 被拒绝，Claude Code 会在当前会话令牌过期后（`LITELLM_CLI_JWT_EXPIRATION_HOURS` 之内）要求重新 `/login`。被删除的用户对 `/claude_code_gateway/v1/messages` 的请求会在会话令牌过期之前就直接回答 `401`。仅在身份提供商一侧停用开发者并不会结束进行中的会话，因为续期检查的是 LiteLLM 自己的用户与团队状态，而不是身份提供商，该会话会一直续期下去，直到 14 天没有任何续期。想让会话更早结束，请在 LiteLLM 中也把该用户停用
 
-`/logout` posts the session token and the refresh token to `POST /claude_code_gateway/oauth/revoke`, the `revocation_endpoint` from the discovery document, then removes the stored credential. Revoking the refresh token ends that sign-in, since every refresh token rotated from it, whoever holds one, is refused from then on. The session token itself is self-contained and is not revoked; it stays valid until it expires
+`/logout` 会把会话令牌和刷新令牌提交到 `POST /claude_code_gateway/oauth/revoke`（discovery 文档中的 `revocation_endpoint`），然后删除保存的凭据。撤销刷新令牌就终结了这次登录，因为从它轮换出的每一张刷新令牌，无论在谁手上，此后都会被拒绝。会话令牌本身是自包含的，不会被撤销；它保持有效直到自然过期
 
-Renewal and revocation need LiteLLM v1.106.0 or later (first in `v1.106.0-rc.1`). Earlier releases issue no refresh token and answer every refresh with `401`, so Claude Code asks for `/login` again at every expiry, and during a rolling upgrade a renewal served by a replica still on the previous release does the same for that developer once
+续期与撤销需要 LiteLLM v1.106.0 或更高版本（最早出现在 `v1.106.0-rc.1`）。更早的版本不发放刷新令牌，并对每次刷新回答 `401`，于是 Claude Code 每到过期就要求重新 `/login`；滚动升级期间，由仍停留在旧版本的副本处理的续期对该开发者也会出现同样的情况一次
 
-## 4. Push managed settings from the proxy
+## 4. 从代理推送托管设置 {#4-push-managed-settings-from-the-proxy}
 
-Anything you put under `claude_code_gateway_managed_settings` is served verbatim as the organization's managed settings to every client signed in through the gateway. The value is a Claude Code [managed settings](https://code.claude.com/docs/en/managed-settings) document, so the same keys work: `permissions`, `env`, hooks, allowed tools, and so on. Claude Code fetches it at startup and again every hour, and locked keys cannot be overridden locally
+凡是你放在 `claude_code_gateway_managed_settings` 下的内容，都会原样作为组织托管设置下发给每个经由网关登录的客户端。它的值是一份 Claude Code [managed settings](https://code.claude.com/docs/en/managed-settings) 文档，所以同样的键都适用：`permissions`、`env`、hooks、允许的工具等。Claude Code 会在启动时拉取它，之后每小时再拉取一次，且被锁定的键无法在本地覆盖
 
 ```yaml
 general_settings:
@@ -199,7 +199,7 @@ general_settings:
       OTEL_EXPORTER_OTLP_ENDPOINT: https://litellm.internal.example.com/claude_code_gateway
 ```
 
-The endpoint is `GET /claude_code_gateway/managed/settings`, authenticated with the CLI token (any LiteLLM key works for checking it). The response wraps your block in the `{uuid, checksum, settings}` envelope Claude Code expects, where both ids are the SHA-256 of the canonical JSON, and the same value is returned as an `ETag`. Claude Code sends it back as `If-None-Match` on the hourly refresh and gets `304 Not Modified` until the block changes. When `claude_code_gateway_managed_settings` is unset, the endpoint answers `404`, which the CLI reads as "no managed policy"
+端点是 `GET /claude_code_gateway/managed/settings`，用 CLI 令牌认证（任何 LiteLLM 密钥都可以用来检查它）。响应会把你的配置块包进 Claude Code 期望的 `{uuid, checksum, settings}` 信封，两个 id 都是规范化 JSON 的 SHA-256，同一个值也作为 `ETag` 返回。Claude Code 在每小时刷新时以 `If-None-Match` 回传它，在配置块变化之前得到 `304 Not Modified`。当 `claude_code_gateway_managed_settings` 未设置时，端点回答 `404`，CLI 将其解读为“没有托管策略”
 
 ```bash
 curl -s http://localhost:4000/claude_code_gateway/managed/settings \
@@ -223,21 +223,21 @@ curl -s http://localhost:4000/claude_code_gateway/managed/settings \
 }
 ```
 
-Some settings need the developer's approval the first time they apply. A telemetry destination is one of them: Claude Code shows where telemetry will go and applies the block only once the developer accepts, so tell your developers to expect this screen
+某些设置在首次生效时需要开发者批准。遥测目的地就是其中之一：Claude Code 会展示遥测将发往何处，并且只在开发者接受之后才应用整个配置块，所以请提前告诉你的开发者会看到这个界面
 
 <Image img={require('../../img/claude_code_gateway/managed_settings_approval.png')} style={{ width: '800px', height: 'auto' }} />
 
-## 5. Telemetry
+## 5. 遥测
 
-In sessions signed in through `/login`, Claude Code sends its OpenTelemetry exports (OTLP over HTTP; gRPC is not supported on gateway sessions) to the gateway rather than to a locally set `OTEL_EXPORTER_OTLP_ENDPOINT`, unless a managed setting names another collector. The `env` block above turns the exporters on and points them at the proxy, which serves `POST /claude_code_gateway/v1/metrics`, `/v1/logs`, and `/v1/traces`, authenticated with the same token, and answers `200`. Today the proxy accepts these exports and discards them; per-request usage, spend, and logs come from the proxy's own logging on `/claude_code_gateway/v1/messages`, not from the OTLP stream. If you already collect Claude Code telemetry, set `OTEL_EXPORTER_OTLP_ENDPOINT` in the managed settings to your collector instead
+在经由 `/login` 登录的会话中，Claude Code 会把它的 OpenTelemetry 导出（OTLP over HTTP；网关会话不支持 gRPC）发给网关，而不是发给本地设置的 `OTEL_EXPORTER_OTLP_ENDPOINT`，除非某个托管设置指定了另一个收集器。上文 `env` 块会打开导出器并把它们指向代理，代理提供 `POST /claude_code_gateway/v1/metrics`、`/v1/logs` 和 `/v1/traces`，用同一张令牌认证并回答 `200`。目前代理接受这些导出后直接丢弃；每请求的用量、花费和日志来自代理自身在 `/claude_code_gateway/v1/messages` 上的日志，而不是 OTLP 流。如果你已经在收集 Claude Code 遥测，请在托管设置中把 `OTEL_EXPORTER_OTLP_ENDPOINT` 设为你的收集器
 
-## Deployment topologies
+## 部署拓扑
 
-**Claude Code to LiteLLM.** The setup on this page: developers sign in through LiteLLM, LiteLLM holds the provider credentials, and the proxy's [model access](../proxy/virtual_keys), [budgets](../proxy/users), [rate limits](../proxy/users), and [logging](../proxy/logging) apply per user and team. This is the topology to pick when LiteLLM is already your gateway for other clients
+**Claude Code 到 LiteLLM。** 即本页所述的架构：开发者通过 LiteLLM 登录，LiteLLM 持有提供商凭据，代理的[模型访问](../proxy/virtual_keys)、[预算](../proxy/users)、[速率限制](../proxy/users)和[日志](../proxy/logging)都按用户与团队生效。当 LiteLLM 已经是其他客户端的网关时，选这个拓扑
 
-**Claude Code to LiteLLM behind a load balancer.** The same thing with several replicas: `PROXY_BASE_URL` names the balancer's origin so the discovery document and the browser URL point developers at an address they reach, TLS terminates at the balancer on a private hostname, and Redis is configured so the device flow completes on any replica. Sticky sessions are not needed
+**Claude Code 到负载均衡器后面的 LiteLLM。** 同样的架构，但带多个副本：`PROXY_BASE_URL` 写均衡器的源站，让 discovery 文档和浏览器 URL 指向开发者能访问到的地址，TLS 在私有主机名上的均衡器处终结，并配置 Redis 让设备流程可以在任何副本上完成。不需要粘性会话
 
-**Claude Code to the Claude apps gateway to LiteLLM.** Anthropic offers no hosted gateway; the [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway) is software you run yourself. If you already run it (for its IdP-group policies, or because Claude Desktop connects through it), it can front LiteLLM as an `anthropic` upstream whose `base_url` is the proxy and whose `api_key` is a LiteLLM virtual key. Set `forward_user_identity: true` on that upstream and the Claude apps gateway adds `x-litellm-end-user-id` (the developer's email) to every request it forwards; LiteLLM reads that header as the [customer id](../proxy/customers) without any extra configuration, so spend is tracked per developer even though the proxy sees one key. A `429` from LiteLLM on such a request is returned to the developer as-is instead of failing over to another upstream (Claude apps gateway v2.1.267 or later), so per-customer budgets and rate limits hold. In this topology the sign-in and managed settings are the Claude apps gateway's, and `enable_claude_code_gateway` stays off on LiteLLM
+**Claude Code 到 Claude apps gateway 再到 LiteLLM。** Anthropic 不提供托管网关；[Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway) 是需要你自己运行的软件。如果你已经在跑它（为了它的 IdP 分组策略，或因为 Claude Desktop 经由它接入），它可以作为 `anthropic` 上游前置在 LiteLLM 之前，其 `base_url` 指向代理、`api_key` 是一把 LiteLLM 虚拟密钥。在该上游上设置 `forward_user_identity: true`，Claude apps gateway 就会在它转发的每个请求上附加 `x-litellm-end-user-id`（开发者的邮箱）；LiteLLM 无需额外配置就把该请求头读作[客户 ID](../proxy/customers)，因此即使代理只看到一把密钥，花费也能按开发者追踪。这类请求上来自 LiteLLM 的 `429` 会原样返回给开发者，而不是故障转移到另一个上游（Claude apps gateway v2.1.267 或更高版本），所以按客户的预算与速率限制依然有效。在这个拓扑中，登录与托管设置都归 Claude apps gateway 管，LiteLLM 上的 `enable_claude_code_gateway` 保持关闭
 
 ```yaml
 upstreams:
@@ -248,25 +248,25 @@ upstreams:
     forward_user_identity: true
 ```
 
-## Known limits
+## 已知限制 {#known-limits}
 
-Revocation covers the refresh token only. The session token is self-contained, so after `/logout` the session token a developer held keeps working until it expires, within `LITELLM_CLI_JWT_EXPIRATION_HOURS`
+撤销只覆盖刷新令牌。会话令牌是自包含的，因此 `/logout` 之后开发者手中的会话令牌会继续有效，直到在 `LITELLM_CLI_JWT_EXPIRATION_HOURS` 内自然过期
 
-A replayed refresh token is refused on its own and ends nothing else, so a copy of a refresh token that renews before the real one keeps its chain alive. The real Claude Code drops its refresh token on that refusal, which leaves `/logout` nothing to revoke, so deactivating or deleting the user in LiteLLM, or removing them from the team, is what ends that chain
+被重放的刷新令牌本身会被拒绝，但不会牵连其他东西，所以一张抢在真令牌之前完成续期的刷新令牌副本能让这条链延续下去。真正的 Claude Code 在这次拒绝后会丢弃自己的刷新令牌，让 `/logout` 无令牌可撤销，因此终结这条链的办法是在 LiteLLM 中停用或删除该用户，或把他移出团队
 
-The refresh token is signed with the MCP gateway's session signing keys, derived from `master_key` unless `general_settings.mcp_session_token_signing` is set. On a proxy where that block cannot be loaded, sign-in still succeeds but returns no refresh token and the proxy logs the fault, so the developer is back to signing in at every expiry until it is fixed
+刷新令牌用 MCP 网关的会话签名密钥签名，除非设置了 `general_settings.mcp_session_token_signing`，否则从 `master_key` 派生。在无法加载该配置块的代理上，登录仍然成功但不返回刷新令牌，代理会记录这个故障，于是开发者在修复之前每到过期就得重新登录
 
-The token is scoped to the first team on the developer's user record. A developer who belongs to several teams has no team picker in this flow and gets the first team's models and budget; `lite login` offers the picker if a developer needs a token for another team
+令牌限定在开发者用户记录上的第一个团队。属于多个团队的开发者在这个流程中没有团队选择器，拿到的是第一个团队的模型和预算；开发者需要其他团队的令牌时，`lite login` 提供选择器
 
-Two endpoints of the protocol are not served: `GET /claude_code_gateway/v1/models` and `HEAD /claude_code_gateway/api/hello` answer `404`. Sign-in, managed settings, and inference do not depend on them. Model discovery through `/v1/models` is off in Claude Code unless `CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY=1` is set, and with the endpoint unserved the `/model` picker shows Claude Code's built-in list, which is why the proxy config keeps the `anthropic/*` wildcard. The team's model list still decides which of those models a developer may use
+协议中的两个端点不提供服务：`GET /claude_code_gateway/v1/models` 和 `HEAD /claude_code_gateway/api/hello` 回答 `404`。登录、托管设置和推理都不依赖它们。在 Claude Code 中，除非设置了 `CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY=1`，经 `/v1/models` 的模型发现是关闭的，而在这个端点不提供服务的情况下，`/model` 选择器显示的是 Claude Code 内置列表，这正是代理配置保留 `anthropic/*` 通配的原因。团队模型列表仍决定开发者可以使用的模型范围
 
-`enable_claude_code_gateway`, `claude_code_gateway_managed_settings`, and `allow_cli_sso_verification_uri_complete` are read from `general_settings` in `config.yaml` only; they cannot be set from the Admin UI or the database
+`enable_claude_code_gateway`、`claude_code_gateway_managed_settings` 和 `allow_cli_sso_verification_uri_complete` 只从 `config.yaml` 的 `general_settings` 读取；它们无法从管理界面或数据库设置
 
-Claude Code disables server-side WebSearch on gateway sessions and uses the 5-minute prompt cache TTL rather than the 1-hour one, because it cannot see which upstream a gateway routes to. Both are Claude Code behaviors for any gateway, LiteLLM included
+Claude Code 在网关会话上禁用服务端 WebSearch，并使用 5 分钟的提示词缓存 TTL 而不是 1 小时的那个，因为它看不到网关把请求路由到了哪个上游。这两点都是 Claude Code 对任何网关的固有行为，LiteLLM 也不例外
 
-## Related docs
+## 相关文档
 
-- [CLI SSO Authentication](../proxy/cli_sso): the device flow the gateway reuses, token lifetime, the PKCE sign-in whose refresh token family and revocation this gateway reuses, and the native client contract
-- [SSO for Admin UI](../proxy/admin_ui_sso): configuring Google, Microsoft, Okta, or generic OIDC on the proxy
-- [Claude Code with Okta SSO (JWT Auth)](./claude_code_okta_sso): the `apiKeyHelper` alternative, where Claude Code sends the IdP token itself
-- [Claude Code Quickstart](./claude_responses_api): basic Claude Code with LiteLLM setup using an API key
+- [CLI SSO Authentication](../proxy/cli_sso)：网关复用的设备流程、令牌生命周期、PKCE 登录（本网关复用其刷新令牌族与撤销机制），以及原生客户端契约
+- [SSO for Admin UI](../proxy/admin_ui_sso)：在代理上配置 Google、Microsoft、Okta 或通用 OIDC
+- [Claude Code with Okta SSO (JWT Auth)](./claude_code_okta_sso)：`apiKeyHelper` 替代方案，由 Claude Code 自己发送 IdP 令牌
+- [Claude Code 快速上手](./claude_responses_api)：用 API 密钥完成基础 Claude Code + LiteLLM 配置

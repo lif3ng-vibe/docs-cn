@@ -1,21 +1,21 @@
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Claude Agent SDK with LiteLLM
+# 搭配 LiteLLM 使用 Claude Agent SDK
 
-Use Anthropic's Claude Agent SDK with any LLM provider through LiteLLM Proxy.
+通过 LiteLLM 代理，让 Anthropic 的 Claude Agent SDK 搭配任意 LLM 提供商使用。
 
-The Claude Agent SDK provides a high-level interface for building AI agents. By pointing it to LiteLLM, you can use the same agent code with OpenAI, Bedrock, Azure, Vertex AI, or any other provider.
+Claude Agent SDK 为构建 AI 智能体提供了高层接口。只要把它指向 LiteLLM，同一份智能体代码就能跑在 OpenAI、Bedrock、Azure、Vertex AI 或任何其他提供商上。
 
-## Quick Start
+## 快速上手
 
-### 1. Install Dependencies
+### 1. 安装依赖
 
 ```bash
 uv add claude-agent-sdk
 ```
 
-### 2. Start LiteLLM Proxy
+### 2. 启动 LiteLLM 代理
 
 ```yaml title="config.yaml" showLineNumbers
 model_list:
@@ -39,12 +39,12 @@ model_list:
 litellm --config config.yaml
 ```
 
-### 3. Point Agent SDK to LiteLLM
+### 3. 把 Agent SDK 指向 LiteLLM
 
-| Environment Variable | Value | Description |
+| 环境变量 | 值 | 说明 |
 |---------------------|-------|-------------|
-| `ANTHROPIC_BASE_URL` | `http://localhost:4000` | LiteLLM proxy URL |
-| `ANTHROPIC_API_KEY` | `sk-<your-api-key>` | Your LiteLLM API key (not Anthropic key) |
+| `ANTHROPIC_BASE_URL` | `http://localhost:4000` | LiteLLM 代理 URL |
+| `ANTHROPIC_API_KEY` | `sk-<your-api-key>` | 你的 LiteLLM API 密钥（不是 Anthropic 密钥） |
 
 ```python title="agent.py" showLineNumbers
 import os
@@ -73,22 +73,22 @@ async with ClaudeSDKClient(options=options) as client:
 
 
 
-## Why Use LiteLLM with Agent SDK?
+## 为什么要在 Agent SDK 前面加一层 LiteLLM？
 
-| Feature | Benefit |
+| 功能 | 收益 |
 |---------|---------|
-| **Multi-Provider** | Use the same agent code with OpenAI, Bedrock, Azure, Vertex AI, etc. |
-| **Cost Tracking** | Track spending across all agent conversations |
-| **Rate Limiting** | Set budgets and limits on agent usage |
-| **Load Balancing** | Distribute requests across multiple API keys or regions |
-| **Fallbacks** | Automatically retry with different models if one fails |
+| **多提供商** | 同一份智能体代码可跑在 OpenAI、Bedrock、Azure、Vertex AI 等之上 |
+| **成本追踪** | 追踪所有智能体会话的花费 |
+| **速率限制** | 为智能体用量设置预算与上限 |
+| **负载均衡** | 把请求分发到多个 API 密钥或区域 |
+| **回退机制** | 某个模型失败时自动换其他模型重试 |
 
-## Complete Example
+## 完整示例
 
-See our [cookbook example](https://github.com/BerriAI/litellm/tree/main/cookbook/anthropic_agent_sdk) for a complete interactive CLI agent that:
-- Streams responses in real-time
-- Switches between models dynamically
-- Fetches available models from the proxy
+我们的 [cookbook 示例](https://github.com/BerriAI/litellm/tree/main/cookbook/anthropic_agent_sdk)包含一个完整的交互式 CLI 智能体，它可以：
+- 实时流式输出响应
+- 在多个模型之间动态切换
+- 从代理拉取可用模型列表
 
 ```bash
 # Clone and run the example
@@ -98,8 +98,8 @@ uv add -r requirements.txt
 python main.py
 ```
 
-## Related Resources
+## 相关资源
 
-- [Claude Agent SDK Documentation](https://github.com/anthropics/anthropic-agent-sdk)
-- [LiteLLM Proxy Quick Start](../proxy/quick_start)
-- [Complete Cookbook Example](https://github.com/BerriAI/litellm/tree/main/cookbook/anthropic_agent_sdk)
+- [Claude Agent SDK 文档](https://github.com/anthropics/anthropic-agent-sdk)
+- [LiteLLM 代理快速上手](../proxy/quick_start)
+- [完整 Cookbook 示例](https://github.com/BerriAI/litellm/tree/main/cookbook/anthropic_agent_sdk)

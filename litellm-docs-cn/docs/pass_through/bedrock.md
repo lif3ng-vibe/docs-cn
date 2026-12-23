@@ -1,25 +1,25 @@
-# Bedrock (boto3) SDK
+# Bedrock（boto3）SDK
 
-Pass-through endpoints for Bedrock - call provider-specific endpoint, in native format (no translation).
+面向 Bedrock 的透传端点——以原生格式调用提供商特有的端点（不做任何转换）。
 
-| Feature | Supported | Notes | 
+| 功能 | 支持情况 | 说明 | 
 |-------|-------|-------|
-| Cost Tracking | ✅ | For `/invoke` and `/converse` endpoints |
-| Load Balancing | ✅ | You can load balance `/invoke`, `/converse` routes across multiple deployments| Logging | ✅ | works across all integrations |
-| End-user Tracking | ❌ | [Tell us if you need this](https://github.com/BerriAI/litellm/issues/new) |
-| Streaming | ✅ | |
+| 成本追踪 | ✅ | 适用于 `/invoke` 与 `/converse` 端点 |
+| 负载均衡 | ✅ | 可以在多个部署之间对 `/invoke`、`/converse` 路由做负载均衡| 日志 | ✅ | 适用于所有集成 |
+| 终端用户追踪 | ❌ | [如果你需要这个功能请告诉我们](https://github.com/BerriAI/litellm/issues/new) |
+| 流式 | ✅ | |
 
-Just replace `https://bedrock-runtime.{aws_region_name}.amazonaws.com` with `LITELLM_PROXY_BASE_URL/bedrock` 🚀
+只需把 `https://bedrock-runtime.{aws_region_name}.amazonaws.com` 替换为 `LITELLM_PROXY_BASE_URL/bedrock` 🚀
 
-## Overview
+## 概览
 
-LiteLLM supports two ways to call Bedrock endpoints:
+LiteLLM 支持两种调用 Bedrock 端点的方式：
 
-### 1. **Using config.yaml** (Recommended for model endpoints)
+### 1. **使用 config.yaml**（模型端点推荐）
 
-Define your Bedrock models in `config.yaml` and reference them by name. The proxy handles authentication and routing.
+在 `config.yaml` 中定义 Bedrock 模型并按名称引用。代理会处理认证与路由。
 
-**Use for**: `/converse`, `/converse-stream`, `/invoke`, `/invoke-with-response-stream`
+**适用于**：`/converse`、`/converse-stream`、`/invoke`、`/invoke-with-response-stream`
 
 ```yaml showLineNumbers
 model_list:
@@ -37,11 +37,11 @@ curl -X POST 'http://0.0.0.0:4000/bedrock/model/my-bedrock-model/converse' \
 -d '{"messages": [{"role": "user", "content": [{"text": "Hello"}]}]}'
 ```
 
-### 2. **Direct passthrough** (For non-model endpoints)
+### 2. **直接透传**（非模型端点）
 
-Set AWS credentials via environment variables and call Bedrock endpoints directly.
+通过环境变量设置 AWS 凭据，然后直接调用 Bedrock 端点。
 
-**Use for**: Guardrails, Knowledge Bases, Agents, and other non-model endpoints
+**适用于**：防护栏（Guardrails）、知识库（Knowledge Bases）、Agents 以及其他非模型端点
 
 ```bash showLineNumbers
 export AWS_ACCESS_KEY_ID=""
@@ -56,15 +56,15 @@ curl "http://0.0.0.0:4000/bedrock/guardrail/my-guardrail-id/version/1/apply" \
 -d '{"contents": [{"text": {"text": "Hello"}}], "source": "INPUT"}'
 ```
 
-Supports **ALL** Bedrock Endpoints (including streaming).
+支持**全部** Bedrock 端点（包括流式）。
 
-[**See All Bedrock Endpoints**](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_Converse.html)
+[**查看所有 Bedrock 端点**](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_Converse.html)
 
-## Quick Start
+## 快速上手
 
-Let's call the Bedrock [`/converse` endpoint](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_Converse.html)
+我们来调用 Bedrock 的 [`/converse` 端点](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_Converse.html)
 
-1. Create a `config.yaml` file with your Bedrock model
+1. 创建一个包含你的 Bedrock 模型的 `config.yaml` 文件
 
 ```yaml showLineNumbers
 model_list:
@@ -75,14 +75,14 @@ model_list:
       custom_llm_provider: bedrock
 ```
 
-Set your AWS credentials:
+设置你的 AWS 凭据：
 
 ```bash showLineNumbers
 export AWS_ACCESS_KEY_ID=""  # Access key
 export AWS_SECRET_ACCESS_KEY="" # Secret access key
 ```
 
-2. Start LiteLLM Proxy 
+2. 启动 LiteLLM 代理 
 
 ```bash showLineNumbers
 litellm --config config.yaml
@@ -90,9 +90,9 @@ litellm --config config.yaml
 # RUNNING on http://0.0.0.0:4000
 ```
 
-3. Test it! 
+3. 测试一下！ 
 
-Let's call the Bedrock converse endpoint using the model name from config:
+使用 config 中的模型名称调用 Bedrock converse 端点：
 
 ```bash showLineNumbers
 curl -X POST 'http://0.0.0.0:4000/bedrock/model/my-bedrock-model/converse' \
@@ -111,11 +111,11 @@ curl -X POST 'http://0.0.0.0:4000/bedrock/model/my-bedrock-model/converse' \
 }'
 ```
 
-## Setup with config.yaml
+## 使用 config.yaml 配置
 
-Use config.yaml to define Bedrock models and use them via passthrough endpoints.
+用 config.yaml 定义 Bedrock 模型，然后经由透传端点使用它们。
 
-### 1. Define models in config.yaml
+### 1. 在 config.yaml 中定义模型
 
 ```yaml showLineNumbers
 model_list:
@@ -132,7 +132,7 @@ model_list:
       custom_llm_provider: bedrock
 ```
 
-### 2. Start proxy with config
+### 2. 用配置启动代理
 
 ```bash showLineNumbers
 litellm --config config.yaml
@@ -140,9 +140,9 @@ litellm --config config.yaml
 # RUNNING on http://0.0.0.0:4000
 ```
 
-### 3. Call Bedrock Converse endpoint
+### 3. 调用 Bedrock Converse 端点
 
-Use the `model_name` from config in the URL path:
+在 URL 路径中使用 config 里的 `model_name`：
 
 ```bash showLineNumbers
 curl -X POST 'http://0.0.0.0:4000/bedrock/model/my-claude-model/converse' \
@@ -162,9 +162,9 @@ curl -X POST 'http://0.0.0.0:4000/bedrock/model/my-claude-model/converse' \
 }'
 ```
 
-### 4. Call Bedrock Converse Stream endpoint
+### 4. 调用 Bedrock Converse Stream 端点
 
-For streaming responses, use the `/converse-stream` endpoint:
+流式响应请使用 `/converse-stream` 端点：
 
 ```bash showLineNumbers
 curl -X POST 'http://0.0.0.0:4000/bedrock/model/my-claude-model/converse-stream' \
@@ -184,24 +184,24 @@ curl -X POST 'http://0.0.0.0:4000/bedrock/model/my-claude-model/converse-stream'
 }'
 ```
 
-### Supported Bedrock Endpoints with config.yaml
+### config.yaml 下支持的 Bedrock 端点
 
-When using models from config.yaml, you can call any Bedrock endpoint:
+使用 config.yaml 中的模型时，可以调用任意 Bedrock 端点：
 
-| Endpoint | Description | Example |
+| 端点 | 说明 | 示例 |
 |----------|-------------|---------|
 | `/model/{model_name}/converse` | Converse API | `http://0.0.0.0:4000/bedrock/model/my-claude-model/converse` |
-| `/model/{model_name}/converse-stream` | Streaming Converse | `http://0.0.0.0:4000/bedrock/model/my-claude-model/converse-stream` |
-| `/model/{model_name}/invoke` | Legacy Invoke API | `http://0.0.0.0:4000/bedrock/model/my-claude-model/invoke` |
-| `/model/{model_name}/invoke-with-response-stream` | Legacy Streaming | `http://0.0.0.0:4000/bedrock/model/my-claude-model/invoke-with-response-stream` |
+| `/model/{model_name}/converse-stream` | 流式 Converse | `http://0.0.0.0:4000/bedrock/model/my-claude-model/converse-stream` |
+| `/model/{model_name}/invoke` | 旧版 Invoke API | `http://0.0.0.0:4000/bedrock/model/my-claude-model/invoke` |
+| `/model/{model_name}/invoke-with-response-stream` | 旧版流式 | `http://0.0.0.0:4000/bedrock/model/my-claude-model/invoke-with-response-stream` |
 
-The proxy automatically resolves the `model_name` to the actual Bedrock model ID and region configured in your `config.yaml`.
+代理会自动把 `model_name` 解析为你的 `config.yaml` 中配置的实际 Bedrock 模型 ID 和区域。
 
-### Load Balancing Across Multiple Deployments
+### 跨多个部署的负载均衡
 
-Define multiple Bedrock deployments with the same `model_name` to enable automatic load balancing.
+用同一个 `model_name` 定义多个 Bedrock 部署，即可启用自动负载均衡。
 
-#### 1. Define multiple deployments in config.yaml
+#### 1. 在 config.yaml 中定义多个部署
 
 ```yaml showLineNumbers
 model_list:
@@ -220,7 +220,7 @@ model_list:
       custom_llm_provider: bedrock
 ```
 
-#### 2. Start proxy with config
+#### 2. 用配置启动代理
 
 ```bash showLineNumbers
 litellm --config config.yaml
@@ -228,7 +228,7 @@ litellm --config config.yaml
 # RUNNING on http://0.0.0.0:4000
 ```
 
-#### 3. Call the endpoint - requests are automatically load balanced
+#### 3. 调用端点——请求会被自动负载均衡
 
 ```bash showLineNumbers
 curl -X POST 'http://0.0.0.0:4000/bedrock/model/my-claude-model/invoke' \
@@ -246,11 +246,11 @@ curl -X POST 'http://0.0.0.0:4000/bedrock/model/my-claude-model/invoke' \
 }'
 ```
 
-The proxy will automatically distribute requests across both `us-west-2` and `us-east-1` deployments. This works for all Bedrock endpoints: `/invoke`, `/invoke-with-response-stream`, `/converse`, and `/converse-stream`.
+代理会自动把请求分发到 `us-west-2` 和 `us-east-1` 两个部署上。这对所有 Bedrock 端点都生效：`/invoke`、`/invoke-with-response-stream`、`/converse` 和 `/converse-stream`。
 
-#### Using boto3 SDK with load balancing
+#### 在负载均衡下使用 boto3 SDK
 
-You can also call the load-balanced endpoint using the boto3 SDK:
+你也可以用 boto3 SDK 调用这个负载均衡端点：
 
 ```python showLineNumbers
 import boto3
@@ -291,25 +291,25 @@ response_body = json.loads(response['body'].read())
 print(response_body['content'][0]['text'])
 ```
 
-The proxy will automatically load balance your boto3 requests across all configured deployments.
+代理会自动把你的 boto3 请求负载均衡到所有已配置的部署上。
 
 
-## Examples
+## 示例
 
-Anything after `http://0.0.0.0:4000/bedrock` is treated as a provider-specific route, and handled accordingly.
+`http://0.0.0.0:4000/bedrock` 之后的内容都会被当作提供商特有的路由，并按相应方式处理。
 
-Key Changes: 
+关键改动： 
 
-| **Original Endpoint**                                | **Replace With**                  |
+| **原始端点**                                           | **替换为**                        |
 |------------------------------------------------------|-----------------------------------|
-| `https://bedrock-runtime.{aws_region_name}.amazonaws.com`          | `http://0.0.0.0:4000/bedrock` (LITELLM_PROXY_BASE_URL="http://0.0.0.0:4000")      |
-| `AWS4-HMAC-SHA256..`                                 | `Bearer anything` (use `Bearer LITELLM_VIRTUAL_KEY` if Virtual Keys are setup on proxy)                    |
+| `https://bedrock-runtime.{aws_region_name}.amazonaws.com`          | `http://0.0.0.0:4000/bedrock`（LITELLM_PROXY_BASE_URL="http://0.0.0.0:4000"）      |
+| `AWS4-HMAC-SHA256..`                                 | `Bearer anything`（若代理上已配置虚拟密钥，请使用 `Bearer LITELLM_VIRTUAL_KEY`）                    |
 
 
 
-### **Example 1: Converse API**
+### **示例 1：Converse API**
 
-#### LiteLLM Proxy Call 
+#### LiteLLM 代理调用 
 
 ```bash showLineNumbers
 curl -X POST 'http://0.0.0.0:4000/bedrock/model/cohere.command-r-v1:0/converse' \
@@ -324,7 +324,7 @@ curl -X POST 'http://0.0.0.0:4000/bedrock/model/cohere.command-r-v1:0/converse' 
 }'
 ```
 
-#### Direct Bedrock API Call 
+#### 直接调用 Bedrock API 
 
 ```bash showLineNumbers
 curl -X POST 'https://bedrock-runtime.us-west-2.amazonaws.com/model/cohere.command-r-v1:0/converse' \
@@ -339,9 +339,9 @@ curl -X POST 'https://bedrock-runtime.us-west-2.amazonaws.com/model/cohere.comma
 }'
 ```
 
-### **Example 2: Apply Guardrail**
+### **示例 2：应用防护栏**
 
-**Setup**: Set AWS credentials for direct passthrough
+**准备**：为直接透传设置 AWS 凭据
 
 ```bash showLineNumbers
 export AWS_ACCESS_KEY_ID="your-access-key"
@@ -349,7 +349,7 @@ export AWS_SECRET_ACCESS_KEY="your-secret-key"
 export AWS_REGION_NAME="us-west-2"
 ```
 
-Start proxy:
+启动代理：
 
 ```bash showLineNumbers
 litellm
@@ -357,7 +357,7 @@ litellm
 # RUNNING on http://0.0.0.0:4000
 ```
 
-#### LiteLLM Proxy Call 
+#### LiteLLM 代理调用 
 
 ```bash showLineNumbers
 curl "http://0.0.0.0:4000/bedrock/guardrail/guardrailIdentifier/version/guardrailVersion/apply" \
@@ -370,7 +370,7 @@ curl "http://0.0.0.0:4000/bedrock/guardrail/guardrailIdentifier/version/guardrai
        }'
 ```
 
-#### Direct Bedrock API Call
+#### 直接调用 Bedrock API
 
 ```bash showLineNumbers
 curl "https://bedrock-runtime.us-west-2.amazonaws.com/guardrail/guardrailIdentifier/version/guardrailVersion/apply" \
@@ -383,9 +383,9 @@ curl "https://bedrock-runtime.us-west-2.amazonaws.com/guardrail/guardrailIdentif
        }'
 ```
 
-### **Example 3: Query Knowledge Base**
+### **示例 3：查询知识库**
 
-**Setup**: Set AWS credentials for direct passthrough
+**准备**：为直接透传设置 AWS 凭据
 
 ```bash showLineNumbers
 export AWS_ACCESS_KEY_ID="your-access-key"
@@ -393,7 +393,7 @@ export AWS_SECRET_ACCESS_KEY="your-secret-key"
 export AWS_REGION_NAME="us-west-2"
 ```
 
-Start proxy:
+启动代理：
 
 ```bash showLineNumbers
 litellm
@@ -401,7 +401,7 @@ litellm
 # RUNNING on http://0.0.0.0:4000
 ```
 
-#### LiteLLM Proxy Call
+#### LiteLLM 代理调用
 
 ```bash showLineNumbers
 curl -X POST "http://0.0.0.0:4000/bedrock/knowledgebases/{knowledgeBaseId}/retrieve" \
@@ -422,7 +422,7 @@ curl -X POST "http://0.0.0.0:4000/bedrock/knowledgebases/{knowledgeBaseId}/retri
 }'
 ```
 
-#### Direct Bedrock API Call 
+#### 直接调用 Bedrock API 
 
 ```bash showLineNumbers
 curl -X POST "https://bedrock-agent-runtime.us-west-2.amazonaws.com/knowledgebases/{knowledgeBaseId}/retrieve" \
@@ -444,16 +444,16 @@ curl -X POST "https://bedrock-agent-runtime.us-west-2.amazonaws.com/knowledgebas
 ```
 
 
-## Advanced - Use with Virtual Keys 
+## 高级——配合虚拟密钥使用 
 
-Pre-requisites
-- [Setup proxy with DB](../proxy/virtual_keys.md#设置)
+前置条件
+- [带数据库部署代理](../proxy/virtual_keys.md#设置)
 
-Use this, to avoid giving developers the raw AWS Keys, but still letting them use AWS Bedrock endpoints.
+使用它可以避免把原始的 AWS 密钥交给开发者，同时仍然让他们能用 AWS Bedrock 端点。
 
-### Usage
+### 用法
 
-1. Setup environment
+1. 配置环境
 
 ```bash showLineNumbers
 export DATABASE_URL=""
@@ -469,7 +469,7 @@ litellm
 # RUNNING on http://0.0.0.0:4000
 ```
 
-2. Generate virtual key 
+2. 生成虚拟密钥 
 
 ```bash showLineNumbers
 curl -X POST 'http://0.0.0.0:4000/key/generate' \
@@ -478,7 +478,7 @@ curl -X POST 'http://0.0.0.0:4000/key/generate' \
 -d '{}'
 ```
 
-Expected Response 
+预期响应 
 
 ```bash showLineNumbers
 {
@@ -487,7 +487,7 @@ Expected Response
 }
 ```
 
-3. Test it! 
+3. 测试一下！ 
 
 
 ```bash showLineNumbers
@@ -503,11 +503,11 @@ curl -X POST 'http://0.0.0.0:4000/bedrock/model/cohere.command-r-v1:0/converse' 
 }'
 ```
 
-## Advanced - Bedrock Agents 
+## 高级——Bedrock Agents 
 
-Call Bedrock Agents via LiteLLM proxy
+通过 LiteLLM 代理调用 Bedrock Agents
 
-**Setup**: Set AWS credentials on your LiteLLM proxy server
+**准备**：在你的 LiteLLM 代理服务器上设置 AWS 凭据
 
 ```bash showLineNumbers
 export AWS_ACCESS_KEY_ID="your-access-key"
@@ -515,7 +515,7 @@ export AWS_SECRET_ACCESS_KEY="your-secret-key"
 export AWS_REGION_NAME="us-west-2"
 ```
 
-Start proxy:
+启动代理：
 
 ```bash showLineNumbers
 litellm
@@ -523,7 +523,7 @@ litellm
 # RUNNING on http://0.0.0.0:4000
 ```
 
-**Usage from Python**:
+**从 Python 调用**：
 
 ```python showLineNumbers
 import os 
@@ -557,21 +557,21 @@ for event in response.get("completion"):
 print(completion)
 ```
 
-## Using LangChain AWS SDK with LiteLLM
+## 在 LiteLLM 中使用 LangChain AWS SDK
 
-You can use the [LangChain AWS SDK](https://python.langchain.com/docs/integrations/chat/bedrock/) with LiteLLM Proxy to get cost tracking, load balancing, and other LiteLLM features.
+你可以把 [LangChain AWS SDK](https://python.langchain.com/docs/integrations/chat/bedrock/) 与 LiteLLM 代理搭配使用，获得成本追踪、负载均衡以及其他 LiteLLM 能力。
 
-### Quick Start
+### 快速上手
 
-**1. Install LangChain AWS**:
+**1. 安装 LangChain AWS**：
 
 ```bash showLineNumbers
 uv add langchain-aws
 ```
 
-**2. Setup LiteLLM Proxy**:
+**2. 配置 LiteLLM 代理**：
 
-Create a `config.yaml`:
+创建一个 `config.yaml`：
 
 ```yaml showLineNumbers
 model_list:
@@ -582,7 +582,7 @@ model_list:
       custom_llm_provider: bedrock
 ```
 
-Start the proxy:
+启动代理：
 
 ```bash showLineNumbers
 export AWS_ACCESS_KEY_ID="your-access-key"
@@ -593,7 +593,7 @@ litellm --config config.yaml
 # RUNNING on http://0.0.0.0:4000
 ```
 
-**3. Use LangChain with LiteLLM**:
+**3. 让 LangChain 走 LiteLLM**：
 
 ```python showLineNumbers
 from langchain_aws import ChatBedrockConverse
@@ -618,9 +618,9 @@ response = llm.invoke(messages)
 print(response.content)
 ```
 
-### Advanced Example: PDF Document Processing with Citations
+### 进阶示例：带引用的 PDF 文档处理
 
-LangChain AWS SDK supports Bedrock's document processing features. Here's how to use it with LiteLLM:
+LangChain AWS SDK 支持 Bedrock 的文档处理能力。下面展示如何与 LiteLLM 搭配使用：
 
 ```python showLineNumbers
 import os
@@ -673,30 +673,30 @@ if __name__ == "__main__":
     print(json.dumps(response.content, indent=4))
 ```
 
-### Supported LangChain Features
+### 支持的 LangChain 能力
 
-All LangChain AWS features work with LiteLLM:
+所有 LangChain AWS 能力都可以搭配 LiteLLM 使用：
 
-| Feature | Supported | Notes |
+| 功能 | 支持情况 | 说明 |
 |---------|-----------|-------|
-| Text Generation | ✅ | Full support |
-| Streaming | ✅ | Use `stream()` method |
-| Document Processing | ✅ | PDF, images, etc. |
-| Citations | ✅ | Enable in document config |
-| Tool Use | ✅ | Function calling support |
-| Multi-modal | ✅ | Text + images + documents |
+| 文本生成 | ✅ | 完整支持 |
+| 流式 | ✅ | 使用 `stream()` 方法 |
+| 文档处理 | ✅ | PDF、图片等 |
+| 引用 | ✅ | 在文档配置中启用 |
+| 工具调用 | ✅ | 支持函数调用 |
+| 多模态 | ✅ | 文本 + 图片 + 文档 |
 
-### Troubleshooting
+### 故障排查
 
-**Issue**: `UnknownOperationException` error
+**问题**：`UnknownOperationException` 报错
 
-**Solution**: Make sure you're using the correct endpoint URL format:
-- ✅ Correct: `http://localhost:4000/bedrock`
-- ❌ Wrong: `http://localhost:4000/bedrock/v2`
+**解决**：确认端点 URL 格式正确：
+- ✅ 正确：`http://localhost:4000/bedrock`
+- ❌ 错误：`http://localhost:4000/bedrock/v2`
 
-**Issue**: Authentication errors
+**问题**：认证报错
 
-**Solution**: Ensure your API key is in the correct format:
+**解决**：确保 API 密钥格式正确：
 ```python
 aws_access_key_id="Bearer sk-<your-litellm-api-key>"  # Include "Bearer " prefix
 ```

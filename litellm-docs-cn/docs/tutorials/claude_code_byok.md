@@ -1,22 +1,22 @@
-# Claude Code with Bring Your Own Key (BYOK)
+# 搭配自带密钥（BYOK）使用 Claude Code
 
-Use Claude Code with your own Anthropic credentials through the LiteLLM proxy. Claude Code authenticates to Anthropic one of two ways: `/login` sends an OAuth token as `Authorization: Bearer <token>` (tied to your Claude.ai Free, Pro, Max, or Enterprise seat), while a configured Anthropic API key is sent as `x-api-key`. LiteLLM forwards either credential to Anthropic instead of using proxy-configured keys, so you pay Anthropic directly while still benefiting from LiteLLM's routing, logging, and guardrails.
+通过 LiteLLM 代理，让 Claude Code 使用你自己的 Anthropic 凭据。Claude Code 有两种向 Anthropic 认证的方式：`/login` 以 `Authorization: Bearer <token>` 的形式发送 OAuth 令牌（绑定你的 Claude.ai Free、Pro、Max 或 Enterprise 席位），而配置好的 Anthropic API 密钥则以 `x-api-key` 发送。LiteLLM 会把这两种凭据原样转发给 Anthropic，而不是使用代理侧配置的密钥，因此你直接向 Anthropic 付费，同时仍能享受 LiteLLM 的路由、日志与防护栏能力。
 
-## How It Works
+## 工作原理
 
-1. **Claude Code authentication**: with `/login`, Claude Code sends your Anthropic OAuth token as `Authorization: Bearer <token>`; with a configured API key, it sends `x-api-key` instead.
-2. **LiteLLM authentication**: you pass your LiteLLM proxy key via `ANTHROPIC_CUSTOM_HEADERS` (e.g. `x-litellm-api-key`) so the proxy can authenticate and track your usage without touching the Anthropic credential headers above.
-3. **Key forwarding**: LiteLLM forwards the OAuth `Authorization` header to Anthropic automatically. The `x-api-key` path additionally needs `forward_llm_provider_auth_headers: true`, since LiteLLM strips `x-api-key` by default.
+1. **Claude Code 认证**：走 `/login` 时，Claude Code 以 `Authorization: Bearer <token>` 发送你的 Anthropic OAuth 令牌；使用配置好的 API 密钥时，则改发 `x-api-key`。
+2. **LiteLLM 认证**：你通过 `ANTHROPIC_CUSTOM_HEADERS`（例如 `x-litellm-api-key`）传入 LiteLLM 代理密钥，代理据此完成认证并统计你的用量，完全不碰上面那些 Anthropic 凭据请求头。
+3. **密钥转发**：LiteLLM 会自动把 OAuth `Authorization` 请求头转发给 Anthropic。`x-api-key` 这条路径还需要 `forward_llm_provider_auth_headers: true`，因为 LiteLLM 默认会剥掉 `x-api-key`。
 
-## Prerequisites
+## 前置要求
 
-- [Claude Code](https://docs.anthropic.com/en/docs/claude-code/overview) installed
-- Anthropic API key (from [console.anthropic.com](https://console.anthropic.com))
-- LiteLLM proxy with a virtual key for authentication
+- 已安装 [Claude Code](https://docs.anthropic.com/en/docs/claude-code/overview)
+- Anthropic API 密钥（来自 [console.anthropic.com](https://console.anthropic.com)）
+- 已部署 LiteLLM 代理，并有一把用于认证的虚拟密钥
 
-## Step 1: Configure LiteLLM Proxy
+## 第 1 步：配置 LiteLLM 代理
 
-If you're authenticating with an Anthropic API key rather than `/login`, enable forwarding of LLM provider auth headers so your key takes precedence:
+如果你用 Anthropic API 密钥而非 `/login` 认证，需要开启 LLM 提供商认证请求头的转发，让你的密钥优先生效：
 
 ```yaml title="config.yaml"
 model_list:
@@ -29,26 +29,26 @@ litellm_settings:
   forward_llm_provider_auth_headers: true  # Required for the x-api-key path; not needed for /login
 ```
 
-:::info[Why `forward_llm_provider_auth_headers`?]
+:::info[为什么要 `forward_llm_provider_auth_headers`？]
 
-By default, LiteLLM strips `x-api-key` from client requests for security. Setting this to `true` allows a client-provided Anthropic API key to be forwarded to Anthropic, overriding any proxy-configured key. This setting only governs `x-api-key` and similar provider-key headers; it has no effect on `/login`, which authenticates via an `Authorization: Bearer` OAuth token that LiteLLM forwards regardless of this setting, provided you authenticate to the proxy with a different header (such as `x-litellm-api-key`) rather than `Authorization`.
-
-:::
-
-:::tip[Configure via UI instead of config.yaml]
-
-You can also complete this setup from the LiteLLM admin UI:
-
-- Add the model via **Models → Add Model**, leaving the **API Key** field blank.
-- Enable the toggle at **Settings → UI Settings → "Forward LLM provider auth headers"**.
-
-Both UI actions write to the database and override `config.yaml` at runtime.
+出于安全考虑，LiteLLM 默认会从客户端请求中剥掉 `x-api-key`。把它设为 `true` 后，客户端提供的 Anthropic API 密钥可以被转发给 Anthropic，并覆盖代理侧配置的任何密钥。该设置只管 `x-api-key` 及类似的提供商密钥请求头；对 `/login` 没有影响——`/login` 用 `Authorization: Bearer` 的 OAuth 令牌认证，无论这个设置是什么，LiteLLM 都会转发它，前提是你用别的请求头（比如 `x-litellm-api-key`）向代理认证，而不是用 `Authorization`。
 
 :::
 
-## Step 2: Create a LiteLLM Virtual Key
+:::tip[改用管理界面配置而不是 config.yaml]
 
-Create a virtual key in the LiteLLM UI or via API. 
+你也可以在 LiteLLM 管理界面（Admin UI）里完成同样的配置：
+
+- 通过 **Models → Add Model** 添加模型，把 **API Key** 字段留空。
+- 在 **Settings → UI Settings → "Forward LLM provider auth headers"** 打开开关。
+
+这两个界面操作都会写入数据库，并在运行时覆盖 `config.yaml`。
+
+:::
+
+## 第 2 步：创建 LiteLLM 虚拟密钥
+
+在 LiteLLM UI 里或通过 API 创建虚拟密钥。
 ```bash
 # Example: Create key via API
 curl -X POST "http://localhost:4000/key/generate" \
@@ -57,9 +57,9 @@ curl -X POST "http://localhost:4000/key/generate" \
   -d '{"key_alias": "claude-code-byok", "models": ["{{anthropic}}"]}'
 ```
 
-## Step 3: Configure Claude Code
+## 第 3 步：配置 Claude Code
 
-Set environment variables so Claude Code uses LiteLLM and sends your LiteLLM key for proxy auth:
+设置环境变量，让 Claude Code 走 LiteLLM，并把你的 LiteLLM 密钥作为代理认证发送：
 
 ```bash
 # Point Claude Code to your LiteLLM proxy
@@ -74,11 +74,11 @@ export ANTHROPIC_MODEL="{{anthropic}}"
 export ANTHROPIC_CUSTOM_HEADERS="x-litellm-api-key: $LITELLM_API_KEY"
 ```
 
-Replace `sk-<your-litellm-api-key>` with your actual LiteLLM virtual key.
+把 `sk-<your-litellm-api-key>` 换成你真实的 LiteLLM 虚拟密钥。
 
-:::tip[Multiple headers]
+:::tip[多个请求头]
 
-For multiple headers, use newline-separated values:
+如果有多个请求头，用换行分隔：
 
 ```bash
 export ANTHROPIC_CUSTOM_HEADERS="x-litellm-api-key: $LITELLM_API_KEY
@@ -87,54 +87,54 @@ x-litellm-user-id: my-user-id"
 
 :::
 
-## Step 4: Sign In with Claude Code
+## 第 4 步：登录 Claude Code
 
-1. Launch Claude Code:
+1. 启动 Claude Code：
 
    ```bash
    claude
    ```
 
-2. Use **`/login`** and sign in with your Anthropic account (or use your API key directly).
+2. 使用 **`/login`** 并用你的 Anthropic 账号登录（或直接使用你的 API 密钥）。
 
-3. Claude Code sends `x-litellm-api-key` (your LiteLLM key, from `ANTHROPIC_CUSTOM_HEADERS`) plus one of the following, depending on how you authenticated in step 2:
-   - `Authorization: Bearer <oauth-token>`, if you used `/login`
-   - `x-api-key`, if you configured an Anthropic API key directly
+3. Claude Code 会发送 `x-litellm-api-key`（你的 LiteLLM 密钥，来自 `ANTHROPIC_CUSTOM_HEADERS`），再根据第 2 步的认证方式附上下列之一：
+   - `Authorization: Bearer <oauth-token>`，如果你用了 `/login`
+   - `x-api-key`，如果你直接配置了 Anthropic API 密钥
 
-4. LiteLLM authenticates you via `x-litellm-api-key`. It forwards the OAuth `Authorization` header to Anthropic automatically; forwarding `x-api-key` additionally requires `forward_llm_provider_auth_headers: true`. Either way, your Anthropic credential takes precedence over any proxy-configured key.
+4. LiteLLM 通过 `x-litellm-api-key` 认证你的身份。它会自动把 OAuth `Authorization` 请求头转发给 Anthropic；转发 `x-api-key` 还需要 `forward_llm_provider_auth_headers: true`。无论哪种方式，你的 Anthropic 凭据都优先于代理侧配置的任何密钥。
 
-## Summary
+## 总结
 
-| Header | Source | Purpose | Needs `forward_llm_provider_auth_headers`? |
+| 请求头 | 来源 | 用途 | 是否需要 `forward_llm_provider_auth_headers`？ |
 |--------|--------|---------|---------|
-| `Authorization: Bearer <token>` | Claude Code `/login` (OAuth) | Sent to Anthropic for API calls | No, forwarded by default |
-| `x-api-key` | Configured Anthropic API key | Sent to Anthropic for API calls | Yes |
-| `x-litellm-api-key` | `ANTHROPIC_CUSTOM_HEADERS` | Proxy authentication, tracking, rate limits | N/A |
+| `Authorization: Bearer <token>` | Claude Code `/login`（OAuth） | 发给 Anthropic 用于 API 调用 | 不需要，默认转发 |
+| `x-api-key` | 配置的 Anthropic API 密钥 | 发给 Anthropic 用于 API 调用 | 需要 |
+| `x-litellm-api-key` | `ANTHROPIC_CUSTOM_HEADERS` | 代理认证、用量统计、速率限制 | 不适用 |
 
-## Troubleshooting
+## 故障排查
 
-### Requests fail with "invalid x-api-key"
+### 请求失败，报 "invalid x-api-key"
 
-This applies to the configured-API-key path, not `/login`.
+这适用于配置 API 密钥的路径，与 `/login` 无关。
 
-- Ensure `forward_llm_provider_auth_headers: true` is set in `litellm_settings` (or `general_settings`).
-- Restart the LiteLLM proxy after changing the config.
-- Verify your Anthropic API key is configured correctly on the client.
+- 确认 `litellm_settings`（或 `general_settings`）中设置了 `forward_llm_provider_auth_headers: true`。
+- 修改配置后重启 LiteLLM 代理。
+- 确认客户端上的 Anthropic API 密钥配置正确。
 
-### Proxy returns 401
+### 代理返回 401
 
-- Check that `ANTHROPIC_CUSTOM_HEADERS` includes `x-litellm-api-key: <your-key>`.
-- Ensure the LiteLLM key is valid and has access to the model.
+- 检查 `ANTHROPIC_CUSTOM_HEADERS` 是否包含 `x-litellm-api-key: <your-key>`。
+- 确认 LiteLLM 密钥有效且有权访问该模型。
 
-### Proxy key is used instead of my Anthropic key
+### 用的是代理密钥而不是我的 Anthropic 密钥
 
-This applies to the `x-api-key` path; the OAuth `Authorization` header from `/login` is forwarded regardless of this setting.
+这适用于 `x-api-key` 路径；`/login` 带来的 OAuth `Authorization` 请求头不受该设置影响，始终转发。
 
-- Confirm `forward_llm_provider_auth_headers: true` is in your config.
-- The setting can be in `litellm_settings` or `general_settings` depending on your config structure.
-- Enable debug logging: `LITELLM_LOG=DEBUG` to see which key is being forwarded.
+- 确认配置中存在 `forward_llm_provider_auth_headers: true`。
+- 该设置可以放在 `litellm_settings` 或 `general_settings`，取决于你的配置结构。
+- 开启调试日志 `LITELLM_LOG=DEBUG`，查看实际转发的是哪把密钥。
 
-## Related
+## 相关文档
 
-- [Forward Client Headers](./../proxy/forward_client_headers.md) — Full BYOK and header forwarding docs
-- [Claude Code Max Subscription](./claude_code_max_subscription.md) — Using Claude Code with OAuth/Max subscription through LiteLLM
+- [Forward Client Headers](./../proxy/forward_client_headers.md) — BYOK 与请求头转发的完整文档
+- [Claude Code Max 订阅](./claude_code_max_subscription.md) — 通过 LiteLLM 搭配 OAuth/Max 订阅使用 Claude Code

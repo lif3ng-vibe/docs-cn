@@ -1,99 +1,99 @@
 # LiteLLM Skills
 
-[litellm-skills](https://github.com/BerriAI/litellm-skills) is a collection of [Agent Skills](https://agentskills.io) for managing a live LiteLLM proxy. Install them once and any agent that supports the Agent Skills standard (Claude Code, OpenCode, OpenClaw, etc.) can create users, teams, keys, models, MCP servers, agents, and query usage, all by running `curl` commands against your proxy.
+[litellm-skills](https://github.com/BerriAI/litellm-skills) 是一组用于管理运行中 LiteLLM 代理的 [Agent Skills](https://agentskills.io)。只需安装一次，任何支持 Agent Skills 标准的智能体（Claude Code、OpenCode、OpenClaw 等）就能创建用户、团队、密钥、模型、MCP 服务器和智能体，并查询用量——全程只需对你的代理执行 `curl` 命令。
 
-## Install
+## 安装
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/BerriAI/litellm-skills/main/install.sh | sh
 ```
 
-## Requirements
+## 前置要求
 
-- `curl` installed
-- A running LiteLLM proxy (local or remote)
-- A proxy admin key, not a virtual key scoped to `llm_api_routes`
+- 已安装 `curl`
+- 一个运行中的 LiteLLM 代理（本地或远程）
+- 一把代理管理员密钥，而不是限定在 `llm_api_routes` 上的虚拟密钥
 
-## Available Skills
+## 可用技能
 
-### Users
+### 用户
 
-| Skill | What it does |
+| 技能 | 功能 |
 |-------|-------------|
-| `/add-user` | Create a user — email, role, budget, model access |
-| `/update-user` | Update budget, role, or models for an existing user |
-| `/delete-user` | Delete one or more users |
+| `/add-user` | 创建用户——邮箱、角色、预算、模型访问 |
+| `/update-user` | 更新已有用户的预算、角色或模型 |
+| `/delete-user` | 删除一个或多个用户 |
 
-### Teams
+### 团队
 
-| Skill | What it does |
+| 技能 | 功能 |
 |-------|-------------|
-| `/add-team` | Create a team with budget and model limits |
-| `/update-team` | Update budget, models, or rate limits |
-| `/delete-team` | Delete one or more teams |
+| `/add-team` | 创建带预算与模型限制的团队 |
+| `/update-team` | 更新预算、模型或速率限制 |
+| `/delete-team` | 删除一个或多个团队 |
 
-### API Keys
+### API 密钥
 
-| Skill | What it does |
+| 技能 | 功能 |
 |-------|-------------|
-| `/add-key` | Generate a key scoped to a user, team, budget, and expiry |
-| `/update-key` | Update budget, models, or expiry |
-| `/delete-key` | Delete by key value or alias |
+| `/add-key` | 生成限定到用户、团队、预算和有效期的密钥 |
+| `/update-key` | 更新预算、模型或有效期 |
+| `/delete-key` | 按密钥值或别名删除 |
 
-### Organizations
+### 组织
 
-| Skill | What it does |
+| 技能 | 功能 |
 |-------|-------------|
-| `/add-org` | Create an org with budget and model access |
-| `/delete-org` | Delete one or more orgs |
+| `/add-org` | 创建带预算与模型访问的组织 |
+| `/delete-org` | 删除一个或多个组织 |
 
-### Models
+### 模型
 
-| Skill | What it does |
+| 技能 | 功能 |
 |-------|-------------|
-| `/add-model` | Add any provider (OpenAI, Azure, Anthropic, Bedrock, Ollama…) and test it |
-| `/update-model` | Rotate credentials or swap the underlying deployment |
-| `/delete-model` | Remove a model |
+| `/add-model` | 添加任意提供商（OpenAI、Azure、Anthropic、Bedrock、Ollama 等）并测试 |
+| `/update-model` | 轮换凭据或更换底层部署 |
+| `/delete-model` | 移除模型 |
 
-### MCP Servers
+### MCP 服务器
 
-| Skill | What it does |
+| 技能 | 功能 |
 |-------|-------------|
-| `/add-mcp` | Register an MCP server (SSE, HTTP, or stdio) |
-| `/update-mcp` | Update URL, credentials, or allowed tools |
-| `/delete-mcp` | Remove an MCP server |
+| `/add-mcp` | 注册一个 MCP 服务器（SSE、HTTP 或 stdio） |
+| `/update-mcp` | 更新 URL、凭据或允许的工具 |
+| `/delete-mcp` | 移除 MCP 服务器 |
 
-### Agents
+### 智能体
 
-| Skill | What it does |
+| 技能 | 功能 |
 |-------|-------------|
-| `/add-agent` | Create an agent backed by a model and optional MCP servers |
-| `/update-agent` | Swap the model or update description and limits |
-| `/delete-agent` | Remove an agent |
+| `/add-agent` | 创建由一个模型和可选 MCP 服务器支撑的智能体 |
+| `/update-agent` | 更换模型，或更新描述与限制 |
+| `/delete-agent` | 移除智能体 |
 
-### Usage
+### 用量
 
-| Skill | What it does |
+| 技能 | 功能 |
 |-------|-------------|
-| `/view-usage` | Daily spend and token activity — by user, team, org, or model |
+| `/view-usage` | 每日花费与 Token 活动——按用户、团队、组织或模型查看 |
 
-## How it works
+## 工作原理
 
-When you invoke a skill, the agent asks for your `LITELLM_BASE_URL` and admin key, collects the fields needed for that operation, runs the `curl`, and shows the result. For example:
+调用一个技能时，智能体会询问你的 `LITELLM_BASE_URL` 和管理员密钥，收集该操作所需的字段，执行 `curl` 并展示结果。例如：
 
 ```
 /add-model
 ```
-→ Agent asks: provider, public name, credentials. Adds the model, runs a test completion, reports pass/fail.
+→ 智能体会询问：提供商、对外名称、凭据。然后添加模型，运行一次测试补全，并报告通过/失败。
 
 ```
 /view-usage
 ```
-→ Agent asks: date range (defaults to current month), optional team/model filter. Prints a table of daily requests, tokens, and spend.
+→ 智能体会询问：日期范围（默认当月）、可选的团队/模型过滤条件。然后打印一张每日请求、Token 与花费的表格。
 
-## Related
+## 相关文档
 
-- [litellm-skills on GitHub](https://github.com/BerriAI/litellm-skills)
-- [Virtual Keys](../proxy/virtual_keys.md) — managing API keys on the proxy
-- [Team-based routing](../proxy/team_based_routing.md) — setting up teams
-- [Model Management](../proxy/model_management.md) — adding models via config or API
+- [GitHub 上的 litellm-skills](https://github.com/BerriAI/litellm-skills)
+- [虚拟密钥](../proxy/virtual_keys.md) — 管理代理上的 API 密钥
+- [基于团队的路由](../proxy/team_based_routing.md) — 搭建团队
+- [模型管理](../proxy/model_management.md) — 通过配置或 API 添加模型

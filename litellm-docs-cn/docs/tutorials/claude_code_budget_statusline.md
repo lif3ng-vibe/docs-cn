@@ -1,33 +1,33 @@
 import Image from '@theme/IdealImage';
 
-# Claude Code - Budget Status Line
+# Claude Code - 预算状态栏
 
-Show a user's remaining LiteLLM budget in the Claude Code status line. The status line calls [`/user/info`](../proxy/virtual_keys.md#花费追踪spend-tracking) with the user's virtual key and displays the difference between `user_info.max_budget` and `user_info.spend`.
+在 Claude Code 的状态栏中展示用户剩余的 LiteLLM 预算。状态栏会用该用户的虚拟密钥调用 [`/user/info`](../proxy/virtual_keys.md#花费追踪spend-tracking)，并显示 `user_info.max_budget` 与 `user_info.spend` 之差。
 
-If the user does not have a `max_budget`, the script prints nothing.
+如果用户没有设置 `max_budget`，脚本不会输出任何内容。
 
-## Prerequisites
+## 前置要求
 
-- Claude Code is configured to use LiteLLM
-- The Claude Code virtual key belongs to a user with a [`max_budget`](../proxy/users.md#内部用户)
-- `curl` and `jq` are installed
+- Claude Code 已配置为使用 LiteLLM
+- Claude Code 的虚拟密钥属于一个设置了 [`max_budget`](../proxy/users.md#内部用户) 的用户
+- 已安装 `curl` 和 `jq`
 
-Use a user virtual key rather than the proxy master key. Calling `/user/info` without a `user_id` returns the user associated with the authenticated key.
+请使用用户虚拟密钥，而不是代理主密钥。不带 `user_id` 调用 `/user/info` 时，返回的是与认证密钥关联的用户。
 
-## 1. Set LiteLLM environment variables
+## 1. 设置 LiteLLM 环境变量
 
-Set the proxy root URL and the same virtual key that Claude Code uses:
+设置代理根 URL，以及与 Claude Code 所用相同的虚拟密钥：
 
 ```bash
 export LITELLM_BASE_URL="http://localhost:4000"
 export LITELLM_API_KEY="$ANTHROPIC_AUTH_TOKEN"
 ```
 
-`LITELLM_BASE_URL` must point to the proxy root, not the `/anthropic` pass-through endpoint.
+`LITELLM_BASE_URL` 必须指向代理根地址，而不是 `/anthropic` 透传端点。
 
-## 2. Create the status line script
+## 2. 创建状态栏脚本
 
-Save this script as `~/.claude/litellm-budget-statusline.sh`:
+把这个脚本保存为 `~/.claude/litellm-budget-statusline.sh`：
 
 ```bash
 #!/bin/bash
@@ -64,17 +64,17 @@ awk -v max="$MAX_BUDGET" -v spend="$SPEND" 'BEGIN {
 }'
 ```
 
-Make the script executable:
+给脚本加上可执行权限：
 
 ```bash
 chmod +x ~/.claude/litellm-budget-statusline.sh
 ```
 
-The two-second timeout prevents a slow or unavailable proxy from delaying Claude Code. API errors and users without a configured budget leave the status line empty.
+两秒的超时可以避免缓慢或不可用的代理拖慢 Claude Code。API 报错以及没有配置预算的用户都会让状态栏保持空白。
 
-## 3. Configure Claude Code
+## 3. 配置 Claude Code
 
-Add the script to `~/.claude/settings.json`:
+把脚本加进 `~/.claude/settings.json`：
 
 ```json
 {
@@ -85,16 +85,16 @@ Add the script to `~/.claude/settings.json`:
 }
 ```
 
-Claude Code refreshes the status line after each assistant response. For more customization options, see the [Claude Code status line documentation](https://code.claude.com/docs/en/statusline).
+Claude Code 会在每次助手响应后刷新状态栏。更多自定义选项见 [Claude Code 状态栏文档](https://code.claude.com/docs/en/statusline)。
 
-## Example
+## 示例
 
-For a user with a `$100` maximum budget and `$24.35` in tracked spend, the status line displays:
+对于一个预算上限为 `$100`、已追踪花费为 `$24.35` 的用户，状态栏会显示：
 
 ```text
 LiteLLM budget: $75.65 remaining of $100.00
 ```
 
-The remaining budget appears beneath the Claude Code prompt:
+剩余预算显示在 Claude Code 提示符下方：
 
 <Image img={require('../../img/claude_code_budget_statusline.png')} style={{ width: '100%', maxWidth: '900px', height: 'auto' }} />

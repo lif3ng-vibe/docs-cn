@@ -2,34 +2,34 @@ import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Use Claude Code with Non-Anthropic Models
+# 将 Claude Code 路由到非 Anthropic 模型
 
-This tutorial shows how to use Claude Code with non-Anthropic models like OpenAI, Gemini, and other LLM providers through LiteLLM proxy.
+本教程演示如何通过 LiteLLM 代理，让 Claude Code 使用 OpenAI、Gemini 等非 Anthropic 模型。
 
 :::info 
 
-LiteLLM automatically translates between different provider formats, allowing you to use any supported LLM provider with Claude Code while maintaining the Anthropic Messages API format.
+LiteLLM 会自动在不同提供商的格式之间做转换，因此你可以在保持 Anthropic Messages API 格式的同时，让 Claude Code 使用任何受支持的 LLM 提供商。
 
 :::
 
-## Prerequisites
+## 前置要求
 
-- [Claude Code](https://docs.anthropic.com/en/docs/claude-code/overview) installed
-- API keys for your chosen providers (OpenAI, Vertex AI, etc.)
+- 已安装 [Claude Code](https://docs.anthropic.com/en/docs/claude-code/overview)
+- 所选提供商（OpenAI、Vertex AI 等）的 API 密钥
 
-## Installation
+## 安装
 
-First, install LiteLLM with proxy support:
+首先，安装带代理支持的 LiteLLM：
 
 ```bash
 uv tool install 'litellm[proxy]'
 ```
 
-## Configuration
+## 配置
 
-### 1. Setup config.yaml
+### 1. 配置 config.yaml
 
-Create a configuration file with your preferred non-Anthropic models:
+创建一个配置文件，写入你想用的非 Anthropic 模型：
 
 <Tabs>
 <TabItem value="openai" label="OpenAI">
@@ -49,7 +49,7 @@ model_list:
       api_key: os.environ/OPENAI_API_KEY
 ```
 
-Set your environment variables:
+设置环境变量：
 
 ```bash
 export OPENAI_API_KEY="your-openai-api-key"
@@ -68,7 +68,7 @@ model_list:
       api_key: os.environ/GEMINI_API_KEY
 ```
 
-Set your environment variables:
+设置环境变量：
 
 ```bash
 export GEMINI_API_KEY="your-gemini-api-key"
@@ -97,7 +97,7 @@ model_list:
       vertex_credentials: os.environ/VERTEX_FILE_PATH_ENV_VAR # os.environ["VERTEX_FILE_PATH_ENV_VAR"] = "/path/to/service_account.json" 
 ```
 
-Set your environment variables:
+设置环境变量：
 
 ```bash
 export VERTEX_FILE_PATH_ENV_VAR="/path/to/service_account.json"
@@ -118,7 +118,7 @@ model_list:
       api_version: "2024-02-01"
 ```
 
-Set your environment variables:
+设置环境变量：
 
 ```bash
 export AZURE_API_KEY="your-azure-api-key"
@@ -129,7 +129,7 @@ export LITELLM_MASTER_KEY="sk-<paste-a-long-random-key>"
 </TabItem>
 </Tabs>
 
-### 2. Start LiteLLM Proxy
+### 2. 启动 LiteLLM 代理
 
 ```bash
 litellm --config /path/to/config.yaml
@@ -137,9 +137,9 @@ litellm --config /path/to/config.yaml
 # RUNNING on http://0.0.0.0:4000
 ```
 
-### 3. Verify Setup
+### 3. 验证安装
 
-Test that your proxy is working correctly:
+测试代理是否正常工作：
 
 <Tabs>
 <TabItem value="openai-test" label="OpenAI">
@@ -200,9 +200,9 @@ curl -X POST http://0.0.0.0:4000/v1/messages \
 </TabItem>
 </Tabs>
 
-### 4. Configure Claude Code
+### 4. 配置 Claude Code
 
-Configure Claude Code to use your LiteLLM proxy:
+把 Claude Code 配置为使用你的 LiteLLM 代理：
 
 ```bash
 export ANTHROPIC_BASE_URL="http://0.0.0.0:4000"
@@ -210,12 +210,12 @@ export ANTHROPIC_AUTH_TOKEN="$LITELLM_MASTER_KEY"
 ```
 
 :::tip
-The `LITELLM_MASTER_KEY` gives Claude Code access to all proxy models. You can also create virtual keys in the LiteLLM UI to limit access to specific models.
+`LITELLM_MASTER_KEY` 让 Claude Code 能访问代理上的所有模型。你也可以在 LiteLLM 管理界面（Admin UI）里创建虚拟密钥（virtual key），把访问范围限制到特定模型。
 :::
 
-### 5. Use Claude Code with Non-Anthropic Models
+### 5. 让 Claude Code 使用非 Anthropic 模型
 
-Start Claude Code and specify which model to use:
+启动 Claude Code 并指定要使用的模型：
 
 ```bash
 # Use OpenAI {{openai_large}}
@@ -237,43 +237,43 @@ claude --model anthropic-vertex
 claude --model azure-gpt-5.6-terra
 ```
 
-### 6. Switch Models at Runtime with `/model`
+### 6. 用 `/model` 在运行时切换模型
 
-Once Claude Code is running, you can switch between any of the models exposed by your LiteLLM proxy using the built-in `/model` command. By default the picker only shows Anthropic's hardcoded models, so to populate it with the models from your LiteLLM proxy you must opt in to **gateway model discovery**.
+Claude Code 启动之后，可以用内置的 `/model` 命令在 LiteLLM 代理暴露的任意模型之间切换。默认情况下，选择器只显示 Anthropic 内置写死的模型，所以要让它列出 LiteLLM 代理上的模型，必须显式启用**网关模型发现**。
 
-Set the following environment variable before launching Claude Code:
+启动 Claude Code 之前，先设置以下环境变量：
 
 ```bash
 export CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY=1
 ```
 
-On startup, Claude Code will call `GET /v1/models` against your `ANTHROPIC_BASE_URL` (your LiteLLM proxy) and add each returned model to the `/model` picker, labeled **From gateway**. Inside Claude Code, run:
+启动时，Claude Code 会向 `ANTHROPIC_BASE_URL`（也就是你的 LiteLLM 代理）请求 `GET /v1/models`，并把返回的每个模型加入 `/model` 选择器，标记为 **From gateway**。在 Claude Code 中运行：
 
 ```
 /model
 ```
 
-and select any LiteLLM-managed model (`{{openai_large}}`, `{{gemini_flash}}`, `anthropic-vertex`, etc.) to switch without restarting the session.
+然后选择任意一个由 LiteLLM 管理的模型（`{{openai_large}}`、`{{gemini_flash}}`、`anthropic-vertex` 等），无需重启会话即可切换。
 
-:::info[Requirements]
+:::info[要求]
 
-- Claude Code **v2.1.129** or later.
-- `ANTHROPIC_BASE_URL` must point at a gateway that serves the Anthropic Messages API format. LiteLLM does this on `/v1/messages`.
-- Discovery is opt-in. Without `CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY=1`, Claude Code will not query your proxy's `/v1/models` and the `/model` picker only shows the built-in Anthropic models. Verified against Claude Code v2.1.247: the picker only labels models **From gateway** once the variable is set. Like `ENABLE_TOOL_SEARCH`, you can persist it in the `env` block of `.claude/settings.json`.
-
-:::
-
-:::tip[Surface only specific models]
-
-If you only want a subset of your LiteLLM models to show up in the `/model` picker, issue a [virtual key](../proxy/virtual_keys) scoped to those models and use that key as `ANTHROPIC_AUTH_TOKEN`. `/v1/models` will only return models the key can access.
-
-You can also add individual model entries manually via `ANTHROPIC_CUSTOM_MODEL_OPTION` instead of (or in addition to) enabling discovery.
+- Claude Code **v2.1.129** 或更高版本。
+- `ANTHROPIC_BASE_URL` 必须指向一个以 Anthropic Messages API 格式提供服务的网关，LiteLLM 在 `/v1/messages` 上提供该格式。
+- 模型发现是可选开启的。不设置 `CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY=1` 时，Claude Code 不会查询你代理的 `/v1/models`，`/model` 选择器也只显示内置的 Anthropic 模型。已在 Claude Code v2.1.247 上验证：只有设置了该变量，选择器才会给模型标注 **From gateway**。与 `ENABLE_TOOL_SEARCH` 一样，你可以把它持久化到 `.claude/settings.json` 的 `env` 块里。
 
 :::
 
-### 7. Show a Clean Name in the Picker with `display_name`
+:::tip[只展示特定模型]
 
-The `/model` picker only keeps gateway models whose id contains `claude` or `anthropic`, so a non-Anthropic model needs a claude-flavored name like `kimi-k3-claude-compatible` to appear at all; the picker then shows that raw id as the label. To keep the id for routing but show a friendlier label, set `display_name` under the model's `model_info`:
+如果你只想让 LiteLLM 模型的一个子集出现在 `/model` 选择器里，可以签发一把只限定这些模型的[虚拟密钥](../proxy/virtual_keys)，并把它用作 `ANTHROPIC_AUTH_TOKEN`。`/v1/models` 只会返回该密钥有权访问的模型。
+
+你也可以通过 `ANTHROPIC_CUSTOM_MODEL_OPTION` 手动添加单个模型条目，用来替代（或补充）模型发现。
+
+:::
+
+### 7. 用 `display_name` 在选择器中显示更友好的名称
+
+`/model` 选择器只保留 id 中包含 `claude` 或 `anthropic` 的网关模型，所以非 Anthropic 模型得取一个带 claude 色彩的名字（例如 `kimi-k3-claude-compatible`）才可能出现；而选择器显示的标签就是这个原始 id。想让路由继续用这个 id、标签却更友好，可以在模型的 `model_info` 下设置 `display_name`：
 
 ```yaml
 model_list:
@@ -285,31 +285,31 @@ model_list:
       display_name: Kimi K3
 ```
 
-The Anthropic-shaped `GET /v1/models` response now returns `"display_name": "Kimi K3"` for that entry, so the picker lists **Kimi K3** (labeled From gateway) while every request keeps using the `kimi-k3-claude-compatible` id. Models without a `display_name` keep showing their id, and the OpenAI-shaped listing is unaffected; nothing gets duplicated in other harnesses.
+此后，Anthropic 形态的 `GET /v1/models` 响应对该条目会返回 `"display_name": "Kimi K3"`，于是选择器列出 **Kimi K3**（标注 From gateway），而每个请求仍使用 `kimi-k3-claude-compatible` 这个 id。没有 `display_name` 的模型继续显示 id，OpenAI 形态的列表不受影响；其他工具里也不会出现重复条目。
 
-### 8. Context Window Reported for a Gateway Model
+### 8. 网关模型报告的上下文窗口
 
-Claude Code applies its own default context window to a model name it does not recognize as one of Anthropic's, and every gateway-served name falls into that category. Declaring `max_input_tokens` under a model's `model_info` changes what `GET /v1/models`, `/model/info`, and the LiteLLM UI report, and it drives the proxy's own [context-window pre-call checks](../proxy/reliability.md#上下文窗口回退调用前检查与回退), but it does not change the figure the client shows or when the client compacts.
+对它认不出属于 Anthropic 的模型名，Claude Code 会套用自己默认的上下文窗口，而网关提供的所有名称都属于这一类。在模型的 `model_info` 下声明 `max_input_tokens`，会改变 `GET /v1/models`、`/model/info` 和 LiteLLM 管理界面报告的数值，也驱动代理自身的[上下文窗口调用前检查与回退](../proxy/reliability.md#上下文窗口回退调用前检查与回退)，但它不会改变客户端显示的数字，也不会改变客户端何时压缩上下文。
 
-Set that side in Claude Code with `CLAUDE_CODE_AUTO_COMPACT_WINDOW`, or `autoCompactWindow` in `.claude/settings.json`; see [model configuration](https://code.claude.com/docs/en/model-config). A model whose real window is smaller than what the client assumes is the case worth checking, since the client will keep filling context the provider will then reject. Routers have the same split, covered in [Auto Router with Claude Code and Claude Desktop](./claude_code_autorouter.md#context-window-shown-in-the-client).
+客户端这一侧请在 Claude Code 中用 `CLAUDE_CODE_AUTO_COMPACT_WINDOW`（或 `.claude/settings.json` 里的 `autoCompactWindow`）设置，参见[模型配置](https://code.claude.com/docs/en/model-config)。如果模型真实的窗口比客户端假设的小，就值得检查一下，因为客户端会持续填入提供商随后将拒绝的上下文。路由器侧同样存在这种割裂，详见[搭配 Claude Code 与 Claude Desktop 使用 Auto Router](./claude_code_autorouter.md#context-window-shown-in-the-client)。
 
-## How It Works
+## 工作原理
 
-LiteLLM acts as a unified interface that:
+LiteLLM 充当统一接口，具体流程是：
 
-1. **Receives requests** from Claude Code in Anthropic Messages API format
-2. **Translates** the request to the target provider's format (OpenAI, Gemini, etc.)
-3. **Forwards** the request to the actual provider
-4. **Translates** the response back to Anthropic Messages API format
-5. **Returns** the response to Claude Code
+1. **接收请求**：从 Claude Code 接收 Anthropic Messages API 格式的请求
+2. **转换请求**：把请求转换为目标提供商的格式（OpenAI、Gemini 等）
+3. **转发请求**：把请求转发给实际的提供商
+4. **转换响应**：把响应转换回 Anthropic Messages API 格式
+5. **返回响应**：把响应交还给 Claude Code
 
-This allows you to use Claude Code's interface with any LLM provider supported by LiteLLM.
+这样你就能用 Claude Code 的界面搭配 LiteLLM 支持的任何 LLM 提供商。
 
-## Advanced Features
+## 高级功能
 
-### Load Balancing and Fallbacks
+### 负载均衡与回退
 
-Configure multiple deployments with automatic fallback:
+配置多个部署并启用自动回退：
 
 ```yaml
 model_list:
@@ -330,9 +330,9 @@ router_settings:
   timeout: 30
 ```
 
-### Usage Tracking and Budgets
+### 用量统计与预算
 
-Track usage and set budgets through the LiteLLM UI:
+通过 LiteLLM 管理界面追踪用量并设置预算：
 
 ```yaml
 general_settings:
@@ -341,30 +341,30 @@ general_settings:
   store_model_in_db: true
 ```
 
-Start the proxy with the UI:
+启动代理并启用管理界面：
 
 ```bash
 litellm --config /path/to/config.yaml --detailed_debug
 ```
 
-Access the UI at `http://0.0.0.0:4000/ui` to:
-- View usage analytics
-- Set budget limits per user/key
-- Monitor costs across different providers
-- Create virtual keys with specific permissions
+访问 `http://0.0.0.0:4000/ui` 打开管理界面，可以：
+- 查看用量分析
+- 按用户/密钥设置预算上限
+- 监控各提供商的成本
+- 创建带特定权限的虚拟密钥
 
 
-## Supported Providers
+## 支持的提供商
 
-LiteLLM supports 100+ providers. Here are some popular ones for use with Claude Code:
+LiteLLM 支持 100 多家提供商。以下是搭配 Claude Code 的一些热门选择：
 
-- **OpenAI**: gpt-5.6-terra, gpt-5.6-luna, o1, o3-mini
-- **Google**: Gemini 3.8 Flash, Gemini 3.1 Pro
-- **Azure OpenAI**: All OpenAI models via Azure
-- **AWS Bedrock**: Llama, Mistral, and other models
-- **Vertex AI**: Gemini, Claude, and other models on Google Cloud
-- **Groq**: Fast inference for Llama and Mixtral
-- **Together AI**: Llama, Mixtral, and other open source models
-- **Deepseek**: Deepseek-chat, Deepseek-coder
+- **OpenAI**：gpt-5.6-terra、gpt-5.6-luna、o1、o3-mini
+- **Google**：Gemini 3.8 Flash、Gemini 3.1 Pro
+- **Azure OpenAI**：经由 Azure 使用所有 OpenAI 模型
+- **AWS Bedrock**：Llama、Mistral 等模型
+- **Vertex AI**：Google Cloud 上的 Gemini、Claude 等模型
+- **Groq**：Llama 与 Mixtral 的快速推理
+- **Together AI**：Llama、Mixtral 等开源模型
+- **DeepSeek**：Deepseek-chat、Deepseek-coder
 
-[View full list of supported providers →](https://docs.litellm.ai/docs/providers)
+[查看受支持提供商的完整列表 →](https://docs.litellm.ai/docs/providers)
