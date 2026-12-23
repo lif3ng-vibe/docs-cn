@@ -1,0 +1,469 @@
+{
+  "$comment": "check-translation-coverage 的站点内容路由配置。范围 = sites.json 全部 46 站 + build.cjs 的 3 个英文镜像站。content.root 为站点目录内相对路径；keep 为「刻意保留英文」白名单（glob，相对内容根，复核依据写入 reason）；skip 站点只记录原因不扫描。报告是「疑似」清单，动笔前需人工复核（对照各站 README 的保留英文口径）——issue #29 方案 1。",
+  "thresholds": {
+    "intactMax": 0.05,
+    "halfMax": 0.6,
+    "minChars": 120
+  },
+  "sites": [
+    {
+      "slug": "codegraph",
+      "dir": "codegraph-docs-cn",
+      "content": [
+        {
+          "root": "src/content/docs"
+        }
+      ]
+    },
+    {
+      "slug": "orca",
+      "dir": "orca-docs-cn",
+      "content": [
+        {
+          "root": "src/content/docs"
+        }
+      ]
+    },
+    {
+      "slug": "mattpocock-skills",
+      "dir": "mattpocock-skills-docs-cn",
+      "content": [
+        {
+          "root": "src/content/docs"
+        }
+      ]
+    },
+    {
+      "slug": "agency-agents",
+      "dir": "agency-agents-docs-cn",
+      "content": [
+        {
+          "root": "src/content/docs"
+        }
+      ]
+    },
+    {
+      "slug": "ai-coding-dictionary",
+      "dir": "ai-coding-dictionary-docs-cn",
+      "content": [
+        {
+          "root": "src/content/docs"
+        }
+      ]
+    },
+    {
+      "slug": "ai-memory",
+      "dir": "ai-memory-docs-cn",
+      "content": [
+        {
+          "root": "src/content/docs"
+        }
+      ]
+    },
+    {
+      "slug": "nimbus",
+      "dir": "nimbus-docs-cn",
+      "content": [
+        {
+          "root": "apps/www"
+        }
+      ],
+      "keep": [
+        "registry/**",
+        "AGENTS.md",
+        "skills/**"
+      ],
+      "note": "registry/features|sources|fixtures 与 skills/ 为机器面向数据/SKILL 定义（issue #29 摸底误报样本），不入人工页面路由"
+    },
+    {
+      "slug": "openrig",
+      "dir": "openrig-docs-cn",
+      "content": [
+        {
+          "root": "src/content/docs"
+        }
+      ]
+    },
+    {
+      "slug": "openshell",
+      "dir": "openshell-docs-cn",
+      "content": [
+        {
+          "root": "src/content/docs"
+        }
+      ],
+      "keep": [
+        "resources/license.mdx"
+      ],
+      "note": "resources/license.mdx 为 Apache-2.0 许可证法律文本（页首说明已汉化），法条正文刻意保留原文 —— issue #29 复核结论"
+    },
+    {
+      "slug": "tailscale",
+      "dir": "tailscale-docs-cn",
+      "content": [
+        {
+          "root": "src/content/docs"
+        }
+      ]
+    },
+    {
+      "slug": "litellm",
+      "dir": "litellm-docs-cn",
+      "content": [
+        {
+          "root": "docs"
+        }
+      ]
+    },
+    {
+      "slug": "ai-sdk",
+      "dir": "ai-sdk-docs-cn",
+      "content": [
+        {
+          "root": "content/docs"
+        }
+      ]
+    },
+    {
+      "slug": "openship",
+      "dir": "openship-docs-cn",
+      "content": [
+        {
+          "root": "apps/web/content/docs"
+        }
+      ]
+    },
+    {
+      "slug": "claude-mem",
+      "dir": "claude-mem-docs-cn",
+      "content": [
+        {
+          "root": "."
+        }
+      ],
+      "keep": [
+        "README.md",
+        "GLOSSARY.md"
+      ]
+    },
+    {
+      "slug": "pi",
+      "dir": "pi-docs-cn",
+      "content": [
+        {
+          "root": "."
+        }
+      ],
+      "keep": [
+        "README.md",
+        "GLOSSARY.md",
+        "LICENSE.upstream"
+      ]
+    },
+    {
+      "slug": "tester-army-e2e",
+      "dir": "tester-army-e2e-docs-cn",
+      "content": [
+        {
+          "root": "."
+        }
+      ],
+      "keep": [
+        "README.md",
+        "GLOSSARY.md",
+        "images/**"
+      ]
+    },
+    {
+      "slug": "coolify",
+      "dir": "coolify-docs-cn",
+      "content": [
+        {
+          "root": "content/docs"
+        }
+      ]
+    },
+    {
+      "slug": "ollama",
+      "dir": "ollama-docs-cn",
+      "content": [
+        {
+          "root": "."
+        }
+      ],
+      "keep": [
+        "README.md",
+        "GLOSSARY.md",
+        "api.md",
+        "template.mdx",
+        "tools/**"
+      ],
+      "note": "api.md、template.mdx、tools/extract-examples 未入 docs.json 路由（issue #29 复核），api/chat、capabilities/tool-calling、development、examples 已路由"
+    },
+    {
+      "slug": "lightpanda",
+      "dir": "lightpanda-docs-cn",
+      "content": [
+        {
+          "root": "src/content"
+        }
+      ]
+    },
+    {
+      "slug": "handy",
+      "dir": "handy-docs-cn",
+      "content": [
+        {
+          "root": "src/content"
+        }
+      ]
+    },
+    {
+      "slug": "worktrunk",
+      "dir": "worktrunk-docs-cn",
+      "content": [
+        {
+          "root": "src/content/docs"
+        }
+      ]
+    },
+    {
+      "slug": "gstack",
+      "dir": "gstack-docs-cn",
+      "content": [
+        {
+          "root": "src/content/docs"
+        }
+      ]
+    },
+    {
+      "slug": "gstack-site",
+      "dir": "gstack-site-docs-cn",
+      "content": [
+        {
+          "root": "src/content/docs"
+        }
+      ]
+    },
+    {
+      "slug": "agent-desktop",
+      "dir": "agent-desktop-docs-cn",
+      "content": [
+        {
+          "root": "apps/docs/content/docs"
+        }
+      ]
+    },
+    {
+      "slug": "agent-browser",
+      "dir": "agent-browser-docs-cn",
+      "content": [
+        {
+          "root": "content/docs"
+        }
+      ]
+    },
+    {
+      "slug": "astryx",
+      "dir": "astryx-docs-cn",
+      "content": [
+        {
+          "root": "apps/docsite/src/content"
+        }
+      ],
+      "keep": [
+        "blog/README.md",
+        "blog/fixtures/**"
+      ],
+      "note": "apps/docsite/src/content 为站点 md 内容（博客）；根下 docs/ 359 页为上游仓库文档镜像（issue #29 扫描发现全树英文，路由与翻译口径需单独定夺，见该单收官报告）；blog/README.md 为目录索引说明、blog/fixtures 为 live-example 机器夹具，均非路由页"
+    },
+    {
+      "slug": "app-store-compliance",
+      "dir": "app-store-compliance-docs-cn",
+      "content": [
+        {
+          "root": "docs"
+        }
+      ]
+    },
+    {
+      "slug": "ag-ui",
+      "dir": "ag-ui-docs-cn",
+      "content": [
+        {
+          "root": "."
+        }
+      ],
+      "keep": [
+        "README.md",
+        "GLOSSARY.md"
+      ]
+    },
+    {
+      "slug": "opensre",
+      "dir": "opensre-docs-cn",
+      "content": [
+        {
+          "root": "."
+        }
+      ],
+      "keep": [
+        "README.md",
+        "GLOSSARY.md",
+        "ARCHITECTURE.md",
+        "DEVELOPMENT.md",
+        "NAMING.md"
+      ]
+    },
+    {
+      "slug": "openui",
+      "dir": "openui-docs-cn",
+      "content": [
+        {
+          "root": "docs"
+        }
+      ]
+    },
+    {
+      "slug": "openworker",
+      "dir": "openworker-docs-cn",
+      "content": [
+        {
+          "root": "docs"
+        }
+      ],
+      "keep": [
+        "approval-guidance.md",
+        "desktop/samples/**"
+      ],
+      "note": "路由以 docs-site/pages.json + desktop-pages.json 为准；approval-guidance 与 desktop samples 未入路由（issue #29 摸底误报样本）"
+    },
+    {
+      "slug": "gpui",
+      "dir": "gpui-docs-cn",
+      "content": [
+        {
+          "root": "docs"
+        }
+      ],
+      "keep": [
+        "AGENTS.md",
+        "README.md",
+        "feature-process.md"
+      ],
+      "note": "站点路由面 = docs/src（mdBook）；docs 直下 AGENTS.md/README.md/feature-process.md 为贡献者文档不译"
+    },
+    {
+      "slug": "claude-code-best-practice",
+      "dir": "claude-code-best-practice-docs-cn",
+      "content": [
+        {
+          "root": "src/content/docs"
+        }
+      ],
+      "keep": [
+        "changelog/**",
+        "presentation/**",
+        "appendix/**",
+        "videos/**"
+      ],
+      "note": "README 明示：参考资料（changelog + 逐字稿 videos + 演示 presentation）英文原文收录加未译说明条；appendix/ 为上游 .claude 仓库文件原件（agents/commands/skills/hooks 机器面向定义）"
+    },
+    {
+      "slug": "agentic-awesome-skills",
+      "dir": "agentic-awesome-skills-docs-cn",
+      "content": [
+        {
+          "root": "docs"
+        }
+      ],
+      "keep": [
+        "contributors/**",
+        "examples/**",
+        "integrations/**",
+        "maintainers/**",
+        "plugin-submissions/**",
+        "sources/**",
+        "SECURITY_GUARDRAILS.md"
+      ],
+      "note": "站点路由面 = docs/users/*.md + 数据文件；docs 其余树为构建引用的上游仓库文件（README.zh-CN.md 形态与范围节），不译"
+    },
+    {
+      "slug": "agent-skills",
+      "dir": "agent-skills-docs-cn",
+      "skip": true,
+      "reason": "Astro 页面站（src/pages/*.astro），无 md 内容路由文件"
+    },
+    {
+      "slug": "impeccable",
+      "dir": "impeccable-docs-cn",
+      "skip": true,
+      "reason": "HTML 站（site/ 由源码构建生成），md 扫描不适用；模板层英文残留检查属方案 3 范围"
+    },
+    {
+      "slug": "impeccable-mirror",
+      "dir": "impeccable-mirror-cn",
+      "skip": true,
+      "reason": "collect 型 HTML 镜像站（site/），模板层检查属方案 3 范围"
+    },
+    {
+      "slug": "herdr",
+      "dir": "herdr-docs-cn",
+      "skip": true,
+      "reason": "HTML 镜像站（data/ + site/ 管线生成），模板层检查属方案 3 范围"
+    },
+    {
+      "slug": "aihero",
+      "dir": "aihero-docs-cn",
+      "skip": true,
+      "reason": "HTML 镜像站（data/ + pipeline + site/），模板层检查属方案 3 范围"
+    },
+    {
+      "slug": "diagram-design",
+      "dir": "diagram-design-docs-cn",
+      "skip": true,
+      "reason": "HTML 镜像站（site/ + tools/），模板层检查属方案 3 范围"
+    },
+    {
+      "slug": "cli-anything",
+      "dir": "cli-anything-docs-cn",
+      "skip": true,
+      "reason": "HTML 镜像站（site/ + tools/），模板层检查属方案 3 范围"
+    },
+    {
+      "slug": "context-mode",
+      "dir": "context-mode-docs-cn",
+      "skip": true,
+      "reason": "HTML 镜像站（site/ + tools/），模板层检查属方案 3 范围"
+    },
+    {
+      "slug": "hallmark",
+      "dir": "hallmark-docs-cn",
+      "skip": true,
+      "reason": "HTML 镜像站（site/ + upstream/），模板层检查属方案 3 范围"
+    },
+    {
+      "slug": "agency-agents-en",
+      "dir": "agency-agents-docs-en",
+      "skip": true,
+      "reason": "英文镜像站，整站刻意保留英文"
+    },
+    {
+      "slug": "ai-memory-en",
+      "dir": "ai-memory-docs-en",
+      "skip": true,
+      "reason": "英文镜像站，整站刻意保留英文"
+    },
+    {
+      "slug": "openrig-en",
+      "dir": "openrig-docs-en",
+      "skip": true,
+      "reason": "英文镜像站，整站刻意保留英文"
+    },
+    {
+      "slug": "copilotkit",
+      "skip": true,
+      "reason": "sites.json 登记 orig 为 lif3ng.github.io/copilotkit-docs-cn（外部仓库部署），本仓无源目录"
+    }
+  ]
+}
