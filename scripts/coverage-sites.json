@@ -216,7 +216,11 @@
         {
           "root": "src/content"
         }
-      ]
+      ],
+      "keep": [
+        "rambling.mdx"
+      ],
+      "note": "astro 内容集合 docs 的 base 为 src/content/docs（见 src/content.config.ts）；rambling.mdx 位于集合外且无任何页面引用，未入路由（issue #29 复核）"
     },
     {
       "slug": "worktrunk",
@@ -340,9 +344,21 @@
       ],
       "keep": [
         "approval-guidance.md",
-        "desktop/samples/**"
+        "desktop/samples/**",
+        "desktop-models.md",
+        "headless.md",
+        "local-servers.md",
+        "macos-sandbox.md",
+        "model-settings.md",
+        "openshell.md",
+        "openshell-inside.md",
+        "remote-machines.md",
+        "team-board-evidence.md",
+        "windows-sandbox.md",
+        "harness/guides/installation.md",
+        "harness/guides/cluster-apps.md"
       ],
-      "note": "路由以 docs-site/pages.json + desktop-pages.json 为准；approval-guidance 与 desktop samples 未入路由（issue #29 摸底误报样本）"
+      "note": "路由以 docs-site/pages.json（仅 harness/guides 26 页）+ desktop-pages.json（仅 desktop/guides 21 页）为准；approval-guidance、desktop samples 及上述 docs 根散页均未入路由（issue #29 复核：整站路由 47 页全部已译）"
     },
     {
       "slug": "gpui",
@@ -371,9 +387,10 @@
         "changelog/**",
         "presentation/**",
         "appendix/**",
-        "videos/**"
+        "videos/**",
+        "reports/claude-spinner-verbs-and-tips.md"
       ],
-      "note": "README 明示：参考资料（changelog + 逐字稿 videos + 演示 presentation）英文原文收录加未译说明条；appendix/ 为上游 .claude 仓库文件原件（agents/commands/skills/hooks 机器面向定义）"
+      "note": "README 明示：参考资料（changelog + 逐字稿 videos + 演示 presentation）英文原文收录加未译说明条；appendix/ 为上游 .claude 仓库文件原件（agents/commands/skills/hooks 机器面向定义）；reports/claude-spinner-verbs-and-tips 说明文字已汉化，主体为 spinner 动词与提示文案原始清单（UI 原文数据，翻译破坏所指，issue #29 复核）"
     },
     {
       "slug": "agentic-awesome-skills",

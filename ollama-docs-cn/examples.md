@@ -1,14 +1,14 @@
-# Examples
+# 示例
 
-This directory contains different examples of using Ollama.
+本目录包含使用 Ollama 的各类示例。
 
-## Python examples
-Ollama Python examples at [ollama-python/examples](https://github.com/ollama/ollama-python/tree/main/examples)
-
-
-## JavaScript examples
-Ollama JavaScript examples at [ollama-js/examples](https://github.com/ollama/ollama-js/tree/main/examples)
+## Python 示例
+Ollama 的 Python 示例见 [ollama-python/examples](https://github.com/ollama/ollama-python/tree/main/examples)
 
 
-## OpenAI compatibility examples
-Ollama OpenAI compatibility examples at [ollama/examples/openai](./api/openai-compatibility.mdx)
+## JavaScript 示例
+Ollama 的 JavaScript 示例见 [ollama-js/examples](https://github.com/ollama/ollama-js/tree/main/examples)
+
+
+## OpenAI 兼容示例
+Ollama 的 OpenAI 兼容示例见 [ollama/examples/openai](./api/openai-compatibility.mdx)
