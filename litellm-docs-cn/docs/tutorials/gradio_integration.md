@@ -1,7 +1,7 @@
-# Gradio Chatbot + LiteLLM Tutorial
-Simple tutorial for integrating LiteLLM completion calls with streaming Gradio chatbot demos
+# Gradio 聊天机器人 + LiteLLM 教程
+一个简单的教程，演示如何把 LiteLLM 补全调用集成到支持流式的 Gradio 聊天机器人演示中
 
-### Install & Import Dependencies
+### 安装并导入依赖
 ```bash
 uv add gradio litellm
 ```
@@ -11,8 +11,8 @@ import gradio
 import litellm
 ```
 
-### Define Inference Function
-Remember to set `model` and `api_base` as expected by the server hosting your LLM.
+### 定义推理函数
+记得按照托管你 LLM 的服务器的要求，设置好 `model` 和 `api_base`。
 ```python
 def inference(message, history):
     try:
@@ -36,7 +36,7 @@ def inference(message, history):
         yield f"An Error occurred please 'Clear' the error and try your question again"
 ```
 
-### Define Chat Interface
+### 定义聊天界面
 ```python
 gr.ChatInterface(
     inference,
@@ -54,12 +54,12 @@ gr.ChatInterface(
     theme=theme,
 ).queue().launch()
 ```
-### Launch Gradio App
-1. From command line: `python app.py` or `gradio app.py` (latter enables live deployment updates)
-2. Visit provided hyperlink in your browser.
-3. Enjoy prompt-agnostic interaction with remote LLM server.
+### 启动 Gradio 应用
+1. 在命令行执行：`python app.py` 或 `gradio app.py`（后者支持部署的实时更新）
+2. 在浏览器中打开给出的链接。
+3. 尽情享受与远程 LLM 服务器的免提示词模板交互。
 
-### Recommended Extensions:
-* Add command line arguments to define target model & inference endpoints
+### 推荐扩展：
+* 添加命令行参数来指定目标模型与推理端点
 
-Credits to [ZQ](https://x.com/ZQ_Dev), for this tutorial.
+本教程由 [ZQ](https://x.com/ZQ_Dev) 贡献。

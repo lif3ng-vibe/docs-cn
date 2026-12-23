@@ -1,6 +1,6 @@
-# Parallel AI Search
+# Parallel AI 搜索
 
-**Get API Key:** [https://www.parallel.ai](https://www.parallel.ai)
+**获取 API 密钥：** [https://www.parallel.ai](https://www.parallel.ai)
 
 ## LiteLLM Python SDK
 
@@ -17,9 +17,9 @@ response = search(
 )
 ```
 
-## LiteLLM AI Gateway
+## LiteLLM AI 网关
 
-### 1. Setup config.yaml
+### 1. 配置 config.yaml
 
 ```yaml showLineNumbers title="config.yaml"
 model_list:
@@ -35,7 +35,7 @@ search_tools:
       api_key: os.environ/PARALLEL_AI_API_KEY
 ```
 
-### 2. Start the proxy
+### 2. 启动代理
 
 ```bash
 litellm --config /path/to/config.yaml
@@ -43,7 +43,7 @@ litellm --config /path/to/config.yaml
 # RUNNING on http://0.0.0.0:4000
 ```
 
-### 3. Test the search endpoint
+### 3. 测试搜索端点
 
 ```bash showLineNumbers title="Test Request"
 curl http://0.0.0.0:4000/v1/search/parallel-search \
@@ -55,7 +55,7 @@ curl http://0.0.0.0:4000/v1/search/parallel-search \
   }'
 ```
 
-## Provider-specific Parameters
+## 提供商特有参数
 
 ```python showLineNumbers title="Parallel AI Search with Provider-specific Parameters"
 import os
@@ -73,9 +73,9 @@ response = search(
 )
 ```
 
-## Web Search Interception
+## 网页搜索拦截
 
-When a Parallel AI search tool backs [web search interception](../integrations/websearch_interception.md), the intercepted `litellm_web_search` tool's optional `objective` and `search_queries` fields are forwarded to Parallel's v1 Search API as `objective` and `search_queries`, so one tool call from the model searches several keyword angles at once. Parallel AI is the only search provider that receives this richer shape today; every other provider gets the tool call's single `query`.
+当一个 Parallel AI 搜索工具作为[网页搜索拦截](../integrations/websearch_interception.md)的后端时，被拦截的 `litellm_web_search` 工具中可选的 `objective` 与 `search_queries` 字段会以 `objective`、`search_queries` 的形式转发给 Parallel 的 v1 Search API，这样模型的一次工具调用就能同时从多个关键词角度进行搜索。目前 Parallel AI 是唯一接收这种更丰富结构的搜索提供商；其他所有提供商拿到的都只是工具调用里的单个 `query`。
 
 ```yaml showLineNumbers title="config.yaml"
 model_list:
@@ -110,7 +110,7 @@ curl http://0.0.0.0:4000/v1/messages \
   }'
 ```
 
-The model sees the [three-field schema](../integrations/websearch_interception.md#模型看到的搜索工具) and typically fills all of them. LiteLLM then sends Parallel the model's `objective` and up to five of its `search_queries`; queries past the fifth are dropped before the request goes out, matching Parallel's cap.
+模型看到的是[三字段模式](../integrations/websearch_interception.md#模型看到的搜索工具)，通常会填满全部三个字段。随后 LiteLLM 会把模型的 `objective` 及其最多五条 `search_queries` 发给 Parallel；超出第五条之后的查询会在请求发出前被丢弃，以符合 Parallel 的上限。
 
 ```json title="Outbound Parallel AI request"
 {
@@ -121,5 +121,4 @@ The model sees the [three-field schema](../integrations/websearch_interception.m
 }
 ```
 
-When the model fills only `query`, or you call `/v1/search/parallel-search` with a single `query` string, that string is sent as both a one-item `search_queries` list and the `objective`. A list of `query` strings on a direct search call maps to `search_queries` the same way, with `objective` passed through only when you supply it. An `objective` set in the search tool's `litellm_params` is kept on every request and the model's is dropped.
-
+当模型只填了 `query`，或者你用单个 `query` 字符串调用 `/v1/search/parallel-search` 时，该字符串会同时作为只含一项的 `search_queries` 列表和 `objective` 发送。直接搜索调用中 `query` 传入的字符串列表也会以同样的方式映射为 `search_queries`，而 `objective` 只在你显式提供时才会传递。在搜索工具的 `litellm_params` 里设置的 `objective` 会保留在每一个请求上，模型的 `objective` 则被丢弃。

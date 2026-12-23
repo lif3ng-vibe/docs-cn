@@ -1,22 +1,22 @@
-# Using Anthropic File API with LiteLLM Proxy
+# 通过 LiteLLM 代理使用 Anthropic 文件 API
 
-## Overview
+## 概述
 
-This tutorial shows how to create and analyze files with Claude-4 on Anthropic via LiteLLM Proxy.
+本教程演示如何通过 LiteLLM 代理，在 Anthropic 上用 Claude-4 创建并分析文件。
 
-## Prerequisites
+## 前置条件
 
-- LiteLLM Proxy running
-- Anthropic API key
+- LiteLLM 代理已在运行
+- Anthropic API 密钥
 
-Add the following to your `.env` file:
+在 `.env` 文件中加入以下内容：
 ```
 ANTHROPIC_API_KEY=sk-<your-api-key>
 ```
 
-## Usage
+## 用法
 
-### 1. Setup config.yaml
+### 1. 设置 config.yaml
 
 ```yaml
 model_list:
@@ -26,9 +26,9 @@ model_list:
       api_key: os.environ/ANTHROPIC_API_KEY
 ```
 
-## 2. Create a file 
+## 2. 创建文件
 
-Use the `/anthropic` passthrough endpoint to create a file.
+使用 `/anthropic` 透传端点创建文件。
 
 ```bash
 curl -L -X POST 'http://0.0.0.0:4000/anthropic/v1/files' \
@@ -38,7 +38,7 @@ curl -L -X POST 'http://0.0.0.0:4000/anthropic/v1/files' \
 -F 'file=@"/path/to/your/file.csv"'
 ```
 
-Expected response:
+预期响应：
 
 ```json
 {
@@ -53,7 +53,7 @@ Expected response:
 ```
 
 
-## 3. Analyze the file with Claude-4 via `/chat/completions`
+## 3. 通过 `/chat/completions` 用 Claude-4 分析文件
 
 
 ```bash

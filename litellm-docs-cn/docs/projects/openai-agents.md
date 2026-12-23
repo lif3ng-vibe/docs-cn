@@ -3,19 +3,19 @@ import TabItem from '@theme/TabItem';
 
 # OpenAI Agents SDK
 
-Use OpenAI Agents SDK with any LLM provider through LiteLLM Proxy.
+通过 LiteLLM 代理，将 OpenAI Agents SDK 与任意 LLM 提供商搭配使用。
 
-The [OpenAI Agents SDK](https://github.com/openai/openai-agents-python) is a lightweight framework for building multi-agent workflows. It includes an official LiteLLM extension that lets you use any of the 100+ supported providers.
+[OpenAI Agents SDK](https://github.com/openai/openai-agents-python) 是一个用于构建多智能体工作流的轻量级框架。它提供了官方的 LiteLLM 扩展，让你可以使用 100 多家受支持的提供商中的任意一家。
 
-## Quick Start
+## 快速上手
 
-### 1. Install Dependencies
+### 1. 安装依赖
 
 ```bash
 uv add "openai-agents[litellm]"
 ```
 
-### 2. Add Model to Config
+### 2. 在配置中添加模型
 
 ```yaml title="config.yaml"
 model_list:
@@ -35,16 +35,16 @@ model_list:
       api_key: "os.environ/GEMINI_API_KEY"
 ```
 
-### 3. Start LiteLLM Proxy
+### 3. 启动 LiteLLM 代理
 
 ```bash
 litellm --config config.yaml
 ```
 
-### 4. Use with Proxy
+### 4. 通过代理使用
 
 <Tabs>
-<TabItem value="proxy" label="Via Proxy">
+<TabItem value="proxy" label="走代理">
 
 ```python
 from agents import Agent, Runner
@@ -66,7 +66,7 @@ print(result.final_output)
 ```
 
 </TabItem>
-<TabItem value="direct" label="Direct (No Proxy)">
+<TabItem value="direct" label="直连（不走代理）">
 
 ```python
 from agents import Agent, Runner
@@ -89,9 +89,9 @@ print(result.final_output)
 </TabItem>
 </Tabs>
 
-## Track Usage
+## 追踪用量
 
-Enable usage tracking to monitor token consumption:
+启用用量统计（usage tracking）即可监控 token 消耗：
 
 ```python
 from agents import Agent, ModelSettings
@@ -107,15 +107,15 @@ result = await Runner.run(agent, "Hello")
 print(result.context_wrapper.usage)  # Token counts
 ```
 
-## Environment Variables
+## 环境变量
 
-| Variable | Value | Description |
+| 变量 | 取值 | 说明 |
 |----------|-------|-------------|
-| `LITELLM_BASE_URL` | `http://localhost:4000` | LiteLLM proxy URL |
-| `LITELLM_API_KEY` | `sk-<your-litellm-api-key>` | Your LiteLLM API key |
+| `LITELLM_BASE_URL` | `http://localhost:4000` | LiteLLM 代理 URL |
+| `LITELLM_API_KEY` | `sk-<your-litellm-api-key>` | 你的 LiteLLM API 密钥 |
 
-## Related Resources
+## 相关资源
 
-- [OpenAI Agents SDK Documentation](https://openai.github.io/openai-agents-python/)
-- [LiteLLM Extension Docs](https://openai.github.io/openai-agents-python/models/litellm/)
-- [LiteLLM Proxy Quick Start](../proxy/quick_start)
+- [OpenAI Agents SDK 文档](https://openai.github.io/openai-agents-python/)
+- [LiteLLM 扩展文档](https://openai.github.io/openai-agents-python/models/litellm/)
+- [LiteLLM 代理快速上手](../proxy/quick_start)

@@ -1,14 +1,14 @@
-# Gemini Realtime API - Google AI Studio
+# Gemini Realtime API —— Google AI Studio
 
-| Feature | Description | Comments |
+| 功能 | 说明 | 备注 |
 | --- | --- | --- |
-| Proxy | ✅ |  |
-| SDK | ⌛️ | Experimental access via `litellm._arealtime`. |
+| 代理 | ✅ |  |
+| SDK | ⌛️ | 实验性访问方式：`litellm._arealtime`。 |
 
 
-## Proxy Usage
+## 代理用法
 
-### Add model to config 
+### 在配置中添加模型
 
 ```yaml
 model_list:
@@ -19,7 +19,7 @@ model_list:
       mode: realtime
 ```
 
-### Start proxy 
+### 启动代理
 
 ```bash
 litellm --config /path/to/config.yaml 
@@ -27,9 +27,9 @@ litellm --config /path/to/config.yaml
 # RUNNING on http://0.0.0.0:4000
 ```
 
-### Test 
+### 测试
 
-Run this script using node - `node test.js`
+使用 node 运行此脚本 —— `node test.js`
 
 ```js
 // test.js
@@ -65,7 +65,7 @@ ws.on("error", function handleError(error) {
 ```
 
 
-## Tool Calling
+## 工具调用
 
 ```python
 import asyncio
@@ -182,7 +182,7 @@ if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-### Config + run
+### 配置并运行
 
 ```yaml
 model_list:
@@ -202,18 +202,18 @@ litellm --config config.yaml --port 4000
 python test_realtime_tool_calling.py
 ```
 
-## Limitations 
+## 限制
 
-- Does not support audio transcription.
-- Session config updates after the first `session.update` are ignored (Gemini setup is one-time per connection).
+- 不支持语音转写。
+- 首次 `session.update` 之后的会话配置更新会被忽略（Gemini 的 setup 每个连接只执行一次）。
 
-## Precaution
+## 注意事项
 
-- Tool calling will not work unless you send `session.update` first with your `tools`.
-- Send it as the first config message for that websocket session.
-- `gemini_live_defer_setup` defaults to `false` for backward compatibility.
+- 如果不先发送携带 `tools` 的 `session.update`，工具调用将无法工作。
+- 请把它作为该 websocket 会话的第一条配置消息发送。
+- 出于向后兼容考虑，`gemini_live_defer_setup` 默认为 `false`。
 
-## Supported OpenAI Realtime Events
+## 支持的 OpenAI Realtime 事件
 
 - `session.created`
 - `response.created`
@@ -230,7 +230,7 @@ python test_realtime_tool_calling.py
 
 
 
-## [Supported Session Params](https://github.com/BerriAI/litellm/blob/e87b536d038f77c2a2206fd7433e275c487179ee/litellm/llms/gemini/realtime/transformation.py#L155)
+## [支持的会话参数](https://github.com/BerriAI/litellm/blob/e87b536d038f77c2a2206fd7433e275c487179ee/litellm/llms/gemini/realtime/transformation.py#L155)
 
-## More Examples
-### [Gemini Realtime API with Audio Input/Output](../../../docs/tutorials/gemini_realtime_with_audio)
+## 更多示例
+### [Gemini Realtime API（音频输入/输出）](../../../docs/tutorials/gemini_realtime_with_audio)

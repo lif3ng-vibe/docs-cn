@@ -1,13 +1,13 @@
-# Replacing OpenAI ChatCompletion with Completion()
+# 用 Completion() 替代 OpenAI ChatCompletion
 
-* [Supported OpenAI LLMs](https://docs.litellm.ai/docs/providers/openai)
-* [Supported Azure OpenAI LLMs](https://docs.litellm.ai/docs/providers/azure)
+* [受支持的 OpenAI LLM](https://docs.litellm.ai/docs/providers/openai)
+* [受支持的 Azure OpenAI LLM](https://docs.litellm.ai/docs/providers/azure)
 
 <a target="_blank" href="https://colab.research.google.com/github/BerriAI/litellm/blob/main/cookbook/LiteLLM_Azure_and_OpenAI_example.ipynb">
-  <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/>
+  <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="在 Colab 中打开"/>
 </a>
 
-## Completion() - Quick Start
+## Completion() - 快速上手
 ```python
 import os 
 from litellm import completion
@@ -39,7 +39,7 @@ print("Azure Response\n")
 print(response)
 ```
 
-## Completion() with Streaming
+## Completion() 流式调用
 ```python
 import os 
 from litellm import completion
@@ -76,7 +76,7 @@ for chunk in response:
 
 ```
 
-## Completion() with Streaming + Async
+## Completion() 流式 + 异步
 ```python
 import os 
 from litellm import acompletion
@@ -107,7 +107,7 @@ response = acompletion(
 
 ```
 
-## Completion() multi-threaded
+## Completion() 多线程
 
 ```python
 import os
@@ -145,3 +145,4 @@ thread2.join()
 
 print("Both completions are done.")
 ```
+

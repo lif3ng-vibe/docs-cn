@@ -1,17 +1,18 @@
 # mini-swe-agent
 
-**mini-swe-agent** The 100 line AI agent that solves GitHub issues & more.
+**mini-swe-agent** 一个只有 100 行代码的 AI 智能体，能解决 GitHub issue 等各类任务。
 
-Key features:
-- Just 100 lines of Python - radically simple and hackable
-- Uses bash only (no custom tools) for maximum flexibility
-- Built on LiteLLM for model flexibility
-- Comes with CLI and Python bindings
-- Deployable anywhere: local, docker, podman, apptainer
+核心特性：
+- 仅 100 行 Python —— 极致简单，便于魔改
+- 只用 bash（不用自定义工具），灵活性拉满
+- 基于 LiteLLM 构建，模型随心切换
+- 同时提供 CLI 与 Python 绑定
+- 随处可部署：本地、docker、podman、apptainer
 
-Perfect for researchers, developers who want readable tools, and engineers who need easy deployment.
+非常适合想要工具可读的研究者和开发者，以及需要便捷部署的工程师。
 
-- [Website](https://mini-swe-agent.com/latest/)
+- [官网](https://mini-swe-agent.com/latest/)
 - [GitHub](https://github.com/SWE-agent/mini-swe-agent)
-- [Quick Start](https://mini-swe-agent.com/latest/quickstart/)
-- [Documentation](https://mini-swe-agent.com/latest/)
+- [快速上手](https://mini-swe-agent.com/latest/quickstart/)
+- [文档](https://mini-swe-agent.com/latest/)
+

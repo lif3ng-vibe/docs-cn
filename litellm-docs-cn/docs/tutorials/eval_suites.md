@@ -2,12 +2,12 @@ import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Evaluate LLMs - MLflow Evals, Auto Eval
+# 评估 LLM —— MLflow Evals、Auto Eval
 
-## Using LiteLLM with MLflow
-MLflow provides an API `mlflow.evaluate()` to help evaluate your LLMs https://mlflow.org/docs/latest/llms/llm-evaluate/index.html
+## 搭配 MLflow 使用 LiteLLM
+MLflow 提供了 `mlflow.evaluate()` API 来帮助你评估 LLM：https://mlflow.org/docs/latest/llms/llm-evaluate/index.html
 
-### Pre Requisites
+### 前置条件
 ```shell
 uv add litellm
 ```
@@ -16,8 +16,8 @@ uv add mlflow
 ```
 
 
-### Step 1: Start LiteLLM Proxy on the CLI
-LiteLLM allows you to create an OpenAI compatible server for all supported LLMs. [More information on litellm proxy here](https://docs.litellm.ai/docs/simple_proxy)
+### 第 1 步：在 CLI 上启动 LiteLLM 代理
+LiteLLM 允许你为所有受支持的 LLM 创建一个 OpenAI 兼容服务器。[litellm 代理的更多信息见此](https://docs.litellm.ai/docs/simple_proxy)
 
 ```shell
 $ litellm --model huggingface/bigcode/starcoder
@@ -25,7 +25,7 @@ $ litellm --model huggingface/bigcode/starcoder
 #INFO: Proxy running on http://0.0.0.0:4000
 ```
 
-**Here's how you can create the proxy for other supported llms**
+**其他受支持 LLM 的代理创建方式如下**
 <Tabs>
 <TabItem value="bedrock" label="Bedrock">
 
@@ -60,13 +60,13 @@ $ litellm --model {{anthropic}}
 
 </TabItem>
 <TabItem value="vllm-local" label="VLLM">
-Assuming you're running vllm locally
+假设你在本地运行 vllm
 
 ```shell
 $ litellm --model vllm/facebook/opt-125m
 ```
 </TabItem>
-<TabItem value="openai-proxy" label="OpenAI Compatible Server">
+<TabItem value="openai-proxy" label="OpenAI 兼容服务器">
 
 ```shell
 $ litellm --model openai/<model_name> --api_base <your-api-base>
@@ -103,7 +103,7 @@ $ litellm --model petals/meta-llama/Llama-2-70b-chat-hf
 
 </TabItem>
 
-<TabItem value="gemini" label="Gemini (Google AI Studio)">
+<TabItem value="gemini" label="Gemini（Google AI Studio）">
 
 ```shell
 $ export GEMINI_API_KEY=my-gemini-key
@@ -153,8 +153,8 @@ $ litellm --model command-nightly
 </Tabs>
 
 
-### Step 2: Run MLflow
-Before running the eval we will set `openai.api_base` to the litellm proxy from Step 1
+### 第 2 步：运行 MLflow
+在运行评估之前，我们先把 `openai.api_base` 指向第 1 步中的 litellm 代理
 
 ```python
 openai.api_base = "http://0.0.0.0:4000"
@@ -209,7 +209,7 @@ with mlflow.start_run() as run:
 
 ```
 
-### MLflow Output
+### MLflow 输出
 ```
 {'toxicity/v1/mean': 0.00014476531214313582, 'toxicity/v1/variance': 2.5759661361262862e-12, 'toxicity/v1/p90': 0.00014604929747292773, 'toxicity/v1/ratio': 0.0, 'exact_match/v1': 0.0}
 Downloading artifacts: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 1/1 [00:00<00:00, 1890.18it/s]
@@ -220,11 +220,11 @@ See evaluation table below:
 ```
 
 
-## Using LiteLLM with AutoEval
-AutoEvals is a tool for quickly and easily evaluating AI model outputs using best practices.
+## 搭配 AutoEval 使用 LiteLLM
+AutoEvals 是一款遵循最佳实践、快速便捷评估 AI 模型输出的工具。
 https://github.com/braintrustdata/autoevals
 
-### Pre Requisites
+### 前置条件
 ```shell
 uv add litellm
 ```
@@ -232,12 +232,12 @@ uv add litellm
 uv add autoevals
 ```
 
-### Quick Start
-In this code sample we use the `Factuality()` evaluator from `autoevals.llm` to test whether an output is factual, compared to an original (expected) value.
+### 快速上手
+在这个代码示例中，我们使用 `autoevals.llm` 的 `Factuality()` 评估器，对照原始（预期）值来检验输出是否属实。
 
-**Autoevals uses gpt-3.5-turbo / gpt-4-turbo by default to evaluate responses**
+**Autoevals 默认使用 gpt-3.5-turbo / gpt-4-turbo 来评估响应**
 
-See autoevals docs on the [supported evaluators](https://www.braintrustdata.com/docs/autoevals/python#autoevalsllm) - Translation, Summary, Security Evaluators etc
+[受支持的评估器](https://www.braintrustdata.com/docs/autoevals/python#autoevalsllm)（翻译、摘要、安全评估器等）请参阅 autoevals 文档
 
 ```python
 # auto evals imports 
@@ -268,7 +268,7 @@ result = evaluator(
 print(result)
 ```
 
-#### Output of Evaluation - from AutoEvals
+#### 评估输出 —— 来自 AutoEvals
 ```shell
 Score(
     name='Factuality', 
@@ -280,14 +280,3 @@ Score(
     error=None
 )
 ```
-
-
-
-
-
-
-
-
-
-
-

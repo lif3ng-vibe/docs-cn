@@ -4,25 +4,25 @@ import TabItem from '@theme/TabItem';
 
 # Datadog
 
-LiteLLM Supports logging to the following Datdog Integrations:
+LiteLLM 支持写入以下 Datadog 集成：
 - `datadog` [Datadog Logs](https://docs.datadoghq.com/logs/)
 - `datadog_llm_observability` [Datadog LLM Observability](https://www.datadoghq.com/product/llm-observability/)
-- `datadog_metrics` [Datadog Custom Metrics](#datadog-custom-metrics)
+- `datadog_metrics` [Datadog 自定义指标](#datadog-custom-metrics)
 - `datadog_cost_management` [Datadog Cloud Cost Management](#datadog-cloud-cost-management)
-- `ddtrace-run` [Datadog Tracing](#datadog-tracing)
+- `ddtrace-run` [Datadog 追踪](#datadog-tracing)
 
 ## Datadog Logs
 
-| Feature | Details |
+| 特性 | 详情 |
 |---------|---------|
-| **What is logged** | [StandardLoggingPayload](../proxy/logging_spec) |
-| **Events** | Success + Failure |
-| **Product Link** | [Datadog Logs](https://docs.datadoghq.com/logs/) |
+| **记录的内容** | [StandardLoggingPayload](../proxy/logging_spec) |
+| **事件** | 成功 + 失败 |
+| **产品链接** | [Datadog Logs](https://docs.datadoghq.com/logs/) |
 
 
-We will use the `--config` to set `litellm.callbacks = ["datadog"]` this will log all successful LLM calls to DataDog
+我们通过 `--config` 设置 `litellm.callbacks = ["datadog"]`，即可把所有成功的 LLM 调用记录到 DataDog。
 
-**Step 1**: Create a `config.yaml` file and set `litellm_settings`: `success_callback`
+**第 1 步**：创建 `config.yaml` 文件并设置 `litellm_settings`: `success_callback`
 
 ```yaml
 model_list:
@@ -37,13 +37,13 @@ litellm_settings:
 
 ## Datadog LLM Observability
 
-**Overview**
+**概览**
 
-| Feature | Details |
+| 特性 | 详情 |
 |---------|---------|
-| **What is logged** | [StandardLoggingPayload](../proxy/logging_spec) |
-| **Events** | Success + Failure |
-| **Product Link** | [Datadog LLM Observability](https://www.datadoghq.com/product/llm-observability/) |
+| **记录的内容** | [StandardLoggingPayload](../proxy/logging_spec) |
+| **事件** | 成功 + 失败 |
+| **产品链接** | [Datadog LLM Observability](https://www.datadoghq.com/product/llm-observability/) |
 
 ```yaml
 model_list:
@@ -56,11 +56,11 @@ litellm_settings:
 
 
 
-**Step 2**: Set Required env variables for datadog
+**第 2 步**：为 datadog 设置必需的环境变量
 
-#### Direct API
+#### 直连 API
 
-Send logs directly to Datadog API:
+把日志直接发送到 Datadog API：
 
 ```shell
 DD_API_KEY="5f2d0f310***********" # your datadog API Key
@@ -68,9 +68,9 @@ DD_SITE="us5.datadoghq.com"       # your datadog base url
 DD_SOURCE="litellm_dev"       # [OPTIONAL] your datadog source. use to differentiate dev vs. prod deployments
 ```
 
-#### Via DataDog Agent
+#### 通过 DataDog Agent
 
-Send logs through a local DataDog agent (useful for containerized environments):
+经由本地 DataDog Agent 发送日志（适合容器化环境）：
 
 ```shell
 LITELLM_DD_AGENT_HOST="localhost"         # hostname or IP of DataDog agent
@@ -79,28 +79,28 @@ DD_API_KEY="5f2d0f310***********"         # [OPTIONAL] your datadog API Key (Age
 DD_SOURCE="litellm_dev"                   # [OPTIONAL] your datadog source
 ```
 
-When `LITELLM_DD_AGENT_HOST` is set, logs are sent to the agent instead of directly to DataDog API. This is useful for:
-- Centralized log shipping in containerized environments
-- Reducing direct API calls from multiple services
-- Using agent-side processing and filtering
+设置了 `LITELLM_DD_AGENT_HOST` 后，日志会发送到 Agent，而不是直接发到 DataDog API。适用于：
+- 容器化环境中集中式的日志投递
+- 减少多个服务直连 API 的调用
+- 使用 Agent 侧的处理与过滤
 
-**Note:** We use `LITELLM_DD_AGENT_HOST` instead of `DD_AGENT_HOST` to avoid conflicts with `ddtrace` which automatically sets `DD_AGENT_HOST` for APM tracing.
+**注意：** 我们使用 `LITELLM_DD_AGENT_HOST` 而不是 `DD_AGENT_HOST`，以避免与 `ddtrace` 冲突——后者会为 APM 追踪自动设置 `DD_AGENT_HOST`。
 
 :::info
 
-**Datadog LLM Observability**: `DD_API_KEY` is **REQUIRED** even when using the Datadog Agent (`LITELLM_DD_AGENT_HOST`). The agent acts as a proxy but the API key header is mandatory for the LLM Observability endpoint.
+**Datadog LLM Observability**：即使使用 Datadog Agent（`LITELLM_DD_AGENT_HOST`），`DD_API_KEY` 也是**必需**的。Agent 只是充当代理，但 LLM Observability 端点强制要求 API 密钥请求头。
 
 :::
 
-**Step 3**: Start the proxy, make a test request
+**第 3 步**：启动代理，发起测试请求
 
-Start proxy
+启动代理
 
 ```shell
 litellm --config config.yaml --debug
 ```
 
-Test Request
+测试请求
 
 ```shell
 curl --location 'http://0.0.0.0:4000/chat/completions' \
@@ -119,18 +119,18 @@ curl --location 'http://0.0.0.0:4000/chat/completions' \
 }'
 ```
 
-Expected output on Datadog
+Datadog 上的预期输出
 
 <Image img={require('../../img/dd_small1.png')} />
 
-### Redacting Messages and Responses
+### 脱敏消息与响应
 
-This section covers how to redact sensitive data from messages and responses in the logged payload on Datadog LLM Observability.
+本节说明如何在 Datadog LLM Observability 记录的负载中对消息与响应里的敏感数据做脱敏。
 
 
-When redaction is enabled, the actual message content and response text will be excluded from Datadog logs while preserving metadata like token counts, latency, and model information.
+启用脱敏后，真实的消息内容与响应文本会被排除在 Datadog 日志之外，同时保留 Token 数、延迟、模型信息等元数据。
 
-**Step 1**: Configure redaction in your `config.yaml`
+**第 1 步**：在 `config.yaml` 中配置脱敏
 
 ```yaml showLineNumbers title="config.yaml"
 model_list:
@@ -145,7 +145,7 @@ litellm_settings:
     turn_off_message_logging: true # redacts input messages and output responses
 ```
 
-**Step 2**: Send a chat completion request
+**第 2 步**：发起一次对话补全请求
 
 ```shell
 curl --location 'http://0.0.0.0:4000/chat/completions' \
@@ -161,38 +161,38 @@ curl --location 'http://0.0.0.0:4000/chat/completions' \
 }'
 ```
 
-**Step 3**: Verify redaction in Datadog LLM Observability
+**第 3 步**：在 Datadog LLM Observability 中验证脱敏效果
 
-On the Datadog LLM Observability page, you should see that both input messages and output responses are redacted, while metadata (token counts, timing, model info) remains visible.
-
-<Image img={require('../../img/dd_llm_obs.png')} />
-
-
+在 Datadog LLM Observability 页面上，你会看到输入消息与输出响应都已被脱敏，而元数据（Token 数、耗时、模型信息）仍然可见。
 
 <Image img={require('../../img/dd_llm_obs.png')} />
 
 
-## Datadog Custom Metrics
 
-| Feature | Details |
+<Image img={require('../../img/dd_llm_obs.png')} />
+
+
+## Datadog 自定义指标
+
+| 特性 | 详情 |
 |---------|---------|
-| **What is logged** | Latency metrics, request counts by status code |
-| **Events** | Success + Failure |
-| **Product Link** | [Datadog Metrics](https://docs.datadoghq.com/metrics/) |
+| **记录的内容** | 延迟指标、按状态码统计的请求数 |
+| **事件** | 成功 + 失败 |
+| **产品链接** | [Datadog Metrics](https://docs.datadoghq.com/metrics/) |
 
-Publishes the following metrics to Datadog via the `/api/v2/series` endpoint:
+通过 `/api/v2/series` 端点向 Datadog 发布以下指标：
 
-| Metric | Type | Description |
+| 指标 | 类型 | 说明 |
 |--------|------|-------------|
-| `litellm.request.total_latency` | Gauge | End-to-end request latency (seconds) |
-| `litellm.llm_api.latency` | Gauge | Time spent waiting for the LLM provider response (seconds) |
-| `litellm.llm_api.request_count` | Count | Request count, tagged with status code |
+| `litellm.request.total_latency` | Gauge | 端到端请求延迟（秒） |
+| `litellm.llm_api.latency` | Gauge | 等待 LLM 提供商响应所花的时间（秒） |
+| `litellm.llm_api.request_count` | Count | 请求数，按状态码打标签 |
 
-Using `total_latency` and `llm_api.latency`, you can derive **internal latency** = `total_latency - llm_api.latency`.
+利用 `total_latency` 与 `llm_api.latency`，可以推导出**内部延迟** = `total_latency - llm_api.latency`。
 
-All metrics include the following tags: `env`, `service`, `version`, `HOSTNAME`, `POD_NAME`, `provider`, `model_name`, `model_group`, `team`, `status_code`.
+所有指标都带有以下标签：`env`、`service`、`version`、`HOSTNAME`、`POD_NAME`、`provider`、`model_name`、`model_group`、`team`、`status_code`。
 
-**Step 1**: Create a `config.yaml` file
+**第 1 步**：创建 `config.yaml` 文件
 
 ```yaml
 model_list:
@@ -204,14 +204,14 @@ litellm_settings:
   failure_callback: ["datadog_metrics"]
 ```
 
-**Step 2**: Set required env variables
+**第 2 步**：设置必需的环境变量
 
 ```shell
 DD_API_KEY="your-api-key"
 DD_SITE="us5.datadoghq.com"  # your datadog site
 ```
 
-**Step 3**: Start the proxy and make a test request
+**第 3 步**：启动代理并发起测试请求
 
 ```shell
 litellm --config config.yaml
@@ -227,21 +227,21 @@ curl --location 'http://0.0.0.0:4000/chat/completions' \
 }'
 ```
 
-**Step 4**: View metrics in Datadog Metrics Explorer
+**第 4 步**：在 Datadog Metrics Explorer 中查看指标
 
-Navigate to **Metrics > Explorer** in Datadog and search for `litellm.request.total_latency`, `litellm.llm_api.latency`, or `litellm.llm_api.request_count`.
+进入 Datadog 的 **Metrics > Explorer**，搜索 `litellm.request.total_latency`、`litellm.llm_api.latency` 或 `litellm.llm_api.request_count`。
 
 ## Datadog Cloud Cost Management
 
-| Feature | Details |
+| 特性 | 详情 |
 |---------|---------|
-| **What is logged** | Aggregated LLM Costs (FOCUS format) |
-| **Events** | Periodic Uploads of Aggregated Cost Data |
-| **Product Link** | [Datadog Cloud Cost Management](https://docs.datadoghq.com/cost_management/) |
+| **记录的内容** | 聚合后的 LLM 成本（FOCUS 格式） |
+| **事件** | 定期上传聚合成本数据 |
+| **产品链接** | [Datadog Cloud Cost Management](https://docs.datadoghq.com/cost_management/) |
 
-We will use the `--config` to set `litellm.callbacks = ["datadog_cost_management"]`. This will periodically upload aggregated LLM cost data to Datadog.
+我们通过 `--config` 设置 `litellm.callbacks = ["datadog_cost_management"]`，即可定期把聚合后的 LLM 成本数据上传到 Datadog。
 
-**Step 1**: Create a `config.yaml` file and set `litellm_settings`: `success_callback`
+**第 1 步**：创建 `config.yaml` 文件并设置 `litellm_settings`: `success_callback`
 
 ```yaml
 model_list:
@@ -252,7 +252,7 @@ litellm_settings:
   callbacks: ["datadog_cost_management"]
 ```
 
-**Step 2**: Set Required env variables
+**第 2 步**：设置必需的环境变量
 
 ```shell
 DD_API_KEY="your-api-key"
@@ -260,30 +260,30 @@ DD_APP_KEY="your-app-key" # REQUIRED for Cost Management
 DD_SITE="us5.datadoghq.com"
 ```
 
-**Step 3**: Start the proxy
+**第 3 步**：启动代理
 
 ```shell
 litellm --config config.yaml
 ```
 
-**How it works**
-* LiteLLM aggregates costs in-memory by Provider, Model, Date, and Tags.
-* Requires `DD_APP_KEY` for the Custom Costs API.
-* Costs are uploaded periodically (flushed).
+**工作原理**
+* LiteLLM 按提供商、模型、日期与标签在内存中聚合成本。
+* Custom Costs API 需要 `DD_APP_KEY`。
+* 成本会定期上传（flush）。
 
 
-### Datadog Tracing
+### Datadog 追踪
 
-Use `ddtrace-run` to enable [Datadog Tracing](https://ddtrace.readthedocs.io/en/stable/installation_quickstart.html) on litellm proxy
+在 litellm 代理上使用 `ddtrace-run` 启用 [Datadog Tracing](https://ddtrace.readthedocs.io/en/stable/installation_quickstart.html)
 
 **DD Tracer**
-Pass `USE_DDTRACE=true` to the docker run command. When `USE_DDTRACE=true`, the proxy will run `ddtrace-run litellm` as the `ENTRYPOINT` instead of just `litellm`
+在 docker run 命令中传入 `USE_DDTRACE=true`。设为 `USE_DDTRACE=true` 时，代理会以 `ddtrace-run litellm` 作为 `ENTRYPOINT`，而不是直接运行 `litellm`。
 
 **DD Profiler**
 
-Pass `USE_DDPROFILER=true` to the docker run command. When `USE_DDPROFILER=true`, the proxy will activate the [Datadog Profiler](https://docs.datadoghq.com/profiler/enabling/python/). This is useful for debugging CPU% and memory usage.
+在 docker run 命令中传入 `USE_DDPROFILER=true`。设为 `USE_DDPROFILER=true` 时，代理会启用 [Datadog Profiler](https://docs.datadoghq.com/profiler/enabling/python/)。可用于排查 CPU 占用与内存使用问题。
 
-We don't recommend using `USE_DDPROFILER` in production. It is only recommended for debugging CPU% and memory usage.
+不建议在生产环境使用 `USE_DDPROFILER`，仅推荐用于排查 CPU 占用与内存使用问题。
 
 
 ```bash
@@ -296,33 +296,32 @@ docker run \
     --config /app/config.yaml --detailed_debug
 ```
 
-## Set DD variables (`DD_SERVICE` etc)
+## 设置 DD 变量（`DD_SERVICE` 等）
 
-LiteLLM supports customizing the following Datadog environment variables
+LiteLLM 支持自定义以下 Datadog 环境变量
 
-| Environment Variable | Description | Default Value | Required |
+| 环境变量 | 说明 | 默认值 | 是否必填 |
 |---------------------|-------------|---------------|----------|
-| `DD_API_KEY` | Your Datadog API key for authentication (required for direct API, optional for agent) | None | Conditional* |
-| `DD_SITE` | Your Datadog site (e.g., "us5.datadoghq.com") (required for direct API) | None | Conditional* |
-| `LITELLM_DD_AGENT_HOST` | Hostname or IP of DataDog agent (e.g., "localhost"). When set, logs are sent to agent instead of direct API | None | ❌ No |
-| `LITELLM_DD_AGENT_PORT` | Port of DataDog agent for log intake | "10518" | ❌ No |
-| `DD_ENV` | Environment tag for your logs (e.g., "production", "staging") | "unknown" | ❌ No |
-| `DD_SERVICE` | Service name for your logs | "litellm-server" | ❌ No |
-| `DD_LLMOBS_ML_APP` | Default ml_app name for LLM Observability (Application column). Can be overridden per-request via `metadata.ml_app`. | Falls back to `DD_SERVICE` | ❌ No |
-| `DD_SOURCE` | Source name for your logs | "litellm" | ❌ No |
-| `DD_VERSION` | Version tag for your logs | "unknown" | ❌ No |
-| `HOSTNAME` | Hostname tag for your logs | "" | ❌ No |
-| `POD_NAME` | Pod name tag (useful for Kubernetes deployments) | "unknown" | ❌ No |
+| `DD_API_KEY` | 用于认证的 Datadog API 密钥（直连 API 必需，Agent 模式可选） | 无 | 视情况* |
+| `DD_SITE` | 你的 Datadog 站点（如 "us5.datadoghq.com"）（直连 API 必需） | 无 | 视情况* |
+| `LITELLM_DD_AGENT_HOST` | DataDog Agent 的主机名或 IP（如 "localhost"）。设置后日志发往 Agent 而非直连 API | 无 | ❌ 否 |
+| `LITELLM_DD_AGENT_PORT` | DataDog Agent 接收日志的端口 | "10518" | ❌ 否 |
+| `DD_ENV` | 日志的环境标签（如 "production"、"staging"） | "unknown" | ❌ 否 |
+| `DD_SERVICE` | 日志的服务名称 | "litellm-server" | ❌ 否 |
+| `DD_LLMOBS_ML_APP` | LLM Observability 的默认 ml_app 名称（Application 列）。可通过 `metadata.ml_app` 按请求覆盖。 | 回退到 `DD_SERVICE` | ❌ 否 |
+| `DD_SOURCE` | 日志的来源名称 | "litellm" | ❌ 否 |
+| `DD_VERSION` | 日志的版本标签 | "unknown" | ❌ 否 |
+| `HOSTNAME` | 日志的主机名标签 | "" | ❌ 否 |
+| `POD_NAME` | Pod 名称标签（Kubernetes 部署时有用） | "unknown" | ❌ 否 |
 
-\* **Required when using Direct API** (default): `DD_API_KEY` and `DD_SITE` are required  
-\* **Optional when using DataDog Agent**: Set `LITELLM_DD_AGENT_HOST` to use agent mode; `DD_API_KEY` and `DD_SITE` are not required for **Datadog Logs**. (**Note: `DD_API_KEY` IS REQUIRED for Datadog LLM Observability**)
+\* **直连 API（默认）时必需**：必须设置 `DD_API_KEY` 与 `DD_SITE`  
+\* **DataDog Agent 模式下可选**：设置 `LITELLM_DD_AGENT_HOST` 即启用 Agent 模式；**Datadog Logs** 不再需要 `DD_API_KEY` 与 `DD_SITE`。（**注意：Datadog LLM Observability 仍然必须设置 `DD_API_KEY`**）
 
-## Automatic Tags
+## 自动标签
 
-LiteLLM automatically adds the following tags to your Datadog logs and metrics if the information is available in the request:
+只要请求中带有相应信息，LiteLLM 就会自动把以下标签附加到你的 Datadog 日志与指标上：
 
-| Tag | Description | Source |
+| 标签 | 说明 | 来源 |
 |-----|-------------|--------|
-| `team` | The team alias or ID associated with the API Key | `user_api_key_team_alias`, `team_alias`, `user_api_key_team_id`, or `team_id` in metadata |
-| `request_tag` | Custom tags passed in the request | `request_tags` in logging payload |
-
+| `team` | 与 API 密钥关联的团队别名或 ID | metadata 中的 `user_api_key_team_alias`、`team_alias`、`user_api_key_team_id` 或 `team_id` |
+| `request_tag` | 请求中传入的自定义标签 | 日志负载中的 `request_tags` |

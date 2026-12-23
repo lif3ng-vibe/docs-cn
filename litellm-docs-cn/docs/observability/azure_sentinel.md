@@ -6,20 +6,20 @@ import TabItem from '@theme/TabItem';
 
 <Image img={require('../../img/sentinel.png')} />
 
-LiteLLM supports logging to Azure Sentinel via the Azure Monitor Logs Ingestion API. Azure Sentinel uses Log Analytics workspaces for data storage, so logs sent to the workspace will be available in Sentinel for security monitoring and analysis.
+LiteLLM 支持通过 Azure Monitor Logs Ingestion API 把日志写入 Azure Sentinel。Azure Sentinel 使用 Log Analytics 工作区存储数据，因此发送到工作区的日志可以在 Sentinel 中用于安全监控与分析。
 
-## Azure Sentinel Integration
+## Azure Sentinel 集成
 
-| Feature | Details |
+| 特性 | 详情 |
 |---------|---------|
-| **What is logged** | [StandardLoggingPayload](../proxy/logging_spec) |
-| **Events** | Success + Failure |
-| **Product Link** | [Azure Sentinel](https://learn.microsoft.com/en-us/azure/sentinel/overview) |
-| **API Reference** | [Logs Ingestion API](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/logs-ingestion-api-overview) |
+| **记录的内容** | [StandardLoggingPayload](../proxy/logging_spec) |
+| **事件** | 成功 + 失败 |
+| **产品链接** | [Azure Sentinel](https://learn.microsoft.com/en-us/azure/sentinel/overview) |
+| **API 参考** | [Logs Ingestion API](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/logs-ingestion-api-overview) |
 
-We will use the `--config` to set `litellm.callbacks = ["azure_sentinel"]` this will log all successful and failed LLM calls to Azure Sentinel.
+我们通过 `--config` 设置 `litellm.callbacks = ["azure_sentinel"]`，即可把所有成功与失败的 LLM 调用记录到 Azure Sentinel。
 
-**Step 1**: Create a `config.yaml` file and set `litellm_settings`: `callbacks`
+**第 1 步**：创建 `config.yaml` 文件并设置 `litellm_settings`: `callbacks`
 
 ```yaml showLineNumbers title="config.yaml"
 model_list:
@@ -30,26 +30,26 @@ litellm_settings:
   callbacks: ["azure_sentinel"] # logs llm success + failure logs to Azure Sentinel
 ```
 
-**Step 2**: Set Up Azure Resources
+**第 2 步**：配置 Azure 资源
 
-Before using the Logs Ingestion API, you need to set up the following in Azure:
+在使用 Logs Ingestion API 之前，需要先在 Azure 上完成以下准备：
 
-1. **Create a Log Analytics Workspace** (if you don't have one)
-2. **Create a Custom Table** in your Log Analytics workspace (e.g., `LiteLLM_CL`)
-3. **Create a Data Collection Rule (DCR)** with:
-   - Stream declaration matching your data structure
-   - Transformation to map data to your custom table
-   - Access granted to your app registration
-4. **Register an Application** in Microsoft Entra ID (Azure AD) with:
-   - Client ID
-   - Client Secret
-   - Permissions to write to the DCR
+1. **创建 Log Analytics 工作区**（如果还没有）
+2. 在 Log Analytics 工作区中**创建自定义表**（如 `LiteLLM_CL`）
+3. **创建数据收集规则（DCR）**，包含：
+   - 与你的数据结构匹配的流声明
+   - 把数据映射到自定义表的转换规则
+   - 授予你的应用注册的访问权限
+4. 在 Microsoft Entra ID（Azure AD）中**注册一个应用**，需要：
+   - 客户端 ID
+   - 客户端密钥
+   - 写入 DCR 的权限
 
-For detailed setup instructions, see the [Microsoft documentation on Logs Ingestion API](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/logs-ingestion-api-overview).
+详细配置步骤见[微软 Logs Ingestion API 文档](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/logs-ingestion-api-overview)。
 
-**Step 3**: Set Required Environment Variables
+**第 3 步**：设置必需的环境变量
 
-Set the following environment variables with your Azure credentials:
+使用你的 Azure 凭据设置以下环境变量：
 
 ```shell showLineNumbers title="Environment Variables"
 # Required: Data Collection Rule (DCR) configuration
@@ -64,17 +64,17 @@ AZURE_SENTINEL_CLIENT_SECRET="your-client-secret"                    # Client se
 
 ```
 
-**Note**: The `AZURE_SENTINEL_ENDPOINT` should be the DCR's logs ingestion endpoint (found in the DCR Overview page), NOT the Data Collection Endpoint (DCE). The DCR endpoint is associated with your specific DCR and looks like: `https://your-dcr-endpoint.{region}-1.ingest.monitor.azure.com`
+**注意**：`AZURE_SENTINEL_ENDPOINT` 应填写 DCR 的日志摄取端点（可在 DCR 概览页找到），而不是数据收集端点（DCE）。DCR 端点与你的具体 DCR 关联，形如：`https://your-dcr-endpoint.{region}-1.ingest.monitor.azure.com`
 
-**Step 4**: Start the proxy and make a test request
+**第 4 步**：启动代理并发起测试请求
 
-Start proxy
+启动代理
 
 ```shell showLineNumbers title="Start Proxy"
 litellm --config config.yaml --debug
 ```
 
-Test Request
+测试请求
 
 ```shell showLineNumbers title="Test Request"
 curl --location 'http://0.0.0.0:4000/chat/completions' \
@@ -93,11 +93,11 @@ curl --location 'http://0.0.0.0:4000/chat/completions' \
 }'
 ```
 
-**Step 5**: View logs in Azure Sentinel
+**第 5 步**：在 Azure Sentinel 中查看日志
 
-1. Navigate to your Azure Sentinel workspace in the Azure portal
-2. Go to "Logs" and query your custom table (e.g., `LiteLLM_CL`)
-3. Run a query like:
+1. 在 Azure 门户中进入你的 Azure Sentinel 工作区
+2. 打开"Logs"，查询你的自定义表（如 `LiteLLM_CL`）
+3. 运行类似下面的查询：
 
 ```kusto showLineNumbers title="KQL Query"
 LiteLLM_CL
@@ -106,145 +106,145 @@ LiteLLM_CL
 | order by TimeGenerated desc
 ```
 
-You should see following logs in Azure Workspace.
+你会在 Azure 工作区中看到如下日志。
 
 <Image img={require('../../img/sentinel.png')} />
 
-## Environment Variables
+## 环境变量
 
-| Environment Variable | Description | Default Value | Required |
+| 环境变量 | 说明 | 默认值 | 是否必填 |
 |---------------------|-------------|---------------|----------|
-| `AZURE_SENTINEL_DCR_IMMUTABLE_ID` | Data Collection Rule (DCR) Immutable ID | None | ✅ Yes |
-| `AZURE_SENTINEL_ENDPOINT` | DCR logs ingestion endpoint URL (from DCR Overview page) | None | ✅ Yes |
-| `AZURE_SENTINEL_STREAM_NAME` | Stream name from DCR (e.g., "Custom-LiteLLM_CL_CL") | "Custom-LiteLLM" | ❌ No |
-| `AZURE_SENTINEL_TENANT_ID` | Azure Tenant ID for OAuth2 authentication | None (falls back to `AZURE_TENANT_ID`) | ✅ Yes |
-| `AZURE_SENTINEL_CLIENT_ID` | Application (client) ID for OAuth2 authentication | None (falls back to `AZURE_CLIENT_ID`) | ✅ Yes |
-| `AZURE_SENTINEL_CLIENT_SECRET` | Client secret for OAuth2 authentication | None (falls back to `AZURE_CLIENT_SECRET`) | ✅ Yes |
-| `AZURE_SENTINEL_AUTHORITY_HOST` | Microsoft Entra authority host that issues the OAuth2 token | None (falls back to `AZURE_AUTHORITY_HOST`, then `https://login.microsoftonline.com`) | ❌ No |
+| `AZURE_SENTINEL_DCR_IMMUTABLE_ID` | 数据收集规则（DCR）不可变 ID | 无 | ✅ 是 |
+| `AZURE_SENTINEL_ENDPOINT` | DCR 日志摄取端点 URL（见 DCR 概览页） | 无 | ✅ 是 |
+| `AZURE_SENTINEL_STREAM_NAME` | DCR 中的流名称（如 "Custom-LiteLLM_CL_CL"） | "Custom-LiteLLM" | ❌ 否 |
+| `AZURE_SENTINEL_TENANT_ID` | 用于 OAuth2 认证的 Azure 租户 ID | 无（回退到 `AZURE_TENANT_ID`） | ✅ 是 |
+| `AZURE_SENTINEL_CLIENT_ID` | 用于 OAuth2 认证的应用（客户端）ID | 无（回退到 `AZURE_CLIENT_ID`） | ✅ 是 |
+| `AZURE_SENTINEL_CLIENT_SECRET` | 用于 OAuth2 认证的客户端密钥 | 无（回退到 `AZURE_CLIENT_SECRET`） | ✅ 是 |
+| `AZURE_SENTINEL_AUTHORITY_HOST` | 签发 OAuth2 令牌的 Microsoft Entra 权威主机 | 无（回退到 `AZURE_AUTHORITY_HOST`，再回退到 `https://login.microsoftonline.com`） | ❌ 否 |
 
-## Sovereign clouds
+## 主权云
 
-Azure Government uses its own Entra authority and its own Azure Monitor audience, so pointing `AZURE_SENTINEL_ENDPOINT` at a sovereign ingestion endpoint is not enough on its own. Set the authority host and LiteLLM derives the matching audience:
+Azure Government 使用自己的 Entra 权威主机与 Azure Monitor 受众，因此仅把 `AZURE_SENTINEL_ENDPOINT` 指向主权云的摄取端点并不够。设置权威主机后，LiteLLM 会自动推导对应的受众：
 
-| Cloud | Authority host | Derived audience |
+| 云环境 | 权威主机 | 推导出的受众 |
 |-------|------------------------|------------------|
-| Azure Public Cloud (default) | `https://login.microsoftonline.com` | `https://monitor.azure.com/.default` |
+| Azure 公有云（默认） | `https://login.microsoftonline.com` | `https://monitor.azure.com/.default` |
 | Azure Government | `https://login.microsoftonline.us` | `https://monitor.azure.us/.default` |
 
-`AZURE_AUTHORITY_HOST` is shared with the `azure_storage` callback and Azure OpenAI OIDC, so setting it moves those to the same cloud. Use `AZURE_SENTINEL_AUTHORITY_HOST` when your Sentinel workspace lives in a different cloud than the rest of your Azure resources; it takes precedence for Sentinel only. Both are read when the callback is first used, so restart the proxy to apply a change
+`AZURE_AUTHORITY_HOST` 与 `azure_storage` 回调以及 Azure OpenAI OIDC 共用，设置它会把那些功能一并切到同一个云。当你的 Sentinel 工作区与其余 Azure 资源不在同一个云时，请使用 `AZURE_SENTINEL_AUTHORITY_HOST`；它仅对 Sentinel 生效且优先级更高。两者都在回调首次使用时读取，因此修改后需要重启代理才能生效
 
-## How It Works
+## 工作原理
 
-The Azure Sentinel integration uses the [Azure Monitor Logs Ingestion API](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/logs-ingestion-api-overview) to send logs to your Log Analytics workspace. The integration:
+Azure Sentinel 集成使用 [Azure Monitor Logs Ingestion API](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/logs-ingestion-api-overview) 把日志发送到你的 Log Analytics 工作区。该集成会：
 
-- Authenticates using OAuth2 client credentials flow with your app registration
-- Sends logs to the Data Collection Rule (DCR) endpoint
-- Batches logs for efficient transmission
-- Sends logs in the [StandardLoggingPayload](../proxy/logging_spec) format
-- Automatically handles both success and failure events
-- Caches OAuth2 tokens and refreshes them automatically
+- 使用你的应用注册走 OAuth2 客户端凭据流程完成认证
+- 把日志发送到数据收集规则（DCR）端点
+- 批量打包日志以高效传输
+- 以 [StandardLoggingPayload](../proxy/logging_spec) 格式发送日志
+- 自动处理成功与失败两类事件
+- 缓存 OAuth2 令牌并自动刷新
 
-Logs sent to the Log Analytics workspace are automatically available in Azure Sentinel for security monitoring, threat detection, and analysis.
+发送到 Log Analytics 工作区的日志会自动出现在 Azure Sentinel 中，可用于安全监控、威胁检测与分析。
 
-## Azure Sentinel Setup Guide
+## Azure Sentinel 配置指南
 
-Follow this step-by-step guide to set up Azure Sentinel with LiteLLM.
+按照下面的分步指南完成 LiteLLM 与 Azure Sentinel 的对接。
 
-### Step 1: Create a Log Analytics Workspace
+### 第 1 步：创建 Log Analytics 工作区
 
-1. Navigate to [https://portal.azure.com/#home](https://portal.azure.com/#home)
+1. 打开 [https://portal.azure.com/#home](https://portal.azure.com/#home)
 
 ![](https://ajeuwbhvhr.cloudimg.io/https://colony-recorder.s3.amazonaws.com/files/2025-12-17/5659f6f5-a166-4b26-a991-73352274e3bb/ascreenshot.jpeg?tl_px=0,210&br_px=2618,1673&force_format=jpeg&q=100&width=1120.0)
 
-2. Search for "Log Analytics workspaces" and click "Create"
+2. 搜索"Log Analytics workspaces"并点击"Create"
 
 ![](https://ajeuwbhvhr.cloudimg.io/https://colony-recorder.s3.amazonaws.com/files/2025-12-17/a827ba10-a391-486a-a36a-51816c6255de/ascreenshot.jpeg?tl_px=0,0&br_px=2618,1463&force_format=jpeg&q=100&width=1120.0&wat=1&wat_opacity=0.7&wat_gravity=northwest&wat_url=https://colony-recorder.s3.us-west-1.amazonaws.com/images/watermarks/FB923C_standard.png&wat_pad=21,106)
 
-3. Enter a name for your workspace (e.g., "litellm-sentinel-prod")
+3. 为工作区输入名称（如 "litellm-sentinel-prod"）
 
 ![](https://ajeuwbhvhr.cloudimg.io/https://colony-recorder.s3.amazonaws.com/files/2025-12-17/943458f1-fd4c-47dd-a273-ea5a04734ed9/ascreenshot.jpeg?tl_px=0,420&br_px=2618,1884&force_format=jpeg&q=100&width=1120.0)
 
-4. Click "Review + Create"
+4. 点击"Review + Create"
 
 ![](https://ajeuwbhvhr.cloudimg.io/https://colony-recorder.s3.amazonaws.com/files/2025-12-17/c54828fb-f895-4eb7-b810-cacf437617bd/ascreenshot.jpeg?tl_px=0,420&br_px=2618,1884&force_format=jpeg&q=100&width=1120.0&wat=1&wat_opacity=0.7&wat_gravity=northwest&wat_url=https://colony-recorder.s3.us-west-1.amazonaws.com/images/watermarks/FB923C_standard.png&wat_pad=40,564)
 
-### Step 2: Create a Custom Table
+### 第 2 步：创建自定义表
 
-1. Go to your Log Analytics workspace and click "Tables"
+1. 进入你的 Log Analytics 工作区，点击"Tables"
 
 ![](https://ajeuwbhvhr.cloudimg.io/https://colony-recorder.s3.amazonaws.com/files/2025-12-17/72d65f70-75c0-471f-95e9-947c72e173cc/ascreenshot.jpeg?tl_px=0,142&br_px=2618,1605&force_format=jpeg&q=100&width=1120.0&wat=1&wat_opacity=0.7&wat_gravity=northwest&wat_url=https://colony-recorder.s3.us-west-1.amazonaws.com/images/watermarks/FB923C_standard.png&wat_pad=330,277)
 
-2. Click "Create" → "New custom log (Direct Ingest)"
+2. 点击"Create" → "New custom log (Direct Ingest)"
 
 ![](https://ajeuwbhvhr.cloudimg.io/https://colony-recorder.s3.amazonaws.com/files/2025-12-17/863ad29b-2c3a-4b7c-9a6b-36d3a76c9f32/ascreenshot.jpeg?tl_px=0,0&br_px=2618,1463&force_format=jpeg&q=100&width=1120.0&wat=1&wat_opacity=0.7&wat_gravity=northwest&wat_url=https://colony-recorder.s3.us-west-1.amazonaws.com/images/watermarks/FB923C_standard.png&wat_pad=526,146)
 
-3. Enter a table name (e.g., "LITELLM_PROD_CL")
+3. 输入表名（如 "LITELLM_PROD_CL"）
 
 ![](https://ajeuwbhvhr.cloudimg.io/https://colony-recorder.s3.amazonaws.com/files/2025-12-17/ef2f1c52-aa36-46a1-91e6-9bd868891b15/ascreenshot.jpeg?tl_px=0,0&br_px=2618,1463&force_format=jpeg&q=100&width=1120.0)
 
-### Step 3: Create a Data Collection Rule (DCR)
+### 第 3 步：创建数据收集规则（DCR）
 
-1. Click "Create a new data collection rule"
+1. 点击"Create a new data collection rule"
 
 ![](https://ajeuwbhvhr.cloudimg.io/https://colony-recorder.s3.amazonaws.com/files/2025-12-17/f2abc0d3-8be8-4057-9290-946d10cfd183/ascreenshot.jpeg?tl_px=0,420&br_px=2618,1884&force_format=jpeg&q=100&width=1120.0&wat=1&wat_opacity=0.7&wat_gravity=northwest&wat_url=https://colony-recorder.s3.us-west-1.amazonaws.com/images/watermarks/FB923C_standard.png&wat_pad=264,404)
 
-2. Enter a name for the DCR (e.g., "litellm-prod")
+2. 为 DCR 输入名称（如 "litellm-prod"）
 
 ![](https://ajeuwbhvhr.cloudimg.io/https://colony-recorder.s3.amazonaws.com/files/2025-12-17/79bbebdc-e4d9-46ff-a270-1930619050a1/ascreenshot.jpeg?tl_px=0,8&br_px=2618,1471&force_format=jpeg&q=100&width=1120.0)
 
-3. Select a Data Collection Endpoint
+3. 选择一个数据收集端点
 
 ![](https://ajeuwbhvhr.cloudimg.io/https://colony-recorder.s3.amazonaws.com/files/2025-12-17/f3112e9a-551e-415c-a7f9-55aad801bc8a/ascreenshot.jpeg?tl_px=0,420&br_px=2618,1884&force_format=jpeg&q=100&width=1120.0&wat=1&wat_opacity=0.7&wat_gravity=northwest&wat_url=https://colony-recorder.s3.us-west-1.amazonaws.com/images/watermarks/FB923C_standard.png&wat_pad=332,480)
 
-4. Upload the sample JSON file for schema (use the [example_standard_logging_payload.json](https://github.com/BerriAI/litellm/blob/main/litellm/integrations/azure_sentinel/example_standard_logging_payload.json) file)
+4. 上传作为架构样例的 JSON 文件（使用 [example_standard_logging_payload.json](https://github.com/BerriAI/litellm/blob/main/litellm/integrations/azure_sentinel/example_standard_logging_payload.json) 文件）
 
 ![](https://ajeuwbhvhr.cloudimg.io/https://colony-recorder.s3.amazonaws.com/files/2025-12-17/703c0762-840a-4f1f-a60f-876dc24b7a03/ascreenshot.jpeg?tl_px=0,0&br_px=2618,1463&force_format=jpeg&q=100&width=1120.0&wat=1&wat_opacity=0.7&wat_gravity=northwest&wat_url=https://colony-recorder.s3.us-west-1.amazonaws.com/images/watermarks/FB923C_standard.png&wat_pad=518,272)
 
-5. Click "Next" and then "Create"
+5. 点击"Next"，再点击"Create"
 
 ![](https://ajeuwbhvhr.cloudimg.io/https://colony-recorder.s3.amazonaws.com/files/2025-12-17/0bca0200-5c64-4fbd-8061-9308aa6656b8/ascreenshot.jpeg?tl_px=0,420&br_px=2618,1884&force_format=jpeg&q=100&width=1120.0&wat=1&wat_opacity=0.7&wat_gravity=northwest&wat_url=https://colony-recorder.s3.us-west-1.amazonaws.com/images/watermarks/FB923C_standard.png&wat_pad=128,560)
 
-### Step 4: Get the DCR Immutable ID and Logs Ingestion Endpoint
+### 第 4 步：获取 DCR 不可变 ID 与日志摄取端点
 
-1. Go to "Data Collection Rules" and select your DCR
+1. 进入"Data Collection Rules"并选中你的 DCR
 
 ![](https://ajeuwbhvhr.cloudimg.io/https://colony-recorder.s3.amazonaws.com/files/2025-12-17/11c06a0d-584f-4d22-b36e-9c338d43812c/ascreenshot.jpeg?tl_px=0,0&br_px=2618,1463&force_format=jpeg&q=100&width=1120.0&wat=1&wat_opacity=0.7&wat_gravity=northwest&wat_url=https://colony-recorder.s3.us-west-1.amazonaws.com/images/watermarks/FB923C_standard.png&wat_pad=94,258)
 
-2. Copy the **DCR Immutable ID** (starts with `dcr-`)
+2. 复制 **DCR Immutable ID**（以 `dcr-` 开头）
 
 ![](https://ajeuwbhvhr.cloudimg.io/https://colony-recorder.s3.amazonaws.com/files/2025-12-17/cd0ad69a-4d95-4b6a-9533-7720908ba809/ascreenshot.jpeg?tl_px=1160,92&br_px=2618,907&force_format=jpeg&q=100&width=1120.0&wat=1&wat_opacity=0.7&wat_gravity=northwest&wat_url=https://colony-recorder.s3.us-west-1.amazonaws.com/images/watermarks/FB923C_standard.png&wat_pad=530,277)
 
-3. Copy the **Logs Ingestion Endpoint** URL
+3. 复制 **Logs Ingestion Endpoint** URL
 
 ![](https://ajeuwbhvhr.cloudimg.io/https://colony-recorder.s3.amazonaws.com/files/2025-12-17/3d3752ed-08ea-4490-8c98-a97d33947ea7/ascreenshot.jpeg?tl_px=1160,464&br_px=2618,1279&force_format=jpeg&q=100&width=1120.0&wat=1&wat_opacity=0.7&wat_gravity=northwest&wat_url=https://colony-recorder.s3.us-west-1.amazonaws.com/images/watermarks/FB923C_standard.png&wat_pad=532,277)
 
-### Step 5: Get the Stream Name
+### 第 5 步：获取流名称
 
-1. Click "JSON View" in the DCR
+1. 在 DCR 中点击"JSON View"
 
 ![](https://ajeuwbhvhr.cloudimg.io/https://colony-recorder.s3.amazonaws.com/files/2025-12-17/fd8a5504-4769-4f23-983e-520f256ee308/ascreenshot.jpeg?tl_px=1160,0&br_px=2618,814&force_format=jpeg&q=100&width=1120.0&wat=1&wat_opacity=0.7&wat_gravity=northwest&wat_url=https://colony-recorder.s3.us-west-1.amazonaws.com/images/watermarks/FB923C_standard.png&wat_pad=965,257)
 
-2. Find the **Stream Name** in the `streamDeclarations` section (e.g., "Custom-LITELLM_PROD_CL_CL")
+2. 在 `streamDeclarations` 部分找到 **Stream Name**（如 "Custom-LITELLM_PROD_CL_CL"）
 
 ![](https://ajeuwbhvhr.cloudimg.io/https://colony-recorder.s3.amazonaws.com/files/2025-12-17/a4052b32-2028-4d12-8930-bfcdf6f47652/ascreenshot.jpeg?tl_px=405,270&br_px=2115,1225&force_format=jpeg&q=100&width=1120.0&wat=1&wat_opacity=0.7&wat_gravity=northwest&wat_url=https://colony-recorder.s3.us-west-1.amazonaws.com/images/watermarks/FB923C_standard.png&wat_pad=523,277)
 
-### Step 6: Register an App and Grant Permissions
+### 第 6 步：注册应用并授予权限
 
-1. Go to **Microsoft Entra ID** → **App registrations** → **New registration**
-2. Create a new app and note the **Client ID** and **Tenant ID**
-3. Go to **Certificates & secrets** → Create a new client secret and copy the **Secret Value**
-4. Go back to your DCR → **Access Control (IAM)** → **Add role assignment**
-5. Assign the **"Monitoring Metrics Publisher"** role to your app registration
+1. 进入 **Microsoft Entra ID** → **App registrations** → **New registration**
+2. 创建新应用，记下 **Client ID** 与 **Tenant ID**
+3. 进入 **Certificates & secrets** → 新建客户端密钥并复制 **Secret Value**
+4. 回到你的 DCR → **Access Control (IAM)** → **Add role assignment**
+5. 为你的应用注册分配 **"Monitoring Metrics Publisher"** 角色
 
-### Summary: Where to Find Each Value
+### 汇总：各取值在哪里找
 
-| Environment Variable | Where to Find It |
+| 环境变量 | 查找位置 |
 |---------------------|------------------|
-| `AZURE_SENTINEL_DCR_IMMUTABLE_ID` | DCR Overview page → Immutable ID (starts with `dcr-`) |
-| `AZURE_SENTINEL_ENDPOINT` | DCR Overview page → Logs Ingestion Endpoint |
-| `AZURE_SENTINEL_STREAM_NAME` | DCR JSON View → `streamDeclarations` section |
-| `AZURE_SENTINEL_TENANT_ID` | App Registration → Overview → Directory (tenant) ID |
-| `AZURE_SENTINEL_CLIENT_ID` | App Registration → Overview → Application (client) ID |
-| `AZURE_SENTINEL_CLIENT_SECRET` | App Registration → Certificates & secrets → Secret Value |
+| `AZURE_SENTINEL_DCR_IMMUTABLE_ID` | DCR 概览页 → Immutable ID（以 `dcr-` 开头） |
+| `AZURE_SENTINEL_ENDPOINT` | DCR 概览页 → Logs Ingestion Endpoint |
+| `AZURE_SENTINEL_STREAM_NAME` | DCR JSON View → `streamDeclarations` 部分 |
+| `AZURE_SENTINEL_TENANT_ID` | 应用注册 → Overview → Directory (tenant) ID |
+| `AZURE_SENTINEL_CLIENT_ID` | 应用注册 → Overview → Application (client) ID |
+| `AZURE_SENTINEL_CLIENT_SECRET` | 应用注册 → Certificates & secrets → Secret Value |
 
-For more details, refer to the [Microsoft Logs Ingestion API documentation](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/logs-ingestion-api-overview).
+更多细节请参考[微软 Logs Ingestion API 文档](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/logs-ingestion-api-overview)。

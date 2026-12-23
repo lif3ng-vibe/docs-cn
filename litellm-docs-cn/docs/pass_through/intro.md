@@ -1,26 +1,26 @@
-# Why Pass-Through Endpoints?
+# 为什么需要透传端点？
 
-These endpoints are useful for 2 scenarios:
+这些端点在两类场景下非常有用：
 
-1. **Migrate existing projects** to litellm proxy. E.g: If you have users already in production with Anthropic's SDK, you just need to change the base url to get cost tracking/logging/budgets/etc. 
-
-
-2. **Use provider-specific endpoints** E.g: If you want to use [Vertex AI's token counting endpoint](https://docs.litellm.ai/docs/pass_through/vertex_ai#count-tokens-api)
+1. **把现有项目迁移**到 litellm 代理。例如：如果你的用户已经在生产环境里使用 Anthropic 的 SDK，只需改一下 base URL，就能获得成本追踪/日志/预算等能力。
 
 
-## How is your request handled? 
+2. **使用提供商特有的端点**。例如：想使用 [Vertex AI 的 Token 计数端点](https://docs.litellm.ai/docs/pass_through/vertex_ai#count-tokens-api)
 
-The request is passed through to the provider's endpoint. The response is then passed back to the client. **No translation is done.**
 
-### Request Forwarding Process
+## 你的请求是如何被处理的？
 
-1. **Request Reception**: LiteLLM receives your request at `/provider/endpoint`
-2. **Authentication**: Your LiteLLM API key is validated and mapped to the provider's API key
-3. **Request Transformation**: Request is reformatted for the target provider's API
-4. **Forwarding**: Request is sent to the actual provider endpoint
-5. **Response Handling**: Provider response is returned directly to you
+请求会被透传到提供商的端点，响应再被传回客户端。**中间不做任何转换。**
 
-### Authentication Flow
+### 请求转发过程
+
+1. **接收请求**：LiteLLM 在 `/provider/endpoint` 上接收你的请求
+2. **认证**：校验你的 LiteLLM API 密钥，并将其映射为提供商的 API 密钥
+3. **请求转换**：请求被改写为目标提供商 API 的格式
+4. **转发**：请求被发送到真正的提供商端点
+5. **响应处理**：提供商的响应直接返回给你
+
+### 认证流程
 
 ```mermaid
 graph LR
@@ -31,23 +31,23 @@ graph LR
     E --> F[Return Response]
 ```
 
-**Key Points:**
-- Use your **LiteLLM API key** in requests, not the provider's key
-- LiteLLM handles the provider authentication internally
-- Same authentication works across all passthrough endpoints
+**要点：**
+- 请求中使用你的 **LiteLLM API 密钥**，而不是提供商的密钥
+- 提供商认证由 LiteLLM 在内部处理
+- 同一套认证适用于所有透传端点
 
-### Error Handling
+### 错误处理
 
-**Provider Errors**: Forwarded directly to you with original error codes and messages
+**提供商错误**：按原始错误码和错误信息直接转发给你
 
-**LiteLLM Errors**: 
-- `401`: Invalid LiteLLM API key
-- `404`: Provider or endpoint not supported
-- `500`: Internal routing/forwarding errors
+**LiteLLM 错误**： 
+- `401`：LiteLLM API 密钥无效
+- `404`：提供商或端点不受支持
+- `500`：内部路由/转发错误
 
-### Benefits
+### 优势
 
-- **Unified Authentication**: One API key for all providers
-- **Centralized Logging**: All requests logged through LiteLLM
-- **Cost Tracking**: Tracked where the provider page's overview table says so. A custom pass-through target that LiteLLM cannot price can report its own totals, see [Pass-Through Cost & Usage Tracking](../proxy/pass_through_cost_tracking.md). Anything else is logged without cost
-- **Access Control**: Same permissions apply to passthrough endpoints
+- **统一认证**：所有提供商共用一个 API 密钥
+- **集中式日志**：所有请求都经由 LiteLLM 记录
+- **成本追踪**：按提供商页面概览表所标注的情况追踪。LiteLLM 无法定价的自定义透传目标可以自行上报总额，见[透传成本与用量追踪](../proxy/pass_through_cost_tracking.md)。其余情况都会被记录日志但不计成本
+- **访问控制**：与透传端点适用相同的权限

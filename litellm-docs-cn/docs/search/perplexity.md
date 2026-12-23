@@ -1,6 +1,6 @@
-# Perplexity AI Search
+# Perplexity AI 搜索
 
-**Get API Key:** [https://www.perplexity.ai/settings/api](https://www.perplexity.ai/settings/api)
+**获取 API 密钥：** [https://www.perplexity.ai/settings/api](https://www.perplexity.ai/settings/api)
 
 ## LiteLLM Python SDK
 
@@ -17,9 +17,9 @@ response = search(
 )
 ```
 
-## LiteLLM AI Gateway
+## LiteLLM AI 网关
 
-### 1. Setup config.yaml
+### 1. 配置 config.yaml
 
 ```yaml showLineNumbers title="config.yaml"
 model_list:
@@ -35,7 +35,7 @@ search_tools:
       api_key: os.environ/PERPLEXITYAI_API_KEY
 ```
 
-### 2. Start the proxy
+### 2. 启动代理
 
 ```bash
 litellm --config /path/to/config.yaml
@@ -43,7 +43,7 @@ litellm --config /path/to/config.yaml
 # RUNNING on http://0.0.0.0:4000
 ```
 
-### 3. Test the search endpoint
+### 3. 测试搜索端点
 
 ```bash showLineNumbers title="Test Request"
 curl http://0.0.0.0:4000/v1/search/perplexity-search \
@@ -54,4 +54,3 @@ curl http://0.0.0.0:4000/v1/search/perplexity-search \
     "max_results": 5
   }'
 ```
-

@@ -1,10 +1,10 @@
 # Langfuse SDK
 
-Pass-through endpoints for Langfuse - call langfuse endpoints with LiteLLM Virtual Key.
+面向 Langfuse 的透传端点——用 LiteLLM 虚拟密钥调用 langfuse 端点。
 
-Just replace `https://us.cloud.langfuse.com` with `LITELLM_PROXY_BASE_URL/langfuse` 🚀
+只需把 `https://us.cloud.langfuse.com` 替换为 `LITELLM_PROXY_BASE_URL/langfuse` 🚀
 
-#### **Example Usage**
+#### **用法示例**
 ```python
 from langfuse import Langfuse
 
@@ -23,22 +23,22 @@ langfuse.flush()
 print("flushed langfuse request")
 ```
 
-Supports **ALL** Langfuse Endpoints.
+支持**全部** Langfuse 端点。
 
-[**See All Langfuse Endpoints**](https://api.reference.langfuse.com/)
+[**查看所有 Langfuse 端点**](https://api.reference.langfuse.com/)
 
-## Quick Start
+## 快速上手
 
-Let's log a trace to Langfuse.
+我们来向 Langfuse 记录一条追踪。
 
-1. Add Langfuse Public/Secret keys to environment
+1. 把 Langfuse 的公钥/私钥加入环境
 
 ```bash
 export LANGFUSE_PUBLIC_KEY=""
 export LANGFUSE_SECRET_KEY=""
 ```
 
-2. Start LiteLLM Proxy 
+2. 启动 LiteLLM 代理 
 
 ```bash
 litellm
@@ -46,9 +46,9 @@ litellm
 # RUNNING on http://0.0.0.0:4000
 ```
 
-3. Test it! 
+3. 测试一下！ 
 
-Let's log a trace to Langfuse! 
+我们来向 Langfuse 记录一条追踪！ 
 
 ```python
 from langfuse import Langfuse
@@ -69,16 +69,16 @@ print("flushed langfuse request")
 ```
 
 
-## Advanced - Use with Virtual Keys 
+## 高级——配合虚拟密钥使用 
 
-Pre-requisites
-- [Setup proxy with DB](../proxy/virtual_keys.md#设置)
+前置条件
+- [带数据库部署代理](../proxy/virtual_keys.md#设置)
 
-Use this, to avoid giving developers the raw Google AI Studio key, but still letting them use Google AI Studio endpoints.
+使用它可以避免把原始的 Google AI Studio 密钥交给开发者，同时仍然让他们能用 Google AI Studio 端点。
 
-### Usage
+### 用法
 
-1. Setup environment
+1. 配置环境
 
 ```bash
 export DATABASE_URL=""
@@ -93,7 +93,7 @@ litellm
 # RUNNING on http://0.0.0.0:4000
 ```
 
-2. Generate virtual key 
+2. 生成虚拟密钥 
 
 ```bash
 curl -X POST 'http://0.0.0.0:4000/key/generate' \
@@ -102,7 +102,7 @@ curl -X POST 'http://0.0.0.0:4000/key/generate' \
 -d '{}'
 ```
 
-Expected Response 
+预期响应 
 
 ```bash
 {
@@ -111,7 +111,7 @@ Expected Response
 }
 ```
 
-3. Test it! 
+3. 测试一下！ 
 
 
 ```python
@@ -132,4 +132,4 @@ langfuse.flush()
 print("flushed langfuse request")
 ```
 
-## [Advanced - Log to separate langfuse projects (by key/team)](../proxy/team_logging.md)
+## [高级——按密钥/团队分别记录到不同的 langfuse 项目](../proxy/team_logging.md)

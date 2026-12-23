@@ -1,19 +1,19 @@
-# You.com Search
+# You.com 搜索
 
-**Get API Key (optional, for higher rate limits):** [https://you.com/docs](https://you.com/docs)
+**获取 API 密钥（可选，用于更高的速率限制）：** [https://you.com/docs](https://you.com/docs)
 
-You.com offers two tiers:
+You.com 提供两个层级：
 
-| Mode | Endpoint | Auth | Limits |
+| 模式 | 端点 | 认证 | 限制 |
 |---|---|---|---|
-| **Keyless free tier** (default) | `https://api.you.com/v1/agents/search` | none | IP-throttled, ~100 queries/day |
-| **Keyed tier** | `https://ydc-index.io/v1/search` | `X-API-Key` | higher rate limits |
+| **免密钥免费层**（默认） | `https://api.you.com/v1/agents/search` | 无 | 按 IP 限流，约每天 100 次查询 |
+| **带密钥层** | `https://ydc-index.io/v1/search` | `X-API-Key` | 更高的速率限制 |
 
-If `YOUCOM_API_KEY` is not set, the adapter automatically uses the keyless endpoint, so no signup is required to start.
+如果未设置 `YOUCOM_API_KEY`，适配器会自动使用免密钥端点，因此上手无需注册。
 
 ## LiteLLM Python SDK
 
-### Keyless (zero config)
+### 免密钥（零配置）
 
 ```python showLineNumbers title="You.com Search - keyless"
 from litellm import search
@@ -29,7 +29,7 @@ for result in response.results:
     print(f"Snippet: {result.snippet}\n")
 ```
 
-### With API key (higher limits)
+### 使用 API 密钥（更高限额）
 
 ```python showLineNumbers title="You.com Search - keyed"
 import os
@@ -44,9 +44,9 @@ response = search(
 )
 ```
 
-## LiteLLM AI Gateway
+## LiteLLM AI 网关
 
-### 1. Setup config.yaml
+### 1. 配置 config.yaml
 
 ```yaml showLineNumbers title="config.yaml"
 model_list:
@@ -63,7 +63,7 @@ search_tools:
       api_key: os.environ/YOUCOM_API_KEY
 ```
 
-### 2. Start the proxy
+### 2. 启动代理
 
 ```bash
 litellm --config /path/to/config.yaml
@@ -71,7 +71,7 @@ litellm --config /path/to/config.yaml
 # RUNNING on http://0.0.0.0:4000
 ```
 
-### 3. Test the search endpoint
+### 3. 测试搜索端点
 
 ```bash showLineNumbers title="Test Request"
 curl http://0.0.0.0:4000/v1/search/you-com-search \
@@ -83,9 +83,9 @@ curl http://0.0.0.0:4000/v1/search/you-com-search \
   }'
 ```
 
-## Unified Parameters
+## 统一参数
 
-You.com supports the standard Perplexity unified spec parameters:
+You.com 支持标准的 Perplexity 统一规范参数：
 
 ```python showLineNumbers title="You.com Search with unified parameters"
 from litellm import search
@@ -99,16 +99,16 @@ response = search(
 )
 ```
 
-| Unified spec parameter | Mapped to You.com parameter |
+| 统一规范参数 | 映射到的 You.com 参数 |
 |---|---|
 | `max_results` | `count` |
 | `search_domain_filter` | `include_domains` |
-| `country` | `country` (lowercased) |
-| `max_tokens_per_page` | _ignored (no equivalent)_ |
+| `country` | `country`（转为小写） |
+| `max_tokens_per_page` | _已忽略（无对应参数）_ |
 
-## Provider-specific Parameters
+## 提供商特有参数
 
-You can pass any You.com-specific parameter as a keyword argument; unrecognized parameters are forwarded to the upstream request body:
+任何 You.com 特有的参数都可以作为关键字参数传入；无法识别的参数会原样转发到上游请求体：
 
 ```python showLineNumbers title="You.com Search with provider-specific parameters"
 from litellm import search
@@ -123,10 +123,10 @@ response = search(
 )
 ```
 
-## Response Notes
+## 响应说明
 
-You.com's API returns results split into `web` and `news` arrays. The LiteLLM adapter flattens both into a single ordered `results` list (web first, then news) so the response matches the unified [`SearchResponse`](/docs/search#response-format) shape.
+You.com 的 API 把结果拆分在 `web` 与 `news` 两个数组中。LiteLLM 适配器会把两者摊平成一个有序的 `results` 列表（先 web，后 news），使响应符合统一的 [`SearchResponse`](/docs/search#response-format) 结构。
 
-For each result:
-- `snippet` prefers the first entry of the upstream `snippets` array; falls back to `description`.
-- `date` is populated from upstream `page_age` (ISO 8601 datetime).
+对每条结果而言：
+- `snippet` 优先取上游 `snippets` 数组的第一项；否则回退到 `description`。
+- `date` 由上游 `page_age`（ISO 8601 日期时间）填充。

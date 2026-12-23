@@ -1,40 +1,40 @@
-# Cursor Cloud Agents
+# Cursor 云端智能体
 
-Pass-through endpoints for the [Cursor Cloud Agents API](https://docs.cursor.com/account/api). Launch and manage cloud agents that work on your repositories, in native format (no translation).
+面向 [Cursor Cloud Agents API](https://docs.cursor.com/account/api) 的透传端点。以原生格式启动并管理在你仓库上工作的云端智能体（不做任何转换）。
 
-| Feature | Supported | Notes |
+| 功能 | 支持情况 | 说明 |
 |---------|-----------|-------|
-| Cost Tracking | ✅ | Logged as $0.00 (subscription-based, no per-request pricing) |
-| Logging | ✅ | All requests logged with operation classification |
-| End-user Tracking | ❌ | [Tell us if you need this](https://github.com/BerriAI/litellm/issues/new) |
-| Streaming | ❌ | Cursor API does not use streaming |
+| 成本追踪 | ✅ | 以 $0.00 记录（基于订阅，无按请求定价） |
+| 日志 | ✅ | 所有请求都会记录日志并标注操作分类 |
+| 终端用户追踪 | ❌ | [如需此能力请告诉我们](https://github.com/BerriAI/litellm/issues/new) |
+| 流式 | ❌ | Cursor API 不使用流式 |
 
-Just replace `https://api.cursor.com` with `LITELLM_PROXY_BASE_URL/cursor` 🚀
+只需把 `https://api.cursor.com` 替换为 `LITELLM_PROXY_BASE_URL/cursor` 🚀
 
-This route fronts the Cloud Agents REST API only. Cursor CLI agent sessions log in to `api2.cursor.sh` by default (`agent --endpoint` only moves that login), not to `api.cursor.com`, so they cannot use this route, see [Cursor CLI](../tutorials/cursor_integration.md#cursor-cli-cursor-agent).
+本路由只前置 Cloud Agents REST API。Cursor CLI 智能体会话默认登录的是 `api2.cursor.sh`（`agent --endpoint` 只会改变这个登录地址），而不是 `api.cursor.com`，因此它们无法使用本路由，见 [Cursor CLI](../tutorials/cursor_integration.md#cursor-cli-cursor-agent)。
 
-**Supported endpoints:**
+**支持的端点：**
 
-| Endpoint | Method | Description |
+| 端点 | 方法 | 描述 |
 |----------|--------|-------------|
-| `/v0/agents` | GET | List agents |
-| `/v0/agents` | POST | Launch an agent |
-| `/v0/agents/{id}` | GET | Agent status |
-| `/v0/agents/{id}` | DELETE | Delete an agent |
-| `/v0/agents/{id}/conversation` | GET | Agent conversation |
-| `/v0/agents/{id}/followup` | POST | Add follow-up |
-| `/v0/agents/{id}/stop` | POST | Stop an agent |
-| `/v0/me` | GET | API key info |
-| `/v0/models` | GET | List models |
-| `/v0/repositories` | GET | List GitHub repositories |
+| `/v0/agents` | GET | 列出智能体 |
+| `/v0/agents` | POST | 启动一个智能体 |
+| `/v0/agents/{id}` | GET | 智能体状态 |
+| `/v0/agents/{id}` | DELETE | 删除一个智能体 |
+| `/v0/agents/{id}/conversation` | GET | 智能体会话记录 |
+| `/v0/agents/{id}/followup` | POST | 追加一条后续指令 |
+| `/v0/agents/{id}/stop` | POST | 停止一个智能体 |
+| `/v0/me` | GET | API 密钥信息 |
+| `/v0/models` | GET | 列出模型 |
+| `/v0/repositories` | GET | 列出 GitHub 仓库 |
 
-## Quick Start
+## 快速上手
 
-### 1. Add Your Cursor API Key to the Proxy
+### 1. 把你的 Cursor API 密钥交给代理
 
-The proxy needs your Cursor API key to authenticate to the Cursor Cloud Agents API on your behalf. Add it as a credential under **Models + Endpoints → LLM Credentials** (select **Cursor** from the provider dropdown), or set the `CURSOR_API_KEY` environment variable on the proxy.
+代理需要你的 Cursor API 密钥才能代表你向 Cursor Cloud Agents API 认证。把它作为凭证添加到 **Models + Endpoints → LLM Credentials** 下（在提供商下拉框中选择 **Cursor**），或者在代理上设置 `CURSOR_API_KEY` 环境变量。
 
-### 2. Launch a Cursor Agent
+### 2. 启动一个 Cursor 智能体
 
 ```bash
 curl -X POST http://0.0.0.0:4000/cursor/v0/agents \
@@ -54,7 +54,7 @@ curl -X POST http://0.0.0.0:4000/cursor/v0/agents \
   }'
 ```
 
-**Expected Response:**
+**预期响应：**
 
 ```json
 {
@@ -74,43 +74,43 @@ curl -X POST http://0.0.0.0:4000/cursor/v0/agents \
 }
 ```
 
-### 3. View Logs
+### 3. 查看日志
 
-Navigate to **Logs** in the sidebar. Filter by "cursor" to see your agent requests. Each request shows the operation type (e.g., `cursor/cursor:agent:create`), status, duration, and cost.
+在侧边栏进入 **Logs**。按 "cursor" 过滤即可看到你的智能体请求。每条请求都会显示操作类型（例如 `cursor/cursor:agent:create`）、状态、耗时与成本。
 
-Click on any log entry to see full request details including provider, API base, and metadata.
+点击任意日志条目即可查看完整的请求详情，包括提供商、API base 与元数据。
 
-## Examples
+## 示例
 
-Anything after `http://0.0.0.0:4000/cursor` is treated as a provider-specific route, and handled accordingly.
+`http://0.0.0.0:4000/cursor` 之后的内容都会被当作提供商特有的路由，并按相应方式处理。
 
-| **Original Endpoint** | **Replace With** |
+| **原始端点** | **替换为** |
 |---|---|
-| `https://api.cursor.com` | `http://0.0.0.0:4000/cursor` (LITELLM_PROXY_BASE_URL) |
-| `-u YOUR_API_KEY:` (Basic Auth) | `-H "Authorization: Bearer <your-litellm-key>"` (LiteLLM Virtual Key) |
+| `https://api.cursor.com` | `http://0.0.0.0:4000/cursor`（LITELLM_PROXY_BASE_URL） |
+| `-u YOUR_API_KEY:`（Basic Auth） | `-H "Authorization: Bearer <your-litellm-key>"`（LiteLLM 虚拟密钥） |
 
-### List Available Models
+### 列出可用模型
 
 ```bash
 curl http://0.0.0.0:4000/cursor/v0/models \
   -H "Authorization: Bearer <your-litellm-key>"
 ```
 
-### Check Agent Status
+### 查看智能体状态
 
 ```bash
 curl http://0.0.0.0:4000/cursor/v0/agents/bc_abc123 \
   -H "Authorization: Bearer <your-litellm-key>"
 ```
 
-### List All Agents
+### 列出所有智能体
 
 ```bash
 curl http://0.0.0.0:4000/cursor/v0/agents \
   -H "Authorization: Bearer <your-litellm-key>"
 ```
 
-### Add Follow-up to Agent
+### 向智能体追加后续指令
 
 ```bash
 curl -X POST http://0.0.0.0:4000/cursor/v0/agents/bc_abc123/followup \
@@ -123,29 +123,29 @@ curl -X POST http://0.0.0.0:4000/cursor/v0/agents/bc_abc123/followup \
   }'
 ```
 
-### Stop an Agent
+### 停止一个智能体
 
 ```bash
 curl -X POST http://0.0.0.0:4000/cursor/v0/agents/bc_abc123/stop \
   -H "Authorization: Bearer <your-litellm-key>"
 ```
 
-### Delete an Agent
+### 删除一个智能体
 
 ```bash
 curl -X DELETE http://0.0.0.0:4000/cursor/v0/agents/bc_abc123 \
   -H "Authorization: Bearer <your-litellm-key>"
 ```
 
-### Get API Key Info
+### 获取 API 密钥信息
 
 ```bash
 curl http://0.0.0.0:4000/cursor/v0/me \
   -H "Authorization: Bearer <your-litellm-key>"
 ```
 
-## Related
+## 相关页面
 
-- [Cursor Cloud Agents API Docs](https://docs.cursor.com/account/api)
-- [Pass-through Endpoints Overview](./intro.md)
-- [Virtual Keys](../proxy/virtual_keys.md)
+- [Cursor Cloud Agents API 文档](https://docs.cursor.com/account/api)
+- [透传端点概览](./intro.md)
+- [虚拟密钥](../proxy/virtual_keys.md)

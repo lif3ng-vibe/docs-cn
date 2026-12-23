@@ -3,37 +3,37 @@ import TabItem from '@theme/TabItem';
 
 # CloudZero
 
-LiteLLM provides an integration with CloudZero's AnyCost API, allowing you to export your LLM usage data to CloudZero for cost tracking analysis.
+LiteLLM 提供与 CloudZero AnyCost API 的集成，让你可以把 LLM 用量数据导出到 CloudZero 进行成本追踪分析。
 
-## Overview
+## 概览
 
-| Property | Details |
+| 属性 | 详情 |
 |----------|---------|
-| Description | Export LiteLLM usage data to CloudZero AnyCost API for cost tracking and analysis |
-| callback name | `cloudzero`|
-| Supported Operations | • Automatic hourly data export<br/>• Manual data export<br/>• Dry run testing<br/>• Cost and token usage tracking |
-| Data Format | CloudZero Billing Format (CBF) with proper resource tagging |
-| Export Frequency | Hourly (configurable via `CLOUDZERO_EXPORT_INTERVAL_MINUTES`) |
+| 说明 | 把 LiteLLM 用量数据导出到 CloudZero AnyCost API，用于成本追踪与分析 |
+| callback 名称 | `cloudzero`|
+| 支持的操作 | • 每小时自动导出数据<br/>• 手动导出数据<br/>• Dry run 测试<br/>• 成本与 Token 用量追踪 |
+| 数据格式 | CloudZero Billing Format（CBF），带正确的资源标签 |
+| 导出频率 | 每小时（可通过 `CLOUDZERO_EXPORT_INTERVAL_MINUTES` 配置） |
 
-## Environment Variables
+## 环境变量
 
-| Variable | Required | Description | Example |
+| 变量 | 是否必填 | 说明 | 示例 |
 |----------|----------|-------------|---------|
-| `CLOUDZERO_API_KEY` | Yes | Your CloudZero API key | `cz_api_xxxxxxxxxx` |
-| `CLOUDZERO_CONNECTION_ID` | Yes | CloudZero connection ID for data submission | `conn_xxxxxxxxxx` |
-| `CLOUDZERO_TIMEZONE` | No | Timezone for date handling (default: UTC) | `America/New_York` |
-| `CLOUDZERO_EXPORT_INTERVAL_MINUTES` | No | Export frequency in minutes (default: 60) | `60` |
+| `CLOUDZERO_API_KEY` | 是 | 你的 CloudZero API 密钥 | `cz_api_xxxxxxxxxx` |
+| `CLOUDZERO_CONNECTION_ID` | 是 | 用于提交数据的 CloudZero connection ID | `conn_xxxxxxxxxx` |
+| `CLOUDZERO_TIMEZONE` | 否 | 处理日期所用时区（默认：UTC） | `America/New_York` |
+| `CLOUDZERO_EXPORT_INTERVAL_MINUTES` | 否 | 导出频率（分钟，默认：60） | `60` |
 
-## Setup
+## 配置
 
-### End to End Video Walkthrough
-This video walks through the entire process of setting up LiteLLM with CloudZero integration and viewing LiteLLM exported usage data in CloudZero.
+### 端到端视频演示
+该视频完整演示了 LiteLLM 与 CloudZero 集成的配置过程，以及在 CloudZero 中查看 LiteLLM 导出用量数据的方法。
 
 <iframe width="840" height="500" src="https://www.loom.com/embed/59b57593183f4cc3b1c05a2dd3277f92" frameBorder="0" allowFullScreen></iframe>
 
-### Step 1: Configure Environment Variables
+### 第 1 步：配置环境变量
 
-Set your CloudZero credentials in your environment:
+在环境中设置你的 CloudZero 凭据：
 
 ```bash
 export CLOUDZERO_API_KEY="cz_api_xxxxxxxxxx"
@@ -41,9 +41,9 @@ export CLOUDZERO_CONNECTION_ID="conn_xxxxxxxxxx"
 export CLOUDZERO_TIMEZONE="UTC"  # Optional, defaults to UTC
 ```
 
-### Step 2: Enable CloudZero Integration
+### 第 2 步：启用 CloudZero 集成
 
-Add the CloudZero callback to your LiteLLM configuration YAML file:
+把 CloudZero 回调加入你的 LiteLLM 配置 YAML 文件：
 
 
 ```yaml
@@ -57,65 +57,65 @@ litellm_settings:
   callbacks: ["cloudzero"]  # Enable CloudZero integration
 ```
 
-### Step 3: Start LiteLLM Proxy
+### 第 3 步：启动 LiteLLM 代理服务器
 
-Start your LiteLLM proxy with the configuration:
+使用该配置启动你的 LiteLLM 代理：
 
 ```bash
 litellm --config /path/to/config.yaml
 ```
 
-## Setup on UI
+## 在 UI 上配置
 
-1\. Click "Settings"
+1\. 点击"Settings"
 
 ![](https://ajeuwbhvhr.cloudimg.io/https://colony-recorder.s3.amazonaws.com/files/2025-12-22/5ac36280-c688-41a3-8d0e-23e19c6a470b/ascreenshot.jpeg?tl_px=0,332&br_px=1308,1064&force_format=jpeg&q=100&width=1120.0&wat=1&wat_opacity=0.7&wat_gravity=northwest&wat_url=https://colony-recorder.s3.us-west-1.amazonaws.com/images/watermarks/FB923C_standard.png&wat_pad=119,444)
 
 
-2\. Click "Logging & Alerts"
+2\. 点击"Logging & Alerts"
 
 ![](https://ajeuwbhvhr.cloudimg.io/https://colony-recorder.s3.amazonaws.com/files/2025-12-22/13f76b09-e0c4-4738-ba05-2d5111c6ad3e/ascreenshot.jpeg?tl_px=0,332&br_px=1308,1064&force_format=jpeg&q=100&width=1120.0&wat=1&wat_opacity=0.7&wat_gravity=northwest&wat_url=https://colony-recorder.s3.us-west-1.amazonaws.com/images/watermarks/FB923C_standard.png&wat_pad=58,507)
 
 
-3\. Click "CloudZero Cost Tracking"
+3\. 点击"CloudZero Cost Tracking"
 
 ![](https://ajeuwbhvhr.cloudimg.io/https://colony-recorder.s3.amazonaws.com/files/2025-12-22/f96cc1e5-7bc0-4d7c-9aeb-5cbbec549b12/ascreenshot.jpeg?tl_px=0,0&br_px=1308,731&force_format=jpeg&q=100&width=1120.0&wat=1&wat_opacity=0.7&wat_gravity=northwest&wat_url=https://colony-recorder.s3.us-west-1.amazonaws.com/images/watermarks/FB923C_standard.png&wat_pad=389,56)
 
 
-4\. Click "Add CloudZero Integration"
+4\. 点击"Add CloudZero Integration"
 
 ![](https://ajeuwbhvhr.cloudimg.io/https://colony-recorder.s3.amazonaws.com/files/2025-12-22/04fbc748-0e6f-43bb-8a57-dd2e83dbfcb5/ascreenshot.jpeg?tl_px=0,90&br_px=1308,821&force_format=jpeg&q=100&width=1120.0&wat=1&wat_opacity=0.7&wat_gravity=northwest&wat_url=https://colony-recorder.s3.us-west-1.amazonaws.com/images/watermarks/FB923C_standard.png&wat_pad=616,277)
 
 
-5\. Enter your CloudZero API Key.
+5\. 输入你的 CloudZero API Key。
 
 ![](https://ajeuwbhvhr.cloudimg.io/https://colony-recorder.s3.amazonaws.com/files/2025-12-22/080e82f1-f94f-4ed7-8014-e495380336f3/ascreenshot.jpeg?tl_px=0,0&br_px=1308,731&force_format=jpeg&q=100&width=1120.0&wat=1&wat_opacity=0.7&wat_gravity=northwest&wat_url=https://colony-recorder.s3.us-west-1.amazonaws.com/images/watermarks/FB923C_standard.png&wat_pad=506,129)
 
 
-6\. Enter your CloudZero Connection ID.
+6\. 输入你的 CloudZero Connection ID。
 
 ![](https://ajeuwbhvhr.cloudimg.io/https://colony-recorder.s3.amazonaws.com/files/2025-12-22/af417aa2-67a8-4dee-a014-84b1892dc07e/ascreenshot.jpeg?tl_px=0,0&br_px=1308,731&force_format=jpeg&q=100&width=1120.0&wat=1&wat_opacity=0.7&wat_gravity=northwest&wat_url=https://colony-recorder.s3.us-west-1.amazonaws.com/images/watermarks/FB923C_standard.png&wat_pad=488,213)
 
 
-7\. Click "Create"
+7\. 点击"Create"
 
 ![](https://ajeuwbhvhr.cloudimg.io/https://colony-recorder.s3.amazonaws.com/files/2025-12-22/647e672f-9a4a-4754-a7b0-abf1397abad4/ascreenshot.jpeg?tl_px=0,88&br_px=1308,819&force_format=jpeg&q=100&width=1120.0&wat=1&wat_opacity=0.7&wat_gravity=northwest&wat_url=https://colony-recorder.s3.us-west-1.amazonaws.com/images/watermarks/FB923C_standard.png&wat_pad=711,277)
 
 
-8\. Test your payload with "Run Dry Run Simulation" 
+8\. 点击"Run Dry Run Simulation"测试你的负载
 
 ![](https://ajeuwbhvhr.cloudimg.io/https://colony-recorder.s3.amazonaws.com/files/2025-12-22/7447cbe0-3450-4be5-bdc4-37fb8280aa58/ascreenshot.jpeg?tl_px=0,125&br_px=1308,856&force_format=jpeg&q=100&width=1120.0&wat=1&wat_opacity=0.7&wat_gravity=northwest&wat_url=https://colony-recorder.s3.us-west-1.amazonaws.com/images/watermarks/FB923C_standard.png&wat_pad=334,277)
 
 
-10\. Click "Export Data Now" to export to CLoudZero
+10\. 点击"Export Data Now"导出到 CloudZero
 
 ![](https://ajeuwbhvhr.cloudimg.io/https://colony-recorder.s3.amazonaws.com/files/2025-12-22/7be9bd48-6e27-4c68-bc75-946f3ab593d9/ascreenshot.jpeg?tl_px=0,130&br_px=1308,861&force_format=jpeg&q=100&width=1120.0&wat=1&wat_opacity=0.7&wat_gravity=northwest&wat_url=https://colony-recorder.s3.us-west-1.amazonaws.com/images/watermarks/FB923C_standard.png&wat_pad=518,277)
 
-## Testing Your Setup
+## 测试你的配置
 
-### Dry Run Export
+### Dry Run 导出
 
-Call the dry run endpoint to test your CloudZero configuration without sending data to CloudZero. This endpoint will not send any data to CloudZero, but will return the data that would be exported.
+调用 dry run 端点可以在不向 CloudZero 发送任何数据的情况下测试你的 CloudZero 配置。该端点不会发送任何数据，但会返回本应导出的数据。
 
 ```bash
 curl -X POST "http://localhost:4000/cloudzero/dry-run" \
@@ -126,7 +126,7 @@ curl -X POST "http://localhost:4000/cloudzero/dry-run" \
   }' | jq
 ```
 
-**Expected Response:**
+**预期响应：**
 ```json
 {
   "message": "CloudZero dry run export completed successfully.",
@@ -143,9 +143,9 @@ curl -X POST "http://localhost:4000/cloudzero/dry-run" \
 }
 ```
 
-### Manual Export
+### 手动导出
 
-Call the export endpoint to send data immediately to CloudZero. We suggest setting a small `limit` to test the export. This will only export the last 10 records to CloudZero. Note: Cloudzero can take up to 15 minutes to process the exported data.
+调用导出端点可立即向 CloudZero 发送数据。建议设置一个较小的 `limit` 来测试导出，这样只会把最近 10 条记录导出到 CloudZero。注意：CloudZero 处理导出的数据最多可能需要 15 分钟。
 
 ```bash
 curl -X POST "http://localhost:4000/cloudzero/export" \
@@ -156,7 +156,7 @@ curl -X POST "http://localhost:4000/cloudzero/export" \
   }' | jq
 ```
 
-**Expected Response:**
+**预期响应：**
 ```json
 {
   "message": "CloudZero export completed successfully",
@@ -164,17 +164,17 @@ curl -X POST "http://localhost:4000/cloudzero/export" \
 }
 ```
 
-## Data Export Details
+## 数据导出细节
 
-### Automatic Export Schedule
+### 自动导出计划
 
-- **Frequency**: Every 60 minutes (configurable via `CLOUDZERO_EXPORT_INTERVAL_MINUTES`)
-- **Data Processing**: LiteLLM automatically processes and exports usage data hourly
-- **CloudZero Processing**: CloudZero typically takes 10-15 minutes to process data from LiteLLM
+- **频率**：每 60 分钟一次（可通过 `CLOUDZERO_EXPORT_INTERVAL_MINUTES` 配置）
+- **数据处理**：LiteLLM 每小时自动处理并导出用量数据
+- **CloudZero 处理**：CloudZero 处理来自 LiteLLM 的数据通常需要 10-15 分钟
 
-### Data Format
+### 数据格式
 
-LiteLLM exports data in CloudZero Billing Format (CBF) with the following structure:
+LiteLLM 以 CloudZero Billing Format（CBF）导出数据，结构如下：
 
 ```json
 {
@@ -194,29 +194,29 @@ LiteLLM exports data in CloudZero Billing Format (CBF) with the following struct
 }
 ```
 
-### Resource Tagging
+### 资源标签
 
-LiteLLM automatically creates resource tags for cost attribution:
+LiteLLM 会自动创建用于成本归因的资源标签：
 
-- **Provider Tags**: `openai`, `anthropic`, `azure`, etc.
-- **Model Tags**: Specific model names like `{{openai_large}}`, `{{anthropic}}`
-- **Team/User Tags**: Team IDs and user IDs for cost allocation
-- **Token Breakdown**: Separate tracking of prompt and completion tokens
-- **Usage Metrics**: Total tokens consumed per request
+- **提供商标签**：`openai`、`anthropic`、`azure` 等
+- **模型标签**：具体模型名，如 `{{openai_large}}`、`{{anthropic}}`
+- **团队/用户标签**：用于成本分摊的团队 ID 与用户 ID
+- **Token 拆分**：提示词与补全 Token 分别追踪
+- **用量指标**：每个请求消耗的 Token 总数
 
-## Advanced Configuration
+## 高级配置
 
-### Custom Export Frequency
+### 自定义导出频率
 
-Change the export frequency (not recommended to go below 60 minutes):
+调整导出频率（不建议低于 60 分钟）：
 
 ```bash
 export CLOUDZERO_EXPORT_INTERVAL_MINUTES=120  # Export every 2 hours
 ```
 
-### Custom Time Range Export
+### 自定义时间范围导出
 
-Export data for a specific time range:
+导出指定时间范围内的数据：
 
 ```bash
 curl -X POST "http://localhost:4000/cloudzero/export" \
@@ -229,27 +229,27 @@ curl -X POST "http://localhost:4000/cloudzero/export" \
   }' | jq
 ```
 
-## Troubleshooting
+## 故障排查
 
-### Common Issues
+### 常见问题
 
-1. **Missing Credentials Error**
+1. **缺少凭据报错**
    ```
    CloudZero configuration missing. Please set CLOUDZERO_API_KEY and CLOUDZERO_CONNECTION_ID environment variables.
    ```
-   **Solution**: Ensure both environment variables are set with valid values.
+   **解决方案**：确保两个环境变量都已设置为有效值。
 
-2. **Connection Issues**
-   - Verify your CloudZero API key is valid
-   - Check that the connection ID exists in your CloudZero account
-   - Ensure your proxy has internet access to reach CloudZero's API
+2. **连接问题**
+   - 确认你的 CloudZero API 密钥有效
+   - 检查 connection ID 是否存在于你的 CloudZero 账户中
+   - 确保你的代理能访问互联网以连接 CloudZero API
 
-3. **No Data in CloudZero**
-   - CloudZero can take 10-15 minutes to process data
-   - Check that your LiteLLM proxy is generating usage data
-   - Use the dry-run endpoint to verify data is being formatted correctly
+3. **CloudZero 中没有数据**
+   - CloudZero 处理数据可能需要 10-15 分钟
+   - 检查你的 LiteLLM 代理是否正在产生用量数据
+   - 使用 dry run 端点验证数据格式是否正确
 
-## Related Links
+## 相关链接
 
-- [CloudZero Documentation](https://docs.cloudzero.com/)
+- [CloudZero 文档](https://docs.cloudzero.com/)
 - [CloudZero AnyCost API](https://docs.cloudzero.com/reference/anycost-api)

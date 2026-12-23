@@ -1,10 +1,10 @@
-# SearchAPI.io (Google Search)
+# SearchAPI.io（Google 搜索）
 
-Get started by creating a free API key via https://www.searchapi.io/.
+先前往 https://www.searchapi.io/ 创建一个免费的 API 密钥即可开始。
 
-SearchAPI.io provides access to Google Search results with a simple API. It supports all Google Search parameters including location, language, time filters, and more.
+SearchAPI.io 通过一个简单的 API 提供 Google 搜索结果的访问。它支持所有 Google 搜索参数，包括地区、语言、时间过滤等。
 
-For complete documentation on all supported parameters, visit https://www.searchapi.io/docs/google.
+所有受支持参数的完整文档见 https://www.searchapi.io/docs/google。
 
 ## LiteLLM Python SDK
 
@@ -26,9 +26,9 @@ for result in response.results:
     print(f"Snippet: {result.snippet}\n")
 ```
 
-### Advanced Usage with SearchAPI.io Parameters
+### 使用 SearchAPI.io 参数的高级用法
 
-SearchAPI.io supports many Google Search-specific parameters:
+SearchAPI.io 支持许多 Google 搜索特有的参数：
 
 ```python showLineNumbers title="Advanced SearchAPI.io Parameters"
 import os
@@ -53,9 +53,9 @@ response = search(
 )
 ```
 
-## LiteLLM AI Gateway
+## LiteLLM AI 网关
 
-### 1. Setup config.yaml
+### 1. 配置 config.yaml
 
 ```yaml showLineNumbers title="config.yaml"
 model_list:
@@ -71,7 +71,7 @@ search_tools:
       api_key: os.environ/SEARCHAPI_API_KEY
 ```
 
-### 2. Start the proxy
+### 2. 启动代理
 
 ```bash
 litellm --config /path/to/config.yaml
@@ -79,7 +79,7 @@ litellm --config /path/to/config.yaml
 # RUNNING on http://0.0.0.0:4000
 ```
 
-### 3. Test the search endpoint
+### 3. 测试搜索端点
 
 ```bash showLineNumbers title="Test Request"
 curl http://0.0.0.0:4000/v1/search/google-search \
@@ -92,25 +92,25 @@ curl http://0.0.0.0:4000/v1/search/google-search \
   }'
 ```
 
-## SearchAPI.io Specific Parameters
+## SearchAPI.io 特有参数
 
-SearchAPI.io supports many Google Search parameters. Here are some commonly used ones:
+SearchAPI.io 支持许多 Google 搜索参数。下面是一些常用的：
 
-| Parameter | Type | Description |
+| 参数 | 类型 | 描述 |
 |-----------|------|-------------|
-| `gl` | string | Country code (e.g., 'us', 'uk', 'de') |
-| `hl` | string | Interface language (e.g., 'en', 'es', 'fr') |
-| `location` | string | Geographic location (e.g., 'New York', 'London') |
-| `device` | string | Device type: 'desktop', 'mobile', 'tablet' |
-| `time_period` | string | Time filter: 'last_hour', 'last_day', 'last_week', 'last_month', 'last_year' |
-| `time_period_min` | string | Start date (MM/DD/YYYY) |
-| `time_period_max` | string | End date (MM/DD/YYYY) |
-| `safe` | string | SafeSearch: 'active' or 'off' |
-| `lr` | string | Language restriction (e.g., 'lang_en', 'lang_es') |
-| `cr` | string | Country restriction |
-| `page` | integer | Page number for pagination |
+| `gl` | string | 国家/地区代码（例如 'us'、'uk'、'de'） |
+| `hl` | string | 界面语言（例如 'en'、'es'、'fr'） |
+| `location` | string | 地理位置（例如 'New York'、'London'） |
+| `device` | string | 设备类型：'desktop'、'mobile'、'tablet' |
+| `time_period` | string | 时间过滤：'last_hour'、'last_day'、'last_week'、'last_month'、'last_year' |
+| `time_period_min` | string | 起始日期（MM/DD/YYYY） |
+| `time_period_max` | string | 结束日期（MM/DD/YYYY） |
+| `safe` | string | SafeSearch：'active' 或 'off' |
+| `lr` | string | 语言限制（例如 'lang_en'、'lang_es'） |
+| `cr` | string | 国家/地区限制 |
+| `page` | integer | 分页时的页码 |
 
-### Example with Time Filters
+### 时间过滤示例
 
 ```python showLineNumbers title="Search with Time Filter"
 response = search(
@@ -121,7 +121,7 @@ response = search(
 )
 ```
 
-### Example with Custom Date Range
+### 自定义日期区间示例
 
 ```python showLineNumbers title="Search with Custom Date Range"
 response = search(
@@ -133,7 +133,7 @@ response = search(
 )
 ```
 
-### Example with Location
+### 位置示例
 
 ```python showLineNumbers title="Search with Location"
 response = search(
@@ -145,9 +145,9 @@ response = search(
 )
 ```
 
-## Response Format
+## 响应格式
 
-SearchAPI.io returns results in the standard LiteLLM search format:
+SearchAPI.io 返回的结果采用标准的 LiteLLM 搜索格式：
 
 ```json
 {
@@ -163,15 +163,15 @@ SearchAPI.io returns results in the standard LiteLLM search format:
 }
 ```
 
-## Rate Limits
+## 速率限制
 
-SearchAPI.io has different rate limits based on your plan:
-- Free tier: 100 requests/month
-- Paid plans: Higher limits available
+SearchAPI.io 的速率限制因套餐而异：
+- 免费层：每月 100 次请求
+- 付费套餐：可获得更高的限额
 
-Check your current usage at https://www.searchapi.io/dashboard.
+可在 https://www.searchapi.io/dashboard 查看当前用量。
 
-## Error Handling
+## 错误处理
 
 ```python showLineNumbers title="Error Handling"
 from litellm import search
@@ -190,8 +190,8 @@ except Exception as e:
     print(f"Search failed: {str(e)}")
 ```
 
-## Additional Resources
+## 更多资源
 
-- SearchAPI.io Documentation: https://www.searchapi.io/docs
-- API Dashboard: https://www.searchapi.io/dashboard
-- Pricing: https://www.searchapi.io/pricing
+- SearchAPI.io 文档：https://www.searchapi.io/docs
+- API 仪表板：https://www.searchapi.io/dashboard
+- 定价：https://www.searchapi.io/pricing

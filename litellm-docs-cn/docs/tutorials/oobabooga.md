@@ -1,6 +1,6 @@
-# Oobabooga Text Web API Tutorial
+# Oobabooga Text Web API 教程
 
-### Install + Import LiteLLM 
+### 安装并导入 LiteLLM
 ```bash
 uv add litellm
 ```
@@ -10,8 +10,8 @@ from litellm import completion
 import os
 ```
 
-### Call your oobabooga model
-Remember to set your api_base
+### 调用你的 oobabooga 模型
+记得设置 api_base
 ```python
 response = completion(
   model="oobabooga/WizardCoder-Python-7B-V1.0-GPTQ",
@@ -21,9 +21,9 @@ response = completion(
 )
 ```
 
-### See your response 
+### 查看响应
 ```python 
 print(response)
 ```
 
-Credits to [Shuai Shao](https://www.linkedin.com/in/shuai-sh/), for this tutorial. 
+本教程由 [Shuai Shao](https://www.linkedin.com/in/shuai-sh/) 贡献。

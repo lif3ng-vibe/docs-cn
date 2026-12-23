@@ -1,7 +1,7 @@
 # HolmesGPT
 
-[HolmesGPT](https://github.com/robusta-dev/holmesgpt) is an AI-powered observability tool designed to enhance incident response and troubleshooting processes. It's like your 24/7 on-call assistant, helps you solve alerts faster with Automatic Correlations, Investigations, and More.
+[HolmesGPT](https://github.com/robusta-dev/holmesgpt) 是一款 AI 驱动的可观测性工具，旨在增强事件响应与故障排查流程。它就像你全天候的值守助手，通过自动关联、自动排查等能力帮你更快地处理告警。
 
-LiteLLM helps HolmesGPT integrate with multiple LLM providers or bring their own model and self-host it.
+LiteLLM 帮助 HolmesGPT 接入多家 LLM 提供商，也可以自带模型并自托管。
 
-🔗 Try HolmesGPT → [https://github.com/robusta-dev/holmesgpt](https://github.com/robusta-dev/holmesgpt)
+🔗 试用 HolmesGPT → [https://github.com/robusta-dev/holmesgpt](https://github.com/robusta-dev/holmesgpt)

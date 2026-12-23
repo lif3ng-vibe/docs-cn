@@ -1,20 +1,20 @@
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Anthropic Passthrough
+# Anthropic 透传
 
-Pass-through endpoints for Anthropic - call provider-specific endpoint, in native format (no translation).
+面向 Anthropic 的透传端点——以原生格式调用提供商特有的端点（不做任何转换）。
 
-| Feature | Supported | Notes | 
+| 功能 | 支持情况 | 说明 | 
 |-------|-------|-------|
-| Cost Tracking | ✅ | supports all models on `/messages`, `/v1/messages/batches` endpoint |
-| Logging | ✅ | works across all integrations |
-| End-user Tracking | ✅ | Prometheus `end_user` label is off by default; enable via `litellm.enable_end_user_cost_tracking_prometheus_only`|
-| Streaming | ✅ | |
+| 成本追踪 | ✅ | 支持 `/messages`、`/v1/messages/batches` 端点上的所有模型 |
+| 日志 | ✅ | 适用于所有集成 |
+| 终端用户追踪 | ✅ | Prometheus 的 `end_user` 标签默认关闭；通过 `litellm.enable_end_user_cost_tracking_prometheus_only` 开启|
+| 流式 | ✅ | |
 
-Just replace `https://api.anthropic.com` with `LITELLM_PROXY_BASE_URL/anthropic`
+只需把 `https://api.anthropic.com` 替换为 `LITELLM_PROXY_BASE_URL/anthropic`
 
-#### **Example Usage**
+#### **用法示例**
 
 
 <Tabs>
@@ -62,21 +62,21 @@ print(response)
 </TabItem>
 </Tabs>
 
-Supports **ALL** Anthropic Endpoints (including streaming).
+支持**全部** Anthropic 端点（包括流式）。
 
-[**See All Anthropic Endpoints**](https://docs.anthropic.com/en/api/messages)
+[**查看所有 Anthropic 端点**](https://docs.anthropic.com/en/api/messages)
 
-## Quick Start
+## 快速上手
 
-Let's call the Anthropic [`/messages` endpoint](https://docs.anthropic.com/en/api/messages)
+我们来调用 Anthropic 的 [`/messages` 端点](https://docs.anthropic.com/en/api/messages)
 
-1. Add Anthropic API Key to your environment 
+1. 把 Anthropic API 密钥加入你的环境 
 
 ```bash
 export ANTHROPIC_API_KEY=""
 ```
 
-2. Start LiteLLM Proxy 
+2. 启动 LiteLLM 代理 
 
 ```bash
 litellm
@@ -84,9 +84,9 @@ litellm
 # RUNNING on http://0.0.0.0:4000
 ```
 
-3. Test it! 
+3. 测试一下！ 
 
-Let's call the Anthropic /messages endpoint
+我们来调用 Anthropic 的 /messages 端点
 
 ```bash
 curl http://0.0.0.0:4000/anthropic/v1/messages \
@@ -104,21 +104,21 @@ curl http://0.0.0.0:4000/anthropic/v1/messages \
 ```
 
 
-## Examples
+## 示例
 
-Anything after `http://0.0.0.0:4000/anthropic` is treated as a provider-specific route, and handled accordingly.
+`http://0.0.0.0:4000/anthropic` 之后的内容都会被当作提供商特有的路由，并按相应方式处理。
 
-Key Changes: 
+关键改动： 
 
-| **Original Endpoint**                                | **Replace With**                  |
+| **原始端点**                                           | **替换为**                        |
 |------------------------------------------------------|-----------------------------------|
-| `https://api.anthropic.com`          | `http://0.0.0.0:4000/anthropic` (LITELLM_PROXY_BASE_URL="http://0.0.0.0:4000")      |
-| `bearer $ANTHROPIC_API_KEY`                                 | `bearer anything` (use `bearer LITELLM_VIRTUAL_KEY` if Virtual Keys are setup on proxy)                    |
+| `https://api.anthropic.com`          | `http://0.0.0.0:4000/anthropic`（LITELLM_PROXY_BASE_URL="http://0.0.0.0:4000"）      |
+| `bearer $ANTHROPIC_API_KEY`                                 | `bearer anything`（若代理上已配置虚拟密钥，请使用 `bearer LITELLM_VIRTUAL_KEY`）                    |
     
 
-### **Example 1: Messages endpoint**
+### **示例 1：messages 端点**
 
-#### LiteLLM Proxy Call 
+#### LiteLLM 代理调用 
 
 ```bash
 curl --request POST \
@@ -135,7 +135,7 @@ curl --request POST \
   }'
 ```
 
-#### Direct Anthropic API Call 
+#### 直接调用 Anthropic API 
 
 ```bash
 curl https://api.anthropic.com/v1/messages \
@@ -152,9 +152,9 @@ curl https://api.anthropic.com/v1/messages \
     }'
 ```
 
-### **Example 2: Token Counting API**
+### **示例 2：Token 计数 API**
 
-#### LiteLLM Proxy Call 
+#### LiteLLM 代理调用 
 
 ```bash
 curl --request POST \
@@ -172,7 +172,7 @@ curl --request POST \
     }'
 ```
 
-#### Direct Anthropic API Call 
+#### 直接调用 Anthropic API 
 
 ```bash
 curl https://api.anthropic.com/v1/messages/count_tokens \
@@ -189,10 +189,10 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
 }'
 ```
 
-### **Example 3: Batch Messages**
+### **示例 3：批量消息**
 
 
-#### LiteLLM Proxy Call 
+#### LiteLLM 代理调用 
 
 ```bash
 curl --request POST \
@@ -228,7 +228,7 @@ curl --request POST \
 }'
 ```
 
-#### Direct Anthropic API Call 
+#### 直接调用 Anthropic API 
 
 ```bash
 curl https://api.anthropic.com/v1/messages/batches \
@@ -263,8 +263,8 @@ curl https://api.anthropic.com/v1/messages/batches \
 }'
 ```
 
-:::note[Configuration Required for Batch Cost Tracking]
-For batch passthrough cost tracking to work properly, you need to define the Anthropic model in your `proxy_config.yaml`:
+:::note[批量成本追踪所需配置]
+要让批量透传的成本追踪正常工作，你需要在 `proxy_config.yaml` 中定义 Anthropic 模型：
 
 ```yaml
 model_list:
@@ -274,19 +274,19 @@ model_list:
       api_key: os.environ/ANTHROPIC_API_KEY
 ```
 
-This ensures the polling mechanism can correctly identify the provider and retrieve batch status for cost calculation.
+这样轮询机制才能正确识别提供商并取回批处理状态，用于成本计算。
 :::
 
-## Advanced
+## 高级用法
 
-Pre-requisites
-- [Setup proxy with DB](../proxy/virtual_keys.md#设置)
+前置条件
+- [带数据库部署代理](../proxy/virtual_keys.md#设置)
 
-Use this, to avoid giving developers the raw Anthropic API key, but still letting them use Anthropic endpoints.
+使用它可以避免把原始的 Anthropic API 密钥交给开发者，同时仍然让他们能用 Anthropic 端点。
 
-### Use with Virtual Keys 
+### 配合虚拟密钥使用 
 
-1. Setup environment
+1. 配置环境
 
 ```bash
 export DATABASE_URL=""
@@ -300,7 +300,7 @@ litellm
 # RUNNING on http://0.0.0.0:4000
 ```
 
-2. Generate virtual key 
+2. 生成虚拟密钥 
 
 ```bash
 curl -X POST 'http://0.0.0.0:4000/key/generate' \
@@ -309,7 +309,7 @@ curl -X POST 'http://0.0.0.0:4000/key/generate' \
 -d '{}'
 ```
 
-Expected Response 
+预期响应 
 
 ```bash
 {
@@ -318,7 +318,7 @@ Expected Response
 }
 ```
 
-3. Test it! 
+3. 测试一下！ 
 
 
 ```bash
@@ -337,7 +337,7 @@ curl --request POST \
 ```
 
 
-### Send `litellm_metadata` (tags, end-user cost tracking)
+### 发送 `litellm_metadata`（标签、终端用户成本追踪）
 
 <Tabs>
 <TabItem value="curl" label="curl">

@@ -1,31 +1,31 @@
-# Azure Passthrough
+# Azure 透传
 
-Pass-through endpoints for `/azure`
+面向 `/azure` 的透传端点
 
-## Overview
+## 概览
 
-| Feature | Supported | Notes |
+| 功能 | 支持情况 | 说明 |
 |-------|-------|-------|
-| Cost Tracking | ✅ | v1 API paths only: `/v1/chat/completions`, `/v1/embeddings`, `/v1/images/generations`, `/v1/images/edits`, `/v1/responses`. Deployments-style paths (`/openai/deployments/...`) are logged without cost |
-| Logging | ✅ | Works across all integrations |
-| Streaming | ✅ | Fully supported |
+| 成本追踪 | ✅ | 仅限 v1 API 路径：`/v1/chat/completions`、`/v1/embeddings`、`/v1/images/generations`、`/v1/images/edits`、`/v1/responses`。Deployments 风格的路径（`/openai/deployments/...`）会被记录日志但不计成本 |
+| 日志 | ✅ | 适用于所有集成 |
+| 流式 | ✅ | 完全支持 |
 
-### When to use this?
+### 什么时候使用？
 
-- For most use cases, you should use the [native LiteLLM Azure OpenAI Integration](/docs/providers/azure) (`/chat/completions`, `/embeddings`, `/completions`, `/images`, etc.)
-- Use this passthrough to call newer or less common Azure OpenAI endpoints that LiteLLM doesn't fully support yet, such as `/assistants`, `/threads`, `/vector_stores`
+- 对大多数使用场景来说，你都应该使用 [LiteLLM 原生 Azure OpenAI 集成](/docs/providers/azure)（`/chat/completions`、`/embeddings`、`/completions`、`/images` 等）
+- 只有当要调用 LiteLLM 尚未完整支持的较新或较少见的 Azure OpenAI 端点（如 `/assistants`、`/threads`、`/vector_stores`）时，才使用这个透传
 
-Simply replace your Azure endpoint (e.g. `https://<your-resource-name>.openai.azure.com`) with `LITELLM_PROXY_BASE_URL/azure`
+只需把你的 Azure 端点（例如 `https://<your-resource-name>.openai.azure.com`）替换为 `LITELLM_PROXY_BASE_URL/azure`
 
-## Usage Examples
+## 用法示例
 
 ### Assistants API
 
-#### Create Azure OpenAI Client
+#### 创建 Azure OpenAI 客户端
 
-Make sure you do the following:
-- Point `azure_endpoint` to your `LITELLM_PROXY_BASE_URL/azure`
-- Use your `LITELLM_API_KEY` as the `api_key`
+请确保做到以下几点：
+- 把 `azure_endpoint` 指向你的 `LITELLM_PROXY_BASE_URL/azure`
+- 把 `api_key` 设为你的 `LITELLM_API_KEY`
 
 ```python
 import openai
@@ -37,7 +37,7 @@ client = openai.AzureOpenAI(
 )
 ```
 
-#### Create an Assistant
+#### 创建一个 Assistant
 
 ```python
 assistant = client.beta.assistants.create(
@@ -47,12 +47,12 @@ assistant = client.beta.assistants.create(
 )
 ```
 
-#### Create a Thread
+#### 创建一个 Thread
 ```python
 thread = client.beta.threads.create()
 ```
 
-#### Add a Message to the Thread
+#### 向 Thread 添加一条消息
 ```python
 message = client.beta.threads.messages.create(
     thread_id=thread.id,
@@ -61,7 +61,7 @@ message = client.beta.threads.messages.create(
 )
 ```
 
-#### Run the Assistant
+#### 运行 Assistant
 ```python
 run = client.beta.threads.runs.create(
     thread_id=thread.id,
@@ -75,14 +75,14 @@ run_status = client.beta.threads.runs.retrieve(
 )
 ```
 
-#### Retrieve Messages
+#### 获取消息
 ```python
 messages = client.beta.threads.messages.list(
     thread_id=thread.id
 )
 ```
 
-#### Delete the Assistant
+#### 删除 Assistant
 
 ```python
 client.beta.assistants.delete(assistant.id)

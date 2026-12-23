@@ -1,10 +1,10 @@
-# Call Gemini Realtime API with Audio Input/Output 
+# 调用带音频输入/输出的 Gemini Realtime API
 
 :::info
-Requires LiteLLM Proxy v1.70.1+
+需要 LiteLLM 代理 v1.70.1 及以上版本
 :::
 
-1. Setup config.yaml for LiteLLM Proxy 
+1. 为 LiteLLM 代理设置 config.yaml
 
 ```yaml
 model_list:
@@ -15,13 +15,13 @@ model_list:
       mode: realtime
 ```
 
-2. Start LiteLLM Proxy 
+2. 启动 LiteLLM 代理
 
 ```bash
 litellm --config config.yaml
 ```
 
-3. Run test script 
+3. 运行测试脚本
 
 ```python
 import asyncio

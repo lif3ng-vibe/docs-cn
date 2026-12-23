@@ -1,43 +1,43 @@
 ---
-title: Tutorials
-sidebar_label: Overview
+title: 教程
+sidebar_label: 概览
 ---
 
 import NavigationCards from '@site/src/components/NavigationCards';
 
-**Tutorials** are step-by-step walkthroughs for integrating LiteLLM with external tools, frameworks, and services, or for building complete end-to-end workflows.
+**教程**是分步骤的实操指引，帮助你把 LiteLLM 与外部工具、框架和服务集成，或构建完整的端到端工作流。
 
-> Need help choosing the right path before you start? See [Learn →](/docs/learn)
+> 开始前不知如何选路径？参阅[学习 →](/docs/learn)
 
 ---
 
-## Integrations
+## 集成
 
 <NavigationCards
 columns={2}
 items={[
   {
     icon: "🤖",
-    title: "Agent SDKs & Frameworks",
-    description: "OpenAI Agents SDK, Claude Agent SDK, Google ADK, CopilotKit, Letta, LiveKit, Instructor.",
+    title: "Agent SDK 与框架",
+    description: "OpenAI Agents SDK、Claude Agent SDK、Google ADK、CopilotKit、Letta、LiveKit、Instructor。",
     to: "/docs/agent_sdks",
   },
   {
     icon: "🛠️",
-    title: "AI Coding Tools",
-    description: "Claude Code, Cursor, GitHub Copilot, Gemini CLI, OpenCode, Qwen Code, OpenAI Codex.",
+    title: "AI 编码工具",
+    description: "Claude Code、Cursor、GitHub Copilot、Gemini CLI、OpenCode、Qwen Code、OpenAI Codex。",
     to: "/docs/ai_tools",
   },
   {
     icon: "🐍",
     title: "Python SDK",
-    description: "Gradio, fallbacks, provider-specific params. No proxy required.",
+    description: "Gradio、回退机制、提供商专属参数。无需代理。",
     to: "/docs/tutorials/python_sdk",
   },
   {
     icon: "🔌",
-    title: "Provider Setup",
-    description: "Azure OpenAI, HuggingFace, TogetherAI, local models, and more.",
+    title: "提供商配置",
+    description: "Azure OpenAI、HuggingFace、TogetherAI、本地模型等。",
     to: "/docs/tutorials/provider_tutorials",
   },
 ]}
@@ -45,21 +45,21 @@ items={[
 
 ---
 
-## Proxy
+## 代理
 
 <NavigationCards
 columns={2}
 items={[
   {
     icon: "👥",
-    title: "Proxy: Admin & Access",
-    description: "User and team management, SSO, SCIM, and routing rules.",
+    title: "代理：管理与访问",
+    description: "用户与团队管理、SSO、SCIM 与路由规则。",
     to: "/docs/tutorials/proxy_admin_access",
   },
   {
     icon: "🛡️",
-    title: "Proxy: Features & Safety",
-    description: "Prompt caching, passthrough APIs, realtime, guardrails, and PII masking.",
+    title: "代理：功能与安全",
+    description: "提示词缓存、透传 API、实时、防护栏与 PII 掩码。",
     to: "/docs/tutorials/proxy_features_safety",
   },
 ]}
@@ -67,15 +67,15 @@ items={[
 
 ---
 
-## Observability & Evaluation
+## 可观测性与评估
 
 <NavigationCards
 columns={2}
 items={[
   {
     icon: "🔍",
-    title: "Observability & Evaluation",
-    description: "Logging to Elasticsearch, benchmarking, and evaluation suites.",
+    title: "可观测性与评估",
+    description: "日志写入 Elasticsearch、基准测试与评估套件。",
     to: "/docs/tutorials/observability_evaluation",
   },
 ]}

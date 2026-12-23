@@ -1,6 +1,6 @@
-# Tavily Search
+# Tavily 搜索
 
-**Get API Key:** [https://tavily.com](https://tavily.com)
+**获取 API 密钥：** [https://tavily.com](https://tavily.com)
 
 ## LiteLLM Python SDK
 
@@ -17,9 +17,9 @@ response = search(
 )
 ```
 
-## LiteLLM AI Gateway
+## LiteLLM AI 网关
 
-### 1. Setup config.yaml
+### 1. 配置 config.yaml
 
 ```yaml showLineNumbers title="config.yaml"
 model_list:
@@ -35,7 +35,7 @@ search_tools:
       api_key: os.environ/TAVILY_API_KEY
 ```
 
-### 2. Start the proxy
+### 2. 启动代理
 
 ```bash
 litellm --config /path/to/config.yaml
@@ -43,7 +43,7 @@ litellm --config /path/to/config.yaml
 # RUNNING on http://0.0.0.0:4000
 ```
 
-### 3. Test the search endpoint
+### 3. 测试搜索端点
 
 ```bash showLineNumbers title="Test Request"
 curl http://0.0.0.0:4000/v1/search/tavily-search \
@@ -55,7 +55,7 @@ curl http://0.0.0.0:4000/v1/search/tavily-search \
   }'
 ```
 
-## Provider-specific Parameters
+## 提供商特有参数
 
 ```python showLineNumbers title="Tavily Search with Provider-specific Parameters"
 import os
@@ -74,4 +74,3 @@ response = search(
     include_raw_content=True         # Include raw HTML content
 )
 ```
-

@@ -1,6 +1,6 @@
-# Firecrawl Search
+# Firecrawl 搜索
 
-**Get API Key:** [https://firecrawl.dev](https://firecrawl.dev)
+**获取 API 密钥：** [https://firecrawl.dev](https://firecrawl.dev)
 
 ## LiteLLM Python SDK
 
@@ -17,9 +17,9 @@ response = search(
 )
 ```
 
-## LiteLLM AI Gateway
+## LiteLLM AI 网关
 
-### 1. Setup config.yaml
+### 1. 配置 config.yaml
 
 ```yaml showLineNumbers title="config.yaml"
 model_list:
@@ -35,7 +35,7 @@ search_tools:
       api_key: os.environ/FIRECRAWL_API_KEY
 ```
 
-### 2. Start the proxy
+### 2. 启动代理
 
 ```bash
 litellm --config /path/to/config.yaml
@@ -43,7 +43,7 @@ litellm --config /path/to/config.yaml
 # RUNNING on http://0.0.0.0:4000
 ```
 
-### 3. Test the search endpoint
+### 3. 测试搜索端点
 
 ```bash showLineNumbers title="Test Request"
 curl http://0.0.0.0:4000/v1/search/firecrawl-search \
@@ -55,7 +55,7 @@ curl http://0.0.0.0:4000/v1/search/firecrawl-search \
   }'
 ```
 
-## Provider-specific Parameters
+## 提供商特有参数
 
 ```python showLineNumbers title="Firecrawl Search with Provider-specific Parameters"
 import os
@@ -82,35 +82,35 @@ response = search(
 )
 ```
 
-## Features
+## 功能特性
 
-Firecrawl combines web search with powerful scraping capabilities:
+Firecrawl 把网页搜索与强大的抓取能力结合在一起：
 
-### Multiple Sources
-Search across different sources simultaneously:
-- `web` - Web search results (default)
-- `images` - Image search results
-- `news` - News search results with dates
+### 多来源
+可以同时在多种来源中搜索：
+- `web` - 网页搜索结果（默认）
+- `images` - 图片搜索结果
+- `news` - 带日期的新闻搜索结果
 
-### Category Filtering
-Filter results by specific categories:
-- `github` - Search within GitHub repositories, code, issues, and documentation
-- `research` - Search academic and research websites (arXiv, Nature, IEEE, PubMed, etc.)
-- `pdf` - Search for PDFs
+### 类别过滤
+按特定类别过滤结果：
+- `github` - 在 GitHub 仓库、代码、issue 与文档中搜索
+- `research` - 搜索学术与研究网站（arXiv、Nature、IEEE、PubMed 等）
+- `pdf` - 搜索 PDF 文件
 
-### Time-Based Search
-Use the `tbs` parameter to filter by time periods:
-- `qdr:h` - Past hour
-- `qdr:d` - Past day
-- `qdr:w` - Past week
-- `qdr:m` - Past month
-- `qdr:y` - Past year
+### 按时间搜索
+使用 `tbs` 参数按时间段过滤：
+- `qdr:h` - 过去一小时
+- `qdr:d` - 过去一天
+- `qdr:w` - 过去一周
+- `qdr:m` - 过去一个月
+- `qdr:y` - 过去一年
 
-### Content Scraping
-Firecrawl automatically scrapes full page content for search results when `scrapeOptions` is specified. By default, LiteLLM requests markdown format with main content only.
+### 内容抓取
+当指定 `scrapeOptions` 时，Firecrawl 会自动抓取搜索结果的完整页面内容。默认情况下，LiteLLM 请求 markdown 格式且仅取主要内容。
 
-### Geo-Targeting
-Combine `location` and `country` parameters for geo-targeted results:
+### 地理定位
+组合使用 `location` 与 `country` 参数可获得按地区定向的结果：
 ```python
 response = search(
     query="restaurants",
@@ -120,18 +120,17 @@ response = search(
 )
 ```
 
-## Supported Query Operators
+## 支持的查询运算符
 
-Firecrawl supports advanced search operators:
+Firecrawl 支持高级搜索运算符：
 
-| Operator    | Functionality                                             | Example                         |
+| 运算符     | 功能                                                      | 示例                            |
 | ----------- | --------------------------------------------------------- | ------------------------------- |
-| ""          | Non-fuzzy matches a string of text                        | "Firecrawl"                     |
-| \-          | Excludes certain keywords                                 | \-bad, \-site:example.com       |
-| site:       | Only returns results from a specified website             | site:firecrawl.dev              |
-| inurl:      | Only returns results that include a word in the URL       | inurl:firecrawl                 |
-| allinurl:   | Only returns results that include multiple words in URL   | allinurl:git firecrawl          |
-| intitle:    | Only returns results with a word in the title             | intitle:Firecrawl               |
-| allintitle: | Only returns results with multiple words in the title     | allintitle:firecrawl playground |
-| related:    | Only returns results related to a specific domain         | related:firecrawl.dev           |
-
+| ""          | 非模糊匹配一段文本                                        | "Firecrawl"                     |
+| \-          | 排除某些关键词                                            | \-bad, \-site:example.com       |
+| site:       | 只返回来自指定网站的结果                                  | site:firecrawl.dev              |
+| inurl:      | 只返回 URL 中包含某个词的结果                             | inurl:firecrawl                 |
+| allinurl:   | 只返回 URL 中包含多个词的结果                             | allinurl:git firecrawl          |
+| intitle:    | 只返回标题中包含某个词的结果                              | intitle:Firecrawl               |
+| allintitle: | 只返回标题中包含多个词的结果                              | allintitle:firecrawl playground |
+| related:    | 只返回与特定域名相关的结果                                | related:firecrawl.dev           |

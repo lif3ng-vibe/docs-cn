@@ -1,17 +1,17 @@
 # VLLM
 
-Pass-through endpoints for VLLM - call provider-specific endpoint, in native format (no translation).
+面向 VLLM 的透传端点——以原生格式调用提供商特有的端点（不做任何转换）。
 
-| Feature | Supported | Notes | 
+| 功能 | 支持情况 | 说明 | 
 |-------|-------|-------|
-| Cost Tracking | ❌ | Not supported |
-| Logging | ✅ | works across all integrations |
-| End-user Tracking | ❌ | [Tell us if you need this](https://github.com/BerriAI/litellm/issues/new) |
-| Streaming | ✅ | |
+| 成本追踪 | ❌ | 不支持 |
+| 日志 | ✅ | 适用于所有集成 |
+| 终端用户追踪 | ❌ | [如需此能力请告诉我们](https://github.com/BerriAI/litellm/issues/new) |
+| 流式 | ✅ | |
 
-Just replace `https://my-vllm-server.com` with `LITELLM_PROXY_BASE_URL/vllm` 🚀
+只需把 `https://my-vllm-server.com` 替换为 `LITELLM_PROXY_BASE_URL/vllm` 🚀
 
-#### **Example Usage**
+#### **用法示例**
 
 ```bash
 curl -L -X GET 'http://0.0.0.0:4000/vllm/metrics' \
@@ -19,17 +19,17 @@ curl -L -X GET 'http://0.0.0.0:4000/vllm/metrics' \
 -H "Authorization: Bearer $LITELLM_API_KEY" \
 ```
 
-Supports **ALL** VLLM Endpoints (including streaming).
+支持**全部** VLLM 端点（包括流式）。
 
-## Quick Start
+## 快速上手
 
-Let's call the VLLM [`/score` endpoint](https://vllm.readthedocs.io/en/latest/api_reference/api_reference.html)
+我们来调用 VLLM 的 [`/score` 端点](https://vllm.readthedocs.io/en/latest/api_reference/api_reference.html)
 
-1. Add a VLLM hosted model to your LiteLLM Proxy 
+1. 把一个 VLLM 托管的模型加入你的 LiteLLM 代理 
 
 :::info
 
-Works with LiteLLM v1.72.0+. 
+需要 LiteLLM v1.72.0 及以上版本。 
 
 :::
 
@@ -41,7 +41,7 @@ model_list:
       api_base: https://my-vllm-server.com
 ```
 
-2. Start LiteLLM Proxy 
+2. 启动 LiteLLM 代理 
 
 ```bash
 litellm
@@ -49,9 +49,9 @@ litellm
 # RUNNING on http://0.0.0.0:4000
 ```
 
-3. Test it! 
+3. 测试一下！ 
 
-Let's call the VLLM `/score` endpoint
+我们来调用 VLLM 的 `/score` 端点
 
 ```bash
 curl -X 'POST' \
@@ -67,21 +67,21 @@ curl -X 'POST' \
 ```
 
 
-## Examples
+## 示例
 
-Anything after `http://0.0.0.0:4000/vllm` is treated as a provider-specific route, and handled accordingly.
+`http://0.0.0.0:4000/vllm` 之后的内容都会被当作提供商特有的路由，并按相应方式处理。
 
-Key Changes: 
+关键改动： 
 
-| **Original Endpoint**                                | **Replace With**                  |
+| **原始端点**                                           | **替换为**                        |
 |------------------------------------------------------|-----------------------------------|
-| `https://my-vllm-server.com`          | `http://0.0.0.0:4000/vllm` (LITELLM_PROXY_BASE_URL="http://0.0.0.0:4000")      |
-| `bearer $VLLM_API_KEY`                                 | `bearer anything` (use `bearer LITELLM_VIRTUAL_KEY` if Virtual Keys are setup on proxy)                    |
+| `https://my-vllm-server.com`          | `http://0.0.0.0:4000/vllm`（LITELLM_PROXY_BASE_URL="http://0.0.0.0:4000"）      |
+| `bearer $VLLM_API_KEY`                                 | `bearer anything`（若代理上已配置虚拟密钥，请使用 `bearer LITELLM_VIRTUAL_KEY`）                    |
 
 
-### **Example 1: Metrics endpoint**
+### **示例 1：Metrics 端点**
 
-#### LiteLLM Proxy Call 
+#### LiteLLM 代理调用 
 
 ```bash
 curl -L -X GET 'http://0.0.0.0:4000/vllm/metrics' \
@@ -90,16 +90,16 @@ curl -L -X GET 'http://0.0.0.0:4000/vllm/metrics' \
 ```
 
 
-#### Direct VLLM API Call 
+#### 直接调用 VLLM API 
 
 ```bash
 curl -L -X GET 'https://my-vllm-server.com/metrics' \
 -H 'Content-Type: application/json' \
 ```
 
-### **Example 2: Chat API**
+### **示例 2：Chat API**
 
-#### LiteLLM Proxy Call 
+#### LiteLLM 代理调用 
 
 ```bash
 curl -L -X POST 'http://0.0.0.0:4000/vllm/chat/completions' \
@@ -119,7 +119,7 @@ curl -L -X POST 'http://0.0.0.0:4000/vllm/chat/completions' \
 }'
 ```
 
-#### Direct VLLM API Call 
+#### 直接调用 VLLM API 
 
 ```bash
 curl -L -X POST 'https://my-vllm-server.com/chat/completions' \
@@ -139,18 +139,18 @@ curl -L -X POST 'https://my-vllm-server.com/chat/completions' \
 ```
 
 
-## Advanced - Use with Virtual Keys 
+## 高级——配合虚拟密钥使用 
 
-Pre-requisites
-- [Setup proxy with DB](../proxy/virtual_keys.md#设置)
+前置条件
+- [带数据库部署代理](../proxy/virtual_keys.md#设置)
 
-Use this, to avoid giving developers direct access to your VLLM server, but still letting them use VLLM endpoints.
+使用它可以避免把你的 VLLM 服务器直接暴露给开发者，同时仍然让他们能用 VLLM 端点。
 
-Requests whose `model` is not in your `model_list` are forwarded to the server set in `VLLM_API_BASE`. If that variable is missing, the proxy raises `VLLM_API_BASE is not set`. `HOSTED_VLLM_API_BASE` is only read by the `hosted_vllm/...` provider on the translated routes (for example `/chat/completions`), so it has no effect on `/vllm` pass-through calls.
+凡是 `model` 不在你的 `model_list` 中的请求，都会被转发到 `VLLM_API_BASE` 所设置的服务器。如果该变量缺失，代理会抛出 `VLLM_API_BASE is not set`。`HOSTED_VLLM_API_BASE` 只会被翻译路由（例如 `/chat/completions`）上的 `hosted_vllm/...` 提供商读取，因此对 `/vllm` 透传调用没有影响。
 
-### Usage
+### 用法
 
-1. Setup environment
+1. 配置环境
 
 ```bash
 export DATABASE_URL=""
@@ -164,7 +164,7 @@ litellm
 # RUNNING on http://0.0.0.0:4000
 ```
 
-2. Generate virtual key 
+2. 生成虚拟密钥 
 
 ```bash
 curl -X POST 'http://0.0.0.0:4000/key/generate' \
@@ -173,7 +173,7 @@ curl -X POST 'http://0.0.0.0:4000/key/generate' \
 -d '{}'
 ```
 
-Expected Response 
+预期响应 
 
 ```bash
 {
@@ -182,7 +182,7 @@ Expected Response
 }
 ```
 
-3. Test it! 
+3. 测试一下！ 
 
 
 ```bash

@@ -1,18 +1,18 @@
 # GigaChat
 
-Pass-through endpoints for GigaChat - call the provider-specific endpoint in native format (no translation).
+面向 GigaChat 的透传端点——以原生格式调用提供商特有的端点（不做任何转换）。
 
-| Feature | Supported | Notes |
+| 功能 | 支持情况 | 说明 |
 |-------|-------|-------|
-| Cost Tracking | ✅ | supported for `/chat/completions` and `/embeddings` |
-| Logging | ✅ | works across all integrations |
-| Streaming | ✅ | |
+| 成本追踪 | ✅ | 支持 `/chat/completions` 与 `/embeddings` |
+| 日志 | ✅ | 适用于所有集成 |
+| 流式 | ✅ | |
 
-Just replace `https://gigachat.devices.sberbank.ru/api/v1` with `LITELLM_PROXY_BASE_URL/gigachat`
+只需把 `https://gigachat.devices.sberbank.ru/api/v1` 替换为 `LITELLM_PROXY_BASE_URL/gigachat`
 
-## Quick Start
+## 快速上手
 
-1. Add your GigaChat credentials to your environment
+1. 把你的 GigaChat 凭证加入环境
 
 ```bash
 export GIGACHAT_CREDENTIALS="your-authorization-key"
@@ -21,15 +21,15 @@ export GIGACHAT_CREDENTIALS="your-authorization-key"
 export GIGACHAT_SCOPE="GIGACHAT_API_PERS"
 ```
 
-Instead of credentials, you can supply a pre-issued token directly with `GIGACHAT_ACCESS_TOKEN`.
+除了凭证之外，也可以用 `GIGACHAT_ACCESS_TOKEN` 直接提供一个预先签发的令牌。
 
 :::info
 
-The GigaChat API is served with certificates from the Russian Trusted Root CA, which most systems do not trust by default. Either [install the certificate chain](https://developers.sber.ru/docs/ru/gigachat/certificates) or run the proxy with `ssl_verify: false`.
+GigaChat API 使用来自 Russian Trusted Root CA 的证书，而大多数系统默认并不信任它。请[安装该证书链](https://developers.sber.ru/docs/ru/gigachat/certificates)，或者以 `ssl_verify: false` 启动代理。
 
 :::
 
-2. Start LiteLLM Proxy
+2. 启动 LiteLLM 代理
 
 ```bash
 litellm
@@ -37,7 +37,7 @@ litellm
 # RUNNING on http://0.0.0.0:4000
 ```
 
-3. Test it!
+3. 测试一下！
 
 ```bash
 curl -L -X POST 'http://0.0.0.0:4000/gigachat/chat/completions' \
@@ -49,18 +49,18 @@ curl -L -X POST 'http://0.0.0.0:4000/gigachat/chat/completions' \
 }'
 ```
 
-## Examples
+## 示例
 
-Anything after `http://0.0.0.0:4000/gigachat` is treated as a provider-specific route, and handled accordingly.
+`http://0.0.0.0:4000/gigachat` 之后的内容都会被当作提供商特有的路由，并按相应方式处理。
 
-Key Changes:
+关键改动：
 
-| **Original Endpoint**                                | **Replace With**                  |
+| **原始端点**                                           | **替换为**                        |
 |------------------------------------------------------|-----------------------------------|
-| `https://gigachat.devices.sberbank.ru/api/v1`          | `http://0.0.0.0:4000/gigachat` (LITELLM_PROXY_BASE_URL="http://0.0.0.0:4000")      |
-| `bearer $GIGACHAT_ACCESS_TOKEN`                                 | `bearer anything` (use `bearer LITELLM_VIRTUAL_KEY` if Virtual Keys are setup on proxy)                    |
+| `https://gigachat.devices.sberbank.ru/api/v1`          | `http://0.0.0.0:4000/gigachat`（LITELLM_PROXY_BASE_URL="http://0.0.0.0:4000"）      |
+| `bearer $GIGACHAT_ACCESS_TOKEN`                                 | `bearer anything`（若代理上已配置虚拟密钥，请使用 `bearer LITELLM_VIRTUAL_KEY`）                    |
 
-### **Example 1: Chat completions (streaming)**
+### **示例 1：对话补全（流式）**
 
 ```bash
 curl -L -X POST 'http://0.0.0.0:4000/gigachat/chat/completions' \
@@ -73,7 +73,7 @@ curl -L -X POST 'http://0.0.0.0:4000/gigachat/chat/completions' \
 }'
 ```
 
-### **Example 2: Embeddings**
+### **示例 2：嵌入**
 
 ```bash
 curl -L -X POST 'http://0.0.0.0:4000/gigachat/embeddings' \
@@ -85,7 +85,7 @@ curl -L -X POST 'http://0.0.0.0:4000/gigachat/embeddings' \
 }'
 ```
 
-### **Example 3: List models**
+### **示例 3：列出模型**
 
 ```bash
 curl -L -X GET 'http://0.0.0.0:4000/gigachat/models' \

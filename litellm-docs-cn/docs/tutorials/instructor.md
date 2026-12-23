@@ -1,8 +1,8 @@
 # Instructor
 
-Combine LiteLLM with [jxnl's instructor library](https://github.com/jxnl/instructor) for more robust structured outputs. Outputs are automatically validated into Pydantic types and validation errors are provided back to the model to increase the chance of a successful response in the retries.
+将 LiteLLM 与 [jxnl 的 instructor 库](https://github.com/jxnl/instructor) 结合使用，获得更健壮的结构化输出。输出会被自动校验为 Pydantic 类型，校验错误会回传给模型，从而提高重试后成功响应的概率。
 
-## Usage (Sync)
+## 用法（同步）
 
 ```python
 import instructor
@@ -36,7 +36,7 @@ assert user.age == 25
 print(f"{user=}")
 ```
 
-## Usage (Async)
+## 用法（异步）
 
 ```python
 import asyncio
@@ -71,3 +71,4 @@ assert user.name == "Alice"
 assert user.age == 30
 print(f"{user=}")
 ```
+

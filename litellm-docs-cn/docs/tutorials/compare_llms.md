@@ -1,35 +1,35 @@
 import Image from '@theme/IdealImage';
 
-# Benchmark LLMs
-Easily benchmark LLMs for a given question by viewing 
-* Responses 
-* Response Cost
-* Response Time
+# LLM 基准测试
+轻松对 LLM 在给定问题上的表现做基准测试，查看
+* 响应内容
+* 响应成本
+* 响应时间
 
-### Benchmark Output
+### 基准测试输出
 <Image img={require('../../img/bench_llm.png')} />
 
-## Setup:
+## 准备：
 ```
 git clone https://github.com/BerriAI/litellm
 ```
-cd to `litellm/cookbook/benchmark` dir
+cd 到 `litellm/cookbook/benchmark` 目录
 
-Located here: 
+代码位置：
 https://github.com/BerriAI/litellm/tree/main/cookbook/benchmark
 ```
 cd litellm/cookbook/benchmark
 ```
 
-### Install Dependencies
+### 安装依赖
 ```
 uv add litellm click tqdm tabulate termcolor
 ```
 
-### Configuration - Set LLM API Keys + LLMs in benchmark.py
-In `benchmark/benchmark.py` select your LLMs, LLM API Key and questions
+### 配置 - 在 benchmark.py 中设置 LLM API 密钥与 LLM
+在 `benchmark/benchmark.py` 中选择你的 LLM、LLM API 密钥和问题
 
-Supported LLMs: https://docs.litellm.ai/docs/providers
+支持的 LLM：https://docs.litellm.ai/docs/providers
 
 ```python
 # Define the list of models to benchmark
@@ -47,12 +47,12 @@ questions = [
 
 ```
 
-## Run benchmark.py
+## 运行 benchmark.py
 ```
 python3 benchmark.py
 ```
 
-## Expected Output
+## 预期输出
 ```text keep-model-ids
 Running question: When will BerriAI IPO? for model: claude-2: 100%|████████████████████████████████████████████████████████████████████████████████████| 3/3 [00:13<00:00,  4.41s/it]
 
@@ -81,8 +81,8 @@ Benchmark Results for 'When will BerriAI IPO?':
 |                 | plans or strategies.                                                             |                           |            |
 +-----------------+----------------------------------------------------------------------------------+---------------------------+------------+
 ```
-## Support
-**🤝 Schedule a 1-on-1 Session:** Book a [1-on-1 session](https://enterprise.litellm.ai/demo) with Krrish and Ishaan, the founders, to discuss any issues, provide feedback, or explore how we can improve LiteLLM for you.
+## 支持
+**🤝 预约一对一交流：** 与创始人 Krrish 和 Ishaan 预约[一对一交流](https://enterprise.litellm.ai/demo)，聊聊你遇到的问题、反馈建议，或一起探讨如何让 LiteLLM 更适合你。
 
 
 {/* 

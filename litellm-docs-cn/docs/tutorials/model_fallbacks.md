@@ -1,18 +1,18 @@
 ---
-description: "Implement model fallbacks (provider failover) across OpenAI, Anthropic, and Azure with LiteLLM so a failing provider fails over to a backup."
+description: "使用 LiteLLM 在 OpenAI、Anthropic 和 Azure 之间实现模型回退（提供商故障转移），让出问题的提供商自动切换到备用提供商。"
 keywords: [fallbacks, failover, provider failover, model failover, OpenAI, Anthropic, Azure, reliability]
 ---
 
-# Model Fallbacks (Provider Failover) w/ LiteLLM
+# 使用 LiteLLM 实现模型回退（提供商故障转移）
 
-Here's how you can implement model fallbacks (provider failover) across 3 LLM providers (OpenAI, Anthropic, Azure) using LiteLLM. 
+下面介绍如何使用 LiteLLM 在 3 家 LLM 提供商（OpenAI、Anthropic、Azure）之间实现模型回退（提供商故障转移）。
 
-## 1. Install LiteLLM
+## 1. 安装 LiteLLM
 ```bash
 uv add litellm
 ```
 
-## 2. Basic Fallbacks Code 
+## 2. 基础回退代码
 ```python 
 import os
 import traceback
@@ -38,14 +38,14 @@ for model in model_fallback_list:
       print(f"error occurred: {traceback.format_exc()}")
 ```
 
-## 3. Context Window Exceptions 
-LiteLLM provides a sub-class of the InvalidRequestError class for Context Window Exceeded errors ([docs](https://docs.litellm.ai/docs/exception_mapping)).
+## 3. 上下文窗口异常
+针对上下文窗口超限错误，LiteLLM 提供了 InvalidRequestError 的一个子类（[文档](https://docs.litellm.ai/docs/exception_mapping)）。
 
-Implement model fallbacks based on context window exceptions. 
+可以基于上下文窗口异常实现模型回退。
 
-Use `litellm.get_model_info(model)["max_input_tokens"]` to identify the context window limit that's been exceeded. `get_max_tokens()` returns the model's max output tokens, not its context window, so don't compare it against context window sizes. 
+用 `litellm.get_model_info(model)["max_input_tokens"]` 可以查出超限的上下文窗口上限。`get_max_tokens()` 返回的是模型的最大输出 token 数，而不是上下文窗口大小，所以不要拿它去和上下文窗口比较。
 
-The model ids in the fallback list below are illustrative and kept for their context window sizes.
+下面回退列表中的模型 id 仅为示意，选它们是因为各自的上下文窗口大小。
 
 ```python keep-model-ids
 import os
@@ -83,3 +83,4 @@ def completion_with_context_window_fallbacks(messages):
 response = completion_with_context_window_fallbacks(messages)
 print(response)
 ```
+

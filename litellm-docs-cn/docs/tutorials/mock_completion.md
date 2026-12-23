@@ -1,9 +1,9 @@
-# Mock Completion Responses - Save Testing Costs
+# 模拟补全响应（Mock Completion）—— 节省测试成本
 
-Trying to test making LLM Completion calls without calling the LLM APIs ? 
-Pass `mock_response` to `litellm.completion` and litellm will directly return the response without neededing the call the LLM API and spend $$ 
+想测试 LLM 补全调用，但又不想真的调用 LLM API？
+把 `mock_response` 传给 `litellm.completion`，litellm 就会直接返回响应，无需调用 LLM API、不产生任何费用
 
-## Using `completion()` with `mock_response`
+## 在 `completion()` 中使用 `mock_response`
 
 ```python
 from litellm import completion 
@@ -14,7 +14,7 @@ messages = [{"role":"user", "content":"Why is LiteLLM amazing?"}]
 completion(model=model, messages=messages, mock_response="It's simple to use and easy to get started")
 ```
 
-## Building a pytest function using `completion`
+## 用 `completion` 构建一个 pytest 测试函数
 
 ```python
 from litellm import completion
@@ -33,3 +33,4 @@ def test_completion_openai():
     except Exception as e:
         pytest.fail(f"Error occurred: {e}")
 ```
+

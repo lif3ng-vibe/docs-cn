@@ -1,14 +1,14 @@
-# SearXNG Search
+# SearXNG 搜索
 
-**Open Source:** [https://github.com/searxng/searxng](https://github.com/searxng/searxng)
+**开源项目：** [https://github.com/searxng/searxng](https://github.com/searxng/searxng)
 
-**Public Instances:** [https://searx.space/](https://searx.space/)
+**公共实例：** [https://searx.space/](https://searx.space/)
 
-## Overview
+## 概览
 
-SearXNG is a free, open-source metasearch engine that aggregates results from multiple search engines while protecting user privacy. It can be self-hosted or used via public instances.
+SearXNG 是一个免费的开源元搜索引擎，它聚合来自多个搜索引擎的结果，同时保护用户隐私。它既可以自托管，也可以通过公共实例使用。
 
-**Note:** SearXNG returns a fixed number of results per page (~20 by default) and does not support limiting results via the API. The `max_results` parameter is not directly supported by SearXNG.
+**注意：** SearXNG 每页返回固定数量的结果（默认约 20 条），不支持通过 API 限制结果数。SearXNG 不直接支持 `max_results` 参数。
 
 ## LiteLLM Python SDK
 
@@ -26,9 +26,9 @@ response = search(
 )
 ```
 
-## LiteLLM AI Gateway
+## LiteLLM AI 网关
 
-### 1. Setup config.yaml
+### 1. 配置 config.yaml
 
 ```yaml showLineNumbers title="config.yaml"
 model_list:
@@ -44,7 +44,7 @@ search_tools:
       api_base: https://serxng-deployment-production.up.railway.app
 ```
 
-### 2. Start the proxy
+### 2. 启动代理
 
 ```bash
 litellm --config /path/to/config.yaml
@@ -52,7 +52,7 @@ litellm --config /path/to/config.yaml
 # RUNNING on http://0.0.0.0:4000
 ```
 
-### 3. Test the search endpoint
+### 3. 测试搜索端点
 
 ```bash showLineNumbers title="Test Request"
 curl http://0.0.0.0:4000/v1/search/searxng-search \
@@ -64,7 +64,7 @@ curl http://0.0.0.0:4000/v1/search/searxng-search \
   }'
 ```
 
-## Provider-specific Parameters
+## 提供商特有参数
 
 ```python showLineNumbers title="SearXNG Search with Provider-specific Parameters"
 import os
@@ -86,65 +86,65 @@ response = search(
 )
 ```
 
-## Features
+## 功能特性
 
-SearXNG provides powerful metasearch capabilities:
+SearXNG 提供强大的元搜索能力：
 
-### Multiple Search Engines
-Aggregate results from multiple search engines simultaneously:
-- Google, DuckDuckGo, Bing, Brave
-- Wikipedia, Startpage
-- And many more
+### 多搜索引擎
+同时聚合来自多个搜索引擎的结果：
+- Google、DuckDuckGo、Bing、Brave
+- Wikipedia、Startpage
+- 以及更多
 
-### Categories
-Search within specific categories:
-- `general` - General web search
-- `science` - Scientific articles and papers
-- `images` - Image search
-- `news` - News articles
-- `videos` - Video content
-- `music` - Music and audio
-- `files` - File search
-- `it` - IT and technology
-- `map` - Maps and location
+### 类别
+在特定类别中搜索：
+- `general` - 一般网页搜索
+- `science` - 科学文章与论文
+- `images` - 图片搜索
+- `news` - 新闻文章
+- `videos` - 视频内容
+- `music` - 音乐与音频
+- `files` - 文件搜索
+- `it` - IT 与技术
+- `map` - 地图与位置
 
-### Time-Based Filtering
-Filter results by time range:
-- `day` - Past day
-- `month` - Past month
-- `year` - Past year
+### 按时间过滤
+按时间区间过滤结果：
+- `day` - 过去一天
+- `month` - 过去一个月
+- `year` - 过去一年
 
-### Privacy-Focused
-- No user tracking
-- No cookies required
-- No profiling
-- No ads
+### 注重隐私
+- 不追踪用户
+- 不需要 Cookie
+- 不做画像
+- 没有广告
 
-### Language Support
-Support for 60+ languages with the `language` parameter.
+### 语言支持
+通过 `language` 参数支持 60 多种语言。
 
-## Self-Hosting
+## 自托管
 
-SearXNG can be self-hosted for complete control.
+SearXNG 可以自托管，以获得完全的控制权。
 
-### Quick Deploy
+### 快速部署
 
-Use our pre-configured deployment repository for easy setup:
+使用我们预先配置好的部署仓库即可轻松上手：
 
-**[Fork and Deploy: github.com/BerriAI/serxng-deployment](https://github.com/BerriAI/serxng-deployment)**
+**[Fork 并部署：github.com/BerriAI/serxng-deployment](https://github.com/BerriAI/serxng-deployment)**
 
-This repository includes:
-- Docker and Docker Compose setup
-- JSON API format pre-configured
-- Ready to deploy
+该仓库包含：
+- Docker 与 Docker Compose 配置
+- 已预配置的 JSON API 格式
+- 开箱即用
 
-### Manual Installation
+### 手动安装
 
-See the [official SearXNG installation instructions](https://docs.searxng.org/admin/installation.html) for detailed setup.
+详细的配置步骤见 [SearXNG 官方安装说明](https://docs.searxng.org/admin/installation.html)。
 
-**Important:** When you install SearXNG, the only active output format by default is the HTML format. You need to activate the JSON format to use the API.
+**重要：** 安装 SearXNG 时，默认唯一启用的输出格式是 HTML。你必须启用 JSON 格式才能使用 API。
 
-Add the following to your `settings.yml` file:
+把下面内容加入你的 `settings.yml` 文件：
 
 ```yaml
 search:
@@ -153,7 +153,7 @@ search:
     - json
 ```
 
-Then restart SearXNG:
+然后重启 SearXNG：
 
 ```bash
 # Using Docker
@@ -166,11 +166,11 @@ docker run -d -p 8080:8080 \
 export SEARXNG_API_BASE=http://localhost:8080
 ```
 
-## Configuration
+## 配置
 
-### Setting API Base URL (Required)
+### 设置 API Base URL（必填）
 
-You **must** specify a SearXNG instance URL either via environment variable or in the search call:
+你**必须**通过环境变量或在搜索调用中指定一个 SearXNG 实例 URL：
 
 ```python
 # Option 1: Environment variable (Recommended)
@@ -190,11 +190,11 @@ response = search(
 )
 ```
 
-**Note:** There is no default instance URL. You must choose either a [public instance](https://searx.space/) or self-host your own.
+**注意：** 没有默认实例 URL。你必须选择一个[公共实例](https://searx.space/)，或者自托管你自己的实例。
 
-### Optional Authentication
+### 可选认证
 
-Some SearXNG instances may require authentication:
+某些 SearXNG 实例可能要求认证：
 
 ```python
 import os
@@ -208,16 +208,16 @@ response = search(
 )
 ```
 
-## Cost
+## 成本
 
-SearXNG is completely free:
-- **Open source** - No licensing costs
-- **Self-hosted** - Only infrastructure costs
-- **Public instances** - Usually free, check instance policies
+SearXNG 完全免费：
+- **开源** - 无许可费用
+- **自托管** - 只有基础设施成本
+- **公共实例** - 通常免费，请查看各实例的策略
 
-## Advanced Usage
+## 高级用法
 
-### Custom Engine Selection
+### 自定义引擎选择
 
 ```python
 response = search(
@@ -228,7 +228,7 @@ response = search(
 )
 ```
 
-### Multi-Category Search
+### 多类别搜索
 
 ```python
 response = search(
@@ -239,7 +239,7 @@ response = search(
 )
 ```
 
-### Pagination
+### 分页
 
 ```python
 # Get page 1
@@ -257,9 +257,9 @@ page2 = search(
 )
 ```
 
-## Response Format
+## 响应格式
 
-SearXNG returns results in the standard LiteLLM search format:
+SearXNG 返回的结果采用标准的 LiteLLM 搜索格式：
 
 ```json
 {
@@ -276,11 +276,11 @@ SearXNG returns results in the standard LiteLLM search format:
 }
 ```
 
-## Troubleshooting
+## 故障排查
 
-### Test Your Instance First
+### 先直接测试你的实例
 
-If LiteLLM with searxng search provider is not working, test your SearXNG instance directly with curl:
+如果使用 searxng 搜索提供商的 LiteLLM 不工作，先用 curl 直接测试你的 SearXNG 实例：
 
 ```bash
 # Test if JSON API is working
@@ -290,29 +290,28 @@ curl -s "https://your-searxng-instance.com/search?q=test&format=json" | head -50
 curl -s "https://serxng-deployment-production.up.railway.app/search?q=test&format=json" | head -50
 ```
 
-**Expected response**: JSON with search results  
-**If you get HTML**: JSON format is not enabled in the instance's `settings.yml`
+**预期响应**：包含搜索结果的 JSON  
+**如果返回 HTML**：说明该实例的 `settings.yml` 没有启用 JSON 格式
 
-### No Results
+### 没有结果
 
-If you get no results:
+如果你拿不到任何结果：
 
-1. **Try different engines**: Specify `engines` parameter
-2. **Broaden categories**: Use multiple categories
-3. **Adjust language**: Set appropriate `language` parameter
+1. **换用其他引擎**：指定 `engines` 参数
+2. **放宽类别**：使用多个类别
+3. **调整语言**：设置合适的 `language` 参数
 
-### JSON Format Not Enabled
+### JSON 格式未启用
 
-If you get HTML instead of JSON:
+如果你拿到的是 HTML 而不是 JSON：
 
-1. **Test with curl**: Use the curl command above to verify JSON output
-2. **Self-host your own instance**: Use [our deployment repo](https://github.com/BerriAI/serxng-deployment) with JSON pre-configured
-3. **Check instance configuration**: Not all public instances have JSON enabled
-4. **Enable JSON manually**: Add to `settings.yml`:
+1. **用 curl 测试**：用上面的 curl 命令验证 JSON 输出
+2. **自托管你自己的实例**：使用[我们的部署仓库](https://github.com/BerriAI/serxng-deployment)，JSON 已预先配置好
+3. **检查实例配置**：并非所有公共实例都启用了 JSON
+4. **手动启用 JSON**：在 `settings.yml` 中加入：
    ```yaml
    search:
      formats:
        - html
        - json
    ```
-

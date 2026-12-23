@@ -1,12 +1,12 @@
-# CodeLlama - Code Infilling 
+# CodeLlama - 代码填充（Code Infilling）
 
-This tutorial shows how you can call CodeLlama (hosted on Huggingface PRO Inference Endpoints), to fill code. 
+本教程演示如何调用 CodeLlama（托管在 Huggingface PRO 推理端点上）来填充代码。
 
-This is a specialized task particular to code models. The model is trained to generate the code (including comments) that best matches an existing prefix and suffix. 
+这是一项代码模型特有的专门任务。模型经过训练，可以生成与已有前缀和后缀最匹配的代码（包括注释）。
 
-This task is available in the base and instruction variants of the **7B** and **13B** CodeLlama models. It is not available for any of the 34B models or the Python versions.
+**7B** 和 **13B** 的 CodeLlama 模型的 base 与 instruction 变体都支持该任务；34B 系列模型和 Python 版本不支持。
 
-## usage
+## 用法
 
 ```python 
 import os
@@ -26,7 +26,7 @@ model = "huggingface/codellama/CodeLlama-34b-Instruct-hf" # specify huggingface 
 response = completion(model=model, messages=messages, max_tokens=500)
 ```
 
-## output 
+## 输出
 ```python
 def remove_non_ascii(s: str) -> str:
     """ Remove non-ASCII characters from a string.

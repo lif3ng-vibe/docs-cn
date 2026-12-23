@@ -1,7 +1,7 @@
 # Railtracks
 
-`Railtracks` is an open-source agentic framework that helps developers build resilient agentic systems offering local and remote monitoring tools.
+`Railtracks` 是一个开源的智能体框架，帮助开发者构建有韧性的智能体系统，并提供本地与远程监控工具。
 
 - [Github](https://github.com/RailtownAI/railtracks)
-- [Docs](https://railtownai.github.io/railtracks/)
+- [文档](https://railtownai.github.io/railtracks/)
 - [Railtracks](https://railtracks.org/)

@@ -1,11 +1,12 @@
-# Set up environment
+# 配置环境
 
-Let's get the necessary keys to set up our demo environment.
+我们来获取必要的密钥，把演示环境搭建起来。
 
-Every LLM provider needs API keys (e.g. `OPENAI_API_KEY`). You can get API keys from OpenAI, Cohere and AI21 **without a waitlist**.
+每个 LLM 提供商都需要 API 密钥（例如 `OPENAI_API_KEY`）。你可以从 OpenAI、Cohere 和 AI21 **无需排队等待**地获取 API 密钥。
 
-Let's get them for our demo!
+为我们的演示把它们拿到手吧！
 
-**OpenAI**: https://platform.openai.com/account/api-keys  
-**Cohere**: https://dashboard.cohere.com/welcome/login?redirect_uri=%2Fapi-keys (no credit card required)  
-**AI21**: https://studio.ai21.com/account/api-key (no credit card required)
+**OpenAI**：https://platform.openai.com/account/api-keys  
+**Cohere**：https://dashboard.cohere.com/welcome/login?redirect_uri=%2Fapi-keys（无需信用卡）  
+**AI21**：https://studio.ai21.com/account/api-key（无需信用卡）
+

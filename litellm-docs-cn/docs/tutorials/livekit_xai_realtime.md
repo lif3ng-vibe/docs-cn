@@ -1,23 +1,23 @@
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# LiveKit xAI Realtime Voice Agent
+# LiveKit xAI 实时语音智能体
 
-Use LiveKit's xAI Grok Voice Agent plugin with LiteLLM Proxy to build low-latency voice AI agents.
+通过 LiteLLM 代理使用 LiveKit 的 xAI Grok Voice Agent 插件，构建低延迟语音 AI 智能体。
 
-The LiveKit Agents framework provides tools for building real-time voice and video AI applications. By routing through LiteLLM Proxy, you get unified access to multiple realtime voice providers, cost tracking, rate limiting, and more.
+LiveKit Agents 框架提供了一套构建实时语音与视频 AI 应用的工具。经由 LiteLLM 代理路由，你可以统一接入多家实时语音提供商，并获得成本追踪、速率限制等能力。
 
-## Quick Start
+## 快速上手
 
-### 1. Install Dependencies
+### 1. 安装依赖
 
 ```bash
 uv add livekit-agents[xai]
 ```
 
-### 2. Start LiteLLM Proxy
+### 2. 启动 LiteLLM 代理
 
-Create a config file with your xAI realtime model:
+创建一个包含你的 xAI 实时模型的配置文件：
 
 ```yaml title="config.yaml" showLineNumbers
 model_list:
@@ -35,15 +35,15 @@ general_settings:
   master_key: os.environ/LITELLM_MASTER_KEY  # Change this to a secure key
 ```
 
-Start the proxy:
+启动代理：
 
 ```bash
 litellm --config config.yaml --port 4000
 ```
 
-### 3. Configure LiveKit xAI Plugin
+### 3. 配置 LiveKit xAI 插件
 
-Point LiveKit's xAI plugin to your LiteLLM proxy:
+把 LiveKit 的 xAI 插件指向你的 LiteLLM 代理：
 
 ```python
 from livekit.plugins import xai
@@ -56,12 +56,12 @@ model = xai.realtime.RealtimeModel(
 )
 ```
 
-## Complete Example
+## 完整示例
 
-Here's a complete working example:
+下面是一个完整可运行的示例：
 
 <Tabs>
-<TabItem value="python" label="Python Client">
+<TabItem value="python" label="Python 客户端">
 
 ```python
 #!/usr/bin/env python3
@@ -155,19 +155,19 @@ if __name__ == "__main__":
 </TabItem>
 </Tabs>
 
-## Running the Example
+## 运行示例
 
-1. **Start LiteLLM Proxy** (if not already running):
+1. **启动 LiteLLM 代理**（如果尚未启动）：
    ```bash
    litellm --config config.yaml --port 4000
    ```
 
-2. **Run the example**:
+2. **运行示例**：
    ```bash
    python your_script.py
    ```
 
-## Expected Output
+## 预期输出
 
 ```
 ✅ Connected: session.created
@@ -178,13 +178,14 @@ Because they make up everything!
 ```
 
 
-## Complete Working Example
+## 完整可运行示例
 
 **[LiveKit Agent SDK Cookbook](https://github.com/BerriAI/litellm/tree/main/cookbook/livekit_agent_sdk)**
 
 
-## Learn More
+## 了解更多
 
-- [xAI Realtime API](/docs/providers/xai_realtime)
-- [LiveKit xAI Plugin](https://docs.livekit.io/agents/models/realtime/plugins/xai/)
-- [LiteLLM Realtime API](/docs/realtime)
+- [xAI 实时 API](/docs/providers/xai_realtime)
+- [LiveKit xAI 插件](https://docs.livekit.io/agents/models/realtime/plugins/xai/)
+- [LiteLLM 实时 API](/docs/realtime)
+

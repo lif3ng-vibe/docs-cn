@@ -1,4 +1,4 @@
-# Llama Together AI Tutorial
+# Llama Together AI 教程
 https://together.ai/
 
 
@@ -16,7 +16,7 @@ user_message = "Hello, whats the weather in San Francisco??"
 messages = [{ "content": user_message,"role": "user"}]
 ```
 
-## Calling Llama on TogetherAI
+## 在 TogetherAI 上调用 Llama
 https://api.together.xyz/playground/chat?model=meta-llama%2FLlama-3.3-70B-Instruct-Turbo
 
 ```python
@@ -31,11 +31,11 @@ ModelResponse(id='p37X6YS-4YNCb4-a42452fa9a16e22a', created=1790615034, model='m
 ```
 
 
-LiteLLM sends your OpenAI-format `messages` array unchanged to Together AI's `/v1/chat/completions` endpoint, and Together AI applies the model's chat template server-side. LiteLLM does not rewrite the messages into a `[INST] ... [/INST]` prompt, and templates registered with `litellm.register_prompt_template` are not applied to `together_ai/` chat models
+LiteLLM 会把你的 OpenAI 格式 `messages` 数组原样发送到 Together AI 的 `/v1/chat/completions` 端点，由 Together AI 在服务端应用模型的对话模板。LiteLLM 不会把 messages 改写成 `[INST] ... [/INST]` 提示词，通过 `litellm.register_prompt_template` 注册的模板也不会作用于 `together_ai/` 的对话模型
 
-[Implementation Code](https://github.com/BerriAI/litellm/blob/main/litellm/llms/together_ai/chat/transformation.py)
+[实现代码](https://github.com/BerriAI/litellm/blob/main/litellm/llms/together_ai/chat/transformation.py)
 
-## With Streaming
+## 流式调用
 
 
 ```python
@@ -44,3 +44,4 @@ print(response)
 for chunk in response:
   print(chunk['choices'][0]['delta']) # same as openai format
 ```
+

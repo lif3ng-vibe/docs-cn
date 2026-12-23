@@ -1,21 +1,21 @@
 # Amazon Comprehend Medical
 
-Pass-through endpoints for [Amazon Comprehend Medical](https://docs.aws.amazon.com/comprehend-medical/latest/dev/comprehendmedical-welcome.html) - detect entities, PHI, and medical ontology links in clinical text, in native AWS format (no translation).
+面向 [Amazon Comprehend Medical](https://docs.aws.amazon.com/comprehend-medical/latest/dev/comprehendmedical-welcome.html) 的透传端点——以原生 AWS 格式在临床文本中检测实体、PHI 与医学本体关联（不做任何转换）。
 
-| Feature | Supported | Notes |
+| 功能 | 支持情况 | 说明 |
 |-------|-------|-------|
-| Cost Tracking | ✅ | For the sync text operations listed below |
-| Logging | ✅ | works across all integrations |
-| End-user Tracking | ❌ | [Tell us if you need this](https://github.com/BerriAI/litellm/issues/new) |
-| Streaming | ❌ | Not offered by the Comprehend Medical API |
+| 成本追踪 | ✅ | 针对下列同步文本操作 |
+| 日志 | ✅ | 适用于所有集成 |
+| 终端用户追踪 | ❌ | [如需此能力请告诉我们](https://github.com/BerriAI/litellm/issues/new) |
+| 流式 | ❌ | Comprehend Medical API 不提供 |
 
-Just replace `https://comprehendmedical.{aws_region_name}.amazonaws.com` with `LITELLM_PROXY_BASE_URL/comprehendmedical` 🚀
+只需把 `https://comprehendmedical.{aws_region_name}.amazonaws.com` 替换为 `LITELLM_PROXY_BASE_URL/comprehendmedical` 🚀
 
-LiteLLM signs the forwarded request with SigV4 using the proxy's AWS credentials, so clients only need a LiteLLM virtual key.
+LiteLLM 会用代理的 AWS 凭证对转发的请求做 SigV4 签名，因此客户端只需要一把 LiteLLM 虚拟密钥。
 
-## Quick Start
+## 快速上手
 
-1. Set AWS credentials and region in the proxy environment
+1. 在代理环境中设置 AWS 凭证与区域
 
 ```bash showLineNumbers
 export AWS_ACCESS_KEY_ID=""
@@ -23,7 +23,7 @@ export AWS_SECRET_ACCESS_KEY=""
 export AWS_REGION_NAME="us-east-1"
 ```
 
-2. Start the proxy
+2. 启动代理
 
 ```bash showLineNumbers
 litellm
@@ -31,7 +31,7 @@ litellm
 # RUNNING on http://0.0.0.0:4000
 ```
 
-3. Call a Comprehend Medical operation through the proxy
+3. 通过代理调用一个 Comprehend Medical 操作
 
 ```bash showLineNumbers
 curl -X POST 'http://0.0.0.0:4000/comprehendmedical/DetectEntitiesV2' \
@@ -40,11 +40,11 @@ curl -X POST 'http://0.0.0.0:4000/comprehendmedical/DetectEntitiesV2' \
 -d '{"Text": "Patient is taking 40mg of atorvastatin daily for hyperlipidemia."}'
 ```
 
-The operation name in the URL is one of the supported sync text operations: `DetectEntitiesV2`, `DetectPHI`, `InferICD10CM`, `InferRxNorm`, or `InferSNOMEDCT`. Other operations (e.g. the async batch job APIs) return a 400 listing the supported set. [See all Comprehend Medical operations](https://docs.aws.amazon.com/comprehend-medical/latest/api/API_Operations.html)
+URL 中的操作名必须是受支持的同步文本操作之一：`DetectEntitiesV2`、`DetectPHI`、`InferICD10CM`、`InferRxNorm` 或 `InferSNOMEDCT`。其他操作（例如异步批处理任务 API）会返回 400 并列出受支持的操作集合。[查看所有 Comprehend Medical 操作](https://docs.aws.amazon.com/comprehend-medical/latest/api/API_Operations.html)
 
-## Usage with the AWS SDK (boto3)
+## 配合 AWS SDK（boto3）使用
 
-Point the SDK's `endpoint_url` at `LITELLM_PROXY_BASE_URL/comprehendmedical`. The proxy reads the operation from the SDK's `X-Amz-Target` header, per the AWS JSON 1.1 protocol.
+把 SDK 的 `endpoint_url` 指向 `LITELLM_PROXY_BASE_URL/comprehendmedical`。代理会按照 AWS JSON 1.1 协议，从 SDK 的 `X-Amz-Target` 请求头读取操作名。
 
 ```python showLineNumbers
 import boto3
@@ -65,13 +65,13 @@ response = client.detect_phi(Text="John Smith was admitted on 2026-08-01.")
 print(response["Entities"])
 ```
 
-The SDK still signs the request locally with the placeholder credentials, but LiteLLM discards that signature, authenticates the call with the LiteLLM virtual key from the `x-litellm-api-key` header, and re-signs the request with the proxy's AWS credentials.
+SDK 仍会用占位凭证在本地给请求签名，但 LiteLLM 会丢弃该签名，改用 `x-litellm-api-key` 请求头中的 LiteLLM 虚拟密钥完成认证，再用代理的 AWS 凭证重新签名。
 
-## Cost Tracking
+## 成本追踪
 
-Spend is computed from the request's `Text` length: Comprehend Medical bills per started 100-character unit with a 1-unit minimum. LiteLLM applies the first-tier on-demand price per unit for each operation:
+花费按请求的 `Text` 长度计算：Comprehend Medical 按每 100 个字符起算收费，最少计 1 个单位。LiteLLM 对每个操作按第一档按需单价乘以单位数计费：
 
-| Operation | Price per unit |
+| 操作 | 每单位价格 |
 |-------|-------|
 | `DetectEntitiesV2` | $0.01 |
 | `DetectPHI` | $0.0014 |
@@ -79,4 +79,4 @@ Spend is computed from the request's `Text` length: Comprehend Medical bills per
 | `InferRxNorm` | $0.00025 |
 | `InferSNOMEDCT` | $0.0075 |
 
-Requests are logged with model `comprehendmedical/{Operation}` and provider `comprehendmedical`, and spend shows up in the usual places (SpendLogs, key/team budgets, logging integrations). Operations outside this table are rejected with a 400, so no Comprehend Medical call can slip past spend tracking.
+请求会以模型 `comprehendmedical/{Operation}`、提供商 `comprehendmedical` 记录日志，花费也会出现在常规位置（SpendLogs、密钥/团队预算、日志集成）。不在上表中的操作会被 400 拒绝，因此任何 Comprehend Medical 调用都无法绕过花费追踪。

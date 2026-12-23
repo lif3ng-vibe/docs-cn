@@ -1,6 +1,6 @@
-# Linkup Search
+# Linkup 搜索
 
-**Get API Key:** [https://linkup.so](https://linkup.so)
+**获取 API 密钥：** [https://linkup.so](https://linkup.so)
 
 ## LiteLLM Python SDK
 
@@ -17,9 +17,9 @@ response = search(
 )
 ```
 
-## LiteLLM AI Gateway
+## LiteLLM AI 网关
 
-### 1. Setup config.yaml
+### 1. 配置 config.yaml
 
 ```yaml showLineNumbers title="config.yaml"
 model_list:
@@ -35,7 +35,7 @@ search_tools:
       api_key: os.environ/LINKUP_API_KEY
 ```
 
-### 2. Start the proxy
+### 2. 启动代理
 
 ```bash
 litellm --config /path/to/config.yaml
@@ -43,7 +43,7 @@ litellm --config /path/to/config.yaml
 # RUNNING on http://0.0.0.0:4000
 ```
 
-### 3. Test the search endpoint
+### 3. 测试搜索端点
 
 ```bash showLineNumbers title="Test Request"
 curl http://0.0.0.0:4000/v1/search/linkup-search \
@@ -55,7 +55,7 @@ curl http://0.0.0.0:4000/v1/search/linkup-search \
   }'
 ```
 
-## Provider-specific Parameters
+## 提供商特有参数
 
 ```python showLineNumbers title="Linkup Search with Provider-specific Parameters"
 import os
@@ -80,23 +80,23 @@ response = search(
 )
 ```
 
-## Features
+## 功能特性
 
-Linkup provides powerful web search with context retrieval capabilities:
+Linkup 提供具备上下文检索能力的强大网页搜索：
 
-### Search Depth
-Control the precision and speed of your search:
-- `standard` - Returns results faster
-- `deep` - Takes longer but returns more thorough results
+### 搜索深度
+控制搜索的精准度与速度：
+- `standard` - 结果返回更快
+- `deep` - 耗时更长，但结果更全面
 
-### Output Types
-Choose how results are formatted:
-- `searchResults` - Returns a list of search results with URLs and content
-- `sourcedAnswer` - Returns an AI-generated answer with sources
-- `structured` - Returns results in a custom JSON schema format
+### 输出类型
+选择结果的呈现方式：
+- `searchResults` - 返回带 URL 和内容的搜索结果列表
+- `sourcedAnswer` - 返回附带来源的 AI 生成答案
+- `structured` - 按自定义 JSON schema 格式返回结果
 
-### Date Filtering
-Filter results by date range:
+### 日期过滤
+按日期区间过滤结果：
 ```python
 response = search(
     query="AI developments",
@@ -106,8 +106,8 @@ response = search(
 )
 ```
 
-### Domain Filtering
-Include or exclude specific domains:
+### 域名过滤
+包含或排除特定域名：
 ```python
 response = search(
     query="research papers",
@@ -117,8 +117,8 @@ response = search(
 )
 ```
 
-### Structured Output
-Get results in a custom JSON schema format:
+### 结构化输出
+以自定义 JSON schema 格式获取结果：
 ```python
 response = search(
     query="Microsoft 2024 revenue",
@@ -128,9 +128,9 @@ response = search(
 )
 ```
 
-## Response Format
+## 响应格式
 
-Linkup returns results in the following format:
+Linkup 返回的结果格式如下：
 
 ```json
 {
@@ -145,8 +145,7 @@ Linkup returns results in the following format:
 }
 ```
 
-LiteLLM transforms this to the standard `SearchResponse` format:
+LiteLLM 会把它转换为标准的 `SearchResponse` 格式：
 - `results[].name` → `SearchResult.title`
 - `results[].url` → `SearchResult.url`
 - `results[].content` → `SearchResult.snippet`
-

@@ -4,9 +4,9 @@ import TabItem from '@theme/TabItem';
 
 # Braintrust
 
-[Braintrust](https://www.braintrust.dev/) manages evaluations, logging, prompt playground, to data management for AI products.
+[Braintrust](https://www.braintrust.dev/) 为 AI 产品提供评估、日志、提示词练习场到数据管理的一站式服务。
 
-## Quick Start
+## 快速开始
 
 ```python
 # uv add braintrust
@@ -30,16 +30,16 @@ response = litellm.completion(
 )
 ```
 
-## OpenAI Proxy Usage
+## OpenAI 代理用法
 
-1. Add keys to env
+1. 把密钥加入环境变量
 
 ```env
 BRAINTRUST_API_KEY=""
 BRAINTRUST_API_BASE="https://api.braintrustdata.com/v1"
 ```
 
-2. Add braintrust to callbacks
+2. 把 braintrust 加入回调
 
 ```yaml
 model_list:
@@ -52,7 +52,7 @@ litellm_settings:
   callbacks: ["braintrust"]
 ```
 
-3. Test it!
+3. 测试一下！
 
 ```bash
 curl -X POST 'http://0.0.0.0:4000/chat/completions' \
@@ -67,18 +67,18 @@ curl -X POST 'http://0.0.0.0:4000/chat/completions' \
 }'
 ```
 
-## Advanced - pass Project ID or name
+## 进阶 —— 传入 Project ID 或名称
 
-It is recommended that you include the `project_id` or `project_name` to ensure your traces are being written out to the correct Braintrust project.
+建议带上 `project_id` 或 `project_name`，确保追踪数据写入正确的 Braintrust 项目。
 
-### Custom Span Names
+### 自定义 Span 名称
 
-You can customize the span name in Braintrust logging by passing `span_name` in the metadata. By default, the span name is set to "Chat Completion".
+通过在 metadata 中传入 `span_name`，可以自定义 Braintrust 日志中的 span 名称。默认的 span 名称为"Chat Completion"。
 
-### Custom Span Attributes
+### 自定义 Span 属性
 
-You can customize the span id, root span name and span parents in Braintrust logging by passing `span_id`, `root_span_id` and `span_parents` in the metadata. 
-`span_parents` should be a string containing a list of span ids, joined by ,
+通过在 metadata 中传入 `span_id`、`root_span_id` 与 `span_parents`，可以自定义 Braintrust 日志中的 span id、根 span 名称与 span 父级。
+`span_parents` 应为一个字符串，内容是由 , 连接的 span id 列表。
 
 
 <Tabs>
@@ -101,7 +101,7 @@ response = litellm.completion(
 )
 ```
 
-Note: Other `metadata` can be included here as well when using the SDK.
+注意：使用 SDK 时也可以在这里传入其他 `metadata`。
 
 ```python
 response = litellm.completion(
@@ -169,21 +169,21 @@ response = client.chat.completions.create(
 print(response)
 ```
 
-For more examples, [**Click Here**](../proxy/user_keys.md#chatcompletions)
+更多示例，[**点此查看**](../proxy/user_keys.md#chatcompletions)
 
 </TabItem>
 </Tabs>
 
-You can use `BRAINTRUST_API_BASE` to point to your self-hosted Braintrust data plane. Read more about this [here](https://www.braintrust.dev/docs/guides/self-hosting).
+你可以用 `BRAINTRUST_API_BASE` 指向你自托管的 Braintrust 数据平面。详见[这里](https://www.braintrust.dev/docs/guides/self-hosting)。
 
-## Full API Spec
+## 完整 API 规格
 
-Here's everything you can pass in metadata for a braintrust request
+以下是 braintrust 请求可在 metadata 中传入的全部字段
 
-`braintrust_*` - If you are adding metadata from _proxy request headers_, any metadata field starting with `braintrust_` will be passed as metadata to the logging request. If you are using the SDK, just pass your metadata like normal (e.g., `metadata={"project_name": "my-test-project", "item1": "an item", "item2": "another item"}`)
+`braintrust_*` - 如果你是从_代理请求头_添加 metadata，任何以 `braintrust_` 开头的 metadata 字段都会作为 metadata 传给日志请求。如果使用 SDK，直接按普通方式传 metadata 即可（如 `metadata={"project_name": "my-test-project", "item1": "an item", "item2": "another item"}`）
 
-`project_id` - Set the project id for a braintrust call. Default is `litellm`.
+`project_id` - 设置本次 braintrust 调用的项目 id。默认为 `litellm`。
 
-`project_name` - Set the project name for a braintrust call. Will try to find a project with that name, or create one if it doesn't exist. If both `project_id` and `project_name` are passed, `project_id` will be used.
+`project_name` - 设置本次 braintrust 调用的项目名称。会尝试查找同名项目，找不到则新建一个。如果同时传了 `project_id` 与 `project_name`，则以 `project_id` 为准。
 
-`span_name` - Set a custom span name for the operation. Default is `"Chat Completion"`. Use this to provide more descriptive names for different types of operations in your application (e.g., "User Query", "Document Summary", "Code Generation").
+`span_name` - 为该操作设置自定义 span 名称。默认为 `"Chat Completion"`。可用它为应用中不同类型的操作提供更具描述性的名称（如 "User Query"、"Document Summary"、"Code Generation"）。

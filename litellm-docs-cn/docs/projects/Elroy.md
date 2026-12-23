@@ -1,8 +1,8 @@
 # 🐕 Elroy
 
-Elroy is a scriptable AI assistant that remembers and sets goals.
+Elroy 是一个可编程的 AI 助手，能够记忆信息并设定目标。
 
-Interact through the command line, share memories via MCP, or build your own tools using Python.
+你可以通过命令行与它交互，通过 MCP 共享记忆，或者用 Python 构建自己的工具。
 
 
 [![Static Badge][github-shield]][github-url]

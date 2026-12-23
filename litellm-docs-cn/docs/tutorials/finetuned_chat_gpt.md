@@ -1,10 +1,10 @@
-# Using Fine-Tuned gpt-3.5-turbo
-LiteLLM allows you to call `completion` with your fine-tuned gpt-3.5-turbo models
-If you're trying to create your custom fine-tuned gpt-3.5-turbo model following along on this tutorial: https://platform.openai.com/docs/guides/fine-tuning/preparing-your-dataset
+# 使用微调后的 gpt-3.5-turbo
+LiteLLM 允许你用 `completion` 调用你微调过的 gpt-3.5-turbo 模型。
+如果你想创建自己的微调版 gpt-3.5-turbo 模型，可以跟随这篇教程操作：https://platform.openai.com/docs/guides/fine-tuning/preparing-your-dataset
 
-Once you've created your fine-tuned model, you can call it with `litellm.completion()` 
+微调模型创建完成后，就可以用 `litellm.completion()` 调用它
 
-## Usage
+## 用法
 ```python
 import os
 from litellm import completion
@@ -23,13 +23,13 @@ response = completion(
 print(response.choices[0].message)
 ```
 
-## Usage - Setting OpenAI Organization ID
-LiteLLM allows you to specify your OpenAI Organization when calling OpenAI LLMs. More details here: 
-[setting Organization ID](https://docs.litellm.ai/docs/providers/openai#setting-organization-id-for-completion-calls)
-This can be set in one of the following ways:
-- Environment Variable `OPENAI_ORGANIZATION`
-- Params to `litellm.completion(model=model, organization="your-organization-id")`
-- Set as `litellm.organization="your-organization-id"`
+## 用法 - 设置 OpenAI 组织 ID
+LiteLLM 允许你在调用 OpenAI LLM 时指定 OpenAI 组织。更多细节见：
+[设置组织 ID](https://docs.litellm.ai/docs/providers/openai#setting-organization-id-for-completion-calls)
+可以通过以下任一方式设置：
+- 环境变量 `OPENAI_ORGANIZATION`
+- 传参给 `litellm.completion(model=model, organization="your-organization-id")`
+- 设置 `litellm.organization="your-organization-id"`
 ```python
 import os
 from litellm import completion

@@ -1,27 +1,27 @@
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Deepgram Realtime (`/listen`) WebSocket Passthrough
+# Deepgram 实时（`/listen`）WebSocket 透传
 
-Stream live audio to Deepgram's realtime speech-to-text API (`wss://api.deepgram.com/v1/listen`) through the LiteLLM proxy. The proxy authenticates the caller with a LiteLLM virtual key, injects the Deepgram credential server-side, relays audio and transcript frames unchanged in both directions, and logs the session's audio duration as spend when the socket closes
+通过 LiteLLM 代理把实时音频流式发送到 Deepgram 的实时语音转文字 API（`wss://api.deepgram.com/v1/listen`）。代理用一把 LiteLLM 虚拟密钥认证调用方，在服务端注入 Deepgram 凭证，双向原样转发音频与转写帧，并在套接字关闭时把该会话的音频时长记录为花费
 
-| Feature | Supported | Notes |
+| 功能 | 支持情况 | 说明 |
 |-------|-------|-------|
-| Cost Tracking | ✅ | Billed at socket close from the `Metadata.duration` frame, times the channel count, using the `deepgram/streaming/<model>` per-second price |
-| Logging | ✅ | Works across all integrations, one SpendLogs row per WebSocket session |
-| Streaming | ✅ | Interim and final `Results` frames are relayed as Deepgram sends them |
-| Guardrails | ❌ | Audio frames are opaque bytes; no request or response guardrails run on them |
+| 成本追踪 | ✅ | 在套接字关闭时按 `Metadata.duration` 帧计费，乘以声道数，使用 `deepgram/streaming/<model>` 的每秒单价 |
+| 日志 | ✅ | 适用于所有集成，每个 WebSocket 会话写一条 SpendLogs 记录 |
+| 流式 | ✅ | 中间与最终的 `Results` 帧按 Deepgram 发出的原样转发 |
+| 防护栏 | ❌ | 音频帧是不透明的字节；不会对它们运行任何请求或响应防护栏 |
 
-## Endpoints
+## 端点
 
-`ws://<proxy>/deepgram/v1/listen` and its alias `ws://<proxy>/deepgram/listen`. Both relay to `<DEEPGRAM_API_BASE>/listen` (default `wss://api.deepgram.com/v1/listen`)
+`ws://<proxy>/deepgram/v1/listen` 及其别名 `ws://<proxy>/deepgram/listen`。两者都会中继到 `<DEEPGRAM_API_BASE>/listen`（默认 `wss://api.deepgram.com/v1/listen`）
 
-## Configuration
+## 配置
 
-Set the Deepgram credential in one of two places. The proxy checks the configured pass-through deployments first and falls back to the `DEEPGRAM_API_KEY` environment variable
+Deepgram 凭证可以放在两处之一。代理会先检查已配置的透传部署，再回退到 `DEEPGRAM_API_KEY` 环境变量
 
 <Tabs>
-<TabItem value="env" label="Environment variable">
+<TabItem value="env" label="环境变量">
 
 ```bash
 export DEEPGRAM_API_KEY="your-deepgram-key"
@@ -30,9 +30,9 @@ litellm --config config.yaml --port 4000
 ```
 
 </TabItem>
-<TabItem value="config" label="config.yaml / Admin UI">
+<TabItem value="config" label="config.yaml / 管理界面">
 
-Add a Deepgram deployment with `use_in_pass_through: true`. The same flag is the "Use in pass through routes" toggle under Advanced Settings when you add a Deepgram model from the Admin UI, so the credential can be managed from the dashboard without any extra setup
+添加一个带 `use_in_pass_through: true` 的 Deepgram 部署。当你从管理界面添加 Deepgram 模型时，同一个开关就是 Advanced Settings 下的 "Use in pass through routes"，因此凭证可以直接在仪表板上管理，无需任何额外配置
 
 ```yaml
 model_list:
@@ -49,20 +49,20 @@ general_settings:
 </TabItem>
 </Tabs>
 
-`DEEPGRAM_API_BASE` (optional) overrides the upstream base URL, for example a self-hosted or regional Deepgram deployment. `https://` and `http://` bases are converted to `wss://` and `ws://`. The base URL is read only from the server; a client cannot pick the destination the proxy's Deepgram key is sent to
+`DEEPGRAM_API_BASE`（可选）用于覆盖上游 base URL，例如自托管或特定区域的 Deepgram 部署。`https://` 与 `http://` 的 base 会分别被转换成 `wss://` 与 `ws://`。base URL 只从服务端读取；客户端无法决定代理的 Deepgram 密钥被发往哪个目的地
 
-## Authentication
+## 认证
 
-The WebSocket handshake accepts the same LiteLLM key mechanisms as the other WebSocket routes: an `Authorization: Bearer <litellm-key>` header, an `api-key: <litellm-key>` header, or the `Sec-WebSocket-Protocol: openai-insecure-api-key.<litellm-key>` subprotocol for browsers that cannot set headers. The handshake is rejected when the key is invalid, and the socket is closed with code `1011` when no Deepgram credential is configured on the proxy
+WebSocket 握手接受与其他 WebSocket 路由相同的 LiteLLM 密钥机制：`Authorization: Bearer <litellm-key>` 请求头、`api-key: <litellm-key>` 请求头，或为无法设置请求头的浏览器准备的 `Sec-WebSocket-Protocol: openai-insecure-api-key.<litellm-key>` 子协议。密钥无效时握手会被拒绝；代理上没有配置 Deepgram 凭证时，套接字会以代码 `1011` 关闭
 
-## Query parameters
+## 查询参数
 
-Everything after `?` is forwarded to Deepgram verbatim (`encoding`, `sample_rate`, `channels`, `language`, `interim_results`, `smart_format`, `punctuate`, and so on, per the [Deepgram listen reference](https://developers.deepgram.com/reference/speech-to-text-api/listen-streaming)). If `model` is missing or empty the proxy appends `model=nova-3`
+`?` 之后的内容会原样转发给 Deepgram（`encoding`、`sample_rate`、`channels`、`language`、`interim_results`、`smart_format`、`punctuate` 等，见 [Deepgram listen 参考](https://developers.deepgram.com/reference/speech-to-text-api/listen-streaming)）。如果 `model` 缺失或为空，代理会追加 `model=nova-3`
 
-## Usage
+## 用法
 
 <Tabs>
-<TabItem value="python" label="Python (websockets)">
+<TabItem value="python" label="Python（websockets）">
 
 ```python
 import asyncio
@@ -115,7 +115,7 @@ websocat -b \
 ```
 
 </TabItem>
-<TabItem value="browser" label="Browser">
+<TabItem value="browser" label="浏览器">
 
 ```javascript
 const ws = new WebSocket(
@@ -129,20 +129,20 @@ ws.onmessage = (event) => console.log(JSON.parse(event.data));
 </TabItem>
 </Tabs>
 
-## What is and is not forwarded
+## 哪些会转发，哪些不会
 
-Client to Deepgram: binary frames (audio) are sent as binary, text frames (`KeepAlive`, `Finalize`, `CloseStream` control messages) as text, and the query string as-is. The caller's `Authorization`, `api-key`, and other request headers are not forwarded; the proxy sends only `Authorization: Token <DEEPGRAM_API_KEY>` upstream
+客户端到 Deepgram：二进制帧（音频）按二进制发送，文本帧（`KeepAlive`、`Finalize`、`CloseStream` 控制消息）按文本发送，查询字符串原样传递。调用方的 `Authorization`、`api-key` 及其他请求头不会被转发；代理向上游只发送 `Authorization: Token <DEEPGRAM_API_KEY>`
 
-Deepgram to client: every frame is relayed byte for byte in the order received, including interim `Results`, final `Results`, `UtteranceEnd`, `SpeechStarted`, and the closing `Metadata` frame. The proxy does not reshape, merge, or filter transcripts. When Deepgram closes the connection with a non-normal code (for example `1008` for an invalid request), that code and reason are propagated to the client
+Deepgram 到客户端：每一帧都按接收顺序逐字节转发，包括中间 `Results`、最终 `Results`、`UtteranceEnd`、`SpeechStarted` 以及收尾的 `Metadata` 帧。代理不会重塑、合并或过滤转写内容。当 Deepgram 以非正常代码关闭连接时（例如无效请求的 `1008`），该代码与原因会传递给客户端
 
-## Cost tracking
+## 成本追踪
 
-When the socket closes, the proxy reads the last `Metadata` frame's `duration` (seconds of audio Deepgram processed) and multiplies it by the `input_cost_per_second` of the `deepgram/streaming/<model>` entry (`deepgram/streaming/<model>-multilingual` when `language=multi`) in [`model_prices_and_context_window.json`](https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json). The pre-recorded `deepgram/<model>` entry is never used as a substitute. If Deepgram never sends `Metadata` (for example the client dropped the connection), the proxy falls back to the furthest `start + duration` seen across `Results` frames. Deepgram bills every channel it processes, so a stereo session with `multichannel=true&channels=2` costs twice its wall-clock duration. The proxy multiplies the duration by the channel count from `Metadata.channels`, falling back to the widest `channel_index` seen in `Results` frames and then to the `channels` query parameter, and defaulting to one. The spend is written to SpendLogs with `call_type: pass_through_endpoint`, attributed to the calling key, team, and user like any other route
+套接字关闭时，代理读取最后一个 `Metadata` 帧的 `duration`（Deepgram 处理的音频秒数），并乘以 [`model_prices_and_context_window.json`](https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json) 中 `deepgram/streaming/<model>` 条目的 `input_cost_per_second`（当 `language=multi` 时为 `deepgram/streaming/<model>-multilingual`）。绝不会用预录制的 `deepgram/<model>` 条目顶替。如果 Deepgram 从未发送 `Metadata`（例如客户端断开了连接），代理会回退到 `Results` 帧中出现过的最远的 `start + duration`。Deepgram 对它处理的每个声道都计费，因此带 `multichannel=true&channels=2` 的立体声会话成本是其真实时长的两倍。代理会把时长乘以 `Metadata.channels` 中的声道数，回退到 `Results` 帧中见过的最大 `channel_index`，再回退到 `channels` 查询参数，最后默认为 1。这笔花费会以 `call_type: pass_through_endpoint` 写入 SpendLogs，并像其他路由一样归到调用密钥、团队与用户名下
 
 ```bash
 curl -s "http://localhost:4000/spend/logs?api_key=$LITELLM_API_KEY" -H "Authorization: Bearer $LITELLM_MASTER_KEY"
 ```
 
-## Known limitations
+## 已知限制
 
-Cost is billed once at socket close, so a session that is still open has no spend row yet and budgets are checked at connect time only. Audio frames are not inspected, so request and response guardrails do not apply to this route. Interim results are relayed verbatim; there is no server-side deduplication of interim versus final transcripts. Deepgram's `/listen` does not report token counts, so SpendLogs shows the audio duration as the usage measure and `prompt_tokens`/`completion_tokens` stay at zero. A model without an exact `deepgram/streaming/<model>` entry in the cost map is refused before anything is relayed: the socket is closed with code 1008 and reason `No streaming price for 'deepgram/streaming/<model>': add it to the model cost map to enable it`, so add that entry before using the model. Deepgram's `callback` and `callback_method` query parameters are refused with close code 1008 because callback delivery sends the transcript frames to your URL instead of down this socket, which would leave the session unmetered
+成本在套接字关闭时一次性结算，因此仍在进行中的会话还没有花费记录，预算也只在连接建立时检查。音频帧不会被检查，所以请求与响应防护栏对本路由不生效。中间结果是原样转发的；中间转写与最终转写之间没有任何服务端去重。Deepgram 的 `/listen` 不上报 Token 数，因此 SpendLogs 以音频时长作为用量指标，`prompt_tokens` 与 `completion_tokens` 保持为 0。成本表中没有精确 `deepgram/streaming/<model>` 条目的模型会在任何内容被转发之前被拒绝：套接字以代码 1008 与原因 `No streaming price for 'deepgram/streaming/<model>': add it to the model cost map to enable it` 关闭，所以请先在模型成本表中添加该条目再使用该模型。Deepgram 的 `callback` 与 `callback_method` 查询参数会被拒绝并以关闭代码 1008 结束会话，因为回调投递会把转写帧发到你的 URL，而不是沿着这个套接字下行，那会让会话脱离计量

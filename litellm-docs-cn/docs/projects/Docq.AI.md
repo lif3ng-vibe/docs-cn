@@ -1,10 +1,10 @@
-**A private and secure ChatGPT alternative that knows your business.**
+**一款私密且安全的 ChatGPT 替代品，懂你的业务。**
 
-Upload docs, ask questions --> get answers.
+上传文档，提问 --> 得到答案。
 
-Use GenAI with your confidential documents to increase efficiency and collaboration.
+将生成式 AI 用于你的机密文档，提升效率与协作。
 
-OSS core, everything can run in your environment. An extensible platform you can build your GenAI strategy on. Support a variety of popular LLMs including embedded for air gap use cases.
+核心能力开源，一切都可以运行在你自己的环境中。这是一个可扩展的平台，你的生成式 AI 战略可以构建在它之上。支持多种主流 LLM，包括可内网部署的离线场景。
 
 [![Static Badge][docs-shield]][docs-url]
 [![Static Badge][github-shield]][github-url]

@@ -1,27 +1,27 @@
-# TypeSafe AI (Jev)
+# TypeSafe AI（Jev）
 
-Pass-through endpoint for the [TypeSafe AI](https://docs.typesafe.ai/api) System One API. Jev returns typed decisions (a choice, a score, or a yes/no probability) instead of text, so it is called through its own evaluate endpoint rather than `/chat/completions`.
+面向 [TypeSafe AI](https://docs.typesafe.ai/api) System One API 的透传端点。Jev 返回的是带类型的判定结果（一个选项、一个分数，或一个是/否概率），而不是文本，因此要通过它自己的 evaluate 端点调用，而不是 `/chat/completions`。
 
-| Feature | Supported | Notes |
+| 功能 | 支持情况 | 说明 |
 |-------|-------|-------|
-| Cost Tracking | ✅ | Priced from the response `usage` and the model registry |
-| Logging | ✅ | works across all integrations |
-| End-user Tracking | ❌ | [Tell us if you need this](https://github.com/BerriAI/litellm/issues/new) |
-| Streaming | ❌ | Not offered by the TypeSafe API |
+| 成本追踪 | ✅ | 依据响应中的 `usage` 与模型注册表定价 |
+| 日志 | ✅ | 适用于所有集成 |
+| 终端用户追踪 | ❌ | [如需此能力请告诉我们](https://github.com/BerriAI/litellm/issues/new) |
+| 流式 | ❌ | TypeSafe API 不提供 |
 
-Just replace `https://api.typesafe.ai` with `LITELLM_PROXY_BASE_URL/typesafe` 🚀
+只需把 `https://api.typesafe.ai` 替换为 `LITELLM_PROXY_BASE_URL/typesafe` 🚀
 
-LiteLLM adds the TypeSafe API key from the proxy environment, so clients only need a LiteLLM virtual key.
+LiteLLM 会从代理环境中取出 TypeSafe API 密钥，因此客户端只需要一把 LiteLLM 虚拟密钥。
 
-To call Jev through your `model_list` with load balancing, fallbacks and per-deployment keys, or to send the same request to OpenAI, Perplexity, OpenRouter, Cloudflare or Strands Decider, use the unified [`/v1/systemone` endpoint](../decisions.md#v1systemone) instead. It takes the same System One body, and [`/v1/decisions`](../decisions.md#v1decisions) takes the OpenAI Decisions format
+如果你想通过 `model_list` 调用 Jev，并获得负载均衡、回退与按部署配置密钥的能力，或者想把同一请求发给 OpenAI、Perplexity、OpenRouter、Cloudflare 或 Strands Decider，请改用统一的 [`/v1/systemone` 端点](../decisions.md#v1systemone)。它接受同样的 System One 请求体，而 [`/v1/decisions`](../decisions.md#v1decisions) 则接受 OpenAI Decisions 格式
 
-To let JEV pick the model for a completion, configure the [JEV Auto Router](/docs/auto_router/setup#jev-分类器typesafe-ai) with `classifier_type: jev` and `jev_classifier_config`. It uses one System One Choice question for the configured tiers, then dispatches to the selected completion model. See [routing context, fallback and accounting](/docs/proxy/auto_routing#jev-分类器) and the [measured classifier comparison](https://docs.litellm.ai/blog//blog/jev-auto-router-benchmark)
+要让 JEV 为一次补全挑选模型，请配置 [JEV Auto Router](/docs/auto_router/setup#jev-分类器typesafe-ai)，设置 `classifier_type: jev` 与 `jev_classifier_config`。它会为所配置的各档位提出一个 System One Choice 问题，然后把请求分发到选中的补全模型。详见[路由上下文、回退与记账](/docs/proxy/auto_routing#jev-分类器)以及[实测的分类器对比](https://docs.litellm.ai/blog//blog/jev-auto-router-benchmark)
 
-The [OSS classifier guide](/docs/auto_router/decision_classifiers) documents the canonical `classifier_type: oss_classifier` and `opensource_classifier_config.provider: jev` names, which require a gateway build containing [backend #43626](https://github.com/BerriAI/litellm/pull/43626). Both configurations use the TypeSafe transport; the new backend continues to accept the existing Jev names.
+[OSS 分类器指南](/docs/auto_router/decision_classifiers)记录的是规范的 `classifier_type: oss_classifier` 与 `opensource_classifier_config.provider: jev` 名称，它们要求网关版本包含 [backend #43626](https://github.com/BerriAI/litellm/pull/43626)。两种配置都使用 TypeSafe 传输层；新后端仍然接受既有的 Jev 名称。
 
-## Quick Start
+## 快速上手
 
-1. Set the TypeSafe API key in the proxy environment
+1. 在代理环境中设置 TypeSafe API 密钥
 
 ```bash showLineNumbers
 export TYPESAFE_API_KEY=""
@@ -29,7 +29,7 @@ export TYPESAFE_API_KEY=""
 export TYPESAFE_API_BASE="https://api.typesafe.ai"
 ```
 
-2. Start the proxy
+2. 启动代理
 
 ```bash showLineNumbers
 litellm
@@ -37,7 +37,7 @@ litellm
 # RUNNING on http://0.0.0.0:4000
 ```
 
-3. Ask Jev a question through the proxy
+3. 通过代理向 Jev 提问
 
 ```bash showLineNumbers
 curl -X POST 'http://0.0.0.0:4000/typesafe/v1/systemone' \
@@ -60,7 +60,7 @@ curl -X POST 'http://0.0.0.0:4000/typesafe/v1/systemone' \
 }'
 ```
 
-The response is TypeSafe's own, unchanged:
+返回的响应就是 TypeSafe 的原始响应，未经改动：
 
 ```json
 {
@@ -77,24 +77,24 @@ The response is TypeSafe's own, unchanged:
 }
 ```
 
-Any path under `/typesafe/` is forwarded, so `GET /typesafe/v1/models` lists the available models. [See the TypeSafe API reference](https://docs.typesafe.ai/api)
+`/typesafe/` 下的任意路径都会被转发，因此 `GET /typesafe/v1/models` 可以列出可用模型。[TypeSafe API 参考见此](https://docs.typesafe.ai/api)
 
-## Try it in the Admin UI
+## 在管理界面中试用
 
-The Playground has a **System One** tab (Beta) for sending Jev requests without curl. Open `LITELLM_PROXY_BASE_URL/ui/?page=llm-playground&tab=system-one`, or go to **Playground** and pick **System One**. The proxy still needs `TYPESAFE_API_KEY`; without it the upstream error shows inline
+Playground 中有一个 **System One** 标签页（Beta），无需 curl 即可发送 Jev 请求。打开 `LITELLM_PROXY_BASE_URL/ui/?page=llm-playground&tab=system-one`，或进入 **Playground** 并选择 **System One**。代理仍然需要 `TYPESAFE_API_KEY`；没有它，上游错误会直接内联显示
 
-The left side holds a request preloaded with an issue triage example that asks one question of each type: `area` (choice), `has_repro_steps` (noul) and `severity` (score). The `model` is set in the request (for example `jev-latest`) rather than picked from the model list, and **Reset example** restores the example
+左侧预载了一个问题分诊（issue triage）示例请求，它对每种类型各提一个问题：`area`（choice）、`has_repro_steps`（noul）与 `severity`（score）。`model` 是在请求里设置的（例如 `jev-latest`），而不是从模型列表中挑选；**Reset example** 会把示例恢复原样
 
-The editor opens on a **Form** tab, so you can build a request without writing JSON. Type the text the model should read into **Input**, then edit each question card: its name, its type (**Choice**, **Yes / no** or **Score**), its **Instructions**, and its criteria. A choice takes options with descriptions, a yes / no question takes **Yes means** and **No means**, and a score takes levels numbered from 0. **Add question**, **Add option** and **Add level** add rows, and the trash buttons remove them
+编辑器默认打开 **Form** 标签页，让你无需手写 JSON 就能构建请求。把模型要读取的文本输入 **Input**，然后编辑每张问题卡片：名称、类型（**Choice**、**Yes / no** 或 **Score**）、**Instructions** 以及它的 criteria。choice 类型可以配置带描述的选项；是/否问题配置 **Yes means** 与 **No means**；score 类型配置从 0 开始编号的档位。**Add question**、**Add option** 与 **Add level** 用来新增行，垃圾桶按钮用来删除
 
-The **JSON** tab edits the same request as raw JSON, so a change in either tab shows up in the other, and fields the form has no input for, such as `metadata`, are kept. A request the form cannot show, such as JSON with a syntax error, gets an **Edit in JSON** button instead. **Format JSON** on that tab reindents the request. Releases without the **Form** tab show only the JSON editor
+**JSON** 标签页以原始 JSON 编辑同一个请求，任一标签页的修改都会同步到另一个，而且表单没有输入框的字段（例如 `metadata`）会被保留。表单无法呈现的请求（例如语法错误的 JSON）会显示一个 **Edit in JSON** 按钮代替。该标签页上的 **Format JSON** 会重新缩进请求。没有 **Form** 标签页的版本只显示 JSON 编辑器
 
-The request is checked as you type. `state` and a non-empty `questions` object are required, every question needs `instructions`, choice `criteria` must map 1 to 255 labels to descriptions, noul `criteria` is optional with `true` and `false` descriptions, and score `criteria` is a list of at least 2 levels. Errors are listed by JSON path and disable **Send**; more than 10 score levels only shows a warning. Fields outside these are forwarded to TypeSafe unchanged
+输入时请求会被实时校验。`state` 与非空的 `questions` 对象为必填；每个问题都需要 `instructions`；choice 的 `criteria` 必须把 1 到 255 个标签映射到描述；noul 的 `criteria` 可选，需要 `true` 与 `false` 的描述；score 的 `criteria` 是至少 2 个档位的列表。错误会按 JSON 路径列出并禁用 **Send**；score 档位超过 10 个只显示警告。这些之外的字段会原样转发给 TypeSafe
 
-**Virtual Key Source** picks the key: **Current UI Session** uses your dashboard login, and **Virtual Key** lets you paste one so the call is attributed and budgeted against that key. **Send** posts to `/typesafe/v1/systemone`, the same endpoint as the curl above, so spend and logs land the same way
+**Virtual Key Source** 用来选择密钥：**Current UI Session** 使用你的仪表板登录会话，**Virtual Key** 允许你粘贴一把虚拟密钥，让这次调用归到该密钥名下并计入其预算。**Send** 会请求 `/typesafe/v1/systemone`，与上面的 curl 是同一个端点，因此花费与日志的落点也一致
 
-The right side shows a **Question breakdown** of the state and each question's criteria, and once the call returns, the answers above it: the picked choice with confidence and a probability bar per option, the noul probability, and the score with its legend and per-level probabilities. The model TypeSafe reports, input and output tokens, latency and the raw JSON response are shown under the answers. Auth and upstream errors, such as a 401 for an unknown key, show inline
+右侧显示状态与每个问题 criteria 的 **Question breakdown**；调用返回后，其上方还会显示答案：被选中的选项及其置信度与每个选项的概率条、noul 的概率，以及 score 的图例与各档位概率。TypeSafe 上报的模型、输入与输出 Token 数、延迟和原始 JSON 响应会显示在答案下方。认证错误与上游错误（例如未知密钥导致的 401）会内联显示
 
-## Cost Tracking
+## 成本追踪
 
-Spend uses `usage.input_tokens` and `usage.output_tokens` from the response and the `typesafe/<model>` entry in LiteLLM's model registry (`jev-1.13.0`, `jev-latest`, `jev-preview`). The request is logged under the versioned model TypeSafe reports, for example `typesafe/jev-1.13.0`, even when the request used an alias.
+花费依据响应中的 `usage.input_tokens` 与 `usage.output_tokens`，以及 LiteLLM 模型注册表中的 `typesafe/<model>` 条目（`jev-1.13.0`、`jev-latest`、`jev-preview`）计算。请求会按 TypeSafe 上报的带版本号的模型记录日志，例如 `typesafe/jev-1.13.0`，即使请求使用了别名也是如此。

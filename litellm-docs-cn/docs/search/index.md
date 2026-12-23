@@ -1,25 +1,25 @@
-# Overview
+# 概览
 
-| Feature | Supported | 
+| 功能 | 支持情况 | 
 |---------|-----------|
-| Supported Providers | `perplexity`, `tavily`, `parallel_ai`, `exa_ai`, `brave`, `google_pse`, `dataforseo`, `firecrawl`, `searxng`, `linkup`, `duckduckgo`, `searchapi`, `serper`, `you_com`, `apiserpent`, `agentcore`, `nimble`, `bing_grounding` |
-| Cost Tracking | ✅ |
-| Logging | ✅ |
-| Load Balancing | ❌ |
+| 支持的提供商 | `perplexity`, `tavily`, `parallel_ai`, `exa_ai`, `brave`, `google_pse`, `dataforseo`, `firecrawl`, `searxng`, `linkup`, `duckduckgo`, `searchapi`, `serper`, `you_com`, `apiserpent`, `agentcore`, `nimble`, `bing_grounding` |
+| 成本追踪 | ✅ |
+| 日志 | ✅ |
+| 负载均衡 | ❌ |
 
 :::tip
 
-LiteLLM follows the [Perplexity API request/response for the Search API](https://docs.perplexity.ai/api-reference/search-post)
+LiteLLM 遵循 [Perplexity API 的 Search API 请求/响应规范](https://docs.perplexity.ai/api-reference/search-post)
 
 :::
 
 :::info
 
-Supported from LiteLLM v1.78.7+
+自 LiteLLM v1.78.7 及以上版本支持
 :::
 
-## **LiteLLM Python SDK Usage**
-### Quick Start 
+## **LiteLLM Python SDK 用法**
+### 快速上手 
 
 ```python showLineNumbers title="Basic Search"
 from litellm import search
@@ -39,9 +39,9 @@ for result in response.results:
     print(f"Snippet: {result.snippet}\n")
 ```
 
-To use [Parallel AI Search](./parallel_ai.md), set `PARALLEL_API_KEY` and pass `search_provider="parallel_ai"`.
+要使用 [Parallel AI 搜索](./parallel_ai.md)，请设置 `PARALLEL_API_KEY` 并传入 `search_provider="parallel_ai"`。
 
-### Async Usage 
+### 异步用法 
 
 ```python showLineNumbers title="Async Search"
 from litellm import asearch
@@ -65,7 +65,7 @@ async def search_async():
 asyncio.run(search_async())
 ```
 
-### Optional Parameters
+### 可选参数
 
 ```python showLineNumbers title="Search with Options"
 response = search(
@@ -79,13 +79,13 @@ response = search(
 )
 ```
 
-## **LiteLLM AI Gateway Usage**
+## **LiteLLM AI 网关用法**
 
-LiteLLM provides a Perplexity API compatible `/search` endpoint for search calls.
+LiteLLM 提供一个与 Perplexity API 兼容的 `/search` 端点，用于处理搜索调用。
 
-**Setup**
+**配置**
 
-Add this to your litellm proxy config.yaml
+把下面内容加入你的 litellm 代理 config.yaml
 
 ```yaml showLineNumbers title="config.yaml"
 model_list:
@@ -111,7 +111,7 @@ search_tools:
       api_key: os.environ/PARALLEL_API_KEY
 ```
 
-Start litellm
+启动 litellm
 
 ```bash
 litellm --config /path/to/config.yaml
@@ -119,9 +119,9 @@ litellm --config /path/to/config.yaml
 # RUNNING on http://0.0.0.0:4000
 ```
 
-### Test Request
+### 测试请求
 
-**Option 1: Search tool name in URL (Recommended - keeps body Perplexity-compatible)**
+**方式 1：把搜索工具名称放进 URL（推荐——保持请求体与 Perplexity 兼容）**
 
 ```bash showLineNumbers title="cURL Request"
 curl http://0.0.0.0:4000/v1/search/perplexity-search \
@@ -135,7 +135,7 @@ curl http://0.0.0.0:4000/v1/search/perplexity-search \
   }'
 ```
 
-**Option 2: Search tool name in body**
+**方式 2：把搜索工具名称放进请求体**
 
 ```bash showLineNumbers title="cURL Request with search_tool_name in body"
 curl http://0.0.0.0:4000/v1/search \
@@ -148,9 +148,9 @@ curl http://0.0.0.0:4000/v1/search \
   }'
 ```
 
-### Load Balancing
+### 负载均衡
 
-Give multiple search tools the same `search_tool_name` to load balance across them. Each request picks one of the matching tools at random. `router_settings.routing_strategy` does not apply to search tools, so strategies like `least-busy` or `latency-based-routing` have no effect on which provider serves a search request
+给多个搜索工具配置同一个 `search_tool_name`，即可在它们之间做负载均衡。每个请求会随机挑选其中一个匹配的工具。`router_settings.routing_strategy` 对搜索工具不生效，因此 `least-busy`、`latency-based-routing` 这类策略无法影响由哪个提供商来处理某次搜索请求
 
 ```yaml showLineNumbers title="config.yaml with load balancing"
 search_tools:
@@ -175,7 +175,7 @@ search_tools:
       api_key: os.environ/BRAVE_API_KEY
 ```
 
-Test with load balancing:
+在负载均衡下测试：
 
 ```bash
 curl http://0.0.0.0:4000/v1/search/my-search \
@@ -187,9 +187,9 @@ curl http://0.0.0.0:4000/v1/search/my-search \
   }'
 ```
 
-### Restrict Search Tool Access
+### 限制搜索工具访问
 
-Set `search_tools` under `object_permission` on a key or team to limit which search tools it can call. The allowlist applies to `/search`, `/v1/search`, `/search/{search_tool_name}`, web search interception, router fallbacks between search tools, and `/search_tools/list`
+在密钥或团队上设置 `object_permission` 下的 `search_tools`，即可限定它可以调用哪些搜索工具。该允许清单作用于 `/search`、`/v1/search`、`/search/{search_tool_name}`、网页搜索拦截、搜索工具之间的路由器回退，以及 `/search_tools/list`
 
 ```bash showLineNumbers title="Grant a team one search tool"
 curl http://0.0.0.0:4000/team/new \
@@ -201,25 +201,25 @@ curl http://0.0.0.0:4000/team/new \
   }'
 ```
 
-By default an empty or missing `search_tools` list allows every search tool. To make every search tool opt-in, turn on `search_tool_deny_by_default`:
+默认情况下，`search_tools` 为空或缺失时表示允许所有搜索工具。要让每个搜索工具都需要显式授权，请开启 `search_tool_deny_by_default`：
 
 ```yaml showLineNumbers title="config.yaml"
 general_settings:
   search_tool_deny_by_default: true
 ```
 
-The setting defaults to `false`. With it on, the requested search tool must be listed in `object_permission.search_tools` of each identity the request resolves to
+该设置默认为 `false`。开启后，请求所指向的搜索工具必须出现在请求最终解析到的每个身份的 `object_permission.search_tools` 中
 
-| Caller | Grants required |
+| 调用方 | 所需授权 |
 |---|---|
-| Virtual key without a team | The key |
-| Virtual key with a team | The key and its team |
-| Team member without a virtual key (JWT or `lite login` session) | The team the request resolved to |
-| User without a virtual key or team | The user |
+| 不属于任何团队的虚拟密钥 | 该密钥 |
+| 属于某个团队的虚拟密钥 | 该密钥及其团队 |
+| 不带虚拟密钥的团队成员（JWT 或 `lite login` 会话） | 请求解析到的那个团队 |
+| 既无虚拟密钥也无团队的用户 | 该用户 |
 
-A missing permission record, a `null` list, and an empty list all grant nothing. A user's personal grants only count when the request has no virtual key and no team, so they never widen or narrow a key or team request. If a key names a team that cannot be loaded, the request is denied rather than treated as a key without a team. Denied requests return `403` before any search provider is called, with `key_search_tool_access_denied`, `team_search_tool_access_denied`, or `user_search_tool_access_denied`, and `/search_tools/list` only returns the tools the caller may call
+缺失的权限记录、`null` 列表与空列表都不授予任何权限。用户的个人授权只在请求既无虚拟密钥也无团队时才生效，因此它既不会放大也不会收窄密钥或团队请求。如果密钥指定了一个无法加载的团队，请求会被拒绝，而不是被当作"不带团队的密钥"。被拒绝的请求会在调用任何搜索提供商之前返回 `403`，并附带 `key_search_tool_access_denied`、`team_search_tool_access_denied` 或 `user_search_tool_access_denied`；`/search_tools/list` 也只返回调用方有权调用的工具
 
-For a team key, grant the tool on both objects:
+对于团队密钥，请在两个对象上都授予该工具：
 
 ```bash showLineNumbers title="Team and key both grant the search tool"
 curl -X POST 'http://localhost:4000/team/new' \
@@ -233,21 +233,21 @@ curl -X POST 'http://localhost:4000/key/generate' \
   -d '{"team_id": "<team_id from above>", "object_permission": {"search_tools": ["tavily-search"]}}'
 ```
 
-The master key and dashboard login sessions are not restricted. A proxy admin calling with its own virtual key is restricted like any other key. Web search interception with no registered search tool stops falling back to the default provider for every restricted caller, since there is no tool name a grant could list. Existing keys and teams with empty lists lose search access as soon as the setting is on
+主密钥与仪表板登录会话不受此限制。代理管理员用其自己的虚拟密钥调用时，与其他密钥一样受限制。没有注册任何搜索工具的网页搜索拦截，对每个受限调用方都不再回退到默认提供商，因为不存在任何可供授权清单列出的工具名称。已有列表为空的密钥与团队，在该设置开启后会立即失去搜索权限
 
-Setting the flag back to `false` restores the earlier behavior, where an empty or unset list means unrestricted. A nonempty `search_tools` list that leaves out the requested tool is still rejected
+把该开关改回 `false` 即可恢复原有行为，也就是空列表或未设置列表表示不限制。非空的 `search_tools` 列表若未包含请求所指向的工具，仍然会被拒绝
 
-## **Request/Response Format**
+## **请求/响应格式**
 
 :::info
 
-LiteLLM follows the **Perplexity Search API specification**. 
+LiteLLM 遵循 **Perplexity Search API 规范**。
 
-See the [official Perplexity Search documentation](https://docs.perplexity.ai/api-reference/search-post) for complete details.
+完整细节见 [Perplexity 官方搜索文档](https://docs.perplexity.ai/api-reference/search-post)。
 
 :::
 
-### Example Request
+### 请求示例
 
 ```json showLineNumbers title="Search Request"
 {
@@ -259,19 +259,19 @@ See the [official Perplexity Search documentation](https://docs.perplexity.ai/ap
 }
 ```
 
-### Request Parameters
+### 请求参数
 
-| Parameter | Type | Required | Description |
+| 参数 | 类型 | 是否必填 | 描述 |
 |-----------|------|----------|-------------|
-| `query` | string or array | Yes | Search query. Can be a single string or array of strings |
-| `search_provider` | string | Yes (SDK) | The search provider to use: `"perplexity"`, `"tavily"`, `"parallel_ai"`, `"exa_ai"`, `"brave"`, `"google_pse"`, `"dataforseo"`, `"firecrawl"`, `"searxng"`, `"linkup"`, `"duckduckgo"`, `"searchapi"`, `"serper"`, or `"you_com"` or `"apiserpent"` or `"agentcore"` or `"bing_grounding"` |
-| `search_tool_name` | string | Yes (Proxy) | Name of the search tool configured in `config.yaml` |
-| `max_results` | integer | No | Maximum number of results to return (1-20). Default: 10 |
-| `search_domain_filter` | array | No | List of domains to filter results (max 20 domains) |
-| `max_tokens_per_page` | integer | No | Maximum tokens per page to process. Default: 1024 |
-| `country` | string | No | Country code filter (e.g., `"US"`, `"GB"`, `"DE"`) |
+| `query` | string or array | 是 | 搜索查询。可以是单个字符串，也可以是字符串数组 |
+| `search_provider` | string | 是（SDK） | 要使用的搜索提供商：`"perplexity"`、`"tavily"`、`"parallel_ai"`、`"exa_ai"`、`"brave"`、`"google_pse"`、`"dataforseo"`、`"firecrawl"`、`"searxng"`、`"linkup"`、`"duckduckgo"`、`"searchapi"`、`"serper"`、`"you_com"`、`"apiserpent"`、`"agentcore"` 或 `"bing_grounding"` |
+| `search_tool_name` | string | 是（代理） | 在 `config.yaml` 中配置的搜索工具名称 |
+| `max_results` | integer | 否 | 返回结果的最大数量（1-20）。默认：10 |
+| `search_domain_filter` | array | 否 | 用于过滤结果的域名列表（最多 20 个域名） |
+| `max_tokens_per_page` | integer | 否 | 每页可处理的最大 Token 数。默认：1024 |
+| `country` | string | 否 | 国家/地区代码过滤（例如 `"US"`、`"GB"`、`"DE"`） |
 
-**Query Format Examples:**
+**查询格式示例：**
 
 ```python
 # Single query
@@ -281,9 +281,9 @@ query = "AI developments"
 query = ["AI developments", "machine learning trends"]
 ```
 
-### Response Format
+### 响应格式
 
-The response follows Perplexity's search format with the following structure:
+响应遵循 Perplexity 的搜索格式，结构如下：
 
 ```json showLineNumbers title="Search Response"
 {
@@ -305,38 +305,38 @@ The response follows Perplexity's search format with the following structure:
 }
 ```
 
-#### Response Fields
+#### 响应字段
 
-| Field | Type | Description |
+| 字段 | 类型 | 描述 |
 |-------|------|-------------|
-| `object` | string | Always `"search"` for search responses |
-| `results` | array | List of search results |
-| `results[].title` | string | Title of the search result |
-| `results[].url` | string | URL of the search result |
-| `results[].snippet` | string | Text snippet from the result |
-| `results[].date` | string | Optional publication or last updated date |
+| `object` | string | 搜索响应中固定为 `"search"` |
+| `results` | array | 搜索结果列表 |
+| `results[].title` | string | 搜索结果的标题 |
+| `results[].url` | string | 搜索结果的 URL |
+| `results[].snippet` | string | 结果中的文本摘要 |
+| `results[].date` | string | 可选的发布日期或最后更新日期 |
 
-## **Supported Providers**
+## **支持的提供商**
 
-| Provider | Environment Variable | `search_provider` Value |
+| 提供商 | 环境变量 | `search_provider` 取值 |
 |----------|---------------------|------------------------|
 | Perplexity AI | `PERPLEXITYAI_API_KEY` | `perplexity` |
 | Tavily | `TAVILY_API_KEY` | `tavily` |
 | Exa AI | `EXA_API_KEY` | `exa_ai` |
 | Brave Search | `BRAVE_API_KEY` | `brave` |
 | Parallel AI | `PARALLEL_AI_API_KEY` | `parallel_ai` |
-| Google PSE | `GOOGLE_PSE_API_KEY`, `GOOGLE_PSE_ENGINE_ID` | `google_pse` |
-| DataForSEO | `DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORD` | `dataforseo` |
+| Google PSE | `GOOGLE_PSE_API_KEY`、`GOOGLE_PSE_ENGINE_ID` | `google_pse` |
+| DataForSEO | `DATAFORSEO_LOGIN`、`DATAFORSEO_PASSWORD` | `dataforseo` |
 | Firecrawl | `FIRECRAWL_API_KEY` | `firecrawl` |
-| SearXNG | `SEARXNG_API_BASE` (required) | `searxng` |
+| SearXNG | `SEARXNG_API_BASE`（必填） | `searxng` |
 | Linkup | `LINKUP_API_KEY` | `linkup` |
 | Serper | `SERPER_API_KEY` | `serper` |
 | DuckDuckGo | `DUCKDUCKGO_API_BASE` | `duckduckgo` |
 | SearchAPI.io | `SEARCHAPI_API_KEY` | `searchapi` |
-| You.com | `YOUCOM_API_KEY` *(optional — omit for keyless free tier)* | `you_com` |
+| You.com | `YOUCOM_API_KEY` *（可选——不填则使用免密钥的免费层）* | `you_com` |
 | APISerpent | `APISERPENT_API_KEY` | `apiserpent` |
-| Bedrock AgentCore | `AGENTCORE_GATEWAY_URL` (required), AWS credentials or `AGENTCORE_GATEWAY_TOKEN` | `agentcore` |
+| Bedrock AgentCore | `AGENTCORE_GATEWAY_URL`（必填）、AWS 凭证或 `AGENTCORE_GATEWAY_TOKEN` | `agentcore` |
 | Nimble | `NIMBLE_API_KEY` | `nimble` |
-| Grounding with Bing (Microsoft Foundry) | `BING_GROUNDING_PROJECT_ENDPOINT`, `BING_GROUNDING_MODEL` (required), `api_key` or `BING_GROUNDING_TOKEN` or azure-identity | `bing_grounding` |
+| Grounding with Bing（Microsoft Foundry） | `BING_GROUNDING_PROJECT_ENDPOINT`、`BING_GROUNDING_MODEL`（必填）、`api_key` 或 `BING_GROUNDING_TOKEN` 或 azure-identity | `bing_grounding` |
 
-See the individual provider documentation for detailed setup instructions and provider-specific parameters.
+详细的配置步骤与各提供商特有的参数，见各提供商的专属文档。

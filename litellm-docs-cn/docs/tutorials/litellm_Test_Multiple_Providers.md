@@ -1,10 +1,10 @@
-# Reliability test Multiple LLM Providers with LiteLLM
+# 可靠性测试：用 LiteLLM 测试多个 LLM 提供商
 
 
 
-*   Quality Testing
-*   Load Testing
-*   Duration Testing
+*   质量测试
+*   负载测试
+*   持续时长测试
 
 
 
@@ -26,11 +26,11 @@ from dotenv import load_dotenv
 load_dotenv()
 ```
 
-## Quality Test endpoint
+## 质量测试端点
 
-### Test the same prompt across multiple LLM providers
+### 在多个 LLM 提供商上测试同一个提示词
 
-In this example, let's ask some questions about Paul Graham
+在这个例子里，我们来问几个关于 Paul Graham 的问题
 
 
 ```python
@@ -41,12 +41,12 @@ messages =  [[{"role": "user", "content": context + "\n" + prompt}] for prompt i
 result = [litellm.batch_completion_models_all_responses(models=models, messages=message) for message in messages]
 ```
 
-`batch_completion_models_all_responses` sends one conversation to every model in parallel and returns the responses that succeeded, so loop over the prompts. Models that raise are dropped from the returned list rather than surfaced as errors
+`batch_completion_models_all_responses` 会并行把同一段对话发送给每个模型，并返回成功获得的那部分响应，所以要在外层对提示词做循环。抛出异常的模型会直接从返回列表中剔除，而不是以错误形式抛出
 
 
-## Load Test endpoint
+## 负载测试端点
 
-Run 100+ simultaneous queries across multiple providers to see when they fail + impact on latency. `load_test_model` takes a single `model`, so call it once per provider.
+向多家提供商并发发起 100+ 次查询，观察它们何时开始失败以及对延迟的影响。`load_test_model` 一次只接受一个 `model`，所以要按提供商逐个调用。
 
 
 ```python
@@ -58,9 +58,9 @@ num_calls = 5
 result = {model: load_test_model(model=model, prompt=final_prompt, num_calls=num_calls) for model in models}
 ```
 
-`load_test_model` sends `num_calls` requests concurrently, but the `calls_made` field it returns is always 100 whatever `num_calls` is, so divide by your own `num_calls` when averaging
+`load_test_model` 会并发发出 `num_calls` 个请求，但它返回的 `calls_made` 字段永远是 100，不管 `num_calls` 是多少，所以求平均时要除以你自己的 `num_calls`
 
-### Visualize the data
+### 可视化数据
 
 
 ```python
@@ -89,9 +89,9 @@ plt.show()
     
 
 
-## Duration Test endpoint
+## 持续时长测试端点
 
-Run load testing for 2 mins. Hitting endpoints with 100+ queries every 15 seconds. `load_test_model` has no interval or duration options, so loop over it yourself.
+连续做 2 分钟负载测试，每 15 秒打出一波 100+ 次查询。`load_test_model` 没有间隔或时长参数，所以需要自己在外层循环。
 
 
 ```python
@@ -139,4 +139,5 @@ plt.show()
     
 ![png](litellm_Test_Multiple_Providers_files/litellm_Test_Multiple_Providers_14_0.png)
     
+
 

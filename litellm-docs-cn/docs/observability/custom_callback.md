@@ -1,11 +1,11 @@
-# Custom Callbacks
+# 自定义回调（Custom Callbacks）
 
 :::info
-**For PROXY** [Go Here](../proxy/logging.md#自定义回调类-async)
+**针对代理服务器** [点此查看](../proxy/logging.md#自定义回调类-async)
 ::: 
 
-## Callback Class
-You can create a custom callback class to precisely log events as they occur in litellm. 
+## 回调类
+你可以创建自定义回调类，精确记录 litellm 中发生的事件。 
 
 ```python
 import litellm
@@ -56,28 +56,28 @@ async def completion():
 asyncio.run(completion())
 ```
 
-## Common Hooks
+## 常用钩子
 
-- `async_log_success_event` - Log successful API calls
-- `async_log_failure_event` - Log failed API calls  
-- `log_pre_api_call` - Log before API call
-- `log_post_api_call` - Log after API call
+- `async_log_success_event` - 记录成功的 API 调用
+- `async_log_failure_event` - 记录失败的 API 调用  
+- `log_pre_api_call` - 在 API 调用前记录
+- `log_post_api_call` - 在 API 调用后记录
 
-**Proxy-only hooks** (only work with LiteLLM Proxy):
-- `async_post_call_success_hook` - Access user data + modify responses
-- `async_pre_call_hook` - Modify requests before sending
+**仅代理可用的钩子**（只在 LiteLLM 代理上生效）：
+- `async_post_call_success_hook` - 访问用户数据并修改响应
+- `async_pre_call_hook` - 在发送前修改请求
 
-### Per-Attempt Deployment Hooks
+### 按尝试部署钩子
 
-`async_log_success_event` and `async_log_failure_event` are documented as request-level hooks: each is meant to fire once per logical client request. The per-attempt deployment hooks below are a different contract entirely: each one is guaranteed to fire once for every real deployment call, including the original attempt, every retry, and every fallback step, with no dedup logic involved. Reach for these, not the request-level hooks, whenever you need a signal per deployment attempt rather than per logical request; a Prometheus-style per-deployment counter or a circuit breaker keyed on individual attempt failures is exactly what these are for.
+`async_log_success_event` 与 `async_log_failure_event` 是请求级钩子：每个逻辑上的客户端请求各触发一次。下面的按尝试部署钩子则完全是另一套约定：每一次真实的部署调用都保证各触发一次，包括原始尝试、每一次重试与每一次回退步骤，中间没有任何去重逻辑。当你需要的是"每次部署尝试"而非"每个逻辑请求"的信号时，就该用它们而不是请求级钩子；Prometheus 风格的按部署计数器，或以单次尝试失败为键的熔断器，正是为此而生。
 
-These work in both the SDK and the proxy:
+这些钩子在 SDK 与代理中都可用：
 
-- `async_pre_call_deployment_hook(kwargs, call_type)` - runs before each deployment call, can modify the request
-- `async_post_call_success_deployment_hook(request_data, response, call_type)` - runs after each successful deployment call
-- `async_post_call_failure_deployment_hook(request_data, exception, call_type, fallback_depth=None)` - runs after each failed deployment call
+- `async_pre_call_deployment_hook(kwargs, call_type)` - 在每次部署调用前运行，可以修改请求
+- `async_post_call_success_deployment_hook(request_data, response, call_type)` - 在每次成功的部署调用后运行
+- `async_post_call_failure_deployment_hook(request_data, exception, call_type, fallback_depth=None)` - 在每次失败的部署调用后运行
 
-A fallback chain where the first two deployments fail and the third succeeds calls the failure hook twice and the success hook once, in that order. `request_data` is that attempt's own request kwargs, not shared state carried over from an earlier attempt. `fallback_depth` is a best-effort field on the failure hook: `None` on the original attempt, `1` on the first fallback hop, `2` on the second, and so on.
+一条回退链中前两个部署失败、第三个成功时，会依次调用失败钩子两次、成功钩子一次。`request_data` 是该次尝试自己的请求 kwargs，而不是从先前尝试继承的共享状态。`fallback_depth` 是失败钩子上的尽力而为字段：原始尝试为 `None`，第一次回退为 `1`，第二次回退为 `2`，依此类推。
 
 ```python
 from litellm.integrations.custom_logger import CustomLogger
@@ -96,9 +96,9 @@ counter = DeploymentFailureCounter()
 litellm.callbacks = [counter]
 ```
 
-### Example: Modifying the Response in async_post_call_success_hook
+### 示例：在 async_post_call_success_hook 中修改响应
 
-You can use `async_post_call_success_hook` to add custom headers or metadata to the response before it is returned to the client. For example:
+你可以用 `async_post_call_success_hook` 在响应返回给客户端之前为其添加自定义响应头或元数据。例如：
 
 ```python
 async def async_post_call_success_hook(data, user_api_key_dict, response):
@@ -111,18 +111,18 @@ async def async_post_call_success_hook(data, user_api_key_dict, response):
     return response
 ```
 
-This allows you to inject custom metadata or headers into the response for downstream consumers. You can use this pattern to pass information to clients, proxies, or observability tools.
+这样你就可以把自定义元数据或响应头注入响应，供下游消费者使用。可以用这一模式向客户端、代理或可观测性工具传递信息。
 
-## Callback Functions
-If you just want to log on a specific event (e.g. on input) - you can use callback functions. 
+## 回调函数
+如果你只想在特定事件（如输入时）记录日志，可以使用回调函数。 
 
-You can set custom callbacks to trigger for:
-- `litellm.input_callback`   - Track inputs/transformed inputs before making the LLM API call
-- `litellm.success_callback` - Track inputs/outputs after making LLM API call
-- `litellm.failure_callback` - Track inputs/outputs + exceptions for litellm calls
+你可以让自定义回调在以下时机触发：
+- `litellm.input_callback`   - 在发起 LLM API 调用前追踪输入/转换后的输入
+- `litellm.success_callback` - 在发起 LLM API 调用后追踪输入/输出
+- `litellm.failure_callback` - 为 litellm 调用追踪输入/输出 + 异常
 
-## Defining a Custom Callback Function
-Create a custom callback function that takes specific arguments:
+## 定义自定义回调函数
+创建一个接收特定参数的自定义回调函数：
 
 ```python
 def custom_callback(
@@ -138,13 +138,13 @@ def custom_callback(
     print("end_time", end_time)
 ```
 
-### Setting the custom callback function
+### 设置自定义回调函数
 ```python
 import litellm
 litellm.success_callback = [custom_callback]
 ```
 
-## Using Your Custom Callback Function
+## 使用你的自定义回调函数
 
 ```python
 import litellm
@@ -167,9 +167,9 @@ print(response)
 
 ```
 
-## Async Callback Functions 
+## 异步回调函数 
 
-We recommend using the Custom Logger class for async.
+异步场景我们推荐使用 Custom Logger 类。
 
 ```python
 from litellm.integrations.custom_logger import CustomLogger
@@ -199,11 +199,11 @@ async def completion():
 asyncio.run(completion())
 ```
 
-**Functions**
+**函数**
 
-If you just want to pass in an async function for logging. 
+如果你只想传入一个异步函数来记录日志。 
 
-LiteLLM currently supports just async success callback functions for async completion/embedding calls. 
+LiteLLM 目前对异步 completion/嵌入调用仅支持异步成功回调函数。 
 
 ```python
 import asyncio, litellm 
@@ -230,12 +230,12 @@ async def test_chat_openai():
 asyncio.run(test_chat_openai())
 ```
 
-## What's Available in kwargs?
+## kwargs 里有什么？
 
-The kwargs dictionary contains all the details about your API call.
+kwargs 字典包含你这次 API 调用的全部细节。
 
 :::info
-For the complete logging payload specification, see the [Standard Logging Payload Spec](https://docs.litellm.ai/docs/proxy/logging_spec).
+完整的日志负载规格见 [Standard Logging Payload 规范](https://docs.litellm.ai/docs/proxy/logging_spec)。
 :::
 
 ```python
@@ -250,16 +250,16 @@ def custom_callback(kwargs, completion_response, start_time, end_time):
     metadata = kwargs.get("litellm_params", {}).get("metadata", {})
 ```
 
-**Key fields in kwargs:**
-- `model` - The model name
-- `messages` - Input messages  
-- `response_cost` - Calculated cost
-- `cache_hit` - Whether response was cached
-- `litellm_params.metadata` - Your custom metadata
+**kwargs 中的关键字段：**
+- `model` - 模型名称
+- `messages` - 输入消息  
+- `response_cost` - 计算出的成本
+- `cache_hit` - 响应是否来自缓存
+- `litellm_params.metadata` - 你传入的自定义元数据
 
-## Practical Examples
+## 实用示例
 
-### Track API Costs
+### 追踪 API 成本
 ```python
 def track_cost_callback(kwargs, completion_response, start_time, end_time):
     cost = kwargs["response_cost"] # litellm calculates this for you
@@ -270,7 +270,7 @@ litellm.success_callback = [track_cost_callback]
 response = completion(model="{{openai_small}}", messages=[{"role": "user", "content": "Hello"}])
 ```
 
-### Log Inputs to LLMs
+### 记录发给 LLM 的输入
 ```python
 def get_transformed_inputs(kwargs):
     params_to_model = kwargs["additional_args"]["complete_input_dict"]
@@ -281,7 +281,7 @@ litellm.input_callback = [get_transformed_inputs]
 response = completion(model="{{anthropic}}", messages=[{"role": "user", "content": "Hello"}])
 ```
 
-### Send to External Service
+### 发送到外部服务
 ```python
 import requests
 
@@ -296,18 +296,18 @@ def send_to_analytics(kwargs, completion_response, start_time, end_time):
 litellm.success_callback = [send_to_analytics]
 ```
 
-## Common Issues
+## 常见问题
 
-### Callback Not Called
-Make sure you:
-1. Register callbacks correctly: `litellm.callbacks = [MyHandler()]`
-2. Use the right hook names (check spelling)
-3. Don't use proxy-only hooks in library mode
+### 回调没有被调用
+请确认：
+1. 正确注册了回调：`litellm.callbacks = [MyHandler()]`
+2. 使用了正确的钩子名称（检查拼写）
+3. 没有在库模式下使用仅代理可用的钩子
 
-### Performance Issues  
-- Use async hooks for I/O operations
-- Don't block in callback functions
-- Handle exceptions properly:
+### 性能问题  
+- I/O 操作请使用异步钩子
+- 不要在回调函数中阻塞
+- 正确处理异常：
 
 ```python
 class SafeHandler(CustomLogger):

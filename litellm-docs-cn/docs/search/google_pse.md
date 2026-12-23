@@ -1,25 +1,25 @@
-# Google Programmable Search Engine (PSE)
+# Google Programmable Search Engine（PSE）
 
-**Get API Key:** [Google Cloud Console](https://console.cloud.google.com/apis/credentials)  
-**Create Search Engine:** [Programmable Search Engine](https://programmablesearchengine.google.com/)
+**获取 API 密钥：** [Google Cloud Console](https://console.cloud.google.com/apis/credentials)  
+**创建搜索引擎：** [Programmable Search Engine](https://programmablesearchengine.google.com/)
 
-## Setup
+## 配置
 
-1. Go to [Google Developers Programmable Search Engine](https://programmablesearchengine.google.com/) and log in or create an account
-2. Click the **Add** button in the control panel
-3. Enter a search engine name and configure properties:
-   - Choose which sites to search (entire web or specific sites)
-   - Set language and other preferences
-   - Verify you're not a robot
-4. Click **Create** button
-5. Once created, you'll see:
-   - **Search engine ID (cx)** - Copy this for `GOOGLE_PSE_ENGINE_ID`
-   - Instructions to get your API key
-6. Generate API key:
-   - Go to [Google Cloud Console - Credentials](https://console.cloud.google.com/apis/credentials)
-   - Create a new API key or use existing one
-   - Enable **Custom Search API** for your project
-   - Copy the API key for `GOOGLE_PSE_API_KEY`
+1. 前往 [Google Developers Programmable Search Engine](https://programmablesearchengine.google.com/)，登录或创建账号
+2. 在控制面板中点击 **Add** 按钮
+3. 输入搜索引擎名称并配置属性：
+   - 选择要搜索的站点（整个 Web 或特定站点）
+   - 设置语言与其他偏好
+   - 完成人机验证
+4. 点击 **Create** 按钮
+5. 创建完成后，你会看到：
+   - **Search engine ID (cx)** - 复制它，用作 `GOOGLE_PSE_ENGINE_ID`
+   - 获取 API 密钥的说明
+6. 生成 API 密钥：
+   - 前往 [Google Cloud Console - Credentials](https://console.cloud.google.com/apis/credentials)
+   - 新建一个 API 密钥，或使用已有的
+   - 为你的项目启用 **Custom Search API**
+   - 复制该 API 密钥，用作 `GOOGLE_PSE_API_KEY`
 
 ## LiteLLM Python SDK
 
@@ -37,9 +37,9 @@ response = search(
 )
 ```
 
-## LiteLLM AI Gateway
+## LiteLLM AI 网关
 
-### 1. Setup config.yaml
+### 1. 配置 config.yaml
 
 ```yaml showLineNumbers title="config.yaml"
 model_list:
@@ -55,14 +55,14 @@ search_tools:
       api_key: os.environ/GOOGLE_PSE_API_KEY
 ```
 
-The search engine id (`cx`) is read only from the `GOOGLE_PSE_ENGINE_ID` environment variable of the proxy process, so export it before starting the proxy. A `search_engine_id` key in the search tool's `litellm_params` is not used as `cx`
+搜索引擎 ID（`cx`）只会从代理进程的 `GOOGLE_PSE_ENGINE_ID` 环境变量读取，所以请在启动代理之前先导出它。搜索工具 `litellm_params` 中的 `search_engine_id` 键不会被当作 `cx` 使用
 
 ```bash
 export GOOGLE_PSE_API_KEY="AIza..."
 export GOOGLE_PSE_ENGINE_ID="your-search-engine-id"
 ```
 
-### 2. Start the proxy
+### 2. 启动代理
 
 ```bash
 litellm --config /path/to/config.yaml
@@ -70,7 +70,7 @@ litellm --config /path/to/config.yaml
 # RUNNING on http://0.0.0.0:4000
 ```
 
-### 3. Test the search endpoint
+### 3. 测试搜索端点
 
 ```bash showLineNumbers title="Test Request"
 curl http://0.0.0.0:4000/v1/search/google-search \
@@ -82,7 +82,7 @@ curl http://0.0.0.0:4000/v1/search/google-search \
   }'
 ```
 
-## Provider-specific Parameters
+## 提供商特有参数
 
 ```python showLineNumbers title="Google PSE Search with Provider-specific Parameters"
 import os
@@ -104,4 +104,3 @@ response = search(
     fileType="pdf"                   # File type to restrict results to
 )
 ```
-

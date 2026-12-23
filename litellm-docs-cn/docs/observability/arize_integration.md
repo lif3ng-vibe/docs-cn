@@ -3,24 +3,23 @@ import TabItem from '@theme/TabItem';
 
 # Arize AX
 
-Use Arize AX when you want the full-featured [Arize AI](https://arize.com/?utm_source=litellm-docs&utm_medium=partner&utm_campaign=partner-docs&utm_content=arize-ax-integration) platform for production LLM observability and evaluation, available as managed cloud or enterprise self-hosted deployment.
+如果你需要功能完备的 [Arize AI](https://arize.com/?utm_source=litellm-docs&utm_medium=partner&utm_campaign=partner-docs&utm_content=arize-ax-integration) 平台来做生产级 LLM 可观测性与评估（可选托管云或企业自托管部署），请选用 Arize AX。
 
-Arize AX is separate from [Arize Phoenix](https://arize.com/phoenix/), the open-source tracing and evaluation project for local development, experimentation, and self-hosted workflows. LiteLLM supports both backends, but they use different callbacks, credentials, and endpoints. If you are sending traces to Phoenix, use the [Arize Phoenix setup guide](./phoenix_integration) instead.
+Arize AX 与 [Arize Phoenix](https://arize.com/phoenix/) 是两个不同的产品：Phoenix 是面向本地开发、实验与自托管工作流的开源追踪与评估项目。LiteLLM 同时支持这两个后端，但它们使用的回调、凭据与端点各不相同。如果你要把追踪数据发送到 Phoenix，请改用 [Arize Phoenix 配置指南](./phoenix_integration)。
 
-For production evaluation workflows, see Arize's [agent evaluation guide](https://arize.com/guides/ai-agent-handbook/agent-evaluation/) and [LLM evaluation guide](https://arize.com/resources/llm-evaluation/) for examples of using traces to debug failures, compare model behavior, and improve agent reliability.
+关于生产环境评估工作流，可参考 Arize 的[智能体评估指南](https://arize.com/guides/ai-agent-handbook/agent-evaluation/)与 [LLM 评估指南](https://arize.com/resources/llm-evaluation/)，其中给出了利用追踪数据调试失败、比较模型行为、提升智能体可靠性的示例。
 
 :::info
-We want to learn how we can make the callbacks better! Meet the LiteLLM [founders](https://calendly.com/d/4mp-gd3-k5k/berriai-1-1-onboarding-litellm-hosted-version) or
-join our [discord](https://discord.gg/wuPM9dRgDw)
+我们希望知道如何把回调做得更好！欢迎与 LiteLLM [创始人](https://calendly.com/d/4mp-gd3-k5k/berriai-1-1-onboarding-litellm-hosted-version)约聊，或加入我们的 [discord](https://discord.gg/wuPM9dRgDw)
 :::
 
-## Pre-Requisites
+## 前置要求
 
 ```shell
 uv add litellm
 ```
 
-## Quick Start
+## 快速开始
 
 <Tabs>
 <TabItem value="python" label="SDK">
@@ -51,7 +50,7 @@ response = litellm.completion(
 </TabItem>
 <TabItem value="proxy" label="LiteLLM Proxy">
 
-1. Setup config.yaml
+1. 配置 config.yaml
 
 ```yaml
 model_list:
@@ -64,7 +63,7 @@ litellm_settings:
   callbacks: ["arize"]
 ```
 
-2. Set your credentials
+2. 设置你的凭据
 
 ```shell
 LITELLM_OTEL_V2=true
@@ -73,13 +72,13 @@ ARIZE_API_KEY="your-api-key"
 ARIZE_PROJECT_NAME="your-project-name"   # recommended: names the project traces land in
 ```
 
-3. Start LiteLLM Proxy
+3. 启动 LiteLLM 代理服务器
 
 ```bash
 litellm --config /path/to/config.yaml
 ```
 
-4. Test it!
+4. 测试一下！
 
 ```bash
 curl -L -X POST 'http://0.0.0.0:4000/v1/chat/completions' \
@@ -99,51 +98,51 @@ curl -L -X POST 'http://0.0.0.0:4000/v1/chat/completions' \
 </TabItem>
 </Tabs>
 
-## What Arize renders
+## Arize 会展示什么
 
-Open your Arize project; the trace appears under the project named by `ARIZE_PROJECT_NAME`. Each request shows up as a `chat <model>` span under the request root.
+打开你的 Arize 项目；追踪记录会出现在 `ARIZE_PROJECT_NAME` 指定的项目下。每个请求都会在请求根节点下显示为一个 `chat <model>` span。
 
-The `openinference` mapper stamps the OpenInference vocabulary onto the LLM-call span alongside the canonical `gen_ai.*` keys, so Arize reads its native schema without dropping the canonical ones. That covers `llm.model_name` and `llm.provider`, the `llm.token_count.*` usage split, `llm.invocation_parameters`, the `llm.input_messages.*` and `llm.output_messages.*` message arrays when content capture is on, and `llm.tools.*` for tool definitions. See the [full attribute table](./opentelemetry_v2#seeing-your-traces) or the [OpenInference spec](https://github.com/Arize-ai/openinference/blob/main/spec/semantic_conventions.md) for the definitive vocabulary.
+`openinference` 映射器会在 LLM 调用 span 上，把 OpenInference 词汇与规范的 `gen_ai.*` 键一并打上，因此 Arize 能读取它的原生架构，同时不会丢失规范键。这涵盖 `llm.model_name` 与 `llm.provider`、`llm.token_count.*` 用量拆分、`llm.invocation_parameters`、内容捕获开启时的 `llm.input_messages.*` 与 `llm.output_messages.*` 消息数组，以及工具定义对应的 `llm.tools.*`。权威词汇表见[完整属性表](./opentelemetry_v2#seeing-your-traces)或 [OpenInference 规范](https://github.com/Arize-ai/openinference/blob/main/spec/semantic_conventions.md)。
 
-The mapper also writes each assistant tool call as structured `llm.output_messages.{idx}.message.tool_calls.{idx}.tool_call.*` attributes and the allowlisted request metadata as a `metadata` attribute, so Arize's LLM view shows the tool name and arguments and the metadata panel fills from the same allowlist as `litellm.metadata.*`. Before, a tool-calling reply showed up as `{"role": "assistant", "content": null}` with an empty metadata panel. See [OpenInference tool calls and metadata](./opentelemetry_v2#openinference-tool-calls-and-metadata) for the attributes, the `mapper_names` setting, and the attribute budget.
+该映射器还会把每一条助手工具调用写成结构化的 `llm.output_messages.{idx}.message.tool_calls.{idx}.tool_call.*` 属性，并把白名单内的请求元数据写成 `metadata` 属性，因此 Arize 的 LLM 视图能展示工具名称与参数，元数据面板也会用与 `litellm.metadata.*` 相同的白名单填充。在此之前，一次工具调用回复只会显示为 `{"role": "assistant", "content": null}`，且元数据面板为空。相关属性、`mapper_names` 设置与属性预算见 [OpenInference 工具调用与元数据](./opentelemetry_v2#openinference-tool-calls-and-metadata)。
 
-The `arize` preset names the `openinference` mapper for you, so no extra setting is needed. `MAPPER_NAMES` (or `callback_settings.otel.mapper_names`) only comes into play when you ship Arize-bound spans through your own collector on the generic OTLP path.
+`arize` 预设已经替你指定了 `openinference` 映射器，所以无需额外设置。只有当你通过通用 OTLP 路径、经由自己的采集器转发发往 Arize 的 span 时，才需要用到 `MAPPER_NAMES`（或 `callback_settings.otel.mapper_names`）。
 
 ![LiteLLM trace in Arize](/img/observability/otel_v2_arize.png)
 
-## Configuration
+## 配置
 
-| Variable | Required | Notes |
+| 变量 | 是否必填 | 说明 |
 |---|---|---|
-| `ARIZE_SPACE_ID` | Yes | `ARIZE_SPACE_KEY` is the deprecated name and is still read for backward compatibility; prefer `ARIZE_SPACE_ID` in new configs |
-| `ARIZE_API_KEY` | Yes | |
-| `ARIZE_PROJECT_NAME` | No | Names the project traces land in. Nothing enforces it and spans are not rejected without it, but set it so your traces are grouped where you expect |
-| `ARIZE_ENDPOINT` | No | gRPC endpoint, defaults to `https://otlp.arize.com/v1` |
-| `ARIZE_HTTP_ENDPOINT` | No | Use instead of `ARIZE_ENDPOINT` to export over HTTP |
+| `ARIZE_SPACE_ID` | 是 | `ARIZE_SPACE_KEY` 是已弃用的旧名，为向后兼容仍会读取；新配置请使用 `ARIZE_SPACE_ID` |
+| `ARIZE_API_KEY` | 是 | |
+| `ARIZE_PROJECT_NAME` | 否 | 指定追踪记录落入的项目名。没有强制校验，缺少它 span 也不会被拒收，但建议设置，确保追踪数据按预期分组 |
+| `ARIZE_ENDPOINT` | 否 | gRPC 端点，默认 `https://otlp.arize.com/v1` |
+| `ARIZE_HTTP_ENDPOINT` | 否 | 若要走 HTTP 导出，用它替代 `ARIZE_ENDPOINT` |
 
-Setting `ARIZE_ENDPOINT` selects gRPC and `ARIZE_HTTP_ENDPOINT` selects HTTP; if neither is set, litellm uses the gRPC default.
+设置 `ARIZE_ENDPOINT` 表示走 gRPC，设置 `ARIZE_HTTP_ENDPOINT` 表示走 HTTP；两者都未设置时，litellm 使用 gRPC 默认值。
 
-## Advanced
+## 高级用法
 
-### Send to Arize and another backend at once
+### 同时发送到 Arize 与其他后端
 
-Presets compose, so listing more than one sends the same traces to each destination in that tool's native format:
+各预设可以组合使用，列出多个回调即可把同一批追踪数据以各家工具的原生格式分别发送：
 
 ```yaml
 litellm_settings:
   callbacks: ["arize", "langfuse_otel"]
 ```
 
-### Per-team and per-key credentials {#pass-arize-spacekey-per-request}
+### 按团队与按密钥配置凭据 {#pass-arize-spacekey-per-request}
 
-Arize supports per-request credentials, so different teams or keys can log to different Arize spaces without running separate proxies. Set `arize_space_id` and `arize_api_key` on the team or key as described in [per-key / per-team credentials](./opentelemetry_v2#per-key--per-team-credentials-multi-tenant).
+Arize 支持按请求携带凭据，因此不同团队或不同密钥可以写入不同的 Arize 空间，无需另起代理。按[按密钥 / 按团队凭据](./opentelemetry_v2#per-key--per-team-credentials-multi-tenant)的说明，在团队或密钥上设置 `arize_space_id` 与 `arize_api_key`。
 
-## Full OpenTelemetry reference
+## OpenTelemetry 完整参考
 
-This page covers the Arize-specific setup. For span attributes, prompt and response capture, metrics, distributed tracing, and which routes are traced, see the [OpenTelemetry v2 guide](./opentelemetry_v2).
+本页只覆盖 Arize 专属的配置。span 属性、提示词与响应捕获、指标、分布式追踪，以及哪些路由会被追踪，请参见 [OpenTelemetry v2 指南](./opentelemetry_v2)。
 
-## Support & Talk to Founders
+## 支持与交流
 
-- [Schedule Demo 👋](https://calendly.com/d/4mp-gd3-k5k/berriai-1-1-onboarding-litellm-hosted-version)
-- [Community Discord 💭](https://discord.gg/wuPM9dRgDw)
-- Our emails ✉️ ishaan@berri.ai / krrish@berri.ai
+- [预约演示 👋](https://calendly.com/d/4mp-gd3-k5k/berriai-1-1-onboarding-litellm-hosted-version)
+- [社区 Discord 💭](https://discord.gg/wuPM9dRgDw)
+- 我们的邮箱 ✉️：ishaan@berri.ai / krrish@berri.ai

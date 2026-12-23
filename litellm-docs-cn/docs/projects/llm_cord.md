@@ -1,5 +1,6 @@
 # llmcord.py
 
-llmcord.py lets you and your friends chat with LLMs directly in your Discord server. It works with practically any LLM, remote or locally hosted.
+llmcord.py 让你和你的朋友可以直接在自己的 Discord 服务器里与 LLM 聊天。它几乎兼容任何 LLM，无论远程托管还是本地部署。
 
-Github: https://github.com/jakobdylanc/discord-llm-chatbot
+Github：https://github.com/jakobdylanc/discord-llm-chatbot
+

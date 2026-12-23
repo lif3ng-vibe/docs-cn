@@ -1,18 +1,18 @@
-# Callbacks
+# 回调（Callbacks）
 
-## Use Callbacks to send Output Data to Posthog, Sentry etc
+## 使用回调将输出数据发送到 PostHog、Sentry 等平台
 
-liteLLM provides `input_callbacks`, `success_callbacks` and `failure_callbacks`, making it easy for you to send data to a particular provider depending on the status of your responses.
+LiteLLM 提供 `input_callbacks`、`success_callbacks` 与 `failure_callbacks`，让你可以根据响应的状态轻松把数据发送给特定的提供商。
 
 :::tip
-**New to LiteLLM Callbacks?**
+**刚开始接触 LiteLLM 回调？**
 
-- For proxy/server logging and observability, see the [Proxy Logging Guide](https://docs.litellm.ai/docs/proxy/logging).
-- To write your own callback logic, see the [Custom Callbacks Guide](https://docs.litellm.ai/docs/observability/custom_callback).
+- 代理服务器日志与可观测性相关内容，参见[代理日志指南](https://docs.litellm.ai/docs/proxy/logging)。
+- 想编写自己的回调逻辑，参见[自定义回调指南](https://docs.litellm.ai/docs/observability/custom_callback)。
 :::
 
 
-### Supported Callback Integrations
+### 支持的回调集成
 
 - [Lunary](https://lunary.ai/docs)
 - [Langfuse](https://langfuse.com/docs)
@@ -26,18 +26,18 @@ liteLLM provides `input_callbacks`, `success_callbacks` and `failure_callbacks`,
 - [Arize](https://docs.arize.com/)
 - [PromptLayer](https://docs.promptlayer.com/)
 
-This is **not** an extensive list. Please check the dropdown for all logging integrations.
+这份列表**并不**完整。请查看下拉菜单以获取全部日志集成。
 
-### Related Cookbooks
-Try out our cookbooks for code snippets and interactive demos:
+### 相关 Cookbook
+欢迎试用我们的 cookbook，获取代码片段与交互式演示：
 
-- [Langfuse Callback Example (Colab)](https://colab.research.google.com/github/BerriAI/litellm/blob/main/cookbook/logging_observability/LiteLLM_Langfuse.ipynb)
-- [Lunary Callback Example (Colab)](https://colab.research.google.com/github/BerriAI/litellm/blob/main/cookbook/logging_observability/LiteLLM_Lunary.ipynb)
-- [Arize Callback Example (Colab)](https://colab.research.google.com/github/BerriAI/litellm/blob/main/cookbook/logging_observability/LiteLLM_Arize.ipynb)
-- [Proxy + Langfuse Callback Example (Colab)](https://colab.research.google.com/github/BerriAI/litellm/blob/main/cookbook/logging_observability/LiteLLM_Proxy_Langfuse.ipynb)
-- [PromptLayer Callback Example (Colab)](https://colab.research.google.com/github/BerriAI/litellm/blob/main/cookbook/LiteLLM_PromptLayer.ipynb)
+- [Langfuse 回调示例（Colab）](https://colab.research.google.com/github/BerriAI/litellm/blob/main/cookbook/logging_observability/LiteLLM_Langfuse.ipynb)
+- [Lunary 回调示例（Colab）](https://colab.research.google.com/github/BerriAI/litellm/blob/main/cookbook/logging_observability/LiteLLM_Lunary.ipynb)
+- [Arize 回调示例（Colab）](https://colab.research.google.com/github/BerriAI/litellm/blob/main/cookbook/logging_observability/LiteLLM_Arize.ipynb)
+- [代理 + Langfuse 回调示例（Colab）](https://colab.research.google.com/github/BerriAI/litellm/blob/main/cookbook/logging_observability/LiteLLM_Proxy_Langfuse.ipynb)
+- [PromptLayer 回调示例（Colab）](https://colab.research.google.com/github/BerriAI/litellm/blob/main/cookbook/LiteLLM_PromptLayer.ipynb)
 
-### Quick Start
+### 快速开始
 
 ```python
 from litellm import completion

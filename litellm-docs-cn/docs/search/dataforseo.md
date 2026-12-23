@@ -1,17 +1,17 @@
-# DataForSEO Search
+# DataForSEO 搜索
 
-**Get API Access:** [DataForSEO](https://dataforseo.com/)
+**获取 API 访问权限：** [DataForSEO](https://dataforseo.com/)
 
-## Setup
+## 配置
 
-1. Go to [DataForSEO](https://dataforseo.com/) and create an account
-2. Navigate to your account dashboard
-3. Generate API credentials:
-   - You'll receive a **login** (username)
-   - You'll receive a **password**
-4. Set up your environment variables:
-   - `DATAFORSEO_LOGIN` - Your DataForSEO login/username
-   - `DATAFORSEO_PASSWORD` - Your DataForSEO password
+1. 前往 [DataForSEO](https://dataforseo.com/) 并创建一个账号
+2. 进入你的账号仪表板
+3. 生成 API 凭证：
+   - 你会拿到一个 **login**（用户名）
+   - 你会拿到一个 **password**（密码）
+4. 设置你的环境变量：
+   - `DATAFORSEO_LOGIN` - 你的 DataForSEO 登录名/用户名
+   - `DATAFORSEO_PASSWORD` - 你的 DataForSEO 密码
 
 ## LiteLLM Python SDK
 
@@ -29,9 +29,9 @@ response = search(
 )
 ```
 
-## LiteLLM AI Gateway
+## LiteLLM AI 网关
 
-### 1. Setup config.yaml
+### 1. 配置 config.yaml
 
 ```yaml showLineNumbers title="config.yaml"
 model_list:
@@ -46,9 +46,9 @@ search_tools:
       search_provider: dataforseo
 ```
 
-The proxy reads `DATAFORSEO_LOGIN` and `DATAFORSEO_PASSWORD` from its environment, so no `api_key` is needed. To pass credentials explicitly, set `api_key` to a single `login:password` string, either literally or from one env var such as `api_key: os.environ/DATAFORSEO_API_KEY` where `DATAFORSEO_API_KEY=your-login:your-password`. Two `os.environ/` references joined by `:` are not resolved
+代理会从自身环境读取 `DATAFORSEO_LOGIN` 与 `DATAFORSEO_PASSWORD`，因此不需要 `api_key`。若要显式传入凭证，请把 `api_key` 设为单个 `login:password` 形式的字符串——可以直接写死，也可以取自一个环境变量，例如 `api_key: os.environ/DATAFORSEO_API_KEY`，其中 `DATAFORSEO_API_KEY=your-login:your-password`。用 `:` 连接的两个 `os.environ/` 引用不会被解析
 
-### 2. Start the proxy
+### 2. 启动代理
 
 ```bash
 litellm --config /path/to/config.yaml
@@ -56,7 +56,7 @@ litellm --config /path/to/config.yaml
 # RUNNING on http://0.0.0.0:4000
 ```
 
-### 3. Test the search endpoint
+### 3. 测试搜索端点
 
 ```bash showLineNumbers title="Test Request"
 curl http://0.0.0.0:4000/v1/search/dataforseo-search \
@@ -68,7 +68,7 @@ curl http://0.0.0.0:4000/v1/search/dataforseo-search \
   }'
 ```
 
-## Provider-specific Parameters
+## 提供商特有参数
 
 ```python showLineNumbers title="DataForSEO Search with Provider-specific Parameters"
 import os
@@ -89,4 +89,3 @@ response = search(
     os="windows"                   # Operating system
 )
 ```
-

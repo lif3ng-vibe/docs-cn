@@ -4,14 +4,14 @@ import TabItem from '@theme/TabItem';
 
 # Argilla
 
-Argilla is a collaborative annotation tool for AI engineers and domain experts who need to build high-quality datasets for their projects.
+Argilla 是一款面向 AI 工程师与领域专家的协作式标注工具，帮助他们为项目构建高质量数据集。
 
 
-## Getting Started
+## 入门
 
-To log the data to Argilla, first you need to deploy the Argilla server. If you have not deployed the Argilla server, please follow the instructions [here](https://docs.argilla.io/latest/getting_started/quickstart/).
+要把日志数据写入 Argilla，首先需要部署 Argilla 服务器。如果尚未部署，请按照[这里](https://docs.argilla.io/latest/getting_started/quickstart/)的说明操作。
 
-Next, you will need to configure and create the Argilla dataset.
+接下来，你需要配置并创建 Argilla 数据集。
 
 ```python
 import argilla as rg
@@ -44,10 +44,10 @@ dataset = rg.Dataset(
 dataset.create()
 ```
 
-For further configuration, please refer to the [Argilla documentation](https://docs.argilla.io/latest/how_to_guides/dataset/).
+更多配置方式请参考 [Argilla 文档](https://docs.argilla.io/latest/how_to_guides/dataset/)。
 
 
-## Usage
+## 用法
 
 <Tabs>
 <TabItem value="sdk" label="SDK">
@@ -93,13 +93,13 @@ litellm_settings:
 </TabItem>
 </Tabs>
 
-## Example Output
+## 输出示例
 
 <Image img={require('../../img/argilla.png')} />
 
-## Add sampling rate to Argilla calls
+## 为 Argilla 调用添加采样率
 
-To just log a sample of calls to argilla, add `ARGILLA_SAMPLING_RATE` to your env vars.
+如果只想记录一部分调用到 Argilla，可以在环境变量中加入 `ARGILLA_SAMPLING_RATE`。
 
 ```bash
 ARGILLA_SAMPLING_RATE=0.1 # log 10% of calls to argilla

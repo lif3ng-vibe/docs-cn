@@ -1,15 +1,15 @@
-# APISerpent Search
+# APISerpent 搜索
 
-**Get API Key:** [https://apiserpent.com](https://apiserpent.com)
+**获取 API 密钥：** [https://apiserpent.com](https://apiserpent.com)
 
-[APISerpent](https://apiserpent.com) is a multi-engine SERP API (Google, Bing, Yahoo, DuckDuckGo) with two endpoints, selected with the `deep` flag:
+[APISerpent](https://apiserpent.com) 是一个多引擎 SERP API（Google、Bing、Yahoo、DuckDuckGo），提供两个端点，由 `deep` 标志选择：
 
-| Mode | Endpoint | `deep` | Results |
+| 模式 | 端点 | `deep` | 结果数 |
 |---|---|---|---|
-| **Quick search** (default) | `https://apiserpent.com/api/search/quick` | `False` | `num` 1–100 |
-| **Deep search** | `https://apiserpent.com/api/search` | `True` | `num` 10–100 |
+| **快速搜索**（默认） | `https://apiserpent.com/api/search/quick` | `False` | `num` 1–100 |
+| **深度搜索** | `https://apiserpent.com/api/search` | `True` | `num` 10–100 |
 
-Both modes are billed at $0.60 per 1k searches.
+两种模式均按每 1000 次搜索 $0.60 计费。
 
 ## LiteLLM Python SDK
 
@@ -30,7 +30,7 @@ for result in response.results:
     print(f"Snippet: {result.snippet}\n")
 ```
 
-### Deep search
+### 深度搜索
 
 ```python showLineNumbers title="APISerpent Deep Search"
 from litellm import search
@@ -43,9 +43,9 @@ response = search(
 )
 ```
 
-## LiteLLM AI Gateway
+## LiteLLM AI 网关
 
-### 1. Setup config.yaml
+### 1. 配置 config.yaml
 
 ```yaml showLineNumbers title="config.yaml"
 model_list:
@@ -61,7 +61,7 @@ search_tools:
       api_key: os.environ/APISERPENT_API_KEY
 ```
 
-### 2. Start the proxy
+### 2. 启动代理
 
 ```bash
 litellm --config /path/to/config.yaml
@@ -69,7 +69,7 @@ litellm --config /path/to/config.yaml
 # RUNNING on http://0.0.0.0:4000
 ```
 
-### 3. Test the search endpoint
+### 3. 测试搜索端点
 
 ```bash showLineNumbers title="Test Request"
 curl http://0.0.0.0:4000/v1/search/apiserpent-search \
@@ -81,9 +81,9 @@ curl http://0.0.0.0:4000/v1/search/apiserpent-search \
   }'
 ```
 
-## Unified Parameters
+## 统一参数
 
-APISerpent supports the standard Perplexity unified spec parameters:
+APISerpent 支持标准的 Perplexity 统一规范参数：
 
 ```python showLineNumbers title="APISerpent Search with unified parameters"
 from litellm import search
@@ -97,16 +97,16 @@ response = search(
 )
 ```
 
-| Unified spec parameter | Mapped to APISerpent parameter |
+| 统一规范参数 | 映射到的 APISerpent 参数 |
 |---|---|
-| `max_results` | `num` (clamped: 1–100 quick, 10–100 deep) |
-| `search_domain_filter` | `site:` clauses appended to `q` |
-| `country` | `country` (lowercased) |
-| `max_tokens_per_page` | _ignored (no equivalent)_ |
+| `max_results` | `num`（会被钳制：快速 1–100，深度 10–100） |
+| `search_domain_filter` | 追加到 `q` 后的 `site:` 子句 |
+| `country` | `country`（转为小写） |
+| `max_tokens_per_page` | _已忽略（无对应参数）_ |
 
-## Provider-specific Parameters
+## 提供商特有参数
 
-Pass any APISerpent-specific parameter as a keyword argument:
+任何 APISerpent 特有的参数都可以作为关键字参数传入：
 
 ```python showLineNumbers title="APISerpent Search with Provider-specific Parameters"
 import os
@@ -128,19 +128,19 @@ response = search(
 )
 ```
 
-| Parameter | Type | Description |
+| 参数 | 类型 | 描述 |
 |---|---|---|
-| `engine` | string | `google` (default), `bing`, `yahoo`, or `ddg` |
-| `country` | string | Country code for localized results (default `us`) |
-| `language` | string | 2-letter ISO language code (e.g. `en`, `es`, `de`) |
-| `freshness` | string | Time filter: `h`, `d`, `7d`, `w`, `m`, `y` |
-| `safe` | string | SafeSearch: `off`, `moderate`, or `strict` |
-| `pages` | integer | Number of pages to scrape (1–10) |
-| `format` | string | `full` (default) or `simple` |
-| `pixel_position` | boolean | Include pixel coordinates (paid tiers only) |
+| `engine` | string | `google`（默认）、`bing`、`yahoo` 或 `ddg` |
+| `country` | string | 用于本地化结果的国家/地区代码（默认 `us`） |
+| `language` | string | 两位 ISO 语言代码（例如 `en`、`es`、`de`） |
+| `freshness` | string | 时间过滤：`h`、`d`、`7d`、`w`、`m`、`y` |
+| `safe` | string | SafeSearch：`off`、`moderate` 或 `strict` |
+| `pages` | integer | 要抓取的页数（1–10） |
+| `format` | string | `full`（默认）或 `simple` |
+| `pixel_position` | boolean | 是否包含像素坐标（仅限付费层） |
 
-`num` is clamped to its valid range (1–100 for quick search, 10–100 for deep) and `pages` must be 1–10; out-of-range values raise a `ValueError`.
+`num` 会被钳制到其有效区间（快速搜索为 1–100，深度搜索为 10–100），`pages` 必须在 1–10 之间；超出范围的值会抛出 `ValueError`。
 
-## Response Notes
+## 响应说明
 
-APISerpent's full-format response nests results under `results.organic`. The LiteLLM adapter maps each organic result's `title`, `url`, and `snippet` into the unified [`SearchResponse`](/docs/search#response-format) shape.
+APISerpent 的 full 格式响应把结果嵌套在 `results.organic` 下。LiteLLM 适配器会把每条 organic 结果的 `title`、`url` 与 `snippet` 映射进统一的 [`SearchResponse`](/docs/search#response-format) 结构。

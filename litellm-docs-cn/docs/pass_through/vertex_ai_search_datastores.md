@@ -1,22 +1,22 @@
-# Vertex AI Search Datastores (Pass-through)
+# Vertex AI Search 数据存储（透传）
 
-Call the Vertex AI Discovery Engine Search API through LiteLLM, using Google's native request and response shapes.
+通过 LiteLLM 调用 Vertex AI Discovery Engine Search API，使用 Google 原生的请求与响应结构。
 
-Provider Doc: https://cloud.google.com/generative-ai-app-builder/docs/reference/rest/v1/projects.locations.dataStores.servingConfigs/search
+提供商文档：https://cloud.google.com/generative-ai-app-builder/docs/reference/rest/v1/projects.locations.dataStores.servingConfigs/search
 
-:::tip[Want the unified API instead?]
-This page is the raw Google API through the proxy. If you want to query the datastore through the OpenAI-compatible `POST /v1/vector_stores/{id}/search` endpoint, or use it for RAG in `/chat/completions`, register it as a [managed vector store](../vector_stores/managed_vector_stores.md) (provider `vertex_ai/search_api`).
+:::tip[想用统一 API？]
+本页面介绍的是经由代理访问的原始 Google API。如果你想通过兼容 OpenAI 的 `POST /v1/vector_stores/{id}/search` 端点查询数据存储，或者想在 `/chat/completions` 中把它用于 RAG，请把它注册为[托管向量存储](../vector_stores/managed_vector_stores.md)（提供商 `vertex_ai/search_api`）。
 :::
 
-## What you get
+## 你能得到什么
 
-- The full Discovery Engine API surface, unchanged.
-- Configure credentials once on the proxy, use everywhere.
-- If the datastore id in the URL is registered as a [managed vector store](../vector_stores/managed_vector_stores.md), LiteLLM resolves its project and credentials from the registration automatically.
+- 完整的 Discovery Engine API 面，保持原样。
+- 在代理上配置一次凭证，处处可用。
+- 如果 URL 中的数据存储 ID 已注册为[托管向量存储](../vector_stores/managed_vector_stores.md)，LiteLLM 会自动从注册信息中解析出它的项目与凭证。
 
-## Quick Start
+## 快速上手
 
-**Step 1. Set credentials**
+**第 1 步：设置凭证**
 
 ```bash
 export DEFAULT_VERTEXAI_PROJECT="your-project-id"
@@ -24,13 +24,13 @@ export DEFAULT_VERTEXAI_LOCATION="us-central1"
 export DEFAULT_GOOGLE_APPLICATION_CREDENTIALS="/path/to/credentials.json"
 ```
 
-**Step 2. Start proxy**
+**第 2 步：启动代理**
 
 ```bash
 litellm
 ```
 
-**Step 3. Search your datastore**
+**第 3 步：搜索你的数据存储**
 
 ```bash
 curl -X POST \
@@ -43,15 +43,15 @@ curl -X POST \
   }'
 ```
 
-## Endpoint
+## 端点
 
 `{PROXY_BASE_URL}/vertex_ai/discovery/{endpoint:path}`
 
-Routes to `https://discoveryengine.googleapis.com`
+路由到 `https://discoveryengine.googleapis.com`
 
-## Examples
+## 示例
 
-### Search with Filters
+### 带过滤条件的搜索
 
 ```bash
 curl -X POST \

@@ -2,22 +2,22 @@ import Image from '@theme/IdealImage';
 
 # DeepEval
 
-### What is DeepEval?
-[DeepEval](https://deepeval.com) is an open-source evaluation framework for LLMs ([Github](https://github.com/confident-ai/deepeval)). 
+### DeepEval 是什么？
+[DeepEval](https://deepeval.com) 是一款开源的 LLM 评估框架（[Github](https://github.com/confident-ai/deepeval)）。 
 
-### What is Confident AI?
+### Confident AI 是什么？
 
-[Confident AI](https://documentation.confident-ai.com) (the ***deepeval*** platfrom) offers an Observatory for teams to trace and monitor LLM applications. Think Datadog for LLM apps. The observatory allows you to:
+[Confident AI](https://documentation.confident-ai.com)（即 ***deepeval*** 平台）为团队提供 Observatory，用于追踪与监控 LLM 应用，可以理解为 LLM 应用领域的 Datadog。通过 Observatory 你可以：
 
-- Detect and debug issues in your LLM applications in real-time
-- Search and analyze historical generation data with powerful filters
-- Collect human feedback on model responses
-- Run evaluations to measure and improve performance
-- Track costs and latency to optimize resource usage
+- 实时发现并调试 LLM 应用中的问题
+- 用强大的过滤器搜索与分析历史生成数据
+- 收集用户对模型响应的人工反馈
+- 运行评估来度量并改进性能
+- 追踪成本与延迟，优化资源使用
 
 <Image img={require('../../img/deepeval_dashboard.png')} />
 
-### Quickstart
+### 快速上手
 
 ```python
 import os
@@ -45,11 +45,11 @@ print(response)
 ```
 
 :::info
-You can obtain your `CONFIDENT_API_KEY` by logging into [Confident AI](https://app.confident-ai.com/project) platform. 
+登录 [Confident AI](https://app.confident-ai.com/project) 平台即可获取你的 `CONFIDENT_API_KEY`。 
 :::
 
-## Support & Talk with Deepeval team
-- [Confident AI Docs 📝](https://documentation.confident-ai.com)
-- [Platform 🚀](https://confident-ai.com)
-- [Community Discord 💭](https://discord.gg/wuPM9dRgDw)
-- Support ✉️ support@confident-ai.com
+## 支持与 Deepeval 团队交流
+- [Confident AI 文档 📝](https://documentation.confident-ai.com)
+- [平台 🚀](https://confident-ai.com)
+- [社区 Discord 💭](https://discord.gg/wuPM9dRgDw)
+- 支持邮箱 ✉️ support@confident-ai.com

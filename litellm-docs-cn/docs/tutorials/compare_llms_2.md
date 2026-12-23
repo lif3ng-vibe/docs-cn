@@ -1,17 +1,15 @@
 import Image from '@theme/IdealImage';
 
-# Comparing LLMs on a Test Set using LiteLLM
+# 使用 LiteLLM 在测试集上比较多个 LLM
 
 
 <div class="cell markdown" id="L-W4C3SgClxl">
 
-LiteLLM allows you to use any LLM as a drop in replacement for
-`gpt-3.5-turbo`
+LiteLLM 允许你把任意 LLM 当作 `gpt-3.5-turbo` 的即插即用替代品
 
-This notebook walks through how you can compare GPT-4 vs Claude-2 on a
-given test set using litellm
+本笔记带你走一遍如何使用 litellm 在给定的测试集上比较 GPT-4 与 Claude-2
 
-## Output at the end of this tutorial:
+## 本教程末尾的输出效果：
 <Image img={require('../../img/compare_llms.png')} />
 <br></br>
 
@@ -65,9 +63,9 @@ os.environ['ANTHROPIC_API_KEY'] = ""
 
 <div class="cell markdown" id="Ktn25dfKEJF1">
 
-## Calling gpt-3.5-turbo and claude-2 on the same questions
+## 在同样的问题上调用 gpt-3.5-turbo 和 claude-2
 
-## LiteLLM `completion()` allows you to call all LLMs in the same format
+## LiteLLM 的 `completion()` 让你用同一种格式调用所有 LLM
 
 </div>
 
@@ -100,7 +98,7 @@ for question in questions:
 
 <div class="cell markdown" id="RkEXhXxCDN77">
 
-## Visualizing Results
+## 可视化结果
 
 </div>
 
@@ -117,7 +115,8 @@ df = pd.DataFrame(results, columns=columns)
 
 df
 ```
-## Output Table
+## 输出表格
 <Image img={require('../../img/compare_llms.png')} />
 
 </div>
+

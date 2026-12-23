@@ -1,10 +1,10 @@
-# Nimble Search
+# Nimble 搜索
 
-**Get API Key:** [https://online.nimbleway.com/settings/api-keys](https://online.nimbleway.com/settings/api-keys)
+**获取 API 密钥：** [https://online.nimbleway.com/settings/api-keys](https://online.nimbleway.com/settings/api-keys)
 
 :::info
 
-Supported from LiteLLM v1.98.0+
+自 LiteLLM v1.98.0 及以上版本支持
 :::
 
 ## LiteLLM Python SDK
@@ -22,9 +22,9 @@ response = search(
 )
 ```
 
-## LiteLLM AI Gateway
+## LiteLLM AI 网关
 
-### 1. Setup config.yaml
+### 1. 配置 config.yaml
 
 ```yaml showLineNumbers title="config.yaml"
 model_list:
@@ -40,7 +40,7 @@ search_tools:
       api_key: os.environ/NIMBLE_API_KEY
 ```
 
-### 2. Start the proxy
+### 2. 启动代理
 
 ```bash
 litellm --config /path/to/config.yaml
@@ -48,7 +48,7 @@ litellm --config /path/to/config.yaml
 # RUNNING on http://0.0.0.0:4000
 ```
 
-### 3. Test the search endpoint
+### 3. 测试搜索端点
 
 ```bash showLineNumbers title="Test Request"
 curl http://0.0.0.0:4000/v1/search/nimble-search \
@@ -60,7 +60,7 @@ curl http://0.0.0.0:4000/v1/search/nimble-search \
   }'
 ```
 
-## Provider-specific Parameters
+## 提供商特有参数
 
 ```python showLineNumbers title="Nimble Search with Provider-specific Parameters"
 import os
@@ -81,6 +81,6 @@ response = search(
 )
 ```
 
-Domains can be restricted either through the unified `search_domain_filter`, where a `-` prefix excludes a host, or through Nimble's own `include_domains` and `exclude_domains`, which win when both are given. See the [Nimble Search API reference](https://docs.nimbleway.com/api-reference/search/search) for the full parameter set, including `content_type`, `start_date` and `end_date`.
+域名限制既可以通过统一的 `search_domain_filter` 来设置（以 `-` 为前缀表示排除某个主机），也可以通过 Nimble 自己的 `include_domains` 与 `exclude_domains` 来设置；两者同时给出时，后者优先。完整参数集（包括 `content_type`、`start_date` 与 `end_date`）见 [Nimble Search API 参考](https://docs.nimbleway.com/api-reference/search/search)。
 
-Set `NIMBLE_API_BASE` to override the default `https://sdk.nimbleway.com/v2` endpoint.
+设置 `NIMBLE_API_BASE` 即可覆盖默认的 `https://sdk.nimbleway.com/v2` 端点。

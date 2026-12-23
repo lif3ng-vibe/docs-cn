@@ -1,39 +1,39 @@
 # TinyFish Agent
 
-Pass-through endpoints for the [TinyFish Agent API](https://docs.tinyfish.ai/agent-api), goal-based web automation in native format (no translation). Point the official TinyFish SDK at the proxy and it works unchanged
+面向 [TinyFish Agent API](https://docs.tinyfish.ai/agent-api) 的透传端点，以原生格式提供基于目标的网页自动化（不做任何转换）。把官方 TinyFish SDK 指向代理即可原样工作
 
-| Feature | Supported | Notes |
+| 功能 | 支持情况 | 说明 |
 |---------|-----------|-------|
-| Cost Tracking | ✅ | `COMPLETED` runs billed as `num_of_steps x $0.016` (TinyFish's published rate) |
-| Logging | ✅ | Runs logged as model `tinyfish/automation-run` |
-| End-user Tracking | ❌ | [Tell us if you need this](https://github.com/BerriAI/litellm/issues/new) |
-| Streaming | ✅ | `run-sse` progress events relayed live |
+| 成本追踪 | ✅ | `COMPLETED` 的运行按 `num_of_steps x $0.016` 计费（TinyFish 公开费率） |
+| 日志 | ✅ | 运行以模型 `tinyfish/automation-run` 记录日志 |
+| 终端用户追踪 | ❌ | [如需此能力请告诉我们](https://github.com/BerriAI/litellm/issues/new) |
+| 流式 | ✅ | `run-sse` 的进度事件实时转发 |
 
-Just replace `https://agent.tinyfish.ai` with `LITELLM_PROXY_BASE_URL/tinyfish` 🚀
+只需把 `https://agent.tinyfish.ai` 替换为 `LITELLM_PROXY_BASE_URL/tinyfish` 🚀
 
-**Supported endpoints:**
+**支持的端点：**
 
-| Endpoint | Method | Description |
+| 端点 | 方法 | 描述 |
 |----------|--------|-------------|
-| `/v1/automation/run` | POST | Run an automation to completion (blocking) |
-| `/v1/automation/run-async` | POST | Submit a run, poll for the result |
-| `/v1/automation/run-sse` | POST | Run with live SSE progress events |
-| `/v1/runs/{id}` | GET | Run status and result |
-| `/v1/runs/{id}/cancel` | POST | Cancel a run |
+| `/v1/automation/run` | POST | 运行一个自动化直到完成（阻塞） |
+| `/v1/automation/run-async` | POST | 提交一次运行，随后轮询结果 |
+| `/v1/automation/run-sse` | POST | 以实时 SSE 进度事件运行 |
+| `/v1/runs/{id}` | GET | 运行状态与结果 |
+| `/v1/runs/{id}/cancel` | POST | 取消一次运行 |
 
-Every other Agent API endpoint (vault, wallet, browser profiles) returns 403. All callers share the proxy's one upstream TinyFish key, so the credential and account management surface stays admin-only. The `GET /v1/runs` listing is also blocked: run ids are unguessable, so withholding the list keeps callers behind the shared key from discovering each other's runs
+其余所有 Agent API 端点（vault、wallet、浏览器 profile）都返回 403。所有调用方共用代理的唯一一把上游 TinyFish 密钥，因此凭证与账户管理的入口只保留给管理员。`GET /v1/runs` 的列表接口同样被封锁：run id 虽然不可猜测，但不开放列表可以让共用同一把密钥的调用方互相看不到对方的运行
 
-## Quick Start
+## 快速上手
 
-### 1. Add your TinyFish API key to the proxy
+### 1. 把你的 TinyFish API 密钥交给代理
 
-Set the `TINYFISH_API_KEY` environment variable on the proxy, or add a deployment with `use_in_pass_through: true`
+在代理上设置 `TINYFISH_API_KEY` 环境变量，或者添加一个 `use_in_pass_through: true` 的部署
 
 ```bash
 export TINYFISH_API_KEY="your-tinyfish-api-key"
 ```
 
-### 2. Run an automation
+### 2. 运行一个自动化
 
 ```bash
 curl http://localhost:4000/tinyfish/v1/automation/run \
@@ -45,7 +45,7 @@ curl http://localhost:4000/tinyfish/v1/automation/run \
   }'
 ```
 
-**Expected response:**
+**预期响应：**
 
 ```json
 {
@@ -59,9 +59,9 @@ curl http://localhost:4000/tinyfish/v1/automation/run \
 }
 ```
 
-### 3. Or use the official TinyFish SDK
+### 3. 或者使用官方 TinyFish SDK
 
-The SDK accepts a `base_url` with the `/tinyfish` prefix and sends the virtual key on the `X-API-Key` header, which LiteLLM accepts natively
+SDK 接受带 `/tinyfish` 前缀的 `base_url`，并把虚拟密钥放在 `X-API-Key` 请求头上，LiteLLM 原生就能接受这个请求头
 
 ```python
 from tinyfish import TinyFish
@@ -77,39 +77,39 @@ run = client.agent.run(
 print(run.status, run.num_of_steps, run.result)
 ```
 
-### 4. View logs
+### 4. 查看日志
 
-Navigate to **Logs** in the sidebar and filter by `tinyfish`. Each run shows model `tinyfish/automation-run`, the calling key, and the spend
+在侧边栏进入 **Logs**，并按 `tinyfish` 过滤。每次运行都会显示模型 `tinyfish/automation-run`、调用密钥以及花费
 
-## Spend tracking
+## 花费追踪
 
-Runs are billed `num_of_steps x $0.016` to the calling key and team:
+运行按 `num_of_steps x $0.016` 计费到调用密钥及其团队：
 
-- `POST /v1/automation/run` bills when the blocking response returns
-- `POST /v1/automation/run-async` bills exactly once: LiteLLM polls the run in the background and writes one spend log when it reaches a terminal status. Client polls of `GET /v1/runs/{id}` are never billed, no matter how many
-- `POST /v1/automation/run-sse` bills exactly once when the run reaches a terminal status, the same way: a client that disconnects mid-stream is still billed once the run completes
-- Only `COMPLETED` runs carry cost. `FAILED` and `CANCELLED` runs write a $0 spend log, matching how TinyFish invoices
-- `GET /v1/runs/{id}` and cancels never write spend logs
+- `POST /v1/automation/run` 在阻塞响应返回时计费
+- `POST /v1/automation/run-async` 只计费一次：LiteLLM 在后台轮询该运行，并在它到达终态时写入一条花费日志。客户端对 `GET /v1/runs/{id}` 的轮询永不计费，无论轮询多少次
+- `POST /v1/automation/run-sse` 在运行到达终态时同样只计费一次：即使客户端在流中途断开，运行完成后仍会计一次费
+- 只有 `COMPLETED` 的运行带成本。`FAILED` 与 `CANCELLED` 的运行会写一条 $0 的花费日志，与 TinyFish 的开票方式一致
+- `GET /v1/runs/{id}` 与取消操作永不写花费日志
 
-Override the per-step rate with the `TINYFISH_COST_PER_STEP` environment variable if your TinyFish contract prices steps differently
+如果你的 TinyFish 合同对每一步的定价不同，可以用 `TINYFISH_COST_PER_STEP` 环境变量覆盖单步费率
 
-One operational caveat: run-async and SSE billing runs in an in-memory background poller. It survives client disconnects, but a proxy restart while such a run is in flight loses that run's spend log (the run itself completes upstream unaffected)
+一个运维层面的注意事项：run-async 与 SSE 的计费由一个内存中的后台轮询器执行。它能扛住客户端断开，但如果某次运行尚在进行时代理重启，该运行的花费日志会丢失（运行本身在上游不受影响地完成）
 
-## Authenticated runs
+## 带认证的运行
 
-Request fields that run with the TinyFish account's saved logins (`use_vault`, `credential_item_ids`, `use_profile`, `profile_id`) are rejected with a 403 by default, because every caller shares the proxy's upstream key. Set `TINYFISH_ALLOW_AUTHENTICATED_RUNS=true` on the proxy to allow them
+凡是使用 TinyFish 账户已保存登录态的请求字段（`use_vault`、`credential_item_ids`、`use_profile`、`profile_id`），默认都会被 403 拒绝，因为所有调用方共用代理的上游密钥。在代理上设置 `TINYFISH_ALLOW_AUTHENTICATED_RUNS=true` 即可放行
 
-LiteLLM's generic pass-through envelope fields (`custom_body`, `stream`, `query_params`) are rejected with a 400 on this route: send the native TinyFish request body, and streaming is determined by the endpoint you call
+LiteLLM 通用的透传信封字段（`custom_body`、`stream`、`query_params`）在该路由上会被 400 拒绝：请发送原生的 TinyFish 请求体，是否流式由你调用的端点决定
 
-## Timeouts
+## 超时
 
-Blocking runs get a 1500 second upstream timeout by default, covering TinyFish's 1200 second maximum run duration. Setting `general_settings.pass_through_request_timeout` overrides it
+阻塞式运行默认有 1500 秒的上游超时，覆盖 TinyFish 1200 秒的最大运行时长。设置 `general_settings.pass_through_request_timeout` 可以覆盖它
 
-## Environment variables
+## 环境变量
 
-| Variable | Description |
+| 变量 | 描述 |
 |----------|-------------|
-| `TINYFISH_API_KEY` | TinyFish API key the proxy uses upstream |
-| `TINYFISH_AGENT_API_BASE` | Base URL for the TinyFish Agent API. Default is https://agent.tinyfish.ai; a schemeless value is treated as https |
-| `TINYFISH_COST_PER_STEP` | Per-step USD rate used for spend tracking. Default is 0.016 |
-| `TINYFISH_ALLOW_AUTHENTICATED_RUNS` | Set to `true` to allow vault and browser-profile fields in run requests |
+| `TINYFISH_API_KEY` | 代理向上游使用的 TinyFish API 密钥 |
+| `TINYFISH_AGENT_API_BASE` | TinyFish Agent API 的 base URL。默认为 https://agent.tinyfish.ai；不带协议头的值会被当作 https 处理 |
+| `TINYFISH_COST_PER_STEP` | 用于花费追踪的单步美元费率。默认为 0.016 |
+| `TINYFISH_ALLOW_AUTHENTICATED_RUNS` | 设为 `true` 即允许运行请求中携带 vault 与浏览器 profile 字段 |

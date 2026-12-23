@@ -1,6 +1,6 @@
-# Using Text Completion Format - with Completion()
+# 以文本补全（Text Completion）格式使用 Completion()
 
-If your prefer interfacing with the OpenAI Text Completion format this tutorial covers how to use LiteLLM in this format
+如果你更喜欢使用 OpenAI 文本补全（Text Completion）格式的接口，本教程介绍如何以这种格式使用 LiteLLM
 ```python
 response = openai.Completion.create(
     model="text-davinci-003",
@@ -9,8 +9,8 @@ response = openai.Completion.create(
     max_tokens=100)
 ```
 
-## Using LiteLLM in the Text Completion format
-### With gpt-3.5-turbo
+## 以文本补全格式使用 LiteLLM
+### 使用 gpt-3.5-turbo
 ```python
 from litellm import text_completion
 response = text_completion(
@@ -20,7 +20,7 @@ response = text_completion(
     max_tokens=100)
 ```
 
-### With text-davinci-003
+### 使用 text-davinci-003
 ```python
 response = text_completion(
     model="text-davinci-003",
@@ -29,7 +29,7 @@ response = text_completion(
     max_tokens=100)
 ```
 
-### With llama2
+### 使用 llama2
 ```python
 response = text_completion(
     model="together_ai/togethercomputer/llama-2-70b-chat",
