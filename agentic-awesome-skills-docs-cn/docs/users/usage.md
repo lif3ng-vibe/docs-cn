@@ -41,7 +41,7 @@ in memory, and do not apply it.
 
 当你从 GitHub 安装技能或克隆仓库后，你：
 
-✅ **已下载 3,873+ 个技能文件**到你的电脑（默认：`~/.agents/skills/`；如果你用了 `--path`，则是 `~/.agent/skills/` 这样的自定义路径）
+✅ **已下载 3,913+ 个技能文件**到你的电脑（默认：`~/.agents/skills/`；如果你用了 `--path`，则是 `~/.agent/skills/` 这样的自定义路径）
 ✅ **已让这些文件对你的 AI 助手可用**
 ❌ **并未自动全部启用它们**（它们只是静静地躺在那里等待）
 
@@ -57,7 +57,7 @@ in memory, and do not apply it.
 
 ### 技能包是什么
 
-技能包是按角色组织的**精选技能分组**。它们帮助你决定从哪些技能开始使用，也能以聚焦的插件市场插件形式提供给 Claude Code 和 Codex。
+技能包是按角色组织的**精选技能分组**。它们帮助你决定从哪些技能开始使用，也能以[聚焦的插件市场插件](https://aaskills.tech/plugins/)形式提供给 Claude Code 和 Codex。
 
 技能包提供人工精选的入围清单。你可以从技能包中单独选择技能，也可以在支持的地方安装其对应的聚焦插件市场插件。
 
@@ -233,7 +233,7 @@ Use @brainstorming to plan this feature
 
 ## 直接安装第 5 步：手动挑选技能
 
-不要试图一次用上全部 3,873+ 个技能。这里有一个合理的做法：
+不要试图一次用上全部 3,913+ 个技能。这里有一个合理的做法：
 
 如果你想在挑选技能前获得特定工具的起点，请看：
 
@@ -348,7 +348,7 @@ AI: [Creates tests, sets up CI/CD, deploys to Vercel]
 
 ### "能看到所有可用技能吗？"
 
-可以。使用 AAS Core 时，让智能体调用 `search_skills`，并用 `get_skill` 检视候选。直接安装时，你还可以：
+可以。使用 [AAS Core](https://aaskills.tech/core/) 时，让智能体调用 `search_skills`，并用 `get_skill` 检视候选。直接安装时，你还可以：
 
 1. 浏览 [CATALOG.md](../../CATALOG.md)（可搜索的列表）
 2. 运行 `ls ~/.agents/skills/`（或你实际的安装路径）
@@ -364,7 +364,7 @@ AI: [Creates tests, sets up CI/CD, deploys to Vercel]
 
 ### "能把所有技能一次性加载进模型吗？"
 
-不能。即使你本地安装了 3,873+ 个技能，也不应该把每个 `SKILL.md` 都拼接进单一系统提示词或上下文块。
+不能。即使你本地安装了 3,913+ 个技能，也不应该把每个 `SKILL.md` 都拼接进单一系统提示词或上下文块。
 
 预期用法是：
 

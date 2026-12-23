@@ -16,6 +16,16 @@ aas catalog update --cache-root /absolute/aas-cache --revision CATALOG_REVISION 
 
 对于已经从发布版本下载好的归档，追加 `--archive /absolute/catalog.tgz`；同样的完整性与兼容性检查仍然适用。一旦完成缓存，目录即可离线使用。
 
+## 检查已缓存的目录
+
+单独运行 `aas catalog status` 报告的是内置目录。要检查某个缓存副本，请提供它的缓存根目录、修订号以及导入时返回的目录摘要。也可以按需追加发布描述符中的预期归档完整性值。
+
+```sh
+aas catalog status --cache-root /absolute/aas-cache --version CATALOG_REVISION --digest 'EXACT_CATALOG_DIGEST' --integrity 'EXACT_SHA512_SRI'
+```
+
+结果请查看 `cached.status`（`verified`、`missing` 或 `invalid`）。只传 `--integrity` 不会指定缓存条目，会产生 CLI 用法错误。
+
 ## 固定本地 MCP
 
 使用导入返回的目录摘要预览配置补丁：

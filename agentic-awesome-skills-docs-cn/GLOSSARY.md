@@ -66,7 +66,8 @@ MCP（Model Context Protocol，首次出现注「（Model Context Protocol，MCP
 AAS Core、aas-core、Workbench、GitHub、npm、npx、Node、Vercel、Supabase、
 SKILL.md、AGENTS.md、CLAUDE.md、.cursorrules、mcp.json、frontmatter、
 macOS、Windows、Linux、WSL、VS Code、JetBrains、Playwright、BrowserStack、
-skillspector、agentic-awesome-skills（仓库名）、aaskills.tech
+skillspector、agentic-awesome-skills（仓库名）、aaskills.tech、skills.sh、skills CLI、
+VoltAgent / VoltAgent Claude Code Skills（仓库名与产品名）、pr-writer、systematic-debugging 等技能 ID（行内代码语境）
 
 ## 三、排版与措辞约定（全站统一）
 
@@ -83,4 +84,19 @@ skillspector、agentic-awesome-skills（仓库名）、aaskills.tech
 
 | 术语 | 候选译法 | 定稿 |
 |---|---|---|
-| （终检时填写） | | |
+| （首轮终检） | | 全站统一完成，见上表 |
+
+## 五、S1 增量批次补充（issue #26，v23.1.0，2026-12-23）
+
+| 英文 | 定稿 | 备注 |
+|---|---|---|
+| system prompt | 系统提示词 | skills-vs-mcp-tools v23 重写后的核心三分概念之一 |
+| lockfile | 锁文件 | skills.sh 语境（skills-lock.json 不译） |
+| pack | 技能包（pack） | skills.sh 的 pack；与 editorial bundle（技能包）语境区分，必要时括注原文 |
+| pack（AAS 语境） | 技能包 | specialized-plugin-roadmap 等既有用法沿用 |
+| leaderboard | 排行榜 | skills.sh |
+| offer（营销） | 这项主张 / 我们提供的东西 | marketing-skills 语境，按句取舍 |
+| brief（营销） | 需求要点 | marketing-skills |
+| Antigravity Awesome Skills → Agentic Awesome Skills | 项目更名，名称保留原文 | faq 新条目说明更名史 |
+| curated directory | 精选技能目录 | VoltAgent 仓库定性 |
+| discovery-only / available for discovery | 仅可用于发现 | 托管插件语境，沿用首轮译法 |

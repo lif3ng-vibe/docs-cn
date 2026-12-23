@@ -4,6 +4,8 @@
 
 例如，你可以让智能体调查一个失败的测试、解释原因、提出修复方案并重跑相关检查。先按照 [Codex 安装配置](codex-cli-skills.md) 或 [Claude Code 安装配置](claude-code-skills.md) 的步骤连接 Core。如果你使用 Cursor，则从它的[直接安装指南](cursor-skills.md)开始。
 
+还在犹豫从哪个入手？可以[对比开发类技能](choosing-agent-skills.md)、[跟着营销示例走一遍](marketing-skills.md)，或者[体验面向 Codex 和 ChatGPT 的托管插件](https://aaskills.tech/plugins/aas-core/)。
+
 > **产品边界**：技能选择由 Codex 或 Claude 主导。AAS Core 提供完整的本地目录访问、可复现的组合、校验与计划预览；应用与恢复仍属实验性功能。
 
 > [!IMPORTANT]
@@ -28,7 +30,7 @@
 
 需要 Git 2.25+ 和 Node.js 22+。在你将用于安装配置的终端里运行一次以下命令。如果你已有一个包含本地运行时设置的检出，请把 `AAS_SOURCE` 设为它的绝对路径，并在该目录下运行依赖安装命令。
 
-已发布的 `v22.0.0` 标签早于基于检出的运行时设置。下面对 `main` 的检出带有该设置，并捆绑了发布版本目录。配置客户端之前，先记录检出对应的 commit。等某个 GitHub 发布版本包含此设置后，你可以改为克隆它的标签，并在 MCP（Model Context Protocol，MCP）命令中使用其对应版本。
+想要可复现的安装配置，请选择一个带有基于检出运行时的 [GitHub 发布版本](https://github.com/sickn33/agentic-awesome-skills/releases)，并在下文用它的标签替代 `main`。保持 `main` 则会获得最新的已合并源码以及随附的发布版本目录。记录检出对应的 commit，核对你打算使用的修订，并在安装依赖之前审查相关文件。MCP 配置请使用该检出 `package.json` 中的版本。
 
 ```bash
 AAS_SOURCE="$HOME/.local/share/aas-source"
@@ -43,7 +45,7 @@ npm --prefix "$AAS_SOURCE" ci --omit=dev --ignore-scripts
 
 要完成从首次技能选择到安装预览的完整安装配置，请按照 [Codex 安装配置](codex-cli-skills.md) 或 [Claude Code 安装配置](claude-code-skills.md) 操作。
 
-在 22.8.0 发布版本中，`node "$AAS_SOURCE/tools/bin/aas.js" stack install-preview --manifest <file> --destination <skill-directory>` 会基于智能体选定的 ID 准备一次直接安装器的试运行（dry run）。它不会执行安装，也不会挑选技能；目标名称必须满足安装器的文件名限制。参见[清单交接](aas-core.md#使用已审阅的选择)。
+在 23.1.0 发布版本中，`node "$AAS_SOURCE/tools/bin/aas.js" stack install-preview --manifest <file> --destination <skill-directory>` 会基于智能体选定的 ID 准备一次直接安装器的试运行（dry run）。它不会执行安装，也不会挑选技能；目标名称必须满足安装器的文件名限制。参见[清单交接](aas-core.md#使用已审阅的选择)。
 
 在本地 AAS Core 安装配置中，Codex 或 Claude 会检查你的项目，通过本地只读的 AAS MCP 搜索并读取完整目录，选定确切的技能 ID，然后用 `compose_stack` 提议生成一份 `aas-stack.json`。在你使用 `aas` CLI 校验清单并预览计划之前，先审阅这些 ID。
 
@@ -83,8 +85,8 @@ AI 智能体（如 **Claude Code**、**Gemini**、**Cursor**）很聪明，但�
 安装 [GitHub CLI](https://cli.github.com/) 并用 `gh auth login` 登录。所使用的版本需提供 `gh skill install`。以下命令为 Codex 预览并安装 `brainstorming` 技能：
 
 ```sh
-gh skill preview sickn33/agentic-awesome-skills skills/brainstorming/SKILL.md@v22.8.0
-gh skill install sickn33/agentic-awesome-skills skills/brainstorming/SKILL.md --agent codex --scope user --pin v22.8.0
+gh skill preview sickn33/agentic-awesome-skills skills/brainstorming/SKILL.md@v23.1.0
+gh skill install sickn33/agentic-awesome-skills skills/brainstorming/SKILL.md --agent codex --scope user --pin v23.1.0
 ```
 
 使用该技能在 GitHub 上的 `SKILL.md` 精确路径。激活之前，先审阅其指令和配套文件。把 `--agent` 改成你的宿主，例如 `claude-code`、`cursor` 或 `gemini-cli`。运行 `gh skill install --help` 查看完整列表。在你的项目目录中使用 `--scope project` 做项目级安装，或用 `--dir <directory>` 指定自定义路径。在 Antigravity 上，建议从小范围选择开始，以免上下文过载。
@@ -130,7 +132,7 @@ git -C ./agentic-awesome-skills pull --ff-only
 要做按条件筛选的多技能安装，先[准备 GitHub 发布版本检出](#准备-github-发布版本检出)，然后运行安装器：
 
 ```bash
-node "$AAS_SOURCE/tools/bin/install.js" --tag v22.8.0 --codex --skills brainstorming --dry-run
+node "$AAS_SOURCE/tools/bin/install.js" --tag v23.1.0 --codex --skills brainstorming --dry-run
 ```
 
 使用其他安装器示例时，请保持 `AAS_SOURCE` 在终端中处于已设置状态。将标签和 commit 与对应的 GitHub Release 核对。安装器会直接拉取 Git 标签，因此在去掉 `--dry-run` 重复执行命令之前，请先审阅所选文件和目标位置。

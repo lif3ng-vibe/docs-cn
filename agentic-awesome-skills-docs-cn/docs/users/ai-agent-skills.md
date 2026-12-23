@@ -10,7 +10,7 @@
 | 防止缺陷再次出现 | [测试驱动开发](https://aaskills.tech/skill/test-driven-development/) | 一个回归测试，在修复之前失败、修复之后通过 |
 | 规划对另一种 CSV 方言的支持 | [简明规划](https://aaskills.tech/skill/concise-planning/) | 一份覆盖解析器、现有文件与兼容性测试的清单 |
 
-[浏览技能目录](https://aaskills.tech/core/)，或[选择你的编码智能体](#从工具专属指南开始)。
+[浏览技能目录](https://aaskills.tech/core/)、[为开发项目对比候选技能](choosing-agent-skills.md)，或[选择你的编码智能体](#从工具专属指南开始)。
 
 ## 一个实用的入门示例
 
@@ -81,6 +81,7 @@ If you cannot run the parser, label the observations as unverified.
 
 ## 对比目录与分发模式
 
+- [Agentic Awesome Skills vs skills.sh](aas-vs-skills-sh.md)
 - [`agentic-awesome-skills-vs-awesome-claude-skills.md`](agentic-awesome-skills-vs-awesome-claude-skills.md)
 - [`best-claude-code-skills-github.md`](best-claude-code-skills-github.md)
 - [`best-cursor-skills-github.md`](best-cursor-skills-github.md)

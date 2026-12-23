@@ -2,8 +2,10 @@
 
 将 Claude Code 连接到本地 AAS 目录，让它检查你的项目并挑选技能，然后在安装任何内容之前审阅一份经过校验的选择。你无需事先把整个技能库复制进项目。
 
+如果只是单个任务，可以[挑选一个入门技能](#claude-code-最佳入门技能)并[在安装前审查其文件](security-and-antivirus.md)。如果心中已有技术栈，可以[对比各分发方式](#直接安装与插件)。
+
 > [!IMPORTANT]
-> AAS Core 及其目录通过 GitHub Releases 分发。`aas_core` 的 npm 发布已永久停用。以下示例使用发布版本 `v22.8.0`。请在整个安装配置、选择与规划流程中保持该版本。
+> AAS Core 及其目录通过 GitHub Releases 分发。`aas_core` 的 npm 发布已永久停用。以下示例使用发布版本 `v23.1.0`。请在整个安装配置、选择与规划流程中保持该版本。
 
 ## 记录你的进度
 
@@ -27,17 +29,17 @@
 
 ## 1. 预览 MCP 配置
 
-设置路径并预览拟议的变更。这一步会在需要时创建配置文件的父目录；预览本身不会写入宿主配置，也不会安装受管运行时。
+设置路径并预览拟议的变更。先创建配置与缓存的父目录。预览本身不会写入宿主配置，也不会安装受管运行时。
 
 <!-- aas-agent-setup:claude:preview -->
 ```bash
 AAS_CONFIG="$HOME/.claude.json"
 AAS_CACHE="$HOME/.cache/aas"
 AAS_BACKUP="$HOME/.aas-mcp-backups"
-mkdir -p "$(dirname "$AAS_CONFIG")"
+mkdir -p "$(dirname "$AAS_CONFIG")" "$(dirname "$AAS_CACHE")"
 
 node "$AAS_SOURCE/tools/bin/aas.js" mcp configure \
-  --host claude --scope user --version 22.8.0 \
+  --host claude --scope user --version 23.1.0 \
   --config "$AAS_CONFIG" --cache-root "$AAS_CACHE" \
   --backup-dir "$AAS_BACKUP"
 ```
@@ -53,7 +55,7 @@ node "$AAS_SOURCE/tools/bin/aas.js" mcp configure \
 ```bash
 AAS_APPROVAL="PASTE_THE_PREVIEW_APPROVAL_DIGEST"
 node "$AAS_SOURCE/tools/bin/aas.js" mcp configure \
-  --host claude --scope user --version 22.8.0 \
+  --host claude --scope user --version 23.1.0 \
   --config "$AAS_CONFIG" --cache-root "$AAS_CACHE" \
   --backup-dir "$AAS_BACKUP" \
   --approve "$AAS_APPROVAL"
@@ -119,7 +121,9 @@ node "$AAS_SOURCE/tools/bin/aas.js" stack plan \
 ```
 <!-- /aas-agent-setup -->
 
-先运行校验，失败即停止。应先看到 `valid`，再看到 `planned`。审阅 `aas-plan.json`，或者把它连同清单一起导入 [Workbench](https://aaskills.tech/workbench/)。规划只写入所需的计划产物，不改动目标技能。Core 的应用与恢复流程仍处于实验阶段。
+返回 `valid` 说明清单结构正确。对于导入或手工编辑过的技术栈，请在规划前[检查固定的目录与每个技能 ID](aas-core.md#校验并预览计划)。可用时使用 `stack validate --catalog`，或在 v23.0.0 上使用 MCP 的 `inspect_stack`。任一检查失败都要停下。
+
+在 `stack plan` 返回 `planned` 之后，审阅 `aas-plan.json`，或者把它连同清单一起导入 [Workbench](https://aaskills.tech/workbench/)。规划只写入所需的计划产物，不改动目标技能。Core 的应用与恢复流程仍处于实验阶段。
 
 ## 6. 使用已审阅的技能
 
@@ -162,11 +166,15 @@ test -d .claude/skills || test -d ~/.claude/skills
 
 ## Claude Code 最佳入门技能
 
-- [`brainstorming`](../../skills/brainstorming/)：在写代码之前规划功能与规格。
-- [`lint-and-validate`](../../skills/lint-and-validate/)：提交之前快速跑一遍质量检查。
-- [`create-pr`](../../skills/create-pr/)：把你的工作打包成一份整洁的 PR。
-- [`systematic-debugging`](../../skills/systematic-debugging/)：用可复现的流程排查故障。
-- [`security-auditor`](../../skills/security-auditor/)：以安全视角审查 API、认证与敏感流程。
+测试失败时，先检视 [systematic-debugging](https://aaskills.tech/skill/systematic-debugging/)。要做一个需求尚不清晰的新功能，先检视 [brainstorming](https://aaskills.tech/skill/brainstorming/)。给 Claude 一个具体的决策，并要求它出示证据。
+
+| 项目情形 | 要检视的技能 | 给 Claude 的示例请求 |
+| --- | --- | --- |
+| 只有完整跑全套测试时才会失败的测试 | [systematic-debugging](https://aaskills.tech/skill/systematic-debugging/) | 对比单独运行与全量运行，找出最早改变共享状态的测试。保持文件不变。 |
+| 同事改了一个 API 响应 | [code-review-checklist](https://aaskills.tech/skill/code-review-checklist/) | 追踪一个既有调用方。给出具体的兼容性问题，或说明你检查了什么。 |
+| 补丁已就绪，等待本地检查 | [lint-and-validate](https://aaskills.tech/skill/lint-and-validate/) | 先检视脚本。报告已配置的只读检查，以及缺失的工具。 |
+
+用[技能挑选指南](choosing-agent-skills.md)在同一任务上对比候选技能，或[对比 GitHub 上的 Claude Code 技能仓库](best-claude-code-skills-github.md)以跳出 AAS 目录。
 
 ## Claude Code 提示词示例
 
@@ -187,7 +195,7 @@ Use @lint-and-validate on src/routes/api.ts and fix the issues you find.
 ```
 
 ```text
-Use @create-pr to turn these changes into a clean PR summary and checklist.
+Use the pr-writer skill to draft a PR summary and checklist. Do not publish it.
 ```
 
 ## 下一步

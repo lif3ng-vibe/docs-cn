@@ -1,5 +1,6 @@
 Frequently Asked Questions (FAQ) | 常见问题（FAQ） | 常见问题faq
 General Questions | 一般问题 | 一般问题
+Are Antigravity Awesome Skills and Agentic Awesome Skills the same project? | Antigravity Awesome Skills 和 Agentic Awesome Skills 是同一个项目吗？ | antigravity-awesome-skills-和-agentic-awesome-skills-是同一个项目吗
 What is AAS Core? | 什么是 AAS Core？ | 什么是-aas-core
 Is AAS Core fully certified? | AAS Core 已完全通过认证吗？ | aas-core-已完全通过认证吗
 How do I use the skills after reviewing a plan? | 审阅计划后如何使用这些技能？ | 审阅计划后如何使用这些技能

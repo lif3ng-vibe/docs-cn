@@ -1,46 +1,21 @@
-# Agentic Awesome Skills 与 Awesome Claude Skills 对比
+# Agentic Awesome Skills 与 VoltAgent Claude Code Skills 的对比
 
-**Agentic Awesome Skills 提供可安装的技能说明与用于审阅智能体选择的工具；VoltAgent Awesome Agent Skills 提供一份可供探索的精选技能来源列表**。请根据任务、你想安装的文件以及你偏好的查找方式来选择。
+选择 [VoltAgent Claude Code Skills](https://github.com/VoltAgent/claude-code-skills)，浏览一个由开发团队与社区作者供稿的精选技能目录。选择 [Agentic Awesome Skills](https://github.com/sickn33/agentic-awesome-skills)，则是想要一份编码智能体可以在本地检视的发布版本目录，以及它为项目所做选择的记录。
 
-本对比页由 [Agentic Awesome Skills](https://aaskills.tech/) 维护，其前身为 **Antigravity Awesome Skills**。在选择之前，请通过链接的仓库查看当前内容与许可证。
-
-需要说明的是：许多人仍称之为 `awesome-claude-skills` 的仓库，现位于 [VoltAgent/awesome-agent-skills](https://github.com/VoltAgent/awesome-agent-skills)。
-
-## 要点速览
-
-- 如果你希望编码智能体搜索目录、为你的项目挑选技能，并使用 AAS Core 在安装前记录并校验该选择，请选择 **Agentic Awesome Skills**。
-- 如果你想要一份带有浓厚官方团队色彩、范围更紧凑的精选列表，请选择 **VoltAgent Awesome Agent Skills**。
+Agentic Awesome Skills（AAS，前身为 Antigravity Awesome Skills）维护这份对比。2026 年 12 月 21 日，旧的 [VoltAgent/awesome-agent-skills](https://github.com/VoltAgent/awesome-agent-skills) 地址已重定向到 [VoltAgent/claude-code-skills](https://github.com/VoltAgent/claude-code-skills)。名称相近的 [karanb192/awesome-claude-skills](https://github.com/karanb192/awesome-claude-skills) 是另一个独立项目。
 
 ## 一览对比
 
-| 标准 | Agentic Awesome Skills | VoltAgent Awesome Agent Skills |
+| 问题 | Agentic Awesome Skills | VoltAgent Claude Code Skills |
 | --- | --- | --- |
-| 最适合 | 完整的本地目录访问、由智能体主导的选择、持久的期望状态以及计划预览 | 精选发现与官方/社区亮点 |
-| 产品形态 | AAS Core，附带本地 MCP、CLI、技术栈/计划工件、Workbench 审阅以及配套的目录/分发 | awesome-list 风格的精选合集 |
-| 支持的工具 | Claude Code、Cursor、Codex CLI、Gemini CLI、Antigravity、Kiro、OpenCode、Copilot 等 | Claude Code、Codex、Antigravity、Gemini CLI、Cursor、Copilot、OpenCode、Windsurf 等 |
-| 上手材料 | 安装文档、技能包、工作流、入门指南 | 精选 README 与分类参考 |
-| 适合场景 | 你希望智能体检查项目，并从完整目录中选出确切的 ID | 你想要一份更小的列表来手动浏览和评估 |
+| 从哪里开始？ | 检索[目录](https://aaskills.tech/core/)，或检视一个[技能包](bundles.md)。 | 按团队或主题浏览该项目的[目录](https://github.com/VoltAgent/claude-code-skills#readme)。 |
+| 应该检视什么？ | 检查带版本的文件夹、随附文件、署名信息，以及相对上游的任何改动。 | 跟随来源链接，检查发布者的文件夹、修订与安装说明。 |
+| 如何分享我的选择？ | 用 [AAS Core](aas-core.md) 把所选 ID、目录身份与目标记录进清单。 | 分享具体的上游链接，并记录你审阅的修订。 |
 
-## 为什么选择 Agentic Awesome Skills
+## 如何在两处对比同一个技能？
 
-- 你希望 Codex 或 Claude 通过本地只读 MCP 搜索并阅读完整目录，并掌握这份选择。
-- 你希望把已批准的选择记录为 `aas-stack.json`，并在生成不可变计划之前完成校验。
-- 你在意 [`bundles.md`](bundles.md)、[`workflows.md`](workflows.md) 和工具专属指南等上手材料。
-- 你需要覆盖众多领域，而不只是一份精选短名单。
+从一个单一任务开始，例如一次 [Next.js 代码评审](nextjs-app-router-code-review.md)。把指令与已安装的框架版本进行比对。在两份副本中都检查依赖、阅读许可证并检视所有脚本。两个名称相近的条目可能指向不同的修订或改编版本。
 
-## 为什么选择 VoltAgent Awesome Agent Skills
+然后用同样的权限做同样的评审。保留那个给出了你能复现的发现、或清楚说明缺少哪些证据的候选。其他集合参见 [GitHub 上的 Claude Code 技能](best-claude-code-skills-github.md)。
 
-- 你想要更具编辑色彩、awesome-list 风格的浏览体验。
-- 你重视一个以官方与团队发布的智能体技能为核心的仓库。
-- 你偏好在安装任何内容之前，先手动审阅一个更小的集合。
-
-## 坦诚的取舍
-
-- AAS 目录更大，其证据仍不均衡；Core 会报告未知项，而不是把广度当作经过认证的质量。
-- VoltAgent 可能更容易快速浏览，因为它专注于精选。
-- 如果两者都想要，可用精选列表做编辑性发现；在需要可复现、由智能体选定的项目技术栈时使用 AAS Core。
-
-## 建议的下一步
-
-- 如果你想要针对项目的组装，从 [AAS Core 指南](aas-core.md)开始。如果已经知道确切的技能 ID，请使用 [`README.md`](../../README.md) 中的直接分发选项。
-- 如果你仍在评估各工具的选项，请继续阅读 [`best-claude-code-skills-github.md`](best-claude-code-skills-github.md) 或 [`best-cursor-skills-github.md`](best-cursor-skills-github.md)。
+如果你需要用 skills CLI 安装或恢复技能，参见 [AAS 与 skills.sh 的对比](aas-vs-skills-sh.md)，了解项目锁文件与 AAS 技术栈清单的区别。

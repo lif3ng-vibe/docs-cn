@@ -4,7 +4,7 @@
 
 > 这些技能包是面向人类用户的精选起步推荐。`data/bundles.json` 中自动生成的技能包 ID 属于更宽泛的目录/工作流分组，不必与下方人工精选的技能包一一对应。
 
-> **重要**：技能包是可安装的插件子集与激活预设，不是可调用的超级技能（比如 `@web-wizard` 或 `/essentials-bundle`）。请使用技能包中列出的各个技能、把技能包作为专属市场插件安装，或者使用激活脚本，让你的 Antigravity 实际目录中只激活该技能包包含的技能。
+> **重要**：技能包是可安装的插件子集与激活预设，不是可调用的超级技能（比如 `@web-wizard` 或 `/essentials-bundle`）。请使用技能包中列出的各个技能、把技能包作为[专属市场插件](https://aaskills.tech/topics/antigravity-plugins/)安装，或者使用激活脚本，让你的 Antigravity 实际目录中只激活该技能包包含的技能。
 
 > **插件兼容性**：根插件与技能包插件只发布 plugin-safe 技能。`Agent Plugins 1.0 portable` 表示该技能包还带有标准的根 `plugin.json`，以及扁平、可直接发现的 `skills/` 布局。如果某个技能包显示 `pending hardening` 或 `pending flat skill layout`，则其技能仍然存在于仓库中，但 AAS 尚未声明达成该打包目标。`Requires manual setup` 表示该技能包可以安装，但其中一个或多个技能在首次使用前需要显式的设置步骤。
 
@@ -792,4 +792,4 @@ _面向对本地模型做基准测试，或在兼容的 T3 Code、Effect 与 Web
 
 ---
 
-_最后更新：2026 年 6 月 | 技能总数：3,873+ | 技能包总数：32_
+_最后更新：2026 年 6 月 | 技能总数：3,913+ | 技能包总数：32_

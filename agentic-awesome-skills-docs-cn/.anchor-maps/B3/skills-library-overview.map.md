@@ -1,6 +1,6 @@
 # skills-library-overview.md 锚点映射
 
-# The Full Skill Library: At-a-Glance Overview | # 完整技能库：一目了然的总览 | 完整技能库一目了然的总览
+# Agentic Awesome Skills library overview | # Agentic Awesome Skills 技能库概览 | agentic-awesome-skills-技能库概览
 ## How the library is organized | ## 技能库的组织方式 | 技能库的组织方式
 ## Capability areas | ## 能力分区 | 能力分区
 ## Risk labels | ## 风险标签 | 风险标签

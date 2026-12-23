@@ -10,6 +10,10 @@
 
 ## 一般问题
 
+### Antigravity Awesome Skills 和 Agentic Awesome Skills 是同一个项目吗？
+
+是同一个项目。Antigravity Awesome Skills 已更名为 Agentic Awesome Skills（AAS）。一些目录中仍会同时出现两个名称。请确认来源指向 [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills)，并使用 [aaskills.tech](https://aaskills.tech/) 获取当前目录。你只需要安装一次。若需要特定版本，更新前请先比对[发布标签](https://github.com/sickn33/agentic-awesome-skills/releases)与技能文件。
+
 ### 什么是 AAS Core？
 
 AAS Core 是带版本管理的控制平面，为 Codex 或 Claude 提供完整的本地目录访问能力，并把智能体的精确选择转化为可复现的项目技术栈。智能体检视仓库、检索并阅读技能、选定精确的 ID，然后调用 `compose_stack` 提出 `aas-stack.json`。`aas` CLI 随后校验清单并预览一份不可变计划。
@@ -39,7 +43,7 @@ Core 支持完整的本地目录检索与检视、由智能体主导的选择、
 
 ### 需要安装每一个技能吗？
 
-**不需要**。使用 AAS Core 时，让智能体检视项目，并从完整目录中选定精确的技能。在宽泛的直接安装下，所有技能可能都已存在于本地，但宿主只会加载它实际调用的技能。
+**不需要**。使用 AAS Core 时，让智能体检视项目，并从[完整目录](https://aaskills.tech/core/)中选定精确的技能。在宽泛的直接安装下，所有技能可能都已存在于本地，但宿主只会加载它实际调用的技能。
 
 直接安装器对其他宿主保留了历史上默认安装全量目录的行为，但 Antigravity 必须给出精确选择、元数据过滤条件，或显式同意 `--all`，因为它的监视目录可能把宿主压垮。可以用 `audit --skills <ids>` 在不执行的前提下读取一次精确选择及其附带文件，然后在安装前用同样的 `--skills` 选择配合 `--dry-run` 演练一遍。
 

@@ -53,6 +53,6 @@ test -d .cursor/skills || test -d ~/.cursor/skills
 
 ## 接下来做什么
 
-- 想要一份适配 Cursor 的 GitHub 技能精选清单，请阅读 [`best-cursor-skills-github.md`](best-cursor-skills-github.md)。
+- 想要一份适配 Cursor 的 GitHub 技能精选清单，请阅读 [GitHub 上的 Cursor 技能对比](best-cursor-skills-github.md)。
 - 想要按角色定位的起点（例如 Web Wizard 或 Full-Stack Developer），请使用 [`bundles.md`](bundles.md)。
 - 想要更多提示词示例与执行模式，请打开 [`usage.md`](usage.md)。

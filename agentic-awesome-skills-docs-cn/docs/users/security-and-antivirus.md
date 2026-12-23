@@ -1,6 +1,6 @@
-# 安全、信任与杀毒软件告警
+# 如何安全安装智能体技能并处理杀毒软件告警
 
-> 请按照 [GitHub 安装指南](getting-started.md#不通过-npm-安装与更新)操作。对于下文的安装器命令，请先[准备源码检出](getting-started.md#使用-github-检出中的安装器)。
+从确切源码修订和一个你可以检视的技能开始。阅读说明、随附文件和许可证，然后预览安装器会把它们放到哪里。把权限限制在任务所需范围内。分发方式请参考 [GitHub 安装指南](getting-started.md#不通过-npm-安装与更新)。
 
 ## 信任边界
 
@@ -15,16 +15,25 @@ commit 固定都不能替代审阅。
 
 ## 安装前审阅
 
-使用一次精确的选择，并在不执行的情况下检查它：
+| 审查项 | 关注什么 |
+| --- | --- |
+| 身份 | 预期的作者、仓库、发布 commit、目录和许可证 |
+| 文件 | Markdown 中的命令、脚本、链接文件、依赖项与外部目标 |
+| 权限 | 任务是否需要网络访问、账号凭据或超出项目范围的改动 |
+| 落点 | 确切的技能目录，以及安装器可能替换或移除的既有文件 |
+
+例如，先[准备一个经过审阅的检出](getting-started.md#准备-github-发布版本检出)，并从 [GitHub Releases](https://github.com/sickn33/agentic-awesome-skills/releases) 选择一个标签。把 `AAS_TAG` 设为该标签，把 `AAS_COMMIT` 设为对应的完整 40 位 commit ID。以下命令会获取所选修订、核验其身份，并在不执行已下载技能的前提下检视 `concise-planning`。审阅完审计输出后再运行第二条命令。
 
 ```bash
-node "$AAS_SOURCE/tools/bin/install.js" --tag v22.0.0 audit --skills <skill-id,skill-id>
-node "$AAS_SOURCE/tools/bin/install.js" --tag v22.0.0 --skills <skill-id,skill-id> --dry-run
+node "$AAS_SOURCE/tools/bin/install.js" audit --tag "${AAS_TAG:?}" --commit "${AAS_COMMIT:?}" --skills concise-planning
+node "$AAS_SOURCE/tools/bin/install.js" --tag "${AAS_TAG:?}" --commit "${AAS_COMMIT:?}" --skills concise-planning --path ./aas-review --dry-run
 ```
 
 审计会递归读取所选技能目录，并报告命令、网络、凭据、文件系统、特权、破坏性、符号链接与二进制
 信号。阅读每条发现背后的文件，并让你的智能体解释它们。静态模式匹配可能漏掉危险的逻辑，
 也可能标记正当的安全示例，因此一份干净的报告并不能证明安全。
+
+预览的目标是当前目录下一个用于审阅的文件夹。实际安装时，请选择[你的智能体所用的目录](getting-started.md#使用-github-检出中的安装器)，用该落点再次预览，并在批准变更前备份所有既有成果。
 
 对于外部来源，要求完整的 commit 固定或不可变发布版本，下载到临时审阅目录，
 检查 package 脚本与每个随附文件，并单独批准最终副本。不要把远程内容通过管道送入 shell，

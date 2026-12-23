@@ -5,19 +5,20 @@ Codex 技能为你的智能体提供一套可复用的任务流程，适用于�
 - **已经知道需要哪个技能**？[安装一个技能](#直接安装与插件)，先在小任务上试用。
 - **想要一组相关技能**？[对比 Codex 插件](plugins.md)，挑选一套合适的组合。
 - **想让 Codex 为你的代码库挑选技能**？[安装配置本地 AAS Core](#在-codex-中使用-aas-core)，在安装任何东西之前先审阅它的选择。
+- **还在对比技能**？[为你的任务匹配一个入门技能](#codex-cli-入门技能推荐)。
 
 ## 直接安装与插件
 
 先进入一个已安装并登录 [GitHub CLI](https://cli.github.com/) 的 Git 仓库。预览 [concise-planning](https://aaskills.tech/skill/concise-planning/) 的指令内容，这个技能会把功能需求整理成一份检查清单。
 
 ```bash
-gh skill preview sickn33/agentic-awesome-skills skills/concise-planning/SKILL.md@v22.8.0
+gh skill preview sickn33/agentic-awesome-skills skills/concise-planning/SKILL.md@v23.1.0
 ```
 
 先审阅这些文件和所有脚本。确认无误后，为本项目安装同一个发布版本。
 
 ```bash
-gh skill install sickn33/agentic-awesome-skills skills/concise-planning/SKILL.md --agent codex --scope project --pin v22.8.0
+gh skill install sickn33/agentic-awesome-skills skills/concise-planning/SKILL.md --agent codex --scope project --pin v23.1.0
 ```
 
 ### 验证安装结果
@@ -36,7 +37,7 @@ for commas inside a field. Give me the checklist before editing files.
 若要使用托管发现，请[安装面向 Codex 与 ChatGPT 的官方 AAS Core 插件](https://chatgpt.com/plugins/plugin_asdk_app_6ae34d602f74819183e75f3190913fd3)。[AAS Core 插件指南](https://aaskills.tech/plugins/aas-core/)提供了一个示例提示词，并解释了为什么有些技能仅支持发现。以下步骤则配置完整的本地目录。
 
 > [!IMPORTANT]
-> AAS Core 及其目录通过 GitHub Releases 分发。`aas_core` 的 npm 发布已永久停用。以下示例均使用发布版本 `v22.8.0`。请在整个安装配置、选择与规划过程中保持该版本不变。
+> AAS Core 及其目录通过 GitHub Releases 分发。`aas_core` 的 npm 发布已永久停用。以下示例均使用发布版本 `v23.1.0`。请在整个安装配置、选择与规划过程中保持该版本不变。
 
 ## 跟踪进度
 
@@ -60,17 +61,17 @@ Codex 默认配置文件是 `~/.codex/config.toml`。如果你使用自定义的
 
 ## 1. 预览 MCP 配置
 
-设置路径并预览拟议变更。必要时这一步会创建配置文件的父目录；预览本身不会写入宿主配置，也不会安装受管运行时。
+设置路径并预览拟议变更。先创建配置与缓存的父目录。预览本身不会写入宿主配置，也不会安装受管运行时。
 
 <!-- aas-agent-setup:codex:preview -->
 ```bash
 AAS_CONFIG="$HOME/.codex/config.toml"
 AAS_CACHE="$HOME/.cache/aas"
 AAS_BACKUP="$HOME/.aas-mcp-backups"
-mkdir -p "$(dirname "$AAS_CONFIG")"
+mkdir -p "$(dirname "$AAS_CONFIG")" "$(dirname "$AAS_CACHE")"
 
 node "$AAS_SOURCE/tools/bin/aas.js" mcp configure \
-  --host codex --scope user --version 22.8.0 \
+  --host codex --scope user --version 23.1.0 \
   --config "$AAS_CONFIG" --cache-root "$AAS_CACHE" \
   --backup-dir "$AAS_BACKUP"
 ```
@@ -86,7 +87,7 @@ node "$AAS_SOURCE/tools/bin/aas.js" mcp configure \
 ```bash
 AAS_APPROVAL="PASTE_THE_PREVIEW_APPROVAL_DIGEST"
 node "$AAS_SOURCE/tools/bin/aas.js" mcp configure \
-  --host codex --scope user --version 22.8.0 \
+  --host codex --scope user --version 23.1.0 \
   --config "$AAS_CONFIG" --cache-root "$AAS_CACHE" \
   --backup-dir "$AAS_BACKUP" \
   --approve "$AAS_APPROVAL"
@@ -152,7 +153,9 @@ node "$AAS_SOURCE/tools/bin/aas.js" stack plan \
 ```
 <!-- /aas-agent-setup -->
 
-先运行校验，失败即停止。应依次看到 `valid`，然后是 `planned`。审阅 `aas-plan.json`，或把它连同清单一起导入 [Workbench](https://aaskills.tech/workbench/)。规划只写入所请求的计划产物，不会改动目标技能。Core 的应用与恢复功能仍属实验性。
+返回 `valid` 说明清单结构正确。对于导入或手工编辑过的技术栈，请在规划前[检查固定的目录与每个技能 ID](aas-core.md#校验并预览计划)。可用时使用 `stack validate --catalog`，或在 v23.0.0 上使用 MCP 的 `inspect_stack`。任一检查失败都要停下。
+
+在 `stack plan` 返回 `planned` 之后，审阅 `aas-plan.json`，或把它连同清单一起导入 [Workbench](https://aaskills.tech/workbench/)。规划只写入所请求的计划产物，不会改动目标技能。Core 的应用与恢复功能仍属实验性。
 
 ## 6. 使用已审阅的技能
 
@@ -174,11 +177,16 @@ node "$AAS_SOURCE/tools/bin/aas.js" stack install-preview \
 
 ## Codex CLI 入门技能推荐
 
-- [`brainstorming`](../../skills/brainstorming/)：在动手改代码之前理清需求。
-- [`concise-planning`](../../skills/concise-planning/)：把模糊的工作转化为原子化的执行计划。
-- [`test-driven-development`](../../skills/test-driven-development/)：围绕红-绿-重构组织变更。
-- [`lint-and-validate`](../../skills/lint-and-validate/)：让质量检查贴近实现循环。
-- [`create-pr`](../../skills/create-pr/)：实现完成后干净利落地收尾。
+挑选能解决项目下一个决策的 Codex 技能。对上文的 CSV 示例而言，一份有用的计划和一个通过的测试回答的是不同的问题。
+
+| 你的需求 | 要检视的技能 | 如何检查它的产出 |
+| --- | --- | --- |
+| 理清导出需求 | [brainstorming](https://aaskills.tech/skill/brainstorming/) | 确认谁打开 CSV、用哪个程序、分隔符是什么。 |
+| 为已商定的功能制定计划 | [concise-planning](https://aaskills.tech/skill/concise-planning/) | 检查计划是否覆盖引号处理、兼容性与测试。 |
+| 保护预期行为 | [test-driven-development](https://aaskills.tech/skill/test-driven-development/) | 验证一次往返能保证 `Rome, Italy` 仍是同一个字段。 |
+| 本地检查补丁 | [lint-and-validate](https://aaskills.tech/skill/lint-and-validate/) | 要求给出实际的检查命令、退出结果以及被跳过的检查。 |
+
+如果既有导出已经在丢数据，先从[调试对比](choosing-agent-skills.md)入手隔离故障。检查全部通过后，[pr-writer](https://aaskills.tech/skill/pr-writer/) 可以借助 GitHub CLI 协助准备拉取请求。发布仍需单独批准。
 
 ## Codex CLI 提示词示例
 
@@ -199,7 +207,7 @@ Use $test-driven-development to add tests before changing this parser.
 ```
 
 ```text
-Use $create-pr once everything is passing and summarize the user-facing changes.
+Use $pr-writer to draft a pull request summary and checklist. Do not publish it.
 ```
 
 ## 接下来做什么

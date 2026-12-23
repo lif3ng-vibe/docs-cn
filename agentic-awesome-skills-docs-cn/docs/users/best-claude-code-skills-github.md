@@ -1,66 +1,22 @@
-# GitHub 上的最佳 Claude Code 技能
+# 如何在 GitHub 上寻找 Claude Code 技能
 
-如果你在寻找 **GitHub 上的最佳 Claude Code 技能**，那么并不存在对每个用户都完美的单一仓库。正确的选择取决于你想要的是由 Claude 主导选择的完整目录访问、精心策划的发现体验，还是官方参考资料。
+要在 Claude Code 里排查一个失败的测试，先阅读 [systematic-debugging](https://aaskills.tech/skill/systematic-debugging/) 的指令。如果原因已经明确、你需要保住修复成果，可以对比 [test-driven-development](https://aaskills.tech/skill/test-driven-development/)。要处理拉取请求，则检视 [code-review-checklist](https://aaskills.tech/skill/code-review-checklist/)。
 
-从你希望 Claude 完成的任务出发。面对一个失败的测试，比较候选技能的调试指令、所需工具、示例与限制。安装之前审阅它们的完整文件，然后检验 Claude 能否复现故障并确认其修复有效。
+## 应该打开哪个仓库？
 
-本对比由 Agentic Awesome Skills 维护。浏览 [AAS 官方目录](https://aaskills.tech/core/)，或按照 [Claude Code 安装配置](claude-code-skills.md)了解完整的安装与审阅流程。
+| 你想检视什么 | 仓库 | 关注什么 |
+| --- | --- | --- |
+| Anthropic 发布的示例 | [anthropics/skills](https://github.com/anthropics/skills) | 示例性的目录结构，以及该示例的具体条款 |
+| 其他开发团队与社区的参考技能 | [VoltAgent/claude-code-skills](https://github.com/VoltAgent/claude-code-skills) | 指向原始发布者的链接，及其当前的指令 |
+| 面向不同 Claude 客户端的社区目录 | [karanb192/awesome-claude-skills](https://github.com/karanb192/awesome-claude-skills) | 每个条目面向的客户端，以及它期望的设置 |
+| Claude 可以在本地检索的发布版本目录 | [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills) | 确切的技能 ID、它的文件，以及一个可以配合 [AAS Core](aas-core.md) 审阅的技术栈提案 |
 
-## 最适合智能体选择的项目技术栈
+Agentic Awesome Skills 维护这份对比。我们在 2026 年 12 月 21 日检查过链接的这些仓库。目录中的一条推荐，只是你自己[审查来源与许可证](security-and-antivirus.md)的起点。
 
-### 1. [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills)
+## 如何在 Claude Code 中测试候选技能？
 
-一个可复用任务指令的开源库，前身为 **Antigravity Awesome Skills**。AAS Core 让 Claude 在本地搜索并读取目录，为你的项目挑选确切的技能，并记录一份可在安装前审阅的选择结果。[安装配置指南](claude-code-skills.md)涵盖首次搜索、选择与预览。
+选择一个有已知失败的小项目。例如：一个测试单独运行通过，却在另一个测试修改了当前时区之后失败。把两个测试都交给 Claude，不要透露原因，并要求它在改动文件之前先复现差异。
 
-如果你想要以下特性，请选择它：
+有用的结果是：说明测试的执行顺序、定位时区在哪里被修改，并检查恢复时区能否消除失败。如果 Claude 无法运行测试，就问它：哪个观察能证实它的假设。用同一个项目和同样的权限，对比每个候选给出的证据。
 
-- 由 Claude 主导选择的完整本地目录访问；
-- 持久的目标状态加上不可变的计划预览；
-- 围绕 Core 的庞大目录、插件、技能包、工作流与直接分发。
-
-## 最佳精选清单
-
-### 2. [VoltAgent/awesome-agent-skills](https://github.com/VoltAgent/awesome-agent-skills)
-
-适合想要一份 awesome-list 风格、对官方与社区技能来源覆盖全面的精选集合的开发者。
-
-如果你想要以下特性，请选择它：
-
-- 一份更紧凑的清单，可在安装任何内容之前先行浏览；
-- 突出官方团队技能的编辑精选集合；
-- 一次更轻松的生态初探。
-
-## 最佳官方参考
-
-### 3. [anthropics/skills](https://github.com/anthropics/skills)
-
-适合想先获取 Anthropic 官方发布的技能与参考实现、之后再从这里扩展的开发者。
-
-如果你想要以下特性，请选择它：
-
-- 直接来自 Anthropic 的官方源材料；
-- 更小的官方基线，而非庞大的社区库；
-- 一个了解厂商维护技能如何组织的参照点。
-
-## 最佳小型社区集合
-
-### 4. [karanb192/awesome-claude-skills](https://github.com/karanb192/awesome-claude-skills)
-
-适合想要一个更小的 Claude 专注社区集合，以及比巨型可安装仓库更简单的候选清单的人。
-
-如果你想要以下特性，请选择它：
-
-- 聚焦 Claude；
-- 便于手动审阅的更小技能库；
-- 没有庞大目录规模的社区驱动新增内容。
-
-## 如何快速选择
-
-- 如果你想要针对项目的技术栈组装，以及在改动任何目标之前可审阅的生命周期，请选择 **Agentic Awesome Skills**。
-- 如果你想要最强的精选候选清单，请选择 **VoltAgent Awesome Agent Skills**。
-- 如果官方厂商参考最重要，请选择 **anthropics/skills**。
-- 如果你想要一个更小的、社区优先的 Claude 技能库，请选择 **karanb192/awesome-claude-skills**。
-
-## 建议的下一步
-
-如果你想要针对项目的技术栈，从 [AAS Core 指南](aas-core.md)和 [`claude-code-skills.md`](claude-code-skills.md) 开始。只有在你已经确切知道想要的技能或固定插件时，才使用直接分发。
+本地项目选择请参照 [Claude Code 安装配置](claude-code-skills.md)，或[从 GitHub 安装一个经过审阅的技能](getting-started.md#从-github-安装单个技能)。要对比发现与安装工具，参见 [AAS 与 skills.sh 的对比](aas-vs-skills-sh.md)。

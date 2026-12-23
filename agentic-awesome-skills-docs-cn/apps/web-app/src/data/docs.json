@@ -9,7 +9,13 @@
     "slug": "aas-core",
     "title": "AAS Core",
     "group": "从这里开始",
-    "description": "使用本地 AAS Core CLI 与 MCP 检索技能、记录智能体选择的技术栈、校验其清单，并在单独安装前预览计划。"
+    "description": "为 Codex 或 Claude Code 配置 AAS Core MCP 服务器。使用 CLI 检索技能、校验技术栈并预览本地安装计划。"
+  },
+  {
+    "slug": "choosing-agent-skills",
+    "title": "为开发项目挑选技能",
+    "group": "从这里开始",
+    "description": "为一个开发项目挑选技能，比较调试与测试工作流，并使用 Codex 或 Claude Code 组建一份可审阅的技能栈。"
   },
   {
     "slug": "usage",
@@ -43,9 +49,9 @@
   },
   {
     "slug": "skills-vs-mcp-tools",
-    "title": "技能与 MCP 工具",
+    "title": "技能、系统提示词与 MCP 工具",
     "group": "核心概念",
-    "description": "比较可复用的技能指令、本地 AAS MCP 目录访问、外部 MCP 工具与 CLI 命令。选一条入门路径，理解预览的边界。"
+    "description": "用一个代码评审示例比较技能、系统提示词与 MCP 工具。了解远程 AAS Core 插件与本地服务器各能读取或更改什么。"
   },
   {
     "slug": "discovery-manifest",
@@ -58,6 +64,12 @@
     "title": "Next.js App Router 代码评审 playbook",
     "group": "工作流与插件",
     "description": "用可复用的清单评审 Next.js App Router PR，含一个缓存实战示例与一段面向 Claude Code 或 Codex 的提示词。用证据汇报发现。"
+  },
+  {
+    "slug": "marketing-skills",
+    "title": "面向营销的 AI 智能体技能",
+    "group": "工作流与插件",
+    "description": "为 SEO、数据分析、落地页、文案或 A/B 测试挑选营销技能。通过一个只使用示例数据、无需账号权限的注册示例动手实操。"
   },
   {
     "slug": "plugins",
@@ -81,7 +93,7 @@
     "slug": "specialized-plugin-roadmap",
     "title": "插件路线图",
     "group": "工作流与插件",
-    "description": "审阅 AAS 专项插件的覆盖范围、组成决策与验证说明。比较相近插件，理解每个技能包成文的范围。"
+    "description": "按任务比较 AAS 专项插件，查看每个技能包包含哪些技能，并了解维护者在把工作流加入技能包之前如何检查兼容性。"
   },
   {
     "slug": "codex-cli-skills",
@@ -123,7 +135,7 @@
     "slug": "security-and-antivirus",
     "title": "安全与杀毒软件",
     "group": "帮助与安全",
-    "description": "理解 AAS 的信任边界，在安装前审阅技能，并正确应对杀毒软件告警。为第三方指令采用更安全的默认操作。"
+    "description": "检视技能文件与权限，核验发布 commit，预览安装落点，并在激活技能之前妥善应对杀毒软件告警。"
   },
   {
     "slug": "security-skills",
@@ -147,13 +159,19 @@
     "slug": "faq",
     "title": "常见问题",
     "group": "帮助与安全",
-    "description": "关于 Agentic Awesome Skills 的常见解答：安装、受支持的智能体、安全、技能使用、故障排查，以及参与共建这个开放技能库。"
+    "description": "了解如何安装和使用 Agentic Awesome Skills，检查与你的编码智能体的兼容性，解决常见的安装配置问题，并参与贡献技能。"
+  },
+  {
+    "slug": "aas-vs-skills-sh",
+    "title": "AAS 与 skills.sh 对比",
+    "group": "横向对比",
+    "description": "对比 Agentic Awesome Skills 与 skills.sh 的发现、安装与审阅方式。看看项目技术栈与 skills CLI 锁文件有何区别。"
   },
   {
     "slug": "agentic-awesome-skills-vs-awesome-claude-skills",
-    "title": "技能库对比",
+    "title": "AAS 与 VoltAgent Claude Code Skills 对比",
     "group": "横向对比",
-    "description": "比较 Agentic Awesome Skills 与 VoltAgent Awesome Agent Skills：发现方式、本地技术栈选择、受支持的智能体与各自的取舍。"
+    "description": "对比 AAS 发布版本目录与 VoltAgent Claude Code Skills。当同一个技能出现在两处时，检查发布者、修订与权限。"
   },
   {
     "slug": "best-claude-code-skills-github",

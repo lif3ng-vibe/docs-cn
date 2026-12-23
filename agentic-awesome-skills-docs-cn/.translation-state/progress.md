@@ -125,14 +125,22 @@ agentic-awesome-skills-docs-cn/
   vite.config 改动；已汉化数据文件上游同步改动：agentSetups.json、informationPages.json、
   seoLandingPages.json、projectIdentity.json
 
-### 批次表（S1/S2 待用户确认，S3 建议另立 run）
+### 批次表（用户已 /reply 确认：S1+S2；S3 另立 run）
 
 | 批次 | 内容 | 规模 | 状态 | commit |
 |---|---|---|---|---|
-| S1 | docs/users 23 页增量翻译（20 改 + 3 新）+ docs.json 同步（3 新条目 + 6 条改动重译）+ 锚点/构建全链校验 | 24 文件 | ⬜ 待确认 | — |
-| S2 | 上游原件数据刷新：skills/ + skills_index.json 按 4d26a7ef 全树同步（零翻译，27 新技能 + 2130 页正文更新）+ 构建/目录 UI 校验 | ~3500 文件级 | ⬜ 待确认 | — |
-| S3 | 站点工程跟进 v23：apps/web-app 升级 + 新 UI 文案/数据文件翻译（Research 页、agentSetups/informationPages/seoLandingPages/projectIdentity 增量重译） | 大 | ⬜ 需裁定（建议另立 run） | — |
+| S1 | docs/users 23 页增量翻译（20 改 + 3 新）+ docs.json 同步（3 新条目 + 6 条改动重译）+ 锚点/构建全链校验 | 24 文件（实际 26 文件 touched：23 md + docs.json + GLOSSARY + progress） | ✅ | 本批（sync(aaskill) S1） |
+| S2 | 上游原件数据刷新：skills/ + skills_index.json 全树同步（零翻译，40 新技能 + 2130 页正文更新）+ 构建/目录 UI 校验 | 2171 文件 | ⬜ 待执行 | — |
+| S3 | 站点工程跟进 v23：apps/web-app 升级 + 新 UI 文案/数据文件翻译（Research 页、agentSetups/informationPages/seoLandingPages/projectIdentity 增量重译） | 大 | ✅（裁定：用户确认 S1+S2，S3 留待另立 run，见 #26） | — |
+
+### S1 执行记录（2026-12-23）
+
+- 目标 sha 由盘点时的 4d26a7ef（v23.0.0）更新为 **6cf6489**（v23.1.0，上游同日再发版）；docs/users 页级清单与已确认方案完全一致（20 改 + 3 新 + 0 删），技能新增从 27 变为 40（v23.1.0 +13）。
+- 20 改页按上游 diff 逐处增量改写（版本号 22.8.0→23.1.0、技能数 3,873→3,913、新增 choosing-agent-skills/marketing-skills/aas-vs-skills-sh 链接、validate --catalog 新流程、starter-skills 表格化等）。
+- **v23.1.0 下 9 页标题集有变**（盘点评述"锚点全部稳定"基于 v23.0.0 已过时）：agent-overload-recovery（H1 改+新 H2）、agentic-vs-awesome（全文重构）、best-claude-code-skills-github（全文重构）、catalog-revisions（+H2）、faq（+H3）、security-and-antivirus（H1 改）、skills-library-overview（H1 改）、skills-vs-mcp-tools（H1 改、删 2 节）。对应锚点映射表已更新（B2/B3/B5 共 8 张 + 新建 S1 3 张）；入站链接扫描：无其他页面引用任何旧锚点；remap-cross-anchors.cjs 全绿（0 改写、all resolved）。
+- docs.json：28→31 条（3 新条目中文化入位）+ 6 条 title/description 重译（aas-core、skills-vs-mcp-tools、specialized-plugin-roadmap、security-and-antivirus、faq、agentic-vs-awesome）。
+- 首次构建发现 docs-metadata.js 要求 docs 页有 git 历史 → 新页需先 commit 再构建（见下"构建验证"）。
 
 ### 下一步
 
-等 issue #26 /reply 确认批方案后按批执行（RESUME=1，每批 commit+push+回帖）。
+S1 commit → 构建全链验证（typecheck + vite + 预渲染 + verify:docs + verify-discovery + 粗体闭合）→ push + 回帖 → 执行 S2（skills/ 40 新 + 2130 更 + skills_index.json 换版）→ 再构建验证 → push + 回帖 → 收官对齐（STATUS=done）。

@@ -1,25 +1,26 @@
-# 锚点映射：docs/users/skills-vs-mcp-tools.md（B3）
+# 锚点映射：docs/users/skills-vs-mcp-tools.md（B3，S1 增量更新）
 
 | 英文 slug | 中文标题 | 中文 slug |
 | --- | --- | --- |
-| skills-aas-mcp-and-other-mcp-tools | 技能、AAS MCP 与其他 MCP 工具 | 技能aas-mcp-与其他-mcp-工具 |
+| agent-skills-system-prompts-and-mcp-tools | 智能体技能、系统提示词与 MCP 工具 | 智能体技能系统提示词与-mcp-工具 |
 | what-a-skill-does | 技能做什么 | 技能做什么 |
 | what-aas-mcp-does | AAS MCP 做什么 | aas-mcp-做什么 |
 | what-other-mcp-tools-do | 其他 MCP 工具做什么 | 其他-mcp-工具做什么 |
 | what-the-cli-does | CLI 做什么 | cli-做什么 |
-| the-easiest-mental-model | 最简单的思维模型 | 最简单的思维模型 |
 | which-path-should-you-start-with | 应从哪条路径入手 | 应从哪条路径入手 |
 | preview-limits | 预览版限制 | 预览版限制 |
-| good-next-reads | 延伸阅读 | 延伸阅读 |
 
-## 同页改写
+供 remap-cross-anchors.cjs 解析的无管道行（B3 表格行不参与解析）：
 
-无（本页无 `(#xxx)` 同页锚点链接）。
+Agent skills, system prompts and MCP tools | 智能体技能、系统提示词与 MCP 工具 | 智能体技能系统提示词与-mcp-工具
+What a skill does | 技能做什么 | 技能做什么
+What AAS MCP does | AAS MCP 做什么 | aas-mcp-做什么
+What other MCP tools do | 其他 MCP 工具做什么 | 其他-mcp-工具做什么
+What the CLI does | CLI 做什么 | cli-做什么
+Which path should you start with? | 应从哪条路径入手 | 应从哪条路径入手
+Preview limits | 预览版限制 | 预览版限制
 
-## 跨页锚点改写
+## S1 增量备注（issue #26，基线 8d8669e8 → 6cf6489）
 
-无（本页出链均为纯 `.md` 路径，无 `#anchor`）。
-
-## 跨页待回修
-
-无。
+- v23 全文重写：旧 H1「Skills, AAS MCP, and Other MCP Tools」→ `技能aas-mcp-与其他-mcp-工具` 已改写；已删除标题「The easiest mental model」（最简单的思维模型）与「Good next reads」（延伸阅读）。
+- 入站链接扫描：无其他页面引用本页旧锚点。

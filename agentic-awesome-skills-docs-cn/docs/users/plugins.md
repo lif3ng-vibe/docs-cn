@@ -28,7 +28,7 @@ AAS Core 可以搜索并比较技能。有些条目只暴露自己的描述。�
 **Essentials** 技能包包含示例中用到的两个技能。请先审阅[技能包文件](../../plugins/aasb-essentials/)以及你打算加入的源内容。在支持插件市场的终端中，注册 AAS 插件市场的这个发布版本。
 
 ```bash
-codex plugin marketplace add sickn33/agentic-awesome-skills --ref v22.8.0
+codex plugin marketplace add sickn33/agentic-awesome-skills --ref v23.1.0
 ```
 
 1. 在 Codex CLI 中打开 `/plugins`，找到 **Agentic Awesome Skills**。

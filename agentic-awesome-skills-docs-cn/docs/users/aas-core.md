@@ -45,7 +45,7 @@ your project
   -> compose_stack validates and returns the manifest in memory
   -> client or CLI persists aas-stack.json and optional evidence sidecar
   -> you review the artifacts
-  -> aas stack validate
+  -> aas stack validate (structure only) or aas stack validate --catalog (also checks the pinned catalog and IDs)
   -> aas stack plan (preview; no skill changes)
   -> aas stack audit (optional cross-artifact consistency check)
 ```
@@ -65,10 +65,10 @@ AAS MCP 不会扫描仓库，也不会判定哪些技能最好。Codex 或 Claud
 AAS_CONFIG="$HOME/.codex/config.toml"
 AAS_CACHE="$HOME/.cache/aas"
 AAS_BACKUP="$HOME/.aas-mcp-backups"
-mkdir -p "$(dirname "$AAS_CONFIG")"
+mkdir -p "$(dirname "$AAS_CONFIG")" "$(dirname "$AAS_CACHE")"
 
 node "$AAS_SOURCE/tools/bin/aas.js" mcp configure \
-  --host codex --scope user --version 22.8.0 \
+  --host codex --scope user --version 23.1.0 \
   --config "$AAS_CONFIG" --cache-root "$AAS_CACHE" \
   --backup-dir "$AAS_BACKUP"
 ```
@@ -89,7 +89,7 @@ Claude Code 则使用 `--host claude`，并设置 `AAS_CONFIG="$HOME/.claude.jso
 2. 把项目要达成的成果、目标智能体、约束，以及下面的选择提示词交给 Codex 或 Claude。
 3. 让智能体搜索并检查候选、选定确切的 ID，并调用 `compose_stack`；在持久化之前先审阅返回的清单。
 4. 把选择持久化为 `aas-stack.json`；若采用启用审计的流程，可一并持久化独立的证据 sidecar。
-5. 运行 `aas stack validate`，再以显式的绝对路径和完整性输入运行 `aas stack plan`。
+5. 运行 `aas stack validate` 做结构校验，导入场景则运行 [`aas stack validate --catalog`](#校验并预览计划)，再以显式的绝对路径和完整性输入运行 `aas stack plan`。
 6. 审阅不可变的计划。真正使用技能时，走受支持的[直接分发交接](#使用已审阅的选择)；Core 的 apply 与恢复仍是实验性的可选路径。
 
 ## 让智能体选择技术栈
@@ -149,7 +149,7 @@ it. Do not install or apply anything.
 - `read_skill_file` —— 在校验大小和摘要之后，把清单内的一个 UTF-8 文件作为惰性、不可信文本在本地读取；
 - `compose_stack` —— 校验智能体选定的 ID，并在内存中返回技术栈清单而不落盘；
 - `inspect_stack` —— 校验并解释一份拟议的清单；
-- `diff_stack` —— 使用已校验的本地目录比较清单。
+- `diff_stack` —— 将技术栈锁定的源目录与由 `toCatalogDigest` 标识的已验证目标目录进行比较。两个目录都必须能解析。源包、版本、摘要与所选 ID 必须匹配。仅存在于目标目录的技能不能属于原技术栈；目标目录缺失的被选技能会出现在 `selectedSkills.removed` 中。
 - `export_selection_evidence` —— 把服务端记录的会话轨迹与智能体声明的能力台账，以及一份已组装、已检查的清单组合起来；
 - `inspect_selection_evidence` —— 校验 sidecar 的结构、摘要、目录身份、清单绑定和事实性交叉引用，不评判技能是否合适。
 
@@ -290,6 +290,12 @@ Core 会检查每个目录 ID 都恰好映射到一条边界内的独立记录�
 
 轨迹会记录实际生效的搜索查询、游标与上限值，显式传入的匹配模式与过滤条件，以及返回的 ID、打开的技能 ID、精确 compose 的 ID、inspect 结果、安全错误码、确定性的重试次数，以及规范化后的输入/输出字节数。调用时长的单调计时记录在证据摘要之外，单独存放。客户端名称与版本来自 MCP 初始化（在其有效且可用时）；除非可信协议层提供，否则省略模型身份。
 
+调用 `inspect_selection_evidence` 时必须**同时**传入 `evidence` 及其 `manifest`。省略 manifest 或传入 `null` 会返回 `AAS_MCP_ARGUMENTS_INVALID`。一次成功的读取必须点名被请求的技能。每个成功的搜索页都要与其 limit、cursor、total 和 next cursor 一致。失败的尝试、重试、直接读取与部分搜索都是允许的。除非请求了 `availableOnly: true`，搜索结果可以包含仅可发现的 ID。
+
+Workbench 会在离线状态下检查记录的调用，不会获取目录。要把 ID 与已验证的目录数据核对，可以使用 `inspect_selection_evidence`，或带着匹配的目录运行 `stack audit`。这些检查不会重放搜索，也不评判结果与查询的契合程度。
+
+导出会话知道自己能读取哪些 ID。导入的 v1 轨迹能识别目录，但省略了端点。因此，一个此前在 `/mcp/full` 上打开过的候选，可能出现在于 `/mcp` 端点检视的轨迹中，即使它现在仅在搜索结果中可见。历史 ID 必须存在于锁定的目录中。最终选择在被检视的端点上仍必须可读。
+
 该伴随文件不能证明某项能力被正确理解、某个被选技能是最优的，或语义覆盖已经足够。仓库证据引用均为相对路径，不包含文件内容或绝对路径。搜索查询会按原样作为事实轨迹数据记录，因此不要把机密、凭据、私有源码文本或个人数据放进 `search_skills` 查询中。非确定性的运行时观测不纳入规范证据摘要。
 
 摘要能让后续篡改被察觉，但它不是签名，也不是跨会话的身份证明。防伪造保证的范围更窄：调用方无法通过 `export_selection_evidence` 注入或替换历史工具调用；独立检查器可以校验结构与摘要，但无法证明文件由谁生成。
@@ -307,6 +313,27 @@ node "$AAS_SOURCE/tools/bin/aas.js" stack create \
 目标目录必须尚不存在。CLI 会校验这两个产物，写入名为 `aas-stack.json` 与 `aas-selection-evidence.json` 的私有暂存文件，同步两者，然后通过一次重命名发布完整目录。原有的 `stack create --selection ... --out ...` 仅清单路径仍然受支持。
 
 ## 校验并预览计划
+
+默认情况下，`stack validate` 检查清单结构，包括技能 ID 语法与重复项。一个编造出来的 ID 也能通过这项检查。成功时 CLI 返回 `status: "valid"`、`validationScope: "structure"` 和 `catalogChecked: false`。
+
+**在接受导入或手工编辑过的技术栈之前**，请核验目录包、版本、摘要以及每一个所选 ID。两种校验模式都是只读的，并且可以离线工作。
+
+```bash
+node "$AAS_SOURCE/tools/bin/aas.js" stack validate --catalog --manifest /absolute/path/to/aas-stack.json
+```
+
+当内置目录的摘要匹配时，CLI 会使用它。追加 `--cache-root "$AAS_CACHE"` 可以允许使用锁定目录的已验证本地副本。成功时返回 `validationScope: "catalog"` 与 `catalogChecked: true`。遇到非零退出码请停下，并阅读 stderr 上的 JSON 错误。
+
+| 错误 | 要检查什么 |
+| --- | --- |
+| `AAS_STACK_MANIFEST_INVALID` | 先修正 `details.issues` 中的字段，再检查目录。 |
+| `AAS_CACHE_CATALOG_NOT_VERIFIED` | 使用匹配的检出，或在显式缓存中提供已验证的目录。 |
+| `AAS_STACK_CATALOG_MISMATCH` | 将包与版本同摘要所标识的目录进行比对。 |
+| `AAS_SKILL_NOT_FOUND` | 在锁定的目录中检索确切 ID，并重新审阅这次选择。 |
+
+在未发布的 `main` 上，解析出的目录中出现未知 ID 时，`stack create`、`stack validate --catalog`、`stack plan`、`stack install-preview` 与 `stack audit` 都会返回 `AAS_SKILL_NOT_FOUND`，退出码为 **2**（无效输入）。此前对该输入处理退出码 5 的脚本应改为处理退出码 2。规划会在解析运行时或读取目标之前先检查 ID。仅做结构校验时，任何格式良好的 ID 仍会被接受。
+
+在 v23.0.0 上，请改用 MCP 的 `inspect_stack` 配合匹配的目录做这项检查。该发布版本没有 `--catalog` 标志和两个 scope 字段。是否支持请查看 `stack validate --help`。
 
 将 `AAS_INTEGRITY` 设置为你所批准的 MCP 配置中的 `runtime.integrity`。在自动化中一律使用绝对路径，并检查每条命令返回的 JSON 结果：
 
@@ -327,7 +354,7 @@ node "$AAS_SOURCE/tools/bin/aas.js" stack audit \
   --plan /absolute/path/to/plan.json
 ```
 
-`stack validate` 是只读的。`stack plan` 只写入所请求的计划产物，不会在目标中落地技能或 AAS 托管状态。这份不可变的计划绑定了清单、运行时、目录、目标身份、当前托管状态以及精确的逻辑操作。
+`stack plan` 只写入所请求的计划产物，不会在目标中落地技能或 AAS 托管状态。这份不可变的计划绑定了清单、运行时、目录、目标身份、当前托管状态以及精确的逻辑操作。
 
 请使用一个已存在的目标目录。在 `main` 上，路径缺失、文件/目录类型不符或访问被拒时，会返回有界的 `AAS_CLI_*` 文件系统错误；修正路径或其权限后重试。原生异常消息与私有路径不会被复制进结果。这项错误处理改进自 16.8.0 起可用。
 
@@ -335,7 +362,9 @@ node "$AAS_SOURCE/tools/bin/aas.js" stack audit \
 
 在未发布的 `main` 上，当清单版本恰好只有一个完全通过验证的缓存运行时时，CLI 可以自动解析出该运行时。它只读取显式指定的缓存，从不下载，并在存在歧义时直接拒绝。必要时可提供 `--runtime-integrity` 来精确选择某个运行时；已发布的 16.8.0 仍然必须提供它。请使用所批准的 MCP 配置返回的 `runtime.integrity`。
 
-`stack audit` 同样是只读的。它独立校验全部三个产物，解析清单锁定的已验证目录，并报告各产物的清单摘要、目录身份、目标与所选技能 ID 是否仍然一致。结构无效或无法验证的产物会直接失败（fail closed）；有效但绑定不一致的产物则返回 `status: "inconsistent"` 及稳定的原因码。
+`stack audit` 是只读的。它会校验全部三个产物，解析清单锁定的目录，并比较清单摘要、目录身份、目标、项目画像与所选技能 ID。证据必须保持清单 ID 的顺序。计划按字母顺序存放所需技能。
+
+在自动化中，请**同时检查退出码与 JSON 状态**。无效的产物或无法验证的目录会导致非零退出。完成比较则以零退出。继续之前要求 `status: "consistent"`。若为 `status: "inconsistent"`，请阅读 `reasonCodes`。画像变更返回 `AAS_AUDIT_PROFILE_MISMATCH`，证据顺序被打乱返回 `AAS_AUDIT_SKILLS_MISMATCH`。
 
 审阅完计划后就此停住，除非你有意参与受控的预览开发。`stack apply` 与 `stack recover` 仍属实验性功能，需要显式选择启用。
 
