@@ -2,11 +2,11 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import Image from '@theme/IdealImage';
 
-# Track Usage for Coding Tools
+# 追踪编程工具的用量
 
-Track usage and costs for AI-powered coding tools like Claude Code, Roo Code, Gemini CLI, and OpenAI Codex through LiteLLM.
+通过 LiteLLM 追踪 Claude Code、Roo Code、Gemini CLI、OpenAI Codex 等 AI 编程工具的用量与成本。
 
-Monitor requests, costs, and user engagement metrics for each coding tool using User-Agent headers.
+借助 User-Agent 请求头，监控每个编程工具的请求数、成本和用户参与度指标。
 
 <Image 
   img={require('../../img/agent_1.png')}
@@ -14,72 +14,72 @@ Monitor requests, costs, and user engagement metrics for each coding tool using 
 />
 
 
-## Who This Is For
+## 适合谁使用
 
-Central AI Platform teams providing developers access to coding tools through LiteLLM. Monitor tool engagement and track individual user usage patterns.
+通过 LiteLLM 为开发者提供编程工具访问的中央 AI 平台团队。监控工具使用情况，并追踪每位用户的使用模式。
 
-## What You Can Track
+## 可以追踪什么
 
-### Summary Metrics
-- Cost per coding tool
-- Successful requests and token usage per tool
+### 汇总指标
+- 每个编程工具的成本
+- 每个工具的成功请求数与 Token 用量
 
-### User Engagement Metrics
-- Daily, weekly, and monthly active users for each User-Agent 
+### 用户参与度指标
+- 每个 User-Agent 的日活、周活与月活用户数
 
-## Quick Start
+## 快速上手
 
-### 1. Connect Your Coding Tool to LiteLLM
+### 1. 把编程工具接入 LiteLLM
 
-Configure your coding tool to send requests through the LiteLLM proxy with appropriate User-Agent headers.
+配置你的编程工具，让它通过 LiteLLM 代理发送请求，并携带合适的 User-Agent 请求头。
 
-**Setup guides:**
-- [Use LiteLLM with Claude Code](../../docs/tutorials/claude_responses_api)
-- [Use LiteLLM with Gemini CLI](../../docs/tutorials/litellm_gemini_cli)
-- [Use LiteLLM with OpenAI Codex](../../docs/proxy/client_setup/codex_cli)
+**配置指南：**
+- [搭配 Claude Code 使用 LiteLLM](../../docs/tutorials/claude_responses_api)
+- [搭配 Gemini CLI 使用 LiteLLM](../../docs/tutorials/litellm_gemini_cli)
+- [搭配 OpenAI Codex 使用 LiteLLM](../../docs/proxy/client_setup/codex_cli)
 
-### 2. Send Requests with User-Agent Headers
+### 2. 携带 User-Agent 请求头发送请求
 
-Ensure your coding tool includes identifying User-Agent headers in API requests.
+确保你的编程工具在 API 请求中带上可用于识别身份的 User-Agent 请求头。
 
-### 3. Verify Tracking in LiteLLM Logs
+### 3. 在 LiteLLM 日志中核对追踪结果
 
-Confirm LiteLLM is properly tracking requests by checking logs for the expected User-Agent values.
+在日志中查找预期的 User-Agent 值，确认 LiteLLM 正确追踪了请求。
 
 <Image 
   img={require('../../img/agent_2.png')}
   style={{width: '100%', display: 'block', margin: '2rem auto'}}
 />
 
-### 4. View Usage Dashboard
+### 4. 查看用量仪表板
 
-Access the LiteLLM dashboard to view aggregated usage metrics and user engagement data.
+打开 LiteLLM 仪表板，查看汇总的用量指标和用户参与度数据。
 
-#### Summary Metrics
+#### 汇总指标
 
-View total cost and successful requests for each coding tool.
+查看每个编程工具的总成本和成功请求数。
 
 <Image 
   img={require('../../img/agent_3.png')}
   style={{width: '100%', display: 'block', margin: '2rem auto'}}
 />
 
-#### Daily, Weekly, and Monthly Active Users
+#### 日活、周活与月活用户
 
-View active user metrics for each coding tool.
+查看每个编程工具的活跃用户指标。
 
 <Image 
   img={require('../../img/agent_4.png')}
   style={{width: '80%', display: 'block', margin: '2rem auto'}}
 />
 
-## How LiteLLM Identifies Coding Tools
+## LiteLLM 如何识别编程工具
 
-LiteLLM tracks coding tools by monitoring the `User-Agent` header in incoming API requests (`/chat/completions`, `/responses`, etc.). Each unique User-Agent is tracked separately for usage analytics.
+LiteLLM 通过监测传入 API 请求中的 `User-Agent` 请求头（`/chat/completions`、`/responses` 等）来识别编程工具。每个不同的 User-Agent 都会单独纳入用量统计。
 
-### Example Request
+### 请求示例
 
-Example using `claude-cli` as the User-Agent:
+以 `claude-cli` 作为 User-Agent 的示例：
 
 ```shell
 curl -X POST \

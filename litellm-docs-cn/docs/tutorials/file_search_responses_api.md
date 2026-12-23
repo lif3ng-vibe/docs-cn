@@ -1,32 +1,32 @@
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# File Search in the Responses API
+# Responses API 中的文件搜索
 
-LiteLLM now supports `file_search` in the Responses API across both:
-- providers that support it natively (like OpenAI / Azure), and
-- providers that do not (like Anthropic, Bedrock, and other non-native providers) via emulation.
+LiteLLM 现已在 Responses API 中支持 `file_search`，覆盖以下两类：
+- 原生支持该功能的提供商（如 OpenAI / Azure），以及
+- 不支持该功能的提供商（如 Anthropic、Bedrock 及其他非原生提供商），通过模拟（emulation）实现。
 
-## What this is
+## 这是什么
 
-`file_search` lets models retrieve grounded context from your vector stores and answer with citations.
-LiteLLM keeps one OpenAI-compatible output shape while routing requests through either native passthrough or an emulated fallback.
+`file_search` 让模型从你的向量存储（vector store）中检索有据可依的上下文，并在回答中附上引用。
+LiteLLM 保持单一的 OpenAI 兼容输出形态，同时把请求经由原生透传或模拟回退来路由。
 
-Two paths are covered:
+涵盖两条路径：
 
-| Path | When it runs | What LiteLLM does |
+| 路径 | 何时触发 | LiteLLM 做什么 |
 | --- | --- | --- |
-| **Native passthrough** | Provider natively supports `file_search` (OpenAI, Azure) | Decodes unified vector store ID → forwards to provider as-is |
-| **Emulated fallback** | Provider doesn't support `file_search` (Anthropic, Bedrock, etc.) | Converts to a function tool → intercepts tool call → runs vector search → synthesizes OpenAI-format output |
+| **原生透传** | 提供商原生支持 `file_search`（OpenAI、Azure） | 解码统一向量存储 ID → 原样转发给提供商 |
+| **模拟回退** | 提供商不支持 `file_search`（Anthropic、Bedrock 等） | 转换为函数工具 → 拦截工具调用 → 执行向量搜索 → 合成 OpenAI 格式输出 |
 
-In `tools[].vector_store_ids`, LiteLLM accepts both provider-native IDs (e.g. `vs_...`) **and** **managed vector store unified IDs** (URL-safe base64 strings from the proxy managed-vector flow), e.g. `litellm.responses(..., tools=[{"type": "file_search", "vector_store_ids": ["bGl0ZWxsbV9wcm94eT..."]}])`.
+在 `tools[].vector_store_ids` 中，LiteLLM 既接受提供商原生 ID（例如 `vs_...`），**也**接受**托管向量存储统一 ID**（来自代理托管向量流程的 URL 安全 base64 字符串），例如 `litellm.responses(..., tools=[{"type": "file_search", "vector_store_ids": ["bGl0ZWxsbV9wcm94eT..."]}])`。
 
-## Usage
+## 用法
 
 <Tabs>
 <TabItem value="proxy" label="LiteLLM Proxy" default>
 
-### 1. Setup `config.yaml`
+### 1. 配置 `config.yaml`
 
 ```yaml title="config.yaml"
 model_list:
@@ -41,13 +41,13 @@ model_list:
       api_key: os.environ/ANTHROPIC_API_KEY
 ```
 
-### 2. Start the proxy
+### 2. 启动代理
 
 ```bash
 litellm --config config.yaml
 ```
 
-### 3. Call Responses API with `file_search`
+### 3. 用 `file_search` 调用 Responses API
 
 ```python title="Proxy call"
 from openai import OpenAI
@@ -70,7 +70,7 @@ print(response.output)
 </TabItem>
 <TabItem value="sdk" label="LiteLLM SDK">
 
-### 1. Install + set keys
+### 1. 安装并设置密钥
 
 ```bash
 uv add litellm
@@ -78,7 +78,7 @@ export OPENAI_API_KEY="sk-..."
 export ANTHROPIC_API_KEY="sk-ant-..."
 ```
 
-### 2. Call Responses API with `file_search`
+### 2. 用 `file_search` 调用 Responses API
 
 ```python title="SDK call"
 import litellm
@@ -99,16 +99,16 @@ print(response.output)
 </TabItem>
 </Tabs>
 
-### Behavior Matrix
+### 行为对照表
 
-| Path | SDK model | Proxy model | Behavior |
+| 路径 | SDK 模型 | 代理模型 | 行为 |
 | --- | --- | --- | --- |
-| Native passthrough | `openai/gpt-5.6-terra` | `gpt-5.6-terra` | Provider executes native `file_search` |
-| Emulated fallback | `anthropic/claude-sonnet-5` | `claude-sonnet` | LiteLLM converts to function tool and synthesizes OpenAI-format output |
+| 原生透传 | `openai/gpt-5.6-terra` | `gpt-5.6-terra` | 提供商执行原生 `file_search` |
+| 模拟回退 | `anthropic/claude-sonnet-5` | `claude-sonnet` | LiteLLM 转换为函数工具并合成 OpenAI 格式输出 |
 
 
 
-## Architecture Diagram
+## 架构图
 
 ```mermaid
 flowchart TD
@@ -132,7 +132,7 @@ flowchart TD
 
 
 
-## Prerequisites
+## 前置要求
 
 ```bash
 uv tool install 'litellm[proxy]'
@@ -142,11 +142,11 @@ export ANTHROPIC_API_KEY="sk-ant-..."  # for emulated path
 
 
 
-## Example response shape
+## 响应结构示例
 
-## Validating the Output Format
+## 校验输出格式
 
-Regardless of which path ran, the response always follows the OpenAI Responses API format:
+无论走哪条路径，响应都遵循 OpenAI Responses API 格式：
 
 ```json
 {
@@ -180,7 +180,7 @@ Regardless of which path ran, the response always follows the OpenAI Responses A
 }
 ```
 
-**Validation script:**
+**校验脚本**：
 
 ```python showLineNumbers title="Validate response structure"
 def validate_file_search_response(response):
@@ -218,24 +218,24 @@ validate_file_search_response(response)
 
 
 
-## Q&A
+## 常见问题
 
-- **Why do I see `UnsupportedParamsError`?** This usually means `file_search` was passed to a provider that does not support it natively and emulation could not route correctly. Check:
-  - The model string is valid (for example, `anthropic/{{anthropic}}`).
-  - `custom_llm_provider` resolves correctly so LiteLLM can load the provider config.
-- **Why does vector search return no results?** Common causes:
-  - The vector store ID is wrong or has no files attached.
-  - In LiteLLM-managed stores, file ingestion is not complete (`status != completed`).
-  - The query is too narrow; try a broader query.
-- **Why am I getting `403 Access denied` on vector store calls?** The caller does not have access to that vector store.
-  - The store may belong to another team.
-  - Use an admin/proxy key if your setup requires cross-team access.
-- **Why are `annotations` empty in emulated mode?** `file_citation` annotations require `file_id` metadata in search results. If your vector backend does not return file-level metadata, the answer text is still generated but citations can be empty.
+- **为什么看到 `UnsupportedParamsError`**？这通常意味着 `file_search` 被传给了不支持它的提供商，且模拟未能正确路由。请检查：
+  - 模型字符串是否有效（例如 `anthropic/{{anthropic}}`）。
+  - `custom_llm_provider` 能否正确解析，以便 LiteLLM 加载提供商配置。
+- **为什么向量搜索没有结果**？常见原因：
+  - 向量存储 ID 有误，或没有挂载文件。
+  - 在 LiteLLM 托管的存储中，文件摄取尚未完成（`status != completed`）。
+  - 查询过于狭窄；请尝试更宽泛的查询。
+- **为什么向量存储调用返回 `403 Access denied`**？调用者无权访问该向量存储。
+  - 该存储可能属于另一个团队。
+  - 如果你的部署需要跨团队访问，请使用管理员/代理密钥。
+- **为什么模拟模式下 `annotations` 是空的**？`file_citation` 注解需要搜索结果中带有 `file_id` 元数据。如果你的向量后端不返回文件级元数据，回答文本仍会生成，但引用可能为空。
 
 
 
-## What to check next
+## 接下来可以了解
 
-- [File Search reference in Responses API docs](/docs/response_api#文件搜索向量存储) — full API reference
-- [Vector Store management](/docs/vector_store_files) — create and manage vector stores
-- [Managed vector stores](/docs/providers/bedrock_vector_store) — provider-specific setup
+- [Responses API 文档中的 File Search 参考](/docs/response_api#文件搜索向量存储) — 完整 API 参考
+- [向量存储管理](/docs/vector_store_files) — 创建并管理向量存储
+- [托管向量存储](/docs/providers/bedrock_vector_store) — 针对各提供商的配置

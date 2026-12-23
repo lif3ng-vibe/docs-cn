@@ -1,23 +1,23 @@
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# OpenAI Agents SDK with LiteLLM
+# 搭配 LiteLLM 使用 OpenAI Agents SDK
 
-Use OpenAI's Agents SDK with any LLM provider through LiteLLM Proxy.
+通过 LiteLLM 代理，用 OpenAI 的 Agents SDK 调用任何 LLM 提供商。
 
-This tutorial shows you how to build AI agents using the OpenAI Agents SDK with support for multiple LLM providers through LiteLLM.
+本教程演示如何用 OpenAI Agents SDK 构建 AI 智能体，并通过 LiteLLM 支持多个 LLM 提供商。
 
-## Overview
+## 概览
 
-The OpenAI Agents SDK provides a high-level interface for building AI agents. By integrating with LiteLLM, you can:
+OpenAI Agents SDK 为构建 AI 智能体提供了高层接口。接入 LiteLLM 后，你可以：
 
-- Use multiple LLM providers (Bedrock, Azure, Vertex AI, etc.) with the same agent code
-- Switch easily between models from different providers
-- Connect to a LiteLLM proxy for centralized model management
+- 用同一份智能体代码使用多个 LLM 提供商（Bedrock、Azure、Vertex AI 等）
+- 在不同提供商的模型之间轻松切换
+- 接入 LiteLLM 代理，实现集中的模型管理
 
-:::tip[Built-in LiteLLM Extension]
+:::tip[内置的 LiteLLM 扩展]
 
-The OpenAI Agents SDK includes an official LiteLLM extension (`LitellmModel`) that works without a proxy. If you don't need centralized proxy features (cost tracking, rate limiting, load balancing), you can use it directly:
+OpenAI Agents SDK 自带一个官方 LiteLLM 扩展（`LitellmModel`），无需代理即可使用。如果你不需要集中式代理能力（成本追踪、速率限制、负载均衡），可以直接用它：
 
 ```python
 from agents import Agent, Runner
@@ -34,25 +34,25 @@ result = Runner.run_sync(agent, "Hello!")
 print(result.final_output)
 ```
 
-See the [Docs](https://openai.github.io/openai-agents-python/models/litellm/) for more details. The rest of this tutorial focuses on the **proxy-based approach** for teams that need centralized model management.
+更多细节见[官方文档](https://openai.github.io/openai-agents-python/models/litellm/)。本教程其余部分聚焦于需要集中式模型管理的团队所用的**代理方式**。
 
 :::
 
-## Prerequisites
+## 前置要求
 
-- Python environment setup
-- API keys for your LLM providers
-- Basic understanding of LLMs and agent concepts
+- 已就绪的 Python 环境
+- 各 LLM 提供商的 API 密钥
+- 对 LLM 与智能体概念的基本了解
 
-## Installation
+## 安装
 
 ```bash showLineNumbers title="Install dependencies"
 uv add openai-agents litellm
 ```
 
-## 1. Start LiteLLM Proxy
+## 1. 启动 LiteLLM 代理
 
-Configure and start the LiteLLM proxy with the models you want to use:
+配置并启动 LiteLLM 代理，加入你想使用的模型：
 
 ```yaml title="config.yaml" showLineNumbers
 model_list:
@@ -84,16 +84,16 @@ model_list:
 litellm --config config.yaml
 ```
 
-Required environment variables:
+所需的环境变量：
 
-| Variable | Value | Description |
+| 变量 | 值 | 说明 |
 |----------|-------|-------------|
-| `LITELLM_BASE_URL` | `http://localhost:4000` | LiteLLM proxy URL |
-| `LITELLM_API_KEY` | `sk-<your-litellm-api-key>` | Your LiteLLM API key (not your provider's key) |
+| `LITELLM_BASE_URL` | `http://localhost:4000` | LiteLLM 代理 URL |
+| `LITELLM_API_KEY` | `sk-<your-litellm-api-key>` | 你的 LiteLLM API 密钥（不是提供商的密钥） |
 
-## 2. Setting Up Environment
+## 2. 配置环境
 
-Import the necessary libraries and configure your LiteLLM proxy connection:
+导入所需的库，并配置你的 LiteLLM 代理连接：
 
 ```python showLineNumbers title="Setup environment"
 from __future__ import annotations
@@ -130,9 +130,9 @@ client = AsyncOpenAI(base_url=BASE_URL, api_key=API_KEY)
 set_tracing_disabled(disabled=True)
 ```
 
-## 3. Create a Custom Model Provider
+## 3. 创建自定义 Model Provider
 
-The Agents SDK uses a `ModelProvider` to resolve model names. Create a custom provider that routes all requests through LiteLLM:
+Agents SDK 使用 `ModelProvider` 来解析模型名。创建一个自定义 provider，把所有请求都路由到 LiteLLM：
 
 ```python showLineNumbers title="Custom LiteLLM model provider"
 class LiteLLMModelProvider(ModelProvider):
@@ -146,9 +146,9 @@ class LiteLLMModelProvider(ModelProvider):
 LITELLM_MODEL_PROVIDER = LiteLLMModelProvider()
 ```
 
-## 4. Define a Simple Tool
+## 4. 定义一个简单的工具
 
-Create a tool that your agent can use:
+创建一个你的智能体可以使用的工具：
 
 ```python showLineNumbers title="Weather tool implementation"
 @function_tool
@@ -177,9 +177,9 @@ def get_weather(city: str) -> str:
         return f"Sorry, I don't have weather information for '{city}'."
 ```
 
-## 5. Using Different Models with Agents
+## 5. 让智能体使用不同的模型
 
-### 5.1 Using Bedrock Models
+### 5.1 使用 Bedrock 模型
 
 ```python showLineNumbers title="Bedrock model via LiteLLM proxy"
 async def test_bedrock_agent():
@@ -207,7 +207,7 @@ async def test_bedrock_agent():
 asyncio.run(test_bedrock_agent())
 ```
 
-### 5.2 Using OpenAI Models
+### 5.2 使用 OpenAI 模型
 
 ```python showLineNumbers title="OpenAI model via LiteLLM proxy"
 async def test_openai_agent():
@@ -235,7 +235,7 @@ async def test_openai_agent():
 asyncio.run(test_openai_agent())
 ```
 
-### 5.3 Using Anthropic Models
+### 5.3 使用 Anthropic 模型
 
 ```python showLineNumbers title="Anthropic model via LiteLLM proxy"
 async def test_anthropic_agent():
@@ -263,9 +263,9 @@ async def test_anthropic_agent():
 asyncio.run(test_anthropic_agent())
 ```
 
-## 6. Complete Working Example
+## 6. 完整可运行示例
 
-Here's a full end-to-end script you can copy and run:
+下面是一份可以复制后直接运行的端到端脚本：
 
 ```python showLineNumbers title="complete_agent.py"
 from __future__ import annotations
@@ -357,17 +357,17 @@ if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-## Why Use LiteLLM with Agents SDK?
+## 为什么在 Agents SDK 中使用 LiteLLM？
 
-| Feature | Benefit |
+| 功能 | 收益 |
 |---------|---------|
-| **Multi-Provider** | Use the same agent code with OpenAI, Bedrock, Azure, Vertex AI, etc. |
-| **Cost Tracking** | Track spending across all agent conversations |
-| **Rate Limiting** | Set budgets and limits on agent usage |
-| **Load Balancing** | Distribute requests across multiple API keys or regions |
-| **Fallbacks** | Automatically retry with different models if one fails |
+| **多提供商** | 用同一份智能体代码使用 OpenAI、Bedrock、Azure、Vertex AI 等 |
+| **成本追踪** | 追踪所有智能体对话的花费 |
+| **速率限制** | 为智能体用量设置预算与上限 |
+| **负载均衡** | 把请求分布到多个 API 密钥或地区 |
+| **回退机制** | 某个模型故障时自动换用其他模型重试 |
 
-## Related Resources
+## 相关资源
 
-- [OpenAI Agents SDK Documentation](https://openai.github.io/openai-agents-python/)
-- [LiteLLM Proxy Quick Start](../proxy/quick_start)
+- [OpenAI Agents SDK 文档](https://openai.github.io/openai-agents-python/)
+- [LiteLLM 代理快速上手](../proxy/quick_start)

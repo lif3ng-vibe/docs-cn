@@ -2,12 +2,12 @@ import Image from '@theme/IdealImage';
 
 # Retool Assist
 
-This guide walks you through connecting [Retool Assist](https://docs.retool.com/apps/guides/assist/) to LiteLLM Proxy. Retool Assist uses AI to generate and edit apps from within the Retool app IDE. Using LiteLLM with Retool Assist allows you to:
+本指南带你把 [Retool Assist](https://docs.retool.com/apps/guides/assist/) 接入 LiteLLM 代理。Retool Assist 在 Retool 应用 IDE 内用 AI 生成和编辑应用。搭配使用 LiteLLM 与 Retool Assist，你可以：
 
-- Access 100+ LLMs through Retool Assist
-- Track spend and usage, set budget limits per virtual key
-- Control which models Retool Assist can access
-- Use your own LLM providers via a unified OpenAI-compatible API
+- 通过 Retool Assist 访问 100+ 个 LLM
+- 追踪花费和用量，按虚拟密钥设置预算上限
+- 控制 Retool Assist 能访问哪些模型
+- 通过统一的 OpenAI 兼容 API 使用你自己的 LLM 提供商
 
 <div style={{ maxWidth: '100%', overflow: 'hidden', paddingBottom: '59.52%', position: 'relative', height: 0 }}>
   <iframe 
@@ -23,121 +23,121 @@ This guide walks you through connecting [Retool Assist](https://docs.retool.com/
 ---
 
 :::info
-**Hosted Retool requires a public URL.** Retool Cloud runs on Retool's servers, so `localhost` will not work. You must expose your LiteLLM proxy via ngrok, Cloudflare Tunnel, or by deploying to a cloud provider.
+**云端托管的 Retool 需要公网 URL。** Retool Cloud 运行在 Retool 的服务器上，因此 `localhost` 行不通。你必须通过 ngrok、Cloudflare Tunnel 或部署到云提供商来暴露你的 LiteLLM 代理。
 :::
 
-## Quick Reference
+## 速查表
 
-| Setting | Value |
+| 设置 | 值 |
 |---------|-------|
 | Provider Schema | OpenAI |
-| Base URL | Your ngrok URL (e.g. `https://abc123.ngrok-free.app`) or deployed proxy URL |
-| API Key | Your LiteLLM Virtual Key |
-| Model | Public model name from LiteLLM (e.g. `openai/gpt-5.6-luna`, `openai/gpt-5.6-terra`) |
+| Base URL | 你的 ngrok URL（例如 `https://abc123.ngrok-free.app`）或已部署代理的 URL |
+| API Key | 你的 LiteLLM 虚拟密钥 |
+| Model | LiteLLM 上的公开模型名（例如 `openai/gpt-5.6-luna`、`openai/gpt-5.6-terra`） |
 
 ---
 
-## Prerequisites
+## 前置要求
 
-- LiteLLM Proxy running locally or deployed
-- [ngrok](https://ngrok.com/download) (or similar tunnel) for local development with hosted Retool
-- A [Retool](https://retool.com) account (Cloud or self-hosted)
+- LiteLLM 代理已在本地运行或已部署
+- [ngrok](https://ngrok.com/download)（或类似隧道工具），搭配云端 Retool 做本地开发时需要
+- 一个 [Retool](https://retool.com) 账号（Cloud 或自托管）
 
-## 1. Start LiteLLM Proxy
+## 1. 启动 LiteLLM 代理
 
-Set up LiteLLM Proxy following the [Quickstart](https://docs.litellm.ai/docs/proxy/docker_quick_start). Ensure your proxy is running on port 4000.
+按照[快速上手](https://docs.litellm.ai/docs/proxy/docker_quick_start)搭好 LiteLLM 代理。确保代理运行在 4000 端口。
 
-## 2. Expose LiteLLM with a Public URL
+## 2. 用公网 URL 暴露 LiteLLM
 
 <Image img={require('../../img/ngrok_public_url.gif')} />
 
-Retool Cloud runs on Retool's servers. You must expose your local LiteLLM proxy with a public URL.
+Retool Cloud 运行在 Retool 的服务器上。你必须用一个公网 URL 暴露你的本地 LiteLLM 代理。
 
-### Using ngrok
+### 使用 ngrok
 
-- Install [ngrok](https://ngrok.com/download)
-- In a separate terminal, run:
+- 安装 [ngrok](https://ngrok.com/download)
+- 在另一个终端中运行：
   
 ```bash
 ngrok http 4000
 ```
-- Copy the generated HTTPS URL (e.g. `https://abc123.ngrok-free.app`). This is your **Base URL** for Retool.
+- 复制生成的 HTTPS URL（例如 `https://abc123.ngrok-free.app`）。这就是你在 Retool 中要用的 **Base URL**。
 
 
-### Alternative
+### 其他方式
 
-If you deploy LiteLLM to Railway, Render, Fly.io, or another cloud provider, use that public URL as your Base URL. See the [Production Deployment guide](https://docs.litellm.ai/docs/proxy/deploy) for details.
+如果你把 LiteLLM 部署到 Railway、Render、Fly.io 或其他云提供商，就用那个公网 URL 作为 Base URL。详情参见[生产部署指南](https://docs.litellm.ai/docs/proxy/deploy)。
 
-## 3. Generate a Virtual Key
+## 3. 生成虚拟密钥
 
 <Image img={require('../../img/litellm_virtual_key.gif')} />
 
-Create a virtual key that Retool Assist will use to authenticate with LiteLLM. The key must have access to the models you want to use (e.g. `openai/*` for all OpenAI models).
+创建一把 Retool Assist 用来向 LiteLLM 认证的虚拟密钥。这把密钥必须能访问你要用的模型（例如 `openai/*` 表示所有 OpenAI 模型）。
 
-### Via LiteLLM UI
+### 通过 LiteLLM 界面
 
-- Navigate to [http://localhost:4000/ui](http://localhost:4000/ui)
-- Go to **Virtual Keys** → **+ Create New Key**
-- Select the models you need (or `openai/*` for all OpenAI models)
-- Copy the key
+- 打开 [http://localhost:4000/ui](http://localhost:4000/ui)
+- 进入 **Virtual Keys** → **+ Create New Key**
+- 选择你需要的模型（或选 `openai/*` 表示所有 OpenAI 模型）
+- 复制密钥
 
-## 4. Add LiteLLM as a Custom Provider in Retool
+## 4. 在 Retool 中把 LiteLLM 添加为自定义提供商
 
-Inside your Retool dashboard, configure LiteLLM as a custom AI resource:
+在你的 Retool 仪表板中，把 LiteLLM 配置为一个自定义 AI 资源：
 
 <Image img={require('../../img/retool_resource_setup.gif')} />
 
-1. Go to **Resources**
+1. 进入 **Resources**
 
-2. Under the **AI** category, select **Custom Provider**
+2. 在 **AI** 分类下选择 **Custom Provider**
 
-3. Fill in the form:
-   - **Name:** `LiteLLM`
-   - **Description:** (optional) e.g. `LiteLLM Proxy - 100+ LLMs`
-   - **Provider Schema:** `OpenAI`
-   - **Base URL:** Your ngrok-generated URL (e.g. `https://abc123.ngrok-free.app`) or deployed proxy URL. Do not add `/v1` unless Retool requires it
-   - **API Key:** Your LiteLLM virtual key from Step 3
-4. **Add model names** from your LiteLLM proxy (e.g. `openai/{{openai_small}}`, `openai/{{openai_large}}`).
-5. Click **Create Resource**
+3. 填写表单：
+   - **Name：** `LiteLLM`
+   - **Description：**（可选）例如 `LiteLLM Proxy - 100+ LLMs`
+   - **Provider Schema：** `OpenAI`
+   - **Base URL：** 你的 ngrok 生成的 URL（例如 `https://abc123.ngrok-free.app`）或已部署代理的 URL。除非 Retool 要求，否则不要加 `/v1`
+   - **API Key：** 第 3 步生成的 LiteLLM 虚拟密钥
+4. **添加**你 LiteLLM 代理上的模型名（例如 `openai/{{openai_small}}`、`openai/{{openai_large}}`）。
+5. 点击 **Create Resource**
 
 <Image img={require('../../img/retool_llm_setup.gif')} />
 
-## 5. Test the Connection
+## 5. 测试连接
 
 <Image img={require('../../img/retool_litellm_connection.gif')} />
 
-- Open an app in Retool and enable **Assist** (if not already enabled in your organization)
-- Use Assist to generate or edit app elements, it will route requests through LiteLLM
-- Use the code option from the Sidebar to add a resource query, select the LiteLLM resource, and run it to test the setup.
-- Check the LiteLLM **Logs** section to verify requests and track usage
+- 在 Retool 中打开一个应用并启用 **Assist**（如果你的组织尚未启用）
+- 用 Assist 生成或编辑应用元素，请求会经由 LiteLLM 路由
+- 用侧边栏的 code 选项添加一个 resource query，选择 LiteLLM 资源并运行，以测试配置。
+- 查看 LiteLLM 的 **Logs** 部分，确认请求并追踪用量
 
 <Image img={require('../../img/retool_litellm_logs.gif')} />
 
 ---
 
-## Troubleshooting
+## 故障排查
 
 ### 401 Unauthorized
 
-- Ensure the **API Key** in Retool matches your LiteLLM virtual key exactly
-- Verify the key is not expired or blocked in LiteLLM
+- 确保 Retool 中的 **API Key** 与你的 LiteLLM 虚拟密钥完全一致
+- 确认密钥在 LiteLLM 中未过期、未被封锁
 
 ### 401 "key not allowed to access model"
 
-Your virtual key is restricted to specific models. Generate a new key with `openai/*` or include the model you need (e.g. `openai/{{openai_large}}`) in the key's allowed models list.
+你的虚拟密钥被限制在特定模型上。用 `openai/*` 生成一把新密钥，或把你需要的模型（例如 `openai/{{openai_large}}`）加进密钥的允许模型列表。
 
 ### 500 "api_key client option must be set"
 
-LiteLLM could not use your OpenAI API key to call the provider. Ensure `OPENAI_API_KEY` is set in your LiteLLM environment (e.g. in `.env` or `docker-compose.yml`) when using `openai/*` models.
+LiteLLM 无法使用你的 OpenAI API 密钥调用提供商。使用 `openai/*` 模型时，请确保 `OPENAI_API_KEY` 已在你的 LiteLLM 环境中设置（例如在 `.env` 或 `docker-compose.yml` 里）。
 
-### localhost does not work
+### localhost 无法使用
 
-Retool Cloud cannot reach `localhost` it points to Retool's servers. Use ngrok or deploy LiteLLM to a public URL.
+Retool Cloud 访问不到 `localhost`——它指向的是 Retool 自己的服务器。请使用 ngrok，或把 LiteLLM 部署到一个公网 URL。
 
 ---
 
-## Additional Resources
+## 其他资源
 
-- [Virtual Keys](https://docs.litellm.ai/docs/proxy/virtual_keys) – Create and manage API keys
-- [Deploy LiteLLM](https://docs.litellm.ai/docs/proxy/deploy) – Production deployment options
-- [Retool Assist Documentation](https://docs.retool.com/apps/guides/assist/) – Configure Assist and prompting guides
+- [虚拟密钥](https://docs.litellm.ai/docs/proxy/virtual_keys)——创建和管理 API 密钥
+- [部署 LiteLLM](https://docs.litellm.ai/docs/proxy/deploy)——生产部署选项
+- [Retool Assist 文档](https://docs.retool.com/apps/guides/assist/)——配置 Assist 与提示词编写指南

@@ -4,92 +4,92 @@ import TabItem from '@theme/TabItem';
 
 # Open WebUI
 
-This guide walks you through connecting Open WebUI to LiteLLM. Using LiteLLM with Open WebUI allows teams to 
-- Access 100+ LLMs on Open WebUI
-- Track Spend / Usage, Set Budget Limits 
-- Send Request/Response Logs to logging destinations like langfuse, s3, gcs buckets, etc.
-- Set access controls eg. Control what models Open WebUI can access.
+本指南带你把 Open WebUI 接入 LiteLLM。搭配使用 LiteLLM 与 Open WebUI，团队可以：
+- 在 Open WebUI 上访问 100+ 个 LLM
+- 追踪花费 / 用量，设置预算上限
+- 把请求/响应日志发送到 langfuse、s3、gcs 存储桶等日志目的地
+- 设置访问控制，例如控制 Open WebUI 能访问哪些模型
 
-## Quickstart
+## 快速上手
 
-- Make sure to setup LiteLLM with the [LiteLLM Quickstart](https://docs.litellm.ai/docs/proxy/docker_quick_start)
-
-
-## 1. Start LiteLLM & Open WebUI
-
-- Open WebUI starts running on [http://localhost:3000](http://localhost:3000)
-- LiteLLM starts running on [http://localhost:4000](http://localhost:4000)
+- 请先按照 [LiteLLM 快速上手](https://docs.litellm.ai/docs/proxy/docker_quick_start)完成 LiteLLM 的安装配置
 
 
-## 2. Create a Virtual Key on LiteLLM
+## 1. 启动 LiteLLM 与 Open WebUI
 
-Virtual Keys are API Keys that allow you to authenticate to LiteLLM Proxy. We will create a Virtual Key that will allow Open WebUI to access LiteLLM.
+- Open WebUI 将运行在 [http://localhost:3000](http://localhost:3000)
+- LiteLLM 将运行在 [http://localhost:4000](http://localhost:4000)
 
-### 2.1 LiteLLM User Management Hierarchy
 
-On LiteLLM, you can create Organizations, Teams, Users and Virtual Keys. For this tutorial, we will create a Team and a Virtual Key.
+## 2. 在 LiteLLM 上创建虚拟密钥
 
-- `Organization` - An Organization is a group of Teams. (US Engineering, EU Developer Tools)
-- `Team` - A Team is a group of Users. (Open WebUI Team, Data Science Team, etc.)
-- `User` - A User is an individual user (employee, developer, eg. `krrish@litellm.ai`)
-- `Virtual Key` - A Virtual Key is an API Key that allows you to authenticate to LiteLLM Proxy. A Virtual Key is associated with a User or Team.
+虚拟密钥（virtual key）是用于向 LiteLLM 代理认证的 API 密钥。我们将创建一把允许 Open WebUI 访问 LiteLLM 的虚拟密钥。
 
-Once the Team is created, you can invite Users to the Team. You can read more about LiteLLM's User Management [here](https://docs.litellm.ai/docs/proxy/user_management_heirarchy).
+### 2.1 LiteLLM 用户管理层级
 
-### 2.2 Create a Team on LiteLLM
+在 LiteLLM 上，你可以创建组织、团队、用户和虚拟密钥。本教程将创建一个团队和一把虚拟密钥。
 
-Navigate to [http://localhost:4000/ui](http://localhost:4000/ui) and create a new team.
+- `Organization`——组织是若干团队组成的集合。（例如美国工程团队、欧盟开发者工具团队）
+- `Team`——团队是一组用户的集合。（Open WebUI 团队、数据科学团队等）
+- `User`——用户是单个使用者（员工、开发者，例如 `krrish@litellm.ai`）
+- `Virtual Key`——虚拟密钥是用于向 LiteLLM 代理认证的 API 密钥。一把虚拟密钥会关联到某个用户或团队。
+
+团队创建后，你可以把用户邀请进该团队。更多关于 LiteLLM 用户管理的内容见[这里](https://docs.litellm.ai/docs/proxy/user_management_heirarchy)。
+
+### 2.2 在 LiteLLM 上创建团队
+
+打开 [http://localhost:4000/ui](http://localhost:4000/ui) 并创建一个新团队。
 
 <Image img={require('../../img/litellm_create_team.gif')} />
 
-### 2.2 Create a Virtual Key on LiteLLM
+### 2.2 在 LiteLLM 上创建虚拟密钥
 
-Navigate to [http://localhost:4000/ui](http://localhost:4000/ui) and create a new virtual Key. 
+打开 [http://localhost:4000/ui](http://localhost:4000/ui) 并创建一把新的虚拟密钥。
 
-LiteLLM allows you to specify what models are available on Open WebUI (by specifying the models the key will have access to).
+LiteLLM 允许你指定 Open WebUI 上可用的模型（通过指定这把密钥可以访问哪些模型）。
 
 <Image img={require('../../img/create_key_in_team_oweb.gif')} />
 
-## 3. Connect Open WebUI to LiteLLM
+## 3. 把 Open WebUI 连接到 LiteLLM
 
-On Open WebUI, navigate to Settings -> Connections and create a new connection to LiteLLM
+在 Open WebUI 中，进入 Settings -> Connections，创建一条到 LiteLLM 的新连接
 
-Enter the following details:
-- URL: `http://localhost:4000` (your litellm proxy base url)
-- Key: `your-virtual-key` (the key you created in the previous step)
+填入以下信息：
+- URL：`http://localhost:4000`（你的 litellm 代理 base url）
+- Key：`your-virtual-key`（你在上一步创建的密钥）
 
 <Image img={require('../../img/litellm_setup_openweb.gif')} />
 
-### 3.1 Test Request
+### 3.1 测试请求
 
-On the top left corner, select models you should only see the models you gave the key access to in Step 2.
+在左上角选择模型，你应该只能看到第 2 步中授权给这把密钥的那些模型。
 
-Once you selected a model, enter your message content and click on `Submit`
+选好模型后，输入消息内容并点击 `Submit`
 
 <Image img={require('../../img/basic_litellm.gif')} />
 
-### 3.2 Tracking Usage & Spend
+### 3.2 用量与花费追踪
 
-#### Basic Tracking
+#### 基础追踪
 
-After making requests, navigate to the `Logs` section in the LiteLLM UI to view Model, Usage and Cost information.
+发起请求后，进入 LiteLLM 界面的 `Logs` 部分，查看模型、用量和成本信息。
 
-#### Per-User Tracking
+#### 按用户追踪
 
-To track spend and usage for each Open WebUI user, configure both Open WebUI and LiteLLM:
+要追踪每个 Open WebUI 用户的花费和用量，需要同时配置 Open WebUI 与 LiteLLM：
 
-1. **Enable User Info Headers in Open WebUI**
-   
-  Set the following environment variable for Open WebUI to enable user information in request headers:
+1. **在 Open WebUI 中启用用户信息请求头**
+
+  为 Open WebUI 设置以下环境变量，让请求头中携带用户信息：
   ```dotenv
   ENABLE_FORWARD_USER_INFO_HEADERS=True
   ```
 
-  For more details, see the [Environment Variable Configuration Guide](https://docs.openwebui.com/getting-started/env-configuration/#enable_forward_user_info_headers).
+  更多细节参见 [环境变量配置指南](https://docs.openwebui.com/getting-started/env-configuration/#enable_forward_user_info_headers)。
 
-2. **Configure LiteLLM to Parse User Headers**
-   
-  Add the following to your LiteLLM `config.yaml` to specify the request header mapping for user tracking:
+2. **配置 LiteLLM 解析用户请求头**
+
+  在你的 LiteLLM `config.yaml` 中加入以下内容，指定用于用户追踪的请求头映射：
 
   ```yaml
   general_settings:
@@ -100,20 +100,20 @@ To track spend and usage for each Open WebUI user, configure both Open WebUI and
         litellm_user_role: customer
   ```
 
-  ⓘ Available tracking options
+  ⓘ 可用的追踪选项
 
-  You can use any of the following headers in `header_name` in `user_header_mappings` :
+  `user_header_mappings` 的 `header_name` 可以使用以下任意请求头：
   - `X-OpenWebUI-User-Id`
   - `X-OpenWebUI-User-Email`
   - `X-OpenWebUI-User-Name`
-  
-  These may offer better readability and easier mental attribution when hosting for a small group of users that you know well.
 
-  Choose based on your needs, but note that in Open WebUI: 
-  - Users can modify their own usernames
-  - Administrators can modify both usernames and emails of any account
+  当你为一批彼此熟悉的小规模用户提供服务时，这些请求头可读性更好，也更容易把用量归属到具体的人。
 
-This video walks through on how we can map the openweb ui headers to LiteLLM user roles 
+  请按需选择，但注意在 Open WebUI 中：
+  - 用户可以修改自己的用户名
+  - 管理员可以修改任何账号的用户名和邮箱
+
+这个视频演示了如何把 Open WebUI 的请求头映射到 LiteLLM 用户角色
 
 <iframe src="https://www.loom.com/embed/a1b6a4635fc0478ba4fd34cae16e2ffd?sid=791c2dcc-7e65-45be-bf7f-27d2601c123e" frameBorder="0" allowFullScreen width="840" height="500"></iframe>
 
@@ -121,11 +121,11 @@ This video walks through on how we can map the openweb ui headers to LiteLLM use
 <br/>
 
 
-## Render `thinking` content on Open WebUI
+## 在 Open WebUI 上渲染 `thinking` 内容
 
-Open WebUI requires reasoning/thinking content to be rendered with `<think></think>` tags. To render this for specific models, you can use the `merge_reasoning_content_in_choices` litellm parameter.
+Open WebUI 要求推理/思考内容用 `<think></think>` 标签渲染。要让特定模型渲染这些内容，可以使用 litellm 的 `merge_reasoning_content_in_choices` 参数。
 
-Example litellm config.yaml:
+litellm config.yaml 示例：
 
 ```yaml
 model_list:
@@ -142,21 +142,21 @@ model_list:
       merge_reasoning_content_in_choices: true
 ```
 
-### Test it on Open WebUI
+### 在 Open WebUI 上测试
 
-On the models dropdown select `thinking-anthropic-claude-sonnet-5`
+在模型下拉框中选择 `thinking-anthropic-claude-sonnet-5`
 
 <Image img={require('../../img/litellm_thinking_openweb.gif')} />
 
-## Additional Resources
+## 其他资源
 
-- Running LiteLLM and Open WebUI on Windows Localhost: A Comprehensive Guide [https://www.tanyongsheng.com/note/running-litellm-and-openwebui-on-windows-localhost-a-comprehensive-guide/](https://www.tanyongsheng.com/note/running-litellm-and-openwebui-on-windows-localhost-a-comprehensive-guide/)
-- [Run Guardrails Based on User-Agent Header](../proxy/guardrails/quick_start#-基于标签的防护栏模式)
+- 在 Windows 本地运行 LiteLLM 与 Open WebUI 的综合指南：[https://www.tanyongsheng.com/note/running-litellm-and-openwebui-on-windows-localhost-a-comprehensive-guide/](https://www.tanyongsheng.com/note/running-litellm-and-openwebui-on-windows-localhost-a-comprehensive-guide/)
+- [基于 User-Agent 请求头运行防护栏](../proxy/guardrails/quick_start#-基于标签的防护栏模式)
 
 
-## Add Custom Headers to Spend Tracking
+## 为花费追踪添加自定义请求头
 
-You can add custom headers to the request to track spend and usage.
+你可以在请求上添加自定义请求头来追踪花费和用量。
 
 ```yaml
 litellm_settings:
@@ -164,6 +164,6 @@ litellm_settings:
     - "x-custom-header"
 ```
 
-You can add custom headers to the request to track spend and usage.
+你可以在请求上添加自定义请求头来追踪花费和用量。
 
 <Image img={require('../../img/custom_tag_headers.png')} />

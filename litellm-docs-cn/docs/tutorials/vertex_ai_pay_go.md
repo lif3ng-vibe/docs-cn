@@ -1,21 +1,21 @@
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Vertex AI PayGo and Priority
+# Vertex AI PayGo 与 Priority
 
 ## Priority PayGo
 
-LiteLLM supports Priority PayGo.  
-Send a priority header, get priority queueing, and pay priority token rates.
+LiteLLM 支持 Priority PayGo。  
+发送一个 priority 请求头，即可获得优先排队，并按优先级 token 费率付费。
 
-:::info[Which models support Priority PayGo?]
-As of this writing: `gemini/gemini-2.5-pro`, `vertex_ai/gemini-3-pro-preview`, `vertex_ai/gemini-3.1-pro-preview`, `vertex_ai/gemini-3-flash-preview`, and their variants.
-Check `supports_service_tier: true` in LiteLLM's [model pricing JSON](https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json).
+:::info[哪些模型支持 Priority PayGo？]
+截至撰写时：`gemini/gemini-2.5-pro`、`vertex_ai/gemini-3-pro-preview`、`vertex_ai/gemini-3.1-pro-preview`、`vertex_ai/gemini-3-flash-preview`，以及它们的变体。
+可在 LiteLLM 的[模型定价 JSON](https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json)中检查 `supports_service_tier: true`。
 :::
 
-### Send a priority request
+### 发送优先级请求
 
-Use this header:
+使用这个请求头：
 
 `X-Vertex-AI-LLM-Shared-Request-Type: priority`
 
@@ -61,7 +61,7 @@ curl http://localhost:4000/v1/chat/completions \
 </TabItem>
 <TabItem value="pass-through" label="Pass-through mode">
 
-Use `x-pass-` so LiteLLM forwards provider-specific headers.
+加上 `x-pass-` 前缀，LiteLLM 就会转发提供商专属请求头。
 
 ```bash
 MODEL_ID="{{gemini_pro}}"
@@ -78,32 +78,32 @@ curl -X POST \
 </TabItem>
 </Tabs>
 
-### How cost tracking works
+### 成本追踪的工作方式
 
-![Vertex AI Priority PayGo Cost Tracking Flow](/img/vertex_cost_tracking_flow.svg)
+![Vertex AI Priority PayGo 成本追踪流程](/img/vertex_cost_tracking_flow.svg)
 
-**`trafficType` → `service_tier` mapping**
+**`trafficType` → `service_tier` 映射**
 
-| `usageMetadata.trafficType` | `service_tier` | Pricing keys used |
+| `usageMetadata.trafficType` | `service_tier` | 使用的定价键 |
 |---|---|---|
 | `ON_DEMAND` | `None` | `input_cost_per_token` |
 | `ON_DEMAND_PRIORITY` | `"priority"` | `input_cost_per_token_priority` |
 | `FLEX` / `BATCH` | `"flex"` | `input_cost_per_token_flex` |
 
-If a tier-specific key is missing, LiteLLM falls back to standard pricing keys.
+如果缺少某个层级专属的定价键，LiteLLM 会回退到标准定价键。
 
 ---
 
-## Standard PayGo vs Provisioned Throughput
+## 标准 PayGo 与预配吞吐量（Provisioned Throughput）
 
-This is a different header from priority routing:
+这是与优先级路由不同的另一个请求头：
 
-| Header value | Behavior |
+| 请求头值 | 行为 |
 |---|---|
-| `X-Vertex-AI-LLM-Request-Type: shared` | Force standard PayGo (bypass PT) |
-| `X-Vertex-AI-LLM-Request-Type: dedicated` | Force Provisioned Throughput only (`429` if exhausted) |
+| `X-Vertex-AI-LLM-Request-Type: shared` | 强制走标准 PayGo（绕过预配吞吐量） |
+| `X-Vertex-AI-LLM-Request-Type: dedicated` | 强制只走预配吞吐量（耗尽时返回 `429`） |
 
-### Native route example
+### 原生路由示例
 
 ```python
 import litellm
@@ -117,7 +117,7 @@ response = litellm.completion(
 )
 ```
 
-### Pass-through example
+### 透传示例
 
 ```bash
 MODEL_ID="{{gemini_flash}}"
@@ -135,17 +135,17 @@ curl -X POST \
 
 ---
 
-## Troubleshooting 
+## 故障排查
 
-**Q: What does `403 Permission denied` or `IAM_PERMISSION_DENIED` mean?**  
-A: The service account or Application Default Credentials (ADC) user does not have the `roles/aiplatform.user` role. To resolve this, re-run the `gcloud projects add-iam-policy-binding`.
+**问：`403 Permission denied` 或 `IAM_PERMISSION_DENIED` 是什么意思？**  
+答：该服务账号或应用默认凭据（ADC）用户没有 `roles/aiplatform.user` 角色。要解决这个问题，请重新运行 `gcloud projects add-iam-policy-binding`。
 
-**Q: What should I do if I get a `429 Quota exceeded` error?**  
-A: This means you've hit the per-region QPM (queries per minute) or TPM (tokens per minute) quota. You can:
-- Request a quota increase from the [GCP Quotas console](https://console.cloud.google.com/iam-admin/quotas)
-- Add more regions to your LiteLLM configuration for load balancing
-- Upgrade to [Provisioned Throughput](https://cloud.google.com/vertex-ai/generative-ai/docs/provisioned-throughput) for guaranteed capacity
+**问：遇到 `429 Quota exceeded` 报错该怎么办？**  
+答：这说明你触达了每区域的 QPM（每分钟查询数）或 TPM（每分钟 Token 数）配额。你可以：
+- 在 [GCP 配额控制台](https://console.cloud.google.com/iam-admin/quotas)申请提升配额
+- 在 LiteLLM 配置中加入更多区域做负载均衡
+- 升级到[预配吞吐量（Provisioned Throughput）](https://cloud.google.com/vertex-ai/generative-ai/docs/provisioned-throughput)以获得保障容量
 
-**Q: How do I fix the `VERTEXAI_PROJECT not set` error?**  
-A: Either pass the `vertex_project` parameter explicitly in your LiteLLM call, or set the `VERTEXAI_PROJECT` environment variable before running your code.
+**问：如何修复 `VERTEXAI_PROJECT not set` 报错？**  
+答：要么在 LiteLLM 调用中显式传入 `vertex_project` 参数，要么在运行代码前设置 `VERTEXAI_PROJECT` 环境变量。
 

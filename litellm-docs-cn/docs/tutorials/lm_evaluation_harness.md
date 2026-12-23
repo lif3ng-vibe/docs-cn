@@ -1,58 +1,58 @@
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Benchmark LLMs - LM Harness, FastEval, Flask
+# LLM 基准测试 - LM Harness、FastEval、FLASK
 
-## LM Harness Benchmarks
-Evaluate LLMs 20x faster with TGI via litellm proxy's `/completions` endpoint. 
+## LM Harness 基准测试
+通过 litellm 代理的 `/completions` 端点，用 TGI 将 LLM 评估速度提升 20 倍。
 
-This tutorial assumes you're using the `big-refactor` branch of [lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness/tree/big-refactor)
+本教程假设你使用的是 [lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness/tree/big-refactor) 的 `big-refactor` 分支
 
-NOTE: LM Harness has not updated to using `openai 1.0.0+`, so we will run lm harness in a venv
+注意：LM Harness 尚未适配 `openai 1.0.0+`，因此我们将在一个 venv 中运行 lm harness
 
-**Step 1: Start the local proxy**
-see supported models [here](https://docs.litellm.ai/docs/simple_proxy)
+**第 1 步：启动本地代理**
+支持哪些模型请见[这里](https://docs.litellm.ai/docs/simple_proxy)
 ```shell
 $ litellm --model huggingface/bigcode/starcoder
 ```
 
-Using a custom api base
+使用自定义 api base
 
 ```shell
 $ export HUGGINGFACE_API_KEY=my-api-key #[OPTIONAL]
 $ litellm --model huggingface/tinyllama --api_base https://k58ory32yinf1ly0.us-east-1.aws.endpoints.huggingface.cloud
 ```
-OpenAI Compatible Endpoint at http://0.0.0.0:4000
+OpenAI 兼容端点位于 http://0.0.0.0:4000
 
-**Step 2: Create a Virtual Env for LM Harness + Use OpenAI 0.28.1**
-We will now run lm harness with a new virtual env with openai==0.28.1
+**第 2 步：为 LM Harness 创建虚拟环境 + 使用 OpenAI 0.28.1**
+现在我们用一个装有 openai==0.28.1 的新虚拟环境来运行 lm harness
 
 ```shell
 python3 -m venv lmharness 
 source lmharness/bin/activate
 ```
 
-Pip install openai==0.28.01 in the venv
+在 venv 中用 pip 安装 openai==0.28.01
 ```shell
 uv add openai==0.28.01
 ```
 
-**Step 3: Set OpenAI API Base & Key**
+**第 3 步：设置 OpenAI API Base 与密钥**
 ```shell
 $ export OPENAI_BASE_URL=http://0.0.0.0:4000
 ```
 
-LM Harness requires you to set an OpenAI API key `OPENAI_API_SECRET_KEY` for running benchmarks
+LM Harness 要求你设置 OpenAI API 密钥 `OPENAI_API_SECRET_KEY` 才能运行基准测试
 ```shell
 export OPENAI_API_SECRET_KEY=anything
 ```
 
-**Step 4: Run LM-Eval-Harness**
+**第 4 步：运行 LM-Eval-Harness**
 ```shell
 cd lm-evaluation-harness
 ```
 
-uv add lm harness dependencies in venv
+在 venv 中用 uv 安装 lm harness 的依赖
 ```
 uv sync
 ```
@@ -66,34 +66,34 @@ python3 -m lm_eval \
 ```
 ## FastEval
 
-**Step 1: Start the local proxy**
-see supported models [here](https://docs.litellm.ai/docs/simple_proxy)
+**第 1 步：启动本地代理**
+支持哪些模型请见[这里](https://docs.litellm.ai/docs/simple_proxy)
 ```shell
 $ litellm --model huggingface/bigcode/starcoder
 ```
 
-**Step 2: Set OpenAI API Base & Key**
+**第 2 步：设置 OpenAI API Base 与密钥**
 ```shell
 $ export OPENAI_BASE_URL=http://0.0.0.0:4000
 ```
 
-Set this to anything since the proxy has the credentials
+由于凭据保存在代理上，这里随便填什么都可以
 ```shell
 export OPENAI_API_KEY=anything
 ```
 
-**Step 3 Run with FastEval** 
+**第 3 步 用 FastEval 运行**
 
-**Clone FastEval**
+**克隆 FastEval**
 ```shell
 # Clone this repository, make it the current working directory
 git clone --depth 1 https://github.com/FastEval/FastEval.git
 cd FastEval
 ```
 
-**Set API Base on FastEval**
+**在 FastEval 上设置 API Base**
 
-On FastEval make the following **2 line code change** to set `OPENAI_BASE_URL`
+在 FastEval 中做以下 **2 行代码修改**，即可设置 `OPENAI_BASE_URL`
 
 https://github.com/FastEval/FastEval/pull/90/files
 ```python nolint
@@ -109,31 +109,31 @@ try:
         max_new_tokens=max_new_tokens,
 ```
 
-**Run FastEval**
-Set `-b` to the benchmark you want to run. Possible values are `mt-bench`, `human-eval-plus`, `ds1000`, `cot`, `cot/gsm8k`, `cot/math`, `cot/bbh`, `cot/mmlu` and `custom-test-data`
+**运行 FastEval**
+把 `-b` 设成你想跑的基准测试。可选值有 `mt-bench`、`human-eval-plus`、`ds1000`、`cot`、`cot/gsm8k`、`cot/math`、`cot/bbh`、`cot/mmlu` 和 `custom-test-data`
 
-Since LiteLLM provides an OpenAI compatible proxy `-t` and `-m` don't need to change
-`-t` will remain openai
-`-m` will remain gpt-3.5
+由于 LiteLLM 提供 OpenAI 兼容的代理，`-t` 和 `-m` 无需改动
+`-t` 保持为 openai
+`-m` 保持为 gpt-3.5
 
 ```shell
 ./fasteval -b human-eval-plus -t openai -m gpt-3.5-turbo
 ```
 
-## FLASK - Fine-grained Language Model Evaluation 
-Use litellm to evaluate any LLM on FLASK https://github.com/kaistAI/FLASK 
+## FLASK - 细粒度语言模型评估
+用 litellm 在 FLASK 上评估任意 LLM https://github.com/kaistAI/FLASK
 
-**Step 1: Start the local proxy**
+**第 1 步：启动本地代理**
 ```shell
 $ litellm --model huggingface/bigcode/starcoder
 ```
 
-**Step 2: Set OpenAI API Base & Key**
+**第 2 步：设置 OpenAI API Base 与密钥**
 ```shell
 $ export OPENAI_BASE_URL=http://0.0.0.0:4000
 ```
 
-**Step 3 Run with FLASK** 
+**第 3 步 用 FLASK 运行**
 
 ```shell
 git clone https://github.com/kaistAI/FLASK
@@ -142,15 +142,15 @@ git clone https://github.com/kaistAI/FLASK
 cd FLASK/gpt_review
 ```
 
-Run the eval 
+运行评估
 ```shell
 python gpt4_eval.py -q '../evaluation_set/flask_evaluation.jsonl'
 ```
 
-## Debugging 
+## 调试
 
-### Making a test request to your proxy
-This command makes a test Completion, ChatCompletion request to your proxy server
+### 向你的代理发送测试请求
+这条命令会向你的代理服务器发送一次测试用的 Completion、ChatCompletion 请求
 ```shell
 litellm --test
 ```

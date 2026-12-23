@@ -1,13 +1,13 @@
-# Customize Prompt Templates on OpenAI-Compatible server 
+# 在 OpenAI 兼容服务器上自定义提示词模板
 
-**You will learn:** How to set a custom prompt template on our OpenAI compatible server. 
-**How?** We will modify the prompt template for a Mistral 7B Instruct model on Bedrock
+**你将学到：** 如何在我们的 OpenAI 兼容服务器上设置自定义提示词模板。
+**怎么做？** 我们将为 Bedrock 上的 Mistral 7B Instruct 模型修改提示词模板。
 
-Custom prompt templates only apply to providers where LiteLLM builds the raw text prompt itself (for example Bedrock Mistral and Llama text models). Providers that receive chat `messages`, such as `huggingface/` models (including TGI endpoints set with `api_base`), apply the chat template on the server side and ignore `roles`
+自定义提示词模板只适用于 LiteLLM 自行拼接原始文本提示词的提供商（例如 Bedrock 的 Mistral 与 Llama 文本模型）。那些直接接收对话 `messages` 的提供商——例如 `huggingface/` 模型（包括通过 `api_base` 设置的 TGI 端点）——会在服务端套用对话模板，并忽略 `roles`。
 
-## Step 1: Start OpenAI Compatible server
+## 第 1 步：启动 OpenAI 兼容服务器
 
-Create a `config.yaml` with the model:
+创建一个包含该模型的 `config.yaml`：
 
 ```yaml
 model_list:
@@ -17,7 +17,7 @@ model_list:
       aws_region_name: us-east-1
 ```
 
-Set a master key (the proxy refuses to start without one), then start the proxy with `--detailed_debug` so it logs the raw request it sends to the provider:
+设置一把主密钥（没有它代理会拒绝启动），然后用 `--detailed_debug` 启动代理，让它记录发送给提供商的原始请求：
 
 ```shell
 $ export LITELLM_MASTER_KEY="sk-$(openssl rand -hex 32)"
@@ -26,7 +26,7 @@ $ litellm --config config.yaml --detailed_debug
 # OpenAI compatible server running on http://0.0.0.0:4000
 ```
 
-In a new shell with the same `LITELLM_MASTER_KEY` exported, send a test request: 
+在一个导出了同一把 `LITELLM_MASTER_KEY` 的新终端里发送测试请求：
 ```shell
 curl http://0.0.0.0:4000/v1/chat/completions \
   -H "Authorization: Bearer $LITELLM_MASTER_KEY" \
@@ -39,9 +39,9 @@ curl http://0.0.0.0:4000/v1/chat/completions \
       {"role": "user", "content": "Say hi"}
     ]
   }'
-``` 
+```
 
-The proxy logs show the prompt LiteLLM built with its default Mistral formatting:
+代理日志中会显示 LiteLLM 用默认 Mistral 格式拼出的提示词：
 
 ```shell
 POST Request Sent from LiteLLM:
@@ -50,16 +50,16 @@ https://bedrock-runtime.us-east-1.amazonaws.com/model/mistral.mistral-7b-instruc
 -d '{'prompt': '<s>[INST] \nYou are terse. [/INST]\n[INST] Say hi [/INST]\n', 'max_tokens': 30}'
 ```
 
-Let's say we want our own template instead:
-* BOS (`<s>`) tokens at the start of every System and Human message
-* A `<<SYS>>` block around the system message
-* EOS (`</s>`) tokens at the end of every assistant message
+假设我们想改用自己的模板：
+* 每条 System 与 Human 消息开头都有 BOS（`<s>`）标记
+* 系统消息外包裹一个 `<<SYS>>` 块
+* 每条 assistant 消息结尾都有 EOS（`</s>`）标记
 
-## Step 2: Create Custom Prompt Template
+## 第 2 步：创建自定义提示词模板
 
-Our litellm server accepts prompt templates as part of the model's `litellm_params` in `config.yaml`. You can save api keys, fallback models, prompt templates etc. in this config. [See a complete config file](../proxy/configs.md#设置自定义提示词模板)
+我们的 litellm 服务器接受把提示词模板写在 `config.yaml` 中模型的 `litellm_params` 里。api 密钥、回退模型、提示词模板等都可以保存在这份配置里。[查看完整配置文件示例](../proxy/configs.md#设置自定义提示词模板)
 
-Update `config.yaml`:
+更新 `config.yaml`：
 
 ```yaml
 model_list:
@@ -79,14 +79,14 @@ model_list:
           post_message: "</s>"
 ```
 
-## Step 3: Run new template
+## 第 3 步：运行新模板
 
-Restart the proxy with the updated config:
+用更新后的配置重启代理：
 ```shell
 $ litellm --config config.yaml --detailed_debug
 ```
 
-Send the same curl request as in Step 1. The proxy logs now show our custom prompt sent to Bedrock:
+发送与第 1 步相同的 curl 请求。代理日志现在显示的是发送给 Bedrock 的自定义提示词：
 
 ```shell
 -d '{'prompt': '<s>[INST] <<SYS>>\nYou are terse.\n<</SYS>>\n [/INST]\n<s>[INST] Say hi [/INST]\n', 'max_tokens': 30}'

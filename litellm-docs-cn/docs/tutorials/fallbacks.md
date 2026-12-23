@@ -1,32 +1,32 @@
 ---
-description: "Use completion() with model fallbacks (failover) so a failing provider automatically fails over to a backup model for reliable responses."
+description: "使用带模型回退（failover）的 completion()，让出问题的提供商自动切换到备用模型，保证响应可靠。"
 keywords: [fallbacks, failover, provider failover, model failover, reliability, backup model, completion]
 ---
 
-# Using completion() with Fallbacks (Failover) for Reliability
+# 使用带回退（failover）的 completion() 提升可靠性
 
-This tutorial demonstrates how to employ the `completion()` function with model fallbacks (also called failover) to improve reliability. LLM APIs can be unstable; `completion()` with fallbacks tries backup models in order when the primary model fails, and only raises once every model has been tried
+本教程演示如何让 `completion()` 函数配合模型回退（model fallbacks，也称为 failover）来提升可靠性。LLM API 可能不稳定；带回退的 `completion()` 会在主模型失败时按顺序尝试备用模型，只有在所有模型都试过之后才抛出异常
 
-## Set Up Fallbacks for a Virtual Key
+## 为虚拟密钥设置回退
 
 <iframe width="840" height="500" src="https://www.loom.com/embed/35539129dd104313aff40eb1cd255778" frameBorder="0" allowFullScreen></iframe>
 
-## Usage 
-To use fallback models with `completion()`, specify a list of models in the `fallbacks` parameter. 
+## 用法
+要在 `completion()` 中使用回退模型，请在 `fallbacks` 参数中指定一个模型列表。
 
-The `fallbacks` list holds the backup models to try, in order, if the primary model passed as `model` fails to provide a response. The primary model is tried first automatically, so it does not need to be repeated in the list.
+`fallbacks` 列表存放按顺序尝试的备用模型，当以 `model` 传入的主模型无法给出响应时会用到它们。主模型会自动第一个被尝试，因此无需在列表中重复。
 
 ```python
 response = completion(model="bad-model", fallbacks=["{{openai_small}}", "command-nightly"], messages=messages)
 ```
 
-An entry in `fallbacks` can also be a dict that overrides litellm params for that attempt, for example `{"model": "{{openai_small}}", "api_key": "sk-..."}`.
+`fallbacks` 中的条目也可以是一个 dict，用于覆盖该次尝试的 litellm 参数，例如 `{"model": "{{openai_small}}", "api_key": "sk-..."}`。
 
-## How does `completion_with_fallbacks()` work
+## `completion_with_fallbacks()` 是如何工作的
 
-When `fallbacks` is set (or `litellm.model_fallbacks` is configured), `completion()` hands the call to `completion_with_fallbacks()`, which runs `async_completion_with_fallbacks()`. It makes a single ordered pass over `[model] + fallbacks`, calling each model once. The first non-`None` response is returned, with an `x-litellm-attempted-fallbacks` header set to the number of fallbacks tried before the successful model (0 when the primary model succeeded). If every attempt fails, an exception is raised containing the most recent error and the message `All fallback attempts failed`. There is no time window, no retry loop and no per-model cooldown; each model is attempted exactly once.
+设置了 `fallbacks`（或配置了 `litellm.model_fallbacks`）时，`completion()` 会把调用交给 `completion_with_fallbacks()`，后者运行 `async_completion_with_fallbacks()`。它对 `[model] + fallbacks` 做一次按顺序的遍历，每个模型只调用一次。返回第一个非 `None` 的响应，并设置 `x-litellm-attempted-fallbacks` 请求头，其值为在成功模型之前尝试过的回退次数（主模型成功时为 0）。如果所有尝试都失败，则抛出包含最近一次错误和 `All fallback attempts failed` 信息的异常。这里没有时间窗口、没有重试循环，也没有按模型的冷却；每个模型恰好尝试一次。
 
-### Output from calls
+### 调用输出
 ```
 Completion with 'bad-model': got exception Unable to map your input to a model. Check your input - {'model': 'bad-model'
 
@@ -57,7 +57,7 @@ completion call {{openai_small}}
 
 ```
 
-### Core of the implementation
+### 实现核心
 ```python
 fallbacks = [original_model] + nested_kwargs.pop("fallbacks", [])
 
@@ -83,4 +83,4 @@ for attempted_fallbacks, fallback in enumerate(fallbacks):
 raise Exception(f"{most_recent_exception_str}. All fallback attempts failed. ...")
 ```
 
-See `litellm/litellm_core_utils/fallback_utils.py` for the full implementation.
+完整实现见 `litellm/litellm_core_utils/fallback_utils.py`。

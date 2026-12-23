@@ -2,76 +2,76 @@ import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Onboard Users for AI Exploration
+# 引导用户开始 AI 探索
 
-v1.73.0 introduces the ability to assign new users to Default Teams. This makes it much easier to enable experimentation with LLMs within your company, by allowing users to sign in and create $10 keys for AI exploration. 
+v1.73.0 引入了把新用户分配到 Default Team（默认团队）的能力。用户登录后即可创建 10 美元的密钥用于 AI 探索，这让在公司内推动 LLM 试验变得容易得多。
 
 
-### 1. Create a team
+### 1. 创建团队
 
-Create a team called `internal exploration` with:
-- `models`:  access to specific models (e.g. `{{openai_large}}`, `{{anthropic}}`)
-- `max budget`: The team max budget will ensure spend for the entire team never exceeds a certain amount. 
-- `reset budget`: Set this to monthly. LiteLLM will reset the budget at the start of each month. 
-- `team member max budget`: The team member max budget will ensure spend for an individual team member never exceeds a certain amount. 
+创建一个名为 `internal exploration` 的团队，包含：
+- `models`：访问特定模型（例如 `{{openai_large}}`、`{{anthropic}}`）
+- `max budget`：团队最大预算可确保整个团队的花费不超过某个金额。
+- `reset budget`：设置为每月。LiteLLM 会在每个月初重置预算。
+- `team member max budget`：团队成员最大预算可确保单个成员的花费不超过某个金额。
 
 <Image img={require('../../img/create_default_team.png')}  style={{ width: '600px', height: 'auto' }} />
 
-### 2. Update team member permissions
+### 2. 更新团队成员权限
 
-Click on the team you just created, and update the team member permissions under `Member Permissions`.
+点击刚创建的团队，并在 `Member Permissions` 下更新团队成员权限。
 
-This will allow all team members, to create keys. 
+这将允许所有团队成员创建密钥。
 
 <Image img={require('../../img/team_member_permissions.png')}  style={{ width: '600px', height: 'auto' }} />
 
 
-### 3. Set team as default team
+### 3. 把团队设为默认团队
 
-Go to `Internal Users` -> `Default User Settings` and set the default team to the team you just created. 
+进入 `Internal Users` -> `Default User Settings`，把默认团队设为你刚创建的团队。
 
-Let's also set the default models to `no-default-models`. This means a user can only create keys within a team.
+同时把默认模型设为 `no-default-models`。这意味着用户只能在团队内创建密钥。
 
 <Image img={require('../../img/default_user_settings_with_default_team.png')}  style={{ width: '1000px', height: 'auto' }} />
 
-### 4. Test it! 
+### 4. 测试一下！
 
-Let's create a new user and test it out. 
+我们来创建一个新用户并测试。
 
-#### a. Create a new user
+#### a. 创建新用户
 
-Create a new user with email `test_default_team_user@xyz.com`.
+创建一个邮箱为 `test_default_team_user@xyz.com` 的新用户。
 
 <Image img={require('../../img/create_user.png')}  style={{ width: '600px', height: 'auto' }} />
 
-Once you click `Create User`, you will get an invitation link, save it for later. 
+点击 `Create User` 后会得到一个邀请链接，请保存以备后用。
 
-#### b. Verify user is added to the team
+#### b. 确认用户已加入团队
 
-Click on the created user, and verify they are added to the team. 
+点击刚创建的用户，确认其已加入团队。
 
-We can see the user is added to the team, and has no default models. 
+可以看到该用户已加入团队，且没有默认模型。
 
 <Image img={require('../../img/user_info_with_default_team.png')}  style={{ width: '1000px', height: 'auto' }} />
 
-#### c. Login as user 
+#### c. 以该用户身份登录
 
-Now use the invitation link from 4a. to login as the user. 
+现在使用 4a 中的邀请链接以该用户身份登录。
 
 <Image img={require('../../img/new_user_login.png')}  style={{ width: '600px', height: 'auto' }} />
 
-#### d. Verify you can't create keys without specifying a team
+#### d. 确认不指定团队时无法创建密钥
 
-You should see a message saying you need to select a team. 
+你应该会看到一条提示，要求选择团队。
 
 <Image img={require('../../img/create_key_no_team.png')}  style={{ width: '1000px', height: 'auto' }} />
 
-#### e. Verify you can create a key when specifying a team
+#### e. 确认指定团队后可以创建密钥
 
 <Image img={require('../../img/create_key_with_default_team.png')}  style={{ width: '1000px', height: 'auto' }} />
 
-Success! 
+成功！
 
-You should now see the created key
+现在你应该能看到创建好的密钥
 
 <Image img={require('../../img/create_key_with_default_team_success.png')}  style={{ width: '600px', height: 'auto' }} />

@@ -2,18 +2,18 @@
 import Image from '@theme/IdealImage';
 
 
-# SCIM with LiteLLM
+# LiteLLM 的 SCIM
 
-✨ **Enterprise**: SCIM support requires a premium license.
+✨ **企业版**：SCIM 支持需要高级许可证。
 
-Enables identity providers (Okta, Azure AD, OneLogin, etc.) to automate user and team (group) provisioning, updates, and deprovisioning on LiteLLM.
+让身份提供商（Okta、Azure AD、OneLogin 等）能够在 LiteLLM 上自动完成用户与团队（用户组）的预配（provisioning）、更新和取消预配。
 
 
-This tutorial will walk you through the steps to connect your IDP to LiteLLM SCIM Endpoints.
+本教程将带你完成把你的 IDP 连接到 LiteLLM SCIM 端点的步骤。
 
-### Supported SSO Providers for SCIM
-Below is a list of supported SSO providers for connecting to LiteLLM SCIM Endpoints.
-- Microsoft Entra ID (Azure AD)
+### 支持 SCIM 的 SSO 提供商
+下面是可连接 LiteLLM SCIM 端点的 SSO 提供商列表。
+- Microsoft Entra ID（Azure AD）
 - Okta
 - Google Workspace
 - OneLogin
@@ -21,107 +21,107 @@ Below is a list of supported SSO providers for connecting to LiteLLM SCIM Endpoi
 - Auth0
 
 
-## 1. Get your SCIM Tenant URL and Bearer Token
+## 1. 获取你的 SCIM 租户 URL 与 Bearer 令牌
 
-On LiteLLM, navigate to the Settings > Admin Settings > SCIM. On this page you will create a SCIM Token, this allows your IDP to authenticate to litellm `/scim` endpoints.
+在 LiteLLM 中，进入 Settings > Admin Settings > SCIM。在这个页面你会创建一个 SCIM 令牌，它让你的 IDP 能够向 litellm 的 `/scim` 端点认证。
 
 <Image img={require('../../img/scim_2.png')}  style={{ width: '800px', height: 'auto' }} />
 
-## 2. Connect your IDP to LiteLLM SCIM Endpoints
+## 2. 把你的 IDP 连接到 LiteLLM SCIM 端点
 
-On your IDP provider, navigate to your SSO application and select `Provisioning` > `New provisioning configuration`.
+在你的 IDP 提供商上，进入你的 SSO 应用并选择 `Provisioning` > `New provisioning configuration`。
 
-On this page, paste in your litellm scim tenant url and bearer token.
+在这个页面粘贴你的 litellm SCIM 租户 URL 和 Bearer 令牌。
 
-Once this is pasted in, click on `Test Connection` to ensure your IDP can authenticate to the LiteLLM SCIM endpoints.
+粘贴完成后，点击 `Test Connection`，确认你的 IDP 能向 LiteLLM SCIM 端点认证。
 
 <Image img={require('../../img/scim_4.png')}  style={{ width: '800px', height: 'auto' }} />
 
 
-## 3. Test SCIM Connection
+## 3. 测试 SCIM 连接 {#3-test-scim-connection}
 
-### 3.1 Assign the group to your LiteLLM Enterprise App
+### 3.1 把用户组分配给你的 LiteLLM 企业应用
 
-On your IDP Portal, navigate to `Enterprise Applications` > Select your litellm app 
+在你的 IDP 门户中，进入 `Enterprise Applications` > 选择你的 litellm 应用
 
 <Image img={require('../../img/msft_enterprise_app.png')}  style={{ width: '800px', height: 'auto' }} />
 
 <br />
 <br />
 
-Once you've selected your litellm app, click on `Users and Groups` > `Add user/group` 
+选中你的 litellm 应用后，点击 `Users and Groups` > `Add user/group`
 
 <Image img={require('../../img/msft_enterprise_assign_group.png')}  style={{ width: '800px', height: 'auto' }} />
 
 <br />
 
-Now select the group you created in step 1.1. And add it to the LiteLLM Enterprise App. At this point we have added `Production LLM Evals Group` to the LiteLLM Enterprise App. The next step is having LiteLLM automatically create the `Production LLM Evals Group` on the LiteLLM DB when a new user signs in.
+现在选择你在步骤 1.1 中创建的用户组，并把它添加到 LiteLLM 企业应用。到这里，我们已经把 `Production LLM Evals Group` 添加到了 LiteLLM 企业应用。下一步是让 LiteLLM 在新用户登录时，自动在 LiteLLM 数据库中创建 `Production LLM Evals Group`。
 
 <Image img={require('../../img/msft_enterprise_select_group.png')}  style={{ width: '800px', height: 'auto' }} />
 
 
-### 3.2 Sign in to LiteLLM UI via SSO
+### 3.2 通过 SSO 登录 LiteLLM 界面
 
-Sign into the LiteLLM UI via SSO. You should be redirected to the Entra ID SSO page. This SSO sign in flow will trigger LiteLLM to fetch the latest Groups and Members from Azure Entra ID.
+通过 SSO 登录 LiteLLM 界面。你应该会被重定向到 Entra ID 的 SSO 页面。这次 SSO 登录流程会触发 LiteLLM 从 Azure Entra ID 拉取最新的用户组和成员。
 
 <Image img={require('../../img/msft_sso_sign_in.png')}  style={{ width: '800px', height: 'auto' }} />
 
-### 3.3 Check the new team on LiteLLM UI
+### 3.3 在 LiteLLM 界面上查看新团队
 
-On the LiteLLM UI, Navigate to `Teams`, You should see the new team `Production LLM Evals Group` auto-created on LiteLLM. 
+在 LiteLLM 界面上，进入 `Teams`，你应该能看到新团队 `Production LLM Evals Group` 已在 LiteLLM 上自动创建。
 
 <Image img={require('../../img/msft_auto_team.png')}  style={{ width: '900px', height: 'auto' }} />
 
-> **Note:** When a user is deprovisioned through SCIM, LiteLLM blocks all virtual keys owned by that user and removes them from the authentication cache, revoking access immediately. The keys remain in the database to preserve spend history. See [Deactivation and deprovisioning](#deactivation-and-deprovisioning).
+> **注意：**当用户通过 SCIM 被取消预配时，LiteLLM 会封锁该用户拥有的所有虚拟密钥，并把它们从认证缓存中移除，立即撤销访问。这些密钥会保留在数据库中以保留花费历史。参见[停用与取消预配](#deactivation-and-deprovisioning)。
 
-## User attribute mapping
+## 用户属性映射 {#user-attribute-mapping}
 
-LiteLLM processes the following attributes from SCIM user resources submitted to `POST /scim/v2/Users` and `PUT /scim/v2/Users/{id}`. Attributes not listed in this table are ignored.
+对于提交到 `POST /scim/v2/Users` 和 `PUT /scim/v2/Users/{id}` 的 SCIM 用户资源，LiteLLM 会处理以下属性。未列在本表中的属性将被忽略。
 
-| SCIM attribute | Stored as | Notes |
+| SCIM 属性 | 存储为 | 说明 |
 |---|---|---|
-| `userName` | `user_id` | Stored unchanged. If omitted, LiteLLM generates a random UUID. |
-| `emails[0].value` | `user_email` | Only the first email entry is processed, regardless of its `primary` value. |
-| `name.givenName` | `user_alias` and `metadata.scim_metadata.givenName` | Used to derive the user alias; `displayName` is not used during `POST` or `PUT`. |
-| `name.familyName` | `metadata.scim_metadata.familyName` | Stored as SCIM metadata. |
-| `groups[].value` | `teams` | Each value is treated as an existing LiteLLM `team_id`. |
-| `externalId` | `sso_user_id` | Stored only for `PUT` and `PATCH`. It remains unset after initial `POST` provisioning until the first update. |
-| `active` | `metadata.scim_active` | Applied only for `PUT` and `PATCH`. A `POST` request with `active: false` still creates an active user. |
-| `entitlements`, `roles` | `metadata.scim_entitlements`, `metadata.scim_roles` | Preserved for subsequent read responses; these values do not grant LiteLLM permissions. |
-| `urn:ietf:params:scim:schemas:extension:enterprise:2.0:User` | `metadata.scim_enterprise` | Preserved for subsequent read responses. |
+| `userName` | `user_id` | 原样存储。若省略，LiteLLM 会生成一个随机 UUID。 |
+| `emails[0].value` | `user_email` | 无论 `primary` 值如何，只处理第一条邮箱条目。 |
+| `name.givenName` | `user_alias` 和 `metadata.scim_metadata.givenName` | 用于派生用户别名；`POST` 或 `PUT` 时不使用 `displayName`。 |
+| `name.familyName` | `metadata.scim_metadata.familyName` | 作为 SCIM 元数据存储。 |
+| `groups[].value` | `teams` | 每个值都被视为一个已存在的 LiteLLM `team_id`。 |
+| `externalId` | `sso_user_id` | 仅在 `PUT` 和 `PATCH` 时存储。初始 `POST` 预配后保持未设置，直到第一次更新。 |
+| `active` | `metadata.scim_active` | 仅对 `PUT` 和 `PATCH` 生效。携带 `active: false` 的 `POST` 请求仍会创建一个启用状态的用户。 |
+| `entitlements`、`roles` | `metadata.scim_entitlements`、`metadata.scim_roles` | 为后续读取响应保留；这些值不授予 LiteLLM 权限。 |
+| `urn:ietf:params:scim:schemas:extension:enterprise:2.0:User` | `metadata.scim_enterprise` | 为后续读取响应保留。 |
 
-`displayName` is not processed by `POST` or `PUT`. A `PATCH` operation that targets `displayName` updates `user_alias`, so the final alias depends on the most recent applicable request.
+`POST` 和 `PUT` 不处理 `displayName`。针对 `displayName` 的 `PATCH` 操作会更新 `user_alias`，因此最终的别名取决于最近一次适用的请求。
 
-SCIM read and write representations differ. `GET /scim/v2/Users` constructs `userName` and `displayName` from `user_email`, while write operations store `userName` as `user_id`. The `externalId` value is not included in read responses. To support identity provider lookup workflows, a `userName eq` filter matches against both `user_email` and `user_id`, allowing providers such as Okta to locate a previously provisioned user before applying a lifecycle update.
+SCIM 的读取与写入表示并不相同。`GET /scim/v2/Users` 用 `user_email` 构造 `userName` 和 `displayName`，而写操作把 `userName` 存为 `user_id`。读取响应中不包含 `externalId` 的值。为了支持身份提供商的查找流程，`userName eq` 过滤器会同时匹配 `user_email` 和 `user_id`，让 Okta 这类提供商能在应用生命周期更新前定位到之前预配过的用户。
 
-## Provisioning a user who already exists
+## 预配一个已存在的用户
 
-LiteLLM evaluates potential conflicts in the following order:
+LiteLLM 按以下顺序评估潜在冲突：
 
-1. If `userName` matches an existing LiteLLM `user_id`, `POST /scim/v2/Users` returns `409 Conflict`. The identity provider can then update the existing user with `PUT` or `PATCH`.
-2. If `userName` is new but `emails[0].value` matches an existing user, LiteLLM updates the existing record instead of creating a duplicate. It replaces `user_id` with the incoming `userName`, reconciles team membership with the supplied `groups`, and replaces `user_email`, `user_alias`, `teams`, and `metadata`. The endpoint returns `201`. Existing keys, memberships, and spend history remain associated with the updated record. To prevent this email-based reassignment, configure a stable `userName` in the identity provider.
+1. 如果 `userName` 匹配一个已存在的 LiteLLM `user_id`，`POST /scim/v2/Users` 会返回 `409 Conflict`。随后身份提供商可以用 `PUT` 或 `PATCH` 更新这个已存在的用户。
+2. 如果 `userName` 是新的，但 `emails[0].value` 匹配一个已有用户，LiteLLM 会更新已有记录而不是创建重复记录。它会用传入的 `userName` 替换 `user_id`，用提交的 `groups` 重新对齐团队成员关系，并替换 `user_email`、`user_alias`、`teams` 和 `metadata`。端点返回 `201`。已有的密钥、成员关系和花费历史仍与更新后的记录关联。要防止这种基于邮箱的重新归属，请在身份提供商中配置一个稳定的 `userName`。
 
-This behavior is independent of `litellm_settings.scim_upsert_user`. That setting applies only when resolving group members. With the default value of `true`, a `PUT` or `PATCH` request for a group creates users for member IDs that LiteLLM has not encountered. When set to `false`, the request returns `400` and requires the user to be created first. The setting does not affect email-based matching in `POST /Users`.
+这一行为与 `litellm_settings.scim_upsert_user` 无关。该设置只在解析用户组成员时生效。默认值 `true` 时，对用户组的 `PUT` 或 `PATCH` 请求会为 LiteLLM 尚未见过的成员 ID 创建用户。设为 `false` 时，请求返回 `400` 并要求先创建该用户。该设置不影响 `POST /Users` 中基于邮箱的匹配。
 
-## Assigning the proxy admin role
+## 分配代理管理员角色
 
-By default, newly provisioned SCIM users receive the role configured in `litellm_settings.default_internal_user_params.user_role`. If no role is configured, LiteLLM assigns `internal_user_view_only`. Existing users retain their current role.
+默认情况下，新预配的 SCIM 用户会获得 `litellm_settings.default_internal_user_params.user_role` 中配置的角色。如果没有配置角色，LiteLLM 会分配 `internal_user_view_only`。已有用户保留其当前角色。
 
-Configure `scim_admin_group` to manage global roles through SCIM group membership:
+配置 `scim_admin_group`，通过 SCIM 用户组成员关系管理全局角色：
 
 ```yaml title="config.yaml"
 litellm_settings:
   scim_admin_group: "litellm-admins"
 ```
 
-LiteLLM compares this setting with each group's `value` and `display` name. Members of the matching group receive the `proxy_admin` role; all other users receive the default role described above. LiteLLM evaluates this mapping on every SCIM write, so removing a user from the configured admin group changes the user's role during the next synchronization. If `scim_admin_group` is not configured, SCIM does not modify roles assigned through the Admin UI or management API.
+LiteLLM 会把该设置与每个用户组的 `value` 和 `display` 名称进行比较。匹配用户组的成员获得 `proxy_admin` 角色；所有其他用户获得上述默认角色。LiteLLM 在每一次 SCIM 写操作时都会评估这个映射，因此把用户从所配置的管理员用户组中移除后，用户的角色会在下一次同步时改变。如果不配置 `scim_admin_group`，SCIM 不会修改通过管理界面（Admin UI）或管理 API 分配的角色。
 
-## Granting MCP access to SCIM groups
+## 向 SCIM 用户组授予 MCP 访问权限
 
-Each SCIM group becomes a LiteLLM team, so you grant MCP servers or access groups to the team that SCIM created and members reach them with keys that belong to that team. SCIM syncs keep the grant in place. Group, role, and entitlement values that name an MCP access group do not grant MCP access by themselves; see [Grant MCP access through SCIM-provisioned teams](../mcp_grant_access#通过-scim-预配的团队授予-mcp-访问权限) for the walkthrough and the reasoning.
+每个 SCIM 用户组都会成为一个 LiteLLM 团队，因此你可以把 MCP 服务器或访问组授予 SCIM 创建的团队，成员用属于该团队的密钥即可访问它们。SCIM 同步会保持这条授权不变。命名了某个 MCP 访问组的用户组、角色和权利（entitlement）值本身并不会授予 MCP 访问权限；完整步骤与背后的考虑参见[通过 SCIM 预配的团队授予 MCP 访问权限](../mcp_grant_access#通过-scim-预配的团队授予-mcp-访问权限)。
 
-## Deactivation and deprovisioning
+## 停用与取消预配 {#deactivation-and-deprovisioning}
 
-When a `PUT` or `PATCH` request sets `active` to `false`, LiteLLM blocks every virtual key owned by the user and removes the corresponding credentials from the authentication cache, revoking access immediately. LiteLLM records which keys were blocked by this operation. If the user is reactivated, only those keys are unblocked; keys independently blocked by an administrator remain blocked. A `PUT` request that omits `active` preserves the user's current activation state.
+当 `PUT` 或 `PATCH` 请求把 `active` 设为 `false` 时，LiteLLM 会封锁该用户拥有的所有虚拟密钥，并从认证缓存中移除相应凭据，立即撤销访问。LiteLLM 会记录哪些密钥是这次操作封锁的。如果该用户被重新启用，只有这些密钥会被解封；由管理员独立封锁的密钥保持封锁。省略 `active` 的 `PUT` 请求会保留用户当前的启用状态。
 
-`DELETE /scim/v2/Users/{id}` removes the user's team and organization memberships, deletes associated invitation links, blocks the user's virtual keys, and deletes the user record. The keys remain in the database to preserve historical spend data.
+`DELETE /scim/v2/Users/{id}` 会移除用户的团队和组织成员关系，删除关联的邀请链接，封锁用户的虚拟密钥，并删除该用户记录。这些密钥会保留在数据库中以保留历史花费数据。

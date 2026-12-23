@@ -1,34 +1,34 @@
-# Chat with sample documents in MongoDB (BETA)
+# 在 MongoDB 中与示例文档对话（BETA）
 
-Create three fictional policy documents, index them in MongoDB Atlas, test semantic search in the LiteLLM Admin UI, and use the results in a chat completion. The sample text below was written for this tutorial and does not describe real company policies.
+创建三份虚构的政策文档，把它们索引进 MongoDB Atlas，在 LiteLLM 管理界面（Admin UI）中测试语义搜索，并把检索结果用于一次对话补全。下文的示例文本是专门为本教程撰写的，并不描述任何真实公司的政策。
 
 :::warning[BETA]
-MongoDB vector stores are a **BETA** feature in LiteLLM. The integration searches existing MongoDB indexes. This tutorial prepares documents using the MongoDB Python driver before registering the index with LiteLLM. See the [integration guide](../providers/mongodb_vector_stores.md) for general setup and limitations.
+MongoDB 向量存储目前是 LiteLLM 的 **BETA** 功能。该集成只搜索已存在的 MongoDB 索引。本教程先用 MongoDB Python 驱动准备好文档，再把索引注册给 LiteLLM。一般的配置方法与限制请见[集成指南](../providers/mongodb_vector_stores.md)。
 :::
 
-## Before you begin
+## 开始之前
 
-You need:
+你需要：
 
-- An Atlas cluster with Vector Search and capacity for an additional search index, a database user allowed to create and read the demo collection, and permission to create the index.
-- A connection string and network access to the cluster from both your setup script and the MongoDB sidecar.
-- A running LiteLLM proxy with `litellm[proxy]` installed, a database configured for saved registrations, and access to the Admin UI.
-- An OpenAI API key for the embedding and chat models used in this example. Other providers can be used when both document and query embeddings use the same model and dimensions.
+- 一个支持 Vector Search 且有余量再建一个搜索索引的 Atlas 集群，一个允许创建并读取演示集合的数据库用户，以及创建索引的权限。
+- 一条连接字符串，并且你的准备脚本和 MongoDB sidecar 都能访问该集群。
+- 一个运行中的 LiteLLM 代理，已安装 `litellm[proxy]`，配置了用于保存注册信息的数据库，并且能访问管理界面。
+- 一把 OpenAI API 密钥，用于本例中的嵌入与对话模型。只要文档嵌入与查询嵌入使用相同的模型和维度，也可以改用其他提供商。
 
-## Add the models to LiteLLM
+## 把模型添加到 LiteLLM
 
-Under **Models** in the LiteLLM Admin UI, add these deployments with your OpenAI API key, or reuse equivalent deployments already on your proxy:
+在 LiteLLM 管理界面的 **Models** 下，用你的 OpenAI API 密钥添加下列部署，或复用代理上已有的等效部署：
 
-| Purpose | Provider | Provider model | Name on the proxy |
+| 用途 | 提供商 | 提供商模型 | 代理上的名称 |
 |---|---|---|---|
-| Embed documents and search queries | OpenAI | `text-embedding-3-small` | `text-embedding-3-small` |
-| Generate chat answers | OpenAI | `gpt-4o-mini` | `gpt-4o-mini` |
+| 嵌入文档与搜索查询 | OpenAI | `text-embedding-3-small` | `text-embedding-3-small` |
+| 生成对话回答 | OpenAI | `gpt-4o-mini` | `gpt-4o-mini` |
 
-For configuration files, the LiteLLM model identifiers are `openai/text-embedding-3-small` and `openai/gpt-4o-mini`. Set `model_info.mode: embedding` on the embedding deployment so the UI identifies it as an embedding model. Use the embedding model's default **1536 dimensions** for this example.
+如果使用配置文件，LiteLLM 模型标识是 `openai/text-embedding-3-small` 和 `openai/gpt-4o-mini`。请在嵌入部署上设置 `model_info.mode: embedding`，这样管理界面才会把它识别为嵌入模型。本例使用嵌入模型的默认 **1536 维**。
 
-## Prepare the sample documents
+## 准备示例文档
 
-Install the dependencies in a separate setup environment. PyMongo is used to prepare the sample data; it is not a dependency of the LiteLLM proxy or SDK:
+在一个独立的准备环境中安装依赖。PyMongo 用于准备示例数据，它并不是 LiteLLM 代理或 SDK 的依赖：
 
 ```bash
 python -m venv .venv-mongodb-setup
@@ -36,7 +36,7 @@ source .venv-mongodb-setup/bin/activate
 pip install openai pymongo
 ```
 
-Set `MONGODB_CONNECTION_STRING` to your cluster's full URI and `LITELLM_API_KEY` to a LiteLLM key with access to the embedding model. Set `LITELLM_BASE_URL` if your proxy uses a different address:
+把 `MONGODB_CONNECTION_STRING` 设为集群的完整 URI，把 `LITELLM_API_KEY` 设为一把有权访问嵌入模型的 LiteLLM 密钥。如果你的代理使用其他地址，请设置 `LITELLM_BASE_URL`：
 
 ```bash
 export MONGODB_CONNECTION_STRING='mongodb+srv://<database-user>:<password>@<cluster-hostname>/'
@@ -44,9 +44,9 @@ export LITELLM_API_KEY='<litellm-api-key>'
 export LITELLM_BASE_URL='http://localhost:4000/v1'
 ```
 
-Use the database user's credentials, which are separate from your Atlas website login. Percent-encode special characters in the username and password.
+请使用数据库用户的凭据，它与你的 Atlas 网站登录是分开的。用户名和密码中的特殊字符需要做百分号编码。
 
-Save this as `prepare_documents.py` and run it with `python prepare_documents.py`. It embeds the original sample text through the proxy's embeddings API and inserts the documents using PyMongo. It stops if the demo collection already exists, so it does not overwrite existing data.
+把下面的内容保存为 `prepare_documents.py`，并用 `python prepare_documents.py` 运行。它会通过代理的 embeddings API 嵌入原始示例文本，再用 PyMongo 插入文档。如果演示集合已存在，脚本会中止，因此不会覆盖现有数据。
 
 ```python title="prepare_documents.py"
 import os
@@ -91,11 +91,11 @@ with MongoClient(os.environ["MONGODB_CONNECTION_STRING"]) as mongo:
     print("Inserted three sample documents into litellm_docs_demo.policies.")
 ```
 
-Document insertion is performed by the setup script, outside LiteLLM's vector store API. LiteLLM's MongoDB integration does not support `/rag/ingest` or vector store file upload.
+文档插入由准备脚本完成，不在 LiteLLM 的向量存储 API 之内。LiteLLM 的 MongoDB 集成不支持 `/rag/ingest` 或向量存储文件上传。
 
-## Prepare the Atlas index
+## 准备 Atlas 索引
 
-In Atlas, create a **Vector Search** index on `litellm_docs_demo.policies` named `litellm_demo_policy_idx`, using this definition:
+在 Atlas 中，于 `litellm_docs_demo.policies` 上创建一个名为 `litellm_demo_policy_idx` 的 **Vector Search** 索引，使用以下定义：
 
 ```json title="Vector Search index definition"
 {
@@ -110,45 +110,45 @@ In Atlas, create a **Vector Search** index on `litellm_docs_demo.policies` named
 }
 ```
 
-Wait until it is **READY** and queryable. If you change the database, collection, or index name, use those values throughout the remaining steps.
+等到索引进入 **READY** 状态并且可以查询之后再继续。如果你改动了数据库名、集合名或索引名，请在后续步骤中统一使用改动后的值。
 
-## Deploy the MongoDB sidecar
+## 部署 MongoDB sidecar
 
-Follow the [sidecar deployment guide](../providers/mongodb_vector_stores.md#部署-sidecar) for Docker, Compose, or Kubernetes. Set the sidecar's `MONGODB_CONNECTION_STRING` to the URI used by the setup script, and set `MONGODB_SIDECAR_API_KEY` to a strong secret shared with LiteLLM. The URI and any MongoDB TLS files stay in the sidecar.
+Docker、Compose 或 Kubernetes 的部署方法请遵循 [sidecar 部署指南](../providers/mongodb_vector_stores.md#部署-sidecar)。把 sidecar 的 `MONGODB_CONNECTION_STRING` 设为准备脚本所用的 URI，并把 `MONGODB_SIDECAR_API_KEY` 设为与 LiteLLM 共享的强密钥。URI 与所有 MongoDB TLS 文件都只留在 sidecar 里。
 
-For a proxy running on the Docker host, use `http://127.0.0.1:8080` as the Sidecar URL. The Compose example shares LiteLLM's network namespace and uses the same loopback URL. Remote sidecars require HTTPS. Confirm the sidecar's `/health/readiness` endpoint returns HTTP 200 before registering the index.
+对于运行在 Docker 宿主机上的代理，Sidecar URL 使用 `http://127.0.0.1:8080`。Compose 示例与 LiteLLM 共享网络命名空间，因此同样使用这个回环地址。远程 sidecar 必须使用 HTTPS。注册索引之前，请确认 sidecar 的 `/health/readiness` 端点返回 HTTP 200。
 
-## Register the index in the Admin UI
+## 在管理界面中注册索引
 
-Open **Tools > Vector Stores > Manage Vector Stores > + Add Vector Store**, then enter:
+打开 **Tools > Vector Stores > Manage Vector Stores > + Add Vector Store**，然后填写：
 
-| UI field | Value |
+| 界面字段 | 值 |
 |---|---|
 | Provider | MongoDB (BETA) |
 | Vector Store Name | `MongoDB Demo Policies` |
 | Vector Store ID | `litellm_demo_policy_idx` |
-| Sidecar URL | The sidecar address reachable from your LiteLLM proxy. |
-| Sidecar API Key | The sidecar's `MONGODB_SIDECAR_API_KEY` value. |
+| Sidecar URL | 你的 LiteLLM 代理可达的 sidecar 地址。 |
+| Sidecar API Key | sidecar 的 `MONGODB_SIDECAR_API_KEY` 值。 |
 | Database | `litellm_docs_demo` |
 | Collection | `policies` |
 | Embedding Model | `text-embedding-3-small` |
 | Vector Field Name | `embedding` |
 | Text Field | `text` |
-| Candidates Considered | Leave blank. |
+| Candidates Considered | 留空。 |
 
-Click **Create**. If this index is already registered on your proxy, select the existing registration for the next step. Keep the query embedding model the same as the model used in the setup script; the chat model can be changed independently.
+点击 **Create**。如果这个索引已经在你的代理上注册过，请选中已有的注册项再进行下一步。保持查询嵌入模型与准备脚本所用模型一致；对话模型可以单独更换。
 
-## Test search
+## 测试搜索 {#test-search}
 
-In **Test Vector Store**, select **MongoDB Demo Policies** and run:
+在 **Test Vector Store** 中选择 **MongoDB Demo Policies**，然后运行：
 
 ```text
 How long can I book a projector, and which reservation code should I use?
 ```
 
-Look for the document with ID `projector-booking`. Its text should contain **45 minutes** and **DEMO-7321**. Expand the result to inspect the retrieved text. Similarity scores can vary.
+找到 ID 为 `projector-booking` 的文档。它的文本应当包含 **45 minutes** 和 **DEMO-7321**。展开该结果可以查看检索到的原文。相似度分数可能会有波动。
 
-You can run the same search through the API. Use a LiteLLM key with access to this store; replace `http://localhost:4000` if your proxy uses a different address:
+你也可以通过 API 执行同样的搜索。使用一把有权访问该向量存储的 LiteLLM 密钥；如果你的代理使用其他地址，请替换 `http://localhost:4000`：
 
 ```bash
 curl -X POST 'http://localhost:4000/v1/vector_stores/litellm_demo_policy_idx/search' \
@@ -160,13 +160,13 @@ curl -X POST 'http://localhost:4000/v1/vector_stores/litellm_demo_policy_idx/sea
   }'
 ```
 
-This checks the connection, query embedding, index, and returned text together. Use a question about the sample documents to evaluate relevance.
+这一步会把连接、查询嵌入、索引和返回文本一起验证。想评估相关性，就用一个与示例文档相关的问题。
 
-## Use the documents in a chat completion
+## 在对话补全中使用这些文档
 
-If this is the first vector store registered on a running proxy, wait for the proxy's database sync or restart it before testing chat. See the [first-registration note](../providers/mongodb_vector_stores.md#连接你的索引).
+如果这是运行中的代理上注册的第一个向量存储，请先等代理完成数据库同步，或重启代理，再测试对话。参见[首次注册说明](../providers/mongodb_vector_stores.md#连接你的索引)。
 
-Use a LiteLLM key with access to both the store and the chat model:
+使用一把同时有权访问该向量存储与对话模型的 LiteLLM 密钥：
 
 ```bash
 curl -X POST 'http://localhost:4000/v1/chat/completions' \
@@ -193,11 +193,11 @@ curl -X POST 'http://localhost:4000/v1/chat/completions' \
   }'
 ```
 
-Verify both parts of the response:
+验证响应的两个部分：
 
-- `choices[0].message.content` answers **45 minutes** and **DEMO-7321**.
-- `choices[0].message.provider_specific_fields.search_results` includes the `projector-booking` document and its text.
+- `choices[0].message.content` 回答了 **45 minutes** 和 **DEMO-7321**。
+- `choices[0].message.provider_specific_fields.search_results` 包含 `projector-booking` 文档及其文本。
 
-A successful chat response alone does not prove retrieval worked. Check the source results to confirm that MongoDB supplied the context. The [general chat guide](../providers/mongodb_vector_stores.md#在对话补全中使用-mongodb) includes a Python example that prints these results.
+只有一次成功的对话响应并不能证明检索生效了。请查看源结果，确认上下文确实来自 MongoDB。[通用对话指南](../providers/mongodb_vector_stores.md#在对话补全中使用-mongodb)里有一个会打印这些结果的 Python 示例。
 
-For your own collection, replace the database, collection, index, field names, and embedding model using the [MongoDB integration guide](../providers/mongodb_vector_stores.md#连接你的索引).
+换成你自己的集合时，请按照 [MongoDB 集成指南](../providers/mongodb_vector_stores.md#连接你的索引)替换数据库名、集合名、索引名、字段名和嵌入模型。

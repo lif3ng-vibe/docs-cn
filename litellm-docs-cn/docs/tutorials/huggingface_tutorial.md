@@ -1,20 +1,20 @@
-# Llama2 - Huggingface Tutorial 
-[Huggingface](https://huggingface.co/) is an open source platform to deploy machine-learnings models. 
+# Llama2 - Hugging Face 教程
+[Hugging Face](https://huggingface.co/) 是一个用于部署机器学习模型的开源平台。
 
-## Call Llama2 with Huggingface Inference Endpoints 
-LiteLLM makes it easy to call your public, private or the default huggingface endpoints. 
+## 使用 Hugging Face 推理端点调用 Llama2
+LiteLLM 让调用公开、私有或默认的 Hugging Face 端点变得非常简单。
 
-In this case, let's try and call 3 models:  
+本例中，我们来尝试调用 3 个模型：
 
-| Model                                   | Type of Endpoint |
+| 模型                                    | 端点类型 |
 | --------------------------------------- | ---------------- |
-| meta-llama/Llama-3.1-8B-Instruct        | [Default Huggingface Endpoint](#case-1-call-default-huggingface-endpoint) |
-| meta-llama/Llama-2-7b-hf                | [Public Endpoint](#case-2-call-llama2-public-huggingface-endpoint)              |
-| meta-llama/Llama-2-7b-chat-hf           | [Private Endpoint](#case-3-call-llama2-private-huggingface-endpoint)             |
+| meta-llama/Llama-3.1-8B-Instruct        | [默认 Hugging Face 端点](#case-1-call-default-huggingface-endpoint) |
+| meta-llama/Llama-2-7b-hf                | [公开端点](#case-2-call-llama2-public-huggingface-endpoint)              |
+| meta-llama/Llama-2-7b-chat-hf           | [私有端点](#case-3-call-llama2-private-huggingface-endpoint)             |
 
-### Case 1: Call default huggingface endpoint
+### 场景 1：调用默认 Hugging Face 端点 {#case-1-call-default-huggingface-endpoint}
 
-Here's the complete example:
+完整示例：
 
 ```python
 from litellm import completion 
@@ -26,16 +26,16 @@ messages = [{"role": "user", "content": "Hey, how's it going?"}] # LiteLLM follo
 completion(model=model, messages=messages, custom_llm_provider="huggingface")
 ```
 
-What's happening? 
-- model: This is the name of the deployed model on huggingface 
-- messages: This is the input, in the OpenAI chat format. LiteLLM sends the messages array unchanged to the OpenAI-compatible chat completions API at `https://router.huggingface.co/v1/chat/completions` (or `<api_base>/v1/chat/completions` when you pass `api_base`), so the model must be a chat model served by Hugging Face Inference Providers. Non-chat models such as question-answering models are not supported on this route. [Relevant Code](https://github.com/BerriAI/litellm/blob/main/litellm/llms/huggingface/chat/transformation.py)
-- custom_llm_provider: Optional param. This is an optional flag, needed only for Azure, Replicate, Huggingface and Together-ai (platforms where you deploy your own models). This enables litellm to route to the right provider, for your model. 
+这里发生了什么？
+- model：这是部署在 Hugging Face 上的模型名
+- messages：这是输入，采用 OpenAI 对话格式。LiteLLM 会把 messages 数组原样发送到 `https://router.huggingface.co/v1/chat/completions` 的 OpenAI 兼容对话补全端点（传入 `api_base` 时则是 `<api_base>/v1/chat/completions`），因此模型必须是 Hugging Face Inference Providers 提供的对话模型；该路径不支持问答模型这类非对话模型。[相关代码](https://github.com/BerriAI/litellm/blob/main/litellm/llms/huggingface/chat/transformation.py)
+- custom_llm_provider：可选参数。这是一个可选标志，仅在 Azure、Replicate、Hugging Face 和 Together-ai（需要自行部署模型的平台）上才需要。它能让 LiteLLM 把你的模型路由到正确的提供商。
 
-### Case 2: Call Llama2 public Huggingface endpoint
+### 场景 2：调用 Llama2 公开的 Hugging Face 端点 {#case-2-call-llama2-public-huggingface-endpoint}
 
-We've deployed `meta-llama/Llama-2-7b-hf` behind a public endpoint - `https://ag3dkq4zui5nu8g3.us-east-1.aws.endpoints.huggingface.cloud`.
+我们把 `meta-llama/Llama-2-7b-hf` 部署在一个公开端点后面——`https://ag3dkq4zui5nu8g3.us-east-1.aws.endpoints.huggingface.cloud`。
 
-Let's try it out: 
+来试一下：
 ```python
 from litellm import completion 
 
@@ -47,24 +47,24 @@ api_base = "https://ag3dkq4zui5nu8g3.us-east-1.aws.endpoints.huggingface.cloud"
 completion(model=model, messages=messages, custom_llm_provider="huggingface", api_base=api_base)
 ```
 
-What's happening? 
-- api_base: Optional param. Since this uses a deployed endpoint (not the default `https://router.huggingface.co` endpoint), we pass that to LiteLLM, which appends `/v1/chat/completions` to it
+这里发生了什么？
+- api_base：可选参数。由于这里用的是已部署的端点（不是默认的 `https://router.huggingface.co` 端点），我们把它传给 LiteLLM，LiteLLM 会在其后拼接 `/v1/chat/completions`
 
-### Case 3: Call Llama2 private Huggingface endpoint
+### 场景 3：调用 Llama2 私有的 Hugging Face 端点 {#case-3-call-llama2-private-huggingface-endpoint}
 
-The only difference between this and the public endpoint, is that you need an `api_key` for this. 
+它与公开端点的唯一区别是：需要提供 `api_key`。
 
-On LiteLLM there's 3 ways you can pass in an api_key. 
+在 LiteLLM 中传入 api_key 有 3 种方式。
 
-Either via environment variables, by setting it as a package variable or when calling `completion()`. 
+可以通过环境变量、设置为包级变量，或在调用 `completion()` 时传入。
 
-**Setting via environment variables**  
-Here's the 1 line of code you need to add 
+**通过环境变量设置**
+需要添加的一行代码如下
 ```python
 os.environ["HF_TOKEN"] = "..."
 ```
 
-Here's the full code: 
+完整代码：
 ```python
 from litellm import completion 
 
@@ -78,13 +78,13 @@ api_base = "https://ag3dkq4zui5nu8g3.us-east-1.aws.endpoints.huggingface.cloud"
 completion(model=model, messages=messages, custom_llm_provider="huggingface", api_base=api_base)
 ```
 
-**Setting it as package variable**  
-Here's the 1 line of code you need to add 
+**设置为包级变量**
+需要添加的一行代码如下
 ```python
 litellm.huggingface_key = "..."
 ```
 
-Here's the full code: 
+完整代码：
 ```python
 import litellm
 from litellm import completion 
@@ -99,12 +99,12 @@ api_base = "https://ag3dkq4zui5nu8g3.us-east-1.aws.endpoints.huggingface.cloud"
 completion(model=model, messages=messages, custom_llm_provider="huggingface", api_base=api_base)
 ```
 
-**Passed in during completion call**  
+**在调用 completion 时传入**
 ```python
 completion(..., api_key="...")
 ```
 
-Here's the full code: 
+完整代码：
 
 ```python
 from litellm import completion 

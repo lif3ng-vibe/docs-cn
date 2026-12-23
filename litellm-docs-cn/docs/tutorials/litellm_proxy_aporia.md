@@ -2,39 +2,39 @@ import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Aporia Guardrails with LiteLLM Gateway
+# 搭配 LiteLLM 网关使用 Aporia 防护栏
 
-In this tutorial we will use LiteLLM AI Gateway with Aporia to detect PII in requests and profanity in responses
+在本教程中，我们将用 LiteLLM AI 网关搭配 Aporia，检测请求中的 PII（个人身份信息）与响应中的不雅用语
 
-## 1. Setup guardrails on Aporia
+## 1. 在 Aporia 上配置防护栏
 
-### Create Aporia Projects
+### 创建 Aporia 项目
 
-Create two projects on [Aporia](https://guardrails.aporia.com/)
+在 [Aporia](https://guardrails.aporia.com/) 上创建两个项目
 
-1. Pre LLM API Call - Set all the policies you want to run on pre LLM API call 
-2. Post LLM API Call - Set all the policies you want to run post LLM API call
+1. Pre LLM API Call——配置你想在 LLM API 调用前执行的所有策略
+2. Post LLM API Call——配置你想在 LLM API 调用后执行的所有策略
 
 
 <Image img={require('../../img/aporia_projs.png')} />
 
 
-### Pre-Call: Detect PII
+### 调用前：检测 PII
 
-Add the `PII - Prompt` to your Pre LLM API Call project
+把 `PII - Prompt` 添加到你的 Pre LLM API Call 项目中
 
 <Image img={require('../../img/aporia_pre.png')} />
 
-### Post-Call: Detect Profanity in Responses
+### 调用后：检测响应中的不雅用语
 
-Add the `Toxicity - Response` to your Post LLM API Call project
+把 `Toxicity - Response` 添加到你的 Post LLM API Call 项目中
 
 <Image img={require('../../img/aporia_post.png')} />
 
 
-## 2. Define Guardrails on your LiteLLM config.yaml 
+## 2. 在 LiteLLM 的 config.yaml 中定义防护栏
 
-- Define your guardrails under the `guardrails` section and set `pre_call_guardrails` and `post_call_guardrails`
+- 在 `guardrails` 配置块下定义你的防护栏，并设置 `pre_call_guardrails` 和 `post_call_guardrails`
 ```yaml
 model_list:
   - model_name: {{openai_small}}
@@ -57,27 +57,27 @@ guardrails:
       api_base: os.environ/APORIA_API_BASE_2
 ```
 
-### Supported values for `mode`
+### `mode` 的可用取值
 
-- `pre_call` Run **before** LLM call, on **input**
-- `post_call` Run **after** LLM call, on **input & output**
-- `during_call` Run **during** LLM call, on **input** Same as `pre_call` but runs in parallel as LLM call.  Response not returned until guardrail check completes
+- `pre_call` 在 LLM 调用**之前**运行，作用于**输入**
+- `post_call` 在 LLM 调用**之后**运行，作用于**输入与输出**
+- `during_call` 在 LLM 调用**期间**运行，作用于**输入**。与 `pre_call` 相同，但与 LLM 调用并行执行。防护栏检查完成之前不会返回响应
 
-## 3. Start LiteLLM Gateway 
+## 3. 启动 LiteLLM 网关
 
 
 ```shell
 litellm --config config.yaml --detailed_debug
 ```
 
-## 4. Test request 
+## 4. 测试请求
 
-**[Langchain, OpenAI SDK Usage Examples](../proxy/user_keys#请求格式)**
+**[Langchain、OpenAI SDK 用法示例](../proxy/user_keys#请求格式)**
 
 <Tabs>
 <TabItem label="Unsuccessful call" value = "not-allowed">
 
-Expect this to fail since since `ishaan@berri.ai` in the request is PII
+因为请求中的 `ishaan@berri.ai` 属于 PII，预期这次调用会失败
 
 ```shell
 curl -i http://localhost:4000/v1/chat/completions \
@@ -92,7 +92,7 @@ curl -i http://localhost:4000/v1/chat/completions \
   }'
 ```
 
-Expected response on failure
+失败时的预期响应
 
 ```shell
 {
@@ -136,12 +136,12 @@ curl -i http://localhost:4000/v1/chat/completions \
 
 </Tabs>
 
-## 5. Control Guardrails per Project (API Key)
+## 5. 按项目（API 密钥）控制防护栏
 
-Use this to control what guardrails run per project. In this tutorial we only want the following guardrails to run for 1 project (API Key)
+用它来控制每个项目运行哪些防护栏。在本教程中，我们只想让下列防护栏对 1 个项目（API 密钥）生效
 - `guardrails`: ["aporia-pre-guard", "aporia-post-guard"]
 
-**Step 1** Create Key with guardrail settings
+**第 1 步** 创建带防护栏设置的密钥
 
 <Tabs>
 <TabItem value="/key/generate" label="/key/generate">
@@ -173,7 +173,7 @@ curl --location 'http://0.0.0.0:4000/key/update' \
 </TabItem>
 </Tabs>
 
-**Step 2** Test it with new key
+**第 2 步** 用新密钥测试
 
 ```shell
 curl --location 'http://0.0.0.0:4000/chat/completions' \
@@ -189,6 +189,4 @@ curl --location 'http://0.0.0.0:4000/chat/completions' \
     ]
 }'
 ```
-
-
 

@@ -2,32 +2,32 @@ import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# OpenCode Quickstart
+# OpenCode 快速上手
 
-This tutorial shows how to connect OpenCode to your existing LiteLLM instance and switch between models.
+本教程演示如何把 OpenCode 接入你已有的 LiteLLM 实例，并在模型之间切换。
 
-:::info 
+:::info
 
-This integration allows you to use any LiteLLM supported model through OpenCode with centralized authentication, usage tracking, and cost controls.
+通过这套集成，你可以在 OpenCode 中使用 LiteLLM 支持的任何模型，同时获得集中认证、用量统计与成本控制。
 
 :::
 
 <br />
 
-### Video Walkthrough
+### 视频演示
 
 <iframe width="840" height="500" src="https://www.loom.com/embed/00791498f1d84e4ba6d7476bd2e1442f" frameBorder="0" allowFullScreen></iframe>
 
-## Prerequisites
+## 前置要求
 
-- LiteLLM already configured and running (e.g., http://localhost:4000)
-- LiteLLM API key
+- LiteLLM 已配置并正在运行（例如 http://localhost:4000）
+- LiteLLM API 密钥
 
-## Installation
+## 安装
 
-### Step 1: Install OpenCode
+### 第 1 步：安装 OpenCode
 
-Choose your preferred installation method:
+选择你偏好的安装方式：
 
 <Tabs>
 <TabItem value="curl" label="One-line install (recommended)">
@@ -53,22 +53,22 @@ brew install sst/tap/opencode
 </TabItem>
 </Tabs>
 
-Verify installation:
+验证安装：
 
 ```bash
 opencode --version
 ```
 
-### Step 2: Configure LiteLLM Provider
+### 第 2 步：配置 LiteLLM 提供商
 
-Create your OpenCode configuration file. You can place this in different locations depending on your needs:
+创建你的 OpenCode 配置文件。可以根据需要放在不同位置：
 
-**Configuration locations:**
-- **Global**: `~/.config/opencode/opencode.json` (applies to all projects)
-- **Project**: `opencode.json` in your project root (project-specific settings)
-- **Custom**: Set `OPENCODE_CONFIG` environment variable
+**配置文件位置：**
+- **全局**：`~/.config/opencode/opencode.json`（对所有项目生效）
+- **项目**：项目根目录下的 `opencode.json`（仅针对当前项目）
+- **自定义**：设置 `OPENCODE_CONFIG` 环境变量
 
-Create `~/.config/opencode/opencode.json` (global config):
+创建 `~/.config/opencode/opencode.json`（全局配置）：
 
 ```json
 {
@@ -97,44 +97,44 @@ Create `~/.config/opencode/opencode.json` (global config):
 ```
 
 :::tip
-The keys in the "models" object (e.g., "gpt-5.6-terra", "claude-sonnet-5") should match the `model_name` values from your LiteLLM configuration. The "name" field provides a friendly display name that will appear as an alias in OpenCode.
+"models" 对象里的键（例如 "gpt-5.6-terra"、"claude-sonnet-5"）应当与 LiteLLM 配置中的 `model_name` 值一致。"name" 字段是一个友好的显示名，会作为别名出现在 OpenCode 中。
 
-If a model accepts images, it also needs a `modalities` entry; see [Enabling image and vision input](#enabling-image-and-vision-input).
+如果某个模型支持图像，它还需要一个 `modalities` 条目；参见[启用图像与视觉输入](#enabling-image-and-vision-input)。
 :::
 
-### Step 3: Connect to LiteLLM Provider
+### 第 3 步：连接 LiteLLM 提供商
 
-Launch OpenCode:
+启动 OpenCode：
 
 ```bash
 opencode
 ```
 
-Add your API key:
+添加你的 API 密钥：
 
 ```bash
 /connect
 ```
 
-Then:
-- **Enter provider name**: `LiteLLM` (must match the "name" field in your config)
-- **Enter your LiteLLM API key**: Your LiteLLM master key or virtual key
+然后：
+- **输入提供商名称**：`LiteLLM`（必须与配置中的 "name" 字段完全一致）
+- **输入你的 LiteLLM API 密钥**：你的 LiteLLM 主密钥或虚拟密钥
 
-### Step 4: Switch Between Models
+### 第 4 步：切换模型
 
-In OpenCode, run:
+在 OpenCode 中运行：
 
 ```bash
 /models
 ```
 
-Select any model from your LiteLLM configuration. OpenCode will route all requests through your LiteLLM instance.
+从你的 LiteLLM 配置中选择任意模型。OpenCode 会把所有请求都路由到你的 LiteLLM 实例。
 
-## Advanced Configuration
+## 高级配置
 
-### Model Parameters
+### 模型参数
 
-You can customize model parameters like context limits:
+你可以自定义模型参数，例如上下文上限：
 
 ```json
 {
@@ -167,17 +167,13 @@ You can customize model parameters like context limits:
 }
 ```
 
-### Enabling image and vision input
+### 启用图像与视觉输入 {#enabling-image-and-vision-input}
 
-OpenCode does **not** discover model capabilities from the `/v1/models` endpoint. The OpenAI
-model-listing schema has no field for modalities, so there is nothing for it to read. Models under a
-custom `@ai-sdk/openai-compatible` provider therefore fall back to text-only input.
+OpenCode **不会**从 `/v1/models` 端点探测模型能力。OpenAI 的模型列表 schema 中没有表示模态的字段，因此它无东西可读。自定义 `@ai-sdk/openai-compatible` 提供商下的模型于是回退到纯文本输入。
 
-The effect is client-side and silent: OpenCode checks the model's declared input modalities, sees no
-`image`, and **strips image attachments out of the request before it is sent**. LiteLLM never
-receives the image, and the model replies as though you had pasted nothing.
+这个行为发生在客户端且悄无声息：OpenCode 检查模型声明的输入模态，发现没有 `image`，就会**在请求发出之前把图像附件剥掉**。LiteLLM 根本收不到图像，模型则会表现得好似你什么都没发过。
 
-Declare `modalities` on every vision-capable model in your OpenCode config:
+在 OpenCode 配置中，为每个具备视觉能力的模型声明 `modalities`：
 
 ```json
 {
@@ -207,20 +203,15 @@ Declare `modalities` on every vision-capable model in your OpenCode config:
 }
 ```
 
-Leave `modalities` off text-only models such as `deepseek-chat`; declaring `image` input for a model
-that cannot accept it moves the failure from the client to the provider.
+对 `deepseek-chat` 这类纯文本模型不要声明 `modalities`；给一个无法接收图像的模型声明 `image` 输入，只会把失败从客户端转移到提供商一侧。
 
 :::warning
-Setting `supports_vision: true` under `model_info` in your LiteLLM `config.yaml` does **not** fix
-this. That flag drives LiteLLM's own routing and cost logic and is not exposed on `/v1/models`, and
-OpenCode would not read it if it were. `modalities` in the OpenCode config is the only place this
-can be declared.
+在 LiteLLM `config.yaml` 的 `model_info` 下设置 `supports_vision: true` **解决不了**这个问题。该标志影响的是 LiteLLM 自己的路由与成本逻辑，不会暴露在 `/v1/models` 上，而且即便暴露，OpenCode 也不会去读它。OpenCode 配置里的 `modalities` 是唯一能声明这一点的地方。
 :::
 
-#### Auto Router and other model groups
+#### Auto Router 与其他模型组
 
-A model group is just another model name to OpenCode, so an [Auto Router](../proxy/auto_routing)
-entry needs the same declaration even though the models behind it are vision-capable:
+对 OpenCode 来说，模型组只是另一个模型名，因此 [Auto Router](../proxy/auto_routing) 条目同样需要这样的声明，即使它背后的模型都具备视觉能力：
 
 ```json
 {
@@ -233,12 +224,11 @@ entry needs the same declaration even though the models behind it are vision-cap
 }
 ```
 
-Declare `image` input only when every tier the router can select accepts images. If one tier is
-text-only, an image-bearing request will fail once the router lands on that tier.
+只有当路由器可能选中的每个层级都支持图像时，才声明 `image` 输入。只要有一个层级是纯文本的，带图像的请求就会在路由落到那一层时失败。
 
-### Multi-Provider Setup
+### 多提供商配置
 
-You can configure multiple LiteLLM instances or mix with other providers:
+你可以配置多个 LiteLLM 实例，或与其他提供商混用：
 
 <Tabs>
 <TabItem value="multi-litellm" label="Multiple LiteLLM Instances">
@@ -313,9 +303,9 @@ You can configure multiple LiteLLM instances or mix with other providers:
 </TabItem>
 </Tabs>
 
-## Example LiteLLM Configuration
+## LiteLLM 配置示例
 
-Here's an example LiteLLM `config.yaml` that works well with OpenCode:
+下面是一个与 OpenCode 配合良好的 LiteLLM `config.yaml` 示例：
 
 ```yaml
 model_list:
@@ -343,9 +333,9 @@ model_list:
       api_key: os.environ/DEEPSEEK_API_KEY
 ```
 
-### Dropping OpenCode-specific parameters
+### 丢弃 OpenCode 特有参数
 
-OpenCode sends a `reasoningSummary` parameter with reasoning-capable models such as `{{openai_large}}`. This parameter is not supported by the Chat Completions API and will cause errors. Add `additional_drop_params` to every model entry in your `model_list` that will receive requests from OpenCode with reasoning enabled:
+OpenCode 会在支持推理的模型（如 `{{openai_large}}`）上发送 `reasoningSummary` 参数。Chat Completions API 不支持该参数，会导致报错。为 `model_list` 中每个会接收 OpenCode 推理请求的模型条目加上 `additional_drop_params`：
 
 ```yaml
 model_list:
@@ -356,43 +346,40 @@ model_list:
       additional_drop_params: ["reasoningSummary"]
 ```
 
-## Troubleshooting
+## 故障排查
 
-**OpenCode not connecting:**
-- Verify your LiteLLM proxy is running: `curl http://localhost:4000/health`
-- Check that the `baseURL` in your OpenCode config matches your LiteLLM instance
-- Ensure the provider name in `/connect` matches exactly with your config
+**OpenCode 连不上：**
+- 确认 LiteLLM 代理正在运行：`curl http://localhost:4000/health`
+- 检查 OpenCode 配置中的 `baseURL` 是否与你的 LiteLLM 实例一致
+- 确保 `/connect` 中输入的提供商名称与配置完全一致
 
-**Authentication errors:**
-- Verify your LiteLLM API key is correct
-- Check that your LiteLLM instance has authentication properly configured
-- Ensure your API key has access to the models you're trying to use
+**认证错误：**
+- 确认你的 LiteLLM API 密钥正确
+- 检查 LiteLLM 实例是否正确配置了认证
+- 确保你的 API 密钥有权访问你要用的模型
 
-**Model not found:**
-- Ensure the model names in OpenCode config match your LiteLLM `model_name` values
-- Check LiteLLM logs for detailed error messages
-- Verify the models are properly configured in your LiteLLM instance
+**找不到模型：**
+- 确保 OpenCode 配置中的模型名与你的 LiteLLM `model_name` 值一致
+- 查看 LiteLLM 日志获取详细报错
+- 确认这些模型已在 LiteLLM 实例中正确配置
 
-**Configuration not loading:**
-- Check the config file path and permissions
-- Validate JSON syntax using a JSON validator
-- Ensure the `$schema` URL is accessible
+**配置未加载：**
+- 检查配置文件路径与权限
+- 用 JSON 校验工具检查语法
+- 确保 `$schema` URL 可以访问
 
-**Images and screenshots are ignored:**
-- OpenCode defaults custom OpenAI-compatible provider models to text-only input and strips image
-  attachments before sending, so the request reaching LiteLLM contains no image. Declare
-  `modalities` on the model in your OpenCode config:
+**图像和截图被忽略：**
+- OpenCode 默认把自定义 OpenAI 兼容提供商的模型当作纯文本输入，并在发送前剥掉图像附件，因此到达 LiteLLM 的请求里没有图像。请在 OpenCode 配置中为该模型声明 `modalities`：
   ```json
   "{{anthropic}}": {
     "name": "Claude Sonnet 5",
     "modalities": { "input": ["text", "image"], "output": ["text"] }
   }
   ```
-- `model_info: supports_vision: true` in your LiteLLM `config.yaml` has no effect here. See
-  [Enabling image and vision input](#enabling-image-and-vision-input).
+- LiteLLM `config.yaml` 中的 `model_info: supports_vision: true` 在这里不起作用。参见[启用图像与视觉输入](#enabling-image-and-vision-input)。
 
-**`Unknown parameter: 'reasoningSummary'` error:**
-- OpenCode sends a `reasoningSummary` parameter that is not supported by the Chat Completions API. Add `additional_drop_params: ["reasoningSummary"]` to each affected model entry in your `litellm_params`:
+**`Unknown parameter: 'reasoningSummary'` 报错：**
+- OpenCode 发送的 `reasoningSummary` 参数不被 Chat Completions API 支持。请为 `litellm_params` 中每个受影响的模型条目加上 `additional_drop_params: ["reasoningSummary"]`：
   ```yaml
   - model_name: {{openai_large}}
     litellm_params:
@@ -401,8 +388,8 @@ model_list:
       additional_drop_params: ["reasoningSummary"]
   ```
 
-## Tips
+## 技巧
 
-- Add more models to the config as needed - they'll appear in `/models`
-- Use project-specific configs for different codebases with different model requirements
-- Monitor your LiteLLM proxy logs to see OpenCode requests in real-time
+- 按需向配置中添加更多模型——它们会出现在 `/models` 里
+- 对模型需求不同的代码库，使用各自的项目级配置
+- 观察 LiteLLM 代理日志，实时查看 OpenCode 的请求

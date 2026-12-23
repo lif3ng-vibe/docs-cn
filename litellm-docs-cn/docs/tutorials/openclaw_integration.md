@@ -2,33 +2,33 @@
 sidebar_label: "OpenClaw"
 ---
 
-# OpenClaw + LiteLLM Integration
+# OpenClaw + LiteLLM 集成
 
-[OpenClaw](https://openclaw.ai) is a self-hosted AI assistant that connects chat apps (WhatsApp, Telegram, Discord, and more) to LLM providers. By routing OpenClaw through LiteLLM Proxy, you get access to 100+ providers, cost tracking, spend limits, and automatic failover, all from a single gateway.
+[OpenClaw](https://openclaw.ai) 是一个自托管的 AI 助手，把聊天应用（WhatsApp、Telegram、Discord 等）连接到 LLM 提供商。让 OpenClaw 经由 LiteLLM 代理路由，你就能从一个网关获得 100+ 提供商的访问能力、成本追踪、花费上限与自动故障转移。
 
-## What you'll set up
+## 你将搭建什么
 
 ```
 Chat apps → OpenClaw Gateway → LiteLLM Proxy → LLM Providers (OpenAI, Anthropic, etc.)
 ```
 
-## Prerequisites
+## 前置要求
 
-| Requirement | How to get it |
+| 要求 | 获取方式 |
 |---|---|
-| **Node.js 22+** | `node --version` — install from [nodejs.org](https://nodejs.org) if needed |
+| **Node.js 22+** | `node --version` — 如未安装，从 [nodejs.org](https://nodejs.org) 安装 |
 | **Python {{python_min_version}}+** | `python --version` |
-| **At least one LLM API key** | OpenAI, Anthropic, Gemini, etc. |
+| **至少一把 LLM API 密钥** | OpenAI、Anthropic、Gemini 等 |
 
-## Step 1: Install LiteLLM Proxy
+## 第 1 步：安装 LiteLLM 代理
 
 ```bash
 uv tool install 'litellm[proxy]'
 ```
 
-## Step 2: Create a LiteLLM config file
+## 第 2 步：创建 LiteLLM 配置文件
 
-Create a config file  `litellm_config.yaml` with the models you want to use. Here's an example with OpenAI:
+创建一个包含你所需模型的配置文件 `litellm_config.yaml`。下面是一个使用 OpenAI 的示例：
 
 ```yaml title="litellm_config.yaml"
 model_list:
@@ -41,8 +41,8 @@ general_settings:
   master_key: sk-your-secret-key  # pick any value — this is YOUR proxy password
 ```
 
-:::tip[Multi-provider example]
-You can add as many models as you want from different providers:
+:::tip[多提供商示例]
+你可以添加任意多个来自不同提供商的模型：
 
 ```yaml title="litellm_config.yaml"
 model_list:
@@ -65,18 +65,18 @@ general_settings:
   master_key: sk-your-secret-key
 ```
 
-See [LiteLLM proxy config docs](https://docs.litellm.ai/docs/proxy/configs) for all options.
+全部配置项参见 [LiteLLM 代理配置文档](https://docs.litellm.ai/docs/proxy/configs)。
 :::
 
-## Step 3: Start the proxy
+## 第 3 步：启动代理
 
-Make sure your API key(s) are available as environment variables (via `export`, `.env` file, or however you manage secrets), then start the proxy:
+确保你的 API 密钥已作为环境变量就绪（通过 `export`、`.env` 文件，或你管理密钥的任何方式），然后启动代理：
 
 ```bash
 litellm --config litellm_config.yaml --port 4000
 ```
 
-## Step 4: Install OpenClaw
+## 第 4 步：安装 OpenClaw
 
 ```bash
 # macOS / Linux
@@ -84,33 +84,33 @@ curl -fsSL https://openclaw.ai/install.sh | bash
 ```
 
 :::note[Windows]
-On Windows, use PowerShell: `iwr -useb https://openclaw.ai/install.ps1 | iex`
+在 Windows 上请使用 PowerShell：`iwr -useb https://openclaw.ai/install.ps1 | iex`
 
-WSL2 is recommended over native Windows.
+建议使用 WSL2 而不是原生 Windows。
 :::
 
-## Step 5: Connect OpenClaw to LiteLLM
+## 第 5 步：把 OpenClaw 连接到 LiteLLM
 
-Run the onboarding wizard:
+运行引导向导：
 
 ```bash
 openclaw onboard --install-daemon
 ```
 
-When prompted:
+在提示时：
 
-1. Choose **QuickStart** or **Manual** as the onboarding mode (both work; Manual gives you more options for gateway settings)
-2. Select **LiteLLM** as the model/auth provider
-3. Enter your LiteLLM `master_key` from Step 2 and set the base URL to your proxy address (e.g., `http://localhost:4000`)
-4. When asked for the default model, choose **Enter model manually** and type the model name from your `litellm_config.yaml` (e.g., `litellm/{{openai_large}}`)
+1. 选择 **QuickStart** 或 **Manual** 作为引导模式（两种都可以；Manual 提供更多网关设置选项）
+2. 选择 **LiteLLM** 作为模型/认证提供商
+3. 输入第 2 步中的 LiteLLM `master_key`，并把 base URL 设置为你的代理地址（例如 `http://localhost:4000`）
+4. 当被问到默认模型时，选择 **Enter model manually**，并输入你的 `litellm_config.yaml` 中的模型名（例如 `litellm/{{openai_large}}`）
 
-You can also set or change the model after onboarding:
+你也可以在引导完成后设置或更改模型：
 
 ```bash
 openclaw models set litellm/{{openai_large}}
 ```
 
-For scripted / CI environments, you can skip the prompts entirely:
+在脚本化 / CI 环境中，你可以完全跳过交互提示：
 
 ```bash
 openclaw onboard --non-interactive --accept-risk \
@@ -120,15 +120,15 @@ openclaw onboard --non-interactive --accept-risk \
   --install-daemon --skip-channels --skip-skills
 ```
 
-## Step 6: Verify
+## 第 6 步：验证
 
-Check the gateway is healthy:
+检查网关是否健康：
 
 ```bash
 openclaw health
 ```
 
-Then send a test message:
+然后发送一条测试消息：
 
 ```bash
 openclaw dashboard                                           # web UI
@@ -136,17 +136,17 @@ openclaw tui                                                 # terminal UI
 openclaw agent --agent main -m "Hello, what model are you?"  # one-shot CLI
 ```
 
-If you get a response from your model, the integration is working.
+如果你的模型返回了响应，说明集成已经生效。
 
-Check which model is active:
+查看当前激活的模型：
 
 ```bash
 openclaw models status
 ```
 
-## Config reference
+## 配置参考
 
-After onboarding, OpenClaw stores the LiteLLM provider config in `~/.openclaw/openclaw.json`. The relevant sections are something like this:
+引导完成后，OpenClaw 会把 LiteLLM 提供商配置保存在 `~/.openclaw/openclaw.json` 中。相关部分大致如下：
 
 ```json5 title="~/.openclaw/openclaw.json (excerpt)"
 {
@@ -173,38 +173,38 @@ After onboarding, OpenClaw stores the LiteLLM provider config in `~/.openclaw/op
 }
 ```
 
-You can edit this file directly to add more models or change the `baseUrl`. OpenClaw hot-reloads changes automatically.
+你可以直接编辑这个文件来添加更多模型或修改 `baseUrl`。OpenClaw 会自动热加载改动。
 
-## Troubleshooting
+## 故障排查
 
-**Connection refused / proxy not reachable**
+**连接被拒绝 / 代理不可达**
 
-Make sure the LiteLLM proxy is running and that the `baseUrl` in your OpenClaw config matches:
+确认 LiteLLM 代理正在运行，且 OpenClaw 配置中的 `baseUrl` 与之一致：
 
 ```bash
 curl http://localhost:4000/health -H "Authorization: Bearer sk-your-secret-key"
 ```
 
-**Wrong model or "Invalid model name"**
+**模型不对或报 “Invalid model name”**
 
-The model name in OpenClaw must match a `model_name` from your `litellm_config.yaml`. Switch the active model with:
+OpenClaw 中的模型名必须与 `litellm_config.yaml` 里的某个 `model_name` 匹配。用以下命令切换激活的模型：
 
 ```bash
 openclaw models set litellm/{{openai_large}}
 ```
 
-**Gateway pairing issues after reinstall**
+**重装后的网关配对问题**
 
-If the CLI can't connect to the gateway after a reinstall, stop the service and reinstall it:
+如果重装后 CLI 无法连接网关，请停止该服务并重新安装：
 
 ```bash
 openclaw gateway stop
 openclaw gateway install
 ```
 
-## References
+## 参考资料
 
-- [OpenClaw docs](https://docs.openclaw.ai)
-- [OpenClaw LiteLLM provider docs](https://docs.openclaw.ai/providers/litellm)
-- [OpenClaw model providers](https://docs.openclaw.ai/concepts/model-providers)
-- [LiteLLM proxy configuration](https://docs.litellm.ai/docs/proxy/configs)
+- [OpenClaw 文档](https://docs.openclaw.ai)
+- [OpenClaw 的 LiteLLM 提供商文档](https://docs.openclaw.ai/providers/litellm)
+- [OpenClaw 模型提供商](https://docs.openclaw.ai/concepts/model-providers)
+- [LiteLLM 代理配置](https://docs.litellm.ai/docs/proxy/configs)

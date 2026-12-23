@@ -1,27 +1,27 @@
-# Scalekit with LiteLLM
+# LiteLLM 搭配 Scalekit
 
-Add authenticated tool calls to your LiteLLM-powered agents. [Scalekit](https://docs.scalekit.com/agentkit/overview/) manages OAuth flows, token storage, and API execution for 100+ third-party apps (Gmail, GitHub, Slack, Salesforce, etc.). Your agent picks tools at runtime and LiteLLM routes the model calls to any provider.
+为你的 LiteLLM 驱动的代理添加经过认证的工具调用。[Scalekit](https://docs.scalekit.com/agentkit/overview/) 为 100+ 第三方应用（Gmail、GitHub、Slack、Salesforce 等）管理 OAuth 流程、令牌存储和 API 执行。你的代理在运行时挑选工具，LiteLLM 把模型调用路由到任意提供商。
 
-## Overview
+## 概览
 
-- Fetch user-scoped tool definitions from Scalekit and pass them as function schemas to `litellm.completion()`
-- Switch models freely, since the same tool definitions work across OpenAI, Anthropic, Bedrock, Vertex AI, and every other provider LiteLLM supports
-- Execute tool calls through Scalekit, with no API keys, endpoints, or auth headers to manage per third-party app
+- 从 Scalekit 拉取按用户限定范围的工具定义，并作为函数 schema 传给 `litellm.completion()`
+- 自由切换模型，同一套工具定义在 OpenAI、Anthropic、Bedrock、Vertex AI 以及 LiteLLM 支持的所有其他提供商上都能用
+- 通过 Scalekit 执行工具调用，无需为每个第三方应用管理 API 密钥、端点或认证请求头
 
-## Prerequisites
+## 前置要求
 
 - Python {{python_min_version}}+
-- A [Scalekit account](https://app.scalekit.com) with a connection configured (this tutorial uses Gmail)
-- API keys for at least one LLM provider, or a running LiteLLM proxy
-- Scalekit API credentials (`SCALEKIT_CLIENT_ID`, `SCALEKIT_CLIENT_SECRET`, `SCALEKIT_ENV_URL`) from Dashboard → **Developers** → **API Credentials**
+- 一个已配置连接的 [Scalekit 账号](https://app.scalekit.com)（本教程使用 Gmail）
+- 至少一个 LLM 提供商的 API 密钥，或一个正在运行的 LiteLLM 代理
+- 来自 Dashboard → **Developers** → **API Credentials** 的 Scalekit API 凭据（`SCALEKIT_CLIENT_ID`、`SCALEKIT_CLIENT_SECRET`、`SCALEKIT_ENV_URL`）
 
-## 1. Install Dependencies
+## 1. 安装依赖
 
 ```bash
 pip install litellm scalekit-sdk-python
 ```
 
-## 2. Initialize Clients
+## 2. 初始化客户端
 
 ```python showLineNumbers title="setup.py"
 import os
@@ -38,9 +38,9 @@ scalekit_client = scalekit.client.ScalekitClient(
 actions = scalekit_client.actions
 ```
 
-## 3. Authorize a User
+## 3. 授权用户
 
-Create a connected account and complete the OAuth flow. Once the account status is `ACTIVE`, Scalekit can execute tools on behalf of the user.
+创建一个已连接账号并完成 OAuth 流程。账号状态变为 `ACTIVE` 后，Scalekit 就能代表该用户执行工具。
 
 ```python showLineNumbers title="authorize.py"
 connection_name = os.getenv("GMAIL_CONNECTION_NAME", "gmail")
@@ -60,9 +60,9 @@ if connected_account.status != "ACTIVE":
     input("Press Enter after completing authorization...")
 ```
 
-## 4. Fetch Scoped Tools
+## 4. 获取受限工具
 
-`list_scoped_tools` returns only the tools this specific user is authorized to call. Convert them to OpenAI's function-calling format, the same format LiteLLM normalizes to across all providers.
+`list_scoped_tools` 只返回该用户有权调用的工具。把它们转换为 OpenAI 的函数调用格式——LiteLLM 在所有提供商上统一的正是这种格式。
 
 ```python showLineNumbers title="fetch_tools.py"
 scoped_response, _ = actions.tools.list_scoped_tools(
@@ -85,9 +85,9 @@ llm_tools = [
 ]
 ```
 
-## 5. Run the Agent Loop
+## 5. 运行代理循环
 
-Call `litellm.completion()` with the tool definitions. When the model returns tool calls, execute them through Scalekit and feed the results back. Change the `model` parameter to switch providers; no other code changes needed.
+带着工具定义调用 `litellm.completion()`。当模型返回工具调用时，通过 Scalekit 执行它们并把结果回传。修改 `model` 参数即可切换提供商，其余代码无需改动。
 
 ```python showLineNumbers title="agent_loop.py"
 messages = [{"role": "user", "content": "Fetch my last 5 unread emails and summarize them"}]
@@ -121,9 +121,9 @@ while True:
         })
 ```
 
-## 6. Complete Working Example
+## 6. 完整可运行示例
 
-Full end-to-end script, copy and run:
+完整的端到端脚本，复制即可运行：
 
 ```python showLineNumbers title="scalekit_agent.py"
 import os
@@ -203,7 +203,7 @@ while True:
         })
 ```
 
-Switch models by changing the `MODEL` environment variable:
+修改 `MODEL` 环境变量即可切换模型：
 
 ```bash
 # OpenAI
@@ -219,9 +219,9 @@ MODEL=bedrock/us.anthropic.{{anthropic}} python scalekit_agent.py
 OPENAI_API_BASE=http://localhost:4000 OPENAI_API_KEY=sk-<your-api-key> MODEL={{anthropic}} python scalekit_agent.py
 ```
 
-## Route Through LiteLLM Proxy for Cost Tracking and Rate Limits
+## 经由 LiteLLM 代理获得成本追踪与速率限制
 
-If you're running a LiteLLM proxy, point your agent at it for centralized model management, cost tracking, and rate limiting. The agent code stays the same; set the proxy URL:
+如果你在运行 LiteLLM 代理，把代理指向它即可获得集中的模型管理、成本追踪和速率限制。代理代码保持不变，只需设置代理 URL：
 
 ```python showLineNumbers title="proxy_agent.py"
 import litellm
@@ -236,7 +236,7 @@ response = litellm.completion(
 )
 ```
 
-Or use environment variables so no code changes are needed:
+或者使用环境变量，代码完全不用改：
 
 ```bash
 export OPENAI_API_BASE="http://localhost:4000"
@@ -244,28 +244,28 @@ export OPENAI_API_KEY="sk-<your-api-key>"
 python scalekit_agent.py
 ```
 
-## End-to-End Example: Inbox Triage Agent
+## 端到端示例：收件箱分诊代理
 
-For a production-style example that combines Scalekit tool execution with per-stage model routing through LiteLLM, see [litellm-agentkit-inbox-triage](https://github.com/scalekit-developers/litellm-agentkit-inbox-triage). It demonstrates:
+一个把 Scalekit 工具执行与经 LiteLLM 的分阶段模型路由结合起来的生产级示例，参见 [litellm-agentkit-inbox-triage](https://github.com/scalekit-developers/litellm-agentkit-inbox-triage)。它演示了：
 
-- Polling Gmail and classifying threads with different models per pipeline stage
-- Routing to GitHub repos using keyword rules and LLM tie-breaking
-- Searching related GitHub issues through a Scalekit tool-calling loop
-- Notifying Slack and waiting for human approval before creating issues or sending replies
+- 轮询 Gmail，并在流水线各阶段用不同模型对话程分类
+- 使用关键词规则加 LLM 决胜，路由到 GitHub 仓库
+- 通过 Scalekit 工具调用循环搜索相关 GitHub issue
+- 通知 Slack，并在创建 issue 或发送回复前等待人工批准
 
-## Troubleshooting
+## 故障排查
 
-| Issue | Solution |
+| 问题 | 解决办法 |
 |-------|----------|
-| `execute_tool` returns "connection not found" | The `connection_name` must match the exact label in Dashboard → **AgentKit** → **Connections** (including case). Use an env var instead of hardcoding. |
-| Connected account stays in `PENDING` | The user hasn't completed the OAuth flow. Regenerate the authorization link and have them open it in a browser. |
-| Model returns text instead of tool calls | Not all models support function calling. Use a model that does (GPT-4o, Claude Sonnet/Opus, Gemini Pro). Check [supported providers](../providers/). |
-| `litellm.completion()` raises an auth error | Verify your LLM provider API key is set (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, etc.) or that your proxy URL and key are correct. |
+| `execute_tool` 返回 “connection not found” | `connection_name` 必须与 Dashboard → **AgentKit** → **Connections** 中显示的标签完全一致（包括大小写）。建议改用环境变量而不是硬编码。 |
+| 已连接账号一直停在 `PENDING` | 用户尚未完成 OAuth 流程。重新生成授权链接，让用户在浏览器中打开它。 |
+| 模型返回文本而不是工具调用 | 并非所有模型都支持函数调用。请使用支持的模型（GPT-4o、Claude Sonnet/Opus、Gemini Pro）。查看[支持的提供商](../providers/)。 |
+| `litellm.completion()` 抛出认证错误 | 确认你已设置 LLM 提供商的 API 密钥（`OPENAI_API_KEY`、`ANTHROPIC_API_KEY` 等），或确认你的代理 URL 与密钥正确无误。 |
 
-## Related Resources
+## 相关资源
 
-- [Scalekit Docs](https://docs.scalekit.com/agentkit/overview/) — Full documentation
-- [Built-in Tools Reference](https://docs.scalekit.com/agentkit/tools/scalekit-optimized-tools/) — Tool calling across 100+ connectors
-- [Supported Connectors](https://docs.scalekit.com/agentkit/connectors/) — Gmail, GitHub, Slack, Salesforce, and more
-- [LiteLLM Proxy Quick Start](../proxy/quick_start) — Set up centralized model routing
-- [LiteLLM Function Calling](../completion/function_call) — Function calling docs
+- [Scalekit 文档](https://docs.scalekit.com/agentkit/overview/)——完整文档
+- [内置工具参考](https://docs.scalekit.com/agentkit/tools/scalekit-optimized-tools/)——跨 100+ 连接器的工具调用
+- [支持的连接器](https://docs.scalekit.com/agentkit/connectors/)——Gmail、GitHub、Slack、Salesforce 等
+- [LiteLLM 代理快速上手](../proxy/quick_start)——搭建集中式模型路由
+- [LiteLLM 函数调用](../completion/function_call)——函数调用文档

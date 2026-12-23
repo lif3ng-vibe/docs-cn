@@ -1,35 +1,35 @@
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Google GenAI SDK with LiteLLM
+# 搭配 LiteLLM 使用 Google GenAI SDK
 
-Use Google's official GenAI SDK (JavaScript/TypeScript and Python) with any LLM provider through LiteLLM Proxy.
+通过 LiteLLM 代理，用 Google 官方的 GenAI SDK（JavaScript/TypeScript 与 Python）调用任何 LLM 提供商。
 
-The Google GenAI SDK (`@google/genai` for JS, `google-genai` for Python) provides a native interface for calling Gemini models. By pointing it to LiteLLM, you can use the same SDK with OpenAI, Anthropic, Bedrock, Azure, Vertex AI, or any other provider while keeping the native Gemini request/response format.
+Google GenAI SDK（JS 端为 `@google/genai`，Python 端为 `google-genai`）为调用 Gemini 模型提供了原生接口。把它指向 LiteLLM 之后，同一套 SDK 即可用于 OpenAI、Anthropic、Bedrock、Azure、Vertex AI 或任何其他提供商，同时保留 Gemini 原生的请求/响应格式。
 
-## Why Use LiteLLM with Google GenAI SDK?
+## 为什么搭配 LiteLLM 使用 Google GenAI SDK？
 
-**Developer Benefits:**
-- **Universal Model Access**: Use any LiteLLM-supported model (Anthropic, OpenAI, Vertex AI, Bedrock, etc.) through the Google GenAI SDK interface
-- **Higher Rate Limits & Reliability**: Load balance across multiple models and providers to avoid hitting individual provider limits, with fallbacks to ensure you get responses even if one provider fails
+**开发者收益：**
+- **通用模型访问**：通过 Google GenAI SDK 接口使用任何 LiteLLM 支持的模型（Anthropic、OpenAI、Vertex AI、Bedrock 等）
+- **更高的速率限制与可靠性**：在多个模型与提供商之间做负载均衡，避免触达单个提供商的限额；再配上回退机制，即使某个提供商故障也能拿到响应
 
-**Proxy Admin Benefits:**
-- **Centralized Management**: Control access to all models through a single LiteLLM proxy instance without giving developers API keys to each provider
-- **Budget Controls**: Set spending limits and track costs across all SDK usage
-- **Logging & Observability**: Track all requests with cost tracking, logging, and analytics
+**代理管理员收益：**
+- **集中管理**：通过一个 LiteLLM 代理实例控制所有模型的访问，无需给开发者逐一发放各提供商的 API 密钥
+- **预算控制**：为所有 SDK 用量设置花费上限并追踪成本
+- **日志与可观测性**：借助成本追踪、日志与分析追踪所有请求
 
-| Feature | Supported | Notes |
+| 功能 | 是否支持 | 说明 |
 |---------|-----------|-------|
-| Cost Tracking | ✅ | All models on `/generateContent` endpoint |
-| Logging | ✅ | Works across all integrations |
-| Streaming | ✅ | `streamGenerateContent` supported |
-| Virtual Keys | ✅ | Use LiteLLM keys instead of Google keys |
-| Load Balancing | ✅ | Via native router endpoints |
-| Fallbacks | ✅ | Via native router endpoints |
+| 成本追踪 | ✅ | `/generateContent` 端点上的所有模型 |
+| 日志 | ✅ | 适用于所有集成方式 |
+| 流式 | ✅ | 支持 `streamGenerateContent` |
+| 虚拟密钥 | ✅ | 用 LiteLLM 密钥替代 Google 密钥 |
+| 负载均衡 | ✅ | 经由原生 Router 端点 |
+| 回退机制 | ✅ | 经由原生 Router 端点 |
 
-## Quick Start
+## 快速上手
 
-### 1. Install the SDK
+### 1. 安装 SDK
 
 <Tabs>
 <TabItem value="js" label="JavaScript/TypeScript">
@@ -48,7 +48,7 @@ uv add google-genai
 </TabItem>
 </Tabs>
 
-### 2. Start LiteLLM Proxy
+### 2. 启动 LiteLLM 代理
 
 ```yaml title="config.yaml" showLineNumbers
 model_list:
@@ -62,7 +62,7 @@ model_list:
 litellm --config config.yaml
 ```
 
-### 3. Call the SDK through LiteLLM
+### 3. 通过 LiteLLM 调用 SDK
 
 <Tabs>
 <TabItem value="js" label="JavaScript/TypeScript">
@@ -123,7 +123,7 @@ curl "http://localhost:4000/gemini/v1beta/models/{{gemini_flash}}:generateConten
 </TabItem>
 </Tabs>
 
-## Streaming
+## 流式
 
 <Tabs>
 <TabItem value="js" label="JavaScript/TypeScript">
@@ -175,7 +175,7 @@ for chunk in response:
 </TabItem>
 </Tabs>
 
-## Multi-turn Chat
+## 多轮对话
 
 <Tabs>
 <TabItem value="js" label="JavaScript/TypeScript">
@@ -229,22 +229,22 @@ print(response2.text)
 </Tabs>
 
 
-## Advanced: Use Any Model with the GenAI SDK
+## 进阶：用 GenAI SDK 调用任意模型
 
-By default, the GenAI SDK talks to Gemini models. But with LiteLLM's router, you can route GenAI SDK requests to **any provider**: Anthropic, OpenAI, Bedrock, etc.
+默认情况下，GenAI SDK 面向的是 Gemini 模型。但借助 LiteLLM 的 Router，你可以把 GenAI SDK 的请求路由到**任何提供商**：Anthropic、OpenAI、Bedrock 等。
 
-This works by using `model_group_alias` to map Gemini model names to your desired provider models. LiteLLM handles the format translation internally.
+它的原理是用 `model_group_alias` 把 Gemini 模型名映射到你想要的提供商模型上，格式转换由 LiteLLM 在内部完成。
 
 :::info
 
-For this to work, point the SDK `baseUrl` to `http://localhost:4000` (without `/gemini`). This routes requests through LiteLLM's native Google endpoints, which go through the router and support model aliasing.
+要让它生效，请把 SDK 的 `baseUrl` 指向 `http://localhost:4000`（不带 `/gemini`）。这样请求会走 LiteLLM 的原生 Google 端点，经由 Router 处理并支持模型别名。
 
 :::
 
 <Tabs>
 <TabItem value="anthropic" label="Anthropic">
 
-Route `{{gemini_flash}}` requests to Claude Sonnet:
+把 `{{gemini_flash}}` 的请求路由到 Claude Sonnet：
 
 ```yaml title="config.yaml" showLineNumbers
 model_list:
@@ -260,7 +260,7 @@ router_settings:
 </TabItem>
 <TabItem value="openai" label="OpenAI">
 
-Route `{{gemini_flash}}` requests to `{{openai_large}}`:
+把 `{{gemini_flash}}` 的请求路由到 `{{openai_large}}`：
 
 ```yaml title="config.yaml" showLineNumbers
 model_list:
@@ -276,7 +276,7 @@ router_settings:
 </TabItem>
 <TabItem value="bedrock" label="Bedrock">
 
-Route `{{gemini_flash}}` requests to Claude on Bedrock:
+把 `{{gemini_flash}}` 的请求路由到 Bedrock 上的 Claude：
 
 ```yaml title="config.yaml" showLineNumbers
 model_list:
@@ -294,7 +294,7 @@ router_settings:
 </TabItem>
 <TabItem value="multi" label="Multi-Provider Load Balancing">
 
-Load balance across Anthropic and OpenAI:
+在 Anthropic 与 OpenAI 之间做负载均衡：
 
 ```yaml title="config.yaml" showLineNumbers
 model_list:
@@ -314,7 +314,7 @@ router_settings:
 </TabItem>
 </Tabs>
 
-Then use the SDK with `baseUrl` pointing to LiteLLM (without `/gemini`):
+然后把 SDK 的 `baseUrl` 指向 LiteLLM（不带 `/gemini`）来使用：
 
 <Tabs>
 <TabItem value="js" label="JavaScript/TypeScript">
@@ -364,24 +364,24 @@ print(response.text)
 </Tabs>
 
 
-## Pass-through vs Native Router Endpoints
+## 透传与原生 Router 端点的对比
 
-LiteLLM offers two ways to handle GenAI SDK requests:
+LiteLLM 提供两种处理 GenAI SDK 请求的方式：
 
-| | Pass-through (`/gemini`) | Native Router (`/`) |
+| | 透传（`/gemini`） | 原生 Router（`/`） |
 |---|---|---|
 | **baseUrl** | `http://localhost:4000/gemini` | `http://localhost:4000` |
-| **Models** | Gemini only | Any provider via `model_group_alias` |
-| **Translation** | None — proxies directly to Google | Translates internally |
-| **Cost Tracking** | ✅ | ✅ |
-| **Virtual Keys** | ✅ | ✅ |
-| **Load Balancing** | ❌ | ✅ |
-| **Fallbacks** | ❌ | ✅ |
-| **Best for** | Simple Gemini proxy | Multi-provider routing |
+| **模型** | 仅 Gemini | 经 `model_group_alias` 使用任意提供商 |
+| **格式转换** | 无——直接代理到 Google | 内部完成转换 |
+| **成本追踪** | ✅ | ✅ |
+| **虚拟密钥** | ✅ | ✅ |
+| **负载均衡** | ❌ | ✅ |
+| **回退机制** | ❌ | ✅ |
+| **最适合** | 简单的 Gemini 代理 | 多提供商路由 |
 
-## Environment Variable Configuration
+## 通过环境变量配置
 
-You can also configure the SDK via environment variables instead of code:
+也可以不写代码，改用环境变量配置 SDK：
 
 ```bash
 # For JavaScript SDK (@google/genai)
@@ -394,13 +394,13 @@ export GEMINI_API_KEY="sk-<your-litellm-api-key>"
 export GEMINI_API_KEY="sk-<your-litellm-api-key>"
 ```
 
-This is especially useful for tools built on top of the GenAI SDK (like [Gemini CLI](./litellm_gemini_cli.md)).
+这对构建在 GenAI SDK 之上的工具（如 [Gemini CLI](./litellm_gemini_cli.md)）尤其有用。
 
-## Related Resources
+## 相关资源
 
-- [Gemini CLI with LiteLLM](./litellm_gemini_cli.md)
-- [Google AI Studio Pass-Through](../pass_through/google_ai_studio)
-- [Google ADK with LiteLLM](./google_adk.md)
-- [LiteLLM Proxy Quick Start](../proxy/quick_start)
-- [`@google/genai` npm package](https://www.npmjs.com/package/@google/genai)
-- [`google-genai` PyPI package](https://pypi.org/project/google-genai/)
+- [搭配 LiteLLM 使用 Gemini CLI](./litellm_gemini_cli.md)
+- [Google AI Studio 透传](../pass_through/google_ai_studio)
+- [搭配 LiteLLM 使用 Google ADK](./google_adk.md)
+- [LiteLLM 代理快速上手](../proxy/quick_start)
+- [`@google/genai` npm 包](https://www.npmjs.com/package/@google/genai)
+- [`google-genai` PyPI 包](https://pypi.org/project/google-genai/)

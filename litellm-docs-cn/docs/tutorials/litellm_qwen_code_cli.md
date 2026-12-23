@@ -1,11 +1,11 @@
 # Qwen Code CLI
 
-This tutorial shows you how to integrate the Qwen Code CLI with LiteLLM Proxy, allowing you to route requests through LiteLLM's unified interface.
+本教程演示如何将 Qwen Code CLI 接入 LiteLLM 代理，让请求经由 LiteLLM 的统一界面路由。
 
 
-:::info 
+:::info
 
-This integration is supported from LiteLLM v1.73.3-nightly and above.
+此集成自 LiteLLM v1.73.3-nightly 及以上版本开始支持。
 
 :::
 
@@ -13,41 +13,41 @@ This integration is supported from LiteLLM v1.73.3-nightly and above.
 
 <iframe width="840" height="500" src="https://www.loom.com/embed/d7059b059c0f425fb0b8839418adffd6" frameBorder="0" allowFullScreen></iframe>
 
-## Benefits of using qwen-code with LiteLLM
+## 搭配 LiteLLM 使用 qwen-code 的收益
 
-When you use qwen-code with LiteLLM you get the following benefits:
+用 LiteLLM 搭配 qwen-code，你可以获得以下收益：
 
-**Developer Benefits:**
-- Universal Model Access: Use any LiteLLM supported model (Anthropic, OpenAI, Vertex AI, Bedrock, etc.) through the qwen-code interface.
-- Higher Rate Limits & Reliability: Load balance across multiple models and providers to avoid hitting individual provider limits, with fallbacks to ensure you get responses even if one provider fails.
+**开发者收益：**
+- 通用模型访问：通过 qwen-code 接口使用任何 LiteLLM 支持的模型（Anthropic、OpenAI、Vertex AI、Bedrock 等）。
+- 更高的速率限制与可靠性：在多个模型与提供商之间做负载均衡，避免触达单个提供商的限额；再配上回退机制，即使某个提供商故障也能拿到响应。
 
-**Proxy Admin Benefits:**
-- Centralized Management: Control access to all models through a single LiteLLM proxy instance without giving your developers API Keys to each provider.
-- Budget Controls: Set spending limits and track costs across all qwen-code usage.
+**代理管理员收益：**
+- 集中管理：通过一个 LiteLLM 代理实例控制所有模型的访问，无需给你的开发者逐一发放各提供商的 API 密钥。
+- 预算控制：为所有 qwen-code 用量设置花费上限并追踪成本。
 
 
 
-## Prerequisites
+## 前置要求
 
-Before you begin, ensure you have:
-- Node.js and npm installed on your system
-- A running LiteLLM Proxy instance
-- A valid LiteLLM Proxy API key
-- Git installed for cloning the repository
+开始之前，请确认已具备：
+- 系统上已安装 Node.js 和 npm
+- 一个运行中的 LiteLLM 代理实例
+- 一把有效的 LiteLLM 代理 API 密钥
+- 已安装 Git，用于克隆仓库
 
-## Quick Start Guide
+## 快速上手指南
 
-### Step 1: Install Qwen Code CLI
+### 第 1 步：安装 Qwen Code CLI
 
-Clone the Qwen Code CLI repository and navigate to the project directory:
+克隆 Qwen Code CLI 仓库并进入项目目录：
 
 ```bash
 npm install -g @qwen-code/qwen-code
 ```
 
-### Step 2: Configure Qwen Code CLI for LiteLLM Proxy
+### 第 2 步：让 Qwen Code CLI 指向 LiteLLM 代理
 
-Configure the Qwen Code CLI to point to your LiteLLM Proxy instance by setting the required environment variables:
+设置所需的环境变量，让 Qwen Code CLI 指向你的 LiteLLM 代理实例：
 
 ```bash
 export OPENAI_BASE_URL="http://localhost:4000"
@@ -55,35 +55,35 @@ export OPENAI_API_KEY=sk-<your-litellm-api-key>
 export OPENAI_MODEL="your-configured-model"
 ```
 
-**Note:** Replace the values with your actual LiteLLM Proxy configuration:
-- `OPENAI_BASE_URL`: The URL where your LiteLLM Proxy is running
-- `OPENAI_API_KEY`: Your LiteLLM Proxy API key
-- `OPENAI_MODEL`: The model you want to use (configured in your LiteLLM proxy)
+**注意：** 请把这些值替换为你实际的 LiteLLM 代理配置：
+- `OPENAI_BASE_URL`：LiteLLM 代理运行所在的 URL
+- `OPENAI_API_KEY`：你的 LiteLLM 代理 API 密钥
+- `OPENAI_MODEL`：你想使用的模型（已在你的 LiteLLM 代理中配置）
 
-### Step 3: Build and Start Qwen Code CLI
+### 第 3 步：构建并启动 Qwen Code CLI
 
-Build the project and start the CLI:
+构建项目并启动 CLI：
 
 ```bash
 qwen
 ```
 
-### Step 4: Test the Integration
+### 第 4 步：测试集成
 
-Once the CLI is running, you can send test requests. These requests will be automatically routed through LiteLLM Proxy to the configured Qwen model.
+CLI 跑起来之后，就可以发送测试请求了。这些请求会自动经由 LiteLLM 代理路由到配置好的 Qwen 模型。
 
-The CLI will now use LiteLLM Proxy as the backend, giving you access to LiteLLM's features like:
-- Request/response logging
-- Rate limiting
-- Cost tracking
-- Model routing and fallbacks
+此时 CLI 将以 LiteLLM 代理作为后端，你可以使用 LiteLLM 的这些能力：
+- 请求/响应日志
+- 速率限制
+- 成本追踪
+- 模型路由与回退机制
 
 
-## Advanced
+## 进阶用法
 
-### Use Anthropic, OpenAI, Bedrock, etc. models on qwen-code
+### 在 qwen-code 上使用 Anthropic、OpenAI、Bedrock 等模型
 
-To use non-qwen models on qwen-code, you need to set a `model_group_alias` in the LiteLLM Proxy config. This tells LiteLLM that requests with model = `qwen-code` should be routed to your desired model from any provider.
+要在 qwen-code 上使用非 Qwen 模型，需要在 LiteLLM 代理配置中设置 `model_group_alias`。它会告诉 LiteLLM：model = `qwen-code` 的请求应路由到你从任意提供商选定的模型上。
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -91,7 +91,7 @@ import TabItem from '@theme/TabItem';
 <Tabs>
 <TabItem value="anthropic" label="Anthropic">
 
-Route `qwen-code` requests to Claude Sonnet:
+把 `qwen-code` 的请求路由到 Claude Sonnet：
 
 ```yaml showLineNumbers title="proxy_config.yaml"
 model_list:
@@ -107,7 +107,7 @@ router_settings:
 </TabItem>
 <TabItem value="openai" label="OpenAI">
 
-Route `qwen-code` requests to `{{openai_large}}`:
+把 `qwen-code` 的请求路由到 `{{openai_large}}`：
 
 ```yaml showLineNumbers title="proxy_config.yaml"
 model_list:
@@ -123,7 +123,7 @@ router_settings:
 </TabItem>
 <TabItem value="bedrock" label="Bedrock">
 
-Route `qwen-code` requests to Claude on Bedrock:
+把 `qwen-code` 的请求路由到 Bedrock 上的 Claude：
 
 ```yaml showLineNumbers title="proxy_config.yaml"
 model_list:
@@ -141,7 +141,7 @@ router_settings:
 </TabItem>
 <TabItem value="multi-provider" label="Multi-Provider Load Balancing">
 
-All deployments with model_name=`anthropic-claude` will be load balanced. In this example we load balance between Anthropic and Bedrock.
+所有 model_name=`anthropic-claude` 的部署都会被负载均衡。本例在 Anthropic 与 Bedrock 之间做负载均衡。
 
 ```yaml showLineNumbers title="proxy_config.yaml"
 model_list:
@@ -163,16 +163,15 @@ router_settings:
 </TabItem>
 </Tabs>
 
-With this configuration, when you use `qwen-code` in the CLI, LiteLLM will automatically route your requests to the configured provider(s) with load balancing and fallbacks.
+有了这份配置，当你在 CLI 中使用 `qwen-code` 时，LiteLLM 会自动把请求路由到配置好的提供商，并附带负载均衡与回退机制。
 
 
 
 
+## 故障排查
 
-## Troubleshooting
+如果遇到问题：
 
-If you encounter issues:
-
-1. **Connection errors**: Verify that your LiteLLM Proxy is running and accessible at the configured `OPENAI_BASE_URL`
-2. **Authentication errors**: Ensure your `OPENAI_API_KEY` is valid and has the necessary permissions
-3. **Build failures**: Make sure all dependencies are installed with `npm install`
+1. **连接错误**：确认你的 LiteLLM 代理正在运行，且可以通过配置的 `OPENAI_BASE_URL` 访问
+2. **认证错误**：确认 `OPENAI_API_KEY` 有效并具备所需权限
+3. **构建失败**：确认所有依赖都已通过 `npm install` 安装

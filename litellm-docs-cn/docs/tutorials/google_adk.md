@@ -3,9 +3,9 @@ import TabItem from '@theme/TabItem';
 import Image from '@theme/IdealImage';
 
 
-# Google ADK with LiteLLM
+# LiteLLM 搭配 Google ADK
 
-Use Google ADK with the LiteLLM Python SDK or the LiteLLM Proxy.
+将 Google ADK 与 LiteLLM Python SDK 或 LiteLLM 代理搭配使用。
 
 <Image
   img={require('../../img/litellm_adk.png')}
@@ -13,33 +13,33 @@ Use Google ADK with the LiteLLM Python SDK or the LiteLLM Proxy.
 />
 
 
-This tutorial shows you how to create intelligent agents using Agent Development Kit (ADK) with support for multiple Large Language Model (LLM) providers with LiteLLM.
+本教程展示如何使用 Agent Development Kit（ADK）创建智能体，并借助 LiteLLM 支持多个大语言模型（LLM）提供商。
 
 
 
-## Overview
+## 概述
 
-ADK (Agent Development Kit) allows you to build intelligent agents powered by LLMs. By integrating with LiteLLM, you can:
+ADK（Agent Development Kit）让你构建由 LLM 驱动的智能体。集成 LiteLLM 后，你可以：
 
-- Use multiple LLM providers (OpenAI, Anthropic, Google, etc.)
-- Switch easily between models from different providers
-- Connect to a LiteLLM proxy for centralized model management
+- 使用多个 LLM 提供商（OpenAI、Anthropic、Google 等）
+- 在不同提供商的模型之间轻松切换
+- 接入 LiteLLM 代理，实现集中式模型管理
 
-## Prerequisites
+## 前置要求
 
-- Python environment setup
-- API keys for model providers (OpenAI, Anthropic, Google AI Studio)
-- Basic understanding of LLMs and agent concepts
+- 已配置好的 Python 环境
+- 模型提供商的 API 密钥（OpenAI、Anthropic、Google AI Studio）
+- 对 LLM 与智能体概念的基本了解
 
-## Installation
+## 安装
 
 ```bash showLineNumbers title="Install dependencies"
 uv add google-adk litellm
 ```
 
-## 1. Setting Up Environment
+## 1. 设置环境
 
-First, import the necessary libraries and set up your API keys:
+首先，导入必要的库并设置你的 API 密钥：
 
 ```python showLineNumbers title="Setup environment and API keys"
 import os
@@ -62,9 +62,9 @@ MODEL_GPT = "openai/{{openai_large}}"
 MODEL_CLAUDE_SONNET = "anthropic/{{anthropic}}"
 ```
 
-## 2. Define a Simple Tool
+## 2. 定义一个简单工具
 
-Create a tool that your agent can use:
+创建一个你的智能体可以使用的工具：
 
 ```python showLineNumbers title="Weather tool implementation"
 def get_weather(city: str) -> dict:
@@ -96,9 +96,9 @@ def get_weather(city: str) -> dict:
         return {"status": "error", "error_message": f"Sorry, I don't have weather information for '{city}'."}
 ```
 
-## 3. Helper Function for Agent Interaction
+## 3. 用于智能体交互的辅助函数
 
-Create a helper function to facilitate agent interaction:
+创建一个辅助函数来简化智能体交互：
 
 ```python showLineNumbers title="Agent interaction helper function"
 async def call_agent_async(query: str, runner, user_id, session_id):
@@ -124,9 +124,9 @@ async def call_agent_async(query: str, runner, user_id, session_id):
     print(f"<<< Agent Response: {final_response_text}")
 ```
 
-## 4. Using Different Model Providers with ADK
+## 4. 在 ADK 中使用不同的模型提供商
 
-### 4.1 Using OpenAI Models
+### 4.1 使用 OpenAI 模型
 
 ```python showLineNumbers title="OpenAI model implementation"
 # Create an agent powered by OpenAI's GPT model
@@ -172,7 +172,7 @@ await test_gpt_agent()
 #     asyncio.run(test_gpt_agent())
 ```
 
-### 4.2 Using Anthropic Models
+### 4.2 使用 Anthropic 模型
 
 ```python showLineNumbers title="Anthropic model implementation"
 # Create an agent powered by Anthropic's Claude model
@@ -218,7 +218,7 @@ await test_claude_agent()
 #     asyncio.run(test_claude_agent())
 ```
 
-### 4.3 Using Google's Gemini Models
+### 4.3 使用 Google 的 Gemini 模型
 
 ```python showLineNumbers title="Gemini model implementation"
 # Create an agent powered by Google's Gemini model
@@ -264,17 +264,17 @@ await test_gemini_agent()
 #     asyncio.run(test_gemini_agent())
 ```
 
-## 5. Using LiteLLM Proxy with ADK
+## 5. 在 ADK 中使用 LiteLLM 代理
 
-LiteLLM proxy provides a unified API endpoint for multiple models, simplifying deployment and centralized management.
+LiteLLM 代理为多个模型提供统一的 API 端点，简化部署并实现集中管理。
 
-Required settings for using litellm proxy 
+使用 litellm 代理所需的设置
 
-| Variable | Description | 
+| 变量 | 说明 | 
 |----------|-------------|
-| `LITELLM_PROXY_API_KEY` | The API key for the LiteLLM proxy |
-| `LITELLM_PROXY_API_BASE` | The base URL for the LiteLLM proxy |
-| `USE_LITELLM_PROXY` or `litellm.use_litellm_proxy` | When set to True, your request will be sent to litellm proxy. |
+| `LITELLM_PROXY_API_KEY` | LiteLLM 代理的 API 密钥 |
+| `LITELLM_PROXY_API_BASE` | LiteLLM 代理的 base URL |
+| `USE_LITELLM_PROXY` 或 `litellm.use_litellm_proxy` | 设为 True 时，请求会被发送到 litellm 代理。 |
 
 ```python showLineNumbers title="LiteLLM proxy integration"
 # Set your LiteLLM Proxy credentials as environment variables

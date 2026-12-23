@@ -1,20 +1,20 @@
 import Image from '@theme/IdealImage';
 
-# Codex CLI - Granular Cost Tracking
+# Codex CLI - 细粒度成本追踪
 
-Track Codex CLI usage by customer or tags using LiteLLM proxy. This enables granular cost attribution for billing, budgeting, and analytics.
+通过 LiteLLM 代理按客户或标签追踪 Codex CLI 的用量。这可以为计费、预算与分析提供细粒度的成本归集。
 
-## How It Works
+## 工作原理
 
-Codex reads its configuration from `~/.codex/config.toml`. The `[model_providers.<id>]` block accepts `http_headers` (static values) and `env_http_headers` (values read from environment variables when Codex starts), and Codex attaches both to every request it sends to `base_url`. This is the Codex equivalent of Claude Code's `ANTHROPIC_CUSTOM_HEADERS`: put a LiteLLM tracking header there and every `/v1/responses` call lands in the spend logs with that customer or those tags.
+Codex 从 `~/.codex/config.toml` 读取配置。`[model_providers.<id>]` 配置块接受 `http_headers`（静态值）和 `env_http_headers`（在 Codex 启动时从环境变量读取的值），Codex 会把两者附加到它发往 `base_url` 的每个请求上。这相当于 Codex 版的 Claude Code `ANTHROPIC_CUSTOM_HEADERS`：把一个 LiteLLM 追踪请求头放进去，每个 `/v1/responses` 调用都会带着该客户或这些标签落入花费日志。
 
-## Why Set a Customer Header
+## 为什么要设置客户请求头
 
-Codex has no setting that puts an end user in the request body, so without a header its spend is attributed to the virtual key and nothing else. One header in `config.toml` gives every request an end user, and with it per-customer budgets, the End User filter on the Logs page, and `/customer/info` all work. Headers are checked before any request body field, so the value you set here always wins.
+Codex 没有任何设置能把终端用户写进请求体，所以不带请求头时，其花费只会归到虚拟密钥（virtual key）名下，仅此而已。在 `config.toml` 里加一个请求头，就能让每个请求都带上终端用户，随之客户级预算、Logs 页面的 End User 筛选器以及 `/customer/info` 全部可用。请求头的检查优先于任何请求体字段，因此你在这里设置的值始终生效。
 
-## Option 1: Track by Customer
+## 方式 1：按客户追踪
 
-Use this to attribute costs to specific customers or end-users. `x-litellm-customer-id` and `x-litellm-end-user-id` both land as the end user of the spend row.
+用这种方式把成本归集到特定客户或终端用户名下。`x-litellm-customer-id` 和 `x-litellm-end-user-id` 都会作为该花费记录的终端用户落地。
 
 ```toml
 model = "gpt-5.3-codex"
@@ -28,27 +28,27 @@ wire_api = "responses"
 http_headers = { "x-litellm-end-user-id" = "alice" }
 ```
 
-## Option 2: Track by Tags
+## 方式 2：按标签追踪
 
-Use this to attribute costs to projects, cost centers, or environments. Pass comma-separated tags, on their own or next to a customer header in the same provider block.
+用这种方式把成本归集到项目、成本中心或环境名下。传入以逗号分隔的标签，可以单独使用，也可以在同一提供商配置块中与客户请求头并用。
 
 ```toml
 [model_providers.litellm]
 http_headers = { "x-litellm-customer-id" = "carol", "x-litellm-tags" = "project:onboarding,team:platform" }
 ```
 
-## Option 3: Per-Developer Value from an Environment Variable
+## 方式 3：从环境变量读取每位开发者的取值
 
-A shared `config.toml` cannot hard-code each developer's id. `env_http_headers` names an environment variable instead, so the file stays identical across machines and each developer runs `export LITELLM_END_USER_ID=alice` before launching Codex. When the variable is unset or empty, Codex omits the header.
+一份共享的 `config.toml` 无法硬编码每位开发者的 ID。`env_http_headers` 改为指定一个环境变量，因此文件在各台机器上保持一致，每位开发者只需在启动 Codex 前执行 `export LITELLM_END_USER_ID=alice`。当该变量未设置或为空时，Codex 会省略这个请求头。
 
 ```toml
 [model_providers.litellm]
 env_http_headers = { "x-litellm-end-user-id" = "LITELLM_END_USER_ID" }
 ```
 
-## Option 4: Custom Header Name
+## 方式 4：自定义请求头名称
 
-If your developers already carry an identity header, name it under `general_settings` in the proxy `config.yaml` with `user_header_name` and LiteLLM reads that header as the customer id too. The [customer id precedence table](../proxy/customers.md#1-携带客户-id-发起-llm-api-调用) lists `user_header_mappings` as the newer way to declare such a header.
+如果你的开发者已经携带了身份请求头，只需在代理 `config.yaml` 的 `general_settings` 下用 `user_header_name` 指定它，LiteLLM 也会把该请求头读作客户 ID。[客户 ID 优先级表](../proxy/customers.md#1-携带客户-id-发起-llm-api-调用)提到 `user_header_mappings` 是声明这类请求头的更新方式。
 
 ```yaml
 general_settings:
@@ -60,44 +60,44 @@ general_settings:
 env_http_headers = { "x-okta-user" = "CODEX_OKTA_USER" }
 ```
 
-## Quick Start
+## 快速上手
 
-### 1. Configure and Run Codex
+### 1. 配置并运行 Codex
 
-Add the provider block from Option 1 to `~/.codex/config.toml`, then export your LiteLLM key and start Codex.
+把方式 1 中的提供商配置块加入 `~/.codex/config.toml`，然后导出你的 LiteLLM 密钥并启动 Codex。
 
 ```bash
 export LITELLM_API_KEY=sk-<your-api-key>
 codex
 ```
 
-All requests will now be tracked under the end user `alice`. Each Codex turn makes two `/v1/responses` calls and both are attributed, so one turn shows up as two spend rows.
+此后所有请求都会记录在终端用户 `alice` 名下。Codex 的每一轮会发起两次 `/v1/responses` 调用，且都会被归集，所以一轮会显示为两条花费记录。
 
-### 2. View Usage in LiteLLM UI
+### 2. 在 LiteLLM UI 中查看用量
 
-Navigate to the **Logs** tab in the LiteLLM UI (`http://localhost:4000/ui/?page=logs`). The End User column shows the header value on every Codex row, and the Tags column carries your `x-litellm-tags` entries next to the `User-Agent: codex-tui` tag LiteLLM adds on its own.
+打开 LiteLLM UI 中的 **Logs** 标签页（`http://localhost:4000/ui/?page=logs`）。End User 列会在每条 Codex 记录上显示该请求头的值，Tags 列则把你的 `x-litellm-tags` 条目与 LiteLLM 自行添加的 `User-Agent: codex-tui` 标签并列显示。
 
 <Image img={require('../../img/codex_customer_tracking_logs.png')} />
 
-Open **Filters** and pick an end user to see only that developer's requests. Click on a request to see details, including the model, the `aresponses` call type, and the cost.
+打开 **Filters** 并选择一个终端用户，即可只看该开发者的请求。点击某个请求可以查看详情，包括模型、`aresponses` 调用类型和成本。
 
-### 3. Query Spend per Customer
+### 3. 查询每位客户的花费
 
-The same rows are available over the API. [`/customer/info?end_user_id=alice`](../proxy/customers.md#2-查询客户花费) returns that customer's all-up spend, and the Enterprise [`/global/spend/report`](../proxy/cost_tracking.md#企业版生成花费报告) endpoint with `group_by=customer` breaks spend down per customer and day.
+同样的记录也可以通过 API 获取。[`/customer/info?end_user_id=alice`](../proxy/customers.md#2-查询客户花费) 返回该客户的累计花费；企业版的 [`/global/spend/report`](../proxy/cost_tracking.md#企业版生成花费报告) 端点配合 `group_by=customer` 可以按客户和日期拆分花费。
 
-## Supported Headers
+## 支持的请求头
 
-| Header | Description |
+| 请求头 | 说明 |
 |--------|-------------|
-| `x-litellm-customer-id` | Track by customer/end-user ID |
-| `x-litellm-end-user-id` | Alternative customer ID header |
-| `x-litellm-tags` | Comma-separated tags for cost attribution |
-| Header named by `user_header_name` | Custom customer ID header configured on the proxy |
+| `x-litellm-customer-id` | 按客户/终端用户 ID 追踪 |
+| `x-litellm-end-user-id` | 备选的客户 ID 请求头 |
+| `x-litellm-tags` | 用于成本归集的逗号分隔标签 |
+| 由 `user_header_name` 指定的请求头 | 在代理上配置的自定义客户 ID 请求头 |
 
-## Related
+## 相关文档
 
-- [Claude Code - Granular Cost Tracking](./claude_code_customer_tracking.md)
-- [Connect Codex CLI to LiteLLM](../proxy/client_setup/codex_cli.md)
-- [Customer Budgets](../proxy/customers.md)
-- [Tag Budgets](../proxy/tag_budgets.md)
-- [Track Usage for Coding Tools](./cost_tracking_coding.md)
+- [Claude Code - 细粒度成本追踪](./claude_code_customer_tracking.md)
+- [将 Codex CLI 接入 LiteLLM](../proxy/client_setup/codex_cli.md)
+- [客户预算](../proxy/customers.md)
+- [标签预算](../proxy/tag_budgets.md)
+- [追踪编程工具的用量](./cost_tracking_coding.md)

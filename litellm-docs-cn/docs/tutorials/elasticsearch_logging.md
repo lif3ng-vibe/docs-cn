@@ -2,15 +2,15 @@ import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Elasticsearch Logging with LiteLLM
+# 使用 LiteLLM 进行 Elasticsearch 日志记录
 
-Send your LLM requests, responses, costs, and performance data to Elasticsearch for analytics and monitoring using OpenTelemetry.
+使用 OpenTelemetry 把你的 LLM 请求、响应、成本与性能数据发送到 Elasticsearch，用于分析与监控。
 
 <Image img={require('../../img/elasticsearch_demo.png')} />
 
-## Quick Start
+## 快速上手
 
-### 1. Start Elasticsearch
+### 1. 启动 Elasticsearch
 
 ```bash
 # Using Docker (simplest)
@@ -22,9 +22,9 @@ docker run -d \
   docker.elastic.co/elasticsearch/elasticsearch:8.18.2
 ```
 
-### 2. Set up OpenTelemetry Collector
+### 2. 配置 OpenTelemetry Collector
 
-Create an OTEL collector configuration file `otel_config.yaml`:
+创建 OTEL collector 配置文件 `otel_config.yaml`：
 
 ```yaml
 receivers:
@@ -61,7 +61,7 @@ service:
       exporters: [debug, otlphttp/elastic]
 ```
 
-Start the OpenTelemetry collector:
+启动 OpenTelemetry collector：
 ```bash
 docker run -p 4317:4317 -p 4318:4318 \
     -v $(pwd)/otel_config.yaml:/etc/otel-collector-config.yaml \
@@ -69,18 +69,18 @@ docker run -p 4317:4317 -p 4318:4318 \
     --config=/etc/otel-collector-config.yaml
 ```
 
-### 3. Install OpenTelemetry Dependencies
+### 3. 安装 OpenTelemetry 依赖
 
 ```bash
 uv add opentelemetry-api opentelemetry-sdk opentelemetry-exporter-otlp
 ```
 
-### 4. Configure LiteLLM
+### 4. 配置 LiteLLM
 
 <Tabs>
 <TabItem value="proxy" label="LiteLLM Proxy">
 
-Create a `config.yaml` file:
+创建 `config.yaml` 文件：
 
 ```yaml
 model_list:
@@ -96,19 +96,19 @@ general_settings:
   otel: true
 ```
 
-Set environment variables and start the proxy:
+设置环境变量并启动代理：
 ```bash
 export OTEL_EXPORTER="otlp_http"
 export OTEL_EXPORTER_OTLP_ENDPOINT="http://localhost:4318"
 litellm --config config.yaml
 ```
 
-LiteLLM exports OTLP over HTTP when only an endpoint is set, so the endpoint must be the collector's HTTP port 4318. To use the gRPC port 4317 instead, set `OTEL_EXPORTER="otlp_grpc"` and `OTEL_EXPORTER_OTLP_ENDPOINT="http://localhost:4317"`
+只设置端点时，LiteLLM 会通过 HTTP 导出 OTLP，因此该端点必须是 collector 的 HTTP 端口 4318。想改用 gRPC 端口 4317，请设置 `OTEL_EXPORTER="otlp_grpc"` 和 `OTEL_EXPORTER_OTLP_ENDPOINT="http://localhost:4317"`
 
 </TabItem>
 <TabItem value="python-sdk" label="Python SDK">
 
-Configure OpenTelemetry in your Python code:
+在你的 Python 代码中配置 OpenTelemetry：
 
 ```python
 import litellm
@@ -131,9 +131,9 @@ response = litellm.completion(
 </TabItem>
 </Tabs>
 
-### 5. Test the Integration
+### 5. 测试集成
 
-Make a test request to verify logging is working:
+发一个测试请求，验证日志功能是否正常：
 
 <Tabs>
 <TabItem value="curl-proxy" label="Test Proxy">
@@ -165,32 +165,32 @@ print("Response:", response.choices[0].message.content)
 </TabItem>
 </Tabs>
 
-### 6. Verify It's Working
+### 6. 确认工作正常
 
 ```bash
 # Check if traces are being created in Elasticsearch
 curl "localhost:9200/_search?pretty&size=1"
 ```
 
-You should see OpenTelemetry trace data with structured fields for your LLM requests.
+你应该能看到带结构化字段的 OpenTelemetry 追踪数据，对应你的 LLM 请求。
 
-### 7. Visualize in Kibana
+### 7. 在 Kibana 中可视化
 
-Start Kibana to visualize your LLM telemetry data:
+启动 Kibana 来可视化你的 LLM 遥测数据：
 
 ```bash
 docker run -d --name kibana --link elasticsearch:elasticsearch -p 5601:5601 docker.elastic.co/kibana/kibana:8.18.2
 ```
 
-Open Kibana at http://localhost:5601 and create an index pattern for your LiteLLM traces:
+打开 http://localhost:5601 访问 Kibana，并为你的 LiteLLM 追踪数据创建索引模式：
 
 <Image img={require('../../img/elasticsearch_demo.png')} />
 
-## Production Setup
+## 生产环境配置
 
-**With Elasticsearch Cloud:**
+**使用 Elasticsearch Cloud**：
 
-Update your `otel_config.yaml`:
+更新你的 `otel_config.yaml`：
 ```yaml
 exporters:
   otlphttp/elastic:
@@ -200,7 +200,7 @@ exporters:
       "Content-Type": "application/json"
 ```
 
-**Docker Compose (Full Stack):**
+**Docker Compose**（完整技术栈）：
 ```yaml
 # docker-compose.yml
 version: '3.8'
@@ -239,7 +239,7 @@ services:
       - otel-collector
 ```
 
-**config.yaml:**
+**config.yaml**：
 ```yaml
 model_list:
   - model_name: {{openai_large}}

@@ -2,47 +2,47 @@ import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Presidio PII Masking with LiteLLM - Complete Tutorial
+# LiteLLM 搭配 Presidio 进行 PII 脱敏——完整教程
 
-This tutorial will guide you through setting up PII (Personally Identifiable Information) masking with Microsoft Presidio and LiteLLM Gateway. By the end of this tutorial, you'll have a production-ready setup that automatically detects and masks sensitive information in your LLM requests.
+本教程将带你搭建基于 Microsoft Presidio 与 LiteLLM 网关的 PII（Personally Identifiable Information，个人身份信息）脱敏方案。学完本教程后，你将拥有一套可用于生产的配置，能自动检测并脱敏 LLM 请求中的敏感信息。
 
-## What You'll Learn
+## 你将学到什么
 
-- Deploy Presidio containers for PII detection
-- Configure LiteLLM to automatically mask sensitive data
-- Test PII masking with real examples
-- Monitor and trace guardrail execution
-- Configure advanced features like output parsing and language support
+- 部署用于 PII 检测的 Presidio 容器
+- 配置 LiteLLM 自动脱敏敏感数据
+- 用真实示例测试 PII 脱敏
+- 监控与追踪防护栏（guardrails）的执行
+- 配置输出解析、多语言支持等高级特性
 
-## Why Use PII Masking?
+## 为什么使用 PII 脱敏？
 
-When working with LLMs, users may inadvertently share sensitive information like:
-- Credit card numbers
-- Email addresses
-- Phone numbers
-- Social Security Numbers
-- Medical information (PHI)
-- Personal names and addresses
+在使用 LLM 时，用户可能无意间分享以下敏感信息：
+- 信用卡号
+- 电子邮箱地址
+- 电话号码
+- 社会安全号码
+- 医疗信息（PHI）
+- 姓名与地址
 
-PII masking automatically detects and redacts this information before it reaches the LLM, protecting user privacy and helping you comply with regulations like GDPR, HIPAA, and CCPA.
+PII 脱敏会在这些信息到达 LLM 之前自动检测并抹除它们，既保护用户隐私，也帮助你满足 GDPR、HIPAA、CCPA 等法规的要求。
 
-## Prerequisites
+## 前置要求
 
-Before starting this tutorial, ensure you have:
-- Docker installed on your machine
-- A LiteLLM API key or OpenAI API key for testing
-- Basic familiarity with YAML configuration
-- `curl` or a similar HTTP client for testing
+开始本教程前，请确认你已具备：
+- 机器上已安装 Docker
+- 一把用于测试的 LiteLLM API 密钥或 OpenAI API 密钥
+- 对 YAML 配置有基本了解
+- `curl` 或类似的 HTTP 客户端用于测试
 
-## Part 1: Deploy Presidio Containers
+## 第 1 部分：部署 Presidio 容器
 
-Presidio consists of two main services:
-1. **Presidio Analyzer**: Detects PII in text
-2. **Presidio Anonymizer**: Masks or redacts the detected PII
+Presidio 由两个主要服务组成：
+1. **Presidio Analyzer**：检测文本中的 PII
+2. **Presidio Anonymizer**：对检测到的 PII 进行脱敏或抹除
 
-### Step 1.1: Deploy with Docker
+### 第 1.1 步：用 Docker 部署
 
-Create a `docker-compose.yml` file for Presidio:
+为 Presidio 创建一个 `docker-compose.yml` 文件：
 
 ```yaml
 version: '3.8'
@@ -69,15 +69,15 @@ networks:
     driver: bridge
 ```
 
-### Step 1.2: Start the Containers
+### 第 1.2 步：启动容器
 
 ```bash
 docker-compose up -d
 ```
 
-### Step 1.3: Verify Presidio is Running
+### 第 1.3 步：确认 Presidio 正在运行
 
-Test the analyzer endpoint:
+测试 analyzer 端点：
 
 ```bash
 curl -X POST http://localhost:5002/analyze \
@@ -88,7 +88,7 @@ curl -X POST http://localhost:5002/analyze \
   }'
 ```
 
-You should see a response like:
+你应该会看到类似这样的响应：
 
 ```json
 [
@@ -101,15 +101,15 @@ You should see a response like:
 ]
 ```
 
-✅ **Checkpoint**: Your Presidio containers are now running and ready!
+✅ **检查点**：你的 Presidio 容器现已运行就绪！
 
-## Part 2: Configure LiteLLM Gateway
+## 第 2 部分：配置 LiteLLM 网关
 
-Now let's configure LiteLLM to use Presidio for automatic PII masking.
+现在让 LiteLLM 使用 Presidio 来自动脱敏 PII。
 
-### Step 2.1: Create LiteLLM Configuration
+### 第 2.1 步：创建 LiteLLM 配置
 
-Create a `config.yaml` file:
+创建一个 `config.yaml` 文件：
 
 ```yaml
 model_list:
@@ -134,7 +134,7 @@ guardrails:
         US_SSN: "MASK"
 ```
 
-### Step 2.2: Set Environment Variables
+### 第 2.2 步：设置环境变量
 
 ```bash
 export OPENAI_API_KEY="your-openai-key"
@@ -142,25 +142,25 @@ export PRESIDIO_ANALYZER_API_BASE="http://localhost:5002"
 export PRESIDIO_ANONYMIZER_API_BASE="http://localhost:5001"
 ```
 
-### Step 2.3: Start LiteLLM Gateway
+### 第 2.3 步：启动 LiteLLM 网关
 
 ```bash
 litellm --config config.yaml --port 4000 --detailed_debug
 ```
 
-You should see output indicating the guardrails are loaded:
+你应该会看到表示防护栏已加载的输出：
 
 ```
 Loaded guardrails: ['presidio-pii-guard']
 ```
 
-✅ **Checkpoint**: LiteLLM Gateway is running with PII masking enabled!
+✅ **检查点**：LiteLLM 网关已在启用 PII 脱敏的状态下运行！
 
-## Part 3: Test PII Masking
+## 第 3 部分：测试 PII 脱敏
 
-Let's test the PII masking with various types of sensitive data.
+让我们用多种类型的敏感数据来测试 PII 脱敏。
 
-### Test 1: Basic PII Detection
+### 测试 1：基础 PII 检测
 
 <Tabs>
 <TabItem label="Request with PII" value="pii-request">
@@ -185,7 +185,7 @@ curl -X POST http://localhost:4000/chat/completions \
 
 <TabItem label="What LLM Receives" value="masked">
 
-The LLM will receive the masked version:
+LLM 收到的将是脱敏后的版本：
 
 ```
 My name is <PERSON>, my email is <EMAIL_ADDRESS>, and my credit card is <CREDIT_CARD>
@@ -214,7 +214,7 @@ My name is <PERSON>, my email is <EMAIL_ADDRESS>, and my credit card is <CREDIT_
 </TabItem>
 </Tabs>
 
-### Test 2: Medical Information (PHI)
+### 测试 2：医疗信息（PHI）
 
 ```bash
 curl -X POST http://localhost:4000/chat/completions \
@@ -232,9 +232,9 @@ curl -X POST http://localhost:4000/chat/completions \
   }'
 ```
 
-The patient name and medical record number will be automatically masked.
+患者姓名和病历号将被自动脱敏。
 
-### Test 3: No PII (Normal Request)
+### 测试 3：无 PII（正常请求）
 
 ```bash
 curl -X POST http://localhost:4000/chat/completions \
@@ -252,15 +252,15 @@ curl -X POST http://localhost:4000/chat/completions \
   }'
 ```
 
-This request passes through unchanged since there's no PII detected.
+由于未检测到 PII，这个请求会原样通过。
 
-✅ **Checkpoint**: You've successfully tested PII masking!
+✅ **检查点**：你已经成功测试了 PII 脱敏！
 
-## Part 4: Advanced Configurations
+## 第 4 部分：高级配置
 
-### Blocking Sensitive Entities
+### 阻断敏感实体
 
-Instead of masking, you can completely block requests containing specific PII types:
+除了脱敏，你还可以直接阻断包含特定 PII 类型的请求：
 
 ```yaml
 guardrails:
@@ -274,7 +274,7 @@ guardrails:
         MEDICAL_LICENSE: "BLOCK"
 ```
 
-Test the blocking behavior:
+测试阻断行为：
 
 ```bash
 curl -X POST http://localhost:4000/chat/completions \
@@ -289,7 +289,7 @@ curl -X POST http://localhost:4000/chat/completions \
   }'
 ```
 
-Expected response:
+预期响应：
 
 ```json
 {
@@ -299,9 +299,9 @@ Expected response:
 }
 ```
 
-### Output Parsing (Unmasking)
+### 输出解析（还原）
 
-Enable output parsing to automatically replace masked tokens in LLM responses with original values:
+启用输出解析后，LLM 响应中被脱敏的占位符会自动替换回原始值：
 
 ```yaml
 guardrails:
@@ -315,16 +315,16 @@ guardrails:
         PHONE_NUMBER: "MASK"
 ```
 
-**How it works:**
+**工作方式：**
 
-1. **User Input**: "Hello, my name is Jane Doe. My number is 555-1234"
-2. **LLM Receives**: "Hello, my name is `<PERSON>`. My number is `<PHONE_NUMBER>`"
-3. **LLM Response**: "Nice to meet you, `<PERSON>`!"
-4. **User Receives**: "Nice to meet you, Jane Doe!" ✨
+1. **用户输入**："Hello, my name is Jane Doe. My number is 555-1234"
+2. **LLM 收到**："Hello, my name is `<PERSON>`. My number is `<PHONE_NUMBER>`"
+3. **LLM 响应**："Nice to meet you, `<PERSON>`!"
+4. **用户收到**："Nice to meet you, Jane Doe!" ✨
 
-### Multi-language Support
+### 多语言支持
 
-Configure PII detection for different languages:
+为不同语言配置 PII 检测：
 
 ```yaml
 guardrails:
@@ -347,7 +347,7 @@ guardrails:
         PERSON: "MASK"
 ```
 
-You can also override language per request:
+你也可以按请求覆盖语言：
 
 ```bash
 curl -X POST http://localhost:4000/chat/completions \
@@ -363,9 +363,9 @@ curl -X POST http://localhost:4000/chat/completions \
   }'
 ```
 
-### Logging-Only Mode
+### 仅日志模式
 
-Apply PII masking only to logs (not to actual LLM requests):
+只对日志应用 PII 脱敏（不影响真实的 LLM 请求）：
 
 ```yaml
 guardrails:
@@ -378,33 +378,33 @@ guardrails:
         EMAIL_ADDRESS: "MASK"
 ```
 
-This is useful when:
-- You want to allow PII in production requests
-- But need to comply with logging regulations
-- Integrating with Langfuse, Datadog, etc.
+适用于以下场景：
+- 你希望允许生产请求中出现 PII
+- 但又需要满足日志合规要求
+- 正在对接 Langfuse、Datadog 等
 
-## Part 5: Monitoring and Tracing
+## 第 5 部分：监控与追踪
 
-### View Guardrail Execution on LiteLLM UI
+### 在 LiteLLM 界面上查看防护栏执行情况
 
-If you're using the LiteLLM Admin UI, you can see detailed guardrail traces:
+如果你在使用 LiteLLM 管理界面（Admin UI），可以查看详细的防护栏追踪记录：
 
-1. Navigate to the **Logs** page
-2. Click on any request that used the guardrail
-3. View detailed information:
-   - Which entities were detected
-   - Confidence scores for each detection
-   - Guardrail execution duration
-   - Original vs. masked content
+1. 进入 **Logs** 页面
+2. 点击任意一条使用了防护栏的请求
+3. 查看详细信息：
+   - 检测到了哪些实体
+   - 每次检测的置信度分数
+   - 防护栏执行时长
+   - 原始内容与脱敏后的内容对比
 
 <Image 
   img={require('../../img/presidio_4.png')}
   style={{width: '60%', display: 'block', margin: '0'}}
 />
 
-### Integration with Langfuse
+### 与 Langfuse 集成
 
-If you're logging to Langfuse, guardrail information is automatically included:
+如果你在向 Langfuse 记日志，防护栏信息会自动包含在内：
 
 ```yaml
 litellm_settings:
@@ -420,9 +420,9 @@ environment_variables:
   style={{width: '60%', display: 'block', margin: '0'}}
 />
 
-### Programmatic Access to Guardrail Metadata
+### 以编程方式访问防护栏元数据
 
-You can access guardrail metadata in custom callbacks:
+你可以在自定义回调中访问防护栏元数据：
 
 ```python
 import litellm
@@ -437,11 +437,11 @@ def custom_callback(kwargs, result, **callback_kwargs):
 litellm.callbacks = [custom_callback]
 ```
 
-## Part 6: Production Best Practices
+## 第 6 部分：生产环境最佳实践
 
-### 1. Performance Optimization
+### 1. 性能优化
 
-**Use parallel execution for pre-call guardrails:**
+**对 pre_call 防护栏使用并行执行：**
 
 ```yaml
 guardrails:
@@ -451,9 +451,9 @@ guardrails:
       mode: "during_call"  # Runs in parallel with LLM call
 ```
 
-### 2. Configure Entity Types by Use Case
+### 2. 按使用场景配置实体类型
 
-**Healthcare Application:**
+**医疗健康应用：**
 
 ```yaml
 pii_entities_config:
@@ -465,7 +465,7 @@ pii_entities_config:
   DATE_TIME: "MASK"  # May contain appointment dates
 ```
 
-**Financial Application:**
+**金融应用：**
 
 ```yaml
 pii_entities_config:
@@ -477,7 +477,7 @@ pii_entities_config:
   PERSON: "MASK"
 ```
 
-**Customer Support Application:**
+**客服支持应用：**
 
 ```yaml
 pii_entities_config:
@@ -487,9 +487,9 @@ pii_entities_config:
   CREDIT_CARD: "BLOCK"  # Should never be shared
 ```
 
-### 3. High Availability Setup
+### 3. 高可用部署
 
-For production deployments, run multiple Presidio instances:
+生产部署请运行多个 Presidio 实例：
 
 ```yaml
 version: '3.8'
@@ -510,13 +510,13 @@ services:
       replicas: 3
 ```
 
-Use a load balancer (nginx, HAProxy) to distribute requests.
+使用负载均衡器（nginx、HAProxy）分发请求。
 
-### 4. Custom Entity Recognition
+### 4. 自定义实体识别
 
-For domain-specific PII (e.g., internal employee IDs), create custom recognizers:
+对于领域特定的 PII（例如内部员工 ID），可以创建自定义识别器：
 
-Create `custom_recognizers.json`:
+创建 `custom_recognizers.json`：
 
 ```json
 [
@@ -534,7 +534,7 @@ Create `custom_recognizers.json`:
 ]
 ```
 
-Configure in LiteLLM:
+在 LiteLLM 中配置：
 
 ```yaml
 guardrails:
@@ -547,9 +547,9 @@ guardrails:
         EMPLOYEE_ID: "MASK"
 ```
 
-### 5. Testing Strategy
+### 5. 测试策略
 
-Create test cases for your PII masking:
+为你的 PII 脱敏创建测试用例：
 
 ```python
 import pytest
@@ -590,26 +590,26 @@ def test_pii_masking_allows_normal_text():
     assert response.choices[0].message.content is not None
 ```
 
-## Part 7: Troubleshooting
+## 第 7 部分：故障排查
 
-### Issue: Guardrail failure: non-JSON response from Presidio
+### 问题：防护栏失败：Presidio 返回非 JSON 响应
 
-**Symptom:** You receive an error indicating `expected application/json Content-Type but received text/html` or similar.
+**症状：** 你收到类似 `expected application/json Content-Type but received text/html` 的报错。
 
-**Root cause:** Your ingress controller or reverse proxy might be routing the `/analyze` or `/anonymize` POST request to a health endpoint (like `/health` or `/presidio-analyzer/health`) which returns plain text instead of JSON.
+**根因：** 你的 ingress 控制器或反向代理可能把发往 `/analyze` 或 `/anonymize` 的 POST 请求路由到了健康检查端点（如 `/health` 或 `/presidio-analyzer/health`），后者返回纯文本而不是 JSON。
 
-**Fix:** Ensure your `PRESIDIO_ANALYZER_API_BASE` and `PRESIDIO_ANONYMIZER_API_BASE` are correctly pointing directly to the Presidio API endpoints, or that your ingress routes the path correctly without stripping it and inadvertently forwarding to a plain-text health check endpoint.
+**修复方法：** 确保 `PRESIDIO_ANALYZER_API_BASE` 和 `PRESIDIO_ANONYMIZER_API_BASE` 直接指向 Presidio 的 API 端点；或者确保 ingress 正确转发路径、不剥离路径，避免误转到纯文本的健康检查端点。
 
-**Verification:** You can verify your endpoints using `curl`. It should return a JSON array, not `text/html`:
+**验证方法：** 你可以用 `curl` 验证端点，返回的应该是 JSON 数组而不是 `text/html`：
 ```bash
 curl -sv -X POST http://your-analyzer-endpoint/analyze \
   -H "Content-Type: application/json" \
   -d '{"text":"test","language":"en"}'
 ```
 
-### Issue: Presidio Not Detecting PII
+### 问题：Presidio 检测不到 PII
 
-**Check 1: Language Configuration**
+**检查 1：语言配置**
 
 ```bash
 # Verify language is set correctly
@@ -621,9 +621,9 @@ curl -X POST http://localhost:5002/analyze \
   }'
 ```
 
-**Check 2: Entity Types**
+**检查 2：实体类型**
 
-Ensure the entity types you're looking for are in your config:
+确保你要检测的实体类型已写进配置：
 
 ```yaml
 pii_entities_config:
@@ -631,38 +631,38 @@ pii_entities_config:
   # Add all entity types you need
 ```
 
-[View all supported entity types](https://microsoft.github.io/presidio/supported_entities/)
+[查看全部支持的实体类型](https://microsoft.github.io/presidio/supported_entities/)
 
-### Issue: Presidio Containers Not Starting
+### 问题：Presidio 容器无法启动
 
-**Check logs:**
+**查看日志：**
 
 ```bash
 docker-compose logs presidio-analyzer
 docker-compose logs presidio-anonymizer
 ```
 
-**Common issues:**
-- Port conflicts (5001, 5002 already in use)
-- Insufficient memory allocation
-- Docker network issues
+**常见问题：**
+- 端口冲突（5001、5002 已被占用）
+- 内存分配不足
+- Docker 网络问题
 
-### Issue: High Latency
+### 问题：高延迟
 
-**Solution 1: Use `during_call` mode**
+**解决方案 1：使用 `during_call` 模式**
 
 ```yaml
 mode: "during_call"  # Runs in parallel
 ```
 
-**Solution 2: Scale Presidio containers**
+**解决方案 2：扩展 Presidio 容器**
 
 ```yaml
 deploy:
   replicas: 3
 ```
 
-**Solution 3: Enable caching**
+**解决方案 3：开启缓存**
 
 ```yaml
 litellm_settings:
@@ -671,41 +671,41 @@ litellm_settings:
     type: "redis"
 ```
 
-## Conclusion
+## 结语
 
-Congratulations! 🎉 You've successfully set up PII masking with Presidio and LiteLLM. You now have:
+恭喜！🎉 你已经用 Presidio 和 LiteLLM 成功搭建了 PII 脱敏。现在你拥有了：
 
-✅ A production-ready PII masking solution  
-✅ Automatic detection of sensitive information  
-✅ Multiple configuration options (masking vs. blocking)  
-✅ Monitoring and tracing capabilities  
-✅ Multi-language support  
-✅ Best practices for production deployment  
+✅ 一套可用于生产的 PII 脱敏方案  
+✅ 敏感信息自动检测  
+✅ 多种配置选项（脱敏 vs 阻断）  
+✅ 监控与追踪能力  
+✅ 多语言支持  
+✅ 生产部署最佳实践  
 
-## Next Steps
+## 后续步骤
 
-- **[View all supported PII entity types](https://microsoft.github.io/presidio/supported_entities/)**
-- **[Explore other LiteLLM guardrails](../proxy/guardrails/quick_start)**
-- **[Set up multiple guardrails](/docs/proxy/guardrails/quick_start)**
-- **[Configure per-key guardrails](/docs/proxy/guardrails/quick_start#-按-api-密钥控制防护栏)**
-- **[Learn about custom guardrails](../proxy/guardrails/custom_guardrail)**
+- **[查看全部支持的 PII 实体类型](https://microsoft.github.io/presidio/supported_entities/)**
+- **[了解 LiteLLM 的其他防护栏](../proxy/guardrails/quick_start)**
+- **[配置多个防护栏](/docs/proxy/guardrails/quick_start)**
+- **[按 API 密钥配置防护栏](/docs/proxy/guardrails/quick_start#-按-api-密钥控制防护栏)**
+- **[了解自定义防护栏](../proxy/guardrails/custom_guardrail)**
 
-## Additional Resources
+## 其他资源
 
-- [Presidio Documentation](https://microsoft.github.io/presidio/)
-- [LiteLLM Guardrails Reference](../proxy/guardrails/pii_masking_v2)
-- [LiteLLM GitHub Repository](https://github.com/BerriAI/litellm)
-- [Report Issues](https://github.com/BerriAI/litellm/issues)
+- [Presidio 文档](https://microsoft.github.io/presidio/)
+- [LiteLLM 防护栏参考](../proxy/guardrails/pii_masking_v2)
+- [LiteLLM GitHub 仓库](https://github.com/BerriAI/litellm)
+- [提交问题](https://github.com/BerriAI/litellm/issues)
 
 ---
 
-**Need help?** Join our [Discord community](https://discord.com/invite/wuPM9dRgDw) or open an issue on GitHub!
+**需要帮助？**加入我们的 [Discord 社区](https://discord.com/invite/wuPM9dRgDw)，或在 GitHub 上提交 issue！
 
-### Suppressing False Positives
+### 抑制误报
 
-Presidio can sometimes trigger false positive detections. For example, short alphanumeric strings might be incorrectly flagged as `US_DRIVER_LICENSE`.
+Presidio 有时会触发误报。例如，较短的字母数字串可能被错误地标记为 `US_DRIVER_LICENSE`。
 
-You can suppress these false positives using `presidio_score_thresholds` or `presidio_entities_deny_list`.
+你可以使用 `presidio_score_thresholds` 或 `presidio_entities_deny_list` 来抑制这些误报。
 
 ```yaml
 guardrails:
