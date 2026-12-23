@@ -301,7 +301,8 @@
       "keep": [
         "README.md",
         "GLOSSARY.md"
-      ]
+      ],
+      "note": "intact 53 页为 sdk/ 各语言客户端参考——超出 issue #29 已核准规模，批次①决议先记录不动笔，留待后续单子定夺路由口径"
     },
     {
       "slug": "opensre",
@@ -317,7 +318,8 @@
         "ARCHITECTURE.md",
         "DEVELOPMENT.md",
         "NAMING.md"
-      ]
+      ],
+      "note": "intact 47 页（daily-updates 日报等）——超出 issue #29 已核准规模，批次①决议先记录不动笔，留待后续单子定夺路由口径"
     },
     {
       "slug": "openui",
