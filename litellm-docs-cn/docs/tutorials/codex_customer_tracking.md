@@ -48,7 +48,7 @@ env_http_headers = { "x-litellm-end-user-id" = "LITELLM_END_USER_ID" }
 
 ## 方式 4：自定义请求头名称
 
-如果你的开发者已经携带了身份请求头，只需在代理 `config.yaml` 的 `general_settings` 下用 `user_header_name` 指定它，LiteLLM 也会把该请求头读作客户 ID。[客户 ID 优先级表](../proxy/customers.md#1-携带客户-id-发起-llm-api-调用)提到 `user_header_mappings` 是声明这类请求头的更新方式。
+如果你的开发者已经携带了身份请求头，只需在代理 `config.yaml` 的 `general_settings` 下用 `user_header_name` 指定它，LiteLLM 也会把该请求头读作客户 ID。[客户 ID 优先级表](https://docs.litellm.ai/docs/proxy/customers#1-携带客户-id-发起-llm-api-调用)提到 `user_header_mappings` 是声明这类请求头的更新方式。
 
 ```yaml
 general_settings:
@@ -83,7 +83,7 @@ codex
 
 ### 3. 查询每位客户的花费
 
-同样的记录也可以通过 API 获取。[`/customer/info?end_user_id=alice`](../proxy/customers.md#2-查询客户花费) 返回该客户的累计花费；企业版的 [`/global/spend/report`](../proxy/cost_tracking.md#企业版生成花费报告) 端点配合 `group_by=customer` 可以按客户和日期拆分花费。
+同样的记录也可以通过 API 获取。[`/customer/info?end_user_id=alice`](https://docs.litellm.ai/docs/proxy/customers#2-查询客户花费) 返回该客户的累计花费；企业版的 [`/global/spend/report`](../proxy/cost_tracking.md#企业版生成花费报告) 端点配合 `group_by=customer` 可以按客户和日期拆分花费。
 
 ## 支持的请求头
 

@@ -6,7 +6,7 @@ keywords: [gateway permissions, gateway rbac]
 
 基于角色的访问控制（RBAC）建立在组织、团队和内部用户角色之上。
 
-角色作用于[身份与租户](./multi_tenant_architecture.md#identities)中介绍的组织、团队、内部用户和密钥，该页也说明了各种场景下应使用哪种密钥。
+角色作用于[身份与租户](./multi_tenant_architecture.md#%E6%A6%82%E8%A7%88)中介绍的组织、团队、内部用户和密钥，该页也说明了各种场景下应使用哪种密钥。
 
 ### 视频演示
 

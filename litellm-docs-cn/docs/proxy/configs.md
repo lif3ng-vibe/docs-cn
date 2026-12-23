@@ -791,7 +791,7 @@ NO_OPENAPI="True"
 
 <EnterpriseFeature feature="自定义 API 文档页面">
 
-在代理上设置 [`LITELLM_LICENSE`](#litellm-license-key-enterprise)。没有有效许可证时，代理会忽略 `DOCS_TITLE`、`DOCS_DESCRIPTION` 和 `DOCS_FILTERED`，照常提供默认页面。
+在代理上设置 [`LITELLM_LICENSE`](https://docs.litellm.ai/docs/proxy/configs#litellm-license-key-enterprise)。没有有效许可证时，代理会忽略 `DOCS_TITLE`、`DOCS_DESCRIPTION` 和 `DOCS_FILTERED`，照常提供默认页面。
 
 </EnterpriseFeature>
 

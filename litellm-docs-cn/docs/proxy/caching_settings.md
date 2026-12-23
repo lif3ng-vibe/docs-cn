@@ -98,4 +98,4 @@ cache_params:
   semantic_cache_embedding_timeout: 5.0 # Seconds the prompt embedding may take before the lookup gives up
 ```
 
-`excluded_call_types` 已通过 [PR #52902](https://github.com/BerriAI/litellm/pull/52902) 合入 LiteLLM `main` 分支，尚未包含在任何正式发布版本中。它如何与 `supported_call_types` 组合，参见[把调用类型排除在缓存之外](./caching_controls.md#exclude-call-types-from-caching)。
+`excluded_call_types` 已通过 [PR #52902](https://github.com/BerriAI/litellm/pull/52902) 合入 LiteLLM `main` 分支，尚未包含在任何正式发布版本中。它如何与 `supported_call_types` 组合，参见[把调用类型排除在缓存之外](./caching_controls.md#%E6%8A%8A%E8%B0%83%E7%94%A8%E7%B1%BB%E5%9E%8B%E6%8E%92%E9%99%A4%E5%9C%A8%E7%BC%93%E5%AD%98%E4%B9%8B%E5%A4%96)。

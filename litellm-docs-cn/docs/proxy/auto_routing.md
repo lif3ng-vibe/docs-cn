@@ -208,7 +208,7 @@ classifier_llm_config:
 
 本参考文档保留已发布版本支持的字段名。包含 [backend #43626](https://github.com/BerriAI/litellm/pull/43626) 的构建还接受 `classifier_type: oss_classifier` 加 `opensource_classifier_config.provider: jev`，下述设置放在 `opensource_classifier_config` 内。原有字段名仍然可用。迁移方法以及 Jev、Nimble、Laya 提供商的配置见 [OSS 分类器指南](/docs/auto_router/decision_classifiers)。
 
-设置 `classifier_type: jev` 与 `jev_classifier_config` 即可使用 TypeSafe System One。它会向 TypeSafe 的 `POST /v1/systemone` 发送一道 `questions.tier` Choice 问题，分类输入放在 `state` 中，层级描述放在 `criteria` 中，返回的选择即用于挑选既有的层级池。要通过代理调用 Jev，请使用[统一决策端点](/docs/decisions#migrate-from-typesafe-pass-through)。分类器不依赖已移除的 `/typesafe` 透传路由。配置与仪表板操作见[相关说明](/docs/auto_router/setup#jev-分类器typesafe-ai)。
+设置 `classifier_type: jev` 与 `jev_classifier_config` 即可使用 TypeSafe System One。它会向 TypeSafe 的 `POST /v1/systemone` 发送一道 `questions.tier` Choice 问题，分类输入放在 `state` 中，层级描述放在 `criteria` 中，返回的选择即用于挑选既有的层级池。要通过代理调用 Jev，请使用[统一决策端点](https://docs.litellm.ai/docs/decisions#migrate-from-typesafe-pass-through)。分类器不依赖已移除的 `/typesafe` 透传路由。配置与仪表板操作见[相关说明](/docs/auto_router/setup#jev-分类器typesafe-ai)。
 
 ```yaml
 classifier_type: jev
@@ -747,11 +747,11 @@ Anthropic 系的梯级同样用 `thinking`，它就是普通的 `litellm_params`
       thinking: {type: enabled, budget_tokens: 8192}
 ```
 
-力度级别是逐模型的能力，请确认模型支持你要的梯级。在 `/v1/chat/completions` 上，对 GPT 模型的 `xhigh` 梯级请求，只有当该模型在[模型成本表](https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json)中的条目设置了 `supports_xhigh_reasoning_effort: true` 时，LiteLLM 才会放行，否则返回 400，报错 `xhigh is not supported for <model>`；没有条目的部署名同样会吃到这个 400。`/v1/responses` 只有在该条目把标志显式设为 `false` 时才返回这个 400。部署在自己的 [`reasoning_effort_levels`](../reasoning_content#reasoning-effort-levels) 中列出了 `xhigh` 时，无论条目怎么说都会发送 `xhigh`；列表里没有 `xhigh` 的部署则改发它声明的某个级别。路由器别名上的 `drop_params: true` 会丢弃被拒绝的 `xhigh`，调用于是以模型默认力度运行，这可能低于 `low` 梯级。被改派到另一级别和两级别都被丢弃的请求都会返回 200，但并没有以 `xhigh` 运行。还有两点要记住。成本追踪按各梯级的底层模型计价，这样搭出来的阶梯在花费里表现为一个模型的多个力度级别，而不是多个独立模型。`session_affinity` 固定的是梯级的 `model_name`；TTL 在缓存命中时刷新，升级请求可以把固定关系上移一层，而不是卡在一个硬性的固定时长锁上。
+力度级别是逐模型的能力，请确认模型支持你要的梯级。在 `/v1/chat/completions` 上，对 GPT 模型的 `xhigh` 梯级请求，只有当该模型在[模型成本表](https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json)中的条目设置了 `supports_xhigh_reasoning_effort: true` 时，LiteLLM 才会放行，否则返回 400，报错 `xhigh is not supported for <model>`；没有条目的部署名同样会吃到这个 400。`/v1/responses` 只有在该条目把标志显式设为 `false` 时才返回这个 400。部署在自己的 [`reasoning_effort_levels`](../reasoning_content#openai-responses-api-%E7%9A%84%E8%87%AA%E5%8A%A8%E6%91%98%E8%A6%81%E6%8E%A7%E5%88%B6) 中列出了 `xhigh` 时，无论条目怎么说都会发送 `xhigh`；列表里没有 `xhigh` 的部署则改发它声明的某个级别。路由器别名上的 `drop_params: true` 会丢弃被拒绝的 `xhigh`，调用于是以模型默认力度运行，这可能低于 `low` 梯级。被改派到另一级别和两级别都被丢弃的请求都会返回 200，但并没有以 `xhigh` 运行。还有两点要记住。成本追踪按各梯级的底层模型计价，这样搭出来的阶梯在花费里表现为一个模型的多个力度级别，而不是多个独立模型。`session_affinity` 固定的是梯级的 `model_name`；TTL 在缓存命中时刷新，升级请求可以把固定关系上移一层，而不是卡在一个硬性的固定时长锁上。
 
 ## Python SDK
 
-安装方式、凭证配置和完整可运行示例，请参见[Autorouter SDK 指南](/docs/autorouter_sdk)。
+安装方式、凭证配置和完整可运行示例，请参见[Autorouter SDK 指南](https://docs.litellm.ai/docs/autorouter_sdk)。
 
 ```python
 from litellm import Router

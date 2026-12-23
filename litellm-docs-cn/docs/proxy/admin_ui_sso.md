@@ -153,7 +153,7 @@ general_settings:
     hosted_keys: ["MICROSOFT_CLIENT_SECRET"]
 ```
 
-自定义端点见 [Microsoft 端点覆盖](#microsoft-endpoint-overrides)。
+自定义端点见 [Microsoft 端点覆盖](https://docs.litellm.ai/docs/proxy/admin_ui_sso#microsoft-endpoint-overrides)。
 
 - 在 [Azure portal](https://portal.azure.com/) 上为你的应用注册设置重定向 URI
     - 将重定向 URL 设置为 `<your proxy base url>/sso/callback`
@@ -163,7 +163,7 @@ general_settings:
 
 要从 Entra ID 分配 LiteLLM 角色，参见[通过 Microsoft Entra ID 分配角色](https://docs.litellm.ai/docs/proxy/access_management/sso_permissions)。
 
-非标准用户字段见 [Microsoft 身份属性](#microsoft-identity-attributes)。
+非标准用户字段见 [Microsoft 身份属性](https://docs.litellm.ai/docs/proxy/admin_ui_sso#microsoft-identity-attributes)。
 
 </TabItem>
 
@@ -181,7 +181,7 @@ GENERIC_TOKEN_ENDPOINT="http://localhost:9090/token"
 GENERIC_USERINFO_ENDPOINT="http://localhost:9090/me"
 ```
 
-使用[通用提供商选项](#generic-provider-options)设置稳定的用户标识符以及任何额外的响应字段。
+使用[通用提供商选项](https://docs.litellm.ai/docs/proxy/admin_ui_sso#generic-provider-options)设置稳定的用户标识符以及任何额外的响应字段。
 
 - 如果你的提供商有要求，设置重定向 URI
     - 将重定向 URL 设置为 `<your proxy base url>/sso/callback`
@@ -271,7 +271,7 @@ Issuer、subject 和 audience 的匹配是精确且区分大小写的，而 Entr
 
 ### Microsoft 身份属性
 
-先用 [SSO 调试流程](#debugging-sso-jwt-fields)检查提供商的响应，然后覆盖任何非标准的用户字段并重启代理。
+先用 [SSO 调试流程](https://docs.litellm.ai/docs/proxy/admin_ui_sso#debugging-sso-jwt-fields)检查提供商的响应，然后覆盖任何非标准的用户字段并重启代理。
 
 | 环境变量 | 说明 | 默认值 |
 |---------------------|-------------|---------------|
@@ -314,7 +314,7 @@ LiteLLM 会把该属性的值当作用户身份存储，并在之后每次登录
 GENERIC_USER_EXTRA_ATTRIBUTES="department,employee_id,manager,groups"
 ```
 
-在你的[自定义 SSO 回调](./custom_sso.md#read-additional-provider-fields)中通过 `userIDPInfo.extra_fields` 读取这些值。
+在你的[自定义 SSO 回调](./custom_sso.md#%E8%AF%BB%E5%8F%96%E6%9B%B4%E5%A4%9A%E6%8F%90%E4%BE%9B%E5%95%86%E5%AD%97%E6%AE%B5)中通过 `userIDPInfo.extra_fields` 读取这些值。
 
 **嵌套字段路径**：
 
@@ -352,7 +352,7 @@ GENERIC_USER_EXTRA_ATTRIBUTES="org_info.department,org_info.cost_center,metadata
 
 <a id="use-username-password-when-sso-is-on"></a>
 
-SSO 开启时，访问 `/fallback/login` 即可用用户名和密码登录。对于数据库中设有密码的用户，即使 `disable_env_credential_login` 已开启，这条路也走得通。参见[为 SSO 故障保留一个应急管理员账号](./ui.md#keep-a-break-glass-admin-account-for-sso-outages)。
+SSO 开启时，访问 `/fallback/login` 即可用用户名和密码登录。对于数据库中设有密码的用户，即使 `disable_env_credential_login` 已开启，这条路也走得通。参见[为 SSO 故障保留一个应急管理员账号](./ui.md#%E9%99%90%E5%88%B6%E7%99%BB%E5%BD%95%E5%A4%B1%E8%B4%A5%E5%B0%9D%E8%AF%95)。
 
 <Image img={require('../../img/fallback_login.png')} />
 

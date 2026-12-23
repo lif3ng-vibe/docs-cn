@@ -21,7 +21,7 @@ Headroom 以 sidecar 服务的形式与 LiteLLM 并肩运行。客户端流量�
 
 <SinceVersion v="1.92.0" />
 
-你需要一个可达的 Headroom 代理。参见下文[部署 Headroom](#deploy-headroom)，其中提供了一个单文件 Dockerfile。
+你需要一个可达的 Headroom 代理。参见下文[部署 Headroom](https://docs.litellm.ai/docs/proxy/headroom#deploy-headroom)，其中提供了一个单文件 Dockerfile。
 
 若想在稳定版发布前进行测试，请使用 [v1.92.0-dev.1](https://github.com/BerriAI/litellm/releases/tag/v1.92.0-dev.1) 开发版。
 
@@ -95,7 +95,7 @@ curl -i http://0.0.0.0:4000/v1/messages \
 </TabItem>
 </Tabs>
 
-这些消息会以 JSON 请求体 `{"messages": [...], "model": "<model>"}` 发送到 `{api_base}/v1/compress` 的 headroom 服务。返回的 `messages` 列表会在 LLM 调用前替换请求负载。设置 [`gateway_turn: true`](#keep-the-prompt-cache-warm-gateway-turn) 后，防护栏改为把消息、系统提示词、工具与 tool choice 一次性发送，并应用 Headroom 返回的内容。
+这些消息会以 JSON 请求体 `{"messages": [...], "model": "<model>"}` 发送到 `{api_base}/v1/compress` 的 headroom 服务。返回的 `messages` 列表会在 LLM 调用前替换请求负载。设置 [`gateway_turn: true`](https://docs.litellm.ai/docs/proxy/headroom#keep-the-prompt-cache-warm-gateway-turn) 后，防护栏改为把消息、系统提示词、工具与 tool choice 一次性发送，并应用 Headroom 返回的内容。
 
 ## 按密钥启用压缩
 
@@ -185,7 +185,7 @@ guardrails:
       ccr_retrieval: false
 ```
 
-gateway turn 需要 headroom-ai 0.44.0 或更高版本。早于本节顶部所述版本的 LiteLLM 会接受 `gateway_turn: true` 而不报错，并忽略它。`ccr_retrieval: false` 可以避免回退到逐消息压缩的请求得到模型无法解析的标记，原因见[部署 Headroom](#deploy-headroom) 的说明。当 Headroom 拒绝 gateway turn 时（旧版 Headroom 即如此），LiteLLM 会记录一条警告，指出 Headroom 返回的 HTTP 状态，并在接下来的 5 分钟内使用逐消息压缩，之后再重试 gateway turn。
+gateway turn 需要 headroom-ai 0.44.0 或更高版本。早于本节顶部所述版本的 LiteLLM 会接受 `gateway_turn: true` 而不报错，并忽略它。`ccr_retrieval: false` 可以避免回退到逐消息压缩的请求得到模型无法解析的标记，原因见[部署 Headroom](https://docs.litellm.ai/docs/proxy/headroom#deploy-headroom) 的说明。当 Headroom 拒绝 gateway turn 时（旧版 Headroom 即如此），LiteLLM 会记录一条警告，指出 Headroom 返回的 HTTP 状态，并在接下来的 5 分钟内使用逐消息压缩，之后再重试 gateway turn。
 
 发送一个带工具和会话请求头的请求：
 
@@ -241,7 +241,7 @@ gateway turn 保持前缀稳定。OpenAI 会自行缓存长提示词，而 Claud
 
 ## 自动路由器背后的压缩
 
-由[自动路由器](./auto_routing.md)服务的请求会发起两次调用：一次用于分类请求，一次调用它路由到的模型。默认情况下，两次调用看到相同的压缩文本。从 v1.101.0 起，路由器可以通过 `auto_router_routing_compression` 与 `auto_router_model_compression` 为每一跳指定压缩防护栏，或对任一跳设为 `none`。设置任一字段后，路由器将接管其自身请求的压缩，并抑制上述防护栏对它们的作用——无论这些防护栏挂载在密钥、团队还是请求体上。参见[压缩](./auto_routing.md#compression)。
+由[自动路由器](./auto_routing.md)服务的请求会发起两次调用：一次用于分类请求，一次调用它路由到的模型。默认情况下，两次调用看到相同的压缩文本。从 v1.101.0 起，路由器可以通过 `auto_router_routing_compression` 与 `auto_router_model_compression` 为每一跳指定压缩防护栏，或对任一跳设为 `none`。设置任一字段后，路由器将接管其自身请求的压缩，并抑制上述防护栏对它们的作用——无论这些防护栏挂载在密钥、团队还是请求体上。参见[压缩](./auto_routing.md#%E4%B8%8A%E4%B8%8B%E6%96%87%E7%AA%97%E5%8F%A3)。
 
 ## Claude Code 使用场景
 
@@ -249,7 +249,7 @@ gateway turn 保持前缀稳定。OpenAI 会自行缓存长提示词，而 Claud
 
 整个流程分三步。
 
-**管理员：在 `config.yaml` 中注册 Headroom**。按照快速上手所示定义 `headroom-compression`，并设置 `gateway_turn: true` <SinceVersion v="1.116.0" />，使提示词缓存在整个会话内保持热态；旧版 LiteLLM 会忽略该字段（参见[保持提示词缓存热态](#keep-the-prompt-cache-warm-gateway-turn)）。`default_on` 保持不设，这样只有主动启用的密钥才获得压缩。
+**管理员：在 `config.yaml` 中注册 Headroom**。按照快速上手所示定义 `headroom-compression`，并设置 `gateway_turn: true` <SinceVersion v="1.116.0" />，使提示词缓存在整个会话内保持热态；旧版 LiteLLM 会忽略该字段（参见[保持提示词缓存热态](https://docs.litellm.ai/docs/proxy/headroom#keep-the-prompt-cache-warm-gateway-turn)）。`default_on` 保持不设，这样只有主动启用的密钥才获得压缩。
 
 ```yaml showLineNumbers title="config.yaml"
 guardrails:
@@ -286,7 +286,7 @@ export ANTHROPIC_AUTH_TOKEN="sk-the-key-the-admin-issued"
 claude --model {{anthropic}}
 ```
 
-从这里开始，防护栏会在 Claude Code 的 `/v1/messages` 请求发往 Anthropic 之前运行。没有工具也没有较早轮次的请求（例如 Claude Code 的简短后台调用）会跳过 Headroom。开发者保留他们惯用的 Claude Code 配置，不过[保持提示词缓存热态](#keep-the-prompt-cache-warm-gateway-turn)一节列出的行为（例如 Headroom 变慢造成的延迟）同样适用于他们。要验证压缩是否运行，管理员可以查看对应花费日志行上的 `guardrail_information`。跳过 Headroom 的请求在其中没有 Headroom 条目。超时后不压缩继续的请求，在 LiteLLM 停止等待时显示 `guardrail_failed_to_respond`，或在 Headroom 报告自身压缩超时时显示 `success` 但没有 Token 计数。`x-litellm-applied-guardrails: headroom-compression` 响应头无法区分这些情况，因为 LiteLLM 对跳过的请求也会设置它。
+从这里开始，防护栏会在 Claude Code 的 `/v1/messages` 请求发往 Anthropic 之前运行。没有工具也没有较早轮次的请求（例如 Claude Code 的简短后台调用）会跳过 Headroom。开发者保留他们惯用的 Claude Code 配置，不过[保持提示词缓存热态](https://docs.litellm.ai/docs/proxy/headroom#keep-the-prompt-cache-warm-gateway-turn)一节列出的行为（例如 Headroom 变慢造成的延迟）同样适用于他们。要验证压缩是否运行，管理员可以查看对应花费日志行上的 `guardrail_information`。跳过 Headroom 的请求在其中没有 Headroom 条目。超时后不压缩继续的请求，在 LiteLLM 停止等待时显示 `guardrail_failed_to_respond`，或在 Headroom 报告自身压缩超时时显示 `success` 但没有 Token 计数。`x-litellm-applied-guardrails: headroom-compression` 响应头无法区分这些情况，因为 LiteLLM 对跳过的请求也会设置它。
 
 要确认运行的是 gateway turn 而非逐消息压缩，请在 `general_settings` 下设置 `store_prompts_in_spend_logs: true`，因为没有它，花费日志只会保留 Headroom 返回结果中的 Token 计数。该设置会把每个请求的提示词和响应都存进花费日志，因此检查完毕后请重新关闭。设置了 `spend_logs_prompt_storage: latest_turn`，或在选择了退出提示词存储的密钥或团队上，花费日志仍只保留 Token 计数。设置之后，当 gateway turn 修剪了工具定义时，`guardrail_information` 中的 `transforms_applied` 会列出 `tool_schema_compaction`，这是逐消息压缩从不做的。从会话第二轮起出现较高的缓存读取 Token 说明缓存保持了热态，但逐消息压缩也可能出现这种情况，因此它们无法告诉你运行的是哪一种。
 
@@ -358,7 +358,7 @@ Headroom 的 `/v1/retrieve`（`ccr_retrieval` 用它取回原始内容）只对�
 | `unreachable_fallback` | str | `fail_closed`（默认）在 Headroom 不可达或出错时拒绝请求；`fail_open` 记录一条严重错误并转发未压缩的请求。 |
 | `timeout` | float | <SinceVersion v="1.101.0" /> 等待一次 Headroom 调用的秒数。默认 `60`。 |
 | `ccr_retrieval` | bool | <SinceVersion v="1.102.0" /> 仅逐消息压缩。添加 `headroom_retrieve` 工具，让模型可以取回被 Headroom 压缩的原始内容，由环回上的 `/v1/retrieve` 提供。默认 `true`。除非 LiteLLM 通过环回访问 Headroom，否则请设为 `false`。对 gateway turn 无效。 |
-| `gateway_turn` | bool | <SinceVersion v="1.116.0" /> 把请求的消息、系统提示词、工具与 tool choice 一次性发送给 Headroom 并应用其返回结果，使提示词缓存在一个会话内保持热态。需要 headroom-ai 0.44.0 或更高版本。默认 `false`。参见[保持提示词缓存热态](#keep-the-prompt-cache-warm-gateway-turn)。 |
+| `gateway_turn` | bool | <SinceVersion v="1.116.0" /> 把请求的消息、系统提示词、工具与 tool choice 一次性发送给 Headroom 并应用其返回结果，使提示词缓存在一个会话内保持热态。需要 headroom-ai 0.44.0 或更高版本。默认 `false`。参见[保持提示词缓存热态](https://docs.litellm.ai/docs/proxy/headroom#keep-the-prompt-cache-warm-gateway-turn)。 |
 | `compression_mode` | str | <SinceVersion v="1.116.0" /> 仅 gateway turn。`lossless`（默认）修剪工具定义，并把部分工具输出改写为信息几乎相同但更短的形式。`lossy_inline` 还会就地缩短大型工具输出，且无法取回原文。 |
 
 ## 环境变量

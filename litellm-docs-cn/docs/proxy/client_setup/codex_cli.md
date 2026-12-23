@@ -107,7 +107,7 @@ wire_api = "responses"
 
 启动时，Codex 会带上你的虚拟密钥调用 `GET /v1/models?client_version=<its version>`，网关则以 Codex 自己的目录格式应答。此后 `/model` 选择器按 `model_list` 顺序列出网关的对话模型：设置了 `model_info.display_name` 的以该名称显示，否则用 `model_name`。`openai/*` 这类通配条目以及非对话模型（例如嵌入模型）会被排除。Codex 已经认识的模型（通过 `model_name`，或通过 `litellm_params.model` 中的上游模型识别）在你的名称下沿用 Codex 自带的元数据（推理等级、提示词、工具支持，以及上下文窗口——除非你[在它的部署上设置上限](#context-window)），所以由 `openai/gpt-6.1-sol` 支撑的 `my-coding-model` 会获得与 Codex 自带 `gpt-6.1-sol` 相同的推理等级和提示词。<SinceVersion v="1.110.0" /> 网关会与发起请求的那个 Codex 版本的目录做匹配（每个版本只从 GitHub 上该版本的 tag 拉取一次），因此新版 Codex 自带的模型无需升级网关即被视为已知。<SinceVersion v="1.115.0" /> 对列表中每个所有部署都把请求发往 `api.openai.com` 的模型（包括经 `model_group_alias` 或 `openai/*` 路由到达的部署），网关还会每小时用该模型自己的密钥（部署未设密钥时用 `OPENAI_API_KEY`）调用 OpenAI 的 Codex 目录端点，OpenAI 的条目会替换版本自带目录中该模型的条目。任何部署使用其他 `api_base`、经 LiteLLM 代理转发，或使用 FedRAMP 密钥或 `oidc/` 密钥引用的模型，都不会把密钥发到该目录端点，并保留版本自带的条目。设置 `LITELLM_DISABLE_CODEX_OPENAI_CATALOG=true` 可以完全不询问 OpenAI。拉取失败会在一小时后重试。列表响应最多等待这些拉取 3 秒，然后返回已到达的部分（其余在 Codex 下次刷新时补齐）。在 GitHub 对某个版本作出应答之前，以及始终在 `LITELLM_OFFLINE_MODE=true` 时，网关会用自己保存的 Codex 内置目录副本应答。其他任何模型都会得到与 `codex -m <unknown name>` 相同的回退元数据：能用，但没有推理力度（reasoning effort）选项。它的上下文窗口取该名称下所有部署（包括其他团队的部署）中最大的 `max_input_tokens`，都没有设置时则取成本映射（cost map）的上限。
 
-**服务层级的前提条件：**请让网关管理员配置该模型的 [Fast 与 Ultrafast 设置](../../providers/openai/ultrafast.md#set-up-with-configyaml)。在 Codex 中选中该网关模型，如有可用层级则使用 `/fast` 或 `/ultrafast`。
+**服务层级的前提条件：**请让网关管理员配置该模型的 [Fast 与 Ultrafast 设置](../../providers/openai/ultrafast.md#%E7%94%A8-configyaml-%E8%AE%BE%E7%BD%AE)。在 Codex 中选中该网关模型，如有可用层级则使用 `/fast` 或 `/ultrafast`。
 
 Codex 会把目录缓存 5 分钟，存放在其主目录下的 `models_cache.json`。缓存过期后的下一次启动会反映网关侧的模型、服务层级与上下文窗口变更。
 
@@ -146,7 +146,7 @@ model_list:
 
 如果部署保存的 `model_info` 带有成本映射的 `key`，那么与当前成本映射取值相等的上限会被视为未设置，因为网关无法区分它和成本映射的副本。v1.102 之前保存的行都带 `key`；通过 `/model/new` 添加、请求体照抄某次 `/model/info` 响应的部署也会带 `key`。这样的 `gpt-6.1-sol` 部署即使设了 `max_input_tokens: 922000`，窗口也仍是 272k。要让这个上限生效，需要删除该部署并在 `model_info` 中不带 `key` 重新添加。从更旧的成本映射或其他部署复制来的上限仍然有效，所以升级前应检查数据库中 `LiteLLM_ProxyModelTable` 的 `model_info` 列，看有没有并非有意设置的 `max_input_tokens`。`/model/info` 看不出这一点，因为它会为每个未设置的部署补一个值。
 
-更大的窗口可能更贵。请求中的提示词一旦超过 272K tokens，`gpt-6.1-sol` 会按成本映射中更高的 `_above_272k_tokens` 费率对该请求的每个 token 计费（输入、缓存输入与输出），所以会话超过 272K 之后的每一轮都会更贵。只要网关运行 v1.110.0 {/* keep-version-note */} 或更高版本，在 Codex 已知模型上设置了 `max_input_tokens` 的配置就会改变 Codex 的窗口。更大的窗口只适用于通过 `model_catalog_url` 读取目录的 Codex。用户在 `config.toml` 里自己设置的 `model_context_window` 会覆盖目录值，但不超过条目的 `max_context_window`，所以 `model_context_window = 600000` 会让 `/status` 显示 `570K`，无论网关设置了什么上限（包括更小的上限）。[`lite codex`](../management_cli.md#run-coding-agents-through-the-proxy) 写入的是自己的目录，绝不会以这种方式抬高 Codex 的窗口，因此 `gpt-6.1-sol` 的 `/status` 仍是 `258K`。
+更大的窗口可能更贵。请求中的提示词一旦超过 272K tokens，`gpt-6.1-sol` 会按成本映射中更高的 `_above_272k_tokens` 费率对该请求的每个 token 计费（输入、缓存输入与输出），所以会话超过 272K 之后的每一轮都会更贵。只要网关运行 v1.110.0 {/* keep-version-note */} 或更高版本，在 Codex 已知模型上设置了 `max_input_tokens` 的配置就会改变 Codex 的窗口。更大的窗口只适用于通过 `model_catalog_url` 读取目录的 Codex。用户在 `config.toml` 里自己设置的 `model_context_window` 会覆盖目录值，但不超过条目的 `max_context_window`，所以 `model_context_window = 600000` 会让 `/status` 显示 `570K`，无论网关设置了什么上限（包括更小的上限）。[`lite codex`](../management_cli.md#%E9%80%9A%E8%BF%87%E4%BB%A3%E7%90%86%E8%BF%90%E8%A1%8C%E7%BC%96%E7%A8%8B%E6%99%BA%E8%83%BD%E4%BD%93) 写入的是自己的目录，绝不会以这种方式抬高 Codex 的窗口，因此 `gpt-6.1-sol` 的 `/status` 仍是 `258K`。
 
 想看网关给每个模型发了什么，带上密钥读取目录即可：
 
@@ -160,7 +160,7 @@ curl -s -H "Authorization: Bearer $LITELLM_API_KEY" \
 
 <SinceVersion v="1.112.0" />
 
-[`lite codex`](../management_cli.md#run-coding-agents-through-the-proxy) 不使用 `model_catalog_url`。每次启动时，它都会把网关的对话模型写入 `$CODEX_HOME/litellm-models.json`（默认 `~/.codex/litellm-models.json`），并通过 `-c model_catalog_json=...` 让 Codex 指向该文件（这会替换 Codex 平时获取的目录）。已安装的 Codex 认识的模型会保留该 Codex 条目。部署上设置了 `model_info.display_name` 或 `model_info.service_tiers` 的模型，会从网关为你的密钥提供的目录中取得该名称与这些层级；密钥或团队别名同样如此：
+[`lite codex`](../management_cli.md#%E9%80%9A%E8%BF%87%E4%BB%A3%E7%90%86%E8%BF%90%E8%A1%8C%E7%BC%96%E7%A8%8B%E6%99%BA%E8%83%BD%E4%BD%93) 不使用 `model_catalog_url`。每次启动时，它都会把网关的对话模型写入 `$CODEX_HOME/litellm-models.json`（默认 `~/.codex/litellm-models.json`），并通过 `-c model_catalog_json=...` 让 Codex 指向该文件（这会替换 Codex 平时获取的目录）。已安装的 Codex 认识的模型会保留该 Codex 条目。部署上设置了 `model_info.display_name` 或 `model_info.service_tiers` 的模型，会从网关为你的密钥提供的目录中取得该名称与这些层级；密钥或团队别名同样如此：
 
 ```yaml title="config.yaml" keep-model-ids
 model_list:
@@ -211,7 +211,7 @@ url = "http://localhost:4000/my_mcp_server/mcp"
 bearer_token_env_var = "LITELLM_API_KEY"
 ```
 
-`my_mcp_server` 必须与网关配置中 `mcp_servers:` 下的某个键一致，且该密钥要有访问这个服务器的权限（参见[概览](./overview.md#the-values-you-will-reuse-everywhere)）。Codex 以 `Authorization: Bearer <key>` 的形式发送密钥，网关接受这种形式。启动 `codex` 并运行 `/mcp`：服务器会显示为 `connected` 并附上工具数量，`/mcp verbose` 会列出以服务器名为前缀的工具（如 `my_mcp_server-read_wiki_structure`）以及 `Auth: Bearer token`。
+`my_mcp_server` 必须与网关配置中 `mcp_servers:` 下的某个键一致，且该密钥要有访问这个服务器的权限（参见[概览](./overview.md#%E5%A4%84%E5%A4%84%E5%A4%8D%E7%94%A8%E7%9A%84%E5%87%A0%E4%B8%AA%E5%80%BC)）。Codex 以 `Authorization: Bearer <key>` 的形式发送密钥，网关接受这种形式。启动 `codex` 并运行 `/mcp`：服务器会显示为 `connected` 并附上工具数量，`/mcp verbose` 会列出以服务器名为前缀的工具（如 `my_mcp_server-read_wiki_structure`）以及 `Auth: Bearer token`。
 
 <Image img={require('../../../img/client_setup/codex_cli_mcp.png')} />
 

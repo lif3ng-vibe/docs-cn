@@ -23,9 +23,9 @@ Pod 选择发生在 LiteLLM 选定部署（deployment）之后。在部署的 `l
 
 ### 会话亲和性与重试
 
-LiteLLM 用 rendezvous hashing 来打破平局，并把会话固定到选中的 Pod。如果一个小时之内没有该会话的请求，这个固定关系就会过期。在每个 worker 或副本上配置相同的 [router Redis](./config_settings.md#router_settings---reference)，以便共享固定关系和进行中计数。未配置 Redis 时，每个代理进程维护各自的固定关系和计数。
+LiteLLM 用 rendezvous hashing 来打破平局，并把会话固定到选中的 Pod。如果一个小时之内没有该会话的请求，这个固定关系就会过期。在每个 worker 或副本上配置相同的 [router Redis](./config_settings.md#router_settings-%E5%8F%82%E8%80%83)，以便共享固定关系和进行中计数。未配置 Redis 时，每个代理进程维护各自的固定关系和计数。
 
-如果一次 DNS 刷新后不再列出被固定的 Pod，LiteLLM 会把该会话分配到一个可用的 Pod。新增 Pod 不会移动已有的固定关系。当另一个合资格 Pod 可用时，重试可以使用它而不必移动固定关系。重试通过现有的[重试设置](./reliability.md#fallbacks--retries--timeouts--cooldowns)配置。
+如果一次 DNS 刷新后不再列出被固定的 Pod，LiteLLM 会把该会话分配到一个可用的 Pod。新增 Pod 不会移动已有的固定关系。当另一个合资格 Pod 可用时，重试可以使用它而不必移动固定关系。重试通过现有的[重试设置](./reliability.md#%E5%9B%9E%E9%80%80%E5%88%B0%E6%8C%87%E5%AE%9A%E6%A8%A1%E5%9E%8B-id)配置。
 
 亲和性只在选定的部署内部生效。如果一个模型组包含多个部署，路由策略仍会先在这些部署之间做选择。冷却和速率限制仍然与配置的部署关联，而不是与各个发现的 Pod 关联。
 
@@ -126,4 +126,4 @@ curl http://localhost:4000/v1/chat/completions \
 
 向 C 发送稳定的 `x-litellm-session-id` 请求头，并在 C 上启用 `general_settings.forward_client_headers_to_llm_api: true` 把它转发给 A 或 B。这种模式下不要再单独发 `x-litellm-trace-id`：C 的部署亲和性读取的是 `metadata.session_id`，而该追踪请求头会覆盖它。
 
-在集群与 Pod 固定关系都有效时，会话会回到同一集群的同一 Pod，推理服务器因此能复用自己的前缀缓存。故障转移、固定关系过期或 Pod 被移除都会让会话迁移，需要重新预热缓存。如果 C 有多个副本，请配置[用于部署亲和性的共享 Redis](../routing.md#session-affinity-sticky-sessions)，让它们共享集群固定关系。
+在集群与 Pod 固定关系都有效时，会话会回到同一集群的同一 Pod，推理服务器因此能复用自己的前缀缓存。故障转移、固定关系过期或 Pod 被移除都会让会话迁移，需要重新预热缓存。如果 C 有多个副本，请配置[用于部署亲和性的共享 Redis](../routing.md#%E4%BC%9A%E8%AF%9D%E4%BA%B2%E5%92%8C%E7%B2%98%E6%80%A7%E4%BC%9A%E8%AF%9D)，让它们共享集群固定关系。

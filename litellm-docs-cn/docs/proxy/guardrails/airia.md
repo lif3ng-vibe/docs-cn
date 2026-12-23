@@ -151,7 +151,7 @@ Airia 对每次检查返回以下结果之一。
 | `post_call` | 模型响应，在返回之前 |
 
 
-若只想对部分调用方启用该防护栏，请不设置 `default_on`，改用 LiteLLM 标准的[逐密钥防护栏控制](./quick_start#-control-guardrails-per-api-key)按虚拟密钥（virtual key）启用。
+若只想对部分调用方启用该防护栏，请不设置 `default_on`，改用 LiteLLM 标准的[逐密钥防护栏控制](./quick_start#-%E6%8C%89-api-%E5%AF%86%E9%92%A5%E6%8E%A7%E5%88%B6%E9%98%B2%E6%8A%A4%E6%A0%8F)按虚拟密钥（virtual key）启用。
 
 ## 局限性
 

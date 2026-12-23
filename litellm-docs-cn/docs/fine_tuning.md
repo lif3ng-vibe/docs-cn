@@ -127,7 +127,7 @@ curl http://localhost:4000/v1/fine_tuning/jobs \
     **类型**：`Literal["azure", "openai", "vertex_ai"]`
 
     **必填**：是
-    要微调的模型名称。可从[**支持的提供商**](/docs/fine_tuning#支持的-hyperparameters)中选择一个。
+    要微调的模型名称。可从[**支持的提供商**](https://docs.litellm.ai/docs/fine_tuning#支持的-hyperparameters)中选择一个。
 
 * `training_file`
 

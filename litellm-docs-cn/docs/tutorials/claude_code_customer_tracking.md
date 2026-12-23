@@ -8,7 +8,7 @@ Claude Code 支持通过 `ANTHROPIC_CUSTOM_HEADERS` 使用自定义请求头。L
 
 ## 为什么要设置客户请求头
 
-不设置也能用：Claude Code 自身就会触达客户追踪。它会在 `metadata.user_id` 里发送一个每次会话的 JSON 串，LiteLLM 把它读作客户 ID，因此每个会话都会以一个独立客户出现，并继承你所配置的默认客户预算。设置 `x-litellm-customer-id` 可以覆盖这一行为，因为请求头的检查先于任何请求体字段。如果你宁愿这些流量完全不挂任何客户，参见[限制哪些 ID 会成为客户](../proxy/customers.md#限制哪些-id-会成为客户)。
+不设置也能用：Claude Code 自身就会触达客户追踪。它会在 `metadata.user_id` 里发送一个每次会话的 JSON 串，LiteLLM 把它读作客户 ID，因此每个会话都会以一个独立客户出现，并继承你所配置的默认客户预算。设置 `x-litellm-customer-id` 可以覆盖这一行为，因为请求头的检查先于任何请求体字段。如果你宁愿这些流量完全不挂任何客户，参见[限制哪些 ID 会成为客户](https://docs.litellm.ai/docs/proxy/customers#限制哪些-id-会成为客户)。
 
 ## 追踪选项
 

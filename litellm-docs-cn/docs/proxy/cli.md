@@ -68,7 +68,7 @@ displayed_sidebar: tutorialSidebar
 ### --keepalive_timeout
    - **默认值**：`None`
    - **类型**：`int`
-   - 以秒为单位设置 uvicorn 的 keepalive 超时（对应 uvicorn 的 timeout_keep_alive 参数）。uvicorn 的默认值是 5 秒。当上游有会复用连接的负载均衡器时，应把该值设置为高于负载均衡器的空闲超时，参见 [Keepalive 超时](./server_tuning.md#keepalive-timeout)。
+   - 以秒为单位设置 uvicorn 的 keepalive 超时（对应 uvicorn 的 timeout_keep_alive 参数）。uvicorn 的默认值是 5 秒。当上游有会复用连接的负载均衡器时，应把该值设置为高于负载均衡器的空闲超时，参见 [Keepalive 超时](https://docs.litellm.ai/docs/proxy/server_tuning#keepalive-timeout)。
    - `--run_gunicorn` 会忽略该参数，其 worker 沿用 Gunicorn 的 2 秒 keep-alive。
    - **用法**：
      ```shell
@@ -88,7 +88,7 @@ displayed_sidebar: tutorialSidebar
 
 该布尔开关默认关闭。设置 `--reset_pipelined_requests` 或 `RESET_PIPELINED_REQUESTS=True` 后，当新的请求在上一个响应尚未结束时到达，代理会重置该连接，并在每次重置时记录一条包含对端地址的警告。刻意进行流水线（pipelining）请求的客户端同样会被重置。当然，客户端在每个响应结束后仍可以继续复用连接。
 
-支持该行为的服务器参见[流水线请求](./server_tuning.md#pipelined-requests)。
+支持该行为的服务器参见[流水线请求](https://docs.litellm.ai/docs/proxy/server_tuning#pipelined-requests)。
 
 ### --max_request_header_size
 
@@ -126,7 +126,7 @@ MAX_REQUEST_HEADER_SIZE=131072 litellm --config config.yaml --run_gunicorn
    - **默认值**：`None`
    - **类型**：`int`
    - worker 处理完该数量的请求后重启。有助于缓解内存随时间增长的问题。
-   - 每次回收都会断开位于 keep-alive 反向代理背后的请求，并且自 v1.108.0 起，还会取消在 `GRACEFUL_SHUTDOWN_TIMEOUT` 之后仍在运行的请求。只应把它作为内存增长问题的最后手段使用，参见[回收 worker](./server_tuning.md#recycle-workers)。
+   - 每次回收都会断开位于 keep-alive 反向代理背后的请求，并且自 v1.108.0 起，还会取消在 `GRACEFUL_SHUTDOWN_TIMEOUT` 之后仍在运行的请求。只应把它作为内存增长问题的最后手段使用，参见[回收 worker](./server_tuning.md#%E5%9B%9E%E6%94%B6-worker)。
    - uvicorn：映射到 `limit_max_requests`
    - gunicorn：映射到 `max_requests`
    - **用法**：

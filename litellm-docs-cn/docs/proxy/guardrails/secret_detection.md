@@ -104,7 +104,7 @@ https://api.groq.com/openai/v1/ \
 
 ## 跳过工具结果
 
-hide-secrets 除了扫描用户文本，也会遮蔽工具调用与工具结果中的机密信息。在 `/v1/decisions` 上，它还会检查 [`input_json` 部分](../../decisions.md#json-input)里的键与字符串值。想让工具结果按原样发给模型，可以在该防护栏上设置 `skip_tool_message_in_guardrail: true`，或者在 `litellm_settings` 里设置，让它作用于所有防护栏。防护栏级取值优先于全局值，因此在 hide-secrets 上设 `false`，可以让工具结果继续被遮蔽，而其他防护栏跳过它们。参见[在防护栏评估中跳过 tool 消息](./quick_start.md#skip-tool-messages-in-guardrail-evaluation)。
+hide-secrets 除了扫描用户文本，也会遮蔽工具调用与工具结果中的机密信息。在 `/v1/decisions` 上，它还会检查 [`input_json` 部分](../../decisions.md#%E6%B7%BB%E5%8A%A0%E5%86%B3%E7%AD%96%E6%A8%A1%E5%9E%8B)里的键与字符串值。想让工具结果按原样发给模型，可以在该防护栏上设置 `skip_tool_message_in_guardrail: true`，或者在 `litellm_settings` 里设置，让它作用于所有防护栏。防护栏级取值优先于全局值，因此在 hide-secrets 上设 `false`，可以让工具结果继续被遮蔽，而其他防护栏跳过它们。参见[在防护栏评估中跳过 tool 消息](./quick_start.md#%E5%9C%A8%E9%98%B2%E6%8A%A4%E6%A0%8F%E8%AF%84%E4%BC%B0%E4%B8%AD%E8%B7%B3%E8%BF%87-tool-%E6%B6%88%E6%81%AF)。
 
 ```yaml
 guardrails:

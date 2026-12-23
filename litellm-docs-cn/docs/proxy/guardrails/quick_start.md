@@ -298,7 +298,7 @@ litellm_settings:
 
 ### 这些跳过开关的适用范围
 
-**适用范围：** 走**统一**防护栏路径的提供商（实现了 `apply_guardrail`、经 LiteLLM 消息翻译层运行的那些），作用于 **OpenAI Chat Completions**（`/v1/chat/completions`）、**Anthropic Messages**（`/v1/messages`）以及[实时会话](./realtime_guardrails#choose-which-messages-a-guardrail-screens)。例如 Presidio、Bedrock 防护栏、`litellm_content_filter`、OpenAI Moderation、Generic Guardrail API，以及定义了 `apply_guardrail` 的自定义代码防护栏。**Lakera v2** 虽然通过直接钩子而非统一路径运行，在 Chat Completions 与 Anthropic Messages 上同样遵守这两个开关（参见 [Lakera AI](./lakera_ai#支持的参数)）。**hide-secrets** 在这两类路由上同样遵守 `skip_tool_message_in_guardrail`，但不遵守 system 消息开关（参见 [Secret Detection](./secret_detection#skip-tool-results)）。这两者都不在实时会话上运行。
+**适用范围：** 走**统一**防护栏路径的提供商（实现了 `apply_guardrail`、经 LiteLLM 消息翻译层运行的那些），作用于 **OpenAI Chat Completions**（`/v1/chat/completions`）、**Anthropic Messages**（`/v1/messages`）以及[实时会话](./realtime_guardrails#%E9%80%89%E6%8B%A9%E9%98%B2%E6%8A%A4%E6%A0%8F%E7%AD%9B%E6%9F%A5%E5%93%AA%E4%BA%9B%E6%B6%88%E6%81%AF)。例如 Presidio、Bedrock 防护栏、`litellm_content_filter`、OpenAI Moderation、Generic Guardrail API，以及定义了 `apply_guardrail` 的自定义代码防护栏。**Lakera v2** 虽然通过直接钩子而非统一路径运行，在 Chat Completions 与 Anthropic Messages 上同样遵守这两个开关（参见 [Lakera AI](./lakera_ai#支持的参数)）。**hide-secrets** 在这两类路由上同样遵守 `skip_tool_message_in_guardrail`，但不遵守 system 消息开关（参见 [Secret Detection](./secret_detection#%E8%B7%B3%E8%BF%87%E5%B7%A5%E5%85%B7%E7%BB%93%E6%9E%9C)）。这两者都不在实时会话上运行。
 
 ***不*适用的范围：** 其他只通过直接钩子跑在原始请求上的防护栏（例如 Aporia、DynamoAI、Javelin、Lasso、Pangea、Model Armor、Azure Content Safety 钩子、Guardrails AI、AIM、Cato Networks、tool permission、MCP security）。在这些端点接入同一翻译层之前，这两个开关也不作用于其他路由（例如 Responses API、嵌入、语音）。
 
@@ -741,7 +741,7 @@ curl --location 'http://0.0.0.0:4000/key/update' \
 
 <SinceVersion v="1.111.0" />
 
-防护栏名称在保存时会被校验。`/key/generate`、`/key/service-account/generate`、`/key/update`、`/key/regenerate`、`/team/new`、`/team/update`、`/user/new`、`/project/new` 和 `/project/update` 会对接收到的名称做检查：只要该名称既不是从 config.yaml 加载的，也不是数据库中处于启用状态的防护栏，无论它是通过 `guardrails` 还是通过 `metadata.guardrails` 传入，都会返回 400。`/v2/guardrails/list` 列出了合法名称。只有请求新增的名称会被检查，因此编辑时重新提交一个已有存储名称（其防护栏后来已被删除）仍然会成功。`metadata.guardrails` 的值如果不是名称列表，也会以 400 拒绝。[禁止团队开启/关闭防护栏](#禁止团队开启关闭防护栏)中描述的团队设置 `{"modify_guardrails": false}` 仍然被接受。
+防护栏名称在保存时会被校验。`/key/generate`、`/key/service-account/generate`、`/key/update`、`/key/regenerate`、`/team/new`、`/team/update`、`/user/new`、`/project/new` 和 `/project/update` 会对接收到的名称做检查：只要该名称既不是从 config.yaml 加载的，也不是数据库中处于启用状态的防护栏，无论它是通过 `guardrails` 还是通过 `metadata.guardrails` 传入，都会返回 400。`/v2/guardrails/list` 列出了合法名称。只有请求新增的名称会被检查，因此编辑时重新提交一个已有存储名称（其防护栏后来已被删除）仍然会成功。`metadata.guardrails` 的值如果不是名称列表，也会以 400 拒绝。[禁止团队开启/关闭防护栏](https://docs.litellm.ai/docs/proxy/guardrails/quick_start#禁止团队开启关闭防护栏)中描述的团队设置 `{"modify_guardrails": false}` 仍然被接受。
 
 ```json
 {

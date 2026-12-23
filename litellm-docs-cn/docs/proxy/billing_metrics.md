@@ -3,7 +3,7 @@ import TabItem from '@theme/TabItem';
 
 # 计费请求计量
 
-LiteLLM 企业版的[定价基于用量](../enterprise#how-is-pricing-structured)，计费请求计量（billable request metering）负责上报这部分用量。代理会统计发往 LLM、MCP（Model Context Protocol）与 A2A（Agent-to-Agent）端点的成功请求，并把一个 OpenTelemetry 计数器推送到 LiteLLM 的收集器，认证方式是使用为你的部署签发的 OAuth client ID 和 client secret。
+LiteLLM 企业版的[定价基于用量](../enterprise#%E5%AE%9A%E4%BB%B7%E5%A6%82%E4%BD%95%E8%AE%A1%E7%AE%97)，计费请求计量（billable request metering）负责上报这部分用量。代理会统计发往 LLM、MCP（Model Context Protocol）与 A2A（Agent-to-Agent）端点的成功请求，并把一个 OpenTelemetry 计数器推送到 LiteLLM 的收集器，认证方式是使用为你的部署签发的 OAuth client ID 和 client secret。
 
 计量上报的是请求计数，附带端点类别、路由、状态、模型 ID、LiteLLM 版本以及（可用时的）许可证 ID。提示词、响应和虚拟密钥（virtual key）永远不会离开部署环境。只有当离线签名校验失败时，网关才会把许可证密钥发送到 LiteLLM 许可证服务器。参见[激活许可证](../enterprise/activate.md)。计量与你配置的 [OTEL 日志](../observability/opentelemetry_integration)和指标管道彼此独立运行。
 

@@ -162,7 +162,7 @@ model_list:
       mode: evaluation
 ```
 
-如果没有这样的模型，表单会如实提示并链接到 **Models + Endpoints**，其中的[添加决策模型](../../decisions.md#add-a-decision-model)一节会带你逐步完成添加。
+如果没有这样的模型，表单会如实提示并链接到 **Models + Endpoints**，其中的[添加决策模型](https://docs.litellm.ai/docs/decisions#add-a-decision-model)一节会带你逐步完成添加。
 
 表单一开始有一个 **Add question** 按钮。每点击一次就添加一张卡片，包含名称、问题内容、**Block** 或 **Log only**，以及一个 0 到 1 的阈值滑块。每张卡片在防护栏创建之前都可编辑，并通过其 X 按钮删除。只要有问题留空或两个问题重名，**Create Guardrail** 就会被拒绝提交。
 

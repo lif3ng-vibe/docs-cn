@@ -54,7 +54,7 @@ Kubernetes 部署见 [Helm 指南](https://docs.litellm.ai/docs/proxy/deploy/hel
 
 **v1.111.0 之前**：标准 `litellm` 镜像默认以 root 运行。要以非 root 运行，请使用 GitHub Container Registry（GHCR）上的 `ghcr.io/berriai/litellm-non_root:<tag>`，或 LiteLLM 镜像源的 `docker.litellm.ai/berriai/litellm-non_root:<tag>`——前提是你的版本有这个变体（例如 `v1.94.0` 或 `v1.110.1`）。它以 `nobody`（UID/GID `65534:65534`）运行。
 
-**v1.111.0 及之后**：使用标准镜像 `ghcr.io/berriai/litellm:<tag>` 或 `docker.litellm.ai/berriai/litellm:<tag>`，默认以 `nonroot`（UID/GID `65532:65532`）运行。从该版本起，LiteLLM[不再单独发布 `litellm-non_root` 标签](/release_notes/v1.111.0/v1-111-0)。
+**v1.111.0 及之后**：使用标准镜像 `ghcr.io/berriai/litellm:<tag>` 或 `docker.litellm.ai/berriai/litellm:<tag>`，默认以 `nonroot`（UID/GID `65532:65532`）运行。从该版本起，LiteLLM[不再单独发布 `litellm-non_root` 标签](https://docs.litellm.ai/release_notes/v1.111.0/v1-111-0)。
 
 **从 `litellm-non_root` 升级**：默认 UID/GID 会从 `65534:65534` 变为 `65532:65532`。如果挂载的文件或卷把权限授予了 `65534`，或者 Kubernetes 安全上下文把 `runAsUser`、`fsGroup` 固定在 `65534`，请检查访问权限。确保部署后的用户仍能读取自己的配置，并对其需要更新的挂载点拥有写权限。
 

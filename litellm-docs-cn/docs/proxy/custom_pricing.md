@@ -37,7 +37,7 @@ LiteLLM 会使用下表中第一个适用于该请求的来源。
 | 顺序 | 来源 | 生效条件 |
 |---|---|---|
 | 1 | 缓存命中 | 响应来自 LiteLLM 缓存，成本为 0。（来自代码） |
-| 2 | 请求体中的价格 | 调用者发送了 `input_cost_per_token` 或 `output_cost_per_token`，且代理放行了这些字段。见[请求中携带的价格](#prices-sent-in-the-request)。 |
+| 2 | 请求体中的价格 | 调用者发送了 `input_cost_per_token` 或 `output_cost_per_token`，且代理放行了这些字段。见[请求中携带的价格](https://docs.litellm.ai/docs/proxy/custom_pricing#prices-sent-in-the-request)。 |
 | 3 | 提供商返回的成本 | 上游给出了本次调用的成本，且不存在第 2 行的价格。 |
 | 4 | 部署上的价格 | 部署在 `litellm_params` 或 `model_info` 中配置了价格，包括价格为 0 的情况。若设置 `custom_pricing_overrides_provider_returned_cost: true`，本行会排在第 3 行之前。 |
 | 5 | 模型成本表 | 该模型对应的行；若设置了 `base_model` 与 `pricing_provider`，则为它们对应的行。 |
@@ -59,7 +59,7 @@ litellm_settings:
 
 在 SDK 中则设置 `litellm.custom_pricing_overrides_provider_returned_cost = True`。
 
-开启该开关后，上文那个 OpenRouter 部署按 $0.023 计费（13 个 Token 按 0.001、5 个按 0.002），价格设为 0 的部署按 $0 计费，[单侧价格](#one-sided-prices)也开始生效。该开关不影响其他行：无论开关与否，请求中的价格都压过提供商返回的成本；只有 `base_model` 或 `pricing_provider` 的部署也依然按提供商返回的成本计费。图像与视频请求遵循自己的规则——无论开关与否，部署价格都压过提供商报告的成本，这一项未实际运行（来自代码）。
+开启该开关后，上文那个 OpenRouter 部署按 $0.023 计费（13 个 Token 按 0.001、5 个按 0.002），价格设为 0 的部署按 $0 计费，[单侧价格](https://docs.litellm.ai/docs/proxy/custom_pricing#one-sided-prices)也开始生效。该开关不影响其他行：无论开关与否，请求中的价格都压过提供商返回的成本；只有 `base_model` 或 `pricing_provider` 的部署也依然按提供商返回的成本计费。图像与视频请求遵循自己的规则——无论开关与否，部署价格都压过提供商报告的成本，这一项未实际运行（来自代码）。
 
 在 SDK 中，如果一次调用没有由任何 Router 部署承接，那么传给 `litellm.completion` 的价格会被视为请求中的价格。`litellm.completion(model="openrouter/openai/gpt-4o-mini", input_cost_per_token=0.001, output_cost_per_token=0.002)` 无论开关与否都按该费率计费；不带这两个参数的同一调用则按 OpenRouter 报告的金额计费。
 
@@ -259,7 +259,7 @@ model_list:
 - `input_cost_per_token_priority` / `output_cost_per_token_priority` - 优先级/PayGo 定价（Vertex AI Gemini、Bedrock）
 - `input_cost_per_token_flex` / `output_cost_per_token_flex` - 批处理/flex 定价
 - `ocr_cost_per_page` / `annotation_cost_per_page` - `/v1/ocr` 调用的按页定价（Mistral OCR）
-- `ocr_cost_per_page_batches` / `annotation_cost_per_page_batches` - 通过 `/v1/batches` 处理的 OCR 页面的按页定价；未设置时回退到同步的按页键。见 [Batch OCR 成本追踪](../providers/mistral_batches#batch-ocr-cost-tracking)
+- `ocr_cost_per_page_batches` / `annotation_cost_per_page_batches` - 通过 `/v1/batches` 处理的 OCR 页面的按页定价；未设置时回退到同步的按页键。见 [Batch OCR 成本追踪](../providers/mistral_batches#batch-ocr-%E6%88%90%E6%9C%AC%E8%BF%BD%E8%B8%AA)
 
 这些键会随着新模型对多模态的处理方式不断演进。最新版本见 [https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json](https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json)。
 
@@ -267,8 +267,8 @@ model_list:
 
 对于支持多档定价的提供商（例如 Vertex AI PayGo、Bedrock 服务层级），LiteLLM 会根据响应自动套用正确的成本：
 
-- **Vertex AI Gemini**：使用 `usageMetadata.trafficType`（`ON_DEMAND_PRIORITY` → priority，`FLEX`/`BATCH` → flex）。见 [Vertex AI - PayGo / 优先级成本追踪](../providers/vertex.md#paygo--priority-cost-tracking)。
-- **Bedrock**：使用响应中的 `serviceTier`。见 [Bedrock - 用量 - 服务层级](../providers/bedrock.md#usage---service-tier)。
+- **Vertex AI Gemini**：使用 `usageMetadata.trafficType`（`ON_DEMAND_PRIORITY` → priority，`FLEX`/`BATCH` → flex）。见 [Vertex AI - PayGo / 优先级成本追踪](../providers/vertex.md#%E7%94%A8%E6%B3%95)。
+- **Bedrock**：使用响应中的 `serviceTier`。见 [Bedrock - 用量 - 服务层级](../providers/bedrock.md#%E5%85%BC%E5%AE%B9-openai-%E7%9A%84-service_tier-%E5%8F%82%E6%95%B0)。
 
 ## 零成本模型（跳过预算检查）
 

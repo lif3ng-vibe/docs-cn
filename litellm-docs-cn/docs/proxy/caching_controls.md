@@ -475,7 +475,7 @@ litellm_settings:
     excluded_call_types: ["embedding", "aembedding"]
 ```
 
-被排除的调用类型既不读缓存也不写缓存，因此在排除之前已缓存的条目不会再被返回。该设置不会删除既有条目；它们原有的过期与淘汰规则照旧生效。不设置或设为空的 `excluded_call_types` 不会带来任何变化，`supported_call_types: []` 或 `null` 依旧什么都不缓存。嵌入默认仍是缓存的。关于何时使用该设置，参见[防止嵌入把速率限制与花费数据挤出缓存](./caching_redis.md#keep-embeddings-from-evicting-rate-limits-and-spend)。
+被排除的调用类型既不读缓存也不写缓存，因此在排除之前已缓存的条目不会再被返回。该设置不会删除既有条目；它们原有的过期与淘汰规则照旧生效。不设置或设为空的 `excluded_call_types` 不会带来任何变化，`supported_call_types: []` 或 `null` 依旧什么都不缓存。嵌入默认仍是缓存的。关于何时使用该设置，参见[防止嵌入把速率限制与花费数据挤出缓存](./caching_redis.md#%E9%98%B2%E6%AD%A2%E5%B5%8C%E5%85%A5%E6%8A%8A%E9%80%9F%E7%8E%87%E9%99%90%E5%88%B6%E4%B8%8E%E8%8A%B1%E8%B4%B9%E6%95%B0%E6%8D%AE%E6%8C%A4%E5%87%BA%E7%BC%93%E5%AD%98)。
 
 ## 仅为代理开启缓存，而不作用于实际的 LLM API 调用
 

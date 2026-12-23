@@ -69,7 +69,7 @@ import Image from '@theme/IdealImage';
 | Claude Code | Anthropic Messages，`/v1/messages` | Anthropic、Bedrock、Vertex AI 或 Azure Foundry 上的 Claude 模型 | 其他提供商会做协议转换，各家支持程度见[兼容性矩阵](../../claude_code_compatibility.md)。Claude Code 走网关会话时服务端 WebSearch 关闭，提示词缓存 TTL 为 5 分钟（[已知限制](https://docs.litellm.ai/docs/tutorials/claude_code_gateway_reference)）。模型允许列表必须包含 Claude Code 实际发送的模型名 |
 | Claude Desktop 与 Cowork | Anthropic Messages，`/v1/messages`，模型列表来自 `/v1/models` | Claude 模型 | 模型的 `model_name` 必须包含 `claude` 或 `anthropic` 才会出现在选择器中。非 Claude 模型需要设置 `drop_params: true`；Teams 或 Enterprise 组织的 Claude 还必须把网关模型名加入允许列表（[Claude 的模型配置](https://claude.com/docs/third-party/claude-desktop/configuration)） |
 | 普通 ChatGPT 对话 | 不路由 | 不适用 | 它们留在你的 ChatGPT 工作区内，LiteLLM 既不追踪也不管控 |
-| Codex（CLI 与桌面端） | OpenAI Responses，`/v1/responses` | 天然使用 Responses API 的 OpenAI 模型 | 自定义 `model_name` 需要有对应的[模型目录条目](./codex_cli.md#model-metadata-for-custom-aliases)，否则 Codex 会退回通用的模型元数据。测试中，shell 工具调用和多轮追问在 OpenAI 原生路由与转换后的 Anthropic 路由上都能正常工作，Codex 网页搜索在 Anthropic 路由上也能运行。目前还没有 Codex 兼容性矩阵，正式铺开前请先在自己的路由上验证其他功能 |
+| Codex（CLI 与桌面端） | OpenAI Responses，`/v1/responses` | 天然使用 Responses API 的 OpenAI 模型 | 自定义 `model_name` 需要有对应的[模型目录条目](./codex_cli.md#%E8%87%AA%E5%AE%9A%E4%B9%89%E5%88%AB%E5%90%8D%E7%9A%84%E6%A8%A1%E5%9E%8B%E5%85%83%E6%95%B0%E6%8D%AE)，否则 Codex 会退回通用的模型元数据。测试中，shell 工具调用和多轮追问在 OpenAI 原生路由与转换后的 Anthropic 路由上都能正常工作，Codex 网页搜索在 Anthropic 路由上也能运行。目前还没有 Codex 兼容性矩阵，正式铺开前请先在自己的路由上验证其他功能 |
 
 ## 处处复用的几个值
 
@@ -89,6 +89,6 @@ import Image from '@theme/IdealImage';
 
 :::info MCP 前提条件
 
-在连接客户端之前，网关管理员必须先[注册 MCP 服务器](../../mcp.md#adding-your-mcp)，并[为你的密钥或团队授予权限](../../mcp_control.md)。
+在连接客户端之前，网关管理员必须先[注册 MCP 服务器](../../mcp.md#%E6%B7%BB%E5%8A%A0%E4%BD%A0%E7%9A%84-mcp)，并[为你的密钥或团队授予权限](../../mcp_control.md)。
 
 :::

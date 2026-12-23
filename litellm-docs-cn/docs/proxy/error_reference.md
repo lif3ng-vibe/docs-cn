@@ -2,7 +2,7 @@
 
 经由 LiteLLM AI 网关失败的每个请求，都会返回一个 JSON 错误体和一个 HTTP 状态码。OpenAI 形态的路由返回兼容 OpenAI 的响应体；Anthropic Messages 路由返回 Anthropic 的错误体，见[Anthropic Messages 路由上的错误](#anthropic-messages-路由上的错误)，流式场景的例外情况见[流式错误](#流式错误)。本页是解读这些错误的参考：负载里有哪些字段、哪些错误来自网关、哪些来自上游提供商、每个状态码和错误类型是什么含义，以及回退链（fallback chain）无目标可用时网关会返回什么。
 
-如果只想快速掌握区分提供商与网关的判断规则，请参阅[错误诊断](/docs/proxy/error_diagnosis)。各提供商的错误码和可直接照抄的故障转移修复方法（AWS Bedrock、OpenAI、Anthropic、Azure OpenAI 与 Vertex AI）见[提供商错误指南](/docs/errors)。Python SDK 的异常类和各提供商的映射表见[异常映射](/docs/exception_mapping)。
+如果只想快速掌握区分提供商与网关的判断规则，请参阅[错误诊断](/docs/proxy/error_diagnosis)。各提供商的错误码和可直接照抄的故障转移修复方法（AWS Bedrock、OpenAI、Anthropic、Azure OpenAI 与 Vertex AI）见[提供商错误指南](https://docs.litellm.ai/docs/errors)。Python SDK 的异常类和各提供商的映射表见[异常映射](/docs/exception_mapping)。
 
 ## 错误负载
 
@@ -25,7 +25,7 @@
 | `error.type` | string or null | 粗粒度的分类。源自网关的错误携带 LiteLLM 特有的值，如 `budget_exceeded`、`key_model_access_denied`；源自提供商的错误携带 OpenAI 风格的值，如 `throttling_error`、`invalid_request_error`，且经常为 `null`。把它当作提示即可，别当作首要判断依据 |
 | `error.param` | string or null | 出错的请求参数（网关能识别时）。缺少必填字段时为 `messages`，模型访问被拒时为 `model`，虚拟密钥（virtual key）问题时为 `key` |
 | `error.code` | string | 几乎总是字符串形式的 HTTP 状态码（`"429"` 而非 `429`）。对某些提供商错误来说，这里是提供商自己的错误码字符串，例如 `"invalid_api_key"` 或 `"context_length_exceeded"` |
-| `error.provider_specific_fields` | object | 可选。仅在提供商返回了值得保留的结构化细节时出现，最典型的是 Azure OpenAI 的 `innererror` 内容过滤明细。参见[异常映射](/docs/exception_mapping#accessing-provider-specific-error-details) |
+| `error.provider_specific_fields` | object | 可选。仅在提供商返回了值得保留的结构化细节时出现，最典型的是 Azure OpenAI 的 `innererror` 内容过滤明细。参见[异常映射](/docs/exception_mapping#%E8%AE%BF%E9%97%AE%E6%8F%90%E4%BE%9B%E5%95%86%E7%89%B9%E5%AE%9A%E7%9A%84%E9%94%99%E8%AF%AF%E8%AF%A6%E6%83%85) |
 
 有三种形态与上面不同，值得了解。
 
@@ -80,7 +80,7 @@
 | `request_id` | string | 可选。请求 `x-request-id` 头的值，仅在客户端发送了该头时存在。网关已调用提供商之后才失败的流式请求没有这个字段。`/anthropic/` 路由上的提供商错误会改为携带 Anthropic 自己的 `request_id`，见下文 |
 | `error.provider_specific_fields` | object | 可选。与 OpenAI 形态响应体携带的提供商细节相同 |
 | `error.litellm_call_id` | string | 可选。`general_settings.include_call_id_in_error_body` 开启时设置。参见[报告问题](#报告问题) |
-| `error.details` | object | 可选，自 v1.111.0 起。[消息会话线程](/docs/anthropic_unified#message-threads-beta)错误的机器可读码，例如 `{"error_code": "thread_not_found"}` |
+| `error.details` | object | 可选，自 v1.111.0 起。[消息会话线程](/docs/anthropic_unified#%E8%AF%B7%E6%B1%82%E6%A0%BC%E5%BC%8F)错误的机器可读码，例如 `{"error_code": "thread_not_found"}` |
 
 这些路由上没有 `error.code` 和 `error.param`，请从 HTTP 状态行读取状态。
 
@@ -92,7 +92,7 @@
 
 :::
 
-网关在请求到达 Messages 处理器之前抛出的错误（认证、模型访问、预算、请求体格式错误、请求大小限制，以及[准入控制](/docs/proxy/server_tuning#per-worker-admission-control)）会按下面的方式把状态码映射到 `error.type`：
+网关在请求到达 Messages 处理器之前抛出的错误（认证、模型访问、预算、请求体格式错误、请求大小限制，以及[准入控制](/docs/proxy/server_tuning#%E4%BB%8E-s3-%E6%88%96-gcs-%E5%8A%A0%E8%BD%BD-configyaml)）会按下面的方式把状态码映射到 `error.type`：
 
 | 状态码 | `error.type` |
 |---|---|
@@ -355,7 +355,7 @@ content-type: application/json
 {"type":"error","error":{"type":"api_error","message":"Timeout on reading data from socket"}}
 ```
 
-响应一旦开启，状态码就已是 200，错误以 SSE 帧的形式到达。[保活心跳](/docs/proxy/timeout#keepalive-pings-for-idle-streaming-connections)会在首个分块之前就把响应打开，因为提供商安静时网关会发送 `: ping` 注释。调用提供商失败时（例如连不上提供商），流会以一个 Anthropic `error` 事件结束且没有 `data: [DONE]`，Anthropic SDK 会将其作为错误抛出：
+响应一旦开启，状态码就已是 200，错误以 SSE 帧的形式到达。[保活心跳](/docs/proxy/timeout#%E4%B8%8A%E6%B8%B8%E5%AE%8C%E5%85%A8%E6%9C%AA%E5%93%8D%E5%BA%94%E5%89%8D%E7%9A%84%E9%9D%99%E9%BB%98%E6%9C%9F)会在首个分块之前就把响应打开，因为提供商安静时网关会发送 `: ping` 注释。调用提供商失败时（例如连不上提供商），流会以一个 Anthropic `error` 事件结束且没有 `data: [DONE]`，Anthropic SDK 会将其作为错误抛出：
 
 ```
 HTTP/1.1 200 OK

@@ -5,11 +5,11 @@ sidebar_label: SSO
 
 # 通过 SSO 将 Hermes 接入 LiteLLM
 
-Hermes 可以通过它的 [`key_cmd` 提供商设置](https://github.com/NousResearch/hermes-agent/blob/main/website/docs/integrations/providers.md#command-minted-credentials-key_cmd)调用 [`lite auth print-token`](../cli_sso.md#use-the-credential-from-other-tools)。每位开发者各自登录 LiteLLM，Hermes 在需要凭据时再取得由此产生的令牌。
+Hermes 可以通过它的 [`key_cmd` 提供商设置](https://github.com/NousResearch/hermes-agent/blob/main/website/docs/integrations/providers.md#command-minted-credentials-key_cmd)调用 [`lite auth print-token`](../cli_sso.md#%E4%BB%8E%E5%85%B6%E4%BB%96%E5%B7%A5%E5%85%B7%E4%BD%BF%E7%94%A8%E5%87%AD%E6%8D%AE)。每位开发者各自登录 LiteLLM，Hermes 在需要凭据时再取得由此产生的令牌。
 
 ## 登录
 
-安装 [`lite` CLI](../management_cli.md#quick-start)。管理员必须先配置好网关的 SSO 提供商和 [CLI 认证](../cli_sso.md#configuration)。网关必须支持[使用 PKCE 的浏览器登录](../cli_sso.md#browser-sign-in-with-pkce)，并且你的 Hermes 版本要支持自定义提供商上的 `key_cmd`。
+安装 [`lite` CLI](../management_cli.md#%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B)。管理员必须先配置好网关的 SSO 提供商和 [CLI 认证](../cli_sso.md#%E9%85%8D%E7%BD%AE)。网关必须支持[使用 PKCE 的浏览器登录](../cli_sso.md#%E4%BD%BF%E7%94%A8-pkce-%E8%BF%9B%E8%A1%8C%E6%B5%8F%E8%A7%88%E5%99%A8%E7%99%BB%E5%BD%95)，并且你的 Hermes 版本要支持自定义提供商上的 `key_cmd`。
 
 ```bash
 lite --base-url https://litellm.example.com login --pkce

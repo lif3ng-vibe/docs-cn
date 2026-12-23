@@ -4,11 +4,11 @@
 
 ## 前提条件
 
-- [LiteLLM 微服务 Helm chart](./deploy.md#使用-helm-部署) 需 `1.104.2` 或更高版本。
+- [LiteLLM 微服务 Helm chart](https://docs.litellm.ai/docs/proxy/deploy#使用-helm-部署) 需 `1.104.2` 或更高版本。
 - 外部 PostgreSQL 与 Redis。
 - Kubernetes 1.30+，以及用于 CPU 和内存自动扩缩容的 Metrics Server。
 - Prometheus Operator，通过 ServiceMonitor 抓取每个 Pod 的指标。
-- Prometheus Adapter，配合 [RPS 与 TPS 规则](./deploy.md#按每-pod-请求数与-token-数扩缩)实现按请求和 Token 的自动扩缩容。
+- Prometheus Adapter，配合 [RPS 与 TPS 规则](https://docs.litellm.ai/docs/proxy/deploy#按每-pod-请求数与-token-数扩缩)实现按请求和 Token 的自动扩缩容。
 
 ## 配置网关
 
@@ -44,7 +44,7 @@ gateway:
             periodSeconds: 60
 ```
 
-配置 [Prometheus Adapter 规则](./deploy.md#按每-pod-请求数与-token-数扩缩)，将这些指标暴露给 Kubernetes。Token 指标要等响应结束才会更新，因此对流式流量应同时设置请求和 Token 两类目标。
+配置 [Prometheus Adapter 规则](https://docs.litellm.ai/docs/proxy/deploy#按每-pod-请求数与-token-数扩缩)，将这些指标暴露给 Kubernetes。Token 指标要等响应结束才会更新，因此对流式流量应同时设置请求和 Token 两类目标。
 
 ### 2. 设置工作进程与资源
 

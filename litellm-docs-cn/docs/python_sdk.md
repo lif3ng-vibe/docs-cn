@@ -64,7 +64,7 @@ print(response.choices[0].message.content)
 | `speech()` | 把文字转成语音音频 | [speech()](/docs/text_to_speech) |
 | `rerank()` | 按与查询的相关度对文档排序 | [rerank()](/docs/rerank) |
 
-LiteLLM 支持的全部端点，请参考[支持的端点](/docs/supported_endpoints)。
+LiteLLM 支持的全部端点，请参考[支持的端点](https://docs.litellm.ai/docs/supported_endpoints)。
 
 ## 常见任务
 

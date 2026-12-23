@@ -1074,7 +1074,7 @@ environment_variables:
 
 - `team_ids_jwt_field`：存放团队 ID 列表的字段。**支持点号表示法**（如 `"groups"`、`"teams.ids"`）。
 - `user_email_jwt_field`：存放用户邮箱的字段。**支持点号表示法**（如 `"email"`、`"user.email"`）。
-- `end_user_id_jwt_field`：存放终端用户 ID 的字段，用于成本追踪。**支持点号表示法**（如 `"customer_id"`、`"customer.id"`）。设置后，来自已验证 JWT 声明的终端用户 ID 优先于请求中携带的任何值（如 `x-litellm-end-user-id` 这类请求头，或 `metadata.user_id` 这类请求体字段；参见[客户 ID 优先级顺序](customers#1-携带客户-id-发起-llm-api-调用)）。
+- `end_user_id_jwt_field`：存放终端用户 ID 的字段，用于成本追踪。**支持点号表示法**（如 `"customer_id"`、`"customer.id"`）。设置后，来自已验证 JWT 声明的终端用户 ID 优先于请求中携带的任何值（如 `x-litellm-end-user-id` 这类请求头，或 `metadata.user_id` 这类请求体字段；参见[客户 ID 优先级顺序](https://docs.litellm.ai/docs/proxy/customers#1-携带客户-id-发起-llm-api-调用)）。
 
 - `role_mappings`：角色映射列表。把 JWT 令牌中收到的角色映射到 LiteLLM 内部角色。
 

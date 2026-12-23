@@ -19,11 +19,11 @@ keywords: [customer management, customer tracking, end user tracking, end-user t
 | 团队 | 该客户内的一个分组（例如 Support），共享一份预算。 |
 | 成员 | 单个终端用户（例如 Alice），拥有自己的额度。 |
 
-这些客户记录与 LiteLLM 内部的组织、团队和用户相互独立。如果你在使用 `user`、`x-litellm-customer-id`、`x-litellm-end-user-id` 或 `/customer/*`，请参考[从旧版终端用户追踪迁移](#moving-from-legacy-end-user-tracking)。这些 API 仍然受支持。
+这些客户记录与 LiteLLM 内部的组织、团队和用户相互独立。如果你在使用 `user`、`x-litellm-customer-id`、`x-litellm-end-user-id` 或 `/customer/*`，请参考[从旧版终端用户追踪迁移](https://docs.litellm.ai/docs/proxy/customers#moving-from-legacy-end-user-tracking)。这些 API 仍然受支持。
 
 :::info 客户不是内部用户
 
-客户请求头或 `user` 值绝不会让请求以内部用户身份运行，即使它与某个内部用户的 ID 一致。见[客户与内部用户](./multi_tenant_architecture.md#customers-vs-internal-users)。
+客户请求头或 `user` 值绝不会让请求以内部用户身份运行，即使它与某个内部用户的 ID 一致。见[客户与内部用户](./multi_tenant_architecture.md#%E7%BB%84%E7%BB%87)。
 
 :::
 

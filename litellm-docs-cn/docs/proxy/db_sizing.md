@@ -11,7 +11,7 @@ description: 为 LiteLLM 代理选择可支撑 20K RPS 的 Postgres 规格，包
 
 Postgres 承担两类工作：认证读和计费写。认证通过 `LiteLLM_VerificationToken`、`LiteLLM_UserTable` 和 `LiteLLM_TeamTable` 的索引读完成。缓存可以减少重复读取。
 
-计费会更新密钥、用户、团队和组织的花费。每次请求的日志写入 `LiteLLM_SpendLogs`。数据库容量主要取决于这些写入，因此请启用[花费批量写入](./prod.md#batch-spend-writes)，并在约 1K RPS 以上时使用 [Redis 事务缓冲](./prod.md#redis-transaction-buffer)。
+计费会更新密钥、用户、团队和组织的花费。每次请求的日志写入 `LiteLLM_SpendLogs`。数据库容量主要取决于这些写入，因此请启用[花费批量写入](./prod.md#%E6%89%B9%E9%87%8F%E5%86%99%E5%85%A5%E8%8A%B1%E8%B4%B9%E6%95%B0%E6%8D%AE)，并在约 1K RPS 以上时使用 [Redis 事务缓冲](./prod.md#%E4%BC%98%E9%9B%85%E5%BA%94%E5%AF%B9%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%8D%E5%8F%AF%E7%94%A8)。
 
 ## 按请求速率选择规格
 
@@ -64,7 +64,7 @@ Postgres 承担两类工作：认证读和计费写。认证通过 `LiteLLM_Veri
 direct connections = database_connection_pool_limit × workers_per_instance × (maximum_instances + rollout_overlap)
 ```
 
-在池上限为 10、每实例 1 个工作线程、最大 100 个实例、发布期间额外多 25 个实例的情况下，网关最多可打开 1250 个连接。还要为后端服务、迁移和运维操作预留容量。连接池可通过[连接数上限配置](./configs.md#configure-db-pool-limits--connection-timeouts)设置。
+在池上限为 10、每实例 1 个工作线程、最大 100 个实例、发布期间额外多 25 个实例的情况下，网关最多可打开 1250 个连接。还要为后端服务、迁移和运维操作预留容量。连接池可通过[连接数上限配置](./configs.md#%E9%85%8D%E7%BD%AE%E6%95%B0%E6%8D%AE%E5%BA%93%E8%BF%9E%E6%8E%A5%E6%B1%A0%E4%B8%8A%E9%99%90%E4%B8%8E%E8%BF%9E%E6%8E%A5%E8%B6%85%E6%97%B6)设置。
 
 启用 [Helm 中的 `database.connectionPool`](https://docs.litellm.ai/docs/proxy/deploy/helm) 后，同一 pod 内的网关工作线程共享一个 PgBouncer 池。此时网关的 Postgres 连接数预算变为 `maxDbConnections × (maximum_pods + rollout_overlap)`。后端与迁移的连接是直连的，需要单独计算。
 
@@ -74,7 +74,7 @@ direct connections = database_connection_pool_limit × workers_per_instance × (
 | GCP Cloud SQL | 默认值由实例内存推导而来。除非你自行设置了该 flag，否则调整实例规格后会自动更新。 | [Cloud SQL 标志](https://cloud.google.com/sql/docs/postgres/flags#postgres-m) |
 | Azure 弹性服务器 | `D4ds_v5` 允许 1718 个总连接、1703 个应用连接；`D8ds_v5` 允许 3437 个总连接、3422 个应用连接。 | [Azure 限制](https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/concepts-limits#maximum-connections) |
 
-如果应用侧需求超过了数据库连接预算，请使用 RDS Proxy、Azure 内置的 PgBouncer 或其他连接池工具。使用池化会话时请设置 [`database_disable_prepared_statements: true`](./configs.md#disable-server-side-prepared-statements)。
+如果应用侧需求超过了数据库连接预算，请使用 RDS Proxy、Azure 内置的 PgBouncer 或其他连接池工具。使用池化会话时请设置 [`database_disable_prepared_statements: true`](./configs.md#%E7%A6%81%E7%94%A8%E6%9C%8D%E5%8A%A1%E7%AB%AF%E9%A2%84%E7%BC%96%E8%AF%91%E8%AF%AD%E5%8F%A5)。
 
 事务在等待共享的花费行时，连接也会一直被占用。LiteLLM 为花费汇总（rollup）事务设置了 `SPEND_ROLLUP_LOCK_TIMEOUT_MS`，默认 5000 毫秒。超过该等待时间后 Postgres 会取消该语句，LiteLLM 则把这些行重新排队到下一次刷写，并释放连接。要查看锁等待，可运行：
 
@@ -111,7 +111,7 @@ log data bytes = logged requests per second × 86400 × retention days × bytes 
 
 ### 让数据库保持精简
 
-用 `proxy_batch_write_at: 60` 批量写入花费数据。把[错误日志排除在数据库之外](./prod.md#keep-error-logs-out-of-the-database)，并设置[花费日志保留期](./spend_logs_deletion.md)。如果不需要在界面中看到每次请求的记录，可以设置 `disable_spend_logs: True`，把成本数据留在你的日志集成里。只有在需要提示词历史时才开启 `store_prompts_in_spend_logs`，因为它还会增加网关内存占用。
+用 `proxy_batch_write_at: 60` 批量写入花费数据。把[错误日志排除在数据库之外](./prod.md#%E4%B8%8D%E8%A6%81%E6%8A%8A%E9%94%99%E8%AF%AF%E6%97%A5%E5%BF%97%E5%86%99%E8%BF%9B%E6%95%B0%E6%8D%AE%E5%BA%93)，并设置[花费日志保留期](./spend_logs_deletion.md)。如果不需要在界面中看到每次请求的记录，可以设置 `disable_spend_logs: True`，把成本数据留在你的日志集成里。只有在需要提示词历史时才开启 `store_prompts_in_spend_logs`，因为它还会增加网关内存占用。
 
 ## 需要监控的指标
 

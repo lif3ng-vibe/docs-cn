@@ -63,7 +63,7 @@ import { MultiRegionArchitecture } from '@site/src/components/CloudArchitecture'
 
 ### 1. 创建共享数据库
 
-在主区域创建一个 PostgreSQL 数据库，并对其执行一次数据库结构迁移，可使用 [Helm 图表](./deploy.md#使用-helm-部署)或 [Terraform 模块](./deploy.md#使用-terraform-部署-aws-与-gcp)提供的迁移任务。所有区域都将使用这个数据库的连接字符串。
+在主区域创建一个 PostgreSQL 数据库，并对其执行一次数据库结构迁移，可使用 [Helm 图表](https://docs.litellm.ai/docs/proxy/deploy#使用-helm-部署)或 [Terraform 模块](https://docs.litellm.ai/docs/proxy/deploy#使用-terraform-部署-aws-与-gcp)提供的迁移任务。所有区域都将使用这个数据库的连接字符串。
 
 ### 2. 打通区域间网络
 

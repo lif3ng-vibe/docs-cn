@@ -240,7 +240,7 @@ litellm_settings:
 
 响应缓存按输入条目存储嵌入（embedding），因此一次包含 N 个输入的批量 `/embeddings` 请求会写入 N 个键，每个键都存着一整个向量。对互不相同的文本跑批处理几乎不会命中缓存，却能把 Redis 填满。一旦 Redis 达到 `maxmemory`，`volatile-lru` 策略就会淘汰任何带 TTL 的键，包括共享同一实例的速率限制计数器、花费与预算状态，以及认证缓存条目。把 `ttl` 调短并不能避免这一点，因为一批互不相同的嵌入会在键过期之前就把内存填满。
 
-要让嵌入停止缓存而其他调用类型照常缓存，按[把调用类型排除在缓存之外](./caching_controls.md#exclude-call-types-from-caching)所述设置 `excluded_call_types`。`excluded_call_types` 已通过 [PR #52902](https://github.com/BerriAI/litellm/pull/52902) 合入 LiteLLM `main` 分支，尚未包含在任何正式发布版本中。在更早的版本上，请在 `supported_call_types` 中列出你希望缓存的每一种调用类型，并把 `embedding` 和 `aembedding` 排除在外。
+要让嵌入停止缓存而其他调用类型照常缓存，按[把调用类型排除在缓存之外](./caching_controls.md#%E6%8A%8A%E8%B0%83%E7%94%A8%E7%B1%BB%E5%9E%8B%E6%8E%92%E9%99%A4%E5%9C%A8%E7%BC%93%E5%AD%98%E4%B9%8B%E5%A4%96)所述设置 `excluded_call_types`。`excluded_call_types` 已通过 [PR #52902](https://github.com/BerriAI/litellm/pull/52902) 合入 LiteLLM `main` 分支，尚未包含在任何正式发布版本中。在更早的版本上，请在 `supported_call_types` 中列出你希望缓存的每一种调用类型，并把 `embedding` 和 `aembedding` 排除在外。
 
 要继续缓存嵌入，就给响应缓存单独一台 Redis 实例。同一实例上换一个 `namespace` 或数据库编号并不能隔离内存，因为 `maxmemory` 与淘汰机制作用于整个实例。把存放速率限制、花费追踪和 pod 锁的 `general_settings.coordination_redis`，以及 `router_settings` 中的 router Redis，指向与 `cache_params` 不同的另一台实例：
 
@@ -365,7 +365,7 @@ router_settings:
 
 如果响应缓存已禁用且没有 `coordination_redis` 块，协调客户端将完全依据 `REDIS_*` 环境变量构建，此时应通过 `REDIS_MAX_CONNECTIONS` 设置其连接池大小。
 
-Bedrock 防护栏（guardrails）也会使用协调缓存来[在多个 worker 之间记住已扫描过的请求文本](./guardrails/bedrock.md#only-scan-new-input-text-in-a-session)。
+Bedrock 防护栏（guardrails）也会使用协调缓存来[在多个 worker 之间记住已扫描过的请求文本](./guardrails/bedrock.md#%E6%8A%8A%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8%E5%92%8C%E5%B7%A5%E5%85%B7%E6%8F%8F%E8%BF%B0%E4%BD%9C%E4%B8%BA%E6%96%87%E6%9C%AC%E6%89%AB%E6%8F%8F)。
 
 ## Redis socket_timeout
 

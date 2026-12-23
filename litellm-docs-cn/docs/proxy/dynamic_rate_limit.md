@@ -497,7 +497,7 @@ curl -X POST 'http://0.0.0.0:4000/team/new' \
   }'
 ```
 
-该团队的密钥请求 `luna` 时，代理读取动态限流器已在追踪的 `luna` 饱和度（也就是把优先级预留切换到严格模式的那个值）。低于 `saturation_threshold` 时，请求照常发往 `luna`。达到或超过阈值时，请求走与"被本地限流拒绝"相同的路径：代理按顺序遍历 `luna` 的 `fallbacks` 条目，选用第一个自身低于阈值且能放行该请求的回退。回退列表按 Key > Team > Global 的顺序解析，因此自己没有 `fallbacks` 的密钥或团队会沿用路由器的。每个回退都要通过所有限流回退都要过的检查：调用方必须被允许调用它（见[回退时强制执行密钥的模型访问权限](./reliability.md#enforce-key-model-access-on-fallbacks)），其团队成员预算必须有余额，而且它必须支持请求的端点。没有合格的回退时，请求回到 `luna`，按原来的方式放行或限流，所以这个配置绝不会把 `luna` 本可服务的请求变成 429。
+该团队的密钥请求 `luna` 时，代理读取动态限流器已在追踪的 `luna` 饱和度（也就是把优先级预留切换到严格模式的那个值）。低于 `saturation_threshold` 时，请求照常发往 `luna`。达到或超过阈值时，请求走与"被本地限流拒绝"相同的路径：代理按顺序遍历 `luna` 的 `fallbacks` 条目，选用第一个自身低于阈值且能放行该请求的回退。回退列表按 Key > Team > Global 的顺序解析，因此自己没有 `fallbacks` 的密钥或团队会沿用路由器的。每个回退都要通过所有限流回退都要过的检查：调用方必须被允许调用它（见[回退时强制执行密钥的模型访问权限](https://docs.litellm.ai/docs/proxy/reliability#enforce-key-model-access-on-fallbacks)），其团队成员预算必须有余额，而且它必须支持请求的端点。没有合格的回退时，请求回到 `luna`，按原来的方式放行或限流，所以这个配置绝不会把 `luna` 本可服务的请求变成 429。
 
 由回退服务的请求带有常规回退头，只是原因标注的是饱和，而不是拒绝请求的那个限制：
 
@@ -542,4 +542,4 @@ model_list:
 }
 ```
 
-这个上限与团队的 `model_tpm_limit` 共用每分钟窗口，只需设置 `LITELLM_ENABLE_PTU_COST_ATTRIBUTION=True`；份额过滤本身（部署向哪些团队开放）不需要该标志即可生效。配置方法、按份额分摊成本，以及用量路由上的 PTU 小时数，见 [Azure PTU 固定成本归属](./ptu_flat_cost.md#share-a-deployment-across-teams)
+这个上限与团队的 `model_tpm_limit` 共用每分钟窗口，只需设置 `LITELLM_ENABLE_PTU_COST_ATTRIBUTION=True`；份额过滤本身（部署向哪些团队开放）不需要该标志即可生效。配置方法、按份额分摊成本，以及用量路由上的 PTU 小时数，见 [Azure PTU 固定成本归属](./ptu_flat_cost.md#%E6%88%90%E6%9C%AC%E5%A6%82%E4%BD%95%E8%AE%A1%E7%AE%97)

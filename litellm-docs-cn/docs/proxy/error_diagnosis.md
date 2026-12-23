@@ -17,7 +17,7 @@
 | `VertexAIException` | Google Vertex AI |
 | 不含提供商名称 | LiteLLM AI 网关 |
 
-在 Anthropic Messages 路由上，不含提供商名称的错误仍可能来自提供商。`/anthropic/` 路由上的提供商错误，其响应体就是 Anthropic 原样返回的内容；而流式请求在提供商超时或断开连接时，得到的错误信息同样不含提供商名称。参见 [Anthropic Messages 路由上的错误](/docs/proxy/error_reference#errors-on-the-anthropic-messages-routes)与[流式错误](/docs/proxy/error_reference#streaming-errors)。
+在 Anthropic Messages 路由上，不含提供商名称的错误仍可能来自提供商。`/anthropic/` 路由上的提供商错误，其响应体就是 Anthropic 原样返回的内容；而流式请求在提供商超时或断开连接时，得到的错误信息同样不含提供商名称。参见 [Anthropic Messages 路由上的错误](/docs/proxy/error_reference#anthropic-messages-%E8%B7%AF%E7%94%B1%E4%B8%8A%E7%9A%84%E9%94%99%E8%AF%AF)与[流式错误](/docs/proxy/error_reference#%E6%B5%81%E5%BC%8F%E9%94%99%E8%AF%AF)。
 
 ## 示例
 

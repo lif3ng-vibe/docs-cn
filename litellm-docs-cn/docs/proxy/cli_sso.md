@@ -135,7 +135,7 @@ SSO 完成后的轮询响应示例：
 
    浏览器页面会要求输入终端打印的验证码。想跳过手动输入，可以让代理[预填验证码](#预填验证码)，或者在浏览器已保存你的 SSO 会话时改用 [`lite login --pkce`](#使用-pkce-进行浏览器登录)，它完全不需要验证码。
 
-   凭据会存入操作系统钥匙串，`lite login` 会告诉你存放位置。在没有钥匙串的机器上，默认写入仅所有者可读写的 `~/.litellm/token.json`。细节与关闭钥匙串存储的方法参见[`lite login` 凭据](./management_cli.md#the-lite-login-credential)。
+   凭据会存入操作系统钥匙串，`lite login` 会告诉你存放位置。在没有钥匙串的机器上，默认写入仅所有者可读写的 `~/.litellm/token.json`。细节与关闭钥匙串存储的方法参见[`lite login` 凭据](./management_cli.md#lite-login-%E7%9A%84%E5%87%AD%E6%8D%AE)。
 
 4. **发起一次测试请求查看模型**
 

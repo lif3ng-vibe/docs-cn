@@ -278,7 +278,7 @@ model_list:
       configurable_clientside_auth_params: ["model_id"]
 ```
 
-向 `my-sagemaker` 发送请求时，如果请求体里带有 `"model_id": "<other-inference-component>"`，就会被路由到该组件；不带 `model_id` 的请求则路由到 `<default-inference-component>`。`general_settings.allow_client_side_credentials: true` 并不构成声明，因此已固定的 `model_id` 依然保持不变。既未设置 `model_id` 也未设置 SageMaker 请求头的部署，仍会使用请求中的 `model_id`。在 1.109.0 之前，请求体中的 `model_id` 会优先于部署上的值。SageMaker 示例参见[在部署上固定推理组件](../providers/aws_sagemaker.md#pin-the-inference-component-on-a-deployment)。
+向 `my-sagemaker` 发送请求时，如果请求体里带有 `"model_id": "<other-inference-component>"`，就会被路由到该组件；不带 `model_id` 的请求则路由到 `<default-inference-component>`。`general_settings.allow_client_side_credentials: true` 并不构成声明，因此已固定的 `model_id` 依然保持不变。既未设置 `model_id` 也未设置 SageMaker 请求头的部署，仍会使用请求中的 `model_id`。在 1.109.0 之前，请求体中的 `model_id` 会优先于部署上的值。SageMaker 示例参见[在部署上固定推理组件](../providers/aws_sagemaker.md#%E4%BB%A5%E5%8F%82%E6%95%B0%E5%BD%A2%E5%BC%8F%E4%BC%A0%E9%80%92%E5%87%AD%E8%AF%81---completion)。
 
 ### 传入提供商特有参数（如区域、项目 ID 等）
 

@@ -394,7 +394,7 @@ general_settings:
 
 ### 健康账号收到 "No deployments available"
 
-如果某个健康账号收到了 `429 No deployments available for selected model`，参见[恢复已有部署的冷却](../tutorials/claude_code_byok.md#model-is-unavailable-for-everyone-after-one-user-hits-their-limit)。
+如果某个健康账号收到了 `429 No deployments available for selected model`，参见[恢复已有部署的冷却](../tutorials/claude_code_byok.md#%E7%9B%B8%E5%85%B3%E6%96%87%E6%A1%A3)。
 
 ### 提供商报错
 

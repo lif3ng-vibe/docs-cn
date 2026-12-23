@@ -156,7 +156,7 @@ curl --location 'http://0.0.0.0:4000/embeddings' \
 
 设置 `cache: True` 且未指定 `supported_call_types` 时，缓存对 `/chat/completions`、`/completions`、`/embeddings`、`/audio/transcriptions`、`/rerank`、`/v1/responses` 和 `/v1/messages` 全部生效。想只对其中部分端点（endpoint）开启，参见[生效的调用类型](./caching_controls.md#控制缓存对哪些调用类型生效chatcompletionembeddings-等)。
 
-在 `/v1/responses` 上，精确匹配缓存以请求体作为键，因此携带 `previous_response_id` 的请求与内联整段对话的请求是两个不同的键，多轮对话的每一轮都是独立的缓存条目。启用[Response ID 安全机制](../response_api.md#response-id-security)（默认开启）后，每次 `POST /v1/responses` 缓存命中都会用新的 nonce 重新加密响应 ID，因此对同一份缓存响应，重复请求会返回不同的 `id` 别名。
+在 `/v1/responses` 上，精确匹配缓存以请求体作为键，因此携带 `previous_response_id` 的请求与内联整段对话的请求是两个不同的键，多轮对话的每一轮都是独立的缓存条目。启用[Response ID 安全机制](../response_api.md#response-id-%E5%AE%89%E5%85%A8)（默认开启）后，每次 `POST /v1/responses` 缓存命中都会用新的 nonce 重新加密响应 ID，因此对同一份缓存响应，重复请求会返回不同的 `id` 别名。
 
 ## 内存缓存
 

@@ -15,7 +15,7 @@ LiteLLM 使用 [cosign](https://docs.sigstore.dev/quickstart/quickstart-cosign/)
 自 2026 年 11 月 15 日的 `v1.111.0-dev.3` 起，所有发布均采用 cosign 无密钥（keyless）签名，包括较旧版本线上的补丁版本（如 `v1.108.10` 及之后）。这种方式不存储任何签名密钥：每次发布运行都会从 Sigstore 获得一张绑定 LiteLLM 发布工作流的短期证书，签名则记录在公开的 Rekor 透明日志中。有效签名对应的证书身份（certificate identity）为 `https://github.com/BerriAI/project-releaser/.github/workflows/release.yml@refs/heads/main`，OIDC 签发者为 `https://token.actions.githubusercontent.com`。`ghcr.io/berriai/litellm/chart/litellm` 处的 Helm chart 也以同样方式签名。
 
 :::warning[2026 年 11 月 15 日之前发布的版本]
-更早的版本保留其发布时所用的密钥签名，而 `cosign verify --key` 无法用于无密钥签名的版本。2026 年 10 月 24 日至 11 月 15 日之间发布的版本使用 [commit `e82a3c6`](https://github.com/BerriAI/litellm/commit/e82a3c646908ba0a6ee0beddc4310d7a6cac4065) 中的密钥签名，其 `cosign.pub` 的 SHA-256 指纹为 `e3fe3e08c44b16407fe0b37c43b4f8b603b3a0f4ee74c29e647bc022d762c2c0`。更早的版本使用 [commit `0112e53`](https://github.com/BerriAI/litellm/commit/0112e53046018d726492c814b3644b7d376029d0) 中的上一把密钥签名。在 [2026 年 10 月 21 日安全事件](/blog/security-incident-oct-21-2026#image-signing-key-rotation)之后，这把密钥已于 2026 年 10 月 23 日轮换。对这把密钥的签名，只应信任 2026 年 10 月 21 日 `v1.107.0` 发布之前上线的镜像。[镜像签名公告](https://github.com/BerriAI/litellm/discussions/48242)列出了各版本分别携带哪种签名。
+更早的版本保留其发布时所用的密钥签名，而 `cosign verify --key` 无法用于无密钥签名的版本。2026 年 10 月 24 日至 11 月 15 日之间发布的版本使用 [commit `e82a3c6`](https://github.com/BerriAI/litellm/commit/e82a3c646908ba0a6ee0beddc4310d7a6cac4065) 中的密钥签名，其 `cosign.pub` 的 SHA-256 指纹为 `e3fe3e08c44b16407fe0b37c43b4f8b603b3a0f4ee74c29e647bc022d762c2c0`。更早的版本使用 [commit `0112e53`](https://github.com/BerriAI/litellm/commit/0112e53046018d726492c814b3644b7d376029d0) 中的上一把密钥签名。在 [2026 年 10 月 21 日安全事件](https://docs.litellm.ai/blog/security-incident-oct-21-2026#image-signing-key-rotation)之后，这把密钥已于 2026 年 10 月 23 日轮换。对这把密钥的签名，只应信任 2026 年 10 月 21 日 `v1.107.0` 发布之前上线的镜像。[镜像签名公告](https://github.com/BerriAI/litellm/discussions/48242)列出了各版本分别携带哪种签名。
 :::
 
 ## 验证镜像签名
@@ -187,7 +187,7 @@ LiteLLM 已改用 PEP 440 / semver 版本方案，稳定版现在以普通的 `v
 
 ### 运行时用户与入口点
 
-[LiteLLM v1.111.0](/release_notes/v1.111.0/v1-111-0) 合并了 Docker 镜像。从该版本起，标准 `litellm` 镜像默认以 UID/GID `65532:65532` 运行。v1.111.0 之前，如需默认非 root，请在可用的场景改用单独的 `litellm-non_root` 镜像。标签与升级指引见 [Docker 快速上手](./docker_quick_start.md#non-root-docker-image)。
+[LiteLLM v1.111.0](https://docs.litellm.ai/release_notes/v1.111.0/v1-111-0) 合并了 Docker 镜像。从该版本起，标准 `litellm` 镜像默认以 UID/GID `65532:65532` 运行。v1.111.0 之前，如需默认非 root，请在可用的场景改用单独的 `litellm-non_root` 镜像。标签与升级指引见 [Docker 快速上手](./docker_quick_start.md#non-root-docker-image)。
 
 合并后镜像的入口点接受 `proxy`、`gateway`、`backend`、`ui`、`migrations`、`metrics` 或 `collector` 作为第一个参数。不传参数，或传入 `--config` 这类 CLI 标志，则启动完整的代理。请保留该入口点；在 Kubernetes 中通过 `args` 选择组件。
 
@@ -203,7 +203,7 @@ docker image inspect "$LITELLM_IMAGE" \
 ## 延伸阅读
 
 - [CI/CD v2 公告](https://docs.litellm.ai/blog/ci-cd-v2-improvements)——介绍 LiteLLM 的签名基础设施
-- [无密钥签名](/blog/security-incident-oct-21-2026#keyless-signing)——2026 年 10 月 21 日事件博文解释了为何不再存储签名密钥
+- [无密钥签名](https://docs.litellm.ai/blog/security-incident-oct-21-2026#keyless-signing)——2026 年 10 月 21 日事件博文解释了为何不再存储签名密钥
 - [镜像签名公告](https://github.com/BerriAI/litellm/discussions/48242)——列出了各版本分别用哪把密钥签名
 - [部署概览](./deploy.md)——Helm、Terraform 与参考架构指南入口
 - [cosign 文档](https://docs.sigstore.dev/quickstart/quickstart-cosign/)——签名验证与密钥管理
