@@ -1,3 +1,8 @@
+---
+title: "LiteLLM AI 网关上的 Qualifire 防护栏"
+sidebar_label: "Qualifire"
+description: "在 LiteLLM AI 网关上通过 Qualifire 检测提示注入、幻觉、PII 与有害内容，并提供评估与自定义断言。"
+---
 import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';

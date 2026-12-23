@@ -1,3 +1,8 @@
+---
+title: "LiteLLM AI 网关上的 DynamoAI 防护栏"
+sidebar_label: "DynamoAI 防护栏"
+description: "在 LiteLLM AI 网关上为 LLM 输入与输出添加 DynamoAI 内容审核与策略执行，支持策略 ID 与自定义 API 基址。"
+---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

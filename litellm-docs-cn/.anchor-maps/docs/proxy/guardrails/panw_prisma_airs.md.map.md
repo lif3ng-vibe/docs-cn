@@ -19,3 +19,4 @@ Streaming | 流式 | 流式
 MCP Tool Security | MCP 工具安全 | mcp-工具安全
 Scanning MCP tool results | 扫描 MCP 工具结果 | 扫描-mcp-工具结果
 Current Limitations | 当前限制 | 当前限制
+Masked Response Details on Block | 阻断时的脱敏详情 | 阻断时的脱敏详情

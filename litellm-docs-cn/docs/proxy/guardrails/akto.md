@@ -1,3 +1,9 @@
+---
+title: "LiteLLM AI 网关上的 Akto 防护栏"
+sidebar_label: "Akto"
+description: "为 LiteLLM AI 网关接入 Akto 运行时安全：在线检查请求、响应与 MCP 调用，随后拦截或仅监控不拦截。"
+---
+
 # Akto
 
 将 [Akto](https://www.akto.io/) 作为防护栏（guardrail）提供商，为经由代理转发的所有 LLM 流量提供运行时安全防护。Akto 专为保障自主与智能体（agentic）AI 系统而构建：它在线检查每一个请求与响应，为交互评定风险分，并执行策略决策，在有害动作、数据泄露与不安全行为发生之前就予以拦截。

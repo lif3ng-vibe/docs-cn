@@ -6,7 +6,7 @@ LiteLLM 代理（Proxy）使用 PostgreSQL 数据库存储各类信息。数据�
 
 ## DB Schema 链接
 
-完整的 DB Schema 可在[这里](https://github.com/BerriAI/litellm/blob/main/schema.prisma)查看。
+完整的 DB Schema 可在[这里](https://github.com/BerriAI/litellm/blob/main/litellm/proxy-extras/litellm_proxy_extras/schema.prisma)查看。
 
 ## 数据库表
 
@@ -49,7 +49,7 @@ LiteLLM 代理（Proxy）使用 PostgreSQL 数据库存储各类信息。数据�
 | LiteLLM_SpendLogs | 记录所有 API 请求的详细日志。存储 Token 用量、花费与耗时信息，追踪使用了哪些模型和密钥。 | **中 - 由定时批处理任务写入** |
 | LiteLLM_DailyUserSpend 及同系列表（DailyTeamSpend、DailyOrgSpend、DailyTagSpend、DailyEndUserSpend、DailyAgentSpend） | 按用户、团队、组织、标签、终端用户与智能体预先聚合的每日花费汇总；Admin UI 的用量视图直接读取这些聚合数据，而不再扫描 SpendLogs。 | 低 - 每个实体每天一行，批量更新 |
 | LiteLLM_DailyGatewayRequests | 由请求指标中间件在 ASGI 边缘记录的成功与失败请求计数，以日期、类别和路由为键。支撑用量页上的"成功请求"与"失败请求"卡片，以及"按端点分组的网关请求"图表；参见[网关请求计数](./endpoint_activity.md#网关请求计数)。 | 低 - 每条路由每天一行，批量更新 |
-| LiteLLM_AuditLog | 追踪系统配置的变更。记录变更者与修改内容，保留团队、用户与模型的更新历史。 | **默认关闭**，**高 - 实体每次变更都会写入** |
+| LiteLLM_AuditLog | 追踪系统配置的变更。记录变更者与修改内容，保留团队、用户与模型的更新历史。 | **持有企业版许可证时默认开启，否则关闭**（参见[审计日志](./audit_logs.md)），**高 - 实体每次变更都会写入** |
 
 ## 禁用 `LiteLLM_SpendLogs`
 

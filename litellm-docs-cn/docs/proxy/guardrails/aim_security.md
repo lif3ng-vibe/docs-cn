@@ -1,3 +1,9 @@
+---
+title: "LiteLLM AI 网关上的 Aim Security 防护栏"
+sidebar_label: "Aim Security"
+description: "为 LiteLLM AI 网关接入 Aim Security 防护栏：创建 Aim Guard、调整其检测项，并按虚拟密钥别名设置逐密钥策略。"
+---
+
 import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -79,18 +85,18 @@ curl -i http://localhost:4000/v1/chat/completions \
   -d '{
     "model": "{{openai_small}}",
     "messages": [
-      {"role": "user", "content": "hi my email is ishaan@berri.ai"}
+      {"role": "user", "content": "hi my email is bob@example.com"}
     ],
     "guardrails": ["aim-protected-app"]
   }'
 ```
 
-如果配置正确，`ishaan@berri.ai` 会被 Aim Guard 识别为 PII，你将收到类似如下的响应，状态码为 `400 Bad Request`：
+如果配置正确，`bob@example.com` 会被 Aim Guard 识别为 PII，你将收到类似如下的响应，状态码为 `400 Bad Request`：
 
 ```json
 {
   "error": {
-    "message": "\"ishaan@berri.ai\" detected as email",
+    "message": "\"bob@example.com\" detected as email",
     "type": "None",
     "param": "None",
     "code": "400"
@@ -149,7 +155,7 @@ Aim Guard 提供针对具体用户的防护栏策略，让你可以为单个用�
 ```shell
 curl -i http://localhost:4000/v1/chat/completions \
   -H "Content-Type: application/json" \
-  -H "x-aim-user-email: ishaan@berri.ai" \
+  -H "x-aim-user-email: bob@example.com" \
   -d '{
     "model": "{{openai_small}}",
     "messages": [

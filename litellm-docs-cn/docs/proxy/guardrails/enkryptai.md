@@ -1,3 +1,8 @@
+---
+title: "LiteLLM AI 网关上的 EnkryptAI 防护栏"
+sidebar_label: "EnkryptAI 防护栏"
+description: "在 LiteLLM AI 网关上为 LLM 输入与输出添加 EnkryptAI 内容审核与安全检查，支持自定义策略与可观测性。"
+---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

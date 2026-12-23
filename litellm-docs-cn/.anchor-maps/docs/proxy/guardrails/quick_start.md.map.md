@@ -39,3 +39,4 @@ Specification | 规格说明 | 规格说明
 `guardrails` Request Parameter | `guardrails` 请求参数 | guardrails-请求参数
 Format Options | 格式选项 | 格式选项
 Type Definition | 类型定义 | 类型定义
+Refuse to start when a guardrail fails to load | 防护栏加载失败时拒绝启动 | 防护栏加载失败时拒绝启动

@@ -1,3 +1,9 @@
+---
+title: "LiteLLM AI 网关上的 Noma Security 防护栏"
+sidebar_label: "Noma Security"
+description: "通过 noma_v2 在 LiteLLM AI 网关上接入 Noma Security 的内容审核与安全防护栏，包括 MCP 调用模式与仅监控模式。"
+---
+
 import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';

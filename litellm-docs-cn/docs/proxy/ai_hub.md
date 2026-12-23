@@ -1,3 +1,7 @@
+---
+keywords: [gateway ai hub, model hub, ai hub]
+---
+
 import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -6,7 +10,7 @@ import TabItem from '@theme/TabItem';
 
 在组织内共享模型与智能体（agent），让开发者一眼看到有哪些可用资源，无需重复构建。
 
-此功能**自 v1.74.3-stable 起可用**。
+<SinceVersion v="1.74.3-stable" />
 
 ## 概览
 
@@ -69,9 +73,7 @@ import TabItem from '@theme/TabItem';
 
 ## 智能体（Agents）
 
-:::info
-智能体仅在 v1.79.4-stable 及以上版本可用。
-:::
+<SinceVersion v="1.80.0-stable.1" />
 
 在组织内共享预构建的智能体（agent，遵循 A2A，即 Agent-to-Agent 规范）。用户可以直接发现并使用这些智能体，无需重复构建。
 

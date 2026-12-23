@@ -1,3 +1,8 @@
+---
+title: "LiteLLM AI 网关上的防护栏负载均衡"
+sidebar_label: "防护栏负载均衡"
+description: "在 LiteLLM AI 网关上把防护栏调用负载均衡到多份部署，支持加权路由与 Bedrock Guardrails 的多账号配置。"
+---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -57,7 +62,7 @@ guardrails:
   # First Bedrock guardrail - AWS Account 1
   - guardrail_name: "content-filter"
     litellm_params:
-      guardrail: bedrock/guardrail
+      guardrail: bedrock
       mode: "pre_call"
       guardrailIdentifier: "abc123"
       guardrailVersion: "1"
@@ -68,7 +73,7 @@ guardrails:
   # Second Bedrock guardrail - AWS Account 2
   - guardrail_name: "content-filter"
     litellm_params:
-      guardrail: bedrock/guardrail
+      guardrail: bedrock
       mode: "pre_call"
       guardrailIdentifier: "def456"
       guardrailVersion: "1"
@@ -164,7 +169,7 @@ guardrails:
   # 80% of traffic
   - guardrail_name: "content-filter"
     litellm_params:
-      guardrail: bedrock/guardrail
+      guardrail: bedrock
       mode: "pre_call"
       guardrailIdentifier: "primary-guard"
       guardrailVersion: "1"
@@ -173,7 +178,7 @@ guardrails:
   # 20% of traffic
   - guardrail_name: "content-filter"
     litellm_params:
-      guardrail: bedrock/guardrail
+      guardrail: bedrock
       mode: "pre_call"
       guardrailIdentifier: "secondary-guard"
       guardrailVersion: "1"
@@ -222,7 +227,7 @@ guardrails:
   # AWS Account 1 - US East
   - guardrail_name: "bedrock-content-filter"
     litellm_params:
-      guardrail: bedrock/guardrail
+      guardrail: bedrock
       mode: "during_call"
       guardrailIdentifier: "guard-us-east"
       guardrailVersion: "DRAFT"
@@ -233,7 +238,7 @@ guardrails:
   # AWS Account 2 - US West
   - guardrail_name: "bedrock-content-filter"
     litellm_params:
-      guardrail: bedrock/guardrail
+      guardrail: bedrock
       mode: "during_call"
       guardrailIdentifier: "guard-us-west"
       guardrailVersion: "DRAFT"
@@ -244,7 +249,7 @@ guardrails:
   # AWS Account 3 - EU West
   - guardrail_name: "bedrock-content-filter"
     litellm_params:
-      guardrail: bedrock/guardrail
+      guardrail: bedrock
       mode: "during_call"
       guardrailIdentifier: "guard-eu-west"
       guardrailVersion: "DRAFT"

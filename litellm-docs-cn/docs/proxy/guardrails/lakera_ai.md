@@ -1,10 +1,32 @@
+---
+title: "LiteLLM AI 网关上的 Lakera AI 防护栏"
+sidebar_label: "Lakera AI"
+description: "在 LiteLLM AI 网关上用 Lakera Guard 拦截提示注入并遮蔽 PII：config.yaml 配置，外加 pre_call、during_call 与 post_call 三种模式。"
+---
+
 import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 # Lakera AI
 
-**支持的端点**：Lakera v2 集成仅支持**对话补全**（chat completions）端点（`/v1/chat/completions`），不支持 Responses API、`/v1/messages`、MCP、A2A 或其他代理端点。
+## 端点覆盖范围
+
+以下请求字段已在 LiteLLM 1.110.3 上以 `pre_call` 模式用 Lakera v2 完成验证。
+
+| 端点 | 被筛查的请求文本 |
+| --- | --- |
+| Chat Completions（`/v1/chat/completions`） | `messages` 中的用户消息文本 |
+| Responses（`/v1/responses`） | 输入消息中的字符串 `input` 与 `input_text` 内容块 |
+| Anthropic Messages（`/v1/messages`） | `messages` 中的用户文本内容块。顶层 `system` 字段不在检查范围内。 |
+| Embeddings（`/v1/embeddings`） | 以字符串或字符串列表形式提供的 `input` |
+| Moderations（`/v1/moderations`） | 字符串 `input` |
+| Speech（`/v1/audio/speech`） | `input` 中待合成的文本 |
+| Image generation（`/v1/images/generations`） | `prompt` 中的文本 |
+
+对 Responses 请求，Lakera v2 在构建检查请求时还会把 `instructions` 当作一条系统消息处理，`skip_system_message_in_guardrail` 设置同样作用于这条消息。在 1.110.3 的测试中，只有 `instructions` 里含被标记文本的请求仍到达了模型提供商，因此仅凭该字段的拦截行为未经验证。
+
+对非流式对话补全，`post_call` 从 `choices[].message.content` 读取助手文本。Responses 原生的 `output[]` 与 Anthropic Messages 响应的 `content[]` 不在这项输出检查范围内。MCP 工具调用与 A2A 智能体消息也不在上面已验证的覆盖范围内。
 
 ## 快速上手
 ### 1. 在 LiteLLM config.yaml 中定义防护栏
@@ -44,7 +66,7 @@ guardrails:
 #### `mode` 的可取值
 
 - `pre_call`：在 LLM 调用**之前**运行，检查**输入**
-- `post_call`：在 LLM 调用**之后**运行，检查**输入与输出**
+- `post_call`：在非流式对话补全调用之后，检查聊天消息与助手回复
 - `during_call`：在 LLM 调用**期间**运行，检查**输入**。与 `pre_call` 相同，但与 LLM 调用并行执行，防护栏检查完成后才会返回响应
 
 ### 2. 启动 LiteLLM 网关
@@ -61,16 +83,16 @@ litellm --config config.yaml --detailed_debug
 <Tabs>
 <TabItem label="失败的调用" value = "not-allowed">
 
-预期这次调用会失败，因为请求中的 `ishaan@berri.ai` 属于 PII（个人身份信息）
+预期这次调用会失败，因为请求中的 `bob@example.com` 属于 PII（个人身份信息）
 
 ```shell showLineNumbers title="Curl Request"
 curl -i http://localhost:4000/v1/chat/completions \
   -H "Content-Type: application/json" \
-  -H "Authorization: Bearer sk-npnwjPQciVRok5yNZgKmFQ" \
+  -H "Authorization: Bearer sk-your-key" \
   -d '{
     "model": "{{openai_small}}",
     "messages": [
-      {"role": "user", "content": "hi my email is ishaan@berri.ai"}
+      {"role": "user", "content": "hi my email is bob@example.com"}
     ],
     "guardrails": ["lakera-guard"]
   }'
@@ -121,7 +143,7 @@ curl -i http://localhost:4000/v1/chat/completions \
 ```shell showLineNumbers title="Curl Request"
 curl -i http://localhost:4000/v1/chat/completions \
   -H "Content-Type: application/json" \
-  -H "Authorization: Bearer sk-npnwjPQciVRok5yNZgKmFQ" \
+  -H "Authorization: Bearer sk-your-key" \
   -d '{
     "model": "{{openai_small}}",
     "messages": [
@@ -153,7 +175,7 @@ guardrails:
       # breakdown: Optional[bool] = True,
       # metadata: Optional[Dict] = None,
       # dev_info: Optional[bool] = True,
-      # on_flagged: Optional[str] = "block",  # "block", "monitor", or "inject_system_message"
+      # on_flagged: Optional[str] = "block",  # "block", "mask", "monitor", or "inject_system_message"
       # advisory_system_message: Optional[str] = None,  # custom template, only used with on_flagged: "inject_system_message"
       # skip_system_message_in_guardrail: Optional[bool] = None,  # exclude role: system from Lakera's inspection
       # skip_tool_message_in_guardrail: Optional[bool] = None,  # exclude role: tool from Lakera's inspection
@@ -167,7 +189,8 @@ guardrails:
 - `metadata`：(Optional[Dict]) 可以给筛查请求附加元数据标签，以一个对象的形式存在，其中可包含任意键值对。
 - `dev_info`：(Optional[bool]) 设为 true 时，响应会返回一个对象，包含 Lakera Guard 构建版本的开发者信息。
 - `on_flagged`：(Optional[str]) 内容被标记时采取的动作，默认为 `"block"`。
-  - `"block"`：检测到违规时抛出 HTTP 400 异常（默认行为）
+  - `"block"`：检测到违规时抛出 HTTP 400 异常，仅命中 PII 的检测同样如此（默认行为）。
+  - `"mask"`：当 Lakera 只标记 PII 时，把每处命中替换为 `[MASKED <TYPE>]`，并让请求继续进行。任何其他违规仍会抛出 HTTP 400 异常；`mode: during_call` 下的 PII 也是如此，因为该模式运行得太晚，已来不及对发出的请求做掩码。要求 `payload` 与 `breakdown` 保持 `true`。较早版本在 `"block"` 下就是这个行为，想保留该行为请改用 `"mask"`。
   - `"monitor"`：记录违规但放行请求，便于在不拦截合法请求的情况下调整安全策略。
   - `"inject_system_message"`：向请求追加一条提示性系统消息，让真正的 LLM 调用继续进行（HTTP 200），既不拦截也不无声放行。工作原理与限制见下文 [Advisory 模式](#advisory-模式)。
 - `advisory_system_message`：(Optional[str]) 自定义提示消息模板，仅在 `on_flagged: "inject_system_message"` 时使用。必须是合法的 `str.format()` 字符串，且包含真实的 `{reason}` 占位符（转义写法 `{{reason}}` 会被拒绝）；模板非法时会在配置防护栏的阶段直接报错，而不是等到第一条被标记的请求才报错。未设置时使用内置的通用消息。
@@ -176,7 +199,7 @@ guardrails:
 
 大多数其他防护栏通过直接挂在原始请求上的钩子运行，Lakera v2 与它们不同，会直接支持这两个跳过开关；大多数直挂钩子的防护栏并不支持。各防护栏的整体情况见[跳过开关的适用范围](./quick_start#这些跳过开关的适用范围)。
 
-就地掩码会同时保留两个跳过开关以及消息上的所有其他字段（工具消息的 `tool_call_id`、助手消息的 `tool_calls`、`name`、`cache_control` 等）：只有消息自身的 `content` 会被改写，被任一跳过开关排除的消息会原封不动地留在原位，而不是被丢弃。在两类更窄的场景下，由于脱敏后的结果无法安全写回，Lakera v2 仍会退回到拦截而非掩码：一是消息携带非字符串（多模态）内容，二是请求在对话补全 `messages` 之外混用 Responses API 的 `input` 字段，或带有 Responses API 的 `instructions` 字段，因为这两种情况下掩码没有可以安全作用的单一字段。
+设 `on_flagged` 为 `"mask"`、`"monitor"` 或 `"inject_system_message"` 时，仅命中 PII 的标记会被就地掩码。就地掩码会同时保留两个跳过开关以及消息上的所有其他字段（工具消息的 `tool_call_id`、助手消息的 `tool_calls`、`name`、`cache_control` 等）：只有消息自身的 `content` 会被改写，被任一跳过开关排除的消息会原封不动地留在原位，而不是被丢弃。在两类更窄的场景下，由于脱敏后的结果无法安全写回，Lakera v2 仍会退回到拦截而非掩码：一是消息携带非字符串（多模态）内容，二是请求在对话补全 `messages` 之外混用 Responses API 的 `input` 字段，或带有 Responses API 的 `instructions` 字段，因为这两种情况下掩码没有可以安全作用的单一字段。
 
 ## Advisory 模式
 

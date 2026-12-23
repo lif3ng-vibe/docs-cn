@@ -1,3 +1,7 @@
+---
+displayed_sidebar: tutorialSidebar
+---
+
 # CLI 参数
 
 本页汇总了 LiteLLM 代理服务器（proxy server）支持的全部命令行界面（CLI）参数。
@@ -64,7 +68,8 @@
 ### --keepalive_timeout
    - **默认值**：`None`
    - **类型**：`int`
-   - 以秒为单位设置 uvicorn 的 keepalive 超时（对应 uvicorn 的 timeout_keep_alive 参数）。
+   - 以秒为单位设置 uvicorn 的 keepalive 超时（对应 uvicorn 的 timeout_keep_alive 参数）。uvicorn 的默认值是 5 秒。当上游有会复用连接的负载均衡器时，应把该值设置为高于负载均衡器的空闲超时，参见 [Keepalive 超时](./server_tuning.md#keepalive-timeout)。
+   - `--run_gunicorn` 会忽略该参数，其 worker 沿用 Gunicorn 的 2 秒 keep-alive。
    - **用法**：
      ```shell
      litellm --keepalive_timeout 30
@@ -74,6 +79,32 @@
     export KEEPALIVE_TIMEOUT=30
     litellm
     ```
+
+### --log_pipelined_requests
+
+该布尔开关默认关闭。设置 `--log_pipelined_requests` 或 `LOG_PIPELINED_REQUESTS=True` 后，当某个连接在上一个响应尚未结束时又到达新的 HTTP/1.1 请求，代理会记录一条警告。代理会保持该连接打开，并按顺序处理这些请求。如果同时开启记录与重置，[`--reset_pipelined_requests`](#--reset_pipelined_requests) 优先生效。
+
+### --reset_pipelined_requests
+
+该布尔开关默认关闭。设置 `--reset_pipelined_requests` 或 `RESET_PIPELINED_REQUESTS=True` 后，当新的请求在上一个响应尚未结束时到达，代理会重置该连接，并在每次重置时记录一条包含对端地址的警告。刻意进行流水线（pipelining）请求的客户端同样会被重置。当然，客户端在每个响应结束后仍可以继续复用连接。
+
+支持该行为的服务器参见[流水线请求](./server_tuning.md#pipelined-requests)。
+
+### --max_request_header_size
+
+默认为 `16384` 字节（16 KiB）。接受正整数，可通过 `--max_request_header_size` 或环境变量 `MAX_REQUEST_HEADER_SIZE` 设置；显式的 CLI 取值优先于环境变量。
+
+```shell
+litellm --config config.yaml --max_request_header_size 131072
+```
+
+```shell
+MAX_REQUEST_HEADER_SIZE=131072 litellm --config config.yaml --run_gunicorn
+```
+
+仅当默认的 Uvicorn 服务器或 `--run_gunicorn` 下的 Uvicorn worker 使用 h11 时生效。设置该 CLI 开关或环境变量不会影响 Uvicorn 的解析器自动选择：安装了 httptools 时，Uvicorn 通常会选用它并忽略该设置；选用 h11 时，其默认缓冲区为 16 KiB，该设置修改的就是这块缓冲区。在 `--run_hypercorn` 和 `--run_granian` 下被忽略。
+
+该参数对应 Uvicorn 的 `h11_max_incomplete_event_size`，即为不完整 HTTP 事件缓冲的字节数。[Uvicorn 文档记载其默认值为 16384 字节](https://uvicorn.dev/settings/#implementation)。它并不是对每个完整请求头块总大小的硬性限制：一个很大的请求头块若一次性读入就能通过，若分段到达或分多个 TLS 记录到达则会返回 `400 Invalid HTTP request received.`。如果上游网关会附加较大的身份标识请求头，请调大该值；它不会改变该网关自身强制的限制。
 
 ### --timeout_worker_healthcheck
    - **默认值**：`None`（沿用 uvicorn 自身的默认值 5 秒）
@@ -95,6 +126,7 @@
    - **默认值**：`None`
    - **类型**：`int`
    - worker 处理完该数量的请求后重启。有助于缓解内存随时间增长的问题。
+   - 每次回收都会断开位于 keep-alive 反向代理背后的请求，并且自 v1.108.0 起，还会取消在 `GRACEFUL_SHUTDOWN_TIMEOUT` 之后仍在运行的请求。只应把它作为内存增长问题的最后手段使用，参见[回收 worker](./server_tuning.md#recycle-workers)。
    - uvicorn：映射到 `limit_max_requests`
    - gunicorn：映射到 `max_requests`
    - **用法**：
@@ -442,6 +474,15 @@ database:
      litellm --use_prisma_db_push
      ```
 
+### --check_migrations_against_existing_data
+   - **默认值**：`False`
+   - **类型**：`bool`（开关）
+   - 在 `DATABASE_URL` 上对本版本的待执行迁移做演练（dry run）：真实的 SQL 会在一个最终回滚的事务里运行，因此 PostgreSQL 会报告会导致升级失败的行或 schema，然后退出。退出码 0 会列出每个迁移及其耗时，2 则打印 PostgreSQL 的报错。该操作会持有与升级相同的锁，请在低峰期运行。需要 `DATABASE_URL`。参见[数据库迁移](https://docs.litellm.ai/docs/proxy/database_migrations)。
+   - **用法**：
+     ```shell
+     litellm --check_migrations_against_existing_data
+     ```
+
 ## 调试
 
 ### --debug
@@ -475,7 +516,7 @@ database:
 ### --local
    - **默认值**：`False`
    - **类型**：`bool`（开关）
-   - 用于本地调试。
+   - 仅为向后兼容保留的空操作（no-op）开关。
    - **用法**：
      ```shell
      litellm --local
@@ -485,7 +526,7 @@ database:
 
 ### --test
    - **类型**：`bool`（开关）
-   - 对代理的对话补全 URL 发起一次测试请求。
+   - 向本地代理发送一次测试性的对话补全请求（使用 `--host` 和 `--port`，若设置了 `LITELLM_MASTER_KEY` 则使用它）。
    - **用法**：
      ```shell
      litellm --test

@@ -1,3 +1,9 @@
+---
+title: "LiteLLM AI 网关上的 Zscaler AI Guard"
+sidebar_label: "Zscaler AI Guard"
+description: "通过 LiteLLM AI 网关对提示词与响应执行 Zscaler AI Guard 策略，支持按团队或密钥及用户详情设置自定义策略 ID。"
+---
+
 # Zscaler AI Guard
 
 ## 概述
@@ -164,3 +170,38 @@ policy_id = (
 ```
 {"zguard_policy_id": 100}
 ```
+
+## 9. 流式响应（可选）
+
+`post_call` 防护栏也会扫描 `/v1/chat/completions`、`/v1/messages` 和 `/v1/responses` 上的流式响应。默认情况下，LiteLLM 会在文本到达时即流式转发给客户端，并每 5 个 chunk 把目前已累积的文本发送给 Zscaler AI Guard。一次拦截会以错误事件终止流，因此在拦截扫描之前已到达的文本已经发给了客户端。
+
+要改变这一行为，可在防护栏的 `litellm_params` 下设置以下键；在管理界面添加或编辑防护栏时，也可以把它们放到 **Optional params** 下。
+
+| 设置 | 默认值 | 作用 |
+|---|---|---|
+| `streaming_buffer_until_moderated` | `false` | 暂存流式文本，直到 Zscaler AI Guard 放行完整响应，被拦截的响应因此不会到达客户端。在流结束前客户端看不到任何文本。被拦截时，`/v1/chat/completions` 和 `/v1/messages` 返回 HTTP 400，`/v1/responses` 返回 `response.failed` 事件。 |
+| `streaming_buffer_release_on_scan` | `false` | 配合 `streaming_buffer_until_moderated` 使用：每次扫描通过后即放行已暂存的文本，而不是等到流结束。 |
+| `streaming_end_of_stream_only` | `false` | 只对完整响应扫描一次，而不是每隔几个 chunk 扫描一次。文本仍实时流式输出且不被暂存，因此拦截只会在完整响应之后追加一个错误事件。 |
+| `streaming_sampling_rate` | `5` | 每 N 个 chunk 扫描一次。`1` 表示每个 chunk 之前都扫描，能更早拦下被标记的响应，但每个 chunk 都会产生一次 Zscaler AI Guard 调用。 |
+| `streaming_scan_in_background` | `false` | 抽样扫描运行时继续流式输出，而不是暂停等待。扫描返回时若被拦截，流仍会终止。已开启暂存或仅在流结束时扫描时，该设置会被忽略。 |
+
+```yaml
+guardrails:
+  - guardrail_name: "zscaler-ai-guard-post-guard"
+    litellm_params:
+      guardrail: zscaler_ai_guard
+      mode: "post_call"
+      api_key: os.environ/ZSCALER_AI_GUARD_API_KEY
+      policy_id: os.environ/ZSCALER_AI_GUARD_POLICY_ID
+      streaming_buffer_until_moderated: true   # hold the stream until AI Guard allows it
+```
+
+在 `/v1/messages` 上，LiteLLM 会在 15 秒无输出后发送一个 `ping` 事件，这会把 HTTP 状态码固定为 200。缓冲的响应若在第一个 `ping` 之后才被拦截，仍然不会发送任何文本，但拦截以 `error` 事件的形式到达，而不是 HTTP 400。
+
+如果一个请求会运行多个 `post_call` 防护栏，请把带缓冲的 Zscaler 防护栏排在最前面。实时流式输出、中途拦截的防护栏只会把截断后的文本留给带缓冲的防护栏扫描，Zscaler AI Guard 可能会放行这一部分。在策略流水线中，除非 `streaming_buffer_until_moderated` 设为 `false`，否则 Zscaler 步骤会暂存流。
+
+Zscaler AI Guard 可能先放行部分文本，等响应内容到得更多之后，再拦截同一批文本。如果被标记的文本绝不能到达客户端，请使用 `streaming_buffer_until_moderated: true`，且不要设置 `streaming_buffer_release_on_scan`。
+
+`/v1/chat/completions` 和 `/v1/responses` 上的缓冲响应在响应结束前不会发送任何内容。如果 LiteLLM 前面的负载均衡器会关闭空闲连接，请把它的空闲超时调到高于最长响应的时长。
+
+每次扫描都是对目前已累积全部文本的一次 Zscaler AI Guard 调用，因此 `streaming_sampling_rate` 越低，每个流式响应产生的调用越多。对某项设置无效的值（例如 `streaming_sampling_rate: 0`）会被忽略，并在代理日志中给出警告。这些设置也可以放在 `optional_params` 下。如果两处设置了同一个键，顶层值优先生效；顶层值缺失或无效时，采用 `optional_params` 下的值，再不行就用默认值。

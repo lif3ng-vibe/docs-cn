@@ -1,3 +1,8 @@
+---
+title: "LiteLLM 网关上的提示注入检测"
+sidebar_label: "内存中提示注入检测"
+description: "在 LiteLLM AI 网关上通过内存中的相似度检查或调用 LLM API 检查来检测提示注入，覆盖 chat、messages 与 responses 端点。"
+---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

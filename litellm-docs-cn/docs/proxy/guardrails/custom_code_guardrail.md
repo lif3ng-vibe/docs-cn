@@ -1,3 +1,8 @@
+---
+title: "LiteLLM AI 网关上的自定义代码防护栏"
+sidebar_label: "自定义代码防护栏"
+description: "在 LiteLLM AI 网关上以沙箱化的类 Python 代码编写防护栏逻辑，内置正则与 JSON 辅助函数，用于拦截或标记请求。"
+---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -228,14 +233,14 @@ guardrails:
     "body": None,
     "headers": {},
     "success": False,
-    "error": "Blocked URL: URL targets a blocked address (169.254.169.254). If this is a legitimate internal service, add the host to `user_url_allowed_hosts` in litellm_settings."
+    "error": "Blocked URL: URL targets a blocked address (10.0.0.12). For a trusted internal service, add the URL hostname to `general_settings.user_url_allowed_hosts`."
 }
 ```
 
-要让防护栏调用内部服务，请在 `litellm_settings` 下列出其主机名（按 URL 中的写法填写，URL 带端口时须连同端口一并写上）：
+要让防护栏调用受信任的内部服务，请把该服务的 URL 主机名加入 `general_settings.user_url_allowed_hosts`。可以带上端口，从而只放行该端口。
 
 ```yaml
-litellm_settings:
+general_settings:
   user_url_allowed_hosts:
     - moderation.corp.internal
     - 10.0.0.12:8080

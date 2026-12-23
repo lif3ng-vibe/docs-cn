@@ -119,4 +119,5 @@ LiteLLM 中有两个相关概念：
 - [虚拟密钥](./virtual_keys.md)：创建和管理 API 密钥
 - [基于角色的访问控制](./access_control.md)：组织、团队与用户角色
 - [模型访问组](./model_access_groups.md)：基于配置文件的模型访问组
+- [将身份映射到访问组](https://docs.litellm.ai/docs/proxy/jwt_access_group_rules)：从 JWT 声明授予访问组
 - [MCP 控制](../mcp_control.md)：MCP 服务器配置与访问控制

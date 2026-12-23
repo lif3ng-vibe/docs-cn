@@ -1,9 +1,37 @@
+---
+title: YAML 配置
+sidebar_label: YAML
+description: 在 config.yaml 中配置 LiteLLM 的模型、路由、日志与服务器设置。
+---
+
 import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+import SinceVersion from '@site/src/components/SinceVersion';
+import GitHubSourceCard from '@site/src/components/GitHubSourceCard';
 
-# Config.yaml
-在 config.yaml 上设置模型列表、`api_base`、`api_key`、`temperature` 以及代理服务器设置（`master-key`）。
+# YAML 配置 {#configyaml}
+
+使用 `config.yaml` 定义模型、提供商凭据、路由、日志和服务器设置。请把该文件与你的部署配置放在一起保管，密钥一律通过环境变量传入。
+
+本指南覆盖主要部分和示例。[设置参考](./config_settings.md)列出全部选项；[文件管理](./config_management.md)可以把配置拆分成多个文件；启动参数见 [CLI 参考](./cli.md)；[配置总览](https://docs.litellm.ai/docs/proxy/configuration/overview)帮助你在 YAML、管理界面（Admin UI）、Management API 与 Terraform 之间做选择。
+
+<GitHubSourceCard
+  items={[
+    {
+      title: '示例 config.yaml 文件',
+      path: 'litellm/proxy/example_config_yaml',
+      description: '浏览可用的 YAML 模板，覆盖提供商、路由、缓存与鉴权。',
+      href: 'https://github.com/BerriAI/litellm/tree/main/litellm/proxy/example_config_yaml',
+    },
+    {
+      title: '代理配置类型',
+      path: 'litellm/types/proxy',
+      description: '查看用于校验代理配置字段的 Pydantic schema。',
+      href: 'https://github.com/BerriAI/litellm/tree/main/litellm/types/proxy',
+    },
+  ]}
+/>
 
 | 参数名               | 说明                                                          |
 |----------------------|---------------------------------------------------------------|
@@ -13,7 +41,7 @@ import TabItem from '@theme/TabItem';
 | `general_settings`   | 服务器设置，例如设置 `master_key: sk-my_special_key` [**查看全部**](./config_settings#general_settings-参考)|
 | `environment_variables`   | 环境变量示例：`REDIS_HOST`、`REDIS_PORT` [**查看全部**](./config_settings#环境变量参考)|
 
-**完整清单**：config.yaml 可传入的全部配置项，请查阅 `<your-proxy-url>/#/config.yaml`（例如 http://0.0.0.0:4000/#/config.yaml）处的 Swagger UI 文档。
+**完整清单**：打开你的代理 URL 处的 API 参考，搜索 `config.yaml`。
 
 
 ## 快速上手
@@ -28,13 +56,13 @@ import TabItem from '@theme/TabItem';
 
 例如：
 - `model=vllm-models` 会路由到 `openai/facebook/opt-125m`。
-- `model={{openai_large}}` 会在 `azure/gpt-4o-eu` 与 `azure/gpt-4o-ca` 之间做负载均衡
+- `model={{openai_large}}` 会在 `azure/{{openai_large}}-eu` 与 `azure/{{openai_large}}-ca` 之间做负载均衡
 
 ```yaml
 model_list:
   - model_name: {{openai_large}} ### RECEIVED MODEL NAME ###
     litellm_params: # all params accepted by litellm.completion() - https://docs.litellm.ai/docs/completion/input
-      model: azure/gpt-4o-eu ### MODEL NAME sent to `litellm.completion()` ###
+      model: azure/{{openai_large}}-eu ### MODEL NAME sent to `litellm.completion()` ###
       api_base: https://my-endpoint-europe-berri-992.openai.azure.com/
       api_key: "os.environ/AZURE_API_KEY_EU" # does os.getenv("AZURE_API_KEY_EU")
       rpm: 6      # [OPTIONAL] Rate limit for this deployment: in requests per minute (rpm)
@@ -43,7 +71,7 @@ model_list:
       model: bedrock/us.anthropic.{{anthropic}}
   - model_name: {{openai_large}}
     litellm_params:
-      model: azure/gpt-4o-ca
+      model: azure/{{openai_large}}-ca
       api_base: https://my-endpoint-canada-berri992.openai.azure.com/
       api_key: "os.environ/AZURE_API_KEY_CA"
       rpm: 6
@@ -123,9 +151,31 @@ curl --location 'http://0.0.0.0:4000/chat/completions' \
 
 ## config.yaml 与数据库设置
 
-启用 `store_model_in_db` 后（通过 `general_settings.store_model_in_db: true` 或 `STORE_MODEL_IN_DB="True"`），管理界面（Admin UI）和 `/config/update` API 会把设置写入 `LiteLLM_Config` 表，数据库随之成为这些配置的唯一事实来源。代理在启动时和每次刷新配置时，都会先加载 `config.yaml`，再把数据库中 `general_settings`、`router_settings`、`litellm_settings`、`environment_variables` 的表行叠加到其上。叠加是一次深度合并，两边都存在的键以数据库值为准，因此在 YAML 里改这类键再重启 Pod，并不会改变实际运行的值。把这四个部分的 YAML 当作启动引导即可；UI 写入的键请在界面里修改（或直接删除 `LiteLLM_Config` 中对应的行），而不是改文件
+<SinceVersion v="1.103.0" />
 
-还有几个细节值得了解。数据库中的 `null` 和空列表会被视为"无值"，不会覆盖 YAML 提供的内容，因此你没在界面里设置过的键仍然来自文件。叠加也只作用于上述四个设置部分；`model_list` 不参与这种合并，因为通过界面或 API 添加的模型存放在 `LiteLLM_ProxyModelTable` 中，与 YAML 里的模型一同对外提供。也就是说，数据库里的模型不会替换同名的 YAML 条目，而是作为一个额外的部署参与负载均衡（参见[模型管理](./model_management.md)）。而 `store_model_in_db` 关闭时，配置完全不会读数据库，`config.yaml` 拥有全部权威性
+`general_settings`、`router_settings`、`litellm_settings`、`environment_variables` 中的配置按键逐一确定归属。你在 `config.yaml` 中声明的键归文件所有，代理始终以文件中的值运行；文件未声明的键归数据库所有。启用 `store_model_in_db` 后（通过 `general_settings.store_model_in_db: true` 或 `STORE_MODEL_IN_DB="True"`），管理界面（Admin UI）和 `/config/update` API 会把这些键写入 `LiteLLM_Config` 表，代理在启动时和每次刷新配置时应用它们。
+
+对文件拥有的键做写入会被拒绝。从管理界面、`/config/update` 或 `/config/field/update` 修改这类键，会返回一个 400 错误，其中指明该键、所属的设置部分、数据库中已存的值是否正被忽略，以及如何解决。下面是 `/config/field/update` 的响应：
+
+```json
+{
+  "detail": {
+    "error": "general_settings key 'store_model_in_db' is set in the config file and cannot be changed here.",
+    "keys": ["store_model_in_db"],
+    "section": "general_settings",
+    "stored_database_values_ignored": [],
+    "resolution": "edit /app/config.yaml to change it, or remove it from the file to let the database own it"
+  }
+}
+```
+
+`/config/update` 会把同样的字段放进 `error.message` 返回。当数据库里已经保存了该键的值时，错误信息会补充说明该存储值已被忽略且永远不会被应用，并把该键列入 `stored_database_values_ignored`。
+
+如果请求只是把文件中已有的值原样重发，则会被接受，因为什么都没有改变。如果数据库仍保存着某个键的值、而文件如今已声明该键（例如你先把键加进了 YAML，而之前从界面保存过它），该存储值会被忽略且永远不会被应用。要修改文件拥有的键，请编辑 `config.yaml` 并重启或重新加载。要把某个键移交给界面管理，请把它从 `config.yaml` 中移除，之后数据库中的值（如果有）开始生效。
+
+归属规则只作用于上述四个设置部分。`model_list` 不参与这种合并，因为通过界面或 API 添加的模型存放在 `LiteLLM_ProxyModelTable` 中，与 YAML 里的模型一同对外提供。也就是说，数据库里的模型不会替换同名的 YAML 条目，而是作为一个额外的部署参与负载均衡（参见[模型管理](./model_management.md)）。`store_model_in_db` 关闭时，配置完全不会读数据库，`config.yaml` 拥有全部权威性。
+
+在 v1.103.0 之前，优先级正好相反：代理会把数据库的表行深度合并到 `config.yaml` 之上，两边都存在的键以数据库值为准，因此在 YAML 里改这类键再重启也不会改变实际运行的值。如果你还在运行旧版本，UI 写入的键请在界面里修改（或直接删除 `LiteLLM_Config` 中对应的行），而不是改文件。
 
 ## LLM 配置 `model_list`
 
@@ -134,8 +184,8 @@ curl --location 'http://0.0.0.0:4000/chat/completions' \
 
 [**全部输入参数**](https://docs.litellm.ai/docs/completion/input#input-params-1)
 
-**第 1 步**：创建 `config.yaml` 文件
-```yaml
+**第 1 步**：创建 `config.yaml` 文件。设置 `temperature` 的那些部署使用的是 gpt-5.4-mini，因为较新的 OpenAI 默认模型只接受 temperature 为 1，除非关闭推理（reasoning）。
+```yaml keep-model-ids
 model_list:
   - model_name: gpt-4-team1
     litellm_params: # params for litellm.completion() - https://docs.litellm.ai/docs/completion/input#input---request-body
@@ -147,13 +197,13 @@ model_list:
       max_tokens: 20
   - model_name: gpt-4-team2
     litellm_params:
-      model: azure/{{openai_large}}
+      model: azure/gpt-5.4-mini
       api_key: sk-123
       api_base: https://openai-gpt-4-test-v-2.openai.azure.com/
       temperature: 0.2
-  - model_name: openai-gpt-4o
+  - model_name: openai-gpt-5.4-mini
     litellm_params:
-      model: openai/{{openai_large}}
+      model: openai/gpt-5.4-mini
       extra_headers: {"AI-Resource Group": "ishaan-resource"}
       api_key: sk-123
       organization: org-ikDc4ex8NB
@@ -417,9 +467,9 @@ litellm_settings:
   request_timeout: 10 # raise Timeout error if call takes longer than 10s. Sets litellm.request_timeout 
   fallbacks: [{"zephyr-beta": ["{{openai_small}}"]}] # fallback to {{openai_small}} if call fails num_retries 
   context_window_fallbacks: [{"zephyr-beta": ["{{openai_large}}"]}, {"{{openai_small}}": ["{{openai_large}}"]}] # fallback to {{openai_large}} if context window error
-  allowed_fails: 3 # cooldown model if it fails > 1 call in a minute. 
 
 router_settings: # router_settings are optional
+  allowed_fails: 3 # cooldown a deployment once it fails more than 3 calls within cooldown_time
   routing_strategy: simple-shuffle # Literal["simple-shuffle", "least-busy", "usage-based-routing","latency-based-routing"], default="simple-shuffle"
   model_group_alias: {"gpt-5.6": "{{openai_small}}"} # all requests with `gpt-5.6` will be routed to models with `{{openai_small}}`
   num_retries: 2
@@ -568,7 +618,7 @@ $ litellm --config /path/to/config.yaml
 
 ### 设置自定义分词器
 
-如果你在使用 [`/utils/token_counter` 端点](https://docs.litellm.ai/api-reference/#/llm%20utils/token_counter_utils_token_counter_post)，并想为某个模型指定自定义的 huggingface 分词器，可以在 `config.yaml` 中设置
+如果你在使用 [`/utils/token_counter` 端点](https://docs.litellm.ai/api-reference/#tag/llm~20utils/token_counter_utils_token_counter_post)，并想为某个模型指定自定义的 huggingface 分词器，可以在 `config.yaml` 中设置
 
 ```yaml
 model_list:
@@ -643,6 +693,7 @@ general_settings:
 **注意事项**：
 - `database_socket_timeout` 是限制 LiteLLM 空闲数据库连接的主要开关。
 - `database_connect_timeout` 与 `database_socket_timeout` 未设置时不会出现在 URL 中，此时沿用 Prisma 的默认值。
+- <SinceVersion v="1.112.7" /> `database_connect_timeout` 同时也会约束原生（Rust）数据库连接池上的新连接。未设置时，该连接池使用固定在 URL 上的 `connect_timeout`，或默认 5 秒。
 - `database_extra_connection_params` 是不带类型校验的透传字典：你在这里设置的任何键都会**覆盖** LiteLLM 为该键设置的默认值（例如可以通过它覆盖 `pool_timeout`）。适用于 `sslmode`、`pgbouncer`、`statement_cache_size` 或其他任何 Prisma URL 参数。
 - 要用自定义 CA 校验数据库服务器证书（例如 AWS RDS），在这里或 URL 上设置 `sslmode: "verify-full"` 和 `sslrootcert: "/certs/global-bundle.pem"`；LiteLLM 会把它们转换为 Prisma 的 `sslcert` + `sslaccept=strict`。参见[校验数据库服务器证书](./prod.md#校验数据库服务器证书自定义-ca如-aws-rds)。
 
@@ -690,7 +741,7 @@ general_settings:
 export LITELLM_LICENSE="eyJ..."
 ```
 
-许可证密钥是一个 JWT 令牌，在你购买 LiteLLM 企业版许可时提供。设置后，LiteLLM 会自动检测并激活企业版功能。
+购买 LiteLLM 企业版许可时会获得许可证密钥（参见[激活你的许可证](../enterprise/activate.md)）。设置后，LiteLLM 会自动检测并激活企业版功能。
 
 也可以把它加进 `.env` 文件：
 
@@ -701,9 +752,9 @@ LITELLM_LICENSE="eyJ..."
 ## 其他配置
 
 
-### 禁用 Swagger UI
+### 禁用 API 参考文档
 
-要禁用基础 URL 上的 Swagger 文档，在环境中设置
+要禁用 Scalar API 参考文档，在环境中设置：
 
 ```env
 NO_DOCS="True"
@@ -711,15 +762,9 @@ NO_DOCS="True"
 
 然后重启代理。
 
-### 禁用 Redoc
+在 LiteLLM v1.111.1 上，代理在 `/` 提供 Swagger UI。要禁用它，请取消设置 `DOCS_URL`、设置 `NO_DOCS=true` 并重启代理。自定义的 `DOCS_URL` 优先于 `NO_DOCS`。
 
-要禁用 Redoc 文档（默认在 `<your-proxy-url>/redoc`），在环境中设置
-
-```env
-NO_REDOC="True"
-```
-
-然后重启代理。
+在该版本上还想同时禁用 ReDoc（`/redoc`）和原始 schema（`/openapi.json`），请在重启前取消设置 `REDOC_URL` 与 `OPENAPI_URL`，并设置 `NO_REDOC=true` 与 `NO_OPENAPI=true`。
 
 ### 禁用 OpenAPI schema
 
@@ -733,15 +778,52 @@ NO_OPENAPI="True"
 
 ### 生产/隔离网络部署下禁用全部 API 文档
 
-Swagger、Redoc 和原始 OpenAPI schema 是三个相互独立的入口，各自由独立的环境变量控制。要彻底锁死生产或隔离网络（air-gapped）部署，把三项都设上：
+要在生产或隔离网络（air-gapped）部署上禁用 API 参考文档和原始 OpenAPI schema，把两个变量都设上：
 
 ```env
 NO_DOCS="True"
-NO_REDOC="True"
 NO_OPENAPI="True"
 ```
 
-设置后重启代理。此后 `/redoc` 和 `/openapi.json` 会返回 404 且响应中不含 schema，`/` 只返回简单的 `"LiteLLM: RUNNING"` 状态字符串，推理和管理路由不受影响。
+设置后重启代理。此后 `/openapi.json` 会返回 404，`/` 返回 `"LiteLLM: RUNNING"` 状态字符串，推理和管理路由不受影响。
+
+### 自定义 API 文档页面
+
+<EnterpriseFeature feature="自定义 API 文档页面">
+
+在代理上设置 [`LITELLM_LICENSE`](#litellm-license-key-enterprise)。没有有效许可证时，代理会忽略 `DOCS_TITLE`、`DOCS_DESCRIPTION` 和 `DOCS_FILTERED`，照常提供默认页面。
+
+</EnterpriseFeature>
+
+代理在 `/` 提供 Scalar API 参考文档，并在 `/swagger` 提供 Swagger UI <SinceVersion v="1.114.0" />，两者都由 `/openapi.json` 生成。更早的版本在 `/` 提供 Swagger UI。三个环境变量可以改变这些页面的展示内容。它们只在启动时读取一次，因此修改后需要重启代理。
+
+#### 设置标题与描述
+
+```env
+LITELLM_LICENSE="eyJ..."
+DOCS_TITLE="Acme Gateway"
+DOCS_DESCRIPTION="Internal AI gateway"
+```
+
+`DOCS_TITLE` 会替换两个页面标题中的 `LiteLLM API`，替换浏览器标签页标题（Scalar 页面显示 `Acme Gateway`，Swagger UI 显示 `Acme Gateway - Swagger UI`），以及 `/openapi.json` 中的 `info.title`。
+
+`DOCS_DESCRIPTION` 会替换标题下的整段介绍文字，以及 `/openapi.json` 中的 `info.description`。默认介绍中包含 "Enterprise Edition" 字样，以及指向管理界面（Admin UI）、模型成本表（model cost map）和模型中心的链接，因此把 `DOCS_DESCRIPTION` 设为你自己的文字即可去掉它们。该值会按 Markdown 渲染。
+
+`DOCS_DESCRIPTION` 只改变介绍文字。各个端点和 schema 的描述不会被改写，其中一些仍会提到企业版功能或模型成本表。
+
+#### 仅显示 OpenAI 兼容端点
+
+```env
+LITELLM_LICENSE="eyJ..."
+DOCS_FILTERED="True"
+LITELLM_DISABLE_LAZY_ROUTES="true"
+```
+
+`DOCS_FILTERED="True"` 会从 `/openapi.json` 中移除密钥、团队、用户、花费、健康检查、`/public/*` 等管理端点，两个页面随之也不再展示它们。该值必须精确为 `True`。保留的端点列表是固定的，你无法自行挑选要显示或隐藏的端点。
+
+请配合设置 `LITELLM_DISABLE_LAZY_ROUTES="true"` <SinceVersion v="1.105.0" />。防护栏（guardrails）、策略、代理、MCP 管理、SCIM 和提供商透传等可选功能在首次使用时才加载，默认情况下过滤后的 schema 仍会列出它们的端点。在一项测试中，仅设置 `DOCS_FILTERED="True"` 的代理列出了 416 个路径，其中 283 个来自这些可选功能；同时设置 `LITELLM_DISABLE_LAZY_ROUTES="true"` 后只列出 139 个路径：即 OpenAI 兼容端点，外加六个始终列出的 MCP 端点（`/mcp`、`/mcp/proxy` 以及 `/mcp-rest/` 下的四个）。不过滤的代理列出了 823 个。`LITELLM_DISABLE_LAZY_ROUTES` 会在启动时加载全部可选功能，空闲时占用更多内存。
+
+`DOCS_FILTERED` 只改变文档展示的内容。被隐藏的端点依然存在、依然响应请求，鉴权方式与之前完全相同。要真正封禁端点，请使用[路由访问控制](./public_routes.md)，而不是这个设置。
 
 ### 为代理使用 CONFIG_FILE_PATH（简化 Azure 容器部署）
 
@@ -820,3 +902,41 @@ docker run --name litellm-proxy \
 ```
 </TabItem>
 </Tabs>
+
+#### 存储桶配置变更无需重启即可生效
+
+<SinceVersion v="1.117.0" />
+
+每个实例上的每个 worker 都会定时重新读取存储桶文件，因此大多数改动无需重启 Pod 即可生效。上传修改后的文件，在一个刷新间隔内（默认 30 秒）每个 worker 都会应用以下部分。刚启动的 Pod 会在启动后约一分钟内做第一次检查，因为各 worker 的检查时间在间隔内错开：
+
+- 在 `model_list` 中，新增的模型开始对外提供，删除的模型被移除，修改过的 `litellm_params` 生效。
+- 在 `credential_list` 中，新增或修改的凭据会被引用它们的模型使用，删除的凭据被移除。
+- 在 `router_settings` 中，管理界面在运行时同样可以修改的路由、重试、回退和别名类键会生效，例如 `model_group_alias` 和 `num_retries`。
+- 在 `litellm_settings` 中，管理界面在运行时同样可以修改的键会生效，例如 `cost_margin_config` 和 `public_model_groups`。
+- 在 `general_settings` 中，代理在处理请求期间会读取的键会生效，例如 `enforce_user_param` 和 `user_header_name`。
+- 在 `environment_variables` 中，修改后的值会生效；删除某个变量则回到 Pod 启动时的值。
+
+从这些部分中删掉的键，会回到全新启动时本应得到的值：数据库里存有就用数据库的，否则用默认值。
+
+少数改动仍需重启，代理会记录一条警告并逐个列出改动的键。它们是其余的 `litellm_settings` 键，包括日志集成设置 `datadog_params`、`datadog_llm_observability_params`、`newrelic_params`、`pointfive_params` 和 `aws_sqs_callback_params`（每个 logger 只在启动时读取一次）；代理只在启动时读取的 `general_settings` 键，例如 `master_key`、`database_url`、`custom_auth`、`alerting` 和 `coordination_redis`；`router_settings` 中的 Redis 与缓存连接设置，例如 `redis_host`、`router_settings.content_policy_fallbacks`；以及带 `organization` 列表的 `model_list` 条目。在重启之前，代理会继续使用旧值。被修改的环境变量会立即设置，但代理只在启动时读取的那个变量也要等重启后才生效。
+
+想调整检查频率，可在文件里设置 `proxy_config_reload_interval_seconds`，或设置 `PROXY_CONFIG_RELOAD_INTERVAL_SECONDS` 环境变量。该间隔在启动时读取。要像以前一样只在启动时加载存储桶文件，请设置 `LITELLM_CONFIG_BUCKET_RELOAD=false`。
+
+```yaml
+model_list:
+  - model_name: gpt-6.3-astra
+    litellm_params:
+      model: openai/gpt-6.3-astra
+      api_key: os.environ/OPENAI_API_KEY
+
+general_settings:
+  proxy_config_reload_interval_seconds: 30
+```
+
+- 如果新文件无法读取、不是合法的 YAML，或包含非法设置，代理会记录一条警告并沿用上一份可用配置，直到你上传一份合法文件。
+- 如果新文件通过 `os.environ/` 引用了某个环境变量，而文件的 `environment_variables` 和 Pod 自身的环境都没有设置它，代理会沿用上一份可用配置，并记录该变量的名字。通过 `/config/update` 存入数据库的值不算数，因为来自文件的模型从不读取那些值。Pod 带着该变量重启后才会应用那份文件，因此滚动式密钥轮换不会让某个模型失去密钥。
+- 如果代理无法提供新文件中的某个模型（例如没有提供商的模型），它会沿用上一份可用配置，记录该模型的名字，并在下次刷新时重试。
+- 如果你新增或修改的模型在 `litellm_params.guardrails` 里指定了 Pod 尚未加载的防护栏（guardrail），代理会沿用上一份可用配置并记录该防护栏的名字，确保模型不会在缺少防护栏的情况下对外服务。文件中定义的防护栏只在启动时加载，因此 Pod 重启后才会应用那份文件。Pod 启动时就已经指定了这类防护栏的模型仍可正常刷新。
+- 如果新文件给某个 `general_settings` 键设置了非法值（包括通过仅变量本身发生变化的 `os.environ/` 引用），代理会沿用上一份可用配置。
+- 不含 `model_list` 的文件不对外提供文件中的模型，与启动时一样，其其余部分仍会刷新。
+- 一次刷新只会移除上一份存储桶文件定义的模型。通过管理界面或 `/model/new` 添加、且 `store_model_in_db: true` 的模型会保留。

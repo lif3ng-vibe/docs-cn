@@ -33,6 +33,7 @@ Complete Configuration Example | 完整配置示例 | 完整配置示例
 Testing Header Forwarding | 测试请求头转发 | 测试请求头转发
 Troubleshooting | 故障排查 | 故障排查
 Headers Not Being Forwarded | 请求头未被转发 | 请求头未被转发
+Healthy accounts receive "No deployments available" | 健康账号收到 "No deployments available" | 健康账号收到-no-deployments-available
 Provider Errors | 提供商报错 | 提供商报错
 Related Features | 相关功能 | 相关功能
 API Reference | API 参考 | api-参考

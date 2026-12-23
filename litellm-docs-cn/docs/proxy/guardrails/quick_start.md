@@ -1,12 +1,26 @@
+---
+keywords: [guardrails, configure guardrails, guardrails setup]
+title: "LiteLLM AI 网关上的 LLM 防护栏：快速上手"
+sidebar_label: "防护栏 - 快速上手"
+description: "在 LiteLLM AI 网关上添加提示注入检测与 PII 脱敏：在 config.yaml 中定义防护栏，选择模式并设置默认开启的规则。"
+---
 import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+import GitHubSourceCard from '@site/src/components/GitHubSourceCard';
 
 # 防护栏（Guardrails）快速上手
 
 在 LiteLLM 代理（AI 网关）上配置提示注入（prompt injection）检测与 PII（个人身份信息）脱敏。
 
 想了解防护栏与网关其他能力对标 OWASP LLM 应用 Top 10（2026）的情况，请阅读 [OWASP LLM Top 10 映射](../security_owasp_llm_top10)。
+
+<GitHubSourceCard
+  title="防护栏源码与集成"
+  path="litellm/proxy/guardrails"
+  description="查看内置防护栏适配器、PII 脱敏钩子与自定义防护栏基类。"
+  href="https://github.com/BerriAI/litellm/tree/main/litellm/proxy/guardrails"
+/>
 
 ## 1. 在 LiteLLM config.yaml 中定义防护栏
 
@@ -83,7 +97,7 @@ guardrails:
 - `pre_call`：在 LLM 调用**之前**运行，作用于**输入**
 - `post_call`：在 LLM 调用**之后**运行，作用于**输入与输出**
 - `during_call`：在 LLM 调用**期间**运行，作用于**输入**。与 `pre_call` 类似，但与 LLM 调用并行执行；防护栏检查完成之前不会返回响应
-- `logging_only`：只扫描被记录的输入与输出，不改动返回给客户端的响应。是否支持取决于具体的防护栏集成
+- `logging_only`：在调用结束后由后台日志工作线程扫描被记录的输入与输出，不改动返回给客户端的响应，也不会给它增加延迟。是否支持取决于具体的防护栏集成
 - 也可以传入一个取值列表来同时运行多种模式，例如 `mode: [pre_call, post_call]`
 
 ### 用 `stream_scope` 限定只在流式或非流式请求上运行
@@ -164,12 +178,15 @@ Bedrock 透传请求的流式状态取自所调用的 Bedrock 操作，因此 `s
 
 ### 用 `logging_only_scope` 只观察单个方向 {#observe-only-one-direction-with-logging_only_scope}
 
+`logging_only` 扫描在调用结束后执行，运行在代理成功日志中的后台日志工作线程上，因此客户端请求永远不需要等待它，它的耗时也不会体现到响应延迟里。后台线程的 `LOGGING_WORKER_CONCURRENCY`、`LOGGING_WORKER_MAX_TIME_PER_COROUTINE` 和 `LOGGING_WORKER_MAX_QUEUE_SIZE` 设置（见 [配置设置](/docs/proxy/config_settings)）限制了同时运行多少个扫描，以及单个请求的日志处理最多可以占用多久。
+
 `logging_only` 防护栏默认同时观察请求和响应。在该防护栏的 `litellm_params` 下设置 `logging_only_scope`，选择扫描观察哪个方向：
 
 - `input`：只扫描请求
 - `output`：只扫描响应
-- `both`：双向都扫描（默认方向）
 - 未设置 / `null`（默认）：双向都扫描，保持原有行为，已有部署不受影响
+
+`both` 不是一个合法取值。不设置范围本来就双向都扫描；`both` 值会在启动时记日志并被忽略，在创建和更新时则以 `422` 拒绝。
 
 ```yaml
 guardrails:
@@ -198,31 +215,33 @@ guardrails:
       logging_only_scope: output
       api_base: os.environ/GUARDRAIL_API_BASE
       default_on: true
-
-  # explicitly scans both directions
-  - guardrail_name: "observe-both"
-    litellm_params:
-      guardrail: generic_guardrail_api
-      mode: logging_only
-      logging_only_scope: both
-      api_base: os.environ/GUARDRAIL_API_BASE
-      default_on: true
 ```
 
 以上任何一种情况下，扫描都不会拦截或改动客户端调用；每个判定结果（包括本应拦截的判定）都会记录在花费日志的 `guardrail_information` 里，并计入防护栏监控面板（Guardrails Monitor）。
 
 #### 输入扫描失败时
 
-`logging_only` 模式不会真正拦截任何请求，被输入扫描标记的请求仍会到达模型，对话继续进行。范围设置决定响应是否仍被观察：
+`logging_only` 模式不会真正拦截任何请求，被输入扫描标记的请求仍会到达模型，对话继续进行。响应是否仍被观察，由 `logging_only_continue_on_input_failure` 决定：
 
-- **未设置范围**（默认）：输入扫描失败时（防护栏报错，或返回了本应拦截该调用的判定），跳过输出扫描，只记录输入侧的判定或错误。这是原有行为，已有部署不受影响。
-- **显式设置 `both`**：输入扫描的失败会记为警告，响应**仍会被扫描**，两份判定都能拿到。`logging_only` 模式下本来就不会拦截任何内容，显式设置 `both` 可以持续盯着被标记对话的响应。
+- **未设置或 `false`**（默认）：输入扫描失败时（防护栏报错，或返回了本应拦截该调用的判定），跳过输出扫描，只记录输入侧的判定或错误。这是原有行为，已有部署不受影响。
+- **`logging_only_continue_on_input_failure: true`**：输入扫描的失败会记为警告，响应**仍会被扫描**，两份判定都能拿到。`logging_only` 模式下本来就不会拦截任何内容，这样可以持续盯着被标记对话的响应。
 
-`input` 和 `output` 本来就只扫一个方向，所以上述差别只出现在未设置和 `both` 这两种情况上。
+```yaml
+guardrails:
+  - guardrail_name: "observe-both-verdicts"
+    litellm_params:
+      guardrail: generic_guardrail_api
+      mode: logging_only
+      logging_only_continue_on_input_failure: true
+      api_base: os.environ/GUARDRAIL_API_BASE
+      default_on: true
+```
+
+`input` 和 `output` 本来就只扫一个方向，因此设置了 `logging_only_scope` 时这个开关会被忽略。
 
 #### 校验
 
-- `logging_only_scope` 的取值若不是 `input`、`output` 或 `both`，创建和更新时都会以 `422` 拒绝。
+- `logging_only_scope` 的取值若不是 `input` 或 `output`，创建和更新时都会以 `422` 拒绝。
 - 防护栏用不上的范围（`mode` 里没有 `logging_only` 却设置了 `logging_only_scope`，或者对自带日志钩子的防护栏设置 `input`/`output`）在创建时返回 `400`，更新中出现同样设置则返回 `422`。被拒绝的写入会回滚，已保存的防护栏保持原配置。
 - 启动阶段无论是从配置文件还是数据库记录加载，非法的 `logging_only_scope` 都会被忽略并记一条错误日志，防护栏保持其已配置的模式。
 
@@ -279,7 +298,7 @@ litellm_settings:
 
 ### 这些跳过开关的适用范围
 
-**适用范围：** 走**统一**防护栏路径的提供商（实现了 `apply_guardrail`、经 LiteLLM 消息翻译层运行的那些），作用于 **OpenAI Chat Completions**（`/v1/chat/completions`）和 **Anthropic Messages**（`/v1/messages`）两类路由。例如 Presidio、Bedrock 防护栏、`litellm_content_filter`、OpenAI Moderation、Generic Guardrail API，以及定义了 `apply_guardrail` 的自定义代码防护栏。**Lakera v2** 虽然通过直接钩子而非统一路径运行，同样遵守这两个开关；参见 [Lakera AI](./lakera_ai#支持的参数)。
+**适用范围：** 走**统一**防护栏路径的提供商（实现了 `apply_guardrail`、经 LiteLLM 消息翻译层运行的那些），作用于 **OpenAI Chat Completions**（`/v1/chat/completions`）、**Anthropic Messages**（`/v1/messages`）以及[实时会话](./realtime_guardrails#choose-which-messages-a-guardrail-screens)。例如 Presidio、Bedrock 防护栏、`litellm_content_filter`、OpenAI Moderation、Generic Guardrail API，以及定义了 `apply_guardrail` 的自定义代码防护栏。**Lakera v2** 虽然通过直接钩子而非统一路径运行，在 Chat Completions 与 Anthropic Messages 上同样遵守这两个开关（参见 [Lakera AI](./lakera_ai#支持的参数)）。**hide-secrets** 在这两类路由上同样遵守 `skip_tool_message_in_guardrail`，但不遵守 system 消息开关（参见 [Secret Detection](./secret_detection#skip-tool-results)）。这两者都不在实时会话上运行。
 
 ***不*适用的范围：** 其他只通过直接钩子跑在原始请求上的防护栏（例如 Aporia、DynamoAI、Javelin、Lasso、Pangea、Model Armor、Azure Content Safety 钩子、Guardrails AI、AIM、Cato Networks、tool permission、MCP security）。在这些端点接入同一翻译层之前，这两个开关也不作用于其他路由（例如 Responses API、嵌入、语音）。
 
@@ -290,6 +309,39 @@ litellm_settings:
 - 跨多个 AWS Bedrock 账户做负载均衡（有利于管理速率限制）
 - 防护栏实例之间的加权分发
 - 多区域防护栏部署
+
+### 防护栏加载失败时拒绝启动
+
+<SinceVersion v="1.116.0" />
+
+默认情况下，当 `config.yaml` 里的某个防护栏没有通过配置检查时——例如 PANW Prisma AIRS 防护栏没有配置 API 密钥、它的 `mode` 不受支持，或某个 `litellm_params` 取值非法——代理会记录日志 `Skipping guardrail '<name>': invalid configuration, proxy is starting WITHOUT this guardrail` 并照常启动。此后流量会在缺少该防护栏的情况下被服务，即使该防护栏是 `default_on: true` 或请求点名要它。若防护栏在启动阶段因其他类型的错误而失败，无论是否启用该设置，代理本来就会停止。只在首个请求时才读取 API 密钥的防护栏（例如 Lakera）没有密钥也能加载，缺失的密钥会以请求错误的形式暴露出来。
+
+在 `general_settings` 下设置 `fail_startup_on_invalid_guardrail: true`，让代理改为拒绝启动。启动错误会点名每一个失败的防护栏，并说明各自失败的原因。开启该设置后，原本只会记日志并被忽略的非法或放错位置的 `logging_only_scope`、`logging_only_continue_on_input_failure`、`scan_tool_descriptions_as_text`，以及非法的 `stream_scope`，也会让启动停止。例如，在一个 `mode` 不含 `logging_only` 的防护栏上设置 `logging_only_scope` 就会阻止启动。
+
+```yaml
+general_settings:
+  fail_startup_on_invalid_guardrail: true
+
+guardrails:
+  - guardrail_name: panw-prisma-airs
+    litellm_params:
+      guardrail: panw_prisma_airs
+      mode: pre_call
+      api_key: os.environ/PANW_PRISMA_AIRS_API_KEY
+      profile_name: my-security-profile
+      default_on: true
+```
+
+如果 `PANW_PRISMA_AIRS_API_KEY` 未设置，代理会在启动过程中停止，日志中会出现这些行。
+
+```text
+litellm.proxy.guardrails.init_guardrails.GuardrailInitializationError: Guardrail 'panw-prisma-airs' failed to initialize and general_settings.fail_startup_on_invalid_guardrail is true, so the proxy will not start: PANW Prisma AIRS: api_key is required. Set it via config or PANW_PRISMA_AIRS_API_KEY environment variable.
+ERROR:    Application startup failed. Exiting.
+```
+
+`--num_workers` 大于 1 时，worker 失败后父进程可能以退出码 0 退出（在 uvicorn 0.52.4 上观察到），因此除了退出码还要检查日志。
+
+`litellm --config config.yaml --validate_config` 会以同样的错误失败，因此可以在部署前的 CI 里就发现坏掉的防护栏。该设置覆盖定义在配置文件里的防护栏，不覆盖存储在数据库中的防护栏。它不会检查防护栏不认识的键，所以拼错的 `default_on`，或指向未设置环境变量的 `os.environ/` 引用，仍会让防护栏加载成功，只是它之后只会在点名要它的请求上运行。请把它设置在 `config.yaml` 里，因为代理在连接数据库之前就会读取它，所以 `/config/update` 和 `/config/field/update` 会以 400 拒绝该设置。取值必须能按布尔值解读。使用 `os.environ/` 引用时，把变量设为 `true` 或 `false`。变量未设置，或取值无法按布尔值解读（例如 `enabled`），都会阻止启动。
 
 ## 2. 启动 LiteLLM 网关
 
@@ -303,16 +355,16 @@ litellm --config config.yaml --detailed_debug
 
 
 
-预期这条请求会失败，因为请求里的 `ishaan@berri.ai` 是 PII
+预期这条请求会失败，因为请求里的 `bob@example.com` 是 PII
 
 ```shell
 curl -i http://localhost:4000/v1/chat/completions \
   -H "Content-Type: application/json" \
-  -H "Authorization: Bearer sk-npnwjPQciVRok5yNZgKmFQ" \
+  -H "Authorization: Bearer sk-your-key" \
   -d '{
     "model": "{{openai_small}}",
     "messages": [
-      {"role": "user", "content": "hi my email is ishaan@berri.ai"}
+      {"role": "user", "content": "hi my email is bob@example.com"}
     ],
     "guardrails": ["aporia-pre-guard", "aporia-post-guard"]
   }'
@@ -347,7 +399,7 @@ curl -i http://localhost:4000/v1/chat/completions \
 ```shell
 curl -i http://localhost:4000/v1/chat/completions \
   -H "Content-Type: application/json" \
-  -H "Authorization: Bearer sk-npnwjPQciVRok5yNZgKmFQ" \
+  -H "Authorization: Bearer sk-your-key" \
   -d '{
     "model": "{{openai_small}}",
     "messages": [
@@ -383,11 +435,11 @@ guardrails:
 ```shell
 curl -i http://localhost:4000/v1/chat/completions \
   -H "Content-Type: application/json" \
-  -H "Authorization: Bearer sk-npnwjPQciVRok5yNZgKmFQ" \
+  -H "Authorization: Bearer sk-your-key" \
   -d '{
     "model": "{{openai_small}}",
     "messages": [
-      {"role": "user", "content": "hi my email is ishaan@berri.ai"}
+      {"role": "user", "content": "hi my email is bob@example.com"}
     ]
   }'
 ```
@@ -417,11 +469,11 @@ x-litellm-applied-guardrails: aporia-pre-guard
 ```shell
 curl -i http://localhost:4000/v1/chat/completions \
   -H "Content-Type: application/json" \
-  -H "Authorization: Bearer sk-npnwjPQciVRok5yNZgKmFQ" \
+  -H "Authorization: Bearer sk-your-key" \
   -d '{
     "model": "{{openai_small}}",
     "messages": [
-      {"role": "user", "content": "hi my email is ishaan@berri.ai"}
+      {"role": "user", "content": "hi my email is bob@example.com"}
     ],
     "guardrails": ["aporia-pre-guard", "aporia-post-guard"]
   }'
@@ -550,11 +602,11 @@ curl -i http://localhost:4000/v1/chat/completions \
 ```shell
 curl -i http://localhost:4000/v1/chat/completions \
   -H "Content-Type: application/json" \
-  -H "Authorization: Bearer sk-npnwjPQciVRok5yNZgKmFQ" \
+  -H "Authorization: Bearer sk-your-key" \
   -d '{
     "model": "{{openai_small}}",
     "messages": [
-      {"role": "user", "content": "hi my email is ishaan@berri.ai"}
+      {"role": "user", "content": "hi my email is bob@example.com"}
     ],
     "mock_response": "This is a mock response",
     "guardrails": ["aporia-pre-guard", "aporia-post-guard"]
@@ -682,25 +734,33 @@ curl --location 'http://0.0.0.0:4000/key/update' \
     --header "Authorization: Bearer $LITELLM_API_KEY" \
     --header 'Content-Type: application/json' \
     --data '{
-        "key": "sk-jNm1Zar7XfNdZXp49Z1kSQ",
+        "key": "sk-your-key",
         "guardrails": ["aporia-pre-guard", "aporia-post-guard"]
 }'
 ```
 
+<SinceVersion v="1.111.0" />
 
+防护栏名称在保存时会被校验。`/key/generate`、`/key/service-account/generate`、`/key/update`、`/key/regenerate`、`/team/new`、`/team/update`、`/user/new`、`/project/new` 和 `/project/update` 会对接收到的名称做检查：只要该名称既不是从 config.yaml 加载的，也不是数据库中处于启用状态的防护栏，无论它是通过 `guardrails` 还是通过 `metadata.guardrails` 传入，都会返回 400。`/v2/guardrails/list` 列出了合法名称。只有请求新增的名称会被检查，因此编辑时重新提交一个已有存储名称（其防护栏后来已被删除）仍然会成功。`metadata.guardrails` 的值如果不是名称列表，也会以 400 拒绝。[禁止团队开启/关闭防护栏](#禁止团队开启关闭防护栏)中描述的团队设置 `{"modify_guardrails": false}` 仍然被接受。
+
+```json
+{
+  "error": "Unknown guardrail(s): aporia-pre-guardd. Create the guardrail first, or check the name against /v2/guardrails/list."
+}
+```
 
 **步骤 2** 用新密钥试一下
 
 ```shell
 curl --location 'http://0.0.0.0:4000/chat/completions' \
-    --header 'Authorization: Bearer sk-jNm1Zar7XfNdZXp49Z1kSQ' \
+    --header 'Authorization: Bearer sk-your-key' \
     --header 'Content-Type: application/json' \
     --data '{
     "model": "{{openai_small}}",
     "messages": [
         {
         "role": "user",
-        "content": "my email is ishaan@berri.ai"
+        "content": "my email is bob@example.com"
         }
     ]
 }'
@@ -796,7 +856,7 @@ model_list:
       api_key: os.environ/ANTHROPIC_API_KEY
       api_base: https://api.anthropic.com/v1
       guardrails: ["azure-text-moderation"]
-  - model_name: openai-gpt-4o
+  - model_name: openai-{{openai_large}}
     litellm_params:
       model: openai/{{openai_large}}
 
@@ -865,12 +925,6 @@ curl --location 'http://0.0.0.0:4000/chat/completions' \
 }
 ```
 
-在你的回调写入的服务端日志里，不应再出现 `+1 412-612-9992`。
-
-:::info
-这条请求之所以跑了 `pii_masking` 防护栏，是因为密钥 sk-jNm1Zar7XfNdZXp49Z1kSQ 带有 `"permissions": {"pii_masking": true}`
-:::
-
 ## 规格说明
 
 ### YAML 中的 `guardrails` 配置
@@ -884,7 +938,8 @@ guardrails:
       api_key: string          # Required: API key for the guardrail service
       api_base: string         # Optional: Base URL for the guardrail service
       default_on: boolean      # Optional: Default False. When set to True, will run on every request, does not need client to specify guardrail in request
-      logging_only_scope: string # Optional: "input" (request only), "output" (response only), or "both" (both directions). Unset scans both directions and keeps the pre-existing behavior
+      logging_only_scope: string # Optional: "input" (request only) or "output" (response only). Unset scans both directions and keeps the pre-existing behavior
+      logging_only_continue_on_input_failure: boolean # Optional: when true, a flagged or failing logging_only request scan is logged and the response is still scanned. Ignored when logging_only_scope is set
     guardrail_info:            # Optional[Dict]: Additional information about the guardrail
       
 ```

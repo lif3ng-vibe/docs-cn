@@ -1,19 +1,22 @@
 ---
-title: "[Beta] 自动路由"
-sidebar_label: "[Beta] 自动路由"
+keywords: [proxy model routing strategies, gateway auto routing]
+title: "自动路由"
+sidebar_label: "自动路由"
 ---
 
 import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# [Beta] 自动路由
+# 自动路由
 
 一个路由器统一复杂度、语义与自适应路由。用启发式规则、LLM 分类器、经由 TypeSafe System One Choice 的 JEV、词面/语义关键词规则，或你自己的分类器插件给每个请求分类，然后按层级路由到固定模型、随机池或 Thompson 采样池
 
 :::info[可用性]
 
-自动路由目前处于 **beta** 阶段，配置键与默认值在后续版本中仍可能变化。随 **v1.94.x** 发布。最早的 dev 版本于 **2026-07-14（周二）** 发布。建议与反馈：[discussion #32168](https://github.com/BerriAI/litellm/discussions/32168)。
+<SinceVersion v="1.94.0" />
+
+建议与反馈：[discussion #32168](https://github.com/BerriAI/litellm/discussions/32168)。
 
 :::
 
@@ -205,7 +208,7 @@ classifier_llm_config:
 
 本参考文档保留已发布版本支持的字段名。包含 [backend #43626](https://github.com/BerriAI/litellm/pull/43626) 的构建还接受 `classifier_type: oss_classifier` 加 `opensource_classifier_config.provider: jev`，下述设置放在 `opensource_classifier_config` 内。原有字段名仍然可用。迁移方法以及 Jev、Nimble、Laya 提供商的配置见 [OSS 分类器指南](/docs/auto_router/decision_classifiers)。
 
-设置 `classifier_type: jev` 与 `jev_classifier_config` 即可使用 [TypeSafe System One](/docs/pass_through/typesafe)。它会向 `POST /v1/systemone` 发送一道 `questions.tier` Choice 问题，分类输入放在 `state` 中，层级描述放在 `criteria` 中，返回的选择即用于挑选既有的层级池。配置与仪表板操作见[相关说明](/docs/auto_router/setup#jev-分类器typesafe-ai)。
+设置 `classifier_type: jev` 与 `jev_classifier_config` 即可使用 TypeSafe System One。它会向 TypeSafe 的 `POST /v1/systemone` 发送一道 `questions.tier` Choice 问题，分类输入放在 `state` 中，层级描述放在 `criteria` 中，返回的选择即用于挑选既有的层级池。要通过代理调用 Jev，请使用[统一决策端点](/docs/decisions#migrate-from-typesafe-pass-through)。分类器不依赖已移除的 `/typesafe` 透传路由。配置与仪表板操作见[相关说明](/docs/auto_router/setup#jev-分类器typesafe-ai)。
 
 ```yaml
 classifier_type: jev
@@ -348,7 +351,7 @@ tier_by_team = TierByTeam()
 
 :::info
 
-上下文窗口支持随 **v1.96.x** 发布（[PR #35185](https://github.com/BerriAI/litellm/pull/35185)）；窗口中的助手轮次也在同一版本加入（[PR #35471](https://github.com/BerriAI/litellm/pull/35471)）。更早的版本上分类器只能看到当前消息，这些键会被静默忽略。
+上下文窗口支持自 <SinceVersion v="1.96.0" /> 起可用（[PR #35185](https://github.com/BerriAI/litellm/pull/35185)）；窗口中的助手轮次也在同一版本加入（[PR #35471](https://github.com/BerriAI/litellm/pull/35471)）。更早的版本上分类器只能看到当前消息，这些键会被静默忽略。
 
 :::
 
@@ -565,7 +568,7 @@ savings = cost(baseline model, this request)
 - **"最贵"按成本判定，不按单价判定**，因为每个输出 token 更贵的模型，按缓存 token 算可能更便宜。候选模型用节省额所用的同一引擎、按一个固定参考请求（20k 提示词 token：19k 缓存读加 1k 缓存写，再加 1k 补全）计价一次。无法计价的候选出局，若全都无法计价，驱动报告为零。该排名按路由器实例固定，因此不会进入逐请求路径
 - **只有一侧是假设**。请求实际花费从成本计算器记录的数值读回，按其计费时的服务层级与数据驻留计算，而不是重新推导；基线从未运行，因此用同一引擎按同一口径计价。该数字是输入加输出成本，内置工具成本、折扣与加价不参与比较
 - **结果带符号**。切换模型会让新模型变冷，当由此产生的缓存创建费用超过更低的单价时，数字变为负数，仪表板也会如实显示
-- **分类器自身的费用从节省中扣除**（v1.100 及以后）。LLM 分类器把本次调用在路由决策上的开销记为 `classifier_cost`，报告的数字是扣除它之后的净值，即路由为决策付费后真正赚到的部分。启发式独立做出的决策不记录费用，也就无从扣除
+- **分类器自身的费用从节省中扣除** <SinceVersion v="1.100.0" />。LLM 分类器把本次调用在路由决策上的开销记为 `classifier_cost`，报告的数字是扣除它之后的净值，即路由为决策付费后真正赚到的部分。启发式独立做出的决策不记录费用，也就无从扣除
 - **零节省时两侧成本都保留**。对受支持的原生 Anthropic 请求，若记录的会话以相同价格用过与基线完全相同的部署（含重叠请求），完整的观测用量即可确立两侧模型成本相等。请求可计费时两侧成本都保持非零。已记录的分类器费用仍从节省中扣除。路由发生分叉后再回到同一模型需要缓存历史证据，仅凭模型身份不足以确立零节省。缺少价格或证据时给出不可用的估算
 
 ### 缓存前缀历史与过期 {#the-baseline-is-priced-with-a-warm-cache}
@@ -744,9 +747,11 @@ Anthropic 系的梯级同样用 `thinking`，它就是普通的 `litellm_params`
       thinking: {type: enabled, budget_tokens: 8192}
 ```
 
-力度级别是逐模型的能力，请确认模型支持你要的梯级：`gpt-5-mini` 拒绝 `xhigh` 而 `gpt-5.4-mini` 接受，路由器别名上的 `drop_params: true` 会把拒绝变成静默丢弃参数，看起来就是阶梯什么都没改变。还有两点要记住。成本追踪按各梯级的底层模型计价，这样搭出来的阶梯在花费里表现为一个模型的多个力度级别，而不是多个独立模型。`session_affinity` 固定的是梯级的 `model_name`；TTL 在缓存命中时刷新，升级请求可以把固定关系上移一层，而不是卡在一个硬性的固定时长锁上。
+力度级别是逐模型的能力，请确认模型支持你要的梯级。在 `/v1/chat/completions` 上，对 GPT 模型的 `xhigh` 梯级请求，只有当该模型在[模型成本表](https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json)中的条目设置了 `supports_xhigh_reasoning_effort: true` 时，LiteLLM 才会放行，否则返回 400，报错 `xhigh is not supported for <model>`；没有条目的部署名同样会吃到这个 400。`/v1/responses` 只有在该条目把标志显式设为 `false` 时才返回这个 400。部署在自己的 [`reasoning_effort_levels`](../reasoning_content#reasoning-effort-levels) 中列出了 `xhigh` 时，无论条目怎么说都会发送 `xhigh`；列表里没有 `xhigh` 的部署则改发它声明的某个级别。路由器别名上的 `drop_params: true` 会丢弃被拒绝的 `xhigh`，调用于是以模型默认力度运行，这可能低于 `low` 梯级。被改派到另一级别和两级别都被丢弃的请求都会返回 200，但并没有以 `xhigh` 运行。还有两点要记住。成本追踪按各梯级的底层模型计价，这样搭出来的阶梯在花费里表现为一个模型的多个力度级别，而不是多个独立模型。`session_affinity` 固定的是梯级的 `model_name`；TTL 在缓存命中时刷新，升级请求可以把固定关系上移一层，而不是卡在一个硬性的固定时长锁上。
 
 ## Python SDK
+
+安装方式、凭证配置和完整可运行示例，请参见[Autorouter SDK 指南](/docs/autorouter_sdk)。
 
 ```python
 from litellm import Router

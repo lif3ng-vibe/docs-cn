@@ -33,3 +33,4 @@ Python SDK | Python SDK | python-sdk
 UI | UI | ui
 Claude Code and Claude Desktop | Claude Code 与 Claude Desktop | claude-code-与-claude-desktop
 See also | 另请参阅 | 另请参阅
+Auto Routing | 自动路由 | 自动路由

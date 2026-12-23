@@ -1,17 +1,15 @@
 Custom Auth | 自定义认证（Custom Auth） | 自定义认证custom-auth
-What gets enforced | 哪些控制会生效 | 哪些控制会生效
-Usage | 用法 | 用法
-1. Create a custom auth file. | 1. 创建自定义认证文件 | 1-创建自定义认证文件
-2. Pass the filepath (relative to the config.yaml) | 2. 传入文件路径（相对于 config.yaml） | 2-传入文件路径相对于-configyaml
-3. Start the proxy | 3. 启动代理 | 3-启动代理
-UserAPIKeyAuth Fields Reference | UserAPIKeyAuth 字段参考 | userapikeyauth-字段参考
-Identity | 身份标识 | 身份标识
-Rate limits | 速率限制 | 速率限制
-Advanced | 高级 | 高级
-Object permission (MCP, agents, etc.) | 对象权限（MCP、智能体等） | 对象权限mcp智能体等
-Enforce budgets and model access | 强制执行预算与模型访问控制 | 强制执行预算与模型访问控制
-Key `models` vs project `models` | 密钥级 `models` 与项目级 `models` 的区别 | 密钥级-models-与项目级-models-的区别
-Key-level enforcement | 密钥级强制执行 | 密钥级强制执行
-✨ Support LiteLLM Virtual Keys + Custom Auth | ✨ 支持 LiteLLM 虚拟密钥 + 自定义认证 | -支持-litellm-虚拟密钥--自定义认证
-Usage | 用法 | 用法
-Bubble up custom exceptions | 向上抛出自定义异常 | 向上抛出自定义异常
+How it works | 工作原理 | 工作原理
+Prerequisites | 前提条件 | 前提条件
+Setup | 设置 | 设置
+1. Write the handler | 1. 编写处理函数 | 1-create-a-custom-auth-file
+2. Configure the proxy | 2. 配置代理 | 2-pass-the-filepath-relative-to-the-configyaml
+3. Start the proxy | 3. 启动代理 | 3-start-the-proxy
+Test authentication | 测试认证 | 测试认证
+Configuration reference | 配置参考 | 配置参考
+Caller identity | 调用者身份 | userapikeyauth-fields-reference
+Token expiration | 令牌有效期 | 令牌有效期
+Accept Virtual Keys alongside custom credentials | 在自定义凭证之外同时接受虚拟密钥 | support-litellm-virtual-keys--custom-auth
+Return a specific error | 返回特定错误 | bubble-up-custom-exceptions
+Troubleshooting | 故障排查 | 故障排查
+Related guides | 相关指南 | 相关指南

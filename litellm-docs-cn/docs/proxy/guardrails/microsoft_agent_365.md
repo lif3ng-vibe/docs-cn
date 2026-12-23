@@ -1,3 +1,9 @@
+---
+title: "面向 LiteLLM MCP 的 Microsoft Agent 365 防护栏"
+sidebar_label: "Microsoft Agent 365 防护栏"
+description: "把 LiteLLM AI 网关上的每个 MCP 工具调用送往 Microsoft Agent 365，由 Microsoft Defender 放行或阻断，并以用户身份记录在案。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import Image from '@theme/IdealImage';
@@ -149,7 +155,7 @@ curl -X POST http://localhost:4000/mcp-rest/tools/call \
 
 每个受防护的工具调用，无论放行、阻断还是被拒，也不论走 `/mcp` 还是 `/mcp-rest/tools/call`，都会在管理界面（Admin UI）的 **Logs** 下生成一行记录（[UI 日志](/docs/proxy/ui_logs)）。该行始终显示防护栏名称、模式和状态。Agent 365 调用耗时也会显示，但 Agent 365 未被调用、未应答（不可达或超时）或返回 5xx、响应体无法解析时除外。状态取值：放行的调用为 `success`；Defender 阻断、调用方被拒或请求被 Agent 365 拒绝为 `guardrail_intervened`；无法询问 Agent 365 或 Entra、调用被限流、返回 5xx 或无法解析的响应、网关自身凭据被拒，或 Defender 未评估为 `guardrail_failed_to_respond`。被拒调用的错误详情中带有完整错误响应体，包括阻断时 Defender 的消息与关联 id
 
-记录行中的防护栏响应，含裁定结果（`Allow`、`Block`、`Rejected`、`Throttled`、`Unavailable`、`Unscanned`）、Defender 状态、关联 id、延迟与失败原因，只有在开启 `store_prompts_in_spend_logs` 后才会保存。未开启时，响应显示为 `REDACTED_BY_LITELM`
+记录行中的防护栏响应，含裁定结果（`Allow`、`Block`、`Rejected`、`Throttled`、`Unavailable`、`Unscanned`）、Defender 状态、关联 id、延迟与失败原因，只有在开启 `store_prompts_in_spend_logs` 后才会保存。未开启时，响应保存为 `null`，因此记录行只显示防护栏名称、模式和状态，不显示响应详情
 
 ```yaml
 general_settings:

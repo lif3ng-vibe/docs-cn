@@ -1,3 +1,8 @@
+---
+title: "LiteLLM AI 网关上的 Straiker 防护栏"
+sidebar_label: "Straiker"
+description: "在 LiteLLM AI 网关上用 Straiker 拦截提示注入（包括藏在工具输出中的载荷），检查提示词与工具调用。"
+---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -131,6 +136,22 @@ curl -sSLX POST 'http://0.0.0.0:4000/v1/chat/completions' \
 
 调用者身份取自 LiteLLM 自身的密钥、团队与用户记录，因此创建虚拟密钥（virtual key）时填好别名和用户，每次调用就会自动完成归因。OpenAI 的 `user` 字段会透传，作为发起这次调用的最终用户。
 
+## 会话与编码工具
+
+<SinceVersion v="1.116.0" />
+
+Straiker 会把一次对话中的多个请求归入同一个会话（session）。使用 `sk_agt_` 密钥时，LiteLLM 按以下顺序发送它找到的第一个会话 ID：
+
+1. `x-claude-code-session-id` 请求头，由 Claude Code 发送
+2. `x-parent-session-id` 请求头，让子智能体的请求加入启动它的那次对话
+3. LiteLLM 为该请求找到的会话，来自 `x-litellm-session-id`、请求元数据中的 `session_id`，或 `x-opencode-session-id` 之类的其他客户端请求头
+4. `x-session-affinity` 请求头
+5. 由调用方、系统提示词和第一条消息推导出的 ID
+
+由于 `x-parent-session-id` 的优先级高于 `x-litellm-session-id`，同时携带两者的请求会被归入父会话。`x-claude-code-session-id`、`x-parent-session-id` 和 `x-session-affinity` 请求头最多接受 200 个字母、数字、`_`、`.`、`:` 或 `-`，后两者还至少需要 8 个字符。LiteLLM 会忽略任何其他取值，并照常检查该请求。
+
+LiteLLM 还会向 Straiker 发送自己的版本号、客户端 `User-Agent` 的前 200 个字符，以及 `x-parent-session-id`、`x-session-affinity` 和 `x-opencode-session-id` 请求头，让 Straiker 能分辨请求来自哪个编码工具。发给模型的请求本身不会改变。
+
 ## 支持的参数
 
 `api_key` 为必填项，且没有环境变量回退，请在配置中直接设置。
@@ -146,6 +167,8 @@ curl -sSLX POST 'http://0.0.0.0:4000/v1/chat/completions' \
 | `unreachable_fallback` | `fail_closed` | 重试后仍无法连接 Straiker 时的行为 |
 | `fail_on_error` | `true` | Straiker 返回非成功响应时是否拦截调用 |
 | `max_payload_bytes` | `524288` | 序列化后负载（payload）的最大体积 |
+| `stream_mode` | `buffered` | `buffered` 或 `streaming`。参见[流式处理](#流式处理) |
+| `hold_tool_calls` | `true` | 在 `stream_mode: streaming` 时，工具调用会等 Straiker 检查完响应后才发出 |
 | `custom_headers` | `None` | 发送给 Straiker 的附加请求头，`Authorization` 不可覆盖 |
 | `metadata` | `None` | 应用于每次调用的元数据，键冲突时以配置值为准 |
 | `verbose` | `false` | 在拦截响应中包含按类别划分的完整检测结果 |
@@ -154,7 +177,39 @@ curl -sSLX POST 'http://0.0.0.0:4000/v1/chat/completions' \
 
 Straiker 支持 `pre_call` 和 `post_call`，两者都可以拦截。`during_call` 会在初始化时被拒绝。
 
-流式（streaming）响应由 `post_call` 处理。Straiker 始终会缓冲整个流，并对拼接完成的响应做一次内容审核（moderation），因此检查通过之前不会有任何分块到达客户端，被标记的分块也不会在拦截发生前被放出。这是固定行为，通用的 `streaming_buffer_until_moderated`、`streaming_end_of_stream_only` 和 `streaming_sampling_rate` 防护栏设置对 Straiker 不生效。
+## 流式处理
+
+Straiker 在 `post_call` 上检查流式响应。`stream_mode` 决定在检查完成之前客户端能看到什么。
+
+| `stream_mode` | 客户端看到的内容 |
+|---|---|
+| `buffered`（默认） | 在整个响应通过检查之前，什么都看不到 |
+| `streaming` | 文本随到达随下发。拦截会在这段文本已经发出之后结束流，并附带拦截消息 |
+
+```yaml title="config.yaml"
+guardrails:
+  - guardrail_name: straiker-post
+    litellm_params:
+      guardrail: straiker
+      mode: post_call
+      default_on: true
+      api_key: os.environ/STRAIKER_API_KEY
+      stream_mode: streaming
+```
+
+### 工具调用
+
+编码类智能体一收到工具调用就会执行它。因此在 `streaming` 模式下，文本仍然实时流式下发，但工具调用会等待检查完成，被拦截的工具调用永远不会到达客户端。等待期间流会有一段停顿。
+
+设置 `hold_tool_calls: false` 可以让工具调用随到达随发送。此时被拦截的工具调用会在流结束之前到达客户端。
+
+在 A2A 路由上，整条流都会等待检查完成。
+
+通用的 `streaming_buffer_until_moderated`、`streaming_end_of_stream_only` 和 `streaming_sampling_rate` 设置对 Straiker 不生效。
+
+## 日志中被拦截的提示词
+
+Straiker 对被拦截的提示词返回 HTTP 200，并以拦截消息作为回复内容，让客户端能看到拦截原因。日志回调与 Prometheus 会把该请求记录为失败。唯一的例外是流式的 `/v1/chat/completions` 请求，它会被记录为成功。
 
 ## 延伸阅读
 

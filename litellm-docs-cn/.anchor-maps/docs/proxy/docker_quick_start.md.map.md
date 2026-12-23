@@ -1,5 +1,6 @@
 Quickstart | 快速上手 | 快速上手
 1. Start LiteLLM | 1. 启动 LiteLLM | 1-启动-litellm
+Where did the `litellm-non_root` Docker image go? | `litellm-non_root` Docker 镜像去哪了？ | non-root-docker-image
 2. Log in to the Admin UI | 2. 登录管理界面 | 2-登录管理界面
 3. Add your first model | 3. 添加第一个模型 | 3-添加第一个模型
 4. Send a test message | 4. 发送测试消息 | 4-发送测试消息

@@ -71,37 +71,41 @@ export AWS_RDS_READ_REPLICA_REGION=ap-northeast-1
 
 ## Kubernetes / Helm
 
-官方 Helm chart 提供了两种配置 reader URL 的方式：
+[LiteLLM chart](https://docs.litellm.ai/docs/proxy/deploy/helm) 既接受完整的 reader URL，也接受拆分的连接字段。两种方式下都请保留你现有的 `database.writer` 设置。
 
 <Tabs>
 
 <TabItem value="secret" label="来自 Kubernetes Secret（推荐）">
 
-如果 reader URL 内嵌了凭据，请通过 `db.secret.readReplicaUrlKey` 从已有的 `db.secret.name` Kubernetes Secret 中引用。这样 URL 就不会出现在渲染后的 pod spec 和 Helm release Secret 里。
+如果 reader URL 内嵌了凭据，请通过 `urlKey` 从已有的 `database.reader.passwordSecret.name` Kubernetes Secret 中引用。这样 URL 就不会出现在渲染后的 pod spec 和 Helm release Secret 里。
 
 ```yaml
-db:
-  useExisting: true
-  secret:
-    name: postgres
-    usernameKey: username
-    passwordKey: password
-    # Add the reader URL to the same secret under any key, then reference it:
-    readReplicaUrlKey: read-url
+database:
+  reader:
+    passwordSecret:
+      name: litellm-reader-secret
+      urlKey: read-url # contains the complete PostgreSQL connection URL
 ```
 
 </TabItem>
 
-<TabItem value="plain" label="明文值">
+<TabItem value="plain" label="拆分的连接字段">
 
-对于不含凭据的 URL（例如 `IAM_TOKEN_DB_AUTH` 或 `AZURE_POSTGRESQL_AUTH` 在运行时提供密码的场景），可以使用 `db.readReplicaUrl`：
+设置 reader 的主机名与数据库名，并在 Secret 中引用用户名与密码：
 
 ```yaml
-db:
-  readReplicaUrl: "postgresql://litellm@reader.aurora.local:5432/litellm"
+database:
+  reader:
+    host: reader.aurora.local
+    port: 5432
+    dbname: litellm
+    passwordSecret:
+      name: litellm-reader-secret
+      usernameKey: username
+      passwordKey: password
 ```
 
-如果 URL 内嵌密码，请避免这种写法，因为该值会渲染进 pod spec 和 Helm release Secret。
+对于 Token 认证，请在 `database.writer` 与 `database.reader` 上同时设置 `useIAMAuth: true` 或 `useAzureEntraAuth: true`，并配套相应的工作负载身份。用户名由 Secret 提供，密码 Token 由运行时获取。每个部署只用一种认证方式，不要把拆分的连接字段与 `urlKey` 混用。
 
 </TabItem>
 

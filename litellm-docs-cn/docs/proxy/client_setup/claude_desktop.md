@@ -1,4 +1,5 @@
 ---
+keywords: [claude desktop, claude desktop virtual keys]
 title: Claude Desktop（GUI）接入 LiteLLM
 sidebar_label: Claude Desktop（GUI）
 ---

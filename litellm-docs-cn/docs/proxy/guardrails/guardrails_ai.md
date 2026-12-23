@@ -1,3 +1,8 @@
+---
+title: "LiteLLM AI 网关上的 Guardrails AI 检查"
+sidebar_label: "Guardrails AI"
+description: "在 LiteLLM AI 网关上对 LLM 调用运行 Guardrails AI 的 guard：把 config.yaml 指向你的 Guardrails AI 服务器，并按密钥控制 guard。"
+---
 import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -44,11 +49,11 @@ litellm --config config.yaml --detailed_debug
 ```shell
 curl -i http://localhost:4000/v1/chat/completions \
   -H "Content-Type: application/json" \
-  -H "Authorization: Bearer sk-npnwjPQciVRok5yNZgKmFQ" \
+  -H "Authorization: Bearer sk-your-key" \
   -d '{
     "model": "{{openai_small}}",
     "messages": [
-      {"role": "user", "content": "hi my email is ishaan@berri.ai"}
+      {"role": "user", "content": "hi my email is bob@example.com"}
     ],
     "guardrails": ["guardrails_ai-guard"]
   }'
@@ -85,7 +90,7 @@ curl --location 'http://0.0.0.0:4000/key/update' \
     --header "Authorization: Bearer $LITELLM_API_KEY" \
     --header 'Content-Type: application/json' \
     --data '{
-        "key": "sk-jNm1Zar7XfNdZXp49Z1kSQ",
+        "key": "sk-your-key",
         "guardrails": ["guardrails_ai-guard"]
         }
 }'
@@ -98,14 +103,14 @@ curl --location 'http://0.0.0.0:4000/key/update' \
 
 ```shell
 curl --location 'http://0.0.0.0:4000/chat/completions' \
-    --header 'Authorization: Bearer sk-jNm1Zar7XfNdZXp49Z1kSQ' \
+    --header 'Authorization: Bearer sk-your-key' \
     --header 'Content-Type: application/json' \
     --data '{
     "model": "{{openai_small}}",
     "messages": [
         {
         "role": "user",
-        "content": "my email is ishaan@berri.ai"
+        "content": "my email is bob@example.com"
         }
     ]
 }'

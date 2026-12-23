@@ -1,3 +1,9 @@
+---
+title: "LiteLLM AI 网关上的 Alice 防护栏"
+sidebar_label: "Alice"
+description: "在 LiteLLM AI 网关上用 Alice 审查提示词与响应：放行、拦截或替换被标记的文本，策略按命名应用逐个配置。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

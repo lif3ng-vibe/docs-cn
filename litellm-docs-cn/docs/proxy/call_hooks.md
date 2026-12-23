@@ -158,6 +158,8 @@ $ litellm --config /path/to/config.yaml
 ```
 ```shell
 curl --location 'http://0.0.0.0:4000/chat/completions' \
+    --header 'Content-Type: application/json' \
+    --header "Authorization: Bearer $LITELLM_API_KEY" \
     --data ' {
     "model": "{{openai_small}}",
     "messages": [
@@ -166,8 +168,7 @@ curl --location 'http://0.0.0.0:4000/chat/completions' \
         "content": "good morning good sir"
         }
     ],
-    "user": "ishaan-app",
-    "temperature": 0.2
+    "user": "ishaan-app"
     }'
 ```
 
@@ -182,7 +183,7 @@ curl --location 'http://0.0.0.0:4000/chat/completions' \
 - 该函数与实际的 LLM API 调用并行执行。 
 - 如果你的 `async_moderation_hook` 抛出了异常，我们会把该异常返回给用户。 
 
-完整示例见我们的 [Llama Guard 内容审核钩子](https://github.com/BerriAI/litellm/blob/main/enterprise/enterprise_hooks/llm_guard.py)与[自定义防护栏文档](./guardrails/custom_guardrail.md)
+完整示例见我们的 [Llama Guard 内容审核钩子](https://github.com/BerriAI/litellm/blob/main/litellm/enterprise/litellm_enterprise/enterprise_callbacks/llm_guard.py)与[自定义防护栏文档](./guardrails/custom_guardrail.md)
 
 ```python
 from litellm.integrations.custom_guardrail import CustomGuardrail
@@ -526,3 +527,7 @@ curl -s http://0.0.0.0:4000/v1/models/restricted-model \
 ```
 {"detail":"The model `restricted-model` does not exist or is not accessible"}
 ```
+
+## 进阶：在文件上传时检查模型
+
+在 `POST /v1/files` 上，`async_pre_call_hook` 会以 `call_type="acreate_file"` 执行，且 `data["model"]` 未设置。此时应改为读取 `data["target_model_names"]`——一个元组，包含本次上传所针对的模型名称——以便按模型放行或拒绝上传。该能力需要包含 [PR #60463](https://github.com/BerriAI/litellm/pull/60463) 的版本。

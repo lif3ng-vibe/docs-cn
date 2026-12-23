@@ -1,3 +1,8 @@
+---
+title: "LiteLLM AI 网关上的工具权限防护栏"
+sidebar_label: "LiteLLM 工具权限防护栏"
+description: "在 LiteLLM AI 网关上通过允许/拒绝规则控制模型可以发起哪些工具调用，覆盖 OpenAI tool_calls、Anthropic tool_use 与 MCP。"
+---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

@@ -1,3 +1,8 @@
+---
+title: "LiteLLM AI 网关上的 Rubrik 防护栏"
+sidebar_label: "Rubrik 防护栏"
+description: "在 LiteLLM AI 网关上用 Rubrik 内容审核以 OpenAI 与 Anthropic 两种格式审查提示词与响应，并对所有 LLM 请求做批量日志记录。"
+---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

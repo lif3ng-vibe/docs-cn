@@ -1,198 +1,155 @@
-# ✨ SSO 登录事件钩子
+# SSO 登录的事件钩子
 
-<EnterpriseFeature feature="SSO">SSO 功能对最多 5 名用户免费，超出后需要企业版（enterprise）许可。</EnterpriseFeature>
+通过 Python 回调，从上游认证代理读取已验证的身份，或者自定义 SSO 登录后返回的身份。
 
-## 概述
+<EnterpriseFeature feature="SSO">SSO 对最多 5 名用户免费，超出后需要企业版许可。上游认证代理的自定义 UI 登录钩子需要企业版。</EnterpriseFeature>
 
-LiteLLM 依据你的认证架构，提供两种不同的 SSO 钩子（hook）：
+<a id="overview"></a>
 
-| 钩子类型 | 适用场景 | 作用 |
-|-----------|-------------|--------------|
-| **自定义 UI SSO 登录处理器** | LiteLLM 前面部署了 OAuth 代理（oauth2-proxy、Gatekeeper、Vouch 等） | 从请求头解析用户信息，并让用户登录 UI |
-| **自定义 SSO 处理器** | 直接对接 SSO 提供商（Google、Microsoft、SAML），并希望在认证后执行自定义逻辑 | 在标准 OAuth 流程之后运行自定义代码，设置用户权限/团队 |
+## 工作原理
 
-**快速决策指南**：
-- ✅ 用户认证发生在 LiteLLM 之外（通过请求头）时，使用**自定义 UI SSO 登录处理器**
-- ✅ 想让 LiteLLM 负责处理 OAuth 流程、之后再运行自定义逻辑时，使用**自定义 SSO 处理器**
+根据认证发生的环节选择对应的钩子：
 
----
+| 钩子 | 触发时机 | 返回值 |
+| --- | --- | --- |
+| `custom_ui_sso_sign_in_handler` | 上游认证代理已完成对用户的认证，钩子读取其身份请求头。 | `OpenID` |
+| `custom_sso` | LiteLLM 已完成提供商登录流程，回调接收提供商的用户信息。 | `SSOUserDefinedValues` |
 
-## 方案 1：自定义 UI SSO 登录处理器
+LiteLLM 会使用返回的身份完成登录。角色、团队成员身份和限制请通过 [SSO 权限](https://docs.litellm.ai/docs/proxy/access_management/sso_permissions)配置。
 
-当 **LiteLLM 前面部署了 OAuth 代理**，由它完成用户认证并通过请求头传递用户信息时，使用这种方案。
+## 前提条件
 
-### 工作原理
-- 用户打开管理界面（Admin UI）  
-- 👉 **调用你的自定义 SSO 登录处理器**，由它解析请求头并返回用户信息
-- LiteLLM 已从你的自定义处理器获取到用户信息
-- 用户登录 UI
+使用一个已配置好管理界面（Admin UI）、数据库和主密钥（master key）且可正常运行的 LiteLLM 部署。把处理函数模块放在 `config.yaml` 旁边，或放在代理的 Python 导入路径上。
 
-### 使用方法
+对于上游代理钩子，请配置该代理对请求做认证、剥除客户端自带的身份请求头，并写入它自己验证过的值。把对 LiteLLM 的直接访问限制为只来自该代理。把 `general_settings.trusted_proxy_ranges` 设为它的直连对端 IP 或 CIDR；LiteLLM 会拒绝来自不可信对端的基于请求头的登录。
 
-#### 1. 创建自定义 UI SSO 处理器文件
+对于登录后回调，请先配置 [OpenID Connect](./admin_ui_sso.md) 或 [SAML](./saml_sso.md)，并确认正常登录可用。
 
-该处理器解析请求头，并把用户信息封装成 OpenID 对象返回：
+## 设置
 
-```python
-from fastapi import Request
+### 从认证代理读取身份请求头 {#option-1-custom-ui-sso-sign-in-handler}
+
+<a id="usage"></a>
+<a id="1-create-a-custom-ui-sso-handler-file"></a>
+
+把下面的内容保存为 `custom_ui_sso.py`。请求头名称请按你的认证代理调整。身份缺失时应直接拒绝，而不是分配一个共享的占位用户。
+
+```python title="custom_ui_sso.py"
+from fastapi import HTTPException, Request
 from fastapi_sso.sso.base import OpenID
 from litellm.integrations.custom_sso_handler import CustomSSOLoginHandler
 
 
-class MyCustomSSOLoginHandler(CustomSSOLoginHandler):
-    """
-    Custom handler for parsing OAuth proxy headers
-    
-    Use this when you have an OAuth proxy (like oauth2-proxy, Vouch, etc.) 
-    in front of LiteLLM that adds user info to request headers
-    """
-    async def handle_custom_ui_sso_sign_in(
-        self,
-        request: Request,
-    ) -> OpenID:
-        # Parse headers from your OAuth proxy
-        request_headers = dict(request.headers)
-        
-        # Extract user info from headers (adjust header names for your proxy)
-        user_id = request_headers.get("x-forwarded-user") or request_headers.get("x-user")
-        user_email = request_headers.get("x-forwarded-email") or request_headers.get("x-email")
-        user_name = request_headers.get("x-forwarded-preferred-username") or request_headers.get("x-preferred-username")
-        
-        # Return OpenID object with user information
+class HeaderIdentityHandler(CustomSSOLoginHandler):
+    async def handle_custom_ui_sso_sign_in(self, request: Request) -> OpenID:
+        user_id = request.headers.get("x-forwarded-user") or request.headers.get("x-user")
+        email = request.headers.get("x-forwarded-email") or request.headers.get("x-email")
+        if not user_id or not email:
+            raise HTTPException(status_code=401, detail="Missing authenticated identity")
+        display_name = (
+            request.headers.get("x-forwarded-preferred-username")
+            or request.headers.get("x-preferred-username")
+            or user_id
+        )
         return OpenID(
-            id=user_id or "unknown",
-            email=user_email or "unknown@example.com", 
-            first_name=user_name or "Unknown",
-            last_name="User",
-            display_name=user_name or "Unknown User",
-            picture=None,
+            id=user_id,
+            email=email,
+            display_name=display_name,
             provider="oauth-proxy",
         )
 
-# Create an instance to be used by LiteLLM
-custom_ui_sso_sign_in_handler = MyCustomSSOLoginHandler()
+
+custom_ui_sso_sign_in_handler = HeaderIdentityHandler()
 ```
 
-#### 2. 在 config.yaml 中配置
+<a id="2-configure-in-configyaml"></a>
 
-```yaml
-model_list: 
-  - model_name: "openai-model"
-    litellm_params: 
-      model: "{{openai_small}}"
+把处理函数实例加进你现有的配置中。示例地址请替换为你认证代理的直连对端地址：
 
+```yaml title="config.yaml"
 general_settings:
-  custom_ui_sso_sign_in_handler: custom_sso_handler.custom_ui_sso_sign_in_handler
-
-litellm_settings:
-  drop_params: True
-  set_verbose: True
+  custom_ui_sso_sign_in_handler: custom_ui_sso.custom_ui_sso_sign_in_handler
+  trusted_proxy_ranges: ["10.0.0.10/32"]
 ```
 
-#### 3. 启动代理
-```shell
-$ litellm --config /path/to/config.yaml 
-```
+### 自定义提供商登录后的身份 {#option-2-custom-sso-handler-post-authentication}
 
-#### 4. 打开管理界面
+<a id="how-it-works-1"></a>
+<a id="usage-1"></a>
+<a id="1-create-a-custom-sso-handler-file"></a>
 
-当用户试图访问 LiteLLM 管理界面时，请求会被路由到你的自定义 UI SSO 登录处理器。
+把下面的内容保存为 `custom_sso.py`。回调会在登录后接收提供商的用户信息，并返回 LiteLLM 应使用的稳定用户 ID 和邮箱。
 
----
-
-## 方案 2：自定义 SSO 处理器（认证后处理）
-
-如果你想在用户通过标准 SSO 提供商（Google、Microsoft 等）登录 LiteLLM UI **之后**运行自己的代码，使用这种方案。
-
-### 工作原理
-- 用户打开管理界面
-- LiteLLM 把用户重定向到你的 SSO 提供商（Google、Microsoft 等）
-- SSO 提供商再把用户重定向回 LiteLLM  
-- LiteLLM 已从你的身份提供商（IDP）获取到用户信息
-- 👉 **调用你的自定义 SSO 处理器**，返回一个 SSOUserDefinedValues 类型的对象
-- 用户登录 UI
-
-### 使用方法
-
-#### 1. 创建自定义 SSO 处理器文件
-
-返回类型必须符合 `SSOUserDefinedValues` 这个 pydantic 对象。LiteLLM 用它把用户登录到管理界面：
-
-```python
+```python title="custom_sso.py"
 from fastapi_sso.sso.base import OpenID
-
-from litellm.proxy._types import LitellmUserRoles, SSOUserDefinedValues
-from litellm.proxy import proxy_server
-
-# These imports are available if you need to create users or manage team membership:
-# from litellm.proxy.management_endpoints.internal_user_endpoints import new_user
-# from litellm.proxy.management_endpoints.team_endpoints import add_new_member
+from litellm.proxy._types import SSOUserDefinedValues
 
 
 async def custom_sso_handler(userIDPInfo: OpenID) -> SSOUserDefinedValues:
-    try:
-        print("inside custom sso handler")  # noqa
-        print(f"userIDPInfo: {userIDPInfo}")  # noqa
-
-        if userIDPInfo.id is None:
-            raise ValueError(
-                f"No ID found for user. userIDPInfo.id is None {userIDPInfo}"
-            )
-        
-        #################################################
-        # Access extra fields from SSO provider (requires GENERIC_USER_EXTRA_ATTRIBUTES env var)
-        # Example: Set GENERIC_USER_EXTRA_ATTRIBUTES="department,employee_id,groups"
-        extra_fields = getattr(userIDPInfo, 'extra_fields', None) or {}
-        user_department = extra_fields.get("department")
-        employee_id = extra_fields.get("employee_id")
-        user_groups = extra_fields.get("groups", [])
-        
-        print(f"User department: {user_department}")  # noqa
-        print(f"Employee ID: {employee_id}")  # noqa
-        print(f"User groups: {user_groups}")  # noqa
-        #################################################
-
-        #################################################
-        # Run your custom code / logic here
-        # check if user exists in litellm proxy DB
-        if proxy_server.prisma_client is not None:
-            _user_info = await proxy_server.prisma_client.get_data(user_id=userIDPInfo.id)
-            print("_user_info from litellm DB ", _user_info)  # noqa
-        #################################################
-
-        return SSOUserDefinedValues(
-            models=[],                                      # models user has access to
-            user_id=userIDPInfo.id,                         # user id to use in the LiteLLM DB
-            user_email=userIDPInfo.email,                   # user email to use in the LiteLLM DB
-            user_role=LitellmUserRoles.INTERNAL_USER.value, # role to use for the user 
-            max_budget=0.01,                                # Max budget for this UI login Session
-            budget_duration="1d",                           # Duration of the budget for this UI login Session, 1d, 2d, 30d ...
-        )
-    except Exception as e:
-        raise Exception("Failed custom auth")
+    if not userIDPInfo.id:
+        raise ValueError("The identity provider returned no user ID")
+    return SSOUserDefinedValues(
+        user_id=userIDPInfo.id,
+        user_email=userIDPInfo.email,
+        user_role=None,
+    )
 ```
 
-#### 2. 在 config.yaml 中配置
+`user_role=None` 会保留已存储的 LiteLLM 角色；新用户默认为 `internal_user_viewer`。显式指定角色则会在每次登录时覆盖它。角色分配请在 [SSO 权限](https://docs.litellm.ai/docs/proxy/access_management/sso_permissions)中配置。
 
-把该文件的路径传入 config.yaml。
+<a id="2-configure-in-configyaml-1"></a>
 
-例如两个文件位于同一目录（`./config.yaml` 和 `./custom_sso.py`），配置写法如下：
+把回调加进包含提供商设置的同一份配置中：
 
-```yaml 
-model_list: 
-  - model_name: "openai-model"
-    litellm_params: 
-      model: "{{openai_small}}"
-
+```yaml title="config.yaml"
 general_settings:
   custom_sso: custom_sso.custom_sso_handler
-
-litellm_settings:
-  drop_params: True
-  set_verbose: True
 ```
 
-#### 3. 启动代理
-```shell
-$ litellm --config /path/to/config.yaml 
+<a id="3-start-the-proxy"></a>
+<a id="3-start-the-proxy-1"></a>
+
+配置完任意一个钩子后，重启代理：
+
+```bash
+litellm --config config.yaml
 ```
+
+## 测试登录
+
+<a id="4-navigate-to-the-admin-ui"></a>
+
+对于上游代理钩子，通过认证代理打开管理界面并用测试账号登录，确认 LiteLLM 显示的是该账号。来自可信代理但缺少身份请求头的请求，应被示例处理函数拒绝；来自不可信对端的直接请求也应失败。
+
+对于登录后回调，请开启一个全新的浏览器会话，通过你配置的提供商登录，确认 LiteLLM 打开的是预期账号。再次登录，验证稳定的用户 ID 仍然对应同一个账号。
+
+## 配置参考
+
+| 配置项或回调 | 约定 |
+| --- | --- |
+| `general_settings.custom_ui_sso_sign_in_handler` | `CustomSSOLoginHandler` 实例的模块路径。 |
+| `handle_custom_ui_sso_sign_in(request)` | 异步方法，从可信请求中返回 `OpenID` 身份。 |
+| `general_settings.trusted_proxy_ranges` | 允许提供身份请求头的直连对端 IP 或 CIDR。 |
+| `general_settings.custom_sso` | 接收提供商用户信息的异步函数的模块路径。 |
+| `SSOUserDefinedValues` | 提供 `user_id`、`user_email` 以及可选的覆盖值。权限字段见 [SSO 权限](https://docs.litellm.ai/docs/proxy/access_management/sso_permissions)。 |
+
+### 读取更多提供商字段
+
+对于通用提供商，把 `GENERIC_USER_EXTRA_ATTRIBUTES` 设为回调所需的字段。这些字段可以通过 `getattr(userIDPInfo, "extra_fields", None) or {}` 获取。配置方式见 [OIDC 提供商字段映射](./admin_ui_sso.md)。
+
+返回的身份用于认证。用户与团队的生命周期操作见[身份预配](./identity_provisioning.md)。
+
+## 故障排查
+
+| 症状 | 排查项 |
+| --- | --- |
+| 处理函数无法导入 | 确认模块路径和挂载的 Python 文件。请求头钩子指向实例；`custom_sso` 指向函数。 |
+| 请求头登录提示代理不可信 | 为直连到 LiteLLM 的对端配置 `trusted_proxy_ranges`，并确认请求确实经过该代理。 |
+| 请求头登录提示缺少身份 | 确认认证代理在验证用户后设置了预期的请求头。 |
+| `user_custom_sso must be a coroutine function` | 用 `async def` 定义登录后回调。 |
+| 反复登录会创建不同的用户 | 返回稳定且非空的提供商 ID，而不是会变化的邮箱或显示名。 |
+| 登录后角色或团队不对 | 检查 [SSO 权限](https://docs.litellm.ai/docs/proxy/access_management/sso_permissions)以及回调中的显式覆盖。 |
+
+## 相关指南
+
+提供商可通过 [OpenID Connect](./admin_ui_sso.md) 或 [SAML](./saml_sso.md) 配置。访问策略使用 [SSO 权限](https://docs.litellm.ai/docs/proxy/access_management/sso_permissions)，用户生命周期管理使用[身份预配](./identity_provisioning.md)，API 请求处理函数使用[自定义认证](./custom_auth.md)。

@@ -1,3 +1,8 @@
+---
+title: "LiteLLM 中的密钥检测防护栏（企业版）"
+sidebar_label: "密钥检测与脱敏（仅企业版）"
+description: "在 LiteLLM AI 网关上对请求中的 API 密钥与机密信息做脱敏，在它们到达 LLM 之前生效，可按密钥或团队开启，并支持检测器控制。"
+---
 # ✨ 密钥检测与脱敏（secret detection/redaction，仅企业版）
 ❓ 用于对发往 LLM 的请求中的 API 密钥和机密信息（secrets）做脱敏（redact）。
 
@@ -96,6 +101,21 @@ https://api.groq.com/openai/v1/ \
 ## 按项目（API 密钥/团队）开关
 
 [**点此查看**](./quick_start.md#-按-api-密钥控制防护栏)
+
+## 跳过工具结果
+
+hide-secrets 除了扫描用户文本，也会遮蔽工具调用与工具结果中的机密信息。在 `/v1/decisions` 上，它还会检查 [`input_json` 部分](../../decisions.md#json-input)里的键与字符串值。想让工具结果按原样发给模型，可以在该防护栏上设置 `skip_tool_message_in_guardrail: true`，或者在 `litellm_settings` 里设置，让它作用于所有防护栏。防护栏级取值优先于全局值，因此在 hide-secrets 上设 `false`，可以让工具结果继续被遮蔽，而其他防护栏跳过它们。参见[在防护栏评估中跳过 tool 消息](./quick_start.md#skip-tool-messages-in-guardrail-evaluation)。
+
+```yaml
+guardrails:
+  - guardrail_name: "hide-secrets"
+    litellm_params:
+      guardrail: "hide-secrets"
+      mode: "pre_call"
+      skip_tool_message_in_guardrail: true
+```
+
+这样，`/v1/chat/completions` 上的 `role: tool` 消息和 `/v1/messages` 上的 `tool_result` 块都会按原样发出。工具调用参数仍会被遮蔽，`/v1/responses` 上的工具输出则始终被遮蔽，与其他防护栏保持一致。
 
 ## 控制密钥检测器
 

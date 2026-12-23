@@ -6,6 +6,9 @@ Server Configuration | 服务器配置 | 服务器配置
 --config | --config | --config
 --log_config | --log_config | --log_config
 --keepalive_timeout | --keepalive_timeout | --keepalive_timeout
+--log_pipelined_requests | --log_pipelined_requests | --log_pipelined_requests
+--reset_pipelined_requests | --reset_pipelined_requests | --reset_pipelined_requests
+--max_request_header_size | --max_request_header_size | --max_request_header_size
 --timeout_worker_healthcheck | --timeout_worker_healthcheck | --timeout_worker_healthcheck
 --max_requests_before_restart | --max_requests_before_restart | --max_requests_before_restart
 --max_requests_before_restart_jitter | --max_requests_before_restart_jitter | --max_requests_before_restart_jitter
@@ -42,6 +45,7 @@ Setting DATABASE_USER | 设置 DATABASE_USER | 设置-database_user
 Azure Kubernetes Service setup | Azure Kubernetes Service 设置 | azure-kubernetes-service-设置
 Deploying with the Helm chart | 使用 Helm Chart 部署 | 使用-helm-chart-部署
 --use_prisma_db_push | --use_prisma_db_push | --use_prisma_db_push
+--check_migrations_against_existing_data | --check_migrations_against_existing_data | --check_migrations_against_existing_data
 Debugging | 调试 | 调试
 --debug | --debug | --debug
 --detailed_debug | --detailed_debug | --detailed_debug

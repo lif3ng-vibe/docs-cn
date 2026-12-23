@@ -172,11 +172,11 @@ curl -s -X GET 'http://localhost:4000/cache/ping' \
 
 然后把同一个补全请求发两遍，确认缓存真的在承接流量。第二次调用会返回相同的响应 id，耗时只有第一次的零头
 
-```shell
+```shell keep-model-ids
 curl -s -X POST 'http://localhost:4000/v1/chat/completions' \
   -H "Authorization: Bearer $LITELLM_API_KEY" \
   -H 'Content-Type: application/json' \
-  -d '{"model": "gpt-4o-mini", "messages": [{"role": "user", "content": "ping"}], "temperature": 0}'
+  -d '{"model": "gpt-5.4-mini", "messages": [{"role": "user", "content": "ping"}], "temperature": 0}'
 ```
 
 ## 配置项

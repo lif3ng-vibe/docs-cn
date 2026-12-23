@@ -1,12 +1,24 @@
+---
+title: 旧版客户用量仪表板
+description: 查看受支持的旧版终端用户追踪 API 的花费与日志。
+unlisted: true
+---
+
 import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# 客户用量
+# 旧版客户用量仪表板
 
-直接在仪表板中追踪并可视化终端用户的花费。通过监控客户级别的用量分析、花费日志与活跃度指标，了解客户如何使用你的 LLM 服务。
+:::info 新集成推荐方案
 
-此功能 **在 v1.80.8-stable 及以上版本可用**。
+从 v1.111 起，新的客户与终端用户追踪请使用[客户管理](./customers.md)。本页介绍受支持的旧版 **Usage → Customer Usage** 仪表板与 `/customer/*` API。
+
+:::
+
+直接在仪表板中追踪并可视化旧版终端用户的花费。通过监控客户级别的用量分析、花费日志与活跃度指标，了解客户如何使用你的 LLM 服务。
+
+<SinceVersion v="1.80.8-stable" />
 
 ## 概览
 

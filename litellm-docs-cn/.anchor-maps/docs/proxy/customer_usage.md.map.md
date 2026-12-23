@@ -14,3 +14,4 @@ Use Cases | 使用场景 | 使用场景
 Customer Billing | 客户计费 | 客户计费
 Usage Analytics | 用量分析 | 用量分析
 Related Features | 相关功能 | 相关功能
+Legacy customer usage dashboard | 旧版客户用量仪表板 | 旧版客户用量仪表板

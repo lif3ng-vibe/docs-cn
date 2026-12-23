@@ -16,7 +16,7 @@ import TabItem from '@theme/TabItem';
 
 | 类别 | 详情 |
 |----------|---------|
-| 支持的事件 | • 用户被添加为 LiteLLM Proxy 用户<br/>• 为用户创建 Proxy API 密钥<br/>• 为用户轮换 Proxy API 密钥<br/>• 虚拟密钥（virtual key）接近或超出预算 |
+| 支持的事件 | • 用户被添加为 LiteLLM Proxy 用户<br/>• 为用户创建 Proxy API 密钥<br/>• 为用户轮换 Proxy API 密钥<br/>• 虚拟密钥（virtual key）接近或超出预算<br/>• 虚拟密钥即将过期 |
 | 支持的邮件集成 | • Resend API<br/>• SendGrid API<br/>• SMTP |
 
 ## 使用方法
@@ -97,11 +97,11 @@ general_settings:
 
 #### 预算告警类型
 
-**软预算告警**（soft budget alerts）：密钥超出软预算上限时自动触发，帮助你在逼近关键阈值之前掌握花费情况。
+**软预算告警**（soft budget alerts）：密钥或项目的花费达到其 `soft_budget` 时，发送给发起该请求的密钥所有者。这类告警帮助你在逼近关键阈值之前掌握花费情况。
 
 **最大预算告警**（max budget alerts）：密钥达到最大预算的指定百分比（默认 80%）时自动触发，在预算即将耗尽时向你发出预警。
 
-这两类告警在 24 小时内最多发送一封邮件，以免造成骚扰。
+[软预算与预算告警](https://docs.litellm.ai/docs/proxy/budget_alerts)一节列出了告警可以重复发送的间隔设置，以及默认的 80% 阈值。
 
 #### 按密钥自定义阈值与接收人
 
@@ -123,11 +123,46 @@ curl -X POST 'http://0.0.0.0:4000/key/generate' \
   }'
 ```
 
-对上面这把密钥：花费达到 $50 时会给所有者发邮件，达到 $75 时给所有者和财务发邮件，达到 $100 时给值班人员发邮件。接收人可以写成数组，也可以写成逗号分隔的字符串；无论你怎么配置，密钥所有者的邮箱始终包含在内。在 `EMAIL_BUDGET_ALERT_TTL` 时效内，每个阈值对每把密钥最多发送一封邮件。100% 阈值仍会在耗尽预算的那次请求上触发，因为告警检查发生在请求被拒绝之前。
+对上面这把密钥：花费达到 $50 时会给所有者发邮件，达到 $75 时给所有者和财务发邮件，达到 $100 时给值班人员发邮件。接收人可以写成数组，也可以写成逗号分隔的字符串；无论你怎么配置，密钥所有者的邮箱始终包含在内。100% 阈值仍会在耗尽预算的那次请求上触发，因为告警检查发生在请求被拒绝之前。
 
-在密钥上配置 `max_budget_alert_emails` 会取代该密钥默认的 80% 告警。要修改已有密钥的阈值，向 `/key/update` 传入相同的 `metadata` 块即可。
+在密钥上配置 `max_budget_alert_emails`，或为所有密钥配置 `default_key_max_budget_alert_emails`，都会取代默认的 80% 告警。要修改已有密钥的阈值，向 `/key/update` 传入相同的 `metadata` 块即可。
 
-目前界面上还没有对应的配置项，请通过 `/key/generate` 或 `/key/update` 设置。
+这些阈值可以在密钥的创建/编辑表单中配置，也可以通过 `/key/generate` 或 `/key/update` 设置。
+
+#### 团队预算阈值与接收人
+
+<SinceVersion v="1.112.0" />
+
+<EnterpriseFeature>团队预算告警需要企业版许可。</EnterpriseFeature>
+
+要对团队的整体花费告警，使用 `metadata.max_budget_alert_emails`，字段名与「百分比 → 接收人」格式都与密钥相同。在团队上配置正数的 `max_budget`，并为每个阈值配置至少一个接收人。告警使用团队全部密钥的总花费，包括服务账号密钥。
+
+```shell showLineNumbers
+curl -X POST 'http://0.0.0.0:4000/team/update' \
+  -H "Authorization: Bearer $LITELLM_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "team_id": "my-team",
+    "max_budget": 1000,
+    "metadata": {
+      "max_budget_alert_emails": {
+        "50": ["finance@your-company.com"],
+        "75": ["finance@your-company.com"],
+        "90": ["finance@your-company.com"]
+      }
+    }
+  }'
+```
+
+使用 `/team/update` 时，请一并带上你想保留的其他 metadata。`/team/new` 接受相同的配置。在 Admin UI 中，打开 **Teams**，选中团队，选择 **Settings > Edit Settings**，设置正数的 **Max Budget (USD)**，并在 **Team Budget Alerts** 下添加百分比与接收人。旧版按美元金额的控件位于 **Legacy dollar alerts (deprecated)** 下。
+
+在这个示例中，团队总花费达到 $500、$750 和 $900 时分别满足告警条件。已记录的团队花费会在下一次推理请求时检查，因此一次请求可能同时发出多个档位的邮件。非推理检查（例如团队资格校验和 MCP 授权方查询）不会发送这些邮件。邮件只发给配置的接收人；密钥所有者不会被加入，`default_key_max_budget_alert_emails` 也不适用于团队。
+
+以下情况会导致团队创建与更新请求被拒绝：百分比不是 1 到 100 之间的普通整数（例如 `"050"` 会被拒绝）、某个百分比没有配置接收人，或 `max_budget` 缺失或不是正数。要删除 `max_budget`，请在同一次更新中一并移除告警。要关闭百分比告警，从团队的 metadata 中移除 `max_budget_alert_emails` 即可。
+
+##### 旧版固定美元团队告警
+
+固定美元团队告警（`soft_budget` 配合 `metadata.soft_budget_alerting_emails`）已被百分比告警取代，现已弃用；[团队软预算告警](https://docs.litellm.ai/docs/proxy/budget_alerts)说明了两者如何配合。迁移方法：在 `general_settings.alerting` 中加入 `email`，添加百分比与接收人，然后从团队的 metadata 中移除 `soft_budget_alerting_emails`。
 
 #### 团队成员预算阈值与接收人
 
@@ -149,7 +184,7 @@ curl -X POST 'http://0.0.0.0:4000/team/update' \
   }'
 ```
 
-对上面这个团队：成员在 $100 预算中花到 $50 时会收到邮件，花到 $100 时成员本人和财务都会收到。成员自己的邮箱（来自其用户记录）始终包含在内，因此空数组意味着只通知成员本人；档案里没有邮箱的成员收不到邮件，但你配置的其他接收人仍然会收到。告警在 `EMAIL_BUDGET_ALERT_TTL` 时效内按成员、按团队、按阈值最多触发一次，100% 告警同样在耗尽预算的那次请求上、于请求被拒绝之前发出。一旦花费达到最低配置阈值，Slack 和 webhook 目标还会在其他预算类型采用的固定时点（剩余 15% 和 5%，以及预算被跨过时）收到该成员的 `Team Member Budget` 事件，事件的 `event_group` 为 `team_member`。
+对上面这个团队：成员在 $100 预算中花到 $50 时会收到邮件，花到 $100 时成员本人和财务都会收到。成员自己的邮箱（来自其用户记录）始终包含在内，因此空数组意味着只通知成员本人；档案里没有邮箱的成员收不到邮件，但你配置的其他接收人仍然会收到。100% 告警会在耗尽预算的那次请求上发出，早于请求被拒绝。
 
 同样的配置块也可以在 Admin UI 中团队的 Team Member Settings 下设置，`/team/new` 的 `metadata` 同样接受它。无效条目（例如阈值不是 1 到 100 之间的整数）会被直接忽略。
 
@@ -166,18 +201,39 @@ litellm_settings:
     "80": ["platform-team@your-company.com"]
 ```
 
-#### 配置选项
+### 4. 配置密钥过期告警（可选）
 
-使用以下环境变量自定义预算告警行为：
+<SinceVersion v="1.111.0" />
 
-```bash showLineNumbers title=".env"
-# Percentage of max budget that triggers alerts (as decimal: 0.8 = 80%)
-# Only applies to keys without max_budget_alert_emails configured
-EMAIL_BUDGET_ALERT_MAX_SPEND_ALERT_PERCENTAGE=0.8
+密钥过期告警会在密钥过期前向其所有者发送一封邮件，提醒其及时重新生成。它需要企业版许可、一个数据库，以及上文任意一种邮件集成。该事件默认关闭。开启方法：在 Admin UI 中打开 **Email Settings**，在 **Email events** 下打开 **Virtual Key Expiring** 并保存，或者把同样的更改发送到 `PATCH /email/event_settings`。
 
-# Time-to-live for alert deduplication in seconds (default: 24 hours)
-EMAIL_BUDGET_ALERT_TTL=86400
+然后设置提前多少天预警：
+
+```yaml showLineNumbers title="proxy_config.yaml"
+general_settings:
+  key_expiry_alert_days: 7
 ```
+
+`key_expiry_alert_days` 适用于每一把设有过期时间且所有者有邮箱的密钥，包括在你设置它之前创建的密钥。当密钥剩余天数不多于该值时，所有者会收到一封邮件。代理在每次运行时都会读取该值，因此通过 Admin UI 或 `/config/field/update` 做的更改无需重启即可生效。
+
+要为单把密钥使用不同的时间窗口，在其 metadata 中设置 `key_expiry_alert_days`。全局值未设置时同样有效，因此可以只对个别密钥启用。
+
+```shell showLineNumbers
+curl -X POST 'http://0.0.0.0:4000/key/generate' \
+  -H "Authorization: Bearer $LITELLM_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "user_id": "owner-user-id",
+    "duration": "30d",
+    "metadata": {"key_expiry_alert_days": 3}
+  }'
+```
+
+两个取值都必须是 1 到 365 之间的整数。`/key/generate` 和 `/key/update` 对其他取值返回 400；全局值非法时会记录日志并忽略，而密钥级取值继续生效。
+
+邮件只发给密钥 `user_id` 对应的 `user_email`，因此没有所有者的密钥、所有者没有邮箱的密钥、或被封锁的密钥都不会发送。邮件中会显示密钥别名（没有别名时显示缩短的密钥名），绝不显示密钥本身；同时给出 UTC 时区的过期时间、剩余天数，以及指向 `PROXY_BASE_URL` 仪表板的链接。邮件主题是 `LiteLLM: Virtual Key Expiring`。修改密钥的过期时间或天数，会按新的取值重新安排一封邮件。
+
+检查默认每 12 小时运行一次，因此邮件可能在密钥进入窗口后最多一个周期才送达。设置 `LITELLM_KEY_EXPIRY_ALERT_CHECK_INTERVAL_SECONDS` 可以更改这个周期。当代理使用 Redis 时，每次检查由一个 pod 执行，并且每把密钥有一个共享声明，避免多个 pod 重复发送邮件。
 
 ## 邮件模板
 
@@ -269,9 +325,25 @@ LiteLLM 支持自定义邮件通知的多个方面。以下是全部可自定义
 | 邀请邮件主题 | `EMAIL_SUBJECT_INVITATION` | string | "LiteLLM: New User Invitation" | `"Welcome to Your Company!"` | 邀请邮件的主题行 |
 | 密钥创建邮件主题 | `EMAIL_SUBJECT_KEY_CREATED` | string | "LiteLLM: API Key Created" | `"Your New API Key is Ready"` | 密钥创建邮件的主题行 |
 | 密钥轮换邮件主题 | `EMAIL_SUBJECT_KEY_ROTATED` | string | "LiteLLM: API Key Rotated" | `"Your API Key Has Been Rotated"` | 密钥轮换邮件的主题行 |
+| 邀请邮件正文 | `EMAIL_MESSAGE_INVITATION` | plain text | 内置文案 | | 邮件开头的段落 |
+| 邀请邮件操作说明 | `EMAIL_INSTRUCTIONS_INVITATION` | plain text | 内置说明 | | 收件人的操作步骤 |
+| 密钥创建邮件正文 | `EMAIL_MESSAGE_KEY_CREATED` | plain text | 内置文案 | | 邮件开头的段落 |
+| 密钥创建邮件操作说明 | `EMAIL_INSTRUCTIONS_KEY_CREATED` | plain text | 内置说明 | | 收件人的操作步骤 |
+| 密钥轮换邮件正文 | `EMAIL_MESSAGE_KEY_ROTATED` | plain text | 内置文案 | | 邮件开头的段落 |
+| 密钥轮换邮件操作说明 | `EMAIL_INSTRUCTIONS_KEY_ROTATED` | plain text | 内置说明 | | 收件人的操作步骤 |
 | 邮件中包含 API 密钥 | `EMAIL_INCLUDE_API_KEY` | boolean | true | `"false"` | 是否在邮件中包含真实 API 密钥（为提升安全性可设为 false） |
 | Proxy Base URL | `PROXY_BASE_URL` | string | `http://0.0.0.0:4000` | `"https://proxy.your-company.com"` | LiteLLM Proxy 的基础 URL（用于生成邮件中的链接） |
 
+每个事件的正文与操作说明可以独立设置。未设置、为空或只含空白字符的取值都会使用内置文案。自定义操作说明会替换默认的指南与文档链接。邀请按钮、密钥可见性设置和轮换警告仍然生效。
+
+例如，代理管理员可以用如下方式配置密钥创建邮件：
+
+```dotenv
+EMAIL_MESSAGE_KEY_CREATED="Your internal platform key is ready."
+EMAIL_INSTRUCTIONS_KEY_CREATED="Follow the setup steps at https://docs.example.com/platform/keys"
+```
+
+这些企业版设置接受字面文本，包括换行符和 URL。HTML 与花括号会按原样显示为文本。纯文本 URL 是否可以点击，由邮件客户端决定。
 
 ## 邮件签名中的 HTML 支持
 

@@ -1,126 +1,162 @@
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# 敏感数据路由（内置防护栏）
+# 敏感数据路由
 
-这是一道**内置防护栏**（built-in guardrail），用于检测请求中的敏感数据，并将其重新路由到本地部署模型（on-premise model），而不是拦截或脱敏。无需任何外部依赖。
-
-**何时使用**？当敏感提示词必须交给本地部署模型而非云端提供商来处理，同时又要保证用户工作流不中断时。
-
-## 概览
-
-| 属性 | 说明 |
-|----------|---------|
-| 描述 | 通过正则表达式与关键词匹配检测敏感数据，并将请求重新路由到本地部署模型。一旦某个会话中出现敏感数据，该会话后续的每一轮也都会路由到本地部署。 |
-| 防护栏名称 | `sensitive_data_routing` |
-| 检测方式 | 预置正则模式、自定义正则、关键词匹配 |
-| 动作 | 重新路由到本地部署模型（绝不拦截或脱敏） |
-| 支持的模式 | `pre_call` |
-| 性能 | 快速；本地运行，无外部 API 调用 |
+将包含敏感数据（PII、凭据、机密模式）的请求路由到本地部署（on-premise）模型，而不是拦截它们，并把该会话的后续轮次固定到这个模型。
 
 ## 工作原理
 
-该防护栏在模型选择之前运行。每次收到请求时，它都会使用你配置的模式与关键词扫描各条消息中是否含有敏感数据。一旦命中，就把目标模型改写为你的 `on_premise_model`，由本地部署来处理该请求。提示词原样透传，不会被拦截或脱敏，对话照常继续。
+敏感数据路由运行在 LiteLLM 的调用前（pre-call）防护栏与路由钩子中：
 
-启用 `sticky_session`（默认启用）后，会话中首次出现敏感数据时，该会话就会被固定到本地部署模型。此后该会话的每一轮都会路由到本地部署，即使某些轮次并不包含敏感数据，也就是说，一旦对话触及过敏感数据，就再也不会离开本地部署模型。固定机制依赖客户端发送的稳定会话 ID（参见 [会话粘性](#会话粘性)）。
-
-`on_premise_model` 只是 `model_list` 中的一个模型组（model group），把它指向你实际运行的任意本地部署即可（vLLM、Ollama、自托管的 OpenAI 兼容端点等）。
+1. 一个继承 `CustomGuardrail` 的自定义防护栏，在配置了 `on_sensitive_data: "route"` 与 `sensitive_data_route_to_model` 之后，会在 `async_pre_call_hook` 中检查传入的请求，并在发现敏感内容时调用 `self.handle_sensitive_data_detection(request_data=data)`。
+2. 当设置了 `on_sensitive_data: "route"` 且请求带有会话 ID 时，LiteLLM 会捕获由此抛出的 `SensitiveDataRouteException`，并把请求重新路由到 `sensitive_data_route_to_model`。如果请求中没有会话 ID，LiteLLM 会退回到拦截该请求。
+3. 如果设置了 `sticky_session_routing: true`，LiteLLM 会在敏感路由固定存储（内存与 Redis）中把该会话 ID 固定到 `sensitive_data_route_to_model`，持续 `LITELLM_SENSITIVE_ROUTING_TTL` 秒（默认 `3600`），同一会话的后续轮次因此都留在本地部署模型上。
 
 ## 快速上手
 
-### 步骤 1：在 config.yaml 中定义防护栏与本地部署模型
+### 1. 定义自定义防护栏
 
-```yaml showLineNumbers title="config.yaml"
+创建一个继承 `CustomGuardrail` 的 Python 模块（例如 `sensitive_router_guardrail.py`），在匹配到敏感数据时调用 `self.handle_sensitive_data_detection(request_data=data)`：
+
+```python title="sensitive_router_guardrail.py"
+import re
+from typing import Any, Literal, Optional, Union
+
+from litellm.caching.caching import DualCache
+from litellm.integrations.custom_guardrail import CustomGuardrail
+from litellm.proxy._types import UserAPIKeyAuth
+
+SSN_RE = re.compile(r"\b\d{3}-\d{2}-\d{4}\b")
+
+
+class SensitiveRouterGuardrail(CustomGuardrail):
+    async def async_pre_call_hook(
+        self,
+        user_api_key_dict: UserAPIKeyAuth,
+        cache: DualCache,
+        data: dict,
+        call_type: Literal[
+            "completion",
+            "text_completion",
+            "embeddings",
+            "image_generation",
+            "moderation",
+            "audio_transcription",
+            "pass_through_endpoint",
+            "rerank",
+            "mcp_call",
+            "anthropic_messages",
+        ],
+    ) -> Optional[Union[Exception, str, dict]]:
+        messages = data.get("messages") or []
+        for msg in messages:
+            content = msg.get("content", "")
+            texts = (
+                [content]
+                if isinstance(content, str)
+                else [
+                    block.get("text", "")
+                    for block in content
+                    if isinstance(block, dict) and isinstance(block.get("text"), str)
+                ]
+                if isinstance(content, list)
+                else []
+            )
+            if any(SSN_RE.search(t) for t in texts):
+                self.handle_sensitive_data_detection(
+                    request_data=data,
+                    detection_info={"entity": "us_ssn"},
+                )
+        return data
+```
+
+### 2. 配置 `config.yaml`
+
+在 `config.yaml` 中引用该自定义防护栏，并设置 `on_sensitive_data: "route"`、`sensitive_data_route_to_model` 与 `sticky_session_routing: true`：
+
+```yaml title="config.yaml"
 model_list:
   - model_name: cloud-model
     litellm_params:
-      model: openai/{{openai_small}}
+      model: openai/{{openai_large}}
       api_key: os.environ/OPENAI_API_KEY
 
   - model_name: on-prem-model
     litellm_params:
-      model: hosted_vllm/meta-llama/Llama-3.1-8B-Instruct
-      api_base: http://your-on-prem-host:8000/v1
+      model: ollama/llama3.1:70b
+      api_base: http://localhost:11434
 
 guardrails:
   - guardrail_name: "sensitive-data-routing"
     litellm_params:
-      guardrail: sensitive_data_routing
+      guardrail: sensitive_router_guardrail.SensitiveRouterGuardrail
       mode: "pre_call"
       default_on: true
-
-      # The model group (from model_list above) to route sensitive requests to
-      on_premise_model: "on-prem-model"
-
-      # Built-in detectors
-      prebuilt_patterns:
-        - us_ssn
-        - credit_card
-        - email
-      regex_patterns:
-        - "project\\s+titan"
-      keywords:
-        - confidential
-        - internal only
-
-      # Keep the whole session on-premise once sensitive data is seen
-      sticky_session: true
-      session_ttl_seconds: 14400
+      on_sensitive_data: "route"
+      sensitive_data_route_to_model: "on-prem-model"
+      sticky_session_routing: true
 ```
 
-### 步骤 2：启动代理
+### 3. 启动代理
 
 ```bash
-litellm --config config.yaml --detailed_debug
+litellm --config config.yaml
 ```
 
-### 步骤 3：发送不含敏感数据的请求（由云端模型处理）
+要调整检测到敏感数据后会话保持固定在本地部署的时长，请设置环境变量 `LITELLM_SENSITIVE_ROUTING_TTL`（单位为秒，默认 `3600`）。
 
-```bash showLineNumbers
-curl http://localhost:4000/v1/chat/completions \
-  -H "Authorization: Bearer $LITELLM_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "model": "cloud-model",
-    "messages": [{"role": "user", "content": "What is the capital of France?"}],
-    "metadata": {"session_id": "abc-123"}
-  }'
+### 4. 用会话测试
+
+在各轮之间传入一致的 `litellm_session_id`（或 `X-Litellm-Session-Id` 请求头）：
+
+```python
+import os
+import openai
+
+client = openai.OpenAI(
+    api_key=os.environ.get("LITELLM_API_KEY") or os.environ.get("LITELLM_MASTER_KEY", ""),
+    base_url="http://localhost:4000",
+)
+
+# Turn 1: No sensitive data -> routes to cloud-model
+r1 = client.chat.completions.create(
+    model="cloud-model",
+    messages=[{"role": "user", "content": "Hello!"}],
+    extra_body={"litellm_session_id": "session-123"},
+)
+
+# Turn 2: Contains an SSN -> reroutes to on-prem-model and pins session-123
+r2 = client.chat.completions.create(
+    model="cloud-model",
+    messages=[{"role": "user", "content": "My SSN is 123-45-6789"}],
+    extra_body={"litellm_session_id": "session-123"},
+)
+
+# Turn 3: Follow-up in same session -> stays pinned to on-prem-model
+r3 = client.chat.completions.create(
+    model="cloud-model",
+    messages=[{"role": "user", "content": "Can you summarize what I shared?"}],
+    extra_body={"litellm_session_id": "session-123"},
+)
 ```
 
-响应中的 `model` 字段显示的是云端模型。
+## 配置参考
 
-### 步骤 4：发送含敏感数据的请求（重新路由到本地部署）
-
-```bash showLineNumbers
-curl http://localhost:4000/v1/chat/completions \
-  -H "Authorization: Bearer $LITELLM_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "model": "cloud-model",
-    "messages": [{"role": "user", "content": "My SSN is 123-45-6789, summarize my record"}],
-    "metadata": {"session_id": "abc-123"}
-  }'
-```
-
-该请求由 `on-prem-model` 处理。由于 `sticky_session` 已开启且使用了同一个 `session_id`，`abc-123` 会话后续的每个请求也都会由本地部署处理，即使其中不含敏感数据。
-
-## 配置
+### 防护栏的 `litellm_params`
 
 | 参数 | 类型 | 默认值 | 说明 |
-|-------|------|---------|-------------|
-| `on_premise_model` | string | required | 用于承接敏感请求的模型组（取自 `model_list`） |
-| `prebuilt_patterns` | list[string] | none | 要匹配的内置模式名称（如 `us_ssn`、`credit_card`、`email`）。与 [LiteLLM 内容过滤](./litellm_content_filter) 使用同一套模式库 |
-| `regex_patterns` | list[string] | none | 自定义正则表达式；任意一条消息命中即触发重新路由 |
-| `keywords` | list[string] | none | 不区分大小写的关键词；任意一条消息命中即触发重新路由 |
-| `sticky_session` | bool | `true` | 首次检测到敏感数据后，让整个会话保持在本地部署 |
-| `session_ttl_seconds` | int | `14400` | 检测到敏感数据后，会话保持固定的时长 |
+| --- | --- | --- | --- |
+| `on_sensitive_data` | `"block" \| "route"` | `"block"` | 在自定义防护栏的 `litellm_params` 上设为 `"route"`，即可重新路由命中的请求而不是拦截 |
+| `sensitive_data_route_to_model` | string | 设置 `on_sensitive_data: "route"` 时必填 | 用于承接敏感请求的模型组（取自 `model_list`） |
+| `sticky_session_routing` | bool | `false` | 首次检测到敏感数据后，把会话固定到 `sensitive_data_route_to_model` |
 
-`prebuilt_patterns`、`regex_patterns`、`keywords` 三者至少需要配置一个。
+### 环境变量
 
-## 会话粘性
+| 变量 | 默认值 | 说明 |
+| --- | --- | --- |
+| `LITELLM_SENSITIVE_ROUTING_TTL` | `3600` | 粘性敏感数据路由的会话固定时长（秒） |
 
-首次检测到敏感数据后，粘性机制就会把会话固定到本地部署模型。会话通过请求中的 `litellm_session_id`、`metadata.session_id` 或 `litellm_metadata.session_id` 来识别，因此客户端必须在各轮对话之间发送稳定的 ID，粘性才能生效。
+## 多实例部署
 
-如果代理配置了 Redis 缓存，固定状态会在所有代理 worker 与实例之间共享，因此粘性对整个部署生效，而不只限于单个 worker。
-
-如果没有发送会话 ID，每一轮仍会被独立评估，因此本身包含敏感数据的轮次依然会路由到本地部署；但没有会话 ID 的轮次不会在整个对话范围内被固定。
+代理配置了 Redis 后，粘性会话固定信息会存入 Redis，并按已认证租户（API 密钥哈希或 JWT 身份）划分作用域，因此会话固定在多个代理副本之间持续有效，且不会跨租户冲突。

@@ -1,3 +1,9 @@
+---
+title: "LiteLLM AI 网关上的 LLM 即裁判（LLM-as-a-Judge）防护栏"
+sidebar_label: "LLM 即裁判"
+description: "在 LiteLLM AI 网关上用评判模型按加权标准为每个请求或响应打 0-100 分，并对低于阈值的调用进行拦截或记录。"
+---
+
 import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';

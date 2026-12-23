@@ -1,644 +1,129 @@
-import Image from '@theme/IdealImage';
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+---
+title: 客户管理与终端用户追踪
+sidebar_label: 快速上手
+description: 追踪客户与终端用户的花费，设置预算，并按组织、团队和成员查看用量。自 LiteLLM v1.111 起可用。
+keywords: [customer management, customer tracking, end user tracking, end-user tracking, end_user, enduser, customer usage, customer spend, customer budgets, per-user budgets, customers, customer spend tracking]
+---
 
-# 客户与终端用户
+# 客户管理
 
-为你的客户追踪花费，并设置预算与权限。
+<SinceVersion v="1.111.0" />
 
-## 追踪客户花费与权限
+为你的应用客户和终端用户追踪 LLM 花费。新的集成请使用客户管理（Customer Management），按客户组织、团队和成员查看用量并设置预算。
 
-### 1. 携带客户 ID 发起 LLM API 调用
+用你现有的应用密钥，在每次请求中带上客户的身份。无需为每个客户创建密钥，也无需配置 webhook，即可开始追踪。
 
-LiteLLM 按以下顺序查找客户/终端用户 ID（命中第一个即生效）：
+| 客户层级 | 用途 |
+| --- | --- |
+| 组织 | 一个客户账户（例如 Acme）及其总预算。 |
+| 团队 | 该客户内的一个分组（例如 Support），共享一份预算。 |
+| 成员 | 单个终端用户（例如 Alice），拥有自己的额度。 |
 
-| 优先级 | 方法 | 位置 | 说明 |
-|----------|--------|-------|-------|
-| 1 | `x-litellm-customer-id` 请求头 | 请求头 | 标准请求头，始终检查 |
-| 2 | `x-litellm-end-user-id` 请求头 | 请求头 | 标准请求头，始终检查 |
-| 3 | 通过 `user_header_mappings` 配置的自定义请求头 | 请求头 | 在 `general_settings` 中配置 |
-| 4 | 通过 `user_header_name` 配置的自定义请求头 | 请求头 | 已弃用，请改用 `user_header_mappings` |
-| 5 | `user` 字段 | 请求体 | 标准 OpenAI 字段 |
-| 6 | `litellm_metadata.user` 字段 | 请求体 | Anthropic 风格的元数据 |
-| 7 | `metadata.user_id` 字段 | 请求体 | 通用元数据模式 |
-| 8 | `safety_identifier` 字段 | 请求体 | Responses API |
+这些客户记录与 LiteLLM 内部的组织、团队和用户相互独立。如果你在使用 `user`、`x-litellm-customer-id`、`x-litellm-end-user-id` 或 `/customer/*`，请参考[从旧版终端用户追踪迁移](#moving-from-legacy-end-user-tracking)。这些 API 仍然受支持。
 
-:::info[JWT 认证优先]
+:::info 客户不是内部用户
 
-如果启用了 [JWT 认证](token_auth) 并配置了 `end_user_id_jwt_field`，从已验证 JWT 声明中取出的客户 ID 会优先于上面列出的所有请求头和请求体字段。只有当 JWT 未给出终端用户 ID 时，才会使用请求携带的那些字段。由于声明来自 LiteLLM 已校验过的令牌，调用方无法用 `x-litellm-end-user-id`、`metadata.user_id` 等方式覆盖它。
+客户请求头或 `user` 值绝不会让请求以内部用户身份运行，即使它与某个内部用户的 ID 一致。见[客户与内部用户](./multi_tenant_architecture.md#customers-vs-internal-users)。
 
 :::
 
-**选项 1：标准请求头**（推荐，无需修改请求体）
+## 开始之前
 
-```bash showLineNumbers title="Make request with customer ID in header"
-curl -X POST 'http://0.0.0.0:4000/chat/completions' \
-        --header 'Content-Type: application/json' \
-        --header "Authorization: Bearer $LITELLM_API_KEY" \
-        --header 'x-litellm-end-user-id: ishaan3' \
-        --data '{
-        "model": "azure-gpt-3.5",
-        "messages": [{"role": "user", "content": "what time is it"}]
-        }'
+使用 v1.111 及以上版本的 [LiteLLM 网关](./docker_quick_start.md)，搭配 PostgreSQL，并已应用数据库迁移。你需要一个能调用所选模型的应用密钥，以及代理管理员权限，才能查看客户管理或读取其管理 API。
+
+通过你现有的环境或密钥存储设置以下环境变量：
+
+| 变量 | 取值 |
+| --- | --- |
+| `LITELLM_BASE_URL` | 网关根 URL，不含 `/v1` 或 `/ui`，例如 `http://localhost:4000`。 |
+| `LITELLM_API_KEY` | 你现有的应用密钥。 |
+| `LITELLM_MODEL` | 网关上已配置且该密钥有权调用的 Chat Completions 模型别名。 |
+
+密钥应保存在你的服务器上。由你的后端认证客户，并根据其会话选择组织别名和成员 ID。成员 ID 要稳定且在整个网关内唯一，例如 `acme-alice`。
+
+没有企业版时，最多可创建 **5 个客户组织、每个组织 5 个团队、每个团队 5 名成员**。`default` 团队也计入该上限。见[免费层上限及达到上限后的追踪行为](https://docs.litellm.ai/docs/proxy/customer_management/track-customer-spend)。
+
+## 1. 发送请求 {#track-customer-spend}
+
+在请求头中传入组织别名和成员 ID：
+
+```bash title="追踪 Acme 的 Alice 发起的一次请求"
+curl --fail-with-body "$LITELLM_BASE_URL/v1/chat/completions" \
+  --header "Authorization: Bearer $LITELLM_API_KEY" \
+  --header "Content-Type: application/json" \
+  --header "x-litellm-customer-org-alias: Acme" \
+  --header "x-litellm-customer-member-id: acme-alice" \
+  --data "{
+    \"model\": \"$LITELLM_MODEL\",
+    \"messages\": [{\"role\": \"user\", \"content\": \"Say hello.\"}]
+  }"
 ```
 
-`x-litellm-customer-id` 和 `x-litellm-end-user-id` 均受支持，无需任何配置就会始终检查。
+应能收到模型响应。首次请求时，LiteLLM 会注册未知的组织别名，并把新成员加入其 `default` 团队（受容量上限约束）。已有成员保持其所属团队不变。同样的请求头也适用于 Responses 和 Anthropic Messages；见 [SDK 示例](https://docs.litellm.ai/docs/proxy/customer_management/track-customer-spend)。
 
-**选项 2：请求体中的 `user` 字段**（兼容 OpenAI）
+如果配置了组织的默认成员预算，新成员会继承它。没有默认值时，新成员起初没有自己的上限。若要从第一个请求起就强制执行客户限额，请[先创建组织和预算](https://docs.litellm.ai/docs/proxy/customer_management/track-customer-spend)。
 
-```bash showLineNumbers title="Make request with customer ID in body"
-curl -X POST 'http://0.0.0.0:4000/chat/completions' \
-        --header 'Content-Type: application/json' \
-        --header "Authorization: Bearer $LITELLM_API_KEY" \
-        --data '{
-        "model": "azure-gpt-3.5",
-        "user": "ishaan3",
-        "messages": [{"role": "user", "content": "what time is it"}]
-        }'
-```
+## 2. 查看客户用量 {#view-usage}
 
-**选项 3：通过 `user_header_mappings` 自定义请求头**（可配置）
+在管理界面中打开 **Customer Management → Customers**，选择 **Acme**，再用 **Select Time Range** 把你的请求包含进时间范围。查看花费、请求数和 Token 数。用 **Break down by** 细看团队和成员。
 
-```yaml showLineNumbers title="config.yaml"
-general_settings:
-  user_header_mappings:
-    - header_name: "x-my-app-user-id"
-      litellm_user_role: "customer"
-```
+![Acme 的客户管理用量](../../static/img/customer_portal/usage-overview.jpg)
 
-```bash showLineNumbers title="Make request with custom header"
-curl -X POST 'http://0.0.0.0:4000/chat/completions' \
-        --header 'Content-Type: application/json' \
-        --header "Authorization: Bearer $LITELLM_API_KEY" \
-        --header 'x-my-app-user-id: ishaan3' \
-        --data '{
-        "model": "azure-gpt-3.5",
-        "messages": [{"role": "user", "content": "what time is it"}]
-        }'
-```
+*示例来自一个使用受控提供商的本地网关。实际成本和 Token 数取决于模型与请求。*
 
-**选项 4：`litellm_metadata.user`**（Anthropic 风格）
+用量统计在后台运行。如果用量尚未出现，请确认日期范围和请求头无误，然后检查用量统计是否完成以及网关告警。仅凭一次成功的模型响应并不能确认客户追踪已生效。达到免费层上限时，请求可能成功，但新的客户层级未被注册或追踪；已有层级仍然会被追踪。零成本请求可能显示 Token 数和请求数，而花费为 $0。
 
-```bash showLineNumbers title="Make request with litellm_metadata.user"
-curl -X POST 'http://0.0.0.0:4000/chat/completions' \
-        --header 'Content-Type: application/json' \
-        --header "Authorization: Bearer $LITELLM_API_KEY" \
-        --data '{
-        "model": "{{anthropic}}",
-        "messages": [{"role": "user", "content": "what time is it"}],
-        "litellm_metadata": {"user": "ishaan3"}
-        }'
-```
+在后端读取用量时，请使用代理管理员密钥调用[客户用量 API](https://docs.litellm.ai/docs/proxy/customer_management/track-customer-spend)。把数据返回给你的产品之前，先校验该客户的访问权限。组织、团队和成员三个层级的汇总描述的是同一批请求，不要把它们相加。
 
-**选项 5：`metadata.user_id`**
+## 3. 设置预算并录入客户结构 {#customer-budgets}
 
-```bash showLineNumbers title="Make request with metadata.user_id"
-curl -X POST 'http://0.0.0.0:4000/chat/completions' \
-        --header 'Content-Type: application/json' \
-        --header "Authorization: Bearer $LITELLM_API_KEY" \
-        --data '{
-        "model": "azure-gpt-3.5",
-        "messages": [{"role": "user", "content": "what time is it"}],
-        "metadata": {"user_id": "ishaan3"}
-        }'
-```
+打开客户的 **Settings**，用 **Set budget** 或 **Edit budget** 设置 **Spend limit (USD)** 和 **Reset period**。成员的默认额度用其 **Budget template** 配置。
 
-customer_id 会连同新花费一起被 upsert 进数据库。
+团队预算限制的是整个分组的合计花费；成员模板则给每一名成员各自的额度。两者可以同时使用。完整的 API 配置、共享预算示例、速率限制、模型访问、预算超限拒绝以及可选的 webhook 通知，请参考[设置预算并读取用量](https://docs.litellm.ai/docs/proxy/customer_management/track-customer-spend)。
 
-如果 customer_id 已经存在，花费会在其基础上累加。
+| 下一步任务 | 指南 |
+| --- | --- |
+| 在首次请求之前创建带预算的团队和成员 | [导入客户](https://docs.litellm.ai/docs/proxy/customer_management/track-customer-spend) |
+| 对比团队共享预算与按成员额度 | [预算示例](https://docs.litellm.ai/docs/proxy/customer_management/track-customer-spend) |
+| 在产品中展示花费和剩余额度 | [读取用量](https://docs.litellm.ai/docs/proxy/customer_management/track-customer-spend)与[读取预算](https://docs.litellm.ai/docs/proxy/customer_management/track-customer-spend) |
+| 客户达到阈值时通知你的后端 | [预算 webhook](https://docs.litellm.ai/docs/proxy/customer_management/track-customer-spend) |
+| 查找某次请求的客户和成本 | [花费日志](https://docs.litellm.ai/docs/proxy/customer_management/track-customer-spend) |
+| 查询字段、端点或错误 | [客户管理 API 参考](https://docs.litellm.ai/docs/proxy/customer_management/api_reference) |
 
-### 2. 查询客户花费
+<span id="tracking-customer-spend--permissions" />
+<span id="1-make-llm-api-call-w-customer-id" />
+<span id="2-get-customer-spend" />
+<span id="restricting-which-ids-become-customers" />
+<span id="keeping-a-default-budget-for-unregistered-customers" />
+<span id="bucketing-internal-traffic-under-one-customer" />
+<span id="restricting-which-models-a-customer-can-use" />
+<span id="setting-customer-object-permissions" />
+<span id="what-are-object-permissions" />
+<span id="creating-a-customer-with-object-permissions" />
+<span id="updating-customer-object-permissions" />
+<span id="viewing-customer-object-permissions" />
+<span id="use-cases" />
+<span id="setting-customer-budgets" />
+<span id="default-budget-for-all-customers" />
+<span id="quick-start" />
+<span id="assign-pricing-tiers" />
+<span id="1-create-a-budget" />
+<span id="2-assign-budget-to-customer" />
+<span id="3-test-it" />
 
-<Tabs>
-<TabItem value="all-up" label="总花费">
+## 从旧版终端用户追踪迁移
 
-调用 `/customer/info` 获取某个客户的总花费。
+自 v1.111 起，客户管理是推荐的方案。现有的终端用户追踪仍然可用。两套系统的记录和用量 API 相互独立；发送旧版身份字段不会创建客户管理成员。
 
-```bash showLineNumbers title="Get customer spend"
-# end_user_id: 👈 客户 ID
-# Authorization: 👈 你的代理密钥
-curl -X GET 'http://0.0.0.0:4000/customer/info?end_user_id=ishaan3' \
-        -H "Authorization: Bearer $LITELLM_API_KEY"
-```
+| 现有集成方式 | 客户管理 |
+| --- | --- |
+| 在 `user`、`x-litellm-customer-id` 或 `x-litellm-end-user-id` 中传扁平的终端用户 ID | 在 `x-litellm-customer-org-alias` 和 `x-litellm-customer-member-id` 中传组织别名和成员 ID。 |
+| `/customer/new`、`/customer/update`、`/customer/info` | `/management/v1/customer_organizations`、`/management/v1/customer_teams` 和 `/management/v1/customer_members`。 |
+| 终端用户默认预算或指定的旧版预算 | 组织和团队上限，外加成员预算模板与覆盖值。 |
+| **Usage → Customer Usage** 和日志中的 **End User** 过滤器 | **Customer Management → Customers**、客户用量 API，以及请求的 **Customer** 详情。 |
 
-预期响应：
+为每个现有终端用户选择对应的组织和团队。确认某个终端用户 ID 在整个网关内唯一后，可以把它复用为成员 ID。先创建客户记录和等效预算，再切换你应用的身份请求头，最后在客户管理中验证一次请求及其用量。
 
-```json showLineNumbers title="Response"
-{
-    "user_id": "ishaan3",
-    "blocked": false,
-    "alias": null,
-    "spend": 0.001413,
-    "allowed_model_region": null,
-    "default_model": null,
-    "litellm_budget_table": null
-}
-```
+旧版记录请保留用于历史报表。该迁移不会把旧的花费或预算计数复制到新记录中。请规划好预算切换时机，避免客户在周期中途意外获得一份新额度。两套系统并存期间，不要把同一批请求的旧版和新版汇总相加。
 
-</TabItem>
-<TabItem value="event-webhook" label="事件 Webhook">
-
-要在客户端自己的数据库中更新花费，把代理指向你的 webhook。
-
-例如，你的服务器是 `https://webhook.site`，监听路径为 `6ab090e8-c55f-4a23-b075-3209f5c57906`。
-
-1. 将 webhook URL 加入代理的环境变量：
-
-```bash showLineNumbers title="Set webhook URL"
-export WEBHOOK_URL="https://webhook.site/6ab090e8-c55f-4a23-b075-3209f5c57906"
-```
-
-2. 在 config.yaml 中加入 "webhook"
-
-```yaml showLineNumbers title="config.yaml"
-general_settings: 
-  alerting: ["webhook"] # 👈 关键改动
-```
-
-3. 测试一下！
-
-```bash showLineNumbers title="Test webhook"
-curl -X POST 'http://localhost:4000/chat/completions' \
--H 'Content-Type: application/json' \
--H "Authorization: Bearer $LITELLM_API_KEY" \
--D '{
-    "model": "mistral",
-    "messages": [
-        {
-        "role": "user",
-        "content": "What's the weather like in Boston today?"
-        }
-    ],
-    "user": "krrish12"
-}
-'
-```
-
-预期响应
-
-```json showLineNumbers title="Webhook event payload"
-{
-  "spend": 0.0011120000000000001, # 👈 花费
-  "max_budget": null,
-  "token": "example-api-key-123",
-  "customer_id": "krrish12",  # 👈 客户 ID
-  "user_id": null,
-  "team_id": null,
-  "user_email": null,
-  "key_alias": null,
-  "projected_exceeded_date": null,
-  "projected_spend": null,
-  "event": "spend_tracked",
-  "event_group": "customer",
-  "event_message": "Customer spend tracked. Customer=krrish12, spend=0.0011120000000000001"
-}
-```
-
-[查看 Webhook 规范](./alerting.md#webhook-事件的-api-规范)
-
-</TabItem>
-</Tabs>
-
-
-## 限制哪些 ID 会成为客户
-
-LiteLLM 见到的每个不同的客户 ID 都会被 upsert 进客户表，当客户端发送按会话变化的标识符时，这就会出问题。例如 Claude Code 会在 `metadata.user_id` 里放一段 JSON：
-
-```json title="What Claude Code sends"
-{"device_id": "4ec41ed1...", "account_uuid": "...", "session_id": "..."}
-```
-
-于是每个会话都会作为独立客户出现在 Usage -> Customer Usage 页面中；如果你配置了[默认客户预算](#所有客户的默认预算)，每个会话都会各自拿到一份该预算，本该约束真实客户的月度上限就变成了对这类流量的按会话限额。
-
-设置 `validate_end_user_id_in_db` 可以把这些 ID 挡在客户表之外。v1.87.0 及以上版本可用。
-
-```yaml showLineNumbers title="config.yaml"
-litellm_settings:
-  validate_end_user_id_in_db: true
-```
-
-此后，只有当 ID 匹配某个已有客户的 `user_id`、某个内部用户的 `user_id` 或某个内部用户邮箱时才会被接受。形似 JSON 对象或数组的 ID 会在查询数据库之前直接丢弃，因为它们从来不是真实的客户标识。丢弃不视为错误：请求依然成功，只是不带客户身份，其花费照常归到虚拟密钥（virtual key）、团队和内部用户名下。查询结果会缓存：ID 命中时缓存 5 分钟，未命中时缓存 1 分钟，因此新建的客户最多可能要等一分钟才会被识别。
-
-### 为未注册客户保留默认预算
-
-单独使用时，`validate_end_user_id_in_db` 会丢弃所有没有匹配记录的 ID；如果你依赖 `max_end_user_budget_id` 来约束那些从未显式创建的客户，两者就会互相冲突。把两者一起设置则能协同工作：JSON 形态的 ID 照样丢弃，而没有对应记录的普通字符串 ID 会被保留，默认预算依然对其生效。
-
-```yaml showLineNumbers title="config.yaml"
-litellm_settings:
-  validate_end_user_id_in_db: true
-  max_end_user_budget_id: "your_default_budget_id"
-```
-
-### 把内部流量归入同一个客户
-
-如果你不想丢弃这些流量，而是想给它打上统一标签，可以让客户端发送 `x-litellm-customer-id`。请求头先于任何请求体字段被检查，因此无论客户端在 `metadata.user_id` 里放了什么，请求头都会胜出。Claude Code 通过 `ANTHROPIC_CUSTOM_HEADERS` 即可设置，无需其他改动；Codex CLI 则通过其 `config.toml` 中的 `http_headers` 实现同样效果。参见 [Claude Code 细粒度成本追踪](../tutorials/claude_code_customer_tracking.md)与 [Codex CLI 细粒度成本追踪](../tutorials/codex_customer_tracking.md)。
-
-通过 `/customer/new` 创建这个客户并为其单独配预算。这样既满足 `validate_end_user_id_in_db` 的校验，显式的客户预算又会优先于默认预算，内部流量就能拥有与真实客户不同的限额。
-
-## 限制客户可用的模型
-
-在客户上设置 `models`，可以限制以其名义发起的请求能调用哪些模型。请求通过 `user` 字段或 `x-litellm-customer-id` 请求头携带该客户的 ID 时，只要所请求的模型不在列表中，即使虚拟密钥和团队都放行，也会收到 403 拒绝。列表为空或未设置表示该客户不附加任何模型限制。客户列表只会收紧访问：密钥与团队自身的模型限制仍会叠加生效，所以在客户上列出某个模型，永远不会让密钥因此获得它的访问权
-
-列表条目遵循与密钥、团队 `models` 相同的规则，因此 `anthropic/*` 这类通配符或模型访问组名称在这里同样可用
-
-客户端传入的 `fallbacks` 也会对照客户列表检查；启用 `enforce_fallback_model_access` 时，路由器回退同样受此约束
-
-```bash showLineNumbers title="Create a customer limited to one model"
-curl -L -X POST 'http://localhost:4000/customer/new' \
--H "Authorization: Bearer $LITELLM_API_KEY" \
--H 'Content-Type: application/json' \
--d '{
-    "user_id": "user_1",
-    "models": ["{{openai_small}}"]
-  }'
-```
-
-此后，以 `user_1` 名义请求列表之外的任何模型都会失败，错误结构与密钥、团队模型检查一致，`type` 为 `customer_model_access_denied`
-
-```bash showLineNumbers title="Request a model outside the customer's list"
-curl -L -X POST 'http://localhost:4000/v1/chat/completions' \
--H "Authorization: Bearer $LITELLM_API_KEY" \
--H 'Content-Type: application/json' \
--H 'x-litellm-customer-id: user_1' \
--d '{
-    "model": "{{openai_large}}",
-    "messages": [{"role": "user", "content": "hi"}]
-  }'
-```
-
-```json title="Response (403)"
-{
-  "error": {
-    "message": "The requested model '{{openai_large}}' is not in the allowed models for this customer. Check the models this customer can use and try again.",
-    "type": "customer_model_access_denied",
-    "param": "model",
-    "code": "403"
-  }
-}
-```
-
-用 `/customer/update` 修改列表。省略 `models` 则保持当前列表不变，发送 `"models": []` 则解除限制。`/customer/info` 会在 `models` 字段中返回当前列表
-
-```bash showLineNumbers title="Remove the customer's model restriction"
-curl -L -X POST 'http://localhost:4000/customer/update' \
--H "Authorization: Bearer $LITELLM_API_KEY" \
--H 'Content-Type: application/json' \
--d '{
-    "user_id": "user_1",
-    "models": []
-  }'
-```
-
-## 设置客户对象权限
-
-控制客户可以访问哪些资源（MCP 服务器、向量存储、智能体）。
-
-### 什么是对象权限？
-
-对象权限（object permission）可以把客户能访问的对象限制在以下几类：
-- **MCP 服务器**：限制客户可以调用哪些 MCP 服务器
-- **MCP 访问组**：把客户分配到预定义的 MCP 服务器组
-- **MCP 工具权限**：细粒度控制客户可以使用 MCP 服务器内的哪些工具
-- **向量存储**：控制客户可以查询哪些向量存储
-- **智能体**：限制客户可以与哪些智能体交互
-- **智能体访问组**：把客户分配到预定义的智能体组
-
-### 创建带对象权限的客户
-
-```bash showLineNumbers title="Create customer with object permissions"
-curl -L -X POST 'http://localhost:4000/customer/new' \
--H "Authorization: Bearer $LITELLM_API_KEY" \
--H 'Content-Type: application/json' \
--d '{
-    "user_id": "user_1",
-    "object_permission": {
-      "mcp_servers": ["server_1", "server_2"],
-      "mcp_access_groups": ["public_group"],
-      "mcp_tool_permissions": {
-        "server_1": ["tool_a", "tool_b"]
-      },
-      "vector_stores": ["vector_store_1"],
-      "agents": ["agent_1"],
-      "agent_access_groups": ["basic_agents"]
-    }
-  }'
-```
-
-**参数：**
-- `mcp_servers`（Optional[List[str]]）：允许的 MCP 服务器 ID 列表
-- `mcp_access_groups`（Optional[List[str]]）：MCP 访问组名称列表
-- `mcp_tool_permissions`（Optional[Dict[str, List[str]]]）：服务器 ID 到允许工具名称的映射
-- `vector_stores`（Optional[List[str]]）：允许的向量存储 ID 列表
-- `agents`（Optional[List[str]]）：允许的智能体 ID 列表
-- `agent_access_groups`（Optional[List[str]]）：智能体访问组名称列表
-
-**注意：** 如果 `object_permission` 为 `null` 或 `{}`，客户就不受任何对象级限制。
-
-### 更新客户对象权限
-
-可以为已有客户更新对象权限：
-
-```bash showLineNumbers title="Update customer object permissions"
-curl -L -X POST 'http://localhost:4000/customer/update' \
--H "Authorization: Bearer $LITELLM_API_KEY" \
--H 'Content-Type: application/json' \
--d '{
-    "user_id": "user_1",
-    "object_permission": {
-      "mcp_servers": ["server_3"],
-      "vector_stores": ["vector_store_2", "vector_store_3"]
-    }
-  }'
-```
-
-### 查看客户对象权限
-
-查询客户信息时，响应中会包含对象权限：
-
-```bash showLineNumbers title="Get customer info with object permissions"
-curl -X GET 'http://0.0.0.0:4000/customer/info?end_user_id=user_1' \
-    -H "Authorization: Bearer $LITELLM_API_KEY"
-```
-
-**响应：**
-```json showLineNumbers title="Response with object permissions"
-{
-  "user_id": "user_1",
-  "blocked": false,
-  "alias": "John Doe",
-  "spend": 0.0,
-  "object_permission": {
-    "object_permission_id": "perm_abc123",
-    "mcp_servers": ["server_1", "server_2"],
-    "mcp_access_groups": ["public_group"],
-    "mcp_tool_permissions": {
-      "server_1": ["tool_a", "tool_b"]
-    },
-    "vector_stores": ["vector_store_1"],
-    "agents": ["agent_1"],
-    "agent_access_groups": ["basic_agents"]
-  },
-  "litellm_budget_table": null
-}
-```
-
-### 使用场景
-
-**1. 分层访问控制**
-为你的客户创建不同的权限层级：
-
-```bash showLineNumbers title="Free tier customer"
-# 免费层，访问受限
-curl -L -X POST 'http://localhost:4000/customer/new' \
--H "Authorization: Bearer $LITELLM_API_KEY" \
--H 'Content-Type: application/json' \
--d '{
-    "user_id": "free_user",
-    "budget_id": "free_tier",
-    "object_permission": {
-      "mcp_access_groups": ["public_group"],
-      "agent_access_groups": ["basic_agents"]
-    }
-  }'
-```
-
-```bash showLineNumbers title="Premium tier customer"
-# 高级层，完整访问
-curl -L -X POST 'http://localhost:4000/customer/new' \
--H "Authorization: Bearer $LITELLM_API_KEY" \
--H 'Content-Type: application/json' \
--d '{
-    "user_id": "premium_user",
-    "budget_id": "premium_tier",
-    "object_permission": {
-      "mcp_servers": ["server_1", "server_2", "server_3"],
-      "vector_stores": ["vector_store_1", "vector_store_2"],
-      "agents": ["agent_1", "agent_2", "agent_3"]
-    }
-  }'
-```
-
-**2. 按部门限制访问**
-把客户限制在其部门相关的资源范围内：
-
-```bash showLineNumbers title="Sales team customer"
-curl -L -X POST 'http://localhost:4000/customer/new' \
--H "Authorization: Bearer $LITELLM_API_KEY" \
--H 'Content-Type: application/json' \
--d '{
-    "user_id": "sales_user",
-    "object_permission": {
-      "mcp_servers": ["crm_server", "email_server"],
-      "agents": ["sales_assistant"],
-      "vector_stores": ["sales_knowledge_base"]
-    }
-  }'
-```
-
-**3. 工具级限制**
-只授权访问 MCP 服务器内的特定工具：
-
-```bash showLineNumbers title="Limited tool access"
-curl -L -X POST 'http://localhost:4000/customer/new' \
--H "Authorization: Bearer $LITELLM_API_KEY" \
--H 'Content-Type: application/json' \
--d '{
-    "user_id": "restricted_user",
-    "object_permission": {
-      "mcp_servers": ["database_server"],
-      "mcp_tool_permissions": {
-        "database_server": ["read_only_query", "get_table_schema"]
-      }
-    }
-  }'
-```
-
-## 设置客户预算
-
-在 LiteLLM 代理服务器上为客户设置预算，例如月度预算、TPM/RPM（每分钟 Token 数/每分钟请求数）限制。
-
-### 所有客户的默认预算
-
-为所有未显式设置预算的客户统一应用预算限制。适合对所有终端用户做统一的限流与花费控制。
-
-**第 1 步：创建默认预算**
-
-```bash showLineNumbers title="Create default budget"
-curl -X POST 'http://localhost:4000/budget/new' \
--H 'Content-Type: application/json' \
--H "Authorization: Bearer $LITELLM_API_KEY" \
--d '{
-    "max_budget": 10,
-    "rpm_limit": 2,
-    "tpm_limit": 1000
-}'
-```
-
-**第 2 步：配置默认预算 ID**
-
-```yaml showLineNumbers title="config.yaml"
-litellm_settings:
-  max_end_user_budget_id: "budget_id_from_step_1"
-```
-
-**第 3 步：测试**
-
-```bash showLineNumbers title="Make request with customer ID"
-curl -X POST 'http://localhost:4000/chat/completions' \
--H 'Content-Type: application/json' \
--H "Authorization: Bearer $LITELLM_API_KEY" \
--d '{
-    "model": "{{openai_small}}",
-    "messages": [{"role": "user", "content": "Hello"}],
-    "user": "my-customer-id"
-}'
-```
-
-该客户将受默认预算限制（RPM、TPM 与美元预算）约束。有显式预算的客户不受影响，数据库中还不存在的客户同样适用默认预算。LiteLLM 会把预算对象缓存 60 秒，对它的修改最多需要一分钟才生效。
-
-浮点数配置 `max_end_user_budget` 已不再生效；如果你的配置里还有它，请按上面的写法换成 `max_end_user_budget_id`。
-
-凡进入客户追踪环节的 ID 都适用默认预算，包括智能体客户端发送的按会话变化的 ID。如果你想把这些 ID 挡在客户表之外、同时让真实客户继续享有默认预算，参见[限制哪些 ID 会成为客户](#限制哪些-id-会成为客户)。
-
-### 快速上手
-
-创建/更新带预算的客户
-
-**创建带预算的新客户**
-```bash showLineNumbers title="Create customer with budget"
-curl -X POST 'http://0.0.0.0:4000/customer/new'         
-    -H "Authorization: Bearer $LITELLM_API_KEY"         
-    -H 'Content-Type: application/json'         
-    -d '{
-        "user_id" : "my-customer-id",
-        "max_budget": 10
-    }'
-```
-
-`/customer/new` 支持内联传入预算字段：`max_budget`、`soft_budget`、`budget_duration`、`tpm_limit`、`rpm_limit`、`max_parallel_requests` 和 `model_max_budget`。`max_budget` 与 `budget_id` 只能二选一，同时传入会被拒绝。客户的 `tpm_limit` 和 `rpm_limit` 存放在预算对象上，因此只有当客户关联了预算对象时才生效，可以通过上面的内联方式，也可以通过 `budget_id` 关联。
-
-`/customer/update` 接受的字段更少：`user_id`、`alias`、`blocked`、`max_budget`、`budget_id`、`allowed_model_region`、`default_model` 和 `object_permission`。其余字段（包括 `tpm_limit`、`rpm_limit` 和 `budget_duration`）会被静默丢弃；要修改这些，请改用 `/budget/update` 更新预算对象。
-
-客户预算在每个部署内是全局的。花费只按客户 ID 追踪，因此同一客户在所有虚拟密钥与团队之间共享同一个预算，客户预算也无法只作用于单个密钥或团队。
-
-**测试一下！**
-
-```bash showLineNumbers title="Test customer budget"
-curl -X POST 'http://localhost:4000/chat/completions' \
--H 'Content-Type: application/json' \
--H "Authorization: Bearer $LITELLM_API_KEY" \
--D '{
-    "model": "mistral",
-    "messages": [
-        {
-        "role": "user",
-        "content": "What'\''s the weather like in Boston today?"
-        }
-    ],
-    "user": "ishaan-jaff-48"
-}
-```
-
-### 分配定价层级
-
-创建定价层级（pricing tier）并将客户分配到对应层级。
-
-#### 1. 创建预算
-
-<Tabs>
-<TabItem value="ui" label="UI">
-
-- 在管理界面中打开 "Budgets" 标签页。
-- 点击 "+ Create Budget"。
-- 创建你的定价层级（例如预算 $4 的 "my-free-tier"）。这表示该层级上的每个用户都将有 $4 的预算上限。
-
-<Image img={require('../../img/create_budget_modal.png')} />
-
-</TabItem>
-<TabItem value="api" label="API">
-
-使用 `/budget/new` 端点创建新预算。[API 参考](https://docs.litellm.ai/api-reference/#/budget%20management/new_budget_budget_new_post)
-
-```bash showLineNumbers title="Create budget via API"
-curl -X POST 'http://localhost:4000/budget/new' \
--H 'Content-Type: application/json' \
--H "Authorization: Bearer $LITELLM_API_KEY" \
--D '{
-    "budget_id": "my-free-tier", 
-    "max_budget": 4 
-}
-```
-
-</TabItem>
-</Tabs>
-
-:::info
-
-`tpm_limit` 和 `rpm_limit` 在预算上是可选的。不设置时存为 `null`，LiteLLM 对该预算下的客户不施加任何每客户 TPM 或 RPM 限制，只有提供商自身的速率限制生效。只在你确实想让 LiteLLM 限制客户时才设置它们
-
-```bash
-curl -X POST 'http://localhost:4000/budget/info' \
-  -H "Authorization: Bearer $LITELLM_MASTER_KEY" \
-  -H 'Content-Type: application/json' \
-  -d '{"budgets": ["my-free-tier"]}'
-```
-
-未设置 LiteLLM 限制时，`tpm_limit` 和 `rpm_limit` 会返回 `null`
-
-:::
-
-#### 2. 将预算分配给客户
-
-在应用代码中，创建新客户时为其分配预算。
-
-只需使用创建预算时的那个 `budget_id`。在本例中就是 `my-free-tier`。
-
-```bash showLineNumbers title="Assign budget to customer"
-curl -X POST 'http://localhost:4000/customer/new' \
--H 'Content-Type: application/json' \
--H "Authorization: Bearer $LITELLM_API_KEY" \
--D '{
-    "user_id": "my-customer-id",
-    "budget_id": "my-free-tier" # 👈 关键改动
-}
-```
-
-#### 3. 测试一下
-
-<Tabs>
-<TabItem value="curl" label="curl">
-
-```bash showLineNumbers title="Test with curl"
-curl -X POST 'http://localhost:4000/customer/new' \
--H 'Content-Type: application/json' \
--H "Authorization: Bearer $LITELLM_API_KEY" \
--D '{
-    "user_id": "my-customer-id",
-    "budget_id": "my-free-tier" # 👈 关键改动
-}
-```
-
-</TabItem>
-<TabItem value="openai" label="OpenAI">
-
-```python showLineNumbers title="Test with OpenAI SDK"
-from openai import OpenAI
-client = OpenAI(
-  base_url="<your_proxy_base_url>",
-  api_key="<your_proxy_key>"
-)
-
-completion = client.chat.completions.create(
-  model="{{openai_small}}",
-  messages=[
-    {"role": "system", "content": "You are a helpful assistant."},
-    {"role": "user", "content": "Hello!"}
-  ],
-  user="my-customer-id"
-)
-
-print(completion.choices[0].message)
-```
-
-</TabItem>
-</Tabs>
+对于依赖旧版身份路径的功能，请继续保留旧版集成，包括 JWT 终端用户映射，以及面向 MCP 服务器、向量库和智能体的客户对象权限。新的客户请求头不能替代这些控制。参见[旧版参考](https://docs.litellm.ai/docs/proxy/legacy_end_users)和[旧版用量仪表板](./customer_usage.md)。

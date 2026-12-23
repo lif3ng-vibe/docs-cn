@@ -10,7 +10,7 @@
 | 批次 | 范围 | 页数 | 状态 |
 |---|---|---|---|
 | B1 | 删除清障：removed 14 页删除 + sidebars/redirects/navbar 引用清理 + SinceVersion 等组件基建移植 | 14 删 + 基建 | ✅（commit 见 git log） |
-| B2 | docs/proxy changed 前半（access_control→headroom 字母序；diff 88 / 整页 30） | 118 | ⬜ |
+| B2 | docs/proxy changed 前半（access_control→headroom 字母序；diff 88 / 整页 30） | 118 | ✅（commit 见 git log） |
 | B3 | docs/proxy changed 后半（health→virtual_keys；diff 53 / 整页 66，含 lens 重构树） | 119 | ⬜ |
 | B4 | docs/proxy 新增全树：lens 25 / deploy 18 / access_management 7 / agent_identity 7 / customer_management 6 / 根散页 35 / alerts·configuration·global_control_plane·guardrails 16 / security 1 + 配套静态资源 | 115 | ⬜ |
 | B5 | docs/providers 全量（diff 182 / 整页 40） | 222 | ⬜ |

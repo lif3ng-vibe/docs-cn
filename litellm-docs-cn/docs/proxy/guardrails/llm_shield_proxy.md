@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 LLM Shield Proxy PII 防护栏"
+sidebar_label: "LLM Shield Proxy"
+description: "在 LiteLLM AI 网关上用 LLM Shield Proxy，在个人数据到达模型前将其替换成替身值，并在回复中还原。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -108,7 +114,7 @@ Token 一到就转发，不会缓冲到响应结束才处理。Shield 只扣留�
 
 ## 哪些内容会被替换、哪些会被还原
 
-在请求侧，防护栏会收集聊天消息文本和工具调用参数，涵盖 chat、Responses 的 `input`、Completions 的 `prompt` 与 `suffix`，以及 Anthropic 消息，包括嵌套的工具结果。同样会被遍历的还有：Anthropic 文档部分（其 `title`、`context` 以及 `text` 来源的文本）、Responses 函数调用输出（字符串或 `output_text` 部分）、自定义工具调用的 `input`、代码解释器的 `code`、带类型的提示词变量，以及 `extra_body` 下的所有内容。LiteLLM 会在发送前把 `extra_body` 合并进转换后的请求，其中若有未脱敏的 `messages` 或 `system`，就会在实际发出的请求里覆盖已脱敏的版本。每个请求都会拿到一个由 LiteLLM 生成、以进程为命名空间的全新保管库 id；调用方发送的任何内容都不会被用来命名保管库，因此调用方无法通过让替身值回显来触达其他请求的值。
+在请求侧，防护栏会收集聊天消息文本和工具调用参数，涵盖 chat、Responses 的 `input`、Completions 的 `prompt` 与 `suffix`，以及 Anthropic 消息，包括嵌套的工具结果。同样会被遍历的还有：Anthropic 文档部分（其 `title`、`context` 以及 `text` 来源的文本）、Responses 函数调用输出（字符串或 `output_text` 部分）、自定义工具调用的 `input`、代码解释器的 `code`、带类型的提示词变量，以及 `extra_body` 下的所有内容。LiteLLM 会在发送前把 `extra_body` 合并进转换后的请求，其中若有未脱敏的 `messages` 或 `system`，就会在实际发出的请求里覆盖已脱敏的版本。在 `/v1/decisions` 上，它还会遍历 [`input_json` 部分](../../decisions.md#json-input)中的键、字符串值和数字，而被它替换的数字会以字符串形式发送。每个请求都会拿到一个由 LiteLLM 生成、以进程为命名空间的全新保管库 id；调用方发送的任何内容都不会被用来命名保管库，因此调用方无法通过让替身值回显来触达其他请求的值。
 
 由应用而非调用方写入的文本会被脱敏进第二个保管库，且这个保管库永远不会用于还原：`system` 与 `developer` 轮次、Responses `input` 中的 `system` 与 `developer` 条目、Anthropic 顶层的 `system`、Responses `instructions`、工具描述与参数 schema、结构化输出 schema、网页搜索的用户位置信息，以及 `user` 和 `safety_identifier` 字段。例外是 schema 中的 `enum` 和 `const` 值，它们会进入调用方的保管库，这样用到它们的工具调用或结构化输出在返回时才能带上真实值。嵌套深度超过遍历上限的请求会被直接拒绝，而不是带着未脱敏的部分被转发。
 
@@ -131,7 +137,7 @@ litellm.callbacks.append(
 )
 
 response = await litellm.acompletion(
-    model="openai/gpt-4.1-mini",
+    model="openai/{{openai_small}}",
     messages=[{"role": "user", "content": "Email jane.doe@example.com the invoice"}],
     guardrails=["llm_shield_proxy"],
 )

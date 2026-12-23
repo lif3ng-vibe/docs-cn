@@ -1,3 +1,9 @@
+---
+title: "LiteLLM AI 网关上的 Vigil Guard"
+sidebar_label: "Vigil Guard"
+description: "在结果返回给你的应用之前，在 LiteLLM AI 网关上用 Vigil Guard 评估聊天输入与模型输出，支持默认运行与 fail-open。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

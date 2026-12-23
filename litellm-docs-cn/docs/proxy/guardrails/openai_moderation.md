@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 网关上的 OpenAI 内容审核防护栏"
+sidebar_label: "OpenAI 内容审核"
+description: "在 LiteLLM AI 网关上用 OpenAI Moderation API 拦截仇恨言论、骚扰、自残、色情与暴力内容，支持流式。"
+---
+
 import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';

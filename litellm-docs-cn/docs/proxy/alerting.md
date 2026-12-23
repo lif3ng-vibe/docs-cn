@@ -4,6 +4,8 @@ import TabItem from '@theme/TabItem';
 
 # 告警与 Webhook
 
+管理界面中的检查结果请参阅[模型弃用告警](https://docs.litellm.ai/docs/proxy/alerts/model-deprecations)与[性能告警](https://docs.litellm.ai/docs/proxy/alerts/performance)。本页介绍发送到外部服务的通知。
+
 可获取以下几类告警：
 
 | 类别 | 告警类型 |
@@ -54,6 +56,7 @@ general_settings:
         budget_alert_ttl: 86400        # 24 hours in seconds
         outage_alert_ttl: 60           # 1 minute in seconds
         region_outage_alert_ttl: 60    # 1 minute in seconds
+        model_deprecation_alert_ttl: 86400  # 24 hours in seconds
         minor_outage_alert_threshold: 5 
         major_outage_alert_threshold: 10
         max_outage_alert_list_size: 10
@@ -76,6 +79,41 @@ curl -X GET 'http://0.0.0.0:4000/health/services?service=slack' \
 ```
 
 ## 高级用法
+
+### 为可操作的告警分流 {#route-actionable-alerts}
+
+为每类告警指定负责人和响应方式。把数据库故障和持续的提供商故障分流给网关运维；把预算和花费报告分流给成本负责人；单次慢调用放进诊断频道即可，需要人工跟进时应由绑定延迟或错误目标的监控规则来触发。在把 Flex 延迟当作事故处理之前，先对照该工作负载的时间要求比较其延迟。
+
+网关的可用性和指标缺失要靠外部系统监控。已经停止或被阻断的网关无法可靠地发出自身的故障告警。
+
+下面的示例选取五类告警，并把它们分流到不同的 Slack 传入 Webhook。把 URL 存进环境变量，并将这段配置合并进你现有的配置：
+
+```yaml
+general_settings:
+  alerting: [slack]
+  alert_types: [db_exceptions, outage_alerts, llm_too_slow, budget_alerts, spend_reports]
+  alert_to_webhook_url:
+    db_exceptions: os.environ/SLACK_OPERATIONS_WEBHOOK_URL
+    outage_alerts: os.environ/SLACK_OPERATIONS_WEBHOOK_URL
+    llm_too_slow: os.environ/SLACK_DIAGNOSTICS_WEBHOOK_URL
+    budget_alerts: os.environ/SLACK_BUDGET_WEBHOOK_URL
+    spend_reports: os.environ/SLACK_BUDGET_WEBHOOK_URL
+  alert_type_config:
+    llm_too_slow:
+      digest: true
+      digest_interval: 300
+
+litellm_settings:
+  redact_messages_in_exceptions: true
+```
+
+`alert_types` 是白名单：未列出的类型都会被排除。启用前请先查看[完整列表](#所有可用告警类型)。已启用但没有映射的类型会使用默认 Webhook，即 `SLACK_WEBHOOK_URL` 或其回退 `ALERTING_WEBHOOK_URL`。每个被映射的环境变量都必须能解析出 Webhook URL。
+
+`db_exceptions` 这类紧急类型不要放进[摘要模式](#摘要模式减少告警噪音)。摘要会延迟送达，只保留每组的第一条消息和事件计数，并且存放在每个代理进程的内存里。重启可能丢失待发送的事件，多个 worker 或 pod 也可能各自发送单独的摘要。需要持久化的聚合和简洁的事故通报时，请使用你的监控系统。这些分流设置不会自定义告警文本。映射与摘要设置只对 Slack 生效；[Teams](#ms-teams-webhook) 使用自己的目的地，逐条发送告警。
+
+有需要时，可以把冷却通知也归入诊断渠道。`fallback_reports` 是来自 Prometheus 的定时报告，而不是每次回退都发一条通知；它要求已配置 `PROMETHEUS_URL` 并已采集回退指标。
+
+在预发布环境中触发所选事件并核对它们的去向。确认重复的慢调用会产生摘要，而紧急事件没有摘要延迟。检查负载中是否包含敏感元数据。部署与安全检查参见[基于 LiteLLM 的 L7 代理](https://docs.litellm.ai/docs/proxy/deploy/ha/haproxy)和[安全最佳实践](./security_best_practices.md)。
 
 ### 在告警中脱敏消息内容
 
@@ -288,7 +326,9 @@ curl -i http://localhost:4000/v1/chat/completions \
 
 ### MS Teams Webhook
 
-从 v1.100.0 起，LiteLLM 可以通过 `ms_teams` 告警目的地原生向 Microsoft Teams 发送告警。每条告警都以 Adaptive Card 形式发布，Teams Workflows Webhook 和旧版传入 Webhook 连接器都能接收。
+<SinceVersion v="1.100.0" />
+
+LiteLLM 可以通过 `ms_teams` 告警目的地原生向 Microsoft Teams 发送告警。每条告警都以 Adaptive Card 形式发布，Teams Workflows Webhook 和旧版传入 Webhook 连接器都能接收。
 
 ##### 快速上手
 
@@ -597,6 +637,7 @@ MCP 网关告警
 | `budget_alert_ttl` | 86400 (24 hours) | 预算告警的缓存 TTL，避免预算越过时告警刷屏 |
 | `outage_alert_ttl` | 60 (1 minute) | 收集模型故障错误的时间窗口，单位为秒 |
 | `region_outage_alert_ttl` | 60 (1 minute) | 收集区域级故障错误的时间窗口，单位为秒 |
+| `model_deprecation_alert_ttl` | 86400 (24 hours) | 重复发送 `model_deprecation_warnings` 告警前需要等待的时间，单位为秒。设为 `604800` 即每周提醒一次。该窗口在各 pod 之间共享，只有配置了 Redis 才能在重启后保留。调小该值要等当前窗口结束后才生效 |
 | `minor_outage_alert_threshold` | 5 | 触发轻微故障告警的错误数量（400 错误不计入） |
 | `major_outage_alert_threshold` | 10 | 触发严重故障告警的错误数量（400 错误不计入） |
 | `max_outage_alert_list_size` | 10 | 每个模型/区域在缓存中最多保存的错误数量 |

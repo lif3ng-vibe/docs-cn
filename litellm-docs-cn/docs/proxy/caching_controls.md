@@ -5,6 +5,7 @@ description: 控制 LiteLLM 代理缓存哪些内容、缓存多久，可按请�
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+import SinceVersion from '@site/src/components/SinceVersion';
 
 # 缓存控制
 
@@ -16,7 +17,7 @@ import TabItem from '@theme/TabItem';
 | ----------- | ---------------- | --------------------------------------------------------------------------------- |
 | `ttl`       | _Optional(int)_  | 按用户自定义的时长（秒）缓存响应                                                  |
 | `s-maxage`  | _Optional(int)_  | 只接受在用户自定义时间范围（秒）以内的缓存响应                                    |
-| `no-cache`  | _Optional(bool)_ | 不把响应存入缓存。                                                                |
+| `no-cache`  | _Optional(bool)_ | 为 true 时绕过缓存查询，重新获取一条全新响应                                        |
 | `no-store`  | _Optional(bool)_ | 不缓存该响应                                                                      |
 | `namespace` | _Optional(str)_  | 将响应缓存到用户自定义的命名空间下                                                |
 
@@ -252,6 +253,52 @@ curl http://localhost:4000/v1/chat/completions \
 </TabItem>
 </Tabs>
 
+### `Cache-Control` 请求头
+
+无法在请求体中加入 `cache` 字段的客户端，可以改为发送标准的 HTTP `Cache-Control` 请求头。<SinceVersion v="1.112.0" /> 代理会从中读取 `no-cache` 与 `no-store`，并按上文请求体控制项的方式应用。
+
+<Tabs>
+<TabItem value="openai" label="OpenAI Python SDK">
+
+```python
+from openai import OpenAI
+
+client = OpenAI(
+    api_key="your-api-key",
+    base_url="http://0.0.0.0:4000"
+)
+
+chat_completion = client.chat.completions.create(
+    messages=[{"role": "user", "content": "Hello"}],
+    model="{{openai_small}}",
+    extra_headers={"Cache-Control": "no-cache"}  # Skip the cached response for this request
+)
+```
+
+</TabItem>
+
+<TabItem value="curl" label="curl">
+
+```shell
+curl http://localhost:4000/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $LITELLM_API_KEY" \
+  -H "Cache-Control: no-cache" \
+  -d '{
+    "model": "{{openai_small}}",
+    "messages": [
+      {"role": "user", "content": "Hello"}
+    ]
+  }'
+```
+
+</TabItem>
+</Tabs>
+
+请求头里只会读取 `no-cache` 与 `no-store`，`max-age`、`s-maxage` 等其他指令一律忽略。请求体 `cache` 字段中的值优先于请求头。当虚拟密钥设置了 `allowed_cache_controls` 时，不在该列表内的请求头指令会被忽略而不是拒绝。下文介绍的密钥元数据缓存控制，同样以这种方式优先于请求头。
+
+有些 HTTP 客户端会在每个请求中默认发送 `Cache-Control: no-cache`（Postman 就是如此），这类请求会跳过缓存。
+
 ## 按密钥的缓存控制
 
 在虚拟密钥的元数据中设置 `cache` 字段，代理就会把它应用到使用该密钥发出的每个请求上，客户端无需任何改动。这是让某一类流量绕开缓存、其余场景照常缓存的常用做法。
@@ -266,6 +313,71 @@ curl http://localhost:4000/key/generate \
 ```
 
 密钥级缓存控制支持：`ttl`、`s-maxage`、`no-cache`、`no-store`。
+
+## 按模型的缓存控制
+
+在模型的 `litellm_params` 下设置 `cache`，代理就会把它应用到路由至该部署（deployment）的每个请求上，客户端无需任何改动。可用的控制项与请求体相同：`ttl`、`s-maxage`、`no-cache`、`no-store`。没有设置 `cache` 的模型则沿用代理级缓存设置。
+
+```yaml
+model_list:
+  - model_name: cached-long
+    litellm_params:
+      model: openai/gpt-4o
+      cache: {ttl: 3600}          # cache for 1 hour
+  - model_name: cached-short
+    litellm_params:
+      model: openai/gpt-4o-mini
+      cache: {ttl: 60}            # cache for 1 minute
+  - model_name: uncached
+    litellm_params:
+      model: anthropic/claude-sonnet-4-5
+      cache: {no-cache: true, no-store: true}   # never read from or write to the cache
+      allowed_response_cache_overrides: []   # clients cannot change this
+  - model_name: default
+    litellm_params:
+      model: openai/gpt-4o        # no cache setting, uses litellm_settings
+
+litellm_settings:
+  cache: true
+```
+
+该设置按部署生效。多个部署共用同一个 `model_name` 时，需要在每个部署上都写一遍。
+
+设置了 `allowed_response_cache_overrides` 的模型，也会决定其回退（fallback）模型的缓存行为。当该模型的请求由一个自身未设置 `allowed_response_cache_overrides` 的回退模型服务时，所请求模型的 `cache` 控制项会覆盖回退模型的，回退模型则保留所请求模型未设置的控制项。当回退模型有自己的 `allowed_response_cache_overrides` 时，每个控制项取更严格的值：任一模型设置了 `no-cache` 或 `no-store` 就保持开启，寿命更短者生效。请求中的控制项只有在两个模型都允许时才会被采纳。未设置 `allowed_response_cache_overrides` 的模型，其每个回退模型各按自身设置行事。
+
+当虚拟密钥自身的 `cache` 控制项不比模型的宽松时，它们仍会在设置了 `allowed_response_cache_overrides` 的模型上生效：密钥设了 `no-store` 或 `no-cache`，即使模型的列表里没有这两项，该密钥的请求依旧不缓存；模型把同一控制项设为相等或更长的寿命时，密钥的 `ttl` 或 `s-maxage` 仍然成立。凡是会放宽模型规则的密钥控制项都会被忽略，并照常在响应头中列出。
+
+### 选择客户端可覆盖哪些控制项
+
+模型的 `cache` 与请求的 `cache` 会逐个控制项进行合并。模型的值是每个控制项的默认值，默认情况下请求可以覆盖它发送的控制项，其余保持不变。向上面的 `uncached` 模型发送 `"cache": {"ttl": 600}` 的请求只会改动 `ttl`；`no-cache` 与 `no-store` 保持不变。
+
+在同一个 `litellm_params` 下添加 `allowed_response_cache_overrides`，即可列出请求可以在该模型上设置的控制项。列表之外的请求控制项会被忽略，改用模型的值。
+
+| `allowed_response_cache_overrides` | 客户端在该模型上可以改动的控制项 |
+|---|---|
+| 未设置 | 它发送的任意控制项 |
+| `[]` | 均不可，模型的 `cache` 被锁定 |
+| `["ttl"]` | 仅 `ttl` |
+| `["no-cache", "no-store"]` | 可以选择不使用缓存，但不能改动 `ttl` |
+
+被忽略的控制项不会被无声丢弃。响应会携带 `x-litellm-ignored-cache-controls` 响应头，列出每一个被忽略的控制项，请求本身仍然成功。
+
+```shell
+curl -i http://localhost:4000/v1/chat/completions   -H "Authorization: Bearer $LITELLM_API_KEY"   -H "Content-Type: application/json"   -d '{
+    "model": "uncached",
+    "messages": [{"role": "user", "content": "Hello"}],
+    "cache": {"ttl": 600, "no-store": false}
+  }'
+
+# HTTP/1.1 200 OK
+# x-litellm-ignored-cache-controls: ttl,no-store
+```
+
+这与虚拟密钥上的 `allowed_cache_controls` 不同，后者会以 403 拒绝列表之外的控制项。它也与提供商的提示词缓存（prompt caching）无关，例如 Anthropic 在消息块上的 `cache_control`，本设置不会触及。
+
+### 优先级顺序
+
+`litellm_settings` 中的代理级设置决定缓存是否开启，并提供默认 `ttl`。模型的 `cache` 会为其部署覆盖这些默认值。接下来是请求的控制项，按以下顺序解析：虚拟密钥的元数据，然后是请求体的 `cache` 字段，最后是 `Cache-Control` 请求头。其结果会在模型允许的每个控制项上覆盖模型的值，因此模型的 `allowed_response_cache_overrides` 同样适用于来自虚拟密钥的控制项。当缓存对整个代理关闭时，任何请求或密钥设置都无法将其打开。
 
 ## 将缓存设为默认关闭（仅限显式开启）
 
@@ -348,6 +460,22 @@ litellm_settings:
       ["acompletion", "atext_completion", "aembedding", "atranscription", "aresponses"]
       # /chat/completions, /completions, /embeddings, /audio/transcriptions, /v1/responses
 ```
+
+### 把调用类型排除在缓存之外
+
+`excluded_call_types` 已通过 [PR #52902](https://github.com/BerriAI/litellm/pull/52902) 合入 LiteLLM `main` 分支，尚未包含在任何正式发布版本中。
+
+`excluded_call_types` 会从 `supported_call_types`（未设置时则从默认列表）中移除指定的调用类型，其余调用类型的缓存行为保持不变。`embedding` 与 `aembedding` 要同时列出，因为代理上的 `/embeddings` 以 `aembedding` 运行，而 SDK 的 `embedding()` 调用以 `embedding` 运行。
+
+```yaml
+litellm_settings:
+  cache: True
+  cache_params:
+    type: redis
+    excluded_call_types: ["embedding", "aembedding"]
+```
+
+被排除的调用类型既不读缓存也不写缓存，因此在排除之前已缓存的条目不会再被返回。该设置不会删除既有条目；它们原有的过期与淘汰规则照旧生效。不设置或设为空的 `excluded_call_types` 不会带来任何变化，`supported_call_types: []` 或 `null` 依旧什么都不缓存。嵌入默认仍是缓存的。关于何时使用该设置，参见[防止嵌入把速率限制与花费数据挤出缓存](./caching_redis.md#keep-embeddings-from-evicting-rate-limits-and-spend)。
 
 ## 仅为代理开启缓存，而不作用于实际的 LLM API 调用
 

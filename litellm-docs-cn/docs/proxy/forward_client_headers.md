@@ -63,7 +63,9 @@ general_settings:
 
 ## 转发 LLM 提供商认证请求头
 
-**v1.82 及以上版本新增**：出于安全考虑，LiteLLM 默认会从客户端请求中剥掉 `x-api-key`、`x-goog-api-key`、`api-key` 这类认证请求头（它们通常用于向代理本身做认证）。不过，你可以开启这些 LLM 提供商认证请求头的转发，从而支持**自带密钥**（BYOK，Bring Your Own Key）场景：客户端把自己的 API 密钥直接发给 LLM 提供商。
+<SinceVersion v="1.82.0" />
+
+出于安全考虑，LiteLLM 默认会从客户端请求中剥掉 `x-api-key`、`x-goog-api-key`、`api-key` 这类认证请求头（它们通常用于向代理本身做认证）。不过，你可以开启这些 LLM 提供商认证请求头的转发，从而支持**自带密钥**（BYOK，Bring Your Own Key）场景：客户端把自己的 API 密钥直接发给 LLM 提供商。
 
 ### 配置
 
@@ -340,7 +342,7 @@ curl -X POST "https://your-proxy.com/v1/chat/completions" \
 ```yaml
 model_list:
   # Fixed model with header forwarding
-  - model_name: byok-fixed-gpt-4o-mini
+  - model_name: byok-fixed-{{openai_small}}
     litellm_params:
       model: openai/{{openai_small}}
       api_base: "https://your-openai-endpoint.com"
@@ -354,7 +356,7 @@ model_list:
       api_key: "your-api-key"
       
   # Standard model without header forwarding
-  - model_name: standard-gpt-4o
+  - model_name: standard-{{openai_large}}
     litellm_params:
       model: openai/{{openai_large}}
       api_key: "your-api-key"
@@ -365,9 +367,9 @@ litellm_settings:
   
   model_group_settings:
     forward_client_headers_to_llm_api:
-      - byok-fixed-gpt-4o-mini
+      - byok-fixed-{{openai_small}}
       - byok-wildcard/*
-      # Note: standard-gpt-4o is NOT included, so no headers forwarded
+      # Note: standard-{{openai_large}} is NOT included, so no headers forwarded
 
 general_settings:
   # Enable OpenAI organization header forwarding (optional)
@@ -389,6 +391,10 @@ general_settings:
 1. **检查模型名**：确认请求中的模型名与配置一致
 2. **核对模式匹配**：通配模式必须完全匹配
 3. **检查日志**：开启详细日志，查看请求头的处理过程
+
+### 健康账号收到 "No deployments available"
+
+如果某个健康账号收到了 `429 No deployments available for selected model`，参见[恢复已有部署的冷却](../tutorials/claude_code_byok.md#model-is-unavailable-for-everyone-after-one-user-hits-their-limit)。
 
 ### 提供商报错
 

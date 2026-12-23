@@ -1,92 +1,64 @@
-import { ControlPlaneArchitecture } from '@site/src/components/ControlPlaneArchitecture';
+---
+title: 全局控制平面
+sidebar_label: 概览
+description: 通过一个 API 管理多个相互独立的 LiteLLM 部署，对比各区域用量，并导出管理审计日志。
+---
 
 # 全局控制平面
 
-部署一套统一的 LiteLLM UI，用它管理多个相互独立的 LiteLLM 代理服务器（proxy）实例，每个实例都有自己的数据库、Redis 和主密钥（master key）。
+{/* keep-version-note */}
+
+:::tip TL;DR
+
+**想在多个数据面之间统一管控配置时，就用它。** 通过一个 API 管理多个独立 LiteLLM 部署的密钥、团队和预算。
+
+:::
+
+全局控制平面（Global Control Plane）提供一个统一的 API，用来管理跨区域、跨云的多个独立 LiteLLM 部署。每个部署都是一个**数据面**（data plane），负责承接推理请求，并维护自己的密钥、团队、预算、PostgreSQL 数据库和 Redis。
 
 <EnterpriseFeature />
 
 ## 适用场景
 
-当爆炸半径隔离比全局一致性更重要时，请选择这种拓扑，而不是共享数据库的[多区域部署](./multi_region.md)（Multi-Region Deployment）拓扑。某个工作节点（worker）的数据库故障不会波及其他节点，但在一个节点上创建的密钥无法在另一个节点上通过认证，因为密钥、团队和预算都只属于创建它们的那个节点。多区域部署文档完整讨论了两种拓扑的取舍，并给出授权对照表，本页方案正是表中的一行。
-
-不要把它与那篇文档中介绍的专用管理实例混淆。那种实例同样只供管理员使用、不承载 LLM 流量，但它与所管理的各区域代理共享同一个数据库，因此管理的仍是单一部署。全局控制平面则与其工作节点之间什么都不共享，管理的是多个相互独立的部署。
-
-## 架构
-
-<ControlPlaneArchitecture />
-
-**控制平面**（control plane）是一个 LiteLLM 实例，对外提供管理界面（Admin UI），并掌握所有工作节点的信息。它存在的唯一目的，就是让管理员在同一个 UI 中切换并管理各个工作节点。
-
-每个**工作节点**（worker）都是一台完全独立的 LiteLLM 代理，负责处理自己区域或团队的 LLM 请求。工作节点拥有自己的数据库、Redis、用户、密钥、团队和预算。
-
-## 设置
-
-### 1. 控制平面配置
-
-控制平面需要一个 `worker_registry`，其中列出所有工作节点实例。每个条目必须包含 `worker_id`、`name` 和 `url`。
-
-```yaml title="cp_config.yaml"
-model_list: []
-
-general_settings:
-  master_key: os.environ/LITELLM_MASTER_KEY
-  database_url: os.environ/DATABASE_URL
-
-worker_registry:
-  - worker_id: "worker-a"
-    name: "Worker A"
-    url: "http://localhost:4001" # must start with http:// or https://
-  - worker_id: "worker-b"
-    name: "Worker B"
-    url: "http://localhost:4002"
-```
-
-启动控制平面：
-
-```bash
-litellm --config cp_config.yaml --port 4000
-```
-
-### 2. 工作节点配置
-
-每个工作节点需要在 `general_settings` 中配置 `control_plane_url`。这会在工作节点上启用 `/v3/login` 和 `/v3/login/exchange` 端点，让控制平面的 UI 能够跨域向它完成认证。每个工作节点还必须设置 `PROXY_BASE_URL`，SSO 回调重定向才能正确解析。
-
-```yaml title="worker_a_config.yaml"
-model_list: []
-
-general_settings:
-  master_key: sk-worker-a-1234 # unique per worker
-  database_url: os.environ/WORKER_A_DATABASE_URL # unique per worker
-  control_plane_url: "http://localhost:4000"
-```
-
-```bash
-PROXY_BASE_URL=http://localhost:4001 litellm --config worker_a_config.yaml --port 4001
-```
-
-对注册表中的每个工作节点重复上述操作，每次都要更换主密钥、数据库 URL 和端口。除此之外，工作节点就是一台普通的 LiteLLM 代理，[生产环境部署指南](./prod.md)对它原样适用。
-
-:::important
-每个工作节点必须拥有自己的 `master_key` 和 `database_url`。这套架构的核心就在于各工作节点相互独立。
-:::
-
-:::info
-如果某个工作节点在负载均衡器后面运行了多个实例，请在该节点上配置 Redis（即其配置文件中的 `cache` 部分）。`/v3/login` 签发的登录码保存在服务端，如果没有共享的 Redis，交换请求可能落到另一个实例上并返回 401。
-:::
-
-### 3. SSO 配置（可选）
-
-SSO 在控制平面实例上的配置方式与标准 LiteLLM 代理完全相同，完整步骤见 [SSO 配置指南](./admin_ui_sso.md)。如果使用 SSO，请在 SSO 提供商的仪表板中，把每个工作节点的 URL 和控制平面的 URL 都注册为允许的回调 URL。
-
-在控制平面和至少一个工作节点运行起来之后，打开 `http://localhost:4000/ui`。登录页面上应该能看到工作节点选择器。
+| 需求 | 控制平面如何提供帮助 |
+| --- | --- |
+| 为合规而隔离数据 | 每个数据面的数据库、Redis、密钥和凭证都放在独立的区域环境里；控制平面只接收管理数据和用量数据。 |
+| 通过一个端点管理资源 | 在选定的数据面上读取和更新密钥、用户、团队、模型、预算及其他受支持的资源。 |
+| 对比各部署的用量 | 汇总花费、请求数和 Token 数，并可按数据面、模型、提供商、团队或 API 密钥分组。 |
+| 给运维人员受限的访问权限 | 分配控制平面角色，并把调用方限制在指定的数据面上。每个数据面还会各自校验调用方的本地权限。 |
 
 ## 工作原理
 
-### 登录流程
+运维人员或内部门户向控制平面发送一个经过认证的请求。控制平面校验调用方的角色和数据面访问权限，取得所选数据面的凭证，再通过 HTTPS 调用其管理 API。数据面在返回结果之前会检查自己的权限。
 
-页面加载时，UI 会读取控制平面的 `/.well-known/litellm-ui-config` 端点；只要设置了 `worker_registry`，该端点就会返回 `is_control_plane: true`，并附上已注册的工作节点（各自的 ID、名称和 URL）。由于这是控制平面，登录页面会显示一个工作节点选择下拉框。
+```mermaid
+flowchart TD
+    accTitle: One Global Control Plane manages multiple regional data planes
+    accDescr: Operators use one API. The Global Control Plane sends management requests over HTTPS to the selected LiteLLM data plane in the US, Europe, or Asia Pacific.
+    Operator[Operator or internal portal] -->|Management request| Control[Global Control Plane]
+    Control -->|HTTPS| US[US data plane]
+    Control -->|HTTPS| Europe[Europe data plane]
+    Control -->|HTTPS| APAC[Asia Pacific data plane]
+```
 
-用户选择一个工作节点，用用户名/密码或 SSO 登录。UI 调用所选节点的 `/v3/login` 端点完成认证，该端点返回一个一次性代码，随后 UI 再拿这个代码到该节点的 `/v3/login/exchange` 换取 JWT。从这时起，所有后续 API 调用都指向该节点，因此密钥、团队、模型和预算都是在所选工作节点上管理的，控制平面 UI 只是统一的操作入口。
+应用直接把推理请求发往所在区域的数据面。控制平面发生故障时，集中管理和报表会中断，但各数据面仍用自己的配置和依赖继续服务推理。
 
-登录之后，用户可以在导航栏的下拉框中切换工作节点，无需离开 UI。切换时会跳回登录页面，向新的工作节点重新认证。
+| 组件 | 职责 | 状态 |
+| --- | --- | --- |
+| 控制平面 | 认证、访问规则、管理请求、运行时注册表与角色写入、全局清单（fleet inventory）、用量聚合和审计导出 | 启动时的注册表与角色，可选地通过其专用 PostgreSQL 数据库和 Redis 流中的运行时条目扩展。近期审计记录和登录限流仍保存在进程内存中。 |
+| 数据面 | 推理、本地资源管理、模型路由，以及密钥、团队和预算的执行 | 自己的 PostgreSQL、Redis、提供商凭证和主密钥。 |
+
+只做配置管理时不需要 PostgreSQL 和 Redis。启用[运行时配置](https://docs.litellm.ai/docs/proxy/global_control_plane/configuration)即可通过 API 管理注册表条目和角色，并同步到各控制平面副本。
+
+启用运行时配置后，运维人员可以[收编既有团队并跨数据面管理其预算](https://docs.litellm.ai/docs/proxy/global_control_plane/api_reference)。每个数据面仍然自行执行并核算自己的预算。控制平面不会同步数据面的其他配置、不会复制密钥、不会执行共享的全局预算，也不会为推理做故障转移。如果各区域网关必须共享同一个数据库和同一批密钥，请使用[多区域部署](./multi_region.md)。
+
+这套实现对外提供 REST API 和交互式 API 文档，不提供管理界面（Admin UI）。
+
+## 文档
+
+| 主题 | 内容 |
+| --- | --- |
+| [参考架构](https://docs.litellm.ai/docs/proxy/global_control_plane/architecture) | AWS、Azure、GCP 与混合云的架构图，含区域、私有网络和管理连接。 |
+| [配置](https://docs.litellm.ai/docs/proxy/global_control_plane/configuration) | 控制平面、数据面认证与审计目标的设置和默认值。 |
+| [API 参考](https://docs.litellm.ai/docs/proxy/global_control_plane/api_reference) | 端点、scopes、参数与响应。 |
+| [UI 部署选择器](https://docs.litellm.ai/docs/proxy/global_control_plane/legacy_ui) | 使用 `worker_registry` 的既有管理界面方案。 |

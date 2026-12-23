@@ -9,10 +9,11 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import QuickStartBox from '@site/src/components/QuickStartBox';
 import {OneClickDeploy} from '@site/src/components/Conversion';
+import GitHubSourceCard from '@site/src/components/GitHubSourceCard';
 
 # 快速上手
 
-LiteLLM 本身就是一个开箱即用的网关（gateway）。用一条命令（或一次点击）启动它，剩下的操作全在浏览器里完成：接入提供商（provider）、添加模型、创建密钥，并在内置的管理界面（Admin UI）里发送测试请求。本指南不需要任何配置文件。
+在本地启动 LiteLLM 与 PostgreSQL，然后在管理界面里添加模型、创建密钥并发送第一个请求。
 
 <QuickStartBox variant="gateway" showTitle={false} heading="一分钟内跑起来" source="docker-quickstart">
 
@@ -20,39 +21,62 @@ LiteLLM 本身就是一个开箱即用的网关（gateway）。用一条命令�
 
 </QuickStartBox>
 
-详细的安装步骤见指南的后续部分。读完本页，你会得到一个运行在 `http://localhost:4000` 的 LiteLLM：模型已接好、虚拟密钥（virtual key）已签发，还有一个请求已经通过网关处理成功。
-
 ## 1. 启动 LiteLLM
 
 ```bash
-curl -sSLO https://github.com/BerriAI/litellm/raw/main/docker/docker-compose.quickstart.yml
+curl -sSLO https://github.com/BerriAI/litellm/raw/main/litellm/deploy/docker/docker-compose.quickstart.yml
 printf 'LITELLM_MASTER_KEY=sk-%s\nLITELLM_SALT_KEY=sk-%s\n' "$(openssl rand -hex 32)" "$(openssl rand -hex 32)" > .env
 docker compose -f docker-compose.quickstart.yml up -d
 ```
 
-这条命令会在 4000 端口拉起网关，同时启动一个 Postgres 数据库，用来存放你的模型、密钥和花费日志。这份 [compose 文件](https://github.com/BerriAI/litellm/blob/main/docker/docker-compose.quickstart.yml)只定义了这两个服务，现在就躺在你的工作目录里：启动前可以先读一遍，之后也可以编辑它来固定某个发布版本。
+这份 [compose 文件](https://github.com/BerriAI/litellm/blob/main/litellm/deploy/docker/docker-compose.quickstart.yml)会在 4000 端口启动完整的 LiteLLM 代理和 PostgreSQL。上生产之前，请固定到经过验证的 release 标签或 digest。
 
-第二条命令会生成主密钥（master key），也就是下文每个请求都要用的凭证；没有它，代理服务器会拒绝启动。请保留 `.env` 文件：重新生成 `LITELLM_SALT_KEY` 会让数据库里已存的凭证全部无法读取。
+Kubernetes 部署见 [Helm 指南](https://docs.litellm.ai/docs/proxy/deploy/helm)。
+
+<GitHubSourceCard
+  items={[
+    {
+      title: '快速上手 Docker Compose',
+      path: 'docker-compose.quickstart.yml',
+      description: '在运行之前，先查看快速上手的 compose 技术栈（4000 端口上的 LiteLLM 代理与 PostgreSQL）。',
+      href: 'https://github.com/BerriAI/litellm/blob/main/litellm/deploy/docker/docker-compose.quickstart.yml',
+    },
+    {
+      title: 'GitHub 上的 LiteLLM',
+      path: 'BerriAI/litellm',
+      description: '浏览 AI 网关源码、生产 compose 文件与发布版本。',
+      href: 'https://github.com/BerriAI/litellm',
+    },
+  ]}
+/>
+
+### `litellm-non_root` Docker 镜像去哪了？{#non-root-docker-image}
+
+**v1.111.0 之前**：标准 `litellm` 镜像默认以 root 运行。要以非 root 运行，请使用 GitHub Container Registry（GHCR）上的 `ghcr.io/berriai/litellm-non_root:<tag>`，或 LiteLLM 镜像源的 `docker.litellm.ai/berriai/litellm-non_root:<tag>`——前提是你的版本有这个变体（例如 `v1.94.0` 或 `v1.110.1`）。它以 `nobody`（UID/GID `65534:65534`）运行。
+
+**v1.111.0 及之后**：使用标准镜像 `ghcr.io/berriai/litellm:<tag>` 或 `docker.litellm.ai/berriai/litellm:<tag>`，默认以 `nonroot`（UID/GID `65532:65532`）运行。从该版本起，LiteLLM[不再单独发布 `litellm-non_root` 标签](/release_notes/v1.111.0/v1-111-0)。
+
+**从 `litellm-non_root` 升级**：默认 UID/GID 会从 `65534:65534` 变为 `65532:65532`。如果挂载的文件或卷把权限授予了 `65534`，或者 Kubernetes 安全上下文把 `runAsUser`、`fsGroup` 固定在 `65534`，请检查访问权限。确保部署后的用户仍能读取自己的配置，并对其需要更新的挂载点拥有写权限。
 
 <OneClickDeploy source="docker-quickstart" />
 
-:::warning[两个密钥各自做什么]
-本地运行时，上面的命令已经把这两个密钥写进了 `.env`，compose 文件缺了它们就起不来。一键部署时，请在提供商的环境中设置这两个变量。
+:::warning[这两个密钥各自做什么]
+本地环境中，两个密钥都生成在 `.env` 里；compose 文件需要这两个密钥。一键部署时，请在提供商的环境中设置它们。
 
-`LITELLM_MASTER_KEY` 是网关的根凭证：每一次管理 API 调用都由它授权，默认还兼任管理界面的登录密码。任何拿到它的人都等于拿到完整管理权限，所以要像对待 root 密码一样保管它，不要提交进版本库，一旦泄露立即轮换。生成值里的 `sk-` 前缀只是约定，不是硬性要求。
+`LITELLM_MASTER_KEY` 为每一次管理 API 调用授权，并默认充当管理界面的登录密码。生成值里的 `sk-` 前缀可留可去。
 
 `LITELLM_SALT_KEY` 负责加密你在界面里添加的提供商 API 密钥。它不支持原地轮换，请保管好生成值：日后改动会让所有已存储的凭证无法读取，只能重新录入。两个密钥的关系详见[密钥轮换](./master_key_rotations)。
 :::
 
 ## 2. 登录管理界面
 
-打开 [http://localhost:4000/ui](http://localhost:4000/ui)。用户名是 `admin`，密码是你的 `LITELLM_MASTER_KEY` 值，也就是刚生成的 `.env` 文件里的那个。
+打开 [http://localhost:4000/ui](http://localhost:4000/ui)。用户名是 `admin`，密码是 `.env` 里 `LITELLM_MASTER_KEY` 的值。
 
 <Image img={require('../../img/ui_quickstart_login.png')} dark={require('../../img/ui_quickstart_login_dark.png')} alt="LiteLLM 管理界面登录页" />
 
 ## 3. 添加第一个模型
 
-进入 **Models + Endpoints**，打开 **Add Model** 标签页，选择你的提供商和想开放的模型，再粘贴提供商的 API 密钥。LiteLLM 内置了各家提供商的模型目录，选模型就行，不用手动输入。
+进入 **Models + Endpoints**，打开 **Add Model** 标签页，选择你的提供商和模型，再粘贴提供商的 API 密钥。
 
 <Image img={require('../../img/ui_quickstart_add_model.png')} dark={require('../../img/ui_quickstart_add_model_dark.png')} alt="Add Model 表单，已选中 OpenAI 提供商和 gpt-5.5" />
 
@@ -66,15 +90,15 @@ docker compose -f docker-compose.quickstart.yml up -d
 
 ## 4. 发送测试消息
 
-进入 **Playground**，选中你的模型，发一条消息。请求经网关发往提供商，响应返回时带上了延迟和 Token 统计：
+进入 **Playground**，选中你的模型，发一条消息。响应会带上延迟和 Token 统计：
 
 <Image img={require('../../img/ui_quickstart_playground.png')} dark={require('../../img/ui_quickstart_playground_dark.png')} alt="Playground 显示模型的实时响应，含延迟与 Token 指标" />
 
-到这里网关已经全链路跑通。Playground 里的 **Get Code** 按钮能生成与你所用语言等价的 API 调用代码。
+**Get Code** 按钮能生成与你所用语言等价的 API 调用代码。
 
 ## 5. 创建虚拟密钥
 
-虚拟密钥是交给应用和同事用的，用来替代原始的提供商密钥。每个密钥可以带上自己的预算、速率限制和可访问的模型，其全部花费会被自动追踪。
+虚拟密钥（virtual key）是交给应用和同事用的，用来替代原始的提供商密钥。每个密钥可以带上自己的预算、速率限制和可访问的模型，其全部花费会被自动追踪。
 
 进入 **Virtual Keys**，点击 **+ Create New Key**，给它起个名字，再点 **Create Key**：
 
@@ -175,7 +199,7 @@ console.log(response.choices[0].message.content);
 
 ## 无数据库运行
 
-如果你只需要 OpenAI 兼容接口（不需要管理界面的模型管理、虚拟密钥和花费追踪），也可以用配置文件直接运行原生 `litellm` 镜像：
+如果只需要 API 访问，不需要依赖数据库的模型管理、虚拟密钥和花费追踪，可以用配置文件运行同一个镜像：
 
 ```yaml
 # litellm_config.yaml
@@ -187,11 +211,14 @@ model_list:
 ```
 
 ```bash
+export OPENAI_API_KEY="<your-openai-key>"
+export LITELLM_MASTER_KEY="sk-<paste-a-long-random-key>"
+
 docker run \
-  -v $(pwd)/litellm_config.yaml:/app/config.yaml \
-  -e OPENAI_API_KEY=<your-openai-key> \
-  -e LITELLM_MASTER_KEY=sk-<paste-a-long-random-key> \
-  -p 4000:4000 \
+  -v "$PWD/litellm_config.yaml:/app/config.yaml:ro" \
+  -e OPENAI_API_KEY \
+  -e LITELLM_MASTER_KEY \
+  -p 127.0.0.1:4000:4000 \
   docker.litellm.ai/berriai/litellm:latest \
   --config /app/config.yaml
 ```
@@ -200,14 +227,14 @@ docker run \
 
 :::warning[无数据库时预算不会生效]
 
-在这条路径上，`litellm_settings.max_budget` 起不到花费上限的作用。读取代理的全局花费需要数据库客户端，没有它，累计花费始终未知，全局预算检查也就永远不会触发；配置了 `max_budget: 100` 的代理在花费超过 $100 后照样处理请求，不报错，也不发预算告警。预算已配置但未连接数据库时，代理会在启动时记录一条一次性警告，这条启动日志是你能得到的唯一信号。
+`litellm_settings.max_budget` 需要数据库才能加载花费并执行全局预算。没有数据库时，配置了 `max_budget: 100` 的代理在花费超过 $100 后照样处理请求，不报请求错误，也不发预算告警。代理只会在启动时记录一条一次性警告。
 
-密钥和团队预算在这里也帮不上忙，因为虚拟密钥本身就依赖数据库（携带虚拟密钥的请求会直接报 `No connected db.`），于是主密钥成了唯一的凭证，而它自己没有预算约束。
+虚拟密钥同样依赖数据库：携带虚拟密钥的请求会直接报 `No connected db.`。主密钥自己没有预算约束。
 
-如果预算是你控制花费的手段之一，请按本页开头的做法让 LiteLLM 连接数据库运行。不连数据库的话，就改在上游设限，靠提供商自身的消费限额兜底。
+要让 LiteLLM 的预算真正生效，请连接数据库运行；否则请改在提供商那边配置消费限额。
 
 :::
 
 ## 后续步骤
 
-准备上生产环境：[生产部署指南](./deploy.md)介绍在 AWS、GCP 和 Azure 上用 Helm、Terraform 和 Kubernetes 部署，[生产检查清单](./prod.md)覆盖加固与调优。完整的容器与数据库选项（包括 Redis 和 Prometheus）见仓库里的 [docker-compose.yml](https://github.com/BerriAI/litellm/blob/main/docker-compose.yml)。
+部署请看[部署指南](./deploy.md)（Helm 与 Terraform），加固与调优见[生产检查清单](./prod.md)。仓库里的 [docker-compose.yml](https://github.com/BerriAI/litellm/blob/main/litellm/deploy/compose/docker-compose.yml) 还包含数据库、Redis 和 Prometheus 选项。

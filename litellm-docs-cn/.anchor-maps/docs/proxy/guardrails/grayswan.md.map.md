@@ -8,3 +8,4 @@ What Cygnal receives on `post_call` | Cygnal 在 `post_call` 时收到什么 | c
 Work with Claude Code | 与 Claude Code 配合使用 | 与-claude-code-配合使用
 Per-request overrides via `extra_body` | 通过 `extra_body` 进行按请求覆盖 | 通过-extra_body-进行按请求覆盖
 Configuration Reference | 配置参考 | 配置参考
+When Cygnal does not return a usable score | Cygnal 未返回可用分数时 | cygnal-未返回可用分数时

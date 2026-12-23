@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上 Batch API 文件的防护栏"
+sidebar_label: "Batch API 防护栏"
+description: "在 LiteLLM AI 网关上对 Batch API 输入文件中的每条记录运行防护栏，让批处理任务无法跳过适用于对话调用的检查。"
+---
+
 # Batch API 防护栏
 
 对批处理输入文件中的记录执行防护，让批处理任务无法把内容带过防护栏（guardrails）；同样的内容在 `/chat/completions` 上本来是会被拦下的。

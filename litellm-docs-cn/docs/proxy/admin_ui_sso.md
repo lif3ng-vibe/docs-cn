@@ -2,16 +2,44 @@ import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# ✨ Admin UI 的 SSO 单点登录
+# OpenID Connect（OIDC）SSO 单点登录
 
-<EnterpriseFeature feature="SSO">自 v1.76.0 起，SSO（单点登录）对最多 5 名用户免费；超出后需要企业版（enterprise）许可。</EnterpriseFeature>
+通过 OpenID Connect（OIDC）——构建在 OAuth 2.0 之上的身份层——登录管理界面（Admin UI）。如果你使用 SAML 提供商，请参阅 [SAML SSO](./saml_sso.md)。
 
-### 用法（Google、Microsoft、Okta 等）
+如果要在 **Okta Integration Network（OIN）**中接入 LiteLLM 网关，请按照 [Okta OIN 配置指南](https://docs.litellm.ai/docs/proxy/okta_oin)操作。该指南涵盖目录应用、部署配置、IdP 与 SP 发起的登录、即时开通（Just-In-Time provisioning）以及 XAA 资源访问。
+
+<EnterpriseFeature feature="SSO">自 v1.76.0 起，SSO（单点登录）对最多 5 名用户免费；超出则需要企业版（enterprise）许可。</EnterpriseFeature>
+
+## 工作原理
+
+管理界面会把用户重定向到你的身份提供商。登录完成后，LiteLLM 在 `/sso/callback` 接收提供商的响应，识别出用户，并为其启动 UI 会话。角色、团队成员身份以及登录限制都在 [SSO 权限](https://docs.litellm.ai/docs/proxy/access_management/sso_permissions)中配置。
+
+## 前置条件
+
+- 一个正在运行的 LiteLLM 代理，已配置主密钥（master key）和数据库连接。
+- 已在身份提供商处注册的应用，拥有 client ID 和 client secret。
+- 代理的公网 URL，需包含 `https://`（本地开发可用 `http://`）。
+
+<a id="step-3-set-proxy_base_url-in-your-env"></a>
+
+设置 base URL，这样 LiteLLM 才能生成正确的回调 URL：
+
+```bash
+PROXY_BASE_URL="https://litellm.yourcompany.com"
+```
+
+## 配置
+
+<a id="usage-google-microsoft-okta-etc"></a>
+
+选择你的提供商，并把 `<PROXY_BASE_URL>/sso/callback` 注册为其登录重定向 URI。
 
 <Tabs>
 <TabItem value="okta" label="Okta SSO">
 
-### 视频演示
+LiteLLM 网关的目录集成请使用 [Okta OIN 配置指南](https://docs.litellm.ai/docs/proxy/okta_oin)。以下步骤配置的是自定义 Okta OIDC 应用。
+
+#### 视频演示
 
 <iframe width="100%" height="415" src="https://www.loom.com/embed/cac5be90f2714ceaa95d7f89cf4ac548" frameBorder="0" allowFullScreen></iframe>
 
@@ -25,7 +53,7 @@ import TabItem from '@theme/TabItem';
 
 <Image img={require('../../img/okta_redirect_uri.png')} />
 
-创建应用后，在应用的 General 选项卡中复制 **Client ID** 和 **Client Secret**：
+创建应用后，在该应用的 General 选项卡中复制 **Client ID** 和 **Client Secret**：
 
 <Image img={require('../../img/okta_client_credentials.png')} />
 
@@ -78,52 +106,23 @@ PROXY_BASE_URL="https://<your-proxy-base-url>"
 
 <Image img={require('../../img/okta_access_policies.png')} />
 
-详见 [Okta 访问策略文档](https://help.okta.com/en-us/content/topics/security/api-access-management/access-policies.htm)。
+更多细节参见 [Okta 访问策略文档](https://help.okta.com/en-us/content/topics/security/api-access-management/access-policies.htm)。
 
-#### 第 4 步：配置 Okta 安全设置
-
-在 Okta 上建议设置 **GENERIC_CLIENT_STATE** 来防范 CSRF 攻击：
-
-```bash
-GENERIC_CLIENT_STATE="random-string"
-```
-
-**PKCE**（Proof Key for Code Exchange）。如果你的 Okta 应用配置为必须使用 PKCE，请这样启用：
-
-```bash
-GENERIC_CLIENT_USE_PKCE="true"
-```
-
-在 OAuth 流程中，LiteLLM 会自动完成 PKCE 参数的生成与校验。
-
-#### 第 5 步：测试 SSO 流程
-
-1. 启动 LiteLLM 代理
-2. 访问 `https://<your-proxy-base-url>/ui`
-3. 点击 SSO 登录按钮
-4. 在 Okta 完成认证，确认能重定向回 LiteLLM
-
-#### 故障排查
-
-| 错误 | 原因 | 解决方案 |
-|-------|-------|----------|
-| `redirect_uri` 错误 | 未配置重定向 URI | 在 Okta 的登录重定向 URI 中加入 `<proxy_base_url>/sso/callback` |
-| `access_denied` | 用户未被分配到应用 | 在 Assignments 选项卡中分配该用户 |
-| `no_matching_policy` | 缺少访问策略（仅限自定义授权服务器） | 在授权服务器中创建访问策略（见第 3a 步） |
+state 与 PKCE 的设置见 [Okta 安全设置](#step-4-configure-okta-security-settings)。
 
 </TabItem>
 <TabItem value="google" label="Google SSO">
 
-- 在 https://console.cloud.google.com/ 上创建一个新的 OAuth 2.0 客户端
+- 在 [Google Cloud Console](https://console.cloud.google.com/) 上创建一个新的 OAuth 2.0 客户端
 
 **代理服务器上必需的 .env 变量**
 ```shell
 # for Google SSO Login
-GOOGLE_CLIENT_ID=
-GOOGLE_CLIENT_SECRET=
+GOOGLE_CLIENT_ID="<client-id>"
+GOOGLE_CLIENT_SECRET="<client-secret>"
 ```
 
-- 在 https://console.cloud.google.com/ 上的 OAuth 2.0 客户端中设置重定向 URL
+- 在 [Google Cloud Console](https://console.cloud.google.com/) 上的 OAuth 2.0 客户端中设置重定向 URL
     - 将重定向 URL 设置为 `<your proxy base url>/sso/callback`
     ```shell
     https://litellm-production-7002.up.railway.app/sso/callback
@@ -133,173 +132,56 @@ GOOGLE_CLIENT_SECRET=
 
 <TabItem value="msft" label="Microsoft SSO">
 
-- 在 https://portal.azure.com/ 上新建一个应用注册（App Registration）
-- 为你的应用注册创建一个客户端密钥（client Secret）
+- 在 [Azure portal](https://portal.azure.com/) 上新建一个应用注册（App Registration）
+- 为你的应用注册创建一个客户端密钥（client secret）
 
 **代理服务器上必需的 .env 变量**
 ```shell
-MICROSOFT_CLIENT_ID="84583a4d-"
-MICROSOFT_CLIENT_SECRET="nbk8Q~"
-MICROSOFT_TENANT="5a39737"
+MICROSOFT_CLIENT_ID="<client-id>"
+MICROSOFT_CLIENT_SECRET="<client-secret>"
+MICROSOFT_TENANT="<tenant-id>"
 ```
 
-**可选：自定义 Microsoft SSO 端点**
+<SinceVersion v="1.112.7" />
 
-如果需要使用自定义的 Microsoft SSO 端点（例如自定义身份提供商、主权云或代理场景），可以覆盖默认端点：
+`MICROSOFT_CLIENT_SECRET` 也可以不放在环境变量里，而是存放在你的[密钥管理器](../secret_managers/overview.md)中。只要配置了可读取的 `key_management_system`，LiteLLM 在登录、回调、安装检查和 MCP 令牌刷新时都会优先从管理器读取该密钥；管理器没有返回时才回退到环境变量。如果你设置了 `hosted_keys`，请把 `MICROSOFT_CLIENT_SECRET` 加进去。Google 和通用 OIDC 的客户端密钥仍然只从环境变量读取。
 
-```shell
-MICROSOFT_AUTHORIZATION_ENDPOINT="https://your-custom-url.com/oauth2/v2.0/authorize"
-MICROSOFT_TOKEN_ENDPOINT="https://your-custom-url.com/oauth2/v2.0/token"
-MICROSOFT_USERINFO_ENDPOINT="https://your-custom-graph-api.com/v1.0/me"
+```yaml
+general_settings:
+  key_management_system: aws_secret_manager
+  key_management_settings:
+    hosted_keys: ["MICROSOFT_CLIENT_SECRET"]
 ```
 
-如果未设置这些变量，将根据你的租户使用默认的 Microsoft 端点。
+自定义端点见 [Microsoft 端点覆盖](#microsoft-endpoint-overrides)。
 
-- 在 https://portal.azure.com/ 上为你的应用注册设置重定向 URI
+- 在 [Azure portal](https://portal.azure.com/) 上为你的应用注册设置重定向 URI
     - 将重定向 URL 设置为 `<your proxy base url>/sso/callback`
     ```shell
     http://localhost:4000/sso/callback
     ```
 
-**用应用角色（App Roles）控制用户权限**
+要从 Entra ID 分配 LiteLLM 角色，参见[通过 Microsoft Entra ID 分配角色](https://docs.litellm.ai/docs/proxy/access_management/sso_permissions)。
 
-你可以直接在 Entra ID 中通过应用角色分配用户角色。LiteLLM 会自动从 JWT 令牌中读取应用角色，并把对应角色赋予该用户。
-
-支持的角色：
-- `proxy_admin` - 平台管理员
-- `proxy_admin_viewer` - 可登录，查看所有密钥和全部花费（只读）
-- `internal_user` - 普通用户。可登录、查看花费，并根据团队成员权限查看/创建/删除自己的密钥。
-
-
-设置应用角色的步骤：
-1. 在 https://portal.azure.com/ 上打开你的应用注册
-2. 进入 "App roles" 并新建一个应用角色
-3. 使用上面支持的角色名之一（如 `proxy_admin`）
-4. 在企业应用程序（Enterprise Application）中把用户分配到这些角色
-5. 用户通过 SSO 登录时，LiteLLM 会自动为其赋予对应角色
-
-**进阶：自定义用户属性映射**
-
-在某些 Microsoft Entra ID 配置下，你可能需要覆盖默认的用户属性字段名。当组织在 SSO 响应中使用自定义 claim 或非标准属性名时，这一点很有用。
-
-**第 1 步：调试 SSO 响应**
-
-先用 [SSO 调试路由](#调试-sso-jwt-字段)检查 Microsoft SSO 提供商返回的 JWT 字段。
-
-1. 在代理上设置 `ENABLE_SSO_DEBUG="true"` 并重启（否则调试路由会返回 404）
-2. 在 Azure 应用注册中把 `/sso/debug/callback` 添加为重定向 URL
-3. 访问 `https://<proxy_base_url>/sso/debug/login`
-4. 走完 SSO 流程，即可看到返回的用户属性
-
-**第 2 步：确认字段属性名**
-
-从调试响应中找出邮箱、显示名、用户 ID、名（first name）和姓（last name）各自使用的字段名。
-
-**第 3 步：设置环境变量**
-
-设置以下环境变量来覆盖默认属性名：
-
-| 环境变量 | 说明 | 默认值 |
-|---------------------|-------------|---------------|
-| `MICROSOFT_USER_EMAIL_ATTRIBUTE` | 用户邮箱的字段名 | `userPrincipalName` |
-| `MICROSOFT_USER_DISPLAY_NAME_ATTRIBUTE` | 显示名的字段名 | `displayName` |
-| `MICROSOFT_USER_ID_ATTRIBUTE` | 用户 ID 的字段名 | `id` |
-| `MICROSOFT_USER_FIRST_NAME_ATTRIBUTE` | 名（first name）的字段名 | `givenName` |
-| `MICROSOFT_USER_LAST_NAME_ATTRIBUTE` | 姓（last name）的字段名 | `surname` |
-
-**第 4 步：重启代理**
-
-设置环境变量后，重启代理：
-
-```bash
-litellm --config /path/to/config.yaml
-```
+非标准用户字段见 [Microsoft 身份属性](#microsoft-identity-attributes)。
 
 </TabItem>
 
 <TabItem value="Generic" label="通用 SSO 提供商">
 
-一个通用的 OAuth 客户端，几乎不用写代码就能快速接入任意 OAuth 提供商
+配置一个 OIDC 提供商及其授权、令牌和 UserInfo 端点。
 
 **代理服务器上必需的 .env 变量**
 ```shell
 
-GENERIC_CLIENT_ID = "******"
-GENERIC_CLIENT_SECRET = "G*******"
-GENERIC_AUTHORIZATION_ENDPOINT = "http://localhost:9090/auth"
-GENERIC_TOKEN_ENDPOINT = "http://localhost:9090/token"
-GENERIC_USERINFO_ENDPOINT = "http://localhost:9090/me"
+GENERIC_CLIENT_ID="<client-id>"
+GENERIC_CLIENT_SECRET="<client-secret>"
+GENERIC_AUTHORIZATION_ENDPOINT="http://localhost:9090/auth"
+GENERIC_TOKEN_ENDPOINT="http://localhost:9090/token"
+GENERIC_USERINFO_ENDPOINT="http://localhost:9090/me"
 ```
 
-**可选 .env 变量**
-以下变量用于在与通用 OAuth 提供商交互时自定义属性名，LiteLLM 会从 SSO 提供商的返回结果中读取这些属性
-
-```shell
-GENERIC_USER_ID_ATTRIBUTE = "sub"
-GENERIC_USER_EMAIL_ATTRIBUTE = "email"
-GENERIC_USER_DISPLAY_NAME_ATTRIBUTE = "display_name"
-GENERIC_USER_FIRST_NAME_ATTRIBUTE = "first_name"
-GENERIC_USER_LAST_NAME_ATTRIBUTE = "last_name"
-GENERIC_USER_ROLE_ATTRIBUTE = "given_role"
-GENERIC_USER_PROVIDER_ATTRIBUTE = "provider"
-GENERIC_USER_EXTRA_ATTRIBUTES = "department,employee_id,manager" # comma-separated list of additional fields to extract from SSO response
-GENERIC_CLIENT_STATE = "some-state" # if the provider needs a state parameter
-GENERIC_INCLUDE_CLIENT_ID = "false" # some providers enforce that the client_id is not in the body
-GENERIC_SCOPE = "openid profile email" # default scope openid is sometimes not enough to retrieve basic user info like first_name and last_name located in profile scope
-```
-
-如果 UserInfo 响应不完整，可以设置 `GENERIC_INCLUDE_TOKEN_CLAIMS = "true"`，从 ID 令牌和访问令牌中一并读取用户 claim。UserInfo 中的 claim 优先
-
-**如何选择 `GENERIC_USER_ID_ATTRIBUTE`**
-
-LiteLLM 会把该属性的值当作用户身份存储，并在之后每次登录时用它来查找用户，所以要把它指向提供商保证唯一、且在账户整个生命周期内不会改变的 claim。`sub` 是 OIDC 标准中承担这个用途的 claim。用户能在个人资料里自行修改的 claim（如 `preferred_username`、`email`、`name`）随时可能变掉，下一次登录就会被当成另一个人，拥有独立的一套密钥、团队和花费。`GENERIC_USER_ID_ATTRIBUTE` 未设置时，LiteLLM 默认读取 `preferred_username`，如果你的提供商允许用户修改该值，请务必显式设置。
-
-**通过 SSO 分配用户角色**
-
-用 `GENERIC_USER_ROLE_ATTRIBUTE` 指定 SSO 令牌中包含用户角色的属性。角色值必须是以下 LiteLLM 支持的角色之一：
-
-- `proxy_admin` - 平台管理员
-- `proxy_admin_viewer` - 可登录，查看所有密钥和全部花费（只读）
-- `internal_user` - 可登录，查看/创建/删除自己的密钥，查看自己的花费
-- `internal_user_viewer` - 可登录，查看自己的密钥和自己的花费
-
-支持嵌套属性路径（如 `claims.role` 或 `attributes.litellm_role`）。
-
-**捕获额外的 SSO 字段**
-
-用 `GENERIC_USER_EXTRA_ATTRIBUTES` 从 SSO 提供商响应中提取标准用户属性（id、email、name 等）之外的字段。当你需要在[自定义 SSO 处理器](./custom_sso.md)中访问组织特有的数据（如部门、员工 ID、用户组）时，这很有用。
-
-对于 **CLI SSO**，可以通过 `CLI_SSO_CLAIM_MAP` 把相同（或其他）claim 映射进用户 `metadata`，并向 CLI 返回标量值。参见 [CLI 认证](./cli_sso.md#归因元数据oidc-声明)。
-
-```shell
-# Comma-separated list of field names to extract
-GENERIC_USER_EXTRA_ATTRIBUTES="department,employee_id,manager,groups"
-```
-
-**在自定义 SSO 处理器中访问额外字段**：
-
-```python
-from litellm.proxy.management_endpoints.types import CustomOpenID
-
-async def custom_sso_handler(userIDPInfo: CustomOpenID):
-    # Access the extra fields
-    extra_fields = getattr(userIDPInfo, 'extra_fields', None) or {}
-    
-    user_department = extra_fields.get("department")
-    employee_id = extra_fields.get("employee_id")
-    user_groups = extra_fields.get("groups", [])
-    
-    # Use these fields for custom logic (e.g., team assignment, access control)
-    # ...
-```
-
-**嵌套字段路径**：
-
-嵌套字段支持点号表示法：
-
-```shell
-GENERIC_USER_EXTRA_ATTRIBUTES="org_info.department,org_info.cost_center,metadata.employee_type"
-```
+使用[通用提供商选项](#generic-provider-options)设置稳定的用户标识符以及任何额外的响应字段。
 
 - 如果你的提供商有要求，设置重定向 URI
     - 将重定向 URL 设置为 `<your proxy base url>/sso/callback`
@@ -311,340 +193,187 @@ GENERIC_USER_EXTRA_ATTRIBUTES="org_info.department,org_info.cost_center,metadata
 
 </Tabs>
 
+## 测试登录
+
+<a id="step-5-test-the-sso-flow"></a>
+<a id="step-4-test-flow"></a>
+
+1. 使用现有配置启动或重启代理：
+
+   ```bash
+   litellm --config /path/to/config.yaml
+   ```
+
+2. 打开 `https://<your-proxy-base-url>/ui`，点击 **SSO**。
+3. 使用已分配到身份提供商应用的用户登录，确认你能回到管理界面。
+
+<Image img={require('../../img/litellm_ui_3.gif')} />
+
+## 配置参考
+
 ### 默认登录与登出 URL
 
-有些 SSO 提供商要求为登录和登出填写特定的重定向 URL，可以填入以下值。
+| 端点 | URL |
+| --- | --- |
+| 发起登录 | `<PROXY_BASE_URL>/sso/key/generate` |
+| 登录回调 | `<PROXY_BASE_URL>/sso/callback` |
+| 默认登出目的地 | `<PROXY_BASE_URL>` |
 
-- 登录：`<your-proxy-base-url>/sso/key/generate`
-- 登出：`<your-proxy-base-url>`
+当你的提供商要求其他 URL 时，可以覆盖登出目的地：
 
-在代理上设置登出 URL 的环境变量如下
 ```bash
 PROXY_LOGOUT_URL="https://www.google.com"
 ```
 
-#### 第 3 步：在 .env 中设置 `PROXY_BASE_URL`
+### Okta 安全设置 {#step-4-configure-okta-security-settings}
 
-在 .env 中设置该变量（这样代理才能生成正确的重定向 URL）
-```shell
-PROXY_BASE_URL=https://your-proxy-domain.com
-```
+不要设置 `GENERIC_CLIENT_STATE`。LiteLLM 会为每次 UI 登录生成随机 state。在 `GENERIC_CLIENT_USE_PKCE=true` 的情况下，固定 state 会让同时发生的登录互相覆盖对方的 PKCE verifier，从而导致登录失败。
 
-#### 第 4 步：测试流程
-<Image img={require('../../img/litellm_ui_3.gif')} />
-
-### 用 SSO 限制邮箱子域名
-
-如果你在使用 SSO，且只想让特定子域名（如 @berri.ai 邮箱账户）的用户访问 UI，可以这样做：
+**PKCE（Proof Key for Code Exchange）**。如果你的 Okta 应用配置为必须使用 PKCE，请这样启用：
 
 ```bash
-export ALLOWED_EMAIL_DOMAINS="berri.ai"
+GENERIC_CLIENT_USE_PKCE="true"
 ```
 
-这样在放行之前，会先检查从 SSO 收到的用户邮箱是否包含该域名。
+在 OAuth 流程中，LiteLLM 会自动完成 PKCE 参数的生成与校验。
 
-### 设置代理管理员
+### Microsoft 端点覆盖
 
-SSO 开启后可以设置代理管理员（Proxy Admin）。启用 SSO 后，用户的 `user_id` 会从 SSO 提供商获取。要设置代理管理员，需要从 UI 复制 `user_id`，并在 `.env` 中将其设为 `PROXY_ADMIN_ID`。
+如果需要使用自定义的 Microsoft SSO 端点（例如自定义身份提供商、主权云或代理场景），可以覆盖默认端点：
 
-#### 第 1 步：从 UI 复制你的 ID
-
-<Image img={require('../../img/litellm_ui_copy_id.png')} />
-
-#### 第 2 步：在 .env 中将其设为 PROXY_ADMIN_ID
-
-```env
-export PROXY_ADMIN_ID="116544810872468347480"
-```
-
-这会把 `LiteLLM_UserTable` 中该用户的角色更新为 `proxy_admin`。
-
-如果之后要更换这个 ID，请通过 API `/user/update` 或 UI（Internal Users 页面）更新用户角色。
-
-#### 第 3 步：查看全部代理密钥
-
-<Image img={require('../../img/litellm_ui_admin.png')} />
-
-:::info
-
-如果看不到全部密钥，可能是令牌缓存导致的，重新登录一次即可。
-
-:::
-
-### 自动将 SSO 用户加入团队（OIDC）
-
-对于 OIDC 提供商（Okta、Google、通用 SSO），可以把身份提供商返回令牌中的某个 claim 提取到用户的 `team_ids` 里。每次 SSO 登录时，LiteLLM 都会读取该 claim，并把用户加入每个匹配的团队。
-
-#### 第 1 步：让 LiteLLM 读取包含团队 ID 的 claim
-
-```yaml showLineNumbers title="config.yaml"
-general_settings:
-  master_key: os.environ/LITELLM_MASTER_KEY
-  litellm_jwtauth:
-    team_ids_jwt_field: "groups" # any claim; dot notation works for nested claims, e.g. "resource_access.myapp.groups"
-```
-
-前提是提供商返回的令牌长这样：
-
-```json
-{
-  ...,
-  "groups": ["team_id_1", "team_id_2"]
-}
-```
-
-不确定提供商返回了什么的话，可以用 [SSO 调试流程](#调试-sso-jwt-字段)查看收到的 claim。
-
-#### 第 2 步：在 LiteLLM 上创建团队
-
-claim 值必须与 LiteLLM 上已有团队的 `team_id` 一致。团队不会根据 OIDC claim 自动创建，没有匹配团队的 claim 值会被跳过。
-
-```bash showLineNumbers title="创建 team_id 与 SSO group 值一致的团队"
-curl -X POST '<PROXY_BASE_URL>/team/new' \
--H 'Authorization: Bearer <PROXY_MASTER_KEY>' \
--H 'Content-Type: application/json' \
--d '{
-    "team_alias": "team_1",
-    "team_id": "team_id_1"
-}'
-```
-
-#### 第 3 步：测试 SSO 流程
-
-通过 SSO 登录，然后在 UI（Internal Users 页面）确认用户的团队成员身份。这里有一份[视频演示](https://www.loom.com/share/8959be458edf41fd85937452c29a33f3?sid=7ebd6d37-569a-4023-866e-e0cde67cb23e)。
-
-有些提供商只在访问令牌中包含 groups claim，userinfo 响应里没有。这时可以通过 `ui_access_mode` 来配置该 claim，它同样会解码访问令牌。注意这种方式还会额外限制 UI 登录，仅限给定用户组的成员：
-
-```yaml showLineNumbers title="config.yaml"
-general_settings:
-  ui_access_mode:
-    type: "restricted_sso_group"
-    restricted_sso_group: "<group required for UI access>"
-    sso_group_jwt_field: "groups"
-```
-
-对于 Microsoft Entra ID，组成员关系改从 Microsoft Graph API 读取，请参考[这篇教程](../tutorials/msft_sso.md)。SAML 的团队 ID 则来自断言属性，参见 [SAML SSO](./saml_sso.md)。
-
-### 限制个人密钥的创建
-
-如果你想禁止用户创建个人密钥（不属于任何团队的密钥），可以用这个功能。该限制在 `/key/generate` 上强制执行，因此对 Admin UI 和直接调用 API 都有效
-
-在 litellm 的 config.yaml 中设置 `key_generation_settings`
-
-```yaml
-litellm_settings:
-  key_generation_settings:
-    personal_key_generation:
-      allowed_user_roles: ["proxy_admin"]
-```
-
-全部选项见[限制密钥生成](./virtual_keys.md#限制密钥生成)
-
-### SSO 开启时使用用户名密码登录
-
-SSO 开启时如果需要用用户名/密码访问 UI，请访问 `/fallback/login`。通过该路由可以用用户名密码凭证登录。
-
-### 限制 UI 访问
-
-你可以把 UI 访问限制为仅管理员，包括你自己（`proxy_admin`）以及你授予只读权限的人（`proxy_admin_viewer`），后者可以查看全局花费。
-
-**第 1 步：设置 'admin_only' 访问模式**
-```yaml
-general_settings:
-    ui_access_mode: "admin_only"
-```
-
-**第 2 步：邀请只读用户**
-
-<Image img={require('../../img/admin_ui_viewer.png')} />
-
-### 自定义 Admin UI 品牌外观
-
-在 LiteLLM Admin UI 上使用你公司的品牌外观
-你可以：
-- 自定义 UI Logo
-- 自定义 UI 配色方案
-<Image img={require('../../img/litellm_custom_ai.png')} />
-
-#### 设置自定义 Logo
-可以传入本地图片，或者图片的 http/https URL
-
-在环境变量中设置 `UI_LOGO_PATH`。推荐使用托管图片，配置和调试都省事得多
-
-托管图片的设置示例
 ```shell
-UI_LOGO_PATH="https://litellm-logo-aws-marketplace.s3.us-west-2.amazonaws.com/berriai-logo-github.png"
+MICROSOFT_AUTHORIZATION_ENDPOINT="https://your-custom-url.com/oauth2/v2.0/authorize"
+MICROSOFT_TOKEN_ENDPOINT="https://your-custom-url.com/oauth2/v2.0/token"
+MICROSOFT_USERINFO_ENDPOINT="https://your-custom-graph-api.com/v1.0/me"
 ```
 
-本地图片的设置示例（放在你的容器中）
+如果未设置这些变量，将根据你的租户使用默认的 Microsoft 端点。
+
+### Microsoft 联合凭据
+
+LiteLLM 可以在没有客户端密钥的情况下让员工登录管理界面。保留应用注册的重定向 URI、`MICROSOFT_TENANT` 和 `MICROSOFT_CLIENT_ID`，为应用注册添加一个[联合凭据](https://learn.microsoft.com/en-us/entra/workload-id/workload-identity-federation)，然后用 `MICROSOFT_CLIENT_AUTH_METHOD` 选择客户端断言的来源。默认值是 `client_secret`，因此现有部署无需任何改动即可继续工作；选定联合方法后即可删除 `MICROSOFT_CLIENT_SECRET`。
+
+| 代理运行的位置 | `MICROSOFT_CLIENT_AUTH_METHOD` | 代理设置 | 应用注册上的联合凭据 |
+| --- | --- | --- | --- |
+| Kubernetes Pod | `projected_token` | `AZURE_FEDERATED_TOKEN_FILE` 是投射服务账户令牌的路径 | Issuer 为集群的 OIDC issuer URL，subject 为 `system:serviceaccount:<namespace>:<service-account>`，audience 与投射令牌匹配，通常是 `api://AzureADTokenExchange` |
+| Azure 主机（用户分配的托管标识，公有云） | `managed_identity` | `MICROSOFT_MANAGED_IDENTITY_CLIENT_ID` 是挂载到该主机的标识的 client ID | Issuer 为 `https://login.microsoftonline.com/<tenant-id>/v2.0`，subject 为该标识的对象（principal）ID，audience 为 `api://AzureADTokenExchange` |
+
 ```shell
-UI_LOGO_PATH="ui_images/logo.jpg"
+MICROSOFT_CLIENT_ID="<client-id>"
+MICROSOFT_TENANT="<tenant-id>"
+MICROSOFT_CLIENT_AUTH_METHOD="managed_identity"
+MICROSOFT_MANAGED_IDENTITY_CLIENT_ID="<managed-identity-client-id>"
 ```
 
-#### 或直接在 Admin UI 中设置 Logo
-<div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
-  <Image img={require('../../img/admin_settings_ui_theme.png')} />
-  <Image img={require('../../img/admin_settings_ui_theme_logo.png')} />
-</div>
+代理在每次登录时都会重新读取投射令牌文件，因此 Kubernetes 令牌轮换无需重启。在使用 identity bindings 的 AKS 集群上，默认文件携带的 audience 不同，所以需要投射一个 audience 为 `api://AzureADTokenExchange` 的第二个令牌，并把 `AZURE_FEDERATED_TOKEN_FILE` 指向它。托管标识必须是用户分配的，且与应用注册位于同一租户；主权云目前不支持这种方式。两种方法都只会把断言发送到 HTTPS 令牌端点。
 
-#### 设置自定义配色主题
-- 前往 [/enterprise/enterprise_ui](https://github.com/BerriAI/litellm/blob/main/enterprise/enterprise_ui/_enterprise_colors.json)
-- 在 `enterprise_ui` 目录中，把 `_enterprise_colors.json` 重命名为 `enterprise_colors.json`
-- 在 `enterprise_colors.json` 中写上你公司的自定义配色
-`enterprise_colors.json` 内容示例
-颜色可以从以下调色板中任选：https://www.tremor.so/docs/layout/color-palette#default-colors
-```json
-{
-    "brand": {
-      "DEFAULT": "teal",
-      "faint": "teal",
-      "muted": "teal",
-      "subtle": "teal",
-      "emphasis": "teal",
-      "inverted": "teal"
-    }
-}
+Issuer、subject 和 audience 的匹配是精确且区分大小写的，而 Entra 在创建凭据时会接受错误的值，因此不匹配只会在登录时暴露出来。浏览器此时只会收到一个笼统的错误，代理日志里则有 HTTP 状态码和 AADSTS 错误码。员工的角色和团队仍然来自员工自己的登录。委托 MCP 令牌的后台刷新仍然需要基于密钥的 Microsoft SSO。
 
+### Microsoft 身份属性
+
+先用 [SSO 调试流程](#debugging-sso-jwt-fields)检查提供商的响应，然后覆盖任何非标准的用户字段并重启代理。
+
+| 环境变量 | 说明 | 默认值 |
+|---------------------|-------------|---------------|
+| `MICROSOFT_USER_EMAIL_ATTRIBUTE` | 用户邮箱的字段名 | `userPrincipalName` |
+| `MICROSOFT_USER_DISPLAY_NAME_ATTRIBUTE` | 显示名的字段名 | `displayName` |
+| `MICROSOFT_USER_ID_ATTRIBUTE` | 用户 ID 的字段名 | `id` |
+| `MICROSOFT_USER_FIRST_NAME_ATTRIBUTE` | 名（first name）的字段名 | `givenName` |
+| `MICROSOFT_USER_LAST_NAME_ATTRIBUTE` | 姓（last name）的字段名 | `surname` |
+
+### 通用提供商选项
+
+自定义从提供商读取的用户属性和协议设置：
+
+```shell
+GENERIC_USER_ID_ATTRIBUTE="sub"
+GENERIC_USER_EMAIL_ATTRIBUTE="email"
+GENERIC_USER_DISPLAY_NAME_ATTRIBUTE="display_name"
+GENERIC_USER_FIRST_NAME_ATTRIBUTE="first_name"
+GENERIC_USER_LAST_NAME_ATTRIBUTE="last_name"
+GENERIC_USER_PROVIDER_ATTRIBUTE="provider"
+GENERIC_USER_EXTRA_ATTRIBUTES="department,employee_id,manager" # comma-separated list of additional fields to extract from SSO response
+GENERIC_INCLUDE_CLIENT_ID="false" # some providers enforce that the client_id is not in the body
+GENERIC_SCOPE="openid profile email" # default scope openid is sometimes not enough to retrieve basic user info like first_name and last_name located in profile scope
 ```
-- 部署 LiteLLM 代理服务器
+
+如果 UserInfo 响应不完整，可以设置 `GENERIC_INCLUDE_TOKEN_CLAIMS="true"`，从 ID 令牌和访问令牌中一并读取用户 claim。UserInfo 中的 claim 优先。
+
+**如何选择 `GENERIC_USER_ID_ATTRIBUTE`**
+
+LiteLLM 会把该属性的值当作用户身份存储，并在之后每次登录时用它来查找用户，所以要把它指向提供商保证唯一、且在账户整个生命周期内不会改变的 claim。`sub` 是 OIDC 标准中承担这个用途的 claim。用户能在个人资料里自行修改的 claim（如 `preferred_username`、`email`、`name`）随时可能变掉，下一次登录就会被当成另一个人，拥有独立的一套密钥、团队和花费。`GENERIC_USER_ID_ATTRIBUTE` 未设置时，LiteLLM 默认读取 `preferred_username`，如果你的提供商允许用户修改该值，请务必显式设置。
+
+角色分配参见[通用 OIDC 角色映射](https://docs.litellm.ai/docs/proxy/access_management/sso_permissions)。
+
+**捕获额外的 SSO 字段**
+
+用 `GENERIC_USER_EXTRA_ATTRIBUTES` 从 SSO 提供商响应中提取标准用户属性（id、email、name 等）之外的字段。当你需要在[自定义 SSO 处理器](./custom_sso.md)中访问组织特有的数据（如部门、员工 ID、用户组）时，这很有用。
+
+```shell
+# Comma-separated list of field names to extract
+GENERIC_USER_EXTRA_ATTRIBUTES="department,employee_id,manager,groups"
+```
+
+在你的[自定义 SSO 回调](./custom_sso.md#read-additional-provider-fields)中通过 `userIDPInfo.extra_fields` 读取这些值。
+
+**嵌套字段路径**：
+
+嵌套字段支持点号表示法：
+
+```shell
+GENERIC_USER_EXTRA_ATTRIBUTES="org_info.department,org_info.cost_center,metadata.employee_type"
+```
 
 ## 故障排查
 
-### 报错："The 'redirect_uri' parameter must be a Login redirect URI in the client app settings"
+### 重定向 URI 错误
 
-在使用 Okta 及其他 SSO 提供商时，如果重定向 URI 配置不正确，经常会遇到这个错误。
+<a id="the-redirect_uri-parameter-must-be-a-login-redirect-uri-in-the-client-app-settings-error"></a>
+<a id="common-configuration-issues"></a>
+<a id="missing-protocol-in-base-url"></a>
+<a id="issue"></a>
+<a id="solution"></a>
 
-#### 问题
+如果提供商报告 `redirect_uri` 不是已注册的登录 URI，请确认以下两项设置一致：
 
-```
-Your request resulted in an error. The 'redirect_uri' parameter must be a Login redirect URI in the client app settings
-```
+- `PROXY_BASE_URL` 包含协议，例如 `https://litellm.yourcompany.com`。
+- 提供商处注册的重定向 URI 与 `<PROXY_BASE_URL>/sso/callback` 完全一致。
 
-#### 解决方案
+### Okta 错误
 
-**1. 确保已在 .env 中设置 PROXY_BASE_URL，且 URL 带协议**
+| 错误 | 原因 | 解决方案 |
+|-------|-------|----------|
+| `redirect_uri` 错误 | 未配置重定向 URI | 在 Okta 的登录重定向 URI 中加入 `<proxy_base_url>/sso/callback` |
+| `access_denied` | 用户未被分配到应用 | 在 Assignments 选项卡中分配该用户 |
+| `no_matching_policy` | 缺少访问策略（仅限自定义授权服务器） | 在授权服务器中创建访问策略（见第 3a 步） |
 
-确保 `PROXY_BASE_URL` 是带协议（`http://` 或 `https://`）的完整 URL：
-
-```bash
-# ✅ Correct - includes https://
-PROXY_BASE_URL=https://litellm.platform.com
-
-# ✅ Correct - includes http://
-PROXY_BASE_URL=http://litellm.platform.com
-
-# ❌ Incorrect - missing protocol
-PROXY_BASE_URL=litellm.platform.com
-```
-
-**2. 针对 Okta，确保已设置 `GENERIC_CLIENT_STATE`，并按需配置 PKCE**
-
-`GENERIC_CLIENT_STATE` 与 PKCE 的配置细节见 [Okta SSO 第 4 步：配置 Okta 安全设置](#第-4-步配置-okta-安全设置)。
-
-### 常见配置问题
-
-#### Base URL 缺少协议
-```bash
-# This will cause redirect_uri errors
-PROXY_BASE_URL=mydomain.com
-
-# Fix: Add the protocol
-PROXY_BASE_URL=https://mydomain.com
-```
 
 ### 回退登录
 
-SSO 开启时如果需要用用户名/密码访问 UI，请访问 `/fallback/login`。通过该路由可以用用户名密码凭证登录。
+<a id="use-username-password-when-sso-is-on"></a>
+
+SSO 开启时，访问 `/fallback/login` 即可用用户名和密码登录。对于数据库中设有密码的用户，即使 `disable_env_credential_login` 已开启，这条路也走得通。参见[为 SSO 故障保留一个应急管理员账号](./ui.md#keep-a-break-glass-admin-account-for-sso-outages)。
 
 <Image img={require('../../img/fallback_login.png')} />
 
-
 ### 调试 SSO JWT 字段
 
-如果你需要查看 LiteLLM 从 SSO 提供商收到的 JWT 字段，请按以下步骤操作。本指南会带你配置一个调试回调，用来查看 SSO 过程中的 JWT 数据。
+1. 设置 `ENABLE_SSO_DEBUG="true"` 并重启代理。未启用时调试路由返回 404。
+2. 在提供商处把 `<PROXY_BASE_URL>/sso/debug/callback` 注册为额外的重定向 URI。
+3. 打开 `<PROXY_BASE_URL>/sso/debug/login` 并完成登录。
+4. 在 **SSO Debug Information** 页面上查看返回的字段，完成后取消设置 `ENABLE_SSO_DEBUG`。
 
+<Image img={require('../../img/debug_sso.png')} style={{ width: '500px', height: 'auto' }} />
 
-<Image img={require('../../img/debug_sso.png')}  style={{ width: '500px', height: 'auto' }} />
-<br />
+## 相关指南
 
-1. 在代理上启用调试路由
+<a id="manage-sso-permissions"></a>
+<a id="custom-branding-admin-ui"></a>
+<a id="set-custom-logo"></a>
+<a id="or-set-your-logo-directly-from-admin-ui"></a>
+<a id="set-custom-color-theme"></a>
 
-  调试路由默认关闭，会返回 404。设置以下环境变量并重启代理（调试完成后记得取消该变量）：
-
-  ```bash showLineNumbers title="环境变量"
-  ENABLE_SSO_DEBUG="true"
-  ```
-
-2. 在 SSO 提供商处把 `/sso/debug/callback` 添加为重定向 URL
-
-  在 SSO 提供商的设置中，把以下 URL 添加为新的重定向（回调）URL：
-
-  ```bash showLineNumbers title="重定向 URL"
-  http://<proxy_base_url>/sso/debug/callback
-  ```
-
-
-3. 在浏览器中打开调试登录页面
-
-    在浏览器中访问以下 URL：
-
-    ```bash showLineNumbers title="要访问的 URL"
-    https://<proxy_base_url>/sso/debug/login
-    ```
-
-    这会发起标准 SSO 流程。你会先被重定向到 SSO 提供商的登录页面，认证成功后再被重定向回 LiteLLM 的调试回调路由。
-
-
-4. 查看 JWT 字段
-
-重定向完成后，你会看到一个名为 "SSO Debug Information" 的页面，其中展示了从 SSO 提供商收到的 JWT 字段（如上图所示）
-
-## 进阶
-
-### 通过 Azure App Roles 管理用户角色
-
-把用户权限定义在 Azure Entra ID 中，实现集中化的角色管理。用户登录时，LiteLLM 会根据你的 Azure 配置自动分配角色，无需在 LiteLLM 里手动管理角色。
-
-#### 第 1 步：在 Azure 应用注册中创建应用角色
-
-1. 在 https://portal.azure.com/ 上打开你的应用注册
-2. 进入 **App roles** > **Create app role**
-3. 使用 [LiteLLM 支持的角色](./access_control.md#全局代理角色)之一来配置应用角色：
-   - **显示名称**：Admin Viewer（或你偏好的显示名）
-   - **值**：`proxy_admin_viewer`（必须与某个 LiteLLM 角色值完全一致）
-4. 点击 **Apply** 保存该角色
-5. 对你要使用的每个 LiteLLM 角色重复以上步骤
-
-
-**支持的 LiteLLM 角色值**（完整角色文档见[这里](./access_control.md#全局代理角色)）：
-- `proxy_admin` - 完整管理员权限
-- `proxy_admin_viewer` - 只读管理员权限
-- `internal_user` - 可创建/查看/删除自己的密钥
-- `internal_user_viewer` - 可查看自己的密钥（只读）
-
-<Image img={require('../../img/app_roles.png')} style={{ width: '900px', height: 'auto' }} />
-
----
-
-#### 第 2 步：为用户分配应用角色
-
-1. 在 https://portal.azure.com/ 上打开 **Enterprise Applications**
-2. 选择你的 LiteLLM 应用
-3. 进入 **Users and groups** > **Add user/group**
-4. 选择用户
-5. 在 **Select a role** 下选择你创建的应用角色（如 `proxy_admin_viewer`）
-6. 点击 **Assign** 保存
-
-<Image img={require('../../img/app_role2.png')} style={{ width: '900px', height: 'auto' }} />
-
----
-
-#### 第 3 步：登录并验证
-
-1. 通过 SSO 登录 LiteLLM UI
-2. LiteLLM 会自动从 JWT 令牌中提取应用角色
-3. 用户会被赋予对应角色（可以在 UI 中点开用户资料下拉菜单验证）
-
-<Image img={require('../../img/app_role3.png')} style={{ width: '900px', height: 'auto' }} />
-
-**注意**：Entra ID 传来的角色会优先于 LiteLLM 数据库中已有的角色。这保证了 SSO 提供商是用户角色的权威来源。
+- [SSO 权限](https://docs.litellm.ai/docs/proxy/access_management/sso_permissions)：登录限制、角色、团队成员身份以及密钥创建。
+- [CLI 登录](./cli_sso.md)：从命令行客户端登录。
+- [自定义 SSO](./custom_sso.md)：自定义登录集成。
+- [自定义 UI 品牌外观](./ui/ui_edit_logo.md)：Logo 与 favicon。

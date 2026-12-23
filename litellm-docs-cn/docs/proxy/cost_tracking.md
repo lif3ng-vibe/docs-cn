@@ -1,12 +1,22 @@
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import Image from '@theme/IdealImage';
+import GitHubSourceCard from '@site/src/components/GitHubSourceCard';
 
 # 花费追踪
+
+从 v1.111 起，客户与终端用户的花费追踪请从[客户管理](./customers.md)入手。其客户用量 API 会汇报组织、团队与成员的合计值。下文中的 `end_user` 字段与 `/customer/*` 示例指的是[旧版追踪](https://docs.litellm.ai/docs/proxy/legacy_end_users)。
 
 追踪 100 多个 LLM 上密钥、用户与团队的花费。
 
 LiteLLM 会自动追踪所有已知模型的花费。参见[模型成本对照表（model cost map）](https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json)
+
+<GitHubSourceCard
+  title="模型定价与上下文窗口对照表"
+  path="model_prices_and_context_window.json"
+  description="查看或以 PR 方式维护各受支持模型的实时 Token 定价、缓存费率与上下文限制。"
+  href="https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json"
+/>
 
 当响应中带有档位元数据时，会自动套用提供商专属的成本追踪（cost tracking）逻辑，例如 [Vertex AI PayGo / 优先级定价](../providers/vertex.md#paygo--优先级成本追踪)、[Bedrock 服务层级](../providers/bedrock.md#用法---服务层级)、[Azure 基础模型映射](./custom_pricing.md#设置-base_model-以追踪成本例如-azure-部署)。
 
@@ -18,7 +28,33 @@ LiteLLM 会自动追踪所有已知模型的花费。参见[模型成本对照�
 按照[排查成本偏差](../troubleshoot/cost_discrepancy)中的分步流程处理：先对齐时间范围，再比较各类 token 数（包括缓存），最后判断差额出在数据采集、计算公式还是模型定价表。
 :::
 
-### 如何用 LiteLLM 追踪花费
+## 追踪公开模型别名
+
+在 `model_list[].model_name` 中设置公开名称，在 `litellm_params.model` 中设置提供商模型。客户端把公开名称（例如 `product-chat`）作为请求的 `model` 发送：
+
+```yaml
+model_list:
+  - model_name: product-chat
+    litellm_params:
+      model: openai/{{openai_small}}
+      api_key: os.environ/OPENAI_API_KEY
+```
+
+| 日志字段 | 用途 |
+| --- | --- |
+| `model_group` | 本次尝试路由到的模型组。按此字段聚合花费，可以报告由哪条已配置的路由承接了调用。 |
+| `model` | 该调用实际解析到的底层模型或部署。用于提供商层面的成本排查。 |
+| metadata 中的 `original_model_group` | 回退发生前的模型组。与路由到的模型组配合使用，可将回退流量归属到其原始路由。 |
+
+回退可能改变 `model_group`，因此只按该字段聚合，会把一份负载拆散到主路由与回退路由上。要做原始路由维度的报告，优先使用 `metadata.original_model_group`，缺失时再回退到 `model_group`。团队范围的部署可能使用内部模型组名，因此合并多份报告前，请先核对内部名称与团队公开名称的映射。在搭建报告之前，先测试一次直连请求和一次强制回退，并检查[回退元数据](./reliability.md#track-fallbacks-in-spend-logs)。
+
+### 在多条路由间共享一个预算
+
+使用同一个虚拟密钥（virtual key），或把多个密钥都分配给同一个团队，并设置该实体的整体 `max_budget` 与 `budget_duration`。例如 `max_budget: 100` 配合 `budget_duration: "30d"`，会把该实体在各模型上的花费合并进一个每 30 天 $100 的预算。参见[密钥预算](https://docs.litellm.ai/docs/proxy/key_budgets)与[团队预算](./team_budgets.md)。
+
+如果需要按模型单独设预算，使用 `model_max_budget`。条目使用公开的模型组名称，并遵循[按模型预算的 schema](https://docs.litellm.ai/docs/proxy/per_model_budgets)。这并不会创建一个覆盖所有回退路由的单一预算：准入检查针对请求的模型，而调用后的记账使用路由到的模型组（团队部署则用其公开名称）。`original_model_group` 是报告用的元数据，不是共享预算键。请阅读[回退预算范围与并发限制](./reliability.md#enforce-budget-on-fallbacks)，并在依赖强制执行之前，在预算临界附近同时测试直连请求与回退请求。
+
+## 如何用 LiteLLM 追踪花费
 
 **第 1 步**
 
@@ -304,7 +340,7 @@ curl -L -X GET 'http://localhost:4000/user/info?user_id=jane_smith' \
 | 调用方角色 | `/spend/keys` | `/spend/users` |
 |-------------|---------------|----------------|
 | `proxy_admin` / `proxy_admin_viewer` | 所有密钥 | 所有用户（或用 `?user_id=` 查单个用户） |
-| `internal_user` / `internal_user_view_only` | `user_id` 与调用方匹配的密钥 | 仅调用方自己的那一行 |
+| `internal_user` / `internal_user_viewer` | `user_id` 与调用方匹配的密钥 | 仅调用方自己的那一行 |
 | 密钥上没有 `user_id` 的非管理员 | 空列表 `[]` | 空列表 `[]` |
 
 内部用户为**其他**用户传入 `?user_id=` 时，会收到 **HTTP 403**（而不是一份被静默过滤的列表）。
@@ -335,7 +371,7 @@ curl -X GET 'http://localhost:4000/spend/keys' \
 
 ```shell title="Daily Spend Breakdown API" showLineNumbers
 curl -L -X GET 'http://localhost:4000/user/daily/activity?start_date=2025-03-20&end_date=2025-03-27' \
--H 'Authorization: Bearer sk-...'
+-H "Authorization: Bearer $LITELLM_MASTER_KEY"
 ```
 
 ```json title="Daily Spend Breakdown API Response" showLineNumbers
@@ -353,30 +389,127 @@ curl -L -X GET 'http://localhost:4000/user/daily/activity?start_date=2025-03-20&
             "breakdown": {
                 "models": {
                     "{{openai_small}}": {
-                        "spend": 1.82e-05,
-                        "prompt_tokens": 37,
-                        "completion_tokens": 9,
-                        "total_tokens": 46,
-                        "api_requests": 1
+                        "metrics": {
+                            "spend": 0.0177072,
+                            "prompt_tokens": 111,
+                            "completion_tokens": 1711,
+                            "total_tokens": 1822,
+                            "api_requests": 11
+                        },
+                        "metadata": {},
+                        "api_key_breakdown": {}
                     }
                 },
-                "providers": { "openai": { ... }, "azure_ai": { ... } },
-                "api_keys": { "3126b6eaf1...": { ... } }
+                "providers": {
+                    "openai": {
+                        "metrics": { "spend": 0.0177072 },
+                        "metadata": {},
+                        "api_key_breakdown": {}
+                    }
+                },
+                "api_keys": {
+                    "3126b6eaf1...": {
+                        "metrics": { "spend": 0.0177072 },
+                        "metadata": { "key_alias": "my-key", "key_exists": true }
+                    }
+                }
             }
         }
     ],
     "metadata": {
-        "total_spend": 0.7274667,
-        "total_prompt_tokens": 280990,
-        "total_completion_tokens": 376674,
-        "total_api_requests": 14
+        "total_spend": 0.0177072,
+        "total_prompt_tokens": 111,
+        "total_completion_tokens": 1711,
+        "total_api_requests": 11
     }
 }
 ```
 
+示例只展示了部分响应字段。每个细分条目把数值嵌套在 `metrics` 下，把描述性字段嵌套在 `metadata` 下。
+
+### 缺失身份与 API 密钥筛选
+
+日报、下钻与导出会把缺失模型或密钥取值的用量放进回退桶中。零花费请求与负向调整仍计入总量。
+
+| 存储值 | 报告身份 |
+| --- | --- |
+| 空模型或 null 模型 | `unknown-model` |
+| 模型组为空或 null，但模型已知 | 模型名 |
+| 模型组与模型都为空或 null | `unknown-model-group` |
+| API 密钥为空或 null | `unattributed` |
+| 字面 API 密钥 `unattributed` | `raw:unattributed` |
+| 以 `raw:` 开头的 API 密钥 | 该密钥再加一层 `raw:` 前缀 |
+| 其他非空取值（包括空白字符） | 保持不变 |
+
+与回退标签同名的字面模型名，会共用这些模型桶。`unattributed` 密钥桶没有可点击的密钥详情。
+
+把报告身份传给 `api_key` 查询参数即可。例如要筛选字面存储密钥 `unattributed`，使用 `raw:unattributed`；字面存储密钥为 `raw:example` 时，使用 `raw:raw:example`。要改选缺失的密钥，则使用 `unattributed`。
+
+```bash title="Filter an escaped API key identity"
+curl --get 'http://localhost:4000/user/daily/activity/aggregated' \
+  -H "Authorization: Bearer $LITELLM_MASTER_KEY" \
+  --data-urlencode 'start_date=2025-03-20' \
+  --data-urlencode 'end_date=2025-03-27' \
+  --data-urlencode 'api_key=raw:unattributed'
+```
+
+:::warning 导出兼容性
+
+每日用量导出（例如 `/user/daily/activity/export?export_type=daily_with_keys&format=json`）会把缺失的模型与密钥取值替换为上述桶标签，并对保留的 API 密钥 ID 做转义。期望拿到 null 值或未转义保留密钥 ID 的消费方需要相应调整。筛选日报时，请原样使用导出中的报告身份。
+
+:::
+
+### 防护栏花费细分
+
+`GET /user/daily/activity/aggregated`、`GET /team/daily/activity/aggregated` 与 `GET /organization/daily/activity/aggregated` 会在 `breakdown.guardrails` 中按防护栏（guardrail）ID 返回每天的花费。该细分遵循响应的日期、实体与 API 密钥筛选条件。
+
+```bash title="Get daily guardrail spend"
+curl --get 'http://localhost:4000/user/daily/activity/aggregated' \
+  -H "Authorization: Bearer $LITELLM_MASTER_KEY" \
+  --data-urlencode 'start_date=2025-03-20' \
+  --data-urlencode 'end_date=2025-03-27'
+```
+
+要查看团队或组织范围，在同一个请求中改用 `/team/daily/activity/aggregated` 或 `/organization/daily/activity/aggregated`。下面的节选展示了一天的防护栏细分。
+
+```json title="Guardrail spend response excerpt"
+{
+  "results": [
+    {
+      "date": "2025-03-27",
+      "metrics": { "spend": 0.05 },
+      "breakdown": {
+        "api_keys": {
+          "3126b6eaf1...": {
+            "metrics": { "spend": 0.05 },
+            "metadata": { "key_alias": "my-key", "key_exists": true }
+          }
+        },
+        "guardrails": {
+          "guardrail-id": {
+            "metrics": { "spend": 0.01, "untracked_units": 2 },
+            "metadata": { "guardrail_name": "content-safety" },
+            "api_key_breakdown": {
+              "3126b6eaf1...": {
+                "metrics": { "spend": 0.01, "untracked_units": 2 },
+                "metadata": { "key_alias": "my-key", "key_exists": true }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
+```
+
+防护栏花费已包含在密钥与模型花费中，不要再叠加到这些总量上。`untracked_units` 统计没有已知单价的防护栏用量，因此该值非零说明报告的花费只是下界，并非完整防护栏成本。
+
+每个防护栏的 `api_key_breakdown` 只包含当天 `breakdown.api_keys` 中出现的密钥。即使按密钥细分的列表被截断，防护栏总量仍覆盖所有匹配的密钥。`model` 筛选非空时 `guardrails` 为空，因为防护栏成本不按模型归属。若防护栏查询因数据库错误失败，日报响应仍会成功返回，只是防护栏细分为空。
+
 ### API 参考
 
-关于 `/user/daily/activity` 端点的更多细节，参见 [Swagger API](https://docs.litellm.ai/api-reference/#/Budget%20%26%20Spend%20Tracking/get_user_daily_activity_user_daily_activity_get)
+关于 `/user/daily/activity` 端点的更多细节，参见 [API 参考](https://docs.litellm.ai/api-reference/#tag/Budget~20~26~20Spend~20Tracking/get_user_daily_activity_user_daily_activity_get)
 
 :::info
 该端点的请求计数派生自花费日志，因此只覆盖已被记录的请求，且每次上游尝试都会单独记一笔。若要统计网关实际应答的请求数（包括在解析出密钥或模型之前就被拒绝的请求），请使用 [`/gateway/daily/activity`](./endpoint_activity.md#gateway-daily-activity)。两者的数值本就不要求一致
@@ -385,7 +518,7 @@ curl -L -X GET 'http://localhost:4000/user/daily/activity?start_date=2025-03-20&
 ## 自定义标签
 
 :::tip[查看请求标签完整文档]
-全部标签选项（包括 `x-litellm-tags` 请求头、请求体 `tags` 字段以及基于配置的标签）的完整文档，见专门的[请求标签](./request_tags.md)页面。
+全部标签选项（包括 `x-litellm-tags` 请求头、请求体 `tags` 字段以及基于配置的标签）的完整文档，见专门的[请求标签](./request_tags.md)页面。要标记来自 W3C `baggage` 请求头的请求（OpenTelemetry 客户端已在发送该请求头），参见[将 Baggage 值映射为标签](./tag_budgets.md#map-baggage-values-to-tags)。
 :::
 
 前提条件：
@@ -523,18 +656,12 @@ curl --location 'http://0.0.0.0:4000/chat/completions' \
 <TabItem value="langchain" label="Langchain">
 
 ```python
-from langchain.chat_models import ChatOpenAI
-from langchain.prompts.chat import (
-    ChatPromptTemplate,
-    HumanMessagePromptTemplate,
-    SystemMessagePromptTemplate,
-)
-from langchain.schema import HumanMessage, SystemMessage
+from langchain_openai import ChatOpenAI
+from langchain_core.messages import HumanMessage, SystemMessage
 
 chat = ChatOpenAI(
     openai_api_base="http://0.0.0.0:4000",
     model = "{{openai_small}}",
-    temperature=0.1,
     extra_body={
         "metadata": {
             "tags": ["model-anthropic-claude-v2.1", "app-ishaan-prod"]
@@ -550,7 +677,7 @@ messages = [
         content="test from litellm. tell me why it's amazing in 1 sentence"
     ),
 ]
-response = chat(messages)
+response = chat.invoke(messages)
 
 print(response)
 ```
@@ -812,7 +939,7 @@ curl -X GET 'http://localhost:4000/global/spend/report?start_date=2024-04-01&end
 
 :::info
 
-内部用户（Internal User，即密钥所有者）：即调用 [`/key/generate`](https://docs.litellm.ai/api-reference/#/key%20management/generate_key_fn_key_generate_post) 时传入的 `user_id` 值
+内部用户（Internal User，即密钥所有者）：即调用 [`/key/generate`](https://docs.litellm.ai/api-reference/#tag/key~20management/generate_key_fn_key_generate_post) 时传入的 `user_id` 值
 
 :::
 
@@ -1183,18 +1310,12 @@ curl --location 'http://0.0.0.0:4000/chat/completions' \
 <TabItem value="langchain" label="Langchain">
 
 ```python
-from langchain.chat_models import ChatOpenAI
-from langchain.prompts.chat import (
-    ChatPromptTemplate,
-    HumanMessagePromptTemplate,
-    SystemMessagePromptTemplate,
-)
-from langchain.schema import HumanMessage, SystemMessage
+from langchain_openai import ChatOpenAI
+from langchain_core.messages import HumanMessage, SystemMessage
 
 chat = ChatOpenAI(
     openai_api_base="http://0.0.0.0:4000",
     model = "{{openai_small}}",
-    temperature=0.1,
     extra_body={
         "metadata": {
             "spend_logs_metadata": {
@@ -1212,7 +1333,7 @@ messages = [
         content="test from litellm. tell me why it's amazing in 1 sentence"
     ),
 ]
-response = chat(messages)
+response = chat.invoke(messages)
 
 print(response)
 ```

@@ -1,71 +1,118 @@
 ---
 title: 数据库容量规划
-description: 如何为 LiteLLM 代理背后的 Postgres 做容量规划，并给出 AWS、Azure 与 GCP 的实例推荐。
+description: 为 LiteLLM 代理选择可支撑 20K RPS 的 Postgres 规格，包含云厂商建议、连接数预算和存储估算。
 ---
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
 
 # 数据库容量规划
 
-本页介绍如何为 LiteLLM 代理背后的 Postgres 实例做容量规划。只要用上虚拟密钥（virtual key）或用量统计（usage tracking），这个数据库就是必需的。网关吞吐、延迟与测试配置见[网关基准测试](../benchmarks.md)；Redis 的容量规划单独见 [Redis 容量规划](./redis_sizing.md)。与本页选型配套的配置项见[生产环境最佳实践](./prod.md)；数据库里实际存了什么，见[数据库中存储的内容](./db_info.md)。
+配置相关见[生产环境最佳实践](./prod.md)，数据库中存了什么见[数据库中存储的内容](./db_info.md)。Redis 容量规划见 [Redis 容量规划](./redis_sizing.md)。代理的吞吐与延迟见[网关基准测试](../benchmarks.md)。
 
-## 代理对数据库的要求
+## 工作负载 {#what-the-proxy-asks-of-the-database}
 
-Postgres 同时处在认证路径和记账路径上，而这两种负载的形态截然不同。认证是每个请求对 `LiteLLM_VerificationToken`、`LiteLLM_UserTable` 和 `LiteLLM_TeamTable` 做少量索引点查，而且有缓存，稳态下几乎不给数据库带来负担。记账才是昂贵的那一半：花费要写回密钥、用户、团队和组织的行，每个请求的日志行还会落入 `LiteLLM_SpendLogs`。决定所需实例规格的是这条写入路径而非读取路径，这也是为什么对数据库容量规划来说，[批量写入花费](./prod.md#批量写入花费数据)与（RPS 大约超过 1000 之后的）[Redis 事务缓冲区](./prod.md#redis-事务缓冲区)，比原始请求量更值得优先关注。
+Postgres 承担两类工作：认证读和计费写。认证通过 `LiteLLM_VerificationToken`、`LiteLLM_UserTable` 和 `LiteLLM_TeamTable` 的索引读完成。缓存可以减少重复读取。
 
-## 按请求速率选型
+计费会更新密钥、用户、团队和组织的花费。每次请求的日志写入 `LiteLLM_SpendLogs`。数据库容量主要取决于这些写入，因此请启用[花费批量写入](./prod.md#batch-spend-writes)，并在约 1K RPS 以上时使用 [Redis 事务缓冲](./prod.md#redis-transaction-buffer)。
 
-下表按上文的写入路径估算。存储主要被 `LiteLLM_SpendLogs` 占用，因此取决于保留策略而非吞吐量：不存提示词时，每条请求日志大约按 1 到 2 KB 预留；开启 `store_prompts_in_spend_logs` 后按其 10 倍估算。
+## 按请求速率选择规格
 
-| 持续 RPS | vCPU | 内存 | 存储 | 所需连接数 |
-|---------------|------|-----|---------|--------------------|
-| 1K 以内 | 4 | 16GB | 200GB SSD，3000+ IOPS | 100 到 200 |
-| 1K 到 5K | 8 | 32GB | 500GB SSD，5000+ IOPS | 200 到 500 |
-| 5K 以上 | 16+ | 64GB | 1TB+ SSD，10000+ IOPS | 500+，另加一个[只读副本](./db_read_replica.md) |
+下述实例规格只是规划估算。10K–20K 这一档是在 5K 基线上的外推，日志、批量写入和查询组合保持不变，请用负载测试验证。这些实例系列从 16 vCPU 直接跳到 32 vCPU，因此 10K–20K 共用一档。
 
-## 连接数先于 CPU 成为瓶颈
+存储容量按保留期估算，连接数按下文的工作线程池预算估算。[只读副本](./db_read_replica.md)可以承接部分受支持的读流量，但无法消除主库上的写入竞争。
 
-你最可能撞上的故障是 `FATAL: sorry, too many clients already`，而不是数据库 CPU 饱和。LiteLLM 的连接池上限按每个 worker 进程计，因此总需求是 `database_connection_pool_limit × workers_per_instance × instances`，其中起决定作用的实例数是自动伸缩器的 `maxReplicas`，而不是当前的副本数。一个 `maxReplicas: 100` 的部署在默认连接池上限 10 之下会申请 1000 个连接，已经超出多数托管 Postgres 实例默认设置能接受的范围。请用配置参考里的[除法公式](./configs.md#配置数据库连接池上限与连接超时)确定连接池大小，并把 `maxReplicas` 压到数据库真正承受得住的数值。
+<span id="cloud-recommendations" />
 
-各云厂商都从实例内存推导默认的 `max_connections`，因此升配或降配时这个上限也会跟着变：
+### AWS RDS for PostgreSQL
 
-| 云厂商 | 默认 `max_connections` | 参考 |
-|-------|---------------------------|-----------|
-| AWS RDS 和 Aurora | `LEAST({DBInstanceClassMemory/9531392}, 5000)`，8GB 内存下约 860，32GB 下约 3600 | [RDS 参数默认值](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Limits.html#RDS_Limits.MaxConnections) |
-| Azure Database for PostgreSQL flexible server | 按产品名称固定：16GB（D4ds_v5）为 1,718，32GB（D8ds_v5）为 3,437，另有 15 个由服务保留 | [Azure 限制](https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/concepts-limits#maximum-connections) |
-| Google Cloud SQL | 由实例内存推导，调整实例规格时自动随之变化，除非固定该 flag | [Cloud SQL 标志](https://cloud.google.com/sql/docs/postgres/flags#postgres-m) |
+| 持续 RPS | 实例类型 | vCPU | RAM |
+| --- | --- | --- | --- |
+| 最多 1K | `db.m7g.xlarge` | 4 | 16 GiB |
+| 1K 到 5K | `db.m7g.2xlarge` | 8 | 32 GiB |
+| 5K 到 10K | `db.m7g.4xlarge` | 16 | 64 GiB |
+| 10K 到 20K | `db.m7g.8xlarge` | 32 | 128 GiB |
 
-当很多 pod 在同一行上排队时，连接同样会被耗尽。每个 pod 都把自己的花费汇总进共享的每日行（`LiteLLM_DailyUserSpend`、`LiteLLM_DailyToolSpend`、`LiteLLM_DailyModelUsage`），而等待另一 pod 正在更新的行的那个 pod，会在这段时间一直占着池化连接。代理用每次汇总事务上的 `lock_timeout`（`SPEND_ROLLUP_LOCK_TIMEOUT_MS`，默认 5000）来限定这段等待：超时的语句在生效前就会被 Postgres 取消，相关行重新排队等下一次刷新，连接则归还连接池。如果怀疑遇到了这种情况，故障期间跑一句 `SELECT query, count(*) FROM pg_stat_activity WHERE wait_event_type = 'Lock' GROUP BY query`，就能看到排队者在等哪条语句。
+参见 [RDS 实例规格](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.DBInstanceClass.Summary.html)。建议使用 [gp3 存储](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Storage.html#gp3-storage)、[Multi-AZ](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html) 和 [Database Insights](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_DatabaseInsights.html)。
 
-如果应用需要的连接数超过实例能提供的上限，就在实例前面加一层连接池（RDS Proxy、Azure flexible server 内置的 PgBouncer，或自建皆可），并设置 [`database_disable_prepared_statements: true`](./configs.md#禁用服务端预编译语句)，让 Prisma 不再在池化会话之间复用服务端预处理语句。
+### Google Cloud SQL for PostgreSQL
 
-## 云厂商推荐配置
+| 持续 RPS | 实例类型（Enterprise Plus） | vCPU | RAM |
+| --- | --- | --- | --- |
+| 最多 1K | `db-perf-optimized-N-4` | 4 | 32 GB |
+| 1K 到 5K | `db-perf-optimized-N-8` | 8 | 64 GB |
+| 5K 到 10K | `db-perf-optimized-N-16` | 16 | 128 GB |
+| 10K 到 20K | `db-perf-optimized-N-32` | 32 | 256 GB |
 
-<Tabs>
-<TabItem value="aws" label="AWS">
+参见 [Cloud SQL 机型规格](https://docs.cloud.google.com/sql/docs/postgres/machine-series-overview#n2-machine-types)。建议启用区域级高可用和存储自动扩容。SSD 吞吐同时受磁盘容量和 vCPU 上限影响。另请查看[存储限制](https://cloud.google.com/sql/docs/postgres/storage-options-overview)。
 
-在 Graviton 通用型实例类上使用 RDS for PostgreSQL：1K RPS 以内用 `db.m7g.large`，1K 到 5K 用 `db.m7g.xlarge`，再往上用 `db.m7g.2xlarge` 或更大规格；完整列表见 [DB 实例类](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.DBInstanceClass.html)。存储选 gp3：任何容量下都有 [3000 IOPS 与 125 MiB/s 的基线](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Storage.html#gp3-storage)，Postgres 卷超过 400 GiB 后会提升到 12,000 IOPS 和 500 MiB/s，所以上表中的 500GB 一档买到的不只是容量，还有吞吐。生产环境请采用 [Multi-AZ](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html)，并打开 [Performance Insights](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PerfInsights.html)，让花费写入的热点以等待事件的形式显形，而不是一堆解释不了的延迟。
+### Azure Database for PostgreSQL
 
-如果你想要 reader endpoint，就改用 Aurora PostgreSQL：它与 LiteLLM 的[只读副本路由](./db_read_replica.md)直接搭配，是突破 5K RPS 一档最干净的办法。Aurora 的 `max_connections` 默认值与 RDS 使用同一套内存公式。
+| 持续 RPS | 实例类型（General Purpose） | vCore | RAM |
+| --- | --- | --- | --- |
+| 最多 1K | `D4ds_v5` | 4 | 16 GiB |
+| 1K 到 5K | `D8ds_v5` | 8 | 32 GiB |
+| 5K 到 10K | `D16ds_v5` | 16 | 64 GiB |
+| 10K 到 20K | `D32ds_v5` | 32 | 128 GiB |
 
-</TabItem>
-<TabItem value="azure" label="Azure">
+参见 [Azure 计算选项](https://learn.microsoft.com/en-us/azure/postgresql/compute-storage/concepts-compute)。建议使用 [Premium SSD v2](https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/concepts-storage) 和[区域冗余高可用](https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-high-availability)。内置的 [PgBouncer](https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-pgbouncer) 在 `6432` 端口提供连接池。
 
-在通用（General Purpose）层使用 Azure Database for PostgreSQL flexible server：1K RPS 以内用 `D4ds_v5`（4 vCore，16GB），1K 到 5K 用 `D8ds_v5`（8 vCore，32GB）；如果工作集开始超出缓存，就升级到内存优化的 `E8ds_v5` 或更大规格，全部产品名称见[计算选项](https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/concepts-compute)。生产环境避开 Burstable（突发）层，因为额度耗尽的实例会让花费写入路径卡住。存储选 [Premium SSD v2](https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/concepts-storage)，让 IOPS 与磁盘容量解耦、独立预配，并开启[区域冗余高可用](https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-high-availability)。面对前文的连接数上限，[内置 PgBouncer](https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-pgbouncer) 是最省事的答案：启用它，把 `DATABASE_URL` 指到 6432 端口，再设置 `database_disable_prepared_statements: true`。
+## 容量规划
 
-</TabItem>
-<TabItem value="gcp" label="GCP">
+### 连接数预算 {#connections-break-before-cpu-does}
 
-在 Enterprise Plus 版本上用 N2 机型运行 Cloud SQL for PostgreSQL：1K RPS 以内用 4 vCPU / 16GB，1K 到 5K 用 8 vCPU / 32GB；[实例设置参考](https://cloud.google.com/sql/docs/postgres/instance-settings)列出了各机器系列，[版本对比](https://cloud.google.com/sql/docs/postgres/editions-intro)说明 Enterprise Plus 额外提供了什么，包括数据缓存和亚秒级计划内故障切换。注意 Cloud SQL 的 SSD IOPS 同时受 vCPU 数和磁盘容量约束（每 GB 30 读 + 30 写 IOPS，受[每 vCPU 上限](https://cloud.google.com/sql/docs/postgres/storage-options-overview)封顶），所以大机型配小磁盘就是一个改 flag 也提不上去的吞吐天花板。请启用区域高可用和存储自动扩容。
+连接池被打满时，CPU 还没到上限就可能先出现 `FATAL: sorry, too many clients already`。对于直连 Postgres 的工作线程，要把自动扩缩容的最大实例数和发布期间额外存活的实例都算进去：
 
-</TabItem>
-</Tabs>
+```text
+direct connections = database_connection_pool_limit × workers_per_instance × (maximum_instances + rollout_overlap)
+```
 
-## 让数据库保持精简
+在池上限为 10、每实例 1 个工作线程、最大 100 个实例、发布期间额外多 25 个实例的情况下，网关最多可打开 1250 个连接。还要为后端服务、迁移和运维操作预留容量。连接池可通过[连接数上限配置](./configs.md#configure-db-pool-limits--connection-timeouts)设置。
 
-写入路径做得越少，选型就越便宜。用 `proxy_batch_write_at: 60` 批量写入花费，把[错误日志挡在数据库之外](./prod.md#不要把错误日志写进数据库)，并设置[花费日志保留期](./spend_logs_deletion.md)，避免 `LiteLLM_SpendLogs` 无限增长；正是这张表，让存储而非 CPU 成为你最常需要先扩容的对象。如果 UI 里根本不需要逐请求的行，`disable_spend_logs: True` 能去掉写入量最大的那类插入，成本数据仍由你的日志集成保留。`store_prompts_in_spend_logs` 只应在深思熟虑后开启，它会同时放大行大小和网关 pod 的内存下限。
+启用 [Helm 中的 `database.connectionPool`](https://docs.litellm.ai/docs/proxy/deploy/helm) 后，同一 pod 内的网关工作线程共享一个 PgBouncer 池。此时网关的 Postgres 连接数预算变为 `maxDbConnections × (maximum_pods + rollout_overlap)`。后端与迁移的连接是直连的，需要单独计算。
+
+| 云平台 | 连接数上限 | 参考 |
+| --- | --- | --- |
+| AWS RDS 和 Aurora | 默认公式为 `LEAST({DBInstanceClassMemory/9531392}, 5000)`。请核对实例实际生效的参数。 | [RDS 参数默认值](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Limits.html#RDS_Limits.MaxConnections) |
+| GCP Cloud SQL | 默认值由实例内存推导而来。除非你自行设置了该 flag，否则调整实例规格后会自动更新。 | [Cloud SQL 标志](https://cloud.google.com/sql/docs/postgres/flags#postgres-m) |
+| Azure 弹性服务器 | `D4ds_v5` 允许 1718 个总连接、1703 个应用连接；`D8ds_v5` 允许 3437 个总连接、3422 个应用连接。 | [Azure 限制](https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/concepts-limits#maximum-connections) |
+
+如果应用侧需求超过了数据库连接预算，请使用 RDS Proxy、Azure 内置的 PgBouncer 或其他连接池工具。使用池化会话时请设置 [`database_disable_prepared_statements: true`](./configs.md#disable-server-side-prepared-statements)。
+
+事务在等待共享的花费行时，连接也会一直被占用。LiteLLM 为花费汇总（rollup）事务设置了 `SPEND_ROLLUP_LOCK_TIMEOUT_MS`，默认 5000 毫秒。超过该等待时间后 Postgres 会取消该语句，LiteLLM 则把这些行重新排队到下一次刷写，并释放连接。要查看锁等待，可运行：
+
+```sql
+SELECT query, count(*)
+FROM pg_stat_activity
+WHERE wait_event_type = 'Lock'
+GROUP BY query
+```
+
+### 存储与写入吞吐
+
+存储容量取决于请求日志量和保留期。先按每条日志请求 1–2 KB（不含提示词）估算，再实测实际的行和索引大小。开启 `store_prompts_in_spend_logs` 可能把这个值放大 10 倍左右。
+
+```text
+log data bytes = logged requests per second × 86400 × retention days × bytes per request
+```
+
+| 持续日志记录 RPS | 每天日志数据量（按每条 1–2 KB 计） |
+| --- | --- |
+| 10K | 0.864–1.728 TB |
+| 15K | 1.296–2.592 TB |
+| 20K | 1.728–3.456 TB |
+
+以上按十进制 TB 估算，未包含索引、WAL 和维护所需空闲空间。请乘以保留天数，并把这些开销加上。
+
+以下数值可作为写入测试的起点，之后再根据保留期扩大存储。由于批量写入会改变写入速率，请在 10K、15K 和 20K 档位实测写入延迟和 IOPS。
+
+| 持续 RPS | SSD 起步容量 | IOPS 起步值 |
+| --- | --- | --- |
+| 最多 1K | 200 GB | 3000 |
+| 1K 到 5K | 500 GB | 5000 |
+| 5K 到 20K | 1 TB | 10000 |
+
+### 让数据库保持精简
+
+用 `proxy_batch_write_at: 60` 批量写入花费数据。把[错误日志排除在数据库之外](./prod.md#keep-error-logs-out-of-the-database)，并设置[花费日志保留期](./spend_logs_deletion.md)。如果不需要在界面中看到每次请求的记录，可以设置 `disable_spend_logs: True`，把成本数据留在你的日志集成里。只有在需要提示词历史时才开启 `store_prompts_in_spend_logs`，因为它还会增加网关内存占用。
 
 ## 需要监控的指标
 
-盯紧连接数与 `max_connections` 的关系，而不只是利用率，因为真正造成硬故障的是这个上限。在 LiteLLM 侧，有用的 Prometheus 指标是：`litellm_in_memory_spend_update_queue_size` 和 `litellm_redis_spend_update_queue_size`，反映排队中而非已写入的花费更新；`litellm_pod_lock_manager_size`，反映当前哪个 pod 持有事务缓冲区的刷新锁。队列深度单调增长，说明数据库已经跟不上写入路径，这就是扩容或打开缓冲区的信号。
+关注连接数与 `max_connections` 的对比、写入延迟、锁等待和存储增长。用 `litellm_in_memory_spend_update_queue_size` 和 `litellm_redis_spend_update_queue_size` 观察排队中的花费更新。用 `litellm_pod_lock_manager_size` 检查事务缓冲刷写锁。

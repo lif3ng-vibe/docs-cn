@@ -26,12 +26,11 @@ OpenAI/Anthropic 的提示缓存（Prompt Caching）见[这里](../completion/pr
 | Qdrant 语义缓存 | `qdrant-semantic` | [语义缓存](./caching_semantic.md) |
 | S3 存储桶 | `s3` | [S3 与 GCS](./caching_object_storage.md) |
 | GCS 存储桶 | `gcs` | [S3 与 GCS](./caching_object_storage.md) |
-| 内存 | `local` | [见下文](#内存缓存与磁盘缓存) |
-| 磁盘 | `disk` | [见下文](#内存缓存与磁盘缓存) |
+| 内存 | `local` | [见下文](#内存缓存) |
 
 只要部署不止一个 worker，Redis 就是合理的默认选择。内存缓存只存在于单个 worker 进程内部，代理（proxy）跑四个 worker 就会有四份互不相通的缓存，命中率大致按 worker 数量等比下降。至于 Redis 还能带来哪些别的好处，参见[哪些场景需要 Redis](./redis_requirements.md)。
 
-精确匹配缓存（exact-match cache，即 `redis`、`s3`、`gcs`、`local`、`disk`）以整个请求的哈希作为键，对话内容稍有不同就算未命中。语义缓存（semantic caching）则会把提示词（prompt）向量化，返回相似度超过阈值的最近匹配项，适合单次提问的场景，用在智能体（agentic）多轮流量上则很容易出错；启用前请先阅读[语义缓存](./caching_semantic.md)。
+精确匹配缓存（exact-match cache，即 `redis`、`s3`、`gcs`、`local`）以整个请求的哈希作为键，对话内容稍有不同就算未命中。语义缓存（semantic caching）则会把提示词（prompt）向量化，返回相似度超过阈值的最近匹配项，适合单次提问的场景，用在智能体（agentic）多轮流量上则很容易出错；启用前请先阅读[语义缓存](./caching_semantic.md)。
 
 ## 快速上手
 
@@ -51,6 +50,9 @@ model_list:
 litellm_settings:
   set_verbose: True
   cache: True # set cache responses to True, litellm defaults to using a redis cache
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
 ```
 
 ### 第 2 步：将 Redis 凭证添加到 .env
@@ -68,10 +70,15 @@ REDIS_PASSWORD = ""   # REDIS_PASSWORD='liteLlmIsAmazing'
 ### 第 3 步：使用配置文件启动代理
 
 ```shell
+$ export OPENAI_API_KEY="sk-..."
+$ export LITELLM_MASTER_KEY="sk-$(openssl rand -hex 32)"
+$ printf 'Local proxy key: %s\n' "$LITELLM_MASTER_KEY"
 $ litellm --config /path/to/config.yaml
 ```
 
 ### 第 4 步：验证效果
+
+在另一个终端里，将 `LITELLM_API_KEY` 设置为上面打印出来的密钥，然后发送下面的请求。
 
 <Tabs>
 <TabItem value="chat_completions" label="/chat/completions">
@@ -81,18 +88,18 @@ $ litellm --config /path/to/config.yaml
 ```shell
 curl http://0.0.0.0:4000/v1/chat/completions \
   -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $LITELLM_API_KEY" \
   -d '{
      "model": "{{openai_small}}",
-     "messages": [{"role": "user", "content": "write a poem about litellm!"}],
-     "temperature": 0.7
+     "messages": [{"role": "user", "content": "write a poem about litellm!"}]
    }'
 
 curl http://0.0.0.0:4000/v1/chat/completions \
   -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $LITELLM_API_KEY" \
   -d '{
      "model": "{{openai_small}}",
-     "messages": [{"role": "user", "content": "write a poem about litellm!"}],
-     "temperature": 0.7
+     "messages": [{"role": "user", "content": "write a poem about litellm!"}]
    }'
 ```
 
@@ -104,6 +111,7 @@ curl http://0.0.0.0:4000/v1/chat/completions \
 ```shell
 curl http://0.0.0.0:4000/v1/responses \
   -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $LITELLM_API_KEY" \
   -d '{
      "model": "{{openai_small}}",
      "input": "write a poem about litellm!"
@@ -111,6 +119,7 @@ curl http://0.0.0.0:4000/v1/responses \
 
 curl http://0.0.0.0:4000/v1/responses \
   -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $LITELLM_API_KEY" \
   -d '{
      "model": "{{openai_small}}",
      "input": "write a poem about litellm!"
@@ -125,6 +134,7 @@ curl http://0.0.0.0:4000/v1/responses \
 ```shell
 curl --location 'http://0.0.0.0:4000/embeddings' \
   --header 'Content-Type: application/json' \
+  --header "Authorization: Bearer $LITELLM_API_KEY" \
   --data ' {
   "model": "text-embedding-ada-002",
   "input": ["write a litellm poem"]
@@ -132,6 +142,7 @@ curl --location 'http://0.0.0.0:4000/embeddings' \
 
 curl --location 'http://0.0.0.0:4000/embeddings' \
   --header 'Content-Type: application/json' \
+  --header "Authorization: Bearer $LITELLM_API_KEY" \
   --data ' {
   "model": "text-embedding-ada-002",
   "input": ["write a litellm poem"]
@@ -145,14 +156,11 @@ curl --location 'http://0.0.0.0:4000/embeddings' \
 
 设置 `cache: True` 且未指定 `supported_call_types` 时，缓存对 `/chat/completions`、`/completions`、`/embeddings`、`/audio/transcriptions`、`/rerank`、`/v1/responses` 和 `/v1/messages` 全部生效。想只对其中部分端点（endpoint）开启，参见[生效的调用类型](./caching_controls.md#控制缓存对哪些调用类型生效chatcompletionembeddings-等)。
 
-在 `/v1/responses` 上，精确匹配缓存以请求体作为键，因此携带 `previous_response_id` 的请求与内联整段对话的请求是两个不同的键，多轮对话的每一轮都是独立的缓存条目。
+在 `/v1/responses` 上，精确匹配缓存以请求体作为键，因此携带 `previous_response_id` 的请求与内联整段对话的请求是两个不同的键，多轮对话的每一轮都是独立的缓存条目。启用[Response ID 安全机制](../response_api.md#response-id-security)（默认开启）后，每次 `POST /v1/responses` 缓存命中都会用新的 nonce 重新加密响应 ID，因此对同一份缓存响应，重复请求会返回不同的 `id` 别名。
 
-## 内存缓存与磁盘缓存
+## 内存缓存
 
-两者都不依赖外部基础设施，也不会在 worker 或副本之间共享，适合本地开发，不适合生产环境。
-
-<Tabs>
-<TabItem value="local" label="内存缓存">
+内存缓存不依赖外部基础设施，也不会在 worker 或副本之间共享，适合本地开发，不适合生产环境。
 
 ```yaml
 litellm_settings:
@@ -160,20 +168,6 @@ litellm_settings:
   cache_params:
     type: local
 ```
-
-</TabItem>
-<TabItem value="disk" label="磁盘缓存">
-
-```yaml
-litellm_settings:
-  cache: True
-  cache_params:
-    type: disk
-    disk_cache_dir: /tmp/litellm-cache # OPTIONAL, default to ./.litellm_cache
-```
-
-</TabItem>
-</Tabs>
 
 ## 缓存调试 - `/cache/ping`
 

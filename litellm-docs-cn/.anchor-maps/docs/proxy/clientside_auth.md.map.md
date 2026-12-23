@@ -7,4 +7,5 @@ Step 2: Send `user_config` as a param to `openai.chat.completions.create` | 步�
 Pass User LLM API Keys / API Base | 传入用户 LLM API 密钥与 API 地址 | 传入用户-llm-api-密钥与-api-地址
 1. Enable configurable clientside auth credentials for a provider | 1. 为提供商启用可配置的客户端侧鉴权凭据 | 1为提供商启用可配置的客户端侧鉴权凭据
 2. Test it! | 2. 测试一下 | 2-测试一下
+Let clients choose a deployment's `model_id` | 让客户端选择部署的 `model_id` | 让客户端选择部署的-model_id
 Pass provider-specific params (e.g. Region, Project ID, etc.) | 传入提供商特有参数（如区域、项目 ID 等） | 传入提供商特有参数如区域项目-id-等

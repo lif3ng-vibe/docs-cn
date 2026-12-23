@@ -1,3 +1,8 @@
+---
+title: "LiteLLM AI 网关上的 HiddenLayer 防护栏"
+sidebar_label: "HiddenLayer 防护栏"
+description: "把 LiteLLM AI 网关上的每个请求与响应发送到 HiddenLayer，在不安全内容触达用户之前拦截或脱敏，支持 SaaS 或自托管凭据。"
+---
 import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -22,7 +27,7 @@ export HIDDENLAYER_CLIENT_SECRET="hl_client_secret"
 
 # 可选覆盖项
 # export HIDDENLAYER_API_BASE="https://api.eu.hiddenlayer.ai"
-# export HL_AUTH_URL="https://auth.hiddenlayer.ai"
+# export HIDDENLAYER_AUTH_URL="https://auth.hiddenlayer.ai"
 ```
 
 **自托管 HiddenLayer**

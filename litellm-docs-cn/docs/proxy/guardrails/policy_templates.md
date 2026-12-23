@@ -1,3 +1,8 @@
+---
+title: "LiteLLM 的防护栏策略模板"
+sidebar_label: "策略模板"
+description: "从 LiteLLM 管理界面（Admin UI）中预配置好的防护栏策略模板起步，一键部署，也可以用 JSON 编写并贡献自己的模板。"
+---
 # 策略模板
 
 策略模板（policy template）提供预先配置好的防护栏（guardrails）策略，可作为组织起步的现成方案。你无需手动创建策略和防护栏，只需选择一个与自身用例匹配的模板，即可一键部署。

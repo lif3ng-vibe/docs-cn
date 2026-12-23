@@ -1,3 +1,9 @@
+---
+title: "LiteLLM AI 网关上的 XecGuard 防护栏"
+sidebar_label: "XecGuard"
+description: "在 LiteLLM AI 网关上用 CyCraft XecGuard 扫描提示注入、有害内容与 PII，并支持 RAG 上下文一致性校验与 fail-open。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

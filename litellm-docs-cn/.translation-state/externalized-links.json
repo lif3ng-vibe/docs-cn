@@ -1,0 +1,422 @@
+[
+ {
+  "file": "docs/proxy/access_groups.md",
+  "original": "./jwt_access_group_rules.md",
+  "external": "https://docs.litellm.ai/docs/proxy/jwt_access_group_rules"
+ },
+ {
+  "file": "docs/proxy/admin_ui_sso.md",
+  "original": "./okta_oin.md",
+  "external": "https://docs.litellm.ai/docs/proxy/okta_oin"
+ },
+ {
+  "file": "docs/proxy/admin_ui_sso.md",
+  "original": "./access_management/sso_permissions.md",
+  "external": "https://docs.litellm.ai/docs/proxy/access_management/sso_permissions"
+ },
+ {
+  "file": "docs/proxy/admin_ui_sso.md",
+  "original": "./access_management/sso_permissions.md#manage-user-roles-via-azure-app-roles",
+  "external": "https://docs.litellm.ai/docs/proxy/access_management/sso_permissions"
+ },
+ {
+  "file": "docs/proxy/admin_ui_sso.md",
+  "original": "./access_management/sso_permissions.md#assign-roles-through-a-generic-oidc-provider",
+  "external": "https://docs.litellm.ai/docs/proxy/access_management/sso_permissions"
+ },
+ {
+  "file": "docs/proxy/alerting.md",
+  "original": "./alerts/model-deprecations.md",
+  "external": "https://docs.litellm.ai/docs/proxy/alerts/model-deprecations"
+ },
+ {
+  "file": "docs/proxy/alerting.md",
+  "original": "./alerts/performance.md",
+  "external": "https://docs.litellm.ai/docs/proxy/alerts/performance"
+ },
+ {
+  "file": "docs/proxy/alerting.md",
+  "original": "./deploy/ha/haproxy.md",
+  "external": "https://docs.litellm.ai/docs/proxy/deploy/ha/haproxy"
+ },
+ {
+  "file": "docs/proxy/billing_metrics.md",
+  "original": "./deploy/helm.md",
+  "external": "https://docs.litellm.ai/docs/proxy/deploy/helm"
+ },
+ {
+  "file": "docs/proxy/budget_fallbacks.md",
+  "original": "./per_model_budgets.md",
+  "external": "https://docs.litellm.ai/docs/proxy/per_model_budgets"
+ },
+ {
+  "file": "docs/proxy/budget_fallbacks.md",
+  "original": "./budget_exceeded_errors.md",
+  "external": "https://docs.litellm.ai/docs/proxy/budget_exceeded_errors"
+ },
+ {
+  "file": "docs/proxy/budget_fallbacks.md",
+  "original": "./per_model_budgets.md#limits",
+  "external": "https://docs.litellm.ai/docs/proxy/per_model_budgets"
+ },
+ {
+  "file": "docs/proxy/budget_reset_and_tz.md",
+  "original": "./budget_rollover.md",
+  "external": "https://docs.litellm.ai/docs/proxy/budget_rollover"
+ },
+ {
+  "file": "docs/proxy/budget_reset_and_tz.md",
+  "original": "./budget_windows.md",
+  "external": "https://docs.litellm.ai/docs/proxy/budget_windows"
+ },
+ {
+  "file": "docs/proxy/budget_reset_and_tz.md",
+  "original": "./budgets.md#choose-a-budget-scope",
+  "external": "https://docs.litellm.ai/docs/proxy/budgets"
+ },
+ {
+  "file": "docs/proxy/budget_reset_and_tz.md",
+  "original": "./default_budgets.md",
+  "external": "https://docs.litellm.ai/docs/proxy/default_budgets"
+ },
+ {
+  "file": "docs/proxy/budget_reset_and_tz.md",
+  "original": "./per_model_budgets.md",
+  "external": "https://docs.litellm.ai/docs/proxy/per_model_budgets"
+ },
+ {
+  "file": "docs/proxy/cli.md",
+  "original": "./database_migrations.md#dry-run-the-migrations-before-the-upgrade",
+  "external": "https://docs.litellm.ai/docs/proxy/database_migrations"
+ },
+ {
+  "file": "docs/proxy/cli_sso.md",
+  "original": "./id_jag/resource_app.md",
+  "external": "https://docs.litellm.ai/docs/proxy/id_jag/resource_app"
+ },
+ {
+  "file": "docs/proxy/client_setup/codex_cli.md",
+  "original": "../../tutorials/openai_codex_byok.md",
+  "external": "https://docs.litellm.ai/docs/tutorials/openai_codex_byok"
+ },
+ {
+  "file": "docs/proxy/client_setup/codex_cli.md",
+  "original": "../../tutorials/openai_codex_byok.md#native-mixed-models",
+  "external": "https://docs.litellm.ai/docs/tutorials/openai_codex_byok"
+ },
+ {
+  "file": "docs/proxy/client_setup/codex_cli.md",
+  "original": "./codex_cli_sso.md",
+  "external": "https://docs.litellm.ai/docs/proxy/client_setup/codex_cli_sso"
+ },
+ {
+  "file": "docs/proxy/client_setup/hermes_sso.md",
+  "original": "./hermes.md",
+  "external": "https://docs.litellm.ai/docs/proxy/client_setup/hermes"
+ },
+ {
+  "file": "docs/proxy/client_setup/overview.md",
+  "original": "./codex_chatgpt_desktop_sso.md",
+  "external": "https://docs.litellm.ai/docs/proxy/client_setup/codex_chatgpt_desktop_sso"
+ },
+ {
+  "file": "docs/proxy/client_setup/overview.md",
+  "original": "./codex_cli_sso.md",
+  "external": "https://docs.litellm.ai/docs/proxy/client_setup/codex_cli_sso"
+ },
+ {
+  "file": "docs/proxy/client_setup/overview.md",
+  "original": "../../integrations/antigravity_subscription.md",
+  "external": "https://docs.litellm.ai/docs/integrations/antigravity_subscription"
+ },
+ {
+  "file": "docs/proxy/client_setup/overview.md",
+  "original": "../../integrations/antigravity_gateway.md",
+  "external": "https://docs.litellm.ai/docs/integrations/antigravity_gateway"
+ },
+ {
+  "file": "docs/proxy/client_setup/overview.md",
+  "original": "../../integrations/antigravity_gateway.md#use-a-virtual-key",
+  "external": "https://docs.litellm.ai/docs/integrations/antigravity_gateway"
+ },
+ {
+  "file": "docs/proxy/client_setup/overview.md",
+  "original": "./hermes.md",
+  "external": "https://docs.litellm.ai/docs/proxy/client_setup/hermes"
+ },
+ {
+  "file": "docs/proxy/client_setup/overview.md",
+  "original": "../../tutorials/claude_code_gateway_reference.md#known-limits",
+  "external": "https://docs.litellm.ai/docs/tutorials/claude_code_gateway_reference"
+ },
+ {
+  "file": "docs/proxy/config_settings.md",
+  "original": "./customer_management/track-customer-spend.md#1-set-up-budget-webhooks",
+  "external": "https://docs.litellm.ai/docs/proxy/customer_management/track-customer-spend"
+ },
+ {
+  "file": "docs/proxy/config_settings.md",
+  "original": "./ldap_sync.md",
+  "external": "https://docs.litellm.ai/docs/proxy/ldap_sync"
+ },
+ {
+  "file": "docs/proxy/config_settings.md",
+  "original": "../mcp_artifacts.md",
+  "external": "https://docs.litellm.ai/docs/mcp_artifacts"
+ },
+ {
+  "file": "docs/proxy/config_settings.md",
+  "original": "../artifacts/setup.md#settings-reference",
+  "external": "https://docs.litellm.ai/docs/artifacts/setup"
+ },
+ {
+  "file": "docs/proxy/config_settings.md",
+  "original": "../artifacts/viewer.md",
+  "external": "https://docs.litellm.ai/docs/artifacts/viewer"
+ },
+ {
+  "file": "docs/proxy/config_settings.md",
+  "original": "./token_redaction_spend_logs.md",
+  "external": "https://docs.litellm.ai/docs/proxy/token_redaction_spend_logs"
+ },
+ {
+  "file": "docs/proxy/config_settings.md",
+  "original": "./jwt_auth_reference.md",
+  "external": "https://docs.litellm.ai/docs/proxy/jwt_auth_reference"
+ },
+ {
+  "file": "docs/proxy/config_settings.md",
+  "original": "./spiffe_auth.md",
+  "external": "https://docs.litellm.ai/docs/proxy/spiffe_auth"
+ },
+ {
+  "file": "docs/proxy/config_settings.md",
+  "original": "../observability/hex.md",
+  "external": "https://docs.litellm.ai/docs/observability/hex"
+ },
+ {
+  "file": "docs/proxy/config_settings.md",
+  "original": "./prefix_block_hashes.md",
+  "external": "https://docs.litellm.ai/docs/proxy/prefix_block_hashes"
+ },
+ {
+  "file": "docs/proxy/configs.md",
+  "original": "./configuration/overview.md",
+  "external": "https://docs.litellm.ai/docs/proxy/configuration/overview"
+ },
+ {
+  "file": "docs/proxy/cost_tracking.md",
+  "original": "./legacy_end_users.md",
+  "external": "https://docs.litellm.ai/docs/proxy/legacy_end_users"
+ },
+ {
+  "file": "docs/proxy/cost_tracking.md",
+  "original": "./keep_prices_up_to_date.md",
+  "external": "https://docs.litellm.ai/docs/proxy/keep_prices_up_to_date"
+ },
+ {
+  "file": "docs/proxy/cost_tracking.md",
+  "original": "./key_budgets.md#add-budgets-to-keys",
+  "external": "https://docs.litellm.ai/docs/proxy/key_budgets"
+ },
+ {
+  "file": "docs/proxy/cost_tracking.md",
+  "original": "./per_model_budgets.md#genericbudgetinfo",
+  "external": "https://docs.litellm.ai/docs/proxy/per_model_budgets"
+ },
+ {
+  "file": "docs/proxy/custom_auth.md",
+  "original": "./access_management/custom_auth_permissions.md",
+  "external": "https://docs.litellm.ai/docs/proxy/access_management/custom_auth_permissions"
+ },
+ {
+  "file": "docs/proxy/custom_auth.md",
+  "original": "./access_management/custom_auth_permissions.md#what-gets-enforced",
+  "external": "https://docs.litellm.ai/docs/proxy/access_management/custom_auth_permissions"
+ },
+ {
+  "file": "docs/proxy/custom_sso.md",
+  "original": "./access_management/sso_permissions.md",
+  "external": "https://docs.litellm.ai/docs/proxy/access_management/sso_permissions"
+ },
+ {
+  "file": "docs/proxy/customers.md",
+  "original": "./customer_management/track-customer-spend.md#free-tier-limits",
+  "external": "https://docs.litellm.ai/docs/proxy/customer_management/track-customer-spend"
+ },
+ {
+  "file": "docs/proxy/customers.md",
+  "original": "./customer_management/track-customer-spend.md#3-send-a-request-for-alice",
+  "external": "https://docs.litellm.ai/docs/proxy/customer_management/track-customer-spend"
+ },
+ {
+  "file": "docs/proxy/customers.md",
+  "original": "./customer_management/track-customer-spend.md#2-import-a-customer",
+  "external": "https://docs.litellm.ai/docs/proxy/customer_management/track-customer-spend"
+ },
+ {
+  "file": "docs/proxy/customers.md",
+  "original": "./customer_management/track-customer-spend.md#5-fetch-usage-for-your-product",
+  "external": "https://docs.litellm.ai/docs/proxy/customer_management/track-customer-spend"
+ },
+ {
+  "file": "docs/proxy/customers.md",
+  "original": "./customer_management/track-customer-spend.md",
+  "external": "https://docs.litellm.ai/docs/proxy/customer_management/track-customer-spend"
+ },
+ {
+  "file": "docs/proxy/customers.md",
+  "original": "./customer_management/track-customer-spend.md#shared-team-budget-or-per-member-allowance",
+  "external": "https://docs.litellm.ai/docs/proxy/customer_management/track-customer-spend"
+ },
+ {
+  "file": "docs/proxy/customers.md",
+  "original": "./customer_management/track-customer-spend.md#6-fetch-budgets-and-caps",
+  "external": "https://docs.litellm.ai/docs/proxy/customer_management/track-customer-spend"
+ },
+ {
+  "file": "docs/proxy/customers.md",
+  "original": "./customer_management/track-customer-spend.md#1-set-up-budget-webhooks",
+  "external": "https://docs.litellm.ai/docs/proxy/customer_management/track-customer-spend"
+ },
+ {
+  "file": "docs/proxy/customers.md",
+  "original": "./customer_management/track-customer-spend.md#7-debug-a-request-in-spend-logs",
+  "external": "https://docs.litellm.ai/docs/proxy/customer_management/track-customer-spend"
+ },
+ {
+  "file": "docs/proxy/customers.md",
+  "original": "./customer_management/api_reference.md",
+  "external": "https://docs.litellm.ai/docs/proxy/customer_management/api_reference"
+ },
+ {
+  "file": "docs/proxy/customers.md",
+  "original": "./legacy_end_users.md",
+  "external": "https://docs.litellm.ai/docs/proxy/legacy_end_users"
+ },
+ {
+  "file": "docs/proxy/db_read_replica.md",
+  "original": "./deploy/helm.md",
+  "external": "https://docs.litellm.ai/docs/proxy/deploy/helm"
+ },
+ {
+  "file": "docs/proxy/db_sizing.md",
+  "original": "./deploy/helm.md#valuesyaml-reference",
+  "external": "https://docs.litellm.ai/docs/proxy/deploy/helm"
+ },
+ {
+  "file": "docs/proxy/deploy.md",
+  "original": "./deploy/helm.md",
+  "external": "https://docs.litellm.ai/docs/proxy/deploy/helm"
+ },
+ {
+  "file": "docs/proxy/deploy.md",
+  "original": "./deploy/terraform.md",
+  "external": "https://docs.litellm.ai/docs/proxy/deploy/terraform"
+ },
+ {
+  "file": "docs/proxy/deploy.md",
+  "original": "./deploy/terraform.md#aws",
+  "external": "https://docs.litellm.ai/docs/proxy/deploy/terraform"
+ },
+ {
+  "file": "docs/proxy/deploy.md",
+  "original": "./deploy/terraform.md#gcp",
+  "external": "https://docs.litellm.ai/docs/proxy/deploy/terraform"
+ },
+ {
+  "file": "docs/proxy/deploy.md",
+  "original": "./deploy/sizing.md",
+  "external": "https://docs.litellm.ai/docs/proxy/deploy/sizing"
+ },
+ {
+  "file": "docs/proxy/deploy.md",
+  "original": "./deploy/autoscaling.md",
+  "external": "https://docs.litellm.ai/docs/proxy/deploy/autoscaling"
+ },
+ {
+  "file": "docs/proxy/deploy.md",
+  "original": "./deploy/architecture.md",
+  "external": "https://docs.litellm.ai/docs/proxy/deploy/architecture"
+ },
+ {
+  "file": "docs/proxy/deploy.md",
+  "original": "./deploy/cloud/overview.md",
+  "external": "https://docs.litellm.ai/docs/proxy/deploy/cloud/overview"
+ },
+ {
+  "file": "docs/proxy/deploy.md",
+  "original": "./deploy/iap/overview.md",
+  "external": "https://docs.litellm.ai/docs/proxy/deploy/iap/overview"
+ },
+ {
+  "file": "docs/proxy/deploy.md",
+  "original": "./deploy/mtls.md",
+  "external": "https://docs.litellm.ai/docs/proxy/deploy/mtls"
+ },
+ {
+  "file": "docs/proxy/deploy.md",
+  "original": "./deploy/ha/overview.md",
+  "external": "https://docs.litellm.ai/docs/proxy/deploy/ha/overview"
+ },
+ {
+  "file": "docs/proxy/deploy.md",
+  "original": "./upgrade_guide.md",
+  "external": "https://docs.litellm.ai/docs/proxy/upgrade_guide"
+ },
+ {
+  "file": "docs/proxy/docker_image_security.md",
+  "original": "./deploy/helm.md",
+  "external": "https://docs.litellm.ai/docs/proxy/deploy/helm"
+ },
+ {
+  "file": "docs/proxy/docker_quick_start.md",
+  "original": "./deploy/helm.md",
+  "external": "https://docs.litellm.ai/docs/proxy/deploy/helm"
+ },
+ {
+  "file": "docs/proxy/email.md",
+  "original": "./budget_alerts.md#settings",
+  "external": "https://docs.litellm.ai/docs/proxy/budget_alerts"
+ },
+ {
+  "file": "docs/proxy/email.md",
+  "original": "./budget_alerts.md#team-soft-budget-alerts",
+  "external": "https://docs.litellm.ai/docs/proxy/budget_alerts"
+ },
+ {
+  "file": "docs/proxy/global_control_plane.md",
+  "original": "./global_control_plane/configuration.md#runtime-configuration",
+  "external": "https://docs.litellm.ai/docs/proxy/global_control_plane/configuration"
+ },
+ {
+  "file": "docs/proxy/global_control_plane.md",
+  "original": "./global_control_plane/api_reference.md#adopted-team-budgets",
+  "external": "https://docs.litellm.ai/docs/proxy/global_control_plane/api_reference"
+ },
+ {
+  "file": "docs/proxy/global_control_plane.md",
+  "original": "./global_control_plane/architecture.md",
+  "external": "https://docs.litellm.ai/docs/proxy/global_control_plane/architecture"
+ },
+ {
+  "file": "docs/proxy/global_control_plane.md",
+  "original": "./global_control_plane/configuration.md",
+  "external": "https://docs.litellm.ai/docs/proxy/global_control_plane/configuration"
+ },
+ {
+  "file": "docs/proxy/global_control_plane.md",
+  "original": "./global_control_plane/api_reference.md",
+  "external": "https://docs.litellm.ai/docs/proxy/global_control_plane/api_reference"
+ },
+ {
+  "file": "docs/proxy/global_control_plane.md",
+  "original": "./global_control_plane/legacy_ui.md",
+  "external": "https://docs.litellm.ai/docs/proxy/global_control_plane/legacy_ui"
+ },
+ {
+  "file": "docs/proxy/guardrails/litellm_content_filter.md",
+  "original": "../deploy/helm.md",
+  "external": "https://docs.litellm.ai/docs/proxy/deploy/helm"
+ }
+]

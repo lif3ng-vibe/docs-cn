@@ -1,3 +1,8 @@
+---
+title: "LiteLLM AI 网关上的 Prisma AIRS 防护栏"
+sidebar_label: "PANW Prisma AIRS"
+description: "在 LiteLLM AI 网关上通过 Palo Alto Networks Prisma AIRS 扫描提示词与响应，支持安全配置文件、内容脱敏与 fail-open。"
+---
 import Image from '@theme/IdealImage';
 
 # PANW Prisma AIRS
@@ -124,6 +129,7 @@ LiteLLM 会将这些细节包装进特定端点的 HTTP 错误信封。还可能
 | `mask_request_content` | 否 | 对提示词中的敏感数据做脱敏而非阻断 | `false` |
 | `mask_response_content` | 否 | 对响应中的敏感数据做脱敏而非阻断 | `false` |
 | `mask_on_block` | 否 | 兼容旧版的开关，同时启用请求与响应脱敏 | `false` |
+| `include_masked_response_on_block` | 否 | 当 `post_call` 扫描阻断响应时，把 AIRS 的 `response_masked_data`（脱敏后的文本与 `pattern_detections`）加入 HTTP 400 错误响应体。仅对本防护栏生效。开启 `mask_response_content` 时无效 | `false` |
 | `experimental_use_latest_role_message_only` | 否 | 仅适用于 Anthropic `/v1/messages`。未设置时，请求侧只扫描最新一条用户消息；设为 `false` 则扫描所有 user/system/developer 消息。非 Anthropic 端点不受影响。 | Unset (true for Anthropic) |
 
 请使用与 Prisma AIRS 部署配置文件所在区域匹配的 `api_base`，以获得更低延迟并满足数据驻留合规要求。
@@ -200,6 +206,47 @@ guardrails:
 - `mask_request_content: true`：对提示词中的敏感数据做脱敏而非阻断
 - `mask_response_content: true`：对响应中的敏感数据做脱敏而非阻断
 - `mask_on_block: true`：兼容旧版的开关，同时启用请求与响应脱敏
+
+### 阻断时的脱敏详情
+
+默认情况下，被阻断的 `post_call` 响应返回 HTTP 400，并携带 AIRS 扫描元数据（`action`、`category`、`response_detected`、扫描与报告 ID），但不包含 `response_masked_data`。在防护栏上设置 `include_masked_response_on_block: true` 即可加入该字段，这样客户端无需看到模型原始输出，就能知道 AIRS 匹配到了哪些模式、出现在哪里。
+
+```yaml
+guardrails:
+  - guardrail_name: "panw-block-details"
+    litellm_params:
+      guardrail: panw_prisma_airs
+      mode: "post_call"
+      api_key: os.environ/PANW_PRISMA_AIRS_API_KEY
+      profile_name: "default"
+      include_masked_response_on_block: true
+```
+
+状态码仍为 400，额外字段出现在 `/v1/chat/completions`、`/v1/responses` 与 `/v1/messages` 的 `error.provider_specific_fields.error` 下：
+
+```json
+{
+  "error": {
+    "code": "400",
+    "provider_specific_fields": {
+      "error": {
+        "code": "panw_prisma_airs_response_blocked",
+        "action": "block",
+        "category": "malicious",
+        "response_detected": {"dlp": true},
+        "response_masked_data": {
+          "data": "Sample values:\n\n- Email ID: `XXXXXXXXXXXXXXXXXXXXX`",
+          "pattern_detections": [
+            {"pattern": "Internet - addr_email", "locations": [[41, 61]]}
+          ]
+        }
+      }
+    }
+  }
+}
+```
+
+只有 AIRS 返回了该字段、且防护栏开启了该开关时才会加入。如果同时开启了 `mask_response_content`，响应会被脱敏并照旧以 HTTP 200 返回，因此不存在可供扩展的阻断响应体。该设置也可以在管理界面（Admin UI）的防护栏表单中配置。
 
 ### Fail-Open（故障放行）配置
 

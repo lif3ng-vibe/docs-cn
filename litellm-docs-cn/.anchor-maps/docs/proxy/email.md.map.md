@@ -6,9 +6,11 @@ Usage | 使用方法 | 使用方法
 3. Configure Budget Alerts (Optional) | 3. 配置预算告警（可选） | 3-配置预算告警可选
 Budget Alert Types | 预算告警类型 | 预算告警类型
 Per-key thresholds and recipients | 按密钥自定义阈值与接收人 | 按密钥自定义阈值与接收人
+Team budget thresholds and recipients | 团队预算阈值与接收人 | 团队预算阈值与接收人
+Legacy fixed-dollar team alerts | 旧版固定美元团队告警 | 旧版固定美元团队告警
 Team member budget thresholds and recipients | 团队成员预算阈值与接收人 | 团队成员预算阈值与接收人
 Default thresholds for every key | 所有密钥的默认阈值 | 所有密钥的默认阈值
-Configuration Options | 配置选项 | 配置选项
+4. Configure Key Expiry Alerts (Optional) | 4. 配置密钥过期告警（可选） | 4-配置密钥过期告警可选
 Email Templates | 邮件模板 | 邮件模板
 1. User added as a user on LiteLLM Proxy | 1. 用户被添加为 LiteLLM Proxy 用户 | 1-用户被添加为-litellm-proxy-用户
 2. Proxy API Key created for user | 2. 为用户创建 Proxy API 密钥 | 2-为用户创建-proxy-api-密钥

@@ -1,3 +1,8 @@
+---
+title: "LiteLLM 上的团队自带防护栏"
+sidebar_label: "团队自带防护栏"
+description: "让开发者在 LiteLLM AI 网关上为自己的团队注册 Generic Guardrail API 防护栏，再在管理界面中批准或拒绝。"
+---
 import Image from '@theme/IdealImage';
 
 # 团队自带防护栏（Team Bring-Your-Own Guardrails）

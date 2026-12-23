@@ -1,6 +1,6 @@
-# CLI 身份验证
+# CLI 登录
 
-使用 litellm CLI 向 LiteLLM 网关（Gateway）完成身份验证。非常适合需要让大量开发者自助获得 LiteLLM 网关访问权限的场景。
+通过 `lite` CLI 登录，获取 LiteLLM 网关（Gateway）的凭据。CLI 会打开浏览器，走一遍网关已配置的登录流程（可以是你的身份提供商，也可以是用户名和密码）。
 
 
 ## 演示
@@ -9,45 +9,26 @@
 
 ## 用法
 
-### 前提条件 - 以 Beta 标志启动 LiteLLM 代理
-
-:::warning[Beta 功能 - 必需]
-
-CLI SSO（单点登录）身份验证目前处于 beta 阶段。你必须**在启动 LiteLLM 代理时**设置这个环境变量：
-
-```bash
-export EXPERIMENTAL_UI_LOGIN="True"
-litellm --config config.yaml
-```
-
-也可以把它加进代理的启动命令：
-
-```bash
-EXPERIMENTAL_UI_LOGIN="True" litellm --config config.yaml
-```
-
-:::
-
 ### 配置
 
 #### JWT 令牌有效期
 
-默认情况下，CLI 身份验证令牌会在 **24 小时**后过期。你可以在启动 LiteLLM 代理时设置 `LITELLM_CLI_JWT_EXPIRATION_HOURS` 环境变量来自定义这个过期时间：
+默认情况下，CLI 认证令牌会在 **24 小时**后过期。你可以在启动 LiteLLM 代理时设置 `LITELLM_CLI_JWT_EXPIRATION_HOURS` 环境变量来自定义这个过期时间：
 
 ```bash
 # Set CLI JWT tokens to expire after 48 hours
 export LITELLM_CLI_JWT_EXPIRATION_HOURS=48
-export EXPERIMENTAL_UI_LOGIN="True"
 litellm --config config.yaml
 ```
 
 或者用一条命令完成：
 
 ```bash
-LITELLM_CLI_JWT_EXPIRATION_HOURS=48 EXPERIMENTAL_UI_LOGIN="True" litellm --config config.yaml
+LITELLM_CLI_JWT_EXPIRATION_HOURS=48 litellm --config config.yaml
 ```
 
 **示例**：
+
 - `LITELLM_CLI_JWT_EXPIRATION_HOURS=12`：令牌在 12 小时后过期
 - `LITELLM_CLI_JWT_EXPIRATION_HOURS=168`：令牌在 7 天（168 小时）后过期
 - `LITELLM_CLI_JWT_EXPIRATION_HOURS=720`：令牌在 30 天（720 小时）后过期
@@ -116,10 +97,10 @@ SSO 完成后的轮询响应示例：
 
 1. **安装 CLI**
 
-   `lite` 客户端是一个装在笔记本电脑上的轻量工具：它指向一个 LiteLLM 代理并通过它运行你的编码 agent，本身不引入任何代理服务器运行时。一行安装命令只依赖 `curl`；缺失 uv 时它会引导安装 [uv](https://github.com/astral-sh/uv)，并由 uv 为你准备一个兼容的 Python：
+   `lite` 客户端是一个装在笔记本电脑上的轻量工具：它指向一个 LiteLLM 代理并通过它运行你的编码 agent，本身不包含任何代理服务器运行时。一行安装命令只依赖 `curl`；缺失 uv 时它会引导安装 [uv](https://github.com/astral-sh/uv)，并由 uv 为你准备一个兼容的 Python。
 
    ```shell
-   curl -fsSL https://raw.githubusercontent.com/BerriAI/litellm/main/scripts/install-cli.sh | sh
+   curl -fsSL https://raw.githubusercontent.com/BerriAI/litellm/main/litellm/scripts/install-cli.sh | sh
    ```
 
    已经有 uv 并且更愿意自己动手？直接安装这个包：
@@ -150,11 +131,11 @@ SSO 完成后的轮询响应示例：
    lite login
    ```
 
-   该命令会打开一个浏览器窗口进行身份验证。如果你已把 LiteLLM 代理连接到 SSO 提供商，就应当能用你的 SSO 凭据登录。登录后，即可用 CLI 向 LiteLLM 网关发起请求。
+   该命令会打开一个浏览器窗口进行身份验证。如果你已把 LiteLLM 代理连接到 SSO 提供商，就应当能用你的 SSO 凭据登录。配置了自定义 UI SSO 处理器的代理会通过该处理器为你登录；两者都没有的代理则在 Admin UI 登录表单上用用户名和密码登录。无论哪种方式，浏览器都会跳回验证码页面 <SinceVersion v="1.114.0" />。之后即可用 CLI 向 LiteLLM 网关发起请求。
 
    浏览器页面会要求输入终端打印的验证码。想跳过手动输入，可以让代理[预填验证码](#预填验证码)，或者在浏览器已保存你的 SSO 会话时改用 [`lite login --pkce`](#使用-pkce-进行浏览器登录)，它完全不需要验证码。
 
-   凭据会存入操作系统钥匙串，`lite login` 会打印它的存放位置。在没有钥匙串的机器上，会退回到仅所有者可读写的 `~/.litellm/token.json`。细节与关闭钥匙串存储的方法参见[`lite login` 凭据](./management_cli.md#lite-login-的凭据)。
+   凭据会存入操作系统钥匙串，`lite login` 会告诉你存放位置。在没有钥匙串的机器上，默认写入仅所有者可读写的 `~/.litellm/token.json`。细节与关闭钥匙串存储的方法参见[`lite login` 凭据](./management_cli.md#the-lite-login-credential)。
 
 4. **发起一次测试请求查看模型**
 
@@ -162,7 +143,7 @@ SSO 完成后的轮询响应示例：
    lite models list
    ```
 
-   这会列出你可用的所有模型。
+   这会列出你有权限使用的所有模型。
 
 ## 使用 PKCE 进行浏览器登录
 
@@ -183,7 +164,7 @@ Credential stored in your OS keychain.
 You can now use the CLI without specifying --api-key
 ```
 
-在浏览器中，如果你没有会话，代理登录页会先打开（代理已连接身份提供商时走 SSO，否则用用户名和密码）。登录后，浏览器会回到一个同意页。该页会显示 CLI 的回环地址（例如 `http://127.0.0.1:57485`）、你当前登录的用户，并让你选择请求归属的团队。属于团队的用户必须选一个，与 `lite login` 的规则相同。点击 Approve 后，浏览器显示 “Signed in to LiteLLM. You can close this window and return to the terminal.”，终端则打印 `Login successful!`。
+在浏览器中，如果你没有会话，会先看到代理登录页（代理已连接身份提供商时走 SSO，否则用用户名和密码）。登录后，浏览器会回到一个同意页。该页会显示 CLI 的回环地址（例如 `http://127.0.0.1:57485`）、你当前登录的身份，并让你选择请求归属的团队。如果你是某个团队的成员，就必须选一个（与 `lite login` 的规则相同）。点击 Approve 后，浏览器显示 “Signed in to LiteLLM. You can close this window and return to the terminal.”，终端则打印 `Login successful!`。
 
 经典的 `lite login` 流程与虚拟 API 密钥照常工作、不受影响。`--pkce` 需要代理提供 `/.well-known/litellm-cli-auth`；在较旧的代理上，该命令会停下来并给出相应提示。
 
@@ -191,22 +172,25 @@ You can now use the CLI without specifying --api-key
 
 密钥与刷新令牌都存入操作系统钥匙串（`lite login` 存密钥的同一位置），其余记录写入 `~/.litellm/token.json`（权限 `0600`）。除了 `lite login` 写入的 `base_url`、`user_id`、`user_role` 字段之外，`--pkce` 记录还包含 `expires_at`、`client_id`、`token_endpoint`、`revocation_endpoint`、`resource` 和 `team_id`，这些字段本身都不能直接换来密钥。在没有可用钥匙串的机器上，密钥与刷新令牌会退回到同一个文件，`lite login` 也会明说；一旦如此，请把 `~/.litellm/token.json` 当作敏感信息对待，因为任何能读到它的人都能用刷新令牌换出一个可用密钥。用较早版本 `lite` 完成的 `--pkce` 登录会把刷新令牌留在文件里，直到下一次 `lite` 命令读取它并移入钥匙串。
 
-密钥会在 `LITELLM_CLI_JWT_EXPIRATION_HOURS` 之后过期（默认 24 小时，见 [JWT 令牌有效期](#jwt-令牌有效期)）。过期后无需重新登录：下一个需要密钥的 `lite` 命令会用刷新令牌续期并保存新的一对。每次续期都会轮换刷新令牌，已用过的刷新令牌会被拒绝。
+密钥会在 `LITELLM_CLI_JWT_EXPIRATION_HOURS` 之后过期（默认 24 小时，见 [JWT 令牌有效期](#jwt-令牌有效期)）。过期后无需重新登录：下一个需要密钥的 `lite` 命令会用刷新令牌续期，并保存新的密钥与刷新令牌对。每次续期都会轮换刷新令牌，已用过的刷新令牌会被拒绝。
 
 ### 从其他工具使用凭据
 
-`lite auth print-token` 把当前密钥打印到 stdout，除此之外什么也不输出（诊断信息走 stderr）。密钥即将过期时它会先续期，因此调用它的工具总能拿到可用的密钥。
+`lite auth print-token` 把当前密钥打印到 stdout（诊断信息走 stderr）。密钥即将过期时它会先续期，因此调用它的工具总能拿到可用的密钥。
 
-Claude Code 可以把它配置为自己的 [`apiKeyHelper`](https://code.claude.com/docs/en/settings)。`lite login --pkce --config-claude` 会把 `~/.claude/settings.json` 中的 `env.ANTHROPIC_BASE_URL` 设为代理地址、`env.ANTHROPIC_AUTH_TOKEN` 设为本次登录的密钥，其余设置保持原样。密钥过期后重新运行该命令即可。若想让 Claude Code 在每次刷新时调用 `lite auth print-token`，请按如下方式手动设置 `apiKeyHelper`：
+Claude Code 可以把它作为自己的 [`apiKeyHelper`](https://code.claude.com/docs/en/settings) 来运行。`lite login --pkce --config-claude` 会在 `~/.claude/settings.json` 中完成配置 <SinceVersion v="1.111.0" />，且不动你的其他设置：它把 `env.ANTHROPIC_BASE_URL` 指向代理，写入一个按绝对路径运行 `lite auth print-token` 的 `apiKeyHelper`，并把 `env.ANTHROPIC_AUTH_TOKEN` 设为空字符串（Claude Code 会将其视为未设置），这样 shell 里导出的令牌就无法顶替 helper：
 
 ```json title="~/.claude/settings.json"
 {
   "env": {
-    "ANTHROPIC_BASE_URL": "https://litellm.example.com"
+    "ANTHROPIC_BASE_URL": "https://litellm.example.com",
+    "ANTHROPIC_AUTH_TOKEN": ""
   },
   "apiKeyHelper": "/absolute/path/to/lite --base-url https://litellm.example.com auth print-token"
 }
 ```
+
+Claude Code 会在启动时运行一次 helper，之后每 5 分钟再运行一次，因此密钥会随登录一起续期；只有当刷新令牌闲置满 14 天后才需要重新认证。每次运行都是一次完整的 `lite` 启动（耗时几秒），会从操作系统钥匙串读取登录信息。所以钥匙串处于锁定状态时 helper 会失败，Claude Code 会持续提示这一点，直到你解锁钥匙串。状态栏无法运行 helper，因此在该模式下它只显示模型，不显示会话费用条。令牌存储一次只保存一份登录，所以如果你对另一个代理执行 `lite login`，helper 会失败，直到你重新执行 `lite --base-url https://litellm.example.com login --pkce`。如果找不到 `lite` 或无法保存登录，该命令会把密钥本身写入 `env.ANTHROPIC_AUTH_TOKEN` 并说明原因，之后等密钥过期你再重跑一次即可。更早的所有 `lite` 版本都是这样直接写入密钥的。
 
 对于 OpenCode 或其他任何 OpenAI 兼容客户端，把客户端指向 `<proxy>/v1`，并通过环境变量传入密钥：
 
@@ -226,15 +210,15 @@ LITELLM_PROXY_KEY=$(lite auth print-token) opencode
         "apiKey": "{env:LITELLM_PROXY_KEY}"
       },
       "models": {
-        "gpt-5.4-mini": { "name": "gpt-5.4-mini" }
+        "{{openai_small}}": { "name": "{{openai_small}}" }
       }
     }
   },
-  "model": "litellm/gpt-5.4-mini"
+  "model": "litellm/{{openai_small}}"
 }
 ```
 
-用该密钥发出的请求会归因到你的用户和你选择的团队，因此会显示在日志页面你的名下，并消耗你的用户与团队预算。
+用该密钥发出的请求会归因到你的用户和你选择的团队，因此会显示在日志中你的名下，并消耗你的用户与团队预算。
 
 ### 登出
 
@@ -281,11 +265,11 @@ curl https://litellm.example.com/.well-known/litellm-cli-auth
 
 `resource` 是代理的 origin。请在 authorize 与 token 请求中把它作为 RFC 8707 的 `resource` 参数发送。正是这个参数表明请求的是代理 API 凭据而非 MCP 会话；缺少它时，同样的 authorize 请求会走 MCP 连接路径，其签出的令牌在 `/v1/*` 上会被拒绝。
 
-这些 URL 由请求的 base URL 构造。如果代理位于负载均衡器或反向代理之后，请在代理上把 `PROXY_BASE_URL` 设为它的公网 origin，让 `issuer`、各端点与 `resource` 指向用户实际访问的地址。`lite login --pkce` 会按 [RFC 8414 第 3.3 节](https://www.rfc-editor.org/rfc/rfc8414#section-3.3)的要求检查这一点：当 `issuer` 与用户输入的 `--base-url` 不一致时，命令会停下来，提示应作为 `--base-url` 传入的 issuer，两者必须一致。
+这些 URL 由请求的 base URL 构造。如果请求经过负载均衡器或反向代理，请在代理上把 `PROXY_BASE_URL` 设为它的公网 origin，让 `issuer`、各端点与 `resource` 指向用户实际访问的地址。`lite login --pkce` 会按 [RFC 8414 第 3.3 节](https://www.rfc-editor.org/rfc/rfc8414#section-3.3)的要求检查这一点：当 `issuer` 与用户输入的 `--base-url` 不一致时，命令会停下来，提示应作为 `--base-url` 传入的 issuer，两者必须一致。
 
 ### 步骤
 
-1. 获取上面的发现文档，检查 `contract_version` 是否为 `1`，以及 `code_challenge_methods_supported` 是否包含 `S256`。在向各端点发送任何请求前，还要检查 `issuer` 是否与你获取文档的地址一致（协议、主机、端口和路径都相同，忽略大小写与末尾斜杠），以及每个端点和 `resource` 是否都在同一 origin 上。请求注册、token 与吊销端点时不要跟随重定向：否则一个 `307` 或 `308` 会把授权码与验证器、或刷新令牌重放到 `Location` 指向的任何地方。
+1. 获取上面的发现文档，检查 `contract_version` 是否为 `1`，以及 `code_challenge_methods_supported` 是否包含 `S256`。在向各端点发送任何请求之前，还要检查 `issuer` 是否与你获取文档的地址一致（协议、主机、端口和路径都相同，忽略大小写与末尾斜杠），以及每个端点和 `resource` 是否都在同一 origin 上。请求注册、token 与吊销端点时不要跟随重定向：否则一个 `307` 或 `308` 会把授权码与验证器、或刷新令牌重放到 `Location` 指向的任何地方。
 
 2. 注册一个公共客户端。在 `127.0.0.1` 上由操作系统分配的端口启动监听，并把该地址注册为重定向 URI。保存返回的 `client_id`；没有密钥。
 
@@ -322,7 +306,7 @@ curl https://litellm.example.com/.well-known/litellm-cli-auth
      &resource=https://litellm.example.com
    ```
 
-   没有代理会话时，浏览器会先被送往登录页，之后再回到这个 URL。已有会话时，同意页会立即渲染。用户选择团队并点击 Approve。
+   没有代理会话时，浏览器会先被送往登录页，之后再回到这个 URL。已有会话时，同意页会立即出现。用户选择团队并点击 Approve。
 
 4. 在回环监听上接收授权码。浏览器会落在 `http://127.0.0.1:53187/callback?code=<code>&state=<state>`。使用授权码之前，先核对 `state` 与你发送的是否一致。如果用户点击了 Deny，回调携带的是 `error` 和 `error_description`，而不是 `code`。
 
@@ -349,15 +333,15 @@ curl https://litellm.example.com/.well-known/litellm-cli-auth
    }
    ```
 
-   授权码单次有效。重复发送会返回 `400` 以及 `{"error": "invalid_grant", "error_description": "the authorization code was already used"}`。
+   授权码单次有效。重复发送会返回 `400` 以及 `{"error": "invalid_grant", "error_description": "the authorization code was already used"}`
 
-6. 把 `access_token` 用作 Bearer 令牌，访问代理的 LLM 路由：`/v1/chat/completions`、`/v1/responses`、`/v1/messages`、`/v1/models` 等。花费会归因到令牌响应中的用户与团队。
+6. 把 `access_token` 用作 Bearer 令牌，访问代理的 LLM 路由（`/v1/chat/completions`、`/v1/responses`、`/v1/messages`、`/v1/models` 等所有路由）。花费会按令牌响应归因到对应的用户与团队。
 
    ```shell
    curl https://litellm.example.com/v1/chat/completions \
      -H "Authorization: Bearer LneZuxEFqvemEwK6lRzgg6BN..." \
      -H 'content-type: application/json' \
-     -d '{"model": "gpt-5.4-mini", "messages": [{"role": "user", "content": "Say hi in three words."}]}'
+     -d '{"model": "{{openai_small}}", "messages": [{"role": "user", "content": "Say hi in three words."}]}'
    ```
 
 7. 在 `expires_in` 耗尽之前续期凭据。响应结构与第 5 步相同，并携带新的刷新令牌。旧刷新令牌若再次使用会被 `400 invalid_grant` 拒绝，因此请先保存新的一对，再使用新的访问令牌。
@@ -378,9 +362,23 @@ curl https://litellm.example.com/.well-known/litellm-cli-auth
      -d client_id=llm_dcrc_lq411b6QkPmfxjW...
    ```
 
+### 兑换身份断言（RFC 7523）
+
+已经从你的 IdP 拿到 ID-JAG（Identity Assertion Authorization Grant，即跨应用访问配置）的 agent，可以不用浏览器，直接以 `jwt-bearer` 授权类型把它 POST 到 `PROXY_BASE_URL/token`，换取同样的代理凭据。IdP 侧配置、LiteLLM 配置、请求与响应以及故障排查都见 [LiteLLM 作为资源应用](https://docs.litellm.ai/docs/proxy/id_jag/resource_app)。下面这些是网关在其之上额外强制执行的规则。
+
+**元数据。**网关自己的文档位于 `PROXY_BASE_URL/.well-known/oauth-authorization-server`（issuer 为裸 origin，token 端点为 `PROXY_BASE_URL/token`）；只有当上一页所述前提条件满足时，它才会在 `grant_types_supported` 中列出该授权类型；聚合文档 `PROXY_BASE_URL/.well-known/oauth-authorization-server/mcp` 也会列出它。如果恰好只配置了一个 OAuth2 MCP 服务器，根文档就是上游的文档，不会列出该授权类型，此时请使用 `/.well-known/oauth-authorization-server/mcp`。
+
+**受众（aud）。**文档记载的 `aud` 是裸 origin `PROXY_BASE_URL`（例如 `https://litellm.example.com`）；网关绝不会从请求的 `Host` 中取值。`https://litellm.example.com/mcp`（MCP 资源标识符）也被接受；由于它命名的是 MCP 资源，其签出的凭据上限仅限 MCP 路由。在该受众下，不带 `scope` 或带 `litellm:mcp` 都会签出仅限 MCP 的凭据，响应中的 `scope` 为 `litellm:mcp`；而该受众下的 `litellm:llm` 会被拒绝，返回 `400 invalid_scope`。访问 LLM 路由时请使用裸 origin 作为受众。
+
+**作用域（scope）。**断言的 `scope` 声明决定凭据的收窄范围，响应中的 `scope` 就是实际强制执行的范围。`litellm:mcp` 只开放 MCP 网关路由（`/mcp` 及其工具与 SSE 路径、`/token`、`/introspect`），其余一律不开放。`litellm:llm` 只开放 LLM API 路由（`/chat/completions`、`/v1/messages`、`/responses`、embeddings、提供商透传路由、`pass_through_endpoints` 下添加的端点以及 `GET /auto_router/session`，但不包括 `GET /v1/mcp/server`），其余一律不开放。两者同时出现则两组都开放。该限制体现为凭据的 `allowed_routes`，代理认证会在每条路由上像校验虚拟密钥那样强制执行它。因此 `litellm:mcp` 凭据访问 `/chat/completions` 会得到 `403`，`litellm:llm` 凭据访问 `/mcp` 会得到 `403`。不带 `scope` 声明的断言会签出完整凭据，与 `lite login` 完全一致。任何其他 scope 取值都会被拒绝，返回 `400 invalid_scope`，并在描述中给出这两个受支持的取值。
+
+**客户端认证。**按照 RFC 6749 第 2.3.1 节的要求，HTTP Basic 凭据会先做表单编码再进行 base64，因此 `client_id` 或密钥中的空格会变成 `+` 或 `%20`。
+
+**拒绝情形。**每份断言只能兑换一次。再次提交同一个 `jti` 会返回 `400 invalid_grant`，描述为 `the assertion has already been redeemed`。`client_id` 未列入白名单或密钥错误会返回 `401 invalid_client`。断言本身有任何问题（签名、`typ`、`iss`、`aud`、`exp`，与提交方应用不匹配的 `client_id` 声明，`cnf` 声明——网关不校验持有证明，或网关不认识的 `sub`）都会返回 `400 invalid_grant`，并带通用描述 `assertion was rejected`；具体原因在代理日志中。没有刷新令牌：凭据过期后，兑换一份新的 ID-JAG 即可。ID-JAG 绝不会被接受为 `/mcp` 上的 Bearer 令牌。
+
 ### 安全规则
 
-原生代理 API 授权的重定向地址限于回环地址（`127.0.0.1`、`::1` 或 `localhost`）。托管 HTTPS 回调需要单独的[托管应用授权](#托管应用登录)，并由运营方精确列入白名单；仅凭客户端注册并不会获得授权。授权码单次有效，并绑定到客户端与 PKCE 验证器。`lite` 从不跟随来自注册、token 或吊销端点的重定向；收到 `3xx` 响应命令即停止，并给出指向地址的提示，因此授权码与验证器、或刷新令牌只会到达发现文档通过核对的那个 origin。同意页以 `Cache-Control: no-store` 与 `Content-Security-Policy: frame-ancestors 'none'` 提供，无法被嵌入其他页面。服务器绝不会替用户选团队：团队来自同意页，每次 token 交换与刷新时都会重新校验成员资格；在用户仍有可选团队时，提交不带团队的授权会被拒绝，返回 `400 invalid_grant`，描述为 `this user belongs to a team; sign in again and pick the team for this credential`。
+原生代理 API 授权的重定向地址限于回环地址（`127.0.0.1`、`::1` 或 `localhost`）。托管 HTTPS 回调需要单独的[托管应用授权](#托管应用登录)，并由运营方精确列入白名单；仅凭客户端注册并不足够。授权码单次有效，并绑定到客户端与 PKCE 验证器。`lite` 从不跟随来自注册、token 或吊销端点的重定向；收到 `3xx` 响应命令即停止，并给出指向地址的提示，因此授权码与验证器、或刷新令牌只会到达发现文档通过核对的那个 origin。同意页以 `Cache-Control: no-store` 与 `Content-Security-Policy: frame-ancestors 'none'` 提供，无法被嵌入其他页面。服务器绝不会替用户选团队：团队来自同意页，每次 token 交换与刷新时都会重新校验成员资格；在用户仍有可选团队时，提交不带团队的授权会被拒绝，返回 `400 invalid_grant`，描述为 `this user belongs to a team; sign in again and pick the team for this credential`。
 
 设备授权流程（device authorization grant）、嵌入式浏览器以及资源所有者密码凭据流程（resource owner password credentials grant）均不受支持。
 
@@ -400,13 +398,13 @@ curl https://litellm.example.com/.well-known/litellm-cli-auth
 export LITELLM_PROXY_API_OAUTH_ADMIN_REDIRECT_URIS=https://admin.example.com/oauth/callback
 ```
 
-两个设置都接受逗号分隔的精确 HTTPS URI。通配符、查询字符串与片段都会被拒绝。管理员回调可以请求任一 scope；报表类回调不能请求管理员权限。省略 `scope` 即请求 `proxy:read`。注册回调绝不会提升用户权限，也不会跳过其同意环节。
+两个设置都接受逗号分隔的精确 HTTPS URI。通配符、查询字符串与片段都会被拒绝。管理员回调可以请求任一 scope；报表类回调不能请求管理员 scope。省略 `scope` 即请求 `proxy:read`。注册回调绝不会提升用户权限，也不会跳过其同意环节。
 
-发现文档保留 `contract_version: 1` 并新增 `hosted_app`。其 `scopes_supported` 列出当前启用的托管 scope，`access_token_ttl` 为 300 秒，`refresh_token_ttl` 为 86400 秒。客户端检查这些能力，针对所配置的网关校验 `issuer` 与 `resource`，并使用发现到的注册、授权、token 与吊销端点。授权时发送 `resource=<gateway origin>` 与所选 `scope`。托管令牌包含 `scope`、`user_id`、`access_token`、`refresh_token`、`expires_in` 和 `refresh_expires_in`。
+发现文档保留 `contract_version: 1` 并新增 `hosted_app`。其 `scopes_supported` 列出当前启用的托管 scope，`access_token_ttl` 为 300 秒，`refresh_token_ttl` 为 86400 秒。客户端检查这些能力，针对所配置的网关校验 `issuer` 与 `resource`，然后使用发现到的注册、授权、token 与吊销端点。授权时发送 `resource=<gateway origin>` 与所选 `scope`。托管令牌包含 `scope`、`user_id`、`access_token`、`refresh_token`、`expires_in` 和 `refresh_expires_in`。
 
 托管授权需要数据库与共享 Redis。网关会在使用时检查当前用户、所选团队、回调可信度，以及适用的模型、预算与速率限制。自定义认证与独占外部认证模式不会签发托管授权。管理员一旦失去 `proxy_admin` 角色，即失去托管管理员访问权。
 
-访问令牌在五分钟内过期。刷新令牌会轮换，且不能把同意期延长到 24 小时之外；复用已用过的刷新令牌会吊销整个授权。一次成功的刷新会为进行中的工作保留尚未过期的访问令牌。在发现到的吊销端点吊销访问令牌或刷新令牌，会让整个授权在所有网关 worker 上失效。
+访问令牌在 5 分钟内过期。刷新令牌会轮换，且不能把同意期延长到 24 小时之外；复用已用过的刷新令牌会吊销整个授权。一次成功的刷新会为进行中的工作保留尚未过期的访问令牌。在发现到的吊销端点吊销访问令牌或刷新令牌，会让整个授权在所有网关 worker 上失效。
 
 客户端应对刷新令牌做静态加密，把它们绑定到网关与用户，对续期做串行化，并在发送前持久化续期尝试。续期结果不确定时，应当要求重新登录，而不是重放刷新令牌或执行管理员操作。断开连接会立即移除本地访问，并在网关暂时不可用时重试网关侧吊销。
 

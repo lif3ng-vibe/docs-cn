@@ -1,36 +1,16 @@
-import { TenancyDiagram } from '@site/src/components/CloudArchitecture';
+---
+keywords: [gateway permissions, gateway rbac]
+---
 
 # 基于角色的访问控制（RBAC）
 
 基于角色的访问控制（RBAC）建立在组织、团队和内部用户角色之上。
 
+角色作用于[身份与租户](./multi_tenant_architecture.md#identities)中介绍的组织、团队、内部用户和密钥，该页也说明了各种场景下应使用哪种密钥。
+
 ### 视频演示
 
 <iframe width="100%" height="415" src="https://www.loom.com/embed/a980e25027ad4ecc9e8db1af2777b2a2" frameBorder="0" allowFullScreen></iframe>
-
-<TenancyDiagram />
-
-
-- `Organizations`（组织）是包含团队（Team）的顶层实体。
-- `Team`（团队）：由多个 `Internal Users` 组成。
-- `Internal Users`（内部用户）：可以创建密钥、发起 LLM API 调用、查看 LiteLLM 用量的用户。一个用户可以加入多个团队。
-- `Virtual Keys`（虚拟密钥）：密钥用于对 LiteLLM API 做身份验证。每个密钥可以选择关联 `user_id`、`team_id`，或两者同时关联：
-  - **仅用户密钥**：有 `user_id` 而无 `team_id`。用量单独追踪，用户被删除时密钥随之删除。
-  - **团队密钥**（服务账号）：有 `team_id` 而无 `user_id`。由团队共用，移除成员后密钥不会被删除。[了解服务账号密钥的更多细节](https://docs.litellm.ai/docs/proxy/virtual_keys#service-account-keys)。
-  - **用户 + 团队密钥**：同时有 `user_id` 和 `team_id`。属于团队上下文中的特定用户。
-
-### 何时使用哪种密钥类型
-
-| 密钥类型 | 适用场景 | 花费追踪 | 生命周期 |
-|----------|----------|----------------|-----------|
-| **仅用户** | 开发者个人的 API 密钥 | 追踪到用户个人 | 用户被删除时随之删除 |
-| **团队**（服务账号） | 生产应用、CI/CD 流水线、共享服务 | 只追踪到团队 | 团队成员离开后依然保留 |
-| **用户 + 团队** | 用户在团队上下文中工作 | 同时追踪到用户和团队 | 用户被删除时随之删除 |
-
-**示例场景**：
-- 本地测试的开发者使用**仅用户密钥**
-- 生产应用使用**团队服务账号密钥**，员工离职也不会导致应用故障
-- 需要在团队预算内做到个人责任可追溯时，使用**用户 + 团队密钥**
 
 ---
 
@@ -220,7 +200,7 @@ curl -X POST 'http://0.0.0.0:4000/team/member_add' \
 
 #### 选择团队管理员可编辑的字段
 
-默认情况下，团队管理员完全不能修改团队设置：团队管理员调用 `/team/update` 会返回 403，并指出需要代理管理员启用哪个设置。代理管理员可以在管理界面的 Settings > UI > “Team admin editable fields”（团队管理员可编辑字段）中勾选字段，也可以通过 API 设置 `team_admin_editable_team_fields`。同一个键也可以写在代理配置 yaml 的 `general_settings` 下；通过 UI 或 API 保存的值优先于 yaml。这份列表对该代理上的每个团队管理员都生效，且只作用于他们所管理的团队，代理管理员和组织管理员不受影响。
+默认情况下，团队管理员完全不能修改团队设置：团队管理员调用 `/team/update` 会返回 403，并指出需要代理管理员启用哪个设置。代理管理员可以在管理界面的 Settings > UI > “Team admin editable fields”（团队管理员可编辑字段）中勾选字段，也可以通过 API 设置 `team_admin_editable_team_fields`。同一个键也可以写在代理 YAML 配置文件的 `general_settings` 下。当配置文件中声明了该键时，以其值为准，决定团队管理员可以编辑什么。`PATCH /update/ui_settings` 成功后仍可能把另一个值存入数据库，但只有在你把该键从配置文件中移除并重新加载配置之后，那个值才会生效。这份列表对该代理上的每个团队管理员都生效，且只作用于他们所管理的团队，代理管理员和组织管理员不受影响。
 
 ```shell
 curl -X PATCH 'http://localhost:4000/update/ui_settings' \
@@ -239,6 +219,12 @@ curl -X PATCH 'http://localhost:4000/update/ui_settings' \
 | `raise_max_budget` | 额外允许上调 `max_budget`。必须与 `max_budget` 搭配使用：单独启用会返回 400；UI 中的复选框位于 Max Budget 下方，未勾选 Max Budget 前保持禁用。移除预算（`max_budget: null`）的权限始终归代理管理员 |
 | `projects` | 为这些团队创建和更新项目（`/project/new`、`/project/update`） |
 | `member_key_budgets` | 更新这些团队其他成员所持密钥上的预算字段（`/key/update`） |
+| `create_member_keys` | 通过 `/key/generate` 为这些团队的其他成员创建密钥。该密钥以其属主身份进行身份验证，因此属主必须具有 `internal_user` 或 `internal_user_viewer` 角色，且该密钥始终是限定在 LLM API 路由内的 `llm_api` 密钥 |
+| `team_member_budget` | 在 `/team/update` 上修改团队面向单个成员的默认 `max_budget` |
+| `team_member_budget_duration` | 在 `/team/update` 上修改团队面向单个成员的默认预算时长 |
+| `team_member_rollover_max_budget` | 在 `/team/update` 上修改或清除团队对每个成员基础预算加结转额度的默认上限。该上限需要设置重置周期，且必须大于成员基础预算 |
+| `team_member_tpm_limit` | 在 `/team/update` 上修改团队面向单个成员的默认 TPM 限制 |
+| `team_member_rpm_limit` | 在 `/team/update` 上修改团队面向单个成员的默认 RPM 限制 |
 
 如果团队挂靠的组织设有 `max_budget`，上调就会以组织的 `max_budget` 为上限：超过上限会返回 400，报错 `Team max_budget (...) exceeds organization's max_budget (...)`。不属于任何组织的团队，或所在组织没有预算的团队，则没有这道上限。无论由谁编辑，挂靠组织的团队都必须保持在组织的预算和 TPM/RPM 限制之内。
 
@@ -391,7 +377,7 @@ curl --location 'http://0.0.0.0:4000/team/update' \
 
 **用法**
 
-[**/organization/new 的 API 参考**](https://docs.litellm.ai/api-reference/#/organization%20management/new_organization_organization_new_post)
+[**/organization/new 的 API 参考**](https://docs.litellm.ai/api-reference/#tag/organization~20management/new_organization_organization_new_post)
 
 ```shell
 curl --location 'http://0.0.0.0:4000/organization/new' \
@@ -425,7 +411,7 @@ curl --location 'http://0.0.0.0:4000/organization/new' \
 
 ### 2. 将 `org_admin` 添加到组织
 
-创建一个用户（ishaan@berri.ai），将其设为 `marketing_department` 组织的 `org_admin`（来自[第 1 步](#1-新建组织)）
+创建一个用户（bob@example.com），将其设为 `marketing_department` 组织的 `org_admin`（来自[第 1 步](#1-新建组织)）
 
 拥有以下角色的用户可以调用 `/organization/member_add`：
 - `proxy_admin`
@@ -435,19 +421,19 @@ curl --location 'http://0.0.0.0:4000/organization/new' \
 curl -X POST 'http://0.0.0.0:4000/organization/member_add' \
     -H "Authorization: Bearer $LITELLM_API_KEY" \
     -H 'Content-Type: application/json' \
-    -d '{"organization_id": "ad15e8ca-12ae-46f4-8659-d02debef1b23", "member": {"role": "org_admin", "user_id": "ishaan@berri.ai"}}'
+    -d '{"organization_id": "ad15e8ca-12ae-46f4-8659-d02debef1b23", "member": {"role": "org_admin", "user_id": "bob@example.com"}}'
 ```
 
-此时，`marketing_department` 组织中已创建了一个 user_id = `ishaan@berri.ai`、role = `org_admin` 的用户。
+此时，`marketing_department` 组织中已创建了一个 user_id = `bob@example.com`、role = `org_admin` 的用户。
 
-为 user_id = `ishaan@berri.ai` 创建一个虚拟密钥。之后该用户就可以用这个虚拟密钥执行组织管理员操作。
+为 user_id = `bob@example.com` 创建一个虚拟密钥。之后该用户就可以用这个虚拟密钥执行组织管理员操作。
 
 ```shell
 curl --location 'http://0.0.0.0:4000/key/generate' \
         --header "Authorization: Bearer $LITELLM_API_KEY" \
         --header 'Content-Type: application/json' \
         --data '{
-            "user_id": "ishaan@berri.ai"
+            "user_id": "bob@example.com"
     }'
 ```
 
@@ -456,8 +442,8 @@ curl --location 'http://0.0.0.0:4000/key/generate' \
 ```json
 {
   "models": [],
-  "user_id": "ishaan@berri.ai",
-  "key": "sk-7shH8TGMAofR4zQpAAo6kQ",
+  "user_id": "bob@example.com",
+  "key": "sk-your-key",
   "key_name": "sk-...o6kQ"
 }
 ```
@@ -468,7 +454,7 @@ curl --location 'http://0.0.0.0:4000/key/generate' \
 
 ```shell
 curl --location 'http://0.0.0.0:4000/team/new' \
-    --header 'Authorization: Bearer sk-7shH8TGMAofR4zQpAAo6kQ' \
+    --header 'Authorization: Bearer sk-your-key' \
     --header 'Content-Type: application/json' \
     --data '{
         "team_alias": "engineering_team",
@@ -500,7 +486,7 @@ curl --location 'http://0.0.0.0:4000/team/new' \
 
 ```shell
 curl -X POST 'http://0.0.0.0:4000/team/member_add' \
-    -H 'Authorization: Bearer sk-7shH8TGMAofR4zQpAAo6kQ' \
+    -H 'Authorization: Bearer sk-your-key' \
     -H 'Content-Type: application/json' \
     -d '{"team_id": "01044ee8-441b-45f4-be7d-c70e002722d8", "member": {"role": "admin", "user_id": "john@company.com"}}'
 ```
@@ -511,7 +497,7 @@ curl -X POST 'http://0.0.0.0:4000/team/member_add' \
 
 ```shell
 curl --location 'http://0.0.0.0:4000/key/generate' \
-    --header 'Authorization: Bearer sk-7shH8TGMAofR4zQpAAo6kQ' \
+    --header 'Authorization: Bearer sk-your-key' \
     --header 'Content-Type: application/json' \
     --data '{"user_id": "john@company.com"}'
 ```
@@ -535,7 +521,7 @@ curl --location 'http://0.0.0.0:4000/key/generate' \
 curl -X POST 'http://0.0.0.0:4000/team/member_add' \
     -H 'Authorization: Bearer sk-TeamAdminKey123' \
     -H 'Content-Type: application/json' \
-    -d '{"team_id": "01044ee8-441b-45f4-be7d-c70e002722d8", "member": {"role": "user", "user_id": "krrish@berri.ai"}}'
+    -d '{"team_id": "01044ee8-441b-45f4-be7d-c70e002722d8", "member": {"role": "user", "user_id": "alice@example.com"}}'
 ```
 
 团队管理员还可以为自己的团队成员创建密钥：
@@ -545,7 +531,7 @@ curl --location 'http://0.0.0.0:4000/key/generate' \
     --header 'Authorization: Bearer sk-TeamAdminKey123' \
     --header 'Content-Type: application/json' \
     --data '{
-        "user_id": "krrish@berri.ai",
+        "user_id": "alice@example.com",
         "team_id": "01044ee8-441b-45f4-be7d-c70e002722d8"
     }'
 ```

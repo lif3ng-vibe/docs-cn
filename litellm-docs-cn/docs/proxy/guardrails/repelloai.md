@@ -1,3 +1,8 @@
+---
+title: "LiteLLM 网关上的 RepelloAI Argus 防护栏"
+sidebar_label: "RepelloAI Argus"
+description: "在 LiteLLM AI 网关上用 RepelloAI Argus 扫描提示词与响应，校验其是否符合你在 Repello 仪表板中为每个资产设置的策略，支持流式。"
+---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

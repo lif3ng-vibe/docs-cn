@@ -1,4 +1,5 @@
 Lakera AI | Lakera AI | lakera-ai
+Endpoint coverage | 端点覆盖范围 | 端点覆盖范围
 Quick Start | 快速上手 | 快速上手
 1. Define Guardrails on your LiteLLM config.yaml | 1. 在 LiteLLM config.yaml 中定义防护栏 | 1-在-litellm-configyaml-中定义防护栏
 Supported values for `mode` | `mode` 的可取值 | mode-的可取值

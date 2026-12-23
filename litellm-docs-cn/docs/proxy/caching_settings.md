@@ -53,10 +53,15 @@ cache_params:
     ["acompletion", "atext_completion", "aembedding", "atranscription", "aresponses"]
     # /chat/completions, /completions, /embeddings, /audio/transcriptions, /v1/responses
 
+  # Call types to remove from supported_call_types, or from the defaults when it is not set
+  # Unreleased, on main since PR #52902
+  excluded_call_types: ["embedding", "aembedding"]
+
   # Redis cache parameters
   host: localhost # Redis server hostname or IP address
   port: "6379" # Redis server port (as a string)
   password: secret_password # Redis server password
+  password_refresh: Optional[bool] # re-read an os.environ/ password for every new connection (see caching_redis#rotate-the-redis-password-without-a-restart)
   namespace: Optional[str] = None,
 
   # GCP IAM Authentication for Redis
@@ -92,3 +97,5 @@ cache_params:
   similarity_threshold: 0.8 # Minimum cosine similarity for a cached response to be served
   semantic_cache_embedding_timeout: 5.0 # Seconds the prompt embedding may take before the lookup gives up
 ```
+
+`excluded_call_types` 已通过 [PR #52902](https://github.com/BerriAI/litellm/pull/52902) 合入 LiteLLM `main` 分支，尚未包含在任何正式发布版本中。它如何与 `supported_call_types` 组合，参见[把调用类型排除在缓存之外](./caching_controls.md#exclude-call-types-from-caching)。

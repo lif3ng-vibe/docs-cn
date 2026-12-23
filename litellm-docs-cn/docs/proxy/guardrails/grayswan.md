@@ -1,3 +1,8 @@
+---
+title: "LiteLLM AI 网关上的 Gray Swan Cygnal 防护栏"
+sidebar_label: "Gray Swan Cygnal 防护栏"
+description: "在 LiteLLM AI 网关上用 Gray Swan Cygnal 监控或拦截策略违规、越狱与间接提示注入，包括 Claude Code 流量。"
+---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -99,6 +104,12 @@ Gray Swan 可以在 `pre_call`、`during_call` 和 `post_call` 阶段运行。�
 [跳过标志](./quick_start#在防护栏评估中跳过-system-消息)可以限制发送的内容。`skip_system_message_in_guardrail` 和 `skip_tool_message_in_guardrail` 会把这些消息从对话中剔除；`scan_only_tool_results` 只保留工具结果，并省去请求的 `tools`。模型的回答始终会发送。如果 LiteLLM 无法读取某个端点的对话，Cygnal 只会收到回答本身。
 
 流式场景下若未设置 `streaming_end_of_stream_only`，每次抽样 chunk 检查都会携带同一份对话，因此请设置 `streaming_end_of_stream_only: true`，让每个响应只发送一次。
+
+### Cygnal 未返回可用分数时
+
+只有当 Cygnal 的回复是一个 JSON 对象，且 `error` 未设置或为 false、并带有 `0` 到 `1` 之间的 `violation` 数值时，LiteLLM 才会对它采取行动。其余任何回复都计为一次检查失败，与超时或来自 Cygnal 的 HTTP 错误同等对待。这包括带 `error: true` 的回复（即使它同时携带了分数）、缺失或为 `null` 的 `violation`、字符串或布尔类型的分数、低于 `0` 或高于 `1` 的分数，以及 `NaN` 或无穷大的值
+
+检查失败遵循 `fail_open`。默认的 `fail_open: true` 下请求继续处理，LiteLLM 把防护栏状态记录为 `guardrail_failed_to_respond`。`fail_open: false` 时请求以 500 失败；若流式 `post_call` 响应已经开始，则以一个错误事件结束
 
 ---
 
@@ -217,6 +228,6 @@ resp = client.messages.create(
 | `optional_params.categories`          | object          | 自定义类别名称到描述的映射。 |
 | `optional_params.policy_id`           | string          | Gray Swan 策略标识符。 |
 | `guardrail_timeout`                   | number          | Cygnal 请求的超时时间（秒）。默认为 30。 |
-| `fail_open`                           | boolean         | 为 true 时，联系 Cygnal 出错只记录日志并继续处理请求；为 false 时，错误向外抛出。默认为 true。 |
+| `fail_open`                           | boolean         | 为 true 时，当 Cygnal 出错、超时或返回没有可用分数的回复，请求会继续处理并记录该失败；为 false 时，请求失败。默认为 true。参见 [Cygnal 未返回可用分数时](#cygnal-未返回可用分数时)。 |
 | `streaming_end_of_stream_only`        | boolean         | 流式 `post_call` 时，只把最终拼装完成的响应发送给 Cygnal。默认为 false。 |
 | `default_on`                          | boolean         | 默认对每个请求都运行该防护栏。 |

@@ -175,6 +175,7 @@ model_list:
 
 - api_base（支持正则表达式）
 - base_url
+- model_id，参见[让客户端选择部署的 `model_id`](#让客户端选择部署的-model_id)
 
 若不做上述声明，也没有在代理全局开启 `general_settings.allow_client_side_credentials: true`，请求体中设置了 `api_base` 或 `base_url` 的请求会被拒绝，并返回 `Rejected Request: api_base is not allowed in request body`。
 
@@ -260,24 +261,65 @@ main();
 </TabItem>
 </Tabs>
 
+### 让客户端选择部署的 `model_id`
+
+<SinceVersion v="1.109.0" />
+
+如果某个部署设置了 `model_id`（例如 SageMaker 推理组件、Bedrock 模型 ID 或 ARN），LiteLLM 会使用该部署上的值，并忽略请求体中的任何 `model_id`，除非该部署按下文说明做了声明。通过在 `extra_headers` 中设置 `X-Amzn-SageMaker-Inference-Component` 请求头的 SageMaker 部署也以同样方式固定。该规则同时适用于代理请求和 SDK 的 `Router` 调用。
+
+要让客户端自行选择某个部署上的值，在该部署的 `configurable_clientside_auth_params` 中列出 `model_id`：
+
+```yaml
+model_list:
+  - model_name: my-sagemaker
+    litellm_params:
+      model: sagemaker_chat/<your-endpoint-name>
+      model_id: <default-inference-component>
+      configurable_clientside_auth_params: ["model_id"]
+```
+
+向 `my-sagemaker` 发送请求时，如果请求体里带有 `"model_id": "<other-inference-component>"`，就会被路由到该组件；不带 `model_id` 的请求则路由到 `<default-inference-component>`。`general_settings.allow_client_side_credentials: true` 并不构成声明，因此已固定的 `model_id` 依然保持不变。既未设置 `model_id` 也未设置 SageMaker 请求头的部署，仍会使用请求中的 `model_id`。在 1.109.0 之前，请求体中的 `model_id` 会优先于部署上的值。SageMaker 示例参见[在部署上固定推理组件](../providers/aws_sagemaker.md#pin-the-inference-component-on-a-deployment)。
+
 ### 传入提供商特有参数（如区域、项目 ID 等）
 
 在客户端一侧指定请求 Vertex AI 时使用的区域、项目 ID 等参数。
+
+`vertex_location`、`vertex_project`、`vertex_ai_location` 和 `vertex_ai_project` 会覆盖部署上设置的区域和项目，因此默认情况下，代理会拒绝请求体中的这些参数，并返回 `Rejected Request: vertex_location is not allowed in request body`。要让用户自行指定，可以在部署的 `configurable_clientside_auth_params` 中列出它们，或者在代理全局开启 `general_settings.allow_client_side_credentials: true`。
+
+```yaml
+model_list:
+  - model_name: gemini-2.5-flash
+    litellm_params:
+      model: vertex_ai/gemini-2.5-flash
+      vertex_project: my-project
+      vertex_location: europe-west4
+      configurable_clientside_auth_params: ["vertex_location"] # 👈 lets the request pick the region
+```
+
+当多个部署共用一个模型名时，每一个部署都必须列出该参数，因为决定由哪个部署来服务请求的是路由器，而不是请求本身。`model_group_alias` 把该名称路由到的模型组，以及请求或路由器的 `fallbacks` 可能把它切换到的每一个回退目标，也同样如此，因为它们服务的都是同一个请求。只有 Vertex AI、Gemini 和 GDC 部署会读取这四个参数，所以部署全部使用其他提供商的模型组无需为它们做声明。
+
+这条逐部署规则覆盖 `configurable_clientside_auth_params` 的每一项，包括 `api_base`，因此只有部分部署列出 `api_base` 的模型组现在会拒绝它。对于在 URL 中点名模型的路径，例如 `/v1beta/models/<model>:generateContent` 和 Azure 的 `/openai/deployments/<model>/chat/completions`，代理会检查该模型的各个部署。点名超过 100 个回退模型的请求会被拒绝。
+
+:::info
+
+自 <SinceVersion v="1.111.0" /> 起，代理会在没有声明时拒绝这些参数，并为每一项声明检查每个部署。更早的版本会接受任何请求体中的 Vertex 参数，并且整个模型组只读取某一个部署的声明，因此如果你的用户会发送这些参数，请在升级前把声明加到每个部署上。
+
+:::
 
 凡是在代理请求体中传入的值，LiteLLM 都会对照已映射的 openai / litellm 鉴权参数进行检查。
 
 未被映射的参数将被视为提供商特有参数，并原样透传给提供商，进入 LLM API 的请求体。
 
-```bash
+```python
 import openai
 client = openai.OpenAI(
-    api_key="anything",
+    api_key="sk-<your-litellm-api-key>",
     base_url="http://0.0.0.0:4000"
 )
 
 # request sent to model set on litellm proxy, `litellm --model`
 response = client.chat.completions.create(
-    model="{{openai_small}}",
+    model="gemini-2.5-flash",
     messages = [
         {
             "role": "user",
@@ -285,7 +327,7 @@ response = client.chat.completions.create(
         }
     ],
     extra_body={ # pass any additional litellm_params here
-        vertex_ai_location: "us-east1" 
+        "vertex_location": "us-central1"
     }
 )
 

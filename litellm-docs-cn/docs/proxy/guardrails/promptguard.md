@@ -1,3 +1,8 @@
+---
+title: "LiteLLM AI 网关上的 PromptGuard 防护栏"
+sidebar_label: "PromptGuard"
+description: "在 LiteLLM AI 网关上通过 PromptGuard 检测提示注入、脱敏 PII 并过滤主题，支持 fail-open 模式与常开防护。"
+---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

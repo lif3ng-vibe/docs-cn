@@ -116,6 +116,12 @@ $ litellm
 
 此时代理的所有日志都会以 JSON 格式输出。
 
+每行日志都有一个顶层 `severity` 字段，取值与 `level` 相同。Cloud Run 所使用的 Google Cloud Logging 会把 `severity` 读取为该条目的严重级别，因此按严重级别过滤与基于日志的告警都能与日志级别对齐。
+
+```json showLineNumbers
+{"message": "...", "level": "ERROR", "severity": "ERROR", "timestamp": "...", "component": "LiteLLM Proxy", "logger": "..."}
+```
+
 ## 请求关联 ID
 
 设置 `request_correlation_in_logs: true` 后，每条日志都会打上该请求的 `trace_id` 与 `session_id` 标记。这样，你就能在日志聚合系统中筛出与单个请求相关的每一行日志，或单个终端用户会话内所有请求的日志，而无需在每个调用点额外添加日志代码。纯文本日志与 JSON 日志均支持。
@@ -132,7 +138,7 @@ litellm_settings:
 开启 `json_logs: true` 时的日志行示例：
 
 ```json showLineNumbers
-{"message": "...", "level": "INFO", "timestamp": "...", "trace_id": "2a5cbcfa-ccdf-493c-858b-eb8e9b07f32c", "session_id": "user-123-session-1"}
+{"message": "...", "level": "INFO", "severity": "INFO", "timestamp": "...", "trace_id": "2a5cbcfa-ccdf-493c-858b-eb8e9b07f32c", "session_id": "user-123-session-1"}
 ```
 
 未开启 `json_logs`（纯文本）时的日志行示例：
@@ -178,8 +184,30 @@ $ litellm
 预期输出：
 
 ```bash showLineNumbers
-# no info statements
+# no info log lines
 ```
+
+启动消息仍会打印，因为 `LITELLM_LOG` 不会过滤它们。参见[抑制启动输出](#抑制启动输出)。
+
+## 抑制启动输出
+
+代理在启动时会打印一些不走日志器的消息，例如横幅、反馈提示框、模型列表、`Setting Cache on Proxy` 以及 Search Tools 列表。`LITELLM_LOG` 不会过滤它们。要关闭它们，在环境变量中设置 `LITELLM_SUPPRESS_STARTUP_OUTPUT`：
+
+```bash showLineNumbers
+export LITELLM_SUPPRESS_STARTUP_OUTPUT="true"
+```
+**或者**
+
+在 yaml 中设置 `suppress_startup_output: true`：
+
+```yaml showLineNumbers
+litellm_settings:
+    suppress_startup_output: true
+```
+
+只有 `true` 会开启该功能。当代理从 S3 或 GCS 存储桶加载配置时，请使用环境变量，因为 CLI 在读取 yaml 之前就会打印自己的启动信息。该设置覆盖不到 Prisma 在每个 worker 中打印一次的纯文本 `query-engine` 行，即使开启了 JSON 日志也是如此。日志行仍按 `LITELLM_LOG` 设定的级别显示，纯文本或 JSON 均可。少数需要处理的启动告警（例如被忽略或已废弃的 CLI 参数）无论 `LITELLM_LOG` 设为什么都会打印，其余告警则遵循 `LITELLM_LOG`。开启 JSON 日志时，这些启动告警是 stdout 上的 `WARNING` 记录，与本设置是否开启无关。<SinceVersion v="1.109.0" />
+
+当 stdout 不是终端（例如容器启动时未分配 TTY），或 `NO_COLOR` 被设为任意非空值时，纯文本日志行不携带 ANSI 颜色码，日志管道存储的就是纯文本。启动消息以及日志消息内的颜色码同样是纯文本。<SinceVersion v="1.109.0" />
 
 ## 常见错误
 

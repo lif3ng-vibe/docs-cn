@@ -34,3 +34,7 @@ Usage - /chat/completions requests with special spend logs metadata | 用法：/
 Viewing Spend w/ custom metadata | 查看带自定义元数据的花费记录 | 查看带自定义元数据的花费记录
 `/spend/logs` Request Format | `/spend/logs` 请求格式 | spendlogs-请求格式
 `/spend/logs` Response Format | `/spend/logs` 响应格式 | spendlogs-响应格式
+Track a public model alias | 追踪公开模型别名 | 追踪公开模型别名
+Share one budget across routes | 在多条路由间共享一个预算 | 在多条路由间共享一个预算
+Missing identities and API key filters | 缺失身份与 API 密钥筛选 | 缺失身份与-api-密钥筛选
+Guardrail spend breakdown | 防护栏花费细分 | 防护栏花费细分

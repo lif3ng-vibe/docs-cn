@@ -1,3 +1,8 @@
+---
+title: "LiteLLM AI 网关上的 Amazon Bedrock 防护栏"
+sidebar_label: "Bedrock 防护栏"
+description: "在 LiteLLM AI 网关上通过 ApplyGuardrail API 应用 Amazon Bedrock 防护栏，支持 PII 掩码、上下文接地与流式检查。"
+---
 import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -54,16 +59,16 @@ litellm --config config.yaml --detailed_debug
 <Tabs>
 <TabItem label="调用失败" value = "not-allowed">
 
-预期该请求会失败，因为请求中的 `ishaan@berri.ai` 属于 PII（个人身份信息）
+预期该请求会失败，因为请求中的 `bob@example.com` 属于 PII（个人身份信息）
 
 ```shell
 curl -i http://localhost:4000/v1/chat/completions \
   -H "Content-Type: application/json" \
-  -H "Authorization: Bearer sk-npnwjPQciVRok5yNZgKmFQ" \
+  -H "Authorization: Bearer sk-your-key" \
   -d '{
     "model": "{{openai_small}}",
     "messages": [
-      {"role": "user", "content": "hi my email is ishaan@berri.ai"}
+      {"role": "user", "content": "hi my email is bob@example.com"}
     ],
     "guardrails": ["bedrock-pre-guard"]
   }'
@@ -127,7 +132,7 @@ curl -i http://localhost:4000/v1/chat/completions \
 ```shell
 curl -i http://localhost:4000/v1/chat/completions \
   -H "Content-Type: application/json" \
-  -H "Authorization: Bearer sk-npnwjPQciVRok5yNZgKmFQ" \
+  -H "Authorization: Bearer sk-your-key" \
   -d '{
     "model": "{{openai_small}}",
     "messages": [
@@ -167,10 +172,13 @@ guardrails:
 | `streaming_buffer_until_moderated` | `true` | 在流结束的审核通过前暂扣所有流式分块，确保被标记的分块不会在拦截前到达客户端 |
 | `streaming_end_of_stream_only` | `false` | 不逐个采样分块扫描，而是对拼装完成的响应只做一次扫描 |
 | `streaming_sampling_rate` | `5` | 不缓冲且未开启仅在流结束时扫描时，每 N 个分块对累计文本扫描一次。必须至少为 1 |
+| `streaming_scan_in_background` | `false` | 不缓冲且未开启仅在流结束时扫描时，让每次采样扫描在流持续传输的同时进行，而不是暂停流 |
 
 仅设置 `streaming_buffer_until_moderated: false` 时，防护栏会在流式传输过程中每 `streaming_sampling_rate` 个分块扫描一次累计响应。每次采样扫描都是一次独立的 ApplyGuardrail 调用，覆盖到目前为止的全部文本，因此会增加流中延迟，并反复产生 Bedrock 文本单元计费。除非确实需要流中拦截，否则请搭配 `streaming_end_of_stream_only: true` 使用。
 
-这些设置同时适用于 `/v1/chat/completions` 与原生 `/v1/messages` 流。
+要在不暂停流的前提下保留流中拦截，可加上 `streaming_scan_in_background: true`。此时每次采样扫描都会在分块继续传输的同时运行，一次只跑一个扫描。发现违规会在下一个分块之前以拦截消息终止流，因此扫描运行期间已经流出的文本，客户端早已收到。流的结尾（`finish_reason` 或 `message_delta`）会等待最后一次扫描，所以在最后一个分块之后才发现的违规，仍会以拦截消息终止流，替代正常的结束标志。
+
+这些设置适用于 `/v1/chat/completions`、原生 `/v1/messages` 流，以及 Bedrock 的 `/bedrock/model/<model>/converse-stream` 透传；在透传场景中，流中拦截会以一个 AWS `validationException` 事件结束流，AWS SDK 会携带防护栏的拦截消息抛出该事件。
 
 ## 上下文接地（Contextual Grounding）
 
@@ -299,6 +307,64 @@ My email is [EMAIL] and my phone number is [PHONE_NUMBER]
 
 这样既能保护敏感信息，又能让模型理解请求的上下文。
 
+## 仅扫描会话中的新增输入文本
+
+在仅做拦截的 Bedrock 防护栏上设置 `only_scan_new_messages: true`，可以避免重复扫描未变化的对话历史。该设置默认为 `false`，只作用于请求文本。如果策略需要把新文本与更早的对话上下文放在一起评估，请使用完整输入扫描。每个防护栏只能在 `only_scan_new_messages` 与 `experimental_use_latest_role_message_only` 之间启用一个。
+
+为每个会话分配一个唯一的会话 ID，并在每一轮请求中带上同一个 `x-litellm-session-id` 请求头。首个请求会把所有选中的待扫描文本都发给 Bedrock；扫描通过后，LiteLLM 会以防护栏名称和会话 ID 为键，为每段文本存储一个 SHA-256 哈希。之后的轮次里，只有新增或被编辑过的文本会发给 Bedrock；如果每段文本都命中缓存中的哈希，LiteLLM 就会跳过 Bedrock 文本扫描。模型仍然会收到完整的对话历史。
+
+举例来说，第一轮包含一个系统提示词和一个用户问题，Bedrock 会两者都扫描。下一轮重复这些文本，并新增一条助手回复和一个追问，Bedrock 就只扫描回复和追问。
+
+```yaml title="config.yaml"
+guardrails:
+  - guardrail_name: bedrock-input
+    litellm_params:
+      guardrail: bedrock
+      mode: pre_call
+      guardrailIdentifier: os.environ/BEDROCK_GUARDRAIL_ID
+      guardrailVersion: "DRAFT"
+      aws_region_name: os.environ/AWS_REGION
+      only_scan_new_messages: true
+      default_on: true
+
+general_settings:
+  coordination_redis:
+    host: os.environ/VALKEY_HOST
+    port: 6379
+```
+
+可选的 `coordination_redis` 配置块让每个 LiteLLM worker 或副本指向同一个 Valkey 或 Redis 实例。没有共享缓存时，各 worker 只会把扫描历史保存在内存里。认证与 TLS 配置参见 [Redis 与 Valkey 缓存](../caching_redis.md)。
+
+缓存写入默认使用 24 小时的 TTL，可通过 `GUARDRAIL_SCANNED_MESSAGES_CACHE_TTL_SECONDS` 修改。如果请求没有会话 ID，或 LiteLLM 没有该会话的缓存扫描历史，Bedrock 会扫描全部选中的文本。掩码配置会走常规扫描路径，以便 LiteLLM 应用脱敏结果。
+
+## 把工具调用和工具描述作为文本扫描
+
+<SinceVersion v="1.112.0" />
+
+Bedrock ApplyGuardrail API 没有针对工具调用或工具定义的内容类型，因此 Bedrock 防护栏默认只检查消息文本和工具结果。两个可选开启的设置会把其余内容以文本形式发给 Bedrock。两者默认关闭，适用于 `/v1/chat/completions`、`/v1/messages` 和 `/v1/responses`。
+
+```yaml title="config.yaml"
+guardrails:
+  - guardrail_name: bedrock-tool-text
+    litellm_params:
+      guardrail: bedrock
+      mode: [pre_call, post_call]
+      guardrailIdentifier: os.environ/BEDROCK_GUARDRAIL_ID
+      guardrailVersion: "DRAFT"
+      aws_region_name: os.environ/AWS_REGION
+      scan_tool_calls_as_text: true          # tool-call names and arguments
+      scan_tool_descriptions_as_text: true   # tool descriptions in the request
+      default_on: true
+```
+
+`scan_tool_calls_as_text: true` 会扫描每个工具调用的名称和参数。请求历史中的工具调用在 `pre_call` 模式下作为输入扫描，模型生成的工具调用在 `post_call` 模式下作为输出扫描，流式与非流式响应均适用。LiteLLM 会先解码 JSON 参数再扫描，因此转义字符无法把文本藏过策略。嵌套过深而无法扫描的参数会以 400 拦截。带工具调用的请求或响应会额外产生一次 ApplyGuardrail 调用。
+
+`scan_tool_descriptions_as_text: true` 会在 `pre_call` 模式下把请求中每个工具的 `description` 作为输入扫描，并连同其参数在任意深度上的描述一起扫描，从而捕获埋在工具定义里的提示注入。每个至少带一条描述的工具会产生一次 ApplyGuardrail 调用。
+
+Bedrock 拦截文本时，两种扫描都会让请求或响应失败，报错与其他 Bedrock 拦截相同。差别出现在策略选择掩码而非拦截时：工具调用扫描会按同样的错误拦截被策略掩码的工具调用，并且从不改写参数，因为改写可能让参数变成无效 JSON；工具描述扫描则会把每条描述替换为 Bedrock 返回的掩码文本，模型看到的就是掩码后的描述。
+
+如果某个 Bedrock 防护栏在设置上述任一选项的同时，还设置了 `mode: during_call` 或 `experimental_use_latest_role_message_only: true`，LiteLLM 会拒绝加载它，因为这些路径不会运行这两项扫描。
+
 ## 实验性功能：仅发送最新用户消息
 
 通过 Bedrock 防护栏串联长对话时，可以在防护栏的 `litellm_params` 中设置 `experimental_use_latest_role_message_only: true`，选择启用一种更轻量的实验性行为。开启后，LiteLLM 只把最近一条 `user` 消息（调用后检查时则是助手输出）发送给 Bedrock，从而：
@@ -360,7 +426,7 @@ guardrails:
 ```shell
 curl -i http://localhost:4000/v1/chat/completions \
   -H "Content-Type: application/json" \
-  -H "Authorization: Bearer sk-npnwjPQciVRok5yNZgKmFQ" \
+  -H "Authorization: Bearer sk-your-key" \
   -d '{
     "model": "{{openai_small}}",
     "messages": [
@@ -398,7 +464,7 @@ curl -i http://localhost:4000/v1/chat/completions \
 ```shell
 curl -i http://localhost:4000/v1/chat/completions \
   -H "Content-Type: application/json" \
-  -H "Authorization: Bearer sk-npnwjPQciVRok5yNZgKmFQ" \
+  -H "Authorization: Bearer sk-your-key" \
   -d '{
     "model": "{{openai_small}}",
     "messages": [

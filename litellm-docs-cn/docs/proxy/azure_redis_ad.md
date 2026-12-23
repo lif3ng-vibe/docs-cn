@@ -61,6 +61,10 @@ Azure Redis 实例在 `AUTH` 阶段通常要求以身份的对象（principal）
 
 如果 `azure_client_id`、`azure_tenant_id`、`azure_client_secret` 三项都已设置（写在 `cache_params` 里，或通过标准的 `AZURE_CLIENT_ID`、`AZURE_TENANT_ID`、`AZURE_CLIENT_SECRET` 环境变量），LiteLLM 会以该服务主体身份认证。如果只设置了 `azure_client_id`，则以该用户分配的托管标识认证。否则回退到 `DefaultAzureCredential`，它涵盖系统分配的托管标识、Azure CLI 以及其他标准 azure-identity 机制。
 
+<SinceVersion v="1.112.7" />
+
+在启用 Workload Identity 的 AKS 上，把客户端 ID 设为 `azure_client_id` 或 `AZURE_CLIENT_ID`，承载共享虚拟密钥缓存及其跨 Pod 失效通知的 Rust Redis 存储就会像 Python 客户端那样，用 Pod 投影的服务账号令牌向 Entra 兑换该客户端 ID。这要求 Pod 内具备 `AZURE_AUTHORITY_HOST`、`AZURE_TENANT_ID` 与 `AZURE_FEDERATED_TOKEN_FILE`（由 AKS Workload Identity webhook 注入），并且在该身份上为 Pod 的服务账号配置联合凭据（federated credential）。当 `IDENTITY_ENDPOINT` 或 `MSI_ENDPOINT` 有值，或这三个变量缺失其一，Rust 存储会改为向托管标识端点请求。
+
 ## 配置项
 
 | 配置项 | 是否必填 | 说明 |

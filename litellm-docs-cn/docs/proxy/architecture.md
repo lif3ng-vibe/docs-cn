@@ -34,7 +34,7 @@ import { RequestFlowDiagram, RouterFlowDiagram, ImageFlowDiagram } from '@site/s
         - 虚拟密钥速率限制
         - 用户速率限制
         - 团队限额
-    - `_ProxyDBLogger` 会在 LiteLLM 数据库中更新花费与用量数据。[每次请求在数据库中记录了哪些内容，见这里](https://github.com/BerriAI/litellm/blob/main/schema.prisma)
+    - `_ProxyDBLogger` 会在 LiteLLM 数据库中更新花费与用量数据。[每次请求在数据库中记录了哪些内容，见这里](https://github.com/BerriAI/litellm/blob/main/litellm/proxy-extras/litellm_proxy_extras/schema.prisma)
 
 ## 路由器：回退与重试
 

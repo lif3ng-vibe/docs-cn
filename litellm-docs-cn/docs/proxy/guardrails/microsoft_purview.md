@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 Microsoft Purview DLP 防护栏"
+sidebar_label: "Microsoft Purview 防护栏"
+description: "通过 Microsoft Graph processContent API 在 LiteLLM AI 网关上强制执行 Microsoft Purview 的 DLP 策略，包含 Entra 应用设置与用户 ID。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

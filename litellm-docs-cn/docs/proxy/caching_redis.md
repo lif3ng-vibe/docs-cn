@@ -236,6 +236,32 @@ litellm_settings:
     # default_in_redis_ttl: Optional[float], default is None. time in seconds.
 ```
 
+## 防止嵌入把速率限制与花费数据挤出缓存
+
+响应缓存按输入条目存储嵌入（embedding），因此一次包含 N 个输入的批量 `/embeddings` 请求会写入 N 个键，每个键都存着一整个向量。对互不相同的文本跑批处理几乎不会命中缓存，却能把 Redis 填满。一旦 Redis 达到 `maxmemory`，`volatile-lru` 策略就会淘汰任何带 TTL 的键，包括共享同一实例的速率限制计数器、花费与预算状态，以及认证缓存条目。把 `ttl` 调短并不能避免这一点，因为一批互不相同的嵌入会在键过期之前就把内存填满。
+
+要让嵌入停止缓存而其他调用类型照常缓存，按[把调用类型排除在缓存之外](./caching_controls.md#exclude-call-types-from-caching)所述设置 `excluded_call_types`。`excluded_call_types` 已通过 [PR #52902](https://github.com/BerriAI/litellm/pull/52902) 合入 LiteLLM `main` 分支，尚未包含在任何正式发布版本中。在更早的版本上，请在 `supported_call_types` 中列出你希望缓存的每一种调用类型，并把 `embedding` 和 `aembedding` 排除在外。
+
+要继续缓存嵌入，就给响应缓存单独一台 Redis 实例。同一实例上换一个 `namespace` 或数据库编号并不能隔离内存，因为 `maxmemory` 与淘汰机制作用于整个实例。把存放速率限制、花费追踪和 pod 锁的 `general_settings.coordination_redis`，以及 `router_settings` 中的 router Redis，指向与 `cache_params` 不同的另一台实例：
+
+```yaml
+litellm_settings:
+  cache: true
+  cache_params:
+    type: redis
+    host: cache-redis
+    port: 6379
+
+general_settings:
+  coordination_redis:
+    host: coordination-redis
+    port: 6379
+
+router_settings:
+  redis_host: coordination-redis
+  redis_port: 6379
+```
+
 ## SSL
 
 只需在 .env 中设置 `REDIS_SSL="True"`，LiteLLM 就会自动读取。
@@ -255,6 +281,59 @@ REDIS_URL="rediss://.."
 ## IAM 认证
 
 两家主要的托管 Redis 服务都支持用短期签名令牌（而非密码）认证代理，这样配置文件和密钥存储里就完全不需要存放 Redis 密码。ElastiCache 和 Valkey 请参见 [AWS ElastiCache IAM 认证](./elasticache_iam.md)，Memorystore 请参见 [GCP Memorystore IAM 认证](./gcp_memorystore_iam.md)。
+
+## 无需重启即可轮换 Redis 密码
+
+默认情况下，代理只在启动时读取一次 Redis 密码。如果密码存放在密钥管理器（secret manager）中并按计划轮换，那么轮换之后每条新建的 Redis 连接仍会发送旧密码，并以 `WRONGPASS` 失败，直到代理重启为止。已经建立的连接不受影响，因此故障只会在连接池新建连接时开始出现。
+
+设置 `password_refresh: true`，代理就会在新建 Redis 连接时按 `os.environ/` 引用中的名称重新读取密码。
+
+```yaml
+litellm_settings:
+  cache: true
+  cache_params:
+    type: redis
+    host: os.environ/REDIS_HOST
+    port: os.environ/REDIS_PORT
+    password: os.environ/REDIS_PASSWORD
+    password_refresh: true
+
+general_settings:
+  key_management_system: aws_secret_manager
+```
+
+刷新读取的是已配置的密钥管理器，所以要设置 `key_management_system`。不设置时，密码来自进程环境变量，而它在代理运行期间不会变化。这一点在 ECS 和 Kubernetes 上尤其重要：以环境变量形式注入的密钥会一直保持任务或 Pod 启动时的值。
+
+密码必须是 `os.environ/` 引用，或者干脆不写、让 `REDIS_PASSWORD` 生效。直接写在配置文件里的密码无法再次读取，因此保持不变，代理会记录一条警告。当刷新找不到可读的密钥管理器、只能重读自身环境时，代理同样会记录警告。
+
+当 Redis `url` 中带有密码时，无论是否开启刷新，代理都会用 url 内的用户名和密码登录，`password` 或 `username` 设置改变不了这一点。开启刷新后，代理会重新读取 url 并从中取密码。url 请写成 `os.environ/` 引用，或者不写、让 `REDIS_URL` 生效。带 `rediss://` url 且未设 `ssl: true` 的 Redis Cluster 是例外，见下文列表。
+
+读到的密码会在 30 秒内复用，因此一波新建连接只会触发一次密钥管理器调用。除 redis-py 之外，代理还运行一个原生 Redis 客户端，它按时间窗口而非按连接读取密码。每个代理进程每个窗口大约会产生一次密钥管理器读取，即使没有新连接建立也是如此。窗口时长可以通过 `REDIS_PASSWORD_REFRESH_SECONDS` 环境变量调整，该变量可设在进程环境中，也可设在配置文件的 `environment_variables` 块里，取值范围为 0 到 86400 秒。设为 0 时，每条新连接都会读取密钥，原生客户端则每秒读取一次。
+
+轮换请按这个顺序进行。先让 Redis 在旧密码之外同时接受新密码，再把新密码写进密钥，等窗口期过后再从 Redis 移除旧密码。代理发什么完全取决于密钥里存了什么，因此如果密钥里写的是 Redis 尚不接受的密码，新连接就会失败。在 ElastiCache 上，要先等 `ROTATE` 步骤完成再更新密钥，并在超过一个窗口之后执行 `SET`。
+
+刷新会绕过密钥管理器客户端自身的缓存，因此 Google Secret Manager、HashiCorp Vault 和 CyberArk 客户端返回的是当前值，而不是缓存数小时的副本。
+
+如果读取失败，或密钥管理器中该名称没有值，代理会继续使用上一次读到的密码，并在窗口期过后重试。断供期间只记录一条警告，其中会提到密钥名称但绝不包含密码；在读取恢复之前，重试过程中密钥管理器客户端自身的报错会被隐藏。读取过慢时，新连接最多等一秒，然后先用上一次读到的密码继续，让读取在后台完成。
+
+如果代理启动时指定名称的密钥还没有值，新 Redis 连接会以认证错误失败，直到该密钥有了值。这种情况下，代理不会在没有密码时尝试连接。
+
+原生 Redis 客户端由定时器驱动、按窗口读取密钥，即使代理空闲也在读，因此按默认 30 秒计算，每个代理进程每天大约会有 2,880 次读取。
+
+更早的 LiteLLM 版本不认识 `password_refresh` 设置，带着它 Redis 客户端会拒绝启动。回滚前请先从配置中移除该项；或者改用 `REDIS_PASSWORD_REFRESH` 环境变量开启刷新，旧版本会忽略这个变量。
+
+同样的设置也适用于 `general_settings.coordination_redis`；在 `router_settings` 中则以 `cache_kwargs: {password_refresh: true}` 的形式配合以 `os.environ/` 引用给出的 `redis_password` 使用。要让代理构建的每一个 Redis 客户端都开启刷新——包括没有 `cache_params`、只依赖 `REDIS_HOST`、`REDIS_PORT` 和 `REDIS_PASSWORD` 的配置——请设置环境变量 `REDIS_PASSWORD_REFRESH=true`。代理只从进程环境或配置文件的 `environment_variables` 块读取这个开关，不会从密钥管理器读取。
+
+以下几种情况不会被刷新：
+
+- 直接写在配置文件里、密码内嵌其中的 Redis `url`。它保持不变，代理会记录一条警告。
+- `rediss://` `url` 中带密码且未设 `ssl: true` 的 Redis Cluster（`startup_nodes`）。代理的集群客户端中只有一个会读取该 url，其余客户端若使用它就会在无 TLS 的情况下发送密码，因此该集群的任何密码都不会被重新读取，代理会记录一条警告。要在 TLS 之上重新读取，请不写 url，改在 `password` 设置中以 `os.environ/` 引用给出密码，并设置 `ssl: true`。
+- `redis-semantic` 缓存。在其上设置 `password_refresh` 时，代理会记录一条警告。
+- 已经使用 IAM 认证的客户端，它为每条连接签署新令牌。
+- Sentinel 监控器自身的密码 `sentinel_password`。它只读取一次，若在其旁边开启了刷新，代理会记录一条警告。
+- 由 `LITELLM_RUST_FIRST` 开启的 Rust 网关的 Redis 客户端。它们在启动时读取一次密码，刷新开启时网关会记录一条警告。
+
+前文提到的 IAM 认证完全不需要存放密码，在 Redis 集群支持的前提下仍是推荐的配置方式。
 
 ## Redis max_connections
 
@@ -285,6 +364,8 @@ router_settings:
 ```
 
 如果响应缓存已禁用且没有 `coordination_redis` 块，协调客户端将完全依据 `REDIS_*` 环境变量构建，此时应通过 `REDIS_MAX_CONNECTIONS` 设置其连接池大小。
+
+Bedrock 防护栏（guardrails）也会使用协调缓存来[在多个 worker 之间记住已扫描过的请求文本](./guardrails/bedrock.md#only-scan-new-input-text-in-a-session)。
 
 ## Redis socket_timeout
 

@@ -1,3 +1,8 @@
+---
+title: "LiteLLM AI 网关上的 Conduct 防护栏"
+sidebar_label: "Conduct 防护栏"
+description: "从 LiteLLM AI 网关把每条提示词发送到你的 Conduct 工作区：阻断与待审批裁定会拦截请求，警告裁定则放行。"
+---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
