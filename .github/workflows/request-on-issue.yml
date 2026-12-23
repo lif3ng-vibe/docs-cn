@@ -158,6 +158,8 @@ jobs:
           echo "DEPLOY_MODE=$DEPLOY_MODE" >> "$GITHUB_ENV"
           echo "BRANCH=request/issue-$ISSUE_NUMBER" >> "$GITHUB_ENV"
           echo "DOCS_RUN=true" >> "$GITHUB_ENV"
+          # 回帖审计基准（issue #28）：本 run 发出的评论 = created_at >= 此刻（留 1 分钟钟差余量）
+          echo "RUN_STARTED=$(date -u -d '-1 minutes' +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_ENV"
 
       - name: checkout hub（PAT 持久凭据，供分支 push）
         if: env.DOCS_RUN != 'false'
@@ -167,12 +169,22 @@ jobs:
           token: ${{ secrets.DOCS_CN_PAT || github.token }}
           fetch-depth: 1
 
+      - name: 回帖出口脚本就位（issue #28：全部 gh issue comment 收敛到包装器——先 lint/autofix 链接粘连再发帖）
+        # 复制到工作树外：RESUME 到早于该功能创建的旧分支时 scripts/ 缺包装器也能用（以 master
+        # 检出树为准），且不污染分支工作树
+        if: env.DOCS_RUN != 'false'
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/gh-comment
+          cp scripts/gh-comment.cjs scripts/fix-comment-links.mjs scripts/comment-link-audit.mjs /tmp/gh-comment/
+          node /tmp/gh-comment/gh-comment.cjs selftest 2>&1 || echo "⚠️ 包装器自检失败——回帖走降级路径（原文发出）"
+
       - name: 提案阶段开工回帖
         if: env.DOCS_RUN != 'false' && env.REQUEST_PHASE == 'propose'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh issue comment "$ISSUE_NUMBER" --body "🔎 收到需求，CI 开始全库分析——方案提案（2-3 个，含改动面/风险/预估）稍后回帖。回复 \`continue\`（可带方案号与修订要求，如 \`continue 2\`）即开始执行；全程 CI 运行，无需本地。"
+          node /tmp/gh-comment/gh-comment.cjs post --issue "$ISSUE_NUMBER" --body "🔎 收到需求，CI 开始全库分析——方案提案（2-3 个，含改动面/风险/预估）稍后回帖。回复 \`continue\`（可带方案号与修订要求，如 \`continue 2\`）即开始执行；全程 CI 运行，无需本地。"
 
       - name: git 身份 + 分支准备（执行阶段）
         if: env.DOCS_RUN != 'false' && env.REQUEST_PHASE == 'execute'
@@ -234,7 +246,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh issue comment "$ISSUE_NUMBER" --body "Push 权限预检失败 ⛔ 已在执行开始前终止（零 token 消耗）。
+          node /tmp/gh-comment/gh-comment.cjs post --issue "$ISSUE_NUMBER" --body "Push 权限预检失败 ⛔ 已在执行开始前终止（零 token 消耗）。
 
           checkout 凭据推不了分支或 workflow 文件。请检查那枚 fine-grained PAT（GitHub → Settings → Developer settings → Fine-grained tokens）：
           - **Contents: Read and write**（推普通内容）
@@ -277,7 +289,8 @@ jobs:
 
           任务 issue：#${ISSUE_NUMBER}——gh issue view ${ISSUE_NUMBER} 读标题/正文/评论。表单字段：需求描述（必填）、验收标准（可选）、约束（可选）、执行方式（合并策略，与方案内容无关）。评论里若有用户补充说明，一并纳入。
 
-          产出（gh issue comment ${ISSUE_NUMBER} 回帖，首行加 HTML 注释标记 <!-- request-proposal --> 供 workflow 机械检测，Markdown 下不渲染）：
+          回帖出口（硬性）：全部回帖一律 node /tmp/gh-comment/gh-comment.cjs post --issue ${ISSUE_NUMBER} --file <正文文件> 发出（包装器先 lint/autofix 链接粘连再发，勿直接 gh issue comment）；正文里裸 URL 一律写成 Markdown 链接 [文字](URL)，不得不用裸 URL 时其后必须留空格或换行，链接目标里不写全角标点。
+          产出（issue #${ISSUE_NUMBER} 回帖，首行加 HTML 注释标记 <!-- request-proposal --> 供 workflow 机械检测，Markdown 下不渲染）：
 
           ## 修改方案提案（issue #${ISSUE_NUMBER}）
 
@@ -309,15 +322,16 @@ jobs:
           3. 读需求涉及的模块；涉及汉化管线先读 .claude/skills/publishing-docs-cn/SKILL.md 对应节；涉及站点工程读其项目内 README/构建配方
 
           执行纪律：
-          - 在 ${BRANCH} 上实现选定方案；每完成一个可独立验证的批次：git add <明确路径> → commit（中文 conventional 风格，subject 体现需求要点，如 feat(request): … / fix(request): … / docs(request): …）→ git push origin HEAD → gh issue comment ${ISSUE_NUMBER} 回帖一行进度（批次名/做了什么/验证结果）
+          - 回帖出口（硬性）：全部回帖（进度/提问/收官/429 说明）一律 node /tmp/gh-comment/gh-comment.cjs post --issue ${ISSUE_NUMBER} --file <正文文件> 发出（包装器先 lint/autofix 链接粘连再发，勿直接 gh issue comment）；正文里裸 URL 一律写成 Markdown 链接 [文字](URL)，不得不用裸 URL 时其后必须留空格或换行，链接目标里不写全角标点
+          - 在 ${BRANCH} 上实现选定方案；每完成一个可独立验证的批次：git add <明确路径> → commit（中文 conventional 风格，subject 体现需求要点，如 feat(request): … / fix(request): … / docs(request): …）→ git push origin HEAD → node /tmp/gh-comment/gh-comment.cjs post --issue ${ISSUE_NUMBER} --file <正文文件> 回帖一行进度（批次名/做了什么/验证结果）
           - 可验证性优先：scripts/ 下能直接跑的跑通；改 .github/workflows 至少 YAML 语法自检 + 干跑推演；站点工程按其构建配方演练；文档类抽查渲染
           - 完成判据 = 表单「验收标准」逐条达成（表单没给验收标准时，按提案里承诺的验证方式逐条对照）
-          - 不确定点协议：需求歧义/构建挂死/多方案难取舍/与约束冲突 → 不许猜：gh issue comment ${ISSUE_NUMBER} 提问（附证据与候选项）→ gh issue edit ${ISSUE_NUMBER} --add-label needs-input → STATUS 写 paused:needs-input → push 后正常退出
+          - 不确定点协议：需求歧义/构建挂死/多方案难取舍/与约束冲突 → 不许猜：node /tmp/gh-comment/gh-comment.cjs post --issue ${ISSUE_NUMBER} --file <正文文件> 提问（附证据与候选项）→ gh issue edit ${ISSUE_NUMBER} --add-label needs-input → STATUS 写 paused:needs-input → push 后正常退出
           - 持续 429 / 额度耗尽：回帖说明（已完成/剩余/如何 continue）→ gh issue edit ${ISSUE_NUMBER} --add-label quota-blocked → STATUS 写 paused:quota → 正常退出
 
           收官（全部批次完成且验收达成）：
           - git fetch origin master && git merge --no-edit origin/master（冲突解不了 → 按不确定点协议回帖暂停；能解就解，规则 = 双方改动并存，合并后重跑受影响校验）
-          - 最终 push → 回帖一行总结（改了什么/验证结果/遗留事项）→ STATUS 写 done
+          - 最终 push → node /tmp/gh-comment/gh-comment.cjs post --issue ${ISSUE_NUMBER} --file <正文文件> 回帖一行总结（改了什么/验证结果/遗留事项）→ STATUS 写 done
 
           硬性边界（违者本轮作废）：
           - 只允许 push ${BRANCH} 分支；git 身份已配置好直接用；push 一律 origin 预配凭据，禁止拼带 token 的 URL 推 git
@@ -387,13 +401,13 @@ jobs:
           if git merge --no-edit origin/master; then
             # 推送走 checkout 预配的 PAT 凭据——GITHUB_TOKEN 推 master 不会触发 deploy-pages
             git push origin "HEAD:master"
-            gh issue comment "$ISSUE_NUMBER" --body "已自动合并进 master ✅ deploy-pages 已触发（若涉及站点产物，几分钟后上线）。有后续需求：评论 \`continue 修改：…\` 继续迭代，或开新单。"
+            node /tmp/gh-comment/gh-comment.cjs post --issue "$ISSUE_NUMBER" --body "已自动合并进 master ✅ deploy-pages 已触发（若涉及站点产物，几分钟后上线）。有后续需求：评论 \`continue 修改：…\` 继续迭代，或开新单。"
             gh issue edit "$ISSUE_NUMBER" --remove-label needs-input || true
             gh issue edit "$ISSUE_NUMBER" --remove-label quota-blocked || true
             gh issue edit "$ISSUE_NUMBER" --remove-label blocked || true
           else
             git merge --abort || true
-            gh issue comment "$ISSUE_NUMBER" --body "自动合并被冲突挡住 ⛔ 分支与 master 冲突。评论 \`continue\`，CI 解冲突后再走合并。"
+            node /tmp/gh-comment/gh-comment.cjs post --issue "$ISSUE_NUMBER" --body "自动合并被冲突挡住 ⛔ 分支与 master 冲突。评论 \`continue\`，CI 解冲突后再走合并。"
             gh issue edit "$ISSUE_NUMBER" --add-label needs-input || true
           fi
 
@@ -414,7 +428,8 @@ jobs:
           if [ -z "$PR_URL" ]; then
             PR_URL="$(gh pr create --base master --head "$BRANCH" --title "${ISSUE_TITLE}（issue #${ISSUE_NUMBER}）" --body-file pr-body.md)"
           fi
-          gh issue comment "$ISSUE_NUMBER" --body "执行完成 ✅ PR：$PR_URL，review 后合并（合并即触发部署）。需要修改：评论 \`continue 修改：…\` 迭代本 PR。"
+          # URL 写成 Markdown 链接——裸 URL 直接连全角逗号会被 GFM autolink 吞进链接（issue #28）
+          node /tmp/gh-comment/gh-comment.cjs post --issue "$ISSUE_NUMBER" --body "执行完成 ✅ PR：[$PR_URL]($PR_URL)，review 后合并（合并即触发部署）。需要修改：评论 \`continue 修改：…\` 迭代本 PR。"
           gh issue edit "$ISSUE_NUMBER" --remove-label needs-input || true
           gh issue edit "$ISSUE_NUMBER" --remove-label quota-blocked || true
           gh issue edit "$ISSUE_NUMBER" --remove-label blocked || true
@@ -463,8 +478,24 @@ jobs:
             echo '```'
             echo "</details>"
           } > fail-body.md
-          gh issue comment "$ISSUE_NUMBER" --body-file fail-body.md
+          node /tmp/gh-comment/gh-comment.cjs post --issue "$ISSUE_NUMBER" --file fail-body.md
           gh issue edit "$ISSUE_NUMBER" --add-label "$LABEL" || true
+
+      - name: 回帖链接审计（本 run 发出的评论重跑 lint，粘连自动 edit 更正）
+        # 兜底：无论评论走哪条通道发出（包装器 / issue close -c / 动态回帖），本 run 的 bot 评论
+        # 一律重跑链接 lint；发现粘连自动 PATCH 更正。continue-on-error：审计自身故障不转红主流程
+        if: always() && env.DOCS_RUN != 'false' && env.ISSUE_NUMBER != ''
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ env.ISSUE_NUMBER }}
+          RUN_STARTED: ${{ env.RUN_STARTED }}
+        run: |
+          set -euo pipefail
+          node /tmp/gh-comment/comment-link-audit.mjs --issue "$ISSUE_NUMBER" \
+            --author 'github-actions[bot]' --after "${RUN_STARTED:-}" \
+            --repo "${{ github.repository }}" --out audit-report.json
 
       - name: 失败转红（回帖已发，job 状态要如实）
         # 非零退出，或退出码 0 但 STATUS 非契约终态（静默退出）——与失败回帖条件同口径

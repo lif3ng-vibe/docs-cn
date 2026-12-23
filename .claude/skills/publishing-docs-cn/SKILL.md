@@ -47,17 +47,22 @@ env 注入参数：`UPSTREAM_REPO`（上游 git 仓库，**可空=闭源站镜�
 
 push 一律用 checkout 预配的 origin 凭据（`DOCS_CN_PAT`，fine-grained PAT 需含 **Contents rw + Workflows rw**——Workflows 缺失时推 `deploy-pages.yml` 改动会被服务端拒绝，报错形如 "refusing to allow a Personal Access Token to create or update workflow"）。**禁止用 `GH_TOKEN`/`gh` 拼带 token 的 URL 推 git**：App token（GITHUB_TOKEN）权限清单里没有 workflows scope，GitHub 硬性禁止它推任何 workflow 文件，绕过去只会把卡点推迟到阶段 C 收尾。
 
+### 回帖出口与链接排版（CI，issue #28 起）
+
+- 回帖一律走包装器：`node /tmp/gh-comment/gh-comment.cjs post --issue $ISSUE_NUMBER --file <正文文件>`（workflow 已在 hub checkout 后把它复制到 `/tmp/gh-comment/`；跨仓回帖加 `--repo lif3ng-vibe/docs-cn`）。**不要直接 `gh issue comment`**——包装器先对正文跑链接 lint/autofix 再发出；引擎异常时自动降级用原文发出，不会挡回帖。
+- 链接排版红线：裸 URL 后直接接全角标点（`（`、`，`、`。` 等）会被 GitHub 的 GFM autolink 整体吞进链接，点开 404（历史回帖 26 条实锤）。规则：裸 URL 一律写成 Markdown 链接 `[文字](URL)`；不得不用裸 URL 时其后必须留空格或换行；链接目标 `](…)` 里不写全角标点。
+
 ### 进度纪律（每批循环，死也不丢状态）
 
 1. 批次翻译完成 → commit（**必须含**：更新的 `.translation-state/progress.md`、`.anchor-maps/`、GLOSSARY.md）
 2. **立即 `git push origin HEAD` checkpoint**（本地模式无此步）
-3. `gh issue comment $ISSUE_NUMBER` 回帖一行进度（批次名/页数/状态）
+3. `node /tmp/gh-comment/gh-comment.cjs post --issue $ISSUE_NUMBER --file <正文文件>` 回帖一行进度（批次名/页数/状态）
 4. 死于任何时刻最多丢当前未提交批——**不要攒大 commit**
 
 ### 429 / 额度协议
 
 - **瞬时 429**：CLI 内建退避重试消化，不回帖、不停下
-- **持续耗尽**（重试仍 429 / credit 不足）：写清「已完成 / 剩余 / 如何续跑（/continue）」→ `gh issue comment` → 打 `quota-blocked` label → STATUS 写 `paused:quota` → 正常退出
+- **持续耗尽**（重试仍 429 / credit 不足）：写清「已完成 / 剩余 / 如何续跑（/continue）」→ 走回帖出口包装器发帖 → 打 `quota-blocked` label → STATUS 写 `paused:quota` → 正常退出
 - **功能死局**（许可风险、构建死局、要改需求才能继续）：同流程，label 用 `blocked`
 
 ### 闭源站模式（UPSTREAM_REPO 为空）
@@ -231,6 +236,7 @@ curl -s https://github.com/lif3ng-vibe/docs-compare/releases/download/latest/sit
 | 翻译项目 .git 不删直接 add hub | 嵌套 gitlink，CI 检出缺内容 | 删 `.git` + dry-run 验证 |
 | Release 发布步骤搭在非必绿 job | 其他 job 自测挂会连坐 Release 不滚动 | 发布块放必绿 job（如 test），保留 `if: push` |
 | CI 模式攒批不推 checkpoint | run 死掉丢几小时工作量 | 每批 commit 后立即 push + 回帖（进度纪律） |
+| 回帖裸 URL 后直接接全角标点 | GFM autolink 把标点吞进链接，点开 404 | URL 写 Markdown 链接或后补空格；回帖统一走 gh-comment.cjs 包装器（issue #28） |
 | CI 续跑不读 progress.md 直接重译 | 白烧额度、译态覆盖 | git 已提交内容为权威，先核对再继续 |
 | CI 里碰 docs-compare / 直推 master / 自开 PR | 越权，破坏人工 review 点 | 硬性边界：分支 + 回帖为止，PR 归 workflow |
 | 429 静默死亡不打 label | 用户不知道该 /continue | 按 429 协议回帖 quota-blocked 后退出 |

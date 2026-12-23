@@ -148,6 +148,8 @@ jobs:
           esac
           echo "ISSUE_NUMBER=$ISSUE_NUMBER" >> "$GITHUB_ENV"
           echo "DOCS_RUN=true" >> "$GITHUB_ENV"
+          # 回帖审计基准（issue #28）：本 run 发出的评论 = created_at >= 此刻（留 1 分钟钟差余量）
+          echo "RUN_STARTED=$(date -u -d '-1 minutes' +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_ENV"
 
       - name: checkout hub（PAT 持久凭据，供 checkpoint push）
         if: env.DOCS_RUN != 'false'
@@ -156,6 +158,17 @@ jobs:
           ref: master
           token: ${{ secrets.DOCS_CN_PAT || github.token }}
           fetch-depth: 1
+
+      - name: 回帖出口脚本就位（issue #28：全部 gh issue comment 收敛到包装器——先 lint/autofix 链接粘连再发帖）
+        # 复制到工作树外：RESUME 到早于该功能创建的旧分支时 scripts/ 缺包装器也能用（以 master
+        # 检出树为准，此步在分支检出前执行），且不污染分支工作树；compare 步 cwd 在 docs-compare
+        # 工作副本，/tmp 绝对路径同样可用
+        if: env.DOCS_RUN != 'false'
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/gh-comment
+          cp scripts/gh-comment.cjs scripts/fix-comment-links.mjs scripts/comment-link-audit.mjs /tmp/gh-comment/
+          node /tmp/gh-comment/gh-comment.cjs selftest 2>&1 || echo "⚠️ 包装器自检失败——回帖走降级路径（原文发出）"
 
       - name: 拉取 issue 并解析表单
         id: parse
@@ -212,7 +225,7 @@ jobs:
             echo "DOCS_RUN=false" >> "$GITHUB_ENV"
             echo "CLAUDE_CODE=skipped" >> "$GITHUB_ENV"
           elif [ "$VERDICT" = "baseline-missing" ] || [ "$VERDICT" = "manifest-missing" ]; then
-            gh issue comment "$ISSUE_NUMBER" --body "无法增量同步 ⛔ 该站尚无检查基线（verdict=${VERDICT}）——基线缺失时无法确定增量范围，本管线不做无基线全量重译。
+            node /tmp/gh-comment/gh-comment.cjs post --issue "$ISSUE_NUMBER" --body "无法增量同步 ⛔ 该站尚无检查基线（verdict=${VERDICT}）——基线缺失时无法确定增量范围，本管线不做无基线全量重译。
 
             请先跑一次「检查源站更新」（site=${SLUG}）：HTML 站会顺带建基线清单；git 站若报基线缺失需先补 \`meta.upstreamSha\`（或走一次新站交付自愈）。基线就位后的变更即可重新开单同步。"
             gh issue edit "$ISSUE_NUMBER" --add-label blocked || true
@@ -252,7 +265,7 @@ jobs:
             echo
             echo "修正方式：编辑本 issue 正文把对应字段改对，然后重新触发（\`gh workflow run translate-on-issue.yml -f issue=${ISSUE_NUMBER}\`，或移除对应的 translate/sync/design label 再重新打上）。常见问题：仓库与文档站两个 URL 填反（github/gitlab/gitee/bitbucket 已支持自动对调）、站点形态=仅仓库 Markdown 但没填上游 git 仓库、slug 含非法字符、设计稿单选了不在名单里的站。"
           } > parse-err-post.md
-          gh issue comment "$ISSUE_NUMBER" -R "$REPO" --body-file parse-err-post.md
+          node /tmp/gh-comment/gh-comment.cjs post --issue "$ISSUE_NUMBER" --repo "$REPO" --file parse-err-post.md
           gh issue edit "$ISSUE_NUMBER" -R "$REPO" --add-label blocked || true
 
       - name: 配置 git 身份 + 续跑检测
@@ -369,7 +382,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh issue comment "$ISSUE_NUMBER" --body "Push 权限预检失败 ⛔ 已在翻译开始前终止（零 token 消耗）。
+          node /tmp/gh-comment/gh-comment.cjs post --issue "$ISSUE_NUMBER" --body "Push 权限预检失败 ⛔ 已在翻译开始前终止（零 token 消耗）。
 
           checkout 凭据推不了分支或 workflow 文件。请检查那枚 fine-grained PAT（GitHub → Settings → Developer settings → Fine-grained tokens）：
           - **Contents: Read and write**（推普通内容）
@@ -432,16 +445,17 @@ jobs:
           1. 未列入清单的页面一个字不动——旧译文全量复用，这是增量同步的底线
           2. git 站：changed/added 的 md/mdx 翻译后写回上游源码树对应文件；removed 文件从源码树删除（含引用清理）；然后按站点项目内构建配方 rebuild + 带 base 构建演练
           3. html 站：抓上游对应页最新 HTML → 按既有汉化风格就地翻译替换 <站点目录> 内产物文件；removed 页删除产物文件并清理导航/目录/索引引用（无死链）
-          4. OVER_THRESHOLD=1 时：先 gh issue comment ${ISSUE_NUMBER} 列变更清单与分批建议（按目录/优先级拆批），STATUS 写 paused:needs-input + checkpoint push + 打 needs-input label 后正常退出；用户 /reply 确认批方案后按批执行（RESUME=1，每批照常 commit+push+回帖进度）
-          5. 每批 commit 后立即 git push origin HEAD，并 gh issue comment ${ISSUE_NUMBER} 回帖一行进度（批名/页数/状态）
+          4. OVER_THRESHOLD=1 时：先 node /tmp/gh-comment/gh-comment.cjs post --issue ${ISSUE_NUMBER} --file <正文文件> 列变更清单与分批建议（按目录/优先级拆批），STATUS 写 paused:needs-input + checkpoint push + 打 needs-input label 后正常退出；用户 /reply 确认批方案后按批执行（RESUME=1，每批照常 commit+push+回帖进度）
+          5. 每批 commit 后立即 git push origin HEAD，并 node /tmp/gh-comment/gh-comment.cjs post --issue ${ISSUE_NUMBER} --file <正文文件> 回帖一行进度（批名/页数/状态）
           6. removed 处理完毕后在回帖中列明删除清单
           7. 全部批次完成后：progress.md 与 git log 逐批对齐（不留 ⬜）→ STATUS 写 done。基线推进（upstreamSha/manifest/updatedAt）由 workflow 收尾步自动完成——你不要自己改 sites.json 的基线字段或 manifest
-          8. 不确定点协议：结构大改/构建挂/疑似反爬/多方案难取舍 → 不许猜：gh issue comment ${ISSUE_NUMBER} 提问（附证据与候选项）+ needs-input label + STATUS=paused:needs-input + checkpoint push 后正常退出
+          8. 不确定点协议：结构大改/构建挂/疑似反爬/多方案难取舍 → 不许猜：node /tmp/gh-comment/gh-comment.cjs post --issue ${ISSUE_NUMBER} --file <正文文件> 提问（附证据与候选项）+ needs-input label + STATUS=paused:needs-input + checkpoint push 后正常退出
           9. 持续 429 / 额度耗尽 → quota-blocked 协议回帖 + STATUS=paused:quota + 正常退出
 
           硬性边界（违者本轮作废）：
           - 只允许 push translate/${SLUG} 分支；git 身份已配置好，直接用
           - push 一律用 origin 预配凭据（禁止拼带 token 的 URL 推 git）
+          - 回帖出口（硬性）：全部回帖一律 node /tmp/gh-comment/gh-comment.cjs post --issue ${ISSUE_NUMBER} --file <正文文件> 发出（包装器先 lint/autofix 链接粘连再发，勿直接 gh issue comment）；正文里裸 URL 一律写成 Markdown 链接 [文字](URL)，不得不用裸 URL 时其后必须留空格或换行，链接目标里不写全角标点
           - dist 与 node_modules 不进 git
           - RESUME=${RESUME}：=1 时先读 progress.md 与 issue 评论，已 commit 批次绝不重做；=0 全新开工
           EOF
@@ -462,14 +476,15 @@ jobs:
 
           对照登记：本模式跳过（试用并行站不进 docs-compare，待决定保留后另行登记），你不需要做任何 compare 相关动作。
 
-          不确定点协议：遇到拿不准的事（源站结构异常、设计方向与内容形态冲突、多方案难取舍）——不许猜：gh issue comment ${ISSUE_NUMBER} 提出具体问题（附证据与候选项）→ gh issue edit ${ISSUE_NUMBER} --add-label needs-input → STATUS 写 paused:needs-input → checkpoint push → 正常退出。用户回复 /reply 或 /continue 后新 run 会带着答复续跑。
+          不确定点协议：遇到拿不准的事（源站结构异常、设计方向与内容形态冲突、多方案难取舍）——不许猜：node /tmp/gh-comment/gh-comment.cjs post --issue ${ISSUE_NUMBER} --file <正文文件> 提出具体问题（附证据与候选项）→ gh issue edit ${ISSUE_NUMBER} --add-label needs-input → STATUS 写 paused:needs-input → checkpoint push → 正常退出。用户回复 /reply 或 /continue 后新 run 会带着答复续跑。
 
           状态契约：./${SITE_DIR}/.translation-state/STATUS 记录本轮结局——阶段 C 完成写 done；暂停等输入（含等设计确认）写 paused:needs-input；额度耗尽写 paused:quota。每次 checkpoint push 带上最新 STATUS。
 
           硬性边界（违者本轮作废）：
           - 只允许 push translate/${SLUG} 分支；git 身份已配置好，直接用
           - push 一律用 origin 预配凭据（DOCS_CN_PAT，含 workflows 写权限），禁止用 GH_TOKEN 拼带 token 的 URL 推 git——App token 有 contents 但 GitHub 硬性禁止它推 workflow 文件
-          - 每批 commit 后立即 git push origin HEAD，并 gh issue comment ${ISSUE_NUMBER} 回帖一行进度
+          - 回帖出口（硬性）：全部回帖一律 node /tmp/gh-comment/gh-comment.cjs post --issue ${ISSUE_NUMBER} --file <正文文件> 发出（包装器先 lint/autofix 链接粘连再发，勿直接 gh issue comment）；正文里裸 URL 一律写成 Markdown 链接 [文字](URL)，不得不用裸 URL 时其后必须留空格或换行，链接目标里不写全角标点
+          - 每批 commit 后立即 git push origin HEAD，并 node /tmp/gh-comment/gh-comment.cjs post --issue ${ISSUE_NUMBER} --file <正文文件> 回帖一行进度
           - progress.md 随批提交；dist 与 node_modules 不进 git
           - 持续 429 / 额度耗尽：按 429 协议回帖（已完成/剩余/如何 /continue）+ 打 quota-blocked label + STATUS 写 paused:quota 后正常退出；功能死局（要改需求才能继续）用 blocked label
           - 阶段 C 五处同步提交后、最终 push 前：git fetch origin master 并 git merge --no-edit origin/master 把最新 master 并进分支（冲突规则：sites.json 双方条目并存并重跑 node scripts/gen-index.cjs、README 双方段落并存），再最终 push → STATUS 写 done → 回帖一行总结即结束
@@ -495,14 +510,15 @@ jobs:
 
           RESUME=${RESUME}。=1 时先走开工探测：读 ./${SITE_DIR}/.translation-state/progress.md 与 gh issue view ${ISSUE_NUMBER} --comments，git 已提交内容为权威，绝不重译已 commit 批次；issue 线程里用户的回复（/reply 文字）= 对你的指令，逐条落实后再继续；=0 时全新开工。
 
-          不确定点协议（两种模式都适用）：遇到拿不准的事（站点结构异常、JS 渲染抓不到正文、疑似反爬、规模超限、多方案难取舍）——不许猜：gh issue comment ${ISSUE_NUMBER} 提出具体问题（附证据与候选项）→ gh issue edit ${ISSUE_NUMBER} --add-label needs-input → STATUS 写 paused:needs-input → checkpoint push → 正常退出。用户回复 /reply 或 /continue 后新 run 会带着答复续跑。
+          不确定点协议（两种模式都适用）：遇到拿不准的事（站点结构异常、JS 渲染抓不到正文、疑似反爬、规模超限、多方案难取舍）——不许猜：node /tmp/gh-comment/gh-comment.cjs post --issue ${ISSUE_NUMBER} --file <正文文件> 提出具体问题（附证据与候选项）→ gh issue edit ${ISSUE_NUMBER} --add-label needs-input → STATUS 写 paused:needs-input → checkpoint push → 正常退出。用户回复 /reply 或 /continue 后新 run 会带着答复续跑。
 
           状态契约：./${SITE_DIR}/.translation-state/STATUS 记录本轮结局——阶段 C 完成写 done；暂停等输入写 paused:needs-input；额度耗尽写 paused:quota。每次 checkpoint push 带上最新 STATUS。
 
           硬性边界（违者本轮作废）：
           - 只允许 push translate/${SLUG} 分支；git 身份已配置好，直接用
           - push 一律用 origin 预配凭据（DOCS_CN_PAT，含 workflows 写权限），禁止用 GH_TOKEN 拼带 token 的 URL 推 git——App token 有 contents 但 GitHub 硬性禁止它推 workflow 文件
-          - 每批 commit 后立即 git push origin HEAD，并 gh issue comment ${ISSUE_NUMBER} 回帖一行进度（批次名/页数/状态）
+          - 回帖出口（硬性）：全部回帖一律 node /tmp/gh-comment/gh-comment.cjs post --issue ${ISSUE_NUMBER} --file <正文文件> 发出（包装器先 lint/autofix 链接粘连再发，勿直接 gh issue comment）；正文里裸 URL 一律写成 Markdown 链接 [文字](URL)，不得不用裸 URL 时其后必须留空格或换行，链接目标里不写全角标点
+          - 每批 commit 后立即 git push origin HEAD，并 node /tmp/gh-comment/gh-comment.cjs post --issue ${ISSUE_NUMBER} --file <正文文件> 回帖一行进度（批次名/页数/状态）
           - progress.md、.anchor-maps/、GLOSSARY.md 随批提交；dist 与 node_modules 不进 git
           - 持续 429 / 额度耗尽：按 429 协议回帖（已完成/剩余/如何 /continue）+ 打 quota-blocked label + STATUS 写 paused:quota 后正常退出；功能死局（要改需求才能继续）用 blocked label
           - 阶段 C 五处同步提交后、最终 push 前：git fetch origin master 并 git merge --no-edit origin/master 把最新 master 并进分支（冲突规则：sites.json 双方条目并存并重跑 node scripts/gen-index.cjs、README 双方段落并存），再最终 push → STATUS 写 done → 回帖一行总结即结束
@@ -610,9 +626,10 @@ jobs:
             echo "MERGE_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
             echo "MERGED=true" >> "$GITHUB_ENV"
             if [ "${SYNC_MODE:-false}" = "true" ]; then
-              gh issue comment "$ISSUE_NUMBER" --body "已自动合并进 master ✅ deploy-pages 部署已触发，几分钟后上线 https://lif3ng-vibe.github.io/docs-cn/${SLUG}/（本次为增量同步，仅变更页受影响）。部署验证通过后将自动打上 \`synced\` 标签。"
+              # URL 写成 Markdown 链接——裸 URL 直接连全角标点会被 GFM autolink 吞进链接、点开 404（issue #28 实录）
+              node /tmp/gh-comment/gh-comment.cjs post --issue "$ISSUE_NUMBER" --body "已自动合并进 master ✅ deploy-pages 部署已触发，几分钟后上线 [镜像站](https://lif3ng-vibe.github.io/docs-cn/${SLUG}/)（本次为增量同步，仅变更页受影响）。部署验证通过后将自动打上 \`synced\` 标签。"
             else
-              gh issue comment "$ISSUE_NUMBER" --body "已自动合并进 master ✅ deploy-pages 部署已触发，几分钟后上线 https://lif3ng-vibe.github.io/docs-cn/${SLUG}/（新站首轮冷同步可能要 20 分钟）。部署验证通过后将自动打上 \`deployed\` 标签，并继续进行 docs-compare 对照登记（若 PAT 无 docs-compare 权限则回帖指引后跳过、留本地做）。"
+              node /tmp/gh-comment/gh-comment.cjs post --issue "$ISSUE_NUMBER" --body "已自动合并进 master ✅ deploy-pages 部署已触发，几分钟后上线 [镜像站](https://lif3ng-vibe.github.io/docs-cn/${SLUG}/)（新站首轮冷同步可能要 20 分钟）。部署验证通过后将自动打上 \`deployed\` 标签，并继续进行 docs-compare 对照登记（若 PAT 无 docs-compare 权限则回帖指引后跳过、留本地做）。"
             fi
             gh issue edit "$ISSUE_NUMBER" --remove-label translate || true
             gh issue edit "$ISSUE_NUMBER" --remove-label sync || true
@@ -620,7 +637,7 @@ jobs:
             echo "✅ 自动合并完成（等待 deploy-pages 验证上线后再打终态标签）"
           else
             git merge --abort || true
-            gh issue comment "$ISSUE_NUMBER" --body "自动合并被冲突挡住 ⛔ 分支与 master 冲突（通常是 sites.json/README 相邻条目）。评论 \`/continue\`，claude 解冲突（规则：双方条目并存 + 重跑 gen-index）后再走合并。"
+            node /tmp/gh-comment/gh-comment.cjs post --issue "$ISSUE_NUMBER" --body "自动合并被冲突挡住 ⛔ 分支与 master 冲突（通常是 sites.json/README 相邻条目）。评论 \`/continue\`，claude 解冲突（规则：双方条目并存 + 重跑 gen-index）后再走合并。"
             gh issue edit "$ISSUE_NUMBER" --add-label needs-input || true
             echo "合并冲突，已回帖等 /continue"
           fi
@@ -669,7 +686,7 @@ jobs:
           fi
           DONE_BODY="$(sed "s|PR 见上方关联链接|PR：$PR_URL|" done-body.md)"
           printf '%s\n' "$DONE_BODY" > done-body.md
-          gh issue comment "$ISSUE_NUMBER" --body-file done-body.md
+          node /tmp/gh-comment/gh-comment.cjs post --issue "$ISSUE_NUMBER" --file done-body.md
           gh issue edit "$ISSUE_NUMBER" --remove-label translate || true
           gh issue edit "$ISSUE_NUMBER" --remove-label blocked || true
           gh issue edit "$ISSUE_NUMBER" --remove-label quota-blocked || true
@@ -717,7 +734,7 @@ jobs:
               if [ "$ST" = "completed" ]; then
                 if [ "$CC" = "success" ]; then break; fi
                 echo "DEPLOY_WAIT_REPORTED=true" >> "$GITHUB_ENV"
-                gh issue comment "$ISSUE_NUMBER" --body "部署未成功 ⛔ hub deploy 失败（conclusion=${CC}），镜像站尚未上线${PENDING_NOTE}。修复 deploy-pages 后用 \`gh workflow run deploy-pages.yml\` 重新部署，确认镜像站 200 后评论 \`/continue\`——只重验证部署并打标签，不会重跑翻译。"
+                node /tmp/gh-comment/gh-comment.cjs post --issue "$ISSUE_NUMBER" --body "部署未成功 ⛔ hub deploy 失败（conclusion=${CC}），镜像站尚未上线${PENDING_NOTE}。修复 deploy-pages 后用 \`gh workflow run deploy-pages.yml\` 重新部署，确认镜像站 200 后评论 \`/continue\`——只重验证部署并打标签，不会重跑翻译。"
                 gh issue edit "$ISSUE_NUMBER" --remove-label "$DONE_LABEL" || true
                 gh issue edit "$ISSUE_NUMBER" --add-label awaiting-deploy || true
                 exit 1
@@ -742,7 +759,7 @@ jobs:
             sleep 30
           done
           echo "DEPLOY_WAIT_REPORTED=true" >> "$GITHUB_ENV"
-          gh issue comment "$ISSUE_NUMBER" --body "部署未验证上线 ⛔ 镜像站 ${URL} 返回 HTTP ${CODE_HTTP:-无响应}${PENDING_NOTE}。排查最近一次 Deploy to GitHub Pages 的构建日志，必要时 \`gh workflow run deploy-pages.yml\` 重新部署；确认镜像站 200 后评论 \`/continue\`——只重验证部署并打标签，不会重跑翻译。"
+          node /tmp/gh-comment/gh-comment.cjs post --issue "$ISSUE_NUMBER" --body "部署未验证上线 ⛔ 镜像站 [${URL}](${URL}) 返回 HTTP ${CODE_HTTP:-无响应}${PENDING_NOTE}。排查最近一次 Deploy to GitHub Pages 的构建日志，必要时 \`gh workflow run deploy-pages.yml\` 重新部署；确认镜像站 200 后评论 \`/continue\`——只重验证部署并打标签，不会重跑翻译。"
           gh issue edit "$ISSUE_NUMBER" --remove-label "$DONE_LABEL" || true
           gh issue edit "$ISSUE_NUMBER" --add-label awaiting-deploy || true
           exit 1
@@ -769,7 +786,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh issue comment "$ISSUE_NUMBER" --body "对照登记（docs-compare）已跳过：checkout 凭据还没有 docs-compare 仓库权限。要下次起全自动，请编辑那枚 fine-grained PAT，把 **lif3ng-vibe/docs-compare** 加进 Repository access（权限沿用 Contents/Actions/Workflows 统一设置即可）。本站的对照登记请按惯例本地进行。"
+          node /tmp/gh-comment/gh-comment.cjs post --issue "$ISSUE_NUMBER" --body "对照登记（docs-compare）已跳过：checkout 凭据还没有 docs-compare 仓库权限。要下次起全自动，请编辑那枚 fine-grained PAT，把 **lif3ng-vibe/docs-compare** 加进 Repository access（权限沿用 Contents/Actions/Workflows 统一设置即可）。本站的对照登记请按惯例本地进行。"
           gh issue edit "$ISSUE_NUMBER" --add-label awaiting-review || true
 
       - name: checkout docs-compare（对照登记工作副本）
@@ -805,11 +822,13 @@ jobs:
           4. git add 相关文件（临时 config 用完删除）→ commit → git push origin main（git 身份已配置好，直接用）
           5. 等 compare CI 绿（约 3-4 分钟）：GH_TOKEN="$DOCS_CN_PAT" gh run watch <run-id> -R lif3ng-vibe/docs-compare --exit-status
           6. 验证 Release 滚动更新：GH_TOKEN="$DOCS_CN_PAT" gh release view latest -R lif3ng-vibe/docs-compare --json assets --jq '.assets[].name' 应含 anchor-maps-${SLUG}.json
-          7. 收官回帖（用默认 GH_TOKEN，它有 issue 评论权限）：gh issue comment ${ISSUE_NUMBER} -R lif3ng-vibe/docs-cn，一行总结（五处同步+锚点表资产确认+对照工具就绪）
+          7. 收官回帖（用默认 GH_TOKEN，它有 issue 评论权限）：先把总结写入正文文件，再 node /tmp/gh-comment/gh-comment.cjs post --issue ${ISSUE_NUMBER} --repo lif3ng-vibe/docs-cn --file <正文文件> 发出，一行总结（五处同步+锚点表资产确认+对照工具就绪）
 
           凭据分工：git push 与 gh run watch/release 用 DOCS_CN_PAT（每条命令前缀 GH_TOKEN="$DOCS_CN_PAT"）；issue 评论用默认 GH_TOKEN。**不要把 PAT 写进任何文件或回帖。**
 
-          边界：只动当前 docs-compare 工作副本并推 main（已授权）；不碰上级 hub 工作区；临时 config 与产物不提交。红灯处理：npm test/构建挂、锚点表 0 页、compare CI 红、Release 缺资产——先重试一次，仍挂则 gh issue comment 说明卡点（用默认 GH_TOKEN）+ gh issue edit --add-label blocked -R lif3ng-vibe/docs-cn + 正常退出。
+          回帖出口（硬性）：全部回帖一律 node /tmp/gh-comment/gh-comment.cjs post --issue ${ISSUE_NUMBER} --repo lif3ng-vibe/docs-cn --file <正文文件> 发出（包装器先 lint/autofix 链接粘连再发，勿直接 gh issue comment；/tmp/gh-comment 已由 hub 侧就位，当前目录在 docs-compare 工作副本也可用）；正文里裸 URL 一律写成 Markdown 链接 [文字](URL)，不得不用裸 URL 时其后必须留空格或换行。
+
+          边界：只动当前 docs-compare 工作副本并推 main（已授权）；不碰上级 hub 工作区；临时 config 与产物不提交。红灯处理：npm test/构建挂、锚点表 0 页、compare CI 红、Release 缺资产——先重试一次，仍挂则 node /tmp/gh-comment/gh-comment.cjs post --issue ${ISSUE_NUMBER} --repo lif3ng-vibe/docs-cn --file <正文文件> 说明卡点（用默认 GH_TOKEN）+ gh issue edit --add-label blocked -R lif3ng-vibe/docs-cn + 正常退出。
           EOF
           )"
           ARGS=(--dangerously-skip-permissions)
@@ -837,7 +856,7 @@ jobs:
             echo '```'
             echo "</details>"
           } > compare-fail.md
-          gh issue comment "$ISSUE_NUMBER" --body-file compare-fail.md
+          node /tmp/gh-comment/gh-comment.cjs post --issue "$ISSUE_NUMBER" --file compare-fail.md
           gh issue edit "$ISSUE_NUMBER" --add-label blocked || true
 
       - name: 失败回帖（429/静默退出 → quota-blocked；其他 → blocked + /continue 指引）
@@ -888,8 +907,24 @@ jobs:
             echo '```'
             echo "</details>"
           } > fail-body.md
-          gh issue comment "$ISSUE_NUMBER" --body-file fail-body.md
+          node /tmp/gh-comment/gh-comment.cjs post --issue "$ISSUE_NUMBER" --file fail-body.md
           gh issue edit "$ISSUE_NUMBER" --add-label "$LABEL" || true
+
+      - name: 回帖链接审计（本 run 发出的评论重跑 lint，粘连自动 edit 更正）
+        # 兜底：无论评论走哪条通道发出（包装器 / issue close -c / 动态回帖），本 run 的 bot 评论
+        # 一律重跑链接 lint；发现粘连自动 PATCH 更正。continue-on-error：审计自身故障不转红主流程
+        if: always() && env.DOCS_RUN != 'false' && env.ISSUE_NUMBER != ''
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ env.ISSUE_NUMBER }}
+          RUN_STARTED: ${{ env.RUN_STARTED }}
+        run: |
+          set -euo pipefail
+          node /tmp/gh-comment/comment-link-audit.mjs --issue "$ISSUE_NUMBER" \
+            --author 'github-actions[bot]' --after "${RUN_STARTED:-}" \
+            --repo "${{ github.repository }}" --out audit-report.json
 
       - name: 失败转红（回帖已发，job 状态要如实）
         # 非零退出，或退出码 0 但 STATUS 非契约终态（静默退出）——与上一步回帖条件同口径
