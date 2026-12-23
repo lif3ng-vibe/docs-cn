@@ -857,7 +857,7 @@
     "name": "HashiCorp Vault",
     "slug": "vault",
     "icon": "/docs-cn/coolify/images/services/vault-logo.svg",
-    "description": "Secret management service for securely storing secrets and controlling access to them.",
+    "description": "机密管理服务，用于安全地存储机密并控制对它们的访问。",
     "category": "安全"
   },
   {
@@ -1915,21 +1915,21 @@
     "name": "Readeck",
     "slug": "readeck",
     "icon": "/docs-cn/coolify/images/services/readeck-logo.svg",
-    "description": "Web article reader and bookmark manager.",
+    "description": "网页文章阅读与书签管理工具。",
     "category": "效率"
   },
   {
     "name": "Redis Insight",
     "slug": "redis-insight",
     "icon": "/docs-cn/coolify/images/services/redisinsight-logo.png",
-    "description": "Official Redis GUI that lets you do both GUI- and CLI-based interactions in a fully-featured desktop GUI client.",
+    "description": "Redis 官方 GUI，在一个功能完备的桌面客户端中同时提供图形界面与 CLI 两种交互方式。",
     "category": "开发工具"
   },
   {
     "name": "Redlib",
     "slug": "redlib",
     "icon": "/docs-cn/coolify/images/services/redlib-logo.svg",
-    "description": "Private front-end for Reddit.",
+    "description": "注重隐私的 Reddit 前端。",
     "category": "社交媒体"
   },
   {
@@ -1957,7 +1957,7 @@
     "name": "RustFS",
     "slug": "rustfs",
     "icon": "/docs-cn/coolify/images/services/rustfs.png",
-    "description": "Distributed object storage system built with Rust and compatible with Amazon S3 APIs.",
+    "description": "使用 Rust 构建的分布式对象存储系统，兼容 Amazon S3 API。",
     "category": "存储",
     "disabled": true
   },
@@ -1972,7 +1972,7 @@
     "name": "Ryot",
     "slug": "ryot",
     "icon": "/docs-cn/coolify/images/services/ryot-logo.svg",
-    "description": "Self-hosted platform for tracking various facets of your life.",
+    "description": "自托管平台，用于追踪你生活中的方方面面。",
     "category": "效率"
   },
   {
@@ -2213,21 +2213,21 @@
     "name": "Syncthing",
     "slug": "syncthing",
     "icon": "/docs-cn/coolify/images/services/syncthing-logo.svg",
-    "description": "Open Source Continuous File Synchronization.",
+    "description": "开源的持续文件同步工具。",
     "category": "文件管理"
   },
   {
     "name": "Tailscale Client",
     "slug": "tailscale-client",
     "icon": "/docs-cn/coolify/images/services/tailscale-logo.svg",
-    "description": "Zero-config WireGuard VPN client for secure mesh networking and encrypted connections.",
+    "description": "零配置 WireGuard VPN 客户端，用于安全组网与加密连接。",
     "category": "网络"
   },
   {
     "name": "Teable",
     "slug": "teable",
     "icon": "/docs-cn/coolify/images/services/teable-logo.png",
-    "description": "No-code database built on PostgreSQL.",
+    "description": "基于 PostgreSQL 构建的无代码数据库。",
     "category": "数据库"
   },
   {
@@ -2304,14 +2304,14 @@
     "name": "Umami",
     "slug": "umami",
     "icon": "/docs-cn/coolify/images/services/umami-logo.svg",
-    "description": "A lightweight, open-source web analytics tool that prioritizes user privacy by not using cookies.",
+    "description": "轻量级开源网站分析工具，不使用 Cookie，优先考虑用户隐私。",
     "category": "分析"
   },
   {
     "name": "Unleash",
     "slug": "unleash",
     "icon": "/docs-cn/coolify/images/services/unleash.svg",
-    "description": "Open-source feature management platform.",
+    "description": "开源的功能管理平台。",
     "category": "开发工具"
   },
   {
@@ -2325,14 +2325,14 @@
     "name": "Uptime Kuma",
     "slug": "uptime-kuma",
     "icon": "/docs-cn/coolify/images/services/uptime-kuma-logo.svg",
-    "description": "A fancy self-hosted monitoring tool.",
+    "description": "一款精美的自托管监控工具。",
     "category": "监控"
   },
   {
     "name": "Usesend",
     "slug": "usesend",
     "icon": "/docs-cn/coolify/images/services/usesend-logo.svg",
-    "description": "Open-source email recall service.",
+    "description": "开源邮件发送服务。",
     "category": "邮件"
   },
   {
@@ -2346,7 +2346,7 @@
     "name": "Vert",
     "slug": "vert",
     "icon": "/docs-cn/coolify/images/services/vert-logo.png",
-    "description": "Self-hosted file converter.",
+    "description": "自托管的文件转换工具。",
     "category": "实用工具"
   },
   {
@@ -2360,7 +2360,7 @@
     "name": "Vvveb",
     "slug": "vvveb",
     "icon": "/docs-cn/coolify/images/services/vvveb-logo.png",
-    "description": "Powerful website builder with drag and drop functionality.",
+    "description": "功能强大、支持拖拽操作的网站构建器。",
     "category": "开发工具",
     "disabled": true
   },
@@ -2368,7 +2368,7 @@
     "name": "Wakapi",
     "slug": "wakapi",
     "icon": "/docs-cn/coolify/images/services/wakapi-logo.svg",
-    "description": "Open-source coding activity tracker.",
+    "description": "开源的编码活动追踪工具。",
     "category": "开发工具"
   },
   {
@@ -2389,14 +2389,14 @@
     "name": "Weblate",
     "slug": "weblate",
     "icon": "/docs-cn/coolify/images/services/weblate-logo.webp",
-    "description": "Web-based translation tool.",
+    "description": "基于 Web 的翻译工具。",
     "category": "开发工具"
   },
   {
     "name": "Whoogle",
     "slug": "whoogle",
     "icon": "/docs-cn/coolify/images/services/whoogle-logo.png",
-    "description": "Self-hosted, ad-free, privacy-respecting metasearch engine.",
+    "description": "自托管、无广告、尊重隐私的元搜索引擎。",
     "category": "搜索"
   },
   {
@@ -2417,7 +2417,7 @@
     "name": "Windows",
     "slug": "windows",
     "icon": "/docs-cn/coolify/images/services/windows.svg",
-    "description": "Run Windows in a containerized environment using the Dockur Windows project.",
+    "description": "使用 Dockur Windows 项目在容器化环境中运行 Windows。",
     "category": "实用工具",
     "disabled": true
   },
@@ -2425,14 +2425,14 @@
     "name": "Wings",
     "slug": "wings",
     "icon": "/docs-cn/coolify/images/services/pterodactyl-logo.png",
-    "description": "Pterodactyl server control daemon for standalone game server node deployments.",
+    "description": "用于独立游戏服务器节点部署的 Pterodactyl 服务器控制守护进程。",
     "category": "游戏"
   },
   {
     "name": "Wireguard Easy",
     "slug": "wireguard-easy",
     "icon": "/docs-cn/coolify/images/services/wireguardeasy-logo.svg",
-    "description": "Easy-to-use WireGuard VPN server.",
+    "description": "易于使用的 WireGuard VPN 服务器。",
     "category": "安全"
   },
   {
@@ -2446,7 +2446,7 @@
     "name": "Yamtrack",
     "slug": "yamtrack",
     "icon": "/docs-cn/coolify/images/services/yamtrack-logo.svg",
-    "description": "Self-hosted music scrobble database.",
+    "description": "自托管的音乐 scrobble 记录数据库。",
     "category": "媒体"
   },
   {
@@ -2460,7 +2460,7 @@
     "name": "Zep",
     "slug": "zep",
     "icon": "/docs-cn/coolify/images/services/zep.png",
-    "description": "Memory service that helps AI agents learn from user interactions and personalize responses.",
+    "description": "帮助 AI 代理从用户交互中学习并个性化响应的记忆服务。",
     "category": "AI",
     "disabled": true
   },
@@ -2468,14 +2468,14 @@
     "name": "Zero",
     "slug": "zero",
     "icon": "/docs-cn/coolify/images/services/zero.svg",
-    "description": "Query-driven sync engine for TypeScript apps backed by Postgres.",
+    "description": "面向 TypeScript 应用的查询驱动同步引擎，基于 Postgres 构建。",
     "category": "开发工具"
   },
   {
     "name": "Zipline",
     "slug": "zipline",
     "icon": "/docs-cn/coolify/images/services/zipline-logo.png",
-    "description": "Next generation ShareX / File upload server",
+    "description": "新一代 ShareX / 文件上传服务器",
     "category": "文件管理"
   }
 ]

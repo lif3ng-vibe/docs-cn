@@ -1,44 +1,44 @@
 ---
 title: "Unleash"
-description: "Open-source feature management platform."
+description: "开源的功能管理平台。"
 og:
   description: "Manage features on Coolify with Unleash for feature toggles, A/B testing, gradual rollouts, and enterprise feature flag management."
 category: "开发工具"
 icon: "/docs-cn/coolify/images/services/unleash.svg"
 ---
 
-<ZoomImage src="/docs-cn/coolify/images/services/unleash.svg" alt="Unleash dashboard" />
+<ZoomImage src="/docs-cn/coolify/images/services/unleash.svg" alt="Unleash 仪表盘" />
 
 <ZoomImage src="https://raw.githubusercontent.com/Unleash/unleash/main/.github/github_header_opaque_landscape.svg" alt="Unleash" />
 
-## What is Unleash?
+## Unleash 是什么？
 
-Unleash is an open source feature flagging service.
+Unleash 是一个开源的功能开关（feature flag）服务。
 
-## Deployment Variants
+## 部署变体
 
-Unleash is available in two deployment configurations in Coolify:
+Coolify 中 Unleash 提供两种部署配置：
 
-### Unleash with PostgreSQL
-- **Database:** PostgreSQL
-- **Use case:** Standard deployments with managed database
-- **Components:**
-  - Unleash container
-  - PostgreSQL container
-  - Automatic database configuration and health checks
+### Unleash + PostgreSQL
+- **数据库：** PostgreSQL
+- **适用场景：** 使用托管数据库的标准部署
+- **组件：**
+  - Unleash 容器
+  - PostgreSQL 容器
+  - 自动完成数据库配置与健康检查
 
-### Unleash without Database
-- **Database:** External (user-provided)
-- **Use case:** Advanced deployments with existing database infrastructure or custom database configurations
-- **Components:**
-  - Unleash container
-  - Requires external database connection configuration
+### Unleash（不带数据库）
+- **数据库：** 外部（由用户提供）
+- **适用场景：** 已有数据库基础设施或需要自定义数据库配置的高级部署
+- **组件：**
+  - Unleash 容器
+  - 需要自行配置外部数据库连接
 
-## Screenshots
+## 截图
 
-<ZoomImage src="https://raw.githubusercontent.com/Unleash/unleash/main/.github/github_online_demo.svg" alt="Unleash Preview" />
+<ZoomImage src="https://raw.githubusercontent.com/Unleash/unleash/main/.github/github_online_demo.svg" alt="Unleash 预览" />
 
-## Links
+## 相关链接
 
-- [Official Website](https://getunleash.io)
+- [官方网站](https://getunleash.io)
 - [GitHub](https://github.com/unleash/unleash)

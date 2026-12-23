@@ -1,6 +1,6 @@
 ---
 title: "Redis Insight"
-description: "Official Redis GUI that lets you do both GUI- and CLI-based interactions in a fully-featured desktop GUI client."
+description: "Redis 官方 GUI，在一个功能完备的桌面客户端中同时提供图形界面与 CLI 两种交互方式。"
 og:
   description: "Here you can find the documentation for hosting Redis Insight with Coolify."
 category: "开发工具"
@@ -11,32 +11,33 @@ icon: "/docs-cn/coolify/images/services/redisinsight-logo.png"
 
 <ZoomImage src="/docs-cn/coolify/images/services/redisinsight-logo.png" />
 
-## What is Redis Insight?
+## Redis Insight 是什么？
 
-Redis Insight is the official GUI for Redis that lets you do both GUI- and CLI-based interactions in a fully-featured desktop GUI client. It provides intuitive tools for visualizing and optimizing data in Redis, making it easier to work with Redis databases through visual representations of your data structures, query performance analysis, and real-time monitoring.
+Redis Insight 是 Redis 的官方 GUI，在一个功能完备的桌面客户端中同时提供图形界面与 CLI 两种交互方式。它提供直观的工具，用于可视化并优化 Redis 中的数据：通过数据结构的可视化呈现、查询性能分析与实时监控，让你更轻松地使用 Redis 数据库。
 
-## How to connect to redis deployed through Coolify?
-### 1. Connect To Predefined Network 
+## 如何连接通过 Coolify 部署的 Redis？
+
+### 1. 连接到预定义网络
 <ZoomImage src="/docs-cn/coolify/images/services/redisinsight-guide1.webp" />
-1. Go to the "General Configuration" page of Redis insight service
-2. Enable the option "**Connect To Predefined Network**"
+1. 进入 Redis Insight 服务的 **General Configuration**（通用配置）页面
+2. 启用 **Connect To Predefined Network（连接到预定义网络）** 选项
 
 
-<Callout type="success" title="Tip">
+<Callout type="success" title="提示">
 
-From Coolify v4.0.0-beta.455 onward, this option is on by default.  
-If you deployed Redis Insight earlier, manually enable "**Connect To Predefined Network**."
+从 Coolify v4.0.0-beta.455 起，该选项默认开启。  
+如果你更早部署了 Redis Insight，请手动启用 **Connect To Predefined Network（连接到预定义网络）** 选项。
 
 </Callout>
 
 
-### 2. Get Redis URL
+### 2. 获取 Redis URL
 <ZoomImage src="/docs-cn/coolify/images/services/redisinsight-guide2.webp" />
-1. Go to the "General Configuration" page of Redis database you deployed through Coolify.
-2. Copy the "**Redis URL (Internal)**" and use it as database URL on Redis Insight dashboard
+1. 进入你通过 Coolify 部署的 Redis 数据库的 **General Configuration**（通用配置）页面。
+2. 复制 **Redis URL (Internal)**（内部 Redis URL），并在 Redis Insight 仪表盘中将其用作数据库 URL。
 
-## Links
+## 相关链接
 
-- [The official website](https://redis.io/insight?utm_source=coolify.io)
-- [Documentation](https://redis.io/docs/latest/operate/redisinsight?utm_source=coolify.io)
+- [官方网站](https://redis.io/insight?utm_source=coolify.io)
+- [文档](https://redis.io/docs/latest/operate/redisinsight?utm_source=coolify.io)
 - [GitHub](https://github.com/RedisInsight/RedisInsight?utm_source=coolify.io)

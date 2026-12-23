@@ -1,11 +1,11 @@
 ---
 title: "Create github"
-description: "Create an application from a private repository using GitHub App"
+description: "通过 GitHub App 从私有仓库创建应用"
 ---
 
 # Create github
 
-Create an application from a private repository using GitHub App
+通过 GitHub App 从私有仓库创建应用。
 
 ## 用法
 
@@ -17,60 +17,60 @@ coolify app create github
 
 | 选项 | 类型 | 必填 | 默认值 | 说明 |
 | :--- | :--- | :---: | :--- | :--- |
-| `--base-directory` | `string` | 否 | — | Base directory for the application |
-| `--build-command` | `string` | 否 | — | Custom build command |
-| `--build-pack` | `string` | 是 | — | Build pack: nixpacks, static, dockerfile, dockercompose (required) |
-| `--compose-domain` | `stringArray` | 否 | — | Docker Compose service domain in &lt;service&gt;=&lt;url&gt;[,&lt;url&gt;] format (repeatable) |
-| `--custom-internal-name` | `string` | 否 | — | Custom internal hostname |
-| `--description` | `string` | 否 | — | Application description |
-| `--destination-uuid` | `string` | 否 | — | Destination UUID if server has multiple destinations |
-| `--disable-build-cache` | `boolean` | 否 | `false` | Disable the build cache |
-| `--docker-images-to-keep` | `integer` | 否 | `0` | Number of Docker images to retain |
-| `--dockerfile-target-build` | `string` | 否 | — | Dockerfile target build stage |
-| `--domains` | `string` | 否 | — | Domain(s) for the application |
-| `--environment-name` | `string` | 否 | — | Environment name |
-| `--environment-uuid` | `string` | 否 | — | Environment UUID |
-| `--git-branch` | `string` | 是 | — | Git branch (required) |
-| `--git-commit-sha` | `string` | 否 | — | Specific commit SHA to deploy |
-| `--git-repository` | `string` | 是 | — | Git repository in format 'owner/repo' (required) |
-| `--github-app-uuid` | `string` | 是 | — | GitHub App UUID (required) |
-| `--gpu-count` | `string` | 否 | — | GPU count |
-| `--gpu-device-ids` | `string` | 否 | — | GPU device IDs |
-| `--gpu-driver` | `string` | 否 | — | GPU driver |
-| `--gpu-options` | `string` | 否 | — | GPU options |
-| `--health-check-enabled` | `boolean` | 否 | `false` | Enable health checks |
-| `--health-check-path` | `string` | 否 | — | Health check path |
-| `--include-source-commit-in-build` | `boolean` | 否 | `false` | Include the source commit in the build |
-| `--inject-build-args-to-dockerfile` | `boolean` | 否 | `false` | Inject build arguments into the Dockerfile |
-| `--install-command` | `string` | 否 | — | Custom install command |
-| `--instant-deploy` | `boolean` | 否 | `false` | Deploy immediately after creation |
-| `--is-consistent-container-name-enabled` | `boolean` | 否 | `false` | Use consistent container names |
-| `--is-env-sorting-enabled` | `boolean` | 否 | `false` | Sort environment variables |
-| `--is-git-lfs-enabled` | `boolean` | 否 | `false` | Enable Git LFS |
-| `--is-git-shallow-clone-enabled` | `boolean` | 否 | `false` | Use a shallow Git clone |
-| `--is-git-submodules-enabled` | `boolean` | 否 | `false` | Clone Git submodules |
-| `--is-gpu-enabled` | `boolean` | 否 | `false` | Enable GPU |
-| `--is-gzip-enabled` | `boolean` | 否 | `false` | Enable gzip compression |
-| `--is-log-drain-enabled` | `boolean` | 否 | `false` | Enable application log drain |
-| `--is-pr-deployments-public-enabled` | `boolean` | 否 | `false` | Make pull request deployments public |
-| `--is-preview-deployments-enabled` | `boolean` | 否 | `false` | Enable preview deployments |
-| `--is-raw-compose-deployment-enabled` | `boolean` | 否 | `false` | Deploy the raw Docker Compose definition |
-| `--is-stripprefix-enabled` | `boolean` | 否 | `false` | Enable path prefix stripping |
-| `--limits-cpus` | `string` | 否 | — | CPU limit |
-| `--limits-memory` | `string` | 否 | — | Memory limit |
-| `--max-restart-count` | `integer` | 否 | `0` | Maximum container restart count |
-| `--name` | `string` | 否 | — | Application name |
-| `--ports-exposes` | `string` | 是 | — | Exposed ports, e.g., '3000' or '3000,8080' (required) |
-| `--ports-mappings` | `string` | 否 | — | Port mappings (host:container) |
-| `--preview-url-template` | `string` | 否 | — | Preview URL template |
-| `--project-uuid` | `string` | 是 | — | Project UUID (required) |
-| `--publish-directory` | `string` | 否 | — | Publish directory for static builds |
-| `--server-uuid` | `string` | 是 | — | Server UUID (required) |
-| `--start-command` | `string` | 否 | — | Custom start command |
-| `--stop-grace-period` | `integer` | 否 | `0` | Container stop grace period in seconds |
-| `--tag` | `stringArray` | 否 | — | Tag to assign to the application (repeatable) |
-| `--tags` | `stringSlice` | 否 | — | Tags to assign to the application |
-| `--use-build-secrets` | `boolean` | 否 | `false` | Use Docker Build Secrets for build-time variables |
+| `--base-directory` | `string` | 否 | — | 应用的基础目录 |
+| `--build-command` | `string` | 否 | — | 自定义构建命令 |
+| `--build-pack` | `string` | 是 | — | 构建包：nixpacks、static、dockerfile、dockercompose（必填） |
+| `--compose-domain` | `stringArray` | 否 | — | Docker Compose 服务域名，格式为 &lt;service&gt;=&lt;url&gt;[,&lt;url&gt;]（可重复） |
+| `--custom-internal-name` | `string` | 否 | — | 自定义内部主机名 |
+| `--description` | `string` | 否 | — | 应用描述 |
+| `--destination-uuid` | `string` | 否 | — | 当服务器拥有多个目标（Destination）时使用的目标 UUID |
+| `--disable-build-cache` | `boolean` | 否 | `false` | 禁用构建缓存 |
+| `--docker-images-to-keep` | `integer` | 否 | `0` | 要保留的 Docker 镜像数量 |
+| `--dockerfile-target-build` | `string` | 否 | — | Dockerfile 目标构建阶段 |
+| `--domains` | `string` | 否 | — | 应用的域名（可多个） |
+| `--environment-name` | `string` | 否 | — | 环境名称 |
+| `--environment-uuid` | `string` | 否 | — | 环境 UUID |
+| `--git-branch` | `string` | 是 | — | Git 分支（必填） |
+| `--git-commit-sha` | `string` | 否 | — | 要部署的特定 commit SHA |
+| `--git-repository` | `string` | 是 | — | Git 仓库，格式为 'owner/repo'（必填） |
+| `--github-app-uuid` | `string` | 是 | — | GitHub App UUID（必填） |
+| `--gpu-count` | `string` | 否 | — | GPU 数量 |
+| `--gpu-device-ids` | `string` | 否 | — | GPU 设备 ID |
+| `--gpu-driver` | `string` | 否 | — | GPU 驱动 |
+| `--gpu-options` | `string` | 否 | — | GPU 选项 |
+| `--health-check-enabled` | `boolean` | 否 | `false` | 启用健康检查 |
+| `--health-check-path` | `string` | 否 | — | 健康检查路径 |
+| `--include-source-commit-in-build` | `boolean` | 否 | `false` | 在构建中包含源码 commit |
+| `--inject-build-args-to-dockerfile` | `boolean` | 否 | `false` | 将构建参数注入 Dockerfile |
+| `--install-command` | `string` | 否 | — | 自定义安装命令 |
+| `--instant-deploy` | `boolean` | 否 | `false` | 创建后立即部署 |
+| `--is-consistent-container-name-enabled` | `boolean` | 否 | `false` | 使用一致的容器名称 |
+| `--is-env-sorting-enabled` | `boolean` | 否 | `false` | 对环境变量排序 |
+| `--is-git-lfs-enabled` | `boolean` | 否 | `false` | 启用 Git LFS |
+| `--is-git-shallow-clone-enabled` | `boolean` | 否 | `false` | 使用 Git 浅克隆 |
+| `--is-git-submodules-enabled` | `boolean` | 否 | `false` | 克隆 Git 子模块 |
+| `--is-gpu-enabled` | `boolean` | 否 | `false` | 启用 GPU |
+| `--is-gzip-enabled` | `boolean` | 否 | `false` | 启用 gzip 压缩 |
+| `--is-log-drain-enabled` | `boolean` | 否 | `false` | 启用应用日志转发 |
+| `--is-pr-deployments-public-enabled` | `boolean` | 否 | `false` | 将 pull request 部署设为公开 |
+| `--is-preview-deployments-enabled` | `boolean` | 否 | `false` | 启用预览部署 |
+| `--is-raw-compose-deployment-enabled` | `boolean` | 否 | `false` | 按原始 Docker Compose 定义部署 |
+| `--is-stripprefix-enabled` | `boolean` | 否 | `false` | 启用路径前缀剥离 |
+| `--limits-cpus` | `string` | 否 | — | CPU 限制 |
+| `--limits-memory` | `string` | 否 | — | 内存限制 |
+| `--max-restart-count` | `integer` | 否 | `0` | 容器最大重启次数 |
+| `--name` | `string` | 否 | — | 应用名称 |
+| `--ports-exposes` | `string` | 是 | — | 暴露的端口，例如 '3000' 或 '3000,8080'（必填） |
+| `--ports-mappings` | `string` | 否 | — | 端口映射（host:container） |
+| `--preview-url-template` | `string` | 否 | — | 预览 URL 模板 |
+| `--project-uuid` | `string` | 是 | — | 项目 UUID（必填） |
+| `--publish-directory` | `string` | 否 | — | 静态构建的发布目录 |
+| `--server-uuid` | `string` | 是 | — | 服务器 UUID（必填） |
+| `--start-command` | `string` | 否 | — | 自定义启动命令 |
+| `--stop-grace-period` | `integer` | 否 | `0` | 容器停止宽限期（秒） |
+| `--tag` | `stringArray` | 否 | — | 分配给应用的标签（可重复） |
+| `--tags` | `stringSlice` | 否 | — | 分配给应用的标签 |
+| `--use-build-secrets` | `boolean` | 否 | `false` | 使用 Docker Build Secrets 管理构建期变量 |
 
 ## 查看当前帮助
 

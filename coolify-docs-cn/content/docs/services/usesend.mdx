@@ -1,6 +1,6 @@
 ---
 title: Usesend
-description: "Open-source email recall service."
+description: "开源邮件发送服务。"
 og:
   description: "useSend is an open source alternative to Resend, Sendgrid, Mailgun and Postmark etc."
 category: "邮件"
@@ -9,28 +9,28 @@ icon: "/docs-cn/coolify/images/services/usesend-logo.svg"
 
 # Usesend
 
-<ZoomImage src="/docs-cn/coolify/images/services/usesend-logo.svg" alt="Usesend logo" />
+<ZoomImage src="/docs-cn/coolify/images/services/usesend-logo.svg" alt="Usesend 标志" />
 
-## What is Usesend
+## Usesend 是什么？
 
-Usesend is an open-source alternative to Resend, Sendgrid, Mailgun and Postmark etc. Previously known as unsend.
+Usesend 是 Resend、Sendgrid、Mailgun、Postmark 等服务的开源替代品，前身为 unsend。
 
-There are some setup to be made, please refer to the [official documentation](https://docs.usesend.com/self-hosting/overview?utm_source=coolify.io) for more information.
+使用前需要进行一些设置，更多信息请参阅[官方文档](https://docs.usesend.com/self-hosting/overview?utm_source=coolify.io)。
 
-## Screenshots
+## 截图
 
-<ZoomImage src="/docs-cn/coolify/images/services/usesend-screenshot.webp" alt="Usesend screenshot" />
+<ZoomImage src="/docs-cn/coolify/images/services/usesend-screenshot.webp" alt="Usesend 截图" />
 
-## SMTP Configuration
+## SMTP 配置
 
-Running Usesend with SMTP support requires an additional relay component to handle incoming SMTP requests. This relay service binds to multiple ports supporting both SSL and TLS connections.
+以支持 SMTP 的方式运行 Usesend 需要一个额外的中继（relay）组件来处理传入的 SMTP 请求。该中继服务绑定多个端口，同时支持 SSL 与 TLS 连接。
 
-### Prerequisites
+### 前提条件
 
-Before configuring the SMTP relay, you need to add a certificate dumper to your Traefik proxy configuration to make Coolify's SSL certificates accessible to the relay:
+在配置 SMTP 中继之前，你需要先在 Traefik 代理配置中添加一个证书导出器（certificate dumper），让 Coolify 的 SSL 证书能够被中继服务访问：
 
-1. Navigate to **Server** → **Proxy** → **Configuration**
-2. Add the following certificate dumper configuration:
+1. 依次进入 **Server**（服务器）→ **Proxy**（代理）→ **Configuration**（配置）
+2. 添加以下证书导出器配置：
 
 ```yaml
 traefik-certs-dumper:
@@ -45,16 +45,16 @@ traefik-certs-dumper:
     - /data/coolify/certs:/output
 ```
 
-This service extracts Traefik-managed certificates and outputs them to `/data/coolify/certs/`, making them available for the SMTP relay to use for SSL and TLS connections.
+该服务会提取由 Traefik 管理的证书并输出到 `/data/coolify/certs/`，供 SMTP 中继在建立 SSL 与 TLS 连接时使用。
 
-### Adding the SMTP Relay Service
+### 添加 SMTP 中继服务
 
-Add the following service at the end of the compose file (by clicking on "Edit compose file" when adding the service):
+在添加服务时点击 **Edit compose file**（编辑 compose 文件），然后在 compose 文件末尾添加以下服务：
 
 
 <Callout type="info">
 
-Replace `###USESEND FQDN (e.g. usesend.example.com)###` with your unsend domain name in the configuration below.
+请在下方配置中把 `###USESEND FQDN (e.g. usesend.example.com)###` 替换为你的 Usesend 域名。
 
 </Callout>
 
@@ -96,30 +96,30 @@ Replace `###USESEND FQDN (e.g. usesend.example.com)###` with your unsend domain 
       start_period: 10s
 ```
 
-Then add those environment variables to the main Usesend service:
+然后把以下环境变量添加到主 Usesend 服务：
 
 ```yaml
       - SMTP_HOST=${SERVICE_FQDN_SMTP}
       - SMTP_USER=${SMTP_AUTH_USERNAME}
 ```
 
-### Using Usesend SMTP in Your Applications
+### 在你的应用中使用 Usesend SMTP
 
-Once the relay is deployed, configure your sending applications with the following settings:
+中继部署完成后，按以下设置配置你的发信应用：
 
-- **SMTP Host**: Your Usesend URL
-- **SMTP Port**: 465 (SSL) or 587 (TLS/STARTTLS)
-- **Username**: `usesend`
-- **Password**: Your Usesend API key (generated from the Usesend dashboard)
+- **SMTP Host**：你的 Usesend URL
+- **SMTP Port**：465（SSL）或 587（TLS/STARTTLS）
+- **Username**：`usesend`
+- **Password**：你的 Usesend API 密钥（在 Usesend 仪表盘中生成）
 
-The relay supports multiple ports for compatibility with different applications:
-- **Standard SMTP**: Ports 25, 587, 2587
-- **SSL/TLS**: Ports 465, 2465
+该中继支持多种端口，以兼容不同的应用：
+- **标准 SMTP**：端口 25、587、2587
+- **SSL/TLS**：端口 465、2465
 
-You can verify that emails are being sent successfully through Usesend's deliverability reports and message previews in the dashboard.
+你可以通过 Usesend 仪表盘中的送达率报告与消息预览，确认邮件是否成功发出。
 
-## Links
+## 相关链接
 
-- [Official Documentation](https://docs.usesend.com/self-hosting/overview?utm_source=coolify.io)
-- [Official Website ↗](https://usesend.com?utm_source=coolify.io)
+- [官方文档](https://docs.usesend.com/self-hosting/overview?utm_source=coolify.io)
+- [官方网站 ↗](https://usesend.com?utm_source=coolify.io)
 - [GitHub ↗](https://github.com/usesend/usesend)

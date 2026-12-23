@@ -1,6 +1,6 @@
 ---
 title: "Tailscale Client"
-description: "Zero-config WireGuard VPN client for secure mesh networking and encrypted connections."
+description: "零配置 WireGuard VPN 客户端，用于安全组网与加密连接。"
 og:
   description: "Connect services securely with Tailscale on Coolify featuring WireGuard VPN, mesh networking, zero-config setup, and encrypted peer-to-peer connections."
 category: "网络"
@@ -9,49 +9,49 @@ icon: "/docs-cn/coolify/images/services/tailscale-logo.svg"
 
 # Tailscale Client
 
-<ZoomImage src="/docs-cn/coolify/images/services/tailscale-logo.svg" alt="Tailscale Client Logo logo" />
+<ZoomImage src="/docs-cn/coolify/images/services/tailscale-logo.svg" alt="Tailscale Client 标志" />
 
-## What is Tailscale Client?
+## Tailscale Client 是什么？
 
-Tailscale securely connects your devices over the internet using WireGuard. It creates a secure mesh network between your devices, servers, and services with zero-configuration required. This client service allows your Coolify deployment to join your Tailscale network.
+Tailscale 基于 WireGuard，通过互联网安全地连接你的设备。它无需任何配置，即可在你的设备、服务器与服务之间构建安全的网格网络（mesh network）。该客户端服务可让你的 Coolify 部署加入你的 Tailscale 网络。
 
-## Features
+## 功能特性
 
-- Zero-config WireGuard VPN
-- Secure mesh networking
-- Encrypted peer-to-peer connections
-- Cross-platform support
-- Easy device management
-- Access control lists
-- MagicDNS for easy service discovery
+- 零配置 WireGuard VPN
+- 安全的网格网络
+- 加密的点对点连接
+- 跨平台支持
+- 简便的设备管理
+- 访问控制列表（ACL）
+- MagicDNS，轻松实现服务发现
 
-## Links
+## 相关链接
 
-- [Official Website](https://tailscale.com?utm_source=coolify.io)
-- [Documentation](https://tailscale.com/kb?utm_source=coolify.io)
+- [官方网站](https://tailscale.com?utm_source=coolify.io)
+- [文档](https://tailscale.com/kb?utm_source=coolify.io)
 - [GitHub](https://github.com/tailscale/tailscale?utm_source=coolify.io)
 
 
-## Firewall Considerations
+## 防火墙注意事项
 
-When using Tailscale together with Coolify, special attention must be paid to firewall rules — especially if you restrict SSH (port 22).
+在 Coolify 中使用 Tailscale 时，需要特别注意防火墙规则——尤其是在你限制 SSH（端口 22）的情况下。
 
-Coolify relies on SSH (port 22) to manage deployments, even when communicating with the same host. Blocking port 22 without proper exceptions will break internal functionality.
+即使与同一台主机通信，Coolify 也依赖 SSH（端口 22）来管理部署。如果没有恰当的例外规则，封禁端口 22 会破坏内部功能。
 
-### Local Firewall (Host Machine)
+### 本地防火墙（宿主机）
 
-If you deny incoming traffic on port 22 (`deny all`), you must explicitly allow **internal traffic** from your local Docker or system networks.
+如果你拒绝端口 22 的入站流量（`deny all`），必须显式放行来自本地 Docker 或系统网络的**内部流量**。
 
-Example:
+示例：
 
-- Allow port 22 from local subnets (Docker / internal interfaces)
-- Typical ranges include:
+- 放行来自本地子网（Docker / 内部接口）的端口 22 流量
+- 常见网段包括：
 
   - `172.16.0.0/12`
   - `192.168.0.0/16`
   - `10.0.0.0/8`
 
-Example rule (conceptual):
+规则示例（概念性）：
 
 ```
 ALLOW TCP 22 FROM 172.16.0.0/12
@@ -60,52 +60,47 @@ ALLOW TCP 22 FROM 10.0.0.0/8
 DENY  TCP 22 FROM ANY
 ```
 
-Reason:
+原因：
 
-- Coolify connects to itself via internal networking (Docker bridge or host interfaces)
-- Without these rules, self-SSH connections fail
+- Coolify 会通过内部网络（Docker 网桥或宿主机接口）连接自身
+- 缺少这些规则时，自我 SSH 连接会失败
 
 
-### Remote Server Firewall (Managed Servers)
+### 远程服务器防火墙（受管服务器）
 
-If Coolify deploys to external servers, similar logic applies:
+如果 Coolify 部署到外部服务器，逻辑类似：
 
-- You must allow SSH **only from the Coolify host**
+- 必须**仅允许来自 Coolify 宿主机**的 SSH 连接
   
-- Example:
+- 示例：
   
 ```
 ALLOW TCP 22 FROM <COOLIFY_SERVER_IP>
 DENY  TCP 22 FROM ANY
 ```
 
-Notes:
+说明：
 
-- Replace `<COOLIFY_SERVER_IP>` with the public or Tailscale IP of your Coolify instance
-- This ensures:
+- 将 `<COOLIFY_SERVER_IP>` 替换为你 Coolify 实例的公网 IP 或 Tailscale IP
+- 这样可以确保：
 
-  - Secure restricted SSH access
-  - Coolify can still deploy and manage services
+  - SSH 访问受到安全限制
+  - Coolify 仍能部署并管理各项服务
 
 
-### Tailscale Integration Notes
+### Tailscale 集成说明
 
-When using Tailscale:
+使用 Tailscale 时：
 
-- You can allow SSH via Tailscale IPs instead of public IPs
-- Example:
+- 你可以放行来自 Tailscale IP（而非公网 IP）的 SSH 连接
+- 示例：
 
 ```
 ALLOW TCP 22 FROM 100.x.x.x/10
 ```
 
-Advantages:
+优点：
 
-- No public exposure of SSH
-- Encrypted peer-to-peer communication
-- Simplified access control via Tailscale ACLs
-
-
-
-
-
+- SSH 不暴露到公网
+- 加密的点对点通信
+- 通过 Tailscale ACL 简化访问控制
