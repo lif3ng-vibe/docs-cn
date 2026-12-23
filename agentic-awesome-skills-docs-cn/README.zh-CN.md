@@ -3,9 +3,9 @@
 aaskills.tech（Agentic Awesome Skills 官方站）的中文镜像（非官方翻译）。
 
 - 原站：<https://aaskills.tech/>
-- 上游仓库：<https://github.com/sickn33/agentic-awesome-skills>（快照 `8d8669e`，2026-12-20）
+- 上游仓库：<https://github.com/sickn33/agentic-awesome-skills>（快照 `6cf6489` / v23.1.0，2026-12-23 增量同步；首轮快照 `8d8669e`，2026-12-20）
 - 部署路径：<https://lif3ng-vibe.github.io/docs-cn/agentic-awesome-skills/>
-- 任务：docs-cn hub issue #23
+- 任务：docs-cn hub issue #23（首轮全量）；issue #26（增量同步，S1 文档 + S2 技能目录已完成；S3 站点工程 v23 升级留待另立 run）
 
 ## 形态与范围
 
