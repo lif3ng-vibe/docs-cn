@@ -20,9 +20,13 @@ export function stripFrontmatter(text) {
   return { frontmatter: '', body: text };
 }
 
-/** 剥离围栏代码块（``` / ~~~，容忍未闭合——剥到文末），保留一个换行占位维持行结构。 */
+/** 剥离围栏代码块（``` / ~~~；未闭合的剥到文末），保留一个换行占位维持行结构。 */
 export function stripFences(text) {
-  return text.replace(/^[ \t]*(`{3,}|~{3,})[^\n]*\n[\s\S]*?(?:\n[ \t]*\1[^\n]*(?=\n|$)|$)/gm, '\n');
+  // 闭合围栏：起始行到同标记闭合行（闭合行独立成行；内容惰性匹配，绝不越过闭合行）
+  text = text.replace(/^([ \t]*)(`{3,}|~{3,})[^\n]*\n[\s\S]*?^[ \t]*\2[^\n]*$/gm, '\n');
+  // 未闭合围栏：剩余的起始行剥到文末（$ 无 m 语义在此分支已被 \\n\\s\\S*$ 锚定到串尾）
+  text = text.replace(/^([ \t]*)(`{3,}|~{3,})[^\n]*\n[\s\S]*$/gm, '\n');
+  return text;
 }
 
 /** 剥离行内代码 `…`（不跨行，与 markdown 语义一致）。 */

@@ -322,7 +322,13 @@
         {
           "root": "docs"
         }
-      ]
+      ],
+      "keep": [
+        "app/**",
+        "public/**",
+        "research/**"
+      ],
+      "note": "docs/app、docs/public、docs/research 为站点工程内部 README/素材/调研笔记（开发者面向，未入站点路由）；marketing-assets 归 public/"
     },
     {
       "slug": "openworker",

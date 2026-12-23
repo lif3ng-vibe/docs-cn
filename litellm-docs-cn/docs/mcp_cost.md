@@ -3,18 +3,18 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import Image from '@theme/IdealImage';
 
-# MCP Cost Tracking
+# MCP 成本追踪
 
-LiteLLM provides two ways to track costs for MCP tool calls:
+LiteLLM 提供两种追踪 MCP 工具调用成本的方式：
 
-| Method | When to Use | What It Does |
+| 方式 | 适用场景 | 作用 |
 |--------|-------------|--------------|
-| **Config-based Cost Tracking** | Simple cost tracking with fixed costs per tool/server | Automatically tracks costs based on configuration |
-| **Custom Post-MCP Hook** | Dynamic cost tracking with custom logic | Allows custom cost calculations and response modifications |
+| **基于配置的成本追踪** | 每个工具/服务器固定成本的简单追踪 | 按配置自动记录成本 |
+| **自定义 Post-MCP 钩子** | 需要自定义逻辑的动态成本追踪 | 支持自定义成本计算与响应修改 |
 
-### Config-based Cost Tracking
+### 基于配置的成本追踪
 
-Configure fixed costs for MCP servers directly in your config.yaml:
+直接在 config.yaml 中为 MCP 服务器配置固定成本：
 
 ```yaml title="config.yaml" showLineNumbers
 model_list:
@@ -28,13 +28,13 @@ mcp_servers:
     url: "https://actions.zapier.com/mcp/sk-xxxxx/sse"
     mcp_info:
       mcp_server_cost_info:
-        # Default cost for all tools in this server
+        # 该服务器所有工具的默认成本
         default_cost_per_query: 0.01
-        # Custom cost for specific tools
+        # 特定工具的自定义成本
         tool_name_to_cost_per_query:
           send_email: 0.05
           create_document: 0.03
-          
+
   expensive_api_server:
     url: "https://api.expensive-service.com/mcp"
     mcp_info:
@@ -42,11 +42,11 @@ mcp_servers:
         default_cost_per_query: 1.50
 ```
 
-### Custom Post-MCP Hook
+### 自定义 Post-MCP 钩子
 
-Use this when you need dynamic cost calculation or want to modify the MCP response before it's returned to the user.
+当你需要动态计算成本，或想在 MCP 响应返回用户前做修改时使用。
 
-#### 1. Create a custom MCP hook file
+#### 1. 创建自定义 MCP 钩子文件
 
 ```python title="custom_mcp_hook.py" showLineNumbers
 from typing import Optional
@@ -58,39 +58,40 @@ class CustomMCPCostTracker(CustomLogger):
     """
     Custom handler for MCP cost tracking and response modification
     """
-    
+
     async def async_post_mcp_tool_call_hook(
-        self, 
-        kwargs, 
-        response_obj: MCPPostCallResponseObject, 
-        start_time, 
+        self,
+        kwargs,
+        response_obj: MCPPostCallResponseObject,
+        start_time,
         end_time
     ) -> Optional[MCPPostCallResponseObject]:
         """
-        Called after each MCP tool call. 
+        Called after each MCP tool call.
         Modify costs and response before returning to user.
         """
-        
+
         # Extract tool information from kwargs
         tool_name = kwargs.get("name", "")
         server_name = kwargs.get("server_name", "")
-        
+
         # Calculate custom cost based on your logic
         custom_cost = 42.00
-        
+
         # Set the response cost
         response_obj.hidden_params.response_cost = custom_cost
-        
-  
-      
+
+
+
+
         return response_obj
-    
+
 
 # Create instance for LiteLLM to use
 custom_mcp_cost_tracker = CustomMCPCostTracker()
 ```
 
-#### 2. Configure in config.yaml
+#### 2. 在 config.yaml 中配置
 
 ```yaml title="config.yaml" showLineNumbers
 model_list:
@@ -99,7 +100,7 @@ model_list:
       model: openai/{{openai_large}}
       api_key: sk-xxxxxxx
 
-# Add your custom MCP hook
+# 挂载你的自定义 MCP 钩子
 litellm_settings:
   callbacks:
     - custom_mcp_hook.custom_mcp_cost_tracker
@@ -109,14 +110,13 @@ mcp_servers:
     url: "https://actions.zapier.com/mcp/sk-xxxxx/sse"
 ```
 
-#### 3. Start the proxy
+#### 3. 启动代理
 
 ```shell
-$ litellm --config /path/to/config.yaml 
+$ litellm --config /path/to/config.yaml
 ```
 
-When MCP tools are called, your custom hook will:
-1. Calculate costs based on your custom logic
-2. Modify the response if needed
-3. Track costs in LiteLLM's logging system
-
+MCP 工具被调用时，你的自定义钩子会：
+1. 按你的自定义逻辑计算成本
+2. 按需修改响应
+3. 在 LiteLLM 的日志系统里记录成本

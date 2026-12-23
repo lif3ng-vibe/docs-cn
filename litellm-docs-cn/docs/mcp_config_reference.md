@@ -1,41 +1,41 @@
-# MCP Configuration Reference
+# MCP 配置参考
 
-This is the canonical decision reference for connecting to LiteLLM's MCP Gateway: which endpoint to use, which transport to configure, and how the two layers of authentication fit together. Use the linked guides for setup steps and provider-specific requirements
+这是接入 LiteLLM MCP 网关的权威决策参考：用哪个端点、配哪种传输，以及两层认证如何配合。具体配置步骤与提供商要求见各链接指南
 
-Endpoint examples use `http://localhost:4000` as the proxy base URL; substitute your own. Set `LITELLM_API_KEY` to a key with access to the selected MCP servers. Selecting a server by URL or header narrows existing access; it does not grant access. See [MCP access grants](./mcp_grant_access) for key and team setup
+端点示例以 `http://localhost:4000` 作为代理地址，请替换成你自己的。把 `LITELLM_API_KEY` 设为一把能访问所选 MCP 服务器的密钥。按 URL 或请求头选择服务器是在收窄既有访问权限，并不会授予新权限；密钥与团队的授权见 [MCP 访问授权](./mcp_grant_access)
 
-## Protocol version
+## 协议版本
 
-The gateway and upstream MCP servers negotiate a protocol version during `initialize`. LiteLLM v1.101.0 (`18243cd7`) pins MCP SDK 1.28.1; a gateway initialization on that release negotiated `2025-11-25`. LiteLLM v1.103.0-rc.1 (`ccf5e8c9`) pins SDK 2.2.0. An SDK pin or negotiated version alone does not establish support for every optional protocol capability; inspect the `capabilities` returned by the endpoint you use
+网关与上游 MCP 服务器在 `initialize` 阶段协商协议版本。LiteLLM v1.101.0（`18243cd7`）锁定 MCP SDK 1.28.1，该版本上的一次网关初始化协商到 `2025-11-25`；LiteLLM v1.103.0-rc.1（`ccf5e8c9`）锁定 SDK 2.2.0。仅凭 SDK 锁定版本或协商到的版本号，不能断言所有可选协议能力都受支持——请检查你所连端点返回的 `capabilities`
 
-There is no supported per-server `spec_version` configuration field. The legacy delegated-auth discovery probe sends `2025-06-18`; that probe is separate from client and upstream SDK negotiation
+不存在按服务器配置 `spec_version` 的受支持字段。旧版委托认证（delegated-auth）发现探测发送 `2025-06-18`；该探测与客户端及上游 SDK 的协商是两回事
 
-## Two layers of authentication
+## 两层认证
 
-Gateway and upstream authentication are configured separately. Keep their credentials separate
+网关认证与上游认证分开配置，凭据也请分开保管
 
-1. **Gateway authentication (client to LiteLLM).** Your LiteLLM virtual key. Send it in the `x-litellm-api-key` header (`x-litellm-api-key: Bearer <key>`). `Authorization: Bearer sk-...` also works, but for MCP traffic prefer `x-litellm-api-key` so the `Authorization` header stays free for OAuth tokens and upstream credentials. Use the dedicated header when sending a separate upstream bearer token
-2. **Upstream authentication (LiteLLM to the MCP server).** Configured per server via `auth_type` (static keys, OAuth, SigV4, and so on), or supplied per request by the client via `x-mcp-{server_alias}-{header_name}` headers. See [Upstream auth matrix](#upstream-auth-matrix)
+1. **网关认证（客户端到 LiteLLM）。** 用你的 LiteLLM 虚拟密钥，放在 `x-litellm-api-key` 请求头里（`x-litellm-api-key: Bearer <key>`）。`Authorization: Bearer sk-...` 也能用，但 MCP 流量建议用 `x-litellm-api-key`，把 `Authorization` 头留给 OAuth 令牌与上游凭据。需要单独发送上游 bearer 令牌时务必用专用头
+2. **上游认证（LiteLLM 到 MCP 服务器）。** 按服务器用 `auth_type` 配置（静态密钥、OAuth、SigV4 等），或由客户端按请求经 `x-mcp-{server_alias}-{header_name}` 请求头提供。见[上游认证矩阵](#upstream-auth-matrix)
 
-If you see your LiteLLM key arriving at the upstream MCP server (the debug headers show `SAME_AS_LITELLM_KEY`), you have put the LiteLLM key in `Authorization` on a server that forwards `Authorization` upstream. Move it to `x-litellm-api-key`. See [Debugging OAuth](./mcp_oauth#oauth-调试)
+如果你在调试头里看到上游 MCP 服务器收到的是你的 LiteLLM 密钥（显示 `SAME_AS_LITELLM_KEY`），说明你把 LiteLLM 密钥放进了 `Authorization`，而该服务器会把 `Authorization` 原样转发到上游。把它挪到 `x-litellm-api-key`。参见[调试 OAuth](./mcp_oauth#oauth-调试)
 
-## Endpoint matrix
+## 端点矩阵
 
-| Endpoint | Protocol | Use when | Required headers | Server scope | Expected response |
+| 端点 | 协议 | 适用场景 | 所需请求头 | 服务器范围 | 预期响应 |
 |----------|----------|----------|------------------|--------------|-------------------|
-| `/mcp` | MCP JSON-RPC (streamable HTTP) | A direct MCP client (Claude Desktop/Code, Cursor, MCP Inspector, FastMCP) should see every server the key can access | `x-litellm-api-key: Bearer sk-...`; optionally `x-mcp-servers: <name1>,<group1>` to narrow the set | All servers the key/team is permitted to use, optionally narrowed by `x-mcp-servers` | MCP `initialize` / `tools/list` / `tools/call` JSON-RPC responses; tool names are prefixed with the server alias (e.g. `github_mcp-search_issues`) |
-| `/{server_name}/mcp` | MCP JSON-RPC (streamable HTTP) | A direct MCP client should see exactly one server (or a comma-separated list `/{name1,name2}/mcp`) | `x-litellm-api-key: Bearer sk-...` | The named server(s), toolset, or access group only | Same JSON-RPC responses, scoped to that server |
-| `/toolset/{toolset_name}/mcp` | MCP JSON-RPC (streamable HTTP) | A direct MCP client should see exactly the tools in a [toolset](./mcp_toolsets) | `x-litellm-api-key: Bearer sk-...` | The named toolset | Same JSON-RPC responses, scoped to the toolset |
-| `server_url: "litellm_proxy"` inside `tools` | LLM API (`/v1/responses` or `/v1/chat/completions`) | The LLM should discover and execute MCP tools during a completion. `litellm_proxy` is a literal sentinel, never a URL | `Authorization: Bearer sk-...` on the LLM request; per-server upstream creds via `x-mcp-...` headers or the tool's `headers` object | All permitted servers, or use `litellm_proxy/mcp/<server_alias>` for a server or toolset | Responses / Chat Completions output; `require_approval: "never"` enables execution of model-selected tools |
-| `GET /v1/mcp/server` | REST | List configured servers and fetch a real `server_id` / `server_name` | `Authorization: Bearer sk-...` or `x-litellm-api-key: sk-...` | All servers visible to the key | JSON array of server objects |
-| `GET /mcp-rest/tools/list` | REST | List tools over plain HTTP without an LLM or MCP client | Same as above | All accessible servers, or one with `?server_id=` | JSON object with `tools`, `error`, and `message`; see [MCP REST API](./mcp_rest_api) |
-| `POST /mcp-rest/tools/call` | REST | Execute one known tool over plain HTTP | Same as above, plus `Content-Type: application/json` | The server named by the required `server_id` body field | JSON tool result; see [MCP REST API](./mcp_rest_api) for error shapes |
+| `/mcp` | MCP JSON-RPC（streamable HTTP） | 直接的 MCP 客户端（Claude Desktop/Code、Cursor、MCP Inspector、FastMCP）要看到密钥可访问的全部服务器 | `x-litellm-api-key: Bearer sk-...`；可选 `x-mcp-servers: <name1>,<group1>` 收窄范围 | 密钥/团队有权使用的全部服务器，可用 `x-mcp-servers` 收窄 | MCP `initialize` / `tools/list` / `tools/call` JSON-RPC 响应；工具名带服务器别名前缀（如 `github_mcp-search_issues`） |
+| `/{server_name}/mcp` | MCP JSON-RPC（streamable HTTP） | 直接的 MCP 客户端只看一个服务器（或逗号分隔列表 `/{name1,name2}/mcp`） | `x-litellm-api-key: Bearer sk-...` | 仅指定服务器、工具集或访问组 | 相同的 JSON-RPC 响应，限定在该服务器 |
+| `/toolset/{toolset_name}/mcp` | MCP JSON-RPC（streamable HTTP） | 直接的 MCP 客户端只看某个[工具集](./mcp_toolsets)里的工具 | `x-litellm-api-key: Bearer sk-...` | 指定工具集 | 相同的 JSON-RPC 响应，限定在该工具集 |
+| `tools` 内的 `server_url: "litellm_proxy"` | LLM API（`/v1/responses` 或 `/v1/chat/completions`） | 让 LLM 在一次补全中发现并执行 MCP 工具。`litellm_proxy` 是字面哨兵值，不是 URL | LLM 请求带 `Authorization: Bearer sk-...`；按服务器上游凭据经 `x-mcp-...` 头或工具的 `headers` 对象提供 | 全部有权服务器，或用 `litellm_proxy/mcp/<server_alias>` 指定服务器或工具集 | Responses / Chat Completions 输出；`require_approval: "never"` 允许直接执行模型选中的工具 |
+| `GET /v1/mcp/server` | REST | 列出已配置的服务器，取真实 `server_id` / `server_name` | `Authorization: Bearer sk-...` 或 `x-litellm-api-key: sk-...` | 密钥可见的全部服务器 | 服务器对象 JSON 数组 |
+| `GET /mcp-rest/tools/list` | REST | 不经 LLM 或 MCP 客户端，走纯 HTTP 列出工具 | 同上 | 全部可访问服务器，或用 `?server_id=` 指定一个 | 含 `tools`、`error`、`message` 的 JSON 对象；见 [MCP REST API](./mcp_rest_api) |
+| `POST /mcp-rest/tools/call` | REST | 走纯 HTTP 执行一个已知工具 | 同上，另加 `Content-Type: application/json` | 必填的 `server_id` 请求体字段指定的服务器 | JSON 工具结果；错误形态见 [MCP REST API](./mcp_rest_api) |
 
-Selection rule in one sentence: MCP-speaking clients connect to `/mcp` (all permitted servers) or `/{server_name}/mcp` (one server); LLM-driven tool use inside `/v1/responses` or `/v1/chat/completions` uses the literal `server_url: "litellm_proxy"`; and scripted HTTP calls without an MCP client use `/mcp-rest/*`
+一句话选择规则：会说 MCP 的客户端连 `/mcp`（全部有权服务器）或 `/{server_name}/mcp`（单服务器）；在 `/v1/responses` 或 `/v1/chat/completions` 里由 LLM 驱动的工具使用，用字面量 `server_url: "litellm_proxy"`；没有 MCP 客户端的脚本化 HTTP 调用用 `/mcp-rest/*`
 
-Use `litellm_proxy` inside requests sent to LiteLLM's LLM API. The accepted aggregate form `litellm_proxy/mcp` has the same purpose; standardize new examples on `litellm_proxy`. For a server or toolset, use `litellm_proxy/mcp/<name>`. These selectors are not network URLs. When calling a hosted LLM API directly, supply a reachable `https://<proxy-host>/mcp` URL instead
+`litellm_proxy` 用在发给 LiteLLM LLM API 的请求里。聚合形式 `litellm_proxy/mcp` 用途相同，但新示例请统一用 `litellm_proxy`；指定服务器或工具集用 `litellm_proxy/mcp/<name>`。这些选择器不是网络 URL——直接调用托管 LLM API 时，要提供可访问的 `https://<proxy-host>/mcp` 地址
 
-A minimal direct-client request, useful as a smoke test:
+一个最小的直连客户端请求，可用作冒烟测试：
 
 ```bash
 curl -s -X POST http://localhost:4000/mcp \
@@ -45,70 +45,70 @@ curl -s -X POST http://localhost:4000/mcp \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}'
 ```
 
-Expected: a JSON-RPC `result` whose `tools` array contains prefixed tool names from reachable servers the key can access. Inspect per-server outcomes in `result._meta` when an upstream returns no tools. A `401` means the gateway credential is wrong; a `404` on `/{server_name}/mcp` means the server name, toolset, or access group does not exist
+预期得到 JSON-RPC `result`，其 `tools` 数组包含密钥可访问服务器返回的带前缀工具名。某个上游没有返回工具时，可在 `result._meta` 里查看按服务器的结果。`401` 表示网关凭据错误；`/{server_name}/mcp` 返回 `404` 表示该服务器名、工具集或访问组不存在
 
-## Transport matrix
+## 传输矩阵 {#transport-matrix}
 
-`transport` describes how LiteLLM connects to the upstream MCP server. Clients always reach LiteLLM over streamable HTTP regardless of the upstream transport
+`transport` 描述 LiteLLM 如何连接上游 MCP 服务器。客户端始终经 streamable HTTP 访问 LiteLLM，与上游传输方式无关
 
-When `transport` is omitted in `config.yaml`, the loader defaults to `http` (streamable HTTP). The management API create/update request models default to `sse`. Set `transport` explicitly in both entry points to avoid relying on different defaults
+`config.yaml` 里省略 `transport` 时，加载器默认 `http`（streamable HTTP）；管理 API 的创建/更新请求模型默认 `sse`。两个入口都请显式设置 `transport`，避免依赖不同的默认值
 
 ```yaml title="config.yaml: the three transports side by side" showLineNumbers
 mcp_servers:
-  # Streamable HTTP (default): url required
+  # Streamable HTTP（默认）：需要 url
   deepwiki_mcp:
     url: "https://mcp.deepwiki.com/mcp"
     transport: "http"
 
-  # SSE: url required, transport must be set explicitly
+  # SSE：需要 url，transport 必须显式设置
   legacy_mcp:
     url: "https://your-sse-server.example.com/sse"
     transport: "sse"
 
-  # stdio: command required, url unused; LiteLLM launches the process
+  # stdio：需要 command，url 不使用；由 LiteLLM 启动进程
   everything_mcp:
     transport: "stdio"
     command: "npx"
     args: ["-y", "@modelcontextprotocol/server-everything@2026.8.31"]
 ```
 
-| Transport | Required fields | When to use | Expected behavior |
+| 传输 | 必填字段 | 适用场景 | 预期行为 |
 |-----------|-----------------|-------------|-------------------|
-| `http` (YAML default) | `url` | Any modern remote MCP server; this is the MCP streamable HTTP transport | LiteLLM POSTs JSON-RPC to `url` and streams responses |
-| `sse` | `url`, `transport: "sse"` | Legacy servers that only expose an SSE endpoint | LiteLLM opens an SSE stream to `url` |
-| `stdio` | `transport: "stdio"`, `command`; optional `args`, `env` | Local MCP servers launched as a subprocess on the proxy host | LiteLLM spawns `command` and speaks MCP over stdin/stdout. Per-request headers can be mapped into `env` with `${X-HEADER-NAME}` syntax; see [header-to-env forwarding](./mcp#将请求头传入-stdio-环境变量) |
+| `http`（YAML 默认） | `url` | 任何现代远程 MCP 服务器；即 MCP streamable HTTP 传输 | LiteLLM 向 `url` POST JSON-RPC 并流式接收响应 |
+| `sse` | `url`、`transport: "sse"` | 只暴露 SSE 端点的旧式服务器 | LiteLLM 到 `url` 打开 SSE 流 |
+| `stdio` | `transport: "stdio"`、`command`；可选 `args`、`env` | 在代理宿主机上以子进程启动的本地 MCP 服务器 | LiteLLM 拉起 `command` 并经 stdin/stdout 说 MCP。按请求头可用 `${X-HEADER-NAME}` 语法映射进 `env`；见[请求头到环境变量转发](./mcp#将请求头传入-stdio-环境变量) |
 
-Replace the SSE URL with a running legacy SSE server. The stdio example requires Node.js and `npx` on the proxy host and launches the pinned demonstration server; it is a connectivity control. Use your own server command for production
+SSE 示例请替换成一个在跑的旧式 SSE 服务器。stdio 示例要求代理宿主机装有 Node.js 与 `npx`，并拉起该锁定版本的演示服务器——它是一条连通性对照，生产环境请用你自己的服务器命令
 
-In the UI (MCP Servers, Add New MCP Server) the same three transports appear as Streamable HTTP, SSE, and Standard Input/Output (stdio), and stdio config is pasted as JSON
+在 UI（MCP Servers → Add New MCP Server）里，同样的三种传输显示为 Streamable HTTP、SSE 与 Standard Input/Output（stdio），stdio 配置以 JSON 粘贴
 
-## Upstream auth matrix
+## 上游认证矩阵 {#upstream-auth-matrix}
 
-`auth_type` selects how LiteLLM authenticates to the upstream MCP server. The YAML below configures upstream credentials. Clients still authenticate to the gateway separately. Replace example endpoints, register the required OAuth client, and set each referenced secret in the proxy environment before starting it
+`auth_type` 决定 LiteLLM 如何向上游 MCP 服务器认证。下面的 YAML 配置的是上游凭据；客户端仍需另行向网关认证。启动前请替换示例端点、注册所需的 OAuth 客户端，并在代理环境里设好各引用的密钥
 
 ```yaml title="config.yaml: upstream auth side by side" showLineNumbers
 mcp_servers:
-  # 1. none: server needs no credentials
+  # 1. none：服务器不需要凭据
   open_server:
     url: "https://mcp.example.com/mcp"
     transport: "http"
     auth_type: "none"
 
-  # 2. Static API key: sent as X-API-Key
+  # 2. 静态 API 密钥：以 X-API-Key 发送
   api_key_server:
     url: "https://mcp.example.com/mcp"
     transport: "http"
     auth_type: "api_key"
     auth_value: os.environ/MCP_API_KEY          # -> X-API-Key: <value>
 
-  # 3. Static bearer token: sent as Authorization: Bearer
+  # 3. 静态 bearer 令牌：以 Authorization: Bearer 发送
   bearer_server:
     url: "https://mcp.example.com/mcp"
     transport: "http"
     auth_type: "bearer_token"
     auth_value: os.environ/MCP_BEARER_TOKEN     # -> Authorization: Bearer <value>
 
-  # 4. Interactive OAuth (PKCE): each user signs in via browser
+  # 4. 交互式 OAuth（PKCE）：每个用户经浏览器登录
   oauth_interactive_server:
     url: "https://mcp.example.com/mcp"
     transport: "http"
@@ -117,7 +117,7 @@ mcp_servers:
     client_id: os.environ/OAUTH_CLIENT_ID
     client_secret: os.environ/OAUTH_CLIENT_SECRET
 
-  # 5. M2M OAuth (client_credentials): LiteLLM fetches and refreshes the token
+  # 5. M2M OAuth（client_credentials）：LiteLLM 获取并刷新令牌
   oauth_m2m_server:
     url: "https://mcp.example.com/mcp"
     transport: "http"
@@ -128,7 +128,7 @@ mcp_servers:
     token_url: "https://auth.example.com/oauth/token"
     scopes: ["tool.read", "tool.write"]
 
-  # 6. OBO / delegated (RFC 8693 token exchange): user's token exchanged per request
+  # 6. OBO / 委托（RFC 8693 令牌交换）：每个请求交换用户令牌
   obo_server:
     url: "https://mcp.example.com/mcp"
     transport: "http"
@@ -139,39 +139,39 @@ mcp_servers:
     audience: "https://mcp.example.com"
 ```
 
-| `auth_type` | Header LiteLLM sends upstream | Credential source | Use when | Setup guide |
+| `auth_type` | LiteLLM 发往上游的请求头 | 凭据来源 | 适用场景 | 配置指南 |
 |-------------|-------------------------------|-------------------|----------|-----------|
-| `none` (or omitted) | No auth header generated from `auth_type` | n/a | Open or network-protected servers | |
-| `api_key` | `X-API-Key: <auth_value>` | `auth_value` | Server expects a key header | |
-| `bearer_token` | `Authorization: Bearer <auth_value>` | `auth_value` | Server expects a static bearer token | |
-| `basic` | `Authorization: Basic <base64(auth_value)>` | `auth_value` as raw `username:password` | Server uses HTTP Basic | |
-| `authorization` | `Authorization: <auth_value>` verbatim | `auth_value` | Server needs a nonstandard scheme | |
-| `token` | `Authorization: token <auth_value>` | `auth_value` | GitHub-style token scheme | |
-| `oauth2` + `oauth2_flow: authorization_code` | `Authorization: Bearer <per-user token>` | Interactive PKCE sign-in per user | Human users must consent individually | [MCP OAuth](./mcp_oauth#交互式-oauthpkce) |
-| `oauth2` + `oauth2_flow: client_credentials` | `Authorization: Bearer <M2M token>` | LiteLLM fetches, caches, refreshes | Backend services, no human in the loop | [MCP OAuth M2M](./mcp_oauth#机器对机器m2m认证) |
-| `oauth2_token_exchange` | `Authorization: Bearer <exchanged token>` | Caller token exchanged using RFC 8693 or the Entra OBO profile | On-behalf-of / delegated access | [MCP OBO Auth](./mcp_obo_auth) |
-| `oauth2_id_jag` | `Authorization: Bearer <ID-JAG assertion-derived token>` | Okta ID-JAG two-leg exchange | Okta AI agent token exchange | [MCP ID-JAG](./mcp_id_jag) |
-| `true_passthrough` / `oauth_delegate` | The caller's own token, forwarded | Client request | Upstream must see the end user's token untouched | [MCP OAuth Passthrough](./mcp_oauth_passthrough) |
-| `aws_sigv4` | Per-request SigV4 signature | AWS credentials or boto3 chain | AWS Bedrock AgentCore servers | [MCP AWS SigV4](./mcp_aws_sigv4) |
+| `none`（或省略） | 不因 `auth_type` 生成认证头 | 无 | 开放或靠网络防护的服务器 | |
+| `api_key` | `X-API-Key: <auth_value>` | `auth_value` | 服务器要求密钥请求头 | |
+| `bearer_token` | `Authorization: Bearer <auth_value>` | `auth_value` | 服务器要求静态 bearer 令牌 | |
+| `basic` | `Authorization: Basic <base64(auth_value)>` | `auth_value` 为原始 `username:password` | 服务器使用 HTTP Basic | |
+| `authorization` | `Authorization: <auth_value>` 原样 | `auth_value` | 服务器需要非标准 scheme | |
+| `token` | `Authorization: token <auth_value>` | `auth_value` | GitHub 风格 token scheme | |
+| `oauth2` + `oauth2_flow: authorization_code` | `Authorization: Bearer <per-user token>` | 每用户交互式 PKCE 登录 | 人类用户需逐个授权 | [MCP OAuth](./mcp_oauth#交互式-oauthpkce) |
+| `oauth2` + `oauth2_flow: client_credentials` | `Authorization: Bearer <M2M token>` | LiteLLM 获取、缓存并刷新 | 后端服务，无人工参与 | [MCP OAuth M2M](./mcp_oauth#机器对机器m2m认证) |
+| `oauth2_token_exchange` | `Authorization: Bearer <exchanged token>` | 用 RFC 8693 或 Entra OBO profile 交换调用方令牌 | 代表他人（on-behalf-of）/ 委托访问 | [MCP OBO Auth](./mcp_obo_auth) |
+| `oauth2_id_jag` | `Authorization: Bearer <ID-JAG assertion-derived token>` | Okta ID-JAG 两步交换 | Okta AI 智能体令牌交换 | [MCP ID-JAG](./mcp_id_jag) |
+| `true_passthrough` / `oauth_delegate` | 调用方自己的令牌，原样转发 | 客户端请求 | 上游必须看到未经改动的终端用户令牌 | [MCP OAuth Passthrough](./mcp_oauth_passthrough) |
+| `aws_sigv4` | 每请求 SigV4 签名 | AWS 凭据或 boto3 链 | AWS Bedrock AgentCore 服务器 | [MCP AWS SigV4](./mcp_aws_sigv4) |
 
-`auth_type: oauth2` requires an explicit `oauth2_flow`; missing or invalid values prevent YAML startup. Use `authorization_code` for per-user consent or `client_credentials` for a service identity. Omit the interactive client ID/secret only when the upstream supports dynamic client registration; see [interactive setup and redirects](./mcp_oauth#交互式-oauthpkce)
+`auth_type: oauth2` 必须显式配 `oauth2_flow`；缺失或非法值会阻止 YAML 启动。按用户授权用 `authorization_code`，服务身份用 `client_credentials`。仅当上游支持动态客户端注册时才可省略交互式 client ID/secret；见[交互式配置与重定向](./mcp_oauth#交互式-oauthpkce)
 
-For a token on a different header, reuse [`upstream_token_header`](./mcp_oauth#在其他请求头中携带令牌) alongside `static_headers`. For Microsoft Entra ID, follow the existing [`token_exchange_profile: entra_obo` guide](./mcp_obo_auth#microsoft-entra-idazure-ad). Gateway admission, upstream token exchange, and server access grants are separate requirements
+令牌在其他请求头时，用 [`upstream_token_header`](./mcp_oauth#在其他请求头中携带令牌) 配合 `static_headers`。Microsoft Entra ID 参考[`token_exchange_profile: entra_obo` 指南](./mcp_obo_auth#microsoft-entra-idazure-ad)。网关准入、上游令牌交换与服务器访问授权是三项独立的要求
 
-For complete static credential inputs, see [non-OAuth authentication](./mcp_authentication). The header column describes the managed SSE/HTTP transport path. The OpenAPI-tool path emits `Authorization: ApiKey <value>` instead of `X-API-Key` for `auth_type: api_key`
+完整的静态凭据输入见[非 OAuth 认证](./mcp_authentication)。表中请求头一列描述的是托管 SSE/HTTP 传输路径；OpenAPI 工具路径在 `auth_type: api_key` 时发的是 `Authorization: ApiKey <value>` 而非 `X-API-Key`
 
-Two more ways to send upstream credentials that do not involve `auth_type`:
+还有两种不经过 `auth_type` 的上游凭据传递方式：
 
-- **Static headers**: `static_headers: {X-API-Key: "...", X-Custom: "..."}` on the server config attaches fixed headers to every upstream request
-- **Client-supplied per-server headers**: clients send `x-mcp-{server_alias}-{header_name}` (e.g. `x-mcp-github_mcp-authorization: Bearer gho_...`) and LiteLLM forwards `{header_name}` to that server only. This is the supported client-side credential mechanism
+- **静态请求头**：服务器配置上的 `static_headers: {X-API-Key: "...", X-Custom: "..."}` 会给每个上游请求附加固定请求头
+- **客户端按服务器提供的请求头**：客户端发 `x-mcp-{server_alias}-{header_name}`（如 `x-mcp-github_mcp-authorization: Bearer gho_...`），LiteLLM 只把 `{header_name}` 转发给那台服务器。这是受支持的客户端侧凭据机制
 
-### Deprecated: `x-mcp-auth`
+### 已废弃：`x-mcp-auth`
 
-The global `x-mcp-auth` header (one credential broadcast to every MCP server on the request) is deprecated. Replace it with the per-server form `x-mcp-{server_alias}-{header_name}`, which scopes each credential to one server. `x-mcp-auth` still works today (its header name can be renamed via `mcp_client_side_auth_header_name` in `general_settings` or the `LITELLM_MCP_CLIENT_SIDE_AUTH_HEADER_NAME` env var), but new setups should not use it
+全局 `x-mcp-auth` 请求头（一份凭据广播给请求上的每台 MCP 服务器）已废弃。请改用按服务器的 `x-mcp-{server_alias}-{header_name}`，把每份凭据限定到一台服务器。`x-mcp-auth` 目前仍可用（头名可经 `general_settings` 的 `mcp_client_side_auth_header_name` 或环境变量 `LITELLM_MCP_CLIENT_SIDE_AUTH_HEADER_NAME` 改名），但新配置不应再使用
 
-## Common client configs
+## 常见客户端配置
 
-For Cursor, use a network URL and match the credential header to the configured `github_mcp` alias. Replace the key and token placeholders. For Claude Code, use the [CLI setup guide](./tutorials/claude_mcp)
+Cursor 用网络 URL，凭据请求头与已配置的 `github_mcp` 别名对应；请替换密钥与令牌占位符。Claude Code 见 [CLI 配置指南](./tutorials/claude_mcp)
 
 ```json title="Cursor mcpServers entry" showLineNumbers
 {
@@ -187,7 +187,7 @@ For Cursor, use a network URL and match the credential header to the configured 
 }
 ```
 
-LLM-driven tool use on the proxy's Responses API (note `server_url` is the literal string `litellm_proxy`):
+代理 Responses API 上由 LLM 驱动的工具使用（注意 `server_url` 是字面字符串 `litellm_proxy`）：
 
 ```bash title="Responses API with MCP tools" showLineNumbers
 curl -s http://localhost:4000/v1/responses \
@@ -207,7 +207,7 @@ curl -s http://localhost:4000/v1/responses \
   }'
 ```
 
-Scripted REST calls can reuse `deepwiki_mcp` from the HTTP example above. First discover the server and tool, then call it. Use the returned `server_id` if your server has a different name or alias
+脚本化 REST 调用可复用上文 HTTP 示例里的 `deepwiki_mcp`：先发现服务器与工具，再调用。服务器名或别名不同就用返回的 `server_id`
 
 ```bash title="MCP REST API" showLineNumbers
 curl -sS http://localhost:4000/v1/mcp/server \
@@ -222,14 +222,14 @@ curl -sS -X POST http://localhost:4000/mcp-rest/tools/call \
   -d '{"server_id":"deepwiki_mcp","name":"read_wiki_structure","arguments":{"repoName":"BerriAI/litellm"}}'
 ```
 
-Expect a tool result containing the repository's wiki structure. Omitting `server_id` returns `400 missing_parameter`, even if the tool name is prefixed. Use `{}` for tools without arguments; do not pass `null`
+预期得到包含该仓库 wiki 结构的工具结果。省略 `server_id` 会返回 `400 missing_parameter`，即使工具名带了前缀。无参数的工具用 `{}`，不要传 `null`
 
-## Related docs
+## 相关文档
 
-- [MCP Overview](./mcp): adding servers via UI or config.yaml, full field reference
-- [Using your MCP](./mcp_usage): Responses API, Cursor, and SDK walkthroughs
-- [MCP REST API](./mcp_rest_api): `/mcp-rest/*` request/response details and error shapes
-- [MCP Permission Management](./mcp_control): `allowed_tools` / `disallowed_tools`, per-key tool permissions, and pinning a server's tool list, descriptions, and input schemas (`pinned_tools`, `POST` / `DELETE /v1/mcp/server/{server_id}/pin`)
-- [MCP Guardrails](./mcp_guardrail): `pre_mcp_call` guardrails on tool arguments and on upstream tool descriptions at discovery
-- [MCP OAuth](./mcp_oauth), [MCP OBO Auth](./mcp_obo_auth), [MCP OAuth Passthrough](./mcp_oauth_passthrough), [MCP AWS SigV4](./mcp_aws_sigv4)
-- [MCP Troubleshooting](./mcp_troubleshoot): debug headers and hop-by-hop isolation
+- [MCP 概览](./mcp)：经 UI 或 config.yaml 添加服务器，完整字段参考
+- [使用你的 MCP](./mcp_usage)：Responses API、Cursor 与 SDK 演练
+- [MCP REST API](./mcp_rest_api)：`/mcp-rest/*` 请求/响应细节与错误形态
+- [MCP 权限管理](./mcp_control)：`allowed_tools` / `disallowed_tools`、按密钥的工具权限，以及固定服务器的工具清单、描述与输入 schema（`pinned_tools`、`POST` / `DELETE /v1/mcp/server/{server_id}/pin`）
+- [MCP 防护栏](./mcp_guardrail)：针对工具参数与发现阶段上游工具描述的 `pre_mcp_call` 防护栏
+- [MCP OAuth](./mcp_oauth)、[MCP OBO Auth](./mcp_obo_auth)、[MCP OAuth Passthrough](./mcp_oauth_passthrough)、[MCP AWS SigV4](./mcp_aws_sigv4)
+- [MCP 故障排查](./mcp_troubleshoot)：调试头与逐跳隔离
