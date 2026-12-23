@@ -8,7 +8,7 @@ slug: "/proxy/lens/deployment/server"
 
 [Lens 源码安装](https://github.com/BerriAI/lens/blob/main/deploy/lens/README.md)会从公开的 Lens 仓库运行 Lens、ClickHouse 与 Keeper。先在服务器上安装 Git 和 Docker Compose v2，然后按照[本地快速上手](./local.md)操作。请保留其中的源码提交（commit）、环境文件和持久化卷。独立发布的构建产物仍在验证中
 
-如需帮助配置已有部署，可以使用[帮我搭好（Set it up for me）](https://github.com/BerriAI/lens/blob/main/docs/setup-with-agent.md)。要把 Lens 服务接入现有网关，请参阅 [Compose 集成指南](./docker-compose.md)
+如需帮助配置已有部署，可以使用[帮我搭好（Set it up for me）](https://github.com/BerriAI/lens/blob/main/docs/setup-with-agent.md)。要把 Lens 服务接入现有网关，请参阅 [Compose 集成指南](https://docs.litellm.ai/docs/proxy/lens/deployment/litellm#docker-compose)
 
 ## 配置公网地址 {#1-configure-the-services}
 

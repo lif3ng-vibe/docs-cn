@@ -4,7 +4,7 @@
 
 ## 每日时段
 
-`off_peak_pricing` 是一个模型定价键，与[模型成本映射表（model cost map）](./custom_model_cost_map)中的 `input_cost_per_token` 属于同类条目。把它挂在某个部署（deployment）的 `model_info` 之下即可：
+`off_peak_pricing` 是一个模型定价键，与[模型成本映射表（model cost map）](https://docs.litellm.ai/docs/proxy/keep_prices_up_to_date)中的 `input_cost_per_token` 属于同类条目。把它挂在某个部署（deployment）的 `model_info` 之下即可：
 
 ```yaml
 model_list:
@@ -53,4 +53,4 @@ model_info:
 
 格式错误的时段与星期取值永远不会命中，因此时间表里出现笔误的结果只是按标准费率计费，而不会在错误的时间应用折扣。配置新的时间表后，可通过 `/spend/logs` 或用量仪表板（usage dashboard）比较同一请求在时段内外的追踪花费，以此加以验证。
 
-`off_peak_pricing` 在任何存放模型定价条目的地方都能生效：如上例那样放在部署的 `model_info` 里、放入[自托管成本映射表](./custom_model_cost_map#方式二托管你自己的成本表)的条目中，或在 SDK 里通过 `litellm.register_model` 注册。它并不是[自定义定价覆盖（custom pricing override）](./custom_pricing)那种机制，因此写进 `litellm_params` 不会生效。
+`off_peak_pricing` 在任何存放模型定价条目的地方都能生效：如上例那样放在部署的 `model_info` 里、放入[自托管成本映射表](https://docs.litellm.ai/docs/proxy/keep_prices_up_to_date)的条目中，或在 SDK 里通过 `litellm.register_model` 注册。它并不是[自定义定价覆盖（custom pricing override）](./custom_pricing)那种机制，因此写进 `litellm_params` 不会生效。

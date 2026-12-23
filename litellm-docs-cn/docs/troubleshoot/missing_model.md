@@ -86,7 +86,7 @@ export LITELLM_MODEL_COST_MAP_URL=https://raw.githubusercontent.com/BerriAI/lite
 
 ## 另请参阅
 
-- [从 GitHub 同步模型定价](../proxy/sync_models_github)
-- [自定义模型成本映射](../proxy/custom_model_cost_map)
+- [从 GitHub 同步模型定价](https://docs.litellm.ai/docs/proxy/keep_prices_up_to_date)
+- [自定义模型成本映射](https://docs.litellm.ai/docs/proxy/keep_prices_up_to_date)
 - [按部署自定义定价](../proxy/custom_pricing)
 - [排查成本偏差](./cost_discrepancy)

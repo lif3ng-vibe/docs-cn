@@ -43,7 +43,7 @@ curl -X POST http://localhost:4000/key/generate \
 
 一旦开发者一天之内烧完 $20 的 Opus 额度，后续 Opus 请求会静默改道到 Sonnet；如果 Sonnet 也用尽了，就由 Haiku 接手。没有 `model_max_budget` 条目的回退模型会被视为不设上限。
 
-了解更多：[预算窗口](../proxy/users#在密钥上设置多个预算窗口)与[预算回退](../proxy/budget_fallbacks)。
+了解更多：[预算窗口](https://docs.litellm.ai/docs/proxy/budgets)与[预算回退](../proxy/budget_fallbacks)。
 
 ## 2. 自动提示词缓存
 

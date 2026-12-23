@@ -7,7 +7,7 @@ import NavigationCards from '@site/src/components/NavigationCards';
 
 **指南**是围绕你用 LiteLLM 要完成的任务组织的专题参考：发起请求、使用工具、处理多媒体、管理上下文，以及安全地运维网关（gateway）。
 
-> 刚接触 LiteLLM，还不确定该先走 SDK 还是网关路线？请从[入门 →](/docs/learn)开始
+> 刚接触 LiteLLM，还不确定该先走 SDK 还是网关路线？请从[入门 →](/docs/tutorials)开始
 
 ---
 

@@ -141,6 +141,6 @@ curl -L -X POST 'http://0.0.0.0:4000/v1/chat/completions' \
 - [在请求头中传递标签](https://docs.litellm.ai/docs/proxy/tag_routing#calling-via-request-header)
 - [基于标签的路由](https://docs.litellm.ai/docs/proxy/tag_routing)
 - [按标签追踪花费](/docs/proxy/cost_tracking#自定义标签)
-- [为虚拟密钥、团队设置预算](/docs/proxy/users)
+- [为虚拟密钥、团队设置预算](https://docs.litellm.ai/docs/proxy/budgets)
 
 

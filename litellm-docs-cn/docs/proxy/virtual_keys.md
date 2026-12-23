@@ -1024,7 +1024,7 @@ class LitellmUserRoles(str, enum.Enum):
 
 ## **后续步骤：为每个虚拟密钥设置预算与速率限制**
 
-[查看这篇文档，了解如何用 LiteLLM 为每个虚拟密钥设置预算与限流](users)
+[查看这篇文档，了解如何用 LiteLLM 为每个虚拟密钥设置预算与限流](https://docs.litellm.ai/docs/proxy/budgets)
 
 ## 端点参考（规格）
 

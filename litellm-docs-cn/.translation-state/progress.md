@@ -9,25 +9,32 @@
 
 | 批次 | 范围 | 页数 | 状态 |
 |---|---|---|---|
-| B1 | 删除清障：removed 14 页删除 + sidebars/redirects/navbar 引用清理 + SinceVersion 等组件基建移植 | 14 删 + 基建 | ⬜ 待确认 |
-| B2 | docs/proxy changed 前半（assistants→health 字母序） | 119 | ⬜ 待确认 |
-| B3 | docs/proxy changed 后半（high_throughput→virtual_keys）+ proxy 缺页 14 整页新译 | 132 | ⬜ 待确认 |
-| B4 | docs/proxy 新增全树：lens 25 / deploy 18 / access_management 7 / agent_identity 7 / customer_management 6 / 根散页 35 / alerts·configuration·global_control_plane·guardrails 16 / security 1 + 配套静态资源 | 115 | ⬜ 待确认 |
-| B5 | docs/providers 全量：changed 202 + added 20 + 缺页 6 | 228 | ⬜ 待确认 |
-| B6 | docs 根散页 changed 73 + added 10 + completion 18 + 缺页散页 + src/pages 6 + 首页小改 | ~111 | ⬜ 待确认 |
-| B7 | observability 57 / tutorials 44 / search 22 / troubleshoot 5 | ~128 | ⬜ 待确认 |
-| B8 | 中小目录：harness 18 / pass_through 10 / auto_router 6 / enterprise 8 / secret_managers 4 / learn 3 / guides 3 / integrations 17 / self_hosted 9 / 其余小目录与散页 | ~93 | ⬜ 待确认 |
-| B9 | projects 54 / errors 23 / router 15 / skills_gateway 9 / artifacts 5 | ~106 | ⬜ 待确认 |
-| B10 | 收官：全站带 base 构建 + 终检（CJK 粗体闭合 / 译态残留 / 锚点 / 死链）+ progress 对齐 → STATUS done | 0 | ⬜ 待确认 |
+| B1 | 删除清障：removed 14 页删除 + sidebars/redirects/navbar 引用清理 + SinceVersion 等组件基建移植 | 14 删 + 基建 | ✅（commit 见 git log） |
+| B2 | docs/proxy changed 前半（access_control→headroom 字母序；diff 88 / 整页 30） | 118 | ⬜ |
+| B3 | docs/proxy changed 后半（health→virtual_keys；diff 53 / 整页 66，含 lens 重构树） | 119 | ⬜ |
+| B4 | docs/proxy 新增全树：lens 25 / deploy 18 / access_management 7 / agent_identity 7 / customer_management 6 / 根散页 35 / alerts·configuration·global_control_plane·guardrails 16 / security 1 + 配套静态资源 | 115 | ⬜ |
+| B5 | docs/providers 全量（diff 182 / 整页 40） | 222 | ⬜ |
+| B6 | docs 根散页 + completion + src/pages 6 页 + 首页小改（diff 75 / 整页 32） | 107 | ⬜ |
+| B7 | observability / tutorials / search / troubleshoot（diff 101 / 整页 23） | 124 | ⬜ |
+| B8 | 中小目录（harness、pass_through、auto_router、enterprise、integrations、self_hosted、learn、guides 等；diff 59 / 整页 55） | 114 | ⬜ |
+| B9 | projects / errors / router / skills_gateway / artifacts（整页 105 / diff 1） | 106 | ⬜ |
+| B10 | 收官：全站带 base 构建 + 终检（CJK 粗体闭合 / 译态残留 / 锚点 / 死链）+ progress 对齐 → STATUS done | 0 | ⬜ |
 
-## 关键执行口径（待用户确认后生效）
+## 关键执行口径（用户已 /reply 确认，2026-12-23）
 
-1. 组件移植：新页引用的缺失组件（SinceVersion 270 页依赖、GitHubSourceCard、LensReports、架构图组件、EndpointCatalog/EndpointPaths、ProviderCatalog/ProviderDirectory、Conversion 增量导出等）随批移植上游代码（非翻译文件），MDXComponents 挂载 SinceVersion；配套静态资源（SVG/PNG/JSON）随批复制
+1. 组件移植：新页引用的缺失组件随批移植上游代码（非翻译文件）；MDXComponents 挂载 SinceVersion。B1 已移植 15 个组件目录 + endpoints/providerCapabilities/providerPlugins/decision-benchmarks 数据 + since-version remark + cloud_icons 全量；修改过的既有组件（Conversion/CloudArchitecture/ClaudeCodeCompatibilityTable/Moyai 等）随对应页面批次走 diff 同步
 2. 不移植：RouterPlayground（Rust/WASM 重交互页，docs 无链接依赖）、search/ 子系统（镜像已自建中文搜索）、AskAI / 遥测类组件（建站裁剪原则）
-3. changed 页做法：diff 基线→HEAD 英文（基线内容取上游 a1378414），把等价变更落到现有中文页；未列入清单的页面一个字不动
-4. removed 页：删除文件 + sidebars.js / docusaurus.config.js（redirects/navbar/announcement）/ 译文页引用清理；正文链接指上游官方站（既有口径）
+3. changed 页做法：diff 基线→HEAD 英文（基线内容取上游 a1378414），把等价变更落到现有中文页；diff ≈ 全文重写的页（lens 重构树等 134 页）按整页新译处理；未列入清单的页面一个字不动
+4. removed 页：删除文件 + sidebars.js / docusaurus.config.js / lens sidebar 引用清理；删除页的入链指上游官方站重定向目标（users→budgets、sync_models_github/custom_model_cost_map→keep_prices_up_to_date、ui_team_soft→alerts、jwt_auth_arch→access_management/jwt_permissions、gateway_quickstart→镜像 docker_quick_start、learn→镜像 tutorials、assistants→镜像 response_api、user_management_heirarchy→multi_tenant_architecture）
 5. 基线推进（upstreamSha/manifest/updatedAt）由 workflow 收尾步自动完成，本任务不改
+
+## B1 实绩（2026-12-23）
+
+- 删除 14 页：docs/assistants.md、docs/oidc.md、docs/learn/{index,gateway_quickstart}.md、docs/proxy/{users,custom_model_cost_map,jwt_auth_arch,manifests_to_microservices,rust_gateway,sync_models_github,ui_team_soft_budget_alerts,user_management_heirarchy}.md、docs/proxy/lens/deployment/{docker,docker-compose}.md（清单 17 页中 learn/enterprise_quickstart_learn.mdx、docs/liteagents.md 镜像本就没有，无需动作）
+- 引用清理：sidebars.js 12 处条目、lens sidebar docker×2、navbar「Rust AI 网关」项；入链修复 31 文件（两轮正则 + multi_tenant_architecture 手工 + lens/deployment 3 处 ./docker-compose.md）
+- 组件基建：SinceVersion / GitHubSourceCard / LensReports / EndpointCatalog / EndpointPaths / ProviderCatalog / ProviderDirectory / IngressArchitecture / HAProxyKubernetesArchitecture / GlobalControlPlaneArchitecture / CacheAwareRoutingDiagram / DecisionBenchmark / IdJagScreenshot / RealtimeTranslationFlow / SubscriptionCards 整目录移植；MDXComponents 挂载 SinceVersion；src/remark/since-version.js + raw-markdown 同步；src/data/{endpoints.js,providerCapabilities.json,providerPlugins.json,decision-benchmarks/}；static/img/cloud_icons 47 文件增量
+- 带 base 构建演练：DOCS_BASE=/docs-cn/litellm/ 构建通过（B1 后全绿）
 
 ## 下一步
 
-等 issue #30 用户 /reply 确认批方案 → RESUME=1 从 B1 开始，每批 commit+push+回帖进度。
+B1 已完成并推送。按 B2 → B10 顺序执行，每批 commit + push + 回帖进度；批内子代理按 /tmp/litellm-batches/<B>-chunks/ 分片清单执行。

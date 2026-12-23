@@ -1100,7 +1100,7 @@ environment_variables:
 - `internal_user`：使用用户对象做 RBAC 花费追踪。适合按“个人用户”追踪花费。
 - `proxy_admin`：使用代理管理员做 RBAC 花费追踪。适合给令牌授予管理员权限。
 
-### [架构图（模型访问控制）](./jwt_auth_arch)
+### [架构图（模型访问控制）](https://docs.litellm.ai/docs/proxy/access_management/jwt_permissions)
 
 ## [BETA] 通过作用域控制模型访问
 

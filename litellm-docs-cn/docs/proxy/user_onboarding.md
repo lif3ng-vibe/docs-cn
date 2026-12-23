@@ -78,5 +78,5 @@ curl -X POST http://localhost:4000/v1/chat/completions \
 
 ## 另请参阅
 - [Proxy 快速上手](./quick_start.md)
-- [用户管理](./users.md)
+- [用户管理](https://docs.litellm.ai/docs/proxy/budgets)
 - [密钥管理](./virtual_keys.md)

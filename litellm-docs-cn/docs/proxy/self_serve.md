@@ -229,7 +229,7 @@ export PROXY_LOGOUT_URL="https://www.google.com"
 
 ### 为内部用户设置默认预算上限
 
-内部用户注册时自动为其套用个人预算。默认情况下系统每 10 分钟检查一次该表，以便重置用户预算。如需修改这一间隔，[请看这里](./users.md#重置预算)
+内部用户注册时自动为其套用个人预算。默认情况下系统每 10 分钟检查一次该表，以便重置用户预算。如需修改这一间隔，[请看这里](https://docs.litellm.ai/docs/proxy/budgets)
 
 ```yaml
 litellm_settings:
@@ -293,7 +293,7 @@ litellm_settings:
 
 你可以在创建新团队时设置，也可以在更新现有团队时设置。
 
-`team_member_budget` 是整个团队共用的一份默认值。添加成员时若未单独指定 `max_budget_in_team`，该成员就会关联到这份默认值；因此通过 `/team/update`（或 UI 中团队的 Default Budget 字段）修改它时，对这些成员的下一次请求即生效，而不只影响之后新增的成员。在 `/team/member_add` 时单独指定了 `max_budget_in_team`，或之后通过 [`/team/member_update`](./users.md#更新团队成员的预算) 修改过的成员，则拥有自己的预算，不再跟随团队默认值。
+`team_member_budget` 是整个团队共用的一份默认值。添加成员时若未单独指定 `max_budget_in_team`，该成员就会关联到这份默认值；因此通过 `/team/update`（或 UI 中团队的 Default Budget 字段）修改它时，对这些成员的下一次请求即生效，而不只影响之后新增的成员。在 `/team/member_add` 时单独指定了 `max_budget_in_team`，或之后通过 [`/team/member_update`](https://docs.litellm.ai/docs/proxy/budgets) 修改过的成员，则拥有自己的预算，不再跟随团队默认值。
 
 <Tabs>
 <TabItem value="ui" label="UI">
@@ -318,7 +318,7 @@ curl -X POST '<PROXY_BASE_URL>/team/new' \
 </Tabs>
 
 :::info
-在现有团队上设置 `team_member_budget` 时，它会关联到所有还没有自己预算的成员，这些成员已产生的花费也会立即计入这份预算。如果某成员已超出新预算需要解除限制，请参阅[后补的预算会计入已有花费](./users.md#已有花费会计入后补的预算)。
+在现有团队上设置 `team_member_budget` 时，它会关联到所有还没有自己预算的成员，这些成员已产生的花费也会立即计入这份预算。如果某成员已超出新预算需要解除限制，请参阅[后补的预算会计入已有花费](https://docs.litellm.ai/docs/proxy/budgets)。
 :::
 
 ### 团队成员速率限制

@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 :::
 
-当密钥的 [`model_max_budget`](./users#-虚拟密钥按模型) 被超出时，把请求重路由到回退模型，而不是返回 `budget_exceeded` 错误。
+当密钥的 [`model_max_budget`](https://docs.litellm.ai/docs/proxy/budgets) 被超出时，把请求重路由到回退模型，而不是返回 `budget_exceeded` 错误。
 
 默认情况下，一旦密钥在某个模型上的花费超过其上限，`model_max_budget` 就会拦截请求。`budget_fallbacks` 允许你在密钥本身上为每个模型配置回退链，这样请求会被静默重路由到第一个仍有剩余预算的回退模型。花费会计入回退模型名下，而不是耗尽预算的那个。
 
@@ -103,4 +103,4 @@ curl 'http://0.0.0.0:4000/key/update' \
 
 ## 相关阅读
 
-[虚拟密钥 model_max_budget](./users#-虚拟密钥按模型)、[回退管理端点](./fallback_management)、[可靠性与回退](./reliability)。
+[虚拟密钥 model_max_budget](https://docs.litellm.ai/docs/proxy/budgets)、[回退管理端点](./fallback_management)、[可靠性与回退](./reliability)。

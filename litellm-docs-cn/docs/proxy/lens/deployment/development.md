@@ -49,4 +49,4 @@ docker compose -f deploy/lens/compose.yaml stop
 
 再次运行 `npm run dev` 即可继续。请保留环境文件和 ClickHouse 卷，这样凭据和已保存的记录都不会丢失
 
-如果想在无开发工具的情况下从源码安装，请参考[运行 Lens](https://github.com/BerriAI/lens/blob/main/deploy/lens/README.md)。该指南还说明了当前已发布版本的最新状态。官方成对发布采用相同的 Lens 与 LiteLLM 版本；接入网关需要兼容的适配器，以及[网关集成指南](./docker-compose.md)中描述的凭据
+如果想在无开发工具的情况下从源码安装，请参考[运行 Lens](https://github.com/BerriAI/lens/blob/main/deploy/lens/README.md)。该指南还说明了当前已发布版本的最新状态。官方成对发布采用相同的 Lens 与 LiteLLM 版本；接入网关需要兼容的适配器，以及[网关集成指南](https://docs.litellm.ai/docs/proxy/lens/deployment/litellm#docker-compose)中描述的凭据

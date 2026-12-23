@@ -112,7 +112,7 @@ general_settings:
       type: lens
 ```
 
-通过你惯用的网关部署方式使配置生效。使用 Compose 时，参照 [Compose 部署步骤](./docker-compose.md#2-apply-the-gateway-settings)；使用 Helm 时，采用 [Lens 外部模式](./kubernetes.md#existing-deployment)。这四个环境变量由 Helm 通过 chart values 和 Secret 引用提供。
+通过你惯用的网关部署方式使配置生效。使用 Compose 时，参照 [Compose 部署步骤](https://docs.litellm.ai/docs/proxy/lens/deployment/litellm#docker-compose)；使用 Helm 时，采用 [Lens 外部模式](./kubernetes.md#existing-deployment)。这四个环境变量由 Helm 通过 chart values 和 Secret 引用提供。
 
 ## 5. 在网关中打开 Lens
 

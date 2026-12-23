@@ -11,7 +11,7 @@ LiteLLM 会自动追踪所有已知模型的花费。参见[模型成本对照�
 当响应中带有档位元数据时，会自动套用提供商专属的成本追踪（cost tracking）逻辑，例如 [Vertex AI PayGo / 优先级定价](../providers/vertex.md#paygo--优先级成本追踪)、[Bedrock 服务层级](../providers/bedrock.md#用法---服务层级)、[Azure 基础模型映射](./custom_pricing.md#设置-base_model-以追踪成本例如-azure-部署)。
 
 :::tip[保持定价数据更新]
-[从 GitHub 同步模型定价数据](./sync_models_github.md)，确保成本追踪准确无误。
+[从 GitHub 同步模型定价数据](https://docs.litellm.ai/docs/proxy/keep_prices_up_to_date)，确保成本追踪准确无误。
 :::
 
 :::info[成本与提供商账单对不上？]

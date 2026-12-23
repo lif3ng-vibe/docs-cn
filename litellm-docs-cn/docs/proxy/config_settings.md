@@ -299,7 +299,7 @@ router_settings:
 | allow_unmanaged_response_ids | boolean | `false` | 若为 true，允许密钥引用本代理从未签发的响应 ID，例如原始提供商 ID 或响应 ID 加密启用前发出的 ID。为 false（默认）时，这类 ID 被 403 拒绝，因为代理无法判定其归属。代理自己签发的 ID 无论取值如何都仍会做归属校验。适用于 /v1/responses 端点 |
 | disable_auto_add_proxy_admin_to_teams | boolean | `false` | 用户调用 `/team/new` 时，LiteLLM 会自动把调用者加为新团队的管理员。将此项设为 `true` 后，代理管理员不再被自动加入；你在 `members_with_roles` 中显式列出的成员仍会被加入，非管理员调用者（如内部用户）仍会被自动加入。也可在管理界面 **Settings > Router Settings > General Settings** 下切换。 |
 | search_tool_deny_by_default | boolean | `false` | 若为 true，请求只能使用其密钥与团队（对无密钥的团队成员为其团队；两者皆无时为用户）的 `object_permission.search_tools` 中列出的搜索工具。缺失或空列表不授予任何工具，网页搜索拦截也不再回退到默认提供商。主密钥与仪表板会话不受限。[更多信息](../search/index.md#restrict-search-tool-access) |
-| disable_fallbacks_on_per_model_rate_limits | boolean | `false` | 默认 `false`。为 `true` 时，被密钥、团队、组织或项目的按模型速率限制（`model_rpm_limit` / `model_tpm_limit`）拒绝的请求直接返回 429，不再按 `router_settings` 回退机制重试。其他本地速率限制仍照旧回退。[更多信息](users#按模型速率限制与回退) |
+| disable_fallbacks_on_per_model_rate_limits | boolean | `false` | 默认 `false`。为 `true` 时，被密钥、团队、组织或项目的按模型速率限制（`model_rpm_limit` / `model_tpm_limit`）拒绝的请求直接返回 429，不再按 `router_settings` 回退机制重试。其他本地速率限制仍照旧回退。[更多信息](https://docs.litellm.ai/docs/proxy/budgets) |
 | enforce_fallback_model_access | boolean | `false` | 默认 `false`。为 `true` 时，`router_settings` 中配置的回退（`fallbacks`、`context_window_fallbacks`、`content_policy_fallbacks`、`default_fallbacks`）只有在调用密钥、其团队和其项目有权调用回退模型时才执行；无权的目标被跳过，全部跳过后返回主模型的错误。[更多信息](reliability#回退时强制执行密钥的模型访问权限) |
 | enforce_fallback_budget | boolean | `true` | 默认 `true`。`router_settings` 中配置的回退只有在调用密钥与用户仍在预算内时才执行；超预算的目标被跳过，全部跳过后返回主模型的错误。零成本回退目标始终允许，主模型首次尝试也从不因此受阻。设为 `false` 可让回退不考虑预算照常执行。[更多信息](reliability#回退时强制执行预算) |
 | enable_jwt_auth | boolean | `false` | 允许代理管理员通过 claims 中带有 'litellm_proxy_admin' 的 JWT 令牌鉴权。[JWT 令牌文档](token_auth) |
@@ -309,7 +309,7 @@ router_settings:
 | disable_batch_input_file_rate_limiting | boolean | `false` | 默认 `false`。设为 `true` 可在提交时跳过批处理输入文件的 TPM/RPM 统计。当 API 密钥配置了模型白名单时文件仍会被读取。参见[批处理速率限制](../batches#batches-api-限流的工作方式)。 |
 | skip_batch_input_file_rate_limiting_for_providers | array of strings | `[]` | 对列出的提供商跳过批处理输入文件的 TPM/RPM 统计，例如 `["hosted_vllm"]`。LiteLLM 根据所选路由判定提供商。当 API 密钥配置了模型白名单时文件仍会被读取。 |
 | skip_batch_input_file_rate_limiting_for_models | array of strings | `[]` | 已废弃。此配置无任何效果，并在启动时产生警告。请改用 `skip_batch_input_file_rate_limiting_for_providers` 或 `disable_batch_input_file_rate_limiting`。 |
-| disable_budget_reservation | boolean | `false` | 默认 `false`。设为 `true` 可关闭请求前的成本预留。这可能让并发请求超出配置的预算；预算已耗尽时请求仍会被拒绝。该选项启用期间 LiteLLM 会记录警告。参见[预算预留](./users#预算预留)。 |
+| disable_budget_reservation | boolean | `false` | 默认 `false`。设为 `true` 可关闭请求前的成本预留。这可能让并发请求超出配置的预算；预算已耗尽时请求仍会被拒绝。该选项启用期间 LiteLLM 会记录警告。参见[预算预留](https://docs.litellm.ai/docs/proxy/budgets)。 |
 | allowed_routes | array of strings | `null`（全部路由） | 用户可访问的代理 API 路由白名单 [控制允许路由的文档](/docs/proxy/public_routes#同时定义公开仅管理员与允许路由)|
 | key_management_system | string | `null` | 指定密钥管理系统。[密钥管理器文档](../secret) |
 | master_key | string | `null`（回退到 `LITELLM_MASTER_KEY`） | 代理的主密钥。未设置、为空或为已知不安全值时，代理将拒绝启动。[设置虚拟密钥](virtual_keys)，[代理因已知不安全主密钥拒绝启动](./master_key_rotations.md#proxy-refuses-to-start) |
@@ -324,8 +324,8 @@ router_settings:
 | database_extra_connection_params | object | `{}` | 逃生通道：原样追加到 Prisma `DATABASE_URL` / `DIRECT_URL` 查询串的额外键值对（例如 `sslmode`、`pgbouncer`、`statement_cache_size`）。这里的键会覆盖 LiteLLM 设置的任何默认值。 |
 | database_disable_prepared_statements | boolean | `false` | 在 Prisma 连接 URL 后追加 `pgbouncer=true`，禁用服务端预编译语句的复用。用于 PgBouncer 事务池化场景，或避免滚动 schema 迁移期间的 `cached plan must not change result type` 错误。`database_extra_connection_params` 中显式的 `pgbouncer` 键优先。[禁用服务端预编译语句](configs#禁用服务端预编译语句) |
 | allow_requests_on_db_unavailable | boolean | `false` | 若为 true，即使数据库不可达，请求也能成功。**仅在你自己的 VPC 内运行 LiteLLM 时使用**。这样即使 LiteLLM 无法连库校验虚拟密钥，请求也能正常工作 [优雅处理数据库不可用文档](prod#优雅应对数据库不可用) |
-| fail_closed_budget_enforcement | boolean | `false` | 为 `true` 时，预算检查对每个带预算的请求（密钥、团队、用户、组织、终端用户、标签及各时间窗预算）都对照权威数据库校验花费，而非只信任跨 pod 的 Redis 计数器；当 Redis 与数据库都无法核对当前花费时，请求返回 `503` 拒绝。适用于配置的预算在 Redis 降级或重启期间也必须是硬上限的场景；保持关闭可让健康的预算内流量不触碰数据库。[预算强制执行文档](./users#硬性预算强制执行fail-closed) |
-| fail_closed_rate_limit_enforcement | boolean | `false` | 为 `true` 时，无法对照 Redis 核验 tpm、rpm 或 max_parallel_requests 计数器的请求返回 `503` 拒绝，而不是按每实例内存计数放行（后者在 N 个实例上会放行 N 倍限额）。适用于配置的速率限制在 Redis 宕机期间也必须是硬上限的场景；保持关闭可在 Redis 故障期间继续服务。未配置 Redis 时无效果。[速率限制强制执行文档](./users#硬性速率限制强制执行fail-closed) |
+| fail_closed_budget_enforcement | boolean | `false` | 为 `true` 时，预算检查对每个带预算的请求（密钥、团队、用户、组织、终端用户、标签及各时间窗预算）都对照权威数据库校验花费，而非只信任跨 pod 的 Redis 计数器；当 Redis 与数据库都无法核对当前花费时，请求返回 `503` 拒绝。适用于配置的预算在 Redis 降级或重启期间也必须是硬上限的场景；保持关闭可让健康的预算内流量不触碰数据库。[预算强制执行文档](https://docs.litellm.ai/docs/proxy/budgets) |
+| fail_closed_rate_limit_enforcement | boolean | `false` | 为 `true` 时，无法对照 Redis 核验 tpm、rpm 或 max_parallel_requests 计数器的请求返回 `503` 拒绝，而不是按每实例内存计数放行（后者在 N 个实例上会放行 N 倍限额）。适用于配置的速率限制在 Redis 宕机期间也必须是硬上限的场景；保持关闭可在 Redis 故障期间继续服务。未配置 Redis 时无效果。[速率限制强制执行文档](https://docs.litellm.ai/docs/proxy/budgets) |
 | custom_auth | string | `null` | 编写你自己的自定义鉴权逻辑 [自定义认证文档](./custom_auth) |
 | max_parallel_requests | integer | `null`（无限制） | 每个部署允许的最大并行请求数 |
 | global_max_parallel_requests | integer | `null`（无限制） | 整个代理允许的最大并行请求数 |
@@ -538,7 +538,7 @@ router_settings:
 | default_fallbacks | Optional[List[str]] | `null` | 未定义模型组专属回退时尝试的回退。 |
 | caching_groups | Optional[List[tuple]] | `null` | 用于跨模型组缓存的模型组列表。例如 caching_groups=[("openai-gpt-3.5-turbo", "azure-gpt-3.5-turbo")]|
 | alerting_config | AlertingConfig | `null` | [仅限 SDK 的参数] Slack 告警配置。[更多文档](../routing.md#告警-) |
-| assistants_config | AssistantsConfig | `null` | 通过 `assistant_settings` 在代理上设置。[更多文档](../assistants.md) |
+| assistants_config | AssistantsConfig | `null` | 通过 `assistant_settings` 在代理上设置。[更多文档](/docs/response_api) |
 | set_verbose | boolean | `false` | [已废弃参数，参见调试文档](./debugging) 若为 true，将日志级别设为 verbose。 |
 | retry_after | int | `0` (seconds) | 重试请求前的等待时间（秒）。若收到来自 LLM API 的 `x-retry-after`，该值会被覆盖。 |
 | provider_budget_config | ProviderBudgetConfig | `null` | 提供商预算配置。用于设置各 llm_provider 的预算上限，例如 OpenAI 每天 100 美元、Azure 每天 100 美元等。[更多文档](./provider_budget_routing.md) |
@@ -1312,7 +1312,7 @@ router_settings:
 | LITELLM_SENSITIVE_ROUTING_TTL | 粘性敏感数据路由决策的 TTL（秒）；控制会话保持固定在路由防护栏所选本地模型上的时长。默认 3600
 | LITELLM_SSL_CIPHERS | 用于更快握手的 SSL/TLS 密码套件配置。控制 OpenSSL 连接的密码套件偏好。
 | LITELLM_SECRET_AWS_KMS_LITELLM_LICENSE | AWS KMS 加密的 LiteLLM 许可证
-| LITELLM_TPM_TOKEN_RESERVATION_ENABLED | 默认 `true`。设为 `false` 可禁用 v3 限流器中请求前的 TPM 预留，改为在每个实时请求完成后按实际用量记账。这会减少每请求一次的 Redis 操作，但并发请求可能暂时超出 TPM 限制。此设置不适用于 `POST /v1/batches`，后者使用[独立的输入文件限制器](../batches#batches-api-限流的工作方式)。参见[预估输出 Token](./users#预估输出-token未带-max_tokens-的请求)。 |
+| LITELLM_TPM_TOKEN_RESERVATION_ENABLED | 默认 `true`。设为 `false` 可禁用 v3 限流器中请求前的 TPM 预留，改为在每个实时请求完成后按实际用量记账。这会减少每请求一次的 Redis 操作，但并发请求可能暂时超出 TPM 限制。此设置不适用于 `POST /v1/batches`，后者使用[独立的输入文件限制器](../batches#batches-api-限流的工作方式)。参见[预估输出 Token](https://docs.litellm.ai/docs/proxy/budgets)。 |
 | LITELLM_USE_CHAT_COMPLETIONS_URL_FOR_ANTHROPIC_MESSAGES | 设为 "true" 时，对 Anthropic 模型让 OpenAI /v1/messages 请求走 chat/completions 而非 Responses API。也可通过 `litellm_settings.use_chat_completions_url_for_anthropic_messages` 设置
 | LITELLM_ROUTE_ALL_CHAT_OPENAI_TO_RESPONSES | 设为 "true" 时，让所有 OpenAI /chat/completions 请求走 Responses API 桥接。推荐用于 OpenAI 模型。也可通过 `litellm_settings.route_all_chat_openai_to_responses` 设置
 | LITELLM_GEMINI_LIVE_DEFER_SETUP | 设为 "true" 时，把 Gemini/Vertex Live 的建立推迟到客户端发送 `session.update`（运行时工具注入需要）。为向后兼容默认 "false"，即在连接时自动发送 setup。也可通过 `litellm.gemini_live_defer_setup` 设置

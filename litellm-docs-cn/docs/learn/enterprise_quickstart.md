@@ -594,7 +594,7 @@ flowchart TD
 2. 确认花费统计中包含 LLM、MCP 和智能体调用。
 3. 可选：把团队的 `max_budget` 设成一个极小的值，例如 `$0.0001`。发送一个 LLM 请求，确认网关返回预算错误。
 
-要在团队达到预算上限之前发邮件提醒，可使用[软预算警报](/docs/proxy/ui_team_soft_budget_alerts)。
+要在团队达到预算上限之前发邮件提醒，可使用[软预算警报](https://docs.litellm.ai/docs/proxy/alerts)。
 
 ### 5b. 项目
 

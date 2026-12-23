@@ -171,4 +171,4 @@ to: "/docs/providers",
 
 如果你需要集中式认证、虚拟密钥（virtual key）、花费追踪（spend tracking）、共享日志，或者想为多个应用提供同一个 OpenAI 兼容的端点（endpoint），就用 LiteLLM Gateway。
 
-[前往 Gateway 快速上手 →](/docs/learn/gateway_quickstart)
+[前往 Gateway 快速上手 →](/docs/proxy/docker_quick_start)

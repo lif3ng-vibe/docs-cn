@@ -404,7 +404,6 @@ const sidebars = {
                 "proxy/db_read_replica",
                 { type: "doc", id: "proxy/multi_region", className: "sidebar-enterprise" },
                 { type: "doc", id: "proxy/global_control_plane", className: "sidebar-enterprise" },
-                "proxy/manifests_to_microservices",
               ],
             },
             {
@@ -424,7 +423,6 @@ const sidebars = {
             },
             "proxy/security_best_practices",
             "proxy/security_owasp_llm_top10",
-            "proxy/rust_gateway",
           ],
         },
         {
@@ -500,8 +498,6 @@ const sidebars = {
             { type: "doc", id: "proxy/token_auth", className: "sidebar-enterprise" },
             { type: "doc", id: "proxy/jwt_key_mapping", className: "sidebar-enterprise" },
             { type: "doc", id: "proxy/oauth2", label: "OAuth 2.0 认证", className: "sidebar-enterprise" },
-            "proxy/jwt_auth_arch",
-            "oidc",
             {
               type: "doc",
               id: "proxy/identity_provisioning",
@@ -525,13 +521,11 @@ const sidebars = {
             "proxy/billing",
             { type: "doc", id: "proxy/billing_metrics", className: "sidebar-enterprise" },
             "proxy/custom_pricing",
-            "proxy/custom_model_cost_map",
             "proxy/ptu_flat_cost",
             "proxy/pricing_calculator",
             "proxy/provider_margins",
             "proxy/provider_discounts",
             "proxy/off_peak_pricing",
-            "proxy/sync_models_github",
             "tutorials/vertex_ai_pay_go",
             "proxy/spend_logs_deletion",
           ],
@@ -540,11 +534,9 @@ const sidebars = {
           type: "category",
           label: "预算与速率限制",
           items: [
-            "proxy/users",
             "proxy/team_budgets",
             { type: "doc", id: "proxy/project_management", className: "sidebar-enterprise" },
             "proxy/customers",
-            { type: "doc", id: "proxy/ui_team_soft_budget_alerts", className: "sidebar-enterprise" },
             "proxy/tag_budgets",
             "proxy/model_access_group_budgets",
             "proxy/dynamic_rate_limit",
@@ -726,7 +718,6 @@ const sidebars = {
           items: [
             "proxy/architecture",
             "proxy/multi_tenant_architecture",
-            "proxy/user_management_heirarchy",
             "proxy/key_auth_arch",
             "proxy/db_info",
           ],
@@ -967,7 +958,6 @@ const sidebars = {
         slug: "/supported_endpoints",
       },
       items: [
-        "assistants",
         { type: "ref", id: "audio_transcription" },
         { type: "ref", id: "text_to_speech" },
         {
@@ -1600,7 +1590,6 @@ const enterpriseSidebar = {
 const learnSidebar = {
   learnSidebar: [
     // ── Landing page ──────────────────────────────────────────────────
-    { type: "doc", id: "learn/index", label: "学习" },
     { type: "link", label: "LiteLLM 学院", href: "https://litellm.ai/course" },
     {
       type: "category",
@@ -1609,7 +1598,6 @@ const learnSidebar = {
       collapsed: false,
       items: [
         { type: "ref", id: "learn/sdk_quickstart" },
-        "learn/gateway_quickstart",
         { type: "ref", id: "learn/enterprise_quickstart", label: "企业版生产上线" },
       ],
     },

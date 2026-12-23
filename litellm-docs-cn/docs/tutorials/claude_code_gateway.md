@@ -233,7 +233,7 @@ curl -s http://localhost:4000/claude_code_gateway/managed/settings \
 
 ## 部署拓扑
 
-**Claude Code 到 LiteLLM。** 即本页所述的架构：开发者通过 LiteLLM 登录，LiteLLM 持有提供商凭据，代理的[模型访问](../proxy/virtual_keys)、[预算](../proxy/users)、[速率限制](../proxy/users)和[日志](../proxy/logging)都按用户与团队生效。当 LiteLLM 已经是其他客户端的网关时，选这个拓扑
+**Claude Code 到 LiteLLM。** 即本页所述的架构：开发者通过 LiteLLM 登录，LiteLLM 持有提供商凭据，代理的[模型访问](../proxy/virtual_keys)、[预算](https://docs.litellm.ai/docs/proxy/budgets)、[速率限制](https://docs.litellm.ai/docs/proxy/budgets)和[日志](../proxy/logging)都按用户与团队生效。当 LiteLLM 已经是其他客户端的网关时，选这个拓扑
 
 **Claude Code 到负载均衡器后面的 LiteLLM。** 同样的架构，但带多个副本：`PROXY_BASE_URL` 写均衡器的源站，让 discovery 文档和浏览器 URL 指向开发者能访问到的地址，TLS 在私有主机名上的均衡器处终结，并配置 Redis 让设备流程可以在任何副本上完成。不需要粘性会话
 

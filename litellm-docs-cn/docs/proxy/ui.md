@@ -125,7 +125,7 @@ Admin UI 提供以下模型管理能力：
 分享模型和智能体的信息参见 [AI Hub](./ai_hub.md)。
 
 :::tip[同步模型定价数据]
-[从 GitHub 同步模型定价数据](./sync_models_github.md)，让模型成本信息保持最新。
+[从 GitHub 同步模型定价数据](https://docs.litellm.ai/docs/proxy/keep_prices_up_to_date)，让模型成本信息保持最新。
 :::
 
 ## 停用 Admin UI

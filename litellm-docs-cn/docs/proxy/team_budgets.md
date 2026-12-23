@@ -182,4 +182,4 @@ litellm_remaining_team_budget_metric{team_alias="QA Prod Bot",team_id="de35b29e-
 
 ## 另请参阅
 
-- [团队的按模型 TPM/RPM 限制](./users.md#设置速率限制) - 为团队内所有密钥按模型设置速率限制
+- [团队的按模型 TPM/RPM 限制](https://docs.litellm.ai/docs/proxy/budgets) - 为团队内所有密钥按模型设置速率限制

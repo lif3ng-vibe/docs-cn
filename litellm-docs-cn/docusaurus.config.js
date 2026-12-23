@@ -251,7 +251,6 @@ const config = {
               {label: '生产环境部署', to: '/docs/proxy/deploy'},
               {label: 'MCP 网关', to: '/docs/mcp'},
               {label: 'Agent 网关', to: '/docs/a2a'},
-              {label: 'Rust AI 网关（beta）', to: '/docs/proxy/rust_gateway'},
               {label: '企业版', to: '/docs/enterprise'},
             ],
           },

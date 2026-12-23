@@ -53,9 +53,9 @@ import {Tiles, SalesBand} from '@site/src/components/Conversion';
 - **[多租户架构](./proxy/multi_tenant_architecture.md)**。组织、团队、项目与密钥
 - **[项目管理](./proxy/project_management.md)**。按应用或用例给密钥分组，配齐预算、负责人、速率限制、模型白名单与独立的花费视图。参见[界面导览](./proxy/ui_project_management.md)
 - **[基于标签的预算](./proxy/provider_budget_routing.md)**。按自定义标签做预算与花费追踪
-- **[虚拟密钥的按模型预算](./proxy/users.md)**。每个模型、每把密钥都能设不同限额
+- **[虚拟密钥的按模型预算](https://docs.litellm.ai/docs/proxy/budgets)**。每个模型、每把密钥都能设不同限额
 - **[临时提高预算](./proxy/temporary_budget_increase.md)**。限时上调花费额度，不做永久变更
-- **[软预算邮件告警](./proxy/ui_team_soft_budget_alerts.md)**。在团队触及硬性上限前发出预警
+- **[软预算邮件告警](https://docs.litellm.ai/docs/proxy/alerts)**。在团队触及硬性上限前发出预警
 - **[生成花费报告](./proxy/cost_tracking.md#企业版生成花费报告)**。以编程方式按密钥、团队、标签或模型查询花费
 
 ### 可观测性与合规
@@ -168,7 +168,7 @@ LITELLM_LICENSE="eyJ..."
 
 </summary>
 
-使用[自动同步新模型](./proxy/sync_models_github.md)，按需或定时从 GitHub 拉取最新的价格与上下文窗口数据，全程无需重启。用 `POST /reload/model_cost_map` 手动触发一次同步，或用 `POST /schedule/model_cost_map_reload?hours=6` 定时同步。
+使用[自动同步新模型](https://docs.litellm.ai/docs/proxy/keep_prices_up_to_date)，按需或定时从 GitHub 拉取最新的价格与上下文窗口数据，全程无需重启。用 `POST /reload/model_cost_map` 手动触发一次同步，或用 `POST /schedule/model_cost_map_reload?hours=6` 定时同步。
 
 </details>
 

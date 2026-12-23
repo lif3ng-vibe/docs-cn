@@ -61,7 +61,7 @@ LiteLLM 将租户关系建模为四层嵌套：组织包含团队，团队包含
 
 ## 相关文档
 
-- [用户管理层级](./user_management_heirarchy.md) - 用户、团队、组织与预算的可视化概览
+- [用户管理层级](https://docs.litellm.ai/docs/proxy/multi_tenant_architecture) - 用户、团队、组织与预算的可视化概览
 - [访问控制（RBAC）](./access_control.md) - 角色、权限与组织接入
 - [服务账号](./service_accounts.md) - 虚拟密钥类型与生产共享密钥
 - [团队预算](./team_budgets.md) - 跨层级的预算管理

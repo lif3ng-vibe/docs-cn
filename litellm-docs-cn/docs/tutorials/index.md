@@ -7,7 +7,7 @@ import NavigationCards from '@site/src/components/NavigationCards';
 
 **教程**是分步骤的实操指引，帮助你把 LiteLLM 与外部工具、框架和服务集成，或构建完整的端到端工作流。
 
-> 开始前不知如何选路径？参阅[学习 →](/docs/learn)
+> 开始前不知如何选路径？参阅[学习 →](/docs/tutorials)
 
 ---
 

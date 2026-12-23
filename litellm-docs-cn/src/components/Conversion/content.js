@@ -229,7 +229,7 @@ const TIERS = [
     plus: '包含 SDK 的全部能力，另加',
     items: [
       ['虚拟密钥', '/docs/proxy/virtual_keys'],
-      ['预算与速率限制', '/docs/proxy/users'],
+      ['预算与速率限制', 'https://docs.litellm.ai/docs/proxy/budgets'],
       ['花费追踪', '/docs/proxy/cost_tracking'],
       ['Admin UI', '/docs/proxy/ui'],
       ['负载均衡', '/docs/proxy/load_balancing'],

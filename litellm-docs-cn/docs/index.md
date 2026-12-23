@@ -40,7 +40,7 @@ uv add litellm
 
 安装方式、包选择与可选依赖详见 [LiteLLM Core](https://docs.litellm.ai/docs/litellm_core)。已安装的 `litellm` 保持现有依赖默认值不变
 
-要部署带管理界面的完整 AI 网关（Proxy），请参考[快速上手](./proxy/docker_quick_start.md)：它以容器方式运行，无需任何 Python 环境。若想改从 CLI 运行，参见[网关快速上手](./learn/gateway_quickstart.md)。
+要部署带管理界面的完整 AI 网关（Proxy），请参考[快速上手](./proxy/docker_quick_start.md)：它以容器方式运行，无需任何 Python 环境。若想改从 CLI 运行，参见[网关快速上手](/docs/proxy/docker_quick_start)。
 
 ---
 

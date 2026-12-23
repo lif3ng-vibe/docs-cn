@@ -205,5 +205,5 @@ LiteLLM 会展示所选模型各类 Token 的用量，例如提示词（prompt�
 
 - [花费追踪](../proxy/cost_tracking)
 - [花费捕获率](../proxy/spend_capture_rate)
-- [从 GitHub 同步模型价格](../proxy/sync_models_github)
+- [从 GitHub 同步模型价格](https://docs.litellm.ai/docs/proxy/keep_prices_up_to_date)
 - [Reload Price Data 后模型缺失](./missing_model)

@@ -44,7 +44,7 @@ LiteLLM AI 网关是一个自托管服务器。它为你的应用提供面向 10
 | 2. 添加模型与提供商 | 添加用户可调用的模型，需要时再添加 MCP 工具与智能体。 | [模型管理](/docs/proxy/model_management)、[提供商](/docs/providers) |
 | 3. 接入客户端 | 在你的应用与编程工具里设置网关 URL 和虚拟密钥。 | [客户端配置](/docs/proxy/client_setup/overview) |
 | 4. 配置认证 | 签发虚拟密钥，接入你的身份提供商实现单点登录。 | [虚拟密钥](/docs/proxy/virtual_keys)、[管理界面 SSO](/docs/proxy/admin_ui_sso) |
-| 5. 追踪花费与设预算 | 把成本归属到团队与项目，设置预算与速率限制。 | [花费追踪](/docs/proxy/cost_tracking)、[预算](/docs/proxy/users) |
+| 5. 追踪花费与设预算 | 把成本归属到团队与项目，设置预算与速率限制。 | [花费追踪](/docs/proxy/cost_tracking)、[预算](https://docs.litellm.ai/docs/proxy/budgets) |
 
 ## 调用网关
 

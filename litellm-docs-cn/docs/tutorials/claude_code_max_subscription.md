@@ -369,4 +369,4 @@ curl "http://localhost:4000/v1/models" \
 - [Forward Client Headers](/docs/proxy/forward_client_headers) - 请求头转发的详细配置
 - [Claude Code 快速上手](/docs/tutorials/claude_responses_api) - 基础的 Claude Code + LiteLLM 配置
 - [虚拟密钥](/docs/proxy/virtual_keys) - 创建与管理 API 密钥
-- [预算与速率限制](/docs/proxy/users) - 设置用量控制
+- [预算与速率限制](https://docs.litellm.ai/docs/proxy/budgets) - 设置用量控制

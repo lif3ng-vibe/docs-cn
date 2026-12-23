@@ -9,7 +9,7 @@ import Image from '@theme/IdealImage';
 ## 前置要求
 
 - Claude Code 已配置为使用 LiteLLM
-- Claude Code 的虚拟密钥属于一个设置了 [`max_budget`](../proxy/users.md#内部用户) 的用户
+- Claude Code 的虚拟密钥属于一个设置了 [`max_budget`](https://docs.litellm.ai/docs/proxy/budgets) 的用户
 - 已安装 `curl` 和 `jq`
 
 请使用用户虚拟密钥，而不是代理主密钥。不带 `user_id` 调用 `/user/info` 时，返回的是与认证密钥关联的用户。

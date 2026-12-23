@@ -250,4 +250,4 @@ model_list:
 
 对于更高级的场景，可以使用[模型访问组](./model_access_groups)动态分组多个模型并管理访问，无需重启代理。
 
-## [基于角色的访问控制（RBAC）](./jwt_auth_arch)
+## [基于角色的访问控制（RBAC）](https://docs.litellm.ai/docs/proxy/access_management/jwt_permissions)
