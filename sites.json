@@ -897,10 +897,10 @@
     "meta": {
       "pages": "3924 页构建产物：站点页 + docs 30 篇 + topics 4 页 + 插件/信任/团队等信息页全译；3873 个技能详情页 UI 汉化、正文保留英文",
       "stack": "原班工具链（上游 Vite+React 19 SPA 入仓重建；docs md 经 import.meta.glob 打进包、SKILL.md 经 setup_web 入 public/skills 运行时 fetch）",
-      "snap": "2026-12-19",
-      "translatedAt": "2026-12-20",
-      "updatedAt": "2026-12-19",
-      "upstreamSha": "8d8669e867541f05c3f4de63ccd7d3a15f497452"
+      "snap": "2026-12-22",
+      "translatedAt": "2026-12-23",
+      "updatedAt": "2026-12-22",
+      "upstreamSha": "6cf6489aed742ba0a0e42d15b2ebdc35a0af5cc7"
     }
   }
 ]
