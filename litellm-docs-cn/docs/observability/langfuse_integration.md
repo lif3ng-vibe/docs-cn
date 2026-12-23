@@ -2,55 +2,55 @@ import Image from '@theme/IdealImage';
 
 # Langfuse
 
-## What is Langfuse?
+## Langfuse 是什么？
 
-Langfuse ([GitHub](https://github.com/langfuse/langfuse)) is an open-source LLM engineering platform for model [tracing](https://langfuse.com/docs/tracing), [prompt management](https://langfuse.com/docs/prompts/get-started), and application [evaluation](https://langfuse.com/docs/scores/overview). Langfuse helps teams to collaboratively debug, analyze, and iterate on their LLM applications. 
+Langfuse（[GitHub](https://github.com/langfuse/langfuse)）是一个开源的 LLM 工程平台，提供模型[追踪](https://langfuse.com/docs/tracing)、[提示词管理](https://langfuse.com/docs/prompts/get-started)与应用[评估](https://langfuse.com/docs/scores/overview)。Langfuse 帮助团队协作式地调试、分析并迭代他们的 LLM 应用。 
 
 
-Example trace in Langfuse using multiple models via LiteLLM:
+下面是一段通过 LiteLLM 使用多个模型的 Langfuse 追踪示例：
 <Image img={require('../../img/langfuse-example-trace-multiple-models-min.png')} />
 
 
-:::tip[Recommended: Use OpenTelemetry v2]
+:::tip[推荐：使用 OpenTelemetry v2]
 
-For Langfuse v3 and v4, we recommend using the `langfuse_otel` preset in the [OpenTelemetry v2 guide](./opentelemetry_v2#2-send-traces-to-a-specific-tool-presets). This provides better span quality, lower latency, and native OpenTelemetry semantics.
+对于 Langfuse v3 与 v4，我们推荐使用 [OpenTelemetry v2 指南](./opentelemetry_v2#2-send-traces-to-a-specific-tool-presets)中的 `langfuse_otel` 预设。它能带来更好的 span 质量、更低的延迟，以及原生的 OpenTelemetry 语义。
 
-The SDK callback below (`langfuse`) requires the Langfuse Python SDK v4 (`langfuse>=4.7,<5`). It exports traces through LiteLLM's own OpenTelemetry pipeline to Langfuse's OTLP endpoint, so traces appear in near real time, and uses the SDK's REST client only for prompt management and credential checks. Batch size and prompt cache TTL are tuned with `LANGFUSE_FLUSH_AT` and `LANGFUSE_PROMPT_CACHE_DEFAULT_TTL_SECONDS` (see [config settings](../proxy/config_settings)).
+下方的 SDK 回调（`langfuse`）需要 Langfuse Python SDK v4（`langfuse>=4.7,<5`）。它通过 LiteLLM 自身的 OpenTelemetry 管道把追踪记录导出到 Langfuse 的 OTLP 端点，因此追踪记录近乎实时地出现；SDK 的 REST 客户端只用于提示词管理与凭据校验。批量大小与提示词缓存 TTL 可通过 `LANGFUSE_FLUSH_AT` 与 `LANGFUSE_PROMPT_CACHE_DEFAULT_TTL_SECONDS` 调整（见[配置项说明](../proxy/config_settings)）。
 
-Self-hosted Langfuse must be on server 3.63.0 or newer for SDK v4, per the [Langfuse compatibility matrix](https://langfuse.com/self-hosting/upgrade/versioning#sdk-server); OSS v2 servers do not serve the `/api/public/otel/v1/traces` route the callback exports to, so traces are rejected with a 404 and the proxy logs the rejection. Upgrade the server before upgrading LiteLLM, or keep the previous LiteLLM version until then. An ingress or reverse proxy with a request body limit in front of Langfuse answers 413 to a large batch; the callback splits that batch in halves and resends, and only a single span that alone exceeds the limit is dropped, with an error log.
+自托管的 Langfuse 要配合 SDK v4，服务器必须在 3.63.0 或更高版本，详见 [Langfuse 兼容性矩阵](https://langfuse.com/self-hosting/upgrade/versioning#sdk-server)；OSS v2 服务器不提供回调导出所指向的 `/api/public/otel/v1/traces` 路由，追踪记录会被以 404 拒绝，代理会记录该拒绝日志。请先升级服务器再升级 LiteLLM，或在此之前继续使用旧版 LiteLLM。如果 Langfuse 前面挂着带请求体大小限制的 ingress 或反向代理，过大的批次会收到 413；回调会把该批次对半拆分后重发，只有单个 span 就超出上限的才会被丢弃，并记录一条错误日志。
 
 :::
 
 
-## Usage with LiteLLM Proxy (LLM Gateway)
+## 与 LiteLLM 代理（LLM 网关）配合使用
 
-👉 [**Follow this link to start sending logs to langfuse with LiteLLM Proxy server**](../proxy/logging)
+👉 [**点击此链接，开始用 LiteLLM 代理服务器向 langfuse 发送日志**](../proxy/logging)
 
-To route different teams or virtual keys to different Langfuse projects, see [Team/Key Based Logging](../proxy/team_logging). Team defaults live in trusted `config.yaml` (where `os.environ/...` references are resolved by the gateway), while per-key callbacks are provisioned via `/key/generate` or `/key/update` with resolved credential values; these are stored settings on the key, not per-request credentials.
+要把不同团队或不同虚拟密钥路由到不同的 Langfuse 项目，请参见[基于团队/密钥的日志记录](../proxy/team_logging)。团队级默认值保存在受信任的 `config.yaml` 中（其中的 `os.environ/...` 引用由网关解析），而按密钥的回调则通过 `/key/generate` 或 `/key/update` 以解析后的凭据值进行配置；这些是保存在密钥上的设置，而非按请求传入的凭据。
 
 
-## Usage with LiteLLM Python SDK
+## 与 LiteLLM Python SDK 配合使用
 
 :::note
 
-This section covers the `langfuse` callback, which uses the Langfuse Python SDK v4. Alternatively, you can use the [OpenTelemetry v2 integration](./opentelemetry_v2#2-send-traces-to-a-specific-tool-presets) directly.
+本节介绍使用 Langfuse Python SDK v4 的 `langfuse` 回调。你也可以直接使用 [OpenTelemetry v2 集成](./opentelemetry_v2#2-send-traces-to-a-specific-tool-presets)。
 
 :::
 
-### Pre-Requisites
-Ensure you have run `uv add langfuse` for this integration
+### 前置要求
+使用本集成前，请确保已运行 `uv add langfuse`
 ```shell
 uv add "langfuse>=4.7,<5" litellm
 ```
 
-### Quick Start
-Use just 2 lines of code, to instantly log your responses **across all providers** with Langfuse:
+### 快速开始
+只需 2 行代码，即可通过 Langfuse 立即记录**横跨所有提供商**的响应：
 
 <a target="_blank" href="https://colab.research.google.com/github/BerriAI/litellm/blob/main/cookbook/logging_observability/LiteLLM_Langfuse.ipynb">
   <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/>
 </a>
 
-Get your Langfuse API Keys from https://cloud.langfuse.com/
+从 https://cloud.langfuse.com/ 获取你的 Langfuse API 密钥
 ```python
 litellm.success_callback = ["langfuse"]
 litellm.failure_callback = ["langfuse"] # logs errors to langfuse
@@ -81,10 +81,10 @@ response = litellm.completion(
 )
 ```
 
-### Advanced
-#### Set Custom Generation Names, pass Metadata
+### 高级用法
+#### 设置自定义 Generation 名称，传入 Metadata
 
-Pass `generation_name` in `metadata`
+在 `metadata` 中传入 `generation_name`
 
 ```python
 import litellm
@@ -120,9 +120,9 @@ print(response)
 
 ```
 
-#### Set Custom Trace ID, Trace User ID, Trace Metadata, Trace Version, Trace Release and Tags
+#### 设置自定义 Trace ID、Trace User ID、Trace Metadata、Trace Version、Trace Release 与 Tags
 
-Pass `trace_id`, `trace_user_id`, `trace_metadata`, `trace_version`, `trace_release`, `tags` in `metadata`
+在 `metadata` 中传入 `trace_id`、`trace_user_id`、`trace_metadata`、`trace_version`、`trace_release`、`tags`
 
 
 ```python
@@ -172,15 +172,15 @@ print(response)
 
 ```
 
-:::info[Langfuse v4 semantics]
+:::info[Langfuse v4 语义]
 
-- **Custom `trace_id`**: Langfuse v4 requires W3C trace IDs (32 lowercase hex chars). LiteLLM first lowercases your `trace_id` and strips hyphens, so a UUID such as `01234567-89AB-CDEF-0123-456789ABCDEF` becomes `0123456789abcdef0123456789abcdef` and is used as is. Anything that still isn't 32 hex chars is deterministically hashed to one (via `Langfuse.create_trace_id(seed=<your id>)`). The same `trace_id` always maps to the same Langfuse trace, but the ID visible in Langfuse is the normalized or hashed form, not your original string.
-- **`version` / `trace_version`**: Langfuse v4 has a single `version` attribute. On a new trace, `trace_version` takes precedence over `version`; on an `existing_trace_id` continuation, `version` still lands on the generation.
-- **Continued traces**: the v4 server derives a trace's name/input/output from the latest root observation in the trace. `update_trace_keys` with `input`/`output` is still honored - the values are written via observation fields.
+- **自定义 `trace_id`**：Langfuse v4 要求 W3C 格式的 trace ID（32 个小写十六进制字符）。LiteLLM 会先把你的 `trace_id` 转为小写并去掉连字符，因此形如 `01234567-89AB-CDEF-0123-456789ABCDEF` 的 UUID 会变成 `0123456789abcdef0123456789abcdef` 并按原样使用。仍不是 32 个十六进制字符的值会被确定性地哈希成合法值（通过 `Langfuse.create_trace_id(seed=<your id>)`）。同一个 `trace_id` 总是映射到同一条 Langfuse 追踪记录，但 Langfuse 中显示的 ID 是规范化或哈希后的形式，而不是你的原始字符串。
+- **`version` / `trace_version`**：Langfuse v4 只有单一的 `version` 属性。在新追踪上 `trace_version` 优先于 `version`；在通过 `existing_trace_id` 续接的追踪上，`version` 仍然落在 generation 上。
+- **续接的追踪**：v4 服务器会从追踪中最新的根观察（root observation）推导该追踪的 name/input/output。带 `input`/`output` 的 `update_trace_keys` 仍然有效——值通过观察字段写入。
 
 :::
 
-You can also pass `metadata` as part of the request header with a `langfuse_*` prefix:
+你也可以在请求头中以 `langfuse_*` 前缀传入 `metadata`：
 
 ```shell
 curl --location --request POST 'http://0.0.0.0:4000/chat/completions' \
@@ -201,28 +201,28 @@ curl --location --request POST 'http://0.0.0.0:4000/chat/completions' \
 ```
 
 
-#### Trace & Generation Parameters
+#### Trace 与 Generation 参数
 
-##### Trace Specific Parameters
+##### Trace 专属参数
 
-* `trace_id`       - Identifier for the trace, must use `existing_trace_id` instead of `trace_id` if this is an existing trace, auto-generated by default. IDs are lowercased and stripped of hyphens; anything that still isn't 32 hex chars is deterministically hashed to a 32-hex W3C trace ID (see note above)
-* `trace_name`     - Name of the trace, auto-generated by default
-* `session_id`     - Session identifier for the trace, defaults to `None`
-* `trace_version`  - Version for the trace, defaults to value for `version`. Langfuse v4 has a single `version` attribute: `trace_version` takes precedence on a new trace
-* `trace_release`  - Release for the trace, defaults to `None`
-* `trace_metadata` - Metadata for the trace, defaults to `None`
-* `trace_user_id`  - User identifier for the trace, defaults to completion argument `user`
-* `tags`           - Tags for the trace, defaults to `None`
+* `trace_id`       - 追踪记录的标识符；如果是对已有追踪的续接，必须改用 `existing_trace_id` 而不是 `trace_id`，默认自动生成。ID 会被转为小写并去掉连字符；仍不是 32 个十六进制字符的值会被确定性地哈希为 32 位十六进制的 W3C trace ID（见上方说明）
+* `trace_name`     - 追踪记录的名称，默认自动生成
+* `session_id`     - 追踪记录的会话标识符，默认为 `None`
+* `trace_version`  - 追踪记录的版本，默认取 `version` 的值。Langfuse v4 只有单一的 `version` 属性：在新追踪上 `trace_version` 优先
+* `trace_release`  - 追踪记录的 release，默认为 `None`
+* `trace_metadata` - 追踪记录的元数据，默认为 `None`
+* `trace_user_id`  - 追踪记录的用户标识符，默认取 completion 参数 `user`
+* `tags`           - 追踪记录的标签，默认为 `None`
 
-#### Generation Specific Parameters
+#### Generation 专属参数
 
-* `generation_id`         - Identifier for the generation, auto-generated by default
-* `generation_name`       - Identifier for the generation, auto-generated by default
-* `parent_observation_id` - Identifier for the parent observation, defaults to `None`
-* `prompt`                - Langfuse prompt object used for the generation, defaults to `None`
+* `generation_id`         - generation 的标识符，默认自动生成
+* `generation_name`       - generation 的标识符，默认自动生成
+* `parent_observation_id` - 父观察（parent observation）的标识符，默认为 `None`
+* `prompt`                - 该 generation 使用的 Langfuse 提示词对象，默认为 `None`
 
 
-Any other key value pairs passed into the metadata are logged on the generation under `requester_metadata`. On the proxy this happens automatically for whatever you send in the request body. From the SDK, nest them so they are picked up:
+传入 metadata 中的其他键值对都会以 `requester_metadata` 记录在 generation 上。在代理侧，你在请求体中发送的任何内容都会自动生效。在 SDK 侧，需要嵌套一层才能被识别：
 
 ```python
 response = litellm.completion(
@@ -232,11 +232,11 @@ response = litellm.completion(
 )
 ```
 
-#### Multiple Langfuse Projects (Per-Request Credentials)
+#### 多个 Langfuse 项目（按请求传入凭据）
 
-You can send traces to different Langfuse projects per request by passing credentials directly to `completion()` or `acompletion()`. This works alongside (or instead of) the global env vars and is useful when different teams or business processes use different Langfuse projects.
+你可以通过把凭据直接传给 `completion()` 或 `acompletion()`，实现按请求把追踪记录发送到不同的 Langfuse 项目。它可以与全局环境变量并存（或取而代之），适用于不同团队或业务流程使用不同 Langfuse 项目的场景。
 
-Pass **`langfuse_public_key`**, **`langfuse_secret_key`** (or **`langfuse_secret`**), and optionally **`langfuse_host`** as keyword arguments:
+以关键字参数的形式传入 **`langfuse_public_key`**、**`langfuse_secret_key`**（或 **`langfuse_secret`**），以及可选的 **`langfuse_host`**：
 
 ```python
 import litellm
@@ -268,7 +268,7 @@ response_b = completion(
 )
 ```
 
-Async usage with per-request credentials:
+按请求传入凭据的异步用法：
 
 ```python
 import litellm
@@ -286,21 +286,21 @@ response = await acompletion(
 )
 ```
 
-- **`langfuse_public_key`** – Langfuse project public key (required for per-request override).
-- **`langfuse_secret_key`** or **`langfuse_secret`** – Langfuse secret key (either name is accepted).
-- **`langfuse_host`** – Langfuse host URL (e.g. `https://us.cloud.langfuse.com`); optional, defaults to env or Langfuse cloud.
+- **`langfuse_public_key`**——Langfuse 项目的公钥（按请求覆写时必填）。
+- **`langfuse_secret_key`** 或 **`langfuse_secret`**——Langfuse 的密钥（两种写法均可）。
+- **`langfuse_host`**——Langfuse 的主机地址（例如 `https://us.cloud.langfuse.com`）；可选，默认取环境变量或 Langfuse 云端。
 
-When these are passed, that request uses this project (and host) for the Langfuse callback; when omitted, the callback uses the global Langfuse client (from env vars if set). LiteLLM caches a Langfuse client per credential set to avoid creating a new client on every request.
+传入这些参数后，该请求的 Langfuse 回调就会使用这个项目（与主机）；省略时，回调使用全局 Langfuse 客户端（若设置了环境变量则由其构造）。LiteLLM 会按凭据集合缓存 Langfuse 客户端，避免每次请求都新建客户端。
 
-#### Disable Logging - Specific Calls
+#### 对特定调用禁用日志记录
 
-To disable logging for specific calls use the `no-log` flag. 
+要对特定调用禁用日志记录，使用 `no-log` 标志。
 
 `completion(messages = ..., model = ...,  **{"no-log": True})`
 
 
-### Use LangChain ChatLiteLLM + Langfuse
-Pass `trace_user_id`, `session_id` in model_kwargs
+### 结合 LangChain ChatLiteLLM 与 Langfuse {#use-langchain-chatlitellm--langfuse}
+在 model_kwargs 中传入 `trace_user_id`、`session_id`
 ```python
 import os
 from langchain.chat_models import ChatLiteLLM
@@ -334,29 +334,29 @@ messages = [
 chat(messages)
 ```
 
-### Redacting Messages, Response Content from Langfuse Logging 
+### 从 Langfuse 日志中脱敏消息与响应内容 
 
-#### Redact Messages and Responses from all Langfuse Logging
+#### 对所有 Langfuse 日志脱敏消息与响应
 
-Set `litellm.turn_off_message_logging=True` This will prevent the messages and responses from being logged to langfuse, but request metadata will still be logged.
+设置 `litellm.turn_off_message_logging=True`。这会阻止消息与响应被记录到 langfuse，但请求元数据仍会被记录。
 
-#### Redact Messages and Responses from specific Langfuse Logging
+#### 对特定的 Langfuse 日志脱敏消息与响应
 
-In the metadata typically passed for text completion or embedding calls you can set specific keys to mask the messages and responses for this call.
+在通常为文本补全或嵌入调用传入的 metadata 中，你可以设置特定键来屏蔽本次调用的消息与响应。
 
-Setting `mask_input` to `True` will mask the input from being logged for this call 
+把 `mask_input` 设为 `True` 会屏蔽本次调用的输入，使其不被记录。
 
-Setting `mask_output` to `True` will make the output from being logged for this call.
+把 `mask_output` 设为 `True` 会屏蔽本次调用的输出，使其不被记录。
 
-Be aware that if you are continuing an existing trace, and you set `update_trace_keys` to include either `input` or `output` and you set the corresponding `mask_input` or `mask_output`, then that trace will have its existing input and/or output replaced with a redacted message. This applies only when `langfuse_enable_update_trace_keys` is on.
+请注意：如果你正在续接一条已有追踪，并把 `update_trace_keys` 设为包含 `input` 或 `output`，同时设置了对应的 `mask_input` 或 `mask_output`，那么该追踪已有的 input 与/或 output 会被替换为脱敏后的消息。此行为仅在 `langfuse_enable_update_trace_keys` 开启时生效。
 
-## Troubleshooting & Errors
-### Data not getting logged to Langfuse ? 
-- Ensure you're on the latest version of langfuse `uv add langfuse -U`. The latest version allows litellm to log JSON input/outputs to langfuse
-- Follow [this checklist](https://langfuse.com/faq/all/missing-traces) if you don't see any traces in langfuse.
+## 故障排查与常见错误
+### 数据没有记录到 Langfuse？
+- 确保你使用的是最新版本的 langfuse `uv add langfuse -U`。最新版本允许 litellm 把 JSON 格式的输入/输出记录到 langfuse
+- 如果你在 langfuse 中看不到任何追踪记录，请参考[这份排查清单](https://langfuse.com/faq/all/missing-traces)。
 
-## Support & Talk to Founders
+## 支持与交流
 
-- [Schedule Demo 👋](https://calendly.com/d/4mp-gd3-k5k/berriai-1-1-onboarding-litellm-hosted-version)
-- [Community Discord 💭](https://discord.gg/wuPM9dRgDw)
-- Our emails ✉️ ishaan@berri.ai / krrish@berri.ai
+- [预约演示 👋](https://calendly.com/d/4mp-gd3-k5k/berriai-1-1-onboarding-litellm-hosted-version)
+- [社区 Discord 💭](https://discord.gg/wuPM9dRgDw)
+- 我们的邮箱 ✉️ ishaan@berri.ai / krrish@berri.ai

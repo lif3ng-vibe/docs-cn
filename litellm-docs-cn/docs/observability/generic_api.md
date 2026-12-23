@@ -1,8 +1,8 @@
 # Generic API
 
-Send LiteLLM logs to any HTTP endpoint.
+把 LiteLLM 日志发送到任意 HTTP 端点。
 
-## Quick Start
+## 快速开始
 
 ```yaml
 model_list:
@@ -22,9 +22,9 @@ callback_settings:
       Authorization: Bearer $LITELLM_API_KEY
 ```
 
-## Configuration
+## 配置
 
-### Basic Setup
+### 基础配置
 
 ```yaml
 callback_settings:
@@ -39,19 +39,19 @@ callback_settings:
       - llm_api_failure
 ```
 
-### Parameters
+### 参数
 
-| Parameter | Type | Required | Description |
+| 参数 | 类型 | 是否必填 | 说明 |
 |-----------|------|----------|-------------|
-| `callback_type` | string | Yes | Must be `generic_api` |
-| `endpoint` | string | Yes | HTTP endpoint to send logs to |
-| `headers` | dict | No | Custom headers for the request |
-| `event_types` | list | No | Filter events: `llm_api_success`, `llm_api_failure`. Defaults to all events. |
-| `log_format` | string | No | Output format: `json_array` (default), `ndjson`, or `single`. Controls how logs are batched and sent. |
+| `callback_type` | string | 是 | 必须为 `generic_api` |
+| `endpoint` | string | 是 | 接收日志的 HTTP 端点 |
+| `headers` | dict | 否 | 请求的自定义请求头 |
+| `event_types` | list | 否 | 事件过滤：`llm_api_success`、`llm_api_failure`。默认发送全部事件。 |
+| `log_format` | string | 否 | 输出格式：`json_array`（默认）、`ndjson` 或 `single`。控制日志如何分批与发送。 |
 
-## Pre-configured Callbacks
+## 预置回调
 
-Use built-in configurations from `generic_api_compatible_callbacks.json`:
+直接使用 `generic_api_compatible_callbacks.json` 中的内置配置：
 
 ```yaml
 litellm_settings:
@@ -65,9 +65,9 @@ callback_settings:
       Authorization: Bearer ${RUBRIK_API_KEY}
 ```
 
-## Payload Format
+## 负载格式
 
-Logs are sent as `StandardLoggingPayload` [objects](https://docs.litellm.ai/docs/proxy/logging_spec) in JSON format:
+日志以 `StandardLoggingPayload` [对象](https://docs.litellm.ai/docs/proxy/logging_spec)的形式按 JSON 格式发送：
 
 ```json
 [
@@ -86,31 +86,31 @@ Logs are sent as `StandardLoggingPayload` [objects](https://docs.litellm.ai/docs
 ]
 ```
 
-## Environment Variables
+## 环境变量
 
-Set via environment variables instead of config:
+也可以不写配置，改用环境变量设置：
 
 ```bash
 export GENERIC_LOGGER_ENDPOINT=https://your-endpoint.com
 export GENERIC_LOGGER_HEADERS="Authorization=Bearer token,Custom-Header=value"
 ```
 
-## Batch Settings
+## 批量设置
 
-Logs are queued in memory and sent when the queue reaches the batch size or when the flush interval elapses, whichever comes first. `batch_size` and `flush_interval` are not read from `callback_settings`, so set them with environment variables on the proxy instead:
+日志会先在内存中排队，当队列达到批量大小或刷新间隔到期时发送，以先到者为准。`batch_size` 与 `flush_interval` 不会从 `callback_settings` 中读取，请在代理服务器上通过环境变量设置：
 
 ```bash
 export DEFAULT_BATCH_SIZE=512                # default: 512
 export DEFAULT_FLUSH_INTERVAL_SECONDS=5      # default: 5
 ```
 
-These variables are global and apply to every batching logger on the proxy, not only `generic_api` callbacks
+这些变量是全局的，会作用于代理上所有做批量发送的日志器，而不仅是 `generic_api` 回调
 
-## Log Format Options
+## 日志格式选项
 
-Control how logs are formatted and sent to your endpoint.
+控制日志以何种格式整理并发送到你的端点。
 
-### JSON Array (Default)
+### JSON 数组（默认）
 
 ```yaml
 callback_settings:
@@ -120,11 +120,11 @@ callback_settings:
     log_format: json_array  # default if not specified
 ```
 
-Sends all logs in a batch as a single JSON array `[{log1}, {log2}, ...]`. This is the default behavior and maintains backward compatibility.
+把同一批日志合并为一个 JSON 数组 `[{log1}, {log2}, ...]` 一次性发送。这是默认行为，以保持向后兼容。
 
-**When to use**: Most HTTP endpoints expecting batched JSON data.
+**适用场景**：大多数期望接收成批 JSON 数据的 HTTP 端点。
 
-### NDJSON (Newline-Delimited JSON)
+### NDJSON（换行分隔的 JSON）
 
 ```yaml
 callback_settings:
@@ -134,21 +134,21 @@ callback_settings:
     log_format: ndjson
 ```
 
-Sends logs as newline-delimited JSON (one record per line):
+以换行分隔的 JSON 形式发送日志（每行一条记录）：
 ```
 {log1}
 {log2}
 {log3}
 ```
 
-**When to use**: Log aggregation services like Sumo Logic, Splunk, or Datadog that support field extraction on individual records.
+**适用场景**：支持对单条记录做字段提取的日志聚合服务，如 Sumo Logic、Splunk 或 Datadog。
 
-**Benefits**:
-- Each log is ingested as a separate message
-- Field Extraction Rules work at ingest time
-- Better parsing and querying performance
+**优势**：
+- 每条日志作为独立消息被摄取
+- 字段提取规则可在摄取时生效
+- 解析与查询性能更好
 
-### Single
+### Single（单条发送）
 
 ```yaml
 callback_settings:
@@ -158,10 +158,8 @@ callback_settings:
     log_format: single
 ```
 
-Sends each log as an individual HTTP request in parallel when the batch is flushed.
+在批次刷新时，把每条日志作为独立的 HTTP 请求并行发送。
 
-**When to use**: Endpoints that expect individual records, or when you need maximum compatibility.
+**适用场景**：只接受单条记录的端点，或者你需要最大程度兼容的场景。
 
-**Note**: This mode sends N HTTP requests per batch (more overhead). Consider using `ndjson` instead if your endpoint supports it.
-
-
+**注意**：此模式每批会发出 N 个 HTTP 请求（开销更大）。如果你的端点支持，建议改用 `ndjson`。

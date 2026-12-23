@@ -1,12 +1,12 @@
 # PostHog
 
-## What is PostHog?
+## 什么是 PostHog？
 
-PostHog is an open-source product analytics platform that helps you track and analyze how users interact with your product. For LLM applications, PostHog provides specialized AI features to track model usage, performance, and user interactions with your AI features.
+PostHog 是一个开源的产品分析平台，帮助你追踪并分析用户如何与你的产品互动。对于 LLM 应用，PostHog 提供专门的 AI 功能来追踪模型用量、性能，以及用户与你的 AI 功能之间的交互。
 
-## Usage with LiteLLM Proxy (LLM Gateway)
+## 与 LiteLLM 代理（LLM 网关）搭配使用
 
-**Step 1**: Create a `config.yaml` file and set `litellm_settings`: `success_callback`
+**第 1 步**：创建一个 `config.yaml` 文件并设置 `litellm_settings`：`success_callback`
 
 ```yaml
 model_list:
@@ -19,7 +19,7 @@ litellm_settings:
   failure_callback: ["posthog"]
 ```
 
-**Step 2**: Set required environment variables
+**第 2 步**：设置必需的环境变量
 
 ```shell
 export POSTHOG_API_KEY="your-posthog-api-key"
@@ -27,15 +27,15 @@ export POSTHOG_API_KEY="your-posthog-api-key"
 export POSTHOG_API_URL="https://app.posthog.com" # optional
 ```
 
-**Step 3**: Start the proxy, make a test request
+**第 3 步**：启动代理，发一个测试请求
 
-Start proxy
+启动代理
 
 ```shell
 litellm --config config.yaml --debug
 ```
 
-Test Request
+测试请求
 
 ```shell
 curl --location 'http://0.0.0.0:4000/chat/completions' \
@@ -55,9 +55,9 @@ curl --location 'http://0.0.0.0:4000/chat/completions' \
 }'
 ```
 
-### Team-Based Logging
+### 按团队记录日志
 
-Configure different PostHog credentials per team using the team callback settings:
+使用团队回调设置为每个团队配置不同的 PostHog 凭据：
 
 ```bash
 curl -X POST 'http://localhost:4000/team/{team_id}/callback' \
@@ -73,13 +73,13 @@ curl -X POST 'http://localhost:4000/team/{team_id}/callback' \
   }'
 ```
 
-Now all requests from that team will be logged to their specific PostHog project.
+之后，来自该团队的所有请求都会被记录到它专属的 PostHog 项目。
 
-## Usage with LiteLLM Python SDK
+## 与 LiteLLM Python SDK 搭配使用
 
-### Quick Start
+### 快速开始
 
-Use just 2 lines of code, to instantly log your responses **across all providers** with PostHog:
+只需 2 行代码，即可用 PostHog 立刻把你的响应记录到**所有提供商**：
 
 ```python
 litellm.success_callback = ["posthog"]
@@ -112,13 +112,13 @@ response = litellm.completion(
 )
 ```
 
-### Advanced
+### 进阶用法
 
-#### Set User ID and Custom Metadata
+#### 设置用户 ID 与自定义元数据
 
-Pass `user_id` in `metadata` to associate events with specific users in PostHog:
+在 `metadata` 中传入 `user_id`，把事件关联到 PostHog 中的具体用户：
 
-**With LiteLLM Python SDK:**
+**使用 LiteLLM Python SDK 时**：
 
 ```python
 import litellm
@@ -137,7 +137,7 @@ response = litellm.completion(
 )
 ```
 
-**With LiteLLM Proxy using OpenAI Python SDK:**
+**通过 OpenAI Python SDK 使用 LiteLLM 代理时**：
 
 ```python
 import openai
@@ -162,9 +162,9 @@ response = client.chat.completions.create(
 )
 ```
 
-#### Per-Request Credentials
+#### 按请求凭据
 
-You can override PostHog credentials on a per-request basis:
+你可以按请求覆盖 PostHog 凭据：
 
 ```python
 import litellm
@@ -182,14 +182,14 @@ response = litellm.completion(
 )
 ```
 
-This is useful when you need to:
-- Log different teams/projects to separate PostHog instances
-- Use different PostHog projects for staging vs production
-- Route logs based on customer or tenant
+在以下场景会很有用：
+- 把不同团队/项目的日志记录到不同的 PostHog 实例
+- staging 与生产使用不同的 PostHog 项目
+- 按客户或租户路由日志
 
-#### Disable Logging for Specific Calls
+#### 对特定调用关闭日志
 
-Use the `no-log` flag to prevent logging for specific calls:
+使用 `no-log` 标志可以阻止记录特定调用：
 
 ```python
 import litellm
@@ -205,57 +205,57 @@ response = litellm.completion(
 )
 ```
 
-## What's Logged to PostHog?
+## 会记录哪些内容到 PostHog？
 
-When LiteLLM logs to PostHog, it captures detailed information about your LLM usage:
+LiteLLM 记录到 PostHog 时，会捕获关于你 LLM 用量的详细信息：
 
-### For Completion Calls
-- **Model Information**: Provider, model name, model parameters
-- **Usage Metrics**: Input tokens, output tokens, total cost
-- **Performance**: Latency, completion time
-- **Content**: Input messages, model responses (respects privacy settings)
-- **Metadata**: Custom fields, user ID, trace information
+### 补全调用
+- **模型信息**：提供商、模型名、模型参数
+- **用量指标**：输入 Token、输出 Token、总成本
+- **性能**：延迟、补全耗时
+- **内容**：输入消息、模型响应（遵循隐私设置）
+- **元数据**：自定义字段、用户 ID、追踪信息
 
-### For Embedding Calls
-- **Model Information**: Provider, model name
-- **Usage Metrics**: Input tokens, total cost
-- **Performance**: Latency
-- **Content**: Input text (respects privacy settings)
-- **Metadata**: Custom fields, user ID, trace information
+### 嵌入调用
+- **模型信息**：提供商、模型名
+- **用量指标**：输入 Token、总成本
+- **性能**：延迟
+- **内容**：输入文本（遵循隐私设置）
+- **元数据**：自定义字段、用户 ID、追踪信息
 
-### For Errors
-- **Error Details**: Error type, error message, stack trace
-- **Context**: Model, provider, input that caused the error
-- **Timing**: When the error occurred, request duration
+### 错误
+- **错误详情**：错误类型、错误消息、堆栈追踪
+- **上下文**：引发错误的模型、提供商与输入
+- **时间**：错误发生时间、请求时长
 
-## Environment Variables
+## 环境变量
 
-| Variable | Required | Description |
+| 变量 | 是否必填 | 说明 |
 |----------|----------|-------------|
-| `POSTHOG_API_KEY` | Yes | Your PostHog project API key |
-| `POSTHOG_API_URL` | No | PostHog API URL (defaults to https://app.posthog.com) |
+| `POSTHOG_API_KEY` | 是 | 你的 PostHog 项目 API 密钥 |
+| `POSTHOG_API_URL` | 否 | PostHog API URL（默认为 https://app.posthog.com） |
 
-## Troubleshooting
+## 故障排查
 
-### 1. Missing API Key
+### 1. 缺少 API 密钥
 ```
 Error: POSTHOG_API_KEY is not set
 ```
 
-Set your PostHog API key:
+设置你的 PostHog API 密钥：
 ```python
 import os
 os.environ["POSTHOG_API_KEY"] = "your-api-key"
 ```
 
-### 2. Custom PostHog Instance
-If you're using a self-hosted PostHog instance:
+### 2. 自定义 PostHog 实例
+如果你在使用自托管的 PostHog 实例：
 ```python
 import os
 os.environ["POSTHOG_API_URL"] = "https://your-posthog-instance.com"
 ```
 
-### 3. Events Not Appearing
-- Check that your API key is correct
-- Verify network connectivity to PostHog
-- Events may take a few minutes to appear in PostHog dashboard
+### 3. 事件没有出现
+- 检查你的 API 密钥是否正确
+- 确认到 PostHog 的网络连通性
+- 事件可能需要几分钟才会出现在 PostHog 仪表板中

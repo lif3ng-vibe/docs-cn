@@ -4,14 +4,14 @@ import TabItem from '@theme/TabItem';
 
 # Lago
 
-[Lago](https://www.getlago.com/) offers a self-hosted and cloud, metering and usage-based billing solution.
+[Lago](https://www.getlago.com/) 提供自托管与云端两种形态的计量与基于用量的计费方案。
 
 <Image img={require('../../img/lago.jpeg')} />
 
-## Quick Start
-Use just 1 lines of code, to instantly log your responses **across all providers** with Lago
+## 快速开始
+只需 1 行代码，即可通过 Lago 立即记录**横跨所有提供商**的响应
 
-Get your Lago [API Key](https://docs.getlago.com/guide/self-hosted/docker#find-your-api-key)
+获取你的 Lago [API 密钥](https://docs.getlago.com/guide/self-hosted/docker#find-your-api-key)
 
 ```python
 litellm.callbacks = ["lago"] # logs cost + usage of successful calls to lago
@@ -50,7 +50,7 @@ response = litellm.completion(
 </TabItem>
 <TabItem value="proxy" label="PROXY">
 
-1. Add to Config.yaml
+1. 添加到 Config.yaml
 ```yaml
 model_list:
 - litellm_params:
@@ -63,13 +63,13 @@ litellm_settings:
   callbacks: ["lago"] # 👈 KEY CHANGE
 ```
 
-2. Start Proxy
+2. 启动代理服务器
 
 ```
 litellm --config /path/to/config.yaml
 ```
 
-3. Test it! 
+3. 测试一下！
 
 <Tabs>
 <TabItem value="curl" label="Curl">
@@ -153,9 +153,9 @@ print(response)
 
 <Image img={require('../../img/lago_2.png')} />
 
-## Advanced - Lagos Logging object 
+## 高级 - Lago 的日志对象 
 
-This is what LiteLLM will log to Lagos
+这是 LiteLLM 记录到 Lago 的内容
 
 ```
 {
@@ -174,4 +174,4 @@ This is what LiteLLM will log to Lagos
 }
 ```
 
-`LAGO_API_CHARGE_BY` picks the value sent as `external_subscription_id`. `end_user_id` (default) uses the `user` param of a proxy request, `user_id` uses the virtual key's `user_id` and `team_id` uses the virtual key's `team_id`. If the selected value is missing, nothing is sent to Lago. In the SDK there is no proxy request, so set `LAGO_API_CHARGE_BY=user_id` and pass the customer id as `metadata={"user_api_key_user_id": ...}`
+`LAGO_API_CHARGE_BY` 决定作为 `external_subscription_id` 发送的取值。`end_user_id`（默认值）取自代理请求的 `user` 参数，`user_id` 取自虚拟密钥（virtual key）的 `user_id`，`team_id` 取自虚拟密钥的 `team_id`。如果所选值缺失，则不会向 Lago 发送任何内容。SDK 侧不存在代理请求，因此请设置 `LAGO_API_CHARGE_BY=user_id`，并把客户 ID 通过 `metadata={"user_api_key_user_id": ...}` 传入

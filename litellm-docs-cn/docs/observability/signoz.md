@@ -3,15 +3,15 @@ import TabItem from '@theme/TabItem';
 
 # SigNoz
 
-Send LiteLLM traces to [SigNoz](https://signoz.io), Cloud or self-hosted, with the `signoz` callback. One endpoint field covers both deployments, and under OpenTelemetry v2 each team or virtual key can send its traces to its own SigNoz account with its own ingestion key. For the SigNoz side of the setup, including dashboards and alerts, see the [SigNoz LiteLLM observability docs](https://signoz.io/docs/litellm-observability/).
+通过 `signoz` 回调，把 LiteLLM 追踪记录发送到 [SigNoz](https://signoz.io)——SigNoz Cloud 或自托管均可。一个端点字段同时覆盖这两种部署；在 OpenTelemetry v2 下，每个团队或虚拟密钥（virtual key）还可以用自己的摄取密钥，把追踪记录发送到各自的 SigNoz 账户。SigNoz 侧的配置（包括仪表板与告警）请见 [SigNoz 的 LiteLLM 可观测性文档](https://signoz.io/docs/litellm-observability/)。
 
-## Prerequisites
+## 前置要求
 
-For SigNoz Cloud you need the ingestion endpoint for your [region](https://signoz.io/docs/ingestion/signoz-cloud/overview/#endpoint) and an [ingestion key](https://signoz.io/docs/ingestion/signoz-cloud/keys/). For self-hosted SigNoz you need the URL of the SigNoz OTel Collector's OTLP HTTP port, `4318` by default, reachable from the proxy. No extra Python packages are required; the callback uses the OTLP HTTP exporter that ships with `litellm[proxy]`.
+SigNoz Cloud 需要[你所在区域](https://signoz.io/docs/ingestion/signoz-cloud/overview/#endpoint)的摄取端点和一个[摄取密钥](https://signoz.io/docs/ingestion/signoz-cloud/keys/)。自托管 SigNoz 则需要 SigNoz OTel Collector 的 OTLP HTTP 端口 URL（默认 `4318`），且代理可访问。不需要额外的 Python 包；该回调使用 `litellm[proxy]` 自带的 OTLP HTTP 导出器。
 
-## Quick start
+## 快速开始
 
-Add `signoz` to `callbacks` and point it at your SigNoz instance. `LITELLM_OTEL_V2=true` is recommended: it gives you one trace per request covering the HTTP call, auth, guardrails, the model call and the spend write, and it is required for per-team routing. See [OpenTelemetry v2](./opentelemetry_v2) for what the v2 trace contains.
+把 `signoz` 加入 `callbacks` 并指向你的 SigNoz 实例。推荐设置 `LITELLM_OTEL_V2=true`：它让每个请求产生一条覆盖 HTTP 调用、认证、防护栏、模型调用与花费写入的完整追踪记录，而且按团队路由也必须启用它。v2 追踪包含哪些内容见 [OpenTelemetry v2](./opentelemetry_v2)。
 
 ```yaml title="config.yaml"
 litellm_settings:
@@ -27,7 +27,7 @@ SIGNOZ_INGESTION_ENDPOINT="https://ingest.<region>.signoz.cloud:443"
 SIGNOZ_INGESTION_KEY="<your-ingestion-key>"
 ```
 
-Replace `<region>` with `us`, `eu` or `in` to match your SigNoz Cloud account.
+把 `<region>` 替换为 `us`、`eu` 或 `in`，与你的 SigNoz Cloud 账户所在区域一致。
 
 </TabItem>
 <TabItem value="self-hosted" label="Self-hosted SigNoz">
@@ -37,12 +37,12 @@ LITELLM_OTEL_V2=true
 SIGNOZ_INGESTION_ENDPOINT="http://<signoz-otel-collector>:4318"
 ```
 
-Leave `SIGNOZ_INGESTION_KEY` unset. With no key the callback sends no auth header, which is what a self-hosted collector expects. Set the key only if your collector is configured to require one.
+`SIGNOZ_INGESTION_KEY` 保持不设置。没有密钥时回调不会发送认证请求头，这正是自托管 collector 所期望的。只有当你的 collector 被配置为要求认证时才设置该密钥。
 
 </TabItem>
 </Tabs>
 
-Start the proxy and send a request:
+启动代理并发送一个请求：
 
 ```shell
 curl -X POST 'http://localhost:4000/v1/chat/completions' \
@@ -50,15 +50,15 @@ curl -X POST 'http://localhost:4000/v1/chat/completions' \
   -d '{"model": "{{openai_small}}", "messages": [{"role": "user", "content": "What is SigNoz?"}]}'
 ```
 
-The trace appears in SigNoz under **Traces** for the service named by `OTEL_SERVICE_NAME` (default `litellm`), with a `chat <model>` span carrying the canonical `gen_ai.*` attributes for model, provider, token usage, cost and latency.
+追踪记录会出现在 SigNoz 的 **Traces** 中，归属于 `OTEL_SERVICE_NAME` 指定的服务（默认 `litellm`），其中名为 `chat <model>` 的 span 携带规范的 `gen_ai.*` 属性，涵盖模型、提供商、Token 用量、成本与延迟。
 
-`SIGNOZ_INGESTION_ENDPOINT` is the OTLP base URL. The callback appends `/v1/traces` itself, and a value that already ends in `/v1/traces` is used as is. If the variable is unset or empty, the proxy logs an error naming `SIGNOZ_INGESTION_ENDPOINT` at startup and exports nothing; there is no default endpoint. The callback always speaks OTLP over HTTP; for OTLP gRPC use the generic `otel` callback described in [Metrics and logs](#metrics-and-logs).
+`SIGNOZ_INGESTION_ENDPOINT` 是 OTLP 基础 URL。回调会自己追加 `/v1/traces`，已经以 `/v1/traces` 结尾的值则按原样使用。如果该变量未设置或为空，代理会在启动时记录一条点名 `SIGNOZ_INGESTION_ENDPOINT` 的错误，并且不导出任何数据；它没有默认端点。该回调始终使用 OTLP over HTTP；要使用 OTLP gRPC，请用[指标与日志](#metrics-and-logs)中介绍的通用 `otel` 回调。
 
-You can also enable the callback from the Admin UI under **Settings > Logging & Alerts**, where SigNoz appears as a tile that takes the same two values.
+你也可以在管理界面（Admin UI）的 **Settings > Logging & Alerts** 下启用该回调，SigNoz 会以一个磁贴的形式出现，填写同样两个值即可。
 
-## Metrics and logs
+## 指标与日志 {#metrics-and-logs}
 
-The `signoz` callback exports traces. LiteLLM's GenAI metrics and log events are not routed per vendor; they follow the proxy-wide OTLP settings, so to see them in SigNoz set the standard OpenTelemetry variables to the same destination:
+`signoz` 回调只导出追踪记录。LiteLLM 的 GenAI 指标与日志事件不会按厂商分别路由，而是遵循代理级的 OTLP 设置，因此要在 SigNoz 中看到它们，需要把标准 OpenTelemetry 变量指向同一目的地：
 
 ```shell title=".env"
 LITELLM_OTEL_INTEGRATION_ENABLE_METRICS=true
@@ -67,13 +67,13 @@ OTEL_EXPORTER_OTLP_ENDPOINT="https://ingest.<region>.signoz.cloud:443"
 OTEL_EXPORTER_OTLP_HEADERS="signoz-ingestion-key=<your-ingestion-key>"
 ```
 
-Drop `OTEL_EXPORTER_OTLP_HEADERS` for self-hosted SigNoz. Setting `OTEL_EXPORTER_OTLP_ENDPOINT` also adds a proxy-wide trace exporter, so with both blocks configured each span reaches SigNoz twice, once from the `signoz` exporter and once from the generic one. Either accept that, or use only the generic variables when you do not need per-team routing. The metric names and the cardinality controls are covered in [Metrics](./opentelemetry_v2#metrics).
+自托管 SigNoz 请去掉 `OTEL_EXPORTER_OTLP_HEADERS`。设置 `OTEL_EXPORTER_OTLP_ENDPOINT` 还会额外添加一个代理级追踪导出器，所以两个配置块同时存在时，每个 span 会到达 SigNoz 两次——一次来自 `signoz` 导出器，一次来自通用导出器。要么接受这一点，要么在不需要按团队路由时只用通用变量。指标名称与基数控制见 [Metrics](./opentelemetry_v2#metrics)。
 
-## Per-team and per-key routing
+## 按团队与按密钥路由 {#per-team-and-per-key-routing}
 
-Under OTel v2 a team or a virtual key can carry its own SigNoz destination, so that team's traces land in its own SigNoz account while everyone else's stay at the proxy-wide endpoint. This is the same key/team callback mechanism as [Team/Key based logging](../proxy/team_logging), and the general behaviour (override versus additive mode, what the tenant receives, key beating team) is described in [Per-key / per-team credentials](./opentelemetry_v2#per-key--per-team-credentials-multi-tenant).
+在 OTel v2 下，团队或虚拟密钥可以携带自己的 SigNoz 目的地，使该团队的追踪记录落到它自己的 SigNoz 账户，而其他人的仍留在代理级端点。这与[基于团队/密钥的日志记录](../proxy/team_logging)是同一套密钥/团队回调机制，其一般行为（覆盖与叠加模式、租户会收到什么、密钥优先于团队）在[按密钥 / 按团队凭据（多租户）](./opentelemetry_v2#per-key--per-team-credentials-multi-tenant)中说明。
 
-Requires `LITELLM_OTEL_V2=true`. Allowlist every tenant endpoint host first, or the proxy ignores that endpoint with a warning:
+需要 `LITELLM_OTEL_V2=true`。先把每个租户端点的主机加入白名单，否则代理会忽略该端点并给出警告：
 
 ```yaml title="config.yaml"
 litellm_settings:
@@ -81,7 +81,7 @@ litellm_settings:
   provider_url_destination_allowed_hosts: ["ingest.eu.signoz.cloud"]
 ```
 
-Register the callback on the team:
+在团队上注册回调：
 
 ```shell
 curl -X POST 'http://localhost:4000/team/<team-id>/callback' \
@@ -96,7 +96,7 @@ curl -X POST 'http://localhost:4000/team/<team-id>/callback' \
   }'
 ```
 
-Or on a key, including a key with no team:
+或在密钥上注册，包括不属于任何团队的密钥：
 
 ```shell
 curl -X POST 'http://localhost:4000/key/generate' \
@@ -115,39 +115,39 @@ curl -X POST 'http://localhost:4000/key/generate' \
   }'
 ```
 
-The Admin UI exposes the same two fields on a team's or key's logging settings under the SigNoz tile. The ingestion key is stored encrypted and reads back masked.
+管理界面在团队或密钥的日志设置里、SigNoz 磁贴下暴露同样的两个字段。摄取密钥以加密形式存储，读回时是掩码显示。
 
-:::warning[Team and key callbacks need an ingestion key]
+:::warning[团队与密钥回调必须携带摄取密钥]
 
-A team or key SigNoz callback must carry `signoz_ingestion_key`. Support for routing a team to a SigNoz endpoint without a key was removed on purpose: the proxy would otherwise have to send its own ingestion key to a URL the tenant chose. A team or key that sets `signoz_ingestion_endpoint` on its own keeps exporting to the proxy-wide destination, and the proxy logs a warning saying so. A keyless self-hosted collector is served by the global callback only.
+团队或密钥级别的 SigNoz 回调必须携带 `signoz_ingestion_key`。支持把团队路由到无密钥 SigNoz 端点的能力是被有意移除的：否则代理将不得不把自己的摄取密钥发送到租户选择的 URL。只设置了 `signoz_ingestion_endpoint` 的团队或密钥会继续导出到代理级目的地，代理会记录一条说明此事的警告。无密钥的自托管 collector 只能由全局回调服务。
 
 :::
 
-The two fields work together as follows. A `signoz_ingestion_key` on its own sends that tenant's traces to the proxy-wide endpoint with the tenant's key, which is the usual case when the operator and the team both use SigNoz Cloud in the same region. A `signoz_ingestion_endpoint` is honoured only when the key is set alongside it and its host is on `provider_url_destination_allowed_hosts`; an endpoint without a key, or on a host outside the allowlist, is ignored with a warning in the proxy log and the request stays at the proxy-wide destination with the proxy's own key. The proxy never sends its own ingestion key to a tenant URL, and a tenant's key is never attached to another backend's exporter. A team that runs a keyless self-hosted collector therefore cannot be routed per team; point the global callback at it instead. Both fields must start with `http://` or `https://` to be considered, and a malformed value is ignored the same way.
+这两个字段按如下方式协同工作。单独设置 `signoz_ingestion_key` 时，该租户的追踪记录会带着租户的密钥发往代理级端点——这是运营方与团队都在同一区域使用 SigNoz Cloud 时的常见情形。`signoz_ingestion_endpoint` 只有在与密钥同时设置、且其主机在 `provider_url_destination_allowed_hosts` 上时才会生效；没有密钥的端点，或主机不在白名单上的端点，会被忽略并在代理日志中给出警告，请求仍带着代理自己的密钥留在代理级目的地。代理绝不会把自己的摄取密钥发往租户 URL，租户的密钥也绝不会附加到其他后端的导出器上。因此运行无密钥自托管 collector 的团队无法按团队路由；请改为把全局回调指向它。两个字段都必须以 `http://` 或 `https://` 开头才会被考虑，格式错误的值会以同样方式被忽略。
 
-The fields are read from the key and team the proxy resolved at auth, never from the request body. A request whose body or metadata carries `signoz_ingestion_endpoint` or `signoz_ingestion_key` is rejected with HTTP 401 before any provider call unless `general_settings.allow_client_side_credentials` is `true`, the same rule every other callback credential follows.
+这些字段从代理在认证时解析出的密钥与团队读取，从不读取请求体。除非 `general_settings.allow_client_side_credentials` 为 `true`，否则请求体或元数据中携带 `signoz_ingestion_endpoint` 或 `signoz_ingestion_key` 的请求会在任何提供商调用之前被 HTTP 401 拒绝——这条规则对其他所有回调凭据同样适用。
 
-## Verify
+## 验证
 
-`GET /health/services?service=signoz` returns 200 when the callback is configured and a test span was queued. Because spans are batched and sent asynchronously, this confirms configuration, not delivery; a SigNoz endpoint that is down or rejecting the key still yields 200 here. To confirm delivery, send a chat completion and look for the trace in SigNoz.
+回调已配置且有测试 span 入队时，`GET /health/services?service=signoz` 返回 200。由于 span 是批量异步发送的，这只能确认配置，不能确认送达；一个宕机或拒绝密钥的 SigNoz 端点在这里同样返回 200。要确认送达，请发送一次对话补全，然后到 SigNoz 中查找追踪记录。
 
-If spans do not arrive, set `OTEL_EXPORTER="console"` temporarily; if spans print to stdout, the problem is the endpoint or the key rather than LiteLLM. A 403 from SigNoz Cloud means the ingestion key is wrong or belongs to another region, and a 404 usually means the endpoint carries an unexpected path. In both cases the caller still gets its response; only that batch of spans is dropped, and later batches land once the destination accepts them.
+如果 span 没有到达，可临时设置 `OTEL_EXPORTER="console"`；如果 span 打印到了标准输出，问题就出在端点或密钥，而不是 LiteLLM。SigNoz Cloud 返回 403 表示摄取密钥错误或属于其他区域；404 通常表示端点带有意外的路径。两种情况下调用方仍能拿到自己的响应；只有那一批 span 被丢弃，一旦目的地恢复接受，后续批次会正常落地。
 
-Spans still queued in the batch processor when the proxy receives SIGTERM can be lost. This affects every OpenTelemetry-based callback in LiteLLM, not just SigNoz, and is tracked upstream.
+代理收到 SIGTERM 时仍留在批处理器队列中的 span 可能丢失。这影响 LiteLLM 中所有基于 OpenTelemetry 的回调，不只是 SigNoz，该问题已在上游跟踪。
 
-## Without OTel v2
+## 不使用 OTel v2 时
 
-The `signoz` callback also works with `LITELLM_OTEL_V2` unset. It then uses the legacy [OpenTelemetry integration](./opentelemetry_integration): the same two environment variables, OTLP HTTP to `<endpoint>/v1/traces`, and the `signoz-ingestion-key` header when a key is set. Per-team and per-key routing is not available on this path; team or key `callback_vars` for SigNoz are ignored and every trace goes to the proxy-wide destination.
+`signoz` 回调在不设置 `LITELLM_OTEL_V2` 时也能工作。此时它使用旧版 [OpenTelemetry 集成](./opentelemetry_integration)：同样两个环境变量、发往 `<endpoint>/v1/traces` 的 OTLP HTTP，以及设置了密钥时的 `signoz-ingestion-key` 请求头。这条路径不支持按团队与按密钥路由；团队或密钥上为 SigNoz 设置的 `callback_vars` 会被忽略，所有追踪记录都发往代理级目的地。
 
-## Dashboards
+## 仪表板
 
-SigNoz publishes a [LiteLLM Proxy dashboard](https://signoz.io/docs/dashboards/dashboard-templates/litellm-proxy-dashboard/) and a [LiteLLM SDK dashboard](https://signoz.io/docs/dashboards/dashboard-templates/litellm-sdk-dashboard/) with import instructions.
+SigNoz 发布了 [LiteLLM Proxy 仪表板](https://signoz.io/docs/dashboards/dashboard-templates/litellm-proxy-dashboard/)与 [LiteLLM SDK 仪表板](https://signoz.io/docs/dashboards/dashboard-templates/litellm-sdk-dashboard/)，并附导入说明。
 
 ![LiteLLM Proxy Dashboard Template](/img/observability/signoz_proxy_dashboard.webp)
 
 ## LiteLLM SDK
 
-The `signoz` callback is available in the SDK as well. Set the same environment variables and enable it before any LiteLLM call:
+`signoz` 回调在 SDK 中同样可用。设置相同的环境变量，并在任何 LiteLLM 调用之前启用它：
 
 ```python
 import litellm
@@ -162,14 +162,14 @@ response = completion(
 print(response)
 ```
 
-That covers traces. To also ship logs and metrics from an SDK application, instrument the process with the OpenTelemetry SDK and point everything at SigNoz, as shown below.
+以上覆盖了追踪记录。如果还想从 SDK 应用发送日志与指标，请用 OpenTelemetry SDK 对进程进行插桩，并把一切指向 SigNoz，如下所示。
 
 <Tabs>
 <TabItem value="No Code" label="No Code (Recommended)" default>
 
-No-code auto-instrumentation is the quickest path when you use standard instrumentor libraries and do not want to change application code.
+当你使用标准插桩库且不想改动应用代码时，无代码自动插桩是最快的路径。
 
-**Step 1:** Install the packages.
+**第 1 步**：安装依赖包。
 
 ```bash
 uv add \
@@ -181,13 +181,13 @@ uv add \
   litellm
 ```
 
-**Step 2:** Install the instrumentations for what is already in your environment.
+**第 2 步**：为环境中已有的库安装插桩。
 
 ```bash
 opentelemetry-bootstrap --action=install
 ```
 
-**Step 3:** Enable the LiteLLM callback in your code before any LiteLLM call.
+**第 3 步**：在代码中、任何 LiteLLM 调用之前启用 LiteLLM 回调。
 
 ```python
 import litellm
@@ -195,7 +195,7 @@ import litellm
 litellm.callbacks = ["otel"]
 ```
 
-**Step 4:** Run the application under the auto-instrumentation agent.
+**第 4 步**：在自动插桩代理下运行应用。
 
 ```bash
 OTEL_RESOURCE_ATTRIBUTES="service.name=<service_name>" \
@@ -211,15 +211,15 @@ OTEL_PYTHON_DISABLED_INSTRUMENTATIONS=openai \
 opentelemetry-instrument <your_run_command>
 ```
 
-OTLP gRPC requires `grpcio`; install it with `uv add "litellm[grpc]"`. `OTEL_PYTHON_DISABLED_INSTRUMENTATIONS=openai` turns off the OpenAI instrumentor so that LLM calls are traced once, by LiteLLM, rather than twice. Replace `<service_name>`, `<region>`, `<your_ingestion_key>` and `<your_run_command>` (for example `python main.py`) with your values. For self-hosted SigNoz, change the endpoint and drop the headers variable as described in [Cloud to Self-Hosted](https://signoz.io/docs/ingestion/cloud-vs-self-hosted/#cloud-to-self-hosted).
+OTLP gRPC 需要 `grpcio`；用 `uv add "litellm[grpc]"` 安装。`OTEL_PYTHON_DISABLED_INSTRUMENTATIONS=openai` 会关闭 OpenAI 插桩器，让 LLM 调用由 LiteLLM 追踪一次，而不是两次。把 `<service_name>`、`<region>`、`<your_ingestion_key>` 与 `<your_run_command>`（例如 `python main.py`）替换为你的值。自托管 SigNoz 请按 [Cloud to Self-Hosted](https://signoz.io/docs/ingestion/cloud-vs-self-hosted/#cloud-to-self-hosted) 的说明修改端点并去掉 headers 变量。
 
 </TabItem>
 
 <TabItem value="Code" label="Code">
 
-Code-based instrumentation gives you control over resource attributes, sampling and how the exporters are built.
+基于代码的插桩让你能控制资源属性、采样以及导出器的构建方式。
 
-**Step 1:** Install the packages.
+**第 1 步**：安装依赖包。
 
 ```bash
 uv add \
@@ -231,7 +231,7 @@ uv add \
   litellm
 ```
 
-**Step 2:** Set up the tracer provider.
+**第 2 步**：设置 tracer provider。
 
 ```python
 from opentelemetry.sdk.resources import Resource
@@ -251,9 +251,9 @@ provider.add_span_processor(BatchSpanProcessor(span_exporter))
 trace.set_tracer_provider(provider)
 ```
 
-`OTEL_EXPORTER_TRACES_ENDPOINT` is `https://ingest.<region>.signoz.cloud:443/v1/traces` for your [region](https://signoz.io/docs/ingestion/signoz-cloud/overview/#endpoint) and `SIGNOZ_INGESTION_KEY` is your [ingestion key](https://signoz.io/docs/ingestion/signoz-cloud/keys/).
+`OTEL_EXPORTER_TRACES_ENDPOINT` 对[你的区域](https://signoz.io/docs/ingestion/signoz-cloud/overview/#endpoint)而言是 `https://ingest.<region>.signoz.cloud:443/v1/traces`，`SIGNOZ_INGESTION_KEY` 则是你的[摄取密钥](https://signoz.io/docs/ingestion/signoz-cloud/keys/)。
 
-**Step 3:** Set up logs.
+**第 3 步**：设置日志。
 
 ```python
 import logging
@@ -279,9 +279,9 @@ logging.basicConfig(level=logging.INFO, handlers=[handler])
 logger = logging.getLogger(__name__)
 ```
 
-`OTEL_EXPORTER_LOGS_ENDPOINT` is `https://ingest.<region>.signoz.cloud:443/v1/logs`.
+`OTEL_EXPORTER_LOGS_ENDPOINT` 是 `https://ingest.<region>.signoz.cloud:443/v1/logs`。
 
-**Step 4:** Set up metrics.
+**第 4 步**：设置指标。
 
 ```python
 from opentelemetry.sdk.resources import Resource
@@ -305,9 +305,9 @@ SystemMetricsInstrumentor().instrument()
 HTTPXClientInstrumentor().instrument()
 ```
 
-`OTEL_EXPORTER_METRICS_ENDPOINT` is `https://ingest.<region>.signoz.cloud:443/v1/metrics`. `SystemMetricsInstrumentor` provides CPU and memory metrics and `HTTPXClientInstrumentor` provides outbound HTTP request metrics such as duration. For custom metrics see [Python Custom Metrics](https://signoz.io/opentelemetry/python-custom-metrics/).
+`OTEL_EXPORTER_METRICS_ENDPOINT` 是 `https://ingest.<region>.signoz.cloud:443/v1/metrics`。`SystemMetricsInstrumentor` 提供 CPU 与内存指标，`HTTPXClientInstrumentor` 提供出站 HTTP 请求指标（如耗时）。自定义指标见 [Python Custom Metrics](https://signoz.io/opentelemetry/python-custom-metrics/)。
 
-**Step 5:** Enable the LiteLLM callback and run.
+**第 5 步**：启用 LiteLLM 回调并运行。
 
 ```python
 import litellm
@@ -322,15 +322,15 @@ response = completion(
 print(response)
 ```
 
-For self-hosted SigNoz, change the endpoints and drop the header as described in [Cloud to Self-Hosted](https://signoz.io/docs/ingestion/cloud-vs-self-hosted/#cloud-to-self-hosted).
+自托管 SigNoz 请按 [Cloud to Self-Hosted](https://signoz.io/docs/ingestion/cloud-vs-self-hosted/#cloud-to-self-hosted) 的说明修改端点并去掉请求头。
 
 </TabItem>
 </Tabs>
 
-Traces, logs and metrics from the SDK show up under the matching tabs in SigNoz, and the **Related Logs** button on a trace opens the logs correlated with it.
+来自 SDK 的追踪、日志与指标会出现在 SigNoz 对应的标签页下，追踪记录上的 **Related Logs** 按钮可以打开与之关联的日志。
 
 ![LiteLLM SDK Detailed Trace View](/img/observability/signoz_sdk_detailed_traces.webp)
 
-## Support
+## 支持
 
-For help with the SigNoz side, use the [SigNoz community Slack](https://signoz.io/slack) or [SigNoz support](https://signoz.io/support/). For the LiteLLM callback, open an issue at [BerriAI/litellm](https://github.com/BerriAI/litellm/issues).
+SigNoz 侧的问题请使用 [SigNoz 社区 Slack](https://signoz.io/slack) 或 [SigNoz 支持](https://signoz.io/support/)。LiteLLM 回调的问题请在 [BerriAI/litellm](https://github.com/BerriAI/litellm/issues) 提 issue。

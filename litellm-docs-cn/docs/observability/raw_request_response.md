@@ -2,11 +2,11 @@ import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Raw Request/Response Logging
+# 原始请求/响应日志
 
 
-## Logging
-See the raw request/response sent by LiteLLM in your logging provider (OTEL/Langfuse/etc.).
+## 日志记录
+在你的日志提供商（OTEL/Langfuse 等）中查看 LiteLLM 发出的原始请求/响应。
 
 <Tabs>
 <TabItem value="sdk" label="SDK">
@@ -54,16 +54,16 @@ litellm_settings:
 </TabItem>
 </Tabs>
 
-**Expected Log**
+**预期日志效果**
 
 <Image img={require('../../img/raw_request_log.png')}/>
 
 
-## Return Raw Response Headers 
+## 返回原始响应头 
 
-Return raw response headers from llm provider. 
+返回 LLM 提供商的原始响应头。
 
-Currently only supported for openai. 
+目前仅支持 openai。 
 
 <Tabs>
 <TabItem value="sdk" label="SDK">
@@ -88,7 +88,7 @@ print(response._hidden_params)
 </TabItem>
 <TabItem value="proxy" label="PROXY">
 
-1. Setup config.yaml
+1. 配置 config.yaml
 
 ```yaml
 model_list:
@@ -101,7 +101,7 @@ litellm_settings:
   return_response_headers: true
 ```
 
-2. Test it!
+2. 测试一下！
 
 ```bash
 curl -X POST 'http://0.0.0.0:4000/chat/completions' \
@@ -119,6 +119,6 @@ curl -X POST 'http://0.0.0.0:4000/chat/completions' \
 </Tabs>
 
 
-**Expected Response**
+**预期响应效果**
 
 <Image img={require('../../img/raw_response_headers.png')}/>

@@ -3,31 +3,30 @@ import TabItem from '@theme/TabItem';
 import Image from '@theme/IdealImage';
 
 # Comet Opik
-Opik is an open source end-to-end [LLM Evaluation Platform](https://www.comet.com/site/products/opik/?utm_source=litelllm&utm_medium=docs&utm_content=intro_paragraph) that helps developers track their LLM prompts and responses during both development and production. Users can define and run evaluations to test their LLMs apps before deployment to check for hallucinations, accuracy, context retrevial, and more!
+Opik 是一个开源的端到端 [LLM 评估平台](https://www.comet.com/site/products/opik/?utm_source=litelllm&utm_medium=docs&utm_content=intro_paragraph)，帮助开发者在开发与生产阶段追踪 LLM 提示词与响应。你可以定义并运行评估，在部署前测试你的 LLM 应用，检查幻觉、准确性、上下文检索等。
 
 
 <Image img={require('../../img/opik.png')} />
 
 :::info
-We want to learn how we can make the callbacks better! Meet the LiteLLM [founders](https://calendly.com/d/4mp-gd3-k5k/berriai-1-1-onboarding-litellm-hosted-version) or
-join our [discord](https://discord.gg/wuPM9dRgDw)
+我们希望知道如何把回调做得更好！欢迎与 LiteLLM [创始人](https://calendly.com/d/4mp-gd3-k5k/berriai-1-1-onboarding-litellm-hosted-version)约聊，或加入我们的 [discord](https://discord.gg/wuPM9dRgDw)
 :::
 
-## Pre-Requisites
+## 前置要求
 
-You can learn more about setting up Opik in the [Opik quickstart guide](https://www.comet.com/docs/opik/quickstart/). You can also learn more about self-hosting Opik in our [self-hosting guide](https://www.comet.com/docs/opik/self-host/local_deployment).
+如何设置 Opik，详见 [Opik 快速上手指南](https://www.comet.com/docs/opik/quickstart/)。如何自托管 Opik，详见我们的[自托管指南](https://www.comet.com/docs/opik/self-host/local_deployment)。
 
-## Quick Start
-Use just 4 lines of code, to instantly log your responses **across all providers** with Opik
+## 快速开始
+只需 4 行代码，即可用 Opik 立刻把你的响应记录到**所有提供商**
 
-Get your Opik API Key by signing up [here](https://www.comet.com/signup?utm_source=litelllm&utm_medium=docs&utm_content=api_key_cell)!
+在[这里](https://www.comet.com/signup?utm_source=litelllm&utm_medium=docs&utm_content=api_key_cell)注册即可获取你的 Opik API 密钥！
 
 ```python
 import litellm
 litellm.callbacks = ["opik"]
 ```
 
-Full examples:
+完整示例：
 
 <Tabs>
 <TabItem value="sdk" label="SDK">
@@ -55,9 +54,9 @@ response = litellm.completion(
 )
 ```
 
-If you are using liteLLM within a function tracked using Opik's `@track` decorator,
-you will need provide the `current_span_data` field in the metadata attribute
-so that the LLM call is assigned to the correct trace:
+如果你是在一个使用 Opik `@track` 装饰器追踪的函数里使用 liteLLM，
+则需要在 metadata 属性中提供 `current_span_data` 字段，
+这样 LLM 调用才会被归入正确的追踪记录：
 
 ```python
 from opik import track
@@ -88,7 +87,7 @@ chunks = list(response)
 </TabItem>
 <TabItem value="proxy" label="Proxy">
 
-1. Setup config.yaml
+1. 配置 config.yaml
 
 ```yaml
 model_list:
@@ -105,13 +104,13 @@ environment_variables:
   OPIK_WORKSPACE: ""
 ```
 
-2. Run proxy
+2. 启动代理
 
 ```bash
 litellm --config config.yaml
 ```
 
-3. Test it! 
+3. 测试一下！ 
 
 ```bash
 curl -L -X POST 'http://0.0.0.0:4000/v1/chat/completions' \
@@ -131,18 +130,18 @@ curl -L -X POST 'http://0.0.0.0:4000/v1/chat/completions' \
 </TabItem>
 </Tabs>
 
-## Opik-Specific Parameters
+## Opik 专属参数
 
-These can be passed inside metadata with the `opik` key.
+这些参数可以在 metadata 中通过 `opik` 键传入。
 
-### Fields 
+### 字段 
 
-- `project_name` - Name of the Opik project to send data to.
-- `current_span_data` - The current span data to be used for tracing.
-- `tags` - Tags to be used for tracing.
-- `thread_id` - The thread id to group together multiple related traces.
+- `project_name` - 要接收数据的 Opik 项目名称。
+- `current_span_data` - 用于追踪的当前 span 数据。
+- `tags` - 用于追踪的标签。
+- `thread_id` - 把多条相关追踪记录归为一组的线程 ID。
 
-### Usage
+### 用法
 
 <Tabs>
 <TabItem value="sdk" label="SDK">
@@ -200,7 +199,7 @@ curl -L -X POST 'http://0.0.0.0:4000/v1/chat/completions' \
 
 
 
-You can also pass the fields as part of the request header with a `opik_*` prefix:
+你也可以在请求头中用 `opik_*` 前缀传入这些字段：
 
 ```shell
 curl --location --request POST 'http://0.0.0.0:4000/chat/completions' \
@@ -220,24 +219,23 @@ curl --location --request POST 'http://0.0.0.0:4000/chat/completions' \
 }'
 ```
 
-## Automatic Metadata from API Keys
+## 来自 API 密钥的自动元数据
 
-In some cases, the requester may be unable or unaware of how to add Opik metadata to their requests. To ensure all Opik-related actions are properly tracked, LiteLLM Proxy can automatically associate metadata from a user-specific API key when none is provided in the request.
+有些情况下，请求方可能没有能力或不知道如何在自己的请求中加入 Opik 元数据。为了确保所有与 Opik 相关的动作都被正确追踪，当请求中没有提供元数据时，LiteLLM 代理可以自动从用户专属的 API 密钥关联元数据。
 
-### How It Works
+### 工作原理
 
-When you create an API key in LiteLLM Proxy, you can attach Opik-specific metadata to the key itself. This metadata will be automatically applied to all requests made with that key, unless the request explicitly provides its own Opik metadata (which takes precedence).
+在 LiteLLM 代理中创建 API 密钥时，你可以把 Opik 专属元数据附加到密钥本身。这些元数据会自动应用到使用该密钥发出的所有请求，除非请求显式提供了自己的 Opik 元数据（后者优先）。
 
+### 用法
 
-### Usage
-
-**Step 1: Save Opik Metadata to the corresponding Api Key**
-Go to 'Virtual Keys', click on your choosen api key and edit 'Settings'.
-Now save the opik metadata as user api key metdata.
+**第 1 步**：把 Opik 元数据保存到对应的 API 密钥
+进入 "Virtual Keys"，点击你选定的 API 密钥并编辑 "Settings"。
+然后把 opik 元数据保存为用户 API 密钥的元数据。
 
 <Image img={require('../../img/opik_key_metadata.png')} />
 
-**Step 2: Use the key - Opik metadata is automatically applied**
+**第 2 步**：使用该密钥——Opik 元数据会自动应用
 
 ```bash
 curl -L -X POST 'http://0.0.0.0:4000/v1/chat/completions' \
@@ -254,11 +252,11 @@ curl -L -X POST 'http://0.0.0.0:4000/v1/chat/completions' \
 }'
 ```
 
-All requests made with this key will automatically be tracked in the "TestProject" Opik project with the specified tags, without requiring the user to pass metadata in each request.
+使用该密钥发出的所有请求都会自动被追踪到带有指定标签的 "TestProject" Opik 项目中，无需用户在每次请求里传入元数据。
 
 
-## Support & Talk to Founders
+## 支持与交流
 
-- [Schedule Demo 👋](https://calendly.com/d/4mp-gd3-k5k/berriai-1-1-onboarding-litellm-hosted-version)
-- [Community Discord 💭](https://discord.gg/wuPM9dRgDw)
-- Our emails ✉️ ishaan@berri.ai / krrish@berri.ai
+- [预约演示 👋](https://calendly.com/d/4mp-gd3-k5k/berriai-1-1-onboarding-litellm-hosted-version)
+- [社区 Discord 💭](https://discord.gg/wuPM9dRgDw)
+- 我们的邮箱 ✉️：ishaan@berri.ai / krrish@berri.ai

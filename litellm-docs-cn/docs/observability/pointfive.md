@@ -1,31 +1,31 @@
 # PointFive
 
-LiteLLM can ship proxy request logs to [PointFive](https://www.pointfive.co) for AI cost and usage analysis. Logs are buffered and uploaded through a presigned URL that the PointFive API issues per batch, so the proxy holds no cloud credentials of its own and runs unchanged wherever it is hosted.
+LiteLLM 可以把代理请求日志发送到 [PointFive](https://www.pointfive.co)，用于 AI 成本与用量分析。日志会先被缓冲，再通过 PointFive API 为每批签发的预签名 URL 上传，因此代理自身不持有任何云凭据，无论部署在哪里都无需改动即可运行。
 
-## Overview
+## 概览
 
-| Property | Details |
+| 属性 | 说明 |
 |----------|---------|
-| Callback name | `pointfive` |
-| Destination | PointFive, via a presigned upload URL issued per batch |
-| Data format | gzip-compressed NDJSON, one line per request |
-| Upload trigger | every `flush_interval` seconds, or as soon as `batch_size` records are queued |
-| Authentication | PointFive API key |
+| 回调名称 | `pointfive` |
+| 目的地 | PointFive，通过每批签发的预签名上传 URL |
+| 数据格式 | gzip 压缩的 NDJSON，每条请求一行 |
+| 上传触发条件 | 每隔 `flush_interval` 秒，或一旦队列中攒够 `batch_size` 条记录 |
+| 认证 | PointFive API 密钥 |
 
-## Prerequisites
+## 前置要求
 
-You need a PointFive account and an API key. Add the LiteLLM integration in the PointFive app; it issues the key that this callback uses to request upload URLs.
+你需要一个 PointFive 账户和一个 API 密钥。请在 PointFive 应用中添加 LiteLLM 集成；它签发的密钥就是这个回调用来申请上传 URL 的凭据。
 
-## Setup
+## 配置
 
-### Environment variables
+### 环境变量
 
-| Variable | Required | Description |
+| 变量 | 是否必填 | 说明 |
 |----------|----------|-------------|
-| `POINTFIVE_API_KEY` | Yes | PointFive API key |
-| `POINTFIVE_API_URL` | No | PointFive API endpoint; defaults to `https://api.pointfive.co/api/v1/ingestion` |
+| `POINTFIVE_API_KEY` | 是 | PointFive API 密钥 |
+| `POINTFIVE_API_URL` | 否 | PointFive API 端点；默认为 `https://api.pointfive.co/api/v1/ingestion` |
 
-### Proxy config
+### 代理配置
 
 ```yaml
 model_list:
@@ -43,13 +43,13 @@ export POINTFIVE_API_KEY="<your-api-key>"
 litellm --config /path/to/config.yaml
 ```
 
-### Setup on the UI
+### 在管理界面中配置
 
-You can enable the callback from the admin UI instead of `config.yaml`. Open `Settings`, then `Logging & Alerts`, add `PointFive`, and paste your API key. Leave the URL field blank to use the default endpoint. `Test` asks PointFive whether it accepts that key and reports the reason when it does not; it is available to proxy admins only. See the [admin UI docs](https://docs.litellm.ai/docs/proxy/ui) for how to reach these screens.
+你也可以不从 `config.yaml`，而是从管理界面启用该回调。打开 `Settings`，再打开 `Logging & Alerts`，添加 `PointFive` 并粘贴你的 API 密钥。URL 字段留空即使用默认端点。`Test` 会询问 PointFive 是否接受该密钥，不接受时会给出原因；该功能仅代理管理员可用。如何进入这些页面的说明见[管理界面文档](https://docs.litellm.ai/docs/proxy/ui)。
 
-## Tuning the batching
+## 调整批量上传
 
-All settings are optional and can be given under `pointfive_params`. Secrets can be referenced with `os.environ/`.
+所有配置项都是可选的，可以在 `pointfive_params` 下设置。密钥可以用 `os.environ/` 引用。
 
 ```yaml
 litellm_settings:
@@ -63,20 +63,20 @@ litellm_settings:
     max_upload_retries: 3
 ```
 
-| Setting | Default | Description |
+| 配置项 | 默认值 | 说明 |
 |---------|---------|-------------|
-| `api_key` | unset | Falls back to `POINTFIVE_API_KEY`. The callback refuses to start without a key |
-| `api_url` | `https://api.pointfive.co/api/v1/ingestion` | Falls back to `POINTFIVE_API_URL` |
-| `batch_size` | `1000` | Queued records that trigger a flush before the interval elapses |
-| `flush_interval` | `300` | Seconds between flushes |
-| `max_batch_bytes` | `8388608` | Uncompressed size bound per uploaded object. A flush larger than this is split into several objects |
-| `max_upload_retries` | `3` | Attempts per object, with exponential backoff between them |
+| `api_key` | 未设置 | 回退到 `POINTFIVE_API_KEY`。没有密钥时回调会拒绝启动 |
+| `api_url` | `https://api.pointfive.co/api/v1/ingestion` | 回退到 `POINTFIVE_API_URL` |
+| `batch_size` | `1000` | 触发提前刷盘（在间隔到期之前）所需的队列记录数 |
+| `flush_interval` | `300` | 两次刷盘之间的秒数 |
+| `max_batch_bytes` | `8388608` | 每个上传对象的未压缩大小上限。超过该上限的刷盘会拆分成多个对象 |
+| `max_upload_retries` | `3` | 每个对象的重试次数，重试之间采用指数退避 |
 
-The defaults trade freshness for fewer, larger uploads, since every flush becomes at least one object.
+默认值用新鲜度换取更少但更大的上传，因为每次刷盘至少会产生一个对象。
 
-### Redacting prompts and responses
+### 抹除提示词与响应
 
-Set `turn_off_message_logging` to leave prompts and responses out of what gets uploaded, on failed requests as well as successful ones. Metadata such as model, token counts, latency, and spend is still sent.
+设置 `turn_off_message_logging` 可以让上传内容中不包含提示词与响应，对失败的请求同样生效。模型、Token 计数、延迟与花费等元数据仍会发送。
 
 ```yaml
 litellm_settings:
@@ -85,25 +85,25 @@ litellm_settings:
     turn_off_message_logging: true
 ```
 
-## How it works
+## 工作原理
 
-Each flush serializes the queued records to NDJSON, splits them into objects no larger than `max_batch_bytes`, gzips each object off the event loop, and asks the PointFive API for an upload URL sized to exactly those bytes before PUTting them. Every retry requests a fresh URL, so an expired or already-consumed URL is never reused, and PointFive picks the object key, so the proxy never chooses where its data lands.
+每次刷盘会把队列中的记录序列化为 NDJSON，按不超过 `max_batch_bytes` 拆分成多个对象，在事件循环之外对每个对象做 gzip 压缩，然后向 PointFive API 申请一个与字节数完全一致的上传 URL 再进行 PUT。每次重试都会申请一个新的 URL，因此过期或已被消费的 URL 绝不会被复用；对象键由 PointFive 决定，所以代理永远不必自己选择数据落在哪里。
 
-The upload URL comes from the PointFive API, so it is checked like any other externally supplied destination before the proxy connects: hosts that resolve to private, loopback, or link-local addresses are refused, and a redirect is never followed. The check honors `user_url_validation` and `user_url_allowed_hosts` from `litellm_settings` (see [config settings](../proxy/config_settings.md)).
+上传 URL 来自 PointFive API，因此代理在连接之前会像对待其他外部提供的目的地一样进行校验：解析到私有、回环或链路本地地址的主机会被拒绝，重定向永远不会被跟随。该校验遵循 `litellm_settings` 中的 `user_url_validation` 与 `user_url_allowed_hosts`（见 [config settings](../proxy/config_settings.md)）。
 
-Delivery is at-least-once. A failure that is worth retrying keeps the batch queued for the next flush, which can re-send an object that already landed; a rejection the server would refuse again drops that object rather than blocking every record queued behind it. When a flush finds nothing queued, the callback reports that it is still alive, so an idle proxy is distinguishable from one that has stopped shipping.
+投递语义是至少一次（at-least-once）。值得重试的失败会让这一批继续留在队列里等待下次刷盘，这可能重复发送一个已经落地的对象；而服务器注定会再次拒绝的请求会被丢弃该对象，而不是阻塞排在后面的所有记录。当一次刷盘发现队列为空时，回调会报告自己仍然存活，因此空闲的代理与停止发送的代理是可区分的。
 
-## Verification
+## 验证
 
-Run the proxy with `LITELLM_LOG=DEBUG` and send a request. Each upload logs the compressed size and the key it landed at:
+用 `LITELLM_LOG=DEBUG` 启动代理并发送一个请求。每次上传都会记录压缩后的大小与落地的对象键：
 
 ```log
 pointfive: uploaded 5182 gzipped bytes to <object-key>
 ```
 
-Failures are logged as warnings or errors on the same `pointfive:` prefix, including whether the batch was kept for a later flush or dropped.
+失败会以 warning 或 error 级别记录在同一个 `pointfive:` 前缀下，包括这一批是被保留等待下次刷盘还是被丢弃。
 
-A proxy admin can also ask the proxy to check the connection directly:
+代理管理员还可以让代理直接检查这条连接：
 
 ```bash
 curl -H "Authorization: Bearer $LITELLM_MASTER_KEY" \
@@ -114,7 +114,7 @@ curl -H "Authorization: Bearer $LITELLM_MASTER_KEY" \
 {"status": "healthy", "message": "PointFive is healthy"}
 ```
 
-## Related links
+## 相关链接
 
 - [PointFive](https://www.pointfive.co)
-- [Proxy logging guide](https://docs.litellm.ai/docs/proxy/logging)
+- [代理日志指南](https://docs.litellm.ai/docs/proxy/logging)

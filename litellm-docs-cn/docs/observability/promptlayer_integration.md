@@ -5,32 +5,32 @@ import Image from '@theme/IdealImage';
 
 :::tip
 
-This is community maintained, Please make an issue if you run into a bug
+本项目由社区维护，如果你遇到了 bug，请在下方仓库提交 issue
 https://github.com/BerriAI/litellm
 
 :::
 
 
-Promptlayer is a platform for prompt engineers. Log OpenAI requests. Search usage history. Track performance. Visually manage prompt templates.
+Promptlayer 是一个面向提示词工程师的平台。记录 OpenAI 请求、搜索使用历史、追踪性能，并以可视化方式管理提示词模板。
 
 <Image img={require('../../img/promptlayer.png')} />
 
-## Use Promptlayer to log requests across all LLM Providers (OpenAI, Azure, Anthropic, Cohere, Replicate, PaLM)
+## 用 PromptLayer 跨所有 LLM 提供商（OpenAI、Azure、Anthropic、Cohere、Replicate、PaLM）记录请求
 
-liteLLM provides `callbacks`, making it easy for you to log data depending on the status of your responses.
+liteLLM 提供 `callbacks`，让你可以根据响应状态轻松记录数据。
 
-### Using Callbacks
+### 使用回调
 
-Get your PromptLayer API Key from https://promptlayer.com/
+从 https://promptlayer.com/ 获取你的 PromptLayer API 密钥
 
-Use just 2 lines of code, to instantly log your responses **across all providers** with promptlayer:
+只需 2 行代码，即可用 promptlayer 立刻把你的响应记录到**所有提供商**：
 
 ```python
 litellm.success_callback = ["promptlayer"]
 
 ```
 
-Complete code
+完整代码
 
 ```python
 from litellm import completion
@@ -50,16 +50,16 @@ response = completion(model="{{openai_small}}", messages=[{"role": "user", "cont
 response = completion(model="command-nightly", messages=[{"role": "user", "content": "Hi 👋 - i'm cohere"}])
 ```
 
-### Logging Metadata 
+### 记录元数据 
 
-You can also log completion call metadata to Promptlayer. 
+你也可以把补全调用的元数据记录到 Promptlayer。
 
-You can add metadata to a completion call through the metadata param: 
+你可以通过 metadata 参数为补全调用添加元数据：
 ```python 
 completion(model,messages, metadata={"model": "ai21"})
 ```
 
-**Complete Code**
+**完整代码**
 ```python
 from litellm import completion
 
@@ -78,10 +78,10 @@ response = completion(model="{{openai_small}}", messages=[{"role": "user", "cont
 response = completion(model="command-nightly", messages=[{"role": "user", "content": "Hi 👋 - i'm cohere"}], metadata={"provider": "cohere"})
 ```
 
-Credits to [Nick Bradford](https://github.com/nsbradford), from [Vim-GPT](https://github.com/nsbradford/VimGPT), for the suggestion. 
+感谢来自 [Vim-GPT](https://github.com/nsbradford/VimGPT) 的 [Nick Bradford](https://github.com/nsbradford) 提出这一建议。 
 
-## Support & Talk to Founders
+## 支持与交流
 
-- [Schedule Demo 👋](https://calendly.com/d/4mp-gd3-k5k/berriai-1-1-onboarding-litellm-hosted-version)
-- [Community Discord 💭](https://discord.gg/wuPM9dRgDw)
-- Our emails ✉️ ishaan@berri.ai / krrish@berri.ai
+- [预约演示 👋](https://calendly.com/d/4mp-gd3-k5k/berriai-1-1-onboarding-litellm-hosted-version)
+- [社区 Discord 💭](https://discord.gg/wuPM9dRgDw)
+- 我们的邮箱 ✉️：ishaan@berri.ai / krrish@berri.ai

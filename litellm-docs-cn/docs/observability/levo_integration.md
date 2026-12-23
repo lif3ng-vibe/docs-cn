@@ -3,22 +3,21 @@ import TabItem from '@theme/TabItem';
 
 # Levo
 
-API and LLM security testing and observability, at [levo.ai](https://levo.ai/).
+API 与 LLM 安全测试及可观测性平台，官网 [levo.ai](https://levo.ai/)。
 
 :::info
-We want to learn how we can make the callbacks better! Meet the LiteLLM [founders](https://calendly.com/d/4mp-gd3-k5k/berriai-1-1-onboarding-litellm-hosted-version) or
-join our [discord](https://discord.gg/wuPM9dRgDw)
+我们希望知道如何把回调做得更好！欢迎与 LiteLLM [创始人](https://calendly.com/d/4mp-gd3-k5k/berriai-1-1-onboarding-litellm-hosted-version)约聊，或加入我们的 [discord](https://discord.gg/wuPM9dRgDw)
 :::
 
-## Pre-Requisites
+## 前置要求
 
 ```shell
 uv add litellm
 ```
 
-You need a Levo collector URL in addition to your API key. Contact Levo support if you do not have one.
+除了 API 密钥之外，你还需要一个 Levo collector URL。如果你没有，请联系 Levo 支持。
 
-## Quick Start
+## 快速开始
 
 <Tabs>
 <TabItem value="python" label="SDK">
@@ -50,7 +49,7 @@ response = litellm.completion(
 </TabItem>
 <TabItem value="proxy" label="LiteLLM Proxy">
 
-1. Setup config.yaml
+1. 配置 config.yaml
 
 ```yaml
 model_list:
@@ -63,7 +62,7 @@ litellm_settings:
   callbacks: ["levo"]
 ```
 
-2. Set your credentials
+2. 设置你的凭据
 
 ```shell
 LITELLM_OTEL_V2=true
@@ -73,13 +72,13 @@ LEVOAI_WORKSPACE_ID="your-workspace-id"
 LEVOAI_COLLECTOR_URL="your-levo-collector-url"   # contact Levo support for this
 ```
 
-3. Start LiteLLM Proxy
+3. 启动 LiteLLM 代理服务器
 
 ```bash
 litellm --config /path/to/config.yaml
 ```
 
-4. Test it!
+4. 测试一下！
 
 ```bash
 curl -L -X POST 'http://0.0.0.0:4000/v1/chat/completions' \
@@ -99,29 +98,29 @@ curl -L -X POST 'http://0.0.0.0:4000/v1/chat/completions' \
 </TabItem>
 </Tabs>
 
-## What Levo renders
+## Levo 会展示什么
 
-Open the Levo dashboard. Levo does not add a vendor mapper, so spans arrive in the canonical `gen_ai.*` schema; see [Span attributes](./opentelemetry_v2#span-attributes) for the full list of keys.
+打开 Levo 仪表板。Levo 不会附加供应商映射器，因此 span 会以规范的 `gen_ai.*` 架构到达；完整的键列表见 [Span 属性](./opentelemetry_v2#span-attributes)。
 
-The preset routes spans to `LEVOAI_COLLECTOR_URL` with `Authorization: Bearer $LEVOAI_API_KEY`, plus `x-levo-organization-id` and `x-levo-workspace-id` headers built from `LEVOAI_ORG_ID` and `LEVOAI_WORKSPACE_ID`.
+该预设会把 span 路由到 `LEVOAI_COLLECTOR_URL`，并携带 `Authorization: Bearer $LEVOAI_API_KEY`，以及由 `LEVOAI_ORG_ID` 与 `LEVOAI_WORKSPACE_ID` 构造出的 `x-levo-organization-id` 和 `x-levo-workspace-id` 请求头。
 
-## Configuration
+## 配置
 
-| Variable | Required | Notes |
+| 变量 | 是否必填 | 说明 |
 |---|---|---|
-| `LEVOAI_API_KEY` | Yes | |
-| `LEVOAI_ORG_ID` | Yes | |
-| `LEVOAI_WORKSPACE_ID` | Yes | |
-| `LEVOAI_COLLECTOR_URL` | Yes | Used as-is with no path manipulation, so provide the exact URL Levo gave you |
+| `LEVOAI_API_KEY` | 是 | |
+| `LEVOAI_ORG_ID` | 是 | |
+| `LEVOAI_WORKSPACE_ID` | 是 | |
+| `LEVOAI_COLLECTOR_URL` | 是 | 按原样使用，不做任何路径处理，请提供 Levo 给你的准确 URL |
 
-All four are validated at startup; the integration raises if any is missing. To label spans with an environment, set `OTEL_ENVIRONMENT_NAME`, which stamps `deployment.environment` on every span.
+这四个变量都会在启动时校验；缺少任何一个都会抛出错误。若想给 span 打上环境标签，设置 `OTEL_ENVIRONMENT_NAME`，它会为每个 span 打上 `deployment.environment`。
 
-## Full OpenTelemetry reference
+## OpenTelemetry 完整参考
 
-This page covers the Levo-specific setup. For span attributes, prompt and response capture, metrics, distributed tracing, and which routes are traced, see the [OpenTelemetry v2 guide](./opentelemetry_v2).
+本页只覆盖 Levo 专属的配置。span 属性、提示词与响应捕获、指标、分布式追踪，以及哪些路由会被追踪，请参见 [OpenTelemetry v2 指南](./opentelemetry_v2)。
 
-## Support & Talk to Founders
+## 支持与交流
 
-- [Schedule Demo 👋](https://calendly.com/d/4mp-gd3-k5k/berriai-1-1-onboarding-litellm-hosted-version)
-- [Community Discord 💭](https://discord.gg/wuPM9dRgDw)
-- Our emails ✉️ ishaan@berri.ai / krrish@berri.ai
+- [预约演示 👋](https://calendly.com/d/4mp-gd3-k5k/berriai-1-1-onboarding-litellm-hosted-version)
+- [社区 Discord 💭](https://discord.gg/wuPM9dRgDw)
+- 我们的邮箱 ✉️ ishaan@berri.ai / krrish@berri.ai

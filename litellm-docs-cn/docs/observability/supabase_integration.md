@@ -2,24 +2,23 @@
 
 :::tip
 
-This is community maintained, Please make an issue if you run into a bug
-https://github.com/BerriAI/litellm
+本集成由社区维护。如遇 bug，请到 https://github.com/BerriAI/litellm 提 issue
 
 :::
 
-[Supabase](https://supabase.com/) is an open source Firebase alternative.
-Start your project with a Postgres database, Authentication, instant APIs, Edge Functions, Realtime subscriptions, Storage, and Vector embeddings.
+[Supabase](https://supabase.com/) 是一个开源的 Firebase 替代品。
+用 Postgres 数据库、身份认证、即时 API、Edge Functions、实时订阅、存储与向量嵌入来启动你的项目。
 
-## Use Supabase to log requests and see total spend across all LLM Providers (OpenAI, Azure, Anthropic, Cohere, Replicate, PaLM)
-liteLLM provides `success_callbacks` and `failure_callbacks`, making it easy for you to send data to a particular provider depending on the status of your responses. 
+## 用 Supabase 记录请求，并查看所有 LLM 提供商（OpenAI、Azure、Anthropic、Cohere、Replicate、PaLM）的总花费
+LiteLLM 提供 `success_callbacks` 与 `failure_callbacks`，让你可以按响应状态轻松地把数据发送到特定提供商。
 
-In this case, we want to log requests to Supabase in both scenarios - when it succeeds and fails. 
+在本例中，我们希望在这两种情况下都把请求记录到 Supabase——成功与失败。
 
-### Create a supabase table 
+### 创建一张 Supabase 表 
 
-Go to your Supabase project > go to the [Supabase SQL Editor](https://supabase.com/dashboard/projects) and create a new table with this configuration.
+进入你的 Supabase 项目 > 打开 [Supabase SQL 编辑器](https://supabase.com/dashboard/projects)，用以下配置新建一张表。
 
-Note: You can change the table name. Just don't change the column names. 
+注意：表名可以修改，但不要改列名。 
 
 ```sql
 create table
@@ -40,15 +39,15 @@ create table
   ) tablespace pg_default;
 ```
 
-### Use Callbacks 
-Use just 2 lines of code, to instantly see costs and log your responses **across all providers** with Supabase: 
+### 使用回调 
+只需 2 行代码，即可通过 Supabase **跨所有提供商**即时查看成本并记录你的响应： 
 
 ```python
 litellm.success_callback=["supabase"]
 litellm.failure_callback=["supabase"]
 ```
 
-Complete code
+完整代码
 ```python
 from litellm import completion
 
@@ -79,11 +78,11 @@ response = completion(
  
 ```
 
-### Additional Controls 
+### 更多控制项 
 
-**Identify end-user**
+**标识终端用户**
 
-Pass `user` to `litellm.completion` to map your llm call to an end-user 
+把 `user` 传给 `litellm.completion`，即可把你的 LLM 调用映射到某个终端用户 
 
 ```python
 response = completion(
@@ -93,16 +92,16 @@ response = completion(
 ) 
 ```
 
-**Different Table name**
+**自定义表名**
 
-If you modified your table name, here's how to pass the new name.
+如果你改过表名，可以这样传入新名字。
 
 ```python 
 litellm.modify_integration("supabase",{"table_name": "litellm_logs"})
 ```
 
-## Support & Talk to Founders
+## 支持与创始人交流
 
-- [Schedule Demo 👋](https://calendly.com/d/4mp-gd3-k5k/berriai-1-1-onboarding-litellm-hosted-version)
-- [Community Discord 💭](https://discord.gg/wuPM9dRgDw)
-- Our emails ✉️ ishaan@berri.ai / krrish@berri.ai
+- [预约演示 👋](https://calendly.com/d/4mp-gd3-k5k/berriai-1-1-onboarding-litellm-hosted-version)
+- [社区 Discord 💭](https://discord.gg/wuPM9dRgDw)
+- 我们的邮箱 ✉️ ishaan@berri.ai / krrish@berri.ai

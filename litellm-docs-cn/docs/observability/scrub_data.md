@@ -1,10 +1,10 @@
-# Scrub Logged Data
+# 清洗日志数据
 
-Redact messages / mask PII before sending data to logging integrations (langfuse/etc.).
+在把数据发送给日志集成（langfuse 等）之前，对消息进行脱敏 / 遮盖 PII（个人身份信息）。
 
-See our [**Presidio PII Masking**](https://github.com/BerriAI/litellm/blob/a176feeacc5fdf504747978d82056eb84679c4be/litellm/proxy/hooks/presidio_pii_masking.py#L286) for reference.
+实现可参考我们的 [**Presidio PII 遮盖**](https://github.com/BerriAI/litellm/blob/a176feeacc5fdf504747978d82056eb84679c4be/litellm/proxy/hooks/presidio_pii_masking.py#L286)。
 
-1. Setup a custom callback 
+1. 编写一个自定义回调 
 
 ```python
 from litellm.integrations.custom_logger import CustomLogger
@@ -49,7 +49,7 @@ customHandler = MyCustomHandler()
 ```
 
 
-2. Connect custom handler to LiteLLM
+2. 把自定义处理器接入 LiteLLM
 
 ```python
 import litellm
@@ -57,7 +57,7 @@ import litellm
 litellm.callbacks = [customHandler]
 ```
 
-3. Test it!
+3. 测试一下！
 
 ```python
 # uv add langfuse 

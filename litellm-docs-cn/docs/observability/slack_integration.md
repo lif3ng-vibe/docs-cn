@@ -5,25 +5,24 @@ import Image from '@theme/IdealImage';
 <Image img={require('../../img/slack.png')} />
 
 :::info
-We want to learn how we can make the callbacks better! Meet the LiteLLM [founders](https://calendly.com/d/4mp-gd3-k5k/berriai-1-1-onboarding-litellm-hosted-version) or
-join our [discord](https://discord.gg/wuPM9dRgDw)
+我们希望知道如何把回调做得更好！欢迎与 LiteLLM [创始人](https://calendly.com/d/4mp-gd3-k5k/berriai-1-1-onboarding-litellm-hosted-version)约聊，或加入我们的 [discord](https://discord.gg/wuPM9dRgDw)
 ::: 
 
-## Pre-Requisites
+## 前置要求
 
-### Step 1
+### 步骤 1
 ```shell
 uv add litellm
 ```
 
-### Step 2
-Get a slack webhook url from https://api.slack.com/messaging/webhooks
+### 步骤 2
+从 https://api.slack.com/messaging/webhooks 获取一个 Slack webhook URL
 
 
 
-## Quick Start
-### Create a custom Callback to log to slack
-We create a custom callback, to log to slack webhooks, see [custom callbacks on litellm](https://docs.litellm.ai/docs/observability/custom_callback)
+## 快速开始
+### 创建一个自定义回调来写入 Slack
+我们创建一个自定义回调，把日志写入 Slack webhook，自定义回调参见 [litellm 的自定义回调](https://docs.litellm.ai/docs/observability/custom_callback)
 ```python
 def send_slack_alert(
         kwargs,
@@ -76,7 +75,7 @@ def send_slack_alert(
         print(response.json())
 ```
 
-### Pass callback to LiteLLM
+### 把回调传给 LiteLLM
 ```python
 litellm.success_callback = [send_slack_alert]
 ```
@@ -97,8 +96,8 @@ response = litellm.completion(
     ]
 )
 ```
-## Support & Talk to Founders
+## 支持与创始人交流
 
-- [Schedule Demo 👋](https://calendly.com/d/4mp-gd3-k5k/berriai-1-1-onboarding-litellm-hosted-version)
-- [Community Discord 💭](https://discord.gg/wuPM9dRgDw)
-- Our emails ✉️ ishaan@berri.ai / krrish@berri.ai
+- [预约演示 👋](https://calendly.com/d/4mp-gd3-k5k/berriai-1-1-onboarding-litellm-hosted-version)
+- [社区 Discord 💭](https://discord.gg/wuPM9dRgDw)
+- 我们的邮箱 ✉️ ishaan@berri.ai / krrish@berri.ai

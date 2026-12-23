@@ -1,22 +1,22 @@
 # Grafana Cloud
 
-Send LiteLLM traces and GenAI metrics to [Grafana Cloud](https://grafana.com/products/cloud/) over OTLP
+通过 OTLP 把 LiteLLM 的追踪记录与 GenAI 指标发送到 [Grafana Cloud](https://grafana.com/products/cloud/)
 
-## Prerequisites
+## 前置要求
 
-- A Grafana Cloud stack
-- An access policy token with the `traces:write` and `metrics:write` scopes, from **Connections > Add new connection > OpenTelemetry (OTLP)**
-- Your stack's OTLP endpoint and numeric instance ID, shown on that same page
+- 一个 Grafana Cloud stack
+- 一个具备 `traces:write` 与 `metrics:write` 权限范围的访问策略令牌，来自 **Connections > Add new connection > OpenTelemetry (OTLP)**
+- 你所在 stack 的 OTLP 端点与数字实例 ID，显示在同一页面上
 
-## Setup
+## 配置
 
-Grafana Cloud authenticates OTLP with HTTP Basic auth: the username is your instance ID, the password is the token. Build the credential once:
+Grafana Cloud 使用 HTTP Basic 认证验证 OTLP：用户名是实例 ID，密码是令牌。先构造好凭据：
 
 ```shell
 echo -n "<instance-id>:<access-policy-token>" | base64
 ```
 
-Point LiteLLM at the gateway:
+把 LiteLLM 指向该网关：
 
 ```shell title=".env"
 LITELLM_OTEL_V2=true
@@ -42,31 +42,31 @@ callback_settings:
         - metadata.user_api_key_team_id
 ```
 
-The `include_list` keeps metric attributes to a bounded set, which is what lets `rate()` and `increase()` aggregate cleanly and keeps your active series count low. Set it before sending production traffic. It applies to metrics only, so traces keep their full attribute set; see [Control metric attribute cardinality](./opentelemetry_v2#control-metric-attribute-cardinality) for the denylist form
+`include_list` 把指标属性限制在有限的集合内，这正是 `rate()` 与 `increase()` 能够顺利聚合、且活跃序列数保持较低的原因。在发送生产流量之前就把它设置好。它只作用于指标，因此追踪记录仍保留完整属性集；黑名单形式见 [控制指标属性基数](./opentelemetry_v2#control-metric-attribute-cardinality)
 
-Start the proxy and send a request. Traces land in Tempo, metrics in the hosted Prometheus, both queryable from Explore
+启动代理并发送一个请求。追踪记录会进入 Tempo，指标进入托管的 Prometheus，两者都可以在 Explore 中查询
 
-:::info[Why `Basic%20` and not `Basic `]
+:::info[为什么是 `Basic%20` 而不是 `Basic `]
 
-`OTEL_HEADERS` follows the OTLP spec, which encodes values in [W3C Baggage](https://www.w3.org/TR/baggage/#baggage-http-header-format) format, so a space is written `%20`. Grafana Cloud's setup screens hand you the value in exactly this form. A literal space works too
+`OTEL_HEADERS` 遵循 OTLP 规范，其值按 [W3C Baggage](https://www.w3.org/TR/baggage/#baggage-http-header-format) 格式编码，因此空格写作 `%20`。Grafana Cloud 的设置页面给你的正是这种形式的值。字面空格也可以正常工作
 
 :::
 
-To send traces only, drop `LITELLM_OTEL_INTEGRATION_ENABLE_METRICS`
+只发送追踪记录时，去掉 `LITELLM_OTEL_INTEGRATION_ENABLE_METRICS` 即可
 
-## Traces
+## 追踪记录
 
-Each request is one trace: the server span for the route, an `auth` span, and a `chat <model>` span carrying canonical [OpenTelemetry GenAI](https://opentelemetry.io/docs/specs/semconv/gen-ai/) attributes for model, provider, token counts, and latency
+每个请求对应一条追踪记录：路由的服务端 span、一个 `auth` span，以及一个承载规范 [OpenTelemetry GenAI](https://opentelemetry.io/docs/specs/semconv/gen-ai/) 属性的 `chat <model>` span，涵盖模型、提供商、token 计数与延迟
 
 ![LiteLLM traces in Grafana Cloud Tempo](/img/observability/grafana_cloud_traces.png)
 
 ![gen_ai span attributes on a LiteLLM LLM-call span](/img/observability/grafana_cloud_span_attributes.png)
 
-## Metrics
+## 指标
 
-Metrics arrive as OTLP histograms, queryable in Explore under their Prometheus-normalized names:
+指标以 OTLP 直方图的形式到达，可在 Explore 中按其 Prometheus 规范化名称查询：
 
-| LiteLLM instrument | Queryable as |
+| LiteLLM 指标 | 查询名称 |
 |---|---|
 | `gen_ai.client.operation.duration` | `gen_ai_client_operation_duration_seconds_bucket` |
 | `gen_ai.client.token.usage` | `gen_ai_client_token_usage_bucket` |
@@ -79,17 +79,17 @@ Metrics arrive as OTLP histograms, queryable in Explore under their Prometheus-n
 
 ![LiteLLM token throughput by model in Grafana Cloud](/img/observability/grafana_cloud_token_rate.png)
 
-## Dashboard
+## 仪表板
 
-LiteLLM ships a dashboard for these metrics at [cookbook/litellm_proxy_server/grafana_dashboard/dashboard_genai_otel](https://github.com/BerriAI/litellm/tree/main/cookbook/litellm_proxy_server/grafana_dashboard/dashboard_genai_otel). Import the JSON from **Dashboards > New > Import** and pick your Prometheus data source
+LiteLLM 在 [cookbook/litellm_proxy_server/grafana_dashboard/dashboard_genai_otel](https://github.com/BerriAI/litellm/tree/main/cookbook/litellm_proxy_server/grafana_dashboard/dashboard_genai_otel) 提供了针对这些指标的仪表板。通过 **Dashboards > New > Import** 导入 JSON，并选择你的 Prometheus 数据源
 
-Spend, tokens, request count and p95 duration as stats, then request rate, spend per hour, token throughput split by input and output, and p95 duration, time to first token, and provider generation time, all by model
+内容包括花费、token、请求数与 p95 时长的统计卡片，随后是请求速率、每小时花费、按输入与输出拆分的 token 吞吐量，以及 p95 时长、首 token 时间与提供商生成耗时，全部按模型拆分
 
 ![LiteLLM GenAI dashboard in Grafana Cloud](/img/observability/grafana_cloud_litellm_dashboard.png)
 
-## Prometheus metrics
+## Prometheus 指标
 
-The OTLP path covers per-request GenAI telemetry. LiteLLM's operational metrics (budgets, rate limits, deployment health, spend) live on the proxy's `/metrics` endpoint and reach Grafana Cloud by scraping. Point [Grafana Alloy](https://grafana.com/docs/alloy/latest/) at the proxy:
+OTLP 路径覆盖的是每个请求的 GenAI 遥测。LiteLLM 的运维指标（预算、速率限制、部署健康度、花费）位于代理的 `/metrics` 端点上，需要通过抓取才能到达 Grafana Cloud。把 [Grafana Alloy](https://grafana.com/docs/alloy/latest/) 指向代理：
 
 ```alloy title="config.alloy"
 prometheus.scrape "litellm" {
@@ -109,9 +109,9 @@ prometheus.remote_write "grafana_cloud" {
 }
 ```
 
-`/metrics` requires a LiteLLM API key by default, which `bearer_token` supplies; set `require_auth_for_metrics_endpoint: false` under `litellm_settings` to expose it unauthenticated. Multi-worker deployments need `PROMETHEUS_MULTIPROC_DIR` set so workers report a combined view
+`/metrics` 默认要求 LiteLLM API 密钥，`bearer_token` 提供的正是它；在 `litellm_settings` 下设置 `require_auth_for_metrics_endpoint: false` 可以让它无需认证即可访问。多 worker 部署需要设置 `PROMETHEUS_MULTIPROC_DIR`，这样各 worker 才能上报合并后的视图
 
-Bound the label sets the same way you did for OTLP:
+以与 OTLP 相同的方式约束标签集合：
 
 ```yaml title="config.yaml"
 litellm_settings:
@@ -125,4 +125,4 @@ litellm_settings:
         - "team"
 ```
 
-See [Prometheus metrics](../proxy/prometheus) for the full metric reference and the dashboards LiteLLM maintains for them
+完整的指标参考以及 LiteLLM 为它们维护的仪表板，见 [Prometheus 指标](../proxy/prometheus)

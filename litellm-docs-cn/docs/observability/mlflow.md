@@ -2,25 +2,25 @@ import Image from '@theme/IdealImage';
 
 # MLflow
 
-## What is MLflow?
+## 什么是 MLflow？
 
-**MLflow** is an end-to-end open source MLOps platform for [experiment tracking](https://www.mlflow.org/docs/latest/tracking.html), [model management](https://www.mlflow.org/docs/latest/models.html), [evaluation](https://www.mlflow.org/docs/latest/llms/llm-evaluate/index.html), [observability (tracing)](https://www.mlflow.org/docs/latest/llms/tracing/index.html), and [deployment](https://www.mlflow.org/docs/latest/deployment/index.html). MLflow helps teams develop and refine LLM applications together.
+**MLflow** 是一个端到端的开源 MLOps 平台，覆盖[实验追踪](https://www.mlflow.org/docs/latest/tracking.html)、[模型管理](https://www.mlflow.org/docs/latest/models.html)、[评估](https://www.mlflow.org/docs/latest/llms/llm-evaluate/index.html)、[可观测性（追踪）](https://www.mlflow.org/docs/latest/llms/tracing/index.html)与[部署](https://www.mlflow.org/docs/latest/deployment/index.html)。MLflow 帮助团队共同开发并打磨 LLM 应用。
 
-MLflow’s integration with LiteLLM supports advanced observability compatible with OpenTelemetry.
+MLflow 与 LiteLLM 的集成提供兼容 OpenTelemetry 的高级可观测性。
 
 
 <Image img={require('../../img/mlflow_tracing.png')} />
 
 
-## Getting Started
+## 快速上手
 
-Install MLflow:
+安装 MLflow：
 
 ```shell
 uv add "litellm[mlflow]"
 ```
 
-To enable MLflow auto tracing for LiteLLM:
+为 LiteLLM 启用 MLflow 自动追踪：
 
 ```python
 import mlflow
@@ -31,7 +31,7 @@ mlflow.litellm.autolog()
 # litellm.callbacks = ["mlflow"]
 ```
 
-Since MLflow is open-source and free, **no sign-up or API key is needed to log traces!**
+MLflow 开源且免费，**记录追踪不需要注册，也不需要 API 密钥**！
 
 ```python
 import litellm
@@ -49,15 +49,15 @@ response = litellm.completion(
 )
 ```
 
-Open the MLflow UI and go to the `Traces` tab to view logged traces:
+打开 MLflow UI，进入 `Traces` 标签页即可查看已记录的追踪：
 
 ```bash
 mlflow ui
 ```
 
-## Tracing Tool Calls
+## 追踪工具调用
 
-MLflow integration with LiteLLM support tracking tool calls in addition to the messages.
+MLflow 与 LiteLLM 的集成除了消息之外，还支持追踪工具调用。
 
 ```python
 import mlflow
@@ -105,16 +105,16 @@ response = litellm.completion(
 <Image img={require('../../img/mlflow_tool_calling_tracing.png')} />
 
 
-## Evaluation
+## 评估
 
-MLflow LiteLLM integration allow you to run qualitative assessment against LLM to evaluate or/and monitor your GenAI application.
+MLflow LiteLLM 集成让你可以对 LLM 运行定性评估，从而评估和/或监控你的 GenAI 应用。
 
-Visit [Evaluate LLMs Tutorial](../tutorials/eval_suites.md) for the complete guidance on how to run evaluation suite with LiteLLM and MLflow.
+如何用 LiteLLM 与 MLflow 运行评估套件，完整指导请见 [Evaluate LLMs Tutorial](../tutorials/eval_suites.md)。
 
 
-## Exporting Traces to OpenTelemetry collectors
+## 把追踪导出到 OpenTelemetry 收集器
 
-MLflow traces are compatible with OpenTelemetry. You can export traces to any OpenTelemetry collector (e.g., Jaeger, Zipkin, Datadog, New Relic) by setting the endpoint URL in the environment variables.
+MLflow 追踪与 OpenTelemetry 兼容。你可以在环境变量中设置端点 URL，把追踪导出到任意 OpenTelemetry 收集器（例如 Jaeger、Zipkin、Datadog、New Relic）。
 
 ```
 # Set the endpoint of the OpenTelemetry Collector
@@ -123,11 +123,11 @@ os.environ["OTEL_EXPORTER_OTLP_TRACES_ENDPOINT"] = "http://localhost:4317/v1/tra
 os.environ["OTEL_SERVICE_NAME"] = "<your-service-name>"
 ```
 
-See [MLflow documentation](https://mlflow.org/docs/latest/llms/tracing/index.html#using-opentelemetry-collector-for-exporting-traces) for more details.
+更多细节见 [MLflow 文档](https://mlflow.org/docs/latest/llms/tracing/index.html#using-opentelemetry-collector-for-exporting-traces)。
 
-## Combine LiteLLM Trace with Your Application Trace
+## 把 LiteLLM 追踪与应用自身的追踪合并
 
-LiteLLM is often part of larger LLM applications, such as agentic models. MLflow Tracing allows you to instrument custom Python code, which can then be combined with LiteLLM traces.
+LiteLLM 往往是更大的 LLM 应用（例如智能体模型）的一部分。MLflow Tracing 允许你对自定义 Python 代码进行插桩，然后与 LiteLLM 追踪合并。
 
 ```python
 import litellm
@@ -158,21 +158,21 @@ class CustomAgent:
         ...
 ```
 
-This approach generates a unified trace, combining your custom Python code with LiteLLM calls.
+这种方式会生成一条统一的追踪记录，把你的自定义 Python 代码与 LiteLLM 调用合在一起。
 
-## LiteLLM Proxy Server 
+## LiteLLM 代理服务器 
 
-### Dependencies
+### 依赖
 
-For using `mlflow` on LiteLLM Proxy Server, you need to install the `mlflow` package on your docker container.
+要在 LiteLLM 代理服务器上使用 `mlflow`，你需要在 docker 容器里安装 `mlflow` 包。
 
 ```shell
 uv add "mlflow>=3.1.4"
 ```
 
-### Configuration
+### 配置
 
-Configure MLflow in your LiteLLM proxy configuration file:
+在你的 LiteLLM 代理配置文件中配置 MLflow：
 
 ```yaml
 model_list:
@@ -185,9 +185,9 @@ litellm_settings:
   failure_callback: ["mlflow"]
 ```
 
-### Environment Variables
+### 环境变量
 
-For MLflow with Databricks service, set these required environment variables:
+对于 Databricks 服务上的 MLflow，请设置以下必需的环境变量：
 
 ```shell
 DATABRICKS_TOKEN="dapixxxxx"
@@ -197,9 +197,9 @@ MLFLOW_REGISTRY_URI="databricks-uc"
 MLFLOW_EXPERIMENT_ID="xxxx"
 ```
 
-### Adding Tags for Better Tracing
+### 添加标签以改善追踪
 
-You can add custom tags to your requests for improved trace organization and filtering in MLflow. Tags help you categorize and search your traces by job ID, task name, or any custom metadata.
+你可以为请求添加自定义标签，以便在 MLflow 中更好地组织与筛选追踪。标签可以按 job ID、任务名或任意自定义元数据对追踪进行分类与搜索。
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -257,7 +257,7 @@ response = client.chat.completions.create(
 </TabItem>
 </Tabs>
 
-## Support
+## 支持
 
-* For advanced usage and integrations of tracing, visit the [MLflow Tracing documentation](https://mlflow.org/docs/latest/llms/tracing/index.html).
-* For any question or issue with this integration, please [submit an issue](https://github.com/mlflow/mlflow/issues/new/choose) on our [Github](https://github.com/mlflow/mlflow) repository!
+* 有关追踪的高级用法与集成，请访问 [MLflow Tracing 文档](https://mlflow.org/docs/latest/llms/tracing/index.html)。
+* 如果对这个集成有任何疑问，请在我们 [Github](https://github.com/mlflow/mlflow) 仓库上[提交 issue](https://github.com/mlflow/mlflow/issues/new/choose)！

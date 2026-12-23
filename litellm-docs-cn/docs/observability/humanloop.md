@@ -4,12 +4,12 @@ import TabItem from '@theme/TabItem';
 
 # Humanloop
 
-[Humanloop](https://humanloop.com/docs/v5/getting-started/overview) enables product teams to build robust AI features with LLMs, using best-in-class tooling for Evaluation, Prompt Management, and Observability.
+[Humanloop](https://humanloop.com/docs/v5/getting-started/overview) 帮助产品团队借助一流的评估、提示词管理与可观测性工具，基于 LLM 构建健壮的 AI 功能。
 
 
-## Getting Started
+## 入门
 
-Use Humanloop to manage prompts across all LiteLLM Providers.
+使用 Humanloop 管理横跨所有 LiteLLM 提供商的提示词。
 
 
 
@@ -39,7 +39,7 @@ resp = litellm.completion(
 </TabItem>
 <TabItem value="proxy" label="PROXY">
 
-1. Setup config.yaml
+1. 配置 config.yaml
 
 ```yaml
 model_list:
@@ -50,13 +50,13 @@ model_list:
       api_key: os.environ/OPENAI_API_KEY
 ```
 
-2. Start the proxy
+2. 启动代理服务器
 
 ```bash
 litellm --config config.yaml --detailed_debug
 ```
 
-3. Test it! 
+3. 测试一下！
 
 <Tabs>
 <TabItem value="curl" label="CURL">
@@ -114,7 +114,7 @@ print(response)
 </Tabs>
 
 
-**Expected Logs:**
+**预期日志：**
 
 ```
 POST Request Sent from LiteLLM:
@@ -123,14 +123,14 @@ https://api.openai.com/v1/ \
 -d '{'model': '{{openai_small}}', 'messages': <YOUR HUMANLOOP PROMPT TEMPLATE>}'
 ```
 
-## How to set model 
+## 如何设置模型 
 
 
-## How to set model 
+## 如何设置模型 
 
-### Set the model on LiteLLM 
+### 在 LiteLLM 侧设置模型 
 
-You can do `humanloop/<litellm_model_name>`
+你可以使用 `humanloop/<litellm_model_name>`
 
 <Tabs>
 <TabItem value="sdk" label="SDK">
@@ -157,11 +157,11 @@ model_list:
 </TabItem>
 </Tabs>
 
-### Set the model on Humanloop
+### 在 Humanloop 侧设置模型
 
-LiteLLM will call humanloop's `https://api.humanloop.com/v5/prompts/<your-prompt-id>` endpoint, to get the prompt template.
+LiteLLM 会调用 humanloop 的 `https://api.humanloop.com/v5/prompts/<your-prompt-id>` 端点来获取提示词模板。
 
-This also returns the template model set on Humanloop.
+这同时会返回 Humanloop 上为该模板设置的模型。
 
 ```bash
 {
@@ -173,4 +173,3 @@ This also returns the template model set on Humanloop.
   "model": "{{openai_small}}" # your template model
 }
 ```
-

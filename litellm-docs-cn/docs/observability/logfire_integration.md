@@ -2,19 +2,18 @@ import Image from '@theme/IdealImage';
 
 # Logfire
 
-Logfire is open Source Observability & Analytics for LLM Apps
-Detailed production traces and a granular view on quality, cost and latency
+Logfire 是面向 LLM 应用的开源可观测性与分析平台，
+提供详尽的生产环境追踪记录，以及对质量、成本与延迟的细粒度视图。
 
 <Image img={require('../../img/logfire.png')} />
 
 :::info
-We want to learn how we can make the callbacks better! Meet the LiteLLM [founders](https://calendly.com/d/4mp-gd3-k5k/berriai-1-1-onboarding-litellm-hosted-version) or
-join our [discord](https://discord.gg/wuPM9dRgDw)
+我们希望知道如何把回调做得更好！欢迎与 LiteLLM [创始人](https://calendly.com/d/4mp-gd3-k5k/berriai-1-1-onboarding-litellm-hosted-version)约聊，或加入我们的 [discord](https://discord.gg/wuPM9dRgDw)
 :::
 
-## Pre-Requisites
+## 前置要求
 
-Ensure you have installed the following packages to use this integration
+使用本集成前，请确保已安装以下软件包
 
 ```shell
 uv add litellm
@@ -24,9 +23,9 @@ uv add opentelemetry-sdk==1.25.0
 uv add opentelemetry-exporter-otlp==1.25.0
 ```
 
-## Quick Start
+## 快速开始
 
-Get your Logfire token from [Logfire](https://logfire.pydantic.dev/)
+从 [Logfire](https://logfire.pydantic.dev/) 获取你的 Logfire token
 
 ```python
 litellm.callbacks = ["logfire"]
@@ -59,8 +58,8 @@ response = litellm.completion(
 )
 ```
 
-## Support & Talk to Founders
+## 支持与交流
 
-- [Schedule Demo 👋](https://calendly.com/d/4mp-gd3-k5k/berriai-1-1-onboarding-litellm-hosted-version)
-- [Community Discord 💭](https://discord.gg/wuPM9dRgDw)
-- Our emails ✉️ ishaan@berri.ai / krrish@berri.ai
+- [预约演示 👋](https://calendly.com/d/4mp-gd3-k5k/berriai-1-1-onboarding-litellm-hosted-version)
+- [社区 Discord 💭](https://discord.gg/wuPM9dRgDw)
+- 我们的邮箱 ✉️ ishaan@berri.ai / krrish@berri.ai

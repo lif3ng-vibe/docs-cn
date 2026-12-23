@@ -3,34 +3,33 @@ import TabItem from '@theme/TabItem';
 
 # Ramp
 
-Send AI usage and cost data to Ramp for automated spend tracking.
+将 AI 用量与成本数据发送到 Ramp，实现自动化的花费追踪。
 
-[Ramp](https://ramp.com/) is a finance automation platform that helps businesses manage expenses, corporate cards, and vendor payments. With the Ramp callback integration, your LiteLLM AI usage, including token counts, model costs, and request metadata, is automatically sent to Ramp for real-time spend visibility.
+[Ramp](https://ramp.com/) 是一个财务自动化平台，帮助企业打理开支、企业卡与供应商付款。通过 Ramp 回调集成，你在 LiteLLM 上的 AI 用量——包括 Token 计数、模型成本与请求元数据——会自动发送到 Ramp，实时呈现花费情况。
 
 :::info
-We want to learn how we can make the callbacks better! Meet the LiteLLM [founders](https://calendly.com/d/4mp-gd3-k5k/berriai-1-1-onboarding-litellm-hosted-version) or
-join our [discord](https://discord.gg/wuPM9dRgDw)
+我们希望知道如何把回调做得更好！欢迎与 LiteLLM [创始人](https://calendly.com/d/4mp-gd3-k5k/berriai-1-1-onboarding-litellm-hosted-version)约聊，或加入我们的 [discord](https://discord.gg/wuPM9dRgDw)
 :::
 
-## Pre-Requisites
+## 前置要求
 
-1. Log in to [Ramp](https://app.ramp.com/) and search for **"LiteLLM"** using the search bar. Click the **LiteLLM** integration result.
+1. 登录 [Ramp](https://app.ramp.com/)，在搜索栏中搜索 **“LiteLLM”**，点击搜索结果中的 **LiteLLM** 集成。
 
-> **Note:** Only business owners and admins can access and configure integrations.
+> **注意**：只有企业所有者和管理员才能访问并配置集成。
 
-2. On the LiteLLM integration page, click the **Connect** button in the top right.
+2. 在 LiteLLM 集成页面，点击右上角的 **Connect** 按钮。
 
-3. In the Connect LiteLLM drawer, click **Generate API Key** to create an API key.
+3. 在 Connect LiteLLM 抽屉中，点击 **Generate API Key** 创建一个 API 密钥。
 
-> **Important:** Copy the API key immediately, because it won't be shown again. If you lose it, you can revoke the existing key and generate a new one from the integration settings.
+> **重要**：请立即复制该 API 密钥，因为它不会再次显示。如果丢失了，可以在集成设置中吊销现有密钥并重新生成。
 
 ```shell
 pip install litellm
 ```
 
-## Quick Start
+## 快速开始
 
-Set your `RAMP_API_KEY` and add `"ramp"` to your callbacks to start logging LLM usage to Ramp.
+设置你的 `RAMP_API_KEY`，并把 `"ramp"` 加入回调列表，即可开始把 LLM 用量记录到 Ramp。
 
 <Tabs>
 <TabItem value="python" label="SDK">
@@ -64,7 +63,7 @@ response = litellm.completion(
 </TabItem>
 <TabItem value="proxy" label="LiteLLM Proxy">
 
-1. Setup config.yaml
+1. 配置 config.yaml
 
 ```yaml
 model_list:
@@ -80,13 +79,13 @@ environment_variables:
   RAMP_API_KEY: os.environ/RAMP_API_KEY
 ```
 
-2. Start LiteLLM Proxy
+2. 启动 LiteLLM 代理服务器
 
 ```bash
 litellm --config /path/to/config.yaml
 ```
 
-3. Test it!
+3. 测试一下！
 
 ```bash
 curl -L -X POST 'http://0.0.0.0:4000/chat/completions' \
@@ -106,26 +105,26 @@ curl -L -X POST 'http://0.0.0.0:4000/chat/completions' \
 </TabItem>
 </Tabs>
 
-## What Data is Logged?
+## 会记录哪些数据
 
-LiteLLM sends the [Standard Logging Payload](https://docs.litellm.ai/docs/proxy/logging_spec) to Ramp on successful LLM API calls, which includes:
+LLM API 调用成功后，LiteLLM 会把[标准日志负载](https://docs.litellm.ai/docs/proxy/logging_spec)发送到 Ramp，其中包括：
 
-- **Request details**: Model, messages, parameters
-- **Response details**: Completion text, token usage, latency
-- **Metadata**: User ID, custom metadata, timestamps
-- **Cost tracking**: Response cost based on token usage
+- **请求详情**：模型、消息、参数
+- **响应详情**：补全文本、Token 用量、延迟
+- **元数据**：用户 ID、自定义元数据、时间戳
+- **成本追踪**：基于 Token 用量计算的响应成本
 
-## Authentication
+## 认证
 
-Set the `RAMP_API_KEY` environment variable with your Ramp API key.
+把 `RAMP_API_KEY` 环境变量设置为你的 Ramp API 密钥。
 
-| Environment Variable | Description |
+| 环境变量 | 说明 |
 |---|---|
-| `RAMP_API_KEY` | Your Ramp API key (required) |
+| `RAMP_API_KEY` | 你的 Ramp API 密钥（必填） |
 
-## Support & Talk to Founders
+## 支持与创始人交流
 
-- [Schedule Demo 👋](https://calendly.com/d/4mp-gd3-k5k/berriai-1-1-onboarding-litellm-hosted-version)
-- [Community Discord 💭](https://discord.gg/wuPM9dRgDw)
-- Our numbers 📞 +1 (770) 8783-106 / ‭+1 (412) 618-6238‬
-- Our emails ✉️ ishaan@berri.ai / krrish@berri.ai
+- [预约演示 👋](https://calendly.com/d/4mp-gd3-k5k/berriai-1-1-onboarding-litellm-hosted-version)
+- [社区 Discord 💭](https://discord.gg/wuPM9dRgDw)
+- 我们的电话 📞 +1 (770) 8783-106 / ‭+1 (412) 618-6238‬
+- 我们的邮箱 ✉️ ishaan@berri.ai / krrish@berri.ai

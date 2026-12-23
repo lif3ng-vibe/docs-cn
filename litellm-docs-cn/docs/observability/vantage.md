@@ -3,29 +3,29 @@ import TabItem from '@theme/TabItem';
 
 # Vantage
 
-LiteLLM can export proxy spend data to [Vantage](https://vantage.sh) as [FOCUS 1.2](https://focus.finops.org/) formatted cost reports. This lets you visualize LLM spend alongside your cloud infrastructure costs in the Vantage dashboard.
+LiteLLM 可以把代理花费数据导出到 [Vantage](https://vantage.sh)，生成 [FOCUS 1.2](https://focus.finops.org/) 格式的成本报告。这让你能在 Vantage 仪表板中把 LLM 花费与云基础设施成本放在一起查看。
 
-## Overview
+## 概览
 
-| Property | Details |
+| 属性 | 说明 |
 |----------|---------|
-| Destination | Export LiteLLM usage data to Vantage Custom Provider |
-| Data format | FOCUS CSV (automatically transformed from LiteLLM spend data) |
-| Supported operations | Manual export, automatic scheduled export (hourly/daily/interval) |
-| Authentication | Vantage API key + Custom Provider token |
+| 目的地 | 把 LiteLLM 用量数据导出到 Vantage Custom Provider |
+| 数据格式 | FOCUS CSV（由 LiteLLM 花费数据自动转换） |
+| 支持的操作 | 手动导出、自动定时导出（hourly/daily/interval） |
+| 认证 | Vantage API 密钥 + Custom Provider 令牌 |
 
-## Prerequisites
+## 前置要求
 
-You need two credentials from the [Vantage console](https://console.vantage.sh):
+你需要从 [Vantage 控制台](https://console.vantage.sh)获取两个凭据：
 
-1. **API Key** — Go to **Settings → API Access Tokens** → Create a token with **Write** scope. The token looks like `vntg_tkn_...`.
-2. **Custom Provider Token** — Go to **Settings → Integrations** → Create a **Custom Provider** integration → Copy the Provider ID (looks like `accss_crdntl_...`).
+1. **API Key** — 进入 **Settings → API Access Tokens** → 创建一个带 **Write** 权限范围的令牌。令牌形如 `vntg_tkn_...`。
+2. **Custom Provider Token** — 进入 **Settings → Integrations** → 创建一个 **Custom Provider** 集成 → 复制 Provider ID（形如 `accss_crdntl_...`）。
 
-## Setup via API
+## 通过 API 配置
 
-The recommended setup uses the proxy admin endpoints. No config file changes needed.
+推荐方式是使用代理管理员端点，无需改动配置文件。
 
-### 1. Initialize credentials
+### 1. 初始化凭据
 
 ```bash
 curl -X POST http://localhost:4000/vantage/init \
@@ -37,9 +37,9 @@ curl -X POST http://localhost:4000/vantage/init \
   }'
 ```
 
-Credentials are encrypted and stored in the proxy database.
+凭据会加密后存入代理数据库。
 
-### 2. Preview data (dry run)
+### 2. 预览数据（dry run）
 
 ```bash
 curl -X POST http://localhost:4000/vantage/dry-run \
@@ -48,9 +48,9 @@ curl -X POST http://localhost:4000/vantage/dry-run \
   -d '{"limit": 10}'
 ```
 
-This returns FOCUS-transformed data without sending anything to Vantage. Use it to verify the pipeline works and inspect the data mapping.
+它返回经过 FOCUS 转换的数据，但不会向 Vantage 发送任何内容。用它来验证管道是否正常，并检查数据映射。
 
-### 3. Export to Vantage
+### 3. 导出到 Vantage
 
 ```bash
 curl -X POST http://localhost:4000/vantage/export \
@@ -59,29 +59,29 @@ curl -X POST http://localhost:4000/vantage/export \
   -d '{}'
 ```
 
-Optional parameters:
-- `limit` — Max number of records to export
-- `start_time_utc` / `end_time_utc`: filter by time range (must be provided together)
+可选参数：
+- `limit` — 单次导出的最大记录数
+- `start_time_utc` / `end_time_utc`：按时间范围过滤（必须成对提供）
 
-### 4. Verify in Vantage
+### 4. 在 Vantage 中验证
 
-Go to **Settings → Integrations → your Custom Provider → Import Costs** tab to see uploaded CSVs. Once the status changes from "Importing and Processing" to "Stable", costs appear in **Cost Reporting → All Resources**.
+进入 **Settings → Integrations → 你的 Custom Provider → Import Costs** 标签页查看已上传的 CSV。当状态从 "Importing and Processing" 变为 "Stable" 后，成本会出现在 **Cost Reporting → All Resources** 中。
 
-## Setup via Environment Variables
+## 通过环境变量配置
 
-For automatic scheduled exports, configure via environment variables and proxy config:
+要使用自动定时导出，请通过环境变量与代理配置进行设置：
 
-### Environment variables
+### 环境变量
 
-| Variable | Required | Description |
+| 变量 | 是否必填 | 说明 |
 |----------|----------|-------------|
-| `VANTAGE_API_KEY` | Yes | Vantage API access token |
-| `VANTAGE_INTEGRATION_TOKEN` | Yes | Custom Provider token from Vantage dashboard |
-| `VANTAGE_BASE_URL` | No | API URL override (default: `https://api.vantage.sh`) |
-| `VANTAGE_EXPORT_FREQUENCY` | No | `hourly` (default), `daily`, or `interval` |
-| `VANTAGE_EXPORT_INTERVAL_SECONDS` | No | Seconds between exports when frequency is `interval` |
+| `VANTAGE_API_KEY` | 是 | Vantage API 访问令牌 |
+| `VANTAGE_INTEGRATION_TOKEN` | 是 | Vantage 仪表板中的 Custom Provider 令牌 |
+| `VANTAGE_BASE_URL` | 否 | 覆盖 API URL（默认：`https://api.vantage.sh`） |
+| `VANTAGE_EXPORT_FREQUENCY` | 否 | `hourly`（默认）、`daily` 或 `interval` |
+| `VANTAGE_EXPORT_INTERVAL_SECONDS` | 否 | 频率为 `interval` 时，两次导出之间的秒数 |
 
-### Proxy config
+### 代理配置
 
 ```yaml
 model_list:
@@ -100,51 +100,51 @@ export VANTAGE_INTEGRATION_TOKEN="accss_crdntl_..."
 litellm --config /path/to/config.yaml
 ```
 
-The proxy registers a background job that exports data on the configured schedule.
+代理会注册一个后台任务，按配置的计划导出数据。
 
-## API Endpoints
+## API 端点
 
-All endpoints require admin authentication.
+所有端点都需要管理员认证。
 
-| Method | Endpoint | Description |
+| 方法 | 端点 | 说明 |
 |--------|----------|-------------|
-| `POST` | `/vantage/init` | Store Vantage credentials (encrypted) |
-| `GET` | `/vantage/settings` | View current config (credentials masked) |
-| `PUT` | `/vantage/settings` | Update credentials or base URL |
-| `POST` | `/vantage/dry-run` | Preview FOCUS data without uploading |
-| `POST` | `/vantage/export` | Upload cost data to Vantage |
-| `DELETE` | `/vantage/delete` | Remove credentials and stop scheduled exports |
+| `POST` | `/vantage/init` | 存储 Vantage 凭据（加密） |
+| `GET` | `/vantage/settings` | 查看当前配置（凭据掩码显示） |
+| `PUT` | `/vantage/settings` | 更新凭据或基础 URL |
+| `POST` | `/vantage/dry-run` | 预览 FOCUS 数据，不上传 |
+| `POST` | `/vantage/export` | 把成本数据上传到 Vantage |
+| `DELETE` | `/vantage/delete` | 删除凭据并停止定时导出 |
 
-## FOCUS Field Mapping
+## FOCUS 字段映射
 
-LiteLLM spend data is transformed into the FOCUS 1.2 schema:
+LiteLLM 花费数据会被转换为 FOCUS 1.2 模式：
 
-| LiteLLM Field | FOCUS Column | Description |
+| LiteLLM 字段 | FOCUS 列 | 说明 |
 |---------------|-------------|-------------|
-| `spend` | BilledCost, EffectiveCost | Cost of the usage |
-| `model` | ChargeDescription, ResourceId | Model identifier |
-| `model_group` | ServiceName | Model group / deployment |
-| `custom_llm_provider` | ProviderName, PublisherName | Provider (openai, anthropic, etc.) |
-| `api_key` | BillingAccountId | Hashed API key |
-| `api_key_alias` | BillingAccountName | Human-readable key alias |
-| `team_id` | SubAccountId | Team identifier |
-| `team_alias` | SubAccountName | Team name |
-| `organization_id` | Tags | Organization identifier (resolved from API key or team) |
-| `organization_alias` | Tags | Organization display name |
+| `spend` | BilledCost, EffectiveCost | 该用量的成本 |
+| `model` | ChargeDescription, ResourceId | 模型标识 |
+| `model_group` | ServiceName | 模型组 / 部署 |
+| `custom_llm_provider` | ProviderName, PublisherName | 提供商（openai、anthropic 等） |
+| `api_key` | BillingAccountId | 哈希后的 API 密钥 |
+| `api_key_alias` | BillingAccountName | 人类可读的密钥别名 |
+| `team_id` | SubAccountId | 团队标识 |
+| `team_alias` | SubAccountName | 团队名称 |
+| `organization_id` | Tags | 组织标识（从 API 密钥或团队解析） |
+| `organization_alias` | Tags | 组织显示名称 |
 
-Additional metadata (`user_id`, `user_email`, `model`, `model_group`, etc.) is also included in the `Tags` column as JSON.
+其他元数据（`user_id`、`user_email`、`model`、`model_group` 等）也会以 JSON 形式包含在 `Tags` 列中。
 
-## Upload Limits
+## 上传限制
 
-Vantage enforces per-upload limits. LiteLLM handles these automatically:
+Vantage 对单次上传有上限。LiteLLM 会自动处理：
 
-- **10,000 rows** per upload; large exports are split into batches
-- **2 MB** per upload; oversized batches are further split by size
-- **Unsupported columns** are stripped before upload
+- 每次上传 **10,000 行**；大型导出会拆分成多批
+- 每次上传 **2 MB**；超大的批次会再按大小拆分
+- **不支持的列**会在上传前被剔除
 
-## Related Links
+## 相关链接
 
 - [Vantage](https://vantage.sh)
 - [Vantage Custom Providers](https://docs.vantage.sh/connecting_custom_providers)
-- [FOCUS Specification](https://focus.finops.org/)
-- [Focus Export (S3/Parquet)](./focus.md)
+- [FOCUS 规范](https://focus.finops.org/)
+- [Focus 导出（S3/Parquet）](./focus.md)

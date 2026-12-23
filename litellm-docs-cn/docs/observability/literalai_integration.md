@@ -2,19 +2,19 @@ import Image from '@theme/IdealImage';
 
 # Literal AI
 
-[Literal AI](https://literalai.com) is a collaborative observability, evaluation and analytics platform for building production-grade LLM apps.
+[Literal AI](https://literalai.com) 是一个协作式可观测性、评估与分析平台，用于构建生产级 LLM 应用。
 
 <Image img={require('../../img/literalai.png')} />
 
-## Pre-Requisites
+## 前置要求
 
-Ensure you have the `literalai` package installed:
+请确保已安装 `literalai` 包：
 
 ```shell
 uv add literalai litellm
 ```
 
-## Quick Start
+## 快速开始
 
 ```python
 import litellm
@@ -36,9 +36,9 @@ response = litellm.completion(
 )
 ```
 
-## Multi Step Traces
+## 多步骤追踪
 
-This integration is compatible with the Literal AI SDK decorators, enabling conversation and agent tracing
+本集成与 Literal AI SDK 的装饰器兼容，可对对话与智能体进行追踪
 
 ```py
 import litellm
@@ -73,17 +73,17 @@ my_agent("Hello world")
 literalai_client.flush()
 ```
 
-Learn more about [Literal AI logging capabilities](https://docs.literalai.com/guides/logs).
+进一步了解 [Literal AI 的日志能力](https://docs.literalai.com/guides/logs)。
 
-## Bind a Generation to its Prompt Template
+## 把 Generation 绑定到其提示词模板
 
-This integration works out of the box with prompts managed on Literal AI. This means that a specific LLM generation will be bound to its template.
+本集成开箱即用地支持托管在 Literal AI 上的提示词。也就是说，某次具体的 LLM generation 会被绑定到它的模板。
 
-Learn more about [Prompt Management](https://docs.literalai.com/guides/prompt-management#pull-a-prompt-template-from-literal-ai) on Literal AI.
+进一步了解 Literal AI 上的[提示词管理](https://docs.literalai.com/guides/prompt-management#pull-a-prompt-template-from-literal-ai)。
 
-## OpenAI Proxy Usage
+## OpenAI 代理用法
 
-If you are using the Lite LLM proxy, you can use the Literal AI OpenAI instrumentation to log your calls.
+如果你使用的是 Lite LLM 代理，可以利用 Literal AI 的 OpenAI 插桩来记录你的调用。
 
 ```py
 from literalai import LiteralClient

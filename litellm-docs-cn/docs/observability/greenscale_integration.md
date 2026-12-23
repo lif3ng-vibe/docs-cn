@@ -3,31 +3,31 @@
 
 :::tip
 
-This is community maintained, Please make an issue if you run into a bug
+本页面由社区维护，如果你遇到 bug，请提一个 issue
 https://github.com/BerriAI/litellm
 
 :::
 
 
-[Greenscale](https://greenscale.ai/) is a production monitoring platform for your LLM-powered app that provides you granular key insights into your GenAI spending and responsible usage. Greenscale only captures metadata to minimize the exposure risk of personally identifiable information (PII).
+[Greenscale](https://greenscale.ai/) 是一个面向 LLM 应用的生产环境监控平台，为你提供对 GenAI 花费与合规用量的细粒度洞察。Greenscale 只采集元数据，以最大限度降低个人身份信息（PII）的暴露风险。
 
-## Getting Started
+## 入门
 
-Use Greenscale to log requests across all LLM Providers
+使用 Greenscale 记录横跨所有 LLM 提供商的请求。
 
-liteLLM provides `callbacks`, making it easy for you to log data depending on the status of your responses.
+LiteLLM 提供 `callbacks`，让你可以轻松地根据响应状态记录数据。
 
-## Using Callbacks
+## 使用回调
 
-First, email `hello@greenscale.ai` to get an API_KEY.
+首先，发邮件到 `hello@greenscale.ai` 获取 API_KEY。
 
-Use just 1 line of code, to instantly log your responses **across all providers** with Greenscale:
+只需 1 行代码，即可通过 Greenscale 立即记录**横跨所有提供商**的响应：
 
 ```python
 litellm.success_callback = ["greenscale"]
 ```
 
-### Complete code
+### 完整代码
 
 ```python
 from litellm import completion
@@ -51,9 +51,9 @@ response = completion(
 )
 ```
 
-## Additional information in metadata
+## 在 metadata 中附加更多信息
 
-You can send any additional information to Greenscale by using the `metadata` field in completion and `greenscale_` prefix. This can be useful for sending metadata about the request, such as the project and application name, customer_id, environment, or any other information you want to track usage. `greenscale_project` and `greenscale_application` are required fields.
+你可以使用 completion 调用中的 `metadata` 字段并加上 `greenscale_` 前缀，向 Greenscale 发送任意附加信息。这对于发送关于请求本身的元数据很有用，例如项目与应用名称、customer_id、环境，或任何其他你想用来追踪用量的信息。`greenscale_project` 与 `greenscale_application` 是必填字段。
 
 ```python
 #openai call with additional metadata
@@ -70,8 +70,8 @@ response = completion(
 )
 ```
 
-## Support & Talk with Greenscale Team
+## 支持与 Greenscale 团队交流
 
-- [Schedule Demo 👋](https://calendly.com/nandesh/greenscale)
-- [Website 💻](https://greenscale.ai)
-- Our email ✉️ `hello@greenscale.ai`
+- [预约演示 👋](https://calendly.com/nandesh/greenscale)
+- [官网 💻](https://greenscale.ai)
+- 我们的邮箱 ✉️ `hello@greenscale.ai`

@@ -6,23 +6,22 @@ import TabItem from '@theme/TabItem';
 
 
 
-An all-in-one developer platform for every step of the application lifecycle
+一个覆盖应用生命周期每个阶段的一体化开发者平台
 https://smith.langchain.com/
 
 <Image img={require('../../img/langsmith_new.png')} />
 
 :::info
-We want to learn how we can make the callbacks better! Meet the LiteLLM [founders](https://calendly.com/d/4mp-gd3-k5k/berriai-1-1-onboarding-litellm-hosted-version) or
-join our [discord](https://discord.gg/wuPM9dRgDw)
+我们希望知道如何把回调做得更好！欢迎与 LiteLLM [创始人](https://calendly.com/d/4mp-gd3-k5k/berriai-1-1-onboarding-litellm-hosted-version)约聊，或加入我们的 [discord](https://discord.gg/wuPM9dRgDw)
 ::: 
 
-## Pre-Requisites
+## 前置要求
 ```shell
 uv add litellm
 ```
 
-## Quick Start
-Use just 2 lines of code, to instantly log your responses **across all providers** with Langsmith
+## 快速开始
+只需 2 行代码，即可通过 Langsmith 立即记录**横跨所有提供商**的响应
 
 <Tabs>
 <TabItem value="python" label="SDK">
@@ -55,7 +54,7 @@ response = litellm.completion(
 </TabItem>
 <TabItem value="proxy" label="LiteLLM Proxy">
 
-1. Setup config.yaml
+1. 配置 config.yaml
 ```yaml
 model_list:
   - model_name: {{openai_small}}
@@ -67,12 +66,12 @@ litellm_settings:
   callbacks: ["langsmith"]
 ```
 
-2. Start LiteLLM Proxy
+2. 启动 LiteLLM 代理服务器
 ```bash
 litellm --config /path/to/config.yaml
 ```
 
-3. Test it!
+3. 测试一下！
 ```bash
 curl -L -X POST 'http://0.0.0.0:4000/v1/chat/completions' \
 -H 'Content-Type: application/json' \
@@ -93,13 +92,13 @@ curl -L -X POST 'http://0.0.0.0:4000/v1/chat/completions' \
 
 
 
-## Advanced
+## 高级用法
 
-### Local Testing - Control Batch Size
+### 本地测试 - 控制批量大小
 
-Set the size of the batch that Langsmith will process at a time, default is 512. 
+设置 Langsmith 每次处理的批量大小，默认为 512。
 
-Set `langsmith_batch_size=1` when testing locally, to see logs land quickly.
+本地测试时设置 `langsmith_batch_size=1`，可以更快看到日志落地。
 
 <Tabs>
 <TabItem value="python" label="SDK">
@@ -127,7 +126,7 @@ print(response)
 </TabItem>
 <TabItem value="proxy" label="LiteLLM Proxy">
 
-1. Setup config.yaml
+1. 配置 config.yaml
 ```yaml
 model_list:
   - model_name: {{openai_small}}
@@ -140,12 +139,12 @@ litellm_settings:
   callbacks: ["langsmith"]
 ```
 
-2. Start LiteLLM Proxy
+2. 启动 LiteLLM 代理服务器
 ```bash
 litellm --config /path/to/config.yaml
 ```
 
-3. Test it!
+3. 测试一下！
 ```bash
 curl -L -X POST 'http://0.0.0.0:4000/v1/chat/completions' \
 -H 'Content-Type: application/json' \
@@ -170,7 +169,7 @@ curl -L -X POST 'http://0.0.0.0:4000/v1/chat/completions' \
 
 
 
-### Set Langsmith fields
+### 设置 Langsmith 字段
 
 ```python
 import litellm
@@ -205,14 +204,14 @@ response = litellm.completion(
 print(response)
 ```
 
-A run that posts as a root, meaning it carries neither `parent_run_id` nor `dotted_order`, gets its `trace_id` set to the run id so the batch passes LangSmith's dotted_order validation. Supply `parent_run_id` or `dotted_order` to keep your own `trace_id`. `session_id` must reference a tracer session that already exists in LangSmith and is ignored when it equals `trace_id`, because that shape is produced by the proxy's request-header fan-out rather than a deliberate session
+以根 run 身份提交的 run（即既不带 `parent_run_id` 也不带 `dotted_order`）会把 `trace_id` 设为该 run 的 id，以便整个批次通过 LangSmith 的 dotted_order 校验。如果你想保留自己的 `trace_id`，请提供 `parent_run_id` 或 `dotted_order`。`session_id` 必须指向 LangSmith 中已存在的 tracer 会话，并且当它等于 `trace_id` 时会被忽略，因为那种形态是代理按请求头扇出时产生的，而不是刻意的会话设置
 
-### Make LiteLLM Proxy use Custom `LANGSMITH_BASE_URL`
+### 让 LiteLLM 代理使用自定义 `LANGSMITH_BASE_URL`
 
-If you're using a custom LangSmith instance, you can set the
-`LANGSMITH_BASE_URL` environment variable to point to your instance.
-For example, you can make LiteLLM Proxy log to a local LangSmith instance with
-this config:
+如果你使用的是自定义部署的 LangSmith 实例，可以设置
+`LANGSMITH_BASE_URL` 环境变量指向你的实例。
+例如，通过下面的配置可以让 LiteLLM 代理把日志写入
+本地运行的 LangSmith 实例：
 
 ```yaml
 litellm_settings:
@@ -223,8 +222,8 @@ environment_variables:
   LANGSMITH_PROJECT: "litellm-proxy"
 ```
 
-## Support & Talk to Founders
+## 支持与交流
 
-- [Schedule Demo 👋](https://calendly.com/d/4mp-gd3-k5k/berriai-1-1-onboarding-litellm-hosted-version)
-- [Community Discord 💭](https://discord.gg/wuPM9dRgDw)
-- Our emails ✉️ ishaan@berri.ai / krrish@berri.ai
+- [预约演示 👋](https://calendly.com/d/4mp-gd3-k5k/berriai-1-1-onboarding-litellm-hosted-version)
+- [社区 Discord 💭](https://discord.gg/wuPM9dRgDw)
+- 我们的邮箱 ✉️ ishaan@berri.ai / krrish@berri.ai

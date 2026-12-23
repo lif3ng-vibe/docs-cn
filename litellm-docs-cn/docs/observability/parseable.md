@@ -3,31 +3,31 @@ import TabItem from '@theme/TabItem';
 
 # Parseable
 
-Parseable provides setup guides for the [LiteLLM SDK](https://www.parseable.com/docs/ingest-data/ai-agents/litellm-sdk) and [LiteLLM Gateway](https://www.parseable.com/docs/ingest-data/gateways/litellm).
+Parseable 为 [LiteLLM SDK](https://www.parseable.com/docs/ingest-data/ai-agents/litellm-sdk) 与 [LiteLLM Gateway](https://www.parseable.com/docs/ingest-data/gateways/litellm) 提供了配置指南。
 
-## Overview
+## 概览
 
-Send LiteLLM traces, logs and metrics to [Parseable](https://www.parseable.com/) with OpenTelemetry. The SDK integration records telemetry from Python applications that call LiteLLM. The Gateway integration records gateway traces and Prometheus metrics for routing, failures, spend, token usage, rate limits and infrastructure dependencies.
+通过 OpenTelemetry 把 LiteLLM 的追踪、日志与指标发送到 [Parseable](https://www.parseable.com/)。SDK 集成记录调用 LiteLLM 的 Python 应用所产生的遥测数据。Gateway 集成记录网关的追踪与 Prometheus 指标，覆盖路由、失败、花费、Token 用量、速率限制与基础设施依赖。
 
-Both integrations send telemetry through an OpenTelemetry Collector. The Collector stores Parseable credentials and routes traces, logs and metrics to separate datasets.
+两种集成都会通过一个 OpenTelemetry Collector 发送遥测数据。Collector 保存 Parseable 凭据，并把追踪、日志与指标路由到各自独立的数据集。
 
-## Prerequisites
+## 前置要求
 
-You need a running Parseable instance, a Parseable API key with ingest access, an OpenTelemetry Collector that LiteLLM can reach and a model provider API key.
+你需要一个正在运行的 Parseable 实例、一个具备摄取权限的 Parseable API 密钥、一个 LiteLLM 可访问的 OpenTelemetry Collector，以及一个模型提供商 API 密钥。
 
-## Monitoring LiteLLM
+## 监控 LiteLLM
 
-Choose the LiteLLM SDK when your Python application imports and calls LiteLLM. Choose the LiteLLM Gateway when applications send requests through a central LiteLLM endpoint.
+当你的 Python 应用直接 import 并调用 LiteLLM 时，选择 LiteLLM SDK。当应用通过一个中心化的 LiteLLM 端点发送请求时，选择 LiteLLM Gateway。
 
 <Tabs>
 <TabItem value="LiteLLM SDK" label="LiteLLM SDK" default>
 
-Create separate Parseable datasets for traces, logs and metrics, then configure the OpenTelemetry Collector to forward each signal. See the [Parseable LiteLLM SDK guide](https://www.parseable.com/docs/ingest-data/ai-agents/litellm-sdk) for dataset and Collector configuration.
+为追踪、日志与指标分别创建独立的 Parseable 数据集，然后配置 OpenTelemetry Collector 转发每一种信号。数据集与 Collector 的配置见 [Parseable LiteLLM SDK 指南](https://www.parseable.com/docs/ingest-data/ai-agents/litellm-sdk)。
 
 <Tabs>
 <TabItem value="No Code" label="No Code (Recommended)" default>
 
-**Step 1:** Install LiteLLM and the OpenTelemetry packages.
+**第 1 步**：安装 LiteLLM 与 OpenTelemetry 相关包。
 
 ```bash
 pip install litellm \
@@ -36,7 +36,7 @@ pip install litellm \
   opentelemetry-exporter-otlp
 ```
 
-**Step 2:** Enable the OpenTelemetry callback before making LiteLLM calls.
+**第 2 步**：在调用 LiteLLM 之前启用 OpenTelemetry 回调。
 
 ```python
 import litellm
@@ -44,7 +44,7 @@ import litellm
 litellm.callbacks = ["otel"]
 ```
 
-**Step 3:** Point LiteLLM at the OpenTelemetry Collector.
+**第 3 步**：把 LiteLLM 指向 OpenTelemetry Collector。
 
 ```bash
 export OTEL_EXPORTER="otlp_http"
@@ -58,9 +58,9 @@ export OTEL_SEMCONV_STABILITY_OPT_IN="gen_ai_latest_experimental"
 export OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT="no_content"
 ```
 
-`LITELLM_OTEL_INTEGRATION_ENABLE_EVENTS` exports GenAI events as logs. `USE_OTEL_LITELLM_REQUEST_SPAN` and `OTEL_SEMCONV_STABILITY_OPT_IN` create the `CLIENT` spans used by the Parseable dashboard queries.
+`LITELLM_OTEL_INTEGRATION_ENABLE_EVENTS` 会把 GenAI 事件以日志形式导出。`USE_OTEL_LITELLM_REQUEST_SPAN` 与 `OTEL_SEMCONV_STABILITY_OPT_IN` 会创建 Parseable 仪表板查询所用到的 `CLIENT` span。
 
-**Step 4:** Run the application.
+**第 4 步**：运行应用。
 
 ```python
 import litellm
@@ -79,9 +79,9 @@ print(response.choices[0].message.content)
 
 <TabItem value="Code" label="Code">
 
-Use code-based configuration when you need to enable GenAI events and metrics or control message capture and semantic convention settings.
+当你需要启用 GenAI 事件与指标，或者控制消息捕获与语义约定设置时，请使用基于代码的配置。
 
-**Step 1:** Install LiteLLM and the OpenTelemetry packages.
+**第 1 步**：安装 LiteLLM 与 OpenTelemetry 相关包。
 
 ```bash
 pip install litellm \
@@ -90,7 +90,7 @@ pip install litellm \
   opentelemetry-exporter-otlp
 ```
 
-**Step 2:** Configure the LiteLLM OpenTelemetry callback.
+**第 2 步**：配置 LiteLLM 的 OpenTelemetry 回调。
 
 ```python
 import litellm
@@ -98,7 +98,7 @@ import litellm
 litellm.callbacks = ["otel"]
 ```
 
-**Step 3:** Make a LiteLLM request.
+**第 3 步**：发起一次 LiteLLM 请求。
 
 ```python
 response = litellm.completion(
@@ -112,44 +112,44 @@ response = litellm.completion(
 print(response.choices[0].message.content)
 ```
 
-`USE_OTEL_LITELLM_REQUEST_SPAN=true` creates a model-call span for each SDK request. `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT="no_content"` and request-level masking keep raw prompts and responses out of exported telemetry.
+`USE_OTEL_LITELLM_REQUEST_SPAN=true` 会为每个 SDK 请求创建一个模型调用 span。`OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT="no_content"` 与请求级掩码会确保原始提示词与响应不进入导出的遥测数据。
 
 </TabItem>
 </Tabs>
 
-## View Traces, Logs and Metrics in Parseable
+## 在 Parseable 中查看追踪、日志与指标
 
-Open `<sdk-traces-dataset>` from the Traces page, `<sdk-logs-dataset>` from the Logs page and `<sdk-metrics-dataset>` from the Metrics page. SDK metrics include request duration, token usage, cost and streaming latency.
+从 Traces 页面打开 `<sdk-traces-dataset>`，从 Logs 页面打开 `<sdk-logs-dataset>`，从 Metrics 页面打开 `<sdk-metrics-dataset>`。SDK 指标包括请求时长、Token 用量、成本与流式延迟。
 
-The [Parseable SDK guide](https://www.parseable.com/docs/ingest-data/ai-agents/litellm-sdk) provides Collector pipelines, dataset headers, SQL queries and troubleshooting steps.
+[Parseable SDK 指南](https://www.parseable.com/docs/ingest-data/ai-agents/litellm-sdk)提供了 Collector 管道、数据集表头、SQL 查询与故障排查步骤。
 
-## Dashboard
+## 仪表板
 
-The [LiteLLM SDK Observability dashboard](https://github.com/parseablehq/dashboards/blob/main/litellm-sdk-observability/litellm-sdk-observability-sql.json) contains 50 tiles across nine sections. Its SQL queries combine LiteLLM logs, traces and metrics to cover request health, latency, token usage, spend and telemetry quality.
+[LiteLLM SDK Observability 仪表板](https://github.com/parseablehq/dashboards/blob/main/litellm-sdk-observability/litellm-sdk-observability-sql.json)包含九个部分共 50 个面板。它的 SQL 查询把 LiteLLM 的日志、追踪与指标结合起来，覆盖请求健康度、延迟、Token 用量、花费与遥测质量。
 
-Import the JSON template in Parseable. Set **Logs Dataset** to `<sdk-logs-dataset>`, **Traces Dataset** to `<sdk-traces-dataset>` and **Metrics Dataset** to `<sdk-metrics-dataset>`. Use the Service, Environment, Request Model, Provider and Log Level variables to filter dashboard tiles.
+在 Parseable 中导入该 JSON 模板。把 **Logs Dataset** 设为 `<sdk-logs-dataset>`，**Traces Dataset** 设为 `<sdk-traces-dataset>`，**Metrics Dataset** 设为 `<sdk-metrics-dataset>`。用 Service、Environment、Request Model、Provider 与 Log Level 变量来筛选仪表板面板。
 
-### Models and usage
+### 模型与用量
 
-The Models and Usage section shows model and provider distribution, streaming usage, scenario distribution and SDK inventory. Use it to compare traffic across models and confirm which services and SDK versions produce telemetry.
+Models and Usage 部分展示模型与提供商分布、流式用量、场景分布与 SDK 清单。可以用它比较各模型的流量，并确认哪些服务与 SDK 版本在产生遥测数据。
 
 ![LiteLLM SDK models and usage dashboard in Parseable](https://raw.githubusercontent.com/parseablehq/dashboards/main/litellm-sdk-observability/assets/ModelsAndUsage.png)
 
-### Tokens and cost
+### Token 与成本
 
-The Tokens and Cost section shows input and output token consumption, spend by model over time and model economics. Use it to find high-volume models and compare token volume with recorded spend.
+Tokens and Cost 部分展示输入与输出 Token 消耗、按模型随时间变化的花费，以及模型经济性。可以用它找出高用量模型，并把 Token 量与记录到的花费做对比。
 
 ![LiteLLM SDK tokens and cost dashboard in Parseable](https://raw.githubusercontent.com/parseablehq/dashboards/main/litellm-sdk-observability/assets/TokensAndCost.png)
 
-The remaining sections cover Traffic and Reliability, Performance and Latency, Cost and FinOps, Logs, Trace Explorer and Metrics and Telemetry. See [Parseable Dashboards](https://www.parseable.com/docs/user-guide/dashboards) for import and customization instructions.
+其余部分覆盖 Traffic and Reliability、Performance and Latency、Cost and FinOps、Logs、Trace Explorer 与 Metrics and Telemetry。导入与自定义说明见 [Parseable Dashboards](https://www.parseable.com/docs/user-guide/dashboards)。
 
 </TabItem>
 
 <TabItem value="LiteLLM Gateway" label="LiteLLM Gateway">
 
-The Gateway sends OpenTelemetry traces to the Collector and exposes gateway metrics at `/metrics` for the Collector to scrape. The [Parseable LiteLLM Gateway guide](https://www.parseable.com/docs/ingest-data/gateways/litellm) provides dataset and Collector configuration.
+Gateway 把 OpenTelemetry 追踪发送到 Collector，并在 `/metrics` 暴露网关指标供 Collector 抓取。数据集与 Collector 的配置见 [Parseable LiteLLM Gateway 指南](https://www.parseable.com/docs/ingest-data/gateways/litellm)。
 
-**Step 1:** Install LiteLLM Gateway and the telemetry packages.
+**第 1 步**：安装 LiteLLM Gateway 与遥测相关包。
 
 ```bash
 pip install "litellm[proxy]" \
@@ -160,7 +160,7 @@ pip install "litellm[proxy]" \
   prometheus-client==0.20.0
 ```
 
-**Step 2:** Enable OpenTelemetry and Prometheus callbacks in `config.yaml`.
+**第 2 步**：在 `config.yaml` 中启用 OpenTelemetry 与 Prometheus 回调。
 
 ```yaml
 litellm_settings:
@@ -181,9 +181,9 @@ callback_settings:
         - metadata.prompt_management_metadata
 ```
 
-The attribute exclusion list prevents request-specific metadata from creating high-cardinality metric series.
+这份属性排除列表可以避免请求级元数据制造高基数的指标序列。
 
-**Step 3:** Point LiteLLM at the OpenTelemetry Collector.
+**第 3 步**：把 LiteLLM 指向 OpenTelemetry Collector。
 
 ```bash
 export LITELLM_MASTER_KEY="<litellm-master-key>"
@@ -198,45 +198,45 @@ export OTEL_ENVIRONMENT_NAME="production"
 export OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT="no_content"
 ```
 
-Use the same `LITELLM_MASTER_KEY` in LiteLLM and the Collector's Prometheus receiver. The request-span and semantic-convention settings create the `CLIENT` spans used by the Parseable dashboard queries.
+在 LiteLLM 与 Collector 的 Prometheus receiver 中使用同一个 `LITELLM_MASTER_KEY`。请求 span 与语义约定设置会创建 Parseable 仪表板查询所用到的 `CLIENT` span。
 
-**Step 4:** Start the Gateway.
+**第 4 步**：启动 Gateway。
 
 ```bash
 litellm --config config.yaml --port 4000
 ```
 
-Configure the Collector to receive traces over OTLP/HTTP and scrape `http://<litellm-host>:4000/metrics` with the LiteLLM master key. Send traces to `<gateway-traces-dataset>` and metrics to `<gateway-metrics-dataset>` in Parseable.
+配置 Collector 通过 OTLP/HTTP 接收追踪，并使用 LiteLLM 主密钥抓取 `http://<litellm-host>:4000/metrics`。把追踪发送到 Parseable 的 `<gateway-traces-dataset>`，把指标发送到 `<gateway-metrics-dataset>`。
 
-## View Traces and Metrics in Parseable
+## 在 Parseable 中查看追踪与指标
 
-Open `<gateway-traces-dataset>` from the Traces page to inspect request paths, routing, guardrails, cache or database activity and provider calls. Open `<gateway-metrics-dataset>` from the Metrics page to inspect GenAI metrics and LiteLLM Prometheus metrics.
+从 Traces 页面打开 `<gateway-traces-dataset>`，查看请求路径、路由、防护栏、缓存或数据库活动以及提供商调用。从 Metrics 页面打开 `<gateway-metrics-dataset>`，查看 GenAI 指标与 LiteLLM Prometheus 指标。
 
-## Dashboard
+## 仪表板
 
-The [LiteLLM Proxy Observability dashboard](https://github.com/parseablehq/dashboards/blob/main/litellm-proxy-observability/litellm-proxy-observability-mixed.json) contains 52 tiles across seven sections. It combines SQL trace queries with PromQL gateway metrics to cover request health, latency, tokens, spend, model behavior and deployment health.
+[LiteLLM Proxy Observability 仪表板](https://github.com/parseablehq/dashboards/blob/main/litellm-proxy-observability/litellm-proxy-observability-mixed.json)包含七个部分共 52 个面板。它把 SQL 追踪查询与 PromQL 网关指标结合起来，覆盖请求健康度、延迟、Token、花费、模型行为与部署健康度。
 
-Import the JSON template in Parseable. Set **Trace Dataset** to `<gateway-traces-dataset>` and **Metrics Dataset** to `<gateway-metrics-dataset>`.
+在 Parseable 中导入该 JSON 模板。把 **Trace Dataset** 设为 `<gateway-traces-dataset>`，把 **Metrics Dataset** 设为 `<gateway-metrics-dataset>`。
 
-### Gateway overview
+### 网关概览
 
-The Overview section shows request count, trace error rate, total tokens, total spend, average request latency, P95 request latency and P95 time to first token. It includes panels for in-flight requests and request volume by model. Use these signals to select a follow-up section: Traffic and Reliability, Latency, Tokens and Cost, Cost and FinOps, Models and Usage or Trace Explorer.
+Overview 部分展示请求数、追踪错误率、总 Token 数、总花费、平均请求延迟、P95 请求延迟与 P95 首 Token 时间。它还包括在途请求面板与按模型的请求量面板。用这些信号来选择后续要看的部分：Traffic and Reliability、Latency、Tokens and Cost、Cost and FinOps、Models and Usage 或 Trace Explorer。
 
 ![LiteLLM Gateway Observability dashboard in Parseable](https://raw.githubusercontent.com/parseablehq/dashboards/main/litellm-proxy-observability/assets/Overview.png)
 
-### Models and usage
+### 模型与用量
 
-The Models and Usage section shows model and provider distribution, finish reasons, streaming usage and service inventory. Its Model Performance and Cost table compares call count, error rate, average and P95 latency, token volume and cost for each model.
+Models and Usage 部分展示模型与提供商分布、结束原因、流式用量与服务清单。其中的 Model Performance and Cost 表对比每个模型的调用次数、错误率、平均与 P95 延迟、Token 量与成本。
 
 ![LiteLLM Gateway models and usage dashboard in Parseable](https://raw.githubusercontent.com/parseablehq/dashboards/main/litellm-proxy-observability/assets/ModelsAndUsage.png)
 
-### Tokens and cost
+### Token 与成本
 
-The Tokens and Cost section shows input and output token totals, average cost per call, average tokens per call, token rate and spend rate by model. Its time-series panels compare token consumption and model cost over the selected period.
+Tokens and Cost 部分展示输入与输出 Token 总量、每次调用的平均成本、每次调用的平均 Token 数、Token 速率以及按模型的花费速率。其中的时序面板对比所选时间段内的 Token 消耗与模型成本。
 
 ![LiteLLM Gateway tokens and cost dashboard in Parseable](https://raw.githubusercontent.com/parseablehq/dashboards/main/litellm-proxy-observability/assets/TokensAndCost.png)
 
-See [Parseable Dashboards](https://www.parseable.com/docs/user-guide/dashboards) for import and customization instructions.
+导入与自定义说明见 [Parseable Dashboards](https://www.parseable.com/docs/user-guide/dashboards)。
 
 </TabItem>
 </Tabs>

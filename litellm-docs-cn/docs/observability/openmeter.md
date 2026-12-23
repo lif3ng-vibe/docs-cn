@@ -4,20 +4,19 @@ import TabItem from '@theme/TabItem';
 
 # OpenMeter
 
-[OpenMeter](https://openmeter.io/) is an Open Source Usage-Based Billing solution for AI/Cloud applications. It integrates with Stripe for easy billing.
+[OpenMeter](https://openmeter.io/) 是一个面向 AI/云应用的开源基于用量计费方案。它与 Stripe 集成，便于完成计费。
 
 <Image img={require('../../img/openmeter.png')} />
 
 :::info
-We want to learn how we can make the callbacks better! Meet the LiteLLM [founders](https://calendly.com/d/4mp-gd3-k5k/berriai-1-1-onboarding-litellm-hosted-version) or
-join our [discord](https://discord.gg/wuPM9dRgDw)
+我们希望知道如何把回调做得更好！欢迎与 LiteLLM [创始人](https://calendly.com/d/4mp-gd3-k5k/berriai-1-1-onboarding-litellm-hosted-version)约聊，或加入我们的 [discord](https://discord.gg/wuPM9dRgDw)
 ::: 
 
 
-## Quick Start
-Use just 2 lines of code, to instantly log your responses **across all providers** with OpenMeter
+## 快速开始
+只需 2 行代码，即可用 OpenMeter 立刻把你的响应记录到**所有提供商**
 
-Get your OpenMeter API Key from https://openmeter.cloud/meters
+从 https://openmeter.cloud/meters 获取你的 OpenMeter API 密钥
 
 ```python
 litellm.callbacks = ["openmeter"] # logs cost + usage of successful calls to openmeter
@@ -54,7 +53,7 @@ response = litellm.completion(
 </TabItem>
 <TabItem value="proxy" label="PROXY">
 
-1. Add to Config.yaml
+1. 添加到 Config.yaml
 ```yaml
 model_list:
 - litellm_params:
@@ -67,13 +66,13 @@ litellm_settings:
   callbacks: ["openmeter"] # 👈 KEY CHANGE
 ```
 
-2. Start Proxy
+2. 启动代理
 
 ```
 litellm --config /path/to/config.yaml
 ```
 
-3. Test it! 
+3. 测试一下！ 
 
 ```bash
 curl --location 'http://0.0.0.0:4000/chat/completions' \

@@ -1,40 +1,40 @@
 # Mavvrik
 
-LiteLLM can export proxy spend data to [Mavvrik](https://mavvrik.ai) as [FOCUS 1.2](https://focus.finops.org/) formatted cost reports. This lets you track and analyse LLM spend within the Mavvrik cost management platform.
+LiteLLM 可以把代理花费数据以 [FOCUS 1.2](https://focus.finops.org/) 格式的成本报表导出到 [Mavvrik](https://mavvrik.ai)。这让你能够在 Mavvrik 成本管理平台内追踪并分析 LLM 花费。
 
-## Overview
+## 概览
 
-| Property | Details |
+| 属性 | 说明 |
 |----------|---------|
-| Destination | Export LiteLLM usage data to Mavvrik via signed URL upload |
-| Data format | FOCUS CSV (gzip-compressed, automatically transformed from LiteLLM spend data) |
-| Supported operations | Automatic daily export |
-| Authentication | Mavvrik API key + connection ID |
+| 目的地 | 通过签名 URL 上传，把 LiteLLM 用量数据导出到 Mavvrik |
+| 数据格式 | FOCUS CSV（gzip 压缩，由 LiteLLM 花费数据自动转换而来） |
+| 支持的操作 | 每日自动导出 |
+| 认证 | Mavvrik API 密钥 + 连接 ID |
 
-## Prerequisites
+## 前置要求
 
-You need the following from your Mavvrik account:
+你需要从 Mavvrik 账户获取以下内容：
 
-1. **API Key** — available in the Mavvrik dashboard under Settings.
-2. **API Endpoint** — your tenant-specific API URL, e.g. `https://api.mavvrik.ai/<tenant_id>`.
-3. **Connection ID** — the AI cost connection ID configured in your Mavvrik account.
+1. **API 密钥**——可在 Mavvrik 仪表板的 Settings 下获取。
+2. **API 端点**——你租户专属的 API URL，例如 `https://api.mavvrik.ai/<tenant_id>`。
+3. **连接 ID**——在 Mavvrik 账户中配置的 AI 成本连接 ID。
 
-## Setup
+## 配置
 
-### Environment variables
+### 环境变量
 
-| Variable | Required | Description |
+| 变量 | 是否必填 | 说明 |
 |----------|----------|-------------|
-| `MAVVRIK_API_KEY` | Yes | Mavvrik API key |
-| `MAVVRIK_API_ENDPOINT` | Yes | Tenant API endpoint, e.g. `https://api.mavvrik.ai/<tenant_id>` |
-| `MAVVRIK_CONNECTION_ID` | Yes | AI cost connection identifier |
-| `MAVVRIK_FOCUS_MAX_ROWS` | No | Maximum rows per daily export (default: 500000). Increase for very high-traffic deployments. |
+| `MAVVRIK_API_KEY` | 是 | Mavvrik API 密钥 |
+| `MAVVRIK_API_ENDPOINT` | 是 | 租户 API 端点，例如 `https://api.mavvrik.ai/<tenant_id>` |
+| `MAVVRIK_CONNECTION_ID` | 是 | AI 成本连接标识符 |
+| `MAVVRIK_FOCUS_MAX_ROWS` | 否 | 每次每日导出的最大行数（默认：500000）。流量极高的部署可以调大。 |
 
-:::info[Daily export only]
-Only `daily` frequency is supported. The Mavvrik ingestion protocol stores one file per calendar date (`metrics/YYYY-MM-DD`). Hourly or interval exports would overwrite each other within the same day, producing incomplete data.
+:::info[仅支持每日导出]
+仅支持 `daily` 频率。Mavvrik 的摄取协议按每个自然日存储一个文件（`metrics/YYYY-MM-DD`）。按小时或按区间的导出会在同一天内互相覆盖，产生不完整的数据。
 :::
 
-### Proxy config
+### 代理配置
 
 ```yaml
 model_list:
@@ -54,37 +54,37 @@ export MAVVRIK_CONNECTION_ID="<connection-id>"
 litellm --config /path/to/config.yaml
 ```
 
-The proxy registers a background job that exports FOCUS-formatted spend data once daily.
+代理会注册一个后台任务，每天一次导出 FOCUS 格式的花费数据。
 
-## How it works
+## 工作原理
 
-Each daily export cycle:
+每个每日导出周期会：
 
-1. Registers the connector with the Mavvrik backend (`POST /metrics/agent/ai/{connection_id}`)
-2. Requests a GCS signed upload URL for the export date (`GET /metrics/agent/ai/{connection_id}/upload-url`)
-3. Uploads gzip-compressed FOCUS CSV to GCS via the signed URL
+1. 向 Mavvrik 后端注册连接器（`POST /metrics/agent/ai/{connection_id}`）
+2. 为导出日期申请一个 GCS 签名上传 URL（`GET /metrics/agent/ai/{connection_id}/upload-url`）
+3. 通过签名 URL 把 gzip 压缩的 FOCUS CSV 上传到 GCS
 
-Re-running an export for the same date overwrites the previous file, so exports are idempotent. Exports are capped at `MAVVRIK_FOCUS_MAX_ROWS` rows per day (default 500k) to bound memory usage.
+对同一日期重新执行导出会覆盖上一个文件，因此导出是幂等的。每天的导出上限为 `MAVVRIK_FOCUS_MAX_ROWS` 行（默认 500000），以限制内存占用。
 
-## FOCUS Field Mapping
+## FOCUS 字段映射
 
-LiteLLM spend data is transformed into the FOCUS 1.2 schema before upload:
+上传之前，LiteLLM 花费数据会被转换成 FOCUS 1.2 架构：
 
-| LiteLLM Field | FOCUS Column | Description |
+| LiteLLM 字段 | FOCUS 列 | 说明 |
 |---------------|-------------|-------------|
-| `spend` | BilledCost, EffectiveCost | Cost of the usage |
-| `model` | ChargeDescription, ResourceId | Model identifier |
-| `model_group` | ServiceName | Model group / deployment |
-| `custom_llm_provider` | ProviderName, PublisherName | Provider (openai, anthropic, etc.) |
-| `api_key` | BillingAccountId | Hashed API key |
-| `api_key_alias` | BillingAccountName | Human-readable key alias |
-| `team_id` | SubAccountId | Team identifier |
-| `team_alias` | SubAccountName | Team name |
+| `spend` | BilledCost, EffectiveCost | 用量的成本 |
+| `model` | ChargeDescription, ResourceId | 模型标识符 |
+| `model_group` | ServiceName | 模型组 / 部署 |
+| `custom_llm_provider` | ProviderName, PublisherName | 提供商（openai、anthropic 等） |
+| `api_key` | BillingAccountId | 哈希后的 API 密钥 |
+| `api_key_alias` | BillingAccountName | 人类可读的密钥别名 |
+| `team_id` | SubAccountId | 团队标识符 |
+| `team_alias` | SubAccountName | 团队名称 |
 
-Additional metadata (user_id, model_group, etc.) is included in the `Tags` column as JSON.
+额外的元数据（user_id、model_group 等）会以 JSON 形式放进 `Tags` 列。
 
-## Related Links
+## 相关链接
 
 - [Mavvrik](https://mavvrik.ai)
-- [FOCUS Specification](https://focus.finops.org/)
+- [FOCUS 规范](https://focus.finops.org/)
 - [Focus Export (S3/GCS)](./focus.md)

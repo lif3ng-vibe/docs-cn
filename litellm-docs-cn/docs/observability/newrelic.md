@@ -2,53 +2,52 @@ import Image from '@theme/IdealImage';
 
 # New Relic
 
-## Prerequisite
-To use LiteLLM with New Relic, you will need to have a New Relic account and [license key](https://docs.newrelic.com/docs/apis/intro-apis/new-relic-api-keys/). If you do not have a New Relic account yet, you can create a [free tier account](https://newrelic.com/pricing/free-tier).
+## 前置要求
+要把 LiteLLM 与 New Relic 一起使用，你需要一个 New Relic 账户和 [license key](https://docs.newrelic.com/docs/apis/intro-apis/new-relic-api-keys/)。如果你还没有 New Relic 账户，可以创建一个[免费层账户](https://newrelic.com/pricing/free-tier)。
 
-This page covers using New Relic with LiteLLM in proxy mode. You can also use New Relic with the LiteLLM SDK by including the New Relic Python Agent in your application. Please refer to the New Relic AI Monitoring [documentation](https://docs.newrelic.com/docs/ai-monitoring/intro-to-ai-monitoring/).
+本页介绍在代理模式下把 New Relic 与 LiteLLM 一起使用。你也可以在 LiteLLM SDK 中配合 New Relic 使用：只需在应用里引入 New Relic Python Agent。详情请参考 New Relic AI Monitoring [文档](https://docs.newrelic.com/docs/ai-monitoring/intro-to-ai-monitoring/)。
 
-## Configuration
+## 配置
 
-### Enable New Relic LiteLLM callback
+### 启用 New Relic LiteLLM 回调
 
-The New Relic LiteLLM extension is implemented as a callback. A common way to enable the callback is via the `config.yaml` file. When configured via `config.yaml`, the `callbacks` list can include several values. As long as `newrelic` is included in the list, the New Relic LiteLLM callback will be invoked. The following example would enable the New Relic callback within LiteLLM.
+New Relic LiteLLM 扩展以回调形式实现。启用回调的常见方式是通过 `config.yaml` 文件。通过 `config.yaml` 配置时，`callbacks` 列表可以包含多个值；只要列表中包含 `newrelic`，New Relic LiteLLM 回调就会被调用。下面的示例会在 LiteLLM 中启用 New Relic 回调。
 
 ```yaml
 litellm_settings:
   callbacks: ["newrelic"]
 ```
 
-You can also configure the callback via the LiteLLM administrative UI. If you use this option, please see the
-[LiteLLM admin UI documentation](https://docs.litellm.ai/docs/proxy/ui) to access the admin UI and include the New Relic callback within the `Settings` section.
+你也可以通过 LiteLLM 管理界面来配置回调。如果采用这种方式，请参见 [LiteLLM 管理界面文档](https://docs.litellm.ai/docs/proxy/ui)进入管理界面，并在 `Settings` 部分加入 New Relic 回调。
 
-### Required environment variables
+### 必需的环境变量
 
-The [New Relic Python Agent](https://docs.newrelic.com/docs/apm/agents/python-agent/getting-started/introduction-new-relic-python/) requires configuration to report telemetry to New Relic. The New Relic Python Agent supports defining [configuration](https://docs.newrelic.com/docs/apm/agents/python-agent/configuration/python-agent-configuration/) via both a configuration file and environment variables. With LiteLLM, it is recommended to use environment variables, but both options will work.
+[New Relic Python Agent](https://docs.newrelic.com/docs/apm/agents/python-agent/getting-started/introduction-new-relic-python/) 需要经过配置才能向 New Relic 上报遥测数据。它支持通过配置文件与环境变量两种方式定义[配置](https://docs.newrelic.com/docs/apm/agents/python-agent/configuration/python-agent-configuration/)。在 LiteLLM 中推荐使用环境变量，但两种方式都可以。
 
-The `NEW_RELIC_APP_NAME` environment variable should have a value for the name that you wish the LiteLLM server to appear as in New Relic's UI. The `NEW_RELIC_LICENSE_KEY` environment variable value is a license key for the New Relic account you want the telemetry to be reported to.
+`NEW_RELIC_APP_NAME` 环境变量的值是你在 New Relic UI 中希望 LiteLLM 服务器显示的名称。`NEW_RELIC_LICENSE_KEY` 环境变量的值是你希望遥测数据上报到的那个 New Relic 账户的 license key。
 
 ```shell
 NEW_RELIC_APP_NAME=<app name>
 NEW_RELIC_LICENSE_KEY=<license key>
 ```
 
-## Running LiteLLM with New Relic Python Agent
+## 用 New Relic Python Agent 运行 LiteLLM
 
-The [New Relic Python Agent](https://docs.newrelic.com/docs/apm/agents/python-agent/getting-started/introduction-new-relic-python/) is used within applications to report [Application Performance Monitoring (APM)](https://docs.newrelic.com/docs/apm/new-relic-apm/getting-started/introduction-apm/) telemetry to New Relic. By following the steps below, a New Relic customer will receive both the APM telemetry for LiteLLM as well as the LLM messages within [AI Monitoring](https://docs.newrelic.com/docs/ai-monitoring/intro-to-ai-monitoring/) from their LiteLLM server.
+[New Relic Python Agent](https://docs.newrelic.com/docs/apm/agents/python-agent/getting-started/introduction-new-relic-python/) 在应用内部使用，用于向 New Relic 上报[应用性能监控（APM）](https://docs.newrelic.com/docs/apm/new-relic-apm/getting-started/introduction-apm/)遥测数据。按照下面的步骤操作，New Relic 客户就能同时收到 LiteLLM 的 APM 遥测数据，以及来自 LiteLLM 服务器的 [AI Monitoring](https://docs.newrelic.com/docs/ai-monitoring/intro-to-ai-monitoring/) 中的 LLM 消息。
 
-### Building a New Relic-enabled container (recommended)
+### 构建内置 New Relic 的容器（推荐）
 
-The official LiteLLM containers include the New Relic callback, but do not include the New Relic Python Agent. The easiest way to include the New Relic Python Agent is to create a new container image that layers the agent on top of an existing LiteLLM image. By doing this, you will be able to define the official LiteLLM image version to use as a base.
+官方 LiteLLM 容器包含 New Relic 回调，但不包含 New Relic Python Agent。加入该 Agent 最简单的方式，是创建一个新的容器镜像，把这个 Agent 叠加到现有的 LiteLLM 镜像之上。这样你就可以指定用作基础镜像的官方 LiteLLM 镜像版本。
 
-To build a LiteLLM container with the New Relic Python Agent inside of it, you can use the following `Dockerfile` and `entrypoint.sh` files. This process will use an official LiteLLM container as a base image, install the New Relic Python Agent, and add a new entrypoint. The resulting container will run LiteLLM with the New Relic Python Agent reporting APM telemetry to New Relic. With the callback enabled and the environment variables set above, you will also report the LLM messages to New Relic.
+要构建一个内置 New Relic Python Agent 的 LiteLLM 容器，你可以使用下面的 `Dockerfile` 与 `entrypoint.sh` 文件。这一流程会以官方 LiteLLM 容器作为基础镜像，安装 New Relic Python Agent，并添加新的 entrypoint。得到的容器会运行 LiteLLM，并由 New Relic Python Agent 向 New Relic 上报 APM 遥测数据。启用回调并设置好上述环境变量后，你还会把 LLM 消息上报给 New Relic。
 
-To build the container image, copy the `Dockerfile` and `entrypoint.sh` files to a directory. From this directory, you can build an image from the CLI using the following command.
+要构建镜像，请把 `Dockerfile` 与 `entrypoint.sh` 文件复制到一个目录。然后在该目录下，用 CLI 执行以下命令来构建镜像。
 
 ```shell
 docker build -f Dockerfile -t litellm-newrelic:local .
 ```
 
-If you wish to specify the LiteLLM image version to use as a base, pass `--build-arg BASE_IMAGE=…` and/or `--build-arg BASE_TAG=…` to target a different base image or tag similar to the following command.
+如果你想指定用作基础镜像的 LiteLLM 镜像版本，可以像下面的命令那样传入 `--build-arg BASE_IMAGE=…` 和/或 `--build-arg BASE_TAG=…` 来指向不同的基础镜像或标签。
 
 ```shell
 BASE_TAG=v1.89.4
@@ -60,11 +59,11 @@ docker build \
   .
 ```
 
-You may use any docker name for the output image that suits your image naming policy. You will also likely want to push the resulting docker image to your container repository of choice.
+输出镜像的 docker 名称可以按你的镜像命名规范随意取。你多半还会想把构建出的 docker 镜像推送到你选定的容器仓库。
 
 #### `Dockerfile`
 
-The Dockerfile defines the layers added on top of an official LiteLLM container. You should pick the version you want to use by setting `BASE_TAG` when you actually build the image. This Dockerfile installs the New Relic Python Agent, then adds a new entrypoint that runs LiteLLM with the New Relic Python Agent.
+Dockerfile 定义了叠加在官方 LiteLLM 容器之上的层。实际构建镜像时，你应当通过设置 `BASE_TAG` 来选择想用的版本。这个 Dockerfile 会安装 New Relic Python Agent，然后添加一个新的 entrypoint，用 New Relic Python Agent 运行 LiteLLM。
 
 ```dockerfile
 ARG BASE_IMAGE=docker.litellm.ai/berriai/litellm
@@ -88,33 +87,33 @@ LABEL org.opencontainers.image.description="LiteLLM with New Relic APM and AI mo
 
 #### `entrypoint.sh`
 
-This `entrypoint.sh` replaces LiteLLM's default `docker/prod_entrypoint.sh` and runs the `litellm` process wrapped by the New Relic Python Agent.
+这个 `entrypoint.sh` 会替代 LiteLLM 默认的 `docker/prod_entrypoint.sh`，并运行由 New Relic Python Agent 包裹的 `litellm` 进程。
 
 ```sh
 #!/bin/sh
 exec newrelic-admin run-program litellm "$@"
 ```
 
-### Running from LiteLLM source
+### 从 LiteLLM 源码运行
 
-The LiteLLM source uses `uv` to manage dependencies. To run the New Relic integration for LiteLLM, install the New Relic Python Agent locally first. The easiest way is to use `uv` to install it.
+LiteLLM 源码使用 `uv` 管理依赖。要运行 LiteLLM 的 New Relic 集成，请先在本地安装 New Relic Python Agent。最简单的方式是用 `uv` 安装。
 
 ```shell
 make install-proxy-dev
 uv pip install 'newrelic>=12.1.0,<13'
 ```
 
-You can then run `litellm` locally from source using the New Relic Python Agent with this command. Add any additional options that you might need to the end of the command such as `--config config.yaml` or `--debug`.
+然后你就可以用以下命令，从源码在本地配合 New Relic Python Agent 运行 `litellm`。你可以在命令末尾追加任何需要的额外选项，例如 `--config config.yaml` 或 `--debug`。
 
 ```shell
 uv run newrelic-admin run-program litellm
 ```
 
-### Verification
+### 验证
 
-#### LiteLLM container logs
+#### LiteLLM 容器日志
 
-When the New Relic callback initializes, it writes an INFO log message confirming initialization and whether LLM content recording is enabled. If INFO log messages are not visible, set the `LITELLM_LOG=INFO` environment variable to enable them. Look for a message in this form:
+New Relic 回调初始化时，会写一条 INFO 日志，确认初始化完成以及是否启用了 LLM 内容记录。如果看不到 INFO 日志，请设置 `LITELLM_LOG=INFO` 环境变量来开启。请留意形如下面的消息：
 
 ```log
 New Relic AI Monitoring initialized for app: {app-name}, content recording: {True / False}
@@ -122,15 +121,15 @@ New Relic AI Monitoring initialized for app: {app-name}, content recording: {Tru
 
 #### New Relic AI Monitoring
 
-[New Relic AI Monitoring](https://docs.newrelic.com/docs/ai-monitoring/intro-to-ai-monitoring/) can be used to verify the LLM metadata and/or content have been received. From the `AI Responses` view, you should see the LLM requests in the `Responses` table shortly after a request is returned by LiteLLM. If LLM content recording is enabled, the LLM request/response messages will appear in the `Responses` table. Selecting a row on the table will display more details about the LLM request. The trace details may take 2-3 minutes to appear.
+可以用 [New Relic AI Monitoring](https://docs.newrelic.com/docs/ai-monitoring/intro-to-ai-monitoring/) 来验证 LLM 元数据和/或内容是否已被接收。在 LiteLLM 返回请求后不久，你应该就能在 `AI Responses` 视图的 `Responses` 表中看到这些 LLM 请求。如果启用了 LLM 内容记录，LLM 请求/响应消息会出现在 `Responses` 表中。选中表中的一行即可查看该 LLM 请求的更多细节。追踪细节可能需要 2-3 分钟才会出现。
 
-## Advanced configuration options
+## 高级配置选项
 
-### Disable sending LLM messages to New Relic
+### 关闭向 New Relic 发送 LLM 消息
 
-You can disable sending LLM messages to New Relic in any of the following ways.
+你可以用以下任意一种方式关闭向 New Relic 发送 LLM 消息。
 
-The `config.yaml` file can be used to set a flag that will disable sending LLM messages to New Relic. As you might want LLM messages to be sent elsewhere (logs) but not to New Relic, there is a New Relic-specific configuration value that can be set. Adding the following to your `config.yaml` will prevent LLM messages from being sent to New Relic.
+`config.yaml` 文件可以设置一个开关来禁止向 New Relic 发送 LLM 消息。由于你可能希望 LLM 消息发送到别处（日志）而不是 New Relic，这里提供了一个 New Relic 专属的配置项。在 `config.yaml` 中加入以下内容，即可阻止 LLM 消息发送给 New Relic。
 
 ```yaml
 litellm_settings:
@@ -139,27 +138,27 @@ litellm_settings:
     turn_off_message_logging: true
 ```
 
-The New Relic callback also reads an environment variable option to disable recording content. This environment variable defaults to `true`. You can turn off recording content messages by setting the following environment variable to `false`.
+New Relic 回调还会读取一个用于关闭内容记录的环境变量。该环境变量默认为 `true`。把它设为 `false` 即可关闭内容消息记录。
 
 ```shell
 NEW_RELIC_AI_MONITORING_RECORD_CONTENT_ENABLED=false
 ```
 
-If you are using the LiteLLM Administrative UI to add the New Relic callback, the form has an option that will accept a boolean value. This boolean value follows the same rules as the environment variable (`true` or blank to record LLM messages, `false` to turn off recording content messages).
+如果你在用 LiteLLM 管理界面添加 New Relic 回调，表单里有一个接受布尔值的选项。该布尔值遵循与环境变量相同的规则（`true` 或留空表示记录 LLM 消息，`false` 表示关闭内容消息记录）。
 
-### New Relic Agent Configuration
+### New Relic Agent 配置
 
-The New Relic Python Agent has a [number of ways](https://docs.newrelic.com/docs/apm/agents/python-agent/configuration/python-agent-configuration/) to accept configuration. As shown above, environment variables can be used to set various optional configuration within the agent.
+New Relic Python Agent 支持[多种方式](https://docs.newrelic.com/docs/apm/agents/python-agent/configuration/python-agent-configuration/)接收配置。如前所示，环境变量可用于设置 Agent 中的各种可选配置。
 
-There is also an agent configuration file that could be used instead of environment variables. If you prefer to use the configuration file, you'll need to ensure the configuration file is accessible. You should also set the following environment variable to point to your configuration file.
+也可以用 Agent 配置文件代替环境变量。如果你更想用配置文件，需要确保配置文件可被访问，并设置以下环境变量指向你的配置文件。
 
 ```shell
 NEW_RELIC_CONFIG_FILE=</path/to/newrelic/configuration_file>
 ```
 
-### Recommended configuration overrides
+### 推荐的配置覆盖项
 
-The New Relic LiteLLM Extension will send telemetry to New Relic so that the messages appear as part of the New Relic AI Monitoring feature. When using this feature, the following configurations are recommended. These configurations can be set via environment variables or in a configuration file.
+New Relic LiteLLM 扩展会向 New Relic 发送遥测数据，使消息出现在 New Relic AI Monitoring 功能中。使用该功能时，推荐进行以下配置。这些配置可以通过环境变量或配置文件设置。
 
 ```shell
 NEW_RELIC_CUSTOM_INSIGHTS_EVENTS_MAX_ATTRIBUTE_VALUE=4095
@@ -167,17 +166,17 @@ NEW_RELIC_CUSTOM_INSIGHTS_EVENTS_MAX_SAMPLES_STORED=100000
 ```
 
 
-## Per-team routing (OTel v2)
+## 按团队路由（OTel v2）
 
-Each LiteLLM team can send its traces and cost metrics to its own New Relic account, using that team's own ingest license key. Requests from teams without a configured key export nothing to New Relic.
+每个 LiteLLM 团队都可以把它的追踪与成本指标发送到自己的 New Relic 账户，使用该团队自己的摄取 license key。未配置密钥的团队发出的请求不会向 New Relic 导出任何东西。
 
-Requires the proxy to run with:
+需要代理以下列方式运行：
 
 ```shell
 LITELLM_OTEL_V2=true
 ```
 
-Configure the team callback (proxy admin or org admin):
+配置团队回调（代理管理员或组织管理员）：
 
 ```shell
 curl -X POST 'http://localhost:4000/team/{team_id}/callback' \
@@ -193,21 +192,21 @@ curl -X POST 'http://localhost:4000/team/{team_id}/callback' \
   }'
 ```
 
-`newrelic_region` accepts `us` or `eu` and picks the data center for both traces (OTLP) and cost metrics (Metric API). The key is stored encrypted and reads back masked. Request bodies cannot supply `newrelic_api_key` or `newrelic_region`; only admin-configured team or key callback settings are honored.
+`newrelic_region` 接受 `us` 或 `eu`，并为追踪（OTLP）与成本指标（Metric API）选择数据中心。密钥会加密存储，回读时以掩码显示。请求体无法提供 `newrelic_api_key` 或 `newrelic_region`；只有管理员配置的团队或密钥回调设置才会被采纳。
 
-Traces arrive as OTLP `gen_ai.*` spans with `litellm.team.id`, `litellm.team.alias` and `litellm.cost.*` attributes. Cost metrics arrive as `litellm.requests`, `litellm.cost.usd`, `litellm.tokens.*` counts and a `litellm.request.duration_ms` summary, faceted by `team_id`, `team_alias`, `model_group`, `model`, `custom_llm_provider` and `status`.
+追踪以 OTLP `gen_ai.*` span 的形式到达，带有 `litellm.team.id`、`litellm.team.alias` 与 `litellm.cost.*` 属性。成本指标以 `litellm.requests`、`litellm.cost.usd`、`litellm.tokens.*` 计数以及一个 `litellm.request.duration_ms` summary 的形式到达，并按 `team_id`、`team_alias`、`model_group`、`model`、`custom_llm_provider` 与 `status` 分面。
 
-Team budgets arrive as two gauges faceted by `team_id` and `team_alias`: `litellm.team.max_budget` is the team's configured `max_budget`, and `litellm.team.remaining_budget` is `max_budget` minus the team's spend including the request that produced it. Teams without a `max_budget` send neither gauge. Query them in NRQL with `SELECT latest(litellm.team.remaining_budget) FROM Metric FACET team_alias`.
+团队预算以两个按 `team_id` 与 `team_alias` 分面的 gauge 到达：`litellm.team.max_budget` 是团队配置的 `max_budget`，`litellm.team.remaining_budget` 是 `max_budget` 减去团队花费（含产生该数值的那次请求）。没有 `max_budget` 的团队两个 gauge 都不会发送。可在 NRQL 中用 `SELECT latest(litellm.team.remaining_budget) FROM Metric FACET team_alias` 查询。
 
-Optional operator-level fallback for traffic without team credentials:
+针对没有团队凭据的流量，还可以配置运维级的回退：
 
 ```shell
 NEW_RELIC_LICENSE_KEY=<operator ingest key>
 NEW_RELIC_REGION=us
 ```
 
-With `LITELLM_OTEL_V2=true` the `newrelic` callback exports over OTLP instead of loading the Python agent; `NEW_RELIC_AI_MONITORING_RECORD_CONTENT_ENABLED=false` still disables message-content capture on the OTLP path. Note the OTLP path feeds distributed tracing, dashboards, NRQL and alerting; it does not populate the New Relic AI Monitoring product UI.
+在 `LITELLM_OTEL_V2=true` 时，`newrelic` 回调改为通过 OTLP 导出，而不是加载 Python Agent；`NEW_RELIC_AI_MONITORING_RECORD_CONTENT_ENABLED=false` 在 OTLP 路径上仍然会关闭消息内容捕获。注意 OTLP 路径为分布式追踪、仪表板、NRQL 与告警提供数据，但不会填充 New Relic AI Monitoring 的产品 UI。
 
-## Support
+## 支持
 
-For support with this integration, contact [New Relic support](https://docs.newrelic.com/docs/new-relic-solutions/solve-common-issues/find-help-get-support/).
+有关这个集成的支持，请联系 [New Relic 支持](https://docs.newrelic.com/docs/new-relic-solutions/solve-common-issues/find-help-get-support/)。

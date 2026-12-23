@@ -5,29 +5,27 @@ import Image from '@theme/IdealImage';
 
 :::tip
 
-This is community maintained, Please make an issue if you run into a bug
-https://github.com/BerriAI/litellm
+本集成由社区维护。如遇 bug，请到 https://github.com/BerriAI/litellm 提 issue
 
 :::
 
 
-Weights & Biases helps AI developers build better models faster https://wandb.ai
+Weights & Biases 帮助 AI 开发者更快构建更好的模型 https://wandb.ai
 
 <Image img={require('../../img/wandb.png')} />
 
 :::info
-We want to learn how we can make the callbacks better! Meet the LiteLLM [founders](https://calendly.com/d/4mp-gd3-k5k/berriai-1-1-onboarding-litellm-hosted-version) or
-join our [discord](https://discord.gg/wuPM9dRgDw)
+我们希望知道如何把回调做得更好！欢迎与 LiteLLM [创始人](https://calendly.com/d/4mp-gd3-k5k/berriai-1-1-onboarding-litellm-hosted-version)约聊，或加入我们的 [discord](https://discord.gg/wuPM9dRgDw)
 ::: 
 
-## Pre-Requisites
-Ensure you have run `uv add wandb` for this integration
+## 前置要求
+使用本集成前，请确保已运行 `uv add wandb`
 ```shell
 uv add wandb litellm
 ```
 
-## Quick Start
-Use just 2 lines of code, to instantly log your responses **across all providers** with Weights & Biases
+## 快速开始
+只需 2 行代码，即可通过 Weights & Biases **跨所有提供商**即时记录你的响应
 
 ```python
 litellm.success_callback = ["wandb"]
@@ -53,8 +51,8 @@ response = litellm.completion(
 )
 ```
 
-## Support & Talk to Founders
+## 支持与创始人交流
 
-- [Schedule Demo 👋](https://calendly.com/d/4mp-gd3-k5k/berriai-1-1-onboarding-litellm-hosted-version)
-- [Community Discord 💭](https://discord.gg/wuPM9dRgDw)
-- Our emails ✉️ ishaan@berri.ai / krrish@berri.ai
+- [预约演示 👋](https://calendly.com/d/4mp-gd3-k5k/berriai-1-1-onboarding-litellm-hosted-version)
+- [社区 Discord 💭](https://discord.gg/wuPM9dRgDw)
+- 我们的邮箱 ✉️ ishaan@berri.ai / krrish@berri.ai

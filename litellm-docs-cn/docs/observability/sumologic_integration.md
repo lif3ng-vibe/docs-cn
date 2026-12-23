@@ -3,36 +3,35 @@ import TabItem from '@theme/TabItem';
 
 # Sumo Logic
 
-Send LiteLLM logs to Sumo Logic for observability, monitoring, and analysis.
+把 LiteLLM 日志发送到 Sumo Logic，进行可观测性、监控与分析。
 
-Sumo Logic is a cloud-native machine data analytics platform that provides real-time insights into your applications and infrastructure.
+Sumo Logic 是一个云原生机器数据分析平台，为你的应用与基础设施提供实时洞察。
 https://www.sumologic.com/
 
 :::info
-We want to learn how we can make the callbacks better! Meet the LiteLLM [founders](https://calendly.com/d/4mp-gd3-k5k/berriai-1-1-onboarding-litellm-hosted-version) or
-join our [discord](https://discord.gg/wuPM9dRgDw)
+我们希望知道如何把回调做得更好！欢迎与 LiteLLM [创始人](https://calendly.com/d/4mp-gd3-k5k/berriai-1-1-onboarding-litellm-hosted-version)约聊，或加入我们的 [discord](https://discord.gg/wuPM9dRgDw)
 :::
 
-## Pre-Requisites
+## 前置要求
 
-1. Create a Sumo Logic account at https://www.sumologic.com/
-2. Set up an HTTP Logs and Metrics Source in Sumo Logic:
-   - Go to **Manage Data** > **Collection** > **Collection**
-   - Click **Add Source** next to a Hosted Collector
-   - Select **HTTP Logs & Metrics**
-   - Copy the generated URL (it contains the authentication token)
+1. 在 https://www.sumologic.com/ 创建一个 Sumo Logic 账号
+2. 在 Sumo Logic 中设置一个 HTTP Logs and Metrics Source：
+   - 进入 **Manage Data** > **Collection** > **Collection**
+   - 在某个 Hosted Collector 旁点击 **Add Source**
+   - 选择 **HTTP Logs & Metrics**
+   - 复制生成的 URL（其中包含认证令牌）
 
-For more details, see the [HTTP Logs & Metrics Source](https://www.sumologic.com/help/docs/send-data/hosted-collectors/http-source/logs-metrics/) documentation.
+更多细节见 [HTTP Logs & Metrics Source](https://www.sumologic.com/help/docs/send-data/hosted-collectors/http-source/logs-metrics/) 文档。
 
 ```shell
 uv add litellm
 ```
 
-## Quick Start
+## 快速开始
 
-Use just 2 lines of code to instantly log your LLM responses to Sumo Logic.
+只需 2 行代码，即可把你的 LLM 响应即时记录到 Sumo Logic。
 
-The Sumo Logic HTTP Source URL includes the authentication token, so no separate API key is required.
+Sumo Logic HTTP Source URL 中已包含认证令牌，因此无需单独的 API 密钥。
 
 <Tabs>
 <TabItem value="python" label="SDK">
@@ -66,7 +65,7 @@ response = litellm.completion(
 </TabItem>
 <TabItem value="proxy" label="LiteLLM Proxy">
 
-1. Setup config.yaml
+1. 配置 config.yaml
 
 ```yaml
 model_list:
@@ -82,13 +81,13 @@ environment_variables:
   SUMOLOGIC_WEBHOOK_URL: os.environ/SUMOLOGIC_WEBHOOK_URL
 ```
 
-2. Start LiteLLM Proxy
+2. 启动 LiteLLM 代理服务器
 
 ```bash
 litellm --config /path/to/config.yaml
 ```
 
-3. Test it!
+3. 测试一下！
 
 ```bash
 curl -L -X POST 'http://0.0.0.0:4000/chat/completions' \
@@ -108,16 +107,16 @@ curl -L -X POST 'http://0.0.0.0:4000/chat/completions' \
 </TabItem>
 </Tabs>
 
-## What Data is Logged?
+## 会记录哪些数据
 
-LiteLLM sends the [Standard Logging Payload](https://docs.litellm.ai/docs/proxy/logging_spec) to Sumo Logic, which includes:
+LiteLLM 会把[标准日志负载](https://docs.litellm.ai/docs/proxy/logging_spec)发送到 Sumo Logic，其中包括：
 
-- **Request details**: Model, messages, parameters
-- **Response details**: Completion text, token usage, latency
-- **Metadata**: User ID, custom metadata, timestamps
-- **Cost tracking**: Response cost based on token usage
+- **请求详情**：模型、消息、参数
+- **响应详情**：补全文本、Token 用量、延迟
+- **元数据**：用户 ID、自定义元数据、时间戳
+- **成本追踪**：基于 Token 用量计算的响应成本
 
-Example payload:
+负载示例：
 
 ```json
 {
@@ -146,44 +145,44 @@ Example payload:
 }
 ```
 
-## Advanced Configuration
+## 高级配置
 
-### Log Format
+### 日志格式
 
-The Sumo Logic integration uses **NDJSON (newline-delimited JSON)** format by default. This format is optimal for Sumo Logic's parsing capabilities and allows Field Extraction Rules to work at ingest time.
+Sumo Logic 集成默认使用 **NDJSON**（换行分隔的 JSON）格式。这种格式最适合 Sumo Logic 的解析能力，可以让字段提取规则（Field Extraction Rules，FER）在摄取时就能生效。
 
-#### NDJSON Format
+#### NDJSON 格式
 
-Each log entry is sent as a separate line in the HTTP request:
+每条日志都作为 HTTP 请求中的单独一行发送：
 ```
 {"id":"chatcmpl-1","model":"{{openai_small}}","response_cost":0.0001,...}
 {"id":"chatcmpl-2","model":"{{openai_large}}","response_cost":0.0003,...}
 {"id":"chatcmpl-3","model":"{{openai_small}}","response_cost":0.0001,...}
 ```
 
-#### Benefits for Field Extraction Rules (FERs)
+#### 对字段提取规则（FER）的好处
 
-With NDJSON format, you can create Field Extraction Rules directly:
+使用 NDJSON 格式后，你可以直接创建字段提取规则：
 
 ```
 _sourceCategory=litellm/logs
 | json field=_raw "model", "response_cost", "user" as model, cost, user
 ```
 
-**Before NDJSON** (with JSON array format):
-- Required `parse regex ... multi` workaround
-- FERs couldn't parse at ingest time
-- Query-time parsing impacted dashboard performance
+**NDJSON 之前**（JSON 数组格式）：
+- 需要 `parse regex ... multi` 这样的变通写法
+- FER 无法在摄取时解析
+- 查询时解析拖累仪表板性能
 
-**After NDJSON**:
-- ✅ FERs parse fields at ingest time
-- ✅ No query-time workarounds needed
-- ✅ Better dashboard performance
-- ✅ Simpler query syntax
+**NDJSON 之后**：
+- ✅ FER 在摄取时即可解析字段
+- ✅ 无需查询时变通处理
+- ✅ 仪表板性能更好
+- ✅ 查询语法更简单
 
-#### Changing the Log Format (Advanced)
+#### 更改日志格式（高级）
 
-If you need to change the log format (not recommended for Sumo Logic), define the full `generic_api` callback in `callback_settings`. `endpoint` and `headers` are required; a block with only `log_format` is skipped with a `missing endpoint or headers` warning and the proxy then fails to start with `ValueError: Empty module name`
+如果你确实需要更改日志格式（Sumo Logic 不建议这样做），需要在 `callback_settings` 中定义完整的 `generic_api` 回调。`endpoint` 与 `headers` 为必填；只写 `log_format` 的配置块会被跳过并给出 `missing endpoint or headers` 警告，随后代理会因 `ValueError: Empty module name` 启动失败
 
 ```yaml
 litellm_settings:
@@ -198,9 +197,9 @@ callback_settings:
     log_format: json_array  # Override to use JSON array instead
 ```
 
-### Batching Settings
+### 批量设置
 
-Control how LiteLLM batches logs before sending to Sumo Logic:
+控制 LiteLLM 发往 Sumo Logic 之前如何批量聚合日志：
 
 <Tabs>
 <TabItem value="python" label="SDK">
@@ -232,18 +231,18 @@ environment_variables:
 </TabItem>
 </Tabs>
 
-### Compressed Data
+### 压缩数据
 
-Sumo Logic supports compressed data (gzip or deflate). LiteLLM automatically handles compression when beneficial.
+Sumo Logic 支持压缩数据（gzip 或 deflate）。LiteLLM 会在有益时自动处理压缩。
 
-Benefits:
-- Reduced network usage
-- Faster message delivery
-- Lower data transfer costs
+好处：
+- 降低网络占用
+- 更快的消息送达
+- 更低的数据传输成本
 
-### Query Logs in Sumo Logic
+### 在 Sumo Logic 中查询日志
 
-Once logs are flowing to Sumo Logic, you can query them using the Sumo Logic Query Language:
+日志开始流入 Sumo Logic 后，你可以用 Sumo Logic 查询语言来查询：
 
 ```sql
 _sourceCategory=litellm
@@ -251,9 +250,9 @@ _sourceCategory=litellm
 | sum(cost) by model
 ```
 
-Example queries:
+查询示例：
 
-**Total cost by model:**
+**按模型统计总成本**：
 ```sql
 _sourceCategory=litellm
 | json "model", "response_cost" as model, cost
@@ -261,7 +260,7 @@ _sourceCategory=litellm
 | sort by total_cost desc
 ```
 
-**Average response time:**
+**平均响应时间**：
 ```sql
 _sourceCategory=litellm
 | json "start_time", "end_time" as start, end
@@ -271,66 +270,66 @@ _sourceCategory=litellm
 | avg(response_time_ms) as avg_response_time
 ```
 
-**Requests per user:**
+**每个用户的请求数**：
 ```sql
 _sourceCategory=litellm
 | json "model_parameters.user" as user
 | count by user
 ```
 
-## Authentication
+## 认证
 
-The Sumo Logic HTTP Source URL includes the authentication token, so you only need to set the `SUMOLOGIC_WEBHOOK_URL` environment variable.
+Sumo Logic HTTP Source URL 中已包含认证令牌，因此你只需设置 `SUMOLOGIC_WEBHOOK_URL` 环境变量。
 
-**Security Best Practices:**
-- Keep your HTTP Source URL private (it contains the auth token)
-- Store it in environment variables or secrets management
-- Regenerate the URL if it's compromised (in Sumo Logic UI)
-- Use separate HTTP Sources for different environments (dev, staging, prod)
+**安全最佳实践**：
+- 保管好你的 HTTP Source URL（其中包含认证令牌）
+- 存放在环境变量或密钥管理系统中
+- 一旦泄露，在 Sumo Logic 界面重新生成该 URL
+- 为不同环境（dev、staging、prod）使用独立的 HTTP Source
 
-## Getting Your Sumo Logic URL
+## 获取你的 Sumo Logic URL
 
-1. Log in to [Sumo Logic](https://www.sumologic.com/)
-2. Go to **Manage Data** > **Collection** > **Collection**
-3. Click **Add Source** next to a Hosted Collector
-4. Select **HTTP Logs & Metrics**
-5. Configure the source:
-   - **Name**: LiteLLM Logs
-   - **Source Category**: litellm (optional, but helps with queries)
-6. Click **Save**
-7. Copy the displayed URL - it will look like:
+1. 登录 [Sumo Logic](https://www.sumologic.com/)
+2. 进入 **Manage Data** > **Collection** > **Collection**
+3. 在某个 Hosted Collector 旁点击 **Add Source**
+4. 选择 **HTTP Logs & Metrics**
+5. 配置该 source：
+   - **Name**：LiteLLM Logs
+   - **Source Category**：litellm（可选，但有助于查询）
+6. 点击 **Save**
+7. 复制显示的 URL——它看起来像：
    ```
    https://collectors.sumologic.com/receiver/v1/http/ZaVnC4dhaV39Tn37...
    ```
 
-## Troubleshooting
+## 故障排查
 
-### Logs not appearing in Sumo Logic
+### 日志没有出现在 Sumo Logic 中
 
-1. **Verify the URL**: Make sure `SUMOLOGIC_WEBHOOK_URL` is set correctly
-2. **Check the HTTP Source**: Ensure it's active in Sumo Logic UI
-3. **Wait for batching**: Logs are sent in batches, flushed every 5 seconds by default (`DEFAULT_FLUSH_INTERVAL_SECONDS`)
-4. **Check for errors**: Enable debug logging in LiteLLM:
+1. **核对 URL**：确保 `SUMOLOGIC_WEBHOOK_URL` 设置正确
+2. **检查 HTTP Source**：确保它在 Sumo Logic 界面中处于启用状态
+3. **等待批量发送**：日志是批量发送的，默认每 5 秒刷写一次（`DEFAULT_FLUSH_INTERVAL_SECONDS`）
+4. **检查错误**：在 LiteLLM 中启用调试日志：
    ```python
    litellm.set_verbose = True
    ```
 
-### URL Format
+### URL 格式
 
-The URL must be the complete HTTP Source URL from Sumo Logic:
-- ✅ Correct: `https://collectors.sumologic.com/receiver/v1/http/ZaVnC4dhaV39Tn37...`
+URL 必须是 Sumo Logic 完整的 HTTP Source URL：
+- ✅ 正确：`https://collectors.sumologic.com/receiver/v1/http/ZaVnC4dhaV39Tn37...`
 
-### No authentication errors
+### 没有认证错误
 
-If you get authentication errors, regenerate the HTTP Source URL in Sumo Logic:
-1. Go to your HTTP Source in Sumo Logic
-2. Click the settings icon
-3. Click **Show URL**
-4. Click **Regenerate URL**
-5. Update your `SUMOLOGIC_WEBHOOK_URL` environment variable
+如果遇到认证错误，请在 Sumo Logic 中重新生成 HTTP Source URL：
+1. 进入 Sumo Logic 中你的 HTTP Source
+2. 点击设置图标
+3. 点击 **Show URL**
+4. 点击 **Regenerate URL**
+5. 更新你的 `SUMOLOGIC_WEBHOOK_URL` 环境变量
 
-## Support & Talk to Founders
+## 支持与创始人交流
 
-- [Schedule Demo 👋](https://calendly.com/d/4mp-gd3-k5k/berriai-1-1-onboarding-litellm-hosted-version)
-- [Community Discord 💭](https://discord.gg/wuPM9dRgDw)
-- Our emails ✉️ ishaan@berri.ai / krrish@berri.ai
+- [预约演示 👋](https://calendly.com/d/4mp-gd3-k5k/berriai-1-1-onboarding-litellm-hosted-version)
+- [社区 Discord 💭](https://discord.gg/wuPM9dRgDw)
+- 我们的邮箱 ✉️ ishaan@berri.ai / krrish@berri.ai

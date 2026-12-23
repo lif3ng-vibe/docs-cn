@@ -5,19 +5,19 @@ import TabItem from '@theme/TabItem';
 
 :::tip
 
-This is community maintained. Please make an issue if you run into a bug:
+本页面由社区维护。如果你遇到 bug，请提一个 issue：
 https://github.com/BerriAI/litellm
 
 :::
 
-[Helicone](https://helicone.ai/) is an open sourced observability platform providing key insights into your usage, spend, latency and more.
+[Helicone](https://helicone.ai/) 是一个开源可观测性平台，为你提供对用量、花费、延迟等关键指标的洞察。
 
-## Quick Start
+## 快速开始
 
 <Tabs>
 <TabItem value="sdk" label="Python SDK">
 
-Use just 1 line of code to instantly log your responses **across all providers** with Helicone:
+只需 1 行代码，即可通过 Helicone 立即记录**横跨所有提供商**的响应：
 
 ```python
 import os
@@ -38,7 +38,7 @@ print(response)
 </TabItem>
 <TabItem value="proxy" label="LiteLLM Proxy">
 
-Add Helicone to your LiteLLM proxy configuration:
+在 LiteLLM 代理配置中添加 Helicone：
 
 ```yaml title="config.yaml"
 model_list:
@@ -56,7 +56,7 @@ environment_variables:
   HELICONE_API_KEY: "your-helicone-key"
 ```
 
-Start the proxy:
+启动代理：
 ```bash
 litellm --config config.yaml
 ```
@@ -64,16 +64,16 @@ litellm --config config.yaml
 </TabItem>
 </Tabs>
 
-## Integration Methods
+## 集成方式
 
-There are two main approaches to integrate Helicone with LiteLLM:
+把 Helicone 与 LiteLLM 集成主要有两种方式：
 
-1. **As a Provider**: Use Helicone to log requests for [all models supported ](../providers/helicone)
-2. **Callbacks**: Log to Helicone while using any provider
+1. **作为提供商**：用 Helicone 记录[所有受支持模型](../providers/helicone)的请求
+2. **回调方式**：在使用任意提供商的同时把日志记录到 Helicone
 
-### Supported LLM Providers
+### 受支持的 LLM 提供商
 
-Helicone can log requests across [all major LLM providers](https://helicone.ai/models), including:
+Helicone 可以记录横跨[所有主流 LLM 提供商](https://helicone.ai/models)的请求，包括：
 
 - OpenAI
 - Azure
@@ -82,16 +82,16 @@ Helicone can log requests across [all major LLM providers](https://helicone.ai/m
 - Groq
 - Cohere
 - Replicate
-- And more
+- 以及更多
 
-## Method 1: Using Helicone as a Provider
+## 方式 1：将 Helicone 用作提供商
 
-Helicone's AI Gateway provides [advanced functionality](https://docs.helicone.ai) like caching, rate limiting, LLM security, and more.
+Helicone 的 AI 网关提供[高级功能](https://docs.helicone.ai)，例如缓存、速率限制、LLM 安全等。
 
 <Tabs>
   <TabItem value="sdk" label="Python SDK">
 
-  Set Helicone as your base URL and pass authentication headers:
+  将 Helicone 设为你的 base URL，并传入认证请求头：
 
   ```python
   import os
@@ -111,9 +111,9 @@ Helicone's AI Gateway provides [advanced functionality](https://docs.helicone.ai
   print(response)
   ```
 
-  ### Advanced Usage
+  ### 高级用法
 
-  You can add custom metadata and properties to your requests using Helicone headers. Here are some examples:
+  你可以使用 Helicone 请求头为请求附加自定义元数据与属性。以下是一些示例：
 
   ```python
   litellm.metadata = {
@@ -137,9 +137,9 @@ Helicone's AI Gateway provides [advanced functionality](https://docs.helicone.ai
   }
   ```
 
-  ### Caching and Rate Limiting
+  ### 缓存与速率限制
 
-  Enable caching and set up rate limiting policies:
+  启用缓存并配置速率限制策略：
 
   ```python
   litellm.metadata = {
@@ -152,9 +152,9 @@ Helicone's AI Gateway provides [advanced functionality](https://docs.helicone.ai
   </TabItem>
 </Tabs>
 
-## Method 2: Using Callbacks
+## 方式 2：使用回调
 
-Log requests to Helicone while using any LLM provider directly.
+在使用任意 LLM 提供商的同时，直接把请求记录到 Helicone。
 
 <Tabs>
   <TabItem value="sdk" label="Python SDK">
@@ -206,12 +206,12 @@ Log requests to Helicone while using any LLM provider directly.
     ANTHROPIC_API_KEY: "your-anthropic-key"
   ```
 
-  Start the proxy:
+  启动代理：
   ```bash
   litellm --config config.yaml
   ```
 
-  Make requests to your proxy:
+  向你的代理发起请求：
   ```python
   import openai
 
@@ -229,9 +229,9 @@ Log requests to Helicone while using any LLM provider directly.
   </TabItem>
 </Tabs>
 
-## Session Tracking and Tracing
+## 会话追踪与追踪链路
 
-Track multi-step and agentic LLM interactions using session IDs and paths:
+使用会话 ID 与路径追踪多步骤、智能体式的 LLM 交互：
 
 <Tabs>
   <TabItem value="sdk" label="Python SDK">
@@ -292,10 +292,10 @@ Track multi-step and agentic LLM interactions using session IDs and paths:
   </TabItem>
 </Tabs>
 
-- `Helicone-Session-Id`: Unique identifier for the session to group related requests
-- `Helicone-Session-Path`: Hierarchical path to represent parent/child traces (e.g., "parent/child")
+- `Helicone-Session-Id`：会话的唯一标识符，用于把相关请求归为一组
+- `Helicone-Session-Path`：表示父子追踪层级的层级路径（例如 "parent/child"）
 
-## Retry and Fallback Mechanisms
+## 重试与回退机制
 
 <Tabs>
   <TabItem value="sdk" label="Python SDK">
@@ -343,5 +343,5 @@ Track multi-step and agentic LLM interactions using session IDs and paths:
   </TabItem>
 </Tabs>
 
-> **Supported Headers** - For a full list of supported Helicone headers and their descriptions, please refer to the [Helicone documentation](https://docs.helicone.ai/features/advanced-usage/custom-properties).
-> With these headers and metadata options, you can see more detail in your LLM usage, optimize performance, and better manage your AI workflows with Helicone and LiteLLM.
+> **受支持的请求头** - 关于 Helicone 受支持请求头及其说明的完整列表，请参阅 [Helicone 文档](https://docs.helicone.ai/features/advanced-usage/custom-properties)。
+> 借助这些请求头与元数据选项，你可以更细致地查看 LLM 用量、优化性能，并借助 Helicone 与 LiteLLM 更好地管理你的 AI 工作流。
