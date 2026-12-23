@@ -1,0 +1,106 @@
+---
+slug: /proxy/lens/reports
+title: 报告
+description: 就你的 Agent 追踪记录提出任何问题，设置分析预算，并审阅附带追踪引用的排序建议。
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import {
+  PromptExample,
+  ReportFlow,
+  ReportScreenshot,
+  TemplateGrid,
+} from '@site/src/components/LensReports';
+
+# 报告
+
+:::warning 在 Lens 0.13.0 中已移除
+[Lens 0.13.0](https://github.com/BerriAI/lens/releases/tag/v0.13.0) 已从开发者视图中移除 **Reports**，指向它的链接会打开 **Traces**。本页适用于 Lens 0.12.0 及更早版本。
+:::
+
+报告功能在 [Lens 0.8.0](https://github.com/BerriAI/lens/releases/tag/v0.8.0) 中可用。
+
+你可以让 Lens [追踪一条缓慢的开发者请求](#trace-a-slow-developer-request)，或在多次运行之间寻找模式。报告会把结论与背后的追踪记录关联起来。
+
+<ReportFlow />
+
+<ReportScreenshot
+  src="/img/lens-reports/templates.webp"
+  alt="Lens Reports 模板选择器，显示六个起始模板和一个自定义问题选项"
+  caption="在 Lens 中打开 Reports，从模板开始或撰写你自己的问题。"
+/>
+
+:::info 前提条件
+你需要 Lens 中已有追踪记录，并连接一个分析模型。独立部署的管理员和网关代理管理员可以生成报告。网关管理员查看者可以打开已完成的报告。如果 Lens 提示你连接分析模型，请先选择 **Set up analysis**。
+:::
+
+## 1. 选择模板或撰写问题
+
+打开 **Reports** 并选择 **Generate report**（如果你还没有任何报告，Lens 会直接打开模板选择器）。选择一个模板即可预填 **Question** 和 **What to look for**，运行前可以修改任一字段。
+
+<TemplateGrid />
+
+### 示例：追踪一条缓慢的开发者请求 {#trace-a-slow-developer-request}
+
+例如，要调查某一条缓慢的请求，打开 **Reports → Generate report** 并选择 **Write your own question**。如果你有开发者的追踪 ID，可以直接使用；否则请描述 Agent、时间和请求。
+
+<PromptExample
+  title="示例提示词"
+  question={"为什么 trace ID 为 <trace ID> 的请求很慢？"}
+  criteria="找出响应所等待的步骤并给出其耗时。它是工具调用、网关开销，还是提供商的往返耗时？请引用追踪记录。如果耗时数据无法区分这几者，请说明缺少什么。"
+/>
+
+选择 Agent 和覆盖该请求的 **Time range**。如果你的应用把唯一的请求 ID 记录为追踪元数据，可以使用 **More options → Add metadata filter** 缩小选择范围。查看有多少条追踪记录匹配、多少条被选中用于分析，然后选择 **Generate report**。
+
+打开报告中的引用，确认它分析的是开发者的那条追踪记录。如果该请求不在样本中，请缩小范围后重新运行。如果 Lens 发现某次模型调用很慢，但追踪记录只记录了它的总耗时，请[查看网关耗时](./traces.md#%E6%A3%80%E6%9F%A5%E8%AF%B7%E6%B1%82%E8%80%97%E6%97%B6)以区分网关开销和提供商往返耗时。
+
+## 2. 设置范围和分析预算
+
+选择一个或多个 **Agents**（或 **All agents**）以及一个 **Time range**。对于 **Custom dates**，按本地时间输入 **From** 和 **To**；完成的报告会记录确切的时间窗口和时区。打开 **More options** 可以把选择范围缩小为 **Only traces matching a signal**，或添加元数据键值对筛选。
+
+为生成报告设置 **Analysis spending limit (USD)**。这一上限只覆盖报告分析本身，与追踪记录中记录的 Agent 花费相互独立。使用 **Maximum traces (optional)**（1 到 1,000；默认 100）可以限制进入分析的追踪记录数量，同时仍保留完整筛选范围内的匹配计数和测量总计。
+
+<ReportScreenshot
+  src="/img/lens-reports/setup-detail.webp"
+  alt="配置自定义报告问题、Agent 范围、时间范围、分析花费上限以及可选的最大追踪记录数"
+  caption="运行前先查看匹配的追踪记录数量和预计分析成本。在对比行为时，请把反例（例如与失败并列的成功运行）也纳入。"
+  maxWidth={560}
+/>
+
+:::note 估算与部分审查
+预计分析成本和剩余时间只是初步参考，并非对总花费或完成时间的保证。如果一份报告在完成前就达到了花费上限，请先查看它的审查覆盖上限，再依据结论采取行动。
+:::
+
+选择 **Generate report** 开始。报告页面会跟踪当前的分析进度、委托的任务、已用时间和分析花费。你可以离开页面，之后随时在 **In progress** 或 **Completed reports** 下回来查看。
+
+## 3. 审阅发现并验证更改
+
+从 **Recommended changes** 开始，然后打开任意一条发现，查看观测到的执行序列、支撑结论的追踪引用以及建议的验证步骤。
+
+<Tabs>
+  <TabItem value="coding" label="编码 Agent 报告" default>
+    <ReportScreenshot
+      src="/img/lens-reports/cost-report-detail.webp"
+      alt="已完成的编码 Agent 报告，包含建议的更改、匹配的追踪记录、记录的花费、输入 token 和失败的工具调用"
+      caption="示例编码 Agent 报告（虚构会话），在测量总计和审查覆盖率上方显示排序后的更改建议。"
+      maxWidth={720}
+    />
+  </TabItem>
+  <TabItem value="support" label="支持 Agent 报告">
+    <ReportScreenshot
+      src="/img/lens-reports/support-report-detail.webp"
+      alt="已完成的支持 Agent 报告，建议在邮件退信后进行邮件确认并更新签名链接"
+      caption="示例支持 Agent 报告（虚构会话），包含具体的后续操作和重放校验。"
+      maxWidth={720}
+    />
+  </TabItem>
+</Tabs>
+
+在推广结论之前，先检查报告的范围和审查覆盖上限：测量总计所覆盖的集合可能比针对某条发现所检查的追踪记录更广，而缺少成本或耗时数据会限制报告能得出的结论。要验证某条建议，可以用相同的断言和隔离的测试数据重放相同的任务，然后对比结果。
+
+使用 **Copy link** 可以与任何拥有 Reports 访问权限的人分享报告，使用 **Download Markdown** 可以导出报告，或使用 **Run again** 在新的时间窗口上以相同问题和已保存的最大追踪记录数设置重新运行。
+
+## 故障排查
+
+如果一份报告无法完成，请在 **Needs attention** 下打开它，阅读错误信息，然后选择 **Edit and try again**。检查你的分析模型连接，并确认筛选条件能匹配到追踪记录。如果这次运行耗尽了花费上限，请缩小问题或范围，或在支持的范围内调高 **Analysis spending limit (USD)**。
