@@ -187,7 +187,7 @@ curl http://0.0.0.0:4000/v1/search/my-search \
   }'
 ```
 
-### 限制搜索工具访问
+### 限制搜索工具访问 {#restrict-search-tool-access}
 
 在密钥或团队上设置 `object_permission` 下的 `search_tools`，即可限定它可以调用哪些搜索工具。该允许清单作用于 `/search`、`/v1/search`、`/search/{search_tool_name}`、网页搜索拦截、搜索工具之间的路由器回退，以及 `/search_tools/list`
 
@@ -237,7 +237,7 @@ curl -X POST 'http://localhost:4000/key/generate' \
 
 把该开关改回 `false` 即可恢复原有行为，也就是空列表或未设置列表表示不限制。非空的 `search_tools` 列表若未包含请求所指向的工具，仍然会被拒绝
 
-## **请求/响应格式**
+## **请求/响应格式** {#response-format}
 
 :::info
 

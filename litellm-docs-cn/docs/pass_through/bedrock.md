@@ -302,7 +302,7 @@ print(response_body['content'][0]['text'])
 
 | **原始端点**                                           | **替换为**                        |
 |------------------------------------------------------|-----------------------------------|
-| `https://bedrock-runtime.{aws_region_name}.amazonaws.com`          | `http://0.0.0.0:4000/bedrock`（LITELLM_PROXY_BASE_URL="http://0.0.0.0:4000"）      |
+| `https://bedrock-runtime.{aws_region_name}.amazonaws.com`          | `http://0.0.0.0:4000/bedrock`（LITELLM_PROXY_BASE_URL="`http://0.0.0.0:4000`"）      |
 | `AWS4-HMAC-SHA256..`                                 | `Bearer anything`（若代理上已配置虚拟密钥，请使用 `Bearer LITELLM_VIRTUAL_KEY`）                    |
 
 

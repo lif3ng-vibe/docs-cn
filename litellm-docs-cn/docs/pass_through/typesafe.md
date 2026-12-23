@@ -79,7 +79,7 @@ curl -X POST 'http://0.0.0.0:4000/typesafe/v1/systemone' \
 
 `/typesafe/` 下的任意路径都会被转发，因此 `GET /typesafe/v1/models` 可以列出可用模型。[TypeSafe API 参考见此](https://docs.typesafe.ai/api)
 
-## 在管理界面中试用
+## 在管理界面中试用 {#try-it-in-the-admin-ui}
 
 Playground 中有一个 **System One** 标签页（Beta），无需 curl 即可发送 Jev 请求。打开 `LITELLM_PROXY_BASE_URL/ui/?page=llm-playground&tab=system-one`，或进入 **Playground** 并选择 **System One**。代理仍然需要 `TYPESAFE_API_KEY`；没有它，上游错误会直接内联显示
 

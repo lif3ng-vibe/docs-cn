@@ -112,7 +112,7 @@ curl http://0.0.0.0:4000/anthropic/v1/messages \
 
 | **原始端点**                                           | **替换为**                        |
 |------------------------------------------------------|-----------------------------------|
-| `https://api.anthropic.com`          | `http://0.0.0.0:4000/anthropic`（LITELLM_PROXY_BASE_URL="http://0.0.0.0:4000"）      |
+| `https://api.anthropic.com`          | `http://0.0.0.0:4000/anthropic`（LITELLM_PROXY_BASE_URL="`http://0.0.0.0:4000`"）      |
 | `bearer $ANTHROPIC_API_KEY`                                 | `bearer anything`（若代理上已配置虚拟密钥，请使用 `bearer LITELLM_VIRTUAL_KEY`）                    |
     
 
@@ -152,7 +152,7 @@ curl https://api.anthropic.com/v1/messages \
     }'
 ```
 
-### **示例 2：Token 计数 API**
+### **示例 2：Token 计数 API** {#example-2-token-counting-api}
 
 #### LiteLLM 代理调用 
 

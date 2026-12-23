@@ -74,7 +74,7 @@ curl -L -X POST 'http://0.0.0.0:4000/mistral/v1/ocr' \
 
 | **原始端点**                                           | **替换为**                        |
 |------------------------------------------------------|-----------------------------------|
-| `https://api.mistral.ai/v1`          | `http://0.0.0.0:4000/mistral`（LITELLM_PROXY_BASE_URL="http://0.0.0.0:4000"）      |
+| `https://api.mistral.ai/v1`          | `http://0.0.0.0:4000/mistral`（LITELLM_PROXY_BASE_URL="`http://0.0.0.0:4000`"）      |
 | `bearer $MISTRAL_API_KEY`                                 | `bearer anything`（若代理上已配置虚拟密钥，请使用 `bearer LITELLM_VIRTUAL_KEY`）                    |
 
 

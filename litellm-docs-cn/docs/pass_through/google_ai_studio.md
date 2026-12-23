@@ -128,7 +128,7 @@ http://0.0.0.0:4000/gemini/v1beta/models/{{gemini_flash}}:countTokens?key=anythi
 
 | **原始端点**                                | **替换为**                        |
 |------------------------------------------------------|-----------------------------------|
-| `https://generativelanguage.googleapis.com`          | `http://0.0.0.0:4000/gemini`（LITELLM_PROXY_BASE_URL="http://0.0.0.0:4000"）      |
+| `https://generativelanguage.googleapis.com`          | `http://0.0.0.0:4000/gemini`（LITELLM_PROXY_BASE_URL="`http://0.0.0.0:4000`"）      |
 | `key=$GOOGLE_API_KEY`                                 | `key=anything`（若代理上已配置虚拟密钥，请使用 `key=LITELLM_VIRTUAL_KEY`）                    |
 
 

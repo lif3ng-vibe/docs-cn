@@ -20,7 +20,7 @@ import TabItem from '@theme/TabItem';
 
 ## 前置要求
 
-- LiteLLM 已配置并正在运行（例如 http://localhost:4000）
+- LiteLLM 已配置并正在运行（例如 `http://localhost:4000`）
 - LiteLLM API 密钥
 
 ## 安装

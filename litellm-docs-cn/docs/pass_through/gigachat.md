@@ -57,7 +57,7 @@ curl -L -X POST 'http://0.0.0.0:4000/gigachat/chat/completions' \
 
 | **原始端点**                                           | **替换为**                        |
 |------------------------------------------------------|-----------------------------------|
-| `https://gigachat.devices.sberbank.ru/api/v1`          | `http://0.0.0.0:4000/gigachat`（LITELLM_PROXY_BASE_URL="http://0.0.0.0:4000"）      |
+| `https://gigachat.devices.sberbank.ru/api/v1`          | `http://0.0.0.0:4000/gigachat`（LITELLM_PROXY_BASE_URL="`http://0.0.0.0:4000`"）      |
 | `bearer $GIGACHAT_ACCESS_TOKEN`                                 | `bearer anything`（若代理上已配置虚拟密钥，请使用 `bearer LITELLM_VIRTUAL_KEY`）                    |
 
 ### **示例 1：对话补全（流式）**

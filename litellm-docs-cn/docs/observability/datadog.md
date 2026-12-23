@@ -172,7 +172,7 @@ curl --location 'http://0.0.0.0:4000/chat/completions' \
 <Image img={require('../../img/dd_llm_obs.png')} />
 
 
-## Datadog 自定义指标
+## Datadog 自定义指标 {#datadog-custom-metrics}
 
 | 特性 | 详情 |
 |---------|---------|
@@ -272,7 +272,7 @@ litellm --config config.yaml
 * 成本会定期上传（flush）。
 
 
-### Datadog 追踪
+### Datadog 追踪 {#datadog-tracing}
 
 在 litellm 代理上使用 `ddtrace-run` 启用 [Datadog Tracing](https://ddtrace.readthedocs.io/en/stable/installation_quickstart.html)
 

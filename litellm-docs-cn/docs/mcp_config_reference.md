@@ -4,7 +4,7 @@
 
 端点示例以 `http://localhost:4000` 作为代理地址，请替换成你自己的。把 `LITELLM_API_KEY` 设为一把能访问所选 MCP 服务器的密钥。按 URL 或请求头选择服务器是在收窄既有访问权限，并不会授予新权限；密钥与团队的授权见 [MCP 访问授权](./mcp_grant_access)
 
-## 协议版本
+## 协议版本 {#protocol-version}
 
 网关与上游 MCP 服务器在 `initialize` 阶段协商协议版本。LiteLLM v1.101.0（`18243cd7`）锁定 MCP SDK 1.28.1，该版本上的一次网关初始化协商到 `2025-11-25`；LiteLLM v1.103.0-rc.1（`ccf5e8c9`）锁定 SDK 2.2.0。仅凭 SDK 锁定版本或协商到的版本号，不能断言所有可选协议能力都受支持——请检查你所连端点返回的 `capabilities`
 
@@ -19,7 +19,7 @@
 
 如果你在调试头里看到上游 MCP 服务器收到的是你的 LiteLLM 密钥（显示 `SAME_AS_LITELLM_KEY`），说明你把 LiteLLM 密钥放进了 `Authorization`，而该服务器会把 `Authorization` 原样转发到上游。把它挪到 `x-litellm-api-key`。参见[调试 OAuth](./mcp_oauth#oauth-调试)
 
-## 端点矩阵
+## 端点矩阵 {#endpoint-matrix}
 
 | 端点 | 协议 | 适用场景 | 所需请求头 | 服务器范围 | 预期响应 |
 |----------|----------|----------|------------------|--------------|-------------------|
@@ -165,11 +165,11 @@ mcp_servers:
 - **静态请求头**：服务器配置上的 `static_headers: {X-API-Key: "...", X-Custom: "..."}` 会给每个上游请求附加固定请求头
 - **客户端按服务器提供的请求头**：客户端发 `x-mcp-{server_alias}-{header_name}`（如 `x-mcp-github_mcp-authorization: Bearer gho_...`），LiteLLM 只把 `{header_name}` 转发给那台服务器。这是受支持的客户端侧凭据机制
 
-### 已废弃：`x-mcp-auth`
+### 已废弃：`x-mcp-auth` {#deprecated-x-mcp-auth}
 
 全局 `x-mcp-auth` 请求头（一份凭据广播给请求上的每台 MCP 服务器）已废弃。请改用按服务器的 `x-mcp-{server_alias}-{header_name}`，把每份凭据限定到一台服务器。`x-mcp-auth` 目前仍可用（头名可经 `general_settings` 的 `mcp_client_side_auth_header_name` 或环境变量 `LITELLM_MCP_CLIENT_SIDE_AUTH_HEADER_NAME` 改名），但新配置不应再使用
 
-## 常见客户端配置
+## 常见客户端配置 {#common-client-configs}
 
 Cursor 用网络 URL，凭据请求头与已配置的 `github_mcp` 别名对应；请替换密钥与令牌占位符。Claude Code 见 [CLI 配置指南](./tutorials/claude_mcp)
 
