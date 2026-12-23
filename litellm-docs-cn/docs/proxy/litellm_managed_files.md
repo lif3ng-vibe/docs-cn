@@ -27,7 +27,7 @@ model_list:
         model: vertex_ai/{{gemini_flash}}
         vertex_project: my-project-id
         vertex_location: us-central1
-    - model_name: "gpt-4o-mini-openai"
+    - model_name: "{{openai_small}}-openai"
       litellm_params:
         model: {{openai_small}}
         api_key: os.environ/OPENAI_API_KEY
@@ -53,10 +53,10 @@ litellm_settings:
 
 ```python
 # String (comma-separated for multiple models)
-extra_body={"target_model_names": "gpt-4o-mini-openai, {{gemini_flash}}"}
+extra_body={"target_model_names": "{{openai_small}}-openai, {{gemini_flash}}"}
 
 # List (OpenAI Python SDK sends this as target_model_names[] in multipart form)
-extra_body={"target_model_names": ["gpt-4o-mini-openai"]}
+extra_body={"target_model_names": ["{{openai_small}}-openai"]}
 ```
 
 ### 2. 启动代理
@@ -70,7 +70,7 @@ litellm --config /path/to/config.yaml
 指定 `target_model_names`，即可在不同提供商之间使用同一个文件 ID。它对应通过 config.yaml 设置的 model_names 列表（或在管理界面 Admin UI 中设置的 "public_model_names"）。
 
 ```python
-target_model_names="gpt-4o-mini-openai, {{gemini_flash}}" # 👈 Specify model_names
+target_model_names="{{openai_small}}-openai, {{gemini_flash}}" # 👈 Specify model_names
 ```
 
 查看 `/v1/models` 即可看到某个密钥可用的模型名称列表。
@@ -97,7 +97,7 @@ with open("2403.05530.pdf", "wb") as f:
 file = client.files.create(
     file=open("2403.05530.pdf", "rb"),
     purpose="user_data", # can be any openai 'purpose' value
-    extra_body={"target_model_names": "gpt-4o-mini-openai, {{gemini_flash}}"}, # 👈 Specify model_names
+    extra_body={"target_model_names": "{{openai_small}}-openai, {{gemini_flash}}"}, # 👈 Specify model_names
 )
 
 print(f"file id={file.id}")
@@ -110,7 +110,7 @@ print(f"file id={file.id}")
 
 ```python
 completion = client.chat.completions.create(
-    model="gpt-4o-mini-openai",
+    model="{{openai_small}}-openai",
     messages=[
         {
             "role": "user",
@@ -185,7 +185,7 @@ with open("2403.05530.pdf", "wb") as f:
 file = client.files.create(
     file=open("2403.05530.pdf", "rb"),
     purpose="user_data", # can be any openai 'purpose' value
-    extra_body={"target_model_names": "gpt-4o-mini-openai, vertex_ai/{{gemini_flash}}"},
+    extra_body={"target_model_names": "{{openai_small}}-openai, vertex_ai/{{gemini_flash}}"},
 )
 
 print(f"file.id: {file.id}") # 👈 Unified file id
@@ -214,7 +214,7 @@ print(completion.choices[0].message)
 
 ### OPENAI CALL ### 
 completion = client.chat.completions.create(
-    model="gpt-4o-mini-openai",
+    model="{{openai_small}}-openai",
     messages=[
         {
             "role": "user",
@@ -243,7 +243,7 @@ print(completion.choices[0].message)
 
 ```yaml
 model_list:
-    - model_name: "gpt-4o-mini-openai"
+    - model_name: "{{openai_small}}-openai"
       litellm_params:
         model: {{openai_small}}
         api_key: os.environ/OPENAI_API_KEY
@@ -267,7 +267,7 @@ litellm --config /path/to/config.yaml
 curl -L -X POST 'http://0.0.0.0:4000/user/new' \
 -H "Authorization: Bearer $LITELLM_API_KEY" \
 -H 'Content-Type: application/json' \
--d '{"models": ["gpt-4o-mini-openai"], "user_id": "user_123"}'
+-d '{"models": ["{{openai_small}}-openai"], "user_id": "user_123"}'
 ```
 
 从响应中取出密钥。
@@ -302,7 +302,7 @@ client = OpenAI(
 finetuning_input_file = client.files.create(
     file=open("./fine_tuning.jsonl", "rb"), # {"model": "azure-gpt-4o"} <-> {"model": "gpt-4o-my-special-deployment"}
     purpose="fine-tune",
-    extra_body={"target_model_names": "gpt-4.1-openai"} # 👈 Tells litellm which regions/projects to write the file in. 
+    extra_body={"target_model_names": "{{openai_small}}-openai"} # 👈 Tells litellm which regions/projects to write the file in. 
 )
 print(finetuning_input_file) # file.id = "litellm_proxy/..." = {"model_name": {"deployment_id": "deployment_file_id"}}
 ```
@@ -371,7 +371,7 @@ with open("2403.05530.pdf", "wb") as f:
 file = client.files.create(
     file=open("2403.05530.pdf", "rb"),
     purpose="user_data", # can be any openai 'purpose' value
-    extra_body={"target_model_names": "gpt-4o-mini-openai, vertex_ai/{{gemini_flash}}"},
+    extra_body={"target_model_names": "{{openai_small}}-openai, vertex_ai/{{gemini_flash}}"},
 )
 ```
 
@@ -396,14 +396,14 @@ file = client.files.delete(file_id=file.id)
 ```python
 client = OpenAI(base_url="http://0.0.0.0:4000", api_key="sk-<your-litellm-api-key>", max_retries=0)
 
-files = client.files.list(extra_body={"target_model_names": "gpt-4o-mini-openai"})
+files = client.files.list(extra_body={"target_model_names": "{{openai_small}}-openai"})
 
 print(files) # All files user has created
 ```
 
 列出文件在 Pre-GA 阶段的限制：
  - 暂不支持多模型：目前仅支持 1 个模型名称。
- - 暂不支持多部署：目前仅支持该模型的 1 个部署（例如，如果 `gpt-4o-mini-openai` 这个公开模型名下有 2 个部署，系统会任选其一，并返回该部署上的所有文件）。
+ - 暂不支持多部署：目前仅支持该模型的 1 个部署（例如，如果 `{{openai_small}}-openai` 这个公开模型名下有 2 个部署，系统会任选其一，并返回该部署上的所有文件）。
 
 这些 Pre-GA 限制会在托管文件功能正式 GA 之前修复。
 

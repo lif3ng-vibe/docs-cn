@@ -1,6 +1,7 @@
 import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+import GitHubSourceCard from '@site/src/components/GitHubSourceCard';
 
 # 日志
 
@@ -19,6 +20,13 @@ import TabItem from '@theme/TabItem';
 - Azure Sentinel
 - DynamoDB
 - 等
+
+<GitHubSourceCard
+  title="Observability & Callback Integrations"
+  path="litellm/integrations"
+  description="Inspect Langfuse, OpenTelemetry, Datadog, S3, Prometheus, and custom callback implementations."
+  href="https://github.com/BerriAI/litellm/tree/main/litellm/integrations"
+/>
 
 
 
@@ -124,7 +132,7 @@ curl -L -X POST 'http://0.0.0.0:4000/v1/chat/completions' \
 -H 'Authorization: Bearer sk-zV5HlSIm8ihj1F9C_ZbB1g' \
 -H 'x-litellm-enable-message-redaction: true' \
 -d '{
-  "model": "gpt-3.5-turbo-testing",
+  "model": "{{openai_small}}",
   "messages": [
     {
       "role": "user",
@@ -191,6 +199,71 @@ curl --location 'http://0.0.0.0:4000/chat/completions' \
 }'
 ```
 
+
+### 从日志中去除文件、图片与音频
+
+<SinceVersion v="1.116.0" />
+
+设置 `strip_base64_files_from_logs`，即可从日志负载的请求消息中移除文件、图片、音频与视频部分。文本部分保留不变，发给提供商的请求也不受影响。
+
+```yaml
+litellm_settings:
+  strip_base64_files_from_logs: true
+```
+
+`true` 要不带引号书写——加了引号的 `"true"` 不会真正开启该设置。config.yaml 中的取值优先于管理界面（Admin UI）。
+
+也可以在管理界面的 **Settings > Router Settings > General** 下开启。其他 worker 会在下次配置重载时跟上这一改动。要在所有地方关闭它，请直接切换开关而不是重置它，因为重置只会影响到处理它的那个 worker，直到其余 worker 重启为止。
+
+一条被记录的消息
+
+```json
+{"role": "user", "content": [
+  {"type": "text", "text": "What is in this scan?"},
+  {"type": "image_url", "image_url": {"url": "data:image/png;base64,[base64_data truncated: 1.2MB]"}},
+  {"type": "file", "file": {"filename": "scan.pdf", "file_data": "data:application/pdf;base64,[base64_data truncated: 3.4MB]"}}
+]}
+```
+
+会变成
+
+```json
+{"role": "user", "content": [{"type": "text", "text": "What is in this scan?"}]}
+```
+
+覆盖范围：
+
+- Chat Completions 的各个部分（`image_url`、`file`、`input_audio`、`video_url`），Responses API 的各个部分（`input_image`、`input_file`），以及 Anthropic `/v1/messages` 的各个块（`image`、`document`、`container_upload`），包括位于 `tool_result` 块内、重放的网页抓取结果中，或 Responses API `function_call_output` 里的那些
+- Responses API 计算机使用截图、重放的 `image_generation_call` 项，以及重放的 `code_interpreter_call` 中的图片
+- 在助手消息的 `images` 字段中重放的图片，以及重放的 `audio` 回复中的音频数据（其转写文本会保留）
+- 指向 URL 或文件 id 的部分，以及内联 base64
+- 成功与失败日志
+- 工具调用、工具结果与思考块会保留
+- 只包含附件的消息会以空的 `content` 列表记录
+- Anthropic `document` 块即使其来源是纯文本也会被去除
+
+它作用于 [StandardLoggingPayload](./logging_spec) 的 `messages` 字段，大多数日志回调发送的都是这个字段，例如 S3、SQS、Datadog、GCS、Azure Blob Storage、LangSmith、ClickHouse、通用 API 回调，以及读取 `standard_logging_object` 的自定义回调。它同样作用于从请求消息构建输入的回调：Langfuse、Langfuse OTel、OpenTelemetry（`callbacks: ["otel"]`）、Arize、Weave、Logfire、Langtrace、Galileo、Lunary、Helicone、Weights & Biases、MLflow、DeepEval、Braintrust、DynamoDB、PromptLayer、New Relic、Rubrik 对被拦截请求的记录、Athina 的 `prompt` 与 `request` 字段、Sentry breadcrumbs，以及 `datadog_use_v1` 和 `generic_api_use_v1` 路径。
+
+内置回调还会在设置开启期间，对所有请求停止记录提供商自身格式的那份请求副本。OpenTelemetry 的 raw request span 保留其响应属性、省略请求体；`log_raw_request_response` 产生的 `raw_request` 元数据会被脱敏；Athina、Weights & Biases 与 Sentry breadcrumbs 也会省略这份副本。
+
+当自动路由器使用 LLM 分类器时，分类器调用自身的记录会从调用方请求的副本中去除附件，并省略分类器输入，因此这些行在 Logs 页面上不会显示分类器输入。
+
+它不适用于：
+
+- 写在文本部分或嵌入输入里的 base64 数据
+- 通过 `messages` 和 `input` 之外传入的附件，例如工具中的 `input_image_mask`、提示词变量，以及 Gemini 原生的 `contents`
+- 引用了请求内容的报错消息
+- LiteLLM 不认识的类型的内容部分，它们会原样完整记录
+- `batch_line_item_callbacks` 写入的请求行
+- 模型响应，例如模型返回的音频
+- 发送给 Langfuse 或 Galileo 的实时音频事件
+- 自定义回调中的 `kwargs["messages"]`，它保留原始请求
+- 透传（passthrough）端点
+- `store_prompts_in_spend_logs` 开启时为管理界面 Logs 页面存储的请求，`gcs_pub_sub_use_v1` 也会发送这份请求
+
+使用 `cold_storage_custom_logger` 时，携带 `previous_response_id` 的 Responses API 调用会从已存储的日志重建较早的轮次。已从日志中去除的附件在重建的轮次中也会缺失，模型因此看不到它们。`s3_strip_base64_files` 对 `s3_v2` 冷存储有同样的效果。
+
+不开启此设置时，`MAX_BASE64_LENGTH_FOR_LOGGING`（默认 `64`）本就会把这些部分中的 base64 数据缩短为大小占位符并保留该部分。`sqs_strip_base64_files` 与 `s3_strip_base64_files` 仍可用于在这两个回调中执行去除。
 
 ### 关闭所有追踪与日志
 
@@ -457,18 +530,12 @@ print(response)
 <TabItem value="langchain" label="Langchain">
 
 ```python
-from langchain.chat_models import ChatOpenAI
-from langchain.prompts.chat import (
-    ChatPromptTemplate,
-    HumanMessagePromptTemplate,
-    SystemMessagePromptTemplate,
-)
-from langchain.schema import HumanMessage, SystemMessage
+from langchain_openai import ChatOpenAI
+from langchain_core.messages import HumanMessage, SystemMessage
 
 chat = ChatOpenAI(
     openai_api_base="http://0.0.0.0:4000",
     model = "{{openai_small}}",
-    temperature=0.1,
     extra_body={
         "metadata": {
             "generation_name": "ishaan-generation-langchain-client",
@@ -487,7 +554,7 @@ messages = [
         content="test from litellm. tell me why it's amazing in 1 sentence"
     ),
 ]
-response = chat(messages)
+response = chat.invoke(messages)
 
 print(response)
 ```
@@ -1253,7 +1320,7 @@ litellm_settings:
     s3_path: my-test-path # [OPTIONAL] set path in bucket you want to write logs to
     s3_endpoint_url: https://s3.amazonaws.com  # [OPTIONAL] S3 endpoint URL, if you want to use Backblaze/cloudflare s3 buckets
     s3_use_virtual_hosted_style: false # [OPTIONAL] use virtual-hosted-style URLs (bucket.endpoint/key) instead of path-style (endpoint/bucket/key). Useful for S3-compatible services like MinIO
-    s3_strip_base64_files: false # [OPTIONAL] remove base64 files before storing in s3
+    s3_strip_base64_files: false # [OPTIONAL] remove base64 files before storing in s3. To drop them from every logging callback, use litellm_settings.strip_base64_files_from_logs
     s3_server_side_encryption: aws:kms # [OPTIONAL] server-side encryption algorithm for log objects: AES256 or aws:kms
     s3_sse_kms_key_id: arn:aws:kms:us-west-2:111122223333:key/my-key-id # [OPTIONAL] KMS key id or ARN to encrypt log objects with; requires s3_server_side_encryption: aws:kms (inferred automatically if only the key id is set)
     s3_max_concurrent_uploads: 16 # [OPTIONAL] cap on simultaneous PUTs per flush; values below 1 or non integers fall back to 16 with a warning
@@ -1410,6 +1477,7 @@ litellm_settings:
     sqs_strip_base64_files: false
     # If true, LiteLLM will remove or redact base64-encoded binary data (e.g., PDFs, images, audio)
     # from logged messages to avoid large payloads. SQS has a 1 MB payload size limit.
+    # To drop attachments from every logging callback, set litellm_settings.strip_base64_files_from_logs instead.
 
 ```
 
@@ -1531,6 +1599,53 @@ curl --location 'http://0.0.0.0:4000/chat/completions' \
 #### Azure Data Lake Storage 上记录的字段
 
 [**Azure Data Lake Storage 中记录的是标准日志对象**](../proxy/logging_spec)
+
+### 在 Logs 页面查看请求与响应内容
+
+<SinceVersion v="1.115.0" />
+
+代理可以从 Azure Data Lake Storage 加载 Logs 页面某一行的请求与响应内容，因此这些内容不必存进数据库。在该回调旁边加上 `cold_storage_custom_logger: azure_storage`
+
+```yaml
+litellm_settings:
+  callbacks: ["azure_storage"]
+  cold_storage_custom_logger: azure_storage
+```
+
+开启该设置后，每个请求都会写成文件系统中的一个独立文件，路径为 `<date>/time-<HH-MM-SS-ffffff>_<request id>.json`，例如 `2026-12-13/time-14-05-09-123456_chatcmpl-abc.json`，该路径会以 `metadata.cold_storage_object_key` 的形式保存在花费日志行上。当你在 [Logs 页面](./ui_logs) 打开这一行时，代理会读取该文件并展示其中的请求与响应。同一个文件也为 [Responses API 会话管理](../response_api#%E7%94%A8%E6%B3%95) 的 `previous_response_id` 后续调用提供数据
+
+<Image img={require('../../img/azure_storage_logs_page.png')} />
+
+需要知道的事
+
+- 第 2 步中的身份或密钥也需要能读取这些文件。Storage Blob Data Contributor 角色和账户密钥都能满足要求
+- 只有在该设置开启期间写入的行才带有路径。更早的行在 Logs 页面上保持空白；把 `metadata` 列入 `standard_logging_payload_excluded_fields` 时写入的行同样如此
+- 打开一行时最多等待 Azure 5 秒。如果在这段时间内读不到文件，这一行会以无内容的形式打开，代理会记录一条指名该文件的警告
+- 如果同时设置了 `store_prompts_in_spend_logs: true`，Logs 页面会展示数据库中的内容，而不读取文件
+- 没有该设置时，回调沿用原先的文件名，Logs 页面不会从 Azure 读取任何内容
+
+### 团队与密钥文件夹
+
+<SinceVersion v="1.116.0" />
+
+要让每个团队或每个密钥的日志各归各的文件夹——就像 [S3](#对象键中的团队别名前缀) 的 `s3_use_team_prefix` 与 `s3_use_key_prefix` 那样——请在代理上设置下面的一项或两项
+
+```shell
+AZURE_STORAGE_USE_TEAM_PREFIX="true" # a folder named after the key's team alias
+AZURE_STORAGE_USE_KEY_PREFIX="true"  # a folder named after the key alias
+```
+
+只要设置了其中任意一项，每条日志都会写到 `<team alias>/<key alias>/<date>/<request id>.json`，例如 `analytics/svc-prod/2026-12-14/chatcmpl-abc.json`，无论代理是用账户密钥还是用 Entra ID 认证
+
+- 某项设置未开启，或密钥没有团队别名、没有密钥别名时，对应的文件夹会被省略，因此两者皆无的密钥会写到 `<date>/<request id>.json`
+- 文件夹名中的 `=` 会被去掉，`/`、`\` 与控制字符会变成 `_`，名称截断到 255 字节，结尾的点会被去掉，因此 `svc/prod` 会写成 `svc_prod`，`Eng.` 会写成 `Eng`
+- 只有空格或点号的别名不构成文件夹名，与缺失别名同等对待
+- 成功与失败日志都会进入这些文件夹。审计日志仍在 `audit_logs/` 下
+- 使用 `cold_storage_custom_logger: azure_storage` 时，文件本身与保存在花费日志行上的路径都落在这些文件夹之内，Logs 页面会从那里读取文件
+- 文件夹名是这条保存路径的一部分，因此即使 `spend_logs_metadata_fields` 把团队与密钥别名排除在行之外，它们仍会出现在路径中
+- 两项设置都没开时，一切照旧：账户密钥日志仍在 `<date>/<request id>.json`，Entra ID 日志仍在文件系统顶层，因此为 Entra ID 开启某项设置也会让日期文件夹开始出现
+- 当 `standard_logging_payload_excluded_fields` 排除了 `metadata` 时，日志记录器读不到任何别名，日志会跳过这些文件夹，与 S3 日志的行为一致
+- 在设置开启之前写入的日志仍留在原处
 
 
 ## [Datadog](../observability/datadog)
@@ -1859,6 +1974,7 @@ litellm --config proxy_config.yaml
 
 ```shell
 curl --location 'http://0.0.0.0:4000/chat/completions' \
+    --header 'Content-Type: application/json' \
     --header "Authorization: Bearer $LITELLM_API_KEY" \
     --data ' {
     "model": "{{openai_small}}",
@@ -1868,8 +1984,7 @@ curl --location 'http://0.0.0.0:4000/chat/completions' \
         "content": "good morning good sir"
         }
     ],
-    "user": "ishaan-app",
-    "temperature": 0.2
+    "user": "ishaan-app"
     }'
 ```
 
@@ -2434,7 +2549,7 @@ curl --location 'http://0.0.0.0:4000/chat/completions' \
     "S": "{{openai_small}}"
   },
   "modelParameters": {
-    "S": "{'temperature': 0.7, 'max_tokens': 100, 'user': 'ishaan-2'}"
+    "S": "{'max_tokens': 100, 'user': 'ishaan-2'}"
   },
   "response": {
     "S": "ModelResponse(id='chatcmpl-8W15J4480a3fAQ1yQaMgtsKJAicen', choices=[Choices(finish_reason='stop', index=0, message=Message(content='Great! What can I assist you with?', role='assistant'))], created=1702641357, model='{{openai_small}}', object='chat.completion', system_fingerprint=None, usage=Usage(completion_tokens=9, prompt_tokens=11, total_tokens=20))"

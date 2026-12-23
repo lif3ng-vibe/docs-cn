@@ -1,4 +1,5 @@
 LiteLLM Proxy CLI | LiteLLM Proxy CLI | litellm-proxy-cli
+lite CLI | lite CLI | lite-cli
 Quick Start | 快速上手 | 快速上手
 Authentication using CLI | 通过 CLI 认证 | 通过-cli-认证
 Prerequisites | 前置条件 | 前置条件

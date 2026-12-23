@@ -140,6 +140,10 @@ litellm /path/to/config.yaml
 
 对于已配置的提供商，所有成本计算都会自动应用加价。
 
+## 对客户请求收取附加费
+
+`customer` 键只对面向客户组织（customer organization）发起的请求按百分比加收。参见[为客户请求添加附加费](https://docs.litellm.ai/docs/proxy/customer_management/customer-surcharge)。
+
 ## 加价的工作原理
 
 - 加价在折扣（如已配置）**之后**应用
@@ -153,6 +157,8 @@ litellm /path/to/config.yaml
 - 加价信息也会通过响应头返回：
   - `x-litellm-response-cost-margin-amount` - 添加的加价总额（单位：美元）
   - `x-litellm-response-cost-margin-percent` - 应用的加价百分比
+
+<SinceVersion v="1.113.2" /> 返回 `usage.cost` 的 Fireworks AI 路由器调用（如 [FireRouter](../providers/fireworks_ai.md#%E6%88%90%E6%9C%AC%E8%BF%BD%E8%B8%AA)）会按 Fireworks 上报的成本原样记录，并跳过 `cost_margin_config`（包括 `global` 加价），因此这类响应没有 `x-litellm-response-cost-margin-amount` 和 `x-litellm-response-cost-margin-percent` 头。直接调用 Fireworks 模型仍会应用已配置的加价。
 
 ## 加价计算示例
 

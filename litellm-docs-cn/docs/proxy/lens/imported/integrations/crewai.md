@@ -8,17 +8,17 @@ mdx:
   format: md
 ---
 
-<!-- Generated from BerriAI/litellm-lens-example/crewai/README.md at a2294277609202247b71c08d7b491f5212809988. Edit the source README. -->
+<!-- Generated from BerriAI/litellm-lens-example/crewai/README.md at 44677814726e50c0a9231f7c57d55225b1c9ebdf. Edit the source README. -->
 
 # CrewAI
 
-如果希望编码代理（coding agent）从旁协助，可以使用 [代我完成设置](https://github.com/BerriAI/lens/blob/main/docs/setup-with-agent.md#connect-an-agent-to-lens-already-running)。该流程会保留你现有的模型连接，并在设置完成后验证一条真实的追踪记录（trace）。
+如果希望编码代理（coding agent）从旁协助，可以使用[代我完成设置](https://github.com/BerriAI/lens/blob/main/docs/setup-with-agent.md#connect-an-agent-to-lens-already-running)。该流程会保留你现有的模型连接，并在设置完成后验证一条真实的追踪记录（trace）。
 
 通过本仓库中可直接运行的示例，把 CrewAI 的追踪记录发送到 [LiteLLM Lens](/docs/proxy/lens)。
 
 ## 前提条件
 
-你需要先[在 LiteLLM 旁安装 Lens](/docs/proxy/lens/deployment#configure-an-existing-proxy)，并准备一把具备模型访问权限的密钥和一个配置好的模型别名（model alias）。在 **Lens > Traces > Set up tracing** 中，点击 **Generate tracing key**，然后复制 **Connection details** 下方的 **Traces endpoint**。如果你无权创建追踪密钥（tracing key），请向管理员索取上述信息。
+你需要先完成[将 Lens 与 LiteLLM 一同部署](/docs/proxy/lens/deployment#configure-an-existing-proxy)，并准备一把具备模型访问权限的密钥和一个配置好的模型别名（model alias）。在 **Agents > Connect agent** 中，[获取追踪密钥并复制追踪端点](/docs/proxy/lens/first-trace#connect-your-agent)。如果无法创建追踪密钥（tracing key），请向管理员索取上述信息。
 
 安装 [uv](https://docs.astral.sh/uv/getting-started/installation/)。它会沿用仓库中提交的 Python 版本，并通过 uv workspace 解析每个示例的依赖。
 
@@ -32,19 +32,19 @@ cd litellm-lens-example/crewai
 cp .env.example .env
 ```
 
-如果仓库早已克隆好，请在 `crewai/` 目录下执行其余命令。若 [.env.example](https://github.com/BerriAI/litellm-lens-example/blob/a2294277609202247b71c08d7b491f5212809988/crewai/.env.example) 还没有复制为 `.env`，先复制一份，然后设置：
+如果已经克隆过仓库，请在 `crewai/` 目录下执行其余命令。若 [.env.example](https://github.com/BerriAI/litellm-lens-example/blob/44677814726e50c0a9231f7c57d55225b1c9ebdf/crewai/.env.example) 还没有复制为 `.env`，先复制一份，然后设置：
 
 | 变量                  | 说明                                                                                                                                                                                              |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `LITELLM_GATEWAY_URL` | 你的网关基础 URL，末尾不带斜杠和 `/v1`，例如 `http://localhost:4002`                                                                                                                              |
 | `LITELLM_API_KEY`     | 你的 LiteLLM 模型密钥                                                                                                                                                                             |
-| `LENS_URL`            | 从 Lens 追踪设置中复制 **Traces endpoint**，并去掉末尾的 `/v1/traces`；如存在 `/lens-ingest` 则保留。例如 `http://localhost:4318` 或 `https://gateway.example/lens-ingest`                          |
-| `LENS_TRACING_KEY`    | Lens 追踪设置生成的专用追踪密钥                                                                                                                                                                   |
+| `LENS_URL`            | 从配置说明中复制 `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT`，并去掉末尾的 `/v1/traces`；如存在 `/lens-ingest` 则保留。例如 `http://localhost:4318` 或 `https://gateway.example/lens-ingest`                          |
+| `LENS_TRACING_KEY`    | Lens 追踪配置中的专用追踪密钥                                                                                                                                                                   |
 | `LITELLM_MODEL`       | 网关上已配置的模型别名                                                                                                                                                                            |
 
 仓库自带的默认值面向本地开发网关，请根据实际部署替换。保留 `.env.example` 中的 exporter 设置即可，各示例会在代码中自行配置追踪导出器（trace exporter），把追踪记录发送到 `LENS_URL/v1/traces`，并以追踪密钥作为 bearer token。
 
-除非打算向本地 [recorder](https://github.com/BerriAI/litellm-lens-example/blob/a2294277609202247b71c08d7b491f5212809988/recorder/AGENTS.md) 额外发送一份追踪副本，否则请保持 `MOCK_LITELLM_GATEWAY_URL` 不设置。
+除非打算向本地 [recorder](https://github.com/BerriAI/litellm-lens-example/blob/44677814726e50c0a9231f7c57d55225b1c9ebdf/recorder/AGENTS.md) 额外发送一份追踪副本，否则请保持 `MOCK_LITELLM_GATEWAY_URL` 不设置。
 
 ## 运行示例
 
@@ -56,7 +56,7 @@ cp .env.example .env
 uv run --env-file .env --package lens-crewai-simple simple/main.py
 ```
 
-实现见 [simple/main.py](https://github.com/BerriAI/litellm-lens-example/blob/a2294277609202247b71c08d7b491f5212809988/crewai/simple/main.py)。
+实现见 [simple/main.py](https://github.com/BerriAI/litellm-lens-example/blob/44677814726e50c0a9231f7c57d55225b1c9ebdf/crewai/simple/main.py)。
 
 ### 智能体集群
 
@@ -66,7 +66,7 @@ uv run --env-file .env --package lens-crewai-simple simple/main.py
 uv run --env-file .env --package lens-crewai-swarm swarm/main.py
 ```
 
-实现见 [swarm/main.py](https://github.com/BerriAI/litellm-lens-example/blob/a2294277609202247b71c08d7b491f5212809988/crewai/swarm/main.py)。
+实现见 [swarm/main.py](https://github.com/BerriAI/litellm-lens-example/blob/44677814726e50c0a9231f7c57d55225b1c9ebdf/crewai/swarm/main.py)。
 
 ## 验证追踪记录
 

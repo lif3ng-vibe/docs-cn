@@ -74,7 +74,7 @@ response2 = client.chat.completions.create(
 用一个唯一的 ID 初始化新会话，并创建用于发请求的聊天模型实例。会话 ID 会写入模型的配置中。
 
 ```python showLineNumbers
-from langchain.chat_models import ChatOpenAI
+from langchain_openai import ChatOpenAI
 import uuid
 
 # Create a session ID

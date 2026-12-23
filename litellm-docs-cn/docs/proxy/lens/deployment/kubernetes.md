@@ -1,153 +1,88 @@
 ---
 title: "Kubernetes"
-description: "独立部署 Lens：使用专属 Helm chart，并可选接入 LiteLLM。"
+description: "用一条 Helm 命令在 Kubernetes 上安装 Lens，再通过 ingress 控制器将其暴露出去。"
 slug: "/proxy/lens/deployment/kubernetes"
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-
 # Kubernetes
 
-[Lens Helm chart](https://github.com/BerriAI/lens/blob/main/helm/lens/README.md) 会部署完整的 Lens UI、Rust API 和后台处理，并附带 ClickHouse 与 Keeper。这种源码安装方式使用公开的 Lens 仓库，需要准备 Kubernetes 集群、Helm、kubectl，以及供持久卷使用的存储类。独立运行的 Lens 不需要网关，也不需要 PostgreSQL
+## 前提条件
 
-如需编码代理（coding agent）协助，可使用[让它替你完成部署](https://github.com/BerriAI/lens/blob/main/docs/setup-with-agent.md)，并指定使用 Helm
+需要 Helm 3.8 或更新版本，以及一个带有默认 StorageClass 的集群；否则请设置 `clickhouse.storageClassName`
 
-## 新部署 {#new-deployment}
+chart 会把 Lens 连同它自己的 ClickHouse 一起装到持久卷上，并自动生成凭据。你不需要创建任何 Secret，Lens 也不使用 PostgreSQL
 
-在独立发行版发布之前，需要自行构建源码镜像，并推送到集群可读取的镜像仓库。请使用与集群节点 Linux 架构匹配的原生构建器。在全新克隆的 [BerriAI/lens](https://github.com/BerriAI/lens) 中，把示例仓库与团队名替换掉：
+## 安装 chart {#new-deployment}
 
 ```sh
-LENS_IMAGE_REPOSITORY=registry.example.com/your-team/lens
-LENS_IMAGE_TAG=$(git rev-parse HEAD)
-docker build --build-arg LENS_VERSION="$LENS_IMAGE_TAG" -f deploy/runtime/Dockerfile \
-  -t "$LENS_IMAGE_REPOSITORY:$LENS_IMAGE_TAG" .
-docker push "$LENS_IMAGE_REPOSITORY:$LENS_IMAGE_TAG"
-helm upgrade --install lens ./helm/lens --namespace lens --create-namespace \
-  --set image.repository="$LENS_IMAGE_REPOSITORY" --set image.tag="$LENS_IMAGE_TAG"
-kubectl --namespace lens port-forward service/lens 4318:4318
+helm upgrade --install lens oci://ghcr.io/berriai/charts/lens \
+  --namespace lens --create-namespace \
+  --wait --timeout 10m
 ```
 
-如果镜像仓库是私有的，请先配置镜像拉取凭证。然后打开 `http://localhost:4318/ui/`，并在本地获取生成的登录凭证：
+Argo CD 等 GitOps 工具在没有集群访问权限的情况下渲染 chart，此时自动生成的凭据会在每次同步时发生变化。这类场景请使用[预置的 Secret](./storage.md#gitops)
+
+首次启动时，Lens Pod 会停留在 `Init` 状态，直到内置的 ClickHouse 开始响应。如果使用你自己的 ClickHouse，Lens 会不断重启，直到连接成功。持续失败时，请进行[存储与启动诊断](./configuration.md#%E6%95%85%E9%9A%9C%E6%8E%92%E6%9F%A5)
+
+## 暴露 Lens {#ingress}
+
+将以下覆盖项保存为 `values.yaml`，并替换其中的主机名、你已安装控制器对应的 ingress class，以及存放该主机名证书的 TLS Secret
+
+```yaml title="values.yaml"
+publicUrl: https://lens.example.com
+ingress:
+  enabled: true
+  className: <your-ingress-class>
+  host: lens.example.com
+  tls:
+    - secretName: lens-tls
+      hosts: [lens.example.com]
+```
+
+在安装命令后追加 `--values values.yaml` 再次运行。然后检查 Lens 是否就绪：
+
+```sh
+curl --fail https://lens.example.com/health/ready
+```
+
+## 登录
+
+打开 `https://lens.example.com/ui/`，展开 **Admin token**，粘贴自动生成的管理员令牌。用以下命令读取令牌：
 
 ```sh
 kubectl --namespace lens get secret lens-admin \
   -o jsonpath='{.data.admin-token}' | base64 --decode
 ```
 
-请妥善保管该凭证。升级时 Helm 会复用已生成的凭证，卸载时也会保留凭证和 ClickHouse 卷。在把 Lens 暴露给代理之前，请按照 [Helm 指南](https://github.com/BerriAI/lens/blob/main/helm/lens/README.md)配置 `publicUrl`、HTTPS ingress 以及可达的数据接入地址
+接下来，[发送你的第一条追踪记录](../first-trace.md)
 
-如果使用[外部 ClickHouse](./storage.md#external-clickhouse)，需要提供一个稳定端点，指向启用了 KeeperMap 的单台服务器。多个 Lens 副本可以共用这台服务器。多服务器负载均衡，以及自动故障转移到另一台 ClickHouse 服务器，都不在受支持的范围之内
+## 连接已有的 LiteLLM 网关 {#existing-deployment}
 
-## 接入已有的 LiteLLM 部署 {#existing-deployment}
+要让已在 Kubernetes 上运行的 LiteLLM 网关打开这份 Lens，请参照[将 Lens 接入你的网关](./litellm.md#helm)
 
-当 Lens 已经运行在自己的 release 中，或部署在 Render 这类平台上时，请使用 **external** 模式。这样可以让网关直接连接 Lens，而不必再部署一套 Lens 和 ClickHouse 实例。
+## values.yaml 参考
 
-先完成[在 LiteLLM 中添加 Lens 的第 1–3 步](./litellm.md#1-获取-lens-地址)。网关必须已具备该指南所述的适配器和 UI。现有的网关 chart 系列、release 名称、命名空间和模型配置都保持不变。
+全部配置项见[完整的 values.yaml](https://github.com/BerriAI/lens/blob/main/helm/lens/values.yaml)
 
-### 1. 保存连接密钥
+| 配置项 | 默认值 | 说明 |
+| --- | --- | --- |
+| `publicUrl` | `""` | Lens 面向浏览器的访问源（origin），不含 `/ui/`。来自其他源的登录与保存请求都会被 Lens 拒绝。留空时，启用 ingress 则取 `ingress.host` 地址（设置了 `ingress.tls` 时为 `https`），否则为 `http://localhost:4318`。如果它与 `ingress.host` 指向不同的主机，安装会失败。 |
+| `ingestionUrl` | `""` | Agent 发送追踪记录的目标地址。留空时使用 `publicUrl`。 |
+| `ingress.enabled` | `false` | 创建 Ingress 资源。控制器需要另行安装。 |
+| `ingress.className`、`ingress.host` | 均为 `""` | Ingress class 与主机名。启用 ingress 时主机名为必填。 |
+| `ingress.annotations`、`ingress.tls` | `{}`、`[]` | 控制器配置以及 Kubernetes ingress TLS 条目。 |
+| `service.type`、`service.nodePort` | `ClusterIP`、`null` | Service 类型。不用 ingress 时可改用 `NodePort` 或 `LoadBalancer` 访问 Lens，并把 `publicUrl` 设为浏览器打开的地址。 |
+| `adminTokenSecret.name`、`.key` | `""`、`admin-token` | 存放管理员令牌的已有 Secret。name 留空时，chart 会生成 `lens-admin`。 |
+| `gateway.enabled` | `false` | 允许来自 LiteLLM 网关的登录。参见[将 Lens 接入 LiteLLM](./litellm.md)。 |
+| `gateway.secretName`、`serviceTokenSecret.name` | 均为 `""` | 存放两个网关连接值的已有 Secret。 |
+| `clickhouse.storage`、`clickhouse.storageClassName` | `20Gi`、`null` | ClickHouse 卷的容量与 StorageClass。请按你的流量和保留时长设置容量。 |
+| `clickhouseSecret.name`、`.key` | `""`、`url` | 存放[已有 ClickHouse](./storage.md) URL 的 Secret。设置后会替换内置实例。 |
+| `retentionDays` | `14` | Lens 保留追踪数据的天数。 |
+| `resources`、`clickhouse.resources` | CPU 请求 `100m`，内存请求 `256Mi` 与 `512Mi`，内存上限 `2Gi` 与 `4Gi` | Lens 与 ClickHouse 容器的资源配置。 |
+| `extraEnv`、`extraEnvFrom` | 均为 `[]` | 额外的[环境配置](./configuration.md)，例如分析模型凭据。 |
 
-使用你的 Kubernetes 密钥管理器，在**网关所在命名空间**创建 `lens-connection`，包含以下键：
+## 升级
 
-| Secret 键 | 对应 Lens 中的值 |
-| --- | --- |
-| `service-token` | `LITELLM_LENS_SERVICE_TOKEN` |
-| `gateway-secret` | `LENS_GATEWAY_SECRET` |
+先[备份 ClickHouse](./storage.md)。然后用同一个 values 文件再次运行安装命令。Helm 会安装最新发布的 chart，并复用已生成的凭据和 ClickHouse 卷
 
-手动配置时，把两个值分别保存到名为 `service-token` 和 `gateway-secret` 的私密文件中，结尾不要带换行符。接着设置命名空间并创建 Secret：
-
-```sh
-export GATEWAY_NAMESPACE="YOUR_GATEWAY_NAMESPACE"
-kubectl --namespace "$GATEWAY_NAMESPACE" create secret generic lens-connection \
-  --from-file=service-token=./service-token \
-  --from-file=gateway-secret=./gateway-secret
-```
-
-如果这个 Secret 已存在，确认取值与 Lens 一致后可直接复用。不要把这些文件提交进 Git。走 GitOps 流程时，通过现有的密钥管理控制器来声明该 Secret。
-
-### 2. 添加 Lens 配置
-
-把下面的内容保存为 `lens-connection.yaml`，并填入你现有 Lens 服务的地址：
-
-```yaml
-lensWorker:
-  mode: external
-  externalUrl: https://lens.example.com
-  publicUrl: https://lens.example.com
-  serviceTokenSecret:
-    name: lens-connection
-    key: service-token
-  gateway:
-    secretName: lens-connection
-    secretKey: gateway-secret
-```
-
-`externalUrl` 必须是网关可访问的地址，`publicUrl` 必须是代理导出器可访问的地址。两个地址都不包含 `/ui/` 或 `/v1/traces`。
-
-在同一个文件中添加追踪存储配置，按你使用的 chart 选择对应代码块：
-
-<Tabs groupId="litellm-chart">
-<TabItem value="combined" label="litellm-helm chart">
-
-```yaml
-proxy_config:
-  general_settings:
-    tracing:
-      store:
-        type: lens
-```
-
-</TabItem>
-<TabItem value="split" label="组件化 litellm chart">
-
-```yaml
-gateway:
-  config:
-    proxy_config:
-      general_settings:
-        tracing:
-          store:
-            type: lens
-```
-
-</TabItem>
-</Tabs>
-
-如果你的部署改为从外部 ConfigMap 提供 `config.yaml`，则通过其现有归属方把 `general_settings.tracing.store.type: lens` 加入该文件。
-
-### 3. 应用并验证
-
-把 `GATEWAY_RELEASE` 设为现有的 Helm release 名称，把 `GATEWAY_CHART` 设为网关部署所用同一个兼容的 chart 包或本地 chart 目录。不要中途切换 chart 系列。想查看已安装的 release，可以运行：
-
-```sh
-helm list --namespace "$GATEWAY_NAMESPACE"
-```
-
-在保留 release 已保存配置的前提下，应用新增的配置：
-
-```sh
-export GATEWAY_RELEASE="YOUR_GATEWAY_RELEASE"
-export GATEWAY_CHART="PATH_TO_YOUR_EXISTING_CHART_PACKAGE"
-helm upgrade "$GATEWAY_RELEASE" "$GATEWAY_CHART" \
-  --namespace "$GATEWAY_NAMESPACE" --reuse-values \
-  -f lens-connection.yaml --wait
-```
-
-这一步会滚动重启网关 Pod，以加载连接配置。走 GitOps 流程时，改为通过常规的评审与同步流程提交配置值和 Secret 引用。
-
-登录 LiteLLM，选择 **Lens**，完成[连接检查](./litellm.md#5-在网关中打开-lens)，然后[发送你的第一条追踪记录](../first-trace.md)。
-
-如果 Lens 已经由网关的 Helm release 拥有，请不要用本流程把它改为 external 模式。先用[所有权转移指南](https://github.com/BerriAI/lens/blob/main/helm/lens/README.md#select-versions-independently)保住它的资源与存储。
-
-## 验证安装结果
-
-以独立部署的示例为例，运行：
-
-```sh
-kubectl get pods,services,pvc --namespace lens
-kubectl logs --namespace lens deployment/lens --tail=100
-```
-
-在独立 Lens 或内嵌的网关页面中完成[首条追踪](../deployment.md#check-the-installation)流程，并使用代理可访问的端点。重启 Lens 后打开一条已存储的追踪记录；如果已配置分析，再验证调查范围是有边界的
-
-请把 ClickHouse 数据与 Keeper 状态纳入同一个恢复计划。[备份指南](https://github.com/BerriAI/lens/blob/main/docs/backup.md)描述了所需的恢复边界；其中的 Compose 辅助工具并不管理 Kubernetes 备份。请使用集群自带的快照与恢复流程，并在恢复完成后核对数据
+想固定在某个 chart 版本上，请在安装命令中追加 `--version`，版本号从[版本与镜像](./releases.md)中选取

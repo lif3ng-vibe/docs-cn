@@ -4,7 +4,7 @@
 
 :::warning
 
-如果设置了[盐密钥](./prod.md#设置-salt-key)，代理会用盐密钥（而不是主密钥）解密已存储的凭据。在这种配置下，不要用 `POST /key/regenerate` 加 `new_master_key` 来轮换主密钥。这条流程会把所有数据用新主密钥重新加密，而运行中的代理仍用盐密钥解密，结果就是每一条存储凭据都无法解密，整个部署可能直接瘫痪。请改按下文的盐密钥一节操作。
+如果设置了[盐密钥](./prod.md#设置-salt-key)，代理会用盐密钥（而不是主密钥）解密已存储的凭据。在 v1.112.0 之前，不要在这种配置下用 `POST /key/regenerate` 加 `new_master_key` 来轮换主密钥。这些版本上，该调用会把所有数据用新主密钥重新加密，而代理仍用盐密钥解密，结果就是每一条存储凭据都无法解密，整个部署可能直接瘫痪。<SinceVersion v="1.112.0" /> 起，该调用会让存储凭据继续用盐密钥加密，因此仍然可以读取。无论哪个版本，都请按下文的盐密钥一节操作，那一节不使用这个调用。
 
 :::
 
@@ -16,9 +16,65 @@
 
 设置了 `LITELLM_SALT_KEY` 时，存储凭据的加密和解密都由盐密钥负责，主密钥只是鉴权凭据。轮换主密钥不会碰到任何静态加密的数据，因此没有什么需要重新加密。
 
-生成一个新的主密钥值，更新它实际存放的位置（`LITELLM_MASTER_KEY` 环境变量，或配置中的 `general_settings.master_key`），然后重启每一个代理实例，让它们加载新值。此处不要调用 `POST /key/regenerate` 传 `new_master_key`；那会把你的凭据重新加密到一个代理解密时根本不会用的密钥之下。
+生成一个新的主密钥值，更新它实际存放的位置（`LITELLM_MASTER_KEY` 环境变量，或配置中的 `general_settings.master_key`），然后重启每一个代理实例，让它们加载新值。此处不需要 `POST /key/regenerate` 传 `new_master_key`。在 v1.112.0 之前不要调用它；它会把你的凭据重新加密到新主密钥之下，而代理解密这些凭据时根本不会用这个密钥。
 
-不要轮换 `LITELLM_SALT_KEY` 本身。添加过模型之后它就不能再变；盐密钥轮换没有原地迁移方案，否则每一条存储凭据都得重新注册。
+主密钥轮换过程中不要改动或移除 `LITELLM_SALT_KEY`。单独更改它会让每一条存储凭据都无法解密。若要轮换盐密钥，请按[轮换盐密钥](#rotating-the-salt-key)一节操作。
+
+## 轮换盐密钥 {#rotating-the-salt-key}
+
+轮换 `LITELLM_SALT_KEY` 需要在启动时借助 `LITELLM_MIGRATE_FROM_SALT_KEY` 完成。代理在对外服务之前，会把每一条存储值从旧盐密钥重新加密到新盐密钥，因此不需要重新注册任何内容，数据库也不会重建。
+
+这项操作需要一个维护窗口。每个代理实例只用一把密钥读取存储值，因此仍在用旧盐密钥运行的实例读不了其他实例已经重新加密的值。在用新密钥启动第一个实例之前，先停掉所有实例；这次轮换不支持滚动重启。
+
+1. 备份数据库。
+
+2. 停掉所有代理实例。
+
+3. 在今天设置 `LITELLM_SALT_KEY` 的同一位置，把 `LITELLM_MIGRATE_FROM_SALT_KEY` 设为当前盐密钥，把 `LITELLM_SALT_KEY` 设为新值。
+
+   ```bash
+   export LITELLM_MIGRATE_FROM_SALT_KEY="$LITELLM_SALT_KEY"
+   export LITELLM_SALT_KEY="$(openssl rand -hex 32)"
+   ```
+
+4. 启动代理。数据库一连上，它就会以 WARNING 级别记录迁移日志：
+
+   ```text
+   Re-encrypting 6 stored value(s) from the LITELLM_MIGRATE_FROM_SALT_KEY key to the new salt key.
+   Done re-encrypting 6 stored value(s) with the new salt key. You may now delete the LITELLM_MIGRATE_FROM_SALT_KEY environment variable.
+   ```
+
+5. 看到 "Done" 那一行之后，删除 `LITELLM_MIGRATE_FROM_SALT_KEY`，并按[轮换之后](#轮换之后)的说明验证。留着这个变量也无害，只是每次启动都会记录一条日志，说明该密钥已经没有需要迁移的内容。
+
+如果日志提示某些值 "are still encrypted with the previous key because they changed during the migration"，请保留这两个变量并再重启一次。如果迁移因数据库错误失败，启动会以 "Could not migrate stored values from the LITELLM_MIGRATE_FROM_SALT_KEY key" 中止。修好数据库的问题，带着同样的两个变量再次启动；下次启动会从上次失败处继续。迁移是幂等的，多个 worker 或副本同时启动也安全，覆盖的存储值与[主密钥启动时迁移](#boot-time-migration)相同。
+
+如果 `LITELLM_SALT_KEY` 本身被存进了数据库的存储环境变量，启动会不做任何迁移直接中止，因为代理在启动之后才会应用存储的环境变量，存下来的值会顶掉新盐密钥。报错指明了修复方法：删除那条条目（大小写任意），然后带着同样的两个变量再次启动。
+
+```sql
+UPDATE "LiteLLM_Config"
+SET param_value = (
+  SELECT COALESCE(jsonb_object_agg(key, value), '{}'::jsonb)
+  FROM jsonb_each(param_value)
+  WHERE upper(key) <> 'LITELLM_SALT_KEY'
+)
+WHERE param_name = 'environment_variables';
+```
+
+同一个变量还能处理两种相邻场景。如果存储值是用主密钥加密的（因为从未设置过盐密钥），而你想换用一个取值不同的专用盐密钥，就把 `LITELLM_MIGRATE_FROM_SALT_KEY` 设为主密钥，把 `LITELLM_SALT_KEY` 设为新盐密钥。如果移除 `LITELLM_SALT_KEY` 并把 `LITELLM_MIGRATE_FROM_SALT_KEY` 保持为它最近一次的值，这些值就会转为用主密钥加密。
+
+有几样东西不在这套迁移的范围内。虚拟密钥以哈希形式存储，继续可用。由盐密钥派生的短时效值，例如进行中的 MCP OAuth 状态和 Redis 里缓存的 MCP token，不会被迁移，下次使用时会重新签发。控制平面（control plane）有自己独立的存储；如果它用的是 `LITELLM_SALT_KEY` 而不是 `CONTROL_PLANE_SALT_KEY`，它存储的密钥不会被这次迁移重新加密。FIPS 模式下代理必须有盐密钥，因此 `LITELLM_SALT_KEY` 必须保持设置。
+
+如果你轮换是因为盐密钥或数据库可能已经泄露，仅轮换盐密钥并不够。任何拿到旧密钥和数据库副本的人，仍然能读出当时存储的那些提供商凭据，因此还要在各提供商处轮换这些凭据，并轮换主密钥以及任何可能已暴露的虚拟密钥。
+
+### 吊销管理界面会话与虚拟密钥 {#revoking-ui-sessions-and-virtual-keys}
+
+轮换盐密钥和主密钥并不会让已经打开的管理界面（Admin UI）会话失效。每次 UI 登录都会在 `litellm-dashboard` 团队里创建一个 24 小时后过期的虚拟密钥，代理会像检查其他虚拟密钥一样检查它，因此两把密钥都换掉之后，它仍保有自己的访问权限。`GET /key/list` 可能不返回这些密钥，所以那种按列表逐一删除密钥的清理方式可能漏掉它们。正确做法是在所有代理实例都停止时，直接在数据库里删除它们，时机选在上文第 2 步和第 4 步之间。这样从第一次启动起这些密钥就会被拒绝，所有人重新登录 Admin UI。例外是配置了 [`litellm_settings.enable_redis_auth_cache: true`](./caching_redis#%E8%99%9A%E6%8B%9F%E5%AF%86%E9%92%A5%E8%AE%A4%E8%AF%81%E7%BC%93%E5%AD%98redis) 的部署：此时缓存的密钥还会存进 Redis，而代理重启不会清空 Redis，被删除的密钥在其条目过期前仍可能被接受。让实例保持停止状态，至少停满下文所述的缓存时长。
+
+```sql
+DELETE FROM "LiteLLM_VerificationToken" WHERE team_id = 'litellm-dashboard';
+```
+
+运行中的代理实例默认会把检查过的每个虚拟密钥缓存 60 秒（`general_settings.user_api_key_cache_ttl`）。`POST /key/delete` 在处理该调用的实例上立即生效，但其他实例在缓存条目过期之前可能继续接受这个已删除的密钥。直接在数据库里删除的行，同样会在相同时长内被所有运行中的实例接受。在实例运行期间吊销密钥时，要等这段时长过去之后才能认为密钥已失效，或者干脆在实例停止时执行删除。开启 `enable_redis_auth_cache` 后，该时长同样适用于 Redis 中的条目。
 
 ## 如果主密钥就是加密密钥
 
@@ -100,7 +156,7 @@ echo "LITELLM_MASTER_KEY=sk-$(openssl rand -hex 32)" | tee -a .env
 echo "sk-$(openssl rand -hex 32)"
 ```
 
-然后再次启动代理。这与[用盐密钥轮换](#如果使用了盐密钥推荐配置)一样，都是换值加重启。设置了 `LITELLM_SALT_KEY` 的情况下，不要调用 `POST /key/regenerate` 传 `new_master_key`。正如页面顶部的警告所说，那样会让存储的凭据无法解密。
+然后再次启动代理。这与[用盐密钥轮换](#如果使用了盐密钥推荐配置)一样，都是换值加重启。设置了 `LITELLM_SALT_KEY` 的情况下，不需要 `POST /key/regenerate` 传 `new_master_key`。正如页面顶部的警告所说，在 v1.112.0 之前，这个调用会让存储的凭据无法解密。
 
 ### 数据库中有用旧密钥加密的值
 

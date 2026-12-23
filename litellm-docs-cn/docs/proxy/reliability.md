@@ -145,7 +145,7 @@ response = router.completion(
 
 ### 工作原理 {#explanation}
 
-回退按顺序执行：例如 ["gpt-4o-mini", "gpt-4o", "gpt-4.1"] 会先请求 'gpt-4o-mini'，再请求 'gpt-4o'，依此类推。
+回退按顺序执行：例如 `["{{openai_small}}", "{{openai_large}}", "{{anthropic}}"]` 会先请求 `{{openai_small}}`，再请求 `{{openai_large}}`，依此类推。
 
 也可以设置 [`default_fallbacks`](#默认回退)，以防某个模型组配置有误或不可用。
 
@@ -552,6 +552,64 @@ litellm --config /path/to/config.yaml
 </Tabs>
 
 ## 进阶用法
+
+### 标准层级回退前先重试 Flex {#flex-tier-fallbacks}
+
+OpenAI Flex 适合能够容忍延迟与容量波动的任务。当应用可以接受标准层级的成本时，可以为该层级单独配置一个回退部署。回退只改变部署，不会自动改变 `service_tier`。模型可用性与资源不可用错误参见 OpenAI 的 [Flex 处理指南](https://platform.openai.com/docs/guides/flex-processing)。
+
+在这个独立示例中，客户端选择 `flex-workload`，每个部署各自设置自己的层级。请把模型替换为你的提供商账号中支持 Flex 的模型。超时值只是示例，用于适配你应用的截止时间：
+
+```yaml
+model_list:
+  - model_name: flex-workload
+    litellm_params:
+      model: openai/{{openai_small}}
+      api_key: os.environ/OPENAI_API_KEY
+      service_tier: flex
+      timeout: 120
+      stream_timeout: 120
+  - model_name: standard-workload
+    litellm_params:
+      model: openai/{{openai_small}}
+      api_key: os.environ/OPENAI_API_KEY
+      service_tier: default
+      timeout: 60
+      stream_timeout: 60
+
+router_settings:
+  num_retries: 0
+  model_group_retry_policy:
+    flex-workload:
+      RateLimitErrorRetries: 2
+  max_fallbacks: 1
+  fallbacks:
+    - flex-workload: [standard-workload]
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+```
+
+OpenAI Flex 容量错误以 HTTP `429` 形式返回，会被映射为 `RateLimitError`。这份独立配置允许 `flex-workload` 针对该错误最多进行两次路由器重试，然后执行一次标准层级回退。冷却机制与部署可用性都可能使重试无法到达提供商。路由器对其他错误和其他模型组的默认重试次数为零；Flex 策略的重试预算从第一次失败起就开始消耗。请求级的 `num_retries: 0` 会禁用该模型组的重试策略；把它合并进共享网关之前，请检查调用方、密钥以及已有的路由器覆盖配置。
+
+请在应用的截止时间内配置[超时](./timeout.md)。要为每一次允许的 Flex 尝试、退避等待、连接建立、标准层级尝试以及客户端重试都留出余量。这里的值是单次尝试的预算，而不是整次请求的截止时间。如果入口或客户端超时先到期，应用就无法从回退中获益。
+
+发送别名时不携带请求级的 `service_tier`：
+
+```bash
+curl http://localhost:4000/v1/responses \
+  -H "Authorization: Bearer $LITELLM_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"flex-workload","input":"Summarize this non-sensitive test sentence."}'
+```
+
+请求级的 `service_tier: flex` 优先于部署默认值，并可能一路带到回退请求上，使两次尝试都留在 Flex 上。使用这种模式时，请把层级配置留在部署上。这里使用了两个模型组；它并不是对任意传入请求的自动层级降级。回退列表处理的是一般错误，因此并不限于 Flex 容量错误。只有当标准层级服务在工作负载的失败场景、成本和数据策略上都可以接受时才使用它。同时按照[回退时强制执行密钥的模型访问权限](#回退时强制执行密钥的模型访问权限)授予调用方对两个别名的访问权限。
+
+#### 验证层级切换
+
+分别测试一次成功的 Flex 请求、一次 Flex 容量失败和一次 Flex 超时。在提供商支持的情况下检查其返回的层级，并检查重试次数、最终部署、延迟与记录的成本。借助[在花费日志中追踪回退](#在花费日志中追踪回退)区分起始模型组和最终模型组。然后让标准层级的目标失败，确认客户端在配置的尝试次数用尽后会收到错误，而不是陷入无限重试循环。
+
+再用流式请求重复上述测试，同时测量首块内容到达时间与总时长。不要假设回退能在客户端已消费部分输出之后透明地重启响应。如果禁止标准层级的成本，就省略这个回退，让应用在自己的截止时间内排队或重试 Flex 任务。配合调整[告警路由](./alerting.md#route-actionable-alerts)，避免预期的 Flex 延迟淹没网关故障告警。
+
 ### 回退、重试、超时与冷却
 
 设置回退只需：
@@ -591,8 +649,10 @@ litellm_settings:
   num_retries: 3 # retry call 3 times on each model_name (e.g. zephyr-beta)
   request_timeout: 10 # raise Timeout error if call takes longer than 10s. Sets litellm.request_timeout 
   fallbacks: [{"zephyr-beta": ["{{openai_small}}"]}] # fallback to {{openai_small}} if call fails num_retries 
-  allowed_fails: 3 # cooldown model if it fails > 1 call in a minute. 
-  cooldown_time: 30 # how long to cooldown model if fails/min > allowed_fails
+
+router_settings:
+  allowed_fails: 3 # cooldown a deployment once it fails more than 3 calls within cooldown_time
+  cooldown_time: 30 # (in seconds) how long a deployment stays in cooldown
 ```
 
 ### 回退到指定模型 ID
@@ -690,6 +750,87 @@ FROM "LiteLLM_SpendLogs";
 
 这两个键都由代理写入，并覆盖客户端提供的同名值。在该功能上线之前写入的行，这两个键读到的都是 `null`。
 
+### 上下文错误的回退优先级
+
+重试处理完成后，`ContextWindowExceededError` 会使用与所请求模型组匹配的 `context_window_fallbacks` 链。匹配到的链优先于后续的 `order` 层级和通用 `fallbacks`。同样的查找也支持通配回退键。
+
+如果没有匹配的上下文窗口规则，路由器会尝试该模型组剩余的 `order` 层级，然后是其通用 `fallbacks`。其他模型组的上下文窗口规则不会关闭这些路径。如果匹配到的上下文窗口链已用尽，请求会直接返回错误，而不会继续走原模型组的 order 或通用回退链。请把所有需要的备用部署都写进匹配的那条上下文链。
+
+| 所请求组的配置 | 上下文错误后的恢复方式 |
+| --- | --- |
+| 匹配到 `context_window_fallbacks` 规则 | 先走该链，再考虑后续 order 或通用回退 |
+| 无匹配规则，但有后续 `order` 层级 | 先尝试后续 order，再尝试通用回退 |
+| 既无匹配规则也无后续 order | 尝试通用回退 |
+| 仅其他组配置了上下文窗口规则 | 按本组的 order 与通用回退设置执行 |
+
+例如，两个名为 `chat` 的部署属于同一个模型组，第二个部署是按顺序排列的备用。`other` 组有自己的上下文回退，但不影响发往 `chat` 的请求。
+
+```yaml
+model_list:
+  - model_name: chat
+    litellm_params:
+      model: openai/{{openai_small}}
+      api_key: os.environ/OPENAI_API_KEY
+      order: 1
+  - model_name: chat
+    litellm_params:
+      model: openai/{{openai_large}}
+      api_key: os.environ/OPENAI_API_KEY
+      order: 2
+  - model_name: other
+    litellm_params:
+      model: openai/{{openai_small}}
+      api_key: os.environ/OPENAI_API_KEY
+  - model_name: large-context
+    litellm_params:
+      model: openai/{{openai_large}}
+      api_key: os.environ/OPENAI_API_KEY
+router_settings:
+  context_window_fallbacks:
+    - other: [large-context]
+```
+
+如果第一个 `chat` 部署返回上下文窗口错误，路由器会尝试其 `order: 2` 的部署。若改为在 `context_window_fallbacks` 下添加 `- chat: [large-context]`，该错误会在重试处理之后直接交给 `large-context`。
+
+同层重试、按 order 切换和跨组回退是三种独立的操作。同层重试会在重试预算内，从当前组、当前 order 层级中选择另一个符合条件的部署。设置 `num_retries: 0` 会禁用这类重试，但不会禁用 order 切换或跨组故障转移。order 切换是前进到更靠后的 order。上下文窗口回退则是切换模型组。上下文窗口错误和内容政策错误仍然不适用 `enable_weighted_failover`。
+
+这些规则适用于 LiteLLM 归类为 `ContextWindowExceededError` 的错误，包括提供商的拒绝响应。`enable_pre_call_checks` 还会在联系提供商之前检查声明的输入上限。现有的 `max_fallbacks` 上限仍然约束这条链。回退部署本身也必须能接受该提示词，并通过访问、健康等各项路由检查。
+
+#### 回退前先在同组内重试
+
+<SinceVersion v="1.113.0" />
+
+开启 `enable_pre_call_checks: true` 后，提供商返回的上下文窗口错误会先在同组的另一个部署上重试。这些重试计入 `num_retries`，并且发生在后续 `order` 层级和通用 `fallbacks` 之前。当某个部署声明的 `max_input_tokens` 实际上大于提供商账号真正接受的上限时，这个功能很有用：调用前检查放行了该提示词，随后提供商却拒绝了它。
+
+重试会跳过所有承载被拒模型的部署（因为它们都会拒绝同一个提示词）。如果该模型的某个部署自身的 `max_input_tokens` 大于被拒部署的值，则仍会尝试它。路由器会从 `model_info.base_model` 读取模型，否则从 `model` 读取，并把 Bedrock 区域前缀（例如 `us.`）按其基础模型处理。同一个模型的两个 Azure 部署必须设置相同的 `base_model`，才会被一起跳过。匹配的 `context_window_fallbacks` 规则仍然优先于这类重试；对单个部署 ID 的调用不会重试。如果所有重试都失败，请求会返回第一条上下文窗口错误。
+
+本例中 Bedrock 部署声明了 1M 窗口，但账号实际接受的输入 Token 更少。
+
+```yaml
+model_list:
+  - model_name: long-prompt
+    litellm_params:
+      model: bedrock/us.anthropic.{{anthropic}}
+    model_info:
+      max_input_tokens: 1000000
+  - model_name: long-prompt
+    litellm_params:
+      model: openai/{{openai_large}}
+      api_key: os.environ/OPENAI_API_KEY
+router_settings:
+  enable_pre_call_checks: true
+  num_retries: 2
+```
+
+```bash
+curl -i http://0.0.0.0:4000/v1/chat/completions \
+  -H "Authorization: Bearer $LITELLM_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d @long_prompt.json
+```
+
+当路由器为一个超过账号上限的提示词选中 Bedrock 部署时，Bedrock 会返回 400，内容为 "prompt is too long"。路由器随后把提示词转给 OpenAI 部署，代理返回 200，并带有 `x-litellm-attempted-retries: 1`。如果没有 `enable_pre_call_checks`，这个 400 会直接返回给调用方，或者在配置了通用 `fallbacks` 时交给它们处理。
+
 ### 上下文窗口回退（调用前检查与回退）
 
 **在发起调用之前**，通过 **`enable_pre_call_checks: true`** 检查调用是否在模型上下文窗口之内。
@@ -732,7 +873,7 @@ model_list:
 <Tabs>
 <TabItem value="same-group" label="同一模型组">
 
-筛选出同一模型（如 gpt-4o-mini）中上下文窗口较小的实例
+筛选出同一模型（如 gpt-5.4-mini）中上下文窗口较小的实例
 
 本例中的模型 ID 仅为示意，保留它们是为了体现各自上下文窗口的大小。
 
@@ -741,24 +882,29 @@ router_settings:
   enable_pre_call_checks: true # 1. Enable pre-call checks
 
 model_list:
-  - model_name: gpt-4o-mini
+  - model_name: gpt-5.4-mini
     litellm_params:
-    model: azure/chatgpt-v-2
-    api_base: os.environ/AZURE_API_BASE
-    api_key: os.environ/AZURE_API_KEY
-    api_version: "2023-07-01-preview"
+      model: azure/chatgpt-v-2
+      api_base: os.environ/AZURE_API_BASE
+      api_key: os.environ/AZURE_API_KEY
+      api_version: "2023-07-01-preview"
     model_info:
-    base_model: azure/gpt-4.1 # 2. 👈 (azure-only) SET BASE MODEL
+      base_model: azure/gpt-4.1 # 2. 👈 (azure-only) SET BASE MODEL
 
-  - model_name: gpt-4o-mini
+  - model_name: gpt-5.4-mini
     litellm_params:
-    model: gpt-4o-mini
-    api_key: os.environ/OPENAI_API_KEY
+      model: gpt-5.4-mini
+      api_key: os.environ/OPENAI_API_KEY
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
 ```
 
 **2. 启动代理**
 
 ```bash
+export LITELLM_MASTER_KEY="sk-$(openssl rand -hex 32)"
+printf 'Local proxy key: %s\n' "$LITELLM_MASTER_KEY"
 litellm --config /path/to/config.yaml
 
 # RUNNING on http://0.0.0.0:4000
@@ -766,18 +912,23 @@ litellm --config /path/to/config.yaml
 
 **3. 测试一下**
 
+测试提示词约为 320,000 个 Token，因此 Azure 部署的每分钟 Token 配额必须高于这个数。配额较低的部署会被限流，而代理随后会报告上下文窗口错误，而不是限流错误。
+
+在另一个终端中，把 `LITELLM_API_KEY` 设置为上面打印出的密钥，然后运行：
+
 ```python keep-model-ids
+import os
 import openai
 client = openai.OpenAI(
-    api_key="anything",
+    api_key=os.environ["LITELLM_API_KEY"],
     base_url="http://0.0.0.0:4000"
 )
 
-text = "What is the meaning of 42?" * 25000
+text = "What is the meaning of 42?" * 40000
 
 # request sent to model set on litellm proxy, `litellm --model`
 response = client.chat.completions.create(
-    model="gpt-4o-mini",
+    model="gpt-5.4-mini",
     messages = [
       {"role": "system", "content": text},
       {"role": "user", "content": "Who was Alexander?"},
@@ -796,11 +947,14 @@ print(response)
 本例中的模型 ID 仅为示意，保留它们是为了体现各自上下文窗口的大小。
 
 ```yaml keep-model-ids
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+
 router_settings:
   enable_pre_call_checks: true # 1. Enable pre-call checks
 
 model_list:
-  - model_name: gpt-3.5-turbo-small
+  - model_name: small-model
     litellm_params:
       model: azure/chatgpt-v-2
       api_base: os.environ/AZURE_API_BASE
@@ -809,9 +963,9 @@ model_list:
     model_info:
       base_model: azure/gpt-4o # 2. 👈 (azure-only) SET BASE MODEL
 
-  - model_name: gpt-3.5-turbo-large
+  - model_name: large-model
     litellm_params:
-      model: gpt-4.1
+      model: {{openai_large}}
       api_key: os.environ/OPENAI_API_KEY
 
   - model_name: claude-opus
@@ -820,12 +974,14 @@ model_list:
       api_key: os.environ/ANTHROPIC_API_KEY
 
 litellm_settings:
-  context_window_fallbacks: [{"gpt-3.5-turbo-small": ["gpt-3.5-turbo-large", "claude-opus"]}]
+  context_window_fallbacks: [{"small-model": ["large-model", "claude-opus"]}]
 ```
 
 **2. 启动代理**
 
 ```bash
+export LITELLM_MASTER_KEY="sk-$(openssl rand -hex 32)"
+printf 'Local proxy key: %s\n' "$LITELLM_MASTER_KEY"
 litellm --config /path/to/config.yaml
 
 # RUNNING on http://0.0.0.0:4000
@@ -833,10 +989,13 @@ litellm --config /path/to/config.yaml
 
 **3. 测试一下**
 
+在另一个终端中，把 `LITELLM_API_KEY` 设置为上面打印出的密钥，然后运行：
+
 ```python keep-model-ids
+import os
 import openai
 client = openai.OpenAI(
-    api_key="anything",
+    api_key=os.environ["LITELLM_API_KEY"],
     base_url="http://0.0.0.0:4000"
 )
 
@@ -844,7 +1003,7 @@ text = "What is the meaning of 42?" * 25000
 
 # request sent to model set on litellm proxy, `litellm --model`
 response = client.chat.completions.create(
-    model="gpt-3.5-turbo-small",
+    model="small-model",
     messages = [
       {"role": "system", "content": text},
       {"role": "user", "content": "Who was Alexander?"},
@@ -864,7 +1023,7 @@ print(response)
 
 ```yaml keep-model-ids
 model_list:
-    - model_name: gpt-3.5-turbo-small
+    - model_name: small-model
       litellm_params:
         model: azure/chatgpt-v-2
         api_base: os.environ/AZURE_API_BASE
@@ -877,7 +1036,7 @@ model_list:
         api_key: os.environ/ANTHROPIC_API_KEY
 
 litellm_settings:
-  content_policy_fallbacks: [{"gpt-3.5-turbo-small": ["claude-opus"]}]
+  content_policy_fallbacks: [{"small-model": ["claude-opus"]}]
 ```
 
 
@@ -889,7 +1048,7 @@ litellm_settings:
 
 ```yaml keep-model-ids
 model_list:
-    - model_name: gpt-3.5-turbo-small
+    - model_name: small-model
       litellm_params:
         model: azure/chatgpt-v-2
         api_base: os.environ/AZURE_API_BASE
@@ -907,7 +1066,7 @@ litellm_settings:
 
 这样，任何模型失败时都会默认回退到 claude-opus。
 
-模型专属的回退配置（如 `{"gpt-3.5-turbo-small": ["claude-opus"]}`）会覆盖默认回退。
+模型专属的回退配置（如 `{"small-model": ["claude-opus"]}`）会覆盖默认回退。
 
 ### 欧盟区域过滤（调用前检查）
 
@@ -1085,6 +1244,8 @@ general_settings:
 预算只在请求通过身份验证时，针对调用方请求的那个模型检查一次，而回退目标是之后才选定的，因此这一次检查本身看不到实际计费的模型。这在主模型定价为零时影响最大：零成本模型完全不受预算检查约束，如果没有第二次检查，发往它的请求会被放行，回退到付费模型后全额计费，且不受任何上限约束。
 
 代理会在尝试每个回退目标之前，重新核对调用密钥和用户的预算，因此这一行为无需任何配置。超出预算的目标会被跳过；如果不再有预算允许的目标，调用方会拿到主模型自身的错误。主模型尝试本身永远不会被拦截，所以零成本模型在达到上限时仍能继续使用，零成本的回退目标也总是被允许。该检查覆盖 `fallbacks`、`context_window_fallbacks`、`content_policy_fallbacks` 和 `default_fallbacks`。
+
+这项回退检查覆盖密钥的整体 `max_budget`、覆盖该密钥的用户整体 `max_budget`，以及团队成员的按模型上限，还包括组织、项目和标签的按模型上限 <SinceVersion v="1.114.0-rc.1" />。它不会重新检查团队或团队成员的整体预算、终端用户/组织/全局预算、普通的密钥/用户/团队 `model_max_budget`，也不会检查密钥的滚动 `budget_limits`。它读取花费时并不预留额度，因此并发回退可能突破上限。不要把原始模型别名的预算当作跨所有回退组统一执行的上限；参见[别名报告与预算](./cost_tracking.md#%E8%BF%BD%E8%B8%AA%E5%85%AC%E5%BC%80%E6%A8%A1%E5%9E%8B%E5%88%AB%E5%90%8D)。
 
 ```yaml keep-model-ids
 model_list:

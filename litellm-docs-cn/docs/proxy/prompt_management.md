@@ -91,7 +91,6 @@ prompts:
           content: "Hello {{name}}! How can I help you with {{topic}}?"
           metadata:
             model: "{{openai_large}}"
-            temperature: 0.7
             max_tokens: 150
 ```
 
@@ -106,7 +105,6 @@ prompts:
       dotprompt_content: |
         ---
         model: {{openai_large}}
-        temperature: 0.7
         ---
         System: You are a helpful assistant.
         
@@ -118,7 +116,7 @@ prompts:
 ```yaml nolint
 # prompts/hello.prompt
 ---
-model: gpt-5.6-terra
+model: gpt-5.4-mini
 temperature: 0.7
 ---
 System: You are a helpful assistant.
@@ -154,7 +152,7 @@ litellm_settings:
 ```yaml nolint
 # prompts/my_bitbucket_prompt.prompt
 ---
-model: gpt-5.6-terra
+model: gpt-5.4-mini
 temperature: 0.7
 ---
 System: You are a helpful assistant.
@@ -189,7 +187,7 @@ litellm_settings:
 ```yaml nolint
 # prompts/my_gitlab_prompt.prompt
 ---
-model: gpt-5.6-terra
+model: gpt-5.4-mini
 temperature: 0.7
 ---
 System: You are a helpful assistant.
@@ -234,7 +232,6 @@ prompts:
   ],
   "prompt_template_model": "{{openai_large}}",
   "prompt_template_optional_params": {
-    "temperature": 0.7,
     "max_tokens": 500
   }
 }
@@ -281,7 +278,6 @@ prompts:
           content: "You are a {{personality}} assistant. User: {{message}}"
           metadata:
             model: "{{openai_large}}"
-            temperature: 0.8
 
 litellm_settings:
   global_prompt_directory: "./prompts"

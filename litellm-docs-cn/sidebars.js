@@ -394,6 +394,7 @@ const sidebars = {
           items: [
             "proxy/deploy",
             "proxy/prod",
+            "proxy/upgrade_guide",
             "proxy/health",
             {
               type: "category",
@@ -425,6 +426,7 @@ const sidebars = {
               ],
             },
             "proxy/security_best_practices",
+            "proxy/outbound_requests",
             "proxy/security_owasp_llm_top10",
           ],
         },
@@ -508,6 +510,15 @@ const sidebars = {
               label: "开通与密钥",
             },
             "proxy/service_accounts",
+            {
+              type: "category",
+              label: "ID-JAG",
+              items: [
+                { type: "doc", id: "proxy/id_jag/overview", className: "sidebar-enterprise" },
+                { type: "doc", id: "proxy/id_jag/resource_app", className: "sidebar-enterprise" },
+                { type: "doc", id: "proxy/id_jag/requesting_app", className: "sidebar-enterprise" },
+              ],
+            },
             "proxy/custom_auth",
             { type: "doc", id: "proxy/ip_address", className: "sidebar-enterprise" },
             { type: "doc", id: "proxy/public_routes", className: "sidebar-enterprise" },
@@ -520,6 +531,7 @@ const sidebars = {
           label: "花费追踪",
           items: [
             "proxy/cost_tracking",
+            "proxy/model_cost_map",
             "proxy/request_tags",
             "proxy/spend_capture_rate",
             "proxy/billing",
@@ -1483,6 +1495,7 @@ const sidebars = {
         "sdk_custom_pricing",
         "migration",
         { type: "ref", id: "data_security" },
+        "proxy/telemetry",
         { type: "ref", id: "proxy/security_encryption_faq" },
         "proxy/docker_image_security",
         "migration_policy",

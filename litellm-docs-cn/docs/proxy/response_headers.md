@@ -41,6 +41,7 @@
 | `x-litellm-attempted-retries` | int | 已尝试的重试次数 |
 | `x-litellm-max-retries` | int | 配置的 `num_retries`，仅在至少尝试过一次重试时才会返回 |
 | `x-litellm-attempted-fallbacks` | int | 已尝试的回退次数 |
+| `x-litellm-fallback-reason` | string | 代理为何离开所请求的模型，仅当由本地速率限制引发回退时才会返回。取值为 `rate_limit:<scope>`，其中 scope 是拒绝所请求模型的那个限制，例如 `rate_limit:model_per_key` 或 `rate_limit:model_per_end_user`；当开启 `router_settings.fallback_on_saturation` 的密钥或团队因模型达到动态限流器的饱和阈值而离开该模型时，取值为 `rate_limit:model_saturation_fallback` |
 
 `max_fallbacks` 不会作为响应头返回
 
@@ -112,7 +113,7 @@ model_list:
 | `x-litellm-attempted-retries` | `0` | 重试次数。 |
 | `x-litellm-attempted-fallbacks` | `1` | 回退到其他部署的次数。 |
 | `x-litellm-call-id` | `019b2c4d-e5f6-7890-abcd-ef1234567890` | 用于日志 / 追踪。 |
-| `x-litellm-version` | `1.55.3` | 版本号。 |
+| `x-litellm-version` | `1.55.3` {/* keep-version-note */} | 版本号。 |
 | `x-litellm-model-api-base` | `https://api.openai.com/v1` | 提供商基础地址（不含查询字符串）。 |
 
 ## 来自 LLM 提供商的响应头

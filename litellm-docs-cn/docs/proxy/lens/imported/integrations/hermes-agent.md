@@ -8,17 +8,17 @@ mdx:
   format: md
 ---
 
-<!-- Generated from BerriAI/litellm-lens-example/hermes-agent/README.md at a2294277609202247b71c08d7b491f5212809988. Edit the source README. -->
+<!-- Generated from BerriAI/litellm-lens-example/hermes-agent/README.md at 44677814726e50c0a9231f7c57d55225b1c9ebdf. Edit the source README. -->
 
 # Hermes Agent
 
-如果想让你的编码智能体（coding agent）代劳，可以使用 [帮我完成配置](https://github.com/BerriAI/lens/blob/main/docs/setup-with-agent.md#connect-an-agent-to-lens-already-running)。它会保留你现有的模型连接，并在配置完成后验证一条真实的追踪记录。
+如果想让你的编码智能体（coding agent）代劳，可以使用[让它帮我配置](https://github.com/BerriAI/lens/blob/main/docs/setup-with-agent.md#connect-an-agent-to-lens-already-running)。它会保留你现有的模型连接，并在配置完成后验证一条真实的追踪记录（trace）。
 
 使用本仓库中的可运行示例，把 [Hermes Agent](https://github.com/NousResearch/hermes-agent) 的追踪记录发送到 [LiteLLM Lens](/docs/proxy/lens)。这些示例将 Hermes 作为 Python 库嵌入，并通过 [hermes-otel](https://github.com/briancaffey/hermes-otel) 插件导出其追踪记录。
 
 ## 前置条件
 
-你需要[将 Lens 与 LiteLLM 一同部署](/docs/proxy/lens/deployment#configure-an-existing-proxy)，准备一把有模型访问权限的密钥，并配置好模型别名（model alias）。swarm（智能体集群）示例还需要一个支持工具调用的模型。在 **Lens > Traces > Set up tracing** 中点击 **Generate tracing key**，复制 **Connection details** 下的 **Traces endpoint**。如果你没有权限创建追踪密钥，请向管理员索取这些信息。
+你需要有[与 LiteLLM 一起安装的 Lens](/docs/proxy/lens/deployment#configure-an-existing-proxy)，准备一把有模型访问权限的密钥，并配置好模型别名（model alias）。swarm（智能体集群）示例还需要一个支持工具调用（tool calls）的模型。在 **Agents > Connect agent** 中，[获取追踪密钥并复制追踪端点](/docs/proxy/lens/first-trace#connect-your-agent)。如果你没有权限创建追踪密钥，请向管理员索取这些信息。
 
 安装 [uv](https://docs.astral.sh/uv/getting-started/installation/) 和 Git。Hermes 要求使用带 GIL 的 CPython 3.14；仓库自带的 `.python-version` 已锁定该版本，如果 uv 只找到自由线程（free-threaded）构建，`uv python install 3.14` 会把它装上。
 
@@ -36,17 +36,17 @@ HERMES_HOME="$PWD/home" uv run --package lens-hermes-agent-simple hermes plugins
 cp .env.example .env
 ```
 
-如果已经克隆过仓库，请在 `hermes-agent/` 目录下执行其余命令。插件会安装到 `home/`，也就是两个示例共用的 Hermes 主目录。若 `.env` 尚不存在，把 [.env.example](https://github.com/BerriAI/litellm-lens-example/blob/a2294277609202247b71c08d7b491f5212809988/hermes-agent/.env.example) 复制为 `.env`，然后设置：
+如果已经克隆过仓库，请在 `hermes-agent/` 目录下执行其余命令。插件会安装到 `home/`，也就是两个示例共用的 Hermes 主目录。若 `.env` 尚不存在，把 [.env.example](https://github.com/BerriAI/litellm-lens-example/blob/44677814726e50c0a9231f7c57d55225b1c9ebdf/hermes-agent/.env.example) 复制为 `.env`，然后设置：
 
 | 变量                  | 取值说明                                                                                                                                                               |
 | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `LITELLM_GATEWAY_URL` | 网关的基础 URL，末尾不带斜杠，也不带 `/v1`，例如 `http://localhost:4000`                                                                                               |
 | `LITELLM_API_KEY`     | 你的 LiteLLM 模型密钥                                                                                                                                                  |
-| `LENS_URL`            | 从 Lens 追踪配置页复制 **Traces endpoint**，去掉末尾的 `/v1/traces`；若包含 `/lens-ingest` 则保留。例如 `http://localhost:4318` 或 `https://gateway.example/lens-ingest` |
+| `LENS_URL`            | 从设置说明中复制 `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT`，去掉末尾的 `/v1/traces`；若包含 `/lens-ingest` 则保留。例如 `http://localhost:4318` 或 `https://gateway.example/lens-ingest` |
 | `LENS_TRACING_KEY`    | Lens 追踪配置生成的专用追踪密钥                                                                                                                                        |
 | `LITELLM_MODEL`       | 网关上已配置的某个模型别名                                                                                                                                             |
 
-仓库内置的取值面向本地开发网关，请按你的实际部署替换。[home/hermes\_otel.yaml](https://github.com/BerriAI/litellm-lens-example/blob/a2294277609202247b71c08d7b491f5212809988/hermes-agent/home/hermes_otel.yaml) 会把追踪记录发送到 `LENS_URL/v1/traces`，并以追踪密钥作为 bearer token。
+仓库内置的取值面向本地开发网关，请按你的实际部署替换。[home/hermes\_otel.yaml](https://github.com/BerriAI/litellm-lens-example/blob/44677814726e50c0a9231f7c57d55225b1c9ebdf/hermes-agent/home/hermes_otel.yaml) 会把追踪记录发送到 `LENS_URL/v1/traces`，并以追踪密钥作为 Bearer Token。
 
 ## 运行示例
 
@@ -58,7 +58,7 @@ cp .env.example .env
 uv run --env-file .env --package lens-hermes-agent-simple simple/main.py
 ```
 
-实现见 [simple/main.py](https://github.com/BerriAI/litellm-lens-example/blob/a2294277609202247b71c08d7b491f5212809988/hermes-agent/simple/main.py)。
+实现见 [simple/main.py](https://github.com/BerriAI/litellm-lens-example/blob/44677814726e50c0a9231f7c57d55225b1c9ebdf/hermes-agent/simple/main.py)。
 
 ### 智能体集群（swarm）
 
@@ -68,7 +68,7 @@ uv run --env-file .env --package lens-hermes-agent-simple simple/main.py
 uv run --env-file .env --package lens-hermes-agent-swarm swarm/main.py
 ```
 
-实现见 [swarm/main.py](https://github.com/BerriAI/litellm-lens-example/blob/a2294277609202247b71c08d7b491f5212809988/hermes-agent/swarm/main.py)。
+实现见 [swarm/main.py](https://github.com/BerriAI/litellm-lens-example/blob/44677814726e50c0a9231f7c57d55225b1c9ebdf/hermes-agent/swarm/main.py)。
 
 ## 验证追踪记录
 
@@ -78,7 +78,7 @@ uv run --env-file .env --package lens-hermes-agent-swarm swarm/main.py
 
 ## 追踪的工作原理
 
-hermes-otel 把 Hermes 的生命周期钩子转换成 OpenInference 和 GenAI span。这些 span 不携带网关响应 ID，因此示例让 Hermes 通过 [home/plugins/model-providers/litellm](https://github.com/BerriAI/litellm-lens-example/blob/a2294277609202247b71c08d7b491f5212809988/hermes-agent/home/plugins/model-providers/litellm/__init__.py) 中的 `litellm` 提供商来路由。该提供商为每个 Hermes OpenAI 客户端接上[共享网关 transport](https://github.com/BerriAI/litellm-lens-example/blob/a2294277609202247b71c08d7b491f5212809988/shared/README.md)，由它在活跃的 `api.<model>` span 下方追加一个携带网关调用 ID 的请求尝试（request-attempt）span。hermes-otel 从不把自己的 span 置为当前 span，因此该提供商通过 hermes-otel 的 `get_current_traceparent` 查找该请求所属 Hermes 会话的活跃 span。
+hermes-otel 把 Hermes 的生命周期钩子转换成 OpenInference 和 GenAI span。这些 span 不携带网关响应 ID，因此示例让 Hermes 通过 [home/plugins/model-providers/litellm](https://github.com/BerriAI/litellm-lens-example/blob/44677814726e50c0a9231f7c57d55225b1c9ebdf/hermes-agent/home/plugins/model-providers/litellm/__init__.py) 中的 `litellm` 提供商来路由。该提供商为每个 Hermes OpenAI 客户端接上[共享网关 transport](https://github.com/BerriAI/litellm-lens-example/blob/44677814726e50c0a9231f7c57d55225b1c9ebdf/shared/README.md)，由它在活跃的 `api.<model>` span 下方追加一个携带网关调用 ID 的请求尝试（request-attempt）span。hermes-otel 从不把自己的 span 置为当前 span，因此该提供商通过 hermes-otel 的 `get_current_traceparent` 查找该请求所属 Hermes 会话的活跃 span。
 
 如果要追踪你自己的 Hermes 安装，请把该提供商插件复制到 `~/.hermes/plugins/model-providers/`，在 Hermes 环境中安装 `gateway-tracing`，然后选择 `litellm` 提供商。
 

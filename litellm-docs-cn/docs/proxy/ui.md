@@ -1,12 +1,36 @@
+---
+title: Admin UI 快速上手
+sidebar_label: 快速上手
+keywords: [admin ui, proxy dashboard, admin console]
+---
+
 import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+import GitHubSourceCard from '@site/src/components/GitHubSourceCard';
 
 # 快速上手
 
 创建密钥、追踪花费、添加模型，无需操心配置或 CRUD 端点。
 
 <Image img={require('../../img/litellm_ui_create_key.png')} dark={require('../../img/litellm_ui_create_key_dark.png')} alt="虚拟密钥页面及 Create New Key 按钮" />
+
+<GitHubSourceCard
+  items={[
+    {
+      title: 'GitHub 上的 LiteLLM',
+      path: 'BerriAI/litellm',
+      description: '浏览开源 AI 网关仓库、快速上手配置与问题追踪器。',
+      href: 'https://github.com/BerriAI/litellm',
+    },
+    {
+      title: '最新版本',
+      path: 'BerriAI/litellm/releases',
+      description: '查看 Admin UI 的近期更新、容器镜像标签与发布说明。',
+      href: 'https://github.com/BerriAI/litellm/releases',
+    },
+  ]}
+/>
 
 ## 快速上手
 
@@ -29,11 +53,9 @@ litellm --config /path/to/config.yaml
 http://0.0.0.0:4000/ui # <proxy_base_url>/ui
 ```
 
-### 3. 在 Swagger 上获取 Admin UI 链接
+### 3. 从 API 参考文档打开 Admin UI
 
-代理的 Swagger 文档就在代理的根路径上：例如 `http://localhost:4000/`
-
-<Image img={require('../../img/ui_link.png')} alt="Swagger 页面及 Admin UI 链接" />
+在 `http://localhost:4000/` 打开代理的 API 参考文档，在介绍部分选择 Admin Panel 链接。
 
 ### 4. 首次登录
 

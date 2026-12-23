@@ -14,7 +14,7 @@ import TabItem from '@theme/TabItem';
 
 Slack 应用只需安装一次，然后从下文选择一种部署方式。**企业版**（Enterprise）使用网关自带的 worker 和现有 SSO（单点登录）**；独立部署**（Standalone）则单独运行一个 agent 服务，自带 HTTPS 地址与登录配置
 
-要将 Claude Code 或 Codex 连接到企业版部署上的 MCP（Model Context Protocol）端点，请参阅[在企业版部署 LiteAdmin MCP](./liteadmin_mcp_enterprise.md)。该指南覆盖统一镜像与组件化镜像中的 `/admin/mcp`；本页配置的则是 Slack agent worker
+要将 Claude Code 或 Codex 连接到企业版部署上的 MCP（Model Context Protocol）端点，请参阅[在企业版部署 LiteAdmin MCP](./liteadmin_mcp_enterprise.md)。该指南覆盖单体部署与分离服务部署中的 `/admin/mcp`。本页配置的则是 Slack agent worker。
 
 ## 开始之前
 
@@ -133,7 +133,7 @@ python -c 'from cryptography.fernet import Fernet; print(Fernet.generate_key().d
 <Tabs groupId="liteadmin-native-deployment">
 <TabItem value="helm" label="Kubernetes / Helm" default>
 
-使用包含此集成的 LiteLLM 代码库中的 `helm/litellm-helm` Chart。网关的现有 values 保持不变，包括企业版许可证、数据库和 SSO 配置
+使用包含此集成的 [LiteLLM Chart](https://docs.litellm.ai/docs/proxy/deploy/helm) 版本。网关的现有 values 保持不变，包括企业版许可证、数据库和 SSO 配置
 
 通过惯用的密钥管理流程，在网关所在的命名空间中创建名为 `liteadmin-slack` 的 Secret，内容必须包含上文**保存 worker 凭证**一节列出的五个设置。手动安装时，先把这几个设置保存到私有的 `liteadmin-secrets.env` 文件，再运行：
 
@@ -162,14 +162,13 @@ liteadmin:
   readOnly: true
 ```
 
-镜像请替换为包含此集成的构建版本。把 `gatewayUrl` 和 `model` 设为你的网关 URL 和模型名。如果集群要求特定的存储类，可在 `liteadmin` 下设置 `storageClassName`
+镜像请替换为包含此集成的构建版本。这个共享镜像还会运行网关、后端、UI 和数据库迁移。把 `gatewayUrl` 和 `model` 设为你的网关 URL 和模型名。如果集群要求特定的存储类，可在 `liteadmin` 下设置 `storageClassName`
 
 把配置应用到现有 release。`litellm` 替换为你的 release 名称，`gateway-values.yaml` 替换为你现用的 values 文件：
 
 ```bash
 export LITELLM_RELEASE=litellm
-helm dependency build ./helm/litellm-helm
-helm upgrade "$LITELLM_RELEASE" ./helm/litellm-helm \
+helm upgrade "$LITELLM_RELEASE" ./litellm/deploy/helm/litellm \
   --namespace "$LITELLM_NAMESPACE" \
   -f gateway-values.yaml \
   -f liteadmin-values.yaml
@@ -185,7 +184,7 @@ Chart 会启动一个 worker，配备私有的 ClusterIP Service 和持久卷声
 在包含此集成的 LiteLLM 代码库中构建镜像，或使用已包含该集成的公开构建版本：
 
 ```bash
-docker build -t litellm-native-admin:local .
+docker build -f litellm/deploy/docker/Dockerfile -t litellm-native-admin:local .
 ```
 
 网关现有的 `.env` 和 Compose 配置保持不变，包括许可证、数据库、模型和 SSO 设置。worker 设置单独保存在一个私有文件中：
@@ -209,7 +208,8 @@ ADMIN_READ_ONLY=true
 ```bash
 chmod 600 liteadmin.env
 docker compose --env-file .env --env-file liteadmin.env \
-  -f docker-compose.yml -f docker-compose.liteadmin.yml up -d
+  -f litellm/deploy/compose/docker-compose.yml \
+  -f litellm/deploy/compose/docker-compose.liteadmin.yml up -d
 ```
 
 请使用 Docker Compose v2。worker 凭据放在 `liteadmin.env` 里，基础网关配置加载自己的 `.env`。overlay 会以 `--admin-agent` 启动同一个镜像，在网关上设置私有 worker 地址，并创建 `liteadmin_state` 卷；不会对外发布 worker 端口
@@ -240,7 +240,8 @@ kubectl --namespace "$LITELLM_NAMESPACE" exec \
 
 ```bash
 docker compose --env-file .env --env-file liteadmin.env \
-  -f docker-compose.yml -f docker-compose.liteadmin.yml \
+  -f litellm/deploy/compose/docker-compose.yml \
+  -f litellm/deploy/compose/docker-compose.liteadmin.yml \
   exec liteadmin /opt/liteadmin/bin/python -c \
   "import urllib.request; print(urllib.request.urlopen('http://127.0.0.1:10000/readyz').read().decode())"
 ```

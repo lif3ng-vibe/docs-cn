@@ -67,7 +67,7 @@ curl -i http://localhost:4000/v1/chat/completions \
 </Tabs>
 
 
-### [API 参考](https://docs.litellm.ai/api-reference/#/key%20management/generate_key_fn_key_generate_post)
+### [API 参考](https://docs.litellm.ai/api-reference/#tag/key~20management/generate_key_fn_key_generate_post)
 
 ## **按 `team_id` 限制模型**
 `litellm-dev` 团队只能访问 `azure-gpt-3.5`
@@ -113,7 +113,7 @@ curl --location 'http://0.0.0.0:4000/chat/completions' \
 {"error":{"message":"Invalid model for team litellm-dev: BEDROCK_GROUP.  Valid models for team are: ['azure-gpt-3.5']\n\n\nTraceback (most recent call last):\n  File \"/Users/ishaanjaffer/Github/litellm/litellm/proxy/proxy_server.py\", line 2298, in chat_completion\n    _is_valid_team_configs(\n  File \"/Users/ishaanjaffer/Github/litellm/litellm/proxy/utils.py\", line 1296, in _is_valid_team_configs\n    raise Exception(\nException: Invalid model for team litellm-dev: BEDROCK_GROUP.  Valid models for team are: ['azure-gpt-3.5']\n\n","type":"None","param":"None","code":500}}%            
 ```         
 
-### [API 参考](https://docs.litellm.ai/api-reference/#/team%20management/new_team_team_new_post)
+### [API 参考](https://docs.litellm.ai/api-reference/#tag/team~20management/new_team_team_new_post)
 
 
 ## **查看可用回退模型**
@@ -250,4 +250,4 @@ model_list:
 
 对于更高级的场景，可以使用[模型访问组](./model_access_groups)动态分组多个模型并管理访问，无需重启代理。
 
-## [基于角色的访问控制（RBAC）](https://docs.litellm.ai/docs/proxy/access_management/jwt_permissions)
+## [基于角色的访问控制（RBAC）](https://docs.litellm.ai/docs/proxy/access_management/jwt_permissions#beta-control-access-with-oidc-roles)

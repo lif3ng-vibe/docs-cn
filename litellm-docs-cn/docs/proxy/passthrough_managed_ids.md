@@ -102,6 +102,8 @@ response = client.post("/azure/openai/v1/fine_tuning/jobs", json={
 # { "model": "gpt-4o-mini", "training_file": "file-2dbc75...", "validation_file": "file-2dbc75..." }
 ```
 
+Azure 已将 `gpt-4o-mini` 列为弃用，因此唯一还能对它进行微调的订阅，是那些已经部署过该模型的订阅（[Azure 模型停用时间表](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule)）。
+
 ## 任意端点的请求流程
 
 这适用于**任意** OpenAI 或 Azure 透传端点，不限于微调。同一路径/查询参数/请求体扫描会作用于每个请求；下面的示例是一个微调任务，请求体里带了托管文件 ID。

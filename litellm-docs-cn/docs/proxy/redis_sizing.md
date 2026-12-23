@@ -1,53 +1,85 @@
 ---
 title: Redis 容量规划
-description: 如何为 LiteLLM 代理做 Redis 容量规划，附 AWS、Azure 与 GCP 的实例推荐。
+description: 为 LiteLLM 代理做 Redis 容量规划，覆盖最高 20K RPS，提供云厂商推荐、分片容量与内存建议。
 ---
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
 
 # Redis 容量规划
 
-本页介绍如何为 LiteLLM 代理服务器（Proxy Server）背后的 Redis 实例做容量规划；网关实例一旦超过一个，就应当部署 Redis。Postgres 的容量规划单独见[数据库容量规划](./db_sizing.md)。有关如何把 Redis 接入代理，参见[生产环境最佳实践](./prod.md#redis)中的 Redis 一节，以及 [Redis 缓存配置](./caching_redis.md)。
+接入设置参见[生产环境中的 Redis](./prod.md#redis)与[缓存配置](./caching_redis.md)。Postgres 的容量规划见[数据库容量规划](./db_sizing.md)。
 
-## 代理对 Redis 的要求
+## 工作负载 {#what-the-proxy-asks-of-redis}
 
-Redis 承载着速率限制（rate limit）计数器、路由器与冷却（cooldown）状态、响应缓存（response cache），以及在 `use_redis_transaction_buffer` 开启时的花费更新队列。这些都是存续时间很短的活动状态，而不是需要持久保存的历史记录，所以 Redis 要的是小而低延迟，而非大容量：即便在高流量下，几个 GB 的工作集也很正常。内存按你想缓存的内容预留余量即可，而不是随请求速率伸缩；吞吐量由 vCPU 数量决定，因为单个 Redis 进程是单线程的，TLS 终止还要与命令执行争抢同一个核心。
+Redis 存储速率限制计数器、路由器与冷却状态，以及缓存的响应。开启 `use_redis_transaction_buffer` 后，它还会暂存花费更新，直到 LiteLLM 把它们写入 Postgres。
 
-没有 Redis 时，每个实例各自独立执行速率限制，缓存命中也只停留在处理该请求的实例上，因此部署了十个 pod 时，整套系统实际执行的限额大约是所配置值的十倍。
+内存取决于你启用的功能、缓存保留时长和响应大小。吞吐量取决于命令量和每个分片的容量。给单个节点增加 vCPU 并不能保证吞吐量成比例提升。[Google 建议在需要更高吞吐量时增加分片](https://docs.cloud.google.com/memorystore/docs/cluster/cluster-node-specification)。
+
+没有共享的 Redis 状态时，每个网关都会各自执行速率限制并维护自己的缓存，实际限额可能随实例数成倍放大。
 
 ## 按请求速率选型
 
-| 持续 RPS | vCPU | 内存 |
-|---------------|------|-----|
-| Up to 1K | 2 | 8GB |
-| 1K to 5K | 4 | 16GB |
-| 5K+ | 8+ | 32GB+ |
+<span id="cloud-recommendations" />
 
-请使用 Redis 7.0 或更新版本。容量应规划到正常运行期间不发生逐出（eviction），并且优先扩容而不是依赖逐出策略：速率限制计数器和排队中的花费更新都是实时的记账状态，一个在压力下开始逐出数据的实例，丢掉的不是缓存命中，而是花费更新和限流窗口。如果使用了事务缓冲区（transaction buffer），还应一并开启持久化，以免故障转移时丢弃已入队但尚未落盘到 Postgres 的花费更新。
+请把这些配置当作压测的起点。AWS 与 GCP 两张表假设一个主分片可以支撑 2,500 LiteLLM RPS，并为突发流量留有余量。这只是示例假设，不是基准测试结果。请在开启你所需要的功能后实测每种节点类型，并按 `primary shards = ceil(target RPS / measured RPS per primary)` 计算。
 
-在大约 1000 RPS 或 10 个实例规模以上，正是缓冲区在避免 Postgres 成为瓶颈，Redis 也因此成为记账链路的一部分，而不是可有可无的缓存；参见 [Redis 事务缓冲区](./prod.md#redis-事务缓冲区)。如果在高负载下看到 `Got exception from REDIS No connection available`，先调大 `cache_params` 里的 `max_connections`，再考虑换更大的实例，因为这个错误是客户端连接池耗尽，而不是服务端饱和。
+请对整个集群做测试，因为键分布和共享计数器都可能限制扩展。内存总量不含预留开销与副本上的数据拷贝。
 
-## 云厂商推荐
+### AWS ElastiCache
 
-<Tabs>
-<TabItem value="aws" label="AWS">
+| Target RPS | Node type | Primary shards | Usable primary memory |
+| --- | --- | --- | --- |
+| Up to 1K | `cache.m7g.xlarge` | 1 | About 9.70 GiB |
+| 1K to 5K | `cache.m7g.xlarge` | 2 | About 19.40 GiB |
+| 5K to 10K | `cache.m7g.xlarge` | 4 | About 38.79 GiB |
+| 10K to 15K | `cache.m7g.xlarge` | 6 | About 58.19 GiB |
+| 15K to 20K | `cache.m7g.xlarge` | 8 | About 77.58 GiB |
 
-在 Graviton 节点上使用 ElastiCache（Valkey 或 Redis OSS 引擎，7.x 或更新版本）：1K RPS 以内用 `cache.m7g.large`（6.38 GiB），再往上用 `cache.m7g.xlarge`（12.93 GiB）。[支持的节点类型](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html)一页列出了每种节点的可用内存，该数值低于实例的标称内存，选型时应以那一列为准，而不是看实例名称。生产环境请开启 [Multi-AZ 自动故障转移](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/AutoFailover.html)。单节点不够用时，优先考虑集群模式并配合 LiteLLM 的 [Redis Cluster 配置](./caching_redis.md#redis-cluster)，而不是换更大的节点，因为分片能把计数器键空间分散到多个进程上，而不是堆积在单个进程里。ElastiCache Serverless 适合普通缓存，但不支持[基于 valkey-search 的语义缓存（semantic caching）](./caching_semantic.md#valkey)，后者需要基于节点的集群。
+每个[节点](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html)有 12.93 GiB 内存，默认还会[预留 25% 内存](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/redis-memory-management.html)。请为每个主分片添加一个副本，并启用 [Multi-AZ 与自动故障转移](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/AutoFailover.html)。多分片场景请使用 [Redis Cluster 配置](./caching_redis.md#redis-cluster)。
 
-</TabItem>
-<TabItem value="azure" label="Azure">
+ElastiCache Serverless 支持响应缓存。[Valkey 语义缓存](./caching_semantic.md#valkey)则需要带 search 模块的基于节点的集群。
 
-使用 [Azure Managed Redis](https://learn.microsoft.com/en-us/azure/redis/overview) 的 Balanced 层级：其内存与 vCPU 之比为 4:1，并且与 Azure Cache for Redis 不同，实例可以拥有多个 vCPU。只承载计数器和路由器状态时，`B5`（6GB，2 vCPU）就够用；一旦开始缓存响应，`B10`（12GB，4 vCPU）是更稳妥的默认选择；`B20`（24GB，8 vCPU）可覆盖 5K RPS 一档。完整列表见[层级与 SKU 表](https://learn.microsoft.com/en-us/azure/redis/how-to-scale#performance-tiers)；如果瓶颈是吞吐量而不是容量，可以考虑 Compute Optimized。在较旧的 Azure Cache for Redis 上，请选 Premium 层级（`P1` 及以上）而非 Standard，因为 Basic 和 Standard 只运行在单个 vCPU 上。请启用可用区冗余（zone redundancy）；如果使用事务缓冲区，还要开启数据持久化。
+### Google Cloud Memorystore for Redis Cluster
 
-</TabItem>
-<TabItem value="gcp" label="GCP">
+| Target RPS | Node type | Primary shards | Usable primary memory |
+| --- | --- | --- | --- |
+| Up to 1K | `redis-highmem-medium` | 1 | 10.4 GB |
+| 1K to 5K | `redis-highmem-medium` | 2 | 20.8 GB |
+| 5K to 10K | `redis-highmem-medium` | 4 | 41.6 GB |
+| 10K to 15K | `redis-highmem-medium` | 6 | 62.4 GB |
+| 15K to 20K | `redis-highmem-medium` | 8 | 83.2 GB |
 
-使用 [Memorystore for Redis Cluster](https://cloud.google.com/memorystore/docs/cluster/cluster-node-specification)，总容量等于节点类型乘以分片数，而不是由单一实例规格决定。3 个分片的 `redis-standard-small`（每节点可写 5.2GB）是合理的起点；3 个分片的 `redis-highmem-medium`（可写 10.4GB）可覆盖 1K 到 5K 一档；再往上应增加分片数而不是升级节点类型，这也是 Google 自己的性价比建议，因为单节点上 Redis 的性能并不会随 vCPU 数量线性扩展。`redis-shared-core-nano` 性能不稳定且没有 SLA，不要使用。通过 [Redis Cluster 配置](./caching_redis.md#redis-cluster)让 LiteLLM 连上集群即可。
+每个[节点](https://docs.cloud.google.com/memorystore/docs/cluster/cluster-node-specification)有 2 个 vCPU，扣除预留开销后有 10.4 GB 可写内存。请使用 [Redis Cluster 配置](./caching_redis.md#redis-cluster)，并采用[多可用区部署，为每个主分片配置一个副本](https://docs.cloud.google.com/memorystore/docs/cluster/create-instances)。
 
-</TabItem>
-</Tabs>
+### Azure Managed Redis
+
+这些 SKU 是内存容量的起点。每个 SKU 的分片数量由 Azure 管理。选定 SKU 之前，请先用压测验证吞吐量。
+
+| Target RPS | Balanced SKU | Memory | Usable memory |
+| --- | --- | --- | --- |
+| Up to 1K | `B10` | 12 GB | About 9.6 GB |
+| 1K to 5K | `B20` | 24 GB | About 19.2 GB |
+| 5K to 10K | `B50` | 60 GB | About 48 GB |
+| 10K to 20K | `B100` | 120 GB | About 96 GB |
+
+这些 [SKU 规格](https://azure.microsoft.com/en-us/pricing/details/managed-redis/)给出的是 Azure [预留 20%](https://learn.microsoft.com/en-us/azure/redis/plan-tiers-and-capacity#reserved-memory)之后的可用内存。如果瓶颈在吞吐量而内存尚有余量，请测试同后缀的 Compute Optimized SKU，例如用 `X50` 替代 `B50`。
+
+请启用[高可用性](https://learn.microsoft.com/en-us/azure/redis/overview#high-availability)。在支持可用区的区域，Azure 会把节点分布到多个可用区。
+
+## 容量规划
+
+### 功能容量
+
+请运行 Redis 7.0 或更新版本。为计数器、路由器状态、缓存的响应以及排队中的花费更新预留内存。响应缓存会随响应大小和保留时长增长，因此内存需求不能只看 RPS。
+
+正常运行期间应避免发生逐出（eviction）。逐出不仅会清掉缓存的响应，还可能清掉速率限制计数器或排队中的花费更新。如果使用了事务缓冲区，请配置受支持的持久化，并在故障转移时测试排队更新的恢复。
+
+在大约 1K RPS 或 10 个网关实例规模以上，请使用 [Redis 事务缓冲区](./prod.md#redis-%E4%BA%8B%E5%8A%A1%E7%BC%93%E5%86%B2%E5%8C%BA)来减轻 Postgres 的写入压力，并把队列的峰值大小计入 Redis 内存预算。
+
+### 连接预算
+
+每个网关 worker 都会打开一个 Redis 连接池。把连接池大小与托管服务的连接数上限对比时，请计入网关实例数的最大值。
+
+如果看到 `Got exception from REDIS No connection available`，请先检查客户端连接池，再考虑调整 Redis 规格。当连接池对负载而言太小时，调大 `cache_params` 中的 `max_connections`。
 
 ## 监控要点
 
-关注已用内存与 `maxmemory` 的对比以及逐出计数器，因为在这里逐出意味着悄无声息的正确性损失，而不只是缓存命中率下降。在 LiteLLM 一侧，有用的 Prometheus 指标包括：`litellm_redis_spend_update_queue_size` 和 `litellm_in_memory_spend_update_queue_size`，对应已入队但尚未写入的花费更新；`litellm_pod_lock_manager_size`，对应当前持有事务缓冲区落盘锁的 pod。客户端连接数同样值得留意：各家托管服务的每种实例规格都有连接数上限，而网关会按 worker 分别建立连接池。
+关注内存使用量与 `maxmemory` 的对比、逐出情况、命令延迟以及连接数。通过 `litellm_redis_spend_update_queue_size` 和 `litellm_in_memory_spend_update_queue_size` 查看排队中的花费更新。用 `litellm_pod_lock_manager_size` 检查当前哪个 pod 持有事务缓冲区的落盘锁。

@@ -1,6 +1,10 @@
 API reference | API 参考 | api-参考
-Agent tracing API | Agent 追踪 API | agent-追踪-api
-Upload to Lens | 上传到 Lens | 上传到-lens
-Read through LiteLLM | 通过 LiteLLM 读取 | 通过-litellm-读取
-Who can see which traces | 谁可以看到哪些追踪记录 | trace-access
-Lens API | Lens API | use-the-api
+List runs {#list-runs} | 列出运行 | list-runs
+Read a run {#read-a-run} | 读取一次运行 | read-a-run
+Read findings {#read-findings} | 读取发现结果 | read-findings
+Query traces with SQL {#query-traces} | 用 SQL 查询追踪记录 | query-traces
+Upload traces {#upload} | 上传追踪记录 | upload
+OTLP logs {#logs} | OTLP 日志 | logs
+Who can read traces {#access} | 谁可以读取追踪记录 | access
+Share a team's traces {#trace-access} | 共享团队的追踪记录 | trace-access
+Investigations API {#use-the-api} | 调查 API | use-the-api

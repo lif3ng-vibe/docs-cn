@@ -10,6 +10,8 @@ LiteLLM 支持的一系列特殊请求头。
 
 `x-litellm-timeout` Optional[float]：请求的超时时间，单位为秒。
 
+`x-litellm-priority` Optional[int]：请求在[调度器](../scheduler#%E8%BF%9B%E9%98%B6redis-%E7%BC%93%E5%AD%98)队列中的优先级。值越小越先执行，优先级高于请求体中的 `priority`。<SinceVersion v="1.109.0" />
+
 `x-litellm-stream-timeout` Optional[float]：等待响应第一个分块的超时时间，单位为秒，仅对流式请求生效。[演示视频](https://www.loom.com/share/8da67e4845ce431a98c901d4e45db0e5)
 
 `x-litellm-enable-message-redaction`：Optional[bool]：不把消息内容记录到日志集成，只追踪花费。[了解更多](./logging#脱敏消息与响应内容)
@@ -19,6 +21,8 @@ LiteLLM 支持的一系列特殊请求头。
 `x-litellm-num-retries`：Optional[int]：请求的重试次数。优先级高于请求体中的 `num_retries`、部署 `litellm_params` 中的 `num_retries`，以及 `litellm_settings` 中的 `num_retries`。[了解更多](../routing#num_retries-可以在哪里设置以哪个为准)
 
 `x-litellm-keepalive-seconds`：Optional[float]：当流式响应静默超过该秒数后，发送一个 SSE `: ping` 注释帧，以免看似空闲的连接被负载均衡器判定超时而断开。受部署的 `allow_client_keepalive_override` 设置约束；若部署未开启该选项，此请求头不生效。[了解更多](./timeout#为空闲流式连接发送保活心跳)
+
+`x-litellm-include-cost-in-streaming-usage`：Optional[bool]：只为这一条流（`/v1/messages`、Anthropic 与 OpenAI 透传端点）携带用量的那个事件加上 `cost` 字段，而无需为所有请求开启 `litellm_settings.include_cost_in_streaming_usage`。[了解更多](https://docs.litellm.ai/docs/completion/usage#proxy-include-cost-in-streaming-usage) <SinceVersion v="1.110.0" />
 
 `x-litellm-spend-logs-metadata`：Optional[str]：JSON 字符串，包含要写入花费日志的自定义元数据。示例：`{"user_id": "12345", "project_id": "proj_abc", "request_type": "chat_completion"}`。[了解更多](./cost_tracking)
 

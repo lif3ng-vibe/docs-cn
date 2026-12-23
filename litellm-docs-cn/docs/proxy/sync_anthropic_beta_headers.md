@@ -124,5 +124,5 @@ curl -X DELETE "https://your-proxy-url/schedule/anthropic_beta_headers_reload" \
 
 ## 相关阅读
 
-- [模型成本表同步](https://docs.litellm.ai/docs/proxy/keep_prices_up_to_date)——自动同步模型定价数据
+- [保持模型价格最新](https://docs.litellm.ai/docs/proxy/keep_prices_up_to_date)——自动同步模型定价数据
 - [Anthropic Beta Headers](../providers/anthropic.md)——使用 Anthropic beta 特性

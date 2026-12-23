@@ -58,11 +58,66 @@ export PROMETHEUS_MULTIPROC_DIR="/prometheus_multiproc"
 
 该目录由 Prometheus 客户端库用来存放可在多个 worker 进程之间共享的指标文件。请确保目录存在，且 LiteLLM 进程对它有写权限。
 
+## 通过 OTLP 推送指标以替代抓取
+
+默认情况下，`prometheus` 回调把所有序列都保存在 worker 内，并在 `/metrics` 上对外提供。多 worker 部署时，这些状态存放在 `PROMETHEUS_MULTIPROC_DIR`，随着每种新的标签组合不断增长，直到代理重启为止，而且每次抓取都要合并一次。设置 `prometheus_metrics_export_mode` 后，每个 worker 会改为通过 OTLP 把同一批指标推送给 OpenTelemetry Collector、带 OTLP 接收能力的 Datadog Agent，或任何其他 OTLP 接收端
+
+```yaml showLineNumbers title="config.yaml"
+litellm_settings:
+  callbacks: ["prometheus"]
+  prometheus_metrics_export_mode: otlp
+```
+
+```shell
+export OTEL_EXPORTER_OTLP_ENDPOINT="http://otel-collector:4318"
+```
+
+| 模式 | 代理的行为 |
+|---|---|
+| `prometheus`（默认） | 与之前完全一样，在 `/metrics` 上供抓取 |
+| `otlp` | 每个 worker 通过 OTLP 推送。`/metrics` 不再挂载，`PROMETHEUS_MULTIPROC_DIR` 也不会创建或使用 |
+| `both` | 既在 `/metrics` 上供抓取，也通过 OTLP 推送，便于迁移期间对比两者。内存占用与 `prometheus` 模式相同 |
+
+指标名、标签名以及 [配置指标与标签](#配置指标与标签) 中的各项设置在所有模式下都一样。计数器和直方图以 delta 时间性（delta temporality）推送：每次推送只携带自上次推送以来记录的数据，worker 事后会忘掉这些序列，聚合由接收端完成。计数器保留代理起的名字，不会像 Prometheus 抓取那样加上 `_total` 后缀。gauge 在每次推送时按当前值推送
+
+推送内容还包括代理在本回调之外记录的 `litellm_` 指标：[`litellm_in_flight_requests`](#pod-健康指标)、带 Redis 熔断器的 `prometheus_system` 服务指标，以及启用相应功能时的准入控制、花费日志清理、记账（accounting）和 Lens 导出指标。
+
+每个 worker 独立推送，并用资源属性 `service.name`（`OTEL_SERVICE_NAME`，默认 `litellm`）和 `service.instance.id`（`<hostname>:<pid>`）标识自己。计数器、直方图和每 worker 的 gauge `litellm_in_flight_requests` 要跨实例求和。剩余预算这类 gauge 会被每个见过它的 worker 上报，因此查询时请用 `max` 或取跨实例的最新值
+
+导出器读取标准的 OpenTelemetry 变量
+
+| 变量 | 默认值 | 含义 |
+|---|---|---|
+| `OTEL_EXPORTER_OTLP_ENDPOINT` 或 `OTEL_EXPORTER_OTLP_METRICS_ENDPOINT` | `http://localhost:4318` | 推送目标地址 |
+| `OTEL_EXPORTER_OTLP_PROTOCOL` 或 `OTEL_EXPORTER_OTLP_METRICS_PROTOCOL` | `http/protobuf` | 设为 `grpc` 即使用 gRPC |
+| `OTEL_EXPORTER_OTLP_HEADERS` | 无 | 每次推送附带的请求头 |
+| `OTEL_METRIC_EXPORT_INTERVAL` | `60000` | 两次推送之间间隔的毫秒数。值小于 `1000` 或不是有限数字时会被忽略，并使用默认值 |
+
+在 `otlp` 模式下，`prometheus_metrics_max_series_per_metric` 对计数器和直方图按单个推送窗口统计序列数，同样有 `other` 溢出序列；`prometheus_metrics_ttl_seconds` 则可配合任意数量的 worker 使用。gauge 是 worker 在两次推送之间唯一保留的状态，因此在 `otlp` 模式下，超过 `3600` 秒未写入的 gauge 默认会被丢弃，这样 worker 就不会继续推送已闲置密钥、团队和用户的预算与速率限制 gauge。设置 `prometheus_metrics_ttl_seconds` 可以调整这个窗口。在 `both` 模式下，除非设置了 TTL，否则不会有任何 gauge 过期，与抓取模式一致
+
+下表中每一项设置，`both` 模式都保持抓取模式的行为，差异只出现在 `otlp` 模式
+
+| 设置 | `otlp` 模式 |
+|---|---|
+| [指标与标签过滤](#配置指标与标签)、`prometheus_exclude_metrics`、`prometheus_exclude_labels`、自定义标记与元数据标签、延迟桶 | 与抓取模式相同 |
+| `prometheus_metrics_max_series_per_metric` | 按 worker 而非按代理实例计数；对计数器和直方图按推送窗口计数 |
+| `prometheus_metrics_ttl_seconds` | 仅作用于 gauge，默认 `3600`。计数器和直方图只存活一个推送窗口，因此无需 TTL 就会被移除 |
+| `prometheus_metrics_cleanup_interval_seconds` | 不用于 gauge 过期判断，过期检查在每次推送时进行 |
+| `prometheus_end_user_metrics_max_series_per_metric`、`prometheus_end_user_metrics_ttl_seconds` | 生效。若上限或 TTL 在推送前移除了当前推送窗口内记录的某个 `end_user` 序列，该序列不会被推送 |
+| `prometheus_initialize_budget_metrics` | 生效；预算 gauge 会被推送 |
+| `--prometheus_metrics_port`、`PROMETHEUS_METRICS_PORT` | 启动时被忽略并给出警告，因为没有抓取可供服务 |
+| `require_auth_for_metrics_endpoint` | 无效，因为 `/metrics` 未挂载 |
+| `PROMETHEUS_MULTIPROC_DIR` | 被忽略 |
+
+对计数器和直方图而言，推送值与抓取值一致，除缺少 `_total` 后缀外还有以下差异。针对 `_total` 名称编写的仪表板或告警，需要接收端补回该后缀，或者改写查询。从未被写入过的 gauge 不会出现在推送中，而抓取会把它显示为 `0`。`prometheus_exclude_metrics` 会把 `litellm_in_flight_requests` 从推送中移除，但抓取中仍然保留
+
+推送失败会被记录日志，其窗口直接丢弃；worker 不会为重试而缓冲数据。接收端必须支持 delta 时间性：OpenTelemetry Collector 和 Datadog Agent 都支持。直接摄取 OTLP 的 Prometheus 服务器需要启用自身的 delta-to-cumulative 功能，或在前面放一个带 `deltatocumulative` processor 的 Collector
+
 ## 将 Prometheus 抓取与推理流量隔离
 
 默认情况下，LiteLLM 在代理端口上渲染 `/metrics`，用的是与推理请求相同的一批 Uvicorn worker。多 worker 部署下，每次抓取都会跨 worker 聚合 Prometheus 数据。因此，规模大或基数（cardinality）高的指标集会在承接请求的 worker 上消耗 CPU，并推高长尾延迟。
 
-LiteLLM v1.101.0 及以上版本可以改由一个专用进程提供同一套指标。配置 `--prometheus_metrics_port` 或 `PROMETHEUS_METRICS_PORT`，再让 Prometheus 改抓该端口即可。代理端口上原有的 `/metrics` 路由出于兼容考虑仍然保留，因此你可以在不打断推理流量的情况下迁移抓取目标。
+LiteLLM 可以改由一个专用进程提供同一套指标 <SinceVersion v="1.101.0" />。配置 `--prometheus_metrics_port` 或 `PROMETHEUS_METRICS_PORT`，再让 Prometheus 改抓该端口即可。代理端口上原有的 `/metrics` 路由出于兼容考虑仍然保留，因此你可以在不打断推理流量的情况下迁移抓取目标。
 
 必须启用 `prometheus` 回调。配置专用端口后，LiteLLM 会在需要时创建 `PROMETHEUS_MULTIPROC_DIR`，把指标进程绑定到代理的 `--host`，并随代理一起停止该进程。
 
@@ -84,30 +139,18 @@ scrape_configs:
 ### 部署配置
 
 <Tabs>
-<TabItem value="helm" label="Helm: litellm-helm">
-
-```yaml title="values.yaml"
-metricsServer:
-  enabled: true
-  port: 4001
-
-serviceMonitor:
-  enabled: true
-```
-
-Chart 会创建一个专用的 `<release>-litellm-metrics` `ClusterIP` Service，并把 ServiceMonitor 指向它。主 Service 保持不变，`service.type` 为 `LoadBalancer` 时也不例外。`metricsServer.port` 必须与 `service.port` 不同。
-
-</TabItem>
-<TabItem value="helm-componentized" label="Helm：组件化">
+<TabItem value="helm" label="Helm">
 
 ```yaml title="values.yaml"
 gateway:
   metricsServer:
     enabled: true
     port: 4001
+  serviceMonitor:
+    enabled: true
 ```
 
-Chart 以 sidecar 方式运行指标服务器，与网关共享 Prometheus 多进程数据，并通过专用的 `<release>-litellm-gateway-metrics` `ClusterIP` Service 暴露监听端口；请配置 Prometheus 去发现这个私有 Service。网关 Service 保持不变。
+[LiteLLM chart](https://docs.litellm.ai/docs/proxy/deploy/helm) 在组件化与单体两种模式下都使用这些 values。它用共享镜像运行一个 sidecar，并暴露一个私有的指标 `ClusterIP` Service。ServiceMonitor 依赖 Prometheus Operator，并指向该 Service。请让指标端口与网关的服务端口保持分开。
 
 </TabItem>
 <TabItem value="aws" label="Terraform: AWS">
@@ -161,9 +204,9 @@ curl -fsS http://litellm:4001/metrics/ | head
 |--------------------------------------------------|----------------------------------------------------------------------|----------------------------------------------------|
 | `litellm_input_cached_tokens_metric`             | `prompt_tokens_details.cached_tokens`                                | OpenAI 提示缓存、Anthropic `cache_read_input_tokens`、DeepSeek `prompt_cache_hit_tokens` |
 | `litellm_input_cache_creation_tokens_metric`     | `prompt_tokens_details.cache_creation_tokens`                        | Anthropic `cache_creation_input_tokens`（提示缓存写入） |
-| `litellm_input_audio_tokens_metric`              | `prompt_tokens_details.audio_tokens`                                 | OpenAI `gpt-4o-audio-*`、Gemini 音频输入       |
+| `litellm_input_audio_tokens_metric`              | `prompt_tokens_details.audio_tokens`                                 | OpenAI `gpt-audio-1.5`、Gemini 音频输入       |
 | `litellm_output_reasoning_tokens_metric`         | `completion_tokens_details.reasoning_tokens`                         | OpenAI `o1-*` / `o3-*`、Anthropic 扩展思考（extended thinking） |
-| `litellm_output_audio_tokens_metric`             | `completion_tokens_details.audio_tokens`                             | OpenAI `gpt-4o-audio-*` 音频输出              |
+| `litellm_output_audio_tokens_metric`             | `completion_tokens_details.audio_tokens`                             | OpenAI `gpt-audio-1.5` 音频输出              |
 
 PromQL 示例，模型组的缓存命中率：
 
@@ -250,6 +293,16 @@ sum by (requested_model) (rate(litellm_output_tokens_metric_total[5m]))
 | `litellm_remaining_api_key_tokens_for_model`                | LiteLLM 虚拟 API 密钥的剩余 token 数，仅当该虚拟密钥设置了按模型的 token 限制（tpm）时上报。标签：`"hashed_api_key", "api_key_alias", "model", "model_id"` |
 
 
+### 动态速率限制器
+
+当 `dynamic_rate_limiter_v3` 与 `prometheus` 回调一起运行时上报。这些数值如何计算，见 [动态速率限制](./dynamic_rate_limit.md#%E4%BB%BD%E9%A2%9D%E4%B8%8E%E9%99%90%E6%B5%81%E7%9A%84-prometheus-%E6%8C%87%E6%A0%87)。份额持有者可以是团队、密钥或客户组织，每条序列只填充其持有者的标签。
+
+| 指标名          | 说明                          |
+|----------------------|--------------------------------------|
+| `litellm_dynamic_limiter_share_tokens` | 份额持有者在当前窗口内对该模型的 token 份额，以其最近一次结算请求时的状态为准。标签：`"model_group", "team", "team_alias", "hashed_api_key", "api_key_alias", "customer_org_id", "customer_org_alias", "priority"` |
+| `litellm_dynamic_limiter_borrowed_tokens` | 份额持有者本窗口内超出份额使用的 token 数，低于份额时为 `0`。标签：`"model_group", "team", "team_alias", "hashed_api_key", "api_key_alias", "customer_org_id", "customer_org_alias", "priority"` |
+| `litellm_dynamic_limiter_throttled_total` | 动态速率限制器拒绝的请求数。`reason` 是调用方收到的 429 响应中 `rate_limited_by` 头的取值：`model_per_team_saturated`、`model_per_team_max_borrow_multiple`、与之对应的 `model_per_key_*` 与 `model_per_customer_org_*`，或 `priority_class_share_saturated`。标签：`"model_group", "team", "team_alias", "hashed_api_key", "api_key_alias", "customer_org_id", "customer_org_alias", "priority", "rate_limit_type", "reason"` |
+
 ### 启动时初始化预算指标
 
 如果希望 litellm 无论密钥、团队有没有在收请求，都上报全部密钥和团队的预算指标，就在 `config.yaml` 中把 `prometheus_initialize_budget_metrics` 设为 `true`。
@@ -319,6 +372,21 @@ curl http://localhost:4000/health/backlog \
 - `S3Logger` - S3 冷存储失败
 - `langfuse` - Langfuse 日志失败
 - `otel` -  OpenTelemetry 日志失败
+- `audit_log_database` - 代理重试约 30 秒后仍无法把审计日志条目保存到自身数据库时的失败，每条丢失的条目计一次 <SinceVersion v="1.113.0" />
+
+### SpendLogs 记账投递指标
+
+<SinceVersion v="1.110.0" /> 当 `prometheus-client` 已安装、`LITELLM_ACCOUNTING_DELIVERY_ENABLED` 未设为 `false`，且进程会消费 `LiteLLM_SpendLogDelivery`（设置了 `general_settings.use_spend_logs_ledger: true`、运行在 Rust 网关之后，或存储过一次客户用量投递）时，由后台 SpendLogs 记账投递 worker 上报。`use_spend_logs_ledger` 未设置或为 `false`、且不处理任何客户用量请求的代理永远不会运行该 worker，也不会更新这些指标。
+
+| 指标名 | 类型 | 说明 |
+|---|---|---|
+| `litellm_accounting_pending` | Gauge | 等待写入密钥、团队、用户和每日花费总额的 SpendLogs 投递数。多 worker 时上报存活 worker 中的最大值（`livemax`）。 |
+| `litellm_accounting_parked` | Gauge | 反复失败后被搁置（parked）的 SpendLogs 投递数（自 <SinceVersion v="1.112.6" /> 起，失败的批次整体按 4 秒、8 秒重试，任何可记录错误失败 3 次后搁置全部行；无法解码的负载立即搁置）（`livemax`）。 |
+| `litellm_accounting_oldest_pending_seconds` | Gauge | 最老一条待处理 SpendLogs 投递的时长（秒）（`livemax`）。 |
+| `litellm_accounting_batch_seconds` | Histogram | SpendLogs 投递 worker 每次刷新的耗时（秒）。 |
+| `litellm_accounting_batch_deliveries` | Gauge | `LiteLLM_SpendLogDelivery` 中保留的批次投递数，按存储检查节奏更新（`livemax`）。 |
+| `litellm_accounting_delivery_table_bytes` | Gauge | `LiteLLM_SpendLogDelivery` 表的大小（字节），按存储检查节奏更新（`livemax`）。 |
+| `litellm_accounting_deferred_deliveries_total` | Counter | <SinceVersion v="1.112.5" /> 因锁竞争或拆分上限而留待后续刷新的 SpendLogs 投递数，每次有投递被推迟时递增一次。 |
 
 ## 防护栏指标
 
@@ -327,8 +395,21 @@ curl http://localhost:4000/health/backlog \
 | 指标名          | 说明                          |
 |----------------------|--------------------------------------|
 | `litellm_guardrail_requests_total` | 防护栏调用总次数。标签：`"guardrail_name", "status", "hook_type"` |
+| `litellm_guardrail_actions_total` | 采取的防护栏动作总数（`masked`、`blocked`、`passed`、`flagged`、`intervened` 或 `error`）。默认标签：`"guardrail_name", "action", "team_alias", "hook_type"`。可选标签：`"pattern_name"`、`"api_key_alias"`。 |
 | `litellm_guardrail_errors_total` | 防护栏执行过程中遇到的错误总数。标签：`"guardrail_name", "error_type", "hook_type"` |
 | `litellm_guardrail_latency_seconds` | 防护栏执行延迟（秒）的直方图。标签：`"guardrail_name", "status", "error_type", "hook_type"` |
+
+默认情况下，`litellm_guardrail_actions_total` 不包含 `pattern_name` 和 `api_key_alias`，以便在高流量代理上把序列基数控制在有限范围内；即使一次运行匹配了多个模式，也只计一次。要纳入 `pattern_name`（每个匹配到的不同模式各递增一次）或 `api_key_alias`，通过 `prometheus_guardrail_action_include_labels` 开启：
+
+```yaml
+litellm_settings:
+  callbacks: ["prometheus"]
+  prometheus_guardrail_action_include_labels:
+    - pattern_name
+    - api_key_alias
+```
+
+`prometheus_guardrail_action_include_labels` 中出现任何未知标签都会在启动时抛出 `ValueError`。全局的 `prometheus_exclude_labels` 仍然在此之后生效。
 
 ## MCP 网关指标
 
@@ -950,11 +1031,11 @@ histogram_quantile(0.95, sum by (le) (rate(litellm_postgres_latency_bucket[5m]))
 
 ## 🔥 LiteLLM 维护的 Grafana 仪表板
 
-针对本页的 `litellm_*` 指标，LiteLLM 维护了两个 Grafana 仪表板，均位于 [`cookbook/litellm_proxy_server/grafana_dashboard`](https://github.com/BerriAI/litellm/tree/main/cookbook/litellm_proxy_server/grafana_dashboard) 文件夹中。在 **Dashboards > New > Import** 中导入 JSON，并在提示时选择你的 Prometheus 数据源即可
+针对本页的 `litellm_*` 指标，LiteLLM 维护了两个 Grafana 仪表板，均位于 [`litellm/integrations/prometheus_helpers/grafana_dashboards`](https://github.com/BerriAI/litellm/tree/main/litellm/integrations/prometheus_helpers/grafana_dashboards) 文件夹中。在 **Dashboards > New > Import** 中导入 JSON，并在提示时选择你的 Prometheus 数据源即可
 
-[All Prometheus Metrics 仪表板](https://github.com/BerriAI/litellm/tree/main/cookbook/litellm_proxy_server/grafana_dashboard/dashboard_all_metrics) 为上面表格中的每个指标都提供了一个面板，并按主题分组：流量、延迟、花费与 Token、缓存、部署、速率限制、预算、防护栏（guardrails）、MCP、托管文件与批处理、用户与团队，另加 `prometheus_system` 服务指标和数据库事务队列大小。未启用的功能对应的面板会保持空白；其 [readme](https://github.com/BerriAI/litellm/blob/main/cookbook/litellm_proxy_server/grafana_dashboard/dashboard_all_metrics/readme.md) 列出了每一行分别需要开启哪些配置项
+[All Prometheus Metrics 仪表板](https://github.com/BerriAI/litellm/tree/main/litellm/integrations/prometheus_helpers/grafana_dashboards/dashboard_all_metrics) 为上面表格中的每个指标都提供了一个面板，并按主题分组：流量、延迟、花费与 Token、缓存、部署、速率限制、预算、防护栏（guardrails）、MCP、托管文件与批处理、用户与团队，另加 `prometheus_system` 服务指标和数据库事务队列大小。未启用的功能对应的面板会保持空白；其 [readme](https://github.com/BerriAI/litellm/blob/main/litellm/integrations/prometheus_helpers/grafana_dashboards/dashboard_all_metrics/readme.md) 列出了每一行分别需要开启哪些配置项
 
-[v2 仪表板](https://github.com/BerriAI/litellm/tree/main/cookbook/litellm_proxy_server/grafana_dashboard/dashboard_v2) 是一个紧凑视图，按模型组（model group）展示请求速率、失败数、延迟以及剩余请求与剩余 Token 仪表盘，如下所示
+[v2 仪表板](https://github.com/BerriAI/litellm/tree/main/litellm/integrations/prometheus_helpers/grafana_dashboards/dashboard_v2) 是一个紧凑视图，按模型组（model group）展示请求速率、失败数、延迟以及剩余请求与剩余 Token 仪表盘，如下所示
 
 
 <Image img={require('../../img/grafana_1.png')} />
@@ -974,7 +1055,7 @@ histogram_quantile(0.95, sum by (le) (rate(litellm_postgres_latency_bucket[5m]))
 
 ## `/metrics` 端点的身份验证
 
-**默认情况下，`/metrics` 需要 LiteLLM API 密钥身份验证**（自 v1.85.0 起）。
+**自 v1.85.0 起，`/metrics` 默认需要 LiteLLM API 密钥身份验证**。
 
 对于 Prometheus，请在抓取配置（scrape config）中添加 `authorization`：
 

@@ -37,6 +37,34 @@ general_settings:
 
 <Image img={require('../../img/ui_request_logs_content.png')}/>
 
+如果不想把这些内容存入数据库，Logs 页面也可以改为从 [Azure Blob Storage](./logging#%E5%9C%A8-logs-%E9%A1%B5%E9%9D%A2%E6%9F%A5%E7%9C%8B%E8%AF%B7%E6%B1%82%E4%B8%8E%E5%93%8D%E5%BA%94%E5%86%85%E5%AE%B9) 加载 <SinceVersion v="1.115.0" />
+
+存储的内容默认会对已知的 token 形态机密做脱敏。具体覆盖哪些模式以及如何退出，参见[花费日志中的 Token 脱敏](https://docs.litellm.ai/docs/proxy/token_redaction_spend_logs)。发给提供商的请求与返回给客户端的响应不受影响。
+
+### 为单个密钥或团队关闭提示词存储
+
+即使代理整体开启了提示词存储，也仍然可以让单个密钥或整个团队的花费日志不记录请求与响应内容：在该密钥或团队的 `metadata` 中设置 `store_prompts_in_spend_logs: false`。
+
+```bash
+# one key
+curl -X POST 'http://0.0.0.0:4000/key/update' \
+  -H "Authorization: Bearer $LITELLM_MASTER_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"key": "sk-...", "metadata": {"store_prompts_in_spend_logs": false}}'
+
+# every key on a team
+curl -X POST 'http://0.0.0.0:4000/team/update' \
+  -H "Authorization: Bearer $LITELLM_MASTER_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"team_id": "my-team", "metadata": {"store_prompts_in_spend_logs": false}}'
+```
+
+也可以在管理界面（Admin UI）的创建密钥、编辑密钥、创建团队和编辑团队表单里，使用 "Store prompts in spend logs" 开关。
+
+受限密钥发起的请求仍会写入一条包含成本、Token 数与身份信息的花费日志，只是其中的 `proxy_server_request` 与 `response` 为空。覆盖范围包括对话、透传、排队与失败的请求，以及由 LiteLLM 执行的批处理行。
+
+只要密钥或其所属团队中任意一方设置为 `false`，提示词就不会被存储。密钥设置为 `true` 无法覆盖团队设置的 `false`，客户端也无法通过请求 `metadata` 或 `litellm-disable-message-redaction` 请求头重新开启存储。当代理整体关闭存储时，在密钥或团队上设置 `true` 也不会启用存储。与[消息脱敏](./logging.md#%E8%84%B1%E6%95%8F%E6%B6%88%E6%81%AF%E4%B8%8E%E5%93%8D%E5%BA%94%E5%86%85%E5%AE%B9)不同，该设置只影响花费日志；其他日志回调仍会收到这些内容。
+
 ## 追踪工具调用
 
 查看对话补全（completion）请求中提供了哪些工具、哪些被实际调用。
@@ -109,6 +137,8 @@ general_settings:
       - usage_object
       - cost_breakdown
 ```
+
+`include` 列表会丢弃所有未被列出的键，包括只有部分行才携带的键，例如[镜像调用](https://docs.litellm.ai/docs/traffic_mirroring#find-mirrored-calls-in-logs)上的 `is_silent_experiment`。
 
 不设置该项时默认写入全部键。同时设置两个列表、两个都不设、给出不属于 `LiteLLM_SpendLogs.metadata` 字段的键名，或使用 `usage_object.cache_read_input_tokens` 这类点分路径，都会让代理在启动时直接报错退出。`status` 与 `cold_storage_object_key` 始终写入，无法排除。该设置也支持免重启修改：通过 `POST /config/field/update` 接口携带 `config_type: general_settings`，接口会以 400 拒绝同样的非法值
 

@@ -1,10 +1,39 @@
+---
+keywords: [command line, litellm command, run proxy, pip, uv, without docker, litellm proxy]
+---
+
 import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+import NavigationCards from '@site/src/components/NavigationCards';
+import GitHubSourceCard from '@site/src/components/GitHubSourceCard';
 
-# CLI 快速上手
+# 使用 litellm CLI 启动代理
 
-通过 CLI 快速搭建 LiteLLM 代理。
+把 LiteLLM 安装为 Python 包，然后用 `litellm` 命令启动代理。若想改用容器方式运行，参见[快速上手（Docker）](./docker_quick_start)。
+
+<GitHubSourceCard
+  items={[
+    {
+      title: 'Starter proxy_config.yaml',
+      path: 'litellm/proxy/proxy_config.yaml',
+      description: 'Inspect a reference proxy configuration file directly in the repository.',
+      href: 'https://github.com/BerriAI/litellm/blob/main/litellm/proxy/proxy_config.yaml',
+    },
+    {
+      title: 'Quickstart Docker Compose',
+      path: 'docker-compose.quickstart.yml',
+      description: 'View the containerized proxy and PostgreSQL quickstart stack on GitHub.',
+      href: 'https://github.com/BerriAI/litellm/blob/main/litellm/deploy/docker/docker-compose.quickstart.yml',
+    },
+  ]}
+/>
+
+:::tip 在找 `lite` 命令？
+
+`lite` 用于连接一个已经在运行的网关，可以管理模型和密钥，或让 Claude Code、Codex、OpenCode 通过该网关运行。参见 [lite CLI](./management_cli)。
+
+:::
 
 LiteLLM Server（LLM 网关）提供以下能力：
 
@@ -17,10 +46,10 @@ $ uv tool install 'litellm[proxy]'
 ```
 
 :::warning[最低 Python 版本]
-LiteLLM 1.84.0 及以上版本要求 Python {{python_min_version}} 或更高（`requires-python >={{python_min_version}}`）。`uv tool install` 会自动准备一个兼容的 Python，帮你满足这一要求；而直接 `pip install 'litellm[proxy]'` 不会。在较旧的解释器上，pip 会静默降级解析到最后一个仍允许该解释器的版本（旧下限对应 1.83.9），且不报任何错误。如果发现依赖被固定到了旧版本，请检查 `python --version`，升级到 {{python_min_version}}+（或改用 uv）后重新安装。
+LiteLLM 1.84.0 及以上版本要求 Python {{python_min_version}} 或更高（`requires-python >={{python_min_version}}`）。`uv tool install` 会自动准备一个兼容的 Python，帮你满足这一要求；而直接 `pip install 'litellm[proxy]'` 不会。在较旧的解释器上，pip 会静默降级解析到最后一个仍允许该解释器的版本（旧下限对应 1.83.9），且不报任何错误。如果发现依赖被固定到了旧版本，请检查 `python --version`，升级到 {{python_min_version}}+（或改用 uv）后重新安装。{/* keep-version-note */}
 :::
 
-## 快速上手：LiteLLM 代理 CLI
+## 启动代理
 
 运行以下命令启动 litellm 代理
 ```shell
@@ -310,18 +339,12 @@ print(response)
 <TabItem value="langchain" label="Langchain">
 
 ```python
-from langchain.chat_models import ChatOpenAI
-from langchain.prompts.chat import (
-    ChatPromptTemplate,
-    HumanMessagePromptTemplate,
-    SystemMessagePromptTemplate,
-)
-from langchain.schema import HumanMessage, SystemMessage
+from langchain_openai import ChatOpenAI
+from langchain_core.messages import HumanMessage, SystemMessage
 
 chat = ChatOpenAI(
     openai_api_base="http://0.0.0.0:4000", # set openai_api_base to the LiteLLM Proxy
-    model = "{{openai_small}}",
-    temperature=0.1
+    model = "{{openai_small}}"
 )
 
 messages = [
@@ -332,7 +355,7 @@ messages = [
         content="test from litellm. tell me why it's amazing in 1 sentence"
     ),
 ]
-response = chat(messages)
+response = chat.invoke(messages)
 
 print(response)
 ```
@@ -429,7 +452,7 @@ print(message.content)
 
 
 
-## 📖 代理端点 - [Swagger 文档](https://docs.litellm.ai/api-reference/)
+## 📖 代理端点 - [API 参考](https://docs.litellm.ai/api-reference/)
 - POST `/chat/completions` - 对话补全端点，可调用 100 多种 LLM
 - POST `/completions` - 补全端点
 - POST `/embeddings` - 嵌入端点，适用于 Azure、OpenAI、Huggingface 端点
@@ -467,3 +490,47 @@ export LITELLM_LOG=ERROR
 ```
 
 `LITELLM_LOG` 必须是有效的 Python 日志级别（`DEBUG`、`INFO`、`WARNING`、`ERROR`、`CRITICAL`）。设为 `None` 会导致 `import litellm` 失败。
+
+## 添加虚拟密钥与管理界面
+
+本页中的命令启动代理时没有连接数据库。要创建虚拟密钥（virtual key）、追踪花费并使用[管理界面（Admin UI）](/docs/proxy/ui)，请在 `config.yaml` 的 `general_settings` 下添加 `database_url`。密钥与预算的用法参见[虚拟密钥](/docs/proxy/virtual_keys)。如果想用一条命令同时启动代理、数据库和管理界面，请使用[快速上手](/docs/proxy/docker_quick_start)。
+
+## 后续步骤
+
+<NavigationCards
+columns={3}
+items={[
+  {
+    title: "Make LLM requests",
+    description: "Point LiteLLM or OpenAI-compatible clients to the gateway.",
+    to: "/docs/proxy/user_keys",
+  },
+  {
+    title: "Model config",
+    description: "Add more models and gateway settings.",
+    to: "/docs/proxy/configs",
+  },
+  {
+    title: "Virtual keys",
+    description: "Create keys, budgets, and access controls.",
+    to: "/docs/proxy/virtual_keys",
+  },
+  {
+    title: "Add logging",
+    description: "Capture logs, spend, and traces.",
+    to: "/docs/proxy/logging",
+  },
+  {
+    title: "Load balance",
+    description: "Route across deployments, regions, or providers.",
+    to: "/docs/proxy/load_balancing",
+  },
+  {
+    title: "Add guardrails",
+    description: "Add safety checks and policy enforcement.",
+    to: "/docs/proxy/guardrails/quick_start",
+  },
+]}
+/>
+
+如果你只需要从单个应用调用模型，不需要集中式认证或共享基础设施，请改用 [SDK 快速上手](/docs/learn/sdk_quickstart)。

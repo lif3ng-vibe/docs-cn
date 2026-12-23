@@ -41,21 +41,23 @@ LiteLLM 采用与 [Bedrock Mantle 端点](https://docs.aws.amazon.com/bedrock/la
 在请求发送给提供商之前：
 
 1. 根据请求体（`messages`、`prompt` 或 Responses 的 `input`）**估算输入 Token 数**。
-2. **确定有效输出上限**——即配额检查时代替 `max_tokens` 使用的值：
+2. **确定输出预留量**——即在响应返回之前按 `otpm` 占用的输出 Token 数：
 
-| 优先级 | 来源 | 示例（`openai.gpt-oss-120b`） |
+| 优先级 | 来源 | 示例（`openai.gpt-oss-120b`，`otpm: 100000`） |
 | --- | --- | --- |
-| 1 | 请求中的 `max_tokens` 或 `max_completion_tokens` | 客户端发送 `max_tokens: 1024` → 使用 `1024` |
-| 2 | 模型映射中的 `max_output_tokens`（回退到 `max_tokens`） | 客户端未设上限 → 使用模型卡片中的 `32768` |
-| 3 | 硬编码默认值 | 未知模型 → `4096` |
+| 1 | 请求中的 `max_tokens`、`max_completion_tokens` 或 `max_output_tokens` | 客户端发送 `max_tokens: 1024`，则预留 `1024` |
+| 2 | 部署上的 `litellm_params.max_tokens` 或 `max_completion_tokens`（Responses 请求则为 `max_output_tokens`），且低于默认值时 | 部署设置 `max_tokens: 2000`，则预留 `2000` |
+| 3 | 默认值，取模型 `max_output_tokens`（未映射模型为 `4096`）与 `otpm` 的四分之一两者中较小者 | 未设上限，则预留 `25000`，因为 `otpm` 的四分之一低于模型卡片中的 `32768` |
 
-3. **ITPM 检查**：按部署的 ITPM 限额预留 `estimated_input + effective_output_cap`。若准入后将超出限额，返回 `429` 拦截。
-4. **OTPM 检查**：确认 `current_otpm + effective_output_cap` 不超过 OTPM 限额。若将超出 OTPM，则回滚 ITPM 预留并返回 `429`。
+3. **ITPM 检查**：按部署的 ITPM 限额预留 `estimated_input`。若预留后将超出限额，返回 `429` 拦截。
+4. **OTPM 检查**：按部署的 OTPM 限额预留该输出预留量。若将超出 OTPM，则回滚 ITPM 预留并返回 `429`。
 
-这与 Mantle 的行为一致：客户端未传 `max_tokens` 时，LiteLLM 按模型的**最大输出容量**计算，而不是其输入上下文窗口。这正是大模型在缺省 `max_tokens` 时会预留大量 ITPM/OTPM 余量的原因。
+请求级上限会全额预留，即使它高于默认值。部署级上限只会压低预留量，因为路由器会在每一次没有自带上限的调用上发送该值。<SinceVersion v="1.109.0" />
+
+当部署的模型上限高于 `otpm` 的四分之一时，默认值允许 4 个不带输出上限的请求同时运行。这些请求的长回答可能把一分钟内的真实输出推高到 `otpm` 之上，因为计数器只在每个响应返回时才修正。可设置 `NO_MAX_TOKENS_TPM_RESERVATION_FRACTION` 来调整这个四分之一比例，取值范围为 `0.01` 到 `1`。取 `1` 表示最多预留整个 `otpm`，当模型上限高于 `otpm` 时，每分钟大约只放行一个这样的请求。<SinceVersion v="1.109.0" />
 
 :::tip
-把 `max_tokens`（Responses 中为 `max_output_tokens`）设置为接近你预期的补全大小。Mantle 和 LiteLLM 都会在响应返回后向下对账，但在调用结束前，过高的默认上限仍会占住并发请求的额度。
+把 `max_tokens`（Responses 中为 `max_output_tokens`）设置为接近你预期的补全大小。LiteLLM 会在响应返回后修正计数器，但在调用结束前，较大的上限仍会占住并发请求的 OTPM 容量。
 :::
 
 ### 调用后（对账）
@@ -64,32 +66,34 @@ LiteLLM 采用与 [Bedrock Mantle 端点](https://docs.aws.amazon.com/bedrock/la
 
 | 计数器 | 记录内容 |
 | --- | --- |
-| **ITPM** | 用 `billable_input + completion_tokens` 替换调用前的预留值，其中 `billable_input = prompt_tokens - cached_tokens` |
-| **OTPM** | 加上实际的 `completion_tokens` |
+| **ITPM** | 用可计费输入 `prompt_tokens - cached_tokens` 替换调用前的预留值。Anthropic 的 `/v1/messages` 用量按 `input_tokens` 加缓存写入计算，不含缓存读取 |
+| **OTPM** | 用实际的 `completion_tokens` 替换调用前的预留值 |
 
-如果请求在完成前**失败**，ITPM 预留会被退还；OTPM 不扣减。
+退还的额度回到持有预留的那个分钟。超出预留的用量会计入响应结束的那个分钟，因此一个 12:00:59 开始、12:01:20 结束的调用，其多出的 Token 计入 12:01。<SinceVersion v="1.109.0" />
+
+如果请求**失败**，两类预留都会退还，每次失败的重试或回退尝试各退一次。未报告用量的响应会保留其预留直到该分钟结束。
 
 ### 计算示例
 
-向 `bedrock_mantle/openai.gpt-oss-120b`（`max_output_tokens: 32768`）发起不带 `max_tokens` 的请求，`itpm: 500000`：
+向 `bedrock_mantle/openai.gpt-oss-120b`（`max_output_tokens: 32768`）发起不带 `max_tokens` 的请求，`itpm: 500000`、`otpm: 100000`：
 
-| 步骤 | 计算 | ITPM 用量 |
+| 步骤 | ITPM 用量 | OTPM 用量 |
 | --- | --- | --- |
-| 调用前预留 | 估算输入 `12` + 输出上限 `32768` | 预留 `32780` |
-| 响应 | `prompt_tokens=10`、`completion_tokens=150`、无缓存 | — |
-| 调用后对账 | `10 + 150` | 最终 `160` |
+| 调用前预留 | 估算输入 `12` | `25000`，即 `otpm` 的四分之一 |
+| 响应 | `prompt_tokens=10`、无缓存 | `completion_tokens=150` |
+| 调用后对账 | 最终 `10` | 最终 `150` |
 
-不带显式 `max_tokens` 时，调用前的占用量远大于最终扣减量，这正是 Mantle 文档描述的配额预留行为。
+不带显式 `max_tokens` 时，调用前的占用量远大于最终扣减量。`otpm` 同时最多容纳 4 个这样的请求，而每个完成的请求都会释放其预留的剩余额度，供同一分钟内的下一个请求使用。
 
 ## 工作原理
 
 | 阶段 | ITPM | OTPM |
 | --- | --- | --- |
-| **调用前** | 预留 `estimated_input + effective_output_cap` | 检查 `current_otpm + effective_output_cap` |
-| **调用后** | 对账为 `billable_input + completion_tokens` | 加上实际的 `completion_tokens` |
-| **失败** | 退还 ITPM 预留 | 不扣减 OTPM |
+| **调用前** | 预留 `estimated_input` | 预留输出预留量 |
+| **调用后** | 对账为可计费输入 | 对账为实际的 `completion_tokens` |
+| **失败** | 退还 ITPM 预留 | 退还 OTPM 预留 |
 
-**缓存的提示词 Token**（`prompt_tokens_details.cached_tokens`）在响应后不计入 ITPM 计费。
+**缓存的提示词 Token**（`prompt_tokens_details.cached_tokens`，Anthropic 用量中为 `cache_read_input_tokens`）在响应后不计入 ITPM 计费。
 
 ## 响应头
 
@@ -118,7 +122,7 @@ LiteLLM 采用与 [Bedrock Mantle 端点](https://docs.aws.amazon.com/bedrock/la
 }
 ```
 
-响应中包含 `retry-after` 头（距当前分钟窗口重置的秒数）。
+消息中的 `current usage` 已包含被拒请求自身的预留量。响应中包含 `retry-after` 头（距当前分钟窗口重置的秒数）。
 
 ## 项目级限额
 

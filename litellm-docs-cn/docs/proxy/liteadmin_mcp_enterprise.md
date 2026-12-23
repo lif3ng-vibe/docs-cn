@@ -10,13 +10,13 @@ import TabItem from '@theme/TabItem';
 
 # 在企业版部署 LiteAdmin MCP
 
-将 Claude Code 或 Codex 连接到网关的 `/admin/mcp` 端点，即可管理密钥、团队、模型和预算。
+把 Claude Code 或 Codex 连接到网关的 `/admin/mcp` 端点，即可管理密钥、团队、模型和预算。
 
-<EnterpriseFeature feature="内嵌 LiteAdmin MCP" />
+<EnterpriseFeature feature="Embedded LiteAdmin MCP" />
 
 :::info 镜像可用性
 
-**LiteLLM 1.106.x 及更高版本支持**。请先准备好 HTTPS 部署和数据库。托管功能默认关闭；基础企业版许可证即可覆盖此功能。
+<SinceVersion v="1.106.0" /> 请先准备好 HTTPS 部署和数据库。托管功能默认关闭；基础企业版许可证即可覆盖此功能。
 
 :::
 
@@ -25,7 +25,7 @@ import TabItem from '@theme/TabItem';
 保留现有的 `DATABASE_URL`、`LITELLM_MASTER_KEY` 和代理配置。启用该端点前，先把名为 `admin` 的 MCP 服务器别名改名，因为 `/admin` 路径已被此端点保留。
 
 <Tabs groupId="liteadmin-deployment">
-<TabItem value="unified" label="统一 Docker">
+<TabItem value="unified" label="Docker" default>
 
 在你现有的 `litellm` 服务中加入以下条目。许可证通过你的密钥存储（secret store）或 Compose 环境变量提供。
 
@@ -44,12 +44,12 @@ services:
 docker compose up -d litellm
 ```
 
-把 `/admin/mcp` 路由到容器的现有端口，默认 `4000`。统一镜像、数据库镜像和非 root 镜像均适用。
+把 `/admin/mcp` 路由到容器的现有端口，默认 `4000`。使用以代理模式运行的共享 LiteLLM 镜像。
 
 </TabItem>
 <TabItem value="componentized" label="组件化（Helm）">
 
-对于 [`helm/litellm` Chart](https://github.com/BerriAI/litellm/tree/main/helm/litellm)，把以下条目合并进 `backend.extraEnv`。许可证和公网 URL 条目沿用现有配置，避免重复。
+对于 [`helm/litellm` Chart](https://github.com/BerriAI/litellm/tree/main/litellm/deploy/helm/litellm)，把以下条目合并进 `backend.extraEnv`。许可证和公网 URL 条目沿用现有配置，避免重复。
 
 ```yaml title="values.yaml（组件化 Chart 片段）"
 backend:
@@ -67,7 +67,7 @@ backend:
 
 把 `litellm-enterprise` 和 `license` 换成你现有的 Secret 名称与键名，然后执行 Helm 升级。
 
-Chart 的 Ingress 会把 `/admin/mcp` 路由到后端。如果使用自定义 Ingress，请指向后端服务端口（默认 `4001`），并保留路径和 `Authorization` 请求头。网关组件不提供这个端点。
+Chart 的 Ingress 会把 `/admin/mcp` 路由到后端。如果使用自定义 Ingress，请指向后端服务端口（默认 `4001`），并保留路径和 `Authorization` 请求头。网关组件不提供这个端点。如果设置了 `monolith.enabled: true`，则把相同的环境变量条目放到 `gateway.extraEnv` 下，并把路由指向 monolith Service 的 `4000` 端口。
 
 </TabItem>
 </Tabs>
@@ -83,7 +83,11 @@ Chart 的 Ingress 会把 `/admin/mcp` 路由到后端。如果使用自定义 In
 
 ## 2. 连接客户端 {#connect-a-client}
 
-使用原生密钥认证时，请用一个属于 [`proxy_admin`](./access_control.md#全局代理角色) 角色的个人[虚拟密钥（virtual key）](./virtual_keys.md)完成读写。Viewer 和 team-admin 角色无法连接。主密钥（master key）留在服务端即可。
+非管理员访问需要升级到包含 [LiteLLM #55591](https://github.com/BerriAI/litellm/pull/55591) 的网关版本，该版本已内置连接器。如果内嵌 MCP 已经启用，请继续使用你现有的 `/admin/mcp` URL。以你自己的[虚拟密钥（virtual key）](./virtual_keys.md)或[网关 JWT](https://docs.litellm.ai/docs/proxy/jwt_user_team_auth)作为 Bearer 凭证。主密钥（master key）留在服务端即可。
+
+内嵌 MCP 会按调用方的路由权限过滤工具发现。每次工具调用都使用同一份凭证，以便管理 API 校验具体资源。例如，团队管理员可以发现 `get_team` 并读取自己所在的团队；请求其他团队的详情则会返回工具错误。非管理员的结果以内联方式返回。
+
+如果网关把 JWT 映射到虚拟密钥，请在连接前先创建 [JWT 映射](./jwt_key_mapping.md)。内嵌的工具发现是只读的，会拒绝未映射的 JWT。自定义认证、OAuth2 自省和 OAuth2 代理认证仍然要求 proxy-admin 角色。
 
 <Tabs groupId="liteadmin-enterprise-client">
 <TabItem value="claude-code" label="Claude Code" default>
@@ -91,7 +95,7 @@ Chart 的 Ingress 会把 `/admin/mcp` 路由到后端。如果使用自定义 In
 ```bash
 claude mcp add --scope user --transport http litellm-admin \
   https://gateway.example.com/admin/mcp \
-  --header 'Authorization: Bearer <your-personal-proxy-admin-key>'
+  --header 'Authorization: Bearer <your-virtual-key-or-jwt>'
 ```
 
 重启 Claude Code 并运行 `/mcp`。这条命令会把你的密钥写入 Claude 的配置，也可能残留在 shell 历史记录里。
@@ -108,7 +112,7 @@ bearer_token_env_var = "LITELLM_API_KEY"
 对于 Codex CLI：
 
 ```bash
-export LITELLM_API_KEY='<your-personal-proxy-admin-key>'
+export LITELLM_API_KEY='<your-virtual-key-or-jwt>'
 codex
 ```
 
@@ -141,24 +145,24 @@ codex
 
 向你已连接的客户端提问：
 
-> 让 LiteAdmin 列出我的团队和它们当前的预算。
+> 让 LiteAdmin 查询 ID 为 `<team-id>` 的团队详情。
 
-确认它调用了管理员工具，并返回了你网关中的数据。团队列表为空也是有效结果。
+确认它调用了管理员工具，并返回了你网关中的数据。请使用你的凭证有权读取的团队 ID。
 
 <details>
 <summary>用 curl 检查</summary>
 
-使用原生密钥认证时，把 `ADMIN_KEY` 设为你的个人 proxy-admin 密钥：
+把 `LITELLM_API_KEY` 设为你的虚拟密钥或当前 JWT，然后请求工具目录：
 
 ```bash
 curl --fail-with-body https://gateway.example.com/admin/mcp \
-  -H "Authorization: Bearer $ADMIN_KEY" \
+  -H "Authorization: Bearer $LITELLM_API_KEY" \
   -H 'Content-Type: application/json' \
   -H 'Accept: application/json, text/event-stream' \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 ```
 
-带管理员密钥应返回工具目录；不带凭证返回 `401`；缺少 `proxy_admin` 角色返回 `403`。端点未启用或请求发到网关组件时返回 `404`。
+凭证有效时应返回过滤后的工具目录；Bearer 缺失或无效则返回 `401`。端点未启用或请求发到网关组件时返回 `404`。
 
 </details>
 
@@ -171,12 +175,12 @@ curl --fail-with-body https://gateway.example.com/admin/mcp \
 
 | 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `LITELLM_ADMIN_READ_ONLY` | `false` | 设为 `true` 时，工具发现与执行仅限经过审核的只读操作；需要 `proxy_admin` 角色 |
-| `LITELLM_ADMIN_TOOLS` | All available reviewed operations | 逗号分隔的[工具名](https://github.com/BerriAI/litellm-admin-mcp/blob/main/src/litellm_admin_mcp/operations.json)列表，如 `list_keys,list_teams`；可与只读限制叠加 |
+| `LITELLM_ADMIN_READ_ONLY` | `false` | 设为 `true` 时，工具发现与执行仅限经过审核的只读操作 |
+| `LITELLM_ADMIN_TOOLS` | All available reviewed operations | 逗号分隔的[工具名](https://github.com/BerriAI/liteadmin-mcp/blob/main/src/litellm_admin_mcp/operations.json)列表，如 `list_keys,list_teams`；可与只读限制叠加 |
 | `LITELLM_ADMIN_RESPONSE_VIEW` | `full` | `full` 内联返回结果；`compact` 可返回已保存结果的引用 |
 | `LITELLM_ADMIN_SCHEMA_MODE` | `full` | `discovery` 把参数细节延后到 `describe_admin_tool` 提供；执行时仍按完整 schema 校验 |
 
-多 worker 或多副本部署请保持 `full` 响应。使用 `compact` 时，`read_admin_result` 调用必须落在同一个 worker 进程上；仅靠 Pod 亲和性不够。结果会过期，worker 重启后也会消失。重试写操作前先检查网关状态。
+已保存的结果仅 proxy admin 可见。多 worker 或多副本部署请保持 `full` 响应。使用 `compact` 时，`read_admin_result` 调用必须落在同一个 worker 进程上；仅靠 Pod 亲和性不够。结果会过期，worker 重启后也会消失。重试写操作前先检查网关状态。
 
 </details>
 
@@ -185,9 +189,9 @@ curl --fail-with-body https://gateway.example.com/admin/mcp \
 | 现象 | 排查方法 |
 | --- | --- |
 | 启动失败 | 查看启动报错，检查许可证、启用开关和请求头命名冲突 |
-| 缺少 MCP 依赖 | 使用 LiteLLM 1.106.x 或更新版本的统一镜像或后端镜像 |
-| `404` | 检查镜像版本、启用开关，并确认容器已重启。`/admin/mcp` 路由保持原样，指向统一代理或后端 |
-| 密钥模式下返回 `401` 或 `403` | 使用仍有效的个人 `proxy_admin` 密钥 |
+| 缺少 MCP 依赖 | 使用包含 MCP 依赖的兼容 LiteLLM 镜像 <SinceVersion v="1.106.0" /> |
+| `404` | 检查镜像版本、启用开关，并确认容器已重启。`/admin/mcp` 路由保持原样，指向代理或后端 |
+| 密钥模式下返回 `401` 或 `403` | 检查 Bearer 凭证及其路由权限。对已映射的 JWT，确认映射已创建 |
 | OAuth2 代理认证失败 | 检查受信任的直连对端、映射的身份请求头以及用户存储的角色 |
 | Host 或 Origin 被拒 | 让 `PROXY_BASE_URL` 或 `LITELLM_MCP_PUBLIC_URL` 与公网 HTTPS 域名保持一致 |
 | 工具缺失 | 检查工具限制以及底层管理 API 是否可用 |

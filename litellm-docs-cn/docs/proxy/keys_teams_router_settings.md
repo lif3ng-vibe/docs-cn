@@ -12,6 +12,7 @@ import Image from '@theme/IdealImage';
 
 - **按密钥或团队定制路由策略**（例如高优先级密钥用 `least-busy`，其余用 `latency-based-routing`）
 - **为不同的密钥或团队配置不同的回退链**
+- **把流量拆分到多个部署**，通过按密钥或团队设置的[部署权重](#部署权重)
 - **设置密钥专属或团队专属的超时与重试策略**
 - **按密钥或团队应用不同的可靠性设置**，如冷却（cooldown）与允许失败次数（allowed failures）
 - **在特定场景需要时覆盖全局设置**
@@ -107,6 +108,27 @@ import Image from '@theme/IdealImage';
 
 ![](https://colony-recorder.s3.amazonaws.com/files/2026-01-24/67ca2655-4e82-4f93-be9a-7244ad22640f/ascreenshot_4fdbed826cd546d784e8738626be835d_text_export.jpeg)
 
+## 部署权重
+
+部署权重（deployment weights）按密钥或团队把一个模型组的流量拆分到它的多个部署上。例如，一个团队可以把 `{{openai_large}}` 流量的 90% 发给一个部署、10% 发给另一个，而其他所有调用方仍沿用全局的流量分配。
+
+要在 UI 中设置，打开密钥或团队的路由器设置，在 Loadbalancing 标签页选择 `simple-shuffle` 路由策略，然后在 Deployment Weights 下添加一个模型组。该组的每个部署都会列出一行，带有权重字段及其将获得的流量占比。权重是相对值，`9` 和 `1` 与 `90` 和 `10` 得到的分配比例相同。
+
+同样的设置也可以通过 API 在 `/team/new`、`/team/update`、`/key/generate` 或 `/key/update` 上传入。`weights` 的外层键是模型组名，内层键是部署 ID（`model_info.id`）：
+
+```json
+{
+  "router_settings": {
+    "routing_strategy": "simple-shuffle",
+    "weights": {
+      "{{openai_large}}": {"deployment-id-a": 9, "deployment-id-b": 1}
+    }
+  }
+}
+```
+
+权重只在 `simple-shuffle` 路由策略下生效，无论该策略设置在密钥、团队还是全局。选择其他策略时 UI 会显示警告。一旦某个组内有任一部署设置了权重，该组内未设置权重的部署就不会从这个密钥或团队获得流量。设置了权重的组必须至少有一个大于 0 的权重，代理会拒绝不存在的部署 ID 或属于其他团队的部署 ID。权重与其他路由器设置遵循相同的解析顺序，因此拥有自身路由器设置的密钥只使用自己的设置，团队的权重对它不生效。
+
 ## 使用场景
 
 ### 不同密钥使用不同路由策略
@@ -121,7 +143,7 @@ import Image from '@theme/IdealImage';
 
 让团队内所有密钥套用一致的路由器设置：
 
-- 设置团队级回退链，提升可靠性
+- 设置团队级回退链，提升可靠性；配合 `fallback_on_saturation: true`，只要所请求的模型触及动态限流器的 `saturation_threshold`，就立即沿着回退链走（参见[在首选模型饱和之前先回退](./dynamic_rate_limit.md#%E5%9C%A8%E9%A6%96%E9%80%89%E6%A8%A1%E5%9E%8B%E9%A5%B1%E5%92%8C%E4%B9%8B%E5%89%8D%E5%85%88%E5%9B%9E%E9%80%80)）
 - 配置团队专属的超时策略
 - 让团队成员的密钥统一重试策略
 

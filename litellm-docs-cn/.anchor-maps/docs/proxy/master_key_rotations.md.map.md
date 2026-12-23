@@ -7,3 +7,5 @@ Nothing is encrypted with the old key | 没有数据用旧密钥加密 | 没有�
 The database holds values encrypted with the old key | 数据库中有用旧密钥加密的值 | 数据库中有用旧密钥加密的值
 What the boot-time migration covers | 启动时迁移覆盖哪些内容 | boot-time-migration
 Where to set the new key | 新密钥放在哪里 | 新密钥放在哪里
+Rotating the salt key | 轮换盐密钥 | rotating-the-salt-key
+Revoking Admin UI sessions and virtual keys | 吊销管理界面会话与虚拟密钥 | revoking-ui-sessions-and-virtual-keys

@@ -215,10 +215,10 @@ curl -X GET 'http://localhost:4000/team/dbe2f686-a686-4896-864a-4c3924458709/cal
 
 ### 团队日志端点
 
-- [`POST /team/{team_id}/callback` 为团队添加成功/失败回调](https://docs.litellm.ai/api-reference/#/team%20management/add_team_callbacks_team__team_id__callback_post)
-- [`GET /team/{team_id}/callback` - 获取团队的成功/失败回调及其配置变量](https://docs.litellm.ai/api-reference/#/team%20management/get_team_callbacks_team__team_id__callback_get)
-- [`DELETE /team/{team_id}/callback/{callback_name}` - 从团队移除单个回调](https://docs.litellm.ai/api-reference/#/team%20management/delete_team_callback_team__team_id__callback__callback_name__delete)
-- [`POST /team/{team_id}/disable_logging` - 移除团队的全部回调](https://docs.litellm.ai/api-reference/#/team%20management/disable_team_logging_team__team_id__disable_logging_post)
+- [`POST /team/{team_id}/callback` 为团队添加成功/失败回调](https://docs.litellm.ai/api-reference/#tag/team~20management/add_team_callbacks_team__team_id__callback_post)
+- [`GET /team/{team_id}/callback` - 获取团队的成功/失败回调及其配置变量](https://docs.litellm.ai/api-reference/#tag/team~20management/get_team_callbacks_team__team_id__callback_get)
+- [`DELETE /team/{team_id}/callback/{callback_name}` - 从团队移除单个回调](https://docs.litellm.ai/api-reference/#tag/team~20management/delete_team_callback_team__team_id__callback__callback_name__delete)
+- [`POST /team/{team_id}/disable_logging` - 移除团队的全部回调](https://docs.litellm.ai/api-reference/#tag/team~20management/disable_team_logging_team__team_id__disable_logging_post)
 
 
 
@@ -337,7 +337,7 @@ curl -X POST 'http://0.0.0.0:4000/key/generate' \
 
 #### 通过 API 配置回调时的密钥处理
 
-通过 API 提交的 `callback_vars` 中的 `os.environ/...` 引用会被拒绝（自 v1.84 起）。如果允许在请求体里解析环境引用，任何拥有密钥管理权限的调用者都能读取代理环境中的任意机密，因此这类请求会因校验错误而失败。请在请求中直接传入已解析的机密值；LiteLLM 会使用代理的 salt key 对 `callback_vars` 中的凭据加密存储。如果希望代理从自己的环境中解析凭据，请在可信的 `config.yaml` 中配置回调（在 `litellm_settings` 下全局配置，或通过 [`default_team_settings`](#团队日志---configyaml) 按团队配置）。
+从 v1.84.0 起，代理会拒绝通过 API 提交的 `callback_vars` 中的 `os.environ/...` 引用。如果允许在请求体里解析环境引用，任何拥有密钥管理权限的调用者都能读取代理环境中的任意机密，因此这类请求会因校验错误而失败。请在请求中直接传入已解析的机密值；LiteLLM 会使用代理的 salt key 对 `callback_vars` 中的凭据加密存储。如果希望代理从自己的环境中解析凭据，请在可信的 `config.yaml` 中配置回调（在 `litellm_settings` 下全局配置，或通过 [`default_team_settings`](#团队日志---configyaml) 按团队配置）。
 
 <iframe width="840" height="500" src="https://www.youtube.com/embed/8iF0Hvwk0YU" frameBorder="0" allowFullScreen></iframe>
 
@@ -346,9 +346,9 @@ curl -X POST 'http://0.0.0.0:4000/key/generate' \
 
 1. 创建虚拟密钥，把日志写入特定的 GCS 存储桶
 
-  在环境中把 `GCS_SERVICE_ACCOUNT` 设置为服务账号 JSON 文件的路径
+  在环境中把 `GCS_PATH_SERVICE_ACCOUNT` 设置为服务账号 JSON 文件的路径
   ```bash
-  export GCS_SERVICE_ACCOUNT=/path/to/service-account.json # GCS_SERVICE_ACCOUNT=/Users/ishaanjaffer/Downloads/adroit-crow-413218-a956eef1a2a8.json
+  export GCS_PATH_SERVICE_ACCOUNT=/path/to/service-account.json
   ```
 
   ```bash

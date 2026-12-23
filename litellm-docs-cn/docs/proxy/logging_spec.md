@@ -75,15 +75,38 @@ class CostBreakdown(TypedDict, total=False):
 
 ## StandardLoggingUserAPIKeyMetadata
 
+这些字段描述对请求进行身份验证的虚拟密钥（virtual key）及其所属实体。代理会从密钥的 auth 对象中复制这些字段，因此其中的花费与预算数值是代理在本请求执行前核查的数值，不包含本请求的成本。当密钥没有对应实体，或该实体没有相应取值时，字段为 `null`。
+
 | 字段 | 类型 | 说明 |
 |-------|------|-------------|
-| `user_api_key_hash` | `Optional[str]` | LiteLLM 虚拟密钥（virtual key）的哈希值 |
+| `user_api_key_hash` | `Optional[str]` | LiteLLM 虚拟密钥的哈希值 |
 | `user_api_key_alias` | `Optional[str]` | API 密钥的别名 |
+| `user_api_key_spend` | `Optional[float]` | 该密钥的花费，单位为美元 |
+| `user_api_key_max_budget` | `Optional[float]` | 该密钥的预算上限，单位为美元 |
+| `user_api_key_budget_reset_at` | `Optional[str]` | 该密钥预算下次重置的 ISO 8601 时间 |
+| `user_api_key_user_spend` | `Optional[float]` | 该密钥所属用户的花费，单位为美元 |
+| `user_api_key_user_max_budget` | `Optional[float]` | 该密钥所属用户的预算上限，单位为美元 |
+| `user_api_key_team_spend` | `Optional[float]` | 该密钥所属团队的花费，单位为美元 |
+| `user_api_key_team_max_budget` | `Optional[float]` | 该密钥所属团队的预算上限，单位为美元 |
 | `user_api_key_org_id` | `Optional[str]` | 与该密钥关联的组织 ID |
+| `user_api_key_org_alias` | `Optional[str]` | 与该密钥关联的组织别名 |
 | `user_api_key_team_id` | `Optional[str]` | 与该密钥关联的团队 ID |
+| `user_api_key_project_id` | `Optional[str]` | 与该密钥关联的[项目](./project_management) ID |
+| `user_api_key_project_alias` | `Optional[str]` | 与该密钥关联的项目别名 |
 | `user_api_key_user_id` | `Optional[str]` | 与该密钥关联的用户 ID |
-| `user_api_key_end_user_id` | `Optional[str]` | 与该密钥关联的终端用户 ID |
+| `user_api_key_user_email` | `Optional[str]` | 该密钥所属用户的邮箱，复制自该用户的用户记录。当密钥没有 `user_id`，或该用户没有邮箱时为 `null`。旧版本（如 v1.106.6）的回调已经能收到该字段，但 SpendLogs（`/spend/logs` API 与管理界面的请求日志抽屉）从 v1.109.0 起才存储它 |
 | `user_api_key_team_alias` | `Optional[str]` | 与该密钥关联的团队别名 |
+| `user_api_key_end_user_id` | `Optional[str]` | 与该密钥关联的终端用户 ID |
+| `user_api_key_customer_member_id` | `Optional[str]` | 请求计费所归属的客户成员，仅当请求运行于[客户层级](https://docs.litellm.ai/docs/proxy/customer_management/track-customer-spend)之下时才有值 |
+| `user_api_key_customer_team_id` | `Optional[str]` | 请求计费所归属的客户团队 |
+| `user_api_key_customer_org_id` | `Optional[str]` | 请求计费所归属的客户组织 |
+| `user_api_key_customer_org_alias` | `Optional[str]` | 客户组织的别名。请求没有客户层级时可能缺失 |
+| `user_api_key_customer_team_alias` | `Optional[str]` | 客户团队的别名。请求没有客户层级时可能缺失 |
+| `user_api_key_customer_member_alias` | `Optional[str]` | 客户成员的别名。请求没有客户层级时可能缺失 |
+| `user_api_key_customer_budget_scopes` | `Optional[str]` | JSON 字符串，列出请求计费所归属的每一级客户，包含各自的 `key`、`entity_id` 与 `budget_limits`。请求没有客户层级时可能缺失 |
+| `user_api_key_customer_hierarchy` | `Optional[dict]` | 请求运行时所处的完整客户层级，包含每一级的花费与限额。请求没有客户层级时可能缺失 |
+| `user_api_key_request_route` | `Optional[str]` | 请求调用的代理路由，路径 ID 已替换为占位符，例如 `/v1/responses/{response_id}` |
+| `user_api_key_auth_metadata` | `Optional[dict]` | 该密钥的 `metadata`，不含存放回调凭据的字段 |
 
 ## StandardLoggingMetadata
 
@@ -100,7 +123,7 @@ class CostBreakdown(TypedDict, total=False):
 | `mcp_tool_call_metadata` | `Optional[StandardLoggingMCPToolCall]` | MCP（Model Context Protocol）工具调用信息与成本追踪 |
 | `applied_guardrails` | `Optional[List[str]]` | 已应用的防护栏名称列表 |
 | `usage_object` | `Optional[dict]` | 提供商返回的原始用量对象 |
-| `cold_storage_object_key` | `Optional[str]` | 用于冷存储读取的 S3/GCS 对象键 |
+| `cold_storage_object_key` | `Optional[str]` | 用于冷存储读取的对象键（S3）或文件路径（Azure Blob Storage） |
 
 
 ## StandardLoggingVectorStoreRequest

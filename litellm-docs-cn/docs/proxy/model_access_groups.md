@@ -425,7 +425,7 @@ curl -X PUT 'http://localhost:4000/access_group/production-models/update' \
 
 ### API 参考：访问组管理
 
-包含全部端点、参数和响应结构的完整 API 文档，参见[访问组管理 API 参考](https://docs.litellm.ai/api-reference/#/model%20management/create_model_group_access_group_new_post)。
+包含全部端点、参数和响应结构的完整 API 文档，参见[访问组管理 API 参考](https://docs.litellm.ai/api-reference/#tag/model~20management/create_model_group_access_group_new_post)。
 
 ## 通过 UI 管理访问组
 

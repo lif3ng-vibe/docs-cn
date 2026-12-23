@@ -227,7 +227,7 @@ curl "http://localhost:4000/mcp-rest/tools/list" \
 
 当 IdP 把用户从用户组移除时，LiteLLM 会将其移出团队，并删除其在该团队下的密钥。用户被重新加回时，需要重新创建团队密钥。
 
-如果调用方使用 JWT 而非虚拟密钥认证，令牌只有在解析到该 SCIM 团队时才能拿到团队的 MCP 授权，例如在配置为 `team_ids_jwt_field` 的声明（claim）中列出该团队的 `team_id`，参见[用团队控制模型访问](./proxy/token_auth#用团队控制模型访问)。
+如果调用方使用 JWT 而非虚拟密钥认证，令牌只有在解析到该 SCIM 团队时才能拿到团队的 MCP 授权，例如在配置为 `team_ids_jwt_field` 的声明（claim）中列出该团队的 `team_id`，参见[用团队控制模型访问](https://docs.litellm.ai/docs/proxy/token_auth#用团队控制模型访问)。
 
 ### 不支持将声明直接映射为访问权限
 

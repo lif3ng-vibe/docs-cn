@@ -13,7 +13,9 @@ Chat UI 发出的每个请求都会经过网关。LiteLLM 对这些请求应用�
 
 :::info 测试版（Beta）
 
-Chat UI 目前处于测试阶段（beta），页面和操作项可能随新版本调整。Chat UI 在 v1.92.0 及更高版本中可用。
+<SinceVersion v="1.92.0" />
+
+Chat UI 目前处于测试阶段（beta），页面和操作项可能随新版本调整。
 
 :::
 
@@ -33,7 +35,7 @@ Chat UI 默认关闭，需要代理管理员手动开启。
   style={{width: '100%', display: 'block', margin: '1.5rem 0'}}
 />
 
-Chat UI 开启后，管理界面顶部的视图切换器会显示 **Chat**。选择 **Chat** 即可打开 Chat UI，也可以直接访问 `PROXY_BASE_URL/ui/chat`。
+Chat UI 开启后，管理界面顶部的视图切换器会显示 **Chat**。在包含[持久化 Chat](https://docs.litellm.ai/docs/proxy/deploy/chat) 的版本中，该选项会打开 `/ui/conversations`。要打开本文介绍的浏览器本地 Chat UI，请直接访问 `PROXY_BASE_URL/ui/chat`。
 
 <Image
   img={require('../../../img/chat_ui_switcher.png')}

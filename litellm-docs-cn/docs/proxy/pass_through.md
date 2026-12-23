@@ -182,6 +182,7 @@ general_settings:
       auth: boolean                   # 启用 LiteLLM 认证（企业版）
       forward_headers: boolean        # 转发所有传入请求头
       include_subpath: boolean        # 若为 true，则转发请求到子路径（默认：false）
+      strip_litellm_params: boolean   # 若为 false，则按客户端发送的原样转发与 LiteLLM 参数同名的请求体键（默认：true）
       timeout: float                  # 可选：单个端点的上游超时时间（秒）。覆盖 pass_through_request_timeout
       methods: list[string]           # 可选：HTTP 方法（如 ["GET", "POST"]）。未指定时支持所有方法。
       default_query_params:           # 可选：随每个请求发送的默认查询参数
@@ -200,6 +201,23 @@ general_settings:
 透传路由默认的**上游超时时间为 600 秒**。全局覆盖可设置 `general_settings.pass_through_request_timeout`，单个端点可设置 `timeout`（端点级配置优先）。
 
 原生提供商透传路由（Bedrock 的 `/converse`、`/v1/messages` 以及原生 `/v1/responses` 流式接口）的超时通过路由器（router）解析，按以下顺序取第一个已设置的值：请求的 `timeout`、`litellm_params` 下该部署（deployment）的 `timeout`、`router_settings.timeout`、`litellm_settings.request_timeout`（或环境变量 `REQUEST_TIMEOUT`）、`general_settings.pass_through_request_timeout`，最后是 600 秒。流式请求在上述各层级还会先检查 `stream_timeout` 再检查 `timeout`。因此在这些路由上，你设置的 `litellm_settings.request_timeout` 优先级高于 `pass_through_request_timeout`；对流式请求，它限制的是每次等待下一个分片的时间，上游一旦停滞就会以错误结束流，而不是一直挂起。
+
+### 上游上报的用量与模型标签
+
+自定义透传上游可以在响应头中上报本次 HTTP 请求的成本与 Token 数，也可以指明产生这些用量的模型或功能。
+
+```http title="Upstream response headers"
+HTTP/1.1 200 OK
+x-litellm-response-cost: 0.0123
+x-litellm-total-tokens: 4210
+x-litellm-upstream-model: support-summarizer
+```
+
+`x-litellm-response-cost` 上报请求的成本（美元），`x-litellm-total-tokens` 上报请求的总 Token 数。`x-litellm-upstream-model` 用于设置花费日志与用量报告中的模型标签，即使请求体中没有 `model` 也同样生效。无论成功还是失败的记录，上游模型标签的优先级都高于请求体中的 `model`。
+
+LiteLLM 会去掉模型标签两端的空白字符，并忽略空值或纯空白值。当该请求头重复出现或包含逗号分隔的多个值时，只使用第一个值。标签最长 256 个字符。
+
+模型请求头只是一个标签。它不会设置或重算成本，不会按该名称查询价格，也不会替换已配置的 `cost_per_request`。只发送模型请求头并不会让请求变成由上游计价。要查看记录的用量，参见[花费追踪](./cost_tracking.md)。
 
 ### 请求头选项
 - **Authorization**：目标 API 的认证信息
@@ -230,6 +248,63 @@ general_settings:
 |---------|----------|
 | `include_subpath: false`（默认） | 只转发 `/custom-api` |
 | `include_subpath: true` | `/custom-api`、`/custom-api/v1/chat`、`/custom-api/anything` 都会被转发 |
+
+### LiteLLM 读取的请求体键
+
+在自定义透传端点上，LiteLLM 会在转发请求之前读取 JSON 请求体的顶层键。
+
+| 请求体键 | LiteLLM 对它的处理 |
+|----------|---------------------------|
+| `metadata`、`litellm_metadata` | 把这些条目并入 LiteLLM 传给日志回调的元数据。两者都必须是 JSON 对象 |
+| `model_list` | 拒绝该请求，即使 `general_settings.allow_client_side_credentials` 为 `true` 也一样 |
+| [`all_litellm_params`](https://github.com/BerriAI/litellm/blob/main/litellm/types/utils.py) 中的任何其他名称（如 `tags`、`id`、`order` 或 `fallbacks`） | 作为该请求的 LiteLLM 设置读取 |
+| 凭证、端点、定价与日志集成相关的键（如 `api_base`、`client_id`、`vertex_project`、`input_cost_per_token`、`pricing_currency` 或 `langfuse_secret_key`）。在 `metadata` 中同样的键会被拒绝（Vertex AI 的 project 与 location 键，以及 Azure Entra ID 键（如 `client_id`、`client_secret` 和 `tenant_id`）除外）。`extra_body` 或 `litellm_embedding_config` 中出现同样的键也会被拒绝。 | 拒绝该请求并返回 401，除非 `general_settings.allow_client_side_credentials` 为 `true` |
+| `custom_body` | 把它的值作为请求体发送给上游 |
+| `query_params` | 把它的条目作为查询参数发给上游，同时在转发的请求体中保留该键 |
+| `stream` | 为 `true` 时把上游响应以流式返回，同时在转发的请求体中保留该键 |
+
+默认情况下，LiteLLM 会从转发的请求体中剔除 `all_litellm_params` 列出的所有键以及 `pricing_currency`。这些键超过 400 个，因此如果你的上游自身的 API 用到了其中某个键（如 JSON-RPC 的 `id` 或 `order` 对象），请求转发过去时这些键就已经被删掉了。不在这份名单上的键（如 `user`）会原样透传。
+
+想确认某个键是否在名单里，直接用代理正在运行的 LiteLLM 版本把它打印出来即可。
+
+```bash
+python -c "from litellm.types.utils import all_litellm_params; print('\n'.join(sorted(all_litellm_params)))"
+```
+
+#### 按客户端发送的原样转发请求体
+
+<SinceVersion v="1.116.0" />
+
+在端点上设置 `strip_litellm_params: false`，即可把这些键按客户端发送的原样转发。
+
+```yaml
+general_settings:
+  pass_through_endpoints:
+    - path: "/orders"
+      target: "https://orders.example.com/v1/orders"
+      strip_litellm_params: false
+```
+
+```bash
+curl -X POST http://localhost:4000/orders \
+  -H "Authorization: Bearer <your-litellm-api-key>" \
+  -H "Content-Type: application/json" \
+  -d '{"id": 7, "metadata": {"source": "checkout"}, "order": {"sku": "a-1"}, "params": {"q": "hi"}}'
+```
+
+上游会收到 `{"id": 7, "metadata": {"source": "checkout"}, "order": {"sku": "a-1"}, "params": {"q": "hi"}}`。不设置该项时，上游只能收到 `{"params": {"q": "hi"}}`。
+
+无论是否设置该项，LiteLLM 都会先解析 JSON 请求体、再重新编码后转发。上游看到的键与值相同，只是不再是客户端发出的原始字节。因此像 `1e2` 这样的值会变成 `100.0`，而基于原始请求体的签名也不再匹配。
+
+凡是指向 LLM 提供商的端点，请保持默认值。Anthropic 之类的提供商会对未知的请求体键（如 `tags`）返回 400。
+
+LiteLLM 仍会按上表从自己那份请求体副本中读取这些键。[端点上的防护栏](./pass_through_guardrails.md)也会检查转发的键（包括 `metadata`）。如果某个防护栏或调用前钩子改动了客户端发送的值（如在 `metadata` 中掩码邮箱，或向客户端的 `metadata.tags` 添加标签），那么上游看到的、以及在该钩子之后运行的防护栏看到的，都是改动后的值。LiteLLM 或钩子添加进 `metadata` 的键，以及 LiteLLM 从 `x-litellm-tags` 请求头合并进来的标签，只留在 LiteLLM 内部，不会被转发。如果 LiteLLM 在钩子运行之前就替换了客户端的值（如把 `metadata.tags` 字符串或 `metadata: null` 换成请求头里的标签），那么上游看到的仍是客户端原样发送的值。
+
+`strip_litellm_params: false` 并不会解除对凭证、端点、定价与日志集成键的 401 拦截，因为该检查发生在请求到达端点之前。
+
+当允许客户端自带凭证，且密钥或团队的元数据中设置了 `allow_client_pricing_override: true` 时，保持默认配置的端点会对 `pricing_currency` 返回 400，因为 LiteLLM 只在 `/v1/chat/completions` 上做货币换算。设置 `strip_litellm_params: false` 后，端点会像对待其他键一样原样放行。
+
+该设置同样适用于通过 `POST /config/pass_through_endpoint` 创建的端点。更新时省略 `strip_litellm_params` 只会保留该端点的当前值。如果 API 收到一个无法解析为 `true` 或 `false` 的值（如 `flase`），它会返回 422。配置文件中该端点仍保留默认值，每个 worker 会记录一条错误并指明相关路径，因此代理的其他端点仍能正常启动。在该值修复之前，这个端点会继续服务请求，但不会出现在 `GET /config/pass_through_endpoint`、管理界面（Admin UI）的端点列表以及公开的 Model Hub 中，即使设置了 `show_in_model_hub: true` 也一样。
 
 ### 限制密钥与团队可访问的路由
 
@@ -407,18 +482,6 @@ curl --location 'http://0.0.0.0:4000/v1/messages' \
     "messages": [{"role": "user", "content": "Hello, world"}]
   }'
 ```
-
----
-
-## 教程：将 Azure OpenAI Assistants API 添加为透传端点
-
-本视频演示如何将 Azure OpenAI Assistants API 作为透传端点添加到 LiteLLM 代理。
-
-<iframe width="840" height="500" src="https://www.loom.com/embed/12965cb299d24fc0bd7b6b413ab6d0ad" frameBorder="0" allowFullScreen></iframe>
-
-<br/>
-<br/>
-
 
 ---
 

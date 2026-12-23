@@ -3,13 +3,14 @@ import TabItem from '@theme/TabItem';
 import Image from '@theme/IdealImage';
 
 # 虚拟密钥
+
+自 v1.111 起，如需面向客户与终端用户的花费追踪，请从[客户管理（Customer Management）](./customers.md)入手。你可以让多个客户共用同一把应用密钥，并在每次请求中携带客户身份请求头。
 通过虚拟密钥（virtual key）为 LiteLLM 代理追踪花费，并控制模型访问。
 
 :::info
 
 - 🔑 [生成、编辑、删除密钥的管理界面（UI，支持 SSO）](https://docs.litellm.ai/docs/proxy/ui)
-- [部署带密钥管理的 LiteLLM 代理](https://docs.litellm.ai/docs/proxy/deploy#provision-the-data-stores)
-- [LiteLLM 代理 + 密钥管理所用 Dockerfile.database](https://github.com/BerriAI/litellm/blob/main/docker/Dockerfile.database)
+- [部署带密钥管理的 LiteLLM 代理](https://docs.litellm.ai/docs/proxy/deploy/helm#valuesyaml)
 
 
 :::
@@ -64,28 +65,58 @@ litellm --config /path/to/config.yaml
 curl 'http://0.0.0.0:4000/key/generate' \
 --header 'Authorization: Bearer <your-master-key>' \
 --header 'Content-Type: application/json' \
---data-raw '{"models": ["{{openai_small}}", "{{openai_large}}"], "metadata": {"user": "ishaan@berri.ai"}}'
+--data-raw '{"models": ["{{openai_small}}", "{{openai_large}}"], "metadata": {"user": "bob@example.com"}}'
 ```
+
+## 按客户端 IP 限制密钥
+
+设置 `allowed_ips` 可以限定虚拟密钥的使用范围。列表中的每一项要么是精确的 IPv4 或 IPv6 地址，要么是一个 CIDR 网段。IPv4 映射的 IPv6 地址会按 IPv4 处理。如果列表非空，当客户端 IP 不匹配任何一项，或客户端 IP 缺失、无效时，LiteLLM 会返回 HTTP 403。
+
+创建一把受限密钥：
+
+```shell
+curl -X POST 'http://localhost:4000/key/generate' \
+  -H 'Authorization: Bearer <ADMIN_API_KEY>' \
+  -H 'Content-Type: application/json' \
+  -d '{"allowed_ips": ["192.0.2.7", "198.51.100.0/24", "2001:db8::7", "2001:db8:1::/48"]}'
+```
+
+替换现有密钥上的列表：
+
+```shell
+curl -X POST 'http://localhost:4000/key/update' \
+  -H 'Authorization: Bearer <ADMIN_API_KEY>' \
+  -H 'Content-Type: application/json' \
+  -d '{"key": "<VIRTUAL_KEY>", "allowed_ips": ["192.0.2.0/24"]}'
+```
+
+在更新或重新生成时，省略 `allowed_ips` 或发送 `null` 表示保留现有列表。代理管理员可以发送 `"allowed_ips": []` 来清除单把密钥上的限制。
+
+当非管理员调用者用受限密钥再创建新密钥时，省略 `allowed_ips` 或发送 `null` 会让新密钥继承调用者的列表。无论是创建、更新还是重新生成，显式给出的列表中的每一项都必须落在调用者被允许的网络范围内。受限调用者不能清除列表，也不能把密钥重新生成得比自己范围更宽或不受限。没有允许列表的非管理员调用者不能显式设置或修改该字段。这些规则本身不授予管理密钥的权限。
+
+在管理界面（Admin UI）中，代理管理员在创建或编辑虚拟密钥时，可以在 **Allowed IPs** 字段中输入以逗号分隔的地址或 CIDR。编辑时清空该字段即可移除限制。
+
+:::warning 转发的客户端 IP
+
+只有在可信的七层（Layer 7）代理之后，才应启用 `general_settings.use_x_forwarded_for` 来做按密钥的 IP 检查。该代理必须用单个经验证的客户端 IP 设置或覆写 `X-Forwarded-For`，且客户端不能直接访问 LiteLLM 服务的网络。否则，客户端可以伪造用于允许列表检查的来源 IP。
+
+:::
 
 ## 密钥从其所有者继承什么
 
-密钥的所有者是 `user_id` 指向的用户，而这个人未必是创建密钥的人。只有当调用者*不是*代理管理员时，`/key/generate` 才会自动把调用者的 `user_id` 标记到新密钥上；代理管理员必须显式传入 `user_id`，因此由管理员创建且未指定 `user_id` 的密钥没有所有者，也不会从管理员继承任何内容。在管理界面（Admin UI）中为特定用户创建的密钥，以及[服务账号密钥](./service_accounts.md)（其 `user_id` 始终为 `null`），同样遵循这一规则。
+密钥的所有者是 `user_id` 指向的用户，而这个人未必是创建密钥的人。只有当调用者不是代理管理员时，`/key/generate` 才会把调用者的 `user_id` 标记到新密钥上，因此由代理管理员创建且未指定 `user_id` 的密钥没有所有者，也不会从该管理员继承任何内容。[服务账号密钥](./service_accounts.md)则永远没有 `user_id`。
 
-继承规则在不同权限维度上并不一致。模型访问与 MCP（Model Context Protocol）访问始终依据密钥记录本身来判定，而管理路由的访问权限由所有者用户的*角色*决定，这也是归代理管理员所有的密钥能够调用管理员端点的原因。
+管理路由（`/key/*`、`/user/*`、`/team/*`）遵循所有者的[角色](./access_control.md)，因此归 `proxy_admin` 所有的密钥会跳过非管理员路由限制，而密钥上设置的 `allowed_routes` 对所有角色都生效。只要所有者设置了 `tpm_limit` 和 `rpm_limit`，它们就会作用于该密钥。[访问继承](https://docs.litellm.ai/docs/proxy/access_management/inheritance)说明了密钥自身的模型、MCP 与智能体（agent）访问权限如何与其所有者及团队的权限合并，其[预算一节](https://docs.litellm.ai/docs/proxy/access_management/inheritance)列出了各类密钥分别适用哪些预算。
 
-| 权限维度 | 密钥从所有者继承的内容 | 如何在密钥上覆盖 |
-|---|---|---|
-| [模型](./key_auth_arch.md) | 密钥属于团队时不继承任何内容。对于没有 `team_id` 的密钥，所有者的 `models` 列表会在密钥自身列表之上叠加生效；所有者设置了 `no-default-models` 时，团队之外的一切模型都会被拒绝 | 在密钥上设置 `models`（或设置 `all-team-models`，交由团队决定） |
-| [管理路由](./access_control.md)（`/key/*`、`/user/*`、`/team/*`） | 完整继承所有者的角色。若所有者是 `proxy_admin`，所有非管理员路由限制都会被跳过，该密钥可以管理密钥、用户和团队 | 在密钥上设置 `allowed_routes`；该限制对所有角色都生效，包括管理员拥有的密钥 |
-| [MCP 服务器与工具](../mcp_control.md) | 所有者的 MCP 权限只构成上限，绝不会成为授权来源；密钥的列表为空时会继承团队的服务器，除非开启了 `require_key_mcp_access_defined`。管理员身份不会带来任何 MCP 访问权限 | 设置 `object_permission.mcp_servers` / `mcp_access_groups` / `mcp_tool_permissions`，或用 `no-mcp-servers` 显式退出 |
-| 预算与速率限制 | 只要所有者设置了 `tpm_limit` 和 `rpm_limit` 就会被继承；不属于团队的密钥还会继承所有者的 `max_budget` | 在密钥上设置同样的字段，或改用服务账号密钥，只应用团队层面的限制 |
+<span id="advanced---spend-tracking" />
+<span id="managing-auth---tracking-spend" />
 
 ## 花费追踪（Spend Tracking）
 
 按以下维度查看花费：
-- 密钥：通过 `/key/info` [Swagger](https://docs.litellm.ai/api-reference/#/key%20management/info_key_fn_key_info_get)
-- 用户：通过 `/user/info` [Swagger](https://docs.litellm.ai/api-reference/#/Internal%20User%20management/user_info_user_info_get)
-- 团队：通过 `/team/info` [Swagger](https://docs.litellm.ai/api-reference/#/team%20management/team_info_team_info_get)  
+- 密钥：通过 `/key/info` [API 参考](https://docs.litellm.ai/api-reference/#tag/key~20management/info_key_fn_key_info_get)
+- 用户：通过 `/user/info` [API 参考](https://docs.litellm.ai/api-reference/#tag/Internal~20User~20management/user_info_user_info_get)
+- 团队：通过 `/team/info` [API 参考](https://docs.litellm.ai/api-reference/#tag/team~20management/team_info_team_info_get)  
 - ⏳ 终端用户：通过 `/end_user/info` 查看 - [终端用户成本追踪请在该 issue 下评论](https://github.com/BerriAI/litellm/issues/2633)
 
 **费用如何计算？**
@@ -113,9 +144,9 @@ curl 'http://0.0.0.0:4000/key/info?key=<user-key>' \
 
 ```python
 {
-    "key": "sk-tXL0wt5-lOOVK9sfY2UacA",
+    "key": "sk-your-key",
     "info": {
-        "token": "sk-tXL0wt5-lOOVK9sfY2UacA",
+        "token": "sk-your-key",
         "spend": 0.0001065, # 👈 SPEND
         "expires": "2023-11-24T23:19:11.131000Z",
         "models": [
@@ -140,7 +171,7 @@ curl 'http://0.0.0.0:4000/key/info?key=<user-key>' \
 curl --location 'http://localhost:4000/user/new' \
 --header 'Authorization: Bearer <your-master-key>' \
 --header 'Content-Type: application/json' \
---data-raw '{user_email: "krrish@berri.ai"}' 
+--data-raw '{user_email: "alice@example.com"}' 
 ```
 
 **预期响应**
@@ -238,6 +269,8 @@ curl 'http://0.0.0.0:4000/team/info?team_id=my-unique-id' \
 </TabItem>
 </Tabs>
 
+
+<span id="managing-auth---upgradedowngrade-models" />
 
 ## 模型别名（Model Aliases）
 
@@ -371,11 +404,7 @@ client = openai.OpenAI(
 
 ### 用密钥哈希覆写传出的 `user` 字段
 
-:::info
-
-该功能在 `v1.95.0` 及更高版本可用。
-
-:::
+<SinceVersion v="1.95.0" />
 
 许多提供商使用请求中的终端用户标识（即 `user` 字段）来监测和发现滥用行为，并把活动追溯到具体终端用户，这样单个用户的滥用就不太可能影响整个组织的访问。由于该字段由调用方设置，客户端可以随意更改它，使自己的活动与某个身份脱钩。当你希望提供商看到的 `user` 是一个与发起调用的 LiteLLM 密钥绑定的、稳定且不可篡改的标识时，请开启 `overwrite_user_with_key_hash`，这样无论客户端发送了什么，提供商侧基于 `user` 的处理都能对应到唯一一把密钥。
 
@@ -503,8 +532,8 @@ async def custom_generate_key_fn(data: GenerateKeyRequest)-> dict:
         tpm_limit = data_json.get("tpm_limit")
         rpm_limit = data_json.get("rpm_limit")
 
-        if team_id is not None and team_id == "litellm-core-infra@gmail.com":
-            # only team_id="litellm-core-infra@gmail.com" can make keys
+        if team_id is not None and team_id == "core-infra@example.com":
+            # only team_id="core-infra@example.com" can make keys
             return {
                 "decision": True,
             }
@@ -612,8 +641,8 @@ async def custom_generate_key_fn(data: GenerateKeyRequest)-> dict:
         tpm_limit = data_json.get("tpm_limit")
         rpm_limit = data_json.get("rpm_limit")
 
-        if team_id is not None and team_id == "litellm-core-infra@gmail.com":
-            # only team_id="litellm-core-infra@gmail.com" can make keys
+        if team_id is not None and team_id == "core-infra@example.com":
+            # only team_id="core-infra@example.com" can make keys
             return {
                 "decision": True,
             }
@@ -789,7 +818,11 @@ litellm_settings:
 
 如果你需要控制每把密钥的默认 `max_budget` 或任何 `key/generate` 参数，可以使用此功能。
 
-当 `/key/generate` 请求未指定 `max_budget` 时，会使用 `default_key_generate_params` 中指定的 `max_budget`。这些默认值会填充请求中缺失或为 `null` 的字段。唯一的例外是 `budget_duration`：显式发送 `"budget_duration": null` 会创建一个预算永不重置的密钥，跳过配置的默认值（`upperbound_key_generate_params` 仍然生效）。
+当 `/key/generate` 请求未指定 `max_budget` 时，会使用 `default_key_generate_params` 中指定的 `max_budget`。这些默认值会填充请求中缺失或为 `null` 的字段。唯一的例外是 `budget_duration`：显式发送 `"budget_duration": null` 会创建一个预算永不重置的密钥，跳过配置的默认值（`upperbound_key_generate_params` 仍然生效）。`allowed_routes` 采用同样的方式应用，因此把它设为 `["llm_api_routes", "/key/spend/report"]` 就能让符合条件的新密钥调用 `/key/spend/report`。非空的 `allowed_routes` 是一份允许列表，所以要包含这些密钥仍然需要的路由组。请求中非空的 `allowed_routes` 会被保留，除非所选的 `key_type` 预设将其覆盖。空列表视同缺失。请求中的 `key_type` 为 `llm_api` 时（Admin UI 默认会发送它），只有当该列表包含 `llm_api_routes` 时才会被此列表替换，因此按下面的示例配置，这些密钥也会得到 `/key/spend/report`。`management` 和 `read_only` 密钥类型始终保留各自的预设，而 `key_type` 为 `default`（Admin UI 的 "Full Access"）则保持完全访问。创建时既没有 `allowed_routes` 也没有 `key_type` 的密钥只会得到这一份列表，因此请列出这些密钥需要的每一个路由组。
+
+对符合条件的普通密钥来说，这份配置的列表会作用于密钥本身，与其所有者的角色无关。请只列出这些密钥需要的路由。由于这些路由来自代理管理员，非代理管理员的所有者之后无法通过 `/key/update` 修改它们，这也包括在 Admin UI 中为密钥挑选其他密钥类型。代理管理员则可以；需要完全访问的所有者可以创建 `default` 密钥类型的密钥。这些路由会在密钥创建时复制进去，因此之后再修改或移除这个默认值，已有密钥仍保留它们已经拿到的路由。
+
+以 AI APIs 预设创建的服务账号会继承[符合条件的默认路由](./service_accounts.md#ai-api-%E5%AF%86%E9%92%A5%E7%9A%84%E9%BB%98%E8%AE%A4%E8%B7%AF%E7%94%B1)。省略 `key_type` 的服务账号请求会跳过该路由默认值。
 
 设置 `litellm_settings:default_key_generate_params`：
 ```yaml
@@ -800,6 +833,7 @@ litellm_settings:
     duration:     # blank means `null`
     metadata: {"setting":"default"}
     team_id: "core-infra"
+    allowed_routes: ["llm_api_routes", "/key/spend/report"]
 ```
 
 ### ✨ 密钥轮换
@@ -834,7 +868,7 @@ curl 'http://localhost:4000/key/sk-<virtual-key>/regenerate' \
 
 - [把轮换后的密钥写入密钥管理器](https://docs.litellm.ai/docs/secret#aws-secret-manager)
 
-[**👉 API 参考文档**](https://docs.litellm.ai/api-reference/#/key%20management/regenerate_key_fn_key__key__regenerate_post)
+[**👉 API 参考文档**](https://docs.litellm.ai/api-reference/#tag/key~20management/regenerate_key_fn_key__key__regenerate_post)
 
 
 ### 定时密钥轮换
@@ -933,17 +967,11 @@ litellm --config config.yaml
 
 ### 临时提高预算
 
-使用 `/key/update` 端点可以提高现有密钥的预算。`temp_budget_expiry` 是日期时间而非时长字符串，因此请传入 `2026-10-15` 这样的 ISO 日期。详情参见[临时提高预算](./temporary_budget_increase.md)。
+在 `/key/update` 上使用 `temp_budget_increase` 和 `temp_budget_expiry`，可以把密钥的预算提高到某个指定时间点为止，详见[临时提高预算](./temporary_budget_increase.md)。
 
-```bash
-curl -L -X POST 'http://localhost:4000/key/update' \
--H "Authorization: Bearer $LITELLM_API_KEY" \
--H 'Content-Type: application/json' \
--d '{"key": "sk-b3Z3Lqdb_detHXSUp4ol4Q", "temp_budget_increase": 100, "temp_budget_expiry": "2026-10-15"}'
-```
+### 让密钥所有者编辑自己的密钥预算
 
-[API 参考](https://docs.litellm.ai/api-reference/#/key%20management/update_key_fn_key_update_post)
-
+设置 `general_settings.self_serve_budget_policy`，允许创建密钥且仍持有该密钥的人无需管理员即可修改密钥预算，详见[自助式预算变更](https://docs.litellm.ai/docs/proxy/self_serve_budgets)。
 
 ### 限制密钥生成
 
@@ -1024,19 +1052,19 @@ class LitellmUserRoles(str, enum.Enum):
 
 ## **后续步骤：为每个虚拟密钥设置预算与速率限制**
 
-[查看这篇文档，了解如何用 LiteLLM 为每个虚拟密钥设置预算与限流](https://docs.litellm.ai/docs/proxy/budgets)
+参见[密钥预算](https://docs.litellm.ai/docs/proxy/key_budgets)与[速率限制](https://docs.litellm.ai/docs/proxy/rate_limits)，为虚拟密钥设置预算和速率限制。
 
 ## 端点参考（规格）
 
 ### 密钥
 
-#### [**👉 API 参考文档**](https://docs.litellm.ai/api-reference/#/key%20management/)
+#### [**👉 API 参考文档**](https://docs.litellm.ai/api-reference/#tag/key~20management)
 
 ### 用户
 
-#### [**👉 API 参考文档**](https://docs.litellm.ai/api-reference/#/Internal%20User%20management/)
+#### [**👉 API 参考文档**](https://docs.litellm.ai/api-reference/#tag/Internal~20User~20management)
 
 
 ### 团队
 
-#### [**👉 API 参考文档**](https://docs.litellm.ai/api-reference/#/team%20management)
+#### [**👉 API 参考文档**](https://docs.litellm.ai/api-reference/#tag/team~20management)

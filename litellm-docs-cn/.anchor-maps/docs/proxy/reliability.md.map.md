@@ -26,3 +26,7 @@ Provider-prefixed fallback keys for bare model names | 裸模型名的提供商�
 Enforce Key Model Access on Fallbacks | 回退时强制执行密钥的模型访问权限 | 回退时强制执行密钥的模型访问权限
 Enforce Budget on Fallbacks | 回退时强制执行预算 | 回退时强制执行预算
 Disable Fallbacks (Per Request/Key) | 禁用回退（按请求/按密钥） | 禁用回退按请求按密钥
+Retry Flex before standard-tier fallback | 标准层级回退前先重试 Flex | flex-tier-fallbacks
+Validate the tier transition | 验证层级切换 | 验证层级切换
+Context error fallback precedence | 上下文错误的回退优先级 | 上下文错误的回退优先级
+Retry the group before falling back | 回退前先在同组内重试 | 回退前先在同组内重试

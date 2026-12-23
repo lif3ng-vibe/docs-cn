@@ -1,3 +1,7 @@
+---
+keywords: [self service virtual keys, self service keys]
+---
+
 import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -25,7 +29,7 @@ curl -X POST '<PROXY_BASE_URL>/user/new' \
 -H 'Authorization: Bearer <PROXY_MASTER_KEY>' \
 -H 'Content-Type: application/json' \
 -D '{
-    "user_email": "krrishdholakia@gmail.com",
+    "user_email": "alice@example.com",
     "user_role": "internal_user" # 👈 THIS ALLOWS USER TO CREATE/VIEW/DELETE THEIR OWN KEYS + SEE THEIR SPEND
 }'
 ```
@@ -41,15 +45,7 @@ curl -X POST '<PROXY_BASE_URL>/user/new' \
 }
 ```
 
-LiteLLM 内部用户可用的 UI 角色如下：
-
-管理员角色：
-  - `proxy_admin`：平台管理员
-  - `proxy_admin_viewer`：可以登录，查看所有密钥与全部花费。**不能**创建/删除密钥，不能添加新用户。
-
-内部用户角色：
-  - `internal_user`：可以登录，查看/创建/删除自己的密钥，查看自己的花费。**不能**添加新用户。
-  - `internal_user_viewer`：可以登录，查看自己的密钥与花费。**不能**创建/删除密钥，不能添加新用户。
+[基于角色的访问控制](./access_control.md#%E5%85%A8%E5%B1%80%E4%BB%A3%E7%90%86%E8%A7%92%E8%89%B2)列出了每个角色能做什么。
 
 </TabItem>
 </Tabs>
@@ -151,19 +147,8 @@ LiteLLM 企业版：启用 [SSO 登录](./admin_ui_sso.md)
 
 
 ## 可用角色
-LiteLLM 内部用户可用的 UI 角色如下：
 
-**管理员角色：**
-  - `proxy_admin`：平台管理员
-  - `proxy_admin_viewer`：可以登录，查看所有密钥与全部花费。**不能**创建/删除密钥，不能添加新用户。
-
-**内部用户角色：**
-  - `internal_user`：可以登录，查看/创建/删除自己的密钥，查看自己的花费。**不能**添加新用户。
-  - `internal_user_viewer`：可以登录，查看自己的密钥与花费。**不能**创建/删除密钥，不能添加新用户。
-
-**团队角色：**
-  - `admin`：可以向团队添加新成员，管理团队权限（Team Permissions），添加团队专属模型（适合接入团队自己微调的模型）。
-  - `user`：可以登录，查看自己的密钥与花费。**不能**创建/删除密钥（可通过团队权限控制），不能添加新用户。
+[基于角色的访问控制](./access_control.md#%E7%94%A8%E6%88%B7%E8%A7%92%E8%89%B2)列出了每个代理角色和团队角色能做什么；[身份与租户](./multi_tenant_architecture.md#identities)解释了用户、团队和密钥之间的关系。
 
 
 ## 将 SSO 用户自动加入团队
@@ -229,27 +214,7 @@ export PROXY_LOGOUT_URL="https://www.google.com"
 
 ### 为内部用户设置默认预算上限
 
-内部用户注册时自动为其套用个人预算。默认情况下系统每 10 分钟检查一次该表，以便重置用户预算。如需修改这一间隔，[请看这里](https://docs.litellm.ai/docs/proxy/budgets)
-
-```yaml
-litellm_settings:
-  max_internal_user_budget: 10
-  internal_user_budget_duration: "1mo" # reset every month
-```
-
-这会为注册的内部用户设置 10 美元的预算上限。
-
-你也可以在 UI 中以可视化方式管理这些设置：
-
-<Image img={require('../../img/default_user_settings_admin_ui.png')}  style={{ width: '700px', height: 'auto' }} />
-
-这份预算只适用于该用户创建的个人密钥，也就是 UI 中 `Default Team` 下看到的密钥。
-
-<Image img={require('../../img/max_budget_for_internal_users.png')}  style={{ width: '500px', height: 'auto' }} />
-
-这份预算不适用于在非默认团队下创建的密钥。
-
-用户个人的 `max_budget` 同时也是其从 UI 创建的个人密钥的上限。预算 500 美元的用户可以创建 `max_budget` 为 100 美元的个人密钥；若请求 600 美元则会被拒绝，报错 `max_budget (600.0) cannot exceed the caller's own max_budget (500.0)`。没有个人预算的用户，则回退使用 UI 会话预算（[`max_ui_session_budget`](./config_settings.md)，默认 1 美元；设为 `null` 表示不设上限）作为显式密钥 `max_budget` 的上限。密钥上不设置 `max_budget` 就没有密钥级上限，但该密钥的花费仍受用户自身预算约束。通过 `/user/update`、`/user/bulk_update` 或 Internal Users 页面修改用户的 `max_budget` 后，处理该更新的实例会立即生效。配置了 Redis 时，这一变更也会广播到其他代理实例；未配置 Redis 时，其他实例可能继续沿用旧上限，直到其缓存的用户记录过期（约 60 秒）。
+设置 `litellm_settings.max_internal_user_budget` 与 `internal_user_budget_duration`，为新的内部用户配置个人预算，详见[默认预算](https://docs.litellm.ai/docs/proxy/default_budgets)。
 
 
 ### 为团队设置预算上限
@@ -289,68 +254,11 @@ litellm_settings:
 
 ### 团队成员预算
 
-设置一份适用于团队每个成员的默认预算上限。
-
-你可以在创建新团队时设置，也可以在更新现有团队时设置。
-
-`team_member_budget` 是整个团队共用的一份默认值。添加成员时若未单独指定 `max_budget_in_team`，该成员就会关联到这份默认值；因此通过 `/team/update`（或 UI 中团队的 Default Budget 字段）修改它时，对这些成员的下一次请求即生效，而不只影响之后新增的成员。在 `/team/member_add` 时单独指定了 `max_budget_in_team`，或之后通过 [`/team/member_update`](https://docs.litellm.ai/docs/proxy/budgets) 修改过的成员，则拥有自己的预算，不再跟随团队默认值。
-
-<Tabs>
-<TabItem value="ui" label="UI">
-
-<Image img={require('../../img/create_default_team.png')}  style={{ width: '600px', height: 'auto' }} />
-
-</TabItem>
-<TabItem value="api" label="API">
-
-```bash
-curl -X POST '<PROXY_BASE_URL>/team/new' \
--H 'Authorization: Bearer <PROXY_MASTER_KEY>' \
--H 'Content-Type: application/json' \
--D '{
-    "team_alias": "team_1",
-    "budget_duration": "10d",
-    "team_member_budget": 10
-}'
-```
-
-</TabItem>
-</Tabs>
-
-:::info
-在现有团队上设置 `team_member_budget` 时，它会关联到所有还没有自己预算的成员，这些成员已产生的花费也会立即计入这份预算。如果某成员已超出新预算需要解除限制，请参阅[后补的预算会计入已有花费](https://docs.litellm.ai/docs/proxy/budgets)。
-:::
+在团队上设置 `team_member_budget`，让团队的每个成员都获得同一份默认预算，详见[团队成员预算](https://docs.litellm.ai/docs/proxy/team_member_budgets)。
 
 ### 团队成员速率限制
 
-为单个团队成员设置默认的 tpm/rpm 限制。
-
-你可以在创建新团队时设置，也可以在更新现有团队时设置。
-
-
-<Tabs>
-<TabItem value="ui" label="UI">
-
-<Image img={require('../../img/create_team_member_rate_limits.png')}  style={{ width: '600px', height: 'auto' }} />
-
-</TabItem>
-<TabItem value="api" label="API">
-
-```bash
-curl -X POST '<PROXY_BASE_URL>/team/new' \
--H 'Authorization: Bearer <PROXY_MASTER_KEY>' \
--H 'Content-Type: application/json' \
--D '{
-    "team_alias": "team_1",
-    "team_member_rpm_limit": 100,
-    "team_member_tpm_limit": 1000
-}'
-```
-
-</TabItem>
-</Tabs>
-
-
+在团队上设置 `team_member_rpm_limit` 与 `team_member_tpm_limit`，让团队的每个成员都获得同一份默认速率限制，详见[速率限制](https://docs.litellm.ai/docs/proxy/rate_limits#set-rate-limits)。
 
 ### 为新团队设置默认参数
 
@@ -375,11 +283,14 @@ litellm_settings:
     team_member_permissions:       # Optional[List[str]]: permissions granted to non-admin team members
       - "/team/daily/activity"     # Allow members to view team usage
       - "/key/generate"            # Allow members to generate API keys
+    access_group_ids: ["<access-group-id>"]  # Optional[List[str]]: access groups attached to teams created without access_group_ids
 ```
 
 :::info
 
 这些默认值会填充 `/team/new` 请求中缺失或为 `null` 的字段。`budget_duration` 是唯一的例外：显式发送 `"budget_duration": null`（即 UI 创建表单中的 "Never resets" 选项）会创建一个预算永不重置的团队，跳过已配置的默认值。
+
+`access_group_ids` 让你可以用一个中央[访问组](./access_groups.md)作为所有新团队的模型列表：通过管理界面（Admin UI）、`/team/new` 或 SSO 群组自动创建、且未自带 `access_group_ids` 的团队会获得所配置的访问组，该组的 `assigned_team_ids` 也会保持同步。请求中显式发送 `"access_group_ids": []` 的会保留空列表。`PATCH /update/default_team_settings` 会拒绝不存在的访问组 id。`models` 仅适用于 SSO 自动创建的团队。
 
 :::
 
@@ -417,6 +328,7 @@ litellm_settings:
     rpm_limit: 1000                # Optional[int]: requests per minute limit
     team_member_permissions:       # Optional[List[str]]: permissions granted to non-admin team members
       - "/team/daily/activity"
+    access_group_ids: ["<access-group-id>"]  # Optional[List[str]]: access groups attached to teams created without access_group_ids
 
 
   upperbound_key_generate_params:    # Upperbound for /key/generate requests when self-serve flow is on

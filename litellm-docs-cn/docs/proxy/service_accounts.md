@@ -16,16 +16,22 @@ import Image from '@theme/IdealImage';
 |---------|------------|-------------------|
 | `user_id` | 可选 | 始终为 `null` |
 | `team_id` | 可选 | 必填 |
-| 生效的限额 | 用户 + 团队限额 | 仅团队限额 |
-| 用户被删除时密钥也会被删除吗？ | 会 | 不会，会一直保留 |
+| 生效的限额 | 取决于密钥是个人范围还是团队范围 | 密钥与团队限额，不含个人或团队成员限额 |
+| 用户被删除时密钥也会被删除吗？ | 会 | 不会 |
 | `metadata` 中的 `service_account_id` | 不设置 | 一经设置不可更改 |
 | `team_member_key_duration` | 继承 | 不继承 |
 
+:::info 服务账号不能担任管理员角色
+
+服务账号密钥永远不会充当代理管理员或团队管理员。[服务账号](./multi_tenant_architecture.md#service-accounts)解释了原因，以及管理自动化应当改用什么方案。
+
+:::
+
 ## 预算与限制
 
-服务账号密钥的预算与速率限制（rate limit）都在**团队层级**生效，不按用户或密钥成员单独计算。
+服务账号密钥沿用团队的限额，也可以有自己的限额。这些上限如何叠加，见[预算优先级](https://docs.litellm.ai/docs/proxy/access_management/inheritance)。
 
-- 在密钥本身上设置 `max_budget`、`tpm_limit`、`rpm_limit`，或者从团队继承这些配置。
+- 在密钥本身上设置 `max_budget`、`tpm_limit` 或 `rpm_limit`，为密钥添加一条自己的限额。
 - `team_member_key_duration` 是一个企业版功能，用于控制团队成员密钥的有效期，它对服务账号密钥**不**生效。
 
 ## 用法
@@ -67,6 +73,23 @@ curl -L -X POST 'http://localhost:4000/key/service-account/generate' \
 | 传入 `metadata: null`（会清空该值） | `400` 错误 |
 | 更新时完全不传 `metadata` | 安全，现有值会保留 |
 | 重复发送相同的值 | 允许（不产生任何变更） |
+
+## AI API 密钥的默认路由
+
+要让新的服务账号密钥能读取自己的花费与密钥信息，可以在管理界面（Admin UI）中选择 **AI APIs**，或在调用 `POST /key/service-account/generate` 时传入 `"key_type": "llm_api"`。这些路由需要在代理配置中设置。花费报告需要企业版许可证。
+
+```yaml
+litellm_settings:
+  default_key_generate_params:
+    allowed_routes:
+      - llm_api_routes
+      - /key/spend/report
+      - /key/info
+```
+
+配置的列表必须包含 `llm_api_routes`。可附加的额外路由有 `/key/spend/report`、`/key/info`、`/key/health`、`/model/info`、`/v1/model/info`、`/v2/model/info` 和 `/model_group/info`。对这类密钥，代理会忽略其他配置项，包括管理路由组与通配符。花费报告与密钥信息路由的作用范围限定为调用方密钥本身，即使同一团队下还有其他密钥也不例外。
+
+[默认路由](./virtual_keys.md#2-%E4%BC%A0%E5%85%A5%E6%96%87%E4%BB%B6%E8%B7%AF%E5%BE%84%E7%9B%B8%E5%AF%B9%E4%BA%8E-configyaml)在创建时生效。在 API 中不传 `key_type`，则保持服务账号的常规路由行为，包括在团队授予该权限时创建团队密钥的能力。
 
 ## 示例：要求所有服务账号请求都带 `user` 参数
 

@@ -140,7 +140,7 @@ curl -X GET "http://localhost:4000/gemini/v1beta/files/VIDEO_ID:download?alt=med
 
 ## 完整示例
 
-包含错误处理与日志的完整可运行示例，见 [Veo 视频生成 Cookbook](https://github.com/BerriAI/litellm/blob/main/cookbook/veo_video_generation.py)。
+包含错误处理与日志的完整可运行示例，见 [Veo 视频生成 Cookbook](https://github.com/BerriAI/litellm/blob/89a6b5fbb26b632ef0faf633b0d3cf317d73deaa/cookbook/veo_video_generation.py)。
 
 ## 工作原理
 

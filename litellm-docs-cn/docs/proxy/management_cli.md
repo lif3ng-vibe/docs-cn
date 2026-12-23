@@ -1,18 +1,29 @@
-# LiteLLM Proxy CLI
+---
+keywords: [cli, lite, lite cli, litellm cli, command line, terminal, lite claude, lite codex, lite opencode, lite login, coding agent cli]
+description: 使用 lite CLI 在 LiteLLM 网关上管理模型、密钥、团队、用户和凭据，并通过它运行 Claude Code、Codex 或 OpenCode。
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# lite CLI
 
 `lite` CLI 是一个命令行工具，用于管理 LiteLLM 代理服务器，并通过它运行编程智能体（coding agent）。它能管理模型、凭据、API 密钥、团队和用户，向代理发起对话补全和 HTTP 请求，迁移静态凭据加密，还能启动编程智能体（Claude Code、Codex、OpenCode），让它们的 LLM 流量全部经由代理路由。
 
-| 功能                   | 你能做什么                                                  |
-|------------------------|-----------------------------------------------------------|
-| 编程智能体             | 通过代理运行 Claude Code、Codex 或 OpenCode                 |
-| 模型管理               | 列出、添加、更新和删除模型                                  |
-| 凭据管理               | 管理提供商凭据                                              |
-| 密钥管理               | 生成、列出、删除和导入 API 密钥                             |
-| 团队管理               | 列出所属团队和可加入的团队，并把你的密钥分配给某个团队        |
-| 用户管理               | 创建、列出和删除用户                                        |
-| 对话补全               | 运行对话补全                                                |
-| HTTP 请求              | 向代理服务器发起自定义 HTTP 请求                            |
-| 加密迁移               | 将静态凭据重新加密为 AES-256-GCM                            |
+| 功能 | 你能做什么 | 试试 |
+|---|---|---|
+| [编程智能体](#通过代理运行编程智能体) | 通过代理运行 Claude Code、Codex 或 OpenCode | `lite claude` |
+| [登录](#通过-cli-认证) | 使用 SSO 登录，或使用虚拟密钥 | `lite login` |
+| [模型管理](#模型管理) | 列出、添加、更新和删除模型 | `lite models list` |
+| [凭据管理](#凭据管理) | 管理提供商凭据 | `lite credentials list` |
+| [密钥管理](#密钥管理) | 生成、列出、删除和导入 API 密钥 | `lite keys list` |
+| [团队管理](#团队管理) | 列出所属团队和可加入的团队，并把你的密钥分配给某个团队 | `lite teams available` |
+| [用户管理](#用户管理) | 创建、列出和删除用户 | `lite users list` |
+| [对话补全](#对话补全) | 运行对话补全 | `lite chat <model>` |
+| [HTTP 请求](#通用-http-请求) | 向代理服务器发起自定义 HTTP 请求 | `lite http request` |
+| [加密迁移](#加密迁移) | 将静态凭据重新加密为 AES-256-GCM | `lite encryption migrate --check` |
+
+`lite` 连接的是一个已经在运行的网关，它自己不会启动网关。要启动网关，请参阅[快速上手（Docker）](./docker_quick_start)或[快速上手（litellm CLI）](./quick_start)。
 
 ## 快速上手
 
@@ -21,7 +32,7 @@
    `lite` 客户端是一个轻量的本地安装：它指向一个 LiteLLM 代理，并通过它运行你的编程智能体，完全不会引入代理服务器运行时。一行安装脚本只需要 `curl`；缺少 [uv](https://github.com/astral-sh/uv) 时会自动引导安装，并让 uv 为你准备一个兼容的 Python 版本：
 
    ```shell
-   curl -fsSL https://raw.githubusercontent.com/BerriAI/litellm/main/scripts/install-cli.sh | sh
+   curl -fsSL https://raw.githubusercontent.com/BerriAI/litellm/main/litellm/scripts/install-cli.sh | sh
    ```
 
    已经装好 uv，更想自己动手？直接安装该包：
@@ -36,14 +47,30 @@
    lite
    ```
 
-2. **设置环境变量**
+2. **连接到你的网关**
+
+   <Tabs>
+   <TabItem value="self" label="我自己运行网关" default>
 
    ```bash
    export LITELLM_PROXY_URL=http://localhost:4000
-   export LITELLM_PROXY_API_KEY=sk-your-key
+   export LITELLM_PROXY_API_KEY=sk-<your-litellm-api-key>   # your master key or a virtual key
    ```
 
-   *（替换为你的实际代理 URL 和 API 密钥）*
+   还没有网关？用 [Docker 快速上手](./docker_quick_start) 启动一个。
+
+   </TabItem>
+   <TabItem value="company" label="公司运行网关">
+
+   ```bash
+   lite config set base_url https://litellm.example.com
+   lite login        # sign in with SSO
+   ```
+
+   没有 SSO？用 `export LITELLM_PROXY_API_KEY=sk-your-key` 代替 `lite login`。
+
+   </TabItem>
+   </Tabs>
 
 3. **发起第一个请求（列出模型）**
 
@@ -51,11 +78,13 @@
    lite models list
    ```
 
-   如果 CLI 配置正确，你应该会看到可用模型列表或表格输出。
+   你会看到自己能使用的模型。
 
 4. **故障排查**
 
-   - 如果看到报错，请检查环境变量和代理服务器状态。
+   - **`localhost:4000` 连接被拒绝：**本地网关没有在运行，或者你用的是公司网关但没有保存它的 URL。
+   - **响应的是错误的网关：**shell 里的 `LITELLM_PROXY_URL` 会覆盖已保存的 URL，请把它取消设置。
+   - **SSO 登录失败：**需要管理员开启 CLI 登录。参见[通过 CLI 认证](#通过-cli-认证)。
 
 ## 通过 CLI 认证
 
@@ -63,7 +92,7 @@
 
 :::info
 
-想深入了解，请参阅 [CLI 认证](./cli_sso)。
+想深入了解，请参阅 [CLI 登录](./cli_sso)。
 
 :::
 
@@ -71,7 +100,7 @@
 
 :::warning[Beta 功能 - 需要设置环境变量]
 
-CLI SSO 认证目前处于 beta 阶段。你必须在**启动 LiteLLM 代理时**设置以下环境变量：
+CLI 登录目前处于 beta 阶段。你必须在**启动 LiteLLM 代理时**设置以下环境变量：
 
 ```bash
 export EXPERIMENTAL_UI_LOGIN="True"
@@ -174,14 +203,12 @@ lite logout             # 清除钥匙串条目和令牌文件，并吊销 --pkc
 
   ```bash
   lite models list
-  lite models add {{openai_large}} \
-    --param api_key=sk-123 \
-    --param max_tokens=2048
-  lite models update <model-id> -p temperature=0.7
+  lite models add {{openai_large}} --param model=openai/{{openai_large}} --param api_key=sk-123
+  lite models update <model-id> -p api_key=sk-456 -i id=<model-id>
   lite models delete <model-id>
   ```
 
-  [所用 API（OpenAPI）](https://docs.litellm.ai/api-reference/#/model%20management)
+  [所用 API（OpenAPI）](https://docs.litellm.ai/api-reference/#tag/model~20management)
 
 ### 凭据管理
 
@@ -200,7 +227,7 @@ lite logout             # 清除钥匙串条目和令牌文件，并吊销 --pkc
   lite credentials delete azure-cred
   ```
 
-  [所用 API（OpenAPI）](https://docs.litellm.ai/api-reference/#/credential%20management)
+  [所用 API（OpenAPI）](https://docs.litellm.ai/api-reference/#tag/credential~20management)
 
 ### 密钥管理
 
@@ -227,7 +254,7 @@ lite logout             # 清除钥匙串条目和令牌文件，并吊销 --pkc
     --created-since 2026-01-01
   ```
 
-  [所用 API（OpenAPI）](https://docs.litellm.ai/api-reference/#/key%20management)
+  [所用 API（OpenAPI）](https://docs.litellm.ai/api-reference/#tag/key~20management)
 
 ### 用户管理
 
@@ -246,7 +273,7 @@ lite logout             # 清除钥匙串条目和令牌文件，并吊销 --pkc
   lite users delete <user-id>
   ```
 
-  [所用 API（OpenAPI）](https://docs.litellm.ai/api-reference/#/Internal%20User%20management)
+  [所用 API（OpenAPI）](https://docs.litellm.ai/api-reference/#tag/Internal~20User~20management)
 
 ### 团队管理
 
@@ -261,19 +288,20 @@ lite logout             # 清除钥匙串条目和令牌文件，并吊销 --pkc
 
   不带 `--team-id` 运行 `lite teams assign-key` 时，会交互式提示你选择一个团队。
 
-  [所用 API（OpenAPI）](https://docs.litellm.ai/api-reference/#/team%20management)
+  [所用 API（OpenAPI）](https://docs.litellm.ai/api-reference/#tag/team~20management)
 
 ### 对话补全
 
 - 与代理服务器上的某个模型开启交互式流式对话。省略模型名则会交互式选择。
+- 不传 `--temperature` 时，`lite chat` 会发送 0.7 的 temperature，而只接受 1 的推理模型会拒绝该请求，因此示例中都传了 `--temperature 1`。
 - 示例：
 
   ```bash
-  lite chat {{openai_large}}
-  lite chat {{openai_large}} --temperature 0.9 --system "You are a helpful coding assistant"
+  lite chat {{openai_large}} --temperature 1
+  lite chat {{openai_large}} --temperature 1 --system "You are a helpful coding assistant"
   ```
 
-  [所用 API（OpenAPI）](https://docs.litellm.ai/api-reference/#/chat%2Fcompletions)
+  [所用 API（OpenAPI）](https://docs.litellm.ai/api-reference/#tag/chat~2Fcompletions)
 
 ### 通用 HTTP 请求
 
@@ -286,7 +314,7 @@ lite logout             # 清除钥匙串条目和令牌文件，并吊销 --pkc
     --json '{"model": "{{openai_large}}", "messages": [{"role": "user", "content": "Hello"}]}'
   ```
 
-  [全部 API（OpenAPI）](https://docs.litellm.ai/api-reference/#/)
+  [全部 API（OpenAPI）](https://docs.litellm.ai/api-reference/#tag/)
 
 ### 加密迁移
 
@@ -317,9 +345,7 @@ lite logout             # 清除钥匙串条目和令牌文件，并吊销 --pkc
 2. **添加新模型**：
 
    ```bash
-   lite models add {{openai_large}} \
-     --param api_key=sk-123 \
-     --param max_tokens=2048
+   lite models add {{openai_large}} --param model=openai/{{openai_large}} --param api_key=sk-123
    ```
 
 3. **创建凭据**：
@@ -344,6 +370,7 @@ lite logout             # 清除钥匙串条目和令牌文件，并吊销 --pkc
 
    ```bash
    lite chat {{openai_large}} \
+     --temperature 1 \
      --system "You are a helpful coding assistant"
    ```
 

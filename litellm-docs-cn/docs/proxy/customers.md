@@ -23,7 +23,7 @@ keywords: [customer management, customer tracking, end user tracking, end-user t
 
 :::info 客户不是内部用户
 
-客户请求头或 `user` 值绝不会让请求以内部用户身份运行，即使它与某个内部用户的 ID 一致。见[客户与内部用户](./multi_tenant_architecture.md#%E7%BB%84%E7%BB%87)。
+客户请求头或 `user` 值绝不会让请求以内部用户身份运行，即使它与某个内部用户的 ID 一致。见[客户与内部用户](https://docs.litellm.ai/docs/proxy/multi_tenant_architecture#%E7%BB%84%E7%BB%87)。
 
 :::
 

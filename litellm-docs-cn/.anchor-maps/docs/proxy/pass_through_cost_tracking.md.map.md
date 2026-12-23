@@ -8,3 +8,4 @@ Precedence over `cost_per_request` | 优先于 `cost_per_request` | 优先于-co
 Rate limits and budgets | 速率限制与预算 | 速率限制与预算
 Streaming | 流式 | 流式
 Reading the values back | 读回这些值 | 读回这些值
+Naming the operation | 命名操作 | 命名操作

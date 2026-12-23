@@ -4,7 +4,7 @@
 
 ## 1. 监控安全邮件并及时升级
 
-留意 LiteLLM 企业版（Enterprise）账户关联的邮箱，及时获取 CVE 警报与安全更新。对于较大或重要的安全更新，LiteLLM 会在公开披露前 7 天邮件通知企业版客户。请利用这段窗口期测试并部署更新版本，遇到升级问题可直接回复邮件反馈。
+留意 LiteLLM 企业版（Enterprise）账户关联的邮箱，及时获取 CVE 警报与安全更新。对于最严重的漏洞，LiteLLM 有时会在公开披露之前，先在其[私有容器镜像仓库](https://docs.litellm.ai/docs/enterprise/private_registry)中发布保密修复版本。如果你有访问权限，请利用这段时间测试并部署更新版本，遇到升级问题可直接回复邮件反馈。
 
 请确保这些邮件能同时送达安全团队与平台团队。
 
@@ -103,15 +103,14 @@ general_settings:
 
 ## 9. 在生产环境禁用 API 文档
 
-默认情况下，代理在 `/` 提供 Swagger UI，在 `/redoc` 提供 ReDoc，在 `/openapi.json` 提供原始 OpenAPI schema，且均无需认证。安全扫描器会将其视为侦察面，因为它列出了全部路由和请求 schema。生产环境中应把三者全部禁用：
+默认情况下，代理在 `/` 提供 Scalar API 参考文档，在 `/openapi.json` 提供原始 OpenAPI schema，且均无需认证。如果不想暴露路由列表与请求 schema，生产环境中应将两者都禁用：
 
 ```env
 NO_DOCS="True"
-NO_REDOC="True"
 NO_OPENAPI="True"
 ```
 
-每个变量各控制一个入口，只设 `NO_DOCS` 时 `/redoc` 和 `/openapi.json` 仍然可读；三个都要设置，然后重启代理。之后 `/redoc` 和 `/openapi.json` 返回 404，`/` 只返回简单的 `"LiteLLM: RUNNING"` 状态字符串，推理和管理路由则不受影响。各入口对应的变量，以及不禁用而是把文档挪到其他路径的做法，参见[限制所有 API 文档](./configs#生产隔离网络部署下禁用全部-api-文档)。
+只设 `NO_DOCS` 时 `/openapi.json` 仍然可读。两个变量都要设置，然后重启代理。之后 `/openapi.json` 返回 404，`/` 返回 `"LiteLLM: RUNNING"` 状态字符串。推理和管理路由则不受影响。参见[限制所有 API 文档](./configs#生产隔离网络部署下禁用全部-api-文档)。
 
 ## 10. 限制文件上传
 

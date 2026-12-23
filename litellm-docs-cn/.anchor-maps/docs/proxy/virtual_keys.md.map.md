@@ -42,3 +42,5 @@ Users | 用户 | 用户
 👉 API REFERENCE DOCS | 👉 API 参考文档 | 👉-api-参考文档
 Teams | 团队 | 团队
 👉 API REFERENCE DOCS | 👉 API 参考文档 | 👉-api-参考文档
+Restrict a key by client IP | 按客户端 IP 限制密钥 | 按客户端-ip-限制密钥
+Let key owners edit their own key budgets | 让密钥所有者编辑自己的密钥预算 | 让密钥所有者编辑自己的密钥预算

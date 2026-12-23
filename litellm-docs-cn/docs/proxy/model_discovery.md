@@ -15,6 +15,8 @@
 - Vertex AI
 - Eden AI
 - Bedrock
+- OpenRouter
+- [CoreWeave Serverless Inference](https://docs.litellm.ai/docs/providers/coreweave)（`coreweave/*` 与 `wandb/*`）
 
 ### 用法
 
@@ -148,6 +150,27 @@ litellm_settings:
 ```
 
 列表请求会用该部署的 AWS 凭据签名（密钥、`aws_role_name`、`aws_profile_name`、Web 身份或默认链），也可以用 Bedrock API 密钥（`api_key` 或 `AWS_BEARER_TOKEN_BEDROCK`）；它还需要两条调用路径用不到的 IAM 权限：`bedrock:ListInferenceProfiles` 与 `bedrock:ListFoundationModels`。列表功能访问的是 Bedrock 控制平面（`bedrock.<region>.amazonaws.com`），而非运行时端点，因此只放行 `bedrock-runtime` 的 VPC 还需要一条 `bedrock` 接口端点。当权限缺失或控制平面没有响应时，该部署不会向 `/v1/models` 添加任何条目，并且代理会在每次列表调用时记录 `Error getting valid models` 日志。
+
+## OpenRouter
+
+<SinceVersion v="1.110.0" />
+
+`openrouter/*` 部署会列出 OpenRouter 的 [list models for user](https://openrouter.ai/docs/api/api-reference/models/list-models-filtered-by-user-provider-preferences-privacy-settings-and-guardrails) 端点针对该部署密钥返回的对话模型，形式为 `openrouter/<vendor>/<model>` 这样的 id，并仍路由回同一个部署。该端点不会返回被账户的提供商偏好、隐私设置或防护栏挡下的模型，因此列表里只有该密钥能调用的模型。
+
+```yaml
+model_list:
+  - model_name: openrouter/*
+    litellm_params:
+      model: openrouter/*
+      api_key: os.environ/OPENROUTER_API_KEY
+
+litellm_settings:
+  check_provider_endpoint: true
+```
+
+使用自定义前缀能把提供商名保留在每个 id 里：在 `model: openrouter/*` 之上设置 `model_name: or-team/*`，列表就是 `or-team/openai/gpt-5.4-mini` 这样的 id；而在 `openrouter/*` 之上用全捕获的 `model_name: "*"`，列表则是 `openai/gpt-5.4-mini` 这类不带前缀的 id。嵌入模型和以 `:batch` 结尾的 id 不会列出，嵌入模型仍通过通配路由在 `/v1/embeddings` 上正常响应。被授予 `openrouter/*` 的密钥或团队，在 `openrouter/*` 部署不存在时列不出任何 OpenRouter 模型，因为这份目录取决于发起请求的那把密钥。
+
+列表请求与对话请求使用同样的取用顺序：先该部署的 `api_key` 和 `api_base`，再是 `OPENROUTER_API_KEY` 或 `OR_API_KEY` 与 `OPENROUTER_API_BASE`。当目录调用失败或耗时超过 10 秒时，该部署不会向 `/v1/models` 添加任何条目，而且一次超时之后的 30 秒内，后续列表调用都会跳过这次请求。
 
 ## 从 `/v1/models` 中隐藏模型
 

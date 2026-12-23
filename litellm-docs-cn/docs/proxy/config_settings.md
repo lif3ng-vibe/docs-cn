@@ -457,10 +457,10 @@ router_settings:
 | failed_login_window_seconds | integer | `60` | 统计管理界面登录失败次数的固定窗口（秒），从首次失败起算 |
 | failed_login_block_seconds | integer | `300` | 被封锁的地址（或地址与用户名组合）保持封锁的时长。封锁期间该键的每次尝试都会在密码校验前被 429 拒绝，且被拒尝试不会延长封锁 |
 | litellm_jwtauth | Dict[str, Any] | `null` | JWT 认证设置。[文档](https://docs.litellm.ai/docs/proxy/jwt_auth_reference) |
-| litellm_jwtauth.public_key_url | string | `null` | 全局 JWT 路径使用的 JWKS 或 OIDC 发现 URL，多个以逗号分隔。优先于 `JWT_PUBLIC_KEY_URL`。[文档](./token_auth.md#%E7%AC%AC-2-%E6%AD%A5%E5%88%9B%E5%BB%BA%E5%B8%A6%E4%BD%9C%E7%94%A8%E5%9F%9F%E7%9A%84-jwt) <SinceVersion v="1.112.0" /> |
-| litellm_jwtauth.audience | string | `null` | 全局 JWT 路径预期的 `aud` 声明。优先于 `JWT_AUDIENCE`。[文档](./token_auth.md#%E7%AC%AC-2-%E6%AD%A5%E5%88%9B%E5%BB%BA%E5%B8%A6%E4%BD%9C%E7%94%A8%E5%9F%9F%E7%9A%84-jwt) <SinceVersion v="1.112.0" /> |
-| litellm_jwtauth.unregistered_jwt_client_behavior | string | `fallback_team_mapping` | JWT 没有密钥映射时的处理方式：`fallback_team_mapping`、`reject`、`auto_register` 或 `link_only` <SinceVersion v="1.109.0" />。[文档](./jwt_key_mapping.md#%E7%AC%AC-1-%E6%AD%A5%E9%85%8D%E7%BD%AE%E6%98%A0%E5%B0%84%E6%89%80%E4%BE%9D%E6%8D%AE%E7%9A%84-jwt-%E5%A3%B0%E6%98%8E) |
-| litellm_jwtauth.auto_register_map_existing_key | boolean | `false` | 使用 `auto_register` 时，复用该用户最新的合格密钥而不是新建一个。[文档](./jwt_key_mapping.md#%E7%9B%B8%E5%85%B3%E6%96%87%E6%A1%A3) {/* keep-version-note */} |
+| litellm_jwtauth.public_key_url | string | `null` | 全局 JWT 路径使用的 JWKS 或 OIDC 发现 URL，多个以逗号分隔。优先于 `JWT_PUBLIC_KEY_URL`。[文档](https://docs.litellm.ai/docs/proxy/token_auth#%E7%AC%AC-2-%E6%AD%A5%E5%88%9B%E5%BB%BA%E5%B8%A6%E4%BD%9C%E7%94%A8%E5%9F%9F%E7%9A%84-jwt) <SinceVersion v="1.112.0" /> |
+| litellm_jwtauth.audience | string | `null` | 全局 JWT 路径预期的 `aud` 声明。优先于 `JWT_AUDIENCE`。[文档](https://docs.litellm.ai/docs/proxy/token_auth#%E7%AC%AC-2-%E6%AD%A5%E5%88%9B%E5%BB%BA%E5%B8%A6%E4%BD%9C%E7%94%A8%E5%9F%9F%E7%9A%84-jwt) <SinceVersion v="1.112.0" /> |
+| litellm_jwtauth.unregistered_jwt_client_behavior | string | `fallback_team_mapping` | JWT 没有密钥映射时的处理方式：`fallback_team_mapping`、`reject`、`auto_register` 或 `link_only` <SinceVersion v="1.109.0" />。[文档](https://docs.litellm.ai/docs/proxy/jwt_key_mapping#%E7%AC%AC-1-%E6%AD%A5%E9%85%8D%E7%BD%AE%E6%98%A0%E5%B0%84%E6%89%80%E4%BE%9D%E6%8D%AE%E7%9A%84-jwt-%E5%A3%B0%E6%98%8E) |
+| litellm_jwtauth.auto_register_map_existing_key | boolean | `false` | 使用 `auto_register` 时，复用该用户最新的合格密钥而不是新建一个。[文档](https://docs.litellm.ai/docs/proxy/jwt_key_mapping#%E7%9B%B8%E5%85%B3%E6%96%87%E6%A1%A3) {/* keep-version-note */} |
 | litellm_jwtauth.issuers[].spiffe_trust_domain | string | `null` | 该 issuer 为其签名的 SPIFFE 信任域。设置后，其令牌必须是为该域中 ID 签发的 JWT-SVID。[文档](https://docs.litellm.ai/docs/proxy/spiffe_auth) <SinceVersion v="1.116.0" /> |
 | litellm_license | str | `null` | 代理的许可证密钥。[文档](../enterprise/activate.md) |
 | oauth2_config_mappings | Dict[str, str] | `{}` | 定义 OAuth2 配置映射 |
@@ -1156,7 +1156,7 @@ Redis 协调失败或队列操作超时时，请求按剩余预算恢复普通�
 | LITELLM_ENABLE_HSTS | 在代理和 UI 响应中发送 `Strict-Transport-Security` 响应头的标志。仅对通过 HTTPS 提供服务的部署生效。**默认值为 false**
 | DISABLE_AIOHTTP_TRANSPORT | 禁用 aiohttp 传输的标志。设为 True 时，litellm 改用 httpx 而非 aiohttp。**默认值为 False**
 | DISABLE_AIOHTTP_TRUST_ENV | 阻止 LiteLLM 在 aiohttp 传输上为请求解析 `HTTP_PROXY` / `HTTPS_PROXY` / `NO_PROXY` 的标志。默认情况下无需任何额外设置即遵循这些环境变量。它也适用于 Vertex AI Search 向量存储搜索——默认设置下它们经 HTTP/2 使用 httpx（[更多文档](./server_tuning#%E5%8D%95-worker-%E5%87%86%E5%85%A5%E6%8E%A7%E5%88%B6)）。流量走 httpx 传输（`DISABLE_AIOHTTP_TRANSPORT=True` 或 `http2` 为 true）时无影响，后者始终遵循。**默认值为 False**
-| DISABLE_PRISMA_HEALTH_CHECK_ON_STARTUP | 跳过代理在启动时执行的数据库可达性检查的标志。<SinceVersion v="1.112.7" /> 该检查同时探测 Prisma 连接与原生（Rust）数据库池，任一无法连到数据库时代理拒绝启动。`allow_requests_on_db_unavailable: true` 可让代理在连接中断期间继续启动，但原生池上的 TLS 握手失败仍会阻止启动，只有本标志能跳过它。设置该标志后，连接本身不受影响，某个池无法连到的数据库会在首个使用它的请求时才被发现，而非启动时。参见[启动数据库检查](./prod.md#%E9%80%9A%E8%BF%87-helm-presync-%E9%92%A9%E5%AD%90%E6%89%A7%E8%A1%8C%E8%BF%81%E7%A7%BB)。**默认值为 False**
+| DISABLE_PRISMA_HEALTH_CHECK_ON_STARTUP | 跳过代理在启动时执行的数据库可达性检查的标志。<SinceVersion v="1.112.7" /> 该检查同时探测 Prisma 连接与原生（Rust）数据库池，任一无法连到数据库时代理拒绝启动。`allow_requests_on_db_unavailable: true` 可让代理在连接中断期间继续启动，但原生池上的 TLS 握手失败仍会阻止启动，只有本标志能跳过它。设置该标志后，连接本身不受影响，某个池无法连到的数据库会在首个使用它的请求时才被发现，而非启动时。参见[启动数据库检查](https://docs.litellm.ai/docs/proxy/prod#%E9%80%9A%E8%BF%87-helm-presync-%E9%92%A9%E5%AD%90%E6%89%A7%E8%A1%8C%E8%BF%81%E7%A7%BB)。**默认值为 False**
 | DISABLE_SCHEMA_UPDATE | 禁用模式更新的开关
 | DYNAMIC_RATE_LIMIT_ERROR_THRESHOLD_PER_MINUTE | 并行请求限制器在实施限流前允许的每分钟部署失败次数阈值。默认 1
 | DOCS_DESCRIPTION | 替换 API 参考与 Swagger UI 页面上的介绍文字，以及 `/openapi.json` 中的 `info.description`。按 Markdown 渲染。需要企业版许可；没有许可时被忽略。参见[自定义 API 文档页面](./configs.md#%E8%87%AA%E5%AE%9A%E4%B9%89-api-%E6%96%87%E6%A1%A3%E9%A1%B5%E9%9D%A2)

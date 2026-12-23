@@ -8,7 +8,7 @@ mdx:
   format: md
 ---
 
-<!-- Generated from BerriAI/litellm-lens-example/vercel-ai-sdk-py/README.md at a2294277609202247b71c08d7b491f5212809988. Edit the source README. -->
+<!-- Generated from BerriAI/litellm-lens-example/vercel-ai-sdk-py/README.md at 44677814726e50c0a9231f7c57d55225b1c9ebdf. Edit the source README. -->
 
 # Vercel AI SDK (Python)
 
@@ -18,7 +18,7 @@ mdx:
 
 ## 前提条件
 
-你需要[与 LiteLLM 一同安装的 Lens](/docs/proxy/lens/deployment#configure-an-existing-proxy)、一个有模型访问权限的密钥，以及一个配置好的模型别名（model alias）。智能体集群示例还需要一个支持工具调用的模型。在 **Lens > Traces > Set up tracing** 中点击 **Generate tracing key**，然后在 **Connection details** 下复制 **Traces endpoint**。如果你自己无权创建追踪密钥，请向管理员索取。
+你需要[与 LiteLLM 一同安装的 Lens](/docs/proxy/lens/deployment#configure-an-existing-proxy)、一个有模型访问权限的密钥，以及一个配置好的模型别名（model alias）。智能体集群示例还需要一个支持工具调用的模型。在 **Agents > Connect agent** 中，[获取追踪密钥并复制追踪端点](/docs/proxy/lens/first-trace#connect-your-agent)。如果你自己无权创建追踪密钥，请向管理员索取。
 
 安装 [uv](https://docs.astral.sh/uv/getting-started/installation/)。它会使用仓库内置的 Python 版本，并基于 uv 工作区解析每个示例的依赖。
 
@@ -32,19 +32,19 @@ cd litellm-lens-example/vercel-ai-sdk-py
 cp .env.example .env
 ```
 
-如果仓库已经克隆好，请在 `vercel-ai-sdk-py/` 目录下运行其余命令。若还没有 `.env`，先把 [.env.example](https://github.com/BerriAI/litellm-lens-example/blob/a2294277609202247b71c08d7b491f5212809988/vercel-ai-sdk-py/.env.example) 复制为 `.env`，然后设置：
+如果仓库已经克隆好，请在 `vercel-ai-sdk-py/` 目录下运行其余命令。若还没有 `.env`，先把 [.env.example](https://github.com/BerriAI/litellm-lens-example/blob/44677814726e50c0a9231f7c57d55225b1c9ebdf/vercel-ai-sdk-py/.env.example) 复制为 `.env`，然后设置：
 
 | 变量                  | 说明                                                                                                                                                                                            |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `LITELLM_GATEWAY_URL` | 网关的基础 URL，末尾不要带斜杠或 `/v1`，例如 `http://localhost:4002`                                                                                                                              |
 | `LITELLM_API_KEY`     | 你的 LiteLLM 模型密钥                                                                                                                                                                             |
-| `LENS_URL`            | 从 Lens 追踪设置中复制 **Traces endpoint**，去掉末尾的 `/v1/traces`；如果路径里带有 `/lens-ingest` 则保留。例如 `http://localhost:4318` 或 `https://gateway.example/lens-ingest` |
+| `LENS_URL`            | 从设置说明中复制 `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT`，去掉末尾的 `/v1/traces`；如果路径里带有 `/lens-ingest` 则保留。例如 `http://localhost:4318` 或 `https://gateway.example/lens-ingest` |
 | `LENS_TRACING_KEY`    | Lens 追踪设置中生成的专用追踪密钥                                                                                                                                                                 |
 | `LITELLM_MODEL`       | 在网关上配置好的模型别名                                                                                                                                                                          |
 
 仓库内置的默认值面向本地开发网关，请按你的部署环境替换。`.env.example` 中的 exporter 设置保持原样即可，各示例会在代码里自行配置追踪导出器。它们会把追踪记录发送到 `LENS_URL/v1/traces`，并以追踪密钥作为 Bearer Token。
 
-除非你打算向本地 [recorder](https://github.com/BerriAI/litellm-lens-example/blob/a2294277609202247b71c08d7b491f5212809988/recorder/AGENTS.md) 额外发送一份追踪副本，否则请保持 `MOCK_LITELLM_GATEWAY_URL` 不设置。
+除非你打算向本地 [recorder](https://github.com/BerriAI/litellm-lens-example/blob/44677814726e50c0a9231f7c57d55225b1c9ebdf/recorder/AGENTS.md) 额外发送一份追踪副本，否则请保持 `MOCK_LITELLM_GATEWAY_URL` 不设置。
 
 ## 运行示例
 
@@ -56,7 +56,7 @@ cp .env.example .env
 uv run --env-file .env --package lens-vercel-ai-sdk-py-simple simple/main.py
 ```
 
-实现见 [simple/main.py](https://github.com/BerriAI/litellm-lens-example/blob/a2294277609202247b71c08d7b491f5212809988/vercel-ai-sdk-py/simple/main.py)。
+实现见 [simple/main.py](https://github.com/BerriAI/litellm-lens-example/blob/44677814726e50c0a9231f7c57d55225b1c9ebdf/vercel-ai-sdk-py/simple/main.py)。
 
 ### 智能体集群
 
@@ -66,7 +66,7 @@ uv run --env-file .env --package lens-vercel-ai-sdk-py-simple simple/main.py
 uv run --env-file .env --package lens-vercel-ai-sdk-py-swarm swarm/main.py
 ```
 
-实现见 [swarm/main.py](https://github.com/BerriAI/litellm-lens-example/blob/a2294277609202247b71c08d7b491f5212809988/vercel-ai-sdk-py/swarm/main.py)。
+实现见 [swarm/main.py](https://github.com/BerriAI/litellm-lens-example/blob/44677814726e50c0a9231f7c57d55225b1c9ebdf/vercel-ai-sdk-py/swarm/main.py)。
 
 ## 验证追踪记录
 
@@ -76,7 +76,7 @@ uv run --env-file .env --package lens-vercel-ai-sdk-py-swarm swarm/main.py
 
 Python ai 包的实验性遥测适配器会导出智能体、工具和模型三类 span。其中的本地适配器会把模型 span 保留在当前活跃上下文中，这样共享网关传输层才能把请求尝试（request-attempt）span 嵌套在它们之下。
 
-请求尝试与花费关联的细节，参见[共享网关传输层](https://github.com/BerriAI/litellm-lens-example/blob/a2294277609202247b71c08d7b491f5212809988/shared/README.md)的说明。
+请求尝试与花费关联的细节，参见[共享网关传输层](https://github.com/BerriAI/litellm-lens-example/blob/44677814726e50c0a9231f7c57d55225b1c9ebdf/shared/README.md)的说明。
 
 ## 故障排查
 

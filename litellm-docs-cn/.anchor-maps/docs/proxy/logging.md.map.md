@@ -4,6 +4,7 @@ Logging Features | 日志功能 | 日志功能
 Redact Messages, Response Content | 脱敏消息与响应内容 | 脱敏消息与响应内容
 Redacting UserAPIKeyInfo | 脱敏 UserAPIKeyInfo | 脱敏-userapikeyinfo
 Disable Message Redaction | 关闭消息脱敏 | 关闭消息脱敏
+Drop files, images, and audio from logs | 从日志中去除文件、图片与音频 | 从日志中去除文件、图片与音频
 Turn off all tracking/logging | 关闭所有追踪与日志 | 关闭所有追踪与日志
 ✨ Dynamically Disable specific callbacks | ✨ 动态禁用指定回调 | -动态禁用指定回调
 ✨ Conditional Logging by Virtual Keys, Teams | ✨ 按虚拟密钥与团队条件启用日志 | -按虚拟密钥与团队条件启用日志
@@ -39,6 +40,8 @@ Azure Blob Storage | Azure Blob Storage | azure-blob-storage
 Usage | 用法 | 用法
 Expected Logs on Azure Data Lake Storage | Azure Data Lake Storage 上的预期日志 | azure-data-lake-storage-上的预期日志
 Fields Logged on Azure Data Lake Storage | Azure Data Lake Storage 上记录的字段 | azure-data-lake-storage-上记录的字段
+View request and response content on the Logs page | 在 Logs 页面查看请求与响应内容 | 在-logs-页面查看请求与响应内容
+Team and key folders | 团队与密钥文件夹 | 团队与密钥文件夹
 [Datadog](../observability/datadog) | [Datadog](../observability/datadog) | datadog
 [Azure Sentinel](../observability/azure_sentinel) | [Azure Sentinel](../observability/azure_sentinel) | azure-sentinel
 Lunary | Lunary | lunary

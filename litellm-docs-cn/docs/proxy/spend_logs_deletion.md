@@ -44,7 +44,13 @@ litellm_settings:
 
 清理任务只在你显式要求时才会存在。当 `maximum_spend_logs_retention_period`、`maximum_autorouter_session_retention_period`、`maximum_health_check_retention_period` 或 `maximum_daily_tag_spend_retention_period` 中任意一项被设置时，任务会在代理启动时注册；一项都没设置则不会注册。之后通过 `/config/update` 设置其中任意一项，任务会在下一次配置同步时注册，无需重启。一项都未设置时，无论批次、预算或间隔如何配置，都不会删除任何数据。
 
-设置了保留期但未设置 `maximum_spend_logs_cleanup_cron` 时，调度按间隔而非一天中的固定时刻进行。间隔取自 `maximum_spend_logs_retention_interval`，默认 `1d`，并附加最多 60 秒的随机偏移，避免一组 Pod 在同一瞬间集中触发。因此首次运行大约落在启动后的一个间隔处，既不在午夜，也不在启动那一刻。希望任务固定在空闲时段运行的话，请设置 `maximum_spend_logs_cleanup_cron`。
+设置了保留期但未设置 `maximum_spend_logs_cleanup_cron` 时，调度按间隔而非一天中的固定时刻进行，间隔取自 `maximum_spend_logs_retention_interval`（默认 `1d`）。这份调度保存在数据库里，而不是任何一个进程中。每个代理工作进程（worker）每隔 `SCHEDULED_JOB_POLL_INTERVAL_SECONDS`（默认 30 秒）轮询一次 `LiteLLM_ScheduledJobRun` 表，在该任务所属锁组的 Postgres 咨询锁（advisory lock）保护下规划下一次执行并认领它。同一任务同一时刻只有一行 `PENDING`，认领任务的工作进程把它置为 `RUNNING`，并在 `claimed_by`（`<host>:<pid>:<id>`）中写入自己的身份；最终该行以 `SUCCEEDED` 或 `FAILED` 收尾，并记录 `finished_at`。下一次执行安排在 `finished_at` 之后一个间隔处，因此重启不会重置等待，一组 Pod 也绝不会重复执行同一次调度。开启保留功能后的首次运行落在下一次轮询时，约 30 秒之后，而不是一个完整间隔之后。希望任务固定在空闲时段运行的话，请设置 `maximum_spend_logs_cleanup_cron`；cron 调度按 UTC 时间评估。保留任务与体积检查任务共用同一个锁组，因此一个在运行时另一个绝不会启动。整个过程与 Redis 无关。
+
+### 体积规则
+
+仅靠保留期护不住磁盘：一次流量尖峰就可能在任何一行攒够 30 天之前把磁盘填满，而保留任务从不查看这些行占用了多少空间。`maximum_spend_logs_size` 增加了第二条独立规则。每次检查时，任务会从 Postgres 目录读取 `LiteLLM_SpendLogs` 与 `LiteLLM_SpendLogToolIndex` 在磁盘上的占用（含堆表、索引与 TOAST，也包括分区），也就是 `SELECT pg_size_pretty(pg_total_relation_size('"LiteLLM_SpendLogs"'))` 打印出来的那个数字；一旦活数据超过上限，就先删除最旧的花费日志及其工具索引行，直到两张表降到 `maximum_spend_logs_cleanup_target_size` 以下。未设置目标值时，运行一旦把表压回上限以下就停止，因此流量再次把表顶上去时，下一次检查可能马上又会触发；想让两次运行之间清静些，就把目标值设得低于上限。这两张表就是测量的全部范围。`LiteLLM_SpendLogGuardrailIndex` 不计入测量，体积规则也不会从它删除数据，因此只有保留期能约束这张表。数据库的其余部分不计入，所以请把这个数字与你的花费日志存储相比较，而不是与整个数据库的大小相比较。
+
+体积检查有自己的调度。设置了 `maximum_spend_logs_size` 且未设置 cron 时，`spend_log_size_check_job` 每隔 `maximum_spend_logs_size_check_interval`（默认 `1d`，外加同样的随机偏移）运行一次。`1d` 的检查只能迟到一天才逮住尖峰，所以担心尖峰的部署会设成 `"10m"` 之类的值：一次检查只是一次目录读取，表低于上限时毫无开销。设置了 `maximum_spend_logs_cleanup_cron` 时，两条规则共用一份调度，cron 运行会在按龄清理之后再做一次体积清理。
 
 ### 会删除哪些数据
 
@@ -54,11 +60,16 @@ litellm_settings:
 | --- | --- | --- |
 | `LiteLLM_SpendLogs` | `startTime` | `maximum_spend_logs_retention_period` |
 | `LiteLLM_SpendLogToolIndex` | `start_time` | `maximum_spend_logs_retention_period` |
+| `LiteLLM_SpendLogGuardrailIndex` | `start_time` | `maximum_spend_logs_retention_period` |
 | `LiteLLM_AutoRouterSession` | `last_turn_at` | `maximum_autorouter_session_retention_period` |
+| `LiteLLM_AutoRouterUserSession` | `last_turn_at` | `maximum_autorouter_session_retention_period` |
+| `LiteLLM_AutoRouterDailySpend` | `date` | `maximum_autorouter_session_retention_period` |
 | `LiteLLM_HealthCheckTable` | `checked_at` | `maximum_health_check_retention_period` |
 | `LiteLLM_DailyTagSpend` | `date` | `maximum_daily_tag_spend_retention_period` |
 
-`LiteLLM_SpendLogToolIndex` 的行由花费日志派生，因此与它们所指向的日志行在同一截止时间过期。Auto Router 会话汇总有自己的保留设置和截止时间。仅设置 `maximum_autorouter_session_retention_period` 就足以注册清理任务，此时花费日志不受影响，只有会话汇总会被清理。
+`LiteLLM_SpendLogToolIndex` 与 `LiteLLM_SpendLogGuardrailIndex` 的行由花费日志派生，因此与它们所指向的日志行在同一截止时间过期。Auto Router 会话汇总有自己的保留设置和截止时间。仅设置 `maximum_autorouter_session_retention_period` 就足以注册清理任务，此时花费日志不受影响，只有会话汇总会被清理。
+
+`LiteLLM_SpendLogGuardrailIndex` 为每个请求上运行的每种防护栏（guardrail）各存一行，是 Guardrails Monitor（防护栏监控）中 Logs 标签页的数据来源。从 v1.112.0 起，它的行也会被清理。被清理的请求会从 Logs 标签页消失，概览计数不受影响。
 
 `LiteLLM_DailyTagSpend` 按标签、模型与自然日各存一行，是 Tag Usage（标签用量）页面的数据来源。它的 `date` 列是 `YYYY-MM-DD` 字符串，因此截止粒度是“天”：日期严格早于保留期回溯目标日的行会被删除，目标日当天保留。未设置 `maximum_daily_tag_spend_retention_period` 时，这张表完全不会被触碰，这也是此前的既有行为。标签预算基于累计计数器执行，不受清理影响；但 Tag Usage 图表无法再展示已被删除的日期。
 
@@ -104,7 +115,7 @@ litellm_settings:
 
 #### `maximum_spend_logs_cleanup_run_budget`（可选）
 
-整个运行的墙钟时间预算，时长格式与保留期相同。默认 `5m`。预算由运行触及的所有表共享，而非每表单独一份：花费日志先消耗预算，剩余的才轮到工具索引与会话汇总。预算耗尽时，运行就地停止，剩余积压等待下一个周期。环境变量默认值：`SPEND_LOG_CLEANUP_RUN_BUDGET_SECONDS`，以秒表示。
+整个运行的墙钟时间预算，时长格式与保留期相同。默认 `5m`。预算由运行触及的所有表共享，而非每表单独一份：花费日志先消耗预算，剩余的才轮到工具索引、防护栏索引与会话汇总。预算耗尽时，运行就地停止，剩余积压等待下一个周期。环境变量默认值：`SPEND_LOG_CLEANUP_RUN_BUDGET_SECONDS`，以秒表示。
 
 #### `maximum_spend_logs_cleanup_batch_timeout`（可选）
 
@@ -118,18 +129,22 @@ litellm_settings:
 
 ## 工作原理
 
-### 第 1 步：锁获取（使用 Redis 时可选）
+### 第 1 步：认领与租约
 
-若启用了 Redis，LiteLLM 会用它确保同一时刻只有一个实例运行清理。
+每次运行对应 `LiteLLM_ScheduledJobRun` 表中的一行。认领它的工作进程持有一份租约，时长为 `maximum_spend_logs_cleanup_run_budget` 加上 `SCHEDULED_JOB_LEASE_GRACE_SECONDS`（默认 300s + 300s），记录在 `lease_expires_at` 中。该行处于 `RUNNING` 期间，任何 Pod 上的任何工作进程都不会启动保留任务或体积检查任务。运行完成后，工作进程把该行标记为 `SUCCEEDED`；若运行中途抛出异常，则标记为 `FAILED`。
 
-- 拿到锁时：
-  - 该实例继续执行清理
-  - 其他实例跳过
-- 没有锁时：
-  - 清理照常运行（对单节点部署很有用）
+如果 Pod 在运行中途宕掉，该行会保持 `RUNNING` 直到租约到期。随后下一个轮询到的工作进程会把它标记为 `FAILED`，记录日志 `Scheduled job spend_log_cleanup run <id> lost its lease; marked FAILED`，并从那一刻起规划下一次执行。优雅关停（SIGTERM）时，进行中的运行会在 `SCHEDULED_JOB_SHUTDOWN_FINISH_TIMEOUT_SECONDS` 加 `SCHEDULED_JOB_SHUTDOWN_CANCEL_TIMEOUT_SECONDS`（默认 5s + 5s）内被取消，其行立即标记为 `FAILED`，下一次运行由认领它的那个 Pod 从同一截止时间继续。这一切都不需要 Redis，一个 Pod 还是二十个 Pod，保障都一样。
 
-![花费日志删除的工作机制](../../img/spend_log_deletion_working.png)  
-*花费日志删除的工作机制*
+想看看运行了什么、在哪里运行、花了多久：
+
+```sql
+SELECT job_name, status, claimed_by, scheduled_for, claimed_at, finished_at
+FROM "LiteLLM_ScheduledJobRun"
+ORDER BY scheduled_for DESC
+LIMIT 20;
+```
+
+这张表为每个任务保留最近 `SCHEDULED_JOB_RUN_HISTORY_LIMIT`（默认 1000）条已结束的行。
 
 ### 第 2 步：批量删除
 
@@ -208,13 +223,15 @@ litellm_settings:
 
 该功能为可选开启。默认 schema 不分区，因此在转换表之前，现有部署不受影响。
 
+只有 `LiteLLM_SpendLogs` 可以分区。工具索引表与防护栏索引表始终用分批删除的方式清理。
+
 分区维护与运行预算有一处值得了解的交互。任务只会在运行还有剩余预算时启动分区维护，已超预算的运行会跳过它，留待下一个周期。一旦分区删除开始执行，预算无法将其中断，因为删除分区是持有 `ACCESS EXCLUSIVE` 锁的 DDL，必须执行到底。任务的其他一切工作都可以在语句间被打断，因此分区删除是唯一一件预算无法中途约束的工作。
 
 ### 转换数据表
 
 对已有数据的表做分区无法原地完成，因此转换过程会把现有表改名挪开，再新建一张分区表。分区键必须是主键的一部分，因此主键变为复合主键 `("request_id", "startTime")`；LiteLLM 的花费日志写入路径使用 `INSERT ... ON CONFLICT DO NOTHING`，与之兼容。
 
-请对数据库执行 [`db_scripts/partition_spend_logs.sql`](https://github.com/BerriAI/litellm/blob/main/db_scripts/partition_spend_logs.sql) 中的操作手册（先在预发副本上测试，并提前备份）。它会创建分区父表、复合主键、`startTime` 索引，以及一个兜底越界数据的 `DEFAULT` 分区。
+请对数据库执行 [`db_scripts/partition_spend_logs.sql`](https://github.com/BerriAI/litellm/blob/main/litellm/scripts/db/partition_spend_logs.sql) 中的操作手册（先在预发副本上测试，并提前备份）。它会创建分区父表、复合主键、`startTime` 索引，以及一个兜底越界数据的 `DEFAULT` 分区。
 
 转换完成后，按上文方式设置保留期，清理任务便会替你管理分区。
 

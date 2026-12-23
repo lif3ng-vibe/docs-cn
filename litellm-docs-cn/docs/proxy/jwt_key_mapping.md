@@ -1,292 +1,248 @@
-# JWT → 虚拟密钥映射
-
-<EnterpriseFeature feature="JWT → 虚拟密钥映射" />
-
-将 JWT 令牌映射到 LiteLLM 虚拟密钥（virtual key），让每个 JWT 客户端都能获得与虚拟密钥相同的细粒度管控：模型限制、花费上限、速率限制、防护栏（guardrails），以及完整的花费追踪（spend tracking）。
-
-**为什么重要**：标准的 JWT 认证把 JWT 映射到一个*团队*（team）。团队是一条共享边界，同一团队下的所有客户端共用同一套限额。而有了 JWT → 虚拟密钥映射，每个 JWT 客户端（以 `client_id`、`azp` 或 `sub` 之类的声明（claim）标识）都会映射到属于自己的虚拟密钥。无需向用户发放 API 密钥（API key），即可实现按客户端问责。
-
-**常见用例**：你们公司使用 SSO/OIDC 登录，开发者拿各自的身份令牌运行 Claude Code。你希望按开发者管控模型访问和花费上限，又不想给每个人发一枚 LiteLLM API 密钥。
-
 ---
+sidebar_label: 把身份映射到虚拟密钥
+---
+
+# 把身份映射到虚拟密钥
+
+<EnterpriseFeature feature="JWT authentication" />
+
+让客户端用身份提供商（IdP）签发的 JWT 代替静态的 LiteLLM 凭据完成认证。把一个稳定的 JWT claim 映射到已有的[虚拟密钥（virtual key）](./virtual_keys.md)，然后把 JWT 作为 bearer 令牌发送即可。
 
 ## 工作原理
 
-```mermaid
-sequenceDiagram
-    participant Client as Client (Claude Code / API)
-    participant Proxy as LiteLLM Proxy
-    participant OIDC as OIDC Provider
-    participant DB as Mapping Table
+LiteLLM 用你配置的签名密钥、issuer 和 audience 校验 JWT，然后查找配置的 claim。匹配到的映射会确定用于授权和用量统计的虚拟密钥。该密钥的权限请通过[访问管理](https://docs.litellm.ai/docs/proxy/access_management/inheritance)配置。
 
-    Client->>Proxy: POST /v1/chat/completions<br/>Authorization: Bearer <JWT>
+如果没有映射，`unregistered_jwt_client_behavior` 决定是拒绝请求、使用标准 JWT 授权、创建密钥，还是关联已有密钥。
 
-    Proxy->>OIDC: Verify JWT signature
-    OIDC-->>Proxy: Valid ✓
+:::warning 未映射的 JWT 默认会被接受
 
-    Proxy->>Proxy: Extract claim<br/>(e.g. client_id = "alice@corp.com")
+`unregistered_jwt_client_behavior` 默认为 `fallback_team_mapping`。在该模式下，没有映射、或缺少映射 claim 的有效 JWT 不会被拒绝，而是落到标准 JWT 授权，并且永远不会套用任何虚拟密钥的模型列表、预算或速率限制。除非你在 [JWT 权限](https://docs.litellm.ai/docs/proxy/access_management/jwt_permissions)中设置了 `enforce_rbac` 或 `enforce_team_based_model_access`，否则解析不到任何团队或用户的令牌可以调用代理上的所有模型。
 
-    Proxy->>DB: Look up (claim_name, claim_value)
-    alt Mapping found
-        DB-->>Proxy: key = sk-abc123
-        Proxy->>Proxy: Apply virtual key permissions<br/>(models, budget, rate limits)
-        Proxy-->>Client: 200 OK
-    else No mapping — fallback_team_mapping
-        Proxy->>Proxy: Fall through to team JWT auth
-        Proxy-->>Client: 200 OK
-    else No mapping — reject
-        Proxy-->>Client: 403 Forbidden
-    else No mapping — auto_register
-        Proxy->>DB: Create new virtual key + mapping
-        Proxy-->>Client: 200 OK
-    end
-```
+如果只允许已注册的客户端访问，请设置 `unregistered_jwt_client_behavior: reject`。只有当你希望未映射的调用方由其 JWT 的团队、用户和角色设置来约束时，才保留默认值。
 
----
+:::
 
-## 配置
+## 前提条件
 
-### 前置条件
+先完成[身份提供商配置](./token_auth.md)，并把代理连接到数据库。准备好一把已有的虚拟密钥，具备调用方所需的 [LLM](https://docs.litellm.ai/docs/proxy/access_management/llm)、[MCP](https://docs.litellm.ai/docs/proxy/access_management/mcp) 或[智能体](https://docs.litellm.ai/docs/proxy/access_management/agents)访问权限。密钥的创建与设置见[虚拟密钥](./virtual_keys.md)。
 
-先完成 [OIDC JWT 认证配置](./token_auth.md)；你需要配置好 `JWT_PUBLIC_KEY_URL`，并在代理（proxy）配置中设置 `enable_jwt_auth: True`。
+下面的测试请求使用一把已配置、且该密钥有权访问的模型 `my-model`。
 
-### 第 1 步：配置映射所依据的 JWT 声明
+选择一个能标识调用方的稳定 claim。个人用 `sub`，工作负载用提供商的应用标识。共享的应用 `client_id` 无法区分单个用户。
 
-在 `litellm_jwtauth` 配置中添加 `virtual_key_claim_field`。它是 LiteLLM 用作查找键的 JWT 声明：
+映射管理需要[代理管理员或管理员查看者角色，具体取决于操作](https://docs.litellm.ai/docs/proxy/access_management/jwt_permissions)。
+
+## 配置步骤
+
+<a id="step-1-configure-the-jwt-claim-to-map-on"></a>
+
+### 1. 配置映射 claim {#step-1-configure-the-claim-and-unmapped-client-policy}
+
+把这些配置加入你现有的代理配置。本示例要求由管理员注册每一条映射。
 
 ```yaml
 general_settings:
   master_key: os.environ/LITELLM_MASTER_KEY
-  enable_jwt_auth: True
+  database_url: os.environ/DATABASE_URL
+  enable_jwt_auth: true
   litellm_jwtauth:
-    team_id_jwt_field: "team_id"          # 已有的团队映射（可选）
-    user_id_jwt_field: "sub"
-    virtual_key_claim_field: "client_id"  # 用作密钥映射查找键的声明
-    unregistered_jwt_client_behavior: "fallback_team_mapping"  # 见下文
+    user_id_jwt_field: sub
+    virtual_key_claim_field: sub
+    unregistered_jwt_client_behavior: reject
 ```
 
-`virtual_key_claim_field` 此前名为 `jwt_client_id_field`；旧名作为向后兼容的别名仍然可用。
+### 2. 注册映射 {#step-2-register-a-mapping}
 
-**`unregistered_jwt_client_behavior`** 控制 JWT 没有已注册映射时的行为：
-
-| 取值 | 行为 |
-|-------|----------|
-| `fallback_team_mapping` | 回退到基于团队的 JWT 认证（默认值；向后兼容） |
-| `reject` | 找不到映射时返回 403 |
-| `auto_register` | 首次遇到时自动创建虚拟密钥和映射 |
-
-使用 `auto_register` 时，携带新声明值的首个请求会即时创建虚拟密钥和映射，无需管理员调用。密钥只有在 JWT 通过全部策略校验（签名、RBAC/作用域、`custom_validate` 和 `user_allowed_email_domain`）之后才会创建；令牌只要有一项检查不通过，请求就会被拒绝，什么都不会创建。新密钥继承从已验证 JWT 解析出的团队、用户和组织，因此请确保这些声明已配置。解析为代理管理员的令牌不会自动注册，因为管理员本就拥有全部权限。`auto_register` 需要数据库连接。
-
-### 第 2 步：注册 JWT 客户端到虚拟密钥的映射
-
-**推荐方式：交给 `auto_register` 自动完成**。在第 1 步设置 `unregistered_jwt_client_behavior: "auto_register"`，每个新声明值的首个请求就会自动创建自己的密钥，无需管理员调用。适用于所有客户端都从同一套默认配置起步的场景。
-
-**手动方式：注册带特定限额的密钥**。当某个客户端需要专属的预算或模型集合时，先创建虚拟密钥，再把声明值映射过去。没有单一的原子端点，需要分两次调用。
+把已有密钥登记到调用方的 claim 值上。claim 名称必须与 `virtual_key_claim_field` 一致，值必须与调用方 JWT 中的一致。
 
 ```bash
-# 1. 按你想要的限额创建一枚虚拟密钥
-curl -X POST 'http://0.0.0.0:4000/key/generate' \
-  -H 'Authorization: Bearer <PROXY_MASTER_KEY>' \
+curl -X POST 'http://localhost:4000/jwt/key/mapping/new' \
+  -H "Authorization: Bearer $LITELLM_MASTER_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
-    "models": ["{{anthropic}}", "{{anthropic_large}}"],
-    "max_budget": 50.0,
-    "budget_duration": "30d",
-    "rpm_limit": 100,
-    "tpm_limit": 50000,
-    "team_id": "engineering"
-  }'
-# -> {"key": "sk-abc123...", ...}
-
-# 2. 把一个 JWT 声明值映射到这枚密钥
-curl -X POST 'http://0.0.0.0:4000/jwt/key/mapping/new' \
-  -H 'Authorization: Bearer <PROXY_MASTER_KEY>' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "jwt_claim_name": "client_id",
-    "jwt_claim_value": "dev-alice",
-    "key": "sk-abc123...",
-    "description": "dev-alice"
+    "jwt_claim_name": "sub",
+    "jwt_claim_value": "user-123",
+    "key": "<existing-virtual-key>",
+    "description": "user-123"
   }'
 ```
 
-### 第 3 步：测试
+创建映射不会创建或修改密钥。
+
+#### 用密钥哈希代替明文密钥进行映射 {#map-with-the-keys-hash-instead-of-the-plaintext-key}
+
+<SinceVersion v="1.104.0" />
+
+如果明文密钥已经不在手上，可以把它的 SHA-256 哈希作为 `token` 传入。`token` 取自 `/key/generate` 的返回值，密钥哈希取自 `/key/list` 的返回值。`key` 与 `token` 二者只能传其一；把哈希当作 `key` 传会被再次哈希，并返回 `The provided key does not match an existing virtual key.`
 
 ```bash
-# 从你的 OIDC 提供商获取一个 JWT（必须带有 client_id: dev-alice）
-JWT_TOKEN="eyJhbG..."
+curl -X POST 'http://localhost:4000/jwt/key/mapping/new' \
+  -H "Authorization: Bearer $LITELLM_MASTER_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "jwt_claim_name": "sub",
+    "jwt_claim_value": "user-123",
+    "token": "<64-character lowercase hex key hash>",
+    "description": "user-123"
+  }'
+```
 
-curl -X POST 'http://0.0.0.0:4000/v1/chat/completions' \
+## 测试认证
+
+<a id="step-3-test-it"></a>
+
+从你的身份提供商获取一个带有 `sub: user-123` 的 JWT，并把它作为 bearer 令牌发送。
+
+```bash
+export JWT_TOKEN="<identity-provider-jwt>"
+
+curl 'http://localhost:4000/v1/chat/completions' \
   -H "Authorization: Bearer $JWT_TOKEN" \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "{{anthropic}}",
+    "model": "my-model",
     "messages": [{"role": "user", "content": "Hello"}]
   }'
 ```
 
-此时该请求会记在 `dev-alice` 的虚拟密钥名下，花费、速率限制和模型访问都按客户端逐一执行。
+该请求会使用被关联密钥的既有权限。可以在仪表板中或通过 `/key/info` 查看它的用量。
 
----
+## 为工作负载 JWT 保证项目级成本归属
 
-## 实战演练：管理员授予细粒度权限，团队使用 Claude Code
+先创建一个[带预算的项目](./ui_project_management.md)，再用该项目的 `project_id` 创建一枚虚拟密钥。选择一个能标识该工作负载的稳定 JWT claim，并把代理配置为拒绝缺少或未映射该 claim 的令牌，避免请求退回到仅按团队归属。
 
-下面是一个工程团队用公司 SSO 配合 Claude Code 的完整流程。
+```yaml
+general_settings:
+  enable_jwt_auth: true
+  litellm_jwtauth:
+    virtual_key_claim_field: <workload-claim-name>
+    unregistered_jwt_client_behavior: reject
+    issuers:
+      - issuer: <jwt-issuer>
+        jwks_url: <issuer-jwks-url>
+        audience: <jwt-audience>
+```
 
-### 管理员配置
-
-**1. 为工程部门创建一个团队**
+把 issuer 和 claim 值登记到绑定项目的密钥上。
 
 ```bash
-curl -X POST 'http://0.0.0.0:4000/team/new' \
-  -H 'Authorization: Bearer <MASTER_KEY>' \
+curl -X POST '<proxy-url>/jwt/key/mapping/new' \
+  -H 'Authorization: Bearer <proxy-admin-key>' \
   -H 'Content-Type: application/json' \
   -d '{
-    "team_alias": "engineering",
-    "models": ["{{anthropic}}", "{{anthropic_large}}"]
+    "jwt_issuer": "<jwt-issuer>",
+    "jwt_claim_name": "<workload-claim-name>",
+    "jwt_claim_value": "<workload-claim-value>",
+    "key": "<project-bound-virtual-key>"
   }'
 ```
 
-**2. 为每位开发者注册各自的密钥和花费上限**
+工作负载只需把自己的 JWT 作为 bearer 凭据发送。LiteLLM 会把花费计入被映射密钥所属的项目，无需项目请求头。每条工作负载映射都应指向绑定项目的密钥。缺少或未映射 claim 的 JWT 会收到 HTTP 403。
 
-每位开发者对应一枚虚拟密钥，外加一条从其 JWT 声明到该密钥的映射。先用 `/key/generate` 创建密钥，再用 `/jwt/key/mapping/new` 把声明值映射过去。
+## 配置参考
 
-```bash
-# Alice：资深工程师，预算更高
-ALICE_KEY=$(curl -s -X POST 'http://0.0.0.0:4000/key/generate' \
-  -H 'Authorization: Bearer <MASTER_KEY>' -H 'Content-Type: application/json' \
-  -d '{"team_id": "engineering", "models": ["{{anthropic}}", "{{anthropic_large}}"], "max_budget": 200.0, "budget_duration": "30d", "rpm_limit": 200}' \
-  | jq -r '.key')
+### 映射 claim 与缓存
 
-curl -X POST 'http://0.0.0.0:4000/jwt/key/mapping/new' \
-  -H 'Authorization: Bearer <MASTER_KEY>' -H 'Content-Type: application/json' \
-  -d "{\"jwt_claim_name\": \"client_id\", \"jwt_claim_value\": \"alice@corp.com\", \"key\": \"$ALICE_KEY\", \"description\": \"alice@corp.com\"}"
+`virtual_key_claim_field` 支持嵌套 claim（如 `user.sub`）。它的旧名 `jwt_client_id_field` 仍作为别名可用。`virtual_key_mapping_cache_ttl` 以秒为单位设置映射缓存的生命周期，默认为 `300`。
 
-# Bob：外包承包商，限额更紧
-BOB_KEY=$(curl -s -X POST 'http://0.0.0.0:4000/key/generate' \
-  -H 'Authorization: Bearer <MASTER_KEY>' -H 'Content-Type: application/json' \
-  -d '{"team_id": "engineering", "models": ["{{anthropic}}"], "max_budget": 20.0, "budget_duration": "30d", "rpm_limit": 30}' \
-  | jq -r '.key')
+| `unregistered_jwt_client_behavior` | 无映射时 |
+| --- | --- |
+| `fallback_team_mapping` | 使用标准 JWT 授权，不带任何虚拟密钥限制。这是默认值，它会[接受未映射的 JWT](https://docs.litellm.ai/docs/proxy/jwt_key_mapping#how-it-works)。 |
+| `reject` | 返回 403。 |
+| `auto_register` | 在 JWT 授权之后创建虚拟密钥和映射。可选用已有密钥优先。 |
+| `link_only` | 关联一把符合条件的已有用户密钥，否则返回 403。从不创建密钥。 |
 
-curl -X POST 'http://0.0.0.0:4000/jwt/key/mapping/new' \
-  -H 'Authorization: Bearer <MASTER_KEY>' -H 'Content-Type: application/json' \
-  -d "{\"jwt_claim_name\": \"client_id\", \"jwt_claim_value\": \"bob@contractor.com\", \"key\": \"$BOB_KEY\", \"description\": \"bob@contractor.com\"}"
+在 `reject`、`auto_register` 和 `link_only` 模式下，缺少 claim 同样返回 403。在 `fallback_team_mapping` 模式下，缺少 claim 与未映射一样，落到标准 JWT 授权。
+
+### 自动创建映射 {#create-mappings-automatically}
+
+设置 `unregistered_jwt_client_behavior: auto_register`，未映射身份的第一个请求就会创建密钥和映射。用[身份 claim 设置](https://docs.litellm.ai/docs/proxy/jwt_auth_reference)配置你希望新密钥继承的用户、团队和组织 claim。
+
+在创建任何东西之前，LiteLLM 会先执行 JWT 授权，包括已配置的角色与 scope 检查、`custom_validate` 以及邮箱域名限制。新密钥继承解析出的身份。如果管理员必须在密钥的第一次请求之前就配置好它，请改用手动映射；见[访问管理](https://docs.litellm.ai/docs/proxy/access_management/inheritance)。
+
+设置 `auto_register_map_existing_key: true` 可以优先复用符合条件的用户密钥，只有不存在时才创建新密钥。要复用，`virtual_key_claim_field` 必须与 `user_id_jwt_field` 或 `user_email_jwt_field` 一致。此功能需要数据库连接。未映射的代理管理员 JWT 会直接通过认证，不会创建映射。
+
+### 关联到已有密钥 {#link-to-existing-keys}
+
+<SinceVersion v="1.109.0" />
+
+当管理员提前预配好密钥时，使用 `link_only`。第一个通过授权的请求会把该身份关联到它最新的一把符合条件的密钥。如果没有密钥符合条件，LiteLLM 返回 403，内容为 `JWT Key Mapping: No eligible existing virtual key for this identity. Access denied.`
+
+```yaml
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  database_url: os.environ/DATABASE_URL
+  enable_jwt_auth: true
+  litellm_jwtauth:
+    user_id_jwt_field: sub
+    virtual_key_claim_field: sub
+    user_id_upsert: false
+    unregistered_jwt_client_behavior: link_only
 ```
 
-如果团队里所有人都从同一套默认配置起步，可以跳过这些逐人调用，改为设置 `unregistered_jwt_client_behavior: "auto_register"`。
+映射 claim 必须与 `user_id_jwt_field` 或 `user_email_jwt_field` 一致，且数据库必须已连接。该模式从不创建密钥。`user_id_upsert: true` 仍可能创建用户，因此如果要求用户必须已存在，请保持为 `false`。未映射的代理管理员 JWT 会直接通过认证，不关联密钥。
 
-**3. 配置 Claude Code 使用代理**
+#### 会选中哪把已有密钥 {#which-existing-key-is-selected}
 
-在团队的 Claude Code 配置中把代理设为 API 基地址：
+对于 `link_only` 和 `auto_register_map_existing_key`，密钥必须属于解析出的用户和团队；JWT 没有解析出团队时，密钥也不能有团队。密钥必须永不过期、未被阻止（blocked），且不能是管理界面会话密钥或自动注册的密钥。最新的一把符合条件的密钥胜出。此后即使创建了更新的密钥，后续请求仍沿用该映射。
 
-```bash
-# 让 Claude Code 指向 LiteLLM 代理，而不是直连 Anthropic。
-# 这里的 ANTHROPIC_API_KEY 是发送给代理的 Bearer 令牌，请把它设为
-# 用户的 SSO/OIDC JWT 令牌（登录时从你的 IdP 获取）。
-export ANTHROPIC_API_KEY="<user-sso-jwt-token>"
-export ANTHROPIC_BASE_URL="http://your-litellm-proxy:4000"
-```
+`allowed_routes` 不影响选择。开启自动关联之前，请检查已有密钥的权限，包括它授予的任何管理路由权限。
 
-或者写入 `~/.claude/settings.json`：
+### 多个身份提供商 {#multiple-identity-providers}
+
+用 [per-issuer 配置](https://docs.litellm.ai/docs/proxy/jwt_auth_reference)中的 `litellm_jwtauth.issuers` 配置绑定签发方的校验，然后在每条映射上把 `jwt_issuer` 设为对应的已配置 issuer。按 issuer 设置的 `virtual_key_claim_field` 和 `unregistered_jwt_client_behavior` 可以覆盖全局值。
 
 ```json
 {
-  "env": {
-    "ANTHROPIC_BASE_URL": "http://your-litellm-proxy:4000"
-  }
+  "jwt_issuer": "https://idp.example.com",
+  "jwt_claim_name": "sub",
+  "jwt_claim_value": "user-123",
+  "key": "<existing-virtual-key>"
 }
 ```
 
-**4. 开发者照常通过 SSO 认证**
+LiteLLM 先查找按 issuer 划分的映射，找不到再回退到没有 `jwt_issuer` 的全局映射。全局映射在所有提供商之间共享同一个 claim 命名空间。要区分来自不同提供商的相同 claim 值，请使用按 issuer 划分的映射。
 
-Alice 运行 Claude Code 时，她的 JWT 由 IdP（身份提供商）签发、带有 `client_id: alice@corp.com`，会发送到代理。LiteLLM 查到映射后找到她的虚拟密钥，并执行她专属的限额：每月 $200 预算、200 RPM 上限，且只能访问 Sonnet 和 Opus。
+### 管理映射 {#managing-mappings}
 
-Bob 的令牌映射到他自己的密钥：每月 $20、仅限 Sonnet、30 RPM。
+映射的响应包含 `id`、claim 名称与值、issuer、描述、启用标志和审计元数据，从不返回被关联的密钥或其哈希。密钥本身请通过[虚拟密钥](./virtual_keys.md)管理。
 
-不用分发任何 API 密钥，没有共享限额，每位开发者的花费在 LiteLLM 仪表板（dashboard）中一览无余。
+| 操作 | 端点 | 输入 |
+| --- | --- | --- |
+| 列出 | `GET /jwt/key/mapping/list` | `page` 与 `size` 查询参数 |
+| 查看 | `GET /jwt/key/mapping/info` | `id` 查询参数 |
+| 更新 | `POST /jwt/key/mapping/update` | JSON `id`，加 `key` 或 `token`、`description`、`is_active` 或 `jwt_issuer` |
+| 删除 | `POST /jwt/key/mapping/delete` | JSON `id` |
 
----
-
-## 管理映射
-
-每条映射都有一个 `id`（创建时会返回）。`info`、`update` 和 `delete` 端点都以这个 `id` 为键，所以先用 `list` 把它查出来。
-
-**列出映射**
-
-```bash
-curl 'http://0.0.0.0:4000/jwt/key/mapping/list?page=1&size=50' \
-  -H 'Authorization: Bearer <MASTER_KEY>'
-```
-
-**按 id 查看单条映射**
+例如，先列出映射找到 ID，再把该映射指向替换后的密钥。
 
 ```bash
-curl 'http://0.0.0.0:4000/jwt/key/mapping/info?id=<mapping-id>' \
-  -H 'Authorization: Bearer <MASTER_KEY>'
-```
+curl 'http://localhost:4000/jwt/key/mapping/list?page=1&size=50' \
+  -H "Authorization: Bearer $LITELLM_MASTER_KEY"
 
-响应内容是映射自身的元数据：声明名与声明值、描述、`is_active`、时间戳，以及创建者和最后更新者。其中不包含关联的密钥及其配置，哈希后的密钥也永远不会返回。要查看密钥的模型、预算或花费，请使用 `/key/info`。
-
-**更新映射**
-
-`update` 修改的是映射本身：换绑到另一枚密钥、修改描述，或切换 `is_active`。要调整预算或模型访问，请用 `/key/update` 更新底层密钥；映射只存储声明、关联密钥、描述和启用标志。
-
-```bash
-curl -X POST 'http://0.0.0.0:4000/jwt/key/mapping/update' \
-  -H 'Authorization: Bearer <MASTER_KEY>' \
+curl -X POST 'http://localhost:4000/jwt/key/mapping/update' \
+  -H "Authorization: Bearer $LITELLM_MASTER_KEY" \
   -H 'Content-Type: application/json' \
-  -d '{
-    "id": "<mapping-id>",
-    "key": "sk-newkey...",
-    "description": "rotated key",
-    "is_active": true
-  }'
+  -d '{"id": "<mapping-id>", "key": "<replacement-key>"}'
 ```
 
-**删除映射**
+各操作允许的角色见[映射管理权限](https://docs.litellm.ai/docs/proxy/access_management/jwt_permissions)。
 
-```bash
-curl -X POST 'http://0.0.0.0:4000/jwt/key/mapping/delete' \
-  -H 'Authorization: Bearer <MASTER_KEY>' \
-  -H 'Content-Type: application/json' \
-  -d '{"id": "<mapping-id>"}'
-```
+## 故障排查
 
----
+<a id="error-codes"></a>
 
-## 安全性
+| 代码 | 含义 |
+| --- | --- |
+| 400 | 密钥标识无效或密钥不存在。 |
+| 403 | 未映射身份被策略拒绝、没有符合条件的已有密钥，或映射管理权限不足。 |
+| 404 | 找不到映射。 |
+| 409 | 该 issuer、claim 名称和 claim 值的映射已存在。 |
 
-- 创建、更新和删除映射仅限代理管理员操作；管理员查看者（admin viewer）角色还可以列出和查看映射。所有 `/jwt/key/mapping/*` 路由对其他调用方一律返回 403。
-- 映射端点从不返回底层密钥或其哈希令牌；响应只携带映射自身的元数据。
-- 通过映射或自动注册得到的密钥就是一枚标准虚拟密钥：它严格执行该密钥上配置的模型、预算、速率限制、团队与防护栏设置；和任何非管理员密钥一样，它可以调用 LLM 路由，但不能管理其他密钥或管理资源。
+签名、issuer、audience 或签名密钥相关的错误见 [JWT 故障排查](https://docs.litellm.ai/docs/proxy/jwt_auth_reference)。如果映射后的凭据通过了认证，但对资源的请求被拒绝，请在[访问管理](https://docs.litellm.ai/docs/proxy/access_management/inheritance)中检查被关联密钥的权限。
 
----
+## 相关指南
 
-## 多个身份提供商
+令牌校验的配置见[身份提供商配置](./token_auth.md)；要直接解析调用方身份，见[把身份映射到用户与团队](https://docs.litellm.ai/docs/proxy/jwt_user_team_auth)。被关联凭据的管理见[虚拟密钥](./virtual_keys.md)；映射管理角色与策略行为见 [JWT 权限](https://docs.litellm.ai/docs/proxy/access_management/jwt_permissions)。
 
-映射仅以 `(jwt_claim_name, jwt_claim_value)` 为键，没有按签发方（issuer）区分的维度。如果两个身份提供商会签发相同的声明值（比如都发送 `sub: user-123`），这些令牌就会解析到同一条映射并发生冲突。请选择在你所有提供商之间全局唯一的声明来做映射（例如 `email`），或者用[绑定签发方的 JWT 规则](./token_auth.md)配置按签发方校验，让每个提供商的身份落在互不相同的声明值上。
-
----
-
-## JWT 客户端与虚拟密钥的能力对比
-
-| 能力 | 虚拟密钥 | JWT → 虚拟密钥映射 |
-|---|---|---|
-| 按客户端的模型访问 | ✅ | ✅ |
-| 按客户端的花费预算 | ✅ | ✅ |
-| 按客户端的 RPM/TPM 限制 | ✅ | ✅ |
-| 团队成员身份 | ✅ | ✅ |
-| 仪表板中的花费追踪 | ✅ | ✅ |
-| 防护栏 | ✅ | ✅ |
-| 密钥轮换 | ✅ | ✅（仅管理员） |
-| 密钥过期 | ✅ | ✅ |
-| 无需分发 API 密钥 | ❌ | ✅ |
-| 兼容现有 SSO/OIDC | ❌ | ✅ |
-
----
-
-## 相关文档
-
-- [OIDC JWT 认证](./token_auth.md)：使用本功能前必须完成的 JWT 认证基础配置
-- [虚拟密钥](./virtual_keys.md)：虚拟密钥完整文档
-- [访问控制](./access_control.md)：模型与团队访问控制
+Claude Code 客户端的配置见[使用身份提供商令牌](./client_setup/claude_code.md#%E4%BD%BF%E7%94%A8%E8%BA%AB%E4%BB%BD%E6%8F%90%E4%BE%9B%E5%95%86%E4%BB%A4%E7%89%8C)。

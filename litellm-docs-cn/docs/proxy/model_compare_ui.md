@@ -6,7 +6,7 @@ import TabItem from '@theme/TabItem';
 
 在交互式 Playground 界面中并排对比多个 LLM 模型，评估各模型的响应、性能指标和成本，从而判断哪些模型最适合你的使用场景。
 
-该功能 **在 v1.80.0-stable 及以上版本可用**。
+<SinceVersion v="1.80.5" />
 
 ## 概览
 
