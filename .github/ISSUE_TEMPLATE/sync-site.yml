@@ -61,6 +61,7 @@ body:
         - context-mode
         - claude-code-best-practice
         - agentic-awesome-skills
+        - n8n
         # SYNC_SITE_OPTIONS:END
     validations:
       required: true

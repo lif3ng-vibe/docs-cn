@@ -919,7 +919,8 @@
       "stack": "Starlight",
       "snap": "2026-12-24",
       "translatedAt": "2026-12-24",
-      "updatedAt": "2026-12-24"
+      "updatedAt": "2026-12-24",
+      "upstreamSha": "10be55e99d76e03522f83ffc954157ffccc6e935"
     }
   }
 ]

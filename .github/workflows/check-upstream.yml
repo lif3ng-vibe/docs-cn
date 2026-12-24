@@ -61,6 +61,7 @@ on:
           - context-mode
           - claude-code-best-practice
           - agentic-awesome-skills
+          - n8n
           # CHECK_SITE_OPTIONS:END
 
 concurrency:
