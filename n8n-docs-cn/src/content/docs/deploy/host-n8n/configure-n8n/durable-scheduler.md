@@ -68,7 +68,7 @@ export N8N_SCHEDULER_ENABLED=false
 
 轮询触发器（带 **Poll Times** 参数的触发器节点，例如 Google Sheets Trigger 或 Airtable Trigger）默认仍留在内存调度器上，除非你通过 [`N8N_SCHEDULER_POLL_TRIGGERS_ENABLED`](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/scheduler/#enable-vars)（自 n8n 2.33.0 起可用）将其纳入持久化调度器。轮询触发器的支持尚未 100% 稳定，因此除非你准备好密切监控轮询工作流，否则请在生产环境保持关闭。轮询在持久化调度器下的行为，以及 n8n 建议与 `N8N_SCHEDULER_POLL_TRIGGERS_ENABLED` 一起开启的[持久化轮询游标](#持久化轮询游标)，请参阅[轮询触发器](#轮询触发器)。
 
-自 n8n 2.51.0 起，支持持久化模式的 n8n 内部维护任务也运行在持久化调度器上，其余任务保持各自的定时器模式。在更早的版本中（自 n8n 2.45.0 起），除非你将 [`N8N_SCHEDULER_SYSTEM_TASKS_ENABLED`](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/scheduler/#enable-vars) 设为 `true`，它们会留在进程内定时器上。要退出，设为 `false` 即可。参阅[在持久化调度器上运行系统任务](/deploy/host-n8n/configure-n8n/system-tasks/#run-system-tasks-on-the-durable-scheduler)。
+自 n8n 2.51.0 起，支持持久化模式的 n8n 内部维护任务也运行在持久化调度器上，其余任务保持各自的定时器模式。在更早的版本中（自 n8n 2.45.0 起），除非你将 [`N8N_SCHEDULER_SYSTEM_TASKS_ENABLED`](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/scheduler/#enable-vars) 设为 `true`，它们会留在进程内定时器上。要退出，设为 `false` 即可。参阅[在持久化调度器上运行系统任务](/deploy/host-n8n/configure-n8n/system-tasks/#在持久调度器上运行系统任务)。
 
 ## 持久化调度器的工作方式 <a id="how-it-works"></a>
 

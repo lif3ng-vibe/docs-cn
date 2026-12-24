@@ -61,7 +61,7 @@ The API channel needs your n8n instance to be reachable from your app. On self-h
 | `N8N_ENDPOINT_AGENT_WEBHOOK`            | `agent-webhook` | The path segment of the endpoint URL.                                                                                                                                                                                    |
 | `N8N_AGENTS_WEBHOOK_CHANNEL_RATE_LIMIT` | `300`           | The most requests one IP address can send to the API channel in five minutes. Each main instance counts separately. Set to `0` to turn off the limit, for example when one backend sends the requests of all your users. |
 
-For other agent settings, see [Enable agents](/deploy/host-n8n/configure-n8n/set-up-n8n-assistant/#enable-agents).
+For other agent settings, see [Enable agents](/deploy/host-n8n/configure-n8n/set-up-n8n-assistant/#启用智能体).
 
 ## Error codes
 

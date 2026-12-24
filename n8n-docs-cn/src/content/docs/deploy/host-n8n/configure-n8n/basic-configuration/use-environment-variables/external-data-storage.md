@@ -35,7 +35,7 @@ description: "为自托管 n8n 实例配置外部数据存储的环境变量。"
 n8n Cloud 上不可用。添加你的[许可证密钥](/deploy/host-n8n/configure-n8n/manage-your-license/)以解锁该功能。
 :::
 
-要把执行数据存入 Azure Blob Storage，把 `N8N_EXECUTION_DATA_STORAGE_MODE` 设为 `azure`。要把二进制数据存入 Azure Blob Storage，把 `N8N_DEFAULT_BINARY_DATA_MODE` 设为 `azure`（请参阅[外部存储](/deploy/host-n8n/configure-n8n/scaling/use-external-storage/#storing-n8ns-binary-data-in-azure-blob-storage)）。同一个容器可以同时存放两者。配置以下变量；`N8N_EXTERNAL_STORAGE_AZURE_CONTAINER_NAME` 始终必填。
+要把执行数据存入 Azure Blob Storage，把 `N8N_EXECUTION_DATA_STORAGE_MODE` 设为 `azure`。要把二进制数据存入 Azure Blob Storage，把 `N8N_DEFAULT_BINARY_DATA_MODE` 设为 `azure`（请参阅[外部存储](/deploy/host-n8n/configure-n8n/scaling/use-external-storage/#将-n8n-的二进制数据存入-azure-blob-storage)）。同一个容器可以同时存放两者。配置以下变量；`N8N_EXTERNAL_STORAGE_AZURE_CONTAINER_NAME` 始终必填。
 
 认证方式在以下三种中任选其一。n8n 按此顺序检查：
 

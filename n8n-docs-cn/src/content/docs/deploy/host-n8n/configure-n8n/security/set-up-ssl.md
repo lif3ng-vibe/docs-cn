@@ -1,25 +1,25 @@
 ---
-title: "Set up SSL"
-description: "Set up SSL for your self-hosted n8n instance."
+title: "配置 SSL"
+description: "为你的自托管 n8n 实例配置 SSL。"
 ---
 
 
-Set up SSL for your self-hosted n8n instance.
+为你的自托管 n8n 实例配置 SSL。
 
-There are two methods to support TLS/SSL in n8n.
+在 n8n 中支持 TLS/SSL 有两种方法。
 
-## Use a reverse proxy (recommended) <a id="use-a-reverse-proxy-recommended"></a>
+## 使用反向代理（推荐） <a id="use-a-reverse-proxy-recommended"></a>
 
-Use a reverse proxy like [Traefik](https://doc.traefik.io/traefik/) or a Network Load Balancer (NLB) in front of the n8n instance. This should also take care of certificate renewals.
+在 n8n 实例前面使用 [Traefik](https://doc.traefik.io/traefik/) 这类反向代理或网络负载均衡器（NLB）。证书续期也应由它一并处理。
 
-Refer to [Security | Data encryption](https://n8n.io/legal/#security) for more information.
+更多信息请参阅 [Security | Data encryption](https://n8n.io/legal/#security)。
 
-### Example NGINX configuration
+### NGINX 配置示例
 
-The following NGINX configuration terminates TLS 1.2 and 1.3, redirects HTTP to HTTPS, sets the HTTP Strict Transport Security (HSTS) header, and passes WebSocket and forwarded-request headers to n8n. Replace `n8n.example.com` and the certificate paths with your own values.
+下面的 NGINX 配置终止 TLS 1.2 和 1.3，把 HTTP 重定向到 HTTPS，设置 HTTP 严格传输安全（HSTS）响应头，并把 WebSocket 和转发请求头传给 n8n。把 `n8n.example.com` 和证书路径换成你自己的值。
 
 ```nginx
-# Redirect all HTTP traffic to HTTPS
+# 把所有 HTTP 流量重定向到 HTTPS
 server {
 	listen 80;
 	server_name n8n.example.com;
@@ -34,18 +34,18 @@ server {
 	ssl_certificate_key /etc/letsencrypt/live/n8n.example.com/privkey.pem;
 	ssl_protocols TLSv1.2 TLSv1.3;
 
-	# Tell browsers to use HTTPS only. n8n sets this header itself only when n8n terminates TLS.
+	# 告诉浏览器只使用 HTTPS。只有当 TLS 由 n8n 自己终止时，n8n 才会设置这个响应头。
 	add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
 
 	location / {
 		proxy_pass http://localhost:5678;
 		proxy_http_version 1.1;
 
-		# Needed for the editor's WebSocket connection
+		# 编辑器的 WebSocket 连接需要这两行
 		proxy_set_header Upgrade $http_upgrade;
 		proxy_set_header Connection "upgrade";
 
-		# Pass on information about the original request
+		# 传递初始请求的信息
 		proxy_set_header Host $host;
 		proxy_set_header X-Forwarded-Host $host;
 		proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
@@ -54,25 +54,24 @@ server {
 }
 ```
 
-Don't add a `Content-Security-Policy` header at the proxy. A proxy-level policy applies to every route, so it can break features such as the hosted Chat Trigger, binary data previews, and form pages. To set a Content Security Policy, use the `N8N_CONTENT_SECURITY_POLICY` environment variable instead. Refer to [Security environment variables](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/security/).
+不要在代理上添加 `Content-Security-Policy` 响应头。代理级策略作用于所有路由，可能破坏托管 Chat Trigger、二进制数据预览和表单页面等功能。要设置内容安全策略，请改用 `N8N_CONTENT_SECURITY_POLICY` 环境变量。参阅[安全环境变量](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/security/)。
 
-### Update n8n's URL settings
+### 更新 n8n 的 URL 设置
 
-With a single reverse proxy in front of n8n, set `N8N_WEBHOOK_URL` to your public HTTPS URL, for example `https://n8n.example.com/`, and set `N8N_PROXY_HOPS=1`. If you don't update the webhook URL, n8n keeps showing and registering `http` webhook URLs, and existing webhooks registered with external services stop working. Refer to [Configure n8n webhooks with reverse proxy](/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/configure-webhook-urls-with-reverse-proxy/) for details.
+当 n8n 前面只有一层反向代理时，把 `N8N_WEBHOOK_URL` 设为你的公网 HTTPS URL（例如 `https://n8n.example.com/`），并设置 `N8N_PROXY_HOPS=1`。不更新 Webhook URL 的话，n8n 会继续显示并注册 `http` 开头的 Webhook URL，已向外部服务注册的 Webhook 也会失效。详情参阅[用反向代理配置 n8n Webhook](/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/configure-webhook-urls-with-reverse-proxy/)。
 
-### Renew certificates automatically
+### 自动续期证书
 
-An expired certificate stops browsers and webhook callers from connecting, and the failure can go unnoticed until a user reports it. Automate renewal with a tool such as Certbot, or [cert-manager](https://cert-manager.io/docs/) on Kubernetes, and monitor certificate expiry.
+证书过期会让浏览器和 Webhook 调用方无法连接，而且这种故障可能没人发现，直到有用户报告。请用 Certbot 这类工具、或 Kubernetes 上的 [cert-manager](https://cert-manager.io/docs/) 自动化续期，并监控证书到期时间。
 
-## Pass certificates into n8n directly <a id="pass-certificates-into-n8n-directly"></a>
+## 直接把证书传入 n8n <a id="pass-certificates-into-n8n-directly"></a>
 
-You can also choose to pass certificates into n8n directly. To do so, set the `N8N_SSL_CERT` and `N8N_SSL_KEY` environment variables to point to your generated certificate and key file.
+你也可以选择直接把证书传入 n8n。为此，把 `N8N_SSL_CERT` 和 `N8N_SSL_KEY` 环境变量指向你生成的证书和密钥文件。
 
-You'll need to make sure the certificate stays renewed and up to date.
+你需要确保证书持续续期、保持最新。
 
-Refer to [Deployment environment variables](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/deployment/) for more information on these variables and [Configuration](/deploy/host-n8n/configure-n8n/basic-configuration/) for more information on setting environment variables.
+这些变量的更多信息请参阅 [部署环境变量](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/deployment/)，环境变量的设置方法请参阅 [配置](/deploy/host-n8n/configure-n8n/basic-configuration/)。
 
-## Related resources
+## 相关资源
 
-* [Security](/deploy/host-n8n/configure-n8n/security/)
-
+* [安全](/deploy/host-n8n/configure-n8n/security/)

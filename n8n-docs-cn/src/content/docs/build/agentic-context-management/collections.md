@@ -165,7 +165,7 @@ Check that you added the collection to the agent, and that the description says 
 * [Agentic context management](/build/agentic-context-management/)
 * [Build and manage agents](/build/build-and-manage-agents/)
 * [Organize work in projects](/administer/manage-users-and-access/organize-work-in-projects/)
-* [Enable agents on self-hosted n8n](/deploy/host-n8n/configure-n8n/set-up-n8n-assistant/#enable-agents)
+* [Enable agents on self-hosted n8n](/deploy/host-n8n/configure-n8n/set-up-n8n-assistant/#启用智能体)
 * [Preferences](/build/agentic-context-management/preferences/)
 * [Skills](/build/agentic-context-management/skills/)
 

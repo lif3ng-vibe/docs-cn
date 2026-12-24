@@ -1,108 +1,107 @@
 ---
-title: "System tasks"
-description: "How n8n runs its internal maintenance tasks, and the Prometheus metrics they expose on your self-hosted instance."
+title: "系统任务"
+description: "n8n 如何运行其内部维护任务，以及这些任务在你的自托管实例上暴露的 Prometheus 指标。"
 ---
 
 
-How n8n runs its internal maintenance tasks, and the Prometheus metrics they expose on your self-hosted instance.
+n8n 如何运行其内部维护任务，以及这些任务在你的自托管实例上暴露的 Prometheus 指标。
 
-System tasks are the recurring maintenance jobs n8n runs on itself: pruning old executions, compacting insights data, cleaning up stale records, renewing your license. They aren't workflows, they don't belong to a project, and they don't show up anywhere in the editor. When one of them stops running, nothing fails: your database just keeps growing, or your insights data goes stale.
+系统任务（system task）是 n8n 对自身运行的周期性维护作业：修剪旧的执行数据、压缩洞察数据、清理过期记录、续订许可证。它们不是工作流，不属于任何项目，也不会在编辑器的任何地方出现。当其中某个任务停止运行时，不会有任何东西报错：只是你的数据库不断增长，或者洞察数据变得陈旧。
 
-This page explains how system tasks run and which Prometheus metrics they expose, so you can tell that they still run, and how well.
+本页说明系统任务如何运行、暴露哪些 Prometheus 指标，让你能够确认它们仍在运行，以及运行得好不好。
 
-## How system tasks run
+## 系统任务如何运行
 
-Each system task has its own cadence, either a fixed interval or a cron schedule, and runs in one of three modes. The `mode` label on the metrics below tells you which one:
+每个系统任务都有自己的调度周期，要么是固定间隔，要么是 cron 调度，并以三种模式之一运行。下方指标上的 `mode` 标签会告诉你它是哪种：
 
-* **Leader timer**, `leader_timer`. A timer in the leader main instance runs the task. The timers stop when the leader steps down and start on the new leader. A run that falls due while the instance is down doesn't happen.
-* **Instance timer**, `instance_timer`. Every process the task targets runs its own copy, because the task acts on state of that process. Available from n8n 2.42.0.
-* **Durable**, `durable`. The [durable scheduler](/deploy/host-n8n/configure-n8n/durable-scheduler/) runs the task from its database-backed queue. Any main instance can claim a due run, and a restart doesn't drop it. Available from n8n 2.41.0.
+* **Leader timer**（leader 定时器），`leader_timer`。由作为 leader 的主实例中的定时器运行该任务。leader 下线时定时器停止，新 leader 上线时重新启动。实例宕机期间到期的运行不会发生。
+* **Instance timer**（实例定时器），`instance_timer`。任务针对的每个进程都运行自己的一份副本，因为任务作用于该进程的状态。n8n 2.42.0 起可用。
+* **Durable**（持久），`durable`。由持久调度器（durable scheduler）从其基于数据库的队列运行该任务。任何主实例都可以认领到期的运行，重启也不会丢失。n8n 2.41.0 起可用。
 
-### Run system tasks on the durable scheduler
+### 在持久调度器上运行系统任务
 
-From n8n 2.51.0, system tasks that support durable mode run on the durable scheduler by default. To opt out, set `N8N_SCHEDULER_SYSTEM_TASKS_ENABLED=false` on every main instance and restart n8n. From n8n 2.45.0 to 2.50.x, set it to `true` to opt in.
+从 n8n 2.51.0 起，支持持久模式的系统任务默认在持久调度器上运行。要退出，请在每个主实例上设置 `N8N_SCHEDULER_SYSTEM_TASKS_ENABLED=false` 并重启 n8n。在 n8n 2.45.0 到 2.50.x 之间，将其设为 `true` 即可启用。
 
 ```bash
 export N8N_SCHEDULER_SYSTEM_TASKS_ENABLED=false
 ```
 
-Give every main instance the same values for `N8N_SCHEDULER_SYSTEM_TASKS_ENABLED` and `N8N_SCHEDULER_ENABLED`. Only tasks that support durable mode move over. The rest keep their timer mode.
+在每个主实例上为 `N8N_SCHEDULER_SYSTEM_TASKS_ENABLED` 和 `N8N_SCHEDULER_ENABLED` 设置相同的值。只有支持持久模式的任务会迁移过去，其余任务保留各自的定时器模式。
 
 :::caution
-Run the same n8n version on every main instance. During a rolling deploy, an older main instance can run a task from its leader timer while newer ones run it on the durable scheduler, so the task can run twice.
+在每个主实例上运行相同的 n8n 版本。滚动部署期间，较旧的主实例可能通过其 leader 定时器运行某个任务，而较新的实例在持久调度器上运行同一任务，因此该任务可能运行两次。
 
-If you roll back from n8n 2.51.0 or later to a version from 2.41.0 to 2.50.x, set `N8N_SCHEDULER_ENABLED=true` and `N8N_SCHEDULER_SYSTEM_TASKS_ENABLED=true` on that version. Otherwise that version skips each system task that it can run on the durable scheduler, and those tasks stop running.
+如果你从 n8n 2.51.0 或更高版本回滚到 2.41.0 至 2.50.x 之间的版本，请在该版本上设置 `N8N_SCHEDULER_ENABLED=true` 和 `N8N_SCHEDULER_SYSTEM_TASKS_ENABLED=true`。否则该版本会跳过每个本可在持久调度器上运行的系统任务，这些任务将停止运行。
 :::
 
-A durable system task is also a scheduler task. The [durable scheduler metrics](/deploy/host-n8n/configure-n8n/durable-scheduler/#可观测性) report it with the `task_type` label `system:<task-name>`, for example `system:insights-compaction`. The metrics on this page cover all three modes under the same names.
+持久系统任务同时也是调度器任务。[持久调度器指标](/deploy/host-n8n/configure-n8n/durable-scheduler/#可观测性)会以 `task_type` 标签 `system:<task-name>` 报告它，例如 `system:insights-compaction`。本页的指标以相同的名称覆盖全部三种模式。
 
-## Observability
+## 可观测性
 
 :::note
-**Feature availability**
+**功能可用性**
 
-System task metrics are available from n8n 2.41.0.
+系统任务指标自 n8n 2.41.0 起可用。
 :::
 
-Turn the metrics on with two environment variables:
+用两个环境变量开启这些指标：
 
 ```bash
 export N8N_METRICS=true
 export N8N_METRICS_INCLUDE_SYSTEM_TASK_METRICS=true
 ```
 
-Workers and webhook processors also emit them for their own instance timer tasks. To set up the endpoint itself, see [Enable Prometheus metrics](/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/enable-prometheus-metrics/). To chart the metrics, see [Visualize metrics with Grafana](/deploy/host-n8n/keep-n8n-running/visualize-metrics-with-grafana/). n8n publishes a [ready-made system tasks dashboard](https://github.com/n8n-io/n8n-observability/tree/main/dashboards/grafana/n8n-system-tasks) with a suggested action for each panel.
+worker 和 webhook 处理器也会为其自身的实例定时器任务发出这些指标。端点本身的搭建参见[启用 Prometheus 指标](/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/enable-prometheus-metrics/)。要把指标绘制成图表，参见[用 Grafana 可视化指标](/deploy/host-n8n/keep-n8n-running/visualize-metrics-with-grafana/)。n8n 发布了一个[现成的系统任务仪表盘](https://github.com/n8n-io/n8n-observability/tree/main/dashboards/grafana/n8n-system-tasks)，每个面板都附有建议的处理动作。
 
-All names below assume the default `n8n_` metrics prefix. If you set `N8N_METRICS_PREFIX`, substitute your own.
+以下所有名称都假设使用默认的 `n8n_` 指标前缀。如果你设置了 `N8N_METRICS_PREFIX`，请替换成你自己的前缀。
 
-### Labels
+### 标签
 
-Every series carries a small, fixed set of labels:
+每个序列都带有一小组固定的标签：
 
-| Label    | Values                                                                                              | What it means                                                                                                                                                                                                                                           |
+| 标签     | 取值                                                                                                | 含义                                                                                                                                                                                                                                                    |
 | -------- | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `task`   | The task name, such as `execution-pruning-soft-delete`, `insights-compaction`, or `license-renewal` | Which system task the series describes. Which tasks exist depends on your version, your license, and your settings, so read the list off `n8n_system_task_info` rather than hard-coding it.                                                             |
-| `mode`   | `leader_timer`, `instance_timer`, `durable`                                                         | Where the task runs. See [How system tasks run](#how-system-tasks-run). Before n8n 2.42.0, `leader_timer` was `in_memory`.                                                                                                                              |
-| `result` | `success`, `failure`, `aborted`, `lease_lost`, `timed_out`                                          | How a run ended. `aborted` means the run was still going when the instance stepped down or shut down, so it stopped without finishing its work. `lease_lost` and `timed_out`, from n8n 2.44.0, mean a durable run lost its claim or passed its timeout. |
-| `reason` | `overlap`, `provisioned_elsewhere`, `aborted`, `coalesced`                                          | Why an occurrence didn't run. See [In-memory scheduling](#in-memory-scheduling).                                                                                                                                                                        |
+| `task`   | 任务名称，例如 `execution-pruning-soft-delete`、`insights-compaction` 或 `license-renewal`          | 该序列描述的是哪个系统任务。存在哪些任务取决于你的版本、许可证和设置，因此请从 `n8n_system_task_info` 读取列表，不要硬编码。                                                                                                                             |
+| `mode`   | `leader_timer`、`instance_timer`、`durable`                                                         | 任务在哪里运行。参见[系统任务如何运行](#系统任务如何运行)。在 n8n 2.42.0 之前，`leader_timer` 叫作 `in_memory`。                                                                                                                                          |
+| `result` | `success`、`failure`、`aborted`、`lease_lost`、`timed_out`                                          | 一次运行如何结束。`aborted` 表示实例下线或关闭时运行仍在进行，因此未完成工作就停止了。`lease_lost` 和 `timed_out`（自 n8n 2.44.0 起）表示一次持久运行失去了认领或超过了超时时间。                                                                       |
+| `reason` | `overlap`、`provisioned_elsewhere`、`aborted`、`coalesced`                                          | 某次触发为何没有运行。参见[内存调度](#内存调度)。                                                                                                                                                                                                        |
 
-There's no instance label. Prometheus adds `instance` and `job` per scrape target, so aggregate with `max by (task)` for the gauges that describe a task, and `sum by (task)` for counters, histograms, and the in-flight gauge.
+这里没有 instance 标签。Prometheus 会为每个抓取目标添加 `instance` 和 `job`，因此对于描述任务本身的 gauge，请用 `max by (task)` 聚合；对于计数器、直方图以及进行中的 gauge，请用 `sum by (task)` 聚合。
 
-### Run health
+### 运行健康状况
 
-These three series cover the runs themselves, in all three modes.
+以下三个序列覆盖运行本身，适用于全部三种模式。
 
-| Metric                                           | Type      | What it tells you                                                                                                                                                                                                                                                                    |
+| 指标                                             | 类型      | 说明                                                                                                                                                                                                                                                                                 |
 | ------------------------------------------------ | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `n8n_system_task_run_duration_seconds`           | Histogram | How long each run takes, split by `task`, `mode`, and `result`. The `_count` series doubles as your run count and failure count, so you don't need a separate counter. A duration creeping toward the task's own cadence means n8n is about to skip the next occurrence for overlap. |
-| `n8n_system_task_last_success_timestamp_seconds` | Gauge     | The Unix timestamp of the task's last successful run on this instance. The clearest "is this task dead" signal, because it answers for a task that never ran at all, which a rate over a counter can't.                                                                              |
-| `n8n_system_task_runs_in_flight`                 | Gauge     | How many runs of the task are going right now on this instance, `0` or `1` in the normal case. A value stuck at `1` is a hung run, which also blocks the instance from stepping down or shutting down.                                                                               |
+| `n8n_system_task_run_duration_seconds`           | Histogram | 每次运行耗时多久，按 `task`、`mode` 和 `result` 拆分。`_count` 序列兼作运行次数和失败次数，因此不需要单独的计数器。耗时逐渐逼近任务自身的调度周期，意味着 n8n 即将因重叠而跳过下一次触发。                                                                                             |
+| `n8n_system_task_last_success_timestamp_seconds` | Gauge     | 该任务在此实例上最后一次成功运行的 Unix 时间戳。这是判断"这个任务是不是已经死了"最清晰的信号，因为它对从未运行过的任务也能给出答案，而基于计数器求速率做不到这一点。                                                                                                                  |
+| `n8n_system_task_runs_in_flight`                 | Gauge     | 该任务此刻在此实例上有多少次运行正在进行，正常情况下为 `0` 或 `1`。值一直卡在 `1` 表示一次卡死的运行，它还会阻止实例下线或关闭。                                                                                                                                                     |
 
-### Schedule health
+### 调度健康状况
 
-These series describe the schedule rather than a run, so they exist before the first run happens.
+这些序列描述的是调度安排而非某次运行，因此在第一次运行发生之前就存在。
 
-| Metric                                           | Type    | What it tells you                                                                                                                                                                                                                                                                                                                                                                                         |
+| 指标                                             | 类型    | 说明                                                                                                                                                                                                                                                                                                                                                                                                      |
 | ------------------------------------------------ | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `n8n_system_task_info`                           | Gauge   | Always `1`, one series per task this instance can run, with its `mode`. Your inventory of system tasks: join against it to find a task that reports no runs.                                                                                                                                                                                                                                              |
-| `n8n_system_task_interval_seconds`               | Gauge   | The task's declared cadence, for tasks on a fixed interval. This turns "late" into a query instead of a list of thresholds you maintain by hand. Tasks on a cron schedule don't report it.                                                                                                                                                                                                                |
-| `n8n_system_task_next_run_timestamp_seconds`     | Gauge   | The Unix timestamp of the next occurrence, for interval and cron schedules. For a timer task, it's the occurrence the timer on this instance is armed for. A timestamp in the past means the timer stopped planning. For a durable task, it's the first occurrence the scheduler didn't plan yet, so a planned run can start earlier. Every main instance reports the same value, read from the database. |
-| `n8n_system_task_scheduled`                      | Gauge   | `1` while n8n has the task scheduled, `0` once the task lost its schedule, because n8n couldn't plan its timer cadence or no runnable durable job exists for it. A `0` here means the task stopped rather than running late: it takes an instance restart, or a leadership change for a leader timer task, to get it scheduled again. Alert on it.                                                        |
-| `n8n_system_task_provision_check_failures_total` | Counter | How many times n8n couldn't check whether a task's durable job exists and ran the task from the leader timer instead. A rising count means database trouble, and a small risk of the same task running twice while both paths are live.                                                                                                                                                                   |
+| `n8n_system_task_info`                           | Gauge   | 恒为 `1`，此实例可运行的每个任务各有一个序列，并带有其 `mode`。这是你的系统任务清单：用它做关联查询，就能找出没有运行记录的任务。                                                                                                                                                                                                          |
+| `n8n_system_task_interval_seconds`               | Gauge   | 任务声明的调度周期，适用于固定间隔的任务。它把"迟到"变成一个查询，而不是一份需要手工维护的阈值清单。按 cron 调度的任务不报告该指标。                                                                                                                                                                                                       |
+| `n8n_system_task_next_run_timestamp_seconds`     | Gauge   | 下一次触发的 Unix 时间戳，适用于固定间隔和 cron 调度。对定时器任务而言，它是此实例上的定时器已就绪待触发的那一次；时间戳落在过去意味着定时器已停止排程。对持久任务而言，它是调度器尚未排程的第一次触发，因此已排程的运行可以提前开始。每个主实例报告相同的值，读取自数据库。                                                                     |
+| `n8n_system_task_scheduled`                      | Gauge   | n8n 已为任务排程时为 `1`；任务失去调度后为 `0`，原因可能是 n8n 无法为它的定时器周期排程，或者不存在可运行的持久作业。这里的 `0` 意味着任务已停止而不是迟到：要重新排程，需要重启实例，或者（对 leader 定时器任务而言）发生 leadership 更替。应对它设置告警。                                                                                   |
+| `n8n_system_task_provision_check_failures_total` | Counter | n8n 无法检查某任务的持久作业是否存在、因而改用 leader 定时器运行该任务的次数。计数持续上升意味着数据库出了问题，并且在两条路径同时生效期间，同一任务存在运行两次的小风险。                                                                                                                                                                   |
 
-The series for a durable or instance timer task appear as soon as n8n routes the task at startup, so a restart shows up as a reset rather than a gap. The `info`, `scheduled`, `runs_in_flight`, `last_success`, and `next_run_timestamp_seconds` series of a leader timer task exist only while this instance leads, and n8n removes them when the instance steps down: a former leader doesn't keep exporting frozen values for runs it no longer makes. Only `interval_seconds` stays, because the cadence doesn't depend on who leads.
+持久任务和实例定时器任务的序列在 n8n 启动并路由该任务时就会出现，因此重启表现为一次重置而不是一段空缺。leader 定时器任务的 `info`、`scheduled`、`runs_in_flight`、`last_success` 和 `next_run_timestamp_seconds` 序列只在本实例担任 leader 期间存在，实例下线时 n8n 会移除它们：前 leader 不会继续为自己不再执行的运行导出冻结的数值。只有 `interval_seconds` 会保留，因为调度周期不取决于谁是 leader。
 
-### In-memory scheduling
+### 内存调度
 
-These series only cover timer runs. The durable path has its own equivalents in the [durable scheduler metrics](/deploy/host-n8n/configure-n8n/durable-scheduler/#可观测性): `n8n_scheduler_task_retries_total` for retries and `n8n_scheduler_dispatch_lag_seconds` for lag.
+这些序列只覆盖定时器运行。持久路径在[持久调度器指标](/deploy/host-n8n/configure-n8n/durable-scheduler/#可观测性)中有自己的对应指标：重试对应 `n8n_scheduler_task_retries_total`，延迟对应 `n8n_scheduler_dispatch_lag_seconds`。
 
-| Metric                               | Type      | What it tells you                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| 指标                                 | 类型      | 说明                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | ------------------------------------ | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `n8n_system_task_runs_skipped_total` | Counter   | How many occurrences didn't run, split by `reason`. `overlap` means the previous run was still going. `provisioned_elsewhere` means the task has a durable job, so the leader timer stood down. `aborted` means the occurrence fired after the instance had already started stepping down. `coalesced` means the process slept through occurrences and the timer fired a single time for the whole batch, so the counter grows by the number of occurrences that fire stood in for. |
-| `n8n_system_task_retries_total`      | Counter   | How many retries n8n scheduled after a failed run. Only tasks that declare a retry delay retry at all, so a failing task with a flat count here isn't a bug.                                                                                                                                                                                                                                                                                                                        |
-| `n8n_system_task_fire_lag_seconds`   | Histogram | How late each timer fires, in seconds. Small values mean a busy event loop. Large ones mean the process paused or slept, and its buckets reach a day because a coalesced fire is late by at least one full cadence.                                                                                                                                                                                                                                                                 |
+| `n8n_system_task_runs_skipped_total` | Counter   | 有多少次触发没有运行，按 `reason` 拆分。`overlap` 表示上一次运行还在进行。`provisioned_elsewhere` 表示该任务有持久作业，因此 leader 定时器已让位。`aborted` 表示触发发生在实例已经开始下线之后。`coalesced` 表示进程在多次触发期间处于休眠，定时器对整批触发只触发了一次，因此该计数器按被合并代替的触发次数增长。                                                                                                        |
+| `n8n_system_task_retries_total`      | Counter   | 某次运行失败后 n8n 安排了多少次重试。只有声明了重试延迟的任务才会重试，因此某个持续失败的任务此计数保持不变并不是 bug。                                                                                                                                                                                                                                                                                              |
+| `n8n_system_task_fire_lag_seconds`   | Histogram | 每次定时器触发晚了多少秒。数值小表示事件循环繁忙。数值大表示进程暂停或休眠过，其分桶最高可达一天，因为一次合并触发至少会晚整整一个调度周期。                                                                                                                                                                                                                                                                        |
 
-## Related resources
+## 相关资源
 
-* [Configure n8n](/deploy/host-n8n/configure-n8n/)
-
+* [配置 n8n](/deploy/host-n8n/configure-n8n/)

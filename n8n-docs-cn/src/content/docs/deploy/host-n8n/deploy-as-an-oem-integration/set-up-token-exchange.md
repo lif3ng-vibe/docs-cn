@@ -1,134 +1,134 @@
 ---
-title: "Set up token exchange"
-description: "Use OAuth 2.0 Token Exchange to authenticate users and act on their behalf inside an embedded n8n instance, through iframe SSO and delegated API access."
+title: "设置令牌交换"
+description: "使用 OAuth 2.0 令牌交换（Token Exchange），通过 iframe SSO 和委托 API 访问，在嵌入式 n8n 实例中认证用户并代表其执行操作。"
 ---
 
 
-Use OAuth 2.0 Token Exchange to authenticate users and act on their behalf inside an embedded n8n instance, through iframe SSO and delegated API access.
+使用 OAuth 2.0 令牌交换（Token Exchange），通过 iframe SSO 和委托 API 访问，在嵌入式 n8n 实例中认证用户并代表其执行操作。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Token exchange is available on:
+令牌交换在以下版本可用：
 
-* **n8n Cloud:** Enterprise
-* **Self-hosted:** Enterprise
+* **n8n Cloud**：企业版
+* **自托管**：企业版
 
-Enabled with the `N8N_ENV_FEAT_TOKEN_EXCHANGE` environment variable set to `true`. Self-hosted instances can set it directly. On n8n Cloud, contact n8n support to request it.
+通过将 `N8N_ENV_FEAT_TOKEN_EXCHANGE` 环境变量设为 `true` 来启用。自托管实例可以直接设置。n8n Cloud 上请联系 n8n 支持申请。
 
-Intended for embedding partners who run an external identity provider (IdP) or backend that mints signed JWTs.
+面向运行外部身份提供方（IdP）或能签发已签名 JWT 的后端的嵌入式集成伙伴。
 :::
 
 :::note
-**Preview status**
+**预览状态**
 
-Token exchange is a Preview feature behind an environment flag. The environment variables, endpoint paths, and JWT claim contract can change before the feature reaches general availability. Pin your n8n version and retest your integration after each upgrade.
+令牌交换是一个由环境开关控制的预览（Preview）功能。在该功能正式发布之前，环境变量、端点路径和 JWT claim 契约都可能变化。请锁定你的 n8n 版本，并在每次升级后重新测试你的集成。
 :::
 
-OAuth 2.0 Token Exchange ([RFC 8693](https://datatracker.ietf.org/doc/html/rfc8693)) lets embedding partners authenticate users and act on their behalf within an embedded n8n instance. Token exchange supports two use cases:
+OAuth 2.0 令牌交换（[RFC 8693](https://datatracker.ietf.org/doc/html/rfc8693)）让嵌入式集成伙伴可以在嵌入式 n8n 实例中认证用户并代表其执行操作。令牌交换支持两种用例：
 
-* **Iframe SSO**: Exchange an external JWT for an n8n session cookie, so users log in seamlessly when you embed n8n in an iframe.
-* **Delegated API access**: Exchange an external JWT for an n8n access token to call n8n APIs on behalf of a user, for example to trigger workflows or manage credentials.
+* **iframe SSO**：把外部 JWT 交换为 n8n 会话 cookie，让用户在你把 n8n 嵌入 iframe 时无缝登录。
+* **委托 API 访问**：把外部 JWT 交换为 n8n 访问令牌，代表某个用户调用 n8n API，例如触发工作流或管理凭据。
 
-Both flows start the same way. Your backend mints a short-lived JWT signed with your private key. n8n verifies it using the registered public key, resolves the user, and returns either a session cookie or an access token.
+两种流程的起点相同。你的后端用私钥签发一个短时效 JWT。n8n 用已注册的公钥验证它，解析出对应用户，然后返回会话 cookie 或访问令牌。
 
-## Before you begin
+## 开始之前
 
-You need:
+你需要：
 
-* An Enterprise license with the token exchange feature enabled.
-* The preview feature flag set on your instance: `N8N_ENV_FEAT_TOKEN_EXCHANGE=true`.
-* An RSA or EC key pair, or a JWKS endpoint that your IdP already publishes. See [Generate a key pair](#generate-a-key-pair).
-* An n8n instance served over HTTPS. Browsers reject the `SameSite=None; Secure` session cookie over plain HTTP, so the iframe SSO flow silently fails without it. If you run n8n behind a TLS-terminating proxy, make sure the proxy sets the `X-Forwarded-Proto` header.
+* 一个启用了令牌交换功能的企业版许可证。
+* 在实例上设置的预览功能开关：`N8N_ENV_FEAT_TOKEN_EXCHANGE=true`。
+* 一对 RSA 或 EC 密钥，或者你的 IdP 已经发布的 JWKS 端点。参见[生成密钥对](#生成密钥对)。
+* 一个通过 HTTPS 提供服务的 n8n 实例。浏览器会拒绝纯 HTTP 下的 `SameSite=None; Secure` 会话 cookie，因此没有 HTTPS 时 iframe SSO 流程会静默失败。如果 n8n 运行在 TLS 终止代理之后，请确保代理设置了 `X-Forwarded-Proto` 头。
 
-## Generate a key pair
+## 生成密钥对
 
-You need an asymmetric key pair. Your backend signs JWTs with the **private key**, and n8n verifies them with the **public key**.
+你需要一对非对称密钥。你的后端用**私钥**签署 JWT，n8n 用**公钥**验证它们。
 
-**RSA (RS256)**
+**RSA（RS256）**
 
 
 ```bash
-# Generate a 2048-bit RSA private key
+# 生成 2048 位 RSA 私钥
 openssl genrsa -out private.pem 2048
 
-# Extract the public key
+# 提取公钥
 openssl rsa -in private.pem -pubout -out public.pem
 ```
 
 
-**EC (ES256)**
+**EC（ES256）**
 
 
 ```bash
-# Generate an EC private key using P-256
+# 使用 P-256 生成 EC 私钥
 openssl ecparam -name prime256v1 -genkey -noout -out private.pem
 
-# Extract the public key
+# 提取公钥
 openssl ec -in private.pem -pubout -out public.pem
 ```
 
 
-Keep `private.pem` secret in your backend. You register the contents of `public.pem` in n8n's trusted keys configuration.
+`private.pem` 要在后端妥善保密。`public.pem` 的内容则注册到 n8n 的受信任密钥配置中。
 
-If your IdP already publishes a JWKS endpoint, as most OAuth 2.0 and OIDC providers do, you can skip key generation and point n8n at the JWKS URL instead. See [JWKS key source](#jwks-key-source).
+如果你的 IdP 已经发布了 JWKS 端点（大多数 OAuth 2.0 和 OIDC 提供方都是如此），可以跳过密钥生成，直接让 n8n 指向该 JWKS URL。参见 [JWKS 密钥来源](#jwks-密钥来源)。
 
-## Environment variables
+## 环境变量
 
-### Required for all setups
+### 所有配置都必须设置
 
 ```bash
-# Enable the preview module
+# 启用预览模块
 N8N_ENV_FEAT_TOKEN_EXCHANGE=true
 
-# Register your public key(s) - see Configure trusted keys
+# 注册你的公钥——参见"配置受信任密钥"
 N8N_TOKEN_EXCHANGE_TRUSTED_KEYS='[{ ... }]'
 ```
 
-### Per-flow toggles
+### 按流程独立的开关
 
-The two flows are independent. Enable only the endpoint you use:
+两种流程相互独立。只启用你用到的端点：
 
 ```bash
-# Iframe SSO: enable the embed login endpoint (POST or GET /rest/auth/embed)
+# iframe SSO：启用嵌入登录端点（POST 或 GET /rest/auth/embed）
 N8N_EMBED_LOGIN_ENABLED=true
 
-# Delegated API access: enable the token exchange endpoint (POST /rest/auth/oauth/token)
+# 委托 API 访问：启用令牌交换端点（POST /rest/auth/oauth/token）
 N8N_TOKEN_EXCHANGE_ENABLED=true
 ```
 
-The embed login endpoint doesn't require `N8N_TOKEN_EXCHANGE_ENABLED`, and the token exchange endpoint doesn't require `N8N_EMBED_LOGIN_ENABLED`.
+嵌入登录端点不要求 `N8N_TOKEN_EXCHANGE_ENABLED`，令牌交换端点也不要求 `N8N_EMBED_LOGIN_ENABLED`。
 
 :::note
-**File-based configuration**
+**基于文件的配置**
 
-You can add `_FILE` to individual variables to provide their configuration in a separate file. Refer to [Keeping sensitive data in separate files](/deploy/host-n8n/configure-n8n/basic-configuration/#keeping-sensitive-data-in-separate-files) for more details.
+你可以在单个变量名后加 `_FILE`，把它的配置放在单独的文件里。详情参见[将敏感数据保存在单独的文件中](/deploy/host-n8n/configure-n8n/basic-configuration/#keeping-sensitive-data-in-separate-files)。
 :::
 
-For example, for large or multi-line JSON, store the trusted keys in a file and set `N8N_TOKEN_EXCHANGE_TRUSTED_KEYS_FILE=/path/to/trusted-keys.json`.
+例如，对于较大或多行的 JSON，可以把受信任密钥存在文件里，并设置 `N8N_TOKEN_EXCHANGE_TRUSTED_KEYS_FILE=/path/to/trusted-keys.json`。
 
-### Optional tuning settings
+### 可选的调优设置
 
-These have sensible defaults. You don't usually need to change them:
+这些都有合理的默认值，通常无需修改：
 
-| Variable                                          | Default            | Description                                                                                                                                                                                                               |
+| 变量                                              | 默认值             | 说明                                                                                                                                                                                                                      |
 | ------------------------------------------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `N8N_TOKEN_EXCHANGE_MAX_TOKEN_TTL`                | `900` (15 minutes) | Maximum lifetime in seconds for issued n8n tokens. The actual expiry is the minimum of this value, the subject token's remaining lifetime, and the actor token's remaining lifetime (if present).                         |
-| `N8N_TOKEN_EXCHANGE_KEY_REFRESH_INTERVAL_SECONDS` | `300` (5 minutes)  | Fallback interval for refreshing JWKS keys when the endpoint doesn't provide a cache lifetime. Every instance refreshes keys at startup; in multi-main deployments, only the leader instance refreshes them periodically. |
-| `N8N_TOKEN_EXCHANGE_JTI_CLEANUP_INTERVAL_SECONDS` | `60` (1 minute)    | How often n8n cleans up expired replay-protection records.                                                                                                                                                                |
-| `N8N_TOKEN_EXCHANGE_JTI_CLEANUP_BATCH_SIZE`       | `1000`             | Maximum expired records deleted per cleanup run.                                                                                                                                                                          |
-| `N8N_TOKEN_EXCHANGE_EMBED_LOGIN_PER_MINUTE`       | `20`               | Rate limit for the embed login endpoint (requests per IP per minute).                                                                                                                                                     |
-| `N8N_TOKEN_EXCHANGE_TOKEN_EXCHANGE_PER_MINUTE`    | `20`               | Rate limit for the token exchange endpoint (requests per IP per minute).                                                                                                                                                  |
+| `N8N_TOKEN_EXCHANGE_MAX_TOKEN_TTL`                | `900`（15 分钟）   | 签发的 n8n 令牌的最长生存时间（秒）。实际过期时间取以下三者的最小值：此值、主体令牌的剩余有效期、执行者令牌的剩余有效期（如存在）。                                                                                       |
+| `N8N_TOKEN_EXCHANGE_KEY_REFRESH_INTERVAL_SECONDS` | `300`（5 分钟）    | 当端点未提供缓存生存期时，刷新 JWKS 密钥的回退间隔。每个实例都在启动时刷新密钥；在多主部署中，只有 leader 实例会周期性刷新。                                                                                              |
+| `N8N_TOKEN_EXCHANGE_JTI_CLEANUP_INTERVAL_SECONDS` | `60`（1 分钟）     | n8n 清理过期重放保护记录的频率。                                                                                                                                                                                          |
+| `N8N_TOKEN_EXCHANGE_JTI_CLEANUP_BATCH_SIZE`       | `1000`             | 每次清理最多删除的过期记录数。                                                                                                                                                                                            |
+| `N8N_TOKEN_EXCHANGE_EMBED_LOGIN_PER_MINUTE`       | `20`               | 嵌入登录端点的速率限制（每 IP 每分钟请求数）。                                                                                                                                                                            |
+| `N8N_TOKEN_EXCHANGE_TOKEN_EXCHANGE_PER_MINUTE`    | `20`               | 令牌交换端点的速率限制（每 IP 每分钟请求数）。                                                                                                                                                                             |
 
-## Configure trusted keys
+## 配置受信任密钥
 
-The `N8N_TOKEN_EXCHANGE_TRUSTED_KEYS` environment variable accepts a JSON array of trusted key sources. Each entry tells n8n how to verify JWTs from your IdP.
+`N8N_TOKEN_EXCHANGE_TRUSTED_KEYS` 环境变量接受一个由受信任密钥来源组成的 JSON 数组。每一项告诉 n8n 如何验证来自你的 IdP 的 JWT。
 
-There are two source types: `static` (an inline public key) and `jwks` (a remote JWKS endpoint). You can mix both types in the same array.
+来源类型有两种：`static`（内联公钥）和 `jwks`（远程 JWKS 端点）。同一个数组里可以混用这两种类型。
 
-### Static key source
+### 静态密钥来源
 
-Use this when you generated your own key pair and want to embed the public key directly.
+适用于你自己生成了密钥对、并想直接嵌入公钥的情况。
 
 ```json
 {
@@ -142,19 +142,19 @@ Use this when you generated your own key pair and want to embed the public key d
 }
 ```
 
-| Field              | Required | Description                                                                                                                                                                                         |
+| 字段               | 是否必需 | 说明                                                                                                                                                                                                |
 | ------------------ | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `type`             | Yes      | Must be `"static"`.                                                                                                                                                                                 |
-| `kid`              | Yes      | Key ID. Must match the `kid` header in incoming JWTs.                                                                                                                                               |
-| `algorithms`       | Yes      | Array of allowed signing algorithms, for example `["RS256"]`. See [Supported algorithms](#supported-algorithms).                                                                                    |
-| `key`              | Yes      | PEM-encoded public key. Use `\n` for line breaks in JSON.                                                                                                                                           |
-| `issuer`           | Yes      | Expected `iss` claim in incoming JWTs.                                                                                                                                                              |
-| `expectedAudience` | No       | If set, the JWT `aud` claim must match this value. If unset, n8n skips audience verification entirely. Always set it in production, using an instance-specific value such as your n8n base URL.     |
-| `allowedRoles`     | No       | If set, only these roles can be assigned through the `role` claim. Only include `global:admin` if you deliberately want the integration to manage admin users. See [Role handling](#role-handling). |
+| `type`             | 是       | 必须为 `"static"`。                                                                                                                                                                                 |
+| `kid`              | 是       | 密钥 ID。必须与传入 JWT 的 `kid` 头匹配。                                                                                                                                                           |
+| `algorithms`       | 是       | 允许的签名算法数组，例如 `["RS256"]`。参见[支持的算法](#支持的算法)。                                                                                                                               |
+| `key`              | 是       | PEM 编码的公钥。JSON 中换行用 `\n` 表示。                                                                                                                                                           |
+| `issuer`           | 是       | 传入 JWT 中预期的 `iss` claim。                                                                                                                                                                     |
+| `expectedAudience` | 否       | 如果设置，JWT 的 `aud` claim 必须与该值匹配。未设置时，n8n 会完全跳过受众校验。生产环境务必设置，使用实例专属的值，例如你的 n8n 基础 URL。                                                           |
+| `allowedRoles`     | 否       | 如果设置，则只有这些角色可以通过 `role` claim 分配。只有当你明确希望该集成管理管理员用户时，才包含 `global:admin`。参见[角色处理](#角色处理)。                                                       |
 
-### JWKS key source
+### JWKS 密钥来源
 
-Use this when your IdP publishes a JWKS endpoint.
+适用于你的 IdP 发布了 JWKS 端点的情况。
 
 ```json
 {
@@ -166,16 +166,16 @@ Use this when your IdP publishes a JWKS endpoint.
 }
 ```
 
-| Field              | Required | Description                                                                                                                                                                                                                            |
+| 字段               | 是否必需 | 说明                                                                                                                                                                                                                                   |
 | ------------------ | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `type`             | Yes      | Must be `"jwks"`.                                                                                                                                                                                                                      |
-| `url`              | Yes      | URL of the JWKS endpoint.                                                                                                                                                                                                              |
-| `issuer`           | Yes      | Expected `iss` claim in incoming JWTs.                                                                                                                                                                                                 |
-| `expectedAudience` | No       | If set, the JWT `aud` claim must match this value. If unset, n8n skips audience verification entirely. Always set it in production, using an instance-specific value such as your n8n base URL.                                        |
-| `allowedRoles`     | No       | If set, only these roles can be assigned through the `role` claim. See [Role handling](#role-handling).                                                                                                                                |
-| `cacheTtlSeconds`  | No       | Fallback cache duration when the JWKS endpoint doesn't send a `Cache-Control: max-age` header. When the header is present, it takes precedence. Defaults to 3600 seconds. The effective value is bounded between 60 and 86400 seconds. |
+| `type`             | 是       | 必须为 `"jwks"`。                                                                                                                                                                                                                      |
+| `url`              | 是       | JWKS 端点的 URL。                                                                                                                                                                                                                      |
+| `issuer`           | 是       | 传入 JWT 中预期的 `iss` claim。                                                                                                                                                                                                        |
+| `expectedAudience` | 否       | 如果设置，JWT 的 `aud` claim 必须与该值匹配。未设置时，n8n 会完全跳过受众校验。生产环境务必设置，使用实例专属的值，例如你的 n8n 基础 URL。                                                                                              |
+| `allowedRoles`     | 否       | 如果设置，则只有这些角色可以通过 `role` claim 分配。参见[角色处理](#角色处理)。                                                                                                                                                        |
+| `cacheTtlSeconds`  | 否       | 当 JWKS 端点未发送 `Cache-Control: max-age` 头时的回退缓存时长。若该头存在则优先使用。默认 3600 秒。有效值限制在 60 到 86400 秒之间。                                                                                                   |
 
-### Full example
+### 完整示例
 
 ```json
 [
@@ -197,47 +197,47 @@ Use this when your IdP publishes a JWKS endpoint.
 ]
 ```
 
-### Supported algorithms
+### 支持的算法
 
-n8n accepts only asymmetric algorithms. It excludes HMAC and `none`.
+n8n 只接受非对称算法，排除 HMAC 和 `none`。
 
-| Family         | Algorithms                |
+| 算法族         | 算法                      |
 | -------------- | ------------------------- |
-| RSA            | `RS256`, `RS384`, `RS512` |
-| RSA-PSS        | `PS256`, `PS384`, `PS512` |
-| Elliptic Curve | `ES256`, `ES384`, `ES512` |
-| Edwards Curve  | `EdDSA`                   |
+| RSA            | `RS256`、`RS384`、`RS512` |
+| RSA-PSS        | `PS256`、`PS384`、`PS512` |
+| 椭圆曲线       | `ES256`、`ES384`、`ES512` |
+| 爱德华兹曲线   | `EdDSA`                   |
 
-For static keys, the algorithms in the config must all belong to the same family and match the key type. For JWKS keys, n8n infers the algorithms from the JWK `alg` and `kty` or `crv` fields automatically.
+对于静态密钥，配置中的算法必须属于同一算法族，并与密钥类型匹配。对于 JWKS 密钥，n8n 会根据 JWK 的 `alg` 与 `kty` 或 `crv` 字段自动推断算法。
 
-## Required and optional JWT claims
+## 必需和可选的 JWT claim
 
-### Required claims
+### 必需的 claim
 
-Your IdP tokens must include these claims for n8n to accept them:
+你的 IdP 令牌必须包含以下 claim，n8n 才会接受它们：
 
-| Claim | Type                   | Description                                                                                                              |
+| Claim | 类型                   | 说明                                                                                                                     |
 | ----- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `sub` | string                 | Subject identifier. The unique user ID at the IdP.                                                                       |
-| `iss` | string (URL)           | Issuer. Must match the `issuer` in your trusted key config.                                                              |
-| `aud` | string or string array | Audience. Must be present. n8n validates the value only when `expectedAudience` is configured on the trusted key source. |
-| `iat` | number                 | Issued-at timestamp (Unix epoch seconds).                                                                                |
-| `exp` | number                 | Expiration timestamp (Unix epoch seconds).                                                                               |
-| `jti` | string                 | Unique token ID. n8n accepts each value only once (replay protection).                                                   |
+| `sub` | string                 | 主体标识符。用户在 IdP 上的唯一 ID。                                                                                     |
+| `iss` | string（URL）          | 签发者。必须与受信任密钥配置中的 `issuer` 匹配。                                                                         |
+| `aud` | string 或 string 数组  | 受众。必须存在。只有当受信任密钥来源配置了 `expectedAudience` 时，n8n 才会校验其值。                                     |
+| `iat` | number                 | 签发时间戳（Unix epoch 秒）。                                                                                            |
+| `exp` | number                 | 过期时间戳（Unix epoch 秒）。                                                                                            |
+| `jti` | string                 | 唯一令牌 ID。n8n 对每个值只接受一次（重放保护）。                                                                        |
 
-### Optional claims
+### 可选的 claim
 
-| Claim         | Type                 | Description                                                                                                                                                                                        |
+| Claim         | 类型                 | 说明                                                                                                                                                                                               |
 | ------------- | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `email`       | string (valid email) | The user's email, used to match existing n8n users. Required for JIT provisioning, the first login of a user n8n doesn't know yet. Always send it unless you're certain every user already exists. |
-| `given_name`  | string               | First name, synced to the n8n user profile.                                                                                                                                                        |
-| `family_name` | string               | Last name, synced to the n8n user profile.                                                                                                                                                         |
-| `role`        | string               | n8n role to assign, for example `global:member` or `global:admin`. See [User provisioning](#user-provisioning).                                                                                    |
-| `nbf`         | number               | Not-before timestamp.                                                                                                                                                                              |
+| `email`       | string（有效邮箱）   | 用户邮箱，用于匹配已有的 n8n 用户。JIT 开通（即 n8n 尚不认识的用户首次登录）必需。除非你确信所有用户都已存在，否则请始终发送该 claim。                                                              |
+| `given_name`  | string               | 名，同步到 n8n 用户资料。                                                                                                                                                                          |
+| `family_name` | string               | 姓，同步到 n8n 用户资料。                                                                                                                                                                          |
+| `role`        | string               | 要分配的 n8n 角色，例如 `global:member` 或 `global:admin`。参见[用户开通](#用户开通)。                                                                                                             |
+| `nbf`         | number               | 生效时间戳（not-before）。                                                                                                                                                                         |
 
-## Iframe SSO flow
+## iframe SSO 流程
 
-Use this flow when embedding n8n in an iframe. n8n logs the user in transparently with a session cookie.
+把 n8n 嵌入 iframe 时使用此流程。n8n 用会话 cookie 透明地完成用户登录。
 
 ```mermaid
 sequenceDiagram
@@ -256,9 +256,9 @@ sequenceDiagram
     Browser->>n8n: 9. User is logged in, loads n8n UI
 ```
 
-### Step 1: Mint a JWT in your backend
+### 第 1 步：在后端签发 JWT
 
-Your backend creates a short-lived JWT signed with your private key.
+你的后端用私钥创建一个短时效 JWT。
 
 ```javascript
 const fs = require('fs');
@@ -287,14 +287,14 @@ const token = jwt.sign(
 ```
 
 :::caution
-**Maximum 60-second lifetime**
+**最长生存时间 60 秒**
 
-For the embed login flow, the JWT lifetime (`exp - iat`) must not exceed 60 seconds. n8n enforces this server-side.
+对于嵌入登录流程，JWT 的生存时间（`exp - iat`）不得超过 60 秒。n8n 会在服务端强制执行。
 :::
 
-### Step 2: Send the token to the embed endpoint
+### 第 2 步：把令牌发送到嵌入端点
 
-Send the token to `POST /rest/auth/embed` as a form submission. Point the iframe `src` at a page on your backend that returns an auto-submitting form:
+以表单提交的方式把令牌发送到 `POST /rest/auth/embed`。把 iframe 的 `src` 指向你后端上一个返回自动提交表单的页面：
 
 ```html
 <form method="POST" action="https://your-n8n.example.com/rest/auth/embed">
@@ -304,25 +304,25 @@ Send the token to `POST /rest/auth/embed` as a form submission. Point the iframe
 <script>document.forms[0].submit();</script>
 ```
 
-The optional `redirectTo` field accepts only relative paths starting with `/`. n8n falls back to `/` for absolute URLs or anything else.
+可选的 `redirectTo` 字段只接受以 `/` 开头的相对路径。绝对 URL 或其他任何值都会回退到 `/`。
 
-There's also a `GET /rest/auth/embed?token=<jwt>&redirectTo=/workflow/abc123` variant. Prefer the POST form: with GET, the token appears in server and proxy logs, browser history, and possibly `Referer` headers. If you must use GET, make sure your infrastructure scrubs query strings from logs.
+还有一种 `GET /rest/auth/embed?token=<jwt>&redirectTo=/workflow/abc123` 变体。优先使用 POST 表单：GET 方式下，令牌会出现在服务器和代理日志、浏览器历史记录中，甚至可能出现在 `Referer` 头里。如果必须使用 GET，请确保你的基础设施会从日志中清除查询字符串。
 
-### Step 3: n8n verifies and issues a session
+### 第 3 步：n8n 验证并签发会话
 
-n8n verifies the JWT signature, resolves or provisions the user (see [User provisioning](#user-provisioning)), sets a secure session cookie (`SameSite=None; Secure`), and redirects to the specified path.
+n8n 验证 JWT 签名，解析或开通用户（参见[用户开通](#用户开通)），设置安全的会话 cookie（`SameSite=None; Secure`），并重定向到指定路径。
 
-### Third-party cookie restrictions
+### 第三方 Cookie 限制
 
-The session cookie is a third-party cookie when n8n runs on a different registrable domain than your product. Browser privacy features, such as Safari's Intelligent Tracking Prevention and Chrome's third-party cookie restrictions, can block or partition it, which breaks the iframe login. Host n8n on a subdomain of your product's site, for example `automation.your-product.example.com`, to avoid this.
+当 n8n 与你的产品不在同一个可注册域名下运行时，会话 cookie 就是第三方 cookie。浏览器的隐私特性（例如 Safari 的智能防跟踪和 Chrome 的第三方 cookie 限制）可能会阻止或分区它，从而破坏 iframe 登录。把 n8n 托管在你产品站点的子域名上，例如 `automation.your-product.example.com`，即可避免这个问题。
 
-## Delegated API access flow
+## 委托 API 访问流程
 
-Use this flow when your backend needs to call n8n APIs on behalf of a user, for example to trigger a workflow or manage credentials programmatically.
+当你的后端需要代表用户调用 n8n API（例如以编程方式触发工作流或管理凭据）时，使用此流程。
 
-This flow supports an optional **actor token** for delegation. An actor, such as a service account or admin, acts on behalf of a subject, the end user. This enables audit attribution, so n8n records both who performed the action and on whose behalf.
+此流程支持可选的**执行者令牌**（actor token）来实现委托。执行者（actor）——例如服务账号或管理员——代表主体（subject，即最终用户）执行操作。这样可以实现审计归因：n8n 会同时记录是谁执行了操作、以及代表谁执行。
 
-When you supply an actor token, n8n authorizes API calls with the **actor's** identity and permissions. n8n records the subject for audit attribution only, and the subject doesn't limit what the token can do. This differs from RFC 8693, where the subject usually remains the effective principal. Use an actor whose n8n role grants only the permissions your integration needs.
+提供执行者令牌时，n8n 会以**执行者**的身份和权限来授权 API 调用。n8n 记录主体仅用于审计归因，主体不会限制该令牌能做什么。这一点与 RFC 8693 不同——在 RFC 8693 中，主体通常仍是有效主体。请选择一个 n8n 角色只授予集成所需权限的执行者。
 
 ```mermaid
 sequenceDiagram
@@ -338,9 +338,9 @@ sequenceDiagram
     Backend->>n8n: 7. Call n8n APIs with Bearer token
 ```
 
-### Step 1: Mint JWTs in your backend
+### 第 1 步：在后端签发多个 JWT
 
-Create a subject token representing the end user. The 60-second limit from the embed flow doesn't apply here. The issued n8n access token expires after the minimum of the subject token's remaining lifetime, the actor token's remaining lifetime (if present), and `N8N_TOKEN_EXCHANGE_MAX_TOKEN_TTL` (default 15 minutes).
+创建代表最终用户的主体令牌。嵌入流程中的 60 秒限制在这里不适用。签发的 n8n 访问令牌会在以下三者的最小值之后过期：主体令牌的剩余有效期、执行者令牌的剩余有效期（如存在）、`N8N_TOKEN_EXCHANGE_MAX_TOKEN_TTL`（默认 15 分钟）。
 
 ```javascript
 const now = Math.floor(Date.now() / 1000);
@@ -361,7 +361,7 @@ const subjectToken = jwt.sign(
 );
 ```
 
-For delegation, also mint an actor token representing the service or admin performing the action. The actor's n8n role determines the issued token's permissions, so keep it as low-privileged as possible:
+如果要委托，还需签发一个代表执行该操作的服务或管理员的执行者令牌。执行者的 n8n 角色决定了所签发令牌的权限，因此应尽量保持最小权限：
 
 ```javascript
 const actorToken = jwt.sign(
@@ -379,7 +379,7 @@ const actorToken = jwt.sign(
 );
 ```
 
-### Step 2: Exchange for an n8n access token
+### 第 2 步：交换获取 n8n 访问令牌
 
 ```bash
 curl -X POST https://your-n8n.example.com/rest/auth/oauth/token \
@@ -389,27 +389,27 @@ curl -X POST https://your-n8n.example.com/rest/auth/oauth/token \
 	-d "actor_token=<actor-jwt>"
 ```
 
-Request fields (`application/x-www-form-urlencoded`):
+请求字段（`application/x-www-form-urlencoded`）：
 
-| Field                  | Required | Description                                                                                                                                                                 |
+| 字段                   | 是否必需 | 说明                                                                                                                                                                        |
 | ---------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `grant_type`           | Yes      | Must be `urn:ietf:params:oauth:grant-type:token-exchange`.                                                                                                                  |
-| `subject_token`        | Yes      | JWT representing the end user.                                                                                                                                              |
-| `subject_token_type`   | No       | Token type identifier. n8n accepts and ignores this field. RFC 8693 requires it, so send `urn:ietf:params:oauth:token-type:jwt` if you use a spec-compliant client library. |
-| `actor_token`          | No       | JWT representing the actor (for delegation).                                                                                                                                |
-| `actor_token_type`     | No       | Actor token type identifier. Accepted and ignored, like `subject_token_type`.                                                                                               |
-| `requested_token_type` | No       | Requested token type identifier. Accepted and ignored. n8n always issues an access token.                                                                                   |
-| `scope`                | No       | Requested scope (maximum 1024 characters). Recorded in the issued token and audit events, but not enforced.                                                                 |
-| `audience`             | No       | Intended audience (maximum 1024 characters). Accepted and ignored.                                                                                                          |
-| `resource`             | No       | Target resource URIs, space-separated (maximum 2048 characters). Recorded in the issued token and audit events, but not enforced.                                           |
+| `grant_type`           | 是       | 必须为 `urn:ietf:params:oauth:grant-type:token-exchange`。                                                                                                                  |
+| `subject_token`        | 是       | 代表最终用户的 JWT。                                                                                                                                                        |
+| `subject_token_type`   | 否       | 令牌类型标识。n8n 接受但忽略该字段。RFC 8693 要求此字段，因此如果你使用符合规范的客户端库，请发送 `urn:ietf:params:oauth:token-type:jwt`。                                  |
+| `actor_token`          | 否       | 代表执行者的 JWT（用于委托）。                                                                                                                                              |
+| `actor_token_type`     | 否       | 执行者令牌类型标识。与 `subject_token_type` 一样被接受但忽略。                                                                                                              |
+| `requested_token_type` | 否       | 请求的令牌类型标识。被接受但忽略。n8n 总是签发访问令牌。                                                                                                                    |
+| `scope`                | 否       | 请求的 scope（最多 1024 个字符）。会记录到签发的令牌和审计事件中，但不做强制限制。                                                                                          |
+| `audience`             | 否       | 目标受众（最多 1024 个字符）。被接受但忽略。                                                                                                                                |
+| `resource`             | 否       | 目标资源 URI，以空格分隔（最多 2048 个字符）。会记录到签发的令牌和审计事件中，但不做强制限制。                                                                              |
 
 :::caution
-**Scopes aren't enforced**
+**scope 不会被强制执行**
 
-The issued access token carries the acting user's full permissions: the actor's when you send an actor token, otherwise the subject's. n8n records `scope` and `resource` for auditing only and doesn't restrict the token to them. To limit what an integration can do, use a low-privileged actor and the `allowedRoles` setting instead.
+签发的访问令牌携带实际执行用户的全部权限：发送执行者令牌时为执行者的权限，否则为主体的权限。n8n 记录 `scope` 和 `resource` 仅用于审计，不会据此限制令牌。要限制集成的能力，请改用低权限的执行者和 `allowedRoles` 设置。
 :::
 
-Success response (`200 OK`):
+成功响应（`200 OK`）：
 
 ```json
 {
@@ -420,99 +420,99 @@ Success response (`200 OK`):
 }
 ```
 
-### Step 3: Use the access token
+### 第 3 步：使用访问令牌
 
-Include the token in subsequent n8n API calls:
+在后续的 n8n API 调用中携带该令牌：
 
 ```bash
 curl https://your-n8n.example.com/api/v1/workflows \
 	-H "Authorization: Bearer <access-token>"
 ```
 
-The token expires after `expires_in` seconds. Request a new one when it expires. Don't reuse the original external JWT, since each `jti` is single-use.
+令牌会在 `expires_in` 秒后过期。过期后请请求新的令牌。不要复用最初的外部 JWT，因为每个 `jti` 只能使用一次。
 
-## User provisioning
+## 用户开通
 
-When you exchange a token, n8n resolves the external identity to an n8n user in this order:
+交换令牌时，n8n 按以下顺序把外部身份解析为 n8n 用户：
 
-1. **Known identity**: n8n looks up the `sub` claim in its identity store. If a previous exchange already linked this `sub` to an n8n user, n8n returns that user.
-2. **Email fallback**: If the `sub` is unknown but the JWT contains an `email` claim, n8n searches for an existing user with that email. If found, n8n links the external identity to that user going forward.
-3. **Just-in-time (JIT) provisioning**: If neither matches, n8n creates a new user automatically. The JWT must include an `email` claim for this to work. n8n creates the new user with password login disabled, so they can only authenticate through token exchange.
+1. **已知身份**：n8n 在其身份存储中查找 `sub` claim。如果之前的交换已把该 `sub` 关联到某个 n8n 用户，n8n 就返回那个用户。
+2. **邮箱回退**：如果 `sub` 未知但 JWT 包含 `email` claim，n8n 会查找具有该邮箱的现有用户。找到后，此后 n8n 会把外部身份关联到该用户。
+3. **即时开通（JIT provisioning）**：若两者都不匹配，n8n 会自动创建一个新用户。为此 JWT 必须包含 `email` claim。n8n 创建的新用户禁用了密码登录，因此只能通过令牌交换认证。
 
-### Role handling
+### 角色处理
 
-If you include the `role` claim, your IdP becomes the source of truth for that user's global role: n8n applies it on every exchange, overwriting roles assigned in the n8n UI. Omit the claim unless you manage roles in your IdP.
+如果包含 `role` claim，你的 IdP 就成为该用户全局角色的权威来源：n8n 会在每次交换时应用它，覆盖在 n8n UI 中分配的角色。除非你在 IdP 中管理角色，否则请省略该 claim。
 
-| Scenario                                                 | Behavior                                                                                                                  |
+| 场景                                                     | 行为                                                                                                                      |
 | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| New user, no `role` claim                                | Assigned `global:member`.                                                                                                 |
-| New user, `role` claim present                           | Assigned the claimed role. The exchange fails if the role is unrecognized, is `global:owner`, or isn't in `allowedRoles`. |
-| Existing user, no `role` claim                           | Role unchanged.                                                                                                           |
-| Existing user, valid `role` claim                        | Role updated if different. The exchange fails if the role isn't in `allowedRoles`.                                        |
-| Existing user, unrecognized or `global:owner` role claim | Claim ignored with a server-side warning. The login proceeds with the role unchanged.                                     |
-| Existing user who is `global:owner`                      | Role sync skipped entirely. The owner role can't be changed through token exchange.                                       |
+| 新用户，无 `role` claim                                  | 分配 `global:member`。                                                                                                    |
+| 新用户，带 `role` claim                                  | 分配该 claim 指定的角色。若角色无法识别、是 `global:owner`，或不在 `allowedRoles` 中，交换会失败。                         |
+| 现有用户，无 `role` claim                                | 角色不变。                                                                                                                |
+| 现有用户，带有效的 `role` claim                          | 角色不同则更新。若角色不在 `allowedRoles` 中，交换会失败。                                                                |
+| 现有用户，带无法识别或 `global:owner` 的 `role` claim    | 忽略该 claim 并在服务端记录警告。登录继续进行，角色保持不变。                                                             |
+| 现有用户为 `global:owner`                                | 完全跳过角色同步。所有者角色无法通过令牌交换更改。                                                                        |
 
-### Profile sync
+### 资料同步
 
-n8n syncs the `given_name` and `family_name` claims to the user profile on each login. It applies changes only when the values differ from what's stored, and truncates values longer than 32 characters.
+n8n 会在每次登录时把 `given_name` 和 `family_name` claim 同步到用户资料。只有当值与已存储的内容不同时才会应用更改，超过 32 个字符的值会被截断。
 
-## Security considerations
+## 安全考量
 
-### Short-lived tokens
+### 短时效令牌
 
-* External JWTs for the embed flow must have a lifetime of at most 60 seconds (`exp - iat <= 60`).
-* For the token exchange flow, the issued n8n token expiry is the minimum of the subject token's remaining lifetime, the actor token's remaining lifetime (if present), and `N8N_TOKEN_EXCHANGE_MAX_TOKEN_TTL` (default 900 seconds).
-* In the token exchange flow, n8n rejects the request when the computed expiry of the issued token is fewer than five seconds away.
+* 嵌入流程的外部 JWT 生存时间最多 60 秒（`exp - iat <= 60`）。
+* 对于令牌交换流程，签发的 n8n 令牌过期时间是以下三者的最小值：主体令牌的剩余有效期、执行者令牌的剩余有效期（如存在）、`N8N_TOKEN_EXCHANGE_MAX_TOKEN_TTL`（默认 900 秒）。
+* 在令牌交换流程中，当计算出的签发令牌过期时间不足 5 秒时，n8n 会拒绝请求。
 
-### Replay protection
+### 重放保护
 
-Every external JWT must include a unique `jti` (JWT ID) claim. n8n records each `jti` and rejects any token whose `jti` has already been consumed. n8n cleans up expired `jti` records automatically.
+每个外部 JWT 都必须包含唯一的 `jti`（JWT ID）claim。n8n 会记录每个 `jti`，并拒绝任何 `jti` 已被使用过的令牌。过期的 `jti` 记录会被 n8n 自动清理。
 
-### Asymmetric signatures only
+### 仅接受非对称签名
 
-n8n accepts only asymmetric algorithms (RSA, EC, EdDSA). It rejects HMAC algorithms such as `HS256` and `none` by design. This ensures that n8n never needs access to your signing secret.
+n8n 只接受非对称算法（RSA、EC、EdDSA）。它在设计上就拒绝 `HS256` 等 HMAC 算法和 `none`。这确保 n8n 永远不需要接触你的签名密钥。
 
-### Audience restriction
+### 受众限制
 
-Always set `expectedAudience` on every trusted key source. Without it, n8n skips audience verification, and any valid token from the configured issuer can be exchanged, including tokens your IdP mints for other services or other n8n instances. Use an instance-specific value such as your n8n base URL.
+务必在每个受信任密钥来源上都设置 `expectedAudience`。不设置时，n8n 会跳过受众校验，来自所配置签发者的任何有效令牌都可以完成交换——包括你的 IdP 为其他服务或其他 n8n 实例签发的令牌。请使用实例专属的值，例如你的 n8n 基础 URL。
 
-### Role constraints
+### 角色限制
 
-The `allowedRoles` field on trusted key sources restricts which roles can be assigned through token exchange. Use it to enforce least privilege, for example to restrict an embedding integration to provisioning only `global:member` users. The OAuth `scope` and `resource` request fields don't restrict permissions. See [Step 2: Exchange for an n8n access token](#step-2-exchange-for-an-n8n-access-token).
+受信任密钥来源上的 `allowedRoles` 字段限制了可以通过令牌交换分配哪些角色。用它来强制最小权限，例如把某个嵌入式集成限制为只能开通 `global:member` 用户。OAuth 的 `scope` 和 `resource` 请求字段不限制权限。参见[第 2 步：交换获取 n8n 访问令牌](#第-2-步交换获取-n8n-访问令牌)。
 
-### Restrict framing
+### 限制嵌入框架
 
-The embed session cookie uses `SameSite=None`, so the browser sends it in any third-party iframe context. Restrict which sites can frame your n8n instance: configure your reverse proxy to send a `Content-Security-Policy: frame-ancestors` header listing only your product's origins. Never disable framing protection wholesale.
+嵌入会话 cookie 使用 `SameSite=None`，因此浏览器会在任何第三方 iframe 上下文中发送它。请限制哪些站点可以把你的 n8n 实例放入框架：配置反向代理发送 `Content-Security-Policy: frame-ancestors` 头，其中只列出你产品的源。绝不要整体关闭框架嵌入保护。
 
-### Key rotation and compromise
+### 密钥轮换与泄露
 
-To rotate keys without downtime, add a new entry with a new `kid` to `N8N_TOKEN_EXCHANGE_TRUSTED_KEYS`, switch your backend to sign with the new key, then remove the old entry. If a private key is compromised, remove its entry immediately. This stops new exchanges, but already-issued n8n tokens and sessions stay valid until they expire, bounded by the short token lifetimes.
+要不停机轮换密钥，先向 `N8N_TOKEN_EXCHANGE_TRUSTED_KEYS` 添加一个带新 `kid` 的新条目，把后端切换为用新密钥签名，然后移除旧条目。如果私钥泄露，请立即移除其条目。这会阻止新的交换，但已签发的 n8n 令牌和会话在到期前仍然有效，受短令牌时效的约束。
 
-### Audit attribution
+### 审计归因
 
-n8n emits audit events for all token exchange activity:
+n8n 会为所有令牌交换活动发出审计事件：
 
-| Event                                         | When                                             |
+| 事件                                          | 触发时机                                         |
 | --------------------------------------------- | ------------------------------------------------ |
-| `n8n.audit.token-exchange.succeeded`          | Successful token exchange.                       |
-| `n8n.audit.token-exchange.failed`             | Failed token exchange (with failure reason).     |
-| `n8n.audit.token-exchange.embed-login`        | Successful embed login.                          |
-| `n8n.audit.token-exchange.embed-login-failed` | Failed embed login (with failure reason).        |
-| `n8n.audit.token-exchange.user-provisioned`   | New user created through JIT provisioning.       |
-| `n8n.audit.token-exchange.identity-linked`    | Existing user linked to a new external identity. |
-| `n8n.audit.token-exchange.role-updated`       | User role changed through token exchange.        |
+| `n8n.audit.token-exchange.succeeded`          | 令牌交换成功。                                   |
+| `n8n.audit.token-exchange.failed`             | 令牌交换失败（含失败原因）。                     |
+| `n8n.audit.token-exchange.embed-login`        | 嵌入登录成功。                                   |
+| `n8n.audit.token-exchange.embed-login-failed` | 嵌入登录失败（含失败原因）。                     |
+| `n8n.audit.token-exchange.user-provisioned`   | 通过 JIT 开通创建了新用户。                      |
+| `n8n.audit.token-exchange.identity-linked`    | 现有用户关联了新的外部身份。                     |
+| `n8n.audit.token-exchange.role-updated`       | 通过令牌交换更改了用户角色。                     |
 
-When you use the actor token flow, n8n records both the subject (on whose behalf) and the actor (who performed the action), enabling full attribution in audit logs.
+使用执行者令牌流程时，n8n 会同时记录主体（代表谁）和执行者（谁执行了操作），从而在审计日志中实现完整归因。
 
-## Verify your setup
+## 验证你的配置
 
-Mint a one-off JWT and exchange it. Save the [Step 1 example](#step-1-mint-a-jwt-in-your-backend) as `mint-token.js`, add `console.log(token);` at the end, and run it:
+签发一个一次性 JWT 并完成交换。把[第 1 步示例](#第-1-步在后端签发-jwt)保存为 `mint-token.js`，在末尾加上 `console.log(token);`，然后运行：
 
 ```bash
 node mint-token.js
 ```
 
-Then call the token exchange endpoint:
+然后调用令牌交换端点：
 
 ```bash
 curl -X POST https://your-n8n.example.com/rest/auth/oauth/token \
@@ -521,31 +521,30 @@ curl -X POST https://your-n8n.example.com/rest/auth/oauth/token \
 	-d "subject_token=<jwt>"
 ```
 
-A `200` response with an `access_token` confirms your keys, claims, and configuration work. For the embed flow, submit a fresh token to `POST /rest/auth/embed` in a browser and expect the n8n UI to load.
+收到带 `access_token` 的 `200` 响应，说明你的密钥、claim 和配置都能正常工作。对于嵌入流程，在浏览器中向 `POST /rest/auth/embed` 提交一个新令牌，应能看到 n8n UI 加载出来。
 
-## Troubleshooting
+## 故障排查
 
-| Symptom                                                                   | Likely cause                                                                                                                                                                                                                                                                                                |
+| 症状                                                                      | 可能原因                                                                                                                                                                                                                                                                                                    |
 | ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `404` on both endpoints                                                   | The preview flag `N8N_ENV_FEAT_TOKEN_EXCHANGE` isn't `true`, or your license doesn't include the token exchange feature. n8n doesn't load the module at all.                                                                                                                                                |
-| `501 - Token exchange is not enabled on this instance`                    | `N8N_TOKEN_EXCHANGE_ENABLED` isn't `true`.                                                                                                                                                                                                                                                                  |
-| `501 - Embed login is not enabled on this instance`                       | `N8N_EMBED_LOGIN_ENABLED` isn't `true`.                                                                                                                                                                                                                                                                     |
-| `400 - unsupported_grant_type`                                            | The `grant_type` field is missing or not exactly `urn:ietf:params:oauth:grant-type:token-exchange`.                                                                                                                                                                                                         |
-| `400 - invalid_grant` with description `Token exchange failed`            | Any token verification failure on the token exchange endpoint: invalid signature, unknown `kid`, missing `kid` header, replayed `jti`, expired or near-expiry token, audience mismatch, or disallowed role. n8n returns a generic description by design. Check the n8n server logs for the specific reason. |
-| `400 - invalid_request` with description `Token claims validation failed` | On the token exchange endpoint: the JWT is missing a required claim (`sub`, `iss`, `aud`, `iat`, `exp`, `jti`), or a claim has the wrong type.                                                                                                                                                              |
-| `401` from the embed endpoint                                             | The response includes the specific failure message, for example `Token has already been used` (replayed `jti`), `Token lifetime exceeds maximum allowed` (embed tokens must have `exp - iat <= 60` seconds), or `Token header missing kid`.                                                                 |
-| `500` from the embed endpoint                                             | The JWT is missing a required claim or a claim has the wrong type.                                                                                                                                                                                                                                          |
-| Raw JSON error shows in the iframe                                        | Embed login failures return a JSON response without an error redirect. Check the message against the rows above.                                                                                                                                                                                            |
-| Session cookie isn't set after embed login                                | The instance isn't served over HTTPS, or a TLS-terminating proxy doesn't forward `X-Forwarded-Proto`. Browsers reject `SameSite=None; Secure` cookies over plain HTTP. Third-party cookie restrictions can also block the cookie, see [Third-party cookie restrictions](#third-party-cookie-restrictions).  |
-| User not created on first login                                           | The JWT is missing the `email` claim, which is required for JIT provisioning.                                                                                                                                                                                                                               |
-| Role not applied                                                          | For existing users, n8n ignores unrecognized and `global:owner` role claims with a server-side warning. A valid role that's missing from `allowedRoles` rejects the exchange instead. See [Role handling](#role-handling).                                                                                  |
+| 两个端点都返回 `404`                                                      | 预览开关 `N8N_ENV_FEAT_TOKEN_EXCHANGE` 不是 `true`，或者你的许可证不包含令牌交换功能。n8n 完全不会加载该模块。                                                                                                                              |
+| `501 - Token exchange is not enabled on this instance`                    | `N8N_TOKEN_EXCHANGE_ENABLED` 不是 `true`。                                                                                                                                                                                                                                                                  |
+| `501 - Embed login is not enabled on this instance`                       | `N8N_EMBED_LOGIN_ENABLED` 不是 `true`。                                                                                                                                                                                                                                                                     |
+| `400 - unsupported_grant_type`                                            | `grant_type` 字段缺失，或不完全等于 `urn:ietf:params:oauth:grant-type:token-exchange`。                                                                                                                                                                                                                     |
+| 带 `Token exchange failed` 描述的 `400 - invalid_grant`                   | 令牌交换端点上的任何令牌验证失败：签名无效、`kid` 未知、缺少 `kid` 头、`jti` 被重放、令牌过期或临近过期、受众不匹配，或角色不被允许。n8n 刻意只返回笼统的描述。具体原因请查看 n8n 服务器日志。                                                                                                              |
+| 带 `Token claims validation failed` 描述的 `400 - invalid_request`        | 令牌交换端点上：JWT 缺少必需的 claim（`sub`、`iss`、`aud`、`iat`、`exp`、`jti`），或某个 claim 类型错误。                                                                                                                                                                                                    |
+| 嵌入端点返回 `401`                                                        | 响应中包含具体的失败信息，例如 `Token has already been used`（`jti` 被重放）、`Token lifetime exceeds maximum allowed`（嵌入令牌必须满足 `exp - iat <= 60` 秒），或 `Token header missing kid`。                                                                                                            |
+| 嵌入端点返回 `500`                                                        | JWT 缺少必需的 claim，或某个 claim 类型错误。                                                                                                                                                                                                                                                               |
+| iframe 中直接显示了原始 JSON 错误                                         | 嵌入登录失败会返回 JSON 响应，且没有错误重定向。请对照上表检查报错信息。                                                                                                                                                                                                                                    |
+| 嵌入登录后会话 cookie 未设置                                              | 实例未通过 HTTPS 提供服务，或 TLS 终止代理没有转发 `X-Forwarded-Proto`。浏览器会拒绝纯 HTTP 下的 `SameSite=None; Secure` cookie。第三方 cookie 限制也可能阻止该 cookie，参见[第三方 Cookie 限制](#第三方-cookie-限制)。                                                                                       |
+| 首次登录时用户未创建                                                      | JWT 缺少 `email` claim，而 JIT 开通必需该 claim。                                                                                                                                                                                                                                                           |
+| 角色未应用                                                                | 对现有用户，n8n 会忽略无法识别的以及 `global:owner` 的 `role` claim，并在服务端记录警告。有效但不在 `allowedRoles` 中的角色则会直接拒绝交换。参见[角色处理](#角色处理)。                                                                                                                                    |
 
-## Related resources
+## 相关资源
 
-* [OEM deployment overview](/deploy/host-n8n/deploy-as-an-oem-integration/): embed and surface n8n's interface inside your product.
-* [Prerequisites](/deploy/host-n8n/deploy-as-an-oem-integration/prerequisites/)
-* [Manage workflows](/deploy/host-n8n/deploy-as-an-oem-integration/manage-workflows/)
-* [Set up SSO](/deploy/host-n8n/configure-n8n/security/configure-sso/): organization-wide single sign-on through SAML or OIDC.
-* [HTTP Request credentials: Using OAuth2](/integrations/builtin/credentials/httprequest/#using-oauth2): set up a generic OAuth 2.0 credential.
-* [OAuth 2.0 Token Exchange (RFC 8693)](https://datatracker.ietf.org/doc/html/rfc8693): the token exchange specification.
-
+* [OEM 部署概述](/deploy/host-n8n/deploy-as-an-oem-integration/)：把 n8n 的界面嵌入并呈现在你的产品中。
+* [前提条件](/deploy/host-n8n/deploy-as-an-oem-integration/prerequisites/)
+* [管理工作流](/deploy/host-n8n/deploy-as-an-oem-integration/manage-workflows/)
+* [设置 SSO](/deploy/host-n8n/configure-n8n/security/configure-sso/)：通过 SAML 或 OIDC 实现全组织的单点登录。
+* [HTTP Request 凭据：使用 OAuth2](/integrations/builtin/credentials/httprequest/#using-oauth2)：配置通用的 OAuth 2.0 凭据。
+* [OAuth 2.0 令牌交换（RFC 8693）](https://datatracker.ietf.org/doc/html/rfc8693)：令牌交换规范。

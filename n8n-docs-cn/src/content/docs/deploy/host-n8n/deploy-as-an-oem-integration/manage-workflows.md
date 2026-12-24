@@ -1,62 +1,62 @@
 ---
-title: "Manage workflows"
-description: "Patterns for managing workflows across multiple users or organizations in an n8n OEM deployment."
+title: "管理工作流"
+description: "在 n8n OEM 部署中，跨多个用户或组织管理工作流的模式。"
 ---
 
 
-Patterns for managing workflows across multiple users or organizations in an n8n OEM deployment.
+在 n8n OEM 部署中，跨多个用户或组织管理工作流的模式。
 
 :::note
-**OEM agreement required**
+**需要 OEM 协议**
 
-OEM deployment of n8n requires a separate commercial agreement with n8n. [Contact n8n](mailto:license@n8n.io) for more information.
+以 OEM 方式部署 n8n 需要与 n8n 单独签署商业协议。了解更多信息请[联系 n8n](mailto:license@n8n.io)。
 :::
 
-When managing an n8n OEM deployment spanning across teams or organizations, you will likely need to run the same (or similar) workflows for multiple users. There are two available options for doing so:
+管理横跨多个团队或组织的 n8n OEM 部署时，你很可能需要为多个用户运行相同（或相似）的工作流。有两种可选方案：
 
-| Solution                                                              | Pros                                                               | Cons                                           |
+| 方案                                                                  | 优点                                                               | 缺点                                           |
 | --------------------------------------------------------------------- | ------------------------------------------------------------------ | ---------------------------------------------- |
-| Create a workflow for each user                                       | No limitation on how workflow starts (can use any trigger)         | Requires managing multiple workflows.          |
-| Create a single workflow, and pass it user credentials when executing | Simplified workflow management (only need to change one workflow). | To run the workflow, your product must call it |
+| 为每个用户创建一个工作流                                              | 工作流的启动方式不受限制（可使用任意触发器）                       | 需要管理多个工作流。                           |
+| 只创建一个工作流，在执行时传入该用户的凭据                            | 工作流管理更简单（只需修改一个工作流）。                           | 要运行工作流，你的产品必须调用它               |
 
 :::caution
-The APIs referenced in this document are subject to change at any time. Be sure to check for continued functionality with each version upgrade.
+本文引用的 API 可能随时变更。每次版本升级时，请务必确认这些功能仍然可用。
 :::
 
-## Workflow per user <a id="workflow-per-user"></a>
+## 每个用户一个工作流 <a id="workflow-per-user"></a>
 
-There are three general steps to follow:
+大致需要三个步骤：
 
-* Obtain the credentials for each user, and any additional parameters that may be required based on the workflow.
-* Create the [n8n credentials](#user-content-fn-1)[^1] for this user.
-* Create the workflow.
+* 获取每个用户的凭据，以及该工作流可能需要的其他参数。
+* 为该用户创建 [n8n 凭据](#user-content-fn-1)[^1]。
+* 创建工作流。
 
-### 1. Obtain user credentials <a id="id-1-obtain-user-credentials"></a>
+### 1. 获取用户凭据 <a id="id-1-obtain-user-credentials"></a>
 
-Here you need to capture all credentials for any node/service this user must authenticate with, along with any additional parameters required for the particular workflow. The credentials and any parameters needed will depend on your workflow and what you are trying to do.
+这一步你需要收集该用户需要进行身份认证的所有节点/服务的凭据，以及该工作流所需的任何额外参数。需要哪些凭据和参数取决于你的工作流以及你要做的事情。
 
-### 2. Create user credentials <a id="id-2-create-user-credentials"></a>
+### 2. 创建用户凭据 <a id="id-2-create-user-credentials"></a>
 
-After all relevant credential details have been obtained, you can proceed to create the relevant service credentials in n8n. This can be done using the Editor UI or API call.
+拿到所有相关凭据信息后，就可以在 n8n 中创建相应的服务凭据。可以通过 Editor UI 或 API 调用来完成。
 
-#### Using the Editor UI <a id="using-the-editor-ui"></a>
+#### 使用 Editor UI <a id="using-the-editor-ui"></a>
 
-1. From the menu select **Credentials** > **New**.
-2. Use the drop-down to select the **Credential type** to create, for example *Airtable*. ![Create New Credentials drop-down](/img/YWxzLnBuZw-create_new_credentials.png)
-3. In the **Create New Credentials** modal, enter the corresponding credentials details for the user, and select the nodes that will have access to these credentials. ![Create New Credentials modal](/img/WxzMi5wbmc-create_new_credentials2.png)
-4. Click **Create** to finish and save.
+1. 在菜单中选择 **Credentials** > **New**。
+2. 在下拉框中选择要创建的**凭据类型（credential type）**，例如 *Airtable*。![新建凭据下拉框](/img/YWxzLnBuZw-create_new_credentials.png)
+3. 在 **Create New Credentials** 对话框中，输入该用户的相应凭据信息，并选择可以访问这些凭据的节点。![新建凭据对话框](/img/WxzMi5wbmc-create_new_credentials2.png)
+4. 点击 **Create** 完成并保存。
 
-#### Using the API <a id="using-the-api"></a>
+#### 使用 API <a id="using-the-api"></a>
 
-The frontend API used by the Editor UI can also be called to achieve the same result. The API endpoint is in the format: `https://<n8n-domain>/rest/credentials`.
+也可以调用 Editor UI 所用的前端 API 来达到同样效果。API 端点格式为：`https://<n8n-domain>/rest/credentials`。
 
-For example, to create the credentials in the Editor UI example above, the request would be:
+例如，要创建上文 Editor UI 示例中的凭据，请求为：
 
 ```
 POST https://<n8n-domain>/rest/credentials
 ```
 
-With the request body:
+请求体如下：
 
 ```json
 {
@@ -73,7 +73,7 @@ With the request body:
 }
 ```
 
-The response will contain the ID of the new credentials, which you will use when creating the workflow for this user:
+响应中会包含新凭据的 ID，你在为该用户创建工作流时会用到它：
 
 ```json
 {
@@ -96,28 +96,28 @@ The response will contain the ID of the new credentials, which you will use when
 }
 ```
 
-### 3. Create the workflow <a id="id-3-create-the-workflow"></a>
+### 3. 创建工作流 <a id="id-3-create-the-workflow"></a>
 
-Best practice is to have a “base” workflow that you then duplicate and customize for each new user with their credentials (and any other details).
+最佳实践是先做一个"基础"工作流，然后为每个新用户复制一份，并用他们的凭据（及其他细节）进行定制。
 
-You can duplicate and customize your template workflow using either the Editor UI or API call.
+你可以通过 Editor UI 或 API 调用来复制并定制模板工作流。
 
-#### Using the Editor UI <a id="using-the-editor-ui"></a>
+#### 使用 Editor UI <a id="using-the-editor-ui"></a>
 
-1. From the menu select **Workflows** > **Open** to open the template workflow to be duplicated.
-2. Select **Workflows** > **Duplicate**, then enter a name for this new workflow and click **Save**. ![Duplicate workflow](/img/Zsb3cucG5n-duplicate_workflow.png)
-3. Update all relevant nodes to use the credentials for this user (created above).
-4. **Save** this workflow and publish it by clicking **Publish** in the top-right corner.
+1. 在菜单中选择 **Workflows** > **Open**，打开要复制的模板工作流。
+2. 选择 **Workflows** > **Duplicate**，为新工作流输入名称并点击 **Save**。![复制工作流](/img/Zsb3cucG5n-duplicate_workflow.png)
+3. 更新所有相关节点，让它们使用该用户的凭据（即上文创建的凭据）。
+4. **Save** 该工作流，并点击右上角的 **Publish** 发布它。
 
-#### Using the API <a id="using-the-api"></a>
+#### 使用 API <a id="using-the-api"></a>
 
-1. Fetch the JSON of the template workflow using the endpoint: `https://<n8n-domain>/rest/workflows/<workflow_id>`
+1. 使用以下端点获取模板工作流的 JSON：`https://<n8n-domain>/rest/workflows/<workflow_id>`
 
 ```
 GET https://<n8n-domain>/rest/workflows/1012
 ```
 
-The response will contain the JSON data of the selected workflow:
+响应中会包含所选工作流的 JSON 数据：
 
 ```json
 {
@@ -350,22 +350,22 @@ The response will contain the JSON data of the selected workflow:
 }
 ```
 
-1. Save the returned JSON data and update any relevant credentials and fields for the new user.
-2. Create a new workflow using the updated JSON as the request body at endpoint: `https://<n8n-domain>/rest/workflows`
+1. 保存返回的 JSON 数据，并为新用户更新其中相关的凭据和字段。
+2. 使用更新后的 JSON 作为请求体，在端点 `https://<n8n-domain>/rest/workflows` 创建新工作流：
 
 ```
 POST https://<n8n-domain>/rest/workflows/
 ```
 
-The response will contain the ID of the new workflow, which you will use in the next step.
+响应中会包含新工作流的 ID，下一步会用到。
 
-1. Lastly, publish the new workflow:
+1. 最后，发布新工作流：
 
 ```
 PATCH https://<n8n-domain>/rest/workflows/1012
 ```
 
-Passing the additional value `active` in your JSON payload:
+并在 JSON 载荷中额外传入 `active` 值：
 
 ```json
 // ...
@@ -375,33 +375,32 @@ Passing the additional value `active` in your JSON payload:
 "tags": []
 ```
 
-## Single workflow <a id="single-workflow"></a>
+## 单一工作流 <a id="single-workflow"></a>
 
-There are four steps to follow to implement this method:
+实现这种方法需要四个步骤：
 
-* Obtain the credentials for each user, and any additional parameters that may be required based on the workflow. See [Obtain user credentials](#1-obtain-user-credentials) above.
-* Create the n8n credentials for this user. See [Create user credentials](#2-create-user-credentials) above.
-* Create the workflow.
-* Call the workflow as needed.
+* 获取每个用户的凭据，以及该工作流可能需要的其他参数。参见上文[获取用户凭据](#1-obtain-user-credentials)。
+* 为该用户创建 n8n 凭据。参见上文[创建用户凭据](#2-create-user-credentials)。
+* 创建工作流。
+* 按需调用工作流。
 
-### Create the workflow <a id="create-the-workflow"></a>
+### 创建工作流 <a id="create-the-workflow"></a>
 
-The details and scope of this workflow will vary greatly according to the individual use case, however there are a few design implementations to keep in mind:
+这个工作流的细节和范围会因具体用例而有很大差异，但有几点设计要点需要记住：
 
-* This workflow must be triggered by a [Webhook](/integrations/builtin/core-nodes/n8n-nodes-base-webhook/) node.
-* The incoming webhook call must contain the user’s credentials and any other workflow parameters required.
-* Each node where the user’s credentials are needed should use an [expression](/build/work-with-data/expressions-versus-data-nodes/) so that the node’s credential field reads the credential provided in the webhook call.
-* Save and publish the workflow, ensuring the production URL is selected for the Webhook node. Refer to [webhook node](/integrations/builtin/core-nodes/n8n-nodes-base-webhook/) for more information.
+* 该工作流必须由 [Webhook](/integrations/builtin/core-nodes/n8n-nodes-base-webhook/) 节点触发。
+* 传入的 webhook 调用必须包含该用户的凭据以及所需的其他工作流参数。
+* 每个需要用到用户凭据的节点都应使用[表达式](/build/work-with-data/expressions-versus-data-nodes/)，让节点的凭据字段读取 webhook 调用中提供的凭据。
+* 保存并发布工作流，确保 Webhook 节点选用的是生产环境 URL。更多信息参见 [webhook 节点](/integrations/builtin/core-nodes/n8n-nodes-base-webhook/)。
 
-### Call the workflow <a id="call-the-workflow"></a>
+### 调用工作流 <a id="call-the-workflow"></a>
 
-For each new user, or for any existing user as may be needed, call the webhook defined as the workflow trigger and provide the necessary credentials (and any other workflow parameters).
+对每个新用户（或按需对任何已有用户），调用定义为工作流触发器的 webhook，并提供必要的凭据（及其他工作流参数）。
 
-## Related resources
+## 相关资源
 
-* [Deploy as an OEM integration](/deploy/host-n8n/deploy-as-an-oem-integration/)
-* [Prerequisites](/deploy/host-n8n/deploy-as-an-oem-integration/prerequisites/)
-* [Set up token exchange](/deploy/host-n8n/deploy-as-an-oem-integration/set-up-token-exchange/)
+* [以 OEM 集成方式部署](/deploy/host-n8n/deploy-as-an-oem-integration/)
+* [前提条件](/deploy/host-n8n/deploy-as-an-oem-integration/prerequisites/)
+* [设置令牌交换](/deploy/host-n8n/deploy-as-an-oem-integration/set-up-token-exchange/)
 
-[^1]: In n8n, credentials store authentication information to connect with specific apps and services. After creating credentials with your authentication information (username and password, API key, OAuth secrets, etc.), you can use the associated app node to interact with the service.
-
+[^1]: 在 n8n 中，凭据存储用于连接特定应用和服务的认证信息。用你的认证信息（用户名和密码、API 密钥、OAuth 密钥等）创建凭据后，就可以使用相应的应用节点与服务交互。

@@ -1,70 +1,69 @@
 ---
-title: "Run security audits"
-description: "Run a security audit on your n8n instance."
+title: "运行安全审计"
+description: "在你的 n8n 实例上运行安全审计。"
 ---
 
 
-Run a security audit on your n8n instance.
+在你的 n8n 实例上运行安全审计。
 
-You can run a security audit on your n8n instance, to detect common security issues.
+你可以在 n8n 实例上运行安全审计，检测常见的安全问题。
 
-## How do I run a security audit in n8n? <a id="run-an-audit"></a>
+## 如何在 n8n 中运行安全审计？ <a id="run-an-audit"></a>
 
-You can run an audit using the CLI, the public API, or the n8n node.
+你可以通过 CLI、公共 API 或 n8n 节点运行审计。
 
 ### CLI <a id="cli"></a>
 
-Run `n8n audit`.
+运行 `n8n audit`。
 
 ### API <a id="api"></a>
 
-Make a `POST` call to the `/audit` endpoint. You must authenticate as the instance owner.
+向 `/audit` 端点发起 `POST` 请求。你必须以实例拥有者身份认证。
 
-### n8n node <a id="n8n-node"></a>
+### n8n 节点 <a id="n8n-node"></a>
 
-Add the [n8n node](/integrations/builtin/core-nodes/n8n-nodes-base-n8n/) to your workflow. Select **Resource** > **Audit** and **Operation** > **Generate**.
+把 [n8n 节点](/integrations/builtin/core-nodes/n8n-nodes-base-n8n/)添加到工作流中，选择**资源** > **审计**和**操作** > **生成**。
 
-## What's in the security audit report? <a id="report-contents"></a>
+## 安全审计报告包含什么？ <a id="report-contents"></a>
 
-The audit generates five risk reports:
+审计会生成五份风险报告：
 
-### Credentials <a id="credentials"></a>
+### 凭据 <a id="credentials"></a>
 
-This report shows:
+这份报告显示：
 
-* Credentials not used in a workflow.
-* Credentials not used in an active workflow.
-* Credentials not use in a recently active workflow.
+* 未在任何工作流中使用的凭据。
+* 未在已激活工作流中使用的凭据。
+* 未在近期活跃工作流中使用的凭据。
 
-### Database <a id="database"></a>
+### 数据库 <a id="database"></a>
 
-This report shows:
+这份报告显示：
 
-* Expressions used in **Execute Query** fields in SQL nodes.
-* Expressions used in **Query Parameters** fields in SQL nodes.
-* Unused **Query Parameters** fields in SQL nodes.
+* SQL 节点中**执行查询**字段使用的表达式。
+* SQL 节点中**查询参数**字段使用的表达式。
+* SQL 节点中未使用的**查询参数**字段。
 
-### File system <a id="file-system"></a>
+### 文件系统 <a id="file-system"></a>
 
-This report lists nodes that interact with the file system.
+这份报告列出与文件系统交互的节点。
 
-### Nodes <a id="nodes"></a>
+### 节点 <a id="nodes"></a>
 
-This report shows:
+这份报告显示：
 
-* Official risky nodes. These are n8n built in nodes. You can use them to fetch and run any code on the host system, which exposes the instance to exploits. You can view the list in [n8n code | Audit constants](https://github.com/n8n-io/n8n/blob/master/packages/cli/src/security-audit/constants.ts#L51), under `OFFICIAL_RISKY_NODE_TYPES`.
-* Community nodes.
-* Custom nodes.
+* 官方风险节点。这些是 n8n 内置节点，可用于在宿主系统上获取并运行任意代码，使实例暴露于漏洞利用。列表可在 [n8n 代码 | Audit constants](https://github.com/n8n-io/n8n/blob/master/packages/cli/src/security-audit/constants.ts#L51) 的 `OFFICIAL_RISKY_NODE_TYPES` 下查看。
+* 社区节点。
+* 自定义节点。
 
-### Instance <a id="instance"></a>
+### 实例 <a id="instance"></a>
 
-This report shows:
+这份报告显示：
 
-* Unprotected webhooks in the instance.
-* Missing security settings
-* If your instance is outdated.
+* 实例中未受保护的 Webhook。
+* 缺失的安全设置。
+* 实例版本是否过旧。
 
-## Related resources
+## 相关资源
 
-* [Security](/deploy/host-n8n/configure-n8n/security/)
-
+* [安全](/deploy/host-n8n/configure-n8n/security/)

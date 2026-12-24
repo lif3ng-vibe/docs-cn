@@ -1,70 +1,69 @@
 ---
-title: "Prerequisites"
-description: "Infrastructure sizing guidance and deployment best practices for an OEM deployment of n8n."
+title: "前提条件"
+description: "n8n OEM 部署的基础设施容量规划指导和部署最佳实践。"
 ---
 
 
-Infrastructure sizing guidance and deployment best practices for an OEM deployment of n8n.
+n8n OEM 部署的基础设施容量规划指导和部署最佳实践。
 
-The requirements provided here are an example based on n8n Cloud and are for illustrative purposes only. Your requirements may vary depending on the number of users, workflows, and executions. Contact n8n for more information.
+这里给出的需求是一个基于 n8n Cloud 的示例，仅供参考。你的实际需求会随用户数、工作流数和执行数的不同而变化。更多信息请联系 n8n。
 
-| Component | Sizing                                   | Supported                   |
+| 组件      | 容量                                     | 支持范围                    |
 | --------- | ---------------------------------------- | --------------------------- |
-| CPU/vCPU  | Minimum 10 CPU cycles, scaling as needed | Any public or private cloud |
-| Database  | 512 MB - 4 GB SSD                        | SQLite or PostgreSQL        |
-| Memory    | 320 MB - 2 GB                            |                             |
+| CPU/vCPU  | 最低 10 个 CPU 周期，按需扩展            | 任何公有云或私有云          |
+| 数据库    | 512 MB - 4 GB SSD                        | SQLite 或 PostgreSQL        |
+| 内存      | 320 MB - 2 GB                            |                             |
 
-## CPU considerations <a id="cpu-considerations"></a>
+## CPU 考量 <a id="cpu-considerations"></a>
 
-n8n isn't CPU intensive so even small instances (of providers such as AWS and GCP) should be enough for most use cases. Usually, memory requirements supersede CPU requirements, so focus resources there when planning your infrastructure.
+n8n 对 CPU 的消耗不大，因此即使是小型实例（来自 AWS、GCP 等服务商）对大多数用例也够用了。通常内存需求比 CPU 需求更关键，规划基础设施时请把资源重点放在内存上。
 
-## Database considerations <a id="database-considerations"></a>
+## 数据库考量 <a id="database-considerations"></a>
 
-n8n uses its database to store credentials[^1], past executions, and workflows.
+n8n 使用数据库存储凭据[^1]、历史执行和工作流。
 
-A core feature of n8n is the flexibility to choose a database. All the supported databases have different advantages and disadvantages, which you have to consider individually and pick the one that best suits your needs. By default n8n creates an SQLite database if no database exists at the given location.
+n8n 的一项核心特性是可以自由选择数据库。所有受支持的数据库各有优缺点，你需要逐一权衡，选择最适合自己需求的那个。如果指定位置没有现成的数据库，n8n 默认会创建一个 SQLite 数据库。
 
-n8n recommends that every n8n instance have a dedicated database. This helps to prevent dependencies and potential performance degradation. If it isn't possible to provide a dedicated database for every n8n instance, n8n recommends making use of Postgres's schema feature.
+n8n 建议每个 n8n 实例都使用专属数据库。这有助于避免相互依赖和潜在的性能下降。如果无法为每个 n8n 实例都提供专属数据库，n8n 建议利用 Postgres 的 schema 特性。
 
-For Postgres, the database must already exist on the DB-instance. The database user for the n8n process needs to have full permissions on all tables that they're using or creating. n8n creates and maintains the database schema.
+对于 Postgres，数据库必须已存在于数据库实例上。n8n 进程使用的数据库用户需要对其使用或创建的所有表拥有完整权限。数据库 schema 由 n8n 创建并维护。
 
-### Best practices <a id="best-practices"></a>
+### 最佳实践 <a id="best-practices"></a>
 
-* SSD storage.
-* In containerized cloud environments, ensure that the volume is persisted and mounted when stopping/starting a container. If not, all data is lost.
-* If using Postgres, don't use the `tablePrefix` configuration option. It will be deprecated in the near future.
-* Pay attention to the changelog of new versions and consider reverting migrations before downgrading.
-* Set up at least the basic database security and stability mechanisms such as IP allow lists and backups.
+* 使用 SSD 存储。
+* 在容器化的云环境中，确保在停止/启动容器时数据卷被持久化并重新挂载。否则所有数据都会丢失。
+* 如果使用 Postgres，不要使用 `tablePrefix` 配置选项。它很快就会被弃用。
+* 关注新版本的 changelog，降级前考虑先回滚迁移（migration）。
+* 至少配置基本的数据库安全与稳定性机制，例如 IP 允许列表和备份。
 
-## Memory considerations <a id="memory-considerations"></a>
+## 内存考量 <a id="memory-considerations"></a>
 
-An n8n instance doesn't typically require large amounts of available memory. For example an n8n Cloud instance at idle requires \~100MB. It's the nature of your workflows and the data being processed that determines your memory requirements.
+n8n 实例通常不需要大量可用内存。例如，一个空闲的 n8n Cloud 实例大约只需要 \~100MB。真正决定内存需求的是你的工作流性质和处理的数据。
 
-For example, while most nodes just pass data to the next node in the workflow, the [Code node](/build/code-in-n8n/using-the-code-node/) creates a pre-processing and post-processing copy of the data. When dealing with large binary files, this can consume all available resources.
+例如，大多数节点只是把数据传递给工作流中的下一个节点，而 [Code 节点](/build/code-in-n8n/using-the-code-node/)会为数据创建处理前和处理后的副本。处理大型二进制文件时，这可能耗尽所有可用资源。
 
-## Deployment recommendations <a id="deployment-recommendations"></a>
+## 部署建议 <a id="deployment-recommendations"></a>
 
-See the [hosting documentation](/deploy/host-n8n/install-options/use-a-cloud-provider/) for detailed setup options.
+详细的搭建选项参见[托管文档](/deploy/host-n8n/install-options/use-a-cloud-provider/)。
 
-### User data <a id="user-data"></a>
+### 用户数据 <a id="user-data"></a>
 
-n8n recommends that you follow the same or similar practices used internally for n8n Cloud: Save user data using [Rook](https://rook.io/) and, if an n8n server goes down, a new instance starts on another machine using the same data.
+n8n 建议你采用与 n8n Cloud 内部相同或相似的做法：用 [Rook](https://rook.io/) 保存用户数据，这样即使某台 n8n 服务器宕机，新实例也会在另一台机器上使用相同的数据启动。
 
-Due to this, you don't need to use backups except in case of a catastrophic failure, or when a user wants to reactivate their account within your prescribed retention period (two weeks for n8n Cloud).
+这样一来，除非发生灾难性故障，或者用户想在你规定的保留期内（n8n Cloud 为两周）重新激活账户，否则你不需要依赖备份。
 
-### Backups <a id="backups"></a>
+### 备份 <a id="backups"></a>
 
-n8n recommends creating nightly backups by attaching another container, and copying all data to this second container. In this manner, RAM usage is negligible, and so doesn't impact the amount of users you can place on the server.
+n8n 建议通过挂载另一个容器并把全部数据复制到这个第二个容器来创建每夜备份。这种方式下 RAM 占用可以忽略不计，因此不会影响服务器能承载的用户数量。
 
-### Restarting <a id="restarting"></a>
+### 重启 <a id="restarting"></a>
 
-If your instance is down or restarting, missed executions (for example, Cron or Webhook nodes) during this time aren't recoverable. If it's important for you to maintain 100% uptime, you need to build another proxy in front of it which caches the data.
+如果你的实例宕机或正在重启，这期间错过的执行（例如 Cron 或 Webhook 节点触发的执行）无法恢复。如果你需要保证 100% 在线率，就需要在它前面再架一层代理来缓存数据。
 
-## Related resources
+## 相关资源
 
-* [Deploy as an OEM integration](/deploy/host-n8n/deploy-as-an-oem-integration/)
-* [Manage workflows](/deploy/host-n8n/deploy-as-an-oem-integration/manage-workflows/)
-* [Set up token exchange](/deploy/host-n8n/deploy-as-an-oem-integration/set-up-token-exchange/)
+* [以 OEM 集成方式部署](/deploy/host-n8n/deploy-as-an-oem-integration/)
+* [管理工作流](/deploy/host-n8n/deploy-as-an-oem-integration/manage-workflows/)
+* [设置令牌交换](/deploy/host-n8n/deploy-as-an-oem-integration/set-up-token-exchange/)
 
-[^1]: In n8n, credentials store authentication information to connect with specific apps and services. After creating credentials with your authentication information (username and password, API key, OAuth secrets, etc.), you can use the associated app node to interact with the service.
-
+[^1]: 在 n8n 中，凭据存储用于连接特定应用和服务的认证信息。用你的认证信息（用户名和密码、API 密钥、OAuth 密钥等）创建凭据后，就可以使用相应的应用节点与服务交互。

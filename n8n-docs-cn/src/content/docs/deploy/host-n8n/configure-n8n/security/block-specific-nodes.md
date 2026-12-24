@@ -1,35 +1,35 @@
 ---
-title: "Block specific nodes"
-description: "Prevent your n8n users from accessing specific nodes."
+title: "屏蔽特定节点"
+description: "阻止你的 n8n 用户访问特定节点。"
 ---
 
 
-Prevent your n8n users from accessing specific nodes.
+阻止你的 n8n 用户访问特定节点。
 
-For security reasons, you may want to block your users from accessing or working with specific n8n nodes. This is helpful if your users might be untrustworthy.
+出于安全考虑，你可能想阻止用户访问或使用特定的 n8n 节点。如果你的用户可能不可信，这样做很有帮助。
 
-Use the `NODES_EXCLUDE` environment variable to prevent your users from accessing specific nodes.
+使用 `NODES_EXCLUDE` 环境变量来阻止用户访问特定节点。
 
-To block nodes per project, or without restarting n8n, use [node and credential type policies](/administer/policies-and-limits/control-node-availability/) instead. `NODES_EXCLUDE` stops n8n from loading a node at all, so it's the stronger option for nodes that must never run.
+如果要按项目屏蔽节点，或者不想重启 n8n，请改用[节点与凭据类型策略](/administer/policies-and-limits/control-node-availability/)。`NODES_EXCLUDE` 会直接让 n8n 不加载某个节点，因此对于绝不能运行的节点，它是更强硬的选项。
 
-## Exclude nodes <a id="exclude-nodes"></a>
+## 屏蔽节点 <a id="exclude-nodes"></a>
 
-Update your `NODES_EXCLUDE` environment variable to include an array of strings containing any nodes you want to block your users from using.
+更新你的 `NODES_EXCLUDE` 环境变量，在其中加入一个字符串数组，包含你想阻止用户使用的所有节点。
 
-For example, setting the variable this way:
+例如，把变量设置成这样：
 
 ```
 NODES_EXCLUDE: "[\"n8n-nodes-base.executeCommand\", \"n8n-nodes-base.readWriteFile\"]"
 ```
 
-Blocks the [Execute Command](/integrations/builtin/core-nodes/n8n-nodes-base-executecommand/) and [Read/Write Files from Disk](/integrations/builtin/core-nodes/n8n-nodes-base-readwritefile/) nodes.
+就会屏蔽 [Execute Command](/integrations/builtin/core-nodes/n8n-nodes-base-executecommand/) 和 [Read/Write Files from Disk](/integrations/builtin/core-nodes/n8n-nodes-base-readwritefile/) 节点。
 
-Your n8n users won't be able to search for or use these nodes.
+你的 n8n 用户将无法搜索或使用这些节点。
 
 :::caution
-**`NODES_EXCLUDE` replaces the default list**
+**`NODES_EXCLUDE` 会替换默认列表**
 
-By default, n8n blocks the **Execute Command** (`n8n-nodes-base.executeCommand`) and **Local File Trigger** (`n8n-nodes-base.localFileTrigger`) nodes. When you set `NODES_EXCLUDE`, your value replaces that default instead of adding to it. The example above unblocks **Local File Trigger**. To keep both default nodes blocked and block more, include them in your list:
+默认情况下，n8n 会屏蔽 **Execute Command**（`n8n-nodes-base.executeCommand`）和 **Local File Trigger**（`n8n-nodes-base.localFileTrigger`）节点。设置 `NODES_EXCLUDE` 时，你设置的值会替换这份默认列表，而不是在它基础上追加。上面的示例会解除对 **Local File Trigger** 的屏蔽。要在保持这两个默认节点屏蔽的同时屏蔽更多节点，请把它们也写进你的列表：
 
 ```
 NODES_EXCLUDE: "[\"n8n-nodes-base.executeCommand\", \"n8n-nodes-base.localFileTrigger\", \"n8n-nodes-base.readWriteFile\"]"
@@ -38,9 +38,9 @@ NODES_EXCLUDE: "[\"n8n-nodes-base.executeCommand\", \"n8n-nodes-base.localFileTr
 :::
 
 :::note
-**Git node**
+**Git 节点**
 
-From n8n 3.8.0, n8n disables the [Git](/integrations/builtin/core-nodes/n8n-nodes-base-git/) node. When you upgrade, n8n removes it if no workflows use it. If workflows use it, they keep running, but you can't add or edit Git nodes. To enable it, set `N8N_OVERRIDE_SOFT_EXCLUDE` and restart n8n:
+从 n8n 3.8.0 起，n8n 会禁用 [Git](/integrations/builtin/core-nodes/n8n-nodes-base-git/) 节点。升级时，如果没有工作流使用它，n8n 会将其移除；如果有工作流使用它，这些工作流会继续运行，但你无法再添加或编辑 Git 节点。要重新启用它，请设置 `N8N_OVERRIDE_SOFT_EXCLUDE` 并重启 n8n：
 
 ```
 N8N_OVERRIDE_SOFT_EXCLUDE: "[\"n8n-nodes-base.git\"]"
@@ -48,23 +48,22 @@ N8N_OVERRIDE_SOFT_EXCLUDE: "[\"n8n-nodes-base.git\"]"
 
 :::
 
-## Suggested nodes to block <a id="suggested-nodes-to-block"></a>
+## 建议屏蔽的节点 <a id="suggested-nodes-to-block"></a>
 
-The nodes that can pose security risks vary based on your use case and user profile. Here are some nodes you might want to start with:
+可能带来安全风险的节点因你的使用场景和用户画像而异。以下是一些可以考虑先屏蔽的节点：
 
 * [Execute Command](/integrations/builtin/core-nodes/n8n-nodes-base-executecommand/)
 * [Read/Write Files from Disk](/integrations/builtin/core-nodes/n8n-nodes-base-readwritefile/)
 
-## Enable nodes that are blocked by default <a id="enable-nodes-that-are-blocked-by-default"></a>
+## 启用默认被屏蔽的节点 <a id="enable-nodes-that-are-blocked-by-default"></a>
 
-n8n blocks some nodes by default in two different ways:
+n8n 默认以两种不同方式屏蔽部分节点：
 
-* Some nodes, like **Execute Command** and **Local File Trigger**, are in the default `NODES_EXCLUDE` list. To enable them, remove them from the list: `NODES_EXCLUDE: "[]"`
-* From n8n 3.8.0, n8n disables the **Git** node. `NODES_EXCLUDE` doesn't control this. To enable it, set `N8N_OVERRIDE_SOFT_EXCLUDE` to this value: `N8N_OVERRIDE_SOFT_EXCLUDE: "[\"n8n-nodes-base.git\"]"`
+* 有些节点（如 **Execute Command** 和 **Local File Trigger**）位于默认的 `NODES_EXCLUDE` 列表中。要启用它们，把它们从列表中移除即可：`NODES_EXCLUDE: "[]"`
+* 从 n8n 3.8.0 起，n8n 会禁用 **Git** 节点。这不归 `NODES_EXCLUDE` 管。要启用它，请把 `N8N_OVERRIDE_SOFT_EXCLUDE` 设为这个值：`N8N_OVERRIDE_SOFT_EXCLUDE: "[\"n8n-nodes-base.git\"]"`
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-* [Security](/deploy/host-n8n/configure-n8n/security/): audit, harden, and restrict a self-hosted instance.
-* [Nodes environment variables](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/nodes/): more information on this environment variable.
-* [Configuration](/deploy/host-n8n/configure-n8n/basic-configuration/): how to set environment variables.
-
+* [安全](/deploy/host-n8n/configure-n8n/security/)：对自托管实例进行审计、加固和限制。
+* [Nodes 环境变量](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/nodes/)：关于此环境变量的更多信息。
+* [配置](/deploy/host-n8n/configure-n8n/basic-configuration/)：如何设置环境变量。

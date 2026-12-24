@@ -1,53 +1,53 @@
 ---
-title: "Deploy to AWS with Terraform"
-description: "Deploy a production-grade, highly available n8n instance on AWS using the official Terraform module."
+title: "使用 Terraform 部署到 AWS"
+description: "使用官方 Terraform 模块在 AWS 上部署生产级、高可用的 n8n 实例。"
 ---
 
 
-Deploy a production-grade, highly available n8n instance on AWS using the official Terraform module.
+使用官方 Terraform 模块在 AWS 上部署生产级、高可用的 n8n 实例。
 
-[terraform-aws-n8n](https://github.com/n8n-io/terraform-aws-n8n) is a Terraform module that deploys a production-grade, multi-main n8n instance to AWS. It provisions an Amazon EKS cluster running n8n's Helm chart, with managed PostgreSQL (RDS), Redis (ElastiCache), and S3 for shared file storage.
+[terraform-aws-n8n](https://github.com/n8n-io/terraform-aws-n8n) 是一个 Terraform 模块，把生产级的多主（multi-main）n8n 实例部署到 AWS。它会搭建一个运行 n8n Helm chart 的 Amazon EKS 集群，并配套托管式 PostgreSQL（RDS）、Redis（ElastiCache）以及用于共享文件存储的 S3。
 
-This differs from the manual [Kubernetes setup](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-aws/) n8n documents elsewhere: that guide walks you through hand-written manifests for a single n8n instance. This module automates a highly available, auto-scaling deployment, and it's maintained independently by the n8n Solutions team.
+这与 n8n 在别处介绍的[手动 Kubernetes 搭建](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-aws/)不同：那份指南带你逐个编写单个 n8n 实例的手写清单。本模块自动完成高可用、可自动伸缩的部署，由 n8n Solutions 团队独立维护。
 
 :::caution
-**Pre-release module**
+**预发布模块**
 
-`terraform-aws-n8n` is in pre-release. Expect breaking changes before the module reaches its first stable (1.0) release.
+`terraform-aws-n8n` 处于预发布阶段。在模块达到首个稳定（1.0）版本之前，可能发生破坏性变更。
 :::
 
 :::note
-**Feature availability**
+**功能可用性**
 
-The default multi-main topology this module deploys is available on:
+本模块部署的默认多主拓扑可在以下版本使用：
 
-* **Self-hosted:** Enterprise
+* **自托管**：企业版
 
-Setting `n8n_main_hpa_min_replicas = 1` runs a single main pod instead, which only requires a Business plan license. In that mode, the main pod's autoscaling maximum is forced to one, and upgrades use a `Recreate` strategy. Expect downtime for the editor, REST API, and scheduled triggers during upgrades and maintenance.
+设置 `n8n_main_hpa_min_replicas = 1` 则改为运行单个 main pod，只需要 Business 套餐许可证。在该模式下，main pod 的自动伸缩上限被强制为 1，升级使用 `Recreate` 策略。升级和维护期间，编辑器、REST API 和定时触发器会出现停机。
 :::
 
-## Architecture
+## 架构
 
-Users and inbound webhooks reach an Application Load Balancer that fronts the EKS cluster. Inside the cluster, the n8n Helm chart runs three separate deployments:
+用户和入站 webhook 先到达一个 Application Load Balancer，它位于 EKS 集群之前。在集群内部，n8n Helm chart 运行三个独立的 Deployment：
 
-* **Main pods:** handle leader election, the editor UI, and the REST API.
-* **Webhook processor pods:** handle inbound triggers.
-* **Worker pods:** run workflow executions, and scale on Redis queue depth using [KEDA](https://keda.sh/).
+* **Main pod**：负责 leader 选举、编辑器 UI 和 REST API。
+* **Webhook 处理器 pod**：处理入站触发器。
+* **Worker pod**：运行工作流执行，并使用 [KEDA](https://keda.sh/) 按 Redis 队列深度伸缩。
 
-State lives in managed services outside the cluster: RDS PostgreSQL for workflow data, ElastiCache Redis for leader election and the worker queue, and S3 for binary data. AWS Certificate Manager (ACM) issues the TLS certificate for the load balancer.
+状态保存在集群外的托管服务中：RDS PostgreSQL 存工作流数据，ElastiCache Redis 用于 leader 选举和 worker 队列，S3 存二进制数据。TLS 证书由 AWS Certificate Manager（ACM）为负载均衡器签发。
 
-AWS grants pods permissions (for the Load Balancer Controller, Cluster Autoscaler, EBS CSI driver, and n8n's own S3 access) through EKS Pod Identity.
+AWS 通过 EKS Pod Identity 向 pod 授予权限（涵盖 Load Balancer Controller、Cluster Autoscaler、EBS CSI 驱动以及 n8n 自己的 S3 访问）。
 
-## Prerequisites
+## 前提条件
 
-* An **n8n license key**: an Enterprise license for the default multi-main topology, or a Business license if you set `n8n_main_hpa_min_replicas = 1`.
-* A **pre-existing VPC** with public and private subnets tagged for EKS and ALB use. The module doesn't create a VPC. See [Customize the AWS infrastructure](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-aws-with-terraform/customize-the-infrastructure/).
-* **Terraform CLI 1.11 or later**, with the `aws`, `kubernetes`, and `helm` providers configured.
-* A DNS option: either a Route 53 hosted zone (`route53_zone_id`), which lets the module issue the ACM certificate and manage the DNS record itself, or a pre-validated certificate from another provider (`certificate_arn`).
+* 一个 **n8n 许可证密钥**：默认多主拓扑需要企业版许可证；如果你设置 `n8n_main_hpa_min_replicas = 1`，Business 许可证即可。
+* 一个**现成的 VPC**，带有为 EKS 和 ALB 用途打好标签的公有和私有子网。该模块不会创建 VPC。参见[自定义 AWS 基础设施](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-aws-with-terraform/customize-the-infrastructure/)。
+* **Terraform CLI 1.11 或更高版本**，并配置好 `aws`、`kubernetes` 和 `helm` provider。
+* 一个 DNS 方案：要么提供一个 Route 53 托管区（`route53_zone_id`），让模块自行签发 ACM 证书并管理 DNS 记录；要么提供来自其他提供商的已通过验证的证书（`certificate_arn`）。
 
-## Minimum module configuration
+## 模块的最小配置
 
-The following configuration shows the minimum set of inputs the `terraform-aws-n8n` module needs to deploy n8n on AWS. For a step-by-step walkthrough that takes you from an empty folder to a running instance, see [Deploy your first n8n instance on AWS](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-aws-with-terraform/deploy-your-first-instance/).
+以下配置展示了 `terraform-aws-n8n` 模块在 AWS 上部署 n8n 所需的最小输入集。想看从空文件夹到运行实例的逐步 walkthrough，参见[在 AWS 上部署你的第一个 n8n 实例](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-aws-with-terraform/deploy-your-first-instance/)。
 
 ```hcl
 module "n8n" {
@@ -59,62 +59,61 @@ module "n8n" {
   n8n_domain      = "n8n.example.com"
   n8n_license_key = var.n8n_license_key
 
-  # Bring your own VPC.
+  # 自带 VPC。
   vpc_id          = module.vpc.vpc_id
   private_subnets = module.vpc.private_subnets
   public_subnets  = module.vpc.public_subnets
   vpc_cidr_block  = module.vpc.vpc_cidr_block
 
-  # EKS node group autoscaling bounds. You pay for node_min nodes at all times.
+  # EKS 节点组的自动伸缩边界。node_min 个节点始终计费。
   node_min = 3
   node_max = 6
 
-  # Set exactly one of these for DNS and TLS.
+  # DNS 和 TLS 二选一，只设置其中一个。
   route53_zone_id = "Z0123456789ABCDEFGHIJ"
   # certificate_arn = aws_acm_certificate_validation.n8n.certificate_arn
 }
 ```
 
-Pass sensitive values such as `n8n_license_key` from a secrets manager, and store Terraform state in an encrypted, access-controlled backend because the module writes the key into the Helm release. Never hardcode the key in a `.tfvars` file you commit to version control.
+`n8n_license_key` 这类敏感值请从密钥管理服务传入，并把 Terraform state 存放在加密且受访问控制的后端中，因为模块会把密钥写入 Helm release。绝不要把密钥硬编码到会提交进版本控制的 `.tfvars` 文件里。
 
-## Choose a starting size
+## 选择初始规模
 
-The module ships three sizing examples. Use one as your starting point, then tune node type, count, and database size from there.
+模块自带三个规模示例。任选一个作为起点，再从那里调整节点类型、数量和数据库规模。
 
-|                                  | [small](https://github.com/n8n-io/terraform-aws-n8n/tree/main/examples/small) (default) | [medium](https://github.com/n8n-io/terraform-aws-n8n/tree/main/examples/medium) | [large](https://github.com/n8n-io/terraform-aws-n8n/tree/main/examples/large) |
+|                                  | [small](https://github.com/n8n-io/terraform-aws-n8n/tree/main/examples/small)（默认） | [medium](https://github.com/n8n-io/terraform-aws-n8n/tree/main/examples/medium) | [large](https://github.com/n8n-io/terraform-aws-n8n/tree/main/examples/large) |
 | -------------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| Target scale                     | Development or small team                                                               | \~5-15M executions/day                                                          | \~50-60M+ executions/day                                                      |
-| Node type                        | t3.xlarge                                                                               | m6i.2xlarge                                                                     | m7i.4xlarge                                                                   |
-| Nodes (min/max)                  | 3/6                                                                                     | 5/15                                                                            | 10/50                                                                         |
-| Database                         | RDS db.t3.small                                                                         | RDS db.m6g.2xlarge                                                              | Aurora PostgreSQL I/O-Optimized                                               |
+| 目标规模                         | 开发或小团队                                                                            | 每天 \~5-15M 次执行                                                             | 每天 \~50-60M+ 次执行                                                         |
+| 节点类型                         | t3.xlarge                                                                               | m6i.2xlarge                                                                     | m7i.4xlarge                                                                   |
+| 节点数（最小/最大）              | 3/6                                                                                     | 5/15                                                                            | 10/50                                                                         |
+| 数据库                           | RDS db.t3.small                                                                         | RDS db.m6g.2xlarge                                                              | Aurora PostgreSQL I/O-Optimized                                               |
 | Redis                            | cache.t3.medium                                                                         | cache.r6g.large                                                                 | cache.r6g.large                                                               |
-| Estimated cost/month (on-demand) | \~$440                                                                                  | \~$2,000                                                                        | \~$21,000+                                                                    |
+| 预估费用/月（按需）              | \~$440                                                                                  | \~$2,000                                                                        | \~$21,000+                                                                    |
 
-Two topology variants are also available as examples: [split-ingress](https://github.com/n8n-io/terraform-aws-n8n/tree/main/examples/split-ingress) (see [Customize the AWS infrastructure](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-aws-with-terraform/customize-the-infrastructure/#customer-managed-ingress)) and [worker-pools](https://github.com/n8n-io/terraform-aws-n8n/tree/main/examples/worker-pools), an alpha n8n feature that runs separate labelled worker pools.
+另外还有两种拓扑变体以示例形式提供：[split-ingress](https://github.com/n8n-io/terraform-aws-n8n/tree/main/examples/split-ingress)（参见[自定义 AWS 基础设施](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-aws-with-terraform/customize-the-infrastructure/#客户自管入口)）和 [worker-pools](https://github.com/n8n-io/terraform-aws-n8n/tree/main/examples/worker-pools)——一个以 alpha 功能运行独立标签化 worker 池的 n8n 特性。
 
-## Support
+## 支持
 
-This module is open source, maintained by the n8n Solutions team independently of n8n's Enterprise support offering. Report bugs or request features on [GitHub issues](https://github.com/n8n-io/terraform-aws-n8n/issues); the maintainers triage on a best-effort basis, with no SLA. For general n8n questions unrelated to the module, use the [n8n community forum](https://community.n8n.io/).
+本模块开源，由 n8n Solutions 团队维护，独立于 n8n 的企业版支持体系。缺陷报告和功能请求请提交到 [GitHub issues](https://github.com/n8n-io/terraform-aws-n8n/issues)；维护者以尽力而为的方式处理，不提供 SLA。与模块无关的一般性 n8n 问题请使用 [n8n 社区论坛](https://community.n8n.io/)。
 
-## In this section
+## 本节内容
 
-* [Deploy your first n8n instance on AWS](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-aws-with-terraform/deploy-your-first-instance/): a step-by-step walkthrough, from an empty folder to a running instance.
-* [Scale and run at high availability on AWS](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-aws-with-terraform/scale-and-run-at-high-availability/): configure multi-main, worker autoscaling, and Redis high availability.
-* [Configure Enterprise features on AWS](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-aws-with-terraform/use-enterprise-features-on-aws/): wire up S3 execution data, Prometheus metrics, OpenTelemetry tracing, log streaming, and external secrets.
-* [Customize the AWS infrastructure](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-aws-with-terraform/customize-the-infrastructure/): bring your own VPC, database, cache, or cluster, split ingress, or use a custom n8n image.
-* [Maintain and tear down the AWS deployment](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-aws-with-terraform/maintain-and-tear-down/): manage encryption keys, verify database TLS, and configure deletion protection.
+* [在 AWS 上部署你的第一个 n8n 实例](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-aws-with-terraform/deploy-your-first-instance/)：从空文件夹到运行实例的逐步 walkthrough。
+* [在 AWS 上以高可用方式扩展和运行](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-aws-with-terraform/scale-and-run-at-high-availability/)：配置多主、worker 自动伸缩和 Redis 高可用。
+* [在 AWS 上配置企业版功能](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-aws-with-terraform/use-enterprise-features-on-aws/)：接入 S3 执行数据、Prometheus 指标、OpenTelemetry 追踪、日志流和外部密钥。
+* [自定义 AWS 基础设施](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-aws-with-terraform/customize-the-infrastructure/)：自带 VPC、数据库、缓存或集群、拆分入口，或使用自定义 n8n 镜像。
+* [维护与销毁 AWS 部署](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-aws-with-terraform/maintain-and-tear-down/)：管理加密密钥、验证数据库 TLS，以及配置删除保护。
 
-## Related resources
+## 相关资源
 
-* [Use a cloud provider](/deploy/host-n8n/install-options/use-a-cloud-provider/)
-* [Deploy to AWS](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-aws/)
+* [使用云服务商](/deploy/host-n8n/install-options/use-a-cloud-provider/)
+* [部署到 AWS](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-aws/)
 * [DigitalOcean](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-digital-ocean/)
 * [Heroku](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-heroku/)
 * [Hetzner Cloud](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-hetzner/)
 * [Azure](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-azure/)
 * [Google Cloud Run](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-google-cloud-run/)
 * [Google Kubernetes Engine](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-google-kubernetes/)
-* [OpenShift Local (CRC)](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-openshift-local-crc/)
-* [Use Docker Compose](/deploy/host-n8n/install-options/use-a-cloud-provider/use-docker-compose/)
-* [Enable queue mode](/deploy/host-n8n/configure-n8n/scaling/enable-queue-mode/)
-
+* [OpenShift Local（CRC）](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-openshift-local-crc/)
+* [使用 Docker Compose](/deploy/host-n8n/install-options/use-a-cloud-provider/use-docker-compose/)
+* [启用队列模式](/deploy/host-n8n/configure-n8n/scaling/enable-queue-mode/)

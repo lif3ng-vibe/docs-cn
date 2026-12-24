@@ -18,7 +18,7 @@ By default, the module runs more than one main pod and requires an Enterprise li
 With `n8n_main_hpa_min_replicas = 1`, the main pod's autoscaling maximum is forced to one, upgrades use a `Recreate` strategy, and the pod disruption budget permits evicting the only main. Expect editor, REST API, and scheduled-trigger downtime during upgrades and maintenance. Plan a maintenance window.
 :::
 
-Any load balancer or Ingress in front of the main pods needs session persistence (sticky sessions) enabled so a browser stays connected to one main pod. The module's own Ingress sets this by default. If you bring your own Ingress, see [Customize the AWS infrastructure](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-aws-with-terraform/customize-the-infrastructure/#customer-managed-ingress).
+Any load balancer or Ingress in front of the main pods needs session persistence (sticky sessions) enabled so a browser stays connected to one main pod. The module's own Ingress sets this by default. If you bring your own Ingress, see [Customize the AWS infrastructure](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-aws-with-terraform/customize-the-infrastructure/#客户自管入口).
 
 ## Worker autoscaling
 

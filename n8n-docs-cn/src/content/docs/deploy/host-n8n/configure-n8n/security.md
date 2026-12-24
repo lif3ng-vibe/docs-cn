@@ -1,32 +1,31 @@
 ---
-title: "Security"
+title: "安全"
 ---
 
 
-You can secure a self-hosted n8n instance to protect credentials and workflow data: run a security audit, set up SSL and SSO, restrict nodes and the public API, and redact execution data.
+你可以对自托管的 n8n 实例做安全加固，保护凭据和工作流数据：运行安全审计、配置 SSL 和 SSO、限制节点和公共 API、隐藏执行数据。
 
-Securing your n8n instance can take several forms.
+n8n 实例的安全加固有多种形式。
 
-## In this section
+## 本节内容
 
-* [Security checklist for production](/deploy/host-n8n/configure-n8n/security/security-checklist/): check the network, secrets, access, and operations settings that secure a production instance.
-* [Manage security policies](/deploy/host-n8n/configure-n8n/security/manage-security-policies/): manage instance-wide security policies including MFA enforcement and personal space controls.
-* [Run security audits](/deploy/host-n8n/configure-n8n/security/run-security-audits/): run a security audit to identify security risks.
-* [Set up SSL](/deploy/host-n8n/configure-n8n/security/set-up-ssl/): enforce secure connections.
-* [Configure SSO](/deploy/host-n8n/configure-n8n/security/configure-sso/): set up SAML or OIDC Single Sign-On.
-* [Rotate encryption keys](/deploy/host-n8n/configure-n8n/security/rotate-encryption-keys/): periodically replace the key that encrypts credentials and other sensitive data.
-* [Decrypt OAuth 2.0 tokens with JWE](/deploy/host-n8n/configure-n8n/security/decrypt-oauth-20-tokens-with-jwe/): let your identity provider encrypt access and ID tokens that only your instance can decrypt.
-* [Harden task runners](/deploy/host-n8n/configure-n8n/security/harden-task-runners/): better isolation for Code node executions.
-* [Redact execution data](/deploy/host-n8n/configure-n8n/security/redact-execution-data/): hide input and output data from workflow executions.
-* [Disable the public API](/deploy/host-n8n/configure-n8n/security/disable-the-public-api/): prevent others from using the n8n public REST API.
-* [Control telemetry](/deploy/host-n8n/configure-n8n/security/control-telemetry/): opt out of the anonymous data n8n collects automatically.
-* [Block specific nodes](/deploy/host-n8n/configure-n8n/security/block-specific-nodes/): prevent your n8n users from accessing specific nodes.
-* [Enable SSRF protection](/deploy/host-n8n/configure-n8n/security/enable-ssrf-protection/): control which hosts and IP ranges workflow nodes can connect to.
-* [Verify user emails](/deploy/host-n8n/configure-n8n/security/verify-user-emails/): restrict account registration to email-verified users.
+* [生产环境安全清单](/deploy/host-n8n/configure-n8n/security/security-checklist/)：检查保障生产实例安全所需的网络、密钥、访问和运维设置。
+* [管理安全策略](/deploy/host-n8n/configure-n8n/security/manage-security-policies/)：管理实例级安全策略，包括 MFA 强制执行和个人空间控制。
+* [运行安全审计](/deploy/host-n8n/configure-n8n/security/run-security-audits/)：运行安全审计以识别安全风险。
+* [配置 SSL](/deploy/host-n8n/configure-n8n/security/set-up-ssl/)：强制使用安全连接。
+* [配置 SSO](/deploy/host-n8n/configure-n8n/security/configure-sso/)：设置 SAML 或 OIDC 单点登录。
+* [轮换加密密钥](/deploy/host-n8n/configure-n8n/security/rotate-encryption-keys/)：定期更换用于加密凭据和其他敏感数据的密钥。
+* [使用 JWE 解密 OAuth 2.0 令牌](/deploy/host-n8n/configure-n8n/security/decrypt-oauth-20-tokens-with-jwe/)：让你的身份提供程序加密访问令牌和 ID 令牌，且只有你的实例能解密。
+* [加固任务运行器](/deploy/host-n8n/configure-n8n/security/harden-task-runners/)：为 Code 节点执行提供更强的隔离。
+* [脱敏执行数据](/deploy/host-n8n/configure-n8n/security/redact-execution-data/)：隐藏工作流执行的输入和输出数据。
+* [禁用公共 API](/deploy/host-n8n/configure-n8n/security/disable-the-public-api/)：防止他人使用 n8n 公共 REST API。
+* [控制遥测](/deploy/host-n8n/configure-n8n/security/control-telemetry/)：退出 n8n 自动收集的匿名数据。
+* [屏蔽特定节点](/deploy/host-n8n/configure-n8n/security/block-specific-nodes/)：阻止 n8n 用户访问特定节点。
+* [启用 SSRF 防护](/deploy/host-n8n/configure-n8n/security/enable-ssrf-protection/)：控制工作流节点可以连接哪些主机和 IP 段。
+* [验证用户邮箱](/deploy/host-n8n/configure-n8n/security/verify-user-emails/)：把账号注册限制给已验证邮箱的用户。
 
-## Related resources
+## 相关资源
 
-* [Configure n8n](/deploy/host-n8n/configure-n8n/)
-* [Set up token exchange](/deploy/host-n8n/deploy-as-an-oem-integration/set-up-token-exchange/): authenticate users from your own identity provider when embedding n8n.
-* [Require two-factor auth](/administer/manage-users-and-access/verify-user-identity/require-two-factor-auth/): enable 2FA for your users.
-
+* [配置 n8n](/deploy/host-n8n/configure-n8n/)
+* [设置令牌交换](/deploy/host-n8n/deploy-as-an-oem-integration/set-up-token-exchange/)：嵌入 n8n 时，用你自己的身份提供程序认证用户。
+* [要求双因素认证](/administer/manage-users-and-access/verify-user-identity/require-two-factor-auth/)：为你的用户开启 2FA。

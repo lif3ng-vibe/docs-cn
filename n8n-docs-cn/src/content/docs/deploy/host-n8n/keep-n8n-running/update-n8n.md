@@ -18,7 +18,7 @@ For instructions on how to update, refer to the documentation for your installat
 
 * [Installed with npm](/deploy/host-n8n/install-options/install-with-npm/#updating)
 * [Installed with Docker or Docker Compose](/deploy/host-n8n/install-options/install-with-docker/#updating)
-* [Installed with Helm](/deploy/host-n8n/install-options/install-with-helm/#upgrade-the-helm-chart)
+* [Installed with Helm](/deploy/host-n8n/install-options/install-with-helm/#升级-helm-chart)
 
 ## Update an instance in queue mode
 

@@ -11,8 +11,8 @@
 |---|---|---|---|---|
 | B0 | 工程搭建 + 全量导入（EN 基线入库）+ 基线构建 | 1471 | ✅ | 50a63785 |
 | B1 | 入门+杂项（index/choose-how-to-use/build-first-*/learning-paths/glossary/enterprise-hub/privacy/community-license） | 13 | ✅ | 485d0771 |
-| B2 | Deploy① host-n8n 配置/运维（use-env-vars 全系+scaling 等） | 60 | ✅ | （本提交） |
-| B3 | Deploy② configure+troubleshoot | ~50 | ⬜ | |
+| B2 | Deploy① host-n8n 配置/运维（use-env-vars 全系+scaling 等） | 60 | ✅ | 174161e1 |
+| B3 | Deploy② scaling/security/install-options/OEM/task-runners | 43 | ✅ | （本提交） |
 | B4 | Deploy③ 剩余 | ~52 | ⬜ | |
 | B5 | Build① understand-workflows+ways-of-building+manage-workflows | ~55 | ⬜ | |
 | B6 | Build② flow-logic+work-with-data | ~40 | ⬜ | |
@@ -31,6 +31,7 @@
 - B1（13 页）：index.md、choose-how-to-use-n8n.md、build-your-first-workflow.md、build-your-first-agent.md、learning-paths.md、key-concept-glossary.md、enterprise-hub.md、integrations.md、n8n-community-license/community-license.md（+license-faq.md）、privacy-and-security/{incident-response,privacy,what-you-can-do}.md
 - B1 附加：post-import-fixes（HTML CDN 图补下载 96 张+改写 158、图标清除 15、非 .md 内链归化 10）、跨页锚点回修 v2（自动配对 152 条）
 - B2（60 页）：deploy/host-n8n 全系配置与运维（环境变量参考 30 页、配置示例 15 页、scaling/队列模式/持久化调度器等 15 页）
+- B3（43 页）：scaling 5 + security 15 + set-up-apps/assistant 2 + task-runners/CLI/用户管理 4 + OEM 4 + AI starter kit 1 + install-options 12（install-with-npm 标题 id 数 +1（译员补显式锚点），自动配对跳过、显式映射兜底）
 
 ## 锚点状态
 

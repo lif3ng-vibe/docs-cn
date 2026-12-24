@@ -1,217 +1,216 @@
 ---
-title: "Redact execution data"
-description: "Control the visibility of execution data in workflows to protect sensitive information and meet compliance requirements."
+title: "脱敏执行数据"
+description: "控制工作流中执行数据的可见性，保护敏感信息并满足合规要求。"
 ---
 
 
-Control the visibility of execution data in workflows to protect sensitive information and meet compliance requirements.
+控制工作流中执行数据的可见性，保护敏感信息并满足合规要求。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Data redaction is available on:
+数据脱敏适用于：
 
-* **n8n Cloud:** Enterprise
-* **Self-hosted:** Enterprise
+* **n8n Cloud**：Enterprise
+* **自托管**：Enterprise
 
-Per-workflow execution data redaction is available from n8n 2.16.0. Instance-level enforcement of execution data redaction is available from n8n 2.26.0.
+按工作流的执行数据脱敏自 n8n 2.16.0 起可用。实例级的执行数据脱敏强制执行自 n8n 2.26.0 起可用。
 :::
 
-Execution data redaction lets you hide the input and output data of workflow executions. This helps protect sensitive information like personal data, authentication tokens, and financial records from users who can view the workflow but don't need to see the underlying data.
+执行数据脱敏让你隐藏工作流执行的输入和输出数据。这有助于保护敏感信息（如个人数据、认证令牌和财务记录），不让能查看工作流但无需看到底层数据的用户看到。
 
-When you enable redaction, execution metadata (status, timing, node names) remains visible, but n8n replaces the actual data payload processed by each node with a redacted indicator.
+开启脱敏后，执行元数据（状态、耗时、节点名）仍然可见，但 n8n 会把每个节点处理的实际数据载荷替换成一个脱敏指示器。
 
-You can configure redaction per workflow, or [enforce it instance-wide](#instance-level-enforcement) so that every workflow redacts execution data.
+你可以按工作流配置脱敏，也可以[在实例级强制执行](#instance-level-enforcement)，让每个工作流都脱敏执行数据。
 
-## Why use execution data redaction <a id="why-use-execution-data-redaction"></a>
+## 为什么使用执行数据脱敏 <a id="why-use-execution-data-redaction"></a>
 
-Workflows often process data that the workflow builder or viewers shouldn't have access to outside of n8n. Common scenarios include:
+工作流处理的数据，往往是不应该让工作流搭建者或查看者在 n8n 之外接触到的。常见场景包括：
 
-* **PII and compliance**: Workflows handling customer personal data (emails, addresses, financial records) need to meet GDPR, SOC 2, or internal security standards.
-* **Cross-department workflows**: A workflow built by one team processes sensitive data from another team that the builder wouldn't have access to otherwise.
-* **Least privilege principle**: Limiting data visibility to only those who need it, rather than everyone with workflow view access.
+* **个人身份信息与合规**：处理客户个人数据（邮箱、地址、财务记录）的工作流需要满足 GDPR、SOC 2 或内部安全标准。
+* **跨部门工作流**：某个团队搭建的工作流处理来自另一个团队的敏感数据，搭建者本来无权接触这些数据。
+* **最小权限原则**：把数据可见性限制在真正需要的人，而不是所有能查看工作流的人。
 
-Before execution data redaction, the only option was to disable execution history entirely at the workflow level, which removed all visibility into workflow success or failure status. Execution data redaction preserves execution monitoring while hiding the sensitive data payload.
+在执行数据脱敏出现之前，唯一的办法是在工作流层面完全禁用执行历史，但这也会让你完全看不到工作流的成败状态。执行数据脱敏在隐藏敏感数据载荷的同时保留了执行监控。
 
-## Configure redaction settings <a id="configure-redaction-settings"></a>
+## 配置脱敏设置 <a id="configure-redaction-settings"></a>
 
-You configure redaction per workflow in the workflow settings. You need the `workflow:enableRedaction` or `workflow:disableRedaction` scope (or both) to change these settings.
+脱敏按工作流在工作流设置中配置。要更改这些设置，你需要 `workflow:enableRedaction` 或 `workflow:disableRedaction` 权限范围（或两者都有）。
 
-To configure redaction:
+配置脱敏：
 
-1. Open your workflow.
-2. Select the **Workflow menu** <img src="/img/50YWwucG5n-three-dots-horizontal.png" alt="Workflow menu icon" data-size="line"> in the upper-right corner.
-3. Select **Settings**.
-4. Find the **Redact production execution data** and **Redact manual execution data** settings.
-5. For each setting, choose either **Default - Do not redact** or **Redact**.
-6. Select **Save**.
+1. 打开你的工作流。
+2. 选择右上角的**工作流菜单** <img src="/img/50YWwucG5n-three-dots-horizontal.png" alt="工作流菜单图标" data-size="line">。
+3. 选择**设置**。
+4. 找到**脱敏生产执行数据**和**脱敏手动执行数据**设置。
+5. 每个设置都可以选择**默认——不脱敏**或**脱敏**。
+6. 选择**保存**。
 
 :::note
-**Settings locked by instance enforcement**
+**被实例强制执行锁定的设置**
 
-When [instance-level enforcement](#instance-level-enforcement) is active, n8n locks the settings covered by the enforced scope to **Redact**. You can't turn them off at the workflow level.
+当[实例级强制执行](#instance-level-enforcement)生效时，n8n 会把强制范围内的设置锁定为**脱敏**。你无法在工作流层面关闭它们。
 :::
 
-### Redaction settings explained <a id="redaction-settings-explained"></a>
+### 脱敏设置说明 <a id="redaction-settings-explained"></a>
 
-There are two independent toggles that control redaction:
+有两个相互独立的开关控制脱敏：
 
-| Setting                              | What it controls                                                                                                                                                                                               |
+| 设置                                 | 控制内容                                                                                                                                                                                                       |
 | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Redact production execution data** | Controls whether n8n redacts data from production (non-manually triggered) executions. Production executions include those triggered by webhooks, schedules, or other triggers when the workflow stays active. |
-| **Redact manual execution data**     | Controls whether n8n redacts data from manually triggered executions. Manual executions include those you start by selecting **Execute Workflow** in the editor.                                               |
+| **脱敏生产执行数据**                 | 控制 n8n 是否脱敏生产执行（非手动触发）的数据。生产执行包括工作流处于已激活状态时由 Webhook、定时或其他触发器触发的执行。                                                                                      |
+| **脱敏手动执行数据**                 | 控制 n8n 是否脱敏手动触发的执行的数据。手动执行包括你在编辑器中选择 **Execute Workflow** 启动的执行。                                                                                                           |
 
-## Instance-level enforcement <a id="instance-level-enforcement"></a>
+## 实例级强制执行 <a id="instance-level-enforcement"></a>
 
-Instance owners and admins can enforce redaction for all workflows on the instance instead of relying on each workflow's individual settings. Enforcement sets a minimum redaction policy (a "floor") that applies everywhere.
+实例拥有者和管理员可以对实例上的所有工作流强制执行脱敏，而不依赖每个工作流各自的设置。强制执行会设置一条适用于所有地方的最低脱敏策略（即“下限”）。
 
-To enable enforcement, navigate to **Instance settings** > **Policies** and configure the **Data redaction** section. Refer to [Security settings](/deploy/host-n8n/configure-n8n/security/manage-security-policies/#enforce-execution-data-redaction) for the step-by-step instructions.
+要启用强制执行，请前往**实例设置** > **策略**并配置**数据脱敏**一节。分步操作说明请参阅[安全设置](/deploy/host-n8n/configure-n8n/security/manage-security-policies/#enforce-execution-data-redaction)。
 
-### Enforcement scope <a id="enforcement-scope"></a>
+### 强制执行范围 <a id="enforcement-scope"></a>
 
-The enforcement scope controls which executions n8n redacts across the instance:
+强制执行范围控制 n8n 在整个实例范围内脱敏哪些执行：
 
-| Scope                                | What it enforces                                                                                                                                                                                                                   |
+| 范围                                 | 强制内容                                                                                                                                                                                                                           |
 | ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Production executions**            | n8n redacts data from production executions in every workflow. Manual executions follow each workflow's own settings. This is the recommended setting: it protects live data while keeping manual test runs visible for debugging. |
-| **Manual and production executions** | n8n redacts data from all executions in every workflow. Use this when even test data is sensitive.                                                                                                                                 |
+| **生产执行**                         | n8n 会脱敏每个工作流中生产执行的数据。手动执行遵循各工作流自己的设置。这是推荐的设置：既保护线上数据，又保留手动测试运行以便调试。                                                                                                  |
+| **手动与生产执行**                   | n8n 会脱敏每个工作流中所有执行的数据。即使测试数据也敏感时使用。                                                                                                                                                                   |
 
-### How enforcement interacts with workflow settings <a id="how-enforcement-interacts-with-workflow-settings"></a>
+### 强制执行如何与工作流设置交互 <a id="how-enforcement-interacts-with-workflow-settings"></a>
 
-* **Enforcement applies when execution data is read.** n8n redacts data covered by the enforcement scope whenever anyone views an execution, including executions from workflows that don't have redaction enabled in their own settings.
-* **Workflow settings can't be weaker than the enforced scope.** The workflow settings UI locks the affected redaction toggles, and the [public API](/connect/n8n-api/) rejects attempts to create or update a workflow with a redaction policy below the floor. Workflows can still opt into stricter redaction than the floor.
-* **Enforcement applies to everyone who opens a covered execution.** n8n hides execution data by default from workflow owners, instance owners and admins, and users with the `execution:reveal` scope too. The scope controls whether you can [reveal the data](#reveal-redacted-data), not what you see when you open the execution.
-* **New workflows start at the floor.** When you create a workflow while enforcement is active, its redaction policy defaults to the enforced scope. If you create a workflow through the public API without specifying a redaction policy, n8n sets it to the floor.
-* **Existing workflow settings stay as they are.** Enabling enforcement doesn't change the stored settings of existing workflows. Their execution data is still redacted at the enforced scope, and if you later disable enforcement, each workflow returns to its own settings.
+* **强制执行在读取执行数据时生效**。n8n 会在任何人查看执行时脱敏强制范围内的数据，包括自身未开启脱敏的工作流的执行。
+* **工作流设置不能比强制范围更宽松**。工作流设置 UI 会锁定受影响的脱敏开关，[公共 API](/connect/n8n-api/) 会拒绝把工作流的脱敏策略设置到低于下限的创建或更新请求。工作流仍可以选择比下限更严格的脱敏。
+* **强制执行对每个打开受覆盖执行的人都生效**。n8n 默认对工作流拥有者、实例拥有者和管理员以及持有 `execution:reveal` 权限范围的用户也隐藏执行数据。该权限范围决定你能否[揭示数据](#reveal-redacted-data)，而不是决定你打开执行时看到什么。
+* **新工作流从下限起步**。在强制执行生效时创建工作流，其脱敏策略默认为强制范围。如果你通过公共 API 创建工作流且未指定脱敏策略，n8n 会将其设为下限。
+* **既有工作流的设置保持不变**。启用强制执行不会改变既有工作流已保存的设置。它们的执行数据仍按强制范围脱敏；之后如果你禁用强制执行，每个工作流会回到自己的设置。
 
-## What gets redacted <a id="what-gets-redacted"></a>
+## 脱敏哪些内容 <a id="what-gets-redacted"></a>
 
-When n8n redacts an execution, it redacts:
+n8n 脱敏某个执行时，会脱敏：
 
-* **Item JSON data**: n8n replaces all input and output data (`item.json`) for each node with an empty object.
-* **Binary data**: n8n removes binary data (`item.binary`) such as files and images.
-* **Declared sensitive fields**: n8n always redacts fields that node authors mark as sensitive (using `sensitiveOutputFields`) and prevents revealing them, even for users with reveal access.
-* **Error metadata**: n8n redacts error messages, preserving only the error type and HTTP status code (for API errors) to aid in troubleshooting.
+* **条目 JSON 数据**：n8n 会把每个节点的所有输入和输出数据（`item.json`）替换为空对象。
+* **二进制数据**：n8n 会移除文件和图像等二进制数据（`item.binary`）。
+* **已声明的敏感字段**：节点作者标记为敏感的字段（通过 `sensitiveOutputFields`）总会被 n8n 脱敏，且禁止揭示，即使对有揭示权限的用户也是如此。
+* **错误元数据**：n8n 会脱敏错误信息，只保留错误类型和 HTTP 状态码（针对 API 错误），以便排查问题。
 
-In the redacted execution:
+在已脱敏的执行中：
 
-* The execution viewer displays a **"Data redacted"** indicator with a shredder icon instead of the usual data tables.
-* Execution metadata remains visible: node names, execution status (success/failure), timing information, and the workflow structure.
+* 执行查看器会显示一个带碎纸机图标的 **"Data redacted"**（数据已脱敏）指示器，代替通常的数据表。
+* 执行元数据仍然可见：节点名、执行状态（成功/失败）、耗时信息和工作流结构。
 
 :::note
-**Error information**
+**错误信息**
 
-When n8n redacts execution data, it also redacts error details to prevent sensitive information from leaking through error messages. Only the error type (for example, `NodeApiError`) and HTTP status code remain. This provides enough information to identify the category of failure without exposing data.
+n8n 脱敏执行数据时，也会脱敏错误详情，防止敏感信息通过错误信息泄露。只有错误类型（例如 `NodeApiError`）和 HTTP 状态码会保留。这足以判断失败类别，又不会暴露数据。
 :::
 
-## Reveal redacted data <a id="reveal-redacted-data"></a>
+## 揭示已脱敏的数据 <a id="reveal-redacted-data"></a>
 
-Users with the **Reveal execution data** (`execution:reveal`) scope can temporarily view redacted execution data for a specific execution.
+拥有 **Reveal execution data**（`execution:reveal`）权限范围的用户可以临时查看某个执行已脱敏的执行数据。
 
-### Who can reveal data <a id="who-can-reveal-data"></a>
+### 谁可以揭示数据 <a id="who-can-reveal-data"></a>
 
-To reveal redacted data, you need all of the following:
+要揭示已脱敏的数据，你需要同时满足以下条件：
 
-* Access to the execution.
-* The `execution:reveal` scope, through a custom project role that includes the scope, or one of these built-in roles:
+* 能访问该执行。
+* `execution:reveal` 权限范围，来自包含该范围的自定义项目角色，或以下内置角色之一：
 
-  | Level    | Roles that include the scope          | Roles that don't               |
+  | 级别    | 包含该范围的角色                      | 不包含的角色                   |
   | -------- | ------------------------------------- | ------------------------------ |
-  | Instance | Owner, Admin                          | Member                         |
-  | Project  | Project Admin, Personal Project Owner | Project Editor, Project Viewer |
+  | 实例    | Owner、Admin                          | Member                         |
+  | 项目    | Project Admin、Personal Project Owner | Project Editor、Project Viewer |
 
-  Instance owners and admins have the scope across the instance. Project admins and personal project owners have it for workflows their project owns. Creating a workflow doesn't grant the scope. For example, an instance member can reveal data in workflows in their own personal project, but not in a team project where they have the Editor role, even for a workflow they created.
-* Access to the credentials the workflow uses. Refer to [Credential restrictions](#credential-restrictions).
+  实例拥有者和管理员在整个实例范围内持有该范围。项目管理员和个人项目拥有者在其项目所拥有的工作流上持有该范围。创建工作流不会授予该范围。例如，实例成员可以揭示自己个人项目中工作流的数据，但在自己担任 Editor 角色的团队项目中则不能，即使工作流是他创建的。
+* 能访问工作流使用的凭据。参阅[凭据限制](#credential-restrictions)。
 
-If the effective redaction policy doesn't redact an execution, you don't need the scope to view it, but the credential checks still apply.
+如果生效的脱敏策略没有脱敏某个执行，你无需该权限范围即可查看，但凭据检查仍然适用。
 
-### Credential restrictions <a id="credential-restrictions"></a>
+### 凭据限制 <a id="credential-restrictions"></a>
 
-n8n checks your current access to the workflow's credentials, separately from your role:
+n8n 会检查你当前对工作流凭据的访问权，这与你的角色分开检查：
 
-* If you can't use one of the credentials, n8n redacts the execution and denies reveal, even when redaction is off for the workflow. n8n checks every credential on the workflow's enabled nodes, including nodes that didn't run, and credentials used by sub-workflows. A deleted credential counts as one you can't use.
-* Instance owners and admins don't bypass this check. n8n checks access through credential ownership or sharing, so a credential that sits only in another user's personal project can still block reveal.
+* 只要有一个凭据你无法使用，n8n 就会脱敏该执行并拒绝揭示，即使该工作流未开启脱敏。n8n 会检查工作流已启用节点上的每个凭据，包括未运行的节点，以及子工作流使用的凭据。已删除的凭据视为你无法使用的凭据。
+* 实例拥有者和管理员不能绕过这项检查。n8n 通过凭据的拥有或共享关系检查访问权，因此只存在于其他用户个人项目中的凭据仍可能阻止揭示。
 
-### Reveal steps <a id="reveal-steps"></a>
+### 揭示步骤 <a id="reveal-steps"></a>
 
-To reveal data:
+揭示数据：
 
-1. Open the execution in the execution viewer.
-2. Select the **Reveal data** button displayed in the redacted data area.
-3. Review the confirmation dialog. It explains that:
-   * The system logs the action in the audit trail.
-   * You should only reveal data if you have a legitimate reason.
-   * Unnecessary access may violate your organization's policy.
-4. Select **Reveal data** to confirm.
+1. 在执行查看器中打开该执行。
+2. 选择脱敏数据区域中显示的 **Reveal data** 按钮。
+3. 查看确认对话框。其中说明：
+   * 系统会把该操作记录到审计追踪中。
+   * 只有在确有正当理由时才应揭示数据。
+   * 不必要的访问可能违反你所在组织的政策。
+4. 选择 **Reveal data** 确认。
 
-The execution data becomes visible for that execution in the current session.
+当前会话中，该执行的数据变为可见。
 
 :::note
-**Executions using dynamic credentials**
+**使用动态凭据的执行**
 
-For executions that used dynamic credentials, only the user the execution ran as can reveal the data. That user doesn't need the `execution:reveal` scope, but they still need access to the execution and must pass the credential checks. n8n denies reveal to everyone else, including instance owners and admins, and also when it can't identify the user the execution ran as. Redaction still applies by default to covered executions.
+对于使用动态凭据的执行，只有该执行运行时所用的用户才能揭示数据。该用户不需要 `execution:reveal` 权限范围，但仍需能访问该执行并通过凭据检查。n8n 会拒绝其他所有人（包括实例拥有者和管理员）的揭示请求；当无法识别执行运行所用的用户时也同样拒绝。对受覆盖的执行，脱敏默认仍然生效。
 :::
 
-## Audit logging <a id="audit-logging"></a>
+## 审计日志 <a id="audit-logging"></a>
 
-[Log streaming](/administer/observe-and-log/stream-logs-to-external-systems/) tracks reveal actions and enforcement policy changes. The following audit events are available:
+[日志流](/administer/observe-and-log/stream-logs-to-external-systems/)会跟踪揭示操作和强制策略变更。可用的审计事件如下：
 
-| Event                                     | Description                                                                                                                                                                |
+| 事件                                      | 说明                                                                                                                                                                       |
 | ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `n8n.audit.execution.data.revealed`       | n8n emits this event when a user reveals redacted execution data. Includes the user, execution ID, workflow ID, timestamp, IP address, and the redaction policy in effect. |
-| `n8n.audit.execution.data.reveal_failure` | n8n emits this event when it denies a reveal attempt (for example, due to insufficient permissions). Includes the same fields plus the rejection reason.                   |
-| `n8n.audit.redaction-enforcement.updated` | n8n emits this event when a user changes the instance-level enforcement policy. Includes the user and the policy values before and after the change.                       |
+| `n8n.audit.execution.data.revealed`       | 用户揭示已脱敏的执行数据时 n8n 发出此事件。包含用户、执行 ID、工作流 ID、时间戳、IP 地址以及生效的脱敏策略。                                                                |
+| `n8n.audit.execution.data.reveal_failure` | n8n 拒绝揭示尝试时（例如权限不足）发出此事件。包含相同字段，外加拒绝原因。                                                                                                  |
+| `n8n.audit.redaction-enforcement.updated` | 用户更改实例级强制策略时 n8n 发出此事件。包含用户以及变更前后的策略值。                                                                                                     |
 
-These events integrate with your existing log streaming destinations (syslog, webhooks, Sentry) and support compliance reporting and access auditing.
+这些事件可接入你现有的日志流目的地（syslog、Webhook、Sentry），支持合规报告和访问审计。
 
-## Permission scopes <a id="permission-scopes"></a>
+## 权限范围 <a id="permission-scopes"></a>
 
-Execution data redaction introduces the following permission scopes that you can assign through [custom project roles](/administer/manage-users-and-access/set-permissions-and-roles-rbac/create-custom-project-roles/):
+执行数据脱敏引入了以下权限范围，你可以通过[自定义项目角色](/administer/manage-users-and-access/set-permissions-and-roles-rbac/create-custom-project-roles/)分配：
 
-| Scope                       | Purpose                                                                                                                  |
+| 范围                        | 用途                                                                                                                     |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `workflow:enableRedaction`  | Allows turning redaction on in workflow settings. Displayed as **Enable data redaction** in the role configuration UI.   |
-| `workflow:disableRedaction` | Allows turning redaction off in workflow settings. Displayed as **Disable data redaction** in the role configuration UI. |
+| `workflow:enableRedaction`  | 允许在工作流设置中开启脱敏。在角色配置 UI 中显示为 **Enable data redaction**。                                            |
+| `workflow:disableRedaction` | 允许在工作流设置中关闭脱敏。在角色配置 UI 中显示为 **Disable data redaction**。                                           |
 
-By default, instance owners, admins, and project admins have the permissions to enable or disable redaction. Refer to [Who can reveal data](#who-can-reveal-data) for the roles that can reveal redacted data. You can create custom roles to give more users, such as workflow builders, one or both scopes independently.
+默认情况下，实例拥有者、管理员和项目管理员拥有开启或关闭脱敏的权限。可以揭示已脱敏数据的角色请参阅[谁可以揭示数据](#who-can-reveal-data)。你可以创建自定义角色，把其中一个或两个范围授予更多用户（例如工作流搭建者），两者相互独立。
 
-## What redaction doesn't cover <a id="what-redaction-doesnt-cover"></a>
+## 脱敏不覆盖的内容 <a id="what-redaction-doesnt-cover"></a>
 
-Redaction controls the visibility of execution data when users view executions. It's not a backend access control, and some data paths fall outside its scope. Keep these limitations in mind when evaluating redaction for compliance:
+脱敏控制的是用户查看执行时执行数据的可见性。它不是后端访问控制，有些数据路径不在其覆盖范围内。在为合规评估脱敏时，请注意以下限制：
 
-* **Code node `console.log` output**: data that a Code node logs with `console.log` isn't redacted. In manual executions, the output appears in the editor's Logs panel. In production executions, the output goes to the server's standard output (stdout) and any logging infrastructure attached to it.
-* **Data flowing between nodes**: redaction doesn't restrict what downstream nodes receive. During an execution, data flows between nodes without restriction, so any node in the workflow can send execution data to external systems. Redaction controls what users see in the execution viewer, not what the workflow itself does with the data.
-* **Webhook responses**: the response body that a workflow returns to a caller (for example, through the Respond to Webhook node or a node's respond option) is the raw data, not a redacted version.
-* **Authentication headers in outbound requests**: redaction doesn't alter the requests workflows make to external services, including any authentication headers they contain.
-* **No field-level redaction**: redaction applies to a node's entire data payload. You can't configure redaction for individual fields within the data. The exception is fields that node authors declare as sensitive, which n8n always redacts.
-* **Stored data stays as it is**: redaction doesn't encrypt or change execution data in the database. n8n applies redaction when serving the data through the API. Anyone with direct database access can read the underlying data.
-* **Enforcement doesn't propagate through source control**: instance-level enforcement is an instance policy and isn't included when you push workflows with [source control](/administer/use-source-control-and-environments/). A workflow pushed from an enforced instance to a non-enforced instance isn't redacted on the target instance. This matches the behavior of other instance-level policies, such as two-factor authentication enforcement.
+* **Code 节点的 `console.log` 输出**：Code 节点用 `console.log` 记录的数据不会被脱敏。手动执行时，输出显示在编辑器的 Logs 面板中；生产执行时，输出进入服务器的标准输出（stdout）以及挂接在其上的任何日志基础设施。
+* **节点之间流动的数据**：脱敏不限制下游节点收到什么。执行期间数据在节点之间不受限制地流动，因此工作流中的任何节点都能把执行数据发送到外部系统。脱敏控制的是用户在执行查看器中看到什么，而不是工作流本身如何处理数据。
+* **Webhook 响应**：工作流返回给调用方的响应体（例如通过 Respond to Webhook 节点或节点的 respond 选项）是原始数据，不是脱敏后的版本。
+* **出站请求中的认证头**：脱敏不会改变工作流向外部服务发出的请求，包括其中包含的认证头。
+* **没有字段级脱敏**：脱敏作用于节点的整个数据载荷，无法对数据中的单个字段单独配置。例外是节点作者声明为敏感的字段，它们总会被 n8n 脱敏。
+* **已存储的数据保持原样**：脱敏不会加密或修改数据库中的执行数据。n8n 在通过 API 提供数据时应用脱敏。能直接访问数据库的人可以读取底层数据。
+* **强制执行不通过源码管理传播**：实例级强制执行是实例级策略，用[源码管理](/administer/use-source-control-and-environments/)推送工作流时不包含它。从开启强制的实例推送到未开启强制的实例的工作流，在目标实例上不会被脱敏。这与其他实例级策略（例如双因素认证强制执行）的行为一致。
 
-## Best practices <a id="best-practices"></a>
+## 最佳实践 <a id="best-practices"></a>
 
-### Choosing the right redaction policy <a id="choosing-the-right-redaction-policy"></a>
+### 选择合适的脱敏策略 <a id="choosing-the-right-redaction-policy"></a>
 
-| Scenario                                                                                   | Recommended setting                              |
+| 场景                                                                                       | 推荐设置                                         |
 | ------------------------------------------------------------------------------------------ | ------------------------------------------------ |
-| Workflows processing PII, financial data, or authentication tokens in production           | Redact production execution data                 |
-| Workflows where even test data is sensitive (for example, using copies of production data) | Redact both production and manual execution data |
-| Workflows processing non-sensitive data, or during initial development                     | No redaction                                     |
+| 生产环境中处理个人身份信息、财务数据或认证令牌的工作流                                     | 脱敏生产执行数据                                 |
+| 即使测试数据也敏感的工作流（例如使用生产数据的副本）                                       | 同时脱敏生产执行和手动执行数据                   |
+| 处理非敏感数据的工作流，或初始开发阶段                                                     | 不脱敏                                           |
 
-### General recommendations <a id="general-recommendations"></a>
+### 一般建议 <a id="general-recommendations"></a>
 
-* **Start with production redaction**: For most workflows handling sensitive data, redacting production executions while keeping manual executions visible provides a good balance between security and ease of debugging.
-* **Redact manual data when needed**: If your test environment uses real or production-like data, enable manual execution redaction as well.
-* **Use log streaming**: Enable [log streaming](/administer/observe-and-log/stream-logs-to-external-systems/) to capture reveal audit events. This provides an audit trail for compliance and allows you to monitor who accesses sensitive execution data.
-* **Review redaction settings during workflow reviews**: Include redaction policy as part of your workflow review or approval process, particularly for workflows that handle cross-department or customer-facing data.
+* **从生产脱敏开始**：对大多数处理敏感数据的工作流来说，脱敏生产执行、保留手动执行可见，是安全性和调试便利之间的良好平衡。
+* **必要时脱敏手动数据**：如果测试环境使用真实或类生产数据，也请启用手动执行脱敏。
+* **使用日志流**：启用[日志流](/administer/observe-and-log/stream-logs-to-external-systems/)来捕获揭示审计事件。这提供合规所需的审计追踪，让你能监控谁访问了敏感执行数据。
+* **在工作流审核中检查脱敏设置**：把脱敏策略纳入你的工作流审核或审批流程，尤其是处理跨部门或面向客户数据的工作流。
 
-## Security considerations <a id="security-considerations"></a>
+## 安全注意事项 <a id="security-considerations"></a>
 
-* n8n applies redaction at the API level and never sends redacted data to the browser.
-* When you [create custom nodes](/connect/create-nodes/overview/), you can declare specific output fields as sensitive (using `sensitiveOutputFields` in the node type definition). n8n always redacts these fields and prevents revealing them, even for users with reveal access.
-* If the redaction service can't resolve a node's type definition (for example, after uninstalling a community node), n8n fully redacts all output data for that node. This fail-closed approach prevents unknown nodes from leaking sensitive fields.
-* When redaction is enabled, execution data is also automatically redacted from [log streaming](/administer/observe-and-log/stream-logs-to-external-systems/) and logging output.
+* n8n 在 API 层应用脱敏，绝不会把未脱敏的数据发送到浏览器。
+* [创建自定义节点](/connect/create-nodes/overview/)时，你可以把特定的输出字段声明为敏感（在节点类型定义中使用 `sensitiveOutputFields`）。n8n 总会脱敏这些字段并禁止揭示，即使对有揭示权限的用户也是如此。
+* 如果脱敏服务无法解析某个节点的类型定义（例如卸载社区节点后），n8n 会完全脱敏该节点的所有输出数据。这种“默认关闭”（fail-closed）策略防止未知节点泄露敏感字段。
+* 开启脱敏后，[日志流](/administer/observe-and-log/stream-logs-to-external-systems/)和日志输出中的执行数据也会自动脱敏。
 
-## Related resources
+## 相关资源
 
-* [Security](/deploy/host-n8n/configure-n8n/security/)
-
+* [安全](/deploy/host-n8n/configure-n8n/security/)

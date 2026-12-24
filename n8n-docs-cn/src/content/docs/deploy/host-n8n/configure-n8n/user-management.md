@@ -1,141 +1,140 @@
 ---
-title: "User management"
-description: "Configure self-hosted n8n for user management"
+title: "用户管理"
+description: "为用户管理配置自托管的 n8n"
 ---
 
 
-Configure self-hosted n8n for user management
+为用户管理配置自托管的 n8n
 
-User management in n8n allows you to invite people to work in your n8n instance.
+n8n 的用户管理让你可以邀请他人加入你的 n8n 实例协作。
 
-This document describes how to configure your n8n instance to support user management, and the steps to start inviting users.
+本文介绍如何配置 n8n 实例以支持用户管理，以及开始邀请用户的步骤。
 
-Refer to the main [User management](/administer/manage-users-and-access/) guide for more information about usage, including:
+有关使用方法的更多信息，请参阅主文档[用户管理](/administer/manage-users-and-access/)指南，包括：
 
-* [Managing users](/administer/manage-users-and-access/manage-users/add-and-remove-users/)
-* [Instance roles](/administer/manage-users-and-access/set-permissions-and-roles-rbac/understand-instance-roles/)
-* [Best practices](/administer/manage-users-and-access/follow-best-practices/)
+* [管理用户](/administer/manage-users-and-access/manage-users/add-and-remove-users/)
+* [实例角色](/administer/manage-users-and-access/set-permissions-and-roles-rbac/understand-instance-roles/)
+* [最佳实践](/administer/manage-users-and-access/follow-best-practices/)
 
-For LDAP setup information, refer to [LDAP](/administer/manage-users-and-access/verify-user-identity/connect-ldap/).
+LDAP 的配置信息请参阅 [LDAP](/administer/manage-users-and-access/verify-user-identity/connect-ldap/)。
 
-For SAML setup information, refer to [SAML](/administer/manage-users-and-access/verify-user-identity/use-saml/).
+SAML 的配置信息请参阅 [SAML](/administer/manage-users-and-access/verify-user-identity/use-saml/)。
 
 :::caution
-**Feature availability**
+**功能可用性**
 
-Support for basic auth and JWT authentication was removed from n8n 1.0.
+对 basic auth 和 JWT 认证的支持已从 n8n 1.0 中移除。
 
-The `N8N_USER_MANAGEMENT_DISABLED` environment variable was also removed from n8n 1.0. No supported way to disable the login screen exists in recent versions of n8n, including for local or development use. If you need to simplify login for local development, consider using a password manager, setting a simple local password, or scripting the standard login flow.
+`N8N_USER_MANAGEMENT_DISABLED` 环境变量也已从 n8n 1.0 中移除。在近期版本的 n8n 中，不存在任何受支持的关闭登录界面的方法，本地或开发用途也不例外。如果你需要简化本地开发的登录，可以考虑使用密码管理器、设置一个简单的本地密码，或用脚本自动化标准登录流程。
 :::
 
-## Setup <a id="setup"></a>
+## 设置 <a id="setup"></a>
 
-There are three stages to set up user management in n8n:
+在 n8n 中设置用户管理有三个阶段：
 
-1. Configure your n8n instance to use your SMTP server.
-2. Start n8n and follow the setup steps in the app.
-3. Invite users.
+1. 配置你的 n8n 实例使用你的 SMTP 服务器。
+2. 启动 n8n 并按照应用内的设置步骤操作。
+3. 邀请用户。
 
-### Step one: SMTP <a id="step-one-smtp"></a>
+### 第一步：SMTP <a id="step-one-smtp"></a>
 
-n8n recommends setting up an SMTP server, for user invites and password resets.
+n8n 建议配置 SMTP 服务器，用于用户邀请和密码重置。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Setting up SMTP is optional from n8n 0.210.1. You can choose to manually copy and send invite links instead of setting up SMTP. Note that if you skip this step, users can't reset passwords.
+从 n8n 0.210.1 起，配置 SMTP 是可选的。你可以选择手动复制并发送邀请链接来代替配置 SMTP。注意：如果跳过这一步，用户将无法重置密码。
 :::
 
-Get the following information from your SMTP provider:
+从你的 SMTP 服务商处获取以下信息：
 
-* Server name
-* SMTP username
-* SMTP password
-* SMTP sender name
+* 服务器名称
+* SMTP 用户名
+* SMTP 密码
+* SMTP 发件人名称
 
-To set up SMTP with n8n, configure the SMTP environment variables for your n8n instance. For information on how to set environment variables, refer to [Configuration](/deploy/host-n8n/configure-n8n/basic-configuration/)
+要在 n8n 中配置 SMTP，请为你的 n8n 实例设置 SMTP 环境变量。有关如何设置环境变量，请参阅[配置](/deploy/host-n8n/configure-n8n/basic-configuration/)
 
-| Variable                                    | Type    | Description                                                                                                                  | Required? |
+| 变量                                         | 类型    | 说明                                                                                                                         | 是否必需  |
 | ------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------- | --------- |
-| `N8N_EMAIL_MODE`                            | string  | `smtp`                                                                                                                       | Required  |
-| `N8N_SMTP_HOST`                             | string  | *your\_SMTP\_server\_name*                                                                                                   | Required  |
-| `N8N_SMTP_PORT`                             | number  | *your\_SMTP\_server\_port* Default is `465`.                                                                                 | Optional  |
-| `N8N_SMTP_USER`                             | string  | *your\_SMTP\_username*                                                                                                       | Optional  |
-| `N8N_SMTP_PASS`                             | string  | *your\_SMTP\_password*                                                                                                       | Optional  |
-| `N8N_SMTP_OAUTH_SERVICE_CLIENT`             | string  | *your\_OAuth\_service\_client*                                                                                               | Optional  |
-| `N8N_SMTP_OAUTH_PRIVATE_KEY`                | string  | *your\_OAuth\_private\_key*                                                                                                  | Optional  |
-| `N8N_SMTP_SENDER`                           | string  | Sender email address. You can optionally include the sender name. Example with name: *n8n `<contact@n8n.com>`*               | Required  |
-| `N8N_SMTP_SSL`                              | boolean | Whether to use SSL for SMTP (true) or not (false). Defaults to `true`.                                                       | Optional  |
-| `N8N_UM_EMAIL_TEMPLATES_INVITE`             | string  | Full path to your HTML email template. This overrides the default template for invite emails.                                | Optional  |
-| `N8N_UM_EMAIL_TEMPLATES_PWRESET`            | string  | Full path to your HTML email template. This overrides the default template for password reset emails.                        | Optional  |
-| `N8N_UM_EMAIL_TEMPLATES_WORKFLOW_SHARED`    | String  | Overrides the default HTML template for notifying users that a credential was shared. Provide the full path to the template. | Optional  |
-| `N8N_UM_EMAIL_TEMPLATES_CREDENTIALS_SHARED` | String  | Overrides the default HTML template for notifying users that a credential was shared. Provide the full path to the template. | Optional  |
-| `N8N_UM_EMAIL_TEMPLATES_PROJECT_SHARED`     | String  | Overrides the default HTML template for notifying users that a project was shared. Provide the full path to the template.    | Optional  |
+| `N8N_EMAIL_MODE`                            | string  | `smtp`                                                                                                                       | 必需      |
+| `N8N_SMTP_HOST`                             | string  | *你的\_SMTP\_服务器\_名称*                                                                                                   | 必需      |
+| `N8N_SMTP_PORT`                             | number  | *你的\_SMTP\_服务器\_端口*，默认为 `465`。                                                                                   | 可选      |
+| `N8N_SMTP_USER`                             | string  | *你的\_SMTP\_用户名*                                                                                                         | 可选      |
+| `N8N_SMTP_PASS`                             | string  | *你的\_SMTP\_密码*                                                                                                           | 可选      |
+| `N8N_SMTP_OAUTH_SERVICE_CLIENT`             | string  | *你的\_OAuth\_服务\_客户端*                                                                                                  | 可选      |
+| `N8N_SMTP_OAUTH_PRIVATE_KEY`                | string  | *你的\_OAuth\_私钥*                                                                                                          | 可选      |
+| `N8N_SMTP_SENDER`                           | string  | 发件人邮箱地址。可选包含发件人名称。带名称的示例：*n8n `<contact@n8n.com>`*                                                  | 必需      |
+| `N8N_SMTP_SSL`                              | boolean | SMTP 是否使用 SSL，是（true）或否（false）。默认为 `true`。                                                                  | 可选      |
+| `N8N_UM_EMAIL_TEMPLATES_INVITE`             | string  | HTML 邮件模板的完整路径。会覆盖邀请邮件的默认模板。                                                                          | 可选      |
+| `N8N_UM_EMAIL_TEMPLATES_PWRESET`            | string  | HTML 邮件模板的完整路径。会覆盖密码重置邮件的默认模板。                                                                      | 可选      |
+| `N8N_UM_EMAIL_TEMPLATES_WORKFLOW_SHARED`    | String  | 覆盖默认的 HTML 模板，用于通知用户工作流已被共享。提供模板的完整路径。                                                       | 可选      |
+| `N8N_UM_EMAIL_TEMPLATES_CREDENTIALS_SHARED` | String  | 覆盖默认的 HTML 模板，用于通知用户凭据已被共享。提供模板的完整路径。                                                         | 可选      |
+| `N8N_UM_EMAIL_TEMPLATES_PROJECT_SHARED`     | String  | 覆盖默认的 HTML 模板，用于通知用户项目已被共享。提供模板的完整路径。                                                         | 可选      |
 
-If your n8n instance is already running, you need to restart it to enable the new SMTP settings.
+如果你的 n8n 实例已经在运行，需要重启它才能启用新的 SMTP 设置。
 
 :::note
-**More configuration options**
+**更多配置选项**
 
-There are more configuration options available as environment variables. Refer to [Environment variables](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/) for a list. These include options to disable tags, workflow templates, and the personalization survey, if you don't want your users to see them.
+还有更多以环境变量形式提供的配置选项。完整列表请参阅[环境变量](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/)。其中包括禁用标签、工作流模板和个性化问卷的选项，如果你不想让用户看到这些内容，可以使用它们。
 :::
 
 :::note
-**New to SMTP?**
+**初次接触 SMTP？**
 
-If you're not familiar with SMTP, this [blog post by SendGrid](https://sendgrid.com/blog/what-is-an-smtp-server/) offers a short introduction, while [Wikipedia's Simple Mail Transfer Protocol article](https://en.wikipedia.org/wiki/Simple_Mail_Transfer_Protocol) provides more detailed technical background.
+如果你不熟悉 SMTP，SendGrid 的这篇[博客文章](https://sendgrid.com/blog/what-is-an-smtp-server/)提供了简短的介绍，[Wikipedia 的 Simple Mail Transfer Protocol 条目](https://en.wikipedia.org/wiki/Simple_Mail_Transfer_Protocol)则提供了更详细的技术背景。
 :::
 
-### Step two: In-app setup <a id="step-two-in-app-setup"></a>
+### 第二步：应用内设置 <a id="step-two-in-app-setup"></a>
 
-When you set up user management for the first time, you create an owner account.
+首次设置用户管理时，你需要创建一个所有者账户。
 
-1. Open n8n. The app displays a signup screen.
-2. Enter your details. Your password must be at least eight characters, including at least one number and one capital letter.
-3. Click **Next**. n8n logs you in with your new owner account.
+1. 打开 n8n。应用会显示注册界面。
+2. 填写你的信息。密码至少 8 个字符，且至少包含一个数字和一个大写字母。
+3. 点击 **Next**。n8n 会用你新建的所有者账户登录。
 
-#### Pre-provision the instance owner from environment variables <a id="pre-provision-the-instance-owner-from-environment-variables"></a>
+#### 通过环境变量预置实例所有者 <a id="pre-provision-the-instance-owner-from-environment-variables"></a>
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Pre-provisioning the instance owner from environment variables is available from n8n 2.17.0.
+通过环境变量预置实例所有者的功能自 n8n 2.17.0 起可用。
 :::
 
-You can pre-provision the instance owner from environment variables instead of going through the in-app setup. Set `N8N_INSTANCE_OWNER_MANAGED_BY_ENV` to `true` and provide the owner details. See [Manage instance settings using environment variables](/deploy/host-n8n/configure-n8n/manage-settings-using-environment-variables/) for how the activation pattern works.
+你可以通过环境变量预置（pre-provision）实例所有者，而不必走应用内设置流程。将 `N8N_INSTANCE_OWNER_MANAGED_BY_ENV` 设为 `true` 并提供所有者信息。激活模式的工作原理参见[使用环境变量管理实例设置](/deploy/host-n8n/configure-n8n/manage-settings-using-environment-variables/)。
 
-To change the owner email after setup, see [Change the instance owner email for self-hosted n8n](/deploy/host-n8n/configure-n8n/change-instance-owner-email/).
+设置完成后要更改所有者邮箱，参见[更改自托管 n8n 的实例所有者邮箱](/deploy/host-n8n/configure-n8n/change-instance-owner-email/)。
 
 :::caution
-**`N8N_INSTANCE_OWNER_PASSWORD_HASH` must be a bcrypt hash**
+**`N8N_INSTANCE_OWNER_PASSWORD_HASH` 必须是 bcrypt 哈希**
 
-This variable expects a pre-hashed bcrypt value. Setting a plaintext password breaks login.
+该变量要求传入已预先哈希的 bcrypt 值。设置明文密码会导致无法登录。
 :::
 
-| Variable                            | Type    | Default | Description                                                                                                                                                                                                       |
+| 变量                                | 类型    | 默认值  | 说明                                                                                                                                                                                                            |
 | ----------------------------------- | ------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `N8N_INSTANCE_OWNER_MANAGED_BY_ENV` | Boolean | `false` | Set to `true` to manage the instance owner from environment variables. When `true`, n8n overwrites the instance owner details below on every startup, locks the UI control for that user, and rejects API writes. |
-| `N8N_INSTANCE_OWNER_EMAIL`          | String  | -       | Email address for the instance owner.                                                                                                                                                                             |
-| `N8N_INSTANCE_OWNER_FIRST_NAME`     | String  | -       | First name for the instance owner.                                                                                                                                                                                |
-| `N8N_INSTANCE_OWNER_LAST_NAME`      | String  | -       | Last name for the instance owner.                                                                                                                                                                                 |
-| `N8N_INSTANCE_OWNER_PASSWORD_HASH`  | String  | -       | Bcrypt hash of the instance owner's password. Setting a plaintext password breaks login.                                                                                                                          |
+| `N8N_INSTANCE_OWNER_MANAGED_BY_ENV` | Boolean | `false` | 设为 `true` 即可通过环境变量管理实例所有者。为 `true` 时，n8n 会在每次启动时覆盖下方的实例所有者信息，锁定该用户的 UI 控件，并拒绝 API 写入。                                                                   |
+| `N8N_INSTANCE_OWNER_EMAIL`          | String  | -       | 实例所有者的邮箱地址。                                                                                                                                                                                            |
+| `N8N_INSTANCE_OWNER_FIRST_NAME`     | String  | -       | 实例所有者的名字。                                                                                                                                                                                                |
+| `N8N_INSTANCE_OWNER_LAST_NAME`      | String  | -       | 实例所有者的姓氏。                                                                                                                                                                                                |
+| `N8N_INSTANCE_OWNER_PASSWORD_HASH`  | String  | -       | 实例所有者密码的 bcrypt 哈希。设置明文密码会导致无法登录。                                                                                                                                                        |
 
 :::caution
-**Owner email must be unique**
+**所有者邮箱必须唯一**
 
-`N8N_INSTANCE_OWNER_EMAIL` must not already belong to another user on the instance. This setting updates the existing instance owner account; it doesn't transfer ownership to another existing user or merge user accounts. To use an email address that already belongs to another user, change or delete that user first so the email becomes available.
+`N8N_INSTANCE_OWNER_EMAIL` 不得已经是实例上其他用户的邮箱。此设置更新的是现有的实例所有者账户；它不会把所有权转移给另一个现有用户，也不会合并用户账户。如果你想使用一个已属于其他用户的邮箱地址，请先修改或删除该用户，让这个邮箱空闲出来。
 :::
 
-### Step three: Invite users <a id="step-three-invite-users"></a>
+### 第三步：邀请用户 <a id="step-three-invite-users"></a>
 
-1. Sign in to your n8n instance with an account that has the **Owner** or **Admin** instance role, or a custom instance role with the **Members** > **Manage** permission. On n8n Cloud, if you're in the n8n Cloud console, select **Open instance** on the **Overview** page.
-2. Select **Instance settings** at the bottom of the left menu.
-3. Select **Users** to go to the **Users** page.
-4. Select **Invite**.
-5. Enter the new user's email address.
-6. Select **Invite user**. n8n sends an email with a link for the new user to join.
+1. 使用拥有 **Owner** 或 **Admin** 实例角色的账户，或拥有 **Members** > **Manage** 权限的自定义实例角色，登录你的 n8n 实例。在 n8n Cloud 上，如果你正位于 n8n Cloud 控制台，请在 **Overview** 页面选择 **Open instance**。
+2. 在左侧菜单底部选择 **Instance settings**。
+3. 选择 **Users**，进入 **Users** 页面。
+4. 选择 **Invite**。
+5. 输入新用户的邮箱地址。
+6. 选择 **Invite user**。n8n 会发送一封含有加入链接的邮件给新用户。
 
-## Related resources
+## 相关资源
 
-* [Configure n8n](/deploy/host-n8n/configure-n8n/)
-
+* [配置 n8n](/deploy/host-n8n/configure-n8n/)

@@ -1,24 +1,23 @@
 ---
-title: "Verify user emails"
-description: "Require all new accounts to be verified by email."
+title: "验证用户邮箱"
+description: "要求所有新账号都通过邮箱验证。"
 ---
 
 
-Require all new accounts to be verified by email.
+要求所有新账号都通过邮箱验证。
 
-You can require all new accounts to be verified by email. This prevents malicious admins from registering accounts without email verification.
+你可以要求所有新账号都通过邮箱验证。这可以防止恶意管理员注册未经邮箱验证的账号。
 
-## Prerequisites <a id="prerequisites"></a>
+## 前提条件 <a id="prerequisites"></a>
 
-* SMTP must be set up and n8n must be able to send emails.
+* 必须已配置 SMTP，且 n8n 能够发送邮件。
 
-## How to restrict account registration <a id="how-to-restrict-account-registration"></a>
+## 如何限制账号注册 <a id="how-to-restrict-account-registration"></a>
 
-Set the environment variable `N8N_INVITE_LINKS_EMAIL_ONLY` to `true`. This locks down your instance so that only users with verified email addresses can register.
+把环境变量 `N8N_INVITE_LINKS_EMAIL_ONLY` 设为 `true`。这会锁定你的实例，只有邮箱地址经过验证的用户才能注册。
 
-For more details on configuring SMTP, see [Set up SMTP](/deploy/host-n8n/configure-n8n/user-management/#step-one-smtp).
+配置 SMTP 的更多细节请参阅[设置 SMTP](/deploy/host-n8n/configure-n8n/user-management/#step-one-smtp)。
 
-## Related resources
+## 相关资源
 
-* [Security](/deploy/host-n8n/configure-n8n/security/)
-
+* [安全](/deploy/host-n8n/configure-n8n/security/)

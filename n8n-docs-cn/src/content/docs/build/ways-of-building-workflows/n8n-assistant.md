@@ -46,7 +46,7 @@ You interact with n8n Assistant in a chat. It can use tools inside n8n to help y
 You can ask n8n Assistant to:
 
 * **Create workflows:** describe the automation you want, and n8n Assistant can generate a workflow.
-* **Build agents:** describe the agent you want, and n8n Assistant can suggest instructions, tools, and skills to add. Agents also run on self-hosted with the `agents` module. See [Build and manage agents](/build/build-and-manage-agents/) and [Enable agents](/deploy/host-n8n/configure-n8n/set-up-n8n-assistant/#enable-agents).
+* **Build agents:** describe the agent you want, and n8n Assistant can suggest instructions, tools, and skills to add. Agents also run on self-hosted with the `agents` module. See [Build and manage agents](/build/build-and-manage-agents/) and [Enable agents](/deploy/host-n8n/configure-n8n/set-up-n8n-assistant/#启用智能体).
 * **Connect MCP servers:** connect a server from the [MCP servers](/build/integrate-ai/mcp-servers/) registry directly to the assistant, both to perform tasks and to gather context while it builds workflows for you.
 * **Work in a browser:** n8n Assistant can browse sites, fill in forms, and set up credentials for you in a virtual browser in the cloud, or in your own browser with the n8n Browser Use extension. Refer to [Work with the virtual browser](/build/ways-of-building-workflows/n8n-assistant/virtual-browser/) and [Work with Browser Use](/build/ways-of-building-workflows/n8n-assistant/browser-use/).
 * **Edit workflows:** ask it to change a workflow, add nodes, update logic, or adjust configuration.
@@ -76,7 +76,7 @@ Instance context draws on three sources:
 
 n8n Assistant gets an initial summary with your first message in a conversation. The summary limits the number of workflows, activity entries, and execution records it includes. n8n Assistant can retrieve more details when needed. After that, each message carries only what changed since then. Start a new conversation for unrelated work, and n8n Assistant reads the project again from the start.
 
-On n8n Cloud, n8n controls access to instance context. On self-hosted instances, an instance admin can override the feature flag to enable instance context. See [Enable instance context](/deploy/host-n8n/configure-n8n/set-up-n8n-assistant/#enable-instance-context).
+On n8n Cloud, n8n controls access to instance context. On self-hosted instances, an instance admin can override the feature flag to enable instance context. See [Enable instance context](/deploy/host-n8n/configure-n8n/set-up-n8n-assistant/#启用实例上下文).
 
 ### What n8n Assistant can look up from instance context
 
@@ -85,11 +85,11 @@ Instance context holds pointers, not contents. From it, n8n Assistant can:
 * **Read further back through recent changes.** Instance context covers a recent window. n8n Assistant can list older entries, filter to workflow or credential changes, or open one entry to see a single workflow's recent change history.
 * **Open the live record.** Every line carries an ID, so n8n Assistant can fetch the workflow, execution, or credential it points to.
 
-Activity entries follow your [activity log retention settings](/deploy/host-n8n/configure-n8n/set-up-n8n-assistant/#enable-instance-context). Executions follow your [execution data retention settings](/deploy/host-n8n/configure-n8n/scaling/manage-execution-data/). If n8n has pruned an activity entry, n8n Assistant continues without it.
+Activity entries follow your [activity log retention settings](/deploy/host-n8n/configure-n8n/set-up-n8n-assistant/#启用实例上下文). Executions follow your [execution data retention settings](/deploy/host-n8n/configure-n8n/scaling/manage-execution-data/). If n8n has pruned an activity entry, n8n Assistant continues without it.
 
 ### How n8n Assistant learns which nodes you use
 
-Node type counting is a separate setting from instance context. An instance admin must enable it. See [Enable node type counting](/deploy/host-n8n/configure-n8n/set-up-n8n-assistant/#enable-node-type-counting).
+Node type counting is a separate setting from instance context. An instance admin must enable it. See [Enable node type counting](/deploy/host-n8n/configure-n8n/set-up-n8n-assistant/#启用节点类型统计).
 
 With it on, n8n Assistant can ask how many workflows in a project use each node type, instead of reading every workflow to work out your conventions. It reports counts of node types, never parameter values, so it can tell that 10 of your 10 workflows use the **Slack** node, never how you configured any of them. To follow a convention rather than just name it, n8n Assistant reads one workflow in full.
 

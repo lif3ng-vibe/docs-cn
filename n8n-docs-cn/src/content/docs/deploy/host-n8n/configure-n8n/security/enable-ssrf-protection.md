@@ -1,70 +1,69 @@
 ---
-title: "Enable SSRF protection"
-description: "Protect your self-hosted n8n instance from Server-Side Request Forgery (SSRF) attacks."
+title: "启用 SSRF 防护"
+description: "保护你的自托管 n8n 实例免受服务器端请求伪造（SSRF）攻击。"
 ---
 
 
-Protect your self-hosted n8n instance from Server-Side Request Forgery (SSRF) attacks.
+保护你的自托管 n8n 实例免受服务器端请求伪造（SSRF）攻击。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-SSRF protection is available from n8n 2.12.0.
+SSRF 防护自 n8n 2.12.0 起可用。
 :::
 
-Server-Side Request Forgery (SSRF) attacks abuse workflow nodes to make requests to internal network resources, cloud metadata endpoints, or localhost services that shouldn't be accessible.
+服务器端请求伪造（SSRF）攻击会滥用工作流节点，向不应可访问的内网资源、云元数据端点或本机（localhost）服务发起请求。
 
 :::caution
-SSRF protection is an additional application-level defense. You should always configure network-level protections (firewalls, security groups, network policies) on your infrastructure as your primary line of defense. n8n's SSRF protection adds defense-in-depth on top of those controls.
+SSRF 防护是一项额外的应用层防御。你仍应始终在基础设施上配置网络层防护（防火墙、安全组、网络策略）作为第一道防线。n8n 的 SSRF 防护是在这些控制之上增加的纵深防御。
 :::
 
-## Enable SSRF protection <a id="enable-ssrf-protection"></a>
+## 启用 SSRF 防护 <a id="enable-ssrf-protection"></a>
 
 ```
 N8N_SSRF_PROTECTION_ENABLED=true
 ```
 
-When enabled, n8n validates all outbound HTTP requests from user-controllable nodes (such as the HTTP Request node) against the configured blocked and allowed ranges. This includes redirect targets and DNS resolution to prevent bypass techniques like DNS rebinding.
+启用后，n8n 会根据配置的屏蔽与放行范围，校验来自用户可控节点（例如 HTTP Request 节点）的所有出站 HTTP 请求。这包括重定向目标和 DNS 解析，以防范 DNS 重绑定等绕过手段。
 
-## Default blocked ranges <a id="default-blocked-ranges"></a>
+## 默认屏蔽的范围 <a id="default-blocked-ranges"></a>
 
-When SSRF protection is enabled, the following IP ranges are blocked by default:
+启用 SSRF 防护后，以下 IP 段默认被屏蔽：
 
-| Range                                                                                             | Description                                                  |
+| 段                                                                                                 | 说明                                                         |
 | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`                                                   | RFC 1918 private addresses                                   |
-| `127.0.0.0/8`, `::1/128`                                                                          | Loopback                                                     |
-| `169.254.0.0/16`, `fe80::/10`                                                                     | Link-local                                                   |
-| `fc00::/7`, `fd00::/8`                                                                            | IPv6 unique local                                            |
-| `100.64.0.0/10`                                                                                   | Shared address space (RFC 6598)                              |
-| `2002::/16`, `64:ff9b::/96`, `::/128`                                                             | IPv6 transition (6to4 and NAT64) and the unspecified address |
-| `0.0.0.0/8`, `192.0.0.0/24`, `192.0.2.0/24`, `198.18.0.0/15`, `198.51.100.0/24`, `203.0.113.0/24` | Reserved/special purpose                                     |
+| `10.0.0.0/8`、`172.16.0.0/12`、`192.168.0.0/16`                                                   | RFC 1918 私有地址                                            |
+| `127.0.0.0/8`、`::1/128`                                                                          | 环回地址                                                     |
+| `169.254.0.0/16`、`fe80::/10`                                                                     | 链路本地地址                                                 |
+| `fc00::/7`、`fd00::/8`                                                                            | IPv6 唯一本地地址                                            |
+| `100.64.0.0/10`                                                                                   | 共享地址空间（RFC 6598）                                     |
+| `2002::/16`、`64:ff9b::/96`、`::/128`                                                             | IPv6 过渡地址（6to4 与 NAT64）及未指定地址                   |
+| `0.0.0.0/8`、`192.0.0.0/24`、`192.0.2.0/24`、`198.18.0.0/15`、`198.51.100.0/24`、`203.0.113.0/24` | 保留/特殊用途地址                                            |
 
-You can extend this list with `N8N_SSRF_BLOCKED_IP_RANGES=default,192.88.99.0/24`.
+你可以用 `N8N_SSRF_BLOCKED_IP_RANGES=default,192.88.99.0/24` 扩展这份列表。
 
-## Allow access to internal services <a id="allow-access-to-internal-services"></a>
+## 允许访问内部服务 <a id="allow-access-to-internal-services"></a>
 
-If your workflows need to reach legitimate internal services, use allowlists. Allowlists take precedence over blocklists, following this order: hostname allowlist > IP allowlist > IP blocklist.
+如果你的工作流需要访问合法的内部服务，请使用放行列表。放行列表优先于屏蔽列表，顺序为：主机名放行列表 > IP 放行列表 > IP 屏蔽列表。
 
-Allow by hostname pattern (supports wildcards like `*.n8n.internal`):
+按主机名模式放行（支持 `*.n8n.internal` 这类通配符）：
 
 ```
 N8N_SSRF_ALLOWED_HOSTNAMES=*.n8n.internal,*.company.local
 ```
 
-Allow by IP range:
+按 IP 段放行：
 
 ```
 N8N_SSRF_ALLOWED_IP_RANGES=10.0.1.0/24,10.0.2.50/32
 ```
 
 :::caution
-Only allowlist hostnames within your control (internal DNS zones). Hostname allowlists bypass IP blocklist checks.
+只放行你可控范围内的主机名（内部 DNS 区域）。主机名放行列表会绕过 IP 屏蔽列表检查。
 :::
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-* [Security](/deploy/host-n8n/configure-n8n/security/): audit, harden, and restrict a self-hosted instance.
-* [SSRF protection environment variables](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/ssrf-protection/): the full list of configuration options.
-* [Configuration methods](/deploy/host-n8n/configure-n8n/basic-configuration/): more information on setting environment variables.
-
+* [安全](/deploy/host-n8n/configure-n8n/security/)：对自托管实例进行审计、加固和限制。
+* [SSRF 防护环境变量](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/ssrf-protection/)：完整的配置选项列表。
+* [配置方法](/deploy/host-n8n/configure-n8n/basic-configuration/)：关于设置环境变量的更多信息。

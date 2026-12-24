@@ -1,170 +1,169 @@
 ---
-title: "Manage security policies"
-description: "Manage instance-wide security policies including MFA enforcement and personal space controls."
+title: "管理安全策略"
+description: "管理实例级安全策略，包括 MFA 强制执行和个人空间控制。"
 ---
 
 
-Manage instance-wide security policies including MFA enforcement and personal space controls.
+管理实例级安全策略，包括 MFA 强制执行和个人空间控制。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Security settings are available on:
+安全设置适用于：
 
-* **n8n Cloud:** Enterprise
-* **Self-hosted:** Business, Enterprise
+* **n8n Cloud**：Enterprise
+* **自托管**：Business、Enterprise
 
-Some settings require specific license features. Settings that aren't available on your plan display an **Upgrade** badge.
+部分设置需要特定的许可功能。你的套餐上不可用的设置会显示 **Upgrade** 徽章。
 :::
 
-Security settings let you manage instance-wide security policies. You can enforce two-factor authentication for all users and control what users can do in their personal spaces.
+安全设置让你管理实例级的安全策略。你可以为所有用户强制启用双因素认证，并控制用户能在个人空间里做什么。
 
-To access security settings, navigate to **Instance settings** > **Policies**.
+要访问安全设置，请前往**实例设置** > **策略**。
 
-## Enforce two-factor authentication <a id="enforce-two-factor-authentication"></a>
+## 强制双因素认证 <a id="enforce-two-factor-authentication"></a>
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Enforcing two-factor authentication is available on:
+强制双因素认证适用于：
 
-* **n8n Cloud:** Enterprise
-* **Self-hosted:** Enterprise
+* **n8n Cloud**：Enterprise
+* **自托管**：Enterprise
   :::
 
-You can require all users on your instance to set up two-factor authentication (2FA) when they sign in with email and password.
+你可以要求实例上的所有用户在用邮箱和密码登录时设置双因素认证（2FA）。
 
 :::note
-**Applies to email and password logins only**
+**仅适用于邮箱和密码登录**
 
-2FA enforcement applies to users authenticating with email and password. Users signing in through SSO (SAML or OIDC) aren't affected by this setting.
+2FA 强制执行只作用于用邮箱和密码认证的用户。通过 SSO（SAML 或 OIDC）登录的用户不受此设置影响。
 :::
 
-To enforce 2FA:
+强制启用 2FA：
 
-1. Navigate to **Instance settings** > **Policies**.
-2. In the **Enforce two-factor authentication** section, toggle the switch on.
+1. 前往**实例设置** > **策略**。
+2. 在**强制双因素认证**一节，打开开关。
 
-When you enable this setting:
+启用此设置后：
 
-* All users must set up 2FA before they can continue using the instance.
-* Users who haven't configured 2FA yet are prompted to do so on their next sign-in.
+* 所有用户必须先设置 2FA 才能继续使用实例。
+* 尚未配置 2FA 的用户会在下次登录时收到设置提示。
 
-To stop enforcing 2FA, toggle the switch off. Users who already set up 2FA keep it enabled but new users are no longer required to configure it.
+要停止强制 2FA，关闭开关即可。已设置 2FA 的用户会保留 2FA，但新用户不再被要求配置。
 
-Refer to [Two-factor authentication](/administer/manage-users-and-access/verify-user-identity/require-two-factor-auth/) for more information on how individual users can set up 2FA.
+单个用户如何设置 2FA 的更多信息，请参阅[双因素认证](/administer/manage-users-and-access/verify-user-identity/require-two-factor-auth/)。
 
-## Personal space policies <a id="personal-space-policies"></a>
+## 个人空间策略 <a id="personal-space-policies"></a>
 
-Personal space policies let instance admins control whether users can share and publish workflows and credentials from their personal spaces.
+个人空间策略让实例管理员控制用户能否从个人空间共享和发布工作流与凭据。
 
-### Sharing workflows and credentials <a id="sharing-workflows-and-credentials"></a>
+### 共享工作流与凭据 <a id="sharing-workflows-and-credentials"></a>
 
-Controls whether users can share workflows and credentials from their personal space with other users or projects.
+控制用户能否把个人空间中的工作流和凭据共享给其他用户或项目。
 
-To manage sharing:
+管理共享：
 
-1. Navigate to **Instance settings** > **Policies**.
-2. In the **Personal Space** section, find **Sharing workflows and credentials**.
-3. Toggle the switch to enable or disable sharing.
+1. 前往**实例设置** > **策略**。
+2. 在**个人空间**一节，找到**共享工作流与凭据**。
+3. 拨动开关以启用或禁用共享。
 
-When you disable sharing:
+禁用共享后：
 
-* Existing shares remain in place. The setting only affects new sharing actions.
-* The number of currently shared workflows and credentials is displayed below the toggle.
+* 已有的共享保持不变。此设置只影响新的共享操作。
+* 开关下方会显示当前已共享的工作流和凭据数量。
 
-### Publishing workflows <a id="publishing-workflows"></a>
+### 发布工作流 <a id="publishing-workflows"></a>
 
-Controls whether users can publish workflows from their personal space to make them available for execution. The same setting controls publishing [agents](/build/build-and-manage-agents/#publish-an-agent) from a personal space.
+控制用户能否从个人空间发布工作流使其可被执行。同一设置也控制从个人空间发布[智能体](/build/build-and-manage-agents/#publish-an-agent)。
 
-To manage publishing:
+管理发布：
 
-1. Navigate to **Instance settings** > **Policies**.
-2. In the **Personal Space** section, find **Publishing workflows**.
-3. Toggle the switch to enable or disable publishing.
+1. 前往**实例设置** > **策略**。
+2. 在**个人空间**一节，找到**发布工作流**。
+3. 拨动开关以启用或禁用发布。
 
-When you disable publishing:
+禁用发布后：
 
-* Currently published workflows remain published. The setting only affects new publish actions.
-* The number of currently published personal workflows is displayed below the toggle.
+* 当前已发布的工作流保持发布状态。此设置只影响新的发布操作。
+* 开关下方会显示当前已发布的个人工作流数量。
 
-## Workflow reviews <a id="workflow-reviews"></a>
+## 工作流审核 <a id="workflow-reviews"></a>
 
 :::note
-**Preview status**
+**预览状态**
 
-Workflow reviews are in Preview and may change before general availability. Avoid relying on them in production workflows.
+工作流审核目前处于预览（Preview）阶段，正式发布前可能变化。请勿在生产工作流中依赖它。
 :::
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Workflow reviews are available on:
+工作流审核适用于：
 
-* **n8n Cloud:** Enterprise
-* **Self-hosted:** Enterprise
+* **n8n Cloud**：Enterprise
+* **自托管**：Enterprise
 
-Workflow reviews are available from n8n 2.37.0.
+工作流审核自 n8n 2.37.0 起可用。
 :::
 
-With workflow reviews, teams can submit a workflow version for approval before publishing. Instance admins enable the feature for the whole instance, and can require reviews for every team project or for single projects.
+借助工作流审核，团队可以在发布前提交工作流版本以待审批。实例管理员可以为整个实例启用该功能，并可以要求每个团队项目或单个项目都进行审核。
 
-To enable workflow reviews:
+启用工作流审核：
 
-1. Navigate to **Instance settings** > **Policies**.
-2. In the **Reviews** section, turn on **Enable publish reviews**.
+1. 前往**实例设置** > **策略**。
+2. 在**审核**一节，打开**启用发布审核**。
 
-To require an approved review before every publish in team projects, set **Require approval** to **Always required**. To require reviews for single projects, select **View all** and set each project to **Required**. Project admins can't relax a requirement that the instance sets.
+要要求每个团队项目中每次发布前都必须通过审核，请把**需要审批**设为**始终需要**。要求单个项目进行审核，请选择**查看全部**并把相应项目设为**必须**。项目管理员无法放宽实例设置的要求。
 
-When the setting is off, users can't create or manage reviews. Turning the feature off also lifts the publish block for workflows that still have an open review. For how to submit, approve, and publish after you enable the feature, refer to [Workflow reviews](/build/manage-workflows/workflow-reviews/).
+该设置关闭时，用户无法创建或管理审核。关闭该功能还会解除对仍有未完成审核的工作流的发布封锁。启用该功能后如何提交、审批和发布，请参阅[工作流审核](/build/manage-workflows/workflow-reviews/)。
 
-## Enforce execution data redaction <a id="enforce-execution-data-redaction"></a>
+## 强制执行数据脱敏 <a id="enforce-execution-data-redaction"></a>
 
-You can enforce [execution data redaction](/deploy/host-n8n/configure-n8n/security/redact-execution-data/) for all workflows on the instance. Enforcement sets an instance-wide minimum redaction policy that individual workflow settings can't weaken.
+你可以对实例上的所有工作流强制执行[执行数据脱敏](/deploy/host-n8n/configure-n8n/security/redact-execution-data/)。强制执行会设置一条实例级的最低脱敏策略，单个工作流的设置不能把它放宽。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Data redaction enforcement is available on:
+数据脱敏强制执行适用于：
 
-* **n8n Cloud:** Enterprise
-* **Self-hosted:** Enterprise
+* **n8n Cloud**：Enterprise
+* **自托管**：Enterprise
 
-Available from n8n 2.26.0.
+自 n8n 2.26.0 起可用。
 :::
 
-To enforce data redaction:
+强制执行数据脱敏：
 
-1. Navigate to **Instance settings** > **Policies**.
-2. In the **Data redaction** section, toggle **Enforce data redaction** on.
-3. Under **Redact executions**, select the enforcement scope:
-   * **Production executions (Recommended)**: n8n redacts data from production executions in all workflows.
-   * **Manual and production executions**: n8n redacts data from both manual and production executions in all workflows.
-4. Confirm your choice in the dialog.
+1. 前往**实例设置** > **策略**。
+2. 在**数据脱敏**一节，打开**强制数据脱敏**。
+3. 在**脱敏执行**下，选择强制执行的范围：
+   * **生产执行（推荐）**：n8n 会脱敏所有工作流中生产执行的数据。
+   * **手动与生产执行**：n8n 会脱敏所有工作流中手动执行和生产执行的数据。
+4. 在对话框中确认你的选择。
 
-When you enable enforcement:
+启用强制执行后：
 
-* n8n redacts execution data for all workflows within the selected scope, including workflows that don't have redaction enabled in their own settings.
-* Users can't set workflow-level redaction settings weaker than the enforced scope. Workflows can still opt into stricter redaction, for example redacting manual executions when only production enforcement is active.
-* New workflows start with the enforced scope as their redaction policy.
+* n8n 会脱敏所选范围内所有工作流的执行数据，包括自身未开启脱敏的工作流。
+* 用户无法把工作流级脱敏设置得比强制范围更宽松。工作流仍可以选择更严格的脱敏，例如在只强制生产执行时对手动执行也脱敏。
+* 新建工作流会以强制范围作为自己的脱敏策略。
 
-Redaction enforcement requires an Enterprise license with the data redaction feature. For details on what redaction covers, revealing data, and permissions, refer to [Execution data redaction](/deploy/host-n8n/configure-n8n/security/redact-execution-data/).
+脱敏强制执行需要带数据脱敏功能的企业版许可证。脱敏覆盖范围、数据揭示和权限的详情，请参阅[执行数据脱敏](/deploy/host-n8n/configure-n8n/security/redact-execution-data/)。
 
-## Configure security policy with environment variables <a id="configure-security-policy-with-environment-variables"></a>
+## 用环境变量配置安全策略 <a id="configure-security-policy-with-environment-variables"></a>
 
-You can also manage security policy settings from environment variables instead of through the UI. This option is available from n8n 2.18.0. Set `N8N_SECURITY_POLICY_MANAGED_BY_ENV` to `true` and provide the variables below. See [Manage instance settings using environment variables](/deploy/host-n8n/configure-n8n/manage-settings-using-environment-variables/) for how the activation pattern works.
+除了通过 UI，你还可以用环境变量管理安全策略设置。该选项自 n8n 2.18.0 起可用。把 `N8N_SECURITY_POLICY_MANAGED_BY_ENV` 设为 `true` 并提供以下变量即可。激活机制的工作方式请参阅 [用环境变量管理实例设置](/deploy/host-n8n/configure-n8n/manage-settings-using-environment-variables/)。
 
-When `N8N_SECURITY_POLICY_MANAGED_BY_ENV` is `true`, the **Enforce two-factor authentication**, **Personal Space**, and **Data redaction** controls on this page become read-only.
+当 `N8N_SECURITY_POLICY_MANAGED_BY_ENV` 为 `true` 时，本页的**强制双因素认证**、**个人空间**和**数据脱敏**控件会变为只读。
 
-| Variable                                | Type                                                       | Default | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| 变量                                    | 类型                                                       | 默认值  | 说明                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | --------------------------------------- | ---------------------------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `N8N_SECURITY_POLICY_MANAGED_BY_ENV`    | Boolean                                                    | `false` | Set to `true` to manage the security policy from environment variables. When `true`, n8n applies the security policy variables on every startup and locks the matching UI controls.                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| `N8N_MFA_ENFORCED_ENABLED`              | Boolean                                                    | `false` | Whether to enforce two-factor authentication for all users (`true`) or not (`false`).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| `N8N_PERSONAL_SPACE_PUBLISHING_ENABLED` | Boolean                                                    | `true`  | Whether users can publish from their personal space (`true`) or not (`false`).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `N8N_PERSONAL_SPACE_SHARING_ENABLED`    | Boolean                                                    | `true`  | Whether users can share resources from their personal space (`true`) or not (`false`).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| `N8N_DATA_REDACTION_ENFORCEMENT_SCOPE`  | Enum string: `none`, `production`, `manual-and-production` | `none`  | <p>The minimum redaction scope that n8n enforces on every workflow:</p><ul><li><code>none</code>: n8n doesn't enforce redaction. Each workflow uses its own redaction settings.</li><li><code>production</code>: n8n redacts data from production executions.</li><li><code>manual-and-production</code>: n8n redacts data from manual and production executions.</li></ul><p>Requires an Enterprise license with the data redaction feature. When <code>N8N\_SECURITY\_POLICY\_MANAGED\_BY\_ENV</code> is <code>true</code>, n8n doesn't start if the value isn't one of these three. Available from n8n 2.50.7 and n8n 3.7.0.</p> |
+| `N8N_SECURITY_POLICY_MANAGED_BY_ENV`    | Boolean                                                    | `false` | 设为 `true` 即改用环境变量管理安全策略。为 `true` 时，n8n 会在每次启动时应用安全策略变量，并锁定对应的 UI 控件。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `N8N_MFA_ENFORCED_ENABLED`              | Boolean                                                    | `false` | 是否为所有用户强制启用双因素认证：是（`true`）或否（`false`）。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `N8N_PERSONAL_SPACE_PUBLISHING_ENABLED` | Boolean                                                    | `true`  | 用户能否从个人空间发布：能（`true`）或不能（`false`）。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `N8N_PERSONAL_SPACE_SHARING_ENABLED`    | Boolean                                                    | `true`  | 用户能否从个人空间共享资源：能（`true`）或不能（`false`）。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `N8N_DATA_REDACTION_ENFORCEMENT_SCOPE`  | Enum string: `none`, `production`, `manual-and-production` | `none`  | <p>n8n 对每个工作流强制执行的最低脱敏范围：</p><ul><li><code>none</code>：n8n 不强制脱敏，每个工作流使用自己的脱敏设置。</li><li><code>production</code>：n8n 脱敏生产执行的数据。</li><li><code>manual-and-production</code>：n8n 脱敏手动执行和生产执行的数据。</li></ul><p>需要带数据脱敏功能的企业版许可证。当 <code>N8N\_SECURITY\_POLICY\_MANAGED\_BY\_ENV</code> 为 <code>true</code> 时，取值不是这三者之一则 n8n 无法启动。自 n8n 2.50.7 和 n8n 3.7.0 起可用。</p> |
 
-## Related resources
+## 相关资源
 
-* [Security](/deploy/host-n8n/configure-n8n/security/)
-
+* [安全](/deploy/host-n8n/configure-n8n/security/)

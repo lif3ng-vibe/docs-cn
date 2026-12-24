@@ -1,48 +1,47 @@
 ---
-title: "Control telemetry"
-description: "Opt out of data telemetry collection on your n8n instance."
+title: "控制遥测"
+description: "退出 n8n 实例上的数据遥测收集。"
 ---
 
 
-Opt out of data telemetry collection on your n8n instance.
+退出 n8n 实例上的数据遥测收集。
 
-n8n collects anonymous telemetry data from self-hosted n8n installations. You can opt out of data telemetry collection.
+n8n 会从自托管的 n8n 安装中收集匿名遥测数据。你可以选择退出数据遥测收集。
 
-## Collected data <a id="collected-data"></a>
+## 收集的数据 <a id="collected-data"></a>
 
-Refer to [Privacy | Telemetry](/privacy-and-security/privacy/#遥测) for details on the data n8n collects.
+n8n 收集哪些数据的详情请参阅 [隐私 | 遥测](/privacy-and-security/privacy/#遥测)。
 
-## How collection works <a id="how-collection-works"></a>
+## 收集机制 <a id="how-collection-works"></a>
 
-n8n sends most data when events occur. Workflow execution counts and an instance pulse are sent periodically (every 6 hours).
+n8n 会在事件发生时发送大部分数据。工作流执行计数和实例心跳（instance pulse）则按周期发送（每 6 小时一次）。
 
-## Opting out of data collection <a id="opting-out-of-data-collection"></a>
+## 退出数据收集 <a id="opting-out-of-data-collection"></a>
 
-n8n enables telemetry collection by default. To disable it, configure the following environment variables.
+n8n 默认开启遥测收集。要禁用它，请配置以下环境变量。
 
-### Opt out of telemetry events <a id="opt-out-of-telemetry-events"></a>
+### 退出遥测事件 <a id="opt-out-of-telemetry-events"></a>
 
-To opt out of diagnostic telemetry, set the `N8N_DIAGNOSTICS_ENABLED` environment variable to false:
+要退出诊断遥测，请把 `N8N_DIAGNOSTICS_ENABLED` 环境变量设为 false：
 
 ```bash
 export N8N_DIAGNOSTICS_ENABLED=false
 ```
 
-### Opt out of checking for new versions of n8n <a id="opt-out-of-checking-for-new-versions-of-n8n"></a>
+### 退出检查 n8n 新版本 <a id="opt-out-of-checking-for-new-versions-of-n8n"></a>
 
-To opt out of version notifications, set the `N8N_VERSION_NOTIFICATIONS_ENABLED` environment variable to false:
+要退出版本通知，请把 `N8N_VERSION_NOTIFICATIONS_ENABLED` 环境变量设为 false：
 
 ```bash
 export N8N_VERSION_NOTIFICATIONS_ENABLED=false
 ```
 
-## Disable all connection to n8n servers <a id="disable-all-connection-to-n8n-servers"></a>
+## 禁用与 n8n 服务器的所有连接 <a id="disable-all-connection-to-n8n-servers"></a>
 
-To prevent all communication with n8n's servers, refer to [Isolate n8n](/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/isolate-n8n/).
+要阻断与 n8n 服务器的所有通信，请参阅[隔离 n8n](/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/isolate-n8n/)。
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-* [Security](/deploy/host-n8n/configure-n8n/security/): audit, harden, and restrict a self-hosted instance.
-* [Deployment environment variables](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/deployment/): More information on these environment variables.
-* [Configuration](/deploy/host-n8n/configure-n8n/basic-configuration/): How to set environment variables.
-
+* [安全](/deploy/host-n8n/configure-n8n/security/)：对自托管实例进行审计、加固和限制。
+* [部署环境变量](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/deployment/)：关于这些环境变量的更多信息。
+* [配置](/deploy/host-n8n/configure-n8n/basic-configuration/)：如何设置环境变量。

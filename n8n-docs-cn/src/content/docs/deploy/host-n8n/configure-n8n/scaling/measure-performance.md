@@ -1,59 +1,58 @@
 ---
-title: "Measure performance"
-description: "n8n performance and resource consumption benchmarking."
+title: "测量性能"
+description: "n8n 性能与资源消耗基准测试。"
 ---
 
 
-n8n performance and resource consumption benchmarking.
+n8n 性能与资源消耗基准测试。
 
-n8n can handle up to 220 workflow executions per second on a single instance, with the ability to scale up further by adding more instances.
+单实例下 n8n 每秒可处理多达 220 次工作流执行，还可以通过增加更多实例进一步扩容。
 
-This document outlines n8n's performance benchmarking. It describes the factors that affect performance, and includes two example benchmarks.
+本文档概述 n8n 的性能基准测试，介绍影响性能的因素，并包含两个基准测试示例。
 
-## Performance factors <a id="performance-factors"></a>
+## 性能因素 <a id="performance-factors"></a>
 
-The performance of n8n depends on factors including:
+n8n 的性能取决于以下因素：
 
-* The workflow type
-* The resources available to n8n
-* How you configure n8n's scaling options
+* 工作流类型
+* n8n 可用的资源
+* n8n 扩缩容选项的配置方式
 
-## Run your own benchmarking <a id="run-your-own-benchmarking"></a>
+## 自行运行基准测试 <a id="run-your-own-benchmarking"></a>
 
-To get an accurate estimate for your use case, run n8n's [benchmarking framework](https://github.com/n8n-io/n8n/tree/master/packages/quality/efficiency/scale/benchmark). The repository contains more information about the benchmarking.
+要为你的使用场景获得准确的估算，请运行 n8n 的[基准测试框架](https://github.com/n8n-io/n8n/tree/master/packages/quality/efficiency/scale/benchmark)。该仓库包含关于基准测试的更多信息。
 
-## Example: Single instance performance <a id="example-single-instance-performance"></a>
+## 示例：单实例性能 <a id="example-single-instance-performance"></a>
 
-This test measures how response time increases as requests per second increase. It looks at the response time when calling the Webhook Trigger node.
+该测试测量响应时间如何随每秒请求数的增加而上升，考察的是调用 Webhook 触发器节点时的响应时间。
 
-Setup:
+测试环境：
 
-* Hardware: ECS c5a.large instance (4GB RAM)
-* n8n setup: Single n8n instance (running in main mode, with Postgres database)
-* Workflow: Webhook Trigger node, Edit Fields node
+* 硬件：ECS c5a.large 实例（4GB 内存）
+* n8n 配置：单个 n8n 实例（以 main 模式运行，使用 Postgres 数据库）
+* 工作流：Webhook 触发器节点、Edit Fields 节点
 
-<figure><img src="/img/0yNTAucG5n-benchmarking-single-instance-100-250.png" alt=""><figcaption><p>This graph shows the percentage of requests to the Webhook Trigger node getting a response within 100 seconds, and how that varies with load. Under higher loads n8n usually still processes the data, but takes over 100s to respond.</p></figcaption></figure>
+<figure><img src="/img/0yNTAucG5n-benchmarking-single-instance-100-250.png" alt=""><figcaption><p>此图展示了 Webhook 触发器节点收到的请求中有多少比例能在 100 秒内收到响应，以及该比例如何随负载变化。在高负载下，n8n 通常仍会处理数据，但响应时间会超过 100 秒。</p></figcaption></figure>
 
-## Example: Multi-instance performance <a id="example-multi-instance-performance"></a>
+## 示例：多实例性能 <a id="example-multi-instance-performance"></a>
 
-This test measures how response time increases as requests per second increase. It looks at the response time when calling the Webhook Trigger node.
+该测试测量响应时间如何随每秒请求数的增加而上升，考察的是调用 Webhook 触发器节点时的响应时间。
 
-Setup:
+测试环境：
 
-* Hardware: seven ECS c5a.4xlarge instances (8GB RAM each)
-* n8n setup: two webhook instances, four worker instances, one database instance (MySQL), one main instance running n8n and Redis
-* Workflow: Webhook Trigger node, Edit Fields node
-* Multi-instance setups use [Queue mode](/deploy/host-n8n/configure-n8n/scaling/enable-queue-mode/)
+* 硬件：七台 ECS c5a.4xlarge 实例（每台 8GB 内存）
+* n8n 配置：两个 Webhook 实例、四个 worker 实例、一个数据库实例（MySQL）、一个运行 n8n 和 Redis 的 main 实例
+* 工作流：Webhook 触发器节点、Edit Fields 节点
+* 多实例部署使用[队列模式](/deploy/host-n8n/configure-n8n/scaling/enable-queue-mode/)
 
-<figure><img src="/img/I1MDAucG5n-benchmarking-multi-instance-500-2500.png" alt=""><figcaption><p>This graph shows the percentage of requests to the Webhook Trigger node getting a response within 100 seconds, and how that varies with load. Under higher loads n8n usually still processes the data, but takes over 100s to respond.</p></figcaption></figure>
+<figure><img src="/img/I1MDAucG5n-benchmarking-multi-instance-500-2500.png" alt=""><figcaption><p>此图展示了 Webhook 触发器节点收到的请求中有多少比例能在 100 秒内收到响应，以及该比例如何随负载变化。在高负载下，n8n 通常仍会处理数据，但响应时间会超过 100 秒。</p></figcaption></figure>
 
-## Related resources
+## 相关资源
 
-* [Scaling](/deploy/host-n8n/configure-n8n/scaling/)
-* [Enable queue mode](/deploy/host-n8n/configure-n8n/scaling/enable-queue-mode/)
-* [Control concurrency](/deploy/host-n8n/configure-n8n/scaling/control-concurrency/)
-* [Manage execution data](/deploy/host-n8n/configure-n8n/scaling/manage-execution-data/)
-* [Handle binary data](/deploy/host-n8n/configure-n8n/scaling/handle-binary-data/)
-* [Use external storage](/deploy/host-n8n/configure-n8n/scaling/use-external-storage/)
-* [Fix memory issues](/deploy/host-n8n/configure-n8n/scaling/fix-memory-issues/)
-
+* [扩缩容](/deploy/host-n8n/configure-n8n/scaling/)
+* [启用队列模式](/deploy/host-n8n/configure-n8n/scaling/enable-queue-mode/)
+* [控制并发](/deploy/host-n8n/configure-n8n/scaling/control-concurrency/)
+* [管理执行数据](/deploy/host-n8n/configure-n8n/scaling/manage-execution-data/)
+* [处理二进制数据](/deploy/host-n8n/configure-n8n/scaling/handle-binary-data/)
+* [使用外部存储](/deploy/host-n8n/configure-n8n/scaling/use-external-storage/)
+* [解决内存问题](/deploy/host-n8n/configure-n8n/scaling/fix-memory-issues/)

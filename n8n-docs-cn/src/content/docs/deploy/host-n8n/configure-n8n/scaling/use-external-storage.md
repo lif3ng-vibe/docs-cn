@@ -1,42 +1,42 @@
 ---
-title: "Use external storage"
-description: "External storage of binary data and execution data for your n8n instance."
+title: "使用外部存储"
+description: "为 n8n 实例在外部存储二进制数据和执行数据。"
 ---
 
 
-External storage of binary data and execution data for your n8n instance.
+为你的 n8n 实例在外部存储二进制数据和执行数据。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-External storage is available on:
+外部存储适用于：
 
-* **Self-hosted:** Business, Enterprise
+* **自托管**：Business、Enterprise
 
-It isn't available on n8n Cloud.
+n8n Cloud 不提供此功能。
 :::
 
-n8n can store binary data and execution data produced by workflow executions externally. This feature is useful to avoid relying on the database or filesystem for storing large amounts of data.
+n8n 可以把工作流执行产生的二进制数据和执行数据存储在外部。当你不想依赖数据库或文件系统存放大量数据时，这个功能很有用。
 
-## Storing n8n's binary data in S3 <a id="storing-n8ns-binary-data-in-s3"></a>
+## 将 n8n 的二进制数据存入 S3 <a id="storing-n8ns-binary-data-in-s3"></a>
 
-n8n supports [AWS S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html) as an external store for binary data produced by workflow executions. You can use other S3-compatible services like Cloudflare R2 and Backblaze B2, but n8n doesn't officially support these.
+n8n 支持 [AWS S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html) 作为外部存储，存放工作流执行产生的二进制数据。你也可以使用其他 S3 兼容服务，如 Cloudflare R2 和 Backblaze B2，但 n8n 不官方支持这些服务。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-S3 binary data storage is available on:
+S3 二进制数据存储适用于：
 
-* **Self-hosted:** Business, Enterprise
+* **自托管**：Business、Enterprise
 
-It isn't available on n8n Cloud.
+n8n Cloud 不提供此功能。
 
-Activate your [license key](/deploy/host-n8n/configure-n8n/manage-your-license/) before you enable external storage. n8n won't start in `s3` binary data mode without a valid license: set `N8N_DEFAULT_BINARY_DATA_MODE` to another mode or upgrade your plan.
+启用外部存储之前，请先激活你的[许可证密钥](/deploy/host-n8n/configure-n8n/manage-your-license/)。没有有效许可证时，n8n 无法以 `s3` 二进制数据模式启动：请把 `N8N_DEFAULT_BINARY_DATA_MODE` 设为其他模式，或升级套餐。
 :::
 
-### Setup <a id="setup"></a>
+### 配置 <a id="setup"></a>
 
-Create and configure a bucket following the [AWS documentation](https://docs.aws.amazon.com/AmazonS3/latest/userguide/creating-bucket.html). You can use the following policy, replacing `<bucket-name>` with the name of the bucket you created:
+按照 [AWS 文档](https://docs.aws.amazon.com/AmazonS3/latest/userguide/creating-bucket.html)创建并配置一个桶（bucket）。你可以使用以下策略，把 `<bucket-name>` 替换成你创建的桶的名称：
 
 ```json
 {
@@ -52,11 +52,11 @@ Create and configure a bucket following the [AWS documentation](https://docs.aws
 }
 ```
 
-Set a bucket-level lifecycle configuration so that S3 automatically deletes old binary data. n8n delegates pruning of binary data to S3, so setting a lifecycle configuration is required unless you want to preserve binary data indefinitely.
+设置桶级别的生命周期配置，让 S3 自动删除旧的二进制数据。n8n 把二进制数据的清理委托给 S3，因此除非你想无限期保留二进制数据，否则必须设置生命周期配置。
 
-If the bucket also holds execution data, read [Lifecycle rules when binary data and execution data share storage](#lifecycle-rules-when-binary-data-and-execution-data-share-storage) before you add a rule.
+如果桶里还存放执行数据，添加规则前请先阅读[二进制数据与执行数据共用存储时的生命周期规则](#二进制数据与执行数据共用存储时的生命周期规则)。
 
-Once you finish creating the bucket, you will have a host, bucket name and region, and an access key ID and secret access key. You need to set them in n8n's environment:
+桶创建完成后，你会得到主机地址、桶名称和区域，以及访问密钥 ID 和秘密访问密钥。需要在 n8n 的环境中设置它们：
 
 ```sh
 export N8N_EXTERNAL_STORAGE_S3_HOST=... # example: s3.us-east-1.amazonaws.com
@@ -67,23 +67,23 @@ export N8N_EXTERNAL_STORAGE_S3_ACCESS_SECRET=...
 ```
 
 :::note
-**No region**
+**无区域**
 
-If your provider doesn't require a region, you can set `N8N_EXTERNAL_STORAGE_S3_BUCKET_REGION` to `'auto'`.
+如果你的服务商不要求区域，可以把 `N8N_EXTERNAL_STORAGE_S3_BUCKET_REGION` 设为 `'auto'`。
 :::
 
-## Validate and update your S3 bucket region format (from n8n 2.6.4) <a id="validate-and-update-your-s3-bucket-region-format-v264-onward"></a>
+## 校验并更新你的 S3 桶区域格式（自 n8n 2.6.4 起） <a id="validate-and-update-your-s3-bucket-region-format-v264-onward"></a>
 
-Starting from n8n 2.6.4, the value of the environment variable `N8N_EXTERNAL_STORAGE_S3_BUCKET_REGION` must meet these conditions:
+自 n8n 2.6.4 起，环境变量 `N8N_EXTERNAL_STORAGE_S3_BUCKET_REGION` 的取值必须满足以下条件：
 
-* Only contain alphanumeric characters (`a-z`, `A-Z`, `0-9`) and hyphens (`-`).
-* Not contain underscores (`_`) or other special characters.
+* 只能包含字母数字字符（`a-z`、`A-Z`、`0-9`）和连字符（`-`）。
+* 不能包含下划线（`_`）或其他特殊字符。
 
-If these conditions are not met, n8n will fail startup with connection errors even if the storage endpoint is reachable and was previously working in older versions.
+不满足这些条件时，即使存储端点可达、且在旧版本中原本工作正常，n8n 也会因连接错误而启动失败。
 
-If S3 connection fails after upgrading n8n to 2.6.4, verify your region value matches these conditions and redeploy n8n.
+如果升级到 n8n 2.6.4 后 S3 连接失败，请检查你的区域取值是否符合这些条件，然后重新部署 n8n。
 
-Tell n8n to store binary data in S3:
+让 n8n 把二进制数据存入 S3：
 
 ```sh
 export N8N_AVAILABLE_BINARY_DATA_MODES=filesystem,s3
@@ -91,171 +91,170 @@ export N8N_DEFAULT_BINARY_DATA_MODE=s3
 ```
 
 :::note
-**Auth autodetection**
+**自动检测认证**
 
-To automatically detect credentials to authenticate your S3 calls, set `N8N_EXTERNAL_STORAGE_S3_AUTH_AUTO_DETECT` to `true`. This will use the default [credential provider chain](https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/setting-credentials-node.html#credchain).
+要自动检测用于 S3 调用认证的凭据，请把 `N8N_EXTERNAL_STORAGE_S3_AUTH_AUTO_DETECT` 设为 `true`。这将使用默认的[凭据提供程序链](https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/setting-credentials-node.html#credchain)。
 :::
 
-Restart the server to load the new configuration.
+重启服务器以加载新配置。
 
-### Usage <a id="usage"></a>
+### 用法 <a id="usage"></a>
 
-After you enable S3, n8n writes and reads any new binary data to and from the S3 bucket. n8n writes binary data to your S3 bucket in this format:
+启用 S3 后，n8n 会把所有新的二进制数据写入 S3 桶并从中读取。n8n 按以下格式把二进制数据写入你的 S3 桶：
 
 ```
 workflows/<workflow-id>/executions/<execution-id>/binary_data/<binary-file-id>
 ```
 
-n8n continues to read older binary data stored in the filesystem from the filesystem, if `filesystem` remains listed as an option in `N8N_AVAILABLE_BINARY_DATA_MODES`.
+只要 `filesystem` 仍列在 `N8N_AVAILABLE_BINARY_DATA_MODES` 中，先前存放在文件系统里的旧二进制数据就会继续从文件系统读取。
 
-If you store binary data in S3 and later switch to filesystem mode, the instance continues to read any data stored in S3, as long as `s3` remains listed in `N8N_AVAILABLE_BINARY_DATA_MODES` and your S3 credentials remain valid.
-
-:::note
-**Binary data pruning**
-
-Binary data pruning operates on the active binary data mode. For example, if your instance stored data in S3, and you later switched to filesystem mode, n8n only prunes binary data in the filesystem. This may change in future.
-:::
-
-### Upgrade best practices for S3 storage <a id="upgrade-best-practices-for-s3-storage"></a>
-
-When using S3 or S3-compatible storage:
-
-1. Upgrade all n8n components (main, worker, runner) to the same version simultaneously to avoid protocol incompatibilities.
-2. For on-premise or S3-compatible storage over HTTP, set `N8N_EXTERNAL_STORAGE_S3_PROTOCOL=http` and include the protocol in the host configuration.
-3. Use only supported environment variable names: for access key, use `N8N_EXTERNAL_STORAGE_S3_ACCESS_KEY`.
-
-Newer n8n versions have stricter validation and protocol handling. Older configurations may need updates after upgrading.
-
-## Storing n8n's binary data in Azure Blob Storage
-
-n8n supports [Azure Blob Storage](https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-introduction) as an external store for binary data produced by workflow executions. This uses the same Azure Blob configuration as [external execution data storage](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/external-data-storage/#azure-blob-storage), so a single container can hold both binary data and execution data.
+如果你把二进制数据存入 S3 后又切换到 filesystem 模式，只要 `s3` 仍列在 `N8N_AVAILABLE_BINARY_DATA_MODES` 中且 S3 凭据仍有效，实例就会继续读取存放在 S3 中的数据。
 
 :::note
-**Feature availability**
+**二进制数据清理**
 
-Azure Blob Storage for binary data is available on:
-
-* **Self-hosted:** Business, Enterprise
-
-It isn't available on n8n Cloud.
-
-Activate your [license key](/deploy/host-n8n/configure-n8n/manage-your-license/) before you enable external storage. n8n won't start in `azure` binary data mode without a valid license: set `N8N_DEFAULT_BINARY_DATA_MODE` to another mode or upgrade your plan.
+二进制数据清理只作用于当前启用的二进制数据模式。例如，实例曾把数据存到 S3，后来切换到 filesystem 模式，那么 n8n 只会清理 filesystem 中的二进制数据。未来这一点可能会改变。
 :::
 
-### Azure setup
+### S3 存储的升级最佳实践 <a id="upgrade-best-practices-for-s3-storage"></a>
 
-Create a blob container in your Azure storage account following the [Azure documentation](https://learn.microsoft.com/en-us/azure/storage/blobs/storage-quickstart-blobs-portal).
+使用 S3 或 S3 兼容存储时：
 
-Set the container name in n8n's environment. `N8N_EXTERNAL_STORAGE_AZURE_CONTAINER_NAME` is always required:
+1. 同时把所有 n8n 组件（main、worker、runner）升级到同一版本，避免协议不兼容。
+2. 对于本地部署或走 HTTP 的 S3 兼容存储，设置 `N8N_EXTERNAL_STORAGE_S3_PROTOCOL=http`，并在主机配置中带上协议。
+3. 只使用受支持的环境变量名：访问密钥请使用 `N8N_EXTERNAL_STORAGE_S3_ACCESS_KEY`。
+
+较新的 n8n 版本有更严格的校验和协议处理。旧配置在升级后可能需要更新。
+
+## 将 n8n 的二进制数据存入 Azure Blob Storage
+
+n8n 支持 [Azure Blob Storage](https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-introduction) 作为外部存储，存放工作流执行产生的二进制数据。它与[外部执行数据存储](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/external-data-storage/#azure-blob-storage)使用同一套 Azure Blob 配置，因此同一个容器可以同时存放二进制数据和执行数据。
+
+:::note
+**功能可用性**
+
+用于二进制数据的 Azure Blob Storage 适用于：
+
+* **自托管**：Business、Enterprise
+
+n8n Cloud 不提供此功能。
+
+启用外部存储之前，请先激活你的[许可证密钥](/deploy/host-n8n/configure-n8n/manage-your-license/)。没有有效许可证时，n8n 无法以 `azure` 二进制数据模式启动：请把 `N8N_DEFAULT_BINARY_DATA_MODE` 设为其他模式，或升级套餐。
+:::
+
+### Azure 配置
+
+按照 [Azure 文档](https://learn.microsoft.com/en-us/azure/storage/blobs/storage-quickstart-blobs-portal)在 Azure 存储账户中创建一个 blob 容器。
+
+在 n8n 的环境中设置容器名称。`N8N_EXTERNAL_STORAGE_AZURE_CONTAINER_NAME` 始终必填：
 
 ```sh
 export N8N_EXTERNAL_STORAGE_AZURE_CONTAINER_NAME=...
 ```
 
-For authentication, n8n supports a connection string, an account name and key, or managed identity (`DefaultAzureCredential`). Refer to [External data storage environment variables | Azure Blob Storage](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/external-data-storage/#azure-blob-storage) for the full list of authentication variables and the order in which n8n checks them.
+认证方面，n8n 支持连接字符串、账户名和密钥，或托管标识（`DefaultAzureCredential`）。完整的认证变量列表及 n8n 检查它们的顺序，请参阅 [外部数据存储环境变量 | Azure Blob Storage](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/external-data-storage/#azure-blob-storage)。
 
-n8n delegates pruning of binary data to Azure, so set a [lifecycle management policy](https://learn.microsoft.com/en-us/azure/storage/blobs/lifecycle-management-overview) to automatically delete old binary data. Setting a lifecycle policy is required unless you want to preserve binary data indefinitely. You set the policy on the storage account. A rule without a `prefixMatch` applies to all blobs in the account, so scope each rule to your container with a `prefixMatch` that starts with the container name.
+n8n 把二进制数据的清理委托给 Azure，因此请设置[生命周期管理策略](https://learn.microsoft.com/en-us/azure/storage/blobs/lifecycle-management-overview)来自动删除旧的二进制数据。除非你想无限期保留二进制数据，否则必须设置生命周期策略。策略设置在存储账户上。没有 `prefixMatch` 的规则会作用于账户中的所有 blob，因此请用以容器名开头的 `prefixMatch` 把每条规则限定到你的容器。
 
-If the container also holds execution data, read [Lifecycle rules when binary data and execution data share storage](#lifecycle-rules-when-binary-data-and-execution-data-share-storage) before you add a policy.
+如果容器里还存放执行数据，添加策略前请先阅读[二进制数据与执行数据共用存储时的生命周期规则](#二进制数据与执行数据共用存储时的生命周期规则)。
 
-Tell n8n to store binary data in Azure Blob Storage:
+让 n8n 把二进制数据存入 Azure Blob Storage：
 
 ```sh
 export N8N_AVAILABLE_BINARY_DATA_MODES=filesystem,azure
 export N8N_DEFAULT_BINARY_DATA_MODE=azure
 ```
 
-Restart the server to load the new configuration.
+重启服务器以加载新配置。
 
-### Azure usage
+### Azure 用法
 
-After you enable Azure Blob Storage, n8n writes and reads any new binary data to and from the container. n8n writes binary data to your container in this format:
+启用 Azure Blob Storage 后，n8n 会把所有新的二进制数据写入容器并从中读取。n8n 按以下格式把二进制数据写入你的容器：
 
 ```
 workflows/<workflow-id>/executions/<execution-id>/binary_data/<binary-file-id>
 ```
 
-n8n continues to read older binary data stored in the filesystem from the filesystem, if `filesystem` remains listed as an option in `N8N_AVAILABLE_BINARY_DATA_MODES`.
+只要 `filesystem` 仍列在 `N8N_AVAILABLE_BINARY_DATA_MODES` 中，先前存放在文件系统里的旧二进制数据就会继续从文件系统读取。
 
-If you store binary data in Azure Blob Storage and later switch to filesystem mode, the instance continues to read any data stored in Azure, as long as `azure` remains listed in `N8N_AVAILABLE_BINARY_DATA_MODES` and your Azure credentials remain valid.
+如果你把二进制数据存入 Azure Blob Storage 后又切换到 filesystem 模式，只要 `azure` 仍列在 `N8N_AVAILABLE_BINARY_DATA_MODES` 中且 Azure 凭据仍有效，实例就会继续读取存放在 Azure 中的数据。
 
-## Storing n8n's execution data in S3
+## 将 n8n 的执行数据存入 S3
 
-n8n can also store execution data in S3.
+n8n 也可以把执行数据存入 S3。
 
-Configure the S3 bucket and credentials as described in the binary data [setup](#setup) section, then tell n8n to store execution data in S3:
+按二进制数据的[配置](#setup)一节所述配好 S3 桶和凭据，然后让 n8n 把执行数据存入 S3：
 
 ```sh
 export N8N_EXECUTION_DATA_STORAGE_MODE=s3
 ```
 
-In [queue mode](/deploy/host-n8n/configure-n8n/scaling/enable-queue-mode/), set `N8N_EXECUTION_DATA_STORAGE_MODE` and the `N8N_EXTERNAL_STORAGE_S3_*` variables on all instances, including workers.
+在[队列模式](/deploy/host-n8n/configure-n8n/scaling/enable-queue-mode/)下，请在所有实例（包括 worker）上设置 `N8N_EXECUTION_DATA_STORAGE_MODE` 和 `N8N_EXTERNAL_STORAGE_S3_*` 变量。
 
 :::caution
-**License required to start**
+**启动需要许可证**
 
-S3 execution data storage requires a Business or Enterprise plan with an active [license key](/deploy/host-n8n/configure-n8n/manage-your-license/). If you set `N8N_EXECUTION_DATA_STORAGE_MODE=s3` without a valid license, n8n won't start. To start n8n again, switch the mode back to `database` or `filesystem`, or restore a valid license.
+S3 执行数据存储需要带有效[许可证密钥](/deploy/host-n8n/configure-n8n/manage-your-license/)的 Business 或 Enterprise 套餐。在没有有效许可证的情况下设置 `N8N_EXECUTION_DATA_STORAGE_MODE=s3`，n8n 将无法启动。要让 n8n 重新启动，请把模式切回 `database` 或 `filesystem`，或恢复有效的许可证。
 :::
 
-After you enable S3 execution data storage, n8n writes the data of any new execution to your S3 bucket in this format:
+启用 S3 执行数据存储后，n8n 会按以下格式把每次新执行的数据写入你的 S3 桶：
 
 ```
 workflows/<workflow-id>/executions/<execution-id>/execution_data/bundle.json
 ```
 
-n8n records where each execution's data is stored, so switching modes is non-destructive. Older executions stay readable from the database or filesystem, and if you later switch back to another mode, executions stored in S3 stay readable as long as the bucket remains configured.
+n8n 会记录每次执行的数据存放在哪里，因此切换模式不会破坏数据。旧的执行仍可从数据库或文件系统读取；之后即使切换回其他模式，只要桶配置仍在，存入 S3 的执行也保持可读。
 
-n8n prunes execution data in S3 itself, using the standard [executions pruning](/deploy/host-n8n/configure-n8n/scaling/manage-execution-data/#enable-executions-pruning) settings (the `EXECUTIONS_DATA_*` variables). Unlike binary data, execution data doesn't rely on an S3 lifecycle rule. Don't add a lifecycle rule for execution data, as it could delete data that n8n still references.
+n8n 自行清理 S3 中的执行数据，使用标准的[执行记录清理](/deploy/host-n8n/configure-n8n/scaling/manage-execution-data/#enable-executions-pruning)设置（即 `EXECUTIONS_DATA_*` 变量）。与二进制数据不同，执行数据不依赖 S3 生命周期规则。不要为执行数据添加生命周期规则，否则可能删除 n8n 仍在引用的数据。
 
-If you deploy n8n on AWS using the [terraform-aws-n8n](https://github.com/n8n-io/terraform-aws-n8n) module, see [Configure Enterprise features on AWS](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-aws-with-terraform/use-enterprise-features-on-aws/#execution-data-in-s3) for the module-specific setup.
+如果你使用 [terraform-aws-n8n](https://github.com/n8n-io/terraform-aws-n8n) 模块在 AWS 上部署 n8n，模块专属的配置方法请参阅 [在 AWS 上配置企业版功能](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-aws-with-terraform/use-enterprise-features-on-aws/#execution-data-in-s3)。
 
-To expire binary data in a bucket that also holds execution data, read [Lifecycle rules when binary data and execution data share storage](#lifecycle-rules-when-binary-data-and-execution-data-share-storage).
+要在同时存放执行数据的桶中让二进制数据过期，请阅读[二进制数据与执行数据共用存储时的生命周期规则](#二进制数据与执行数据共用存储时的生命周期规则)。
 
-## Lifecycle rules when binary data and execution data share storage
+## 二进制数据与执行数据共用存储时的生命周期规则
 
-When you store both binary data and execution data with the same provider, they share one S3 bucket (`N8N_EXTERNAL_STORAGE_S3_BUCKET_NAME`) or Azure container (`N8N_EXTERNAL_STORAGE_AZURE_CONTAINER_NAME`). Both data types sit under the same prefix for each execution:
+当你用同一个服务商存放二进制数据和执行数据时，两者共用同一个 S3 桶（`N8N_EXTERNAL_STORAGE_S3_BUCKET_NAME`）或 Azure 容器（`N8N_EXTERNAL_STORAGE_AZURE_CONTAINER_NAME`）。两类数据在同一执行下位于相同的前缀之下：
 
 ```
 workflows/<workflow-id>/executions/<execution-id>/binary_data/<binary-file-id>
 workflows/<workflow-id>/executions/<execution-id>/execution_data/bundle.json
 ```
 
-S3 key-prefix filters and Azure `prefixMatch` filters match from the start of the object name. On Azure, the prefix also starts with the container name. No single prefix covers all binary data without also covering execution data, and n8n doesn't tag objects by data type. As a result, a lifecycle rule for the whole bucket or container can expire both data types.
+S3 的键前缀过滤器和 Azure 的 `prefixMatch` 过滤器都从对象名开头开始匹配。在 Azure 上，前缀还以容器名开头。没有任何单一前缀能只覆盖全部二进制数据而不覆盖执行数据，n8n 也不会按数据类型给对象打标签。因此，作用于整个桶或容器的生命周期规则可能让两类数据同时过期。
 
-### Expire binary data when execution data stays in the database or filesystem
+### 执行数据保留在数据库或文件系统时让二进制数据过期
 
-If execution data stays in the database or on the filesystem, n8n doesn't write new execution data to the bucket or container. A lifecycle rule scoped to the `workflows/` prefix can then expire binary data from executions:
+如果执行数据保留在数据库或文件系统中，n8n 就不会把新的执行数据写入桶或容器。此时，限定在 `workflows/` 前缀的生命周期规则可以让来自执行的二进制数据过期：
 
-* **S3:** set the rule's prefix filter to `workflows/`.
-* **Azure:** set `prefixMatch` to `<container-name>/workflows/`. Without a `prefixMatch`, the rule applies to all blobs in the storage account, not only the container.
+* **S3**：把规则的前缀过滤器设为 `workflows/`。
+* **Azure**：把 `prefixMatch` 设为 `<container-name>/workflows/`。不设 `prefixMatch` 时，规则会作用于存储账户中的所有 blob，而不只是该容器。
 
-This approach has these limits:
+这种做法有以下局限：
 
-* The bucket or container can still hold execution data from an earlier setup. Switching `N8N_EXECUTION_DATA_STORAGE_MODE` doesn't move existing execution data. A lifecycle rule can delete data that n8n still references, so check for `execution_data/` objects before you add the rule.
-* Lifecycle rules use object timestamps, not execution completion times. n8n measures execution age from when the execution finished, and it can write binary data earlier. Setting the expiry age to match `EXECUTIONS_DATA_MAX_AGE` doesn't guarantee that binary data stays available for every execution that n8n keeps. A shorter age can delete binary data for executions that n8n still keeps.
-* [Executions pruning](/deploy/host-n8n/configure-n8n/scaling/manage-execution-data/#enable-executions-pruning) skips annotated executions and executions with the `new`, `running`, or `waiting` status. These executions can stay in n8n longer than any expiry age, and lose their binary data when the rule expires it.
-* Not all binary data comes from executions. n8n stores Chat Hub and agent attachments in the same bucket or container, under the `chat-hub/` and `agents/` prefixes. These files don't depend on execution age, and n8n still references them. A rule for the whole bucket or container also expires them, so scope the rule to `workflows/`.
+* 桶或容器里可能还残留早期配置的执行数据。切换 `N8N_EXECUTION_DATA_STORAGE_MODE` 不会移动已有的执行数据。生命周期规则可能删除 n8n 仍在引用的数据，因此添加规则前请先检查是否存在 `execution_data/` 对象。
+* 生命周期规则依据对象时间戳，而不是执行完成时间。n8n 从执行完成时起计算执行年龄，而二进制数据可能写入得更早。把过期年龄设成与 `EXECUTIONS_DATA_MAX_AGE` 一致，并不能保证 n8n 保留的每次执行其二进制数据都仍然可用。过期年龄设得太短，可能删掉 n8n 仍保留的执行的二进制数据。
+* [执行记录清理](/deploy/host-n8n/configure-n8n/scaling/manage-execution-data/#enable-executions-pruning)会跳过已标注的执行以及状态为 `new`、`running` 或 `waiting` 的执行。这些执行在 n8n 中保留的时间可能超过任何过期年龄，却在规则到期时丢失二进制数据。
+* 并非所有二进制数据都来自执行。n8n 会把 Chat Hub 和智能体的附件存放在同一个桶或容器中，位于 `chat-hub/` 和 `agents/` 前缀下。这些文件不取决于执行年龄，且 n8n 仍在引用它们。作用于整个桶或容器的规则也会让它们过期，因此请把规则限定在 `workflows/`。
 
-### Expire binary data when execution data is also in object storage
+### 执行数据同样存放在对象存储时让二进制数据过期
 
-If you set `N8N_EXECUTION_DATA_STORAGE_MODE` to `s3` or `azure` and store binary data with the same provider, n8n doesn't provide a lifecycle configuration that expires only binary data. Don't add a lifecycle rule that expires current objects in the bucket or container, because it also expires execution data that n8n still references.
+如果你把 `N8N_EXECUTION_DATA_STORAGE_MODE` 设为 `s3` 或 `azure`，并且把二进制数据也存在同一个服务商处，n8n 不提供只让二进制数据过期的生命周期配置。不要添加让桶或容器中当前对象过期的生命周期规则，因为它也会让 n8n 仍在引用的执行数据过期。
 
-Keeping execution data in the database avoids storing execution bundles alongside binary data.
+把执行数据保留在数据库中，可以避免执行数据包与二进制数据存放在一起。
 
-### Object versioning and lifecycle rules
+### 对象版本控制与生命周期规则
 
-With versioning on, objects that expire or that n8n deletes stay as older versions, and you keep paying to store them. Cleaning up older versions is separate from expiring current objects:
+开启版本控制后，过期或被 n8n 删除的对象会以旧版本的形式留存，而你仍需为存储它们付费。清理旧版本与让当前对象过期是两件独立的事：
 
-* **S3:** n8n deletes objects without a version ID, which adds a delete marker in a versioned bucket. Add a `NoncurrentVersionExpiration` rule to remove older versions. See [S3 lifecycle configuration elements](https://docs.aws.amazon.com/AmazonS3/latest/userguide/intro-lifecycle-rules.html).
-* **Azure:** blob versioning is a storage account setting, and lifecycle policies apply to the whole storage account. Add an action for previous versions, and scope the rule with a `prefixMatch` that starts with your container name and a slash, for example `<container-name>/`. See [Azure lifecycle policy structure](https://learn.microsoft.com/en-us/azure/storage/blobs/lifecycle-management-policy-structure).
+* **S3**：n8n 删除对象时不带版本 ID，这会在启用版本控制的桶中添加一个删除标记。请添加 `NoncurrentVersionExpiration` 规则来移除旧版本。参阅 [S3 生命周期配置元素](https://docs.aws.amazon.com/AmazonS3/latest/userguide/intro-lifecycle-rules.html)。
+* **Azure**：blob 版本控制是存储账户级设置，生命周期策略作用于整个存储账户。请添加针对以前版本的操作，并用以容器名加斜杠开头的 `prefixMatch` 限定规则范围，例如 `<container-name>/`。参阅 [Azure 生命周期策略结构](https://learn.microsoft.com/en-us/azure/storage/blobs/lifecycle-management-policy-structure)。
 
-## Related resources
+## 相关资源
 
-* [Scaling](/deploy/host-n8n/configure-n8n/scaling/)
-* [Measure performance](/deploy/host-n8n/configure-n8n/scaling/measure-performance/)
-* [Enable queue mode](/deploy/host-n8n/configure-n8n/scaling/enable-queue-mode/)
-* [Control concurrency](/deploy/host-n8n/configure-n8n/scaling/control-concurrency/)
-* [Manage execution data](/deploy/host-n8n/configure-n8n/scaling/manage-execution-data/)
-* [Handle binary data](/deploy/host-n8n/configure-n8n/scaling/handle-binary-data/)
-* [Fix memory issues](/deploy/host-n8n/configure-n8n/scaling/fix-memory-issues/)
-
+* [扩缩容](/deploy/host-n8n/configure-n8n/scaling/)
+* [测量性能](/deploy/host-n8n/configure-n8n/scaling/measure-performance/)
+* [启用队列模式](/deploy/host-n8n/configure-n8n/scaling/enable-queue-mode/)
+* [控制并发](/deploy/host-n8n/configure-n8n/scaling/control-concurrency/)
+* [管理执行数据](/deploy/host-n8n/configure-n8n/scaling/manage-execution-data/)
+* [处理二进制数据](/deploy/host-n8n/configure-n8n/scaling/handle-binary-data/)
+* [解决内存问题](/deploy/host-n8n/configure-n8n/scaling/fix-memory-issues/)

@@ -58,7 +58,7 @@ On self-hosted instances, an instance owner or admin can configure the connectio
 
 n8n Cloud manages the sandbox connection. If environment variables configure a self-hosted connection, the page shows **Found in server configuration** without edit controls. If that connection is configured but the sandbox is off, select **Enable sandbox**.
 
-For environment variables and module requirements, see [Enable agents on self-hosted n8n](/deploy/host-n8n/configure-n8n/set-up-n8n-assistant/#enable-agents).
+For environment variables and module requirements, see [Enable agents on self-hosted n8n](/deploy/host-n8n/configure-n8n/set-up-n8n-assistant/#启用智能体).
 
 ### Video: how agents fit with workflows and AI
 
@@ -341,7 +341,7 @@ Agents are available on all self-hosted plans from n8n 2.32.3.
 Queue mode isn't supported for agents yet, and connecting channels (such as Telegram) can fail. Run agents in regular mode for now.
 :::
 
-For the environment variables and setup steps, see [Enable agents](/deploy/host-n8n/configure-n8n/set-up-n8n-assistant/#enable-agents).
+For the environment variables and setup steps, see [Enable agents](/deploy/host-n8n/configure-n8n/set-up-n8n-assistant/#启用智能体).
 
 ### Agent executions and pricing
 
