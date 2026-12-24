@@ -5,19 +5,19 @@ title: "Boolean"
 
 ## *`Boolean`*.**`isEmpty()`** <a id="booleanisempty"></a>
 
-**Description:** Returns `true` if the boolean is `false`, `null`, or `undefined`. Returns `false` if the boolean is `true`.
+**说明**：如果布尔值为 `false`、`null` 或 `undefined`，返回 `true`。如果布尔值为 `true`，返回 `false`。
 
 :::caution
-`isEmpty()` isn't a null check. On a boolean it treats `false` as empty, so `{{ $json.flag.isEmpty() }}` returns `true` for both a missing field and a field set to `false`. To test only for a missing value, compare directly, for example `{{ $json.flag === null }}`, or use the **exists** operator in the **If** node.
+`isEmpty()` 不是判空检查。作用于布尔值时它会把 `false` 视为空，因此 `{{ $json.flag.isEmpty() }}` 对字段缺失和字段取值为 `false` 两种情况都返回 `true`。只想检测值缺失时，请直接比较，例如 `{{ $json.flag === null }}`，或者在 **If** 节点中使用 **exists** 运算符。
 :::
 
-**Syntax:** *`Boolean`*.isEmpty()
+**语法**：*`Boolean`*.isEmpty()
 
-**Returns:** Boolean
+**返回**：Boolean
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Examples:**
+**示例**：
 
 ```javascript
 // bool = true
@@ -36,15 +36,15 @@ bool.isEmpty() // => true
 
 ## *`Boolean`*.**`isNotEmpty()`** <a id="booleanisnotempty"></a>
 
-**Description:** Returns `true` if the boolean is `true`. Returns `false` if the boolean is `false`, `null`, or `undefined`. This is the inverse of `isEmpty()`.
+**说明**：如果布尔值为 `true`，返回 `true`。如果布尔值为 `false`、`null` 或 `undefined`，返回 `false`。它是 `isEmpty()` 的反向操作。
 
-**Syntax:** *`Boolean`*.isNotEmpty()
+**语法**：*`Boolean`*.isNotEmpty()
 
-**Returns:** Boolean
+**返回**：Boolean
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Examples:**
+**示例**：
 
 ```javascript
 // bool = true
@@ -63,15 +63,15 @@ bool.isNotEmpty() // => false
 
 ## *`Boolean`*.**`toNumber()`** <a id="booleantonumber"></a>
 
-**Description:** Converts `true` to 1 and `false` to 0
+**说明**：把 `true` 转换为 1，把 `false` 转换为 0
 
-**Syntax:** *`Boolean`*.toNumber()
+**语法**：*`Boolean`*.toNumber()
 
-**Returns:** Number
+**返回**：Number
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Examples:**
+**示例**：
 
 ```javascript
 true.toNumber() //=> 1
@@ -83,15 +83,15 @@ false.toNumber() //=> 0
 
 ## *`Boolean`*.**`toString()`** <a id="booleantostring"></a>
 
-**Description:** Converts `true` to the string ‘true’ and `false` to the string ‘false’
+**说明**：把 `true` 转换为字符串 'true'，把 `false` 转换为字符串 'false'
 
-**Syntax:** *`Boolean`*.toString()
+**语法**：*`Boolean`*.toString()
 
-**Returns:** String
+**返回**：String
 
-**Source:** JavaScript function
+**来源**：JavaScript 函数
 
-**Examples:**
+**示例**：
 
 ```javascript
 // bool = true
@@ -103,7 +103,6 @@ bool.toString() //=> 'true'
 bool.toString() //=> 'false'
 ```
 
-## Related resources
+## 相关资源
 
-* [Expression reference](/build/work-with-data/transform-data/expression-reference/)
-
+* [表达式参考](/build/work-with-data/transform-data/expression-reference/)

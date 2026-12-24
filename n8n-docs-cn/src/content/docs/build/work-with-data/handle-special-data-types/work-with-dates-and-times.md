@@ -1,54 +1,54 @@
 ---
-title: "Work with dates and times"
-description: "Use Luxon to work with date and time in n8n."
+title: "处理日期与时间"
+description: "用 Luxon 在 n8n 中处理日期和时间。"
 ---
 
 
-Use Luxon to work with date and time in n8n.
+用 Luxon 在 n8n 中处理日期和时间。
 
-[Luxon](https://github.com/moment/luxon/) is a JavaScript library that makes it easier to work with date and time. For full details of how to use Luxon, refer to [Luxon's documentation](https://moment.github.io/luxon/#/?id=luxon).
+[Luxon](https://github.com/moment/luxon/) 是一个让日期和时间处理更轻松的 JavaScript 库。关于 Luxon 的完整用法，请参考 [Luxon 文档](https://moment.github.io/luxon/#/?id=luxon)。
 
-n8n passes dates between nodes as strings, so you need to parse them. Luxon makes this easier.
+n8n 在节点之间以字符串形式传递日期，所以你需要解析它们。Luxon 能让这件事变简单。
 
 :::note
-**Python support**
+**Python 支持**
 
-Luxon is a JavaScript library. The two convenience [variables](#get-the-current-datetime-or-date) created by n8n are available when using Python in the Code node, but their functionality is limited:
+Luxon 是一个 JavaScript 库。n8n 创建的两个便捷[变量](#get-the-current-datetime-or-date)在 Code 节点使用 Python 时也可用，但功能受限：
 
-* You can't perform Luxon operations on these variables. For example, there is no Python equivalent for `$today.minus(...)`.
-* The generic Luxon functionality, such as [Convert date string to Luxon](#convert-date-string-to-luxon), isn't available for Python users.
+* 你无法对这些变量执行 Luxon 操作。例如，Python 中没有 `$today.minus(...)` 的等价物。
+* 通用的 Luxon 功能（例如[把日期字符串转换为 Luxon](#convert-date-string-to-luxon)）对 Python 用户不可用。
   :::
 
-## Date and time behavior in n8n <a id="date-and-time-behavior-in-n8n"></a>
+## n8n 中的日期与时间行为 <a id="date-and-time-behavior-in-n8n"></a>
 
-Be aware of the following:
+请注意以下几点：
 
-* In a workflow, n8n converts dates and times to strings between nodes. Keep this in mind when doing arithmetic on dates and times from other nodes.
-* Using Luxon's `DateTime()` is the recommended approach in n8n. Using vanilla JavaScript's `Date()` doesn't work with some n8n features. For example, it doesn't respect the [Workflow-specific Time Zone](https://docs.n8n.io/workflows/settings/#timezone).
-* With vanilla JavaScript, you can convert a string to a date with `new Date('2019-06-23')`. In Luxon, you must use a function explicitly stating the format, such as `DateTime.fromISO('2019-06-23')` or `DateTime.fromFormat("23-06-2019", "dd-MM-yyyy")`.
+* 在工作流中，n8n 会在节点之间把日期和时间转换为字符串。对来自其他节点的日期时间做运算时，请记住这一点。
+* 在 n8n 中推荐使用 Luxon 的 `DateTime()`。原生 JavaScript 的 `Date()` 与某些 n8n 功能不兼容。例如，它不会遵循[工作流专用时区](https://docs.n8n.io/workflows/settings/#timezone)。
+* 用原生 JavaScript 可以用 `new Date('2019-06-23')` 把字符串转成日期。而在 Luxon 中，你必须使用显式声明格式的函数，例如 `DateTime.fromISO('2019-06-23')` 或 `DateTime.fromFormat("23-06-2019", "dd-MM-yyyy")`。
 
-## Setting the timezone in n8n <a id="setting-the-timezone-in-n8n"></a>
+## 在 n8n 中设置时区 <a id="setting-the-timezone-in-n8n"></a>
 
-Luxon uses the n8n timezone. This value is either:
+Luxon 使用 n8n 的时区。这个值是以下三者之一：
 
-* Default: `America/New York`
-* A custom timezone for your n8n instance, set using the `GENERIC_TIMEZONE` environment variable.
-* A custom timezone for an individual workflow, configured in workflow settings.
+* 默认值：`America/New York`
+* 通过 `GENERIC_TIMEZONE` 环境变量为你的 n8n 实例设置的自定义时区
+* 在工作流设置中为单个工作流配置的自定义时区
 
-## Common tasks <a id="common-tasks"></a>
+## 常见任务 <a id="common-tasks"></a>
 
-This section provides examples for some common operations. More examples, and detailed guidance, are available in [Luxon's own documentation](https://moment.github.io/luxon/#/?id=luxon).
+本节提供一些常见操作的示例。更多示例和详细指导请参见 [Luxon 官方文档](https://moment.github.io/luxon/#/?id=luxon)。
 
-### Get the current datetime or date <a id="get-the-current-datetime-or-date"></a>
+### 获取当前日期时间或日期 <a id="get-the-current-datetime-or-date"></a>
 
-Use the `$now` and `$today` Luxon objects to get the current time or day:
+使用 `$now` 和 `$today` 这两个 Luxon 对象获取当前时间或当天日期：
 
-* `now`: a Luxon object containing the current timestamp. Equivalent to `DateTime.now()`.
-* `today`: a Luxon object containing the current timestamp, rounded down to the day. Equivalent to `DateTime.now().set({ hour: 0, minute: 0, second: 0, millisecond: 0 })`.
+* `now`：包含当前时间戳的 Luxon 对象。等价于 `DateTime.now()`。
+* `today`：包含当前时间戳并向下取整到"天"的 Luxon 对象。等价于 `DateTime.now().set({ hour: 0, minute: 0, second: 0, millisecond: 0 })`。
 
-Note that these variables can return different time formats when cast as a string:
+注意，这些变量转换为字符串时可能返回不同的时间格式：
 
-**Expressions (JavaScript)**
+**表达式（JavaScript）**
 
 
 ```javascript
@@ -61,7 +61,7 @@ Note that these variables can return different time formats when cast as a strin
 ```
 
 
-**Code node (JavaScript)**
+**Code 节点（JavaScript）**
 
 
 ```javascript
@@ -74,7 +74,7 @@ let rightNow = "Today's date is " + $now
 ```
 
 
-**Code node (Python)**
+**Code 节点（Python）**
 
 
 ```python
@@ -87,30 +87,30 @@ rightNow = "Today's date is " + str(_now)
 ```
 
 
-n8n provides built-in convenience functions to support data transformation in expressions for dates. Refer to [Expression reference](/build/work-with-data/transform-data/expression-reference/) for more information.
+n8n 提供了内置的便捷函数，支持在表达式中对日期做数据变换。更多信息请参考[表达式参考](/build/work-with-data/transform-data/expression-reference/)。
 
-### Convert JavaScript dates to Luxon <a id="convert-javascript-dates-to-luxon"></a>
+### 把 JavaScript 日期转换为 Luxon <a id="convert-javascript-dates-to-luxon"></a>
 
-To convert a native JavaScript date to a Luxon date:
+要把原生 JavaScript 日期转换为 Luxon 日期：
 
-* In expressions, use the `.toDateTime()` method. For example, `{{ (new Date()).toDateTime() }}`.
-* In the Code node, use `DateTime.fromJSDate()`. For example, `let luxondate = DateTime.fromJSDate(new Date())`.
+* 在表达式中，使用 `.toDateTime()` 方法。例如 `{{ (new Date()).toDateTime() }}`。
+* 在 Code 节点中，使用 `DateTime.fromJSDate()`。例如 `let luxondate = DateTime.fromJSDate(new Date())`。
 
-### Convert date string to Luxon <a id="convert-date-string-to-luxon"></a>
+### 把日期字符串转换为 Luxon <a id="convert-date-string-to-luxon"></a>
 
-You can convert date strings and other date formats to a Luxon DateTime object. You can convert from standard formats and from arbitrary strings.
+你可以把日期字符串和其他日期格式转换为 Luxon DateTime 对象。既可以从标准格式转换，也可以从任意字符串转换。
 
 :::note
-**A difference between Luxon DateTime and JavaScript Date**
+**Luxon DateTime 与 JavaScript Date 的区别**
 
-With vanilla JavaScript, you can convert a string to a date with `new Date('2019-06-23')`. In Luxon, you must use a function explicitly stating the format, such as `DateTime.fromISO('2019-06-23')` or `DateTime.fromFormat("23-06-2019", "dd-MM-yyyy")`.
+用原生 JavaScript 可以用 `new Date('2019-06-23')` 把字符串转成日期。而在 Luxon 中，你必须使用显式声明格式的函数，例如 `DateTime.fromISO('2019-06-23')` 或 `DateTime.fromFormat("23-06-2019", "dd-MM-yyyy")`。
 :::
 
-#### If you have a date in a supported standard technical format: <a id="if-you-have-a-date-in-a-supported-standard-technical-format"></a>
+#### 如果日期采用受支持的标准技术格式 <a id="if-you-have-a-date-in-a-supported-standard-technical-format"></a>
 
-Most dates use `fromISO()`. This creates a Luxon DateTime from an ISO 8601 string. For example:
+大多数日期使用 `fromISO()`。它会从 ISO 8601 字符串创建 Luxon DateTime。例如：
 
-**Expressions (JavaScript)**
+**表达式（JavaScript）**
 
 
 ```js
@@ -118,7 +118,7 @@ Most dates use `fromISO()`. This creates a Luxon DateTime from an ISO 8601 strin
 ```
 
 
-**Code node (JavaScript)**
+**Code 节点（JavaScript）**
 
 
 ```js
@@ -126,17 +126,17 @@ let luxonDateTime = DateTime.fromISO('2019-06-23T00:00:00.00')
 ```
 
 
-Luxon's API documentation has more information on [fromISO](https://moment.github.io/luxon/api-docs/index.html#datetimefromiso).
+Luxon 的 API 文档中有关于 [fromISO](https://moment.github.io/luxon/api-docs/index.html#datetimefromiso) 的更多信息。
 
-Luxon provides functions to handle conversions for a range of formats. Refer to Luxon's guide to [Parsing technical formats](https://moment.github.io/luxon/#/parsing?id=parsing-technical-formats) for details.
+Luxon 提供了一系列处理各种格式转换的函数。详情请参考 Luxon 的[技术格式解析](https://moment.github.io/luxon/#/parsing?id=parsing-technical-formats)指南。
 
-#### If you have a date as a string that doesn't use a standard format: <a id="if-you-have-a-date-as-a-string-that-doesnt-use-a-standard-format"></a>
+#### 如果日期是采用非标准格式的字符串 <a id="if-you-have-a-date-as-a-string-that-doesnt-use-a-standard-format"></a>
 
-Use Luxon's [Ad-hoc parsing](https://moment.github.io/luxon/#/parsing?id=ad-hoc-parsing). To do this, use the `fromFormat()` function, providing the string and a set of [tokens](https://moment.github.io/luxon/#/parsing?id=table-of-tokens) that describe the format.
+使用 Luxon 的[临时解析（Ad-hoc parsing）](https://moment.github.io/luxon/#/parsing?id=ad-hoc-parsing)。做法是使用 `fromFormat()` 函数，提供字符串以及一组描述格式的[令牌（token）](https://moment.github.io/luxon/#/parsing?id=table-of-tokens)。
 
-For example, you have n8n's founding date, 23rd June 2019, formatted as `23-06-2019`. You want to turn this into a Luxon object:
+例如，n8n 的创立日期是 2019 年 6 月 23 日，格式为 `23-06-2019`。你想把它变成 Luxon 对象：
 
-**Expressions (JavaScript)**
+**表达式（JavaScript）**
 
 
 ```js
@@ -144,7 +144,7 @@ For example, you have n8n's founding date, 23rd June 2019, formatted as `23-06-2
 ```
 
 
-**Code node (JavaScript)**
+**Code 节点（JavaScript）**
 
 
 ```js
@@ -152,56 +152,56 @@ let newFormat = DateTime.fromFormat("23-06-2019", "dd-MM-yyyy")
 ```
 
 
-When using ad-hoc parsing, note Luxon's warning about [Limitations](https://moment.github.io/luxon/#/parsing?id=limitations). If you see unexpected results, try their [Debugging](https://moment.github.io/luxon/#/parsing?id=debugging) guide.
+使用临时解析时，请注意 Luxon 关于[局限性](https://moment.github.io/luxon/#/parsing?id=limitations)的提示。如果结果不符合预期，可以试试他们的[调试](https://moment.github.io/luxon/#/parsing?id=debugging)指南。
 
-### Get n days from today <a id="get-n-days-from-today"></a>
+### 获取今天之前或之后的 n 天 <a id="get-n-days-from-today"></a>
 
-Get a number of days before or after today.
+获取今天之前或之后的若干天。
 
-**Expressions (JavaScript)**
+**表达式（JavaScript）**
 
-For example, you want to set a field to always show the date seven days before the current date.
+例如，你想让某个字段始终显示当前日期之前七天的日期。
 
-In the expressions editor, enter:
+在表达式编辑器中输入：
 
 ```js
 {{$today.minus({days: 7})}}
 ```
 
-On the 23rd June 2019, this returns `[Object: "2019-06-16T00:00:00.000+00:00"]`.
+在 2019 年 6 月 23 日，这会返回 `[Object: "2019-06-16T00:00:00.000+00:00"]`。
 
-This example uses n8n's custom variable `$today` for convenience. It's the equivalent of `DateTime.now().set({ hour: 0, minute: 0, second: 0, millisecond: 0 }).minus({days: 7})`.
+这个示例为了方便使用了 n8n 的自定义变量 `$today`。它等价于 `DateTime.now().set({ hour: 0, minute: 0, second: 0, millisecond: 0 }).minus({days: 7})`。
 
 
-**Code node (JavaScript)**
+**Code 节点（JavaScript）**
 
-For example, you want a variable containing the date seven days before the current date.
+例如，你想要一个包含当前日期之前七天日期的变量。
 
-In the code editor, enter:
+在代码编辑器中输入：
 
 ```js
 let sevenDaysAgo = $today.minus({days: 7})
 ```
 
-On the 23rd June 2019, this returns `[Object: "2019-06-16T00:00:00.000+00:00"]`.
+在 2019 年 6 月 23 日，这会返回 `[Object: "2019-06-16T00:00:00.000+00:00"]`。
 
-This example uses n8n's custom variable `$today` for convenience. It's the equivalent of `DateTime.now().set({ hour: 0, minute: 0, second: 0, millisecond: 0 }).minus({days: 7})`.
+这个示例为了方便使用了 n8n 的自定义变量 `$today`。它等价于 `DateTime.now().set({ hour: 0, minute: 0, second: 0, millisecond: 0 }).minus({days: 7})`。
 
 
-For more detailed information and examples, refer to:
+更多详细信息和示例请参考：
 
-* Luxon's [guide to math](https://moment.github.io/luxon/#/math)
-* Their API documentation on [DateTime plus](https://moment.github.io/luxon/api-docs/index.html#datetimeplus) and [DateTime minus](https://moment.github.io/luxon/api-docs/index.html#datetimeminus)
+* Luxon 的[日期运算指南](https://moment.github.io/luxon/#/math)
+* 其 API 文档中的 [DateTime plus](https://moment.github.io/luxon/api-docs/index.html#datetimeplus) 和 [DateTime minus](https://moment.github.io/luxon/api-docs/index.html#datetimeminus)
 
-### Create human-readable dates <a id="create-human-readable-dates"></a>
+### 创建人类可读的日期 <a id="create-human-readable-dates"></a>
 
-In [Get n days from today](#get-n-days-from-today), the example gets the date seven days before the current date, and returns it as `[Object: "yyyy-mm-dd-T00:00:00.000+00:00"]` (for expressions) or `yyyy-mm-dd-T00:00:00.000+00:00` (in the Code node). To make this more readable, you can use Luxon's formatting functions.
+在[获取今天之前或之后的 n 天](#get-n-days-from-today)中，示例获取了当前日期之前七天的日期，并返回为 `[Object: "yyyy-mm-dd-T00:00:00.000+00:00"]`（表达式）或 `yyyy-mm-dd-T00:00:00.000+00:00`（Code 节点）。要让输出更易读，可以使用 Luxon 的格式化函数。
 
-For example, you want the field containing the date to be formatted as DD/MM/YYYY, so that on the 23rd June 2019, it returns `23/06/2019`.
+例如，你希望包含日期的字段格式化为 DD/MM/YYYY，这样在 2019 年 6 月 23 日时会返回 `23/06/2019`。
 
-This expression gets the date seven days before today, and converts it to the DD/MM/YYYY format.
+下面这个表达式获取今天之前七天的日期，并把它转换为 DD/MM/YYYY 格式。
 
-**Expressions (JavaScript)**
+**表达式（JavaScript）**
 
 
 ```js
@@ -209,7 +209,7 @@ This expression gets the date seven days before today, and converts it to the DD
 ```
 
 
-**Code node (JavaScript)**
+**Code 节点（JavaScript）**
 
 
 ```js
@@ -217,65 +217,65 @@ let readableSevenDaysAgo = $today.minus({days: 7}).toLocaleString()
 ```
 
 
-You can alter the format. For example:
+你可以调整格式。例如：
 
-**Expressions (JavaScript)**
+**表达式（JavaScript）**
 
 
 ```js
 {{$today.minus({days: 7}).toLocaleString({month: 'long', day: 'numeric', year: 'numeric'})}}
 ```
 
-On 23rd June 2019, this returns "16 June 2019".
+在 2019 年 6 月 23 日，这会返回 "16 June 2019"。
 
 
-**Code node (JavaScript)**
+**Code 节点（JavaScript）**
 
 
 ```js
 let readableSevenDaysAgo = $today.minus({days: 7}).toLocaleString({month: 'long', day: 'numeric', year: 'numeric'})
 ```
 
-On 23rd June 2019, this returns "16 June 2019".
+在 2019 年 6 月 23 日，这会返回 "16 June 2019"。
 
 
-Refer to Luxon's guide on [toLocaleString (strings for humans)](https://moment.github.io/luxon/#/formatting?id=tolocalestring-strings-for-humans) for more information.
+更多信息请参考 Luxon 的 [toLocaleString（面向人类的字符串）](https://moment.github.io/luxon/#/formatting?id=tolocalestring-strings-for-humans)指南。
 
-### Get the time between two dates <a id="get-the-time-between-two-dates"></a>
+### 获取两个日期之间的时间 <a id="get-the-time-between-two-dates"></a>
 
-To get the time between two dates, use Luxon's diffs feature. This subtracts one date from another and returns a duration.
+要获取两个日期之间的时间，请使用 Luxon 的 diffs 功能。它会用一个日期减去另一个日期，并返回一个时长。
 
-For example, get the number of months between two dates:
+例如，获取两个日期之间的月数：
 
-**Expressions (JavaScript)**
+**表达式（JavaScript）**
 
 
 ```js
 {{DateTime.fromISO('2019-06-23').diff(DateTime.fromISO('2019-05-23'), 'months').toObject()}}
 ```
 
-This returns `[Object: {"months":1}]`.
+这会返回 `[Object: {"months":1}]`。
 
 
-**Code node (JavaScript)**
+**Code 节点（JavaScript）**
 
 
 ```js
 let monthsBetweenDates = DateTime.fromISO('2019-06-23').diff(DateTime.fromISO('2019-05-23'), 'months').toObject()
 ```
 
-This returns `{"months":1}`.
+这会返回 `{"months":1}`。
 
 
-Refer to Luxon's [Diffs](https://moment.github.io/luxon/#/math?id=diffs) for more information.
+更多信息请参考 Luxon 的 [Diffs](https://moment.github.io/luxon/#/math?id=diffs)。
 
-### A longer example: How many days to Christmas? <a id="a-longer-example-how-many-days-to-christmas"></a>
+### 一个更长的示例：距离圣诞节还有多少天？ <a id="a-longer-example-how-many-days-to-christmas"></a>
 
-This example brings together several Luxon features, uses JMESPath, and does some basic string manipulation.
+这个示例组合使用了多个 Luxon 特性，还用到了 JMESPath，并做一些基础的字符串处理。
 
-The scenario: you want a countdown to 25th December. Every day, it should tell you the number of days remaining to Christmas. You don't want to update it for next year - it needs to seamlessly work for every year.
+场景：你想要一个到 12 月 25 日的倒计时。它每天都要告诉你距离圣诞节还有多少天，而且你不想每年更新它——它需要无缝适用于每一年。
 
-**Expressions (JavaScript)**
+**表达式（JavaScript）**
 
 
 ```js
@@ -283,7 +283,7 @@ The scenario: you want a countdown to 25th December. Every day, it should tell y
 ```
 
 
-**Code node (JavaScript)**
+**Code 节点（JavaScript）**
 
 
 ```js
@@ -291,23 +291,22 @@ let daysToChristmas = "There are " + $today.diff(DateTime.fromISO($today.year + 
 ```
 
 
-This outputs `"There are <number of days> days to Christmas!"`. For example, on 9th March, it outputs "There are 291 days to Christmas!".
+这段代码输出 `"There are <number of days> days to Christmas!"`。例如在 3 月 9 日，它会输出 "There are 291 days to Christmas!"。
 
-A detailed explanation of what the code does:
+对这段代码的详细解释：
 
-* `{{` and `}}`: in the expressions version, these indicate the start and end of the expression. The Code node version doesn't need them.
-* `"There are "`: a string.
-* `+`: used to join two strings.
-* `$today.diff()`: This is similar to the example in [Get the time between two dates](#get-the-time-between-two-dates), but it uses n8n's custom `$today` variable.
-* `DateTime.fromISO($today.year + '-12-25'), 'days'`: this part gets the current year using `$today.year`, turns it into an ISO string along with the month and date, and then takes the whole ISO string and converts it to a Luxon DateTime data structure. It also tells Luxon that you want the duration in days.
-* `toObject()` turns the result of diff() into a more usable object. At this point, the expression returns `[Object: {"days":-<number-of-days>}]`. For example, on 9th March, `[Object: {"days":-291}]`.
-* `.days` uses JMESPath syntax to retrieve just the number of days from the object. For more information on using JMESPath with n8n, refer to our [JMESpath](/build/work-with-data/handle-special-data-types/query-json-data/) documentation. This gives you the number of days to Christmas, as a negative number.
-* `.toString().substring(1)` turns the number into a string and removes the `-`.
-* `+ " days to Christmas!"`: another string, with a `+` to join it to the previous string.
+* `{{` 和 `}}`：在表达式版本中，它们标记表达式的开始和结束。Code 节点版本不需要它们。
+* `"There are "`：一个字符串。
+* `+`：用于拼接两个字符串。
+* `$today.diff()`：与[获取两个日期之间的时间](#get-the-time-between-two-dates)中的示例类似，但它使用的是 n8n 的自定义变量 `$today`。
+* `DateTime.fromISO($today.year + '-12-25'), 'days'`：这部分先用 `$today.year` 取得当前年份，再把它连同月份和日期拼成 ISO 字符串，然后把整个 ISO 字符串转换为 Luxon DateTime 数据结构。它还告诉 Luxon 你想要以"天"为单位的时长。
+* `toObject()` 把 diff() 的结果转换成更好用的对象。此时表达式返回 `[Object: {"days":-<number-of-days>}]`。例如在 3 月 9 日，返回 `[Object: {"days":-291}]`。
+* `.days` 用 JMESPath 语法从对象中只取出天数。关于在 n8n 中使用 JMESPath 的更多信息，请参考我们的 [JMESPath](/build/work-with-data/handle-special-data-types/query-json-data/) 文档。这会得到距离圣诞节的天数，是一个负数。
+* `.toString().substring(1)` 把数字转为字符串并去掉 `-`。
+* `+ " days to Christmas!"`：另一个字符串，用 `+` 拼接到前一个字符串后面。
 
-## Related resources
+## 相关资源
 
-* [Handle special data types](/build/work-with-data/handle-special-data-types/)
-* [Work with files and images](/build/work-with-data/handle-special-data-types/work-with-files-and-images/)
-* [Query JSON data](/build/work-with-data/handle-special-data-types/query-json-data/)
-
+* [处理特殊数据类型](/build/work-with-data/handle-special-data-types/)
+* [处理文件与图片](/build/work-with-data/handle-special-data-types/work-with-files-and-images/)
+* [查询 JSON 数据](/build/work-with-data/handle-special-data-types/query-json-data/)

@@ -1,65 +1,65 @@
 ---
-title: "Add notes and documentation"
-description: "Annotate your workflows using sticky notes."
+title: "添加注释与文档"
+description: "用便签为工作流做标注。"
 ---
 
 
-Annotate your workflows using sticky notes.
+用便签为工作流做标注。
 
-Sticky notes let you annotate and comment on your workflows.
+便签（sticky note）让你能为工作流添加标注和评论。
 
-n8n recommends using sticky notes on template workflows[^1] to help other users understand your workflow.
+n8n 建议在模板工作流[^1]中使用便签，帮助其他用户理解你的工作流。
 
-![A basic workflow with a sticky note attached](/img/b3RlLnBuZw-example-sticky-note.png)
+![一个附带便签的基础工作流](/img/b3RlLnBuZw-example-sticky-note.png)
 
-## Create a sticky note <a id="create-a-sticky-note"></a>
+## 创建便签 <a id="create-a-sticky-note"></a>
 
-Sticky notes are a core node. To add a new sticky note:
+便签是一种核心节点。要添加新便签：
 
-1. Open the nodes panel.
-2. Search for `note`.
-3. Click the **Sticky Note** node. n8n adds a new sticky note to the canvas.
+1. 打开节点面板。
+2. 搜索 `note`。
+3. 点击**便签**（Sticky Note）节点。n8n 会在画布上添加一个新便签。
 
-## Edit a sticky note <a id="edit-a-sticky-note"></a>
+## 编辑便签 <a id="edit-a-sticky-note"></a>
 
-1. Double-click the sticky note you want to edit.
-2. Write your note. [This guide](https://commonmark.org/help/) explains how to format your text with Markdown. n8n uses [markdown-it](https://github.com/markdown-it/markdown-it), which implements the CommonMark specification.
-3. Click away from the note, or press `Esc`, to stop editing.
+1. 双击要编辑的便签。
+2. 撰写你的注释。[这份指南](https://commonmark.org/help/)介绍了如何用 Markdown 格式化文本。n8n 使用的是 [markdown-it](https://github.com/markdown-it/markdown-it)，它实现了 CommonMark 规范。
+3. 点击便签以外的区域，或按 `Esc`，即可停止编辑。
 
-## Change the color <a id="change-the-color"></a>
+## 更改颜色 <a id="change-the-color"></a>
 
-To change the sticky note color:
+要更改便签颜色：
 
-1. Hover over the sticky note.
-2. Select **Change color** <img src="/img/9sb3IucG5n-change-color.png" alt="Change Sticky Note color icon" data-size="line">.
-3. Choose from seven preset colors, or click the rainbow gradient button to select a custom color.
+1. 将鼠标悬停在便签上。
+2. 选择**更改颜色**（Change color）<img src="/img/9sb3IucG5n-change-color.png" alt="更改便签颜色图标" data-size="line">。
+3. 从七种预设颜色中选择，或点击彩虹渐变按钮自定义颜色。
 
-![Color selector showing preset colors and custom color button](/img/3Zlci5wbmc-color-picker-popover.png)
+![颜色选择器，显示预设颜色与自定义颜色按钮](/img/3Zlci5wbmc-color-picker-popover.png)
 
-### Custom colors <a id="custom-colors"></a>
+### 自定义颜色 <a id="custom-colors"></a>
 
-Besides the seven preset colors, you can select any custom color for your sticky notes:
+除了七种预设颜色，你还可以为便签选择任意自定义颜色：
 
-1. Click the button with the rainbow gradient and plus icon.
-2. Use the color picker to select your desired color, or enter a hex color code (for example, `#FF5733`).
-3. Click **Apply** to set the color.
+1. 点击带彩虹渐变和加号图标的按钮。
+2. 用取色器选择想要的颜色，或输入十六进制颜色代码（例如 `#FF5733`）。
+3. 点击**应用**（Apply）设置颜色。
 
-n8n automatically saves your last-used custom colors (up to eight) and displays them in the color picker for quick access.
+n8n 会自动保存你最近使用的自定义颜色（最多八个），并显示在取色器中方便快速选用。
 
-Custom colors feature theme-aware borders that automatically adjust for optimal visibility in both light and dark modes.
+自定义颜色带有随主题自适应的边框，会在浅色和深色模式下自动调整，以保证最佳可见性。
 
-## Sticky note positioning <a id="sticky-note-positioning"></a>
+## 便签定位 <a id="sticky-note-positioning"></a>
 
-You can:
+你可以：
 
-* Drag a sticky note anywhere on the canvas.
-* Drag sticky notes behind nodes. You can use this to visually group nodes.
-* Resize sticky notes by hovering over the edge of the note and dragging to resize.
-* Change the color: select the **Options** menu <img src="/img/ZW51LnBuZw-three-dot-options-menu.png" alt="Options icon" data-size="line"> to open the color selector.
+* 把便签拖到画布上的任意位置。
+* 把便签拖到节点后方。你可以借此在视觉上对节点进行分组。
+* 通过悬停在便签边缘并拖动来调整其大小。
+* 更改颜色：选择**选项**（Options）菜单<img src="/img/ZW51LnBuZw-three-dot-options-menu.png" alt="选项图标" data-size="line">打开颜色选择器。
 
-## Writing in Markdown <a id="writing-in-markdown"></a>
+## 用 Markdown 书写 <a id="writing-in-markdown"></a>
 
-Sticky Notes support Markdown formatting. This section describes some common options.
+便签支持 Markdown 格式。本节介绍一些常用写法。
 
 ```
 The text in double asterisks will be **bold**
@@ -85,37 +85,36 @@ Or created ordered lists with numbers:
 2. Item two
 ```
 
-For a more detailed guide, refer to [CommonMark's help](https://commonmark.org/help/). n8n uses [markdown-it](https://github.com/markdown-it/markdown-it), which implements the CommonMark specification.
+更详细的指南请参考 [CommonMark 的帮助文档](https://commonmark.org/help/)。n8n 使用的是 [markdown-it](https://github.com/markdown-it/markdown-it)，它实现了 CommonMark 规范。
 
-## Make images full width <a id="make-images-full-width"></a>
+## 让图片全宽显示 <a id="make-images-full-width"></a>
 
-You can force images to be 100% width of the sticky note by appending `#full-width` to the filename:
+在文件名后追加 `#full-width`，可以强制图片占满便签的 100% 宽度：
 
 ```markdown
 ![Source example](https://<IMAGE-URL>/<IMAGE-NAME>.png#full-width)
 ```
 
-## Embed a YouTube video <a id="embed-a-youtube-video"></a>
+## 嵌入 YouTube 视频 <a id="embed-a-youtube-video"></a>
 
-To display a YouTube video in a note, use the `@[youtube](<video-id>)` directive with the video's ID. For this to work, the video's creator must allow embedding.
+要在便签中显示 YouTube 视频，请使用 `@[youtube](<video-id>)` 指令并填入视频 ID。要使其生效，视频创建者必须允许嵌入。
 
-For example:
+例如：
 
 ```markdown
 @[youtube](ZCuL2e4zC_4)
 ```
 
-To embed your own video, copy the above syntax, replacing `ZCuL2e4zC_4` with your video ID. The YouTube video ID is the string that follows `v=` in the YouTube URL.
+要嵌入你自己的视频，请复制上述语法，并把 `ZCuL2e4zC_4` 替换为你的视频 ID。YouTube 视频 ID 就是 YouTube URL 中 `v=` 之后的那串字符。
 
-See [Workflow components](/build/understand-workflows/workflow-components/) for other elements you can add to a workflow.
+关于可以添加到工作流的其他元素，请参见[工作流组件](/build/understand-workflows/workflow-components/)。
 
-## Related resources
+## 相关资源
 
-* [Workflow components](/build/understand-workflows/workflow-components/)
-* [Work with nodes](/build/understand-workflows/workflow-components/work-with-nodes/)
-* [Connect nodes together](/build/understand-workflows/workflow-components/connect-nodes-together/)
-* [Canvas Groups](/build/understand-workflows/workflow-components/canvas-groups/)
-* [Find your workflow ID](/build/understand-workflows/workflow-components/find-your-workflow-id/)
+* [工作流组件](/build/understand-workflows/workflow-components/)
+* [使用节点](/build/understand-workflows/workflow-components/work-with-nodes/)
+* [连接节点](/build/understand-workflows/workflow-components/connect-nodes-together/)
+* [画布分组](/build/understand-workflows/workflow-components/canvas-groups/)
+* [查找工作流 ID](/build/understand-workflows/workflow-components/find-your-workflow-id/)
 
-[^1]: n8n templates are pre-built workflows designed by n8n and community members that you can import into your n8n instance. When using templates, you may need to fill in credentials and adjust the configuration to suit your needs.
-
+[^1]: n8n 模板是由 n8n 和社区成员预先构建好的工作流，你可以将其导入自己的 n8n 实例。使用模板时，你可能需要填入凭据，并根据需要调整配置。

@@ -1,21 +1,21 @@
 ---
-title: "Preserving linking in the Code node"
+title: "在 Code 节点中保留关联关系"
 ---
 
 
-When referencing a previous node you need to know which item to use. This is solved by item linking. Most nodes automatically link every output item to an input item, creating a chain of items that you can work back along to access previous items. For a deeper conceptual overview of this topic, refer to [Item linking concepts](/build/work-with-data/reference-data/link-data-items/how-items-link-through-workflows/). This document focuses on practical usage examples.
+引用先前节点时，你需要知道该用哪个条目。条目关联解决的正是这个问题。大多数节点会自动把每个输出条目链接到一个输入条目，形成一条条目链，你可以沿着它回溯，访问之前的条目。这一主题更深入的概念性概述请参考[条目关联概念](/build/work-with-data/reference-data/link-data-items/how-items-link-through-workflows/)。本文聚焦于实际用法示例。
 
-When using the Code node, there are some scenarios where you need to manually supply item linking information if you want to be able to use `$("<node-name>").item` later in the workflow. All these scenarios only apply if you have more than one incoming item. n8n automatically handles item linking for single items.
+使用 Code 节点时，如果之后要在工作流中使用 `$("<node-name>").item`，某些场景下你需要手动提供条目关联信息。这些场景只在你有多个输入条目时才适用。对单个条目，n8n 会自动处理条目关联。
 
-These scenarios are when you:
+这些场景是当你：
 
-* Add new items: the new items aren't linked to any input.
-* Return new items.
-* Want to manually control the item linking.
+* 添加新条目：新条目没有链接到任何输入。
+* 返回全新条目。
+* 想手动控制条目关联。
 
-[n8n's automatic item linking](/build/work-with-data/reference-data/link-data-items/how-items-link-through-workflows/) handles the other scenarios.
+其余场景由 [n8n 的自动条目关联](/build/work-with-data/reference-data/link-data-items/how-items-link-through-workflows/)处理。
 
-To control item linking, set `pairedItem` when returning data. For example, to link to the item at index 0:
+要控制条目关联，请在返回数据时设置 `pairedItem`。例如，链接到索引 0 的条目：
 
 ```js
 [
@@ -29,9 +29,9 @@ To control item linking, set `pairedItem` when returning data. For example, to l
 ]
 ```
 
-#### `pairedItem` usage example <a id="paireditem-usage-example"></a>
+#### `pairedItem` 用法示例 <a id="paireditem-usage-example"></a>
 
-Take this input data:
+假设有如下输入数据：
 
 ```json
 [
@@ -58,7 +58,7 @@ Take this input data:
 ]
 ```
 
-And use it to generate new items, containing just the name, along with a new piece of data:
+用它生成只包含名称、并附带一段新数据的新条目：
 
 ```js
 newItems = [];
@@ -77,9 +77,9 @@ for(let i=0; i<items.length; i++){
 return newItems;
 ```
 
-`newItems` is an array of items with no `pairedItem`. This means there's no way to trace back from these items to the items used to generate them.
+`newItems` 是一个不含 `pairedItem` 的条目数组。这意味着无法从这些条目回溯到生成它们所用的条目。
 
-Add the `pairedItem` object:
+加上 `pairedItem` 对象：
 
 ```js
 newItems = [];
@@ -98,13 +98,12 @@ for(let i=0; i<items.length; i++){
 return newItems;
 ```
 
-Each new item now links to the item used to create it.
+现在每个新条目都链接到创建它所用的条目。
 
-## Related resources
+## 相关资源
 
-* [Link data items](/build/work-with-data/reference-data/link-data-items/)
-* [How items link through workflows](/build/work-with-data/reference-data/link-data-items/how-items-link-through-workflows/)
-* [Accessing linked items in the Code node](/build/work-with-data/reference-data/link-data-items/accessing-linked-items-in-the-code-node/)
-* [Item linking errors](/build/work-with-data/reference-data/link-data-items/item-linking-errors/)
-* [Item linking for node creators](/build/work-with-data/reference-data/link-data-items/item-linking-for-node-creators/)
-
+* [链接数据条目](/build/work-with-data/reference-data/link-data-items/)
+* [条目如何在各工作流之间建立关联](/build/work-with-data/reference-data/link-data-items/how-items-link-through-workflows/)
+* [在 Code 节点中访问关联条目](/build/work-with-data/reference-data/link-data-items/accessing-linked-items-in-the-code-node/)
+* [条目关联错误](/build/work-with-data/reference-data/link-data-items/item-linking-errors/)
+* [面向节点创作者的条目关联](/build/work-with-data/reference-data/link-data-items/item-linking-for-node-creators/)

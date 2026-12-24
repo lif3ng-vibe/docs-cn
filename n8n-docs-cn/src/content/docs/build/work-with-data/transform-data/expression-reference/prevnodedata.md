@@ -5,41 +5,40 @@ title: "Prevnodedata"
 
 ## **`name`** <a id="name"></a>
 
-**Description:** The name of the node that the current input came from.
+**说明**：当前输入来源节点的名称。
 
-Always uses the current node’s first input connector if there is more than one (e.g. in the ‘Merge’ node).
+如果节点有多个输入连接器（例如 "Merge" 节点），总是使用当前节点的第一个输入连接器。
 
-**Syntax:** **`name`**
+**语法**：**`name`**
 
-**Returns:** String
+**返回**：String
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
 ## **`outputIndex`** <a id="outputindex"></a>
 
-**Description:** The index of the output connector that the current input came from. Use this when the previous node had multiple outputs (such as an ‘If’ or ‘Switch’ node).
+**说明**：当前输入来源输出连接器的索引。当前一个节点有多个输出时使用（例如 "If" 或 "Switch" 节点）。
 
-Always uses the current node’s first input connector if there is more than one (e.g. in the ‘Merge’ node).
+如果节点有多个输入连接器（例如 "Merge" 节点），总是使用当前节点的第一个输入连接器。
 
-**Syntax:** **`outputIndex`**
+**语法**：**`outputIndex`**
 
-**Returns:** Number
+**返回**：Number
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
 ## **`runIndex`** <a id="runindex"></a>
 
-**Description:** The run of the previous node that generated the current input.
+**说明**：生成当前输入的前一个节点的运行轮次。
 
-Always uses the current node’s first input connector if there is more than one (e.g. in the ‘Merge’ node).
+如果节点有多个输入连接器（例如 "Merge" 节点），总是使用当前节点的第一个输入连接器。
 
-**Syntax:** **`runIndex`**
+**语法**：**`runIndex`**
 
-**Returns:** Number
+**返回**：Number
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-## Related resources
+## 相关资源
 
-* [Expression reference](/build/work-with-data/transform-data/expression-reference/)
-
+* [表达式参考](/build/work-with-data/transform-data/expression-reference/)

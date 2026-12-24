@@ -1,13 +1,13 @@
 ---
-title: "Understand n8n's data structure"
+title: "理解 n8n 的数据结构"
 ---
 
 
-Understanding how n8n structures and passes data between nodes is fundamental to building workflows. This guide covers both the data structure format and how data flows through your workflow.
+理解 n8n 如何在节点之间构造和传递数据，是构建工作流的基础。本指南既介绍数据结构的格式，也介绍数据如何在你的工作流中流动。
 
-## Data structure <a id="data-structure"></a>
+## 数据结构 <a id="data-structure"></a>
 
-In n8n, all data passed between nodes is an array of objects. It has the following structure:
+在 n8n 中，节点之间传递的所有数据都是由对象组成的数组。它的结构如下：
 
 ```json
 [
@@ -37,20 +37,20 @@ In n8n, all data passed between nodes is an array of objects. It has the followi
 ```
 
 :::note
-**Skipping the `json` key and array syntax**
+**省略 `json` 键和数组语法的情况**
 
-From 0.166.0 on, when using the Function node or Code node, n8n automatically adds the `json` key if it's missing. It also automatically wraps your items in an array (`[]`) if needed. This is only the case when using the Function or Code nodes. When building your own nodes, you must still make sure the node returns data with the `json` key.
+从 0.166.0 开始，使用 Function 节点或 Code 节点时，如果缺少 `json` 键，n8n 会自动补上。必要时它还会自动把你的条目包进数组（`[]`）。这只在使用 Function 或 Code 节点时成立。构建自己的节点时，你仍然必须确保节点返回的数据带有 `json` 键。
 :::
 
-## How data flows within nodes <a id="how-data-flows-within-nodes"></a>
+## 数据如何在节点内流动 <a id="how-data-flows-within-nodes"></a>
 
-When you connect nodes in a workflow, data automatically passes from one node to the next.
+在工作流中连接节点后，数据会自动从一个节点传递到下一个节点。
 
-Nodes process multiple items automatically. When a node receives an array of data items, it processes each item individually and performs the configured operation for each one.
+节点会自动处理多个条目。当节点收到一个数据条目数组时，它会逐个处理每个条目，并对每一条执行配置的操作。
 
-For example, if you set the Trello node to `Create-Card`, and create an expression that sets `Name` using a property called `name-input-value` from the incoming data, the node creates a card for each item, always choosing the `name-input-value` of the current item.
+例如，如果你把 Trello 节点设置为 `Create-Card`，并创建一个用传入数据中名为 `name-input-value` 的属性来设置 `Name` 的表达式，节点会为每个条目创建一张卡片，且总是使用当前条目的 `name-input-value`。
 
-For example, this input will create two cards. One named `test1` the other one named `test2`:
+例如，下面的输入会创建两张卡片，一张名为 `test1`，另一张名为 `test2`：
 
 ```json
 [
@@ -63,9 +63,9 @@ For example, this input will create two cards. One named `test1` the other one n
 ]
 ```
 
-## Understand what you're mapping with drag and drop <a id="understand-what-youre-mapping-with-drag-and-drop"></a>
+## 理解拖放映射的是什么 <a id="understand-what-youre-mapping-with-drag-and-drop"></a>
 
-Data mapping maps the field path, and loads the field's value. For example, given the following data:
+数据映射映射的是字段路径，并加载字段的取值。例如，给定以下数据：
 
 ```js
 [
@@ -76,11 +76,11 @@ Data mapping maps the field path, and loads the field's value. For example, give
 ]
 ```
 
-You can map `fruit` by dragging and dropping **fruit** from the **INPUT** into the field where you want to use its value. This creates an expression, `{{ $json.fruit }}`. When the node iterates over input items, the value of the field becomes the value of `fruit` for each item.
+你可以把 **INPUT** 中的 **fruit** 拖放到想使用其取值的字段上，从而映射 `fruit`。这会创建表达式 `{{ $json.fruit }}`。当节点遍历输入条目时，该字段的取值会变成每个条目各自的 `fruit` 值。
 
-## Understand nested data <a id="understand-nested-data"></a>
+## 理解嵌套数据 <a id="understand-nested-data"></a>
 
-Given the following data:
+给定以下数据：
 
 ```js
 [
@@ -101,18 +101,17 @@ Given the following data:
 ]
 ```
 
-n8n displays it in table form like this, showing the `nested` field in bold to show that it contains nested data:
+n8n 会以表格形式显示它，如下所示，其中 `nested` 字段以粗体显示，表示它包含嵌套数据：
 
-![Table view of the example data, with the nested field shown in bold](/img/GF0YS5wbmc-nested-data.png)
+![示例数据的表格视图，nested 字段以粗体显示](/img/GF0YS5wbmc-nested-data.png)
 
-## Related resources
+## 相关资源
 
-* [Work with data](/build/work-with-data/)
-* [Expressions versus data nodes](/build/work-with-data/expressions-versus-data-nodes/)
-* [Reference data](/build/work-with-data/reference-data/)
-* [Transform data](/build/work-with-data/transform-data/)
-* [Filter out unwanted data](/build/work-with-data/filter-out-unwanted-data/)
-* [Pin and mock data](/build/work-with-data/pin-and-mock-data/)
-* [Handle special data types](/build/work-with-data/handle-special-data-types/)
-* [Data tables](/build/work-with-data/data-tables/)
-
+* [处理数据](/build/work-with-data/)
+* [表达式与数据节点](/build/work-with-data/expressions-versus-data-nodes/)
+* [数据引用](/build/work-with-data/reference-data/)
+* [转换数据](/build/work-with-data/transform-data/)
+* [过滤不需要的数据](/build/work-with-data/filter-out-unwanted-data/)
+* [固定与模拟数据](/build/work-with-data/pin-and-mock-data/)
+* [处理特殊数据类型](/build/work-with-data/handle-special-data-types/)
+* [数据表](/build/work-with-data/data-tables/)

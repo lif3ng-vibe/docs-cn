@@ -1,114 +1,113 @@
 ---
-title: "Use Ask n8n AI"
+title: "使用 Ask n8n AI"
 ---
 
 
-Ask n8n AI helps you build, debug, and optimize your workflows. From answering questions about n8n to providing help with coding and expressions[^1], Ask n8n AI supports you as you navigate n8n's capabilities.
+Ask n8n AI 帮你构建、调试和优化工作流。从解答 n8n 相关问题，到协助编写代码和表达式[^1]，Ask n8n AI 在你探索 n8n 各项能力的过程中为你提供支持。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Ask n8n AI is available on:
+Ask n8n AI 在以下版本可用：
 
-* **n8n Cloud:** All plans
+* **n8n Cloud**：所有套餐
 
-It isn't available on self-hosted.
+自托管环境不可用。
 :::
 
 :::note
-Ask n8n AI is n8n's built-in help assistant and is no longer actively developed. To build, edit, and run workflows from a chat, see [Use n8n Assistant](/build/ways-of-building-workflows/n8n-assistant/).
+Ask n8n AI 是 n8n 内置的帮助助手，已不再积极开发。要通过对话构建、编辑和运行工作流，请查看[使用 n8n Assistant](/build/ways-of-building-workflows/n8n-assistant/)。
 :::
 
-## Current capabilities <a id="current-capabilities"></a>
+## 当前能力 <a id="current-capabilities"></a>
 
-Ask n8n AI offers a range of tools to support you:
+Ask n8n AI 提供一系列工具为你提供支持：
 
-* **Debug helper**: Identify and troubleshoot node execution issues in your workflows to keep them running without issues.
-* **Answer n8n questions**: Get instant answers to your n8n-related questions, whether they're about specific features or general functionality.
-* **Coding support**: Receive guidance on coding, including SQL and JSON, to optimize your nodes and data processing.
-* **Expression assistance**: Learn how to create and refine [expressions](/build/work-with-data/expressions-versus-data-nodes/) to get the most out of your workflows.
-* **Credential setup tips**: Find out how to set up and manage node [credentials](/integrations/builtin/credentials/) securely and efficiently.
+* **调试助手**（Debug helper）：定位并排查工作流中的节点执行问题，让它顺畅运行。
+* **解答 n8n 问题**（Answer n8n questions）：即时解答你的 n8n 相关问题，无论是针对具体功能还是整体功能。
+* **编码支持**（Coding support）：提供包括 SQL 和 JSON 在内的编码指导，优化你的节点和数据处理。
+* **表达式协助**（Expression assistance）：学习如何创建和完善[表达式](/build/work-with-data/expressions-versus-data-nodes/)，充分发挥工作流的潜力。
+* **凭据配置提示**（Credential setup tips）：了解如何安全、高效地设置和管理节点[凭据](/integrations/builtin/credentials/)。
 
-## Tips for getting the most out of the Assistant <a id="tips-for-getting-the-most-out-of-the-assistant"></a>
+## 充分使用助手的小技巧 <a id="tips-for-getting-the-most-out-of-the-assistant"></a>
 
-1. **Engage in a conversation**: Ask n8n AI can collaborate with you step-by-step. If a suggestion isn't what you need, let it know! The more context you provide, the better the recommendations will be.
-2. **Ask specific questions**: For the best results, ask focused questions (for example, "How do I set up credentials for Google Sheets?"). The assistant works best with clear queries.
-3. **Iterate on suggestions**: Don't hesitate to build on the assistant's responses. Try different approaches and keep refining based on the assistant's feedback to get closer to your ideal solution.
-4. **Things to try out**:
-   * Debug any error you're seeing
-   * Ask how to setup credentials
-   * "Explain what this workflow does."
-   * "I need your help to write code: \[Explain your code here]"
-   * "How can I build X in n8n?"
+1. **像对话一样交流**：Ask n8n AI 可以与你一步步协作。如果它的建议不符合你的需求，直接告诉它！你提供的上下文越多，推荐就越准确。
+2. **提出具体问题**：为获得最佳效果，请提出聚焦的问题（例如"如何为 Google Sheets 配置凭据？"）。助手在处理清晰的提问时表现最好。
+3. **在建议上迭代**：不妨在助手的回答基础上继续推进。尝试不同的思路，并根据助手的反馈持续打磨，逐步逼近你理想的方案。
+4. **可以试试这些**：
+   * 调试你看到的任何错误
+   * 询问如何配置凭据
+   * "解释一下这个工作流是做什么的。"
+   * "我需要你帮忙写代码：\[在此解释你的代码]"
+   * "在 n8n 里怎么实现 X？"
 
-## AI usage settings <a id="ai-usage-settings"></a>
+## AI 用量设置 <a id="ai-usage-settings"></a>
 
 :::note
-**Feature availability**
+**功能可用性**
 
-AI usage settings are available from n8n 2.7.0.
+AI 用量设置自 n8n 2.7.0 起可用。
 :::
 
-AI usage settings control what data n8n sends to Ask n8n AI and to [n8n Assistant](/build/ways-of-building-workflows/n8n-assistant/). Where you find them depends on your instance:
+AI 用量设置控制 n8n 向 Ask n8n AI 和 [n8n Assistant](/build/ways-of-building-workflows/n8n-assistant/) 发送哪些数据。设置的位置取决于你的实例：
 
-* If your instance has the **Assistant** settings page, navigate to **Instance settings** > **Assistant** and go to the **Data sent to the model** and **Model training** sections.
-* Otherwise, navigate to **Instance settings** > **AI usage**.
+* 如果你的实例有 **Assistant** 设置页面，请前往**实例设置**（Instance settings）> **Assistant**，查看**发送给模型的数据**（Data sent to the model）和**模型训练**（Model training）分区。
+* 否则，请前往**实例设置**（Instance settings）> **AI 用量**（AI usage）。
 
-These settings are only available to the instance owners and administrators, and apply to all users on the instance.
+这些设置只有实例所有者和管理员可以使用，并对实例上的所有用户生效。
 
-![The Assistant settings page, with the Send field names and types and Send actual data values switches in the Data sent to the model section, and the Help improve n8n's LLMs switch in the Model training section](/img/W5ncy5wbmc-ai_usage_settings.png)
+![Assistant 设置页面，"发送给模型的数据"分区中的"发送字段名和类型"与"发送实际数据值"开关，以及"模型训练"分区中的"帮助改进 n8n 的 LLM"开关](/img/W5ncy5wbmc-ai_usage_settings.png)
 
-n8n always sends field names and types (the schema) of your data. **Send actual data values** controls whether n8n also sends real values from your workflows and executions (like node parameters). While it's off, Ask n8n AI can't give context-aware help based on your workflows.
+n8n 总会发送你数据的字段名和类型（即模式）。**发送实际数据值**（Send actual data values）控制 n8n 是否还会发送你的工作流和执行中的真实值（例如节点参数）。关闭该选项时，Ask n8n AI 无法基于你的工作流提供有上下文的帮助。
 
-Since access to workflow data is essential for the AI Workflow builder and n8n Assistant to function, **keeping this option off also disables the AI Workflow builder** and puts n8n Assistant in a limited mode, where it can't create or edit workflows.
+由于访问工作流数据是 AI Workflow Builder 和 n8n Assistant 正常运作的前提，**保持该选项关闭也会同时停用 AI Workflow Builder**，并让 n8n Assistant 进入受限模式——它将无法创建或编辑工作流。
 
-### Disable sending data <a id="disable-sending-data"></a>
+### 关闭数据发送 <a id="disable-sending-data"></a>
 
-The **Send actual data values** option is deprecated. Once it's on, you can't turn it off in the settings. To keep it off on a self-hosted instance, set the `N8N_AI_ALLOW_SENDING_PARAMETER_VALUES` environment variable to `false` and restart n8n. The variable is deprecated too and will be removed in n8n 4.
+**发送实际数据值**（Send actual data values）选项已弃用。一旦开启，就无法在设置中关闭。要在自托管实例上保持关闭，请把环境变量 `N8N_AI_ALLOW_SENDING_PARAMETER_VALUES` 设为 `false` 并重启 n8n。该变量同样已弃用，将在 n8n 4 中移除。
 
-### Help improve n8n's LLMs
+### 帮助改进 n8n 的 LLM
 
-The instance owner controls this setting in **Settings** > **Assistant** > **Model training**. It applies to everyone on the instance.
+实例所有者在**设置**（Settings）> **Assistant** > **模型训练**（Model training）中控制这项设置。它对实例上的所有人生效。
 
-When this is on, n8n uses use cases from your conversations with the n8n Assistant to improve the models behind it:
+开启后，n8n 会利用你与 n8n Assistant 对话中的用例来改进其背后的模型：
 
-1. n8n removes identifying details from the conversation, and an AI model writes a one-line use case describing what you wanted to do.
-2. n8n groups similar use cases. A use case is only used once at least five different people share it.
-3. An AI model writes a made-up scenario covering the use case, and that scenario becomes a practice task for training and testing.
+1. n8n 会从对话中移除可识别身份的细节，然后由一个 AI 模型撰写一行用例，描述你想做的事情。
+2. n8n 会把相似的用例归为一组。一条用例只有在至少五个不同的人分享过之后才会被使用。
+3. 一个 AI 模型会围绕该用例编写一个虚构场景，该场景会成为用于训练和测试的练习任务。
 
-n8n removes names, company names, email addresses, phone numbers, web addresses, IP addresses, card and bank numbers, government IDs, passwords, and API keys before writing the use case. n8n doesn't use your workflows, credentials, files, or data.
+n8n 在撰写用例前会移除姓名、公司名、电子邮箱地址、电话号码、网址、IP 地址、卡号和银行账号、政府证件号码、密码和 API 密钥。n8n 不会使用你的工作流、凭据、文件或数据。
 
-n8n also uses metadata, such as which types of nodes a workflow used and whether the Assistant completed the task.
+n8n 还会使用元数据，例如工作流使用了哪些类型的节点，以及助手是否完成了任务。
 
-This setting is on by default for Cloud Trial, Starter, and Pro plans. Cloud Enterprise and self-hosted instances are always excluded.
+Cloud Trial、Starter 和 Pro 套餐默认开启这项设置。Cloud 企业版（Enterprise）和自托管实例始终被排除在外。
 
-Turning the setting off stops n8n using new conversations. It doesn't remove use cases already collected or change models already trained. The Assistant works the same either way.
+关闭这项设置会阻止 n8n 使用新的对话，但不会删除已收集的用例，也不会改变已经训练好的模型。无论开关与否，助手的工作方式都一样。
 
-## FAQs <a id="faqs"></a>
+## 常见问题 <a id="faqs"></a>
 
-### What context does the Assistant have? <a id="what-context-does-the-assistant-have"></a>
+### 助手拥有哪些上下文？ <a id="what-context-does-the-assistant-have"></a>
 
-Ask n8n AI has access to all elements displayed on your n8n screen, excluding actual input and output data values (like customer information). To learn more about what data n8n shares with Ask n8n AI, refer to [AI in n8n](/privacy-and-security/privacy/#ai-in-n8n).
+Ask n8n AI 可以访问你 n8n 界面上显示的所有元素，但不包括实际的输入和输出数据值（例如客户信息）。想进一步了解 n8n 与 Ask n8n AI 共享哪些数据，请参考 [n8n 中的 AI](/privacy-and-security/privacy/#ai-in-n8n)。
 
-### Who can use the Assistant? <a id="who-can-use-the-assistant"></a>
+### 谁可以使用助手？ <a id="who-can-use-the-assistant"></a>
 
-Ask n8n AI is available on all n8n Cloud plans. It isn't available on self-hosted.
+Ask n8n AI 在所有 n8n Cloud 套餐上都可用。自托管环境不可用。
 
-### How does the Assistant work? <a id="how-does-the-assistant-work"></a>
+### 助手是如何工作的？ <a id="how-does-the-assistant-work"></a>
 
-The underlying logic of the assistant is build with the advanced AI capabilities of n8n. It uses a combination of different agents[^2], specialized in different areas of n8n, RAG to gather knowledge from the docs and the community forum, and custom prompts, memory[^3] and context.
+助手的底层逻辑基于 n8n 的高级 AI 能力构建。它结合了多个专门负责 n8n 不同领域的智能体[^2]、用于从文档和社区论坛收集知识的 RAG，以及自定义提示词、记忆[^3]和上下文。
 
-## Related resources
+## 相关资源
 
-* [Ways of building workflows](/build/ways-of-building-workflows/)
-* [Use n8n Assistant](/build/ways-of-building-workflows/n8n-assistant/)
-* [Use n8n MCP server](/build/ways-of-building-workflows/connect-to-n8n-mcp-server/)
-* [Use templates](/build/ways-of-building-workflows/use-templates/)
-* [Use Chat Hub](/build/ways-of-building-workflows/chat-hub/)
+* [构建工作流的方式](/build/ways-of-building-workflows/)
+* [使用 n8n Assistant](/build/ways-of-building-workflows/n8n-assistant/)
+* [使用 n8n MCP 服务器](/build/ways-of-building-workflows/connect-to-n8n-mcp-server/)
+* [使用模板](/build/ways-of-building-workflows/use-templates/)
+* [使用 Chat Hub](/build/ways-of-building-workflows/chat-hub/)
 
-[^1]: In n8n, expressions allow you to populate node parameters dynamically by executing JavaScript code. Instead of providing a static value, you can use the n8n expression syntax to define the value using data from previous nodes, other workflows, or your n8n environment.
+[^1]: 在 n8n 中，表达式让你可以通过执行 JavaScript 代码来动态填充节点参数。你不必提供静态值，而是可以使用 n8n 表达式语法，基于来自先前节点、其他工作流或 n8n 环境的数据来定义值。
 
-[^2]: AI agents are artificial intelligence systems capable of responding to requests, making decisions, and performing real-world tasks for users. They use large language models (LLMs) to interpret user input and make decisions about how to best process requests using the information and resources they have available.
+[^2]: AI 智能体是能够回应用户请求、做出决策并替用户执行真实任务的人工智能系统。它们使用大语言模型（LLM）来理解用户输入，并利用手头的信息和资源决定如何最好地处理请求。
 
-[^3]: In an AI context, memory allows AI tools to persist message context across interactions. This allows you to have a continuing conversations with AI agents, for example, without submitting ongoing context with each message. In n8n, AI agent nodes can use memory, but AI chains can't.
-
+[^3]: 在 AI 语境下，记忆让 AI 工具能够跨多次交互保留消息上下文。这样一来，例如你可以与 AI 智能体持续对话，而不必在每条消息里重复提交上下文。在 n8n 中，AI 智能体节点可以使用记忆，AI 链则不能。

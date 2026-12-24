@@ -1,81 +1,81 @@
 ---
-title: "Use templates"
-description: "Use workflow templates"
+title: "使用模板"
+description: "使用工作流模板"
 ---
 
 
-Use workflow templates
+使用工作流模板
 
-When creating a new workflow, you can choose whether to start with an empty workflow, or use an existing template[^1].
+创建新工作流时，你可以选择从空白工作流开始，还是使用现有模板[^1]。
 
-Templates provide:
+模板能提供：
 
-* Help getting started: n8n might already have a template that does what you need.
-* Examples of what you can build
-* Best practices for creating your own workflows
+* 起步帮助：n8n 可能已经有现成的模板，正好满足你的需求。
+* 你能构建什么的示例
+* 创建自有工作流的最佳实践
 
-## Access templates <a id="access-templates"></a>
+## 访问模板 <a id="access-templates"></a>
 
-Select <img src="/img/F0ZXMucG5n-templates.png" alt="View templates icon" data-size="line"> **Templates** to view the templates library.
+选择 <img src="/img/F0ZXMucG5n-templates.png" alt="查看模板图标" data-size="line"> **模板**（Templates）即可打开模板库。
 
-If you use n8n's template library, this takes you to browse [Workflows on the n8n website](https://n8n.io/workflows/). If you use a custom library provided by your organization, you'll be able to search and browse the templates within the app.
+如果你使用的是 n8n 官方模板库，这里会带你浏览 [n8n 网站上的工作流](https://n8n.io/workflows/)。如果你使用的是组织提供的自定义模板库，则可以在应用内搜索和浏览模板。
 
-## Add your workflow to the n8n library <a id="add-your-workflow-to-the-n8n-library"></a>
+## 把你的工作流添加到 n8n 模板库 <a id="add-your-workflow-to-the-n8n-library"></a>
 
-To share your own workflow in the template library, follow [Create workflow templates](/img/bXBsYXRlcw-create-templates.png). The guide covers quality requirements, testing, documentation, and submission through the Creator Dashboard.
+要在模板库中分享你自己的工作流，请按照[创建工作流模板](/img/bXBsYXRlcw-create-templates.png)操作。该指南涵盖质量要求、测试、文档，以及通过 Creator Dashboard 提交的流程。
 
-## Self-hosted n8n: Use your own library <a id="self-hosted-n8n-use-your-own-library"></a>
+## 自托管 n8n：使用你自己的模板库 <a id="self-hosted-n8n-use-your-own-library"></a>
 
-In your environment variables, set `N8N_TEMPLATES_HOST` to the base URL of your API.
+在环境变量中，把 `N8N_TEMPLATES_HOST` 设置为你的 API 的基础 URL。
 
-#### Endpoints <a id="endpoints"></a>
+#### 端点 <a id="endpoints"></a>
 
-Your API must provide the same endpoints and data structure as n8n's.
+你的 API 必须提供与 n8n 相同的端点和数据结构。
 
-The endpoints are:
+这些端点是：
 
 | Method | Path                          | Purpose                                      |
 | ------ | ----------------------------- | -------------------------------------------- |
-| GET    | `/templates/workflows/<id>`   | Fetch template metadata for preview/browsing |
-| GET    | `/workflows/templates/<id>`   | Fetch workflow data to import onto canvas    |
-| GET    | `/templates/search`           | Search for workflow templates                |
-| GET    | `/templates/collections/<id>` | Get a specific template collection           |
-| GET    | `/templates/collections`      | List all template collections                |
-| GET    | `/templates/categories`       | List all template categories                 |
-| GET    | `/health`                     | Health check endpoint                        |
+| GET    | `/templates/workflows/<id>`   | 获取用于预览/浏览的模板元数据 |
+| GET    | `/workflows/templates/<id>`   | 获取要导入画布的工作流数据    |
+| GET    | `/templates/search`           | 搜索工作流模板                |
+| GET    | `/templates/collections/<id>` | 获取特定的模板集合           |
+| GET    | `/templates/collections`      | 列出所有模板集合                |
+| GET    | `/templates/categories`       | 列出所有模板分类                 |
+| GET    | `/health`                     | 健康检查端点                        |
 
 :::caution
-**Critical: Two different response formats required**
+**关键：需要两种不同的响应格式**
 
-The two workflow endpoints require **different response formats**:
+两个工作流端点要求**不同的响应格式**：
 
-* **`/templates/workflows/{id}`**: Returns the template itself, which includes the workflow in the `workflow` key
-* **`/workflows/templates/{id}`**: Returns the workflow the template contains
+* **`/templates/workflows/{id}`**：返回模板本身，其中工作流包含在 `workflow` 键内
+* **`/workflows/templates/{id}`**：返回模板所包含的工作流
 
-See Schemas below for details.
+详情请参见下方的模式（Schema）。
 :::
 
-#### Query parameters <a id="query-parameters"></a>
+#### 查询参数 <a id="query-parameters"></a>
 
-The `/templates/search` endpoint accepts the following query parameters:
+`/templates/search` 端点接受以下查询参数：
 
 | Parameter  | Type                                         | Description                                      |
 | ---------- | -------------------------------------------- | ------------------------------------------------ |
-| `page`     | integer                                      | The page of results to return                    |
-| `rows`     | integer                                      | The maximum number of results to return per page |
-| `category` | comma-separated list of strings (categories) | The categories to search within                  |
-| `search`   | string                                       | The search query                                 |
+| `page`     | integer                                      | 要返回的结果页码                    |
+| `rows`     | integer                                      | 每页返回的最大结果数 |
+| `category` | comma-separated list of strings (categories) | 要检索的分类                  |
+| `search`   | string                                       | 搜索查询                                 |
 
-The `/templates/collections` endpoint accepts the following query parameters:
+`/templates/collections` 端点接受以下查询参数：
 
 | Parameter  | Type                                         | Description                     |
 | ---------- | -------------------------------------------- | ------------------------------- |
-| `category` | comma-separated list of strings (categories) | The categories to search within |
-| `search`   | string                                       | The search query                |
+| `category` | comma-separated list of strings (categories) | 要检索的分类 |
+| `search`   | string                                       | 搜索查询                |
 
-#### Schemas <a id="schemas"></a>
+#### 模式 <a id="schemas"></a>
 
-The key difference between the two workflow endpoints:
+两个工作流端点的关键区别：
 
 ```json
 // GET /templates/workflows/{id} returns (wrapped):
@@ -103,15 +103,15 @@ The key difference between the two workflow endpoints:
 }
 ```
 
-Detailed schemas for response objects:
+响应对象的详细模式：
 
 <details>
 
-<summary>Show <code>workflow</code> item data schema</summary>
+<summary>查看 <code>workflow</code> 条目数据模式</summary>
 
-Used by `/templates/workflows/{id}` endpoint (wrapped in a `workflow` key).
+由 `/templates/workflows/{id}` 端点使用（包裹在 `workflow` 键内）。
 
-This schema describes the template metadata used for displaying templates in search/browse UI. It includes a nested `workflow` property that contains the actual importable workflow definition.
+这个模式描述的是用于在搜索/浏览 UI 中展示模板的模板元数据。它包含一个嵌套的 `workflow` 属性，其中才是真正可导入的工作流定义。
 
 ```json
 {
@@ -388,7 +388,7 @@ This schema describes the template metadata used for displaying templates in sea
 
 <details>
 
-<summary>Show <code>category</code> item data schema</summary>
+<summary>查看 <code>category</code> 条目数据模式</summary>
 
 ```json
 {
@@ -413,7 +413,7 @@ This schema describes the template metadata used for displaying templates in sea
 
 <details>
 
-<summary>Show <code>collection</code> item data schema</summary>
+<summary>查看 <code>collection</code> 条目数据模式</summary>
 
 ```json
 {
@@ -466,19 +466,18 @@ This schema describes the template metadata used for displaying templates in sea
 
 </details>
 
-You can also interactively explore n8n's API endpoints:
+你还可以交互式地探索 n8n 的 API 端点：
 
 <https://api.n8n.io/templates/categories> <https://api.n8n.io/templates/collections> <https://api.n8n.io/templates/search> <https://api.n8n.io/health>
 
-You can [contact us](mailto:help@n8n.io) for more support.
+如需更多支持，可以[联系我们](mailto:help@n8n.io)。
 
-## Related resources
+## 相关资源
 
-* [Ways of building workflows](/build/ways-of-building-workflows/)
-* [Use n8n Assistant](/build/ways-of-building-workflows/n8n-assistant/)
-* [Use n8n MCP server](/build/ways-of-building-workflows/connect-to-n8n-mcp-server/)
-* [Use Ask n8n AI](/build/ways-of-building-workflows/use-the-ai-assistant/)
-* [Use Chat Hub](/build/ways-of-building-workflows/chat-hub/)
+* [构建工作流的方式](/build/ways-of-building-workflows/)
+* [使用 n8n Assistant](/build/ways-of-building-workflows/n8n-assistant/)
+* [使用 n8n MCP 服务器](/build/ways-of-building-workflows/connect-to-n8n-mcp-server/)
+* [使用 Ask n8n AI](/build/ways-of-building-workflows/use-the-ai-assistant/)
+* [使用 Chat Hub](/build/ways-of-building-workflows/chat-hub/)
 
-[^1]: n8n templates are pre-built workflows designed by n8n and community members that you can import into your n8n instance. When using templates, you may need to fill in credentials and adjust the configuration to suit your needs.
-
+[^1]: n8n 模板是由 n8n 和社区成员预先构建好的工作流，你可以将其导入自己的 n8n 实例。使用模板时，你可能需要填入凭据，并根据需要调整配置。

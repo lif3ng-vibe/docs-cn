@@ -1,104 +1,103 @@
 ---
-title: "Reference previous nodes"
-description: "Methods for working with the input of the current node and the output of previous nodes."
+title: "引用先前节点"
+description: "处理当前节点输入与先前节点输出的方法。"
 ---
 
 
-Methods for working with the input of the current node and the output of previous nodes.
+处理当前节点输入与先前节点输出的方法。
 
-When working with data in n8n, you'll often need to reference information from the current node or from previous nodes in your workflow.
+在 n8n 中处理数据时，你经常需要引用当前节点或工作流中先前节点的信息。
 
-## Common ways of referencing <a id="common-ways-of-referencing"></a>
+## 常用引用方式 <a id="common-ways-of-referencing"></a>
 
-The most frequently used methods for accessing data are:
+最常用的数据访问方法有：
 
-* **`$json`**: Access JSON data from the current input item
-* **`$('<node-name>').item.json`**: Access JSON data from a [linked item](/build/work-with-data/reference-data/link-data-items/) in a previous node
-* **`$('<node-name>').item.binary`**: Access binary data (files, images) from a [linked item](/build/work-with-data/reference-data/link-data-items/) in a previous node
+* **`$json`**：访问当前输入条目的 JSON 数据
+* **`$('<node-name>').item.json`**：访问先前节点中某个[关联条目](/build/work-with-data/reference-data/link-data-items/)的 JSON 数据
+* **`$('<node-name>').item.binary`**：访问先前节点中某个[关联条目](/build/work-with-data/reference-data/link-data-items/)的二进制数据（文件、图片）
 
-## Other referencing methods <a id="other-referencing-methods"></a>
+## 其他引用方法 <a id="other-referencing-methods"></a>
 
-These methods work in both expressions and the Code node:
+以下方法在表达式和 Code 节点中均可使用：
 
-| Method                     | Description                                    |
+| 方法                         | 说明                                    |
 | -------------------------- | ---------------------------------------------- |
-| `$binary`                  | Access binary data from the current input item |
-| `$input.item`              | The input item currently being processed       |
-| `$('<node-name>').first()` | Get the first item from a specified node       |
-| `$('<node-name>').last()`  | Get the last item from a specified node        |
-| `$('<node-name>').all()`   | Get all items from a specified node            |
+| `$binary`                  | 访问当前输入条目的二进制数据 |
+| `$input.item`              | 当前正在处理的输入条目       |
+| `$('<node-name>').first()` | 获取指定节点的第一个条目       |
+| `$('<node-name>').last()`  | 获取指定节点的最后一个条目        |
+| `$('<node-name>').all()`   | 获取指定节点的全部条目            |
 
-## Current node input <a id="current-node-input"></a>
+## 当前节点的输入 <a id="current-node-input"></a>
 
-Methods for working with the input of the current node. Some methods and variables aren't available in the Code node.
+处理当前节点输入的方法。部分方法和变量在 Code 节点中不可用。
 
 :::note
-**Python support**
+**Python 支持**
 
-You can use Python in the Code node. It isn't available in expressions.
+你可以在 Code 节点中使用 Python。表达式不支持 Python。
 :::
 
 **JavaScript**
 
 
-| Method                       | Description                                                                                                                                                                                                           |       Available in Code node?       |
+| 方法                       | 说明                                                                                                                                                                                                           |       在 Code 节点中可用？       |
 | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------: |
-| `$binary`                    | Shorthand for `$input.item.binary`. Incoming binary data from a node                                                                                                                                                  |                  ❌                  |
-| `$input.item`                | The input item of the current node that's being processed. Refer to [Item linking](/build/work-with-data/reference-data/link-data-items/) for more information on paired items and item linking. |                  ✅                  |
-| `$input.all()`               | All input items in current node.                                                                                                                                                                                      |                  ✅                  |
-| `$input.first()`             | First input item in current node.                                                                                                                                                                                     |                  ✅                  |
-| `$input.last()`              | Last input item in current node.                                                                                                                                                                                      |                  ✅                  |
-| `$input.params`              | Object containing the query settings of the previous node. This includes data such as the operation it ran, result limits, and so on.                                                                                 |                  ✅                  |
-| `$json`                      | Shorthand for `$input.item.json`. Incoming JSON data from a node. Refer to [Data structure](/build/work-with-data/understand-n8ns-data-structure/) for information on item structure.            | ✅ (when running once for each item) |
-| `$input.context.noItemsLeft` | Boolean. Only available when working with the Loop Over Items node. Provides information about what's happening in the node. Use this to determine whether the node is still processing items.                        |                  ✅                  |
+| `$binary`                    | `$input.item.binary` 的简写。节点传入的二进制数据                                                                                                                                                  |                  ❌                  |
+| `$input.item`                | 当前节点正在处理的输入条目。成对条目与条目关联的更多信息请参考[条目关联](/build/work-with-data/reference-data/link-data-items/)。 |                  ✅                  |
+| `$input.all()`               | 当前节点中的全部输入条目。                                                                                                                                                                                      |                  ✅                  |
+| `$input.first()`             | 当前节点中的第一个输入条目。                                                                                                                                                                                     |                  ✅                  |
+| `$input.last()`              | 当前节点中的最后一个输入条目。                                                                                                                                                                                      |                  ✅                  |
+| `$input.params`              | 包含前一个节点查询设置的对象。其中包括它执行的操作、结果限制等数据。                                                                                 |                  ✅                  |
+| `$json`                      | `$input.item.json` 的简写。节点传入的 JSON 数据。条目结构请参考[数据结构](/build/work-with-data/understand-n8ns-data-structure/)。            | ✅（每个条目运行一次时） |
+| `$input.context.noItemsLeft` | 布尔值。仅在使用 Loop Over Items 节点时可用。提供节点内部运行状况的信息。可用它判断节点是否仍在处理条目。                        |                  ✅                  |
 
 
 **Python**
 
 
-| Method                       | Description                                                                                                                                                                                                                                                               |
+| 方法                       | 说明                                                                                                                                                                                                                                                               |
 | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `_input.item`                | The input item of the current node that's being processed. Refer to [Item linking](/build/work-with-data/reference-data/link-data-items/) for more information on paired items and item linking.                                                     |
-| `_input.all()`               | All input items in current node.                                                                                                                                                                                                                                          |
-| `_input.first()`             | First input item in current node.                                                                                                                                                                                                                                         |
-| `_input.last()`              | Last input item in current node.                                                                                                                                                                                                                                          |
-| `_input.params`              | Object containing the query settings of the previous node. This includes data such as the operation it ran, result limits, and so on.                                                                                                                                     |
-| `_json`                      | Shorthand for `_input.item.json`. Incoming JSON data from a node. Refer to [Data structure](/build/work-with-data/understand-n8ns-data-structure/) for information on item structure. Available when you set **Mode** to **Run Once for Each Item**. |
-| `_input.context.noItemsLeft` | Boolean. Only available when working with the Loop Over Items node. Provides information about what's happening in the node. Use this to determine whether the node is still processing items.                                                                            |
+| `_input.item`                | 当前节点正在处理的输入条目。成对条目与条目关联的更多信息请参考[条目关联](/build/work-with-data/reference-data/link-data-items/)。                                                     |
+| `_input.all()`               | 当前节点中的全部输入条目。                                                                                                                                                                                                                                          |
+| `_input.first()`             | 当前节点中的第一个输入条目。                                                                                                                                                                                                                                         |
+| `_input.last()`              | 当前节点中的最后一个输入条目。                                                                                                                                                                                                                                              |
+| `_input.params`              | 包含前一个节点查询设置的对象。其中包括它执行的操作、结果限制等数据。                                                                                                                                     |
+| `_json`                      | `_input.item.json` 的简写。节点传入的 JSON 数据。条目结构请参考[数据结构](/build/work-with-data/understand-n8ns-data-structure/)。把 **Mode** 设为 **Run Once for Each Item** 时可用。 |
+| `_input.context.noItemsLeft` | 布尔值。仅在使用 Loop Over Items 节点时可用。提供节点内部运行状况的信息。可用它判断节点是否仍在处理条目。                                                                            |
 
 
-## Output of other nodes <a id="output-of-other-nodes"></a>
+## 其他节点的输出 <a id="output-of-other-nodes"></a>
 
-Methods for working with the output of other nodes. Some methods and variables aren't available in the Code node.
+处理其他节点输出的方法。部分方法和变量在 Code 节点中不可用。
 
-| Method                                                 | Description                                                                                                                                                                                                                            | Available in Code node? |
+| 方法                                                 | 说明                                                                                                                                                                                                                            | 在 Code 节点中可用？ |
 | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------: |
-| `$("<node-name>").all(branchIndex?, runIndex?)`        | Returns all items from a given node. If `branchIndex` isn't given it will default to the output that connects `node-name` with the node where you use the expression or code.                                                          |            ✅            |
-| `$("<node-name>").first(branchIndex?, runIndex?)`      | The first item output by the given node. If `branchIndex` isn't given it will default to the output that connects `node-name` with the node where you use the expression or code.                                                      |            ✅            |
-| `$("<node-name>").last(branchIndex?, runIndex?)`       | The last item output by the given node. If `branchIndex` isn't given it will default to the output that connects `node-name` with the node where you use the expression or code.                                                       |            ✅            |
-| `$("<node-name>").item`                                | The linked item. This is the item in the specified node used to produce the current item. Refer to [Item linking](/build/work-with-data/reference-data/link-data-items/) for more information on item linking.    |            ✅            |
-| `$("<node-name>").item.binary`                         | Binary data from the linked item, keyed by binary property name (`data` by default). Refer to [`BinaryFile`](/build/work-with-data/transform-data/expression-reference/binaryfile/) for the available properties. |            ✅            |
-| `$("<node-name>").params`                              | Object containing the query settings of the given node. This includes data such as the operation it ran, result limits, and so on.                                                                                                     |            ✅            |
-| `$("<node-name>").context`                             | Boolean. Only available when working with the Loop Over Items node. Provides information about what's happening in the node. Use this to determine whether the node is still processing items.                                         |            ✅            |
-| `$("<node-name>").itemMatching(currentNodeInputIndex)` | Use instead of `$("<node-name>").item` in the Code node if you need to trace back from an input item.                                                                                                                                  |            ✅            |
+| `$("<node-name>").all(branchIndex?, runIndex?)`        | 返回指定节点的全部条目。如果不传 `branchIndex`，默认使用把 `node-name` 连接到你使用表达式或代码的节点的那条输出。                                                          |            ✅            |
+| `$("<node-name>").first(branchIndex?, runIndex?)`      | 指定节点输出的第一个条目。如果不传 `branchIndex`，默认使用把 `node-name` 连接到你使用表达式或代码的节点的那条输出。                                                      |            ✅            |
+| `$("<node-name>").last(branchIndex?, runIndex?)`       | 指定节点输出的最后一个条目。如果不传 `branchIndex`，默认使用把 `node-name` 连接到你使用表达式或代码的节点的那条输出。                                                       |            ✅            |
+| `$("<node-name>").item`                                | 关联条目。即指定节点中用于生成当前条目的那个条目。条目关联的更多信息请参考[条目关联](/build/work-with-data/reference-data/link-data-items/)。    |            ✅            |
+| `$("<node-name>").item.binary`                         | 关联条目的二进制数据，以二进制属性名为键（默认为 `data`）。可用属性请参考 [`BinaryFile`](/build/work-with-data/transform-data/expression-reference/binaryfile/)。 |            ✅            |
+| `$("<node-name>").params`                              | 包含指定节点查询设置的对象。其中包括它执行的操作、结果限制等数据。                                                                                                     |            ✅            |
+| `$("<node-name>").context`                             | 布尔值。仅在使用 Loop Over Items 节点时可用。提供节点内部运行状况的信息。可用它判断节点是否仍在处理条目。                                         |            ✅            |
+| `$("<node-name>").itemMatching(currentNodeInputIndex)` | 在 Code 节点中，如果你需要从输入条目回溯，请用它代替 `$("<node-name>").item`。                                                                                                                                  |            ✅            |
 
-## Reference binary data from a previous node
+## 引用先前节点的二进制数据
 
-`$('<node-name>').item` returns the whole [linked item](/build/work-with-data/reference-data/link-data-items/), so you can read its binary data the same way you read its JSON data: use `.item.json` for the item's JSON object and `.item.binary` for its binary data (files, images, and other attachments).
+`$('<node-name>').item` 返回完整的[关联条目](/build/work-with-data/reference-data/link-data-items/)，所以读取它的二进制数据和读取 JSON 数据的方式一样：用 `.item.json` 访问条目的 JSON 对象，用 `.item.binary` 访问它的二进制数据（文件、图片及其他附件）。
 
-An item can hold several binary properties, each under its own name, so `.item.binary` returns an object of those properties rather than a single value. Most nodes output binary data under the property name `data`, but the name depends on the upstream node. Each binary property is a `BinaryFile` with fields such as `fileName`, `mimeType`, and `fileExtension`.
+一个条目可以携带多个二进制属性，各自有独立的名称，因此 `.item.binary` 返回的是这些属性组成的对象，而不是单个值。大多数节点在名为 `data` 的属性下输出二进制数据，但具体名称取决于上游节点。每个二进制属性都是一个 `BinaryFile`，包含 `fileName`、`mimeType`、`fileExtension` 等字段。
 
-For example, to get the file name of the binary property `data` produced by an **HTTP Request** node:
+例如，获取 **HTTP Request** 节点产生的二进制属性 `data` 的文件名：
 
 ```js
 {{ $('HTTP Request').item.binary.data.fileName }}
 ```
 
-For more about binary data and the nodes that produce it, refer to [Binary data](/build/work-with-data/handle-special-data-types/work-with-files-and-images/).
+二进制数据以及产生二进制数据的节点的更多信息，请参考[二进制数据](/build/work-with-data/handle-special-data-types/work-with-files-and-images/)。
 
-## Related resources
+## 相关资源
 
-* [Reference data](/build/work-with-data/reference-data/)
-* [Use the UI mapper](/build/work-with-data/reference-data/use-the-ui-mapper/)
-* [Link data items](/build/work-with-data/reference-data/link-data-items/)
-
+* [数据引用](/build/work-with-data/reference-data/)
+* [使用 UI 映射器](/build/work-with-data/reference-data/use-the-ui-mapper/)
+* [链接数据条目](/build/work-with-data/reference-data/link-data-items/)

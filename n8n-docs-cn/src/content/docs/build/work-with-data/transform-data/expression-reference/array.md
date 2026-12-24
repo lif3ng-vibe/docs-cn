@@ -5,21 +5,21 @@ title: "Array"
 
 ## *`Array`*.**`append()`** <a id="arrayappend"></a>
 
-**Description:** Adds new elements to the end of the array. Similar to `push()`, but returns the modified array. Consider using spread syntax instead (see examples).
+**说明**：把新元素添加到数组末尾。类似 `push()`，但返回修改后的数组。建议改用展开语法（见示例）。
 
-**Syntax:** *`Array`*.append(elem1, elem2?, ..., elemN?)
+**语法**：*`Array`*.append(elem1, elem2?, ..., elemN?)
 
-**Returns:** Array
+**返回**：Array
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Parameters:**
+**参数**：
 
-* `elem1` (any) - The first element to append
-* `elem2` (any) - optional - The second element to append
-* `elemN` (any) - optional - The Nth element to append
+* `elem1` (any) - 要追加的第一个元素
+* `elem2` (any) - 可选 - 要追加的第二个元素
+* `elemN` (any) - 可选 - 要追加的第 N 个元素
 
-**Examples:**
+**示例**：
 
 ```javascript
 // arr = ['forget', 'me']
@@ -36,15 +36,15 @@ arr.append(1, 0) //=> [9, 0, 2, 1, 0]
 
 ## *`Array`*.**`average()`** <a id="arrayaverage"></a>
 
-**Description:** Returns the average of the numbers in the array. Throws an error if there are any non-numbers.
+**说明**：返回数组中数字的平均值。如果包含任何非数字元素则抛出错误。
 
-**Syntax:** *`Array`*.average()
+**语法**：*`Array`*.average()
 
-**Returns:** Number
+**返回**：Number
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Examples:**
+**示例**：
 
 ```javascript
 // arr = [12, 1, 5]
@@ -53,19 +53,19 @@ arr.average() //=> 6
 
 ## *`Array`*.**`chunk()`** <a id="arraychunk"></a>
 
-**Description:** Splits the array into an array of sub-arrays, each with the given length. The last sub-array holds the remaining elements, so it can be shorter. Throws an error if the length isn't a number greater than zero.
+**说明**：把数组拆分为由子数组组成的数组，每个子数组的长度为给定值。最后一个子数组存放剩余元素，因此可以更短。如果长度不是大于零的数字则抛出错误。
 
-**Syntax:** *`Array`*.chunk(length)
+**语法**：*`Array`*.chunk(length)
 
-**Returns:** Array
+**返回**：Array
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Parameters:**
+**参数**：
 
-* `length` (Number) - The number of elements in each chunk. Use a whole number greater than zero.
+* `length` (Number) - 每个分片中的元素数量。使用大于零的整数。
 
-**Examples:**
+**示例**：
 
 ```javascript
 // arr = [1, 2, 3, 4, 5, 6]
@@ -84,41 +84,41 @@ arr.chunk(10) //=> [ [1,2,3,4,5] ]
 arr.chunk(Math.ceil(arr.length / 3)) //=> [ [1,2], [3,4], [5] ]
 ```
 
-**Result for each length:**
+**各长度取值对应的结果**：
 
-| `length`                                                          | Result                                                                                                                                   |
+| `length`                                                          | 结果                                                                                                                                   |
 | ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| A whole number greater than zero, for example `2`                 | Sub-arrays of `length` elements. The last sub-array holds the remaining elements.                                                        |
-| A number equal to or greater than the array size                  | One sub-array that holds every element.                                                                                                  |
-| `Infinity`                                                        | One sub-array that holds every element.                                                                                                  |
-| A fractional number, for example `2.5`                            | Sub-arrays of uneven sizes. `[1, 2, 3, 4, 5].chunk(2.5)` returns `[ [1,2], [3,4,5] ]`. A length below `1` also returns empty sub-arrays. |
-| `0`, a negative number, or `NaN`                                  | Throws an error.                                                                                                                         |
-| A value that isn't a number, for example `"2"`, `true`, or `null` | Throws an error.                                                                                                                         |
-| No value                                                          | Throws an error.                                                                                                                         |
+| 大于零的整数，例如 `2`                 | 每个分片含 `length` 个元素。最后一个分片存放剩余元素。                                                        |
+| 等于或大于数组大小的数字                  | 一个包含全部元素的分片。                                                                                                  |
+| `Infinity`                                                        | 一个包含全部元素的分片。                                                                                                  |
+| 小数，例如 `2.5`                            | 分片大小不均匀。`[1, 2, 3, 4, 5].chunk(2.5)` 返回 `[ [1,2], [3,4,5] ]`。长度小于 `1` 时还会返回空分片。 |
+| `0`、负数或 `NaN`                                  | 抛出错误。                                                                                                                         |
+| 不是数字的取值，例如 `"2"`、`true` 或 `null` | 抛出错误。                                                                                                                         |
+| 未传值                                                          | 抛出错误。                                                                                                                         |
 
-An empty array returns an empty array for every valid length.
+对每个有效长度，空数组都会返回空数组。
 
 :::caution
-`chunk()` doesn't round a fractional length and doesn't throw an error for it. Every element stays in the result, in the same order, but the sub-arrays don't have the same size. If you calculate the length, round it first, for example with `Math.ceil()`.
+`chunk()` 不会对 小数长度做取整，也不会因此抛出错误。所有元素都会按原顺序保留在结果中，只是各分片的大小不一致。如果长度是计算出来的，请先取整，例如使用 `Math.ceil()`。
 
-`chunk()` doesn't convert a string to a number. If the length comes from a string, convert it first, for example with [`toNumber()`](/build/work-with-data/transform-data/expression-reference/string/#stringtonumber).
+`chunk()` 不会把字符串转换为数字。如果长度来自字符串，请先转换，例如使用 [`toNumber()`](/build/work-with-data/transform-data/expression-reference/string/#stringtonumber)。
 :::
 
-When the length isn't valid, the expression fails with this error: `chunk(): expected positive numeric arg, e.g. .chunk(5)`.
+当长度无效时，表达式会失败并报此错误：`chunk(): expected positive numeric arg, e.g. .chunk(5)`。
 
-n8n versions before 2.44.0 don't throw an error for a negative number or `NaN`.
+2.44.0 之前的 n8n 版本对负数或 `NaN` 不会抛出错误。
 
 ## *`Array`*.**`compact()`** <a id="arraycompact"></a>
 
-**Description:** Removes any empty values from the array. `null`, `""` and `undefined` count as empty.
+**说明**：从数组中移除空值。`null`、`""` 和 `undefined` 都算作空值。
 
-**Syntax:** *`Array`*.compact()
+**语法**：*`Array`*.compact()
 
-**Returns:** Array
+**返回**：Array
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Examples:**
+**示例**：
 
 ```javascript
 // arr = [2, null, 1, ""]
@@ -127,21 +127,21 @@ arr.compact() //=> [2, 1]
 
 ## *`Array`*.**`concat()`** <a id="arrayconcat"></a>
 
-**Description:** Joins one or more arrays onto the end of the base array
+**说明**：把一个或多个数组连接到基础数组的末尾
 
-**Syntax:** *`Array`*.concat(array2, array3?, ... arrayN?)
+**语法**：*`Array`*.concat(array2, array3?, ... arrayN?)
 
-**Returns:** Array
+**返回**：Array
 
-**Source:** JavaScript function
+**来源**：JavaScript 函数
 
-**Parameters:**
+**参数**：
 
-* `array2` (Array) - The first array to be joined on the end of the base array
-* `array3` (Array) - optional - The second array to be joined on to the end of the base array
-* `arrayN` (Array) - optional - The Nth array to be joined on to the end of the base array
+* `array2` (Array) - 要连接到基础数组末尾的第一个数组
+* `array3` (Array) - 可选 - 要连接到基础数组末尾的第二个数组
+* `arrayN` (Array) - 可选 - 要连接到基础数组末尾的第 N 个数组
 
-**Examples:**
+**示例**：
 
 ```javascript
 // arr1 = ['Nathan', 'Jan']
@@ -157,19 +157,19 @@ arr1.concat(arr2, arr3) // [5, 4, 100, 101, 'a', 'b']
 
 ## *`Array`*.**`difference()`** <a id="arraydifference"></a>
 
-**Description:** Compares two arrays. Returns all elements in the base array that aren't present in `otherArray`.
+**说明**：比较两个数组。返回基础数组中不存在于 `otherArray` 的全部元素。
 
-**Syntax:** *`Array`*.difference(otherArray)
+**语法**：*`Array`*.difference(otherArray)
 
-**Returns:** Array
+**返回**：Array
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Parameters:**
+**参数**：
 
-* `otherArray` (Array) - The array to compare to the base array
+* `otherArray` (Array) - 与基础数组比较的数组
 
-**Examples:**
+**示例**：
 
 ```javascript
 // arr = [1, 2, 3]
@@ -178,23 +178,23 @@ arr.difference([2, 3]) //=> [1]
 
 ## *`Array`*.**`filter()`** <a id="arrayfilter"></a>
 
-**Description:** Returns an array with only the elements satisfying a condition. The condition is a function that returns `true` or `false`.
+**说明**：返回只包含满足条件的元素的数组。条件是一个返回 `true` 或 `false` 的函数。
 
-**Syntax:** *`Array`*.filter(function(element, index?, array?), thisValue?)
+**语法**：*`Array`*.filter(function(element, index?, array?), thisValue?)
 
-**Returns:** Array
+**返回**：Array
 
-**Source:** JavaScript function
+**来源**：JavaScript 函数
 
-**Parameters:**
+**参数**：
 
-* `function()` (function) - A function to run for each array element. If it returns `true`, the element will be kept. Consider using [arrow function notation](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions) to save space.
-* `element` (any) - The value of the current element
-* `index` (Number) - optional - The position of the current element in the array (starting at 0)
-* `array` (Array) - optional - The array being processed. Rarely needed.
-* `thisValue` (any) - optional - A value passed to the function as its `this` value. Rarely needed.
+* `function()` (function) - 对每个数组元素运行的函数。如果它返回 `true`，该元素会被保留。建议使用[箭头函数写法](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions)来节省篇幅。
+* `element` (any) - 当前元素的值
+* `index` (Number) - 可选 - 当前元素在数组中的位置（从 0 开始）
+* `array` (Array) - 可选 - 正在处理的数组。很少用到。
+* `thisValue` (any) - 可选 - 传给函数作为其 `this` 值的取值。很少用到。
 
-**Examples:**
+**示例**：
 
 ```javascript
 // Keep ages over 18 (using arrow function notation):
@@ -219,25 +219,25 @@ ages.filter((num, index) => {return index%2 != 0}) //=> [7, 10]
 
 ## *`Array`*.**`find()`** <a id="arrayfind"></a>
 
-**Description:** Returns the first element from the array that satisfies the provided condition. The condition is a function that returns `true` or `false`. Returns `undefined` if no matches are found.
+**说明**：返回数组中第一个满足给定条件的元素。条件是一个返回 `true` 或 `false` 的函数。没有匹配时返回 `undefined`。
 
-If you need all matching elements, use `filter()`.
+如果你需要全部匹配的元素，请使用 `filter()`。
 
-**Syntax:** *`Array`*.find(function(element, index?, array?), thisValue?)
+**语法**：*`Array`*.find(function(element, index?, array?), thisValue?)
 
-**Returns:** any
+**返回**：any
 
-**Source:** JavaScript function
+**来源**：JavaScript 函数
 
-**Parameters:**
+**参数**：
 
-* `function()` (function) - A function to run for each array element. As soon as it returns `true`, that element will be returned. Consider using [arrow function notation](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions) to save space.
-* `element` (any) - The value of the current element
-* `index` (Number) - optional - The position of the current element in the array (starting at 0)
-* `array` (Array) - optional - The array of the current element. Rarely needed.
-* `thisValue` (any) - optional - A value passed to the function as its `this` value. Rarely needed.
+* `function()` (function) - 对每个数组元素运行的函数。一旦它返回 `true`，就返回该元素。建议使用[箭头函数写法](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions)来节省篇幅。
+* `element` (any) - 当前元素的值
+* `index` (Number) - 可选 - 当前元素在数组中的位置（从 0 开始）
+* `array` (Array) - 可选 - 当前元素所在的数组。很少用到。
+* `thisValue` (any) - 可选 - 传给函数作为其 `this` 值的取值。很少用到。
 
-**Examples:**
+**示例**：
 
 ```javascript
 // Find first age over 18 (using arrow function notation):
@@ -256,15 +256,15 @@ ages.find(function(age){return age.length < 5}) //=> 'Bob'
 
 ## *`Array`*.**`first()`** <a id="arrayfirst"></a>
 
-**Description:** Returns the first element of the array
+**说明**：返回数组的第一个元素
 
-**Syntax:** *`Array`*.first()
+**语法**：*`Array`*.first()
 
-**Returns:** any
+**返回**：any
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Examples:**
+**示例**：
 
 ```javascript
 // arr = ['quick', 'brown', 'fox']
@@ -273,20 +273,20 @@ arr.first() //=> 'quick'
 
 ## *`Array`*.**`includes()`** <a id="arrayincludes"></a>
 
-**Description:** Returns `true` if the array contains the specified element
+**说明**：如果数组包含指定元素则返回 `true`
 
-**Syntax:** *`Array`*.includes(element, start?)
+**语法**：*`Array`*.includes(element, start?)
 
-**Returns:** Boolean
+**返回**：Boolean
 
-**Source:** JavaScript function
+**来源**：JavaScript 函数
 
-**Parameters:**
+**参数**：
 
-* `element` (any) - The value to search the array for
-* `start` (Number) - optional - The index to start looking from
+* `element` (any) - 要在数组中查找的值
+* `start` (Number) - 可选 - 开始查找的索引
 
-**Examples:**
+**示例**：
 
 ```javascript
 // names = ["Bob", "Bill", "Nat"];
@@ -296,20 +296,20 @@ names.includes("Nathan") //=> false
 
 ## *`Array`*.**`indexOf()`** <a id="arrayindexof"></a>
 
-**Description:** Returns the position of the first matching element in the array, or -1 if the element isn’t found. Positions start at 0.
+**说明**：返回数组中第一个匹配元素的位置，找不到该元素时返回 -1。位置从 0 开始。
 
-**Syntax:** *`Array`*.indexOf(element, start?)
+**语法**：*`Array`*.indexOf(element, start?)
 
-**Returns:** Number
+**返回**：Number
 
-**Source:** JavaScript function
+**来源**：JavaScript 函数
 
-**Parameters:**
+**参数**：
 
-* `element` (any) - The value to look for
-* `start` (Number) - optional - The index to start looking from
+* `element` (any) - 要查找的值
+* `start` (Number) - 可选 - 开始查找的索引
 
-**Examples:**
+**示例**：
 
 ```javascript
 // names = ["Bob", "Bill", "Nat"];
@@ -323,19 +323,19 @@ names.indexOf("Nathan") //=> -1
 
 ## *`Array`*.**`intersection()`** <a id="arrayintersection"></a>
 
-**Description:** Compares two arrays. Returns all elements in the base array that are also present in the other array.
+**说明**：比较两个数组。返回基础数组中同样存在于另一个数组的全部元素。
 
-**Syntax:** *`Array`*.intersection(otherArray)
+**语法**：*`Array`*.intersection(otherArray)
 
-**Returns:** Array
+**返回**：Array
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Parameters:**
+**参数**：
 
-* `otherArray` (Array) - The array to compare to the base array
+* `otherArray` (Array) - 与基础数组比较的数组
 
-**Examples:**
+**示例**：
 
 ```javascript
 // arr = [1, 2]
@@ -344,15 +344,15 @@ arr.intersection([2, 3]) //=> [2]
 
 ## *`Array`*.**`isEmpty()`** <a id="arrayisempty"></a>
 
-**Description:** Returns `true` if the array has no elements or is `null` or `undefined`
+**说明**：如果数组没有元素，或为 `null`、`undefined`，返回 `true`
 
-**Syntax:** *`Array`*.isEmpty()
+**语法**：*`Array`*.isEmpty()
 
-**Returns:** Boolean
+**返回**：Boolean
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Examples:**
+**示例**：
 
 ```javascript
 // arr = []
@@ -366,15 +366,15 @@ arr.isEmpty() //=> false
 
 ## *`Array`*.**`isNotEmpty()`** <a id="arrayisnotempty"></a>
 
-**Description:** Returns `true` if the array has at least one element
+**说明**：如果数组至少有一个元素，返回 `true`
 
-**Syntax:** *`Array`*.isNotEmpty()
+**语法**：*`Array`*.isNotEmpty()
 
-**Returns:** Boolean
+**返回**：Boolean
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Examples:**
+**示例**：
 
 ```javascript
 // arr = ['quick', 'brown', 'fox']
@@ -388,21 +388,21 @@ arr.isNotEmpty() //=> false
 
 ## *`Array`*.**`join()`** <a id="arrayjoin"></a>
 
-**Description:** Merges all elements of the array into a single string, with an optional separator between each element.
+**说明**：把数组的全部元素合并为一个字符串，每个元素之间可以加可选的分隔符。
 
-The opposite of `split()`.
+`split()` 的逆操作。
 
-**Syntax:** *`Array`*.join(separator?)
+**语法**：*`Array`*.join(separator?)
 
-**Returns:** String
+**返回**：String
 
-**Source:** JavaScript function
+**来源**：JavaScript 函数
 
-**Parameters:**
+**参数**：
 
-* `separator` (String) - optional - The character(s) to insert between each element
+* `separator` (String) - 可选 - 插入在每个元素之间的字符
 
-**Examples:**
+**示例**：
 
 ```javascript
 // arr = ['Wind', 'Water', 'Fire']
@@ -417,15 +417,15 @@ a.join("") //=> 'WindWaterFire'
 
 ## *`Array`*.**`last()`** <a id="arraylast"></a>
 
-**Description:** Returns the last element of the array
+**说明**：返回数组的最后一个元素
 
-**Syntax:** *`Array`*.last()
+**语法**：*`Array`*.last()
 
-**Returns:** any
+**返回**：any
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Examples:**
+**示例**：
 
 ```javascript
 // arr = ['quick', 'brown', 'fox']
@@ -435,15 +435,15 @@ arr.last() //=> 'fox'
 
 ## *`Array`*.**`length`** <a id="arraylength"></a>
 
-**Description:** The number of elements in the array
+**说明**：数组中元素的数量
 
-**Syntax:** *`Array`*.length
+**语法**：*`Array`*.length
 
-**Returns:** Number
+**返回**：Number
 
-**Source:** JavaScript function
+**来源**：JavaScript 函数
 
-**Examples:**
+**示例**：
 
 ```javascript
 // names = ["Bob", "Bill", "Nat"];
@@ -452,23 +452,23 @@ names.length //=> 3
 
 ## *`Array`*.**`map()`** <a id="arraymap"></a>
 
-**Description:** Creates a new array by applying a function to each element of the original array
+**说明**：对原数组的每个元素应用一个函数，从而创建新数组
 
-**Syntax:** *`Array`*.map(function(element, index?, array?), thisValue?)
+**语法**：*`Array`*.map(function(element, index?, array?), thisValue?)
 
-**Returns:** Array
+**返回**：Array
 
-**Source:** JavaScript function
+**来源**：JavaScript 函数
 
-**Parameters:**
+**参数**：
 
-* `function()` (function) - A function to run for each array element. In the new array, the output of this function takes the place of the element. Consider using [arrow function notation](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions) to save space.
-* `element` (any) - The value of the current element
-* `index` (Number) - optional - The position of the current element in the array (starting at 0)
-* `array` (Array) - optional - The array of the current element. Rarely needed.
-* `thisValue` (any) - optional - A value passed to the function as its `this` value. Rarely needed.
+* `function()` (function) - 对每个数组元素运行的函数。在新数组中，该函数的输出会取代对应的元素。建议使用[箭头函数写法](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions)来节省篇幅。
+* `element` (any) - 当前元素的值
+* `index` (Number) - 可选 - 当前元素在数组中的位置（从 0 开始）
+* `array` (Array) - 可选 - 当前元素所在的数组。很少用到。
+* `thisValue` (any) - 可选 - 传给函数作为其 `this` 值的取值。很少用到。
 
-**Examples:**
+**示例**：
 
 ```javascript
 // Double all numbers (using arrow function notation):
@@ -487,15 +487,15 @@ words.map(function(word){return word.toUpperCase()}) //=> ['HELLO', 'OLD', 'CHAP
 
 ## *`Array`*.**`max()`** <a id="arraymax"></a>
 
-**Description:** Returns the largest number in the array. Throws an error if there are any non-numbers.
+**说明**：返回数组中最大的数字。如果包含任何非数字元素则抛出错误。
 
-**Syntax:** *`Array`*.max()
+**语法**：*`Array`*.max()
 
-**Returns:** Number
+**返回**：Number
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Examples:**
+**示例**：
 
 ```javascript
 // arr = [1, 12, 5]
@@ -505,19 +505,19 @@ arr.max() //=> 12
 
 ## *`Array`*.**`mergeIntoObject()`** <a id="arraymergeintoobject"></a>
 
-**Description:** Merges two arrays of Objects into a single Object, by merging the key-value pairs of each element. If the arrays are different lengths, keeps the elements from the longer array.
+**说明**：通过合并每个元素的键值对，把两个对象数组合并为单个对象。如果两个数组长度不同，保留较长数组中的元素。
 
-**Syntax:** *`Array`*.mergeIntoObject(otherArray)
+**语法**：*`Array`*.mergeIntoObject(otherArray)
 
-**Returns:** Object
+**返回**：Object
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Parameters:**
+**参数**：
 
-* `otherArray` (Array) - The array of Objects to merge with the base array
+* `otherArray` (Array) - 要与基础数组合并的对象数组
 
-**Examples:**
+**示例**：
 
 ```javascript
 // arr = [{ name: 'Nathan' }, { age: 42 }]
@@ -526,15 +526,15 @@ arr.mergeIntoObject([{ city: 'Berlin' }]) //=> { name: 'Nathan', age: 42, city: 
 
 ## *`Array`*.**`min()`** <a id="arraymin"></a>
 
-**Description:** Returns the smallest number in the array. Throws an error if there are any non-numbers.
+**说明**：返回数组中最小的数字。如果包含任何非数字元素则抛出错误。
 
-**Syntax:** *`Array`*.min()
+**语法**：*`Array`*.min()
 
-**Returns:** Number
+**返回**：Number
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Examples:**
+**示例**：
 
 ```javascript
 // arr = [12, 1, 5]
@@ -543,20 +543,20 @@ arr.min() //=> 1
 
 ## *`Array`*.**`pluck()`** <a id="arraypluck"></a>
 
-**Description:** Returns an array containing the values of the given field(s) in each Object of the array. Ignores any array elements that aren’t Objects or don’t have a key matching the field name(s) provided. If you pass more than one field name, the values for each Object follow the order of its keys, not the order of the field names.
+**说明**：返回一个数组，其中包含数组内每个对象中给定字段的值。忽略所有不是对象、或没有与给定字段名匹配的键的数组元素。如果你传入多个字段名，每个对象的取值顺序遵循其键的顺序，而不是字段名的顺序。
 
-**Syntax:** *`Array`*.pluck(fieldName1?, fieldName2?, …)
+**语法**：*`Array`*.pluck(fieldName1?, fieldName2?, …)
 
-**Returns:** Array
+**返回**：Array
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Parameters:**
+**参数**：
 
-* `fieldName1` (String) - optional - The first key to retrieve the value of
-* `fieldName2` (String) - optional - The second key to retrieve the value of
+* `fieldName1` (String) - 可选 - 要读取其取值的第一个键
+* `fieldName2` (String) - 可选 - 要读取其取值的第二个键
 
-**Examples:**
+**示例**：
 
 ```javascript
 // arr = [{'name':'Nathan','age':42},{'name':'Jan','city':'Berlin'}]
@@ -576,15 +576,15 @@ arr.pluck('name', 'age') //=> [[42, "Nathan"], ["Jan", 35]]
 
 ## *`Array`*.**`randomItem()`** <a id="arrayrandomitem"></a>
 
-**Description:** Returns a randomly-chosen element from the array
+**说明**：从数组中随机返回一个元素
 
-**Syntax:** *`Array`*.randomItem()
+**语法**：*`Array`*.randomItem()
 
-**Returns:** any
+**返回**：any
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Examples:**
+**示例**：
 
 ```javascript
 // arr = ['quick', 'brown', 'fox']
@@ -594,22 +594,22 @@ arr.randomItem() //=> 'quick'
 
 ## *`Array`*.**`reduce()`** <a id="arrayreduce"></a>
 
-**Description:** Reduces an array to a single value by applying a function to each element. The function combines the current element with the result of reducing the previous elements, producing a new result.
+**说明**：对每个元素应用一个函数，把数组归约为单个值。该函数把当前元素与此前元素归约的结果相结合，产生新的结果。
 
-**Syntax:** *`Array`*.reduce(function(prevResult, currentElem, currentIndex?, array?), initResult)
+**语法**：*`Array`*.reduce(function(prevResult, currentElem, currentIndex?, array?), initResult)
 
-**Source:** JavaScript function
+**来源**：JavaScript 函数
 
-**Parameters:**
+**参数**：
 
-* `function()` (function) - A function to run for each array element. Takes the accumulated result and the current element, and returns a new accumulated result. Consider using [arrow function notation](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions) to save space.
-* `prevResult` (any) - The accumulated result from applying the function to previous elements. When processing the first element, it’s set to `initResult` (or the first array element if not specified).
-* `currentElem` (any) - The value in the array currently being processed
-* `currentIndex` (Number) - optional - The position of the current element in the array (starting at 0)
-* `array` (Array) - optional - The array being processed. Rarely needed.
-* `initResult` (any) - optional - The initial value of the prevResult, used when calling the function on the first array element. When not specified it’s set to the first array element, and the first function call is on the second array element instead of the first.
+* `function()` (function) - 对每个数组元素运行的函数。它接收累加结果和当前元素，返回新的累加结果。建议使用[箭头函数写法](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions)来节省篇幅。
+* `prevResult` (any) - 对此前元素应用函数后得到的累加结果。处理第一个元素时，它被设置为 `initResult`（未指定时为第一个数组元素）。
+* `currentElem` (any) - 数组中当前正在处理的值
+* `currentIndex` (Number) - 可选 - 当前元素在数组中的位置（从 0 开始）
+* `array` (Array) - 可选 - 正在处理的数组。很少用到。
+* `initResult` (any) - 可选 - prevResult 的初始值，在对第一个数组元素调用函数时使用。未指定时它被设置为第一个数组元素，并且第一次函数调用作用于第二个数组元素而不是第一个。
 
-**Examples:**
+**示例**：
 
 ```javascript
 // Sum numbers (using arrow function notation):
@@ -628,19 +628,19 @@ chars.reduce(function(result, char){return result+char.toUpperCase()}, '') //=> 
 
 ## *`Array`*.**`removeDuplicates()`** <a id="arrayremoveduplicates"></a>
 
-**Description:** Removes any re-occurring elements from the array
+**说明**：从数组中移除重复出现的元素
 
-**Syntax:** *`Array`*.removeDuplicates(keys?)
+**语法**：*`Array`*.removeDuplicates(keys?)
 
-**Returns:** Array
+**返回**：Array
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Parameters:**
+**参数**：
 
-* `keys` (String) - optional - For use on arrays of Objects. A key, or comma-separated list of keys to restrict the check to. If omitted, all keys are checked.
+* `keys` (String) - 可选 - 用于对象数组。限定检查范围的键，或以逗号分隔的键列表。省略时检查全部键。
 
-**Examples:**
+**示例**：
 
 ```javascript
 // arr = ['quick', 'brown', 'quick']
@@ -649,20 +649,20 @@ arr.removeDuplicates() //=> ['quick', 'brown']
 
 ## *`Array`*.**`renameKeys()`** <a id="arrayrenamekeys"></a>
 
-**Description:** Changes all matching keys (field names) of any Objects in the array. Rename more than one key by adding extra arguments, i.e. `from1, to1, from2, to2, ...`.
+**说明**：更改数组中所有对象里匹配的键（字段名）。通过追加参数可一次重命名多个键，即 `from1, to1, from2, to2, ...`。
 
-**Syntax:** *`Array`*.renameKeys(from, to)
+**语法**：*`Array`*.renameKeys(from, to)
 
-**Returns:** Array
+**返回**：Array
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Parameters:**
+**参数**：
 
-* `from` (String) - The key to rename
-* `to` (String) - The new key name
+* `from` (String) - 要重命名的键
+* `to` (String) - 新键名
 
-**Examples:**
+**示例**：
 
 ```javascript
 // arr = [{'name':'bob'},{'name':'meg'}]
@@ -671,15 +671,15 @@ arr.renameKeys('name', 'x') //=> [{"x": "bob"},{"x": "meg"}]]
 
 ## *`Array`*.**`reverse()`** <a id="arrayreverse"></a>
 
-**Description:** Reverses the order of the elements in the array
+**说明**：反载数组中元素的顺序
 
-**Syntax:** *`Array`*.reverse()
+**语法**：*`Array`*.reverse()
 
-**Returns:** Array
+**返回**：Array
 
-**Source:** JavaScript function
+**来源**：JavaScript 函数
 
-**Examples:**
+**示例**：
 
 ```javascript
 // arr = ['dog', 'bites', 'man']
@@ -688,20 +688,20 @@ arr.reverse() //=> ['man', 'bites', 'dog']
 
 ## *`Array`*.**`slice()`** <a id="arrayslice"></a>
 
-**Description:** Returns a portion of the array, from the `start` index up to (but not including) the `end` index. Indexes start at 0.
+**说明**：返回数组的一部分，从 `start` 索引开始、到 `end` 索引为止（不含 `end`）。索引从 0 开始。
 
-**Syntax:** *`Array`*.slice(start, end)
+**语法**：*`Array`*.slice(start, end)
 
-**Returns:** Array
+**返回**：Array
 
-**Source:** JavaScript function
+**来源**：JavaScript 函数
 
-**Parameters:**
+**参数**：
 
-* `start` (Number) - optional - The position to start from. Positions start at 0. Negative numbers count back from the end of the array.
-* `end` (Number) - optional - The position to select up to. The element at the end position is not included. Negative numbers select from the end of the array. If omitted, will extract to the end of the array.
+* `start` (Number) - 可选 - 开始的位置。位置从 0 开始。负数表示从数组末尾向前数。
+* `end` (Number) - 可选 - 选取到的位置。位于 end 位置的元素不包含在内。负数表示从数组末尾向前选取。省略时一直提取到数组末尾。
 
-**Examples:**
+**示例**：
 
 ```javascript
 // arr = [1, 2, 3, 4, 5]
@@ -720,20 +720,20 @@ arr.slice(-2) //=> [4, 5]
 
 ## *`Array`*.**`smartJoin()`** <a id="arraysmartjoin"></a>
 
-**Description:** Creates a single Object from an array of Objects. Each Object in the array provides one field for the returned Object. Each Object in the array must contain a field with the key name and a field with the value.
+**说明**：从对象数组创建单个对象。数组中的每个对象为返回的对象提供一个字段。数组中的每个对象都必须包含一个以键名命名的字段和一个存放值的字段。
 
-**Syntax:** *`Array`*.smartJoin(keyField, nameField)
+**语法**：*`Array`*.smartJoin(keyField, nameField)
 
-**Returns:** Object
+**返回**：Object
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Parameters:**
+**参数**：
 
-* `keyField` (String) - The field in each Object containing the key name
-* `nameField` (String) - The field in each Object containing the value
+* `keyField` (String) - 每个对象中包含键名的字段
+* `nameField` (String) - 每个对象中包含取值的字段
 
-**Examples:**
+**示例**：
 
 ```javascript
 // arr => [{'field':'age','value':2},{'field':'city','value':'Berlin'}]
@@ -742,24 +742,24 @@ arr.smartJoin('field','value') //=> {"age": 2, "city": "Berlin"}
 
 ## *`Array`*.**`sort()`** <a id="arraysort"></a>
 
-**Description:** Reorders the elements of the array. For sorting strings alphabetically, no parameter is required. For sorting numbers or Objects, see examples.
+**说明**：重新排列数组元素的顺序。按字母顺序排序字符串时无需参数。排序数字或对象时见示例。
 
-**Syntax:** *`Array`*.sort(compareFunction(a, b)?)
+**语法**：*`Array`*.sort(compareFunction(a, b)?)
 
-**Returns:** Array
+**返回**：Array
 
-**Source:** JavaScript function
+**来源**：JavaScript 函数
 
-**Parameters:**
+**参数**：
 
-* `compareFunction` (function) - optional - A function to compare two array elements and return a number indicating which one comes first: Return < 0: `a` comes before `b` Return 0: `a` and `b` are equal (leave order unchanged) Return > 0: `b` comes before `a`
+* `compareFunction` (function) - 可选 - 比较两个数组元素并返回一个数字、指明谁排在前的函数：返回 < 0：`a` 排在 `b` 之前 返回 0：`a` 与 `b` 相等（保持原顺序） 返回 > 0：`b` 排在 `a` 之前
 
-If no function is specified, converts all values to strings and compares their character codes.
+如果未指定函数，会把所有值转换为字符串，并按字符编码比较。
 
-* `a` (any) - The first element to compare in the function
-* `b` (any) - The second element to compare in the function
+* `a` (any) - 函数中参与比较的第一个元素
+* `b` (any) - 函数中参与比较的第二个元素
 
-**Examples:**
+**示例**：
 
 ```javascript
 // No need for a param when sorting strings
@@ -790,15 +790,15 @@ arr.sort((a, b) => a.name.localeCompare(b.name)) //=> [{name:'Abe'}, {name:'Bob'
 
 ## *`Array`*.**`sum()`** <a id="arraysum"></a>
 
-**Description:** Returns the total of all the numbers in the array. Throws an error if there are any non-numbers.
+**说明**：返回数组中所有数字的总和。如果包含任何非数字元素则抛出错误。
 
-**Syntax:** *`Array`*.sum()
+**语法**：*`Array`*.sum()
 
-**Returns:** Number
+**返回**：Number
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Examples:**
+**示例**：
 
 ```javascript
 // arr = [12, 1, 5]
@@ -807,15 +807,15 @@ arr.sum() //=> 18
 
 ## *`Array`*.**`toJsonString()`** <a id="arraytojsonstring"></a>
 
-**Description:** Converts the array to a JSON string. The same as JavaScript’s `JSON.stringify()`.
+**说明**：把数组转换为 JSON 字符串。与 JavaScript 的 `JSON.stringify()` 相同。
 
-**Syntax:** *`Array`*.toJsonString()
+**语法**：*`Array`*.toJsonString()
 
-**Returns:** String
+**返回**：String
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Examples:**
+**示例**：
 
 ```javascript
 // obj = ['quick', 'brown', 'fox']
@@ -824,25 +824,25 @@ obj.toJsonString() //=> '["quick","brown","fox"]'
 
 ## *`Array`*.**`toSpliced()`** <a id="arraytospliced"></a>
 
-**Description:** Adds and/or removes array elements at a given position.
+**说明**：在给定位置添加和/或移除数组元素。
 
-See also `slice()` and `append()`.
+另见 `slice()` 和 `append()`。
 
-**Syntax:** *`Array`*.toSpliced(start, deleteCount, elem1, ....., elemN)
+**语法**：*`Array`*.toSpliced(start, deleteCount, elem1, ....., elemN)
 
-**Returns:** Array
+**返回**：Array
 
-**Source:** JavaScript function
+**来源**：JavaScript 函数
 
-**Parameters:**
+**参数**：
 
-* `start` (Number) - The index (position) to add or remove elements at. New elements are inserted before the element at this index. A negative index counts back from the end of the array.
-* `deleteCount` (Number) - optional - The number of elements to remove. If omitted, removes all elements from the `start` index onwards.
-* `elem1` (any) - optional - The first new element to be added
-* `elem2` (any) - optional - The second new element to be added
-* `elemN` (any) - optional - The Nth new element to be added
+* `start` (Number) - 添加或移除元素的索引（位置）。新元素会插入在该索引处的元素之前。负索引表示从数组末尾向前数。
+* `deleteCount` (Number) - 可选 - 要移除的元素数量。省略时移除从 `start` 索引起的全部元素。
+* `elem1` (any) - 可选 - 要添加的第一个新元素
+* `elem2` (any) - 可选 - 要添加的第二个新元素
+* `elemN` (any) - 可选 - 要添加的第 N 个新元素
 
-**Examples:**
+**示例**：
 
 ```javascript
 // Insert element at index 1
@@ -864,15 +864,15 @@ arr.toSpliced(1, 2, 'eat', 'slugs') // ["don't", "eat", "slugs"]
 
 ## *`Array`*.**`toString()`** <a id="arraytostring"></a>
 
-**Description:** Converts the array to a string, with values separated by commas. To use a different separator, use `join()` instead.
+**说明**：把数组转换为以逗号分隔值的字符串。要使用其他分隔符，请改用 `join()`。
 
-**Syntax:** *`Array`*.toString()
+**语法**：*`Array`*.toString()
 
-**Returns:** String
+**返回**：String
 
-**Source:** JavaScript function
+**来源**：JavaScript 函数
 
-**Examples:**
+**示例**：
 
 ```javascript
 // words = ['make', 'my', 'day']
@@ -881,19 +881,19 @@ words.toString() //=> 'make,my,day'
 
 ## *`Array`*.**`union()`** <a id="arrayunion"></a>
 
-**Description:** Concatenates two arrays and then removes any duplicates
+**说明**：连接两个数组，然后去除重复项
 
-**Syntax:** *`Array`*.union(otherArray)
+**语法**：*`Array`*.union(otherArray)
 
-**Returns:** Array
+**返回**：Array
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Parameters:**
+**参数**：
 
-* `otherArray` (Array) - The array to union with the base array
+* `otherArray` (Array) - 与基础数组做并集的数组
 
-**Examples:**
+**示例**：
 
 ```javascript
 // arr = [1, 2]
@@ -903,22 +903,21 @@ arr.union([2, 3]) //=> [1, 2, 3]
 
 ## *`Array`*.**`unique()`** <a id="arrayunique"></a>
 
-**Description:** Removes any duplicate elements from the array
+**说明**：从数组中移除重复元素
 
-**Syntax:** *`Array`*.unique()
+**语法**：*`Array`*.unique()
 
-**Returns:** Array
+**返回**：Array
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Examples:**
+**示例**：
 
 ```javascript
 // arr = ['quick', 'brown', 'quick']
 arr.unique() //=> ['quick', 'brown']
 ```
 
-## Related resources
+## 相关资源
 
-* [Expression reference](/build/work-with-data/transform-data/expression-reference/)
-
+* [表达式参考](/build/work-with-data/transform-data/expression-reference/)

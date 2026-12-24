@@ -153,7 +153,7 @@ n8n Assistant 在 n8n Cloud 的 Starter 和 Pro 套餐、以及自托管的社�
 
 在自托管的企业版上，n8n Assistant 默认关闭。实例所有者或管理员可以启用它。如果你的实例已在用 n8n Assistant，升级到 n8n 3.6.0 或更高版本后它将保持开启。
 
-n8n Assistant 只在你与其交互时才向 AI 服务发送节点相关数据。在 n8n Cloud 上，AI 服务不会用这些数据训练其模型。在自托管实例上，则适用你的模型提供商的数据使用政策。参见 [n8n Assistant 排查工作流时可能共享的内容](/build/ways-of-building-workflows/n8n-assistant/#data-and-privacy)。
+n8n Assistant 只在你与其交互时才向 AI 服务发送节点相关数据。在 n8n Cloud 上，AI 服务不会用这些数据训练其模型。在自托管实例上，则适用你的模型提供商的数据使用政策。参见 [n8n Assistant 排查工作流时可能共享的内容](/build/ways-of-building-workflows/n8n-assistant/#数据与隐私)。
 
 ## 文档遥测
 

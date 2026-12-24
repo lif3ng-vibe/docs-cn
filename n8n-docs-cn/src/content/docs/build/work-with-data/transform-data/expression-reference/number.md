@@ -5,15 +5,15 @@ title: "Number"
 
 ## *`Number`*.**`abs()`** <a id="numberabs"></a>
 
-**Description:** Returns the number’s absolute value, i.e. removes any minus sign
+**说明**：返回数字的绝对值，即去掉负号
 
-**Syntax:** *`Number`*.abs()
+**语法**：*`Number`*.abs()
 
-**Returns:** Number
+**返回**：Number
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Examples:**
+**示例**：
 
 ```javascript
 // x = -1.7
@@ -22,15 +22,15 @@ x.abs() //=> 1.7
 
 ## *`Number`*.**`ceil()`** <a id="numberceil"></a>
 
-**Description:** Rounds the number up to the next whole number
+**说明**：把数字向上取整到下一个整数
 
-**Syntax:** *`Number`*.ceil()
+**语法**：*`Number`*.ceil()
 
-**Returns:** Number
+**返回**：Number
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Examples:**
+**示例**：
 
 ```javascript
 // x = 1.234
@@ -39,15 +39,15 @@ x.ceil() //=> 2
 
 ## *`Number`*.**`floor()`** <a id="numberfloor"></a>
 
-**Description:** Rounds the number down to the nearest whole number
+**说明**：把数字向下取整到最近的整数
 
-**Syntax:** *`Number`*.floor()
+**语法**：*`Number`*.floor()
 
-**Returns:** Number
+**返回**：Number
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Examples:**
+**示例**：
 
 ```javascript
 // x = 1.234
@@ -56,20 +56,20 @@ x.floor() //=> 1
 
 ## *`Number`*.**`format()`** <a id="numberformat"></a>
 
-**Description:** Returns a formatted string representing the number. Useful for formatting for a specific language or currency. The same as [`Intl.NumberFormat()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat).
+**说明**：返回表示该数字的格式化字符串。适用于按特定语言或货币进行格式化。与 [`Intl.NumberFormat()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat) 相同。
 
-**Syntax:** *`Number`*.format(locale?, options?)
+**语法**：*`Number`*.format(locale?, options?)
 
-**Returns:** String
+**返回**：String
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Parameters:**
+**参数**：
 
-* `locale` (String) - optional - A [locale tag](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl#locales_argument) for formatting the number, e.g. `fr-FR`, `en-GB`, `pr-BR`
-* `options` (Object) - optional - Configuration options for number formatting. <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat" target="_blank">More info</a>
+* `locale` (String) - 可选 - 用于格式化数字的[区域设置标签](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl#locales_argument)，例如 `fr-FR`、`en-GB`、`pr-BR`
+* `options` (Object) - 可选 - 数字格式化的配置选项。<a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat" target="_blank">更多信息</a>
 
-**Examples:**
+**示例**：
 
 ```javascript
 // number = 123456.789;
@@ -83,19 +83,19 @@ number.format('de-DE', {'style': 'currency', 'currency': 'EUR'}) //=> 123.456,79
 
 ## *`Number`*.**`isEmpty()`** <a id="numberisempty"></a>
 
-**Description:** Returns `true` if the number is `0`, `NaN`, `null`, or `undefined`. Returns `false` for every other number.
+**说明**：如果数字为 `0`、`NaN`、`null` 或 `undefined`，返回 `true`。对其他所有数字返回 `false`。
 
 :::caution
-`isEmpty()` isn't a null check. On a number it treats `0` as empty, so `{{ $json.count.isEmpty() }}` returns `true` for both a missing field and a field set to `0`. To test only for a missing value, compare directly, for example `{{ $json.count === null }}`, or use the **exists** operator in the **If** node.
+`isEmpty()` 不是判空检查。作用于数字时它会把 `0` 视为空，因此 `{{ $json.count.isEmpty() }}` 对字段缺失和字段取值为 `0` 两种情况都返回 `true`。只想检测值缺失时，请直接比较，例如 `{{ $json.count === null }}`，或者在 **If** 节点中使用 **exists** 运算符。
 :::
 
-**Syntax:** *`Number`*.isEmpty()
+**语法**：*`Number`*.isEmpty()
 
-**Returns:** Boolean
+**返回**：Boolean
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Examples:**
+**示例**：
 
 ```javascript
 // num = 10
@@ -114,15 +114,15 @@ num.isEmpty() // => true
 
 ## *`Number`*.**`isEven()`** <a id="numberiseven"></a>
 
-**Description:** Returns `true` if the number is even. Throws an error if the number isn’t a whole number.
+**说明**：如果数字是偶数，返回 `true`。如果数字不是整数则抛出错误。
 
-**Syntax:** *`Number`*.isEven()
+**语法**：*`Number`*.isEven()
 
-**Returns:** Boolean
+**返回**：Boolean
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Examples:**
+**示例**：
 
 ```javascript
 // number = 33
@@ -131,15 +131,15 @@ number.isEven() //=> false
 
 ## *`Number`*.**`isInteger()`** <a id="numberisinteger"></a>
 
-**Description:** Returns `true` if the number is a whole number
+**说明**：如果数字是整数，返回 `true`
 
-**Syntax:** *`Number`*.isInteger()
+**语法**：*`Number`*.isInteger()
 
-**Returns:** Boolean
+**返回**：Boolean
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Examples:**
+**示例**：
 
 ```javascript
 // number = 4
@@ -153,15 +153,15 @@ number.isInteger() //=> false
 
 ## *`Number`*.**`isNotEmpty()`** <a id="numberisnotempty"></a>
 
-**Description:** Returns `true` for every number except `0` and `NaN`. Returns `false` if the number is `0`, `NaN`, `null`, or `undefined`. This is the inverse of `isEmpty()`.
+**说明**：除 `0` 和 `NaN` 外的所有数字都返回 `true`。如果数字为 `0`、`NaN`、`null` 或 `undefined`，返回 `false`。它是 `isEmpty()` 的反向操作。
 
-**Syntax:** *`Number`*.isNotEmpty()
+**语法**：*`Number`*.isNotEmpty()
 
-**Returns:** Boolean
+**返回**：Boolean
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Examples:**
+**示例**：
 
 ```javascript
 // num = 10
@@ -180,15 +180,15 @@ num.isNotEmpty() // => false
 
 ## *`Number`*.**`isOdd()`** <a id="numberisodd"></a>
 
-**Description:** Returns `true` if the number is odd. Throws an error if the number isn’t a whole number.
+**说明**：如果数字是奇数，返回 `true`。如果数字不是整数则抛出错误。
 
-**Syntax:** *`Number`*.isOdd()
+**语法**：*`Number`*.isOdd()
 
-**Returns:** Boolean
+**返回**：Boolean
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Examples:**
+**示例**：
 
 ```javascript
 // number = 33
@@ -197,19 +197,19 @@ number.isOdd() //=> true
 
 ## *`Number`*.**`round()`** <a id="numberround"></a>
 
-**Description:** Returns the number rounded to the nearest whole number (or specified number of decimal places)
+**说明**：返回四舍五入到最近整数（或指定小数位数）的数字
 
-**Syntax:** *`Number`*.round(decimalPlaces?)
+**语法**：*`Number`*.round(decimalPlaces?)
 
-**Returns:** Number
+**返回**：Number
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Parameters:**
+**参数**：
 
-* `decimalPlaces` (Number) - optional - The number of decimal places to round to
+* `decimalPlaces` (Number) - 可选 - 要保留的小数位数
 
-**Examples:**
+**示例**：
 
 ```javascript
 // number = 1.256
@@ -224,13 +224,13 @@ number.round(2) //=> 1.26
 
 ## *`Number`*.**`toBoolean()`** <a id="numbertoboolean"></a>
 
-**Description:** Converts the number to a boolean value. `0` becomes `false`; everything else becomes `true`.
+**说明**：把数字转换为布尔值。`0` 变为 `false`；其余都变为 `true`。
 
-**Syntax:** *`Number`*.toBoolean()
+**语法**：*`Number`*.toBoolean()
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Examples:**
+**示例**：
 
 ```javascript
 // number = 12
@@ -244,19 +244,19 @@ number.toBoolean() //=> false
 
 ## *`Number`*.**`toDateTime()`** <a id="numbertodatetime"></a>
 
-**Description:** Converts a numerical timestamp into a DateTime. The format of the timestamp must be specified if it’s not in milliseconds. Uses the time zone in n8n (or in the workflow’s settings).
+**说明**：把数字时间戳转换为 DateTime。如果时间戳不是毫秒格式，必须指定其格式。使用 n8n（或工作流设置）中的时区。
 
-**Syntax:** *`Number`*.toDateTime(format?)
+**语法**：*`Number`*.toDateTime(format?)
 
-**Returns:** DateTime
+**返回**：DateTime
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Parameters:**
+**参数**：
 
-* `format` (String) - optional - The type of timestamp to convert. Options are `ms` (for Unix timestamp in milliseconds), `s` (for Unix timestamp in seconds) or `excel` (for days since 1900).
+* `format` (String) - 可选 - 要转换的时间戳类型。可选项有 `ms`（以毫秒为单位的 Unix 时间戳）、`s`（以秒为单位的 Unix 时间戳）或 `excel`（自 1900 年起的天数）。
 
-**Examples:**
+**示例**：
 
 ```javascript
 // ts = 1708695471
@@ -275,20 +275,20 @@ ts.toDateTime('excel') //=> 2024-02-23T01:00:00+01:00
 
 ## *`Number`*.**`toLocaleString()`** <a id="numbertolocalestring"></a>
 
-**Description:** Returns a localised string representing the number, i.e. in the language and format corresponding to its locale. Defaults to the system's locale if none specified.
+**说明**：返回表示该数字的本地化字符串，即与其区域设置相对应的语言和格式。未指定时默认使用系统区域设置。
 
-**Syntax:** *`Number`*.toLocaleString(locales?, options?)
+**语法**：*`Number`*.toLocaleString(locales?, options?)
 
-**Returns:** String
+**返回**：String
 
-**Source:** JavaScript function
+**来源**：JavaScript 函数
 
-**Parameters:**
+**参数**：
 
-* `locales` (String|Array) - optional - The locale to assign, e.g. ‘en-GB’ for British English or ‘pt-BR’ for Brazilian Portuguese. See [full list](https://www.localeplanet.com/icu/) (unofficial). Also accepts an array of locales. Defaults to the system locale if not specified.
-* `options` (Object) - optional - An object with [formatting options](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat#parameters)
+* `locales` (String|Array) - 可选 - 要设置的区域设置，例如英式英语用 'en-GB'，巴西葡萄牙语用 'pt-BR'。参见[完整列表](https://www.localeplanet.com/icu/)（非官方）。也接受区域设置数组。未指定时默认使用系统区域设置。
+* `options` (Object) - 可选 - 包含[格式化选项](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat#parameters)的对象
 
-**Examples:**
+**示例**：
 
 ```javascript
 // num = 500000.125
@@ -297,29 +297,29 @@ num.toLocaleString() //=> '500,000.125' (if in US English locale)
 
 ```javascript
 // num = 500000.125
-num.toLocaleString('fr-FR') //=> '500 000,125'
+num.toLocaleString('fr-FR') //=> '500 000,125'
 ```
 
 ```javascript
 // num = 500000.125
-num.toLocaleString('fr-FR', {style:'currency', currency:'EUR'}) //=> '500 000,13 €'
+num.toLocaleString('fr-FR', {style:'currency', currency:'EUR'}) //=> '500 000,13 €'
 ```
 
 ## *`Number`*.**`toString()`** <a id="numbertostring"></a>
 
-**Description:** Converts the number to a simple textual representation. For more formatting options, see `toLocaleString()`.
+**说明**：把数字转换为简单的文本表示。要使用更多格式化选项，见 `toLocaleString()`。
 
-**Syntax:** *`Number`*.toString(radix?)
+**语法**：*`Number`*.toString(radix?)
 
-**Returns:** String
+**返回**：String
 
-**Source:** JavaScript function
+**来源**：JavaScript 函数
 
-**Parameters:**
+**参数**：
 
-* `radix` (Number) - optional - The base to use. Must be an integer between 2 and 36. E.g. base `2` is binary and base `16` is hexadecimal.
+* `radix` (Number) - 可选 - 要使用的进制。必须是 2 到 36 之间的整数。例如进制 `2` 为二进制，进制 `16` 为十六进制。
 
-**Examples:**
+**示例**：
 
 ```javascript
 // num = 500000.125
@@ -331,7 +331,6 @@ num.toString() //=> '500000.125'
 num.toString(16) //=> '7a120.2'
 ```
 
-## Related resources
+## 相关资源
 
-* [Expression reference](/build/work-with-data/transform-data/expression-reference/)
-
+* [表达式参考](/build/work-with-data/transform-data/expression-reference/)

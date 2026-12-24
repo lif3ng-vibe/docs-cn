@@ -5,94 +5,93 @@ title: "Nodeoutputdata"
 
 ## `$()`.**`all()`** <a id="dollarall"></a>
 
-**Description:** Returns an array of the node’s output items
+**说明**：返回该节点输出条目组成的数组
 
-**Syntax:** `$()`.all(branchIndex?, runIndex?)
+**语法**：`$()`.all(branchIndex?, runIndex?)
 
-**Returns:** Array
+**返回**：Array
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Parameters:**
+**参数**：
 
-* `branchIndex` (Number) - optional - The output branch of the node to use. Defaults to the first branch (index 0)
-* `runIndex` (Number) - optional - The run of the node to use. Defaults to the first run (index 0)
+* `branchIndex` (Number) - 可选 - 要使用的节点输出分支。默认为第一个分支（索引 0）
+* `runIndex` (Number) - 可选 - 要使用的节点运行轮次。默认为第一次运行（索引 0）
 
 ## `$()`.**`first()`** <a id="dollarfirst"></a>
 
-**Description:** Returns the first item output by the node
+**说明**：返回该节点输出的第一个条目
 
-**Syntax:** `$()`.first(branchIndex?, runIndex?)
+**语法**：`$()`.first(branchIndex?, runIndex?)
 
-**Returns:** Item
+**返回**：Item
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Parameters:**
+**参数**：
 
-* `branchIndex` (Number) - optional - The output branch of the node to use. Defaults to the first branch (index 0)
-* `runIndex` (Number) - optional - The run of the node to use. Defaults to the first run (index 0)
+* `branchIndex` (Number) - 可选 - 要使用的节点输出分支。默认为第一个分支（索引 0）
+* `runIndex` (Number) - 可选 - 要使用的节点运行轮次。默认为第一次运行（索引 0）
 
 ## `$()`.**`isExecuted`** <a id="dollarisexecuted"></a>
 
-**Description:** Is `true` if the node has executed, `false` otherwise
+**说明**：节点已执行则为 `true`，否则为 `false`
 
-**Syntax:** `$()`.`$()`.**`isExecuted`**
+**语法**：`$()`.`$()`.**`isExecuted`**
 
-**Returns:** Boolean
+**返回**：Boolean
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
 ## `$()`.**`item`** <a id="dollaritem"></a>
 
-**Description:** Returns the matching item, i.e. the one used to produce the current item in the current node. [More info](/build/work-with-data/reference-data/link-data-items/)
+**说明**：返回匹配的条目，即用于在当前节点中生成当前条目的那个条目。[更多信息](/build/work-with-data/reference-data/link-data-items/)
 
-**Syntax:** `$()`.`$()`.**`item`**
+**语法**：`$()`.`$()`.**`item`**
 
-**Returns:** Item
+**返回**：Item
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
 ## `$()`.**`itemMatching()`** <a id="dollaritemmatching"></a>
 
-**Description:** Returns the matching item, i.e. the one used to produce the item in the current node at the specified index. [More info](/build/work-with-data/reference-data/link-data-items/)
+**说明**：返回匹配的条目，即用于在当前节点中生成指定索引处条目的那个条目。[更多信息](/build/work-with-data/reference-data/link-data-items/)
 
-**Syntax:** `$()`.itemMatching(currentItemIndex?)
+**语法**：`$()`.itemMatching(currentItemIndex?)
 
-**Returns:** Item
+**返回**：Item
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Parameters:**
+**参数**：
 
-* `currentItemIndex` (Number) - The index of the item in the current node to be matched with.
+* `currentItemIndex` (Number) - 当前节点中要与之匹配的条目的索引。
 
 ## `$()`.**`last()`** <a id="dollarlast"></a>
 
-**Description:** Returns the last item output by the node
+**说明**：返回该节点输出的最后一个条目
 
-**Syntax:** `$()`.last(branchIndex?, runIndex?)
+**语法**：`$()`.last(branchIndex?, runIndex?)
 
-**Returns:** Item
+**返回**：Item
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Parameters:**
+**参数**：
 
-* `branchIndex` (Number) - optional - The output branch of the node to use. Defaults to the first branch (index 0)
-* `runIndex` (Number) - optional - The run of the node to use. Defaults to the first run (index 0)
+* `branchIndex` (Number) - 可选 - 要使用的节点输出分支。默认为第一个分支（索引 0）
+* `runIndex` (Number) - 可选 - 要使用的节点运行轮次。默认为第一次运行（索引 0）
 
 ## `$()`.**`params`** <a id="dollarparams"></a>
 
-**Description:** The configuration settings of the given node. These are the parameters you fill out within the node’s UI (e.g. its operation).
+**说明**：指定节点的配置设置。即你在该节点的 UI 中填写的参数（例如它的操作）。
 
-**Syntax:** `$()`.`$()`.**`params`**
+**语法**：`$()`.`$()`.**`params`**
 
-**Returns:** NodeParams
+**返回**：NodeParams
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-## Related resources
+## 相关资源
 
-* [Expression reference](/build/work-with-data/transform-data/expression-reference/)
-
+* [表达式参考](/build/work-with-data/transform-data/expression-reference/)

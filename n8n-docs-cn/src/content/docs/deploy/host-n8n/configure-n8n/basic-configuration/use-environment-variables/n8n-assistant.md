@@ -148,7 +148,7 @@ Web 搜索为可选项。参阅[启用 Web 搜索](/deploy/host-n8n/configure-n8
 `N8N_INSTANCE_AI_PERMISSIONS` 和 `N8N_INSTANCE_AI_MCP_ACCESS_ENABLED` 自 n8n 3.7.0 起可用。
 :::
 
-这些变量设置 n8n Assistant 动作的审批模式，以及用户能否将 n8n Assistant 连接到 [MCP 注册表](/build/integrate-ai/mcp-servers/)中的服务器。审批对用户呈现的样子请参阅[审查 AI 生成的变更](/build/ways-of-building-workflows/n8n-assistant/#review-ai-generated-changes)。
+这些变量设置 n8n Assistant 动作的审批模式，以及用户能否将 n8n Assistant 连接到 [MCP 注册表](/build/integrate-ai/mcp-servers/)中的服务器。审批对用户呈现的样子请参阅[审查 AI 生成的变更](/build/ways-of-building-workflows/n8n-assistant/#审查-ai-生成的变更)。
 
 | 变量                                 | 类型    | 默认值  | 说明                                                                                                                                                                                                                                                                                                                                                                    |
 | ------------------------------------ | ------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -166,7 +166,7 @@ N8N_INSTANCE_AI_PERMISSIONS=fetchUrl=blocked,webSearch=blocked,createWorkflow=al
 
 | 模式               | 设置中的选项           | 结果                                                                                                                                                                                                                                                                                                              |
 | ------------------ | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `require_approval` | **先询问**             | n8n Assistant 在运行动作前先请求批准。由用户批准；当用户选择**替我审批**[审批模式](/build/ways-of-building-workflows/n8n-assistant/#choose-an-approval-mode-for-n8n-assistant)时，n8n Assistant 也会自行批准常规动作。                                                                       |
+| `require_approval` | **先询问**             | n8n Assistant 在运行动作前先请求批准。由用户批准；当用户选择**替我审批**[审批模式](/build/ways-of-building-workflows/n8n-assistant/#为-n8n-assistant-选择审批模式)时，n8n Assistant 也会自行批准常规动作。                                                                       |
 | `always_allow`     | **允许**               | n8n Assistant 无需询问直接运行动作。                                                                                                                                                                                                                                                                             |
 | `blocked`          | **阻止**               | n8n Assistant 无法运行动作。                                                                                                                                                                                                                                                                                     |
 

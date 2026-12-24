@@ -1,153 +1,152 @@
 ---
-title: "Work with the virtual browser"
-description: "Let n8n Assistant do browser tasks in a virtual browser in the cloud, with nothing to install, and save logins for later tasks."
+title: "使用虚拟浏览器"
+description: "让 n8n Assistant 在云端虚拟浏览器中执行浏览器任务，无需安装任何东西，并可保存登录信息供后续任务使用。"
 ---
 
 
-Let n8n Assistant do browser tasks in a virtual browser in the cloud, with nothing to install, and save logins for later tasks.
+让 n8n Assistant 在云端虚拟浏览器中执行浏览器任务，无需安装任何东西，并可保存登录信息供后续任务使用。
 
-The virtual browser lets n8n Assistant work in a browser that runs in the cloud. You don't need to install anything. n8n Assistant can navigate sites, click, type, read pages, and set up credentials for you.
+虚拟浏览器（virtual browser）让 n8n Assistant 能在一个运行于云端的浏览器中工作。你不需要安装任何东西。n8n Assistant 可以访问网站、点击、输入、读取页面，并为你配置凭据。
 
-The virtual browser runs in the background, so you can keep chatting while n8n Assistant works. n8n Assistant opens a new browser for each task, and you can watch it or take over when it needs you. To let n8n Assistant work in Chrome on your computer, use the [local browser](/build/ways-of-building-workflows/n8n-assistant/browser-use/).
+虚拟浏览器在后台运行，因此你可以在 n8n Assistant 工作时继续对话。n8n Assistant 会为每个任务打开一个新浏览器，你可以观察它的操作，或在它需要你时接手。如果你想让 n8n Assistant 在你电脑上的 Chrome 中工作，请使用[本地浏览器](/build/ways-of-building-workflows/n8n-assistant/browser-use/)。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-The virtual browser is available on:
+虚拟浏览器在以下版本可用：
 
-* **n8n Cloud:** Starter, Pro
+* **n8n Cloud**：Starter、Pro
 
-The virtual browser isn't available on n8n Cloud Enterprise or self-hosted n8n yet.
+虚拟浏览器目前在 n8n Cloud 企业版（Enterprise）和自托管 n8n 上尚不可用。
 
-The virtual browser is rolling out gradually on n8n Cloud from n8n 3.8.0. If **Virtual browser** doesn't appear in **Instance settings** > **Assistant**, your instance doesn't have it yet.
+虚拟浏览器自 n8n 3.8.0 起在 n8n Cloud 上逐步推出。如果**实例设置**（Instance settings）> **Assistant** 中没有出现**虚拟浏览器**（Virtual browser），说明你的实例还没有该功能。
 :::
 
 :::note
-**Preview status**
+**预览状态**
 
-The virtual browser is in [Preview](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed) and may change. Don't rely on it for production work.
+虚拟浏览器处于[预览（Preview）](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed)阶段，可能发生变化。请勿在生产工作中依赖它。
 :::
 
-## Virtual browser and local browser
+## 虚拟浏览器与本地浏览器
 
-n8n Assistant can use two kinds of browser:
+n8n Assistant 可以使用两种浏览器：
 
-| Feature             | Virtual browser                               | [Local browser (Browser Use)](/build/ways-of-building-workflows/n8n-assistant/browser-use/) |
+| 特性             | 虚拟浏览器                               | [本地浏览器（Browser Use）](/build/ways-of-building-workflows/n8n-assistant/browser-use/) |
 | ------------------- | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Where it runs       | In the cloud                                  | In Chrome on your computer                                                                                       |
-| Setup               | None                                          | Install and connect the n8n Browser Use extension                                                                |
-| Chat while it works | Yes. The task runs in the background.         | No. You can't chat until the task finishes.                                                                      |
-| Signed-in sites     | Starts signed out, unless you saved the login | Uses the sites you're already signed in to                                                                       |
+| 运行位置       | 云端                                  | 你电脑上的 Chrome                                                                                       |
+| 配置               | 无需配置                                          | 安装并连接 n8n Browser Use 扩展                                                                |
+| 运行时能否对话 | 可以。任务在后台运行。         | 不行。任务完成前无法对话。                                                                      |
+| 已登录的网站     | 默认未登录，除非你保存了登录信息 | 使用你已登录的网站                                                                       |
 
-When the local browser isn't connected, n8n Assistant uses the virtual browser. To use your local browser instead, select **+** beside the chat input, then select **Connect browser**.
+本地浏览器未连接时，n8n Assistant 会使用虚拟浏览器。想改用本地浏览器，请选择对话输入框旁边的 **+**，然后选择**连接浏览器**（Connect browser）。
 
-## Requirements
+## 前提条件
 
-**Virtual browser** in **Instance settings** > **Assistant** is on by default. Instance owners and admins can turn it off there.
+**实例设置**（Instance settings）> **Assistant** 中的**虚拟浏览器**（Virtual browser）默认开启。实例所有者和管理员可以在那里关闭它。
 
-## Run a browser task
+## 运行浏览器任务
 
-Ask for the task in the chat. For example:
+直接在对话中提出任务。例如：
 
 ```
 Go to news.ycombinator.com and list the titles of the top five posts.
 ```
 
-n8n Assistant starts the task and shows it in the **Browsers** card above the chat input. While it works, you can keep chatting about other things. When the task finishes, n8n Assistant sends the result in the chat.
+n8n Assistant 会启动任务，并在对话输入框上方的**浏览器**（Browsers）卡片中显示它。任务运行期间，你可以继续聊其他事情。任务完成后，n8n Assistant 会在对话中发送结果。
 
-From the **Browsers** card you can:
+在**浏览器**（Browsers）卡片上，你可以：
 
-* Select **Open browser** to watch a live view of the browser.
-* Select **Stop browser task** to end the task.
+* 选择**打开浏览器**（Open browser）观看浏览器的实时画面。
+* 选择**停止浏览器任务**（Stop browser task）结束任务。
 
-Stopping a response doesn't stop its browser tasks. They keep running in the background, and the bar above the chat input shows how many are running. To stop them, expand that bar and select **Stop all tasks**. This stops all background tasks in the conversation, not only browser tasks.
+停止一次回复并不会停止它的浏览器任务。这些任务会在后台继续运行，对话输入框上方的栏会显示正在运行的任务数量。要停止它们，请展开该栏并选择**停止所有任务**（Stop all tasks）。这会停止对话中的所有后台任务，不只是浏览器任务。
 
-## Take over the virtual browser
+## 接管虚拟浏览器
 
-You can take control of the virtual browser when n8n Assistant asks for your help, or at any time while it works.
+当 n8n Assistant 请求你的帮助时，或它在工作期间的任何时刻，你都可以接管虚拟浏览器。
 
-### When n8n Assistant asks for help
+### 当 n8n Assistant 请求帮助时
 
-n8n Assistant can't sign in, complete two-factor authentication, or solve CAPTCHAs for you. When it needs you, the task shows **Needs you** in the **Browsers** card, and n8n gives you control of the browser.
+n8n Assistant 无法替你登录、完成双因素认证或输入验证码。当它需要你时，**浏览器**（Browsers）卡片中的任务会显示 **Needs you**，n8n 会把浏览器的控制权交给你。
 
-1. Select **Open browser**. The browser shows **You have control of the browser** and what n8n Assistant needs you to do.
-2. Do the step in the live view, for example sign in to the site.
-3. Select **I'm done** to give control back to n8n Assistant.
+1. 选择**打开浏览器**（Open browser）。浏览器会显示 **You have control of the browser** 以及 n8n Assistant 需要你做什么。
+2. 在实时画面中完成这一步，例如登录该网站。
+3. 选择**我完成了**（I'm done），把控制权交还给 n8n Assistant。
 
-If n8n Assistant asked you to sign in and saved logins are on, n8n then offers to save your login. Refer to [Save logins for later tasks](#save-logins-for-later-tasks).
+如果 n8n Assistant 请你登录，且已启用保存登录信息，n8n 随后会询问是否保存你的登录信息。请参考[保存登录信息以供后续任务使用](#保存登录信息以供后续任务使用)。
 
-### Take over at any time
+### 随时接管
 
-You can also take control while n8n Assistant is working, for example to correct something on the page. n8n Assistant waits until you give control back.
+你也可以在 n8n Assistant 工作期间接管控制，例如纠正页面上的某些内容。在你交还控制权之前，n8n Assistant 会一直等待。
 
-1. Select **Open browser**, hover over the live view, and select **Take over**.
-2. Make your changes in the live view.
-3. Select **I'm done**.
-4. Optional: in **Let n8n Assistant know what you changed**, describe what you did so n8n Assistant can continue, then select **Done**. To give control back without a note, select **Skip**.
+1. 选择**打开浏览器**（Open browser），悬停在实时画面上，然后选择**接管**（Take over）。
+2. 在实时画面中进行你的修改。
+3. 选择**我完成了**（I'm done）。
+4. 可选：在**告诉 n8n Assistant 你改了什么**（Let n8n Assistant know what you changed）中描述你的操作，以便它继续工作，然后选择**完成**（Done）。不想留言直接交还控制权时，选择**跳过**（Skip）。
 
-## Save logins for later tasks
+## 保存登录信息以供后续任务使用
 
-Each task starts in a new browser with no signed-in sites. With saved logins, n8n Assistant can keep your login for a site so you don't need to sign in again next time.
+每个任务都在一个全新的浏览器中开始，没有任何已登录网站。启用保存登录信息后，n8n Assistant 可以保留你在某网站的登录状态，下次无需重新登录。
 
-Saved logins are off by default. An instance owner or admin must turn them on first. Refer to [Control which sites can save logins](#control-which-sites-can-save-logins).
+保存登录信息默认关闭。需要实例所有者或管理员先开启。请参考[控制哪些网站可以保存登录信息](#控制哪些网站可以保存登录信息)。
 
 :::caution
-A saved login keeps you signed in, so n8n Assistant works on the site as you in later tasks. Save logins for sites where you're happy for n8n Assistant to do that, and delete the ones you no longer need.
+保存的登录信息会让你保持登录状态，因此后续任务中 n8n Assistant 会以你的身份在该网站上工作。只为你放心让 n8n Assistant 这样做的网站保存登录信息，并删除不再需要的登录信息。
 :::
 
-When n8n Assistant asks you to sign in to a site, n8n asks **Save your login?** after you sign in and select **I'm done**. Select **Save login** or **Not now**. n8n saves the login when the task stops using the browser.
+当 n8n Assistant 请你登录某网站时，在你登录并选择**我完成了**（I'm done）之后，n8n 会询问 **Save your login?**。选择**保存登录信息**（Save login）或**暂不**（Not now）。n8n 会在任务停止使用该浏览器时保存登录信息。
 
-The next time n8n Assistant opens that site, it asks whether to use your saved login. Select **Open with my saved login**, **Open without my saved login**, or **Deny**. n8n Assistant asks on every task, even for sites you already allowed. When the browser uses your saved login, it shows **This session uses your saved login from `<date>`**.
+下次 n8n Assistant 打开该网站时，它会询问是否使用你保存的登录信息。可选择**用我保存的登录信息打开**（Open with my saved login）、**不使用我保存的登录信息打开**（Open without my saved login）或**拒绝**（Deny）。n8n Assistant 每个任务都会询问，即使是你已经允许过的网站。浏览器使用你保存的登录信息时，会显示 **This session uses your saved login from `<date>`**。
 
-Saved logins belong to you. Other users can't use them.
+保存的登录信息只属于你，其他用户无法使用。
 
-### Manage your saved logins
+### 管理你已保存的登录信息
 
-To view or delete your saved logins, go to **Settings** > **Profile & preferences** and select **Open saved browser logins** under **Saved logins**. The **Saved logins** section shows only when saved logins are on, or when you still have saved logins from before an admin turned them off.
+要查看或删除已保存的登录信息，请前往**设置**（Settings）> **个人资料与偏好**（Profile & preferences），并在**保存的登录信息**（Saved logins）下选择**打开已保存的浏览器登录信息**（Open saved browser logins）。**保存的登录信息**（Saved logins）分区只在保存登录信息功能开启时显示，或在管理员关闭后你仍留有此前的登录信息时显示。
 
-When you delete a login, you need to sign in again the next time n8n Assistant opens that site.
+删除某个登录信息后，下次 n8n Assistant 打开该网站时你需要重新登录。
 
-### Control which sites can save logins
+### 控制哪些网站可以保存登录信息
 
-Saved logins are off by default. An instance owner or admin turns them on in **Instance settings** > **Assistant** > **Saved logins for virtual browser**. The options are:
+保存登录信息默认关闭。实例所有者或管理员在**实例设置**（Instance settings）> **Assistant** > **虚拟浏览器的保存登录信息**（Saved logins for virtual browser）中开启。选项包括：
 
-* **Disabled** (default): n8n Assistant doesn't save or use logins.
-* **All sites:** users can save logins for any site.
-* **Specific sites:** users can save logins only for the sites in **Allowed sites**.
-* **All sites except:** users can save logins for any site except the sites in **Blocked sites**.
+* **禁用**（Disabled，默认）：n8n Assistant 不保存也不使用登录信息。
+* **所有网站**（All sites）：用户可以为任意网站保存登录信息。
+* **特定网站**（Specific sites）：用户只能为**允许的网站**（Allowed sites）中列出的网站保存登录信息。
+* **除以下网站外的所有网站**（All sites except）：用户可以为**被阻止的网站**（Blocked sites）以外的任意网站保存登录信息。
 
-Add one site per line, or separate sites with commas. n8n saves each site as its main domain, and it covers all subdomains. For example, n8n saves `mail.google.com` as `google.com`, which covers all `google.com` sites.
+每行添加一个网站，或用逗号分隔。n8n 会把每个网站保存为其主域名，并覆盖所有子域名。例如，n8n 会把 `mail.google.com` 保存为 `google.com`，覆盖所有 `google.com` 网站。
 
-To allow saved logins only for the sites your team needs, use **Specific sites**. If you change the setting to **Disabled**, n8n Assistant stops using saved logins, but n8n doesn't delete them. Users can still delete their own logins in **Settings** > **Profile & preferences**.
+只想为团队需要的网站开放保存登录信息时，请使用**特定网站**（Specific sites）。如果你把设置改为**禁用**（Disabled），n8n Assistant 会停止使用保存的登录信息，但 n8n 不会删除它们。用户仍可在**设置**（Settings）> **个人资料与偏好**（Profile & preferences）中删除自己的登录信息。
 
-## Control what the virtual browser can access
+## 控制虚拟浏览器能访问什么
 
-* **Sites:** before n8n Assistant opens a new site, it asks for your permission: **Allow n8n Assistant to open `<host>` in the "`<task>`" browser?** Select **Always allow `<host>` during this session** for the rest of the conversation, **Allow once** for this browser task, or **Deny**.
-* **Credentials:** before n8n Assistant saves a credential it set up in the browser, it asks for your permission: **Allow n8n Assistant to save a credential from the "`<task>`" browser?** It asks for each credential. n8n Assistant never sees the secret. n8n moves it from the page straight into the credential. You need permission to create credentials in the project.
-* **Admin permissions:** instance owners and admins can change both prompts in **Instance settings** > **Assistant** > **Permissions**. The local browser uses the same settings:
-  * **Fetch URLs** (in **Web**): **Allow** skips the site prompt. **Block** stops browser tasks from starting.
-  * **Create credentials from a browser session** (in **Credentials**): **Block** stops n8n Assistant from creating credentials in either browser. In the virtual browser, n8n Assistant asks before it saves each credential, also with **Allow**, because the prompt is where you check the credential's details.
+* **网站**：n8n Assistant 打开一个新网站前会请求你的许可：**允许 n8n Assistant 在"`<task>`"浏览器中打开 `<host>` 吗？**（Allow n8n Assistant to open `<host>` in the "`<task>`" browser?）可选择**本次会话内始终允许 `<host>`**（Always allow `<host>` during this session）对对话余下部分生效，选择**仅本次允许**（Allow once）只对当前浏览器任务生效，或选择**拒绝**（Deny）。
+* **凭据**：n8n Assistant 保存它在浏览器中配置的凭据前会请求你的许可：**允许 n8n Assistant 从"`<task>`"浏览器保存凭据吗？**（Allow n8n Assistant to save a credential from the "`<task>`" browser?）每个凭据都会单独询问。n8n Assistant 永远看不到密钥。n8n 会把密钥从页面直接移入凭据。你需要拥有在项目中创建凭据的权限。
+* **管理员权限**：实例所有者和管理员可以在**实例设置**（Instance settings）> **Assistant** > **权限**（Permissions）中修改这两项提示。本地浏览器使用相同的设置：
+  * **获取 URL**（Fetch URLs，位于 **Web** 下）：**允许**（Allow）会跳过网站提示。**阻止**（Block）则阻止浏览器任务启动。
+  * **从浏览器会话创建凭据**（Create credentials from a browser session，位于 **Credentials** 下）：**阻止**（Block）会禁止 n8n Assistant 在两种浏览器中创建凭据。在虚拟浏览器中，即使设为**允许**（Allow），n8n Assistant 保存每个凭据前仍会询问，因为你正是通过这条提示核对凭据详情的。
 
-## Virtual browser credit usage
+## 虚拟浏览器的额度消耗
 
-The virtual browser uses [Assistant credits](/deploy/use-n8n-cloud/assistant-credits/), on top of the credits n8n Assistant uses for the AI model's tokens:
+虚拟浏览器消耗 [Assistant 额度](/deploy/use-n8n-cloud/assistant-credits/)，这是在 n8n Assistant 为 AI 模型令牌消耗的额度之外的：
 
-| Usage                                                           | Assistant credits |
+| 用途                                                           | Assistant 额度 |
 | --------------------------------------------------------------- | ----------------- |
-| Each minute a browser is open, including while you have control | 0.2               |
-| Each MB of data through a location proxy                        | 1.2               |
+| 浏览器每开启一分钟，包括你接管控制期间 | 0.2               |
+| 经位置代理传输的每 MB 数据                        | 1.2               |
 
-n8n counts browser time from when the browser opens until it closes, rounded up to the next full minute. n8n Assistant only uses a location proxy when a task needs the browser to appear in a specific country, for example to check local prices.
+n8n 从浏览器打开到关闭计时，向上取整到整分钟。只有当任务需要浏览器看起来位于某个特定国家时（例如查询当地价格），n8n Assistant 才会使用位置代理。
 
-## Virtual browser limitations
+## 虚拟浏览器的限制
 
-* n8n closes the browser after 15 minutes without use.
-* If you don't give control back within 30 minutes, n8n closes the browser.
-* The virtual browser can't use the sites you're signed in to in your own browser. Use the [local browser](/build/ways-of-building-workflows/n8n-assistant/browser-use/) for that, or save the login.
-* The virtual browser can't run as part of a published workflow.
+* 浏览器闲置 15 分钟后，n8n 会将其关闭。
+* 如果你在 30 分钟内没有交还控制权，n8n 会关闭浏览器。
+* 虚拟浏览器无法使用你在自己浏览器中已登录的网站。要使用这些网站，请改用[本地浏览器](/build/ways-of-building-workflows/n8n-assistant/browser-use/)，或保存登录信息。
+* 虚拟浏览器不能作为已发布工作流的一部分运行。
 
-## Related resources
+## 相关资源
 
-* [Use n8n Assistant](/build/ways-of-building-workflows/n8n-assistant/)
-* [Work with Browser Use](/build/ways-of-building-workflows/n8n-assistant/browser-use/)
-
+* [使用 n8n Assistant](/build/ways-of-building-workflows/n8n-assistant/)
+* [使用 Browser Use](/build/ways-of-building-workflows/n8n-assistant/browser-use/)

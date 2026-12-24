@@ -5,70 +5,69 @@ title: "Nodeinputdata"
 
 ## `$input`.**`all()`** <a id="dollarinputall"></a>
 
-**Description:** Returns an array of the current node’s input items
+**说明**：返回当前节点输入条目组成的数组
 
-**Syntax:** `$input`.all(branchIndex?, runIndex?)
+**语法**：`$input`.all(branchIndex?, runIndex?)
 
-**Returns:** Array
+**返回**：Array
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Parameters:**
+**参数**：
 
-* `branchIndex` (Number) - optional - The output branch index of the node to use. Defaults to the first branch (index 0)
-* `runIndex` (Number) - optional - The run of the node to use. Defaults to the first run (index 0)
+* `branchIndex` (Number) - 可选 - 要使用的节点输出分支索引。默认为第一个分支（索引 0）
+* `runIndex` (Number) - 可选 - 要使用的节点运行轮次。默认为第一次运行（索引 0）
 
 ## `$input`.**`first()`** <a id="dollarinputfirst"></a>
 
-**Description:** Returns the current node’s first input item
+**说明**：返回当前节点的第一个输入条目
 
-**Syntax:** `$input`.first(branchIndex?, runIndex?)
+**语法**：`$input`.first(branchIndex?, runIndex?)
 
-**Returns:** Item
+**返回**：Item
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Parameters:**
+**参数**：
 
-* `branchIndex` (Number) - optional - The output branch index of the node to use. Defaults to the first branch (index 0)
-* `runIndex` (Number) - optional - The run of the node to use. Defaults to the first run (index 0)
+* `branchIndex` (Number) - 可选 - 要使用的节点输出分支索引。默认为第一个分支（索引 0）
+* `runIndex` (Number) - 可选 - 要使用的节点运行轮次。默认为第一次运行（索引 0）
 
 ## `$input`.**`item`** <a id="dollarinputitem"></a>
 
-**Description:** Returns the input item currently being processed
+**说明**：返回当前正在处理的输入条目
 
-**Syntax:** `$input`.`$input`.**`item`**
+**语法**：`$input`.`$input`.**`item`**
 
-**Returns:** Item
+**返回**：Item
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
 ## `$input`.**`last()`** <a id="dollarinputlast"></a>
 
-**Description:** Returns the current node’s last input item
+**说明**：返回当前节点的最后一个输入条目
 
-**Syntax:** `$input`.last(branchIndex?, runIndex?)
+**语法**：`$input`.last(branchIndex?, runIndex?)
 
-**Returns:** Item
+**返回**：Item
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Parameters:**
+**参数**：
 
-* `branchIndex` (Number) - optional - The output branch index of the node to use. Defaults to the first branch (index 0)
-* `runIndex` (Number) - optional - The run of the node to use. Defaults to the first run (index 0)
+* `branchIndex` (Number) - 可选 - 要使用的节点输出分支索引。默认为第一个分支（索引 0）
+* `runIndex` (Number) - 可选 - 要使用的节点运行轮次。默认为第一次运行（索引 0）
 
 ## `$input`.**`params`** <a id="dollarinputparams"></a>
 
-**Description:** The configuration settings of the current node. These are the parameters you fill out within the node when configuring it (e.g. its operation).
+**说明**：当前节点的配置设置。即你在配置节点时在节点内填写的参数（例如它的操作）。
 
-**Syntax:** `$input`.`$input`.**`params`**
+**语法**：`$input`.`$input`.**`params`**
 
-**Returns:** NodeParams
+**返回**：NodeParams
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-## Related resources
+## 相关资源
 
-* [Expression reference](/build/work-with-data/transform-data/expression-reference/)
-
+* [表达式参考](/build/work-with-data/transform-data/expression-reference/)

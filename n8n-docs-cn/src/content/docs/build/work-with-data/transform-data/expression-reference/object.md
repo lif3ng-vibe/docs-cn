@@ -5,15 +5,15 @@ title: "Object"
 
 ## *`Object`*.**`compact()`** <a id="objectcompact"></a>
 
-**Description:** Removes all fields that have empty values (`null`, `undefined`, `"nil"`, `""`, empty objects, and empty arrays). Also compacts nested objects. Converts nested arrays to objects with index keys, at every level.
+**说明**：移除所有取值为空的字段（`null`、`undefined`、`"nil"`、`""`、空对象和空数组）。同时压缩嵌套对象。在每一层都把嵌套数组转换为以索引为键的对象。
 
-**Syntax:** *`Object`*.compact()
+**语法**：*`Object`*.compact()
 
-**Returns:** Object
+**返回**：Object
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Examples:**
+**示例**：
 
 ```javascript
 // obj = {'x':null, 'y':2, 'z':''}
@@ -34,19 +34,19 @@ obj.compact() //=> {'teams':{'0':{'0':'Ana', '1':'Ben'}, '1':{'0':'Cleo'}}}
 
 ## *`Object`*.**`hasField()`** <a id="objecthasfield"></a>
 
-**Description:** Returns `true` if there is a field called `name`. Only checks top-level keys. Comparison is case-sensitive.
+**说明**：如果存在名为 `name` 的字段，返回 `true`。只检查顶层键。比较区分大小写。
 
-**Syntax:** *`Object`*.hasField(name)
+**语法**：*`Object`*.hasField(name)
 
-**Returns:** Boolean
+**返回**：Boolean
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Parameters:**
+**参数**：
 
-* `name` (String) - The name of the key to search for
+* `name` (String) - 要查找的键名
 
-**Examples:**
+**示例**：
 
 ```javascript
 // obj = {'name':'Nathan', 'age':42}
@@ -61,15 +61,15 @@ obj.hasField('inventedField') //=> false
 
 ## *`Object`*.**`isEmpty()`** <a id="objectisempty"></a>
 
-**Description:** Returns `true` if the Object has no keys (fields) set or is `null` or `undefined`
+**说明**：如果对象没有设置任何键（字段），或为 `null`、`undefined`，返回 `true`
 
-**Syntax:** *`Object`*.isEmpty()
+**语法**：*`Object`*.isEmpty()
 
-**Returns:** Boolean
+**返回**：Boolean
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Examples:**
+**示例**：
 
 ```javascript
 // obj = {'name': 'Nathan'}
@@ -83,15 +83,15 @@ obj.isEmpty() //=> true
 
 ## *`Object`*.**`isNotEmpty()`** <a id="objectisnotempty"></a>
 
-**Description:** Returns `true` if the Object has at least one key (field) set
+**说明**：如果对象至少设置了一个键（字段），返回 `true`
 
-**Syntax:** *`Object`*.isNotEmpty()
+**语法**：*`Object`*.isNotEmpty()
 
-**Returns:** Boolean
+**返回**：Boolean
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Examples:**
+**示例**：
 
 ```javascript
 // obj = {'name': 'Nathan'}
@@ -105,19 +105,19 @@ obj.isNotEmpty() //=> false
 
 ## *`Object`*.**`keepFieldsContaining()`** <a id="objectkeepfieldscontaining"></a>
 
-**Description:** Removes any fields whose values don’t at least partly match the given `value`. Comparison is case-sensitive. Fields that aren’t strings will always be removed.
+**说明**：移除所有取值与给定 `value` 没有任何部分匹配的字段。比较区分大小写。非字符串字段总是被移除。
 
-**Syntax:** *`Object`*.keepFieldsContaining(value)
+**语法**：*`Object`*.keepFieldsContaining(value)
 
-**Returns:** Object
+**返回**：Object
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Parameters:**
+**参数**：
 
-* `value` (String) - The text that a value must contain in order to be kept
+* `value` (String) - 取值必须包含的文本，才能被保留
 
-**Examples:**
+**示例**：
 
 ```javascript
 // obj = {'name': 'Mr Nathan', 'city':'hanoi', age: 42 }
@@ -132,15 +132,15 @@ obj.keepFieldsContaining('han') //=> {'name': 'Mr Nathan', 'city':'hanoi'}
 
 ## *`Object`*.**`keys()`** <a id="objectkeys"></a>
 
-**Description:** Returns an array with all the field names (keys) the object contains. The same as JavaScript’s `Object.keys(obj)`.
+**说明**：返回包含对象全部字段名（键）的数组。与 JavaScript 的 `Object.keys(obj)` 相同。
 
-**Syntax:** *`Object`*.keys()
+**语法**：*`Object`*.keys()
 
-**Returns:** Array
+**返回**：Array
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Examples:**
+**示例**：
 
 ```javascript
 // obj = {'name': 'Mr Nathan', age: 42 }
@@ -149,19 +149,19 @@ obj.keys() //=> ['name', 'age']
 
 ## *`Object`*.**`merge()`** <a id="objectmerge"></a>
 
-**Description:** Merges the two Objects into a single one. If a key (field name) exists in both Objects, the value from the first (base) Object is used.
+**说明**：把两个对象合并为一个。如果某个键（字段名）同时存在于两个对象中，使用第一个（基础）对象的值。
 
-**Syntax:** *`Object`*.merge(otherObject)
+**语法**：*`Object`*.merge(otherObject)
 
-**Returns:** Object
+**返回**：Object
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Parameters:**
+**参数**：
 
-* `otherObject` (Object) - The Object to merge with the base Object.
+* `otherObject` (Object) - 要与基础对象合并的对象。
 
-**Examples:**
+**示例**：
 
 ```javascript
 // obj1 = {'name':'Nathan', 'age': 42}
@@ -171,19 +171,19 @@ obj1.merge(obj2) //=> {'name':'Jan', 'city': 'hanoi', 'age':42}
 
 ## *`Object`*.**`removeField()`** <a id="objectremovefield"></a>
 
-**Description:** Removes a field from the Object. The same as JavaScript’s `delete`.
+**说明**：从对象中移除一个字段。与 JavaScript 的 `delete` 相同。
 
-**Syntax:** *`Object`*.removeField(key)
+**语法**：*`Object`*.removeField(key)
 
-**Returns:** Object
+**返回**：Object
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Parameters:**
+**参数**：
 
-* `key` (String) - The name of the field to remove
+* `key` (String) - 要移除的字段名
 
-**Examples:**
+**示例**：
 
 ```javascript
 // obj = {'name':'Nathan', 'city':'hanoi'}
@@ -192,19 +192,19 @@ obj.removeField('name') //=> {'city':'hanoi'}
 
 ## *`Object`*.**`removeFieldsContaining()`** <a id="objectremovefieldscontaining"></a>
 
-**Description:** Removes keys (fields) whose values at least partly match the given `value`. Comparison is case-sensitive. Fields that aren’t strings are always kept.
+**说明**：移除所有取值与给定 `value` 存在部分匹配的键（字段）。比较区分大小写。非字符串字段总是被保留。
 
-**Syntax:** *`Object`*.removeFieldsContaining(value)
+**语法**：*`Object`*.removeFieldsContaining(value)
 
-**Returns:** Object
+**返回**：Object
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Parameters:**
+**参数**：
 
-* `value` (String) - The text that a value must contain in order to be removed
+* `value` (String) - 取值必须包含的文本，才会被移除
 
-**Examples:**
+**示例**：
 
 ```javascript
 // obj = {'name': 'Mr Nathan', 'city':'hanoi', age: 42}
@@ -219,15 +219,15 @@ obj.removeFieldsContaining('nathan') //=> {'name': 'Mr Nathan', 'city':'hanoi', 
 
 ## *`Object`*.**`toJsonString()`** <a id="objecttojsonstring"></a>
 
-**Description:** Converts the Object to a JSON string. Similar to JavaScript’s `JSON.stringify()`.
+**说明**：把对象转换为 JSON 字符串。与 JavaScript 的 `JSON.stringify()` 类似。
 
-**Syntax:** *`Object`*.toJsonString()
+**语法**：*`Object`*.toJsonString()
 
-**Returns:** String
+**返回**：String
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Examples:**
+**示例**：
 
 ```javascript
 // obj = {'name':'Nathan', age:42}
@@ -237,15 +237,15 @@ obj.toJsonString() //=> '{"name":"Nathan","age":42}'
 
 ## *`Object`*.**`urlEncode()`** <a id="objecturlencode"></a>
 
-**Description:** Generates a URL parameter string from the Object’s keys and values. Only top-level keys are supported.
+**说明**：由对象的键和值生成 URL 参数字符串。仅支持顶层键。
 
-**Syntax:** *`Object`*.urlEncode()
+**语法**：*`Object`*.urlEncode()
 
-**Returns:** String
+**返回**：String
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Examples:**
+**示例**：
 
 ```javascript
 // obj = {'name':'Mr Nathan', 'city':'hanoi'}
@@ -254,22 +254,21 @@ obj.urlEncode() //=> 'name=Mr+Nathan&city=hanoi'
 
 ## *`Object`*.**`values()`** <a id="objectvalues"></a>
 
-**Description:** Returns an array with all the values of the fields the Object contains. The same as JavaScript’s `Object.values(obj)`.
+**说明**：返回包含对象全部字段取值的数组。与 JavaScript 的 `Object.values(obj)` 相同。
 
-**Syntax:** *`Object`*.values()
+**语法**：*`Object`*.values()
 
-**Returns:** Array
+**返回**：Array
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Examples:**
+**示例**：
 
 ```javascript
 // obj = {'name': 'Mr Nathan', age: 42 }
 obj.values() //=> ['Mr Nathan', 42]
 ```
 
-## Related resources
+## 相关资源
 
-* [Expression reference](/build/work-with-data/transform-data/expression-reference/)
-
+* [表达式参考](/build/work-with-data/transform-data/expression-reference/)

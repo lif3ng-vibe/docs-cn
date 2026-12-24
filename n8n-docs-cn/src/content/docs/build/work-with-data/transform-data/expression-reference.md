@@ -1,799 +1,798 @@
 ---
-title: "Expression reference"
+title: "表达式参考"
 ---
 
 
-These are some commonly used expressions. A more exhaustive list appears below.
+以下是一些常用表达式。更完整的列表见下文。
 
-## In this section
+## 本节内容
 
-* [Array](/build/work-with-data/transform-data/expression-reference/array/): methods for working with arrays.
-* [BinaryFile](/build/work-with-data/transform-data/expression-reference/binaryfile/): properties of binary file data.
-* [Boolean](/build/work-with-data/transform-data/expression-reference/boolean/): methods for working with booleans.
-* [CustomData](/build/work-with-data/transform-data/expression-reference/customdata/): methods for getting and setting custom execution data.
-* [Date](/build/work-with-data/transform-data/expression-reference/date/): methods for converting a JavaScript Date.
-* [DateTime](/build/work-with-data/transform-data/expression-reference/datetime/): methods and properties for working with Luxon DateTimes.
-* [ExecData](/build/work-with-data/transform-data/expression-reference/execdata/): properties of the current execution.
-* [HTTPResponse](/build/work-with-data/transform-data/expression-reference/httpresponse/): properties of the last HTTP call's response.
-* [Item](/build/work-with-data/transform-data/expression-reference/item/): properties of the current item.
-* [NodeInputData](/build/work-with-data/transform-data/expression-reference/nodeinputdata/): methods for reading the current node's input.
-* [NodeOutputData](/build/work-with-data/transform-data/expression-reference/nodeoutputdata/): methods for reading a node's output.
-* [Number](/build/work-with-data/transform-data/expression-reference/number/): methods for working with numbers.
-* [Object](/build/work-with-data/transform-data/expression-reference/object/): methods for working with objects.
-* [PrevNodeData](/build/work-with-data/transform-data/expression-reference/prevnodedata/): properties describing the node an input came from.
-* [Root](/build/work-with-data/transform-data/expression-reference/root/): top-level variables and helper functions such as `$json` and `$now`.
-* [String](/build/work-with-data/transform-data/expression-reference/string/): methods for working with strings.
-* [WorkflowData](/build/work-with-data/transform-data/expression-reference/workflowdata/): properties of the current workflow.
+* [Array](/build/work-with-data/transform-data/expression-reference/array/)：处理数组的方法。
+* [BinaryFile](/build/work-with-data/transform-data/expression-reference/binaryfile/)：二进制文件数据的属性。
+* [Boolean](/build/work-with-data/transform-data/expression-reference/boolean/)：处理布尔值的方法。
+* [CustomData](/build/work-with-data/transform-data/expression-reference/customdata/)：读取与设置自定义执行数据的方法。
+* [Date](/build/work-with-data/transform-data/expression-reference/date/)：转换 JavaScript Date 的方法。
+* [DateTime](/build/work-with-data/transform-data/expression-reference/datetime/)：处理 Luxon DateTime 的方法与属性。
+* [ExecData](/build/work-with-data/transform-data/expression-reference/execdata/)：当前执行的属性。
+* [HTTPResponse](/build/work-with-data/transform-data/expression-reference/httpresponse/)：最近一次 HTTP 调用响应的属性。
+* [Item](/build/work-with-data/transform-data/expression-reference/item/)：当前条目的属性。
+* [NodeInputData](/build/work-with-data/transform-data/expression-reference/nodeinputdata/)：读取当前节点输入的方法。
+* [NodeOutputData](/build/work-with-data/transform-data/expression-reference/nodeoutputdata/)：读取节点输出的方法。
+* [Number](/build/work-with-data/transform-data/expression-reference/number/)：处理数字的方法。
+* [Object](/build/work-with-data/transform-data/expression-reference/object/)：处理对象的方法。
+* [PrevNodeData](/build/work-with-data/transform-data/expression-reference/prevnodedata/)：描述输入来源节点的属性。
+* [Root](/build/work-with-data/transform-data/expression-reference/root/)：顶层变量与辅助函数，例如 `$json` 和 `$now`。
+* [String](/build/work-with-data/transform-data/expression-reference/string/)：处理字符串的方法。
+* [WorkflowData](/build/work-with-data/transform-data/expression-reference/workflowdata/)：当前工作流的属性。
 
-| Category                       | Expression                        | Description                                                                                                                                                                                                                                                                                                                                                                       |
-| ------------------------------ | --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Access current input item data | `$json`                           | JSON data of the current item                                                                                                                                                                                                                                                                                                                                                     |
-|                                | `$json.fieldName`                 | Field of the current item                                                                                                                                                                                                                                                                                                                                                         |
-|                                | `$binary`                         | Binary data of current item                                                                                                                                                                                                                                                                                                                                                       |
-| Access previous node data      | `$("NodeName").first()`           | First item in a node                                                                                                                                                                                                                                                                                                                                                              |
-|                                | `$("NodeName").item`              | Linked item of a node. See [Item linking](/build/work-with-data/reference-data/link-data-items/) for more information.                                                                                                                                                                                                                                       |
-|                                | `$("NodeName").all()`             | All items of a node                                                                                                                                                                                                                                                                                                                                                               |
-|                                | `$("NodeName").last()`            | Last item of a node                                                                                                                                                                                                                                                                                                                                                               |
-| Date/Time                      | `$now`                            | Current date and time                                                                                                                                                                                                                                                                                                                                                             |
-|                                | `$today`                          | Today's date                                                                                                                                                                                                                                                                                                                                                                      |
-|                                | `$now.toFormat("yyyy-MM-dd")`     | Format current date as a string                                                                                                                                                                                                                                                                                                                                                   |
-| Conditionals                   | `$if(condition, "true", "false")` | Helper function that returns a value when a condition is true or false                                                                                                                                                                                                                                                                                                            |
-|                                | `condition ? true : false`        | Ternary operator: returns one value if a condition is true, another if false                                                                                                                                                                                                                                                                                                      |
-|                                | `$ifEmpty(value, defaultValue)`   | Helper function takes two parameters and tests the first to check if it's empty, then returns either the parameter (if not empty) or the second parameter (if the first is empty). The first parameter is empty if it's `undefined`, `null`, an empty string `''`, an array where `value.length` returns `false` , or an object where `Object.keys(value).length` returns `false` |
-| String Methods                 | `text.toUpperCase()`              | Convert to uppercase                                                                                                                                                                                                                                                                                                                                                              |
-|                                | `text.toLowerCase()`              | Convert to lowercase                                                                                                                                                                                                                                                                                                                                                              |
-|                                | `text.includes("foo")`            | Check if text contains search term                                                                                                                                                                                                                                                                                                                                                |
-|                                | `text.extractEmail()`             | Extract email from text                                                                                                                                                                                                                                                                                                                                                           |
-| Array Methods                  | `array.length`                    | Get array length                                                                                                                                                                                                                                                                                                                                                                  |
-|                                | `array.join(", ")`                | Join array elements using a comma a separator                                                                                                                                                                                                                                                                                                                                     |
-|                                | `array.filter(x => x <= 20)`      | Filter items of array based on the filtering condition                                                                                                                                                                                                                                                                                                                            |
-|                                | `array.map(x => x.id)`            | Transform items of an array                                                                                                                                                                                                                                                                                                                                                       |
+| 类别                           | 表达式                        | 说明                                                                                                                                                                                                                                                                                                                                                                       |
+| ------------------------------ | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 访问当前输入条目数据 | `$json`                           | 当前条目的 JSON 数据                                                                                                                                                                                                                                                                                                                                                     |
+|                                | `$json.fieldName`                 | 当前条目的某个字段                                                                                                                                                                                                                                                                                                                                                         |
+|                                | `$binary`                         | 当前条目的二进制数据                                                                                                                                                                                                                                                                                                                                                       |
+| 访问先前节点数据      | `$("NodeName").first()`           | 某个节点中的第一个条目                                                                                                                                                                                                                                                                                                                                                              |
+|                                | `$("NodeName").item`              | 某个节点的关联条目。更多信息见[条目关联](/build/work-with-data/reference-data/link-data-items/)。                                                                                                                                                                                                                                       |
+|                                | `$("NodeName").all()`             | 某个节点的全部条目                                                                                                                                                                                                                                                                                                                                                               |
+|                                | `$("NodeName").last()`            | 某个节点中的最后一个条目                                                                                                                                                                                                                                                                                                                                                               |
+| 日期/时间                      | `$now`                            | 当前日期和时间                                                                                                                                                                                                                                                                                                                                                             |
+|                                | `$today`                          | 今天的日期                                                                                                                                                                                                                                                                                                                                                                      |
+|                                | `$now.toFormat("yyyy-MM-dd")`     | 把当前日期格式化为字符串                                                                                                                                                                                                                                                                                                                                                   |
+| 条件判断                   | `$if(condition, "true", "false")` | 辅助函数：条件为真或假时返回对应的值                                                                                                                                                                                                                                                                                                            |
+|                                | `condition ? true : false`        | 三元运算符：条件为真返回一个值，为假返回另一个值                                                                                                                                                                                                                                                                                                      |
+|                                | `$ifEmpty(value, defaultValue)`   | 辅助函数：接收两个参数，先检测第一个参数是否为空，然后返回第一个参数（不为空时）或第二个参数（第一个参数为空时）。以下情况第一个参数算作空：`undefined`、`null`、空字符串 `''`、`value.length` 返回 `false` 的数组，以及 `Object.keys(value).length` 返回 `false` 的对象 |
+| 字符串方法                 | `text.toUpperCase()`              | 转换为大写                                                                                                                                                                                                                                                                                                                                                              |
+|                                | `text.toLowerCase()`              | 转换为小写                                                                                                                                                                                                                                                                                                                                                              |
+|                                | `text.includes("foo")`            | 检查文本是否包含搜索词                                                                                                                                                                                                                                                                                                                                                |
+|                                | `text.extractEmail()`             | 从文本中提取邮箱                                                                                                                                                                                                                                                                                                                                                           |
+| 数组方法                  | `array.length`                    | 获取数组长度                                                                                                                                                                                                                                                                                                                                                                  |
+|                                | `array.join(", ")`                | 用逗号作为分隔符连接数组元素                                                                                                                                                                                                                                                                                                                                     |
+|                                | `array.filter(x => x <= 20)`      | 按过滤条件筛选数组的元素                                                                                                                                                                                                                                                                                                                            |
+|                                | `array.map(x => x.id)`            | 转换数组的元素                                                                                                                                                                                                                                                                                                                                                       |
 
-Browse the tables below to find methods by the data type on which they act. Click a method name to read detailed documentation for it.
+浏览下面的表格，按方法所作用的数据类型查找方法。点击方法名即可阅读它的详细文档。
 
 ## Array <a id="array"></a>
 
 * [*`Array`*.**`append(elem1, elem2?, ..., elemN?)`**](/build/work-with-data/transform-data/expression-reference/array/#arrayappend)
 
-  Adds new elements to the end of the array. Similar to `push()`, but returns the modified array. Consider using spread syntax instead (see examples).
+  把新元素添加到数组末尾。类似 `push()`，但返回修改后的数组。建议改用展开语法（见示例）。
 * [*`Array`*.**`average()`**](/build/work-with-data/transform-data/expression-reference/array/#arrayaverage)
 
-  Returns the average of the numbers in the array. Throws an error if there are any non-numbers.
+  返回数组中数字的平均值。如果包含任何非数字元素则抛出错误。
 * [*`Array`*.**`chunk(length)`**](/build/work-with-data/transform-data/expression-reference/array/#arraychunk)
 
-  Splits the array into an array of sub-arrays, each with the given length
+  把数组拆分为由子数组组成的数组，每个子数组的长度为给定值
 * [*`Array`*.**`compact()`**](/build/work-with-data/transform-data/expression-reference/array/#arraycompact)
 
-  Removes any empty values from the array. `null`, `""` and `undefined` count as empty.
+  从数组中移除空值。`null`、`""` 和 `undefined` 都算作空值。
 * [*`Array`*.**`concat(array2, array3?, ... arrayN?)`**](/build/work-with-data/transform-data/expression-reference/array/#arrayconcat)
 
-  Joins one or more arrays onto the end of the base array
+  把一个或多个数组连接到基础数组的末尾
 * [*`Array`*.**`difference(otherArray)`**](/build/work-with-data/transform-data/expression-reference/array/#arraydifference)
 
-  Compares two arrays. Returns all elements in the base array that aren't present in `otherArray`.
+  比较两个数组。返回基础数组中不存在于 `otherArray` 的全部元素。
 * [*`Array`*.**`filter(function(element, index?, array?), thisValue?)`**](/build/work-with-data/transform-data/expression-reference/array/#arrayfilter)
 
-  Returns an array with only the elements satisfying a condition. The condition is a function that returns `true` or `false`.
+  返回只包含满足条件的元素的数组。条件是一个返回 `true` 或 `false` 的函数。
 * [*`Array`*.**`find(function(element, index?, array?), thisValue?)`**](/build/work-with-data/transform-data/expression-reference/array/#arrayfind)
 
-  Returns the first element from the array that satisfies the provided condition. The condition is a function that returns `true` or `false`. Returns `undefined` if no matches are found.
+  返回数组中第一个满足给定条件的元素。条件是一个返回 `true` 或 `false` 的函数。没有匹配时返回 `undefined`。
 
-If you need all matching elements, use `filter()`.
+如果你需要全部匹配的元素，请使用 `filter()`。
 
 * [*`Array`*.**`first()`**](/build/work-with-data/transform-data/expression-reference/array/#arrayfirst)
 
-  Returns the first element of the array
+  返回数组的第一个元素
 * [*`Array`*.**`includes(element, start?)`**](/build/work-with-data/transform-data/expression-reference/array/#arrayincludes)
 
-  Returns `true` if the array contains the specified element
+  如果数组包含指定元素则返回 `true`
 * [*`Array`*.**`indexOf(element, start?)`**](/build/work-with-data/transform-data/expression-reference/array/#arrayindexof)
 
-  Returns the position of the first matching element in the array, or -1 if the element isn’t found. Positions start at 0.
+  返回数组中第一个匹配元素的位置，找不到该元素时返回 -1。位置从 0 开始。
 * [*`Array`*.**`intersection(otherArray)`**](/build/work-with-data/transform-data/expression-reference/array/#arrayintersection)
 
-  Compares two arrays. Returns all elements in the base array that are also present in the other array.
+  比较两个数组。返回基础数组中同样存在于另一个数组的全部元素。
 * [*`Array`*.**`isEmpty()`**](/build/work-with-data/transform-data/expression-reference/array/#arrayisempty)
 
-  Returns `true` if the array has no elements or is `null` or `undefined`
+  如果数组没有元素，或为 `null`、`undefined`，返回 `true`
 * [*`Array`*.**`isNotEmpty()`**](/build/work-with-data/transform-data/expression-reference/array/#arrayisnotempty)
 
-  Returns `true` if the array has at least one element
+  如果数组至少有一个元素，返回 `true`
 * [*`Array`*.**`join(separator?)`**](/build/work-with-data/transform-data/expression-reference/array/#arrayjoin)
 
-  Merges all elements of the array into a single string, with an optional separator between each element.
+  把数组的全部元素合并为一个字符串，每个元素之间可以加可选的分隔符。
 
-The opposite of `split()`.
+`split()` 的逆操作。
 
 * [*`Array`*.**`last()`**](/build/work-with-data/transform-data/expression-reference/array/#arraylast)
 
-  Returns the last element of the array
+  返回数组的最后一个元素
 * [*`Array`*.**`length`**](/build/work-with-data/transform-data/expression-reference/array/#arraylength)
 
-  The number of elements in the array
+  数组中元素的数量
 * [*`Array`*.**`map(function(element, index?, array?), thisValue?)`**](/build/work-with-data/transform-data/expression-reference/array/#arraymap)
 
-  Creates a new array by applying a function to each element of the original array
+  对原数组的每个元素应用一个函数，从而创建新数组
 * [*`Array`*.**`max()`**](/build/work-with-data/transform-data/expression-reference/array/#arraymax)
 
-  Returns the largest number in the array. Throws an error if there are any non-numbers.
+  返回数组中最大的数字。如果包含任何非数字元素则抛出错误。
 * [*`Array`*.**`min()`**](/build/work-with-data/transform-data/expression-reference/array/#arraymin)
 
-  Returns the smallest number in the array. Throws an error if there are any non-numbers.
+  返回数组中最小的数字。如果包含任何非数字元素则抛出错误。
 * [*`Array`*.**`pluck(fieldName1?, fieldName2?, …)`**](/build/work-with-data/transform-data/expression-reference/array/#arraypluck)
 
-  Returns an array containing the values of the given field(s) in each Object of the array. Ignores any array elements that aren’t Objects or don’t have a key matching the field name(s) provided.
+  返回一个数组，其中包含数组内每个对象中给定字段的值。忽略所有不是对象、或没有与给定字段名匹配的键的数组元素。
 * [*`Array`*.**`randomItem()`**](/build/work-with-data/transform-data/expression-reference/array/#arrayrandomitem)
 
-  Returns a randomly-chosen element from the array
+  从数组中随机返回一个元素
 * [*`Array`*.**`reduce(function(prevResult, currentElem, currentIndex?, array?), initResult)`**](/build/work-with-data/transform-data/expression-reference/array/#arrayreduce)
 
-  Reduces an array to a single value by applying a function to each element. The function combines the current element with the result of reducing the previous elements, producing a new result.
+  对每个元素应用一个函数，把数组归约为单个值。该函数把当前元素与此前元素归约的结果相结合，产生新的结果。
 * [*`Array`*.**`removeDuplicates(keys?)`**](/build/work-with-data/transform-data/expression-reference/array/#arrayremoveduplicates)
 
-  Removes any re-occurring elements from the array
+  从数组中移除重复出现的元素
 * [*`Array`*.**`renameKeys(from, to)`**](/build/work-with-data/transform-data/expression-reference/array/#arrayrenamekeys)
 
-  Changes all matching keys (field names) of any Objects in the array. Rename more than one key by adding extra arguments, i.e. `from1, to1, from2, to2, ...`.
+  更改数组中所有对象里匹配的键（字段名）。通过追加参数可一次重命名多个键，即 `from1, to1, from2, to2, ...`。
 * [*`Array`*.**`reverse()`**](/build/work-with-data/transform-data/expression-reference/array/#arrayreverse)
 
-  Reverses the order of the elements in the array
+  反载数组中元素的顺序
 * [*`Array`*.**`slice(start, end)`**](/build/work-with-data/transform-data/expression-reference/array/#arrayslice)
 
-  Returns a portion of the array, from the `start` index up to (but not including) the `end` index. Indexes start at 0.
+  返回数组的一部分，从 `start` 索引开始、到 `end` 索引为止（不含 `end`）。索引从 0 开始。
 * [*`Array`*.**`smartJoin(keyField, nameField)`**](/build/work-with-data/transform-data/expression-reference/array/#arraysmartjoin)
 
-  Creates a single Object from an array of Objects. Each Object in the array provides one field for the returned Object. Each Object in the array must contain a field with the key name and a field with the value.
+  从对象数组创建单个对象。数组中的每个对象为返回的对象提供一个字段。数组中的每个对象都必须包含一个以键名命名的字段和一个存放值的字段。
 * [*`Array`*.**`sort(compareFunction(a, b)?)`**](/build/work-with-data/transform-data/expression-reference/array/#arraysort)
 
-  Reorders the elements of the array. For sorting strings alphabetically, no parameter is required. For sorting numbers or Objects, see examples.
+  重新排列数组元素的顺序。按字母顺序排序字符串时无需参数。排序数字或对象时见示例。
 * [*`Array`*.**`sum()`**](/build/work-with-data/transform-data/expression-reference/array/#arraysum)
 
-  Returns the total of all the numbers in the array. Throws an error if there are any non-numbers.
+  返回数组中所有数字的总和。如果包含任何非数字元素则抛出错误。
 * [*`Array`*.**`toJsonString()`**](/build/work-with-data/transform-data/expression-reference/array/#arraytojsonstring)
 
-  Converts the array to a JSON string. The same as JavaScript’s `JSON.stringify()`.
+  把数组转换为 JSON 字符串。与 JavaScript 的 `JSON.stringify()` 相同。
 * [*`Array`*.**`toSpliced(start, deleteCount, elem1, ....., elemN)`**](/build/work-with-data/transform-data/expression-reference/array/#arraytospliced)
 
-  Adds and/or removes array elements at a given position.
+  在给定位置添加和/或移除数组元素。
 
-See also `slice()` and `append()`.
+另见 `slice()` 和 `append()`。
 
 * [*`Array`*.**`toString()`**](/build/work-with-data/transform-data/expression-reference/array/#arraytostring)
 
-  Converts the array to a string, with values separated by commas. To use a different separator, use `join()` instead.
+  把数组转换为以逗号分隔值的字符串。要使用其他分隔符，请改用 `join()`。
 * [*`Array`*.**`union(otherArray)`**](/build/work-with-data/transform-data/expression-reference/array/#arrayunion)
 
-  Concatenates two arrays and then removes any duplicates
+  连接两个数组，然后去除重复项
 * [*`Array`*.**`unique()`**](/build/work-with-data/transform-data/expression-reference/array/#arrayunique)
 
-  Removes any duplicate elements from the array
+  从数组中移除重复元素
 
 ## BinaryFile <a id="binaryfile"></a>
 
 * [`binaryFile`.**`directory`**](/build/work-with-data/transform-data/expression-reference/binaryfile/#binaryfiledirectory)
 
-  The path to the directory that the file is stored in. Useful for distinguishing between files with the same name in different directories. Not set if n8n is configured to store files in its database.
+  文件所在目录的路径。可用于区分不同目录下的同名文件。如果 n8n 配置为把文件存入自身数据库，则不会设置该属性。
 * [`binaryFile`.**`fileExtension`**](/build/work-with-data/transform-data/expression-reference/binaryfile/#binaryfilefileextension)
 
-  The suffix attached to the filename (e.g. `txt`)
+  文件名后附带的后缀（例如 `txt`）
 * [`binaryFile`.**`fileName`**](/build/work-with-data/transform-data/expression-reference/binaryfile/#binaryfilefilename)
 
-  The name of the file, including extension
+  文件名，含扩展名
 * [`binaryFile`.**`fileSize`**](/build/work-with-data/transform-data/expression-reference/binaryfile/#binaryfilefilesize)
 
-  A string representing the size of the file
+  表示文件大小的字符串
 * [`binaryFile`.**`fileType`**](/build/work-with-data/transform-data/expression-reference/binaryfile/#binaryfilefiletype)
 
-  A string representing the type of the file, e.g. `image`. Corresponds to the first part of the MIME type.
+  表示文件类型的字符串，例如 `image`。对应 MIME 类型的第一部分。
 * [`binaryFile`.**`id`**](/build/work-with-data/transform-data/expression-reference/binaryfile/#binaryfileid)
 
-  The unique ID of the file. Used to identify the file when it is stored on disk or in a storage service such as S3.
+  文件的唯一 ID。当文件存储在磁盘或 S3 等存储服务中时，用它来标识文件。
 * [`binaryFile`.**`mimeType`**](/build/work-with-data/transform-data/expression-reference/binaryfile/#binaryfilemimetype)
 
-  A string representing the format of the file’s contents, e.g. `image/jpeg`
+  表示文件内容格式的字符串，例如 `image/jpeg`
 
 ## Boolean <a id="boolean"></a>
 
 * [*`Boolean`*.**`isEmpty()`**](/build/work-with-data/transform-data/expression-reference/boolean/#booleanisempty)
 
-  Returns `true` if the boolean is `false`, `null`, or `undefined`. Returns `false` if the boolean is `true`.
+  如果布尔值为 `false`、`null` 或 `undefined`，返回 `true`。如果布尔值为 `true`，返回 `false`。
 * [*`Boolean`*.**`isNotEmpty()`**](/build/work-with-data/transform-data/expression-reference/boolean/#booleanisnotempty)
 
-  Returns `true` if the boolean is `true`. Returns `false` if the boolean is `false`, `null`, or `undefined`. This is the inverse of `isEmpty()`.
+  如果布尔值为 `true`，返回 `true`。如果布尔值为 `false`、`null` 或 `undefined`，返回 `false`。它是 `isEmpty()` 的反向操作。
 * [*`Boolean`*.**`toNumber()`**](/build/work-with-data/transform-data/expression-reference/boolean/#booleantonumber)
 
-  Converts `true` to 1 and `false` to 0
+  把 `true` 转换为 1，把 `false` 转换为 0
 * [*`Boolean`*.**`toString()`**](/build/work-with-data/transform-data/expression-reference/boolean/#booleantostring)
 
-  Converts `true` to the string ‘true’ and `false` to the string ‘false’
+  把 `true` 转换为字符串 'true'，把 `false` 转换为字符串 'false'
 
 ## CustomData <a id="customdata"></a>
 
 * [`$execution.customData`.**`get(key)`**](/build/work-with-data/transform-data/expression-reference/customdata/#dollarexecutioncustomdataget)
 
-  Returns the custom execution data stored under the given key. [More info](/build/understand-workflows/understand-executions/customize-executions-data/)
+  返回存储在给定键下的自定义执行数据。[更多信息](/build/understand-workflows/understand-executions/customize-executions-data/)
 * [`$execution.customData`.**`getAll()`**](/build/work-with-data/transform-data/expression-reference/customdata/#dollarexecutioncustomdatagetall)
 
-  Returns all the key-value pairs of custom data that have been set in the current execution. [More info](/build/understand-workflows/understand-executions/customize-executions-data/)
+  返回当前执行中已设置的全部自定义数据键值对。[更多信息](/build/understand-workflows/understand-executions/customize-executions-data/)
 * [`$execution.customData`.**`set(key, value)`**](/build/work-with-data/transform-data/expression-reference/customdata/#dollarexecutioncustomdataset)
 
-  Stores custom execution data under the key specified. Use this to easily filter executions by this data. [More info](/build/understand-workflows/understand-executions/customize-executions-data/)
+  把自定义执行数据存储到指定键下。用它即可轻松按这些数据过滤执行。[更多信息](/build/understand-workflows/understand-executions/customize-executions-data/)
 * [`$execution.customData`.**`setAll(obj)`**](/build/work-with-data/transform-data/expression-reference/customdata/#dollarexecutioncustomdatasetall)
 
-  Sets multiple key-value pairs of custom data for the execution. Use this to easily filter executions by this data. [More info](/build/understand-workflows/understand-executions/customize-executions-data/)
+  为执行设置多个自定义数据键值对。用它即可轻松按这些数据过滤执行。[更多信息](/build/understand-workflows/understand-executions/customize-executions-data/)
 
 ## Date <a id="date"></a>
 
 * [*`Date`*.**`toDateTime()`**](/build/work-with-data/transform-data/expression-reference/date/#datetodatetime)
 
-  Converts a JavaScript Date to a Luxon DateTime. The DateTime contains the same information, but is easier to manipulate.
+  把 JavaScript Date 转换为 Luxon DateTime。转换后的 DateTime 包含相同的信息，但更易于操作。
 
 ## DateTime <a id="datetime"></a>
 
 * [*`DateTime`*.**`day`**](/build/work-with-data/transform-data/expression-reference/datetime/#datetimeday)
 
-  The day of the month (1-31)
+  一个月中的第几天（1-31）
 * [*`DateTime`*.**`diffTo(otherDateTime, unit)`**](/build/work-with-data/transform-data/expression-reference/datetime/#datetimediffto)
 
-  Returns the difference between two DateTimes, in the given unit(s)
+  以给定的单位返回两个 DateTime 之间的差值
 * [*`DateTime`*.**`diffToNow(unit)`**](/build/work-with-data/transform-data/expression-reference/datetime/#datetimedifftonow)
 
-  Returns the difference between the current moment and the DateTime, in the given unit(s). For a textual representation, use `toRelative()` instead.
+  以给定的单位返回当前时刻与该 DateTime 之间的差值。要得到文字形式的表示，请改用 `toRelative()`。
 * [*`DateTime`*.**`endOf(unit, opts)`**](/build/work-with-data/transform-data/expression-reference/datetime/#datetimeendof)
 
-  Rounds the DateTime up to the end of one of its units, e.g. the end of the month
+  把 DateTime 向上取整到某个单位的末尾，例如月末
 * [*`DateTime`*.**`equals(other)`**](/build/work-with-data/transform-data/expression-reference/datetime/#datetimeequals)
 
-  Returns `true` if the two DateTimes represent exactly the same moment and are in the same time zone. For a less strict comparison, use `hasSame()`.
+  如果两个 DateTime 表示完全相同的时刻且处于同一时区，返回 `true`。要做宽松一些的比较，请使用 `hasSame()`。
 * [*`DateTime`*.**`extract(unit?)`**](/build/work-with-data/transform-data/expression-reference/datetime/#datetimeextract)
 
-  Extracts a part of the date or time, e.g. the month, as a number. To extract textual names instead, see `format()`.
+  以数字形式提取日期或时间的某一部分，例如月份。要提取文字形式的名称，见 `format()`。
 * [*`DateTime`*.**`format(fmt)`**](/build/work-with-data/transform-data/expression-reference/datetime/#datetimeformat)
 
-  Converts the DateTime to a string, using the format specified. [Formatting guide](https://moment.github.io/luxon/#/formatting?id=table-of-tokens). For common formats, `toLocaleString()` may be easier.
+  按指定格式把 DateTime 转换为字符串。[格式化指南](https://moment.github.io/luxon/#/formatting?id=table-of-tokens)。对于常见格式，`toLocaleString()` 可能更简单。
 * [*`DateTime`*.**`hasSame(otherDateTime, unit)`**](/build/work-with-data/transform-data/expression-reference/datetime/#datetimehassame)
 
-  Returns `true` if the two DateTimes are the same, down to the unit specified. Time zones are ignored (only local times are compared), so use `toUTC()` first if needed.
+  如果两个 DateTime 在指定单位上完全相同，返回 `true`。比较时会忽略时区（只比较本地时间），因此如有需要请先使用 `toUTC()`。
 * [*`DateTime`*.**`hour`**](/build/work-with-data/transform-data/expression-reference/datetime/#datetimehour)
 
-  The hour of the day (0-23)
+  一天中的第几小时（0-23）
 * [*`DateTime`*.**`isBetween(date1, date2)`**](/build/work-with-data/transform-data/expression-reference/datetime/#datetimeisbetween)
 
-  Returns `true` if the DateTime lies between the two moments specified
+  如果该 DateTime 位于指定的两个时刻之间，返回 `true`
 * [*`DateTime`*.**`isEmpty()`**](/build/work-with-data/transform-data/expression-reference/datetime/#datetimeisempty)
 
-  Returns `false` for all DateTimes. Returns `true` for `null` or `undefined`.
+  对所有 DateTime 都返回 `false`。对 `null` 或 `undefined` 返回 `true`。
 * [*`DateTime`*.**`isInDST`**](/build/work-with-data/transform-data/expression-reference/datetime/#datetimeisindst)
 
-  Whether the DateTime is in daylight saving time
+  该 DateTime 是否处于夏令时
 * [*`DateTime`*.**`isNotEmpty()`**](/build/work-with-data/transform-data/expression-reference/datetime/#datetimeisnotempty)
 
-  Returns `true` for all DateTimes. Returns `false` for `null` or `undefined`.
+  对所有 DateTime 都返回 `true`。对 `null` 或 `undefined` 返回 `false`。
 * [*`DateTime`*.**`locale`**](/build/work-with-data/transform-data/expression-reference/datetime/#datetimelocale)
 
-  The locale of a DateTime, such 'en-GB'. The locale is used when formatting the DateTime.
+  DateTime 的区域设置（locale），例如 'en-GB'。格式化 DateTime 时会用到该设置。
 * [*`DateTime`*.**`millisecond`**](/build/work-with-data/transform-data/expression-reference/datetime/#datetimemillisecond)
 
-  The millisecond of the second (0-999)
+  一秒中的第几毫秒（0-999）
 * [*`DateTime`*.**`minus(n, unit?)`**](/build/work-with-data/transform-data/expression-reference/datetime/#datetimeminus)
 
-  Subtracts a given period of time from the DateTime
+  从 DateTime 中减去给定的时间段
 * [*`DateTime`*.**`minute`**](/build/work-with-data/transform-data/expression-reference/datetime/#datetimeminute)
 
-  The minute of the hour (0-59)
+  一小时中的第几分钟（0-59）
 * [*`DateTime`*.**`month`**](/build/work-with-data/transform-data/expression-reference/datetime/#datetimemonth)
 
-  The month (1-12)
+  月份（1-12）
 * [*`DateTime`*.**`monthLong`**](/build/work-with-data/transform-data/expression-reference/datetime/#datetimemonthlong)
 
-  The textual long month name, e.g. 'October'. Defaults to the system's locale if no locale has been specified.
+  月份的文字全称，例如 'October'。未指定区域设置时，默认使用系统区域设置。
 * [*`DateTime`*.**`monthShort`**](/build/work-with-data/transform-data/expression-reference/datetime/#datetimemonthshort)
 
-  The textual abbreviated month name, e.g. 'Oct'. Defaults to the system's locale if no locale has been specified.
+  月份的文字缩写，例如 'Oct'。未指定区域设置时，默认使用系统区域设置。
 * [*`DateTime`*.**`plus(n, unit?)`**](/build/work-with-data/transform-data/expression-reference/datetime/#datetimeplus)
 
-  Adds a given period of time to the DateTime
+  给 DateTime 加上给定的时间段
 * [*`DateTime`*.**`quarter`**](/build/work-with-data/transform-data/expression-reference/datetime/#datetimequarter)
 
-  The quarter of the year (1-4)
+  一年中的第几季度（1-4）
 * [*`DateTime`*.**`second`**](/build/work-with-data/transform-data/expression-reference/datetime/#datetimesecond)
 
-  The second of the minute (0-59)
+  一分钟中的第几秒（0-59）
 * [*`DateTime`*.**`set(values)`**](/build/work-with-data/transform-data/expression-reference/datetime/#datetimeset)
 
-  Assigns new values to specified units of the DateTime. To round a DateTime, see also `startOf()` and `endOf()`.
+  为 DateTime 的指定单位赋新值。要对 DateTime 取整，另见 `startOf()` 和 `endOf()`。
 * [*`DateTime`*.**`setLocale(locale)`**](/build/work-with-data/transform-data/expression-reference/datetime/#datetimesetlocale)
 
-  Sets the locale, which determines the language and formatting for the DateTime. Useful when generating a textual representation of the DateTime, e.g. with `format()` or `toLocaleString()`.
+  设置区域设置，它决定 DateTime 的语言与格式。生成 DateTime 的文字表示时很有用，例如配合 `format()` 或 `toLocaleString()` 使用。
 * [*`DateTime`*.**`setZone(zone, opts)`**](/build/work-with-data/transform-data/expression-reference/datetime/#datetimesetzone)
 
-  Converts the DateTime to the given time zone. The DateTime still represents the same moment unless specified in the options. See also `toLocal()` and `toUTC()`.
+  把 DateTime 转换到给定时区。除非在选项中指定，DateTime 仍表示同一时刻。另见 `toLocal()` 和 `toUTC()`。
 * [*`DateTime`*.**`startOf(unit, opts)`**](/build/work-with-data/transform-data/expression-reference/datetime/#datetimestartof)
 
-  Rounds the DateTime down to the beginning of one of its units, e.g. the start of the month
+  把 DateTime 向下取整到某个单位的起点，例如月初
 * [*`DateTime`*.**`toISO(opts)`**](/build/work-with-data/transform-data/expression-reference/datetime/#datetimetoiso)
 
-  Returns an ISO 8601-compliant string representation of the DateTime
+  返回符合 ISO 8601 标准的 DateTime 字符串表示
 * [*`DateTime`*.**`toLocal()`**](/build/work-with-data/transform-data/expression-reference/datetime/#datetimetolocal)
 
-  Converts a DateTime to the workflow’s local time zone. The DateTime still represents the same moment unless specified in the parameters. The workflow’s time zone can be set in the workflow settings.
+  把 DateTime 转换为工作流的本地时区。除非在参数中指定，DateTime 仍表示同一时刻。工作流的时区可在工作流设置中配置。
 * [*`DateTime`*.**`toLocaleString(formatOpts)`**](/build/work-with-data/transform-data/expression-reference/datetime/#datetimetolocalestring)
 
-  Returns a localised string representing the DateTime, i.e. in the language and format corresponding to its locale. Defaults to the system's locale if none specified.
+  返回表示 DateTime 的本地化字符串，即与其区域设置相对应的语言和格式。未指定时默认使用系统区域设置。
 * [*`DateTime`*.**`toMillis()`**](/build/work-with-data/transform-data/expression-reference/datetime/#datetimetomillis)
 
-  Returns a Unix timestamp in milliseconds (the number elapsed since 1st Jan 1970)
+  返回以毫秒为单位的 Unix 时间戳（自 1970 年 1 月 1 日起经过的毫秒数）
 * [*`DateTime`*.**`toRelative(options)`**](/build/work-with-data/transform-data/expression-reference/datetime/#datetimetorelative)
 
-  Returns a textual representation of the time relative to now, e.g. ‘in two days’. Rounds down by default.
+  返回相对于当前时间的文字表示，例如 'in two days'。默认向下取整。
 * [*`DateTime`*.**`toSeconds()`**](/build/work-with-data/transform-data/expression-reference/datetime/#datetimetoseconds)
 
-  Returns a Unix timestamp in seconds (the number elapsed since 1st Jan 1970)
+  返回以秒为单位的 Unix 时间戳（自 1970 年 1 月 1 日起经过的秒数）
 * [*`DateTime`*.**`toString()`**](/build/work-with-data/transform-data/expression-reference/datetime/#datetimetostring)
 
-  Returns a string representation of the DateTime. Similar to `toISO()`. For more formatting options, see `format()` or `toLocaleString()`.
+  返回 DateTime 的字符串表示。与 `toISO()` 类似。要使用更多格式化选项，见 `format()` 或 `toLocaleString()`。
 * [*`DateTime`*.**`toUTC(offset, opts)`**](/build/work-with-data/transform-data/expression-reference/datetime/#datetimetoutc)
 
-  Converts a DateTime to the UTC time zone. The DateTime still represents the same moment unless specified in the parameters. Use `setZone()` to convert to other zones.
+  把 DateTime 转换到 UTC 时区。除非在参数中指定，DateTime 仍表示同一时刻。转换到其他时区请使用 `setZone()`。
 * [*`DateTime`*.**`weekday`**](/build/work-with-data/transform-data/expression-reference/datetime/#datetimeweekday)
 
-  The day of the week. 1 is Monday and 7 is Sunday.
+  一周中的第几天。1 表示周一，7 表示周日。
 * [*`DateTime`*.**`weekdayLong`**](/build/work-with-data/transform-data/expression-reference/datetime/#datetimeweekdaylong)
 
-  The textual long weekday name, e.g. 'Wednesday'. Defaults to the system's locale if no locale has been specified.
+  星期几的文字全称，例如 'Wednesday'。未指定区域设置时，默认使用系统区域设置。
 * [*`DateTime`*.**`weekdayShort`**](/build/work-with-data/transform-data/expression-reference/datetime/#datetimeweekdayshort)
 
-  The textual abbreviated weekday name, e.g. 'Wed'. Defaults to the system's locale if no locale has been specified.
+  星期几的文字缩写，例如 'Wed'。未指定区域设置时，默认使用系统区域设置。
 * [*`DateTime`*.**`weekNumber`**](/build/work-with-data/transform-data/expression-reference/datetime/#datetimeweeknumber)
 
-  The week number of the year (1-52ish)
+  一年中的第几周（约 1-52）
 * [*`DateTime`*.**`year`**](/build/work-with-data/transform-data/expression-reference/datetime/#datetimeyear)
 
-  The year
+  年份
 * [*`DateTime`*.**`zone`**](/build/work-with-data/transform-data/expression-reference/datetime/#datetimezone)
 
-  The time zone associated with the DateTime
+  与该 DateTime 关联的时区
 
 ## ExecData <a id="execdata"></a>
 
 * [`$exec`.**`customData`**](/build/work-with-data/transform-data/expression-reference/execdata/#dollarexeccustomdata)
 
-  Set and get custom execution data (e.g. to filter executions by). You can also do this with the ‘Execution Data’ node. [More info](/build/understand-workflows/understand-executions/customize-executions-data/)
+  设置与读取自定义执行数据（例如用于过滤执行）。你也可以用 "Execution Data" 节点完成同样的操作。[更多信息](/build/understand-workflows/understand-executions/customize-executions-data/)
 * [`$exec`.**`id`**](/build/work-with-data/transform-data/expression-reference/execdata/#dollarexecid)
 
-  The ID of the current workflow execution
+  当前工作流执行的 ID
 * [`$exec`.**`mode`**](/build/work-with-data/transform-data/expression-reference/execdata/#dollarexecmode)
 
-  Can be one of 3 values: either `test` (meaning the execution was triggered by clicking a button in n8n) or `production` (meaning the execution was triggered automatically). When running workflow tests, `evaluation` is used.
+  可取 3 个值之一：`test`（表示执行由点击 n8n 中的按钮触发）或 `production`（表示执行被自动触发）。运行工作流测试时使用 `evaluation`。
 * [`$exec`.**`resumeFormUrl`**](/build/work-with-data/transform-data/expression-reference/execdata/#dollarexecresumeformurl)
 
-  The URL to access a form generated by the [’Wait’ node](/integrations/builtin/core-nodes/n8n-nodes-base-wait/).
+  访问由 ["Wait" 节点](/integrations/builtin/core-nodes/n8n-nodes-base-wait/)生成的表单所用的 URL。
 * [`$exec`.**`resumeUrl`**](/build/work-with-data/transform-data/expression-reference/execdata/#dollarexecresumeurl)
 
-  The webhook URL to call to resume a workflow waiting at a [’Wait’ node](/integrations/builtin/core-nodes/n8n-nodes-base-wait/).
+  恢复在 ["Wait" 节点](/integrations/builtin/core-nodes/n8n-nodes-base-wait/)处等待的工作流所要调用的 Webhook URL。
 
 ## HTTPResponse <a id="httpresponse"></a>
 
 * [`$response`.**`body`**](/build/work-with-data/transform-data/expression-reference/httpresponse/#dollarresponsebody)
 
-  The body of the response object from the last HTTP call. Only available in the ‘HTTP Request’ node
+  最近一次 HTTP 调用响应对象的 body。仅在 "HTTP Request" 节点中可用
 * [`$response`.**`headers`**](/build/work-with-data/transform-data/expression-reference/httpresponse/#dollarresponseheaders)
 
-  The headers returned by the last HTTP call. Only available in the ‘HTTP Request’ node.
+  最近一次 HTTP 调用返回的 headers。仅在 "HTTP Request" 节点中可用。
 * [`$response`.**`statusCode`**](/build/work-with-data/transform-data/expression-reference/httpresponse/#dollarresponsestatuscode)
 
-  The HTTP status code returned by the last HTTP call. Only available in the ‘HTTP Request’ node.
+  最近一次 HTTP 调用返回的 HTTP 状态码。仅在 "HTTP Request" 节点中可用。
 * [`$response`.**`statusMessage`**](/build/work-with-data/transform-data/expression-reference/httpresponse/#dollarresponsestatusmessage)
 
-  An optional message regarding the request status. Only available in the ‘HTTP Request’ node.
+  关于请求状态的可选消息。仅在 "HTTP Request" 节点中可用。
 
 ## Item <a id="item"></a>
 
 * [`$item`.**`binary`**](/build/work-with-data/transform-data/expression-reference/item/#dollaritembinary)
 
-  Returns any binary data the item contains
+  返回条目包含的所有二进制数据
 * [`$item`.**`json`**](/build/work-with-data/transform-data/expression-reference/item/#dollaritemjson)
 
-  Returns the JSON data the item contains. [More info](/build/work-with-data/understand-n8ns-data-structure/)
+  返回条目包含的 JSON 数据。[更多信息](/build/work-with-data/understand-n8ns-data-structure/)
 
 ## NodeInputData <a id="nodeinputdata"></a>
 
 * [`$input`.**`all(branchIndex?, runIndex?)`**](/build/work-with-data/transform-data/expression-reference/nodeinputdata/#dollarinputall)
 
-  Returns an array of the current node’s input items
+  返回当前节点输入条目组成的数组
 * [`$input`.**`first(branchIndex?, runIndex?)`**](/build/work-with-data/transform-data/expression-reference/nodeinputdata/#dollarinputfirst)
 
-  Returns the current node’s first input item
+  返回当前节点的第一个输入条目
 * [`$input`.**`item`**](/build/work-with-data/transform-data/expression-reference/nodeinputdata/#dollarinputitem)
 
-  Returns the input item currently being processed
+  返回当前正在处理的输入条目
 * [`$input`.**`last(branchIndex?, runIndex?)`**](/build/work-with-data/transform-data/expression-reference/nodeinputdata/#dollarinputlast)
 
-  Returns the current node’s last input item
+  返回当前节点的最后一个输入条目
 * [`$input`.**`params`**](/build/work-with-data/transform-data/expression-reference/nodeinputdata/#dollarinputparams)
 
-  The configuration settings of the current node. These are the parameters you fill out within the node when configuring it (e.g. its operation).
+  当前节点的配置设置。即你在配置节点时在节点内填写的参数（例如它的操作）。
 
 ## NodeOutputData <a id="nodeoutputdata"></a>
 
 * [`$()`.**`all(branchIndex?, runIndex?)`**](/build/work-with-data/transform-data/expression-reference/nodeoutputdata/#dollarall)
 
-  Returns an array of the node’s output items
+  返回该节点输出条目组成的数组
 * [`$()`.**`first(branchIndex?, runIndex?)`**](/build/work-with-data/transform-data/expression-reference/nodeoutputdata/#dollarfirst)
 
-  Returns the first item output by the node
+  返回该节点输出的第一个条目
 * [`$()`.**`isExecuted`**](/build/work-with-data/transform-data/expression-reference/nodeoutputdata/#dollarisexecuted)
 
-  Is `true` if the node has executed, `false` otherwise
+  节点已执行则为 `true`，否则为 `false`
 * [`$()`.**`item`**](/build/work-with-data/transform-data/expression-reference/nodeoutputdata/#dollaritem)
 
-  Returns the matching item, i.e. the one used to produce the current item in the current node. [More info](/build/work-with-data/reference-data/link-data-items/)
+  返回匹配的条目，即用于在当前节点中生成当前条目的那个条目。[更多信息](/build/work-with-data/reference-data/link-data-items/)
 * [`$()`.**`itemMatching(currentItemIndex?)`**](/build/work-with-data/transform-data/expression-reference/nodeoutputdata/#dollaritemmatching)
 
-  Returns the matching item, i.e. the one used to produce the item in the current node at the specified index. [More info](/build/work-with-data/reference-data/link-data-items/)
+  返回匹配的条目，即用于在当前节点中生成指定索引处条目的那个条目。[更多信息](/build/work-with-data/reference-data/link-data-items/)
 * [`$()`.**`last(branchIndex?, runIndex?)`**](/build/work-with-data/transform-data/expression-reference/nodeoutputdata/#dollarlast)
 
-  Returns the last item output by the node
+  返回该节点输出的最后一个条目
 * [`$()`.**`params`**](/build/work-with-data/transform-data/expression-reference/nodeoutputdata/#dollarparams)
 
-  The configuration settings of the given node. These are the parameters you fill out within the node’s UI (e.g. its operation).
+  指定节点的配置设置。即你在该节点的 UI 中填写的参数（例如它的操作）。
 
 ## Number <a id="number"></a>
 
 * [*`Number`*.**`abs()`**](/build/work-with-data/transform-data/expression-reference/number/#numberabs)
 
-  Returns the number’s absolute value, i.e. removes any minus sign
+  返回数字的绝对值，即去掉负号
 * [*`Number`*.**`ceil()`**](/build/work-with-data/transform-data/expression-reference/number/#numberceil)
 
-  Rounds the number up to the next whole number
+  把数字向上取整到下一个整数
 * [*`Number`*.**`floor()`**](/build/work-with-data/transform-data/expression-reference/number/#numberfloor)
 
-  Rounds the number down to the nearest whole number
+  把数字向下取整到最近的整数
 * [*`Number`*.**`format(locale?, options?)`**](/build/work-with-data/transform-data/expression-reference/number/#numberformat)
 
-  Returns a formatted string representing the number. Useful for formatting for a specific language or currency. The same as [`Intl.NumberFormat()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat).
+  返回表示该数字的格式化字符串。适用于按特定语言或货币进行格式化。与 [`Intl.NumberFormat()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat) 相同。
 * [*`Number`*.**`isEmpty()`**](/build/work-with-data/transform-data/expression-reference/number/#numberisempty)
 
-  Returns `true` if the number is `0`, `NaN`, `null`, or `undefined`. Returns `false` for every other number.
+  如果数字为 `0`、`NaN`、`null` 或 `undefined`，返回 `true`。对其他所有数字返回 `false`。
 * [*`Number`*.**`isEven()`**](/build/work-with-data/transform-data/expression-reference/number/#numberiseven)
 
-  Returns `true` if the number is even. Throws an error if the number isn’t a whole number.
+  如果数字是偶数，返回 `true`。如果数字不是整数则抛出错误。
 * [*`Number`*.**`isInteger()`**](/build/work-with-data/transform-data/expression-reference/number/#numberisinteger)
 
-  Returns `true` if the number is a whole number
+  如果数字是整数，返回 `true`
 * [*`Number`*.**`isNotEmpty()`**](/build/work-with-data/transform-data/expression-reference/number/#numberisnotempty)
 
-  Returns `true` for every number except `0` and `NaN`. Returns `false` if the number is `0`, `NaN`, `null`, or `undefined`. This is the inverse of `isEmpty()`.
+  除 `0` 和 `NaN` 外的所有数字都返回 `true`。如果数字为 `0`、`NaN`、`null` 或 `undefined`，返回 `false`。它是 `isEmpty()` 的反向操作。
 * [*`Number`*.**`isOdd()`**](/build/work-with-data/transform-data/expression-reference/number/#numberisodd)
 
-  Returns `true` if the number is odd. Throws an error if the number isn’t a whole number.
+  如果数字是奇数，返回 `true`。如果数字不是整数则抛出错误。
 * [*`Number`*.**`round(decimalPlaces?)`**](/build/work-with-data/transform-data/expression-reference/number/#numberround)
 
-  Returns the number rounded to the nearest whole number (or specified number of decimal places)
+  返回四舍五入到最近整数（或指定小数位数）的数字
 * [*`Number`*.**`toBoolean()`**](/build/work-with-data/transform-data/expression-reference/number/#numbertoboolean)
 
-  Converts the number to a boolean value. `0` becomes `false`; everything else becomes `true`.
+  把数字转换为布尔值。`0` 变为 `false`；其余都变为 `true`。
 * [*`Number`*.**`toDateTime(format?)`**](/build/work-with-data/transform-data/expression-reference/number/#numbertodatetime)
 
-  Converts a numerical timestamp into a DateTime. The format of the timestamp must be specified if it’s not in milliseconds. Uses the time zone in n8n (or in the workflow’s settings).
+  把数字时间戳转换为 DateTime。如果时间戳不是毫秒格式，必须指定其格式。使用 n8n（或工作流设置）中的时区。
 * [*`Number`*.**`toLocaleString(locales?, options?)`**](/build/work-with-data/transform-data/expression-reference/number/#numbertolocalestring)
 
-  Returns a localised string representing the number, i.e. in the language and format corresponding to its locale. Defaults to the system's locale if none specified.
+  返回表示该数字的本地化字符串，即与其区域设置相对应的语言和格式。未指定时默认使用系统区域设置。
 * [*`Number`*.**`toString(radix?)`**](/build/work-with-data/transform-data/expression-reference/number/#numbertostring)
 
-  Converts the number to a simple textual representation. For more formatting options, see `toLocaleString()`.
+  把数字转换为简单的文本表示。要使用更多格式化选项，见 `toLocaleString()`。
 
 ## Object <a id="object"></a>
 
 * [*`Object`*.**`compact()`**](/build/work-with-data/transform-data/expression-reference/object/#objectcompact)
 
-  Removes all fields that have empty values, i.e. are `null` or `""`
+  移除所有取值为空的字段，即值为 `null` 或 `""` 的字段
 * [*`Object`*.**`hasField(name)`**](/build/work-with-data/transform-data/expression-reference/object/#objecthasfield)
 
-  Returns `true` if there is a field called `name`. Only checks top-level keys. Comparison is case-sensitive.
+  如果存在名为 `name` 的字段，返回 `true`。只检查顶层键。比较区分大小写。
 * [*`Object`*.**`isEmpty()`**](/build/work-with-data/transform-data/expression-reference/object/#objectisempty)
 
-  Returns `true` if the Object has no keys (fields) set or is `null` or `undefined`
+  如果对象没有设置任何键（字段），或为 `null`、`undefined`，返回 `true`
 * [*`Object`*.**`isNotEmpty()`**](/build/work-with-data/transform-data/expression-reference/object/#objectisnotempty)
 
-  Returns `true` if the Object has at least one key (field) set
+  如果对象至少设置了一个键（字段），返回 `true`
 * [*`Object`*.**`keepFieldsContaining(value)`**](/build/work-with-data/transform-data/expression-reference/object/#objectkeepfieldscontaining)
 
-  Removes any fields whose values don’t at least partly match the given `value`. Comparison is case-sensitive. Fields that aren’t strings will always be removed.
+  移除所有取值与给定 `value` 没有任何部分匹配的字段。比较区分大小写。非字符串字段总是被移除。
 * [*`Object`*.**`keys()`**](/build/work-with-data/transform-data/expression-reference/object/#objectkeys)
 
-  Returns an array with all the field names (keys) the object contains. The same as JavaScript’s `Object.keys(obj)`.
+  返回包含对象全部字段名（键）的数组。与 JavaScript 的 `Object.keys(obj)` 相同。
 * [*`Object`*.**`merge(otherObject)`**](/build/work-with-data/transform-data/expression-reference/object/#objectmerge)
 
-  Merges the two Objects into a single one. If a key (field name) exists in both Objects, the value from the first (base) Object is used.
+  把两个对象合并为一个。如果某个键（字段名）同时存在于两个对象中，使用第一个（基础）对象的值。
 * [*`Object`*.**`removeField(key)`**](/build/work-with-data/transform-data/expression-reference/object/#objectremovefield)
 
-  Removes a field from the Object. The same as JavaScript’s `delete`.
+  从对象中移除一个字段。与 JavaScript 的 `delete` 相同。
 * [*`Object`*.**`removeFieldsContaining(value)`**](/build/work-with-data/transform-data/expression-reference/object/#objectremovefieldscontaining)
 
-  Removes keys (fields) whose values at least partly match the given `value`. Comparison is case-sensitive. Fields that aren’t strings are always kept.
+  移除所有取值与给定 `value` 存在部分匹配的键（字段）。比较区分大小写。非字符串字段总是被保留。
 * [*`Object`*.**`toJsonString()`**](/build/work-with-data/transform-data/expression-reference/object/#objecttojsonstring)
 
-  Converts the Object to a JSON string. Similar to JavaScript’s `JSON.stringify()`.
+  把对象转换为 JSON 字符串。与 JavaScript 的 `JSON.stringify()` 类似。
 * [*`Object`*.**`urlEncode()`**](/build/work-with-data/transform-data/expression-reference/object/#objecturlencode)
 
-  Generates a URL parameter string from the Object’s keys and values. Only top-level keys are supported.
+  由对象的键和值生成 URL 参数字符串。仅支持顶层键。
 * [*`Object`*.**`values()`**](/build/work-with-data/transform-data/expression-reference/object/#objectvalues)
 
-  Returns an array with all the values of the fields the Object contains. The same as JavaScript’s `Object.values(obj)`.
+  返回包含对象全部字段取值的数组。与 JavaScript 的 `Object.values(obj)` 相同。
 
 ## PrevNodeData <a id="prevnodedata"></a>
 
 * [**`name`**](/build/work-with-data/transform-data/expression-reference/prevnodedata/#name)
 
-  The name of the node that the current input came from.
+  当前输入来源节点的名称。
 
-Always uses the current node’s first input connector if there is more than one (e.g. in the ‘Merge’ node).
+如果节点有多个输入连接器（例如 "Merge" 节点），总是使用当前节点的第一个输入连接器。
 
 * [**`outputIndex`**](/build/work-with-data/transform-data/expression-reference/prevnodedata/#outputindex)
 
-  The index of the output connector that the current input came from. Use this when the previous node had multiple outputs (such as an ‘If’ or ‘Switch’ node).
+  当前输入来源输出连接器的索引。当前一个节点有多个输出时使用（例如 "If" 或 "Switch" 节点）。
 
-Always uses the current node’s first input connector if there is more than one (e.g. in the ‘Merge’ node).
+如果节点有多个输入连接器（例如 "Merge" 节点），总是使用当前节点的第一个输入连接器。
 
 * [**`runIndex`**](/build/work-with-data/transform-data/expression-reference/prevnodedata/#runindex)
 
-  The run of the previous node that generated the current input.
+  生成当前输入的前一个节点的运行轮次。
 
-Always uses the current node’s first input connector if there is more than one (e.g. in the ‘Merge’ node).
+如果节点有多个输入连接器（例如 "Merge" 节点），总是使用当前节点的第一个输入连接器。
 
 ## Root <a id="root"></a>
 
 * [**`$(nodeName)`**](/build/work-with-data/transform-data/expression-reference/root/#dollar)
 
-  Returns the data of the specified node
+  返回指定节点的数据
 * [**`$binary`**](/build/work-with-data/transform-data/expression-reference/root/#dollarbinary)
 
-  Returns any binary input data to the current node, for the current item. Shorthand for `$input.item.binary`.
+  返回当前节点当前条目的全部二进制输入数据。`$input.item.binary` 的简写。
 * [**`$execution`**](/build/work-with-data/transform-data/expression-reference/root/#dollarexecution)
 
-  Retrieve or set metadata for the current execution
+  读取或设置当前执行的元数据
 * [**`$fromAI(key, description?, type?, defaultValue?)`**](/build/work-with-data/transform-data/expression-reference/root/#dollarfromai)
 
-  Use when a large language model should provide the value of a node parameter. Consider providing a description for better results.
+  当需要由大语言模型提供节点参数的取值时使用。建议提供描述以获得更好的结果。
 * [**`$if(condition, valueIfTrue, valueIfFalse)`**](/build/work-with-data/transform-data/expression-reference/root/#dollarif)
 
-  Returns one of two values depending on the `condition`. Similar to the `?` operator in JavaScript.
+  根据 `condition` 返回两个值之一。与 JavaScript 中的 `?` 运算符类似。
 * [**`$ifEmpty(value, valueIfEmpty)`**](/build/work-with-data/transform-data/expression-reference/root/#dollarifempty)
 
-  Returns the first parameter if it isn’t empty, otherwise returns the second parameter. The following count as empty: `""`, `[]`, `{}`, `null`, `undefined`
+  第一个参数不为空时返回它，否则返回第二个参数。以下取值算作空：`""`、`[]`、`{}`、`null`、`undefined`
 * [**`$input`**](/build/work-with-data/transform-data/expression-reference/root/#dollarinput)
 
-  The input data of the current node
+  当前节点的输入数据
 * [**`$itemIndex`**](/build/work-with-data/transform-data/expression-reference/root/#dollaritemindex)
 
-  The position of the item currently being processed in the list of input items
+  当前正在处理的条目在输入条目列表中的位置
 * [**`$jmespath(obj, expression)`**](/build/work-with-data/transform-data/expression-reference/root/#dollarjmespath)
 
-  Extracts data from an object (or array of objects) using a [JMESPath](/build/code-in-n8n/use-built-in-shortcuts/jmespath/) expression. Useful for querying complex, nested objects. Returns `undefined` if the expression is invalid.
+  使用 [JMESPath](/build/code-in-n8n/use-built-in-shortcuts/jmespath/) 表达式从对象（或对象数组）中提取数据。查询复杂嵌套对象时很有用。表达式无效时返回 `undefined`。
 * [**`$json`**](/build/work-with-data/transform-data/expression-reference/root/#dollarjson)
 
-  Returns the JSON input data to the current node, for the current item. Shorthand for `$input.item.json`. [More info](/build/work-with-data/understand-n8ns-data-structure/)
+  返回当前节点当前条目的 JSON 输入数据。`$input.item.json` 的简写。[更多信息](/build/work-with-data/understand-n8ns-data-structure/)
 * [**`$max(num1, num2, …, numN)`**](/build/work-with-data/transform-data/expression-reference/root/#dollarmax)
 
-  Returns the highest of the given numbers
+  返回给定数字中的最大值
 * [**`$min(num1, num2, …, numN)`**](/build/work-with-data/transform-data/expression-reference/root/#dollarmin)
 
-  Returns the lowest of the given numbers
+  返回给定数字中的最小值
 * [**`$nodeVersion`**](/build/work-with-data/transform-data/expression-reference/root/#dollarnodeversion)
 
-  The version of the current node (as displayed at the bottom of the nodes’s settings pane)
+  当前节点的版本（显示在节点设置面板底部）
 * [**`$now`**](/build/work-with-data/transform-data/expression-reference/root/#dollarnow)
 
-  A DateTime representing the current moment.
+  表示当前时刻的 DateTime。
 
-Uses the workflow’s time zone (which can be changed in the workflow settings).
+使用工作流的时区（可在工作流设置中修改）。
 
 * [**`numberList(start, end)`**](/build/work-with-data/transform-data/expression-reference/root/#numberlist)
 
-  Returns an array of the numbers from `start` to `end`, in steps of 1
+  返回从 `start` 到 `end`、步长为 1 的数字数组
 * [**`$pageCount`**](/build/work-with-data/transform-data/expression-reference/root/#dollarpagecount)
 
-  The number of results pages the node has fetched. Only available in the ‘HTTP Request’ node.
+  节点已获取的结果页数。仅在 "HTTP Request" 节点中可用。
 * [**`$parameter`**](/build/work-with-data/transform-data/expression-reference/root/#dollarparameter)
 
-  The configuration settings of the current node. These are the parameters you fill out within the node’s UI (e.g. its operation).
+  当前节点的配置设置。即你在该节点的 UI 中填写的参数（例如它的操作）。
 * [**`$prevNode`**](/build/work-with-data/transform-data/expression-reference/root/#dollarprevnode)
 
-  Information about the node that the current input came from.
+  当前输入来源节点的相关信息。
 
-When in a ‘Merge’ node, always uses the first input connector.
+在 "Merge" 节点中，总是使用第一个输入连接器。
 
 * [**`$request`**](/build/work-with-data/transform-data/expression-reference/root/#dollarrequest)
 
-  The request object sent during the last run of the node. Only available in the ‘HTTP Request’ node.
+  该节点上一次运行期间发送的请求对象。仅在 "HTTP Request" 节点中可用。
 * [**`$response`**](/build/work-with-data/transform-data/expression-reference/root/#dollarresponse)
 
-  The response returned by the last HTTP call. Only available in the ‘HTTP Request’ node.
+  最近一次 HTTP 调用返回的响应。仅在 "HTTP Request" 节点中可用。
 * [**`$runIndex`**](/build/work-with-data/transform-data/expression-reference/root/#dollarrunindex)
 
-  The index of the current run of the current node execution. Starts at 0.
+  当前节点执行中本轮运行的索引。从 0 开始。
 * [**`$secrets`**](/build/work-with-data/transform-data/expression-reference/root/#dollarsecrets)
 
-  The secrets from an [external secrets vault](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/external-secrets/), if configured. Secret values are never displayed to the user. Only available in credential fields.
+  来自[外部密钥存储库](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/external-secrets/)的密钥（如已配置）。密钥值永远不会展示给用户。仅在凭据字段中可用。
 * [**`$today`**](/build/work-with-data/transform-data/expression-reference/root/#dollartoday)
 
-  A DateTime representing midnight at the start of the current day.
+  表示当天开始时刻（午夜）的 DateTime。
 
-Uses the instance’s time zone (unless overridden in the workflow’s settings).
+使用实例的时区（除非在工作流设置中覆盖）。
 
 * [**`$vars`**](/build/work-with-data/transform-data/expression-reference/root/#dollarvars)
 
-  The [variables](/build/code-in-n8n/define-custom-variables/) available to the workflow
+  工作流可用的[变量](/build/code-in-n8n/define-custom-variables/)
 * [**`$workflow`**](/build/work-with-data/transform-data/expression-reference/root/#dollarworkflow)
 
-  Information about the current workflow
+  当前工作流的相关信息
 
 ## String <a id="string"></a>
 
 * [*`String`*.**`base64Encode()`**](/build/work-with-data/transform-data/expression-reference/string/#stringbase64decode)
 
-  Converts plain text to a base64-encoded string
+  把纯文本转换为 base64 编码的字符串
 * [*`String`*.**`base64Encode()`**](/build/work-with-data/transform-data/expression-reference/string/#stringbase64encode)
 
-  Converts a base64-encoded string to plain text
+  把 base64 编码的字符串转换为纯文本
 * [*`String`*.**`concat(string1, string2?, ..., stringN?)`**](/build/work-with-data/transform-data/expression-reference/string/#stringconcat)
 
-  Joins one or more strings onto the end of the base string. Alternatively, use the `+` operator (see examples).
+  把一个或多个字符串连接到基础字符串的末尾。也可以使用 `+` 运算符（见示例）。
 * [*`String`*.**`extractDomain()`**](/build/work-with-data/transform-data/expression-reference/string/#stringextractdomain)
 
-  If the string is an email address or URL, returns its domain (or `undefined` if nothing found).
+  如果字符串是邮箱地址或 URL，返回其域名（找不到时返回 `undefined`）。
 
-If the string also contains other content, try using `extractEmail()` or `extractUrl()` first.
+如果字符串还包含其他内容，请先尝试 `extractEmail()` 或 `extractUrl()`。
 
 * [*`String`*.**`extractEmail()`**](/build/work-with-data/transform-data/expression-reference/string/#stringextractemail)
 
-  Extracts the first email found in the string. Returns `undefined` if none is found.
+  提取字符串中找到的第一个邮箱。找不到时返回 `undefined`。
 * [*`String`*.**`extractUrl()`**](/build/work-with-data/transform-data/expression-reference/string/#stringextracturl)
 
-  Extracts the first URL found in the string. Returns `undefined` if none is found. Only recognizes full URLs, e.g. those starting with `http`.
+  提取字符串中找到的第一个 URL。找不到时返回 `undefined`。只能识别完整 URL，例如以 `http` 开头的 URL。
 * [*`String`*.**`extractUrlPath()`**](/build/work-with-data/transform-data/expression-reference/string/#stringextracturlpath)
 
-  Returns the path of a URL, excluding the query string and the fragment. Returns `undefined` if it can't read the string as a URL.
+  返回 URL 的路径，不含查询字符串和片段。无法把字符串解析为 URL 时返回 `undefined`。
 
-If the string also contains other content, try using `extractUrl()` first.
+如果字符串还包含其他内容，请先尝试 `extractUrl()`。
 
 * [*`String`*.**`hash(algo?)`**](/build/work-with-data/transform-data/expression-reference/string/#stringhash)
 
-  Returns the string hashed with the given algorithm. Defaults to md5 if not specified.
+  返回用给定算法哈希后的字符串。未指定时默认使用 md5。
 * [*`String`*.**`includes(searchString, start?)`**](/build/work-with-data/transform-data/expression-reference/string/#stringincludes)
 
-  Returns `true` if the string contains the `searchString`. Case-sensitive.
+  如果字符串包含 `searchString`，返回 `true`。区分大小写。
 * [*`String`*.**`indexOf(searchString, start?)`**](/build/work-with-data/transform-data/expression-reference/string/#stringindexof)
 
-  Returns the index (position) of the first occurrence of `searchString` within the base string, or -1 if not found. Case-sensitive.
+  返回 `searchString` 在基础字符串中首次出现的索引（位置），找不到时返回 -1。区分大小写。
 * [*`String`*.**`isDomain()`**](/build/work-with-data/transform-data/expression-reference/string/#stringisdomain)
 
-  Returns `true` if the string is a domain
+  如果字符串是一个域名，返回 `true`
 * [*`String`*.**`isEmail()`**](/build/work-with-data/transform-data/expression-reference/string/#stringisemail)
 
-  Returns `true` if the whole string is one email address
+  如果整个字符串就是一个邮箱地址，返回 `true`
 * [*`String`*.**`isEmpty()`**](/build/work-with-data/transform-data/expression-reference/string/#stringisempty)
 
-  Returns `true` if the string has no characters or is `null` or `undefined`
+  如果字符串没有字符，或为 `null`、`undefined`，返回 `true`
 * [*`String`*.**`isNotEmpty()`**](/build/work-with-data/transform-data/expression-reference/string/#stringisnotempty)
 
-  Returns `true` if the string has at least one character
+  如果字符串至少有一个字符，返回 `true`
 * [*`String`*.**`isNumeric()`**](/build/work-with-data/transform-data/expression-reference/string/#stringisnumeric)
 
-  Returns `true` if the string represents a number
+  如果字符串表示一个数字，返回 `true`
 * [*`String`*.**`isUrl()`**](/build/work-with-data/transform-data/expression-reference/string/#stringisurl)
 
-  Returns `true` if the string is a valid URL
+  如果字符串是一个有效的 URL，返回 `true`
 * [*`String`*.**`length`**](/build/work-with-data/transform-data/expression-reference/string/#stringlength)
 
-  The number of characters in the string. Most emoji count as two characters.
+  字符串中的字符数。大多数 emoji 算作两个字符。
 * [*`String`*.**`match(regexp)`**](/build/work-with-data/transform-data/expression-reference/string/#stringmatch)
 
-  Matches the string against a [regular expression](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions). Returns an array containing the first match, or all matches if the `g` flag is set in the regular expression. Returns `null` if no matches are found.
+  用[正则表达式](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions)匹配字符串。返回包含第一个匹配的数组；如果正则表达式中设置了 `g` 标志，则返回所有匹配。没有匹配时返回 `null`。
 
-For checking whether text is present, consider `includes()` instead.
+  如果只是检查文本是否存在，建议改用 `includes()`。
 
 * [*`String`*.**`parseJson()`**](/build/work-with-data/transform-data/expression-reference/string/#stringparsejson)
 
-  Returns the JavaScript Object or value represented by the string, or `undefined` if the string isn’t valid JSON. Single-quoted JSON is not supported.
+  返回该字符串表示的 JavaScript 对象或值；字符串不是有效的 JSON 时返回 `undefined`。不支持单引号 JSON。
 * [*`String`*.**`quote(mark?)`**](/build/work-with-data/transform-data/expression-reference/string/#stringquote)
 
-  Wraps a string in quotation marks, and escapes any quotation marks already in the string. Useful when constructing JSON, SQL, etc.
+  给字符串加上引号，并转义字符串中已有的引号。构造 JSON、SQL 等内容时很有用。
 * [*`String`*.**`removeMarkdown()`**](/build/work-with-data/transform-data/expression-reference/string/#stringremovemarkdown)
 
-  Removes any Markdown formatting from the string. Also removes HTML tags.
+  移除字符串中的全部 Markdown 格式。同时移除 HTML 标签。
 * [*`String`*.**`removeTags()`**](/build/work-with-data/transform-data/expression-reference/string/#stringremovetags)
 
-  Removes tags, such as HTML or XML, from the string
+  从字符串中移除标签，例如 HTML 或 XML 标签
 * [*`String`*.**`replace(pattern, replacement)`**](/build/work-with-data/transform-data/expression-reference/string/#stringreplace)
 
-  Returns a string with the first occurrence of `pattern` replaced by `replacement`.
+  返回把第一次出现的 `pattern` 替换为 `replacement` 后的字符串。
 
-To replace all occurrences, use `replaceAll()` instead.
+  要替换全部出现位置，请改用 `replaceAll()`。
 
 * [*`String`*.**`replaceAll(pattern, replacement)`**](/build/work-with-data/transform-data/expression-reference/string/#stringreplaceall)
 
-  Returns a string with all occurrences of `pattern` replaced by `replacement`
+  返回把所有出现的 `pattern` 都替换为 `replacement` 后的字符串
 * [*`String`*.**`replaceSpecialChars()`**](/build/work-with-data/transform-data/expression-reference/string/#stringreplacespecialchars)
 
-  Replaces special characters in the string with the closest ASCII character
+  把字符串中的特殊字符替换为最接近的 ASCII 字符
 * [*`String`*.**`search(regexp)`**](/build/work-with-data/transform-data/expression-reference/string/#stringsearch)
 
-  Returns the index (position) of the first occurrence of a pattern within the string, or -1 if not found. The pattern is specified using a [regular expression](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions). To use text instead, see `indexOf()`.
+  返回模式在字符串中首次出现的索引（位置），找不到时返回 -1。模式用[正则表达式](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions)指定。要用文本代替，见 `indexOf()`。
 * [*`String`*.**`slice(start, end?)`**](/build/work-with-data/transform-data/expression-reference/string/#stringslice)
 
-  Extracts a fragment of the string at the given position. For more advanced extraction, see `match()`.
+  在给定位置提取字符串的一个片段。更高级的提取见 `match()`。
 * [*`String`*.**`split(separator?, limit?)`**](/build/work-with-data/transform-data/expression-reference/string/#stringsplit)
 
-  Splits the string into an array of substrings. Each split is made at the `separator`, and the separator isn’t included in the output.
+  把字符串拆分为子字符串数组。每次拆分都在 `separator` 处进行，分隔符不会包含在输出中。
 
-The opposite of using `join()` on an array.
+  对数组使用 `join()` 的逆操作。
 
 * [*`String`*.**`startsWith(searchString, start?)`**](/build/work-with-data/transform-data/expression-reference/string/#stringstartswith)
 
-  Returns `true` if the string starts with `searchString`. Case-sensitive.
+  如果字符串以 `searchString` 开头，返回 `true`。区分大小写。
 * [*`String`*.**`substring(start, end?)`**](/build/work-with-data/transform-data/expression-reference/string/#stringsubstring)
 
-  Extracts a fragment of the string at the given position. For more advanced extraction, see `match()`.
+  在给定位置提取字符串的一个片段。更高级的提取见 `match()`。
 * [*`String`*.**`toBoolean()`**](/build/work-with-data/transform-data/expression-reference/string/#stringtoboolean)
 
-  Converts the string to a boolean value. `0`, `false` and `no` resolve to `false`, everything else to `true`. Case-insensitive.
+  把字符串转换为布尔值。`0`、`false` 和 `no` 解析为 `false`，其余解析为 `true`。不区分大小写。
 * [*`String`*.**`toDateTime()`**](/build/work-with-data/transform-data/expression-reference/string/#stringtodatetime)
 
-  Converts the string to a DateTime. Useful for further transformation. Supported formats for the string are ISO 8601, HTTP, RFC2822, SQL and Unix timestamp in milliseconds.
+  把字符串转换为 DateTime。便于做进一步转换。支持的字符串格式有 ISO 8601、HTTP、RFC2822、SQL 以及以毫秒为单位的 Unix 时间戳。
 
-To parse other formats, use [`DateTime.fromFormat()`](https://moment.github.io/luxon/api-docs/index.html#datetimefromformat).
+  要解析其他格式，请使用 [`DateTime.fromFormat()`](https://moment.github.io/luxon/api-docs/index.html#datetimefromformat)。
 
 * [*`String`*.**`toJsonString()`**](/build/work-with-data/transform-data/expression-reference/string/#stringtojsonstring)
 
-  Prepares the string to be inserted into a JSON object. Escapes any quotes and special characters (e.g. new lines), and wraps the string in quotes.
+  为把字符串插入 JSON 对象做准备。转义所有引号和特殊字符（例如换行符），并给字符串加上引号。
 
-The same as JavaScript’s `JSON.stringify()`.
+  与 JavaScript 的 `JSON.stringify()` 相同。
 
 * [*`String`*.**`toLowerCase()`**](/build/work-with-data/transform-data/expression-reference/string/#stringtolowercase)
 
-  Converts all letters in the string to lower case
+  把字符串中的所有字母转换为小写
 * [*`String`*.**`toNumber()`**](/build/work-with-data/transform-data/expression-reference/string/#stringtonumber)
 
-  Converts a string representing a number to a number. Throws an error if the string doesn’t start with a valid number.
+  把表示数字的字符串转换为数字。如果字符串不是以有效的数字开头则抛出错误。
 * [*`String`*.**`toSentenceCase()`**](/build/work-with-data/transform-data/expression-reference/string/#stringtosentencecase)
 
-  Changes the capitalization of the string to sentence case. The first letter of each sentence is capitalized and all others are lowercased.
+  把字符串的大小写改为句首大写格式。每句的首字母大写，其余字母小写。
 * [*`String`*.**`toSnakeCase()`**](/build/work-with-data/transform-data/expression-reference/string/#stringtosnakecase)
 
-  Changes the format of the string to snake case. Spaces and dashes are replaced by `_`, symbols are removed and all letters are lowercased.
+  把字符串的格式改为蛇形命名（snake case）。空格和连字符替换为 `_`，符号被移除，所有字母变为小写。
 * [*`String`*.**`toTitleCase()`**](/build/work-with-data/transform-data/expression-reference/string/#stringtotitlecase)
 
-  Changes the capitalization of the string to title case. The first letter of each word is capitalized and the others left unchanged. Short prepositions and conjunctions aren’t capitalized (e.g. ‘a’, ‘the’).
-* [*`String`*.**`toUpperCase()`**](/build/work-with-data/transform-data/expression-reference/string/#stringtouppercase)
+  把字符串的大小写改为标题格式。每个单词的首字母大写，其余保持不变。短介词和连词不大写（例如 'a'、'the'）。
+* [*`String`*.**`toUpperCase()`**](/build/work-with-data/transform-data/expression-reference/string/#stringtoupper)
 
-  Converts all letters in the string to upper case (capitals)
+  把字符串中的所有字母转换为大写
 * [*`String`*.**`trim()`**](/build/work-with-data/transform-data/expression-reference/string/#stringtrim)
 
-  Removes whitespace from both ends of the string. Whitespace includes new lines, tabs, spaces, etc.
+  移除字符串两端的空白字符。空白字符包括换行符、制表符、空格等。
 * [*`String`*.**`urlDecode(allChars?)`**](/build/work-with-data/transform-data/expression-reference/string/#stringurldecode)
 
-  Decodes a URL-encoded string. Replaces any character codes in the form of `%XX` with their corresponding characters.
+  解码 URL 编码的字符串。把所有 `%XX` 形式的字符编码替换为对应的字符。
 * [*`String`*.**`urlEncode(allChars?)`**](/build/work-with-data/transform-data/expression-reference/string/#stringurlencode)
 
-  Encodes the string so that it can be used in a URL. Spaces and special characters are replaced with codes of the form `%XX`.
+  编码字符串，使其可用于 URL。空格和特殊字符替换为 `%XX` 形式的编码。
 
 ## WorkflowData <a id="workflowdata"></a>
 
 * [`$workflow`.**`active`**](/build/work-with-data/transform-data/expression-reference/workflowdata/#dollarworkflowactive)
 
-  Whether the workflow is active
+  工作流是否已激活
 * [`$workflow`.**`id`**](/build/work-with-data/transform-data/expression-reference/workflowdata/#dollarworkflowid)
 
-  The workflow ID. Can also be found in the workflow’s URL.
+  工作流 ID。也可以在工作流的 URL 中找到。
 * [`$workflow`.**`name`**](/build/work-with-data/transform-data/expression-reference/workflowdata/#dollarworkflowname)
 
-  The name of the workflow, as shown at the top of the editor
+  工作流的名称，显示在编辑器顶部
 
-## Related resources
+## 相关资源
 
-* [Transform data](/build/work-with-data/transform-data/)
-* [Approaches for transforming data](/build/work-with-data/transform-data/approaches-for-transforming-data/)
-* [Expressions for data transformation](/build/work-with-data/transform-data/expressions-for-data-transformation/)
-
+* [转换数据](/build/work-with-data/transform-data/)
+* [转换数据的方法](/build/work-with-data/transform-data/approaches-for-transforming-data/)
+* [用于数据转换的表达式](/build/work-with-data/transform-data/expressions-for-data-transformation/)

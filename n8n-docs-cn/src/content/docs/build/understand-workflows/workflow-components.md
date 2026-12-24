@@ -1,27 +1,26 @@
 ---
-title: "Workflow components"
-description: "Learn about the building blocks of workflows."
+title: "工作流组件"
+description: "了解工作流的构成要素。"
 ---
 
 
-Learn about the building blocks of workflows.
+了解工作流的构成要素。
 
-You build workflows from a small set of components that you connect together on the canvas.
+工作流由一小组组件构成，你在画布上把它们连接起来。
 
-## In this section
+## 本节内容
 
-* [Work with nodes](/build/understand-workflows/workflow-components/work-with-nodes/): add, configure, and control the nodes in your workflow.
-* [Connect nodes together](/build/understand-workflows/workflow-components/connect-nodes-together/): link nodes together to route data through your workflow.
-* [Add notes and documentation](/build/understand-workflows/workflow-components/add-notes-and-documentation/): annotate your workflows using sticky notes.
-* [Canvas Groups](/build/understand-workflows/workflow-components/canvas-groups/): group related nodes together to keep large workflows readable.
-* [Find your workflow ID](/build/understand-workflows/workflow-components/find-your-workflow-id/): locate your workflow's ID.
+* [使用节点](/build/understand-workflows/workflow-components/work-with-nodes/)：添加、配置并控制工作流中的节点。
+* [连接节点](/build/understand-workflows/workflow-components/connect-nodes-together/)：把节点连接起来，让数据在工作流中流转。
+* [添加注释与文档](/build/understand-workflows/workflow-components/add-notes-and-documentation/)：用便签为工作流做标注。
+* [画布分组](/build/understand-workflows/workflow-components/canvas-groups/)：把相关节点编成一组，让大型工作流保持可读。
+* [查找工作流 ID](/build/understand-workflows/workflow-components/find-your-workflow-id/)：定位你工作流的 ID。
 
-## Related resources
+## 相关资源
 
-* [Understand workflows](/build/understand-workflows/)
-* [Create and run workflows](/build/understand-workflows/create-and-run-workflows/)
-* [Save and publish workflows](/build/understand-workflows/save-and-publish-workflows/)
-* [Create and edit credentials](/build/understand-workflows/create-and-edit-credentials/)
-* [Use Gateway credits](/build/understand-workflows/use-gateway-credits/)
-* [Understand executions](/build/understand-workflows/understand-executions/)
-
+* [理解工作流](/build/understand-workflows/)
+* [创建并运行工作流](/build/understand-workflows/create-and-run-workflows/)
+* [保存并发布工作流](/build/understand-workflows/save-and-publish-workflows/)
+* [创建并编辑凭据](/build/understand-workflows/create-and-edit-credentials/)
+* [使用网关额度](/build/understand-workflows/use-gateway-credits/)
+* [理解执行](/build/understand-workflows/understand-executions/)

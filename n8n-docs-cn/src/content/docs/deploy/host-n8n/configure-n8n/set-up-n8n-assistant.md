@@ -479,7 +479,7 @@ N8N_INSTANCE_AI_SEARXNG_URL=http://searxng:8080
 实例上下文处于预览（Preview）阶段，未来版本可能变化。n8n 尚未为所有实例启用实例上下文。生产工作请勿依赖实例上下文。
 :::
 
-实例上下文给 n8n Assistant 一段简短摘要，说明你是在哪个项目里开启会话的，包括工作流、近期变更和执行结果。它是可选项，没有它 n8n Assistant 的其余功能照常工作。参见 [n8n Assistant 对你的实例了解多少](/build/ways-of-building-workflows/n8n-assistant/#what-n8n-assistant-knows-about-your-instance)。
+实例上下文给 n8n Assistant 一段简短摘要，说明你是在哪个项目里开启会话的，包括工作流、近期变更和执行结果。它是可选项，没有它 n8n Assistant 的其余功能照常工作。参见 [n8n Assistant 对你的实例了解多少](/build/ways-of-building-workflows/n8n-assistant/#n8n-assistant-了解你实例的哪些信息)。
 
 它由 `114_instance_activity_context` PostHog 标志控制。n8n 按实例而不是按用户评估该标志。同一个标志控制活动记录、n8n Assistant 中的实例上下文，以及 [n8n MCP 服务器](/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference/#instance-context)上的实例上下文工具。
 

@@ -15,8 +15,8 @@
 | B3 | Deploy② scaling/security/install-options/OEM/task-runners | 43 | ✅ | 84ffc1db |
 | B4 | Deploy③ 云厂商+运维+架构+n8n Cloud | 49 | ✅ | c53fa30d |
 | B5 | Build① agentic-context/agents/apps/code-in-n8n/flow-logic 头部 | 43 | ✅ | 2bd3097d |
-| B6 | Build② flow-logic/integrate-ai/manage-workflows/understand-workflows | 56 | ✅ | （本提交） |
-| B7 | Build③ code-in-n8n+integrate-ai+agents+apps | ~60 | ⬜ | |
+| B6 | Build② flow-logic/integrate-ai/manage-workflows/understand-workflows | 56 | ✅ | 419dbd10 |
+| B7 | Build③ understand-workflows 全系+work-with-data 全系+ways-of-building | 60 | ✅ | （本提交） |
 | B8 | Connect① n8n-api+cli+sdk+mcp | ~45 | ⬜ | |
 | B9 | Connect② create-nodes | ~45 | ⬜ | |
 | B10 | Administer 全部 | 70 | ⬜ | |
@@ -42,6 +42,10 @@
 
 - 已建（GLOSSARY.md，核心概念/AI/部署/文档要素/不译名单/排版约定）
 - 终检补充批次：未开始
+
+## 板块进度
+
+- Get started+杂项 ✅｜Deploy ✅（152）｜Build ✅（159）｜Connect ⬜（90）｜Administer ⬜（70）｜Contribute ⬜｜集成参考 ⬜（967）｜changelog 口径待用户
 
 ## 下一步
 

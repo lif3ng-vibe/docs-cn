@@ -1,97 +1,96 @@
 ---
-title: "Work with nodes"
-description: "A node is an entry point for retrieving data, a function to process data, or an exit for sending data."
+title: "使用节点"
+description: "节点是获取数据的入口、处理数据的函数，或是发送数据的出口。"
 ---
 
 
-A node is an entry point for retrieving data, a function to process data, or an exit for sending data.
+节点是获取数据的入口、处理数据的函数，或是发送数据的出口。
 
-Nodes[^1] are the key building blocks of a workflow[^2]. They perform a range of actions, including:
+节点（node）[^1]是工作流[^2]的关键构成要素。它们可以执行多种操作，包括：
 
-* Starting the workflow.
-* Fetching and sending data.
-* Processing and manipulating data.
+* 启动工作流。
+* 获取和发送数据。
+* 处理和加工数据。
 
-n8n provides a collection of built-in nodes, as well as the ability to create your own nodes. Refer to:
+n8n 提供了一批内置节点，也支持你创建自己的节点。请参考：
 
-* [Built-in integrations](/integrations/builtin/node-types/) to browse the node library.
-* [Community nodes](/integrations/community-nodes/installation-and-management/) for guidance on finding and installing community-created nodes.
-* [Creating nodes](/connect/create-nodes/overview/) to start building your own nodes.
+* [内置集成](/integrations/builtin/node-types/)：浏览节点库。
+* [社区节点](/integrations/community-nodes/installation-and-management/)：了解如何查找和安装社区创建的节点。
+* [创建节点](/connect/create-nodes/overview/)：开始构建你自己的节点。
 
-## Add a node to your workflow <a id="add-a-node-to-your-workflow"></a>
+## 向工作流添加节点 <a id="add-a-node-to-your-workflow"></a>
 
-### Add a node to an empty workflow <a id="add-a-node-to-an-empty-workflow"></a>
+### 向空工作流添加节点 <a id="add-a-node-to-an-empty-workflow"></a>
 
-1. Select **Add first step**. n8n opens the nodes panel, where you can search or browse [trigger nodes](#user-content-fn-3)[^3].
-2. Select the trigger you want to use.<br>
+1. 选择**添加第一步**（Add first step）。n8n 会打开节点面板，你可以在其中搜索或浏览[触发器节点](#user-content-fn-3)[^3]。
+2. 选择你想使用的触发器。<br>
 
-   <div data-gb-custom-block data-tag="hint" data-style="info" class="hint hint-info"><p><strong>Choose the correct app event</strong></p><p>If you select <strong>On App Event</strong>, n8n shows a list of all the supported services. Use this list to browse n8n's integrations and trigger a workflow in response to an event in your chosen service. Not all integrations have triggers. To see which ones you can use as a trigger, select the node. If a trigger is available, you'll see it at the top of the available operations list.</p><p>For example, this is the trigger for Asana:</p><p><img src="/img/Z2VyLnBuZw-recommended-trigger.png" alt="Screenshot of the Asana node operations list, showing the Recommended section at the top of the list" data-size="original"></p></div>
+   <div data-gb-custom-block data-tag="hint" data-style="info" class="hint hint-info"><p><strong>选择正确的应用事件</strong></p><p>如果你选择<strong>应用事件时</strong>（On App Event），n8n 会显示所有受支持服务的列表。借助这个列表，你可以浏览 n8n 的集成，并让你选定的服务中发生某个事件时触发工作流。并非所有集成都有触发器。要查看哪些集成可以用作触发器，请选中该节点。如果存在触发器，它会显示在可用操作列表的顶部。</p><p>例如，这是 Asana 的触发器：</p><p><img src="/img/Z2VyLnBuZw-recommended-trigger.png" alt="Asana 节点操作列表截图，列表顶部显示 Recommended 分区" data-size="original"></p></div>
 
-### Add a node to an existing workflow <a id="add-a-node-to-an-existing-workflow"></a>
+### 向现有工作流添加节点 <a id="add-a-node-to-an-existing-workflow"></a>
 
-Select the **Add node** <img src="/img/WFsbC5wbmc-add-node-small.png" alt="Add node icon" data-size="line"> connector. n8n opens the nodes panel, where you can search or browse all nodes.
+选择**添加节点**（Add node）<img src="/img/WFsbC5wbmc-add-node-small.png" alt="添加节点图标" data-size="line">连接符。n8n 会打开节点面板，你可以在其中搜索或浏览所有节点。
 
-### Node operations: Triggers and Actions <a id="node-operations-triggers-and-actions"></a>
+### 节点操作：触发器与动作 <a id="node-operations-triggers-and-actions"></a>
 
-When you add a node to a workflow, n8n displays a list of available operations. An operation is something a node does, such as getting or sending data.
+向工作流添加节点时，n8n 会显示可用操作的列表。操作（operation）是节点所做的一件事，例如获取或发送数据。
 
-There are two types of operation:
+操作分为两类：
 
-* Triggers start a workflow in response to specific events or conditions in your services. When you select a Trigger, n8n adds a trigger node to your workflow, with the Trigger operation you chose pre-selected. When you search for a node in n8n, Trigger operations have a bolt icon <img src="/img/Z2VyLnBuZw-trigger.png" alt="Trigger icon" data-size="line">.
-* Actions are operations that represent specific tasks within a workflow, which you can use to manipulate data, perform operations on external systems, and trigger events in other systems as part of your workflows. When you select an Action, n8n adds a node to your workflow, with the Action operation you chose pre-selected.
+* 触发器（Trigger）在你的服务中出现特定事件或条件时启动工作流。选择一个触发器后，n8n 会向工作流添加一个触发器节点，并预选你选择的触发器操作。在 n8n 中搜索节点时，触发器操作会带一个闪电图标 <img src="/img/Z2VyLnBuZw-trigger.png" alt="触发器图标" data-size="line">。
+* 动作（Action）表示工作流中具体任务的操作，你可以用它来加工数据、对外部系统执行操作，以及作为工作流的一部分在其他系统中触发事件。选择一个动作后，n8n 会向工作流添加一个节点，并预选你选择的动作操作。
 
-## Node controls <a id="node-controls"></a>
+## 节点控件 <a id="node-controls"></a>
 
-To view node controls, hover over the node on the canvas:
+要查看节点控件，请将鼠标悬停在画布上的节点上：
 
-* **Execute step** <img src="/img/5vZGUucG5n-play-node.png" alt="Execute step icon" data-size="line">: Run the node.
-* **Deactivate** <img src="/img/1vZmYucG5n-power-off.png" alt="Deactivate node icon" data-size="line">: Deactivate the node.
-* **Delete** <img src="/img/m9kZS5wbmc-delete-node.png" alt="Delete node icon" data-size="line">: Delete the node.
-* **Node context menu** <img src="/img/WVudS5wbmc-node-context-menu.png" alt="Node context menu icon" data-size="line">: Select node actions. Available actions:
-  * Open node
-  * Execute step
-  * Rename node
-  * Deactivate node
-  * Pin node
-  * Copy node
-  * Duplicate node
-  * Tidy up workflow
-  * Convert node to sub-workflow
-  * Select all
-  * Clear selection
-  * Delete node
+* **执行步骤**（Execute step）<img src="/img/5vZGUucG5n-play-node.png" alt="执行步骤图标" data-size="line">：运行该节点。
+* **停用**（Deactivate）<img src="/img/1vZmYucG5n-power-off.png" alt="停用节点图标" data-size="line">：停用该节点。
+* **删除**（Delete）<img src="/img/m9kZS5wbmc-delete-node.png" alt="删除节点图标" data-size="line">：删除该节点。
+* **节点上下文菜单**（Node context menu）<img src="/img/WVudS5wbmc-node-context-menu.png" alt="节点上下文菜单图标" data-size="line">：选择节点操作。可用操作包括：
+  * 打开节点（Open node）
+  * 执行步骤（Execute step）
+  * 重命名节点（Rename node）
+  * 停用节点（Deactivate node）
+  * 固定节点（Pin node）
+  * 复制节点（Copy node）
+  * 创建节点副本（Duplicate node）
+  * 整理工作流（Tidy up workflow）
+  * 将节点转换为子工作流（Convert node to sub-workflow）
+  * 全选（Select all）
+  * 清除选择（Clear selection）
+  * 删除节点（Delete node）
 
-## Node settings <a id="node-settings"></a>
+## 节点设置 <a id="node-settings"></a>
 
-The node settings under the **Settings** tab allow you to control node behaviors and add node notes.
+**设置**（Settings）标签页下的节点设置允许你控制节点行为并添加节点备注。
 
-When active or set, they do the following:
+启用或设置后，它们的作用如下：
 
-* **Always Output Data**: The node returns an empty item even if the node returns no data during execution. Be careful setting this on IF nodes, as it could cause an infinite loop.
-* **Execute Once**: The node executes once, with data from the first item it receives. It doesn't process any extra items.
-* **Retry On Fail**: When an execution fails, the node reruns until it succeeds.
-* **On Error**:
-  * **Stop Workflow**: Halts the entire workflow when an error occurs, preventing further node execution.
-  * **Continue**: Proceeds to the next node despite the error, using the last valid data.
-  * **Continue (using error output)**: Continues workflow execution, passing error information to the next node for potential handling.
-* **Custom Span Attributes**: Add custom key-value attributes to a node's OpenTelemetry span. Keys are plain text, and values support expressions. This setting only appears if you enable OpenTelemetry tracing and have a self-hosted Enterprise license. Refer to [Custom span attributes](/img/cmlidXRlcw-add-custom-span-attributes.png) for details.
+* **始终输出数据**（Always Output Data）：即使节点在执行期间没有返回任何数据，也会返回一个空条目。在 IF 节点上设置此项时要小心，因为它可能导致无限循环。
+* **执行一次**（Execute Once）：节点只执行一次，且只使用它收到的第一个条目的数据，不处理其余条目。
+* **失败时重试**（Retry On Fail）：当执行失败时，节点会不断重跑直到成功。
+* **出错时**（On Error）：
+  * **停止工作流**（Stop Workflow）：发生错误时停止整个工作流，阻止后续节点执行。
+  * **继续**（Continue）：忽略错误继续前往下一个节点，使用最后一份有效数据。
+  * **继续（使用错误输出）**（Continue (using error output)）：继续执行工作流，把错误信息传给下一个节点以便后续处理。
+* **自定义 Span 属性**（Custom Span Attributes）：为节点的 OpenTelemetry span 添加自定义键值属性。键为纯文本，值支持表达式。只有在启用 OpenTelemetry 追踪且持有自托管企业版（Enterprise）许可证时才会显示此设置。详情请参考[自定义 span 属性](/img/cmlidXRlcw-add-custom-span-attributes.png)。
 
-You can document your workflow using node notes:
+你可以用节点备注来记录你的工作流：
 
-* **Notes**: Note to save with the node.
-* **Display note in flow**: If active, n8n displays the note in the workflow as a subtitle.
+* **备注**（Notes）：随节点一起保存的备注。
+* **在流程中显示备注**（Display note in flow）：启用后，n8n 会在工作流中以副标题形式显示这条备注。
 
-## Related resources
+## 相关资源
 
-* [Workflow components](/build/understand-workflows/workflow-components/)
-* [Connect nodes together](/build/understand-workflows/workflow-components/connect-nodes-together/)
-* [Add notes and documentation](/build/understand-workflows/workflow-components/add-notes-and-documentation/)
-* [Canvas Groups](/build/understand-workflows/workflow-components/canvas-groups/)
-* [Find your workflow ID](/build/understand-workflows/workflow-components/find-your-workflow-id/)
+* [工作流组件](/build/understand-workflows/workflow-components/)
+* [连接节点](/build/understand-workflows/workflow-components/connect-nodes-together/)
+* [添加注释与文档](/build/understand-workflows/workflow-components/add-notes-and-documentation/)
+* [画布分组](/build/understand-workflows/workflow-components/canvas-groups/)
+* [查找工作流 ID](/build/understand-workflows/workflow-components/find-your-workflow-id/)
 
-[^1]: In n8n, nodes are individual components that you compose to create workflows. Nodes define when the workflow should run, allow you to fetch, send, and process data, can define flow control logic, and connect with external services.
+[^1]: 在 n8n 中，节点是组成工作流的独立组件。节点定义工作流何时运行，让你能够获取、发送和处理数据，可以定义流程控制逻辑，并能与外部服务连接。
 
-[^2]: An n8n workflow is a collection of nodes that automate a process. Workflows begin execution when a trigger condition occurs and execute sequentially to achieve complex tasks.
+[^2]: n8n 工作流是一组自动化某个流程的节点。工作流在触发条件出现时开始执行，并按顺序执行以完成复杂任务。
 
-[^3]: A trigger node is a special node responsible for executing the workflow in response to certain conditions. All production workflows need at least one trigger to determine when the workflow should run.
-
+[^3]: 触发器节点是一种特殊节点，负责在满足特定条件时执行工作流。所有生产工作流都至少需要一个触发器来决定工作流何时运行。

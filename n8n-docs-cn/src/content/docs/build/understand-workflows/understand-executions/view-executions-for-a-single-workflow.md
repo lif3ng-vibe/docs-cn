@@ -1,76 +1,75 @@
 ---
-title: "View executions for a single workflow"
-description: "View and filter all executions for the workflow currently open on the canvas."
+title: "查看单个工作流的执行"
+description: "查看并过滤当前在画布上打开的工作流的所有执行。"
 ---
 
 
-View and filter all executions for the workflow currently open on the canvas.
+查看并过滤当前在画布上打开的工作流的所有执行。
 
-The **Executions** list in a workflow shows all executions for that workflow.
+工作流中的**执行**（Executions）列表会显示该工作流的所有执行。
 
 :::note
-**Deleted workflows**
+**已删除的工作流**
 
-When you delete a workflow, n8n deletes its execution history as well. This means you can't view executions for deleted workflows.
+删除工作流时，n8n 会同时删除它的执行历史。因此你无法查看已删除工作流的执行。
 :::
 
 :::note
-**Execution history and workflow history**
+**执行历史与工作流历史**
 
-Don't confuse the execution list with [Workflow history](/build/manage-workflows/view-change-history/).
+不要把执行列表与[工作流历史](/build/manage-workflows/view-change-history/)混为一谈。
 
-Executions are workflow runs. With the executions list, you can see previous runs of the current version of the workflow. You can copy previous executions into the editor to [Debug and re-run past executions](/build/understand-workflows/understand-executions/debug-executions/) in your current workflow.
+执行是工作流的运行记录。通过执行列表，你可以查看工作流当前版本的历史运行情况，并把历史执行复制到编辑器中，在当前工作流里[调试并重跑历史执行](/build/understand-workflows/understand-executions/debug-executions/)。
 
-Workflow history is previous versions of the workflow: for example, a version with a different node, or different parameters set.
+工作流历史则是工作流的过往版本：例如，某个版本使用了不同的节点，或设置了不同的参数。
 :::
 
-## View executions for a single workflow <a id="view-executions-for-a-single-workflow"></a>
+## 查看单个工作流的执行 <a id="view-executions-for-a-single-workflow"></a>
 
-In the workflow, select the **Executions** tab in the top menu. You can preview all executions of that workflow.
+在工作流中，选择顶部菜单的**执行**（Executions）标签页，即可预览该工作流的所有执行。
 
 :::note
-**Executions using end-user credentials**
+**使用终端用户凭据的执行**
 
-When an execution uses an [end-user credential](/administer/manage-credentials/end-user-credentials/), only the user whose connected account ran the node can see that node's data. For everyone else, including admins, the output is redacted.
+当某次执行使用了[终端用户凭据](/administer/manage-credentials/end-user-credentials/)时，只有其关联账号运行了该节点的用户才能看到这个节点的数据。对包括管理员在内的其他人来说，输出都会被脱敏。
 :::
 
-## Filter executions <a id="filter-executions"></a>
+## 过滤执行 <a id="filter-executions"></a>
 
-You can filter the executions list.
+你可以对执行列表进行过滤。
 
-1. In your workflow, select **Executions**.
-2. Select **Filters**.
-3. Enter your filters. You can filter by:
-   * **Status**: choose from **Failed**, **Running**, **Success**, or **Waiting**.
-   * **Execution start**: see executions that started in the given time.
-   * **Saved custom data**: this is data you create within the workflow using the Code node. Enter the key and value to filter. Refer to [Custom executions data](/build/understand-workflows/understand-executions/customize-executions-data/) for information on adding custom data.
+1. 在工作流中，选择**执行**（Executions）。
+2. 选择**过滤器**（Filters）。
+3. 设置你的过滤条件。可以按以下维度过滤：
+   * **状态**（Status）：从**失败**（Failed）、**运行中**（Running）、**成功**（Success）或**等待中**（Waiting）中选择。
+   * **执行开始时间**（Execution start）：查看在给定时间内开始的执行。
+   * **保存的自定义数据**（Saved custom data）：这是你在工作流中用 Code 节点创建的数据。输入键和值进行过滤。关于如何添加自定义数据，请参考[自定义执行数据](/build/understand-workflows/understand-executions/customize-executions-data/)。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Custom executions data is available on:
+自定义执行数据在以下版本可用：
 
-* **n8n Cloud:** Pro, Enterprise
-* **Self-hosted:** Registered Community, Enterprise
+* **n8n Cloud**：Pro、企业版（Enterprise）
+* **自托管**：注册社区版（Registered Community）、企业版（Enterprise）
   :::
 
-## Retry failed workflows <a id="retry-failed-workflows"></a>
+## 重试失败的工作流 <a id="retry-failed-workflows"></a>
 
-If your workflow execution fails, you can retry the execution. To retry a failed workflow:
+如果工作流执行失败，你可以重试该执行。要重试失败的工作流：
 
-1. Open the **Executions** list.
-2. For the workflow execution you want to retry, select **Refresh** <img src="/img/ZXNoLnBuZw-refresh.png" alt="Refresh icon" data-size="line">.
-3. Select either of the following options to retry the execution:
-   * **Retry with currently saved workflow**: Once you make changes to your workflow, you can select this option to execute the workflow with the previous execution data.
-   * **Retry with original workflow**: If you want to retry the execution without making changes to your workflow, you can select this option to retry the execution with the previous execution data.
+1. 打开**执行**（Executions）列表。
+2. 在要重试的工作流执行上，选择**刷新**（Refresh）<img src="/img/ZXNoLnBuZw-refresh.png" alt="刷新图标" data-size="line">。
+3. 选择以下任一选项来重试执行：
+   * **用当前已保存的工作流重试**（Retry with currently saved workflow）：在你对工作流做出修改后，可以选择此选项，用上一次执行的执行数据运行修改后的工作流。
+   * **用原始工作流重试**（Retry with original workflow）：如果你不想修改工作流，可以选择此选项，用上一次执行的执行数据按原工作流重试执行。
 
-## Related resources
+## 相关资源
 
-* [Understand executions](/build/understand-workflows/understand-executions/)
-* [Manual, partial, and production executions](/build/understand-workflows/understand-executions/types-of-executions/)
-* [View all executions](/build/understand-workflows/understand-executions/view-all-executions/)
-* [Debug and re-run past executions](/build/understand-workflows/understand-executions/debug-executions/)
-* [Customize executions data](/build/understand-workflows/understand-executions/customize-executions-data/)
-* [Stream real-time responses](/build/understand-workflows/understand-executions/stream-real-time-responses/)
-* [Dirty nodes](/build/understand-workflows/understand-executions/understand-dirty-nodes/)
-
+* [理解执行](/build/understand-workflows/understand-executions/)
+* [手动执行、部分执行与生产执行](/build/understand-workflows/understand-executions/types-of-executions/)
+* [查看所有执行](/build/understand-workflows/understand-executions/view-all-executions/)
+* [调试并重跑历史执行](/build/understand-workflows/understand-executions/debug-executions/)
+* [自定义执行数据](/build/understand-workflows/understand-executions/customize-executions-data/)
+* [流式传输实时响应](/build/understand-workflows/understand-executions/stream-real-time-responses/)
+* [脏节点](/build/understand-workflows/understand-executions/understand-dirty-nodes/)

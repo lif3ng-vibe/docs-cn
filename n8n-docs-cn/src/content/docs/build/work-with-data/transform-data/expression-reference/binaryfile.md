@@ -5,75 +5,74 @@ title: "Binaryfile"
 
 ## `binaryFile`.**`directory`** <a id="binaryfiledirectory"></a>
 
-**Description:** The path to the directory that the file is stored in. Useful for distinguishing between files with the same name in different directories. Not set if n8n is configured to store files in its database.
+**说明**：文件所在目录的路径。可用于区分不同目录下的同名文件。如果 n8n 配置为把文件存入自身数据库，则不会设置该属性。
 
-**Syntax:** `binaryFile`.**`directory`**
+**语法**：`binaryFile`.**`directory`**
 
-**Returns:** String
+**返回**：String
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
 ## `binaryFile`.**`fileExtension`** <a id="binaryfilefileextension"></a>
 
-**Description:** The suffix attached to the filename (e.g. `txt`)
+**说明**：文件名后附带的后缀（例如 `txt`）
 
-**Syntax:** `binaryFile`.**`fileExtension`**
+**语法**：`binaryFile`.**`fileExtension`**
 
-**Returns:** String
+**返回**：String
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
 ## `binaryFile`.**`fileName`** <a id="binaryfilefilename"></a>
 
-**Description:** The name of the file, including extension
+**说明**：文件名，含扩展名
 
-**Syntax:** `binaryFile`.**`fileName`**
+**语法**：`binaryFile`.**`fileName`**
 
-**Returns:** String
+**返回**：String
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
 ## `binaryFile`.**`fileSize`** <a id="binaryfilefilesize"></a>
 
-**Description:** A string representing the size of the file
+**说明**：表示文件大小的字符串
 
-**Syntax:** `binaryFile`.**`fileSize`**
+**语法**：`binaryFile`.**`fileSize`**
 
-**Returns:** String
+**返回**：String
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
 ## `binaryFile`.**`fileType`** <a id="binaryfilefiletype"></a>
 
-**Description:** A string representing the type of the file, e.g. `image`. Corresponds to the first part of the MIME type.
+**说明**：表示文件类型的字符串，例如 `image`。对应 MIME 类型的第一部分。
 
-**Syntax:** `binaryFile`.**`fileType`**
+**语法**：`binaryFile`.**`fileType`**
 
-**Returns:** String
+**返回**：String
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
 ## `binaryFile`.**`id`** <a id="binaryfileid"></a>
 
-**Description:** The unique ID of the file. Used to identify the file when it is stored on disk or in a storage service such as S3.
+**说明**：文件的唯一 ID。当文件存储在磁盘或 S3 等存储服务中时，用它来标识文件。
 
-**Syntax:** `binaryFile`.**`id`**
+**语法**：`binaryFile`.**`id`**
 
-**Returns:** String
+**返回**：String
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
 ## `binaryFile`.**`mimeType`** <a id="binaryfilemimetype"></a>
 
-**Description:** A string representing the format of the file’s contents, e.g. `image/jpeg`
+**说明**：表示文件内容格式的字符串，例如 `image/jpeg`
 
-**Syntax:** `binaryFile`.**`mimeType`**
+**语法**：`binaryFile`.**`mimeType`**
 
-**Returns:** String
+**返回**：String
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-## Related resources
+## 相关资源
 
-* [Expression reference](/build/work-with-data/transform-data/expression-reference/)
-
+* [表达式参考](/build/work-with-data/transform-data/expression-reference/)

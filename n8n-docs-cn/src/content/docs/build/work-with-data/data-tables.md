@@ -1,98 +1,97 @@
 ---
-title: "Data tables"
-description: "Structured tabular data management for workflows within project boundaries"
+title: "数据表"
+description: "在项目边界内为工作流提供结构化表格数据管理"
 ---
 
 
-Structured tabular data management for workflows within project boundaries
+在项目边界内为工作流提供结构化表格数据管理
 
-## Overview <a id="overview"></a>
+## 概览 <a id="overview"></a>
 
-Data tables integrate data storage within your n8n environment. Using data tables, you can save, manage, and interact with data directly in your workflows without relying on external database systems for scenarios such as:
+数据表（data table）把数据存储直接集成到你的 n8n 环境中。借助数据表，你可以直接在工作流中保存、管理并操作数据，而不必依赖外部数据库系统，适用于以下场景：
 
-* Persisting data across workflows in the same project
-* Storing markers to prevent duplicate runs or control workflow triggers
-* Reusing prompts or messages across workflows
-* Storing evaluation data for AI workflows
-* Storing data generated from workflow executions
-* Combining data from different sources to enrich your datasets
-* Creating lookup tables as quick reference points within workflows
+* 在同一项目的多个工作流之间持久化数据
+* 存储标记以防止重复运行或控制工作流触发
+* 在多个工作流之间复用提示词或消息
+* 存储 AI 工作流的评估数据
+* 存储工作流执行产生的数据
+* 组合来自不同来源的数据以充实你的数据集
+* 创建查找表，作为工作流中的快速参考
 
-## Working with data tables <a id="working-with-data-tables"></a>
+## 使用数据表 <a id="working-with-data-tables"></a>
 
-You can create, filter, and manage data tables and their data in three ways: using the **Data Table node**, the **DataTable API endpoint** , or the **Data tables tab**.
+你可以通过三种方式创建、过滤和管理数据表及其数据：使用 **Data Table 节点**、**DataTable API 端点**，或**数据表标签页**。
 
-### Data Table node <a id="data-table-node"></a>
+### Data Table 节点 <a id="data-table-node"></a>
 
-Use data tables inside workflows to store and manage data, enabling automated creation, retrieval, updates, and deletions as your workflow runs.
+在工作流内部使用数据表来存储和管理数据，随着工作流运行自动完成创建、读取、更新和删除。
 
-See the [Data Table node](/integrations/builtin/core-nodes/n8n-nodes-base-datatable/) for full documentation.
+完整文档请参见 [Data Table 节点](/integrations/builtin/core-nodes/n8n-nodes-base-datatable/)。
 
-### DataTable API endpoint <a id="datatable-api-endpoint"></a>
+### DataTable API 端点 <a id="datatable-api-endpoint"></a>
 
-Work with data tables programmatically using the `/datatables` endpoint in the n8n API.
+使用 n8n API 中的 `/datatables` 端点以编程方式操作数据表。
 
-See the [API reference](/connect/n8n-api/build-and-run/data-tables/) for full documentation.
+完整文档请参见 [API 参考](/connect/n8n-api/build-and-run/data-tables/)。
 
-### Data table tab <a id="data-table-tab"></a>
+### 数据表标签页 <a id="data-table-tab"></a>
 
-View and work with data tables directly in the UI through a visual interface. This lets you browse and edit data, and manage tables without building a workflow.
+通过可视化界面直接在 UI 中查看和操作数据表。这让你无需构建工作流即可浏览和编辑数据、管理表。
 
-1. In your n8n project, select the **Data tables** tab.
-2. Click the split button located in the top right corner and select **Create Data table**.
+1. 在你的 n8n 项目中，选择**数据表**（Data tables）标签页。
+2. 点击右上角的分裂按钮，选择**创建数据表**（Create Data table）。
 
-   ![Data table creation](/img/WJsZS5wbmc-create-data-table.png)
-3. Enter a descriptive name for your table.
-4. Select how to create the table:
+   ![创建数据表](/img/WJsZS5wbmc-create-data-table.png)
+3. 为你的表输入一个有描述性的名称。
+4. 选择建表方式：
 
-   * **From scratch**: Create a new table by manually defining columns and adding rows using the visual interface.
-   * **Import CSV**: Upload a CSV file to automatically create the table structure and populate it with data from the file.
+   * **从零开始**（From scratch）：通过可视化界面手动定义列并添加行，创建新表。
+   * **导入 CSV**（Import CSV）：上传一个 CSV 文件，自动创建表结构并填充文件中的数据。
 
-   In the table view that appears, you can:
+   在随后出现的表视图中，你可以：
 
-   * Rename or delete the data table or its columns
-   * Add and reorder columns to organize your data
-   * Add, delete, and update rows
-   * Edit existing data
-   * [Favorite the data table](/build/manage-workflows/favorite-items/) for quick access
+   * 重命名或删除数据表及其列
+   * 添加列并调整顺序，整理你的数据
+   * 添加、删除和更新行
+   * 编辑已有数据
+   * [收藏数据表](/build/manage-workflows/favorite-items/)以便快速访问
 
-## Exporting and importing data <a id="exporting-and-importing-data"></a>
+## 导出与导入数据 <a id="exporting-and-importing-data"></a>
 
-From the **Data tables** tab, you can:
+在**数据表**（Data tables）标签页中，你可以：
 
-* Import CSV data directly into a data table, as described in the [previous section](#data-table-tab)
-* Download a CSV of your data table. Click the three dot menu in the top left and select **Download CSV**.
+* 直接把 CSV 数据导入数据表，如[上一节](#data-table-tab)所述
+* 下载数据表的 CSV 文件。点击左上角的三点菜单，选择**下载 CSV**（Download CSV）。
 
-## Considerations and limitations of data tables <a id="considerations-and-limitations-of-data-tables"></a>
+## 数据表的注意事项与限制 <a id="considerations-and-limitations-of-data-tables"></a>
 
-* Data tables are suitable for light to moderate data storage. By default, the total storage used by all data tables in an instance is limited to 200 MiB. In self-hosted environments, you can change this size limit using the environment variable `N8N_DATA_TABLES_MAX_SIZE_BYTES`.
-* When your data tables approach 80% of your storage limit, n8n displays a warning. A final warning appears when you reach the storage limit. Exceeding this limit will disable manual additions to tables and cause workflow execution errors during attempts to insert or update data.
-* By default, data tables created within a project are accessible to all team members in that project.
-* Admins and Owner can see all Users' data tables.
-* Each data table belongs to one project. Unlike workflows and credentials, you can't share a data table on its own. The Data Table node only uses data tables from the same project as the workflow. It rejects a table from another project, even if you have access to that project. For more on what projects separate, refer to [Organize work in projects](/administer/manage-users-and-access/organize-work-in-projects/#what-projects-isolate-and-what-they-dont).
-* Direct programmatic access to data tables from a Code node isn't supported. You can't access data table values via built-in methods or variables.
+* 数据表适合轻量到中等规模的数据存储。默认情况下，一个实例中所有数据表占用的总存储空间上限为 200 MiB。在自托管环境中，你可以用环境变量 `N8N_DATA_TABLES_MAX_SIZE_BYTES` 修改这个大小上限。
+* 当你的数据表占用接近存储上限的 80% 时，n8n 会显示警告。达到存储上限时会再次出现最终警告。超出上限将禁止向表手动添加数据，并导致工作流在尝试插入或更新数据时执行出错。
+* 默认情况下，在项目中创建的数据表对该项目的所有成员可见。
+* 管理员（Admin）和所有者（Owner）可以查看所有用户（User）的数据表。
+* 每个数据表只属于一个项目。与工作流和凭据不同，数据表不能单独共享。Data Table 节点只会使用与工作流同项目的数据表，会拒绝来自其他项目的表，即使你有权访问那个项目。关于项目隔离了哪些内容，请参考[在项目中组织工作](/administer/manage-users-and-access/organize-work-in-projects/#what-projects-isolate-and-what-they-dont)。
+* 不支持从 Code 节点直接以编程方式访问数据表。你无法通过内置方法或变量访问数据表的值。
 
-## Data tables versus variables <a id="data-tables-versus-variables"></a>
+## 数据表与变量的对比 <a id="data-tables-versus-variables"></a>
 
-| Feature                    | Data tables | Variables |
+| 特性                    | 数据表 | 变量 |
 | -------------------------- | ----------- | --------- |
-| Unified tabular view       | ✓           | ✗         |
-| Row-column relationships   | ✓           | ✗         |
-| Cross-project access       | ✗           | ✓         |
-| Individual value display   | ✗           | ✓         |
-| Optimized for short values | ✗           | ✓         |
-| Structured data            | ✓           | ✗         |
-| Scoped to projects         | ✓           | ✗         |
-| Use values as expressions  | ✗           | ✓         |
+| 统一的表格视图       | ✓           | ✗         |
+| 行列关系   | ✓           | ✗         |
+| 跨项目访问       | ✗           | ✓         |
+| 单个值展示   | ✗           | ✓         |
+| 针对短值优化 | ✗           | ✓         |
+| 结构化数据            | ✓           | ✗         |
+| 限定在项目范围内         | ✓           | ✗         |
+| 值可用作表达式  | ✗           | ✓         |
 
-## Related resources
+## 相关资源
 
-* [Work with data](/build/work-with-data/)
-* [Understand n8n's data structure](/build/work-with-data/understand-n8ns-data-structure/)
-* [Expressions versus data nodes](/build/work-with-data/expressions-versus-data-nodes/)
-* [Reference data](/build/work-with-data/reference-data/)
-* [Transform data](/build/work-with-data/transform-data/)
-* [Filter out unwanted data](/build/work-with-data/filter-out-unwanted-data/)
-* [Pin and mock data](/build/work-with-data/pin-and-mock-data/)
-* [Handle special data types](/build/work-with-data/handle-special-data-types/)
-
+* [处理数据](/build/work-with-data/)
+* [理解 n8n 的数据结构](/build/work-with-data/understand-n8ns-data-structure/)
+* [表达式与数据节点](/build/work-with-data/expressions-versus-data-nodes/)
+* [引用数据](/build/work-with-data/reference-data/)
+* [变换数据](/build/work-with-data/transform-data/)
+* [过滤不需要的数据](/build/work-with-data/filter-out-unwanted-data/)
+* [固定与模拟数据](/build/work-with-data/pin-and-mock-data/)
+* [处理特殊数据类型](/build/work-with-data/handle-special-data-types/)

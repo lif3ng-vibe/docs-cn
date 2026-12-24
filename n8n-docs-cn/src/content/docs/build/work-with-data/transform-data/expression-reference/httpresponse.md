@@ -5,45 +5,44 @@ title: "Httpresponse"
 
 ## `$response`.**`body`** <a id="dollarresponsebody"></a>
 
-**Description:** The body of the response object from the last HTTP call. Only available in the ‘HTTP Request’ node
+**说明**：最近一次 HTTP 调用响应对象的 body。仅在 "HTTP Request" 节点中可用
 
-**Syntax:** `$response`.`$response`.**`body`**
+**语法**：`$response`.`$response`.**`body`**
 
-**Returns:** Object
+**返回**：Object
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
 ## `$response`.**`headers`** <a id="dollarresponseheaders"></a>
 
-**Description:** The headers returned by the last HTTP call. Only available in the ‘HTTP Request’ node.
+**说明**：最近一次 HTTP 调用返回的 headers。仅在 "HTTP Request" 节点中可用。
 
-**Syntax:** `$response`.`$response`.**`headers`**
+**语法**：`$response`.`$response`.**`headers`**
 
-**Returns:** Object
+**返回**：Object
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
 ## `$response`.**`statusCode`** <a id="dollarresponsestatuscode"></a>
 
-**Description:** The HTTP status code returned by the last HTTP call. Only available in the ‘HTTP Request’ node.
+**说明**：最近一次 HTTP 调用返回的 HTTP 状态码。仅在 "HTTP Request" 节点中可用。
 
-**Syntax:** `$response`.`$response`.**`statusCode`**
+**语法**：`$response`.`$response`.**`statusCode`**
 
-**Returns:** Number
+**返回**：Number
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
 ## `$response`.**`statusMessage`** <a id="dollarresponsestatusmessage"></a>
 
-**Description:** An optional message regarding the request status. Only available in the ‘HTTP Request’ node.
+**说明**：关于请求状态的可选消息。仅在 "HTTP Request" 节点中可用。
 
-**Syntax:** `$response`.`$response`.**`statusMessage`**
+**语法**：`$response`.`$response`.**`statusMessage`**
 
-**Returns:** String
+**返回**：String
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-## Related resources
+## 相关资源
 
-* [Expression reference](/build/work-with-data/transform-data/expression-reference/)
-
+* [表达式参考](/build/work-with-data/transform-data/expression-reference/)

@@ -1,30 +1,30 @@
 ---
-title: "Query JSON data"
-description: "n8n supports the JMESPath library, to simplify working with JSON formatted data."
+title: "查询 JSON 数据"
+description: "n8n 支持 JMESPath 库，简化 JSON 格式数据的处理。"
 ---
 
 
-n8n supports the JMESPath library, to simplify working with JSON formatted data.
+n8n 支持 JMESPath 库，简化 JSON 格式数据的处理。
 
-[JMESPath](https://jmespath.org/) is a query language for JSON that you can use to extract and transform elements from a JSON document. For full details of how to use JMESPath, refer to the [JMESPath documentation](https://jmespath.org/tutorial.html).
+[JMESPath](https://jmespath.org/) 是一种面向 JSON 的查询语言，可用于从 JSON 文档中提取和变换元素。关于 JMESPath 的完整用法，请参考 [JMESPath 文档](https://jmespath.org/tutorial.html)。
 
-## The `jmespath()` method <a id="the-jmespath-method"></a>
+## `jmespath()` 方法 <a id="the-jmespath-method"></a>
 
-n8n provides a custom method, `jmespath()`. Use this method to perform a search on a JSON object using the JMESPath query language.
+n8n 提供了一个自定义方法 `jmespath()`。使用这个方法可以用 JMESPath 查询语言对 JSON 对象执行搜索。
 
-The basic syntax is:
+基本语法是：
 
 ```js
 $jmespath(object, searchString)
 ```
 
 :::note
-**JavaScript only**
+**仅限 JavaScript**
 
-The Python Code node doesn't provide `$jmespath()`. To get the same results in Python, use standard Python instead. Each example below includes a Python version.
+Python Code 节点不提供 `$jmespath()`。要在 Python 中得到同样的结果，请使用标准 Python 代码。下面的每个示例都附有 Python 版本。
 :::
 
-To help understand what the method does, here is the equivalent longer JavaScript:
+为了帮助理解这个方法在做什么，下面是等价的较长 JavaScript 写法：
 
 ```js
 var jmespath = require('jmespath');
@@ -32,40 +32,40 @@ jmespath.search(object, searchString);
 ```
 
 :::note
-**Expressions must be single-line**
+**表达式必须写成单行**
 
-The longer code example doesn't work in Expressions, as they must be single-line.
+较长的代码示例无法在表达式中使用，因为表达式必须是单行的。
 :::
 
-`object` is a JSON object, such as the output of a previous node. `searchString` is an expression written in the JMESPath query language. The [JMESPath Specification](https://jmespath.org/specification.html#jmespath-specification) provides a list of supported expressions, while their [Tutorial](https://jmespath.org/tutorial.html) and [Examples](https://jmespath.org/examples.html) provide interactive examples.
+`object` 是一个 JSON 对象，例如上一个节点的输出。`searchString` 是用 JMESPath 查询语言写的表达式。[JMESPath 规范](https://jmespath.org/specification.html#jmespath-specification)列出了受支持的表达式，它的[教程](https://jmespath.org/tutorial.html)和[示例](https://jmespath.org/examples.html)提供了可交互的例子。
 
 :::caution
-**Search parameter order**
+**搜索参数的顺序**
 
-The examples in the [JMESPath Specification](https://jmespath.org/specification.html#jmespath-specification) follow the pattern `search(searchString, object)`. The [JMESPath JavaScript library](https://github.com/jmespath/jmespath.js/), which n8n uses, supports `search(object, searchString)` instead. This means that when using examples from the JMESPath documentation, you may need to change the order of the search function parameters.
+[JMESPath 规范](https://jmespath.org/specification.html#jmespath-specification)中的示例遵循 `search(searchString, object)` 的形式，而 n8n 使用的 [JMESPath JavaScript 库](https://github.com/jmespath/jmespath.js/)支持的却是 `search(object, searchString)`。这意味着使用 JMESPath 文档中的示例时，你可能需要调整搜索函数参数的顺序。
 :::
 
-## Common tasks <a id="common-tasks"></a>
+## 常见任务 <a id="common-tasks"></a>
 
-This section provides examples for some common operations. More examples, and detailed guidance, are available in [JMESPath's own documentation](https://jmespath.org/tutorial.html).
+本节提供一些常见操作的示例。更多示例和详细指导请参见 [JMESPath 官方文档](https://jmespath.org/tutorial.html)。
 
-When trying out these examples, you need to set the Code node **Mode** to **Run Once for Each Item**.
+尝试这些示例时，你需要把 Code 节点的**模式**（Mode）设为**每个条目运行一次**（Run Once for Each Item）。
 
-### Apply a JMESPath expression to a collection of elements with projections <a id="apply-a-jmespath-expression-to-a-collection-of-elements-with-projections"></a>
+### 使用投影把 JMESPath 表达式应用到元素集合上 <a id="apply-a-jmespath-expression-to-a-collection-of-elements-with-projections"></a>
 
-From the [JMESPath projections documentation](https://jmespath.org/tutorial.html#projections):
+来自 [JMESPath 投影文档](https://jmespath.org/tutorial.html#projections)：
 
-> Projections are one of the key features of JMESPath. Use it to apply an expression to a collection of elements. JMESPath supports five kinds of projections:
+> 投影（projection）是 JMESPath 的核心特性之一。用它可以把一个表达式应用到一个元素集合上。JMESPath 支持五种投影：
 >
-> * List Projections
-> * Slice Projections
-> * Object Projections
-> * Flatten Projections
-> * Filter Projections
+> * 列表投影（List Projections）
+> * 切片投影（Slice Projections）
+> * 对象投影（Object Projections）
+> * 展平投影（Flatten Projections）
+> * 过滤投影（Filter Projections）
 
-The following example shows basic usage of list, slice, and object projections. Refer to the [JMESPath projections documentation](https://jmespath.org/tutorial.html#projections) for detailed explanations of each projection type, and more examples.
+下面的示例展示了列表投影、切片投影和对象投影的基本用法。关于每种投影类型的详细说明和更多示例，请参考 [JMESPath 投影文档](https://jmespath.org/tutorial.html#projections)。
 
-Given this JSON from a webhook node:
+给定来自 Webhook 节点的这份 JSON：
 
 ```js
 [
@@ -107,9 +107,9 @@ Given this JSON from a webhook node:
 
 ```
 
-Retrieve a [list](https://jmespath.org/tutorial.html#list-and-slice-projections) of all the people's first names:
+获取所有人的名字（first）[列表](https://jmespath.org/tutorial.html#list-and-slice-projections)：
 
-**Expressions (JavaScript)**
+**表达式（JavaScript）**
 
 
 ```js
@@ -118,7 +118,7 @@ Retrieve a [list](https://jmespath.org/tutorial.html#list-and-slice-projections)
 ```
 
 
-**Code node (JavaScript)**
+**Code 节点（JavaScript）**
 
 
 ```js
@@ -138,7 +138,7 @@ return {firstNames};
 ```
 
 
-**Code node (Python)**
+**Code 节点（Python）**
 
 
 ```python
@@ -160,9 +160,9 @@ Returns:
 ```
 
 
-Get a [slice](https://jmespath.org/tutorial.html#list-and-slice-projections) of the first names:
+获取名字的[切片](https://jmespath.org/tutorial.html#list-and-slice-projections)：
 
-**Expressions (JavaScript)**
+**表达式（JavaScript）**
 
 
 ```js
@@ -171,7 +171,7 @@ Get a [slice](https://jmespath.org/tutorial.html#list-and-slice-projections) of 
 ```
 
 
-**Code node (JavaScript)**
+**Code 节点（JavaScript）**
 
 
 ```js
@@ -191,7 +191,7 @@ return {firstTwoNames};
 ```
 
 
-**Code node (Python)**
+**Code 节点（Python）**
 
 
 ```python
@@ -212,9 +212,9 @@ Returns:
 ```
 
 
-Get a list of the dogs' ages using [object projections](https://jmespath.org/tutorial.html#object-projections):
+使用[对象投影](https://jmespath.org/tutorial.html#object-projections)获取所有狗的年龄：
 
-**Expressions (JavaScript)**
+**表达式（JavaScript）**
 
 
 ```js
@@ -223,7 +223,7 @@ Get a list of the dogs' ages using [object projections](https://jmespath.org/tut
 ```
 
 
-**Code node (JavaScript)**
+**Code 节点（JavaScript）**
 
 
 ```js
@@ -242,7 +242,7 @@ return {dogsAges};
 ```
 
 
-**Code node (Python)**
+**Code 节点（Python）**
 
 
 ```python
@@ -263,11 +263,11 @@ Returns:
 ```
 
 
-### Select multiple elements and create a new list or object <a id="select-multiple-elements-and-create-a-new-list-or-object"></a>
+### 选择多个元素并创建新的列表或对象 <a id="select-multiple-elements-and-create-a-new-list-or-object"></a>
 
-Use [Multiselect](https://jmespath.org/tutorial.html#multiselect) to select elements from a JSON object and combine them into a new list or object.
+使用[多选（Multiselect）](https://jmespath.org/tutorial.html#multiselect)从 JSON 对象中选择元素，并把它们组合成新的列表或对象。
 
-Given this JSON from a webhook node:
+给定来自 Webhook 节点的这份 JSON：
 
 ```js
 [
@@ -309,9 +309,9 @@ Given this JSON from a webhook node:
 
 ```
 
-Use multiselect list to get the first and last names and create new lists containing both names:
+使用多选列表获取名和姓，并创建同时包含两者的新列表：
 
-**Expressions (JavaScript)**
+**表达式（JavaScript）**
 
 
 ```js
@@ -320,7 +320,7 @@ Use multiselect list to get the first and last names and create new lists contai
 ```
 
 
-**Code node (JavaScript)**
+**Code 节点（JavaScript）**
 
 
 ```js
@@ -349,7 +349,7 @@ return {newList};
 ```
 
 
-**Code node (Python)**
+**Code 节点（Python）**
 
 
 ```python
@@ -380,9 +380,9 @@ Returns:
 ```
 
 
-### An alternative to arrow functions in expressions <a id="an-alternative-to-arrow-functions-in-expressions"></a>
+### 表达式中箭头函数的替代方案 <a id="an-alternative-to-arrow-functions-in-expressions"></a>
 
-For example, generate some input data by returning the below code from the Code node:
+例如，让 Code 节点返回下面的代码来生成一些输入数据：
 
 ```js
 return[
@@ -415,15 +415,14 @@ return[
 ]
 ```
 
-You could do a search like "find the item with the name Lenovo and tell me their category ID."
+你可以做类似这样的搜索："找出名称为 Lenovo 的条目，告诉我它的分类 ID。"
 
 ```js
 {{ $jmespath($("Code").all(), "[?json.name=='Lenovo'].json.category_id") }}
 ```
 
-## Related resources
+## 相关资源
 
-* [Handle special data types](/build/work-with-data/handle-special-data-types/)
-* [Work with files and images](/build/work-with-data/handle-special-data-types/work-with-files-and-images/)
-* [Work with dates and times](/build/work-with-data/handle-special-data-types/work-with-dates-and-times/)
-
+* [处理特殊数据类型](/build/work-with-data/handle-special-data-types/)
+* [处理文件与图片](/build/work-with-data/handle-special-data-types/work-with-files-and-images/)
+* [处理日期与时间](/build/work-with-data/handle-special-data-types/work-with-dates-and-times/)

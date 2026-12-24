@@ -1,70 +1,69 @@
 ---
-title: "Types of executions"
-description: "How manual, partial, and automatic workflow executions differ."
+title: "执行类型"
+description: "手动执行、部分执行与自动执行有何区别。"
 ---
 
 
-How manual, partial, and automatic workflow executions differ.
+手动执行、部分执行与自动执行有何区别。
 
-There are some important differences in how n8n executes workflows manually (by clicking the **Execute Workflow** button) and automatically (when the workflow is **published** and triggered by an event or schedule).
+n8n 手动执行工作流（点击**执行工作流**按钮）与自动执行（工作流**已发布**后由事件或定时触发）之间存在一些重要差异。
 
-## Manual executions <a id="manual-executions"></a>
+## 手动执行 <a id="manual-executions"></a>
 
-Manual executions allow you to run workflows directly from the canvas[^1] to test your workflow logic. These executions are "ad-hoc": they run only when you manually select the **Execute workflow** button.
+手动执行让你可以直接在画布[^1]上运行工作流来测试工作流逻辑。这类执行是"临时性"的：只有在你手动点击**执行工作流**按钮时才会运行。
 
-Manual executions make building workflows easier by allowing you to iteratively test as you go, following the flow logic and seeing data transformations. You can test conditional branching, data formatting changes, and loop behavior by providing different input items and modifying node options.
+手动执行支持你边构建边迭代测试，顺着流程逻辑查看数据变换，从而降低构建工作流的难度。你可以通过提供不同的输入条目、修改节点选项，来测试条件分支、数据格式化变更以及循环行为。
 
 :::note
-**Pinning execution data**
+**固定执行数据**
 
-When performing manual executions, you can use [data pinning](/build/work-with-data/pin-and-mock-data/) to "pin" or "freeze" the output data of a node. You can optionally edit the pinned data as well.
+手动执行时，你可以使用[固定数据](/build/work-with-data/pin-and-mock-data/)功能来"固定"或"冻结"某个节点的输出数据。你也可以选择编辑这份固定数据。
 
-On future runs, instead of executing the pinned node, n8n will substitute the pinned data and continue following the flow logic. This allows you to iterate without operating on variable data or repeating queries to external services. Production executions ignore all pinned data.
+在后续运行中，n8n 不会真正执行被固定的节点，而是直接代入固定数据并继续顺着流程逻辑运行。这样你就能在不接触可变数据、不重复调用外部服务的情况下进行迭代。生产执行会忽略所有固定数据。
 :::
 
-## Partial executions <a id="partial-executions"></a>
+## 部分执行 <a id="partial-executions"></a>
 
-Clicking the **Execute workflow** button at the bottom of the workflow in the **Editor** tab manually runs the entire workflow. You can also perform partial executions to run specific steps in your workflow. Partial executions are manual executions that only run a subset of your workflow nodes.
+在**编辑器**（Editor）标签页中点击工作流底部的**执行工作流**按钮，会手动运行整个工作流。你也可以执行部分执行来只运行工作流中的特定步骤。部分执行是仅运行工作流节点子集的手动执行。
 
-To perform a partial execution, select a node, open its detail view, and select **Execute step**. This executes the specific node and any preceding nodes required to fill in its input data. You can also temporarily disable specific nodes in the workflow chain to avoid interacting with those services while building.
+要执行部分执行，先选中一个节点，打开它的详情视图，再点击**执行步骤**（Execute step）。这会执行该节点以及为其填充输入数据所需的所有前置节点。你还可以在工作流链路中临时禁用某些节点，避免在构建阶段与这些服务交互。
 
-In particular, partial executions are useful when updating the logic of a specific node since they allow you to re-execute the node with the same input data.
+当你需要更新某个节点的逻辑时，部分执行尤其有用，因为它允许你用相同的输入数据重新执行该节点。
 
-### Troubleshooting partial executions <a id="troubleshooting-partial-executions"></a>
+### 部分执行故障排查 <a id="troubleshooting-partial-executions"></a>
 
-Some common issues you might come across when running partial executions include the following:
+运行部分执行时可能遇到的常见问题包括：
 
-> The destination node is not connected to any trigger. Partial executions need a trigger.
+> 目标节点未连接到任何触发器。部分执行需要触发器。
 
-This error message appears when you try to perform a partial execution without connecting the workflow to a trigger. Manual executions, including partial executions, attempt to mimic production executions when possible. Part of this includes requiring a trigger node to describe when the workflow logic should execute.
+当你在工作流尚未连接触发器的情况下尝试执行部分执行时，就会出现这条错误信息。手动执行（包括部分执行）会在可行范围内尽量模拟生产执行，其中一项要求就是必须有触发器节点来描述工作流逻辑应在何时执行。
 
-To work around this, connect a trigger node to the workflow with the node you're trying to execute. Most often, a [manual trigger](/integrations/builtin/core-nodes/n8n-nodes-base-manualworkflowtrigger/) is the simplest option.
+要绕过这个问题，请把一个触发器节点与你要执行的节点一起连接到工作流。多数情况下，[手动触发器](/integrations/builtin/core-nodes/n8n-nodes-base-manualworkflowtrigger/)是最简单的选择。
 
-> Please execute the whole workflow, rather than just the node. (Existing execution data is too large.)
+> 请执行整个工作流，而不是单个节点。（现有执行数据过大。）
 
-This error can appear when performing partial executions on workflows with large numbers of branches. Partial executions involve sending data and workflow logic to the n8n backend in a way that isn't required for full executions. This error occurs when your workflow exceeds the maximum size allowed for these messages.
+对分支数量很多的工作流执行部分执行时，可能出现这个错误。部分执行需要以全量执行所不需要的方式向 n8n 后端发送数据和工作流逻辑；当工作流超出这些消息允许的最大尺寸时，就会报这个错。
 
-To work around this, consider using the [limit node](/integrations/builtin/core-nodes/n8n-nodes-base-limit/) to limit node output while running partial executions. Once the workflow is running as intended, you can disable or delete the limit node before enabling production execution.
+要绕过这个问题，可以在运行部分执行时使用[Limit 节点](/integrations/builtin/core-nodes/n8n-nodes-base-limit/)来限制节点输出。等工作流按预期运行后，再在启用生产执行前禁用或删除 Limit 节点。
 
-## Production executions <a id="production-executions"></a>
+## 生产执行 <a id="production-executions"></a>
 
-Production executions occur when a triggering event or schedule automatically runs a workflow. On [paid plans](https://n8n.io/pricing/), production executions count towards your execution quota. For details on what does and doesn't count, refer to [How executions count towards quotas](/build/understand-workflows/understand-executions/#how-executions-count-towards-quotas).
+生产执行指触发事件或定时计划自动运行工作流时的执行。在[付费套餐](https://n8n.io/pricing/)中，生产执行会计入你的执行配额。关于哪些计入、哪些不计入，请参考[执行如何计入配额](/build/understand-workflows/understand-executions/#how-executions-count-towards-quotas)。
 
-To configure production executions, you must attach a [trigger node](#user-content-fn-2)[^2] (any trigger other than the [manual trigger](/integrations/builtin/core-nodes/n8n-nodes-base-manualworkflowtrigger/) works) and [publish the workflow](/build/understand-workflows/save-and-publish-workflows/) using the **Publish** button. Once published, the workflow automatically executes whenever the trigger condition occurs.
+要配置生产执行，你必须挂载一个[触发器节点](#user-content-fn-2)[^2]（除[手动触发器](/integrations/builtin/core-nodes/n8n-nodes-base-manualworkflowtrigger/)外的任何触发器都可以），并使用**发布**（Publish）按钮[发布工作流](/build/understand-workflows/save-and-publish-workflows/)。发布后，只要触发条件出现，工作流就会自动执行。
 
-The execution flow for production executions doesn't display in the Editor tab of the workflow as with manual executions. Instead, you can see executions in the workflow's **Executions** tab according to your [workflow settings](/build/manage-workflows/configure-workflow-settings/). From there, you can explore and troubleshoot problems using the [debug in editor feature](/build/understand-workflows/understand-executions/debug-executions/).
+与手动执行不同，生产执行的执行流程不会显示在工作流的编辑器标签页中。你可以在工作流的**执行**（Executions）标签页里，按照你的[工作流设置](/build/manage-workflows/configure-workflow-settings/)查看这些执行。在那里，你可以借助[编辑器中调试](/build/understand-workflows/understand-executions/debug-executions/)功能来排查问题。
 
-## Related resources
+## 相关资源
 
-* [Understand executions](/build/understand-workflows/understand-executions/)
-* [View all executions](/build/understand-workflows/understand-executions/view-all-executions/)
-* [View executions for a single workflow](/build/understand-workflows/understand-executions/view-executions-for-a-single-workflow/)
-* [Debug and re-run past executions](/build/understand-workflows/understand-executions/debug-executions/)
-* [Customize executions data](/build/understand-workflows/understand-executions/customize-executions-data/)
-* [Stream real-time responses](/build/understand-workflows/understand-executions/stream-real-time-responses/)
-* [Dirty nodes](/build/understand-workflows/understand-executions/understand-dirty-nodes/)
+* [理解执行](/build/understand-workflows/understand-executions/)
+* [查看所有执行](/build/understand-workflows/understand-executions/view-all-executions/)
+* [查看单个工作流的执行](/build/understand-workflows/understand-executions/view-executions-for-a-single-workflow/)
+* [调试并重跑历史执行](/build/understand-workflows/understand-executions/debug-executions/)
+* [自定义执行数据](/build/understand-workflows/understand-executions/customize-executions-data/)
+* [流式传输实时响应](/build/understand-workflows/understand-executions/stream-real-time-responses/)
+* [脏节点](/build/understand-workflows/understand-executions/understand-dirty-nodes/)
 
-[^1]: The canvas is the main interface for building workflows in n8n's editor UI. You use the canvas to add and connect nodes to compose workflows.
+[^1]: 画布是 n8n 编辑器 UI 中构建工作流的主界面。你在画布上添加并连接节点，从而组合出工作流。
 
-[^2]: A trigger node is a special node responsible for executing the workflow in response to certain conditions. All production workflows need at least one trigger to determine when the workflow should run.
-
+[^2]: 触发器节点是一种特殊节点，负责在满足特定条件时执行工作流。所有生产工作流都至少需要一个触发器来决定工作流何时运行。

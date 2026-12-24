@@ -1,62 +1,61 @@
 ---
-title: "Use AI Workflow Builder"
-description: "Create, refine, and debug workflows using natural language descriptions of your goals."
+title: "使用 AI Workflow Builder"
+description: "用自然语言描述你的目标，来创建、完善和调试工作流。"
 ---
 
 
-Create, refine, and debug workflows using natural language descriptions of your goals.
+用自然语言描述你的目标，来创建、完善和调试工作流。
 
-AI Workflow Builder enables you to create, refine, and debug workflows using natural language descriptions of your goals.
+AI Workflow Builder 让你可以用自然语言描述自己的目标，来创建、完善和调试工作流。
 
-It handles the entire workflow construction process, including node selection, placement, and configuration, thereby reducing the time required to build functional workflows.
+它负责工作流构建的全过程，包括节点选择、摆放和配置，从而缩短构建可用工作流所需的时间。
 
-For details of pricing and availability of AI Workflow Builder, see [n8n Plans and Pricing](https://n8n.io/pricing/).
+关于 AI Workflow Builder 的定价和可用性详情，请查看 [n8n 套餐与定价](https://n8n.io/pricing/)。
 
-## Working with the builder <a id="working-with-the-builder"></a>
+## 使用构建器 <a id="working-with-the-builder"></a>
 
-1. **Describe your workflow:** Either select an example prompt or describe your requirements in natural language.
-2. **Monitor the build:** The builder provides real-time feedback through several phases.
-3. **Review and refine the generated workflow:** Review required credentials and other parameters. Refine the workflow using prompts.
+1. **描述你的工作流**：选择一个示例提示词，或用自然语言描述你的需求。
+2. **关注构建进度**：构建器会通过多个阶段提供实时反馈。
+3. **检查并完善生成的工作流**：检查所需的凭据和其他参数。用提示词继续完善工作流。
 
-   ![AI Workflow Builder panel showing a generated workflow with a chat box for refining it](/img/ZGVyLnBuZw-ai-workflow-builder.png)
+   ![AI Workflow Builder 面板，显示一个已生成的工作流和一个用于完善它的对话输入框](/img/ZGVyLnBuZw-ai-workflow-builder.png)
 
-### Commands you can run in the builder <a id="commands-you-can-run-in-the-builder"></a>
+### 可在构建器中使用的命令 <a id="commands-you-can-run-in-the-builder"></a>
 
-* `/clear`: Clears the context for the LLM and lets you start from scratch
+* `/clear`：清除 LLM 的上下文，让你从零开始
 
-## Understanding credits <a id="understanding-credits"></a>
+## 理解额度 <a id="understanding-credits"></a>
 
-### How credits work <a id="how-credits-work"></a>
+### 额度如何计算 <a id="how-credits-work"></a>
 
-Each time you send a message to the builder asking it to create or modify a workflow, that counts as one **interaction**, which is worth one **credit**.
+你每向构建器发送一条要求它创建或修改工作流的消息，都算作一次**交互**（interaction），对应一**额度**（credit）。
 
-✅ **Counts as an interaction**
+✅ **计入交互**
 
-* Sending a message to create a new workflow
-* Asking the builder to modify an existing workflow
-* Clicking the **Execute and refine** button in the builder window after a workflow is built
+* 发送消息以创建新工作流
+* 要求构建器修改现有工作流
+* 工作流构建完成后，点击构建器窗口中的**执行并完善**（Execute and refine）按钮
 
-❌ **Does NOT count as an interaction**
+❌ **不计入交互**
 
-* Messages that fail or produce generation errors
-* Requests you manually stop by clicking the stop button
+* 失败或生成出错的消息
+* 你点击停止按钮手动中止的请求
 
-### Getting more credits <a id="getting-more-credits"></a>
+### 获取更多额度 <a id="getting-more-credits"></a>
 
-If you've used your monthly limit, you can upgrade to a higher plan.
+如果你已用完当月额度，可以升级到更高的套餐。
 
-For details on plans and pricing, see [n8n Plans and Pricing](https://n8n.io/pricing/).
+套餐与定价详情请查看 [n8n 套餐与定价](https://n8n.io/pricing/)。
 
-## AI model and data handling <a id="ai-model-and-data-handling"></a>
+## AI 模型与数据处理 <a id="ai-model-and-data-handling"></a>
 
-The following data are sent to the LLM:
+以下数据会发送给 LLM：
 
-* Text prompts that you provide to create, refine, or debug the workflow
-* Node definitions, parameters, and connections and the current workflow definition.
-* Any mock execution data that is loaded when using the builder
+* 你为创建、完善或调试工作流而提供的文本提示词
+* 节点定义、参数和连线，以及当前的工作流定义
+* 使用构建器时已加载的任何模拟执行数据
 
-The following data are not sent:
+以下数据不会发送：
 
-* Details of any credentials you use
-* Past executions of the workflow
-
+* 你使用的任何凭据的详情
+* 该工作流的历史执行记录

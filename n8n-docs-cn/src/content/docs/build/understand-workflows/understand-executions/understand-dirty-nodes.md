@@ -1,72 +1,71 @@
 ---
-title: "Understand dirty nodes"
-description: "What dirty nodes are and how they affect workflow execution."
+title: "理解脏节点"
+description: "什么是脏节点，以及它如何影响工作流执行。"
 ---
 
 
-What dirty nodes are and how they affect workflow execution.
+什么是脏节点，以及它如何影响工作流执行。
 
-A **dirty node** is a node that executed successfully in the past, but whose output n8n now considers stale or unreliable. They're labeled like this to indicate that if the node executes again, the output may be different. It may also be the point where a [partial execution](/build/understand-workflows/understand-executions/types-of-executions/#partial-executions) starts from.
+**脏节点**（dirty node）指过去执行成功、但其输出现在被 n8n 视为过期或不可靠的节点。之所以这样标记，是为了表明：如果这个节点再次执行，输出可能不同。它也可能是[部分执行](/build/understand-workflows/understand-executions/types-of-executions/#partial-executions)的起始位置。
 
-## How to recognize dirty node data <a id="how-to-recognize-dirty-node-data"></a>
+## 如何识别脏节点数据 <a id="how-to-recognize-dirty-node-data"></a>
 
-In the canvas of the workflow editor, you can identify dirty notes by their different-colored border and a yellow triangle in place of the previous green tick symbol. For example:
+在工作流编辑器的画布上，你可以通过不同的边框颜色以及一个黄色三角图标（取代原来的绿色对勾）来识别脏节点。例如：
 
-![A node on the canvas with a yellow border and a yellow triangle icon instead of the usual green success tick](/img/nZhcy5wbmc-dirty-node-canvas.png)
+![画布上一个带黄色边框、以黄色三角图标取代常规绿色成功对勾的节点](/img/nZhcy5wbmc-dirty-node-canvas.png)
 
-In the node editor view, the output panel also displays a yellow triangle on the output panel. If you hover over the triangle, a tooltip appears with more information about why n8n considers the data stale:
+在节点编辑视图里，输出面板同样会显示一个黄色三角。把鼠标悬停在三角上时，会出现一条提示，说明 n8n 为什么认为这些数据已过期：
 
-![Node editor's output panel showing a yellow triangle icon with a tooltip explaining why the data is stale](/img/XRvci5wbmc-dirty-node-editor.png)
+![节点编辑器的输出面板显示黄色三角图标，并带有解释数据为何过期的提示](/img/XRvci5wbmc-dirty-node-editor.png)
 
-## Why n8n marks nodes dirty <a id="why-n8n-marks-nodes-dirty"></a>
+## n8n 为什么把节点标记为脏节点 <a id="why-n8n-marks-nodes-dirty"></a>
 
-There are several reasons why n8n might flag execution data as stale. For example:
+n8n 可能因多种原因将执行数据标记为过期。例如：
 
-* Inserting or deleting a node: labels the first node that follows the inserted node dirty.
-* Modifying node parameters: labels the modified node dirty.
-* Adding a connector: labels the destination node of the new connector dirty.
-* Deactivating a node: labels the first node that follows the deactivated node dirty.
+* 插入或删除节点：把插入节点之后的第一个节点标记为脏节点。
+* 修改节点参数：把被修改的节点标记为脏节点。
+* 添加连线：把新连线的目标节点标记为脏节点。
+* 禁用节点：把被禁用节点之后的第一个节点标记为脏节点。
 
 <details>
 
-<summary>Other reasons n8n marks nodes dirty</summary>
+<summary>n8n 把节点标记为脏节点的其他原因</summary>
 
-* Unpinning a node: labels the unpinned node dirty.
-* Modifying pinned data: labels the node that comes after the pinned data dirty.
-* If any of the above actions occur inside a loop, also labels the first node of the loop dirty.
+* 取消固定节点：把被取消固定的节点标记为脏节点。
+* 修改固定数据：把固定数据之后的节点标记为脏节点。
+* 如果上述任一操作发生在循环内部，还会把循环的第一个节点标记为脏节点。
 
-For sub-nodes, also labels any executed parent nodes (up to and including the root) when:
+对于子节点（sub-node），在以下情况下还会把所有已执行的父节点（直到并包括根节点）标记为脏节点：
 
-* Editing an executed sub-node
-* Adding a new sub-node
-* Disconnecting or deleting a sub-node
-* Deactivating a sub-node
-* Activating a sub-node
+* 编辑一个已执行的子节点
+* 添加新的子节点
+* 断开或删除子节点
+* 禁用子节点
+* 启用子节点
 
 </details>
 
-* When deleting a connected node in a workflow:
+* 删除工作流中一个已连接的节点时：
 
-  ![Workflow canvas before you delete a connected node, with all nodes showing green success ticks](/img/ZvcmUucG5n-dirty-before.png)
-* The next node in the sequence becomes dirty:
+  ![删除已连接节点前的工作流画布，所有节点都显示绿色成功对勾](/img/ZvcmUucG5n-dirty-before.png)
+* 序列中的下一个节点会变成脏节点：
 
-  ![Workflow canvas after you delete the node, with the next node in the sequence now marked dirty with a yellow border](/img/nRlci5wbmc-dirty-after.png)
+  ![删除节点后的工作流画布，序列中的下一个节点已被黄色边框标记为脏节点](/img/nRlci5wbmc-dirty-after.png)
 
-When using loops (with the [Loop over Items](/integrations/builtin/core-nodes/n8n-nodes-base-splitinbatches/) node), when any node within the loop is dirty, the initial node of the loop is also considered dirty:
+使用循环（通过[Loop over Items](/integrations/builtin/core-nodes/n8n-nodes-base-splitinbatches/) 节点）时，只要循环内的任意节点是脏节点，循环的起始节点也会被视为脏节点：
 
-![Loop Over Items node marked dirty because a node inside its loop is dirty](/img/b29wLnBuZw-dirty-loop.png)
+![Loop over Items 节点被标记为脏节点，因为其循环内的一个节点是脏节点](/img/b29wLnBuZw-dirty-loop.png)
 
-## Resolving dirty nodes <a id="resolving-dirty-nodes"></a>
+## 处理脏节点 <a id="resolving-dirty-nodes"></a>
 
-Executing a node again clears its dirty status. You can do this manually by triggering the whole workflow, or by running a [partial execution](/build/understand-workflows/understand-executions/types-of-executions/#partial-executions) with **Execute step** on the individual node or any node which follows it.
+重新执行一个节点即可清除它的脏状态。你可以手动触发整个工作流来完成，也可以用**执行步骤**（Execute step）对该节点本身或其后的任意节点运行一次[部分执行](/build/understand-workflows/understand-executions/types-of-executions/#partial-executions)。
 
-## Related resources
+## 相关资源
 
-* [Understand executions](/build/understand-workflows/understand-executions/)
-* [Manual, partial, and production executions](/build/understand-workflows/understand-executions/types-of-executions/)
-* [View all executions](/build/understand-workflows/understand-executions/view-all-executions/)
-* [View executions for a single workflow](/build/understand-workflows/understand-executions/view-executions-for-a-single-workflow/)
-* [Debug and re-run past executions](/build/understand-workflows/understand-executions/debug-executions/)
-* [Customize executions data](/build/understand-workflows/understand-executions/customize-executions-data/)
-* [Stream real-time responses](/build/understand-workflows/understand-executions/stream-real-time-responses/)
-
+* [理解执行](/build/understand-workflows/understand-executions/)
+* [手动执行、部分执行与生产执行](/build/understand-workflows/understand-executions/types-of-executions/)
+* [查看所有执行](/build/understand-workflows/understand-executions/view-all-executions/)
+* [查看单个工作流的执行](/build/understand-workflows/understand-executions/view-executions-for-a-single-workflow/)
+* [调试并重跑历史执行](/build/understand-workflows/understand-executions/debug-executions/)
+* [自定义执行数据](/build/understand-workflows/understand-executions/customize-executions-data/)
+* [流式传输实时响应](/build/understand-workflows/understand-executions/stream-real-time-responses/)

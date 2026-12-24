@@ -5,56 +5,56 @@ title: "Root"
 
 ## **`$()`** <a id="dollar"></a>
 
-**Description:** Returns the data of the specified node
+**说明**：返回指定节点的数据
 
-**Syntax:** $(nodeName)
+**语法**：$(nodeName)
 
-**Returns:** NodeData
+**返回**：NodeData
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Parameters:**
+**参数**：
 
-* `nodeName` (String) - The name of the node to retrieve data for
+* `nodeName` (String) - 要读取其数据的节点名称
 
 ## **`$binary`** <a id="dollarbinary"></a>
 
-**Description:** Returns any binary input data to the current node, for the current item. Shorthand for `$input.item.binary`.
+**说明**：返回当前节点当前条目的全部二进制输入数据。`$input.item.binary` 的简写。
 
-**Syntax:** **`$binary`**
+**语法**：**`$binary`**
 
-**Returns:** Array
+**返回**：Array
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
 ## **`$execution`** <a id="dollarexecution"></a>
 
-**Description:** Retrieve or set metadata for the current execution
+**说明**：读取或设置当前执行的元数据
 
-**Syntax:** **`$execution`**
+**语法**：**`$execution`**
 
-**Returns:** ExecData
+**返回**：ExecData
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
 ## **`$fromAI()`** <a id="dollarfromai"></a>
 
-**Description:** Use when a large language model should provide the value of a node parameter. Consider providing a description for better results.
+**说明**：当需要由大语言模型提供节点参数的取值时使用。建议提供描述以获得更好的结果。
 
-**Syntax:** $fromAI(key, description?, type?, defaultValue?)
+**语法**：$fromAI(key, description?, type?, defaultValue?)
 
-**Returns:** any
+**返回**：any
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Parameters:**
+**参数**：
 
-* `key` (String) - The name of the field to fetch. May only contain letters, numbers, underscores and hyphens.
-* `description` (String) - optional - Use to give the model more context on exactly what it should return
-* `type` (String) - optional - The type of the value to return. One of `string`, `number`, `boolean`, `json`, `date`, `datetime`. Defaults to `string`.
-* `defaultValue` (any) - optional - A value to use if the model doesn’t return the key
+* `key` (String) - 要获取的字段名。只能包含字母、数字、下划线和连字符。
+* `description` (String) - 可选 - 用于让模型更清楚地了解它应该返回什么
+* `type` (String) - 可选 - 要返回值的类型。可取 `string`、`number`、`boolean`、`json`、`date`、`datetime`。默认为 `string`。
+* `defaultValue` (any) - 可选 - 模型未返回该键时使用的取值
 
-**Examples:**
+**示例**：
 
 ```javascript
 // Ask the model to provide a name, and use it here
@@ -73,21 +73,21 @@ $fromAI('isStudent', 'Is the person a student', 'boolean', false)
 
 ## **`$if()`** <a id="dollarif"></a>
 
-**Description:** Returns one of two values depending on the `condition`. Similar to the `?` operator in JavaScript.
+**说明**：根据 `condition` 返回两个值之一。与 JavaScript 中的 `?` 运算符类似。
 
-**Syntax:** $if(condition, valueIfTrue, valueIfFalse)
+**语法**：$if(condition, valueIfTrue, valueIfFalse)
 
-**Returns:** any
+**返回**：any
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Parameters:**
+**参数**：
 
-* `condition` (Boolean) - The check to make. Should evaluate to either `true` or `false`
-* `valueIfTrue` (any) - The value to return if the condition is true
-* `valueIfFalse` (any) - The value to return if the condition is false
+* `condition` (Boolean) - 要做的判断。求值结果应为 `true` 或 `false`
+* `valueIfTrue` (any) - 条件为真时返回的值
+* `valueIfFalse` (any) - 条件为假时返回的值
 
-**Examples:**
+**示例**：
 
 ```javascript
 // Return "Good day" if time is before 5pm, otherwise "Good evening"
@@ -102,20 +102,20 @@ $if($now.hour < 10, "Good morning", $if($now.hour < 17, "Good day", "Good evenin
 
 ## **`$ifEmpty()`** <a id="dollarifempty"></a>
 
-**Description:** Returns the first parameter if it isn’t empty, otherwise returns the second parameter. The following count as empty: `""`, `[]`, `{}`, `null`, `undefined`
+**说明**：第一个参数不为空时返回它，否则返回第二个参数。以下取值算作空：`""`、`[]`、`{}`、`null`、`undefined`
 
-**Syntax:** $ifEmpty(value, valueIfEmpty)
+**语法**：$ifEmpty(value, valueIfEmpty)
 
-**Returns:** any
+**返回**：any
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Parameters:**
+**参数**：
 
-* `value` (any) - The value to return, provided it isn’t empty
-* `valueIfEmpty` (any) - What to return if `value` is empty
+* `value` (any) - 只要不为空就返回的值
+* `valueIfEmpty` (any) - `value` 为空时返回的值
 
-**Examples:**
+**示例**：
 
 ```javascript
 "Hi " + $ifEmpty(name, "there") // e.g. "Hi Nathan" or "Hi there"
@@ -123,40 +123,40 @@ $if($now.hour < 10, "Good morning", $if($now.hour < 17, "Good day", "Good evenin
 
 ## **`$input`** <a id="dollarinput"></a>
 
-**Description:** The input data of the current node
+**说明**：当前节点的输入数据
 
-**Syntax:** **`$input`**
+**语法**：**`$input`**
 
-**Returns:** NodeData
+**返回**：NodeData
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
 ## **`$itemIndex`** <a id="dollaritemindex"></a>
 
-**Description:** The position of the item currently being processed in the list of input items
+**说明**：当前正在处理的条目在输入条目列表中的位置
 
-**Syntax:** **`$itemIndex`**
+**语法**：**`$itemIndex`**
 
-**Returns:** Number
+**返回**：Number
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
 ## **`$jmespath()`** <a id="dollarjmespath"></a>
 
-**Description:** Extracts data from an object (or array of objects) using a [JMESPath](/build/code-in-n8n/use-built-in-shortcuts/jmespath/) expression. Useful for querying complex, nested objects. Returns `undefined` if the expression is invalid.
+**说明**：使用 [JMESPath](/build/code-in-n8n/use-built-in-shortcuts/jmespath/) 表达式从对象（或对象数组）中提取数据。查询复杂嵌套对象时很有用。表达式无效时返回 `undefined`。
 
-**Syntax:** $jmespath(obj, expression)
+**语法**：$jmespath(obj, expression)
 
-**Returns:** any
+**返回**：any
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Parameters:**
+**参数**：
 
-* `obj` (Object|Array) - The Object or array of Objects to retrieve data from
-* `expression` (String) - A [JMESPath expression](https://jmespath.org/examples.html) defining the data to retrieve from the object
+* `obj` (Object|Array) - 要从中读取数据的对象或对象数组
+* `expression` (String) - 定义要从对象读取哪些数据的 [JMESPath 表达式](https://jmespath.org/examples.html)
 
-**Examples:**
+**示例**：
 
 ```javascript
 data = {
@@ -230,84 +230,84 @@ $jmespath(data, 'reservations[].guests[?requirements.room==`double`].name')
 
 ## **`$json`** <a id="dollarjson"></a>
 
-**Description:** Returns the JSON input data to the current node, for the current item. Shorthand for `$input.item.json`. [More info](/build/work-with-data/understand-n8ns-data-structure/)
+**说明**：返回当前节点当前条目的 JSON 输入数据。`$input.item.json` 的简写。[更多信息](/build/work-with-data/understand-n8ns-data-structure/)
 
-**Syntax:** **`$json`**
+**语法**：**`$json`**
 
-**Returns:** Object
+**返回**：Object
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
 ## **`$max()`** <a id="dollarmax"></a>
 
-**Description:** Returns the highest of the given numbers
+**说明**：返回给定数字中的最大值
 
-**Syntax:** $max(num1, num2, …, numN)
+**语法**：$max(num1, num2, …, numN)
 
-**Returns:** Number
+**返回**：Number
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Parameters:**
+**参数**：
 
-* `num1` (Number) - The first number to compare
-* `num2` (Number) - The second number to compare
+* `num1` (Number) - 参与比较的第一个数字
+* `num2` (Number) - 参与比较的第二个数字
 
 ## **`$min()`** <a id="dollarmin"></a>
 
-**Description:** Returns the lowest of the given numbers
+**说明**：返回给定数字中的最小值
 
-**Syntax:** $min(num1, num2, …, numN)
+**语法**：$min(num1, num2, …, numN)
 
-**Returns:** Number
+**返回**：Number
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Parameters:**
+**参数**：
 
-* `num1` (Number) - The first number to compare
-* `num2` (Number) - The second number to compare
+* `num1` (Number) - 参与比较的第一个数字
+* `num2` (Number) - 参与比较的第二个数字
 
 ## **`$nodeVersion`** <a id="dollarnodeversion"></a>
 
-**Description:** The version of the current node (as displayed at the bottom of the nodes’s settings pane)
+**说明**：当前节点的版本（显示在节点设置面板底部）
 
-**Syntax:** **`$nodeVersion`**
+**语法**：**`$nodeVersion`**
 
-**Returns:** String
+**返回**：String
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
 ## **`$now`** <a id="dollarnow"></a>
 
-**Description:** A DateTime representing the current moment.
+**说明**：表示当前时刻的 DateTime。
 
-Uses the workflow’s time zone (which can be changed in the workflow settings).
+使用工作流的时区（可在工作流设置中修改）。
 
-**Syntax:** **`$now`**
+**语法**：**`$now`**
 
-**Returns:** DateTime
+**返回**：DateTime
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
 ## **`numberList()`**
 
-**Description:** Returns an array of the numbers from `start` to `end`, in steps of 1. The array includes both numbers. If `start` is higher than `end`, the array counts down.
+**说明**：返回从 `start` 到 `end`、步长为 1 的数字数组。数组同时包含这两个数字。如果 `start` 大于 `end`，数组按倒序排列。
 
-The difference between `start` and `end` must be a whole number. If it isn't, or if a value is missing or isn't a number, `numberList()` doesn't cause an error. The expression returns `undefined`.
+`start` 与 `end` 的差必须是整数。如果不是整数，或缺少取值、取值不是数字，`numberList()` 不会报错，表达式返回 `undefined`。
 
-**Syntax:** numberList(start, end)
+**语法**：numberList(start, end)
 
-**Returns:** Array
+**返回**：Array
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Parameters:**
+**参数**：
 
-* `start` (Number) - The first number in the array
-* `end` (Number) - The last number in the array
+* `start` (Number) - 数组中的第一个数字
+* `end` (Number) - 数组中的最后一个数字
 
-**Examples:**
+**示例**：
 
 ```javascript
 numberList(1, 5) //=> [1, 2, 3, 4, 5]
@@ -328,109 +328,108 @@ numberList(1.5, 5.7) //=> undefined
 
 ## **`$pageCount`** <a id="dollarpagecount"></a>
 
-**Description:** The number of results pages the node has fetched. Only available in the ‘HTTP Request’ node.
+**说明**：节点已获取的结果页数。仅在 "HTTP Request" 节点中可用。
 
-**Syntax:** **`$pageCount`**
+**语法**：**`$pageCount`**
 
-**Returns:** Number
+**返回**：Number
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
 ## **`$parameter`** <a id="dollarparameter"></a>
 
-**Description:** The configuration settings of the current node. These are the parameters you fill out within the node’s UI (e.g. its operation).
+**说明**：当前节点的配置设置。即你在该节点的 UI 中填写的参数（例如它的操作）。
 
-**Syntax:** **`$parameter`**
+**语法**：**`$parameter`**
 
-**Returns:** NodeParams
+**返回**：NodeParams
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
 ## **`$prevNode`** <a id="dollarprevnode"></a>
 
-**Description:** Information about the node that the current input came from.
+**说明**：当前输入来源节点的相关信息。
 
-When in a ‘Merge’ node, always uses the first input connector.
+在 "Merge" 节点中，总是使用第一个输入连接器。
 
-**Syntax:** **`$prevNode`**
+**语法**：**`$prevNode`**
 
-**Returns:** PrevNodeData
+**返回**：PrevNodeData
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
 ## **`$request`** <a id="dollarrequest"></a>
 
-**Description:** The request object sent during the last run of the node. Only available in the ‘HTTP Request’ node.
+**说明**：该节点上一次运行期间发送的请求对象。仅在 "HTTP Request" 节点中可用。
 
-**Syntax:** **`$request`**
+**语法**：**`$request`**
 
-**Returns:** Object
+**返回**：Object
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
 ## **`$response`** <a id="dollarresponse"></a>
 
-**Description:** The response returned by the last HTTP call. Only available in the ‘HTTP Request’ node.
+**说明**：最近一次 HTTP 调用返回的响应。仅在 "HTTP Request" 节点中可用。
 
-**Syntax:** **`$response`**
+**语法**：**`$response`**
 
-**Returns:** HTTPResponse
+**返回**：HTTPResponse
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
 ## **`$runIndex`** <a id="dollarrunindex"></a>
 
-**Description:** The index of the current run of the current node execution. Starts at 0.
+**说明**：当前节点执行中本轮运行的索引。从 0 开始。
 
-**Syntax:** **`$runIndex`**
+**语法**：**`$runIndex`**
 
-**Returns:** Number
+**返回**：Number
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
 ## **`$secrets`** <a id="dollarsecrets"></a>
 
-**Description:** The secrets from an [external secrets vault](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/external-secrets/), if configured. Secret values are never displayed to the user. Only available in credential fields.
+**说明**：来自[外部密钥存储库](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/external-secrets/)的密钥（如已配置）。密钥值永远不会展示给用户。仅在凭据字段中可用。
 
-**Syntax:** **`$secrets`**
+**语法**：**`$secrets`**
 
-**Returns:** Object
+**返回**：Object
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
 ## **`$today`** <a id="dollartoday"></a>
 
-**Description:** A DateTime representing midnight at the start of the current day.
+**说明**：表示当天开始时刻（午夜）的 DateTime。
 
-Uses the instance’s time zone (unless overridden in the workflow’s settings).
+使用实例的时区（除非在工作流设置中覆盖）。
 
-**Syntax:** **`$today`**
+**语法**：**`$today`**
 
-**Returns:** DateTime
+**返回**：DateTime
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
 ## **`$vars`** <a id="dollarvars"></a>
 
-**Description:** The [variables](/build/code-in-n8n/define-custom-variables/) available to the workflow
+**说明**：工作流可用的[变量](/build/code-in-n8n/define-custom-variables/)
 
-**Syntax:** **`$vars`**
+**语法**：**`$vars`**
 
-**Returns:** Object
+**返回**：Object
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
 ## **`$workflow`** <a id="dollarworkflow"></a>
 
-**Description:** Information about the current workflow
+**说明**：当前工作流的相关信息
 
-**Syntax:** **`$workflow`**
+**语法**：**`$workflow`**
 
-**Returns:** WorkflowData
+**返回**：WorkflowData
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-## Related resources
+## 相关资源
 
-* [Expression reference](/build/work-with-data/transform-data/expression-reference/)
-
+* [表达式参考](/build/work-with-data/transform-data/expression-reference/)

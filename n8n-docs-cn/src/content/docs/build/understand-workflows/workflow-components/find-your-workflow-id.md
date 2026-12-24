@@ -1,21 +1,20 @@
 ---
-title: "Find your workflow ID"
-description: "Find your workflow ID."
+title: "查找工作流 ID"
+description: "查找你的工作流 ID。"
 ---
 
 
-Find your workflow ID.
+查找你的工作流 ID。
 
-Your workflow ID is available in:
+你可以在以下位置找到工作流 ID：
 
-* The URL of the open workflow.
-* The workflow settings title.
+* 打开的工作流的 URL。
+* 工作流设置的标题。
 
-## Related resources
+## 相关资源
 
-* [Workflow components](/build/understand-workflows/workflow-components/)
-* [Work with nodes](/build/understand-workflows/workflow-components/work-with-nodes/)
-* [Connect nodes together](/build/understand-workflows/workflow-components/connect-nodes-together/)
-* [Add notes and documentation](/build/understand-workflows/workflow-components/add-notes-and-documentation/)
-* [Canvas Groups](/build/understand-workflows/workflow-components/canvas-groups/)
-
+* [工作流组件](/build/understand-workflows/workflow-components/)
+* [使用节点](/build/understand-workflows/workflow-components/work-with-nodes/)
+* [连接节点](/build/understand-workflows/workflow-components/connect-nodes-together/)
+* [添加注释与文档](/build/understand-workflows/workflow-components/add-notes-and-documentation/)
+* [画布分组](/build/understand-workflows/workflow-components/canvas-groups/)

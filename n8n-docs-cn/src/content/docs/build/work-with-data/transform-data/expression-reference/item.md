@@ -5,25 +5,24 @@ title: "Item"
 
 ## `$item`.**`binary`** <a id="dollaritembinary"></a>
 
-**Description:** Returns any binary data the item contains
+**说明**：返回条目包含的所有二进制数据
 
-**Syntax:** `$item`.`$item`.**`binary`**
+**语法**：`$item`.`$item`.**`binary`**
 
-**Returns:** Array
+**返回**：Array
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
 ## `$item`.**`json`** <a id="dollaritemjson"></a>
 
-**Description:** Returns the JSON data the item contains. [More info](/build/work-with-data/understand-n8ns-data-structure/)
+**说明**：返回条目包含的 JSON 数据。[更多信息](/build/work-with-data/understand-n8ns-data-structure/)
 
-**Syntax:** `$item`.`$item`.**`json`**
+**语法**：`$item`.`$item`.**`json`**
 
-**Returns:** Object
+**返回**：Object
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-## Related resources
+## 相关资源
 
-* [Expression reference](/build/work-with-data/transform-data/expression-reference/)
-
+* [表达式参考](/build/work-with-data/transform-data/expression-reference/)

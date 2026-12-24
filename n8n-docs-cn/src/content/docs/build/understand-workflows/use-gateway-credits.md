@@ -1,85 +1,84 @@
 ---
-title: "Use Gateway credits"
-description: "Run AI models and third-party services in your n8n workflows with Gateway credits instead of setting up your own credentials."
+title: "使用网关额度"
+description: "在 n8n 工作流中用网关额度（Gateway credits）运行 AI 模型和第三方服务，无需自行配置凭据。"
 ---
 
 
-Run AI models and third-party services in your n8n workflows with Gateway credits instead of setting up your own credentials.
+在 n8n 工作流中用网关额度（Gateway credits）运行 AI 模型和第三方服务，无需自行配置凭据。
 
-Gateway credits let you run supported AI models and third-party services in your workflows without creating provider accounts or setting up [credentials](/build/understand-workflows/create-and-edit-credentials/). n8n routes the requests through its own gateway and bills the usage from your instance's prepaid credit balance. For how billing works, refer to [Gateway credits](/deploy/use-n8n-cloud/gateway-credits/).
+借助网关额度，你可以在工作流中运行受支持的 AI 模型和第三方服务，而无需注册服务商账号或配置[凭据](/build/understand-workflows/create-and-edit-credentials/)。n8n 会通过自己的网关转发请求，并从实例预充值的额度余额中扣费。计费方式详见[网关额度](/deploy/use-n8n-cloud/gateway-credits/)。
 
-Gateway credits don't pay for [n8n Assistant](/build/ways-of-building-workflows/n8n-assistant/), which uses separate [Assistant credits](/deploy/use-n8n-cloud/assistant-credits/).
+网关额度不能用于支付 [n8n Assistant](/build/ways-of-building-workflows/n8n-assistant/)，后者使用独立的 [Assistant 额度](/deploy/use-n8n-cloud/assistant-credits/)。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Gateway credits are available on:
+网关额度在以下版本可用：
 
-* **n8n Cloud:** Starter, Pro
+* **n8n Cloud**：Starter、Pro
 
-They aren't available on n8n Cloud Enterprise or self-hosted n8n. Gateway credits are available from n8n 2.36.0. Free trials include Gateway credits, but you can't top up until you upgrade to a paid plan.
+n8n Cloud 企业版（Enterprise）和自托管 n8n 不提供此功能。网关额度自 n8n 2.36.0 起可用。免费试用包含网关额度，但在升级到付费套餐前无法充值。
 :::
 
-## Use Gateway credits on a node
+## 在节点上使用网关额度
 
-On a supported node, the credential field offers Gateway credits alongside your own credentials:
+在受支持的节点上，凭据字段会同时提供网关额度和你自己的凭据：
 
-1. Open the node's settings.
-2. In the credential field, select **Use Gateway credits**. The option shows your remaining balance.
-3. Configure the rest of the node as usual, then run it.
+1. 打开节点设置。
+2. 在凭据字段中选择**使用网关额度**（Use Gateway credits）。该选项会显示你的剩余余额。
+3. 像平常一样配置节点的其余部分，然后运行它。
 
-That's the whole setup: no provider sign-up, no API key. n8n deducts the cost of each request from your balance at the rates on the [service pricing page](https://app.n8n.cloud/service-pricing).
+这就是全部配置：无需注册服务商，无需 API 密钥。n8n 会按[服务定价页面](https://app.n8n.cloud/service-pricing)上的费率，从你的余额中扣除每次请求的费用。
 
-To use your own account instead, select **Use my own credential** and pick or create a credential. You choose per node, so one workflow can mix Gateway credits on one node with your own credentials on another.
+如果你想改用自己的账号，请选择**使用我自己的凭据**（Use my own credential），然后选择或创建一个凭据。你可以按节点分别选择，所以同一个工作流可以在一个节点上用网关额度、在另一个节点上用自己的凭据。
 
-## Find supported nodes
+## 查找受支持的节点
 
-The nodes panel highlights what you can run with Gateway credits:
+节点面板会突出显示哪些内容可以用网关额度运行：
 
-* The **Included in n8n** section at the top of the AI model and tool lists shows supported nodes, with your remaining balance in the section header.
-* Supported nodes show a credits tag in search results.
+* AI 模型和工具列表顶部的**包含于 n8n**（Included in n8n）分区会列出受支持的节点，分区标题中还会显示你的剩余余额。
+* 受支持的节点会在搜索结果中显示额度标签。
 
-The tag and section header read either **Gateway credits** or **Free credits**, depending on whether you've already topped up.
+标签和分区标题会显示**网关额度**（Gateway credits）或**免费额度**（Free credits），取决于你是否已经充值过。
 
-The catalogue of supported services and models grows over time. For the current list, check the [service pricing page](https://app.n8n.cloud/service-pricing).
+受支持的服务和模型目录会不断扩充。最新列表请查看[服务定价页面](https://app.n8n.cloud/service-pricing)。
 
-## Unsupported operations
+## 不受支持的操作
 
-Some nodes support Gateway credits for part of what they do. When you use Gateway credits on such a node, n8n hides the unsupported operations. If a node already has an unsupported operation selected when you switch it to Gateway credits, n8n keeps the operation and shows a warning instead. If you need an operation that isn't supported, switch that node to **Use my own credential**.
+有些节点只对其中一部分功能支持网关额度。当你在这样的节点上使用网关额度时，n8n 会隐藏不受支持的操作。如果该节点在你切换到网关额度时已选中某个不受支持的操作，n8n 会保留该操作并显示警告。如果你需要的是不受支持的操作，请把这个节点切换为**使用我自己的凭据**。
 
-## When your balance runs out
+## 余额用尽时
 
-Nodes using Gateway credits fail when your instance's balance reaches zero. The instance owner can [top up the balance](/deploy/use-n8n-cloud/gateway-credits/top-up-gateway-credits/) or set up auto top-up, and can [track spend by model or workflow](/deploy/use-n8n-cloud/gateway-credits/track-gateway-credit-spend/) in the n8n Cloud console. You can also switch the affected nodes to your own credentials at any time.
+当实例余额降为零时，使用网关额度的节点会执行失败。实例所有者可以[充值余额](/deploy/use-n8n-cloud/gateway-credits/top-up-gateway-credits/)或设置自动充值，还可以在 n8n Cloud 控制台中[按模型或工作流跟踪消费](/deploy/use-n8n-cloud/gateway-credits/track-gateway-credit-spend/)。你也可以随时把受影响的节点切换回自己的凭据。
 
-## Gateway credits versus your own API keys
+## 网关额度与你自己的 API 密钥的对比
 
-Both approaches run the same nodes. The differences are in setup, billing, and coverage:
+两种方式运行的节点完全相同，区别在于配置、计费和覆盖范围：
 
-|                  | Gateway credits                                                                                                                       | Your own API keys                                                                            |
+|                  | 网关额度                                                                                                                       | 你自己的 API 密钥                                                                            |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| Setup            | None: select and run                                                                                                                  | Create a provider account, generate a key, add a credential                                  |
-| Billing          | One prepaid balance across all supported services, billed by n8n                                                                      | Separate billing per provider, at your own rates and terms                                   |
-| Coverage         | Supported services and models only                                                                                                    | Any service or model n8n integrates with, including your own plan's rate limits and features |
-| Spend visibility | One [spend view](/deploy/use-n8n-cloud/gateway-credits/track-gateway-credit-spend/) by model and workflow in n8n | Each provider's own dashboard                                                                |
+| 配置            | 无需配置：选择即可运行                                                                                                                  | 注册服务商账号、生成密钥、添加凭据                                  |
+| 计费          | 一个预充值余额覆盖所有受支持服务，由 n8n 统一计费                                                                      | 每个服务商单独计费，费率与条款由服务商决定                                   |
+| 覆盖范围         | 仅限受支持的服务和模型                                                                                                    | n8n 集成的任何服务或模型，同时沿用你自己的套餐的速率限制和功能 |
+| 消费可见性 | n8n 中一个按模型和工作流划分的[消费视图](/deploy/use-n8n-cloud/gateway-credits/track-gateway-credit-spend/) | 各服务商自己的控制台                                                                |
 
-You can switch a node between the two at any time without rebuilding the workflow.
+你可以随时在两种方式之间切换某个节点，无需重建工作流。
 
-## Control Gateway credits on your instance
+## 在实例上控制网关额度
 
-Instance owners can turn Gateway credits off for everyone on the instance:
+实例所有者可以为一个实例上的所有人关闭网关额度：
 
-1. Open the [Cloud console](/deploy/use-n8n-cloud/use-the-cloud-console/) and select **Instance settings**.
-2. In the **Runtime** section, turn off **Gateway credits**.
-3. Select **Save and restart** in the bar at the bottom of the page. Your instance restarts to apply the change, and is offline until the restart completes.
+1. 打开 [Cloud 控制台](/deploy/use-n8n-cloud/use-the-cloud-console/)并选择**实例设置**（Instance settings）。
+2. 在**运行时**（Runtime）分区中，关闭**网关额度**（Gateway credits）。
+3. 在页面底部的栏中选择**保存并重启**（Save and restart）。实例会重启以应用更改，并在重启完成前处于离线状态。
 
-When it's off, the Gateway credits option doesn't appear on nodes for anyone on the instance.
+关闭后，网关额度选项不会出现在该实例上任何人的节点中。
 
-## Related resources
+## 相关资源
 
-* [Understand workflows](/build/understand-workflows/)
-* [Create and run workflows](/build/understand-workflows/create-and-run-workflows/)
-* [Save and publish workflows](/build/understand-workflows/save-and-publish-workflows/)
-* [Create and edit credentials](/build/understand-workflows/create-and-edit-credentials/)
-* [Workflow components](/build/understand-workflows/workflow-components/)
-* [Understand executions](/build/understand-workflows/understand-executions/)
-
+* [理解工作流](/build/understand-workflows/)
+* [创建并运行工作流](/build/understand-workflows/create-and-run-workflows/)
+* [保存并发布工作流](/build/understand-workflows/save-and-publish-workflows/)
+* [创建并编辑凭据](/build/understand-workflows/create-and-edit-credentials/)
+* [工作流组件](/build/understand-workflows/workflow-components/)
+* [理解执行](/build/understand-workflows/understand-executions/)

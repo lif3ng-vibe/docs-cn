@@ -5,35 +5,34 @@ title: "Workflowdata"
 
 ## `$workflow`.**`active`** <a id="dollarworkflowactive"></a>
 
-**Description:** Whether the workflow is active
+**说明**：工作流是否已激活
 
-**Syntax:** `$workflow`.`$workflow`.**`active`**
+**语法**：`$workflow`.`$workflow`.**`active`**
 
-**Returns:** Boolean
+**返回**：Boolean
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
 ## `$workflow`.**`id`** <a id="dollarworkflowid"></a>
 
-**Description:** The workflow ID. Can also be found in the workflow’s URL.
+**说明**：工作流 ID。也可以在工作流的 URL 中找到。
 
-**Syntax:** `$workflow`.`$workflow`.**`id`**
+**语法**：`$workflow`.`$workflow`.**`id`**
 
-**Returns:** String
+**返回**：String
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
 ## `$workflow`.**`name`** <a id="dollarworkflowname"></a>
 
-**Description:** The name of the workflow, as shown at the top of the editor
+**说明**：工作流的名称，显示在编辑器顶部
 
-**Syntax:** `$workflow`.`$workflow`.**`name`**
+**语法**：`$workflow`.`$workflow`.**`name`**
 
-**Returns:** String
+**返回**：String
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-## Related resources
+## 相关资源
 
-* [Expression reference](/build/work-with-data/transform-data/expression-reference/)
-
+* [表达式参考](/build/work-with-data/transform-data/expression-reference/)

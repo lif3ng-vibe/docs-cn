@@ -5,19 +5,19 @@ title: "Customdata"
 
 ## `$execution.customData`.**`get()`** <a id="dollarexecutioncustomdataget"></a>
 
-**Description:** Returns the custom execution data stored under the given key. [More info](/build/understand-workflows/understand-executions/customize-executions-data/)
+**说明**：返回存储在给定键下的自定义执行数据。[更多信息](/build/understand-workflows/understand-executions/customize-executions-data/)
 
-**Syntax:** `$execution.customData`.get(key)
+**语法**：`$execution.customData`.get(key)
 
-**Returns:** String
+**返回**：String
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Parameters:**
+**参数**：
 
-* `key` (String) - The key (identifier) under which the data is stored
+* `key` (String) - 存储数据所用的键（标识符）
 
-**Examples:**
+**示例**：
 
 ```javascript
 // Get the user's email (which was previously stored)
@@ -26,15 +26,15 @@ $execution.customData.get("user_email") //=> "me@example.com"
 
 ## `$execution.customData`.**`getAll()`** <a id="dollarexecutioncustomdatagetall"></a>
 
-**Description:** Returns all the key-value pairs of custom data that have been set in the current execution. [More info](/build/understand-workflows/understand-executions/customize-executions-data/)
+**说明**：返回当前执行中已设置的全部自定义数据键值对。[更多信息](/build/understand-workflows/understand-executions/customize-executions-data/)
 
-**Syntax:** `$execution.customData`.getAll()
+**语法**：`$execution.customData`.getAll()
 
-**Returns:** Object
+**返回**：Object
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Examples:**
+**示例**：
 
 ```javascript
 $execution.customData.getAll() //=> {"user_email": "me@example.com", "id": 1234}
@@ -42,18 +42,18 @@ $execution.customData.getAll() //=> {"user_email": "me@example.com", "id": 1234}
 
 ## `$execution.customData`.**`set()`** <a id="dollarexecutioncustomdataset"></a>
 
-**Description:** Stores custom execution data under the key specified. Use this to easily filter executions by this data. [More info](/build/understand-workflows/understand-executions/customize-executions-data/)
+**说明**：把自定义执行数据存储到指定键下。用它即可轻松按这些数据过滤执行。[更多信息](/build/understand-workflows/understand-executions/customize-executions-data/)
 
-**Syntax:** `$execution.customData`.set(key, value)
+**语法**：`$execution.customData`.set(key, value)
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Parameters:**
+**参数**：
 
-* `key` (String) - The key (identifier) under which the data is stored
-* `value` (String) - The data to store
+* `key` (String) - 存储数据所用的键（标识符）
+* `value` (String) - 要存储的数据
 
-**Examples:**
+**示例**：
 
 ```javascript
 // Store the user's email, to easily retrieve all execs related to that user later
@@ -62,23 +62,22 @@ $execution.customData.set("user_email", "me@example.com")
 
 ## `$execution.customData`.**`setAll()`** <a id="dollarexecutioncustomdatasetall"></a>
 
-**Description:** Sets multiple key-value pairs of custom data for the execution. Use this to easily filter executions by this data. [More info](/build/understand-workflows/understand-executions/customize-executions-data/)
+**说明**：为执行设置多个自定义数据键值对。用它即可轻松按这些数据过滤执行。[更多信息](/build/understand-workflows/understand-executions/customize-executions-data/)
 
-**Syntax:** `$execution.customData`.setAll(obj)
+**语法**：`$execution.customData`.setAll(obj)
 
-**Source:** Custom n8n functionality
+**来源**：n8n 自定义功能
 
-**Parameters:**
+**参数**：
 
-* `obj` (Object) - A JavaScript object containing key-value pairs of the data to set
+* `obj` (Object) - 一个 JavaScript 对象，包含要设置的键值对数据
 
-**Examples:**
+**示例**：
 
 ```javascript
 $execution.customData.setAll({"user_email": "me@example.com", "id": 1234})
 ```
 
-## Related resources
+## 相关资源
 
-* [Expression reference](/build/work-with-data/transform-data/expression-reference/)
-
+* [表达式参考](/build/work-with-data/transform-data/expression-reference/)

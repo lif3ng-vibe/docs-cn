@@ -1,57 +1,56 @@
 ---
-title: "Work with files and images"
-description: "Understand and use binary data in n8n."
+title: "处理文件与图片"
+description: "理解并使用 n8n 中的二进制数据。"
 ---
 
 
-Understand and use binary data in n8n.
+理解并使用 n8n 中的二进制数据。
 
-Binary data is any file-type data, such as image files or documents.
+二进制数据（binary data）是任何文件类型的数据，例如图片文件或文档。
 
-This page collects resources relating to binary data in n8n.
+本页汇总了与 n8n 二进制数据相关的资源。
 
-## Working with binary data in your workflows <a id="working-with-binary-data-in-your-workflows"></a>
+## 在工作流中处理二进制数据 <a id="working-with-binary-data-in-your-workflows"></a>
 
-You can process binary data in n8n workflows. n8n provides nodes to help you work with binary data. You can also use code.
+你可以在 n8n 工作流中处理二进制数据。n8n 提供了帮助你处理二进制数据的节点，你也可以使用代码。
 
-### Nodes <a id="nodes"></a>
+### 节点 <a id="nodes"></a>
 
-There are three key nodes dedicated to handling binary data files:
+有三个专门处理二进制数据文件的关键节点：
 
-* [Convert to File](/integrations/builtin/core-nodes/n8n-nodes-base-converttofile/) to take input data and output it as a file.
-* [Extract From File](/integrations/builtin/core-nodes/n8n-nodes-base-extractfromfile/) to get data from a binary format and convert it to JSON.
-* [Read/Write Files from Disk](/integrations/builtin/core-nodes/n8n-nodes-base-readwritefile/) to read and write files from/to the machine where n8n is running.
+* [Convert to File](/integrations/builtin/core-nodes/n8n-nodes-base-converttofile/)：把输入数据输出为文件。
+* [Extract From File](/integrations/builtin/core-nodes/n8n-nodes-base-extractfromfile/)：从二进制格式中取出数据并转换为 JSON。
+* [Read/Write Files from Disk](/integrations/builtin/core-nodes/n8n-nodes-base-readwritefile/)：在运行 n8n 的机器上读写文件。
 
-There are separate nodes for working with XML and HTML data:
+还有专门处理 XML 和 HTML 数据的节点：
 
 * [HTML](/integrations/builtin/core-nodes/n8n-nodes-base-html/)
 * [XML](/integrations/builtin/core-nodes/n8n-nodes-base-xml/)
 
-And nodes for performing common tasks:
+以及执行常见任务的节点：
 
 * [Compression](/integrations/builtin/core-nodes/n8n-nodes-base-compression/)
 * [Edit Image](/integrations/builtin/core-nodes/n8n-nodes-base-editimage/)
 * [FTP](/integrations/builtin/core-nodes/n8n-nodes-base-ftp/)
 
-You can trigger a workflow based on changes to a local file using the [Local File trigger](/integrations/builtin/core-nodes/n8n-nodes-base-localfiletrigger/).
+你可以使用 [Local File trigger](/integrations/builtin/core-nodes/n8n-nodes-base-localfiletrigger/) 基于本地文件的变更触发工作流。
 
-To split or concatenate binary data items, use the [data transformation nodes](/build/work-with-data/expressions-versus-data-nodes/#other-data-transformation-nodes).
+要拆分或拼接二进制数据条目，请使用[数据变换节点](/build/work-with-data/expressions-versus-data-nodes/#other-data-transformation-nodes)。
 
-### Code <a id="code"></a>
+### 代码 <a id="code"></a>
 
-You can use the [Code node](/build/code-in-n8n/using-the-code-node/) to manipulate binary data in your workflows. For example, [Get the binary data buffer](/build/code-in-n8n/cookbook/code-node/get-the-binary-data-buffer/): get the binary data available in your workflow.
+你可以使用 [Code 节点](/build/code-in-n8n/using-the-code-node/)在工作流中处理二进制数据。例如，[获取二进制数据缓冲区](/build/code-in-n8n/cookbook/code-node/get-the-binary-data-buffer/)：获取工作流中可用的二进制数据。
 
-## Configure binary data mode when self-hosting <a id="configure-binary-data-mode-when-self-hosting"></a>
+## 自托管时配置二进制数据模式 <a id="configure-binary-data-mode-when-self-hosting"></a>
 
-You can configure how your self-hosted n8n instance handles binary data using the [Binary data environment variables](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/binary-data/). This includes tasks such as setting the storage path and choosing how to store binary data.
+你可以使用[二进制数据环境变量](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/binary-data/)配置自托管 n8n 实例处理二进制数据的方式，包括设置存储路径、选择二进制数据的存储方式等任务。
 
-Your configuration affects how well n8n scales: [Scaling | Binary data filesystem mode](/deploy/host-n8n/configure-n8n/scaling/handle-binary-data/).
+你的配置会影响 n8n 的扩展能力：[扩展 | 二进制数据文件系统模式](/deploy/host-n8n/configure-n8n/scaling/handle-binary-data/)。
 
-Reading and writing binary files can have security implications. If you want to disable reading and writing binary data, use the `NODES_EXCLUDE` environment variable. Refer to [Environment variables | Nodes](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/nodes/) for more information.
+读写二进制文件可能带来安全隐患。如果你想禁用二进制数据的读取和写入，请使用 `NODES_EXCLUDE` 环境变量。更多信息请参考[环境变量 | Nodes](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/nodes/)。
 
-## Related resources
+## 相关资源
 
-* [Handle special data types](/build/work-with-data/handle-special-data-types/)
-* [Work with dates and times](/build/work-with-data/handle-special-data-types/work-with-dates-and-times/)
-* [Query JSON data](/build/work-with-data/handle-special-data-types/query-json-data/)
-
+* [处理特殊数据类型](/build/work-with-data/handle-special-data-types/)
+* [处理日期与时间](/build/work-with-data/handle-special-data-types/work-with-dates-and-times/)
+* [查询 JSON 数据](/build/work-with-data/handle-special-data-types/query-json-data/)

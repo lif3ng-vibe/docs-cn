@@ -1,18 +1,18 @@
 ---
-title: "Accessing linked items in the Code node"
+title: "在 Code 节点中访问关联条目"
 description: "How to use \\`(\"\\<node-name>\").itemMatching(currentNodeinputIndex)\\`"
 ---
 
 
 How to use \`("\<node-name>").itemMatching(currentNodeinputIndex)\`
 
-Every item in a node's input data links back to the items used in previous nodes to generate it. This is useful if you need to retrieve linked items from further back than the immediate previous node.
+节点输入数据中的每个条目都链接回先前节点中生成它所用的那些条目。当你需要取回比紧邻的前一个节点更早的关联条目时，这一点非常有用。
 
-To access the linked items from earlier in the workflow, use `("<node-name>").itemMatching(currentNodeinputIndex)`.
+要访问工作流中更早的关联条目，请使用 `("<node-name>").itemMatching(currentNodeinputIndex)`。
 
-For example, consider a workflow that does the following:
+举个例子，假设有一个工作流执行以下操作：
 
-1. The Customer Datastore node generates example data:
+1. Customer Datastore 节点生成示例数据：
 
    ```json
    [
@@ -35,7 +35,7 @@ For example, consider a workflow that does the following:
    	...
    ]
    ```
-2. The Edit Fields node simplifies this data:
+2. Edit Fields 节点对数据做简化：
 
    ```json
    [
@@ -48,7 +48,7 @@ For example, consider a workflow that does the following:
        ...
    ]
    ```
-3. The Code node restores the email address to the correct person:
+3. Code 节点把邮箱地址恢复到对应的人：
 
    ```json
    [
@@ -64,7 +64,7 @@ For example, consider a workflow that does the following:
    ]
    ```
 
-The Code node does this using the following code:
+Code 节点使用的代码如下：
 
 **JavaScript**
 
@@ -88,13 +88,12 @@ return _input.all();
 ```
 
 
-You can view and download the example workflow from [n8n website | itemMatching usage example](https://n8n.io/workflows/1966-itemmatching-usage-example/).
+你可以在 [n8n website | itemMatching usage example](https://n8n.io/workflows/1966-itemmatching-usage-example/) 查看并下载该示例工作流。
 
-## Related resources
+## 相关资源
 
-* [Link data items](/build/work-with-data/reference-data/link-data-items/)
-* [How items link through workflows](/build/work-with-data/reference-data/link-data-items/how-items-link-through-workflows/)
-* [Preserving linking in the Code node](/build/work-with-data/reference-data/link-data-items/preserving-linking-in-the-code-node/)
-* [Item linking errors](/build/work-with-data/reference-data/link-data-items/item-linking-errors/)
-* [Item linking for node creators](/build/work-with-data/reference-data/link-data-items/item-linking-for-node-creators/)
-
+* [链接数据条目](/build/work-with-data/reference-data/link-data-items/)
+* [条目如何在各工作流之间建立关联](/build/work-with-data/reference-data/link-data-items/how-items-link-through-workflows/)
+* [在 Code 节点中保留关联关系](/build/work-with-data/reference-data/link-data-items/preserving-linking-in-the-code-node/)
+* [条目关联错误](/build/work-with-data/reference-data/link-data-items/item-linking-errors/)
+* [面向节点创作者的条目关联](/build/work-with-data/reference-data/link-data-items/item-linking-for-node-creators/)
