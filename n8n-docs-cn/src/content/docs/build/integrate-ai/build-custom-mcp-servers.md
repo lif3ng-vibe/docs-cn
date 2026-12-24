@@ -203,7 +203,7 @@ The steps are the same as on the share page. See [Connect an AI client to a cust
 
 ## Share a server
 
-Open the server's **Options menu** <img src="https://3488703508-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FrPN1zU5jaYNvwH7RzxqA%2Fuploads%2Fgit-blob-f19a4d097d364587b73864eaed77b12bfd8f516b%2Fthree-dot-options-menu.png?alt=media" alt="Options menu icon" data-size="line">, then select **Copy share link**. Send the link to the project's members. You can share a server after you add one or more tools.
+Open the server's **Options menu** <img src="/img/ZW51LnBuZw-three-dot-options-menu.png" alt="Options menu icon" data-size="line">, then select **Copy share link**. Send the link to the project's members. You can share a server after you add one or more tools.
 
 The share page shows the server's name, its tools, its URL, and the setup steps for each AI client. People who aren't signed in to n8n see a message that they must sign in. Only members of the project can connect. For a personal project, only the owner can connect.
 
@@ -232,7 +232,7 @@ n8n refuses the connection in these cases:
 
 ## Manage who can connect
 
-The **Access** tab of a server lists each person who connected, with their client, **First use**, and **Last use**. Open the person's **Options menu** <img src="https://3488703508-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FrPN1zU5jaYNvwH7RzxqA%2Fuploads%2Fgit-blob-f19a4d097d364587b73864eaed77b12bfd8f516b%2Fthree-dot-options-menu.png?alt=media" alt="Options menu icon" data-size="line"> for these actions:
+The **Access** tab of a server lists each person who connected, with their client, **First use**, and **Last use**. Open the person's **Options menu** <img src="/img/ZW51LnBuZw-three-dot-options-menu.png" alt="Options menu icon" data-size="line"> for these actions:
 
 | Action             | What it does                                                                                                |
 | ------------------ | ----------------------------------------------------------------------------------------------------------- |
@@ -254,7 +254,7 @@ Filter the log by tool, person, status, or start time. Select **View execution**
 
 ## Rename, change the URL, or delete a server
 
-Open the server's **Options menu** <img src="https://3488703508-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FrPN1zU5jaYNvwH7RzxqA%2Fuploads%2Fgit-blob-f19a4d097d364587b73864eaed77b12bfd8f516b%2Fthree-dot-options-menu.png?alt=media" alt="Options menu icon" data-size="line">:
+Open the server's **Options menu** <img src="/img/ZW51LnBuZw-three-dot-options-menu.png" alt="Options menu icon" data-size="line">:
 
 * **Rename**: change the name. To change the URL too, select **Change the URL too**. The old URL stays reserved and stops working. Each person who connected must add the new URL and sign in again. n8n shows how many people this affects.
 * **Delete**: AI clients lose access to the tools now. The URL stays reserved while the project exists. You can't undo this.

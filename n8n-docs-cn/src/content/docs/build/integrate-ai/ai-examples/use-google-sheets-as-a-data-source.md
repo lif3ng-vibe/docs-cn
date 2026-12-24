@@ -683,7 +683,7 @@ To load the template into your n8n instance:
 
 1. Download the workflow JSON file.
 2. Open a new workflow in your n8n instance.
-3. Copy in the JSON, or select **Workflow menu** <img src="https://2738857267-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FGixZThfitWP21x2gQFpD%2Fuploads%2Fgit-blob-513566d28f893c602d89d96c0a06037329725e61%2Fthree-dots-horizontal.png?alt=media" alt="Workflow menu icon" data-size="line"> > **Import JSON**.
+3. Copy in the JSON, or select **Workflow menu** <img src="/img/50YWwucG5n-three-dots-horizontal.png" alt="Workflow menu icon" data-size="line"> > **Import JSON**.
 
 The example workflows use Sticky Notes to guide you:
 

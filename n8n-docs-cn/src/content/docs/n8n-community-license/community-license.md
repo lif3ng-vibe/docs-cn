@@ -1,108 +1,107 @@
 ---
-title: "Community license"
+title: "社区版许可证"
 ---
 
 
 :::note
-**Proprietary licenses for Enterprise**
+**面向企业版的专有许可证**
 
-Proprietary licenses are available for enterprise customers. [Get in touch](mailto:license@n8n.io) for more information.
+企业版客户可以获得专有许可证。[联系我们](mailto:license@n8n.io)了解更多信息。
 :::
 
-n8n's [Sustainable Use License](https://github.com/n8n-io/n8n/blob/master/LICENSE.md) and [n8n Enterprise License](https://github.com/n8n-io/n8n/blob/master/LICENSE_EE.md) are based on the [fair-code](https://faircode.io/) model. More guidance is available in our [License FAQs](/n8n-community-license/community-license/license-faq/).
+n8n 的[可持续使用许可证](https://github.com/n8n-io/n8n/blob/master/LICENSE.md)（Sustainable Use License）和[n8n 企业版许可证](https://github.com/n8n-io/n8n/blob/master/LICENSE_EE.md)基于 [fair-code](https://faircode.io/) 模式。更多指引请见我们的[许可证常见问题](/n8n-community-license/community-license/license-faq/)。
 
-## What license do you use? <a id="what-license-do-you-use"></a>
+## n8n 使用什么许可证？ <a id="what-license-do-you-use"></a>
 
-n8n uses the [Sustainable Use License](https://github.com/n8n-io/n8n/blob/master/LICENSE.md) and [n8n Enterprise License](https://github.com/n8n-io/n8n/blob/master/LICENSE_EE.md). These licenses are based on the [fair-code](https://faircode.io/) model.
+n8n 使用[可持续使用许可证](https://github.com/n8n-io/n8n/blob/master/LICENSE.md)和[n8n 企业版许可证](https://github.com/n8n-io/n8n/blob/master/LICENSE_EE.md)。这些许可证基于 [fair-code](https://faircode.io/) 模式。
 
-## What source code is covered by the Sustainable Use License? <a id="what-source-code-is-covered-by-the-sustainable-use-license"></a>
+## 可持续使用许可证涵盖哪些源代码？ <a id="what-source-code-is-covered-by-the-sustainable-use-license"></a>
 
-The [Sustainable Use License](https://github.com/n8n-io/n8n/blob/master/LICENSE.md) applies to all our source code hosted in our [main GitHub repository](https://github.com/n8n-io/n8n) except:
+[可持续使用许可证](https://github.com/n8n-io/n8n/blob/master/LICENSE.md)适用于托管在[主 GitHub 仓库](https://github.com/n8n-io/n8n)中的全部源代码，但以下除外：
 
-* Content of branches other than master.
-* Source code files that contain `.ee.` in their file name. These are licensed under the [n8n Enterprise License](https://github.com/n8n-io/n8n/blob/master/LICENSE_EE.md).
+* master 以外分支的内容。
+* 文件名中包含 `.ee.` 的源代码文件。这些文件基于[n8n 企业版许可证](https://github.com/n8n-io/n8n/blob/master/LICENSE_EE.md)授权。
 
-## What is the Sustainable Use License? <a id="what-is-the-sustainable-use-license"></a>
+## 什么是可持续使用许可证？ <a id="what-is-the-sustainable-use-license"></a>
 
-The Sustainable Use License is a fair-code software license created by n8n in 2022. You can read more about why we did this here. The license allows you the free right to use, modify, create derivative works, and redistribute, with three limitations:
+可持续使用许可证是 n8n 于 2022 年创建的一种 fair-code 软件许可证。你可以在这里进一步了解我们这样做的原因。该许可证允许你自由使用、修改、创作衍生作品并再分发，但有三项限制：
 
-* You may use or modify the software only for your own internal business purposes or for non-commercial or personal use.
-* You may distribute the software or provide it to others only if you do so free of charge for non-commercial purposes.
-* You may not alter, remove, or obscure any licensing, copyright, or other notices of the licensor in the software. Any use of the licensor's trademarks is subject to applicable law.
+* 你只能将本软件用于自己的内部业务目的，或用于非商业或个人用途。
+* 只有在为非商业目的免费提供的前提下，你才能分发本软件或将其提供给他人。
+* 你不得更改、删除或遮蔽软件中许可方的任何许可、版权或其他声明。对许可方商标的任何使用均须遵守适用法律。
 
-For practical guidance on what you can do with n8n community version, please check our [License FAQs](/n8n-community-license/community-license/license-faq/).
+关于 n8n 社区版可以做什么的实操指引，请查看我们的[许可证常见问题](/n8n-community-license/community-license/license-faq/)。
 
-We encourage anyone who wants to use the Sustainable Use License. If you are building something out in the open, it makes sense to think about licensing earlier in order to avoid problems later. Contact us at <license@n8n.io> if you would like to ask any questions about it.
+我们欢迎任何人使用可持续使用许可证。如果你正在公开构建项目，尽早考虑授权事宜有助于避免日后出现问题。如有任何疑问，请通过 <license@n8n.io> 联系我们。
 
-## What if I want to use n8n for something that's not permitted by the license? <a id="what-if-i-want-to-use-n8n-for-something-thats-not-permitted-by-the-license"></a>
+## 如果我想把 n8n 用于许可证不允许的用途怎么办？ <a id="what-if-i-want-to-use-n8n-for-something-thats-not-permitted-by-the-license"></a>
 
-You must sign a separate commercial agreement with us. We actively encourage software creators to build with n8n in their products; we just ask them to sign an agreement laying out the terms of use, and the fees owed to n8n for using the product in this way. [Contact us](mailto:license@n8n.io) to learn more.
+你必须与我们另行签署商业协议。我们积极鼓励软件开发者在自己的产品中使用 n8n；我们只是要求他们签署一份协议，明确使用条款，以及以此方式使用产品应向 n8n 支付的费用。[联系我们](mailto:license@n8n.io)了解更多。
 
-If you are unsure whether the use case you have in mind constitutes an internal business purpose or not, check our [License FAQs](/n8n-community-license/community-license/license-faq/) or email us at <license@n8n.io>.
+如果你不确定自己设想的用例是否属于内部业务目的，请查看我们的[许可证常见问题](/n8n-community-license/community-license/license-faq/)，或发送邮件至 <license@n8n.io>。
 
-## Why don't you use an open source license? <a id="why-dont-you-use-an-open-source-license"></a>
+## 你们为什么不使用开源许可证？ <a id="why-dont-you-use-an-open-source-license"></a>
 
-n8n's mission is to give everyone who uses a computer technical superpowers. We've decided the best way for us to achieve this mission is to make n8n as widely and freely available as possible for users, while ensuring we can build a sustainable, viable business. By making our product free to use, easy to distribute, and source-available we help everyone access the product. By operating as a business, we can continue to release features, fix bugs, and provide reliable software at scale long-term.
+n8n 的使命是赋予每一个使用计算机的人技术超能力。我们认定，实现这一使命的最佳方式，是让用户尽可能广泛、自由地获取 n8n，同时确保我们能建立一项可持续、可行的事业。让产品免费使用、易于分发、源码开放可得（source-available），能帮助每个人获取这款产品；而以商业方式运营，我们才能长期持续发布新功能、修复缺陷，并大规模地提供可靠的软件。
 
-## Why did you create a license? <a id="why-did-you-create-a-license"></a>
+## 你们为什么要创建许可证？ <a id="why-did-you-create-a-license"></a>
 
-Creating a license was our least favorite option. We only went down this path after reviewing the possible existing licenses and deciding nothing fit our specific needs. There are two ways in which we try to mitigate the pain and friction of using a proprietary license:
+创建许可证是我们最不愿选择的方案。只有在审阅了现有各类许可证、并确认没有一款符合我们的特定需求之后，我们才走上这条路。我们通过两种方式来减轻使用专有许可证带来的痛苦和摩擦：
 
-1. By using plain English, and keeping it as short as possible.
-2. By promoting [fair-code](https://faircode.io/) with the goal of making it a well-known umbrella term to describe software models like ours.
+1. 使用通俗易懂的语言，并尽可能保持简短。
+2. 推广 [fair-code](https://faircode.io/)，目标是让它成为一个广为人知的统称，用以描述像我们这样的软件模式。
 
-Our goals when we created the Sustainable Use License were:
+我们创建可持续使用许可证时的目标是：
 
-1. To be as permissive as possible.
-2. Safeguarding our ability to build a business.
-3. Being as clear as possible what use was permitted or not.
+1. 尽可能宽松。
+2. 保障我们建立事业的能力。
+3. 尽可能清楚地界定哪些用途被允许、哪些不被允许。
 
-## My company has a policy against using code that restricts commercial use – can I still use n8n? <a id="my-company-has-a-policy-against-using-code-that-restricts-commercial-use-can-i-still-use-n8n"></a>
+## 我的公司有禁止使用限制商业用途代码的规定——我还能使用 n8n 吗？ <a id="my-company-has-a-policy-against-using-code-that-restricts-commercial-use-can-i-still-use-n8n"></a>
 
-Provided you are using n8n for internal business purposes, and not making n8n available to your customers for them to connect their accounts and build workflows, you should be able to use n8n. If you are unsure whether the use case you have in mind constitutes an internal business purpose or not, check our [License FAQs](/n8n-community-license/community-license/license-faq/) or email us at <license@n8n.io>.
+只要你将 n8n 用于内部业务目的，而没有让客户接入 n8n 来连接他们自己的账号并构建工作流，你就应当可以使用 n8n。如果你不确定自己设想的用例是否属于内部业务目的，请查看我们的[许可证常见问题](/n8n-community-license/community-license/license-faq/)，或发送邮件至 <license@n8n.io>。
 
-## What happens to the code I contribute to n8n in light of the Sustainable Use License? <a id="what-happens-to-the-code-i-contribute-to-n8n-in-light-of-the-sustainable-use-license"></a>
+## 在可持续使用许可证下，我贡献给 n8n 的代码会怎样？ <a id="what-happens-to-the-code-i-contribute-to-n8n-in-light-of-the-sustainable-use-license"></a>
 
-Any code you contribute on GitHub is subject to GitHub's [terms of use](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#d-user-generated-content). In simple terms, this means you own, and are responsible for, anything you contribute, but that you grant other GitHub users certain rights to use this code. When you contribute code to a repository containing notice of a license, you license the code under the same terms.
+你在 GitHub 上贡献的任何代码都受 GitHub [使用条款](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#d-user-generated-content)约束。简单来说，这意味着你拥有自己贡献的一切并对其负责，但同时也授予其他 GitHub 用户使用这些代码的某些权利。当你向含有许可证声明的仓库贡献代码时，即表示你以同样的条款对该代码进行授权。
 
-n8n asks every contributor to sign our [Contributor License Agreement](https://github.com/n8n-io/n8n/blob/master/CONTRIBUTOR_LICENSE_AGREEMENT.md). In addition to the above, this gives n8n the ability to change its license without seeking additional permission. It also means you aren't liable for your contributions (e.g. in case they cause damage to someone else's business).
+n8n 要求每位贡献者签署我们的[贡献者许可证协议](https://github.com/n8n-io/n8n/blob/master/CONTRIBUTOR_LICENSE_AGREEMENT.md)（Contributor License Agreement）。除上述内容外，这使 n8n 无需额外征求许可即可更改其许可证；这也意味着你无需为自己的贡献承担责任（例如在贡献导致他人业务受损的情况下）。
 
-It's easy to get started contributing code to n8n [here](https://github.com/n8n-io), and we've listed broader ways of participating in our community [here](https://docs.n8n.io/contribute/).
+在[这里](https://github.com/n8n-io)可以轻松上手为 n8n 贡献代码；我们还在[这里](https://docs.n8n.io/contribute/)列出了参与社区的更多方式。
 
-## Why did you switch to the Sustainable Use License from your previous license arrangement (Apache 2.0 with Commons Clause)? <a id="why-did-you-switch-to-the-sustainable-use-license-from-your-previous-license-arrangement-apache-20-w"></a>
+## 你们为什么从之前的授权安排（Apache 2.0 with Commons Clause）切换到可持续使用许可证？ <a id="why-did-you-switch-to-the-sustainable-use-license-from-your-previous-license-arrangement-apache-20-w"></a>
 
-n8n was licensed under Apache 2.0 with Commons Clause until 17 March 2022. Commons Clause was initiated by various software companies wanting to protect their rights against cloud providers. The concept involved adding a commercial restriction on top of an existing open source license.
+在 2022 年 3 月 17 日之前，n8n 基于 Apache 2.0 with Commons Clause 授权。Commons Clause 由多家软件公司发起，目的是保护自身权利免受云服务商影响。其做法是在现有开源许可证之上附加一项商业限制。
 
-However, the use of the Commons Clause as an additional condition to an open source license, as well as the use of wording that's open to interpretation, created some confusion and uncertainty regarding the terms of use. The Commons Clause also restricted people's ability to offer consulting and support services: we realized these services are critical in enabling people to get value from n8n, so we wanted to remove this restriction.
+然而，把 Commons Clause 作为开源许可证的附加条件，再加上措辞容易产生歧义，导致使用条款方面存在一些困惑和不确定性。Commons Clause 还限制了人们提供咨询与支持服务的能力：我们意识到这些服务对人们从 n8n 中获得价值至关重要，因此希望移除这一限制。
 
-We created the Sustainable Use License to be more permissive and more clear about what use is allowed, while continuing to ensure n8n gets the funding needed to build and improve our product.
+我们创建可持续使用许可证，是为了更加宽松、更清楚地界定允许的用途，同时继续确保 n8n 能获得构建和改进产品所需的资金。
 
-## What are the main differences between the Sustainable Use License and your previous license arrangement (Apache 2.0 with Commons Clause)? <a id="what-are-the-main-differences-between-the-sustainable-use-license-and-your-previous-license-arrangem"></a>
+## 可持续使用许可证与之前的授权安排（Apache 2.0 with Commons Clause）有哪些主要区别？ <a id="what-are-the-main-differences-between-the-sustainable-use-license-and-your-previous-license-arrangem"></a>
 
-There are two main differences between the Sustainable Use License and our previous license arrangement. The first is that we have tightened the definition of how you can use the software. Previously the Commons Clause restricted users ability to "sell" the software; we have redefined this to restrict use to internal business purposes. The second difference is that our previous license restricted people's ability to charge fees for consulting or support services related to the software: we have lifted that restriction altogether.
+可持续使用许可证与我们之前的授权安排有两个主要区别。其一，我们收紧了软件使用方式的定义：之前的 Commons Clause 限制用户"销售"本软件，我们已将其重新定义为仅限内部业务目的使用。其二，我们之前的许可证限制人们就与本软件相关的咨询或支持服务收取费用，如今我们已完全取消这一限制。
 
-That means you are now free to offer commercial consulting or support services (e.g. building n8n workflows) without the need for a separate license agreement with us. If you are interested in joining our community of n8n experts providing these services, you can learn more here.
+这意味着你现在可以自由提供商业咨询或支持服务（例如构建 n8n 工作流），无需与我们另行签署许可协议。如果你有兴趣加入我们提供这些服务的 n8n 专家社区，可以在这里了解更多。
 
-## Is n8n open source? <a id="is-n8n-open-source"></a>
+## n8n 是开源的吗？ <a id="is-n8n-open-source"></a>
 
-Although n8n's source code is available under the Sustainable Use License, according to the [Open Source Initiative](https://opensource.org/) (OSI), open source licenses can't include limitations on use, so we do not call ourselves open source. In practice, n8n offers most users many of the same benefits as OSI-approved open source.
+虽然 n8n 的源代码基于可持续使用许可证开放可得，但根据[开放源代码促进会](https://opensource.org/)（Open Source Initiative，OSI）的定义，开源许可证不得包含使用限制，因此我们并不自称开源。实践中，n8n 为大多数用户提供了与 OSI 认证开源相近的诸多好处。
 
-We coined the term ['fair-code'](https://faircode.io/) as a way of describing our licensing model, and the model of other companies who are source-available, but restrict commercial use of their source code.
+我们创造了["fair-code"](https://faircode.io/)一词，用以描述我们的授权模式，以及其他那些源码开放可得、但限制源码商业使用的公司的模式。
 
-## What is fair-code, and how does the Sustainable Use License relate to it? <a id="what-is-fair-code-and-how-does-the-sustainable-use-license-relate-to-it"></a>
+## 什么是 fair-code，它与可持续使用许可证有何关系？ <a id="what-is-fair-code-and-how-does-the-sustainable-use-license-relate-to-it"></a>
 
-Fair-code isn't a software license. It describes a software model where software:
+fair-code 不是一种软件许可证。它描述的是这样一种软件模式，其软件：
 
-* Is generally free to use and can be distributed by anybody.
-* Has its source code openly available.
-* Can be extended by anybody in public and private communities.
-* Is commercially restricted by its authors.
+* 通常可免费使用，任何人都可以分发。
+* 源代码公开可得。
+* 任何人都可以在公开或私有社区中对其进行扩展。
+* 由作者施加商业使用限制。
 
-The Sustainable Use License is a fair-code license. You can read more about it and see other examples of fair-code licenses [here](https://faircode.io/).
+可持续使用许可证是一种 fair-code 许可证。你可以在[这里](https://faircode.io/)进一步了解它，并查看其他 fair-code 许可证的示例。
 
-We're always excited to talk about software licenses, fair-code, and other principles around sharing code with interested parties. To get in touch to chat, email <license@n8n.io>.
+我们始终乐于与感兴趣的各方畅聊软件许可证、fair-code 以及围绕代码共享的其他原则。想与我们聊聊，请发邮件至 <license@n8n.io>。
 
-## Can I use n8n's Sustainable Use License for my own project? <a id="can-i-use-n8ns-sustainable-use-license-for-my-own-project"></a>
+## 我可以在自己的项目中使用 n8n 的可持续使用许可证吗？ <a id="can-i-use-n8ns-sustainable-use-license-for-my-own-project"></a>
 
-Yes! We're excited to see more software use the Sustainable Use License. We'd love to hear about your project if you're using our license: <license@n8n.io>.
-
+可以！我们乐见更多软件采用可持续使用许可证。如果你正在使用我们的许可证，我们很想了解你的项目：<license@n8n.io>。

@@ -34,7 +34,7 @@ First, create a Google Cloud Console project. If you already have a project, jum
 4. Select **Create**.
 5. Check the top navigation and make sure the project dropdown has your project selected. If not, select the project you just created.
 
-   <figure><img src="https://2738857267-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FGixZThfitWP21x2gQFpD%2Fuploads%2Fgit-blob-83919da524e27c4e8236f4c68e98e970149a4c15%2Fgoogle-cloud-project-dropdown.png?alt=media" alt=""><figcaption><p>Check the project dropdown in the Google Cloud top navigation</p></figcaption></figure>
+   <figure><img src="/img/G93bi5wbmc-google-cloud-project-dropdown.png" alt=""><figcaption><p>Check the project dropdown in the Google Cloud top navigation</p></figcaption></figure>
 
 ### Enable APIs <a id="enable-apis"></a>
 
@@ -42,7 +42,7 @@ With your project created, enable the APIs you'll need access to:
 
 1. Access your [Google Cloud Console - Library](https://console.cloud.google.com/apis/library). Make sure you're in the correct project.
 
-   <figure><img src="https://2738857267-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FGixZThfitWP21x2gQFpD%2Fuploads%2Fgit-blob-83919da524e27c4e8236f4c68e98e970149a4c15%2Fgoogle-cloud-project-dropdown.png?alt=media" alt=""><figcaption><p>Check the project dropdown in the Google Cloud top navigation</p></figcaption></figure>
+   <figure><img src="/img/G93bi5wbmc-google-cloud-project-dropdown.png" alt=""><figcaption><p>Check the project dropdown in the Google Cloud top navigation</p></figcaption></figure>
 2. Go to **APIs & Services > Library**.
 3. Search for and select the API(s) you want to enable. For example, for the Gmail node, search for and enable the Gmail API.
 4. Some integrations require other APIs or require you to request access:<br>
@@ -59,7 +59,7 @@ With your project created, enable the APIs you'll need access to:
 
 1. Access your [Google Cloud Console - Library](https://console.cloud.google.com/apis/library). Make sure you're in the correct project.
 
-   <figure><img src="https://139179334-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FBKcbOzIWja8NfqKDcqHc%2Fuploads%2Fgit-blob-83919da524e27c4e8236f4c68e98e970149a4c15%2Fgoogle-cloud-project-dropdown.png?alt=media" alt=""><figcaption><p>Check the project dropdown in the Google Cloud top navigation</p></figcaption></figure>
+   <figure><img src="/img/G93bi5wbmc-google-cloud-project-dropdown.png" alt=""><figcaption><p>Check the project dropdown in the Google Cloud top navigation</p></figcaption></figure>
 2. Open the left navigation menu and go to **APIs & Services > Credentials**. Google takes you to your **Credentials** page.
 3. Select **+ Create credentials > Service account**.
 4. Enter a name in **Service account name** and an ID in **Service account ID**. Refer to [Creating a service account](https://cloud.google.com/iam/docs/creating-managing-service-accounts?hl=en#creating) for more information.

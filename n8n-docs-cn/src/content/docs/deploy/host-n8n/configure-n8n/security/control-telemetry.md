@@ -10,7 +10,7 @@ n8n collects anonymous telemetry data from self-hosted n8n installations. You ca
 
 ## Collected data <a id="collected-data"></a>
 
-Refer to [Privacy | Telemetry](/privacy-and-security/privacy/#telemetry) for details on the data n8n collects.
+Refer to [Privacy | Telemetry](/privacy-and-security/privacy/#遥测) for details on the data n8n collects.
 
 ## How collection works <a id="how-collection-works"></a>
 

@@ -1,51 +1,50 @@
 ---
-title: "Page Not Found"
+title: "页面未找到"
 ---
 
 
-The URL `integrations` does not exist. This page may have been moved, renamed, or deleted.
+URL `integrations` 不存在。此页面可能已被移动、重命名或删除。
 
-## Suggested Pages
+## 推荐页面
 
-You may be looking for one of the following:
-- [Enterprise Hub](/enterprise-hub/)
-- [Learning paths](/learning-paths/)
-- [Key concept glossary](/key-concept-glossary/)
-- [Build your first agent](/build-your-first-agent/)
+你可能在找以下内容之一：
+- [企业中心](/enterprise-hub/)
+- [学习路径](/learning-paths/)
+- [核心概念术语表](/key-concept-glossary/)
+- [构建你的第一个智能体](/build-your-first-agent/)
 - [n8n Docs]()
 
-## How to find the correct page
+## 如何找到正确的页面
 
-If the exact page cannot be found, you can still retrieve the information using the documentation query interface.
+如果找不到确切的页面，你仍然可以通过文档查询接口获取信息。
 
-### Option 1 — Ask a question (recommended)
+### 方式 1——提问（推荐）
 
-Perform an HTTP GET request on the following URL with the `ask` and `goal` query parameters:
+对以下 URL 发起 HTTP GET 请求，并带上 `ask` 和 `goal` 查询参数：
 
 ```
 GET https://docs.n8n.io/enterprise-hub.md?ask=<question>&goal=<user_goal>
 ```
 
-`ask` is the immediate question: it should be specific, self-contained, and written in natural language.
-`goal` is what the user is ultimately trying to achieve, the reason they need the answer. Sharing it helps GitBook give you a better, more relevant answer. A goal is most helpful when it describes the outcome the user wants rather than restating the question. For example, with `ask=how do I create an API token`, a goal like `automate deployments from our CI pipeline` lets GitBook tailor the answer to that use case.
+`ask` 是当前的问题：应当具体、自成一体，并用自然语言书写。
+`goal` 是用户最终想要实现的目标，也就是他们需要这个答案的原因。提供它有助于 GitBook 给出更好、更相关的答案。目标最有价值的时候，是它描述了用户想要的结果，而不是复述问题。例如，在 `ask=how do I create an API token` 的情况下，像 `automate deployments from our CI pipeline` 这样的目标能让 GitBook 针对该使用场景定制答案。
 
-The response will contain a direct answer to the question and relevant excerpts and sources from the documentation.
+响应将包含对问题的直接回答，以及文档中的相关摘录和来源。
 
-### Option 2 — Browse the documentation index
+### 方式 2——浏览文档索引
 
-Full index: https://docs.n8n.io/sitemap.md
+完整索引：https://docs.n8n.io/sitemap.md
 
-Use this to discover valid page paths or navigate the documentation structure.
+可以用它来发现有效的页面路径，或浏览文档结构。
 
-### Option 3 — Retrieve the full documentation corpus
+### 方式 3——获取完整文档语料
 
-Full export: https://docs.n8n.io/llms-full.txt
+完整导出：https://docs.n8n.io/llms-full.txt
 
-Use this to access all content at once and perform your own parsing or retrieval. It will be more expensive.
+可以用它一次性访问所有内容，并自行进行解析或检索。开销会更大。
 
-## Tips for requesting documentation
+## 请求文档的技巧
 
-Prefer `.md` URLs for structured content, append `.md` to URLs (e.g., `/enterprise-hub.md`).
+获取结构化内容时优先使用 `.md` URL，即在 URL 后追加 `.md`（例如 `/enterprise-hub.md`）。
 
-You may also use `Accept: text/markdown` header for content negotiation.
-
+你也可以使用 `Accept: text/markdown` 请求头进行内容协商。

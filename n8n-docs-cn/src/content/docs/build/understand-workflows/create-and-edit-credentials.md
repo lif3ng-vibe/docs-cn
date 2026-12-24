@@ -14,13 +14,13 @@ On n8n Cloud, supported AI models and services don't need a credential at all: s
 
 ## Create a credential <a id="create-a-credential"></a>
 
-1. Select the <img src="https://3488703508-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FrPN1zU5jaYNvwH7RzxqA%2Fuploads%2Fgit-blob-67e6f1d372835116e41a7e6ddd39acae384e5e29%2Funiversal-resource-button.png?alt=media" alt="universal create resource icon" data-size="line"> **Create** button in the upper-left corner of the side menu. Select credential.
+1. Select the <img src="/img/dG9uLnBuZw-universal-resource-button.png" alt="universal create resource icon" data-size="line"> **Create** button in the upper-left corner of the side menu. Select credential.
 2. If your n8n instance supports projects[^1], you'll also need to choose whether to create the credential inside your personal space or a specific project you have access to. If you're using the community version, you'll create the credential inside your personal space.
 3. Select the app or service you wish to connect to.
 
 Or:
 
-1. Using the <img src="https://3488703508-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FrPN1zU5jaYNvwH7RzxqA%2Fuploads%2Fgit-blob-67e6f1d372835116e41a7e6ddd39acae384e5e29%2Funiversal-resource-button.png?alt=media" alt="universal create resource icon" data-size="line"> **Create** button in the upper-right corner from either the **Overview** page or a specific project. Select Credential.
+1. Using the <img src="/img/dG9uLnBuZw-universal-resource-button.png" alt="universal create resource icon" data-size="line"> **Create** button in the upper-right corner from either the **Overview** page or a specific project. Select Credential.
 2. If you're doing this from the **Overview** page, you'll create the credential inside your personal space. If you're doing this from inside a project, you'll create the credential inside that specific project.
 3. Select the app or service you wish to connect to.
 
@@ -228,7 +228,7 @@ To load the template into your n8n instance:
 
 1. Download the workflow JSON file.
 2. Open a new workflow in your n8n instance.
-3. Copy in the JSON, or select **Workflow menu** <img src="https://2738857267-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FGixZThfitWP21x2gQFpD%2Fuploads%2Fgit-blob-513566d28f893c602d89d96c0a06037329725e61%2Fthree-dots-horizontal.png?alt=media" alt="Workflow menu icon" data-size="line"> > **Import JSON**.
+3. Copy in the JSON, or select **Workflow menu** <img src="/img/50YWwucG5n-three-dots-horizontal.png" alt="Workflow menu icon" data-size="line"> > **Import JSON**.
 
 The example workflows use Sticky Notes to guide you:
 

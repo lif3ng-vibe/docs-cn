@@ -80,7 +80,7 @@ Only instance owners and admins can use these endpoints. The API key needs one o
 
 ## Endpoints
 
-All paths start with `/api/v1/execution-limits`. For the instance endpoints, refer to the [Execution limits endpoint reference](https://docs.n8n.io/connect/n8n-api/instance-settings/execution-limits). For every other endpoint, refer to the [Endpoint reference](/connect/n8n-api/api-reference/).
+All paths start with `/api/v1/execution-limits`. For the instance endpoints, refer to the [Execution limits endpoint reference](/connect/n8n-api/instance-settings/execution-limits/). For every other endpoint, refer to the [Endpoint reference](/connect/n8n-api/api-reference/).
 
 | Endpoint                                                   | What it does                                          |
 | ---------------------------------------------------------- | ----------------------------------------------------- |
@@ -266,6 +266,6 @@ When the project has no limit, `source` is `none` and every field except `source
 * [Rate limits](/connect/n8n-api/rate-limits/)
 * [Use an API playground](/connect/n8n-api/use-an-api-playground/)
 * [Endpoint reference](/connect/n8n-api/api-reference/)
-* [Execution limits endpoint reference](https://docs.n8n.io/connect/n8n-api/instance-settings/execution-limits)
+* [Execution limits endpoint reference](/connect/n8n-api/instance-settings/execution-limits/)
 * [Limit workflow executions](/administer/policies-and-limits/limit-workflow-executions/)
 

@@ -31,7 +31,7 @@ Sticky notes are a core node. To add a new sticky note:
 To change the sticky note color:
 
 1. Hover over the sticky note.
-2. Select **Change color** <img src="https://3488703508-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FrPN1zU5jaYNvwH7RzxqA%2Fuploads%2Fgit-blob-0c2f798a7a9e9832907e37118970b112c847b5d4%2Fchange-color.png?alt=media" alt="Change Sticky Note color icon" data-size="line">.
+2. Select **Change color** <img src="/img/9sb3IucG5n-change-color.png" alt="Change Sticky Note color icon" data-size="line">.
 3. Choose from seven preset colors, or click the rainbow gradient button to select a custom color.
 
 ![Color selector showing preset colors and custom color button](/img/3Zlci5wbmc-color-picker-popover.png)
@@ -55,7 +55,7 @@ You can:
 * Drag a sticky note anywhere on the canvas.
 * Drag sticky notes behind nodes. You can use this to visually group nodes.
 * Resize sticky notes by hovering over the edge of the note and dragging to resize.
-* Change the color: select the **Options** menu <img src="https://3488703508-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FrPN1zU5jaYNvwH7RzxqA%2Fuploads%2Fgit-blob-f19a4d097d364587b73864eaed77b12bfd8f516b%2Fthree-dot-options-menu.png?alt=media" alt="Options icon" data-size="line"> to open the color selector.
+* Change the color: select the **Options** menu <img src="/img/ZW51LnBuZw-three-dot-options-menu.png" alt="Options icon" data-size="line"> to open the color selector.
 
 ## Writing in Markdown <a id="writing-in-markdown"></a>
 

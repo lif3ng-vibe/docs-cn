@@ -6,7 +6,7 @@ description: "How to update your n8n version on Cloud."
 
 How to update your n8n version on Cloud.
 
-n8n recommends keeping your Cloud version up to date. In the **Updates** section of **Instance settings** in the n8n Cloud console, you choose which n8n version your instance runs, and control when and how automatic updates happen. Check the [Release notes](https://docs.n8n.io/changelog/) to learn about changes in each version.
+n8n recommends keeping your Cloud version up to date. In the **Updates** section of **Instance settings** in the n8n Cloud console, you choose which n8n version your instance runs, and control when and how automatic updates happen. Check the [Release notes](/changelog/readme/) to learn about changes in each version.
 
 :::note
 Only instance owners can change these settings. Contact your instance owner if you don't have permission to update n8n Cloud.

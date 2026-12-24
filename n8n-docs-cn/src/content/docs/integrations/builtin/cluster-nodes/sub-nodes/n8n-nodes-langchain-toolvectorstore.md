@@ -54,7 +54,7 @@ Error in sub-node 'OpenAI Chat Model'
 Invalid 'tools[0].function.name': string does not match pattern. Expected a string that matches the pattern '^[a-zA-Z0-9_-]+$'.
 ```
 
-<img src="https://139179334-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FBKcbOzIWja8NfqKDcqHc%2Fuploads%2Fgit-blob-37dcc8139d2ff55670cf27fcaf01df216af71898%2Fname-characters-error.png?alt=media" alt="Error message shown when a tool name contains special characters" data-size="original">
+<img src="/img/Jyb3IucG5n-name-characters-error.png" alt="Error message shown when a tool name contains special characters" data-size="original">
 
 Use only alphanumeric characters, spaces, dashes, and underscores in node names.
 :::

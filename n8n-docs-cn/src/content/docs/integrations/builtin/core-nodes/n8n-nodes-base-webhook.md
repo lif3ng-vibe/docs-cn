@@ -52,7 +52,7 @@ The Webhook node has two **Webhook URLs**: test and production. n8n displays the
 
 Select **Test URL** or **Production URL** to toggle which URL n8n displays.
 
-<figure><img src="https://139179334-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FBKcbOzIWja8NfqKDcqHc%2Fuploads%2Fgit-blob-961f3401b5b12b61836cc99b2fed11bf8da6b3eb%2Fwebhook-urls.png?alt=media" alt=""><figcaption><p>Sample Webhook URLs in the Webhook node's Parameters tab</p></figcaption></figure>
+<figure><img src="/img/VybHMucG5n-webhook-urls.png" alt=""><figcaption><p>Sample Webhook URLs in the Webhook node's Parameters tab</p></figcaption></figure>
 
 * **Test**: n8n registers a test webhook when you select **Listen for Test Event** or **Execute workflow**, if the workflow isn't active. When you call the webhook URL, n8n displays the data in the workflow.
 * **Production**: n8n registers a production webhook when you publish the workflow. When using the production URL, n8n doesn't display the data in the workflow. You can still view workflow data for a production execution: select the **Executions** tab in the workflow, then select the workflow execution you want to view.

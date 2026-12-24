@@ -168,10 +168,10 @@ From the **Workflows enabled** page (available from n8n 2.2.0; renamed from **Wo
 Project and folder-level MCP access control is available from n8n 2.24.0.
 :::
 
-You can use the **Options** menu <img src="https://1078077037-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2Fr7wKI4I1BgdBCuq5Cvcx%2Fuploads%2Fgit-blob-f19a4d097d364587b73864eaed77b12bfd8f516b%2Fthree-dot-options-menu.png?alt=media" alt="Options menu" data-size="line"> in the workflow list to toggle MCP access for all workflows in the current project or folder:
+You can use the **Options** menu <img src="/img/ZW51LnBuZw-three-dot-options-menu.png" alt="Options menu" data-size="line"> in the workflow list to toggle MCP access for all workflows in the current project or folder:
 
 1. Navigate to the desired project and select **Workflows** from the top menu, then open a subfolder if required.
-2. Select the **Options** menu <img src="https://1078077037-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2Fr7wKI4I1BgdBCuq5Cvcx%2Fuploads%2Fgit-blob-f19a4d097d364587b73864eaed77b12bfd8f516b%2Fthree-dot-options-menu.png?alt=media" alt="Options icon" data-size="line"> next to the name of the project or folder.
+2. Select the **Options** menu <img src="/img/ZW51LnBuZw-three-dot-options-menu.png" alt="Options icon" data-size="line"> next to the name of the project or folder.
 3. Select **Manage MCP access**, then either **Enable MCP** or **Disable MCP**.
 
 ![Options menu with Manage MCP access expanded, showing Enable MCP access and Disable MCP access](/img/dnbGUucG5n-mcp_bulk_toggle.png)

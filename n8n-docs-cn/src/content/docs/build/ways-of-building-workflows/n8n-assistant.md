@@ -268,7 +268,7 @@ Don't paste sensitive data into chat unless it's necessary for the task. AI-gene
 
 ### Telemetry for self-hosted instances
 
-When telemetry is on, n8n collects [usage and diagnostic telemetry](/privacy-and-security/privacy/#telemetry) about n8n Assistant. This includes user and conversation IDs, token counts, tool names, and run status.
+When telemetry is on, n8n collects [usage and diagnostic telemetry](/privacy-and-security/privacy/#遥测) about n8n Assistant. This includes user and conversation IDs, token counts, tool names, and run status.
 
 Setting [`N8N_DIAGNOSTICS_ENABLED=false`](/deploy/host-n8n/configure-n8n/security/control-telemetry/#opt-out-of-telemetry-events) disables this telemetry. Enabling n8n Assistant does not change this setting.
 

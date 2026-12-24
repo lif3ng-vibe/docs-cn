@@ -40,7 +40,7 @@ You configure redaction per workflow in the workflow settings. You need the `wor
 To configure redaction:
 
 1. Open your workflow.
-2. Select the **Workflow menu** <img src="https://2773773108-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2Fjm0ZYRpZIPWge2ZSiDYO%2Fuploads%2Fgit-blob-513566d28f893c602d89d96c0a06037329725e61%2Fthree-dots-horizontal.png?alt=media" alt="Workflow menu icon" data-size="line"> in the upper-right corner.
+2. Select the **Workflow menu** <img src="/img/50YWwucG5n-three-dots-horizontal.png" alt="Workflow menu icon" data-size="line"> in the upper-right corner.
 3. Select **Settings**.
 4. Find the **Redact production execution data** and **Redact manual execution data** settings.
 5. For each setting, choose either **Default - Do not redact** or **Redact**.

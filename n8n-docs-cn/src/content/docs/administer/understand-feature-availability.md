@@ -199,7 +199,7 @@ Older features and smaller changes often have no such hint, so a missing hint do
 
 To find out what's available in a given version, use whichever of these matches how much detail you need:
 
-* [Changelog](https://docs.n8n.io/changelog/): a curated, narrative summary of the most important features as n8n rolls them out.
+* [Changelog](/changelog/readme/): a curated, narrative summary of the most important features as n8n rolls them out.
 * [Release notes](/changelog/release-notes/): every feature-level update, one line per feature, newest first, also available as an RSS feed.
 * [GitHub releases](https://github.com/n8n-io/n8n/releases): full change detail linked to commits, including bug fixes and minor changes the other two skip.
 

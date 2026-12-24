@@ -34,7 +34,7 @@ You can edit existing tags. Instance owners can delete tags.
 
 1. Select **Manage tags**. This is available from **Filters** > **Tags** on the **Workflows** page, or in the **+ Add tag** modal in your workflow.
 2. Hover over the tag you want to change.
-3. Select **Edit** <img src="https://3488703508-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FrPN1zU5jaYNvwH7RzxqA%2Fuploads%2Fgit-blob-8fac4fbc8898b24fe474f2c42da750cff2c2714f%2Fedit.png?alt=media" alt="Add node icon" data-size="line"> to rename it, or **Delete** <img src="https://3488703508-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FrPN1zU5jaYNvwH7RzxqA%2Fuploads%2Fgit-blob-867b0dd30e53d8d9fad0cd23c294923579a962e7%2Fdelete.png?alt=media" alt="Add node icon" data-size="line"> to delete it.
+3. Select **Edit** <img src="/img/ZGl0LnBuZw-edit.png" alt="Add node icon" data-size="line"> to rename it, or **Delete** <img src="/img/xldGUucG5n-delete.png" alt="Add node icon" data-size="line"> to delete it.
 
 :::caution
 **Global tags**

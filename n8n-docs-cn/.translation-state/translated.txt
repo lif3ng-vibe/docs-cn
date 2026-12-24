@@ -1,0 +1,13 @@
+index.md
+choose-how-to-use-n8n.md
+build-your-first-workflow.md
+build-your-first-agent.md
+learning-paths.md
+key-concept-glossary.md
+enterprise-hub.md
+integrations.md
+n8n-community-license/community-license.md
+n8n-community-license/community-license/license-faq.md
+privacy-and-security/incident-response.md
+privacy-and-security/privacy.md
+privacy-and-security/what-you-can-do.md

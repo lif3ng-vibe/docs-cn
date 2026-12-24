@@ -16,7 +16,7 @@ Templates provide:
 
 ## Access templates <a id="access-templates"></a>
 
-Select <img src="https://3488703508-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FrPN1zU5jaYNvwH7RzxqA%2Fuploads%2Fgit-blob-be01a55cc997973ac819a4f676166e43fb45fbbb%2Ftemplates.png?alt=media" alt="View templates icon" data-size="line"> **Templates** to view the templates library.
+Select <img src="/img/F0ZXMucG5n-templates.png" alt="View templates icon" data-size="line"> **Templates** to view the templates library.
 
 If you use n8n's template library, this takes you to browse [Workflows on the n8n website](https://n8n.io/workflows/). If you use a custom library provided by your organization, you'll be able to search and browse the templates within the app.
 

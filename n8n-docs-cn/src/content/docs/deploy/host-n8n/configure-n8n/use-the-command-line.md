@@ -11,7 +11,7 @@ The **Server CLI** is a built-in command-line interface that runs on the same ma
 :::note
 **n8n CLI**
 
-Looking to interact with n8n programmatically from a remote machine or integrate with AI agents? Check out the [n8n CLI](https://docs.n8n.io/connect/).
+Looking to interact with n8n programmatically from a remote machine or integrate with AI agents? Check out the [n8n CLI](/connect/readme/).
 :::
 
 ## When to use Server CLI vs n8n CLI <a id="when-to-use-server-cli-vs-n8n-cli"></a>

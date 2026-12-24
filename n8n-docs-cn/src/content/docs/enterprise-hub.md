@@ -1,113 +1,112 @@
 ---
 title: "Enterprise Hub"
-description: "Plan, deploy, and scale n8n Enterprise across your organization."
+description: "在整个组织中规划、部署并扩展 n8n 企业版。"
 ---
 
 
-Plan, deploy, and scale n8n Enterprise across your organization.
+在整个组织中规划、部署并扩展 n8n 企业版。
 
-n8n Enterprise adds the security, governance, and scale features that organizations need to run n8n across many teams. You can use Enterprise on n8n Cloud, where n8n hosts it for you, or self-host it on your own infrastructure.
+n8n 企业版提供了组织在多个团队中运行 n8n 所需的安全性、治理与扩展能力。你可以在 n8n Cloud 上使用企业版（由 n8n 替你托管），也可以在自己的基础设施上自托管。
 
 :::note
-**Not yet signed up to n8n Enterprise?**
+**还没有注册 n8n 企业版？**
 
-Learn more about [pricing and plans](https://n8n.io/pricing/), or [contact Sales](https://n8n.io/contact/) for more information.
+了解更多[定价与套餐](https://n8n.io/pricing/)信息，或[联系销售团队](https://n8n.io/contact/)获取更多详情。
 :::
 
-## Your Enterprise journey
+## 你的 Enterprise 之旅
 
-Follow these five steps to go from first setup to an Enterprise rollout that grows with your organization.
+按照以下五个步骤，从最初的安装配置走到随组织共同成长的 Enterprise 全面落地。
 
-**Step 1**
-
-
-#### [Install and configure n8n](#install-and-configure)
-
-Start by preparing a secure, reliable n8n Enterprise instance. Self-host n8n on your own infrastructure, or skip setup with [n8n Cloud](/deploy/use-n8n-cloud/).
-
-**Step 2**
+**第 1 步**
 
 
-#### [Publish first workflow](#publish-first-workflow-1)
+#### [安装并配置 n8n](#安装与配置)
 
-With your instance ready, build and publish a workflow that delivers value.
+先准备好一个安全、可靠的 n8n Enterprise 实例。在自己的基础设施上自托管 n8n，或者用 [n8n Cloud](/deploy/use-n8n-cloud/) 跳过安装环节。
 
-**Step 3**
-
-
-#### [Set up governance, roles, and ownership](#set-up-governance-roles-and-ownership-1)
-
-As adoption grows, define how teams access n8n, share work, and manage changes.
-
-**Step 4**
+**第 2 步**
 
 
-#### [Confirm business value](#confirm-business-value-1)
+#### [发布第一个工作流](#发布第一个工作流)
 
-Measure the value your workflows create, then share those results across your organization.
+实例就绪后，构建并发布一个能创造价值的工作流。
 
-**Step 5**
+**第 3 步**
 
 
-#### [Expand and train](#expand-and-train-1)
+#### [设置治理、角色与所有权](#设置治理角色与所有权)
 
-Use your early results to bring more teams and use cases onto n8n. Give users the training they need to build confidently.
+随着使用范围扩大，定义团队如何访问 n8n、共享工作以及管理变更。
 
-## What Enterprise features does n8n offer?
+**第 4 步**
 
-These features help you secure, govern and scale n8n across your organization. The Enterprise plan gives you access to them, and some are also available on other plans. Check [pricing and plans](https://n8n.io/pricing/) for full availability by plan.
 
-| Feature                          | What it does                                                                                                         | Learn more                                                                                                                |
+#### [确认业务价值](#确认业务价值)
+
+衡量你的工作流创造的价值，然后在整个组织中分享这些成果。
+
+**第 5 步**
+
+
+#### [扩展与培训](#扩展与培训)
+
+利用早期成果，把更多团队和使用场景带到 n8n 上。为用户提供所需的培训，让他们能够放心地搭建。
+
+## n8n 提供哪些企业版功能？
+
+这些功能帮助你在整个组织中保障 n8n 的安全、治理与扩展。Enterprise 套餐提供这些功能，其中一部分在其他套餐中也可用。各套餐的完整可用情况请查看[定价与套餐](https://n8n.io/pricing/)。
+
+| 功能                             | 作用                                                                                                                 | 了解更多                                                                                                                  |
 | -------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| Single sign-on (SSO)             | Let users sign in with your identity provider using SAML, OIDC, or LDAP.                                             | [Verify user identity](/administer/manage-users-and-access/verify-user-identity/)                    |
-| Role-based access control (RBAC) | Control what each user can do with built-in and custom roles.                                                        | [Set permissions and roles](/administer/manage-users-and-access/set-permissions-and-roles-rbac/)     |
-| Projects                         | Group workflows and credentials by team, and control who can access them.                                            | [Organize work in projects](/administer/manage-users-and-access/organize-work-in-projects/)          |
-| Source control and environments  | Use Git to version your work and move it between development and production.                                         | [Use source control and environments](/administer/use-source-control-and-environments/)              |
-| External secrets                 | Keep credentials in your own secrets vault instead of in n8n.                                                        | [Use external secret stores](/administer/manage-credentials/use-external-secret-stores/)             |
-| Log streaming                    | Send n8n events to your external logging and monitoring tools.                                                       | [Stream logs to external systems](/administer/observe-and-log/stream-logs-to-external-systems/)      |
-| Insights                         | Track workflow performance and time saved across your instance.                                                      | [Track usage with Insights](/administer/observe-and-log/track-usage-with-insights/)                  |
-| Multi-main mode                  | Run several main instances for high availability on self-hosted n8n.                                                 | [Set up multi-main mode](/deploy/host-n8n/configure-n8n/scaling/enable-queue-mode/#multi-main-setup) |
-| Security policies                | Enforce instance-wide controls for two-factor authentication, personal spaces, workflow reviews, and data redaction. | [Manage security policies](/deploy/host-n8n/configure-n8n/security/manage-security-policies/)        |
-| Data redaction                   | Hide workflow execution data while retaining execution status and timing details.                                    | [Redact execution data](/deploy/host-n8n/configure-n8n/security/redact-execution-data/)              |
-| Workflow history                 | View, restore, compare, and name previous workflow versions.                                                         | [View change history](/build/manage-workflows/view-change-history/)                                  |
+| 单点登录（SSO）                  | 让用户使用 SAML、OIDC 或 LDAP 通过你的身份提供商登录。                                                               | [验证用户身份](/administer/manage-users-and-access/verify-user-identity/)                            |
+| 基于角色的访问控制（RBAC）       | 用内置和自定义角色控制每个用户能做什么。                                                                             | [设置权限与角色](/administer/manage-users-and-access/set-permissions-and-roles-rbac/)                |
+| 项目                             | 按团队对工作流和凭据分组，并控制谁能访问它们。                                                                       | [在项目中组织工作](/administer/manage-users-and-access/organize-work-in-projects/)                   |
+| 源码管理与环境                   | 用 Git 为工作做版本管理，并在开发与生产环境之间迁移。                                                                | [使用源码管理与环境](/administer/use-source-control-and-environments/)                               |
+| 外部密钥                         | 把凭据保存在你自己的密钥库中，而不是放在 n8n 里。                                                                    | [使用外部密钥存储](/administer/manage-credentials/use-external-secret-stores/)                       |
+| 日志流                           | 把 n8n 事件发送到你的外部日志与监控工具。                                                                            | [把日志流式传输到外部系统](/administer/observe-and-log/stream-logs-to-external-systems/)             |
+| 洞察                             | 跟踪整个实例的工作流性能与节省的时间。                                                                               | [用洞察跟踪使用情况](/administer/observe-and-log/track-usage-with-insights/)                         |
+| 多主模式                         | 在自托管的 n8n 上运行多个主实例以实现高可用。                                                                        | [设置多主模式](/deploy/host-n8n/configure-n8n/scaling/enable-queue-mode/#multi-main-setup)           |
+| 安全策略                         | 在整个实例范围内强制执行双因素认证、个人空间、工作流审查与数据脱敏等控制。                                           | [管理安全策略](/deploy/host-n8n/configure-n8n/security/manage-security-policies/)                    |
+| 数据脱敏                         | 隐藏工作流执行数据，同时保留执行状态和耗时细节。                                                                     | [对执行数据脱敏](/deploy/host-n8n/configure-n8n/security/redact-execution-data/)                     |
+| 工作流历史                       | 查看、恢复、对比并命名历史工作流版本。                                                                               | [查看变更历史](/build/manage-workflows/view-change-history/)                                         |
 
-## Install and configure
+## 安装与配置
 
-Your Enterprise journey begins with a dependable foundation. These guides help self-hosted teams prepare, secure, scale, and monitor their n8n instance. If you use n8n Cloud, n8n manages the infrastructure for you.
+你的 Enterprise 之旅从可靠的基础开始。这些指南帮助自托管团队准备、加固、扩展并监控他们的 n8n 实例。如果你使用 n8n Cloud，基础设施由 n8n 替你管理。
 
-<table data-view="cards"><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><i class="fa-clipboard-check">:clipboard-check:</i> <strong>Prepare</strong></td><td><ul><li><a href="/deploy/host-n8n/understand-the-architecture/">Understand the architecture</a></li><li><a href="/deploy/host-n8n/install-options/production-requirements/">Production requirements</a></li></ul></td></tr><tr><td><i class="fa-download">:download:</i> <strong>Install</strong></td><td><ul><li><a href="/deploy/host-n8n/install-options/">Install options</a></li><li><a href="/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-aws-with-terraform/">Deploy with Terraform</a></li><li><a href="/deploy/host-n8n/install-options/use-a-cloud-provider/">Use a cloud provider</a></li><li><a href="/deploy/host-n8n/configure-n8n/choose-n8ns-database/">Choose n8n's database</a></li><li><a href="/deploy/host-n8n/configure-n8n/manage-your-license/">Add your license key</a></li></ul></td></tr><tr><td><i class="fa-layer-group">:layer-group:</i> <strong>Set up scaling &#x26; queue mode</strong></td><td><ul><li><a href="/deploy/host-n8n/configure-n8n/scaling/enable-queue-mode/">Enable queue mode</a></li><li><a href="/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/queue-mode/">Queue mode environment variables</a></li><li><a href="/deploy/host-n8n/configure-n8n/scaling/control-concurrency/">Control concurrency</a></li><li><a href="/deploy/host-n8n/configure-n8n/scaling/use-external-storage/">Use external storage</a></li><li><a href="/deploy/host-n8n/configure-n8n/set-up-task-runners/">Set up task runners</a></li></ul></td></tr><tr><td><p><i class="fa-shield-halved">:shield-halved:</i> <strong>Secure your deployment</strong></p><ul><li><a href="/deploy/host-n8n/configure-n8n/security/security-checklist/">Security checklist for production</a></li><li><a href="/deploy/host-n8n/configure-n8n/security/set-up-ssl/">Set up SSL</a></li><li><a href="/deploy/host-n8n/configure-n8n/security/run-security-audits/">Run security audits</a></li><li><a href="/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/set-a-custom-encryption-key/">Set a custom encryption key</a></li><li><a href="/deploy/host-n8n/configure-n8n/security/rotate-encryption-keys/">Rotate encryption key</a></li></ul></td><td></td></tr><tr><td><i class="fa-wave-pulse">:wave-pulse:</i> <strong>Set up monitoring and logging</strong></td><td><ul><li><a href="/deploy/host-n8n/keep-n8n-running/set-up-logging/">Set up logging</a></li><li><a href="/administer/observe-and-log/stream-logs-to-external-systems/">Stream logs to external systems</a></li><li><a href="/deploy/host-n8n/keep-n8n-running/monitor-n8n/">Monitor your instance</a></li><li><a href="/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/enable-prometheus-metrics/">Enable Prometheus metrics</a></li><li><a href="/deploy/host-n8n/keep-n8n-running/visualize-metrics-with-grafana/">Visualize metrics with Grafana</a></li></ul></td></tr><tr><td><i class="fa-arrow-up-right-dots">:arrow-up-right-dots:</i> <strong>Back up and upgrade</strong></td><td><ul><li><a href="/deploy/host-n8n/keep-n8n-running/update-n8n/">Update n8n</a></li><li><a href="/deploy/host-n8n/keep-n8n-running/backup-and-restore/">Back up your instance</a></li></ul></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th></tr></thead><tbody><tr><td> <strong>准备工作</strong></td><td><ul><li><a href="/deploy/host-n8n/understand-the-architecture/">理解架构</a></li><li><a href="/deploy/host-n8n/install-options/production-requirements/">生产环境要求</a></li></ul></td></tr><tr><td> <strong>安装</strong></td><td><ul><li><a href="/deploy/host-n8n/install-options/">安装选项</a></li><li><a href="/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-aws-with-terraform/">使用 Terraform 部署</a></li><li><a href="/deploy/host-n8n/install-options/use-a-cloud-provider/">使用云服务商部署</a></li><li><a href="/deploy/host-n8n/configure-n8n/choose-n8ns-database/">选择 n8n 的数据库</a></li><li><a href="/deploy/host-n8n/configure-n8n/manage-your-license/">添加你的许可证密钥</a></li></ul></td></tr><tr><td> <strong>设置扩容与队列模式</strong></td><td><ul><li><a href="/deploy/host-n8n/configure-n8n/scaling/enable-queue-mode/">启用队列模式</a></li><li><a href="/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/queue-mode/">队列模式环境变量</a></li><li><a href="/deploy/host-n8n/configure-n8n/scaling/control-concurrency/">控制并发</a></li><li><a href="/deploy/host-n8n/configure-n8n/scaling/use-external-storage/">使用外部存储</a></li><li><a href="/deploy/host-n8n/configure-n8n/set-up-task-runners/">设置任务运行器</a></li></ul></td></tr><tr><td><p> <strong>加固你的部署</strong></p><ul><li><a href="/deploy/host-n8n/configure-n8n/security/security-checklist/">生产环境安全清单</a></li><li><a href="/deploy/host-n8n/configure-n8n/security/set-up-ssl/">设置 SSL</a></li><li><a href="/deploy/host-n8n/configure-n8n/security/run-security-audits/">运行安全审计</a></li><li><a href="/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/set-a-custom-encryption-key/">设置自定义加密密钥</a></li><li><a href="/deploy/host-n8n/configure-n8n/security/rotate-encryption-keys/">轮换加密密钥</a></li></ul></td><td></td></tr><tr><td> <strong>设置监控与日志</strong></td><td><ul><li><a href="/deploy/host-n8n/keep-n8n-running/set-up-logging/">设置日志</a></li><li><a href="/administer/observe-and-log/stream-logs-to-external-systems/">把日志流式传输到外部系统</a></li><li><a href="/deploy/host-n8n/keep-n8n-running/monitor-n8n/">监控你的实例</a></li><li><a href="/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/enable-prometheus-metrics/">启用 Prometheus 指标</a></li><li><a href="/deploy/host-n8n/keep-n8n-running/visualize-metrics-with-grafana/">用 Grafana 可视化指标</a></li></ul></td></tr><tr><td> <strong>备份与升级</strong></td><td><ul><li><a href="/deploy/host-n8n/keep-n8n-running/update-n8n/">更新 n8n</a></li><li><a href="/deploy/host-n8n/keep-n8n-running/backup-and-restore/">备份你的实例</a></li></ul></td></tr></tbody></table>
 
-## Publish first workflow
+## 发布第一个工作流
 
-With your Enterprise instance ready, move from setup to automation. Build and publish a production workflow to prove the path from an idea to a reliable result.
+Enterprise 实例就绪后，从安装配置迈向自动化。构建并发布一个生产工作流，验证从想法到可靠成果的完整路径。
 
-* [Build your first workflow](/build-your-first-workflow/)
-* [Understand workflows](/build/understand-workflows/)
+* [构建你的第一个工作流](/build-your-first-workflow/)
+* [理解工作流](/build/understand-workflows/)
 
-## Set up governance, roles, and ownership
+## 设置治理、角色与所有权
 
-After you publish your first workflow, create the guardrails for wider adoption. Set up secure access, clear ownership, and controlled ways for teams to share and change their work.
+发布第一个工作流之后，为更大范围的使用建立防护栏。设置安全的访问方式、清晰的所有权，以及受控的工作共享与变更方式。
 
-<table data-view="cards"><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><i class="fa-user">:user:</i> <strong>Manage users</strong></td><td><ul><li><a href="/administer/manage-users-and-access/">User management on n8n Cloud</a></li><li><a href="/deploy/host-n8n/configure-n8n/user-management/">User management on hosted n8n</a></li><li><a href="/deploy/host-n8n/configure-n8n/security/configure-sso/">Configure SSO</a></li><li><a href="/administer/manage-users-and-access/set-permissions-and-roles-rbac/">Set permissions and roles (RBAC)</a></li><li><a href="/administer/manage-users-and-access/organize-work-in-projects/">Organize work in projects</a></li></ul></td></tr><tr><td><i class="fa-code-branch">:code-branch:</i> <strong>Set up source control and environments</strong></td><td><ul><li><a href="/administer/use-source-control-and-environments/understand-source-control/">Understand source control</a></li><li><a href="/administer/use-source-control-and-environments/">Use source control and environments</a></li><li><a href="/administer/use-source-control-and-environments/set-up-source-control/">Set up source control</a></li><li><a href="/administer/use-source-control-and-environments/work-with-environments/">Work with environments</a></li><li><a href="/administer/use-source-control-and-environments/move-work-between-environments/">Move work between environments</a></li></ul></td></tr><tr><td><i class="fa-monitor-waveform">:monitor-waveform:</i> <strong>Monitor and log</strong></td><td><ul><li><a href="/administer/observe-and-log/track-usage-with-insights/">Track usage with Insights</a></li><li><a href="/administer/observe-and-log/stream-logs-to-external-systems/">Stream logs to external systems</a></li></ul></td></tr><tr><td><i class="fa-lock-keyhole">:lock-keyhole:</i> <strong>Manage security</strong></td><td><ul><li><a href="/deploy/host-n8n/configure-n8n/security/manage-security-policies/">Manage security policies</a></li><li><a href="/deploy/host-n8n/configure-n8n/security/run-security-audits/">Run security audits</a></li><li><a href="/deploy/host-n8n/configure-n8n/security/redact-execution-data/">Redact execution data</a></li></ul></td></tr><tr><td><i class="fa-lock-keyhole">:lock-keyhole:</i> <strong>Manage credentials</strong></td><td><ul><li><a href="/administer/manage-credentials/share-credentials-securely/">Share credentials securely</a></li><li><a href="/administer/manage-credentials/use-external-secret-stores/">Use external secret stores</a></li><li><a href="/administer/manage-credentials/credential-overwrites/">Credential overwrites </a>(self-hosted only)</li></ul></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th></tr></thead><tbody><tr><td> <strong>管理用户</strong></td><td><ul><li><a href="/administer/manage-users-and-access/">n8n Cloud 上的用户管理</a></li><li><a href="/deploy/host-n8n/configure-n8n/user-management/">托管 n8n 上的用户管理</a></li><li><a href="/deploy/host-n8n/configure-n8n/security/configure-sso/">配置 SSO</a></li><li><a href="/administer/manage-users-and-access/set-permissions-and-roles-rbac/">设置权限与角色（RBAC）</a></li><li><a href="/administer/manage-users-and-access/organize-work-in-projects/">在项目中组织工作</a></li></ul></td></tr><tr><td> <strong>设置源码管理与环境</strong></td><td><ul><li><a href="/administer/use-source-control-and-environments/understand-source-control/">理解源码管理</a></li><li><a href="/administer/use-source-control-and-environments/">使用源码管理与环境</a></li><li><a href="/administer/use-source-control-and-environments/set-up-source-control/">设置源码管理</a></li><li><a href="/administer/use-source-control-and-environments/work-with-environments/">使用环境</a></li><li><a href="/administer/use-source-control-and-environments/move-work-between-environments/">在环境之间迁移工作</a></li></ul></td></tr><tr><td> <strong>监控与记录日志</strong></td><td><ul><li><a href="/administer/observe-and-log/track-usage-with-insights/">用洞察跟踪使用情况</a></li><li><a href="/administer/observe-and-log/stream-logs-to-external-systems/">把日志流式传输到外部系统</a></li></ul></td></tr><tr><td> <strong>管理安全</strong></td><td><ul><li><a href="/deploy/host-n8n/configure-n8n/security/manage-security-policies/">管理安全策略</a></li><li><a href="/deploy/host-n8n/configure-n8n/security/run-security-audits/">运行安全审计</a></li><li><a href="/deploy/host-n8n/configure-n8n/security/redact-execution-data/">对执行数据脱敏</a></li></ul></td></tr><tr><td> <strong>管理凭据</strong></td><td><ul><li><a href="/administer/manage-credentials/share-credentials-securely/">安全地共享凭据</a></li><li><a href="/administer/manage-credentials/use-external-secret-stores/">使用外部密钥存储</a></li><li><a href="/administer/manage-credentials/credential-overwrites/">凭据覆盖 </a>（仅限自托管）</li></ul></td></tr></tbody></table>
 
-## Confirm business value
+## 确认业务价值
 
-As your workflows run, measure the value they create and share it with your organization. Establish a baseline for each process before automating it. Then [track the time saved by each n8n workflow](/administer/observe-and-log/track-usage-with-insights/#setting-the-time-saved-by-a-workflow) so Insights shows hours saved over time. Or use the [Time Saved node](/integrations/builtin/core-nodes/n8n-nodes-base-timesaved/) to record savings dynamically when they vary by execution.
+工作流运行时，衡量它们创造的价值并与组织分享。在自动化每个流程之前，先为其建立基线。然后[跟踪每个 n8n 工作流节省的时间](/administer/observe-and-log/track-usage-with-insights/#setting-the-time-saved-by-a-workflow)，让洞察随时间显示累计节省的小时数。或者使用 [Time Saved 节点](/integrations/builtin/core-nodes/n8n-nodes-base-timesaved/)，在节省时间因执行而异时动态记录。
 
-## Expand and train
+## 扩展与培训
 
-With governance and measurable results in place, expand n8n with confidence. Bring more teams and use cases onto n8n, then help users build with the following resources.
+有了治理和可衡量的成果，你就可以放心地扩展 n8n。把更多团队和使用场景带到 n8n 上，然后用以下资源帮助用户搭建。
 
-* [n8n Academy](https://learn.n8n.io/) offers interactive courses, hands-on exercises, and quizzes.
-* [n8n YouTube channel](https://www.youtube.com/c/n8n-io) shares product tutorials, workflow examples, and webinars.
-* [n8n documentation](https://docs.n8n.io/) explains n8n features and configuration. Use **Ask AI** to get answers to any questions about how n8n works.
-* [n8n community forum](https://community.n8n.io/?tl=en) connects you with other n8n users and the n8n team.
+* [n8n Academy](https://learn.n8n.io/) 提供交互式课程、动手练习和测验。
+* [n8n YouTube 频道](https://www.youtube.com/c/n8n-io)分享产品教程、工作流示例和网络研讨会。
+* [n8n 文档](//)解释 n8n 的功能与配置。使用 **Ask AI**（AI 问答）可以获得关于 n8n 工作原理的任何问题的解答。
+* [n8n 社区论坛](https://community.n8n.io/?tl=en)让你与其他 n8n 用户和 n8n 团队建立联系。
 
-## Related resources
+## 相关资源
 
-* [n8n Docs]()
-* [Choose how to use n8n](/choose-how-to-use-n8n/)
-* [Build your first workflow](/build-your-first-workflow/)
-* [Learning paths](/learning-paths/)
-* [Key concept glossary](/key-concept-glossary/)
-
+* [n8n 文档]()
+* [选择 n8n 的使用方式](/choose-how-to-use-n8n/)
+* [构建你的第一个工作流](/build-your-first-workflow/)
+* [学习路径](/learning-paths/)
+* [关键概念术语表](/key-concept-glossary/)

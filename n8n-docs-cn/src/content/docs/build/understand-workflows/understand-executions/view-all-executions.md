@@ -42,7 +42,7 @@ Custom executions data is available on:
 If your workflow execution fails, you can retry the execution. To retry a failed workflow:
 
 1. Select the **Executions** tab from within either the **Overview** page or a specific **project** to open the list.
-2. On the execution you want to retry, select **Retry execution** <img src="https://3488703508-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FrPN1zU5jaYNvwH7RzxqA%2Fuploads%2Fgit-blob-f19a4d097d364587b73864eaed77b12bfd8f516b%2Fthree-dot-options-menu.png?alt=media" alt="Options menu icon" data-size="line">.
+2. On the execution you want to retry, select **Retry execution** <img src="/img/ZW51LnBuZw-three-dot-options-menu.png" alt="Options menu icon" data-size="line">.
 3. Select either of the following options to retry the execution:
    * **Retry with currently saved workflow**: Once you make changes to your workflow, you can select this option to execute the workflow with the previous execution data.
    * **Retry with original workflow**: If you want to retry the execution without making changes to your workflow, you can select this option to retry the execution with the previous execution data.

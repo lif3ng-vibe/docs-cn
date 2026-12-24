@@ -38,7 +38,7 @@ Add Microsoft Teams as a channel for your n8n agents, so people can chat with an
 
 New in n8n 3.6, you can set up the channel by signing in with Microsoft, and n8n registers an app in Microsoft Entra, then creates the necessary Azure Bot and Teams app for you. The channel has been available since n8n 2.46 with a manual setup.
 
-<figure><img src="https://1232971102-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FhhM8Cox90Piiv0u0EgHM%2Fuploads%2FPgqXp2mdxfN7SsXYxn1k%2Fmicrosoft%20teams%20narrow.png?alt=media&amp;token=40c47b1b-3d6e-494e-851e-e549da7e7231" alt=""><figcaption></figcaption></figure>
+<figure><img src="/img/Jyb3cucG5n-microsoft-teams-narrow.png" alt=""><figcaption></figcaption></figure>
 
 To connect an agent to Teams:
 
@@ -128,7 +128,7 @@ To set it up, you need a business portfolio in Meta and a phone number for the a
 3. Copy the **Callback URL** and **Verify token** into the app's webhook settings, and subscribe to messages.
 4. Select **Connect**, publish the agent, and send it a message.
 
-<figure><img src="https://1232971102-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FhhM8Cox90Piiv0u0EgHM%2Fuploads%2FskEfvz1NAQzWrMBWinGH%2Fwhatsapp-channel-settings%20Better%20resolution%201.png?alt=media&amp;token=8ee82f57-ca7b-43d9-9a17-6b5d4034799e" alt=""><figcaption></figcaption></figure>
+<figure><img src="/img/MjAxLnBuZw-whatsapp-channel-settings-better-resolution-1.png" alt=""><figcaption></figcaption></figure>
 
 The channel runs on Meta's WhatsApp Business Platform, so their rules decide when a business can message people, how many it can message, and what each message costs. Check [their platform docs](https://developers.facebook.com/documentation/business-messaging/whatsapp/about-the-platform) before you start.
 
@@ -179,7 +179,7 @@ To set it up:
 2. Publish the agent and copy the endpoint URL.
 3. Send a POST request to the **Endpoint URL** with your message in `input`. The **API quick start** in the channel settings has example requests.
 
-<figure><img src="https://1232971102-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FhhM8Cox90Piiv0u0EgHM%2Fuploads%2F2MPt372WkiPxhyEUZXgi%2Fapi-channel-header-auth-blurred%201.png?alt=media&amp;token=9e2aed0b-b005-48f5-a7fa-79b5ad0a697e" alt="API channel settings for an n8n agent"><figcaption><p>API channel settings for an n8n agent</p></figcaption></figure>
+<figure><img src="/img/UyMDEucG5n-api-channel-header-auth-blurred-1.png" alt="API channel settings for an n8n agent"><figcaption><p>API channel settings for an n8n agent</p></figcaption></figure>
 
 A few limits to know:
 
@@ -397,7 +397,7 @@ Unlike a text-generating LLM, Jev is designed for decisions rather than writing.
 
 **Availability:** The TypeSafe AI node is availalble to n8n Cloud and self-hosted users with your own TypeSafe AI API key. n8n Cloud users (Starter, Pro and new trials) can also use Jev via Gateway credits without setting up a seperate TypeSafe AI account or API key.
 
-<figure><img src="https://1232971102-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FhhM8Cox90Piiv0u0EgHM%2Fuploads%2Fv3JZNKQqRjp5jkslKwM9%2Ftypesafe%20Jev%202%20square.png?alt=media&amp;token=05d8879f-f14e-42cc-80a6-6d412853ce26" alt=""><figcaption></figcaption></figure>
+<figure><img src="/img/YXJlLnBuZw-typesafe-jev-2-square.png" alt=""><figcaption></figcaption></figure>
 
 ## Build agents you set up once and use anywhere
 
@@ -446,7 +446,7 @@ The change applies on Cloud from 2.38, and on self-hosted Business and Enterpris
 
 **Released:** 2026-09-02 in [n8n 2.36](/changelog/release-notes/#n8n235)
 
-You can now use supported AI models and services in n8n Cloud without first creating an account with each provider, setting up billing, or adding an API key. [Gateway credits](https://docs.n8n.io/deploy/use-n8n-cloud/gateway-credits) let you start building with a prepaid balance managed through n8n.
+You can now use supported AI models and services in n8n Cloud without first creating an account with each provider, setting up billing, or adding an API key. [Gateway credits](/deploy/use-n8n-cloud/gateway-credits/) let you start building with a prepaid balance managed through n8n.
 
 Supported AI providers include OpenAI, Anthropic, Google Gemini, Alibaba Cloud Qwen, MiniMax, and Moonshot Kimi. You can also use credits with Brave Search, Firecrawl, Browserbase, LlamaParse, and PDF.co.
 
@@ -591,7 +591,7 @@ The [Kafka credential](/integrations/builtin/credentials/kafka/) now supports mu
 
 You can now describe an automation in plain language and have n8n Assistant plan, build, test, and iterate on it until it actually runs. Open the chat from anywhere in your instance, or expand it into a side-by-side view with the workflow canvas, and tell it what you want to automate. It proposes a structured plan, asks clarifying questions, builds the workflow in your selected project, executes it as it goes, and fixes the errors it finds.
 
-<figure><img src="https://1232971102-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FhhM8Cox90Piiv0u0EgHM%2Fuploads%2Fgit-blob-d1eb6e97b64c109d3689ae85bd84a3d566222e64%2Fai-assistant-entry-point.png?alt=media" alt="The n8n Assistant entry point: a chat box asking what to automate, with suggestions like Score my leads."><figcaption><p>Describe what you want to automate, or start from a suggestion.</p></figcaption></figure>
+<figure><img src="/img/9pbnQucG5n-ai-assistant-entry-point.png" alt="The n8n Assistant entry point: a chat box asking what to automate, with suggestions like Score my leads."><figcaption><p>Describe what you want to automate, or start from a suggestion.</p></figcaption></figure>
 
 n8n Assistant supersedes the AI Workflow Builder, and the difference is autonomy. The AI Workflow Builder generated a workflow and handed off, leaving you to run it and debug failures yourself. n8n Assistant works toward your goal: it runs what it builds, detects failures, and retries until the automation works. Its scope is broader than building, too. It can manage executions, credentials, nodes, and Data Tables, run one-off tasks, and research the web when web access is enabled. Credential setup happens progressively as it builds: fill values in manually, let it fetch what it can, or mock and skip where needed, with secrets never exposed in the chat.
 
@@ -666,7 +666,7 @@ Learn more in the [insights retention documentation](/administer/observe-and-log
 
 You can now organize related nodes into a single named Canvas Group and collapse it for a cleaner view. Group the nodes that handle one part of a workflow, give the group a name, and collapse it to hide the detail until you need it. A large workflow that used to sprawl across the canvas shrinks to a handful of labeled blocks you can read at a glance, so it's faster to find your way around a workflow a teammate built or one you haven't opened in months.
 
-<figure><img src="https://1232971102-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FhhM8Cox90Piiv0u0EgHM%2Fuploads%2Fgit-blob-357bfb62bc365850933bd2aaf47c86c9ed51bf26%2Fcanvas-groups.jpg?alt=media" alt="Three connected nodes selected on the canvas, with the Group nodes action and its Ctrl/Cmd + G shortcut shown above the selection."><figcaption><p>Select a connected run of nodes, then group them with the Group nodes button or Ctrl/Cmd + G.</p></figcaption></figure>
+<figure><img src="/img/dXBzLmpwZw-canvas-groups.jpg" alt="Three connected nodes selected on the canvas, with the Group nodes action and its Ctrl/Cmd + G shortcut shown above the selection."><figcaption><p>Select a connected run of nodes, then group them with the Group nodes button or Ctrl/Cmd + G.</p></figcaption></figure>
 
 To create a group, select a connected run of nodes by dragging a box around them or holding `Ctrl/Cmd` and clicking each one, then press `Ctrl/Cmd` + `G` or select the **Group nodes** icon in the toolbar. n8n creates the group and highlights the name field so you can name it straight away. Collapse or expand a group with its toggle icon, and ungroup it at any time with `Ctrl/Cmd` + `Shift` + `G`, which leaves the nodes on the canvas.
 
@@ -815,7 +815,7 @@ The [Jira node](/integrations/builtin/app-nodes/n8n-nodes-base-jira/) and [Jira 
 
 The [Microsoft Agent 365 Trigger node](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-microsoftagent365trigger/) lets you build n8n agents that show up as members of your team inside Microsoft 365 apps. Once deployed, your agent gets its own identity in your Microsoft tenant, with an email address you can @mention in Teams, send email to, or grant SharePoint permissions to, just like a teammate.
 
-<figure><img src="https://1232971102-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FhhM8Cox90Piiv0u0EgHM%2Fuploads%2Fgit-blob-f6caed43f27202df488b5caf89e3a3fd00d4f1d4%2Fmicrosoft_agent_365.png?alt=media" alt="A Microsoft Agent 365 Trigger node with a chat model, memory, and tools across Zendesk, Salesforce, PagerDuty, Datadog, and a sub-workflow."><figcaption><p>A Microsoft Agent 365 Trigger node with a chat model, memory, and tools across<br>Zendesk, Salesforce, PagerDuty, Datadog, and a sub-workflow.</p></figcaption></figure>
+<figure><img src="/img/MzY1LnBuZw-microsoft_agent_365.png" alt="A Microsoft Agent 365 Trigger node with a chat model, memory, and tools across Zendesk, Salesforce, PagerDuty, Datadog, and a sub-workflow."><figcaption><p>A Microsoft Agent 365 Trigger node with a chat model, memory, and tools across<br>Zendesk, Salesforce, PagerDuty, Datadog, and a sub-workflow.</p></figcaption></figure>
 
 You build the agent in n8n using the trigger node: add a system prompt and give it access to tools, MCP servers, and your existing workflows using [sub-workflows as tools](/build/flow-logic/break-workflows-into-smaller-parts/). You then set the agent up on the Microsoft side, which gives it an Entra ID identity with an email address. Microsoft handles identity, lifecycle, security, and compliance (via Entra ID, Purview, and Defender); n8n handles workflow-level governance like RBAC, credential management, and execution logs.
 
@@ -995,7 +995,7 @@ Requires a self-hosted 1Password Connect Server with read-only access.
 
 Setting up credentials on n8n Cloud is now much simpler. For supported services, just click the **Connect** button, authenticate with the service, and you're ready to go. Skip the manual setup for Slack, Firecrawl, HubSpot, GitHub, Google Calendar, PagerDuty, Apify, and more.
 
-<figure><img src="https://1232971102-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FhhM8Cox90Piiv0u0EgHM%2Fuploads%2Fgit-blob-c04bb02a5c0f6a9b47a84b91c2e5e1bbacfa2aa2%2Fquick_connect_slack.png?alt=media" alt="Setting up Slack credentials with managed OAuth"><figcaption><p>Setting up Slack credentials with managed OAuth</p></figcaption></figure>
+<figure><img src="/img/YWNrLnBuZw-quick_connect_slack.png" alt="Setting up Slack credentials with managed OAuth"><figcaption><p>Setting up Slack credentials with managed OAuth</p></figcaption></figure>
 
 Things to keep in mind:
 
@@ -1019,7 +1019,7 @@ Available policies include:
 
 This release builds on recent updates to the permissions model, including [custom project roles](/administer/manage-users-and-access/set-permissions-and-roles-rbac/#custom-roles), to better support policy-driven governance.
 
-<figure><img src="https://1232971102-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FhhM8Cox90Piiv0u0EgHM%2Fuploads%2Fgit-blob-50accaa4f16cba7a578a4e1ea8fd0ccc6ec1282c%2Fpersonal_space_policies.png?alt=media" alt="The new Security &#x26; policies settings section"><figcaption><p>The new Security &#x26; policies settings section</p></figcaption></figure>
+<figure><img src="/img/2llcy5wbmc-personal_space_policies.png" alt="The new Security &#x26; policies settings section"><figcaption><p>The new Security &#x26; policies settings section</p></figcaption></figure>
 
 :::note
 **Availability:** Enterprise.
@@ -1031,7 +1031,7 @@ This release builds on recent updates to the permissions model, including [custo
 
 The project role selector now splits built-in system roles and [custom roles](/administer/manage-users-and-access/set-permissions-and-roles-rbac/#custom-roles) into separate sections, so a long list of custom roles no longer buries the defaults. Hovering over any role shows a summary of its configured permissions, with an option to open the full permission details. Previously you had to leave the assignment flow and open the role itself to check what you were about to grant.
 
-<figure><img src="https://1232971102-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FhhM8Cox90Piiv0u0EgHM%2Fuploads%2Fgit-blob-c994fb7c8ead3ac91c0094887bb9abadaf7a8c1a%2Fcustom_roles_selector.png?alt=media" alt="System roles and custom roles are now displayed in separate sections"><figcaption><p>System roles and custom roles are now displayed in separate sections</p></figcaption></figure>
+<figure><img src="/img/N0b3IucG5n-custom_roles_selector.png" alt="System roles and custom roles are now displayed in separate sections"><figcaption><p>System roles and custom roles are now displayed in separate sections</p></figcaption></figure>
 
 :::note
 **Availability:** Enterprise.
@@ -1112,7 +1112,7 @@ Custom Project Roles allow you to define fine-grained permissions at the project
 
 This change makes it easier to align access controls with internal processes where building workflows and publishing them are handled by different users or teams.
 
-<figure><img src="https://1232971102-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FhhM8Cox90Piiv0u0EgHM%2Fuploads%2Fgit-blob-c35a50fead491fbd0ad4c777299808e79b9888c9%2FWorkflowEditor.png?alt=media" alt="Custom Project Roles"><figcaption><p>Custom Project Roles</p></figcaption></figure>
+<figure><img src="/img/XRvci5wbmc-workfloweditor.png" alt="Custom Project Roles"><figcaption><p>Custom Project Roles</p></figcaption></figure>
 
 :::note
 **Availability:** Enterprise.
@@ -1143,9 +1143,9 @@ With this release you can now:
 * **Choose fixed value or dynamic time tracking**: use a fixed time saved value for simple workflows, or use one or many Time Saved nodes to calculate savings dynamically based on the actual execution path taken.
 * **Configure per-item calculations**: when using the Time Saved node, choose whether to calculate time saved once for all items or multiply by the number of items processed.
 
-<figure><img src="https://1232971102-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FhhM8Cox90Piiv0u0EgHM%2Fuploads%2Fgit-blob-c088fc7f6cdced6680806bdf097f77dd23948868%2Ftime_saved_node_1.png?alt=media" alt="Time saved node in a workflow"><figcaption><p>Time saved node in a workflow</p></figcaption></figure>
+<figure><img src="/img/GVfMS5wbmc-time_saved_node_1.png" alt="Time saved node in a workflow"><figcaption><p>Time saved node in a workflow</p></figcaption></figure>
 
 n8n automatically totals the time from all Time Saved nodes executed during each workflow run and reports it within the insights dashboard.
 
-<figure><img src="https://1232971102-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FhhM8Cox90Piiv0u0EgHM%2Fuploads%2Fgit-blob-cde2faf823cae628eca499214338ee38628e47bc%2Ftime_saved_node_2.png?alt=media" alt=""><figcaption><p>Total time saved calculation</p></figcaption></figure>
+<figure><img src="/img/GVfMi5wbmc-time_saved_node_2.png" alt=""><figcaption><p>Total time saved calculation</p></figcaption></figure>
 

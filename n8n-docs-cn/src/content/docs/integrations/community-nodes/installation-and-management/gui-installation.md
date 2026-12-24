@@ -41,7 +41,7 @@ n8n maintains a blocklist of community nodes that it prevents you from installin
 To uninstall a community node:
 
 1. Go to **Instance settings** > **Community nodes**.
-2. On the node you want to install, select **Options** <img src="https://139179334-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FBKcbOzIWja8NfqKDcqHc%2Fuploads%2Fgit-blob-f19a4d097d364587b73864eaed77b12bfd8f516b%2Fthree-dot-options-menu.png?alt=media" alt="Three dots options menu" data-size="line">.
+2. On the node you want to install, select **Options** <img src="/img/ZW51LnBuZw-three-dot-options-menu.png" alt="Three dots options menu" data-size="line">.
 3. Select **Uninstall package**.
 4. Select **Uninstall Package** in the confirmation modal.
 

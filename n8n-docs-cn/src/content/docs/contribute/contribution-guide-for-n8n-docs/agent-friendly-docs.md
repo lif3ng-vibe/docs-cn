@@ -27,7 +27,7 @@ Agents need a way to fetch content without rendering a full web page. n8n Docs p
 
 * **Markdown:** Every page is available as clean Markdown, not just rendered HTML.
 * **llms.txt:** [`llms.txt`](https://docs.n8n.io/llms.txt) and [`llms-full.txt`](https://docs.n8n.io/llms-full.txt) list every published page for agents that support the format.
-* **MCP server:** An MCP server exposes docs directly to MCP clients. See [Connect to the n8n docs MCP server](https://docs.n8n.io/connect/connect-to-n8n-docs-mcp-server).
+* **MCP server:** An MCP server exposes docs directly to MCP clients. See [Connect to the n8n docs MCP server](/connect/connect-to-n8n-docs-mcp-server/).
 * **AI search:** AI-powered search (Kapa.ai) answers questions directly from docs, the blog, and the community forum.
 * **Context7:** [Context7](https://context7.com/) indexes n8n Docs so in-editor coding agents can retrieve current docs while someone builds.
 

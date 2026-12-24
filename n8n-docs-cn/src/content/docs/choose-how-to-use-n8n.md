@@ -1,137 +1,136 @@
 ---
-title: "Choose how to use n8n"
-description: "Choose between n8n Cloud and self-hosting, and learn about licenses and plans."
+title: "选择 n8n 的使用方式"
+description: "在 n8n Cloud 与自托管之间做出选择，并了解许可证与套餐。"
 ---
 
 
-Choose between n8n Cloud and self-hosting, and learn about licenses and plans.
+在 n8n Cloud 与自托管之间做出选择，并了解许可证与套餐。
 
-n8n offers two primary deployment options: **n8n Cloud** (fully-managed) and **Self-hosted** (deploy on your own infrastructure). Choosing involves two decisions:
+n8n 提供两种主要部署方式：**n8n Cloud**（全托管）和**自托管**（部署在你自己的基础设施上）。选择时需要做两个决定：
 
-1. **Cloud or self-hosted?** Decide whether n8n manages the infrastructure or you do.
-2. **Which plan or edition?** Within each option, pick the tier that has the features and limits you need.
+1. **云托管还是自托管？** 决定由 n8n 还是由你来管理基础设施。
+2. **选哪种套餐或版本？** 在每种方式内部，选择具备你所需功能与限额的档位。
 
-This page helps with both.
+本页会帮你完成这两个选择。
 
-<figure><picture><source srcset="https://2446198290-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FCxSeOtVxqqhfxMSac0AV%2Fuploads%2Fgit-blob-585df12f20d8ec428d7a197cb529824c1525d8e3%2Fchoose-your-n8n-diag-dark.png?alt=media" media="(prefers-color-scheme: dark)"><img src="https://2446198290-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FCxSeOtVxqqhfxMSac0AV%2Fuploads%2Fgit-blob-dce340966fda22a205b3e42384797190568ff563%2Fchoose-your-n8n-diag-light.png?alt=media" alt="Decision flowchart: n8n Cloud offers the Starter, Pro, and Enterprise plans; self-hosted offers the Community, Registered Community, Business, and Enterprise editions"></picture><figcaption><p>Choosing your n8n deployment option, plan, and edition</p></figcaption></figure>
+<figure><picture><source srcset="/img/YXJrLnBuZw-choose-your-n8n-diag-dark.png" media="(prefers-color-scheme: dark)"><img src="/img/WdodC5wbmc-choose-your-n8n-diag-light.png" alt="决策流程图：n8n Cloud 提供 Starter、Pro、Enterprise 套餐；自托管提供 Community、Registered Community、Business、Enterprise 版本"></picture><figcaption><p>选择你的 n8n 部署方式、套餐与版本</p></figcaption></figure>
 
 :::note
-**Want to try n8n quickly?**
+**想快速体验 n8n？**
 
-**Start with n8n Cloud** for instant access with no installation required.
+**从 n8n Cloud 开始**，无需安装即可立即使用。
 
-[Start free trial](https://n8n.io/cloud/)
+[开始免费试用](https://n8n.io/cloud/)
 :::
 
-## Decision 1: Cloud or self-hosted <a id="decision-1-cloud-or-self-hosted"></a>
+## 决策 1：云托管还是自托管 <a id="decision-1-cloud-or-self-hosted"></a>
 
-Use this guide to choose a deployment option:
+参考下表来选择部署方式：
 
-| Your situation                                               | Recommended option                  | Reason                                                                                                           |
+| 你的情况                                                     | 推荐选项                            | 原因                                                                                                             |
 | ------------------------------------------------------------ | ----------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Want to start right away                                     | **n8n Cloud**                       | No installation needed                                                                                           |
-| Don't have technical expertise                               | **n8n Cloud**                       | Fully managed, no setup or maintenance required                                                                  |
-| Need production-ready deployment                             | **Both options work**               | Both n8n Cloud and self-hosted support production use                                                            |
-| Don't want to manage infrastructure                          | **n8n Cloud**                       | n8n handles hosting, updates, and scaling                                                                        |
-| Need full control over deployment                            | **Self-hosted**                     | You control the environment and configuration                                                                    |
-| Have customized use cases                                    | **Self-hosted**                     | Full control over deployment and configuration                                                                   |
-| Need enterprise features (SSO, environments, projects, etc.) | **Both options work**               | Enterprise plans (paid) are available with both. See the [Enterprise Hub](/enterprise-hub/) |
-| Have infrastructure and technical resources                  | **Self-hosted**                     | You can manage your own deployment                                                                               |
-| Want to run n8n for free                                     | **Self-hosted (Community edition)** | Free with almost the complete feature set                                                                        |
+| 想立即开始使用                                               | **n8n Cloud**                       | 无需安装                                                                                                         |
+| 没有技术专长                                                 | **n8n Cloud**                       | 全托管，无需设置与维护                                                                                           |
+| 需要可用于生产环境的部署                                     | **两种方式均可**                    | n8n Cloud 与自托管都支持生产环境使用                                                                             |
+| 不想管理基础设施                                             | **n8n Cloud**                       | 由 n8n 负责托管、更新与扩缩容                                                                                    |
+| 需要对部署的完全控制                                         | **自托管**                          | 环境与配置都由你掌控                                                                                             |
+| 有定制化的使用场景                                           | **自托管**                          | 对部署与配置的完全控制                                                                                           |
+| 需要企业版功能（SSO、环境、项目等）                          | **两种方式均可**                    | 两种方式都提供企业版套餐（付费）。参见 [Enterprise Hub](/enterprise-hub/)                                         |
+| 拥有基础设施与技术资源                                       | **自托管**                          | 你可以自行管理部署                                                                                               |
+| 想免费使用 n8n                                               | **自托管（社区版）**                | 免费且拥有几乎完整的功能集                                                                                       |
 
-For specific feature availability across different plans, see the [pricing page](https://n8n.io/pricing/).
+各套餐具体支持哪些功能，请参见[定价页面](https://n8n.io/pricing/)。
 
-### Pros and cons comparison <a id="pros-and-cons-comparison"></a>
+### 优缺点对比 <a id="pros-and-cons-comparison"></a>
 
-| Aspect                        | n8n Cloud                      | Self-hosted                                      |
+| 维度                          | n8n Cloud                      | 自托管                                           |
 | ----------------------------- | ------------------------------ | ------------------------------------------------ |
-| **Setup & Deployment**        |                                |                                                  |
-| Installation                  | ✅ No installation needed       | ❌ Requires setup (npm, Docker, or server)        |
-| Technical expertise           | ✅ None required                | ❌ Required for installation and configuration    |
-| **Infrastructure Management** |                                |                                                  |
-| Hosting                       | ✅ Fully hosted by n8n          | ❌ You must provide and manage infrastructure     |
-| Maintenance                   | ✅ Handled by n8n               | ❌ Your responsibility                            |
-| **Control & Customization**   |                                |                                                  |
-| Deployment control            | ❌ Managed by n8n               | ✅ Full control over deployment                   |
-| Customization                 | ❌ Limited to available options | ✅ Recommended for customized use cases           |
-| **Cost**                      |                                |                                                  |
-| Free option                   | ⚠️ Free trial available        | ✅ Free Community edition with most features      |
-| Paid options                  | ✅ Range of paid plans          | ✅ Paid Business and Enterprise options available |
-| **Features**                  |                                |                                                  |
-| Core features                 | ✅ Included                     | ✅ Included in free Community edition             |
-| Enterprise features           | ❌ Requires paid plans          | ❌ Requires a paid plan (free Community limited)  |
-| **Use Cases**                 |                                |                                                  |
-| Quick start                   | ✅ Ideal for getting started    | ⚠️ Takes longer to set up                        |
-| Production use                | ✅ Supported                    | ✅ Recommended for production                     |
-| Custom requirements           | ⚠️ Limited customization       | ✅ Recommended for customized use cases           |
+| **安装与部署**                |                                |                                                  |
+| 安装                          | ✅ 无需安装                     | ❌ 需要设置（npm、Docker 或服务器）               |
+| 技术专长                      | ✅ 不需要                       | ❌ 安装与配置需要                                |
+| **基础设施管理**              |                                |                                                  |
+| 托管                          | ✅ 完全由 n8n 托管              | ❌ 需自行提供并管理基础设施                       |
+| 维护                          | ✅ 由 n8n 处理                  | ❌ 由你负责                                       |
+| **控制与定制**                |                                |                                                  |
+| 部署控制                      | ❌ 由 n8n 管理                  | ✅ 对部署的完全控制                               |
+| 定制                          | ❌ 仅限于现有选项               | ✅ 适合定制化使用场景                             |
+| **成本**                      |                                |                                                  |
+| 免费选项                      | ⚠️ 提供免费试用                 | ✅ 免费的社区版，含大部分功能                     |
+| 付费选项                      | ✅ 多种付费套餐                 | ✅ 提供付费的 Business 与企业版选项               |
+| **功能**                      |                                |                                                  |
+| 核心功能                      | ✅ 包含                         | ✅ 免费社区版即包含                               |
+| 企业版功能                    | ❌ 需要付费套餐                 | ❌ 需要付费套餐（免费社区版受限）                 |
+| **使用场景**                  |                                |                                                  |
+| 快速上手                      | ✅ 非常适合入门                 | ⚠️ 设置耗时更长                                  |
+| 生产环境使用                  | ✅ 支持                         | ✅ 适合生产环境                                   |
+| 定制需求                      | ⚠️ 定制能力有限                 | ✅ 适合定制化使用场景                             |
 
-**Legend**: ✅ Advantage | ❌ Disadvantage | ⚠️ Mixed/depends on needs
+**图例**：✅ 优势 | ❌ 劣势 | ⚠️ 各有利弊/视需求而定
 
-For specific feature availability across different plans, see the [pricing page](https://n8n.io/pricing/).
+各套餐具体支持哪些功能，请参见[定价页面](https://n8n.io/pricing/)。
 
-## Decision 2: Choose a plan or edition <a id="decision-2-choose-a-plan-or-edition"></a>
+## 决策 2：选择套餐或版本 <a id="decision-2-choose-a-plan-or-edition"></a>
 
-Once you've chosen a deployment option, pick a plan or edition. The [pricing page](https://n8n.io/pricing/) lists the definitive features, usage limits, and prices.
+选好部署方式后，再选择套餐或版本。[定价页面](https://n8n.io/pricing/)列出了权威的功能、用量限额与价格信息。
 
-### Pick a plan for n8n Cloud <a id="if-you-chose-n8n-cloud-pick-a-plan"></a>
+### 为 n8n Cloud 选择套餐 <a id="if-you-chose-n8n-cloud-pick-a-plan"></a>
 
-Every plan runs on the same underlying product with different features, usage limits, and computing power.
+所有套餐都运行在同一个底层产品之上，区别在于功能、用量限额与算力。
 
-| Plan           | Designed for                                                                      |
+| 套餐           | 适合对象                                                                          |
 | -------------- | --------------------------------------------------------------------------------- |
-| **Free trial** | Trying n8n Cloud with Pro features for 14 days                                    |
-| **Starter**    | Individuals and small projects getting started                                    |
-| **Pro**        | Power users and small teams that need higher limits, admin accounts, and insights |
-| **Enterprise** | Organizations that need advanced security, scaling, and dedicated support         |
+| **免费试用**   | 用 Pro 功能试用 n8n Cloud，为期 14 天                                             |
+| **Starter**    | 刚起步的个人与小项目                                                              |
+| **Pro**        | 需要更高限额、管理员账户与洞察的重度用户和小团队                                  |
+| **Enterprise** | 需要高级安全性、扩展能力与专属支持的组织                                          |
 
-For how to start a trial and upgrade, see [Try free then choose a plan](/deploy/use-n8n-cloud/start-your-free-trial/). For what each plan includes, see the [pricing page](https://n8n.io/pricing/).
+如何开始试用与升级，参见[先免费试用，再选择套餐](/deploy/use-n8n-cloud/start-your-free-trial/)。各套餐包含的内容，参见[定价页面](https://n8n.io/pricing/)。
 
-### Pick a plan or edition for self-hosted n8n <a id="if-you-chose-self-hosted-pick-an-edition"></a>
+### 为自托管的 n8n 选择套餐或版本 <a id="if-you-chose-self-hosted-pick-an-edition"></a>
 
-Every self-hosted installation runs on the same underlying product. You can stick with the free Community edition indefinitely, or register for free to unlock extra features. For paid features, subscribe to a plan to get a license key that unlocks them.
+所有自托管安装都运行在同一个底层产品之上。你可以一直免费使用社区版（Community edition），也可以免费注册以解锁更多功能。如需付费功能，订阅相应套餐即可获得解锁这些功能的许可证密钥。
 
-| Edition / Plan           | Cost                                                     | Designed for                                                                                         |
+| 版本 / 套餐              | 费用                                                     | 适合对象                                                                                             |
 | ------------------------ | -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| **Community**            | Free                                                     | Self-hosting with almost the complete feature set                                                    |
-| **Registered Community** | Free                                                     | Community plus folders, debug in editor, and custom execution data. Unlock by registering your email |
-| **Business**             | Paid (license key when you subscribe to Business plan)   | Teams needing paid features like SSO, environments, and projects                                     |
-| **Enterprise**           | Paid (license key when you subscribe to Enterprise plan) | Organizations needing the most advanced security, scaling, and governance                            |
+| **Community**（社区版）  | 免费                                                     | 自托管，拥有几乎完整的功能集                                                                         |
+| **Registered Community**（注册社区版） | 免费                                      | 在社区版基础上增加文件夹、编辑器内调试与自定义执行数据。注册邮箱即可解锁                             |
+| **Business**             | 付费（订阅 Business 套餐后提供许可证密钥）               | 需要付费功能（如 SSO、环境、项目）的团队                                                             |
+| **Enterprise**（企业版） | 付费（订阅企业版套餐后提供许可证密钥）                   | 需要最先进的安全性、扩展能力与治理能力的组织                                                         |
 
-For the differences between editions and how to register or license an instance, see [Compare plans and editions](/deploy/host-n8n/community-edition-features/). For what each plan includes, see the [pricing page](https://n8n.io/pricing/).
+各版本之间的差异，以及如何注册或为实例授权，参见[对比套餐与版本](/deploy/host-n8n/community-edition-features/)。各套餐包含的内容，参见[定价页面](https://n8n.io/pricing/)。
 
-To register a Community edition instance for the extra free features, go to **Instance settings > Plan & usage** and select **Unlock**.
+要注册社区版实例以获得额外的免费功能，请前往**实例设置 > 套餐与用量**，然后选择**解锁**。
 
-## Which features need a paid plan or edition <a id="which-features-need-a-paid-plan-or-edition"></a>
+## 哪些功能需要付费套餐或版本 <a id="which-features-need-a-paid-plan-or-edition"></a>
 
-Some features require certain paid plan subscriptions, including:
+部分功能需要订阅特定的付费套餐，包括：
 
-* Custom variables
-* Environments
-* External secrets
-* External storage for binary data
-* Log streaming (standard logging is included)
-* Multi-main mode (queue mode is included)
-* Projects
-* SSO (SAML, LDAP)
-* Workflow and credential sharing
-* Version control using Git
+* 自定义变量
+* 环境
+* 外部密钥
+* 二进制数据的外部存储
+* 日志流（标准日志已包含）
+* 多主模式（队列模式已包含）
+* 项目
+* SSO（SAML、LDAP）
+* 工作流与凭据共享
+* 使用 Git 进行版本控制
 
-Feature availability changes over time and differs by plan and edition. For exactly what each plan and edition includes, the [pricing page](https://n8n.io/pricing/) is the definitive source. See also [Compare plans and editions](/deploy/host-n8n/community-edition-features/) for how the self-hosted plans and editions differ. For how your plan, platform, and n8n version determine access, and how maturity status (Preview, GA, deprecated, or removed) affects whether you can rely on a feature, see [Understand feature availability](/administer/understand-feature-availability/).
+功能可用性会随时间变化，并因套餐与版本而异。每个套餐与版本具体包含什么，以[定价页面](https://n8n.io/pricing/)为准。另请参见[对比套餐与版本](/deploy/host-n8n/community-edition-features/)，了解自托管的套餐与版本有何区别。关于你的套餐、平台与 n8n 版本如何决定功能访问权限，以及成熟度状态（Preview、GA、已弃用或已移除）如何影响功能可靠性，参见[理解功能可用性](/administer/understand-feature-availability/)。
 
-## Getting started <a id="getting-started"></a>
+## 开始使用 <a id="getting-started"></a>
 
-Ready to begin?
+准备好开始了吗？
 
-* [**Get started with n8n Cloud**](https://n8n.io/cloud/) — sign up for instant access, then [choose a plan](/deploy/use-n8n-cloud/start-your-free-trial/)
-* [**Get started with self-hosted**](/deploy/host-n8n/) — installation and deployment guides, then [choose a plan or edition](/deploy/host-n8n/community-edition-features/)
+* [**开始使用 n8n Cloud**](https://n8n.io/cloud/)——注册即可立即使用，然后[选择套餐](/deploy/use-n8n-cloud/start-your-free-trial/)
+* [**开始自托管**](/deploy/host-n8n/)——安装与部署指南，然后[选择套餐或版本](/deploy/host-n8n/community-edition-features/)
 
-For the current plans, editions, licenses, and prices, always check the [pricing page](https://n8n.io/pricing/).
+最新的套餐、版本、许可证与价格信息，请始终以[定价页面](https://n8n.io/pricing/)为准。
 
-## Related resources
+## 相关资源
 
-* [n8n Docs]()
-* [Build your first workflow](/build-your-first-workflow/)
-* [Build your first agent](/build-your-first-agent/)
-* [Learning paths](/learning-paths/)
-* [Key concept glossary](/key-concept-glossary/)
-
+* [n8n 文档]()
+* [构建你的第一个工作流](/build-your-first-workflow/)
+* [构建你的第一个智能体](/build-your-first-agent/)
+* [学习路径](/learning-paths/)
+* [关键概念术语表](/key-concept-glossary/)

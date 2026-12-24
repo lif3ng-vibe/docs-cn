@@ -19,7 +19,7 @@ Canvas Groups let you organize related nodes into a single named group on the ca
 ## Create a Canvas Group <a id="create-a-canvas-group"></a>
 
 1. Select the nodes you want to group. Drag a selection box around them, or hold `Ctrl/Cmd` and click each node.
-2. Select the **Group nodes** icon <img src="https://3488703508-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FrPN1zU5jaYNvwH7RzxqA%2Fuploads%2Fgit-blob-26dd8477274693ece270c7199efe33f8c08166df%2Fgroup.svg?alt=media" alt="Group nodes icon" data-size="line"> in the toolbar above the selection, select **Group nodes** in the selection's right-click menu, or press `Ctrl/Cmd` + `G`.
+2. Select the **Group nodes** icon <img src="/img/m91cC5zdmc-group.svg" alt="Group nodes icon" data-size="line"> in the toolbar above the selection, select **Group nodes** in the selection's right-click menu, or press `Ctrl/Cmd` + `G`.
 3. n8n creates the Canvas Group and highlights the name field so you can type a name straight away.
 
 You can only group a selection when it forms a valid Canvas Group. See [What you can group](#what-you-can-group) for the rules.
@@ -52,7 +52,7 @@ n8n remembers which Canvas Groups you've expanded and keeps your view the same w
 
 ## Ungroup <a id="ungroup"></a>
 
-To break a Canvas Group back into separate nodes, select the **Ungroup** icon <img src="https://3488703508-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FrPN1zU5jaYNvwH7RzxqA%2Fuploads%2Fgit-blob-6c49528551939acb4b26cba01234ee5dab6e059e%2Fungroup.svg?alt=media" alt="Ungroup icon" data-size="line"> above it, select **Ungroup nodes** in its right-click menu, or press `Ctrl/Cmd` + `Shift` + `G`. The nodes stay on the canvas.
+To break a Canvas Group back into separate nodes, select the **Ungroup** icon <img src="/img/b3VwLnN2Zw-ungroup.svg" alt="Ungroup icon" data-size="line"> above it, select **Ungroup nodes** in its right-click menu, or press `Ctrl/Cmd` + `Shift` + `G`. The nodes stay on the canvas.
 
 ## Group actions from the context menu <a id="group-actions-from-the-context-menu"></a>
 
@@ -62,7 +62,7 @@ Right-click an empty part of the canvas to use **Expand all groups** and **Colla
 
 ## What you can group <a id="what-you-can-group"></a>
 
-Not every selection can become a Canvas Group. When you select nodes, n8n checks a few rules and only displays the **Group nodes** icon <img src="https://3488703508-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FrPN1zU5jaYNvwH7RzxqA%2Fuploads%2Fgit-blob-26dd8477274693ece270c7199efe33f8c08166df%2Fgroup.svg?alt=media" alt="Group nodes icon" data-size="line"> when they all pass. If the icon doesn't appear, check your selection against these rules:
+Not every selection can become a Canvas Group. When you select nodes, n8n checks a few rules and only displays the **Group nodes** icon <img src="/img/m91cC5zdmc-group.svg" alt="Group nodes icon" data-size="line"> when they all pass. If the icon doesn't appear, check your selection against these rules:
 
 * The nodes aren't already part of another Canvas Group.
 * The selection doesn't include a trigger node. Triggers anchor the start of a workflow and stay outside Canvas Groups.

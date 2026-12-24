@@ -10,13 +10,13 @@ A workflow[^1] is a collection of nodes connected together to automate a process
 
 ## Create a workflow <a id="create-a-workflow"></a>
 
-1. Select the <img src="https://3488703508-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FrPN1zU5jaYNvwH7RzxqA%2Fuploads%2Fgit-blob-67e6f1d372835116e41a7e6ddd39acae384e5e29%2Funiversal-resource-button.png?alt=media" alt="universal create resource icon" data-size="line"> **button** in the upper-left corner of the side menu. Select workflow.
+1. Select the <img src="/img/dG9uLnBuZw-universal-resource-button.png" alt="universal create resource icon" data-size="line"> **button** in the upper-left corner of the side menu. Select workflow.
 2. If your n8n instance supports projects, you'll also need to choose whether to create the workflow inside your **personal space** or a specific **project** you have access to. If you're using the community version, you'll always create workflows inside your personal space.
 3. Get started by adding a trigger node: select **Add first step...**
 
 Or:
 
-1. Select the <img src="https://3488703508-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FrPN1zU5jaYNvwH7RzxqA%2Fuploads%2Fgit-blob-67e6f1d372835116e41a7e6ddd39acae384e5e29%2Funiversal-resource-button.png?alt=media" alt="universal create resource icon" data-size="line"> **create** button in the upper-right corner from either the **Overview** page or a specific **project**. Select workflow.
+1. Select the <img src="/img/dG9uLnBuZw-universal-resource-button.png" alt="universal create resource icon" data-size="line"> **create** button in the upper-right corner from either the **Overview** page or a specific **project**. Select workflow.
 2. If you're doing this from the **Overview** page, you'll create the workflow inside your personal space. If you're doing this from inside a project, you'll create the workflow inside that specific project.
 3. Get started by adding a trigger node: select **Add first step...**
 

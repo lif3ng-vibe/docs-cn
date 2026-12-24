@@ -70,7 +70,7 @@ To unshare a credential:
 2. Select **Credentials** to see a list of your credentials.
 3. Select the credential you want to unshare.
 4. Select **Sharing**.
-5. Select **trash icon**<img src="https://1614847662-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FwMJrGrimpx3PxCJpUswm%2Fuploads%2Fgit-blob-3e59223f23216d4a14726e8ab618776bf6dd61ab%2Fdelete-node.png?alt=media" alt="Trash icon" data-size="line"> on the user or project you want to remove from the list of shared users and projects.
+5. Select **trash icon**<img src="/img/m9kZS5wbmc-delete-node.png" alt="Trash icon" data-size="line"> on the user or project you want to remove from the list of shared users and projects.
 6. Select **Save** to apply the changes.
 
 ## Related resources

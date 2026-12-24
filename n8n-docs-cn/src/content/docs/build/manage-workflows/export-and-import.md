@@ -22,7 +22,7 @@ To select all nodes or a group of nodes, click and drag: ![Select a group of nod
 
 ## From the Editor UI menu <a id="from-the-editor-ui-menu"></a>
 
-From the Canvas header, select the Workflow menu <img src="https://3488703508-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FrPN1zU5jaYNvwH7RzxqA%2Fuploads%2Fgit-blob-513566d28f893c602d89d96c0a06037329725e61%2Fthree-dots-horizontal.png?alt=media" alt="Workflow menu icon" data-size="line"> to see the following options:
+From the Canvas header, select the Workflow menu <img src="/img/50YWwucG5n-three-dots-horizontal.png" alt="Workflow menu icon" data-size="line"> to see the following options:
 
 * **Export JSON**: Downloads your current workflow as a JSON file to your computer.
 * **Import JSON**: Imports a workflow as a JSON file from your computer.

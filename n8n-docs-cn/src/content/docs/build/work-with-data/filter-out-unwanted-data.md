@@ -20,7 +20,7 @@ Search and filter data in the node **INPUT** and **OUTPUT** panels. Use this to 
 
 To search:
 
-1. In a node, select **Search** <img src="https://3488703508-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FrPN1zU5jaYNvwH7RzxqA%2Fuploads%2Fgit-blob-0c4a30a1cf6c3de522204819914621f894f09001%2Fsearch.png?alt=media" alt="Search icon" data-size="line"> in the **INPUT** or **OUTPUT** panel.
+1. In a node, select **Search** <img src="/img/FyY2gucG5n-search.png" alt="Search icon" data-size="line"> in the **INPUT** or **OUTPUT** panel.
 2. Enter your search term.
 
 n8n filters as you type, displaying the objects or rows containing the term.

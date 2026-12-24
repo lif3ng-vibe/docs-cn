@@ -45,7 +45,7 @@ You can specify how the **Merge** node should combine data from different data s
 
 Keep data from all inputs. Choose a **Number of Inputs** to output items of each input, one after another. The node waits for the execution of all connected inputs. From node version 3, you can have up to 10 inputs. Earlier node versions have two.
 
-<figure><img src="https://139179334-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FBKcbOzIWja8NfqKDcqHc%2Fuploads%2Fgit-blob-6a2728e1d14168eac0f92174b75a7ce729dfaea7%2Fappend-diagram.png?alt=media" alt=""><figcaption><p>Append mode inputs and output</p></figcaption></figure>
+<figure><img src="/img/3JhbS5wbmc-append-diagram.png" alt=""><figcaption><p>Append mode inputs and output</p></figcaption></figure>
 
 ### Combine <a id="combine"></a>
 
@@ -63,19 +63,19 @@ n8n's default behavior is to keep matching items. You can change this using the 
 * **Enrich Input 1**: Keep all data from Input 1, and add matching data from Input 2. This is like a left join.
 * **Enrich Input 2**: Keep all data from Input 2, and add matching data from Input 1. This is like a right join.
 
-<figure><img src="https://139179334-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FBKcbOzIWja8NfqKDcqHc%2Fuploads%2Fgit-blob-17617b4b30eebc048df2bd75a070e435aa3c93a7%2Fmerge-by-field-diagram.png?alt=media" alt=""><figcaption><p>Combine by Matching Fields mode inputs and output</p></figcaption></figure>
+<figure><img src="/img/cmFtLnBuZw-merge-by-field-diagram.png" alt=""><figcaption><p>Combine by Matching Fields mode inputs and output</p></figcaption></figure>
 
 #### Position <a id="position"></a>
 
 Combine items based on their order. The item at index 0 in Input 1 merges with the item at index 0 in Input 2, and so on. From node version 3, choose a **Number of Inputs** to combine up to 10 inputs. Earlier node versions have two.
 
-<figure><img src="https://139179334-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FBKcbOzIWja8NfqKDcqHc%2Fuploads%2Fgit-blob-d3c7220facf97fa966d77116fdddcc7e648823a3%2Fmerge-by-position-diagram.png?alt=media" alt=""><figcaption><p>Combine by Position mode inputs and output</p></figcaption></figure>
+<figure><img src="/img/cmFtLnBuZw-merge-by-position-diagram.png" alt=""><figcaption><p>Combine by Position mode inputs and output</p></figcaption></figure>
 
 #### All Possible Combinations <a id="all-possible-combinations"></a>
 
 Output all possible item combinations, while merging fields with the same name.
 
-<figure><img src="https://139179334-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FBKcbOzIWja8NfqKDcqHc%2Fuploads%2Fgit-blob-2eabcac4f6c3f952803a50f92949790ca7929bfd%2Fmultiplex-diagram.png?alt=media" alt=""><figcaption><p>Combine by All Possible Combinations mode inputs and output</p></figcaption></figure>
+<figure><img src="/img/3JhbS5wbmc-multiplex-diagram.png" alt=""><figcaption><p>Combine by All Possible Combinations mode inputs and output</p></figcaption></figure>
 
 #### Combine mode options <a id="combine-mode-options"></a>
 

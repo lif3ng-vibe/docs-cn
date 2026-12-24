@@ -1528,7 +1528,7 @@ View the [commits](https://github.com/n8n-io/n8n/compare/n8n@0.210.1...n8n@0.210
 
 When using [expressions](/build/work-with-data/expressions-versus-data-nodes/), n8n will now offer you suggestions as you type.
 
-<img src="https://1232971102-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FhhM8Cox90Piiv0u0EgHM%2Fuploads%2Fgit-blob-00a176242679a2579275e864180fcc680c941584%2F0.210.2-expressions-type-ahead.gif?alt=media" alt="&#x22;Animated GIF showing typeahead in action&#x22;" data-size="original">
+<img src="/img/hlYWQuZ2lm-0.210.2-expressions-type-ahead.gif" alt="&#x22;Animated GIF showing typeahead in action&#x22;" data-size="original">
 :::
 
 ### Bug fixes <a id="bug-fixes"></a>
@@ -1752,7 +1752,7 @@ This release introduces a new inline expressions editor, and a new node: OpenAI.
 
 You can now quickly write expressions inline in a node parameter. You can still choose to open the full expressions editor.
 
-<img src="https://1232971102-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FhhM8Cox90Piiv0u0EgHM%2Fuploads%2Fgit-blob-00ba619f14ac47e62a85da336bbd677527d38e9d%2F0.208.0-inline-expressions.png?alt=media" alt="&#x22;Screenshot of the inline expressions editors&#x22;" data-size="original">
+<img src="/img/W9ucy5wbmc-0.208.0-inline-expressions.png" alt="&#x22;Screenshot of the inline expressions editors&#x22;" data-size="original">
 :::
 
 * Add workflow sharing telemetry.

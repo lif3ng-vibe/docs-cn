@@ -707,7 +707,7 @@ This release contains bug fixes and features.
 
 The [Microsoft Agent 365 Trigger node](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-microsoftagent365trigger/) lets you build n8n agents that show up as members of your team inside Microsoft 365 apps. Once deployed, your agent gets its own identity in your Microsoft tenant, with an email address you can @mention in Teams, send email to, or grant permissions to a SharePoint site, just like a teammate.
 
-<img src="https://1232971102-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FhhM8Cox90Piiv0u0EgHM%2Fuploads%2Fgit-blob-f6caed43f27202df488b5caf89e3a3fd00d4f1d4%2Fmicrosoft_agent_365.png?alt=media" alt="A Microsoft Agent 365 Trigger node with a chat model, memory, and tools across Zendesk, Salesforce, PagerDuty, Datadog, and a sub-workflow." data-size="original">
+<img src="/img/MzY1LnBuZw-microsoft_agent_365.png" alt="A Microsoft Agent 365 Trigger node with a chat model, memory, and tools across Zendesk, Salesforce, PagerDuty, Datadog, and a sub-workflow." data-size="original">
 
 #### How it works <a id="how-it-works"></a>
 
@@ -1286,7 +1286,7 @@ This release contains bug fixes and features.
 
 Setting up credentials on n8n Cloud is now much simpler. For supported services, just click the **Connect** button, authenticate with the service, and you're ready to go. Skip the manual setup for Slack, Firecrawl, HubSpot, GitHub, Google Calendar, PagerDuty, Apify, and more.
 
-<figure><img src="https://1232971102-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FhhM8Cox90Piiv0u0EgHM%2Fuploads%2Fgit-blob-c04bb02a5c0f6a9b47a84b91c2e5e1bbacfa2aa2%2Fquick_connect_slack.png?alt=media" alt=""><figcaption><p>Setting up Slack credentials with managed OAuth.</p></figcaption></figure>
+<figure><img src="/img/YWNrLnBuZw-quick_connect_slack.png" alt=""><figcaption><p>Setting up Slack credentials with managed OAuth.</p></figcaption></figure>
 
 #### Things to keep in mind <a id="things-to-keep-in-mind"></a>
 
@@ -1472,13 +1472,13 @@ This release builds on the recent updates to the permissions model, including [c
 
 Personal space policies are available on n8n Enterprise.
 
-<img src="https://1232971102-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FhhM8Cox90Piiv0u0EgHM%2Fuploads%2Fgit-blob-50accaa4f16cba7a578a4e1ea8fd0ccc6ec1282c%2Fpersonal_space_policies.png?alt=media" alt="The new Security &#x26; policies settings section." data-size="original">
+<img src="/img/2llcy5wbmc-personal_space_policies.png" alt="The new Security &#x26; policies settings section." data-size="original">
 
 ### Custom roles: improved discoverability and permission visibility (Enterprise) <a id="custom-roles-improved-discoverability-and-permission-visibility-enterprise"></a>
 
 The project role selector now separates built-in system roles and custom roles into distinct sections, making it easier to find and choose the right role. Hovering over a role shows a summary of its configured permissions, with an option to view the full permission details.
 
-<img src="https://1232971102-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FhhM8Cox90Piiv0u0EgHM%2Fuploads%2Fgit-blob-c994fb7c8ead3ac91c0094887bb9abadaf7a8c1a%2Fcustom_roles_selector.png?alt=media" alt="System roles and custom roles are now displayed in separate sections." data-size="original">
+<img src="/img/N0b3IucG5n-custom_roles_selector.png" alt="System roles and custom roles are now displayed in separate sections." data-size="original">
 :::
 
 For full release details, refer to [Releases](https://github.com/n8n-io/n8n/releases) on GitHub.
@@ -2006,7 +2006,7 @@ Custom Project Roles allow you to define fine-grained permissions at the project
 
 This change makes it easier to align access controls with internal processes where building workflows and publishing them are handled by different users or teams.<br>
 
-<img src="https://1232971102-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FhhM8Cox90Piiv0u0EgHM%2Fuploads%2Fgit-blob-c35a50fead491fbd0ad4c777299808e79b9888c9%2FWorkflowEditor.png?alt=media" alt="Custom Project Roles" data-size="original"><br>
+<img src="/img/XRvci5wbmc-workfloweditor.png" alt="Custom Project Roles" data-size="original"><br>
 
 ### Log streaming: More audit events for improved observability <a id="log-streaming-more-audit-events-for-improved-observability"></a>
 

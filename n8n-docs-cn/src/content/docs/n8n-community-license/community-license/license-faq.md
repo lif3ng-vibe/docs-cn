@@ -1,175 +1,174 @@
 ---
-title: "License FAQ"
-description: "Frequently asked questions about n8n's Community License."
+title: "许可证常见问题"
+description: "关于 n8n 社区版许可证的常见问题。"
 ---
 
 
-Frequently asked questions about n8n's Community License.
+关于 n8n 社区版许可证的常见问题。
 
-You may be wondering if you can use n8n's Sustainable Use License for your own project. Use this page for more guidance. In doubt, contact us at <license@n8n.io>.
+你可能想知道能否在自己项目中使用 n8n 的可持续使用许可证。本页面提供更多指引。如有疑问，请通过 <license@n8n.io> 联系我们。
 
-**If workflows are only created or modified by you or people in your organization, you can use n8n under the Community license for free.**
+**如果工作流仅由你或你所在组织的人创建或修改，你就可以在社区版许可证下免费使用 n8n**。
 
-## When does the community license apply?
+## 社区版许可证何时适用？
 
-The Community license, officially the [Sustainable Use License](https://github.com/n8n-io/n8n/blob/master/LICENSE.md) (”**SUL**”), is free and applies to the self-hosted version of n8n only. n8n Cloud is a paid subscription with its own terms; this page doesn't apply to it.
+社区版许可证（Community license）的正式名称是[可持续使用许可证](https://github.com/n8n-io/n8n/blob/master/LICENSE.md)（即"**SUL**"），可免费使用，且仅适用于自托管的 n8n 版本。n8n Cloud 是付费订阅服务，有其自身的条款；本页面不适用于它。
 
-**Sustainable Use License “Internal business purpose” refers to the use of n8n within your organization or product where people outside of your business can receive or see what your workflows produce.**
+**可持续使用许可证中的"内部业务目的"（internal business purpose）指在你的组织或产品内使用 n8n，此时你业务之外的人可以接收或查看你的工作流的产出**。
 
-## What you can do under the community license
+## 社区版许可证下你可以做什么
 
-* Use n8n community version to help run your business
-* Use n8n community version for personal projects, learning or research.
-* Build automations for your clients on your instance, as long as your clients do not have the possibility to create or edit them.
-* Charge your customers for workflow creation, setup, and maintenance services.
-* Charge your customers for training and consultancy services
-* Use n8n behind the scenes in your own product, where users can use and trigger the automations you built, and even connect their own accounts to them.
-* Run several instances of n8n community version
+* 使用 n8n 社区版来助力运营你的业务
+* 将 n8n 社区版用于个人项目、学习或研究。
+* 在你的实例上为客户构建自动化，前提是客户无法创建或编辑它们。
+* 就工作流的创建、配置和维护服务向客户收费。
+* 就培训和咨询服务向客户收费
+* 在自己的产品中将 n8n 用作幕后引擎，用户可以使用并触发你构建的自动化，甚至将他们自己的账号连接到这些自动化上。
+* 运行多个 n8n 社区版实例
 
-## What you cannot do under the community license
+## 社区版许可证下你不可以做什么
 
-* Host n8n as a service and allow your clients to build workflows
-* Allow external end users to build or configure their own workflows through your product, whether via a custom UI, our API, MCP, or an AI agent acting on the user's behalf.
-* Fork n8n's code to launch your own automation product
-* White-label n8n by removing our branding and offering n8n as is.
-* Use enterprise features that ask for a license key without an Enterprise license.
+* 将 n8n 作为服务托管，并允许你的客户构建工作流
+* 允许外部最终用户通过你的产品构建或配置他们自己的工作流，无论是通过自定义 UI、我们的 API、MCP，还是代表用户行事的智能体（AI agent）。
+* Fork n8n 的代码来推出你自己的自动化产品
+* 对 n8n 进行贴牌（white-label），移除我们的品牌标识后原样提供 n8n。
+* 在没有企业版许可证的情况下使用需要许可证密钥（license key）的企业版功能。
 
-## Still unsure?
+## 仍不确定？
 
-If your use case isn't clearly covered by the examples above:
+如果你的用例未被上述示例明确涵盖：
 
-* For licensing questions, contact <license@n8n.io>
-* To discuss a commercial license, contact <sales@n8n.io>
+* 许可证相关问题，请联系 <license@n8n.io>
+* 商业许可证洽谈，请联系 <sales@n8n.io>
 
-## More examples
+## 更多示例
 
 <details>
 
-<summary>n8n as a backend engine in your own product</summary>
+<summary>n8n 作为你自己产品中的后端引擎</summary>
 
-#### Under the Community license
+#### 在社区版许可证下
 
-You can use n8n as a backend processing engine in your own product under the Community license, as long as only your backend communicates with n8n, and end users do not access n8n UI or configure n8n workflows.
+在社区版许可证下，你可以将 n8n 用作自己产品中的后端处理引擎，前提是只有你的后端与 n8n 通信，最终用户不访问 n8n UI，也不配置 n8n 工作流。
 
-#### Example: SaaS application using n8n for background data processing
+#### 示例：使用 n8n 做后台数据处理的 SaaS 应用
 
-A project management SaaS uses n8n to automatically score incoming support tickets. When a user submits a ticket, the app sends the data to n8n via an internal API call. n8n processes it and returns a priority score. The user sees only the result; n8n is invisible throughout.
+某项目管理 SaaS 使用 n8n 自动为收到的支持工单评分。用户提交工单时，应用通过内部 API 调用将数据发送给 n8n；n8n 处理后返回优先级分数。用户只看到结果，n8n 全程不可见。
 
-This is allowed because n8n is a silent internal processing layer. No user credentials are involved, and the product's value comes from the application itself, not from n8n.
+这是允许的，因为 n8n 是一个无声的内部处理层：不涉及用户凭据，产品价值来自应用本身，而非 n8n。
 
-#### Example: Next.js platform using n8n for background marketing automation
+#### 示例：使用 n8n 做后台营销自动化的 Next.js 平台
 
-A Next.js website uses n8n on a company-operated server to automate background marketing workflows: generating content ideas, scheduling posts, and managing integrations. End users interact only with the website. n8n is invisible — it is not a feature of the platform, and no user ever accesses or configures it.
+某 Next.js 网站在公司自运营的服务器上使用 n8n，自动执行后台营销工作流：生成内容创意、安排帖子发布、管理集成。最终用户只与网站交互。n8n 不可见——它不是平台的一项功能，也没有任何用户访问或配置过它。
 
-This is allowed because n8n supports the operator's own operations. The operator's own API keys are used throughout, and the commercial value of the platform derives from the website and its content, not from n8n.
+这是允许的，因为 n8n 支撑的是运营方自身的业务。全程使用运营方自己的 API 密钥，平台的商业价值来自网站及其内容，而非 n8n。
 
-#### Example: SaaS platform with embedded workflow builder
+#### 示例：内嵌工作流构建器的 SaaS 平台
 
-A SaaS platform for freelancers includes a workflow automation feature where users build their own automations through a custom UI. n8n runs on the operator's server as the backend. Users never see n8n directly.
+某面向自由职业者的 SaaS 平台包含一项工作流自动化功能，用户通过自定义 UI 构建自己的自动化。n8n 作为后端运行在运营方的服务器上，用户从不直接看到 n8n。
 
-This is not allowed. The custom UI layer does not change the nature of the use. End users are configuring their own automation logic powered by n8n, and workflow building is the core commercial value of the product. The SUL test is not about UI visibility — it is about who controls the workflow logic and whose commercial interests are being served.
+这是不允许的。自定义 UI 层并不改变使用的性质：最终用户配置的是由 n8n 驱动的他们自己的自动化逻辑，而工作流构建正是该产品的核心商业价值。SUL 的判断标准不在于 UI 是否可见——而在于谁控制工作流逻辑、服务的是谁的商业利益。
 
-**What to do:** Contact <sales@n8n.io> to discuss an Enterprise license, which is designed for this architecture.
+**该怎么办**：联系 <sales@n8n.io> 洽谈企业版许可证，该许可证正是为这种架构设计的。
 
 </details>
 
 <details>
 
-<summary>Community or educational workshops</summary>
+<summary>社区或教育工作坊</summary>
 
-Ambassadors, community organizers or other organizations may use a self-hosted n8n instance for hands-on exercises during a free educational event, such as a meetup or workshop, where attendees temporarily build, reuse, or test workflows as part of the session.
+大使（ambassador）、社区组织者或其他机构可以在免费教育活动（如聚会或工作坊）期间使用自托管的 n8n 实例进行动手练习，参与者在课程中临时构建、复用或测试工作流。
 
-This is allowed where the access is temporary, event-limited, and educational. Attendees should not retain ongoing access to the organizer’s instance after the event, and the instance should not be used to provide hosted n8n access as a service.
+只要访问是临时的、限于活动期间且以教育为目的，这就是允许的。活动结束后参与者不应保留对组织者实例的持续访问，该实例也不得用于以服务形式提供托管 n8n 访问。
 
-If attendees want to continue using n8n after the event, they should create their own n8n Cloud trial or self-host their own instance.
+如果参与者想在活动结束后继续使用 n8n，应当自行创建 n8n Cloud 试用或自托管自己的实例。
 
-Organizers should remove attendee access and any attendee-provided credentials promptly after the event. If access is accidentally left in place, it should be removed as soon as discovered.
-
-</details>
-
-<details>
-
-<summary>When product value derives from n8n</summary>
-
-The Sustainable Use License restricts use where the commercial value of a product derives entirely or substantially from n8n functionality. In practice, this means: is n8n the thing being sold, or is it a tool that supports something else being sold?
-
-#### Example: Technology training company using n8n for live workshop demonstrations
-
-A technology education business self-hosts n8n to run live demonstrations during paid workshops on data, AI and automation. Learners interact with the n8n instance hands-on during sessions. No accounts or ongoing access are provided after the workshop ends.
-
-This is allowed because the commercial product is the training itself, not n8n. n8n is illustrative — the same way a cooking school uses professional kitchen equipment without selling the equipment. Learner access is time-bounded and purpose-limited to the workshop. Fees are charged for the training, not for n8n access.
-
-The conditions that keep this within SUL boundaries:
-
-* n8n is not provided to participants as a deliverable
-* No ongoing access after the session
-* Only systems owned or controlled by the operator are connected
-* No enterprise features used
-* Fees are charged for the training service, not for n8n access
-
-#### Example: “Automation-as-a-service”
-
-A company sells a subscription product called “AutoOps” that lets customers:
-
-* connect their apps (Google Workspace, Slack, HubSpot, etc.)
-* build automations using a visual builder in AutoOps
-* run those automations on a hosted backend
-
-#### Why the value derives entirely or substantially from n8n:
-
-* The commercial value is the automation capability itself, not some separate product where automation is incidental or services provided around n8n.
-* Customers are buying the ability to create/operate workflows powered by n8n, regardless of whether they ever see the n8n UI.
+组织者应在活动结束后及时移除参与者的访问权限以及参与者提供的任何凭据。如果访问权限被意外遗留，一经发现应立即移除。
 
 </details>
 
 <details>
 
-<summary>Workflow building, credentials and control</summary>
+<summary>当产品价值源自 n8n 时</summary>
 
-There have been many questions around the use of third party credentials with n8n community edition. The key question is not whose credentials are used, but who controls the workflow logic. End users may connect their own accounts and credentials to automations you have built for them, as long as they cannot access the n8n workflow builder or configure workflow logic themselves.
+当产品的商业价值完全或主要源自 n8n 功能时，可持续使用许可证会限制这种使用。实践中这意味着：被出售的是 n8n 本身，还是 n8n 只是支撑其他在售之物的一个工具？
 
-Whether credentials are end-user-owned or operator-owned is secondary; what matters is whether the end user can build or modify workflows. The test is also medium-neutral: what matters is whether the end user determines the workflow logic, not the interface used (UI, n8n API, MCP, or an AI agent acting for the user). Triggering or executing pre-built workflows via API or webhooks is fine.
+#### 示例：技术培训公司用 n8n 做现场工作坊演示
 
-#### Example: Document processing tool with customer-hosted n8n and customer credentials
+一家技术教育企业自托管 n8n，在关于数据、AI 与自动化的付费工作坊中进行现场演示。学员在课程期间动手操作 n8n 实例；工作坊结束后不提供任何账号或持续访问。
 
-A software vendor sells a document processing tool that retrieves email attachments, extracts data from PDFs using OCR, and writes results into a customer's SQL database. n8n is self-hosted at the customer's premises. Customers enter their own credentials (e.g. OpenAI) into the n8n instance. The vendor charges a monthly fee for the document processing platform.
+这是允许的，因为商业产品是培训本身，而不是 n8n。n8n 在这里只起演示作用——就像烹饪学校使用专业厨房设备但不出售设备一样。学员的访问在时间上以工作坊为限，在用途上也仅限于工作坊。收费针对的是培训，而不是 n8n 访问权。
 
-This is permissible, but it may sit in gray territory. Shipping n8n to your customers as part of a paid product comes with extra conditions under the license, and once the customer has local access, it's hard to guarantee they can't build workflows. Confirm your architecture with <license@n8n.io> before launch.
+使这种做法保持在 SUL 边界内的条件：
 
-#### Example: Freelance consultant using client-owned credentials in shared n8n instance
+* n8n 不作为交付物提供给参与者
+* 课程结束后不提供持续访问
+* 只连接运营方拥有或控制的系统
+* 不使用企业版功能
+* 收费针对培训服务，而非 n8n 访问权
 
-A freelance automation consultant runs a single self-hosted n8n instance and builds custom workflows for clients. Each client generates their own OAuth credentials or API keys, and opens n8n to authenticate to the service via OAuth.
+#### 示例："自动化即服务"（Automation-as-a-service）
 
-This is allowed. The clients have no access to the n8n interface or workflow logic. What makes this permissible is not that the consultant enters the credentials, it is that clients cannot build or modify workflows.
+某公司销售一款名为"AutoOps"的订阅产品，让客户可以：
+
+* 连接他们的应用（Google Workspace、Slack、HubSpot 等）
+* 使用 AutoOps 中的可视化构建器构建自动化
+* 在托管后端上运行这些自动化
+
+#### 为什么价值完全或主要源自 n8n：
+
+* 商业价值就在于自动化能力本身，而不是某个自动化仅处于附带地位的独立产品，也不是围绕 n8n 提供的服务。
+* 客户购买的是创建/运行由 n8n 驱动的工作流的能力，无论他们是否见过 n8n UI。
 
 </details>
 
 <details>
 
-<summary>Consulting and agency use</summary>
+<summary>工作流构建、凭据与控制</summary>
 
-If you want to manage n8n across multiple client environments, contact <license@n8n.io>; a **partner program** covering multi-instance management is in development.
+围绕在 n8n 社区版中使用第三方凭据，已经出现了很多疑问。关键问题不在于使用的是谁的凭据，而在于谁控制工作流逻辑。最终用户可以把自己的账号和凭据连接到你为他们构建的自动化上，只要他们无法访问 n8n 工作流构建器、也无法自行配置工作流逻辑。
 
-Consulting and automation services are explicitly permitted under the Sustainable Use License. The key condition is that n8n remains your internal tool, where clients receive outputs, not access.
+凭据归最终用户所有还是归运营方所有是次要的，关键在于最终用户能否构建或修改工作流。这一判断标准也与媒介无关：重要的是最终用户是否决定工作流逻辑，而不是使用什么界面（UI、n8n API、MCP，或代表用户行事的智能体）。通过 API 或 Webhook 触发或执行预构建的工作流没有问题。
 
-#### Can I use n8n to deliver automation solutions to multiple clients as a managed service?
+#### 示例：客户托管 n8n 并使用客户凭据的文档处理工具
 
-Yes, provided clients do not access your n8n instance directly.
+某软件供应商销售一款文档处理工具，可获取邮件附件、用 OCR 从 PDF 中提取数据，并将结果写入客户的 SQL 数据库。n8n 自托管在客户本地。客户将他们自己的凭据（例如 OpenAI）填入 n8n 实例。供应商按月收取文档处理平台的费用。
 
-Building, running, and maintaining workflows on your own n8n instance on behalf of clients is permitted, including charging consulting or development fees. There is no limit on the number of clients you can serve from a single instance. The determining factor is client access, not client count or revenue volume.
+这是允许的，但可能处于灰色地带。将 n8n 作为付费产品的一部分交付给客户，在许可证下附带额外条件；而且一旦客户获得本地访问权，就很难保证他们无法构建工作流。上线前请通过 <license@n8n.io> 确认你的架构。
 
-#### Example: Automation agency
+#### 示例：自由顾问在共享 n8n 实例中使用客户自有凭据
 
-An automation consultant builds custom n8n workflows for small business clients on a single n8n instance hosted by the agency. Clients pay consulting fees and receive only the automation outputs: automated messages, synced data, chatbot responses. No client has access to n8n, its interface, or the underlying workflows.
+一位自由自动化顾问运行单个自托管的 n8n 实例，为客户构建定制工作流。每个客户自行生成自己的 OAuth 凭据或 API 密钥，并打开 n8n 通过 OAuth 向该服务进行身份验证。
 
-* Single n8n instance operated entirely by the consultant
-* Clients pay for outcomes, not for n8n access
-* Clients receive outputs only
-* No client access to n8n interface or workflow logic
-
-#### Can I install and manage n8n on a client's own server?
-
-Yes, provided that you are not *also* hosting for them. Where a client runs n8n on their own infrastructure and needs consultancy or implementation services, you can charge the client for installing, configuring, building workflows, and maintaining n8n on their behalf. This is allowed as long as you don’t offer hosting as well, which would compete with n8n's own Cloud offering.
+这是允许的。客户无法访问 n8n 界面或工作流逻辑。之所以允许，并不是因为凭据由顾问填写，而是因为客户无法构建或修改工作流。
 
 </details>
 
+<details>
+
+<summary>咨询与代理机构使用</summary>
+
+如果你想跨多个客户环境管理 n8n，请联系 <license@n8n.io>；一项涵盖多实例管理的**合作伙伴计划**正在开发中。
+
+可持续使用许可证明确允许咨询和自动化服务。关键条件是 n8n 始终是你的内部工具，客户得到的是产出，而不是访问权。
+
+#### 我能以托管服务的形式用 n8n 向多个客户交付自动化解决方案吗？
+
+可以，前提是客户不直接访问你的 n8n 实例。
+
+允许你用自己的 n8n 实例代表客户构建、运行和维护工作流，包括收取咨询或开发费用。单个实例可以服务的客户数量没有上限。决定因素是客户是否拥有访问权，而不是客户数量或收入规模。
+
+#### 示例：自动化代理机构
+
+一位自动化顾问在代理机构托管的单个 n8n 实例上，为小微企业客户构建定制 n8n 工作流。客户支付咨询费，且只收到自动化产出：自动消息、同步的数据、聊天机器人回复。没有任何客户能访问 n8n、其界面或底层工作流。
+
+* 完全由顾问操作的单个 n8n 实例
+* 客户为成果付费，而不是为 n8n 访问权付费
+* 客户只接收产出
+* 客户无法访问 n8n 界面或工作流逻辑
+
+#### 我可以在客户自己的服务器上安装和管理 n8n 吗？
+
+可以，前提是你*没有*同时为他们提供托管。当客户在自己的基础设施上运行 n8n 并需要咨询或实施服务时，你可以就代客户安装、配置、构建工作流和维护 n8n 向客户收费。只要你不额外提供托管服务，这就是允许的——托管服务会与 n8n 自家的 Cloud 产品形成竞争。
+
+</details>

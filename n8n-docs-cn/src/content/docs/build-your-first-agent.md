@@ -1,74 +1,74 @@
 ---
-title: "Build your first agent"
-description: "Create your first agent in n8n and learn some key concepts."
+title: "构建你的第一个智能体"
+description: "在 n8n 中创建你的第一个智能体，并学习一些关键概念。"
 ---
 
 
-Create your first agent in n8n and learn some key concepts.
+在 n8n 中创建你的第一个智能体，并学习一些关键概念。
 
-In this quick start, you'll build Weather Buddy, an agent that answers questions about today's weather in European cities with practical advice, like whether to take an umbrella.
+在这个快速开始教程中，你将构建 Weather Buddy——一个智能体（AI agent），它会回答关于欧洲城市今日天气的问题，并给出实用建议，比如要不要带伞。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Agents are available on:
+智能体可用范围：
 
-* **n8n Cloud:** All plans
-* **Self-hosted:** All editions
+* **n8n Cloud：** 所有套餐
+* **自托管：** 所有版本
 
-On self-hosted, agents are available from n8n 2.32.3.
+自托管从 n8n 2.32.3 起支持智能体。
 :::
 
 :::note
-**Preview status**
+**Preview 状态**
 
-Agents are in Preview and may change in future releases. Refer to [Understand feature availability](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed) for what Preview means.
+智能体目前处于 Preview（预览）阶段，未来版本可能会有变化。Preview 的含义参见[理解功能可用性](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed)。
 :::
 
-A workflow follows the same fixed steps every time it runs. An agent reads each request and decides what to do, such as which city to look up and what advice to give. That makes an agent more flexible than a workflow, but less predictable.
+工作流每次运行都遵循相同的固定步骤。智能体则会读取每个请求并自行决定要做什么，比如查哪个城市、给出什么建议。这让智能体比工作流更灵活，但可预测性更低。
 
-![Weather Buddy answering a question about taking an umbrella in Berlin, in the agent chat](/img/ZW50LnBuZw-build-your-first-agent.png)
+![Weather Buddy 在智能体聊天中回答关于在柏林是否要带伞的问题](/img/ZW50LnBuZw-build-your-first-agent.png)
 
-When you ask your agent a question, you get a reply like this:
+当你向智能体提问时，会得到类似这样的回复：
 
 ```
 You: Do I need my umbrella in Berlin?
 Weather Buddy: Yes, take an umbrella. There's drizzle in Berlin today. It's 1.9°C and feels like 1.8°C, so wear a warm coat too.
 ```
 
-You'll build it with n8n Assistant, which turns a prompt into a working agent. Then you'll call your agent from a workflow, so it can work alongside the rest of your automations.
+你将使用 n8n Assistant 来构建它——它能把一段提示词变成一个可运行的智能体。然后你会在工作流中调用这个智能体，让它与你其他的自动化协同工作。
 
-This guide follows on from [Build your first workflow](/build-your-first-workflow/), but you don't need to have done it first. If you'd rather build the agent by hand, an optional section at the end walks you through the same agent in the Agent Builder.
+本指南是[构建你的第一个工作流](/build-your-first-workflow/)的续篇，但你不必先完成那一篇。如果你更愿意亲手构建智能体，文末的可选章节会带你在 Agent Builder 中完成同一个智能体。
 
-You can also follow along with this video:
+你也可以跟着这个视频操作：
 
-[▶ Embedded video / content](https://youtu.be/BX8XrZW120s)
+[▶ 嵌入视频 / 内容](https://youtu.be/BX8XrZW120s)
 
-You don't need any coding experience. The weather data comes from Mockingbird, a sample-data service n8n provides for tutorials, so you'll get similar results to this guide.
+你不需要任何编程经验。天气数据来自 Mockingbird——n8n 为教程提供的示例数据服务，因此你得到的结果会和本指南类似。
 
-## Before you start
+## 开始之前
 
-You need an n8n instance:
+你需要一个 n8n 实例：
 
-* **n8n Cloud:** [sign up for a free trial](https://go.n8n.io/7fbx9N), or
-* **Self-hosted:** follow the [host n8n](/deploy/host-n8n/) guide to install n8n
+* **n8n Cloud**：[注册免费试用](https://go.n8n.io/7fbx9N)，或
+* **自托管**：按照[托管 n8n](/deploy/host-n8n/)指南安装 n8n
 
-To build the agent with n8n Assistant, you also need n8n Assistant set up. On self-hosted, [set up n8n Assistant](/deploy/host-n8n/configure-n8n/set-up-n8n-assistant/) with your own AI provider account. You don't need n8n Assistant to build the agent yourself.
+要用 n8n Assistant 构建智能体，你还需要先设置好 n8n Assistant。自托管时，用你自己的 AI 提供商账户[设置 n8n Assistant](/deploy/host-n8n/configure-n8n/set-up-n8n-assistant/)。如果亲手构建智能体，则不需要 n8n Assistant。
 
-Your agent also needs an AI model to answer questions, whichever way you build it. On n8n Cloud, you can use n8n's [Gateway credits](/build/understand-workflows/use-gateway-credits/). On self-hosted, bring an API key from a provider like OpenAI or Anthropic.
+无论用哪种方式构建，你的智能体都需要一个 AI 模型来回答问题。在 n8n Cloud 上，你可以使用 n8n 的[网关额度](/build/understand-workflows/use-gateway-credits/)。自托管时，请准备一个来自 OpenAI 或 Anthropic 等提供商的 API 密钥。
 
-## Build the agent with n8n Assistant
+## 使用 n8n Assistant 构建智能体
 
 :::note
-Your agent's replies may differ from the ones in this guide, and so may the screenshots.
+你的智能体的回复可能与本指南中的不同，截图也可能不同。
 :::
 
-n8n Assistant builds agents from prompts. You describe what the agent should do, approve each step, and end up with an agent you can test, edit, and publish.
+n8n Assistant 根据提示词构建智能体。你描述智能体应该做什么，逐步确认，最终得到一个可以测试、编辑并发布的智能体。
 
-1. Log in to your n8n instance and select **New chat** in the left menu to talk to n8n Assistant.
+1. 登录你的 n8n 实例，在左侧菜单中选择**新对话**（New chat），与 n8n Assistant 交谈。
 
-   ![New chat selected in the left menu, with the n8n Assistant chat box open](/img/C0wMS5wbmc-build-your-first-agent-assistant-01.png)
-2. Enter this prompt, or dictate it, and select the send arrow:
+   ![左侧菜单中选中 New chat，n8n Assistant 聊天框已打开](/img/C0wMS5wbmc-build-your-first-agent-assistant-01.png)
+2. 输入以下提示词（或口述），然后点击发送箭头：
 
    ```
    Build an agent called Weather Buddy that answers questions about today's weather in European cities:
@@ -77,123 +77,123 @@ n8n Assistant builds agents from prompts. You describe what the agent should do,
    - If a city isn't supported, say so
    ```
 
-   ![The Weather Buddy prompt entered in the n8n Assistant chat box](/img/C0wMi5wbmc-build-your-first-agent-assistant-02.png)
+   ![在 n8n Assistant 聊天框中输入 Weather Buddy 提示词](/img/C0wMi5wbmc-build-your-first-agent-assistant-02.png)
 
-   <div data-gb-custom-block data-tag="hint" data-style="info" class="hint hint-info"><p>Mockingbird is a sample API with weather for 40 European cities. Other cities return an error that lists the supported cities.</p></div>
-3. Approve any prompts from n8n Assistant with **Always allow** or **Allow once**. As it builds the agent, you'll see its progress to the right of the chat.
+   <div data-gb-custom-block data-tag="hint" data-style="info" class="hint hint-info"><p>Mockingbird 是一个示例 API，提供 40 个欧洲城市的天气数据。其他城市会返回错误，并列出支持的城市。</p></div>
+3. 对 n8n Assistant 的每次授权请求，选择**始终允许**（Always allow）或**仅允许一次**（Allow once）来批准。在它构建智能体的过程中，你可以在聊天右侧看到进度。
 
-   ![n8n Assistant asking for permission while it builds Weather Buddy](/img/C0wMy5wbmc-build-your-first-agent-assistant-03.png)
-4. Select **Test agent** on Weather Buddy. Or ask n8n Assistant to test the agent for you.
+   ![n8n Assistant 构建 Weather Buddy 时请求授权](/img/C0wMy5wbmc-build-your-first-agent-assistant-03.png)
+4. 在 Weather Buddy 上选择 **Test agent**（测试智能体）。或者让 n8n Assistant 替你测试智能体。
 
-   ![The Test agent button on Weather Buddy, next to the n8n Assistant chat](/img/ZW50LnBuZw-build-your-first-agent-assistant-04-test-agent.png)
+   ![Weather Buddy 上的 Test agent 按钮，位于 n8n Assistant 聊天旁](/img/ZW50LnBuZw-build-your-first-agent-assistant-04-test-agent.png)
 
-   Ask `Do I need my umbrella in Berlin?`. You should get a one- or two-sentence answer about the weather in Berlin today, with advice about your umbrella.
+   输入 `Do I need my umbrella in Berlin?`。你应该会得到一句或两句话的回复，说明柏林今天的天气，并给出带伞建议。
 
-   ![Weather Buddy's reply to the umbrella question](/img/C0wNC5wbmc-build-your-first-agent-assistant-04.png)
-5. Ask `Will I be okay wearing shorts in London today?`. You should get an answer based on today's temperature in London.
+   ![Weather Buddy 对带伞问题的回复](/img/C0wNC5wbmc-build-your-first-agent-assistant-04.png)
+5. 输入 `Will I be okay wearing shorts in London today?`。你应该会得到基于伦敦今日气温的回答。
 
-   ![Weather Buddy's reply to the shorts question](/img/C0wNS5wbmc-build-your-first-agent-assistant-05.png)
-6. Ask `What about New York?`. Mockingbird doesn't have weather for New York, so Weather Buddy should say it can't answer.
+   ![Weather Buddy 对短裤问题的回复](/img/C0wNS5wbmc-build-your-first-agent-assistant-05.png)
+6. 输入 `What about New York?`。Mockingbird 没有纽约的天气数据，所以 Weather Buddy 应该会说它无法回答。
 
-   ![Weather Buddy saying New York isn't supported](/img/C0wNi5wbmc-build-your-first-agent-assistant-06.png)
-7. Select **Publish** in the header, then select **Publish** in the **Publish agent** dialog. Or ask n8n Assistant to publish it for you. Publishing makes Weather Buddy available to published workflows, channels, and schedules.
+   ![Weather Buddy 表示不支持纽约](/img/C0wNi5wbmc-build-your-first-agent-assistant-06.png)
+7. 在顶栏选择 **Publish**（发布），然后在 **Publish agent**（发布智能体）对话框中选择 **Publish**。或者让 n8n Assistant 替你发布。发布之后，已发布的工作流、渠道和定时任务就能使用 Weather Buddy 了。
 
-   ![The Publish agent dialog, with the Publish button](/img/C0wNy5wbmc-build-your-first-agent-assistant-07.png)
-8. Select **Personal** in the left menu, then select the **Agents** tab to see Weather Buddy.
+   ![Publish agent 对话框及其中的 Publish 按钮](/img/C0wNy5wbmc-build-your-first-agent-assistant-07.png)
+8. 在左侧菜单中选择 **Personal**，然后选择 **Agents**（智能体）标签查看 Weather Buddy。
 
-   ![Weather Buddy listed in the Agents tab, marked as Published](/img/C0wOC5wbmc-build-your-first-agent-assistant-08.png)
+   ![Agents 标签中列出的 Weather Buddy，标记为已发布](/img/C0wOC5wbmc-build-your-first-agent-assistant-08.png)
 
-## What your agent does
+## 你的智能体做了什么
 
-Open **Weather Buddy** in the Agent Builder and you'll see the three parts n8n Assistant set up:
+在 Agent Builder 中打开 **Weather Buddy**，你会看到 n8n Assistant 设置好的三个部分：
 
-| Part             | What it does                                                                                                                                                                                                                                                                                                                                                               |
-| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Model**        | The [language model](/build/build-and-manage-agents/#choose-a-model) that reads each question, decides what to do, and writes the reply.                                                                                                                                                                                                              |
-| **Instructions** | The [instructions](/build/build-and-manage-agents/#write-instructions) that tell the agent its job: answer weather questions in one or two sentences with practical advice, and say so when it can't answer.                                                                                                                                          |
-| Weather tool     | A [tool](/build/build-and-manage-agents/#add-tools) that fetches today's weather for a city from Mockingbird. The agent picks the city from the question. n8n Assistant might build this as a small workflow that the agent calls, instead of a single HTTP request. If it does, you'll also see that workflow next to Weather Buddy in **Personal**. |
+| 组成部分          | 作用                                                                                                                                                                                                                                                                                                                                                                       |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Model**（模型） | [语言模型](/build/build-and-manage-agents/#choose-a-model)，读取每个问题，决定要做什么，并写出回复。                                                                                                                                                                                                                                               |
+| **Instructions**（指令） | [指令](/build/build-and-manage-agents/#write-instructions)告诉智能体它的任务：用一两句话回答天气问题并给出实用建议，答不上来时如实说明。                                                                                                                                                                                                          |
+| Weather tool（天气工具） | 一个[工具](/build/build-and-manage-agents/#add-tools)，从 Mockingbird 获取某个城市今天的天气。城市由智能体从问题中提取。n8n Assistant 也可能把它构建成一个供智能体调用的小工作流，而不是单个 HTTP 请求。如果是这样，你还会在 **Personal** 中看到 Weather Buddy 旁边多出那个工作流。 |
 
 :::note
-n8n Assistant chooses the model, instructions, and tool names itself, so yours may differ from the ones in this table.
+模型、指令和工具的名称由 n8n Assistant 自行决定，你的可能与表中不同。
 :::
 
-### How an agent differs from a workflow
+### 智能体与工作流的区别
 
-A workflow runs the same steps in the same order every time. The weather workflow in [Build your first workflow](/build-your-first-workflow/) fetches the weather for Berlin at 8 AM every day, because you told it to. It never decides anything.
+工作流每次都按相同顺序运行相同步骤。[构建你的第一个工作流](/build-your-first-workflow/)里的天气工作流每天 8 点获取柏林天气，因为这是你告诉它的。它从不自己做任何决定。
 
-Weather Buddy has no fixed steps. Each time you send it a message, the model reads your question and decides what to do:
+Weather Buddy 没有固定步骤。你每次给它发消息，模型都会读取你的问题并决定要做什么：
 
-* **Which city to look up**: it finds the city in your question and passes it to the weather tool.
-* **Whether to call the tool at all**: a follow-up like "Should I take sunglasses too?" may not need a new lookup.
-* **What the weather means for you**: rain points to an umbrella, while a cold, dry day points to a coat. You didn't write a rule for either.
-* **What to do when something goes wrong**: when Mockingbird returns an error for New York, the agent tells you it can't answer instead of making up the weather.
+* **查询哪个城市**：它从你的问题中找出城市，并传给天气工具。
+* **是否需要调用工具**：像"我是不是也该带太阳镜？"这样的追问可能不需要重新查询。
+* **天气对你意味着什么**：下雨意味着带伞，寒冷干燥的日子意味着穿外套。这两条规则都不是你写的。
+* **出了问题怎么办**：当 Mockingbird 对纽约返回错误时，智能体会告诉你它无法回答，而不是编造天气。
 
-Use a workflow when you know the steps in advance. Use an agent when the request changes each time and you need something that can work out the steps. The two work well together: [Use your agent from a workflow](#use-your-agent-from-a-workflow) shows a workflow that asks Weather Buddy for advice. For a side-by-side comparison, watch the video on [Build and manage agents](/build/build-and-manage-agents/#video-how-agents-fit-with-workflows-and-ai).
+如果你事先就知道步骤，就用工作流。如果请求每次都不同、需要自己摸索出步骤，就用智能体。两者配合得很好：[从工作流中使用你的智能体](#从工作流中使用你的智能体)展示了一个向 Weather Buddy 请求建议的工作流。想看两者的对比，可以观看[构建和管理智能体](/build/build-and-manage-agents/#video-how-agents-fit-with-workflows-and-ai)中的视频。
 
-## Use your agent from a workflow
+## 从工作流中使用你的智能体
 
-Workflows can send messages to your agents and use their replies in later steps. In this section, you'll build a workflow that asks Weather Buddy, your new agent, what to wear in Berlin. You could use a workflow like this to send yourself that advice every morning.
+工作流可以给你的智能体发消息，并在后续步骤中使用它们的回复。本章节中，你将构建一个工作流，询问你的新智能体 Weather Buddy 在柏林该穿什么。你可以用这样的工作流每天早上给自己发送这份建议。
 
-The **Message an Agent** node only lists agents in the same project as the workflow, so create the workflow in the project that holds Weather Buddy.
+**Message an Agent** 节点只会列出与工作流位于同一项目中的智能体，所以请在 Weather Buddy 所在的项目中创建这个工作流。
 
-1. Select **Personal** in the left menu, then select **Create workflow**. This opens the canvas.
+1. 在左侧菜单中选择 **Personal**，然后选择**创建工作流**（Create workflow）。这会打开画布。
 
-   ![Personal in the left menu and the Create workflow button](/img/LTAxLnBuZw-build-your-first-agent-workflow-01.png)
-2. Select the workflow's name and change it to `What to wear`. Select anywhere on the canvas to save the name.
-3. Select **Add first step**, then select **On a schedule**.
-4. Select **8am** from the **Trigger at Hour** field. Once you publish the workflow, it runs every day at 8 AM.
-5. Select the node's name at the top of the panel and change it to `Every day at 8 AM`. Then close the Node details view.
+   ![左侧菜单中的 Personal 和 Create workflow 按钮](/img/LTAxLnBuZw-build-your-first-agent-workflow-01.png)
+2. 点击工作流名称，把它改成 `What to wear`。点击画布任意位置即可保存名称。
+3. 选择**添加第一步**（Add first step），然后选择**定时**（On a schedule）。
+4. 在 **Trigger at Hour**（触发小时）字段中选择 **8am**。工作流发布后，它每天 8 点运行。
+5. 点击面板顶部的节点名称，把它改成 `Every day at 8 AM`。然后关闭节点详情视图。
 
-   ![The Every day at 8 AM node with Trigger at Hour set to 8 AM](/img/LTA0LnBuZw-build-your-first-agent-workflow-04.png)
-6. Select **+** after the trigger, then select **AI**, then select **Message an Agent**. Or type `message an agent` in the **Search nodes** box and select it from the results.
+   ![Every day at 8 AM 节点，Trigger at Hour 设为 8 AM](/img/LTA0LnBuZw-build-your-first-agent-workflow-04.png)
+6. 点击触发器后面的 **+**，选择 **AI**，然后选择 **Message an Agent**。或者在 **Search nodes**（搜索节点）框中输入 `message an agent`，从结果中选择它。
 
-   ![Message an Agent at the top of the AI Nodes list](/img/LTA1LnBuZw-build-your-first-agent-workflow-05.png)
-7. Select **Weather Buddy** from the **Agent** list.
+   ![AI Nodes 列表顶部的 Message an Agent](/img/LTA1LnBuZw-build-your-first-agent-workflow-05.png)
+7. 在 **Agent**（智能体）列表中选择 **Weather Buddy**。
 
-   ![Weather Buddy selected in the Agent list](/img/LTA2LnBuZw-build-your-first-agent-workflow-06.png)
+   ![Agent 列表中选中的 Weather Buddy](/img/LTA2LnBuZw-build-your-first-agent-workflow-06.png)
 
-   If the list is empty, the workflow and the agent are in different projects. Move the workflow to the project that holds Weather Buddy.
-8. Enter `What should I wear in Berlin today?` in the **Message** field.
+   如果列表为空，说明工作流和智能体不在同一个项目里。把工作流移动到 Weather Buddy 所在的项目即可。
+8. 在 **Message**（消息）字段中输入 `What should I wear in Berlin today?`。
 
-   ![The question entered in the Message field](/img/LTA3LnBuZw-build-your-first-agent-workflow-07.png)
-9. Select **Execute step**. You should see Weather Buddy's reply in the `text` field of the output panel, such as advice to wear a warm coat.
+   ![Message 字段中输入的问题](/img/LTA3LnBuZw-build-your-first-agent-workflow-07.png)
+9. 点击 **Execute step**（执行步骤）。你应该能在输出面板的 `text` 字段中看到 Weather Buddy 的回复，比如建议穿一件保暖的外套。
 
-   ![Weather Buddy's reply in the text field of the node output](/img/LTA4LnBuZw-build-your-first-agent-workflow-08.png)
+   ![节点输出 text 字段中 Weather Buddy 的回复](/img/LTA4LnBuZw-build-your-first-agent-workflow-08.png)
 
-When you run the workflow yourself, it messages the agent's current draft. Once you publish the workflow, the 8 AM schedule messages the agent's published version, so publish Weather Buddy again after you change it.
+你自己运行工作流时，它发消息给的是智能体的当前草稿。工作流发布后，每天 8 点的定时任务发消息给的是智能体的已发布版本，所以修改 Weather Buddy 之后要重新发布。
 
-## Optional: Build the agent yourself
+## 可选：亲手构建这个智能体
 
-This section builds Weather Buddy by hand in the Agent Builder, without n8n Assistant.
+本章节不使用 n8n Assistant，直接在 Agent Builder 中手动搭建 Weather Buddy。
 
-You'll end up with a second agent that has the same three parts: a model, instructions, and a weather tool. On n8n Cloud, you can use n8n's [Gateway credits](/build/understand-workflows/use-gateway-credits/) for the model. On self-hosted, you need an API key from a provider like OpenAI or Anthropic.
+你最终会得到第二个智能体，具有同样的三个部分：模型、指令和天气工具。在 n8n Cloud 上，模型可以使用 n8n 的[网关额度](/build/understand-workflows/use-gateway-credits/)。自托管时，你需要一个来自 OpenAI 或 Anthropic 等提供商的 API 密钥。
 
-### 1. Create the agent
+### 1. 创建智能体
 
-The Agent Builder is where you set up and test an agent. n8n saves your changes to a draft as you go.
+Agent Builder 是你设置和测试智能体的地方。你的每次修改都会被 n8n 实时保存到草稿中。
 
-1. Select **Personal** in the left menu, then select the **Agents** tab.
+1. 在左侧菜单中选择 **Personal**，然后选择 **Agents**（智能体）标签。
 
-   ![The Agents tab under Personal](/img/LTAxLnBuZw-build-your-first-agent-optional-01-01.png)
-2. Select **Create agent**. n8n opens the Agent Builder with a blank draft, and a chat on the left.
+   ![Personal 下的 Agents 标签](/img/LTAxLnBuZw-build-your-first-agent-optional-01-01.png)
+2. 选择 **Create agent**（创建智能体）。n8n 会打开 Agent Builder，其中是一个空白草稿，左侧有一个聊天窗口。
 
-   ![A blank agent in the Agent Builder, with a chat open on the left](/img/LTAyLnBuZw-build-your-first-agent-optional-01-02.png)
-3. Close the chat on the left. It builds agents from prompts, like n8n Assistant, and you won't need it for this section.
-4. Select the agent's name at the top, which starts as something like **Untitled 2**, and change it to `Weather Buddy 2`.
+   ![Agent Builder 中的空白智能体，左侧打开了聊天窗口](/img/LTAyLnBuZw-build-your-first-agent-optional-01-02.png)
+3. 关闭左侧的聊天窗口。它和 n8n Assistant 一样根据提示词构建智能体，本章节用不到它。
+4. 点击顶部的智能体名称（一开始类似 **Untitled 2**），把它改成 `Weather Buddy 2`。
 
-### 2. Choose a model
+### 2. 选择模型
 
-The first question to answer is: "What model does the thinking?" The model is the language model that reads each message, decides which tools to call, and writes the reply. Different providers and models vary in speed, cost, and how well they follow instructions.
+第一个要回答的问题是：由哪个模型来思考？模型就是那个读取每条消息、决定调用哪些工具并写出回复的语言模型。不同提供商和模型在速度、成本以及遵循指令的能力上各有差异。
 
-1. Open the **Model** field and select a provider and model. If the provider needs credentials, follow the prompt to create one.
+1. 打开 **Model**（模型）字段，选择一个提供商和模型。如果该提供商需要凭据，按提示创建一个。
 
-   ![The Model field with a provider and model selected](/img/LTAxLnBuZw-build-your-first-agent-optional-02-01.png)
+   ![Model 字段中已选择提供商和模型](/img/LTAxLnBuZw-build-your-first-agent-optional-02-01.png)
 
-### 3. Write the instructions
+### 3. 编写指令
 
-Next, tell the agent what its job is. Instructions are the agent's system prompt: they describe its role, how it should answer, and what to do when it can't.
+接下来，告诉智能体它的任务是什么。指令就是智能体的系统提示词：它描述智能体的角色、应答方式，以及答不上来时该怎么做。
 
-Paste these instructions into the **Instructions** field:
+把以下指令粘贴到 **Instructions**（指令）字段中：
 
 ```
 You're Weather Buddy. You answer questions about today's weather in European cities.
@@ -202,63 +202,62 @@ You're Weather Buddy. You answer questions about today's weather in European cit
 - If the weather tool says a city isn't supported, say so.
 ```
 
-![The Weather Buddy instructions in the Instructions field](/img/LTAxLnBuZw-build-your-first-agent-optional-03-01.png)
+![Instructions 字段中的 Weather Buddy 指令](/img/LTAxLnBuZw-build-your-first-agent-optional-03-01.png)
 
-### 4. Add the weather tool
+### 4. 添加天气工具
 
-The agent knows its job, but it can't see the weather yet. A tool is an action the agent can take. Here, the tool fetches the weather from Mockingbird, and the agent fills in the city.
+智能体已经知道自己的任务，但还看不到天气。工具是智能体可以执行的操作。在这里，工具负责从 Mockingbird 获取天气，城市则由智能体填入。
 
-1. Select **Add tool** under Capabilities, search for **HTTP Request**, then select **Set up** next to it.
+1. 在 Capabilities（能力）下选择 **Add tool**（添加工具），搜索 **HTTP Request**，然后选择它旁边的 **Set up**（设置）。
 
-   ![HTTP Request in the tool picker](/img/LTAxLnBuZw-build-your-first-agent-optional-04-01.png)
-2. Enter `getWeather` for the tool's name and `Gets today's weather for a European city` for its description. The agent reads the description to decide when to use the tool.
-3. Enter `https://mockingbird.n8n.io/v1/weather` in the **URL** field.
-4. Turn on **Send Query Parameters**. Leave **Specify Query Parameters** set to **Using Fields Below**.
-5. Enter `city` in the **Name** field under **Query Parameters**.
-6. Select the **Let the model define this parameter** icon next to the **Value** field. The field shows **Defined by agent**, and a **Description** field appears below it.
-7. Enter `City name in English, lowercase, for example paris` in the **Description** field. The agent reads the description to decide what to send, so it sends `munich` rather than `München`.
+   ![工具选择器中的 HTTP Request](/img/LTAxLnBuZw-build-your-first-agent-optional-04-01.png)
+2. 工具名称输入 `getWeather`，描述输入 `Gets today's weather for a European city`。智能体会读取描述来判断何时使用这个工具。
+3. 在 **URL** 字段中输入 `https://mockingbird.n8n.io/v1/weather`。
+4. 开启 **Send Query Parameters**（发送查询参数）。**Specify Query Parameters**（指定查询参数）保持为 **Using Fields Below**（使用下方字段）。
+5. 在 **Query Parameters**（查询参数）下的 **Name**（名称）字段中输入 `city`。
+6. 点击 **Value**（值）字段旁边的**由模型定义此参数**（Let the model define this parameter）图标。字段会显示 **Defined by agent**（由智能体定义），下方出现一个 **Description**（描述）字段。
+7. 在 **Description**（描述）字段中输入 `City name in English, lowercase, for example paris`。智能体会读取描述来决定发送什么，因此它会发送 `munich` 而不是 `München`。
 
-   ![The city query parameter with its value defined by the agent and a description](/img/LTA3LnBuZw-build-your-first-agent-optional-04-07.png)
+   ![city 查询参数，其值由智能体定义并附带描述](/img/LTA3LnBuZw-build-your-first-agent-optional-04-07.png)
 
-   <div data-gb-custom-block data-tag="hint" data-style="info" class="hint hint-info"><p><strong>What does "Defined by agent" do?</strong></p><p>It hands the value to the agent. When Weather Buddy calls the tool, it reads the city from the question and sends it to Mockingbird as the <code>city</code> query parameter. To learn more, see <a href="/build/integrate-ai/ai-examples/use-ai-for-parameters/">Let AI specify tool parameters</a>.</p></div>
-8. Select **Save**.
+   <div data-gb-custom-block data-tag="hint" data-style="info" class="hint hint-info"><p><strong>"Defined by agent"（由智能体定义）是做什么的？</strong></p><p>它把这个值交给智能体来定。当 Weather Buddy 调用工具时，它会从问题中读出城市，并作为 <code>city</code> 查询参数发送给 Mockingbird。更多信息参见 <a href="/build/integrate-ai/ai-examples/use-ai-for-parameters/">Let AI specify tool parameters</a>（让 AI 指定工具参数）。</p></div>
+8. 选择 **Save**（保存）。
 
-### 5. Test, schedule, and publish the agent
+### 5. 测试、定时并发布智能体
 
-Your agent is complete. Test it, give it a schedule so it checks the weather every morning, then publish it so workflows, channels, and schedules can use it.
+智能体已经完成。先测试，再给它一个定时任务让它每天早上查天气，然后发布它，让工作流、渠道和定时任务都能使用它。
 
-1. Select **Test agent**. n8n opens a chat with your draft agent, so you don't need to publish before you test.
+1. 选择 **Test agent**（测试智能体）。n8n 会打开一个与你草稿智能体的聊天窗口，所以测试前不需要先发布。
 
-   ![The test chat open next to the Agent Builder](/img/LTAxLnBuZw-build-your-first-agent-optional-05-01.png)
-2. Enter `Do I need my umbrella in Berlin?`. You should get a one- or two-sentence answer about today's weather in Berlin. To check that the agent used the tool, expand the tool calls above the reply and look for `getWeather`, or check the **Sessions** tab.
+   ![Agent Builder 旁边打开的测试聊天窗口](/img/LTAxLnBuZw-build-your-first-agent-optional-05-01.png)
+2. 输入 `Do I need my umbrella in Berlin?`。你应该会得到一句或两句话的回复，说明柏林今天的天气。要确认智能体用到了工具，可以展开回复上方的工具调用并查找 `getWeather`，或者查看 **Sessions**（会话）标签。
 
-   ![Weather Buddy 2 answering the umbrella question in the test chat](/img/LTAyLnBuZw-build-your-first-agent-optional-05-02.png)
-3. Select **Add schedule** under **Triggers**.
+   ![Weather Buddy 2 在测试聊天中回答带伞问题](/img/LTAyLnBuZw-build-your-first-agent-optional-05-02.png)
+3. 在 **Triggers**（触发器）下选择 **Add schedule**（添加定时）。
 
-   ![Add schedule under Triggers in the Agent Builder](/img/LTAzLnBuZw-build-your-first-agent-optional-schedule-03.png)
-4. Enter `What's the weather like in Berlin?` in the **What to do** field. Set **Schedule** to **Daily** at **8:00 AM** in your time zone, then select **Save**.
+   ![Agent Builder 中 Triggers 下的 Add schedule](/img/LTAzLnBuZw-build-your-first-agent-optional-schedule-03.png)
+4. 在 **What to do**（要做什么）字段中输入 `What's the weather like in Berlin?`。把 **Schedule**（定时）设置为 **Daily**（每天）**8:00 AM**（按你所在时区），然后选择 **Save**（保存）。
 
-   ![The New schedule dialog, set to run every day at 8 AM](/img/LTA0LnBuZw-build-your-first-agent-optional-schedule-04.png)
-5. Select **Publish** in the header. The schedule only runs once you publish the agent.
+   ![New schedule 对话框，设置为每天 8 点运行](/img/LTA0LnBuZw-build-your-first-agent-optional-schedule-04.png)
+5. 在顶栏选择 **Publish**（发布）。只有发布智能体之后，定时任务才会运行。
 
-   ![The Publish button in the Agent Builder header](/img/LTAzLnBuZw-build-your-first-agent-optional-05-03.png)
+   ![Agent Builder 顶栏中的 Publish 按钮](/img/LTAzLnBuZw-build-your-first-agent-optional-05-03.png)
 
-To message Weather Buddy 2 from a workflow, follow [Use your agent from a workflow](#use-your-agent-from-a-workflow) and select **Weather Buddy 2** from the **Agent** list.
+要从工作流中给 Weather Buddy 2 发消息，请按照[从工作流中使用你的智能体](#从工作流中使用你的智能体)操作，并在 **Agent**（智能体）列表中选择 **Weather Buddy 2**。
 
-## Next steps
+## 下一步
 
-* Chat with Weather Buddy outside the Agent Builder: once it's published, select **New chat** and switch from n8n Assistant to Weather Buddy. Its chat opens, ready for your first question. See [Build and manage agents](/build/build-and-manage-agents/).
-* Take the [Introduction to Agents](https://go.n8n.io/zY4dbN) course at n8n Academy.
-* Explore more examples in [workflow templates](https://n8n.io/workflows/).
+* 在 Agent Builder 之外与 Weather Buddy 聊天：发布后，选择**新对话**（New chat），从 n8n Assistant 切换到 Weather Buddy。它的聊天窗口会打开，等待你的第一个问题。参见[构建和管理智能体](/build/build-and-manage-agents/)。
+* 学习 n8n Academy 上的 [Introduction to Agents](https://go.n8n.io/zY4dbN) 课程。
+* 在[工作流模板](https://n8n.io/workflows/)中探索更多示例。
 
-## Related resources
+## 相关资源
 
-* [n8n Docs]()
-* [Choose how to use n8n](/choose-how-to-use-n8n/)
-* [Build your first workflow](/build-your-first-workflow/)
-* [Build and manage agents](/build/build-and-manage-agents/)
-* [**Message an Agent** node](/integrations/builtin/core-nodes/n8n-nodes-base-messageanagent/)
-* [Use n8n Assistant](/build/ways-of-building-workflows/n8n-assistant/)
-* [Learning paths](/learning-paths/)
-* [Key concept glossary](/key-concept-glossary/)
-
+* [n8n 文档]()
+* [选择 n8n 的使用方式](/choose-how-to-use-n8n/)
+* [构建你的第一个工作流](/build-your-first-workflow/)
+* [构建和管理智能体](/build/build-and-manage-agents/)
+* [**Message an Agent** 节点](/integrations/builtin/core-nodes/n8n-nodes-base-messageanagent/)
+* [使用 n8n Assistant](/build/ways-of-building-workflows/n8n-assistant/)
+* [学习路径](/learning-paths/)
+* [关键概念术语表](/key-concept-glossary/)

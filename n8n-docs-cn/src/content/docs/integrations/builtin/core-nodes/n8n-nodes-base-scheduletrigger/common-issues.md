@@ -31,7 +31,7 @@ If you're [self hosting](/deploy/host-n8n/), set your global timezone using the 
 To set the timezone for an individual workflow:
 
 1. Open the workflow on the canvas.
-2. Select the <img src="https://139179334-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FBKcbOzIWja8NfqKDcqHc%2Fuploads%2Fgit-blob-513566d28f893c602d89d96c0a06037329725e61%2Fthree-dots-horizontal.png?alt=media" alt="Workflow menu icon" data-size="line"> **Workflow menu** in the upper-right corner.
+2. Select the <img src="/img/50YWwucG5n-three-dots-horizontal.png" alt="Workflow menu icon" data-size="line"> **Workflow menu** in the upper-right corner.
 3. Select **Settings**.
 4. Change the **Timezone** setting.
 5. Select **Save**.

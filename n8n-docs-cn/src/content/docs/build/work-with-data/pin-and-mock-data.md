@@ -59,7 +59,7 @@ You can only pin data for nodes that have a single main output ("error" outputs 
 To pin data in a node:
 
 1. Run the node to load data.
-2. In the **OUTPUT** view, select **Pin data** <img src="https://2738857267-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FGixZThfitWP21x2gQFpD%2Fuploads%2Fgit-blob-1e9a0da133d9a87ac1852470172937152b8a6cc5%2Fdata-pinning-button.png?alt=media" alt="Pin data icon" data-size="line">. When data pinning is active, the button is disabled and a "This data is pinned" banner is displayed in the **OUTPUT** view.
+2. In the **OUTPUT** view, select **Pin data** <img src="/img/dG9uLnBuZw-data-pinning-button.png" alt="Pin data icon" data-size="line">. When data pinning is active, the button is disabled and a "This data is pinned" banner is displayed in the **OUTPUT** view.
 
 :::note
 **Nodes that output binary data**
@@ -87,7 +87,7 @@ To edit output data:
 
 1. Run the node to load data.
 2. In the **OUTPUT** view, select **JSON** to switch to JSON view.
-3. Select **Edit** <img src="https://3488703508-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FrPN1zU5jaYNvwH7RzxqA%2Fuploads%2Fgit-blob-1fc23d50fc8c3d15511ec8ad33c7f19c15c79d05%2Fedit-data.png?alt=media" alt="Edit data icon" data-size="line">.
+3. Select **Edit** <img src="/img/RhdGEucG5n-edit-data.png" alt="Edit data icon" data-size="line">.
 4. Edit your data.
 5. Select **Save**. n8n saves your data changes and pins your data.
 
@@ -98,12 +98,12 @@ You can copy data from nodes in previous workflow executions:
 1. Open the left menu.
 2. Select **Executions**.
 3. Browse the workflow executions list to find the one with the data you want to copy.
-4. Select **Open Past Execution** <img src="https://3488703508-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FrPN1zU5jaYNvwH7RzxqA%2Fuploads%2Fgit-blob-7d048c973725bf412e5d55e1ebafa42a4baa7ba6%2Fopen-execution.png?alt=media" alt="Open past execution icon" data-size="line">.
+4. Select **Open Past Execution** <img src="/img/Glvbi5wbmc-open-execution.png" alt="Open past execution icon" data-size="line">.
 5. Double click the node whose data you want to copy.
 6. If it's table layout, select **JSON** to switch to JSON view.
 7. There are two ways to copy the JSON:
 8. Select the JSON you want by highlighting it, like selecting text. Then use `ctrl` + `c` to copy it.
-9. Select the JSON you want to copy by clicking on a parameter. Then: 1. Hover over the JSON. n8n displays the **Copy** <img src="https://3488703508-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FrPN1zU5jaYNvwH7RzxqA%2Fuploads%2Fgit-blob-0278483a67a130c22c6173f5e835e40045b5cd78%2Fcopy-data.png?alt=media" alt="Copy data icon" data-size="line"> button. 2. Select **Copy** <img src="https://3488703508-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FrPN1zU5jaYNvwH7RzxqA%2Fuploads%2Fgit-blob-0278483a67a130c22c6173f5e835e40045b5cd78%2Fcopy-data.png?alt=media" alt="Copy data icon" data-size="line">. 3. You can choose what to copy:
+9. Select the JSON you want to copy by clicking on a parameter. Then: 1. Hover over the JSON. n8n displays the **Copy** <img src="/img/RhdGEucG5n-copy-data.png" alt="Copy data icon" data-size="line"> button. 2. Select **Copy** <img src="/img/RhdGEucG5n-copy-data.png" alt="Copy data icon" data-size="line">. 3. You can choose what to copy:
    * **Copy Item Path** and **Copy Parameter Path** give you expressions that access parts of the JSON.
    * **Copy Value**: copies the entire selected JSON.
 10. Return to the workflow you're working on:
@@ -114,7 +114,7 @@ You can copy data from nodes in previous workflow executions:
 11. Open the node where you want to use the copied data.
 12. If there is no data, run the node to load data.
 13. In the **OUTPUT** view, select **JSON** to switch to JSON view.
-14. Select **Edit** <img src="https://3488703508-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FrPN1zU5jaYNvwH7RzxqA%2Fuploads%2Fgit-blob-1fc23d50fc8c3d15511ec8ad33c7f19c15c79d05%2Fedit-data.png?alt=media" alt="Edit data icon" data-size="line">.
+14. Select **Edit** <img src="/img/RhdGEucG5n-edit-data.png" alt="Edit data icon" data-size="line">.
 15. Paste in the data from the previous execution.
 16. Select **Save**. n8n saves your data changes and pins your data.
 

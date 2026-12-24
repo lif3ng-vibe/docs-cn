@@ -5,7 +5,7 @@ title: "Item linking errors"
 
 In n8n you can reference data from any previous node. This doesn't have to be the node just before: it can be any previous node in the chain. When referencing nodes further back, you use the expression syntax `$(node_name).item`.
 
-<figure><img src="https://3488703508-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FrPN1zU5jaYNvwH7RzxqA%2Fuploads%2Fgit-blob-2d525e117f61517ea8851cf1270a9599ce561988%2Fitem-linking-multiple-lines.png?alt=media" alt=""><figcaption><p>Diagram of threads for different items. Due to the item linking, you can get the actor for each movie using `$('Get famous movie actors').item`.</p></figcaption></figure>
+<figure><img src="/img/luZXMucG5n-item-linking-multiple-lines.png" alt=""><figcaption><p>Diagram of threads for different items. Due to the item linking, you can get the actor for each movie using `$('Get famous movie actors').item`.</p></figcaption></figure>
 
 Since the previous node can have multiple items in it, n8n needs to know which one to use. When using `.item`, n8n figures this out for you behind the scenes. Refer to [Item linking concepts](/build/work-with-data/reference-data/link-data-items/how-items-link-through-workflows/) for detailed information on how this works.
 

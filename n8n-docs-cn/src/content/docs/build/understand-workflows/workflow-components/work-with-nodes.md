@@ -25,11 +25,11 @@ n8n provides a collection of built-in nodes, as well as the ability to create yo
 1. Select **Add first step**. n8n opens the nodes panel, where you can search or browse [trigger nodes](#user-content-fn-3)[^3].
 2. Select the trigger you want to use.<br>
 
-   <div data-gb-custom-block data-tag="hint" data-style="info" class="hint hint-info"><p><strong>Choose the correct app event</strong></p><p>If you select <strong>On App Event</strong>, n8n shows a list of all the supported services. Use this list to browse n8n's integrations and trigger a workflow in response to an event in your chosen service. Not all integrations have triggers. To see which ones you can use as a trigger, select the node. If a trigger is available, you'll see it at the top of the available operations list.</p><p>For example, this is the trigger for Asana:</p><p><img src="https://3488703508-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FrPN1zU5jaYNvwH7RzxqA%2Fuploads%2Fgit-blob-6a5204b612729bae4abebc5fa80c041b4fec8d51%2Frecommended-trigger.png?alt=media" alt="Screenshot of the Asana node operations list, showing the Recommended section at the top of the list" data-size="original"></p></div>
+   <div data-gb-custom-block data-tag="hint" data-style="info" class="hint hint-info"><p><strong>Choose the correct app event</strong></p><p>If you select <strong>On App Event</strong>, n8n shows a list of all the supported services. Use this list to browse n8n's integrations and trigger a workflow in response to an event in your chosen service. Not all integrations have triggers. To see which ones you can use as a trigger, select the node. If a trigger is available, you'll see it at the top of the available operations list.</p><p>For example, this is the trigger for Asana:</p><p><img src="/img/Z2VyLnBuZw-recommended-trigger.png" alt="Screenshot of the Asana node operations list, showing the Recommended section at the top of the list" data-size="original"></p></div>
 
 ### Add a node to an existing workflow <a id="add-a-node-to-an-existing-workflow"></a>
 
-Select the **Add node** <img src="https://3488703508-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FrPN1zU5jaYNvwH7RzxqA%2Fuploads%2Fgit-blob-73e6ba16c5921db1159055c997764094715b508e%2Fadd-node-small.png?alt=media" alt="Add node icon" data-size="line"> connector. n8n opens the nodes panel, where you can search or browse all nodes.
+Select the **Add node** <img src="/img/WFsbC5wbmc-add-node-small.png" alt="Add node icon" data-size="line"> connector. n8n opens the nodes panel, where you can search or browse all nodes.
 
 ### Node operations: Triggers and Actions <a id="node-operations-triggers-and-actions"></a>
 
@@ -37,17 +37,17 @@ When you add a node to a workflow, n8n displays a list of available operations. 
 
 There are two types of operation:
 
-* Triggers start a workflow in response to specific events or conditions in your services. When you select a Trigger, n8n adds a trigger node to your workflow, with the Trigger operation you chose pre-selected. When you search for a node in n8n, Trigger operations have a bolt icon <img src="https://2738857267-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FGixZThfitWP21x2gQFpD%2Fuploads%2Fgit-blob-4829d6f9de935beb784ab8cce7a682aaaf30432c%2Ftrigger.png?alt=media" alt="Trigger icon" data-size="line">.
+* Triggers start a workflow in response to specific events or conditions in your services. When you select a Trigger, n8n adds a trigger node to your workflow, with the Trigger operation you chose pre-selected. When you search for a node in n8n, Trigger operations have a bolt icon <img src="/img/Z2VyLnBuZw-trigger.png" alt="Trigger icon" data-size="line">.
 * Actions are operations that represent specific tasks within a workflow, which you can use to manipulate data, perform operations on external systems, and trigger events in other systems as part of your workflows. When you select an Action, n8n adds a node to your workflow, with the Action operation you chose pre-selected.
 
 ## Node controls <a id="node-controls"></a>
 
 To view node controls, hover over the node on the canvas:
 
-* **Execute step** <img src="https://3488703508-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FrPN1zU5jaYNvwH7RzxqA%2Fuploads%2Fgit-blob-1e58ea54f01bc7bb2cc230fab8236edde4b292ff%2Fplay-node.png?alt=media" alt="Execute step icon" data-size="line">: Run the node.
-* **Deactivate** <img src="https://3488703508-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FrPN1zU5jaYNvwH7RzxqA%2Fuploads%2Fgit-blob-58748b386a57474a063a8e55b29adf1e5e1e51c2%2Fpower-off.png?alt=media" alt="Deactivate node icon" data-size="line">: Deactivate the node.
-* **Delete** <img src="https://3488703508-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FrPN1zU5jaYNvwH7RzxqA%2Fuploads%2Fgit-blob-3e59223f23216d4a14726e8ab618776bf6dd61ab%2Fdelete-node.png?alt=media" alt="Delete node icon" data-size="line">: Delete the node.
-* **Node context menu** <img src="https://3488703508-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FrPN1zU5jaYNvwH7RzxqA%2Fuploads%2Fgit-blob-d32a8d59c9322093771e1e567f5ad2cf0a916558%2Fnode-context-menu.png?alt=media" alt="Node context menu icon" data-size="line">: Select node actions. Available actions:
+* **Execute step** <img src="/img/5vZGUucG5n-play-node.png" alt="Execute step icon" data-size="line">: Run the node.
+* **Deactivate** <img src="/img/1vZmYucG5n-power-off.png" alt="Deactivate node icon" data-size="line">: Deactivate the node.
+* **Delete** <img src="/img/m9kZS5wbmc-delete-node.png" alt="Delete node icon" data-size="line">: Delete the node.
+* **Node context menu** <img src="/img/WVudS5wbmc-node-context-menu.png" alt="Node context menu icon" data-size="line">: Select node actions. Available actions:
   * Open node
   * Execute step
   * Rename node

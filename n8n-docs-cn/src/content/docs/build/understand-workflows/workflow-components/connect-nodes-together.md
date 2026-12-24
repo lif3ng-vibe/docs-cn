@@ -12,11 +12,11 @@ A connection establishes a link between nodes to route data through the workflow
 
 ## Create a connection <a id="create-a-connection"></a>
 
-To create a connection between two nodes, select the grey dot or **Add node** <img src="https://3488703508-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FrPN1zU5jaYNvwH7RzxqA%2Fuploads%2Fgit-blob-73e6ba16c5921db1159055c997764094715b508e%2Fadd-node-small.png?alt=media" alt="Add node icon" data-size="line"> on the right side of a node and slide the arrow to the grey rectangle on the left side of the following node.
+To create a connection between two nodes, select the grey dot or **Add node** <img src="/img/WFsbC5wbmc-add-node-small.png" alt="Add node icon" data-size="line"> on the right side of a node and slide the arrow to the grey rectangle on the left side of the following node.
 
 ## Delete a connection <a id="delete-a-connection"></a>
 
-Hover over the connection, then select **Delete** <img src="https://3488703508-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FrPN1zU5jaYNvwH7RzxqA%2Fuploads%2Fgit-blob-e4a0688f3f38d222fe681c8322126446e27da49a%2Fdelete-connector.png?alt=media" alt="Delete connector icon" data-size="line">.
+Hover over the connection, then select **Delete** <img src="/img/dG9yLnBuZw-delete-connector.png" alt="Delete connector icon" data-size="line">.
 
 ## Related resources
 

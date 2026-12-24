@@ -31,11 +31,11 @@ If you use SAML or OIDC single sign-on on an Enterprise plan with SCIM enabled, 
 
 ## Resend an invitation to a pending user <a id="resend-an-invitation-to-a-pending-user"></a>
 
-Select the **Options menu** <img src="https://1614847662-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FwMJrGrimpx3PxCJpUswm%2Fuploads%2Fgit-blob-f19a4d097d364587b73864eaed77b12bfd8f516b%2Fthree-dot-options-menu.png?alt=media" alt="Options menu icon" data-size="line"> by the user, then select **Resend invite**.
+Select the **Options menu** <img src="/img/ZW51LnBuZw-three-dot-options-menu.png" alt="Options menu icon" data-size="line"> by the user, then select **Resend invite**.
 
 ## Delete a user <a id="delete-a-user"></a>
 
-1. Select the **Options menu** <img src="https://1614847662-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FwMJrGrimpx3PxCJpUswm%2Fuploads%2Fgit-blob-f19a4d097d364587b73864eaed77b12bfd8f516b%2Fthree-dot-options-menu.png?alt=media" alt="Options menu icon" data-size="line"> for the user you want to delete, then select **Delete user**.
+1. Select the **Options menu** <img src="/img/ZW51LnBuZw-three-dot-options-menu.png" alt="Options menu icon" data-size="line"> for the user you want to delete, then select **Delete user**.
 2. Confirm you want to delete them.
 3. If they're an active user, n8n asks what should happen to their data. Choose one of the following:
    * **Transfer their workflows, credentials, and data tables to another user or project**: n8n prompts you to choose the user or project to move the data to.
@@ -44,7 +44,7 @@ Select the **Options menu** <img src="https://1614847662-files.gitbook.io/~/file
 :::caution
 **Deleting a user with the API**
 
-When you delete a user with the API (`DELETE /users/{userId}`), n8n permanently deletes their data unless you pass the `transferId` query parameter. Set `transferId` to the ID of the project to transfer data to. Refer to the [API reference](https://docs.n8n.io/connect/n8n-api/access-and-organization/users) for full, up-to-date information.
+When you delete a user with the API (`DELETE /users/{userId}`), n8n permanently deletes their data unless you pass the `transferId` query parameter. Set `transferId` to the ID of the project to transfer data to. Refer to the [API reference](/connect/n8n-api/access-and-organization/users/) for full, up-to-date information.
 :::
 
 ## Related resources

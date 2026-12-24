@@ -668,7 +668,7 @@ You can now define **custom project roles** that precisely control what a user c
 * Create and edit workflows and folders<br>
 * Use existing credentials but not create or edit credentials<br>
 
-<img src="https://1232971102-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FhhM8Cox90Piiv0u0EgHM%2Fuploads%2Fgit-blob-f40ccb91ec3b2616fef61d6a1af9c2ea8411fc97%2Fprojectroles.png?alt=media" alt="Project roles is now available in the settings of your n8n Enterprise instance." data-size="original">
+<img src="/img/9sZXMucG5n-projectroles.png" alt="Project roles is now available in the settings of your n8n Enterprise instance." data-size="original">
 
 \
 \*\*How it works\*\*\
@@ -786,7 +786,7 @@ Once connected, these platforms can discover and interact with your workflows di
 \
 This feature simplifies integration and improves visibility across AI platforms that support MCP, helping you use your n8n workflows directly in the tools where you already work and experiment. [Learn more in documentation.](/connect/connect-to-n8n-mcp-server/)<br>
 
-<img src="https://1232971102-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FhhM8Cox90Piiv0u0EgHM%2Fuploads%2Fgit-blob-095ef9d92103c33d4a37fc357e602022bd9efd11%2Finstance_mcp_settings.png?alt=media" alt="Enable MCP for an instance in instance settings." data-size="original">\ <img src="https://1232971102-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FhhM8Cox90Piiv0u0EgHM%2Fuploads%2Fgit-blob-6cf629ba0d92c00902061cd600e45e43c083e2f7%2Finstance_mcp_workflow_settings.png?alt=media" alt="Enable MCP for each workflow in workflow settings." data-size="original">
+<img src="/img/luZ3MucG5n-instance_mcp_settings.png" alt="Enable MCP for an instance in instance settings." data-size="original">\ <img src="/img/luZ3MucG5n-instance_mcp_workflow_settings.png" alt="Enable MCP for each workflow in workflow settings." data-size="original">
 :::
 
 ### Contributors <a id="contributors"></a>
@@ -891,7 +891,7 @@ For more info, see [Guardrails documentation](/integrations/builtin/core-nodes/n
 
 The MCP Client Tool now supports OAuth authentication, enabling secure connections to APIs that implement delegated access flows. [Learn more](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-toolmcp/) about the MCP Client Tool node.<br>
 
-<img src="https://1232971102-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FhhM8Cox90Piiv0u0EgHM%2Fuploads%2Fgit-blob-235a1f14c6c0c3664aa312c35460c93ac43304a9%2Foauthmcp.png?alt=media" alt="Authentication options in MCP Client Tool node" data-size="original"><br>
+<img src="/img/G1jcC5wbmc-oauthmcp.png" alt="Authentication options in MCP Client Tool node" data-size="original"><br>
 :::
 
 ### Contributors <a id="contributors"></a>
@@ -1141,7 +1141,7 @@ Learn more about AI Workflow Builder in [documentation](https://docs.n8n.io/adva
 
 You can now connect to Git repositories via HTTPS in addition to SSH, making Source Control usable in environments where SSH is restricted.<br>
 
-<figure><img src="https://1232971102-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FhhM8Cox90Piiv0u0EgHM%2Fuploads%2Fgit-blob-95f22ef4f705c00c14230b525e7b8c0477442420%2FHTTPSSupport.png?alt=media" alt=""><figcaption><p>HTTPS is now supported as a connection type in Environments.</p></figcaption></figure>
+<figure><img src="/img/BvcnQucG5n-httpssupport.png" alt=""><figcaption><p>HTTPS is now supported as a connection type in Environments.</p></figcaption></figure>
 
 <br>
 
@@ -1312,7 +1312,7 @@ We’ve made updates to strengthen Single Sign-On (SSO) reliability and security
 
 We've added project filtering to insights, enabling more granular reporting and visibility into individual project performance.<br>
 
-<figure><img src="https://1232971102-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FhhM8Cox90Piiv0u0EgHM%2Fuploads%2Fgit-blob-5cbdb9aa3e090729fc8946b0eda26a11a0adbd42%2Ffilter-insights.png?alt=media" alt=""><figcaption><p>Filter insights</p></figcaption></figure>
+<figure><img src="/img/dodHMucG5n-filter-insights.png" alt=""><figcaption><p>Filter insights</p></figcaption></figure>
 
 <br>
 
@@ -1389,7 +1389,7 @@ We added a several updates on workflows diffs as well:
 * Better view in Code nodes and Stickies: Workflow diffs now highlight changes per line instead of per block, making edits easier to review and understand.
 * Enable/Disable sync: You can now enable or disable sync in the viewport, letting you compare a workflow change in one view without affecting the other.<br>
 
-<figure><img src="https://1232971102-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FhhM8Cox90Piiv0u0EgHM%2Fuploads%2Fgit-blob-27f449bf505993d2cd5f72a0c410ac12172bff04%2Fworkflow-diff-plus.png?alt=media" alt=""><figcaption><p>Workflow diff</p></figcaption></figure>
+<figure><img src="/img/BsdXMucG5n-workflow-diff-plus.png" alt=""><figcaption><p>Workflow diff</p></figcaption></figure>
 
 <br>
 
@@ -1529,11 +1529,11 @@ With it, you can:
 
 <br>
 
-<figure><img src="https://1232971102-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FhhM8Cox90Piiv0u0EgHM%2Fuploads%2Fgit-blob-3980bbe72f22fa373146b22e279773230fd5da2a%2FDiffs2.png?alt=media" alt=""><figcaption></figcaption></figure>
+<figure><img src="/img/ZmczIucG5n-diffs2.png" alt=""><figcaption></figcaption></figure>
 
 <br>
 
-<figure><img src="https://1232971102-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FhhM8Cox90Piiv0u0EgHM%2Fuploads%2Fgit-blob-5e99946708ca671fd9de2955b5cc77373b06f340%2FDiffs1.png?alt=media" alt=""><figcaption><p>Workflow Diff</p></figcaption></figure>
+<figure><img src="/img/ZmczEucG5n-diffs1.png" alt=""><figcaption><p>Workflow Diff</p></figcaption></figure>
 
 \
 Workflow Diff eases the review and approval of changes before deployment, enabling teams to collaborate on workflows without breaking existing automations or disrupting production. It’s one step further in integrating DevOps best practices in n8n.
@@ -1843,7 +1843,7 @@ You can now:
 
 This makes it easier to audit user activity, identify inactive accounts, and understand how access is distributed across your instance.<br>
 
-<figure><img src="https://1232971102-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FhhM8Cox90Piiv0u0EgHM%2Fuploads%2Fgit-blob-adb2817672d78d515203c3117a956157f95a3aae%2Finstance_user_list.png?alt=media" alt=""><figcaption></figcaption></figure>
+<figure><img src="/img/xpc3QucG5n-instance_user_list.png" alt=""><figcaption></figcaption></figure>
 
 <br>
 
@@ -1888,7 +1888,7 @@ You can still define your own custom metrics, but for common use cases, the buil
 
 * Registered Community Edition enables analysis of one evaluation in the **Evaluations** tab which allows easy comparison of evaluation runs over time. Pro and Enterprise plans allow unlimited evaluations in the **Evaluations** tab.
 
-\ <img src="https://1232971102-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FhhM8Cox90Piiv0u0EgHM%2Fuploads%2Fgit-blob-53daf641792e5b40d7bee4d89b08df6dcf3d02e8%2FBuilt-in_metrics.png?alt=media" alt="Built-in Metrics" data-size="original"><br>
+\ <img src="/img/aWNzLnBuZw-built-in_metrics.png" alt="Built-in Metrics" data-size="original"><br>
 
 [Learn more](/build/integrate-ai/test-and-improve-ai-workflows/understand-why-to-test/) about setting up and customizing evaluations.
 :::
@@ -1915,7 +1915,7 @@ This setup is especially useful for building complex systems that function like 
 
 <br>
 
-<figure><img src="https://1232971102-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FhhM8Cox90Piiv0u0EgHM%2Fuploads%2Fgit-blob-923d83afcf4a0960d393633e569c369975b9cc88%2FAI_Agent_Tool.png?alt=media" alt=""><figcaption><p>AI Agent Tool node</p></figcaption></figure>
+<figure><img src="/img/b29sLnBuZw-ai_agent_tool.png" alt=""><figcaption><p>AI Agent Tool node</p></figcaption></figure>
 
 <br>
 
@@ -2031,7 +2031,7 @@ The Model Selector node is especially useful in evaluation or production scenari
 
 <br>
 
-<figure><img src="https://1232971102-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FhhM8Cox90Piiv0u0EgHM%2Fuploads%2Fgit-blob-609dd3d311e015a55fee46b03c526530f6cc3829%2FModel_selector_node.png?alt=media" alt=""><figcaption><p>Model Selector node</p></figcaption></figure>
+<figure><img src="/img/b2RlLnBuZw-model_selector_node.png" alt=""><figcaption><p>Model Selector node</p></figcaption></figure>
 
 <br>
 
@@ -2107,7 +2107,7 @@ Enable semantic search and the retrieval of unstructured data for increased qual
 
 Learn more about implementing RAG in n8n [here](/build/integrate-ai/understand-ai-components/retrieve-relevant-context/).<br>
 
-<figure><img src="https://1232971102-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FhhM8Cox90Piiv0u0EgHM%2Fuploads%2Fgit-blob-9e6ac5edbe2b12d6a3b6325babe4a963f24e8055%2FRAG_starter_template.png?alt=media" alt=""><figcaption><p>RAG starter template</p></figcaption></figure>
+<figure><img src="/img/GF0ZS5wbmc-rag_starter_template.png" alt=""><figcaption><p>RAG starter template</p></figcaption></figure>
 
 <br>
 
@@ -2285,7 +2285,7 @@ By implementing **Evaluations for AI workflows** in n8n, you can assess how your
 
 The **Evaluation node** includes several operations that, when used together, enable end-to-end AI evaluation.
 
-\ <img src="https://1232971102-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FhhM8Cox90Piiv0u0EgHM%2Fuploads%2Fgit-blob-a515d5d76609e101631938d1fa5e36c025691761%2FEvaluations_node.png?alt=media" alt="Evaluation node" data-size="original"><br>
+\ <img src="/img/b2RlLnBuZw-evaluations_node.png" alt="Evaluation node" data-size="original"><br>
 
 Use this node to:
 
@@ -2310,7 +2310,7 @@ Get started by selecting an AI workflow you want to evaluate that includes one o
 
    > 💡 Well-defined metrics = smarter decisions. Scoring your outputs based on similarity, correctness, or categorization can help you track whether changes are actually improving performance. Learn more and get links to example templates [here](/build/integrate-ai/test-and-improve-ai-workflows/use-metrics-to-measure-quality/#2-add-metrics-to-workflow).
 
-\ <img src="https://1232971102-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FhhM8Cox90Piiv0u0EgHM%2Fuploads%2Fgit-blob-c9718ad95a7aebef875cac502d6192c7088937d8%2FEvaluations_workflow.png?alt=media" alt="Evaluation workflow" data-size="original"><br>
+\ <img src="/img/mxvdy5wbmc-evaluations_workflow.png" alt="Evaluation workflow" data-size="original"><br>
 
 When the Evaluation trigger node is executed, it runs each input in our dataset through your AI logic. This continues until all test cases are processed, a limit is reached, or you manually stop the execution. Once your evaluation path is set up, you can update your prompt, model, or workflow logic—and re-run the Evaluation trigger node to compare results. If you’ve added metrics, they’ll appear in the Evaluations tab.\ <br>
 
@@ -2560,7 +2560,7 @@ These updates provide deeper visibility into workflow history, helping you uncov
 
 <br>
 
-<figure><img src="https://1232971102-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FhhM8Cox90Piiv0u0EgHM%2Fuploads%2Fgit-blob-b9d304197a2da0d84f4ba285d6e805f79a1a112c%2FInsights-drill-down.png?alt=media" alt=""><figcaption><p>Filter insights</p></figcaption></figure>
+<figure><img src="/img/b3duLnBuZw-insights-drill-down.png" alt=""><figcaption><p>Filter insights</p></figcaption></figure>
 
 <br>
 
@@ -2656,7 +2656,7 @@ This update also includes support for the `$fromAI` function to dynamically gene
 
 Users on the Enterprise plan can now create API keys with specific scopes to control exactly what each key can access.
 
-<figure><img src="https://1232971102-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FhhM8Cox90Piiv0u0EgHM%2Fuploads%2Fgit-blob-54f5835a4d7e7e74fbde136a4a630076bb18328f%2Fscoped-API-keys.png?alt=media" alt=""><figcaption><p>Scoped API keys</p></figcaption></figure>
+<figure><img src="/img/tleXMucG5n-scoped-api-keys.png" alt=""><figcaption><p>Scoped API keys</p></figcaption></figure>
 
 Previously, API keys had full read/write access across all endpoints. While sometimes necessary, this level of access can be excessive and too powerful for most use cases. Scoped API keys allow you to limit access to only the resources and actions a service or user actually needs.
 
@@ -2731,7 +2731,7 @@ In this first release, we’re introducing a summary banner, the insights dashbo
 
 A new banner on the overview page that gives instance admins and owners a birds eye view of key metrics over the last 7 days.
 
-<img src="https://1232971102-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FhhM8Cox90Piiv0u0EgHM%2Fuploads%2Fgit-blob-36c3e9d2e10b78d03dc128d10847a9ffb0a2d5a7%2FInsights-summary-banner.png?alt=media" alt="Insights summary banner" data-size="original">
+<img src="/img/m5lci5wbmc-insights-summary-banner.png" alt="Insights summary banner" data-size="original">
 
 Available metrics:
 
@@ -2747,7 +2747,7 @@ This overview is designed to help you stay on top of workflow activity at a glan
 
 On Pro and Enterprise plans, a new dashboard offers a deeper view into workflow performance and activity.
 
-<img src="https://1232971102-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FhhM8Cox90Piiv0u0EgHM%2Fuploads%2Fgit-blob-d4e9c3413dd4281dcf1c435657ea1e2bf220bec1%2FInsights-dashboard.png?alt=media" alt="Insights dashboard" data-size="original">
+<img src="/img/9hcmQucG5n-insights-dashboard.png" alt="Insights dashboard" data-size="original">
 
 The dashboard includes:
 
@@ -2804,7 +2804,7 @@ Max from our DevRel team created an official walkthrough for you to get started:
 
 The MCP Server Trigger turns n8n into an MCP server, providing n8n tools to models running outside of n8n. The node acts as an entry point into n8n for MCP clients. It operates by exposing a URL that MCP clients can interact with to access n8n tools. This means your n8n workflows and integrations are now available to models run elsewhere. Pretty neat.
 
-<img src="https://1232971102-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FhhM8Cox90Piiv0u0EgHM%2Fuploads%2Fgit-blob-09d305a15d19439c5db777492b53f13f69041226%2FMCP-Server-Trigger.png?alt=media" alt="MCP Server Trigger" data-size="original">
+<img src="/img/dnZXIucG5n-mcp-server-trigger.png" alt="MCP Server Trigger" data-size="original">
 
 [Explore the MCP Server Trigger docs](/integrations/builtin/core-nodes/n8n-nodes-langchain-mcptrigger/)
 
@@ -2812,7 +2812,7 @@ The MCP Server Trigger turns n8n into an MCP server, providing n8n tools to mode
 
 The MCP Client Tool node is a MCP client, allowing you to use the tools exposed by an external MCP server. You can connect the MCP Client Tool node to your models to call external tools with n8n agents. In this regard it is similar to using a n8n tool with your AI agent. One advantage is that the MCP Client Tool can access multiple tools on the MCP server at once, keeping your canvas cleaner and easier to understand.
 
-<img src="https://1232971102-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FhhM8Cox90Piiv0u0EgHM%2Fuploads%2Fgit-blob-907ad7ce5f0db3cfd07ba274a36236747c1f94ae%2FMCP-Client-Tool.png?alt=media" alt="MCP Client Tools" data-size="original">
+<img src="/img/Rvb2wucG5n-mcp-client-tool.png" alt="MCP Client Tools" data-size="original">
 
 [Explore the MCP Client Tool docs](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-toolmcp/)
 :::
@@ -2970,7 +2970,7 @@ Recent updates to the Form Trigger node have made it a more powerful tool for bu
 * **Hidden fields:** Use query parameters to add hidden fields, allowing you to pass data—such as a referral source—without exposing it to the user.
 * **New responses options:** Respond to user submissions in multiple ways including text, HTML, or a downloadable file (binary format). This enables forms to display rich webpages or deliver digital assets such as dynamically generated invoices or personalized certificates.
 
-<figure><img src="https://1232971102-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FhhM8Cox90Piiv0u0EgHM%2Fuploads%2Fgit-blob-ae5edf5e371ef39ba072cf2bcf73c74d0213df7f%2FForms_with_custom_CSS_and_HTML.png?alt=media" alt=""><figcaption><p>Form with custom CSS applied</p></figcaption></figure>
+<figure><img src="/img/hUTUwucG5n-forms_with_custom_css_and_html.png" alt=""><figcaption><p>Form with custom CSS applied</p></figcaption></figure>
 
 <br>
 
@@ -3133,7 +3133,7 @@ Want to tidy up just part of your workflow? Select the specific nodes you want t
 
 n8n now supports multiple API keys, allowing users to generate and manage separate keys for different workflows or integrations. This improves security by enabling easier key rotation and isolation of credentials. Future updates will introduce more granular controls.<br>
 
-<figure><img src="https://1232971102-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FhhM8Cox90Piiv0u0EgHM%2Fuploads%2Fgit-blob-be2dbad9a548328795c0c36b441cc5809e75632c%2FMultiple-API-keys.png?alt=media" alt=""><figcaption><p>Multiple API keys</p></figcaption></figure>
+<figure><img src="/img/2V5cy5wbmc-multiple-api-keys.png" alt=""><figcaption><p>Multiple API keys</p></figcaption></figure>
 
 <br>
 
@@ -3501,11 +3501,11 @@ We addressed these by:
 * Ensuring deletions and other modifications sync correctly across environments
 * Improving commit selection to provide better visibility into what’s being pushed<br>
 
-<figure><img src="https://1232971102-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FhhM8Cox90Piiv0u0EgHM%2Fuploads%2Fgit-blob-b5dcccac6773fd57cd7f0568de217df679fe639a%2FCommit-modal.png?alt=media" alt=""><figcaption><p>Commit modal</p></figcaption></figure>
+<figure><img src="/img/9kYWwucG5n-commit-modal.png" alt=""><figcaption><p>Commit modal</p></figcaption></figure>
 
 <br>
 
-<figure><img src="https://1232971102-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FhhM8Cox90Piiv0u0EgHM%2Fuploads%2Fgit-blob-c2400d184bd8b2630886d9da00134e6b220c8cb6%2FPull-notification.png?alt=media" alt=""><figcaption><p>Pull notification</p></figcaption></figure>
+<figure><img src="/img/Glvbi5wbmc-pull-notification.png" alt=""><figcaption><p>Pull notification</p></figcaption></figure>
 
 <br>
 
@@ -3696,7 +3696,7 @@ This release contains node updates, performance improvements, and bug fixes.
 
 We're introducing a significant performance upgrade to the Code node with our new Task runner system. This enhancement moves JavaScript code execution to a separate process, improving your workflow execution speed while adding better isolation.
 
-<img src="https://1232971102-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FhhM8Cox90Piiv0u0EgHM%2Fuploads%2Fgit-blob-55207f2deade3c6c7123a6086cdea2bca06208ff%2Ftask-runner-concept.png?alt=media" alt="Task runners overview" data-size="original">
+<img src="/img/ZXB0LnBuZw-task-runner-concept.png" alt="Task runners overview" data-size="original">
 
 Our benchmarks show up to 6x improvement in workflow executions using Code nodes - from approximately 6 to 35 executions per second. All these improvements happen under the hood, keeping your Code node experience exactly the same.
 
@@ -3915,7 +3915,7 @@ This release contains a new features, new nodes, node enhancements, and bug fixe
 
 Use the [n8n Form node](/integrations/builtin/core-nodes/n8n-nodes-base-form/) to create user-facing forms with multiple pages. You can add other nodes with custom logic between to process user input. Start the workflow with a [n8n Form Trigger](/integrations/builtin/core-nodes/n8n-nodes-base-formtrigger/).
 
-<img src="https://1232971102-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FhhM8Cox90Piiv0u0EgHM%2Fuploads%2Fgit-blob-30fd4ea584904c05b7154a86eed194536338ad60%2Fexample_image.png?alt=media" alt="A multi-page form with branching" data-size="original">
+<img src="/img/YWdlLnBuZw-example_image.png" alt="A multi-page form with branching" data-size="original">
 
 Additionally you can:
 
@@ -4303,7 +4303,7 @@ This release adds the PGVector Vector Store node. Use this node to interact with
 
 We added collaborator avatars back to the workflow canvas. You will see other users who are active on the workflow, preventing you from overriding each other's work.
 
-<img src="https://1232971102-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FhhM8Cox90Piiv0u0EgHM%2Fuploads%2Fgit-blob-4f265b8fb45d00ba2e2c5f6a908a03abbc0f6ef4%2FCollaboration-avatar.png?alt=media" alt="Collaboration avatars" data-size="original">
+<img src="/img/XRhci5wbmc-collaboration-avatar.png" alt="Collaboration avatars" data-size="original">
 :::
 
 For full release details, refer to [Releases](https://github.com/n8n-io/n8n/releases) on GitHub.

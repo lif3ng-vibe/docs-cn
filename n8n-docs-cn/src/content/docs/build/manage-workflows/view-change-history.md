@@ -44,13 +44,13 @@ Workflow history is previous versions of the workflow: for example, a version wi
 To view a workflow's history:
 
 1. Open the workflow.
-2. Select **Workflow history** <img src="https://3488703508-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FrPN1zU5jaYNvwH7RzxqA%2Fuploads%2Fgit-blob-a8e7ec9a91dc1491d7e6a0f4e3695e5ff1bc1d93%2Fworkflow-history.png?alt=media" alt="Workflow history icon" data-size="line">. n8n opens a menu showing the saved workflow versions, and a canvas with a preview of the selected version.
+2. Select **Workflow history** <img src="/img/b3J5LnBuZw-workflow-history.png" alt="Workflow history icon" data-size="line">. n8n opens a menu showing the saved workflow versions, and a canvas with a preview of the selected version.
 
 ## Restore or copy previous versions <a id="restore-or-copy-previous-versions"></a>
 
 You can restore a previous workflow version, or make a copy of it:
 
-1. On the version you want to restore or copy, select **Options** <img src="https://3488703508-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FrPN1zU5jaYNvwH7RzxqA%2Fuploads%2Fgit-blob-f19a4d097d364587b73864eaed77b12bfd8f516b%2Fthree-dot-options-menu.png?alt=media" alt="Options icon" data-size="line">.
+1. On the version you want to restore or copy, select **Options** <img src="/img/ZW51LnBuZw-three-dot-options-menu.png" alt="Options icon" data-size="line">.
 2. Choose what you want to do:
    * **Restore version**: replace your current workflow with the selected version.
    * **Clone to new workflow**: create a new workflow based on the selected version.

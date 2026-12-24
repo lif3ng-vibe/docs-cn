@@ -41,15 +41,15 @@ You can push work from an instance to a branch, and pull to the same instance. n
 You must be an instance owner or instance admin to pull changes from git.
 :::
 
-To pull work from Git, select **Pull** <img src="https://1614847662-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FwMJrGrimpx3PxCJpUswm%2Fuploads%2Fgit-blob-48755d1a037ee367e5205304c20598fa890889fa%2Fpull-icon.png?alt=media" alt="Pull icon" data-size="line"> in the main menu.
+To pull work from Git, select **Pull** <img src="/img/ljb24ucG5n-pull-icon.png" alt="Pull icon" data-size="line"> in the main menu.
 
 <details>
 
 <summary>View screenshot</summary>
 
-<figure><img src="https://2738857267-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FGixZThfitWP21x2gQFpD%2Fuploads%2Fgit-blob-98a82c8be4b7330fdc9f319a5471025b0c074331%2Fpull-push-menu-closed.png?alt=media" alt=""><figcaption><p>Pull and push buttons when menu is closed</p></figcaption></figure>
+<figure><img src="/img/9zZWQucG5n-pull-push-menu-closed.png" alt=""><figcaption><p>Pull and push buttons when menu is closed</p></figcaption></figure>
 
-<figure><img src="https://2738857267-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FGixZThfitWP21x2gQFpD%2Fuploads%2Fgit-blob-32ef0c500c113d20ae64455432c0d9bd3f6acb2c%2Fpull-push-menu-open.png?alt=media" alt=""><figcaption><p>Pull and push buttons when menu is open</p></figcaption></figure>
+<figure><img src="/img/cGVuLnBuZw-pull-push-menu-open.png" alt=""><figcaption><p>Pull and push buttons when menu is open</p></figcaption></figure>
 
 </details>
 
@@ -107,7 +107,7 @@ You must be an instance owner, instance admin, or project admin to push changes 
 
 To push work to Git:
 
-1. Select **Push** <img src="https://2738857267-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FGixZThfitWP21x2gQFpD%2Fuploads%2Fgit-blob-1209b96071e902f51f10f21f3744e2ada861a5cf%2Fpush-icon.png?alt=media" alt="Push icon" data-size="line"> in the main menu.
+1. Select **Push** <img src="/img/ljb24ucG5n-push-icon.png" alt="Push icon" data-size="line"> in the main menu.
 2. In the **Commit and push changes** modal, select which workflows and data tables you want to push. You can filter by status (new, modified, deleted) and search for items. n8n automatically pushes tags, and variable and credential stubs.
 
    n8n pushes the current saved version, not the published version, of the workflow. You need to then separately publish versions on the remote server.

@@ -78,7 +78,7 @@ Nothing inside your air-gapped environment opens a connection to the outside:
 
 The submit page lists each month with its status: **In progress** for the current month, **Pending** for a finished month that has not been submitted yet, and **Sent** for a month that n8n has received.
 
-<figure><img src="https://2773773108-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2Fjm0ZYRpZIPWge2ZSiDYO%2Fuploads%2Fgit-blob-cb60df5b78028b0bfedc542a8dd1f7008f06586d%2Fairgap-monitoring-submit-usage.png?alt=media" alt="Submit usage to n8n page listing each month with its status" width="450"><figcaption></figcaption></figure>
+<figure><img src="/img/NhZ2UucG5n-airgap-monitoring-submit-usage.png" alt="Submit usage to n8n page listing each month with its status" width="450"><figcaption></figcaption></figure>
 
 This flow needs a browser that can reach both the monitoring service and n8n. If your environment doesn't allow that, you can still use air-gapped usage reporting. You can discuss the details of an alternative reporting channel with your n8n contact.
 

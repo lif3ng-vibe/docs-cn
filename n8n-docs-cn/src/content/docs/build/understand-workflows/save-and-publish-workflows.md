@@ -111,7 +111,7 @@ To name a version from the canvas header:
 To name a version from the version history page:
 
 1. Open the version history by selecting the history icon in the header.
-2. On the version you want to name, select **Options** <img src="https://3488703508-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FrPN1zU5jaYNvwH7RzxqA%2Fuploads%2Fgit-blob-f19a4d097d364587b73864eaed77b12bfd8f516b%2Fthree-dot-options-menu.png?alt=media" alt="Options icon" data-size="line">.
+2. On the version you want to name, select **Options** <img src="/img/ZW51LnBuZw-three-dot-options-menu.png" alt="Options icon" data-size="line">.
 3. Select **Name version**.
 4. Enter a name and optional description.
 5. Select **Save**.

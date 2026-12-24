@@ -32,7 +32,7 @@ Setup:
 * n8n setup: Single n8n instance (running in main mode, with Postgres database)
 * Workflow: Webhook Trigger node, Edit Fields node
 
-<figure><img src="https://2773773108-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2Fjm0ZYRpZIPWge2ZSiDYO%2Fuploads%2Fgit-blob-7006d3f0eff56e0b8421eb714bcfda8802e6d057%2Fbenchmarking-single-instance-100-250.png?alt=media" alt=""><figcaption><p>This graph shows the percentage of requests to the Webhook Trigger node getting a response within 100 seconds, and how that varies with load. Under higher loads n8n usually still processes the data, but takes over 100s to respond.</p></figcaption></figure>
+<figure><img src="/img/0yNTAucG5n-benchmarking-single-instance-100-250.png" alt=""><figcaption><p>This graph shows the percentage of requests to the Webhook Trigger node getting a response within 100 seconds, and how that varies with load. Under higher loads n8n usually still processes the data, but takes over 100s to respond.</p></figcaption></figure>
 
 ## Example: Multi-instance performance <a id="example-multi-instance-performance"></a>
 
@@ -45,7 +45,7 @@ Setup:
 * Workflow: Webhook Trigger node, Edit Fields node
 * Multi-instance setups use [Queue mode](/deploy/host-n8n/configure-n8n/scaling/enable-queue-mode/)
 
-<figure><img src="https://2773773108-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2Fjm0ZYRpZIPWge2ZSiDYO%2Fuploads%2Fgit-blob-d931a447da356364a78bdc3ead8585ca139d8dc1%2Fbenchmarking-multi-instance-500-2500.png?alt=media" alt=""><figcaption><p>This graph shows the percentage of requests to the Webhook Trigger node getting a response within 100 seconds, and how that varies with load. Under higher loads n8n usually still processes the data, but takes over 100s to respond.</p></figcaption></figure>
+<figure><img src="/img/I1MDAucG5n-benchmarking-multi-instance-500-2500.png" alt=""><figcaption><p>This graph shows the percentage of requests to the Webhook Trigger node getting a response within 100 seconds, and how that varies with load. Under higher loads n8n usually still processes the data, but takes over 100s to respond.</p></figcaption></figure>
 
 ## Related resources
 

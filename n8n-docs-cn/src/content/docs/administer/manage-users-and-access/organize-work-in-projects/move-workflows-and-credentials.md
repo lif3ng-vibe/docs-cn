@@ -18,7 +18,7 @@ Moving workflows or credentials removes all existing sharing, which can affect o
 
 ## Move a workflow or credential <a id="move-workflows-and-credentials-between-projects-or-users"></a>
 
-1. Select **Workflow menu** <img src="https://1614847662-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FwMJrGrimpx3PxCJpUswm%2Fuploads%2Fgit-blob-f19a4d097d364587b73864eaed77b12bfd8f516b%2Fthree-dot-options-menu.png?alt=media" alt="Workflow menu icon" data-size="line"> or **Credential menu** <img src="https://1614847662-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FwMJrGrimpx3PxCJpUswm%2Fuploads%2Fgit-blob-f19a4d097d364587b73864eaed77b12bfd8f516b%2Fthree-dot-options-menu.png?alt=media" alt="Credential menu icon" data-size="line"> > **Move**.<br>
+1. Select **Workflow menu** <img src="/img/ZW51LnBuZw-three-dot-options-menu.png" alt="Workflow menu icon" data-size="line"> or **Credential menu** <img src="/img/ZW51LnBuZw-three-dot-options-menu.png" alt="Credential menu icon" data-size="line"> > **Move**.<br>
 
    <div data-gb-custom-block data-tag="hint" data-style="info" class="hint hint-info"><p><strong>Moving workflows with credentials</strong></p><p>When moving a workflow with credentials you have permission to share, you can choose to share the credentials as well. This ensures that the workflow continues to have access to the credentials it needs to execute. n8n notes any credentials that can't be moved (credentials you don't have permission to share).</p></div>
 2. Select the project or user you want to move to.

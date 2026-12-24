@@ -1,189 +1,188 @@
 ---
-title: "Privacy"
-description: "n8n's privacy policies"
+title: "隐私"
+description: "n8n 的隐私政策"
 ---
 
 
-n8n's privacy policies
+n8n 的隐私政策
 
-This page describes n8n's data privacy practices.
+本页面介绍 n8n 的数据隐私实践。
 
 ## GDPR <a id="gdpr"></a>
 
-### Data processing agreement <a id="data-processing-agreement"></a>
+### 数据处理协议 <a id="data-processing-agreement"></a>
 
-For Cloud versions of n8n, n8n is considered both a Controller and a Processor as defined by the GDPR. As a Processor, n8n implements policies and practices that secure the personal data you send to the platform, and includes a [Data Processing Agreement](https://n8n.io/legal/#data) as part of the company's standard [Terms of Service](https://n8n.io/legal/#terms).
+对于 n8n 的 Cloud 版本，n8n 同时被视为 GDPR 定义的控制者和处理者。作为处理者，n8n 实施各项政策与实践来保护你发送到平台的个人数据，并将[数据处理协议](https://n8n.io/legal/#data)（Data Processing Agreement）作为公司标准[服务条款](https://n8n.io/legal/#terms)的一部分。
 
-The n8n Data Processing Agreement includes the [Standard Contractual Clauses (SCCs)](https://ec.europa.eu/info/law/law-topic/data-protection/international-dimension-data-protection/standard-contractual-clauses-scc_en). These clarify how n8n handles your data, and they update n8n's GDPR policies to cover the latest standards set by the European Commission.
+n8n 数据处理协议包含[标准合同条款](https://ec.europa.eu/info/law/law-topic/data-protection/international-dimension-data-protection/standard-contractual-clauses-scc_en)（Standard Contractual Clauses，SCCs）。这些条款说明了 n8n 如何处理你的数据，并将 n8n 的 GDPR 政策更新为涵盖欧盟委员会制定的最新标准。
 
-You can find a list of n8n sub-processors [here](https://n8n.io/legal/sub-processors/).
+你可以在[这里](https://n8n.io/legal/sub-processors/)找到 n8n 子处理者列表。
 
 :::note
-**Self-hosted n8n**
+**自托管 n8n**
 
-For self-hosted versions, n8n is neither a Controller nor a Processor, as we don't manage your data.
+对于自托管版本，n8n 既不是控制者也不是处理者，因为我们不管理你的数据。
 :::
 
-### Submitting an account deletion request <a id="submitting-an-account-deletion-request"></a>
+### 提交账号删除请求 <a id="submitting-an-account-deletion-request"></a>
 
-On n8n Cloud, the instance owner can delete their account in the [n8n Cloud console](/deploy/use-n8n-cloud/use-the-cloud-console/):
+在 n8n Cloud 上，实例所有者可以在 [n8n Cloud 控制台](/deploy/use-n8n-cloud/use-the-cloud-console/)中删除自己的账号：
 
-1. Select **Instance settings**.
-2. In the **Danger zone** section, select **Delete account**.
-3. If your account has an active subscription, n8n asks you to cancel it first. Select **Cancel subscription** and complete the cancellation.
-4. Type your account email address to confirm, then select **Delete account**.
+1. 选择**实例设置**。
+2. 在**危险区**（Danger zone）部分，选择**删除账号**。
+3. 如果你的账号有有效订阅，n8n 会要求你先取消。选择**取消订阅**并完成取消流程。
+4. 输入你的账号电子邮箱地址以确认，然后选择**删除账号**。
 
-You can also email <help@n8n.io> to make an account deletion request.
+你也可以发送邮件至 <help@n8n.io> 提交账号删除请求。
 
-### Sub-processors <a id="sub-processors"></a>
+### 子处理者 <a id="sub-processors"></a>
 
-The sub-processor list is available at [n8n.io/legal/sub-processors](https://n8n.io/legal/sub-processors/).
+子处理者列表见 [n8n.io/legal/sub-processors](https://n8n.io/legal/sub-processors/)。
 
-### GDPR for self-hosted users <a id="gdpr-for-self-hosted-users"></a>
+### 自托管用户的 GDPR <a id="gdpr-for-self-hosted-users"></a>
 
-If you self-host n8n, you are responsible for deleting user data. If you need to delete data on behalf of one of your users, you can delete the respective execution. n8n recommends configuring n8n to prune execution data automatically every few days to avoid effortful GDPR request handling as much as possible. Configure this using the `EXECUTIONS_DATA_MAX_AGE` environment variable. Refer to [Environment variables](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/) for more information.
+如果你自托管 n8n，删除用户数据是你的责任。如果你需要代表某个用户删除数据，可以删除相应的执行。n8n 建议将 n8n 配置为每隔几天自动清理执行数据，以尽可能减少繁琐的 GDPR 请求处理。使用 `EXECUTIONS_DATA_MAX_AGE` 环境变量进行配置。更多信息参见[环境变量](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/)。
 
-## Telemetry
+## 遥测
 
-n8n collects a limited amount of information about how the product is used, so we can keep it working, fix what breaks, and decide what to build next. This page sets out what we collect, why, and what you can switch off.
+n8n 收集少量关于产品使用方式的信息，以便我们保持产品正常运转、修复故障，并决定接下来构建什么。本页面说明我们收集什么、为什么收集，以及你可以关闭哪些。
 
-The short version. We collect information about how you use n8n. We do not collect the data that flows through your workflows, and we do not collect your credentials.
+简而言之：我们收集关于你如何使用 n8n 的信息。我们不收集流经你工作流的数据，也不收集你的凭据。
 
-### How to read this page
+### 如何阅读本页面
 
-**Self-hosted** means n8n running on your own server. This covers both the free Community Edition and a paid licence, including Enterprise.
+**自托管**指运行在你自己服务器上的 n8n。这既包括免费的社区版（Community Edition），也包括付费许可证，例如企业版。
 
-**n8n Cloud** means n8n hosted by us, that you use in your browser. Everything below applies to Cloud as well, with the differences set out in [If you use n8n Cloud](#if-you-use-n8n-cloud).
+**n8n Cloud**指由我们托管、你在浏览器中使用的 n8n。下文的一切同样适用于 n8n Cloud，差异见[如果你使用 n8n Cloud](#如果你使用-n8n-cloud)。
 
-**Pseudonymous** means the data is tied to a code rather than to your name or email, and cannot be traced back to you without information we hold separately. It is still personal data under the GDPR and we treat it as such.&#x20;
+**假名化**指数据与一个代码绑定，而不是与你的姓名或电子邮箱绑定，且在没有我们另行保存的信息时无法追溯到你。它在 GDPR 下仍属于个人数据，我们也按此对待。&#x20;
 
-### Who is responsible for this data
+### 谁对这些数据负责
 
-For the data that flows through your workflows on a self-hosted instance, n8n is neither a controller nor a processor. That data stays on your infrastructure and we never receive it.
+对于自托管实例上流经你工作流的数据，n8n 既不是控制者（controller）也不是处理者（processor）。这些数据留在你的基础设施上，我们从不接收。
 
-Telemetry is different. Where your instance sends us usage and diagnostic data, n8n is the controller of that data and decides how it is used.
+遥测则不同。当你的实例向我们发送使用和诊断数据时，n8n 是这些数据的控制者，并决定其用途。
 
-### What n8n collects for telemetry
+### n8n 为遥测收集什么
 
-n8n keeps telemetry pseudonymous wherever possible, and avoids collecting sensitive data. We collect the following categories.
+n8n 尽可能让遥测数据保持假名化，并避免收集敏感数据。我们收集以下几类信息。
 
-| What we collect                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Example                                                                                                                                          | Why we collect it                                                                                                                                                                                | Can you switch it off?                                    |
+| 我们收集什么 | 示例 | 我们为什么收集它 | 能否关闭？ |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------- |
-| **Instance and configuration.** A code identifying your instance, the n8n version you run, your database and deployment type, selected configuration settings, and basic details of the server such as operating system, memory, and CPUs. This includes deployment artefact and version, runtime and infrastructure provider, database and cache provider, allocated CPU and memory resources, and periodic consolidated counts of n8n processes and their allocated resources. | Deployment type `default`, database postgres, version `1.105.0`, installed with `helm-chart/1.14.0` on Kubernetes, two workers with one CPU each | To tell whether an n8n update has broken something that was working, to understand how instances are configured in practice, and to set sensible defaults in the deployment templates we publish | Yes                                                       |
-| **Identifiers.** A code combining your instance and your user number, and a truncated IP address. The code does not contain your name or email.                                                                                                                                                                                                                                                                                                                                  | User `5678` on instance `abc123`. `12.214.31.144` is stored as `12.214.31.0`                                                                     | To tell repeat activity apart from new activity, and to keep the service secure and stable                                                                                                       | Yes                                                       |
-| **IP address.** A truncated IP address. The last part is removed, so what we store identifies a network rather than a device. On a self-hosted instance this is your server's address, not the address of the person at the browser. On n8n Cloud, see [If you use n8n Cloud](#if-you-use-n8n-cloud). We use it to work out the country an instance is in.                                                                                                                       | `12.214.31.144` is stored as `12.214.31.0`                                                                                                       | To keep the service secure and stable, and to understand which countries n8n is used in                                                                                                          | Yes                                                       |
-| **What you do in the product.** Creating, saving, running, and deleting workflows. The shape of your workflow, meaning which node types are connected to which, but not the information flowing through them. Which features and templates you use, and how you move around the interface.                                                                                                                                                                                       | "Workflow ran successfully in production for the first time"                                                                                     | To find where people get stuck, and to decide what to build next                                                                                                                                 | Yes                                                       |
-| **Errors and diagnostics.** Error messages and failure details from the interface and the server, failed executions, and system health signals. Error messages can sometimes include text drawn from your workflow, such as a node name or an error returned by a service you connect to.                                                                                                                                                                                        | `ECONNREFUSED`, together with the node type that failed                                                                                          | Troubleshooting, and keeping n8n reliable                                                                                                                                                        | Yes                                                       |
-| **Which outside services you connect to.** The registrable domain of any address configured in an HTTP Request node, and the domain of webhook calls. Since January 2026 we no longer collect the subdomain or the path.                                                                                                                                                                                                                                                         | A node pointing at `api.stripe.com/v1/charges` is recorded as `stripe.com`                                                                       | To decide which services deserve a purpose-built n8n integration                                                                                                                                 | Yes                                                       |
-| **Licence and usage counts.** Active workflows, total workflows, executions, and how many users your instance has. If you hold a paid licence, these are reported with your licence identifier.                                                                                                                                                                                                                                                                                  | Active workflows: 3. Production executions: 45678                                                                                                | To operate your licence and bill correctly, since n8n pricing is based on executions                                                                                                             | No. These are needed to run your subscription or licence. |
+| **实例与配置**：标识你实例的代码、你运行的 n8n 版本、数据库与部署类型、所选配置项，以及服务器的基本信息，例如操作系统、内存和 CPU。这包括部署产物及其版本、运行时与基础设施提供商、数据库与缓存提供商、分配的 CPU 和内存资源，以及对 n8n 进程及其分配资源的定期汇总统计。 | 部署类型 `default`，数据库 postgres，版本 `1.105.0`，通过 `helm-chart/1.14.0` 安装在 Kubernetes 上，两个 worker、各一个 CPU | 用于判断某次 n8n 更新是否破坏了原本正常的功能，了解实例在实际中的配置方式，并在我们发布的部署模板中设置合理的默认值 | 可以 |
+| **标识符**：由你的实例和用户编号组合而成的代码，以及一个截断的 IP 地址。该代码不包含你的姓名或电子邮箱。 | 实例 `abc123` 上的用户 `5678`。`12.214.31.144` 存储为 `12.214.31.0` | 用于区分重复活动与新活动，并保持服务安全稳定 | 可以 |
+| **IP 地址**：一个截断的 IP 地址。最后一段被移除，因此我们存储的内容标识的是网络而非设备。在自托管实例上，这是你服务器的地址，而不是浏览器前那个人的地址。在 n8n Cloud 上，参见[如果你使用 n8n Cloud](#如果你使用-n8n-cloud)。我们用它判断实例所在的国家/地区。 | `12.214.31.144` 存储为 `12.214.31.0` | 用于保持服务安全稳定，并了解 n8n 在哪些国家/地区被使用 | 可以 |
+| **你在产品中的操作**：创建、保存、运行和删除工作流。你的工作流的形状，即哪些节点类型连接到哪些节点，但不包括流经它们的信息。你使用哪些功能和模板，以及你如何在界面中导航。 | "工作流首次在生产环境中成功运行" | 用于发现人们在哪里卡住，并决定接下来构建什么 | 可以 |
+| **错误与诊断**：来自界面和服务器的错误消息与失败详情、失败的执行，以及系统健康信号。错误消息有时会包含取自你工作流的文本，例如节点名称或你连接的服务返回的错误。 | `ECONNREFUSED`，以及失败节点的节点类型 | 用于故障排查，并保持 n8n 可靠 | 可以 |
+| **你连接了哪些外部服务**：HTTP Request 节点中配置的任何地址的可注册域名，以及 webhook 调用的域名。自 2026 年 1 月起，我们不再收集子域名和路径。 | 指向 `api.stripe.com/v1/charges` 的节点被记录为 `stripe.com` | 用于决定哪些服务值得为 n8n 构建专门的集成 | 可以 |
+| **许可证与用量统计**：已激活的工作流数、工作流总数、执行数，以及你的实例有多少用户。如果你持有付费许可证，这些数据会连同你的许可证标识符一起上报。 | 已激活工作流：3。生产执行：45678 | 用于管理你的许可证并正确计费，因为 n8n 的定价基于执行数 | 不可以。运行你的订阅或许可证需要这些数据。 |
 
-### How collection works
+### 收集如何进行
 
-Most data is sent to n8n as the events that generate it occur. Workflow execution counts and an instance pulse are sent every six hours.
+大多数数据在生成它的事件发生时即发送给 n8n。工作流执行计数和实例脉搏（instance pulse）每六小时发送一次。
 
-### What n8n doesn't collect
+### n8n 不收集什么
 
-* The data that flows through your workflows, meaning the information your nodes send and receive
-* The contents of your credentials
-* Node parameters, other than the `resource` and `operation` a node is set to
-* Sensitive configuration settings, for example endpoints, ports, database connections and usernames or passwords
-* Error payloads
+* 流经你工作流的数据，即你的节点发送和接收的信息
+* 你凭据的内容
+* 节点参数（节点所设置的 `resource` 和 `operation` 除外）
+* 敏感的配置项，例如端点、端口、数据库连接以及用户名或密码
+* 错误载荷（error payload）
 
-We do not sell telemetry data, and we do not share it for anyone else's commercial purposes.
+我们不出售遥测数据，也不为任何其他方的商业目的共享它。
 
-### Turning telemetry off
+### 关闭遥测
 
-Telemetry is on by default. To switch it off on a self-hosted instance, set the following environment variables. This has to be done by whoever administers the instance. There is no switch inside the n8n interface.
+遥测默认开启。要在自托管实例上关闭它，请设置以下环境变量。这必须由管理该实例的人来完成。n8n 界面内没有相应的开关。
 
-To opt out of telemetry events:
+要退出遥测事件：
 
 ```shell
 export N8N_DIAGNOSTICS_ENABLED=false
 ```
 
-To opt out of checking for new versions of n8n:
+要退出检查 n8n 新版本：
 
 ```shell
 export N8N_VERSION_NOTIFICATIONS_ENABLED=false
 ```
 
-To disable the templates feature, which prevents background health check calls:
+要禁用模板功能（从而阻止后台健康检查调用）：
 
 ```shell
 export N8N_TEMPLATES_ENABLED=false
 ```
 
-See [configuration](/deploy/host-n8n/configure-n8n/basic-configuration/) for how to set environment variables.
+关于如何设置环境变量，参见[配置](/deploy/host-n8n/configure-n8n/basic-configuration/)。
 
 :::caution
-What the opt-out does not cover
+退出选项不覆盖的内容
 
-If you hold a paid licence, your instance continues to report usage counts and your licence identifier whether or not telemetry is switched off. This reporting is necessary to operate your licence and cannot be disabled.
+如果你持有付费许可证，无论遥测是否关闭，你的实例都会继续上报用量统计和你的许可证标识符。这一上报是运行你的许可证所必需的，无法禁用。
 
-Telemetry cannot currently be switched off on n8n Cloud.
+目前 n8n Cloud 上的遥测无法关闭。
 :::
 
-### If you use n8n Cloud
+### 如果你使用 n8n Cloud
 
-Everything above applies to n8n Cloud as well, with three differences.
+上文的一切同样适用于 n8n Cloud，但有三点差异。
 
-**You cannot switch telemetry off.** There is no opt-out for Cloud and no setting in the interface.
+**你无法关闭遥测**。n8n Cloud 没有退出选项，界面中也没有相关设置。
 
-**The IP address we see is different.** For anything your Cloud instance sends, the address belongs to our infrastructure rather than to you. For the Cloud console in your browser, it's your network's address, truncated in the same way as above.
+**我们看到的 IP 地址不同**。你的 Cloud 实例发送的任何内容，其地址都属于我们的基础设施而非你。对于浏览器中的 Cloud 控制台，则是你所在网络的地址，并按上文相同方式截断。
 
-**We record sessions in the n8n interface.** On Cloud only, we capture what happens on screen while you use n8n, so we can see where the product is confusing. Credential values are never recorded. Recordings are deleted after 21 days.&#x20;
+**我们会记录 n8n 界面中的会话**。仅在 n8n Cloud 上，我们会捕捉你使用 n8n 时屏幕上发生的内容，以便发现产品哪里令人困惑。凭据值绝不会被记录。录像在 21 天后删除。&#x20;
 
-### AI features
+### AI 功能
 
-n8n integrates AI-powered features that use large language models. To answer you, n8n may send context about the workflow you have open to those models.
+n8n 集成了使用大语言模型的 AI 功能。为了回答你，n8n 可能会把你当前打开的工作流的相关上下文发送给这些模型。
 
-**What n8n sends**
+**n8n 会发送什么**
 
-* **General workflow information**, including which nodes are present, how many items are in the workflow, and whether the workflow is active
-* **Input and output schemas of nodes**, meaning the shape of the data, not the values in it +- **Node configuration**, meaning the operations, options, and settings chosen in the node in question
-* **Code and expressions** in the node in question, so the model can help debug it
+* **工作流的一般信息**，包括包含哪些节点、工作流中有多少条目，以及工作流是否已激活
+* **节点的输入与输出 schema**，即数据的形状，而非其中的值 +- **节点配置**，即在相应节点中选择的操作、选项和设置
+* 相应节点中的**代码与表达式**，以便模型能帮助调试
 
-**What n8n doesn't send**
+**n8n 不会发送什么**
 
-* **Credentials.** Any values in the credential fields of your nodes
-* **Output data.** The actual data processed by your workflows
-* **Sensitive information** that you have not explicitly put into node parameters or into the code of a [Code node](/integrations/builtin/core-nodes/n8n-nodes-base-code/)
+* **凭据**：你节点凭据字段中的任何值
+* **输出数据**：你的工作流处理的实际数据
+* **敏感信息**，即你没有显式放入节点参数、也没有放入 [Code 节点](/integrations/builtin/core-nodes/n8n-nodes-base-code/)代码中的内容
 
-n8n Assistant is on by default for n8n Cloud Starter and Pro plans and for self-hosted Community and Registered Community. On self-hosted Business, it's on by default from n8n 3.6.0.
+n8n Assistant 在 n8n Cloud 的 Starter 和 Pro 套餐、以及自托管的社区版（Community）和注册社区版（Registered Community）上默认开启。在自托管的 Business 版上，自 n8n 3.6.0 起默认开启。
 
-On self-hosted Enterprise, n8n Assistant is off by default. An instance owner or admin can enable it. If your instance already uses n8n Assistant, it stays on when you upgrade to n8n 3.6.0 or later.
+在自托管的企业版上，n8n Assistant 默认关闭。实例所有者或管理员可以启用它。如果你的实例已在用 n8n Assistant，升级到 n8n 3.6.0 或更高版本后它将保持开启。
 
-n8n Assistant sends node-specific data to AI services only when you interact with it. On n8n Cloud, AI services don't use this data to train their models. On self-hosted instances, your model provider's data usage policies apply. See [what n8n Assistant can share when troubleshooting workflows](/build/ways-of-building-workflows/n8n-assistant/#data-and-privacy).
+n8n Assistant 只在你与其交互时才向 AI 服务发送节点相关数据。在 n8n Cloud 上，AI 服务不会用这些数据训练其模型。在自托管实例上，则适用你的模型提供商的数据使用政策。参见 [n8n Assistant 排查工作流时可能共享的内容](/build/ways-of-building-workflows/n8n-assistant/#data-and-privacy)。
 
-## Documentation telemetry
+## 文档遥测
 
-This documentation site uses cookies to recognise your repeated visits and preferences, and to measure whether people find what they are looking for. You can control cookie consent using the cookie widget.
+本文档站点使用 cookie 来识别你的重复访问和偏好，并衡量人们是否找到了想找的内容。你可以通过 cookie 组件控制 cookie 同意。
 
-## Retention and deletion of personal identifiable data <a id="retention-and-deletion-of-personal-identifiable-data"></a>
+## 个人可识别数据的保留与删除 <a id="retention-and-deletion-of-personal-identifiable-data"></a>
 
-PID (personal identifiable data) is data that's personal to you and would identify you as an individual.
+PID（个人可识别数据，personal identifiable data）是指与你个人相关、能识别你身份的数据。
 
 ### n8n Cloud <a id="n8n-cloud"></a>
 
-#### PID retention <a id="pid-retention"></a>
+#### PID 保留 <a id="pid-retention"></a>
 
-n8n only retains data for as long as necessary to provide the core service.
+n8n 只在提供核心服务所必需的期限内保留数据。
 
-For n8n Cloud, n8n stores your workflow code, credentials, and other data for as long as your account is active, until you choose to delete it or close your account. The platform stores execution data according to the retention rules on your account.
+对于 n8n Cloud，在你的账号处于活跃状态期间，n8n 会存储你的工作流代码、凭据和其他数据，直到你选择删除它们或关闭账号。平台按照你账号上的保留规则存储执行数据。
 
-n8n deletes most internal application logs and logs tied to sub-processors within 90 days. The company retains a subset of security and audit logs for longer periods where required for security investigations, and billing records for the period required by tax and accounting law.
+n8n 会在 90 天内删除大部分内部应用日志以及与子处理者相关的日志。在安全调查需要时，公司会将部分安全与审计日志保留更长时间；账单记录则按税务和会计法律要求的期限保留。
 
-#### PID deletion <a id="pid-deletion"></a>
+#### PID 删除 <a id="pid-deletion"></a>
 
-If you delete your n8n account in the Cloud console, n8n deletes the workflow, credential, user, and execution data associated with your account on the same day, and removes it from backups within 90 days.
+如果你在 Cloud 控制台中删除你的 n8n 账号，n8n 会在当天删除与你的账号关联的工作流、凭据、用户和执行数据，并在 90 天内从备份中移除。
 
-If your account is closed without a deletion request, n8n deletes your customer data within 100 days of closure, with backups deleted within 90 days.
+如果你的账号在没有删除请求的情况下被关闭，n8n 会在关闭后 100 天内删除你的客户数据，备份则在 90 天内删除。
 
-### Self-hosted <a id="self-hosted"></a>
+### 自托管 <a id="self-hosted"></a>
 
-Self-hosted users should have their own PID policy and data deletion processes. Refer to [What you can do](/privacy-and-security/what-you-can-do/) for more information.
+自托管用户应制定自己的 PID 政策和数据删除流程。更多信息参见[你可以做什么](/privacy-and-security/what-you-can-do/)。
 
-## Payment processor <a id="payment-processor"></a>
+## 支付处理方 <a id="payment-processor"></a>
 
-n8n uses Paddle.com to process payments. When you sign up for a paid plan, Paddle transmits and stores the details of your payment method according to their security policy. n8n stores no information about your payment method.
-
+n8n 使用 Paddle.com 处理付款。注册付费套餐时，Paddle 会根据其安全政策传输并存储你的支付方式详情。n8n 不存储任何有关你支付方式的信息。

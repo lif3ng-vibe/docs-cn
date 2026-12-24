@@ -497,6 +497,9 @@ if (!existsSync(join(root, 'group-labels.json'))) {
   writeFileSync(join(root, 'group-labels.json'), JSON.stringify(labelTemplate, null, 2) + '\n');
 }
 
+// ---------- post-import-fixes（HTML CDN 图 / 图标 token / 非 .md 内链） ----------
+await import('./post-import-fixes.mjs');
+
 // ---------- 汇报 ----------
 console.log(`\n写入页面: ${written.length} → src/content/docs/`);
 console.log(`重定向: ${redirectPairs.length}，侧边栏组: ${groupLabelKeys.length}`);

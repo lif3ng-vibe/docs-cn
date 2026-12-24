@@ -52,7 +52,7 @@ Create a data table or Google Sheet with a handful of examples for your workflow
 
 Leave the actual output column or columns blank, since you'll be filling them during the evaluation.
 
-<figure><img src="https://3488703508-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FrPN1zU5jaYNvwH7RzxqA%2Fuploads%2Fgit-blob-a1efdbb68a9a7e5fdca79aaee38539d9b6728a23%2Fsample-dataset.png?alt=media" alt=""><figcaption><p>A <a href="https://docs.google.com/spreadsheets/d/1uuPS5cHtSNZ6HNLOi75A2m8nVWZrdBZ_Ivf58osDAS8/edit?gid=294497137#gid=294497137">sample dataset</a> for the support ticket classification workflow.</p></figcaption></figure>
+<figure><img src="/img/XNldC5wbmc-sample-dataset.png" alt=""><figcaption><p>A <a href="https://docs.google.com/spreadsheets/d/1uuPS5cHtSNZ6HNLOi75A2m8nVWZrdBZ_Ivf58osDAS8/edit?gid=294497137#gid=294497137">sample dataset</a> for the support ticket classification workflow.</p></figcaption></figure>
 
 ### 2. Wire the dataset up to your workflow <a id="id-2-wire-the-dataset-up-to-your-workflow"></a>
 
@@ -73,7 +73,7 @@ You can now connect the evaluation trigger to the rest of your workflow and refe
 
 If you have multiple triggers in your workflow you will need to [merge their branches together](/build/integrate-ai/test-and-improve-ai-workflows/fix-common-issues/#combining-multiple-triggers).
 
-<figure><img src="https://3488703508-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FrPN1zU5jaYNvwH7RzxqA%2Fuploads%2Fgit-blob-f5fc41085c2d911bec0617baa039840101305ebd%2Fconnecting-evaluation-trigger.png?alt=media" alt=""><figcaption><p>The support ticket classification workflow with the evaluation trigger added in and wired up.</p></figcaption></figure>
+<figure><img src="/img/2dlci5wbmc-connecting-evaluation-trigger.png" alt=""><figcaption><p>The support ticket classification workflow with the evaluation trigger added in and wired up.</p></figcaption></figure>
 
 ### 3. Write workflow outputs back to dataset <a id="id-3-write-workflow-outputs-back-to-dataset"></a>
 
@@ -83,7 +83,7 @@ To populate the output column(s) of your dataset when the evaluation runs:
 * Wire it up to your workflow at a point after it has produced the outputs you're evaluating
 * In the node's parameters, map the workflow outputs into the correct dataset column
 
-<figure><img src="https://3488703508-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FrPN1zU5jaYNvwH7RzxqA%2Fuploads%2Fgit-blob-2ae99c409511c742d6c91f79995e683388730753%2Fconnecting-set-outputs-node.png?alt=media" alt=""><figcaption><p>The support ticket classification workflow with the 'set outputs' node added in and wired up.</p></figcaption></figure>
+<figure><img src="/img/5vZGUucG5n-connecting-set-outputs-node.png" alt=""><figcaption><p>The support ticket classification workflow with the 'set outputs' node added in and wired up.</p></figcaption></figure>
 
 ### 4. Run evaluation <a id="id-4-run-evaluation"></a>
 

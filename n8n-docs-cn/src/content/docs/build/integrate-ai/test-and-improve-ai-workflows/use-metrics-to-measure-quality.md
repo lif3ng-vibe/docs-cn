@@ -83,7 +83,7 @@ You can see the results for each test case by clicking on the test run row. Clic
 
 On plans that support concurrency, **Run Test** is a split-button. The caret to the right opens a popover with a slider that controls how many test cases run at the same time.
 
-<figure><img src="https://3488703508-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FrPN1zU5jaYNvwH7RzxqA%2Fuploads%2Fgit-blob-6f6c0526d8add839d4c0bfedeef85eddc7c442db%2Frun-test-concurrency.png?alt=media" alt=""><figcaption><p>The concurrency popover, with the slider at 3 of a maximum of 5 parallel test cases.</p></figcaption></figure>
+<figure><img src="/img/W5jeS5wbmc-run-test-concurrency.png" alt=""><figcaption><p>The concurrency popover, with the slider at 3 of a maximum of 5 parallel test cases.</p></figcaption></figure>
 
 The default maximum depends on your plan:
 

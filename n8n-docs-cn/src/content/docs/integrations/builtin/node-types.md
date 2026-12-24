@@ -13,7 +13,7 @@ When you add a node to a workflow, n8n displays a list of available operations. 
 
 There are two types of operation:
 
-* Triggers start a workflow in response to specific events or conditions in your services. When you select a Trigger, n8n adds a trigger node to your workflow, with the Trigger operation you chose pre-selected. When you search for a node in n8n, Trigger operations have a bolt icon <img src="https://2738857267-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FGixZThfitWP21x2gQFpD%2Fuploads%2Fgit-blob-4829d6f9de935beb784ab8cce7a682aaaf30432c%2Ftrigger.png?alt=media" alt="Trigger icon" data-size="line">.
+* Triggers start a workflow in response to specific events or conditions in your services. When you select a Trigger, n8n adds a trigger node to your workflow, with the Trigger operation you chose pre-selected. When you search for a node in n8n, Trigger operations have a bolt icon <img src="/img/Z2VyLnBuZw-trigger.png" alt="Trigger icon" data-size="line">.
 * Actions are operations that represent specific tasks within a workflow, which you can use to manipulate data, perform operations on external systems, and trigger events in other systems as part of your workflows. When you select an Action, n8n adds a node to your workflow, with the Action operation you chose pre-selected.
 
 ## Core nodes <a id="core-nodes"></a>

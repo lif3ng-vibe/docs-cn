@@ -10,7 +10,7 @@ Details of how to set up specific use cases and address common issues with workf
 
 If you have another trigger in the workflow already, you have two potential starting points: that trigger and the [evaluation trigger](/integrations/builtin/core-nodes/n8n-nodes-base-evaluationtrigger/). To make sure your workflow works as expected no matter which trigger executes, you will need to merge these branches together.
 
-<figure><img src="https://3488703508-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FrPN1zU5jaYNvwH7RzxqA%2Fuploads%2Fgit-blob-bf42d36caace51c61a703fe9c79ca19e9fe472e8%2Fmerging-trigger-branches.png?alt=media" alt=""><figcaption><p>Logic to merge two trigger branches together so that they have the same data format and can be referenced from a single node.</p></figcaption></figure>
+<figure><img src="/img/NoZXMucG5n-merging-trigger-branches.png" alt=""><figcaption><p>Logic to merge two trigger branches together so that they have the same data format and can be referenced from a single node.</p></figcaption></figure>
 
 To do so:
 
