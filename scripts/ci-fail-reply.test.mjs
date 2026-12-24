@@ -194,3 +194,98 @@ test('CLI e2e：硬超时场景 stdout=label 一行、out 文件落正文、无 
   assert.doesNotMatch(body, /断点续跑上下文/); // tmp 目录非 git 仓库 → checkpoint 收集失败不产出
   assert.match(body, /Terminate orphan process/);
 });
+
+// —— 取消归因（issue #31 追问：被其他 issue 顶掉 / 手动停止）——
+
+test('取消归因：被顶掉优先于日志特征（瞬时 429 不冒充死因）且不打 label', () => {
+  const r = attributeFailure({
+    kind: 'translate', claudeCode: '', claudeStatus: '',
+    logText: 'API Error: 429 rate limit exceeded\n', // 长 run 早期的瞬时 429
+    runStarted: ISO(T0), now: T0 + 40 * 60, cancelCause: 'superseded',
+  });
+  assert.equal(r.kind, 'cancelled-superseded');
+  assert.equal(r.label, ''); // 空 label = 不打 blocked 不转红
+  assert.match(r.reason, /被新触发的 run 顶掉/);
+  assert.match(r.reason, /并发组 cancel-in-progress/);
+  assert.match(r.reason, /已运行 40m/);
+  assert.match(r.reason, /翻译本身没出错/);
+  assert.doesNotMatch(r.reason, /quota|额度/);
+  assert.match(r.next, /`\/continue`/);
+  assert.match(r.next, /以其回帖为准/);
+});
+
+test('取消归因：手动取消附已运行时长，恢复指引带残留兜底说明', () => {
+  const r = attributeFailure({
+    kind: 'request', phase: 'execute', claudeCode: '',
+    runStarted: ISO(T0), now: T0 + 65 * 60, cancelCause: 'manual',
+  });
+  assert.equal(r.kind, 'cancelled-manual');
+  assert.equal(r.label, '');
+  assert.match(r.reason, /手动取消/);
+  assert.match(r.reason, /已运行 1h 5m/);
+  assert.match(r.next, /`continue`/); // request 触发词是裸 continue
+  assert.match(r.next, /残留兜底步已把本 run 已 commit 未推的批次/);
+});
+
+test('取消归因：继任探测无结论 → cancelled-unknown（手动或被顶掉并列陈述）', () => {
+  const r = attributeFailure({ kind: 'translate', cancelCause: 'unknown' });
+  assert.equal(r.kind, 'cancelled-unknown');
+  assert.equal(r.label, '');
+  assert.match(r.reason, /手动停止或被并发组顶掉/);
+  assert.match(r.reason, /继任 run 探测未得出结论/);
+});
+
+test('取消归因：cancelCause 为空/无效值 → 不进取消分支（走既有归因）', () => {
+  const r = attributeFailure({ kind: 'translate', claudeCode: '1', cancelCause: '' });
+  assert.equal(r.kind, 'abnormal-exit');
+  assert.equal(r.label, 'blocked');
+  const bogus = attributeFailure({ kind: 'translate', claudeCode: '', cancelCause: 'nope' });
+  assert.notEqual(bogus.kind, 'cancelled-unknown');
+  assert.equal(bogus.kind, 'abnormal-exit'); // 无 RUN_STARTED → 门禁早期形态
+});
+
+test('取消归因：未知退出码但运行超窗（取消 + 接近硬超时）→ 取消分支仍优先', () => {
+  const r = attributeFailure({
+    kind: 'translate', cancelCause: 'superseded',
+    runStarted: ISO(T0), now: AT_WINDOW + 600,
+  });
+  assert.equal(r.kind, 'cancelled-superseded'); // 不误判 hard-timeout
+});
+
+test('composeBody：取消三形态标题分立（⏸，不与中断 ⛔ 混用）', () => {
+  const cases = [
+    ['cancelled-superseded', /^翻译 run 被新触发的 run 顶掉 ⏸ /, 'translate', ''],
+    ['cancelled-manual', /^需求执行 run 被手动取消 ⏸ /, 'request', 'execute'],
+    ['cancelled-unknown', /^提案 run 被取消（手动停止或被顶掉，待查） ⏸ /, 'request', 'propose'],
+  ];
+  for (const [kindName, headRe, kind, phase] of cases) {
+    const a = { kind: kindName, label: '', reason: '原因', next: '下一步' };
+    const body = composeBody({ kind, phase, a });
+    assert.match(body, headRe, kindName);
+    assert.doesNotMatch(body, /⛔/, kindName);
+  }
+  // 非取消 kind 不受影响
+  const a = attributeFailure({ kind: 'translate', claudeCode: '1' });
+  assert.match(composeBody({ kind: 'translate', a }), /^翻译中断 ⛔ /);
+});
+
+test('CLI e2e：--cancel-cause manual → stdout 空 label 一行、正文 ⏸ 标题', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ci-fail-reply-cancel-'));
+  const out = join(dir, 'fail-body.md');
+  const stdout = execFileSync(process.execPath, [
+    join(process.cwd(), 'scripts', 'ci-fail-reply.mjs'),
+    '--kind', 'translate',
+    '--claude-code', '',
+    '--claude-status', '',
+    '--run-started', ISO(T0),
+    '--now', String(T0 + 120 * 60),
+    '--cancel-cause', 'manual',
+    '--run-url', 'https://github.com/o/r/actions/runs/999',
+    '--out', out,
+  ], { cwd: dir, encoding: 'utf8' });
+  assert.equal(stdout, '\n'); // 空 label 一行
+  const body = readFileSync(out, 'utf8');
+  assert.match(body, /^翻译 run 被手动取消 ⏸ /);
+  assert.match(body, /已运行 2h 0m/);
+  assert.match(body, /`\/continue`/);
+});
