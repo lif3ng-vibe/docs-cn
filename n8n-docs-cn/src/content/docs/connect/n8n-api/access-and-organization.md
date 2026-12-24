@@ -1,7 +1,6 @@
 ---
-title: "Access and organization"
+title: "访问与组织管理"
 ---
 
 
-Manage projects, users, roles, and role-mapping rules
-
+管理项目、用户、角色和角色映射规则

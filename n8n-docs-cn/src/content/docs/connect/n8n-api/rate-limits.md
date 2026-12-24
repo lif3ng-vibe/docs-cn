@@ -1,74 +1,74 @@
 ---
-title: "Rate limits"
-description: "Understand the n8n public API rate limits and handle a 429 response."
+title: "速率限制"
+description: "了解 n8n 公共 API 的速率限制，以及如何处理 429 响应。"
 ---
 
 
-Understand the n8n public API rate limits and handle a 429 response.
+了解 n8n 公共 API 的速率限制，以及如何处理 429 响应。
 
-n8n can limit how many public API requests each API key makes. A request over a limit gets a `429 Too Many Requests` response. Read the rate-limit headers to slow down before you reach a limit, and wait for the time in `Retry-After` before you retry.
+n8n 可以限制每个 API 密钥发出的公共 API 请求数量。超过限制的请求会收到 `429 Too Many Requests` 响应。阅读速率限制响应头，在达到限制前放慢速度；重试之前先等待 `Retry-After` 中指定的时间。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Rate limiting for the n8n API is available on:
+以下环境支持 n8n API 的速率限制：
 
-* **n8n Cloud:** All plans
-* **Self-hosted:** All editions
+* **n8n Cloud**：所有套餐
+* **自托管**：所有版本（edition）
 
-Rate limiting for the n8n API is available from n8n 2.47.0. It's off by default. An instance owner or admin turns it on.
+n8n API 的速率限制自 n8n 2.47.0 起可用，默认关闭。由实例所有者或管理员开启。
 :::
 
-## How n8n counts requests
+## n8n 如何统计请求
 
-n8n counts requests for each API key. Two API keys for the same user have separate counts.
+n8n 按 API 密钥统计请求。同一用户的两个 API 密钥分别计数。
 
-n8n counts only requests that use an API key, at `/api/v1`. Requests from the n8n editor don't count.
+n8n 只统计在 `/api/v1` 上使用 API 密钥的请求。来自 n8n 编辑器的请求不计入。
 
-n8n sorts each request into one of two types:
+n8n 将每个请求归入两种类型之一：
 
-| Type  | Methods                          |
-| ----- | -------------------------------- |
-| Read  | `GET`                            |
-| Write | `POST`, `PUT`, `PATCH`, `DELETE` |
+| 类型 | 方法                               |
+| ---- | -------------------------------- |
+| 读   | `GET`                            |
+| 写   | `POST`、`PUT`、`PATCH`、`DELETE` |
 
-Reads and writes have separate limits. Writes don't count toward read limits.
+读和写有各自独立的限制。写请求不计入读限制。
 
-## The two limits
+## 两个限制
 
-Each request counts toward two limits at the same time:
+每个请求同时计入两个限制：
 
-* **All endpoints:** one count for the API key across every endpoint.
-* **Each endpoint:** a separate count for the API key on each endpoint. An endpoint is a method and a path. For example, `GET /api/v1/workflows/{workflowId}` is one endpoint for every workflow ID.
+* **所有端点**：该 API 密钥在所有端点上共用一个计数。
+* **每个端点**：该 API 密钥在每个端点上有单独的计数。一个端点指一种方法和一个路径。例如，`GET /api/v1/workflows/{workflowId}` 对所有工作流 ID 来说是同一个端点。
 
-n8n rejects a request when accepting it would go over either limit. Each limit has a window in seconds. The count starts again when the window ends.
+当接受某个请求会超出任一限制时，n8n 会拒绝该请求。每个限制都有一个以秒为单位的窗口，窗口结束后重新开始计数。
 
-| Limit                 | Default | Window     |
-| --------------------- | ------- | ---------- |
-| Reads, all endpoints  | 1,200   | 60 seconds |
-| Writes, all endpoints | 600     | 60 seconds |
-| Reads, each endpoint  | 1,000   | 60 seconds |
-| Writes, each endpoint | 500     | 60 seconds |
+| 限制                   | 默认值  | 窗口       |
+| -------------------- | ---- | -------- |
+| 读，所有端点             | 1,200 | 60 秒     |
+| 写，所有端点             | 600   | 60 秒     |
+| 读，每个端点             | 1,000 | 60 秒     |
+| 写，每个端点             | 500   | 60 秒     |
 
-To turn on the limits or change the values, refer to [Turn on rate limits](#turn-on-rate-limits).
+要开启这些限制或修改数值，参阅[开启速率限制](#开启速率限制)。
 
-## Rate-limit headers
+## 速率限制响应头
 
-A successful response includes these headers:
+成功的响应包含以下请求头：
 
-| Header                  | Meaning                                                        |
-| ----------------------- | -------------------------------------------------------------- |
-| `X-RateLimit-Limit`     | The number of requests the limit allows in one window.         |
-| `X-RateLimit-Remaining` | The number of requests left in the current window.             |
-| `X-RateLimit-Reset`     | The time when the window ends, as a Unix timestamp in seconds. |
+| 请求头                    | 含义                                                     |
+| ----------------------- | ------------------------------------------------------ |
+| `X-RateLimit-Limit`     | 该限制在一个窗口内允许的请求数。                             |
+| `X-RateLimit-Remaining` | 当前窗口内剩余的请求数。                                 |
+| `X-RateLimit-Reset`     | 窗口结束的时间，以秒为单位的 Unix 时间戳。                    |
 
-Each request counts toward two limits. The headers show the limit that has the fewest requests left.
+每个请求同时计入两个限制。响应头显示剩余请求数更少的那个限制。
 
-The headers aren't present when rate limiting is off, or when the request doesn't use an API key.
+当速率限制关闭、或请求未使用 API 密钥时，这些响应头不会出现。
 
-## When you reach a limit
+## 达到限制时
 
-A request over a limit gets a response like this:
+超过限制的请求会收到类似这样的响应：
 
 ```http
 HTTP/1.1 429 Too Many Requests
@@ -82,67 +82,67 @@ X-RateLimit-Reset: 1793122230
 }
 ```
 
-`Retry-After` is the number of seconds to wait. If the request is over both limits, `Retry-After` waits for the later one.
+`Retry-After` 是需要等待的秒数。如果请求同时超出两个限制，`Retry-After` 会等待其中更晚结束的那个。
 
-A rejected request doesn't count toward any limit. n8n doesn't run it.
+被拒绝的请求不计入任何限制。n8n 不会运行它。
 
-## Handle a 429 response
+## 处理 429 响应
 
-To stay under the limits and recover when you reach one:
+要让请求保持在限制之内并在达到限制后恢复：
 
-1. **Wait for `Retry-After`.** Don't send the request again before that number of seconds has passed. A retry that's too early gets another `429`.
-2. **Add a small random delay.** If several clients wait for the same time, they all retry at once. Add up to 5 seconds of random delay to each retry.
-3. **Watch `X-RateLimit-Remaining`.** When it gets close to 0, slow down until the time in `X-RateLimit-Reset`.
-4. **Spread out large jobs.** Don't send many requests at the same moment. Send them at a steady rate over the window.
+1. **等待 `Retry-After`**。在这段秒数过去之前不要再次发送请求。过早重试会再次收到 `429`。
+2. **加入少量随机延迟**。如果多个客户端在同一时间等待，它们会同时重试。为每次重试加入最多 5 秒的随机延迟。
+3. **关注 `X-RateLimit-Remaining`**。当它接近 0 时，放缓速度，直到 `X-RateLimit-Reset` 所示的时间。
+4. **分散大型任务**。不要在同一时刻发送大量请求，而是在窗口内以稳定速率发送。
 
-### Calls from an n8n workflow
+### 从 n8n 工作流中调用
 
-An n8n workflow can call the n8n API of its own instance, for example with the **n8n** node or the **HTTP Request** node. A node runs once for each item, so a list of 1,000 items sends about 1,000 requests at once. These nodes don't wait for `Retry-After`, and the node fails on a `429`.
+n8n 工作流可以调用自己实例的 n8n API，例如使用 **n8n** 节点或 **HTTP Request** 节点。节点会为每个条目运行一次，因此 1,000 个条目的列表会一次性发送约 1,000 个请求。这些节点不会等待 `Retry-After`，收到 `429` 时节点会失败。
 
-To stay under the limits, add **Batching** to the node. In the **n8n** node, it's in **Request Options**. In the **HTTP Request** node, it's in **Options**. Then set **Items per Batch** and **Batch Interval (ms)**. For example, five items each second sends 300 requests a minute, which is below every default limit.
+要让请求保持在限制之内，请为节点添加 **Batching**（批处理）。在 **n8n** 节点中，它位于 **Request Options** 下；在 **HTTP Request** 节点中，它位于 **Options** 下。然后设置 **Items per Batch** 和 **Batch Interval (ms)**。例如，每秒 5 个条目每分钟发送 300 个请求，低于所有默认限制。
 
-**Retry On Fail** doesn't fix a `429`. It waits at most 5 seconds between tries, which is often inside the same window, and it runs the node again for every item.
+**Retry On Fail** 解决不了 `429`：它在两次尝试之间最多等待 5 秒，往往还在同一个窗口内，而且它会为每个条目重新运行节点。
 
-A retried POST can create a duplicate if the first request already succeeded. Send an `Idempotency-Key` header to make retries safe. Refer to [API idempotency](/connect/n8n-api/idempotency/).
+如果第一个请求已经成功，重试的 POST 可能创建重复资源。发送 `Idempotency-Key` 请求头可以让重试变得安全。参阅 [API 幂等性](/connect/n8n-api/idempotency/)。
 
-## Turn on rate limits
+## 开启速率限制
 
-An instance owner or admin can turn on and change the limits in three ways:
+实例所有者或管理员可以通过三种方式开启和修改限制：
 
-* In the n8n settings
-* With the n8n public API
-* With environment variables, on a self-hosted instance
+* 在 n8n 设置中
+* 通过 n8n 公共 API
+* 在自托管实例上使用环境变量
 
-A change in the settings or with the API applies at once. You don't need to restart n8n.
+在设置或通过 API 所做的更改会立即生效，无需重启 n8n。
 
-When you turn rate limiting on or off, or change a limit or a window, in the settings or with the API, n8n sends an audit event to each log streaming destination that subscribes to it. Refer to [Public API rate limit events](/administer/observe-and-log/stream-logs-to-external-systems/#public-api-rate-limit-events).
+在设置或通过 API 开启、关闭速率限制，或修改某个限制或窗口时，n8n 会向订阅了它的每个日志流目标发送一条审计事件。参阅[公共 API 速率限制事件](/administer/observe-and-log/stream-logs-to-external-systems/#public-api-rate-limit-events)。
 
-### In the n8n settings
+### 在 n8n 设置中
 
-1. Go to **Instance settings** > **Policies**.
-2. Under **Public API Limits**, turn on **Enable API key rate limits**.
-3. Set the limits and windows for **All endpoints** and **Individual endpoints**. Each field starts with the default value.
-4. Select **Enable limits**.
+1. 前往 **实例设置** > **策略**。
+2. 在 **公共 API 限制** 下，开启 **启用 API 密钥速率限制**。
+3. 为 **所有端点** 和 **单个端点** 设置限制和窗口。每个字段初始为默认值。
+4. 选择 **启用限制**。
 
-To change the values later, select the edit icon next to **Enable API key rate limits**, change the fields, and select **Save changes**. In the dialog:
+之后要修改数值，选择 **启用 API 密钥速率限制** 旁的编辑图标，修改字段后选择 **保存更改**。在对话框中：
 
-* Clear a limit field to remove that limit. The field shows **No limit**.
-* Select **Reset to default** next to a row to go back to its default value. Select **Reset all** to reset every row.
+* 清空某个限制字段即可移除该限制，字段会显示 **无限制**。
+* 选择某一行旁边的 **重置为默认值** 可以恢复该行的默认值。选择 **全部重置** 可重置所有行。
 
-At least one limit must have a value to turn on rate limiting.
+至少要有一个限制设了值，才能开启速率限制。
 
-To turn off rate limiting, turn off **Enable API key rate limits**.
+要关闭速率限制，关闭 **启用 API 密钥速率限制** 即可。
 
-### With the n8n public API
+### 通过 n8n 公共 API
 
-Use these endpoints. The API key needs the `securitySettings:manage` scope.
+使用以下端点。API 密钥需要 `securitySettings:manage` 权限范围。
 
-| Endpoint                           | What it does                             |
-| ---------------------------------- | ---------------------------------------- |
-| `GET /api/v1/settings/rate-limits` | Returns the current settings.            |
-| `PUT /api/v1/settings/rate-limits` | Replaces the settings. Send every field. |
+| 端点                                | 作用                                  |
+| --------------------------------- | ----------------------------------- |
+| `GET /api/v1/settings/rate-limits` | 返回当前设置。                            |
+| `PUT /api/v1/settings/rate-limits` | 替换设置。发送所有字段。                       |
 
-For example, to turn on the limits with the default values:
+例如，用默认值开启限制：
 
 ```shell
 curl -X PUT 'https://<your-instance>/api/v1/settings/rate-limits' \
@@ -161,53 +161,52 @@ curl -X PUT 'https://<your-instance>/api/v1/settings/rate-limits' \
   }'
 ```
 
-Set a limit to `0` for no limit. When `enabled` is `true`, at least one limit must be more than `0`. You can send a `GET` response back as the `PUT` body.
+将某个限制设为 `0` 表示不限制。当 `enabled` 为 `true` 时，至少一个限制必须大于 `0`。你可以把 `GET` 响应原样作为 `PUT` 请求体发回。
 
-These requests use an API key, so they count toward the limits too. Refer to the [Endpoint reference](/connect/n8n-api/api-reference/) for the full schema.
+这些请求使用 API 密钥，因此同样会计入限制。完整 schema 参阅[端点参考](/connect/n8n-api/api-reference/)。
 
-### With environment variables
+### 通过环境变量
 
-On a self-hosted instance, you can set the values with environment variables. Set `N8N_PUBLIC_API_RATE_LIMIT_ENABLED` to `true`, and restart n8n.
+在自托管实例上，你可以用环境变量设置这些值。将 `N8N_PUBLIC_API_RATE_LIMIT_ENABLED` 设为 `true`，然后重启 n8n。
 
-To change a limit or its window, set its environment variable:
+要修改某个限制或其窗口，设置对应的环境变量：
 
-| Limit                 | Limit variable                                   | Window variable                                           |
-| --------------------- | ------------------------------------------------ | --------------------------------------------------------- |
-| Reads, all endpoints  | `N8N_PUBLIC_API_RATE_LIMIT_GLOBAL_READ_LIMIT`    | `N8N_PUBLIC_API_RATE_LIMIT_GLOBAL_READ_WINDOW_SECONDS`    |
-| Writes, all endpoints | `N8N_PUBLIC_API_RATE_LIMIT_GLOBAL_WRITE_LIMIT`   | `N8N_PUBLIC_API_RATE_LIMIT_GLOBAL_WRITE_WINDOW_SECONDS`   |
-| Reads, each endpoint  | `N8N_PUBLIC_API_RATE_LIMIT_ENDPOINT_READ_LIMIT`  | `N8N_PUBLIC_API_RATE_LIMIT_ENDPOINT_READ_WINDOW_SECONDS`  |
-| Writes, each endpoint | `N8N_PUBLIC_API_RATE_LIMIT_ENDPOINT_WRITE_LIMIT` | `N8N_PUBLIC_API_RATE_LIMIT_ENDPOINT_WRITE_WINDOW_SECONDS` |
+| 限制                   | 限制变量                                             | 窗口变量                                                      |
+| -------------------- | ------------------------------------------------ | --------------------------------------------------------- |
+| 读，所有端点               | `N8N_PUBLIC_API_RATE_LIMIT_GLOBAL_READ_LIMIT`    | `N8N_PUBLIC_API_RATE_LIMIT_GLOBAL_READ_WINDOW_SECONDS`    |
+| 写，所有端点               | `N8N_PUBLIC_API_RATE_LIMIT_GLOBAL_WRITE_LIMIT`   | `N8N_PUBLIC_API_RATE_LIMIT_GLOBAL_WRITE_WINDOW_SECONDS`   |
+| 读，每个端点               | `N8N_PUBLIC_API_RATE_LIMIT_ENDPOINT_READ_LIMIT`  | `N8N_PUBLIC_API_RATE_LIMIT_ENDPOINT_READ_WINDOW_SECONDS`  |
+| 写，每个端点               | `N8N_PUBLIC_API_RATE_LIMIT_ENDPOINT_WRITE_LIMIT` | `N8N_PUBLIC_API_RATE_LIMIT_ENDPOINT_WRITE_WINDOW_SECONDS` |
 
-Set a limit to `0` to turn off that limit. A window must be 1 second or more.
+将某个限制设为 `0` 可关闭该限制。窗口必须不小于 1 秒。
 
-For example, to allow 300 writes in each minute across all endpoints:
+例如，允许所有端点每分钟共 300 次写入：
 
 ```shell
 N8N_PUBLIC_API_RATE_LIMIT_ENABLED=true
 N8N_PUBLIC_API_RATE_LIMIT_GLOBAL_WRITE_LIMIT=300
 ```
 
-An environment variable overrides the value in the settings. You can't change that field in the settings page or with the API:
+环境变量会覆盖设置中的值。你无法在设置页面或通过 API 修改该字段：
 
-* The settings page shows the field as locked.
-* The `GET` response lists the field in `envManagedFields`.
-* A `PUT` that changes the field gets a `409 Conflict` response. A `PUT` that sends the current value succeeds.
+* 设置页面会将该字段显示为锁定状态。
+* `GET` 响应会在 `envManagedFields` 中列出该字段。
+* 修改该字段的 `PUT` 会收到 `409 Conflict` 响应；发送当前值的 `PUT` 则会成功。
 
-To change a locked field, change the environment variable and restart n8n.
+要修改被锁定的字段，请修改环境变量并重启 n8n。
 
-Refer to [Deployment environment variables](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/deployment/) for the full list.
+完整列表参阅[部署环境变量](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/deployment/)。
 
-### Multi-main setups
+### 多主实例（multi-main）部署
 
-In a multi-main setup, all main instances share one count for each API key through Redis. An API key that reaches a limit on one main gets a `429` from every main until the window ends. A change in the settings or with the API applies to every main.
+在多主实例部署中，所有主实例通过 Redis 共享每个 API 密钥的同一个计数。某个 API 密钥在一台主实例上达到限制后，在窗口结束前会从所有主实例收到 `429`。在设置或通过 API 所做的更改会应用于每台主实例。
 
-## Related resources
+## 相关资源
 
 * [n8n API](/connect/n8n-api/)
-* [Authentication](/connect/n8n-api/authentication/)
-* [Pagination](/connect/n8n-api/pagination/)
-* [Idempotency](/connect/n8n-api/idempotency/)
-* [Execution limits and usage](/connect/n8n-api/execution-limits/)
-* [Use an API playground](/connect/n8n-api/use-an-api-playground/)
-* [Endpoint reference](/connect/n8n-api/api-reference/)
-
+* [身份验证](/connect/n8n-api/authentication/)
+* [分页](/connect/n8n-api/pagination/)
+* [幂等性](/connect/n8n-api/idempotency/)
+* [执行限制与用量](/connect/n8n-api/execution-limits/)
+* [使用 API 演练场](/connect/n8n-api/use-an-api-playground/)
+* [端点参考](/connect/n8n-api/api-reference/)

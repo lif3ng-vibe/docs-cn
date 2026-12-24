@@ -1,18 +1,18 @@
 ---
-title: "Pagination"
-description: "Pagination in n8n's public REST API."
+title: "分页"
+description: "n8n 公共 REST API 中的分页。"
 ---
 
 
-Pagination in n8n's public REST API.
+n8n 公共 REST API 中的分页。
 
-The default page size is 100 results. You can change the page size limit. The maximum permitted size is 250.
+默认页面大小为 100 条结果。你可以修改页面大小上限，允许的最大值为 250。
 
-When a response contains more than one page, it includes a cursor, which you can use to request the next pages.
+当响应包含多于一页的内容时，会附带一个游标（cursor），你可以用它请求后续页面。
 
-For example, say you want to get all active workflows, 150 at a time.
+例如，假设你想获取所有已激活的工作流，每次获取 150 条。
 
-Get the first page:
+获取第一页：
 
 ```shell
 # For a self-hosted n8n instance <a id="for-a-self-hosted-n8n-instance"></a>
@@ -28,7 +28,7 @@ curl -X 'GET' \
   -H 'X-N8N-API-KEY: <your-api-key>'
 ```
 
-The response is in JSON format, and includes a `nextCursor` value. This is an example response.
+响应为 JSON 格式，并包含一个 `nextCursor` 值。下面是一个示例响应。
 
 ```js
 {
@@ -42,7 +42,7 @@ The response is in JSON format, and includes a `nextCursor` value. This is an ex
 }
 ```
 
-Then to request the next page:
+然后请求下一页：
 
 ```bash
 # For a self-hosted n8n instance <a id="for-a-self-hosted-n8n-instance"></a>
@@ -56,13 +56,12 @@ curl -X 'GET' \
   -H 'accept: application/json'
 ```
 
-## Related resources
+## 相关资源
 
 * [n8n API](/connect/n8n-api/)
-* [Authentication](/connect/n8n-api/authentication/)
-* [Idempotency](/connect/n8n-api/idempotency/)
-* [Rate limits](/connect/n8n-api/rate-limits/)
-* [Execution limits and usage](/connect/n8n-api/execution-limits/)
-* [Use an API playground](/connect/n8n-api/use-an-api-playground/)
-* [Endpoint reference](/connect/n8n-api/api-reference/)
-
+* [身份验证](/connect/n8n-api/authentication/)
+* [幂等性](/connect/n8n-api/idempotency/)
+* [速率限制](/connect/n8n-api/rate-limits/)
+* [执行限制与用量](/connect/n8n-api/execution-limits/)
+* [使用 API 演练场](/connect/n8n-api/use-an-api-playground/)
+* [端点参考](/connect/n8n-api/api-reference/)

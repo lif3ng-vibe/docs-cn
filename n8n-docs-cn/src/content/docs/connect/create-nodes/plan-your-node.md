@@ -1,24 +1,23 @@
 ---
-title: "Plan your node"
+title: "规划你的节点"
 ---
 
 
-This section provides guidance on designing your node, including key technical decisions such as choosing your node building style.
+本节提供节点设计的指引，包括选择节点构建风格等关键技术决策。
 
-When building a node, there are design choices you need to make before you start:
+在构建节点时，动手之前需要先做出以下设计选择：
 
-## In this section
+## 本节内容
 
-* [Choose a node type](/connect/create-nodes/plan-your-node/choose-a-node-type/): which node type you need to build.
-* [Choose a node building style](/connect/create-nodes/plan-your-node/choose-a-node-building-style/): which node building style to use.
-* [Node UI design](/connect/create-nodes/plan-your-node/node-ui-design/): UI design and UX principles.
-* [Choose node file structure](/connect/create-nodes/plan-your-node/choose-node-file-structure/): your node's file structure.
+* [选择节点类型](/connect/create-nodes/plan-your-node/choose-a-node-type/)：你需要构建哪种节点类型。
+* [选择节点构建风格](/connect/create-nodes/plan-your-node/choose-a-node-building-style/)：应使用哪种节点构建风格。
+* [节点 UI 设计](/connect/create-nodes/plan-your-node/node-ui-design/)：UI 设计与 UX 原则。
+* [选择节点文件结构](/connect/create-nodes/plan-your-node/choose-node-file-structure/)：节点的文件结构。
 
-## Related resources
+## 相关资源
 
-* [Create nodes](/connect/create-nodes/)
-* [Overview](/connect/create-nodes/overview/)
-* [Build your node](/connect/create-nodes/build-your-node/)
-* [Test your node](/connect/create-nodes/test-your-node/)
-* [Deploy your node](/connect/create-nodes/deploy-your-node/)
-
+* [创建节点](/connect/create-nodes/)
+* [概览](/connect/create-nodes/overview/)
+* [构建你的节点](/connect/create-nodes/build-your-node/)
+* [测试你的节点](/connect/create-nodes/test-your-node/)
+* [部署你的节点](/connect/create-nodes/deploy-your-node/)

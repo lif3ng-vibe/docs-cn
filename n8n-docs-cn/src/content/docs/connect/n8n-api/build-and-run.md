@@ -1,7 +1,6 @@
 ---
-title: "Build and run"
+title: "构建与运行"
 ---
 
 
-Build, run, and test workflows, and manage the resources that they use
-
+构建、运行和测试工作流，并管理它们使用的资源

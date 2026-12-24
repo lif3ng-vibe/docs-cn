@@ -24,7 +24,7 @@ This node doesn't support SSL. If your server requires an SSL connection, use th
 :::note
 **Rate limits**
 
-From n8n 2.47.0, your instance can limit requests to the n8n public API. When the limits are on and your workflow sends too many requests, this node fails with a `429` response. To send fewer requests at a time, add **Batching** in **Request Options**. Refer to [API rate limits](/connect/n8n-api/rate-limits/#calls-from-an-n8n-workflow).
+From n8n 2.47.0, your instance can limit requests to the n8n public API. When the limits are on and your workflow sends too many requests, this node fails with a `429` response. To send fewer requests at a time, add **Batching** in **Request Options**. Refer to [API rate limits](/connect/n8n-api/rate-limits/#从-n8n-工作流中调用).
 :::
 
 ## Operations <a id="operations"></a>

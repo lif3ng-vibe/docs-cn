@@ -1,20 +1,20 @@
 ---
-title: "Run your node locally"
+title: "在本地运行你的节点"
 ---
 
 
-You can test your node as you build it by running it in a local n8n instance with the [`n8n-node` tool](/connect/create-nodes/build-your-node/using-the-n8n-node-tool/). `n8n-node` includes n8n, so you don't need a global n8n installation.
+你可以在构建过程中随时测试节点，方法是使用 [`n8n-node` 工具](/connect/create-nodes/build-your-node/using-the-n8n-node-tool/)在本地 n8n 实例中运行它。`n8n-node` 自带 n8n，因此你无需全局安装 n8n。
 
-1. In your project's root directory, run the `dev` command:
+1. 在项目根目录下运行 `dev` 命令：
 
    ```shell
    npm run dev
    ```
 
-   This runs `n8n-node dev`, which builds your node, links it into the n8n custom nodes directory, starts a local n8n instance with your node loaded, and rebuilds your node when you change a file.
+   它会运行 `n8n-node dev`：构建你的节点、把它链接到 n8n 的自定义节点目录、启动一个已加载你节点的本地 n8n 实例，并在你修改文件时重新构建节点。
 
 :::note
-**Custom nodes directory**
+**自定义节点目录**
 
 ```
 `n8n-node dev` uses its own n8n user folder, `.n8n-node-cli`, so it doesn't touch an existing n8n installation. The default location depends on your operating system:
@@ -29,11 +29,11 @@ Note: `.n8n-node-cli` and `.n8n` are hidden folders, so your file browser may no
 
 :::
 
-2. Open `http://localhost:5678` in your browser and sign in to your n8n instance.
-3. Open a workflow and search for your node in the nodes panel.
+2. 在浏览器中打开 `http://localhost:5678`，登录你的 n8n 实例。
+3. 打开一个工作流，在节点面板中搜索你的节点。
 
 :::note
-**Node names**
+**节点名称**
 
 ```
 Make sure you search using the node name, not the package name. For example, if your npm package name is `n8n-nodes-weather-nodes`, and the package contains nodes named `rain`, `sun`, `snow`, you should search for `rain`, not `weather-nodes`.
@@ -41,11 +41,10 @@ Make sure you search using the node name, not the package name. For example, if 
 
 :::
 
-Add the node to your workflow and test it as you develop. To stop n8n, press `ctrl` + `c`.
+把节点添加到你的工作流中，并在开发过程中随时测试。要停止 n8n，请按 `ctrl` + `c`。
 
-## Related resources
+## 相关资源
 
-* [Test your node](/connect/create-nodes/test-your-node/)
-* [Node linter](/connect/create-nodes/test-your-node/node-linter/)
-* [Troubleshooting](/connect/create-nodes/test-your-node/troubleshooting/)
-
+* [测试你的节点](/connect/create-nodes/test-your-node/)
+* [节点 linter](/connect/create-nodes/test-your-node/node-linter/)
+* [故障排查](/connect/create-nodes/test-your-node/troubleshooting/)

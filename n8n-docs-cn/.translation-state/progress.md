@@ -17,7 +17,7 @@
 | B5 | Build① agentic-context/agents/apps/code-in-n8n/flow-logic 头部 | 43 | ✅ | 2bd3097d |
 | B6 | Build② flow-logic/integrate-ai/manage-workflows/understand-workflows | 56 | ✅ | 419dbd10 |
 | B7 | Build③ understand-workflows 全系+work-with-data 全系+ways-of-building | 60 | ✅ | 54b2dd88 |
-| B8 | Connect① MCP/API 概览+CLI/SDK+create-nodes reference base-files | 21 | ✅ | （本提交） |
+| B8 | Connect① MCP/API 概览+CLI/SDK+create-nodes reference base-files | 21 | ✅ | 7c5450e9 |
 | B9 | Connect② create-nodes | ~45 | ⬜ | |
 | B10 | Administer 全部 | 70 | ⬜ | |
 | B11 | Contribute + changelog 迁移指南（口径待用户：release-notes 历史长卷 37 万字节是否全译） | 10+ | ⬜ | |

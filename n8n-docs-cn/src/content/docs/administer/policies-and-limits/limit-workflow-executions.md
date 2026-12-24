@@ -61,7 +61,7 @@ A project can use a different period from the instance. For example, a project c
 :::note
 **Feature availability**
 
-The **Instance policy** page is available from n8n 3.8.0. In earlier versions, use the [public API](/connect/n8n-api/execution-limits/#set-the-instance-limit) to set the instance limit.
+The **Instance policy** page is available from n8n 3.8.0. In earlier versions, use the [public API](/connect/n8n-api/execution-limits/#设置实例限制) to set the instance limit.
 :::
 
 Instance owners and admins set the instance limit in **Instance settings** > **Policies** > **Workflow limits** > **Instance policy**.
@@ -70,7 +70,7 @@ Select a **Period** (**Daily**, **Weekly**, or **Monthly**) and enter a **Hard l
 
 To remove the instance limit, select **Remove instance limits**. n8n removes the maximum and keeps the period. Project limits don't change.
 
-To do the same with the API, refer to [Set the instance limit](/connect/n8n-api/execution-limits/#set-the-instance-limit).
+To do the same with the API, refer to [Set the instance limit](/connect/n8n-api/execution-limits/#设置实例限制).
 
 ## Set limits with the API
 

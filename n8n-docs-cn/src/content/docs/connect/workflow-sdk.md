@@ -1,41 +1,41 @@
 ---
 title: "Workflow SDK"
-description: "Describe n8n workflows as TypeScript code with the Workflow SDK, the format that the n8n MCP server builder tools and n8n AI use to create workflows."
+description: "使用 Workflow SDK 将 n8n 工作流描述为 TypeScript 代码——n8n MCP 服务器的构建工具和 n8n AI 创建工作流时所用的格式。"
 ---
 
 
-Describe n8n workflows as TypeScript code with the Workflow SDK, the format that the n8n MCP server builder tools and n8n AI use to create workflows.
+使用 Workflow SDK 将 n8n 工作流描述为 TypeScript 代码——这是 n8n MCP 服务器的构建工具和 n8n AI 创建工作流时所用的格式。
 
-The Workflow SDK lets you describe an n8n workflow as code. You declare triggers and nodes, connect them with `.add()` and `.to()`, and export the result. The SDK turns that code into the same workflow JSON the editor uses, and validates it.
+Workflow SDK 让你可以把 n8n 工作流描述为代码。你声明触发器和节点，用 `.add()` 和 `.to()` 连接它们，然后导出结果。SDK 会把这段代码转换为编辑器所用的同一种工作流 JSON，并对其进行校验。
 
-SDK code is a restricted subset of TypeScript. n8n reads it with an interpreter, and the code never runs.
+SDK 代码是 TypeScript 的一个受限子集。n8n 用解释器读取它，代码本身永远不会运行。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-The Workflow SDK builder tools on the n8n MCP server are available from n8n 2.12.0. The SDK is the `@n8n/workflow-sdk` package on npm. You don't need to install it to use the MCP builder tools.
+n8n MCP 服务器上的 Workflow SDK 构建工具自 n8n 2.12.0 起可用。SDK 是 npm 上的 `@n8n/workflow-sdk` 包。使用 MCP 构建工具无需安装它。
 :::
 
-## Who uses the Workflow SDK
+## 谁在使用 Workflow SDK
 
-Three parts of n8n read Workflow SDK code:
+n8n 中有三个部分会读取 Workflow SDK 代码：
 
-* The [n8n MCP server](/connect/connect-to-n8n-mcp-server/) builder tools. `validate_workflow` checks the code, `create_workflow_from_code` saves it as a workflow, and `update_workflow` changes an existing workflow. Refer to the [MCP server tools reference](/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference/#workflow-builder).
-* n8n AI, which writes Workflow SDK code when it builds a workflow for you.
-* AI coding agents such as Claude Code or Cursor, when they connect to the n8n MCP server.
+* [n8n MCP 服务器](/connect/connect-to-n8n-mcp-server/)的构建工具。`validate_workflow` 检查代码，`create_workflow_from_code` 将其保存为工作流，`update_workflow` 修改现有工作流。参阅 [MCP 服务器工具参考](/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference/#workflow-builder)。
+* n8n AI，它在为你构建工作流时会编写 Workflow SDK 代码。
+* 连接到 n8n MCP 服务器的 AI 编程智能体，例如 Claude Code 或 Cursor。
 
-## Turn code into a workflow
+## 把代码变成工作流
 
-There are two ways to turn SDK code into a workflow on your instance:
+有两种方式可以把 SDK 代码变成你实例上的工作流：
 
-* **Through the n8n MCP server.** Send the code to `validate_workflow`, then to `create_workflow_from_code`. The instance parses the code, so you don't install anything. This needs n8n 2.12.0 or later, and an owner or admin must first [enable MCP access](/connect/connect-to-n8n-mcp-server/#enabling-mcp-access). The [Quickstart](/connect/workflow-sdk/quickstart/) walks through this path.
-* **Locally, with the package.** Install `@n8n/workflow-sdk` from npm. Convert the code to workflow JSON with `parseWorkflowCodeToBuilder`, then check it with `validateWorkflowBuilder`. Then create the workflow from that JSON with the [n8n API](/connect/n8n-api/) or the [n8n CLI](/connect/n8n-cli/). The parser doesn't accept `import` lines, so remove them before you parse. Refer to [Convert code to workflow JSON](https://github.com/n8n-io/n8n/blob/master/packages/@n8n/workflow-sdk/README.md#convert-code-to-workflow-json) in the SDK README.
+* **通过 n8n MCP 服务器**。把代码发送给 `validate_workflow`，再发送给 `create_workflow_from_code`。代码由实例解析，因此你无需安装任何东西。这需要 n8n 2.12.0 或更高版本，且所有者或管理员必须先[启用 MCP 访问](/connect/connect-to-n8n-mcp-server/#enabling-mcp-access)。[快速开始](/connect/workflow-sdk/quickstart/)完整走了一遍这条路径。
+* **在本地使用包**。从 npm 安装 `@n8n/workflow-sdk`。用 `parseWorkflowCodeToBuilder` 将代码转换为工作流 JSON，再用 `validateWorkflowBuilder` 检查它。然后通过 [n8n API](/connect/n8n-api/) 或 [n8n CLI](/connect/n8n-cli/) 用该 JSON 创建工作流。解析器不接受 `import` 行，解析前请先移除它们。参阅 SDK README 中的[将代码转换为工作流 JSON](https://github.com/n8n-io/n8n/blob/master/packages/@n8n/workflow-sdk/README.md#convert-code-to-workflow-json)。
 
-The n8n API and the n8n CLI work with workflow JSON. They don't read SDK code.
+n8n API 和 n8n CLI 处理的是工作流 JSON。它们不读取 SDK 代码。
 
-## What the code looks like
+## 代码长什么样
 
-A workflow is a chain of calls. This example runs a manual trigger, fetches a GitHub repository, and keeps its star count:
+工作流是一串链式调用。下面的示例运行一个手动触发器，抓取一个 GitHub 仓库，并保留其 star 数：
 
 ```typescript
 import { workflow, node, trigger, expr } from '@n8n/workflow-sdk';
@@ -78,33 +78,32 @@ export default workflow('github-stars', 'GitHub stars')
   .to(keepStars);
 ```
 
-Every file exports one workflow with `export default workflow(...)`. Node types and parameter names are the same as in workflow JSON. Expressions use `expr()` around the `{{ }}` syntax you know from the editor.
+每个文件都通过 `export default workflow(...)` 导出一个工作流。节点类型和参数名与工作流 JSON 中的一致。表达式使用 `expr()` 包裹你在编辑器中熟悉的 `{{ }}` 语法。
 
-## SDK reference
+## SDK 参考
 
-The SDK reference lives with the SDK code:
+SDK 参考资料与 SDK 代码放在一起：
 
-* The [SDK README](https://github.com/n8n-io/n8n/blob/master/packages/@n8n/workflow-sdk/README.md) covers installing the package, a working example, and converting code to workflow JSON.
-* For the full reference, call `get_workflow_sdk_reference` on the [n8n MCP server](/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference/#workflow-builder). It returns the builder functions, language rules, patterns, and expressions for the SDK version your instance runs.
+* [SDK README](https://github.com/n8n-io/n8n/blob/master/packages/@n8n/workflow-sdk/README.md) 介绍了如何安装该包、一个可运行的示例，以及如何将代码转换为工作流 JSON。
+* 完整参考可在 [n8n MCP 服务器](/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference/#workflow-builder)上调用 `get_workflow_sdk_reference` 获取。它会返回你的实例所运行的 SDK 版本对应的构建函数、语言规则、模式和表达式。
 
-## In this section
+## 本板块内容
 
-* [Quickstart](/connect/workflow-sdk/quickstart/): write your first workflow file, check it, and create it on your instance.
-* [Build with AI](/connect/workflow-sdk/build-with-ai/): everything an AI coding agent needs to write Workflow SDK code for your instance.
+* [快速开始](/connect/workflow-sdk/quickstart/)：编写你的第一个工作流文件，检查它，并在实例上创建它。
+* [用 AI 构建](/connect/workflow-sdk/build-with-ai/)：AI 编程智能体为你的实例编写 Workflow SDK 代码所需的一切。
 
-## Which package is this
+## 这是哪个包
 
-`@n8n/workflow-sdk` describes workflows. It isn't the n8n public API client, it isn't the `@n8n/cli` command-line tool, and it isn't the framework for building [custom nodes](/connect/create-nodes/). For the MCP path you don't need to install it, because the n8n instance parses the code. Install it to convert code locally, or to get TypeScript types in your editor.
+`@n8n/workflow-sdk` 用于描述工作流。它不是 n8n 公共 API 客户端，不是 `@n8n/cli` 命令行工具，也不是构建[自定义节点](/connect/create-nodes/)的框架。走 MCP 路径时你无需安装它，因为 n8n 实例会解析代码。安装它是为了在本地转换代码，或在编辑器中获得 TypeScript 类型。
 
-The Workflow SDK works with n8n Cloud and self-hosted instances.
+Workflow SDK 适用于 n8n Cloud 和自托管实例。
 
-## Related resources
+## 相关资源
 
-* [Connect](/connect/readme/)
+* [连接](/connect/readme/)
 * [n8n API](/connect/n8n-api/)
 * [n8n CLI](/connect/n8n-cli/)
-* [Connect to n8n MCP server](/connect/connect-to-n8n-mcp-server/)
-* [Connect to the n8n docs MCP server](/connect/connect-to-n8n-docs-mcp-server/)
-* [Create nodes](/connect/create-nodes/)
-* [MCP server tools reference](/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference/#workflow-builder)
-
+* [连接 n8n MCP 服务器](/connect/connect-to-n8n-mcp-server/)
+* [连接 n8n 文档 MCP 服务器](/connect/connect-to-n8n-docs-mcp-server/)
+* [创建节点](/connect/create-nodes/)
+* [MCP 服务器工具参考](/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference/#workflow-builder)

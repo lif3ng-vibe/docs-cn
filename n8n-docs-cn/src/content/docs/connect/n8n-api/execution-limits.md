@@ -1,117 +1,117 @@
 ---
-title: "Execution limits and usage"
-description: "Set instance, project, and personal project execution limits, manage named policies, and read execution usage with the n8n public API."
+title: "执行限制与用量"
+description: "使用 n8n 公共 API 设置实例、项目和个人项目的执行限制，管理具名策略，并读取执行用量。"
 ---
 
 
-Set instance, project, and personal project execution limits, manage named policies, and read execution usage with the n8n public API.
+使用 n8n 公共 API 设置实例、项目和个人项目的执行限制，管理具名策略（named policy），并读取执行用量。
 
-Use the n8n public API to set production workflow execution limits and check usage for your instance, each team project, and each personal project.
+使用 n8n 公共 API 来设置生产工作流的执行限制，并查看你的实例、每个团队项目和每个个人项目的用量。
 
 :::note
-**Preview status**
+**预览状态**
 
-The execution limits and usage endpoints are in Preview and may change in future releases without a major version change. Avoid relying on them in production. Refer to [Understand feature availability](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed) for what Preview means.
+执行限制与用量端点目前处于预览（Preview）阶段，后续版本可能在不进行大版本变更的情况下调整。请勿在生产环境中依赖它们。Preview 的含义详见[了解功能可用性](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed)。
 :::
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Workflow execution limits are available on:
+以下套餐支持工作流执行限制：
 
-* **n8n Cloud:** Enterprise
-* **Self-hosted:** Enterprise
+* **n8n Cloud**：企业版
+* **自托管**：企业版
 
-Workflow execution limits are available from n8n 3.7.0.
+工作流执行限制自 n8n 3.7.0 起可用。
 :::
 
-To learn which executions count and what happens when you reach a limit, refer to [Limit workflow executions](/administer/policies-and-limits/limit-workflow-executions/).
+要了解哪些执行会计入以及达到限制后会发生什么，请参阅[限制工作流执行](/administer/policies-and-limits/limit-workflow-executions/)。
 
-## How instance limits, project limits, and policies fit together
+## 实例限制、项目限制与策略如何配合
 
-n8n checks two limits before each counted workflow execution: the instance limit and the limit of the execution's project. The execution runs only if both are under their maximum. Counts can be about 10 seconds behind, so a few executions can still start just after a limit is reached.
+n8n 在每次计入的工作流执行之前检查两个限制：实例限制和执行所在项目的限制。只有两者都未达到上限，执行才会运行。计数可能滞后约 10 秒，因此刚达到限制后仍可能有少数几个执行启动。
 
-| Limit                    | What it covers                                            | How you set it                                                                  |
-| ------------------------ | --------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| Instance limit           | Every counted execution on the instance, in all projects  | `PUT /api/v1/execution-limits/instance`                                         |
-| Named policy             | Each team project that has the policy, counted on its own | Create the policy, then assign it to projects                                   |
-| Project's own limits     | One team project only                                     | `PUT /api/v1/execution-limits/projects/<project-id>` with `"source": "project"` |
-| `newProjects` scope      | Each team project created after you set it                | `PUT /api/v1/execution-limits/scopes/newProjects`                               |
-| `personalProjects` scope | Each personal project, counted on its own                 | `PUT /api/v1/execution-limits/scopes/personalProjects`                          |
+| 限制                       | 覆盖范围                                     | 设置方式                                                                          |
+| ------------------------ | ---------------------------------------- | ----------------------------------------------------------------------------- |
+| 实例限制                      | 实例上所有项目中的每一次计入执行                          | `PUT /api/v1/execution-limits/instance`                                       |
+| 具名策略                      | 每个拥有该策略的团队项目，各自独立计数                        | 先创建策略，再将其分配给项目                                                                |
+| 项目自身限制                    | 仅一个团队项目                                   | `PUT /api/v1/execution-limits/projects/<project-id>`，带 `"source": "project"` |
+| `newProjects` 作用域        | 设置之后创建的每个团队项目                             | `PUT /api/v1/execution-limits/scopes/newProjects`                             |
+| `personalProjects` 作用域   | 每个个人项目，各自独立计数                             | `PUT /api/v1/execution-limits/scopes/personalProjects`                        |
 
-Each counted execution adds one to the instance usage and one to the usage of its project.
+每次计入的执行会同时给实例用量和其所在项目的用量各加一。
 
-### Named policies
+### 具名策略
 
-A named policy has a name, a period, and a maximum. You assign one policy to more than one team project. Each project counts its own executions against the policy's maximum: projects don't share the number. For example, a policy with a maximum of 1,000 executions a week lets each of its projects run 1,000 executions a week.
+一个具名策略有名称、周期和上限。你可以把同一个策略分配给多个团队项目。每个项目各自按该策略的上限统计自己的执行数：项目之间不共享这个数字。例如，一个每周上限 1,000 次执行的策略，允许它的每个项目每周各运行 1,000 次执行。
 
-When you change a policy's period or maximum, the change applies to every project that has the policy.
+修改策略的周期或上限时，变更会应用于所有拥有该策略的项目。
 
-### A project's own limits
+### 项目自身限制
 
-A team project can have its own limits instead of a named policy. Own limits have a period and a maximum, like a policy, but apply to that one project only. Use them for a project that needs a limit no other project shares.
+团队项目可以不使用具名策略，而是拥有自己的限制。自身限制和策略一样有周期和上限，但只作用于这一个项目。适合某个项目需要独享一个限制、不与其他项目共享的场景。
 
-A team project has a named policy, its own limits, or no limit. Setting one replaces the other.
+一个团队项目要么有具名策略，要么有自身限制，要么没有限制。设置其中一个会替换另一个。
 
-### Limits for new projects
+### 新项目的限制
 
-Assign a policy to the `newProjects` scope to give every new team project that policy when someone creates it. Projects that already exist keep their current limit. Changing or removing the scope's policy later doesn't change projects that already got it.
+将策略分配给 `newProjects` 作用域，这样每个人创建新的团队项目时都会自动获得该策略。已存在的项目保持当前限制。之后修改或移除该作用域的策略，不会影响已经拿到它的项目。
 
-### Limits for personal projects
+### 个人项目的限制
 
-Assign a policy to the `personalProjects` scope to limit every personal project. Each personal project counts its own executions against the policy's maximum. Personal projects can't have their own limits or a different policy: requests that set or remove the limit of one personal project return `400`.
+将策略分配给 `personalProjects` 作用域即可限制每一个个人项目。每个个人项目各自按该策略的上限统计执行数。个人项目不能有自身限制或不同的策略：设置或移除单个个人项目限制的请求会返回 `400`。
 
-### Periods
+### 周期
 
-The instance limit, each policy, and each own limit have a period: `day`, `week`, or `month`. A project and the instance can use different periods. For example, a project can have a limit for each week while the instance has a limit for each month.
+实例限制、每个策略和每个自身限制都有周期：`day`、`week` 或 `month`。项目与实例可以使用不同的周期。例如，项目可以按每周设置限制，而实例按每月设置限制。
 
-A policy or project maximum can't be higher than the instance maximum when both use the same period, or when the policy or project uses the `day` period. n8n rejects such a request with `400`.
+当两者使用相同周期，或策略/项目使用 `day` 周期时，策略或项目的上限不能高于实例上限。否则 n8n 会拒绝该请求并返回 `400`。
 
-## Authentication and permissions
+## 身份验证与权限
 
-Send an API key in the `X-N8N-API-KEY` header. Refer to [Authentication](/connect/n8n-api/authentication/).
+在 `X-N8N-API-KEY` 请求头中发送 API 密钥。参阅[身份验证](/connect/n8n-api/authentication/)。
 
-Only instance owners and admins can use these endpoints. The API key needs one of these scopes:
+只有实例所有者（owner）和管理员可以使用这些端点。API 密钥需要以下权限范围（scope）之一：
 
-| Request                                       | API key scope           |
+| 请求                                            | API 密钥权限范围              |
 | --------------------------------------------- | ----------------------- |
-| `GET` requests, including usage               | `executionLimit:read`   |
-| `POST`, `PUT`, `PATCH`, and `DELETE` requests | `executionLimit:update` |
+| `GET` 请求，包括用量查询                               | `executionLimit:read`   |
+| `POST`、`PUT`、`PATCH` 和 `DELETE` 请求            | `executionLimit:update` |
 
-## Endpoints
+## 端点
 
-All paths start with `/api/v1/execution-limits`. For the instance endpoints, refer to the [Execution limits endpoint reference](/connect/n8n-api/instance-settings/execution-limits/). For every other endpoint, refer to the [Endpoint reference](/connect/n8n-api/api-reference/).
+所有路径都以 `/api/v1/execution-limits` 开头。实例端点参阅[执行限制端点参考](/connect/n8n-api/instance-settings/execution-limits/)。其余端点参阅[端点参考](/connect/n8n-api/api-reference/)。
 
-| Endpoint                                                   | What it does                                          |
-| ---------------------------------------------------------- | ----------------------------------------------------- |
-| `GET` and `PUT /instance`                                  | Read or set the instance limit                        |
-| `GET /instance/usage`                                      | Read instance usage for the current period            |
-| `GET /projects/<project-id>`                               | Read the limit of a project                           |
-| `PUT` and `DELETE /projects/<project-id>`                  | Set or remove the limit of a team project             |
-| `GET /projects/<project-id>/usage`                         | Read the usage of one project                         |
-| `GET /projects/usage`                                      | List the usage of every team project that has a limit |
-| `GET` and `PUT /scopes/newProjects`                        | Read or set the policy for new team projects          |
-| `GET` and `PUT /scopes/personalProjects`                   | Read or set the policy for all personal projects      |
-| `GET` and `POST /policies`                                 | List or create named policies                         |
-| `GET`, `PATCH`, and `DELETE /policies/<policy-id>`         | Read, change, or delete a named policy                |
-| `POST /policies/<policy-id>/duplicate`                     | Copy a policy with a new name                         |
-| `GET`, `POST`, and `DELETE /policies/<policy-id>/projects` | List, add, or remove the projects of a policy         |
+| 端点                                                         | 作用                                       |
+| ---------------------------------------------------------- | ---------------------------------------- |
+| `GET` 和 `PUT /instance`                                    | 读取或设置实例限制                                |
+| `GET /instance/usage`                                      | 读取当前周期的实例用量                              |
+| `GET /projects/<project-id>`                               | 读取某个项目的限制                                |
+| `PUT` 和 `DELETE /projects/<project-id>`                    | 设置或移除团队项目的限制                             |
+| `GET /projects/<project-id>/usage`                         | 读取单个项目的用量                                |
+| `GET /projects/usage`                                      | 列出每个设有限制的团队项目的用量                         |
+| `GET` 和 `PUT /scopes/newProjects`                          | 读取或设置新团队项目的策略                            |
+| `GET` 和 `PUT /scopes/personalProjects`                     | 读取或设置所有个人项目的策略                           |
+| `GET` 和 `POST /policies`                                   | 列出或创建具名策略                                |
+| `GET`、`PATCH` 和 `DELETE /policies/<policy-id>`             | 读取、修改或删除具名策略                             |
+| `POST /policies/<policy-id>/duplicate`                     | 以新名称复制一个策略                               |
+| `GET`、`POST` 和 `DELETE /policies/<policy-id>/projects`     | 列出、添加或移除策略的项目                            |
 
-The list endpoints use cursor pagination. Refer to [Pagination](/connect/n8n-api/pagination/). The `POST` endpoints accept an `Idempotency-Key` header. Refer to [Idempotency](/connect/n8n-api/idempotency/).
+列表端点使用游标分页。参阅[分页](/connect/n8n-api/pagination/)。`POST` 端点接受 `Idempotency-Key` 请求头。参阅[幂等性](/connect/n8n-api/idempotency/)。
 
-## How writes work
+## 写入操作的工作方式
 
-* **No version field.** No endpoint takes a `version` field. n8n applies the last write. Two admins who change the same limit at once can overwrite each other.
-* **`PUT` replaces.** A `PUT` replaces all the values of the limit. Send every field, not only the one you change.
-* **`PATCH` changes some fields.** Only policies use `PATCH`. Fields that aren't in the body keep their values.
-* **Policy assignments are added and removed.** `POST /policies/<policy-id>/projects` adds projects to a policy, and `DELETE` removes them. No request replaces the full list of a policy's projects.
-* **A `GET` body isn't always a valid `PUT` body.** It's valid for the instance limit. For a project limit or a scope, send only the fields that the `PUT` accepts.
+* **没有版本字段**。任何端点都不接受 `version` 字段。n8n 以最后一次写入为准。两个管理员同时修改同一个限制时可能互相覆盖。
+* **`PUT` 是整体替换**。`PUT` 会替换限制的全部值。发送所有字段，而不只是你要改的那一个。
+* **`PATCH` 只改部分字段**。只有策略使用 `PATCH`。请求体中未包含的字段保持原值。
+* **策略分配是增删式的**。`POST /policies/<policy-id>/projects` 向策略添加项目，`DELETE` 则移除项目。没有任何请求会整体替换某个策略的项目列表。
+* **`GET` 的响应体不一定是有效的 `PUT` 请求体**。对实例限制来说它是有效的。对项目限制或作用域，只发送 `PUT` 接受的字段。
 
-## Set the instance limit
+## 设置实例限制
 
-You can also set the instance limit in the n8n UI. Refer to [Set the instance limit in Instance settings](/administer/policies-and-limits/limit-workflow-executions/#set-the-instance-limit-in-instance-settings).
+你也可以在 n8n UI 中设置实例限制。参阅[在实例设置中设置实例限制](/administer/policies-and-limits/limit-workflow-executions/#set-the-instance-limit-in-instance-settings)。
 
-This request caps the instance at 100,000 executions each month. Send it with `PUT /api/v1/execution-limits/instance`:
+以下请求将实例限制为每月 100,000 次执行。通过 `PUT /api/v1/execution-limits/instance` 发送：
 
 ```json
 {
@@ -120,11 +120,11 @@ This request caps the instance at 100,000 executions each month. Send it with `P
 }
 ```
 
-Send both fields. To remove the instance limit, send the same request with `"maxExecutions": null`. A new instance has `"periodUnit": "month"` and `"maxExecutions": null`.
+两个字段都要发送。要移除实例限制，请发送相同的请求并将 `"maxExecutions"` 设为 `null`。新实例的默认值为 `"periodUnit": "month"` 和 `"maxExecutions": null`。
 
-## Create and assign a named policy
+## 创建并分配具名策略
 
-1. Create the policy with `POST /api/v1/execution-limits/policies`:
+1. 通过 `POST /api/v1/execution-limits/policies` 创建策略：
 
    ```json
    {
@@ -134,8 +134,8 @@ Send both fields. To remove the instance limit, send the same request with `"max
    }
    ```
 
-   The response has the policy `id` and a `projectCount` of 0. Each policy name must be unique. A name already in use returns `409`.
-2. Assign the policy to team projects with `POST /api/v1/execution-limits/policies/<policy-id>/projects`:
+   响应中包含策略 `id` 和值为 0 的 `projectCount`。每个策略名称必须唯一。名称已被占用会返回 `409`。
+2. 通过 `POST /api/v1/execution-limits/policies/<policy-id>/projects` 将策略分配给团队项目：
 
    ```json
    {
@@ -143,9 +143,9 @@ Send both fields. To remove the instance limit, send the same request with `"max
    }
    ```
 
-   You can send from 1 to 100 project IDs. The policy replaces the policy or own limits that each project had. If one ID doesn't exist, the whole request fails with `404` and no project changes. A personal project ID returns `400`.
+   可以发送 1 到 100 个项目 ID。该策略会替换每个项目原有的策略或自身限制。如果其中某个 ID 不存在，整个请求会失败并返回 `404`，且任何项目都不会变更。个人项目 ID 会返回 `400`。
 
-To assign a policy to one project, you can also send `PUT /api/v1/execution-limits/projects/<project-id>`:
+要将策略分配给单个项目，也可以发送 `PUT /api/v1/execution-limits/projects/<project-id>`：
 
 ```json
 {
@@ -154,16 +154,16 @@ To assign a policy to one project, you can also send `PUT /api/v1/execution-limi
 }
 ```
 
-### Change, remove, or delete a policy
+### 修改、移除或删除策略
 
-* **Change it:** send `PATCH /api/v1/execution-limits/policies/<policy-id>` with the fields to change, for example `{ "maxExecutions": 2000 }`. The new values apply to every project of the policy.
-* **Remove it from projects:** send `DELETE /api/v1/execution-limits/policies/<policy-id>/projects?projectIds=<project-id-1>,<project-id-2>`. A project that has a different policy keeps it. A removed project has no limit.
-* **Delete it:** send `DELETE /api/v1/execution-limits/policies/<policy-id>`. If a project, the `newProjects` scope, or the `personalProjects` scope still uses the policy, n8n returns `409`. Remove the policy from them first.
-* **Copy it:** send `POST /api/v1/execution-limits/policies/<policy-id>/duplicate` with `{ "name": "<new-name>" }`. The copy has the same period and maximum, and no projects.
+* **修改**：发送 `PATCH /api/v1/execution-limits/policies/<policy-id>`，带上要修改的字段，例如 `{ "maxExecutions": 2000 }`。新值会应用于该策略的每个项目。
+* **从项目中移除**：发送 `DELETE /api/v1/execution-limits/policies/<policy-id>/projects?projectIds=<project-id-1>,<project-id-2>`。拥有其他策略的项目不受影响。被移除的项目将没有限制。
+* **删除**：发送 `DELETE /api/v1/execution-limits/policies/<policy-id>`。如果某个项目、`newProjects` 作用域或 `personalProjects` 作用域仍在使用该策略，n8n 会返回 `409`。请先将该策略从它们身上移除。
+* **复制**：发送 `POST /api/v1/execution-limits/policies/<policy-id>/duplicate`，带 `{ "name": "<new-name>" }`。副本具有相同的周期和上限，且没有关联项目。
 
-## Give a project its own limits
+## 为项目设置自身限制
 
-This request caps one team project at 500 executions each week. Send it with `PUT /api/v1/execution-limits/projects/<project-id>`:
+以下请求将一个团队项目限制为每周 500 次执行。通过 `PUT /api/v1/execution-limits/projects/<project-id>` 发送：
 
 ```json
 {
@@ -173,19 +173,19 @@ This request caps one team project at 500 executions each week. Send it with `PU
 }
 ```
 
-The own limits replace any policy that the project had. To remove the project's limit, policy or own limits, send `DELETE /api/v1/execution-limits/projects/<project-id>`.
+自身限制会替换该项目原有的任何策略。要移除项目的限制（无论策略还是自身限制），发送 `DELETE /api/v1/execution-limits/projects/<project-id>`。
 
-`GET /api/v1/execution-limits/projects/<project-id>` returns where the limit comes from in `source`:
+`GET /api/v1/execution-limits/projects/<project-id>` 会在 `source` 中返回限制的来源：
 
-| `source`  | Meaning                                                              |
-| --------- | -------------------------------------------------------------------- |
-| `policy`  | The project has a named policy. `policyId` and `policyName` name it. |
-| `project` | The project has its own limits.                                      |
-| `none`    | The project has no limit.                                            |
+| `source`  | 含义                                                                 |
+| --------- | ------------------------------------------------------------------ |
+| `policy`  | 项目拥有具名策略。`policyId` 和 `policyName` 标明它。                            |
+| `project` | 项目拥有自身限制。                                                          |
+| `none`    | 项目没有限制。                                                            |
 
-## Apply a policy to new projects
+## 将策略应用于新项目
 
-This request gives every new team project a policy. Send it with `PUT /api/v1/execution-limits/scopes/newProjects`:
+以下请求为每个新团队项目分配一个策略。通过 `PUT /api/v1/execution-limits/scopes/newProjects` 发送：
 
 ```json
 {
@@ -193,21 +193,21 @@ This request gives every new team project a policy. Send it with `PUT /api/v1/ex
 }
 ```
 
-Send only `policyId`. To stop giving new projects a policy, send `"policyId": null`. Existing projects keep their limit in both cases.
+只发送 `policyId`。要停止给新项目分配策略，发送 `"policyId": null`。两种情况下，已存在的项目都保持各自的限制。
 
-## Apply a policy to personal projects
+## 将策略应用于个人项目
 
-Send the same body with `PUT /api/v1/execution-limits/scopes/personalProjects` to give every personal project the policy. The change applies to all personal projects, including existing ones. To remove the limit, send `"policyId": null`.
+通过 `PUT /api/v1/execution-limits/scopes/personalProjects` 发送相同的请求体，即可为每个个人项目应用该策略。变更会应用于所有个人项目，包括已存在的项目。要移除限制，发送 `"policyId": null`。
 
-`GET /api/v1/execution-limits/projects/<project-id>` for a personal project returns the policy of this scope with `source` set to `policy`, or `source` set to `none` when the scope has no policy.
+对个人项目调用 `GET /api/v1/execution-limits/projects/<project-id>` 时，会以 `source` 为 `policy` 返回该作用域的策略；当作用域没有策略时，`source` 为 `none`。
 
-## Read execution usage
+## 读取执行用量
 
-The usage endpoints return the usage of the current period.
+用量端点返回当前周期的用量。
 
-### Instance usage
+### 实例用量
 
-`GET /api/v1/execution-limits/instance/usage` returns a response like this:
+`GET /api/v1/execution-limits/instance/usage` 返回类似这样的响应：
 
 ```json
 {
@@ -220,52 +220,51 @@ The usage endpoints return the usage of the current period.
 }
 ```
 
-| Field                | Meaning                                                   |
-| -------------------- | --------------------------------------------------------- |
-| `periodUnit`         | The period of the limit: `day`, `week`, or `month`        |
-| `periodStart`        | The first UTC day of the current period                   |
-| `resetsAt`           | When the next period starts, at 00:00 UTC                 |
-| `maxExecutions`      | The maximum for the period, or `null` for no limit        |
-| `workflowExecutions` | The executions counted in the current period              |
-| `remaining`          | The executions left in the period, or `null` for no limit |
+| 字段                   | 含义                                                     |
+| -------------------- | ------------------------------------------------------ |
+| `periodUnit`         | 限制的周期：`day`、`week` 或 `month`                           |
+| `periodStart`        | 当前周期的第一个 UTC 日期                                        |
+| `resetsAt`           | 下一个周期开始的时间，即 UTC 00:00                                 |
+| `maxExecutions`      | 该周期的上限，`null` 表示无限制                                    |
+| `workflowExecutions` | 当前周期内计入的执行数                                            |
+| `remaining`          | 该周期剩余的执行数，`null` 表示无限制                                 |
 
-### Project usage
+### 项目用量
 
-`GET /api/v1/execution-limits/projects/<project-id>/usage` returns the same fields, plus `projectId`, `source`, `policyId`, and `policyName`. Each project counts over the period of its own policy or own limits, so `periodUnit`, `periodStart`, and `resetsAt` can differ between projects and from the instance.
+`GET /api/v1/execution-limits/projects/<project-id>/usage` 返回相同的字段，外加 `projectId`、`source`、`policyId` 和 `policyName`。每个项目按自身策略或自身限制的周期统计，因此 `periodUnit`、`periodStart` 和 `resetsAt` 在项目之间、以及项目与实例之间都可能不同。
 
-When the project has no limit, `source` is `none` and every field except `source` and `projectId` is `null`. A personal project uses the policy of the `personalProjects` scope.
+当项目没有限制时，`source` 为 `none`，且除 `source` 和 `projectId` 外的所有字段都是 `null`。个人项目使用 `personalProjects` 作用域的策略。
 
-`GET /api/v1/execution-limits/projects/usage` lists the usage of every team project that has a policy or its own limits, sorted by project ID. Projects with no policy or own limits, and personal projects, aren't in the list.
+`GET /api/v1/execution-limits/projects/usage` 按项目 ID 排序列出每个拥有策略或自身限制的团队项目的用量。没有策略或自身限制的项目、以及个人项目不在列表中。
 
-### How n8n reports usage
+### n8n 如何统计用量
 
-* **Periods use UTC.** A day starts at 00:00 UTC. A week starts on Monday at 00:00 UTC. A month is the UTC calendar month.
-* **Counts can be about 10 seconds behind.** The count doesn't include the most recent executions yet.
-* **Counting starts when execution limits turn on.** n8n counts executions from the moment execution limits are on for the instance. The first period can be incomplete.
-* **Only workflow executions count.** Agent messages and agent executions don't count. For the full list of what counts, refer to [What counts toward a limit](/administer/policies-and-limits/limit-workflow-executions/#what-counts-toward-a-limit).
-* **No limit means `null`.** When the instance or project has no maximum, `maxExecutions` and `remaining` are `null`.
-* **Usage can go over the maximum.** `workflowExecutions` can be higher than `maxExecutions`, for example after you lower a limit. `remaining` is then 0, never negative.
+* **周期按 UTC 计算**。一天从 UTC 00:00 开始。一周从周一 UTC 00:00 开始。一个月即 UTC 日历月。
+* **计数可能滞后约 10 秒**。计数尚未包含最近发生的执行。
+* **计数从执行限制开启时开始**。n8n 从实例开启执行限制那一刻起开始统计执行。第一个周期可能不完整。
+* **只有工作流执行计入**。智能体消息和智能体执行不计入。完整的计入清单参阅[哪些执行计入限制](/administer/policies-and-limits/limit-workflow-executions/#what-counts-toward-a-limit)。
+* **无限制即 `null`**。当实例或项目没有上限时，`maxExecutions` 和 `remaining` 为 `null`。
+* **用量可能超过上限**。`workflowExecutions` 可能高于 `maxExecutions`，例如在你调低限制之后。此时 `remaining` 为 0，永不为负。
 
-## Errors
+## 错误
 
-| Status | When n8n returns it                                                                                                                                                              |
-| ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `400`  | The body isn't valid, you set or remove the limit of one personal project, a maximum is higher than the instance maximum, or the scope isn't `newProjects` or `personalProjects` |
-| `401`  | The API key is missing or not valid                                                                                                                                              |
-| `403`  | The API key doesn't have the scope, the user isn't an owner or admin, or the instance doesn't have the license                                                                   |
-| `404`  | The project or policy doesn't exist                                                                                                                                              |
-| `409`  | A policy name is already in use, or you delete a policy that a project or scope still uses                                                                                       |
-| `503`  | Execution limits are off for the instance                                                                                                                                        |
+| 状态码    | n8n 何时返回                                                                                                                                             |
+| ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `400`  | 请求体无效；你设置或移除了单个个人项目的限制；某个上限高于实例上限；或作用域不是 `newProjects` 或 `personalProjects`                                                                          |
+| `401`  | 缺少 API 密钥或密钥无效                                                                                                                                       |
+| `403`  | API 密钥没有该权限范围、用户不是所有者或管理员、或实例没有相应许可证                                                                                                                 |
+| `404`  | 项目或策略不存在                                                                                                                                             |
+| `409`  | 策略名称已被占用，或你删除了一个仍被项目或作用域使用的策略                                                                                                                        |
+| `503`  | 实例未开启执行限制                                                                                                                                            |
 
-## Related resources
+## 相关资源
 
 * [n8n API](/connect/n8n-api/)
-* [Authentication](/connect/n8n-api/authentication/)
-* [Pagination](/connect/n8n-api/pagination/)
-* [Idempotency](/connect/n8n-api/idempotency/)
-* [Rate limits](/connect/n8n-api/rate-limits/)
-* [Use an API playground](/connect/n8n-api/use-an-api-playground/)
-* [Endpoint reference](/connect/n8n-api/api-reference/)
-* [Execution limits endpoint reference](/connect/n8n-api/instance-settings/execution-limits/)
-* [Limit workflow executions](/administer/policies-and-limits/limit-workflow-executions/)
-
+* [身份验证](/connect/n8n-api/authentication/)
+* [分页](/connect/n8n-api/pagination/)
+* [幂等性](/connect/n8n-api/idempotency/)
+* [速率限制](/connect/n8n-api/rate-limits/)
+* [使用 API 演练场](/connect/n8n-api/use-an-api-playground/)
+* [端点参考](/connect/n8n-api/api-reference/)
+* [执行限制端点参考](/connect/n8n-api/instance-settings/execution-limits/)
+* [限制工作流执行](/administer/policies-and-limits/limit-workflow-executions/)

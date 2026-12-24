@@ -1,7 +1,6 @@
 ---
-title: "Instance operations"
+title: "实例运维"
 ---
 
 
-Audit, extend, version, promote, and monitor the instance
-
+审计、扩展、版本化、推广和监控实例

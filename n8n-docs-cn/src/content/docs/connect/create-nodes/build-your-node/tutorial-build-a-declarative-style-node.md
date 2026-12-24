@@ -1,99 +1,99 @@
 ---
-title: "Tutorial: Build a declarative-style node"
+title: "教程：构建声明式风格的节点"
 ---
 
 
-This tutorial walks through building a declarative-style node. Before you begin, make sure this is the node style you need. Refer to [Choose your node building approach](/connect/create-nodes/plan-your-node/choose-a-node-building-style/) for more information.
+本教程将带你完整地构建一个声明式（declarative）风格的节点。开始之前，请先确认这确实是你需要的节点风格。更多信息请参考[选择节点构建方式](/connect/create-nodes/plan-your-node/choose-a-node-building-style/)。
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-You need the following installed on your development machine:
+你的开发机上需要安装以下内容：
 
 * [git](https://git-scm.com/downloads)
-* Node.js and npm. Minimum Node.js version: 24. Refer to [nvm's installation instructions](https://github.com/nvm-sh/nvm) to install both using nvm (Node Version Manager) for Linux, Mac, and WSL. For Windows users, refer to Microsoft's guide to [Install NodeJS on Windows](https://docs.microsoft.com/en-us/windows/dev-environment/javascript/nodejs-on-windows).
+* Node.js 与 npm。Node.js 最低版本为 24。在 Linux、Mac 和 WSL 上，可参考 [nvm 的安装说明](https://github.com/nvm-sh/nvm)，用 nvm（Node Version Manager）同时安装两者。Windows 用户可参考微软的[在 Windows 上安装 NodeJS](https://docs.microsoft.com/en-us/windows/dev-environment/javascript/nodejs-on-windows) 指南。
 
-You need some understanding of:
+你还需要对以下内容有一定了解：
 
 * JavaScript/TypeScript
-* REST APIs
+* REST API
 * git
 
-## Build your node <a id="build-your-node"></a>
+## 构建你的节点 <a id="build-your-node"></a>
 
-In this section, you'll clone n8n's node starter repository, and build a node that integrates the [NASA API](https://api.nasa.gov/). You'll create a node that uses two of NASA's services: APOD (Astronomy Picture of the Day) and Mars Rover Photos. To keep the code examples short, the node won't implement every available option for the Mars Rover Photos endpoint.
+在本节中，你将克隆 n8n 的节点起步仓库，并构建一个集成 [NASA API](https://api.nasa.gov/) 的节点。你要创建的节点会用到 NASA 的两项服务：APOD（Astronomy Picture of the Day，每日天文图）和 Mars Rover Photos。为了让代码示例保持简短，该节点不会实现 Mars Rover Photos 端点的所有可用选项。
 
 :::note
-**Existing node**
+**已有同名节点**
 
-n8n has a built-in NASA node. To avoid clashing with the existing node, you'll give your version a different name.
+n8n 内置了一个 NASA 节点。为了避免与现有节点冲突，你要给自己的版本起一个不同的名字。
 :::
 
-### Step 1: Set up the project <a id="step-1-set-up-the-project"></a>
+### 第 1 步：初始化项目 <a id="step-1-set-up-the-project"></a>
 
-n8n provides a starter repository for node development. Using the starter ensures you have all necessary dependencies. It also provides a linter.
+n8n 为节点开发提供了一个起步仓库。使用起步仓库可以确保你拥有所有必要的依赖，它还自带一个 linter。
 
-Clone the repository and navigate into the directory:
+克隆仓库并进入目录：
 
-1. [Generate a new repository](https://github.com/n8n-io/n8n-nodes-starter/generate) from the template repository.
-2. Clone your new repository: `shell git clone https://github.com/<your-organization>/<your-repo-name>.git n8n-nodes-nasa-pics cd n8n-nodes-nasa-pics`
+1. 从模板仓库[生成一个新仓库](https://github.com/n8n-io/n8n-nodes-starter/generate)。
+2. 克隆你的新仓库：`shell git clone https://github.com/<your-organization>/<your-repo-name>.git n8n-nodes-nasa-pics cd n8n-nodes-nasa-pics`
 
-The starter contains example nodes and credentials. Delete the following directories and files:
+起步仓库中包含示例节点和凭据。删除以下目录和文件：
 
 * `nodes/Example`
 * `nodes/GithubIssues`
 * `credentials/GithubIssuesApi.credentials.ts`
 * `credentials/GithubIssuesOAuth2Api.credentials.ts`
 
-Now create the following directories and files:
+现在创建以下目录和文件：
 
 `nodes/NasaPics`\
 `nodes/NasaPics/NasaPics.node.json`\
 `nodes/NasaPics/NasaPics.node.ts`\
 `credentials/NasaPicsApi.credentials.ts`
 
-These are the key files required for any node. Refer to [Node file structure](/connect/create-nodes/plan-your-node/choose-node-file-structure/) for more information on required files and recommended organization.
+这些是任何节点都必需的关键文件。关于必需文件和推荐的目录组织，更多信息请参考[节点文件结构](/connect/create-nodes/plan-your-node/choose-node-file-structure/)。
 
-Now install the project dependencies:
+现在安装项目依赖：
 
 ```shell
 npm i
 ```
 
-### Step 2: Add an icon <a id="step-2-add-an-icon"></a>
+### 第 2 步：添加图标 <a id="step-2-add-an-icon"></a>
 
-Save [the NASA SVG logo](https://upload.wikimedia.org/wikipedia/commons/e/e5/NASA_logo.svg) as `nasapics.svg` in `nodes/NasaPics/`.
+把 [NASA SVG logo](https://upload.wikimedia.org/wikipedia/commons/e/e5/NASA_logo.svg) 保存为 `nodes/NasaPics/` 下的 `nasapics.svg`。
 
-n8n recommends using an SVG for your node icon, but you can also use PNG. If using PNG, the icon resolution should be 60x60px. Node icons should have a square or near-square aspect ratio.
+n8n 建议节点图标使用 SVG，但也可以使用 PNG。如果使用 PNG，图标分辨率应为 60x60px。节点图标应为正方形或接近正方形的宽高比。
 
 :::note
-**Don't reference Font Awesome**
+**不要引用 Font Awesome**
 
-If you want to use a Font Awesome icon in your node, download and embed the image. Don't set `defaults.color`: it only tints Font Awesome icons, and n8n 3.0 removes it.
+如果你想在节点中使用 Font Awesome 图标，请下载并内嵌该图片。不要设置 `defaults.color`：它只会给 Font Awesome 图标着色，并且 n8n 3.0 已将其移除。
 :::
 
-### Step 3: Create the node <a id="step-3-create-the-node"></a>
+### 第 3 步：创建节点 <a id="step-3-create-the-node"></a>
 
-Every node must have a base file. Refer to [Node base file](/connect/create-nodes/build-your-node/reference/base-files/) for detailed information about base file parameters.
+每个节点都必须有一个基础文件。关于基础文件参数的详细信息，请参考[节点基础文件](/connect/create-nodes/build-your-node/reference/base-files/)。
 
-In this example, the file is `NasaPics.node.ts`. To keep this tutorial short, you'll place all the node functionality in this one file. When building more complex nodes, you should consider splitting out your functionality into modules. Refer to [Node file structure](/connect/create-nodes/plan-your-node/choose-node-file-structure/) for more information.
+在本例中，该文件是 `NasaPics.node.ts`。为了让本教程保持简短，你会把所有节点功能都放在这一个文件里。在构建更复杂的节点时，应当考虑把功能拆分到多个模块中。更多信息请参考[节点文件结构](/connect/create-nodes/plan-your-node/choose-node-file-structure/)。
 
-#### Step 3.1: Imports <a id="step-31-imports"></a>
+#### 第 3.1 步：导入 <a id="step-31-imports"></a>
 
-Start by adding the import statements:
+先添加 import 语句：
 
 ```typescript
 import { NodeConnectionTypes } from 'n8n-workflow';
 import type { INodeType, INodeTypeDescription } from 'n8n-workflow';
 ```
 
-#### Step 3.2: Create the main class <a id="step-32-create-the-main-class"></a>
+#### 第 3.2 步：创建主类 <a id="step-32-create-the-main-class"></a>
 
-The node must export an interface that implements INodeType. This interface must include a `description` interface, which in turn contains the `properties` array.
+节点必须导出一个实现 INodeType 的接口。这个接口必须包含一个 `description` 接口，而 `description` 又要包含 `properties` 数组。
 
 :::note
-**Class names and file names**
+**类名与文件名**
 
-Make sure the class name and the file name match. For example, given a class `NasaPics`, the filename must be `NasaPics.node.ts`.
+确保类名与文件名一致。例如，类名为 `NasaPics` 时，文件名必须是 `NasaPics.node.ts`。
 :::
 
 ```typescript
@@ -107,9 +107,9 @@ export class NasaPics implements INodeType {
 }
 ```
 
-#### Step 3.3: Add node details <a id="step-33-add-node-details"></a>
+#### 第 3.3 步：添加节点详情 <a id="step-33-add-node-details"></a>
 
-All nodes need some basic parameters, such as their display name, icon, and the basic information for making a request using the node. Add the following to the `description`:
+所有节点都需要一些基础参数，例如显示名称、图标，以及使用该节点发起请求所需的基本信息。把以下内容添加到 `description` 中：
 
 ```typescript
 displayName: 'NASA Pics',
@@ -140,11 +140,11 @@ requestDefaults: {
 },
 ```
 
-n8n uses some of the properties set in `description` to render the node in the Editor UI. These properties are `displayName`, `icon`, `description`, and `subtitle`.
+n8n 会使用 `description` 中设置的某些属性来在编辑器 UI 中渲染节点。这些属性是 `displayName`、`icon`、`description` 和 `subtitle`。
 
-#### Step 3.4: Add resources <a id="step-34-add-resources"></a>
+#### 第 3.4 步：添加 resource <a id="step-34-add-resources"></a>
 
-The resource object defines the API resource that the node uses. In this tutorial, you're creating a node to access two of NASA's API endpoints: `planetary/apod` and `mars-photos`. This means you need to define two resource options in `NasaPics.node.ts`. Update the `properties` array with the resource object:
+resource 对象定义了节点使用的 API 资源。在本教程中，你要创建的节点会访问 NASA API 的两个端点：`planetary/apod` 和 `mars-photos`。这意味着你需要在 `NasaPics.node.ts` 中定义两个 resource 选项。把 resource 对象添加到 `properties` 数组中：
 
 ```typescript
 properties: [
@@ -170,15 +170,15 @@ properties: [
 ]
 ```
 
-`type` controls which UI element n8n displays for the resource, and tells n8n what type of data to expect from the user. `options` results in n8n adding a dropdown that allows users to choose one option. Refer to [Node UI elements](/connect/create-nodes/build-your-node/reference/node-ui-elements/) for more information.
+`type` 控制 n8n 为该 resource 显示哪种 UI 元素，并告诉 n8n 应从用户那里获取什么类型的数据。`options` 会让 n8n 添加一个下拉框，允许用户选择其中一个选项。更多信息请参考[节点 UI 元素](/connect/create-nodes/build-your-node/reference/node-ui-elements/)。
 
-#### Step 3.5: Add operations <a id="step-35-add-operations"></a>
+#### 第 3.5 步：添加操作 <a id="step-35-add-operations"></a>
 
-The operations object defines the available operations on a resource.
+operations 对象定义了某个 resource 上可用的操作。
 
-In a declarative-style node, the operations object includes `routing` (within the `options` array). This sets up the details of the API call.
+在声明式风格的节点中，operations 对象包含 `routing`（位于 `options` 数组内），用于设置 API 调用的细节。
 
-Add the following to the `properties` array, after the `resource` object:
+把以下内容添加到 `properties` 数组中、`resource` 对象之后：
 
 ```typescript
 {
@@ -288,15 +288,15 @@ Add the following to the `properties` array, after the `resource` object:
 // Optional/additional fields will go here
 ```
 
-This code creates two operations: one to get today's APOD image, and another to send a get request for photos from one of the Mars Rovers. The object named `roverName` requires the user to choose which Rover they want photos from. The `routing` object in the Mars Rover operation references this to create the URL for the API call.
+这段代码创建了两个操作：一个用于获取今天的 APOD 图片，另一个用于向某辆火星车发送获取照片的 get 请求。名为 `roverName` 的对象要求用户选择想要获取哪辆火星车的照片。Mars Rover 操作中的 `routing` 对象会引用它来生成 API 调用的 URL。
 
-#### Step 3.6: Optional fields <a id="step-36-optional-fields"></a>
+#### 第 3.6 步：可选字段 <a id="step-36-optional-fields"></a>
 
-Most APIs, including the NASA API that you're using in this example, have optional fields you can use to refine your query.
+包括本例中使用的 NASA API 在内，大多数 API 都有可选字段，可用于细化查询。
 
-To avoid overwhelming users, n8n displays these under **Additional Fields** in the UI.
+为了避免让用户感到眼花缭乱，n8n 会把这些字段显示在 UI 的 **Additional Fields**（附加字段）下。
 
-For this tutorial, you'll add one additional field, to allow users to pick a date to use with the APOD endpoint. Add the following to the properties array:
+在本教程中，你会添加一个附加字段，让用户可以为 APOD 端点选择一个日期。把以下内容添加到 properties 数组：
 
 ```typescript
 {
@@ -334,11 +334,11 @@ For this tutorial, you'll add one additional field, to allow users to pick a dat
 }
 ```
 
-### Step 4: Set up authentication and a credential test <a id="step-4-set-up-authentication-and-a-credential-test"></a>
+### 第 4 步：设置身份验证和凭据测试 <a id="step-4-set-up-authentication-and-a-credential-test"></a>
 
-The NASA API requires users to authenticate with an API key. You can also send a request to check that the API key works.
+NASA API 要求用户使用 API key 进行身份验证。你还可以发送一个请求来检查 API key 是否有效。
 
-Add the following to `nasaPicsApi.credentials.ts`:
+把以下内容添加到 `nasaPicsApi.credentials.ts`：
 
 ```typescript
 import {
@@ -379,13 +379,13 @@ export class NasaPicsApi implements ICredentialType {
 }
 ```
 
-For more information about credentials files and options, refer to [Credentials file](/connect/create-nodes/build-your-node/reference/credentials-files/).
+关于凭据文件和选项的更多信息，请参考[凭据文件](/connect/create-nodes/build-your-node/reference/credentials-files/)。
 
-### Step 5: Add node metadata <a id="step-5-add-node-metadata"></a>
+### 第 5 步：添加节点元数据 <a id="step-5-add-node-metadata"></a>
 
-Metadata about your node goes in the JSON file at the root of your node. n8n refers to this as the codex file. In this example, the file is `NasaPics.node.json`.
+节点的元数据放在节点根目录下的 JSON 文件中。n8n 称之为 codex 文件。在本例中，该文件是 `NasaPics.node.json`。
 
-Add the following code to the JSON file:
+把以下代码添加到 JSON 文件：
 
 ```json
 {
@@ -410,11 +410,11 @@ Add the following code to the JSON file:
 }
 ```
 
-For more information on these parameters, refer to [Node codex files](/connect/create-nodes/build-your-node/reference/codex-files/).
+关于这些参数的更多信息，请参考[节点 codex 文件](/connect/create-nodes/build-your-node/reference/codex-files/)。
 
-### Step 6: Update the npm package details <a id="step-6-update-the-npm-package-details"></a>
+### 第 6 步：更新 npm 包信息 <a id="step-6-update-the-npm-package-details"></a>
 
-Your npm package details are in the `package.json` at the root of the project. It's essential to include the `n8n` object with links to the credentials and base node file. Update this file to include the following information:
+你的 npm 包信息位于项目根目录的 `package.json` 中。关键是必须包含 `n8n` 对象，并在其中链接凭据文件和基础节点文件。更新该文件，加入以下信息：
 
 ```json
 {
@@ -464,22 +464,22 @@ Your npm package details are in the `package.json` at the root of the project. I
 }
 ```
 
-You need to update the `package.json` to include your own information, such as your name and repository URL. For more information on npm `package.json` files, refer to [npm's package.json documentation](https://docs.npmjs.com/cli/v8/configuring-npm/package-json).
+你需要更新 `package.json`，加入你自己的信息，例如你的名字和仓库 URL。关于 npm `package.json` 文件的更多信息，请参考 [npm 的 package.json 文档](https://docs.npmjs.com/cli/v8/configuring-npm/package-json)。
 
-## Test your node <a id="test-your-node"></a>
+## 测试你的节点 <a id="test-your-node"></a>
 
-You can test your node as you build it by running it in a local n8n instance with the [`n8n-node` tool](/connect/create-nodes/build-your-node/using-the-n8n-node-tool/). `n8n-node` includes n8n, so you don't need a global n8n installation.
+你可以在构建过程中随时测试节点，方法是使用 [`n8n-node` 工具](/connect/create-nodes/build-your-node/using-the-n8n-node-tool/)在本地 n8n 实例中运行它。`n8n-node` 自带 n8n，因此你无需全局安装 n8n。
 
-1. In your project's root directory, run the `dev` command:
+1. 在项目根目录下运行 `dev` 命令：
 
    ```shell
    npm run dev
    ```
 
-   This runs `n8n-node dev`, which builds your node, links it into the n8n custom nodes directory, starts a local n8n instance with your node loaded, and rebuilds your node when you change a file.
+   它会运行 `n8n-node dev`：构建你的节点、把它链接到 n8n 的自定义节点目录、启动一个已加载你节点的本地 n8n 实例，并在你修改文件时重新构建节点。
 
 :::note
-**Custom nodes directory**
+**自定义节点目录**
 
 ```
 `n8n-node dev` uses its own n8n user folder, `.n8n-node-cli`, so it doesn't touch an existing n8n installation. The default location depends on your operating system:
@@ -494,11 +494,11 @@ Note: `.n8n-node-cli` and `.n8n` are hidden folders, so your file browser may no
 
 :::
 
-2. Open `http://localhost:5678` in your browser and sign in to your n8n instance.
-3. Open a workflow and search for your node in the nodes panel.
+2. 在浏览器中打开 `http://localhost:5678`，登录你的 n8n 实例。
+3. 打开一个工作流，在节点面板中搜索你的节点。
 
 :::note
-**Node names**
+**节点名称**
 
 ```
 Make sure you search using the node name, not the package name. For example, if your npm package name is `n8n-nodes-weather-nodes`, and the package contains nodes named `rain`, `sun`, `snow`, you should search for `rain`, not `weather-nodes`.
@@ -506,19 +506,18 @@ Make sure you search using the node name, not the package name. For example, if 
 
 :::
 
-Add the node to your workflow and test it as you develop. To stop n8n, press `ctrl` + `c`.
+把节点添加到你的工作流中，并在开发过程中随时测试。要停止 n8n，请按 `ctrl` + `c`。
 
-## Next steps <a id="next-steps"></a>
+## 后续步骤 <a id="next-steps"></a>
 
-* [Deploy your node](/connect/create-nodes/deploy-your-node/).
-* View an example of a declarative node: n8n's [Brevo node](https://github.com/n8n-io/n8n/tree/master/packages/nodes-base/nodes/Brevo). Note that the main node is declarative, while the trigger node is in programmatic style.
-* Learn about [node versioning](/connect/create-nodes/build-your-node/reference/versioning/).
+* [部署你的节点](/connect/create-nodes/deploy-your-node/)。
+* 查看一个声明式节点示例：n8n 的 [Brevo node](https://github.com/n8n-io/n8n/tree/master/packages/nodes-base/nodes/Brevo)。注意主节点是声明式的，而触发器节点是程序化风格的。
+* 了解[节点版本管理](/connect/create-nodes/build-your-node/reference/versioning/)。
 
-## Related resources
+## 相关资源
 
-* [Build your node](/connect/create-nodes/build-your-node/)
-* [Set up your development environment](/connect/create-nodes/build-your-node/set-up-your-development-environment/)
-* [Using the n8n-node tool](/connect/create-nodes/build-your-node/using-the-n8n-node-tool/)
-* [Tutorial: Build a programmatic-style node](/connect/create-nodes/build-your-node/tutorial-build-a-programmatic-style-node/)
-* [Reference](/connect/create-nodes/build-your-node/reference/)
-
+* [构建你的节点](/connect/create-nodes/build-your-node/)
+* [搭建开发环境](/connect/create-nodes/build-your-node/set-up-your-development-environment/)
+* [使用 n8n-node 工具](/connect/create-nodes/build-your-node/using-the-n8n-node-tool/)
+* [教程：构建程序化风格的节点](/connect/create-nodes/build-your-node/tutorial-build-a-programmatic-style-node/)
+* [参考](/connect/create-nodes/build-your-node/reference/)

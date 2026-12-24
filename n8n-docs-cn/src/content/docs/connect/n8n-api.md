@@ -1,77 +1,76 @@
 ---
 title: "n8n API"
-description: "Use n8n's public REST API to perform tasks programmatically instead of through the GUI."
+description: "使用 n8n 的公共 REST API，以编程方式完成任务，而不必通过 GUI 操作。"
 ---
 
 
-Use n8n's public REST API to perform tasks programmatically instead of through the GUI.
+使用 n8n 的公共 REST API，以编程方式完成任务，而不必通过 GUI 操作。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-The n8n API is available on:
+n8n API 可用于：
 
-* **n8n Cloud:** Starter, Pro, Enterprise
-* **Self-hosted:** All editions
+* **n8n Cloud**：Starter、Pro、Enterprise
+* **自托管**：所有版本
 
-It isn't available on the free trial.
+免费试用不包含此功能。
 :::
 
-Using n8n's public API[^1], you can programmatically perform many of the same tasks as you can in the GUI. For supported POSTs, an [idempotency key](/connect/n8n-api/idempotency/) returns the first successful response instead of running the request again.
+通过 n8n 的公共 API[^1]，你可以以编程方式完成 GUI 中的大多数同类任务。对于受支持的 POST 请求，[幂等键](/connect/n8n-api/idempotency/)（idempotency key）会返回第一次成功执行的响应，而不是再次运行请求。
 
-n8n provides an [n8n API node](/integrations/builtin/core-nodes/n8n-nodes-base-n8n/) to access the API in your workflows.
+n8n 提供了一个 [n8n API 节点](/integrations/builtin/core-nodes/n8n-nodes-base-n8n/)，让你能在工作流中访问该 API。
 
-## In this section
+## 本节内容
 
-* [Authentication](/connect/n8n-api/authentication/): how to authenticate requests to the n8n API.
-* [Pagination](/connect/n8n-api/pagination/): paginate large result sets.
-* [Idempotency](/connect/n8n-api/idempotency/): retry a POST with an `Idempotency-Key` header.
-* [Rate limits](/connect/n8n-api/rate-limits/): stay under the request limits and handle a `429` response.
-* [Execution limits and usage](/connect/n8n-api/execution-limits/): set execution limits and read execution usage for the instance, team projects, and personal projects.
-* [Use an API playground](/connect/n8n-api/use-an-api-playground/): try out the API in a built-in playground (self-hosted n8n only).
-* [Endpoint reference](/connect/n8n-api/api-reference/): the complete endpoint reference, generated from the OpenAPI specification.
+* [身份验证](/connect/n8n-api/authentication/)：如何对发往 n8n API 的请求进行身份验证。
+* [分页](/connect/n8n-api/pagination/)：对较大的结果集进行分页。
+* [幂等性](/connect/n8n-api/idempotency/)：用 `Idempotency-Key` 请求头重试 POST 请求。
+* [速率限制](/connect/n8n-api/rate-limits/)：保持在请求限额之内，并处理 `429` 响应。
+* [执行限制与用量](/connect/n8n-api/execution-limits/)：设置执行限制，并查看实例、团队项目和个人项目的执行用量。
+* [使用 API playground](/connect/n8n-api/use-an-api-playground/)：在内置的 playground 中试用 API（仅限自托管 n8n）。
+* [端点参考](/connect/n8n-api/api-reference/)：完整的端点参考，由 OpenAPI 规范生成。
 
-## Choose your interaction method <a id="choose-your-interaction-method"></a>
+## 选择你的交互方式 <a id="choose-your-interaction-method"></a>
 
-### REST API (this section) <a id="rest-api-this-section"></a>
+### REST API（本节内容） <a id="rest-api-this-section"></a>
 
-Interact with n8n directly using HTTP requests. Ideal for:
+直接用 HTTP 请求与 n8n 交互。适用于：
 
-* Custom integrations and applications
-* Language-agnostic HTTP calls
-* Direct REST API usage in workflows
+* 自定义集成与应用
+* 与语言无关的 HTTP 调用
+* 在工作流中直接使用 REST API
 
-### n8n CLI (recommended for developers) <a id="n8n-cli-recommended-for-developers"></a>
+### n8n CLI（推荐开发者使用） <a id="n8n-cli-recommended-for-developers"></a>
 
-Use [n8n CLI](/connect/n8n-cli/) for a command-line experience. It wraps the public API and is a good fit for:
+使用 [n8n CLI](/connect/n8n-cli/) 获得命令行体验。它封装了公共 API，适合：
 
-* Command-line automation and scripting
-* CI/CD pipeline integration
-* AI agent integration (Claude Code, Cursor, etc.)
-* Developers who prefer CLI tools
+* 命令行自动化与脚本
+* CI/CD 流水线集成
+* AI 智能体集成（Claude Code、Cursor 等）
+* 偏好 CLI 工具的开发者
 
-## Learn about REST APIs <a id="learn-about-rest-apis"></a>
+## 了解 REST API <a id="learn-about-rest-apis"></a>
 
-The API documentation assumes you are familiar with REST APIs. If you're not, these resources may be helpful:
+本文档假定你已熟悉 REST API。如果不熟悉，以下资源可能有帮助：
 
-* [KnowledgeOwl's guide to working with APIs](https://support.knowledgeowl.com/help/working-with-apis): a basic introduction, including examples of how to call REST APIs.
-* [IBM Cloud Learn Hub - What is an Application Programming Interface (API)](https://www.ibm.com/cloud/learn/api): this gives a general, but technical, introduction to APIs.
-* [IBM Cloud Learn Hub - What is a REST API?](https://www.ibm.com/cloud/learn/rest-apis): more detailed information about REST APIs.
-* [MDN web docs - An overview of HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview): REST APIs work over HTTP and use HTTP verbs, or methods, to specify the action to perform.
+* [KnowledgeOwl's guide to working with APIs](https://support.knowledgeowl.com/help/working-with-apis)：一份基础入门，包括如何调用 REST API 的示例。
+* [IBM Cloud Learn Hub - What is an Application Programming Interface (API)](https://www.ibm.com/cloud/learn/api)：对 API 的一般性但偏技术的介绍。
+* [IBM Cloud Learn Hub - What is a REST API?](https://www.ibm.com/cloud/learn/rest-apis)：关于 REST API 的更详细信息。
+* [MDN web docs - An overview of HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview)：REST API 基于 HTTP 工作，使用 HTTP 动词（即方法）来指定要执行的操作。
 
 :::note
-**Use the API playground**
+**使用 API playground**
 
-Trying out the API in the [playground](/connect/n8n-api/use-an-api-playground/) can help you understand how APIs work. If you're worried about changing live data, consider setting up a test workflow, or test n8n instance, to explore safely.
+在 [playground](/connect/n8n-api/use-an-api-playground/) 中试用 API 可以帮助你理解 API 的工作方式。如果你担心改动线上数据，可以考虑搭建一个测试工作流或测试用的 n8n 实例，以便安全探索。
 :::
 
-## Related resources
+## 相关资源
 
 * [Connect](/connect/readme/)
 * [n8n CLI](/connect/n8n-cli/)
-* [Connect to n8n MCP server](/connect/connect-to-n8n-mcp-server/)
-* [Connect to the n8n docs MCP server](/connect/connect-to-n8n-docs-mcp-server/)
-* [Create nodes](/connect/create-nodes/)
+* [连接 n8n MCP 服务器](/connect/connect-to-n8n-mcp-server/)
+* [连接 n8n 文档 MCP 服务器](/connect/connect-to-n8n-docs-mcp-server/)
+* [创建节点](/connect/create-nodes/)
 
-[^1]: APIs, or application programming interfaces, offer programmatic access to a service's data and functionality. APIs make it easier for software to interact with external systems. They're often offered as an alternative to traditional user-focused interfaces accessed through web browsers or UI.
-
+[^1]: API（application programming interface，应用程序编程接口）提供对某个服务的数据和功能的编程式访问。API 让软件更容易与外部系统交互，通常作为通过浏览器或 UI 访问的传统面向用户界面的替代方案。

@@ -1,47 +1,47 @@
 ---
-title: "Choose a node building style"
+title: "选择节点构建风格"
 ---
 
 
-n8n has two node-building styles, declarative and programmatic. Build your node in the declarative style. It's the default for new nodes.
+n8n 有两种节点构建风格：声明式（declarative）和程序化（programmatic）。请用声明式风格构建节点，它是新节点的默认选择。
 
-The declarative style:
+声明式风格：
 
-* Uses a JSON-based syntax, making it simpler to write, with less risk of introducing bugs.
-* Is more future-proof.
-* Supports integration with REST APIs.
-* Needs no `execute()` method, so there's less code to write and maintain.
+* 使用基于 JSON 的语法，写起来更简单，引入 bug 的风险更低。
+* 更面向未来。
+* 支持与 REST API 集成。
+* 无需 `execute()` 方法，需要编写和维护的代码更少。
 
-If you're not sure which style your node needs, start declarative. The [`n8n-node` tool](/connect/create-nodes/build-your-node/using-the-n8n-node-tool/) scaffolds a declarative node for you, and [Build a declarative-style node](/connect/create-nodes/build-your-node/tutorial-build-a-declarative-style-node/) walks through a complete example.
+如果你不确定你的节点需要哪种风格，就从声明式开始。[`n8n-node` 工具](/connect/create-nodes/build-your-node/using-the-n8n-node-tool/)会为你搭好声明式节点的脚手架，[构建声明式风格的节点](/connect/create-nodes/build-your-node/tutorial-build-a-declarative-style-node/)则给出了完整的示例。
 
-## When you need the programmatic style
+## 何时需要程序化风格
 
-The programmatic style is more verbose, and it puts your node's behavior in code that you have to maintain. Treat it as the exception. Use the programmatic style when your node is one of these:
+程序化风格更为繁琐，它把节点的行为放到你必须自行维护的代码里。应把它视为例外。当你的节点属于以下情况时，使用程序化风格：
 
-* A trigger node.
-* A node that isn't REST-based. This includes nodes that need to call a GraphQL API and nodes that use external dependencies.
-* A node that needs to transform data beyond what routing handles. The declarative style can change the request with `routing.request.preSend` and the API response with `routing.output.postReceive`. Use the programmatic style when your node needs to work on incoming items independently of a single API call.
-* A node that needs feature-based versioning to branch its behavior in code, using `this.isNodeFeatureEnabled()`. Declarative nodes can still use light versioning, and can read feature flags with `@feature` in `displayOptions`. Refer to [Node versioning](/connect/create-nodes/build-your-node/reference/versioning/) for more information on types of versioning.
+* 触发器节点。
+* 非 REST 的节点。这包括需要调用 GraphQL API 的节点，以及使用外部依赖的节点。
+* 需要做超出 routing 能力范围的数据变换的节点。声明式风格可以用 `routing.request.preSend` 修改请求，用 `routing.output.postReceive` 修改 API 响应。当你的节点需要在单一 API 调用之外独立处理传入条目时，请使用程序化风格。
+* 需要基于特性的版本管理（feature-based versioning）、通过 `this.isNodeFeatureEnabled()` 在代码中分支行为的节点。声明式节点仍然可以使用轻量版本管理，也可以在 `displayOptions` 中用 `@feature` 读取特性标志。关于版本管理类型的更多信息，请参考[节点版本管理](/connect/create-nodes/build-your-node/reference/versioning/)。
 
-If your node isn't on this list, build it in the declarative style.
+如果你的节点不在此列表中，就用声明式风格构建。
 
 :::note
-**Trigger nodes must use the programmatic style**
+**触发器节点必须使用程序化风格**
 
-The declarative style doesn't support trigger nodes. Build every trigger node in the programmatic style, even when the action node for the same service is declarative.
+声明式风格不支持触发器节点。每个触发器节点都要用程序化风格构建，即使同一服务的操作节点是声明式的也不例外。
 
-You can mix both styles in one node package. For example, a package submitted for [verification](/connect/create-nodes/build-your-node/reference/verification-guidelines/) can contain a declarative-style action node and a programmatic-style trigger node for the same service.
+你可以在同一个节点包中混用两种风格。例如，一个提交[验证](/connect/create-nodes/build-your-node/reference/verification-guidelines/)的包可以同时包含同一服务的声明式风格操作节点和程序化风格触发器节点。
 :::
 
-## Data handling differences <a id="data-handling-differences"></a>
+## 数据处理差异 <a id="data-handling-differences"></a>
 
-The main difference between the declarative and programmatic styles is how they handle incoming data and build API requests. The programmatic style requires an `execute()` method, which reads incoming data and parameters, then builds a request. The declarative style handles this using the `routing` key in the `operations` object. Refer to [Node base file](/connect/create-nodes/build-your-node/reference/base-files/) for more information on node parameters and the `execute()` method.
+声明式与程序化风格的主要区别在于它们如何处理传入数据并构建 API 请求。程序化风格需要一个 `execute()` 方法，它会读取传入的数据和参数，然后构建请求。声明式风格则用 `operations` 对象中的 `routing` 键来处理这些。关于节点参数和 `execute()` 方法的更多信息，请参考[节点基础文件](/connect/create-nodes/build-your-node/reference/base-files/)。
 
-## Syntax differences <a id="syntax-differences"></a>
+## 语法差异 <a id="syntax-differences"></a>
 
-To understand the difference between the declarative and programmatic styles, compare the two code snippets below. This example creates a simplified version of the SendGrid integration, called "FriendGrid." The following code snippets aren't complete: they emphasize the differences in the node building styles.
+要理解声明式与程序化风格的区别，可以对比下面两段代码。这个例子创建了一个简化版的 SendGrid 集成，名为 "FriendGrid"。以下代码片段并不完整：它们着重展示两种节点构建风格的差异。
 
-FriendGrid calls a REST API and doesn't transform its input, so the declarative style is the right choice for it. In declarative style:
+FriendGrid 调用 REST API 且不变换输入，因此声明式风格对它是正确选择。在声明式风格下：
 
 ```js
 import { INodeType, INodeTypeDescription } from 'n8n-workflow';
@@ -120,7 +120,7 @@ export class FriendGrid implements INodeType {
 }
 ```
 
-The same node in programmatic style needs an `execute()` method to read the parameters and build the request by hand:
+同一个节点在程序化风格下需要一个 `execute()` 方法来读取参数并手动构建请求：
 
 ```js
 import {
@@ -218,10 +218,9 @@ export class FriendGrid implements INodeType {
 }
 ```
 
-## Related resources
+## 相关资源
 
-* [Plan your node](/connect/create-nodes/plan-your-node/)
-* [Choose a node type](/connect/create-nodes/plan-your-node/choose-a-node-type/)
-* [Node UI design](/connect/create-nodes/plan-your-node/node-ui-design/)
-* [Choose node file structure](/connect/create-nodes/plan-your-node/choose-node-file-structure/)
-
+* [规划你的节点](/connect/create-nodes/plan-your-node/)
+* [选择节点类型](/connect/create-nodes/plan-your-node/choose-a-node-type/)
+* [节点 UI 设计](/connect/create-nodes/plan-your-node/node-ui-design/)
+* [选择节点文件结构](/connect/create-nodes/plan-your-node/choose-node-file-structure/)

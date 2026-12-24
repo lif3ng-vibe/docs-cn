@@ -1,36 +1,35 @@
 ---
-title: "Set up your development environment"
+title: "搭建开发环境"
 ---
 
 
-This document lists the essential dependencies for developing a node, as well as guidance on setting up your editor.
+本文列出了开发节点所需的必要依赖，以及编辑器的配置指引。
 
-## Requirements <a id="requirements"></a>
+## 环境要求 <a id="requirements"></a>
 
-To build and test a node, you need:
+要构建和测试节点，你需要：
 
-* Node.js and npm. Minimum Node.js version: 24. Refer to [nvm's installation instructions](https://github.com/nvm-sh/nvm) to install both using nvm (Node Version Manager) for Linux, Mac, and WSL (Windows Subsystem for Linux). For Windows users, refer to Microsoft's guide to [Install NodeJS on Windows](https://docs.microsoft.com/en-us/windows/dev-environment/javascript/nodejs-on-windows).
-* The [`n8n-node` tool](/connect/create-nodes/build-your-node/using-the-n8n-node-tool/). Use it to create, build, and test your node. It includes n8n for local development, so you don't need a global n8n installation. Refer to [Run your node locally](/connect/create-nodes/test-your-node/run-your-node-locally/) for the testing workflow. When [building verified community nodes](/integrations/community-nodes/building-community-nodes/), you must use `n8n-node`.
+* Node.js 与 npm。Node.js 最低版本为 24。在 Linux、Mac 和 WSL（Windows Subsystem for Linux）上，可参考 [nvm 的安装说明](https://github.com/nvm-sh/nvm)，用 nvm（Node Version Manager）同时安装两者。Windows 用户可参考微软的[在 Windows 上安装 NodeJS](https://docs.microsoft.com/en-us/windows/dev-environment/javascript/nodejs-on-windows) 指南。
+* [`n8n-node` 工具](/connect/create-nodes/build-your-node/using-the-n8n-node-tool/)。用它来创建、构建和测试你的节点。它自带用于本地开发的 n8n，因此你无需全局安装 n8n。测试流程请参考[在本地运行你的节点](/connect/create-nodes/test-your-node/run-your-node-locally/)。在[构建已验证的社区节点](/integrations/community-nodes/building-community-nodes/)时，必须使用 `n8n-node`。
 
-You should also have [git](https://git-scm.com/) installed. This allows you to clone and use the [n8n-nodes-starter](https://github.com/n8n-io/n8n-nodes-starter).
+你还应安装 [git](https://git-scm.com/)，以便克隆和使用 [n8n-nodes-starter](https://github.com/n8n-io/n8n-nodes-starter)。
 
-## Editor setup <a id="editor-setup"></a>
+## 编辑器配置 <a id="editor-setup"></a>
 
-n8n recommends using [VS Code](https://code.visualstudio.com/) as your editor.
+n8n 推荐使用 [VS Code](https://code.visualstudio.com/) 作为编辑器。
 
-Install these extensions:
+安装以下扩展：
 
 * [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)
 * [EditorConfig](https://marketplace.visualstudio.com/items?itemName=EditorConfig.EditorConfig)
 * [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode)
 
-By using VS Code and these extensions, you get access to the n8n node linter's warnings as you code.
+使用 VS Code 和这些扩展后，你在编码时就能看到 n8n 节点 linter 的警告。
 
-## Related resources
+## 相关资源
 
-* [Build your node](/connect/create-nodes/build-your-node/)
-* [Using the n8n-node tool](/connect/create-nodes/build-your-node/using-the-n8n-node-tool/)
-* [Tutorial: Build a declarative-style node](/connect/create-nodes/build-your-node/tutorial-build-a-declarative-style-node/)
-* [Tutorial: Build a programmatic-style node](/connect/create-nodes/build-your-node/tutorial-build-a-programmatic-style-node/)
-* [Reference](/connect/create-nodes/build-your-node/reference/)
-
+* [构建你的节点](/connect/create-nodes/build-your-node/)
+* [使用 n8n-node 工具](/connect/create-nodes/build-your-node/using-the-n8n-node-tool/)
+* [教程：构建声明式风格的节点](/connect/create-nodes/build-your-node/tutorial-build-a-declarative-style-node/)
+* [教程：构建程序化风格的节点](/connect/create-nodes/build-your-node/tutorial-build-a-programmatic-style-node/)
+* [参考](/connect/create-nodes/build-your-node/reference/)

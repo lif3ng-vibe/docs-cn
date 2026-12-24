@@ -1,204 +1,203 @@
 ---
-title: "Node UI design"
+title: "节点 UI 设计"
 ---
 
 
-Most nodes are a GUI (graphical user interface) representation of an API. Designing the interface means finding a user-friendly way to represent API endpoints and parameters. Directly translating an entire API into form fields in a node may not result in a good user experience.
+大多数节点都是某个 API 的 GUI（图形用户界面）表示。设计界面，就是要找到一种对用户友好的方式来呈现 API 端点和参数。把整个 API 原样翻译成节点里的一堆表单字段，未必能带来好的用户体验。
 
-This document provides design guidance and standards to follow. These guidelines are the same as those used by n8n. This helps provide a smooth and consistent user experience for users mixing community and built-in nodes.
+本文提供应当遵循的设计指引和标准。这些准则与 n8n 自己使用的相同，有助于让同时使用社区节点和内置节点的用户获得流畅、一致的体验。
 
-## Design guidance <a id="design-guidance"></a>
+## 设计指引 <a id="design-guidance"></a>
 
-All node's use n8n's [node UI elements](/connect/create-nodes/build-your-node/reference/node-ui-elements/), so you don't need to consider style details such as colors, borders, and so on. However, it's still useful to go through a basic design process:
+所有节点都使用 n8n 的[节点 UI 元素](/connect/create-nodes/build-your-node/reference/node-ui-elements/)，因此你无需考虑颜色、边框等样式细节。不过，走一遍基本的设计流程仍然是有用的：
 
-* Review the documentation for the API you're integrating. Ask yourself:
-  * What can you leave out?
-  * What can you simplify?
-  * Which parts of the API are confusing? How can you help users understand them?
-* Use a wireframe tool to try out your field layout. If you find your node has a lot of fields and is getting confusing, consider n8n's guidance on [showing and hiding fields](#showing-and-hiding-fields).
+* 通读你要集成的 API 的文档。问问自己：
+  * 哪些内容可以省略？
+  * 哪些内容可以简化？
+  * API 的哪些部分令人困惑？你能怎样帮用户理解它们？
+* 使用线框图工具尝试你的字段布局。如果你发现节点字段太多、开始变得混乱，可以参考 n8n 关于[显示与隐藏字段](#showing-and-hiding-fields)的指引。
 
-## Standards <a id="standards"></a>
+## 标准 <a id="standards"></a>
 
-### UI text style <a id="ui-text-style"></a>
+### UI 文本风格 <a id="ui-text-style"></a>
 
 | Element         | Style                                                                                                                                                                                      |
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Drop-down value | Title case                                                                                                                                                                                 |
-| Hint            | Sentence case                                                                                                                                                                              |
-| Info box        | Sentence case. Don't use a period (`.`) for one-sentence information. Always use a period if there's more than one sentence. This field can include links, which should open in a new tab. |
-| Node name       | Title case                                                                                                                                                                                 |
-| Parameter name  | Title case                                                                                                                                                                                 |
-| Subtitle        | Title case                                                                                                                                                                                 |
-| Tooltip         | Sentence case. Don't use a period (`.`) for one-sentence tooltips. Always use a period if there's more than one sentence. This field can include links, which should open in a new tab.    |
+| Drop-down value | Title case（首字母大写）                                                                                                                                                                 |
+| Hint            | Sentence case（句首大写）                                                                                                                                                                              |
+| Info box        | Sentence case（句首大写）。单句信息不加句号（`.`）；多于一句时必须加句号。此字段可以包含链接，链接应在新标签页中打开。 |
+| Node name       | Title case（首字母大写）                                                                                                                                                                 |
+| Parameter name  | Title case（首字母大写）                                                                                                                                                                 |
+| Subtitle        | Title case（首字母大写）                                                                                                                                                                 |
+| Tooltip         | Sentence case（句首大写）。单句提示不加句号（`.`）；多于一句时必须加句号。此字段可以包含链接，链接应在新标签页中打开。    |
 
-### UI text terminology <a id="ui-text-terminology"></a>
+### UI 文本术语 <a id="ui-text-terminology"></a>
 
-* Use the same terminology as the service the node connects to. For example, a Notion node should refer to Notion blocks, not Notion paragraphs, because Notion calls these elements blocks. There are exceptions to this rule, usually to avoid technical terms (for example, refer to the guidance on [name and description for upsert operations](#upsert-operations)).
-* Sometimes a service has different terms for something in its API and in its GUI. Use the GUI language in your node, as this is what most users are familiar with. If you think some users may need to refer to the service's API docs, consider including this information in a hint.
-* Don't use technical jargon when there are simpler alternatives.
-* Be consistent when naming things. For example, choose one of `directory` or `folder` then stick to it.
+* 使用与节点所连接的服务相同的术语。例如，Notion 节点应称 Notion block，而不是 Notion paragraph，因为 Notion 自己把这些元素称为 block。这条规则也有例外，通常是为了避免过于技术化的词汇（例如参考关于 [upsert 操作的名称和描述](#upsert-operations)的指引）。
+* 有时某个服务在它的 API 和它的 GUI 中对同一事物使用不同术语。节点中应使用 GUI 的语言，因为那是大多数用户熟悉的。如果你认为部分用户可能需要查阅该服务的 API 文档，可以考虑在 hint 中补充这一信息。
+* 有更简单的替代说法时，不要用技术行话。
+* 命名要保持一致。例如，选定 `directory` 或 `folder` 之一后就一直用它。
 
-### Node naming conventions <a id="node-naming-conventions"></a>
+### 节点命名约定 <a id="node-naming-conventions"></a>
 
-| Convention                                                                                                          | Correct         | Incorrect                       |
+| 约定                                                                                                          | 正确示例         | 错误示例                       |
 | ------------------------------------------------------------------------------------------------------------------- | --------------- | ------------------------------- |
-| <p>If a node is a trigger node,<br>the displayed name should have 'Trigger' at the end,<br>with a space before.</p> | Shopify Trigger | ShopifyTrigger, Shopify trigger |
-| Don't include 'node' in the name.                                                                                   | Asana           | Asana Node, Asana node          |
+| <p>如果节点是触发器节点，<br>显示名称应以 'Trigger' 结尾，<br>前面加一个空格。</p> | Shopify Trigger | ShopifyTrigger, Shopify trigger |
+| 名称中不要包含 'node'。                                                                                   | Asana           | Asana Node, Asana node          |
 
-### Showing and hiding fields <a id="showing-and-hiding-fields"></a>
+### 显示与隐藏字段 <a id="showing-and-hiding-fields"></a>
 
-Fields can either be:
+字段可以：
 
-* Displayed when the node opens: use this for resources and operations, and required fields.
-* Hidden in the **Optional fields** section until a user clicks on that section: use this for optional fields.
+* 在节点打开时即显示：用于 resource、operation 和必填字段。
+* 隐藏在 **Optional fields**（可选字段）区域中，直到用户点击该区域才显示：用于可选字段。
 
-Progressively disclose complexity: hide a field until any earlier fields it depends on have values. For example, if you have a **Filter by date** toggle, and a **Date to filter by** datepicker, don't display **Date to filter by** until the user enables **Filter by date**.
+逐步披露复杂度：在字段所依赖的更早字段有值之前，先把该字段隐藏起来。例如，你有一个 **Filter by date** 开关和一个 **Date to filter by** 日期选择器，那么在用户启用 **Filter by date** 之前，不要显示 **Date to filter by**。
 
-### Conventions by field type <a id="conventions-by-field-type"></a>
+### 按字段类型的约定 <a id="conventions-by-field-type"></a>
 
-#### Credentials <a id="credentials"></a>
+#### 凭据 <a id="credentials"></a>
 
-n8n automatically displays credential fields as the top fields in the node.
+n8n 会自动把凭据字段显示为节点顶部的字段。
 
-#### Resources and operations <a id="resources-and-operations"></a>
+#### Resource 与 operation <a id="resources-and-operations"></a>
 
-APIs usually involve doing something to data. For example, "get all tasks." In this example, "task" is the resource, and "get all" is the operation.
+API 通常是对数据执行某些操作。例如“获取所有任务”。在这个例子中，“任务”是 resource，“获取所有”是 operation。
 
-When your node has this resource and operation pattern, your first field should be **Resource**, and your second field should be **Operation**.
+当你的节点采用这种 resource 加 operation 的模式时，第一个字段应是 **Resource**，第二个字段应是 **Operation**。
 
-#### Required fields <a id="required-fields"></a>
+#### 必填字段 <a id="required-fields"></a>
 
-Order fields by:
+按以下顺序排列字段：
 
-* Most important to least important.
-* Scope: from broad to narrow. For example, you have fields for **Document**, **Page**, and **Text to insert**, put them in that order.
+* 从最重要到最不重要。
+* 范围：从宽到窄。例如，你有 **Document**、**Page** 和 **Text to insert** 三个字段，就按这个顺序排列。
 
-#### Optional fields <a id="optional-fields"></a>
+#### 可选字段 <a id="optional-fields"></a>
 
-* Order fields alphabetically. To group similar things together, you can rename them. For example, rename **Email** and **Secondary Email** to **Email (primary)** and **Email (secondary)**.
-* If an optional field has a default value that the node uses when the value isn't set, load the field with that value. Explain this in the field description. For example, **Defaults to false**.
-* Connected fields: if one optional fields is dependent on another, bundle them together. They should both be under a single option that shows both fields when selected.
-* If you have a lot of optional fields, consider grouping them by theme.
+* 按字母顺序排列字段。为了把相似的东西归在一起，你可以重命名它们。例如，把 **Email** 和 **Secondary Email** 改名为 **Email (primary)** 和 **Email (secondary)**。
+* 如果某个可选字段有默认值，且节点会在未设置时使用它，就把该值预填进字段，并在字段描述中说明。例如 **Defaults to false**。
+* 关联字段：如果一个可选字段依赖另一个字段，就把它们捆绑在一起。它们应同属一个选项，选中后同时显示这两个字段。
+* 如果可选字段很多，考虑按主题分组。
 
-#### Help <a id="help"></a>
+#### 帮助 <a id="help"></a>
 
-There are five types of help built in to the GUI:
+GUI 内置了五种帮助形式：
 
-* Info boxes: yellow boxes that appear between fields. Refer to [UI elements | Notice](/connect/create-nodes/build-your-node/reference/node-ui-elements/#notice) for more information.
-  * Use info boxes for essential information. Don't over-use them. By making them rare, they stand out more and grab the user's attention.
-* Parameter hints: lines of text displayed beneath a user input field. Use this when there's something the user needs to know, but an info box would be excessive.
-* Node hints: provide help in the input panel, output panel, or node details view. Refer to [UI elements | Hints](/connect/create-nodes/build-your-node/reference/node-ui-elements/#hints) for more information.
-* Tooltips: callouts that appear when the user hovers over the tooltip icon ![The tooltip icon: a question mark in a grey circle](/img/x0aXAucG5n-help-tooltip.png). Use tooltips for extra information that the user might need.
-  * You don't have to provide a tooltip for every field. Only add one if it contains useful information.
-  * When writing tooltips, think about what the user needs. Don't just copy-paste API parameter descriptions. If the description doesn't make sense, or has errors, improve it.
-* Placeholder text: n8n can display placeholder text in a field where the user hasn't entered a value. This can help the user know what's expected in that field.
+* Info box（信息框）：出现在字段之间的黄色方框。更多信息请参考 [UI elements | Notice](/connect/create-nodes/build-your-node/reference/node-ui-elements/#notice)。
+  * Info box 用于必要信息，不要过度使用。正因为它出现得少，才更醒目、更能抓住用户的注意力。
+* 参数提示（parameter hint）：显示在用户输入字段下方的一行文字。当用户需要知道某件事、但用 info box 又显得小题大做时使用。
+* 节点提示（node hint）：在输入面板、输出面板或节点详情视图中提供帮助。更多信息请参考 [UI elements | Hints](/connect/create-nodes/build-your-node/reference/node-ui-elements/#hints)。
+* 工具提示（tooltip）：用户把鼠标悬停在 tooltip 图标上时出现的说明文字 ![工具提示图标：灰色圆圈中的问号](/img/x0aXAucG5n-help-tooltip.png)。工具提示用于提供用户可能需要的额外信息。
+  * 不必为每个字段都提供 tooltip。只有包含有用信息时才添加。
+  * 编写 tooltip 时，要从用户需求出发。不要只是复制粘贴 API 参数描述。如果描述说不通或有错误，就改进它。
+* 占位文本（placeholder text）：当用户尚未输入值时，n8n 可以在字段中显示占位文本。这能帮助用户了解该字段期望填什么。
 
-Info boxes, hints, and tooltips can contain links to more information.
+Info box、hint 和 tooltip 都可以包含指向更多信息的链接。
 
-#### Errors <a id="errors"></a>
+#### 错误 <a id="errors"></a>
 
-Make it clear which fields are required.
+要让用户清楚哪些字段是必填的。
 
-Add validation rules to fields if possible. For example, check for valid email patterns if the field expects an email.
+尽量为字段添加校验规则。例如，字段期望填入邮箱时，检查邮箱格式是否有效。
 
-When displaying errors, make sure only the main error message displays in the red error title. More information should go in **Details**.
+显示错误时，确保红色错误标题中只显示主要错误信息。更多信息应放到 **Details** 中。
 
-Refer to [Node Error Handling](/connect/create-nodes/build-your-node/reference/error-handling/) for more information.
+更多信息请参考[节点错误处理](/connect/create-nodes/build-your-node/reference/error-handling/)。
 
-#### Toggles <a id="toggles"></a>
+#### 开关 <a id="toggles"></a>
 
-* Tooltips for binary states should start with something like \*\*Whether to . . . \*\*.
-* You may need a list rather than a toggle:
-  * Use toggles when it's clear what happens in a false state. For example, **Simplify Output?**. The alternative (don't simplify output) is clear.
-  * Use a dropdown list with named options when you need more clarity. For example, **Append?**. What happens if you don't append is unclear (it could be that nothing happens, or information is overwritten, or discarded).
+* 二值状态的 tooltip 应以类似 \*\*Whether to . . . \*\* 的措辞开头。
+* 你可能需要的是下拉列表而不是开关：
+  * 当 false 状态下会发生什么一目了然时，使用开关。例如 **Simplify Output?**——反面（不简化输出）很清楚。
+  * 需要更明确的表达时，使用带命名选项的下拉列表。例如 **Append?**——不追加时会发生什么并不清楚（可能是什么都不做，也可能是覆盖或丢弃信息）。
 
-#### Lists <a id="lists"></a>
+#### 列表 <a id="lists"></a>
 
-* Set default values for lists whenever possible. The default should be the most-used option.
-* Sort list options alphabetically.
-* You can include list option descriptions. Only add descriptions if they provide useful information.
-* If there is an option like **All**, use the word **All**, not shorthand like \*\*\*\*\*.
+* 尽量为列表设置默认值。默认值应是最常用的选项。
+* 列表选项按字母顺序排序。
+* 可以包含列表选项的描述。只有描述确实有用时才添加。
+* 如果存在类似 **All** 的选项，就用 **All** 一词，不要用 \*\*\*\*\* 这类简写。
 
-#### Trigger node inputs <a id="trigger-node-inputs"></a>
+#### 触发器节点输入 <a id="trigger-node-inputs"></a>
 
-When a trigger node has a parameter for specifying which events to trigger on:
+当触发器节点有一个用于指定在哪些事件上触发的参数时：
 
-* Name the parameter **Trigger on**.
-* Don't include a tooltip.
+* 把该参数命名为 **Trigger on**。
+* 不要添加 tooltip。
 
-#### Subtitles <a id="subtitles"></a>
+#### 副标题 <a id="subtitles"></a>
 
-Set subtitles based on the values of the main parameters. For example:
+根据主要参数的取值设置副标题。例如：
 
 ```js
 subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
 ```
 
-#### IDs <a id="ids"></a>
+#### ID <a id="ids"></a>
 
-When performing an operation on a specific record, such as "update a task comment" you need a way to specify which record you want to change.
+对某条特定记录执行操作（例如“更新任务评论”）时，你需要一种方式来指定要修改的是哪条记录。
 
-* Wherever possible, provide two ways to specify a record:
-  * By choosing from a pre-populated list. You can generate this list using the `loadOptions` parameter. Refer to [Base files](/connect/create-nodes/build-your-node/reference/base-files/) for more information.
-  * By entering an ID.
-* Name the field `<Record name> name or ID`. For example, **Workspace Name or ID**. Add a tooltip saying "Choose a name from the list, or specify an ID using an expression." Link to n8n's [Expressions](/build/work-with-data/expressions-versus-data-nodes/) documentation.
-* Build your node so that it can handle users providing more information than required. For example:
-  * If you need a relative path, handle the user pasting in the absolute path.
-  * If the user needs to get an ID from a URL, handle the user pasting in the entire URL.
+* 尽量提供两种指定记录的方式：
+  * 从预填充的列表中选择。你可以使用 `loadOptions` 参数生成该列表。更多信息请参考[基础文件](/connect/create-nodes/build-your-node/reference/base-files/)。
+  * 手动输入 ID。
+* 把字段命名为 `<Record name> name or ID`。例如 **Workspace Name or ID**。添加一个 tooltip：“Choose a name from the list, or specify an ID using an expression.”，并链接到 n8n 的[表达式](/build/work-with-data/expressions-versus-data-nodes/)文档。
+* 构建节点时要能处理用户提供了超出所需信息的情况。例如：
+  * 如果你需要相对路径，要能处理用户粘贴进来的绝对路径。
+  * 如果用户需要从 URL 中获取 ID，要能处理用户粘贴整个 URL 的情况。
 
-#### Dates and timestamps <a id="dates-and-timestamps"></a>
+#### 日期与时间戳 <a id="dates-and-timestamps"></a>
 
-n8n uses [ISO timestamp strings](https://en.wikipedia.org/wiki/ISO_8601) for dates and times. Make sure that any date or timestamp field you add supports all ISO 8601 formats.
+n8n 使用 [ISO 时间戳字符串](https://en.wikipedia.org/wiki/ISO_8601)表示日期和时间。确保你添加的任何日期或时间戳字段都支持所有 ISO 8601 格式。
 
 #### JSON <a id="json"></a>
 
-You should support two ways of specifying the content of a text input that expects JSON:
+对于期望 JSON 的文本输入，你应支持两种指定内容的方式：
 
-* Typing JSON directly into the text input: you need to parse the resulting string into a JSON object.
-* Using an expression that returns JSON.
+* 直接在文本输入中键入 JSON：你需要把得到的字符串解析成 JSON 对象。
+* 使用返回 JSON 的表达式。
 
-#### Node icons <a id="node-icons"></a>
+#### 节点图标 <a id="node-icons"></a>
 
-n8n recommends using an SVG for your node icon, but you can also use PNG. If using PNG, the icon resolution should be 60x60px. Node icons should have a square or near-square aspect ratio.
+n8n 建议节点图标使用 SVG，但也可以使用 PNG。如果使用 PNG，图标分辨率应为 60x60px。节点图标应为正方形或接近正方形的宽高比。
 
 :::note
-**Don't reference Font Awesome**
+**不要引用 Font Awesome**
 
-If you want to use a Font Awesome icon in your node, download and embed the image. Don't set `defaults.color`: it only tints Font Awesome icons, and n8n 3.0 removes it.
+如果你想在节点中使用 Font Awesome 图标，请下载并内嵌该图片。不要设置 `defaults.color`：它只会给 Font Awesome 图标着色，并且 n8n 3.0 已将其移除。
 :::
 
-### Common patterns and exceptions <a id="common-patterns-and-exceptions"></a>
+### 常见模式与例外 <a id="common-patterns-and-exceptions"></a>
 
-This section provides guidance on handling common design patterns, including some edge cases and exceptions to the main standards.
+本节提供处理常见设计模式的指引，包括一些边缘情况和对主要标准的例外。
 
-#### Simplify responses <a id="simplify-responses"></a>
+#### 简化响应 <a id="simplify-responses"></a>
 
-APIs can return a lot of data that isn't useful. Consider adding a toggle that allows users to choose to simplify the response data:
+API 可能返回大量无用的数据。考虑添加一个开关，让用户可以选择简化响应数据：
 
-* Name: **Simplify Response**
-* Description: **Whether to return a simplified version of the response instead of the raw data**
+* Name：**Simplify Response**
+* Description：**Whether to return a simplified version of the response instead of the raw data**
 
-#### Upsert operations <a id="upsert-operations"></a>
+#### Upsert 操作 <a id="upsert-operations"></a>
 
-This should always be a separate operation with:
+它应始终是一个独立的操作，具有：
 
-* Name: **Create or Update**
-* Description: **Create a new record, or update the current one if it already exists (upsert)**
+* Name：**Create or Update**
+* Description：**Create a new record, or update the current one if it already exists (upsert)**
 
-#### Boolean operators <a id="boolean-operators"></a>
+#### 布尔运算符 <a id="boolean-operators"></a>
 
-n8n doesn't have good support for combining boolean operators, such as AND and OR, in the GUI. Whenever possible, provide options for all ANDs or all ORs.
+n8n 的 GUI 对组合布尔运算符（如 AND 和 OR）的支持并不好。尽量让选项要么全用 AND、要么全用 OR。
 
-For example, you have a field called **Must match** to test if values match. Include options to test for **Any** and **All**, as separate options.
+例如，你有一个名为 **Must match** 的字段用于测试取值是否匹配。应把测试 **Any** 和 **All** 作为两个独立的选项提供。
 
-#### Source keys or binary properties <a id="source-keys-or-binary-properties"></a>
+#### Source key 或二进制属性 <a id="source-keys-or-binary-properties"></a>
 
-Binary data is file data, such as spreadsheets or images. In n8n, you need a named key to reference the data. Don't use the terms "binary data" or "binary property" for this field. Instead, use a more descriptive name: **Input data field name** / **Output data field name**.
+二进制数据是文件数据，例如电子表格或图片。在 n8n 中，你需要一个命名键来引用这些数据。不要把这个字段称为"binary data"或"binary property"，而应使用更具描述性的名称：**Input data field name** / **Output data field name**。
 
-## Related resources
+## 相关资源
 
-* [Plan your node](/connect/create-nodes/plan-your-node/)
-* [Choose a node type](/connect/create-nodes/plan-your-node/choose-a-node-type/)
-* [Choose a node building style](/connect/create-nodes/plan-your-node/choose-a-node-building-style/)
-* [Choose node file structure](/connect/create-nodes/plan-your-node/choose-node-file-structure/)
-
+* [规划你的节点](/connect/create-nodes/plan-your-node/)
+* [选择节点类型](/connect/create-nodes/plan-your-node/choose-a-node-type/)
+* [选择节点构建风格](/connect/create-nodes/plan-your-node/choose-a-node-building-style/)
+* [选择节点文件结构](/connect/create-nodes/plan-your-node/choose-node-file-structure/)

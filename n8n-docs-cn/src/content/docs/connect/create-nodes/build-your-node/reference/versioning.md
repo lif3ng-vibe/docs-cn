@@ -1,31 +1,31 @@
 ---
-title: "Versioning"
+title: "版本管理"
 ---
 
 
-n8n supports node versioning. You can make changes to existing nodes without breaking the existing behavior by introducing a new version.
+n8n 支持节点版本管理。你可以通过引入新版本，在不破坏既有行为的前提下对现有节点进行改动。
 
-Be aware of how n8n decides which node version to load:
+请注意 n8n 是如何决定加载哪个节点版本的：
 
-* If a user builds and saves a workflow using version 1, n8n continues to use version 1 in that workflow, even if you create and publish a version 2 of the node.
-* When a user creates a new workflow and browses for nodes, n8n always loads the latest version of the node.
+* 如果用户使用版本 1 构建并保存了工作流，那么即使你创建并发布了节点的版本 2，该工作流仍会继续使用版本 1。
+* 当用户创建新工作流并浏览节点时，n8n 总是加载节点的最新版本。
 
 :::note
-**Versioning type restricted by node style**
+**版本管理方式受节点风格限制**
 
-If you build a node using the declarative style, you can't use full versioning.
+如果你使用声明式（declarative）风格构建节点，则无法使用完整版本管理。
 :::
 
-## Light versioning <a id="light-versioning"></a>
+## 轻量版本管理 <a id="light-versioning"></a>
 
-This is available for all node types.
+这适用于所有节点类型。
 
-One node can contain more than one version, allowing small version increments without code duplication. To use this feature:
+一个节点可以包含多个版本，从而在不重复代码的情况下实现小幅版本递增。要使用这个功能：
 
-1. Change the main `version` parameter to an array, and add your version numbers, including your existing version.
-2. You can then access the version parameter with `@version` in your `displayOptions` in any object (to control which versions n8n displays the object with). You can also query the version from a function using `const nodeVersion = this.getNode().typeVersion;`.
+1. 把主 `version` 参数改为数组，并添加你的版本号，包括现有版本。
+2. 然后你就可以在任何对象的 `displayOptions` 中用 `@version` 访问版本参数（用于控制 n8n 在哪些版本下显示该对象）。你也可以在函数中用 `const nodeVersion = this.getNode().typeVersion;` 查询版本。
 
-As an example, say you want to add versioning to the NasaPics node from the [Declarative node tutorial](/connect/create-nodes/build-your-node/tutorial-build-a-declarative-style-node/), then configure a resource so that n8n only displays it in version 2 of the node. In your base `NasaPics.node.ts` file:
+举个例子，假设你想给[声明式节点教程](/connect/create-nodes/build-your-node/tutorial-build-a-declarative-style-node/)中的 NasaPics 节点加上版本管理，然后配置一个 resource，让 n8n 只在节点的版本 2 中显示它。在你的基础文件 `NasaPics.node.ts` 中：
 
 ```js
 {
@@ -50,13 +50,13 @@ As an example, say you want to add versioning to the NasaPics node from the [Dec
 }
 ```
 
-## Feature-based versioning <a id="feature-based-versioning"></a>
+## 基于特性的版本管理 <a id="feature-based-versioning"></a>
 
-Feature flags let you control parameter visibility and execution logic based on named features tied to node versions.
+特性标志（feature flags）让你能够基于与节点版本绑定的命名特性，来控制参数的可见性和执行逻辑。
 
-### Defining features <a id="defining-features"></a>
+### 定义特性 <a id="defining-features"></a>
 
-Add a `features` object to your node type description. Each feature uses `@version` conditions to specify which versions enable it:
+在节点类型描述中添加一个 `features` 对象。每个特性都通过 `@version` 条件来指定哪些版本启用它：
 
 ```js
 {
@@ -70,11 +70,11 @@ Add a `features` object to your node type description. Each feature uses `@versi
 }
 ```
 
-Available conditions: `gte`, `lte`, `gt`, `lt`. Pass a plain version number to match a specific version.
+可用条件：`gte`、`lte`、`gt`、`lt`。传入普通版本号即可匹配特定版本。
 
-### Using `@feature` in `displayOptions` <a id="using-feature-in-displayoptions"></a>
+### 在 `displayOptions` 中使用 `@feature` <a id="using-feature-in-displayoptions"></a>
 
-Use `@feature` in `displayOptions` to control parameter visibility based on feature flags:
+在 `displayOptions` 中使用 `@feature`，即可基于特性标志控制参数的可见性：
 
 ```js
 {
@@ -89,7 +89,7 @@ Use `@feature` in `displayOptions` to control parameter visibility based on feat
 }
 ```
 
-To show a parameter when a feature is **not** enabled, use the condition syntax:
+要在特性**未**启用时显示参数，请使用条件语法：
 
 ```js
 displayOptions: {
@@ -99,7 +99,7 @@ displayOptions: {
 }
 ```
 
-You can combine `@feature` with other display conditions:
+你可以把 `@feature` 与其他显示条件组合使用：
 
 ```js
 displayOptions: {
@@ -110,9 +110,9 @@ displayOptions: {
 }
 ```
 
-### Checking features in code <a id="checking-features-in-code"></a>
+### 在代码中检查特性 <a id="checking-features-in-code"></a>
 
-Use `this.isNodeFeatureEnabled()` in execution contexts (such as `IExecuteFunctions` or `IWebhookFunctions`):
+在执行上下文（如 `IExecuteFunctions` 或 `IWebhookFunctions`）中使用 `this.isNodeFeatureEnabled()`：
 
 ```js
 if (this.isNodeFeatureEnabled('useNewApi')) {
@@ -122,19 +122,18 @@ if (this.isNodeFeatureEnabled('useNewApi')) {
 }
 ```
 
-## Full versioning <a id="full-versioning"></a>
+## 完整版本管理 <a id="full-versioning"></a>
 
-This isn't available for declarative-style nodes.
+这不适用于声明式风格的节点。
 
-As an example, refer to the [Mattermost node](https://github.com/n8n-io/n8n/tree/master/packages/nodes-base/nodes/Mattermost).
+示例可参考 [Mattermost node](https://github.com/n8n-io/n8n/tree/master/packages/nodes-base/nodes/Mattermost)。
 
-Full versioning summary:
+完整版本管理要点：
 
-* The base node file should extend `NodeVersionedType` instead of `INodeType`.
-* The base node file should contain a description including the `defaultVersion` (usually the latest), other basic node metadata such as name, and a list of versions. It shouldn't contain any node functionality.
-* n8n recommends using `v1`, `v2`, and so on, for version folder names.
+* 基础节点文件应继承 `NodeVersionedType`，而不是 `INodeType`。
+* 基础节点文件应包含一个描述，其中包括 `defaultVersion`（通常是最新版本）、名称等其他基础节点元数据，以及版本列表。它不应包含任何节点功能。
+* n8n 建议使用 `v1`、`v2` 等作为版本文件夹名。
 
-## Related resources
+## 相关资源
 
-* [Node building reference](/connect/create-nodes/build-your-node/reference/)
-
+* [节点构建参考](/connect/create-nodes/build-your-node/reference/)

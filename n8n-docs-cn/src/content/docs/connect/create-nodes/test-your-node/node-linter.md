@@ -1,52 +1,51 @@
 ---
-title: "Node linter"
+title: "节点 linter"
 ---
 
 
-n8n's node linter, [`@n8n/eslint-plugin-community-nodes`](https://github.com/n8n-io/n8n/tree/master/packages/%40n8n/eslint-plugin-community-nodes), statically analyzes ("lints") the source code of n8n nodes and credentials in community packages. The linter detects issues and automatically fixes them to help you follow best practices.
+n8n 的节点 linter [`@n8n/eslint-plugin-community-nodes`](https://github.com/n8n-io/n8n/tree/master/packages/%40n8n/eslint-plugin-community-nodes) 会对社区包中 n8n 节点和凭据的源代码做静态分析（即"lint"）。它会发现问题并自动修复，帮助你遵循最佳实践。
 
-`@n8n/eslint-plugin-community-nodes` contains a [collection of rules](https://github.com/n8n-io/n8n/tree/master/packages/%40n8n/eslint-plugin-community-nodes#rules) for node files (`*.node.ts`), credential files (`*.credentials.ts`), and the `package.json` of a community package.
+`@n8n/eslint-plugin-community-nodes` 针对节点文件（`*.node.ts`）、凭据文件（`*.credentials.ts`）以及社区包的 `package.json` 提供了一套[规则集合](https://github.com/n8n-io/n8n/tree/master/packages/%40n8n/eslint-plugin-community-nodes#rules)。
 
-## Setup <a id="setup"></a>
+## 配置 <a id="setup"></a>
 
-If using the [n8n node starter](https://github.com/n8n-io/n8n-nodes-starter): Run `npm install` in the starter project to install all dependencies. Once the installation finishes, the linter is available to you.
+如果使用 [n8n node starter](https://github.com/n8n-io/n8n-nodes-starter)：在起步项目中运行 `npm install` 安装全部依赖。安装完成后即可使用 linter。
 
-If using VS Code, install the [ESLint VS Code extension](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint). For other IDEs, refer to their ESLint integrations.
+如果使用 VS Code，请安装 [ESLint VS Code 扩展](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)。其他 IDE 请参考它们各自的 ESLint 集成方式。
 
 :::note
-**Don't edit the configuration file**
+**不要修改配置文件**
 
-[`eslint.config.mjs`](https://github.com/n8n-io/n8n-nodes-starter/blob/master/eslint.config.mjs) contains the ESLint configuration provided by [`@n8n/node-cli`](https://www.npmjs.com/package/@n8n/node-cli). Don't edit this file.
+[`eslint.config.mjs`](https://github.com/n8n-io/n8n-nodes-starter/blob/master/eslint.config.mjs) 中包含由 [`@n8n/node-cli`](https://www.npmjs.com/package/@n8n/node-cli) 提供的 ESLint 配置。不要编辑这个文件。
 :::
 
-## Usage <a id="usage"></a>
+## 使用 <a id="usage"></a>
 
-You can use the linter in a community package or in the main n8n repository.
+你可以在社区包或 n8n 主仓库中使用 linter。
 
-### Linting <a id="linting"></a>
+### Lint 检查 <a id="linting"></a>
 
-In a community package, the linter runs automatically after installing dependencies and before publishing the package to npm. In the [main n8n repository](https://github.com/n8n-io/n8n), the linter runs automatically using GitHub Actions whenever you push to your pull request.
+在社区包中，linter 会在安装依赖之后、把包发布到 npm 之前自动运行。在 [n8n 主仓库](https://github.com/n8n-io/n8n)中，每当你向 pull request 推送代码，linter 都会通过 GitHub Actions 自动运行。
 
-In both cases, VS Code lints in the background as you work on your project. Hover over a detected issue to see a full description of the linting and a link to further information.
+两种情况下，你处理项目时 VS Code 都会在后台执行 lint。把鼠标悬停在发现的问题上，可以查看 lint 的完整描述和进一步信息的链接。
 
-You can also run the linter manually:
+你也可以手动运行 linter：
 
-* Run `npm run lint` to lint and view detected issues in your console.
-* Run `npm run lint:fix` to lint and automatically fix issues. The linter fixes violations of rules [marked as automatically fixable](https://github.com/n8n-io/n8n/tree/master/packages/%40n8n/eslint-plugin-community-nodes#rules).
+* 运行 `npm run lint` 进行 lint 并在控制台查看发现的问题。
+* 运行 `npm run lint:fix` 进行 lint 并自动修复问题。linter 会修复[被标记为可自动修复](https://github.com/n8n-io/n8n/tree/master/packages/%40n8n/eslint-plugin-community-nodes#rules)的规则违规。
 
-Both commands can run in the root directory of your community package, or in `/packages/nodes-base/` in the main repository.
+这两个命令都可以在社区包的根目录，或主仓库的 `/packages/nodes-base/` 中运行。
 
-### Exceptions <a id="exceptions"></a>
+### 例外 <a id="exceptions"></a>
 
-Instead of fixing a rule violation, you can also make an exception for it, so the linter doesn't flag it.
+除了修复规则违规，你也可以为它设置例外，让 linter 不再标记它。
 
-To make a lint exception from VS Code: hover over the issue and click on `Quick fix` (or `cmd+.` in macOS) and select **Disable {rule} for this line**. Only disable rules for a line where you have good reason to. If you think the linter is incorrectly reporting an issue, please [report it in the n8n repository](https://github.com/n8n-io/n8n/issues).
+在 VS Code 中设置 lint 例外：把鼠标悬停在问题上，点击 `Quick fix`（macOS 上是 `cmd+.`），然后选择 **Disable {rule} for this line**。只在确有充分理由时才对某一行禁用规则。如果你认为 linter 误报了问题，请[在 n8n 仓库中报告](https://github.com/n8n-io/n8n/issues)。
 
-To add a lint exception to a single file, add a code comment. Refer to the [ESLint documentation](https://eslint.org/docs/latest/use/configure/rules#disabling-rules) for more guidance.
+要为单个文件添加 lint 例外，可以添加代码注释。更多指引请参考 [ESLint 文档](https://eslint.org/docs/latest/use/configure/rules#disabling-rules)。
 
-## Related resources
+## 相关资源
 
-* [Test your node](/connect/create-nodes/test-your-node/)
-* [Run your node locally](/connect/create-nodes/test-your-node/run-your-node-locally/)
-* [Troubleshooting](/connect/create-nodes/test-your-node/troubleshooting/)
-
+* [测试你的节点](/connect/create-nodes/test-your-node/)
+* [在本地运行你的节点](/connect/create-nodes/test-your-node/run-your-node-locally/)
+* [故障排查](/connect/create-nodes/test-your-node/troubleshooting/)

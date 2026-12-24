@@ -1,31 +1,31 @@
 ---
-title: "Idempotency"
-description: "Retry an n8n public API POST with an Idempotency-Key header."
+title: "幂等性"
+description: "使用 Idempotency-Key 请求头重试 n8n 公共 API 的 POST 请求。"
 ---
 
 
-Retry an n8n public API POST with an Idempotency-Key header.
+使用 `Idempotency-Key` 请求头重试 n8n 公共 API 的 POST 请求。
 
-Send an `Idempotency-Key` header on a public API POST so a retry returns the first successful response instead of running the request again.
+在公共 API 的 POST 请求中带上 `Idempotency-Key` 请求头，重试时就会返回第一次成功响应，而不是再次运行请求。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Idempotency for the n8n API is available from n8n 2.45.0 on:
+n8n API 的幂等性自 n8n 2.45.0 起在以下环境可用：
 
-* **n8n Cloud:** Starter, Pro, Enterprise
-* **Self-hosted:** All editions
+* **n8n Cloud**：Starter、Pro、企业版
+* **自托管**：所有版本（edition）
 
-It isn't available on the free trial.
+免费试用不支持。
 :::
 
-The header is optional. If you leave it off, each POST runs as usual.
+该请求头是可选的。如果不带，每个 POST 会照常运行。
 
-## Send an idempotency key
+## 发送幂等键
 
-Set the `Idempotency-Key` header on the first POST, and send that same header again when you retry. Use a new key for each distinct request. A version 4 UUID is a safe choice. n8n doesn't require that format.
+在第一个 POST 上设置 `Idempotency-Key` 请求头，重试时再次发送相同的请求头。每个不同的请求使用一个新键。版本 4 的 UUID 是一个稳妥的选择。n8n 并不强制要求这种格式。
 
-The value must be from 1 to 128 visible ASCII characters: letters, digits, and symbols, with no spaces. n8n ignores spaces before and after the key. An empty value, or a value that's only spaces, is the same as leaving the header off.
+值必须是 1 到 128 个可见 ASCII 字符：字母、数字和符号，不能有空格。n8n 会忽略键前后的空格。空值或只有空格的值等同于不带该请求头。
 
 ```shell
 curl -X POST \
@@ -37,33 +37,33 @@ curl -X POST \
   -d '<workflow-json>'
 ```
 
-Replace `<workflow-json>` with the workflow body. Refer to [Authentication](/connect/n8n-api/authentication/) for how to create the API key.
+将 `<workflow-json>` 替换为工作流请求体。如何创建 API 密钥参阅[身份验证](/connect/n8n-api/authentication/)。
 
-A key that's too long, or that contains a space or another disallowed character, returns `400` and doesn't create the resource. The message is `Idempotency-Key must be 1 to 128 visible ASCII characters.`
+键过长，或包含空格及其他不允许的字符时，会返回 `400` 且不会创建资源。错误信息为 `Idempotency-Key must be 1 to 128 visible ASCII characters.`
 
-## Requests that use the key
+## 使用该键的请求
 
-n8n uses the header on POST requests that create something or start work, such as creating a workflow or calling `POST /api/v1/executions/<execution-id>/retry`. The [endpoint reference](/connect/n8n-api/api-reference/) shows the header on each POST that accepts it.
+n8n 会在创建内容或启动工作的 POST 请求上使用该请求头，例如创建工作流，或调用 `POST /api/v1/executions/<execution-id>/retry`。[端点参考](/connect/n8n-api/api-reference/)会在每个接受它的 POST 上标注该请求头。
 
-n8n ignores the header for `GET`, `PUT`, `PATCH`, and `DELETE`.
+n8n 会忽略 `GET`、`PUT`、`PATCH` 和 `DELETE` 上的该请求头。
 
-## How long n8n keeps the response
+## n8n 保留响应多久
 
-n8n keeps the first successful response for 12 hours from when you send the key. A retry inside that window returns that response and doesn't run the POST again.
+n8n 会将第一次成功响应保留 12 小时（自你发送该键起算）。在此窗口内重试会返回该响应，不会再次运行 POST。
 
-After 12 hours, the same key runs the POST again and can create a duplicate. Send a new key for the next operation.
+12 小时后，相同的键会再次运行 POST，可能创建重复资源。下一次操作请发送新键。
 
-Keys belong to the user, not to one API key. Two API keys for the same user share stored responses. The same key from a different user is a separate request.
+键属于用户，而不是某个 API 密钥。同一用户的两个 API 密钥共享已存储的响应。不同用户使用相同的键则视为另一个请求。
 
-## Retry the same request
+## 重试相同的请求
 
-Send the same key with the same path, query string, and body again, including the order of the JSON fields and any spaces. A match returns the same status code and JSON body as the first response.
+再次发送相同的键，并保证路径、查询字符串和请求体完全一致，包括 JSON 字段的顺序和空格。匹配成功时，返回与第一次响应相同的状态码和 JSON 响应体。
 
-A POST that returns a file isn't covered. Retrying it runs the request again.
+返回文件的 POST 不适用此机制。重试它会再次运行请求。
 
-### Same key, different request
+### 相同的键，不同的请求
 
-If the path, query string, or body differs, n8n returns `422` and doesn't run the POST:
+如果路径、查询字符串或请求体不同，n8n 会返回 `422`，且不运行 POST：
 
 ```json
 {
@@ -71,11 +71,11 @@ If the path, query string, or body differs, n8n returns `422` and doesn't run th
 }
 ```
 
-Send a new key for the changed request. The first resource stays unchanged.
+对变更后的请求发送新键。第一个资源保持不变。
 
-### Request still in progress
+### 请求仍在进行中
 
-If the first request hasn't finished, n8n returns `409`:
+如果第一个请求尚未完成，n8n 会返回 `409`：
 
 ```json
 {
@@ -83,25 +83,24 @@ If the first request hasn't finished, n8n returns `409`:
 }
 ```
 
-Wait, then send the same key and the same request again. Two requests at the same time with one key don't create two resources. One request finishes the work. The other receives `409`, or the first response if that request has already finished.
+请等待，然后再次发送相同的键和相同的请求。同一时间用同一个键发两个请求不会创建两个资源：一个请求完成工作，另一个收到 `409`；如果第一个请求已经完成，后者会收到第一次的响应。
 
-## When the request fails
+## 请求失败时
 
-If the POST fails, n8n doesn't keep that response. A retry with the same key and the same request runs the POST again.
+POST 失败时，n8n 不会保留该响应。用相同的键和相同的请求重试会再次运行 POST。
 
-If the first POST returns `400` because the body is invalid, correct the body and send the same key again.
+如果第一个 POST 因请求体无效而返回 `400`，请修正请求体后再次发送相同的键。
 
-## Limits of an idempotency key
+## 幂等键的限制
 
-The idempotency header applies only to public API endpoints at `/api/v1`.
+幂等请求头只作用于 `/api/v1` 下的公共 API 端点。
 
-## Related resources
+## 相关资源
 
 * [n8n API](/connect/n8n-api/)
-* [Authentication](/connect/n8n-api/authentication/)
-* [Pagination](/connect/n8n-api/pagination/)
-* [Rate limits](/connect/n8n-api/rate-limits/)
-* [Execution limits and usage](/connect/n8n-api/execution-limits/)
-* [Use an API playground](/connect/n8n-api/use-an-api-playground/)
-* [Endpoint reference](/connect/n8n-api/api-reference/)
-
+* [身份验证](/connect/n8n-api/authentication/)
+* [分页](/connect/n8n-api/pagination/)
+* [速率限制](/connect/n8n-api/rate-limits/)
+* [执行限制与用量](/connect/n8n-api/execution-limits/)
+* [使用 API 演练场](/connect/n8n-api/use-an-api-playground/)
+* [端点参考](/connect/n8n-api/api-reference/)

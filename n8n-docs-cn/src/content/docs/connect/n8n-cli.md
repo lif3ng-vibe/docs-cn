@@ -1,46 +1,46 @@
 ---
 title: "n8n CLI"
-description: "n8n CLI is a lightweight client for interacting with n8n programmatically through the Public API."
+description: "n8n CLI 是一个轻量级客户端，用于通过公共 API 以编程方式与 n8n 交互。"
 ---
 
 
-n8n CLI is a lightweight client for interacting with n8n programmatically through the Public API.
+n8n CLI 是一个轻量级客户端，用于通过公共 API 以编程方式与 n8n 交互。
 
-**n8n CLI** is a lightweight command-line client that communicates with a running n8n instance through the [n8n API](/connect/n8n-api/). It can run from any machine with network access and authenticates using an API key.
+**n8n CLI** 是一个轻量级命令行客户端，通过 [n8n API](/connect/n8n-api/) 与运行中的 n8n 实例通信。它可以在任何有网络访问权限的机器上运行，并使用 API 密钥进行身份验证。
 
-Use the API CLI to:
+可以使用 API CLI 来：
 
-* List and inspect workflows
-* Create a workflow from JSON
-* Check recent executions
-* Create a credential
-* Manage projects
+* 列出和查看工作流
+* 从 JSON 创建工作流
+* 查看最近的执行
+* 创建凭据
+* 管理项目
 
-All operations respect the permissions of the user and the scope of the API key.
+所有操作都会遵循用户的权限和 API 密钥的权限范围（scope）。
 
-## n8n CLI versus server CLI <a id="n8n-cli-versus-server-cli"></a>
+## n8n CLI 与服务器 CLI 的对比 <a id="n8n-cli-versus-server-cli"></a>
 
-If you need to manage your n8n instance (backups, license management, emergency resets), see the [Server CLI](/deploy/host-n8n/configure-n8n/use-the-command-line/), a built-in tool that runs on the same machine as n8n.
+如果你需要管理 n8n 实例（备份、许可证管理、紧急重置），请查看[服务器 CLI](/deploy/host-n8n/configure-n8n/use-the-command-line/)——一个与 n8n 运行在同一台机器上的内置工具。
 
-| Aspect                   | n8n CLI                                | Server CLI                               |
-| ------------------------ | -------------------------------------- | ---------------------------------------- |
-| **Runs from**            | Any machine with network access        | Same machine as n8n                      |
-| **Authentication**       | API key                                | Direct database access                   |
-| **Requires n8n running** | Yes                                    | No (not required for most operations)    |
-| **Best for**             | Developers, integrations, AI agents    | Instance operators, backups, emergencies |
-| **Permissions**          | Respects user roles and API key scopes | Bypasses access control                  |
+| 维度                       | n8n CLI                     | 服务器 CLI                          |
+| ------------------------ | --------------------------- | -------------------------------- |
+| **运行位置**                 | 任何有网络访问权限的机器                | 与 n8n 同一台机器                      |
+| **身份验证**                 | API 密钥                      | 直接访问数据库                          |
+| **是否要求 n8n 运行中**         | 是                           | 否（大多数操作不要求）                      |
+| **最适合**                  | 开发者、集成、AI 智能体               | 实例运维人员、备份、紧急情况                   |
+| **权限**                   | 遵循用户角色和 API 密钥权限范围          | 绕过访问控制                           |
 
-## Install n8n-cli <a id="install-n8n-cli"></a>
+## 安装 n8n-cli <a id="install-n8n-cli"></a>
 
 ```bash
-# Use directly with npx (zero install) <a id="use-directly-with-npx-zero-install"></a>
+# 使用 npx 直接运行（零安装） <a id="use-directly-with-npx-zero-install"></a>
 npx @n8n/cli workflow list
 
-# Or install globally <a id="or-install-globally"></a>
+# 或全局安装 <a id="or-install-globally"></a>
 npm install -g @n8n/cli
 ```
 
-## Connect to your instance <a id="connect-to-your-instance"></a>
+## 连接到你的实例 <a id="connect-to-your-instance"></a>
 
 ```bash
 n8n-cli config set-url https://your-instance.n8n.cloud
@@ -48,128 +48,128 @@ n8n-cli config set-api-key YOUR_API_KEY
 n8n-cli config show
 ```
 
-* The configuration is saved to `~/.n8n-cli/config.json` with restricted file permissions (`0600`).
-* Get your API key from **n8n > Instance settings > n8n API**
+* 配置会保存到 `~/.n8n-cli/config.json`，文件权限受限（`0600`）。
+* 在 **n8n > 实例设置 > n8n API** 中获取你的 API 密钥
 
-Alternatively, skip the configuration file and use environment variables:
+也可以跳过配置文件，改用环境变量：
 
 ```bash
 export N8N_URL=https://your-instance.n8n.cloud
 export N8N_API_KEY=your_api_key
 ```
 
-## Inline flags <a id="inline-flags"></a>
+## 内联标志 <a id="inline-flags"></a>
 
 ```bash
 n8n-cli --url=https://my-n8n.app.n8n.cloud --api-key=n8n_api_xxxxx workflow list
 ```
 
-### Resolution order <a id="resolution-order"></a>
+### 解析顺序 <a id="resolution-order"></a>
 
-1. Command-line flags (`--url`, `--api-key`)
-2. Environment variables (`N8N_URL`, `N8N_API_KEY`)
-3. Config file (`~/.n8n-cli/config.json`)
+1. 命令行标志（`--url`、`--api-key`）
+2. 环境变量（`N8N_URL`、`N8N_API_KEY`）
+3. 配置文件（`~/.n8n-cli/config.json`）
 
-## Commands <a id="commands"></a>
+## 命令 <a id="commands"></a>
 
-Every command supports `--help` for detailed usage.
+每个命令都支持 `--help` 查看详细用法。
 
-| Topic               | Commands                                                                                           |
+| 主题                  | 命令                                                                                                 |
 | ------------------- | -------------------------------------------------------------------------------------------------- |
-| `workflow`          | `list`, `get`, `create`, `update`, `delete`, `activate`, `deactivate`, `tags`, `transfer`          |
-| `execution`         | `list`, `get`, `retry`, `stop`, `delete`                                                           |
-| `credential`        | `list`, `get`, `schema`, `create`, `delete`, `transfer`                                            |
-| `project`           | `list`, `get`, `create`, `update`, `delete`, `members`, `add-member`, `remove-member`              |
-| `tag`               | `list`, `create`, `update`, `delete`                                                               |
-| `variable`          | `list`, `create`, `update`, `delete`                                                               |
-| `data-table`        | `list`, `get`, `create`, `delete`, `rows`, `add-rows`, `update-rows`, `upsert-rows`, `delete-rows` |
-| `user`              | `list`, `get`                                                                                      |
-| `config`            | `set-url`, `set-api-key`, `show`                                                                   |
+| `workflow`          | `list`、`get`、`create`、`update`、`delete`、`activate`、`deactivate`、`tags`、`transfer`                  |
+| `execution`         | `list`、`get`、`retry`、`stop`、`delete`                                                               |
+| `credential`        | `list`、`get`、`schema`、`create`、`delete`、`transfer`                                                 |
+| `project`           | `list`、`get`、`create`、`update`、`delete`、`members`、`add-member`、`remove-member`                     |
+| `tag`               | `list`、`create`、`update`、`delete`                                                                  |
+| `variable`          | `list`、`create`、`update`、`delete`                                                                  |
+| `data-table`        | `list`、`get`、`create`、`delete`、`rows`、`add-rows`、`update-rows`、`upsert-rows`、`delete-rows`         |
+| `user`              | `list`、`get`                                                                                       |
+| `config`            | `set-url`、`set-api-key`、`show`                                                                     |
 | `source-control`    | `pull`                                                                                             |
-| `package (preview)` | `export`, `import`, `import-selection`                                                             |
+| `package (preview)` | `export`、`import`、`import-selection`                                                               |
 | `skill`             | `install`                                                                                          |
-| `audit`             | (top-level)                                                                                        |
-| `login` / `logout`  | (top-level)                                                                                        |
+| `audit`             | （顶层命令）                                                                                             |
+| `login` / `logout`  | （顶层命令）                                                                                             |
 
-## Output formats <a id="output-formats"></a>
+## 输出格式 <a id="output-formats"></a>
 
-All commands support three output formats via `--format`:
+所有命令都通过 `--format` 支持三种输出格式：
 
-| Format  | Flag                       | Use when                                |
-| ------- | -------------------------- | --------------------------------------- |
-| Table   | -`-format=table` (default) | You want human-readable terminal output |
-| JSON    | `--format=json`            | Piping to jq, programmatic use          |
-| ID-only | `--format=id-only`         | Piping to xargs, scripting              |
+| 格式      | 标志                         | 适用场景                |
+| ------- | -------------------------- | ------------------- |
+| 表格      | -`-format=table`（默认）       | 需要人类可读的终端输出         |
+| JSON    | `--format=json`            | 管道传给 jq、程序化使用       |
+| 仅 ID    | `--format=id-only`         | 管道传给 xargs、编写脚本     |
 
-### Examples <a id="examples"></a>
+### 示例 <a id="examples"></a>
 
-* Human-readable table
+* 人类可读的表格
 
   ```bash
   n8n-cli workflow list
   ```
-* JSON for scripts
+* 供脚本使用的 JSON
 
   ```bash
   n8n-cli workflow list --format=json | jq '.[] | select(.active) | .id'
   ```
-* Pipe IDs into another command
+* 将 ID 管道传给另一个命令
 
   ```bash
   n8n-cli workflow list --format=id-only | xargs -I{} n8n-cli workflow deactivate {}
   ```
 
-## Use as skill with Claude Code <a id="use-as-skill-with-claude-code"></a>
+## 作为技能（skill）与 Claude Code 配合使用 <a id="use-as-skill-with-claude-code"></a>
 
-Install the skill so Claude always knows how to use n8n-cli:
+安装该技能，让 Claude 始终知道如何使用 n8n-cli：
 
 ```bash
 n8n-cli skill install --global
 ```
 
-Then in Claude Code, type `/n8n-cli` to load it. Claude can now create, update, and manage workflows on your behalf without requiring an MCP.
+然后在 Claude Code 中输入 `/n8n-cli` 即可加载它。此后 Claude 无需 MCP 就能代表你创建、更新和管理工作流。
 
-## Examples <a id="examples"></a>
+## 示例 <a id="examples"></a>
 
-### List and inspect workflows <a id="list-and-inspect-workflows"></a>
+### 列出和查看工作流 <a id="list-and-inspect-workflows"></a>
 
 ```bash
 n8n-cli workflow list
 n8n-cli workflow get <id>
 ```
 
-### Create a workflow from JSON <a id="create-a-workflow-from-json"></a>
+### 从 JSON 创建工作流 <a id="create-a-workflow-from-json"></a>
 
 ```bash
 cat workflow.json | n8n-cli workflow create --stdin
 ```
 
-### Check recent executions <a id="check-recent-executions"></a>
+### 查看最近的执行 <a id="check-recent-executions"></a>
 
 ```bash
 n8n-cli execution list --status=error --limit=10
 ```
 
-### Create a credential <a id="create-a-credential"></a>
+### 创建凭据 <a id="create-a-credential"></a>
 
 ```bash
 n8n-cli credential schema gmailOAuth2  # see required fields first
 n8n-cli credential create --type=gmailOAuth2 --name='My Gmail' --file=cred.json
 ```
 
-### Manage projects <a id="manage-projects"></a>
+### 管理项目 <a id="manage-projects"></a>
 
 ```bash
 n8n-cli project create --name="My Project"
 n8n-cli workflow transfer <id> --project=<projectId>
 ```
 
-### Export and import packages <a id="export-and-import-packages"></a>
+### 导出和导入包 <a id="export-and-import-packages"></a>
 
 :::note
-**Preview status**
+**预览状态**
 
-The `package` command is in Preview and may change in future releases.
+`package` 命令目前处于预览（Preview）阶段，后续版本可能发生变化。
 :::
 
 ```bash
@@ -180,14 +180,13 @@ n8n-cli package import --file=export.n8np --project-id=<project-id> --conflict-p
 n8n-cli package import --file=export.n8np --project-id=<project-id> --data-table-schema-conflict-policy=overwrite-non-destructive
 ```
 
-See [n8n packages](/build/manage-workflows/n8n-packages/) for what makes up a package, and [Import a package](/build/manage-workflows/n8n-packages/import-a-package/) for every available flag.
+包的构成参阅 [n8n packages](/build/manage-workflows/n8n-packages/)，所有可用标志参阅[导入包](/build/manage-workflows/n8n-packages/import-a-package/)。
 
-## Related resources
+## 相关资源
 
-* [Connect](/connect/readme/)
+* [连接](/connect/readme/)
 * [n8n API](/connect/n8n-api/)
-* [Connect to n8n MCP server](/connect/connect-to-n8n-mcp-server/)
+* [连接 n8n MCP 服务器](/connect/connect-to-n8n-mcp-server/)
 * [Workflow SDK](/connect/workflow-sdk/)
-* [Connect to the n8n docs MCP server](/connect/connect-to-n8n-docs-mcp-server/)
-* [Create nodes](/connect/create-nodes/)
-
+* [连接 n8n 文档 MCP 服务器](/connect/connect-to-n8n-docs-mcp-server/)
+* [创建节点](/connect/create-nodes/)

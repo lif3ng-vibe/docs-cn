@@ -1,36 +1,36 @@
 ---
-title: "Quickstart"
-description: "Write an n8n workflow as TypeScript code, check it with the n8n MCP server, and create it on your instance."
+title: "快速开始"
+description: "将 n8n 工作流编写为 TypeScript 代码，用 n8n MCP 服务器检查它，并在你的实例上创建它。"
 ---
 
 
-Write an n8n workflow as TypeScript code, check it with the n8n MCP server, and create it on your instance.
+将 n8n 工作流编写为 TypeScript 代码，用 n8n MCP 服务器检查它，并在你的实例上创建它。
 
-In this tutorial you write a workflow file with the [Workflow SDK](/connect/workflow-sdk/), check it with `validate_workflow`, and save it to your instance with `create_workflow_from_code`.
+在本教程中，你会用 [Workflow SDK](/connect/workflow-sdk/) 编写一个工作流文件，用 `validate_workflow` 检查它，并用 `create_workflow_from_code` 将它保存到你的实例。
 
 :::note
-**Prompt for coding agents**
+**给编程智能体的提示词**
 
-Connect to the n8n MCP server, call `get_workflow_sdk_reference`, then write a Workflow SDK file for the workflow described below. Call `validate_workflow` with the full code, fix every error the `hint` points to, then call `create_workflow_from_code` and return the workflow URL.
+连接 n8n MCP 服务器，调用 `get_workflow_sdk_reference`，然后为下文描述的工作流编写一个 Workflow SDK 文件。用完整代码调用 `validate_workflow`，修复 `hint` 指出的每一个错误，然后调用 `create_workflow_from_code` 并返回工作流 URL。
 :::
 
-## What you will need
+## 你需要准备什么
 
-* An n8n instance with [MCP access enabled](/connect/connect-to-n8n-mcp-server/#enabling-mcp-access) and an MCP client connected to it. The [client connection examples](/connect/connect-to-n8n-mcp-server/mcp-client-examples/) cover Claude Code, Claude Desktop, and Cursor.
-* No local install. The instance parses the code.
+* 一个已[启用 MCP 访问](/connect/connect-to-n8n-mcp-server/#enabling-mcp-access)的 n8n 实例，以及一个已连接的 MCP 客户端。[客户端连接示例](/connect/connect-to-n8n-mcp-server/mcp-client-examples/)涵盖 Claude Code、Claude Desktop 和 Cursor。
+* 无需本地安装。代码由实例解析。
 
-## What you will learn
+## 你将学到什么
 
-* The shape of a Workflow SDK file.
-* How to check code before you create a workflow.
-* How to add a branch.
+* Workflow SDK 文件的结构。
+* 在创建工作流之前如何检查代码。
+* 如何添加分支。
 
-**Step 1**
+**第 1 步**
 
 
-## Write the workflow file
+## 编写工作流文件
 
-Create `github-stars.ts` with this content. It has a manual trigger, one HTTP Request node, and one Edit Fields (Set) node:
+创建内容如下的 `github-stars.ts`。它包含一个手动触发器、一个 HTTP Request 节点和一个 Edit Fields (Set) 节点：
 
 ```typescript
 import { workflow, node, trigger, expr } from '@n8n/workflow-sdk';
@@ -73,40 +73,40 @@ export default workflow('github-stars', 'GitHub stars')
   .to(keepStars);
 ```
 
-Three rules to keep in mind:
+请记住三条规则：
 
-* Declare every node first, then compose the workflow at the end.
-* Use the node type id and the `version` the editor uses. `search_nodes` and `get_node_types` on the MCP server return them.
-* Wrap expressions in `expr()`. The text inside is the same as in the editor.
+* 先声明每个节点，最后再组装工作流。
+* 使用编辑器所用的节点类型 id 和 `version`。MCP 服务器上的 `search_nodes` 和 `get_node_types` 会返回它们。
+* 用 `expr()` 包裹表达式。里面的文本与编辑器中的写法相同。
 
-**Step 2**
+**第 2 步**
 
 
-## Check the code
+## 检查代码
 
-Ask your MCP client to call `validate_workflow` with the full file as the `code` parameter. A valid file returns:
+让 MCP 客户端以完整文件作为 `code` 参数调用 `validate_workflow`。有效的文件会返回：
 
 ```json
 { "valid": true, "nodeCount": 3 }
 ```
 
-If `valid` is `false`, the response has an `errors` list and often a `hint`. Fix what the hint says and run the tool again. Common causes are a missing `export default`, a wrong node `version`, or a parameter that the node doesn't have.
+如果 `valid` 为 `false`，响应中会有 `errors` 列表，通常还有一条 `hint`。按提示修复后重新运行该工具。常见原因包括缺少 `export default`、节点 `version` 错误，或节点不存在某个参数。
 
-**Step 3**
-
-
-## Create the workflow
-
-Call `create_workflow_from_code` with the same `code`. The response has the `workflowId` and a `url`. Open the URL, run the workflow once from the editor, and check that the Keep stars node outputs a `stars` field.
-
-The tool assigns credentials it finds on the instance to nodes that need them. It skips HTTP Request nodes, so set a credential on that node by hand if the API you call needs one.
-
-**Step 4**
+**第 3 步**
 
 
-## Add a branch
+## 创建工作流
 
-Replace the Keep stars node with an If node that routes popular repositories one way and the rest another way. Add one Edit Fields node per branch. Every If condition needs `options`, `conditions`, and `combinator`. The complete file:
+用同样的 `code` 调用 `create_workflow_from_code`。响应中包含 `workflowId` 和一个 `url`。打开该 URL，在编辑器中运行一次工作流，并确认 Keep stars 节点输出了 `stars` 字段。
+
+该工具会把它在实例上找到的凭据分配给需要凭据的节点。它会跳过 HTTP Request 节点，因此如果你调用的 API 需要凭据，请在该节点上手动设置。
+
+**第 4 步**
+
+
+## 添加分支
+
+将 Keep stars 节点替换为一个 If 节点，把热门仓库和其余仓库分别路由到两个方向，并在每个分支上各加一个 Edit Fields 节点。每个 If 条件都需要 `options`、`conditions` 和 `combinator`。完整文件如下：
 
 ```typescript
 import { workflow, node, trigger, ifElse, expr } from '@n8n/workflow-sdk';
@@ -186,19 +186,18 @@ export default workflow('github-stars', 'GitHub stars')
     .onFalse(markNotPopular));
 ```
 
-Each branch is a complete path: chain more nodes inside `.onTrue()` or `.onFalse()` with `.to()`.
+每个分支都是一条完整路径：可以在 `.onTrue()` 或 `.onFalse()` 内用 `.to()` 继续串联更多节点。
 
-To change the workflow you created, don't create a second one. Call `update_workflow` with the workflow ID and an `operations` array of partial changes, such as `addNode` or `updateNodeParameters`. The [tool reference](/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference/#workflow-builder) lists the operations.
+要修改你创建的工作流，不要另建一个。用工作流 ID 和由部分变更组成的 `operations` 数组（例如 `addNode` 或 `updateNodeParameters`）调用 `update_workflow`。[工具参考](/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference/#workflow-builder)列出了所有操作。
 
-## Next steps
+## 后续步骤
 
-* Read the full reference your instance serves: call `get_workflow_sdk_reference` on the [n8n MCP server](/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference/#workflow-builder). The `patterns` section has complete examples for loops, parallel branches, multiple triggers, and AI agents.
-* Call `get_workflow_best_practices` with `technique: "list"` to see the use cases with a guide, such as chatbots, scheduling, and data extraction.
-* To convert code to workflow JSON without the MCP server, refer to the [SDK README](https://github.com/n8n-io/n8n/blob/master/packages/@n8n/workflow-sdk/README.md#convert-code-to-workflow-json).
-* Set up your coding agent with [Build with AI](/connect/workflow-sdk/build-with-ai/).
+* 阅读你的实例提供的完整参考：在 [n8n MCP 服务器](/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference/#workflow-builder)上调用 `get_workflow_sdk_reference`。`patterns` 部分包含循环、并行分支、多个触发器和智能体的完整示例。
+* 用 `technique: "list"` 调用 `get_workflow_best_practices`，查看附有指南的用例，例如聊天机器人、定时任务和数据提取。
+* 要在不使用 MCP 服务器的情况下把代码转换为工作流 JSON，参阅 [SDK README](https://github.com/n8n-io/n8n/blob/master/packages/@n8n/workflow-sdk/README.md#convert-code-to-workflow-json)。
+* 按照[用 AI 构建](/connect/workflow-sdk/build-with-ai/)配置你的编程智能体。
 
-## Related resources
+## 相关资源
 
 * [Workflow SDK](/connect/workflow-sdk/)
-* [Build with AI](/connect/workflow-sdk/build-with-ai/)
-
+* [用 AI 构建](/connect/workflow-sdk/build-with-ai/)

@@ -1,7 +1,6 @@
 ---
-title: "Instance settings"
+title: "实例设置"
 ---
 
 
-Configure sign-in, security, type policies, log streaming, and telemetry for the instance
-
+为实例配置登录、安全、类型策略、日志流和遥测
