@@ -21,6 +21,9 @@ name: Translate docs site (issue 触发)
 #   归因（RUN_STARTED 已运行时长 ≥340 分钟且退出码未及写入 → 判「硬超时」，issue #31——
 #   旧版内联脚本在 set -u 下读未写入的 CLAUDE_CODE 先崩，零回帖），残留兜底步把未推
 #   checkpoint 与工作区半成品补推上分支，直接 /continue 从断点续跑即可
+# - 取消（issue #31 追问）：并发组是全局组（group: translate）+ cancel-in-progress——其他
+#   issue 触发的新 run 会顶掉在跑 run；Actions 页面手动停止同理。job 变 cancelled 时失败
+#   回帖照发（gh run list 探测继任 run 区分被顶掉/手动，回帖 ⏸、不打 label 不转红）
 # - 部署验证未过（hub deploy 红或镜像站非 200）回帖 awaiting-deploy：已合并 master、只差重新部署；
 #   门禁见此标签走 compare-only 快车道，/continue 只重验证上线并打终态标签（不重跑翻译、不重算上游）
 # - 后台子代理：claude -p 对主回合结束后仍在跑的子代理默认只等 10 分钟，到点强杀并以
@@ -60,6 +63,7 @@ permissions:
   contents: write
   issues: write
   pull-requests: write
+  actions: read # 失败回帖步取消归因探测：gh run list 查继任 run（被顶掉 vs 手动停止）
 
 jobs:
   translate:
@@ -928,8 +932,21 @@ jobs:
             echo "::warning::ISSUE_NUMBER 未写入（门禁早期失败），失败无处回帖——看本 run 日志"
             exit 0
           fi
+          # 取消归因探测（issue #31 追问）：并发组全局组（group: translate）+ cancel-in-progress，
+          # 其他 issue 的新 run 会顶掉在跑 run；Actions 页面手动停止同形态。job 变 cancelled 时
+          # 用 gh run list 查有无比自己更新的未完成 run：有 → superseded（被顶掉），无 → manual
+          # （手动停止）；API 失败/返回异常 → unknown（回帖文案两种可能并列陈述）
+          CANCEL_KIND=none
+          if [ '${{ job.status }}' = 'cancelled' ]; then
+            NEWER="$(gh run list --workflow translate-on-issue.yml --limit 20 --json databaseId,status \
+              --jq '[.[] | select(.databaseId > ${{ github.run_id }}) | select(.status != "completed")] | length' 2>/dev/null || true)"
+            if [ "${NEWER:-}" = "0" ]; then CANCEL_KIND=manual
+            elif [ "${NEWER:-}" != "" ] && [ "${NEWER}" -gt 0 ] 2>/dev/null; then CANCEL_KIND=superseded
+            else CANCEL_KIND=unknown; fi
+            echo "取消归因探测：NEWER=${NEWER:-<api失败>} → CANCEL_KIND=$CANCEL_KIND"
+          fi
           # 归因 → LABEL/正文全在 node 模块里（node 参数默认值天然免疫 unbound；模块以 /tmp
-          # 副本优先，分支工作树坏树/旧分支缺文件都不影响）
+          # 副本优先，分支工作树坏树/旧分支缺文件都不影响）。取消形态 label 为空 = 不打 label
           MOD=/tmp/gh-comment/ci-fail-reply.mjs
           [ -f "$MOD" ] || MOD=scripts/ci-fail-reply.mjs
           LABEL=blocked
@@ -942,6 +959,7 @@ jobs:
               --progress "${SITE_DIR:-}/.translation-state/progress.md" \
               --branch "translate/${SLUG:-}" \
               --run-url "$RUN_URL" \
+              --cancel-cause "$CANCEL_KIND" \
               --out fail-body.md)" || { LABEL=blocked; echo "::warning::归因模块异常退出，label 用默认 blocked"; }
             [ -f fail-body.md ] || printf '翻译中断 ⛔（归因模块异常，未产出详情）——评论 `/continue` 从断点续跑（已完成批次不会重译）。\n' > fail-body.md
           else
@@ -957,8 +975,11 @@ jobs:
           node /tmp/gh-comment/gh-comment.cjs post --issue "$ISSUE_NUMBER" --file fail-body.md \
             || gh issue comment "$ISSUE_NUMBER" --body-file fail-body.md \
             || echo "::warning::两种通道发帖都失败——失败回帖未发出，请人工到 issue 说明"
-          gh issue edit "$ISSUE_NUMBER" --add-label "${LABEL:-blocked}" \
-            || echo "::warning::label ${LABEL:-blocked} 打不上——请在 issue 上手动补打"
+          # LABEL 空（取消形态）= 不打 label——被顶掉时新 run 在处理，手动取消用户自己知情
+          if [ -n "$LABEL" ]; then
+            gh issue edit "$ISSUE_NUMBER" --add-label "$LABEL" \
+              || echo "::warning::label $LABEL 打不上——请在 issue 上手动补打"
+          fi
 
       - name: 回帖链接审计（本 run 发出的评论重跑 lint，粘连自动 edit 更正）
         # 兜底：无论评论走哪条通道发出（包装器 / issue close -c / 动态回帖），本 run 的 bot 评论
@@ -977,8 +998,10 @@ jobs:
             --repo "${{ github.repository }}" --out audit-report.json
 
       - name: 失败转红（回帖已发，job 状态要如实）
-        # 非零退出，或退出码 0 但 STATUS 非契约终态（静默退出）——与上一步回帖条件同口径
-        if: always() && steps.gate.outcome == 'success' && env.DOCS_RUN != 'false' && (!startsWith(env.CLAUDE_CODE, '0') || (env.CLAUDE_STATUS != 'done' && !startsWith(env.CLAUDE_STATUS, 'paused')))
+        # 非零退出，或退出码 0 但 STATUS 非契约终态（静默退出）——与上一步回帖条件同口径。
+        # 取消形态（job.status == 'cancelled'）跳过：job 已是灰色取消态，::error:: 与
+        # blocked label 都是噪音（issue #31 追问口径），回帖步已发 ⏸ 回帖留痕
+        if: always() && job.status != 'cancelled' && steps.gate.outcome == 'success' && env.DOCS_RUN != 'false' && (!startsWith(env.CLAUDE_CODE, '0') || (env.CLAUDE_STATUS != 'done' && !startsWith(env.CLAUDE_STATUS, 'paused')))
         run: |
           echo "::error::claude 退出码 ${CLAUDE_CODE:-unknown}，STATUS=${CLAUDE_STATUS:-空}——失败详情与 /continue 指引见 issue #${ISSUE_NUMBER:-?} 回帖"
           exit 1
