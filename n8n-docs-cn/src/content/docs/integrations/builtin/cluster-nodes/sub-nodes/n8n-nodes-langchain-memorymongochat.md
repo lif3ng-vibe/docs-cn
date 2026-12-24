@@ -3,44 +3,43 @@ title: "MongoDB Chat Memory"
 ---
 
 
-Learn how to use the MongoDB Chat Memory node in n8n. Follow technical documentation to integrate MongoDB Chat Memory node into your workflows.
+了解如何在 n8n 中使用 MongoDB Chat Memory 节点。参考技术文档，把 MongoDB Chat Memory 节点集成到你的工作流中。
 
-Use the MongoDB Chat Memory node to use MongoDB as a memory[^1] server for storing chat history.
+用 MongoDB Chat Memory 节点把 MongoDB 当作记忆[^1]服务器来存储聊天历史。
 
-On this page, you'll find a list of operations the MongoDB Chat Memory node supports, and links to more resources.
+本页列出 MongoDB Chat Memory 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [MongoDB credentials documentation](/integrations/builtin/credentials/mongodb/) for authentication information for this node.
+本节点的身份验证信息参见 [MongoDB 凭据文档](/integrations/builtin/credentials/mongodb/)。
 :::
 
 :::note
-**Parameter resolution in sub-nodes**
+**子节点中的参数解析**
 
-Sub-nodes behave differently to other nodes when processing multiple items using an expression.
+在处理多个条目时，子节点使用表达式的方式与其他节点不同。
 
-Most nodes, including root nodes, take any number of items as input, process these items, and output the results. You can use expressions to refer to input items, and the node resolves the expression for each item in turn. For example, given an input of five `name` values, the expression `{{ $json.name }}` resolves to each name in turn.
+大多数节点（包括根节点）接受任意数量的条目作为输入，逐个处理这些条目并输出结果。你可以用表达式引用输入条目，节点会依次为每个条目解析表达式。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 会依次解析为每个名称。
 
-In sub-nodes, the expression always resolves to the first item. For example, given an input of five `name` values, the expression `{{ $json.name }}` always resolves to the first name.
+而在子节点中，表达式始终解析为第一个条目。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 始终解析为第一个名称。
 :::
 
-## Node parameters <a id="node-parameters"></a>
+## 节点参数 <a id="node-parameters"></a>
 
-* **Session Key**: Enter the key to use to store the memory in the workflow data.
-* **Collection Name**: Enter the name of the collection to store the chat history in. The system will create the collection if it doesn't exist.
-* **Database Name**: Enter the name of the database to store the chat history in. If not provided, the database from credentials will be used.
-* **Context Window Length**: Enter the number of previous interactions to consider for context.
+* **Session Key**：输入用于在工作流数据中存储记忆的键。
+* **Collection Name**：输入用于存储聊天历史的集合名称。如果集合不存在，系统会创建它。
+* **Database Name**：输入用于存储聊天历史的数据库名称。如果不填，将使用凭据中的数据库。
+* **Context Window Length**：输入作为上下文考虑的先前交互轮数。
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [LangChain's MongoDB short-term memory documentation](https://docs.langchain.com/oss/javascript/integrations/memory/mongodb-short-term-memory) for more information about the service.
+更多关于该服务的信息，参见 [LangChain 的 MongoDB 短期记忆文档](https://docs.langchain.com/oss/javascript/integrations/memory/mongodb-short-term-memory)。
 
-View n8n's [Advanced AI](/build/integrate-ai/) documentation.
+查看 n8n 的 [Advanced AI](/build/integrate-ai/) 文档。
 
-## Single memory instance <a id="single-memory-instance"></a>
+## 单一记忆实例 <a id="single-memory-instance"></a>
 
-If you add more than one MongoDB Chat Memory node to your workflow, all nodes access the same memory instance by default. Be careful when doing destructive actions that override existing memory contents, such as the override all messages operation in the [Chat Memory Manager](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-memorymanager/) node. If you want more than one memory instance in your workflow, set different session IDs in different memory nodes.
+如果你在工作流中添加了不止一个 MongoDB Chat Memory 节点，默认情况下所有节点访问的是同一个记忆实例。执行会覆盖现有记忆内容的破坏性操作时要小心，例如 [Chat Memory Manager](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-memorymanager/) 节点中的 override all messages 操作。如果你在工作流中需要多个记忆实例，请在不同的记忆节点中设置不同的会话 ID。
 
-[^1]: In an AI context, memory allows AI tools to persist message context across interactions. This allows you to have a continuing conversations with AI agents, for example, without submitting ongoing context with each message. In n8n, AI agent nodes can use memory, but AI chains can't.
-
+[^1]: 在 AI 语境中，记忆让 AI 工具能在多次交互之间保持消息上下文。这样你就可以与智能体持续对话，而无需在每条消息中都附带上文。在 n8n 中，AI 智能体节点可以使用记忆，但 AI 链不能。

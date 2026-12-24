@@ -1,32 +1,32 @@
 ---
-title: "Demio credentials"
+title: "Demio 凭据"
 ---
 
 
-Documentation for Demio credentials. Use these credentials to authenticate Demio in n8n, a workflow automation platform.
+Demio 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Demio 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Demio](/integrations/builtin/app-nodes/n8n-nodes-base-demio/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Demio](https://demio.com/) account.
+创建一个 [Demio](https://demio.com/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Demio's API documentation](https://publicdemioapi.docs.apiary.io/#) for more information about the service.
+更多关于该服务的信息，参见 [Demio 的 API 文档](https://publicdemioapi.docs.apiary.io/#)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* An **API Key**
-* An **API Secret**
+* 一个 **API Key**
+* 一个 **API Secret**
 
-You must have Owner status in Demio to generate API keys and secrets. To view and generate API keys and secrets, go to **Account Settings > API**. Refer to the [Demio Account Owner Settings documentation](https://help.demio.com/en/articles/6456716-account-owner-settings) for more detailed steps.
+你必须拥有 Demio 的 Owner 身份才能生成 API key 和 secret。要查看并生成 API key 和 secret，前往 **Account Settings > API**。更详细的步骤参见 [Demio Account Owner Settings 文档](https://help.demio.com/en/articles/6456716-account-owner-settings)。
 

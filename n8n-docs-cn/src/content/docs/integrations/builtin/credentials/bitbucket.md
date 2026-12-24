@@ -1,32 +1,32 @@
 ---
-title: "Bitbucket credentials"
+title: "Bitbucket 凭据"
 ---
 
 
-Documentation for Bitbucket credentials. Use these credentials to authenticate Bitbucket in n8n, a workflow automation platform.
+Bitbucket 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Bitbucket 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Bitbucket Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-bitbuckettrigger/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Bitbucket](https://www.bitbucket.com/) account.
+创建一个 [Bitbucket](https://www.bitbucket.com/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * Access token
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Bitbucket's API documentation](https://developer.atlassian.com/cloud/bitbucket/rest/intro/#authentication) for more information about the service.
+更多关于该服务的信息，参见 [Bitbucket 的 API 文档](https://developer.atlassian.com/cloud/bitbucket/rest/intro/#authentication)。
 
-## Configuring Bitbucket access token <a id="configuring-bitbucket-access-token"></a>
+## 配置 Bitbucket access token <a id="configuring-bitbucket-access-token"></a>
 
-1. Log in to Bitbucket and open your account or personal settings.
-2. Find the section for API tokens or security settings.
-3. Create a new API token, giving it a name and expiry date that matches your use case.
-4. Select Bitbucket as the app, then choose the required scopes (permissions):
+1. 登录 Bitbucket，打开你的账户或个人设置。
+2. 找到 API token 或安全设置部分。
+3. 创建一个新的 API token，按你的使用场景设置名称和过期日期。
+4. 应用选择 Bitbucket，然后选择所需的 scopes（权限）：
 
    ```bash
    read:user:bitbucket
@@ -36,7 +36,6 @@ Refer to [Bitbucket's API documentation](https://developer.atlassian.com/cloud/b
    write:webhook:bitbucket
    delete:webhook:bitbucket
    ```
-5. Review and create the token. Copy the generated token and add it to n8n. Bitbucket only shows the token once.
+5. 检查并创建 token。复制生成的 token 并添加到 n8n。Bitbucket 只显示一次该 token。
 
-For detailed instructions, see [Create an API token](https://support.atlassian.com/bitbucket-cloud/docs/create-an-api-token/).
-
+详细操作说明参见 [Create an API token](https://support.atlassian.com/bitbucket-cloud/docs/create-an-api-token/)。

@@ -1,30 +1,29 @@
 ---
-title: "Cal.com credentials"
+title: "Cal.com 凭据"
 ---
 
 
-Documentation for Cal.com credentials. Use these credentials to authenticate Cal.com in n8n, a workflow automation platform.
+Cal.com 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Cal.com 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Cal.com Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-caltrigger/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Cal.com](https://www.cal.com/) account.
+创建一个 [Cal.com](https://www.cal.com/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Cal.com's API documentation](https://cal.com/docs/enterprise-features/api#api-server-specifications) for more information about the service.
+更多关于该服务的信息，参见 [Cal.com 的 API 文档](https://cal.com/docs/enterprise-features/api#api-server-specifications)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* An **API Key**: Refer to the [Cal.com API documentation](https://cal.com/docs/api-reference/v2/introduction) for information on how to generate a new API key.
-* A **Host**: If you're using the cloud version of Cal.com, leave the Host as `https://api.cal.com`. If you're self-hosting Cal.com, enter the **Host** for your Cal.com instance.
-
+* 一个 **API Key**：如何生成新 API key 参见 [Cal.com API 文档](https://cal.com/docs/api-reference/v2/introduction)。
+* 一个 **Host**：如果你使用 Cal.com 的云版本，保持 Host 为 `https://api.cal.com`。如果你自托管 Cal.com，输入你的 Cal.com 实例的 **Host**。

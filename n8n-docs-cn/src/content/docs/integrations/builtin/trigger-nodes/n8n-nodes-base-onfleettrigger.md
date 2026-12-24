@@ -3,25 +3,25 @@ title: "Onfleet Trigger"
 ---
 
 
-Learn how to use the Onfleet Trigger node in n8n. Follow technical documentation to integrate Onfleet Trigger node into your workflows.
+了解如何在 n8n 中使用 Onfleet Trigger 节点。参考技术文档，把 Onfleet Trigger 节点集成到你的工作流中。
 
-[Onfleet](https://onfleet.com/) is a logistics platform offering a last-mile delivery solution.
+[Onfleet](https://onfleet.com/) 是一个提供最后一公里配送方案的物流平台。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Onfleet credentials documentation](/integrations/builtin/credentials/onfleet/) for authentication information for this node.
+本节点的身份验证信息参见 [Onfleet 凭据文档](/integrations/builtin/credentials/onfleet/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [Onfleet Trigger integrations](https://n8n.io/integrations/onfleet-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [Onfleet Trigger 集成](https://n8n.io/integrations/onfleet-trigger/) 页面。
 :::
 
-## Events <a id="events"></a>
+## 事件 <a id="events"></a>
 
-Trigger a workflow on:
+在以下情况触发工作流：
 
 * SMS recipient opt out
 * SMS recipient response missed

@@ -3,42 +3,42 @@ title: "Microsoft OneDrive Trigger"
 ---
 
 
-Learn how to use the Microsoft OneDrive Trigger node in n8n. Follow technical documentation to integrate Microsoft OneDrive Trigger node into your workflows.
+了解如何在 n8n 中使用 Microsoft OneDrive Trigger 节点。参考技术文档，把 Microsoft OneDrive Trigger 节点集成到你的工作流中。
 
-Use the Microsoft OneDrive Trigger node to respond to events in [Microsoft OneDrive](https://www.microsoft.com/en-us/microsoft-365/onedrive/online-cloud-storage) and integrate Microsoft OneDrive with other applications. n8n has built-in support for file and folder events in OneDrive.
+用 Microsoft OneDrive Trigger 节点响应 [Microsoft OneDrive](https://www.microsoft.com/en-us/microsoft-365/onedrive/online-cloud-storage) 中的事件，并把 Microsoft OneDrive 与其他应用集成。n8n 内置支持 OneDrive 的文件和文件夹事件。
 
-On this page, you'll find a list of events the Microsoft OneDrive Trigger node can respond to and links to more resources.
+本页列出 Microsoft OneDrive Trigger 节点可以响应的事件，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Microsoft credentials documentation](/integrations/builtin/credentials/microsoft/) for authentication information for this node. This node also supports the [Microsoft Entra Service Principal credentials](/integrations/builtin/credentials/microsoftentraserviceprincipal/) for app-only access with no signed-in user: select **Microsoft Entra Service Principal (App-Only)** in the **Authentication** dropdown.
+本节点的身份验证信息参见 [Microsoft 凭据文档](/integrations/builtin/credentials/microsoft/)。该节点也支持 [Microsoft Entra Service Principal 凭据](/integrations/builtin/credentials/microsoftentraserviceprincipal/)，用于无已登录用户的应用专属访问：在 **Authentication** 下拉框中选择 **Microsoft Entra Service Principal (App-Only)**。
 :::
 
 :::note
-**Government Cloud Support**
+**政府云支持**
 
-If you're using a government cloud tenant (US Government, US Government DOD, or China), make sure to select the appropriate **Microsoft Graph API Base URL** in your Microsoft credentials configuration.
+如果你使用的是政府云租户（US Government、US Government DOD 或 China），请务必在 Microsoft 凭据配置中选择合适的 **Microsoft Graph API Base URL**。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [Microsoft OneDrive integrations](https://n8n.io/integrations/microsoft-onedrive-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [Microsoft OneDrive 集成](https://n8n.io/integrations/microsoft-onedrive-trigger/) 页面。
 :::
 
-## Events <a id="events"></a>
+## 事件 <a id="events"></a>
 
 * On File Created
 * On File Updated
 * On Folder Created
 * On Folder Updates
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-n8n provides an app node for Microsoft OneDrive. Refer to the [Microsoft OneDrive node documentation](/integrations/builtin/app-nodes/n8n-nodes-base-microsoftonedrive/) for more information.
+n8n 为 Microsoft OneDrive 提供了一个应用节点。更多信息参见 [Microsoft OneDrive 节点文档](/integrations/builtin/app-nodes/n8n-nodes-base-microsoftonedrive/)。
 
-View [example workflows and related content](https://n8n.io/integrations/microsoft-onedrive-trigger/) on n8n's website.
+在 n8n 网站上查看[示例工作流和相关内容](https://n8n.io/integrations/microsoft-onedrive-trigger/)。
 
-Refer to [Microsoft's OneDrive API documentation](https://learn.microsoft.com/en-us/onedrive/developer/rest-api/) for more information about the service.
+更多关于该服务的信息，参见 [Microsoft 的 OneDrive API 文档](https://learn.microsoft.com/en-us/onedrive/developer/rest-api/)。
 

@@ -3,42 +3,41 @@ title: "Cohere Model"
 ---
 
 
-Learn how to use the Cohere Model node in n8n. Follow technical documentation to integrate Cohere Model node into your workflows.
+了解如何在 n8n 中使用 Cohere Model 节点。参考技术文档，把 Cohere Model 节点集成到你的工作流中。
 
-Use the Cohere Model node to use Cohere's models.
+用 Cohere Model 节点使用 Cohere 的模型。
 
-On this page, you'll find the node parameters for the Cohere Model node, and links to more resources.
+本页列出 Cohere Model 节点的节点参数，并提供更多资源的链接。
 
-This node lacks tools support, so it won't work with the [AI Agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/) node. Instead, connect it with the [Basic LLM Chain](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-chainllm/) node.
+此节点不支持工具，因此无法与 [AI Agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/) 节点配合使用。请改为将它与 [Basic LLM Chain](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-chainllm/) 节点连接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Cohere credentials documentation](/integrations/builtin/credentials/cohere/) for authentication information for this node.
+本节点的身份验证信息参见 [Cohere 凭据文档](/integrations/builtin/credentials/cohere/)。
 :::
 
 :::note
-**Parameter resolution in sub-nodes**
+**子节点中的参数解析**
 
-Sub-nodes behave differently to other nodes when processing multiple items using an expression.
+在处理多个条目时，子节点使用表达式的方式与其他节点不同。
 
-Most nodes, including root nodes, take any number of items as input, process these items, and output the results. You can use expressions to refer to input items, and the node resolves the expression for each item in turn. For example, given an input of five `name` values, the expression `{{ $json.name }}` resolves to each name in turn.
+大多数节点（包括根节点）接受任意数量的条目作为输入，逐个处理这些条目并输出结果。你可以用表达式引用输入条目，节点会依次为每个条目解析表达式。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 会依次解析为每个名称。
 
-In sub-nodes, the expression always resolves to the first item. For example, given an input of five `name` values, the expression `{{ $json.name }}` always resolves to the first name.
+而在子节点中，表达式始终解析为第一个条目。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 始终解析为第一个名称。
 :::
 
-## Node Options <a id="node-options"></a>
+## 节点选项 <a id="node-options"></a>
 
-* **Maximum Number of Tokens**: Enter the maximum number of tokens used, which sets the completion length.
-* **Sampling Temperature**: Use this option to control the randomness of the sampling process. A higher temperature creates more diverse sampling, but increases the risk of hallucinations.
+* **Maximum Number of Tokens**：输入使用的最大 token 数，它决定补全内容的长度。
+* **Sampling Temperature**：用此选项控制采样过程的随机性。温度越高，采样越多样，但产生幻觉的风险也越大。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Cohere Model node documentation integration templates](https://n8n.io/integrations/cohere-model) or [search all templates](https://n8n.io/workflows/)
+[浏览 Cohere Model 节点文档集成模板](https://n8n.io/integrations/cohere-model)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [LangChain's Cohere documentation](https://docs.langchain.com/oss/javascript/integrations/llms/cohere) for more information about the service.
+更多关于该服务的信息，参见 [LangChain 的 Cohere 文档](https://docs.langchain.com/oss/javascript/integrations/llms/cohere)。
 
-View n8n's [Advanced AI](/build/integrate-ai/) documentation.
-
+查看 n8n 的 [Advanced AI](/build/integrate-ai/) 文档。

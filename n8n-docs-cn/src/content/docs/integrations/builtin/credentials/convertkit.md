@@ -1,30 +1,29 @@
 ---
-title: "ConvertKit credentials"
+title: "ConvertKit 凭据"
 ---
 
 
-Documentation for ConvertKit credentials. Use these credentials to authenticate ConvertKit in n8n, a workflow automation platform.
+ConvertKit 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 ConvertKit 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [ConvertKit](/integrations/builtin/app-nodes/n8n-nodes-base-convertkit/)
 * [ConvertKit Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-convertkittrigger/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [ConvertKit](https://convertkit.com/) account.
+创建一个 [ConvertKit](https://convertkit.com/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [ConvertKit's API documentation](https://developers.convertkit.com/#overview) for more information about the service.
+更多关于该服务的信息，参见 [ConvertKit 的 API 文档](https://developers.convertkit.com/#overview)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* An **API Secret**: Access your ConvertKit API key in [**Account Settings > Advanced**](https://app.convertkit.com/account_settings/advanced_settings). Add this key as the **API Secret** in n8n.
-
+* 一个 **API Secret**：在 [**Account Settings > Advanced**](https://app.convertkit.com/account_settings/advanced_settings) 中获取你的 ConvertKit API key。将该 key 作为 **API Secret** 填入 n8n。

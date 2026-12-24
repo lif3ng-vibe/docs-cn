@@ -1,27 +1,26 @@
 ---
-title: "ConvertAPI credentials"
+title: "ConvertAPI 凭据"
 ---
 
 
-Documentation for the ConvertAPI credentials. Use these credentials to authenticate ConvertAPI in n8n, a workflow automation platform.
+ConvertAPI 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 ConvertAPI 的身份验证。
 
-You can use these credentials to authenticate when using the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to make a [Custom API call](/integrations/builtin/custom-api-actions-for-existing-nodes/).
+在使用 [HTTP Request 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) 发起[自定义 API 调用](/integrations/builtin/custom-api-actions-for-existing-nodes/)时，可以使用这些凭据进行身份验证。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API Token
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [ConvertAPI's API documentation](https://docs.convertapi.com/docs/getting-started) for more information about the service.
+更多关于该服务的信息，参见 [ConvertAPI 的 API 文档](https://docs.convertapi.com/docs/getting-started)。
 
-This is a credential-only node. Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) to learn more. View [example workflows and related content](https://n8n.io/integrations/convertapi/) on n8n's website.
+这是一个仅支持凭据的节点。更多信息参见[自定义 API 操作](/integrations/builtin/custom-api-actions-for-existing-nodes/)。在 n8n 网站上查看[示例工作流和相关内容](https://n8n.io/integrations/convertapi/)。
 
-## Using API Token <a id="using-api-token"></a>
+## 使用 API Token <a id="using-api-token"></a>
 
-To configure this credential, you'll need a [ConvertAPI](https://www.convertapi.com/a/signin) account and:
+要配置此凭据，你需要一个 [ConvertAPI](https://www.convertapi.com/a/signin) 账户，以及：
 
-* An [**API Token**](https://docs.convertapi.com/docs/api-tokens) to authenticate requests to the service.
+* 一个用于对服务请求进行身份验证的 [**API Token**](https://docs.convertapi.com/docs/api-tokens)。
 
-Refer to [ConvertAPI's API documentation](https://docs.convertapi.com/docs/authentication) for more information about authenticating to the service.
-
+对服务进行身份验证的更多信息，参见 [ConvertAPI 的 API 文档](https://docs.convertapi.com/docs/authentication)。

@@ -3,23 +3,23 @@ title: "KoboToolbox Trigger"
 ---
 
 
-Learn how to use the KoboToolbox Trigger node in n8n. Follow technical documentation to integrate KoboToolbox Trigger node into your workflows.
+了解如何在 n8n 中使用 KoboToolbox Trigger 节点。参考技术文档，把 KoboToolbox Trigger 节点集成到你的工作流中。
 
-[KoboToolbox](https://www.kobotoolbox.org/) is a field survey and data collection tool to design interactive forms to be completed offline from mobile devices. It's available both as a free cloud solution or as a self-hosted version.
+[KoboToolbox](https://www.kobotoolbox.org/) 是一款实地调查与数据采集工具，用于设计可在移动设备上离线填写的交互式表单。它既提供免费的云方案，也有自托管版本。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [KoboToolbox credentials documentation](/integrations/builtin/credentials/kobotoolbox/) for authentication information for this node.
+本节点的身份验证信息参见 [KoboToolbox 凭据文档](/integrations/builtin/credentials/kobotoolbox/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [KoboToolbox Trigger integrations](https://n8n.io/integrations/kobotoolbox-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [KoboToolbox Trigger 集成](https://n8n.io/integrations/kobotoolbox-trigger/) 页面。
 :::
 
-This node starts a workflow upon new submissions of a specified form. The trigger node handles the creation/deletion of the hook, so you don't need to do any setup in KoboToolbox.
+指定表单有新提交时，该节点会启动工作流。触发器节点会处理 hook 的创建/删除，因此你不需要在 KoboToolbox 中做任何设置。
 
-It works the same way as the Get Submission operation in the [KoboToolbox](/integrations/builtin/app-nodes/n8n-nodes-base-kobotoolbox/) node, including supporting the same reformatting options.
+它的行为与 [KoboToolbox](/integrations/builtin/app-nodes/n8n-nodes-base-kobotoolbox/) 节点的 Get Submission 操作一致，同样支持那些重新格式化选项。
 

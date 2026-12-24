@@ -1,36 +1,35 @@
 ---
-title: "Mailgun credentials"
+title: "Mailgun 凭据"
 ---
 
 
-Documentation for Mailgun credentials. Use these credentials to authenticate Mailgun in n8n, a workflow automation platform.
+Mailgun 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Mailgun 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Mailgun](/integrations/builtin/app-nodes/n8n-nodes-base-mailgun/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-* Create a [Mailgun](https://www.mailgun.com/) account.
-* [Add and verify a domain](https://help.mailgun.com/hc/en-us/articles/360026833053-Domain-Verification-Setup-Guide) in Mailgun or use the provided sandbox domain for testing.
+* 创建一个 [Mailgun](https://www.mailgun.com/) 账户。
+* 在 Mailgun 中[添加并验证一个域名](https://help.mailgun.com/hc/en-us/articles/360026833053-Domain-Verification-Setup-Guide)，或使用提供的 sandbox 域名进行测试。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Mailgun's API documentation](https://documentation.mailgun.com/docs/mailgun/api-reference/api-overview) for more information about the service.
+更多关于该服务的信息，参见 [Mailgun 的 API 文档](https://documentation.mailgun.com/docs/mailgun/api-reference/api-overview)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* An **API Domain**: If your Mailgun account is based in Europe, select **api.eu.mailgun.net**; otherwise, select **api.mailgun.net**. Refer to [Mailgun Base URLs](https://documentation.mailgun.com/docs/mailgun/api-reference/api-overview#base-url) for more information.
-* An **Email Domain**: Enter the email sending domain you're working with. If you have multiple sending domains, refer to [Working with multiple email domains](#working-with-multiple-email-domains) for more information.
-* An **API Key**: View your API key in **Settings > API Keys**. Refer to [Mailgun's API Authentication documentation](https://documentation.mailgun.com/docs/mailgun/api-reference/mg-auth) for more detailed instructions.
+* 一个 **API Domain**：如果 Mailgun 账户位于欧洲，选择 **api.eu.mailgun.net**；否则选择 **api.mailgun.net**。更多信息参见 [Mailgun Base URLs](https://documentation.mailgun.com/docs/mailgun/api-reference/api-overview#base-url)。
+* 一个 **Email Domain**：填入你使用的邮件发送域名。如果你有多个发送域名，参见[使用多个邮件域名](#working-with-multiple-email-domains)。
+* 一个 **API Key**：在 **Settings > API Keys** 中查看你的 API key。更详细的步骤参见 [Mailgun 的 API Authentication 文档](https://documentation.mailgun.com/docs/mailgun/api-reference/mg-auth)。
 
-## Working with multiple email domains <a id="working-with-multiple-email-domains"></a>
+## 使用多个邮件域名 <a id="working-with-multiple-email-domains"></a>
 
-If your Mailgun account includes multiple sending domains, create a separate credential for each email domain you're working with.
-
+如果你的 Mailgun 账户包含多个发送域名，请为你使用的每个邮件域名创建单独的凭据。

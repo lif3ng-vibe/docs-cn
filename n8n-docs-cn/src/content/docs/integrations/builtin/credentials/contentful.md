@@ -1,34 +1,33 @@
 ---
-title: "Contentful credentials"
+title: "Contentful 凭据"
 ---
 
 
-Documentation for Contentful credentials. Use these credentials to authenticate Contentful in n8n, a workflow automation platform.
+Contentful 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Contentful 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Contentful](/integrations/builtin/app-nodes/n8n-nodes-base-contentful/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-* Create a [Contentful](https://www.contentful.com/) account.
-* Create a [Contentful space](https://www.contentful.com/help/getting-started/contentful-101/#step-2-create-a-space).
+* 创建一个 [Contentful](https://www.contentful.com/) 账户。
+* 创建一个 [Contentful space](https://www.contentful.com/help/getting-started/contentful-101/#step-2-create-a-space)。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API access token
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Contentful's API documentation](https://www.contentful.com/developers/docs/references/) for more information about the service.
+更多关于该服务的信息，参见 [Contentful 的 API 文档](https://www.contentful.com/developers/docs/references/)。
 
-## Using API access token <a id="using-api-access-token"></a>
+## 使用 API access token <a id="using-api-access-token"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* Your Contentful **Space ID**: The Space ID displays as you generate the tokens; You can also refer to the [Contentful Find space ID documentation](https://www.contentful.com/help/spaces/find-space-id/) to view the Space ID.
-* A **Content Delivery API Access Token**: Required if you want to use the [Content Delivery API](https://www.contentful.com/developers/docs/references/content-delivery-api/). Leave blank if you don't intend to use this API.
-* A **Content Preview API Access Token**: Required if you want to use the [Content Preview API](https://www.contentful.com/developers/docs/references/content-preview-api/). Leave blank if you don't intend to use this API.
+* 你的 Contentful **Space ID**：生成 token 时会显示 Space ID；也可以参见 [Contentful Find space ID 文档](https://www.contentful.com/help/spaces/find-space-id/) 查看 Space ID。
+* 一个 **Content Delivery API Access Token**：如果要使用 [Content Delivery API](https://www.contentful.com/developers/docs/references/content-delivery-api/) 则必填。不使用该 API 时留空。
+* 一个 **Content Preview API Access Token**：如果要使用 [Content Preview API](https://www.contentful.com/developers/docs/references/content-preview-api/) 则必填。不使用该 API 时留空。
 
-View and generate access tokens in Contentful in **Settings > API keys**. Contentful generates tokens for both Content Delivery API and Content Preview API as part of a single key. Refer to the [Contentful API authentication documentation](https://www.contentful.com/developers/docs/references/authentication/) for detailed instructions.
-
+在 Contentful 的 **Settings > API keys** 中查看并生成 access token。Contentful 会在单个 key 中同时生成 Content Delivery API 和 Content Preview API 的 token。详细操作说明参见 [Contentful API 身份验证文档](https://www.contentful.com/developers/docs/references/authentication/)。

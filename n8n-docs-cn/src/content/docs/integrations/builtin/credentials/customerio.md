@@ -1,50 +1,50 @@
 ---
-title: "Customer.io credentials"
+title: "Customer.io 凭据"
 ---
 
 
-Documentation for Customer.io credentials. Use these credentials to authenticate Customer.io in n8n, a workflow automation platform.
+Customer.io 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Customer.io 的身份验证。
 
-You can use these credentials to authenticate the following nodes with Customer.io.
+这些凭据可用于以下节点的 Customer.io 身份验证：
 
 * [Customer.io](/integrations/builtin/app-nodes/n8n-nodes-base-customerio/)
 * [Customer.io Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-customeriotrigger/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Customer.io](https://customer.io/) account.
+创建一个 [Customer.io](https://customer.io/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API Key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Customer.io's summary API documentation](https://customer.io/docs/api/?api=journeys) for more information about the service.
+更多关于该服务的信息，参见 [Customer.io 的 summary API 文档](https://customer.io/docs/api/?api=journeys)。
 
-For detailed API reference documentation for each API, refer to the [Track API documentation](https://customer.io/docs/api/track/) and the [App API documentation](https://customer.io/docs/api/app/).
+每个 API 的详细参考文档参见 [Track API 文档](https://customer.io/docs/api/track/)和 [App API 文档](https://customer.io/docs/api/app/)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* A **Tracking API Key**: For use with the [Track API](https://customer.io/docs/api/track/) at `https://track.customer.io/api/v1/`. See the FAQs below for more details.
-* Your **Region**: Customer.io uses different API subdomains depending on the region you select. Options include:
-  * **Global region**: Keeps the default URLs for both APIs; for use in all non-EU countries/regions.
-  * **EU region**: Adjusts the Track API subdomain to `track-eu` and the App API subdomain to `api-eu`; only use this if you are in the EU.
-* A **Tracking Site ID**: Required with your **Tracking API Key**
-* An **App API Key**: For use with the [App API](https://customer.io/docs/api/app/) at `https://api.customer.io/v1/api/`. See the FAQs below for more details.
+* 一个 **Tracking API Key**：配合运行在 `https://track.customer.io/api/v1/` 的 [Track API](https://customer.io/docs/api/track/) 使用。更多细节见下方 FAQ。
+* 你的 **Region**：Customer.io 根据你选择的区域使用不同的 API 子域名。可选值：
+  * **Global region**：保持两个 API 的默认 URL；适用于欧盟以外的所有国家和地区。
+  * **EU region**：把 Track API 子域名调整为 `track-eu`，把 App API 子域名调整为 `api-eu`；仅限身处欧盟时使用。
+* 一个 **Tracking Site ID**：需要与你的 **Tracking API Key** 配合使用
+* 一个 **App API Key**：配合运行在 `https://api.customer.io/v1/api/` 的 [App API](https://customer.io/docs/api/app/) 使用。更多细节见下方 FAQ。
 
-Refer to the [Customer.io Finding and managing your API credentials documentation](https://customer.io/docs/accounts-and-workspaces/managing-credentials/) for instructions on creating both Tracking API and App API keys.
+创建 Tracking API key 和 App API key 的操作说明参见 [Customer.io Finding and managing your API credentials 文档](https://customer.io/docs/accounts-and-workspaces/managing-credentials/)。
 
-## Why you need a Tracking API Key and an App API Key <a id="why-you-need-a-tracking-api-key-and-an-app-api-key"></a>
+## 为什么需要 Tracking API Key 和 App API Key <a id="why-you-need-a-tracking-api-key-and-an-app-api-key"></a>
 
-Customer.io has two different API endpoints and generates and stores the keys for each slightly differently:
+Customer.io 有两个不同的 API endpoint，两者的 key 生成和存储方式略有不同：
 
-* The [Track API](https://customer.io/docs/api/track/) at `https://track.customer.io/api/v1/`
-* The [App API](https://customer.io/docs/api/app/) at `https://api.customer.io/v1/api/`
+* 运行在 `https://track.customer.io/api/v1/` 的 [Track API](https://customer.io/docs/api/track/)
+* 运行在 `https://api.customer.io/v1/api/` 的 [App API](https://customer.io/docs/api/app/)
 
-The Track API requires a Tracking Site ID; the App API doesn't.
+Track API 需要一个 Tracking Site ID；App API 则不需要。
 
-Based on the operation you want to perform, n8n uses the correct API key and its corresponding endpoint.
+n8n 会根据你要执行的操作，使用正确的 API key 及其对应的 endpoint。
 

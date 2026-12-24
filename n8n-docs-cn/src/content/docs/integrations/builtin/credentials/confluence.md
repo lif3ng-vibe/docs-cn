@@ -1,40 +1,40 @@
 ---
-title: "Confluence credentials"
+title: "Confluence 凭据"
 ---
 
 
-Documentation for Confluence credentials. Use these credentials to authenticate Confluence in n8n, a workflow automation platform.
+Confluence 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Confluence 的身份验证。
 
-Use the **Confluence Cloud OAuth2 API** credential to authenticate with [Confluence Cloud](https://www.atlassian.com/software/confluence) in n8n.
+在 n8n 中，使用 **Confluence Cloud OAuth2 API** 凭据完成 [Confluence Cloud](https://www.atlassian.com/software/confluence) 的身份验证。
 
-## Prerequisites
+## 前置条件
 
-* A [Confluence Cloud](https://www.atlassian.com/software/confluence) site.
-* Access to the [Atlassian Developer Console](https://developer.atlassian.com/console/myapps/).
+* 一个 [Confluence Cloud](https://www.atlassian.com/software/confluence) 站点。
+* 可以访问 [Atlassian Developer Console](https://developer.atlassian.com/console/myapps/)。
 
-## Supported authentication methods
+## 支持的身份验证方式
 
 * OAuth2
 
-## Related resources
+## 相关资源
 
-Refer to [OAuth 2.0 (3LO) apps](https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/) and [Confluence scopes for OAuth 2.0 (3LO) and Forge apps](https://developer.atlassian.com/cloud/confluence/scopes-for-oauth-2-3LO-and-forge-apps/) in Atlassian's documentation for more information about the service.
+更多关于该服务的信息，参见 Atlassian 文档中的 [OAuth 2.0 (3LO) apps](https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/) 和 [Confluence scopes for OAuth 2.0 (3LO) and Forge apps](https://developer.atlassian.com/cloud/confluence/scopes-for-oauth-2-3LO-and-forge-apps/)。
 
-## Using OAuth2
+## 使用 OAuth2
 
-To configure this credential, you'll need a [Confluence Cloud](https://www.atlassian.com/software/confluence) site and access to the [Atlassian Developer Console](https://developer.atlassian.com/console/myapps/).
+要配置此凭据，你需要一个 [Confluence Cloud](https://www.atlassian.com/software/confluence) 站点，并能访问 [Atlassian Developer Console](https://developer.atlassian.com/console/myapps/)。
 
-Then:
+然后：
 
-1. Open the [Atlassian Developer Console](https://developer.atlassian.com/console/myapps/) and select **Create** > **OAuth 2.0 integration**.
-2. Enter a **Name** for your app and agree to the terms, then select **Create**.
-3. Select **Authorization** in the left sidebar.
-4. Next to **OAuth 2.0 (3LO)**, select **Add**.
-5. In n8n, copy the **OAuth Redirect URL**.
-6. Paste the URL into the **Callback URL** field in the Atlassian Developer Console.
-7. Select **Save changes**.
-8. Select **Permissions** in the left sidebar, then select **Add** next to **Confluence API**.
-9. Select **Configure** next to **Confluence API** > **Edit Scopes**. Under the granular scopes, enable these scopes, then save your edits:
+1. 打开 [Atlassian Developer Console](https://developer.atlassian.com/console/myapps/)，选择 **Create** > **OAuth 2.0 integration**。
+2. 为应用输入 **Name** 并同意条款，然后选择 **Create**。
+3. 在左侧边栏选择 **Authorization**。
+4. 在 **OAuth 2.0 (3LO)** 旁边，选择 **Add**。
+5. 在 n8n 中复制 **OAuth Redirect URL**。
+6. 将该 URL 粘贴到 Atlassian Developer Console 的 **Callback URL** 字段中。
+7. 选择 **Save changes**。
+8. 在左侧边栏选择 **Permissions**，然后在 **Confluence API** 旁选择 **Add**。
+9. 在 **Confluence API** 旁选择 **Configure** > **Edit Scopes**。在细粒度 scopes 下启用以下 scopes，然后保存修改：
    * `read:page:confluence`
    * `write:page:confluence`
    * `read:hierarchical-content:confluence`
@@ -49,26 +49,25 @@ Then:
    * `delete:comment:confluence`
    * `write:label:confluence`
    * `delete:page:confluence`
-10. Select **Settings** in the left sidebar.
-11. Copy the **Client ID** and paste it into n8n.
-12. Copy the **Secret** and paste it as the **Client Secret** in n8n.
-13. Select **Connect my account** and follow the prompts to complete the OAuth2 flow.
+10. 在左侧边栏选择 **Settings**。
+11. 复制 **Client ID**，粘贴到 n8n 中。
+12. 复制 **Secret**，作为 **Client Secret** 粘贴到 n8n 中。
+13. 选择 **Connect my account**，按提示完成 OAuth2 流程。
 
 :::note
-**Selecting a site**
+**选择站点**
 
-The credential doesn't store a Confluence site. You choose the site in the Confluence node's **Site** parameter instead: pick it from the list of sites the connection can access, or paste the site URL. If the connection has access to exactly one site, you can leave **Site** empty and the node uses it automatically.
+凭据不存储 Confluence 站点。站点改在 Confluence 节点的 **Site** 参数中选择：从连接可访问的站点列表中挑选，或粘贴站点 URL。如果连接恰好只能访问一个站点，可以把 **Site** 留空，节点会自动使用它。
 :::
 
 :::caution
-**Enable every requested scope on your app**
+**在应用上启用所有申请的 scope**
 
-Atlassian rejects the authorization request if the credential requests a scope that isn't enabled on your OAuth app. Make sure you enable all the scopes listed above in the Atlassian Developer Console. The credential also requests `offline_access`, which Atlassian grants automatically when requested. It's needed to refresh tokens, so the connection keeps working without you signing in again.
+如果凭据申请的 scope 未在你的 OAuth 应用上启用，Atlassian 会拒绝授权请求。请确保在 Atlassian Developer Console 中启用上面列出的所有 scopes。凭据还会申请 `offline_access`，只要申请，Atlassian 会自动授予。刷新 token 需要用到它，这样连接才能持续可用，无需你重新登录。
 :::
 
-### Custom Scopes
+### 自定义 Scopes
 
-By default, the credential requests the scopes listed above. To change which scopes it requests, turn on **Custom Scopes** and edit the space-separated scope list. You must enable every scope you request on your OAuth app in the Atlassian Developer Console.
+默认情况下，凭据会申请上面列出的 scopes。要更改申请的 scopes，请开启 **Custom Scopes** 并编辑以空格分隔的 scope 列表。你在 Atlassian Developer Console 的 OAuth 应用上必须启用所申请的每个 scope。
 
-Refer to [OAuth 2.0 (3LO) apps](https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/) in Atlassian's documentation for more information.
-
+更多信息参见 Atlassian 文档中的 [OAuth 2.0 (3LO) apps](https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/)。

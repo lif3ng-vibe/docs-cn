@@ -1,53 +1,52 @@
 ---
-title: "Gumroad credentials"
+title: "Gumroad 凭据"
 ---
 
 
-Documentation for Gumroad credentials. Use these credentials to authenticate Gumroad in n8n, a workflow automation platform.
+Gumroad 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Gumroad 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Gumroad Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-gumroadtrigger/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Gumroad](https://gumroad.com/) account.
+创建一个 [Gumroad](https://gumroad.com/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API access token
 * OAuth2
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Gumroad's API documentation](https://app.gumroad.com/api) for more information about the service.
+更多关于该服务的信息，参见 [Gumroad 的 API 文档](https://app.gumroad.com/api)。
 
-## Using API access token <a id="using-api-access-token"></a>
+## 使用 API access token <a id="using-api-access-token"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* An API **Access Token**: Create an application to generate an access token. Refer to the [Gumroad Create an application for the API documentation](https://gumroad.com/help/article/280-create-application-api) for detailed instructions on creating a new application and generating an access token.
+* 一个 API **Access Token**：创建一个应用来生成 access token。创建新应用并生成 access token 的详细步骤参见 [Gumroad Create an application for the API 文档](https://gumroad.com/help/article/280-create-application-api)。
 
-## Using OAuth2 <a id="using-oauth2"></a>
+## 使用 OAuth2 <a id="using-oauth2"></a>
 
 :::note
-**Note for n8n Cloud users**
+**n8n Cloud 用户须知**
 
-n8n Cloud users don't need to provide connection details. Select **Connect my account** to connect through your browser.
+n8n Cloud 用户无需提供连接详情。选择 **Connect my account** 即可通过浏览器连接。
 :::
 
-If you're [self-hosting n8n](/deploy/host-n8n/), you'll need:
+如果你是[自托管 n8n](/deploy/host-n8n/)，则需要：
 
-* An **OAuth Redirect URL**
-* A **Client ID**
-* A **Client Secret**
+* 一个 **OAuth Redirect URL**
+* 一个 **Client ID**
+* 一个 **Client Secret**
 
-To get this information, create a Gumroad application:
+获取这些信息的方法是创建一个 Gumroad 应用：
 
-1. In Gumroad, go to **Settings > Advanced**. Refer to the [Gumroad Create an application for the API documentation](https://gumroad.com/help/article/280-create-application-api) for detailed instructions.
-2. Copy the **OAuth Redirect URL** from your n8n credential and enter it as the **Redirect URI** when you create the application in Gumroad.
-3. Create the application. Gumroad generates an **Application ID** and **Application Secret**.
-4. Copy the **Application ID** and paste it into the **Client ID** in your n8n credential.
-5. Copy the **Application Secret** and paste it into the **Client Secret** in your n8n credential.
-6. To request scopes beyond the default `view_sales`, enable **Custom Scopes** in your n8n credential and enter the scopes you need. Otherwise, leave it off.
-
+1. 在 Gumroad 中进入 **Settings > Advanced**。详细步骤参见 [Gumroad Create an application for the API 文档](https://gumroad.com/help/article/280-create-application-api)。
+2. 从你的 n8n 凭据中复制 **OAuth Redirect URL**，在 Gumroad 创建应用时将其填入 **Redirect URI**。
+3. 创建应用。Gumroad 会生成 **Application ID** 和 **Application Secret**。
+4. 复制 **Application ID** 并粘贴到 n8n 凭据的 **Client ID** 中。
+5. 复制 **Application Secret** 并粘贴到 n8n 凭据的 **Client Secret** 中。
+6. 如果需要请求默认 `view_sales` 之外的 scope，请在 n8n 凭据中打开 **Custom Scopes** 并输入所需的 scope。否则保持关闭。

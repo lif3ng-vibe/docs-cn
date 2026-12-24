@@ -1,36 +1,36 @@
 ---
-title: "Form.io Trigger credentials"
+title: "Form.io Trigger 凭据"
 ---
 
 
-Documentation for Form.io Trigger credentials. Use these credentials to authenticate Form.io Trigger in n8n, a workflow automation platform.
+Form.io Trigger 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Form.io Trigger 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Form.io Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-formiotrigger/)
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * Basic auth
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Form.io's API documentation](https://apidocs.form.io/) for more information about the service.
+更多关于该服务的信息，参见 [Form.io 的 API 文档](https://apidocs.form.io/)。
 
-## Using basic auth <a id="using-basic-auth"></a>
+## 使用 basic auth <a id="using-basic-auth"></a>
 
-To configure this credential, you'll need a [Form.io](https://www.form.io/) account and:
+要配置此凭据，你需要一个 [Form.io](https://www.form.io/) 账户，以及：
 
-* Your **Environment**
-* Your login **Email address**
-* Your **Password**
+* 你的 **Environment**
+* 你登录用的 **Email address**
+* 你的 **Password**
 
-To set up the credential:
+设置该凭据的步骤：
 
-1. Select your **Environment**:
-   * Choose **Cloud hosted** if you aren't hosting Form.io yourself.
-   * Choose **Self-hosted** if you're hosting Form.io yourself. Then add:
-     * Your **Self-Hosted Domain**. Use only the domain itself. For example, if you view a form at `https://yourserver.com/yourproject/manage/view`, the Self-Hosted Domain is `https://yourserver.com`.
-2. Enter the **Email address** you use to log in to Form.io.
-3. Enter the **Password** you use to log in to Form.io.
+1. 选择你的 **Environment**：
+   * 如果不是自己托管 Form.io，选择 **Cloud hosted**。
+   * 如果是自己托管 Form.io，选择 **Self-hosted**。然后添加：
+     * 你的 **Self-Hosted Domain**。只填写域名本身。例如，如果你通过 `https://yourserver.com/yourproject/manage/view` 查看某个表单，那么 Self-Hosted Domain 就是 `https://yourserver.com`。
+2. 输入你登录 Form.io 用的 **Email address**。
+3. 输入你登录 Form.io 用的 **Password**。
 

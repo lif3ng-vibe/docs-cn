@@ -3,19 +3,19 @@ title: "Gumroad Trigger"
 ---
 
 
-Learn how to use the Gumroad Trigger node in n8n. Follow technical documentation to integrate Gumroad Trigger node into your workflows.
+了解如何在 n8n 中使用 Gumroad Trigger 节点。参考技术文档，把 Gumroad Trigger 节点集成到你的工作流中。
 
-[Gumroad](https://gumroad.com) is an online platform that enables creators to sell products directly to consumers.
+[Gumroad](https://gumroad.com) 是一个在线平台，让创作者能够直接向消费者销售产品。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Gumroad credentials documentation](/integrations/builtin/credentials/gumroad/) for authentication information for this node.
+本节点的身份验证信息参见 [Gumroad 凭据文档](/integrations/builtin/credentials/gumroad/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [Gumroad Trigger integrations](https://n8n.io/integrations/gumroad-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [Gumroad Trigger 集成](https://n8n.io/integrations/gumroad-trigger/) 页面。
 :::
 

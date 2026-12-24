@@ -3,32 +3,31 @@ title: "Workable Trigger"
 ---
 
 
-Learn how to use the Workable Trigger node in n8n. Follow technical documentation to integrate Workable Trigger node into your workflows.
+了解如何在 n8n 中使用 Workable Trigger 节点。参考技术文档，把 Workable Trigger 节点集成到你的工作流中。
 
-Use the Workable Trigger node to respond to events in the [Workable](https://www.workable.com/) recruiting platform and integrate Workable with other applications. n8n has built-in support for a wide range of Workable events, including candidate created and moved.
+用 Workable Trigger 节点响应 [Workable](https://www.workable.com/) 招聘平台中的事件，并把 Workable 与其他应用集成。n8n 内置支持多种 Workable 事件，包括候选人创建和移动。
 
-On this page, you'll find a list of events the Workable Trigger node can respond to and links to more resources.
+本页列出 Workable Trigger 节点可以响应的事件，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Workable credentials documentation](/integrations/builtin/credentials/workable/) for authentication information for this node.
+本节点的身份验证信息参见 [Workable 凭据文档](/integrations/builtin/credentials/workable/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [Workable Trigger integrations](https://n8n.io/integrations/workable-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [Workable Trigger 集成](https://n8n.io/integrations/workable-trigger/) 页面。
 :::
 
-## Events <a id="events"></a>
+## 事件 <a id="events"></a>
 
 * **Candidate Created**
 * **Candidate Moved**
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-View [example workflows and related content](https://n8n.io/integrations/workable-trigger/) on n8n's website.
+在 n8n 网站上查看[示例工作流和相关内容](https://n8n.io/integrations/workable-trigger/)。
 
-Refer to [Workable's API documentation](https://developers.workable.com/) for details about using the service.
-
+更多关于使用该服务的信息，参见 [Workable 的 API 文档](https://developers.workable.com/)。

@@ -1,40 +1,39 @@
 ---
-title: "Bitly credentials"
+title: "Bitly 凭据"
 ---
 
 
-Documentation for Bitly credentials. Use these credentials to authenticate Bitly in n8n, a workflow automation platform.
+Bitly 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Bitly 的身份验证。
 
-You can use these credentials to authenticate the following node:
+这些凭据可用于以下节点的身份验证：
 
 * [Bitly](/integrations/builtin/app-nodes/n8n-nodes-base-bitly/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Bitly](https://www.bitly.com/) account.
+创建一个 [Bitly](https://www.bitly.com/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API token
 * OAuth2
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Bitly's API documentation](https://dev.bitly.com/) for more information about the service.
+更多关于该服务的信息，参见 [Bitly 的 API 文档](https://dev.bitly.com/)。
 
-## Using API token <a id="using-api-token"></a>
+## 使用 API token <a id="using-api-token"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* An **Access Token**: Once logged in, visit [Settings > Developer Settings > API](https://app.bitly.com/settings/api/) to generate an Access Token.
+* 一个 **Access Token**：登录后，前往 [Settings > Developer Settings > API](https://app.bitly.com/settings/api/) 生成一个 Access Token。
 
-## Using OAuth2 <a id="using-oauth2"></a>
+## 使用 OAuth2 <a id="using-oauth2"></a>
 
 :::note
-**Note for n8n Cloud users**
+**n8n Cloud 用户注意事项**
 
-n8n Cloud users don't need to provide connection details. Select **Connect my account** to connect through your browser.
+n8n Cloud 用户无需提供连接详情。选择 **Connect my account** 即可通过浏览器完成连接。
 :::
 
-If you need to configure OAuth2 from scratch or need more detail on what's happening in the OAuth web flow, refer to the [Bitly API Authentication documentation](https://dev.bitly.com/docs/getting-started/authentication/) for more information.
-
+如果你需要从零开始配置 OAuth2，或想了解 OAuth web 流程的更多细节，参见 [Bitly API Authentication 文档](https://dev.bitly.com/docs/getting-started/authentication/)。

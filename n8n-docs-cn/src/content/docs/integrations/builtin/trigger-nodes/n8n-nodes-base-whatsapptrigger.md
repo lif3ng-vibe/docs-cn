@@ -3,25 +3,25 @@ title: "WhatsApp Trigger"
 ---
 
 
-Learn how to use the WhatsApp Trigger node in n8n. Follow technical documentation to integrate WhatsApp Trigger node into your workflows.
+了解如何在 n8n 中使用 WhatsApp Trigger 节点。参考技术文档，把 WhatsApp Trigger 节点集成到你的工作流中。
 
-Use the WhatsApp Trigger node to respond to events in WhatsApp and integrate WhatsApp with other applications. n8n has built-in support for a wide range of WhatsApp events, including account, message, and phone number events.
+用 WhatsApp Trigger 节点响应 WhatsApp 中的事件，并把 WhatsApp 与其他应用集成。n8n 内置支持多种 WhatsApp 事件，包括账户、消息和电话号码事件。
 
-On this page, you'll find a list of events the WhatsApp Trigger node can respond to, and links to more resources.
+本页列出 WhatsApp Trigger 节点可以响应的事件，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [WhatsApp Business Cloud credentials documentation](/integrations/builtin/credentials/whatsapp/) for authentication information for this node.
+本节点的身份验证信息参见 [WhatsApp Business Cloud 凭据文档](/integrations/builtin/credentials/whatsapp/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [WhatsApp integrations](https://n8n.io/integrations/whatsapp-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [WhatsApp 集成](https://n8n.io/integrations/whatsapp-trigger/) 页面。
 :::
 
-## Events <a id="events"></a>
+## 事件 <a id="events"></a>
 
 * Account Review Update
 * Account Update
@@ -34,73 +34,72 @@ For usage examples and templates to help you get started, refer to n8n's [WhatsA
 * Security
 * Template Category Update
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-n8n provides an app node for WhatsApp. Refer to the [WhatsApp Business Cloud node documentation](/integrations/builtin/app-nodes/n8n-nodes-base-whatsapp/) for more information.
+n8n 为 WhatsApp 提供了一个应用节点。更多信息参见 [WhatsApp Business Cloud 节点文档](/integrations/builtin/app-nodes/n8n-nodes-base-whatsapp/)。
 
-View [example workflows and related content](https://n8n.io/integrations/whatsapp-trigger/) on n8n's website.
+在 n8n 网站上查看[示例工作流和相关内容](https://n8n.io/integrations/whatsapp-trigger/)。
 
-Refer to [WhatsApp's documentation](https://developers.facebook.com/docs/whatsapp/cloud-api) for details about their API.
+更多关于该 API 的细节，参见 [WhatsApp 文档](https://developers.facebook.com/docs/whatsapp/cloud-api)。
 
-## Common issues <a id="common-issues"></a>
+## 常见问题 <a id="common-issues"></a>
 
-Here are some common errors and issues with the WhatsApp Trigger node and steps to resolve or troubleshoot them.
+以下是 WhatsApp Trigger 节点的一些常见错误和问题，以及相应的解决或排查步骤。
 
-### Workflow only works in testing or production <a id="workflow-only-works-in-testing-or-production"></a>
+### 工作流只在测试或生产环境之一生效 <a id="workflow-only-works-in-testing-or-production"></a>
 
-WhatsApp only allows you to register a single webhook per app. This means that every time you switch from using the testing URL to the production URL (and vice versa), WhatsApp overwrites the registered webhook URL.
+WhatsApp 只允许每个应用注册一个 Webhook。这意味着每次你从测试 URL 切换到生产 URL（或反向切换）时，WhatsApp 都会覆盖已注册的 Webhook URL。
 
-You may have trouble with this if you try to test a workflow that's also published. WhatsApp will only send events to one of the two webhook URLs, so the other will never receive event notifications.
+如果你尝试测试一个已发布的工作流，可能会因此遇到问题。WhatsApp 只会把事件发送到两个 Webhook URL 中的一个，因此另一个永远收不到事件通知。
 
-To work around this, you can disable your workflow when testing:
+要绕开这个问题，你可以在测试时停用工作流：
 
 :::caution
-**Halts production traffic**
+**中断生产流量**
 
-This workaround temporarily disables your production workflow for testing. Your workflow will no longer receive production traffic while it's unpublished.
+这一变通方法会在测试期间临时停用你的生产工作流。工作流处于未发布状态时，将不再接收生产流量。
 :::
 
-1. Go to your workflow page.
-2. From the workflow settings dropdown, click **Unpublish** to disable the workflow temporarily.
-3. Test your workflow using the test webhook URL.
-4. When you finish testing, click **Publish**. The production webhook URL should resume working.
+1. 前往你的工作流页面。
+2. 在工作流设置下拉菜单中，点击 **Unpublish** 临时停用工作流。
+3. 使用测试 Webhook URL 测试你的工作流。
+4. 测试完成后，点击 **Publish**。生产 Webhook URL 应会恢复工作。
 
-### Workflow doesn't run when WhatsApp messages arrive
+### WhatsApp 消息到达时工作流不运行
 
-Meta sends WhatsApp webhooks for a WhatsApp Business Account (WABA) only to apps subscribed to that account. When you publish a workflow with a WhatsApp Trigger node, n8n registers your webhook URL on your Meta app. It doesn't subscribe your app to your WABA.
+Meta 只会把 WhatsApp Business Account（WABA）的 WhatsApp Webhook 发送给已订阅该账户的应用。当你发布带 WhatsApp Trigger 节点的工作流时，n8n 会在你的 Meta 应用上注册你的 Webhook URL，但不会把你的应用订阅到你的 WABA。
 
-If your app isn't subscribed to your WABA, messages sent to your WhatsApp number never reach n8n. The workflow doesn't start, and n8n shows no failed execution. A test event sent from the Meta App Dashboard can still reach n8n, so a passing test doesn't rule this out.
+如果你的应用没有订阅你的 WABA，发送到你的 WhatsApp 号码的消息将永远到不了 n8n。工作流不会启动，n8n 也不会显示失败的执行记录。从 Meta App Dashboard 发送的测试事件仍然能到达 n8n，因此测试通过并不能排除这个问题。
 
-To check the subscription and fix it:
+要检查订阅状态并修复：
 
-1. In the [Meta for Developers Apps dashboard](https://developers.facebook.com/apps/), select your app, then go to **WhatsApp** > **API Setup**. Copy the **WhatsApp Business Account ID**. Don't use the **Phone number ID**.
-2. Get an access token for the same Meta app as your n8n WhatsApp Trigger credential. The request in step 4 subscribes the app that the token belongs to. The token needs the `whatsapp_business_management` permission. For example, in Meta's [Graph API Explorer](https://developers.facebook.com/tools/explorer/), select your app under **Meta App**, add the permission, and generate a token.
-3. List the apps subscribed to your WABA:
+1. 在 [Meta for Developers Apps 仪表板](https://developers.facebook.com/apps/)中选择你的应用，然后进入 **WhatsApp** > **API Setup**。复制 **WhatsApp Business Account ID**。不要使用 **Phone number ID**。
+2. 获取与你的 n8n WhatsApp Trigger 凭据相同的 Meta 应用的访问令牌（access token）。第 4 步的请求会订阅该令牌所属的应用。令牌需要 `whatsapp_business_management` 权限。例如，在 Meta 的 [Graph API Explorer](https://developers.facebook.com/tools/explorer/) 中，在 **Meta App** 下选择你的应用，添加该权限并生成令牌。
+3. 列出已订阅你的 WABA 的应用：
 
    ```bash
    curl -X GET 'https://graph.facebook.com/<api-version>/<business-account-id>/subscribed_apps' \
    	-H 'Authorization: Bearer <access-token>'
    ```
 
-   Each subscribed app appears in the `data` array with its ID in `whatsapp_business_api_data.id`. Your app's ID is the **Client ID** in your n8n credential. If the response is `{"data": []}`, or none of the IDs match yours, your app isn't subscribed.
+   每个已订阅的应用都会出现在 `data` 数组中，其 ID 在 `whatsapp_business_api_data.id` 里。你的应用 ID 就是 n8n 凭据中的 **Client ID**。如果响应是 `{"data": []}`，或者没有任何 ID 与你的匹配，说明你的应用未订阅。
 
-   If your app's entry also has an `override_callback_uri`, Meta sends message webhooks for this WABA to that URL instead of to your app's webhook URL. An override set on the business phone number takes precedence over both. Check that the URL is the one you expect.
-4. Send this request only if your app isn't subscribed, or if its entry has an `override_callback_uri` you want to remove. A `POST` without a body subscribes your app and removes any `override_callback_uri` from its subscription. If your app is already subscribed and you want to keep its override, skip this step. This request doesn't need a body:
+   如果你应用的条目中还有 `override_callback_uri`，Meta 会把该 WABA 的消息 Webhook 发送到那个 URL，而不是你应用的 Webhook URL。在商务电话号码上设置的 override 优先级高于以上两者。请确认该 URL 是你期望的那一个。
+4. 仅当你的应用未订阅，或其条目带有你想移除的 `override_callback_uri` 时才发送此请求。不带请求体的 `POST` 会订阅你的应用，并从订阅中移除任何 `override_callback_uri`。如果你的应用已订阅且你想保留其 override，请跳过此步。该请求不需要请求体：
 
    ```bash
    curl -X POST 'https://graph.facebook.com/<api-version>/<business-account-id>/subscribed_apps' \
    	-H 'Authorization: Bearer <access-token>'
    ```
 
-   A successful request returns `{"success": true}`.
-5. If you sent the request in step 4, run the request from step 3 again. Check that your app's ID is in the list and that its entry has no `override_callback_uri`. If messages still go to the wrong URL, check for an override on the business phone number.
-6. Send a message to your WhatsApp number to test the published workflow.
+   请求成功会返回 `{"success": true}`。
+5. 如果你发送了第 4 步的请求，请重新执行第 3 步的请求。确认你的应用 ID 在列表中，且其条目没有 `override_callback_uri`。如果消息仍然发到错误的 URL，请检查商务电话号码上是否设置了 override。
+6. 向你的 WhatsApp 号码发送一条消息，测试已发布的工作流。
 
 :::caution
-**Don't delete the subscription to fix a webhook conflict**
+**不要通过删除订阅来解决 Webhook 冲突**
 
-The `already has a webhook subscription` error refers to your app's webhook URL, not to your WABA subscription. Don't send a `DELETE` request to `subscribed_apps` to clear it. That request unsubscribes your app from your WABA, and Meta stops sending webhooks for that account.
+`already has a webhook subscription` 错误指的是你应用的 Webhook URL，而不是你的 WABA 订阅。不要向 `subscribed_apps` 发送 `DELETE` 请求来清除它。该请求会把你的应用从你的 WABA 取消订阅，Meta 将停止为该账户发送 Webhook。
 :::
 
-Refer to Meta's [Subscribed Apps API](https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/subscribed-apps-api/) reference and [Webhook overrides](https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/override/) for more information.
-
+更多信息参见 Meta 的 [Subscribed Apps API](https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/subscribed-apps-api/) 参考文档和 [Webhook overrides](https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/override/)。

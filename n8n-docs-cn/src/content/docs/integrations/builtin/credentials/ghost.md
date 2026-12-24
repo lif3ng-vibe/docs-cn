@@ -1,40 +1,40 @@
 ---
-title: "Ghost credentials"
+title: "Ghost 凭据"
 ---
 
 
-Documentation for Ghost credentials. Use these credentials to authenticate Ghost in n8n, a workflow automation platform.
+Ghost 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Ghost 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Ghost](/integrations/builtin/app-nodes/n8n-nodes-base-ghost/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Ghost](https://ghost.org/) account.
+创建一个 [Ghost](https://ghost.org/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * Admin API key
 * Content API key
 
-The keys are generated following the same steps, but the authorization flows and key format are different, so n8n stores the credentials separately. The Content API uses an API key; the Admin API uses an API key to generate a token for authentication.
+这两种 key 的生成步骤相同，但授权流程和 key 的格式不同，因此 n8n 把它们作为不同凭据分别存储。Content API 使用一个 API key；Admin API 使用一个 API key 来生成用于身份验证的 token。
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to Ghost's [Admin API documentation](https://ghost.org/docs/admin-api/) for more information about the Admin API service. Refer to Ghost's [Content API documentation](https://ghost.org/docs/content-api/) for more information about the Content API service.
+关于 Admin API 服务的更多信息，参见 Ghost 的 [Admin API 文档](https://ghost.org/docs/admin-api/)。关于 Content API 服务的更多信息，参见 Ghost 的 [Content API 文档](https://ghost.org/docs/content-api/)。
 
-## Using Admin API key <a id="using-admin-api-key"></a>
+## 使用 Admin API key <a id="using-admin-api-key"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* The **URL** of your Ghost admin domain. Your [admin domain](https://ghost.org/docs/admin-api/#base-url) can be different to your main domain and may include a subdirectory. All Ghost(Pro) blogs have a `*.ghost.io` domain as their admin domain and require https.
-* An **API Key**: To generate a new API key, create a new Custom Integration. Refer to the [Ghost Admin API Token Authentication Key documentation](https://ghost.org/docs/admin-api/#token-authentication) for more detailed instructions. Copy the **Admin API Key** and use this as the **API Key** in the Ghost Admin n8n credential.
+* 你的 Ghost admin domain 的 **URL**。你的 [admin domain](https://ghost.org/docs/admin-api/#base-url) 可以与主域名不同，并且可以包含子目录。所有 Ghost(Pro) 博客的 admin domain 都是 `*.ghost.io` 域名，并且要求使用 https。
+* 一个 **API Key**：要生成新的 API key，先创建一个新的 Custom Integration。更详细的说明参见 [Ghost Admin API Token Authentication Key 文档](https://ghost.org/docs/admin-api/#token-authentication)。复制 **Admin API Key**，作为 Ghost Admin n8n 凭据中的 **API Key** 使用。
 
-## Using Content API key <a id="using-content-api-key"></a>
+## 使用 Content API key <a id="using-content-api-key"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* The **URL** of your Ghost admin domain. Your [admin domain](https://ghost.org/docs/content-api/#url) can be different to your main domain and may include a subdirectory. All Ghost(Pro) blogs have a `*.ghost.io` domain as their admin domain and require https.
-* An **API Key**: To generate a new API key, create a new Custom Integration. Refer to the [Ghost Content API Key documentation](https://ghost.org/docs/content-api/#key) for more detailed instructions. Copy the **Content API Key** and use this as the **API Key** in the Ghost Content n8n credential.
+* 你的 Ghost admin domain 的 **URL**。你的 [admin domain](https://ghost.org/docs/content-api/#url) 可以与主域名不同，并且可以包含子目录。所有 Ghost(Pro) 博客的 admin domain 都是 `*.ghost.io` 域名，并且要求使用 https。
+* 一个 **API Key**：要生成新的 API key，先创建一个新的 Custom Integration。更详细的说明参见 [Ghost Content API Key 文档](https://ghost.org/docs/content-api/#key)。复制 **Content API Key**，作为 Ghost Content n8n 凭据中的 **API Key** 使用。
 

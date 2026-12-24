@@ -1,39 +1,39 @@
 ---
-title: "CrateDB credentials"
+title: "CrateDB 凭据"
 ---
 
 
-Documentation for CrateDB credentials. Use these credentials to authenticate CrateDB in n8n, a workflow automation platform.
+CrateDB 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 CrateDB 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [CrateDB](/integrations/builtin/app-nodes/n8n-nodes-base-cratedb/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-An available instance of CrateDB.
+一个可用的 CrateDB 实例。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * account connection
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [CrateDB's documentation](https://cratedb.com/docs/crate/reference/en/latest/) for more information about the service.
+更多关于该服务的信息，参见 [CrateDB 的文档](https://cratedb.com/docs/crate/reference/en/latest/)。
 
-## Using account connection <a id="using-account-connection"></a>
+## 使用 account connection <a id="using-account-connection"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* Your **Host** name
-* Your **Database** name
-* A **User** name
-* A user **Password**
-* To set the **SSL** parameter. Refer to the [CrateDB Secured Communications (SSL/TLS) documentation](https://cratedb.com/docs/crate/reference/en/5.7/admin/ssl.html#admin-ssl) for more information. The options n8n supports are:
+* 你的 **Host** 名称
+* 你的 **Database** 名称
+* 一个 **User** 名称
+* 用户 **Password**
+* 设置 **SSL** 参数。更多信息参见 [CrateDB 安全通信（SSL/TLS）文档](https://cratedb.com/docs/crate/reference/en/5.7/admin/ssl.html#admin-ssl)。n8n 支持的选项有：
   * Allow
   * Disable
   * Require
-* A **Port** number
+* 一个 **Port** 端口号
 
-Refer to the [Connect to a CrateDB cluster documentation](https://cratedb.com/docs/crate/clients-tools/en/latest/connect/) for detailed instructions on these fields and their default values.
+这些字段及其默认值的详细说明参见 [连接到 CrateDB 集群文档](https://cratedb.com/docs/crate/clients-tools/en/latest/connect/)。
 

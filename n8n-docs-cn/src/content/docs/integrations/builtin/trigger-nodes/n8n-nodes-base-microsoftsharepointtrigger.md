@@ -3,113 +3,113 @@ title: "Microsoft SharePoint Trigger"
 ---
 
 
-Learn how to use the Microsoft SharePoint Trigger node in n8n. Start a workflow when a file or list item changes in Microsoft SharePoint.
+了解如何在 n8n 中使用 Microsoft SharePoint Trigger 节点。当 Microsoft SharePoint 中的文件或列表项发生变更时启动工作流。
 
-Use the Microsoft SharePoint Trigger node to start a workflow when a file or a list item changes in [Microsoft SharePoint](https://www.microsoft.com/en-us/microsoft-365/sharepoint/collaboration).
+用 Microsoft SharePoint Trigger 节点在 [Microsoft SharePoint](https://www.microsoft.com/en-us/microsoft-365/sharepoint/collaboration) 中的文件或列表项发生变更时启动工作流。
 
-The node watches one document library or one list on one site. It checks for changes on a schedule you set. Each check starts the workflow at most once. If more than one item changed since the last check, they arrive together in that execution, one item for each entry the check read. If nothing changed, the node starts no execution.
+该节点监控一个站点上的一个文档库或一个列表。它按你设定的时间表检查变更。每次检查最多启动一次工作流。如果自上次检查以来有多个条目发生了变更，它们会在同一次执行中一起到达，检查读取到的每个条目各对应一个条目（item）。如果没有任何变更，节点就不会启动执行。
 
-On this page, you'll find what the node watches, the events it produces, and the common issues to know about before you build on it.
+本页介绍节点监控什么、它会产生哪些事件，以及基于它构建之前需要了解的常见问题。
 
 :::note
-**Credentials**
+**凭据**
 
-The node supports the [Microsoft OAuth2 credential](/integrations/builtin/credentials/microsoft/) and the [Microsoft Entra Service Principal credential](/integrations/builtin/credentials/microsoftentraserviceprincipal/). It doesn't support the Microsoft SharePoint credential.
+该节点支持 [Microsoft OAuth2 凭据](/integrations/builtin/credentials/microsoft/)和 [Microsoft Entra Service Principal 凭据](/integrations/builtin/credentials/microsoftentraserviceprincipal/)，不支持 Microsoft SharePoint 凭据。
 
-For the OAuth2 credential, enter `openid offline_access Sites.Read.All` in the **Scope** field. For the Service Principal credential, grant the app registration the `Sites.Read.All` [application permission](/integrations/builtin/credentials/microsoftentraserviceprincipal/#required-application-permissions-by-node). If your organization grants access site by site, use `Sites.Selected` instead, and an administrator must [grant the app access to each site](/integrations/builtin/credentials/microsoftentraserviceprincipal/#grant-access-per-site).
+对于 OAuth2 凭据，在 **Scope** 字段中输入 `openid offline_access Sites.Read.All`。对于 Service Principal 凭据，请为应用注册授予 `Sites.Read.All` [应用程序权限](/integrations/builtin/credentials/microsoftentraserviceprincipal/#required-application-permissions-by-node)。如果你的组织按站点逐一授权，请改用 `Sites.Selected`，并且需要管理员[授予应用访问每个站点的权限](/integrations/builtin/credentials/microsoftentraserviceprincipal/#grant-access-per-site)。
 
-Triggers keep checking when nobody is signed in, so use the Service Principal credential in production. A user credential stops working when that user's session is revoked.
+即使没有用户登录，触发器也会持续检查，因此在生产环境中请使用 Service Principal 凭据。当用户的会话被撤销时，用户凭据就会失效。
 :::
 
 :::note
-**Government cloud support**
+**政府云支持**
 
-If you're using a government cloud tenant (US Government, US Government DOD, or China), select the appropriate **Microsoft Graph API Base URL** in your Microsoft credentials configuration.
+如果你使用的是政府云租户（US Government、US Government DOD 或 China），请在 Microsoft 凭据配置中选择合适的 **Microsoft Graph API Base URL**。
 :::
 
-## What the node watches
+## 节点监控什么
 
-Choose a **Site**, then set **Resource** to what you want to watch on it:
+选择一个 **Site**，然后把 **Resource** 设为你要监控的内容：
 
-* **Document Library**: watches the files in one library. Choose the library in **Document Library**.
-* **List**: watches the items in one list. Choose the list in **List**.
+* **Document Library**：监控一个文档库中的文件。在 **Document Library** 中选择该库。
+* **List**：监控一个列表中的条目。在 **List** 中选择该列表。
 
-Each field offers a picker and a typed value. Use the picker unless it can't reach what you need, for example when your organization grants access site by site. The **Site** field also accepts a site address in **By URL** mode.
+每个字段都提供选择器和手动输入值两种方式。除非选择器无法找到你需要的内容（例如你的组织按站点逐一授权时），否则请使用选择器。**Site** 字段在 **By URL** 模式下也接受站点地址。
 
-The node watches the whole library or the whole list. You can't narrow it to one folder. Microsoft Graph's change feed can't be filtered on the server, and it doesn't report the folder path of a changed file, so there's nothing reliable to filter on.
+节点监控整个文档库或整个列表，无法缩小到某一个文件夹。Microsoft Graph 的变更流无法在服务端过滤，也不会报告被变更文件所在的文件夹路径，因此没有可靠的过滤依据。
 
-## Events
+## 事件
 
-Select the events in **Events**. Both are on by default.
+在 **Events** 中选择事件。两个事件默认都开启。
 
-* **Changed**: a file or item was added, edited, renamed, or moved, or its metadata changed.
-* **Deleted**: a file or item was deleted.
+* **Changed**：文件或条目被添加、编辑、重命名或移动，或其元数据发生了变更。
+* **Deleted**：文件或条目被删除。
 
-Folders produce no events, on either resource.
+无论监控哪种资源，文件夹都不会产生事件。
 
-### Why there's no separate Created event
+### 为什么没有单独的 Created 事件
 
-Microsoft Graph's change feed reports the latest state of each item, not each change. An item that was created and an item that was edited arrive looking the same, so the node reports both as **Changed** rather than guessing.
+Microsoft Graph 的变更流报告每个条目的最新状态，而不是每次变更。新建的条目和被编辑过的条目到达时看起来一样，因此节点把两者都报告为 **Changed**，而不去猜测。
 
-If you need to tell new items from edited ones, compare `createdDateTime` with `lastModifiedDateTime` in your workflow, and treat the result as a hint rather than a fact. An item created and then edited between two checks arrives once, with the two timestamps different.
+如果你需要区分新建条目和被编辑的条目，可以在工作流中比较 `createdDateTime` 与 `lastModifiedDateTime`，并把结果当作提示而非事实。在两次检查之间先创建又被编辑的条目只会到达一次，且两个时间戳不同。
 
-## How often the node checks
+## 节点检查的频率
 
-**Poll Times** sets how often the node checks for changes. It defaults to every minute.
+**Poll Times** 设定节点检查变更的频率，默认每分钟一次。
 
-The preset choices go down to once a minute. A **Custom** cron expression can go finer, down to seconds, but Microsoft throttles requests well before that frequency is useful.
+预设选项最密是每分钟一次。**Custom** cron 表达式可以更细，精确到秒，但远没到这个频率有用时，Microsoft 就已经对请求限流了。
 
-A change is picked up on the next check. One check reads about 40 pages of changes at default settings, and stops early if it runs out of time. If more changes are waiting, the node saves its position and carries on at the next check. A large burst of changes therefore arrives over multiple executions, and can take longer to clear than one interval.
+变更会在下一次检查时被取到。默认设置下，一次检查大约读取 40 页变更，如果时间用完会提前停止。如果还有更多变更在等待，节点会保存自己的位置并在下次检查时继续。因此，大量变更会分多次执行到达，清完这些变更所需的时间可能超过一个轮询间隔。
 
-## Output
+## 输出
 
-The node outputs each changed entry exactly as Microsoft Graph returns it, with no reshaping. The fields depend on which resource you're watching and on what happened to the item.
+节点会按照 Microsoft Graph 返回的原样输出每个变更条目，不做任何重塑。字段取决于你监控的资源以及该条目上发生了什么。
 
-An entry with a `deleted` property is a deletion. An entry without one is a change.
+带 `deleted` 属性的条目表示删除；不带该属性的条目表示变更。
 
-When watching a list, an entry carries the item's identity. The node reads Microsoft Graph's default payload and doesn't expand the item's `fields`, so don't rely on an entry carrying column values. To read a column, add a Microsoft SharePoint node after the trigger and get the item by `id`.
+监控列表时，条目会携带该列表项的身份信息。节点读取 Microsoft Graph 的默认负载（payload），不展开条目的 `fields`，因此不要指望条目里带列值。要读取某一列，请在触发器后接一个 Microsoft SharePoint 节点，用 `id` 获取该条目。
 
-A deletion entry carries much less than a change entry, because Microsoft Graph drops most fields from it. Expect the item's `id` and the `deleted` property, and don't rely on anything else being present. If your workflow needs a deleted item's name, keep your own record of the items you've seen, keyed by `id`.
+删除条目携带的信息远少于变更条目，因为 Microsoft Graph 会从中丢弃大多数字段。只能指望条目中有该条目的 `id` 和 `deleted` 属性，不要依赖其他任何字段存在。如果你的工作流需要被删除条目的名称，请自行记录见过的条目，以 `id` 为键。
 
-When watching a document library, don't rely on the entry carrying `parentReference.path`. Use `webUrl` to find where the file is.
+监控文档库时，不要指望条目携带 `parentReference.path`。用 `webUrl` 来确定文件的位置。
 
-## Common issues
+## 常见问题
 
-### Existing files and items don't trigger the workflow
+### 已有的文件和条目不会触发工作流
 
-When you publish the workflow, the node starts watching from that moment. Files and items that already exist raise no event. To process a library's existing contents, use the [Microsoft SharePoint node](/integrations/builtin/app-nodes/n8n-nodes-base-microsoftsharepoint/) instead.
+发布工作流时，节点从那一刻开始监控。已存在的文件和条目不会产生事件。要处理文档库中已有的内容，请改用 [Microsoft SharePoint 节点](/integrations/builtin/app-nodes/n8n-nodes-base-microsoftsharepoint/)。
 
-### Changes are missing after I edited the node
+### 编辑节点后变更丢失
 
-Changing the **Authentication** method, **Site**, **Resource**, **Document Library**, or **List** resets the saved position. The node starts watching from that moment and doesn't report earlier changes. Choosing a different credential of the same type keeps the position.
+更改 **Authentication** 方式、**Site**、**Resource**、**Document Library** 或 **List** 会重置已保存的位置。节点会从那一刻开始监控，不会报告更早的变更。更换同类型的另一个凭据则保留该位置。
 
-### Changes are missing after the workflow was inactive
+### 工作流未激活期间变更丢失
 
-If the node doesn't run for a long time, its saved position can expire on Microsoft's side. The node then starts watching from that moment and logs a warning. Changes made while the position was expired aren't reported.
+如果节点长时间没有运行，其保存的位置可能在 Microsoft 侧过期。此时节点会从那一刻开始监控，并写入一条警告日志。位置过期期间发生的变更不会被报告。
 
-### The same item arrives more than once
+### 同一条目到达多次
 
-Within one check, the node combines repeated changes to the same item. Across checks, the same item can arrive more than once while a large burst of changes is processed. Design your workflow so repeats for the same item are harmless.
+在同一次检查内，节点会合并对同一条目的重复变更。跨检查时，在处理大量变更的过程中，同一条目可能到达多次。请把工作流设计成同一条目重复到达也无害。
 
-### The test shows items, but not my change
+### 测试显示了条目，但没有我的变更
 
-Testing the node in the editor doesn't move the saved position, so a test never consumes real events. A test lists items that already exist in the library or list, up to one page of them. It doesn't wait for a change, and it never shows a deletion. Use it to see the shape of an entry, not to check your event selection.
+在编辑器中测试节点不会移动已保存的位置，因此测试绝不会消费真实事件。测试会列出文档库或列表中已存在的条目，最多一页。它不会等待变更发生，也永远不会显示删除。用它来查看条目的结构，而不是检查你的事件选择。
 
-### The node reports that the library or list can't be found
+### 节点报告找不到文档库或列表
 
-If the watched library or list can no longer be reached, for example after someone deleted it, the node reports an error that names the library or list and the site it looked on. It keeps its saved position, so it resumes if the target comes back. A rename doesn't break the node, because it watches by ID. If you entered a list title in **By ID or Title** mode, a rename does break it.
+如果被监控的文档库或列表无法再访问（例如有人删除了它），节点会报告一个错误，指明该文档库或列表以及它查找的站点。节点会保留已保存的位置，因此目标恢复后它会继续。重命名不会破坏节点，因为它按 ID 监控。如果你在 **By ID or Title** 模式下输入的是列表标题，重命名就会破坏它。
 
-### A permission error doesn't name the library or list
+### 权限错误不指明文档库或列表
 
-If the credential loses access, Microsoft Graph usually answers with a permission error. The node reports that error as it came back, so it doesn't name the library or list. Check the credential's scopes and the signed-in account's access to the site.
+如果凭据失去访问权限，Microsoft Graph 通常会返回权限错误。节点会原样报告该错误，因此不会指明是哪个文档库或列表。请检查凭据的作用域以及已登录账户对该站点的访问权限。
 
-### The same error doesn't appear on every check
+### 同一种错误并非每次检查都出现
 
-When a check fails, the node reports the failure. While the same failure repeats, it reports it again at most once an hour and writes a warning to the log in between, so a lasting problem doesn't fill your execution list. A different failure reports at once, and a successful check clears the record. A test in the editor always reports the failure.
+检查失败时，节点会报告该失败。同一个失败持续出现时，节点最多每小时再次报告一次，其间会向日志写入一条警告，这样持续存在的问题就不会塞满你的执行列表。不同的失败会立即报告，一次成功的检查会清除记录。在编辑器中测试时则总是报告失败。
 
-## Related resources
+## 相关资源
 
-n8n provides an app node for Microsoft SharePoint. Refer to the [Microsoft SharePoint node documentation](/integrations/builtin/app-nodes/n8n-nodes-base-microsoftsharepoint/) for more information.
+n8n 为 Microsoft SharePoint 提供了一个应用节点。更多信息参见 [Microsoft SharePoint 节点文档](/integrations/builtin/app-nodes/n8n-nodes-base-microsoftsharepoint/)。
 
-Refer to [Microsoft's driveItem delta documentation](https://learn.microsoft.com/en-us/graph/api/driveitem-delta) and [listItem delta documentation](https://learn.microsoft.com/en-us/graph/api/listitem-delta) for details about the change feeds this node reads.
+该节点读取的变更流的详细信息，参见 [Microsoft 的 driveItem delta 文档](https://learn.microsoft.com/en-us/graph/api/driveitem-delta)和 [listItem delta 文档](https://learn.microsoft.com/en-us/graph/api/listitem-delta)。
 

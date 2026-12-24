@@ -3,19 +3,18 @@ title: "Wufoo Trigger"
 ---
 
 
-Learn how to use the Wufoo Trigger node in n8n. Follow technical documentation to integrate Wufoo Trigger node into your workflows.
+了解如何在 n8n 中使用 Wufoo Trigger 节点。参考技术文档，把 Wufoo Trigger 节点集成到你的工作流中。
 
-[Wufoo](https://wufoo.com) is an online form builder that helps you create custom HTML forms without writing code.
+[Wufoo](https://wufoo.com) 是一个在线表单构建工具，无需编写代码就能创建自定义 HTML 表单。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Wufoo credentials documentation](/integrations/builtin/credentials/wufoo/) for authentication information for this node.
+本节点的身份验证信息参见 [Wufoo 凭据文档](/integrations/builtin/credentials/wufoo/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [Wufoo Trigger integrations](https://n8n.io/integrations/wufoo-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [Wufoo Trigger 集成](https://n8n.io/integrations/wufoo-trigger/) 页面。
 :::
-

@@ -3,43 +3,43 @@ title: "Microsoft Outlook Trigger"
 ---
 
 
-Learn how to use the Microsoft Outlook Trigger node in n8n. Follow technical documentation to integrate Microsoft Outlook Trigger node into your workflows.
+了解如何在 n8n 中使用 Microsoft Outlook Trigger 节点。参考技术文档，把 Microsoft Outlook Trigger 节点集成到你的工作流中。
 
-Use the Microsoft Outlook Trigger node to respond to events in [Microsoft Outlook](https://www.microsoft.com/en-us/microsoft-365/outlook/email-and-calendar-software-microsoft-outlook) and integrate Microsoft Outlook with other applications.
+用 Microsoft Outlook Trigger 节点响应 [Microsoft Outlook](https://www.microsoft.com/en-us/microsoft-365/outlook/email-and-calendar-software-microsoft-outlook) 中的事件，并把 Microsoft Outlook 与其他应用集成。
 
-On this page, you'll find a list of events the Microsoft Outlook Trigger node can respond to, and links to more resources.
+本页列出 Microsoft Outlook Trigger 节点可以响应的事件，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-This node's **Authentication** dropdown offers three options:
+该节点的 **Authentication** 下拉框提供三个选项：
 
-* **Outlook OAuth2**: the Microsoft Outlook-specific OAuth2 credential (default).
-* **Microsoft OAuth2 (Graph)**: a generic Microsoft Graph credential that you can reuse across other Microsoft nodes. When you select this option, make sure you grant the credential the scopes this node needs (for example, `Mail.ReadWrite`).
-* **Microsoft Entra Service Principal (App-Only)**: app-only access through a Microsoft Entra app registration, with no signed-in user. Refer to [Microsoft Entra Service Principal credentials](/integrations/builtin/credentials/microsoftentraserviceprincipal/) for setup and required application permissions.
+* **Outlook OAuth2**：Microsoft Outlook 专用的 OAuth2 凭据（默认）。
+* **Microsoft OAuth2 (Graph)**：通用的 Microsoft Graph 凭据，可在其他 Microsoft 节点间复用。选择此选项时，请确保为凭据授予该节点所需的作用域（例如 `Mail.ReadWrite`）。
+* **Microsoft Entra Service Principal (App-Only)**：通过 Microsoft Entra 应用注册实现的应用专属访问，无已登录用户。设置方法和所需应用程序权限参见 [Microsoft Entra Service Principal 凭据](/integrations/builtin/credentials/microsoftentraserviceprincipal/)。
 
-Refer to the [Microsoft credentials documentation](/integrations/builtin/credentials/microsoft/) for authentication information for this node.
+本节点的身份验证信息参见 [Microsoft 凭据文档](/integrations/builtin/credentials/microsoft/)。
 :::
 
 :::note
-**Government Cloud Support**
+**政府云支持**
 
-If you're using a government cloud tenant (US Government, US Government DOD, or China), make sure to select the appropriate **Microsoft Graph API Base URL** in your Microsoft credentials configuration.
+如果你使用的是政府云租户（US Government、US Government DOD 或 China），请务必在 Microsoft 凭据配置中选择合适的 **Microsoft Graph API Base URL**。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [Microsoft Outlook integrations](https://n8n.io/integrations/microsoft-outlook-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [Microsoft Outlook 集成](https://n8n.io/integrations/microsoft-outlook-trigger/) 页面。
 :::
 
-## Events <a id="events"></a>
+## 事件 <a id="events"></a>
 
 * Message Received
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-n8n provides an app node for Microsoft Outlook. Refer to the [Microsoft Outlook node documentation](/integrations/builtin/app-nodes/n8n-nodes-base-microsoftoutlook/) for more information.
+n8n 为 Microsoft Outlook 提供了一个应用节点。更多信息参见 [Microsoft Outlook 节点文档](/integrations/builtin/app-nodes/n8n-nodes-base-microsoftoutlook/)。
 
-View [example workflows and related content](https://n8n.io/integrations/microsoft-outlook-trigger/) on n8n's website.
+在 n8n 网站上查看[示例工作流和相关内容](https://n8n.io/integrations/microsoft-outlook-trigger/)。
 

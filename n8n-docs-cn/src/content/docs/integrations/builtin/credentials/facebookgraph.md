@@ -1,116 +1,116 @@
 ---
-title: "Facebook Graph API credentials"
+title: "Facebook Graph API 凭据"
 ---
 
 
-Documentation for Facebook Graph API credentials. Use these credentials to authenticate Facebook Graph API in n8n, a workflow automation platform.
+Facebook Graph API 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Facebook Graph API 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Facebook Graph API](/integrations/builtin/app-nodes/n8n-nodes-base-facebookgraphapi/)
 
 :::note
-**Facebook Trigger credentials**
+**Facebook Trigger 凭据**
 
-If you want to create credentials for the [Facebook Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-facebooktrigger/) node, follow the instructions mentioned in the [Facebook App credentials](/integrations/builtin/credentials/facebookapp/) documentation.
+如果你想为 [Facebook Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-facebooktrigger/) 节点创建凭据，请按照 [Facebook App 凭据](/integrations/builtin/credentials/facebookapp/)文档中的说明操作。
 :::
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * OAuth2
 * App access token
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Meta's Graph API documentation](https://developers.facebook.com/docs/graph-api/overview) for more information about the service.
+更多关于该服务的信息，参见 [Meta 的 Graph API 文档](https://developers.facebook.com/docs/graph-api/overview)。
 
-## Prerequisites
+## 前置条件
 
-Regardless of the authentication method you choose, you'll need a [Meta for Developers](https://developers.facebook.com/) account and a Meta app.
+无论选择哪种身份验证方式，你都需要一个 [Meta for Developers](https://developers.facebook.com/) 账户和一个 Meta 应用。
 
-## Create a Meta app <a id="create-a-meta-app"></a>
+## 创建一个 Meta 应用 <a id="create-a-meta-app"></a>
 
-To create a Meta app:
+创建 Meta 应用的步骤：
 
-1. Go to the Meta Developer [App Dashboard](https://developers.facebook.com/apps) and select **Create App**.
-2. Complete the app details:
-   * Add an **App name**.
-   * Add an **App contact email**.
-3. Select the **Use case** that aligns with how you wish to use the Facebook Graph API. For products in Meta's **Business** suite (like Messenger, Instagram, WhatsApp, Marketing API, App Events, Audience Network, Commerce API, Fundraisers, Jobs, Threat Exchange, and Webhooks), select **Other**, then select **Next**.
-4. For **App type**, select **Business** and **Next**.
-5. If you have a business portfolio and you're ready to connect the app to it, select the business portfolio. If you don't have a business portfolio or you're not ready to connect the app to the portfolio, leave it at **No business portfolio selected**.
-6. Select **Create app**.
-7. The **Add products to your app** page opens. Select the products that make sense for your app.
+1. 前往 Meta Developer 的 [App Dashboard](https://developers.facebook.com/apps) 并选择 **Create App**。
+2. 完善应用详情：
+   * 添加一个 **App name**。
+   * 添加一个 **App contact email**。
+3. 选择与你打算使用 Facebook Graph API 的方式相符的 **Use case**。对于 Meta **Business** 套件中的产品（如 Messenger、Instagram、WhatsApp、Marketing API、App Events、Audience Network、Commerce API、Fundraisers、Jobs、Threat Exchange 和 Webhooks），选择 **Other**，然后选择 **Next**。
+4. 在 **App type** 中选择 **Business**，然后选择 **Next**。
+5. 如果你有 business portfolio 并且准备好把应用连接到它，选择该 business portfolio。如果你没有 business portfolio，或还没准备好把应用连接到 portfolio，就保持 **No business portfolio selected**。
+6. 选择 **Create app**。
+7. 页面会打开 **Add products to your app** 页。选择对你的应用有意义的产品。
 
-   <div data-gb-custom-block data-tag="hint" data-style="info" class="hint hint-info"><p><strong>Facebook Login for Business</strong></p><p>If you're going to use the <a href="#using-oauth2">OAuth2</a> authentication type, you must add <strong>Facebook Login for Business</strong>. You don't need this product if you're only using an app access token.</p></div>
+   <div data-gb-custom-block data-tag="hint" data-style="info" class="hint hint-info"><p><strong>Facebook Login for Business</strong></p><p>如果你打算使用 <a href="#using-oauth2">OAuth2</a> 身份验证类型，必须添加 <strong>Facebook Login for Business</strong>。如果只使用 app access token，则不需要这个产品。</p></div>
 
-Refer to Meta's [Create an app](https://developers.facebook.com/docs/development/create-an-app) documentation for more information on creating an app, required fields like the Privacy Policy URL, and adding products.
+关于创建应用、Privacy Policy URL 这类必填字段以及添加产品的更多信息，参见 Meta 的 [Create an app](https://developers.facebook.com/docs/development/create-an-app) 文档。
 
-### Taking a Meta app live
+### 让 Meta 应用上线 <a id="taking-a-meta-app-live"></a>
 
 :::note
-**When to take your app Live**
+**何时让应用上线**
 
-In **Development** mode, only people with a role on the app (Administrator, Developer, or Tester) can authenticate or generate tokens. If you're only connecting your own account, you can leave the app in Development mode.
+在 **Development** 模式下，只有在应用上拥有角色的人（Administrator、Developer 或 Tester）才能进行身份验证或生成 token。如果你只是连接自己的账户，可以把应用保持在 Development 模式。
 :::
 
-1. Select **App settings > Basic** from the left menu.
-2. Enter a **Privacy Policy URL**. (Required before you can take the app Live.)
-3. Select **Save changes**.
-4. If you need users without a role on the app to authenticate, toggle the **App Mode** from **Development** to **Live**.
+1. 在左侧菜单中选择 **App settings > Basic**。
+2. 输入一个 **Privacy Policy URL**。（让应用上线前必须填写。）
+3. 选择 **Save changes**。
+4. 如果你需要让在应用上没有角色的用户进行身份验证，把 **App Mode** 从 **Development** 切换为 **Live**。
 
-For more information on the app modes and switching to **Live** mode, refer to [App Modes](https://developers.facebook.com/docs/development/build-and-test/app-modes) and [Publish | App Types](https://developers.facebook.com/docs/development/release#app-types).
+关于应用模式及切换到 **Live** 模式的更多信息，参见 [App Modes](https://developers.facebook.com/docs/development/build-and-test/app-modes) 和 [Publish | App Types](https://developers.facebook.com/docs/development/release#app-types)。
 
-## Using OAuth2
+## 使用 OAuth2 <a id="using-oauth2"></a>
 
-To configure this credential, you'll need a [Meta for Developers](https://developers.facebook.com/) account and:
+要配置此凭据，你需要一个 [Meta for Developers](https://developers.facebook.com/) 账户，以及：
 
-* A **Client ID**
-* A **Client Secret**
+* 一个 **Client ID**
+* 一个 **Client Secret**
 
-There are two steps in setting up your credential:
+设置该凭据共有两个步骤：
 
-1. [Create a Meta app](#create-a-meta-app) with the products you need to access.
-2. [Generate a Client ID and Client Secret](#generate-a-client-id-and-client-secret) for that app.
+1. 创建一个 [Meta 应用](#create-a-meta-app)，包含你需要访问的产品。
+2. 为该应用[生成 Client ID 和 Client Secret](#generate-a-client-id-and-client-secret)。
 
-### Generate a Client ID and Client Secret
+### 生成 Client ID 和 Client Secret <a id="generate-a-client-id-and-client-secret"></a>
 
-Generate a Client ID and Client Secret to use with your n8n credential and the products you selected:
+生成供你的 n8n 凭据和你所选产品使用的 Client ID 和 Client Secret：
 
-1. Go to the Meta Developer [App Dashboard](https://developers.facebook.com/apps).
-2. Select the **Meta App** you [created](#create-a-meta-app) in the top left dropdown.
-3. In the left menu, select **Products** > **Facebook Login for Business** > **Settings**.
-4. Copy the **OAuth Redirect URL** from your n8n credential into the **Valid OAuth Redirect URIs** box, then **Save changes**.
-5. In the left menu, select **App settings** > **Basic**.
-6. Copy the **App ID** and enter it in your n8n credential as the **Client ID**.
-7. Copy the **App Secret** and enter it in your n8n credential as the **Client Secret**.
-8. In your n8n credential, select **Connect to Facebook Graph (App)**.
+1. 前往 Meta Developer 的 [App Dashboard](https://developers.facebook.com/apps)。
+2. 在左上角的下拉框中选择你[创建](#create-a-meta-app)的 **Meta App**。
+3. 在左侧菜单中选择 **Products** > **Facebook Login for Business** > **Settings**。
+4. 把你的 n8n 凭据中的 **OAuth Redirect URL** 复制到 **Valid OAuth Redirect URIs** 输入框中，然后选择 **Save changes**。
+5. 在左侧菜单中选择 **App settings** > **Basic**。
+6. 复制 **App ID**，作为 **Client ID** 填入你的 n8n 凭据。
+7. 复制 **App Secret**，作为 **Client Secret** 填入你的 n8n 凭据。
+8. 在你的 n8n 凭据中，选择 **Connect to Facebook Graph (App)**。
 
-Refer to Meta's [Facebook Login for Business](https://developers.facebook.com/docs/facebook-login/facebook-login-for-business) documentation for more information.
+更多信息参见 Meta 的 [Facebook Login for Business](https://developers.facebook.com/docs/facebook-login/facebook-login-for-business) 文档。
 
-## Using app access token <a id="using-app-access-token"></a>
+## 使用 app access token <a id="using-app-access-token"></a>
 
-To configure this credential, you'll need a [Meta for Developers](https://developers.facebook.com/) account and:
+要配置此凭据，你需要一个 [Meta for Developers](https://developers.facebook.com/) 账户，以及：
 
-* An app **Access Token**
+* 一个应用的 **Access Token**
 
-There are two steps in setting up your credential:
+设置该凭据共有两个步骤：
 
-1. [Create a Meta app](#create-a-meta-app) with the products you need to access.
-2. [Generate an App Access Token](#generate-an-app-access-token) for that app.
+1. 创建一个 [Meta 应用](#create-a-meta-app)，包含你需要访问的产品。
+2. 为该应用[生成一个 App Access Token](#generate-an-app-access-token)。
 
-### Generate an App Access Token <a id="generate-an-app-access-token"></a>
+### 生成 App Access Token <a id="generate-an-app-access-token"></a>
 
-Create an app access token to use with your n8n credential and the products you selected:
+创建供你的 n8n 凭据和你所选产品使用的 app access token：
 
-1. Open the [Graph API explorer](https://developers.facebook.com/tools/explorer/).
-2. Select the **Meta App** you [created](#create-a-meta-app) in the **Access Token** section.
-3. In **User or Page**, select **Get App Token**.
-4. Select **Generate Access Token**.
-5. The page prompts you to log in and grant access. Follow the on-screen prompts.
+1. 打开 [Graph API explorer](https://developers.facebook.com/tools/explorer/)。
+2. 在 **Access Token** 部分选择你[创建](#create-a-meta-app)的 **Meta App**。
+3. 在 **User or Page** 中选择 **Get App Token**。
+4. 选择 **Generate Access Token**。
+5. 页面会提示你登录并授予权限，按屏幕上的提示操作即可。
 
-   <div data-gb-custom-block data-tag="hint" data-style="warning" class="hint hint-warning"><p><strong>App unavailable</strong></p><p>You may receive a warning that the app isn't available. Once you <a href="#taking-a-meta-app-live">take an app live</a>, there may be a few minutes' delay before you can generate an access token.</p></div>
-6. Copy the token and enter it in your n8n credential as the **Access Token**.
+   <div data-gb-custom-block data-tag="hint" data-style="warning" class="hint hint-warning"><p><strong>应用不可用</strong></p><p>在<a href="#taking-a-meta-app-live">让应用上线</a>后，可能需要等几分钟才能生成 access token，期间你可能会收到应用不可用的警告。</p></div>
+6. 复制该 token，作为 **Access Token** 填入你的 n8n 凭据。
 
-Refer to the Meta instructions for [Your First Request](https://developers.facebook.com/docs/graph-api/get-started#get-started) for more information on generating the token.
+生成 token 的更多信息，参见 Meta 的 [Your First Request](https://developers.facebook.com/docs/graph-api/get-started#get-started) 说明。
 

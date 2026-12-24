@@ -1,62 +1,61 @@
 ---
-title: "Azure AI Search credentials"
+title: "Azure AI Search 凭据"
 ---
 
 
-Documentation for Azure AI Search credentials. Use these credentials to authenticate Azure AI Search in n8n, a workflow automation platform.
+Azure AI Search 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Azure AI Search 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Azure AI Search Vector Store](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-vectorstoreazureaisearch/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-* An [Azure subscription](https://azure.microsoft.com)
-* An Azure AI Search service created in the [Azure Portal](https://portal.azure.com/)
+* 一个 [Azure 订阅](https://azure.microsoft.com)
+* 一个在 [Azure Portal](https://portal.azure.com/) 中创建的 Azure AI Search 服务
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
-This node uses API key authentication.
+此节点使用 API key 身份验证。
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Azure AI Search documentation](https://learn.microsoft.com/azure/search/) for more information about the service.
+更多关于该服务的信息，参见 [Azure AI Search 文档](https://learn.microsoft.com/azure/search/)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* **Endpoint**: Your Azure AI Search service URL (format: `https://your-service.search.windows.net`)
-* **API Key**: Admin key (read-write) or query key (read-only)
+* **Endpoint**：你的 Azure AI Search 服务 URL（格式：`https://your-service.search.windows.net`）
+* **API Key**：Admin key（读写）或 query key（只读）
 
-To get these values:
+获取这些值的步骤：
 
-1. Navigate to your Azure AI Search service in the [Azure Portal](https://portal.azure.com/)
-2. Copy the **URL** from the **Overview** section
-3. Go to **Settings** > **Keys** and copy:
-   * **Admin key** for full read-write access, or
-   * **Query key** for read-only querying
-4. Enter these values in n8n
+1. 在 [Azure Portal](https://portal.azure.com/) 中转到你的 Azure AI Search 服务
+2. 从 **Overview** 部分复制 **URL**
+3. 前往 **Settings** > **Keys** 并复制：
+   * **Admin key**：获得完整读写权限；或
+   * **Query key**：仅用于只读查询
+4. 将这些值填入 n8n
 
 :::note
-**API key permissions**
+**API key 权限**
 
-Admin keys provide full access including index creation and deletion. Query keys provide read-only access. Choose based on your workflow requirements.
+Admin key 提供包括创建和删除索引在内的完整访问权限。Query key 提供只读访问。根据你的工作流需求选择。
 :::
 
-## Troubleshooting <a id="troubleshooting"></a>
+## 故障排查 <a id="troubleshooting"></a>
 
-### Authentication errors <a id="authentication-errors"></a>
+### 身份验证错误 <a id="authentication-errors"></a>
 
-**API key authentication fails**:
+**API key 身份验证失败**：
 
-* Verify the API key is correct and hasn't been regenerated in Azure Portal
-* Confirm you're using an admin key for write operations (insert/update)
-* Check that the key hasn't expired or been rotated
+* 确认 API key 正确，且未在 Azure Portal 中重新生成
+* 确认写操作（插入/更新）使用的是 Admin key
+* 检查 key 是否已过期或被轮换
 
-### Connection issues <a id="connection-issues"></a>
+### 连接问题 <a id="connection-issues"></a>
 
-* Verify endpoint URL format: `https://your-service.search.windows.net`
-* Confirm your Azure AI Search service is running
-* Check network security rules and firewall settings allow access from your n8n instance
-
+* 检查 endpoint URL 格式：`https://your-service.search.windows.net`
+* 确认你的 Azure AI Search 服务正在运行
+* 检查网络安全规则和防火墙设置是否允许来自 n8n 实例的访问

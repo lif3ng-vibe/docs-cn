@@ -1,46 +1,45 @@
 ---
-title: "Mailjet credentials"
+title: "Mailjet 凭据"
 ---
 
 
-Documentation for Mailjet credentials. Use these credentials to authenticate Mailjet in n8n, a workflow automation platform.
+Mailjet 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Mailjet 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Mailjet](/integrations/builtin/app-nodes/n8n-nodes-base-mailjet/)
 * [Mailjet Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-mailjettrigger/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Mailjet](https://www.mailjet.com/) account.
+创建一个 [Mailjet](https://www.mailjet.com/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
-* Email API key: For use with Mailjet's Email API
-* SMS token: For use with Mailjet's SMS API
+* Email API key：配合 Mailjet 的 Email API 使用
+* SMS token：配合 Mailjet 的 SMS API 使用
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Mailjet's Email API documentation](https://dev.mailjet.com/email/guides/) and [Mailjet's SMS API documentation](https://dev.mailjet.com/guides-sms/) for more information about each service.
+更多关于各服务的信息，参见 [Mailjet 的 Email API 文档](https://dev.mailjet.com/email/guides/) 和 [Mailjet 的 SMS API 文档](https://dev.mailjet.com/guides-sms/)。
 
-## Using Email API key <a id="using-email-api-key"></a>
+## 使用 Email API key <a id="using-email-api-key"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* An **API Key**: View and generate API keys in your Mailjet [API Key Management](https://app.mailjet.com/signin) page.
-* A **Secret Key**: View your API Secret Keys in your Mailjet [API Key Management](https://app.mailjet.com/signin) page.
-* *Optional:* Select whether to use **Sandbox Mode** for calls made using this credential. When turned on, all API calls use Sandbox mode: the API will still validate the payloads but won't deliver the actual messages. This can be useful to troubleshoot any payload error messages without actually sending messages. Refer to Mailjet's [Sandbox Mode documentation](https://dev.mailjet.com/email/guides/send-api-v31/#sandbox-mode) for more information.
+* 一个 **API Key**：在 Mailjet 的 [API Key Management](https://app.mailjet.com/signin) 页面查看和生成 API key。
+* 一个 **Secret Key**：在 Mailjet 的 [API Key Management](https://app.mailjet.com/signin) 页面查看你的 API Secret Key。
+* *可选：* 选择用此凭据发起的调用是否使用 **Sandbox Mode**。打开后，所有 API 调用都使用沙箱模式：API 仍会校验负载，但不会真正投递消息。这有助于排查负载错误信息而又不真正发送消息。更多信息参见 Mailjet 的 [Sandbox Mode 文档](https://dev.mailjet.com/email/guides/send-api-v31/#sandbox-mode)。
 
-For this credential, you can use either:
+此凭据可以使用以下任一种：
 
-* Mailjet's primary API key and secret key
-* A subaccount API key and secret key
+* Mailjet 的主 API key 和 secret key
+* 子账户的 API key 和 secret key
 
-Refer to Mailjet's [How to create a subaccount (or additional API key) documentation](https://documentation.mailjet.com/hc/en-us/articles/360042561974-How-to-create-a-subaccount-or-additional-API-Key) for detailed instructions on creating more API keys. Refer to [What are subaccounts and how does it help me?](https://documentation.mailjet.com/hc/en-us/articles/360042561854-What-are-subaccounts-and-how-does-it-help-me) page for more information on Mailjet subaccounts and when you might want to use one.
+创建更多 API key 的详细步骤参见 Mailjet 的 [How to create a subaccount (or additional API key) 文档](https://documentation.mailjet.com/hc/en-us/articles/360042561974-How-to-create-a-subaccount-or-additional-API-Key)。Mailjet 子账户是什么、何时该用，参见 [What are subaccounts and how does it help me?](https://documentation.mailjet.com/hc/en-us/articles/360042561854-What-are-subaccounts-and-how-does-it-help-me) 页面。
 
-## Using SMS Token <a id="using-sms-token"></a>
+## 使用 SMS token <a id="using-sms-token"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* An access **Token**: Generate a new token from Mailjet's [SMS Dashboard](https://app.mailjet.com/sms).
-
+* 一个访问 **Token**：在 Mailjet 的 [SMS Dashboard](https://app.mailjet.com/sms) 中生成新 token。

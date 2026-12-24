@@ -3,39 +3,38 @@ title: "Model Selector"
 ---
 
 
-Learn how to use the Model Selector node in n8n. Follow technical documentation to integrate Model Selector node into your workflows.
+了解如何在 n8n 中使用 Model Selector 节点。参考技术文档，把 Model Selector 节点集成到你的工作流中。
 
-The Model Selector node dynamically selects one of the connected language models during workflow execution based on a set of defined conditions. This enables implementing fallback mechanisms for error handling or choosing the optimal model for specific tasks.
+Model Selector 节点在工作流执行期间，根据一组预定义的条件，动态地从已连接的语言模型中选择一个。这样你既能实现错误处理的回退机制，也能为特定任务挑选最优模型。
 
-This page covers node parameters for the Model Selector node and includes links to related resources.
+本页介绍 Model Selector 节点的节点参数，并提供相关资源的链接。
 
 :::note
-**Parameter resolution in sub-nodes**
+**子节点中的参数解析**
 
-Sub-nodes behave differently to other nodes when processing multiple items using an expression.
+在处理多个条目时，子节点使用表达式的方式与其他节点不同。
 
-Most nodes, including root nodes, take any number of items as input, process these items, and output the results. You can use expressions to refer to input items, and the node resolves the expression for each item in turn. For example, given an input of five `name` values, the expression `{{ $json.name }}` resolves to each name in turn.
+大多数节点（包括根节点）接受任意数量的条目作为输入，逐个处理这些条目并输出结果。你可以用表达式引用输入条目，节点会依次为每个条目解析表达式。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 会依次解析为每个名称。
 
-In sub-nodes, the expression always resolves to the first item. For example, given an input of five `name` values, the expression `{{ $json.name }}` always resolves to the first name.
+而在子节点中，表达式始终解析为第一个条目。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 始终解析为第一个名称。
 :::
 
-## Node parameters <a id="node-parameters"></a>
+## 节点参数 <a id="node-parameters"></a>
 
 ### Number of Inputs <a id="number-of-inputs"></a>
 
-Specifies the number of input connections available for attaching language models.
+指定可用于挂载语言模型的输入连线数量。
 
 ### Rules <a id="rules"></a>
 
-Each rule defines the model to use when specific conditions match.
+每条规则定义了当特定条件匹配时要使用的模型。
 
-The Model Selector node evaluates rules sequentially, starting from the first input, and stops evaluation as soon as it finds a match. This means that if multiple rules would match, n8n will only use the model defined by the first matching rule.
+Model Selector 节点从第一个输入开始按顺序评估各条规则，一旦找到匹配就停止评估。这意味着如果多条规则都能匹配，n8n 只会使用第一条匹配规则所定义的模型。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Model Selector integration templates](https://n8n.io/integrations/model-selector) or [search all templates](https://n8n.io/workflows/)
+[浏览 Model Selector 集成模板](https://n8n.io/integrations/model-selector)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-View n8n's [Advanced AI](/build/integrate-ai/) documentation.
-
+查看 n8n 的 [Advanced AI](/build/integrate-ai/) 文档。

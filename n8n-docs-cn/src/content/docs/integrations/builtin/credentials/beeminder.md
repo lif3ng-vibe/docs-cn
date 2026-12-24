@@ -1,32 +1,31 @@
 ---
-title: "Beeminder credentials"
+title: "Beeminder 凭据"
 ---
 
 
-Documentation for Beeminder credentials. Use these credentials to authenticate Beeminder in n8n, a workflow automation platform.
+Beeminder 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Beeminder 的身份验证。
 
-You can use these credentials to authenticate the following node:
+这些凭据可用于以下节点的身份验证：
 
 * [Beeminder](/integrations/builtin/app-nodes/n8n-nodes-base-beeminder/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Beeminder](https://www.beeminder.com/) account.
+创建一个 [Beeminder](https://www.beeminder.com/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API user token
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Beeminder's API documentation](https://api.beeminder.com/#beeminder-api-reference) for more information about the service.
+更多关于该服务的信息，参见 [Beeminder 的 API 文档](https://api.beeminder.com/#beeminder-api-reference)。
 
-## Using API user token <a id="using-api-user-token"></a>
+## 使用 API user token <a id="using-api-user-token"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* A **User** name: Should match the user who the Auth Token is generated for.
-* A personal **Auth Token** for that user. Generate this using either method below:
-  * In the GUI: From the [Apps & API](https://help.beeminder.com/article/110-apps-and-api#API-token) option within **Account Settings**
-  * In the API: From hitting the [`auth_token` API endpoint](https://api.beeminder.com/#auth)
-
+* 一个 **User** 名称：必须与生成 Auth Token 的用户一致。
+* 该用户的个人 **Auth Token**。可通过以下任一方式生成：
+  * 图形界面：在 **Account Settings** 中的 [Apps & API](https://help.beeminder.com/article/110-apps-and-api#API-token) 选项里获取
+  * API：调用 [`auth_token` API endpoint](https://api.beeminder.com/#auth) 获取

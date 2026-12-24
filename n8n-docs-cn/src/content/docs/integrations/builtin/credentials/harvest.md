@@ -1,40 +1,39 @@
 ---
-title: "Harvest credentials"
+title: "Harvest 凭据"
 ---
 
 
-Documentation for Harvest credentials. Use these credentials to authenticate Harvest in n8n, a workflow automation platform.
+Harvest 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Harvest 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Harvest](/integrations/builtin/app-nodes/n8n-nodes-base-harvest/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Harvest](https://www.getharvest.com/) account.
+创建一个 [Harvest](https://www.getharvest.com/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API access token
 * OAuth2
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Harvest's API documentation](https://help.getharvest.com/api-v2/) for more information about the service.
+更多关于该服务的信息，参见 [Harvest 的 API 文档](https://help.getharvest.com/api-v2/)。
 
-## Using API Access Token <a id="using-api-access-token"></a>
+## 使用 API access token <a id="using-api-access-token"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* A Personal **Access Token**: Refer to the [Harvest Personal Access Token Authentication documentation](https://help.getharvest.com/api-v2/authentication-api/authentication/authentication/#personal-access-tokens) for instructions on creating a personal access token.
+* 一个 Personal **Access Token**：创建 personal access token 的步骤参见 [Harvest Personal Access Token Authentication 文档](https://help.getharvest.com/api-v2/authentication-api/authentication/authentication/#personal-access-tokens)。
 
-## Using OAuth2 <a id="using-oauth2"></a>
+## 使用 OAuth2 <a id="using-oauth2"></a>
 
 :::note
-**Note for n8n Cloud users**
+**n8n Cloud 用户须知**
 
-n8n Cloud users don't need to provide connection details. Select **Connect my account** to connect through your browser.
+n8n Cloud 用户无需提供连接详情。选择 **Connect my account** 即可通过浏览器连接。
 :::
 
-If you need to configure OAuth2 from scratch or need more detail on what's happening in the OAuth web flow, refer to the instructions in the [Harvest OAuth2 documentation](https://help.getharvest.com/api-v2/authentication-api/authentication/authentication/#oauth2-application) to set up OAuth.
-
+如果你需要从零开始配置 OAuth2，或想更深入了解 OAuth web 流程中发生了什么，请参考 [Harvest OAuth2 文档](https://help.getharvest.com/api-v2/authentication-api/authentication/authentication/#oauth2-application) 中的说明来设置 OAuth。

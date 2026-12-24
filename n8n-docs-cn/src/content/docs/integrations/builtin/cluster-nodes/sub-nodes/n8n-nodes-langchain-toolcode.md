@@ -3,54 +3,53 @@ title: "Custom Code Tool"
 ---
 
 
-Learn how to use the Custom Code Tool node in n8n. Follow technical documentation to integrate Custom Code Tool node into your workflows.
+了解如何在 n8n 中使用 Custom Code Tool 节点。参考技术文档，把 Custom Code Tool 节点集成到你的工作流中。
 
-Use the Custom Code Tool node to write code that an agent[^1] can run.
+用 Custom Code Tool 节点编写智能体（AI agent）[^1]可以运行的代码。
 
-On this page, you'll find the node parameters for the Custom Code Tool node and links to more resources.
+本页列出 Custom Code Tool 节点的节点参数，并提供更多资源的链接。
 
 :::note
-**Parameter resolution in sub-nodes**
+**子节点中的参数解析**
 
-Sub-nodes behave differently to other nodes when processing multiple items using an expression.
+在处理多个条目时，子节点使用表达式的方式与其他节点不同。
 
-Most nodes, including root nodes, take any number of items as input, process these items, and output the results. You can use expressions to refer to input items, and the node resolves the expression for each item in turn. For example, given an input of five `name` values, the expression `{{ $json.name }}` resolves to each name in turn.
+大多数节点（包括根节点）接受任意数量的条目作为输入，逐个处理这些条目并输出结果。你可以用表达式引用输入条目，节点会依次为每个条目解析表达式。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 会依次解析为每个名称。
 
-In sub-nodes, the expression always resolves to the first item. For example, given an input of five `name` values, the expression `{{ $json.name }}` always resolves to the first name.
+而在子节点中，表达式始终解析为第一个条目。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 始终解析为第一个名称。
 :::
 
-## Node parameters <a id="node-parameters"></a>
+## 节点参数 <a id="node-parameters"></a>
 
 ### Description <a id="description"></a>
 
-Give your custom code a description. This tells the agent when to use this tool. For example:
+为你的自定义代码写一段描述。这能让智能体知道何时使用该工具。例如：
 
-> Call this tool to get a random color. The input should be a string with comma separated names of colors to exclude.
+> 调用此工具可获取一个随机颜色。输入应为字符串，包含需要排除的颜色名称，以逗号分隔。
 
 ### Language <a id="language"></a>
 
-You can use JavaScript or Python.
+可以使用 JavaScript 或 Python。
 
-### JavaScript / Python box <a id="javascript-python-box"></a>
+### JavaScript / Python 输入框 <a id="javascript-python-box"></a>
 
-Write the code here.
+在这里编写代码。
 
-You can access the tool input using `query`. For example, to take the input string and lowercase it:
+你可以用 `query` 访问工具输入。例如，取输入字符串并将其转为小写：
 
 ```js
 let myString = query;
 return myString.toLowerCase();
 ```
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Custom Code Tool node documentation integration templates](https://n8n.io/integrations/code-tool) or [search all templates](https://n8n.io/workflows/)
+[浏览 Custom Code Tool 节点文档集成模板](https://n8n.io/integrations/code-tool)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [LangChain's documentation on tools](https://langchain-ai.github.io/langgraphjs/how-tos/tool-calling/) for more information about tools in LangChain.
+更多关于 LangChain 中工具的信息，参见 [LangChain 的工具文档](https://langchain-ai.github.io/langgraphjs/how-tos/tool-calling/)。
 
-View n8n's [Advanced AI](/build/integrate-ai/) documentation.
+查看 n8n 的 [Advanced AI](/build/integrate-ai/) 文档。
 
-[^1]: AI agents are artificial intelligence systems capable of responding to requests, making decisions, and performing real-world tasks for users. They use large language models (LLMs) to interpret user input and make decisions about how to best process requests using the information and resources they have available.
-
+[^1]: AI 智能体是一种人工智能系统，能够响应请求、做出决策并为用户执行实际任务。它们使用大语言模型（LLM）来解读用户输入，并决定如何利用手头可得的信息和资源以最佳方式处理请求。

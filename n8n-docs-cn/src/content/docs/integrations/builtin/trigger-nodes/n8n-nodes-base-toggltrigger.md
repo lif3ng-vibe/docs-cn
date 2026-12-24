@@ -3,19 +3,18 @@ title: "Toggl Trigger"
 ---
 
 
-Learn how to use the Toggl Trigger node in n8n. Follow technical documentation to integrate Toggl Trigger node into your workflows.
+了解如何在 n8n 中使用 Toggl Trigger 节点。参考技术文档，把 Toggl Trigger 节点集成到你的工作流中。
 
-[Toggl](https://toggl.com/) is a time tracking app that offers online time tracking and reporting services through their website along with mobile and desktop applications.
+[Toggl](https://toggl.com/) 是一款时间追踪应用，通过其网站以及移动和桌面应用提供在线时间追踪与报告服务。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Toggl credentials documentation](/integrations/builtin/credentials/toggl/) for authentication information for this node.
+本节点的身份验证信息参见 [Toggl 凭据文档](/integrations/builtin/credentials/toggl/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [Toggl Trigger integrations](https://n8n.io/integrations/toggl-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [Toggl Trigger 集成](https://n8n.io/integrations/toggl-trigger/) 页面。
 :::
-

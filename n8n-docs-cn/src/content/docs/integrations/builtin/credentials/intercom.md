@@ -1,30 +1,29 @@
 ---
-title: "Intercom credentials"
+title: "Intercom 凭据"
 ---
 
 
-Documentation for Intercom credentials. Use these credentials to authenticate Intercom in n8n, a workflow automation platform.
+Intercom 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Intercom 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Intercom](/integrations/builtin/app-nodes/n8n-nodes-base-intercom/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-* Create an [Intercom](https://www.intercom.com/) developer account.
-* [Create an app](https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/) in your developer hub.
+* 创建一个 [Intercom](https://www.intercom.com/) 开发者账户。
+* 在你的开发者中心[创建一个应用](https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/)。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Intercom's API documentation](https://developers.intercom.com/docs/references/introduction/) for more information about the service.
+更多关于该服务的信息，参见 [Intercom 的 API 文档](https://developers.intercom.com/docs/references/introduction/)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* An **API Key**: Intercom automatically generates an **Access Token** when you [create an app](https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/). Use this **Access Token** as your n8n **API Key**. Refer to [How to get your Access Token](https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/#how-to-get-your-access-token) for more detailed instructions.
-
+* 一个 **API Key**：[创建应用](https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/)时 Intercom 会自动生成一个 **Access Token**。把这个 **Access Token** 用作 n8n 的 **API Key**。更详细的步骤参见 [How to get your Access Token](https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/#how-to-get-your-access-token)。

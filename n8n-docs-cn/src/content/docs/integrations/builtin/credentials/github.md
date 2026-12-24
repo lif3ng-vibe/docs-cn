@@ -1,95 +1,95 @@
 ---
-title: "GitHub credentials"
+title: "GitHub 凭据"
 ---
 
 
-Documentation for GitHub credentials. Use these credentials to authenticate GitHub in n8n, a workflow automation platform.
+GitHub 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 GitHub 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [GitHub](/integrations/builtin/app-nodes/n8n-nodes-base-github/)
 * [GitHub Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-githubtrigger/)
-* [GitHub Document Loader](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-documentgithubloader/): this node doesn't support OAuth.
+* [GitHub Document Loader](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-documentgithubloader/)：此节点不支持 OAuth。
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [GitHub](https://github.com/) account.
+创建一个 [GitHub](https://github.com/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
-* API access token: Use this method with any GitHub nodes.
-* OAuth2: Use this method with [GitHub](/integrations/builtin/app-nodes/n8n-nodes-base-github/) and [GitHub Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-githubtrigger/) nodes only; don't use with [GitHub Document Loader](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-documentgithubloader/).
+* API access token：任何 GitHub 节点都可以使用这种方式。
+* OAuth2：仅用于 [GitHub](/integrations/builtin/app-nodes/n8n-nodes-base-github/) 和 [GitHub Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-githubtrigger/) 节点；不要用于 [GitHub Document Loader](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-documentgithubloader/)。
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [GitHub's API documentation](https://docs.github.com/en/rest) for more information about the service.
+更多关于该服务的信息，参见 [GitHub 的 API 文档](https://docs.github.com/en/rest)。
 
-## Using API access token <a id="using-api-access-token"></a>
+## 使用 API access token <a id="using-api-access-token"></a>
 
-To configure this credential, you'll need a [GitHub](https://github.com/) account.
+要配置此凭据，你需要一个 [GitHub](https://github.com/) 账户。
 
-There are two steps to setting up this credential:
+设置该凭据共有两个步骤：
 
-1. [Generate a GitHub personal access token](#generate-personal-access-token).
-2. [Set up the credential](#set-up-the-credential).
+1. [生成 GitHub personal access token](#generate-personal-access-token)。
+2. [设置凭据](#set-up-the-credential)。
 
-Refer to the sections below for detailed instructions.
+详细说明见下文各节。
 
-### Generate personal access token <a id="generate-personal-access-token"></a>
-
-:::note
-**Recommended access token type**
-
-n8n recommends using a personal access token (classic). GitHub's fine-grained personal access tokens let you limit access to specific repositories and permissions, but they have some [limitations](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#fine-grained-personal-access-tokens-limitations).
-:::
-
-To generate your personal access token:
-
-1. If you haven't done so already, verify your email address with GitHub. Refer to [Verifying your email address](https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-email-preferences/verifying-your-email-address) for more information.
-2. Open your GitHub profile [Settings](https://github.com/settings/profile).
-3. In the left navigation, select [**Developer settings**](https://github.com/settings/apps).
-4. In the left navigation, under **Personal access tokens**, select **Tokens (classic)**.
-5. Select **Generate new token > Generate new token (classic)**.
-6. Enter a descriptive name for your token in the **Note** field, like `n8n integration`.
-7. Select the **Expiration** you'd like for the token, or select **No expiration**.
-8. Select **Scopes** for your token. For most of the n8n GitHub nodes, add the `repo` scope.
-   * A token without assigned scopes can only access public information.
-   * For the [**GitHub Trigger node**](/integrations/builtin/trigger-nodes/n8n-nodes-base-githubtrigger/), `repo` includes repository webhooks. Use `admin:repo_hook` to limit access to repository webhooks, and add `admin:org_hook` to create organization webhooks.
-9. Select **Generate token**.
-10. Copy the token.
-
-Refer to [Creating a personal access token (classic)](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-personal-access-token-classic) for more information. Refer to [Scopes for OAuth apps](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps#available-scopes) for more information on GitHub scopes.
-
-### Set up the credential <a id="set-up-the-credential"></a>
-
-Then, in your n8n credential:
-
-1. If you aren't using GitHub Enterprise Server, don't change the **GitHub server** URL.
-   * If you're using [GitHub Enterprise Server](https://docs.github.com/en/enterprise-server@3.9/admin/overview/about-github-enterprise-server), update **GitHub server** to match the URL for your server.
-2. Enter your **User** name as it appears in your GitHub profile.
-3. Enter the **Access Token** you generated above.
-
-## Using OAuth2 <a id="using-oauth2"></a>
+### 生成 personal access token <a id="generate-personal-access-token"></a>
 
 :::note
-**Note for n8n Cloud users**
+**推荐的 access token 类型**
 
-n8n Cloud users don't need to provide connection details. Select **Connect my account** to connect through your browser.
+n8n 建议使用 personal access token (classic)。GitHub 的 fine-grained personal access token 允许你把访问范围限制到特定仓库和权限，但存在一些[限制](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#fine-grained-personal-access-tokens-limitations)。
 :::
 
-If you're [self-hosting n8n](/deploy/host-n8n/), create a new GitHub [OAuth app](https://docs.github.com/en/apps/oauth-apps):
+生成你的 personal access token：
 
-1. Open your GitHub profile [Settings](https://github.com/settings/profile).
-2. In the left navigation, select [**Developer settings**](https://github.com/settings/apps).
-3. In the left navigation, select **OAuth apps**.
-4. Select **New OAuth App**.
-   * If you haven't created an app before, you may see **Register a new application** instead. Select it.
-5. Enter an **Application name**, like `n8n integration`.
-6. Enter the **Homepage URL** for your app's website.
-7. If you'd like, add the optional **Application description**, which GitHub displays to end-users.
-8. From n8n, copy the **OAuth Redirect URL** and paste it into the GitHub **Authorization callback URL**.
-9. Select **Register application**.
-10. Copy the **Client ID** and **Client Secret** this generates and add them to your n8n credential.
+1. 如果还没有验证过，先用 GitHub 验证你的邮箱地址。更多信息参见 [Verifying your email address](https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-email-preferences/verifying-your-email-address)。
+2. 打开你的 GitHub 个人资料 [Settings](https://github.com/settings/profile)。
+3. 在左侧导航中选择 [**Developer settings**](https://github.com/settings/apps)。
+4. 在左侧导航的 **Personal access tokens** 下，选择 **Tokens (classic)**。
+5. 选择 **Generate new token > Generate new token (classic)**。
+6. 在 **Note** 字段中为 token 输入一个描述性名称，例如 `n8n integration`。
+7. 为 token 选择想要的 **Expiration**，或选择 **No expiration**。
+8. 为 token 选择 **Scopes**。对于大多数 n8n GitHub 节点，添加 `repo` scope。
+   * 未分配任何 scope 的 token 只能访问公开信息。
+   * 对于 [**GitHub Trigger 节点**](/integrations/builtin/trigger-nodes/n8n-nodes-base-githubtrigger/)，`repo` 包含仓库 webhook。如果要仅限于仓库 webhook 的访问，使用 `admin:repo_hook`；要创建组织 webhook，再添加 `admin:org_hook`。
+9. 选择 **Generate token**。
+10. 复制该 token。
 
-Refer to the [GitHub Authorizing OAuth apps documentation](https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/authorizing-oauth-apps) for more information on the authorization process.
+更多信息参见 [Creating a personal access token (classic)](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-personal-access-token-classic)。GitHub scope 的更多信息参见 [Scopes for OAuth apps](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps#available-scopes)。
+
+### 设置凭据 <a id="set-up-the-credential"></a>
+
+然后，在你的 n8n 凭据中：
+
+1. 如果你没有使用 GitHub Enterprise Server，不要修改 **GitHub server** URL。
+   * 如果你使用的是 [GitHub Enterprise Server](https://docs.github.com/en/enterprise-server@3.9/admin/overview/about-github-enterprise-server)，把 **GitHub server** 更新为你服务器的 URL。
+2. 输入你的 **User** 名称，与 GitHub 个人资料中显示的一致。
+3. 输入你在上一步生成的 **Access Token**。
+
+## 使用 OAuth2 <a id="using-oauth2"></a>
+
+:::note
+**n8n Cloud 用户注意事项**
+
+n8n Cloud 用户无需提供连接详情。选择 **Connect my account** 即可通过浏览器完成连接。
+:::
+
+如果你是[自托管 n8n](/deploy/host-n8n/)，需要创建一个新的 GitHub [OAuth app](https://docs.github.com/en/apps/oauth-apps)：
+
+1. 打开你的 GitHub 个人资料 [Settings](https://github.com/settings/profile)。
+2. 在左侧导航中选择 [**Developer settings**](https://github.com/settings/apps)。
+3. 在左侧导航中选择 **OAuth apps**。
+4. 选择 **New OAuth App**。
+   * 如果你之前没有创建过应用，看到的可能是 **Register a new application**。选择它即可。
+5. 输入一个 **Application name**，例如 `n8n integration`。
+6. 输入你的应用网站的 **Homepage URL**。
+7. 如果愿意，可以添加可选的 **Application description**，GitHub 会把它展示给最终用户。
+8. 从 n8n 中复制 **OAuth Redirect URL**，粘贴到 GitHub 的 **Authorization callback URL** 中。
+9. 选择 **Register application**。
+10. 复制此时生成的 **Client ID** 和 **Client Secret**，填入你的 n8n 凭据。
+
+关于授权过程的更多信息，参见 [GitHub Authorizing OAuth apps 文档](https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/authorizing-oauth-apps)。
 

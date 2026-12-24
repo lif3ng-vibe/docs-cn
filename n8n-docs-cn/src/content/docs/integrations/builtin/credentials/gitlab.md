@@ -1,65 +1,65 @@
 ---
-title: "GitLab credentials"
+title: "GitLab 凭据"
 ---
 
 
-Documentation for GitLab credentials. Use these credentials to authenticate GitLab in n8n, a workflow automation platform.
+GitLab 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 GitLab 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [GitLab](/integrations/builtin/app-nodes/n8n-nodes-base-gitlab/)
 * [GitLab Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-gitlabtrigger/)
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API access token
-* OAuth2 (Recommended)
+* OAuth2（推荐）
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [GitLab's API documentation](https://docs.gitlab.com/ee/api/rest/) for more information about the service.
+更多关于该服务的信息，参见 [GitLab 的 API 文档](https://docs.gitlab.com/ee/api/rest/)。
 
-## Using API access token <a id="using-api-access-token"></a>
+## 使用 API access token <a id="using-api-access-token"></a>
 
-To configure this credential, you'll need a [GitLab](https://gitlab.com/) account and:
+要配置此凭据，你需要一个 [GitLab](https://gitlab.com/) 账户，以及：
 
-* The URL of your **GitLab Server**
-* An **Access Token**
+* 你的 **GitLab Server** 的 URL
+* 一个 **Access Token**
 
-To set up the credential:
+设置该凭据的步骤：
 
-1. In GitLab, select your avatar, then select **Edit profile**.
-2. In the left sidebar, select **Access tokens**.
-3. Select **Add new token**.
-4. Enter a **Name** for the token, like `n8n integration`.
-5. Enter an **expiry date** for the token. If you don't enter an expiry date, GitLab automatically sets it to 365 days later than the current date.
-   * The token expires on that expiry date at midnight UTC.
-6. Select the desired **Scopes**. For the [GitLab](/integrations/builtin/app-nodes/n8n-nodes-base-gitlab/) node, use the `api` scope to easily grant access for all the node's functionality. Or refer to [Personal access token scopes](https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html#personal-access-token-scopes) to select scopes for the functions you want to use.
-7. Select **Create personal access token**.
-8. Copy the access token this creates and enter it in your n8n credential as the **Access Token**.
-9. Enter the URL of your **GitLab Server** in your n8n credential.
+1. 在 GitLab 中选择你的头像，然后选择 **Edit profile**。
+2. 在左侧边栏中选择 **Access tokens**。
+3. 选择 **Add new token**。
+4. 为 token 输入一个 **Name**，例如 `n8n integration`。
+5. 为 token 输入一个**过期日期**。如果不填，GitLab 会自动把过期日期设为当前日期之后的 365 天。
+   * token 会在该过期日期的 UTC 午夜失效。
+6. 选择想要的 **Scopes**。对于 [GitLab](/integrations/builtin/app-nodes/n8n-nodes-base-gitlab/) 节点，使用 `api` scope 即可轻松授予该节点全部功能所需的访问权限。或者，要为你想用的功能选择具体 scope，参见 [Personal access token scopes](https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html#personal-access-token-scopes)。
+7. 选择 **Create personal access token**。
+8. 复制此时生成的 access token，作为 **Access Token** 填入你的 n8n 凭据。
+9. 在你的 n8n 凭据中输入你的 **GitLab Server** 的 URL。
 
-Refer to GitLab's [Create a personal access token documentation](https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html#create-a-personal-access-token) for more information.
+更多信息参见 GitLab 的 [Create a personal access token 文档](https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html#create-a-personal-access-token)。
 
-## Using OAuth2 <a id="using-oauth2"></a>
+## 使用 OAuth2 <a id="using-oauth2"></a>
 
 :::note
-**Note for n8n Cloud users**
+**n8n Cloud 用户注意事项**
 
-n8n Cloud users don't need to provide connection details. Select **Connect my account** to connect through your browser.
+n8n Cloud 用户无需提供连接详情。选择 **Connect my account** 即可通过浏览器完成连接。
 :::
 
-If you're [self-hosting](/deploy/host-n8n/) n8n, you'll need a [GitLab](https://gitlab.com/) account. Then create a new GitLab application:
+如果你是[自托管](/deploy/host-n8n/) n8n，你需要一个 [GitLab](https://gitlab.com/) 账户。然后创建一个新的 GitLab 应用：
 
-1. In GitLab, select your avatar, then select **Edit profile**.
-2. In the left sidebar, select **Applications**.
-3. Select **Add new application**.
-4. Enter a **Name** for your application, like `n8n integration`.
-5. In n8n, copy the **OAuth Redirect URL**. Enter it as the GitLab **Redirect URI**.
-6. Select the desired **Scopes**. For the [GitLab](/integrations/builtin/app-nodes/n8n-nodes-base-gitlab/) node, use the `api` scope to easily grant access for all the node's functionality. Or refer to [Personal access token scopes](https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html#personal-access-token-scopes) to select scopes for the functions you want to use.
-7. Select **Save application**.
-8. Copy the **Application ID** and enter it as the **Client ID** in your n8n credential.
-9. Copy the **Secret** and enter it as the **Client Secret** in your n8n credential.
+1. 在 GitLab 中选择你的头像，然后选择 **Edit profile**。
+2. 在左侧边栏中选择 **Applications**。
+3. 选择 **Add new application**。
+4. 为你的应用输入一个 **Name**，例如 `n8n integration`。
+5. 在 n8n 中复制 **OAuth Redirect URL**，填入 GitLab 的 **Redirect URI** 中。
+6. 选择想要的 **Scopes**。对于 [GitLab](/integrations/builtin/app-nodes/n8n-nodes-base-gitlab/) 节点，使用 `api` scope 即可轻松授予该节点全部功能所需的访问权限。或者，要为你想用的功能选择具体 scope，参见 [Personal access token scopes](https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html#personal-access-token-scopes)。
+7. 选择 **Save application**。
+8. 复制 **Application ID**，作为 **Client ID** 填入你的 n8n 凭据。
+9. 复制 **Secret**，作为 **Client Secret** 填入你的 n8n 凭据。
 
-Refer to GitLab's [Configure GitLab as an OAuth 2.0 authentication identity provider](https://docs.gitlab.com/ee/integration/oauth_provider.html) documentation for more information. Refer to the [GitLab OAuth 2.0 identity provider API documentation](https://docs.gitlab.com/ee/api/oauth2.html) for more information on OAuth2 and GitLab.
+更多信息参见 GitLab 的 [Configure GitLab as an OAuth 2.0 authentication identity provider](https://docs.gitlab.com/ee/integration/oauth_provider.html) 文档。关于 OAuth2 和 GitLab 的更多信息，参见 [GitLab OAuth 2.0 identity provider API 文档](https://docs.gitlab.com/ee/api/oauth2.html)。
 

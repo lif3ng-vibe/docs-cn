@@ -1,30 +1,30 @@
 ---
-title: "Disqus credentials"
+title: "Disqus 凭据"
 ---
 
 
-Documentation for Disqus credentials. Use these credentials to authenticate Disqus in n8n, a workflow automation platform.
+Disqus 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Disqus 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Disqus](/integrations/builtin/app-nodes/n8n-nodes-base-disqus/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-* Create a [Disqus](https://www.disqus.com/) account.
-* Register an [API application](https://help.disqus.com/en/articles/1717083-how-to-create-an-api-application).
+* 创建一个 [Disqus](https://www.disqus.com/) 账户。
+* 注册一个 [API application](https://help.disqus.com/en/articles/1717083-how-to-create-an-api-application)。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API access token
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Disqus's API documentation](https://disqus.com/api/docs/) for more information about the service.
+更多关于该服务的信息，参见 [Disqus 的 API 文档](https://disqus.com/api/docs/)。
 
-## Using API access token <a id="using-api-access-token"></a>
+## 使用 API access token <a id="using-api-access-token"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* An **Access Token**: Once you've registered an API application, copy the **API Key** and add it to n8n as the **Access Token**.
+* 一个 **Access Token**：注册 API application 后，复制 **API Key**，作为 **Access Token** 填入 n8n。
 

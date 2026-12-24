@@ -1,32 +1,29 @@
 ---
-title: "Imperva WAF credentials"
+title: "Imperva WAF 凭据"
 ---
 
 
-Documentation for the Imperva WAF credentials. Use these credentials to authenticate Imperva WAF in n8n, a workflow automation platform.
+Imperva WAF 凭据的文档。使用 [HTTP Request 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) 发起[自定义 API 调用](/integrations/builtin/custom-api-actions-for-existing-nodes/)时，用这些凭据完成身份验证。
 
-You can use these credentials to authenticate when using the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to make a [Custom API call](/integrations/builtin/custom-api-actions-for-existing-nodes/).
+## 前置条件 <a id="prerequisites"></a>
 
-## Prerequisites <a id="prerequisites"></a>
+创建一个 [Imperva WAF](https://www.imperva.com/products/web-application-firewall-waf/) 账户。
 
-Create an [Imperva WAF](https://www.imperva.com/products/web-application-firewall-waf/) account.
-
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Imperva WAF's documentation](https://docs.imperva.com/bundle/api-docs/page/api/authentication.htm) for more information about the service.
+更多关于该服务的信息，参见 [Imperva WAF 的文档](https://docs.imperva.com/bundle/api-docs/page/api/authentication.htm)。
 
-This is a credential-only node. Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) to learn more. View [example workflows and related content](https://n8n.io/integrations/imperva-waf/) on n8n's website.
+这是一个仅支持凭据的节点。更多信息参见[自定义 API 操作](/integrations/builtin/custom-api-actions-for-existing-nodes/)。在 n8n 网站上查看[示例工作流和相关内容](https://n8n.io/integrations/imperva-waf/)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* An **API ID**
-* An **API Key**
+* 一个 **API ID**
+* 一个 **API Key**
 
-Refer to [Imperva WAF's API Key Management documentation](https://docs.imperva.com/bundle/cloud-application-security/page/settings/api-keys.htm) for instructions on generating and viewing API Keys and IDs.
-
+生成和查看 API Key 与 API ID 的步骤参见 [Imperva WAF 的 API Key Management 文档](https://docs.imperva.com/bundle/cloud-application-security/page/settings/api-keys.htm)。

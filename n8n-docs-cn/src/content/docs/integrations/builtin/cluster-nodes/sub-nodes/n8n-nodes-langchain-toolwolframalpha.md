@@ -3,37 +3,36 @@ title: "Wolfram|Alpha tool"
 ---
 
 
-Learn how to use the Wolfram|Alpha tool node in n8n. Follow technical documentation to integrate Wolfram|Alpha tool node into your workflows.
+了解如何在 n8n 中使用 Wolfram|Alpha tool 节点。参考技术文档，把 Wolfram|Alpha tool 节点集成到你的工作流中。
 
-Use the Wolfram|Alpha tool node to connect your agents[^1] and chains[^2] to Wolfram|Alpha's computational intelligence engine.
+用 Wolfram|Alpha tool 节点把你的智能体（AI agent）[^1]和链（chain）[^2]连接到 Wolfram|Alpha 的计算智能引擎。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Wolfram|Alpha credentials documentation](/integrations/builtin/credentials/wolframalpha/) for authentication information for this node.
+此节点的身份验证信息参见 [Wolfram|Alpha 凭据文档](/integrations/builtin/credentials/wolframalpha/)。
 :::
 
 :::note
-**Parameter resolution in sub-nodes**
+**子节点中的参数解析**
 
-Sub-nodes behave differently to other nodes when processing multiple items using an expression.
+在处理多个条目时，子节点使用表达式的方式与其他节点不同。
 
-Most nodes, including root nodes, take any number of items as input, process these items, and output the results. You can use expressions to refer to input items, and the node resolves the expression for each item in turn. For example, given an input of five `name` values, the expression `{{ $json.name }}` resolves to each name in turn.
+大多数节点（包括根节点）接受任意数量的条目作为输入，逐个处理这些条目并输出结果。你可以用表达式引用输入条目，节点会依次为每个条目解析表达式。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 会依次解析为每个名称。
 
-In sub-nodes, the expression always resolves to the first item. For example, given an input of five `name` values, the expression `{{ $json.name }}` always resolves to the first name.
+而在子节点中，表达式始终解析为第一个条目。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 始终解析为第一个名称。
 :::
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Wolfram|Alpha tool node documentation integration templates](https://n8n.io/integrations/wolframoralpha) or [search all templates](https://n8n.io/workflows/)
+[浏览 Wolfram|Alpha tool 节点文档集成模板](https://n8n.io/integrations/wolframoralpha)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Wolfram|Alpha's documentation](https://products.wolframalpha.com/api) for more information about the service.
+更多关于该服务的信息，参见 [Wolfram|Alpha 的文档](https://products.wolframalpha.com/api)。
 
-View n8n's [Advanced AI](/build/integrate-ai/) documentation.
+查看 n8n 的 [Advanced AI](/build/integrate-ai/) 文档。
 
-[^1]: AI agents are artificial intelligence systems capable of responding to requests, making decisions, and performing real-world tasks for users. They use large language models (LLMs) to interpret user input and make decisions about how to best process requests using the information and resources they have available.
+[^1]: AI 智能体是一种人工智能系统，能够响应请求、做出决策并为用户执行实际任务。它们使用大语言模型（LLM）来解读用户输入，并决定如何利用手头可得的信息和资源以最佳方式处理请求。
 
-[^2]: AI chains allow you to interact with large language models (LLMs) and other resources in sequences of calls to components. AI chains in n8n don't use persistent memory, so you can't use them to reference previous context (use AI agents for this).
-
+[^2]: AI 链让你能够通过一串组件调用与大语言模型（LLM）及其他资源交互。n8n 中的 AI 链不使用持久化记忆，因此不能用它来引用先前的上下文（如需此功能请使用 AI 智能体）。

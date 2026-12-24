@@ -1,99 +1,98 @@
 ---
-title: "Jira credentials"
+title: "Jira 凭据"
 ---
 
 
-Documentation for Jira credentials. Use these credentials to authenticate Jira in n8n, a workflow automation platform.
+Jira 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Jira 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Jira](/integrations/builtin/app-nodes/n8n-nodes-base-jira/)
 * [Jira Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-jiratrigger/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Jira](https://www.atlassian.com/software/jira) Software Cloud or Server account.
+创建一个 [Jira](https://www.atlassian.com/software/jira) Software Cloud 或 Server 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
-* [SW Cloud OAuth2](#using-sw-cloud-oauth2): Use this method with [Jira Software Cloud](https://www.atlassian.com/software/jira) for OAuth2 authentication.
-* [SW Cloud API token](#using-sw-cloud-api-token): Use this method with [Jira Software Cloud](https://www.atlassian.com/software/jira).
-* [SW Server account](#using-sw-server-account): Use this method with [Jira Software Server](https://www.atlassian.com/software/jira/download.).
+* [SW Cloud OAuth2](#using-sw-cloud-oauth2)：配合 [Jira Software Cloud](https://www.atlassian.com/software/jira) 做 OAuth2 身份验证时使用。
+* [SW Cloud API token](#using-sw-cloud-api-token)：配合 [Jira Software Cloud](https://www.atlassian.com/software/jira) 使用。
+* [SW Server 账户](#using-sw-server-account)：配合 [Jira Software Server](https://www.atlassian.com/software/jira/download.) 使用。
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Jira's API documentation](https://developer.atlassian.com/cloud/jira/platform/rest/v2/intro/#about) for more information about the service.
+更多关于该服务的信息，参见 [Jira 的 API 文档](https://developer.atlassian.com/cloud/jira/platform/rest/v2/intro/#about)。
 
-## Using SW Cloud OAuth2 <a id="using-sw-cloud-oauth2"></a>
+## 使用 SW Cloud OAuth2 <a id="using-sw-cloud-oauth2"></a>
 
-To configure this credential, you'll need an account on [Jira Software Cloud](https://www.atlassian.com/software/jira) and access to the [Atlassian Developer Console](https://developer.atlassian.com/console/myapps/).
+配置此凭据需要一个 [Jira Software Cloud](https://www.atlassian.com/software/jira) 账户，并能访问 [Atlassian Developer Console](https://developer.atlassian.com/console/myapps/)。
 
-Then:
+然后：
 
-1. Open the [Atlassian Developer Console](https://developer.atlassian.com/console/myapps/) and select **Create** > **OAuth 2.0 integration**.
-2. Enter a **Name** for your app and agree to the terms, then select **Create**.
-3. Select **Authorization** in the left sidebar.
-4. Next to **OAuth 2.0 (3LO)**, select **Add**.
-5. In n8n, copy the **OAuth Redirect URL**.
-6. Paste the URL into the **Callback URL** field in the Atlassian Developer Console.
-7. Select **Save changes**.
-8. Select **Permissions** in the left sidebar, then select **Add** next to **Jira API**.
-9. Select **Configure** next to **Jira API** > **Edit Scopes**. Enable at minimum these scopes, then save your edits:
+1. 打开 [Atlassian Developer Console](https://developer.atlassian.com/console/myapps/)，选择 **Create** > **OAuth 2.0 integration**。
+2. 为应用输入一个 **Name**，同意条款，然后选择 **Create**。
+3. 在左侧边栏选择 **Authorization**。
+4. 在 **OAuth 2.0 (3LO)** 旁选择 **Add**。
+5. 在 n8n 中复制 **OAuth Redirect URL**。
+6. 把该 URL 粘贴到 Atlassian Developer Console 的 **Callback URL** 字段中。
+7. 选择 **Save changes**。
+8. 在左侧边栏选择 **Permissions**，然后在 **Jira API** 旁选择 **Add**。
+9. 在 **Jira API** 旁选择 **Configure** > **Edit Scopes**。至少启用以下 scope，然后保存修改：
    * `read:jira-user`
    * `read:jira-work`
    * `write:jira-work`
    * `manage:jira-webhook`
-10. Select **Settings** in the left sidebar.
-11. Copy the **Client ID** and paste it into n8n.
-12. Copy the **Secret** and paste it as the **Client Secret** in n8n.
-13. Enter the **Site URL** you access Jira on, for example `https://example.atlassian.net`.
-14. Select **Connect to Jira SW Cloud** and follow the prompts to complete the OAuth2 flow.
+10. 在左侧边栏选择 **Settings**。
+11. 复制 **Client ID** 并粘贴到 n8n 中。
+12. 复制 **Secret**，作为 n8n 中的 **Client Secret** 粘贴。
+13. 填入你访问 Jira 的 **Site URL**，例如 `https://example.atlassian.net`。
+14. 选择 **Connect to Jira SW Cloud**，按提示完成 OAuth2 流程。
 
 :::note
-**Creating and deleting users needs an extra scope**
+**创建和删除用户需要额外的 scope**
 
-The Jira node's **User > Create** and **User > Delete** operations call endpoints that require the `manage:jira-configuration` scope, which isn't part of the default scopes. To use them, enable `manage:jira-configuration` on your OAuth app in the Atlassian Developer Console, turn on **Custom Scopes** in the credential, add the scope to the list, and reconnect. All other Jira node operations work with the default scopes.
+Jira 节点的 **User > Create** 和 **User > Delete** 操作调用的端点需要 `manage:jira-configuration` scope，而它不在默认 scope 之列。要使用这些操作，请在 Atlassian Developer Console 中为你的 OAuth 应用启用 `manage:jira-configuration`，在凭据中打开 **Custom Scopes**，把该 scope 加入列表，然后重新连接。其他所有 Jira 节点操作用默认 scope 即可。
 :::
 
 :::caution
-**Enable every requested scope on your app**
+**在应用上启用全部被请求的 scope**
 
-Atlassian rejects the authorization request if the credential requests a scope that isn't enabled on your OAuth app. Make sure you enable all the scopes listed above in the Atlassian Developer Console. The credential also requests `offline_access`, which Atlassian grants automatically when requested. It's needed to refresh tokens, so the connection keeps working without you signing in again.
+如果凭据请求的 scope 未在你的 OAuth 应用上启用，Atlassian 会拒绝授权请求。请确保在 Atlassian Developer Console 中启用上面列出的所有 scope。凭据还会请求 `offline_access`，Atlassian 会在请求时自动授予。刷新 token 需要它，这样连接无需你重新登录也能一直保持可用。
 :::
 
-Refer to [OAuth 2.0 (3LO) apps](https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/) in Atlassian's documentation for more information.
+更多信息参见 Atlassian 文档中的 [OAuth 2.0 (3LO) apps](https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/)。
 
-## Using SW Cloud API token <a id="using-sw-cloud-api-token"></a>
+## 使用 SW Cloud API token <a id="using-sw-cloud-api-token"></a>
 
-To configure this credential, you'll need an account on [Jira Software Cloud](https://www.atlassian.com/software/jira).
+配置此凭据需要一个 [Jira Software Cloud](https://www.atlassian.com/software/jira) 账户。
 
-Then:
+然后：
 
-1. Log in to your Atlassian profile > **Security > API tokens** page, or jump straight there using this [link](https://id.atlassian.com/manage-profile/security/api-tokens).
-2. Select **Create API Token**.
-3. Enter a **Name** for your token, like `n8n integration`.
-4. Set an **Expires on** date, or leave the default date.
-5. Select **Create**.
-6. Copy the API token.
-7. In n8n, enter the **Email** address associated with your Jira account.
-8. Paste the API token you copied as your **API Token**.
-9. Enter the **Domain** you access Jira on, for example `https://example.atlassian.net`.
+1. 登录你的 Atlassian 个人资料 > **Security > API tokens** 页面，或用这个[链接](https://id.atlassian.com/manage-profile/security/api-tokens)直达。
+2. 选择 **Create API Token**。
+3. 为 token 输入一个 **Name**，例如 `n8n integration`。
+4. 设置一个 **Expires on** 日期，或保留默认日期。
+5. 选择 **Create**。
+6. 复制 API token。
+7. 在 n8n 中填入与你的 Jira 账户关联的 **Email** 地址。
+8. 把复制的 API token 作为 **API Token** 粘贴。
+9. 填入你访问 Jira 的 **Domain**，例如 `https://example.atlassian.net`。
 
-Refer to [Manage API tokens for your Atlassian account](https://support.atlassian.com/atlassian-account/docs/manage-api-tokens-for-your-atlassian-account/) for more information.
+更多信息参见 [Manage API tokens for your Atlassian account](https://support.atlassian.com/atlassian-account/docs/manage-api-tokens-for-your-atlassian-account/)。
 
 :::note
-**New tokens**
+**新 token**
 
-New tokens may take up to a minute before they work. If your credential verification fails the first time, wait a minute before retrying.
+新 token 可能要等最多一分钟才生效。如果凭据第一次验证失败，等一分钟再重试。
 :::
 
-## Using SW Server account <a id="using-sw-server-account"></a>
+## 使用 SW Server 账户 <a id="using-sw-server-account"></a>
 
-To configure this credential, you'll need an account on [Jira Software Server](https://www.atlassian.com/software/jira/download.).
+配置此凭据需要一个 [Jira Software Server](https://www.atlassian.com/software/jira/download.) 账户。
 
-Then:
+然后：
 
-1. Enter the **Email** address associated with your Jira account.
-2. Enter your Jira account **Password**.
-3. Enter the **Domain** you access Jira on.
-
+1. 填入与你的 Jira 账户关联的 **Email** 地址。
+2. 填入你的 Jira 账户 **Password**。
+3. 填入你访问 Jira 的 **Domain**。

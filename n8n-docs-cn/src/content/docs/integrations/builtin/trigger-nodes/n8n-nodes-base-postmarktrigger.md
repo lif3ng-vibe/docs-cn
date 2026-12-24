@@ -3,19 +3,19 @@ title: "Postmark Trigger"
 ---
 
 
-Learn how to use the Postmark Trigger node in n8n. Follow technical documentation to integrate Postmark Trigger node into your workflows.
+了解如何在 n8n 中使用 Postmark Trigger 节点。参考技术文档，把 Postmark Trigger 节点集成到你的工作流中。
 
-[Postmark](https://postmarkapp.com) helps deliver and track application email. You can track statistics such as the number of emails sent or processed, opens, bounces and, spam complaints.
+[Postmark](https://postmarkapp.com) 帮助发送和追踪应用邮件。你可以追踪已发送或已处理邮件数、打开数、退信数和垃圾邮件投诉数等统计数据。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Postmark credentials documentation](/integrations/builtin/credentials/postmark/) for authentication information for this node.
+本节点的身份验证信息参见 [Postmark 凭据文档](/integrations/builtin/credentials/postmark/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [Postmark Trigger integrations](https://n8n.io/integrations/postmark-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [Postmark Trigger 集成](https://n8n.io/integrations/postmark-trigger/) 页面。
 :::
 

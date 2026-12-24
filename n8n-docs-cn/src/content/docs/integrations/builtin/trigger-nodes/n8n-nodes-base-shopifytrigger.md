@@ -3,19 +3,18 @@ title: "Shopify Trigger"
 ---
 
 
-Learn how to use the Shopify Trigger node in n8n. Follow technical documentation to integrate Shopify Trigger node into your workflows.
+了解如何在 n8n 中使用 Shopify Trigger 节点。参考技术文档，把 Shopify Trigger 节点集成到你的工作流中。
 
-[Shopify](https://www.shopify.com/) is an e-commerce platform that allows users to set up an online store and sell their products.
+[Shopify](https://www.shopify.com/) 是一个电商平台，用户可以在上面搭建在线商店并销售自己的产品。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Shopify credentials documentation](/integrations/builtin/credentials/shopify/) for authentication information for this node.
+本节点的身份验证信息参见 [Shopify 凭据文档](/integrations/builtin/credentials/shopify/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [Shopify Trigger integrations](https://n8n.io/integrations/shopify-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [Shopify Trigger 集成](https://n8n.io/integrations/shopify-trigger/) 页面。
 :::
-

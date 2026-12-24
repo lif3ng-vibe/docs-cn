@@ -1,51 +1,50 @@
 ---
-title: "Adalo credentials"
+title: "Adalo 凭据"
 ---
 
 
-Documentation for Adalo credentials. Use these credentials to authenticate Adalo in n8n, a workflow automation platform.
+Adalo 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Adalo 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Adalo](/integrations/builtin/app-nodes/n8n-nodes-base-adalo/)
 
 :::note
-**API access**
+**API 访问**
 
-You need a Team or Business plan to use the Adalo APIs.
+你需要 Team 或 Business 套餐才能使用 Adalo API。
 :::
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Adalo's API collections documentation](https://help.adalo.com/integrations/the-adalo-api/collections) for more information about working with the service.
+更多关于该服务的信息，参见 [Adalo 的 API collections 文档](https://help.adalo.com/integrations/the-adalo-api/collections)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need an [Adalo](https://www.adalo.com/) account and:
+要配置此凭据，你需要一个 [Adalo](https://www.adalo.com/) 账户，以及：
 
-* An **API Key**
-* An **App ID**
+* 一个 **API Key**
+* 一个 **App ID**
 
-To get these, create an Adalo app:
+获取这些信息需要先创建一个 Adalo 应用：
 
-1. From the app dropdown in the top navigation, select **CREATE NEW APP**.
-2. Select the App Layout type that makes sense for you and select **Next**.
-   * If you're new to using the product, Adalo recommend using **Mobile Only**.
-3. Select a template to get started with or select **Blank**, then select **Next**.
-4. Enter an **App Name**, like `n8n integration`.
-5. If applicable, select the **Team** for the app.
-6. Select branding colors.
-7. Select **Create**. The app editor opens.
-8. In the left menu, select **Settings** (the gear cog icon).
-9. Select **App Access**.
-10. In the **API Key** section, select **Generate Key**.
-    * If you don't have the correct plan level, you'll see a prompt to upgrade instead.
-11. Copy the key and enter it as the **API Key** in your n8n credential.
-12. The URL includes the **App ID** after `https://app.adalo.com/apps/`. For example, if the URL for your app is `https://app.adalo.com/apps/b78bdfcf-48dc-4550-a474-dd52c19fc371/app-settings`, `b78bdfcf-48dc-4550-a474-dd52c19fc371` is the App ID. Copy this value and enter it in your n8n credential.
+1. 在顶部导航的应用下拉菜单中，选择 **CREATE NEW APP**。
+2. 选择适合你的 App Layout 类型，然后选择 **Next**。
+   * 如果你是第一次使用该产品，Adalo 建议使用 **Mobile Only**。
+3. 选择一个入门模板，或选择 **Blank**，然后选择 **Next**。
+4. 输入 **App Name**，例如 `n8n integration`。
+5. 如有需要，为应用选择 **Team**。
+6. 选择品牌颜色。
+7. 选择 **Create**。应用编辑器会打开。
+8. 在左侧菜单中选择 **Settings**（齿轮图标）。
+9. 选择 **App Access**。
+10. 在 **API Key** 部分，选择 **Generate Key**。
+    * 如果你的套餐等级不够，看到的会是升级提示。
+11. 复制该密钥，作为 **API Key** 填入你的 n8n 凭据。
+12. URL 中 `https://app.adalo.com/apps/` 之后的部分就是 **App ID**。例如，如果你的应用 URL 是 `https://app.adalo.com/apps/b78bdfcf-48dc-4550-a474-dd52c19fc371/app-settings`，那么 `b78bdfcf-48dc-4550-a474-dd52c19fc371` 就是 App ID。复制该值并填入你的 n8n 凭据。
 
-Refer to [Creating an app](https://help.adalo.com/design/designing-your-app/creating-an-app) for more information on creating apps in Adalo. Refer to [The Adalo API](https://help.adalo.com/integrations/the-adalo-api) for more information on generating API keys.
-
+在 Adalo 中创建应用的更多信息参见[创建应用](https://help.adalo.com/design/designing-your-app/creating-an-app)。生成 API key 的更多信息参见 [The Adalo API](https://help.adalo.com/integrations/the-adalo-api)。

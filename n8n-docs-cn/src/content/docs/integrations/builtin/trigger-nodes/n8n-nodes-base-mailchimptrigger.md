@@ -3,19 +3,19 @@ title: "Mailchimp Trigger"
 ---
 
 
-Learn how to use the Mailchimp Trigger node in n8n. Follow technical documentation to integrate Mailchimp Trigger node into your workflows.
+了解如何在 n8n 中使用 Mailchimp Trigger 节点。参考技术文档，把 Mailchimp Trigger 节点集成到你的工作流中。
 
-[Mailchimp](https://mailchimp.com/) is an integrated marketing platform that allows business owners to automate their email campaigns and track user engagement.
+[Mailchimp](https://mailchimp.com/) 是一个整合营销平台，让企业主能够自动化邮件营销活动并追踪用户参与度。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Mailchimp credentials documentation](/integrations/builtin/credentials/mailchimp/) for authentication information for this node.
+本节点的身份验证信息参见 [Mailchimp 凭据文档](/integrations/builtin/credentials/mailchimp/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [Mailchimp Trigger integrations](https://n8n.io/integrations/mailchimp-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [Mailchimp Trigger 集成](https://n8n.io/integrations/mailchimp-trigger/) 页面。
 :::
 

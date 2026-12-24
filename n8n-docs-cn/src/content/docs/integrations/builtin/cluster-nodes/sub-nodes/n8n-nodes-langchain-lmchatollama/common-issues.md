@@ -3,104 +3,103 @@ title: "Common issues"
 ---
 
 
-Documentation for common issues and questions in the Ollama Chat Model node in n8n, a workflow automation platform. Includes details of the issue and suggested solutions.
+本文档记录自动化工作流平台 n8n 中 Ollama Chat Model 节点的常见问题与疑问，包含问题详情和建议的解决方法。
 
-Here are some common errors and issues with the [Ollama Chat Model node](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatollama/) and steps to resolve or troubleshoot them.
+以下是 [Ollama Chat Model 节点](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatollama/)的一些常见错误和问题，以及解决或排查它们的步骤。
 
-## Processing parameters <a id="processing-parameters"></a>
+## 处理参数 <a id="processing-parameters"></a>
 
-The Ollama Chat Model node is a sub-node[^1]. Sub-nodes behave differently than other nodes when processing multiple items using expressions.
+Ollama Chat Model 节点是一个子节点[^1]。在处理多个条目时，子节点使用表达式的方式与其他节点不同。
 
-Most nodes, including [root nodes](#user-content-fn-2)[^2], take any number of items as input, process these items, and output the results. You can use expressions to refer to input items, and the node resolves the expression for each item in turn. For example, given an input of five name values, the expression `{{ $json.name }}` resolves to each name in turn.
+大多数节点（包括[根节点](#user-content-fn-2)[^2]）接受任意数量的条目作为输入，逐个处理这些条目并输出结果。你可以用表达式引用输入条目，节点会依次为每个条目解析表达式。例如，输入五个 name 值时，表达式 `{{ $json.name }}` 会依次解析为每个名称。
 
-In sub-nodes, the expression always resolves to the first item. For example, given an input of five name values, the expression `{{ $json.name }}` always resolves to the first name.
+而在子节点中，表达式始终解析为第一个条目。例如，输入五个 name 值时，表达式 `{{ $json.name }}` 始终解析为第一个名称。
 
-## Can't connect to a remote Ollama instance <a id="cant-connect-to-a-remote-ollama-instance"></a>
+## 无法连接远程 Ollama 实例 <a id="cant-connect-to-a-remote-ollama-instance"></a>
 
-The Ollama Chat Model node supports Bearer token authentication for connecting to remote Ollama instances behind authenticated proxies (such as Open WebUI).
+Ollama Chat Model 节点支持 Bearer token 身份验证，可连接到经过身份验证的代理（如 Open WebUI）背后的远程 Ollama 实例。
 
-For remote authenticated connections, configure both the remote URL and API key in your Ollama credentials.
+对于需要远程身份验证的连接，请在 Ollama 凭据中同时配置远程 URL 和 API 密钥。
 
-Follow the [Ollama credentials instructions](/integrations/builtin/credentials/ollama/) for more information.
+更多信息参见 [Ollama 凭据说明](/integrations/builtin/credentials/ollama/)。
 
-## Can't connect to a local Ollama instance when using Docker <a id="cant-connect-to-a-local-ollama-instance-when-using-docker"></a>
+## 使用 Docker 时无法连接本地 Ollama 实例 <a id="cant-connect-to-a-local-ollama-instance-when-using-docker"></a>
 
-The Ollama Chat Model node connects to a locally hosted Ollama instance using the base URL defined by [Ollama credentials](/integrations/builtin/credentials/ollama/). When you run either n8n or Ollama in Docker, you need to configure the network so that n8n can connect to Ollama.
+Ollama Chat Model 节点使用 [Ollama 凭据](/integrations/builtin/credentials/ollama/)定义的 base URL 连接本地托管的 Ollama 实例。当你在 Docker 中运行 n8n 或 Ollama 时，需要配置网络，让 n8n 能连接到 Ollama。
 
-Ollama typically listens for connections on `localhost`, the local network address. In Docker, by default, each container has its own `localhost` which is only accessible from within the container. If either n8n or Ollama are running in containers, they won't be able to connect over `localhost`.
+Ollama 通常监听 `localhost`（本地网络地址）上的连接。在 Docker 中，默认情况下每个容器都有自己的 `localhost`，只能在容器内部访问。如果 n8n 或 Ollama 运行在容器中，它们就无法通过 `localhost` 连接。
 
-The solution depends on how you're hosting the two components.
+解决方案取决于这两个组件的托管方式。
 
-### If only Ollama is in Docker <a id="if-only-ollama-is-in-docker"></a>
+### 如果只有 Ollama 在 Docker 中 <a id="if-only-ollama-is-in-docker"></a>
 
-If only Ollama is running in Docker, configure Ollama to listen on all interfaces by binding to `0.0.0.0` inside of the container (the official images are already configured this way).
+如果只有 Ollama 运行在 Docker 中，请在容器内将 Ollama 绑定到 `0.0.0.0`，使其监听所有网络接口（官方镜像已经这样配置了）。
 
-When running the container, [publish the ports](https://docs.docker.com/engine/network/port-publishing/) with the `-p` flag. By default, Ollama runs on port 11434, so your Docker command should look like this:
+运行容器时，使用 `-p` 标志[发布端口](https://docs.docker.com/engine/network/port-publishing/)。Ollama 默认运行在 11434 端口，因此你的 Docker 命令应类似下面这样：
 
 ```shell
 docker run -d -v ollama:/root/.ollama -p 11434:11434 --name ollama ollama/ollama
 ```
 
-When configuring [Ollama credentials](/integrations/builtin/credentials/ollama/), the `localhost` address should work without a problem (set the **base URL** to `http://localhost:11434`).
+配置 [Ollama 凭据](/integrations/builtin/credentials/ollama/)时，`localhost` 地址应该可以直接使用（把 **base URL** 设为 `http://localhost:11434`）。
 
-### If only n8n is in Docker <a id="if-only-n8n-is-in-docker"></a>
+### 如果只有 n8n 在 Docker 中 <a id="if-only-n8n-is-in-docker"></a>
 
-If only n8n is running in Docker, configure Ollama to listen on all interfaces by binding to `0.0.0.0` on the host.
+如果只有 n8n 运行在 Docker 中，请在主机上将 Ollama 绑定到 `0.0.0.0`，使其监听所有网络接口。
 
-If you are running n8n in Docker on **Linux**, use the `--add-host` flag to map `host.docker.internal` to `host-gateway` when you start the container. For example:
+如果你在 **Linux** 的 Docker 中运行 n8n，请在启动容器时使用 `--add-host` 标志把 `host.docker.internal` 映射到 `host-gateway`。例如：
 
 ```shell
 docker run -it --rm --add-host host.docker.internal:host-gateway --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n n8nio/n8n
 ```
 
-If you are using Docker Desktop, this is automatically configured for you.
+如果你用的是 Docker Desktop，这一步会自动配置。
 
-When configuring [Ollama credentials](/integrations/builtin/credentials/ollama/), use `host.docker.internal` as the host address instead of `localhost`. For example, to bind to the default port 11434, you could set the base URL to `http://host.docker.internal:11434`.
+配置 [Ollama 凭据](/integrations/builtin/credentials/ollama/)时，使用 `host.docker.internal` 作为主机地址，而不是 `localhost`。例如，要绑定默认端口 11434，可以把 base URL 设为 `http://host.docker.internal:11434`。
 
-### If Ollama and n8n are running in separate Docker containers <a id="if-ollama-and-n8n-are-running-in-separate-docker-containers"></a>
+### 如果 Ollama 和 n8n 运行在不同的 Docker 容器中 <a id="if-ollama-and-n8n-are-running-in-separate-docker-containers"></a>
 
-Connect both containers to the same user-defined bridge network. For more information, refer to the Docker [bridge network driver documentation](https://docs.docker.com/engine/network/drivers/bridge/). The default Docker bridge network doesn't resolve container names. Using a container name on the default bridge can cause an `ENOTFOUND` error, even when Ollama is running.
+把两个容器连接到同一个用户自定义的桥接网络。更多信息参见 Docker 的[桥接网络驱动文档](https://docs.docker.com/engine/network/drivers/bridge/)。Docker 默认的桥接网络无法解析容器名称。在默认桥接网络上使用容器名可能导致 `ENOTFOUND` 错误，即使 Ollama 正在运行也一样。
 
-Configure Ollama to listen on `0.0.0.0` inside its container. The official Ollama image already uses this setting.
+在 Ollama 容器内，把它配置为监听 `0.0.0.0`。官方 Ollama 镜像已使用此设置。
 
-To connect existing containers, follow these steps. Replace `<ollama-container>` and `<n8n-container>` with the names of your existing containers. Run `docker ps` to find their names.
+要连接已有的容器，请按以下步骤操作。把 `<ollama-container>` 和 `<n8n-container>` 替换为你已有容器的名称。运行 `docker ps` 可以查看它们的名称。
 
-1. Create a shared network:
+1. 创建共享网络：
 
    ```shell
    docker network create n8n-ollama
    ```
-2. Connect the Ollama container:
+2. 连接 Ollama 容器：
 
    ```shell
    docker network connect n8n-ollama <ollama-container>
    ```
-3. Connect the n8n container:
+3. 连接 n8n 容器：
 
    ```shell
    docker network connect n8n-ollama <n8n-container>
    ```
-4. In your [Ollama credentials](/integrations/builtin/credentials/ollama/), set **Base URL** to `http://<ollama-container>:11434`. Replace `<ollama-container>` with your Ollama container's name. For example, for a container with the name `ollama`, use `http://ollama:11434`.
+4. 在 [Ollama 凭据](/integrations/builtin/credentials/ollama/)中，把 **Base URL** 设为 `http://<ollama-container>:11434`。把 `<ollama-container>` 替换为你的 Ollama 容器名称。例如，容器名为 `ollama` 时，使用 `http://ollama:11434`。
 
-Both containers must be running. Containers on the same network communicate directly, so you don't need to publish Ollama's port to the host.
+两个容器必须都在运行。同一网络上的容器可以直接通信，因此无需把 Ollama 的端口发布到主机。
 
-### If Ollama and n8n are running in the same Docker container <a id="if-ollama-and-n8n-are-running-in-the-same-docker-container"></a>
+### 如果 Ollama 和 n8n 运行在同一个 Docker 容器中 <a id="if-ollama-and-n8n-are-running-in-the-same-docker-container"></a>
 
-If Ollama and n8n are running in the same Docker container, the `localhost` address doesn't need any special configuration. You can configure Ollama to listen on localhost and configure the base URL in the [Ollama credentials in n8n](/integrations/builtin/credentials/ollama/) to use localhost: `http://localhost:11434`.
+如果 Ollama 和 n8n 运行在同一个 Docker 容器中，`localhost` 地址不需要任何特殊配置。你可以把 Ollama 配置为监听 localhost，并把 [n8n 中的 Ollama 凭据](/integrations/builtin/credentials/ollama/)的 base URL 配置为使用 localhost：`http://localhost:11434`。
 
-## Error: connect ECONNREFUSED ::1:11434 <a id="error-connect-econnrefused-111434"></a>
+## 报错：connect ECONNREFUSED ::1:11434 <a id="error-connect-econnrefused-111434"></a>
 
-This error occurs when your computer has IPv6 enabled, but Ollama is listening to an IPv4 address.
+当你的电脑启用了 IPv6，而 Ollama 监听的是 IPv4 地址时，会出现此错误。
 
-To fix this, change the base URL in your [Ollama credentials](/integrations/builtin/credentials/ollama/) to connect to `127.0.0.1`, the IPv4-specific local address, instead of the `localhost` alias that can resolve to either IPv4 or IPv6: `http://127.0.0.1:11434`.
+要修复它，请把 [Ollama 凭据](/integrations/builtin/credentials/ollama/)中的 base URL 改为连接 `127.0.0.1`（IPv4 专用的本地地址），而不是可能解析为 IPv4 或 IPv6 的 `localhost` 别名：`http://127.0.0.1:11434`。
 
-## Ollama and HTTP/HTTPS proxies <a id="ollama-and-httphttps-proxies"></a>
+## Ollama 与 HTTP/HTTPS 代理 <a id="ollama-and-httphttps-proxies"></a>
 
-Ollama doesn't support custom HTTP agents in its configuration. This makes it difficult to use Ollama behind custom HTTP/HTTPS proxies. Depending on your proxy configuration, it might not work at all, despite setting the `HTTP_PROXY` or `HTTPS_PROXY` environment variables.
+Ollama 的配置不支持自定义 HTTP agent。这使得很难在自定义 HTTP/HTTPS 代理后面使用 Ollama。视你的代理配置而定，即使设置了 `HTTP_PROXY` 或 `HTTPS_PROXY` 环境变量，它也可能完全无法工作。
 
-Refer to [Ollama's FAQ](https://docs.ollama.com/faq#how-do-i-use-ollama-behind-a-proxy) for more information.
+更多信息参见 [Ollama 的 FAQ](https://docs.ollama.com/faq#how-do-i-use-ollama-behind-a-proxy)。
 
-[^1]: n8n cluster nodes consist of one or more sub-nodes connected to a root node. Sub-nodes extend the functionality of the root node, providing access to specific services or resources or offering specific types of dedicated processing, like calculator functionality, for example.
+[^1]: n8n 集群节点由连接到根节点的一个或多个子节点组成。子节点扩展根节点的功能，提供对特定服务或资源的访问，或提供特定类型的专用处理（例如计算器功能）。
 
-[^2]: Each n8n cluster node contains a single root node that defines the main functionality of the cluster. One or more sub-nodes attach to the root node to extend its functionality.
-
+[^2]: 每个 n8n 集群节点包含一个定义集群主要功能的根节点。一个或多个子节点连接到根节点，以扩展其功能。

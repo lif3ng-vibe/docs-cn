@@ -1,153 +1,152 @@
 ---
-title: "Microsoft Dataverse credentials"
+title: "Microsoft Dataverse 凭据"
 ---
 
 
-Configure Microsoft Dataverse credentials in n8n for delegated user access or app-only access with Microsoft Entra ID.
+在 n8n 中配置 Microsoft Dataverse 凭据，通过 Microsoft Entra ID 实现委托用户访问或仅应用访问。
 
-You can use the **Microsoft Dataverse OAuth2 API** credential to authenticate the [Microsoft Dataverse node](/integrations/builtin/app-nodes/n8n-nodes-base-microsoftdataverse/).
+你可以使用 **Microsoft Dataverse OAuth2 API** 凭据对 [Microsoft Dataverse 节点](/integrations/builtin/app-nodes/n8n-nodes-base-microsoftdataverse/)进行身份验证。
 
-## Prerequisites
+## 前置条件
 
-* A Microsoft Dataverse environment and its environment URL.
-* A Microsoft Entra ID app registration, or permission to create one.
-* Permission to configure API consent for delegated access, or an administrator who can grant consent.
-* A Dataverse user with suitable security roles for delegated access, or an administrator who can create an application user for app-only access.
+* 一个 Microsoft Dataverse 环境及其环境 URL。
+* 一个 Microsoft Entra ID 应用注册，或创建应用注册的权限。
+* 为委托访问配置 API 同意的权限，或可以授予同意的管理员。
+* 一个具有适合委托访问的安全角色的 Dataverse 用户，或可以为仅应用访问创建应用程序用户的管理员。
 
-Use a security role with only the table privileges your workflows need. Authentication doesn't grant permission to read or change every table.
+使用只包含工作流所需表权限的安全角色。身份验证不会授予读取或更改所有表的权限。
 
-## Supported authentication methods
+## 支持的身份验证方式
 
-The credential supports OAuth2 with two **Grant Type** options:
+该凭据支持 OAuth2，提供两种 **Grant Type** 选项：
 
-| Grant type                       | Access                                                                                       | Requirements                                                                                                                    |
+| 授权类型                         | 访问方式                                                                                       | 前提条件                                                                                                                        |
 | -------------------------------- | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| **Authorization Code** (default) | Act as a signed-in user. n8n uses refresh tokens to renew access.                            | A web redirect URI, delegated Dataverse permission, and a user with access to the environment.                                  |
-| **Client Credentials**           | Act as the application without a signed-in user. n8n acquires new access tokens when needed. | A specific tenant ID and a Dataverse application user with a security role. No interactive sign-in or redirect URI is required. |
+| **Authorization Code**（默认） | 以已登录用户的身份执行。n8n 使用刷新 token 来续期访问。                            | 需要 Web 重定向 URI、委托的 Dataverse 权限，以及一个可以访问该环境的用户。                                  |
+| **Client Credentials**           | 以应用程序身份执行，无需已登录用户。n8n 会在需要时获取新的访问 token。 | 需要具体的租户 ID 和一个具有安全角色的 Dataverse 应用程序用户。无需交互式登录或重定向 URI。 |
 
-The setup below uses **Client Secret** authentication. The credential also inherits **Certificate** authentication from the Microsoft OAuth2 credential. Refer to [Authenticate with a certificate](/integrations/builtin/credentials/microsoft/#authenticate-with-a-certificate) to configure a private key and certificate instead of a client secret.
+下文的设置使用 **Client Secret** 身份验证。该凭据还从 Microsoft OAuth2 凭据继承了 **Certificate** 身份验证。要配置私钥和证书（而不是客户端机密），参见[使用证书进行身份验证](/integrations/builtin/credentials/microsoft/#authenticate-with-a-certificate)。
 
-## Configure the credential
+## 配置凭据
 
-Create a **Microsoft Dataverse OAuth2 API** credential in n8n. Register an app and configure the grant type you plan to use before connecting or saving the completed credential.
+在 n8n 中创建 **Microsoft Dataverse OAuth2 API** 凭据。在连接或保存完成的凭据之前，先注册应用并配置你计划使用的授权类型。
 
-### Register an application
+### 注册应用程序
 
-1. Open the [Microsoft Entra admin center](https://entra.microsoft.com/) and go to **App registrations** > **New registration**.
-2. Enter a name, such as `n8n Dataverse`.
-3. Select the supported account type for your organization. For access within one tenant, select **Accounts in this organizational directory only**.
-4. If you plan to use **Authorization Code**, copy the **OAuth Redirect URL** from the n8n credential editor. Under **Redirect URI**, choose **Web** and paste the URL exactly as shown. For **Client Credentials**, leave the redirect URI empty.
-5. Select **Register**.
-6. From the app's **Overview**, copy **Application (client) ID** into n8n's **Client ID**, and **Directory (tenant) ID** into n8n's **Tenant ID**.
+1. 打开 [Microsoft Entra 管理中心](https://entra.microsoft.com/)，前往 **App registrations** > **New registration**。
+2. 输入一个名称，例如 `n8n Dataverse`。
+3. 选择适合你组织的受支持账户类型。如果只在单个租户内访问，选择 **Accounts in this organizational directory only**。
+4. 如果你计划使用 **Authorization Code**，请从 n8n 凭据编辑器复制 **OAuth Redirect URL**。在 **Redirect URI** 下选择 **Web**，并按原样粘贴该 URL。如果使用 **Client Credentials**，则把重定向 URI 留空。
+5. 选择 **Register**。
+6. 在应用的 **Overview** 中，把 **Application (client) ID** 复制到 n8n 的 **Client ID**，把 **Directory (tenant) ID** 复制到 n8n 的 **Tenant ID**。
 
-For an existing app, add the n8n redirect URL under the app registration's **Authentication** settings as a **Web** redirect URI.
+如果是现有应用，在应用注册的 **Authentication** 设置下把 n8n 的重定向 URL 添加为 **Web** 重定向 URI。
 
-### Generate a client secret
+### 生成客户端机密
 
-1. In the app registration, open **Certificates & secrets** > **Client secrets**.
-2. Select **New client secret**, enter a description, and choose an expiry that meets your organization's policy.
-3. Select **Add** and copy the secret's **Value**, not its **Secret ID**. Microsoft displays the value only once.
-4. In n8n, set **Authentication** to **Client Secret** and paste the value into **Client Secret**.
+1. 在应用注册中，打开 **Certificates & secrets** > **Client secrets**。
+2. 选择 **New client secret**，输入描述，并选择符合组织策略的有效期。
+3. 选择 **Add**，复制机密的 **Value**，而不是 **Secret ID**。Microsoft 只显示该值一次。
+4. 在 n8n 中，把 **Authentication** 设为 **Client Secret**，并把该值粘贴到 **Client Secret** 中。
 
-Store the secret in the n8n credential, not in workflow fields. When you rotate the secret, update the credential before the old secret expires.
+把机密保存在 n8n 凭据中，不要放在工作流字段里。轮换机密时，请在旧机密过期之前更新凭据。
 
-### Set the environment and tenant
+### 设置环境和租户
 
-Complete these fields in the n8n credential:
+在 n8n 凭据中填写以下字段：
 
-| n8n field           | Value                                                                                                                                              |
+| n8n 字段            | 值                                                                                                                                              |
 | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Grant Type**      | **Authorization Code** for user access, or **Client Credentials** for app-only access.                                                             |
-| **Client ID**       | **Application (client) ID** from the Entra app registration.                                                                                       |
-| **Client Secret**   | The secret's **Value**, when using **Client Secret** authentication.                                                                               |
-| **Tenant ID**       | **Directory (tenant) ID** from the app registration. Use the tenant GUID for **Client Credentials**.                                               |
-| **Environment URL** | The environment's HTTPS base URL, such as `https://contoso.crm.dynamics.com`. Don't append `/api/data/v9.2`, a table name, or an application path. |
-| **National Cloud**  | The Microsoft cloud hosting your Dataverse environment. The default is **Global (Public Cloud)**.                                                  |
+| **Grant Type**      | 用户访问用 **Authorization Code**，仅应用访问用 **Client Credentials**。                                                             |
+| **Client ID**       | Entra 应用注册中的 **Application (client) ID**。                                                                                       |
+| **Client Secret**   | 使用 **Client Secret** 身份验证时，填机密的 **Value**。                                                                               |
+| **Tenant ID**       | 应用注册中的 **Directory (tenant) ID**。使用 **Client Credentials** 时填租户 GUID。                                               |
+| **Environment URL** | 环境的 HTTPS 基础 URL，例如 `https://contoso.crm.dynamics.com`。不要附加 `/api/data/v9.2`、表名或应用路径。 |
+| **National Cloud**  | 托管你的 Dataverse 环境的 Microsoft 云。默认值为 **Global (Public Cloud)**。                                                  |
 
-Find the environment URL in the [Power Platform admin center](https://admin.powerplatform.microsoft.com/) under your environment's details. The credential accepts a trailing slash and removes it when building scopes and requests.
+环境 URL 可以在 [Power Platform 管理中心](https://admin.powerplatform.microsoft.com/)的环境详情下找到。凭据接受末尾的斜杠，并在构造作用域和请求时自动去掉。
 
-For **Authorization Code**, **Tenant ID** also accepts a verified tenant domain. The default value, `common`, is for multi-tenant Authorization Code apps. Replace it with a specific tenant GUID or domain for a single-tenant app. Don't use `common` for **Client Credentials**.
+对于 **Authorization Code**，**Tenant ID** 也接受已验证的租户域名。默认值 `common` 用于多租户的 Authorization Code 应用。单租户应用请将其替换为具体的租户 GUID 或域名。**Client Credentials** 不要使用 `common`。
 
-### Configure delegated user access
+### 配置委托用户访问
 
-To use **Authorization Code**:
+要使用 **Authorization Code**：
 
-1. In the Entra app registration, go to **API permissions** > **Add a permission**.
-2. Select **Dynamics CRM** > **Delegated permissions** and select **user\_impersonation**. This is the **Access Dynamics 365 as organization users** permission.
-3. Select **Add permissions**. Ask an administrator to grant consent if your tenant requires it.
-4. Make sure the user who signs in has access to the Dataverse environment and a security role with the required table privileges.
-5. In n8n, set **Grant Type** to **Authorization Code** and confirm that the app's **Web** redirect URI matches the credential editor's **OAuth Redirect URL**.
-6. Select **Connect my account**, sign in, and accept the requested access or complete your organization's approval process.
-7. Save the credential.
+1. 在 Entra 应用注册中，前往 **API permissions** > **Add a permission**。
+2. 选择 **Dynamics CRM** > **Delegated permissions**，然后选择 **user\_impersonation**。这就是 **Access Dynamics 365 as organization users** 权限。
+3. 选择 **Add permissions**。如果你的租户有要求，请管理员授予同意。
+4. 确保登录的用户可以访问 Dataverse 环境，并具有包含所需表权限的安全角色。
+5. 在 n8n 中，把 **Grant Type** 设为 **Authorization Code**，并确认应用的 **Web** 重定向 URI 与凭据编辑器的 **OAuth Redirect URL** 一致。
+6. 选择 **Connect my account**，登录并接受所申请的访问，或完成你组织的审批流程。
+7. 保存凭据。
 
-Refer to Microsoft's [Dataverse OAuth documentation](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/authenticate-oauth) for delegated permission requirements.
+委托权限的要求参见 Microsoft 的 [Dataverse OAuth 文档](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/authenticate-oauth)。
 
-### Configure app-only access
+### 配置仅应用访问
 
-To use **Client Credentials**, create an application user in the target Dataverse environment:
+要使用 **Client Credentials**，请在目标 Dataverse 环境中创建一个应用程序用户：
 
-1. In the [Power Platform admin center](https://admin.powerplatform.microsoft.com/), go to **Manage** > **Environments** and select your environment.
-2. Open **Settings** > **Users + permissions** > **Application users**.
-3. Select **New app user**, then **Add an app**. Find the Entra app registration using its application ID and select **Add**.
-4. Select the appropriate **Business Unit**, enter an email address if requested, and assign security roles with the privileges the workflow needs.
-5. Select **Create** to create the application user.
-6. In n8n, set **Grant Type** to **Client Credentials**. Enter the tenant GUID in **Tenant ID**, and confirm the app credentials, **Environment URL**, and **National Cloud**.
-7. Save the credential. This flow doesn't have an interactive account connection step.
+1. 在 [Power Platform 管理中心](https://admin.powerplatform.microsoft.com/)中，前往 **Manage** > **Environments** 并选择你的环境。
+2. 打开 **Settings** > **Users + permissions** > **Application users**。
+3. 选择 **New app user**，然后选择 **Add an app**。用应用 ID 找到对应的 Entra 应用注册并选择 **Add**。
+4. 选择合适的 **Business Unit**，如被要求则输入电子邮箱，并分配包含工作流所需权限的安全角色。
+5. 选择 **Create** 创建应用程序用户。
+6. 在 n8n 中，把 **Grant Type** 设为 **Client Credentials**。在 **Tenant ID** 中输入租户 GUID，并确认应用凭据、**Environment URL** 和 **National Cloud**。
+7. 保存凭据。此流程没有交互式的账户连接步骤。
 
-App-only Dataverse access uses the application user's security roles. It doesn't require the delegated `user_impersonation` permission or Microsoft Graph permissions. Refer to Microsoft's [application user setup](https://learn.microsoft.com/en-us/power-platform/admin/manage-application-users#create-an-application-user) for details.
+仅应用的 Dataverse 访问使用应用程序用户的安全角色。它不需要委托的 `user_impersonation` 权限，也不需要 Microsoft Graph 权限。详情参见 Microsoft 的[应用程序用户设置](https://learn.microsoft.com/en-us/power-platform/admin/manage-application-users#create-an-application-user)。
 
 :::note
-**Credential test**
+**凭据测试**
 
-When you save the credential, n8n tests it with `GET /api/data/v9.2/WhoAmI` against the configured environment. Getting an access token alone doesn't prove that an application user exists or has access to Dataverse. A successful credential test also doesn't guarantee permission for every table operation.
+保存凭据时，n8n 会用 `GET /api/data/v9.2/WhoAmI` 对配置的环境进行测试。仅拿到访问 token 并不能证明应用程序用户存在或有权访问 Dataverse。凭据测试成功也不能保证拥有所有表操作的权限。
 :::
 
-## National clouds and scopes
+## 国家云与作用域
 
-**National Cloud** controls the Microsoft Entra login host. Select the cloud that matches your environment:
+**National Cloud** 决定 Microsoft Entra 登录主机。请选择与环境匹配的云：
 
-| National cloud               | Login host                                 |
+| 国家云                       | 登录主机                                 |
 | ---------------------------- | ------------------------------------------ |
 | **Global (Public Cloud)**    | `https://login.microsoftonline.com`        |
 | **US Government (GCC High)** | `https://login.microsoftonline.us`         |
 | **US Government (DoD)**      | `https://login.microsoftonline.us`         |
 | **China (21Vianet)**         | `https://login.partner.microsoftonline.cn` |
 
-The credential builds the authorization and token URLs from **National Cloud** and **Tenant ID**. It builds the scope from **Environment URL**:
+凭据根据 **National Cloud** 和 **Tenant ID** 构造授权和 token URL，并根据 **Environment URL** 构造作用域：
 
-* **Authorization Code**: `<environment-url>/.default offline_access`
-* **Client Credentials**: `<environment-url>/.default`
+* **Authorization Code**：`<environment-url>/.default offline_access`
+* **Client Credentials**：`<environment-url>/.default`
 
-For example, the Authorization Code scope for `https://contoso.crm.dynamics.com` is `https://contoso.crm.dynamics.com/.default offline_access`.
+例如，`https://contoso.crm.dynamics.com` 的 Authorization Code 作用域就是 `https://contoso.crm.dynamics.com/.default offline_access`。
 
-You don't need to enter these URLs or scopes manually. The node calls the Dataverse environment, not Microsoft Graph, so the credential hides the Microsoft Graph base URL field.
+这些 URL 和作用域无需手动输入。节点调用的是 Dataverse 环境，而不是 Microsoft Graph，因此凭据会隐藏 Microsoft Graph 基础 URL 字段。
 
-## Common issues
+## 常见问题 <a id="common-issues"></a>
 
-### Redirect URI mismatch
+### Redirect URI 不匹配
 
-Copy the **OAuth Redirect URL** from n8n and register that exact URL as a **Web** redirect URI in Entra. Check the scheme, host, port, and path. Don't substitute the Dataverse environment URL. Redirect URIs apply to **Authorization Code**, not **Client Credentials**.
+从 n8n 复制 **OAuth Redirect URL**，并在 Entra 中把该 URL 原样注册为 **Web** 重定向 URI。检查协议、主机、端口和路径。不要用 Dataverse 环境 URL 代替。重定向 URI 只适用于 **Authorization Code**，不适用于 **Client Credentials**。
 
-### Admin approval required
+### 需要管理员批准
 
-Ask an Entra administrator to review and grant the requested delegated Dataverse permission. Then reconnect the credential. Entra consent and Dataverse security roles are separate requirements: consent alone doesn't give the user access to the environment's rows.
+请 Entra 管理员审核并授予所申请的委托 Dataverse 权限，然后重新连接凭据。Entra 同意与 Dataverse 安全角色是两个独立的要求：仅有同意并不能让用户访问环境中的行。
 
-### Token request fails
+### token 请求失败
 
-Check that **Client ID** belongs to the app registration and that **Client Secret** contains the current secret value, not its ID. For **Client Credentials**, replace `common` with the tenant GUID. Make sure **National Cloud** matches the environment and **Environment URL** is its HTTPS base URL.
+检查 **Client ID** 是否属于该应用注册，**Client Secret** 中是否填了当前机密值（而不是其 ID）。使用 **Client Credentials** 时，把 `common` 替换为租户 GUID。确保 **National Cloud** 与环境匹配，且 **Environment URL** 是其 HTTPS 基础 URL。
 
-### Credential test or node requests return an access error
+### 凭据测试或节点请求返回访问错误
 
-For delegated access, verify that the signed-in user can access the environment and has the required Dataverse security roles.
+对于委托访问，确认登录用户可以访问该环境，并具有所需的 Dataverse 安全角色。
 
-For app-only access, verify that an active application user exists in the same environment as **Environment URL**, uses the same application ID as **Client ID**, and has the required roles. Add only the missing privileges, rather than assigning broad administrator access.
+对于仅应用访问，确认存在一个已启用的应用程序用户，其所在环境与 **Environment URL** 相同、应用 ID 与 **Client ID** 相同，并具有所需的角色。只补上缺失的权限即可，不要授予宽泛的管理员权限。
 
-If the credential test succeeds but a table or column picker fails, check the metadata access required by the picker. If a write fails, check privileges for the target table and any related rows.
+如果凭据测试成功但表或列选择器失败，检查选择器所需的元数据访问权限。如果写入失败，检查目标表及相关行的权限。
 
-## Related resources
+## 相关资源
 
-* [Microsoft Dataverse node](/integrations/builtin/app-nodes/n8n-nodes-base-microsoftdataverse/)
-* [Register an app for Dataverse](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/walkthrough-register-app-azure-active-directory)
-* [Use OAuth with Dataverse](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/authenticate-oauth)
-* [Manage Dataverse application users](https://learn.microsoft.com/en-us/power-platform/admin/manage-application-users)
-
+* [Microsoft Dataverse 节点](/integrations/builtin/app-nodes/n8n-nodes-base-microsoftdataverse/)
+* [为 Dataverse 注册应用](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/walkthrough-register-app-azure-active-directory)
+* [在 Dataverse 中使用 OAuth](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/authenticate-oauth)
+* [管理 Dataverse 应用程序用户](https://learn.microsoft.com/en-us/power-platform/admin/manage-application-users)

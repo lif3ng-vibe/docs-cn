@@ -3,34 +3,33 @@ title: "Recursive Character Text Splitter"
 ---
 
 
-Learn how to use the Recursive Character Text Splitter node in n8n. Follow technical documentation to integrate Recursive Character Text Splitter node into your workflows.
+了解如何在 n8n 中使用 Recursive Character Text Splitter 节点。参考技术文档，把 Recursive Character Text Splitter 节点集成到你的工作流中。
 
-The Recursive Character Text Splitter node splits document data recursively to keep all paragraphs, sentences then words together as long as possible.
+Recursive Character Text Splitter 节点会递归拆分文档数据，尽可能保持段落、句子乃至单词的完整性。
 
-On this page, you'll find the node parameters for the Recursive Character Text Splitter node, and links to more resources.
+本页列出 Recursive Character Text Splitter 节点的节点参数，并提供更多资源的链接。
 
 :::note
-**Parameter resolution in sub-nodes**
+**子节点中的参数解析**
 
-Sub-nodes behave differently to other nodes when processing multiple items using an expression.
+在处理多个条目时，子节点使用表达式的方式与其他节点不同。
 
-Most nodes, including root nodes, take any number of items as input, process these items, and output the results. You can use expressions to refer to input items, and the node resolves the expression for each item in turn. For example, given an input of five `name` values, the expression `{{ $json.name }}` resolves to each name in turn.
+大多数节点（包括根节点）接受任意数量的条目作为输入，逐个处理这些条目并输出结果。你可以用表达式引用输入条目，节点会依次为每个条目解析表达式。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 会依次解析为每个名称。
 
-In sub-nodes, the expression always resolves to the first item. For example, given an input of five `name` values, the expression `{{ $json.name }}` always resolves to the first name.
+而在子节点中，表达式始终解析为第一个条目。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 始终解析为第一个名称。
 :::
 
-## Node parameters <a id="node-parameters"></a>
+## 节点参数 <a id="node-parameters"></a>
 
-* **Chunk Size**: Enter the number of characters in each chunk.
-* **Chunk Overlap**: Enter how much overlap to have between chunks.
+* **Chunk Size**：输入每个分块（chunk）的字符数。
+* **Chunk Overlap**：输入分块之间的重叠量。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Recursive Character Text Splitter node documentation integration templates](https://n8n.io/integrations/recursive-character-text-splitter) or [search all templates](https://n8n.io/workflows/)
+[浏览 Recursive Character Text Splitter 节点文档集成模板](https://n8n.io/integrations/recursive-character-text-splitter)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [LangChain's text splitter documentation](https://docs.langchain.com/oss/javascript/integrations/splitters) and [LangChain's recursively split by character documentation](https://reference.langchain.com/javascript/langchain-textsplitters/RecursiveCharacterTextSplitter) for more information about the service.
+更多关于该服务的信息，参见 [LangChain 的文本拆分器文档](https://docs.langchain.com/oss/javascript/integrations/splitters)和 [LangChain 的按字符递归拆分文档](https://reference.langchain.com/javascript/langchain-textsplitters/RecursiveCharacterTextSplitter)。
 
-View n8n's [Advanced AI](/build/integrate-ai/) documentation.
-
+查看 n8n 的 [Advanced AI](/build/integrate-ai/) 文档。

@@ -3,23 +3,23 @@ title: "Strava Trigger"
 ---
 
 
-Learn how to use the Strava Trigger node in n8n. Follow technical documentation to integrate Strava Trigger node into your workflows.
+了解如何在 n8n 中使用 Strava Trigger 节点。参考技术文档，把 Strava Trigger 节点集成到你的工作流中。
 
-[Strava](https://www.strava.com/) is an internet service for tracking human exercise which incorporates social network features.
+[Strava](https://www.strava.com/) 是一项追踪人体运动锻炼的互联网服务，并带有社交网络功能。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Strava credentials documentation](/integrations/builtin/credentials/strava/) for authentication information for this node.
+本节点的身份验证信息参见 [Strava 凭据文档](/integrations/builtin/credentials/strava/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [Strava Trigger integrations](https://n8n.io/integrations/strava-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [Strava Trigger 集成](https://n8n.io/integrations/strava-trigger/) 页面。
 :::
 
-## Events <a id="events"></a>
+## 事件 <a id="events"></a>
 
 * **\[All]**
   * \[All]
@@ -36,4 +36,3 @@ For usage examples and templates to help you get started, refer to n8n's [Strava
   * Created
   * Deleted
   * Updated
-

@@ -3,21 +3,20 @@ title: "Venafi TLS Protect Cloud Trigger"
 ---
 
 
-Learn how to use the Venafi TLS Protect Cloud Trigger node in n8n. Follow technical documentation to integrate Venafi TLS Protect Cloud Trigger node into your workflows.
+了解如何在 n8n 中使用 Venafi TLS Protect Cloud Trigger 节点。参考技术文档，把 Venafi TLS Protect Cloud Trigger 节点集成到你的工作流中。
 
-Venafi is a cybersecurity company providing services for machine identity management. They offer solutions to manage and protect identities for a wide range of machine types, delivering global visibility, lifecycle automation, and actionable intelligence.
+Venafi 是一家网络安全公司，提供机器身份管理（machine identity management）服务。他们提供覆盖多种机器类型的身份管理与保护解决方案，带来全局可见性、生命周期自动化和可行动的情报。
 
-Use the n8n Venafi TLS Protect Cloud Trigger node to start a workflow in n8n in response to events in the cloud-based Venafi TLS Protect service. Palo Alto Networks now offers this service as [Next-Generation Trust Security](https://www.paloaltonetworks.com/network-security/next-gen-trust-security/certificate-manager).
+使用 n8n 的 Venafi TLS Protect Cloud Trigger 节点，在云端 Venafi TLS Protect 服务中发生事件时启动 n8n 工作流。Palo Alto Networks 现在以 [Next-Generation Trust Security](https://www.paloaltonetworks.com/network-security/next-gen-trust-security/certificate-manager) 的形式提供该服务。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Venafi TLS Protect Cloud credentials documentation](/integrations/builtin/credentials/venafitlsprotectcloud/) for authentication information for this node.
+本节点的身份验证信息参见 [Venafi TLS Protect Cloud 凭据文档](/integrations/builtin/credentials/venafitlsprotectcloud/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [Venafi TLS Protect Cloud Trigger integrations](https://n8n.io/integrations/venafi-tls-protect-cloud-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [Venafi TLS Protect Cloud Trigger 集成](https://n8n.io/integrations/venafi-tls-protect-cloud-trigger/) 页面。
 :::
-

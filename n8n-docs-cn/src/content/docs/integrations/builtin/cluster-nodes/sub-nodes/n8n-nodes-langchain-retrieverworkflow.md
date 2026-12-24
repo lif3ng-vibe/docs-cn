@@ -3,49 +3,48 @@ title: "Workflow Retriever"
 ---
 
 
-Learn how to use the Workflow Retriever node in n8n. Follow technical documentation to integrate Workflow Retriever node into your workflows.
+了解如何在 n8n 中使用 Workflow Retriever 节点。参考技术文档，把 Workflow Retriever 节点集成到你的工作流中。
 
-Use the Workflow Retriever node to retrieve data from an n8n workflow for use in a Retrieval QA Chain or another Retriever node.
+用 Workflow Retriever 节点从 n8n 工作流中检索数据，供 Retrieval QA Chain 或其他检索器节点使用。
 
-On this page, you'll find the node parameters for the Workflow Retriever node, and links to more resources.
+本页列出 Workflow Retriever 节点的节点参数，并提供更多资源的链接。
 
 :::note
-**Parameter resolution in sub-nodes**
+**子节点中的参数解析**
 
-Sub-nodes behave differently to other nodes when processing multiple items using an expression.
+在处理多个条目时，子节点使用表达式的方式与其他节点不同。
 
-Most nodes, including root nodes, take any number of items as input, process these items, and output the results. You can use expressions to refer to input items, and the node resolves the expression for each item in turn. For example, given an input of five `name` values, the expression `{{ $json.name }}` resolves to each name in turn.
+大多数节点（包括根节点）接受任意数量的条目作为输入，逐个处理这些条目并输出结果。你可以用表达式引用输入条目，节点会依次为每个条目解析表达式。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 会依次解析为每个名称。
 
-In sub-nodes, the expression always resolves to the first item. For example, given an input of five `name` values, the expression `{{ $json.name }}` always resolves to the first name.
+而在子节点中，表达式始终解析为第一个条目。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 始终解析为第一个名称。
 :::
 
-## Node parameters <a id="node-parameters"></a>
+## 节点参数 <a id="node-parameters"></a>
 
 ### Source <a id="source"></a>
 
-Tell n8n which workflow to call. You can choose either:
+告诉 n8n 要调用哪个工作流。你可以选择以下两种方式之一：
 
-* **Database** and enter a workflow ID.
-* **Parameter** and copy in a complete [workflow JSON](/build/manage-workflows/export-and-import/).
+* **Database**，然后输入工作流 ID。
+* **Parameter**，然后粘贴一份完整的[工作流 JSON](/build/manage-workflows/export-and-import/)。
 
 ### Workflow values <a id="workflow-values"></a>
 
-Set values to pass to the workflow you're calling.
+设置要传给所调用工作流的值。
 
-These values appear in the output data of the trigger node in the workflow you call. You can access these values in expressions in the workflow. For example, if you have:
+这些值会出现在所调用工作流的触发器节点的输出数据中。你可以在该工作流的表达式中访问这些值。例如，如果你有：
 
-* **Workflow Values** with a **Name** of `myCustomValue`
-* A workflow with an Execute Sub-workflow Trigger node as its trigger
+* 一个 **Name** 为 `myCustomValue` 的 **Workflow Values**
+* 一个以 Execute Sub-workflow Trigger 节点作为触发器的工作流
 
-The expression to access the value of `myCustomValue` is `{{ $('Execute Sub-workflow Trigger').item.json.myCustomValue }}`.
+访问 `myCustomValue` 值的表达式为 `{{ $('Execute Sub-workflow Trigger').item.json.myCustomValue }}`。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Workflow Retriever node documentation integration templates](https://n8n.io/integrations/workflow-retriever) or [search all templates](https://n8n.io/workflows/)
+[浏览 Workflow Retriever 节点文档集成模板](https://n8n.io/integrations/workflow-retriever)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [LangChain's retriever documentation](https://docs.langchain.com/oss/javascript/integrations/retrievers) for more information about the service.
+更多关于该服务的信息，参见 [LangChain 的检索器文档](https://docs.langchain.com/oss/javascript/integrations/retrievers)。
 
-View n8n's [Advanced AI](/build/integrate-ai/) documentation.
-
+查看 n8n 的 [Advanced AI](/build/integrate-ai/) 文档。

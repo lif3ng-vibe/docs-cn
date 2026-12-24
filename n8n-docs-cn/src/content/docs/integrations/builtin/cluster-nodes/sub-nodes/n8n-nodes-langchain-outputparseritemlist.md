@@ -3,32 +3,31 @@ title: "Item List Output Parser"
 ---
 
 
-Learn how to use the Item List Output Parser node in n8n. Follow technical documentation to integrate Item List Output Parser node into your workflows.
+了解如何在 n8n 中使用 Item List Output Parser 节点。参考技术文档，把 Item List Output Parser 节点集成到你的工作流中。
 
-Use the Item List Output Parser node to return a list of items with a specific length and separator.
+用 Item List Output Parser 节点返回一个具有指定长度和分隔符的条目列表。
 
 :::note
-**Parameter resolution in sub-nodes**
+**子节点中的参数解析**
 
-Sub-nodes behave differently to other nodes when processing multiple items using an expression.
+在处理多个条目时，子节点使用表达式的方式与其他节点不同。
 
-Most nodes, including root nodes, take any number of items as input, process these items, and output the results. You can use expressions to refer to input items, and the node resolves the expression for each item in turn. For example, given an input of five `name` values, the expression `{{ $json.name }}` resolves to each name in turn.
+大多数节点（包括根节点）接受任意数量的条目作为输入，逐个处理这些条目并输出结果。你可以用表达式引用输入条目，节点会依次为每个条目解析表达式。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 会依次解析为每个名称。
 
-In sub-nodes, the expression always resolves to the first item. For example, given an input of five `name` values, the expression `{{ $json.name }}` always resolves to the first name.
+而在子节点中，表达式始终解析为第一个条目。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 始终解析为第一个名称。
 :::
 
-## Node options <a id="node-options"></a>
+## 节点选项 <a id="node-options"></a>
 
-* **Number of Items**: Enter the maximum items to return. Set to `-1` for unlimited items.
-* **Separator**: Select the separator used to split the results into separate items. Defaults to a new line.
+* **Number of Items**：输入要返回的最大条目数。设为 `-1` 表示不限数量。
+* **Separator**：选择用于把结果拆分为独立条目的分隔符。默认为换行符。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Item List Output Parser node documentation integration templates](https://n8n.io/integrations/item-list-output-parser) or [search all templates](https://n8n.io/workflows/)
+[浏览 Item List Output Parser 节点文档集成模板](https://n8n.io/integrations/item-list-output-parser)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [LangChain's structured output documentation](https://docs.langchain.com/oss/javascript/langchain/structured-output) for more information about the service.
+更多关于该服务的信息，参见 [LangChain 的结构化输出文档](https://docs.langchain.com/oss/javascript/langchain/structured-output)。
 
-View n8n's [Advanced AI](/build/integrate-ai/) documentation.
-
+查看 n8n 的 [Advanced AI](/build/integrate-ai/) 文档。

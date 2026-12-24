@@ -1,85 +1,84 @@
 ---
-title: "Mautic credentials"
+title: "Mautic 凭据"
 ---
 
 
-Documentation for Mautic credentials. Use these credentials to authenticate Mautic in n8n, a workflow automation platform.
+Mautic 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Mautic 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Mautic](/integrations/builtin/app-nodes/n8n-nodes-base-mautic/)
 * [Mautic Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-mautictrigger/)
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * Basic auth
 * OAuth2
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Mautic's API documentation](https://developer.mautic.org/#rest-api) for more information about the service.
+更多关于该服务的信息，参见 [Mautic 的 API 文档](https://developer.mautic.org/#rest-api)。
 
-## Using basic auth <a id="using-basic-auth"></a>
-
-:::note
-**API enabled**
-
-To set up this credential, your Mautic instance must have the API enabled. Refer to [Enable the API](#enable-the-api) for instructions.
-:::
-
-To configure this credential, you'll need an account on a [Mautic](https://www.mautic.org/) instance and:
-
-* Your **URL**
-* A **Username**
-* A **Password**
-
-To set it up:
-
-1. In Mautic, go to **Configuration > API Settings**.
-2. If **Enable HTTP basic auth?** is set to **No**, change it to **Yes** and save. Refer to the [API Settings documentation](https://docs.mautic.org/en/5.x/configuration/settings.html#api-settings) for more information.
-3. In n8n, enter the Base **URL** of your Mautic instance.
-4. Enter your Mautic **Username**.
-5. Enter your Mautic **Password**.
-
-## Using OAuth2 <a id="using-oauth2"></a>
+## 使用 Basic auth <a id="using-basic-auth"></a>
 
 :::note
-**API enabled**
+**API 已启用**
 
-To set up this credential, your Mautic instance must have the API enabled. Refer to [Enable the API](#enable-the-api) for instructions.
+设置此凭据的前提是你的 Mautic 实例已启用 API。操作说明参见[启用 API](#enable-the-api)。
 :::
 
-To configure this credential, you'll need an account on a [Mautic](https://www.mautic.org/) instance and:
+配置此凭据需要一个 [Mautic](https://www.mautic.org/) 实例上的账户，以及：
 
-* A **Client ID**: Generated when you create new API credentials.
-* A **Client Secret**: Generated when you create new API credentials.
-* Your **URL**
+* 你的 **URL**
+* 一个 **Username**
+* 一个 **Password**
 
-To set it up:
+设置步骤：
 
-1. In Mautic, go to **Configuration > Settings**.
-2. Select **API Credentials**.<br>
+1. 在 Mautic 中进入 **Configuration > API Settings**。
+2. 如果 **Enable HTTP basic auth?** 设为 **No**，改成 **Yes** 并保存。更多信息参见 [API Settings 文档](https://docs.mautic.org/en/5.x/configuration/settings.html#api-settings)。
+3. 在 n8n 中填入你的 Mautic 实例的基础 **URL**。
+4. 填入你的 Mautic **Username**。
+5. 填入你的 Mautic **Password**。
 
-   <div data-gb-custom-block data-tag="hint" data-style="info" class="hint hint-info"><p><strong>No API Credentials menu</strong></p><p>If you don't see the <strong>API Credentials</strong> option under <strong>Configuration > Settings</strong>, be sure to <a href="#enable-the-api">Enable the API</a>. If you've enabled the API and you still don't see the option, try <a href="https://forum.mautic.org/t/cant-find-api-credentials-menu/10689">manually clearing the cache</a>.</p></div>
-3. Select the option to **Create new client**.
-4. Select **OAuth 2** as the **Authorization Protocol**.
-5. Enter a **Name** for your credential, like `n8n integration`.
-6. In n8n, copy the **OAuth Callback URL** and enter it as the **Redirect URI** in Mautic.
-7. Select **Apply**.
-8. Copy the **Client ID** from Mautic and enter it in your n8n credential.
-9. Copy the **Client Secret** from Mautic and enter it in your n8n credential.
-10. Enter the Base **URL** of your Mautic instance.
+## 使用 OAuth2 <a id="using-oauth2"></a>
 
-Refer to [What is Mautic's API?](https://kb.mautic.org/article/what-is-mautic-039%3bs-api.html#mcetoc_1g7n1bgoo0) for more information.
+:::note
+**API 已启用**
 
-## Enable the API <a id="enable-the-api"></a>
+设置此凭据的前提是你的 Mautic 实例已启用 API。操作说明参见[启用 API](#enable-the-api)。
+:::
 
-To enable the API in your Mautic instance:
+配置此凭据需要一个 [Mautic](https://www.mautic.org/) 实例上的账户，以及：
 
-1. Go to **Settings > Configuration**.
-2. Select **API Settings**.
-3. Set **API enabled?** to **Yes**.
-4. **Save** your changes.
+* 一个 **Client ID**：创建新 API 凭据时生成。
+* 一个 **Client Secret**：创建新 API 凭据时生成。
+* 你的 **URL**
 
-Refer to [How to use the Mautic API](https://kb.mautic.org/article/what-is-mautic-039;s-api.html) for more information.
+设置步骤：
 
+1. 在 Mautic 中进入 **Configuration > Settings**。
+2. 选择 **API Credentials**。<br>
+
+   <div data-gb-custom-block data-tag="hint" data-style="info" class="hint hint-info"><p><strong>没有 API Credentials 菜单</strong></p><p>如果在 <strong>Configuration > Settings</strong> 下看不到 <strong>API Credentials</strong> 选项，请确保已 <a href="#enable-the-api">启用 API</a>。如果已启用 API 仍看不到该选项，尝试 <a href="https://forum.mautic.org/t/cant-find-api-credentials-menu/10689">手动清除缓存</a>。</p></div>
+3. 选择 **Create new client** 选项。
+4. 把 **Authorization Protocol** 选为 **OAuth 2**。
+5. 为凭据输入一个 **Name**，例如 `n8n integration`。
+6. 在 n8n 中复制 **OAuth Callback URL**，在 Mautic 中作为 **Redirect URI** 填入。
+7. 选择 **Apply**。
+8. 从 Mautic 复制 **Client ID**，填入你的 n8n 凭据。
+9. 从 Mautic 复制 **Client Secret**，填入你的 n8n 凭据。
+10. 填入你的 Mautic 实例的基础 **URL**。
+
+更多信息参见 [Mautic 的 API 是什么？](https://kb.mautic.org/article/what-is-mautic-039%3bs-api.html#mcetoc_1g7n1bgoo0)。
+
+## 启用 API <a id="enable-the-api"></a>
+
+在你的 Mautic 实例中启用 API 的步骤：
+
+1. 进入 **Settings > Configuration**。
+2. 选择 **API Settings**。
+3. 把 **API enabled?** 设为 **Yes**。
+4. 选择 **Save** 保存修改。
+
+更多信息参见 [如何使用 Mautic API](https://kb.mautic.org/article/what-is-mautic-039;s-api.html)。

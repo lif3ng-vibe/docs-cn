@@ -1,33 +1,32 @@
 ---
-title: "Chargebee credentials"
+title: "Chargebee 凭据"
 ---
 
 
-Documentation for Chargebee credentials. Use these credentials to authenticate Chargebee in n8n, a workflow automation platform.
+Chargebee 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Chargebee 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Chargebee](/integrations/builtin/app-nodes/n8n-nodes-base-chargebee/)
 * [Chargebee Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-chargebeetrigger/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Chargebee](https://www.chargebee.com/) account.
+创建一个 [Chargebee](https://www.chargebee.com/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Chargebee's API documentation](https://apidocs.chargebee.com/docs/api/) for more information about the service.
+更多关于该服务的信息，参见 [Chargebee 的 API 文档](https://apidocs.chargebee.com/docs/api/)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* An **Account Name**: This is your Chargebee Site Name or subdomain, for example if `https://n8n.chargebee.com` is the full site name, the Account Name is `n8n`.
-* An **API Key**: Refer to the [Chargebee Creating an API key documentation](https://www.chargebee.com/docs/api_keys.html#creating-an-api-key) for steps on how to generate an API key.
+* 一个 **Account Name**：即你的 Chargebee Site Name 或子域名。例如，如果完整站点名为 `https://n8n.chargebee.com`，那么 Account Name 就是 `n8n`。
+* 一个 **API Key**：生成 API key 的步骤参见 [Chargebee Creating an API key 文档](https://www.chargebee.com/docs/api_keys.html#creating-an-api-key)。
 
-Refer to their more general [API authentication documentation](https://apidocs.chargebee.com/docs/api/auth?lang=curl) for further clarification.
-
+更多说明参见 Chargebee 通用的 [API authentication 文档](https://apidocs.chargebee.com/docs/api/auth?lang=curl)。

@@ -1,88 +1,87 @@
 ---
-title: "Calendly credentials"
+title: "Calendly 凭据"
 ---
 
 
-Documentation for Calendly credentials. Use these credentials to authenticate Calendly in n8n, a workflow automation platform.
+Calendly 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Calendly 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Calendly Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-calendlytrigger/)
 
 :::caution
-**Supported Calendly plans**
+**支持的 Calendly 套餐**
 
-The Calendly Trigger node relies on Calendly webhooks. Calendly only offers access to webhooks in their paid plans.
+Calendly Trigger 节点依赖 Calendly 的 Webhook。Calendly 只在付费套餐中提供 Webhook 访问。
 :::
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * Personal Access Token
 * OAuth2
 
-## Required scopes <a id="required-scopes"></a>
+## 必需的 scopes <a id="required-scopes"></a>
 
-To use Calendly nodes and triggers in n8n, your credentials must have the following scopes:
+要在 n8n 中使用 Calendly 节点和触发器，你的凭据必须具有以下 scopes：
 
-* `users:read`: Read user information
-* `webhooks:read`: Read webhook subscriptions
-* `webhooks:write`: Create and manage webhook subscriptions
-* `scheduled_events:read`: Read scheduled event information
+* `users:read`：读取用户信息
+* `webhooks:read`：读取 Webhook 订阅
+* `webhooks:write`：创建和管理 Webhook 订阅
+* `scheduled_events:read`：读取日程事件信息
 
-Personal Access Tokens also require the same scopes. When creating a Personal Access Token in Calendly, select the same scopes listed above.
+Personal Access Token 也需要相同的 scopes。在 Calendly 中创建 Personal Access Token 时，选择上面列出的相同 scopes。
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Calendly's API documentation](https://developer.calendly.com/getting-started) for more information about the service.
+更多关于该服务的信息，参见 [Calendly 的 API 文档](https://developer.calendly.com/getting-started)。
 
-## Using Personal Access Token <a id="using-personal-access-token"></a>
+## 使用 Personal Access Token <a id="using-personal-access-token"></a>
 
-To configure this credential, you'll need a [Calendly](https://www.calendly.com/) account and:
+要配置此凭据，你需要一个 [Calendly](https://www.calendly.com/) 账户，以及：
 
-* A **Personal Access Token**
+* 一个 **Personal Access Token**
 
-To get your access token:
+获取 access token 的步骤：
 
-1. Go to the Calendly [**Integrations & apps**](https://calendly.com/integrations) page.
-2. Select [**API & Webhooks**](https://calendly.com/integrations/api_webhooks).
-3. In **Your Personal Access Tokens**, select **Generate new token**.
-4. Enter a **Name** for your access token, like `n8n integration`.
-5. Select **Create token**.
-6. Select **Copy token** and enter it in your n8n credential.
+1. 前往 Calendly 的 [**Integrations & apps**](https://calendly.com/integrations) 页面。
+2. 选择 [**API & Webhooks**](https://calendly.com/integrations/api_webhooks)。
+3. 在 **Your Personal Access Tokens** 中，选择 **Generate new token**。
+4. 为 access token 输入一个 **Name**，例如 `n8n integration`。
+5. 选择 **Create token**。
+6. 选择 **Copy token**，并填入你的 n8n 凭据。
 
-Refer to [Calendly's API authentication documentation](https://developer.calendly.com/docs/authentication/how-to-authenticate-with-personal-access-tokens) for more information.
+更多信息参见 [Calendly 的 API 身份验证文档](https://developer.calendly.com/docs/authentication/how-to-authenticate-with-personal-access-tokens)。
 
-## Using OAuth2 <a id="using-oauth2"></a>
+## 使用 OAuth2 <a id="using-oauth2"></a>
 
-To configure this credential, you'll need a [Calendly developer](https://developer.calendly.com) account and:
+要配置此凭据，你需要一个 [Calendly developer](https://developer.calendly.com) 账户，以及：
 
-* A **Client ID**
-* A **Client Secret**
+* 一个 **Client ID**
+* 一个 **Client Secret**
 
-To get both, create a new OAuth app in Calendly:
+获取这两项需要在 Calendly 中创建一个新的 OAuth 应用：
 
-1. Log in to Calendly's developer portal and go to [**My apps**](https://developer.calendly.com/console/apps).
-2. Select **Create new app**.
-3. Enter a **Name of app**, like `n8n integration`.
-4. In **Kind of app**, select **Web**.
-5. In **Environment type**, select the environment that corresponds to your usage, either **Sandbox** or **Production**.
-   * Calendly recommends starting with **Sandbox** for development and creating a second application for **Production** when you're ready to go live.
-6. Copy the **OAuth Redirect URL** from n8n and enter it as a **Redirect URI** in the OAuth app.
-7. In the **Scopes** section, add the following required scopes:
+1. 登录 Calendly 的开发者门户，前往 [**My apps**](https://developer.calendly.com/console/apps)。
+2. 选择 **Create new app**。
+3. 输入 **Name of app**，例如 `n8n integration`。
+4. 在 **Kind of app** 中，选择 **Web**。
+5. 在 **Environment type** 中，根据你的用途选择对应的环境：**Sandbox** 或 **Production**。
+   * Calendly 建议先从 **Sandbox** 开始开发，准备好上线后再为 **Production** 创建第二个应用。
+6. 从 n8n 复制 **OAuth Redirect URL**，作为 **Redirect URI** 填入 OAuth 应用。
+7. 在 **Scopes** 部分，添加以下必需的 scopes：
    * `users:read`
    * `webhooks:read`
    * `webhooks:write`
    * `scheduled_events:read`
-8. Select **Save & Continue**. The app details display.
-9. Copy the **Client ID** and enter this as your n8n **Client ID**.
-10. Copy the **Client secret** and enter this as your n8n **Client Secret**.
-11. Select **Connect my account** in n8n and follow the on-screen prompts to finish authorizing the credential.
+8. 选择 **Save & Continue**。应用详情会显示出来。
+9. 复制 **Client ID**，填入 n8n 的 **Client ID**。
+10. 复制 **Client secret**，填入 n8n 的 **Client Secret**。
+11. 在 n8n 中选择 **Connect my account**，按屏幕提示完成凭据授权。
 
-Refer to [Registering your application with Calendly](https://developer.calendly.com/docs/authentication/creating-an-oauth-app) for more information.
+更多信息参见 [Registering your application with Calendly](https://developer.calendly.com/docs/authentication/creating-an-oauth-app)。
 
 :::note
-**Local OAuth2 testing**
+**本地 OAuth2 测试**
 
-When testing OAuth2 with a tunnel (such as ngrok or Cloudflare Tunnel), open n8n through the same public URL you used as the **OAuth Redirect URL**. Otherwise, the OAuth callback may fail because the n8n session cookie belongs to a different host.
+使用隧道（如 ngrok 或 Cloudflare Tunnel）测试 OAuth2 时，要通过你用作 **OAuth Redirect URL** 的同一个公网 URL 打开 n8n。否则 OAuth 回调可能失败，因为 n8n 的会话 cookie 属于另一个主机。
 :::
-

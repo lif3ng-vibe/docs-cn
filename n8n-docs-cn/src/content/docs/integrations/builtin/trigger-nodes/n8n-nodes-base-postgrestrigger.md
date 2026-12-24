@@ -3,44 +3,44 @@ title: "Postgres Trigger"
 ---
 
 
-Learn how to use the Postgres Trigger node in n8n. Follow technical documentation to integrate Postgres Trigger node into your workflows.
+了解如何在 n8n 中使用 Postgres Trigger 节点。参考技术文档，把 Postgres Trigger 节点集成到你的工作流中。
 
-Use the Postgres Trigger node to respond to events in [Postgres](https://www.postgresql.org/) and integrate Postgres with other applications. n8n has built-in support responding to insert, update, and delete events.
+用 Postgres Trigger 节点响应 [Postgres](https://www.postgresql.org/) 中的事件，并把 Postgres 与其他应用集成。n8n 内置支持响应插入、更新和删除事件。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Postgres credentials documentation](/integrations/builtin/credentials/postgres/) for authentication information for this node.
+本节点的身份验证信息参见 [Postgres 凭据文档](/integrations/builtin/credentials/postgres/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [Postgres Trigger integrations](https://n8n.io/integrations/postgres-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [Postgres Trigger 集成](https://n8n.io/integrations/postgres-trigger/) 页面。
 :::
 
-## Events <a id="events"></a>
+## 事件 <a id="events"></a>
 
-You can configure how the node listens for events.
+你可以配置节点监听事件的方式。
 
-* Select **Listen and Create Trigger Rule**, then choose the events to listen for:
+* 选择 **Listen and Create Trigger Rule**，然后选择要监听的事件：
   * Insert
   * Update
   * Delete
-* Select **Listen to Channel**, then enter a channel name that the node should monitor.
+* 选择 **Listen to Channel**，然后输入节点应监听的通道名称。
 
 :::note
-**Postgres event listener and required database permissions**
+**Postgres 事件监听与所需数据库权限**
 
-* To listen for trigger events, n8n automatically creates a Postgres trigger on the target table. This trigger is added when you publish a workflow, and removed when you unpublish it.
-* If your workflow isn't published, the trigger is also added when you test the workflow and removed once test event listening stops.
-* The Postgress trigger calls an automatically-created procedure to tell n8n about the event.
-* The user in your Postgres credential must have permissions to create and execute triggers and procedures. In PostgreSQL, this requires superuser access, table ownership, or the TRIGGER privilege - plus CREATE privilege on the schema where the procedure will reside.
+* 为了监听触发器事件，n8n 会自动在目标表上创建一个 Postgres 触发器。发布工作流时添加该触发器，取消发布时移除。
+* 如果工作流未发布，测试工作流时也会添加该触发器，测试事件监听停止后移除。
+* 该 Postgres 触发器会调用一个自动创建的存储过程（procedure）来把事件告知 n8n。
+* Postgres 凭据中的用户必须拥有创建和执行触发器与存储过程的权限。在 PostgreSQL 中，这需要超级用户权限、表的所有权或 TRIGGER 权限——外加存储过程所在 schema 的 CREATE 权限。
   :::
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-n8n provides an app node for Postgres. Refer to the [Postgres node documentation](/integrations/builtin/app-nodes/n8n-nodes-base-postgres/) for more information.
+n8n 为 Postgres 提供了一个应用节点。更多信息参见 [Postgres 节点文档](/integrations/builtin/app-nodes/n8n-nodes-base-postgres/)。
 
-View [example workflows and related content](https://n8n.io/integrations/postgres-trigger/) on n8n's website.
+在 n8n 网站上查看[示例工作流和相关内容](https://n8n.io/integrations/postgres-trigger/)。
 

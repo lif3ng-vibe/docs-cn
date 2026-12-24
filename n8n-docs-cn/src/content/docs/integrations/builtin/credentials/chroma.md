@@ -1,50 +1,49 @@
 ---
-title: "Chroma credentials"
+title: "Chroma 凭据"
 ---
 
 
-Documentation for the Chroma credentials. Use these credentials to authenticate Chroma in n8n, a workflow automation platform.
+Chroma 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Chroma 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * Chroma Vector Store
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create and run a [Chroma](https://www.trychroma.com/home) instance. Refer to the [Running Chroma in Client-Server Mode](https://docs.trychroma.com/docs/run-chroma/client-server) for more information.
+创建并运行一个 [Chroma](https://www.trychroma.com/home) 实例。更多信息参见 [Running Chroma in Client-Server Mode](https://docs.trychroma.com/docs/run-chroma/client-server)。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 * Instance URL
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Chroma's documentation](https://docs.trychroma.com/docs/overview/getting-started) for more information about the service. Also refer to [Chroma Cloud](https://docs.trychroma.com/cloud/getting-started) for using cloud instance.
+更多关于该服务的信息，参见 [Chroma 的文档](https://docs.trychroma.com/docs/overview/getting-started)。使用云实例参见 [Chroma Cloud](https://docs.trychroma.com/cloud/getting-started)。
 
-View n8n's [Advanced AI](/build/integrate-ai/) documentation.
+查看 n8n 的 [Advanced AI](/build/integrate-ai/) 文档。
 
-View n8n's [Advanced AI](/build/integrate-ai/) documentation.
+查看 n8n 的 [Advanced AI](/build/integrate-ai/) 文档。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need a [Chroma](https://www.trychroma.com/) account. You'll also need the following:
+要配置此凭据，你需要一个 [Chroma](https://www.trychroma.com/) 账户。此外还需要：
 
-* An **API Key**
-* Your **Tenant ID**
-* Your **Database Name**
+* 一个 **API Key**
+* 你的 **Tenant ID**
+* 你的 **Database Name**
 
-To set it up:
+设置步骤：
 
-1. Go to the **Cloud Dashboard**.
-2. Create a **Database**
-3. Click **Settings** for the database you want the access to.
-4. Click **Create API key and copy code**
-5. Enter your **API Key**, **Tenant ID** and **Database Name** to n8n credential
+1. 前往 **Cloud Dashboard**。
+2. 创建一个 **Database**
+3. 点击你要访问的数据库的 **Settings**。
+4. 点击 **Create API key and copy code**
+5. 将 **API Key**、**Tenant ID** 和 **Database Name** 填入 n8n 凭据
 
-## Using Instance URL <a id="using-instance-url"></a>
+## 使用 Instance URL <a id="using-instance-url"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* **Base URL:** The base URL of your Chroma instance. The default value is `http://localhost:8000`
-
+* **Base URL**：你的 Chroma 实例的 base URL。默认值为 `http://localhost:8000`

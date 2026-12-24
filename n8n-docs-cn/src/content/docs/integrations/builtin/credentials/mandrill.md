@@ -1,32 +1,31 @@
 ---
-title: "Mandrill credentials"
+title: "Mandrill 凭据"
 ---
 
 
-Documentation for Mandrill credentials. Use these credentials to authenticate Mandrill in n8n, a workflow automation platform.
+Mandrill 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Mandrill 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Mandrill](/integrations/builtin/app-nodes/n8n-nodes-base-mandrill/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-* Create a Mailchimp [Transactional email account](https://mailchimp.com/features/transactional-email-infrastructure/)
-* Log in to [Mandrill](https://mandrillapp.com/login/) with your Mailchimp account.
+* 创建一个 Mailchimp [Transactional email 账户](https://mailchimp.com/features/transactional-email-infrastructure/)
+* 用你的 Mailchimp 账户登录 [Mandrill](https://mandrillapp.com/login/)。
 
-If you already have a Mailchimp account with a Standard plan or higher, enable [Transactional Emails](https://mailchimp.com/help/add-or-remove-transactional-email) within that account to use Mandrill.
+如果你已有 Standard 套餐及以上的 Mailchimp 账户，在该账户中启用 [Transactional Emails](https://mailchimp.com/help/add-or-remove-transactional-email) 即可使用 Mandrill。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Mailchimp's Transactional API documentation](https://mailchimp.com/developer/transactional/api/) for more information about the service.
+更多关于该服务的信息，参见 [Mailchimp 的 Transactional API 文档](https://mailchimp.com/developer/transactional/api/)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* An **API Key**: Generate an API key from the Mandrill [Settings](https://mandrillapp.com/settings). Refer to Mailchimp's [Generate your API key documentation](https://mailchimp.com/developer/transactional/guides/quick-start/#generate-your-api-key) for more detailed instructions.
-
+* 一个 **API Key**：在 Mandrill 的 [Settings](https://mandrillapp.com/settings) 中生成 API key。更详细的步骤参见 Mailchimp 的 [Generate your API key 文档](https://mailchimp.com/developer/transactional/guides/quick-start/#generate-your-api-key)。

@@ -1,29 +1,28 @@
 ---
-title: "Hunter credentials"
+title: "Hunter 凭据"
 ---
 
 
-Documentation for Hunter credentials. Use these credentials to authenticate Hunter in n8n, a workflow automation platform.
+Hunter 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Hunter 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Hunter](/integrations/builtin/app-nodes/n8n-nodes-base-hunter/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Hunter](https://www.hunter.io/) account.
+创建一个 [Hunter](https://www.hunter.io/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Hunter's API documentation](https://hunter.io/api-documentation/v2) for more information about the service.
+更多关于该服务的信息，参见 [Hunter 的 API 文档](https://hunter.io/api-documentation/v2)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* An **API Key**: Generate an API key from your profile in the [dashboard](https://hunter.io/api-keys). Refer to the [Hunter API Authentication documentation](https://hunter.io/api-documentation/v2#authentication) for more information.
-
+* 一个 **API Key**：在[仪表盘](https://hunter.io/api-keys)中从你的个人资料生成 API key。更多信息参见 [Hunter API Authentication 文档](https://hunter.io/api-documentation/v2#authentication)。

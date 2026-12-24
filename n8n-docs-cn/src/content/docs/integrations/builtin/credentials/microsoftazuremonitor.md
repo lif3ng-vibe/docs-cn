@@ -1,33 +1,32 @@
 ---
-title: "Microsoft Azure Monitor credentials"
+title: "Microsoft Azure Monitor 凭据"
 ---
 
 
-Documentation for the Microsoft Azure Monitor credentials. Use these credentials to authenticate Microsoft Azure Monitor in n8n, a workflow automation platform.
+Microsoft Azure Monitor 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Microsoft Azure Monitor 的身份验证。
 
-You can use these credentials to authenticate when using the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to make a [Custom API call](/integrations/builtin/custom-api-actions-for-existing-nodes/).
+在 [HTTP Request 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)中发起 [Custom API call](/integrations/builtin/custom-api-actions-for-existing-nodes/) 时，可以使用这些凭据完成身份验证。
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-* Create a Microsoft Azure account or subscription
-* An app registered in Microsoft Entra ID
+* 创建一个 Microsoft Azure 账户或订阅
+* 一个已在 Microsoft Entra ID 中注册的应用
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * OAuth2
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Microsoft Azure Monitor's API documentation](https://learn.microsoft.com/en-us/azure/azure-monitor/azure-monitor-rest-api-index) for more information about the service.
+更多关于该服务的信息，参见 [Microsoft Azure Monitor 的 API 文档](https://learn.microsoft.com/en-us/azure/azure-monitor/azure-monitor-rest-api-index)。
 
-## Using OAuth2 <a id="using-oauth2"></a>
+## 使用 OAuth2 <a id="using-oauth2"></a>
 
-To configure this credential, you'll need a Microsoft Azure account and:
+要配置此凭据，你需要一个 Microsoft Azure 账户，以及：
 
-* A **Client ID**
-* A **Client Secret**
-* A **Tenant ID**
-* The **Resource** you plan to access
+* 一个 **Client ID**
+* 一个 **Client Secret**
+* 一个 **Tenant ID**
+* 你计划访问的 **Resource**
 
-Refer to [Microsoft Azure Monitor's API documentation](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/api/access-api?tabs=rest#set-up-authentication) for more information about authenticating to the service.
-
+更多关于该服务身份验证的信息，参见 [Microsoft Azure Monitor 的 API 文档](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/api/access-api?tabs=rest#set-up-authentication)。

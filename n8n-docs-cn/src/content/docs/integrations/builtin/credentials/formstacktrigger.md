@@ -1,66 +1,66 @@
 ---
-title: "Formstack Trigger credentials"
+title: "Formstack Trigger 凭据"
 ---
 
 
-Documentation for Formstack Trigger credentials. Use these credentials to authenticate Formstack Trigger in n8n, a workflow automation platform.
+Formstack Trigger 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Formstack Trigger 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Formstack Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-formstacktrigger/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Formstack](https://www.formstack.com/) account.
+创建一个 [Formstack](https://www.formstack.com/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API access token
 * OAuth2
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Formstack's API documentation](https://developers.formstack.com/reference/api-overview) for more information about the service.
+更多关于该服务的信息，参见 [Formstack 的 API 文档](https://developers.formstack.com/reference/api-overview)。
 
-## Using API access token <a id="using-api-access-token"></a>
+## 使用 API access token <a id="using-api-access-token"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* An API **Access Token**: To generate an Access Token, [create a new application](https://www.formstack.com/admin/apiKey/main) in Formstack using the following details:
-  * **Redirect URI**: For cloud n8n instances, enter `https://oauth.n8n.cloud/oauth2/callback`.
-    * For self-hosted n8n instances, enter the OAuth callback URL for your n8n instance in the format `https://<n8n_url>/rest/oauth2-credential/callback`. For example `https://localhost:5678/rest/oauth2-credential/callback`.
-  * **Platform**: Select **Website**.
+* 一个 API **Access Token**：要生成 Access Token，在 Formstack 中[创建一个新应用](https://www.formstack.com/admin/apiKey/main)，填写以下信息：
+  * **Redirect URI**：对于 n8n Cloud 实例，填 `https://oauth.n8n.cloud/oauth2/callback`。
+    * 对于自托管的 n8n 实例，按 `https://<n8n_url>/rest/oauth2-credential/callback` 格式填入你 n8n 实例的 OAuth 回调 URL。例如 `https://localhost:5678/rest/oauth2-credential/callback`。
+  * **Platform**：选择 **Website**。
 
-Once you've created the application, copy the access token either from the applications list or by selecting the application to view its details.
+创建应用后，从应用列表中复制 access token，或选择该应用查看详情后复制。
 
-Refer to [Formstack's API Authorization documentation](https://developers.formstack.com/reference/api-overview#obtaining-an-api-key-oauth2-access-token) for more detailed instructions.
+更详细的说明参见 [Formstack 的 API Authorization 文档](https://developers.formstack.com/reference/api-overview#obtaining-an-api-key-oauth2-access-token)。
 
 :::note
-**Access token permissions**
+**Access token 权限**
 
-Formstack ties access tokens to a Formstack user. Access tokens follow Formstack (in-app) user permissions.
+Formstack 把 access token 绑定到某个 Formstack 用户。access token 遵循 Formstack（应用内）的用户权限。
 :::
 
-## Using OAuth2 <a id="using-oauth2"></a>
+## 使用 OAuth2 <a id="using-oauth2"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* A **Client ID**
-* A **Client Secret**
+* 一个 **Client ID**
+* 一个 **Client Secret**
 
-To generate both of these, [create a new application](https://www.formstack.com/admin/apiKey/main) in Formstack using the following details:
+要生成这两者，需要在 Formstack 中[创建一个新应用](https://www.formstack.com/admin/apiKey/main)，填写以下信息：
 
-* **Redirect URI**: Copy the **OAuth Redirect URL** from the n8n credential to enter here.
-  * For self-hosted n8n instances, enter the OAuth callback URL for your n8n instance in the format `https://<n8n_url>/rest/oauth2-credential/callback`. For example `https://localhost:5678/rest/oauth2-credential/callback`.
-* **Platform**: Select **Website**.
+* **Redirect URI**：把 n8n 凭据中的 **OAuth Redirect URL** 复制到这里填写。
+  * 对于自托管的 n8n 实例，按 `https://<n8n_url>/rest/oauth2-credential/callback` 格式填入你 n8n 实例的 OAuth 回调 URL。例如 `https://localhost:5678/rest/oauth2-credential/callback`。
+* **Platform**：选择 **Website**。
 
-Once you've created the application, select it from the applications list to view the **Application Details**. Copy the **Client ID** and **Client Secret** and add them to n8n. Once you've added both, select the **Connect my account** button to begin the OAuth2 flow and authorization process.
+创建应用后，在应用列表中选择它查看 **Application Details**。复制 **Client ID** 和 **Client Secret**，填入 n8n。两项都填好后，选择 **Connect my account** 按钮，开始 OAuth2 流程和授权过程。
 
-Refer to [Formstack's API Authorization documentation](https://developers.formstack.com/reference/api-overview#obtaining-an-api-key-oauth2-access-token) for more detailed instructions.
+更详细的说明参见 [Formstack 的 API Authorization 文档](https://developers.formstack.com/reference/api-overview#obtaining-an-api-key-oauth2-access-token)。
 
 :::note
-**Access token permissions**
+**Access token 权限**
 
-Formstack ties access tokens to a Formstack user. Access tokens follow Formstack (in-app) user permissions.
+Formstack 把 access token 绑定到某个 Formstack 用户。access token 遵循 Formstack（应用内）的用户权限。
 :::
 

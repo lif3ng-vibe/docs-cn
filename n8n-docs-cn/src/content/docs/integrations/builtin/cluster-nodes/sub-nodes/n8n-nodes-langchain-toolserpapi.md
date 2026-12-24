@@ -3,51 +3,50 @@ title: "SerpApi (Google Search)"
 ---
 
 
-Learn how to use the SerpApi (Google Search) node in n8n. Follow technical documentation to integrate SerpApi (Google Search) node into your workflows.
+了解如何在 n8n 中使用 SerpApi (Google Search) 节点。参考技术文档，把 SerpApi (Google Search) 节点集成到你的工作流中。
 
 :::caution
-**Feature availability**
+**功能可用性**
 
-The SerpApi (Google Search) node is deprecated from n8n 2.35.0. Use the verified **SerpApi Official** community node instead. Refer to [Deprecated and versioned nodes](/integrations/builtin/deprecated-nodes/) for more information.
+SerpApi (Google Search) 节点自 n8n 2.35.0 起已弃用。请改用经过验证的 **SerpApi Official** 社区节点。更多信息参见[已弃用与版本化节点](/integrations/builtin/deprecated-nodes/)。
 :::
 
-The SerpAPI node allows an agent[^1] in your workflow to call Google's Search API.
+SerpAPI 节点让工作流中的智能体（AI agent）[^1]能够调用 Google 的搜索 API。
 
-On this page, you'll find the node parameters for the SerpAPI node, and links to more resources.
+本页列出 SerpAPI 节点的节点参数，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Serp credentials documentation](/integrations/builtin/credentials/serp/) for authentication information for this node.
+此节点的身份验证信息参见 [Serp 凭据文档](/integrations/builtin/credentials/serp/)。
 :::
 
 :::note
-**Parameter resolution in sub-nodes**
+**子节点中的参数解析**
 
-Sub-nodes behave differently to other nodes when processing multiple items using an expression.
+在处理多个条目时，子节点使用表达式的方式与其他节点不同。
 
-Most nodes, including root nodes, take any number of items as input, process these items, and output the results. You can use expressions to refer to input items, and the node resolves the expression for each item in turn. For example, given an input of five `name` values, the expression `{{ $json.name }}` resolves to each name in turn.
+大多数节点（包括根节点）接受任意数量的条目作为输入，逐个处理这些条目并输出结果。你可以用表达式引用输入条目，节点会依次为每个条目解析表达式。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 会依次解析为每个名称。
 
-In sub-nodes, the expression always resolves to the first item. For example, given an input of five `name` values, the expression `{{ $json.name }}` always resolves to the first name.
+而在子节点中，表达式始终解析为第一个条目。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 始终解析为第一个名称。
 :::
 
-## Node options <a id="node-options"></a>
+## 节点选项 <a id="node-options"></a>
 
-* **Country**: Enter the country code you'd like to use. Refer to [Google GL Parameter: Supported Google Countries](https://serpapi.com/google-countries) for supported countries and country codes.
-* **Device**: Select the device to use to get the search results.
-* **Explicit Array**: Choose whether to force SerpApi to fetch the Google results even if a cached version is already present (turned on) or not (turned off).
-* **Google Domain**: Enter the Google Domain to use. Refer to [Supported Google Domains](https://serpapi.com/google-domains) for supported domains.
-* **Language**: Enter the language code you'd like to use. Refer to [Google HL Parameter: Supported Google Languages](https://serpapi.com/google-languages) for supported languages and language codes.
+* **Country**：输入你要使用的国家代码。支持的国家和国家代码参见 [Google GL Parameter: Supported Google Countries](https://serpapi.com/google-countries)。
+* **Device**：选择用于获取搜索结果的设备。
+* **Explicit Array**：选择是否强制 SerpApi 抓取 Google 结果，即使已有缓存版本（开启为强制，关闭为不强制）。
+* **Google Domain**：输入要使用的 Google Domain。支持的域名参见 [Supported Google Domains](https://serpapi.com/google-domains)。
+* **Language**：输入你要使用的语言代码。支持的语言和语言代码参见 [Google HL Parameter: Supported Google Languages](https://serpapi.com/google-languages)。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse SerpApi (Google Search) node documentation integration templates](https://n8n.io/integrations/serpapi) or [search all templates](https://n8n.io/workflows/)
+[浏览 SerpApi (Google Search) 节点文档集成模板](https://n8n.io/integrations/serpapi)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Serp's documentation](https://serpapi.com/search-api) for more information about the service.
+更多关于该服务的信息，参见 [Serp 的文档](https://serpapi.com/search-api)。
 
-View n8n's [Advanced AI](/build/integrate-ai/) documentation.
+查看 n8n 的 [Advanced AI](/build/integrate-ai/) 文档。
 
-[^1]: AI agents are artificial intelligence systems capable of responding to requests, making decisions, and performing real-world tasks for users. They use large language models (LLMs) to interpret user input and make decisions about how to best process requests using the information and resources they have available.
-
+[^1]: AI 智能体是一种人工智能系统，能够响应请求、做出决策并为用户执行实际任务。它们使用大语言模型（LLM）来解读用户输入，并决定如何利用手头可得的信息和资源以最佳方式处理请求。

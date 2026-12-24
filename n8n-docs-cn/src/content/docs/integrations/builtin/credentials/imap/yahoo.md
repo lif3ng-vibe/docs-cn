@@ -3,33 +3,32 @@ title: "Yahoo"
 ---
 
 
-Documentation for Yahoo IMAP credentials. Use these credentials to authenticate Yahoo IMAP in n8n, a workflow automation platform.
+Yahoo IMAP 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Yahoo IMAP 的身份验证。
 
-Follow these steps to configure the IMAP credentials with a Yahoo account.
+按以下步骤用 Yahoo 账户配置 IMAP 凭据。
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-To follow these instructions, you must first generate an app password:
+按这些说明操作前，必须先生成一个应用专用密码：
 
-1. Log in to your Yahoo account [Security page](https://login.yahoo.com/account/security).
-2. Select **Generate app password** or **Generate and manage app passwords**.
-3. Select **Get Started**.
-4. Enter an **App name** for your new app password, like `n8n credential`.
-5. Select **Generate password**.
-6. Copy the generated app password. You'll use this in your n8n credential.
+1. 登录你的 Yahoo 账户 [Security page](https://login.yahoo.com/account/security)。
+2. 选择 **Generate app password** 或 **Generate and manage app passwords**。
+3. 选择 **Get Started**。
+4. 为新的应用专用密码输入一个 **App name**，例如 `n8n credential`。
+5. 选择 **Generate password**。
+6. 复制生成的应用专用密码，稍后用在你的 n8n 凭据中。
 
-Refer to Yahoo's [Generate and manage 3rd-party app passwords](https://help.yahoo.com/kb/generate-manage-third-party-passwords-sln15241.html) for more information.
+更多信息参见 Yahoo 的 [Generate and manage 3rd-party app passwords](https://help.yahoo.com/kb/generate-manage-third-party-passwords-sln15241.html)。
 
-## Set up the credential <a id="set-up-the-credential"></a>
+## 设置凭据 <a id="set-up-the-credential"></a>
 
-To set up the IMAP credential with a Yahoo Mail account, use these settings:
+用 Yahoo Mail 账户设置 IMAP 凭据时，使用以下配置：
 
-1. Enter your Yahoo email address as the **User**.
-2. Enter the app password you generated above as the **Password**.
-3. Enter `imap.mail.yahoo.com` as the **Host**.
-4. Keep the default **Port** number of `993`. Check with your email administrator if this port doesn't work.
-5. Turn on the **SSL/TLS** toggle.
-6. Check with your email administrator about whether to **Allow Self-Signed Certificates**.
+1. 在 **User** 中填入你的 Yahoo 邮箱地址。
+2. 在 **Password** 中填入上面生成的应用专用密码。
+3. 在 **Host** 中填入 `imap.mail.yahoo.com`。
+4. **Port** 保持默认端口 `993`。如果该端口不可用，请咨询你的邮件管理员。
+5. 打开 **SSL/TLS** 开关。
+6. 是否启用 **Allow Self-Signed Certificates**，请咨询你的邮件管理员。
 
-Refer to [Set up IMAP for Yahoo mail account](https://help.yahoo.com/kb/sln4075.html) for more information.
-
+更多信息参见 [Set up IMAP for Yahoo mail account](https://help.yahoo.com/kb/sln4075.html)。

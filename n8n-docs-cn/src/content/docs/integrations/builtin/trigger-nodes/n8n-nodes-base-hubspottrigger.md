@@ -3,29 +3,29 @@ title: "HubSpot Trigger"
 ---
 
 
-Learn how to use the HubSpot Trigger node in n8n. Follow technical documentation to integrate HubSpot Trigger node into your workflows.
+了解如何在 n8n 中使用 HubSpot Trigger 节点。参考技术文档，把 HubSpot Trigger 节点集成到你的工作流中。
 
-[HubSpot](https://www.hubspot.com/) provides tools for social media marketing, content management, web analytics, landing pages, customer support, and search engine optimization.
+[HubSpot](https://www.hubspot.com/) 提供社交媒体营销、内容管理、网站分析、落地页、客户支持和搜索引擎优化等工具。
 
 :::caution
-**Webhooks**
+**Webhook**
 
-If you activate a second trigger, the previous trigger stops working. This is because the trigger registers a new webhook with HubSpot when activated. HubSpot only allows one webhook at a time.
+激活第二个触发器后，前一个触发器会停止工作。这是因为该触发器在激活时会向 HubSpot 注册一个新的 Webhook，而 HubSpot 同一时间只允许一个 Webhook。
 :::
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [HubSpot credentials documentation](/integrations/builtin/credentials/hubspot/) for authentication information for this node.
+本节点的身份验证信息参见 [HubSpot 凭据文档](/integrations/builtin/credentials/hubspot/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [HubSpot Trigger integrations](https://n8n.io/integrations/hubspot-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [HubSpot Trigger 集成](https://n8n.io/integrations/hubspot-trigger/) 页面。
 :::
 
-## Events <a id="events"></a>
+## 事件 <a id="events"></a>
 
 * Company
   * Created
@@ -51,11 +51,11 @@ For usage examples and templates to help you get started, refer to n8n's [HubSpo
   * Deleted
   * Property changed
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-n8n provides an app node for HubSpot. Refer to the [HubSpot node documentation](/integrations/builtin/app-nodes/n8n-nodes-base-hubspot/) for more information.
+n8n 为 HubSpot 提供了一个应用节点。更多信息参见 [HubSpot 节点文档](/integrations/builtin/app-nodes/n8n-nodes-base-hubspot/)。
 
-View [example workflows and related content](https://n8n.io/integrations/hubspot-trigger/) on n8n's website.
+在 n8n 网站上查看[示例工作流和相关内容](https://n8n.io/integrations/hubspot-trigger/)。
 
-Refer to [HubSpot's documentation](https://developers.hubspot.com/docs/api/overview) for details about their API.
+有关其 API 的详细信息，参见 [HubSpot 文档](https://developers.hubspot.com/docs/api/overview)。
 

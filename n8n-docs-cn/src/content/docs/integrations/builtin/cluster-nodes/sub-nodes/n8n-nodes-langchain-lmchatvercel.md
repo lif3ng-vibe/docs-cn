@@ -3,79 +3,78 @@ title: "Vercel AI Gateway Chat Model"
 ---
 
 
-Learn how to use the Vercel AI Gateway Chat Model node in n8n. Follow technical documentation to integrate Vercel AI Gateway Chat Model node into your workflows.
+了解如何在 n8n 中使用 Vercel AI Gateway Chat Model 节点。参考技术文档，把 Vercel AI Gateway Chat Model 节点集成到你的工作流中。
 
-Use the Vercel AI Gateway Chat Model node to use AI Gateway chat models with conversational agents.
+用 Vercel AI Gateway Chat Model 节点，把 AI Gateway 的聊天模型接入对话智能体。
 
-On this page, you'll find the node parameters for the Vercel AI Gateway Chat Model node and links to more resources.
+本页列出 Vercel AI Gateway Chat Model 节点的节点参数，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Vercel AI Gateway credentials documentation](/integrations/builtin/credentials/vercel/) for authentication information for this node.
+本节点的身份验证信息参见 [Vercel AI Gateway 凭据文档](/integrations/builtin/credentials/vercel/)。
 :::
 
 :::note
-**Parameter resolution in sub-nodes**
+**子节点中的参数解析**
 
-Sub-nodes behave differently to other nodes when processing multiple items using an expression.
+在处理多个条目时，子节点使用表达式的方式与其他节点不同。
 
-Most nodes, including root nodes, take any number of items as input, process these items, and output the results. You can use expressions to refer to input items, and the node resolves the expression for each item in turn. For example, given an input of five `name` values, the expression `{{ $json.name }}` resolves to each name in turn.
+大多数节点（包括根节点）接受任意数量的条目作为输入，逐个处理这些条目并输出结果。你可以用表达式引用输入条目，节点会依次为每个条目解析表达式。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 会依次解析为每个名称。
 
-In sub-nodes, the expression always resolves to the first item. For example, given an input of five `name` values, the expression `{{ $json.name }}` always resolves to the first name.
+而在子节点中，表达式始终解析为第一个条目。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 始终解析为第一个名称。
 :::
 
-## Node parameters <a id="node-parameters"></a>
+## 节点参数 <a id="node-parameters"></a>
 
 ### Model <a id="model"></a>
 
-Select the model to use to generate the completion.
+选择用于生成补全内容的模型。
 
-n8n dynamically loads models from the AI Gateway and you'll only see the models available to your account.
+n8n 会从 AI Gateway 动态加载模型，你只会看到自己账户可用的模型。
 
-## Node options <a id="node-options"></a>
+## 节点选项 <a id="node-options"></a>
 
-Use these options to further refine the node's behavior.
+用这些选项进一步细化节点的行为。
 
 ### Frequency Penalty <a id="frequency-penalty"></a>
 
-Use this option to control the chance of the model repeating itself. Higher values reduce the chance of the model repeating itself.
+用此选项控制模型重复自己的几率。值越高，模型重复自己的可能性越小。
 
 ### Maximum Number of Tokens <a id="maximum-number-of-tokens"></a>
 
-Enter the maximum number of tokens used, which sets the completion length.
+输入使用的最大 token 数，它决定补全内容的长度。
 
 ### Response Format <a id="response-format"></a>
 
-Choose **Text** or **JSON**. **JSON** ensures the model returns valid JSON.
+选择 **Text** 或 **JSON**。**JSON** 可确保模型返回有效的 JSON。
 
 ### Presence Penalty <a id="presence-penalty"></a>
 
-Use this option to control the chance of the model talking about new topics. Higher values increase the chance of the model talking about new topics.
+用此选项控制模型谈论新话题的几率。值越高，模型谈论新话题的可能性越大。
 
 ### Sampling Temperature <a id="sampling-temperature"></a>
 
-Use this option to control the randomness of the sampling process. A higher temperature creates more diverse sampling, but increases the risk of hallucinations.
+用此选项控制采样过程的随机性。温度越高，采样越多样，但产生幻觉的风险也越大。
 
 ### Timeout <a id="timeout"></a>
 
-Enter the maximum request time in milliseconds.
+输入单个请求的最长时间，单位毫秒。
 
 ### Max Retries <a id="max-retries"></a>
 
-Enter the maximum number of times to retry a request.
+输入请求的最大重试次数。
 
 ### Top P <a id="top-p"></a>
 
-Use this option to set the probability the completion should use. Use a lower value to ignore less probable options.
+用此选项设置补全内容采用的概率。取较低值可忽略可能性较低的选项。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Vercel AI Gateway Chat Model node documentation integration templates](https://n8n.io/integrations/vercel-ai-gateway-chat-model) or [search all templates](https://n8n.io/workflows/)
+[浏览 Vercel AI Gateway Chat Model 节点文档集成模板](https://n8n.io/integrations/vercel-ai-gateway-chat-model)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-As the Vercel AI Gateway is API-compatible with OpenAI, you can refer to [LangChain's OpenAI documentation](https://docs.langchain.com/oss/javascript/integrations/chat/openai) for more information about the service.
+Vercel AI Gateway 与 OpenAI 的 API 兼容，更多关于该服务的信息，参见 [LangChain 的 OpenAI 文档](https://docs.langchain.com/oss/javascript/integrations/chat/openai)。
 
-View n8n's [Advanced AI](/build/integrate-ai/) documentation.
-
+查看 n8n 的 [Advanced AI](/build/integrate-ai/) 文档。

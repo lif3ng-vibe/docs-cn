@@ -3,33 +3,32 @@ title: "Pushcut Trigger"
 ---
 
 
-Learn how to use the Pushcut Trigger node in n8n. Follow technical documentation to integrate Pushcut Trigger node into your workflows.
+了解如何在 n8n 中使用 Pushcut Trigger 节点。参考技术文档，把 Pushcut Trigger 节点集成到你的工作流中。
 
-[Pushcut](https://pushcut.io) is an app for iOS that lets you create smart notifications to kick off shortcuts, URLs, and online automation.
+[Pushcut](https://pushcut.io) 是一款 iOS 应用，可用于创建智能通知，以启动快捷指令、URL 和在线自动化。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Pushcut credentials documentation](/integrations/builtin/credentials/pushcut/) for authentication information for this node.
+本节点的身份验证信息参见 [Pushcut 凭据文档](/integrations/builtin/credentials/pushcut/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [Pushcut Trigger integrations](https://n8n.io/integrations/pushcut-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [Pushcut Trigger 集成](https://n8n.io/integrations/pushcut-trigger/) 页面。
 :::
 
-## Configure a Pushcut action <a id="configure-a-pushcut-action"></a>
+## 配置 Pushcut 动作 <a id="configure-a-pushcut-action"></a>
 
-Follow these steps to configure your Pushcut Trigger node with your Pushcut app.
+按照以下步骤，将 Pushcut Trigger 节点与你的 Pushcut 应用完成配置。
 
-1. In your Pushcut app, select a notification from the **Notifications** screen.
-2. Select the **Add Action** button.
-3. Enter an action name in the **Label** field.
-4. Select the **Server** tab.
-5. Select the **Integration** tab.
-6. Select **Integration Trigger**.
-7. In n8n, enter a name for the action and select **Execute step**.
-8. Select this action under the **Select Integration Trigger** screen in your Pushcut app.
-9. Select **Done** in the top right to save the action.
-
+1. 在 Pushcut 应用中，从 **Notifications** 界面选择一条通知。
+2. 点击 **Add Action** 按钮。
+3. 在 **Label** 字段中输入动作名称。
+4. 选择 **Server** 标签页。
+5. 选择 **Integration** 标签页。
+6. 选择 **Integration Trigger**。
+7. 在 n8n 中为该动作输入名称，并选择 **Execute step**。
+8. 在 Pushcut 应用的 **Select Integration Trigger** 界面中选择此动作。
+9. 点击右上角的 **Done** 保存该动作。

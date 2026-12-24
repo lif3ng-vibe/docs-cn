@@ -1,44 +1,43 @@
 ---
-title: "MiniMax credentials"
+title: "MiniMax 凭据"
 ---
 
 
-Documentation for MiniMax credentials. Use these credentials to authenticate MiniMax in n8n, a workflow automation platform.
+MiniMax 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 MiniMax 的身份验证。
 
 :::note
-On n8n Cloud, you can skip setting up MiniMax credentials by selecting **Use Gateway credits** in the credential field of nodes that support it. Refer to [Gateway credits](/deploy/use-n8n-cloud/gateway-credits/) for details.
+在 n8n Cloud 上，在支持该功能的节点的凭据字段中选择 **Use Gateway credits**，即可跳过 MiniMax 凭据的设置。详情参见 [Gateway credits](/deploy/use-n8n-cloud/gateway-credits/)。
 :::
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [MiniMax](/integrations/builtin/app-nodes/n8n-nodes-langchain-minimax/)
 * [MiniMax Chat Model](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatminimax/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [MiniMax](https://platform.minimax.io/) account.
+创建一个 [MiniMax](https://platform.minimax.io/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [MiniMax's API documentation](https://platform.minimax.io/docs/guides/models-intro) for more information about the service.
+更多关于该服务的信息，参见 [MiniMax 的 API 文档](https://platform.minimax.io/docs/guides/models-intro)。
 
-View n8n's [Advanced AI](/build/integrate-ai/) documentation.
+查看 n8n 的 [Advanced AI](/build/integrate-ai/) 文档。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* A **Region**: Select **International** or **China** depending on your MiniMax account.
-* An **API Key**
+* 一个 **Region**：根据你的 MiniMax 账户选择 **International** 或 **China**。
+* 一个 **API Key**
 
-To get your API key:
+获取 API key 的步骤：
 
-1. Log in to your [MiniMax account](https://platform.minimax.io/).
-2. Go to **Account** > **API Keys**.
-3. Select **Create API Key**.
-4. Copy the key and enter it in your n8n credential.
-
+1. 登录你的 [MiniMax 账户](https://platform.minimax.io/)。
+2. 前往 **Account** > **API Keys**。
+3. 选择 **Create API Key**。
+4. 复制密钥，填入你的 n8n 凭据。

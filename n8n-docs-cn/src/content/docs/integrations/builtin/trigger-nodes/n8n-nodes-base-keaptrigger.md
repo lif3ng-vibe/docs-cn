@@ -3,19 +3,19 @@ title: "Keap Trigger"
 ---
 
 
-Learn how to use the Keap Trigger node in n8n. Follow technical documentation to integrate Keap Trigger node into your workflows.
+了解如何在 n8n 中使用 Keap Trigger 节点。参考技术文档，把 Keap Trigger 节点集成到你的工作流中。
 
-[Keap](https://keap.com/) is an e-mail marketing and sales platform for small businesses, including products to manage and optimize the customer lifecycle, customer relationship management, marketing automation, lead capture, and e-commerce.
+[Keap](https://keap.com/) 是面向小型企业的电子邮件营销与销售平台，产品涵盖客户生命周期管理与优化、客户关系管理、营销自动化、线索捕获和电子商务。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Keap credentials documentation](/integrations/builtin/credentials/keap/) for authentication information for this node.
+本节点的身份验证信息参见 [Keap 凭据文档](/integrations/builtin/credentials/keap/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [Keap Trigger integrations](https://n8n.io/integrations/keap-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [Keap Trigger 集成](https://n8n.io/integrations/keap-trigger/) 页面。
 :::
 

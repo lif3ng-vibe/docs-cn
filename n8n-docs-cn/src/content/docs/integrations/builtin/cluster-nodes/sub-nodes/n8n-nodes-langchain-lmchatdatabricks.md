@@ -3,116 +3,115 @@ title: "Databricks Chat Model"
 ---
 
 
-Learn how to use the Databricks Chat Model node in n8n. Follow technical documentation to integrate Databricks Chat Model node into your workflows.
+了解如何在 n8n 中使用 Databricks Chat Model 节点。参考技术文档，把 Databricks Chat Model 节点集成到你的工作流中。
 
-Use the Databricks Chat Model node to run AI agents and chains on models served by your Databricks workspace. The node queries [Unity AI Gateway model services](https://docs.databricks.com/aws/en/ai-gateway/model-services), so it works with Databricks-hosted foundation models and with external providers you route through the gateway.
+用 Databricks Chat Model 节点可以在 Databricks 工作区提供的模型上运行智能体（AI agent）和链（chain）。该节点查询 [Unity AI Gateway model services](https://docs.databricks.com/aws/en/ai-gateway/model-services)，因此既支持 Databricks 托管的基础模型（foundation model），也支持你通过网关路由的外部提供商。
 
-On this page, you'll find the prerequisites, setup steps, node parameters, and known limitations for the Databricks Chat Model node.
+本页介绍 Databricks Chat Model 节点的前置条件、设置步骤、节点参数和已知限制。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [Databricks credentials](/integrations/builtin/credentials/databricks/) for guidance on setting up authentication.
+身份验证的设置指引参见 [Databricks 凭据](/integrations/builtin/credentials/databricks/)。
 :::
 
 :::note
-**Parameter resolution in sub-nodes**
+**子节点中的参数解析**
 
-Sub-nodes behave differently to other nodes when processing multiple items using an expression.
+在处理多个条目时，子节点使用表达式的方式与其他节点不同。
 
-Most nodes, including root nodes, take any number of items as input, process these items, and output the results. You can use expressions to refer to input items, and the node resolves the expression for each item in turn. For example, given an input of five `name` values, the expression `{{ $json.name }}` resolves to each name in turn.
+大多数节点（包括根节点）接受任意数量的条目作为输入，逐个处理这些条目并输出结果。你可以用表达式引用输入条目，节点会依次为每个条目解析表达式。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 会依次解析为每个名称。
 
-In sub-nodes, the expression always resolves to the first item. For example, given an input of five `name` values, the expression `{{ $json.name }}` always resolves to the first name.
+而在子节点中，表达式始终解析为第一个条目。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 始终解析为第一个名称。
 :::
 
-## Prerequisites
+## 前置条件 <a id="prerequisites"></a>
 
-* A Databricks workspace with Unity AI Gateway enabled.
-* A [Databricks OAuth2 credential](/integrations/builtin/credentials/databricks/#supported-authentication-methods) in n8n, using either a service principal or user login. The node doesn't support personal access tokens.
-* The identity the credential authenticates as needs **USE CATALOG** and **USE SCHEMA** on the catalog and schema that hold the model service, and **EXECUTE** on the model service. Databricks grants **EXECUTE** on the `system.ai` model services to all workspace users by default.
+* 一个已启用 Unity AI Gateway 的 Databricks 工作区。
+* n8n 中的一个 [Databricks OAuth2 凭据](/integrations/builtin/credentials/databricks/#supported-authentication-methods)，使用服务主体或用户登录。节点不支持个人访问令牌。
+* 凭据所用的身份需要在承载模型服务的 catalog 和 schema 上具备 **USE CATALOG** 和 **USE SCHEMA** 权限，并在模型服务上具备 **EXECUTE** 权限。默认情况下，Databricks 会向所有工作区用户授予 `system.ai` 下模型服务的 **EXECUTE** 权限。
 
-## Set up the node
+## 设置节点 <a id="set-up-the-node"></a>
 
-1. Add an [AI Agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/) node (or another root node that takes a chat model) to your workflow.
-2. Select the **+** on the node's **Chat Model** connector, then select **Databricks Chat Model**.
-3. Under **Credential to connect with**, select an existing Databricks OAuth2 credential or create a new one. Follow the steps for your authentication type below.
-4. In **Model**, open the list and pick a model service. n8n loads the chat-capable model services the credential can access. To use a service that isn't listed, switch to **ID** and enter its full name, for example `system.ai.databricks-meta-llama-3-3-70b-instruct`.
+1. 在工作流中添加一个 [AI Agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/) 节点（或任何接受聊天模型的其他根节点）。
+2. 点击节点 **Chat Model** 连接点上的 **+**，然后选择 **Databricks Chat Model**。
+3. 在 **Credential to connect with** 下，选择一个已有的 Databricks OAuth2 凭据，或新建一个。然后按照下面对应你身份验证类型的步骤操作。
+4. 在 **Model** 中打开列表并选择一个模型服务。n8n 会加载该凭据可访问的、支持聊天的模型服务。要使用列表之外的服务，切换到 **ID** 并输入其完整名称，例如 `system.ai.databricks-meta-llama-3-3-70b-instruct`。
 
-### Set up with a service principal
+### 使用服务主体设置 <a id="set-up-with-a-service-principal"></a>
 
-Use a service principal for unattended workflows, such as scheduled or webhook-triggered agents.
+对于无人值守的工作流（例如定时触发或 Webhook 触发的智能体），请使用服务主体（service principal）。
 
-1. Have a Databricks admin [create a service principal and OAuth secret](/integrations/builtin/credentials/databricks/#create-a-service-principal-and-oauth-secret), and grant it **EXECUTE** on the model services you want to use.
-2. In the n8n credential, enter the workspace URL as the **Host**, keep **Grant Type** as **Client Credentials (Service Principal)**, and enter the **Client ID** and **Client Secret**.
-3. Save the credential and select it in the node.
+1. 让 Databricks 管理员[创建服务主体和 OAuth 密钥](/integrations/builtin/credentials/databricks/#create-a-service-principal-and-oauth-secret)，并为其授予你要使用的模型服务的 **EXECUTE** 权限。
+2. 在 n8n 凭据中，把工作区 URL 填入 **Host**，**Grant Type** 保持为 **Client Credentials (Service Principal)**，并填入 **Client ID** 和 **Client Secret**。
+3. 保存凭据，并在节点中选择它。
 
-### Set up with user login
+### 使用用户登录设置 <a id="set-up-with-user-login"></a>
 
-Use user login when the agent should run with your own Databricks permissions and appear under your identity in Databricks audit logs.
+当智能体需要以你自己的 Databricks 权限运行，并在 Databricks 审计日志中显示为你的身份时，请使用用户登录。
 
-1. Have a Databricks account admin [create a custom OAuth app connection](/integrations/builtin/credentials/databricks/#create-a-custom-oauth-app-connection) and share its client ID and secret with you.
-2. In the n8n credential, enter the workspace URL as the **Host**, set **Grant Type** to **Authorization Code (User)**, and enter the **Client ID** and **Client Secret**.
-3. Select **Connect** and sign in to Databricks.
-4. Select the credential in the node. n8n refreshes the access token during long executions, so agents can run past the one-hour token lifetime.
+1. 让 Databricks 账户管理员[创建自定义 OAuth 应用连接](/integrations/builtin/credentials/databricks/#create-a-custom-oauth-app-connection)，并把它的 client ID 和 secret 分享给你。
+2. 在 n8n 凭据中，把工作区 URL 填入 **Host**，把 **Grant Type** 设为 **Authorization Code (User)**，并填入 **Client ID** 和 **Client Secret**。
+3. 选择 **Connect** 并登录 Databricks。
+4. 在节点中选择该凭据。n8n 会在长时间执行期间刷新访问令牌，因此智能体的运行时间可以超过一小时的令牌有效期。
 
-## Node parameters
+## 节点参数 <a id="node-parameters"></a>
 
-* **Model**: The Unity AI Gateway model service that generates the completion, named `catalog.schema.service`.
-  * **From List**: Choose from the model services the credential can access that support chat completions. Databricks-hosted foundation models in `system.ai` and external provider routes both appear.
-  * **ID**: Enter the full name of a model service directly. Use this for a service that supports chat but isn't advertised as chat-capable.
+* **Model**：生成补全内容的 Unity AI Gateway 模型服务，名称形如 `catalog.schema.service`。
+  * **From List**：从凭据可访问且支持聊天补全的模型服务中选择。`system.ai` 中 Databricks 托管的基础模型和外部提供商路由都会显示。
+  * **ID**：直接输入模型服务的完整名称。适用于实际支持聊天、但未被标记为支持聊天的服务。
 
-## Node options
+## 节点选项 <a id="node-options"></a>
 
-* **Frequency Penalty**: Penalize new tokens based on how often they already appear in the text, to reduce verbatim repetition. Range from `-2` to `2`, default `0`.
-* **Maximum Number of Tokens**: The maximum number of tokens to generate in the completion. Default `-1` (no limit set by n8n).
-* **Response Format**: **Text** (default) or **JSON**. JSON mode requires the word `json` in your prompt and a model service that supports JSON mode.
-* **Presence Penalty**: Penalize new tokens based on whether they appear in the text so far, to encourage new topics. Range from `-2` to `2`, default `0`.
-* **Sampling Temperature**: Control randomness. Lower values give more deterministic completions. Range from 0 to 2, default 0.7.
-* **Timeout**: The maximum time a request may take, in milliseconds. Default 360000 (six minutes).
-* **Max Retries**: How many times to retry a failed request. Default 2.
-* **Top P**: Nucleus sampling. Adjust this or **Sampling Temperature**, not both. Range from 0 to 1, default 1.
+* **Frequency Penalty**：根据新 token 在文本中已出现的频率对其进行惩罚，以减少逐字重复。取值范围 `-2` 到 `2`，默认 `0`。
+* **Maximum Number of Tokens**：补全中最多生成的 token 数量。默认 `-1`（n8n 不另设限制）。
+* **Response Format**：**Text**（默认）或 **JSON**。JSON 模式要求提示词中包含 `json` 一词，且模型服务需支持 JSON 模式。
+* **Presence Penalty**：根据新 token 是否已出现在目前的文本中对其进行惩罚，以鼓励引入新话题。取值范围 `-2` 到 `2`，默认 `0`。
+* **Sampling Temperature**：控制随机性。值越低，补全越确定。取值范围 0 到 2，默认 0.7。
+* **Timeout**：单个请求允许的最长时间，单位毫秒。默认 360000（六分钟）。
+* **Max Retries**：失败请求的重试次数。默认 2。
+* **Top P**：核采样（nucleus sampling）。调整此项或 **Sampling Temperature**，不要同时调整两者。取值范围 0 到 1，默认 1。
 
-## Choose a model for agents
+## 为智能体选择模型 <a id="choose-a-model-for-agents"></a>
 
-Not every model service works as an agent's tool-calling model through this node. The model must support tool calling, and some endpoints that advertise it don't return tool calls the AI Agent can execute. In n8n's testing:
+并非所有模型服务都能通过此节点充当智能体的工具调用模型。模型必须支持工具调用，而有些声明支持工具调用的端点，并不会返回智能体可执行的工具调用。在 n8n 的测试中：
 
-* **Llama 3.3 70B** and **Qwen 3.5** call tools reliably and are a good default for the [Databricks Genie One MCP server](/integrations/builtin/cluster-nodes/sub-nodes/n8n-mcp-registry-databricksgenie/) and other tools.
-* **gpt-oss** and **Llama 4 Maverick** endpoints don't return tool calls the AI Agent can execute. Agents using them loop until they hit **Max Iterations** without calling any tool.
+* **Llama 3.3 70B** 和 **Qwen 3.5** 能可靠地调用工具，是 [Databricks Genie One MCP server](/integrations/builtin/cluster-nodes/sub-nodes/n8n-mcp-registry-databricksgenie/) 和其他工具的良好默认选择。
+* **gpt-oss** 和 **Llama 4 Maverick** 端点不会返回智能体可执行的工具调用。使用它们的智能体会不断循环，直到达到 **Max Iterations**，期间没有调用任何工具。
 
-Your workspace may list other model services. To test one, ask the agent a question that requires a tool call and check the execution log. A model that doesn't work shows the same symptom: the agent uses all its iterations without a single tool call.
+你的工作区可能还列出了其他模型服务。要测试某个服务，向智能体提一个需要调用工具的问题，然后查看执行日志。不可用的模型都表现出同样的症状：智能体用尽了全部迭代次数，却没有调用任何工具。
 
-Pay-per-token model services are rate limited per workspace. Three concurrent agent runs are enough to hit the limit, and the node uses up its two default retries within seconds. For demos, pilots, and production agents, use a [provisioned throughput](https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/deploy-prov-throughput-foundation-model-apis) endpoint or keep agent concurrency low.
+按 token 计费的模型服务受工作区级速率限制。三个并发的智能体运行就足以触达上限，节点会在几秒内用完默认的两次重试。对于演示、试点和生产环境的智能体，请使用[预置吞吐量](https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/deploy-prov-throughput-foundation-model-apis)端点，或把智能体并发保持在较低水平。
 
-## Related resources
+## 相关资源 <a id="related-resources"></a>
 
-* [Databricks credentials](/integrations/builtin/credentials/databricks/)
-* [Databricks node](/integrations/builtin/app-nodes/n8n-nodes-base-databricks/) for SQL, Unity Catalog, and Genie Agent REST operations
-* [Databricks Genie One MCP server](/integrations/builtin/cluster-nodes/sub-nodes/n8n-mcp-registry-databricksgenie/) to give an agent access to Genie One
-* [Databricks Vector Store](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-vectorstoredatabricks/) and [Embeddings Databricks](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-embeddingsdatabricks/) to let an agent search a Databricks Vector Search index
-* [Databricks AI Agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-databricksaiagent/) to export agent runs to MLflow Tracing
-* [Unity AI Gateway model services](https://docs.databricks.com/aws/en/ai-gateway/model-services) in the Databricks documentation
+* [Databricks 凭据](/integrations/builtin/credentials/databricks/)
+* [Databricks 节点](/integrations/builtin/app-nodes/n8n-nodes-base-databricks/)——用于 SQL、Unity Catalog 和 Genie Agent REST 操作
+* [Databricks Genie One MCP server](/integrations/builtin/cluster-nodes/sub-nodes/n8n-mcp-registry-databricksgenie/)——让智能体访问 Genie One
+* [Databricks Vector Store](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-vectorstoredatabricks/) 和 [Embeddings Databricks](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-embeddingsdatabricks/)——让智能体搜索 Databricks Vector Search 索引
+* [Databricks AI Agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-databricksaiagent/)——把智能体运行导出到 MLflow Tracing
+* Databricks 文档中的 [Unity AI Gateway model services](https://docs.databricks.com/aws/en/ai-gateway/model-services)
 
-View n8n's [Advanced AI](/build/integrate-ai/) documentation.
+查看 n8n 的 [Advanced AI](/build/integrate-ai/) 文档。
 
-## Common issues
+## 常见问题 <a id="common-issues"></a>
 
-### No model services found
+### 未找到模型服务 <a id="no-model-services-found"></a>
 
-The model list is empty and the node reports `No model services found`. Unity AI Gateway isn't enabled on the workspace, or the credential's identity can't access any model service. Check the workspace settings, then grant **USE CATALOG**, **USE SCHEMA**, and **EXECUTE** on at least one model service.
+模型列表为空，节点报错 `No model services found`。工作区未启用 Unity AI Gateway，或者凭据的身份无法访问任何模型服务。检查工作区设置，然后至少为一个模型服务授予 **USE CATALOG**、**USE SCHEMA** 和 **EXECUTE** 权限。
 
-### No chat-capable model services found
+### 未找到支持聊天的模型服务 <a id="no-chat-capable-model-services-found"></a>
 
-The credential can see model services, but none advertises chat completions. Switch **Model** to **ID** and enter the service name directly. This node doesn't support embeddings-only services.
+凭据能看到模型服务，但没有一个声明支持聊天补全。把 **Model** 切换到 **ID**，直接输入服务名称。此节点不支持仅用于嵌入的服务。
 
-### Rate limit reached
+### 达到速率限制 <a id="rate-limit-reached"></a>
 
-The execution fails with `Rate limit reached` or a 429 status. Databricks rejected the request with `REQUEST_LIMIT_EXCEEDED` because the request exceeded the pay-per-token endpoint's workspace rate limit. Reduce concurrent agent runs, or use a provisioned throughput endpoint. The error text names OpenAI because the node uses an OpenAI-compatible client to call the gateway.
+执行失败，报 `Rate limit reached` 或 429 状态码。请求超出了按 token 计费端点的工作区速率限制，Databricks 以 `REQUEST_LIMIT_EXCEEDED` 拒绝了请求。降低并发的智能体运行数，或改用预置吞吐量端点。报错文本中出现 OpenAI 是因为节点使用 OpenAI 兼容客户端来调用网关。
 
-### Host must use HTTPS
+### 主机必须使用 HTTPS <a id="host-must-use-https"></a>
 
-The node fails with `Databricks host must use https` because the credential's **Host** starts with `http://`. Every request carries a token, so the node refuses plain HTTP. Change the host to `https://`.
+节点失败，报 `Databricks host must use https`，因为凭据的 **Host** 以 `http://` 开头。每个请求都携带令牌，所以节点拒绝纯 HTTP。把主机改为 `https://`。
 
-### Requests fail with 403 after the credential worked before
+### 凭据此前可用，但请求出现 403 失败 <a id="requests-fail-with-403-after-the-credential-worked-before"></a>
 
-For user-login credentials, the refresh token or the OAuth app's absolute session lifetime has expired. Open the credential in n8n, select **Switch account**, and sign in again. To avoid this for scheduled workflows, use a service principal or ask your admin to [extend the token lifetimes](/integrations/builtin/credentials/databricks/#configure-token-lifetimes).
-
+对用户登录凭据，刷新令牌或 OAuth 应用的绝对会话生存期已过期。在 n8n 中打开该凭据，选择 **Switch account**，然后重新登录。要避免定时工作流出现此问题，请使用服务主体，或让管理员[延长令牌生存期](/integrations/builtin/credentials/databricks/#configure-token-lifetimes)。

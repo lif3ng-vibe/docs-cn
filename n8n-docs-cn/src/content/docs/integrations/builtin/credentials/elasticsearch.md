@@ -1,44 +1,44 @@
 ---
-title: "Elasticsearch credentials"
+title: "Elasticsearch 凭据"
 ---
 
 
-Documentation for Elasticsearch credentials. Use these credentials to authenticate Elasticsearch in n8n, a workflow automation platform.
+Elasticsearch 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Elasticsearch 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Elasticsearch](/integrations/builtin/app-nodes/n8n-nodes-base-elasticsearch/)
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * Basic auth
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Elasticsearch's documentation](https://www.elastic.co/guide/en/elasticsearch/reference/current/index.html) for more information about the service.
+更多关于该服务的信息，参见 [Elasticsearch 的文档](https://www.elastic.co/guide/en/elasticsearch/reference/current/index.html)。
 
-## Using basic auth <a id="using-basic-auth"></a>
+## 使用 basic auth <a id="using-basic-auth"></a>
 
-To configure this credential, you'll need an [Elasticsearch](https://www.elastic.co/) account with a [deployment](https://www.elastic.co/guide/en/cloud/current/ec-create-deployment.html) and:
+要配置此凭据，你需要一个带有[部署（deployment）](https://www.elastic.co/guide/en/cloud/current/ec-create-deployment.html)的 [Elasticsearch](https://www.elastic.co/) 账户，以及：
 
-* A **Username**
-* A **Password**
-* Your Elasticsearch application's **Base URL** (also known as the Elasticsearch application endpoint)
+* 一个 **Username**
+* 一个 **Password**
+* 你的 Elasticsearch 应用的 **Base URL**（也称 Elasticsearch application endpoint）
 
-To set up the credential:
+设置该凭据的步骤：
 
-1. Enter your Elasticsearch **Username**.
-2. Enter your Elasticsearch **Password**.
-3. In Elasticsearch, go to **Deployments**.
-4. Select your deployment.
-5. Select **Manage this deployment**.
-6. In the **Applications** section, copy the endpoint of the **Elasticsearch** application.
-7. Enter this in n8n as the **Base URL**.
-8. By default, n8n connects only if SSL certificate validation succeeds. If you'd like to connect even if SSL certificate validation fails, turn on **Ignore SSL Issues**.
+1. 输入你的 Elasticsearch **Username**。
+2. 输入你的 Elasticsearch **Password**。
+3. 在 Elasticsearch 中，前往 **Deployments**。
+4. 选择你的部署。
+5. 选择 **Manage this deployment**。
+6. 在 **Applications** 部分，复制 **Elasticsearch** 应用的 endpoint。
+7. 在 n8n 中把它填入 **Base URL**。
+8. 默认情况下，只有 SSL 证书校验成功时 n8n 才会连接。如果希望 SSL 证书校验失败时仍然连接，请开启 **Ignore SSL Issues**。
 
 :::note
-**Custom endpoint aliases**
+**自定义 endpoint 别名**
 
-If you add a [custom endpoint alias](https://www.elastic.co/guide/en/cloud/current/ec-regional-deployment-aliases.html) to a deployment, update your n8n credential **Base URL** with the new endpoint.
+如果你给部署添加了[自定义 endpoint 别名](https://www.elastic.co/guide/en/cloud/current/ec-regional-deployment-aliases.html)，请用新的 endpoint 更新你 n8n 凭据中的 **Base URL**。
 :::
 

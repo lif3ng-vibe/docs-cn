@@ -1,44 +1,43 @@
 ---
-title: "Anthropic credentials"
+title: "Anthropic 凭据"
 ---
 
 
-Documentation for the Anthropic credentials. Use these credentials to authenticate Anthropic in n8n, a workflow automation platform.
+Anthropic 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Anthropic 的身份验证。
 
 :::note
-On n8n Cloud, you can skip setting up Anthropic credentials by selecting **Use Gateway credits** in the credential field of nodes that support it. Refer to [Gateway credits](/deploy/use-n8n-cloud/gateway-credits/) for details.
+在 n8n Cloud 上，在支持该功能的节点的凭据字段中选择 **Use Gateway credits**，即可跳过 Anthropic 凭据的设置。详情参见[网关额度](/deploy/use-n8n-cloud/gateway-credits/)。
 :::
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Anthropic](/integrations/builtin/app-nodes/n8n-nodes-langchain-anthropic/)
 * [Anthropic Chat Model](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatanthropic/)
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Anthropic's documentation](https://docs.anthropic.com/claude/reference/getting-started-with-the-api) for more information about the service.
+更多关于该服务的信息，参见 [Anthropic 的文档](https://docs.anthropic.com/claude/reference/getting-started-with-the-api)。
 
-View n8n's [Advanced AI](/build/integrate-ai/) documentation.
+查看 n8n 的 [Advanced AI](/build/integrate-ai/) 文档。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need an [Anthropic Console account](https://console.anthropic.com) with access to Claude.
+要配置此凭据，你需要一个可访问 Claude 的 [Anthropic Console 账户](https://console.anthropic.com)。
 
-Then:
+然后：
 
-1. In the Anthropic Console, open **Settings >** [**API Keys**](https://console.anthropic.com/settings/keys).
-2. Select **+ Create Key**.
-3. Give your key a **Name**, like `n8n-integration`.
-4. Select **Copy Key** to copy the key.
-5. Enter this as the **API Key** in your n8n credential.
-6. (Optional) To add custom headers to your API requests:
-   1. Enable the **Add Custom Header** toggle.
-   2. Enter the **Header Name** for your custom header.
-   3. Enter the **Header Value** for your custom header.
+1. 在 Anthropic Console 中，打开 **Settings >** [**API Keys**](https://console.anthropic.com/settings/keys)。
+2. 选择 **+ Create Key**。
+3. 为 key 输入一个 **Name**，例如 `n8n-integration`。
+4. 选择 **Copy Key** 复制该 key。
+5. 将其作为 **API Key** 填入你的 n8n 凭据。
+6. （可选）要为 API 请求添加自定义 header：
+   1. 启用 **Add Custom Header** 开关。
+   2. 输入自定义 header 的 **Header Name**。
+   3. 输入自定义 header 的 **Header Value**。
 
-Refer to Anthropic's [Intro to Claude](https://docs.anthropic.com/en/docs/intro-to-claude) and [Quickstart](https://docs.anthropic.com/en/docs/quickstart) for more information.
-
+更多信息参见 Anthropic 的 [Intro to Claude](https://docs.anthropic.com/en/docs/intro-to-claude) 和 [Quickstart](https://docs.anthropic.com/en/docs/quickstart)。

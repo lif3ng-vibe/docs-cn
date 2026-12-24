@@ -3,19 +3,19 @@ title: "Jotform Trigger"
 ---
 
 
-Learn how to use the Jotform Trigger node in n8n. Follow technical documentation to integrate Jotform Trigger node into your workflows.
+了解如何在 n8n 中使用 Jotform Trigger 节点。参考技术文档，把 Jotform Trigger 节点集成到你的工作流中。
 
-[Jotform](https://www.jotform.com/) is an online form building service. Jotform's software creates forms with a drag and drop creation tool and an option to encrypt user data.
+[Jotform](https://www.jotform.com/) 是一项在线表单构建服务。Jotform 的软件通过拖放式创建工具来制作表单，并支持对用户数据进行加密。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Jotform credentials documentation](/integrations/builtin/credentials/jotform/) for authentication information for this node.
+本节点的身份验证信息参见 [Jotform 凭据文档](/integrations/builtin/credentials/jotform/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [Jotform Trigger integrations](https://n8n.io/integrations/jotform-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [Jotform Trigger 集成](https://n8n.io/integrations/jotform-trigger/) 页面。
 :::
 

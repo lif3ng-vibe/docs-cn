@@ -1,52 +1,52 @@
 ---
-title: "Google Gemini(PaLM) credentials"
+title: "Google Gemini(PaLM) 凭据"
 ---
 
 
-Documentation for the Google Gemini(PaLM) credentials. Use these credentials to authenticate Google Gemini AI nodes in n8n, a workflow automation platform.
+Google Gemini(PaLM) 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Google Gemini AI 节点的身份验证。
 
 :::note
-On n8n Cloud, you can skip setting up Google Gemini credentials by selecting **Use Gateway credits** in the credential field of nodes that support it. Refer to [Gateway credits](/deploy/use-n8n-cloud/gateway-credits/) for details.
+在 n8n Cloud 上，你可以在支持该功能的节点的凭据字段中选择 **Use Gateway credits**，跳过 Google Gemini 凭据的设置。详情参见 [Gateway credits](/deploy/use-n8n-cloud/gateway-credits/)。
 :::
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Embeddings Google Gemini](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-embeddingsgooglegemini/)
 * [Google Gemini](/integrations/builtin/app-nodes/n8n-nodes-langchain-googlegemini/)
 * [Google Gemini Chat Model](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatgooglegemini/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-* Create a [Google Cloud](https://cloud.google.com/) account.
-* Create a [Google Cloud Platform project](https://developers.google.com/workspace/marketplace/create-gcp-project).
+* 创建一个 [Google Cloud](https://cloud.google.com/) 账户。
+* 创建一个 [Google Cloud Platform 项目](https://developers.google.com/workspace/marketplace/create-gcp-project)。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * Gemini(PaLM) API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Google's Gemini API documentation](https://ai.google.dev/gemini-api/docs) for more information about the service.
+更多关于该服务的信息，参见 [Google 的 Gemini API 文档](https://ai.google.dev/gemini-api/docs)。
 
-View n8n's [Advanced AI](/build/integrate-ai/) documentation.
+查看 n8n 的 [Advanced AI](/build/integrate-ai/) 文档。
 
-## Using Gemini(PaLM) API key <a id="using-geminipalm-api-key"></a>
+## 使用 Gemini(PaLM) API key <a id="using-geminipalm-api-key"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* The API **Host** URL: Both PaLM and Gemini use the default `https://generativelanguage.googleapis.com`.
-* An **API Key**: Create a key in [Google AI Studio](https://aistudio.google.com/apikey).
+* API **Host** URL：PaLM 和 Gemini 都使用默认的 `https://generativelanguage.googleapis.com`。
+* 一个 **API Key**：在 [Google AI Studio](https://aistudio.google.com/apikey) 中创建一个 key。
 
 :::caution
-**Custom hosts not supported**
+**不支持自定义 host**
 
-The related nodes don't yet support custom hosts or proxies for the API host and must use `https://generativelanguage.googleapis.com`.
+相关节点尚不支持为 API host 配置自定义 host 或代理，必须使用 `https://generativelanguage.googleapis.com`。
 :::
 
-To create an API key:
+创建 API key 的步骤：
 
-1. Go to the API Key page in Google AI Studio: <https://aistudio.google.com/apikey>.
-2. Select **Create API Key**.
-3. You can choose whether to **Create API key in new project** or search for an existing Google Cloud project to **Create API key in existing project**.
-4. Copy the generated API key and add it to your n8n credential.
+1. 前往 Google AI Studio 的 API Key 页面：<https://aistudio.google.com/apikey>。
+2. 选择 **Create API Key**。
+3. 你可以选择 **Create API key in new project**，也可以搜索一个现有的 Google Cloud 项目选择 **Create API key in existing project**。
+4. 复制生成的 API key，填入你的 n8n 凭据。
 

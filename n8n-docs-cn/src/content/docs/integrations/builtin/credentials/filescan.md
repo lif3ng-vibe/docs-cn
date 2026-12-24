@@ -1,25 +1,25 @@
 ---
-title: "Filescan credentials"
+title: "Filescan 凭据"
 ---
 
 
-Documentation for the Filescan credentials. Use these credentials to authenticate Filescan in n8n, a workflow automation platform.
+Filescan 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Filescan 的身份验证。
 
-You can use these credentials to authenticate when using the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to make a [Custom API call](/integrations/builtin/custom-api-actions-for-existing-nodes/).
+使用 [HTTP Request 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)发起 [Custom API call](/integrations/builtin/custom-api-actions-for-existing-nodes/) 时，可用这些凭据完成身份验证。
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Filescan](https://www.filescan.io/auth/signup/) account.
+创建一个 [Filescan](https://www.filescan.io/auth/signup/) 账户。
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Filescan's API documentation](https://www.filescan.io/api/docs) for more information about authenticating with the service.
+更多关于该服务身份验证的信息，参见 [Filescan 的 API 文档](https://www.filescan.io/api/docs)。
 
-This is a credential-only node. Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) to learn more. View [example workflows and related content](https://n8n.io/integrations/filescan/) on n8n's website.
+这是一个仅提供凭据的节点。更多信息参见 [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/)。你可以在 n8n 网站上查看[示例工作流和相关内容](https://n8n.io/integrations/filescan/)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* An **API Key**: Generate your API key from your [**profile settings**](https://www.filescan.io/users/profile) **> API Key**. Refer to the [Filescan FAQ](https://www.filescan.io/help/faq) for more information.
+* 一个 **API Key**：在你的[**profile settings**](https://www.filescan.io/users/profile) **> API Key** 中生成。更多信息参见 [Filescan FAQ](https://www.filescan.io/help/faq)。
 

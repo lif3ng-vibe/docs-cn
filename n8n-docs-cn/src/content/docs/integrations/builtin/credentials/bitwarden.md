@@ -1,35 +1,34 @@
 ---
-title: "Bitwarden credentials"
+title: "Bitwarden 凭据"
 ---
 
 
-Documentation for Bitwarden credentials. Use these credentials to authenticate Bitwarden in n8n, a workflow automation platform.
+Bitwarden 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Bitwarden 的身份验证。
 
-You can use these credentials to authenticate the following node:
+这些凭据可用于以下节点的身份验证：
 
 * [Bitwarden](/integrations/builtin/app-nodes/n8n-nodes-base-bitwarden/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Bitwarden](https://vault.bitwarden.com/#/register?org=teams) Teams organization or Enterprise organization account. (Bitwarden only makes the Bitwarden Public API available for these [organization](https://bitwarden.com/help/about-organizations/) plans.)
+创建一个 [Bitwarden](https://vault.bitwarden.com/#/register?org=teams) Teams 组织或 Enterprise 组织账户。（Bitwarden 只在这些[组织](https://bitwarden.com/help/about-organizations/)套餐中提供 Bitwarden Public API。）
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Bitwarden's Public API documentation](https://bitwarden.com/help/public-api/) for more information about the service.
+更多关于该服务的信息，参见 [Bitwarden 的 Public API 文档](https://bitwarden.com/help/public-api/)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* A **Client ID**: Provided when you generate an API key
-* A **Client Secret**: Provided when you generate an API key
-* The **Environment**:
-  * Choose **Cloud-hosted** if you don't self-host Bitwarden. No further configuration required.
-  * Choose **Self-hosted** if you host Bitwarden on your own server. Enter your **Self-hosted domain** in the appropriate field.
+* 一个 **Client ID**：生成 API key 时提供
+* 一个 **Client Secret**：生成 API key 时提供
+* **Environment**：
+  * 如果你不自托管 Bitwarden，选择 **Cloud-hosted**。无需其他配置。
+  * 如果你在自己的服务器上托管 Bitwarden，选择 **Self-hosted**，并在相应字段填写你的 **Self-hosted domain**。
 
-The Client ID and Client Secret must be for an **Organization API Key**, not a Personal API Key. Refer to the [Bitwarden Public API Authentication documentation](https://bitwarden.com/help/public-api/#authentication) for instructions on generating an Organization API Key.
-
+Client ID 和 Client Secret 必须属于 **Organization API Key**，而不是 Personal API Key。生成 Organization API Key 的操作说明参见 [Bitwarden Public API Authentication 文档](https://bitwarden.com/help/public-api/#authentication)。

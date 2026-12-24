@@ -1,32 +1,32 @@
 ---
-title: "DeepL credentials"
+title: "DeepL 凭据"
 ---
 
 
-Documentation for DeepL credentials. Use these credentials to authenticate DeepL in n8n, a workflow automation platform.
+DeepL 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 DeepL 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [DeepL](/integrations/builtin/app-nodes/n8n-nodes-base-deepl/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [DeepL developer](https://www.deepl.com/pro-api) account. n8n works with both Free and Pro API Plans.
+创建一个 [DeepL developer](https://www.deepl.com/pro-api) 账户。n8n 同时支持 Free 和 Pro API 套餐。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [DeepL's API documentation](https://developers.deepl.com/docs) for more information about the service.
+更多关于该服务的信息，参见 [DeepL 的 API 文档](https://developers.deepl.com/docs)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* An **API Key**: Refer to [DeepL's Authentication documentation](https://developers.deepl.com/docs/getting-started/auth#authentication) for more information on getting your API key.
-* To identify which **API Plan** you're on. DeepL has different API endpoints for each plan, so be sure you select the correct one:
+* 一个 **API Key**：获取 API key 的更多信息参见 [DeepL 的 Authentication 文档](https://developers.deepl.com/docs/getting-started/auth#authentication)。
+* 确认你所用的 **API Plan**。DeepL 为每个套餐提供了不同的 API endpoint，请务必选择正确的那个：
   * Pro Plan
   * Free Plan
 

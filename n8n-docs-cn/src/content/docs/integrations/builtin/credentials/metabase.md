@@ -1,31 +1,30 @@
 ---
-title: "Metabase credentials"
+title: "Metabase 凭据"
 ---
 
 
-Documentation for Metabase credentials. Use these credentials to authenticate Metabase in n8n, a workflow automation platform.
+Metabase 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Metabase 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
-* [Metabase node](/integrations/builtin/app-nodes/n8n-nodes-base-metabase/)
+* [Metabase 节点](/integrations/builtin/app-nodes/n8n-nodes-base-metabase/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Metabase](https://www.metabase.com/) account with access to a Metabase instance.
+创建一个可以访问 Metabase 实例的 [Metabase](https://www.metabase.com/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * Basic auth
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Metabase's API documentation](https://www.metabase.com/docs/latest/api-documentation) for more information about the service.
+更多关于该服务的信息，参见 [Metabase 的 API 文档](https://www.metabase.com/docs/latest/api-documentation)。
 
-## Using basic auth <a id="using-basic-auth"></a>
+## 使用 Basic auth <a id="using-basic-auth"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* A **URL**: Enter the base URL of your Metabase instance. If you're using a custom domain, use that URL.
-* A **Username**: Enter your Metabase username.
-* A **Password**: Enter your Metabase password.
-
+* 一个 **URL**：输入 Metabase 实例的基础 URL。如果你使用自定义域名，则填该自定义域名的 URL。
+* 一个 **Username**：输入你的 Metabase 用户名。
+* 一个 **Password**：输入你的 Metabase 密码。

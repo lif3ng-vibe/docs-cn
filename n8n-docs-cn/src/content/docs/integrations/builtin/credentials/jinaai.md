@@ -1,31 +1,30 @@
 ---
-title: "Jina AI credentials"
+title: "Jina AI 凭据"
 ---
 
 
-Documentation for the Jina AI credentials. Use these credentials to authenticate Jina AI in n8n, a workflow automation platform.
+Jina AI 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Jina AI 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Jina AI](/integrations/builtin/app-nodes/n8n-nodes-base-jinaai/)
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Jina AI's reader API documentation](https://r.jina.ai/docs) and [Jina AI's search API documentation](https://s.jina.ai/docs) for more information about the service.
+更多关于该服务的信息，参见 [Jina AI 的 reader API 文档](https://r.jina.ai/docs) 和 [Jina AI 的 search API 文档](https://s.jina.ai/docs)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* **API key**: A Jina AI API key. You can get your free API key without creating an account by doing the following:
-  1. Visit the [Jina AI website](https://jina.ai/).
-  2. Select **API** on the page.
-  3. Select **API KEY & BILLING** in the API app widget.
-  4. Copy the key labeled "This is your unique key. Store it securely!".
+* **API key**：一个 Jina AI API key。无需创建账户即可按以下步骤获取免费 API key：
+  1. 访问 [Jina AI 网站](https://jina.ai/)。
+  2. 在页面上选择 **API**。
+  3. 在 API 应用组件中选择 **API KEY & BILLING**。
+  4. 复制标注为 "This is your unique key. Store it securely!" 的 key。
 
-Jina AI API keys start with 10 million free tokens that you can use non-commercially. To top up your key or use commercially, scroll on the **API KEY & BILLING** tab of the **API** widget and select the top up option that best fits your needs.
-
+Jina AI API key 自带 1000 万个免费 token，可供非商业用途。要为 key 充值或用于商业用途，请在 **API** 组件的 **API KEY & BILLING** 标签页中向下滚动，选择最适合你需求的充值选项。

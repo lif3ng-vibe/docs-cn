@@ -3,96 +3,96 @@ title: "Kafka Trigger"
 ---
 
 
-Learn how to use the Kafka Trigger node in n8n. Follow technical documentation to integrate Kafka Trigger node into your workflows.
+了解如何在 n8n 中使用 Kafka Trigger 节点。参考技术文档，把 Kafka Trigger 节点集成到你的工作流中。
 
-[Kafka](https://kafka.apache.org/) is an open-source distributed event streaming platform that one can use for high-performance data pipelines, streaming analytics, data integration, and mission-critical applications.
+[Kafka](https://kafka.apache.org/) 是一个开源的分布式事件流平台，可用于高性能数据管道、流式分析、数据集成和关键任务应用。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Kafka credentials documentation](/integrations/builtin/credentials/kafka/) for authentication information for this node.
+本节点的身份验证信息参见 [Kafka 凭据文档](/integrations/builtin/credentials/kafka/)。
 :::
 
 :::note
 **Schema Registry**
 
-To decode messages with an authenticated Confluent Schema Registry (for example, Confluent Cloud), enable **Use Schema Registry** in the node and add a [Schema Registry credential](/integrations/builtin/credentials/schemaregistry/).
+要使用经过身份验证的 Confluent Schema Registry（例如 Confluent Cloud）来解码消息，请在节点中启用 **Use Schema Registry**，并添加 [Schema Registry 凭据](/integrations/builtin/credentials/schemaregistry/)。
 :::
 
 :::caution
-**Message compression on version 1**
+**版本 1 的消息压缩**
 
-Version 1 of the Kafka Trigger consumes uncompressed messages and messages compressed with **GZIP**. It can't decode messages compressed with **LZ4**, **Snappy**, or **Zstd** (a common default for Confluent and JVM producers): consuming such a topic fails with an unsupported-compression-format error. To consume the topic, configure the producer to use GZIP or no compression, or switch to [Kafka Trigger version 2](#kafka-trigger-version-2), which decodes all four formats.
+Kafka Trigger 版本 1 会消费未压缩的消息以及用 **GZIP** 压缩的消息。它无法解码用 **LZ4**、**Snappy** 或 **Zstd** 压缩的消息（这是 Confluent 和 JVM 生产者的常见默认值）：消费这类主题会因不支持的压缩格式而报错。要消费该主题，请把生产者配置为使用 GZIP 或不压缩，或切换到支持全部四种格式的 [Kafka Trigger 版本 2](#kafka-trigger-version-2)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [Kafka Trigger integrations](https://n8n.io/integrations/kafka-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [Kafka Trigger 集成](https://n8n.io/integrations/kafka-trigger/) 页面。
 :::
 
-## Kafka Trigger version 2
+## Kafka Trigger 版本 2 <a id="kafka-trigger-version-2"></a>
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Version 2 of the Kafka Trigger is the default from n8n 2.45.0: triggers you add from the Nodes panel use version 2. Version 2 is available from n8n 2.36.0 for workflows that opt in. Existing workflows keep the version they were built with until you switch them.
+从 n8n 2.45.0 起，Kafka Trigger 版本 2 成为默认版本：从节点面板添加的触发器都使用版本 2。从 n8n 2.36.0 起，选择加入的工作流也可以使用版本 2。现有工作流会保留创建时的版本，直到你手动切换。
 :::
 
-Version 2 runs on a new, actively maintained Kafka engine. The trigger keeps the same fields and credential as version 1, with these differences:
+版本 2 运行在一个新的、持续维护的 Kafka 引擎上。触发器与版本 1 使用相同的字段和凭据，差异如下：
 
-* It decodes messages compressed with **GZIP**, **LZ4**, **Snappy**, or **Zstd**. Version 1 handles uncompressed and GZIP messages only.
-* It checks the topic and the consumer group when you publish the workflow. If a topic given by its exact name doesn't exist, or the broker refuses the consumer group, publishing fails with an error instead of the trigger consuming nothing.
-* Manual executions (when you select **Listen for test event**) join a temporary consumer group named `<group-id>-n8n-manual-<uuid>` and never replay the topic, even with **Read Messages From Beginning** on. They no longer take messages from the published workflow. On clusters with access control lists (ACLs), grant a prefixed group ACL for `<group-id>-n8n-manual-`, or skip the test: publish the workflow and check its executions instead.
-* If the Schema Registry can't decode a message, version 2 leaves it unread and retries after **Retry Delay on Error**, so you lose no messages while the registry is unavailable. Version 1 passes the raw message to the workflow and commits the offset.
+* 它支持解码用 **GZIP**、**LZ4**、**Snappy** 或 **Zstd** 压缩的消息。版本 1 只能处理未压缩和 GZIP 消息。
+* 发布工作流时，它会检查主题和消费者组。如果按确切名称给出的主题不存在，或 broker 拒绝该消费者组，发布就会报错失败，而不是让触发器静默地什么都不消费。
+* 手动执行（即选择 **Listen for test event** 时）会加入名为 `<group-id>-n8n-manual-<uuid>` 的临时消费者组，并且从不重放主题，即使开启了 **Read Messages From Beginning** 也是如此。它们不再从已发布的工作流那里取走消息。在启用了访问控制列表（ACL）的集群上，请为 `<group-id>-n8n-manual-` 前缀授予组 ACL，或者跳过测试：改为发布工作流并检查其执行记录。
+* 如果 Schema Registry 无法解码某条消息，版本 2 会将其保持为未读状态，并在 **Retry Delay on Error** 之后重试，因此在注册表不可用期间不会丢失任何消息。版本 1 会把原始消息传给工作流并提交 offset。
 
-### Options removed or changed in Kafka Trigger version 2
+### Kafka Trigger 版本 2 中移除或变更的选项
 
-Version 2 doesn't offer three version 1 options:
+版本 2 不再提供版本 1 的三个选项：
 
-* **Auto Commit Threshold**: the new engine has no matching setting.
-* **Each Batch Auto Resolve**: it would mark messages as read that no execution processed.
-* **Allow Topic Creation**: it had no effect in version 1.
+* **Auto Commit Threshold**：新引擎没有对应的设置。
+* **Each Batch Auto Resolve**：它会把没有任何执行处理过的消息标记为已读。
+* **Allow Topic Creation**：它在版本 1 中没有任何作用。
 
-Every other option keeps its name and default. Three behave differently:
+其余所有选项的名称和默认值都不变。有三个选项的行为有所不同：
 
-* **Rebalance Timeout** now sets how long one batch may take to process before the group drops the consumer. n8n uses it only when the workflow has no execution timeout of its own; the workflow timeout takes precedence.
-* n8n lowers **Heartbeat Interval** automatically when it's more than a third of **Session Timeout**, so the broker doesn't drop the consumer.
-* **Retry Delay on Error** also paces the retry of a message the Schema Registry can't decode. Version 1 used it only after a failed offset resolution.
+* **Rebalance Timeout** 现在设定一个批次最长可以处理多久，超过这个时间消费者组就会剔除该消费者。只有当工作流没有自己的执行超时设置时，n8n 才会使用它；工作流超时优先。
+* 当 **Heartbeat Interval** 超过 **Session Timeout** 的三分之一时，n8n 会自动调低它，以免 broker 剔除该消费者。
+* **Retry Delay on Error** 也会用于控制 Schema Registry 无法解码的消息的重试节奏。版本 1 只在 offset 解析失败后才使用它。
 
-### Switch a workflow to Kafka Trigger version 2
+### 把工作流切换到 Kafka Trigger 版本 2
 
-Triggers you add from the Nodes panel are already version 2. The editor has no version picker, so to move an existing version 1 workflow:
+从节点面板添加的触发器已经是版本 2。编辑器没有版本选择器，因此要把现有的版本 1 工作流迁移过去：
 
-1. Download the workflow (**Workflow menu** > **Export JSON**) and keep that file unchanged: it's your rollback point.
-2. In a copy of the file, set `"typeVersion": 2` on the Kafka Trigger node, and set the consumer group ID as described in [Choose the consumer group ID](#choose-the-consumer-group-id).
-3. Import the copy into a new, empty workflow (**Workflow menu** > **Import JSON**). Importing adds nodes next to any already on the canvas, so don't import into the workflow that still holds the version 1 trigger.
-4. Re-select the Kafka credential on the node if the import cleared it. If you migrate on the same group ID, unpublish the version 1 workflow first. Then publish the version 2 workflow.
+1. 下载工作流（**Workflow menu** > **Export JSON**），并保持该文件不变：它是你的回滚点。
+2. 在该文件的副本中，把 Kafka Trigger 节点的 `"typeVersion": 2` 设置好，并按[选择消费者组 ID](#选择消费者组-id)中的说明设置消费者组 ID。
+3. 把副本导入一个全新的空工作流（**Workflow menu** > **Import JSON**）。导入会把节点添加到画布上已有节点的旁边，因此不要导入到仍保留版本 1 触发器的那个工作流里。
+4. 如果导入清除了节点上的 Kafka 凭据，请重新选择它。如果要在同一个消费者组 ID 上迁移，请先取消发布版本 1 工作流，然后再发布版本 2 工作流。
 
-Refer to [Export and import workflows](/build/manage-workflows/export-and-import/) for details on the menu.
+菜单的详细信息参见[导出和导入工作流](/build/manage-workflows/export-and-import/)。
 
-n8n checks with every build that version 2's native component loads in the official n8n Docker images, on both amd64 and arm64. Other install methods, such as npm or custom images, aren't checked.
+n8n 在每次构建时都会检查版本 2 的原生组件能否在官方 n8n Docker 镜像中加载，涵盖 amd64 和 arm64 两种架构。其他安装方式（例如 npm 或自定义镜像）不在检查范围内。
 
-### Choose the consumer group ID
+### 选择消费者组 ID
 
-Version 1 and version 2 use different client libraries that can't form a consumer group together, so set the consumer group ID to match your goal:
+版本 1 和版本 2 使用不同的客户端库，无法共同组成一个消费者组，因此请根据你的目标来设置消费者组 ID：
 
-* **To run both triggers at the same time**, give the version 2 trigger a consumer group ID of its own. Use this to compare them, or to try version 2 while version 1 keeps working. The two are then fully independent: each receives every message on the topic, each keeps its own read position, and starting the new trigger doesn't disturb the running one.
-* **To migrate from version 1 to version 2**, keep the same group ID but run only one trigger at a time: unpublish the version 1 workflow first, then publish the version 2 workflow. It resumes at the position where the old one stopped, so it skips nothing, including messages that arrived while neither trigger was running. Only messages whose executions were still running when you unpublished version 1 can run again. Don't give it a new group ID for this: a fresh group has no saved position, so it either skips the backlog or replays the whole topic, depending on **Read Messages From Beginning**.
-* **Don't publish both triggers on the same group ID.** They can't form a group at all. Your existing trigger keeps working either way: the cost of getting this wrong is a new trigger that never fires, not a broken production workflow. A version 2 trigger published second fails to publish with a visible error. The broker refuses a version 1 trigger published second, and it receives nothing until you unpublish one of the two. Set the group ID before you publish, rather than relying on that error.
+* **要让两个触发器同时运行**，请给版本 2 触发器分配一个独立的消费者组 ID。用这种方式可以对比两者，或在版本 1 继续工作的同时试用版本 2。此时两者完全独立：各自收到主题上的每条消息，各自维护自己的读取位置，启动新触发器不会影响正在运行的那个。
+* **要从版本 1 迁移到版本 2**，请保持相同的消费者组 ID，但同一时间只运行一个触发器：先取消发布版本 1 工作流，再发布版本 2 工作流。它会从旧触发器停止的位置继续，因此不会跳过任何消息，包括两个触发器都没有运行期间到达的消息。只有在你取消发布版本 1 时执行仍在进行中的那些消息才会重新运行。不要为此给它换一个新的消费者组 ID：新组没有保存的位置，要么跳过积压消息，要么重放整个主题，取决于 **Read Messages From Beginning** 的设置。
+* **不要把两个触发器发布在同一个消费者组 ID 上**。它们根本无法组成一个组。无论哪种情况，现有触发器都能继续工作：弄错的代价只是一个永不触发的新触发器，而不是生产工作流出问题。后发布的版本 2 触发器会在发布时报错，错误清晰可见。后发布的版本 1 触发器会被 broker 拒绝，在你取消发布其中之一之前它什么都收不到。请在发布之前就设置好消费者组 ID，而不是依赖那个报错。
 
-### Roll back to Kafka Trigger version 1.3
+### 回滚到 Kafka Trigger 版本 1.3
 
-Rolling back loses no read position: when you unpublish a version 2 workflow, its consumer leaves the group and nothing keeps running in the background. Committed read positions stay on the broker, attached to the group ID, for as long as the broker keeps offsets for an empty group (seven days by default).
+回滚不会丢失读取位置：取消发布版本 2 工作流时，它的消费者会离开消费者组，后台也不会有任何东西继续运行。已提交的读取位置会保留在 broker 上并挂在消费者组 ID 下，只要 broker 还为一个空组保留 offset（默认 7 天）就一直存在。
 
-The editor has no control to change an existing node's version. If the original version 1 workflow still exists, unpublish the version 2 workflow, then publish the original again. Otherwise, use one of these paths. Prefer the first if you still have the export from step 1 of the switch. Use the second for a workflow that started on version 2 and has no version 1 export.
+编辑器没有更改现有节点版本的控制项。如果原始的版本 1 工作流还在，取消发布版本 2 工作流，然后重新发布原始工作流即可。否则，请使用以下路径之一。如果还留有切换步骤 1 导出的文件，优先用第一种；如果工作流一开始就是版本 2、没有版本 1 的导出文件，用第二种。
 
-* **Restore the export:** unpublish the version 2 workflow. Then import the file from step 1 of the switch into a new, empty workflow (**Workflow menu** > **Import JSON**), or restore the previous version from [workflow history](/build/manage-workflows/view-change-history/), if your plan keeps it. Re-select the Kafka credential if the import cleared it, then publish the restored workflow.
-* **Edit the workflow JSON:** unpublish the version 2 workflow and export it (**Workflow menu** > **Export JSON**). In a copy of the file, set `"typeVersion": 1.3` on the Kafka Trigger node and keep the same consumer group ID, then import the copy into a new, empty workflow. Re-select the Kafka credential if the import cleared it, then publish the restored workflow. A trigger you add from the Nodes panel is version 2, so adding a new trigger doesn't roll you back.
+* **恢复导出的文件**：取消发布版本 2 工作流。然后把切换步骤 1 中导出的文件导入一个全新的空工作流（**Workflow menu** > **Import JSON**），或者如果你的套餐保留了历史记录，从[工作流历史](/build/manage-workflows/view-change-history/)恢复上一个版本。如果导入清除了 Kafka 凭据，请重新选择，然后发布恢复后的工作流。
+* **编辑工作流 JSON**：取消发布版本 2 工作流并将其导出（**Workflow menu** > **Export JSON**）。在该文件的副本中，把 Kafka Trigger 节点的 `"typeVersion": 1.3` 设置好并保持相同的消费者组 ID，然后把副本导入一个全新的空工作流。如果导入清除了 Kafka 凭据，请重新选择，然后发布恢复后的工作流。从节点面板添加的触发器是版本 2，因此添加新触发器并不能让你回滚。
 
-What the consumer group does afterward depends on how you ran version 2:
+之后消费者组的行为取决于你运行版本 2 的方式：
 
-* If you ran both triggers side by side on separate group IDs, you don't need either path: unpublish or delete the version 2 workflow. Your original trigger was never affected.
-* If you migrated on a shared group ID, the rolled-back trigger rejoins the group and resumes at the committed position, including messages that arrived during the switch.
-* If you switched over on a new group ID, the rolled-back trigger delivers again the messages that version 2 already processed. The old group's read position didn't move while version 2 ran.
+* 如果你在独立的消费者组 ID 上并排运行了两个触发器，则两种路径都不需要：取消发布或删除版本 2 工作流即可。你的原始触发器从未受到影响。
+* 如果你迁移时共用一个消费者组 ID，回滚后的触发器会重新加入该组，并从已提交的位置继续，包括切换期间到达的消息。
+* 如果你在新的消费者组 ID 上切换，回滚后的触发器会重新投递版本 2 已经处理过的消息。版本 2 运行期间，旧组的读取位置没有移动。
 

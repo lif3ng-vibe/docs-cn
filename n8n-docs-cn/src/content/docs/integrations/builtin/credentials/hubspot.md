@@ -1,98 +1,98 @@
 ---
-title: "HubSpot credentials"
+title: "HubSpot 凭据"
 ---
 
 
-Documentation for HubSpot credentials. Use these credentials to authenticate HubSpot in n8n, a workflow automation platform.
+HubSpot 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 HubSpot 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [HubSpot](/integrations/builtin/app-nodes/n8n-nodes-base-hubspot/)
 * [HubSpot Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-hubspottrigger/)
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
-* Service key (recommended): Use with the [HubSpot](/integrations/builtin/app-nodes/n8n-nodes-base-hubspot/) node.
-* Developer API key: Use with the [HubSpot Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-hubspottrigger/) node.
-* OAuth2: Use with the [HubSpot](/integrations/builtin/app-nodes/n8n-nodes-base-hubspot/) node.
+* Service key（推荐）：配合 [HubSpot](/integrations/builtin/app-nodes/n8n-nodes-base-hubspot/) 节点使用。
+* Developer API key：配合 [HubSpot Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-hubspottrigger/) 节点使用。
+* OAuth2：配合 [HubSpot](/integrations/builtin/app-nodes/n8n-nodes-base-hubspot/) 节点使用。
 
 :::caution
-**API key deprecated**
+**API key 已弃用**
 
-HubSpot deprecated the regular **API Key** authentication method. The option still appears in n8n, but you should use the authentication methods listed above instead. If you have existing integrations using this API key method, refer to HubSpot's [Migrate an API key integration to a private app](https://web.archive.org/web/20240106022147/https://developers.hubspot.com/docs/api/migrate-an-api-key-integration-to-a-private-app) guide and set up a service key.
+HubSpot 已弃用常规的 **API Key** 身份验证方式。该选项仍会出现在 n8n 中，但请改用上面列出的身份验证方式。如果你有现成的集成正在使用这种 API key 方式，请参考 HubSpot 的 [Migrate an API key integration to a private app](https://web.archive.org/web/20240106022147/https://developers.hubspot.com/docs/api/migrate-an-api-key-integration-to-a-private-app) 指南，改设 service key。
 :::
 
 :::caution
-**UI based private apps are now legacy**
+**UI 创建的私有应用已转为旧版（legacy）**
 
-HubSpot has moved private apps created in the UI to legacy status. If you're using a private app access token from this type of app, HubSpot recommends using a service key instead. Refer to [HubSpot's Private Apps documentation](https://developers.hubspot.com/docs/apps/legacy-apps/private-apps/overview) for more information.
+HubSpot 已把在 UI 中创建的私有应用标记为旧版状态。如果你正在使用这类应用的 private app access token，HubSpot 建议改用 service key。更多信息参见 [HubSpot 的 Private Apps 文档](https://developers.hubspot.com/docs/apps/legacy-apps/private-apps/overview)。
 :::
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [HubSpot's API documentation](https://developers.hubspot.com/docs/api/overview) for more information about the service. The [HubSpot Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-hubspottrigger/) node uses the Webhooks API; refer to [HubSpot's Webhooks API documentation](https://developers.hubspot.com/docs/api-reference/webhooks-webhooks-v3/guide) for more information about that service.
+更多关于该服务的信息，参见 [HubSpot 的 API 文档](https://developers.hubspot.com/docs/api/overview)。[HubSpot Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-hubspottrigger/) 节点使用 Webhooks API；更多关于该 API 的信息，参见 [HubSpot 的 Webhooks API 文档](https://developers.hubspot.com/docs/api-reference/webhooks-webhooks-v3/guide)。
 
-## Using Service Key <a id="using-service-key"></a>
+## 使用 Service Key <a id="using-service-key"></a>
 
-To configure this credential, you'll need a [HubSpot](https://www.hubspot.com/) account with super admin access or Developer tools access permission, and:
+配置此凭据需要一个拥有超级管理员权限或 Developer tools 访问权限的 [HubSpot](https://www.hubspot.com/) 账户，以及：
 
-* A **Service Key**
+* 一个 **Service Key**
 
-To generate a service key:
+生成 service key 的步骤：
 
-1. In your HubSpot account, go to **Development** > **Keys** > **Service Keys**. (You can also find **Service Keys** under **Settings** > **Account Management** > **Integrations** > **Service Keys**.)
+1. 在你的 HubSpot 账户中进入 **Development** > **Keys** > **Service Keys**。（也可以在 **Settings** > **Account Management** > **Integrations** > **Service Keys** 下找到 **Service Keys**。）
 
-   ![The Service Keys page in HubSpot's Development menu](/img/WFpbi5wbmc-service_keys_main.png)
-2. Select **Create service key**.
+   ![HubSpot Development 菜单中的 Service Keys 页面](/img/WFpbi5wbmc-service_keys_main.png)
+2. 选择 **Create service key**。
 
-   ![The Create Service Key form with name and scopes fields](/img/YXRlLnBuZw-service_keys_create.png)
-3. Enter a descriptive **Name** for your key.
-4. Select **Add new scope** and choose the permissions your integration needs. Refer to [Required scopes for HubSpot node](#required-scopes-for-hubspot-node) for a list of recommended scopes.
-5. Select **Update** to confirm your scope selections.
-6. Select **Create**, then confirm in the dialog.
-7. Click on the new service key name to navigate to its details page, and select **Show** to reveal your key.
-8. Copy the key value using the copy button, and paste it as the **App Token** in your n8n credential.
+   ![包含 name 和 scopes 字段的 Create Service Key 表单](/img/YXRlLnBuZw-service_keys_create.png)
+3. 为 key 输入一个有描述性的 **Name**。
+4. 选择 **Add new scope**，勾选你的集成所需的权限。推荐 scope 列表参见 [HubSpot 节点所需 scope](#required-scopes-for-hubspot-node)。
+5. 选择 **Update** 确认 scope 选择。
+6. 选择 **Create**，然后在弹窗中确认。
+7. 点击新 service key 的名称进入其详情页，选择 **Show** 显示你的 key。
+8. 用复制按钮复制 key 值，作为 n8n 凭据中的 **App Token** 粘贴。
 
 :::note
-**Service keys in public beta**
+**Service key 处于公开测试阶段**
 
-Service keys are currently in public beta and subject to change. Refer to [HubSpot's Service Keys documentation](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/account-service-keys) for the latest information.
+Service key 目前处于公开测试（public beta）阶段，可能会有变化。最新信息参见 [HubSpot 的 Service Keys 文档](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/account-service-keys)。
 :::
 
-## Using Developer API key <a id="using-developer-api-key"></a>
+## 使用 Developer API key <a id="using-developer-api-key"></a>
 
-To configure this credential, you'll need a [HubSpot developer](https://developers.hubspot.com/) account and:
+配置此凭据需要一个 [HubSpot developer](https://developers.hubspot.com/) 账户，以及：
 
-* A **Client ID**: Generated once you create a public app.
-* A **Client Secret**: Generated once you create a public app.
-* A **Developer API Key**: Generated from your Developer Apps dashboard.
-* An **App ID**: Generated once you create a public app.
+* 一个 **Client ID**：创建 public app 后生成。
+* 一个 **Client Secret**：创建 public app 后生成。
+* 一个 **Developer API Key**：从你的 Developer Apps 仪表盘生成。
+* 一个 **App ID**：创建 public app 后生成。
 
-To create the public app and set up the credential:
+创建 public app 并设置凭据的步骤：
 
-1. Log into your [HubSpot app developer account](https://developers.hubspot.com/).
-2. Select **Apps** from the main navigation bar.
-3. Select **Get HubSpot API key**. You may need to select the option to **Show key**.
-4. Copy the key and enter it in n8n as the **Developer API Key**.
-5. Still on the HubSpot **Apps** page, select **Create app**.
-6. On the **App Info** tab, add an **App name**, **Description**, **Logo**, and any support contact info you want to provide. Anyone encountering the app would see these.
-7. Open the **Auth** tab.
-8. Copy the **App ID** and enter it in n8n.
-9. Copy the **Client ID** and enter it in n8n.
-10. Copy the **Client Secret** and enter it in n8n.
-11. In the **Scopes** section, select **Add new scope**.
-12. Add all the scopes listed in [Required scopes for HubSpot Trigger node](#required-scopes-for-hubspot-trigger-node) to your app.
-13. Select **Update**.
-14. Copy the n8n **OAuth Redirect URL** and enter it as the **Redirect URL** in your HubSpot app.
-15. Select **Create app** to finish creating the HubSpot app.
+1. 登录你的 [HubSpot app developer 账户](https://developers.hubspot.com/)。
+2. 在主导航栏选择 **Apps**。
+3. 选择 **Get HubSpot API key**。可能需要选择 **Show key** 选项。
+4. 复制该 key，作为 **Developer API Key** 填入 n8n。
+5. 仍在 HubSpot 的 **Apps** 页面，选择 **Create app**。
+6. 在 **App Info** 标签页，填写 **App name**、**Description**、**Logo**，以及你想提供的任何支持联系方式。接触到该应用的人都会看到这些信息。
+7. 打开 **Auth** 标签页。
+8. 复制 **App ID** 并填入 n8n。
+9. 复制 **Client ID** 并填入 n8n。
+10. 复制 **Client Secret** 并填入 n8n。
+11. 在 **Scopes** 部分选择 **Add new scope**。
+12. 把 [HubSpot Trigger 节点所需 scope](#required-scopes-for-hubspot-trigger-node) 中列出的全部 scope 添加到你的应用。
+13. 选择 **Update**。
+14. 复制 n8n 的 **OAuth Redirect URL**，作为 **Redirect URL** 填入你的 HubSpot 应用。
+15. 选择 **Create app** 完成 HubSpot 应用的创建。
 
-Refer to the [HubSpot Public Apps documentation](https://developers.hubspot.com/docs/apps/legacy-apps/public-apps/overview) for more detailed instructions.
+更详细的步骤参见 [HubSpot Public Apps 文档](https://developers.hubspot.com/docs/apps/legacy-apps/public-apps/overview)。
 
-### Required scopes for HubSpot Trigger node <a id="required-scopes-for-hubspot-trigger-node"></a>
+### HubSpot Trigger 节点所需 scope <a id="required-scopes-for-hubspot-trigger-node"></a>
 
-If you're creating an app for use with the [HubSpot Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-hubspottrigger/) node, n8n recommends starting with these scopes:
+如果你创建的应用要配合 [HubSpot Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-hubspottrigger/) 节点使用，n8n 建议从以下 scope 开始：
 
-| **Element** | **Object**        | **Permission** | **Scope name**               |
+| **元素** | **对象**          | **权限** | **Scope 名称**               |
 | ----------- | ----------------- | -------------- | ---------------------------- |
 | n/a         | n/a               | n/a            | `oauth`                      |
 | CRM         | Companies         | Read           | `crm.objects.companies.read` |
@@ -102,37 +102,37 @@ If you're creating an app for use with the [HubSpot Trigger](/integrations/built
 | CRM         | Deals             | Read           | `crm.objects.deals.read`     |
 | CRM         | Deals schemas     | Read           | `crm.schemas.deals.read`     |
 
-## Using OAuth2 <a id="using-oauth2"></a>
+## 使用 OAuth2 <a id="using-oauth2"></a>
 
 :::note
-**Note for n8n Cloud users**
+**n8n Cloud 用户须知**
 
-n8n Cloud users don't need to provide connection details. Select **Connect my account** to connect through your browser.
+n8n Cloud 用户无需提供连接详情。选择 **Connect my account** 即可通过浏览器连接。
 :::
 
-If you're [self-hosting](/deploy/host-n8n/) n8n, you'll need to configure OAuth2 from scratch by creating a new public app:
+如果你是[自托管](/deploy/host-n8n/) n8n，则需要通过创建新的 public app 来从零配置 OAuth2：
 
-1. Log into your [HubSpot app developer account](https://developers.hubspot.com/).
-2. Select **Apps** from the main navigation bar.
-3. Select **Create app**.
-4. On the **App Info** tab, add an **App name**, **Description**, **Logo**, and any support contact info you want to provide. Anyone encountering the app would see these.
-5. Open the **Auth** tab.
-6. Copy the **App ID** and enter it in n8n.
-7. Copy the **Client ID** and enter it in n8n.
-8. Copy the **Client Secret** and enter it in n8n.
-9. In the **Scopes** section, select **Add new scope**.
-10. Add all the scopes listed in [Required scopes for HubSpot node](#required-scopes-for-hubspot-node) to your app.
-11. Select **Update**.
-12. Copy the n8n **OAuth Redirect URL** and enter it as the **Redirect URL** in your HubSpot app.
-13. Select **Create app** to finish creating the HubSpot app.
+1. 登录你的 [HubSpot app developer 账户](https://developers.hubspot.com/)。
+2. 在主导航栏选择 **Apps**。
+3. 选择 **Create app**。
+4. 在 **App Info** 标签页，填写 **App name**、**Description**、**Logo**，以及你想提供的任何支持联系方式。接触到该应用的人都会看到这些信息。
+5. 打开 **Auth** 标签页。
+6. 复制 **App ID** 并填入 n8n。
+7. 复制 **Client ID** 并填入 n8n。
+8. 复制 **Client Secret** 并填入 n8n。
+9. 在 **Scopes** 部分选择 **Add new scope**。
+10. 把 [HubSpot 节点所需 scope](#required-scopes-for-hubspot-node) 中列出的全部 scope 添加到你的应用。
+11. 选择 **Update**。
+12. 复制 n8n 的 **OAuth Redirect URL**，作为 **Redirect URL** 填入你的 HubSpot 应用。
+13. 选择 **Create app** 完成 HubSpot 应用的创建。
 
-Refer to the [HubSpot Public Apps documentation](https://developers.hubspot.com/docs/apps/legacy-apps/public-apps/overview) for more detailed instructions. If you need more detail on what's happening in the OAuth web flow, refer to the [HubSpot Working with OAuth documentation](https://developers.hubspot.com/docs/apps/legacy-apps/authentication/working-with-oauth).
+更详细的步骤参见 [HubSpot Public Apps 文档](https://developers.hubspot.com/docs/apps/legacy-apps/public-apps/overview)。想更深入了解 OAuth web 流程中的细节，参见 [HubSpot Working with OAuth 文档](https://developers.hubspot.com/docs/apps/legacy-apps/authentication/working-with-oauth)。
 
-## Required scopes for HubSpot node <a id="required-scopes-for-hubspot-node"></a>
+## HubSpot 节点所需 scope <a id="required-scopes-for-hubspot-node"></a>
 
-If you're creating an app for use with the [HubSpot](/integrations/builtin/app-nodes/n8n-nodes-base-hubspot/) node, n8n recommends starting with these scopes:
+如果你创建的应用要配合 [HubSpot](/integrations/builtin/app-nodes/n8n-nodes-base-hubspot/) 节点使用，n8n 建议从以下 scope 开始：
 
-| **Element** | **Object**        | **Permission**       | **Scope name(s)**                                                                          |
+| **元素** | **对象**          | **权限**             | **Scope 名称**                                                                             |
 | ----------- | ----------------- | -------------------- | ------------------------------------------------------------------------------------------ |
 | n/a         | n/a               | n/a                  | `oauth`                                                                                    |
 | n/a         | n/a               | n/a                  | `forms`                                                                                    |
@@ -145,4 +145,3 @@ If you're creating an app for use with the [HubSpot](/integrations/builtin/app-n
 | CRM         | Deals schemas     | Read                 | `crm.schemas.deals.read`                                                                   |
 | CRM         | Owners            | Read                 | `crm.objects.owners.read`                                                                  |
 | CRM         | Lists             | Write                | `crm.lists.write`                                                                          |
-

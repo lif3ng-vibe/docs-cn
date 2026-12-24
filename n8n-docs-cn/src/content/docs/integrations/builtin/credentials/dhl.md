@@ -1,40 +1,40 @@
 ---
-title: "DHL credentials"
+title: "DHL 凭据"
 ---
 
 
-Documentation for DHL credentials. Use these credentials to authenticate DHL in n8n, a workflow automation platform.
+DHL 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 DHL 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [DHL](/integrations/builtin/app-nodes/n8n-nodes-base-dhl/)
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [DHL's Developer documentation](https://support-developer.dhl.com/support/home) for more information about the service.
+更多关于该服务的信息，参见 [DHL 的 Developer 文档](https://support-developer.dhl.com/support/home)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need a [DHL Developer](https://developer.dhl.com/user/register) account and:
+要配置此凭据，你需要一个 [DHL Developer](https://developer.dhl.com/user/register) 账户，以及：
 
-* An **API Key**
+* 一个 **API Key**
 
-To get an API key, create an app:
+获取 API key 需要先创建一个 app：
 
-1. In the DHL Developer portal, select the user icon to open your [User Apps](https://developer.dhl.com/user/apps).
-2. Select **+ Create App**.
-3. Enter an **App name**, like `n8n integration`.
-4. Enter a **Machine name**, like `n8n_integration`.
-5. In **SELECT APIs**, select **Shipment Tracking - Unified**. The API is added to the **Add API to app** section.
-6. In the **Add API to app** section, select the **+** next to the **Shipment Tracking - Unified** API.
-7. Select **Create App**. The **Apps** page opens, displaying the app you just created.
-8. Select the app you just created to view its details.
-9. Select **Show key** next to **API Key**.
-10. Copy the **API Key** and enter it in your n8n credential.
+1. 在 DHL Developer 门户中，选择用户图标打开你的 [User Apps](https://developer.dhl.com/user/apps) 页面。
+2. 选择 **+ Create App**。
+3. 输入一个 **App name**，例如 `n8n integration`。
+4. 输入一个 **Machine name**，例如 `n8n_integration`。
+5. 在 **SELECT APIs** 中选择 **Shipment Tracking - Unified**。该 API 会被添加到 **Add API to app** 部分。
+6. 在 **Add API to app** 部分中，选择 **Shipment Tracking - Unified** API 旁边的 **+**。
+7. 选择 **Create App**。页面会打开 **Apps** 页，显示你刚创建的 app。
+8. 选择你刚创建的 app 查看其详情。
+9. 选择 **API Key** 旁边的 **Show key**。
+10. 复制该 **API Key**，填入你的 n8n 凭据。
 
-Refer to [How to create an app?](https://support-developer.dhl.com/support/solutions/articles/47001177011-how-to-create-an-app-) for more information.
+更多信息参见 [How to create an app?](https://support-developer.dhl.com/support/solutions/articles/47001177011-how-to-create-an-app-)。
 

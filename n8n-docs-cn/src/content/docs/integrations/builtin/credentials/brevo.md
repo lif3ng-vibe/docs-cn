@@ -1,30 +1,29 @@
 ---
-title: "Brevo credentials"
+title: "Brevo 凭据"
 ---
 
 
-Documentation for Brevo credentials. Use these credentials to authenticate Brevo in n8n, a workflow automation platform.
+Brevo 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Brevo 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
-* [Brevo node](/integrations/builtin/app-nodes/n8n-nodes-base-brevo/)
-* [Brevo Trigger node](/integrations/builtin/trigger-nodes/n8n-nodes-base-brevotrigger/)
+* [Brevo 节点](/integrations/builtin/app-nodes/n8n-nodes-base-brevo/)
+* [Brevo Trigger 节点](/integrations/builtin/trigger-nodes/n8n-nodes-base-brevotrigger/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Brevo](https://www.brevo.com/) developer account.
+创建一个 [Brevo](https://www.brevo.com/) 开发者账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Brevo's API documentation](https://developers.brevo.com/docs/api-key-authentication) for more information about authenticating with the service.
+使用该服务进行身份验证的更多信息，参见 [Brevo 的 API 文档](https://developers.brevo.com/docs/api-key-authentication)。
 
 ## API key <a id="api-key"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* An **API Key**: Refer to the [Brevo API Quick Start documentation](https://developers.brevo.com/docs/getting-started#quick-start) for instructions on creating a new API key.
-
+* 一个 **API Key**：创建新 API key 的操作说明参见 [Brevo API Quick Start 文档](https://developers.brevo.com/docs/getting-started#quick-start)。

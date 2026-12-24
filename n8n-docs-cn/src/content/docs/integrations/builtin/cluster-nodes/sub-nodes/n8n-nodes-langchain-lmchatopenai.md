@@ -3,150 +3,149 @@ title: "OpenAI Chat Model"
 ---
 
 
-Learn how to use the OpenAI Chat Model node in n8n. Follow technical documentation to integrate OpenAI Chat Model node into your workflows.
+了解如何在 n8n 中使用 OpenAI Chat Model 节点。参考技术文档，把 OpenAI Chat Model 节点集成到你的工作流中。
 
 :::note
-On n8n Cloud, you can use the OpenAI Chat Model node with [Gateway credits](/deploy/use-n8n-cloud/gateway-credits/) instead of your own OpenAI API key. Select **Use Gateway credits** in the node's credential field to run the node without an OpenAI account.
+在 n8n Cloud 上，你可以使用[网关额度（Gateway credits）](/deploy/use-n8n-cloud/gateway-credits/)来运行 OpenAI Chat Model 节点，而不必使用自己的 OpenAI API 密钥。在节点的凭据字段中选择 **Use Gateway credits**，即可在没有 OpenAI 账户的情况下运行该节点。
 :::
 
-Use the OpenAI Chat Model node to use OpenAI's chat models with conversational agents[^1].
+用 OpenAI Chat Model 节点，把 OpenAI 的聊天模型接入对话智能体[^1]。
 
-On this page, you'll find the node parameters for the OpenAI Chat Model node and links to more resources.
+本页列出 OpenAI Chat Model 节点的节点参数，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [OpenAI credentials documentation](/integrations/builtin/credentials/openai/) for authentication information for this node.
+本节点的身份验证信息参见 [OpenAI 凭据文档](/integrations/builtin/credentials/openai/)。
 :::
 
 :::note
-**Parameter resolution in sub-nodes**
+**子节点中的参数解析**
 
-Sub-nodes behave differently to other nodes when processing multiple items using an expression.
+在处理多个条目时，子节点使用表达式的方式与其他节点不同。
 
-Most nodes, including root nodes, take any number of items as input, process these items, and output the results. You can use expressions to refer to input items, and the node resolves the expression for each item in turn. For example, given an input of five `name` values, the expression `{{ $json.name }}` resolves to each name in turn.
+大多数节点（包括根节点）接受任意数量的条目作为输入，逐个处理这些条目并输出结果。你可以用表达式引用输入条目，节点会依次为每个条目解析表达式。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 会依次解析为每个名称。
 
-In sub-nodes, the expression always resolves to the first item. For example, given an input of five `name` values, the expression `{{ $json.name }}` always resolves to the first name.
+而在子节点中，表达式始终解析为第一个条目。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 始终解析为第一个名称。
 :::
 
-## Node parameters <a id="node-parameters"></a>
+## 节点参数 <a id="node-parameters"></a>
 
 ### Model <a id="model"></a>
 
-Select the model to use to generate the completion.
+选择用于生成补全内容的模型。
 
-n8n dynamically loads models from OpenAI, and you'll only see the models available to your account.
+n8n 会从 OpenAI 动态加载模型，你只会看到自己账户可用的模型。
 
 ### Use Responses API <a id="use-responses-api"></a>
 
-OpenAI provides two endpoints for generating output from a model:
+OpenAI 提供两个从模型生成输出的端点：
 
-* **Chat Completions**: The Chat Completions API endpoint generates a model response from a list of messages that comprise a conversation. The API requires the user to handle conversation state manually, for example by adding a [Simple Memory](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-memorybufferwindow/) subnode. For new projects, OpenAI recommends to use the Responses API.
-* **Responses**: The Responses API is an agentic loop, allowing the model to call multiple built-in tools within the span of one API request. It also supports persistent conversations by passing a `conversation_id`.
+* **Chat Completions**：Chat Completions API 端点根据组成对话的消息列表生成模型响应。该 API 要求用户手动处理会话状态，例如添加一个 [Simple Memory](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-memorybufferwindow/) 子节点。对于新项目，OpenAI 建议使用 Responses API。
+* **Responses**：Responses API 是一个智能体循环，允许模型在一次 API 请求内调用多个内置工具。它还支持通过传入 `conversation_id` 来维持持久会话。
 
-Toggle to **Use Responses API** if you want the model to generate output using the Responses API. Otherwise, the OpenAI Chat Model node will default to using the Chat Completions API.
+如果你想让模型使用 Responses API 生成输出，请切换到 **Use Responses API**。否则，OpenAI Chat Model 节点默认使用 Chat Completions API。
 
-Refer to the OpenAI documentation for a [comparison of the Chat Completions and Responses APIs](https://platform.openai.com/docs/guides/migrate-to-responses).
+关于 [Chat Completions 与 Responses API 的对比](https://platform.openai.com/docs/guides/migrate-to-responses)，参见 OpenAI 文档。
 
 ### Built-in Tools <a id="built-in-tools"></a>
 
-The OpenAI Responses API provides a range of [built-in tools](https://platform.openai.com/docs/guides/tools) to enrich the model's response. Toggle to **Use Responses API** if you want the model to have access to the following built-in tools:
+OpenAI Responses API 提供一系列[内置工具](https://platform.openai.com/docs/guides/tools)，用于丰富模型的响应。如果你想让模型访问以下内置工具，请切换到 **Use Responses API**：
 
-* **Web Search**: Allows models to search the web for the latest information before generating a response.
-* **File Search**: Allow models to search your knowledgebase from previously uploaded files for relevant information before generating a response. Refer to the [OpenAI documentation](https://platform.openai.com/docs/guides/tools-file-search) for more information.
-* **Code Interpreter**: Allows models to write and run Python code in a sandboxed environment.
+* **Web Search**：允许模型在生成响应前搜索网络以获取最新信息。
+* **File Search**：允许模型在生成响应前，从之前上传的文件中搜索知识库里的相关信息。更多信息参见 [OpenAI 文档](https://platform.openai.com/docs/guides/tools-file-search)。
+* **Code Interpreter**：允许模型在沙箱环境中编写并运行 Python 代码。
 
 :::note
-**Use with AI Agent node**
+**与 AI Agent 节点配合使用**
 
-Built-in tools are only supported when using the OpenAI Chat Model node in combination with the AI Agent node. Built-in tools aren't available when using the OpenAI Chat Model node in combination with a Basic LLM Chain node, for example.
+只有把 OpenAI Chat Model 节点与 AI Agent 节点结合使用时，才支持内置工具。例如，把 OpenAI Chat Model 节点与 Basic LLM Chain 节点结合使用时，内置工具不可用。
 :::
 
-## Node options <a id="node-options"></a>
+## 节点选项 <a id="node-options"></a>
 
-Use these options to further refine the node's behavior. The following options are available whether you use the Responses API to generate model output or not.
+用这些选项进一步细化节点的行为。无论你是否使用 Responses API 生成模型输出，以下选项都可用。
 
 ### Frequency Penalty <a id="frequency-penalty"></a>
 
-Use this option to control the chances of the model repeating itself. Higher values reduce the chance of the model repeating itself.
+用此选项控制模型重复自己的几率。值越高，模型重复自己的可能性越小。
 
 ### Maximum Number of Tokens <a id="maximum-number-of-tokens"></a>
 
-Enter the maximum number of tokens used, which sets the completion length.
+输入使用的最大 token 数，它决定补全内容的长度。
 
 ### Presence Penalty <a id="presence-penalty"></a>
 
-Use this option to control the chances of the model talking about new topics. Higher values increase the chance of the model talking about new topics.
+用此选项控制模型谈论新话题的几率。值越高，模型谈论新话题的可能性越大。
 
 ### Sampling Temperature <a id="sampling-temperature"></a>
 
-Use this option to control the randomness of the sampling process. A higher temperature creates more diverse sampling, but increases the risk of hallucinations.
+用此选项控制采样过程的随机性。温度越高，采样越多样，但产生幻觉的风险也越大。
 
 ### Timeout <a id="timeout"></a>
 
-Enter the maximum request time in milliseconds.
+输入单个请求的最长时间，单位毫秒。
 
 ### Max Retries <a id="max-retries"></a>
 
-Enter the maximum number of times to retry a request.
+输入请求的最大重试次数。
 
 ### Top P <a id="top-p"></a>
 
-Use this option to set the probability the completion should use. Use a lower value to ignore less probable options.
+用此选项设置补全内容采用的概率。取较低值可忽略可能性较低的选项。
 
-## Additional node options (Responses API only) <a id="additional-node-options-responses-api-only"></a>
+## 附加节点选项（仅限 Responses API） <a id="additional-node-options-responses-api-only"></a>
 
-The following, additional options are available when toggling to **Use Responses API**.
+切换到 **Use Responses API** 后，以下附加选项可用。
 
 ### Conversation ID <a id="conversation-id"></a>
 
-The conversation that this response belongs to. Input items and output items from this response are automatically added to this conversation after this response completes.
+此响应所属的会话。本次响应完成后，来自此响应的输入条目和输出条目会自动添加到该会话中。
 
 ### Prompt Cache Key <a id="prompt-cache-key"></a>
 
-Use this key for caching similar requests to optimize cache hit rates.
+用此键缓存相似的请求，以优化缓存命中率。
 
 ### Safety Identifier <a id="safety-identifier"></a>
 
-Apply an identifier to track users who may violate usage policies.
+应用一个标识符，用于追踪可能违反使用政策的用户。
 
 ### Service Tier <a id="service-tier"></a>
 
-Select the service tier that fits your needs: Auto, Flex, Default, or Priority.
+选择适合你需求的服务层级：Auto、Flex、Default 或 Priority。
 
 ### Metadata <a id="metadata"></a>
 
-A set of key-value pairs for storing structured information. You can attach up to 16 pairs to an object, which is useful for adding custom data that can be used for searching by the API or in the dashboard.
+一组用于存储结构化信息的键值对。你可以为一个对象附加最多 16 对键值，适合添加自定义数据，供 API 或仪表盘搜索使用。
 
 ### Top Logprobs <a id="top-logprobs"></a>
 
-Define an integer between 0 and 20 specifying the number of most likely tokens to return at each token position, each with an associated log probability.
+定义一个 0 到 20 之间的整数，指定在每个 token 位置返回最可能的 token 数量，每个 token 都附带相应的对数概率。
 
 ### Output Format <a id="output-format"></a>
 
-Choose a response format: Text, JSON Schema, or JSON Object. Use of JSON Schema is recommended, if you want to receive data in JSON format.
+选择响应格式：Text、JSON Schema 或 JSON Object。如果你想接收 JSON 格式的数据，建议使用 JSON Schema。
 
 ### Prompt <a id="prompt"></a>
 
-Configure the prompt filled with a unique ID, its version, and substitutable variables. Prompts are configured through the OpenAI dashboard.
+配置包含唯一 ID、其版本和可替换变量的提示词。提示词通过 OpenAI 仪表盘配置。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse n8n-nodes-langchain.lmchatopenai integration templates](https://n8n.io/integrations/openai-chat-model) or [search all templates](https://n8n.io/workflows/)
+[浏览 n8n-nodes-langchain.lmchatopenai 集成模板](https://n8n.io/integrations/openai-chat-model)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [LangChain's OpenAI documentation](https://docs.langchain.com/oss/javascript/integrations/chat/openai) for more information about the service.
+更多关于该服务的信息，参见 [LangChain 的 OpenAI 文档](https://docs.langchain.com/oss/javascript/integrations/chat/openai)。
 
-Refer to [OpenAI documentation](https://platform.openai.com/docs/api-reference/responses/create) for more information about the parameters.
+关于这些参数的更多信息，参见 [OpenAI 文档](https://platform.openai.com/docs/api-reference/responses/create)。
 
-To reach an OpenAI-compatible gateway or proxy rather than OpenAI itself, use the [Custom Endpoint Chat Model](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatcustomendpoint/) node, which supports login methods this node can't send.
+如果你要连接的是 OpenAI 兼容的网关或代理而不是 OpenAI 本身，请使用 [Custom Endpoint Chat Model](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatcustomendpoint/) 节点，它支持此节点无法发送的登录方式。
 
-View n8n's [Advanced AI](/build/integrate-ai/) documentation.
+查看 n8n 的 [Advanced AI](/build/integrate-ai/) 文档。
 
-## Common issues <a id="common-issues"></a>
+## 常见问题 <a id="common-issues"></a>
 
-For common questions or issues and suggested solutions, refer to [Common issues](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatopenai/common-issues/).
+常见问题及建议的解决方法，参见[常见问题](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatopenai/common-issues/)。
 
-[^1]: AI agents are artificial intelligence systems capable of responding to requests, making decisions, and performing real-world tasks for users. They use large language models (LLMs) to interpret user input and make decisions about how to best process requests using the information and resources they have available.
-
+[^1]: AI 智能体是能够响应请求、做出决策并为用户执行实际任务的人工智能系统。它们使用大语言模型（LLM）来理解用户输入，并根据自己掌握的信息和资源，决定如何最佳地处理请求。

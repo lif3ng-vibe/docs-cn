@@ -1,59 +1,58 @@
 ---
-title: "Mattermost credentials"
+title: "Mattermost 凭据"
 ---
 
 
-Documentation for Mattermost credentials. Use these credentials to authenticate Mattermost in n8n, a workflow automation platform.
+Mattermost 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Mattermost 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Mattermost](/integrations/builtin/app-nodes/n8n-nodes-base-mattermost/)
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API access token
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Mattermost's API documentation](https://api.mattermost.com/) for more information about the service.
+更多关于该服务的信息，参见 [Mattermost 的 API 文档](https://api.mattermost.com/)。
 
-## Using API access token <a id="using-api-access-token"></a>
+## 使用 API access token <a id="using-api-access-token"></a>
 
-To configure this credential, you'll need a [Mattermost](https://www.mattermost.com/) account and:
+配置此凭据需要一个 [Mattermost](https://www.mattermost.com/) 账户，以及：
 
-* A personal **Access Token**
-* Your Mattermost **Base URL**.
+* 一个个人 **Access Token**
+* 你的 Mattermost **Base URL**。
 
-To set it up:
+设置步骤：
 
-1. In Mattermost, go to **Profile > Security > Personal Access Tokens**.<br>
+1. 在 Mattermost 中进入 **Profile > Security > Personal Access Tokens**。<br>
 
-   <div data-gb-custom-block data-tag="hint" data-style="warning" class="hint hint-warning"><p><strong>No Personal Access Tokens option</strong></p><p>If you don't see the Personal Access Tokens option, refer to the troubleshooting steps in <a href="#enable-personal-access-tokens">Enable personal access tokens</a> below.</p></div>
-2. Select **Create Token**.
-3. Enter a **Token description**, like `n8n integration`.
-4. Select **Save**.
-5. Copy the **Token ID** and enter it as the **Access Token** in your n8n credential.
-6. Enter your Mattermost URL as the **Base URL**.
-7. By default, n8n connects only if SSL certificate validation succeeds. To connect even if SSL certificate validation fails, turn on **Ignore SSL Issues**.
+   <div data-gb-custom-block data-tag="hint" data-style="warning" class="hint hint-warning"><p><strong>没有 Personal Access Tokens 选项</strong></p><p>如果看不到 Personal Access Tokens 选项，请参考下方<a href="#enable-personal-access-tokens">启用 personal access token</a> 中的故障排查步骤。</p></div>
+2. 选择 **Create Token**。
+3. 输入一个 **Token description**，例如 `n8n integration`。
+4. 选择 **Save**。
+5. 复制 **Token ID**，作为 n8n 凭据中的 **Access Token** 填入。
+6. 把你的 Mattermost URL 填入 **Base URL**。
+7. 默认情况下，只有 SSL 证书校验成功时 n8n 才会连接。即使 SSL 证书校验失败也要连接的话，请打开 **Ignore SSL Issues**。
 
-Refer to the Mattermost [Personal access tokens documentation](https://developers.mattermost.com/integrate/reference/personal-access-token/) for more information.
+更多信息参见 Mattermost 的 [Personal access tokens 文档](https://developers.mattermost.com/integrate/reference/personal-access-token/)。
 
-## Enable personal access tokens <a id="enable-personal-access-tokens"></a>
+## 启用 personal access token <a id="enable-personal-access-tokens"></a>
 
-Not seeing the **Personal Access Tokens** option has two possible causes:
+看不到 **Personal Access Tokens** 选项有两种可能原因：
 
-* Mattermost doesn't have the personal access tokens integration enabled.
-* You're trying to generate a personal access token as a non-admin user who doesn't have permission to generate personal access tokens.
+* Mattermost 未启用 personal access token 集成。
+* 你在尝试以无权限生成 personal access token 的非管理员用户身份生成该 token。
 
-To identify the root cause and resolve it:
+定位原因并解决的步骤：
 
-1. Log in to Mattermost as an admin.
-2. Go to **System Console > Integrations > Integration Management**.
-3. Confirm that **Enable personal access tokens** is set to **true**. If it's not, change.
-4. Go to **System Console > User Management > Users**.
-5. Search for the user account you want to allow to generate personal access tokens.
-6. Select the **Actions** dropdown for the user and select **Manage roles**.
-7. Check the box for **Allow this account to generate personal access tokens** and **Save**.
+1. 以管理员身份登录 Mattermost。
+2. 进入 **System Console > Integrations > Integration Management**。
+3. 确认 **Enable personal access tokens** 已设为 **true**。如果没有，改过来。
+4. 进入 **System Console > User Management > Users**。
+5. 搜索你希望允许生成 personal access token 的用户账户。
+6. 打开该用户的 **Actions** 下拉菜单，选择 **Manage roles**。
+7. 勾选 **Allow this account to generate personal access tokens**，然后选择 **Save**。
 
-Refer to the Mattermost [Personal access tokens documentation](https://developers.mattermost.com/integrate/reference/personal-access-token/) for more information.
-
+更多信息参见 Mattermost 的 [Personal access tokens 文档](https://developers.mattermost.com/integrate/reference/personal-access-token/)。

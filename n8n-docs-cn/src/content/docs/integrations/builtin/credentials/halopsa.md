@@ -1,40 +1,39 @@
 ---
-title: "HaloPSA credentials"
+title: "HaloPSA 凭据"
 ---
 
 
-Documentation for HaloPSA credentials. Use these credentials to authenticate HaloPSA in n8n, a workflow automation platform.
+HaloPSA 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 HaloPSA 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [HaloPSA](/integrations/builtin/app-nodes/n8n-nodes-base-halopsa/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [HaloPSA](https://halopsa.com/) account.
+创建一个 [HaloPSA](https://halopsa.com/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [HaloPSA's API documentation](https://usehalo.com/halopsa/guides/1823/) for more information about the service.
+更多关于该服务的信息，参见 [HaloPSA 的 API 文档](https://usehalo.com/halopsa/guides/1823/)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* To select your **Hosting Type**:
-  * **On Premise Solution**: Choose this option if you're hosting the Halo application on your own server
-  * **Hosted Solution Of Halo**: Choose this option if your application is hosted by Halo. If this option is selected, you'll need to provide your **Tenant**.
-* The **HaloPSA Authorisation Server URL**: Your Authorisation Server URL is displayed within HaloPSA in **Configuration > Integrations > Halo API** in [API Details](https://www.usehalo.com/guides/1737).
-* The **Resource Server** URL: Your Resource Server is displayed within HaloPSA in **Configuration > Integrations > Halo API** in [API Details](https://www.usehalo.com/guides/1737).
-* A **Client ID**: Obtained by registering the application in the Halo API settings. Refer to [HaloPSA's Authorisation documentation](https://usehalo.com/halopsa/guides/1823/) for detailed instructions. n8n recommends using these settings:
-  * Choose `Client Credentials` as your **Authentication Method**.
-  * Use the `all` permission.
-* A **Client Secret**: Obtained by registering the application in the Halo API settings.
-* Your **Tenant** name: If **Hosted Solution of Halo** is selected as the **Hosting Type**, you must provide your tenant name. Your tenant name is displayed within HaloPSA in **Configuration > Integrations > Halo API** in [API Details](https://www.usehalo.com/guides/1737).
+* 选择你的 **Hosting Type**：
+  * **On Premise Solution**：如果你在自己的服务器上托管 Halo 应用，选这一项
+  * **Hosted Solution Of Halo**：如果你的应用由 Halo 托管，选这一项。选择此项时需要提供你的 **Tenant**。
+* **HaloPSA Authorisation Server URL**：Authorisation Server URL 显示在 HaloPSA 的 **Configuration > Integrations > Halo API** 中的 [API Details](https://www.usehalo.com/guides/1737) 里。
+* **Resource Server** URL：Resource Server 显示在 HaloPSA 的 **Configuration > Integrations > Halo API** 中的 [API Details](https://www.usehalo.com/guides/1737) 里。
+* 一个 **Client ID**：在 Halo API 设置中注册应用后获得。详细步骤参见 [HaloPSA 的 Authorisation 文档](https://usehalo.com/halopsa/guides/1823/)。n8n 建议使用以下设置：
+  * 选择 `Client Credentials` 作为 **Authentication Method**。
+  * 使用 `all` 权限。
+* 一个 **Client Secret**：在 Halo API 设置中注册应用后获得。
+* 你的 **Tenant** 名称：如果 **Hosting Type** 选择 **Hosted Solution of Halo**，则必须提供租户名称。租户名称显示在 HaloPSA 的 **Configuration > Integrations > Halo API** 中的 [API Details](https://www.usehalo.com/guides/1737) 里。
 
-HaloPSA uses both the application permissions and the agent's permissions to determine API access.
-
+HaloPSA 会同时使用应用权限和 agent 权限来决定 API 访问权限。

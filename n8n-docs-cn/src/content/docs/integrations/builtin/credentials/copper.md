@@ -1,31 +1,31 @@
 ---
-title: "Copper credentials"
+title: "Copper 凭据"
 ---
 
 
-Documentation for Copper credentials. Use these credentials to authenticate Copper in n8n, a workflow automation platform.
+Copper 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Copper 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Copper](/integrations/builtin/app-nodes/n8n-nodes-base-copper/)
 * [Copper Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-coppertrigger/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Copper](https://www.copper.com/) account at the **Professional** or **Business** plan level.
+在 **Professional** 或 **Business** 套餐级别创建一个 [Copper](https://www.copper.com/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Copper's API documentation](https://developer.copper.com/) for more information about the service.
+更多关于该服务的信息，参见 [Copper 的 API 文档](https://developer.copper.com/)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* An **API Key**: Refer to the [Copper Generating an API key documentation](https://support.copper.com/en/articles/8823347-generating-an-api-key) for information on generating an API key.
-* An **Email** address: Use the API key creator's email address
+* 一个 **API Key**：生成 API key 的详细说明参见 [Copper 生成 API key 文档](https://support.copper.com/en/articles/8823347-generating-an-api-key)。
+* 一个 **Email** 地址：使用创建该 API key 的邮箱地址。
 

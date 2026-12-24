@@ -3,34 +3,34 @@ title: "Google"
 ---
 
 
-Documentation for Google credentials. Use these credentials to authenticate with Google in n8n.
+Google 凭据的文档。在 n8n 中使用这些凭据完成 Google 的身份验证。
 
-This section contains:
+本部分包含：
 
-* [OAuth2 single service](/integrations/builtin/credentials/google/oauth-single-service/): Create an OAuth2 credential for a specific service node, such as the Gmail node. Two options exist:
-  * [Managed OAuth2](/integrations/builtin/credentials/google/oauth-single-service/#managed-oauth2): Sign in with Google directly on n8n, with no setup required on the Google Cloud Console. Available for n8n Cloud users only, for certain Google nodes.
-  * [Custom OAuth2](/integrations/builtin/credentials/google/oauth-single-service/#custom-oauth2): Configure an OAuth2 app in the Google Cloud Console and connect it to your n8n credential.
-* [OAuth2 API (generic)](/integrations/builtin/credentials/google/oauth-generic/): Create an OAuth2 credential for use with [custom operations](/integrations/builtin/custom-api-actions-for-existing-nodes/).
-* [Service Account](/integrations/builtin/credentials/google/service-account/): Create a [Service Account](https://cloud.google.com/iam/docs/service-account-overview) credential for some specific service nodes.
-* [Google PaLM and Gemini](/integrations/builtin/credentials/googleai/): Get a Google Gemini/Google PaLM API key.
+* [OAuth2 单服务](/integrations/builtin/credentials/google/oauth-single-service/)：为特定的服务节点创建 OAuth2 凭据，例如 Gmail 节点。有两种选择：
+  * [Managed OAuth2](/integrations/builtin/credentials/google/oauth-single-service/#managed-oauth2)：直接在 n8n 上用 Google 登录，无需在 Google Cloud Console 上做任何设置。仅面向 n8n Cloud 用户，且仅支持部分 Google 节点。
+  * [Custom OAuth2](/integrations/builtin/credentials/google/oauth-single-service/#custom-oauth2)：在 Google Cloud Console 中配置一个 OAuth2 应用，并把它连接到你的 n8n 凭据。
+* [OAuth2 API（通用）](/integrations/builtin/credentials/google/oauth-generic/)：创建一个配合[自定义操作](/integrations/builtin/custom-api-actions-for-existing-nodes/)使用的 OAuth2 凭据。
+* [Service Account](/integrations/builtin/credentials/google/service-account/)：为部分特定的服务节点创建 [Service Account](https://cloud.google.com/iam/docs/service-account-overview) 凭据。
+* [Google PaLM 和 Gemini](/integrations/builtin/credentials/googleai/)：获取 Google Gemini/Google PaLM API key。
 
-## OAuth2 and Service Account <a id="oauth2-and-service-account"></a>
+## OAuth2 和 Service Account <a id="oauth2-and-service-account"></a>
 
-Google service nodes support two authentication methods:
+Google 服务节点支持两种身份验证方式：
 
-* [OAuth2](https://developers.google.com/identity/protocols/oauth2): Recommended because it's more widely available and easier to set up.
-* [Service Account](https://cloud.google.com/iam/docs/understanding-service-accounts): Refer to the [Google documentation: Understanding service accounts](https://cloud.google.com/iam/docs/understanding-service-accounts) for guidance on when you need a service account.
+* [OAuth2](https://developers.google.com/identity/protocols/oauth2)：推荐使用，因为它适用范围更广，设置也更简单。
+* [Service Account](https://cloud.google.com/iam/docs/understanding-service-accounts)：何时需要 service account，参见 [Google 文档：Understanding service accounts](https://cloud.google.com/iam/docs/understanding-service-accounts)。
 
-### Managed OAuth2 for n8n Cloud users <a id="managed-oauth2-for-n8n-cloud-users"></a>
+### 面向 n8n Cloud 用户的 Managed OAuth2 <a id="managed-oauth2-for-n8n-cloud-users"></a>
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Managed OAuth2 for the Google nodes listed below is available on:
+下列 Google 节点的 Managed OAuth2 可用于：
 
-* **n8n Cloud:** All plans
+* **n8n Cloud**：所有套餐
 
-It isn't available on self-hosted. For self-hosted, configure your own OAuth2 credentials instead.
+自托管不支持该功能。自托管请改为配置你自己的 OAuth2 凭据。
 :::
 
 * [Google Calendar](/integrations/builtin/app-nodes/n8n-nodes-base-googlecalendar/)
@@ -48,9 +48,9 @@ It isn't available on self-hosted. For self-hosted, configure your own OAuth2 cr
 * [Google Tasks](/integrations/builtin/app-nodes/n8n-nodes-base-googletasks/)
 * [YouTube](/integrations/builtin/app-nodes/n8n-nodes-base-youtube/)
 
-## Compatible nodes <a id="compatible-nodes"></a>
+## 兼容节点 <a id="compatible-nodes"></a>
 
-Once configured, you can use your credentials to authenticate the following nodes. Most nodes are compatible with OAuth2 authentication. n8n has limited support for Service Account authentication.
+凭据配置好后，即可用于以下节点的身份验证。大多数节点兼容 OAuth2 身份验证。n8n 对 Service Account 身份验证的支持有限。
 
 | Node                                                                                                                               | OAuth | Service Account |
 | ---------------------------------------------------------------------------------------------------------------------------------- | :---: | :-------------: |
@@ -78,10 +78,10 @@ Once configured, you can use your credentials to authenticate the following node
 | [YouTube](/integrations/builtin/app-nodes/n8n-nodes-base-youtube/)                                            |   ✅   |        ❌        |
 
 :::caution
-**Gmail and Service Accounts**
+**Gmail 与 Service Account**
 
-Google technically supports Service Accounts for use with Gmail, but it requires enabling domain-wide delegation, which Google discourages, and its behavior can be inconsistent.
+Google 在技术上支持 Gmail 使用 Service Account，但这需要启用全域委派（domain-wide delegation），Google 并不建议这样做，而且其行为可能不稳定。
 
-n8n recommends using OAuth2 with the Gmail node.
+n8n 建议 Gmail 节点使用 OAuth2。
 :::
 

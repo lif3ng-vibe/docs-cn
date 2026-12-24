@@ -1,30 +1,29 @@
 ---
-title: "Grafana credentials"
+title: "Grafana 凭据"
 ---
 
 
-Documentation for Grafana credentials. Use these credentials to authenticate Grafana in n8n, a workflow automation platform.
+Grafana 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Grafana 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Grafana](/integrations/builtin/app-nodes/n8n-nodes-base-grafana/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-* Create a [Grafana](https://grafana.com/) account.
+* 创建一个 [Grafana](https://grafana.com/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Grafana's API documentation](https://grafana.com/docs/grafana/latest/developers/http_api/) for more information about authenticating with the service.
+更多关于该服务身份验证的信息，参见 [Grafana 的 API 文档](https://grafana.com/docs/grafana/latest/developers/http_api/)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* An **API Key**: Refer to the [Create an API key documentation](https://grafana.com/docs/grafana/latest/administration/api-keys/#create-an-api-key) for detailed instructions on creating an API key.
-* The **Base URL** for your Grafana instance, for example: `https://n8n.grafana.net`.
-
+* 一个 **API Key**：创建 API key 的详细步骤参见 [Create an API key 文档](https://grafana.com/docs/grafana/latest/administration/api-keys/#create-an-api-key)。
+* 你的 Grafana 实例的 **Base URL**，例如：`https://n8n.grafana.net`。

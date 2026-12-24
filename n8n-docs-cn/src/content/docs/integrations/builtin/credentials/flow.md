@@ -1,33 +1,33 @@
 ---
-title: "Flow credentials"
+title: "Flow 凭据"
 ---
 
 
-Documentation for Flow credentials. Use these credentials to authenticate Flow in n8n, a workflow automation platform.
+Flow 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Flow 的身份验证。
 
 :::caution
-**Feature availability**
+**功能可用性**
 
-The Flow service has shut down and its API no longer responds, so the Flow and Flow Trigger nodes can't connect to it. Workflows using these nodes will fail. Remove them or switch to another service.
+Flow 服务已停止运营，其 API 不再响应，因此 Flow 和 Flow Trigger 节点无法连接到它。使用这些节点的工作流会失败。请移除这些节点，或改用其他服务。
 :::
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Flow](/integrations/builtin/app-nodes/n8n-nodes-base-flow/)
 * [Flow Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-flowtrigger/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a Flow account.
+创建一个 Flow 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* Your numeric **Organization ID**
-* An **Access Token**
+* 你的数字型 **Organization ID**
+* 一个 **Access Token**
 

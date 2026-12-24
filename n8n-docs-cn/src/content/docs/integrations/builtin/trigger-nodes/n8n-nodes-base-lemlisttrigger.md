@@ -3,23 +3,23 @@ title: "Lemlist Trigger"
 ---
 
 
-Learn how to use the Lemlist Trigger node in n8n. Follow technical documentation to integrate Lemlist Trigger node into your workflows.
+了解如何在 n8n 中使用 Lemlist Trigger 节点。参考技术文档，把 Lemlist Trigger 节点集成到你的工作流中。
 
-[Lemlist](https://Lemlist.com) is an email outreach platform that allows you to automatically generate personalized images and videos and send personalized cold emails.
+[Lemlist](https://Lemlist.com) 是一个邮件外联（email outreach）平台，可自动生成个性化的图片和视频，并发送个性化的冷邮件。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Lemlist credentials documentation](/integrations/builtin/credentials/lemlist/) for authentication information for this node.
+本节点的身份验证信息参见 [Lemlist 凭据文档](/integrations/builtin/credentials/lemlist/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [Lemlist Trigger integrations](https://n8n.io/integrations/lemlist-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [Lemlist Trigger 集成](https://n8n.io/integrations/lemlist-trigger/) 页面。
 :::
 
-## Events <a id="events"></a>
+## 事件 <a id="events"></a>
 
 * *
 * Aircall Created

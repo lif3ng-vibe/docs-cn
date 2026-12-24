@@ -1,39 +1,39 @@
 ---
-title: "Daytona credentials"
+title: "Daytona 凭据"
 ---
 
 
-Documentation for the Daytona credentials. Use these credentials to authenticate Daytona in n8n, a workflow automation platform.
+Daytona 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Daytona 的身份验证。
 
-## Prerequisites
+## 前置条件
 
-Create a [Daytona](https://app.daytona.io/) account.
+创建一个 [Daytona](https://app.daytona.io/) 账户。
 
-## Supported authentication methods
+## 支持的身份验证方式
 
 * API key
 
-## Related resources
+## 相关资源
 
-Refer to [Daytona's API documentation](https://www.daytona.io/docs/en/tools/api/) for more information about the service.
+更多关于该服务的信息，参见 [Daytona 的 API 文档](https://www.daytona.io/docs/en/tools/api/)。
 
-## Using API key
+## 使用 API key
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* An **API URL**: The URL of your Daytona API endpoint.
-* An **API Key**: Your Daytona API key.
+* 一个 **API URL**：你的 Daytona API endpoint 的 URL。
+* 一个 **API Key**：你的 Daytona API key。
 
-To get your API key:
+获取 API key 的步骤：
 
-1. Log in to the [Daytona Dashboard](https://app.daytona.io/dashboard/keys).
-2. Select **Create Key**.
-3. Enter a name for the key, such as `n8n integration`.
-4. Set an expiration date and select the permissions your key needs.
-5. Select **Create** to generate the key.
-6. Copy the API key and enter it as the **API Key** in your n8n credential.
+1. 登录 [Daytona Dashboard](https://app.daytona.io/dashboard/keys)。
+2. 选择 **Create Key**。
+3. 为 key 输入一个名称，例如 `n8n integration`。
+4. 设置过期日期，并选择你的 key 所需的权限。
+5. 选择 **Create** 生成该 key。
+6. 复制 API key，作为 **API Key** 填入你的 n8n 凭据。
 
-For the **API URL**, use `https://app.daytona.io/api` for Daytona's hosted service or the URL of your self-hosted Daytona instance.
+**API URL** 方面，Daytona 托管服务使用 `https://app.daytona.io/api`，自托管的 Daytona 实例则使用其实例 URL。
 
-Refer to [Daytona's API Keys documentation](https://www.daytona.io/docs/en/api-keys/) for more information.
+更多信息参见 [Daytona 的 API Keys 文档](https://www.daytona.io/docs/en/api-keys/)。
 

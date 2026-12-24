@@ -1,36 +1,35 @@
 ---
-title: "Autopilot credentials"
+title: "Autopilot 凭据"
 ---
 
 
-Documentation for Autopilot credentials. Use these credentials to authenticate Autopilot in n8n, a workflow automation platform.
+Autopilot 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Autopilot 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Autopilot](/integrations/builtin/app-nodes/n8n-nodes-base-autopilot/)
 * [Autopilot Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-autopilottrigger/)
 
 :::caution
-**Autopilot branding change**
+**Autopilot 品牌变更**
 
-Autopilot has become Ortto. The Autopilot credentials and nodes are only compatible with Autopilot, not the new Ortto API.
+Autopilot 已更名为 Ortto。Autopilot 凭据和节点只兼容 Autopilot，不兼容新的 Ortto API。
 :::
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create an [Autopilot](https://app.autopilothq.com) account.
+创建一个 [Autopilot](https://app.autopilothq.com) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Autopilot's API documentation](https://autopilot.docs.apiary.io/#) for more information about the service.
+更多关于该服务的信息，参见 [Autopilot 的 API 文档](https://autopilot.docs.apiary.io/#)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* An **API Key**: Generate an API key in **Settings > Autopilot API**. Refer to [Autopilot API authentication](https://autopilot.docs.apiary.io/#reference/authentication) for more information.
-
+* 一个 **API Key**：在 **Settings > Autopilot API** 中生成 API key。更多信息参见 [Autopilot API authentication](https://autopilot.docs.apiary.io/#reference/authentication)。

@@ -3,19 +3,19 @@ title: "Pipedrive Trigger"
 ---
 
 
-Learn how to use the Pipedrive Trigger node in n8n. Follow technical documentation to integrate Pipedrive Trigger node into your workflows.
+了解如何在 n8n 中使用 Pipedrive Trigger 节点。参考技术文档，把 Pipedrive Trigger 节点集成到你的工作流中。
 
-[Pipedrive](https://www.pipedrive.com/) is a cloud-based sales software company that aims to improve the productivity of businesses through the use of their software.
+[Pipedrive](https://www.pipedrive.com/) 是一家基于云的销售软件公司，致力于通过其软件提升企业的生产力。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Pipedrive credentials documentation](/integrations/builtin/credentials/pipedrive/) for authentication information for this node.
+本节点的身份验证信息参见 [Pipedrive 凭据文档](/integrations/builtin/credentials/pipedrive/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [Pipedrive Trigger integrations](https://n8n.io/integrations/pipedrive-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [Pipedrive Trigger 集成](https://n8n.io/integrations/pipedrive-trigger/) 页面。
 :::
 

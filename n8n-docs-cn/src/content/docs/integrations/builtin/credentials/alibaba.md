@@ -1,47 +1,46 @@
 ---
-title: "Qwen Cloud credentials"
+title: "Qwen Cloud 凭据"
 ---
 
 
-Documentation for Qwen Cloud credentials. Use these credentials to authenticate Qwen Cloud in n8n, a workflow automation platform.
+Qwen Cloud 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Qwen Cloud 的身份验证。
 
 :::note
-On n8n Cloud, you can skip setting up Qwen Cloud credentials by selecting **Use Gateway credits** in the credential field of nodes that support it. Refer to [Gateway credits](/deploy/use-n8n-cloud/gateway-credits/) for details.
+在 n8n Cloud 上，在支持该功能的节点的凭据字段中选择 **Use Gateway credits**，即可跳过 Qwen Cloud 凭据的设置。详情参见[网关额度](/deploy/use-n8n-cloud/gateway-credits/)。
 :::
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Qwen Cloud](/integrations/builtin/app-nodes/n8n-nodes-langchain-alibabacloud/)
 * [Qwen Cloud Chat Model](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatalibabacloud/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Qwen Cloud](https://qwencloud.com/) account.
+创建一个 [Qwen Cloud](https://qwencloud.com/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Qwen Cloud API key documentation](https://docs.qwencloud.com/developer-guides/administration/api-keys) for more information about the service.
+更多关于该服务的信息，参见 [Qwen Cloud API key 文档](https://docs.qwencloud.com/developer-guides/administration/api-keys)。
 
-View n8n's [Advanced AI](/build/integrate-ai/) documentation.
+查看 n8n 的 [Advanced AI](/build/integrate-ai/) 文档。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* An **API Key**
+* 一个 **API Key**
 
-1. Sign in to [Qwen Cloud](https://qwencloud.com/).
-2. Go to **API Keys**.
-3. Use the workspace switcher at the bottom of the sidebar to select the workspace where you want to create the key.
-4. Select **Create API key**.
-5. Enter a description, then select **Generate Key**.
-6. Copy the API key. It displays only once.
-7. Enter the API key in your n8n credential.
-8. For Qwen Cloud accounts, set **Region** to **Singapore**. Select another region only if you're using Alibaba Cloud Model Studio.
+1. 登录 [Qwen Cloud](https://qwencloud.com/)。
+2. 前往 **API Keys**。
+3. 使用侧边栏底部的工作区切换器，选择你要创建 key 的工作区。
+4. 选择 **Create API key**。
+5. 输入描述，然后选择 **Generate Key**。
+6. 复制 API key。它只显示一次。
+7. 将 API key 填入你的 n8n 凭据。
+8. 对于 Qwen Cloud 账户，将 **Region** 设置为 **Singapore**。只有在你使用 Alibaba Cloud Model Studio 时才选择其他区域。
 
-Refer to [Qwen Cloud API key documentation](https://docs.qwencloud.com/developer-guides/administration/api-keys) for more information.
-
+更多信息参见 [Qwen Cloud API key 文档](https://docs.qwencloud.com/developer-guides/administration/api-keys)。

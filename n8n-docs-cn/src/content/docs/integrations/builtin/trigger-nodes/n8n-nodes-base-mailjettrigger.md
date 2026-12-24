@@ -3,19 +3,19 @@ title: "Mailjet Trigger"
 ---
 
 
-Learn how to use the Mailjet Trigger node in n8n. Follow technical documentation to integrate Mailjet Trigger node into your workflows.
+了解如何在 n8n 中使用 Mailjet Trigger 节点。参考技术文档，把 Mailjet Trigger 节点集成到你的工作流中。
 
-[Mailjet](https://www.mailjet.com/) is a cloud-based email sending and tracking system. The platform allows professionals to send both marketing emails and transactional emails. It includes tools for designing emails, sending massive volumes and tracking these messages.
+[Mailjet](https://www.mailjet.com/) 是一个基于云的邮件发送与追踪系统。该平台让专业用户既能发送营销邮件，也能发送交易邮件，并提供设计邮件、大批量发送和追踪这些消息的工具。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Mailjet credentials documentation](/integrations/builtin/credentials/mailjet/) for authentication information for this node.
+本节点的身份验证信息参见 [Mailjet 凭据文档](/integrations/builtin/credentials/mailjet/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [Mailjet Trigger integrations](https://n8n.io/integrations/mailjet-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [Mailjet Trigger 集成](https://n8n.io/integrations/mailjet-trigger/) 页面。
 :::
 

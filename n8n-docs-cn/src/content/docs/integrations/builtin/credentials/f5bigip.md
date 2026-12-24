@@ -1,30 +1,30 @@
 ---
-title: "F5 Big-IP credentials"
+title: "F5 Big-IP 凭据"
 ---
 
 
-Documentation for the F5 Big-IP credentials. Use these credentials to authenticate F5 Big-IP in n8n, a workflow automation platform.
+F5 Big-IP 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 F5 Big-IP 的身份验证。
 
-You can use these credentials to authenticate when using the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to make a [Custom API call](/integrations/builtin/custom-api-actions-for-existing-nodes/).
+使用 [HTTP Request 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)发起 [Custom API call](/integrations/builtin/custom-api-actions-for-existing-nodes/) 时，可用这些凭据完成身份验证。
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create an [F5 Big-IP](https://www.f5.com/products/big-ip-services) account.
+创建一个 [F5 Big-IP](https://www.f5.com/products/big-ip-services) 账户。
 
-## Authentication methods <a id="authentication-methods"></a>
+## 身份验证方式 <a id="authentication-methods"></a>
 
 * Account login
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [F5 Big-IP's API documentation](https://clouddocs.f5.com/products/big-iq/mgmt-api/v0.0/) for more information about the service.
+更多关于该服务的信息，参见 [F5 Big-IP 的 API 文档](https://clouddocs.f5.com/products/big-iq/mgmt-api/v0.0/)。
 
-This is a credential-only node. Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) to learn more. View [example workflows and related content](https://n8n.io/integrations/f5-big-ip/) on n8n's website.
+这是一个仅提供凭据的节点。更多信息参见 [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/)。你可以在 n8n 网站上查看[示例工作流和相关内容](https://n8n.io/integrations/f5-big-ip/)。
 
-## Using account login <a id="using-account-login"></a>
+## 使用 account login <a id="using-account-login"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* A **Username**: Use the username you use to log in to F5 Big-IP.
-* A **Password**: Use the user password you use to log in to F5 Big-IP.
+* 一个 **Username**：使用你登录 F5 Big-IP 的用户名。
+* 一个 **Password**：使用你登录 F5 Big-IP 的用户密码。
 

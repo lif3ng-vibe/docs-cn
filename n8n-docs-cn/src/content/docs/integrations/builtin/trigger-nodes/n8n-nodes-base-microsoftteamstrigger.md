@@ -3,38 +3,38 @@ title: "Microsoft Teams Trigger"
 ---
 
 
-Learn how to use the Microsoft Teams Trigger node in n8n. Follow technical documentation to integrate Microsoft Teams Trigger node into your workflows.
+了解如何在 n8n 中使用 Microsoft Teams Trigger 节点。参考技术文档，把 Microsoft Teams Trigger 节点集成到你的工作流中。
 
-Use the Microsoft Teams Trigger node to respond to events in [Microsoft Teams](https://www.microsoft.com/en-us/microsoft-teams/group-chat-software) and integrate Microsoft Teams with other applications.
+用 Microsoft Teams Trigger 节点响应 [Microsoft Teams](https://www.microsoft.com/en-us/microsoft-teams/group-chat-software) 中的事件，并把 Microsoft Teams 与其他应用集成。
 
-On this page, you'll find a list of events the Microsoft Teams Trigger node can respond to and links to more resources.
+本页列出 Microsoft Teams Trigger 节点可以响应的事件，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Microsoft credentials documentation](/integrations/builtin/credentials/microsoft/) for authentication information for this node. This node also supports the [Microsoft Entra Service Principal credentials](/integrations/builtin/credentials/microsoftentraserviceprincipal/) for app-only access with no signed-in user: select **Service Principal (App-Only)** in the **Authentication** dropdown.
+本节点的身份验证信息参见 [Microsoft 凭据文档](/integrations/builtin/credentials/microsoft/)。该节点也支持 [Microsoft Entra Service Principal 凭据](/integrations/builtin/credentials/microsoftentraserviceprincipal/)，用于无已登录用户的应用专属访问：在 **Authentication** 下拉框中选择 **Service Principal (App-Only)**。
 :::
 
 :::note
-**Government Cloud Support**
+**政府云支持**
 
-If you're using a government cloud tenant (US Government, US Government DOD, or China), make sure to select the appropriate **Microsoft Graph API Base URL** in your Microsoft credentials configuration.
+如果你使用的是政府云租户（US Government、US Government DOD 或 China），请务必在 Microsoft 凭据配置中选择合适的 **Microsoft Graph API Base URL**。
 :::
 
-## Public HTTPS URL for the webhook
+## Webhook 的公网 HTTPS URL
 
-Microsoft Graph sends the events to the webhook URL of your n8n instance. The URL must be a public HTTPS URL that Microsoft Graph can reach. A `localhost` URL doesn't work.
+Microsoft Graph 把事件发送到你 n8n 实例的 Webhook URL。该 URL 必须是 Microsoft Graph 能够访问的公网 HTTPS URL。`localhost` URL 不行。
 
-If the webhook URL doesn't start with `https://`, publishing the workflow or listening for a test event fails with this error. The details show the webhook URL of your instance:
+如果 Webhook URL 不是以 `https://` 开头，发布工作流或监听测试事件时会失败并报以下错误。错误详情会显示你实例的 Webhook URL：
 
 ```
 Invalid Notification URL
 The webhook URL "<webhook-url>" is invalid. Microsoft Graph requires an HTTPS URL.
 ```
 
-If you self-host n8n, set the public HTTPS URL in the `N8N_WEBHOOK_URL` environment variable. `N8N_WEBHOOK_URL` is available from n8n 2.30.0. On earlier versions, use `WEBHOOK_URL`. Refer to [Configure webhook URLs with reverse proxy](/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/configure-webhook-urls-with-reverse-proxy/) for more information.
+如果你自托管 n8n，请在 `N8N_WEBHOOK_URL` 环境变量中设置公网 HTTPS URL。`N8N_WEBHOOK_URL` 从 n8n 2.30.0 起可用。在更早的版本上，请使用 `WEBHOOK_URL`。更多信息参见[用反向代理配置 Webhook URL](/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/configure-webhook-urls-with-reverse-proxy/)。
 
-## Events <a id="events"></a>
+## 事件 <a id="events"></a>
 
 * **New Channel**
 * **New Channel Message**
@@ -42,188 +42,188 @@ If you self-host n8n, set the public HTTPS URL in the `N8N_WEBHOOK_URL` environm
 * **New Chat Message**
 * **New Team Member**
 
-Each event starts the workflow only when someone creates or adds something: a channel, a message, a chat, or a team member. An edited or deleted message, a renamed channel, and a removed team member don't start the workflow.
+每个事件只有在有人创建或添加内容（频道、消息、聊天或团队成员）时才会启动工作流。编辑或删除消息、重命名频道、移除团队成员都不会启动工作流。
 
-**New Channel Message** also starts the workflow for a reply to a message in the channel.
+**New Channel Message** 在频道中收到某条消息的回复时也会启动工作流。
 
-## Watch all teams, channels, and chats
+## 监控所有团队、频道和聊天
 
-Instead of one team, channel, or chat, the trigger can watch them all. The options depend on the event:
+触发器不必只监控一个团队、频道或聊天，也可以监控全部。可用的选项取决于事件：
 
-| Option                 | Events                                                        | What the trigger watches                                                                                           |
+| 选项                   | 事件                                                          | 触发器监控的内容                                                                                                   |
 | ---------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| **Watch All Teams**    | **New Channel**, **New Channel Message**, **New Team Member** | The teams that the signed-in account is a member of. For **New Channel Message**, all the channels of those teams. |
-| **Watch All Channels** | **New Channel Message**                                       | All the channels of the selected team.                                                                             |
-| **Watch All Chats**    | **New Chat Message**                                          | All the chats of the signed-in account.                                                                            |
+| **Watch All Teams**    | **New Channel**、**New Channel Message**、**New Team Member** | 已登录账户所属的团队。对 **New Channel Message**，则是这些团队的全部频道。 |
+| **Watch All Channels** | **New Channel Message**                                       | 所选团队的全部频道。                                                                             |
+| **Watch All Chats**    | **New Chat Message**                                          | 已登录账户的全部聊天。                                                                            |
 
-**Watch All Teams** and **Watch All Channels** watch the teams and channels that exist when you publish the workflow. The trigger lists them at that moment and creates one subscription for each. What the trigger misses depends on the event:
+**Watch All Teams** 和 **Watch All Channels** 只监控发布工作流时已存在的团队和频道。触发器会在那一刻列出它们，并为每一个创建一个订阅。触发器会漏掉什么取决于事件：
 
-* With **Watch All Teams**, a team created after you publish the workflow isn't watched until the trigger next cleans up its subscriptions.
-* For **New Channel Message**, a channel created after you publish the workflow isn't watched until the trigger next cleans up its subscriptions. This applies to **Watch All Teams** and **Watch All Channels**.
-* For **New Channel**, a channel created in a watched team after you publish the workflow still starts the workflow.
+* 使用 **Watch All Teams** 时，在发布工作流之后创建的团队，要等到触发器下一次清理订阅时才会被监控。
+* 对 **New Channel Message**，在发布工作流之后创建的频道，要等到触发器下一次清理订阅时才会被监控。这适用于 **Watch All Teams** 和 **Watch All Channels**。
+* 对 **New Channel**，在被监控的团队中于发布工作流之后创建的频道仍然会启动工作流。
 
-To make sure the trigger watches a new team, or a new channel for **New Channel Message**, unpublish the workflow and publish it again. Refer to [One subscription for each watched resource](#one-subscription-for-each-watched-resource) for when the trigger cleans up its subscriptions.
+要确保触发器监控新团队，或 **New Channel Message** 的新频道，请取消发布工作流后重新发布。触发器何时清理订阅参见[每个被监控资源一个订阅](#每个被监控资源一个订阅)。
 
-**Watch All Chats** uses one subscription for all the chats of the signed-in account. A chat created after you publish the workflow is watched too. **New Chat** always watches all the chats of the signed-in account in the same way.
+**Watch All Chats** 对已登录账户的全部聊天只用一个订阅。发布工作流之后创建的聊天也会被监控。**New Chat** 始终以同样的方式监控已登录账户的全部聊天。
 
-Microsoft Graph allows 10 subscriptions for the messages in all the chats of one account. Each published workflow that uses **Watch All Chats** with the same account uses one of them. **New Chat** subscriptions have their own limit of 10 for each account. Refer to the Microsoft Graph [change notifications overview](https://learn.microsoft.com/en-us/graph/change-notifications-overview) for the subscription limits.
+Microsoft Graph 对一个账户的所有聊天中的消息允许 10 个订阅。使用相同账户且开启 **Watch All Chats** 的每个已发布工作流各占用其中一个。**New Chat** 订阅对每个账户有单独的 10 个上限。订阅上限参见 Microsoft Graph 的[变更通知概述](https://learn.microsoft.com/en-us/graph/change-notifications-overview)。
 
-When the account reaches the limit of 10, publishing another workflow or listening for a test event with the same account fails. To fix it, do one of these, then try again:
+当账户达到 10 个的上限后，再用同一账户发布另一个工作流或监听测试事件都会失败。要解决，请执行以下操作之一后重试：
 
-* For **New Chat Message**, unpublish another workflow that uses **Watch All Chats** with the same account.
-* For **New Chat**, unpublish another workflow that uses **New Chat** with the same account.
-* If no published workflow uses the old subscription, for example after you deleted a workflow, wait up to three days for it to expire.
+* 对 **New Chat Message**，取消发布另一个使用相同账户 **Watch All Chats** 的工作流。
+* 对 **New Chat**，取消发布另一个使用相同账户 **New Chat** 的工作流。
+* 如果没有已发布的工作流在使用旧订阅（例如你已经删除了某个工作流），最多等三天让它过期。
 
-**Watch All Teams** and **Watch All Channels** aren't available with the **Service Principal (App-Only)** credential. With that credential, select a team. For **New Channel Message**, also select a channel. **New Chat** and **New Chat Message** aren't available with that credential.
+**Watch All Teams** 和 **Watch All Channels** 不能与 **Service Principal (App-Only)** 凭据一起使用。使用该凭据时，请选择一个团队；对 **New Channel Message**，还要选择一个频道。**New Chat** 和 **New Chat Message** 不能与该凭据一起使用。
 
-## Required scopes
+## 所需作用域 <a id="required-scopes"></a>
 
-Each event subscribes to a Microsoft Graph resource and needs one of the delegated permissions in the table, least privileged first:
+每个事件都会订阅一个 Microsoft Graph 资源，并且需要下表中的某一项委托权限（delegated permission），按最小特权在前排列：
 
-| Event                   | Delegated permission                               |
+| 事件                    | 委托权限                                           |
 | ----------------------- | -------------------------------------------------- |
 | **New Channel**         | `Channel.ReadBasic.All`                            |
 | **New Channel Message** | `ChannelMessage.Read.All`                          |
-| **New Chat**            | `Chat.ReadBasic`, `Chat.Read`, or `Chat.ReadWrite` |
-| **New Chat Message**    | `Chat.Read` or `Chat.ReadWrite`                    |
+| **New Chat**            | `Chat.ReadBasic`、`Chat.Read` 或 `Chat.ReadWrite` |
+| **New Chat Message**    | `Chat.Read` 或 `Chat.ReadWrite`                    |
 | **New Team Member**     | `TeamMember.Read.All`                              |
 
-Listing teams in the node needs `Team.ReadBasic.All`, and listing channels needs `Channel.ReadBasic.All`. `ChannelMessage.Read.All` and `TeamMember.Read.All` need admin consent from a Microsoft Entra administrator. The `Team`, `Channel`, and `Chat` permissions don't.
+在节点中列出团队需要 `Team.ReadBasic.All`，列出频道需要 `Channel.ReadBasic.All`。`ChannelMessage.Read.All` 和 `TeamMember.Read.All` 需要 Microsoft Entra 管理员的管理员同意。`Team`、`Channel` 和 `Chat` 权限则不需要。
 
-From n8n 2.45.0, the **Teams OAuth2** credential covers every event by default: `TeamMember.Read.All` is one of its [default scopes for Microsoft Teams](/integrations/builtin/credentials/microsoft/#default-scopes-for-microsoft-teams).
+从 n8n 2.45.0 起，**Teams OAuth2** 凭据默认覆盖所有事件：`TeamMember.Read.All` 是其 [Microsoft Teams 默认作用域](/integrations/builtin/credentials/microsoft/#default-scopes-for-microsoft-teams)之一。
 
-The credential's default `User.Read.All` and `Group.ReadWrite.All` scopes are higher-privileged alternatives that also cover the team list, the channel list, and the **New Channel** subscription. The credential needs no extra grant for those. `User.Read.All` and `Group.ReadWrite.All` need admin consent.
+该凭据默认的 `User.Read.All` 和 `Group.ReadWrite.All` 作用域是更高特权的替代选项，同样覆盖团队列表、频道列表和 **New Channel** 订阅。凭据无需为它们额外申请授权。`User.Read.All` 和 `Group.ReadWrite.All` 需要管理员同意。
 
-A credential connected before n8n 2.45.0 requests `TeamMember.Read.All` when you reconnect it. A Microsoft Entra administrator must consent to the scope before you reconnect, or the sign-in fails. Refer to [New scopes need a new approval](/integrations/builtin/credentials/microsoft/#new-scopes-need-a-new-approval) in the Microsoft credentials documentation for how an administrator approves it on n8n Cloud. If the credential uses **Custom Scopes**, add the scope to **Enabled Scopes** if it isn't there, then reconnect. Before n8n 2.45.0, turn on **Custom Scopes** (available from n8n 2.6.0) in the credential, add the scope to **Enabled Scopes**, and reconnect.
+在 n8n 2.45.0 之前连接的凭据，重新连接时会请求 `TeamMember.Read.All`。在重新连接之前，必须有 Microsoft Entra 管理员对该作用域表示同意，否则登录会失败。管理员如何在 n8n Cloud 上批准，参见 Microsoft 凭据文档中的[新作用域需要重新批准](/integrations/builtin/credentials/microsoft/#new-scopes-need-a-new-approval)。如果凭据使用 **Custom Scopes**，请把该作用域加入 **Enabled Scopes**（如果还没有），然后重新连接。在 n8n 2.45.0 之前，请在凭据中开启 **Custom Scopes**（从 n8n 2.6.0 起可用），把该作用域加入 **Enabled Scopes**，然后重新连接。
 
-With the **Microsoft OAuth2 (Graph)** credential, enter the scopes in the credential's **Scope** field. Include `openid offline_access` so the credential can refresh its tokens. For example, to use every event with the least privileged scopes:
+使用 **Microsoft OAuth2 (Graph)** 凭据时，请在凭据的 **Scope** 字段中输入作用域。请包含 `openid offline_access`，这样凭据才能刷新令牌。例如，要用最小特权作用域覆盖所有事件：
 
 ```
 openid offline_access Team.ReadBasic.All Channel.ReadBasic.All Chat.Read ChannelMessage.Read.All TeamMember.Read.All
 ```
 
-The **Service Principal (App-Only)** credential uses application permissions instead. Refer to [Required application permissions by node](/integrations/builtin/credentials/microsoftentraserviceprincipal/#required-application-permissions-by-node) in the Microsoft Entra Service Principal credentials documentation for the permission each event needs. Chat events aren't available with this credential.
+**Service Principal (App-Only)** 凭据改用应用程序权限。每个事件需要的权限参见 Microsoft Entra Service Principal 凭据文档中的[按节点列出的所需应用程序权限](/integrations/builtin/credentials/microsoftentraserviceprincipal/#required-application-permissions-by-node)。聊天事件不能与该凭据一起使用。
 
-## Filters
+## 过滤器
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Message **Filters** in the **Microsoft Teams Trigger** node are available from n8n 3.6.0. No n8n 2.x release includes them.
+**Microsoft Teams Trigger** 节点的消息 **Filters** 从 n8n 3.6.0 起可用。n8n 2.x 的任何版本都不包含该功能。
 :::
 
-With the **New Channel Message** and **New Chat Message** events, you can use **Filters** to start the workflow only for some messages. Select **Add Filter** and choose one or more filters. All filters are off by default.
+使用 **New Channel Message** 和 **New Chat Message** 事件时，可以用 **Filters** 只让部分消息启动工作流。选择 **Add Filter** 并选择一个或多个过滤器。所有过滤器默认关闭。
 
-| Filter                   | Description                                                                                                                                                                                                                   |
-| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Keyword**              | Only trigger when the message text or subject contains this text. The match ignores case.                                                                                                                                     |
-| **Mentions Me**          | Only trigger when the message mentions you by name. Needs the **Teams OAuth2** or **Microsoft OAuth2 (Graph)** credential with the `User.Read` permission. Doesn't work with the **Service Principal (App-Only)** credential. |
-| **Skip Bot Messages**    | Skip messages that a bot or app sent. Doesn't skip system messages, which have no sender.                                                                                                                                     |
-| **Skip System Messages** | Skip system messages, for example the message that Teams posts when someone adds a member.                                                                                                                                    |
+| 过滤器                   | 说明                                                                                                                                                                                                                        |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Keyword**              | 仅当消息文本或主题包含该文字时触发。匹配不区分大小写。                                                                                                                                     |
+| **Mentions Me**          | 仅当消息按名字提到了你时触发。需要带 `User.Read` 权限的 **Teams OAuth2** 或 **Microsoft OAuth2 (Graph)** 凭据。不能与 **Service Principal (App-Only)** 凭据一起使用。 |
+| **Skip Bot Messages**    | 跳过由机器人或应用发送的消息。不跳过系统消息，系统消息没有发送者。                                                                                                                                     |
+| **Skip System Messages** | 跳过系统消息，例如有人加入成员时 Teams 发布的消息。                                                                                                                                    |
 
-A message must pass every filter that you turn on. A message that a filter skips starts no execution. The filters don't change the fields of the output items.
+消息必须通过你开启的每一个过滤器。被某个过滤器跳过的消息不会启动执行。过滤器不会改变输出条目的字段。
 
-### Keyword filter
+### Keyword 过滤器
 
-The **Keyword** match ignores case. A run of spaces, line breaks, or no-break spaces counts as one space. The node checks the subject and the body of the message one at a time, so a keyword doesn't match text that starts in the subject and ends in the body.
+**Keyword** 的匹配不区分大小写。连续的空格、换行或不换行空格都算作一个空格。节点会逐个检查消息的主题和正文，因此关键词匹配不到从主题开始、在正文结束的文字。
 
-For a message body in HTML, the node matches the text that you see in Teams:
+对 HTML 格式的消息正文，节点匹配你在 Teams 中看到的文字：
 
-* It matches the text of a link, but not the link target.
-* It ignores images.
-* It matches the alt text of an emoji.
-* In a reply that quotes another message, it ignores the quoted message and matches only the new text.
+* 它匹配链接的文字，但不匹配链接目标。
+* 它忽略图片。
+* 它匹配表情符号的替代文字（alt text）。
+* 在引用了另一条消息的回复中，它忽略被引用的消息，只匹配新文字。
 
-The node doesn't check attachments, so a keyword doesn't match the text of an adaptive card.
+节点不检查附件，因此关键词匹配不到自适应卡片（adaptive card）的文字。
 
-If **Keyword** has an expression that resolves to empty text, for example a variable with no value, the execution fails with this error:
+如果 **Keyword** 的表达式解析结果为空文本（例如一个没有值的变量），执行会失败并报以下错误：
 
 ```
 The Keyword filter did not resolve to text
 ```
 
-Set **Keyword** to text that isn't empty, or remove the filter.
+把 **Keyword** 设为非空文字，或移除该过滤器。
 
-### Mentions Me filter
+### Mentions Me 过滤器
 
-**Mentions Me** counts only mentions of the signed-in user of the credential by name. `@channel`, `@team`, and tag mentions don't count, even if they include you.
+**Mentions Me** 只统计按名字提到凭据已登录用户的提及。`@channel`、`@team` 和标签提及都不算，即使其中包含你。
 
-To find the signed-in user, the node reads it from Microsoft Graph. This needs the `User.Read` delegated permission:
+为了找到已登录用户，节点会从 Microsoft Graph 读取。这需要 `User.Read` 委托权限：
 
-* The default `User.Read.All` scope of the **Teams OAuth2** credential covers it. If the credential uses **Custom Scopes**, keep that scope in **Enabled Scopes** or add the permission there, then reconnect the credential.
-* With the **Microsoft OAuth2 (Graph)** credential, add the permission to the **Scope** field and reconnect the credential.
+* **Teams OAuth2** 凭据默认的 `User.Read.All` 作用域已覆盖它。如果凭据使用 **Custom Scopes**，请把该作用域保留在 **Enabled Scopes** 中（或把该权限加进去），然后重新连接凭据。
+* 使用 **Microsoft OAuth2 (Graph)** 凭据时，请把该权限加入 **Scope** 字段，然后重新连接凭据。
 
-The **Service Principal (App-Only)** credential has no signed-in user. If you turn on **Mentions Me** with this credential, publishing the workflow or listening for a test event fails with this error:
+**Service Principal (App-Only)** 凭据没有已登录用户。如果你在该凭据下开启 **Mentions Me**，发布工作流或监听测试事件会失败并报以下错误：
 
 ```
 Mentions Me needs a delegated credential
 ```
 
-Remove the **Mentions Me** filter, or use the **Teams OAuth2** or **Microsoft OAuth2 (Graph)** credential.
+移除 **Mentions Me** 过滤器，或改用 **Teams OAuth2** 或 **Microsoft OAuth2 (Graph)** 凭据。
 
-### Microsoft Graph reads for filters
+### 过滤器带来的 Microsoft Graph 读取
 
-Microsoft Graph sends notifications in batches, called deliveries. One delivery can carry more than one notification. A notification contains only IDs, so with one or more filters on, the node reads each message from Microsoft Graph to apply the filters. With **Mentions Me** on, the node also reads the signed-in user once for each delivery. With all filters off, the node sends no extra requests.
+Microsoft Graph 分批发送通知，每批称为一次投递（delivery）。一次投递可以携带多条通知。通知只包含 ID，因此在开启一个或多个过滤器时，节点会从 Microsoft Graph 读取每条消息以应用过滤器。开启 **Mentions Me** 时，节点还会为每次投递读取一次已登录用户。所有过滤器都关闭时，节点不会发送额外请求。
 
-The message read needs the same permission as the event, as listed in [Required scopes](#required-scopes).
+读取消息需要的权限与事件相同，见[所需作用域](#required-scopes)。
 
-### Filter errors and retries
+### 过滤器错误与重试
 
-If Microsoft Graph refuses a read with a 403 error, the node reports one of these errors:
+如果 Microsoft Graph 以 403 错误拒绝读取，节点会报告以下错误之一：
 
-* `Microsoft Teams Trigger could not read the message`, when the node can't read a message.
-* `Microsoft Teams Trigger could not read the signed-in user`, when **Mentions Me** can't read the signed-in user.
+* `Microsoft Teams Trigger could not read the message`：节点无法读取某条消息时。
+* `Microsoft Teams Trigger could not read the signed-in user`：**Mentions Me** 无法读取已登录用户时。
 
-The error description names the permission to grant to the credential: `ChannelMessage.Read.All` for a channel message, `Chat.Read` for a chat message, or `User.Read` for the signed-in user. A rejected or revoked credential also gives an error, with its own error text.
+错误描述会指明应授予凭据的权限：频道消息为 `ChannelMessage.Read.All`，聊天消息为 `Chat.Read`，已登录用户为 `User.Read`。凭据被拒绝或被撤销也会报错，并带有各自的错误文本。
 
-The result depends on the other messages in the same delivery:
+结果取决于同一次投递中的其他消息：
 
-* If no message in the delivery passes the filters, the execution fails with the error. This is always the case when **Mentions Me** can't read the signed-in user.
-* If one or more messages pass the filters, the workflow runs with those messages and the execution doesn't fail. The instance log shows the error as a warning.
+* 如果投递中没有消息通过过滤器，执行会失败并报该错误。当 **Mentions Me** 无法读取已登录用户时必然如此。
+* 如果有一条或多条消息通过了过滤器，工作流会带着这些消息运行，执行不会失败。实例日志会把该错误显示为警告。
 
-If the message no longer exists when the node reads it, the node skips it.
+如果节点读取消息时消息已不存在，节点会跳过它。
 
-If Microsoft Graph throttles a read, or the read fails with a server error (5xx), a timeout, or a network error, the node waits and tries the read once more. If the read still fails, the node skips the message. The instance log shows one of these warnings:
+如果 Microsoft Graph 对读取限流，或读取因服务器错误（5xx）、超时或网络错误而失败，节点会等待后再试一次。如果仍然失败，节点会跳过该消息。实例日志会显示以下警告之一：
 
 * `Microsoft Teams Trigger: failed to read message, notification skipped`
-* `Microsoft Teams Trigger: Graph asked to wait, notifications skipped without a read`, when Microsoft Graph asks for a long wait. The node then also skips the next messages of the delivery without reading them.
+* `Microsoft Teams Trigger: Graph asked to wait, notifications skipped without a read`：Microsoft Graph 要求长时间等待时。此时节点还会跳过该投递的后续消息，不读取它们。
 
-If **Mentions Me** can't read the signed-in user for a reason other than a refused permission, the node skips all messages in the delivery. The instance log shows `Microsoft Teams Trigger: could not read the signed-in user, Mentions Me notifications skipped`.
+如果 **Mentions Me** 因权限被拒以外的原因无法读取已登录用户，节点会跳过该投递中的所有消息。实例日志会显示 `Microsoft Teams Trigger: could not read the signed-in user, Mentions Me notifications skipped`。
 
-Microsoft Graph doesn't send a skipped notification again, so a skipped message never starts the workflow.
+Microsoft Graph 不会再次发送被跳过的通知，因此被跳过的消息永远不会启动工作流。
 
-## Output
+## 输出
 
 :::note
-**Feature availability**
+**功能可用性**
 
-The `changeType`, `resource`, and parsed ID fields in the **Microsoft Teams Trigger** node are available from n8n 3.4.1. No n8n 2.x release includes them.
+**Microsoft Teams Trigger** 节点中的 `changeType`、`resource` 和解析出的 ID 字段从 n8n 3.4.1 起可用。n8n 2.x 的任何版本都不包含这些字段。
 :::
 
-The **Microsoft Teams Trigger** node outputs one item for each change notification from Microsoft Graph. Each item has the fields of the notification's `resourceData`, plus these fields:
+**Microsoft Teams Trigger** 节点为 Microsoft Graph 的每条变更通知输出一个条目。每个条目包含通知 `resourceData` 的字段，外加这些字段：
 
-| Field        | Description                                                                                                                                      |
+| 字段         | 说明                                                                                                                                             |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `changeType` | The change that Microsoft Graph reports, for example `created`.                                                                                  |
-| `resource`   | The Microsoft Graph path of the resource that changed, for example `teams('<team-id>')/channels('<channel-id>')/messages('<message-id>')`.       |
-| ID fields    | The IDs that the trigger reads from `resource`. The table in [IDs parsed from the resource path](#ids-parsed-from-the-resource-path) lists them. |
+| `changeType` | Microsoft Graph 报告的变更类型，例如 `created`。                                                                                  |
+| `resource`   | 发生变更的资源的 Microsoft Graph 路径，例如 `teams('<team-id>')/channels('<channel-id>')/messages('<message-id>')`。       |
+| ID 字段      | 触发器从 `resource` 中读取的 ID。[从资源路径解析出的 ID](#从资源路径解析出的-id)中的表格列出了它们。 |
 
-If `resourceData` already has a field with the same name as one of these fields, the item keeps the `resourceData` value.
+如果 `resourceData` 已有与这些字段同名的字段，条目会保留 `resourceData` 的值。
 
-### IDs parsed from the resource path
+### 从资源路径解析出的 ID
 
-The **Microsoft Teams Trigger** node reads the IDs in the `resource` path of each notification and adds them to the item. The fields depend on the segments in the path. The table lists the segment names and leaves out the IDs. For example, `chats/messages` stands for `chats('<chat-id>')/messages('<message-id>')`.
+**Microsoft Teams Trigger** 节点会读取每条通知 `resource` 路径中的 ID 并把它们加入条目。字段取决于路径中的段（segment）。表格列出的是段名并省略了 ID。例如 `chats/messages` 代表 `chats('<chat-id>')/messages('<message-id>')`。
 
-| Segments in resource              | Event                                | ID fields                                             |
+| resource 中的段                   | 事件                                 | ID 字段                                               |
 | --------------------------------- | ------------------------------------ | ----------------------------------------------------- |
 | `chats`                           | **New Chat**                         | `chatId`                                              |
-| `chats/messages`                  | **New Chat Message**                 | `chatId`, `messageId`                                 |
-| `teams/channels`                  | **New Channel**                      | `teamId`, `channelId`                                 |
-| `teams/channels/messages`         | **New Channel Message**              | `teamId`, `channelId`, `messageId`                    |
-| `teams/channels/messages/replies` | **New Channel Message**, for a reply | `teamId`, `channelId`, `parentMessageId`, `messageId` |
+| `chats/messages`                  | **New Chat Message**                 | `chatId`、`messageId`                                 |
+| `teams/channels`                  | **New Channel**                      | `teamId`、`channelId`                                 |
+| `teams/channels/messages`         | **New Channel Message**              | `teamId`、`channelId`、`messageId`                    |
+| `teams/channels/messages/replies` | **New Channel Message**（回复时） | `teamId`、`channelId`、`parentMessageId`、`messageId` |
 | `teams/members`                   | **New Team Member**                  | `teamId`                                              |
 
-For a reply in a channel, `messageId` is the ID of the reply and `parentMessageId` is the ID of the message it replies to. For example, a reply gives an item like this:
+对频道中的回复，`messageId` 是回复本身的 ID，`parentMessageId` 是它所回复的消息的 ID。例如，一条回复会产生如下条目：
 
 ```json
 {
@@ -236,144 +236,144 @@ For a reply in a channel, `messageId` is the ID of the reply and `parentMessageI
 }
 ```
 
-The item also has the fields of `resourceData`, which the example leaves out. If `resource` has another path, the item has no ID fields, but it still has `resource`.
+条目还包含 `resourceData` 的字段，示例中省略了它们。如果 `resource` 是其他路径，条目就没有 ID 字段，但仍包含 `resource`。
 
-### Read the message text
+### 读取消息文本
 
-The item from **New Channel Message** or **New Chat Message** doesn't contain the text of the message. To read the message, add a [**Microsoft Teams**](/integrations/builtin/app-nodes/n8n-nodes-base-microsoftteams/) node after the trigger and use the ID fields of the item. The ID fields are available from n8n 3.4.1. No n8n 2.x release includes them. For **Team**, **Channel**, and **Chat**, select **By ID** and enter an expression, for example `{{ $json.teamId }}`.
+**New Channel Message** 或 **New Chat Message** 产生的条目不包含消息文本。要读取消息，请在触发器后接一个 [**Microsoft Teams**](/integrations/builtin/app-nodes/n8n-nodes-base-microsoftteams/) 节点，并使用条目的 ID 字段。ID 字段从 n8n 3.4.1 起可用，n8n 2.x 的任何版本都不包含它们。对 **Team**、**Channel** 和 **Chat**，选择 **By ID** 并输入表达式，例如 `{{ $json.teamId }}`。
 
-| Message                | Resource and operation                     | Parameters                                                                      |
+| 消息                   | 资源与操作                                 | 参数                                                                            |
 | ---------------------- | ------------------------------------------ | ------------------------------------------------------------------------------- |
-| A message in a channel | **Channel Message** > **Get**              | **Team**: `teamId`, **Channel**: `channelId`, **Message ID**: `messageId`       |
-| A message in a chat    | **Chat Message** > **Get**                 | **Chat**: `chatId`, **Message ID**: `messageId`                                 |
-| A reply in a channel   | **Channel Message** > **Get Many Replies** | **Team**: `teamId`, **Channel**: `channelId`, **Message ID**: `parentMessageId` |
+| 频道中的消息           | **Channel Message** > **Get**              | **Team**：`teamId`，**Channel**：`channelId`，**Message ID**：`messageId`       |
+| 聊天中的消息           | **Chat Message** > **Get**                 | **Chat**：`chatId`，**Message ID**：`messageId`                                 |
+| 频道中的回复           | **Channel Message** > **Get Many Replies** | **Team**：`teamId`，**Channel**：`channelId`，**Message ID**：`parentMessageId` |
 
-The **Microsoft Teams** node outputs the message with its text in `body.content`. **Get Many Replies** outputs one item for each reply to the message. It returns 100 replies by default, so turn on **Return All** to make sure the output includes the reply. The reply that started the workflow is the item with the `id` that matches the `messageId` of the trigger item.
+**Microsoft Teams** 节点会输出该消息，文本在 `body.content` 中。**Get Many Replies** 为该消息的每条回复各输出一个条目。默认返回 100 条回复，因此请开启 **Return All** 以确保输出中包含那条回复。启动工作流的那条回复就是 `id` 与触发器条目 `messageId` 一致的条目。
 
-To answer in the same thread, use **Channel Message** > **Reply**. For a reply item, set **Message ID** to `parentMessageId`. For a message that isn't a reply, set **Message ID** to `messageId`. **Reply** needs an OAuth2 credential. It isn't available with the **Service Principal (App-Only)** credential.
+要在同一会话线程中回复，请使用 **Channel Message** > **Reply**。对回复条目，把 **Message ID** 设为 `parentMessageId`；对非回复的消息，把 **Message ID** 设为 `messageId`。**Reply** 需要 OAuth2 凭据，不能与 **Service Principal (App-Only)** 凭据一起使用。
 
-### New output fields after an upgrade
+### 升级后新增的输出字段
 
-From n8n 3.4.1, a published workflow with a **Microsoft Teams Trigger** node gets the `changeType`, `resource`, and parsed ID fields in each item, even if you published it before the upgrade. The node has no setting to turn them off. The new fields reach every node that reads all the fields of the item.
+从 n8n 3.4.1 起，含 **Microsoft Teams Trigger** 节点的已发布工作流，其每个条目都会获得 `changeType`、`resource` 和解析出的 ID 字段，即使你在升级之前就发布了工作流。节点没有关闭它们的设置。新字段会到达每个读取条目全部字段的节点。
 
-A **Postgres** node with the **Insert**, **Insert or Update**, or **Update** operation and **Mapping Column Mode** set to **Map Automatically** fails if the table has no `changeType` column. In node versions 2 and 2.1, the setting is **Data Mode** set to **Auto-Map Input Data to Columns**. The node shows this error:
+**Postgres** 节点使用 **Insert**、**Insert or Update** 或 **Update** 操作，且 **Mapping Column Mode** 设为 **Map Automatically** 时，如果表中没有 `changeType` 列就会失败。在节点版本 2 和 2.1 中，该设置是 **Data Mode** 设为 **Auto-Map Input Data to Columns**。节点会显示以下错误：
 
 ```
 Column 'changeType' does not exist in selected table
 ```
 
-To fix the error, set **Mapping Column Mode** to **Map Each Column Manually**, or remove the new fields before the **Postgres** node.
+要修复该错误，请把 **Mapping Column Mode** 设为 **Map Each Column Manually**，或在 **Postgres** 节点之前移除新字段。
 
-A **Google Sheets** node with the **Append Row**, **Append or Update Row**, or **Update Row** operation and **Mapping Column Mode** set to **Map Automatically** doesn't fail. With the default **Handling extra fields in input** option, **Insert in New Column(s)**, it adds the new fields to the sheet as new columns. To keep the columns of the sheet as they are, select **Add option** > **Handling extra fields in input** and set it to **Ignore Them**, or remove the new fields before the **Google Sheets** node.
+**Google Sheets** 节点使用 **Append Row**、**Append or Update Row** 或 **Update Row** 操作，且 **Mapping Column Mode** 设为 **Map Automatically** 时不会失败。在默认的 **Handling extra fields in input** 选项（**Insert in New Column(s)**）下，它会把新字段作为新列加入表格。要保持表格的列不变，请选择 **Add option** > **Handling extra fields in input** 并设为 **Ignore Them**，或在 **Google Sheets** 节点之前移除新字段。
 
-To remove the new fields, add an [**Edit Fields (Set)**](/integrations/builtin/core-nodes/n8n-nodes-base-set/) node before the node that reads them:
+要移除新字段，请在读取它们的节点之前加一个 [**Edit Fields (Set)**](/integrations/builtin/core-nodes/n8n-nodes-base-set/) 节点：
 
-1. Turn on **Include Other Input Fields**.
-2. Set **Input Fields to Include** to **All Except**.
-3. In **Fields to Exclude**, enter the fields to remove as a comma-separated list. To remove all the new fields, enter `changeType, resource, chatId, teamId, channelId, parentMessageId, messageId`.
+1. 开启 **Include Other Input Fields**。
+2. 把 **Input Fields to Include** 设为 **All Except**。
+3. 在 **Fields to Exclude** 中，以逗号分隔的列表输入要移除的字段。要移除所有新字段，输入 `changeType, resource, chatId, teamId, channelId, parentMessageId, messageId`。
 
-## Subscription renewal
+## 订阅续期
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Automatic subscription renewal in the Microsoft Teams Trigger node is available from n8n 2.45.1.
+Microsoft Teams Trigger 节点的自动订阅续期从 n8n 2.45.1 起可用。
 :::
 
-When you publish a workflow, the Microsoft Teams Trigger node creates a Microsoft Graph change notification subscription for each resource it watches. Microsoft Graph expires Teams subscriptions after three days. The trigger renews a subscription when Microsoft Graph sends a lifecycle notification for it, so a published workflow keeps receiving events with no action from you.
+发布工作流时，Microsoft Teams Trigger 节点会为它监控的每个资源创建一个 Microsoft Graph 变更通知订阅。Microsoft Graph 会在三天后让 Teams 订阅过期。当 Microsoft Graph 为某个订阅发送生命周期通知时，触发器会为它续期，因此已发布的工作流无需你做任何事就能持续接收事件。
 
-Before n8n 2.45.1, the trigger doesn't renew its subscriptions, so it stops receiving events about three days after you publish the workflow. On those versions, [unpublish the workflow](/build/understand-workflows/save-and-publish-workflows/#how-to-unpublish-a-workflow) and publish it again. The trigger then receives new events for about three more days.
+在 n8n 2.45.1 之前，触发器不会续订订阅，因此发布工作流约三天后它就停止接收事件。在这些版本上，请[取消发布工作流](/build/understand-workflows/save-and-publish-workflows/#how-to-unpublish-a-workflow)再重新发布。此后触发器又能接收约三天的新事件。
 
-After you upgrade, the trigger also renews subscriptions that earlier n8n versions created, as long as they haven't expired. If the workflow stopped receiving events before the upgrade, unpublish it and publish it again. If you built a scheduled workflow that renews the subscriptions or republishes the trigger workflow, unpublish the trigger workflow and publish it again after you upgrade. Then you can unpublish that scheduled workflow.
+升级后，触发器也会为较早的 n8n 版本创建的订阅续期，只要它们尚未过期。如果工作流在升级前就停止接收事件，请取消发布后再重新发布。如果你搭建了一个定时工作流来续订订阅或重新发布触发器工作流，请在升级后取消发布该触发器工作流并重新发布，之后你就可以取消发布那个定时工作流了。
 
-From n8n 2.45.1, lifecycle notifications (`reauthorizationRequired` and `subscriptionRemoved`) no longer reach the workflow as items. Before n8n 2.45.1, every lifecycle notification starts an execution. If your workflow filters them out with an [If](/integrations/builtin/core-nodes/n8n-nodes-base-if/) node on `lifecycleEvent`, you can remove that branch after you upgrade.
+从 n8n 2.45.1 起，生命周期通知（`reauthorizationRequired` 和 `subscriptionRemoved`）不再作为条目进入工作流。在 n8n 2.45.1 之前，每条生命周期通知都会启动一次执行。如果你的工作流用一个基于 `lifecycleEvent` 的 [If](/integrations/builtin/core-nodes/n8n-nodes-base-if/) 节点过滤它们，升级后可以移除该分支。
 
-Renewal works only while your n8n instance is reachable. If a subscription expires while n8n is down or unreachable, the trigger stops receiving events. Unpublish the workflow and publish it again to re-create the subscription.
+只有你的 n8n 实例可访问时续期才能进行。如果订阅在 n8n 宕机或不可访问时过期，触发器会停止接收事件。请取消发布工作流再重新发布以重建订阅。
 
-The trigger doesn't renew subscriptions for a workflow that has no stored subscription secret, for example after a loss of its static data or a workflow import. The subscriptions expire and the trigger stops receiving events. The instance log shows `Microsoft Teams Trigger: skipped lifecycle notifications: no stored secret, republish the workflow`. To fix it, unpublish the workflow and publish it again.
+对没有存储订阅密钥（subscription secret）的工作流（例如静态数据丢失或工作流被导入之后），触发器不会为其续订订阅。订阅会过期，触发器停止接收事件。实例日志会显示 `Microsoft Teams Trigger: skipped lifecycle notifications: no stored secret, republish the workflow`。要修复，请取消发布工作流再重新发布。
 
-Renewal can also fail for other reasons, for example a Microsoft Graph rate limit, an expired refresh token, or revoked consent. The trigger doesn't retry, and the workflow shows no failed execution. The instance log shows one of these lines:
+续期也可能因其他原因失败，例如 Microsoft Graph 速率限制、刷新令牌过期或同意被撤销。触发器不会重试，工作流也不会显示失败的执行。实例日志会显示以下行之一：
 
 * `Microsoft Teams Trigger: failed to renew subscription`
-* `Microsoft Teams Trigger: failed to re-create subscription` (from n8n 2.47.0 and n8n 3.1.0, `Microsoft Teams Trigger: failed to create subscription`)
+* `Microsoft Teams Trigger: failed to re-create subscription`（从 n8n 2.47.0 和 n8n 3.1.0 起为 `Microsoft Teams Trigger: failed to create subscription`）
 * `Microsoft Teams Trigger: failed to list subscriptions or resolve resources, skipped re-create`
 
-If no renewal succeeds before the subscription expires, the trigger stops receiving events. If the trigger fails to re-create a subscription, it has already stopped receiving events for that resource.
+如果订阅过期前没有任何一次续期成功，触发器就会停止接收事件。如果触发器无法重建某个订阅，说明该资源的事件接收已经停止。
 
-For an expired refresh token, reconnect the credential. For revoked consent, a Microsoft Entra administrator must grant consent again before you reconnect an OAuth2 credential. If you connected the credential before n8n 2.45.0, the reconnect also requests `TeamMember.Read.All`, which needs admin consent, as described in [Required scopes](#required-scopes). Then unpublish the workflow and publish it again to re-create the subscription.
+刷新令牌过期时，请重新连接凭据。同意被撤销时，需要 Microsoft Entra 管理员先重新授予同意，然后你再重新连接 OAuth2 凭据。如果你在 n8n 2.45.0 之前连接了凭据，重新连接时还会请求 `TeamMember.Read.All`，它需要管理员同意，见[所需作用域](#required-scopes)。然后取消发布工作流再重新发布以重建订阅。
 
-With the default log settings, these log lines don't include the workflow ID or the error message. If you self-host n8n, set `N8N_LOG_FORMAT` to `json` to include them. Refer to [Logs environment variables](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/logs/) for more information.
+在默认日志设置下，这些日志行不包含工作流 ID 或错误消息。如果你自托管 n8n，请把 `N8N_LOG_FORMAT` 设为 `json` 以包含它们。更多信息参见[日志环境变量](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/logs/)。
 
-If the trigger stops receiving events and you can't find one of these log lines, unpublish the workflow and publish it again.
+如果触发器停止接收事件而你在日志里找不到上述任何一行，请取消发布工作流再重新发布。
 
-### One subscription for each watched resource
+### 每个被监控资源一个订阅
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Subscription cleanup in the Microsoft Teams Trigger node is available from n8n 2.47.0 and n8n 3.1.0. n8n 3.0.x doesn't include it.
+Microsoft Teams Trigger 节点的订阅清理从 n8n 2.47.0 和 n8n 3.1.0 起可用。n8n 3.0.x 不包含该功能。
 :::
 
-From n8n 2.47.0 and n8n 3.1.0, the Microsoft Teams Trigger node keeps one Microsoft Graph subscription for each resource it watches, for example a team or a channel. It also removes the subscriptions it doesn't need:
+从 n8n 2.47.0 和 n8n 3.1.0 起，Microsoft Teams Trigger 节点会为它监控的每个资源（例如一个团队或一个频道）保留一个 Microsoft Graph 订阅。它还会移除不需要的订阅：
 
-* When you publish the workflow, the trigger keeps or creates one subscription for each resource. It removes every other subscription it left behind for the workflow, for example leftovers of a failed publish or duplicates.
-* When you unpublish the workflow, the trigger removes all its subscriptions.
-* When a renewal finds a problem, the trigger cleans up its subscriptions too. A problem is a subscription that Microsoft Graph removed, a subscription that the trigger doesn't know, or a failed renewal.
+* 发布工作流时，触发器为每个资源保留或创建一个订阅，并移除它为该工作流遗留的其他所有订阅，例如发布失败留下的残留或重复项。
+* 取消发布工作流时，触发器会移除它的所有订阅。
+* 当续期发现问题时，触发器也会清理订阅。问题指 Microsoft Graph 已移除的订阅、触发器不认识的订阅，或一次失败的续期。
 
-Before n8n 2.47.0, and in n8n 3.0.x, unpublishing the workflow can leave subscriptions behind. A leftover subscription can cause the [Microsoft Graph subscription limit error](#microsoft-graph-subscription-limit-error).
+在 n8n 2.47.0 之前和 n8n 3.0.x 中，取消发布工作流可能留下订阅残留。残留订阅可能导致 [Microsoft Graph 订阅上限错误](#microsoft-graph-订阅上限错误)。
 
-With **Watch All Teams** or **Watch All Channels** turned on, the trigger subscribes to teams and channels created after you publish the workflow only when it cleans up its subscriptions. A renewal that finds no problem doesn't add new teams or channels. To make sure the trigger watches a new team or channel, unpublish the workflow and publish it again.
+开启 **Watch All Teams** 或 **Watch All Channels** 时，触发器只有在自己清理订阅时才会订阅发布工作流之后创建的团队和频道。没有发现问题的续期不会添加新的团队或频道。要确保触发器监控新的团队或频道，请取消发布工作流再重新发布。
 
-### Microsoft Graph subscription limit error
+### Microsoft Graph 订阅上限错误
 
-Microsoft Graph limits some kinds of subscription to one for each Microsoft account. For example, it allows one **New Channel** subscription for each team. With the **Service Principal (App-Only)** credential, the limit applies to each app registration instead.
+Microsoft Graph 对某些类型的订阅限制为每个 Microsoft 账户一个。例如，每个团队只允许一个 **New Channel** 订阅。使用 **Service Principal (App-Only)** 凭据时，上限改为按每个应用注册计算。
 
-Microsoft's quota table gives this limit for each app and team. Microsoft Graph applies it to the signed-in account for a subscription made with an OAuth2 credential, and its error message names that account.
+Microsoft 的配额表按每个应用和团队给出该上限。对于用 OAuth2 凭据创建的订阅，Microsoft Graph 把它应用到已登录账户，其错误消息会指明该账户。
 
-From n8n 2.47.0 and n8n 3.1.0, a publish or a test listen that goes over this limit fails with one of these errors:
+从 n8n 2.47.0 和 n8n 3.1.0 起，超过该上限的发布或测试监听会失败并报以下错误之一：
 
-* With an OAuth2 credential: `Microsoft Graph allows only one subscription of this kind per Microsoft account`
-* With the **Service Principal (App-Only)** credential: `Microsoft Graph allows only one subscription of this kind per app registration`
+* 使用 OAuth2 凭据时：`Microsoft Graph allows only one subscription of this kind per Microsoft account`
+* 使用 **Service Principal (App-Only)** 凭据时：`Microsoft Graph allows only one subscription of this kind per app registration`
 
-The cause is another workflow or n8n instance that watches the same team, channel, or chat with the same Microsoft account or app registration. A subscription left behind, for example by a deleted workflow, also counts. When you listen for a test event, the published version of the same workflow counts too.
+原因是另一个工作流或 n8n 实例在用相同的 Microsoft 账户或应用注册监控同一个团队、频道或聊天。订阅残留（例如已删除工作流留下的）同样计入。当你监听测试事件时，同一工作流的已发布版本也计入。
 
-To fix the error, do one of these, then try again:
+要解决该错误，请执行以下操作之一后重试：
 
-* Unpublish the other workflow that watches the same team, channel, or chat with the same Microsoft account or app registration. If the error appears when you listen for a test event, unpublish the same workflow.
-* If no published workflow uses the old subscription, wait up to three days for it to expire. A published workflow renews its subscription, so waiting doesn't help while one still watches the team.
-* Use a separate credential connected with a different Microsoft account. With the **Service Principal (App-Only)** credential, use a separate credential with a different app registration.
+* 取消发布用相同 Microsoft 账户或应用注册监控同一团队、频道或聊天的另一个工作流。如果错误出现在监听测试事件时，请取消发布同一个工作流。
+* 如果没有已发布的工作流在使用旧订阅，最多等三天让它过期。已发布的工作流会续订其订阅，因此只要还有工作流在监控该团队，等待就没有用。
+* 使用用另一个 Microsoft 账户连接的独立凭据。使用 **Service Principal (App-Only)** 凭据时，请使用用另一个应用注册连接的独立凭据。
 
-Before n8n 2.47.0, and in n8n 3.0.x, the publish fails with the Microsoft Graph error text, which contains `has reached its limit of '1'`. With the **Service Principal (App-Only)** credential, it fails with a missing permission message instead.
+在 n8n 2.47.0 之前和 n8n 3.0.x 中，发布失败会显示 Microsoft Graph 的错误原文，其中包含 `has reached its limit of '1'`。使用 **Service Principal (App-Only)** 凭据时，则会报缺少权限的消息。
 
-### When to unpublish and publish the workflow again
+### 什么时候需要取消发布并重新发布工作流
 
-From n8n 2.47.0 and n8n 3.1.0, the Microsoft Teams Trigger node cleans up its own subscriptions. You still need to [unpublish the workflow](/build/understand-workflows/save-and-publish-workflows/#how-to-unpublish-a-workflow) and publish it again once in cases such as these:
+从 n8n 2.47.0 和 n8n 3.1.0 起，Microsoft Teams Trigger 节点会清理自己的订阅。但在以下情况，你仍需要[取消发布工作流](/build/understand-workflows/save-and-publish-workflows/#how-to-unpublish-a-workflow)并重新发布一次：
 
-**The trigger receives no events after you upgrade.** A workflow that you published before n8n 2.47.0, or in n8n 3.0.x, can keep a subscription that the trigger can't use. The trigger doesn't replace that subscription by itself. When the subscription expires, the trigger still receives no events. To fix it, unpublish the workflow and publish it again. From n8n 2.50.0 and n8n 3.4.0, if you self-host n8n and set `N8N_USE_WORKFLOW_PUBLICATION_SERVICE` to `false`, restarting n8n replaces the subscription instead. n8n 3.0.x to 3.3.x don't include this behavior. The publication service is on by default.
+**升级后触发器收不到事件**。在 n8n 2.47.0 之前或 n8n 3.0.x 中发布的工作流，可能保留一个触发器无法使用的订阅。触发器不会自行替换该订阅。订阅过期后，触发器仍然收不到事件。要修复，请取消发布工作流再重新发布。从 n8n 2.50.0 和 n8n 3.4.0 起，如果你自托管 n8n 并把 `N8N_USE_WORKFLOW_PUBLICATION_SERVICE` 设为 `false`，重启 n8n 也会替换该订阅。n8n 3.0.x 到 3.3.x 不包含该行为。发布服务默认开启。
 
-**You reconnected the credential with a different Microsoft account.** If you reconnect the credential with a different Microsoft account and don't change the trigger node, the workflow keeps receiving events from the previous account's subscriptions until they expire, up to three days later. After you unpublish the workflow and publish it again, the trigger ignores events from those subscriptions.
+**你用另一个 Microsoft 账户重新连接了凭据**。如果你用另一个 Microsoft 账户重新连接凭据而不改动触发器节点，工作流会继续接收来自前一账户订阅的事件，直到它们过期，最多三天。在你取消发布工作流并重新发布之后，触发器会忽略来自那些订阅的事件。
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-n8n provides an app node for Microsoft Teams. Refer to the [Microsoft Teams node documentation](/integrations/builtin/app-nodes/n8n-nodes-base-microsoftteams/) for more information.
+n8n 为 Microsoft Teams 提供了一个应用节点。更多信息参见 [Microsoft Teams 节点文档](/integrations/builtin/app-nodes/n8n-nodes-base-microsoftteams/)。
 
-View [example workflows and related content](https://n8n.io/integrations/microsoft-teams-trigger/) on n8n's website.
+在 n8n 网站上查看[示例工作流和相关内容](https://n8n.io/integrations/microsoft-teams-trigger/)。
 
-Refer to the [Microsoft Teams documentation](https://learn.microsoft.com/en-us/graph/api/resources/teams-api-overview?view=graph-rest-1.0) for details about their API.
+其 API 的详细信息参见 [Microsoft Teams 文档](https://learn.microsoft.com/en-us/graph/api/resources/teams-api-overview?view=graph-rest-1.0)。
 
-## Common issues
+## 常见问题
 
-Here are some common errors and issues with the Microsoft Teams Trigger node and steps to resolve or troubleshoot them.
+以下是 Microsoft Teams Trigger 节点的一些常见错误和问题，以及解决或排查它们的步骤。
 
-### Some messages don't start the workflow in a busy channel or chat
+### 繁忙的频道或聊天中部分消息不启动工作流
 
-In a busy channel or chat, Microsoft Graph can send the notifications for several messages in one request. Before n8n 2.48.5, and in n8n 3.0.x to 3.2.x, only the first of these messages starts the workflow.
+在繁忙的频道或聊天中，Microsoft Graph 可能在一次请求里发送多条消息的通知。在 n8n 2.48.5 之前以及 n8n 3.0.x 到 3.2.x 中，只有这些消息中的第一条会启动工作流。
 
-The fix is available from n8n 2.48.5, n8n 2.49.0, and n8n 3.3.0. To fix the issue, upgrade n8n.
+修复已从 n8n 2.48.5、n8n 2.49.0 和 n8n 3.3.0 起提供。要解决该问题，请升级 n8n。
 
-### Other issues with subscriptions
+### 订阅的其他问题
 
-If publishing the workflow fails because of a Microsoft Graph subscription limit, refer to [Microsoft Graph subscription limit error](#microsoft-graph-subscription-limit-error).
+如果发布工作流因 Microsoft Graph 订阅上限而失败，参见 [Microsoft Graph 订阅上限错误](#microsoft-graph-订阅上限错误)。
 
-If the trigger receives no events, refer to [When to unpublish and publish the workflow again](#when-to-unpublish-and-publish-the-workflow-again).
+如果触发器收不到事件，参见[什么时候需要取消发布并重新发布工作流](#什么时候需要取消发布并重新发布工作流)。
 

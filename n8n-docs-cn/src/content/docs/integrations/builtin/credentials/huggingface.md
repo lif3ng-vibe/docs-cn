@@ -1,36 +1,35 @@
 ---
-title: "Hugging Face credentials"
+title: "Hugging Face 凭据"
 ---
 
 
-Documentation for the Hugging Face credentials. Use these credentials to authenticate Hugging Face in n8n, a workflow automation platform.
+Hugging Face 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Hugging Face 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Hugging Face Inference](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmopenhuggingfaceinference/)
 * [Embeddings Hugging Face Inference](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-embeddingshuggingfaceinference/)
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Hugging Face's documentation](https://huggingface.co/docs/api-inference/quicktour) for more information about the service.
+更多关于该服务的信息，参见 [Hugging Face 的文档](https://huggingface.co/docs/api-inference/quicktour)。
 
-View n8n's [Advanced AI](/build/integrate-ai/) documentation.
+查看 n8n 的 [Advanced AI](/build/integrate-ai/) 文档。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need a [Hugging Face](https://huggingface.co/) account and:
+配置此凭据需要一个 [Hugging Face](https://huggingface.co/) 账户，以及：
 
-* An **API Key**: Hugging Face calls these API tokens.
+* 一个 **API Key**：Hugging Face 将其称为 API token。
 
-To get your API token:
+获取 API token 的步骤：
 
-1. Open your Hugging Face profile and go to the [**Tokens**](https://huggingface.co/settings/tokens) section.
-2. Copy the token listed there. It should begin with `hf_`.
-3. Enter this API token as your n8n credential **API Key**.
+1. 打开你的 Hugging Face 个人资料，进入 [**Tokens**](https://huggingface.co/settings/tokens) 部分。
+2. 复制其中列出的 token。它应以 `hf_` 开头。
+3. 把这个 API token 作为 n8n 凭据的 **API Key** 填入。
 
-Refer to [Get your API token](https://huggingface.co/docs/api-inference/quicktour#get-your-api-token) for more information.
-
+更多信息参见 [Get your API token](https://huggingface.co/docs/api-inference/quicktour#get-your-api-token)。

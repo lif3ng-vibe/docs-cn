@@ -3,40 +3,40 @@ title: "SearXNG Tool"
 ---
 
 
-Learn how to use the SearXNG Tool node in n8n. Follow technical documentation to integrate SearXNG Tool node into your workflows.
+了解如何在 n8n 中使用 SearXNG Tool 节点。参考技术文档，把 SearXNG Tool 节点集成到你的工作流中。
 
-The SearXNG Tool node allows you to integrate search capabilities into your workflows using SearXNG. SearXNG aggregates results from multiple search engines without tracking you.
+SearXNG Tool 节点让你能用 SearXNG 为工作流集成搜索能力。SearXNG 会聚合多个搜索引擎的结果，且不会跟踪你。
 
-On this page, you'll find the node options for the SearXNG Tool node, and links to more resources.
+本页列出 SearXNG Tool 节点的节点选项，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [SearXNG credentials documentation](/integrations/builtin/credentials/searxng/) for authentication information for this node.
+此节点的身份验证信息参见 [SearXNG 凭据文档](/integrations/builtin/credentials/searxng/)。
 :::
 
 :::note
-**Parameter resolution in sub-nodes**
+**子节点中的参数解析**
 
-Sub-nodes behave differently to other nodes when processing multiple items using an expression.
+在处理多个条目时，子节点使用表达式的方式与其他节点不同。
 
-Most nodes, including root nodes, take any number of items as input, process these items, and output the results. You can use expressions to refer to input items, and the node resolves the expression for each item in turn. For example, given an input of five `name` values, the expression `{{ $json.name }}` resolves to each name in turn.
+大多数节点（包括根节点）接受任意数量的条目作为输入，逐个处理这些条目并输出结果。你可以用表达式引用输入条目，节点会依次为每个条目解析表达式。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 会依次解析为每个名称。
 
-In sub-nodes, the expression always resolves to the first item. For example, given an input of five `name` values, the expression `{{ $json.name }}` always resolves to the first name.
+而在子节点中，表达式始终解析为第一个条目。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 始终解析为第一个名称。
 :::
 
-## Node Options <a id="node-options"></a>
+## 节点选项 <a id="node-options"></a>
 
-* **Number of Results**: The number of results to retrieve. The default is 10.
-* **Page Number**: The page number of the search results to retrieve. The default is 1.
-* **Language**: A two-letter [language code](https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes) to filter search results by language. For example: `en` for English, `fr` for French. The default is `en`.
-* **Safe Search**: Enables or disables filtering explicit content in the search results. Can be None, Moderate, or Strict. The default is None.
+* **Number of Results**：要获取的结果数量。默认为 10。
+* **Page Number**：要获取的搜索结果页码。默认为 1。
+* **Language**：用于按语言过滤搜索结果的两字母[语言代码](https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes)。例如：`en` 表示英语，`fr` 表示法语。默认为 `en`。
+* **Safe Search**：开启或关闭搜索结果中显式内容的过滤。可选 None、Moderate 或 Strict。默认为 None。
 
-## Running a SearXNG instance <a id="running-a-searxng-instance"></a>
+## 运行 SearXNG 实例 <a id="running-a-searxng-instance"></a>
 
-This node requires running the SearXNG service on the same network as your n8n instance. Ensure your n8n instance has network access to the SearXNG service.
+此节点要求 SearXNG 服务与你的 n8n 实例运行在同一网络中。请确保你的 n8n 实例能够通过网络访问 SearXNG 服务。
 
-This node requires results in JSON format, which isn't enabled in the default SearXNG configuration. To enable JSON output, add `json` to the `search.formats` section of your SearXNG instance's `settings.yml` file:
+此节点要求返回 JSON 格式的结果，而 SearXNG 默认配置未启用该格式。要启用 JSON 输出，请在 SearXNG 实例的 `settings.yml` 文件的 `search.formats` 部分中添加 `json`：
 
 ```yaml
 search:
@@ -46,17 +46,16 @@ search:
     - json
 ```
 
-If the `formats` section isn't there, add it. The exact location of the `settings.yml` file depends on how you installed SearXNG. You can find more by visiting the [SearXNG configuration documentation](https://docs.searxng.org/admin/installation-searxng.html#configuration).
+如果没有 `formats` 部分，请自行添加。`settings.yml` 文件的确切位置取决于你安装 SearXNG 的方式。更多信息参见 [SearXNG 配置文档](https://docs.searxng.org/admin/installation-searxng.html#configuration)。
 
-The quality and availability of search results depend on the configuration and health of the SearXNG instance you use.
+搜索结果的质量和可用性取决于你所用的 SearXNG 实例的配置和健康状况。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse SearXNG Tool node documentation integration templates](https://n8n.io/integrations/searxng) or [search all templates](https://n8n.io/workflows/)
+[浏览 SearXNG Tool 节点文档集成模板](https://n8n.io/integrations/searxng)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [SearXNG's documentation](https://docs.searxng.org/) for more information about the service.
+更多关于该服务的信息，参见 [SearXNG 的文档](https://docs.searxng.org/)。
 
-View n8n's [Advanced AI](/build/integrate-ai/) documentation.
-
+查看 n8n 的 [Advanced AI](/build/integrate-ai/) 文档。

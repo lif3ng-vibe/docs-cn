@@ -3,35 +3,34 @@ title: "Character Text Splitter"
 ---
 
 
-Learn how to use the Character Text Splitter node in n8n. Follow technical documentation to integrate Character Text Splitter node into your workflows.
+了解如何在 n8n 中使用 Character Text Splitter 节点。参考技术文档，把 Character Text Splitter 节点集成到你的工作流中。
 
-Use the Character Text Splitter node to split document data based on characters.
+用 Character Text Splitter 节点按字符拆分文档数据。
 
-On this page, you'll find the node parameters for the Character Text Splitter node, and links to more resources.
+本页列出 Character Text Splitter 节点的节点参数，并提供更多资源的链接。
 
 :::note
-**Parameter resolution in sub-nodes**
+**子节点中的参数解析**
 
-Sub-nodes behave differently to other nodes when processing multiple items using an expression.
+在处理多个条目时，子节点使用表达式的方式与其他节点不同。
 
-Most nodes, including root nodes, take any number of items as input, process these items, and output the results. You can use expressions to refer to input items, and the node resolves the expression for each item in turn. For example, given an input of five `name` values, the expression `{{ $json.name }}` resolves to each name in turn.
+大多数节点（包括根节点）接受任意数量的条目作为输入，逐个处理这些条目并输出结果。你可以用表达式引用输入条目，节点会依次为每个条目解析表达式。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 会依次解析为每个名称。
 
-In sub-nodes, the expression always resolves to the first item. For example, given an input of five `name` values, the expression `{{ $json.name }}` always resolves to the first name.
+而在子节点中，表达式始终解析为第一个条目。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 始终解析为第一个名称。
 :::
 
-## Node parameters <a id="node-parameters"></a>
+## 节点参数 <a id="node-parameters"></a>
 
-* **Separator**: Select the separator used to split the document into separate items.
-* **Chunk Size**: Enter the number of characters in each chunk.
-* **Chunk Overlap**: Enter how much overlap to have between chunks.
+* **Separator**：选择用于把文档拆分为独立条目的分隔符。
+* **Chunk Size**：输入每个分块（chunk）的字符数。
+* **Chunk Overlap**：输入分块之间的重叠量。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Character Text Splitter node documentation integration templates](https://n8n.io/integrations/character-text-splitter) or [search all templates](https://n8n.io/workflows/)
+[浏览 Character Text Splitter 节点文档集成模板](https://n8n.io/integrations/character-text-splitter)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [LangChain's text splitter documentation](https://docs.langchain.com/oss/javascript/integrations/splitters) and [LangChain's API documentation for character text splitting](https://reference.langchain.com/javascript/langchain-textsplitters/CharacterTextSplitter) for more information about the service.
+更多关于该服务的信息，参见 [LangChain 的文本拆分器文档](https://docs.langchain.com/oss/javascript/integrations/splitters)和 [LangChain 的字符文本拆分 API 文档](https://reference.langchain.com/javascript/langchain-textsplitters/CharacterTextSplitter)。
 
-View n8n's [Advanced AI](/build/integrate-ai/) documentation.
-
+查看 n8n 的 [Advanced AI](/build/integrate-ai/) 文档。

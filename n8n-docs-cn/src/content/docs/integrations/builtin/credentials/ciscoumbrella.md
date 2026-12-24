@@ -1,33 +1,32 @@
 ---
-title: "Cisco Umbrella credentials"
+title: "Cisco Umbrella 凭据"
 ---
 
 
-Documentation for the Cisco Umbrella credentials. Use these credentials to authenticate Cisco Umbrella in n8n, a workflow automation platform.
+Cisco Umbrella 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Cisco Umbrella 的身份验证。
 
-You can use these credentials to authenticate when using the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to make a [Custom API call](/integrations/builtin/custom-api-actions-for-existing-nodes/).
+在使用 [HTTP Request 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) 发起[自定义 API 调用](/integrations/builtin/custom-api-actions-for-existing-nodes/)时，可以使用这些凭据进行身份验证。
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-* Create a [Cisco DevNet developer account](https://developer.cisco.com).
-* A [Cisco Umbrella user account](https://umbrella.cisco.com/) with **Full Admin** role.
+* 创建一个 [Cisco DevNet 开发者账户](https://developer.cisco.com)。
+* 一个拥有 **Full Admin** 角色的 [Cisco Umbrella 用户账户](https://umbrella.cisco.com/)。
 
-## Authentication methods <a id="authentication-methods"></a>
+## 身份验证方式 <a id="authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Cisco Umbrella's API documentation](https://developer.cisco.com/docs/cloud-security/) for more information about the service.
+更多关于该服务的信息，参见 [Cisco Umbrella 的 API 文档](https://developer.cisco.com/docs/cloud-security/)。
 
-This is a credential-only node. Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) to learn more. View [example workflows and related content](https://n8n.io/integrations/cisco-umbrella/) on n8n's website.
+这是一个仅支持凭据的节点。更多信息参见[自定义 API 操作](/integrations/builtin/custom-api-actions-for-existing-nodes/)。在 n8n 网站上查看[示例工作流和相关内容](https://n8n.io/integrations/cisco-umbrella/)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* An **API Key**
-* A **Secret**: Provided when you generate an API key
+* 一个 **API Key**
+* 一个 **Secret**：生成 API key 时提供
 
-Refer to the [Cisco Umbrella Manage API Keys documentation](https://developer.cisco.com/docs/cloud-security/authentication/#manage-api-keys) for instructions on creating an Umbrella API key.
-
+创建 Umbrella API key 的操作说明参见 [Cisco Umbrella Manage API Keys 文档](https://developer.cisco.com/docs/cloud-security/authentication/#manage-api-keys)。

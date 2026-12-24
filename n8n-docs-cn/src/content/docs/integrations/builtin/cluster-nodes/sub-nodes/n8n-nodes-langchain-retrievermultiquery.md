@@ -3,33 +3,32 @@ title: "MultiQuery Retriever"
 ---
 
 
-Learn how to use the MultiQuery Retriever node in n8n. Follow technical documentation to integrate MultiQuery Retriever node into your workflows.
+了解如何在 n8n 中使用 MultiQuery Retriever 节点。参考技术文档，把 MultiQuery Retriever 节点集成到你的工作流中。
 
-The MultiQuery Retriever node automates the process of prompt tuning by using an LLM to generate multiple queries from different perspectives for a given user input query.
+MultiQuery Retriever 节点用 LLM 针对给定的用户输入查询，从不同视角生成多个查询，从而将提示词调优的过程自动化。
 
-On this page, you'll find the node parameters for the MultiQuery Retriever node, and links to more resources.
+本页列出 MultiQuery Retriever 节点的节点参数，并提供更多资源的链接。
 
 :::note
-**Parameter resolution in sub-nodes**
+**子节点中的参数解析**
 
-Sub-nodes behave differently to other nodes when processing multiple items using an expression.
+在处理多个条目时，子节点使用表达式的方式与其他节点不同。
 
-Most nodes, including root nodes, take any number of items as input, process these items, and output the results. You can use expressions to refer to input items, and the node resolves the expression for each item in turn. For example, given an input of five `name` values, the expression `{{ $json.name }}` resolves to each name in turn.
+大多数节点（包括根节点）接受任意数量的条目作为输入，逐个处理这些条目并输出结果。你可以用表达式引用输入条目，节点会依次为每个条目解析表达式。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 会依次解析为每个名称。
 
-In sub-nodes, the expression always resolves to the first item. For example, given an input of five `name` values, the expression `{{ $json.name }}` always resolves to the first name.
+而在子节点中，表达式始终解析为第一个条目。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 始终解析为第一个名称。
 :::
 
-## Node options <a id="node-options"></a>
+## 节点选项 <a id="node-options"></a>
 
-* **Query Count**: Enter how many different versions of the query to generate.
+* **Query Count**：输入要生成的查询不同版本的数量。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse MultiQuery Retriever node documentation integration templates](https://n8n.io/integrations/multiquery-retriever) or [search all templates](https://n8n.io/workflows/)
+[浏览 MultiQuery Retriever 节点文档集成模板](https://n8n.io/integrations/multiquery-retriever)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [LangChain's retriever documentation](https://docs.langchain.com/oss/javascript/integrations/retrievers) for more information about the service.
+更多关于该服务的信息，参见 [LangChain 的检索器文档](https://docs.langchain.com/oss/javascript/integrations/retrievers)。
 
-View n8n's [Advanced AI](/build/integrate-ai/) documentation.
-
+查看 n8n 的 [Advanced AI](/build/integrate-ai/) 文档。

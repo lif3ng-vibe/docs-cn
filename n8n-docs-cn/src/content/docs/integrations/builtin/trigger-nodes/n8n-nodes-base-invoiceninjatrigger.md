@@ -3,19 +3,19 @@ title: "Invoice Ninja Trigger"
 ---
 
 
-Learn how to use the Invoice Ninja Trigger node in n8n. Follow technical documentation to integrate Invoice Ninja Trigger node into your workflows.
+了解如何在 n8n 中使用 Invoice Ninja Trigger 节点。参考技术文档，把 Invoice Ninja Trigger 节点集成到你的工作流中。
 
-[Invoice Ninja](https://www.invoiceninja.com/) is a free open-source online invoicing app for freelancers & businesses. It offers invoicing, payments, expense tracking, & time-tasks.
+[Invoice Ninja](https://www.invoiceninja.com/) 是一款面向自由职业者和企业的免费开源在线开票应用，提供发票、收款、费用追踪和计时任务等功能。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Invoice Ninja credentials documentation](/integrations/builtin/credentials/invoiceninja/) for authentication information for this node.
+本节点的身份验证信息参见 [Invoice Ninja 凭据文档](/integrations/builtin/credentials/invoiceninja/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [Invoice Ninja Trigger integrations](https://n8n.io/integrations/invoice-ninja-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [Invoice Ninja Trigger 集成](https://n8n.io/integrations/invoice-ninja-trigger/) 页面。
 :::
 

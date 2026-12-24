@@ -1,29 +1,28 @@
 ---
-title: "AlienVault credentials"
+title: "AlienVault 凭据"
 ---
 
 
-Documentation for the AlienVault credentials. Use these credentials to authenticate AlienVault in n8n, a workflow automation platform.
+AlienVault 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 AlienVault 的身份验证。
 
-You can use these credentials to authenticate when using the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to make a [Custom API call](/integrations/builtin/custom-api-actions-for-existing-nodes/).
+在使用 [HTTP Request 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) 发起[自定义 API 调用](/integrations/builtin/custom-api-actions-for-existing-nodes/)时，可以使用这些凭据进行身份验证。
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create an [AlienVault](https://otx.alienvault.com) account.
+创建一个 [AlienVault](https://otx.alienvault.com) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [AlienVault's documentation](https://otx.alienvault.com/api) for more information about the service.
+更多关于该服务的信息，参见 [AlienVault 的文档](https://otx.alienvault.com/api)。
 
-This is a credential-only node. Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) to learn more. View [example workflows and related content](https://n8n.io/integrations/alienvault/) on n8n's website.
+这是一个仅支持凭据的节点。更多信息参见[自定义 API 操作](/integrations/builtin/custom-api-actions-for-existing-nodes/)。在 n8n 网站上查看[示例工作流和相关内容](https://n8n.io/integrations/alienvault/)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* An **OTX Key**: Once you have an AlienVault account, the **OTX Key** displays in your **Settings**.
-
+* 一个 **OTX Key**：拥有 AlienVault 账户后，**OTX Key** 会显示在你的 **Settings** 中。

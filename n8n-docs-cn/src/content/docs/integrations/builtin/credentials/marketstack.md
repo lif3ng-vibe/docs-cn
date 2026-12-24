@@ -1,32 +1,31 @@
 ---
-title: "Marketstack credentials"
+title: "Marketstack 凭据"
 ---
 
 
-Documentation for Marketstack credentials. Use these credentials to authenticate Marketstack in n8n, a workflow automation platform.
+Marketstack 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Marketstack 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Marketstack](/integrations/builtin/app-nodes/n8n-nodes-base-marketstack/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Marketstack](https://marketstack.com/) account.
+创建一个 [Marketstack](https://marketstack.com/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Marketstack's API documentation](https://marketstack.com/documentation) for more information about the service.
+更多关于该服务的信息，参见 [Marketstack 的 API 文档](https://marketstack.com/documentation)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* An **API Key**: View and generate API keys in your Marketstack [account dashboard](https://marketstack.com/dashboard).
-* Select whether to **Use HTTPS**: Make this selection based on your Marketstack account plan level:
-  * Free plan: Turn off **Use HTTPS**
-  * All other plans: Turn on **Use HTTPS**
-
+* 一个 **API Key**：在 Marketstack 的[账户仪表盘](https://marketstack.com/dashboard)中查看和生成 API key。
+* 选择是否 **Use HTTPS**：根据你的 Marketstack 账户套餐级别决定：
+  * Free 套餐：关闭 **Use HTTPS**
+  * 其他所有套餐：打开 **Use HTTPS**

@@ -1,34 +1,33 @@
 ---
-title: "Lemonade credentials"
+title: "Lemonade 凭据"
 ---
 
 
-Documentation for Lemonade credentials. Use these credentials to authenticate Lemonade in n8n, a workflow automation platform.
+Lemonade 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Lemonade 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Lemonade Chat Model](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatlemonade/)
 * [Lemonade Model](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmlemonade/)
 * [Embeddings Lemonade](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-embeddingslemonade/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Lemonade runs AI inference locally. These nodes connect directly to a Lemonade server process running on your machine or network. [Install and run Lemonade server](https://lemonade-server.ai/install_options.html) before creating credentials in n8n.
+Lemonade 在本地运行 AI 推理。这些节点直接连接运行在你机器或网络上的 Lemonade 服务器进程。在 n8n 中创建凭据前，请先[安装并运行 Lemonade server](https://lemonade-server.ai/install_options.html)。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
-* Lemonade server connection
+* Lemonade server 连接
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Lemonade's documentation](https://lemonade-server.ai/docs/) for more information about the service.
+更多关于该服务的信息，参见 [Lemonade 的文档](https://lemonade-server.ai/docs/)。
 
-View n8n's [Advanced AI](/build/integrate-ai/) documentation.
+查看 n8n 的 [Advanced AI](/build/integrate-ai/) 文档。
 
-## Configuring Lemonade server connection <a id="configuring-lemonade-server-connection"></a>
+## 配置 Lemonade server 连接 <a id="configuring-lemonade-server-connection"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* **Base URL**: The URL of your Lemonade server, including the API path. The default for a local installation is `http://localhost:8000/api/v1`. If you're running n8n in Docker, use `http://host.docker.internal:8000/api/v1` instead. If your Lemonade server is on a remote machine, replace `localhost` with the server's address.
-* **API key** (optional): Optional API key for Lemonade server authentication. This isn't required for default Lemonade installation.
-
+* **Base URL**：你的 Lemonade 服务器的 URL，包含 API 路径。本地安装的默认值是 `http://localhost:8000/api/v1`。如果你在 Docker 中运行 n8n，改用 `http://host.docker.internal:8000/api/v1`。如果 Lemonade 服务器在远程机器上，把 `localhost` 换成服务器地址。
+* **API key**（可选）：用于 Lemonade 服务器身份验证的可选 API key。默认的 Lemonade 安装无需此项。

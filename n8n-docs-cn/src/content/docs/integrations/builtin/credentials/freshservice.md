@@ -1,30 +1,30 @@
 ---
-title: "Freshservice credentials"
+title: "Freshservice 凭据"
 ---
 
 
-Documentation for Freshservice credentials. Use these credentials to authenticate Freshservice in n8n, a workflow automation platform.
+Freshservice 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Freshservice 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Freshservice](/integrations/builtin/app-nodes/n8n-nodes-base-freshservice/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Freshservice](https://freshservice.com/) account.
+创建一个 [Freshservice](https://freshservice.com/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Freshservice's API documentation](https://api.freshservice.com/v2/) for more information about the service.
+更多关于该服务的信息，参见 [Freshservice 的 API 文档](https://api.freshservice.com/v2/)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* An **API Key**: Refer to the [Freshservice API authenticaton documentation](https://api.freshservice.com/v2/#authentication) for detailed instructions on getting your API key.
-* Your Freshservice **Domain**: Use the subdomain of your Freshservice account. This is part of the URL, for example `https://<subdomain>.freshservice.com`. So if you access Freshservice through `https://n8n.freshservice.com`, enter `n8n` as your **Domain**.
+* 一个 **API Key**：获取 API key 的详细说明参见 [Freshservice API 身份验证文档](https://api.freshservice.com/v2/#authentication)。
+* 你的 Freshservice **Domain**：使用你的 Freshservice 账户的子域名。它是 URL 的一部分，例如 `https://<subdomain>.freshservice.com`。所以如果你是通过 `https://n8n.freshservice.com` 访问 Freshservice 的，就把 `n8n` 填为你的 **Domain**。
 

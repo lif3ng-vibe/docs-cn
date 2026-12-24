@@ -1,32 +1,31 @@
 ---
-title: "Invoice Ninja credentials"
+title: "Invoice Ninja 凭据"
 ---
 
 
-Documentation for Invoice Ninja credentials. Use these credentials to authenticate Invoice Ninja in n8n, a workflow automation platform.
+Invoice Ninja 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Invoice Ninja 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Invoice Ninja](/integrations/builtin/app-nodes/n8n-nodes-base-invoiceninja/)
 * [Invoice Ninja Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-invoiceninjatrigger/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create an [Invoice Ninja](https://www.invoiceninja.com/) account. Only the Pro and Enterprise plans support API integrations.
+创建一个 [Invoice Ninja](https://www.invoiceninja.com/) 账户。只有 Pro 和 Enterprise 套餐支持 API 集成。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to Invoice Ninja's [v4 API documentation](https://invoice-ninja.readthedocs.io/en/latest/api.html) and [v5 API documentation](https://api-docs.invoicing.co/) for more information about the APIs.
+更多关于这些 API 的信息，参见 Invoice Ninja 的 [v4 API 文档](https://invoice-ninja.readthedocs.io/en/latest/api.html) 和 [v5 API 文档](https://api-docs.invoicing.co/)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* A **URL**: If Invoice Ninja hosts your installation, use either of the default URLs mentioned. If you're self-hosting your installation, use the URL of your Invoice Ninja instance.
-* An **API Token**: Generate an API token in **Settings > Account Management > API Tokens**.
-* An optional **Secret**, available only for v5 API users
-
+* 一个 **URL**：如果安装由 Invoice Ninja 托管，使用上述默认 URL 之一。如果你自托管安装，使用你的 Invoice Ninja 实例的 URL。
+* 一个 **API Token**：在 **Settings > Account Management > API Tokens** 中生成 API token。
+* 可选的 **Secret**，仅 v5 API 用户可用

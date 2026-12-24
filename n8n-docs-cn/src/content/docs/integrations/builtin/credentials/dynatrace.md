@@ -1,27 +1,27 @@
 ---
-title: "Dynatrace credentials"
+title: "Dynatrace 凭据"
 ---
 
 
-Documentation for the Dynatrace credentials. Use these credentials to authenticate Dynatrace in n8n, a workflow automation platform.
+Dynatrace 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Dynatrace 的身份验证。
 
-You can use these credentials to authenticate when using the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to make a [Custom API call](/integrations/builtin/custom-api-actions-for-existing-nodes/).
+使用 [HTTP Request 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)发起 [Custom API call](/integrations/builtin/custom-api-actions-for-existing-nodes/) 时，可用这些凭据完成身份验证。
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Dynatrace](https://www.dynatrace.com/signup/) account.
+创建一个 [Dynatrace](https://www.dynatrace.com/signup/) 账户。
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Dynatrace's API documentation](https://docs.dynatrace.com/docs/dynatrace-api) for more information about authenticating with the service.
+更多关于该服务身份验证的信息，参见 [Dynatrace 的 API 文档](https://docs.dynatrace.com/docs/dynatrace-api)。
 
-This is a credential-only node. Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) to learn more. View [example workflows and related content](https://n8n.io/integrations/dynatrace-api/) on n8n's website.
+这是一个仅提供凭据的节点。更多信息参见 [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/)。你可以在 n8n 网站上查看[示例工作流和相关内容](https://n8n.io/integrations/dynatrace-api/)。
 
-## Using Access Token <a id="using-access-token"></a>
+## 使用 Access Token <a id="using-access-token"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* An **Access Token**
+* 一个 **Access Token**
 
-Refer to [Access Tokens](https://docs.dynatrace.com/docs/manage/identity-access-management/access-tokens-and-oauth-clients/access-tokens) on Dynatrace's website for more information.
+更多信息参见 Dynatrace 网站上的 [Access Tokens](https://docs.dynatrace.com/docs/manage/identity-access-management/access-tokens-and-oauth-clients/access-tokens)。
 

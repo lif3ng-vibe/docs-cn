@@ -1,98 +1,98 @@
 ---
-title: "Dropbox credentials"
+title: "Dropbox 凭据"
 ---
 
 
-Documentation for Dropbox credentials. Use these credentials to authenticate Dropbox in n8n, a workflow automation platform.
+Dropbox 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Dropbox 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Dropbox](/integrations/builtin/app-nodes/n8n-nodes-base-dropbox/)
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
-* API access token: Dropbox recommends this method for testing with your user account and granting a limited number of users access.
-* OAuth2: Dropbox recommends this method for production or for testing with more than 50 users.
-
-:::note
-**App reuse**
-
-You can transition an app from the API access token to OAuth2 by creating a new credential in n8n for OAuth2 using the same app.
-:::
-
-## Related resources <a id="related-resources"></a>
-
-Refer to [Dropbox's Developer documentation](https://www.dropbox.com/developers/documentation) for more information about the service.
-
-## Using access token <a id="using-access-token"></a>
-
-To configure this credential, you'll need a [Dropbox](https://www.dropbox.com/developers) developer account and:
-
-* An **Access Token**: Generated once you create a Dropbox app.
-* An **App Access Type**
-
-To set up the credential, create a Dropbox app:
-
-1. Open the [App Console](https://www.dropbox.com/developers/apps) within the Dropbox developer portal.
-2. Select **Create app**.
-3. In **Choose an API**, select **Scoped access**.
-4. In **Choose the type of access you need**, choose whichever option best fits your use of the [Dropbox](/integrations/builtin/app-nodes/n8n-nodes-base-dropbox/) node:
-   * **App Folder** grants access to a single folder created specifically for your app.
-   * **Full Dropbox** grants access to all files and folders in your user's Dropbox.
-   * Refer to the [DBX Platform developer guide](https://www.dropbox.com/developers/reference/developer-guide) for more information.
-5. In **Name your app**, enter a name for your app, like `n8n integration`.
-6. Check the box to agree to the **Dropbox API Terms and Conditions**.
-7. Select **Create app**. The app's **Settings** open.
-8. In the **OAuth 2** section, in **Generated access token**, select **Generate**.
-9. Copy the access token and enter it as the **Access Token** in your n8n credential.
-10. In n8n, select the same **App Access Type** you selected for your app.
-
-Refer to the [Dropbox App Console Settings documentation](https://www.dropbox.com/developers/reference/getting-started) for more information.
-
-:::caution
-**User limits**
-
-On the **Settings** tab, you can add other users to your app, even with the access token method. Once your app links 50 Dropbox users, you will have two weeks to apply for and receive production status approval before Dropbox freezes your app from linking more users.
-:::
-
-## Using OAuth2 <a id="using-oauth2"></a>
+* API access token：Dropbox 建议用这种方式通过你的用户账户做测试，或授权少量用户访问。
+* OAuth2：Dropbox 建议在生产环境中使用这种方式，或测试用户超过 50 人时使用。
 
 :::note
-**Note for n8n Cloud users**
+**App 复用**
 
-n8n Cloud users don't need to provide connection details. Select **Connect my account** to connect through your browser.
+你可以把应用从 API access token 迁移到 OAuth2：在 n8n 中使用同一个应用创建一个新的 OAuth2 凭据即可。
 :::
 
-Cloud users need to select the **App Access Type**:
+## 相关资源 <a id="related-resources"></a>
 
-* **App Folder** grants access to a single folder created specifically for your app.
-* **Full Dropbox** grants access to all files and folders in your user's Dropbox.
-* Refer to the [DBX Platform developer guide](https://www.dropbox.com/developers/reference/developer-guide) for more information.
+更多关于该服务的信息，参见 [Dropbox 的 Developer 文档](https://www.dropbox.com/developers/documentation)。
 
-If you're [self-hosting](/deploy/host-n8n/) n8n, you'll need to configure OAuth2 manually:
+## 使用 access token <a id="using-access-token"></a>
 
-1. Open the [App Console](https://www.dropbox.com/developers/apps) within the Dropbox developer portal.
-2. Select **Create app**.
-3. In **Choose an API**, select **Scoped access**.
-4. In **Choose the type of access you need**, choose whichever option best fits your use of the [Dropbox](/integrations/builtin/app-nodes/n8n-nodes-base-dropbox/) node:
-   * **App Folder** grants access to a single folder created specifically for your app.
-   * **Full Dropbox** grants access to all files and folders in your user's Dropbox.
-   * Refer to the [DBX Platform developer guide](https://www.dropbox.com/developers/reference/developer-guide) for more information.
-5. In **Name your app**, enter a name for your app, like `n8n integration`.
-6. Check the box to agree to the **Dropbox API Terms and Conditions**.
-7. Select **Create app**. The app's **Settings** open.
-8. Copy the **App key** and enter it as the **Client ID** in your n8n credential.
-9. Copy the **Secret** and enter it as the **Client Secret** in your n8n credential.
-10. In n8n, copy the **OAuth Redirect URL** and enter it in the Dropbox **Redirect URIs**.
-11. In n8n, select the same **App Access Type** you selected for your app.
+要配置此凭据，你需要一个 [Dropbox](https://www.dropbox.com/developers) 开发者账户，以及：
 
-Refer to the instructions in the [Dropbox Implementing OAuth documentation](https://developers.dropbox.com/oauth-guide#implementing-oauth) for more information.
+* 一个 **Access Token**：创建 Dropbox 应用后即会生成。
+* 一个 **App Access Type**
 
-For internal tools and limited usage, you can keep your app private. But if you'd like your app to be used by more than 50 users or you want to distribute it, you'll need to complete Dropbox's production approval process. Refer to **Production Approval** in the [DBX Platform developer guide](https://www.dropbox.com/developers/reference/developer-guide) for more information.
+设置该凭据需要先创建一个 Dropbox 应用：
+
+1. 在 Dropbox 开发者门户中打开 [App Console](https://www.dropbox.com/developers/apps)。
+2. 选择 **Create app**。
+3. 在 **Choose an API** 中选择 **Scoped access**。
+4. 在 **Choose the type of access you need** 中，选择最符合你对 [Dropbox](/integrations/builtin/app-nodes/n8n-nodes-base-dropbox/) 节点使用需求的选项：
+   * **App Folder** 授予对专门为你的应用创建的单个文件夹的访问权限。
+   * **Full Dropbox** 授予对你用户的 Dropbox 中所有文件和文件夹的访问权限。
+   * 更多信息参见 [DBX Platform developer guide](https://www.dropbox.com/developers/reference/developer-guide)。
+5. 在 **Name your app** 中为应用输入一个名称，例如 `n8n integration`。
+6. 勾选同意 **Dropbox API Terms and Conditions** 的复选框。
+7. 选择 **Create app**。应用会打开 **Settings** 页面。
+8. 在 **OAuth 2** 部分的 **Generated access token** 处，选择 **Generate**。
+9. 复制该 access token，作为 **Access Token** 填入你的 n8n 凭据。
+10. 在 n8n 中选择与你为应用所选择的相同的 **App Access Type**。
+
+更多信息参见 [Dropbox App Console Settings 文档](https://www.dropbox.com/developers/reference/getting-started)。
 
 :::caution
-**User limits**
+**用户数限制**
 
-On the **Settings** tab, you can add other users to your app. Once your app links 50 Dropbox users, you will have two weeks to apply for and receive production status approval before Dropbox freezes your app from linking more users.
+在 **Settings** 标签页中，即使使用 access token 方式，你也可以把其他用户添加到你的应用中。一旦你的应用关联了 50 个 Dropbox 用户，你有两周时间申请并获得生产状态（production status）审批，否则 Dropbox 将冻结你的应用，禁止其继续关联更多用户。
+:::
+
+## 使用 OAuth2 <a id="using-oauth2"></a>
+
+:::note
+**n8n Cloud 用户注意事项**
+
+n8n Cloud 用户无需提供连接详情。选择 **Connect my account** 即可通过浏览器完成连接。
+:::
+
+Cloud 用户需要选择 **App Access Type**：
+
+* **App Folder** 授予对专门为你的应用创建的单个文件夹的访问权限。
+* **Full Dropbox** 授予对你用户的 Dropbox 中所有文件和文件夹的访问权限。
+* 更多信息参见 [DBX Platform developer guide](https://www.dropbox.com/developers/reference/developer-guide)。
+
+如果你是[自托管](/deploy/host-n8n/) n8n，则需要手动配置 OAuth2：
+
+1. 在 Dropbox 开发者门户中打开 [App Console](https://www.dropbox.com/developers/apps)。
+2. 选择 **Create app**。
+3. 在 **Choose an API** 中选择 **Scoped access**。
+4. 在 **Choose the type of access you need** 中，选择最符合你对 [Dropbox](/integrations/builtin/app-nodes/n8n-nodes-base-dropbox/) 节点使用需求的选项：
+   * **App Folder** 授予对专门为你的应用创建的单个文件夹的访问权限。
+   * **Full Dropbox** 授予对你用户的 Dropbox 中所有文件和文件夹的访问权限。
+   * 更多信息参见 [DBX Platform developer guide](https://www.dropbox.com/developers/reference/developer-guide)。
+5. 在 **Name your app** 中为应用输入一个名称，例如 `n8n integration`。
+6. 勾选同意 **Dropbox API Terms and Conditions** 的复选框。
+7. 选择 **Create app**。应用会打开 **Settings** 页面。
+8. 复制 **App key**，作为 **Client ID** 填入你的 n8n 凭据。
+9. 复制 **Secret**，作为 **Client Secret** 填入你的 n8n 凭据。
+10. 在 n8n 中复制 **OAuth Redirect URL**，填入 Dropbox 的 **Redirect URIs** 中。
+11. 在 n8n 中选择与你为应用所选择的相同的 **App Access Type**。
+
+更多信息参见 [Dropbox Implementing OAuth 文档](https://developers.dropbox.com/oauth-guide#implementing-oauth)中的说明。
+
+对于内部工具和有限的使用场景，你可以把应用保持为私有。但如果你希望应用被 50 人以上使用，或想对外分发，就需要完成 Dropbox 的生产状态审批流程。更多信息参见 [DBX Platform developer guide](https://www.dropbox.com/developers/reference/developer-guide) 中的 **Production Approval**。
+
+:::caution
+**用户数限制**
+
+在 **Settings** 标签页中，你可以把其他用户添加到你的应用中。一旦你的应用关联了 50 个 Dropbox 用户，你有两周时间申请并获得生产状态审批，否则 Dropbox 将冻结你的应用，禁止其继续关联更多用户。
 :::
 

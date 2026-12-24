@@ -1,29 +1,28 @@
 ---
-title: "Clearbit credentials"
+title: "Clearbit 凭据"
 ---
 
 
-Documentation for Clearbit credentials. Use these credentials to authenticate Clearbit in n8n, a workflow automation platform.
+Clearbit 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Clearbit 的身份验证。
 
-You can use these credentials to authenticate the following node:
+这些凭据可用于以下节点的身份验证：
 
 * [Clearbit](/integrations/builtin/app-nodes/n8n-nodes-base-clearbit/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Clearbit](https://www.clearbit.com/) account.
+创建一个 [Clearbit](https://www.clearbit.com/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Clearbit's API documentation](https://dashboard.clearbit.com/docs) for more information about authenticating with the service.
+使用该服务进行身份验证的更多信息，参见 [Clearbit 的 API 文档](https://dashboard.clearbit.com/docs)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* An **API Key**: Refer to [Clearbit's API Authentication documentation](https://dashboard.clearbit.com/docs#authentication) for more information on creating and viewing API keys.
-
+* 一个 **API Key**：创建和查看 API key 的更多信息参见 [Clearbit 的 API Authentication 文档](https://dashboard.clearbit.com/docs#authentication)。

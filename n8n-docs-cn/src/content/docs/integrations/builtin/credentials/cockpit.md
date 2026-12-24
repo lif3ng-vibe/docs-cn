@@ -1,31 +1,30 @@
 ---
-title: "Cockpit credentials"
+title: "Cockpit 凭据"
 ---
 
 
-Documentation for Cockpit credentials. Use these credentials to authenticate Cockpit in n8n, a workflow automation platform.
+Cockpit 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Cockpit 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Cockpit](/integrations/builtin/app-nodes/n8n-nodes-base-cockpit/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-* Create a [Cockpit](https://getcockpit.com/) account.
-* Set up a [self-hosted instance of Cockpit](https://getcockpit.com/documentation/core/quickstart/installation).
+* 创建一个 [Cockpit](https://getcockpit.com/) 账户。
+* 搭建一个 [Cockpit 自托管实例](https://getcockpit.com/documentation/core/quickstart/installation)。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API access token
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Cockpit's API documentation](https://getcockpit.com/documentation/core/api/introduction) for more information about the service.
+更多关于该服务的信息，参见 [Cockpit 的 API 文档](https://getcockpit.com/documentation/core/api/introduction)。
 
-## Using API access token <a id="using-api-access-token"></a>
+## 使用 API access token <a id="using-api-access-token"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* Your **Cockpit URL**: The URL you use to access your Cockpit instance
-* An **Access Token**: Refer to the [Cockpit Managing tokens documentation](https://getcockpit.com/documentation/core/api/authentication/#managing-tokens) for instructions on creating an API token. Use the **API token** as the n8n **Access Token**.
-
+* 你的 **Cockpit URL**：你访问 Cockpit 实例所用的 URL
+* 一个 **Access Token**：创建 API token 的操作说明参见 [Cockpit Managing tokens 文档](https://getcockpit.com/documentation/core/api/authentication/#managing-tokens)。将 **API token** 用作 n8n 的 **Access Token**。

@@ -1,33 +1,32 @@
 ---
-title: "Milvus credentials"
+title: "Milvus 凭据"
 ---
 
 
-Documentation for the Milvus credentials. Use these credentials to authenticate Milvus in n8n, a workflow automation platform.
+Milvus 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Milvus 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Milvus Vector Store](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-vectorstoremilvus/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create and run an [Milvus](https://milvus.io/) instance. Refer to the [Install Milvus](https://milvus.io/docs/install-overview.md) for more information.
+创建并运行一个 [Milvus](https://milvus.io/) 实例。更多信息参见 [Install Milvus](https://milvus.io/docs/install-overview.md)。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * Basic auth
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Milvus's Authentication documentation](https://milvus.io/docs/authenticate.md?tab=docker#Authenticate-User-Access) for more information about setting up authentication.
+更多关于身份验证设置的信息，参见 [Milvus 的 Authentication 文档](https://milvus.io/docs/authenticate.md?tab=docker#Authenticate-User-Access)。
 
-View n8n's [Advanced AI](/build/integrate-ai/) documentation.
+查看 n8n 的 [Advanced AI](/build/integrate-ai/) 文档。
 
-## Using basic auth <a id="using-basic-auth"></a>
+## 使用 Basic auth <a id="using-basic-auth"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* **Base URL**: The base URL of your Milvus instance. The default is `http://localhost:19530`.
-* **Username**: The username to authenticate to your Milvus instance. The default value is `root`.
-* **Password**: The password to authenticate to your Milvus instance. The default value is `Milvus`.
-
+* **Base URL**：Milvus 实例的基础 URL。默认值为 `http://localhost:19530`。
+* **Username**：用于向 Milvus 实例进行身份验证的用户名。默认值为 `root`。
+* **Password**：用于向 Milvus 实例进行身份验证的密码。默认值为 `Milvus`。

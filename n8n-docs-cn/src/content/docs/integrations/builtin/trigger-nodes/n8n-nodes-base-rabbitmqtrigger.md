@@ -3,25 +3,24 @@ title: "RabbitMQ Trigger"
 ---
 
 
-Learn how to use the RabbitMQ Trigger node in n8n. Follow technical documentation to integrate RabbitMQ Trigger node into your workflows.
+了解如何在 n8n 中使用 RabbitMQ Trigger 节点。参考技术文档，把 RabbitMQ Trigger 节点集成到你的工作流中。
 
-[RabbitMQ](https://www.rabbitmq.com) is an open-source message broker that accepts and forwards messages.
+[RabbitMQ](https://www.rabbitmq.com) 是一个开源消息代理（message broker），用于接收并转发消息。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [RabbitMQ credentials documentation](/integrations/builtin/credentials/rabbitmq/) for authentication information for this node.
+本节点的身份验证信息参见 [RabbitMQ 凭据文档](/integrations/builtin/credentials/rabbitmq/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [Rabbit MQ Trigger integrations](https://n8n.io/integrations/rabbitmq-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [Rabbit MQ Trigger 集成](https://n8n.io/integrations/rabbitmq-trigger/) 页面。
 :::
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-n8n provides an app node for RabbitMQ. Refer to the [RabbitMQ node documentation](/integrations/builtin/app-nodes/n8n-nodes-base-rabbitmq/) for more information.
+n8n 为 RabbitMQ 提供了一个应用节点。更多信息参见 [RabbitMQ 节点文档](/integrations/builtin/app-nodes/n8n-nodes-base-rabbitmq/)。
 
-View [example workflows and related content](https://n8n.io/integrations/rabbitmq-trigger/) on n8n's website.
-
+在 n8n 网站上查看[示例工作流和相关内容](https://n8n.io/integrations/rabbitmq-trigger/)。

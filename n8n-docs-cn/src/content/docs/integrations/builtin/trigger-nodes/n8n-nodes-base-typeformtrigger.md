@@ -3,19 +3,18 @@ title: "Typeform Trigger"
 ---
 
 
-Learn how to use the Typeform Trigger node in n8n. Follow technical documentation to integrate Typeform Trigger node into your workflows.
+了解如何在 n8n 中使用 Typeform Trigger 节点。参考技术文档，把 Typeform Trigger 节点集成到你的工作流中。
 
-[Typeform](https://www.typeform.com/) is an online software as a service company that specializes in online form building and online surveys. Its main software creates dynamic forms based on user needs.
+[Typeform](https://www.typeform.com/) 是一家在线 SaaS（软件即服务）公司，专注于在线表单构建和在线调查。其主打软件可以根据用户需求创建动态表单。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Typeform credentials documentation](/integrations/builtin/credentials/typeform/) for authentication information for this node.
+本节点的身份验证信息参见 [Typeform 凭据文档](/integrations/builtin/credentials/typeform/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [Typeform Trigger integrations](https://n8n.io/integrations/typeform-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [Typeform Trigger 集成](https://n8n.io/integrations/typeform-trigger/) 页面。
 :::
-

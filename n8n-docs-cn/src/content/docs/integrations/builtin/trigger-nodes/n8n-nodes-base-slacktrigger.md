@@ -3,117 +3,116 @@ title: "Slack Trigger"
 ---
 
 
-Learn how to use the Slack Trigger node in n8n. Follow technical documentation to integrate Slack Trigger node into your workflows.
+了解如何在 n8n 中使用 Slack Trigger 节点。参考技术文档，把 Slack Trigger 节点集成到你的工作流中。
 
-Use the Slack Trigger node to respond to events in [Slack](https://slack.com/) and integrate Slack with other applications. n8n has built-in support for a wide range of Slack events, including new messages, reactions, and new channels.
+用 Slack Trigger 节点响应 [Slack](https://slack.com/) 中的事件，并把 Slack 与其他应用集成。n8n 内置支持多种 Slack 事件，包括新消息、表情回应（reaction）和新频道。
 
-On this page, you'll find a list of events the Slack Trigger node can respond to and links to more resources.
+本页列出 Slack Trigger 节点可以响应的事件，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Slack credentials documentation](/integrations/builtin/credentials/slack/) for authentication information for this node.
+本节点的身份验证信息参见 [Slack 凭据文档](/integrations/builtin/credentials/slack/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [Slack integrations](https://n8n.io/integrations/slack-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [Slack 集成](https://n8n.io/integrations/slack-trigger/) 页面。
 :::
 
-## Events <a id="events"></a>
+## 事件 <a id="events"></a>
 
-* **Any Event**: The node triggers on any event in Slack.
-* **App Home Opened**: The node triggers when a user opens the [App Home](https://api.slack.com/surfaces/app-home) tab of your Slack app.
-* **Bot / App Mention**: The node triggers when your bot or app is [mentioned](https://slack.com/help/articles/205240127-Use-mentions-in-Slack) in a channel the app is in.
-* **File Made Public**: The node triggers when a file is [made public](https://slack.com/help/articles/4412651915539-Manage-public-file-sharing).
-* **File Shared**: The node triggers when a file is [shared](https://slack.com/help/articles/201330736-Add-files-to-Slack) in a channel the app is in.
-* **New Message Posted to Channel**: The node triggers when a new message is posted to a channel the app is in.
-* **New Public Channel Created**: The node triggers when a new [public channel](https://slack.com/help/articles/360017938993-What-is-a-channel) is created.
-* **New User**: The node triggers when a new user is added to Slack.
-* **Reaction Added**: The node triggers when a [reaction](https://slack.com/help/articles/202931348-Use-emoji-and-reactions) is added to a message the app is added to.
+* **Any Event**：Slack 中发生任何事件时，节点都会触发。
+* **App Home Opened**：用户打开你的 Slack 应用的 [App Home](https://api.slack.com/surfaces/app-home) 标签页时触发。
+* **Bot / App Mention**：你的机器人或应用在它所在的频道中被[提及（mention）](https://slack.com/help/articles/205240127-Use-mentions-in-Slack)时触发。
+* **File Made Public**：文件被[设为公开](https://slack.com/help/articles/4412651915539-Manage-public-file-sharing)时触发。
+* **File Shared**：文件在应用所在的频道中被[共享](https://slack.com/help/articles/201330736-Add-files-to-Slack)时触发。
+* **New Message Posted to Channel**：有新消息发布到应用所在的频道时触发。
+* **New Public Channel Created**：创建了新的[公开频道（public channel）](https://slack.com/help/articles/360017938993-What-is-a-channel)时触发。
+* **New User**：有新用户加入 Slack 时触发。
+* **Reaction Added**：应用所在的消息被添加[表情回应](https://slack.com/help/articles/202931348-Use-emoji-and-reactions)时触发。
 
-## Parameters <a id="parameters"></a>
+## 参数 <a id="parameters"></a>
 
-Once you've set the events to trigger on, use the remaining parameters to further define the node's behavior:
+设置好要触发的事件后，用其余参数进一步定义节点的行为：
 
-* **Watch Whole Workspace**: Whether the node should watch for the selected **Events** in all channels in the workspace (turned on) or not (turned off, default).<br>
+* **Watch Whole Workspace**：节点是否在工作区的所有频道中监视所选 **Events**（开启）或不监视（关闭，默认）。<br>
 
-  <div data-gb-custom-block data-tag="hint" data-style="warning" class="hint hint-warning"><p><strong>Caution</strong></p><p>This will use one execution for every event in any channel your bot or app is in. Use with caution!</p></div>
-* **Channel to Watch**: Select the channel your node should watch for the selected **Events**. This parameter only appears if you don't turn on **Watch Whole Workspace**. You can select a channel:
-  * **From list**: The node uses your credential to look up a list of channels in the workspace so you can select the channel you want.
-  * **By ID**: Enter the ID of a channel you want to watch. Slack displays the channel ID at the bottom of the channel details with a one-click copy button.
-  * **By URL**: Enter the URL of the channel you want to watch, formatted as `https://app.slack.com/client/<channel-address>`.
-* **Download Files**: Whether to download files and use them in the node's output (turned on) or not (turned off, default). Use this parameter with the **File Made Public** and **File Shared** events.
+  <div data-gb-custom-block data-tag="hint" data-style="warning" class="hint hint-warning"><p><strong>注意</strong></p><p>你的机器人或应用所在的任何频道中，每个事件都会占用一次执行。请谨慎使用！</p></div>
+* **Channel to Watch**：选择节点应在其中监视所选 **Events** 的频道。该参数仅在未开启 **Watch Whole Workspace** 时显示。你可以通过以下方式选择频道：
+  * **From list**：节点使用你的凭据查询工作区中的频道列表，供你选择想要的频道。
+  * **By ID**：输入想要监视的频道 ID。Slack 会在频道详情底部显示频道 ID，并带有一键复制按钮。
+  * **By URL**：输入想要监视的频道 URL，格式为 `https://app.slack.com/client/<channel-address>`。
+* **Download Files**：是否下载文件并在节点输出中使用（开启）或不使用（关闭，默认）。该参数与 **File Made Public** 和 **File Shared** 事件搭配使用。
 
-## Options <a id="options"></a>
+## 选项 <a id="options"></a>
 
-You can further refine the node's behavior when you **Add Option**s:
+点击 **Add Option** 可以进一步细化节点的行为：
 
-* **Resolve IDs**: Whether to resolve the IDs to their respective names and return them (turned on) or not (turned off, default).
-* **Usernames or IDs to ignore**: Select usernames or enter a comma-separated string of encoded user IDs to ignore events from. Choose from the list, or specify IDs using an [expression](/build/work-with-data/expressions-versus-data-nodes/).
-* **Emoji Names to Filter**: Enter a comma-separated, **not** colon-separated, list of emoji names (for example `thumbsup, eyes, white_check_mark`) to limit **Reaction Added** events to only those specific reactions. Leave empty to trigger on any reaction.
+* **Resolve IDs**：是否把 ID 解析为对应的名称并返回（开启）或不解析（关闭，默认）。
+* **Usernames or IDs to ignore**：选择用户名，或输入以逗号分隔的编码用户 ID 字符串，以忽略来自这些用户的事件。可从列表中选择，或使用[表达式](/build/work-with-data/expressions-versus-data-nodes/)指定 ID。
+* **Emoji Names to Filter**：输入以逗号分隔（**不要**用冒号分隔）的表情名称列表（例如 `thumbsup, eyes, white_check_mark`），把 **Reaction Added** 事件限定为仅这些特定表情。留空则对任何表情都会触发。
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-n8n provides an app node for Slack. Refer to the [Slack node documentation](/integrations/builtin/app-nodes/n8n-nodes-base-slack/) for more information.
+n8n 为 Slack 提供了一个应用节点。更多信息参见 [Slack 节点文档](/integrations/builtin/app-nodes/n8n-nodes-base-slack/)。
 
-View [example workflows and related content](https://n8n.io/integrations/slack-trigger/) on n8n's website.
+在 n8n 网站上查看[示例工作流和相关内容](https://n8n.io/integrations/slack-trigger/)。
 
-Refer to [Slack's documentation](https://api.slack.com/apis/connections/events-api) for details about their API.
+更多关于该 API 的细节，参见 [Slack 文档](https://api.slack.com/apis/connections/events-api)。
 
-## Required scopes <a id="required-scopes"></a>
+## 所需作用域 <a id="required-scopes"></a>
 
-To use this node, you need to create an application in Slack and enable event subscriptions. Refer to [Slack credentials | Slack Trigger configuration](/integrations/builtin/credentials/slack/#slack-trigger-configuration) for more information.
+使用此节点前，你需要在 Slack 中创建一个应用并启用事件订阅。更多信息参见 [Slack 凭据 | Slack Trigger 配置](/integrations/builtin/credentials/slack/#slack-trigger-configuration)。
 
-You must add the appropriate scopes to your Slack app for this trigger node to work.
+必须为你的 Slack 应用添加相应的作用域（scope），此触发器节点才能工作。
 
-The node requires scopes for the [conversations.list](https://api.slack.com/methods/conversations.list) and [users.list](https://api.slack.com/methods/users.list) methods at minimum. Check out the [Scopes | Slack credentials](/integrations/builtin/credentials/slack/#scopes) list for a more complete list of scopes.
+节点至少需要 [conversations.list](https://api.slack.com/methods/conversations.list) 和 [users.list](https://api.slack.com/methods/users.list) 方法的作用域。更完整的作用域列表参见 [作用域 | Slack 凭据](/integrations/builtin/credentials/slack/#scopes)。
 
-## Verify the webhook <a id="verify-the-webhook"></a>
+## 验证 Webhook <a id="verify-the-webhook"></a>
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Verifying that incoming webhook requests come from Slack, using a Slack Signing Secret, is available from n8n 1.106.0.
+使用 Slack Signing Secret 验证传入的 Webhook 请求是否来自 Slack 的功能，从 n8n 1.106.0 起可用。
 :::
 
-You can set a [Slack Signing Secret](https://api.slack.com/authentication/verifying-requests-from-slack#signing_secrets_admin_page) when configuring your [Slack credentials](/integrations/builtin/credentials/slack/#slack-trigger-configuration). When set, the Slack trigger node automatically verifies that requests are from Slack and include a trusted signature. n8n recommends setting this to ensure you only process requests sent from Slack.
+配置 [Slack 凭据](/integrations/builtin/credentials/slack/#slack-trigger-configuration)时，你可以设置 [Slack Signing Secret](https://api.slack.com/authentication/verifying-requests-from-slack#signing_secrets_admin_page)。设置后，Slack 触发器节点会自动验证请求来自 Slack，且带有可信签名。n8n 建议进行此设置，以确保只处理从 Slack 发来的请求。
 
-## Common issues <a id="common-issues"></a>
+## 常见问题 <a id="common-issues"></a>
 
-Here are some common errors and issues with the Slack Trigger node and steps to resolve or troubleshoot them.
+以下是 Slack Trigger 节点的一些常见错误和问题，以及相应的解决或排查步骤。
 
-### Workflow only works in testing or production <a id="workflow-only-works-in-testing-or-production"></a>
+### 工作流只在测试或生产环境之一生效 <a id="workflow-only-works-in-testing-or-production"></a>
 
-Slack only allows you to register a single webhook per app. This means that you can't switch from using the testing URL to the production URL (and vice versa) without reconfiguring the registered webhook URL.
+Slack 只允许每个应用注册一个 Webhook。这意味着，如果不重新配置已注册的 Webhook URL，就不能从测试 URL 切换到生产 URL（或反向切换）。
 
-You may have trouble with this if you try to test a workflow that's also published. Slack will only send events to one of the two webhook URLs, so the other will never receive event notifications.
+如果你尝试测试一个已发布的工作流，可能会因此遇到问题。Slack 只会把事件发送到两个 Webhook URL 中的一个，因此另一个永远收不到事件通知。
 
-To work around this, you can disable your workflow when testing:
+要绕开这个问题，你可以在测试时停用工作流：
 
 :::caution
-**Halts production traffic**
+**中断生产流量**
 
-This temporarily disables your production workflow for testing. Your workflow will no longer receive production traffic while it's unpublished.
+这一变通方法会在测试期间临时停用你的生产工作流。工作流处于未发布状态时，将不再接收生产流量。
 :::
 
-1. Go to your workflow page.
-2. From the workflow settings dropdown, click **Unpublish** to disable the workflow temporarily.
-3. Edit the **Request URL** in your the [Slack Trigger configuration](/integrations/builtin/credentials/slack/#slack-trigger-configuration) to use the testing webhook URL instead of the production webhook URL.
-4. Test your workflow using the test webhook URL.
-5. When you finish testing, edit the **Request URL** in your the [Slack Trigger configuration](/integrations/builtin/credentials/slack/#slack-trigger-configuration) to use the production webhook URL instead of the testing webhook URL.
-6. Click **Publish** to enable the workflow again. The production webhook URL should resume working.
+1. 前往你的工作流页面。
+2. 在工作流设置下拉菜单中，点击 **Unpublish** 临时停用工作流。
+3. 在 [Slack Trigger 配置](/integrations/builtin/credentials/slack/#slack-trigger-configuration)中修改 **Request URL**，把生产 Webhook URL 换成测试 Webhook URL。
+4. 使用测试 Webhook URL 测试你的工作流。
+5. 测试完成后，在 [Slack Trigger 配置](/integrations/builtin/credentials/slack/#slack-trigger-configuration)中修改 **Request URL**，把测试 Webhook URL 换回生产 Webhook URL。
+6. 点击 **Publish** 重新启用工作流。生产 Webhook URL 应会恢复工作。
 
-### Token expired <a id="token-expired"></a>
+### Token 已过期 <a id="token-expired"></a>
 
-Slack offers **token rotation** that you can turn on for bot and user tokens. This makes every tokens expire after 12 hours. While this may be useful for testing, n8n credentials using tokens with this enabled will fail after expiry. If you want to use your Slack credentials in production, this feature must be **off**.
+Slack 提供**令牌轮换**（token rotation）功能，可为 bot 令牌和用户令牌开启。开启后，每个令牌都会在 12 小时后过期。这对测试可能有用，但启用此功能后，使用这类令牌的 n8n 凭据会在过期后失效。如果要在生产环境中使用你的 Slack 凭据，该功能必须处于**关闭**状态。
 
-To check if your Slack app has token rotation turned on, refer to the [Slack API Documentation | Token Rotation](https://api.slack.com/authentication/rotation).
+要检查你的 Slack 应用是否开启了令牌轮换，参见 [Slack API 文档 | Token Rotation](https://api.slack.com/authentication/rotation)。
 
 :::note
-**If your app uses token rotation**
+**如果你的应用使用了令牌轮换**
 
-Please note, if your Slack app uses token rotation, you can't turn it off again. You need to create a new Slack app with token rotation disabled instead.
+请注意，如果你的 Slack 应用已使用令牌轮换，就无法再将其关闭。你只能新建一个禁用令牌轮换的 Slack 应用。
 :::
-

@@ -1,40 +1,40 @@
 ---
-title: "Eventbrite credentials"
+title: "Eventbrite 凭据"
 ---
 
 
-Documentation for Eventbrite credentials. Use these credentials to authenticate Eventbrite in n8n, a workflow automation platform.
+Eventbrite 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Eventbrite 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Eventbrite Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-eventbritetrigger/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create an [Eventbrite](https://www.eventbrite.com/) account.
+创建一个 [Eventbrite](https://www.eventbrite.com/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API private key
 * OAuth2
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Eventbrite's API documentation](https://www.eventbrite.com/platform/new/api) for more information about the service.
+更多关于该服务的信息，参见 [Eventbrite 的 API 文档](https://www.eventbrite.com/platform/new/api)。
 
-## Using API private key <a id="using-api-private-key"></a>
+## 使用 API private key <a id="using-api-private-key"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* A **Private Key**: Refer to the [Eventbrite API Authentication Get a Private Token documentation](https://www.eventbrite.com/platform/new/api#/introduction/authentication/1.-get-a-private-token) for detailed steps to generate a Private Token. Use this private token as the **Private Key** in the n8n credential.
+* 一个 **Private Key**：生成 Private Token 的详细步骤参见 [Eventbrite API Authentication Get a Private Token 文档](https://www.eventbrite.com/platform/new/api#/introduction/authentication/1.-get-a-private-token)。把这个 private token 作为 n8n 凭据中的 **Private Key** 使用。
 
-## Using OAuth2 <a id="using-oauth2"></a>
+## 使用 OAuth2 <a id="using-oauth2"></a>
 
 :::note
-**Note for n8n Cloud users**
+**n8n Cloud 用户注意事项**
 
-n8n Cloud users don't need to provide connection details. Select **Connect my account** to connect through your browser.
+n8n Cloud 用户无需提供连接详情。选择 **Connect my account** 即可通过浏览器完成连接。
 :::
 
-If you need to configure OAuth2 from scratch or need more detail on what's happening in the OAuth web flow, refer to the instructions in the [Eventbrite API authentication For App Partners documentation](https://www.eventbrite.com/platform/new/api#/introduction/authentication/2.-\(for-app-partners\)-authorize-your-users) to set up OAuth.
+如果你需要从零开始配置 OAuth2，或想了解更多 OAuth web 流程的细节，参见 [Eventbrite API authentication For App Partners 文档](https://www.eventbrite.com/platform/new/api#/introduction/authentication/2.-\(for-app-partners\)-authorize-your-users)中的说明来设置 OAuth。
 

@@ -3,19 +3,18 @@ title: "SurveyMonkey Trigger"
 ---
 
 
-Learn how to use the SurveyMonkey Trigger node in n8n. Follow technical documentation to integrate SurveyMonkey Trigger node into your workflows.
+了解如何在 n8n 中使用 SurveyMonkey Trigger 节点。参考技术文档，把 SurveyMonkey Trigger 节点集成到你的工作流中。
 
-[SurveyMonkey](https://www.surveymonkey.com/) is an online cloud-based SaaS survey platform that also provides a suite of paid back-end programs.
+[SurveyMonkey](https://www.surveymonkey.com/) 是一个基于云端 SaaS 的在线调查平台，同时也提供一套付费的后端程序。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [SurveyMonkey credentials documentation](/integrations/builtin/credentials/surveymonkey/) for authentication information for this node.
+本节点的身份验证信息参见 [SurveyMonkey 凭据文档](/integrations/builtin/credentials/surveymonkey/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [SurveyMonkey Trigger integrations](https://n8n.io/integrations/surveymonkey-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [SurveyMonkey Trigger 集成](https://n8n.io/integrations/surveymonkey-trigger/) 页面。
 :::
-

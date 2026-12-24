@@ -3,19 +3,18 @@ title: "Taiga Trigger"
 ---
 
 
-Learn how to use the Taiga Trigger node in n8n. Follow technical documentation to integrate Taiga Trigger node into your workflows.
+了解如何在 n8n 中使用 Taiga Trigger 节点。参考技术文档，把 Taiga Trigger 节点集成到你的工作流中。
 
-[Taiga](https://www.taiga.io/) is a free and open-source project management platform for startups, agile developers, and designers.
+[Taiga](https://www.taiga.io/) 是一个免费开源的项目管理平台，面向初创公司、敏捷开发者和设计师。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Taiga credentials documentation](/integrations/builtin/credentials/taiga/) for authentication information for this node.
+本节点的身份验证信息参见 [Taiga 凭据文档](/integrations/builtin/credentials/taiga/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [Taiga Trigger integrations](https://n8n.io/integrations/taiga-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [Taiga Trigger 集成](https://n8n.io/integrations/taiga-trigger/) 页面。
 :::
-

@@ -1,53 +1,52 @@
 ---
-title: "Medium credentials"
+title: "Medium 凭据"
 ---
 
 
-Documentation for Medium credentials. Use these credentials to authenticate Medium in n8n, a workflow automation platform.
+Medium 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Medium 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Medium](/integrations/builtin/app-nodes/n8n-nodes-base-medium/)
 
 :::caution
-**Medium API no longer supported**
+**Medium API 已不再受支持**
 
-Medium has stopped supporting the Medium API. These credentials still appear within n8n, but you can't configure new integrations using them.
+Medium 已停止支持 Medium API。这些凭据仍会出现在 n8n 中，但无法再用它们配置新的集成。
 :::
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-* Create an account on [Medium](https://www.medium.com/).
-* For OAuth2, request access to credentials by emailing <yourfriends@medium.com>.
+* 在 [Medium](https://www.medium.com/) 上创建账户。
+* OAuth2 需发邮件至 <yourfriends@medium.com> 申请凭据访问权限。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API access token
 * OAuth2
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Medium's API documentation](https://github.com/Medium/medium-api-docs) for more information about the service.
+更多关于该服务的信息，参见 [Medium 的 API 文档](https://github.com/Medium/medium-api-docs)。
 
-## Using API access token <a id="using-api-access-token"></a>
+## 使用 API access token <a id="using-api-access-token"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* An API **Access Token**: Generate a token in **Settings >** [**Security and apps**](https://medium.com/me/settings/security) **> Integration tokens**. Use the integration token this generates as your n8n **Access Token**.
+* 一个 API **Access Token**：在 **Settings >** [**Security and apps**](https://medium.com/me/settings/security) **> Integration tokens** 中生成 token。把生成的 integration token 用作 n8n 的 **Access Token**。
 
-Refer to the Medium API [Self-issued access tokens documentation](https://github.com/Medium/medium-api-docs?tab=readme-ov-file#21-self-issued-access-tokens) for more information.
+更多信息参见 Medium API 的 [Self-issued access tokens 文档](https://github.com/Medium/medium-api-docs?tab=readme-ov-file#21-self-issued-access-tokens)。
 
-## Using OAuth2 <a id="using-oauth2"></a>
+## 使用 OAuth2 <a id="using-oauth2"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* A **Client ID**
-* A **Client Secret**
+* 一个 **Client ID**
+* 一个 **Client Secret**
 
-To generate a **Client ID** and **Client Secret**, you'll need access to the **Developers** menu. From there, create a new application to generate the Client ID and Secret.
+要生成 **Client ID** 和 **Client Secret**，你需要能访问 **Developers** 菜单。在其中创建一个新应用来生成 Client ID 和 Secret。
 
-Use these settings for your new application:
+新应用使用以下设置：
 
-* Select **OAuth 2** as the **Authorization Protocol**
-* Copy the **OAuth Callback URL** from n8n and use this as the **Callback URL** in Medium.
-
+* 把 **Authorization Protocol** 选为 **OAuth 2**
+* 从 n8n 复制 **OAuth Callback URL**，用作 Medium 中的 **Callback URL**。

@@ -3,53 +3,52 @@ title: "Google Vertex Chat Model"
 ---
 
 
-Learn how to use the Google Vertex Chat Model node in n8n. Follow technical documentation to integrate Google Vertex Chat Model node into your workflows.
+了解如何在 n8n 中使用 Google Vertex Chat Model 节点。参考技术文档，把 Google Vertex Chat Model 节点集成到你的工作流中。
 
-Use the Google Vertex AI Chat Model node to use Google's Vertex AI chat models with conversational agents[^1].
+用 Google Vertex AI Chat Model 节点，把 Google 的 Vertex AI 聊天模型接入对话智能体[^1]。
 
-On this page, you'll find the node parameters for the Google Vertex AI Chat Model node, and links to more resources.
+本页列出 Google Vertex AI Chat Model 节点的节点参数，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Use [Google Vertex AI credentials](/integrations/builtin/credentials/googlevertexai/) to store the project and region with your service account details. This node also supports [Google Service Account credentials](/integrations/builtin/credentials/google/service-account/).
+使用 [Google Vertex AI 凭据](/integrations/builtin/credentials/googlevertexai/)，把项目和区域与服务账号详情一起存储。此节点也支持 [Google Service Account 凭据](/integrations/builtin/credentials/google/service-account/)。
 :::
 
 :::note
-**Parameter resolution in sub-nodes**
+**子节点中的参数解析**
 
-Sub-nodes behave differently to other nodes when processing multiple items using an expression.
+在处理多个条目时，子节点使用表达式的方式与其他节点不同。
 
-Most nodes, including root nodes, take any number of items as input, process these items, and output the results. You can use expressions to refer to input items, and the node resolves the expression for each item in turn. For example, given an input of five `name` values, the expression `{{ $json.name }}` resolves to each name in turn.
+大多数节点（包括根节点）接受任意数量的条目作为输入，逐个处理这些条目并输出结果。你可以用表达式引用输入条目，节点会依次为每个条目解析表达式。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 会依次解析为每个名称。
 
-In sub-nodes, the expression always resolves to the first item. For example, given an input of five `name` values, the expression `{{ $json.name }}` always resolves to the first name.
+而在子节点中，表达式始终解析为第一个条目。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 始终解析为第一个名称。
 :::
 
-## Node parameters <a id="node-parameters"></a>
+## 节点参数 <a id="node-parameters"></a>
 
-* **Authentication**: Select **Google Service Account** (the default) or **Google Vertex AI**.
-* **Project ID**: For **Google Service Account** authentication, n8n loads the project list using the service account's access. Select a listed project, or enter the project ID manually. For **Google Vertex AI** authentication, configure the project in the credential.
-* **Model Name**: Enter the name of the model to use for completions, for example `gemini-2.5-flash`. Refer to [Google models](https://cloud.google.com/vertex-ai/generative-ai/docs/learn/models) for a list of available models.
-* **Region**: Select **Default (Use Credential Region)** to use the region set in the credential. To override it, select **Global**, **EU (Multi-Region)**, or **US (Multi-Region)**.
+* **Authentication**：选择 **Google Service Account**（默认）或 **Google Vertex AI**。
+* **Project ID**：使用 **Google Service Account** 身份验证时，n8n 会用服务账号的访问权限加载项目列表。从列表中选择一个项目，或手动输入项目 ID。使用 **Google Vertex AI** 身份验证时，请在凭据中配置项目。
+* **Model Name**：输入用于生成补全内容的模型名称，例如 `gemini-2.5-flash`。可用模型列表参见 [Google models](https://cloud.google.com/vertex-ai/generative-ai/docs/learn/models)。
+* **Region**：选择 **Default (Use Credential Region)** 以使用凭据中设置的区域。要覆盖它，请选择 **Global**、**EU (Multi-Region)** 或 **US (Multi-Region)**。
 
-## Node options <a id="node-options"></a>
+## 节点选项 <a id="node-options"></a>
 
-* **Maximum Number of Tokens**: Enter the maximum number of tokens used, which sets the completion length.
-* **Sampling Temperature**: Use this option to control the randomness of the sampling process. A higher temperature creates more diverse sampling, but increases the risk of hallucinations.
-* **Thinking Budget**: Controls reasoning tokens for thinking models. Set to `0` to disable automatic thinking. Set to `-1` for dynamic thinking. Leave empty for auto mode.
-* **Top K**: Enter the number of token choices the model uses to generate the next token.
-* **Top P**: Use this option to set the probability the completion should use. Use a lower value to ignore less probable options.
-* **Safety Settings**: Gemini supports adjustable safety settings. Refer to Google's [Gemini API safety settings](https://ai.google.dev/docs/safety_setting_gemini) for information on the available filters and levels.
+* **Maximum Number of Tokens**：输入使用的最大 token 数，它决定补全内容的长度。
+* **Sampling Temperature**：用此选项控制采样过程的随机性。温度越高，采样越多样，但产生幻觉的风险也越大。
+* **Thinking Budget**：控制思考型模型的推理 token。设为 `0` 可禁用自动思考，设为 `-1` 为动态思考，留空则为自动模式。
+* **Top K**：输入模型生成下一个 token 时考虑的候选 token 数量。
+* **Top P**：用此选项设置补全内容采用的概率。取较低值可忽略可能性较低的选项。
+* **Safety Settings**：Gemini 支持可调整的安全设置。可用的过滤器及级别参见 Google 的 [Gemini API safety settings](https://ai.google.dev/docs/safety_setting_gemini)。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Google Vertex Chat Model node documentation integration templates](https://n8n.io/integrations/google-vertex-chat-model) or [search all templates](https://n8n.io/workflows/)
+[浏览 Google Vertex Chat Model 节点文档集成模板](https://n8n.io/integrations/google-vertex-chat-model)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [LangChain's Google Vertex AI documentation](https://docs.langchain.com/oss/javascript/integrations/chat/google_vertex_ai) for more information about the service.
+更多关于该服务的信息，参见 [LangChain 的 Google Vertex AI 文档](https://docs.langchain.com/oss/javascript/integrations/chat/google_vertex_ai)。
 
-View n8n's [Advanced AI](/build/integrate-ai/) documentation.
+查看 n8n 的 [Advanced AI](/build/integrate-ai/) 文档。
 
-[^1]: AI agents are artificial intelligence systems capable of responding to requests, making decisions, and performing real-world tasks for users. They use large language models (LLMs) to interpret user input and make decisions about how to best process requests using the information and resources they have available.
-
+[^1]: AI 智能体是能够响应请求、做出决策并为用户执行实际任务的人工智能系统。它们使用大语言模型（LLM）来理解用户输入，并根据自己掌握的信息和资源，决定如何最佳地处理请求。

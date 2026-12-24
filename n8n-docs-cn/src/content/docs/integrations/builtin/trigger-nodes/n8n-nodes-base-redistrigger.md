@@ -3,21 +3,20 @@ title: "Redis Trigger"
 ---
 
 
-Learn how to use the Redis Trigger node in n8n. Follow technical documentation to integrate Redis Trigger node into your workflows.
+了解如何在 n8n 中使用 Redis Trigger 节点。参考技术文档，把 Redis Trigger 节点集成到你的工作流中。
 
-[Redis](https://redis.io/) is an open-source, in-memory data structure store, used as a database, cache and message broker.
+[Redis](https://redis.io/) 是一个开源的内存数据结构存储，可用作数据库、缓存和消息代理。
 
-Use the Redis Trigger node to subscribe to a Redis channel. The workflow starts whenever the channel receives a new message.
+使用 Redis Trigger 节点订阅 Redis 频道。频道每收到一条新消息，工作流就会启动。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Redis credentials documentation](/integrations/builtin/credentials/redis/) for authentication information for this node.
+本节点的身份验证信息参见 [Redis 凭据文档](/integrations/builtin/credentials/redis/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [Redis Trigger integrations](https://n8n.io/integrations/redis-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [Redis Trigger 集成](https://n8n.io/integrations/redis-trigger/) 页面。
 :::
-

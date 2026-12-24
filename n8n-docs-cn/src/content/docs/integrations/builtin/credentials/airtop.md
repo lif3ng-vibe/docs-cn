@@ -1,36 +1,35 @@
 ---
-title: "Airtop credentials"
+title: "Airtop 凭据"
 ---
 
 
-Documentation for the Airtop credentials. Use these credentials to authenticate Airtop in n8n, a workflow automation platform.
+Airtop 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Airtop 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Airtop](/integrations/builtin/app-nodes/n8n-nodes-base-airtop/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create an [Airtop](https://portal.airtop.ai/sign-up) account.
+创建一个 [Airtop](https://portal.airtop.ai/sign-up) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Airtop's API documentation](https://docs.airtop.ai/api-reference/airtop-api) for more information about the service.
+更多关于该服务的信息，参见 [Airtop 的 API 文档](https://docs.airtop.ai/api-reference/airtop-api)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need an [Airtop](https://portal.airtop.ai/sign-up) account and an **API key**. To generate a new key:
+要配置此凭据，你需要一个 [Airtop](https://portal.airtop.ai/sign-up) 账户和一个 **API key**。生成新 key 的步骤：
 
-1. Log in to the [Airtop Portal](https://portal.airtop.ai).
-2. Go to [API Keys](https://portal.airtop.ai/api-keys).
-3. Select the **+ Create new key** button.
-4. Enter a name for the API key.
-5. Select the generated key to copy the key.
-6. Enter this as the **API Key** in your n8n credential.
+1. 登录 [Airtop Portal](https://portal.airtop.ai)。
+2. 前往 [API Keys](https://portal.airtop.ai/api-keys)。
+3. 选择 **+ Create new key** 按钮。
+4. 为 API key 输入一个名称。
+5. 选择生成的 key 即可复制。
+6. 将其作为 **API Key** 填入你的 n8n 凭据。
 
-Refer to [Airtop's Support](https://docs.airtop.ai/guides/misc/support) for assistance if you have any issues creating your API key.
-
+如果创建 API key 时遇到问题，参见 [Airtop 的支持页面](https://docs.airtop.ai/guides/misc/support)寻求帮助。

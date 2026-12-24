@@ -1,26 +1,26 @@
 ---
-title: "DFIR-IRIS credentials"
+title: "DFIR-IRIS 凭据"
 ---
 
 
-Documentation for the DFIR-IRIS credentials. Use these credentials to authenticate DFIR-IRIS in n8n, a workflow automation platform.
+DFIR-IRIS 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 DFIR-IRIS 的身份验证。
 
-You can use these credentials to authenticate when using the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to make a [Custom API call](/integrations/builtin/custom-api-actions-for-existing-nodes/).
+使用 [HTTP Request 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)发起 [Custom API call](/integrations/builtin/custom-api-actions-for-existing-nodes/) 时，可用这些凭据完成身份验证。
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-An accessible instance of [DFIR-IRIS](https://docs.dfir-iris.org/latest/getting_started/).
+一个可访问的 [DFIR-IRIS](https://docs.dfir-iris.org/latest/getting_started/) 实例。
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [DFIR-IRIS's API documentation](https://docs.dfir-iris.org/operations/api/) for more information about authenticating with the service.
+更多关于该服务身份验证的信息，参见 [DFIR-IRIS 的 API 文档](https://docs.dfir-iris.org/operations/api/)。
 
-This is a credential-only node. Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) to learn more. View [example workflows and related content](https://n8n.io/integrations/iris-dfir/) on n8n's website.
+这是一个仅提供凭据的节点。更多信息参见 [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/)。你可以在 n8n 网站上查看[示例工作流和相关内容](https://n8n.io/integrations/iris-dfir/)。
 
-## Using API Key <a id="using-api-key"></a>
+## 使用 API Key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* An **API Key**: Refer to [DFIR-IRIS's API documentation](https://docs.dfir-iris.org/operations/api/) for instructions on getting your API key.
-* The **Base URL** of your DFIR-IRIS instance.
+* 一个 **API Key**：获取 API key 的说明参见 [DFIR-IRIS 的 API 文档](https://docs.dfir-iris.org/operations/api/)。
+* 你的 DFIR-IRIS 实例的 **Base URL**。
 

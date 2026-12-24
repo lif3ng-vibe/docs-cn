@@ -3,19 +3,18 @@ title: "SeaTable Trigger"
 ---
 
 
-Learn how to use the SeaTable Trigger node in n8n. Follow technical documentation to integrate SeaTable Trigger node into your workflows.
+了解如何在 n8n 中使用 SeaTable Trigger 节点。参考技术文档，把 SeaTable Trigger 节点集成到你的工作流中。
 
-[SeaTable](https://seatable.com/) is a collaborative database application with a spreadsheet interface.
+[SeaTable](https://seatable.com/) 是一款带电子表格界面的协作数据库应用。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [SeaTable credentials documentation](/integrations/builtin/credentials/seatable/) for authentication information for this node.
+本节点的身份验证信息参见 [SeaTable 凭据文档](/integrations/builtin/credentials/seatable/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [SeaTable Trigger integrations](https://n8n.io/integrations/seatable-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [SeaTable Trigger 集成](https://n8n.io/integrations/seatable-trigger/) 页面。
 :::
-

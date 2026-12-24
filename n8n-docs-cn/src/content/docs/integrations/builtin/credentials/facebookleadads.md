@@ -1,63 +1,63 @@
 ---
-title: "Facebook Lead Ads credentials"
+title: "Facebook Lead Ads 凭据"
 ---
 
 
-Documentation for the Facebook Lead Ads credentials. Use these credentials to authenticate Facebook Lead Ads in n8n, a workflow automation platform.
+Facebook Lead Ads 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Facebook Lead Ads 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Facebook Lead Ads trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-facebookleadadstrigger/)
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * OAuth2
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Facebook Lead Ads' documentation](https://developers.facebook.com/docs/marketing-api/guides/lead-ads/) for more information about the service.
+更多关于该服务的信息，参见 [Facebook Lead Ads 的文档](https://developers.facebook.com/docs/marketing-api/guides/lead-ads/)。
 
-View [example workflows and related content](https://n8n.io/integrations/facebook-lead-ads-trigger/) on n8n's website.
+你可以在 n8n 网站上查看[示例工作流和相关内容](https://n8n.io/integrations/facebook-lead-ads-trigger/)。
 
-## Using OAuth2 <a id="using-oauth2"></a>
+## 使用 OAuth2 <a id="using-oauth2"></a>
 
-To configure this credential, you'll need a [Meta for Developers](https://developers.facebook.com/) account and:
+要配置此凭据，你需要一个 [Meta for Developers](https://developers.facebook.com/) 账户，以及：
 
-* A **Client ID**
-* A **Client Secret**
+* 一个 **Client ID**
+* 一个 **Client Secret**
 
-To get both, [create a Meta app](https://developers.facebook.com/docs/development/create-an-app) with either the Facebook Login product or the Facebook Login for Business product.
+要获取这两者，需要创建一个带 Facebook Login 或 Facebook Login for Business 产品的 [Meta 应用](https://developers.facebook.com/docs/development/create-an-app)。
 
-To create your app and set up the credential with **Facebook Login for Business**:
+以下是以 **Facebook Login for Business** 创建应用并设置凭据的步骤：
 
-1. Go to the Meta Developer [App Dashboard](https://developers.facebook.com/apps) and select **Create App**.
-2. If you have a business portfolio and you're ready to connect the app to it, select the business portfolio. If you don't have a business portfolio or you're not ready to connect the app to the portfolio, select **I don’t want to connect a business portfolio yet** and select **Next**. The **Use cases** page opens.
-3. Select **Other**, then select **Next**.
-4. Select **Business** and **Next**.
-5. Complete the essential information:
-   * Add an **App name**.
-   * Add an **App contact email**.
-   * Here again you can connect to a business portfolio or skip it.
-6. Select **Create app**. The **Add products to your app** page opens.
-7. Select **Facebook Login for Business**. The **Settings** page for this product opens.
-8. Copy the **OAuth Redirect URL** from your n8n credential.
-9. In your Meta app settings in **Client OAuth settings**, paste that URL as the **Valid OAuth Redirect URIs**.
-10. Select **App settings > Basic** from the left menu.
-11. Copy the **App ID** and enter it as the **Client ID** within your n8n credential.
-12. Copy the **App Secret** and enter it as the **Client Secret** within your n8n credential.
+1. 前往 Meta Developer 的 [App Dashboard](https://developers.facebook.com/apps) 并选择 **Create App**。
+2. 如果你有 business portfolio 并且准备好把应用连接到它，选择该 business portfolio。如果你没有 business portfolio，或还没准备好把应用连接到 portfolio，选择 **I don’t want to connect a business portfolio yet**，然后选择 **Next**。页面会打开 **Use cases** 页。
+3. 选择 **Other**，然后选择 **Next**。
+4. 选择 **Business**，然后选择 **Next**。
+5. 完善基本信息：
+   * 添加一个 **App name**。
+   * 添加一个 **App contact email**。
+   * 这一步同样可以连接 business portfolio，也可以跳过。
+6. 选择 **Create app**。页面会打开 **Add products to your app** 页。
+7. 选择 **Facebook Login for Business**。页面会打开该产品的 **Settings** 页。
+8. 从你的 n8n 凭据中复制 **OAuth Redirect URL**。
+9. 在你的 Meta 应用设置的 **Client OAuth settings** 中，把该 URL 粘贴为 **Valid OAuth Redirect URIs**。
+10. 在左侧菜单中选择 **App settings > Basic**。
+11. 复制 **App ID**，作为 **Client ID** 填入你的 n8n 凭据。
+12. 复制 **App Secret**，作为 **Client Secret** 填入你的 n8n 凭据。
 
-Your credential should successfully connect now, but you'll need to go through the steps to take your Meta app live before you can use it with the [Facebook Lead Ads trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-facebookleadadstrigger/). Here's a summary of what you'll need to do:
+现在你的凭据应该可以成功连接了，但在把它用于 [Facebook Lead Ads trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-facebookleadadstrigger/) 之前，你还需要走完让 Meta 应用上线的流程。你需要做的事概要如下：
 
-1. In your Meta app, select **App settings > Basic** from the left menu.
-2. Enter a **Privacy Policy URL**. (Required to take the app "Live.")
-3. Select **Save changes**.
-4. At the top of the page, toggle the **App Mode** from **Development** to **Live**.
-5. Facebook Login for Business requires Advanced Access for `public_profile`. To add it, go to **App Review > Permissions and Features**.
-6. Search for `public_profile` and select **Request advanced access**.
-7. Complete the steps for [business verification](https://www.facebook.com/business/tools/meta-verified-for-business/).
-8. Use the [Lead Ads Testing Tool](https://developers.facebook.com/tools/lead-ads-testing) to trigger some demo form submissions and test your workflow.
+1. 在你的 Meta 应用中，在左侧菜单中选择 **App settings > Basic**。
+2. 输入一个 **Privacy Policy URL**。（让应用“上线”前必须填写。）
+3. 选择 **Save changes**。
+4. 在页面顶部，把 **App Mode** 从 **Development** 切换为 **Live**。
+5. Facebook Login for Business 需要为 `public_profile` 申请 Advanced Access。要添加它，前往 **App Review > Permissions and Features**。
+6. 搜索 `public_profile` 并选择 **Request advanced access**。
+7. 完成[企业验证](https://www.facebook.com/business/tools/meta-verified-for-business/)（business verification）的步骤。
+8. 使用 [Lead Ads Testing Tool](https://developers.facebook.com/tools/lead-ads-testing) 触发一些演示表单提交，测试你的工作流。
 
-Refer to Meta's [Create an app](https://developers.facebook.com/docs/development/create-an-app) documentation for more information on creating an app, required fields like the Privacy Policy URL, and adding products.
+关于创建应用、Privacy Policy URL 这类必填字段以及添加产品的更多信息，参见 Meta 的 [Create an app](https://developers.facebook.com/docs/development/create-an-app) 文档。
 
-For more information on the app modes and switching to **Live** mode, refer to [App Modes](https://developers.facebook.com/docs/development/build-and-test/app-modes) and [Publish | App Types](https://developers.facebook.com/docs/development/release#app-types).
+关于应用模式及切换到 **Live** 模式的更多信息，参见 [App Modes](https://developers.facebook.com/docs/development/build-and-test/app-modes) 和 [Publish | App Types](https://developers.facebook.com/docs/development/release#app-types)。
 

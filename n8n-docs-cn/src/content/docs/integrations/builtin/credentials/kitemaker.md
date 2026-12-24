@@ -1,29 +1,28 @@
 ---
-title: "Kitemaker credentials"
+title: "Kitemaker 凭据"
 ---
 
 
-Documentation for Kitemaker credentials. Use these credentials to authenticate Kitemaker in n8n, a workflow automation platform.
+Kitemaker 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Kitemaker 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Kitemaker](/integrations/builtin/app-nodes/n8n-nodes-base-kitemaker/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Kitemaker](https://www.kitemaker.co/) account.
+创建一个 [Kitemaker](https://www.kitemaker.co/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API access token
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Kitemaker's API documentation](https://kitemakerhq.github.io/rest-docs/) for more information about the service.
+更多关于该服务的信息，参见 [Kitemaker 的 API 文档](https://kitemakerhq.github.io/rest-docs/)。
 
-## Using API access token <a id="using-api-access-token"></a>
+## 使用 API access token <a id="using-api-access-token"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* A **Personal Access Token**: Generate a personal access token from **Manage > Developer settings**. Refer to [API Authentication](https://kitemakerhq.github.io/rest-docs/#documentationauthentication) for more detailed instructions.
-
+* 一个 **Personal Access Token**：在 **Manage > Developer settings** 中生成 personal access token。更详细的步骤参见 [API Authentication](https://kitemakerhq.github.io/rest-docs/#documentationauthentication)。

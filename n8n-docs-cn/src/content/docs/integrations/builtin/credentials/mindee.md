@@ -1,46 +1,45 @@
 ---
-title: "Mindee credentials"
+title: "Mindee 凭据"
 ---
 
 
-Documentation for Mindee credentials. Use these credentials to authenticate Mindee in n8n, a workflow automation platform.
+Mindee 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Mindee 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Mindee](/integrations/builtin/app-nodes/n8n-nodes-base-mindee/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Mindee](https://mindee.com) account.
+创建一个 [Mindee](https://mindee.com) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
-* Mindee API (V2): for use with all [Mindee V2 models](https://docs.mindee.com/models/).
+* Mindee API (V2)：用于所有 [Mindee V2 模型](https://docs.mindee.com/models/)。
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Mindee's API Documentation](https://docs.mindee.com/integrations/api-reference) for more information about the service.
+更多关于该服务的信息，参见 [Mindee 的 API 文档](https://docs.mindee.com/integrations/api-reference)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* An **API Key**: Refer to the Mindee [Create & Manage API Keys documentation](https://docs.mindee.com/integrations/api-keys) for instructions on creating API keys.
+* 一个 **API Key**：创建 API key 的操作说明参见 Mindee 的 [Create & Manage API Keys 文档](https://docs.mindee.com/integrations/api-keys)。
 
-## Using Mindee V1 <a id="using-mindee-v1"></a>
+## 使用 Mindee V1 <a id="using-mindee-v1"></a>
 
 :::caution
-It's [no longer possible](https://docs.mindee.com/v1/get-started/setup-your-account) to create new Mindee V1 accounts.
+现在已经[无法](https://docs.mindee.com/v1/get-started/setup-your-account)创建新的 Mindee V1 账户。
 
-Access to the [V1 platform](https://platform.mindee.com/) allows managing V1 API keys.
+访问 [V1 平台](https://platform.mindee.com/)可以管理 V1 API key。
 :::
 
-If you still have access to the [Mindee V1 platform](https://platform.mindee.com/), you can continue to use your existing API credentials with existing Mindee nodes on node versions 1–3:
+如果你仍能访问 [Mindee V1 平台](https://platform.mindee.com/)，可以在版本 1–3 的现有 Mindee 节点上继续使用现有的 API 凭据：
 
-* Invoice API key: For use with the [Invoice OCR API](https://docs.mindee.com/v1/off-the-shelf-products/invoice-ocr)
-* Receipt API key: For use with the [Receipt OCR API](https://docs.mindee.com/v1/off-the-shelf-products/receipt-ocr)
+* Invoice API key：用于 [Invoice OCR API](https://docs.mindee.com/v1/off-the-shelf-products/invoice-ocr)
+* Receipt API key：用于 [Receipt OCR API](https://docs.mindee.com/v1/off-the-shelf-products/receipt-ocr)
 
-To configure V1 credentials, you'll need:
+要配置 V1 凭据，你需要：
 
-* A **V1 API Key**: Refer to the Mindee V1 [Create & Manage API Keys documentation](https://docs.mindee.com/v1/get-started/create-api-key) for instructions on creating V1 API keys.
-
+* 一个 **V1 API Key**：创建 V1 API key 的操作说明参见 Mindee V1 的 [Create & Manage API Keys 文档](https://docs.mindee.com/v1/get-started/create-api-key)。

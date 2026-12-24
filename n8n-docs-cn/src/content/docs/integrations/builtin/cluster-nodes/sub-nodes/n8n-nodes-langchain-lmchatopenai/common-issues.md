@@ -3,25 +3,25 @@ title: "Common issues"
 ---
 
 
-Documentation for common issues and questions in the OpenAI Chat Model node in n8n, a workflow automation platform. Includes details of the issue and suggested solutions.
+本文档记录自动化工作流平台 n8n 中 OpenAI Chat Model 节点的常见问题与疑问，包含问题详情和建议的解决方法。
 
-Here are some common errors and issues with the [OpenAI Chat Model node](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatopenai/) and steps to resolve or troubleshoot them.
+以下是 [OpenAI Chat Model 节点](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatopenai/)的一些常见错误和问题，以及解决或排查它们的步骤。
 
-## Processing parameters <a id="processing-parameters"></a>
+## 处理参数 <a id="processing-parameters"></a>
 
-The OpenAI Chat Model node is a sub-node[^1]. Sub-nodes behave differently than other nodes when processing multiple items using expressions.
+OpenAI Chat Model 节点是一个子节点[^1]。在处理多个条目时，子节点使用表达式的方式与其他节点不同。
 
-Most nodes, including [root nodes](#user-content-fn-2)[^2], take any number of items as input, process these items, and output the results. You can use expressions to refer to input items, and the node resolves the expression for each item in turn. For example, given an input of five name values, the expression `{{ $json.name }}` resolves to each name in turn.
+大多数节点（包括[根节点](#user-content-fn-2)[^2]）接受任意数量的条目作为输入，逐个处理这些条目并输出结果。你可以用表达式引用输入条目，节点会依次为每个条目解析表达式。例如，输入五个 name 值时，表达式 `{{ $json.name }}` 会依次解析为每个名称。
 
-In sub-nodes, the expression always resolves to the first item. For example, given an input of five name values, the expression `{{ $json.name }}` always resolves to the first name.
+而在子节点中，表达式始终解析为第一个条目。例如，输入五个 name 值时，表达式 `{{ $json.name }}` 始终解析为第一个名称。
 
-### The service is receiving too many requests from you <a id="the-service-is-receiving-too-many-requests-from-you"></a>
+### 服务收到的来自你的请求过多 <a id="the-service-is-receiving-too-many-requests-from-you"></a>
 
-This error displays when you've exceeded [OpenAI's rate limits](https://platform.openai.com/docs/guides/rate-limits).
+当你超出 [OpenAI 的速率限制](https://platform.openai.com/docs/guides/rate-limits)时，会显示此错误。
 
-There are two ways to work around this issue:
+有两种方法可以绕过这个问题：
 
-1. Split your data up into smaller chunks using the [Loop Over Items](/integrations/builtin/core-nodes/n8n-nodes-base-splitinbatches/) node and add a [Wait](/integrations/builtin/core-nodes/n8n-nodes-base-wait/) node at the end for a time amount that will help. Copy the code below and paste it into a workflow to use as a template.
+1. 用 [Loop Over Items](/integrations/builtin/core-nodes/n8n-nodes-base-splitinbatches/) 节点把数据拆分成更小的批次，并在末尾添加一个 [Wait](/integrations/builtin/core-nodes/n8n-nodes-base-wait/) 节点，设置一个有帮助的等待时长。复制下面的代码并粘贴到工作流中，作为模板使用。
 
    ```
    {
@@ -131,47 +131,46 @@ There are two ways to work around this issue:
        "pinData": {}
    }
    ```
-2. Use the [HTTP Request](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) node with the built-in batch-limit option against the [OpenAI API](https://platform.openai.com/docs/quickstart) instead of using the OpenAI node.
+2. 使用带内置批次上限选项的 [HTTP Request](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) 节点直接调用 [OpenAI API](https://platform.openai.com/docs/quickstart)，而不是使用 OpenAI 节点。
 
-### Insufficient quota <a id="insufficient-quota"></a>
-
-:::note
-**Quota issues**
-
-There are a number of OpenAI issues surrounding quotas, including failures when quotas have been recently topped up. To avoid these issues, ensure that there is credit in the account and issue a new API key from the [API keys screen](https://platform.openai.com/settings/organization/api-keys).
-:::
-
-This error displays when your OpenAI account doesn't have enough credits or capacity to fulfill your request. This may mean that your OpenAI trial period has ended, that your account needs more credit, or that you've gone over a usage limit.
-
-To troubleshoot this error, on your [OpenAI settings](https://platform.openai.com/settings/organization/billing/overview) page:
-
-* Select the correct organization for your API key in the first selector in the upper-left corner.
-* Select the correct project for your API key in the second selector in the upper-left corner.
-* Check the organization-level [billing overview](https://platform.openai.com/settings/organization/billing/overview) page to ensure that the organization has enough credit. Double-check that you select the correct organization for this page.
-* Check the organization-level [usage limits](https://platform.openai.com/settings/organization/limits) page. Double-check that you select the correct organization for this page and scroll to the **Usage limits** section to verify that you haven't exceeded your organization's usage limits.
-* Check your OpenAI project's usage limits. Double-check that you select the correct project in the second selector in the upper-left corner. Select **Project** > **Limits** to view or change the project limits.
-* Check that the [OpenAI API](https://status.openai.com/) is operating as expected.
+### 配额不足 <a id="insufficient-quota"></a>
 
 :::note
-**Balance waiting period**
+**配额问题**
 
-After topping up your balance, there may be a delay before your OpenAI account reflects the new balance.
+OpenAI 有不少与配额相关的问题，包括刚充值配额就失败的情况。要避免这些问题，请确保账户中有余额，并在 [API keys 界面](https://platform.openai.com/settings/organization/api-keys)重新生成一个 API 密钥。
 :::
 
-In n8n:
+当你的 OpenAI 账户没有足够的余额或容量来满足请求时，会显示此错误。这可能意味着你的 OpenAI 试用期已结束、账户需要更多余额，或者你已超出某项使用限额。
 
-* check that the [OpenAI credentials](/integrations/builtin/credentials/openai/) use a valid [OpenAI API key](https://platform.openai.com/api-keys) for the account you've added money to
-* ensure that you connect the [OpenAI node](/integrations/builtin/app-nodes/n8n-nodes-langchain-openai/) to the correct [OpenAI credentials](/integrations/builtin/credentials/openai/)
+要排查此错误，在你的 [OpenAI 设置](https://platform.openai.com/settings/organization/billing/overview)页面上：
 
-If you find yourself frequently running out of account credits, consider turning on auto recharge in your [OpenAI billing settings](https://platform.openai.com/settings/organization/billing/overview) to automatically reload your account with credits when your balance reaches $0.
+* 在左上角第一个选择器中，为你的 API 密钥选择正确的组织。
+* 在左上角第二个选择器中，为你的 API 密钥选择正确的项目。
+* 查看组织级[账单总览](https://platform.openai.com/settings/organization/billing/overview)页面，确保组织有足够的余额。请再次确认你为该页面选择了正确的组织。
+* 查看组织级[使用限额](https://platform.openai.com/settings/organization/limits)页面。请再次确认你为该页面选择了正确的组织，并滚动到 **Usage limits** 部分，确认你没有超出组织的使用限额。
+* 检查你的 OpenAI 项目的使用限额。请再次确认你在左上角第二个选择器中选择了正确的项目。选择 **Project** > **Limits** 可查看或更改项目限额。
+* 确认 [OpenAI API](https://status.openai.com/) 运行正常。
 
-### Bad request - please check your parameters <a id="bad-request-please-check-your-parameters"></a>
+:::note
+**余额生效延迟**
 
-This error displays when the request results in an error but n8n wasn't able to interpret the error message from OpenAI.
+充值之后，OpenAI 账户可能需要一段时间才会显示新余额。
+:::
 
-To begin troubleshooting, try running the same operation using the [HTTP Request](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) node, which should provide a more detailed error message.
+在 n8n 中：
 
-[^1]: n8n cluster nodes consist of one or more sub-nodes connected to a root node. Sub-nodes extend the functionality of the root node, providing access to specific services or resources or offering specific types of dedicated processing, like calculator functionality, for example.
+* 检查 [OpenAI 凭据](/integrations/builtin/credentials/openai/)是否为你充值过的账户使用了有效的 [OpenAI API 密钥](https://platform.openai.com/api-keys)
+* 确保你把 [OpenAI 节点](/integrations/builtin/app-nodes/n8n-nodes-langchain-openai/)连接到了正确的 [OpenAI 凭据](/integrations/builtin/credentials/openai/)
 
-[^2]: Each n8n cluster node contains a single root node that defines the main functionality of the cluster. One or more sub-nodes attach to the root node to extend its functionality.
+如果你经常耗尽账户余额，可以考虑在 [OpenAI 账单设置](https://platform.openai.com/settings/organization/billing/overview)中开启自动充值，在余额降到 $0 时自动为账户充值。
 
+### 错误的请求——请检查你的参数 <a id="bad-request-please-check-your-parameters"></a>
+
+当请求出错但 n8n 无法解读 OpenAI 的报错信息时，会显示此错误。
+
+排查时，先尝试用 [HTTP Request](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) 节点执行同样的操作，它应该能给出更详细的错误信息。
+
+[^1]: n8n 集群节点由连接到根节点的一个或多个子节点组成。子节点扩展根节点的功能，提供对特定服务或资源的访问，或提供特定类型的专用处理（例如计算器功能）。
+
+[^2]: 每个 n8n 集群节点包含一个定义集群主要功能的根节点。一个或多个子节点连接到根节点，以扩展其功能。

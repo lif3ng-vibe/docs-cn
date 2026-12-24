@@ -3,23 +3,23 @@ title: "TheHive Trigger"
 ---
 
 
-Learn how to use the TheHive Trigger node in n8n. Follow technical documentation to integrate TheHive Trigger node into your workflows.
+了解如何在 n8n 中使用 TheHive Trigger 节点。参考技术文档，把 TheHive Trigger 节点集成到你的工作流中。
 
-On this page, you'll find a list of events the TheHive Trigger node can respond to and links to more resources.
+本页列出 TheHive Trigger 节点可以响应的事件，并提供更多资源的链接。
 
 :::note
-**TheHive and TheHive 5**
+**TheHive 与 TheHive 5**
 
-n8n provides two nodes for TheHive. Use this node (TheHive Trigger) if you want to use TheHive's version 3 or 4 API. If you want to use version 5, use [TheHive 5 Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-thehive5trigger/).
+n8n 为 TheHive 提供了两个节点。如果你想使用 TheHive 的 3 或 4 版 API，请使用此节点（TheHive Trigger）。如果你想使用 5 版，请使用 [TheHive 5 Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-thehive5trigger/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [TheHive Trigger integrations](https://n8n.io/integrations/thehive-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [TheHive Trigger 集成](https://n8n.io/integrations/thehive-trigger/) 页面。
 :::
 
-## Events <a id="events"></a>
+## 事件 <a id="events"></a>
 
 * Alert
   * Created
@@ -42,23 +42,23 @@ For usage examples and templates to help you get started, refer to n8n's [TheHiv
   * Deleted
   * Updated
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-n8n provides an app node for TheHive. Refer to the [TheHive node documentation](/integrations/builtin/app-nodes/n8n-nodes-base-thehive/) for more information.
+n8n 为 TheHive 提供了一个应用节点。更多信息参见 [TheHive 节点文档](/integrations/builtin/app-nodes/n8n-nodes-base-thehive/)。
 
-View [example workflows and related content](https://n8n.io/integrations/thehive-trigger/) on n8n's website.
+在 n8n 网站上查看[示例工作流和相关内容](https://n8n.io/integrations/thehive-trigger/)。
 
-Refer to TheHive's documentation for more information about the service:
+更多关于该服务的信息，参见 TheHive 的文档：
 
-* The API docs for TheHive 3 and 4 are no longer online. Refer to the [TheHive 5 API documentation](https://docs.strangebee.com/thehive/api-docs/) for the current API.
-* [Cortex API guide](https://docs.strangebee.com/cortex/api/api-guide/), for Cortex, the analysis engine that works with TheHive.
+* TheHive 3 和 4 的 API 文档已不再在线。当前 API 参见 [TheHive 5 API 文档](https://docs.strangebee.com/thehive/api-docs/)。
+* [Cortex API 指南](https://docs.strangebee.com/cortex/api/api-guide/)，面向 Cortex——与 TheHive 配合工作的分析引擎。
 
-## Configure a webhook in TheHive <a id="configure-a-webhook-in-thehive"></a>
+## 在 TheHive 中配置 Webhook <a id="configure-a-webhook-in-thehive"></a>
 
-To configure the webhook for your TheHive instance:
+要为你的 TheHive 实例配置 Webhook：
 
-1. Copy the testing and production webhook URLs from TheHive Trigger node.
-2. Add the following lines to the `application.conf` file. This is TheHive configuration file:
+1. 从 TheHive Trigger 节点复制测试和生产 Webhook URL。
+2. 将以下几行添加到 `application.conf` 文件中，这是 TheHive 的配置文件：
 
    ```
    notification.webhook.endpoints = [
@@ -80,10 +80,10 @@ To configure the webhook for your TheHive instance:
    	}
    ]
    ```
-3. Replace `TESTING_WEBHOOK_URL` and `PRODUCTION_WEBHOOK_URL` with the URLs you copied in the previous step.
-4. Replace `TESTING_WEBHOOK_NAME` and `PRODUCTION_WEBHOOK_NAME` with your preferred endpoint names.
-5. Replace `ORGANIZATION_NAME` with your organization name.
-6. Execute the following cURL command to enable notifications:
+3. 把 `TESTING_WEBHOOK_URL` 和 `PRODUCTION_WEBHOOK_URL` 替换为你在上一步复制的 URL。
+4. 把 `TESTING_WEBHOOK_NAME` 和 `PRODUCTION_WEBHOOK_NAME` 替换为你想要的端点名称。
+5. 把 `ORGANIZATION_NAME` 替换为你的组织名称。
+6. 执行以下 cURL 命令以启用通知：
 
    ```sh
    curl -XPUT -uTHEHIVE_USERNAME:THEHIVE_PASSWORD -H 'Content-type: application/json' THEHIVE_URL/api/config/organisation/notification -d '
@@ -102,4 +102,3 @@ To configure the webhook for your TheHive instance:
    	]
    }'
    ```
-

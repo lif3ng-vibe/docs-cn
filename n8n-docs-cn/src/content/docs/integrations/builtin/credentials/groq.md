@@ -1,46 +1,45 @@
 ---
-title: "Groq credentials"
+title: "Groq 凭据"
 ---
 
 
-Documentation for the Groq credentials. Use these credentials to authenticate Groq in n8n, a workflow automation platform.
+Groq 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Groq 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Groq Chat Model](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatgroq/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Groq](https://groq.com/) account.
+创建一个 [Groq](https://groq.com/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Groq's documentation](https://console.groq.com/docs/quickstart) for more information about the service.
+更多关于该服务的信息，参见 [Groq 的文档](https://console.groq.com/docs/quickstart)。
 
-View n8n's [Advanced AI](/build/integrate-ai/) documentation.
+查看 n8n 的 [Advanced AI](/build/integrate-ai/) 文档。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* An **API Key**
+* 一个 **API Key**
 
-To get your API key:
+获取 API key 的步骤：
 
-1. Go to the [API Keys](https://console.groq.com/keys) page of your Groq console.
-2. Select **Create API Key**.
-3. Enter a **display name** for the key, like `n8n integration`, and select **Submit**.
-4. Copy the key and paste it into your n8n credential.
+1. 进入 Groq 控制台的 [API Keys](https://console.groq.com/keys) 页面。
+2. 选择 **Create API Key**。
+3. 为 key 输入一个 **display name**（例如 `n8n integration`），然后选择 **Submit**。
+4. 复制该 key 并粘贴到你的 n8n 凭据中。
 
-Refer to [Groq's API Keys documentation](https://console.groq.com/docs/quickstart) for more information.
+更多信息参见 [Groq 的 API Keys 文档](https://console.groq.com/docs/quickstart)。
 
 :::note
 **Groq API keys**
 
-Groq binds API keys to the organization, not the user.
+Groq 把 API key 绑定到组织而非用户。
 :::
-

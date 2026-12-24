@@ -1,31 +1,30 @@
 ---
-title: "KoboToolbox credentials"
+title: "KoboToolbox 凭据"
 ---
 
 
-Documentation for KoboToolbox credentials. Use these credentials to authenticate KoboToolbox in n8n, a workflow automation platform.
+KoboToolbox 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 KoboToolbox 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
-* [KoboToolbox trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-kobotoolboxtrigger/)
+* [KoboToolbox 触发器](/integrations/builtin/trigger-nodes/n8n-nodes-base-kobotoolboxtrigger/)
 * [KoboToolbox](/integrations/builtin/app-nodes/n8n-nodes-base-kobotoolbox/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [KoboToolbox](https://www.kobotoolbox.org/) account.
+创建一个 [KoboToolbox](https://www.kobotoolbox.org/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API token
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [KoboToolbox's API documentation](https://support.kobotoolbox.org/api.html) for more information about the service.
+更多关于该服务的信息，参见 [KoboToolbox 的 API 文档](https://support.kobotoolbox.org/api.html)。
 
-## Using API token <a id="using-api-token"></a>
+## 使用 API token <a id="using-api-token"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* An **API Root URL**: Enter the URL of the KoboToolbox server where you created your account. For the Global KoboToolbox Server, use `https://kf.kobotoolbox.org`. For the European Union KoboToolbox Server, use `https://eu.kobotoolbox.org`.
-* An **API Token**: Displayed in your **Account Settings**. Refer to [Getting your API token](https://support.kobotoolbox.org/api.html#getting-your-api-token) for more information.
-
+* 一个 **API Root URL**：填入你创建账户的 KoboToolbox 服务器的 URL。全局 KoboToolbox 服务器使用 `https://kf.kobotoolbox.org`，欧盟 KoboToolbox 服务器使用 `https://eu.kobotoolbox.org`。
+* 一个 **API Token**：显示在你的 **Account Settings** 中。更多信息参见 [Getting your API token](https://support.kobotoolbox.org/api.html#getting-your-api-token)。

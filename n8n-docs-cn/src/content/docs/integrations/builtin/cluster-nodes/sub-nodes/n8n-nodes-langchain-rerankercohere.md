@@ -3,45 +3,44 @@ title: "Reranker Cohere"
 ---
 
 
-Learn how to use the Reranker Cohere node in n8n. Follow technical documentation to integrate Cohere reranking into your workflows.
+了解如何在 n8n 中使用 Reranker Cohere 节点。参考技术文档，把 Cohere 重排序集成到你的工作流中。
 
-The Reranker Cohere node allows you to rerank[^1] the resulting chunks from a [vector store](#user-content-fn-2)[^2]. You can connect this node to a vector store.
+Reranker Cohere 节点可以对[向量存储](#user-content-fn-2)[^2]返回的结果块进行重排序（rerank）[^1]。你可以把该节点连接到向量存储。
 
-The reranker reorders the list of documents retrieved from a vector store for a given query in order of descending relevance.
+重排序器会把针对给定查询从向量存储中检索到的文档列表按相关性从高到低重新排列。
 
-On this page, you'll find the node parameters for the Reranker Cohere node, and links to more resources.
+本页列出 Reranker Cohere 节点的节点参数，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Cohere credentials documentation](/integrations/builtin/credentials/cohere/) for authentication information for this node.
+此节点的身份验证信息参见 [Cohere 凭据文档](/integrations/builtin/credentials/cohere/)。
 :::
 
 :::note
-**Parameter resolution in sub-nodes**
+**子节点中的参数解析**
 
-Sub-nodes behave differently to other nodes when processing multiple items using an expression.
+在处理多个条目时，子节点使用表达式的方式与其他节点不同。
 
-Most nodes, including root nodes, take any number of items as input, process these items, and output the results. You can use expressions to refer to input items, and the node resolves the expression for each item in turn. For example, given an input of five `name` values, the expression `{{ $json.name }}` resolves to each name in turn.
+大多数节点（包括根节点）接受任意数量的条目作为输入，逐个处理这些条目并输出结果。你可以用表达式引用输入条目，节点会依次为每个条目解析表达式。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 会依次解析为每个名称。
 
-In sub-nodes, the expression always resolves to the first item. For example, given an input of five `name` values, the expression `{{ $json.name }}` always resolves to the first name.
+而在子节点中，表达式始终解析为第一个条目。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 始终解析为第一个名称。
 :::
 
-## Node parameters <a id="node-parameters"></a>
+## 节点参数 <a id="node-parameters"></a>
 
 ### Model <a id="model"></a>
 
-Choose the reranking model to use. You can find out more about the available models in [Cohere's model documentation](https://docs.cohere.com/docs/models#rerank).
+选择要使用的重排序模型。可用模型的更多信息参见 [Cohere 的模型文档](https://docs.cohere.com/docs/models#rerank)。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Reranker Cohere integration templates](https://n8n.io/integrations/reranker-cohere) or [search all templates](https://n8n.io/workflows/)
+[浏览 Reranker Cohere 集成模板](https://n8n.io/integrations/reranker-cohere)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-View n8n's [Advanced AI](/build/integrate-ai/) documentation.
+查看 n8n 的 [Advanced AI](/build/integrate-ai/) 文档。
 
-[^1]: Reranking is a technique that refines the order of a list of candidate documents to improve the relevance of search results. Retrieval-Augmented Generation (RAG) and other applications use reranking to prioritize the most relevant information for generation or downstream tasks.
+[^1]: 重排序（reranking）是一种通过调整候选文档列表的顺序来提升搜索结果相关性的技术。检索增强生成（RAG）等应用会使用重排序，把最相关的信息优先用于生成或下游任务。
 
-[^2]: A vector store, or vector database, stores mathematical representations of information. Use with embeddings and retrievers to create a database that your AI can access when answering questions.
-
+[^2]: 向量存储（vector store，也称向量数据库）以数学形式存储信息。将它与嵌入和检索器配合使用，就能创建一个 AI 在回答问题时可以访问的数据库。

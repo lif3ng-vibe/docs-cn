@@ -1,49 +1,48 @@
 ---
-title: "Mailchimp credentials"
+title: "Mailchimp 凭据"
 ---
 
 
-Documentation for Mailchimp credentials. Use these credentials to authenticate Mailchimp in n8n, a workflow automation platform.
+Mailchimp 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Mailchimp 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Mailchimp](/integrations/builtin/app-nodes/n8n-nodes-base-mailchimp/)
 * [Mailchimp Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-mailchimptrigger/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Mailchimp](https://www.mailchimp.com/) account.
+创建一个 [Mailchimp](https://www.mailchimp.com/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 * OAuth2
 
-Refer to [Selecting an authentication method](#selecting-an-authentication-method) for guidance on which method to use.
+选择哪种方式参见[选择身份验证方式](#selecting-an-authentication-method)。
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Mailchimp's API documentation](https://mailchimp.com/developer/marketing/api/) for more information about the service.
+更多关于该服务的信息，参见 [Mailchimp 的 API 文档](https://mailchimp.com/developer/marketing/api/)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* An **API Key**: Generate an API key in the [API keys section](https://us1.admin.mailchimp.com/account/api/) of your Mailchimp account. Refer to [Mailchimp's Generate your API key documentation](https://mailchimp.com/developer/marketing/build/get-started/generate-your-api-key) for more detailed instructions.
+* 一个 **API Key**：在你的 Mailchimp 账户的 [API keys section](https://us1.admin.mailchimp.com/account/api/) 中生成 API key。更详细的步骤参见 [Mailchimp 的 Generate your API key 文档](https://mailchimp.com/developer/marketing/build/get-started/generate-your-api-key)。
 
-## Using OAuth2 <a id="using-oauth2"></a>
+## 使用 OAuth2 <a id="using-oauth2"></a>
 
 :::note
-**Note for n8n Cloud users**
+**n8n Cloud 用户须知**
 
-n8n Cloud users don't need to provide connection details. Select **Connect my account** to connect through your browser.
+n8n Cloud 用户无需提供连接详情。选择 **Connect my account** 即可通过浏览器连接。
 :::
 
-If you need to configure OAuth2 from scratch, [register an application](https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app). Refer to the [Mailchimp OAuth2 documentation](https://mailchimp.com/developer/marketing/api-concepts/authentication/oauth-2) for more information.
+如果你需要从零开始配置 OAuth2，请[注册一个应用](https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app)。更多信息参见 [Mailchimp OAuth2 文档](https://mailchimp.com/developer/marketing/api-concepts/authentication/oauth-2)。
 
-## Selecting an authentication method <a id="selecting-an-authentication-method"></a>
+## 选择身份验证方式 <a id="selecting-an-authentication-method"></a>
 
-Mailchimp suggests using an API key if you're only accessing your own Mailchimp account's data:
+如果你只访问自己 Mailchimp 账户的数据，Mailchimp 建议使用 API key：
 
-> Use an API key if you're writing code that tightly couples *your* application's data to *your* Mailchimp account's data. If you ever need to access *someone else's* Mailchimp account's data, you should be using OAuth 2 ([source](https://mailchimp.com/developer/marketing/api-concepts/authentication))
-
+> 如果你的代码把*你的*应用数据与*你的* Mailchimp 账户数据紧密耦合，请使用 API key。如果你需要访问*别人的* Mailchimp 账户数据，则应该使用 OAuth 2（[来源](https://mailchimp.com/developer/marketing/api-concepts/authentication)）

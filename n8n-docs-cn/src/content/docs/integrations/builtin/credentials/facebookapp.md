@@ -1,144 +1,144 @@
 ---
-title: "Facebook App credentials"
+title: "Facebook App 凭据"
 ---
 
 
-Documentation for Facebook App credentials. Use these credentials to authenticate Facebook App in n8n, a workflow automation platform.
+Facebook App 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Facebook App 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Facebook Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-facebooktrigger/)
 
 :::note
-**Facebook Graph API credentials**
+**Facebook Graph API 凭据**
 
-If you want to create credentials for the [Facebook Graph API](/integrations/builtin/app-nodes/n8n-nodes-base-facebookgraphapi/) node, follow the instructions in the [Facebook Graph API credentials](/integrations/builtin/credentials/facebookgraph/) documentation.
+如果你想为 [Facebook Graph API](/integrations/builtin/app-nodes/n8n-nodes-base-facebookgraphapi/) 节点创建凭据，请按照 [Facebook Graph API 凭据](/integrations/builtin/credentials/facebookgraph/)文档中的说明操作。
 :::
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * App access token
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Meta's Graph API documentation](https://developers.facebook.com/docs/graph-api/overview) for more information about the service.
+更多关于该服务的信息，参见 [Meta 的 Graph API 文档](https://developers.facebook.com/docs/graph-api/overview)。
 
-## Using app access token <a id="using-app-access-token"></a>
+## 使用 app access token <a id="using-app-access-token"></a>
 
-To configure this credential, you'll need a [Meta for Developers](https://developers.facebook.com/) account and:
+要配置此凭据，你需要一个 [Meta for Developers](https://developers.facebook.com/) 账户，以及：
 
-* An app **Access Token**
-* An optional **App Secret**: Used to verify the integrity and origin of the payload.
+* 一个应用的 **Access Token**
+* 一个可选的 **App Secret**：用于验证 payload 的完整性和来源。
 
-There are five steps in setting up your credential:
+设置该凭据共有五个步骤：
 
-1. [Create a Meta app](#create-a-meta-app) with the Webhooks product.
-2. [Generate an App Access Token](#generate-an-app-access-token) for that app.
-3. [Configure the Facebook trigger](#configure-the-facebook-trigger).
-4. Optional: [Add an app secret](#optional-add-an-app-secret).
-5. [App Review](#app-review): Only required if your app's users don't have roles on the app itself. If you're creating the app for your own internal purposes, this isn't necessary.
+1. [创建一个 Meta 应用](#create-a-meta-app)，包含 Webhooks 产品。
+2. 为该应用[生成一个 App Access Token](#generate-an-app-access-token)。
+3. [配置 Facebook trigger](#configure-the-facebook-trigger)。
+4. 可选：[添加 app secret](#optional-add-an-app-secret)。
+5. [App Review](#app-review)：仅当你的应用用户在应用本身上没有角色时才需要。如果你只是为自己的内部目的创建应用，则不需要这一步。
 
-Refer to the detailed instructions below for each step.
+每一步的详细说明见下文。
 
-### Create a Meta app <a id="create-a-meta-app"></a>
+### 创建一个 Meta 应用 <a id="create-a-meta-app"></a>
 
-To create a Meta app:
+创建 Meta 应用的步骤：
 
-1. Go to the Meta Developer [App Dashboard](https://developers.facebook.com/apps) and select **Create App**.
-2. Complete the app details:
-   * Add an **App name**.
-   * Add an **App contact email**.
-3. Select the **Use case** that aligns with how you wish to use the app. The Webhooks product is part of Meta's **Business** suite, so select **Other**, then select **Next**.
-4. For **App type**, select **Business** and **Next**.
-5. If you have a business portfolio and you're ready to connect the app to it, select the business portfolio. If you don't have a business portfolio or you're not ready to connect the app to the portfolio, leave it at **No business portfolio selected**.
-6. Select **Create app**.
-7. The **Add products to your app** page opens. Select **Webhooks**.
+1. 前往 Meta Developer 的 [App Dashboard](https://developers.facebook.com/apps) 并选择 **Create App**。
+2. 完善应用详情：
+   * 添加一个 **App name**。
+   * 添加一个 **App contact email**。
+3. 选择与你打算使用该应用的方式相符的 **Use case**。Webhooks 产品属于 Meta 的 **Business** 套件，因此选择 **Other**，然后选择 **Next**。
+4. 在 **App type** 中选择 **Business**，然后选择 **Next**。
+5. 如果你有 business portfolio 并且准备好把应用连接到它，选择该 business portfolio。如果你没有 business portfolio，或还没准备好把应用连接到 portfolio，就保持 **No business portfolio selected**。
+6. 选择 **Create app**。
+7. 页面会打开 **Add products to your app** 页。选择 **Webhooks**。
 
-Refer to Meta's [Create an app](https://developers.facebook.com/docs/development/create-an-app) documentation for more information on creating an app, required fields like the Privacy Policy URL, and adding products.
+关于创建应用、Privacy Policy URL 这类必填字段以及添加产品的更多信息，参见 Meta 的 [Create an app](https://developers.facebook.com/docs/development/create-an-app) 文档。
 
-### Taking a Meta app live
+### 让 Meta 应用上线
 
 :::note
-**When to take your app Live**
+**何时让应用上线**
 
-In **Development** mode, only people with a role on the app (Administrator, Developer, or Tester) can authenticate or generate tokens. If you're only connecting your own account, you can leave the app in Development mode.
+在 **Development** 模式下，只有在应用上拥有角色的人（Administrator、Developer 或 Tester）才能进行身份验证或生成 token。如果你只是连接自己的账户，可以把应用保持在 Development 模式。
 :::
 
-1. Select **App settings > Basic** from the left menu.
-2. Enter a **Privacy Policy URL**. (Required before you can take the app Live.)
-3. Select **Save changes**.
-4. If you need users without a role on the app to authenticate, toggle the **App Mode** from **Development** to **Live**.
+1. 在左侧菜单中选择 **App settings > Basic**。
+2. 输入一个 **Privacy Policy URL**。（让应用上线前必须填写。）
+3. 选择 **Save changes**。
+4. 如果你需要让在应用上没有角色的用户进行身份验证，把 **App Mode** 从 **Development** 切换为 **Live**。
 
-For more information on the app modes and switching to **Live** mode, refer to [App Modes](https://developers.facebook.com/docs/development/build-and-test/app-modes) and [Publish | App Types](https://developers.facebook.com/docs/development/release#app-types).
+关于应用模式及切换到 **Live** 模式的更多信息，参见 [App Modes](https://developers.facebook.com/docs/development/build-and-test/app-modes) 和 [Publish | App Types](https://developers.facebook.com/docs/development/release#app-types)。
 
-### Generate an App Access Token <a id="generate-an-app-access-token"></a>
+### 生成 App Access Token <a id="generate-an-app-access-token"></a>
 
-Next, create an app access token to be used by your n8n credential and the Webhooks product:
+接下来，创建一个供你的 n8n 凭据和 Webhooks 产品使用的 app access token：
 
-1. In a separate tab or window, open the [Graph API explorer](https://developers.facebook.com/tools/explorer/).
-2. Select the **Meta App** you just created in the **Access Token** section.
-3. In **User or Page**, select **Get App Token**.
-4. Select **Generate Access Token**.
-5. The page prompts you to log in and grant access. Follow the on-screen prompts.<br>
+1. 在另一个标签页或窗口中打开 [Graph API explorer](https://developers.facebook.com/tools/explorer/)。
+2. 在 **Access Token** 部分选择你刚创建的 **Meta App**。
+3. 在 **User or Page** 中选择 **Get App Token**。
+4. 选择 **Generate Access Token**。
+5. 页面会提示你登录并授予权限，按屏幕上的提示操作即可。<br>
 
-   <div data-gb-custom-block data-tag="hint" data-style="warning" class="hint hint-warning"><p><strong>App unavailable</strong></p><p>You may receive a warning that the app isn't available. Once you take an app live, there may be a few minutes' delay before you can generate an access token.</p></div>
-6. Copy the token and enter it in your n8n credential as the **Access Token**. Save this token somewhere else, too, since you'll need it for the Webhooks configuration.
-7. Save your n8n credential.
+   <div data-gb-custom-block data-tag="hint" data-style="warning" class="hint hint-warning"><p><strong>应用不可用</strong></p><p>你可能会收到应用不可用的警告。应用上线后，需要等几分钟才能生成 access token。</p></div>
+6. 复制该 token，作为 **Access Token** 填入你的 n8n 凭据。同时把这个 token 保存到别处，因为配置 Webhooks 时还需要它。
+7. 保存你的 n8n 凭据。
 
-Refer to the Meta instructions for [Your First Request](https://developers.facebook.com/docs/graph-api/get-started#get-started) for more information on generating the token.
+生成 token 的更多信息，参见 Meta 的 [Your First Request](https://developers.facebook.com/docs/graph-api/get-started#get-started) 说明。
 
-### Configure the Facebook Trigger <a id="configure-the-facebook-trigger"></a>
+### 配置 Facebook Trigger <a id="configure-the-facebook-trigger"></a>
 
-Now that you have a token, you can configure the Facebook Trigger node:
+有了 token 之后，就可以配置 Facebook Trigger 节点了：
 
-1. In your Meta app, copy the **App ID** from the top navigation bar.
-2. In n8n, open your Facebook Trigger node.
-3. Paste the **App ID** into the **APP ID** field.
-4. Select **Execute step** to shift the trigger into listening mode.
-5. Return to the tab or window where your Meta app's **Webhooks** product configuration is open.
-6. **Subscribe** to the objects you want to receive Facebook Trigger notifications about. For each subscription:
-   1. Copy the **Webhook URL** from n8n and enter it as the **Callback URL** in your Meta App.
-   2. Enter the **Access Token** you copied above as the **Verify token**.
-   3. Select **Verify and save**. (This step fails if you don't have your n8n trigger listening.)
-   4. Some webhook subscriptions, like **User**, prompt you to subscribe to individual events. Subscribe to the events you're interested in.
-   5. You can send some **Test** events from Meta to confirm things are working. If you send a test event, verify its receipt in n8n.
+1. 在你的 Meta 应用中，从顶部导航栏复制 **App ID**。
+2. 在 n8n 中，打开你的 Facebook Trigger 节点。
+3. 把 **App ID** 粘贴到 **APP ID** 字段中。
+4. 选择 **Execute step**，让触发器进入监听状态。
+5. 回到你的 Meta 应用 **Webhooks** 产品配置所在的标签页或窗口。
+6. **Subscribe** 订阅你希望接收 Facebook Trigger 通知的对象。每个订阅：
+   1. 从 n8n 复制 **Webhook URL**，填入你的 Meta App 的 **Callback URL** 中。
+   2. 把上面复制的 **Access Token** 填入 **Verify token**。
+   3. 选择 **Verify and save**。（如果你的 n8n 触发器没有在监听，这一步会失败。）
+   4. 有些 webhook 订阅（如 **User**）会提示你订阅具体事件。订阅你感兴趣的事件。
+   5. 你可以从 Meta 发送一些 **Test** 事件来确认一切正常。如果发送了测试事件，请在 n8n 中确认已收到。
 
-Refer to the [Facebook Trigger node](/integrations/builtin/trigger-nodes/n8n-nodes-base-facebooktrigger/) documentation for more information.
+更多信息参见 [Facebook Trigger 节点](/integrations/builtin/trigger-nodes/n8n-nodes-base-facebooktrigger/)文档。
 
-### Optional: Add an App Secret <a id="optional-add-an-app-secret"></a>
+### 可选：添加 App Secret <a id="optional-add-an-app-secret"></a>
 
-For added security, Meta recommends adding an **App Secret**. This signs all API calls with the `appsecret_proof` parameter. The app secret proof is a sha256 hash of your access token, using your app secret as the key.
+为了更高的安全性，Meta 建议添加一个 **App Secret**。这会用 `appsecret_proof` 参数为所有 API 调用签名。app secret proof 是你的 access token 的 sha256 哈希值，以你的 app secret 作为密钥。
 
-To generate an App Secret:
+生成 App Secret 的步骤：
 
-1. In Meta while viewing your app, select **App settings > Basic** from the left menu.
-2. Select **Show** next to the **App secret** field.
-3. The page prompts you to re-enter your Facebook account credentials. Once you do so, Meta shows the App Secret.
-4. Highlight it to select it, copy it, and paste this into your n8n credential as the **App Secret**.
-5. **Save** your n8n credential.
+1. 在 Meta 中查看你的应用时，在左侧菜单中选择 **App settings > Basic**。
+2. 选择 **App secret** 字段旁边的 **Show**。
+3. 页面会提示你重新输入你的 Facebook 账户凭据。输入后，Meta 会显示 App Secret。
+4. 选中并复制它，作为 **App Secret** 粘贴到你的 n8n 凭据中。
+5. **Save** 保存你的 n8n 凭据。
 
-Refer to the [App Secret documentation](https://developers.facebook.com/docs/facebook-login/security#appsecret) for more information.
+更多信息参见 [App Secret 文档](https://developers.facebook.com/docs/facebook-login/security#appsecret)。
 
 ### App review <a id="app-review"></a>
 
-App Review requires Business Verification.
+App Review 需要 Business Verification。
 
-Your app must go through App Review if it will be used by someone who:
+如果应用会被以下人群使用，则必须通过 App Review：
 
-* Doesn't have a role on the app itself.
-* Doesn't have a role in the Business that has claimed the app.
+* 在应用本身上没有角色的人。
+* 在已认领该应用的 Business 中没有角色的人。
 
-If your only app users are users who have a role on the app itself, App Review isn't required.
+如果你的应用用户全都是在应用本身上拥有角色的用户，则不需要 App Review。
 
-As part of the App Review process, you may need to request advanced access for your webhook subscriptions.
+作为 App Review 流程的一部分，你可能需要为你的 webhook 订阅申请高级访问权限（advanced access）。
 
-Refer to Meta's [App Review](https://developers.facebook.com/docs/resp-plat-initiatives/app-review) and [Advanced Access](https://developers.facebook.com/docs/graph-api/overview/access-levels#advanced-access) documentation for more information.
+更多信息参见 Meta 的 [App Review](https://developers.facebook.com/docs/resp-plat-initiatives/app-review) 和 [Advanced Access](https://developers.facebook.com/docs/graph-api/overview/access-levels#advanced-access) 文档。
 
-## Common issues <a id="common-issues"></a>
+## 常见问题 <a id="common-issues"></a>
 
-### Unverified apps limit <a id="unverified-apps-limit"></a>
+### 未验证应用的数量限制 <a id="unverified-apps-limit"></a>
 
-Facebook only lets you have a developer or administrator role on a maximum of 15 apps that aren't already linked to a Meta Verified Business Account.
+Facebook 只允许你在最多 15 个尚未关联 Meta Verified Business Account 的应用上拥有开发者或管理员角色。
 
-Refer to [Limitations | Create an app](https://developers.facebook.com/docs/development/create-an-app#limitations) if you're over that limit.
+如果你超过了这个限制，参见 [Limitations | Create an app](https://developers.facebook.com/docs/development/create-an-app#limitations)。
 

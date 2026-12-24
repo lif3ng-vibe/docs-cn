@@ -1,11 +1,11 @@
 ---
-title: "Kafka credentials"
+title: "Kafka 凭据"
 ---
 
 
-Documentation for Kafka credentials. Use these credentials to authenticate Kafka in n8n, a workflow automation platform.
+Kafka 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Kafka 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Kafka](/integrations/builtin/app-nodes/n8n-nodes-base-kafka/)
 * [Kafka Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-kafkatrigger/)
@@ -13,39 +13,38 @@ You can use these credentials to authenticate the following nodes:
 :::note
 **Schema Registry**
 
-These credentials authenticate the Kafka brokers. To connect to an authenticated Confluent Schema Registry for Avro encoding and decoding, use the separate [Schema Registry credentials](/integrations/builtin/credentials/schemaregistry/).
+这些凭据用于对 Kafka broker 进行身份验证。要连接到需要身份验证的 Confluent Schema Registry 来做 Avro 编解码，请使用单独的 [Schema Registry 凭据](/integrations/builtin/credentials/schemaregistry/)。
 :::
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * Client ID
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Kafka's documentation](https://kafka.apache.org/documentation/) for more information about using the service.
+更多关于使用该服务的信息，参见 [Kafka 的文档](https://kafka.apache.org/documentation/)。
 
-If you're new to Kafka, refer to the [Apache Kafka Quickstart](https://kafka.apache.org/quickstart) for initial setup.
+如果你刚接触 Kafka，初始设置参见 [Apache Kafka Quickstart](https://kafka.apache.org/quickstart)。
 
-Refer to [Encryption and Authentication using SSL](https://kafka.apache.org/documentation/#security_ssl) for working with SSL in Kafka.
+在 Kafka 中使用 SSL 的内容参见 [Encryption and Authentication using SSL](https://kafka.apache.org/documentation/#security_ssl)。
 
-## Using client ID <a id="using-client-id"></a>
+## 使用 Client ID <a id="using-client-id"></a>
 
-To configure this credential, you'll need a running Kafka environment and:
+配置此凭据需要一个运行中的 Kafka 环境，以及：
 
-* A **Client ID**
-* A list of relevant **Brokers**
-* Username/password authentication details if your Kafka environment uses authentication
+* 一个 **Client ID**
+* 相关 **Brokers** 的列表
+* 如果你的 Kafka 环境启用了身份验证，还需要用户名/密码验证信息
 
-To set it up:
+设置步骤：
 
-1. Enter the `CLIENT-ID` of the client or consumer group in the **Client ID** field in your credential.
-2. Enter a comma-separated list of relevant **Brokers** for the credential to use in the format `<broker-service-name>:<port>`. Use the name you gave the broker when you defined it in the `services` list. For example, `kafka-1:9092,kafka-2:9092` would add the brokers `kafka-1` and `kafka-2` on port `9092`.
-3. If your Kafka environment doesn't use SSL, turn off the **SSL** toggle.
-4. If you've enabled authentication using SASL in your Kafka environment, turn on the **Authentication** toggle. Then add:
-   1. The **Username**
-   2. The **Password**
-   3. Select the broker's configured **SASL Mechanism**. Refer to [SASL configuration](https://kafka.apache.org/documentation/#security_sasl_config) for more information. Options include:
+1. 在凭据的 **Client ID** 字段中填入客户端或消费者组的 `CLIENT-ID`。
+2. 以 `<broker-service-name>:<port>` 格式填入供此凭据使用的相关 **Brokers** 列表（逗号分隔）。名称用你在 `services` 列表中定义 broker 时起的名字。例如 `kafka-1:9092,kafka-2:9092` 会添加端口 `9092` 上的 `kafka-1` 和 `kafka-2` 两个 broker。
+3. 如果你的 Kafka 环境不使用 SSL，关闭 **SSL** 开关。
+4. 如果你的 Kafka 环境启用了基于 SASL 的身份验证，打开 **Authentication** 开关。然后添加：
+   1. **Username**
+   2. **Password**
+   3. 选择 broker 配置的 **SASL Mechanism**。更多信息参见 [SASL configuration](https://kafka.apache.org/documentation/#security_sasl_config)。选项包括：
       * `Plain`
       * `scram-sha-256`
       * `scram-sha-512`
-

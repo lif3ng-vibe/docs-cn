@@ -1,27 +1,24 @@
 ---
-title: "Malcore credentials"
+title: "Malcore 凭据"
 ---
 
 
-Documentation for the Malcore credentials. Use these credentials to authenticate Malcore in n8n, a workflow automation platform.
+Malcore 凭据的文档。使用 [HTTP Request 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) 发起[自定义 API 调用](/integrations/builtin/custom-api-actions-for-existing-nodes/)时，用这些凭据完成身份验证。
 
-You can use these credentials to authenticate when using the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to make a [Custom API call](/integrations/builtin/custom-api-actions-for-existing-nodes/).
+## 前置条件 <a id="prerequisites"></a>
 
-## Prerequisites <a id="prerequisites"></a>
+创建一个 [Malcore](https://app.malcore.io/register) 账户。
 
-Create a [Malcore](https://app.malcore.io/register) account.
+## 相关资源 <a id="related-resources"></a>
 
-## Related resources <a id="related-resources"></a>
+更多关于该服务身份验证的信息，参见 [Malcore 的 API 文档](https://malcore.readme.io/reference/)。
 
-Refer to [Malcore's API documentation](https://malcore.readme.io/reference/) for more information about authenticating with the service.
+这是一个仅支持凭据的节点。更多信息参见[自定义 API 操作](/integrations/builtin/custom-api-actions-for-existing-nodes/)。在 n8n 网站上查看[示例工作流和相关内容](https://n8n.io/integrations/malcore/)。
 
-This is a credential-only node. Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) to learn more. View [example workflows and related content](https://n8n.io/integrations/malcore/) on n8n's website.
+## 使用 API key <a id="using-api-key"></a>
 
-## Using API key <a id="using-api-key"></a>
+配置此凭据需要：
 
-To configure this credential, you'll need:
+* 一个 **API Key**：从 **Account > API** 获取 API key。
 
-* An **API Key**: Get an API Key from your **Account > API**.
-
-Refer to [Using the Malcore API](https://support.malcore.io/hc/en-au/articles/17711707070617-Using-the-Malcore-API) for more information.
-
+更多信息参见 [Using the Malcore API](https://support.malcore.io/hc/en-au/articles/17711707070617-Using-the-Malcore-API)。

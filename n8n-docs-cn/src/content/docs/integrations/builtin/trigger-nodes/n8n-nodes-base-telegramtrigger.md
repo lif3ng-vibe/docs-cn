@@ -3,67 +3,66 @@ title: "Telegram Trigger"
 ---
 
 
-Learn how to use the Telegram Trigger node in n8n. Follow technical documentation to integrate Telegram Trigger node into your workflows.
+了解如何在 n8n 中使用 Telegram Trigger 节点。参考技术文档，把 Telegram Trigger 节点集成到你的工作流中。
 
-[Telegram](https://telegram.org/) is a cloud-based instant messaging and voice over IP service. Users can send messages and exchange photos, videos, stickers, audio, and files of any type. On this page, you'll find a list of events the Telegram Trigger node can respond to and links to more resources.
+[Telegram](https://telegram.org/) 是一项基于云端的即时通讯和 IP 语音服务。用户可以发送消息，并互发照片、视频、贴纸、音频和任意类型的文件。本页列出 Telegram Trigger 节点可以响应的事件，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Telegram credentials documentation](/integrations/builtin/credentials/telegram/) for authentication information for this node.
+本节点的身份验证信息参见 [Telegram 凭据文档](/integrations/builtin/credentials/telegram/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [Telegram Trigger integrations](https://n8n.io/integrations/telegram-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [Telegram Trigger 集成](https://n8n.io/integrations/telegram-trigger/) 页面。
 :::
 
-## Events <a id="events"></a>
+## 事件 <a id="events"></a>
 
-* **`*`**: All updates except "Chat Member", "Message Reaction", and "Message Reaction Count" (default behavior of Telegram API as they produces a lot of calls of updates).
-* **Business Connection**: Trigger when the bot is connected to or disconnected from a business account, or a user edited an existing connection with the bot.
-* **Business Message**: Trigger on a new message from a connected business account.
-* **Callback Query**: Trigger on new incoming callback query.
-* **Channel Post**: Trigger on new incoming channel post of any kind — including text, photo, sticker, and so on.
-* **Chat Boost**: Trigger when a chat boost is added or changed. The bot must be an administrator in the chat to receive these updates.
-* **Chat Join Request**: Trigger when a request to join the chat is sent. The bot must have the `can_invite_users` administrator right in the chat to receive these updates.
-* **Chat Member**: Trigger when a chat member's status is updated. The bot must be an administrator in the chat.
-* **Chosen Inline Result**: Trigger when the result of an inline query chosen by a user is sent. Please see Telegram's API documentation on [feedback collection](https://core.telegram.org/bots/inline#collecting-feedback) for details on how to enable these updates for your bot.
-* **Deleted Business Messages**: Trigger when messages are deleted from a connected business account.
-* **Edited Business Message**: Trigger on new version of a message from a connected business account.
-* **Edited Channel Post**: Trigger on new version of a channel post that is known to the bot is edited.
-* **Edited Message**: Trigger on new version of a message that is known to the bot and was edited.
-* **Inline Query**: Trigger on new incoming inline query.
-* **Message**: Trigger on new incoming message of any kind — text, photo, sticker, and so on.
-* **Message Reaction**: Trigger when a reaction to a message is changed by a user. The bot must be an administrator in the chat. The update isn't received for reactions set by bots.
-* **Message Reaction Count**: Trigger when reactions to a message with anonymous reactions are changed. The bot must be an administrator in the chat. The updates are grouped and can be sent with delay up to a few minutes.
-* **My Chat Member**: Trigger when the bot's chat member status is updated in a chat. For private chats, this update is received only when the bot is blocked or unblocked by the user.
-* **Poll**: Trigger on new poll state. Bots only receive updates about stopped polls and polls which are sent by the bot.
-* **Poll Answer**: Trigger when user changes their answer in a non-anonymous poll. Bots only receive new votes in polls that were sent by the bot itself.
-* **Pre-Checkout Query**: Trigger on new incoming pre-checkout query. Contains full information about checkout.
-* **Purchased Paid Media**: Trigger when a user purchases paid media with a non-empty payload sent by the bot in a non-channel chat.
-* **Removed Chat Boost**: Trigger when a boost is removed from a chat. The bot must be an administrator in the chat to receive these updates.
-* **Shipping Query**: Trigger on new incoming shipping query. Only for invoices with flexible price.
+* **`*`**：除 "Chat Member"、"Message Reaction" 和 "Message Reaction Count" 之外的所有更新（Telegram API 的默认行为，因为它们会产生大量更新调用）。
+* **Business Connection**：机器人连接或断开商业账户（business account）时触发，或用户修改了与机器人的现有连接时触发。
+* **Business Message**：来自已连接商业账户的新消息到达时触发。
+* **Callback Query**：新的传入回调查询（callback query）到达时触发。
+* **Channel Post**：任意类型的频道帖子到达时触发——包括文字、照片、贴纸等。
+* **Chat Boost**：聊天的 boost 被添加或变更时触发。机器人必须是该聊天的管理员才能接收这些更新。
+* **Chat Join Request**：有人发送加入聊天的请求时触发。机器人必须拥有该聊天的 `can_invite_users` 管理员权限才能接收这些更新。
+* **Chat Member**：聊天成员的状态更新时触发。机器人必须是该聊天的管理员。
+* **Chosen Inline Result**：用户选择 inline 查询的结果并发出时触发。如何为你的机器人启用这些更新，参见 Telegram API 文档中的[收集反馈](https://core.telegram.org/bots/inline#collecting-feedback)。
+* **Deleted Business Messages**：已连接商业账户中的消息被删除时触发。
+* **Edited Business Message**：已连接商业账户中的消息出现新版本时触发。
+* **Edited Channel Post**：机器人已知的频道帖子被编辑出新版本时触发。
+* **Edited Message**：机器人已知的消息被编辑出新版本时触发。
+* **Inline Query**：新的传入 inline 查询到达时触发。
+* **Message**：任意类型的新消息到达时触发——文字、照片、贴纸等。
+* **Message Reaction**：用户更改对消息的回应（reaction）时触发。机器人必须是该聊天的管理员。机器人设置的回应不会产生此更新。
+* **Message Reaction Count**：带匿名回应的消息其回应数量变更时触发。机器人必须是该聊天的管理员。这些更新会成组发送，延迟可达数分钟。
+* **My Chat Member**：机器人在某个聊天中的成员状态更新时触发。对于私聊，只有当用户屏蔽或取消屏蔽机器人时才会收到此更新。
+* **Poll**：投票（poll）状态变化时触发。机器人只会收到已停止的投票和机器人自己发送的投票的更新。
+* **Poll Answer**：用户在非匿名投票中更改答案时触发。机器人只会收到机器人自己发送的投票中的新票。
+* **Pre-Checkout Query**：新的传入预结账查询（pre-checkout query）到达时触发。包含结账的完整信息。
+* **Purchased Paid Media**：用户在非频道聊天中购买付费媒体、且带有机器人发送的非空 payload 时触发。
+* **Removed Chat Boost**：聊天的 boost 被移除时触发。机器人必须是该聊天的管理员才能接收这些更新。
+* **Shipping Query**：新的传入货运查询（shipping query）到达时触发。仅适用于弹性价格的发票。
 
-Some **events may require additional permissions**, see [Telegram's API documentation](https://core.telegram.org/bots/api#getting-updates) for more information.
+部分**事件可能需要额外权限**，更多信息参见 [Telegram 的 API 文档](https://core.telegram.org/bots/api#getting-updates)。
 
-## Options <a id="options"></a>
+## 选项 <a id="options"></a>
 
-* **Download Images/Files**: Whether to download attached images or files to include in the output data.
-  * **Image Size**: When you enable **Download Images/Files**, this configures the size of image to download. Downloads large images by default.
-* **Restrict to Chat IDs**: Only trigger for events with the listed chat IDs. You can include multiple chat IDs separated by commas.
-* **Restrict to User IDs**: Only trigger for events with the listed user IDs. You can include multiple user IDs separated by commas.
+* **Download Images/Files**：是否下载附带的图片或文件，以包含在输出数据中。
+  * **Image Size**：启用 **Download Images/Files** 时，该选项配置要下载的图片尺寸。默认下载大图。
+* **Restrict to Chat IDs**：仅对包含所列聊天 ID 的事件触发。可以填写多个聊天 ID，以逗号分隔。
+* **Restrict to User IDs**：仅对包含所列用户 ID 的事件触发。可以填写多个用户 ID，以逗号分隔。
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-n8n provides an app node for Telegram. Refer to the [Telegram node documentation](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/) for more information.
+n8n 为 Telegram 提供了一个应用节点。更多信息参见 [Telegram 节点文档](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/)。
 
-View [example workflows and related content](https://n8n.io/integrations/telegram-trigger/) on n8n's website.
+在 n8n 网站上查看[示例工作流和相关内容](https://n8n.io/integrations/telegram-trigger/)。
 
-Refer to [Telegram's API documentation](https://core.telegram.org/bots/api) for details about their API.
+更多关于该 API 的细节，参见 [Telegram 的 API 文档](https://core.telegram.org/bots/api)。
 
-## Common issues <a id="common-issues"></a>
+## 常见问题 <a id="common-issues"></a>
 
-For common questions or issues and suggested solutions, refer to [Common issues](/integrations/builtin/trigger-nodes/n8n-nodes-base-telegramtrigger/common-issues/).
-
+常见疑问、问题及建议的解决方案参见 [常见问题](/integrations/builtin/trigger-nodes/n8n-nodes-base-telegramtrigger/common-issues/)。

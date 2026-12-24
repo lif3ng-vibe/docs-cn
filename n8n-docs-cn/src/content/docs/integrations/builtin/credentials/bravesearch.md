@@ -1,36 +1,35 @@
 ---
-title: "Brave Search credentials"
+title: "Brave Search 凭据"
 ---
 
 
-Documentation for the Brave Search credentials. Use these credentials to authenticate Brave Search in n8n, a workflow automation platform.
+Brave Search 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Brave Search 的身份验证。
 
 :::note
-On n8n Cloud, you can skip setting up Brave Search credentials by selecting **Use Gateway credits** in the credential field of nodes that support it. Refer to [Gateway credits](/deploy/use-n8n-cloud/gateway-credits/) for details.
+在 n8n Cloud 上，在支持该功能的节点的凭据字段中选择 **Use Gateway credits**，即可跳过 Brave Search 凭据的设置。详情参见[网关额度](/deploy/use-n8n-cloud/gateway-credits/)。
 :::
 
-## Prerequisites
+## 前置条件
 
-Create a [Brave Search API](https://api.search.brave.com/) account.
+创建一个 [Brave Search API](https://api.search.brave.com/) 账户。
 
-## Supported authentication methods
+## 支持的身份验证方式
 
 * API key
 
-## Related resources
+## 相关资源
 
-Refer to [Brave Search's API documentation](https://api-dashboard.search.brave.com/documentation) for more information about the service.
+更多关于该服务的信息，参见 [Brave Search 的 API 文档](https://api-dashboard.search.brave.com/documentation)。
 
-## Using API key
+## 使用 API key
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* An **API Key**: Your Brave Search subscription token.
+* 一个 **API Key**：你的 Brave Search 订阅 token。
 
-To get your API key:
+获取 API key 的步骤：
 
-1. Go to [api.search.brave.com](https://api.search.brave.com/) and sign up or log in.
-2. Choose a subscription plan. Brave offers a free tier with limited queries per month.
-3. Navigate to the [API Keys](https://api-dashboard.search.brave.com/app/keys) page in your dashboard.
-4. Copy your API key and enter it as the **API Key** in your n8n credential.
-
+1. 前往 [api.search.brave.com](https://api.search.brave.com/) 注册或登录。
+2. 选择一个订阅套餐。Brave 提供每月查询次数有限的免费档。
+3. 在你的仪表板中前往 [API Keys](https://api-dashboard.search.brave.com/app/keys) 页面。
+4. 复制你的 API key，作为 **API Key** 填入你的 n8n 凭据。

@@ -3,52 +3,51 @@ title: "AI Agent Tool"
 ---
 
 
-Learn how to use the AI Agent Tool node in n8n. Follow technical documentation to integrate the AI Agent Tool node into your workflows.
+了解如何在 n8n 中使用 AI Agent Tool 节点。参考技术文档，把 AI Agent Tool 节点集成到你的工作流中。
 
-The AI Agent Tool node allows a root-level agent[^1] in your workflow to call other agents as tools to simplify multi-agent orchestration.
+AI Agent Tool 节点让工作流中的根级智能体（AI agent）[^1]能够把其他智能体作为工具来调用，从而简化多智能体的编排。
 
-The [primary agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/tools-agent/) can supervise and delegate work to AI Agent Tool nodes that specialize in different tasks and knowledge. This allows you to use multiple agents in a single workflow without the complexity of managing context and variables that sub-workflows require. You can nest AI Agent Tool nodes into multiple layers for more complex multi-tiered use cases.
+[主智能体](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/tools-agent/)可以监督 AI Agent Tool 节点并把工作委派给它们，这些节点各自专精于不同的任务和知识领域。这样你就能在单个工作流中使用多个智能体，而不必承担子工作流所需的那种上下文和变量管理的复杂度。你还可以把 AI Agent Tool 节点嵌套成多层，以应对更复杂的多层用例。
 
-On this page, you'll find the node parameters for the AI Agent Tool node, and links to more resources.
+本页列出 AI Agent Tool 节点的节点参数，并提供更多资源的链接。
 
 :::note
-**Parameter resolution in sub-nodes**
+**子节点中的参数解析**
 
-Sub-nodes behave differently to other nodes when processing multiple items using an expression.
+在处理多个条目时，子节点使用表达式的方式与其他节点不同。
 
-Most nodes, including root nodes, take any number of items as input, process these items, and output the results. You can use expressions to refer to input items, and the node resolves the expression for each item in turn. For example, given an input of five `name` values, the expression `{{ $json.name }}` resolves to each name in turn.
+大多数节点（包括根节点）接受任意数量的条目作为输入，逐个处理这些条目并输出结果。你可以用表达式引用输入条目，节点会依次为每个条目解析表达式。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 会依次解析为每个名称。
 
-In sub-nodes, the expression always resolves to the first item. For example, given an input of five `name` values, the expression `{{ $json.name }}` always resolves to the first name.
+而在子节点中，表达式始终解析为第一个条目。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 始终解析为第一个名称。
 :::
 
-## Node parameters <a id="node-parameters"></a>
+## 节点参数 <a id="node-parameters"></a>
 
-Configure the AI Agent Tool node using these parameters:
+使用以下参数配置 AI Agent Tool 节点：
 
-* **Description**: Give a description to the LLM of this agent's purpose and scope of responsibility. A good, specific description tells the parent agent when to delegate tasks to this agent for processing.
-* **Prompt (User Message)**: The prompt to the LLM explaining what actions to perform and what information to return.
-* **Require Specific Output Format**: Whether you want the node to require a specific output format. When turned on, n8n prompts you to connect one of the output parsers [described on the main agent page](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/tools-agent/#require-specific-output-format).
-* **Enable Fallback Model**: Whether to enable a fallback model. When enabled, n8n prompts you to connect a backup chat model to use in case the primary model fails or isn't available.
+* **Description**：向 LLM 描述该智能体的用途和职责范围。一段优质、具体的描述能让父级智能体知道何时把任务委派给该智能体处理。
+* **Prompt (User Message)**：发送给 LLM 的提示词，说明要执行什么操作、要返回什么信息。
+* **Require Specific Output Format**：是否要求节点采用特定的输出格式。开启后，n8n 会提示你连接[主智能体页面](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/tools-agent/#require-specific-output-format)中介绍的输出解析器之一。
+* **Enable Fallback Model**：是否启用回退模型。启用后，n8n 会提示你连接一个备用聊天模型，以便在主模型失败或不可用时使用。
 
-## Node options <a id="node-options"></a>
+## 节点选项 <a id="node-options"></a>
 
-Refine the AI Agent Tool node's behavior using these options:
+使用以下选项细化 AI Agent Tool 节点的行为：
 
-* **System Message**: A message to send to the agent before the conversation starts.
-* **Max Iterations**: The maximum number of times the model should run to generate a response before stopping.
-* **Return Intermediate Steps**: Whether to include intermediate steps the agent took in the final output.
-* **Automatically Passthrough Binary Images**: Whether binary images should be automatically passed through to the agent as image type messages.
-* **Batch Processing**: Whether to enable the following batch processing options for rate limiting:
-  * **Batch Size**: The number of items to process in parallel. This helps with rate limiting but may impact the log output ordering.
-  * **Delay Between Batches**: The number of milliseconds to wait between batches.
+* **System Message**：在对话开始前发送给智能体的消息。
+* **Max Iterations**：模型在停止前为生成响应而运行的最大次数。
+* **Return Intermediate Steps**：是否在最终输出中包含智能体执行的中间步骤。
+* **Automatically Passthrough Binary Images**：是否将二进制图像自动以图像类型消息的形式传给智能体。
+* **Batch Processing**：是否启用以下用于速率限制的批处理选项：
+  * **Batch Size**：并行处理的条目数。这有助于应对速率限制，但可能影响日志输出的顺序。
+  * **Delay Between Batches**：每批之间等待的毫秒数。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse AI Agent Tool node documentation integration templates](https://n8n.io/integrations/ai-agent-tool) or [search all templates](https://n8n.io/workflows/)
+[浏览 AI Agent Tool 节点文档集成模板](https://n8n.io/integrations/ai-agent-tool)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Dynamic parameters for tools with `$fromAI()` <a id="dynamic-parameters-for-tools-with-dollarfromai"></a>
+## 使用 `$fromAI()` 动态设置工具参数 <a id="dynamic-parameters-for-tools-with-dollarfromai"></a>
 
-To learn how to dynamically populate parameters for app node tools, refer to [Let AI specify tool parameters with `$fromAI()`](/build/integrate-ai/ai-examples/use-ai-for-parameters/).
+要了解如何为应用节点工具动态填充参数，参见[让 AI 用 `$fromAI()` 指定工具参数](/build/integrate-ai/ai-examples/use-ai-for-parameters/)。
 
-[^1]: AI agents are artificial intelligence systems capable of responding to requests, making decisions, and performing real-world tasks for users. They use large language models (LLMs) to interpret user input and make decisions about how to best process requests using the information and resources they have available.
-
+[^1]: AI 智能体是一种人工智能系统，能够响应请求、做出决策并为用户执行实际任务。它们使用大语言模型（LLM）来解读用户输入，并决定如何利用手头可得的信息和资源以最佳方式处理请求。

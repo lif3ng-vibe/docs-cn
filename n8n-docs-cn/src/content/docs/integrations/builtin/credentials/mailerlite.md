@@ -1,36 +1,35 @@
 ---
-title: "MailerLite credentials"
+title: "MailerLite 凭据"
 ---
 
 
-Documentation for MailerLite credentials. Use these credentials to authenticate MailerLite in n8n, a workflow automation platform.
+MailerLite 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 MailerLite 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [MailerLite](/integrations/builtin/app-nodes/n8n-nodes-base-mailerlite/)
 * [MailerLite Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-mailerlitetrigger/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [MailerLite](https://www.mailerlite.com/) account.
+创建一个 [MailerLite](https://www.mailerlite.com/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [MailerLite's API documentation](https://developers.mailerlite.com/docs/) for more information about the service.
+更多关于该服务的信息，参见 [MailerLite 的 API 文档](https://developers.mailerlite.com/docs/)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* An **API Key**: Generate an API key from the **Integrations** menu. Refer to the [API Authentication documentation](https://developers.mailerlite.com/docs/#authentication) for more detailed instructions.
+* 一个 **API Key**：在 **Integrations** 菜单中生成 API key。更详细的步骤参见 [API Authentication 文档](https://developers.mailerlite.com/docs/#authentication)。
 
-Enable the **Classic API** toggle if the API key is for a MailerLite Classic account instead of the newer MailerLite experience.
+如果 API key 属于 MailerLite Classic 账户（而非较新的 MailerLite 体验），请打开 **Classic API** 开关。
 
 :::note
-Most new MailerLite accounts and all free accounts should disable the **Classic API** toggle. You can find out [which version of MailerLite you are using](https://www.mailerlite.com/help/which-version-of-mailerlite-am-i-using) and learn more about the differences between the two in the [MailerLite FAQ](https://www.mailerlite.com/help/new-mailerlite-faq).
+大多数新版 MailerLite 账户和所有免费账户都应关闭 **Classic API** 开关。你可以查看[自己用的是哪个版本的 MailerLite](https://www.mailerlite.com/help/which-version-of-mailerlite-am-i-using)，并在 [MailerLite FAQ](https://www.mailerlite.com/help/new-mailerlite-faq) 中进一步了解两者的区别。
 :::
-

@@ -1,33 +1,32 @@
 ---
-title: "Auth0 Management credentials"
+title: "Auth0 Management 凭据"
 ---
 
 
-Documentation for the Auth0 Management credentials. Use these credentials to authenticate Auth0 Management in n8n, a workflow automation platform.
+Auth0 Management 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Auth0 Management 的身份验证。
 
-You can use these credentials to authenticate when using the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to make a [Custom API call](/integrations/builtin/custom-api-actions-for-existing-nodes/).
+在使用 [HTTP Request 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) 发起[自定义 API 调用](/integrations/builtin/custom-api-actions-for-existing-nodes/)时，可以使用这些凭据进行身份验证。
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create an [Auth0](https://auth0.com) account.
+创建一个 [Auth0](https://auth0.com) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API client secret
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Auth0 Management's documentation](https://auth0.com/docs/api/management/v2) for more information about the service.
+更多关于该服务的信息，参见 [Auth0 Management 的文档](https://auth0.com/docs/api/management/v2)。
 
-This is a credential-only node. Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) to learn more. View [example workflows and related content](https://n8n.io/integrations/auth0-management-api/) on n8n's website.
+这是一个仅支持凭据的节点。更多信息参见[自定义 API 操作](/integrations/builtin/custom-api-actions-for-existing-nodes/)。在 n8n 网站上查看[示例工作流和相关内容](https://n8n.io/integrations/auth0-management-api/)。
 
-## Using API client secret <a id="using-api-client-secret"></a>
+## 使用 API client secret <a id="using-api-client-secret"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* An Auth0 **Domain**
-* A **Client ID**
-* A **Client Secret**
+* 一个 Auth0 **Domain**
+* 一个 **Client ID**
+* 一个 **Client Secret**
 
-Refer to the [Auth0 Management API Get Access Tokens documentation](https://auth0.com/docs/secure/tokens/access-tokens/get-access-tokens) for instructions on obtaining the Client ID and Client Secret from the application's **Settings** tab.
-
+从应用的 **Settings** 标签页获取 Client ID 和 Client Secret 的步骤，参见 [Auth0 Management API Get Access Tokens 文档](https://auth0.com/docs/secure/tokens/access-tokens/get-access-tokens)。

@@ -1,46 +1,46 @@
 ---
-title: "JWT credentials"
+title: "JWT 凭据"
 ---
 
 
-Documentation for the JWT credentials. Use these credentials to authenticate JWT in n8n, a workflow automation platform.
+JWT 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 JWT 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [JWT](/integrations/builtin/core-nodes/n8n-nodes-base-jwt/)
 * [Webhook](/integrations/builtin/core-nodes/n8n-nodes-base-webhook/)
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
-* Passphrase: Signed with a secret with HMAC algorithm
-* Private key (PEM key): For use with [Private Key JWT](https://auth0.com/docs/get-started/authentication-and-authorization-flow/authenticate-with-private-key-jwt) with RSA or ECDSA algorithm
+* Passphrase：用 HMAC 算法以密钥（secret）签名
+* 私钥（PEM key）：配合 RSA 或 ECDSA 算法的 [Private Key JWT](https://auth0.com/docs/get-started/authentication-and-authorization-flow/authenticate-with-private-key-jwt) 使用
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to the [JSON Web Token spec](https://datatracker.ietf.org/doc/html/rfc7519) for more details.
+更多细节参见 [JSON Web Token 规范](https://datatracker.ietf.org/doc/html/rfc7519)。
 
-For a more verbose introduction, refer to the [JWT website Introduction to JSON Web Tokens](https://jwt.io/introduction). Refer to [JSON Web Token (JWT) Signing Algorithms Overview](https://auth0.com/blog/json-web-token-signing-algorithms-overview/) for more information on selecting between the two types and the algorithms involved.
+更详细的入门介绍参见 JWT 网站的 [Introduction to JSON Web Tokens](https://jwt.io/introduction)。如何在两种类型之间选择及相关算法，参见 [JSON Web Token (JWT) Signing Algorithms Overview](https://auth0.com/blog/json-web-token-signing-algorithms-overview/)。
 
-## Using Passphrase <a id="using-passphrase"></a>
+## 使用 Passphrase <a id="using-passphrase"></a>
 
-To configure this credential:
+配置此凭据：
 
-1. Select the **Key Type** of **Passphrase**.
-2. Enter the Passphrase **Secret**
-3. Select the **Algorithm** used to sign the assertion. Refer to [Available algorithms](#available-algorithms) below for a list of supported algorithms.
+1. 把 **Key Type** 选为 **Passphrase**。
+2. 填入 Passphrase 的 **Secret**
+3. 选择用于给 assertion 签名的 **Algorithm**。支持哪些算法参见下方的[可用算法](#available-algorithms)。
 
-## Using private key (PEM key) <a id="using-private-key-pem-key"></a>
+## 使用私钥（PEM key） <a id="using-private-key-pem-key"></a>
 
-To configure this credential:
+配置此凭据：
 
-1. Select the **Key Type** of **PEM Key**.
-2. A **Private Key**: Obtained from generating a Key Pair. Refer to [Generate RSA Key Pair](https://auth0.com/docs/secure/application-credentials/generate-rsa-key-pair) for an example.
-3. A **Public Key**: Obtained from generating a Key Pair. Refer to [Generate RSA Key Pair](https://auth0.com/docs/secure/application-credentials/generate-rsa-key-pair) for an example.
-4. Select the **Algorithm** used to sign the assertion. Refer to [Available algorithms](#available-algorithms) below for a list of supported algorithms.
+1. 把 **Key Type** 选为 **PEM Key**。
+2. 一个 **Private Key**：通过生成密钥对获得。示例参见 [Generate RSA Key Pair](https://auth0.com/docs/secure/application-credentials/generate-rsa-key-pair)。
+3. 一个 **Public Key**：通过生成密钥对获得。示例参见 [Generate RSA Key Pair](https://auth0.com/docs/secure/application-credentials/generate-rsa-key-pair)。
+4. 选择用于给 assertion 签名的 **Algorithm**。支持哪些算法参见下方的[可用算法](#available-algorithms)。
 
-## Available algorithms <a id="available-algorithms"></a>
+## 可用算法 <a id="available-algorithms"></a>
 
-This n8n credential supports the following algorithms:
+此 n8n 凭据支持以下算法：
 
 * `HS256`
 * `HS384`
@@ -55,4 +55,3 @@ This n8n credential supports the following algorithms:
 * `PS384`
 * `PS512`
 * `none`
-

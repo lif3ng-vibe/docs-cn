@@ -1,55 +1,54 @@
 ---
-title: "ClickUp credentials"
+title: "ClickUp 凭据"
 ---
 
 
-Documentation for ClickUp credentials. Use these credentials to authenticate ClickUp in n8n, a workflow automation platform.
+ClickUp 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 ClickUp 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [ClickUp](/integrations/builtin/app-nodes/n8n-nodes-base-clickup/)
 * [ClickUp Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-clickuptrigger/)
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API access token
 * OAuth2
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [ClickUp's documentation](https://clickup.com/api/) for more information about the service.
+更多关于该服务的信息，参见 [ClickUp 的文档](https://clickup.com/api/)。
 
-## Using API access token <a id="using-api-access-token"></a>
+## 使用 API access token <a id="using-api-access-token"></a>
 
-To configure this credential, you'll need a [ClickUp](https://www.clickup.com/) account and:
+要配置此凭据，你需要一个 [ClickUp](https://www.clickup.com/) 账户，以及：
 
-* A Personal API **Access Token**
+* 一个 Personal API **Access Token**
 
-To get your personal API token:
+获取个人 API token 的步骤：
 
-1. If you're using ClickUp 2.0, select your avatar in the lower-left corner and select **Apps**. If you're using ClickUp 3.0, select your avatar in the upper-right corner, select **Settings**, and scroll down to select **Apps** in the sidebar.
-2. Under **API Token**, select **Generate**.
-3. Copy your **Personal API token** and enter it in your n8n credential as the **Access Token**.
+1. 如果你使用 ClickUp 2.0，在左下角选择你的头像，然后选择 **Apps**。如果你使用 ClickUp 3.0，在右上角选择你的头像，选择 **Settings**，向下滚动并在侧边栏中选择 **Apps**。
+2. 在 **API Token** 下，选择 **Generate**。
+3. 复制你的 **Personal API token**，作为 **Access Token** 填入你的 n8n 凭据。
 
-Refer to [ClickUp's Personal Token documentation](https://clickup.com/api/developer-portal/authentication#personal-token) for more information.
+更多信息参见 [ClickUp 的 Personal Token 文档](https://clickup.com/api/developer-portal/authentication#personal-token)。
 
-## Using OAuth2 <a id="using-oauth2"></a>
+## 使用 OAuth2 <a id="using-oauth2"></a>
 
 :::note
-**Note for n8n Cloud users**
+**n8n Cloud 用户注意事项**
 
-n8n Cloud users don't need to provide connection details. Select **Connect my account** to connect through your browser.
+n8n Cloud 用户无需提供连接详情。选择 **Connect my account** 即可通过浏览器完成连接。
 :::
 
-If you're [self-hosting](/deploy/host-n8n/) n8n, you'll need to create an OAuth app:
+如果你是[自托管](/deploy/host-n8n/) n8n，需要创建一个 OAuth 应用：
 
-1. In ClickUp, select your avatar and select **Integrations**.
-2. Select **ClickUp API**.
-3. Select **Create an App**.
-4. Enter a **Name** for your app.
-5. In n8n, copy the **OAuth Redirect URL**. Enter this as your ClickUp app's **Redirect URL**.
-6. Once you create your app, copy the **client\_id** and **secret** and enter them in your n8n credential.
-7. Select **Connect my account** and follow the on-screen prompts to finish connecting the credential.
+1. 在 ClickUp 中选择你的头像，然后选择 **Integrations**。
+2. 选择 **ClickUp API**。
+3. 选择 **Create an App**。
+4. 为应用输入一个 **Name**。
+5. 在 n8n 中复制 **OAuth Redirect URL**，将其作为你的 ClickUp 应用的 **Redirect URL**。
+6. 应用创建后，复制 **client\_id** 和 **secret**，填入你的 n8n 凭据。
+7. 选择 **Connect my account**，按屏幕提示完成凭据连接。
 
-Refer to the [ClickUp Oauth flow documentation](https://clickup.com/api/developer-portal/authentication#oauth-flow) for more information.
-
+更多信息参见 [ClickUp Oauth flow 文档](https://clickup.com/api/developer-portal/authentication#oauth-flow)。

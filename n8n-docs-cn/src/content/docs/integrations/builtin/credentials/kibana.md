@@ -1,32 +1,29 @@
 ---
-title: "Kibana credentials"
+title: "Kibana 凭据"
 ---
 
 
-Documentation for the Kibana credentials. Use these credentials to authenticate Kibana in n8n, a workflow automation platform.
+Kibana 凭据的文档。使用 [HTTP Request 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) 发起[自定义 API 调用](/integrations/builtin/custom-api-actions-for-existing-nodes/)时，用这些凭据完成身份验证。
 
-You can use these credentials to authenticate when using the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to make a [Custom API call](/integrations/builtin/custom-api-actions-for-existing-nodes/).
+## 前置条件 <a id="prerequisites"></a>
 
-## Prerequisites <a id="prerequisites"></a>
+* 创建一个 [Elasticsearch](https://www.elastic.co/) 账户。
+* 如果你要新建账户用于测试，请往 Kibana 里载入一些示例数据。更多信息参见 [Kibana quick start](https://www.elastic.co/guide/en/kibana/current/get-started.html)。
 
-* Create an [Elasticsearch](https://www.elastic.co/) account.
-* If you're creating a new account to test with, load some sample data into Kibana. Refer to the [Kibana quick start](https://www.elastic.co/guide/en/kibana/current/get-started.html) for more information.
-
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * Basic auth
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Kibana's API documentation](https://www.elastic.co/guide/en/kibana/current/api.html) for more information about the service.
+更多关于该服务的信息，参见 [Kibana 的 API 文档](https://www.elastic.co/guide/en/kibana/current/api.html)。
 
-This is a credential-only node. Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) to learn more. View [example workflows and related content](https://n8n.io/integrations/kibana/) on n8n's website.
+这是一个仅支持凭据的节点。更多信息参见[自定义 API 操作](/integrations/builtin/custom-api-actions-for-existing-nodes/)。在 n8n 网站上查看[示例工作流和相关内容](https://n8n.io/integrations/kibana/)。
 
-## Using basic auth <a id="using-basic-auth"></a>
+## 使用 Basic auth <a id="using-basic-auth"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* The **URL** you use to access Kibana, for example `http://localhost:5601`
-* A **Username**: Use the same username that you use to log in to Elastic.
-* A **Password**: Use the same password that you use to log in to Elastic.
-
+* 你访问 Kibana 用的 **URL**，例如 `http://localhost:5601`
+* 一个 **Username**：使用登录 Elastic 时的同一用户名。
+* 一个 **Password**：使用登录 Elastic 时的同一密码。

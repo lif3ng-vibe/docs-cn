@@ -1,33 +1,32 @@
 ---
-title: "Jenkins credentials"
+title: "Jenkins 凭据"
 ---
 
 
-Documentation for Jenkins credentials. Use these credentials to authenticate Jenkins in n8n, a workflow automation platform.
+Jenkins 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Jenkins 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Jenkins](/integrations/builtin/app-nodes/n8n-nodes-base-jenkins/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create an account on a [Jenkins](https://www.jenkins.io/) instance.
+在一个 [Jenkins](https://www.jenkins.io/) 实例上创建账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API token
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Jenkins doesn't provide public API documentation; API documentation for each page is available from the user interface in the bottom right. Refer to those detailed pages for more information about the service. Refer to [Jenkins Remote Access API](https://www.jenkins.io/doc/book/using/remote-access-api/) for information on the API and API wrappers.
+Jenkins 不提供公开的 API 文档；每个页面的 API 文档可以从界面右下角获取。更多关于该服务的信息，参见这些详细页面。API 与 API 包装器（wrapper）的信息参见 [Jenkins Remote Access API](https://www.jenkins.io/doc/book/using/remote-access-api/)。
 
-## Using API token <a id="using-api-token"></a>
+## 使用 API token <a id="using-api-token"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* The **Jenkins Username**: For the user whom the token belongs to
-* A **Personal API Token**: Generate this from the user's **profile details > Configure > Add new token**. Refer to [these Stack Overflow instructions](https://stackoverflow.com/questions/45466090/how-to-get-the-api-token-for-jenkins) for more detail.
-* The **Jenkins Instance URL**
+* **Jenkins Username**：token 所属的用户
+* 一个 **Personal API Token**：在该用户的 **profile details > Configure > Add new token** 中生成。更多细节参见 [Stack Overflow 上的这份说明](https://stackoverflow.com/questions/45466090/how-to-get-the-api-token-for-jenkins)。
+* **Jenkins Instance URL**
 
-Jenkins rebuilt their API token setup in 2018. If you're working with an older Jenkins instance, be sure you're using a non-legacy API token. Refer to [Security Hardening: New API token system in Jenkins 2.129+](https://www.jenkins.io/blog/2018/07/02/new-api-token-system/) for more information.
-
+Jenkins 在 2018 年重构了 API token 体系。如果你在用较旧的 Jenkins 实例，请确保使用的是非旧版（non-legacy）API token。更多信息参见 [Security Hardening: New API token system in Jenkins 2.129+](https://www.jenkins.io/blog/2018/07/02/new-api-token-system/)。

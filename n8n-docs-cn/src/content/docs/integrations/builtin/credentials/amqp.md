@@ -1,40 +1,39 @@
 ---
-title: "AMQP credentials"
+title: "AMQP 凭据"
 ---
 
 
-Documentation for AMQP credentials. Use these credentials to authenticate AMQP in n8n, a workflow automation platform.
+AMQP 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 AMQP 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [AMQP Sender](/integrations/builtin/app-nodes/n8n-nodes-base-amqp/)
 * [AMQP Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-amqptrigger/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Install an AMQP 1.0-compatible message broker like [ActiveMQ](https://activemq.apache.org/). Refer to [AMQP Products](https://www.amqp.org/about/examples.html) for a list of options.
+安装一个兼容 AMQP 1.0 的消息代理（message broker），例如 [ActiveMQ](https://activemq.apache.org/)。可选方案列表参见 [AMQP Products](https://www.amqp.org/about/examples.html)。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
-* AMQP connection
+* AMQP 连接
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Advanced Message Queuing Protocol (AMQP) is an open standard application layer protocol for message-oriented middleware. The defining features of AMQP are message orientation, queuing, routing, reliability and security. Refer to the [OASIS AMQP Version 1.0 Standard](https://docs.oasis-open.org/amqp/core/v1.0/amqp-core-overview-v1.0.html) for more information.
+Advanced Message Queuing Protocol（AMQP）是一种面向消息中间件的开放标准应用层协议。AMQP 的核心特性包括面向消息、队列、路由、可靠性和安全性。更多信息参见 [OASIS AMQP Version 1.0 Standard](https://docs.oasis-open.org/amqp/core/v1.0/amqp-core-overview-v1.0.html)。
 
-Refer to your provider's documentation for more information about the service. Refer to [ActiveMQ's API documentation](https://activemq.apache.org/components/classic/documentation/rest) as one example.
+更多关于该服务的信息，参见你所用提供商的文档。[ActiveMQ 的 API 文档](https://activemq.apache.org/components/classic/documentation/rest)是其中一个例子。
 
-## Using AMQP connection <a id="using-amqp-connection"></a>
+## 使用 AMQP 连接 <a id="using-amqp-connection"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* A **Hostname**: Enter the hostname of your AMQP message broker.
-* A **Port**: Enter the port number the connection should use.
-* A **User**: Enter the name of the user to establish the connection as.
-  * For example, the default username in ActiveMQ is `admin`.
-* A **Password**: Enter the user's password.
-  * For example, the default password in ActiveMQ is `admin`.
-* *Optional:* **Transport Type**: Enter either `tcp` or `tls`.
+* 一个 **Hostname**：输入你的 AMQP 消息代理的主机名。
+* 一个 **Port**：输入连接使用的端口号。
+* 一个 **User**：输入用于建立连接的用户名。
+  * 例如，ActiveMQ 的默认用户名是 `admin`。
+* 一个 **Password**：输入该用户的密码。
+  * 例如，ActiveMQ 的默认密码是 `admin`。
+* *可选：* **Transport Type**：输入 `tcp` 或 `tls`。
 
-Refer to your provider's documentation for more detailed instructions.
-
+更详细的配置说明参见你所用提供商的文档。

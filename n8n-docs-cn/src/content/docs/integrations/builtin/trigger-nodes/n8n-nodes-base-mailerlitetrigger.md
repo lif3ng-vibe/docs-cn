@@ -3,25 +3,25 @@ title: "MailerLite Trigger"
 ---
 
 
-Learn how to use the MailerLite Trigger node in n8n. Follow technical documentation to integrate MailerLite Trigger node into your workflows.
+了解如何在 n8n 中使用 MailerLite Trigger 节点。参考技术文档，把 MailerLite Trigger 节点集成到你的工作流中。
 
-[MailerLite](https://www.mailerlite.com/) is an email marketing solution that provides you with a user-friendly content editor, simplified subscriber management, and campaign reports with the most important statistics.
+[MailerLite](https://www.mailerlite.com/) 是一款电子邮件营销解决方案，提供易用的内容编辑器、简化的订阅者管理，以及包含最重要统计数据的营销活动报告。
 
-On this page, you'll find a list of events the MailerLite Trigger node can respond to and links to more resources.
+本页列出 MailerLite Trigger 节点可以响应的事件，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [MailerLite credentials documentation](/integrations/builtin/credentials/mailerlite/) for authentication information for this node.
+本节点的身份验证信息参见 [MailerLite 凭据文档](/integrations/builtin/credentials/mailerlite/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [MailerLite Trigger integrations](https://n8n.io/integrations/mailerlite-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [MailerLite Trigger 集成](https://n8n.io/integrations/mailerlite-trigger/) 页面。
 :::
 
-## Events <a id="events"></a>
+## 事件 <a id="events"></a>
 
 * Campaign Sent
 * Subscriber Added to Group

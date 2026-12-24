@@ -1,196 +1,196 @@
 ---
-title: "HTTP Request credentials"
+title: "HTTP Request 凭据"
 ---
 
 
-Documentation for HTTP Request credentials. Use these credentials to authenticate the HTTP Request node in n8n.
+HTTP Request 凭据的文档。在 n8n 中使用这些凭据完成 HTTP Request 节点的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [HTTP Request](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-You must use the authentication method required by the app or service you want to query.
+必须使用你要查询的应用或服务所要求的身份验证方式。
 
-If you need to secure the authentication with an SSL certificate, refer to [Provide an SSL certificate](#provide-an-ssl-certificate) for the information you'll need.
+如果需要用 SSL 证书来保护身份验证，参见[提供 SSL 证书](#provide-an-ssl-certificate)了解所需信息。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * Predefined credential type
-* Basic auth (generic credential type)
-* Custom auth (generic credential type)
-* Digest auth (generic credential type)
-* Header auth (generic credential type)
-* Bearer auth (generic credential type)
-* OAuth1 (generic credential type)
-* OAuth2 (generic credential type)
-* Query auth (generic credential type)
-* Simplified Custom Auth (generic credential type)
+* Basic auth（通用凭据类型）
+* Custom auth（通用凭据类型）
+* Digest auth（通用凭据类型）
+* Header auth（通用凭据类型）
+* Bearer auth（通用凭据类型）
+* OAuth1（通用凭据类型）
+* OAuth2（通用凭据类型）
+* Query auth（通用凭据类型）
+* Simplified Custom Auth（通用凭据类型）
 
-Refer to [HTTP authentication](https://developer.mozilla.org/en-US/docs/Web/HTTP/Authentication) for more information relating to generic credential types.
+更多与通用凭据类型相关的信息，参见 [HTTP authentication](https://developer.mozilla.org/en-US/docs/Web/HTTP/Authentication)。
 
 :::note
-**Predefined credential types**
+**预定义凭据类型**
 
-n8n recommends using predefined credential types whenever there's a credential type available for the service you want to connect to. It offers an easier way to set up and manage credentials, compared to configuring generic credentials.
+只要你想要连接的服务有可用的凭据类型，n8n 都建议使用预定义凭据类型。与配置通用凭据相比，它的设置和管理更简单。
 
-You can use [Predefined credential types](/integrations/builtin/custom-api-actions-for-existing-nodes/#predefined-credential-types) to perform custom operations with some APIs where n8n has a node for the platform. For example, n8n has an Asana node, and supports using your Asana credentials in the HTTP Request node. Refer to [Custom operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) for more information.
+你可以用[预定义凭据类型](/integrations/builtin/custom-api-actions-for-existing-nodes/#predefined-credential-types)对某些 API 执行自定义操作——前提是 n8n 有该平台的节点。例如 n8n 有 Asana 节点，并支持在 HTTP Request 节点中使用你的 Asana 凭据。更多信息参见[自定义操作](/integrations/builtin/custom-api-actions-for-existing-nodes/)。
 :::
 
-## Using predefined credential type <a id="using-predefined-credential-type"></a>
+## 使用预定义凭据类型 <a id="using-predefined-credential-type"></a>
 
-To use a predefined credential type:
+使用预定义凭据类型的步骤：
 
-1. Open your HTTP Request or GraphQL node, or add a new one to your workflow.
-2. In **Authentication**, select **Predefined Credential Type**.
-3. In **Credential Type**, select the API you want to use.
-4. In **Credential for `<API name>`**, you can:
-   1. Select an existing credential for that platform, if available.
-   2. Select **Create New** to create a new credential.
+1. 打开你的 HTTP Request 或 GraphQL 节点，或在工作流中新增一个。
+2. 在 **Authentication** 中选择 **Predefined Credential Type**。
+3. 在 **Credential Type** 中选择你要用的 API。
+4. 在 **Credential for `<API name>`** 中，你可以：
+   1. 如果已有该平台的凭据，直接选用。
+   2. 选择 **Create New** 创建新凭据。
 
-Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) for more information.
+更多信息参见[自定义 API 操作](/integrations/builtin/custom-api-actions-for-existing-nodes/)。
 
-### Using basic auth <a id="using-basic-auth"></a>
+### 使用 basic auth <a id="using-basic-auth"></a>
 
-Use this generic authentication if your app or service supports basic authentication.
+如果你的应用或服务支持 basic 身份验证，就用这个通用身份验证。
 
-To configure this credential, enter:
+配置此凭据时填入：
 
-* The **Username** you use to access the app or service your HTTP Request is targeting
-* The **Password** that goes with that username
+* 你访问 HTTP Request 目标应用或服务所用的 **Username**
+* 与该用户名配对的 **Password**
 
-### Using digest auth <a id="using-digest-auth"></a>
+### 使用 digest auth <a id="using-digest-auth"></a>
 
-Use this generic authentication if your app or service supports digest authentication.
+如果你的应用或服务支持 digest 身份验证，就用这个通用身份验证。
 
-To configure this credential, enter:
+配置此凭据时填入：
 
-* The **Username** you use to access the app or service your HTTP Request is targeting
-* The **Password** that goes with that username
+* 你访问 HTTP Request 目标应用或服务所用的 **Username**
+* 与该用户名配对的 **Password**
 
-### Using header auth <a id="using-header-auth"></a>
+### 使用 header auth <a id="using-header-auth"></a>
 
-Use this generic authentication if your app or service supports header authentication.
+如果你的应用或服务支持 header 身份验证，就用这个通用身份验证。
 
-To configure this credential, enter:
+配置此凭据时填入：
 
-* The header **Name** you need to pass to the app or service your HTTP request is targeting
-* The **Value** for the header
+* 需要传给目标应用或服务的 header **Name**
+* 该 header 的 **Value**
 
-Read more about [HTTP headers](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers#authentication)
+更多关于 [HTTP headers](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers#authentication) 的内容
 
-### Using bearer auth <a id="using-bearer-auth"></a>
+### 使用 bearer auth <a id="using-bearer-auth"></a>
 
-Use this generic authentication if your app or service supports bearer authentication. This authentication type is actually just header authentication with the `Name` set to `Authorization` and the `Value` set to `Bearer <token>`.
+如果你的应用或服务支持 bearer 身份验证，就用这个通用身份验证。这种验证类型其实就是 header 身份验证，只是把 `Name` 设为 `Authorization`、把 `Value` 设为 `Bearer <token>`。
 
-To configure this credential, enter:
+配置此凭据时填入：
 
-* The **Bearer Token** you need to pass to the app or service your HTTP request is targeting
+* 需要传给目标应用或服务的 **Bearer Token**
 
-Read more about [bearer authentication](https://swagger.io/docs/specification/v3_0/authentication/bearer-authentication/).
+更多关于 [bearer authentication](https://swagger.io/docs/specification/v3_0/authentication/bearer-authentication/) 的内容。
 
-## Using OAuth1 <a id="using-oauth1"></a>
+## 使用 OAuth1 <a id="using-oauth1"></a>
 
-Use this generic authentication if your app or service supports OAuth1 authentication.
+如果你的应用或服务支持 OAuth1 身份验证，就用这个通用身份验证。
 
-To configure this credential, enter:
+配置此凭据时填入：
 
-* An **Authorization URL**: Also known as the Resource Owner Authorization URI. This URL typically ends in `/oauth1/authorize`. n8n sends the temporary credentials here to prompt a user to complete authorization.
-* An **Access Token URL**: This is the URI used for the initial request for temporary credentials. This URL typically ends in `/oauth1/request` or `/oauth1/token`.
-* A **Consumer Key**: Also known as the client key, like a username. This specifies the `oauth_consumer_key` to use for the call.
-* A **Consumer Secret**: Also known as the client secret, like a password.
-* A **Request Token URL**: This is the URI used to switch from temporary credentials to long-lived credentials after authorization. This URL typically ends in `/oauth1/access`.
-* Select the **Signature Method** the auth handshake uses. This specifies the `oauth_signature_method` to use for the call. Options include:
+* 一个 **Authorization URL**：也叫 Resource Owner Authorization URI。该 URL 通常以 `/oauth1/authorize` 结尾。n8n 会把临时凭据发到这里，提示用户完成授权。
+* 一个 **Access Token URL**：用于首次请求临时凭据的 URI。该 URL 通常以 `/oauth1/request` 或 `/oauth1/token` 结尾。
+* 一个 **Consumer Key**：也叫 client key，类似用户名。它指定调用所用的 `oauth_consumer_key`。
+* 一个 **Consumer Secret**：也叫 client secret，类似密码。
+* 一个 **Request Token URL**：用于在授权后从临时凭据切换到长期凭据的 URI。该 URL 通常以 `/oauth1/access` 结尾。
+* 选择身份验证握手使用的 **Signature Method**。它指定调用所用的 `oauth_signature_method`。选项包括：
   * **HMAC-SHA1**
   * **HMAC-SHA256**
   * **HMAC-SHA512**
 
-For most OAuth1 integrations, you'll need to configure an app, service, or integration to generate the values for most of these fields. Use the **OAuth Redirect URL** in n8n as the redirect URL or redirect URI for such a service.
+对大多数 OAuth1 集成，你需要配置一个应用、服务或集成来生成其中大部分字段的取值。此时请把 n8n 中的 **OAuth Redirect URL** 用作该服务的重定向 URL 或重定向 URI。
 
-Read more about [OAuth1](https://oauth.net/1/) and the [OAuth1 authorization flow](https://oauth1.wp-api.org/docs/basics/Auth-Flow.html).
+更多关于 [OAuth1](https://oauth.net/1/) 与 [OAuth1 授权流程](https://oauth1.wp-api.org/docs/basics/Auth-Flow.html) 的内容。
 
-## Using OAuth2 <a id="using-oauth2"></a>
+## 使用 OAuth2 <a id="using-oauth2"></a>
 
-Use this generic authentication if your app or service supports OAuth2 authentication.
+如果你的应用或服务支持 OAuth2 身份验证，就用这个通用身份验证。
 
-Requirements to configure this credential depend on the **Grant Type** selected. Refer to [OAuth Grant Types](https://oauth.net/2/grant-types/) for more information on each grant type.
+配置此凭据所需的条件取决于选择的 **Grant Type**。各 grant type 的更多信息参见 [OAuth Grant Types](https://oauth.net/2/grant-types/)。
 
-For most OAuth2 integrations, you'll need to configure an app, service, or integration. Use the **OAuth Redirect URL** in n8n as the redirect URL or redirect URI for such a service.
+对大多数 OAuth2 集成，你需要配置一个应用、服务或集成。此时请把 n8n 中的 **OAuth Redirect URL** 用作该服务的重定向 URL 或重定向 URI。
 
-Read more about [OAuth2](https://oauth.net/2/).
+更多关于 [OAuth2](https://oauth.net/2/) 的内容。
 
-### Authorization Code grant type <a id="authorization-code-grant-type"></a>
+### Authorization Code 授权类型 <a id="authorization-code-grant-type"></a>
 
-Use Authorization Code grant type to exchange an authorization code for an access token. The auth flow uses the redirect URL to return the user to the client. Then the application gets the authorization code from the URL and uses it to request an access token. Refer to [Authorization Code Request](https://www.oauth.com/oauth2-servers/access-tokens/authorization-code-request/) for more information.
+Authorization Code 授权类型用授权码换取 access token。授权流程通过重定向 URL 把用户带回客户端，然后应用从 URL 中取出授权码，并用它请求 access token。更多信息参见 [Authorization Code Request](https://www.oauth.com/oauth2-servers/access-tokens/authorization-code-request/)。
 
-To configure this credential, select **Authorization Code** as the **Grant Type**.
+配置此凭据时，把 **Grant Type** 选为 **Authorization Code**。
 
-Then enter:
+然后填入：
 
-* An **Authorization URL**
-* An **Access Token URL**
-* A **Client ID**: The ID or username to log in with.
-* A **Client Secret**: The secret or password used to log in with.
-* *Optional:* Enter one or more **Scope**s for the credential. If unspecified, the credential will request all scopes available to the client.
-* *Optional:* Some services require more query parameters. If your service does, add them as **Auth URI Query Parameters**.
-* An **Authentication** type: Select the option that best suits your use case. Options include:
-  * **Header**: Send the credentials as a basic auth header.
-  * **Body**: Send the credentials in the body of the request.
-* *Optional:* Choose whether to **Ignore SSL Issues**. If turned on, n8n will connect even if SSL validation fails.
+* 一个 **Authorization URL**
+* 一个 **Access Token URL**
+* 一个 **Client ID**：登录用的 ID 或用户名。
+* 一个 **Client Secret**：登录用的 secret 或密码。
+* *可选：* 为凭据填入一个或多个 **Scope**。不填时，凭据会请求该客户端可用的所有 scope。
+* *可选：* 有些服务需要额外的查询参数。如果你的服务需要，把它们添加为 **Auth URI Query Parameters**。
+* 一个 **Authentication** 类型：选择最适合你用例的选项。选项包括：
+  * **Header**：把凭据作为 basic auth 头发送。
+  * **Body**：把凭据放在请求体中发送。
+* *可选：* 选择是否启用 **Ignore SSL Issues**。打开后，即使 SSL 校验失败 n8n 也会连接。
 
-### Client Credentials grant type <a id="client-credentials-grant-type"></a>
+### Client Credentials 授权类型 <a id="client-credentials-grant-type"></a>
 
-Use the Client Credentials grant type when applications request an access token to access their own resources, not on behalf of a user. Refer to [Client Credentials](https://www.oauth.com/oauth2-servers/access-tokens/client-credentials/) for more information.
+当应用请求 access token 是为了访问自己的资源（而非代表某个用户）时，使用 Client Credentials 授权类型。更多信息参见 [Client Credentials](https://www.oauth.com/oauth2-servers/access-tokens/client-credentials/)。
 
-To configure this credential, select **Client Credentials** as the **Grant Type**.
+配置此凭据时，把 **Grant Type** 选为 **Client Credentials**。
 
-Then enter:
+然后填入：
 
-* An **Access Token URL**: The URL to hit to begin the OAuth2 flow. Typically this URL ends in `/token`.
-* A **Client ID**: The ID or username to use to log in to the client.
-* A **Client Secret**: The secret or password used to log in to the client.
-* *Optional:* Enter one or more **Scope**s for the credential. Most services don't support scopes for Client Credentials grant types; only enter scopes here if yours does.
-* An **Authentication** type: Select the option that best suits your use case. Options include:
-  * **Header**: Send the credentials as a basic auth header.
-  * **Body**: Send the credentials in the body of the request.
-* *Optional:* Choose whether to **Ignore SSL Issues**. If turned on, n8n will connect even if SSL validation fails.
+* 一个 **Access Token URL**：启动 OAuth2 流程时要请求的 URL。通常以 `/token` 结尾。
+* 一个 **Client ID**：登录客户端用的 ID 或用户名。
+* 一个 **Client Secret**：登录客户端用的 secret 或密码。
+* *可选：* 为凭据填入一个或多个 **Scope**。大多数服务不支持 Client Credentials 授权类型下的 scope；只有你的服务支持时才在这里填写。
+* 一个 **Authentication** 类型：选择最适合你用例的选项。选项包括：
+  * **Header**：把凭据作为 basic auth 头发送。
+  * **Body**：把凭据放在请求体中发送。
+* *可选：* 选择是否启用 **Ignore SSL Issues**。打开后，即使 SSL 校验失败 n8n 也会连接。
 
-### PKCE grant type <a id="pkce-grant-type"></a>
+### PKCE 授权类型 <a id="pkce-grant-type"></a>
 
-Proof Key for Code Exchange (PKCE) grant type is an extension to the Authorization Code flow to prevent CSRF and authorization code injection attacks.
+Proof Key for Code Exchange（PKCE）授权类型是 Authorization Code 流程的扩展，用于防止 CSRF 和授权码注入攻击。
 
-To configure this credential, select **PKCE** as the **Grant Type**.
+配置此凭据时，把 **Grant Type** 选为 **PKCE**。
 
-Then enter:
+然后填入：
 
-* An **Authorization URL**
-* An **Access Token URL**
-* A **Client ID**: The ID or username to log in with.
-* A **Client Secret**: The secret or password used to log in with.
-* *Optional:* Enter one or more **Scope**s for the credential. If unspecified, the credential will request all scopes available to the client.
-* *Optional:* Some services require more query parameters. If your service does, add them as **Auth URI Query Parameters**.
-* An **Authentication** type: Select the option that best suits your use case. Options include:
-  * **Header**: Send the credentials as a basic auth header.
-  * **Body**: Send the credentials in the body of the request.
-* *Optional:* Choose whether to **Ignore SSL Issues**. If turned on, n8n will connect even if SSL validation fails.
+* 一个 **Authorization URL**
+* 一个 **Access Token URL**
+* 一个 **Client ID**：登录用的 ID 或用户名。
+* 一个 **Client Secret**：登录用的 secret 或密码。
+* *可选：* 为凭据填入一个或多个 **Scope**。不填时，凭据会请求该客户端可用的所有 scope。
+* *可选：* 有些服务需要额外的查询参数。如果你的服务需要，把它们添加为 **Auth URI Query Parameters**。
+* 一个 **Authentication** 类型：选择最适合你用例的选项。选项包括：
+  * **Header**：把凭据作为 basic auth 头发送。
+  * **Body**：把凭据放在请求体中发送。
+* *可选：* 选择是否启用 **Ignore SSL Issues**。打开后，即使 SSL 校验失败 n8n 也会连接。
 
-## Using query auth <a id="using-query-auth"></a>
+## 使用 query auth <a id="using-query-auth"></a>
 
-Use this generic authentication if your app or service supports passing authentication as a single key/value query parameter. (For multiple query parameters, use [Custom Auth](#using-custom-auth).)
+如果你的应用或服务支持把身份验证作为单个键/值查询参数传递，就用这个通用身份验证。（多个查询参数请用 [Custom Auth](#using-custom-auth)。）
 
-To configure this credential, enter:
+配置此凭据时填入：
 
-* A query parameter key or **Name**
-* A query parameter **Value**
+* 一个查询参数键，即 **Name**
+* 一个查询参数 **Value**
 
-## Using custom auth <a id="using-custom-auth"></a>
+## 使用 custom auth <a id="using-custom-auth"></a>
 
-Use this generic authentication if your app or service supports passing authentication as multiple key/value query parameters or you need more flexibility than the other generic auth options.
+如果你的应用或服务支持把身份验证作为多个键/值查询参数传递，或者你需要比其他通用身份验证选项更大的灵活性，就用这个通用身份验证。
 
-The **Custom Auth** credential expects JSON data to define your credential. You can use `headers`, `qs`, `body` or a mix. Review the examples below to get started.
+**Custom Auth** 凭据需要用 JSON 数据来定义。可以用 `headers`、`qs`、`body` 或它们的组合。先看下面的示例上手。
 
-### Sending two headers <a id="sending-two-headers"></a>
+### 发送两个 header <a id="sending-two-headers"></a>
 
 ```
 {
@@ -212,7 +212,7 @@ The **Custom Auth** credential expects JSON data to define your credential. You 
 }
 ```
 
-### Query string <a id="query-string"></a>
+### 查询字符串 <a id="query-string"></a>
 
 ```
 {
@@ -223,7 +223,7 @@ The **Custom Auth** credential expects JSON data to define your credential. You 
 }
 ```
 
-### Sending header and query string <a id="sending-header-and-query-string"></a>
+### 同时发送 header 和查询字符串 <a id="sending-header-and-query-string"></a>
 
 ```
 {
@@ -236,33 +236,33 @@ The **Custom Auth** credential expects JSON data to define your credential. You 
 }
 ```
 
-## Using Simplified Custom Auth
+## 使用 Simplified Custom Auth
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Simplified Custom Auth is available from n8n 2.35.0. In older versions, use [Custom auth](#using-custom-auth) instead.
+Simplified Custom Auth 自 n8n 2.35.0 起可用。更旧的版本请改用 [Custom auth](#using-custom-auth)。
 :::
 
-Use this generic authentication if your app or service expects static authentication values in headers, query parameters, or the request body, and you want to keep the secret values separate from the request definition.
+如果你的应用或服务要求在 header、查询参数或请求体中提供静态身份验证取值，而你想把这些机密值与请求定义分开管理，就用这个通用身份验证。
 
-Simplified Custom Auth works like [Custom auth](#using-custom-auth): JSON that n8n merges into every request that uses the credential. The difference is that the JSON is a template containing `{{placeholder}}` markers instead of the secrets themselves. The credential form shows one field per placeholder, and n8n replaces each marker with the field's value when it sends a request.
+Simplified Custom Auth 的原理与 [Custom auth](#using-custom-auth) 相同：都是一段 JSON，由 n8n 合并进每个使用该凭据的请求。区别在于这里的 JSON 是一个含 `{{placeholder}}` 占位符的模板，而不是机密值本身。凭据表单会为每个占位符显示一个字段，n8n 发送请求时会把每个占位符替换成对应字段的值。
 
-This split exists so n8n Assistant can prepare the setup part for you. When [n8n Assistant](/build/ways-of-building-workflows/n8n-assistant/) builds a workflow for a service that has no dedicated n8n credential, it creates this credential type: it prepares the template, the fields, and the test URL from the service's API documentation, and you only paste the secret values into the form. It also records the service's API host so that n8n only offers the credential to nodes calling the same service.
+这样拆分是为了让 n8n Assistant 能替你准备配置部分。当 [n8n Assistant](/build/ways-of-building-workflows/n8n-assistant/) 为某个没有专属 n8n 凭据的服务搭建工作流时，它会创建这种凭据类型：根据该服务的 API 文档准备好模板、字段和测试 URL，你只需要把机密值粘贴进表单。它还会记录该服务的 API host，这样 n8n 只会把此凭据提供给调用同一服务的节点。
 
-You can also set up the credential yourself. Select **Edit setup** in the credential modal and enter:
+你也可以自己设置凭据。在凭据弹窗中选择 **Edit setup**，然后填入：
 
-* An **Auth template**: The JSON n8n merges into every request that uses this credential. You can use `headers`, `qs`, `body`, or a mix, with a `{{placeholder}}` marker wherever a secret or account-specific value goes. Don't put real values in the template itself.
-* The **Fields** settings for each placeholder: a **Label**, whether the value is **Secret** (masked) or **Plain text**, whether it's **Required**, and an optional **Hint** clarifying the expected value, such as its format.
-* *Optional:* A **Test URL**: A GET endpoint n8n calls with the authentication applied to check that the credential works when you save it. Pick a side-effect-free endpoint that never triggers billable work, such as an account or profile endpoint.
-* *Optional:* **Accepted status codes**: Status codes to treat as success alongside 2xx responses when testing the credential, such as `403` for services that return 403 for a valid key with limited scopes.
-* *Optional:* A **Documentation URL**: The provider page where you create or copy the secret. It doesn't appear in the credential form; n8n Assistant uses it to point you to the exact page.
+* 一个 **Auth template**：由 n8n 合并进每个使用此凭据的请求的 JSON。可以用 `headers`、`qs`、`body` 或组合，凡是要放机密或账户相关取值的位置都写 `{{placeholder}}` 占位符。模板本身不要放真实取值。
+* 每个占位符的 **Fields** 设置：一个 **Label**、取值是 **Secret**（掩码显示）还是 **Plain text**、是否 **Required**，以及可选的 **Hint**（说明期望取值，例如格式）。
+* *可选：* 一个 **Test URL**：保存凭据时 n8n 会带上身份验证调用这个 GET 端点，检查凭据是否可用。选一个无副作用、不会触发计费工作的端点，例如账户或个人资料端点。
+* *可选：* **Accepted status codes**：测试凭据时除 2xx 响应外也视为成功的状态码，例如某些服务对有效但 scope 受限的 key 返回 403，就可以填 `403`。
+* *可选：* 一个 **Documentation URL**：你创建或复制机密值的服务商页面。它不会出现在凭据表单中；n8n Assistant 用它把你带到确切页面。
 
-Then go back to the form and enter a value for each field. n8n redacts the values after saving.
+然后回到表单，为每个字段填入取值。保存后 n8n 会对这些值做脱敏处理。
 
-### Sending an API key in a header
+### 在 header 中发送 API key
 
-A template that sends a bearer token:
+发送 bearer token 的模板：
 
 ```
 {
@@ -272,26 +272,25 @@ A template that sends a bearer token:
 }
 ```
 
-The credential form shows one field for `api_key`. When the node sends a request, n8n replaces the marker with the field's value, resulting in the header `Authorization: Bearer <your-api-key>`.
+凭据表单会为 `api_key` 显示一个字段。节点发送请求时，n8n 把占位符替换成该字段的值，得到 header `Authorization: Bearer <your-api-key>`。
 
-If a required field is empty, requests fail with an error rather than sending the literal marker to the service. If an optional field is empty, n8n removes the template entries that use it from the request.
+必填字段为空时，请求会报错，而不是把占位符原样发给服务。可选字段为空时，n8n 会把模板中使用它的条目从请求中移除。
 
-## Provide an SSL certificate <a id="provide-an-ssl-certificate"></a>
+## 提供 SSL 证书 <a id="provide-an-ssl-certificate"></a>
 
-You can send an SSL certificate with your HTTP request. Create the SSL certificate as a separate credential for use by the node:
+可以在 HTTP 请求中附带 SSL 证书。把 SSL 证书创建为单独的凭据供节点使用：
 
-1. In the HTTP Request node **Settings**, turn on **SSL Certificates**.
-2. On the **Parameters** tab, add an existing SSL Certificate credential to **Credential for SSL Certificates** or create a new one.
+1. 在 HTTP Request 节点的 **Settings** 中打开 **SSL Certificates**。
+2. 在 **Parameters** 标签页，把已有的 SSL Certificate 凭据添加到 **Credential for SSL Certificates**，或新建一个。
 
-To configure your SSL Certificates credential, you'll need to add:
+配置 SSL Certificates 凭据需要添加：
 
-* The Certificate Authority **CA** bundle
-* The **Certificate** (CRT): May also appear as a Public Key, depending on who your issuing CA was and how they format the cert
-* The **Private Key** (KEY)
-* *Optional:* If the **Private Key** is encrypted, enter a **Passphrase** for the private key.
+* 证书颁发机构（CA）的 **CA** bundle
+* **Certificate**（CRT）：也可能以 Public Key 的形式出现，取决于签发证书的 CA 及其证书格式
+* **Private Key**（KEY）
+* *可选：* 如果 **Private Key** 已加密，为私钥填入一个 **Passphrase**。
 
-If your SSL certificate is in a single file (such as a `.pfx` file), you'll need to open the file to copy details from it to paste into the appropriate fields:
+如果你的 SSL 证书在单个文件里（例如 `.pfx` 文件），需要打开文件，把其中的内容复制出来粘贴到对应字段：
 
-* Enter the Public Key/CRT as the **Certificate**
-* Enter the **Private Key**/KEY in that field
-
+* 把 Public Key/CRT 填入 **Certificate**
+* 把 **Private Key**/KEY 填入对应字段

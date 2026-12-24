@@ -1,62 +1,62 @@
 ---
-title: "Figma credentials"
+title: "Figma 凭据"
 ---
 
 
-Documentation for Figma credentials. Use these credentials to authenticate Figma in n8n, a workflow automation platform.
+Figma 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Figma 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Figma Trigger (Beta)](/integrations/builtin/trigger-nodes/n8n-nodes-base-figmatrigger/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Figma](https://www.figma.com/) account. You need an admin or owner level account.
+创建一个 [Figma](https://www.figma.com/) 账户。你需要 admin 或 owner 级别的账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * Access token
 * OAuth2
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Figma's API documentation](https://www.figma.com/developers/api) for more information about the service.
+更多关于该服务的信息，参见 [Figma 的 API 文档](https://www.figma.com/developers/api)。
 
-## Using Access token <a id="using-access-token"></a>
+## 使用 Access token <a id="using-access-token"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* A Personal **Access Token** (PAT): Refer to the [Figma API Access Tokens documentation](https://www.figma.com/developers/api#access-tokens) for instructions on generating a Personal **Access Token**.
+* 一个 Personal **Access Token**（PAT）：生成 Personal **Access Token** 的说明参见 [Figma API Access Tokens 文档](https://www.figma.com/developers/api#access-tokens)。
 
-## Using OAuth2 <a id="using-oauth2"></a>
+## 使用 OAuth2 <a id="using-oauth2"></a>
 
-To configure this credential, you'll need a [Figma](https://www.figma.com/) account.
+要配置此凭据，你需要一个 [Figma](https://www.figma.com/) 账户。
 
 :::note
-**Note for n8n Cloud users**
+**n8n Cloud 用户注意事项**
 
-n8n Cloud users don't need to provide connection details. Select **Connect my account** to connect through your browser.
+n8n Cloud 用户无需提供连接详情。选择 **Connect my account** 即可通过浏览器完成连接。
 :::
 
-If you're [self-hosting](/deploy/host-n8n/) n8n, you'll need to register an application to set up OAuth:
+如果你是[自托管](/deploy/host-n8n/) n8n，则需要注册一个应用来设置 OAuth：
 
-1. Open the Figma [developer apps](https://www.figma.com/developers/apps) page.
-2. Select **Create a new app**.
-3. Enter a **Name** for your app, like `n8n integration`.
-4. In n8n, copy the **OAuth Redirect URL**.
-5. In Figma, select **Add a callback** and enter the URL you copied from n8n.
-6. Save the app.
-7. Copy the **Client ID** from Figma and enter it in your n8n credential.
-8. Copy the **Client Secret** from Figma and enter it in your n8n credential.
+1. 打开 Figma 的 [developer apps](https://www.figma.com/developers/apps) 页面。
+2. 选择 **Create a new app**。
+3. 为你的应用输入一个 **Name**，例如 `n8n integration`。
+4. 在 n8n 中复制 **OAuth Redirect URL**。
+5. 在 Figma 中选择 **Add a callback**，填入你从 n8n 复制的 URL。
+6. 保存该应用。
+7. 从 Figma 复制 **Client ID**，填入你的 n8n 凭据。
+8. 从 Figma 复制 **Client Secret**，填入你的 n8n 凭据。
 
-Refer to the [Figma OAuth documentation](https://www.figma.com/developers/api#oauth2) for more information.
+更多信息参见 [Figma OAuth 文档](https://www.figma.com/developers/api#oauth2)。
 
-## Setting custom scopes <a id="setting-custom-scopes"></a>
+## 设置自定义 scope <a id="setting-custom-scopes"></a>
 
-Figma OAuth2 credentials use the following scopes by default:
+Figma OAuth2 凭据默认使用以下 scope：
 
 * `webhooks:read`
 * `webhooks:write`
 
-To select different scopes for your credentials, enable the **Custom Scopes** slider and edit the **Enabled Scopes** list. Keep in mind that some features may not work as expected with more restrictive scopes. Refer to [Figma's OAuth scopes](https://developers.figma.com/docs/rest-api/scopes/) for the full list of available scopes.
+要为你的凭据选择其他 scope，请开启 **Custom Scopes** 开关并编辑 **Enabled Scopes** 列表。请注意，使用更严格的 scope 时，某些功能可能无法按预期工作。可用 scope 的完整列表参见 [Figma 的 OAuth scopes](https://developers.figma.com/docs/rest-api/scopes/)。
 

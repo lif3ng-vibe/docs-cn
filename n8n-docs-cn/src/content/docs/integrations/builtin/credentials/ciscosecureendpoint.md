@@ -1,37 +1,36 @@
 ---
-title: "Cisco Secure Endpoint credentials"
+title: "Cisco Secure Endpoint 凭据"
 ---
 
 
-Documentation for the Cisco Secure Endpoint credentials. Use these credentials to authenticate Cisco Secure Endpoint in n8n, a workflow automation platform.
+Cisco Secure Endpoint 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Cisco Secure Endpoint 的身份验证。
 
-You can use these credentials to authenticate when using the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to make a [Custom API call](/integrations/builtin/custom-api-actions-for-existing-nodes/).
+在使用 [HTTP Request 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) 发起[自定义 API 调用](/integrations/builtin/custom-api-actions-for-existing-nodes/)时，可以使用这些凭据进行身份验证。
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-* Create a [Cisco DevNet developer account](https://developer.cisco.com).
-* Access to a [Cisco Secure Endpoint license](https://www.cisco.com/site/us/en/products/security/endpoint-security/secure-endpoint/index.html).
+* 创建一个 [Cisco DevNet 开发者账户](https://developer.cisco.com)。
+* 拥有 [Cisco Secure Endpoint 许可证](https://www.cisco.com/site/us/en/products/security/endpoint-security/secure-endpoint/index.html)。
 
-## Authentication methods <a id="authentication-methods"></a>
+## 身份验证方式 <a id="authentication-methods"></a>
 
 * OAuth2
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Cisco Secure Endpoint's documentation](https://developer.cisco.com/docs/secure-endpoint/introduction/) for more information about the service.
+更多关于该服务的信息，参见 [Cisco Secure Endpoint 的文档](https://developer.cisco.com/docs/secure-endpoint/introduction/)。
 
-This is a credential-only node. Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) to learn more. View [example workflows and related content](https://n8n.io/integrations/cisco-secure-endpoint/) on n8n's website.
+这是一个仅支持凭据的节点。更多信息参见[自定义 API 操作](/integrations/builtin/custom-api-actions-for-existing-nodes/)。在 n8n 网站上查看[示例工作流和相关内容](https://n8n.io/integrations/cisco-secure-endpoint/)。
 
-## Using OAuth2 <a id="using-oauth2"></a>
+## 使用 OAuth2 <a id="using-oauth2"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* The **Region** for your Cisco Secure Endpoint. Options are:
+* 你的 Cisco Secure Endpoint 的 **Region**。可选项：
   * Asia Pacific, Japan, and China
   * Europe
   * North America
-* A **Client ID**: Provided when you register a SecureX API Client
-* A **Client Secret**: Provided when you register a SecureX API Client
+* 一个 **Client ID**：注册 SecureX API Client 时提供
+* 一个 **Client Secret**：注册 SecureX API Client 时提供
 
-To get a Client ID and Client Secret, you'll need to Register a SecureX API Client. Refer to [Cisco Secure Endpoint's authentication documentation](https://developer.cisco.com/docs/secure-endpoint/authentication/#authentication) for detailed instructions. Use the SecureX **Client Password** as the **Client Secret** within the n8n credential.
-
+获取 Client ID 和 Client Secret 需要注册一个 SecureX API Client。详细操作说明参见 [Cisco Secure Endpoint 的身份验证文档](https://developer.cisco.com/docs/secure-endpoint/authentication/#authentication)。在 n8n 凭据中，用 SecureX 的 **Client Password** 作为 **Client Secret**。

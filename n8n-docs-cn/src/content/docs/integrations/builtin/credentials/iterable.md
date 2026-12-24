@@ -1,32 +1,31 @@
 ---
-title: "Iterable credentials"
+title: "Iterable 凭据"
 ---
 
 
-Documentation for Iterable credentials. Use these credentials to authenticate Iterable in n8n, a workflow automation platform.
+Iterable 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Iterable 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Iterable](/integrations/builtin/app-nodes/n8n-nodes-base-iterable/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create an [Iterable](https://iterable.com) account.
+创建一个 [Iterable](https://iterable.com) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to Iterable's API documentation for more information about the service:
+更多关于该服务的信息，参见 Iterable 的 API 文档：
 
-* [US-based Iterable projects](https://api.iterable.com/api/docs)
-* [Europe-based Iterable projects](https://api.eu.iterable.com/api/docs)
+* [美国区 Iterable 项目](https://api.iterable.com/api/docs)
+* [欧洲区 Iterable 项目](https://api.eu.iterable.com/api/docs)
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* An **API Key**: Refer to [Iterable's Creating API keys documentation](https://support.iterable.com/hc/en-us/articles/360043464871-API-Keys#creating-api-keys) for instructions on creating API keys.
-
+* 一个 **API Key**：创建 API key 的步骤参见 [Iterable 的 Creating API keys 文档](https://support.iterable.com/hc/en-us/articles/360043464871-API-Keys#creating-api-keys)。

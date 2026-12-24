@@ -1,30 +1,29 @@
 ---
-title: "Clockify credentials"
+title: "Clockify 凭据"
 ---
 
 
-Documentation for Clockify credentials. Use these credentials to authenticate Clockify in n8n, a workflow automation platform.
+Clockify 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Clockify 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Clockify](/integrations/builtin/app-nodes/n8n-nodes-base-clockify/)
 * [Clockify Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-clockifytrigger/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Clockify](https://www.clockify.com/) account.
+创建一个 [Clockify](https://www.clockify.com/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Clockify's API documentation](https://docs.developer.clockify.me/) for more information about the service.
+更多关于该服务的信息，参见 [Clockify 的 API 文档](https://docs.developer.clockify.me/)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* An **API Key**: Access your API key from your [Clockify Profile Settings](https://clockify.me/help/users/profile-settings).
-
+* 一个 **API Key**：在 [Clockify Profile Settings](https://clockify.me/help/users/profile-settings) 中获取你的 API key。

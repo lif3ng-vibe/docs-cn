@@ -1,78 +1,78 @@
 ---
-title: "Google Vertex AI credentials"
+title: "Google Vertex AI 凭据"
 ---
 
 
-Configure Google Vertex AI credentials with a service account, Google Cloud project, and region.
+使用 service account、Google Cloud 项目和区域来配置 Google Vertex AI 凭据。
 
-Use Google Vertex AI credentials to connect n8n to Vertex AI with a service account, project, and region.
+使用 Google Vertex AI 凭据，通过 service account、项目和区域把 n8n 连接到 Vertex AI。
 
-You can use these credentials with the following nodes:
+这些凭据可用于以下节点：
 
 * [Google Vertex Chat Model](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatgooglevertex/)
 * [Embeddings Google Vertex](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-embeddingsgooglevertex/)
 
-## Prerequisites
+## 前置条件
 
-* A [Google Cloud](https://cloud.google.com/) account.
-* A Google Cloud project with billing and the Vertex AI API (`aiplatform.googleapis.com`) enabled. Refer to [Google's project setup guide](https://cloud.google.com/vertex-ai/generative-ai/docs/start/quickstarts/quickstart-multimodal).
-* A service account with access to Vertex AI in that project. Grant the service account the `roles/aiplatform.user` role, or a custom role with the required Vertex permissions. Refer to [Google's access control documentation](https://cloud.google.com/vertex-ai/docs/general/access-control).
-* A JSON key for the service account. Your organization must allow service account keys. Refer to [Create a service account key](https://cloud.google.com/iam/docs/keys-create-delete#creating).
+* 一个 [Google Cloud](https://cloud.google.com/) 账户。
+* 一个已启用计费和 Vertex AI API（`aiplatform.googleapis.com`）的 Google Cloud 项目。参见 [Google 的项目设置指南](https://cloud.google.com/vertex-ai/generative-ai/docs/start/quickstarts/quickstart-multimodal)。
+* 一个在该项目中拥有 Vertex AI 访问权限的 service account。为该 service account 授予 `roles/aiplatform.user` 角色，或具有所需 Vertex 权限的自定义角色。参见 [Google 的访问控制文档](https://cloud.google.com/vertex-ai/docs/general/access-control)。
+* 该 service account 的一个 JSON key。你的组织必须允许使用 service account key。参见 [Create a service account key](https://cloud.google.com/iam/docs/keys-create-delete#creating)。
 
-The service account can belong to a different project. Grant its Vertex AI permissions in the project you select in the credential.
+service account 可以属于另一个项目。请在你凭据中选择的项目里授予它 Vertex AI 权限。
 
-## Supported authentication methods
+## 支持的身份验证方式
 
-* Service account email and private key.
+* service account 邮箱和私钥。
 
-## Related resources
+## 相关资源
 
-Refer to [Google's Vertex AI documentation](https://cloud.google.com/vertex-ai/generative-ai/docs) for more information about the service.
+更多关于该服务的信息，参见 [Google 的 Vertex AI 文档](https://cloud.google.com/vertex-ai/generative-ai/docs)。
 
-## Using a service account
+## 使用 service account
 
-Create a **Google Vertex AI** credential in n8n. Open your service account's JSON key file, then complete these fields:
+在 n8n 中创建一个 **Google Vertex AI** 凭据。打开你的 service account 的 JSON key 文件，然后填写以下字段：
 
 | Field                     | Value                                                                                                                                                                                               |
 | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Region**                | A location that supports your model. The default is **Global (multi-region) - global**. Refer to [Google's model locations](https://cloud.google.com/vertex-ai/generative-ai/docs/learn/locations). |
-| **Service Account Email** | The `client_email` value from the JSON key file.                                                                                                                                                    |
-| **Private Key**           | The complete `private_key` value from the JSON key file, including the `BEGIN PRIVATE KEY` and `END PRIVATE KEY` lines. Omit the surrounding JSON quotation marks.                                  |
-| **Project**               | Select a listed project, or select **Custom** to enter a project ID. The default is **Custom**. Enter the email and private key before loading the list.                                            |
-| **Project ID**            | The Google Cloud project ID, such as `my-project-id`. This field appears when **Project** is **Custom**. Use the project ID, rather than its display name or project number.                        |
+| **Region**                | 一个支持你的模型的位置。默认为 **Global (multi-region) - global**。参见 [Google 的模型位置](https://cloud.google.com/vertex-ai/generative-ai/docs/learn/locations)。 |
+| **Service Account Email** | JSON key 文件中的 `client_email` 值。                                                                                                                                                    |
+| **Private Key**           | JSON key 文件中完整的 `private_key` 值，包括 `BEGIN PRIVATE KEY` 和 `END PRIVATE KEY` 行。省略外层的 JSON 引号。                                  |
+| **Project**               | 选择列表中的某个项目，或选择 **Custom** 手动输入项目 ID。默认为 **Custom**。加载列表前需要先填好邮箱和私钥。                                            |
+| **Project ID**            | Google Cloud 项目 ID，例如 `my-project-id`。当 **Project** 为 **Custom** 时会显示此字段。请使用项目 ID，而不是显示名称或项目编号。                        |
 
-Select **Save** to save the credential.
+选择 **Save** 保存凭据。
 
-### Select a project
+### 选择项目
 
-The project list uses the service account's access, rather than your personal Google account. Google returns projects for which the service account has the `resourcemanager.projects.get` permission. Refer to [Google's project search documentation](https://docs.cloud.google.com/resource-manager/reference/rest/v3/projects/search).
+项目列表使用的是 service account 的权限，而不是你个人的 Google 账户。Google 会返回该 service account 拥有 `resourcemanager.projects.get` 权限的项目。参见 [Google 的项目搜索文档](https://docs.cloud.google.com/resource-manager/reference/rest/v3/projects/search)。
 
-If the project list is empty or fails to load, select **Custom** and enter the **Project ID**. Project lookup is optional. The service account still needs Vertex AI access in the selected project.
+如果项目列表为空或加载失败，请选择 **Custom** 并输入 **Project ID**。项目查询是可选的，但 service account 仍然需要在你选择的项目中拥有 Vertex AI 访问权限。
 
-A listed project doesn't confirm access to Vertex models. The project's enabled APIs, permissions, and model availability still apply.
+项目出现在列表中并不代表可以访问 Vertex 模型。项目已启用的 API、权限和模型可用性仍然生效。
 
-### Use the credential in a workflow
+### 在工作流中使用该凭据
 
-1. Open a **Google Vertex Chat Model** or **Embeddings Google Vertex** node.
-2. Set **Authentication** to **Google Vertex AI**.
-3. Select your **Google Vertex AI** credential.
-4. Select a model available in your project and region.
+1. 打开一个 **Google Vertex Chat Model** 或 **Embeddings Google Vertex** 节点。
+2. 把 **Authentication** 设为 **Google Vertex AI**。
+3. 选择你的 **Google Vertex AI** 凭据。
+4. 选择一个在你的项目和区域中可用的模型。
 
-With this authentication method, the node reads the project from the credential. The credential also supplies the default region. A node's **Region** setting can override the credential's region.
+使用这种身份验证方式时，节点从凭据中读取项目。凭据还会提供默认区域。节点的 **Region** 设置可以覆盖凭据中的区域。
 
-Existing workflows can continue to use **Google Service Account** authentication. With that method, the project stays in the node. Refer to [Google Service Account credentials](/integrations/builtin/credentials/google/service-account/) for that setup.
+现有工作流可以继续使用 **Google Service Account** 身份验证。使用那种方式时，项目仍保留在节点上。相关设置参见 [Google Service Account 凭据](/integrations/builtin/credentials/google/service-account/)。
 
-## Common issues
+## 常见问题
 
-### Project lookup fails
+### 项目查询失败
 
-If Google reports a disabled [Cloud Resource Manager API](https://console.cloud.google.com/apis/library/cloudresourcemanager.googleapis.com), enable it in the project named in the error. Check that the service account has `resourcemanager.projects.get` on the project you want to select. You can use **Custom** project entry while you resolve lookup access.
+如果 Google 提示 [Cloud Resource Manager API](https://console.cloud.google.com/apis/library/cloudresourcemanager.googleapis.com) 已停用，请在报错中提到的项目里启用它。检查该 service account 是否在你想选择的项目上拥有 `resourcemanager.projects.get` 权限。在你解决查询访问权限之前，可以先使用 **Custom** 手动填写项目。
 
-### Vertex returns a permission error
+### Vertex 返回权限错误
 
-Check the service account's role in the project selected in the credential. A role in the service account's own project doesn't grant access to another project. Also enable billing and the Vertex AI API for the selected project.
+检查该 service account 在凭据中所选项目中的角色。service account 在其所属项目中的角色不会自动授予对其他项目的访问权限。同时，请为所选项目启用计费和 Vertex AI API。
 
-### The model is unavailable
+### 模型不可用
 
-Check that the model supports the credential's **Region**, or the node's **Region** override. Refer to [Google's model locations](https://cloud.google.com/vertex-ai/generative-ai/docs/learn/locations) for supported endpoints. Project lookup doesn't check model availability.
+检查该模型是否支持凭据的 **Region**（或节点的 **Region** 覆盖值）。支持的 endpoint 参见 [Google 的模型位置](https://cloud.google.com/vertex-ai/generative-ai/docs/learn/locations)。项目查询不会检查模型可用性。
 

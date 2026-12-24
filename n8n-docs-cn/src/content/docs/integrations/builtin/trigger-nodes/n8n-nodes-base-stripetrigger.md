@@ -3,33 +3,32 @@ title: "Stripe Trigger"
 ---
 
 
-Learn how to use the Stripe Trigger node in n8n. Follow technical documentation to integrate Stripe Trigger node into your workflows.
+了解如何在 n8n 中使用 Stripe Trigger 节点。参考技术文档，把 Stripe Trigger 节点集成到你的工作流中。
 
-[Stripe](https://stripe.com/) is a suite of payment APIs that powers commerce for online businesses.
-
-:::note
-**Credentials**
-
-Refer to the [Stripe credentials documentation](/integrations/builtin/credentials/stripe/) for authentication information for this node.
-:::
-
-## Webhook authentication <a id="webhook-authentication"></a>
+[Stripe](https://stripe.com/) 是一套支付 API，为在线商业提供支持。
 
 :::note
-**Feature availability**
+**凭据**
 
-Verification of incoming requests is available from n8n 2.25.7 and n8n 2.26.2.
+本节点的身份验证信息参见 [Stripe 凭据文档](/integrations/builtin/credentials/stripe/)。
 :::
 
-The Stripe Trigger node can verify that incoming webhook requests genuinely come from Stripe.
-
-When you set a **Signature Secret** on your [Stripe credential](/integrations/builtin/credentials/stripe/), the node checks the `Stripe-Signature` header on each request and rejects any request that's unsigned, forged, or more than five minutes old with a `401 Unauthorized` response. n8n doesn't run your workflow for rejected requests.
-
-Without a **Signature Secret**, the node doesn't verify incoming requests, so anyone who knows your webhook URL could send forged events. n8n strongly recommends setting one. For setup steps, refer to [Verify incoming requests](/integrations/builtin/credentials/stripe/#verify-incoming-requests).
+## Webhook 身份验证 <a id="webhook-authentication"></a>
 
 :::note
-**Examples and templates**
+**功能可用性**
 
-For usage examples and templates to help you get started, refer to n8n's [Stripe Trigger integrations](https://n8n.io/integrations/stripe-trigger/) page.
+传入请求的验证功能从 n8n 2.25.7 和 n8n 2.26.2 起可用。
 :::
 
+Stripe Trigger 节点可以验证传入的 Webhook 请求是否确实来自 Stripe。
+
+在 [Stripe 凭据](/integrations/builtin/credentials/stripe/)上设置 **Signature Secret** 后，节点会检查每个请求的 `Stripe-Signature` 请求头，并以 `401 Unauthorized` 响应拒绝任何未签名、伪造或超过五分钟的请求。被拒绝的请求不会触发 n8n 运行你的工作流。
+
+如果没有设置 **Signature Secret**，节点不会验证传入的请求，任何知道你的 Webhook URL 的人都可以发送伪造事件。n8n 强烈建议设置该密钥。设置步骤参见[验证传入请求](/integrations/builtin/credentials/stripe/#verify-incoming-requests)。
+
+:::note
+**示例与模板**
+
+帮助你上手的用法示例和模板，参见 n8n 的 [Stripe Trigger 集成](https://n8n.io/integrations/stripe-trigger/) 页面。
+:::
