@@ -289,6 +289,25 @@ jobs:
           npm run build
           mv dist ../_site/orca
 
+      - name: Restore n8n-docs-cn dist
+        id: dist-n8n
+        uses: actions/cache@v4
+        with:
+          path: _site/n8n
+          key: dist-n8n-${{ hashFiles('n8n-docs-cn/**') }}
+
+      - name: Build n8n-docs-cn
+        if: steps.dist-n8n.outputs.cache-hit != 'true'
+        working-directory: n8n-docs-cn
+        env:
+          DOCS_SITE: https://lif3ng-vibe.github.io
+          DOCS_BASE: /docs-cn/n8n/
+        run: |
+          # 正文内链/图片前缀由 src/plugins/base-links.mjs 构建期处理（免 sed，gstack/tailscale 同款）
+          npm ci
+          npm run build
+          mv dist ../_site/n8n
+
       - name: Restore mattpocock-skills-docs-cn dist
         id: dist-mattpocock-skills
         uses: actions/cache@v4

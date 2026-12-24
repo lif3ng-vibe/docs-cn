@@ -1,1 +1,1 @@
-working: 阶段A翻译进行中（B0-B8 完成，B9 create-nodes 余量推进中）
+done: 阶段 A/B/C 全部完成（B0-B15 + BZ），全站 1465/1471 页翻译（4 个 release-notes 历史长卷按口径 A 保留英文+中文导读），五处同步已提交，等待 workflow 自动合并上线

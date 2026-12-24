@@ -23,7 +23,7 @@ n8n 的节点面板内置了一个 [Model Context Protocol（MCP）](https://mod
 
 注册表服务器的列表变化频繁。请在节点面板中浏览当前列表，不要依赖这里的静态清单。
 
-有些服务器需要先在提供商一侧完成设置才能连接，它们有独立的页面。管理员需要添加的 OAuth scope 以及 Genie 所需的智能体设置，请参阅 [Databricks Genie One MCP server](/integrations/builtin/cluster-nodes/sub-nodes/n8n-mcp-registry-databricksgenie/)。对于 Supabase，请按照 [Supabase OAuth2 凭据设置](/integrations/builtin/credentials/supabase/#using-oauth2)操作，包括 Supabase MCP 服务器所需的应用权限。
+有些服务器需要先在提供商一侧完成设置才能连接，它们有独立的页面。管理员需要添加的 OAuth scope 以及 Genie 所需的智能体设置，请参阅 [Databricks Genie One MCP server](/integrations/builtin/cluster-nodes/sub-nodes/n8n-mcp-registry-databricksgenie/)。对于 Supabase，请按照 [Supabase OAuth2 凭据设置](/integrations/builtin/credentials/supabase/#使用-oauth2-)操作，包括 Supabase MCP 服务器所需的应用权限。
 
 如果你想要的服务器还不在注册表中，可以使用 [MCP Client Tool](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-toolmcp/) 节点，用它的连接 URL 和凭据手动连接任意 MCP 服务器。
 

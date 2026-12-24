@@ -6,7 +6,7 @@ title: "Sentiment Analysis"
 
 用 Sentiment Analysis 节点分析传入文本数据的情感倾向。
 
-语言模型使用节点选项中的 [**Sentiment Categories**](#节点选项) 来判定每个条目的情感。
+语言模型使用节点选项中的 [**Sentiment Categories**](#node-options) 来判定每个条目的情感。
 
 ## 节点参数 <a id="node-parameters"></a>
 

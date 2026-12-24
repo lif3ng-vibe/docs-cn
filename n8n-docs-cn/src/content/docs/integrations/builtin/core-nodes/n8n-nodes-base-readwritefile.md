@@ -86,7 +86,7 @@ n8n 将 `/home/node/.n8n/` 目录保留用于其内部状态。不要把自己�
 :::note
 **功能可用性**
 
-从 n8n 2.0 起，`N8N_RESTRICT_FILE_ACCESS_TO` 默认为 `~/.n8n-files`。要在其他位置进行文件操作，请显式设置该变量。详情参见 [n8n 2.0 破坏性变更](/changelog/v20-breaking-changes/#set-default-value-for-n8n_restrict_file_access_to)。
+从 n8n 2.0 起，`N8N_RESTRICT_FILE_ACCESS_TO` 默认为 `~/.n8n-files`。要在其他位置进行文件操作，请显式设置该变量。详情参见 [n8n 2.0 破坏性变更](/changelog/v20-breaking-changes/#为-n8n_restrict_file_access_to-设置默认值-)。
 :::
 
 如果你在 Docker 中运行 n8n，路径指向的是 n8n 容器的文件系统，而不是 Docker 主机。要让此节点使用主机目录，请把它们作为卷挂载到容器中。

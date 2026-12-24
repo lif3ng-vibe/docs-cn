@@ -902,5 +902,24 @@
       "updatedAt": "2026-12-22",
       "upstreamSha": "6cf6489aed742ba0a0e42d15b2ebdc35a0af5cc7"
     }
+  },
+  {
+    "name": "n8n",
+    "slug": "n8n",
+    "desc": "n8n 工作流自动化与智能体平台官方文档全站中文镜像——1471 页全集：快速上手、部署托管、构建工作流、AI 智能体、集成节点参考（967 页）与管理运维。",
+    "tags": [
+      "ai-agent",
+      "learning",
+      "sdk-api"
+    ],
+    "orig": "https://docs.n8n.io/",
+    "repo": "https://github.com/n8n-io/n8n-docs",
+    "meta": {
+      "pages": "1471 页",
+      "stack": "Starlight",
+      "snap": "2026-12-24",
+      "translatedAt": "2026-12-24",
+      "updatedAt": "2026-12-24"
+    }
   }
 ]

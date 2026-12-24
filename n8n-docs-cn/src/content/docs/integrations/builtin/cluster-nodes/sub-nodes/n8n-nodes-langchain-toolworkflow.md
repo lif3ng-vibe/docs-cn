@@ -49,7 +49,7 @@ Call n8n Workflow Tool 节点是一个工具（tool）[^1]，能让智能体（A
 * 提供固定值
 * 用表达式引用当前工作流中的数据
 * 点击字段右侧的 AI 按钮，[让 AI 模型指定该参数](/build/integrate-ai/ai-examples/use-ai-for-parameters/)
-* 在表达式中使用 [`$fromAI()` 函数](/build/integrate-ai/ai-examples/use-ai-for-parameters/#use-the-fromai-function)来控制模型填充数据的方式，并把 AI 生成的输入与其他自定义输入混合使用
+* 在表达式中使用 [`$fromAI()` 函数](/build/integrate-ai/ai-examples/use-ai-for-parameters/#use-the-dollarfromai-function)来控制模型填充数据的方式，并把 AI 生成的输入与其他自定义输入混合使用
 
 要引用当前工作流中的数据，请先把字段切换到 Expressions 模式，再从输入面板把字段拖到目标字段上。
 
