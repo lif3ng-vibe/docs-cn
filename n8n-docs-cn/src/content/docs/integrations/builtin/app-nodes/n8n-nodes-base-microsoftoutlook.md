@@ -165,7 +165,7 @@ Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-ex
 
 ## Version history
 
-Newest node version first. Each entry lists only what changed from the previous node version. Each **Upgrade from** note says what to check in the new node when you [move to a newer node version](/integrations/builtin/node-versions/#move-to-a-newer-node-version).
+Newest node version first. Each entry lists only what changed from the previous node version. Each **Upgrade from** note says what to check in the new node when you [move to a newer node version](/integrations/builtin/node-versions/#迁移到更新的节点版本-).
 
 Earlier node versions aren't documented yet.
 

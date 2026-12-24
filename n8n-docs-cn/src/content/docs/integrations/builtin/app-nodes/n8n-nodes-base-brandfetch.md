@@ -3,39 +3,38 @@ title: "Brandfetch"
 ---
 
 
-Learn how to use the Brandfetch node in n8n. Follow technical documentation to integrate Brandfetch node into your workflows.
+了解如何在 n8n 中使用 Brandfetch 节点。参考技术文档，把 Brandfetch 节点集成到你的工作流中。
 
-Use the Brandfetch node to automate work in Brandfetch, and integrate Brandfetch with other applications. n8n has built-in support for a wide range of Brandfetch features, including retrieving logos, and colors and brand data.
+用 Brandfetch 节点自动化 Brandfetch 中的工作，并把 Brandfetch 与其他应用集成。n8n 内置支持丰富的 Brandfetch 功能，包括获取 logo、颜色与品牌数据。
 
-On this page, you'll find a list of operations the Brandfetch node supports and links to more resources.
+本页列出 Brandfetch 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [Brandfetch credentials](/integrations/builtin/credentials/brandfetch/) for guidance on setting up authentication.
+身份验证的设置指引参见 [Brandfetch 凭据](/integrations/builtin/credentials/brandfetch/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * **Return Logos, Symbols and Icon**: Get all logo variants for a brand, including symbols and icons.
 * **Return Accent and Brand Colors**: Get the accent and brand color palette for a brand.
 * **Return All of a Brand's Data**: Get all available Brandfetch attributes, including name, description, logos, colors, company data and more.
 * **Return Brand Context**: Get structured brand context for any company on the internet, including voice, mission, positioning, audience, competitors and more.
 
-## Identifier types
+## 标识符类型
 
-All operations require you to identify the brand using a **Type** and an **Identifier**.
+所有操作都要求你通过 **Type** 和 **Identifier** 来标识品牌。
 
-Select a **Type** from the following options:
+从以下选项中选择一个 **Type**：
 
-* **Domain**: A company's website domain, for example `n8n.io`.
-* **Stock/ETF Ticker**: A stock or ETF ticker symbol, for example `AAPL`.
-* **Crypto Symbol**: A crypto symbol, for example `BTC`.
-* **ISIN**: An International Securities Identification Number, for example `US0378331005`.
+* **Domain**：公司的网站域名，例如 `n8n.io`。
+* **Stock/ETF Ticker**：股票或 ETF 的代码，例如 `AAPL`。
+* **Crypto Symbol**：加密货币代码，例如 `BTC`。
+* **ISIN**：国际证券识别码（ISIN），例如 `US0378331005`。
 
-Enter the corresponding value in the **Identifier** field.
+在 **Identifier** 字段中输入对应的值。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Brandfetch node documentation integration templates](https://n8n.io/integrations/brandfetch) or [search all templates](https://n8n.io/workflows/)
-
+[浏览 Brandfetch 节点的集成模板](https://n8n.io/integrations/brandfetch)或[搜索全部模板](https://n8n.io/workflows/)

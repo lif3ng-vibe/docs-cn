@@ -3,19 +3,19 @@ title: "Bitwarden"
 ---
 
 
-Learn how to use the Bitwarden node in n8n. Follow technical documentation to integrate Bitwarden node into your workflows.
+了解如何在 n8n 中使用 Bitwarden 节点。参考技术文档，把 Bitwarden 节点集成到你的工作流中。
 
-Use the Bitwarden node to automate work in Bitwarden, and integrate Bitwarden with other applications. n8n has built-in support for a wide range of Bitwarden features, including creating, getting, deleting, and updating collections, events, groups, and members.
+用 Bitwarden 节点自动化 Bitwarden 中的工作，并把 Bitwarden 与其他应用集成。n8n 内置支持丰富的 Bitwarden 功能，包括创建、获取、删除和更新集合（collection）、事件（event）、组（group）与成员（member）。
 
-On this page, you'll find a list of operations the Bitwarden node supports and links to more resources.
+本页列出 Bitwarden 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [Bitwarden credentials](/integrations/builtin/credentials/bitwarden/) for guidance on setting up authentication.
+身份验证的设置指引参见 [Bitwarden 凭据](/integrations/builtin/credentials/bitwarden/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Collection
   * Delete
@@ -41,7 +41,6 @@ Refer to [Bitwarden credentials](/integrations/builtin/credentials/bitwarden/) f
   * Update
   * Update Groups
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Bitwarden node documentation integration templates](https://n8n.io/integrations/bitwarden) or [search all templates](https://n8n.io/workflows/)
-
+[浏览 Bitwarden 节点的集成模板](https://n8n.io/integrations/bitwarden)或[搜索全部模板](https://n8n.io/workflows/)

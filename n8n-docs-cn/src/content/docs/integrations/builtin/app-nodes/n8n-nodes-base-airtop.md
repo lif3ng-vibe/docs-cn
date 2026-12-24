@@ -3,19 +3,19 @@ title: "Airtop"
 ---
 
 
-Learn how to use the Airtop node in n8n. Follow technical documentation to integrate Airtop node into your workflows.
+了解如何在 n8n 中使用 Airtop 节点。参考技术文档，把 Airtop 节点集成到你的工作流中。
 
-Use the Airtop node to automate work in Airtop, and integrate Airtop with other applications. n8n has built-in support for a wide range of Airtop features, enabling you to control a cloud-based web browser for tasks like querying, scraping, and interacting with web pages.
+用 Airtop 节点自动化 Airtop 中的工作，并把 Airtop 与其他应用集成。n8n 内置支持丰富的 Airtop 功能，让你能控制云端浏览器，执行查询、抓取以及与网页交互等任务。
 
-On this page, you'll find a list of operations the Airtop node supports, and links to more resources.
+本页列出 Airtop 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [Airtop credentials](/integrations/builtin/credentials/airtop/) for guidance on setting up authentication.
+身份验证的设置指引参见 [Airtop 凭据](/integrations/builtin/credentials/airtop/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Agent
   * Run an agent
@@ -48,80 +48,79 @@ Refer to [Airtop credentials](/integrations/builtin/credentials/airtop/) for gui
   * Load a file
   * Delete a file
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Airtop node documentation integration templates](https://n8n.io/integrations/airtop) or [search all templates](https://n8n.io/workflows/)
+[浏览 Airtop 节点的集成模板](https://n8n.io/integrations/airtop)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Airtop's documentation](https://docs.airtop.ai/api-reference/airtop-api) for more information about the service.
+更多关于该服务的信息，参见 [Airtop 的文档](https://docs.airtop.ai/api-reference/airtop-api)。
 
-### What to do if your operation isn't supported <a id="what-to-do-if-your-operation-isnt-supported"></a>
+### 操作不受支持时怎么办 <a id="what-to-do-if-your-operation-isnt-supported"></a>
 
-If this node doesn't support the operation you want to do, you can use the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to call the service's API.
+如果此节点不支持你想执行的操作，可以使用 [HTTP Request 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)调用该服务的 API。
 
-You can use the credential you created for this service in the HTTP Request node:
+你可以在 HTTP Request 节点中使用为该服务创建的凭据：
 
-1. In the HTTP Request node, select **Authentication** > **Predefined Credential Type**.
-2. Select the service you want to connect to.
-3. Select your credential.
+1. 在 HTTP Request 节点中，选择 **Authentication** > **Predefined Credential Type**。
+2. 选择你要连接的服务。
+3. 选择你的凭据。
 
-Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) for more information.
+更多信息参见[自定义 API 操作](/integrations/builtin/custom-api-actions-for-existing-nodes/)。
 
-Contact [Airtop's Support](https://docs.airtop.ai/guides/misc/support) for assistance or to create a feature request.
+如需帮助或提交功能请求，请联系 [Airtop 的支持团队](https://docs.airtop.ai/guides/misc/support)。
 
-## Node reference <a id="node-reference"></a>
+## 节点参考 <a id="node-reference"></a>
 
-### Run an agent
+### 运行智能体（agent）
 
-Run a published Airtop agent. In the **Agent** field, select the agent to run, then map its input parameters. To run the agent against a specific browser profile, enter its ID in the optional **Browser Profile ID** field. Leave it empty to use the agent's default profile.
+运行已发布的 Airtop 智能体。在 **Agent** 字段中选择要运行的智能体，然后映射它的输入参数。要让智能体针对特定的浏览器配置文件（profile）运行，可在可选的 **Browser Profile ID** 字段中输入其 ID。留空则使用智能体的默认配置文件。
 
-### Create a session and window <a id="create-a-session-and-window"></a>
+### 创建会话与窗口 <a id="create-a-session-and-window"></a>
 
-Create an Airtop browser session to get a **Session ID**, then use it to create a new browser window. After this, you can use any extraction or interaction operation.
+创建 Airtop 浏览器会话以获得 **Session ID**，然后用它创建新的浏览器窗口。之后，你就可以使用任何提取或交互操作。
 
-### Manage windows
+### 管理窗口
 
-Work with the browser windows in a session:
+处理会话中的浏览器窗口：
 
-* **Load URL**: Navigate a window to a page.
-* **Get live view**: Get a Live View URL to watch and control a window in real time.
-* **Take screenshot**: Capture an image of a window.
-* **List windows**: List the windows open in a session.
-* **Close window**: Close a specific window.
+* **Load URL**：将窗口导航到某个页面。
+* **Get live view**：获取 Live View URL，实时查看并控制窗口。
+* **Take screenshot**：截取窗口图像。
+* **List windows**：列出会话中打开的窗口。
+* **Close window**：关闭特定窗口。
 
-### Extract content <a id="extract-content"></a>
+### 提取内容 <a id="extract-content"></a>
 
-Extract content from a web browser using these operations:
+使用以下操作从浏览器中提取内容：
 
-* **Query page**: Extract information from the current window.
-* **Query page with pagination**: Extract information from pages with pagination or infinite scrolling.
-* **Smart scrape page**: Get the window content as markdown.
+* **Query page**：从当前窗口提取信息。
+* **Query page with pagination**：从带分页或无限滚动的页面提取信息。
+* **Smart scrape page**：以 markdown 格式获取窗口内容。
 
-Get JSON responses by using the **JSON Output Schema** parameter in query operations.
+在查询操作中使用 **JSON Output Schema** 参数即可获得 JSON 响应。
 
-### Interacting with pages <a id="interacting-with-pages"></a>
+### 与页面交互 <a id="interacting-with-pages"></a>
 
-Interact with a page in a session by describing the element you want to act on in natural language:
+用自然语言描述你想操作的元素，即可与会话中的页面进行交互：
 
-* **Click an element**, **Hover on an element**, or **Type** text.
-* **Fill form**: Fill several fields at once from a plain-language description of the values.
-* **Scroll**: Scroll to a described element, or by a set amount toward a page edge.
+* **Click an element**（点击元素）、**Hover on an element**（悬停元素）或 **Type**（输入文本）。
+* **Fill form**：根据对取值的自然语言描述，一次填写多个字段。
+* **Scroll**：滚动到所描述的元素，或朝页面边缘滚动设定的距离。
 
-### Work with files
+### 处理文件
 
-Upload files to Airtop and use them in your browser automations:
+把文件上传到 Airtop 并在浏览器自动化中使用它们：
 
-* **Upload a file**: Upload a file from a URL or binary data, and optionally attach it to a page's file input in a session.
-* **Load a file**: Attach a previously uploaded file to a page's file input in an existing session.
-* **Get a file** and **Get many files**: Retrieve file details, or download a ready file as binary data.
-* **Delete a file**: Permanently remove an uploaded file by its **File ID**.
+* **Upload a file**：从 URL 或二进制数据上传文件，并可选择将其附加到会话中某个页面的文件输入框。
+* **Load a file**：把之前上传的文件附加到现有会话中某个页面的文件输入框。
+* **Get a file** 与 **Get many files**：获取文件详情，或把已就绪的文件下载为二进制数据。
+* **Delete a file**：通过 **File ID** 永久删除已上传的文件。
 
-### Wait for a download
+### 等待下载
 
-After you trigger a download in a session, use **Wait for download** to wait until the file is ready, then get its file ID and download URL.
+在会话中触发下载后，使用 **Wait for download** 等待文件就绪，然后获取它的文件 ID 和下载 URL。
 
-### Terminate a session <a id="terminate-a-session"></a>
+### 终止会话 <a id="terminate-a-session"></a>
 
-End your session to save resources. Sessions are automatically terminated based on the **Idle Timeout** set in the **Create Session** operation or can be manually terminated using the **Terminate Session** operation.
-
+结束会话以节省资源。会话会根据 **Create Session** 操作中设置的 **Idle Timeout** 自动终止，也可以通过 **Terminate Session** 操作手动终止。

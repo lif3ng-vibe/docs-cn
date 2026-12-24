@@ -3,19 +3,19 @@ title: "Airtable"
 ---
 
 
-Learn how to use the Airtable node in n8n. Follow technical documentation to integrate Airtable node into your workflows.
+了解如何在 n8n 中使用 Airtable 节点。参考技术文档，把 Airtable 节点集成到你的工作流中。
 
-Use the Airtable node to automate work in Airtable, and integrate Airtable with other applications. n8n has built-in support for a wide range of Airtable features, including creating, reading, listing, updating and deleting tables.
+用 Airtable 节点自动化 Airtable 中的工作，并把 Airtable 与其他应用集成。n8n 内置支持丰富的 Airtable 功能，包括创建、读取、列举、更新和删除表（table）。
 
-On this page, you'll find a list of operations the Airtable node supports and links to more resources.
+本页列出 Airtable 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [Airtable credentials](/integrations/builtin/credentials/airtable/) for guidance on setting up authentication.
+身份验证的设置指引参见 [Airtable 凭据](/integrations/builtin/credentials/airtable/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Append the data to a table
 * Delete data from a table
@@ -23,56 +23,55 @@ Refer to [Airtable credentials](/integrations/builtin/credentials/airtable/) for
 * Read data from a table
 * Update data in a table
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse n8n-nodes-base.airtable integration templates](https://n8n.io/integrations/airtable) or [search all templates](https://n8n.io/workflows/)
+[浏览 n8n-nodes-base.airtable 的集成模板](https://n8n.io/integrations/airtable)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-n8n provides a trigger node for Airtable. Refer to the [Airtable Trigger node documentation](/integrations/builtin/trigger-nodes/n8n-nodes-base-airtabletrigger/) for more information.
+n8n 为 Airtable 提供了触发器节点。更多信息参见 [Airtable Trigger 节点文档](/integrations/builtin/trigger-nodes/n8n-nodes-base-airtabletrigger/)。
 
-Refer to [Airtable's documentation](https://airtable.com/developers/web/api/introduction) for more information about the service.
+更多关于该服务的信息，参见 [Airtable 的文档](https://airtable.com/developers/web/api/introduction)。
 
-### What to do if your operation isn't supported <a id="what-to-do-if-your-operation-isnt-supported"></a>
+### 操作不受支持时怎么办 <a id="what-to-do-if-your-operation-isnt-supported"></a>
 
-If this node doesn't support the operation you want to do, you can use the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to call the service's API.
+如果此节点不支持你想执行的操作，可以使用 [HTTP Request 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)调用该服务的 API。
 
-You can use the credential you created for this service in the HTTP Request node:
+你可以在 HTTP Request 节点中使用为该服务创建的凭据：
 
-1. In the HTTP Request node, select **Authentication** > **Predefined Credential Type**.
-2. Select the service you want to connect to.
-3. Select your credential.
+1. 在 HTTP Request 节点中，选择 **Authentication** > **Predefined Credential Type**。
+2. 选择你要连接的服务。
+3. 选择你的凭据。
 
-Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) for more information.
+更多信息参见[自定义 API 操作](/integrations/builtin/custom-api-actions-for-existing-nodes/)。
 
-## Node reference <a id="node-reference"></a>
+## 节点参考 <a id="node-reference"></a>
 
-### Get the Record ID <a id="get-the-record-id"></a>
+### 获取 Record ID <a id="get-the-record-id"></a>
 
-To fetch data for a particular record, you need the Record ID. There are two ways to get the Record ID.
+要获取特定记录的数据，你需要 Record ID。获取 Record ID 有两种方式。
 
-### Create a Record ID column in Airtable <a id="create-a-record-id-column-in-airtable"></a>
+### 在 Airtable 中创建 Record ID 列 <a id="create-a-record-id-column-in-airtable"></a>
 
-To create a `Record ID` column in your table, refer to this [article](https://support.airtable.com/docs/finding-airtable-ids). You can then use this Record ID in your Airtable node.
+要在表中创建 `Record ID` 列，参见这篇[文章](https://support.airtable.com/docs/finding-airtable-ids)。之后你就可以在 Airtable 节点中使用这个 Record ID。
 
-### Use the List operation <a id="use-the-list-operation"></a>
+### 使用 List 操作 <a id="use-the-list-operation"></a>
 
-To get the Record ID of your record, you can use the **List** operation of the Airtable node. This operation will return the Record ID along with the fields. You can then use this Record ID in your Airtable node.
+要获取记录的 Record ID，可以使用 Airtable 节点的 **List** 操作。该操作会连同字段一起返回 Record ID。之后你就可以在 Airtable 节点中使用这个 Record ID。
 
-### Filter records when using the List operation <a id="filter-records-when-using-the-list-operation"></a>
+### 使用 List 操作时过滤记录 <a id="filter-records-when-using-the-list-operation"></a>
 
-To filter records from your Airtable base, use the **Filter By Formula** option. For example, if you want to return all the users that belong to the organization `n8n`, follow the steps mentioned below:
+要从你的 Airtable base 中过滤记录，请使用 **Filter By Formula** 选项。例如，如果你想返回属于 `n8n` 组织的所有用户，请按照以下步骤操作：
 
-1. Select 'List' from the **Operation** dropdown list.
-2. Enter the base ID and the table name in the **Base ID** and **Table** field, respectively.
-3. Click on **Add Option** and select 'Filter By Formula' from the dropdown list.
-4. Enter the following formula in the **Filter By Formula** field: `{Organization}='n8n'`.
+1. 从 **Operation** 下拉列表中选择 "List"。
+2. 在 **Base ID** 和 **Table** 字段中分别输入 base ID 和表名。
+3. 点击 **Add Option**，然后从下拉列表中选择 "Filter By Formula"。
+4. 在 **Filter By Formula** 字段中输入以下公式：`{Organization}='n8n'`。
 
-Similarly, if you want to return all the users that don't belong to the organization `n8n`, use the following formula: `NOT({Organization}='n8n')`.
+同样，如果你想返回不属于 `n8n` 组织的所有用户，请使用以下公式：`NOT({Organization}='n8n')`。
 
-Refer to the Airtable [documentation](https://support.airtable.com/docs/formula-field-reference) to learn more about the formulas.
+更多关于公式的信息，参见 Airtable 的[文档](https://support.airtable.com/docs/formula-field-reference)。
 
-## Common issues <a id="common-issues"></a>
+## 常见问题 <a id="common-issues"></a>
 
-For common errors or issues and suggested resolution steps, refer to [Common Issues](/integrations/builtin/app-nodes/n8n-nodes-base-airtable/common-issues/).
-
+常见错误、问题及建议的解决步骤参见[常见问题](/integrations/builtin/app-nodes/n8n-nodes-base-airtable/common-issues/)。

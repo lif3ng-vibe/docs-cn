@@ -3,19 +3,19 @@ title: "AWS Certificate Manager"
 ---
 
 
-Learn how to use the AWS Certificate Manager node in n8n. Follow technical documentation to integrate AAWS Certificage Manager node into your workflows.
+了解如何在 n8n 中使用 AWS Certificate Manager 节点。参考技术文档，把 AWS Certificate Manager 节点集成到你的工作流中。
 
-Use the AWS Certificate Manager node to automate work in AWS Certificate Manager, and integrate AWS Certificate Manager with other applications. n8n has built-in support for a wide range of AWS Certificate Manager features, including creating, deleting, getting, and renewing SSL certificates.
+用 AWS Certificate Manager 节点自动化 AWS Certificate Manager 中的工作，并把 AWS Certificate Manager 与其他应用集成。n8n 内置支持丰富的 AWS Certificate Manager 功能，包括创建、删除、获取和续订 SSL 证书。
 
-On this page, you'll find a list of operations the AWS Certificate Manager node supports and links to more resources.
+本页列出 AWS Certificate Manager 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [AWS Certificate Manager credentials](/integrations/builtin/credentials/aws/) for guidance on setting up authentication.
+身份验证的设置指引参见 [AWS Certificate Manager 凭据](/integrations/builtin/credentials/aws/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Certificate
   * Delete
@@ -24,23 +24,22 @@ Refer to [AWS Certificate Manager credentials](/integrations/builtin/credentials
   * Get Metadata
   * Renew
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse AWS Certificate Manager node documentation integration templates](https://n8n.io/integrations/aws-certificate-manager) or [search all templates](https://n8n.io/workflows/)
+[浏览 AWS Certificate Manager 节点的集成模板](https://n8n.io/integrations/aws-certificate-manager)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [AWS Certificate Manager's documentation](https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html) for more information on this service.
+更多关于该服务的信息，参见 [AWS Certificate Manager 的文档](https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html)。
 
-### What to do if your operation isn't supported <a id="what-to-do-if-your-operation-isnt-supported"></a>
+### 操作不受支持时怎么办 <a id="what-to-do-if-your-operation-isnt-supported"></a>
 
-If this node doesn't support the operation you want to do, you can use the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to call the service's API.
+如果此节点不支持你想执行的操作，可以使用 [HTTP Request 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)调用该服务的 API。
 
-You can use the credential you created for this service in the HTTP Request node:
+你可以在 HTTP Request 节点中使用为该服务创建的凭据：
 
-1. In the HTTP Request node, select **Authentication** > **Predefined Credential Type**.
-2. Select the service you want to connect to.
-3. Select your credential.
+1. 在 HTTP Request 节点中，选择 **Authentication** > **Predefined Credential Type**。
+2. 选择你要连接的服务。
+3. 选择你的凭据。
 
-Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) for more information.
-
+更多信息参见[自定义 API 操作](/integrations/builtin/custom-api-actions-for-existing-nodes/)。

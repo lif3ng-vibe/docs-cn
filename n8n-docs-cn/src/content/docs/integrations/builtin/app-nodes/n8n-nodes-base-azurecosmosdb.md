@@ -3,19 +3,19 @@ title: "Azure Cosmos DB"
 ---
 
 
-Learn how to use the Azure Cosmos DB node in n8n. Follow technical documentation to integrate Azure Cosmos DB node into your workflows.
+了解如何在 n8n 中使用 Azure Cosmos DB 节点。参考技术文档，把 Azure Cosmos DB 节点集成到你的工作流中。
 
-Use the Azure Cosmos DB node to automate work in Azure Cosmos DB and integrate Azure Cosmos DB with other applications. n8n has built-in support for a wide range of Azure Cosmos DB features, which includes creating, getting, updating, and deleting containers and items.
+用 Azure Cosmos DB 节点自动化 Azure Cosmos DB 中的工作，并把 Azure Cosmos DB 与其他应用集成。n8n 内置支持丰富的 Azure Cosmos DB 功能，包括创建、获取、更新和删除容器（container）与条目（item）。
 
-On this page, you'll find a list of operations the Azure Cosmos DB node supports, and links to more resources.
+本页列出 Azure Cosmos DB 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Azure Cosmos DB credentials documentation](/integrations/builtin/credentials/azurecosmosdb/) for authentication information for this node.
+此节点的身份验证信息参见 [Azure Cosmos DB 凭据文档](/integrations/builtin/credentials/azurecosmosdb/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * **Container**:
   * **Create**
@@ -30,55 +30,54 @@ Refer to the [Azure Cosmos DB credentials documentation](/integrations/builtin/c
   * **Execute Query**
   * **Update**
 
-## Item: Execute Query <a id="item-execute-query"></a>
+## Item：Execute Query <a id="item-execute-query"></a>
 
-Execute a NoSQL SQL query against a container and return matching items.
+对容器执行 NoSQL SQL 查询，并返回匹配的条目。
 
-### Parameters <a id="parameters"></a>
+### 参数 <a id="parameters"></a>
 
-| Parameter     | Required | Description                                                                                                                                                                                                                                                                                       |
+| 参数          | 必填 | 说明                                                                                                                                                                                                                                                                                              |
 | ------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Container** | Yes      | The container to run the query against. Select from a list or enter the container ID directly.                                                                                                                                                                                                    |
-| **Query**     | Yes      | The SQL query to execute. Use `$1`, `$2`, `$3`, etc. as positional placeholders for query parameters. n8n automatically converts these to `@Param1`, `@Param2`, `@Param3` before sending the request to Azure Cosmos DB. For example: `SELECT * FROM c WHERE c.status = $1 AND c.startDate = $2`. |
-| **Simplify**  | No       | When enabled (default), strips internal Cosmos DB metadata fields (those starting with `_`) from the returned items. Disable to receive the full raw API response.                                                                                                                                |
+| **Container** | 是       | 要对其执行查询的容器。可从列表中选择，或直接输入容器 ID。                                                                                                                                                                                                                                         |
+| **Query**     | 是       | 要执行的 SQL 查询。使用 `$1`、`$2`、`$3` 等作为查询参数的位置占位符。n8n 会在向 Azure Cosmos DB 发送请求前把它们自动转换为 `@Param1`、`@Param2`、`@Param3`。例如：`SELECT * FROM c WHERE c.status = $1 AND c.startDate = $2`。 |
+| **Simplify**  | 否       | 启用时（默认），会从返回的条目中剥离 Cosmos DB 的内部元数据字段（以 `_` 开头的字段）。禁用则接收完整的原始 API 响应。                                                                                                                                                                              |
 
-### Options <a id="options"></a>
+### 选项 <a id="options"></a>
 
-Expand **Options** to configure query parameters.
+展开 **Options** 以配置查询参数。
 
-| Option                      | Description                                                                                                                                                                                                                                                                            |
+| 选项                        | 说明                                                                                                                                                                                                                                                                                    |
 | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Query Parameters**        | A comma-separated list of string values mapped positionally to `$1`, `$2`, etc. in the query. **All values are always sent as strings.** Use this for simple text filters such as names or status values. Example: `active,2024`.                                                      |
-| **Query Parameters (JSON)** | A JSON array of values mapped positionally to `$1`, `$2`, etc. in the query. Preserves native types: numbers, booleans, `null`, and strings with leading zeros. Use this instead of **Query Parameters** when type precision matters. Example: `[1737062400000, "01234", true, null]`. |
+| **Query Parameters**        | 以逗号分隔的字符串值列表，按位置映射到查询中的 `$1`、`$2` 等。**所有值始终以字符串形式发送**。适用于名称、状态值等简单文本过滤。例如：`active,2024`。                                                                                                                                   |
+| **Query Parameters (JSON)** | 以 JSON 数组给出的值列表，按位置映射到查询中的 `$1`、`$2` 等。保留原生类型：数字、布尔值、`null`，以及带前导零的字符串。当类型精度很重要时，用它代替 **Query Parameters**。例如：`[1737062400000, "01234", true, null]`。 |
 
 :::note
-**Choosing between Query Parameters and Query Parameters (JSON)**
+**在 Query Parameters 与 Query Parameters (JSON) 之间选择**
 
-Azure Cosmos DB performs type-sensitive comparisons. A filter like `WHERE c.startDate = $1` returns no results if `startDate` is stored as a number in the database but the parameter arrives as a string.
+Azure Cosmos DB 的比较对类型敏感。如果 `startDate` 在数据库中以数字存储，而参数以字符串传入，那么 `WHERE c.startDate = $1` 这样的过滤条件不会返回任何结果。
 
-* Use **Query Parameters** when all your filter values are text (names, statuses, identifiers).
-* Use **Query Parameters (JSON)** when you need to filter on numbers, booleans, `null`, or strings that start with digits and must stay as strings (for example, zip codes such as `"01234"`).
+* 当所有过滤值都是文本（名称、状态、标识符）时，使用 **Query Parameters**。
+* 当需要按数字、布尔值、`null`，或以数字开头且必须保持为字符串的字符串（例如 `"01234"` 这样的邮政编码）过滤时，使用 **Query Parameters (JSON)**。
 
-**Limitation:** JavaScript's JSON parser can't represent integers larger than `Number.MAX_SAFE_INTEGER` (`9007199254740991`) with full precision. Values beyond this limit may lose precision when using **Query Parameters (JSON)**.
+**限制**：JavaScript 的 JSON 解析器无法以完整精度表示大于 `Number.MAX_SAFE_INTEGER`（`9007199254740991`）的整数。超出此限制的值在使用 **Query Parameters (JSON)** 时可能丢失精度。
 :::
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Azure Cosmos DB node documentation integration templates](https://n8n.io/integrations/azure-cosmos-db) or [search all templates](https://n8n.io/workflows/)
+[浏览 Azure Cosmos DB 节点的集成模板](https://n8n.io/integrations/azure-cosmos-db)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Azure Cosmos DB's documentation](https://learn.microsoft.com/en-us/rest/api/cosmos-db/) for more information about the service.
+更多关于该服务的信息，参见 [Azure Cosmos DB 的文档](https://learn.microsoft.com/en-us/rest/api/cosmos-db/)。
 
-### What to do if your operation isn't supported <a id="what-to-do-if-your-operation-isnt-supported"></a>
+### 操作不受支持时怎么办 <a id="what-to-do-if-your-operation-isnt-supported"></a>
 
-If this node doesn't support the operation you want to do, you can use the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to call the service's API.
+如果此节点不支持你想执行的操作，可以使用 [HTTP Request 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)调用该服务的 API。
 
-You can use the credential you created for this service in the HTTP Request node:
+你可以在 HTTP Request 节点中使用为该服务创建的凭据：
 
-1. In the HTTP Request node, select **Authentication** > **Predefined Credential Type**.
-2. Select the service you want to connect to.
-3. Select your credential.
+1. 在 HTTP Request 节点中，选择 **Authentication** > **Predefined Credential Type**。
+2. 选择你要连接的服务。
+3. 选择你的凭据。
 
-Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) for more information.
-
+更多信息参见[自定义 API 操作](/integrations/builtin/custom-api-actions-for-existing-nodes/)。

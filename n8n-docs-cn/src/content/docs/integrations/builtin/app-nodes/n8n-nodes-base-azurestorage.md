@@ -3,19 +3,19 @@ title: "Azure Storage"
 ---
 
 
-Learn how to use the Azure Storage node in n8n. Follow technical documentation to integrate Azure Storage node into your workflows.
+了解如何在 n8n 中使用 Azure Storage 节点。参考技术文档，把 Azure Storage 节点集成到你的工作流中。
 
-The Azure Storage node has built-in support for a wide range of features, which includes creating, getting, and deleting blobs and containers. Use this node to automate work within the Azure Storage service or integrate it with other services in your workflow.
+Azure Storage 节点内置支持丰富的功能，包括创建、获取和删除 blob 与容器（container）。用此节点自动化 Azure Storage 服务中的工作，或把它与你工作流中的其他服务集成。
 
-On this page, you'll find a list of operations the Azure Storage node supports, and links to more resources.
+本页列出 Azure Storage 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Azure Storage credentials documentation](/integrations/builtin/credentials/azurestorage/) for authentication information for this node.
+此节点的身份验证信息参见 [Azure Storage 凭据文档](/integrations/builtin/credentials/azurestorage/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * **Blob**
   * **Create blob**: Create a new blob or replace an existing one.
@@ -28,23 +28,22 @@ Refer to the [Azure Storage credentials documentation](/integrations/builtin/cre
   * **Get container**: Retrieve data for a specific container.
   * **Get many containers**: Retrieve a list of containers.
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Azure Storage node documentation integration templates](https://n8n.io/integrations/azure-storage) or [search all templates](https://n8n.io/workflows/)
+[浏览 Azure Storage 节点的集成模板](https://n8n.io/integrations/azure-storage)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Microsoft's Azure Storage documentation](https://learn.microsoft.com/en-us/rest/api/storageservices/) for more information about the service.
+更多关于该服务的信息，参见 [Microsoft 的 Azure Storage 文档](https://learn.microsoft.com/en-us/rest/api/storageservices/)。
 
-### What to do if your operation isn't supported <a id="what-to-do-if-your-operation-isnt-supported"></a>
+### 操作不受支持时怎么办 <a id="what-to-do-if-your-operation-isnt-supported"></a>
 
-If this node doesn't support the operation you want to do, you can use the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to call the service's API.
+如果此节点不支持你想执行的操作，可以使用 [HTTP Request 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)调用该服务的 API。
 
-You can use the credential you created for this service in the HTTP Request node:
+你可以在 HTTP Request 节点中使用为该服务创建的凭据：
 
-1. In the HTTP Request node, select **Authentication** > **Predefined Credential Type**.
-2. Select the service you want to connect to.
-3. Select your credential.
+1. 在 HTTP Request 节点中，选择 **Authentication** > **Predefined Credential Type**。
+2. 选择你要连接的服务。
+3. 选择你的凭据。
 
-Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) for more information.
-
+更多信息参见[自定义 API 操作](/integrations/builtin/custom-api-actions-for-existing-nodes/)。

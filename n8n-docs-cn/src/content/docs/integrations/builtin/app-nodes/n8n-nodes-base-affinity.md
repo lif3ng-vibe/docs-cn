@@ -3,25 +3,25 @@ title: "Affinity"
 ---
 
 
-Learn how to use the Affinity node in n8n. Follow technical documentation to integrate Affinity node into your workflows.
+了解如何在 n8n 中使用 Affinity 节点。参考技术文档，把 Affinity 节点集成到你的工作流中。
 
-Use the Affinity node to automate work in Affinity, and integrate Affinity with other applications. n8n has built-in support for a wide range of Affinity features, including creating, getting, updating and deleting lists, entries, organization, and persons.
+用 Affinity 节点自动化 Affinity 中的工作，并把 Affinity 与其他应用集成。n8n 内置支持丰富的 Affinity 功能，包括创建、获取、更新和删除列表（list）、条目（entry）、组织（organization）与人员（person）。
 
-On this page, you'll find a list of operations the Affinity node supports and links to more resources.
+本页列出 Affinity 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [Affinity credentials](/integrations/builtin/credentials/affinity/) for guidance on setting up authentication.
+身份验证的设置指引参见 [Affinity 凭据](/integrations/builtin/credentials/affinity/)。
 :::
 
 :::note
-**This node can be used as an AI tool**
+**此节点可用作 AI 工具**
 
-This node can be used to enhance the capabilities of an AI agent. When used in this way, many parameters can be set automatically, or with information directed by AI - find out more in the [AI tool parameters documentation](/build/integrate-ai/ai-examples/use-ai-for-parameters/).
+此节点可用于增强 AI 智能体的能力。以这种方式使用时，许多参数可以自动设置，或根据 AI 提供的信息设置——更多信息参见 [AI 工具参数文档](/build/integrate-ai/ai-examples/use-ai-for-parameters/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * List
   * Get a list
@@ -44,7 +44,6 @@ This node can be used to enhance the capabilities of an AI agent. When used in t
   * Get all persons
   * Update a person
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Affinity node documentation integration templates](https://n8n.io/integrations/affinity) or [search all templates](https://n8n.io/workflows/)
-
+[浏览 Affinity 节点的集成模板](https://n8n.io/integrations/affinity)或[搜索全部模板](https://n8n.io/workflows/)
