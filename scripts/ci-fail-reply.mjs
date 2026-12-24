@@ -13,7 +13,13 @@
 //     [--claude-code <v>] [--claude-status <v>] [--run-started <iso>]
 //     [--log claude-run.log] [--progress <progress.md 路径>]
 //     [--branch <translate/xxx>] [--run-url <run 页面 url>] [--out fail-body.md]
-//     [--now <epoch 秒，测试注入时钟>]
+//     [--now <epoch 秒，测试注入时钟>] [--cancel-cause superseded|manual|unknown]
+//
+// 取消归因（issue #31 追问）：并发组 cancel-in-progress（全局组，其他 issue 的新 run 顶掉
+// 在跑 run）与 Actions 页面手动停止都让 job 变 cancelled——claude 步被杀，CLAUDE_CODE/STATUS
+// 未及写入，与硬超时同形态但运行时长不足。workflow 步先用 job.status == 'cancelled' 认出
+// 取消形态，再用 gh run list 探测有无继任 run 区分「被顶掉/手动」，经 --cancel-cause 传入。
+// 取消是 job 死亡的地面真相，优先于日志特征（长 run 早期的瞬时 429 不该冒充死因）。
 import { execSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
@@ -80,6 +86,33 @@ export function attributeFailure(i) {
   const overWindow = elapsedMin != null && elapsedMin >= TIMEOUT_WINDOW_MINUTES;
   const log = String(i.logText ?? '');
   const resumeHint = `评论 \`${cmd}\` 从断点续跑（已完成批次不会重${kind === 'translate' ? '译' : '做'}）`;
+  const residual = '残留兜底步已把本 run 已 commit 未推的批次与工作区半成品补推上分支';
+  const elapsedTxt = elapsedMin != null ? `，已运行 ${fmtElapsed(elapsedMin)}` : '';
+
+  // 取消形态（job.status == 'cancelled'）是地面真相，最先判——长 run 早期的瞬时 429
+  // /后台截断特征不该冒充死因。label 为空 = 不打 label 不转红（issue #31 追问口径）
+  const cancelCause = String(i.cancelCause ?? '').trim();
+  if (cancelCause === 'superseded') {
+    return {
+      kind: 'cancelled-superseded', label: '',
+      reason: `本 run 被新触发的 run 顶掉（并发组 cancel-in-progress：同一工作流有更新的 run 接管并发槽，本 run 被强制取消${elapsedTxt}）——${noun}本身没出错`,
+      next: `新 run 正在处理对应 issue，以其回帖为准；若其完成后本 issue 仍有缺口，${resumeHint}（${residual}）。`,
+    };
+  }
+  if (cancelCause === 'manual') {
+    return {
+      kind: 'cancelled-manual', label: '',
+      reason: `CI run 被手动取消（Actions 页面停止或 gh run cancel${elapsedTxt}）——${noun}进程被中断，非本身出错`,
+      next: `确认无需继续即可忽略本回帖；若要恢复，${resumeHint}（${residual}）。`,
+    };
+  }
+  if (cancelCause === 'unknown') {
+    return {
+      kind: 'cancelled-unknown', label: '',
+      reason: `CI run 被取消（手动停止或被并发组顶掉——继任 run 探测未得出结论${elapsedTxt}）`,
+      next: `${resumeHint}（${residual}）。`,
+    };
+  }
 
   if (log.includes(BG_TRUNCATED)) {
     return {
@@ -201,9 +234,15 @@ export function gatherCheckpoint(branch) {
  * propose 阶段无分支无 progress，不产出上下文块。
  */
 export function composeBody({ kind, phase = '', a, checkpoint = null, pending = null, runUrl = '', logText = '', hasLog = false }) {
-  const head = kind === 'translate'
+  const noun = kind === 'translate' ? '翻译' : (phase === 'propose' ? '提案' : '需求执行');
+  const cancelHead = {
+    'cancelled-superseded': `${noun} run 被新触发的 run 顶掉 ⏸`,
+    'cancelled-manual': `${noun} run 被手动取消 ⏸`,
+    'cancelled-unknown': `${noun} run 被取消（手动停止或被顶掉，待查） ⏸`,
+  }[a?.kind];
+  const head = cancelHead ?? (kind === 'translate'
     ? '翻译中断 ⛔'
-    : (phase === 'propose' ? '需求提案中断 ⛔' : '需求执行中断 ⛔');
+    : (phase === 'propose' ? '需求提案中断 ⛔' : '需求执行中断 ⛔'));
   const lines = [`${head} ${a.reason}`, '', a.next, ''];
   if (checkpoint) {
     // %ci 自带时区偏移（runner 恒为 +0000），不再补 UTC 后缀
@@ -230,7 +269,7 @@ function parseArgs(argv) {
   const a = {};
   for (let i = 0; i < argv.length; i += 2) {
     if (!argv[i]?.startsWith('--') || argv[i + 1] === undefined) {
-      console.error('用法：--kind translate|request [--phase p] [--claude-code v] [--claude-status s] [--run-started iso] [--log f] [--progress f] [--branch b] [--run-url u] [--out f] [--now epoch秒]（参数均须成对）');
+      console.error('用法：--kind translate|request [--phase p] [--claude-code v] [--claude-status s] [--run-started iso] [--log f] [--progress f] [--branch b] [--run-url u] [--out f] [--now epoch秒] [--cancel-cause superseded|manual|unknown]（参数均须成对）');
       process.exit(2);
     }
     a[argv[i].slice(2)] = argv[i + 1];
@@ -257,6 +296,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
     logText,
     runStarted: a['run-started'],
     now,
+    cancelCause: a['cancel-cause'],
   });
   const checkpoint = withContext ? gatherCheckpoint(a.branch) : null;
   const pending = withContext && a.progress ? pickPendingBatches(safeRead(a.progress)) : null;
