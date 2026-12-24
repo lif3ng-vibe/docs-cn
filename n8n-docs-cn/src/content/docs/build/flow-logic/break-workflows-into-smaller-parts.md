@@ -1,93 +1,92 @@
 ---
-title: "Break workflows into smaller parts"
-description: "Call workflows from other workflows, and split large workflows into smaller components."
+title: "把工作流拆分成更小的部分"
+description: "从其他工作流调用工作流，并把大工作流拆分成更小的组件。"
 ---
 
 
-Call workflows from other workflows, and split large workflows into smaller components.
+从其他工作流调用工作流，并把大工作流拆分成更小的组件。
 
-You can reuse logic across n8n workflows by calling one workflow from another as a sub-workflow, with the **Execute Workflow** and **Execute Sub-workflow Trigger** nodes.
+你可以在多个 n8n 工作流之间复用逻辑：把一个工作流当作子工作流（sub-workflow），用 **Execute Workflow** 和 **Execute Sub-workflow Trigger** 节点从另一个工作流中调用它。
 
-You can call one workflow from another workflow. This allows you to build modular, microservice-like workflows, as part of your workflow's [flow logic](/build/flow-logic/). It can also help if your workflow grows large enough to encounter [memory issues](/deploy/host-n8n/configure-n8n/scaling/fix-memory-issues/). Creating sub-workflows uses the [Execute Workflow](/integrations/builtin/core-nodes/n8n-nodes-base-executeworkflow/) and [Execute Sub-workflow Trigger](/integrations/builtin/core-nodes/n8n-nodes-base-executeworkflowtrigger/) nodes.
+你可以从一个工作流调用另一个工作流。这能帮你构建模块化、类似微服务的工作流，作为工作流[流程逻辑](/build/flow-logic/)的一部分。如果你的工作流大到出现[内存问题](/deploy/host-n8n/configure-n8n/scaling/fix-memory-issues/)，这样拆分也会有帮助。创建子工作流需要用到 [Execute Workflow](/integrations/builtin/core-nodes/n8n-nodes-base-executeworkflow/) 和 [Execute Sub-workflow Trigger](/integrations/builtin/core-nodes/n8n-nodes-base-executeworkflowtrigger/) 节点。
 
-Sub-workflow executions don't count towards your plan's monthly execution or active workflow limits.
+子工作流的执行不会计入你的套餐的每月执行次数或已激活工作流数量上限。
 
-## Set up and use a sub-workflow <a id="set-up-and-use-a-sub-workflow"></a>
+## 设置并使用子工作流 <a id="set-up-and-use-a-sub-workflow"></a>
 
-This section walks through setting up both the parent workflow and sub-workflow.
+本节将带你完成父工作流和子工作流两边的设置。
 
-#### Create the sub-workflow <a id="create-the-sub-workflow"></a>
+#### 创建子工作流 <a id="create-the-sub-workflow"></a>
 
-1. Create a new workflow.<br>
+1. 创建一个新工作流。<br>
 
-   <div data-gb-custom-block data-tag="hint" data-style="info" class="hint hint-info"><p><strong>Create sub-workflows from existing workflows</strong></p><p>You can optionally create a sub-workflow directly from an existing parent workflow using the <a href="/integrations/builtin/core-nodes/n8n-nodes-base-executeworkflow/">Execute Sub-workflow</a> node. In the node, select the <strong>Database</strong> and <strong>From list</strong> options and select <strong>Create a sub-workflow</strong> in the list.</p><p>You can also extract selected nodes directly using <a href="/build/flow-logic/convert-to-sub-workflows/">Sub-workflow conversion</a> in the context menu.</p></div>
-2. **Optional**: configure which workflows can call the sub-workflow:
-   1. Select the **Options** <img src="/img/ZW51LnBuZw-three-dot-options-menu.png" alt="Options menu" data-size="line"> menu > **Settings**. n8n opens the **Workflow settings** modal.
-   2. Change the **This workflow can be called by** setting. Refer to [Workflow settings](/build/manage-workflows/configure-workflow-settings/) for more information on configuring your workflows.
-3. Add the **Execute Sub-workflow** trigger node (if you are searching under trigger nodes, this is also titled **When Executed by Another Workflow**).
-4. Set the **Input data mode** to choose how you will define the sub-workflow's input data:
-   * **Define using fields below**: Choose this mode to define individual input names and data types that the calling workflow needs to provide. The [Execute Sub-workflow node](/integrations/builtin/core-nodes/n8n-nodes-base-executeworkflow/) or [Call n8n Workflow Tool node](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-toolworkflow/) in the calling workflow will automatically pull in the fields defined here.
-   * **Define using JSON example**: Choose this mode to provide an example JSON object that demonstrates the expected input items and their types.
-   * **Accept all data**: Choose this mode to accept all data unconditionally. The sub-workflow won't define any required input items. This sub-workflow must handle any input inconsistencies or missing values.
-5. Add other nodes as needed to build your sub-workflow functionality.
-6. Save the sub-workflow.
+   <div data-gb-custom-block data-tag="hint" data-style="info" class="hint hint-info"><p><strong>从现有工作流创建子工作流</strong></p><p>你也可以选择直接从现有父工作流创建子工作流，方法是使用 <a href="/integrations/builtin/core-nodes/n8n-nodes-base-executeworkflow/">Execute Sub-workflow</a> 节点。在该节点中选择 <strong>Database</strong> 和 <strong>From list</strong> 选项，然后在列表中选择 <strong>Create a sub-workflow</strong>。</p><p>你还可以通过上下文菜单中的<a href="/build/flow-logic/convert-to-sub-workflows/">子工作流转换</a>直接抽取选中的节点。</p></div>
+2. **可选**：配置哪些工作流可以调用该子工作流：
+   1. 选择 **Options** <img src="/img/ZW51LnBuZw-three-dot-options-menu.png" alt="选项菜单" data-size="line"> 菜单 > **Settings**。n8n 会打开 **Workflow settings** 弹窗。
+   2. 修改 **This workflow can be called by** 设置。关于工作流配置的更多信息，请参阅[工作流设置](/build/manage-workflows/configure-workflow-settings/)。
+3. 添加 **Execute Sub-workflow** 触发器节点（如果你在触发器节点分类下搜索，它也叫 **When Executed by Another Workflow**）。
+4. 设置 **Input data mode**，选择你打算如何定义子工作流的输入数据：
+   * **Define using fields below**：选择该模式，逐一定义调用方工作流需要提供的输入名称和数据类型。调用方工作流中的 [Execute Sub-workflow 节点](/integrations/builtin/core-nodes/n8n-nodes-base-executeworkflow/)或 [Call n8n Workflow Tool 节点](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-toolworkflow/)会自动拉取这里定义的字段。
+   * **Define using JSON example**：选择该模式，提供一个示例 JSON 对象，展示预期的输入条目及其类型。
+   * **Accept all data**：选择该模式，无条件接受所有数据。子工作流不定义任何必需的输入条目。这个子工作流必须自行处理任何输入不一致或缺失的值。
+5. 按需添加其他节点，搭建子工作流的功能。
+6. 保存子工作流。
 
 :::note
-**Sub-workflow mustn't contain errors**
+**子工作流不能包含错误**
 
-If there are errors in the sub-workflow, the parent workflow can't trigger it.
+如果子工作流里有错误，父工作流就无法触发它。
 :::
 
 :::note
-**Load data into sub-workflow before building**
+**搭建前先把数据载入子工作流**
 
-Loading data into a sub-workflow while you build it requires the ability to [load data from previous executions](/build/understand-workflows/understand-executions/debug-executions/), which is available on all n8n Cloud plans and on self-hosted Registered Community, Business, Enterprise.
+在搭建子工作流的同时往里面载入数据，需要用到[从以前的执行中载入数据](/build/understand-workflows/understand-executions/debug-executions/)功能，该功能在所有 n8n Cloud 套餐以及自托管的注册社区版、Business、企业版上都可用。
 
-If you want to load data into your sub-workflow to use while building it:
+如果你想在搭建子工作流时往里面载入数据：
 
-1. Create the sub-workflow and add the **Execute Sub-workflow Trigger**.
-2. Set the node's **Input data mode** to **Accept all data** or define the input items using fields or JSON if they're already known.
-3. In the sub-workflow [settings](/build/manage-workflows/configure-workflow-settings/), set **Save successful production executions** to **Save**.
-4. Skip ahead to setting up the parent workflow, and run it.
-5. Follow the steps to [load data from previous executions](/build/understand-workflows/understand-executions/debug-executions/).
-6. Adjust the **Input data mode** to match the input sent by the parent workflow if necessary.
+1. 创建子工作流并添加 **Execute Sub-workflow Trigger**。
+2. 将节点的 **Input data mode** 设为 **Accept all data**，或者在输入条目已知的情况下用字段或 JSON 定义它们。
+3. 在子工作流的[设置](/build/manage-workflows/configure-workflow-settings/)中，把 **Save successful production executions** 设为 **Save**。
+4. 先跳过去设置父工作流，然后运行它。
+5. 按照[从以前的执行中载入数据](/build/understand-workflows/understand-executions/debug-executions/)的步骤操作。
+6. 如有必要，调整 **Input data mode** 以匹配父工作流发送的输入。
 
-You can now pin example data in the trigger node, enabling you to work with real data while configuring the rest of the workflow.
+现在你可以在触发器节点中固定（pin）示例数据，从而在配置工作流其余部分时使用真实数据。
 :::
 
-#### Call the sub-workflow <a id="call-the-sub-workflow"></a>
+#### 调用子工作流 <a id="call-the-sub-workflow"></a>
 
-1. Open the workflow where you want to call the sub-workflow.
-2. Add the **Execute Sub-workflow** node.
-3. In the **Execute Sub-workflow** node, set the sub-workflow you want to call. You can choose a workflow from the database, by list or by ID, or paste workflow JSON with **Define Below**.<br>
+1. 打开你想在其中调用子工作流的工作流。
+2. 添加 **Execute Sub-workflow** 节点。
+3. 在 **Execute Sub-workflow** 节点中，设置你想调用的子工作流。你可以从数据库中选择工作流、按列表或按 ID 选择，也可以用 **Define Below** 粘贴工作流 JSON。<br>
 
-   <div data-gb-custom-block data-tag="hint" data-style="info" class="hint hint-info"><p><strong>Find your workflow ID</strong></p><p>Your sub-workflow's ID is the alphanumeric string at the end of its URL.</p></div>
-4. Fill in the required input items defined by the sub-workflow.
-5. Save your workflow.
+   <div data-gb-custom-block data-tag="hint" data-style="info" class="hint hint-info"><p><strong>找到你的工作流 ID</strong></p><p>子工作流的 ID 就是其 URL 末尾的字母数字字符串。</p></div>
+4. 填写子工作流定义的必需输入条目。
+5. 保存你的工作流。
 
-When your workflow executes, it will send data to the sub-workflow, and run it.
+当你的工作流执行时，它会把数据发送给子工作流并运行它。
 
-You can follow the execution flow from the parent workflow to the sub-workflow by opening the Execute Sub-workflow node and selecting the **View sub-execution** link. Likewise, the sub-workflow's execution contains a link back to the parent workflow's execution to navigate in the other direction.
+你可以从父工作流追踪执行流程到子工作流：打开 Execute Sub-workflow 节点并选择 **View sub-execution** 链接。同样，子工作流的执行里也包含一个指回父工作流执行的链接，方便反向导航。
 
-## How data passes between workflows <a id="how-data-passes-between-workflows"></a>
+## 数据如何在多个工作流之间传递 <a id="how-data-passes-between-workflows"></a>
 
-As an example, imagine you have an Execute Sub-workflow node in **Workflow A**. The Execute Sub-workflow node calls another workflow called **Workflow B**:
+举个例子：假设你在 **工作流 A** 中有一个 Execute Sub-workflow 节点，它调用了另一个叫 **工作流 B** 的工作流：
 
-1. The Execute Sub-workflow node passes the data to the Execute Sub-workflow Trigger node (titled "When executed by another node" in the canvas) of **Workflow B**.
-2. The last node of **Workflow B** sends the data back to the Execute Sub-workflow node in **Workflow A**.
+1. Execute Sub-workflow 节点把数据传给 **工作流 B** 的 Execute Sub-workflow Trigger 节点（画布上显示为 "When executed by another node"）。
+2. **工作流 B** 的最后一个节点把数据发回 **工作流 A** 中的 Execute Sub-workflow 节点。
 
-## Sub-workflow conversion <a id="sub-workflow-conversion"></a>
+## 子工作流转换 <a id="sub-workflow-conversion"></a>
 
-See [sub-workflow conversion](/build/flow-logic/convert-to-sub-workflows/) for how to divide your existing workflows into sub-workflows.
+关于如何把现有工作流拆分成子工作流，请参阅[子工作流转换](/build/flow-logic/convert-to-sub-workflows/)。
 
-## Related resources
+## 相关资源
 
-* [Flow logic](/build/flow-logic/)
-* [Split with conditionals](/build/flow-logic/split-with-conditionals/)
-* [Merge data](/build/flow-logic/merge-data/)
-* [Loop](/build/flow-logic/loop/)
-* [Wait](/build/flow-logic/wait/)
-* [Understand execution order](/build/flow-logic/understand-execution-order/)
-* [Convert to sub-workflows](/build/flow-logic/convert-to-sub-workflows/)
-* [Handle errors gracefully](/build/flow-logic/handle-errors-gracefully/)
-
+* [流程逻辑](/build/flow-logic/)
+* [用条件拆分](/build/flow-logic/split-with-conditionals/)
+* [合并数据](/build/flow-logic/merge-data/)
+* [循环](/build/flow-logic/loop/)
+* [等待](/build/flow-logic/wait/)
+* [理解执行顺序](/build/flow-logic/understand-execution-order/)
+* [转换为子工作流](/build/flow-logic/convert-to-sub-workflows/)
+* [妥善处理错误](/build/flow-logic/handle-errors-gracefully/)

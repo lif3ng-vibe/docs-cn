@@ -13,7 +13,7 @@ description: "对比 n8n 自托管的套餐与版本：Community、Registered Co
 * **Business** 和 **Enterprise** 套餐：付费套餐。订阅后你会获得许可证密钥，解锁对应套餐的功能。
 
 :::note
-**套餐、版本还是许可证？**
+**套餐、版本还是许可证**？
 
 **版本**（edition）**指你运行的自托管软件的变体：Community、Registered Community、Business 或 Enterprise**。套餐（plan）指你购买的付费订阅层级，适用于自托管或 [n8n Cloud](/deploy/use-n8n-cloud/start-your-free-trial/)。订阅付费套餐后，你会获得一个**许可证**（license）密钥，解锁该套餐的功能。注册免费社区版同样需要使用许可证密钥。定义详见[术语表](/key-concept-glossary/#edition-n8n)。
 :::

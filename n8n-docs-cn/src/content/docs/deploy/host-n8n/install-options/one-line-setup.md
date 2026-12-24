@@ -12,8 +12,8 @@ description: "使用一行命令从命令行安装 n8n。"
 
 它面向全新安装，不用于改造现有环境：
 
-* **已经在用自己的 Docker Compose 文件自托管？** 你不必切换到这个脚本，但可以从 [Docker Compose 搭建流程](/deploy/host-n8n/install-options/install-using-docker-compose/)中汲取灵感。
-* **当前用 npm 安装 n8n？** 从 n8n 3.0 起，n8n 只通过 Docker 分发。你现有的 npm 安装暂时还能继续用，但新的安装（以及未来的升级）应改用这种方式。
+* **已经在用自己的 Docker Compose 文件自托管**？ 你不必切换到这个脚本，但可以从 [Docker Compose 搭建流程](/deploy/host-n8n/install-options/install-using-docker-compose/)中汲取灵感。
+* **当前用 npm 安装 n8n**？ 从 n8n 3.0 起，n8n 只通过 Docker 分发。你现有的 npm 安装暂时还能继续用，但新的安装（以及未来的升级）应改用这种方式。
 
 ## 开始前的准备
 

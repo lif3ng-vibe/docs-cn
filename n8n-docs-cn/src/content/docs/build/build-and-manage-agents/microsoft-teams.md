@@ -1,169 +1,169 @@
 ---
-title: "Connect an agent to Microsoft Teams"
-description: "Connect an n8n agent to Microsoft Teams so people can chat with it in direct messages, team channels, and group chats. Covers how it works, where people can use it, how it listens, files, and limitati"
+title: "将智能体连接到 Microsoft Teams"
+description: "把 n8n 智能体连接到 Microsoft Teams，让人们可以在私聊、团队频道和群聊中与它对话。涵盖它的工作方式、使用场所、监听机制、文件处理和限制。"
 ---
 
 
-Connect an n8n agent to Microsoft Teams so people can chat with it in direct messages, team channels, and group chats. Covers how it works, where people can use it, how it listens, files, and limitati
+把 n8n 智能体连接到 Microsoft Teams，让人们可以在私聊、团队频道和群聊中与它对话。涵盖它的工作方式、使用场所、监听机制、文件处理和限制。
 
-The Microsoft Teams channel lets people chat with an n8n agent in Teams direct messages, team channels, and group chats.
+Microsoft Teams 渠道让人们可以在 Teams 私聊、团队频道和群聊中与 n8n 智能体对话。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-The Microsoft Teams channel is available on:
+Microsoft Teams 渠道在以下版本可用：
 
-* **n8n Cloud:** All plans from n8n 2.46.0
-* **Self-hosted:** All plans from n8n 2.46.0
+* **n8n Cloud**：自 n8n 2.46.0 起的所有套餐
+* **自托管**：自 n8n 2.46.0 起的所有套餐
   :::
 
 :::note
-**Preview status**
+**预览状态**
 
-The Microsoft Teams channel for agents is in Preview and may change in future releases. Avoid relying on it in production.
+智能体的 Microsoft Teams 渠道目前处于预览（Preview）阶段，未来版本可能发生变化。请避免在生产环境中依赖它。
 :::
 
-There are two ways to connect Teams:
+连接 Teams 有两种方式：
 
-* **Recommended setup:** you sign in with Microsoft and n8n creates the app registration, the Azure Bot, and the Teams app for you.
-* **Manual setup** (shown as **Use your own Microsoft app**): you create the app registration and the Azure Bot yourself, then give n8n the credential.
+* **推荐设置**：你用 Microsoft 账号登录，n8n 会替你创建应用注册、Azure Bot 和 Teams 应用。
+* **手动设置**（界面显示为**使用你自己的 Microsoft 应用**（Use your own Microsoft app））：你自己创建应用注册和 Azure Bot，然后把凭据交给 n8n。
 
-See [Set up the Teams channel](/build/build-and-manage-agents/microsoft-teams/set-up-the-teams-channel/) for the steps. Both setups end with the same result. The sections on where the agent works, how it listens, messages it sends on its own, files, and Microsoft Graph permissions apply to both.
+具体步骤参见[设置 Teams 渠道](/build/build-and-manage-agents/microsoft-teams/set-up-the-teams-channel/)。两种设置的最终结果相同。关于智能体的使用场所、监听机制、它主动发送的消息、文件以及 Microsoft Graph 权限的内容，对两者都适用。
 
-## How the Teams channel works
+## Teams 渠道如何工作
 
-A Teams agent has four components: three resources on the Microsoft side and one credential in n8n.
+一个 Teams 智能体有四个组成部分：Microsoft 侧的三个资源，以及 n8n 中的一个凭据。
 
-| Component                                        | What it does                                                                                                                   |
+| 组成部分                                        | 作用                                                                                                                   |
 | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
-| **Microsoft Entra app registration**             | Gives the bot its identity. It's a single-tenant app, so it only works in your organization.                                   |
-| **Azure Bot**                                    | Receives messages from Teams and forwards them to n8n. It uses the free F0 tier and has the Microsoft Teams channel turned on. |
-| **Teams app package**                            | A zip file with the app manifest and icons. People add this app in Teams to reach the agent.                                   |
-| **Microsoft Entra Service Principal credential** | Stores the tenant ID, client ID, and client secret of the app registration in n8n.                                             |
+| **Microsoft Entra 应用注册**（Microsoft Entra app registration）             | 赋予机器人身份。它是单租户应用，因此只在你的组织中可用。                                   |
+| **Azure Bot**                                    | 接收来自 Teams 的消息并转发给 n8n。它使用免费的 F0 层级，并已开启 Microsoft Teams 渠道。 |
+| **Teams 应用包**（Teams app package）                            | 一个包含应用清单和图标的 zip 文件。人们在 Teams 中添加这个应用即可访问智能体。                                   |
+| **Microsoft Entra Service Principal 凭据** | 在 n8n 中存储应用注册的租户 ID、客户端 ID 和客户端密钥（client secret）。                                             |
 
-When someone messages the agent in Teams:
+当有人在 Teams 中给智能体发消息时：
 
-1. Teams sends the message to the Azure Bot.
-2. The Azure Bot forwards it to your n8n instance.
-3. n8n runs the published version of the agent.
-4. The agent replies in the same chat or thread. While it works, Teams shows a typing indicator.
+1. Teams 把消息发送给 Azure Bot。
+2. Azure Bot 把它转发到你的 n8n 实例。
+3. n8n 运行智能体的已发布版本。
+4. 智能体在同一个聊天或会话串（thread）中回复。它处理期间，Teams 会显示"正在输入"指示器。
 
-Each thread is its own session, so the agent remembers earlier messages in the same thread. To start over, send `/new`. If a tool needs approval, the agent posts an approval card. In channels and group chats, only the person who has to answer sees the card.
+每个会话串都是独立的会话，因此智能体记得同一会话串中更早的消息。要重新开始，请发送 `/new`。如果某个工具需要审批，智能体会发出一张审批卡片。在频道和群聊中，只有需要作答的那个人能看到这张卡片。
 
 :::note
-**Publish the agent first**
+**先发布智能体**
 
-The Teams channel runs the published version of the agent. Until you publish the agent, it doesn't receive messages from Teams. You can set up the channel before you publish, and n8n connects it when you publish.
+Teams 渠道运行的是智能体的已发布版本。在发布智能体之前，它不会收到来自 Teams 的消息。你可以在发布之前先设置渠道，n8n 会在你发布时完成连接。
 :::
 
-## Where people can use the agent
+## 人们可以在哪里使用智能体
 
-In the **Choose where it works** step, you decide where people can reach the agent. Direct chat is always on. You can also turn on team channels, group chats, and whether the agent reads every message there.
+在**选择生效范围**（Choose where it works）步骤中，你决定人们可以在哪里访问智能体。私聊始终开启。你还可以开启团队频道、群聊，以及智能体是否读取那里的每一条消息。
 
-| Option                           | Where people use it                              | How a conversation starts                                   | Permission it adds                      | Who approves it                       |
+| 选项                           | 使用场所                              | 对话如何开始                                   | 新增的权限                      | 由谁批准                       |
 | -------------------------------- | ------------------------------------------------ | ----------------------------------------------------------- | --------------------------------------- | ------------------------------------- |
-| **Direct chat**                  | One-to-one chat with the agent                   | Open the app and send a message                             | None                                    | Nobody                                |
-| **Team channels**                | Channels in teams that added the app             | Add the app to a team, then @mention the agent in a channel | `ChannelMessage.Read.Group`             | The team owner, when adding the app   |
-| **Group and meeting chats**      | Group chats and meeting chats that added the app | Add the app to a chat, then @mention the agent              | `ChatMessage.Read.Chat`                 | The person adding the app to the chat |
-| **Read all channel messages**    | Team channels                                    | Any message in the channel                                  | None beyond **Team channels**           | The team owner, when adding the app   |
-| **Read all group-chat messages** | Group and meeting chats                          | Any message in the chat                                     | None beyond **Group and meeting chats** | The person adding the app to the chat |
+| **私聊**（Direct chat）                  | 与智能体一对一聊天                   | 打开应用并发送一条消息                             | 无                                    | 无需任何人                                |
+| **团队频道**（Team channels）                | 添加了该应用的团队中的频道             | 把应用添加到某个团队，然后在频道中 @提及 智能体 | `ChannelMessage.Read.Group`             | 添加应用时的团队所有者   |
+| **群聊和会议聊天**（Group and meeting chats）      | 添加了该应用的群聊和会议聊天 | 把应用添加到某个聊天，然后 @提及 智能体              | `ChatMessage.Read.Chat`                 | 把应用添加到聊天的人 |
+| **读取所有频道消息**（Read all channel messages）    | 团队频道                                    | 频道中的任意消息                                  | 除**团队频道**外无额外权限           | 添加应用时的团队所有者   |
+| **读取所有群聊消息**（Read all group-chat messages） | 群聊和会议聊天                          | 聊天中的任意消息                                     | 除**群聊和会议聊天**外无额外权限 | 把应用添加到聊天的人 |
 
-The permissions in this table are resource-specific consent (RSC) permissions. They're part of the app package and only apply to the team or chat that adds the app. They let the agent read messages and pasted images in that team or chat. They don't give access to anything else in your organization.
+表中的权限属于资源特定同意（resource-specific consent，RSC）权限。它们包含在应用包内，只对添加了该应用的团队或聊天生效。它们让智能体能够读取该团队或聊天中的消息和粘贴的图片，不会授予你组织中其他任何内容的访问权。
 
-The options are part of the app package. If you change them later, n8n builds a new package, and you have to upload or publish it again. See [Manage the Teams channel](/build/build-and-manage-agents/microsoft-teams/manage-the-teams-channel/).
+这些选项包含在应用包里。如果之后修改它们，n8n 会构建一个新的应用包，你必须重新上传或发布它。参见[管理 Teams 渠道](/build/build-and-manage-agents/microsoft-teams/manage-the-teams-channel/)。
 
-## How the agent listens in channels and group chats
+## 智能体在团队频道和群聊中如何监听
 
-In direct chats, every message runs the agent, and the reply appears word by word as the agent writes it.
+在私聊中，每条消息都会触发智能体运行，回复会随着智能体的书写逐字出现。
 
-In team channels and group chats, the agent can listen in two ways. The reply arrives as one message once the agent finishes.
+在团队频道和群聊中，智能体有两种监听方式。回复会在智能体完成后作为一条消息送达。
 
-### Mention only
+### 仅 @提及
 
-This is the default. The agent only reacts when someone @mentions it:
+这是默认方式。智能体只在有人 @提及 它时才作出反应：
 
-* When someone @mentions the agent, it joins the conversation. In a channel, it joins that one thread. In a group chat, it joins the whole chat.
-* After it joins, later messages in that thread or chat reach the agent, even without a mention.
-* Messages in threads or chats the agent hasn't joined don't reach it.
+* 有人 @提及 智能体时，它会加入该对话。在频道中，它加入那一个会话串。在群聊中，它加入整个聊天。
+* 加入之后，该会话串或聊天中后续的消息都会到达智能体，即使没有 @提及。
+* 智能体尚未加入的会话串或聊天中的消息不会到达它。
 
-### Read all messages
+### 读取所有消息
 
-When you turn on **Read all channel messages** or **Read all group-chat messages**:
+当你开启**读取所有频道消息**或**读取所有群聊消息**时：
 
-* The agent runs on every message in the channel or chat, without an @mention.
-* The agent decides for itself whether to reply. It can stay silent when a message isn't meant for it.
-* Every message uses model credits, even when the agent doesn't reply.
-* n8n ignores messages that other bots send.
+* 智能体会对频道或聊天中的每一条消息运行，无需 @提及。
+* 智能体自行决定是否回复。当某条消息与它无关时，它可以保持沉默。
+* 每条消息都消耗模型额度，即使智能体不回复。
+* n8n 会忽略其他机器人发送的消息。
 
-Keep the default when people ask the agent for help directly. Turn on the read-all options when the agent needs to follow the whole conversation, for example to answer questions nobody addressed to it. In busy channels, this uses a lot of model credits.
+当人们会直接向智能体求助时，保持默认即可。当智能体需要跟进整段对话（例如回答没有人向它提出的问题）时，开启读取全部选项。在繁忙的频道里，这会消耗大量模型额度。
 
-## Messages the agent sends on its own
+## 智能体主动发送的消息
 
-The agent doesn't only reply. It can also start a conversation, for example from a scheduled task like "Send <anna@example.com> the Monday summary":
+智能体不只是回复。它也可以主动开启对话，例如来自"把周一总结发给 <anna@example.com>"这样的定时任务：
 
-* **Direct messages:** the agent sends a direct message to a person. The person must have added the app in Teams first.
-* **Channel and group chat posts:** the agent starts a new post in a team channel or group chat. The app must already be in that team or chat.
+* **私信**：智能体给某个人发送一条私信。该人必须先在 Teams 中添加了这个应用。
+* **频道和群聊发帖**：智能体在某个团队频道或群聊中开启一个新帖子。该应用必须已经在那个团队或聊天中。
 
-To reach someone, the agent needs their Teams ID or the ID of the channel. It can look them up for you:
+要联系某人，智能体需要对方的 Teams ID 或频道的 ID。它可以替你查询：
 
-* By email: the agent finds a person from their email address. This needs `User.ReadBasic.All`.
-* By name: the agent finds a channel from the team and channel name, for example "Marketing General". This needs `Team.ReadBasic.All` and `Channel.ReadBasic.All`.
+* 按电子邮箱：智能体根据邮箱地址找到一个人。这需要 `User.ReadBasic.All`。
+* 按名称：智能体根据团队和频道名称找到频道，例如 "Marketing General"。这需要 `Team.ReadBasic.All` 和 `Channel.ReadBasic.All`。
 
-An administrator approves these permissions together with file access. See [Microsoft Graph permissions](/build/build-and-manage-agents/microsoft-teams/set-up-the-teams-channel/#microsoft-graph-permissions). Without them, the agent can still reach a channel once someone has @mentioned it there, or a person whose Teams ID it already knows.
+管理员会在批准文件访问权限的同时批准这些权限。参见 [Microsoft Graph 权限](/build/build-and-manage-agents/microsoft-teams/set-up-the-teams-channel/#microsoft-graph-权限)。没有这些权限时，只要有人曾在某个频道 @提及 过智能体，或智能体已经知道某人的 Teams ID，它仍然可以联系到该频道或该人。
 
-## Files and file permissions
+## 文件与文件权限
 
-People can attach files to their messages, and the agent receives them along with the text. Each file can be up to 10 MB, and a message can have up to 10 files. If n8n can't read a file, the agent still gets the message.
+人们可以在消息中附加文件，智能体会连同文本一起收到它们。每个文件最大 10 MB，一条消息最多 10 个文件。如果 n8n 无法读取某个文件，智能体仍然会收到这条消息。
 
-How files reach the agent depends on where people send them.
+文件如何到达智能体，取决于人们把它发在哪里。
 
-### Files in direct messages
+### 私聊中的文件
 
-In direct chats, Teams sends files with the message itself. You don't need any extra permission.
+在私聊中，Teams 会把文件随消息一起发送。你不需要任何额外权限。
 
-### Files in channels and group chats
+### 频道和群聊中的文件
 
-In team channels and group chats, Teams doesn't include files in the message. n8n reads the message again through Microsoft Graph to find them:
+在团队频道和群聊中，Teams 不会把文件包含在消息里。n8n 会通过 Microsoft Graph 重新读取这条消息来找到它们：
 
-* **Pasted images** work with the RSC permission the app already has (`ChannelMessage.Read.Group` or `ChatMessage.Read.Chat`, see [Where people can use the agent](#where-people-can-use-the-agent)). You don't need anything else.
-* **Attached files** are stored in SharePoint or OneDrive. To download them, the app registration needs the Microsoft Graph **application** permission `Files.Read.All`, with admin consent. See [Microsoft Graph permissions](/build/build-and-manage-agents/microsoft-teams/set-up-the-teams-channel/#microsoft-graph-permissions).
+* **粘贴的图片**依靠应用已有的 RSC 权限（`ChannelMessage.Read.Group` 或 `ChatMessage.Read.Chat`，参见[人们可以在哪里使用智能体](#人们可以在哪里使用智能体)）即可工作。你不需要其他任何东西。
+* **附加的文件**存储在 SharePoint 或 OneDrive 中。要下载它们，应用注册需要 Microsoft Graph 的**应用程序**（application）权限 `Files.Read.All`，并经管理员同意。参见 [Microsoft Graph 权限](/build/build-and-manage-agents/microsoft-teams/set-up-the-teams-channel/#microsoft-graph-权限)。
 
-Even with `Files.Read.All`, n8n only downloads a file if one of these is true:
+即使有 `Files.Read.All`，也只有满足以下条件之一时 n8n 才会下载文件：
 
-* The file is in the channel's **Files** folder.
-* The file is in the OneDrive of the person who sent the message.
+* 文件位于频道的**文件**（Files）文件夹中。
+* 文件位于消息发送者的 OneDrive 中。
 
-This keeps the agent from opening files that aren't part of the conversation.
+这可以防止智能体打开与对话无关的文件。
 
-### When the agent can't read a file
+### 智能体无法读取文件时
 
-If n8n can't download a file, it tells the agent why, so the agent can explain it to the person who sent it:
+如果 n8n 无法下载某个文件，它会告诉智能体原因，让智能体向发送者解释：
 
-| Reason                                                              | What to do                                                                                                                                                                            |
+| 原因                                                              | 处理方法                                                                                                                                                                            |
 | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| No administrator has approved the permissions yet                   | Approve them as described in [Approve access](/build/build-and-manage-agents/microsoft-teams/set-up-the-teams-channel/#approve-access), then wait up to an hour. |
-| The app in Teams is missing a permission                            | Upload or publish the latest app package. Older packages may not have the RSC permissions.                                                                                            |
-| The file isn't in the channel's files and the sender doesn't own it | Ask the person to share the file in the channel or from their own OneDrive.                                                                                                           |
+| 还没有管理员批准这些权限                   | 按照[批准访问](/build/build-and-manage-agents/microsoft-teams/set-up-the-teams-channel/#批准访问)中的说明批准它们，然后等待最多一小时。 |
+| Teams 中的应用缺少某个权限                            | 上传或发布最新的应用包。较旧的包可能没有那些 RSC 权限。                                                                                            |
+| 文件不在频道的文件中，发送者也不是它的所有者 | 请对方把文件共享到频道中，或从他们自己的 OneDrive 共享。                                                                                                           |
 
-## Limitations
+## 限制
 
-* The Teams channel only works in the global Microsoft cloud. Sovereign clouds aren't supported.
-* The bot credential must use a client secret. Certificate authentication isn't supported.
-* Each credential can connect only one agent to Teams, and each agent has one Teams connection.
-* When the agent looks for channels by name, it searches up to 50 teams.
-* The recommended setup always creates the bot in the `n8n-agents` resource group in West Europe.
-* Files can be up to 10 MB each, with up to 10 files per message.
-* Episodic memory doesn't apply to Teams conversations yet. The agent remembers earlier messages in the same thread, but not context from other threads or chats.
+* Teams 渠道只在 Microsoft 全球云中工作。不支持主权云（sovereign clouds）。
+* 机器人凭据必须使用客户端密钥。不支持证书认证。
+* 每个凭据只能把一个智能体连接到 Teams，每个智能体只有一个 Teams 连接。
+* 智能体按名称查找频道时，最多搜索 50 个团队。
+* 推荐设置始终在西欧（West Europe）的 `n8n-agents` 资源组中创建机器人。
+* 每个文件最大 10 MB，每条消息最多 10 个文件。
+* 情景记忆尚不适用于 Teams 对话。智能体记得同一会话串中更早的消息，但不记得来自其他会话串或聊天的上下文。
 
-## In this section
+## 本节内容
 
-* [Set up the Teams channel](/build/build-and-manage-agents/microsoft-teams/set-up-the-teams-channel/): connect an agent to Teams with the recommended or manual setup, and approve Microsoft Graph permissions.
-* [Manage the Teams channel](/build/build-and-manage-agents/microsoft-teams/manage-the-teams-channel/): publish or upload the app, update it, renew the client secret, disconnect Teams, and fix common problems.
+* [设置 Teams 渠道](/build/build-and-manage-agents/microsoft-teams/set-up-the-teams-channel/)：用推荐设置或手动设置把智能体连接到 Teams，并批准 Microsoft Graph 权限。
+* [管理 Teams 渠道](/build/build-and-manage-agents/microsoft-teams/manage-the-teams-channel/)：发布或上传应用、更新应用、续期客户端密钥、断开 Teams，以及修复常见问题。
 
-## Related resources
+## 相关资源
 
-* [Build and manage agents](/build/build-and-manage-agents/)
-* [Guardrails and approvals](/build/build-and-manage-agents/guardrails-and-approvals/)
-* [Connect an agent to WhatsApp](/build/build-and-manage-agents/whatsapp/)
-* [Connect an agent to your app with the API channel](/build/build-and-manage-agents/api/)
+* [构建并管理智能体](/build/build-and-manage-agents/)
+* [护栏与审批](/build/build-and-manage-agents/guardrails-and-approvals/)
+* [将智能体连接到 WhatsApp](/build/build-and-manage-agents/whatsapp/)
+* [通过 API 渠道将智能体连接到你的应用](/build/build-and-manage-agents/api/)
 

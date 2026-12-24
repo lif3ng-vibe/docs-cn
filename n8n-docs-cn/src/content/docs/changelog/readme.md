@@ -46,7 +46,7 @@ To connect an agent to Teams:
 2. Select **Sign in with Microsoft** with your work or school account and follow the steps. The Azure Bot is created in an Azure subscription you choose, so there's nothing to configure in Azure by hand. A Microsoft administrator needs to approve n8n once.
 
 :::note
-If you don't see the sign-in option, for example on a self-hosted instance where it hasn't been configured, or if your organization blocks it, select **Use your own Microsoft app** and [enter your app details](/build/build-and-manage-agents/microsoft-teams/set-up-the-teams-channel/#manual-setup).
+If you don't see the sign-in option, for example on a self-hosted instance where it hasn't been configured, or if your organization blocks it, select **Use your own Microsoft app** and [enter your app details](/build/build-and-manage-agents/microsoft-teams/set-up-the-teams-channel/#手动设置).
 :::
 
 3. Select where the agent works. Direct messages are on by default. Channels and group chats are opt-in, and for each you choose whether the agent answers only when mentioned or listens in and replies when it's relevant.
@@ -266,7 +266,7 @@ You can now set a Slack agent to reply only when someone @mentions it. Until now
 Agents are in [Preview](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed) and may change. Avoid relying on them in production.
 :::
 
-Learn more in [Reach agents from other places](/build/build-and-manage-agents/#reach-agents-from-other-places).
+Learn more in [Reach agents from other places](/build/build-and-manage-agents/#从其他地方访问智能体).
 
 ## Reply with Chat nodes in embedded chat
 
@@ -358,7 +358,7 @@ Existing tools keep working, because inputs default to the agent filling them. T
 Agents are in [Preview](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed) and may change. Avoid relying on them in production.
 :::
 
-Learn more in [Add tools](/build/build-and-manage-agents/#add-tools).
+Learn more in [Add tools](/build/build-and-manage-agents/#添加工具).
 
 ## Control which nodes users can add and run, per instance or per project
 
@@ -424,7 +424,7 @@ One turn with an agent counts as one execution. Calls to workflow tools and sub-
 Agents are in Preview. They can make mistakes, and their behavior may change while they're in development. Test before you publish, and require approval on tools that write to your systems.
 :::
 
-Learn more in [Build and manage agents](/build/build-and-manage-agents/) and the [launch blog post](https://blog.n8n.io/introducing-n8n-agents/). On self-hosted n8n, agents need some extra setup from n8n 2.32.3: refer to [Self-hosted](/build/build-and-manage-agents/#self-hosted).
+Learn more in [Build and manage agents](/build/build-and-manage-agents/) and the [launch blog post](https://blog.n8n.io/introducing-n8n-agents/). On self-hosted n8n, agents need some extra setup from n8n 2.32.3: refer to [Self-hosted](/build/build-and-manage-agents/#自托管).
 
 :::note
 **Availability:** All plans. On Enterprise, agents are in Preview, with additional governance features on the way.

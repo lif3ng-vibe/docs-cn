@@ -75,7 +75,7 @@ description: "管理实例级安全策略，包括 MFA 强制执行和个人空�
 
 ### 发布工作流 <a id="publishing-workflows"></a>
 
-控制用户能否从个人空间发布工作流使其可被执行。同一设置也控制从个人空间发布[智能体](/build/build-and-manage-agents/#publish-an-agent)。
+控制用户能否从个人空间发布工作流使其可被执行。同一设置也控制从个人空间发布[智能体](/build/build-and-manage-agents/#发布智能体)。
 
 管理发布：
 

@@ -104,7 +104,7 @@ AI 链（chain）按固定顺序调用 LLM 和其他组件。与智能体不同�
 
 #### 知识库（n8n）
 
-知识库（knowledge base）是一组文件，[智能体](#智能体n8n)在回答时可以搜索并读取它们作为上下文。你把文件上传给智能体，例如 CSV、PDF、Markdown 和文本文件。知识库在 n8n Cloud 上可用，在自托管实例上处于 Preview 阶段。了解更多：[构建和管理智能体](/build/build-and-manage-agents/#upload-knowledge)。
+知识库（knowledge base）是一组文件，[智能体](#智能体n8n)在回答时可以搜索并读取它们作为上下文。你把文件上传给智能体，例如 CSV、PDF、Markdown 和文本文件。知识库在 n8n Cloud 上可用，在自托管实例上处于 Preview 阶段。了解更多：[构建和管理智能体](/build/build-and-manage-agents/#上传知识)。
 
 #### Model Context Protocol（MCP）
 
@@ -129,7 +129,7 @@ n8n Assistant 是 n8n 中基于聊天的助手，帮你用自然语言创建、�
 
 #### 子智能体（n8n）
 
-子智能体（sub-agent）是一个已发布的智能体，其他智能体可以把工作交给它。当一项任务有多个独立部分、而专门的智能体能更好地处理每个部分时，就使用子智能体。了解更多：[构建和管理智能体](/build/build-and-manage-agents/#add-sub-agents)。
+子智能体（sub-agent）是一个已发布的智能体，其他智能体可以把工作交给它。当一项任务有多个独立部分、而专门的智能体能更好地处理每个部分时，就使用子智能体。了解更多：[构建和管理智能体](/build/build-and-manage-agents/#添加子智能体)。
 
 #### 子节点（n8n） <a id="sub-node-n8n"></a>
 
@@ -137,7 +137,7 @@ n8n 集群节点由一个或多个连接到根节点的子节点（sub-node）�
 
 #### 工具审批（n8n）
 
-工具审批（tool approval）是对 AI 工具调用的一种人在回路检查。对于敏感工具，智能体会暂停并等待某人批准或拒绝该调用，然后工具才会运行。了解更多：[构建和管理智能体](/build/build-and-manage-agents/#approve-tool-calls)和[AI 工具调用中的人在回路](/build/integrate-ai/ai-examples/human-in-the-loop-for-tools/)。
+工具审批（tool approval）是对 AI 工具调用的一种人在回路检查。对于敏感工具，智能体会暂停并等待某人批准或拒绝该调用，然后工具才会运行。了解更多：[构建和管理智能体](/build/build-and-manage-agents/#批准工具调用)和[AI 工具调用中的人在回路](/build/integrate-ai/ai-examples/human-in-the-loop-for-tools/)。
 
 ### 组织、运行与发布
 

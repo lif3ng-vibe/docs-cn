@@ -1,54 +1,53 @@
 ---
-title: "Output to the browser console"
-description: "How to use console.log() or print()"
+title: "输出到浏览器控制台"
+description: "如何使用 console.log() 或 print()"
 ---
 
 
-How to use console.log() or print()
+如何使用 console.log() 或 print()
 
-You can use `console.log()` or `print()` in the Code node to help when writing and debugging your code.
+你可以在 Code 节点中使用 `console.log()` 或 `print()`，帮助编写和调试代码。
 
-For help opening your browser console, refer to [this guide by Balsamiq](https://balsamiq.com/support/faqs/browserconsole/).
+关于如何打开浏览器控制台，请参阅 [Balsamiq 的这篇指南](https://balsamiq.com/support/faqs/browserconsole/)。
 
-## console.log (JavaScript) <a id="consolelog-javascript"></a>
+## console.log（JavaScript） <a id="consolelog-javascript"></a>
 
-For technical information on `console.log()`, refer to the [MDN developer docs](https://developer.mozilla.org/en-US/docs/Web/API/Console/log).
+关于 `console.log()` 的技术细节，请参阅 [MDN 开发者文档](https://developer.mozilla.org/en-US/docs/Web/API/Console/log)。
 
-For example, copy the following code into a Code node, then open your console and run the node:
+例如，把下面的代码复制进一个 Code 节点，然后打开控制台并运行该节点：
 
 ```js
 let a = "apple";
 console.log(a);
 ```
 
-## print (Python) <a id="print-python"></a>
+## print（Python） <a id="print-python"></a>
 
-For technical information on `print()`, refer to the [Real Python's guide](https://realpython.com/python-print/).
+关于 `print()` 的技术细节，请参阅 [Real Python 的指南](https://realpython.com/python-print/)。
 
-For example, set your Code node **Language** to **Python**, copy the following code into the node, then open your console and run the node:
+例如，将 Code 节点的 **Language**（语言）设为 **Python**，把下面的代码复制进节点，然后打开控制台并运行该节点：
 
 ```python
 a = "apple"
 print(a)
 ```
 
-### Printing node data <a id="printing-node-data"></a>
+### 打印节点数据 <a id="printing-node-data"></a>
 
-`_items` and `_item` are standard Python objects, so you can print them directly:
+`_items` 和 `_item` 是标准的 Python 对象，所以可以直接打印：
 
 ```python
 print(_items)
 ```
 
 :::note
-**`type()` isn't available**
+**`type()` 不可用**
 
-The Python Code node denies some built-in functions by default, including `type()`. Refer to [task runners environment variables](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/task-runners/) for the full list and how to change it when self-hosting.
+Python Code 节点默认禁用了一些内置函数，其中包括 `type()`。完整列表以及自托管时如何修改，请参阅[任务运行器环境变量](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/task-runners/)。
 :::
 
-## Related resources
+## 相关资源
 
-* [Code node cookbook](/build/code-in-n8n/cookbook/code-node/)
-* [Get number of items returned by last node](/build/code-in-n8n/cookbook/code-node/get-number-of-items-returned-by-last-node/)
-* [Get the binary data buffer](/build/code-in-n8n/cookbook/code-node/get-the-binary-data-buffer/)
-
+* [Code 节点 Cookbook](/build/code-in-n8n/cookbook/code-node/)
+* [获取上一个节点返回的条目数量](/build/code-in-n8n/cookbook/code-node/get-number-of-items-returned-by-last-node/)
+* [获取二进制数据缓冲区](/build/code-in-n8n/cookbook/code-node/get-the-binary-data-buffer/)

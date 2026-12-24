@@ -1,364 +1,364 @@
 ---
-title: "Build and manage agents"
-description: "Build agents in n8n alongside your workflows, publish them,  and let people reach them through chat, channels, and schedules."
+title: "构建并管理智能体"
+description: "在 n8n 中与工作流一起构建智能体，发布它们，并让人们通过聊天、渠道和定时任务访问它们。"
 ---
 
 
-Build agents in n8n alongside your workflows, publish them,  and let people reach them through chat, channels, and schedules.
+在 n8n 中与工作流一起构建智能体，发布它们，并让人们通过聊天、渠道和定时任务访问它们。
 
-An agent is an autonomous assistant you build in n8n. Each agent has a language model, instructions, and capabilities you configure, like tools, skills, and access to your knowledge base. Agents live alongside your workflows as first-class artifacts in your project. Use an agent when work is too open-ended for a fixed workflow, and you need an assistant that can reason about requests, pick the right tools, and adapt to responses.
+智能体（AI agent）是你在 n8n 中构建的自主助手。每个智能体都有一个语言模型、一组指令，以及你配置的各项能力，例如工具、技能和对知识库的访问。智能体作为一等公民与你的工作流一起存放在项目中。当工作过于开放、固定工作流难以胜任，而你需要一个能对请求进行推理、挑选合适工具并根据响应随机应变的助手时，就使用智能体。
 
-If it's your first time building an agent, try the [Build your first agent](/build-your-first-agent/) quickstart.
+如果你是第一次构建智能体，请试试[构建你的第一个智能体](/build-your-first-agent/)快速开始。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Agents are available on:
+智能体在以下套餐上可用：
 
-* **n8n Cloud:** All plans
-* **Self-hosted:** All plans from n8n 2.32.3. See [Self-hosted](#self-hosted) for setup details.
+* **n8n Cloud**：所有套餐
+* **自托管**：自 n8n 2.32.3 起的所有套餐。设置细节参见[自托管](#自托管)。
   :::
 
 :::note
-**Preview status**
+**预览状态**
 
-Agents are in Preview. They can make mistakes, and their behavior may change while the feature is in development. On self-hosted, knowledge bases are also in Preview.
+智能体目前处于预览（Preview）阶段。它们可能出错，在功能开发期间其行为也可能变化。在自托管版本上，知识库同样处于预览阶段。
 :::
 
-### Enable or disable agents
+### 启用或禁用智能体
 
-Agents are on by default on all plans, including Enterprise. Instance owners and admins can change this setting for the whole instance:
+所有套餐（包括企业版）默认开启智能体。实例所有者和管理员可以为整个实例修改这一设置：
 
-1. Open **Instance settings > Agents**.
-2. Turn **Enable Agents** on or off.
+1. 打开**实例设置 > 智能体**（Instance Settings > Agents）。
+2. 开启或关闭**启用智能体**（Enable Agents）。
 
-n8n saves your choice across restarts and license changes. The setting is separate from the n8n Assistant setting.
+n8n 会跨重启和许可证变更保留你的选择。该设置独立于 n8n Assistant 设置。
 
-When you turn agents off:
+关闭智能体后：
 
-* Users can't create agents. New runs can't start from Preview, chat, schedules, channels, MCP, evaluations, or the **Message an Agent** node.
-* Active runs can finish, including runs waiting for approval.
-* n8n cancels queued messages for future runs. They don't run after you enable agents again.
-* n8n keeps saved agents and session history. You can access them again after you enable agents.
+* 用户无法创建智能体。新的运行无法从预览、聊天、定时任务、渠道、MCP、评估或 **Message an Agent** 节点启动。
+* 正在进行的运行可以完成，包括等待审批的运行。
+* n8n 会取消为未来运行排队的消息。重新启用智能体后，这些消息也不会再运行。
+* n8n 会保留已保存的智能体和会话历史。重新启用智能体后你可以再次访问它们。
 
-Schedules stay saved. They can trigger new runs again after you enable agents. n8n doesn't replay schedule triggers that occurred while agents was off.
+定时任务会保留保存。重新启用智能体后，它们可以再次触发新的运行。n8n 不会重放智能体关闭期间发生的定时触发。
 
-This setting doesn't affect the **AI Agent** workflow node.
+此设置不影响 **AI Agent** 工作流节点。
 
-### Configure the shared sandbox
+### 配置共享沙箱
 
-Agents and n8n Assistant share the same sandbox connection. Changes apply to both features. You can configure the connection while either feature is off.
+智能体和 n8n Assistant 共享同一个沙箱连接。变更会同时作用于两个功能。你可以在任一功能关闭时配置该连接。
 
-On self-hosted instances, an instance owner or admin can configure the connection:
+在自托管实例上，实例所有者或管理员可以配置该连接：
 
-1. Open **Instance settings > Agents**.
-2. Under **Shared sandbox**, select **Add sandbox**. To edit an existing connection, select the **Code sandbox** row.
-3. Choose a sandbox provider and enter its connection details.
-4. Select **Save**. n8n checks the connection before saving it.
+1. 打开**实例设置 > 智能体**。
+2. 在**共享沙箱**（Shared sandbox）下方，选择**添加沙箱**（Add sandbox）。要编辑已有连接，请选择**代码沙箱**（Code sandbox）那一行。
+3. 选择一个沙箱提供商并输入其连接信息。
+4. 选择**保存**（Save）。n8n 会在保存前检查该连接。
 
-n8n Cloud manages the sandbox connection. If environment variables configure a self-hosted connection, the page shows **Found in server configuration** without edit controls. If that connection is configured but the sandbox is off, select **Enable sandbox**.
+n8n Cloud 代管沙箱连接。如果连接由环境变量配置，页面会显示 **Found in server configuration**（在服务器配置中找到），且没有编辑控件。如果该连接已配置但沙箱处于关闭状态，请选择**启用沙箱**（Enable sandbox）。
 
-For environment variables and module requirements, see [Enable agents on self-hosted n8n](/deploy/host-n8n/configure-n8n/set-up-n8n-assistant/#启用智能体).
+环境变量和模块要求请参见[在自托管 n8n 上启用智能体](/deploy/host-n8n/configure-n8n/set-up-n8n-assistant/#启用智能体)。
 
-### Video: how agents fit with workflows and AI
+### 视频：智能体如何与工作流和 AI 配合
 
-Agents, fixed workflows, and workflows that use AI for specific steps each suit different kinds of work. Watch how the three compare, and how they work together in production-ready systems.
+智能体、固定工作流，以及在特定步骤中使用 AI 的工作流，各自适合不同的工作类型。看看这三者如何比较，以及它们如何在可用于生产的系统中协同工作。
 
-[▶ Embedded video / content](https://www.youtube.com/embed/P5x0nsY8hCg)
+[▶ 嵌入视频 / 内容](https://www.youtube.com/embed/P5x0nsY8hCg)
 
-### What you can build with agents
+### 用智能体可以构建什么
 
-Use agents to answer questions using your uploaded files and connected services, take actions in tools like Slack, Google Sheets, or Linear, and trigger or coordinate workflows to complete larger tasks. Agents can also delegate to other agents and run on a schedule. See [Sub-agents](#add-sub-agents) and [Schedules](#run-agents-on-a-schedule) below.
+使用智能体可以：基于你上传的文件和已连接的服务回答问题；在 Slack、Google Sheets 或 Linear 等工具中执行操作；触发或协调工作流来完成更大的任务。智能体还可以把工作委托给其他智能体，并按定时任务运行。参见下文的[子智能体](#添加子智能体)和[定时任务](#按计划运行智能体)。
 
-### How agents work
+### 智能体如何工作
 
-An agent runs a reasoning loop. When you send it a message, or a schedule triggers it, the agent reads your instructions, looks at the request, and decides what to do next: call a tool, search your knowledge base, hand off to another agent, or ask a follow-up question. It repeats this loop until it produces a final response.
+智能体运行一个推理循环。当你向它发送一条消息，或定时任务触发它时，智能体会读取你的指令，查看请求，并决定下一步做什么：调用某个工具、搜索你的知识库、交接给另一个智能体，或提出后续问题。它不断重复这个循环，直到给出最终回复。
 
-Each conversation with an agent is a **session**, which n8n stores so you can resume it later and so the agent can recall context through memory.
+与智能体的每次对话都是一个**会话**（session），n8n 会保存它，以便你日后继续这段对话，也让智能体能通过记忆回忆上下文。
 
-### Parts of an agent
+### 智能体的组成部分
 
-Configure these parts of an agent in the Agent Builder:
+在智能体构建器（Agent Builder）中配置智能体的这些部分：
 
-| Part               | What it does                                                                                                                                                                                     |
+| 部分               | 作用                                                                                                                                                                                     |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Model**          | The language model that reasons and generates responses. Choose a provider and model when you set up the agent.                                                                                  |
-| **Instructions**   | The system prompt that describes the agent's role, tone, and constraints.                                                                                                                        |
-| **Tools**          | Actions the agent can take: workflows, custom code, built-in n8n integrations, and [MCP servers](/build/integrate-ai/mcp-servers/).                                         |
-| **Guardrails**     | Checks on what the agent receives, sends, and passes to tools, with spend limits. See [Guardrails and approvals](/build/build-and-manage-agents/guardrails-and-approvals/). |
-| **Web search**     | Lets the agent search the web for current information, using the model's native search tool or a fallback service.                                                                               |
-| **Skills**         | Reusable instructions, with optional reference files, for a specific task.                                                                                                                       |
-| **Channels**       | Places people can reach the agent, like Slack, Telegram, or Linear.                                                                                                                              |
-| **Schedules**      | Tasks the agent runs on a recurring basis once published.                                                                                                                                        |
-| **Sub-agents**     | Other published agents this agent can delegate work to.                                                                                                                                          |
-| **Knowledge base** | Files the agent can search and read for context (n8n Cloud, or self-hosted in Preview with a configured sandbox).                                                                                |
-| **Collections**    | Sets of files that several agents in the same project can search and read.                                                                                                                       |
-| **Memory**         | Session memory keeps the current conversation. Episodic memory recalls context from earlier sessions.                                                                                            |
+| **模型**（Model）          | 负责推理并生成回复的语言模型。你在设置智能体时选择提供商和模型。                                                                                  |
+| **指令**（Instructions）   | 描述智能体的角色、语气和约束的系统提示词。                                                                                                                        |
+| **工具**（Tools）          | 智能体可以执行的操作：工作流、自定义代码、n8n 内置集成，以及 [MCP 服务器](/build/integrate-ai/mcp-servers/)。                                         |
+| **护栏**（Guardrails）     | 对智能体接收、发送以及传给工具的内容进行检查，并带支出限额。参见[护栏与审批](/build/build-and-manage-agents/guardrails-and-approvals/)。 |
+| **网页搜索**（Web search）     | 让智能体搜索网络以获取最新信息，使用模型自带的原生搜索工具或一个回退服务。                                                                               |
+| **技能**（Skills）         | 针对特定任务的可复用指令，可附带参考文件。                                                                                                                       |
+| **渠道**（Channels）       | 人们可以访问智能体的场所，例如 Slack、Telegram 或 Linear。                                                                                                                              |
+| **定时任务**（Schedules）      | 智能体发布后定期执行的任务。                                                                                                                                        |
+| **子智能体**（Sub-agents）     | 该智能体可以把工作委托给的其他已发布智能体。                                                                                                                                          |
+| **知识库**（Knowledge base） | 智能体可以搜索和阅读以获取上下文的文件（n8n Cloud，或处于预览阶段且已配置沙箱的自托管版本）。                                                                                |
+| **集合**（Collections）    | 同一项目中多个智能体可以搜索和阅读的文件集合。                                                                                                                       |
+| **记忆**（Memory）         | 会话记忆保存当前对话。情景记忆（episodic memory）从更早的会话中回忆上下文。                                                                                            |
 
-Model, Instructions, Tools, Skills, Knowledge, Memory, and Sub-agents are configured while building the agent. Channels and Schedules take effect once you publish.
+模型、指令、工具、技能、知识、记忆和子智能体在构建智能体时配置。渠道和定时任务在你发布后生效。
 
-### Draft and published versions
+### 草稿与已发布版本
 
-Every agent has a **draft** version and, once you're ready, a published version. The draft is where you make changes; n8n saves them automatically. The published version is what runs when someone chats with the agent, a channel triggers it, or a schedule fires.
+每个智能体都有一个**草稿**（draft）版本，准备好之后还有一个已发布版本。草稿是你进行修改的地方；n8n 会自动保存这些修改。已发布版本则是有人与智能体聊天、某个渠道触发它或定时任务触发时运行的版本。
 
-Publishing takes a snapshot of the draft, so the running agent doesn't change while you edit. Every publish adds a version to the publish history, and you can restore or revert to an earlier version at any time.
+发布会对草稿做一个快照，因此你编辑时运行中的智能体不会改变。每次发布都会向发布历史添加一个版本，你可以随时恢复或回退到较早的版本。
 
-### Build an agent
+### 构建智能体
 
-Build agents in the Agent Builder. Start with a name and a model, add instructions, then attach the tools, skills, knowledge, memory, and sub-agents the agent needs. n8n saves your changes to the draft automatically.
+在智能体构建器中构建智能体。先起一个名字并选择模型，添加指令，然后挂上该智能体需要的工具、技能、知识、记忆和子智能体。n8n 会自动把你的修改保存到草稿。
 
-#### Create the agent
+#### 创建智能体
 
-1. Select your project from the left menu. Then navigate to the **Agents** tab.
-2. Select **Create Agent**. n8n opens the Agent Builder with a blank draft.
-3. In the **Agent** tab, enter a name for the agent. Use the icon picker to change the icon.
-
-:::note
-**Use n8n Assistant**
-
-Describe what you want the agent to do to the [n8n Assistant](/build/ways-of-building-workflows/n8n-assistant/). It suggests instructions, tools, and skills to add. Refine the suggestions in the Agent Builder as you go.
-:::
-
-#### Choose a model
-
-In the **Agent** tab, open the Model field and pick a provider and model. If the provider needs credentials, follow the prompt to add them.
-
-#### Write instructions
-
-In the **Instructions** field, describe the agent's role, its tone and response format, what it should and shouldn't do, and which tools or skills it should prefer for common tasks.
-
-Keep instructions specific; if the agent doesn't behave as expected, refine the instructions first before adding more tools.
-
-#### Add tools
-
-In the **Tools** section, select **Add tool** and pick from built-in tools (n8n integrations like Slack or Google Sheets), workflows in the same project, custom tools defined by a JSON schema, or external tools using [MCP servers](/build/integrate-ai/mcp-servers/).
-
-The agent decides which tool to use based on your instructions and the task, using the credentials you attach when you add the tool. For sensitive tools, you can require approval before the agent runs them. See [Approve tool calls](#approve-tool-calls).
-
-#### Enable web search
-
-In the **Capabilities** section enable **Web search** to let the agent look up current information such as prices, docs, and news without adding a tool yourself.
-
-* If the model you chose offers its own native web search tool, the agent uses it directly.
-* If it doesn't, choose [Brave Search](/integrations/builtin/credentials/bravesearch/) or a self-hosted [SearXNG](/integrations/builtin/credentials/searxng/) instance as the fallback, and add credentials for whichever one you pick.
-
-#### Bundle capabilities with skills
-
-A skill is a set of instructions, with optional reference files, for a specific task. Use skills when the agent handles several distinct tasks, each with its own steps. You can share a skill across multiple agents, both within n8n and externally.
-
-To add a skill:
-
-1. Open the **Skills** section and select **Add skill**.
-2. Search for an existing skill and select it, or select **Create skill** to write a new one.
-
-The agent picks the right skill based on the skill's description and the current request. To create, import, and manage skills, see [Skills](/build/agentic-context-management/skills/).
-
-#### Upload knowledge
-
-Add files the agent can search and read from the **Knowledge** tab. Supported file types: csv, pdf, markdown, txt.
+1. 从左侧菜单选择你的项目。然后进入**智能体**（Agents）标签页。
+2. 选择**创建智能体**（Create Agent）。n8n 会打开智能体构建器，并带有一份空白草稿。
+3. 在**智能体**标签页中，为智能体输入名称。可以使用图标选择器更换图标。
 
 :::note
-**Feature availability**
+**使用 n8n Assistant**
 
-Knowledge bases are available on n8n Cloud. On self-hosted, they need a configured sandbox. See [Self-hosted](#self-hosted).
+向 [n8n Assistant](/build/ways-of-building-workflows/n8n-assistant/) 描述你想让智能体做什么。它会建议要添加的指令、工具和技能。你可以边做边在智能体构建器中完善这些建议。
+:::
+
+#### 选择模型
+
+在**智能体**标签页中，打开模型（Model）字段并选择一个提供商和模型。如果该提供商需要凭据，请按照提示添加。
+
+#### 编写指令
+
+在**指令**字段中，描述智能体的角色、语气和回复格式、它该做和不该做什么，以及在常见任务中应优先使用哪些工具或技能。
+
+指令要具体；如果智能体的表现不符合预期，请先完善指令，再考虑添加更多工具。
+
+#### 添加工具
+
+在**工具**区域，选择**添加工具**（Add tool），然后从内置工具（Slack、Google Sheets 等 n8n 集成）、同一项目中的工作流、由 JSON schema 定义的自定义工具，或使用 [MCP 服务器](/build/integrate-ai/mcp-servers/)的外部工具中选择。
+
+智能体会根据你的指令和任务来决定使用哪个工具，并使用你在添加工具时附加的凭据。对于敏感工具，你可以要求在智能体运行它们之前先获得审批。参见[批准工具调用](#批准工具调用)。
+
+#### 启用网页搜索
+
+在**能力**（Capabilities）区域启用**网页搜索**，让智能体无需你自己添加工具就能查询价格、文档和新闻等最新信息。
+
+* 如果你选择的模型提供自己的原生网页搜索工具，智能体会直接使用它。
+* 如果没有，请选择 [Brave Search](/integrations/builtin/credentials/bravesearch/) 或自托管的 [SearXNG](/integrations/builtin/credentials/searxng/) 实例作为回退，并为你选中的那一个添加凭据。
+
+#### 用技能打包能力
+
+技能是一组针对特定任务的指令，可附带参考文件。当智能体要处理多个不同任务、每个任务各有自己的步骤时，就使用技能。你可以在多个智能体之间共享一条技能，包括 n8n 内部和外部。
+
+添加技能的方法：
+
+1. 打开**技能**区域并选择**添加技能**（Add skill）。
+2. 搜索并选择一条已有技能，或选择**创建技能**（Create skill）编写新技能。
+
+智能体会根据技能的描述和当前请求挑选合适的技能。创建、导入和管理技能请参见[技能](/build/agentic-context-management/skills/)。
+
+#### 上传知识
+
+从**知识**（Knowledge）标签页添加智能体可以搜索和阅读的文件。支持的文件类型：csv、pdf、markdown、txt。
+
+:::note
+**功能可用性**
+
+知识库在 n8n Cloud 上可用。在自托管版本上，它们需要已配置的沙箱。参见[自托管](#自托管)。
 :::
 
 :::note
-**Preview status**
+**预览状态**
 
-On self-hosted, knowledge bases are in Preview and may change in future releases.
+在自托管版本上，知识库目前处于预览（Preview）阶段，未来版本可能发生变化。
 :::
 
-Once you upload a file, the agent can search your knowledge base to answer questions and pull in context.
+文件上传后，智能体就可以搜索你的知识库来回答问题并引入上下文。
 
-To use the same files in more than one agent, put them in a collection and add the collection to each agent. See [Collections](/build/agentic-context-management/collections/).
+要在多个智能体中使用同一批文件，请把它们放入一个集合并将该集合添加到每个智能体。参见[集合](/build/agentic-context-management/collections/)。
 
-#### Configure memory
+#### 配置记忆
 
-Session memory keeps the context of the current conversation. It's on by default and needs no setup.
+会话记忆保存当前对话的上下文。它默认开启，无需设置。
 
-To let the agent recall context from earlier sessions:
+要让智能体回忆更早会话中的上下文：
 
-1. Open the **Memory** tab.
-2. Enable **Episodic memory**.
+1. 打开**记忆**（Memory）标签页。
+2. 启用**情景记忆**（Episodic memory）。
 
-Episodic memory needs an OpenAI credential to store and retrieve memories.
+情景记忆需要一个 OpenAI 凭据来存储和检索记忆。
 
-#### Add sub-agents
+#### 添加子智能体
 
-Sub-agents let this agent hand off work to other published agents. Use sub-agents when a task has clearly separate parts and a specialized agent can handle each part better.
+子智能体让该智能体可以把工作交接给其他已发布的智能体。当任务有清晰可分的部分、且某个专门的智能体能把每个部分处理得更好时，就使用子智能体。
 
-1. Open the **Agents** section in the capabilities list.
-2. Select **Add agent** and pick a published agent from your project.
-3. Under **When should this agent be used?**, describe situations where this sub-agent should be called.
+1. 在能力列表中打开**智能体**区域。
+2. 选择**添加智能体**（Add agent），并从你的项目中挑选一个已发布的智能体。
+3. 在**何时应使用此智能体**？（When should this agent be used?）下方，描述应调用这个子智能体的情形。
 
-You can set the maximum number of sub-agents that run in parallel in the agent settings.
+你可以在智能体设置中设置并行运行的子智能体数量上限。
 
-#### Preview your agent
+#### 预览你的智能体
 
-Select **Preview** in the header to test the agent without publishing. n8n starts a chat session with the current draft. Use the preview to check the agent's behavior, tool choices, and responses before you publish.
+选择顶部的**预览**（Preview）可以在不发布的情况下测试智能体。n8n 会用当前草稿开启一个聊天会话。利用预览可以在发布前检查智能体的行为、工具选择和回复。
 
-If **Preview** is disabled, the draft has configuration errors. n8n lists the items you need to resolve.
+如果**预览**不可用，说明草稿存在配置错误。n8n 会列出你需要解决的事项。
 
-### Publish an agent
+### 发布智能体
 
-Publish an agent to make it available to users, channels, and schedules. Only the published version runs in production, so you can keep editing the draft without changing what people see or what your schedules use.
+发布智能体可以让用户、渠道和定时任务使用它。生产环境中只有已发布版本会运行，因此你可以继续编辑草稿，而不会改变用户看到的内容或定时任务使用的版本。
 
-1. Open the agent in the Agent Builder.
-2. If the agent uses workflows as tools, publish those workflows first. n8n won't publish the agent until you publish every workflow it uses as a tool, and names the workflows you still need to publish.
-3. Check for errors. If **Publish** is disabled, n8n lists the configuration items you need to resolve.
-4. Select **Publish**.
+1. 在智能体构建器中打开该智能体。
+2. 如果智能体把工作流用作工具，请先发布那些工作流。在该智能体用作工具的每个工作流都发布之前，n8n 不会发布该智能体，并会列出你还需要发布的工作流。
+3. 检查错误。如果**发布**（Publish）不可用，n8n 会列出你需要解决的配置事项。
+4. 选择**发布**。
 
-Publishing takes a snapshot of the current draft and marks it as the active version.
+发布会给当前草稿做一个快照，并将其标记为活跃版本。
 
-You can publish an agent from a team project or from your personal project. In a team project, project admins and editors can publish. In your personal project, you can publish while the **Publishing workflows** personal space policy is on, which is the default. This policy covers agents as well as workflows. Refer to [Manage security policies](/deploy/host-n8n/configure-n8n/security/manage-security-policies/#publishing-workflows).
+你可以从团队项目或个人项目发布智能体。在团队项目中，项目管理员和编辑者可以发布。在你的个人项目中，只要**发布工作流**（Publishing workflows）个人空间策略开启（这是默认值），你就可以发布。该策略同时覆盖智能体和工作流。参见[管理安全策略](/deploy/host-n8n/configure-n8n/security/manage-security-policies/#publishing-workflows)。
 
-#### Update a published agent
+#### 更新已发布的智能体
 
-Once an agent is published, edits go into the draft. The published version keeps running until you publish again.
+智能体发布后，编辑会进入草稿。已发布版本会持续运行，直到你再次发布。
 
-To roll out your changes:
+要推出你的修改：
 
-1. Edit the draft in the Agent Builder. n8n saves your changes automatically.
-2. Test the changes with **Preview**.
-3. Select **Publish** again to release a new version.
+1. 在智能体构建器中编辑草稿。n8n 会自动保存你的修改。
+2. 用**预览**测试这些修改。
+3. 再次选择**发布**以发布新版本。
 
-To discard unsaved changes and match the published version, select **Revert changes** from the publish menu.
+要丢弃未保存的修改并回到已发布版本，请从发布菜单中选择**还原更改**（Revert changes）。
 
-#### Unpublish an agent
+#### 取消发布智能体
 
-To take an agent offline while keeping the draft in your project, select **Unpublish** from the publish menu. Users, channels, and schedules can no longer run the agent until you publish it again. The draft remains editable.
+要让智能体下线同时把草稿保留在项目中，请从发布菜单中选择**取消发布**（Unpublish）。在你重新发布之前，用户、渠道和定时任务都无法再运行该智能体。草稿仍可编辑。
 
-### Chat with a published agent
+### 与已发布的智能体聊天
 
-The chat panel in the Agent Builder lets you talk to the agent directly.
+智能体构建器中的聊天面板让你可以直接与智能体对话。
 
-1. Open the chat panel.
-2. Type a message and send it. The agent starts a session and responds.
-3. To review or continue a past conversation, open the session history and select a session.
+1. 打开聊天面板。
+2. 输入一条消息并发送。智能体会开启一个会话并作出回复。
+3. 要查看或继续过去的对话，请打开会话历史并选择一个会话。
 
-n8n stores each conversation as a session. Review sessions in the **Sessions** tab, including the messages exchanged, the tools the agent used, and any pending approvals.
+n8n 将每次对话存储为一个会话。在**会话**（Sessions）标签页中查看各个会话，包括交换的消息、智能体使用的工具，以及任何待处理的审批。
 
-#### Approve tool calls
+#### 批准工具调用
 
-For sensitive tools, the agent pauses and asks for approval before running the tool. In the chat, select **Approve** to let the tool run, or **Reject** to cancel it. The agent continues from where it left off with your decision.
+对于敏感工具，智能体会在运行工具前暂停并请求审批。在聊天中，选择**批准**（Approve）让工具运行，或选择**拒绝**（Reject）取消它。智能体会带着你的决定从暂停处继续。
 
-You can also attach agent-wide rules, spend budgets, and channel or workflow approvals. See [Guardrails and approvals](/build/build-and-manage-agents/guardrails-and-approvals/).
+你还可以附加智能体级规则、支出预算，以及渠道或工作流审批。参见[护栏与审批](/build/build-and-manage-agents/guardrails-and-approvals/)。
 
-### Reach agents from other places
+### 从其他地方访问智能体
 
-Connect a channel to let people reach the agent outside the Agent Builder chat.
+连接一个渠道，让人们可以在智能体构建器聊天之外访问智能体。
 
-Available channels:
+可用渠道：
 
 * **Slack**
 * **Telegram**
 * **Linear**
-* **Microsoft Teams**: see [Connect an agent to Microsoft Teams](/build/build-and-manage-agents/microsoft-teams/)
-* **WhatsApp**: see [Connect an agent to WhatsApp](/build/build-and-manage-agents/whatsapp/)
-* **API**: see [Connect an agent to your app with the API channel](/build/build-and-manage-agents/api/)
+* **Microsoft Teams**：参见[将智能体连接到 Microsoft Teams](/build/build-and-manage-agents/microsoft-teams/)
+* **WhatsApp**：参见[将智能体连接到 WhatsApp](/build/build-and-manage-agents/whatsapp/)
+* **API**：参见[通过 API 渠道将智能体连接到你的应用](/build/build-and-manage-agents/api/)
 
-Open the **Channels** section on the agent and follow the setup for the channel you want. Each channel has its own connection and permission model.
+打开智能体上的**渠道**区域，并按照你想要的渠道的设置步骤操作。每个渠道都有自己的连接和权限模型。
 
-### Share an agent with other users
+### 与其他用户共享智能体
 
-You can let someone use your agent, edit it with you, or import their own copy. The steps depend on where you built the agent. Some of these steps need direct workflow sharing or team projects, which aren't available on every plan. Refer to [Organize work in projects](/administer/manage-users-and-access/organize-work-in-projects/) for team project availability.
+你可以让别人使用你的智能体、与你一起编辑它，或导入他们自己的副本。具体步骤取决于你在哪里构建了智能体。其中一些步骤需要直接的工作流共享或团队项目功能，并非所有套餐都提供。团队项目的可用性请参见[用项目组织工作](/administer/manage-users-and-access/organize-work-in-projects/)。
 
-| You built the agent in             | To let someone use it                                                                                                                      | To edit it together                                                                                                                                   | To give someone a copy on another instance                                                                              |
+| 你在哪里构建了智能体             | 让别人使用它                                                                                                                      | 与别人一起编辑                                                                                                                                   | 给别人一份可在其他实例使用的副本                                                                              |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| An **AI Agent** node in a workflow | Publish the workflow with a Chat Trigger in **Hosted Chat** mode and send them the chat URL. To require sign-in, choose **n8n User Auth**. | [Share the workflow](/build/manage-workflows/share-with-others/), or add them as an editor to the team project that contains it. | [Export the workflow as JSON](/build/manage-workflows/export-and-import/) and have them import it. |
-| The standalone **Agents** tab      | Publish the agent to a channel, such as Slack or n8n Chat. n8n Chat makes the agent available to everyone in the project.                  | Give them an editing role in the team project that owns the agent.                                                                                    | Export the agent as JSON and have them import it.                                                                       |
+| 工作流中的 **AI Agent** 节点 | 以 **Hosted Chat**（托管聊天）模式发布带聊天触发器（Chat Trigger）的工作流，并把聊天 URL 发给他们。如需登录，选择 **n8n User Auth**（n8n 用户认证）。 | [共享该工作流](/build/manage-workflows/share-with-others/)，或把他们添加为包含该工作流的团队项目的编辑者。 | [将工作流导出为 JSON](/build/manage-workflows/export-and-import/) 并让他们导入。 |
+| 独立的**智能体**标签页      | 将智能体发布到一个渠道，例如 Slack 或 n8n Chat。n8n Chat 会把智能体开放给项目中的所有人。                  | 在拥有该智能体的团队项目中给他们一个编辑角色。                                                                                    | 将智能体导出为 JSON 并让他们导入。                                                                       |
 
-When you export an agent or workflow, stored credential secrets don't transfer. The person who imports it needs to reconnect credentials on their instance.
+导出智能体或工作流时，已存储的凭据密钥不会随之转移。导入的人需要在自己的实例上重新连接凭据。
 
-#### What you can't do with a standalone agent
+#### 独立智能体做不到的事
 
-Standalone agents don't share the way workflows do. Compared with workflow sharing:
+独立智能体不能像工作流那样共享。与工作流共享相比：
 
-* **You can't add individual users to an agent.** For a workflow in your **Personal** space, you select **Share** and pick users. For an agent, access comes from the project that owns it, so you give people a role in that team project.
-* **You can't move an agent from your personal project to a team project.** **Duplicate** copies the agent into the same project, and moving an agent only changes its folder, so neither reaches a team project. To get the agent into a team project, export it as JSON, create a new agent in the team project, and select **Import JSON** on it.
-* **You can't give people a chat URL for the agent.** Hosted Chat URLs come from the Chat Trigger in a workflow. People reach a standalone agent through n8n Chat, through the other channels you connect to it, or through the chat in the Agent Builder if they have access to the project.
-* **You can't share an agent with read-only or run-only access directly.** Workflow sharing gives editors view, run, and update permissions. For an agent, access comes from the project role. Give someone the Viewer role for read-only access: they can view the agent and chat with it, but can't change it. Give someone the Chat user role for run-only access: they can chat with the agent in n8n Chat but can't view its configuration. To let people edit the agent, give them an editing role in the project.
-* **You can't move credentials with the agent.** Export and import carry the agent's configuration but not credential secrets.
+* **不能把单个用户添加到智能体**。对于**个人**（Personal）空间中的工作流，你可以选择**分享**（Share）并挑选用户。而智能体的访问权来自拥有它的项目，所以你要在那个团队项目中给人分配角色。
+* **不能把智能体从个人项目移动到团队项目**。**复制**（Duplicate）会把智能体复制到同一个项目中，而移动智能体只是改变它的文件夹，所以两种方式都到不了团队项目。要把智能体放进团队项目，请将它导出为 JSON，在团队项目中新建一个智能体，并在其上选择**导入 JSON**（Import JSON）。
+* **不能给别人智能体的聊天 URL**。托管聊天 URL 来自工作流中的聊天触发器。人们可以通过 n8n Chat、你连接到智能体的其他渠道，或在有项目访问权限时通过智能体构建器中的聊天来访问独立智能体。
+* **不能以只读或仅运行权限直接共享智能体**。工作流共享会给编辑者查看、运行和更新权限。而智能体的访问权来自项目角色。要只读访问，给对方 Viewer（查看者）角色：他们可以查看智能体并与之聊天，但不能修改它。要仅运行访问，给对方 Chat user（聊天用户）角色：他们可以在 n8n Chat 中与智能体聊天，但不能查看它的配置。要让别人编辑智能体，请在项目中给他们一个编辑角色。
+* **凭据不能随智能体一起移动**。导出和导入会带走智能体的配置，但不带凭据密钥。
 
-### Manage agents through MCP
+### 通过 MCP 管理智能体
 
-You can also build and manage agents from an MCP client, such as Claude Desktop or Claude Code, using n8n's [instance-level MCP server](/connect/connect-to-n8n-mcp-server/). This approach exposes tools to search, create, and configure agents alongside the workflow tools the MCP server already provides.
+你还可以使用 n8n 的[实例级 MCP 服务器](/connect/connect-to-n8n-mcp-server/)，从 MCP 客户端（例如 Claude Desktop 或 Claude Code）构建和管理智能体。这种方式会在 MCP 服务器已有的工作流工具之外，再提供搜索、创建和配置智能体的工具。
 
 :::note
-**Reconnect existing MCP clients**
+**重新连接已有的 MCP 客户端**
 
-If you connected an MCP client to your n8n instance before agents were available, you'll need to reconnect the client to access the agent management tools. Go to **Instance settings > Instance-level MCP** and reconnect your client to get the new permissions for managing agents through MCP.
+如果你在智能体功能可用之前就已把某个 MCP 客户端连接到你的 n8n 实例，你需要重新连接该客户端才能使用智能体管理工具。前往**实例设置 > 实例级 MCP**（Instance-level MCP）并重新连接你的客户端，即可获得通过 MCP 管理智能体的新权限。
 :::
 
-### Run agents on a schedule
+### 按计划运行智能体
 
-Schedules let agents run on their own on a recurring basis. Add a schedule from the **Schedules** section, describe the task the agent should complete, and pick a frequency:
+定时任务让智能体可以自行定期运行。从**定时任务**区域添加一个定时任务，描述智能体应完成的任务，并选择频率：
 
-* Hourly
-* Daily
-* Weekly
-* Monthly
-* Custom cron
+* 每小时
+* 每天
+* 每周
+* 每月
+* 自定义 cron
 
-Schedules run only against the published version of the agent. n8n shows the next run time, the last run time, and the outcome of the last run for each schedule.
+定时任务只针对智能体的已发布版本运行。n8n 会为每个定时任务显示下次运行时间、上次运行时间和上次运行的结果。
 
-### Use agents in workflows
+### 在工作流中使用智能体
 
-You can use agents within your workflows in two ways:
+你可以在工作流中以两种方式使用智能体：
 
-* **Create agents inline**: Add an agent as a node directly in a workflow. This lets you build and configure an agent without leaving the workflow editor.
-* **Message existing agents**: Send messages to already created agents from a workflow. This lets you access published agents and integrate their capabilities into your automation.
+* **内联创建智能体**：把智能体作为节点直接添加到工作流中。这让你无需离开工作流编辑器就能构建和配置智能体。
+* **向现有智能体发消息**：从工作流向已创建的智能体发送消息。这让你可以访问已发布的智能体，并把它们的能力整合进你的自动化。
 
-#### Message an Agent node
+#### Message an Agent 节点
 
-Both options use the [Message an Agent](/integrations/builtin/core-nodes/n8n-nodes-base-messageanagent/) node. Choose the agent to message and write the message to send. The agent runs its own reasoning loop, calls its own tools and skills, and returns a reply that the nodes after it can use.
+两种方式都使用 [Message an Agent](/integrations/builtin/core-nodes/n8n-nodes-base-messageanagent/)（向智能体发消息）节点。选择要发消息的智能体并编写要发送的消息。智能体会运行自己的推理循环，调用自己的工具和技能，并返回一个后续节点可以使用的回复。
 
-The node can also:
+该节点还可以：
 
-* Stream the reply as the agent generates it, through connected Chat and Webhook triggers.
-* Reuse a session, so the agent remembers earlier messages. Without one, each execution starts a fresh conversation.
-* Constrain the reply to a JSON schema, so later nodes receive predictable fields.
+* 在智能体生成回复的同时流式返回回复，通过已连接的聊天（Chat）和 Webhook 触发器实现。
+* 复用某个会话，让智能体记住更早的消息。不指定会话时，每次执行都开始一段全新对话。
+* 把回复约束到一个 JSON schema，让后续节点收到可预期的字段。
 
-Each message counts as one execution, the same as any other workflow execution.
+每条消息都计为一次执行，与其他工作流执行相同。
 
-To let an agent hand work to another agent, connect **Message an Agent Tool** to the **Tool** input of the AI Agent node.
+要让一个智能体把工作交给另一个智能体，请把 **Message an Agent Tool** 连接到 AI Agent 节点的 **Tool**（工具）输入端。
 
-### Self-hosted
+### 自托管
 
-There are two ways to set up agents on self-hosted n8n:
+在自托管 n8n 上设置智能体有两种方式：
 
-* **Build manually**: Agents are on by default. You pick the model, write the instructions, and attach tools and skills yourself. An instance owner or admin can turn agents on or off in **Instance settings > Agents**.
-* **Full experience**: also set up [n8n Assistant](/deploy/host-n8n/configure-n8n/set-up-n8n-assistant/) (`instance-ai`) for AI-assisted building, where you describe an agent and n8n scaffolds it. The knowledge base needs a configured sandbox, and connecting channels needs a public `WEBHOOK_URL`.
+* **手动构建**：智能体默认开启。你自己选择模型、编写指令，并挂上工具和技能。实例所有者或管理员可以在**实例设置 > 智能体**中开启或关闭智能体。
+* **完整体验**：再设置 [n8n Assistant](/deploy/host-n8n/configure-n8n/set-up-n8n-assistant/)（`instance-ai`）以获得 AI 辅助构建，你只需描述智能体，n8n 会搭好框架。知识库需要已配置的沙箱，连接渠道则需要公网可访问的 `WEBHOOK_URL`。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Agents are available on all self-hosted plans from n8n 2.32.3.
+自 n8n 2.32.3 起，所有自托管套餐都可以使用智能体。
 :::
 
 :::caution
-Queue mode isn't supported for agents yet, and connecting channels (such as Telegram) can fail. Run agents in regular mode for now.
+队列模式目前不支持智能体，连接渠道（例如 Telegram）可能失败。现阶段请在常规模式下运行智能体。
 :::
 
-For the environment variables and setup steps, see [Enable agents](/deploy/host-n8n/configure-n8n/set-up-n8n-assistant/#启用智能体).
+环境变量和设置步骤请参见[启用智能体](/deploy/host-n8n/configure-n8n/set-up-n8n-assistant/#启用智能体)。
 
-### Agent executions and pricing
+### 智能体执行与计费
 
-One turn with an agent counts as one execution. A turn is a single exchange, where you send the agent a message and it produces a response.
+与智能体的一次轮次（turn）计为一次执行。一个轮次是一次单独的交互：你给智能体发一条消息，它生成一个回复。
 
-Agents share the same execution quota as workflows. Executions from your agents and workflows count toward the same total on your plan.
+智能体与工作流共享同一个执行配额。你的智能体和工作流产生的执行计入套餐的同一个总量。
 
-## Related resources
+## 相关资源
 
-* [Build](/build/readme/)
-* [Understand workflows](/build/understand-workflows/)
-* [Build apps](/build/build-apps/)
-* [Ways of building workflows](/build/ways-of-building-workflows/)
-* [Manage workflows](/build/manage-workflows/)
-* [Flow logic](/build/flow-logic/)
-* [Work with data](/build/work-with-data/)
-* [Code in n8n](/build/code-in-n8n/)
-* [Integrate AI](/build/integrate-ai/)
-* [Keyboard shortcuts](/build/keyboard-shortcuts/)
+* [构建](/build/readme/)
+* [理解工作流](/build/understand-workflows/)
+* [构建应用](/build/build-apps/)
+* [构建工作流的方式](/build/ways-of-building-workflows/)
+* [管理工作流](/build/manage-workflows/)
+* [流程逻辑](/build/flow-logic/)
+* [处理数据](/build/work-with-data/)
+* [在 n8n 中写代码](/build/code-in-n8n/)
+* [集成 AI](/build/integrate-ai/)
+* [键盘快捷键](/build/keyboard-shortcuts/)
 

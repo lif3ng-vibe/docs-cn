@@ -1,253 +1,253 @@
 ---
-title: "Preferences"
-description: "Save preferences that n8n Assistant and connected MCP clients apply every time they build workflows and agents for you."
+title: "偏好设置"
+description: "保存 n8n Assistant 和已连接的 MCP 客户端在每次为你构建工作流和智能体时都会应用的偏好设置。"
 ---
 
 
-Save preferences that n8n Assistant and connected MCP clients apply every time they build workflows and agents for you.
+保存 n8n Assistant 和已连接的 MCP 客户端在每次为你构建工作流和智能体时都会应用的偏好设置。
 
-Preferences are short instructions you write once, such as "Always connect an error workflow", that n8n Assistant and connected MCP clients apply every time they build workflows and agents for you.
+偏好设置（preference）是你只需写一次的简短指令，例如"始终连接一个错误工作流"，n8n Assistant 和已连接的 MCP 客户端在每次为你构建工作流和智能体时都会应用它们。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Preferences are available on:
+偏好设置在以下套餐上可用：
 
-* **n8n Cloud:** Starter, Pro, Enterprise
-* **Self-hosted:** Community, Registered Community, Business, Enterprise
+* **n8n Cloud**：Starter、Pro、Enterprise
+* **自托管**：社区版（Community）、注册社区版（Registered Community）、Business、Enterprise
 
-Preferences are available on n8n Cloud Enterprise and self-hosted Enterprise from n8n 2.50.0.
+在 n8n Cloud 企业版和自托管企业版上，偏好设置自 n8n 2.50.0 起可用。
 
-Preferences are available from n8n 2.40.0. Saving preferences from n8n Assistant, and the preferences tools on the n8n MCP server, are available from n8n 2.42.0.
+偏好设置自 n8n 2.40.0 起可用。从 n8n Assistant 保存偏好设置，以及 n8n MCP 服务器上的偏好设置工具，自 n8n 2.42.0 起可用。
 
-On a new Enterprise instance, preferences start off until an instance owner or admin turns them on.
+在新建的企业版实例上，偏好设置默认关闭，需要实例所有者或管理员开启。
 :::
 
 :::note
-**Preview status**
+**预览状态**
 
-Preferences are part of agentic context management, which is in Preview and may change in future releases. Avoid relying on it in production.
+偏好设置属于智能体上下文管理的一部分，后者处于预览（Preview）阶段，未来版本可能发生变化。请避免在生产环境中依赖它。
 :::
 
 :::note
-**Limited enterprise readiness**
+**企业版能力支持有限**
 
-Preferences have Limited enterprise readiness. They partially support the following Enterprise capabilities:
+偏好设置对企业版能力的支持有限。它部分支持以下企业版能力：
 
-* **RBAC and project scoping**
-* **Queue mode and multi-main**
-* **Environments and source control**
+* **RBAC 与项目范围限定**
+* **队列模式与多 main**
+* **环境与源码管理**
 
-Other Enterprise capabilities either don't apply to preferences or they don't support them yet. Refer to [Understand feature availability](/administer/understand-feature-availability/#enterprise-capabilities) for the full list of Enterprise capabilities.
+其他企业版能力要么不适用于偏好设置，要么尚不支持。完整的企业版能力列表请参见[了解功能可用性](/administer/understand-feature-availability/#enterprise-capabilities)。
 :::
 
-## What preferences are for
+## 偏好设置的用途
 
-Use a preference for a rule you want AI tools to follow in every task, not only the current one. Good preferences cover:
+如果你希望 AI 工具在每个任务中都遵循某条规则（而不只是当前任务），就把它写成偏好设置。好的偏好设置涵盖：
 
-* **Node and credential choices:** "Use the **Slack** credential named `ops-bot` for alerts."
-* **Naming:** "Name nodes in English, starting with a verb."
-* **How work is organized:** "Put new workflows in the `Drafts` folder."
-* **Patterns to avoid:** "Don't use the **Code** node when a built-in node can do the job."
-* **Communication style:** "Explain changes in two sentences or fewer."
+* **节点和凭据的选择**："告警使用名为 `ops-bot` 的 **Slack** 凭据。"
+* **命名**："节点用英文命名，以动词开头。"
+* **工作的组织方式**："把新工作流放进 `Drafts` 文件夹。"
+* **要避免的模式**："内置节点能完成的事，就不要用 **Code** 节点。"
+* **沟通风格**："用不超过两句话解释变更。"
 
-Keep instructions for the current task in your prompt. "Make this one a POST request" belongs in the chat, not in a preference.
+只针对当前任务的指令请放在提示词里。"把这一个改成 POST 请求"这类话属于聊天内容，不该写成偏好设置。
 
-## Where n8n applies preferences
+## n8n 在哪些地方应用偏好设置
 
-Two AI surfaces read preferences:
+有两个 AI 界面会读取偏好设置：
 
-| Surface                                                                                                 | When it reads preferences                                                                                                                        |
+| 界面                                                                                                 | 读取时机                                                                                                                                        |
 | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [n8n Assistant](/build/ways-of-building-workflows/n8n-assistant/)                  | On every message you send, so a preference you save or edit applies from your next message, even in an open conversation.                        |
-| MCP clients connected to the [n8n MCP server](/connect/connect-to-n8n-mcp-server/) | When the client calls the `get_user_preferences` tool. The n8n MCP server tells clients to call it before they create or change anything in n8n. |
+| [n8n Assistant](/build/ways-of-building-workflows/n8n-assistant/)                  | 在你发送的每条消息上读取，因此你保存或修改的偏好设置从你的下一条消息起生效，即使是在正在进行的对话中也是如此。                        |
+| 连接到 [n8n MCP 服务器](/connect/connect-to-n8n-mcp-server/)的 MCP 客户端 | 在客户端调用 `get_user_preferences` 工具时读取。n8n MCP 服务器会要求客户端在 n8n 中创建或修改任何内容之前先调用它。 |
 
-If a preference conflicts with something you ask for directly, the AI tool follows your request and tells you which preference it set aside.
+如果某条偏好设置与你直接提出的要求冲突，AI 工具会遵循你的要求，并告诉你它搁置了哪条偏好设置。
 
-## Preference scopes
+## 偏好设置的作用域
 
-A preference's scope decides who it applies to. Choose the scope in the **Scope** field when you create or edit a preference.
+偏好设置的作用域（scope）决定它对谁生效。你在创建或编辑偏好设置时，在**作用域**（Scope）字段中选择作用域。
 
-| Scope label                                              | Applies to                                       | Who can create, edit, or delete it                                                |
+| 作用域标签                                              | 生效对象                                       | 谁可以创建、编辑或删除                                                |
 | -------------------------------------------------------- | ------------------------------------------------ | --------------------------------------------------------------------------------- |
-| **Just you · All projects**                              | Only you, in every project                       | You                                                                               |
-| **Just you · Personal project**                          | Only you, when you work in your personal project | You                                                                               |
-| A team project's name (shown as **Project** in the list) | Everyone who works in that project               | Project admins and project editors. Project viewers can see it but not change it. |
-| **Global**                                               | Everyone on the instance                         | Instance owners and admins                                                        |
+| **仅你自己 · 所有项目**（Just you · All projects）                              | 只有你，在所有项目中                       | 你                                                                               |
+| **仅你自己 · 个人项目**（Just you · Personal project）                          | 只有你，当你在个人项目中工作时 | 你                                                                               |
+| 团队项目的名称（在列表中显示为**项目**） | 在该项目中工作的所有人               | 项目管理员和项目编辑者。项目查看者可以看到它，但不能修改。 |
+| **全局**（Global）                                               | 实例上的所有人                         | 实例所有者和管理员                                                        |
 
-n8n applies every preference in scope at once. In a conversation, n8n Assistant receives the **Global** preferences, your own preferences, and the preferences of the project you opened the conversation in. An MCP client receives the **Global** preferences, your own preferences, and the preferences of every project you can read, grouped by project. A client that passes a `projectId` receives that one project's preferences instead of every project's.
+n8n 会同时应用作用域内的所有偏好设置。在对话中，n8n Assistant 会收到**全局**偏好设置、你自己的偏好设置，以及你打开对话时所在项目的偏好设置。MCP 客户端会收到**全局**偏好设置、你自己的偏好设置，以及你能读取的每个项目的偏好设置（按项目分组）。如果客户端传入了 `projectId`，则只收到该项目的偏好设置，而不是所有项目的。
 
-Moving a preference to another scope needs permission to delete it from the old scope and to create it in the new one.
+把偏好设置移动到另一个作用域，需要同时拥有在旧作用域中删除它、在新作用域中创建它的权限。
 
-## Preference limits
+## 偏好设置的限制
 
-| Limit                       | Value                                                                                         |
+| 限制                       | 取值                                                                                         |
 | --------------------------- | --------------------------------------------------------------------------------------------- |
-| Length of one preference    | 2,000 characters                                                                              |
-| Preferences in one scope    | 50                                                                                            |
-| Duplicate text in one scope | Not allowed. n8n refuses a preference whose text matches one already saved in the same scope. |
+| 单条偏好设置的长度    | 2,000 个字符                                                                              |
+| 单个作用域中的偏好设置数量    | 50                                                                                            |
+| 同一作用域内的重复文本 | 不允许。n8n 会拒绝文本与同一作用域中已保存偏好设置相同的偏好设置。 |
 
-When a scope is full, delete a preference before you add another.
+当某个作用域已满时，请先删除一条偏好设置，再添加新的。
 
-## Create a preference in settings
+## 在设置中创建偏好设置
 
-1. Select **Instance settings** > **Context**.
-2. Select **Preferences**.
-3. Select **Create preference**.
-4. In **Preference**, write the instruction. Write it as you'd tell a colleague, for example "Always connect an error workflow, so that I'm notified on Slack if anything fails".
-5. In **Scope**, choose who the preference applies to. See [Preference scopes](#preference-scopes) for each option.
-6. Select **Save**.
+1. 选择**实例设置** > **上下文**（Context）。
+2. 选择**偏好设置**。
+3. 选择**创建偏好设置**（Create preference）。
+4. 在**偏好设置**（Preference）中写下指令。像对同事交代事情那样来写，例如"始终连接一个错误工作流，这样任何步骤失败时我都会在 Slack 上收到通知"。
+5. 在**作用域**中选择该偏好设置对谁生效。各选项说明见[偏好设置的作用域](#偏好设置的作用域)。
+6. 选择**保存**（Save）。
 
-n8n Assistant applies the new preference from your next message. MCP clients apply it the next time they call `get_user_preferences`.
+n8n Assistant 从你的下一条消息起应用新偏好设置。MCP 客户端则在下次调用 `get_user_preferences` 时应用它。
 
-## Edit or delete preferences in settings
+## 在设置中编辑或删除偏好设置
 
-**Instance settings** > **Context** > **Preferences** lists every preference you can see. The list shows each preference's **Scope**, **Created by**, and **Last updated** values. **Created by** names the person who created the preference, followed by its origin in parentheses when an AI tool saved it, for example "Jane Doe (MCP)" or "Jane Doe (n8n assistant)".
+**实例设置** > **上下文** > **偏好设置**会列出你能看到的每一条偏好设置。列表会显示每条偏好设置的**作用域**、**创建者**（Created by）和**上次更新**（Last updated）。**创建者**标明创建该偏好设置的人；如果它是 AI 工具保存的，后面还会用括号注明来源，例如 "Jane Doe (MCP)" 或 "Jane Doe (n8n assistant)"。
 
-* **To edit a preference:** open the preference's **Options** menu, select **Edit**, change the text or the scope, then select **Save**.
-* **To delete a preference:** open the preference's **Options** menu, then select **Delete**.
-* **To delete several preferences:** select them in the list, then select **Delete selected**.
+* **编辑偏好设置**：打开该偏好设置的**选项**（Options）菜单，选择**编辑**（Edit），修改文本或作用域，然后选择**保存**。
+* **删除一条偏好设置**：打开该偏好设置的**选项**菜单，然后选择**删除**。
+* **删除多条偏好设置**：在列表中选中它们，然后选择**删除所选**（Delete selected）。
 
-Deleting can't be undone. n8n Assistant and MCP clients stop using a deleted preference immediately.
+删除操作无法撤销。n8n Assistant 和 MCP 客户端会立即停止使用已删除的偏好设置。
 
-If you don't have permission to change a preference, n8n shows it as read-only.
+如果你没有修改某条偏好设置的权限，n8n 会把它显示为只读。
 
-## Save preferences from n8n Assistant
+## 从 n8n Assistant 保存偏好设置
 
-When you tell n8n Assistant about a lasting rule, for example "From now on, always add an error workflow", it saves the rule as a preference with the scope **Just you · All projects**. It doesn't save one-off instructions for the current task.
+当你告诉 n8n Assistant 一条长期规则时，例如"从现在起，总是添加一个错误工作流"，它会把这条规则保存为作用域为**仅你自己 · 所有项目**的偏好设置。它不会保存只针对当前任务的一次性指令。
 
-After it saves a preference, n8n Assistant shows a card in the chat with the saved text. From the card:
+保存偏好设置后，n8n Assistant 会在聊天中显示一张卡片，上面是已保存的文本。通过这张卡片可以：
 
-* Select **Edit** to change the text or the scope.
-* In the **Edit preference** dialog, select **Remove preference** to delete it.
+* 选择**编辑**来修改文本或作用域。
+* 在**编辑偏好设置**对话框中选择**移除偏好设置**（Remove preference）来删除它。
 
-To see which preferences n8n Assistant applied to its latest reply, open the **+** menu in the chat input, then select **Preferences**.
+要查看 n8n Assistant 在最近一次回复中应用了哪些偏好设置，请打开聊天输入框中的 **+** 菜单，然后选择**偏好设置**。
 
-Instance owners and admins control whether n8n Assistant can save preferences. In **Instance settings** > **Assistant** > **Permissions**, set **Save preferences from chat** to **Allow** (the default) or **Block**. With **Block** set, n8n Assistant still applies saved preferences but can't save new ones.
+实例所有者和管理员可以控制 n8n Assistant 能否保存偏好设置。在**实例设置** > **Assistant**（Assistant）> **权限**（Permissions）中，把 **Save preferences from chat**（从聊天保存偏好设置）设为 **Allow**（允许，默认值）或 **Block**（阻止）。设为 **Block** 后，n8n Assistant 仍会应用已保存的偏好设置，但无法保存新的偏好设置。
 
-## Save preferences from an MCP client
+## 从 MCP 客户端保存偏好设置
 
-An MCP client connected to the n8n MCP server can read and save preferences through four tools:
+连接到 n8n MCP 服务器的 MCP 客户端可以通过四个工具读取和保存偏好设置：
 
-| Tool                     | What it does                                                      |
+| 工具                     | 作用                                                      |
 | ------------------------ | ----------------------------------------------------------------- |
-| `get_user_preferences`   | Reads the preferences that apply to you                           |
-| `save_user_preference`   | Saves a new preference with the scope **Just you · All projects** |
-| `update_user_preference` | Changes a preference's text, its scope, or both                   |
-| `undo_user_preference`   | Removes a preference that an MCP client saved for you             |
+| `get_user_preferences`   | 读取对你生效的偏好设置                           |
+| `save_user_preference`   | 以**仅你自己 · 所有项目**作用域保存一条新偏好设置 |
+| `update_user_preference` | 修改偏好设置的文本、作用域或两者                   |
+| `undo_user_preference`   | 撤销某条 MCP 客户端为你保存的偏好设置             |
 
-`undo_user_preference` can't remove a preference you wrote in settings, or one saved for a project or the whole instance. Remove those in **Instance settings** > **Context** > **Preferences**.
+`undo_user_preference` 无法撤销你在设置中手写的偏好设置，也无法撤销为某个项目或整个实例保存的偏好设置。这些请在**实例设置** > **上下文** > **偏好设置**中移除。
 
-If your MCP client supports MCP elicitation, n8n shows you a review form after `save_user_preference` saves a preference. In the form, you can:
+如果你的 MCP 客户端支持 MCP elicitation，n8n 会在 `save_user_preference` 保存偏好设置后向你显示一个确认表单。在这个表单中，你可以：
 
-* Accept the text as shown, or edit it first.
-* Change the scope to **Everyone on this n8n instance**, if you're an instance owner or admin.
-* Decline the form to remove the preference.
+* 按显示的文本接受，或先编辑再接受。
+* 如果你是实例所有者或管理员，可以把作用域改为**此 n8n 实例上的所有人**（Everyone on this n8n instance）。
+* 拒绝该表单以移除这条偏好设置。
 
-Closing the form without answering keeps the preference as saved.
+不作回答直接关闭表单，偏好设置会按已保存的内容保留。
 
-### MCP client permissions for preferences
+### MCP 客户端使用偏好设置的权限
 
-When you connect an MCP client with OAuth, n8n asks you to approve two permissions for preferences:
+当你通过 OAuth 连接 MCP 客户端时，n8n 会要求你批准两个与偏好设置相关的权限：
 
-| Permission on the consent screen         | OAuth scope          | Tools                                                                    |
+| 授权页面上的权限         | OAuth 作用域          | 工具                                                                    |
 | ---------------------------------------- | -------------------- | ------------------------------------------------------------------------ |
-| **Read AI preferences**                  | `aiPreference:read`  | `get_user_preferences`                                                   |
-| **Save, update and undo AI preferences** | `aiPreference:write` | `save_user_preference`, `update_user_preference`, `undo_user_preference` |
+| **Read AI preferences**（读取 AI 偏好设置）                  | `aiPreference:read`  | `get_user_preferences`                                                   |
+| **Save, update and undo AI preferences**（保存、更新和撤销 AI 偏好设置） | `aiPreference:write` | `save_user_preference`、`update_user_preference`、`undo_user_preference` |
 
-n8n only offers these permissions when preferences are on for your instance. If you connected a client before preferences were on, reconnect it to grant them. See [Reviewing and revoking client access](/connect/connect-to-n8n-mcp-server/#revoking-client-access).
+只有你的实例开启了偏好设置时，n8n 才会提供这些权限。如果你在偏好设置开启之前连接了客户端，请重新连接以授予这些权限。参见[审查和撤销客户端访问](/connect/connect-to-n8n-mcp-server/#revoking-client-access)。
 
-For each tool's parameters and output, see [User preferences](/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference/#user-preferences) in the MCP server tools reference.
+各工具的参数与输出请参见 MCP 服务器工具参考中的[用户偏好设置](/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference/#user-preferences)。
 
-## Write effective preferences
+## 写出有效的偏好设置
 
-AI tools apply a preference to every task in its scope, so write it to hold up in every task.
+AI 工具会把一条偏好设置应用到其作用域内的每个任务，所以写的时候要考虑到它在每个任务中都站得住脚。
 
-* **State one rule per preference.** One rule is easier to edit or delete later than a paragraph of several.
-* **Say what to do, and why if it helps.** "Use the **Gmail** credential named `support-inbox` for customer emails" beats "Use the right credential".
-* **Name exact nodes, credentials, folders, and projects.** AI tools match names exactly.
-* **Avoid rules that only fit one workflow.** Put those in your prompt instead.
+* **一条偏好设置只写一条规则**。一条规则比一段话里的好几条规则更容易日后编辑或删除。
+* **说明要做什么，有必要的话说明为什么**。"客户邮件使用名为 `support-inbox` 的 **Gmail** 凭据"比"使用合适的凭据"更有用。
+* **写明确切的节点、凭据、文件夹和项目名称**。AI 工具按名称精确匹配。
+* **避免只适用于某一个工作流的规则**。这类内容请放到提示词里。
 
-| Instead of                                                     | Write                                                                          |
+| 与其这样写                                                     | 不如这样写                                                                          |
 | -------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| "Make the webhook path `/orders`."                             | Keep it in the prompt. It only applies to one workflow.                        |
-| "Be careful with errors."                                      | "Connect every new workflow to the `Error alerts` error workflow."             |
-| "Use good names, put things in folders, and avoid Code nodes." | Three preferences: one for naming, one for folders, one for the **Code** node. |
+| "把 webhook 路径设为 `/orders`。"                             | 保留在提示词里。它只对一个工作流生效。                        |
+| "小心处理错误。"                                      | "把每个新工作流连接到 `Error alerts` 错误工作流。"             |
+| "起好名字，把东西放进文件夹，别用 Code 节点。" | 拆成三条偏好设置：一条关于命名，一条关于文件夹，一条关于 **Code** 节点。 |
 
-## Turn preferences on or off for your instance
+## 为你的实例开启或关闭偏好设置
 
 :::note
-**Feature availability**
+**功能可用性**
 
-The instance switch for preferences is available from n8n 2.50.0.
+偏好设置的实例级开关自 n8n 2.50.0 起可用。
 :::
 
-Instance owners and admins turn preferences on and off for everyone on the instance:
+实例所有者和管理员可以为实例上的所有人开启或关闭偏好设置：
 
-1. Select **Instance settings** > **Context**.
-2. Select **Preferences**.
-3. Use the switch next to the **Preferences** title.
+1. 选择**实例设置** > **上下文**。
+2. 选择**偏好设置**。
+3. 使用**偏好设置**标题旁的开关。
 
-Preferences start on for a new instance. On an Enterprise plan, a new instance starts with preferences off. An Enterprise instance that already has saved preferences keeps preferences on when it upgrades to n8n 2.50.0.
+新实例的偏好设置默认开启。在 Enterprise 套餐上，新实例默认关闭偏好设置。已保存过偏好设置的企业版实例在升级到 n8n 2.50.0 时会保持偏好设置开启。
 
-When preferences are off:
+偏好设置关闭时：
 
-* **Instance settings** > **Context** shows **Disabled** for **Preferences**, and only users who can change the switch see the **Preferences** row.
-* The **Preferences** page shows **Preferences are off**.
-* n8n Assistant doesn't read or save preferences.
-* The n8n MCP server doesn't offer the preferences tools.
+* **实例设置** > **上下文**中的**偏好设置**显示 **Disabled**（已禁用），且只有有权操作该开关的用户才能看到**偏好设置**这一行。
+* **偏好设置**页面显示 **Preferences are off**（偏好设置已关闭）。
+* n8n Assistant 不读取也不保存偏好设置。
+* n8n MCP 服务器不提供偏好设置工具。
 
-n8n keeps saved preferences while they're off, and applies them again when you turn preferences back on.
+偏好设置关闭期间，n8n 会保留已保存的偏好设置，并在你重新开启后再次应用它们。
 
-Preferences also need n8n Assistant or instance-level MCP access. If both are off, preferences stay off even with the switch on, and the **Preferences** page shows **Turn on n8n Assistant or instance-level MCP to use preferences**.
+偏好设置还需要 n8n Assistant 或实例级 MCP 访问。如果两者都关闭，即使开关打开，偏好设置也保持关闭，并且**偏好设置**页面会显示 **Turn on n8n Assistant or instance-level MCP to use preferences**（开启 n8n Assistant 或实例级 MCP 才能使用偏好设置）。
 
-To manage the switch from environment variables on a self-hosted instance, set `N8N_PREFERENCES_MANAGED_BY_ENV` to `true` and `N8N_PREFERENCES_ENABLED` to `true` or `false`. n8n applies the value on every startup and locks the switch in the UI. The switch shows **Managed via environment variables** when you hover over it. `N8N_PREFERENCES_ENABLED` defaults to `false`.
+要在自托管实例上通过环境变量管理这个开关，请把 `N8N_PREFERENCES_MANAGED_BY_ENV` 设为 `true`，并把 `N8N_PREFERENCES_ENABLED` 设为 `true` 或 `false`。n8n 会在每次启动时应用该值，并锁定 UI 中的开关。悬停在开关上时会显示 **Managed via environment variables**（通过环境变量管理）。`N8N_PREFERENCES_ENABLED` 默认为 `false`。
 
-## Turn on preferences on a self-hosted instance
+## 在自托管实例上开启偏好设置
 
-Preferences are on by default. From n8n 2.50.0, a new instance on an Enterprise plan starts with preferences off. To turn them on, see [Turn preferences on or off for your instance](#turn-preferences-on-or-off-for-your-instance).
+偏好设置默认开启。自 n8n 2.50.0 起，Enterprise 套餐的新实例默认关闭偏好设置。要开启它们，参见[为你的实例开启或关闭偏好设置](#为你的实例开启或关闭偏好设置)。
 
-If your instance has telemetry turned off (`N8N_DIAGNOSTICS_ENABLED=false`), or can't reach n8n's feature flag service, preferences stay off.
+如果你的实例关闭了遥测（`N8N_DIAGNOSTICS_ENABLED=false`），或者无法访问 n8n 的功能开关服务，偏好设置会保持关闭。
 
-To turn preferences on, set `N8N_FEATURE_FLAG_OVERRIDES`. For example, add this value to your `.env` file. Preserve any other entries in the JSON object.
+要开启偏好设置，请设置 `N8N_FEATURE_FLAG_OVERRIDES`。例如，在 `.env` 文件中添加下面这个值。请保留 JSON 对象中的其他条目。
 
 ```bash
 N8N_FEATURE_FLAG_OVERRIDES='{"111_context_preferences":"variant"}'
 ```
 
-Restart n8n to apply the change.
+重启 n8n 以应用更改。
 
-The value must be the string `"variant"`. A boolean value, such as `true`, doesn't turn preferences on.
+该值必须是字符串 `"variant"`。布尔值（例如 `true`）不会开启偏好设置。
 
-With preferences off, n8n hides **Preferences** in **Instance settings** > **Context**, n8n Assistant doesn't read or save preferences, and the n8n MCP server doesn't offer the preferences tools. n8n keeps preferences saved earlier, and applies them again when you turn preferences back on.
+偏好设置关闭时，n8n 会在**实例设置** > **上下文**中隐藏**偏好设置**，n8n Assistant 不读取也不保存偏好设置，n8n MCP 服务器也不提供偏好设置工具。n8n 会保留此前保存的偏好设置，并在你重新开启后再次应用它们。
 
-## Troubleshoot preferences
+## 偏好设置故障排查
 
-### Preferences doesn't appear in settings
+### 设置中不显示偏好设置
 
-Check that your instance runs n8n 2.40.0 or later. On an Enterprise plan, check that your instance runs n8n 2.50.0 or later. On a self-hosted instance with telemetry turned off, see [Turn on preferences on a self-hosted instance](#turn-on-preferences-on-a-self-hosted-instance).
+检查你的实例是否运行 n8n 2.40.0 或更高版本。在 Enterprise 套餐上，检查实例是否运行 n8n 2.50.0 或更高版本。在关闭了遥测的自托管实例上，参见[在自托管实例上开启偏好设置](#在自托管实例上开启偏好设置)。
 
-From n8n 2.50.0, check that an instance owner or admin hasn't turned preferences off. When preferences are off, only users who can turn them on see **Preferences** in **Instance settings** > **Context**. Preferences also stay off when both n8n Assistant and instance-level MCP access are off. See [Turn preferences on or off for your instance](#turn-preferences-on-or-off-for-your-instance).
+自 n8n 2.50.0 起，还要检查偏好设置没有被实例所有者或管理员关闭。偏好设置关闭时，只有有权开启它的用户才能在**实例设置** > **上下文**中看到**偏好设置**。当 n8n Assistant 和实例级 MCP 访问都被关闭时，偏好设置也会保持关闭。参见[为你的实例开启或关闭偏好设置](#为你的实例开启或关闭偏好设置)。
 
-### An MCP client doesn't list the preferences tools
+### MCP 客户端没有列出偏好设置工具
 
-Check that preferences are on for your instance, then check that the client has the **Read AI preferences** and **Save, update and undo AI preferences** permissions. If you connected the client before preferences were on, revoke its access and connect it again.
+检查你的实例是否开启了偏好设置，然后检查客户端是否拥有 **Read AI preferences** 和 **Save, update and undo AI preferences** 权限。如果你在偏好设置开启之前连接了该客户端，请撤销它的访问权限并重新连接。
 
-### n8n Assistant says saving preferences is blocked
+### n8n Assistant 提示保存偏好设置被阻止
 
-An instance owner or admin has set **Save preferences from chat** to **Block** in **Instance settings** > **Assistant** > **Permissions**, or the instance is connected to a protected source control branch. Create the preference in **Instance settings** > **Context** > **Preferences** instead, if you have permission.
+实例所有者或管理员已在**实例设置** > **Assistant** > **权限**中把 **Save preferences from chat** 设为 **Block**，或者该实例连接到了受保护的源码管理分支。如果你有权限，请改为在**实例设置** > **上下文** > **偏好设置**中创建偏好设置。
 
-### An AI tool ignores a preference
+### AI 工具忽略某条偏好设置
 
-Check that the preference's scope covers the project you're working in. In n8n Assistant, a team project's preference only applies in conversations opened in that project. If the preference conflicts with your prompt, the AI tool follows your prompt.
+检查该偏好设置的作用域是否覆盖你正在使用的项目。在 n8n Assistant 中，团队项目的偏好设置只在该项目中打开的对话里生效。如果偏好设置与你的提示词冲突，AI 工具会遵循你的提示词。
 
-## Related resources
+## 相关资源
 
-* [Agentic context management](/build/agentic-context-management/)
-* [Skills](/build/agentic-context-management/skills/)
-* [Collections](/build/agentic-context-management/collections/)
-* [Use n8n Assistant](/build/ways-of-building-workflows/n8n-assistant/)
-* [Use n8n MCP server](/build/ways-of-building-workflows/connect-to-n8n-mcp-server/)
-* [Connect to n8n MCP server](/connect/connect-to-n8n-mcp-server/)
-* [MCP server tools reference](/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference/)
+* [智能体上下文管理](/build/agentic-context-management/)
+* [技能](/build/agentic-context-management/skills/)
+* [集合](/build/agentic-context-management/collections/)
+* [使用 n8n Assistant](/build/ways-of-building-workflows/n8n-assistant/)
+* [使用 n8n MCP 服务器](/build/ways-of-building-workflows/connect-to-n8n-mcp-server/)
+* [连接到 n8n MCP 服务器](/connect/connect-to-n8n-mcp-server/)
+* [MCP 服务器工具参考](/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference/)
 

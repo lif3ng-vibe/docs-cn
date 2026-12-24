@@ -55,7 +55,7 @@ graph TD
   * 两次运行的子 span 都位于第二次运行的 span 之下。如果 n8n [发送了 `traceparent`](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/propagate-trace-context/#出站追踪头)，两次运行也会发送该 span。
   * 该 span 在两次运行中先结束的那个完成时结束，且只显示该运行的条目数和状态。如果另一次运行失败，你在追踪中看不到它的错误。
 * **等待之后**： 处于等待状态的节点版本 3 的 **AI Agent** 节点（例如等待一个人在回路工具）在恢复时没有自己的 span。等待之后它的工具和聊天模型 span 会直接位于 `workflow.execute` 之下。
-* **子工作流：** 子工作流的 `workflow.execute` span 位于父工作流的 `workflow.execute` span 之下，而不是位于启动它的 **Execute Sub-workflow** 或 **Call n8n Workflow Tool** 节点的 span 之下。
+* **子工作流**： 子工作流的 `workflow.execute` span 位于父工作流的 `workflow.execute` span 之下，而不是位于启动它的 **Execute Sub-workflow** 或 **Call n8n Workflow Tool** 节点的 span 之下。
 
 ## 工作流 span（`workflow.execute`） <a id="workflow-span-workflowexecute"></a>
 

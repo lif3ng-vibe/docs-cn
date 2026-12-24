@@ -1,493 +1,493 @@
 ---
-title: "Skills"
-description: "Create skills that agents and n8n Assistant follow for specific tasks, and import skills from GitHub."
+title: "技能"
+description: "创建智能体和 n8n Assistant 在特定任务中遵循的技能，并从 GitHub 导入技能。"
 ---
 
 
-Create skills that agents and n8n Assistant follow for specific tasks, and import skills from GitHub.
+创建智能体和 n8n Assistant 在特定任务中遵循的技能，并从 GitHub 导入技能。
 
-A skill is a set of instructions, with optional reference files, that agents and n8n Assistant follow for a specific task. You manage skills in **Instance settings** > **Context** > **Skills**.
+技能（skill）是一组指令及可选的参考文件，智能体和 n8n Assistant 在执行特定任务时会遵循它们。你在**实例设置**（Instance Settings）> **上下文**（Context）> **技能**（Skills）中管理技能。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Skills are available on:
+技能在以下套餐上可用：
 
-* **n8n Cloud:** Starter, Pro
-* **Self-hosted:** Community, Registered Community, Business
+* **n8n Cloud**：Starter、Pro
+* **自托管**：社区版（Community）、注册社区版（Registered Community）、Business
 
-Skills aren't available on n8n Cloud Enterprise or self-hosted Enterprise yet.
+技能在 n8n Cloud 企业版或自托管企业版上尚不可用。
 
-Skills are available from n8n 2.45.0. Managing skills from n8n Assistant, and the MCP skills extension on the n8n MCP server, are available from n8n 2.46.0. The **Enable for n8n Assistant** and **Enable for MCP clients** settings, and importing skills from GitHub, are available from n8n 2.47.0. Reviewing updates, changing the scope or the credential of a source, deleting a source, and the GitHub sign-in are available from n8n 2.49.0. The **Skill Sync** setting, and importing skills from GitHub with n8n Assistant and with MCP clients, are available from n8n 2.50.0.
+技能自 n8n 2.45.0 起可用。从 n8n Assistant 管理技能，以及 n8n MCP 服务器上的 MCP skills 扩展，自 n8n 2.46.0 起可用。**为 n8n Assistant 启用**（Enable for n8n Assistant）和**为 MCP 客户端启用**（Enable for MCP clients）设置，以及从 GitHub 导入技能，自 n8n 2.47.0 起可用。审查更新、更改来源的作用域或凭据、删除来源，以及 GitHub 登录，自 n8n 2.49.0 起可用。**Skill Sync**（技能同步）设置，以及通过 n8n Assistant 和 MCP 客户端从 GitHub 导入技能，自 n8n 2.50.0 起可用。
 :::
 
 :::note
-**Preview status**
+**预览状态**
 
-Skills are part of agentic context management, which is in Preview and may change in future releases. Avoid relying on it in production.
+技能属于智能体上下文管理的一部分，后者处于预览（Preview）阶段，未来版本可能发生变化。请避免在生产环境中依赖它。
 :::
 
-## What skills are for
+## 技能的用途
 
-Use a skill for a procedure that agents and n8n Assistant follow for a specific task, such as triaging a support ticket. An agent reads the description of each skill it can use. When a request matches a description, the agent follows that skill's instructions.
+当智能体和 n8n Assistant 需要在某个特定任务中遵循一套流程（例如处理工单分类）时，就使用技能。智能体会读取它能使用的每条技能的描述。当某次请求与某条描述匹配时，智能体就会遵循该技能的指令。
 
-* Use a [preference](/build/agentic-context-management/preferences/) for a rule that applies to every task, such as how to name nodes.
-* Use a skill for steps, checks, and reference material that only some tasks need.
-* Keep instructions for the current task in your prompt.
+* 如果是一条适用于所有任务的规则（例如如何为节点命名），请使用[偏好设置](/build/agentic-context-management/preferences/)。
+* 如果是只有部分任务需要的步骤、检查项和参考资料，请使用技能。
+* 只针对当前任务的指令请放在提示词里。
 
-## What a skill contains
+## 技能包含什么
 
-n8n skills follow the open [Agent Skills](https://agentskills.io/home) format. A skill is a folder with a `SKILL.md` file. The file holds the skill's name, a description of when to use the skill, and the instructions. See the [Agent Skills specification](https://agentskills.io/specification) for the full format.
+n8n 技能遵循开放的 [Agent Skills](https://agentskills.io/home) 格式。技能是一个包含 `SKILL.md` 文件的文件夹。该文件保存技能的名称、一条描述何时使用该技能的说明，以及指令本身。完整格式请参见 [Agent Skills 规范](https://agentskills.io/specification)。
 
-In n8n, a skill keeps its `SKILL.md` and the Markdown files in its `references/` folder. From n8n 2.51.0, a skill that you [import from GitHub](#import-skills-from-github) also keeps its other files, such as scripts and images, at their paths in the skill folder. In earlier versions, n8n doesn't support scripts, templates, or other files in a skill. n8n never runs scripts.
+在 n8n 中，技能会保留它的 `SKILL.md` 以及 `references/` 文件夹中的 Markdown 文件。从 n8n 2.51.0 起，[从 GitHub 导入](#从-github-导入技能)的技能还会按原路径保留技能文件夹中的其他文件，例如脚本和图片。在更早的版本中，n8n 不支持技能中的脚本、模板或其他文件。n8n 从不运行脚本。
 
-In the n8n editor, the fields of a skill have these labels:
+在 n8n 编辑器中，技能的各个字段对应这些标签：
 
-| Field in `SKILL.md`                             | Label in n8n               | Limit                                                                                                                                                                                                                                                                      |
+| `SKILL.md` 中的字段                             | n8n 中的标签               | 限制                                                                                                                                                                                                                                                                      |
 | ----------------------------------------------- | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `name`                                          | **Name**                   | 128 characters, unique in the skill's scope                                                                                                                                                                                                                                |
-| `description`                                   | **When to use this skill** | 1,024 characters                                                                                                                                                                                                                                                           |
-| Instructions after the frontmatter              | **What the skill does**    | 65,536 characters                                                                                                                                                                                                                                                          |
-| Files in the skill folder other than `SKILL.md` | **References**             | From n8n 2.51.0: 500 files, 1,048,576 characters for each text file, 1 MiB for each binary file, and 2,097,152 characters in total. A binary file counts with its Base64 length. Earlier versions: 20 Markdown files, 65,536 characters each, 262,144 characters in total. |
+| `name`                                          | **名称**                   | 128 个字符，在技能的作用域内唯一                                                                                                                                                                                                                                |
+| `description`                                   | **何时使用此技能**（When to use this skill） | 1,024 个字符                                                                                                                                                                                                                                                           |
+| frontmatter 之后的指令正文              | **技能做什么**（What the skill does）    | 65,536 个字符                                                                                                                                                                                                                                                          |
+| 技能文件夹中除 `SKILL.md` 以外的文件 | **参考资料**（References）             | 自 n8n 2.51.0 起：500 个文件，每个文本文件 1,048,576 个字符，每个二进制文件 1 MiB，总计 2,097,152 个字符。二进制文件按其 Base64 长度计算。更早的版本：20 个 Markdown 文件，每个 65,536 个字符，总计 262,144 个字符。 |
 
-## Skill scopes
+## 技能的作用域
 
-A skill's scope decides who can use it. When you create a skill, you choose its scope.
+技能的作用域（scope）决定谁可以使用它。创建技能时，你需要选择它的作用域。
 
-| Scope                | Who can use the skill   | Who can create, edit, or delete it                                                       |
+| 作用域                | 谁可以使用该技能   | 谁可以创建、编辑或删除                                                       |
 | -------------------- | ----------------------- | ---------------------------------------------------------------------------------------- |
-| **Global**           | Agents in every project | Instance owners and admins                                                               |
-| A team project       | Agents in that project  | Project admins and project editors. Project viewers can see the skill but not change it. |
-| **Personal project** | Only you                | You                                                                                      |
+| **全局**（Global）           | 所有项目中的智能体 | 实例所有者和管理员                                                               |
+| 某个团队项目       | 该项目中的智能体  | 项目管理员和项目编辑者。项目查看者可以看到该技能，但不能修改。 |
+| **个人项目**（Personal project） | 只有你                | 你                                                                                      |
 
-To move a skill to another scope, open it and change its scope. You need permission to delete the skill in its current scope, because a move removes it from there. If an agent that uses the skill can't reach the new scope, n8n refuses the move.
+要把技能移动到另一个作用域，请打开它并修改其作用域。你需要拥有在当前作用域中删除该技能的权限，因为移动会把它从原作用域移除。如果使用该技能的某个智能体无法访问新作用域，n8n 会拒绝这次移动。
 
-## Create a skill
+## 创建技能
 
-1. Select **Instance settings** > **Context** > **Skills**.
-2. Select **Create skills**, then choose how to start:
-   * To write a skill from scratch, select **Create manually**.
-   * To upload a skill you already have, select **Upload folder** or **Upload SKILL.md**. n8n opens the skill with the content of the upload.
-3. Fill in or check **Name**, **When to use this skill**, and **What the skill does**.
-4. Optional: under **References**, select **Add reference** to add a Markdown file.
-5. Choose the scope.
-6. Select **Save skill**.
+1. 选择**实例设置** > **上下文** > **技能**。
+2. 选择**创建技能**（Create skills），然后选择起步方式：
+   * 要从零开始写一条技能，选择**手动创建**（Create manually）。
+   * 要上传已有的技能，选择**上传文件夹**（Upload folder）或**上传 SKILL.md**（Upload SKILL.md）。n8n 会以上传的内容打开该技能。
+3. 填写或检查**名称**（Name）、**何时使用此技能**和**技能做什么**。
+4. 可选：在**参考资料**下方，选择**添加参考资料**（Add reference）来添加 Markdown 文件。
+5. 选择作用域。
+6. 选择**保存技能**（Save skill）。
 
-An uploaded `SKILL.md` must start with YAML frontmatter that has a `name` and a `description`. A folder must contain a `SKILL.md` file. n8n refuses a folder with scripts, and reference files that aren't Markdown.
+上传的 `SKILL.md` 必须以包含 `name` 和 `description` 的 YAML frontmatter 开头。文件夹必须包含一个 `SKILL.md` 文件。n8n 会拒绝包含脚本的文件夹，以及非 Markdown 的参考文件。
 
-## Import skills from GitHub
+## 从 GitHub 导入技能
 
-You can import skills from a GitHub repository instead of copying them by hand. This feature is Skill Sync. n8n finds every skill in the repository, checks each one for security issues, and imports the skills you pick. After the import, n8n checks the repository for changes, and you decide which updates your skills get.
+你可以从 GitHub 仓库导入技能，而不必手动复制。这个功能叫 Skill Sync（技能同步）。n8n 会找到仓库中的每条技能，逐一检查安全问题，并导入你选中的技能。导入之后，n8n 会持续检查仓库的变更，由你决定哪些更新应用到你的技能。
 
-n8n calls a connected repository a source.
+n8n 把一个已连接的仓库称为来源（source）。
 
-### Turn Skill Sync on or off
+### 开启或关闭 Skill Sync
 
-Instance owners and admins control Skill Sync for the whole instance:
+实例所有者和管理员控制整个实例的 Skill Sync：
 
-1. Select **Instance settings** > **Context** > **Skills**.
-2. Select **Skill settings**, the settings icon next to **Create skills**.
-3. Turn **Skill Sync** on or off.
+1. 选择**实例设置** > **上下文** > **技能**。
+2. 选择**技能设置**（Skill settings），即**创建技能**旁边的设置图标。
+3. 开启或关闭 **Skill Sync**。
 
-Skill Sync is on by default. On an Enterprise plan, it's off until an owner or admin turns it on.
+Skill Sync 默认开启。在 Enterprise 套餐上，它在所有者或管理员开启之前处于关闭状态。
 
-When Skill Sync is off, nobody can import skills from GitHub, and n8n stops checking for updates. The sources and the synced skills stay, and agents keep using the skills.
+Skill Sync 关闭时，任何人都无法从 GitHub 导入技能，n8n 也会停止检查更新。来源和已同步的技能会保留，智能体也会继续使用这些技能。
 
-If the setting shows **Managed via environment variables**, you can't change it here. See [Turn on skills on a self-hosted instance](#turn-on-skills-on-a-self-hosted-instance).
+如果该设置显示 **Managed via environment variables**（通过环境变量管理），你就无法在这里修改它。参见[在自托管实例上开启技能](#在自托管实例上开启技能)。
 
-### GitHub links n8n accepts
+### n8n 接受的 GitHub 链接
 
-You can paste a link to a whole repository, a folder, or one skill:
+你可以粘贴指向整个仓库、某个文件夹或单条技能的链接：
 
-| Link       | Example                                                                         | What n8n reads                                       |
+| 链接       | 示例                                                                         | n8n 读取的内容                                       |
 | ---------- | ------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| Repository | `https://github.com/rmakowiak/example-skills`                                   | Every skill on the default branch                    |
-| Folder     | `https://github.com/rmakowiak/example-skills/tree/main/support`                 | Every skill in the folder, on the branch in the link |
-| One skill  | `https://github.com/rmakowiak/example-skills/blob/main/support/triage/SKILL.md` | That skill only                                      |
+| 仓库 | `https://github.com/rmakowiak/example-skills`                                   | 默认分支上的每条技能                    |
+| 文件夹     | `https://github.com/rmakowiak/example-skills/tree/main/support`                 | 该文件夹中的每条技能，位于链接所指的分支 |
+| 单条技能  | `https://github.com/rmakowiak/example-skills/blob/main/support/triage/SKILL.md` | 仅该技能                                      |
 
-The link must start with `https://github.com/`. n8n doesn't read other GitHub servers, such as GitHub Enterprise Server. Links to a tag or a commit don't work. Use a link to a branch.
+链接必须以 `https://github.com/` 开头。n8n 不读取其他 GitHub 服务器，例如 GitHub Enterprise Server。指向 tag 或 commit 的链接无效，请使用指向分支的链接。
 
-### How n8n finds skills
+### n8n 如何发现技能
 
-n8n reads every folder with a `SKILL.md` file, up to 8 folders below the link. It lists at most 200 skills. If a repository has more, link to a folder to see the others. n8n skips the `node_modules`, `.git`, `vendor`, and `third_party` folders. A skill folder inside another skill folder belongs to the outer skill.
+n8n 会读取每个包含 `SKILL.md` 文件的文件夹，最多深入链接下方 8 层文件夹。它最多列出 200 条技能。如果仓库里的技能更多，请链接到某个文件夹来查看其余技能。n8n 会跳过 `node_modules`、`.git`、`vendor` 和 `third_party` 文件夹。位于另一条技能文件夹内部的技能文件夹属于外层技能。
 
-The skill's name comes from the `name` in its frontmatter. If there's no `name`, n8n uses the folder name. Every skill needs a `description`.
+技能的名称来自其 frontmatter 中的 `name`。如果没有 `name`，n8n 会使用文件夹名。每条技能都需要一个 `description`。
 
-From n8n 2.51.0, n8n imports `SKILL.md` and the other files in the skill folder at their paths, so links in `SKILL.md` to those files work. This includes scripts and binary files, such as images. If a skill is over a limit, n8n keeps the files in `references/` first, then the files in `scripts/` and `assets/`, then other files. Files in dependency folders come last. The review step lists the files that n8n leaves out, and flags scripts and binary files. In earlier versions, n8n imports only `SKILL.md` and the Markdown files in `references/`. n8n never runs scripts from a skill.
+从 n8n 2.51.0 起，n8n 会按原路径导入 `SKILL.md` 和技能文件夹中的其他文件，因此 `SKILL.md` 中指向这些文件的链接可以正常工作。这包括脚本和二进制文件（例如图片）。如果某条技能超出限制，n8n 会优先保留 `references/` 中的文件，然后是 `scripts/` 和 `assets/` 中的文件，最后是其他文件。依赖文件夹中的文件排在最后。审查步骤会列出 n8n 略去的文件，并标记出脚本和二进制文件。在更早的版本中，n8n 只导入 `SKILL.md` 和 `references/` 中的 Markdown 文件。n8n 从不运行技能中的脚本。
 
-### Import skills from a repository
+### 从仓库导入技能
 
-1. Select **Instance settings** > **Context** > **Skills**.
-2. Select **Create skills** > **Connect to GitHub**.
-3. In **Who can use these skills**, choose the scope. You only see the scopes where you can create skills. All skills from the repository get this scope.
-4. In **GitHub credential**, keep **None, the repository is public** for a public repository. For a private repository, choose a GitHub credential. See [Credentials for private repositories](#credentials-for-private-repositories).
-5. In **Repository**, paste a link. If you chose a credential, you can also search the repositories that the credential can read, and pick one. A lock icon marks a private repository.
-6. Select **Next**.
-7. Review the skills. n8n sorts them into the **Warning**, **Passed**, and **Blocked** tabs, and selects every skill that it can import. Select a skill to read its files. Clear the skills you don't want.
-8. If a selected skill has warnings, read them, then select **I have reviewed the warnings**.
-9. Select **Import skills**. The button shows the number of skills and the scope.
+1. 选择**实例设置** > **上下文** > **技能**。
+2. 选择**创建技能** > **连接到 GitHub**（Connect to GitHub）。
+3. 在**谁可以使用这些技能**（Who can use these skills）中选择作用域。你只能看到你有权创建技能的作用域。仓库中的所有技能都会使用这个作用域。
+4. 在 **GitHub 凭据**（GitHub credential）中，公开仓库请保持 **None, the repository is public**（无凭据，仓库为公开）。私有仓库请选择一个 GitHub 凭据。参见[私有仓库的凭据](#私有仓库的凭据)。
+5. 在**仓库**（Repository）中粘贴一个链接。如果你选择了凭据，也可以搜索该凭据可读取的仓库并挑选一个。挂锁图标表示私有仓库。
+6. 选择**下一步**（Next）。
+7. 审查这些技能。n8n 会把它们分入 **Warning**（警告）、**Passed**（通过）和 **Blocked**（阻止）标签页，并默认选中每一条可导入的技能。选择某条技能可以阅读它的文件。取消勾选你不想要的技能。
+8. 如果选中的技能带有警告，请先阅读它们，然后选择**我已阅读这些警告**（I have reviewed the warnings）。
+9. 选择**导入技能**（Import skills）。按钮上会显示技能数量和作用域。
 
-n8n runs a security check on each skill and sorts the skills by the result:
+n8n 会对每条技能运行安全检查，并按结果分类：
 
-| Tab         | What it means                                                                                                                                                                                               |
+| 标签页         | 含义                                                                                                                                                                                               |
 | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Passed**  | The check found no issues.                                                                                                                                                                                  |
-| **Warning** | The check found something that a person must read first, such as a link to a new domain or hidden Unicode characters. You can import the skill after you read the warnings.                                 |
-| **Blocked** | You can't import the skill, and nobody can override that. The tab shows the reason: the security check blocked the skill, a skill in the scope already has the same name, or n8n can't read the `SKILL.md`. |
+| **Passed**  | 检查未发现问题。                                                                                                                                                                                  |
+| **Warning** | 检查发现了需要人工先阅读的内容，例如指向新域名的链接或隐藏的 Unicode 字符。阅读警告后你仍可导入该技能。                                 |
+| **Blocked** | 你无法导入该技能，任何人都不能越过这一限制。标签页会显示原因：安全检查阻止了该技能、该作用域中已有同名技能，或 n8n 无法读取 `SKILL.md`。 |
 
-n8n reads the default branch of a repository that you pick from the list. If the credential can read more repositories than n8n lists, paste a link instead.
+n8n 读取的是你从列表中挑选的仓库的默认分支。如果凭据可读取的仓库多于 n8n 列出的数量，请改为粘贴链接。
 
-n8n checks the skills again when you import them. If a skill changed in GitHub after the review step and no longer passes, n8n leaves it out and tells you why.
+导入时 n8n 会重新检查这些技能。如果某条技能在审查步骤之后在 GitHub 上发生了变化、不再通过检查，n8n 会将其排除并告诉你原因。
 
-### Credentials for private repositories
+### 私有仓库的凭据
 
-To read a private repository, n8n needs a [GitHub credential](/integrations/builtin/credentials/github/) of one of these types:
+要读取私有仓库，n8n 需要一个以下类型的 [GitHub 凭据](/integrations/builtin/credentials/github/)：
 
-* An access token (personal access token, classic or fine-grained)
-* A GitHub App installation
-* A GitHub OAuth2 sign-in
+* 访问令牌（personal access token，classic 或 fine-grained）
+* GitHub App 安装
+* GitHub OAuth2 登录
 
-To create a credential in the import dialog, open **GitHub credential** and select **+ Connect a new GitHub account**, **+ Connect a GitHub App installation**, or **+ Sign in with GitHub**.
+要在导入对话框中创建凭据，请打开 **GitHub 凭据**并选择 **+ Connect a new GitHub account**（连接新的 GitHub 账号）、**+ Connect a GitHub App installation**（连接 GitHub App 安装）或 **+ Sign in with GitHub**（使用 GitHub 登录）。
 
 :::caution
-A GitHub sign-in gives n8n write access to every repository that the account can reach, and admin access to its organizations. n8n only reads skills. For read-only access, use a fine-grained token or a GitHub App.
+GitHub 登录会让 n8n 获得该账号可访问的每个仓库的写入权限，以及其组织的 admin 权限。n8n 只读取技能。若只需只读访问，请使用 fine-grained token 或 GitHub App。
 :::
 
-n8n stores the credential with the source and uses it again for later checks. The credential must belong to the scope of the source:
+n8n 会将该凭据与来源一起存储，并在后续检查中再次使用。凭据必须属于来源所在的作用域：
 
-| Scope of the source  | Credentials you can pick                                                                                    |
+| 来源所在的作用域  | 你可以选择的凭据                                                                                    |
 | -------------------- | ----------------------------------------------------------------------------------------------------------- |
-| A team project       | Credentials that the project owns, credentials that someone shared with the project, and global credentials |
-| **Personal project** | Credentials that you own, and credentials that someone shared with you                                      |
-| **Global**           | Credentials that an instance owner or admin owns in their personal project                                  |
+| 某个团队项目       | 项目拥有的凭据、他人共享给项目的凭据，以及全局凭据 |
+| **个人项目** | 你拥有的凭据，以及他人共享给你的凭据                                      |
+| **全局**           | 实例所有者或管理员在其个人项目中拥有的凭据                                  |
 
-When you create a credential from the import dialog, n8n creates it in the scope of the source. For a Global source, n8n creates it in your personal project.
+当你从导入对话框创建凭据时，n8n 会在来源所在的作用域中创建它。对于全局来源，n8n 会在你的个人项目中创建它。
 
-### Sources in the skills list
+### 技能列表中的来源
 
-The skills list groups synced skills under their source. The row of a source shows:
+技能列表会把已同步的技能按其来源分组。来源那一行会显示：
 
-* The repository and the branch.
-* The scope of the source.
-* The status of the source. See [Source status](#source-status).
-* A **new** count: the skills in the repository that you didn't import yet.
-* An **updates** count: the updates that wait for review.
+* 仓库和分支。
+* 来源的作用域。
+* 来源的状态。参见[来源状态](#来源状态)。
+* **新增**（new）计数：仓库中你尚未导入的技能数。
+* **更新**（updates）计数：等待审查的更新数。
 
-The options menu of a source has these actions. You only see the actions that you have permission for.
+来源的选项菜单包含这些操作。你只会看到自己有权限执行的操作。
 
-| Action                 | What it does                                                                                                         |
+| 操作                 | 作用                                                                                                         |
 | ---------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| **Review skills**      | Opens the review of new skills and updates                                                                           |
-| **Check for updates**  | Checks the repository now, at most once a minute for each source                                                     |
-| **Change scope**       | Moves the source and all its synced skills to another scope                                                          |
-| **Open in GitHub**     | Opens the repository in GitHub                                                                                       |
-| **Replace credential** | Picks another credential for the source. n8n makes sure that the credential can read the repository before it saves. |
-| **Delete source**      | Removes the source. You choose whether its skills stay.                                                              |
+| **审查技能**（Review skills）      | 打开新技能和更新的审查                                                                           |
+| **检查更新**（Check for updates）  | 立即检查仓库，每个来源最多每分钟一次                                                     |
+| **更改作用域**（Change scope）       | 把来源及其所有已同步技能移动到另一个作用域                                                          |
+| **在 GitHub 中打开**（Open in GitHub）     | 在 GitHub 中打开仓库                                                                                       |
+| **更换凭据**（Replace credential） | 为来源选择另一个凭据。n8n 会在保存前确认该凭据可以读取仓库。 |
+| **删除来源**（Delete source）      | 移除来源。你可以选择其技能是否保留。                                                              |
 
-### Add more skills from a connected repository
+### 从已连接的仓库添加更多技能
 
-When a source has skills that you didn't import, its row shows a **new** count.
+当某个来源还有你没有导入的技能时，它那一行会显示**新增**计数。
 
-1. Open the options menu of the source, then select **Review skills**. You can also select the **new** count.
-2. Select the new skills to import. n8n marks them **New** and doesn't select them for you.
-3. If a selected skill has warnings, read them, then select **I have reviewed the warnings**.
-4. Select **Import skills**.
+1. 打开来源的选项菜单，然后选择**审查技能**。你也可以直接选择**新增**计数。
+2. 选择要导入的新技能。n8n 会把它们标记为 **New**（新增），并且不会替你选中它们。
+3. 如果选中的技能带有警告，请先阅读它们，然后选择**我已阅读这些警告**。
+4. 选择**导入技能**。
 
-The new skills get the scope of the source. You need permission to create skills in that scope.
+新技能会使用来源的作用域。你需要拥有在该作用域中创建技能的权限。
 
-If you don't want a skill, select it, then select **Remove from new count**. The skill stays in **Review skills**, and n8n counts it again when its content changes.
+如果你不想要某条技能，请选中它，然后选择**从新增计数中移除**（Remove from new count）。该技能仍保留在**审查技能**中，当其内容发生变化时 n8n 会再次把它计入。
 
-### Review and accept updates
+### 审查并接受更新
 
-n8n checks each source every hour. To check sooner, open the options menu of the source and select **Check for updates**.
+n8n 每小时检查一次每个来源。想更快检查，请打开来源的选项菜单并选择**检查更新**。
 
-A change in GitHub doesn't change your skills. n8n stores the change as an update that waits for review, and the skill shows **Update available**. Agents keep using the current version until someone accepts the update.
+GitHub 上的变更不会直接改动你的技能。n8n 会把变更存为一个等待审查的更新，技能则显示**有可用更新**（Update available）。在有人接受更新之前，智能体会继续使用当前版本。
 
-1. On the row of the source, select the **updates** count. You can also select **Review skills** in the options menu.
-2. Select an update to read what changed. n8n shows the changed files, and the agent drafts that use the update after you accept it.
-3. Clear the updates that you don't want yet. They keep waiting for review.
-4. If a selected update has warnings, read them, then select **I have reviewed the warnings**.
-5. Select **Update skills**.
+1. 在来源那一行，选择**更新**计数。你也可以在选项菜单中选择**审查技能**。
+2. 选择某个更新以查看变更内容。n8n 会显示被修改的文件，以及在你接受更新后会使用该更新的智能体草稿。
+3. 取消勾选你暂时不想要的更新。它们会继续等待审查。
+4. 如果选中的更新带有警告，请先阅读它们，然后选择**我已阅读这些警告**。
+5. 选择**更新技能**（Update skills）。
 
-Each accepted update creates a new version of the skill. Published agents keep their version until you publish them again. See [Skill versions](#skill-versions).
+每次接受的更新都会为技能创建一个新版本。已发布的智能体会保持其版本，直到你再次发布它们。参见[技能版本](#技能版本)。
 
-n8n runs the security check on each update. A skill with **Update blocked** has an update that you can't accept. Fix the skill in GitHub, then check for updates again. n8n also refuses an update that gives the skill a name that another skill already uses.
+n8n 会对每个更新运行安全检查。显示**更新被阻止**（Update blocked）的技能带有你无法接受的更新。请在 GitHub 中修复该技能，然后再次检查更新。如果某个更新会给技能带来一条已被其他技能占用的名称，n8n 也会拒绝它。
 
-If the repository changes while you review, n8n applies none of the updates and asks you to review the latest changes.
+如果你在审查期间仓库发生了变化，n8n 不会应用任何更新，并要求你重新审查最新变更。
 
-### Source status
+### 来源状态
 
-A source that n8n can read shows no status text. Hover over its status icon to see the time of the last check. If a check fails, the row shows one of these:
+n8n 能正常读取的来源不会显示状态文字。悬停在它的状态图标上可以查看上次检查的时间。如果某次检查失败，该行会显示以下之一：
 
-| Status                 | What it means                                                                                                          |
+| 状态                 | 含义                                                                                                          |
 | ---------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| **Credential issue**   | n8n can't use the credential of the source. Select **Replace credential** in the options menu of the source.           |
-| **Source unavailable** | n8n can't read the source. The repository or the branch can be missing, n8n can have no access, or GitHub can be down. |
-| **Checking delayed**   | GitHub limited the requests. n8n checks again later.                                                                   |
+| **凭据问题**（Credential issue）   | n8n 无法使用来源的凭据。请在来源的选项菜单中选择**更换凭据**。           |
+| **来源不可用**（Source unavailable） | n8n 无法读取来源。可能是仓库或分支缺失、n8n 没有访问权限，或 GitHub 宕机。 |
+| **检查延迟**（Checking delayed）   | GitHub 限制了请求。n8n 稍后会再次检查。                                                                   |
 
-With any status, your skills keep their last accepted version, and agents keep using them.
+无论处于哪种状态，你的技能都会保持最后一次接受的版本，智能体也会继续使用它们。
 
-### Repository already connected
+### 仓库已被连接
 
-n8n compares the repository, not the branch or the folder in the link:
+n8n 比较的是仓库本身，而不是链接中的分支或文件夹：
 
-| Where the repository is already connected | What happens                                                                                                                                                                                                  |
+| 仓库已在何处被连接 | 会发生什么                                                                                                                                                                                                  |
 | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Global**                                | n8n blocks the import. Every project can already use the skills of a Global source.                                                                                                                           |
-| The scope you picked                      | n8n blocks the import. Select **View source** to go to the source that exists. To import more of its skills, see [Add more skills from a connected repository](#add-more-skills-from-a-connected-repository). |
-| Another project that you can see          | n8n tells you, and you can continue. Each scope gets its own skills and reviews.                                                                                                                              |
-| A project that you can't see              | n8n shows no message.                                                                                                                                                                                         |
+| **全局**                                | n8n 阻止导入。每个项目本来就能使用全局来源的技能。                                                                                                                           |
+| 你选择的作用域                      | n8n 阻止导入。选择**查看来源**（View source）前往已存在的来源。要导入它的更多技能，参见[从已连接的仓库添加更多技能](#从已连接的仓库添加更多技能)。 |
+| 你能看到的其他项目          | n8n 会告知你，你可以继续。每个作用域都有自己的技能和审查。                                                                                                                              |
+| 你看不到的项目              | n8n 不显示任何提示。                                                                                                                                                                                         |
 
-### Work with synced skills
+### 使用已同步的技能
 
-A skill that you import from GitHub is a synced skill. It shows a **Synced from** banner with the name of its repository. To change the skill, select **Open in GitHub** and edit it there. Then [review and accept the update](#review-and-accept-updates) in n8n.
+从 GitHub 导入的技能是一条已同步的技能（synced skill）。它会显示一个**同步自**（Synced from）横幅，注明其仓库名称。要修改这条技能，请选择**在 GitHub 中打开**并在那里编辑。然后在 n8n 中[审查并接受更新](#审查并接受更新)。
 
-You can attach a synced skill to agents, view its versions, download it, and delete it, as with any other skill. You can't edit its content in n8n or move it on its own. A synced skill moves only with its source.
+你可以把已同步的技能附加到智能体、查看它的版本、下载它、删除它，与其他技能一样。但你不能在 n8n 中编辑它的内容，也不能单独移动它。已同步的技能只能随其来源一起移动。
 
-To make a synced skill editable, open the skill's options menu in the list and select **Stop syncing**. The skill stays in its scope with all its versions, and agents keep using it. After that, you can edit it and move it. The skill no longer gets updates from GitHub, and you can't undo this.
+要让一条已同步的技能变为可编辑，请在列表中打开该技能的选项菜单并选择**停止同步**（Stop syncing）。该技能会连同其所有版本留在原作用域中，智能体也会继续使用它。之后你就可以编辑它、移动它。该技能不再接收来自 GitHub 的更新，而且此操作无法撤销。
 
-### Change the scope of a source
+### 更改来源的作用域
 
-1. Open the options menu of the source, then select **Change scope**.
-2. Choose the new scope. You only see the scopes where you can create skills.
-3. If the source uses a credential, choose a credential that the new scope can use.
-4. Select **Change scope**.
+1. 打开来源的选项菜单，然后选择**更改作用域**。
+2. 选择新作用域。你只能看到你有权创建技能的作用域。
+3. 如果来源使用了凭据，请选择新作用域可以使用的凭据。
+4. 选择**更改作用域**。
 
-All synced skills move with the source. Their content and versions stay the same. n8n refuses the move in these cases:
+所有已同步的技能都会随来源一起移动。它们的内容和版本保持不变。以下情况 n8n 会拒绝移动：
 
-* A skill in the new scope has the same name as a skill of the source. Rename the skill in the new scope, or rename the synced skill in GitHub.
-* An agent that uses a skill of the source can't use skills from the new scope. Remove the skill from the agent, or choose another scope.
-* The repository is already connected in the new scope or in **Global**.
+* 新作用域中的某条技能与来源的某条技能同名。请重命名新作用域中的技能，或在 GitHub 中重命名已同步的技能。
+* 使用来源某条技能的智能体无法使用来自新作用域的技能。请从该智能体中移除这条技能，或选择其他作用域。
+* 该仓库已在新作用域或**全局**中被连接。
 
-### Delete a source
+### 删除来源
 
-1. Open the options menu of the source, then select **Delete source**.
-2. Choose what happens to the synced skills:
-   * To delete the source and its synced skills, select **Delete skills**. You can't undo this.
-   * To remove the source and keep its skills, select **Stop syncing**. The skills keep their versions, agents keep using them, and people with edit access can edit them in n8n.
+1. 打开来源的选项菜单，然后选择**删除来源**。
+2. 选择已同步技能的去向：
+   * 要删除来源及其已同步技能，选择**删除技能**（Delete skills）。此操作无法撤销。
+   * 要移除来源但保留技能，选择**停止同步**。技能保留各自的版本，智能体继续使用它们，拥有编辑权限的人可以在 n8n 中编辑它们。
 
-n8n doesn't delete the skills of a source while an agent uses one of them. Remove the skills from each agent first, or select **Stop syncing**.
+当某个智能体正在使用来源的某条技能时，n8n 不会删除该来源的技能。请先从每个智能体中移除这些技能，或选择**停止同步**。
 
-### Import skills with n8n Assistant or an MCP client
+### 用 n8n Assistant 或 MCP 客户端导入技能
 
-n8n Assistant and MCP clients can also work with GitHub repositories. They can:
+n8n Assistant 和 MCP 客户端也能操作 GitHub 仓库。它们可以：
 
-* List the repositories that you can see, with their sync status and the number of updates that wait for review.
-* Preview the skills in a link to a public repository, with the result of the security check for each skill.
-* Connect a public repository and import the skills you pick.
+* 列出你能看到的仓库，以及它们的同步状态和等待审查的更新数。
+* 预览指向公开仓库的链接中的技能，以及每条技能的安全检查结果。
+* 连接一个公开仓库并导入你选中的技能。
 
-Skill Sync must be on. The rules of the import dialog apply: the [links n8n accepts](#github-links-n8n-accepts), the scopes where you can create skills, the security check, and the rules for a [repository that's already connected](#repository-already-connected). n8n imports the skills as synced skills.
+必须开启 Skill Sync。导入对话框的规则同样适用：[n8n 接受的 GitHub 链接](#n8n-接受的-github-链接)、你有权创建技能的作用域、安全检查，以及[仓库已被连接](#仓库已被连接)的规则。n8n 会把这些技能作为已同步技能导入。
 
-n8n Assistant and MCP clients import only skills that pass the security check with no warnings. Do these tasks in **Instance settings** > **Context** > **Skills**:
+n8n Assistant 和 MCP 客户端只导入安全检查零警告通过的技能。以下任务请在**实例设置** > **上下文** > **技能**中完成：
 
-* Import skills from a private repository. n8n Assistant and MCP clients can't use a GitHub credential.
-* [Import more skills](#add-more-skills-from-a-connected-repository) from a repository that's already connected in the scope.
-* Import a skill that has warnings. A person must read the warnings first.
-* [Review and accept the updates](#review-and-accept-updates) that synced skills get from GitHub.
+* 从私有仓库导入技能。n8n Assistant 和 MCP 客户端无法使用 GitHub 凭据。
+* 从已在该作用域中连接的仓库[导入更多技能](#从已连接的仓库添加更多技能)。
+* 导入带有警告的技能。必须由人工先阅读这些警告。
+* [审查并接受更新](#审查并接受更新)已同步技能从 GitHub 获取的更新。
 
-Each user can make 15 preview and import requests in 5 minutes, in n8n Assistant and MCP clients together. If you reach the limit, wait 5 minutes.
+每个用户在 5 分钟内最多可以发起 15 次预览和导入请求（n8n Assistant 与 MCP 客户端合计）。达到上限后请等待 5 分钟。
 
-For the steps, see [Import skills from GitHub with n8n Assistant](#import-skills-from-github-with-n8n-assistant) and [Import skills from GitHub with the skill source tools](#import-skills-from-github-with-the-skill-source-tools).
+具体步骤请参见[用 n8n Assistant 从 GitHub 导入技能](#用-n8n-assistant-从-github-导入技能)和[用技能来源工具从 GitHub 导入技能](#用技能来源工具从-github-导入技能)。
 
-## Use skills in agents
+## 在智能体中使用技能
 
-To add a skill to an agent:
+要把技能添加到智能体：
 
-1. Open the agent in the agent builder.
-2. In the **Skills** section, select **Add skill**.
-3. Search for the skill and select it, or select **Create skill** to write a new skill.
+1. 在智能体构建器（agent builder）中打开该智能体。
+2. 在**技能**（Skills）区域，选择**添加技能**（Add skill）。
+3. 搜索并选择该技能，或选择**创建技能**（Create skill）来编写一条新技能。
 
-An agent can use Global skills and the skills of its own project. The agent reads the description of each skill, and follows a skill's instructions when a request matches. See [Build and manage agents](/build/build-and-manage-agents/) for the rest of the agent setup.
+智能体可以使用全局技能和其所属项目的技能。智能体会读取每条技能的描述，当某次请求匹配时就遵循该技能的指令。智能体的其余设置请参见[构建并管理智能体](/build/build-and-manage-agents/)。
 
-## Use skills in n8n Assistant
+## 在 n8n Assistant 中使用技能
 
 :::note
-**Preview status**
+**预览状态**
 
-Skills in n8n Assistant are in Preview and may change in future releases. They aren't on every instance yet.
+n8n Assistant 中的技能目前处于预览（Preview）阶段，未来版本可能发生变化。并非每个实例都已启用。
 :::
 
-To let n8n Assistant use a skill, turn on **Enable for n8n Assistant** in the skill's edit dialog. n8n Assistant reads Global skills and the skills of the project you opened the conversation in. In the skills list, the **n8n Assistant** badge shows which skills have this setting on.
+要让 n8n Assistant 使用某条技能，请在该技能的编辑对话框中打开**为 n8n Assistant 启用**。n8n Assistant 会读取全局技能，以及你打开对话时所在项目的技能。在技能列表中，**n8n Assistant** 徽章标明了开启了这一设置的技能。
 
-## Use skills in MCP clients
+## 在 MCP 客户端中使用技能
 
-An MCP client connected to the [n8n MCP server](/connect/connect-to-n8n-mcp-server/) can work with skills in two ways:
+连接到 [n8n MCP 服务器](/connect/connect-to-n8n-mcp-server/)的 MCP 客户端可以通过两种方式使用技能：
 
-* **Manage skills:** find, read, create, change, and delete skills with the skill tools. This works in every MCP client.
-* **Use skills:** load n8n skills and follow them, as the client does with its own skills. This works only in MCP clients that support the MCP skills extension, and only for skills that you turn on for MCP clients.
+* **管理技能**：用技能工具查找、读取、创建、修改和删除技能。这在所有 MCP 客户端中都可用。
+* **使用技能**：加载 n8n 技能并遵循它们，就像客户端对待自己的技能那样。这仅在支持 MCP skills 扩展的 MCP 客户端中可用，而且仅限你为 MCP 客户端开启的技能。
 
-The scopes and permissions of skills apply to MCP clients in both cases.
+两种情况下，技能的作用域和权限同样适用于 MCP 客户端。
 
-### Manage skills with the skill tools
+### 用技能工具管理技能
 
-The n8n MCP server has these skill tools:
+n8n MCP 服务器提供这些技能工具：
 
-| Tool                | What it does                                                                |
+| 工具                | 作用                                                                |
 | ------------------- | --------------------------------------------------------------------------- |
-| `search_n8n_skills` | Searches skills by name, scope, or project                                  |
-| `get_skill`         | Reads a skill with its instructions, references, and the agents that use it |
-| `create_skill`      | Creates a skill                                                             |
-| `update_skill`      | Changes a skill. A content change creates a new version.                    |
-| `delete_skill`      | Deletes a skill. n8n refuses while an agent uses it.                        |
+| `search_n8n_skills` | 按名称、作用域或项目搜索技能                                  |
+| `get_skill`         | 读取一条技能及其指令、参考资料，以及使用它的智能体 |
+| `create_skill`      | 创建一条技能                                                             |
+| `update_skill`      | 修改一条技能。内容变更会创建一个新版本。                    |
+| `delete_skill`      | 删除一条技能。当某个智能体正在使用它时，n8n 会拒绝删除。                        |
 
-The skill tools work for every skill you can see, whatever the setting **Enable for MCP clients** is. For a synced skill, `search_n8n_skills` and `get_skill` also return its sync status and the repository it comes from. For each tool's parameters and output, see [Skills](/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference/#skills) in the MCP server tools reference.
+技能工具对你能看到的每条技能都可用，无论**为 MCP 客户端启用**设置如何。对于已同步的技能，`search_n8n_skills` 和 `get_skill` 还会返回它的同步状态和来源仓库。各工具的参数与输出请参见 MCP 服务器工具参考中的[技能](/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference/#skills)。
 
-### Import skills from GitHub with the skill source tools
+### 用技能来源工具从 GitHub 导入技能
 
-When importing skills from GitHub is on, the n8n MCP server also has these tools:
+当从 GitHub 导入技能的功能开启时，n8n MCP 服务器还提供这些工具：
 
-| Tool                        | What it does                                                                                               |
+| 工具                        | 作用                                                                                               |
 | --------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `list_skill_sources`        | Lists the connected repositories you can see, with their sync status and update counts                     |
-| `discover_skill_source`     | Previews the skills in a link to a public repository, with the result of the security check for each skill |
-| `import_skills_from_source` | Connects a public repository and imports the skills you pick as synced skills                              |
+| `list_skill_sources`        | 列出你能看到的已连接仓库，以及它们的同步状态和更新计数                     |
+| `discover_skill_source`     | 预览指向公开仓库的链接中的技能，以及每条技能的安全检查结果 |
+| `import_skills_from_source` | 连接一个公开仓库，并把你选中的技能作为已同步技能导入                              |
 
-To import skills, ask the MCP client to preview a link, for example "Preview the skills in `https://github.com/rmakowiak/example-skills` for my personal project". The client calls `discover_skill_source` and shows you the skills and their check results. Tell the client which skills to import. The client then calls `import_skills_from_source` with the same link, the same scope, and the revision from the preview.
+要导入技能，请让 MCP 客户端预览一个链接，例如"预览 `https://github.com/rmakowiak/example-skills` 中供我个人项目使用的技能"。客户端会调用 `discover_skill_source`，并为你展示这些技能及其检查结果。告诉客户端要导入哪些技能。客户端随后会用相同的链接、相同的作用域和预览时的 revision 调用 `import_skills_from_source`。
 
-n8n reads the repository again before it imports. If the repository changed after the preview, n8n imports nothing and asks for a new preview. n8n imports the picked skills that pass the security check, and the result lists the other picked skills with a reason.
+导入之前 n8n 会重新读取仓库。如果仓库在预览之后发生了变化，n8n 不会导入任何内容，并要求重新预览。n8n 会导入通过安全检查的所选技能，并在结果中列出其余所选技能及原因。
 
-n8n doesn't ask you to approve an import from an MCP client. The **Create, update and delete skills** permission that you gave the client covers it. If you want to approve each import, set that in your MCP client.
+n8n 不会要求你批准来自 MCP 客户端的导入。你授予客户端的**创建、更新和删除技能**（Create, update and delete skills）权限已覆盖它。如果你想逐次批准导入，请在你的 MCP 客户端中设置。
 
-An imported skill starts with **Enable for n8n Assistant** and **Enable for MCP clients** off, and no agent uses it. For what MCP clients can't do with repositories, see [Import skills with n8n Assistant or an MCP client](#import-skills-with-n8n-assistant-or-an-mcp-client).
+导入的技能初始状态下**为 n8n Assistant 启用**和**为 MCP 客户端启用**均为关闭，也没有智能体使用它。关于 MCP 客户端无法对仓库做的事，参见[用 n8n Assistant 或 MCP 客户端导入技能](#用-n8n-assistant-或-mcp-客户端导入技能)。
 
-### Use skills in clients with the skills extension
+### 在支持技能扩展的客户端中使用技能
 
 :::note
-**Preview status**
+**预览状态**
 
-Using skills through the MCP skills extension is in Preview and may change in future releases. It isn't on every instance yet.
+通过 MCP skills 扩展使用技能目前处于预览（Preview）阶段，未来版本可能发生变化。并非每个实例都已启用。
 :::
 
-The [MCP skills extension](https://modelcontextprotocol.io/seps/2640-skills-extension) lets an MCP server offer skills to a client. The n8n MCP server supports it with the extension's `skills/list` and `skills/get` requests. A client that supports the extension lists the n8n skills next to its own skills, and loads a skill when a task matches its description.
+[MCP skills 扩展](https://modelcontextprotocol.io/seps/2640-skills-extension)让 MCP 服务器可以向客户端提供技能。n8n MCP 服务器通过该扩展的 `skills/list` 和 `skills/get` 请求支持它。支持该扩展的客户端会把 n8n 技能列在自己的技能旁边，并在某个任务与技能描述匹配时加载它。
 
-To offer a skill to these clients, turn on **Enable for MCP clients** in the skill's edit dialog. In the skills list, the MCP icon shows which skills have this setting on.
+要向这类客户端提供某条技能，请在该技能的编辑对话框中打开**为 MCP 客户端启用**。在技能列表中，MCP 图标标明了开启了这一设置的技能。
 
-In an MCP client without the extension, this setting has no effect. Use the skill tools in that client instead.
+在不支持该扩展的 MCP 客户端中，这一设置不起作用。请改用该客户端中的技能工具。
 
-From n8n 3.8.0, the instance also needs instance-level MCP access and the **Skills** setting on. Users with the `mcp:manage` scope turn **Skills** on or off in **Instance settings** > **Instance-level MCP** > **Context**. If nobody changed the setting, **Skills** is off on an Enterprise plan and on for other plans. If `N8N_MCP_MANAGED_BY_ENV` is `true`, you can't change **Skills** in the UI, and `N8N_MCP_SKILLS_ENABLED` sets it. When **Skills** is off:
+从 n8n 3.8.0 起，实例还需要开启实例级 MCP 访问和**技能**（Skills）设置。拥有 `mcp:manage` 作用域的用户可以在**实例设置** > **实例级 MCP**（Instance-level MCP）> **上下文**中开启或关闭**技能**。如果没有人改过该设置，**技能**在 Enterprise 套餐上默认关闭，在其他套餐上默认开启。如果 `N8N_MCP_MANAGED_BY_ENV` 为 `true`，你无法在 UI 中修改**技能**，此时由 `N8N_MCP_SKILLS_ENABLED` 决定。**技能**关闭时：
 
-* The n8n MCP server doesn't offer skills through the extension.
-* The skill's edit dialog doesn't show **Enable for MCP clients**, and the skills list doesn't show the MCP icon.
-* n8n keeps the **Enable for MCP clients** value of each skill. The skill tools work as before.
+* n8n MCP 服务器不再通过该扩展提供技能。
+* 技能的编辑对话框不再显示**为 MCP 客户端启用**，技能列表也不再显示 MCP 图标。
+* n8n 会保留每条技能的**为 MCP 客户端启用**取值。技能工具照常工作。
 
-### MCP client permissions for skills
+### MCP 客户端使用技能的权限
 
-When you connect an MCP client with OAuth, n8n asks you to approve two permissions in the **Skills** group:
+当你通过 OAuth 连接 MCP 客户端时，n8n 会要求你批准**技能**（Skills）组中的两个权限：
 
-| Permission on the consent screen     | OAuth scope   | Tools                                                                                                                                                        |
+| 授权页面上的权限     | OAuth 作用域   | 工具                                                                                                                                                        |
 | ------------------------------------ | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **List and read skills**             | `skill:read`  | `search_n8n_skills`, `get_skill`, `list_skill_sources`                                                                                                       |
-| **Create, update and delete skills** | `skill:write` | `create_skill`, `update_skill`, `delete_skill`, `search_n8n_skills`, `get_skill`, `list_skill_sources`, `discover_skill_source`, `import_skills_from_source` |
+| **列出并读取技能**（List and read skills）             | `skill:read`  | `search_n8n_skills`、`get_skill`、`list_skill_sources`                                                                                                       |
+| **创建、更新和删除技能**（Create, update and delete skills） | `skill:write` | `create_skill`、`update_skill`、`delete_skill`、`search_n8n_skills`、`get_skill`、`list_skill_sources`、`discover_skill_source`、`import_skills_from_source` |
 
-The consent screen lists the three skill source tools only when importing skills from GitHub is on. A client that already has these permissions gets the skill source tools without a new connection.
+只有当从 GitHub 导入技能的功能开启时，授权页面才会列出这三个技能来源工具。已拥有这些权限的客户端无需重新连接即可获得技能来源工具。
 
-If you connected a client before skills were on, reconnect it to grant these permissions. See [Reviewing and revoking client access](/connect/connect-to-n8n-mcp-server/#revoking-client-access).
+如果你在技能开启之前连接了客户端，请重新连接以授予这些权限。参见[审查和撤销客户端访问](/connect/connect-to-n8n-mcp-server/#revoking-client-access)。
 
-## Create and change skills from n8n Assistant
+## 用 n8n Assistant 创建和修改技能
 
-You can ask n8n Assistant to list, read, create, update, or delete skills, for example "Create a skill for triaging support tickets". n8n Assistant creates skills for a project or for the whole instance, and only where you have permission. It can't add a skill to an agent. Use the agent builder for that.
+你可以让 n8n Assistant 列出、读取、创建、更新或删除技能，例如"创建一条用于工单分类的技能"。n8n Assistant 可以为某个项目或整个实例创建技能，且只在你有权限的地方操作。它不能把技能添加到智能体，请使用智能体构建器完成这件事。
 
-Before n8n Assistant creates, updates, or deletes a skill, it asks you to approve the action. Select **Allow once** to approve one action. For creating and updating, you can also select **Always allow** to approve them for the rest of the session. n8n Assistant asks before each deletion.
+在 n8n Assistant 创建、更新或删除技能之前，它会要求你批准该操作。选择**允许一次**（Allow once）来批准单个操作。对于创建和更新，你还可以选择**始终允许**（Always allow），在本次会话的剩余时间内放行。每次删除 n8n Assistant 都会再次询问。
 
-Instance owners and admins control these actions in **Instance settings** > **Assistant** > **Permissions**, in the **Skills** group:
+实例所有者和管理员在**实例设置** > **Assistant** > **权限**的**技能**（Skills）组中控制这些操作：
 
-| Permission        | Default       |
+| 权限        | 默认值       |
 | ----------------- | ------------- |
-| **Create skills** | **Ask first** |
-| **Update skills** | **Ask first** |
-| **Delete skills** | **Ask first** |
+| **创建技能**（Create skills） | **先询问**（Ask first） |
+| **更新技能**（Update skills） | **先询问** |
+| **删除技能**（Delete skills） | **先询问** |
 
-Set a permission to **Allow** to skip the approval, or to **Block** to stop n8n Assistant from doing the action. With **Block** set, n8n Assistant can still list and read skills.
+把权限把权限设为**允许**（Allow）可以跳过批准，设为**阻止**（Block）则禁止 n8n Assistant 执行该操作。设为**阻止**后，n8n Assistant 仍可以列出和读取技能。
 
-### Import skills from GitHub with n8n Assistant
+### 用 n8n Assistant 从 GitHub 导入技能
 
-When importing skills from GitHub is on, you can ask n8n Assistant to import skills from a public repository:
+当从 GitHub 导入技能的功能开启时，你可以让 n8n Assistant 从公开仓库导入技能：
 
-1. Ask n8n Assistant to preview a link, for example "Show me the skills in `https://github.com/rmakowiak/example-skills`". Say where the skills go: a project, or the whole instance.
-2. n8n Assistant lists the skills with the result of the security check for each one. Tell it which skills to import.
-3. n8n Assistant asks you to approve the import. The request names the repository, the scope, and the skills that n8n imports. It also says how many of the skills you picked can't come in.
-4. Select **Allow once**.
+1. 让 n8n Assistant 预览一个链接，例如"给我看看 `https://github.com/rmakowiak/example-skills` 里的技能"。同时说明技能的去向：某个项目，还是整个实例。
+2. n8n Assistant 会列出这些技能及每条技能的安全检查结果。告诉它要导入哪些技能。
+3. n8n Assistant 会要求你批准这次导入。请求会写明仓库、作用域和 n8n 将导入的技能，还会说明你选中的技能中有多少无法导入。
+4. 选择**允许一次**。
 
-n8n Assistant asks before each import. An import has no **Always allow** option, and the **Allow** setting of a permission doesn't skip this approval. The import uses the **Create skills** permission. If that permission is **Block**, n8n Assistant can't import skills.
+每次导入 n8n Assistant 都会先询问。导入操作没有**始终允许**选项，权限的**允许**设置也不能跳过这次批准。导入使用的是**创建技能**权限。如果该权限为**阻止**，n8n Assistant 就无法导入技能。
 
-n8n reads the repository again before it imports. If the repository changed after the preview, n8n imports nothing, and n8n Assistant must preview the link again.
+导入之前 n8n 会重新读取仓库。如果仓库在预览之后发生了变化，n8n 不会导入任何内容，n8n Assistant 必须重新预览该链接。
 
-An imported skill starts with **Enable for n8n Assistant** off. Turn it on in the skill's edit dialog to let n8n Assistant use the skill.
+导入的技能初始状态下**为 n8n Assistant 启用**为关闭。请在技能的编辑对话框中打开它，让 n8n Assistant 使用这条技能。
 
-You can also ask n8n Assistant to list the connected repositories and the synced skills that have updates. For what n8n Assistant can't do with repositories, see [Import skills with n8n Assistant or an MCP client](#import-skills-with-n8n-assistant-or-an-mcp-client).
+你还可以让 n8n Assistant 列出已连接的仓库，以及有更新待接受的已同步技能。关于 n8n Assistant 无法对仓库做的事，参见[用 n8n Assistant 或 MCP 客户端导入技能](#用-n8n-assistant-或-mcp-客户端导入技能)。
 
-## Skill versions
+## 技能版本
 
-Each save that changes a skill's content creates a new version. A save that changes nothing creates no version.
+每次保存且内容发生变化的操作都会为技能创建一个新版本。没有造成任何变更的保存不会创建版本。
 
-Agents use versions this way:
+智能体这样使用版本：
 
-* A draft agent uses the latest version of each skill, unless you pinned a version in the agent.
-* A published agent keeps the version it had when you published it. It moves to a newer version only when you publish the agent again.
+* 草稿状态的智能体使用每条技能的最新版本，除非你在智能体中固定了某个版本。
+* 已发布的智能体保持你发布时它所用的版本。只有在你重新发布智能体时，它才会切换到更新的版本。
 
-When a skill changes, a published agent that uses it shows unpublished changes.
+当某条技能发生变化时，使用它的已发布智能体会显示"存在未发布的变更"。
 
-To see the history of a skill, open its options menu in the list and select **Version history**. There you can compare two versions. From an older version, select **Restore as new version** to make it the latest version again.
+要查看技能的历史，请在列表中打开它的选项菜单并选择**版本历史**（Version history）。在那里你可以比较两个版本。从某个旧版本上，选择**恢复为新版本**（Restore as new version）可以让它重新成为最新版本。
 
-A synced skill gets a new version each time someone accepts an update from GitHub.
+每当有人接受来自 GitHub 的更新，已同步的技能就会获得一个新版本。
 
-## Manage skills
+## 管理技能
 
-The skills list shows each skill's **Scope**, the **Agents** that use it, **Created by**, and **Last updated**. Filter the list by scope, agent, creator, or source, or search by name. Synced skills appear under their source. See [Sources in the skills list](#sources-in-the-skills-list).
+技能列表会显示每条技能的**作用域**、使用它的**智能体**（Agents）、**创建者**（Created by）和**上次更新**（Last updated）。你可以按作用域、智能体、创建者或来源过滤列表，或按名称搜索。已同步的技能会显示在其来源下方。参见[技能列表中的来源](#技能列表中的来源)。
 
-Each skill's options menu has these actions:
+每条技能的选项菜单包含这些操作：
 
-* **Edit**, or **View** if you can't change the skill
-* **Version history**
-* **Download**
-* **Stop syncing**, for synced skills only
-* **Delete**
+* **编辑**（Edit），如果你无权修改该技能则显示**查看**（View）
+* **版本历史**
+* **下载**（Download）
+* **停止同步**，仅限已同步的技能
+* **删除**（Delete）
 
-n8n doesn't delete a skill that an agent uses. Remove the skill from each agent first, including agents in published versions. Deleting can't be undone.
+当某个智能体正在使用某条技能时，n8n 不会删除它。请先从每个智能体中移除该技能，包括处于已发布版本中的智能体。删除操作无法撤销。
 
-## Write effective skills
+## 写出有效的技能
 
-* **Write the description for matching.** Agents pick a skill by its **When to use this skill** text. Name the tasks and the words that requests use, for example "Use when someone asks to triage a support ticket or set its priority."
-* **Cover one kind of task in each skill.** A narrow skill matches the right requests and is easier to update.
-* **Write the instructions as steps.** Say what to do, in which order, and what the result looks like.
-* **Move long material to references.** Put examples, tables, and policies in `references/` files, and name the file in the instructions where the agent needs it.
+* **为匹配而写描述**。智能体根据**何时使用此技能**的文本来挑选技能。请写出任务名称和请求中会出现的词，例如"当有人要求对支持工单进行分类或设置优先级时使用。"
+* **每条技能只覆盖一类任务**。范围窄的技能能匹配到正确的请求，也更容易更新。
+* **把指令写成步骤**。说明要做什么、按什么顺序做，以及结果长什么样。
+* **把长篇材料移到参考资料**。把示例、表格和政策放进 `references/` 文件，并在指令中智能体需要该文件的位置写明文件名。
 
-## Turn on skills on a self-hosted instance
+## 在自托管实例上开启技能
 
-Skills are part of the agents module, which is on by default. If you turned off the agents module with `N8N_DISABLED_MODULES`, skills are off too. Skills also need one or more of these features on: agents, n8n Assistant, or instance-level MCP access.
+技能属于智能体（agents）模块的一部分，该模块默认开启。如果你用 `N8N_DISABLED_MODULES` 关闭了智能体模块，技能也会一并关闭。技能还需要以下功能至少一项处于开启状态：智能体、n8n Assistant 或实例级 MCP 访问。
 
-n8n turns on three parts of skills step by step, with feature flags:
+n8n 会通过功能开关逐步开启技能的三个部分：
 
-| Flag                             | Turns on                                                                                                                                                                                                                                                                                              |
+| 开关                             | 开启的内容                                                                                                                                                                                                                                                                                              |
 | -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `136_skill_sync`                 | [Import skills from GitHub](#import-skills-from-github), in **Instance settings** > **Context** > **Skills**, in n8n Assistant, and in MCP clients. The **Skill Sync** setting must also be on. From n8n 3.7.0, n8n doesn't use this flag, and the **Skill Sync** setting alone controls the feature. |
-| `130_attach_skills_to_assistant` | **Enable for n8n Assistant**, and skills in n8n Assistant                                                                                                                                                                                                                                             |
-| `128_mcp_skills_extension`       | **Enable for MCP clients**, and loading skills automatically in MCP clients                                                                                                                                                                                                                           |
+| `136_skill_sync`                 | [从 GitHub 导入技能](#从-github-导入技能)，位于**实例设置** > **上下文** > **技能**、n8n Assistant 和 MCP 客户端中。**Skill Sync** 设置也必须开启。自 n8n 3.7.0 起，n8n 不再使用这个开关，仅由 **Skill Sync** 设置控制该功能。 |
+| `130_attach_skills_to_assistant` | **为 n8n Assistant 启用**，以及 n8n Assistant 中的技能                                                                                                                                                                                                                                             |
+| `128_mcp_skills_extension`       | **为 MCP 客户端启用**，以及在 MCP 客户端中自动加载技能                                                                                                                                                                                                                           |
 
-To turn them on yourself, set `N8N_FEATURE_FLAG_OVERRIDES`. For example, add this value to your `.env` file. If `N8N_FEATURE_FLAG_OVERRIDES` already has other entries, keep them in the same JSON object.
+要自己开启它们，请设置 `N8N_FEATURE_FLAG_OVERRIDES`。例如，在 `.env` 文件中添加下面这个值。如果 `N8N_FEATURE_FLAG_OVERRIDES` 已有其他条目，请把它们保留在同一个 JSON 对象中。
 
 ```bash
 N8N_FEATURE_FLAG_OVERRIDES='{"136_skill_sync":true,"130_attach_skills_to_assistant":true,"128_mcp_skills_extension":true}'
 ```
 
-Restart n8n to apply the change. Set each value to the boolean `true`, not a string.
+重启 n8n 以应用更改。每个值都要设为布尔值 `true`，而不是字符串。
 
-### Skill Sync environment variables
+### Skill Sync 环境变量
 
-| Variable                                | Default | What it does                                                                                                                      |
+| 变量                                | 默认值 | 作用                                                                                                                      |
 | --------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| `N8N_SKILL_SYNC_MANAGED_BY_ENV`         | `false` | When `true`, n8n applies `N8N_SKILL_SYNC_ENABLED` on every startup, and admins can't change the **Skill Sync** setting in the UI. |
-| `N8N_SKILL_SYNC_ENABLED`                | `false` | Whether Skill Sync is on. n8n reads this variable only when `N8N_SKILL_SYNC_MANAGED_BY_ENV` is `true`.                            |
-| `N8N_SKILL_SYNC_CHECK_INTERVAL_SECONDS` | `3600`  | How often n8n checks each source for updates, in seconds. The minimum is `60`.                                                    |
+| `N8N_SKILL_SYNC_MANAGED_BY_ENV`         | `false` | 设为 `true` 时，n8n 会在每次启动时应用 `N8N_SKILL_SYNC_ENABLED`，管理员无法在 UI 中修改 **Skill Sync** 设置。 |
+| `N8N_SKILL_SYNC_ENABLED`                | `false` | 是否开启 Skill Sync。只有当 `N8N_SKILL_SYNC_MANAGED_BY_ENV` 为 `true` 时，n8n 才读取这个变量。                            |
+| `N8N_SKILL_SYNC_CHECK_INTERVAL_SECONDS` | `3600`  | n8n 检查每个来源更新的频率，单位为秒。最小值为 `60`。                                                    |
 
-## Related resources
+## 相关资源
 
-* [Agentic context management](/build/agentic-context-management/)
-* [Preferences](/build/agentic-context-management/preferences/)
-* [Collections](/build/agentic-context-management/collections/)
-* [Build and manage agents](/build/build-and-manage-agents/)
-* [Use n8n Assistant](/build/ways-of-building-workflows/n8n-assistant/)
-* [Use n8n MCP server](/build/ways-of-building-workflows/connect-to-n8n-mcp-server/)
-* [Connect to n8n MCP server](/connect/connect-to-n8n-mcp-server/)
-* [MCP server tools reference](/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference/)
+* [智能体上下文管理](/build/agentic-context-management/)
+* [偏好设置](/build/agentic-context-management/preferences/)
+* [集合](/build/agentic-context-management/collections/)
+* [构建并管理智能体](/build/build-and-manage-agents/)
+* [使用 n8n Assistant](/build/ways-of-building-workflows/n8n-assistant/)
+* [使用 n8n MCP 服务器](/build/ways-of-building-workflows/connect-to-n8n-mcp-server/)
+* [连接到 n8n MCP 服务器](/connect/connect-to-n8n-mcp-server/)
+* [MCP 服务器工具参考](/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference/)
 

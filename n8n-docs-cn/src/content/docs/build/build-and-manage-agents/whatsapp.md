@@ -1,169 +1,169 @@
 ---
-title: "Connect an agent to WhatsApp"
-description: "Connect an n8n agent to WhatsApp so people can message it from their phone. Covers how the channel works, conversations and sessions, the 24-hour customer service window, template messages, media, app"
+title: "将智能体连接到 WhatsApp"
+description: "把 n8n 智能体连接到 WhatsApp，让人们可以用手机给它发消息。涵盖渠道的工作方式、对话与会话、24 小时客服窗口、模板消息、媒体与应用设置。"
 ---
 
 
-Connect an n8n agent to WhatsApp so people can message it from their phone. Covers how the channel works, conversations and sessions, the 24-hour customer service window, template messages, media, app
+把 n8n 智能体连接到 WhatsApp，让人们可以用手机给它发消息。涵盖渠道的工作方式、对话与会话、24 小时客服窗口、模板消息、媒体与应用设置。
 
-The WhatsApp channel lets people message an n8n agent on WhatsApp, using a phone number you connect through the WhatsApp Business Platform from Meta.
+WhatsApp 渠道让人们可以在 WhatsApp 上给 n8n 智能体发消息，使用的是你通过 Meta 的 WhatsApp Business Platform 接入的一个电话号码。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-The WhatsApp channel is available on:
+WhatsApp 渠道在以下版本可用：
 
-* **n8n Cloud:** All plans from n8n 2.50.0
-* **Self-hosted:** All plans from n8n 2.50.0
+* **n8n Cloud**：自 n8n 2.50.0 起的所有套餐
+* **自托管**：自 n8n 2.50.0 起的所有套餐
   :::
 
 :::note
-**Preview status**
+**预览状态**
 
-The WhatsApp channel for agents is in Preview and may change in future releases. Avoid relying on it in production.
+智能体的 WhatsApp 渠道目前处于预览（Preview）阶段，未来版本可能发生变化。请避免在生产环境中依赖它。
 :::
 
-You connect WhatsApp with a Meta app, a phone number, and a credential in n8n. See [Set up the WhatsApp channel](/build/build-and-manage-agents/whatsapp/set-up-the-whatsapp-channel/) for the steps.
+连接 WhatsApp 需要一个 Meta 应用、一个电话号码和 n8n 中的一个凭据。具体步骤参见[设置 WhatsApp 渠道](/build/build-and-manage-agents/whatsapp/set-up-the-whatsapp-channel/)。
 
-## How the WhatsApp channel works
+## WhatsApp 渠道如何工作
 
-A WhatsApp agent has four components: three on the Meta side and one credential in n8n.
+一个 WhatsApp 智能体有四个组成部分：Meta 侧的三个，以及 n8n 中的一个凭据。
 
-| Component                              | What it does                                                                                      |
+| 组成部分                              | 作用                                                                                      |
 | -------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| **Meta app with the WhatsApp product** | Receives messages for your number and sends them to n8n through a webhook.                        |
-| **WhatsApp Business Account**          | Owns the phone number and the message templates. In n8n, its ID is the **Messaging Account ID**.  |
-| **Phone number**                       | The number people message. It can't already be in use with the WhatsApp or WhatsApp Business app. |
-| **WhatsApp Bot API credential**        | Stores the access token, phone number ID, Messaging Account ID, and app secret in n8n.            |
+| **带 WhatsApp 产品的 Meta 应用** | 接收发给你号码的消息，并通过 webhook 把它们发送到 n8n。                        |
+| **WhatsApp Business 账户**（WhatsApp Business Account）          | 拥有该电话号码和消息模板。在 n8n 中，它的 ID 就是 **Messaging Account ID**（消息账户 ID）。  |
+| **电话号码**                       | 人们发消息的号码。它不能已被 WhatsApp 或 WhatsApp Business 应用占用。 |
+| **WhatsApp Bot API 凭据**        | 在 n8n 中存储访问令牌、电话号码 ID、消息账户 ID 和应用密钥（app secret）。            |
 
-When someone messages the number:
+当有人给这个号码发消息时：
 
-1. Meta sends the message to the callback URL of your agent in n8n.
-2. n8n checks the message signature with the app secret.
-3. n8n runs the published version of the agent.
-4. The agent replies in the same chat. While it works, WhatsApp shows "typing…" and marks the person's message as read.
+1. Meta 把消息发送到你在 n8n 中该智能体的回调 URL。
+2. n8n 用应用密钥校验消息签名。
+3. n8n 运行智能体的已发布版本。
+4. 智能体在同一个聊天中回复。它处理期间，WhatsApp 会显示"正在输入……"，并把对方的消息标记为已读。
 
 :::note
-**Publish the agent first**
+**先发布智能体**
 
-The WhatsApp channel runs the published version of the agent. Until you publish the agent, it doesn't reply on WhatsApp.
+WhatsApp 渠道运行的是智能体的已发布版本。在发布智能体之前，它不会在 WhatsApp 上回复。
 :::
 
-## Who can message the agent
+## 谁可以给智能体发消息
 
-The WhatsApp channel works in one-to-one chats only. WhatsApp groups aren't supported.
+WhatsApp 渠道只支持一对一聊天。不支持 WhatsApp 群组。
 
-Anyone who has the phone number can message the agent. The channel doesn't have an allow list, so write the agent's instructions with that in mind. Only give it tools that are safe for anyone to use.
+任何拥有这个电话号码的人都可以给智能体发消息。该渠道没有允许名单，因此写智能体指令时要考虑到这一点：只给它对任何人都安全的工具。
 
-## Conversations and sessions
+## 对话与会话
 
-n8n keeps a separate conversation for each person, based on their phone number. A number written as `+44 20 7946 0000` or `442079460000` counts as the same person.
+n8n 会按电话号码为每个人保留一个独立的对话。写成 `+44 20 7946 0000` 或 `442079460000` 的号码算作同一个人。
 
-The agent remembers earlier messages in a session. A new session starts automatically after 30 minutes without messages. The `/new` command doesn't work in WhatsApp.
+智能体记得一个会话中更早的消息。30 分钟没有消息后会自动开启新会话。`/new` 命令在 WhatsApp 中无效。
 
-## The 24-hour customer service window
+## 24 小时客服窗口
 
-WhatsApp only lets a business send free-form messages within 24 hours of the person's last message. This is the customer service window. Each new message from the person opens it again.
+WhatsApp 只允许企业在对方最后一次消息的 24 小时内发送自由格式消息。这就是客服窗口（customer service window）。对方每发一条新消息，窗口都会重新打开。
 
-* **Inside the window:** the agent can reply and send any message.
-* **Outside the window:** the agent can only send an approved [template message](#template-messages). If it tries to send free-form text, n8n stops the message and tells the agent to use a template instead. If no template fits, the agent tells you it can't reach the person until they message again.
+* **窗口内**：智能体可以回复并发送任何消息。
+* **窗口外**：智能体只能发送一条已获批准的[模板消息](#模板消息)。如果它试图发送自由格式文本，n8n 会拦截这条消息，并让智能体改用模板。如果没有合适的模板，智能体会告诉你，在对方再次发消息之前它无法联系上这个人。
 
-Sending a template doesn't open the window again. The window only opens when the person replies.
+发送模板不会重新打开窗口。只有对方回复时窗口才会打开。
 
-## Template messages
+## 模板消息
 
-Template messages are messages Meta approved in advance. The agent uses them to reach people outside the 24-hour window, for example from a scheduled task.
+模板消息是 Meta 预先批准的消息。智能体用它们在 24 小时窗口之外联系人们，例如来自某个定时任务。
 
-The agent can use templates that meet all these conditions:
+智能体只能使用同时满足以下条件的模板：
 
-* Meta approved the template.
-* The template is in the **Utility** category. To send **Marketing** or **Authentication** templates, use the [WhatsApp Business Cloud node](/integrations/builtin/app-nodes/n8n-nodes-base-whatsapp/) in a workflow instead.
-* The header, if any, is text without placeholders.
-* The buttons, if any, don't need values: quick reply, phone number, or a static URL.
+* Meta 已批准该模板。
+* 模板属于 **Utility**（实用）类别。要发送 **Marketing**（营销）或 **Authentication**（认证）模板，请改在工作流中使用 [WhatsApp Business Cloud 节点](/integrations/builtin/app-nodes/n8n-nodes-base-whatsapp/)。
+* 标题（如有）是不带占位符的文本。
+* 按钮（如有）不需要填值：快速回复、电话号码，或一个静态 URL。
 
-The body can have placeholders, positional (`{{1}}`) or named (`{{order_id}}`). The agent fills them in when it sends the template. Values can't contain new lines, tabs, or more than four spaces in a row.
+正文可以带占位符，位置式（`{{1}}`）或命名式（`{{order_id}}`）均可。智能体在发送模板时填入它们。取值不能包含换行、制表符，也不能连续超过四个空格。
 
-You create and manage templates in WhatsApp Manager. n8n only reads them. The agent lists the templates it can send, picks one that fits, and fills in the placeholders.
+你在 WhatsApp Manager 中创建和管理模板。n8n 只读取它们。智能体会列出它能发送的模板，挑一条合适的，并填好占位符。
 
-## Messages the agent sends on its own
+## 智能体主动发送的消息
 
-The agent can also start a conversation, for example from a scheduled task like "Send +44 20 7946 0000 the order update". Who it can message depends on what started the run:
+智能体也可以主动开启对话，例如来自"把订单更新发给 +44 20 7946 0000"这样的定时任务。它能给谁发消息取决于这次运行是怎么启动的：
 
-| Run started by                     | Who the agent can message            |
+| 运行的启动方式                     | 智能体可以给谁发消息            |
 | ---------------------------------- | ------------------------------------ |
-| A WhatsApp message                 | Only the person in that conversation |
-| A scheduled task, or a chat in n8n | Any phone number                     |
+| 一条 WhatsApp 消息                 | 仅该对话中的这个人 |
+| 一个定时任务，或 n8n 中的聊天 | 任何电话号码                     |
 
-This stops someone on WhatsApp from asking the agent to message other people.
+这可以防止有人在 WhatsApp 上让智能体给其他人发消息。
 
-Messages the agent starts still follow the [24-hour customer service window](#the-24-hour-customer-service-window). If the person hasn't messaged the number in the last 24 hours, the agent needs a template.
+智能体主动发起的消息同样遵循 [24 小时客服窗口](#24-小时客服窗口)。如果对方在过去 24 小时内没有给这个号码发过消息，智能体就需要一条模板。
 
-## Buttons and lists
+## 按钮与列表
 
-The agent can ask people to choose from options. WhatsApp shows them in one of two ways:
+智能体可以让人们从选项中选择。WhatsApp 用以下两种方式之一展示：
 
-* **Up to three options:** reply buttons under the message.
-* **More than three options:** a list that opens from a **Choose an option** button.
+* **不超过三个选项**：消息下方的回复按钮。
+* **超过三个选项**：从一个**选择一个选项**（Choose an option）按钮展开的列表。
 
-A list shows up to 10 rows. With more than 10 options, the list shows nine options and a **More…** row. Selecting **More…** sends the next options in a new message. A list can have up to 50 options, and n8n drops any after that.
+一个列表最多显示 10 行。选项超过 10 个时，列表会显示九个选项和一个 **More…**（更多）行。选择 **More…** 会用一条新消息发送下一批选项。一个列表最多可以有 50 个选项，超出的 n8n 会丢弃。
 
-WhatsApp also limits text length: 24 characters for a row title, 72 for a row description, and 20 for a button label.
+WhatsApp 还限制文本长度：行标题 24 个字符，行描述 72 个字符，按钮标签 20 个字符。
 
-## Files, media, and other message types
+## 文件、媒体与其他消息类型
 
-When **Download media** is on in the channel settings, the agent receives images, documents, and audio that people send. Each file can be up to 10 MB. If a file is larger, the agent gets the message without it and a note that n8n skipped the file.
+当渠道设置中的**下载媒体**（Download media）开启时，智能体会收到人们发送的图片、文档和音频。每个文件最大 10 MB。如果文件更大，智能体会收到不带该文件的消息，以及一条说明 n8n 跳过了该文件的备注。
 
-n8n keeps the media for 30 days by default, then deletes it. You can change this in the channel settings. See [Manage the WhatsApp channel](/build/build-and-manage-agents/whatsapp/manage-the-whatsapp-channel/#change-the-conversation-settings).
+n8n 默认把媒体保留 30 天，之后删除。你可以在渠道设置中修改这个时长。参见[管理 WhatsApp 渠道](/build/build-and-manage-agents/whatsapp/manage-the-whatsapp-channel/#更改对话设置)。
 
-For other message types, the agent gets a text description instead of the content:
+对于其他消息类型，智能体收到的是一段文字描述，而不是内容本身：
 
-| Message type           | What the agent receives                                                                                        |
+| 消息类型           | 智能体收到什么                                                                                        |
 | ---------------------- | -------------------------------------------------------------------------------------------------------------- |
-| Text                   | The text                                                                                                       |
-| Image or document      | The caption, or the file name for a document without a caption, plus the file if **Download media** is on      |
-| Audio or voice message | A note naming the message type, for example `[Voice message]`, plus the audio file if **Download media** is on |
-| Video or sticker       | A note naming the message type, for example `[Video]`                                                          |
-| Location               | The place name or coordinates, and the address                                                                 |
-| Contact                | The contact's name and phone number                                                                            |
+| 文本                   | 文本内容                                                                                                       |
+| 图片或文档      | 图注；没有图注的文档则是文件名；若**下载媒体**开启还会附带文件      |
+| 音频或语音消息 | 一条注明消息类型的备注，例如 `[Voice message]`；若**下载媒体**开启还会附带音频文件 |
+| 视频或贴纸       | 一条注明消息类型的备注，例如 `[Video]`                                                          |
+| 位置               | 地点名称或坐标，以及地址                                                                 |
+| 联系人                | 该联系人的姓名和电话号码                                                                            |
 
-n8n ignores reactions and other message types.
+n8n 会忽略表情回应和其他消息类型。
 
-### Voice messages
+### 语音消息
 
-n8n doesn't transcribe voice messages. It passes the recording to the agent as an audio file in `audio/ogg` format with the Opus codec. To understand voice messages, the agent needs a model that accepts audio input. If the model can't process audio, the agent says so in its reply.
+n8n 不会转录语音消息。它把录音作为 `audio/ogg` 格式、Opus 编码的音频文件传给智能体。要听懂语音消息，智能体需要一个接受音频输入的模型。如果模型无法处理音频，智能体会在回复中说明。
 
-## Approvals
+## 审批
 
-The agent can ask for approval before it sends messages on its own. In the channel settings, turn on **Ask before certain actions** and choose the **Actions that need approval**:
+智能体可以在主动发送消息之前请求审批。在渠道设置中，开启**特定操作前先询问**（Ask before certain actions）并选择**需要审批的操作**（Actions that need approval）：
 
-* **Send a direct message**
-* **Add a reaction**
-* **Send a template message**
+* **发送私信**（Send a direct message）
+* **添加回应**（Add a reaction）
+* **发送模板消息**（Send a template message）
 
-When you turn on the setting, n8n selects **Send a direct message** and **Send a template message**. If **Send a direct message** needs approval, template messages need approval too.
+开启该设置时，n8n 会默认选中**发送私信**和**发送模板消息**。如果**发送私信**需要审批，模板消息也需要审批。
 
-## Limitations
+## 限制
 
-* WhatsApp groups aren't supported. The agent only works in one-to-one chats.
-* The agent can't edit or delete messages it already sent.
-* Replies arrive as one message when the agent finishes. Messages over 4,096 characters arrive as several messages.
-* Cards can't show images.
-* Files people send can be up to 10 MB each.
-* n8n doesn't transcribe voice messages. The agent needs a model that accepts audio to understand them.
-* The agent can only send approved templates in the **Utility** category.
-* Each credential can connect only one agent to WhatsApp, and each agent has one WhatsApp connection.
-* WhatsApp can't be the destination for human-in-the-loop approvals from workflows.
-* Episodic memory doesn't apply to WhatsApp conversations yet. The agent remembers earlier messages in the same session, but not context from other conversations.
+* 不支持 WhatsApp 群组。智能体只在一对一聊天中工作。
+* 智能体无法编辑或删除它已经发送的消息。
+* 回复会在智能体完成后作为一条消息送达。超过 4,096 个字符的消息会拆成几条送达。
+* 卡片无法显示图片。
+* 人们发送的文件每个最大 10 MB。
+* n8n 不转录语音消息。智能体需要一个接受音频的模型才能听懂它们。
+* 智能体只能发送 **Utility**（实用）类别中已获批准的模板。
+* 每个凭据只能把一个智能体连接到 WhatsApp，每个智能体只有一个 WhatsApp 连接。
+* WhatsApp 不能作为工作流中人在回路（human in the loop）审批的目的地。
+* 情景记忆尚不适用于 WhatsApp 对话。智能体记得同一会话中更早的消息，但不记得来自其他对话的上下文。
 
-## In this section
+## 本节内容
 
-* [Set up the WhatsApp channel](/build/build-and-manage-agents/whatsapp/set-up-the-whatsapp-channel/): create the Meta app and credential, configure the webhook, and connect the agent.
-* [Manage the WhatsApp channel](/build/build-and-manage-agents/whatsapp/manage-the-whatsapp-channel/): change settings, understand Meta status messages, set up the channel again, remove it, and fix common problems.
+* [设置 WhatsApp 渠道](/build/build-and-manage-agents/whatsapp/set-up-the-whatsapp-channel/)：创建 Meta 应用和凭据、配置 webhook，并连接智能体。
+* [管理 WhatsApp 渠道](/build/build-and-manage-agents/whatsapp/manage-the-whatsapp-channel/)：修改设置、理解 Meta 状态消息、重新设置渠道、移除渠道，以及修复常见问题。
 
-## Related resources
+## 相关资源
 
-* [Build and manage agents](/build/build-and-manage-agents/)
-* [Guardrails and approvals](/build/build-and-manage-agents/guardrails-and-approvals/)
-* [Connect an agent to Microsoft Teams](/build/build-and-manage-agents/microsoft-teams/)
-* [Connect an agent to your app with the API channel](/build/build-and-manage-agents/api/)
+* [构建并管理智能体](/build/build-and-manage-agents/)
+* [护栏与审批](/build/build-and-manage-agents/guardrails-and-approvals/)
+* [将智能体连接到 Microsoft Teams](/build/build-and-manage-agents/microsoft-teams/)
+* [通过 API 渠道将智能体连接到你的应用](/build/build-and-manage-agents/api/)
 

@@ -8,15 +8,15 @@ description: "在 n8n Cloud 与自托管之间做出选择，并了解许可证�
 
 n8n 提供两种主要部署方式：**n8n Cloud**（全托管）和**自托管**（部署在你自己的基础设施上）。选择时需要做两个决定：
 
-1. **云托管还是自托管？** 决定由 n8n 还是由你来管理基础设施。
-2. **选哪种套餐或版本？** 在每种方式内部，选择具备你所需功能与限额的档位。
+1. **云托管还是自托管**？ 决定由 n8n 还是由你来管理基础设施。
+2. **选哪种套餐或版本**？ 在每种方式内部，选择具备你所需功能与限额的档位。
 
 本页会帮你完成这两个选择。
 
 <figure><picture><source srcset="/img/YXJrLnBuZw-choose-your-n8n-diag-dark.png" media="(prefers-color-scheme: dark)"><img src="/img/WdodC5wbmc-choose-your-n8n-diag-light.png" alt="决策流程图：n8n Cloud 提供 Starter、Pro、Enterprise 套餐；自托管提供 Community、Registered Community、Business、Enterprise 版本"></picture><figcaption><p>选择你的 n8n 部署方式、套餐与版本</p></figcaption></figure>
 
 :::note
-**想快速体验 n8n？**
+**想快速体验 n8n**？
 
 **从 n8n Cloud 开始**，无需安装即可立即使用。
 

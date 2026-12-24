@@ -1,140 +1,140 @@
 ---
-title: "Publish and share an app"
-description: "Publish an n8n app, manage its versions, title, and web address, control who can open it, and delete it."
+title: "发布和共享应用"
+description: "发布 n8n 应用，管理它的版本、标题和网址，控制谁能打开它，以及删除它。"
 ---
 
 
-Publish an n8n app, manage its versions, title, and web address, control who can open it, and delete it.
+发布 n8n 应用，管理它的版本、标题和网址，控制谁能打开它，以及删除它。
 
-Publish an app to make it available at its own web address to everyone in its project, then manage its versions, address, and access.
+发布应用可以让它在自己独立的网址上对项目中的所有人可用，然后你就可以管理它的版本、地址和访问权。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Apps are available on:
+应用在以下套餐上可用：
 
-* **n8n Cloud:** Starter, Pro
-* **Self-hosted:** All editions
+* **n8n Cloud**：Starter、Pro
+* **自托管**：所有版本
 
-Apps aren't available on n8n Cloud Enterprise. Apps are available from n8n 3.7.0. On self-hosted n8n, an instance admin needs to [set up apps](/deploy/host-n8n/configure-n8n/set-up-apps/). On n8n Cloud, apps are rolling out gradually, so you might not see them in your instance yet.
+应用在 n8n Cloud 企业版上不可用。应用自 n8n 3.7.0 起可用。在自托管 n8n 上，需要实例管理员[设置应用](/deploy/host-n8n/configure-n8n/set-up-apps/)。在 n8n Cloud 上，应用正在逐步推出，你的实例中可能还看不到。
 :::
 
 :::note
-**Preview status**
+**预览状态**
 
-Apps are in Preview and may change in future releases. Avoid relying on them in production. Refer to [Understand feature availability](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed) for what Preview means.
+应用目前处于预览（Preview）阶段，未来版本可能发生变化。请避免在生产环境中依赖它。预览阶段的含义请参见[了解功能可用性](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed)。
 :::
 
 :::note
-**Limited enterprise readiness**
+**企业版能力支持有限**
 
-Apps have Limited enterprise readiness. They partially support the following Enterprise capabilities:
+应用对企业版能力的支持有限。它部分支持以下企业版能力：
 
 * **SSO**
-* **RBAC and project scoping**
-* **Queue mode and multi-main**
+* **RBAC 与项目范围限定**
+* **队列模式与多 main**
 
-Other Enterprise capabilities either don't apply to apps or apps don't support them yet. Refer to [Understand feature availability](/administer/understand-feature-availability/#enterprise-capabilities) for the full list of Enterprise capabilities.
+其他企业版能力要么不适用于应用，要么应用尚不支持。完整的企业版能力列表请参见[了解功能可用性](/administer/understand-feature-availability/#enterprise-capabilities)。
 :::
 
-## Publish an app
+## 发布应用
 
-When the app is ready, publish it:
+应用就绪后，发布它：
 
-1. Open the app and test the latest version in the **Preview** tab.
-2. Select **Publish**.
-3. In the **Publish app** dialog, enter a **Version name**. You can also add a description in **Describe changes (optional)**.
-4. Check the connections listed in the dialog:
-   * Connections under **When you publish the app, these connections will be published too** are workflows and agents that aren't published yet. n8n publishes them with the app.
-   * Connections under **These connections can't be published yet, so they'll be skipped** are workflows or agents you don't have permission to publish. Parts of the app that use them show an error until someone with permission publishes them.
-5. Select **Publish**.
+1. 打开应用，并在**预览**（Preview）标签页中测试最新版本。
+2. 选择**发布**（Publish）。
+3. 在**发布应用**（Publish app）对话框中，输入**版本名称**（Version name）。你也可以在 **Describe changes (optional)**（描述更改（可选））中添加一段说明。
+4. 检查对话框中列出的连接：
+   * **当你发布应用时，这些连接也会一并发布**下方的连接是尚未发布的工作流和智能体。n8n 会随应用一起发布它们。
+   * **这些连接目前无法发布，因此将被跳过**下方的连接是你没有权限发布的工作流或智能体。在使用它们的那个部分被有权限的人发布之前，它会显示错误。
+5. 选择**发布**。
 
-After you publish, the button shows **Published** until you make another change. You can only publish a version that built without errors.
+发布之后，按钮会显示 **Published**（已发布），直到你做出新的修改。你只能发布构建成功的版本。
 
-Publishing an app doesn't publish new changes to workflows and agents that were already published. If you changed a connected workflow or agent, publish it from its own editor. See [Connect workflows, data tables, and agents](/build/build-apps/connect-workflows-data-tables-and-agents/#publish-connected-workflows-and-agents).
+发布应用不会把新修改发布到那些已经发布过的工作流和智能体。如果你修改了某个所连接的工作流或智能体，请从它自己的编辑器中发布。参见[连接工作流、数据表和智能体](/build/build-apps/connect-workflows-data-tables-and-agents/#发布所连接的工作流和智能体)。
 
-## Open and share a published app
+## 打开和共享已发布的应用
 
-To open the published app, select the arrow next to **Publish**, then **Open app**.
+要打开已发布的应用，请选择**发布**旁的箭头，然后选择**打开应用**（Open app）。
 
-To share the app, select the share icon next to **Publish** and copy the **Link**. Send the link to people in the app's project. They sign in with their n8n account the first time they open it. See [How people sign in to an app](#how-people-sign-in-to-an-app).
+要共享应用，请选择**发布**旁边的分享图标并复制**链接**（Link）。把链接发给应用所属项目中的人。他们第一次打开时用 n8n 账号登录。参见[人们如何登录应用](#人们如何登录应用)。
 
-## Manage app versions
+## 管理应用版本
 
-Every change to an app's code or connections creates a version. To see them, select the arrow next to **Publish**, then **View versions**. The **Versions** panel lists each version with its name and age, and marks it as **Published**, **Building**, or **Build failed**.
+对应用代码或连接的每次修改都会创建一个版本。要查看它们，请选择**发布**旁的箭头，然后选择**查看版本**（View versions）。**版本**（Versions）面板会列出每个版本的名称和创建时间，并把它标记为 **Published**（已发布）、**Building**（构建中）或 **Build failed**（构建失败）。
 
-From a version's actions menu, you can:
+在某个版本的操作菜单中，你可以：
 
-* **Publish version**: make this version the published app. Use this to roll back the published app to an earlier version.
-* **Restore**: create a new version with the same code and connections as this version, then build it. Use this to undo changes and continue editing from an earlier version.
+* **发布此版本**（Publish version）：让这个版本成为已发布的应用。可以用它把已发布的应用回滚到较早的版本。
+* **恢复**（Restore）：以与这个版本相同的代码和连接创建一个新版本并构建它。可以用它撤销修改，并从较早的版本继续编辑。
 
-n8n keeps the 20 most recent versions of each app. It always keeps the published version, the latest version, and the latest version that built without errors.
+n8n 会保留每个应用最近的 20 个版本。它始终保留已发布版本、最新版本，以及最近一次构建成功的版本。
 
-## Unpublish an app
+## 取消发布应用
 
-To stop people from opening an app without deleting it:
+要让人们暂时无法打开应用而不删除它：
 
-1. Select the arrow next to **Publish**, then **Unpublish**.
-2. Confirm with **Unpublish app?**.
+1. 选择**发布**旁的箭头，然后选择**取消发布**（Unpublish）。
+2. 用 **Unpublish app?**（取消发布应用？）确认。
 
-People can't open the app until you publish it again. You can keep editing and previewing it.
+在你重新发布之前，人们无法打开该应用。你仍然可以继续编辑和预览它。
 
-## Change an app's title or web address
+## 修改应用的标题或网址
 
-Change how the app appears in the browser in the app's **Configure** tab, under **General**:
+在应用的**配置**（Configure）标签页的**常规**（General）下，修改应用在浏览器中的呈现：
 
-* **App title**: the name people see.
-* **App URL**: the part of the web address you control. Use lowercase letters, numbers, and single hyphens between them. On n8n Cloud, n8n adds your instance name to the address, so the maximum length can be less than 54 characters.
+* **应用标题**（App title）：人们看到的名称。
+* **应用 URL**（App URL）：网址中由你控制的部分。使用小写字母、数字以及它们之间的单个连字符。在 n8n Cloud 上，n8n 会把你的实例名称加到地址里，因此最大长度可能小于 54 个字符。
 
 :::caution
-When you change the **App URL** of a published app, links to the old address stop working and everyone using the app has to sign in again. n8n asks you to confirm with **Change the app URL?**.
+当你修改已发布应用的**应用 URL** 时，指向旧地址的链接会失效，所有正在使用应用的人都必须重新登录。n8n 会要求你用 **Change the app URL?**（更改应用 URL？）确认。
 :::
 
-## Who can open an app
+## 谁可以打开应用
 
-There are no public apps. To open an app, people must sign in with an account on your n8n instance and have access to the app's project:
+没有公开应用。要打开应用，人们必须用你 n8n 实例上的账号登录，并且能访问应用所属的项目：
 
-| Role                    | Open the published app | Create, edit, preview, publish, and delete apps |
+| 角色                    | 打开已发布的应用 | 创建、编辑、预览、发布和删除应用 |
 | ----------------------- | ---------------------- | ----------------------------------------------- |
-| Instance owner or admin | Yes, in every project  | Yes, in every project                           |
-| Project admin or editor | Yes                    | Yes                                             |
-| Project viewer          | Yes                    | No                                              |
-| Chat user               | No                     | No                                              |
+| 实例所有者或管理员 | 是，在所有项目中  | 是，在所有项目中                           |
+| 项目管理员或编辑者 | 是                    | 是                                             |
+| 项目查看者          | 是                    | 否                                              |
+| Chat user（聊天用户）               | 否                     | 否                                              |
 
-On self-hosted Enterprise, you can also control access to apps with custom roles:
+在自托管企业版上，你还可以用自定义角色控制对应用的访问：
 
-* **Custom project roles:** in the **Apps** section of the **Project roles** editor, **View** lets people open the published app and see its versions. **Edit** lets them edit, preview, and publish apps. **Create** and **Delete** control creating and deleting apps. Selecting **View** also selects **List**, which shows the **Apps** tab. Refer to [Custom project roles](/administer/manage-users-and-access/set-permissions-and-roles-rbac/create-custom-project-roles/).
-* **Custom instance roles:** in the **Instance roles** editor, **Apps** > **View** lets people open apps in every project. **Manage** lets them create, edit, and delete apps in every project. Refer to [Custom instance roles](/administer/manage-users-and-access/set-permissions-and-roles-rbac/create-custom-instance-roles/).
+* **自定义项目角色**：在**项目角色**（Project roles）编辑器的**应用**（Apps）区域中，**View**（查看）让人们可以打开已发布的应用并查看它的版本。**Edit**（编辑）让他们可以编辑、预览和发布应用。**Create**（创建）和 **Delete**（删除）控制应用的创建和删除。选择 **View** 会同时选中 **List**（列出），后者用于显示**应用**标签页。参见[自定义项目角色](/administer/manage-users-and-access/set-permissions-and-roles-rbac/create-custom-project-roles/)。
+* **自定义实例角色**：在**实例角色**（Instance roles）编辑器中，**应用** > **View** 让人们可以打开所有项目中的应用。**Manage**（管理）让他们可以在所有项目中创建、编辑和删除应用。参见[自定义实例角色](/administer/manage-users-and-access/set-permissions-and-roles-rbac/create-custom-instance-roles/)。
 
-Only the project's owner and instance owners and admins can open an app in a personal project. To share an app with others, build it in a team project and add people to that project. You can't make an app available to everyone on the instance. See [Understand project roles](/administer/manage-users-and-access/set-permissions-and-roles-rbac/understand-project-roles/) and [Organize work in projects](/administer/manage-users-and-access/organize-work-in-projects/).
+只有项目所有者以及实例所有者和管理员可以打开个人项目中的应用。要与其他人共享应用，请在团队项目中构建它并把人们加入该项目。你无法让应用对实例上的所有人可用。参见[理解项目角色](/administer/manage-users-and-access/set-permissions-and-roles-rbac/understand-project-roles/)和[用项目组织工作](/administer/manage-users-and-access/organize-work-in-projects/)。
 
-When you add someone to a project, remove them, or change their role, the change applies to apps within about 30 seconds.
+当你把某人加入项目、移除他们或更改其角色时，变更会在大约 30 秒内作用于应用。
 
-Everyone who can open an app can use all its connections, and workflows run with the project's credentials. Check what an app can do before you add people to its project. See [Connect workflows, data tables, and agents](/build/build-apps/connect-workflows-data-tables-and-agents/#how-connections-work).
+能打开应用的所有人都可以使用它的全部连接，且工作流以项目的凭据运行。把人们加入项目之前，请先检查这个应用能做什么。参见[连接工作流、数据表和智能体](/build/build-apps/connect-workflows-data-tables-and-agents/#连接如何工作)。
 
-## How people sign in to an app
+## 人们如何登录应用
 
-When someone opens an app for the first time, n8n asks them to sign in to your n8n instance if they aren't already signed in. n8n then shows **Sign in to "{app name}"** with a warning that the app runs as them and can use their access in n8n. They select **Continue to app** to open it.
+当有人第一次打开应用时，如果他们尚未登录，n8n 会要求他们登录你的 n8n 实例。随后 n8n 会显示 **Sign in to "{app name}"**（登录"{应用名称}"），并警告该应用以他们的身份运行，可以在 n8n 中使用他们的权限。他们选择**继续进入应用**（Continue to app）来打开它。
 
-n8n remembers this choice, so people don't see the screen again each time they open the app. Their app session expires after a while, and n8n signs them in again automatically while they're still signed in to n8n.
+n8n 会记住这个选择，因此人们不会在每次打开应用时都看到这个页面。他们的应用会话一段时间后会过期，而只要他们仍在登录 n8n，n8n 就会自动让他们重新登录。
 
-## Delete an app
+## 删除应用
 
-1. Open the **Apps** tab, or open the app.
-2. Open the app's actions menu, then select **Delete**.
-3. Confirm with **Delete app?**.
+1. 打开**应用**标签页，或打开该应用。
+2. 打开应用的操作菜单，然后选择**删除**（Delete）。
+3. 用 **Delete app?**（删除应用？）确认。
 
-Deleting an app removes it, all its versions, and everyone's access to it. You can't undo this. Connected workflows, data tables, and agents stay in your project.
+删除应用会移除它、它的所有版本，以及所有人的访问权。此操作无法撤销。所连接的工作流、数据表和智能体会留在你的项目中。
 
-You can't delete an app while it's building. Wait for the build to finish, then try again.
+应用正在构建时无法删除。等构建完成后再试。
 
-Deleting a project also deletes the apps in it.
+删除项目也会删除其中的应用。
 
-## Related resources
+## 相关资源
 
-* [Build apps](/build/build-apps/)
-* [Create and edit an app](/build/build-apps/create-and-edit-an-app/)
-* [Connect workflows, data tables, and agents](/build/build-apps/connect-workflows-data-tables-and-agents/)
-* [App limits and troubleshooting](/build/build-apps/app-limits-and-troubleshooting/)
-* [Save and publish workflows](/build/understand-workflows/save-and-publish-workflows/)
+* [构建应用](/build/build-apps/)
+* [创建和编辑应用](/build/build-apps/create-and-edit-an-app/)
+* [连接工作流、数据表和智能体](/build/build-apps/connect-workflows-data-tables-and-agents/)
+* [应用限制与故障排查](/build/build-apps/app-limits-and-troubleshooting/)
+* [保存和发布工作流](/build/understand-workflows/save-and-publish-workflows/)
 

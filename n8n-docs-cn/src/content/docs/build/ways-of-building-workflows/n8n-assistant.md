@@ -128,7 +128,7 @@ When you state a lasting rule in the chat, for example "From now on, always add 
 
 To manage all your preferences, go to **Instance settings** > **Context** > **Preferences**.
 
-From n8n 2.50.0, instance owners and admins can turn preferences off for the whole instance. With preferences off, n8n Assistant doesn't read or save preferences, and doesn't show the preference card. n8n keeps the saved preferences. Refer to [Turn preferences on or off for your instance](/build/agentic-context-management/preferences/#turn-preferences-on-or-off-for-your-instance).
+From n8n 2.50.0, instance owners and admins can turn preferences off for the whole instance. With preferences off, n8n Assistant doesn't read or save preferences, and doesn't show the preference card. n8n keeps the saved preferences. Refer to [Turn preferences on or off for your instance](/build/agentic-context-management/preferences/#为你的实例开启或关闭偏好设置).
 
 ## Before you start
 

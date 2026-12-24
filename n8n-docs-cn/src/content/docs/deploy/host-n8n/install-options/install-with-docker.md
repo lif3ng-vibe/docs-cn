@@ -4,7 +4,7 @@ title: "使用 Docker 安装"
 
 
 :::caution
-**本内容已过时。** 推荐的安装方式请参阅[使用 Docker Compose 安装](/deploy/host-n8n/install-options/install-using-docker-compose/)。
+**本内容已过时**。 推荐的安装方式请参阅[使用 Docker Compose 安装](/deploy/host-n8n/install-options/install-using-docker-compose/)。
 :::
 
 ## Docker 安装 <a id="docker-installation"></a>

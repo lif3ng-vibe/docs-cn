@@ -1,23 +1,23 @@
 ---
 title: "vars"
-description: "Access your environment's custom variables."
+description: "访问所在环境的自定义变量。"
 ---
 
 
-Access your environment's custom variables.
+访问所在环境的自定义变量。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-`vars` is available on:
+`vars` 在以下版本可用：
 
-* **n8n Cloud:** Pro, Enterprise
-* **Self-hosted:** Business, Enterprise
+* **n8n Cloud**：Pro、企业版
+* **自托管**：Business、企业版
 
-You need access to the n8n instance owner account to create variables.
+创建变量需要你能访问 n8n 实例的 owner（所有者）账号。
 :::
 
-`vars` contains all [Variables](/build/code-in-n8n/define-custom-variables/) for the active environment. It's read-only: you can access variables using `vars`, but must set them using the UI.
+`vars` 包含当前环境下全部的[变量](/build/code-in-n8n/define-custom-variables/)。它是只读的：你可以通过 `vars` 访问变量，但必须在 UI 中设置它们。
 
 **JavaScript**
 
@@ -38,12 +38,11 @@ _vars.<variable-name>
 
 
 :::note
-**`vars` and `env`**
+**`vars` 与 `env`**
 
-`vars` gives access to user-created variables. It's part of the [Environments](/administer/use-source-control-and-environments/) feature. `env` gives access to the [configuration environment variables](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/) for your n8n instance.
+`vars` 用于访问用户创建的变量，它是[环境（Environments）](/administer/use-source-control-and-environments/)功能的一部分。`env` 则用于访问你的 n8n 实例的[配置类环境变量](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/)。
 :::
 
-## Related resources
+## 相关资源
 
-* [Built-in methods and variables examples](/build/code-in-n8n/cookbook/built-in-methods-and-variables-examples/)
-
+* [内置方法与变量示例](/build/code-in-n8n/cookbook/built-in-methods-and-variables-examples/)

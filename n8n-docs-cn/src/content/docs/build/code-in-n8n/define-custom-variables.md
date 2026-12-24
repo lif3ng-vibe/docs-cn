@@ -1,81 +1,80 @@
 ---
-title: "Define custom variables"
-description: "Custom variables allow you to store and reuse values in n8n workflows."
+title: "定义自定义变量"
+description: "自定义变量让你能在 n8n 工作流中存储并复用值。"
 ---
 
 
-Custom variables allow you to store and reuse values in n8n workflows.
+自定义变量让你能在 n8n 工作流中存储并复用值。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Custom variables are available on:
+自定义变量在以下版本可用：
 
-* **n8n Cloud:** Pro, Enterprise
-* **Self-hosted:** Business, Enterprise
+* **n8n Cloud**：Pro、企业版
+* **自托管**：Business、企业版
 
-Only instance owners and admins can create variables.
+只有实例的 owner（所有者）和管理员可以创建变量。
 :::
 
-Custom variables are read-only variables that you can use to store and reuse values in n8n workflows.
+自定义变量是只读变量，你可以在 n8n 工作流中用它来存储并复用值。
 
 :::caution
-**Variable scope and availability**
+**变量的作用域与可用性**
 
-* **Global variables** are available to everyone on your n8n instance, across all projects.
-* **Project-scoped variables** are available only within the specific project they're created in.
-* Project-scoped variables are available from n8n 1.118.0. Previous versions only support global variables accessible from the left side menu.
+* **全局变量**对你的 n8n 实例上的所有人可用，覆盖所有项目。
+* **项目级变量**只在创建它的那个项目内可用。
+* 项目级变量从 n8n 1.118.0 开始可用。之前的版本只支持从左侧菜单访问的全局变量。
   :::
 
-## Create variables <a id="create-variables"></a>
+## 创建变量 <a id="create-variables"></a>
 
-You can access the **Variables** tab from either the overview page or a specific project.
+你可以从概览页（overview page）或某个具体项目进入 **Variables**（变量）标签页。
 
-To create a new variable:
+创建新变量的步骤：
 
-1. On the **Variables** tab, select **Add Variable**.
-2. Enter a **Key** and **Value**. The maximum key length is 50 characters, and the maximum value length is 1000 characters. n8n limits the characters you can use in the key and value to lowercase and uppercase letters, numbers, and underscores (`A-Z`, `a-z`, `0-9`, `_`).
-3. Select the **Scope** (only available when creating from the overview page):
-   * **Global**: The variable is available across all projects in the n8n instance.
-   * **Project**: The variable is available only within a specific project (you can select which project).
-   * When creating from a project page, the scope is automatically set to that project.
-4. Select **Save**. The variable is now available for use in workflows according to its scope.
+1. 在 **Variables** 标签页中，选择 **Add Variable**（添加变量）。
+2. 输入 **Key**（键）和 **Value**（值）。键最长 50 个字符，值最长 1000 个字符。n8n 限制键和值中只能使用大小写字母、数字和下划线（`A-Z`、`a-z`、`0-9`、`_`）。
+3. 选择 **Scope**（作用域）（仅在从概览页创建时可用）：
+   * **Global**（全局）：该变量在 n8n 实例的所有项目中都可用。
+   * **Project**（项目）：该变量只在某个具体项目内可用（你可以选择是哪个项目）。
+   * 从项目页面创建时，作用域会自动设置为该项目。
+4. 选择 **Save**（保存）。之后该变量就能按其作用域在工作流中使用了。
 
-## Edit and delete variables <a id="edit-and-delete-variables"></a>
+## 编辑与删除变量 <a id="edit-and-delete-variables"></a>
 
-To edit or delete a variable:
+要编辑或删除变量：
 
-1. On the **Variables** tab, hover over the variable you want to change.
-2. Select **Edit** or **Delete**.
+1. 在 **Variables** 标签页中，将鼠标悬停在你想要修改的变量上。
+2. 选择 **Edit**（编辑）或 **Delete**（删除）。
 
-## Use variables in workflows <a id="use-variables-in-workflows"></a>
+## 在工作流中使用变量 <a id="use-variables-in-workflows"></a>
 
-You can access variables in the Code node and in expressions[^1]:
+你可以在 Code 节点和表达式[^1]中访问变量：
 
 ```javascript
 // Access a variable
 $vars.<variable-name>
 ```
 
-All variables are strings.
+所有变量都是字符串。
 
-During workflow execution, n8n replaces the variables with the variable value. If the variable has no value, n8n treats its value as `undefined`. Workflows don't automatically fail in this case.
+在工作流执行期间，n8n 会把变量替换为变量的值。如果变量没有值，n8n 会把它的值当作 `undefined` 处理。这种情况下工作流不会自动失败。
 
 :::note
-**Variable precedence**
+**变量优先级**
 
-When a project-scoped variable has the same key as a global variable, the project-scoped variable value takes precedence and overrides the global variable value within that project's workflows.
+当项目级变量与全局变量的键相同时，在该项目的工作流中，项目级变量的值优先，会覆盖全局变量的值。
 :::
 
-Variables are read-only. You must use the UI to change the values. If you need to set and access custom data within your workflow, use [Workflow static data](/build/code-in-n8n/cookbook/built-in-methods-and-variables-examples/getworkflowstaticdata/).
+变量是只读的，你必须通过 UI 修改它们的值。如果你需要在工作流内部设置并访问自定义数据，请使用[工作流静态数据](/build/code-in-n8n/cookbook/built-in-methods-and-variables-examples/getworkflowstaticdata/)。
 
-## Related resources
+## 相关资源
 
-* [Code in n8n](/build/code-in-n8n/)
-* [Using the Code node](/build/code-in-n8n/using-the-code-node/)
-* [Get coding help from AI](/build/code-in-n8n/get-coding-help-from-ai/)
-* [Use built-in shortcuts](/build/code-in-n8n/use-built-in-shortcuts/)
-* [Cookbook](/build/code-in-n8n/cookbook/)
+* [n8n 中的代码](/build/code-in-n8n/)
+* [使用 Code 节点](/build/code-in-n8n/using-the-code-node/)
+* [从 AI 获取编码帮助](/build/code-in-n8n/get-coding-help-from-ai/)
+* [使用内置捷径](/build/code-in-n8n/use-built-in-shortcuts/)
+* [Cookbook（代码手册）](/build/code-in-n8n/cookbook/)
 
-[^1]: In n8n, expressions allow you to populate node parameters dynamically by executing JavaScript code. Instead of providing a static value, you can use the n8n expression syntax to define the value using data from previous nodes, other workflows, or your n8n environment.
-
+[^1]: 在 n8n 中，表达式让你通过执行 JavaScript 代码来动态填充节点参数。你可以不提供静态值，而是使用 n8n 表达式语法，基于来自上一个节点、其他工作流或 n8n 环境的数据来定义该值。

@@ -30,7 +30,7 @@ description: "为自托管 n8n 实例配置外部数据存储的环境变量。"
 
 在 Azure Blob Storage 中存储执行数据或二进制数据可用于：
 
-* **自托管：** Business、Enterprise
+* **自托管**： Business、Enterprise
 
 n8n Cloud 上不可用。添加你的[许可证密钥](/deploy/host-n8n/configure-n8n/manage-your-license/)以解锁该功能。
 :::

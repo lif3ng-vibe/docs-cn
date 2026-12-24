@@ -559,13 +559,13 @@ n8n Assistant 本身就跑在 agents 运行时上，因此需要加载 `agents` 
 2. 打开**实例设置 > Agents**。
 3. 打开或关闭 **Enable Agents**。
 
-n8n 会跨重启和许可证变更保存这个选择。该设置独立于**实例设置 > Assistant**。关闭智能体会阻止新的运行，并取消排队中等待未来运行的消息。进行中的运行可以跑完。详情见 [启用或禁用智能体](/build/build-and-manage-agents/#enable-or-disable-agents)。
+n8n 会跨重启和许可证变更保存这个选择。该设置独立于**实例设置 > Assistant**。关闭智能体会阻止新的运行，并取消排队中等待未来运行的消息。进行中的运行可以跑完。详情见 [启用或禁用智能体](/build/build-and-manage-agents/#启用或禁用智能体)。
 
 `agents` 模块默认加载。如果你用 `N8N_DISABLED_MODULES` 禁用过它，请从该列表中移除 `agents` 并重启 n8n，以恢复设置页面和 n8n Assistant。模块环境变量不会覆盖已保存的智能体设置。
 
 ### 共享沙箱与可选功能
 
-通过**实例设置 > Agents > Shared sandbox** [配置沙箱连接](/build/build-and-manage-agents/#configure-the-shared-sandbox)。智能体和 n8n Assistant 使用同一条连接，改动会同时影响两者。任一功能关闭时你也可以配置它。
+通过**实例设置 > Agents > Shared sandbox** [配置沙箱连接](/build/build-and-manage-agents/#配置共享沙箱)。智能体和 n8n Assistant 使用同一条连接，改动会同时影响两者。任一功能关闭时你也可以配置它。
 
 共享沙箱编辑器需要 `instance-ai` 模块，它默认也会加载。如果你用 `N8N_DISABLED_MODULES` 排除了它，请从该列表移除并重启 n8n。你可以让 n8n Assistant 在**实例设置 > Assistant** 中保持关闭，也可以用环境变量配置沙箱。
 

@@ -1,78 +1,78 @@
 ---
-title: "Set up the API channel"
-description: "Set up the API channel for an n8n agent: choose who can call the agent, create a Header Auth or JWT Auth credential, copy the endpoint URL, and send the first request."
+title: "设置 API 渠道"
+description: "为 n8n 智能体设置 API 渠道：选择谁可以调用智能体、创建 Header Auth 或 JWT Auth 凭据、复制端点 URL，并发送第一个请求。"
 ---
 
 
-Set up the API channel for an n8n agent: choose who can call the agent, create a Header Auth or JWT Auth credential, copy the endpoint URL, and send the first request.
+为 n8n 智能体设置 API 渠道：选择谁可以调用智能体、创建 Header Auth 或 JWT Auth 凭据、复制端点 URL，并发送第一个请求。
 
-To connect an n8n agent to your app with the API channel, you choose how callers authenticate, copy the agent's endpoint URL, and send `POST` requests to it.
+要通过 API 渠道把 n8n 智能体连接到你的应用，你需要选择调用方的认证方式、复制智能体的端点 URL，并向它发送 `POST` 请求。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-The API channel is available on:
+API 渠道在以下版本可用：
 
-* **n8n Cloud:** All plans from n8n 2.49.0
-* **Self-hosted:** All plans from n8n 2.49.0
+* **n8n Cloud**：自 n8n 2.49.0 起的所有套餐
+* **自托管**：自 n8n 2.49.0 起的所有套餐
   :::
 
 :::note
-**Preview status**
+**预览状态**
 
-The API channel for agents is in Preview and may change in future releases. Avoid relying on it in production.
+智能体的 API 渠道目前处于预览（Preview）阶段，未来版本可能发生变化。请避免在生产环境中依赖它。
 :::
 
-For how the channel works and the request format, see [Connect an agent to your app with the API channel](/build/build-and-manage-agents/api/).
+渠道的工作方式和请求格式请参见[通过 API 渠道将智能体连接到你的应用](/build/build-and-manage-agents/api/)。
 
-## Prerequisites
+## 前提条件
 
-Before you start, make sure you have:
+开始之前，请确保你已具备：
 
-* An agent you can edit. Publish it before you send requests. The channel only runs the published version.
-* A backend or server-side app that can send HTTP requests. Browser apps can't call the endpoint yet.
-* For **Header Auth** or **JWT Auth**, permission to create credentials in the agent's project, or an existing credential in that project. For an agent in a team project, n8n doesn't offer credentials from your personal project.
+* 一个你可以编辑的智能体。发送请求之前先发布它。渠道只运行已发布版本。
+* 一个能发送 HTTP 请求的后端或服务器端应用。浏览器应用目前还不能调用该端点。
+* 如果使用 **Header Auth** 或 **JWT Auth**：你需要有在该智能体所在项目中创建凭据的权限，或该项目中已有的凭据。对于团队项目中的智能体，n8n 不会提供你个人项目中的凭据。
 
-## Steps to connect the API channel
+## 连接 API 渠道的步骤
 
-Open the agent, go to **Channels**, and select **Add channel**. Select **Connect** next to **API**, then follow these steps:
+打开该智能体，进入**渠道**（Channels），选择**添加渠道**（Add channel）。在 **API** 旁选择**连接**（Connect），然后按以下步骤操作：
 
-1. [Choose the authentication](#choose-the-authentication).
-2. [Copy the endpoint URL](#copy-the-endpoint-url).
-3. [Send a test request](#send-a-test-request).
+1. [选择认证方式](#选择认证方式)。
+2. [复制端点 URL](#复制端点-url)。
+3. [发送测试请求](#发送测试请求)。
 
-### Choose the authentication
+### 选择认证方式
 
-In **Authentication**, choose who can send messages to the agent:
+在**认证**（Authentication）中，选择谁可以向智能体发送消息：
 
-* **None:** anyone with the endpoint URL. n8n shows **Anyone with the URL can send messages to the agent.** Use this only for testing, or for agents whose tools are safe for anyone to use.
-* **Header Auth:** callers send a header with a secret value.
-* **JWT Auth:** callers send a JSON Web Token that you sign.
+* **无**（None）：任何拿到端点 URL 的人。n8n 会显示 **Anyone with the URL can send messages to the agent.**（任何拿到 URL 的人都可以向智能体发送消息。）请只用于测试，或用于工具对任何人都安全的智能体。
+* **Header Auth**：调用方发送一个带有秘密值的请求头。
+* **JWT Auth**：调用方发送一个由你签发的 JSON Web Token。
 
-For **Header Auth** or **JWT Auth**, pick an existing credential, or select **New credential** to create one:
+对于 **Header Auth** 或 **JWT Auth**，请挑选一个已有凭据，或选择**新建凭据**（New credential）来创建：
 
-| Authentication  | Credential fields                                                                                                                                                                                                                                                                           |
+| 认证方式  | 凭据字段                                                                                                                                                                                                                                                                           |
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Header Auth** | **Name**: the header name, for example `X-API-Key`. **Value**: the secret your app sends in that header. Use a long, random value.                                                                                                                                                          |
-| **JWT Auth**    | **Key Type**: **Passphrase** or **PEM Key**. For **Passphrase**, enter the **Secret**. For **PEM Key**, enter the **Public Key**; n8n uses it to verify tokens, so your app keeps the private key. **Algorithm**: the algorithm your app signs tokens with, for example `HS256` or `RS256`. |
+| **Header Auth** | **名称**（Name）：请求头名称，例如 `X-API-Key`。**值**（Value）：你的应用在该请求头中发送的秘密值。请使用长且随机的值。                                                                                                                                                          |
+| **JWT Auth**    | **密钥类型**（Key Type）：**Passphrase**（口令）或 **PEM Key**。选择 **Passphrase** 时输入 **Secret**。选择 **PEM Key** 时输入**公钥**（Public Key）；n8n 用它来校验令牌，因此私钥由你的应用保管。**算法**（Algorithm）：你的应用为令牌签名所用的算法，例如 `HS256` 或 `RS256`。 |
 
-The credential only checks callers. n8n doesn't use it to call other services. For more about these credentials, see [HTTP Request credentials](/integrations/builtin/credentials/httprequest/) and [JWT credentials](/integrations/builtin/credentials/jwt/).
+该凭据只用于校验调用方。n8n 不会用它调用其他服务。关于这些凭据的更多信息，请参见 [HTTP Request 凭据](/integrations/builtin/credentials/httprequest/)和 [JWT 凭据](/integrations/builtin/credentials/jwt/)。
 
-### Copy the endpoint URL
+### 复制端点 URL
 
-In the **Call the API** step, n8n shows the agent's **Endpoint URL**. Select the copy button next to it. The URL has this format:
+在**调用 API**（Call the API）步骤中，n8n 会显示智能体的**端点 URL**（Endpoint URL）。选择它旁边的复制按钮。URL 的格式如下：
 
 ```
 https://<your-n8n-domain>/agent-webhook/<agent-id>/responses
 ```
 
-Expand **API quick start** to see example request bodies for sending a message, continuing a conversation, and approving an action.
+展开 **API 快速开始**（API quick start）可以查看发送消息、继续会话和批准操作的示例请求体。
 
-Select **Done** to connect the channel.
+选择**完成**（Done）即可连接该渠道。
 
-### Send a test request
+### 发送测试请求
 
-For JWT Auth, sign a token first. To create one for testing with a **Passphrase** credential, you can use any JWT library. For example, in Node.js with the `jsonwebtoken` package:
+对于 JWT Auth，请先签发一个令牌。要为 **Passphrase** 凭据创建一个测试用令牌，你可以使用任何 JWT 库。例如在 Node.js 中使用 `jsonwebtoken` 包：
 
 ```javascript
 import jwt from 'jsonwebtoken';
@@ -85,9 +85,9 @@ const token = jwt.sign({ sub: 'my-backend' }, '<passphrase-secret>', {
 });
 ```
 
-Send a message from your terminal. Pick the example that matches your authentication:
+从终端发送一条消息。选择与你的认证方式匹配的示例：
 
-**None**
+**无**（None）
 
 
 ```bash
@@ -121,16 +121,16 @@ curl -X POST "https://<your-n8n-domain>/agent-webhook/<agent-id>/responses" \
 ```
 
 
-The response contains the agent's reply in `output[0].content[0].text` and a conversation ID in `conversation.id`. If you get an error, see [Error codes](/build/build-and-manage-agents/api/manage-the-api-channel/#error-codes).
+响应在 `output[0].content[0].text` 中包含智能体的回复，在 `conversation.id` 中包含一个会话 ID。如果收到错误，请参见[错误码](/build/build-and-manage-agents/api/manage-the-api-channel/#错误码)。
 
-## Next steps
+## 后续步骤
 
-* Send the `conversation.id` from each response with the next message to continue the conversation. See [Conversations](/build/build-and-manage-agents/api/#conversations).
-* If the agent has tools that require approval, handle the approval requests in your app. See [Approvals](/build/build-and-manage-agents/api/#approvals).
-* To change the authentication or remove the channel, see [Manage the API channel](/build/build-and-manage-agents/api/manage-the-api-channel/).
+* 把每次响应中的 `conversation.id` 随下一条消息一起发送，以继续会话。参见[会话（Conversations）](/build/build-and-manage-agents/api/#会话conversations)。
+* 如果智能体有需要审批的工具，请在你的应用中处理审批请求。参见[审批](/build/build-and-manage-agents/api/#审批)。
+* 要更改认证方式或移除渠道，参见[管理 API 渠道](/build/build-and-manage-agents/api/manage-the-api-channel/)。
 
-## Related resources
+## 相关资源
 
-* [Connect an agent to your app with the API channel](/build/build-and-manage-agents/api/)
-* [Manage the API channel](/build/build-and-manage-agents/api/manage-the-api-channel/)
+* [通过 API 渠道将智能体连接到你的应用](/build/build-and-manage-agents/api/)
+* [管理 API 渠道](/build/build-and-manage-agents/api/manage-the-api-channel/)
 

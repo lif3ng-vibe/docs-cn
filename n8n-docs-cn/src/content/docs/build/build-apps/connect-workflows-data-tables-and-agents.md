@@ -1,124 +1,124 @@
 ---
-title: "Connect workflows, data tables, and agents"
-description: "Connect workflows, data tables, and agents to an n8n app, set what the app can do with them, and meet the requirements each connected resource has."
+title: "连接工作流、数据表和智能体"
+description: "把工作流、数据表和智能体连接到 n8n 应用，设置应用能用它们做什么，并满足每种所连接资源的要求。"
 ---
 
 
-Connect workflows, data tables, and agents to an n8n app, set what the app can do with them, and meet the requirements each connected resource has.
+把工作流、数据表和智能体连接到 n8n 应用，设置应用能用它们做什么，并满足每种所连接资源的要求。
 
-An app uses your workflows, data tables, and agents through connections, and you manage them in the app's **Configure** tab under **Connections**.
+应用通过连接使用你的工作流、数据表和智能体。你在应用的**配置**（Configure）标签页的**连接**（Connections）下管理它们。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Apps are available on:
+应用在以下套餐上可用：
 
-* **n8n Cloud:** Starter, Pro
-* **Self-hosted:** All editions
+* **n8n Cloud**：Starter、Pro
+* **自托管**：所有版本
 
-Apps aren't available on n8n Cloud Enterprise. Apps are available from n8n 3.7.0. On self-hosted n8n, an instance admin needs to [set up apps](/deploy/host-n8n/configure-n8n/set-up-apps/). On n8n Cloud, apps are rolling out gradually, so you might not see them in your instance yet.
+应用在 n8n Cloud 企业版上不可用。应用自 n8n 3.7.0 起可用。在自托管 n8n 上，需要实例管理员[设置应用](/deploy/host-n8n/configure-n8n/set-up-apps/)。在 n8n Cloud 上，应用正在逐步推出，你的实例中可能还看不到。
 :::
 
 :::note
-**Preview status**
+**预览状态**
 
-Apps are in Preview and may change in future releases. Avoid relying on them in production. Refer to [Understand feature availability](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed) for what Preview means.
+应用目前处于预览（Preview）阶段，未来版本可能发生变化。请避免在生产环境中依赖它。预览阶段的含义请参见[了解功能可用性](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed)。
 :::
 
 :::note
-**Limited enterprise readiness**
+**企业版能力支持有限**
 
-Apps have Limited enterprise readiness. They partially support the following Enterprise capabilities:
+应用对企业版能力的支持有限。它部分支持以下企业版能力：
 
 * **SSO**
-* **RBAC and project scoping**
-* **Queue mode and multi-main**
+* **RBAC 与项目范围限定**
+* **队列模式与多 main**
 
-Other Enterprise capabilities either don't apply to apps or apps don't support them yet. Refer to [Understand feature availability](/administer/understand-feature-availability/#enterprise-capabilities) for the full list of Enterprise capabilities.
+其他企业版能力要么不适用于应用，要么应用尚不支持。完整的企业版能力列表请参见[了解功能可用性](/administer/understand-feature-availability/#enterprise-capabilities)。
 :::
 
-## How connections work
+## 连接如何工作
 
-A connection gives an app access to one workflow, data table, or agent. n8n Assistant creates most connections for you while it builds the app, and asks for your approval first. See [Create and edit an app](/build/build-apps/create-and-edit-an-app/#approve-the-resources-an-app-uses).
+一个连接让应用可以访问一个工作流、数据表或智能体。n8n Assistant 在构建应用时会替你创建大多数连接，并先征求你的批准。参见[创建和编辑应用](/build/build-apps/create-and-edit-an-app/#批准应用使用的资源)。
 
-Connections follow these rules:
+连接遵循这些规则：
 
-* An app can only connect to workflows, data tables, and agents in its own project.
-* An app can have up to 50 connections.
-* Connections are part of an app version. When you add or remove a connection, n8n creates a new version, and the change reaches the published app only when you publish again.
-* The app's code refers to each connection by name. If you add a connection yourself, the app doesn't use it until you ask n8n Assistant to update the app.
+* 应用只能连接它自己项目中的工作流、数据表和智能体。
+* 一个应用最多可以有 50 个连接。
+* 连接是应用版本的一部分。当你添加或移除连接时，n8n 会创建一个新版本，这一变更只有在你再次发布后才到达已发布的应用。
+* 应用的代码按名称引用每个连接。如果你自己添加了连接，在你让 n8n Assistant 更新应用之前，应用不会使用它。
 
 :::caution
-Everyone who can open an app can use all its connections. Workflows and data tables run on behalf of the app's project and use the project's credentials, not the visitor's. For example, if a connected workflow sends email from a shared Gmail account, anyone who can open the app can trigger those emails. Only connect what the app needs, and control who can open it. See [Publish and share an app](/build/build-apps/publish-and-share-an-app/#who-can-open-an-app).
+能打开应用的所有人都可以使用它的全部连接。工作流和数据表以应用所属项目的名义运行，使用的是项目的凭据，而不是访客自己的。例如，如果某个所连接的工作流从一个共享 Gmail 账号发邮件，那么任何能打开应用的人都可以触发这些邮件。只连接应用需要的内容，并控制谁能打开它。参见[发布和共享应用](/build/build-apps/publish-and-share-an-app/#谁可以打开应用)。
 :::
 
-## View and change connections
+## 查看和修改连接
 
-1. Open the app, then select the **Configure** tab.
-2. Under **Connections**, find the **Workflows**, **Data tables**, and **Agents** the app uses.
-3. Select a connection to see what the app can do with it, for example "The Assistant set up the app to read, insert rows in this table". From here, you can open the resource or select **Remove.**
+1. 打开应用，然后选择**配置**标签页。
+2. 在**连接**下方，找到应用使用的**工作流**（Workflows）、**数据表**（Data tables）和**智能体**（Agents）。
+3. 选择某个连接，可以查看应用能用它做什么，例如"Assistant 设置了应用读取此表、在此表中插入行"。在这里，你可以打开该资源，或选择**移除**（Remove）。
 
-To add a connection, select **Add workflow**, **Add data table**, or **Add agent**, then search for the resource. Then ask n8n Assistant to use it in the app.
+要添加连接，请选择**添加工作流**（Add workflow）、**添加数据表**（Add data table）或**添加智能体**（Add agent），然后搜索该资源。接着让 n8n Assistant 在应用中使用它。
 
-When you remove a connection, n8n asks you to confirm with **Remove {name}?**. Parts of the app that use the resource show an error until n8n Assistant updates them.
+当你移除连接时，n8n 会要求你确认 **Remove {name}?**（移除 {name}？）。在使用该资源的部分被 n8n Assistant 更新之前，它们会显示错误。
 
-If a connection needs your attention, for example because the resource isn't published, the **Configure** tab shows a badge with the number of connections that need attention.
+如果某个连接需要你处理（例如资源尚未发布），**配置**标签页会显示一个徽标，标明需要处理的连接数量。
 
-## Connect a workflow
+## 连接工作流
 
-An app can run a connected workflow, pass it inputs, and show the result. Before an app can run a workflow, the workflow needs to meet these requirements:
+应用可以运行一个所连接的工作流、向它传输入，并展示结果。在应用能运行某个工作流之前，该工作流需要满足这些要求：
 
-* **The right trigger.** The workflow must start with an [Execute Sub-workflow Trigger](/integrations/builtin/core-nodes/n8n-nodes-base-executeworkflowtrigger/), shown on the canvas as **When Executed by Another Workflow**. The trigger's input fields define what the app can send to the workflow.
-* **No Form nodes.** A workflow that contains a Form node can't run from an app.
-* **Published.** The app always runs the published version of the workflow. Changes you haven't published don't affect the app. See [Save and publish workflows](/build/understand-workflows/save-and-publish-workflows/).
-* **Allows the project to call it.** The workflow's [This workflow can be called by](/build/manage-workflows/configure-workflow-settings/#this-workflow-can-be-called-by) setting must allow workflows from the app's project.
+* **触发器类型正确**。工作流必须以 [Execute Sub-workflow Trigger](/integrations/builtin/core-nodes/n8n-nodes-base-executeworkflowtrigger/) 开头，在画布上显示为 **When Executed by Another Workflow**（被另一个工作流执行时）。触发器的输入字段定义了应用可以向工作流发送什么。
+* **不包含表单节点**。包含表单（Form）节点的工作流无法从应用运行。
+* **已发布**。应用始终运行工作流的已发布版本。你尚未发布的修改不会影响应用。参见[保存和发布工作流](/build/understand-workflows/save-and-publish-workflows/)。
+* **允许该项目调用**。工作流的 [This workflow can be called by](/build/manage-workflows/configure-workflow-settings/#this-workflow-can-be-called-by) 设置必须允许来自应用所属项目的工作流。
 
-The workflow's result is what the last node returns. To show a clear error message in the app when something goes wrong, end the failing branch with a **Stop and Error** node. For any other error, people using the app only see "The workflow failed."
+工作流的结果是最后一个节点返回的内容。要在出问题时在应用中显示一条清晰的错误消息，请用 **Stop and Error**（停止并报错）节点结束出错的分支。对于其他任何错误，使用应用的人只会看到"工作流失败"。
 
-## Connect a data table
+## 连接数据表
 
-An app can work with the rows of a connected [data table](/build/work-with-data/data-tables/) directly, without a workflow. Each data table connection has one or more of these permissions:
+应用可以直接操作一个所连接[数据表](/build/work-with-data/data-tables/)的行，无需经过工作流。每个数据表连接拥有以下权限中的一个或多个：
 
-| Permission | What the app can do                |
+| 权限 | 应用能做什么                |
 | ---------- | ---------------------------------- |
-| **read**   | List and filter rows.              |
-| **insert** | Add new rows, up to 100 at a time. |
-| **update** | Change existing rows.              |
-| **delete** | Delete rows.                       |
+| **read**（读取）   | 列出和过滤行。              |
+| **insert**（插入） | 新增行，一次最多 100 行。 |
+| **update**（更新） | 修改已有行。              |
+| **delete**（删除） | 删除行。                       |
 
-When you add a data table yourself in the **Configure** tab, the connection gets the **read** permission only. To give the app more permissions, ask n8n Assistant.
+当你在**配置**标签页中自己添加数据表时，连接只会获得 **read** 权限。要给应用更多权限，请告诉 n8n Assistant。
 
-### Keep data private to each person
+### 让每个人的数据互相隔离
 
-By default, everyone who can open the app sees every row in a connected data table. If each person should only see or change their own data, tell n8n Assistant, for example "Each person should only see the requests they submitted." The Assistant sets up the app so each person only gets their own rows.
+默认情况下，能打开应用的所有人都能看到所连接数据表中的每一行。如果每个人应当只看到或修改自己的数据，请告诉 n8n Assistant，例如"每个人应当只能看到自己提交的请求"。Assistant 会设置应用，让每个人只拿到自己的行。
 
-## Connect an agent
+## 连接智能体
 
-An app can chat with a connected [agent](/build/build-and-manage-agents/), for example to build a support chat page. Each agent connection has one or more of these permissions:
+应用可以与一个所连接的[智能体](/build/build-and-manage-agents/)聊天，例如用来搭建一个支持聊天页面。每个智能体连接拥有以下权限中的一个或多个：
 
-| Permission  | What the app can do                                           |
+| 权限  | 应用能做什么                                           |
 | ----------- | ------------------------------------------------------------- |
-| **chat**    | Send messages to the agent and show its replies.              |
-| **history** | Show each person their own past conversations with the agent. |
+| **chat**（聊天）    | 向智能体发送消息并展示它的回复。              |
+| **history**（历史） | 向每个人展示他们自己与该智能体的历史对话。 |
 
-When you add an agent yourself in the **Configure** tab, the connection gets the **chat** permission only.
+当你在**配置**标签页中自己添加智能体时，连接只会获得 **chat** 权限。
 
-Publish the agent before the app uses it. The app always chats with the published version.
+在应用使用智能体之前，先发布它。应用始终与已发布版本对话。
 
-Each person who uses the app gets their own conversations with the agent. People never see each other's conversations. Messages to the agent can be up to 8,000 characters, and n8n limits how often each person can send messages. See [App limits and troubleshooting](/build/build-apps/app-limits-and-troubleshooting/).
+每个使用应用的人与该智能体的对话都是各自独立的。人们永远看不到彼此的对话。发给智能体的消息最长 8,000 个字符，n8n 还限制每个人发送消息的频率。参见[应用限制与故障排查](/build/build-apps/app-limits-and-troubleshooting/)。
 
-## Publish connected workflows and agents
+## 发布所连接的工作流和智能体
 
-When you publish an app, n8n also publishes any connected workflows and agents that aren't published yet. Workflows and agents that are already published keep their current published version. If you've changed one of them since you last published it, publish it yourself to make those changes reach the app.
+当你发布应用时，n8n 还会发布所有尚未发布的所连接工作流和智能体。已经发布的工作流和智能体会保持其当前已发布版本。如果你在上次发布之后修改过其中某个，请自行发布它，让这些修改到达应用。
 
-To publish a workflow or agent, you need permission to publish it. If you don't have that permission, n8n skips it, and parts of the app that use it show an error until someone publishes it. See [Publish and share an app](/build/build-apps/publish-and-share-an-app/#publish-an-app).
+要发布某个工作流或智能体，你需要拥有发布它的权限。如果你没有该权限，n8n 会跳过它，在使用它的那部分应用被更新之前，它们会显示错误。参见[发布和共享应用](/build/build-apps/publish-and-share-an-app/#发布应用)。
 
-## Related resources
+## 相关资源
 
-* [Build apps](/build/build-apps/)
-* [Create and edit an app](/build/build-apps/create-and-edit-an-app/)
-* [Publish and share an app](/build/build-apps/publish-and-share-an-app/)
-* [App limits and troubleshooting](/build/build-apps/app-limits-and-troubleshooting/)
-* [Data tables](/build/work-with-data/data-tables/)
-* [Build and manage agents](/build/build-and-manage-agents/)
+* [构建应用](/build/build-apps/)
+* [创建和编辑应用](/build/build-apps/create-and-edit-an-app/)
+* [发布和共享应用](/build/build-apps/publish-and-share-an-app/)
+* [应用限制与故障排查](/build/build-apps/app-limits-and-troubleshooting/)
+* [数据表](/build/work-with-data/data-tables/)
+* [构建并管理智能体](/build/build-and-manage-agents/)
 

@@ -1,74 +1,73 @@
 ---
-title: "Pagination"
-description: "Pagination examples for the HTTP Request node."
+title: "分页"
+description: "HTTP Request 节点的分页示例。"
 ---
 
 
-Pagination examples for the HTTP Request node.
+HTTP Request 节点的分页示例。
 
-The HTTP Request node supports pagination. This page provides some example configurations, including using the [HTTP node variables](/build/code-in-n8n/use-built-in-shortcuts/http-node/).
+HTTP Request 节点支持分页。本页提供一些示例配置，包括如何使用 [HTTP 节点变量](/build/code-in-n8n/use-built-in-shortcuts/http-node/)。
 
-Refer to [HTTP Request](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) for more information on the node.
+关于该节点的更多信息，请参阅 [HTTP Request](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)。
 
 :::note
-**API differences**
+**API 差异**
 
-Different APIs implement pagination in different ways. Check the API documentation for the API you're using for details. You need to find out things like:
+不同的 API 实现分页的方式各不相同。请查阅你所用 API 的文档了解细节。你需要弄清楚这些问题：
 
-* Does the API provide the URL for the next page?
-* Are there API-specific limits on page size or page number?
-* The structure of the data that the API returns.
+* 该 API 是否会在响应中提供下一页的 URL？
+* 页大小或页码是否有 API 特有的限制？
+* 该 API 返回的数据结构是什么样的。
   :::
 
-## Enable pagination <a id="enable-pagination"></a>
+## 启用分页 <a id="enable-pagination"></a>
 
-In the HTTP Request node, select **Add Option** > **Pagination**.
+在 HTTP Request 节点中，选择 **Add Option**（添加选项）> **Pagination**（分页）。
 
-## Use a URL from the response to get the next page using `$response` <a id="use-a-url-from-the-response-to-get-the-next-page-using-dollarresponse"></a>
+## 用 `$response` 从响应中取出下一页的 URL <a id="use-a-url-from-the-response-to-get-the-next-page-using-dollarresponse"></a>
 
-If the API returns the URL of the next page in its response:
+如果 API 会在响应中返回下一页的 URL：
 
-1. Set **Pagination Mode** to **Response Contains Next URL**. n8n displays the parameters for this option.
-2. In **Next URL**, use an expression[^1] to set the URL. The exact expression depends on the data returned by your API. For example, if the API includes a parameter called `next-page` in the response body:
+1. 将 **Pagination Mode**（分页模式）设为 **Response Contains Next URL**（响应包含下一页 URL）。n8n 会显示该选项对应的参数。
+2. 在 **Next URL**（下一页 URL）中，使用表达式[^1]设置 URL。具体表达式取决于你的 API 返回的数据。例如，如果 API 在响应体中包含一个名为 `next-page` 的参数：
 
    ```javascript
    {{ $response.body["next-page"] }}
    ```
 
-## Get the next page by number using `$pageCount` <a id="get-the-next-page-by-number-using-dollarpagecount"></a>
+## 用 `$pageCount` 按页码获取下一页 <a id="get-the-next-page-by-number-using-dollarpagecount"></a>
 
-If the API you're using supports targeting a specific page by number:
+如果你使用的 API 支持按页码定位某一页：
 
-1. Set **Pagination Mode** to **Update a Parameter in Each Request**.
-2. Set **Type** to **Query**.
-3. Enter the **Name** of the query parameter. This depends on your API and is usually described in its documentation. For example, some APIs use a query parameter named `page` to set the page. So **Name** would be `page`.
-4. Hover over **Value** and toggle **Expression** on.
-5. Enter `{{ $pageCount + 1 }}`
+1. 将 **Pagination Mode** 设为 **Update a Parameter in Each Request**（每次请求更新一个参数）。
+2. 将 **Type**（类型）设为 **Query**（查询）。
+3. 输入查询参数的 **Name**（名称）。这取决于你的 API，通常会在其文档中说明。例如，有些 API 用名为 `page` 的查询参数设置页码，那么 **Name** 就填 `page`。
+4. 将鼠标悬停在 **Value**（值）上，打开 **Expression**（表达式）开关。
+5. 输入 `{{ $pageCount + 1 }}`
 
-`$pageCount` is the number of pages the HTTP Request node has fetched. It starts at zero. Most API pagination counts from one (the first page is page one). This means that adding `+1` to `$pageCount` means the node fetches page one on its first loop, page two on its second, and so on.
+`$pageCount` 是 HTTP Request 节点已获取的页数，从零开始计数。而大多数 API 的分页从 1 开始（第一页就是第 1 页）。这意味着给 `$pageCount` 加上 `+1` 后，节点第一次循环会获取第 1 页，第二次获取第 2 页，依此类推。
 
-## Navigate pagination through body parameters <a id="navigate-pagination-through-body-parameters"></a>
+## 通过 body 参数进行分页 <a id="navigate-pagination-through-body-parameters"></a>
 
-If the API you're using allows you to paginate through the body parameters:
+如果你使用的 API 允许通过 body 参数分页：
 
-1. Set the HTTP Request Method to **POST**
-2. Set **Pagination Mode** to **Update a Parameter in Each Request**.
-3. Select **Body** in the **Type** parameter.
-4. Enter the **Name** of the body parameter. This depends on the API you're using. `page` is a common key name.
-5. Hover over **Value** and toggle **Expression** on.
-6. Enter `{{ $pageCount + 1 }}`
+1. 将 HTTP 请求方法设为 **POST**
+2. 将 **Pagination Mode** 设为 **Update a Parameter in Each Request**。
+3. 在 **Type** 参数中选择 **Body**（请求体）。
+4. 输入 body 参数的 **Name**。这取决于你使用的 API。`page` 是常见的键名。
+5. 将鼠标悬停在 **Value** 上，打开 **Expression** 开关。
+6. 输入 `{{ $pageCount + 1 }}`
 
-## Set the page size in the query <a id="set-the-page-size-in-the-query"></a>
+## 在查询中设置页大小 <a id="set-the-page-size-in-the-query"></a>
 
-If the API you're using supports choosing the page size in the query:
+如果你使用的 API 支持在查询中指定页大小：
 
-1. Select **Send Query Parameters** in main node parameters (this is the parameters you see when you first open the node, not the settings within options).
-2. Enter the **Name** of the query parameter. This depends on your API. For example, a lot of APIs use a query parameter named `limit` to set page size. So **Name** would be `limit`.
-3. In **Value**, enter your page size.
+1. 在主节点参数中选择 **Send Query Parameters**（发送查询参数）（这是你第一次打开节点时看到的参数，不是 options 里的设置）。
+2. 输入查询参数的 **Name**。这取决于你的 API。例如，很多 API 用名为 `limit` 的查询参数设置页大小，那么 **Name** 就填 `limit`。
+3. 在 **Value** 中输入你的页大小。
 
-## Related resources
+## 相关资源
 
-* [HTTP Request node](/build/code-in-n8n/cookbook/http-request-node/)
+* [HTTP Request 节点](/build/code-in-n8n/cookbook/http-request-node/)
 
-[^1]: In n8n, expressions allow you to populate node parameters dynamically by executing JavaScript code. Instead of providing a static value, you can use the n8n expression syntax to define the value using data from previous nodes, other workflows, or your n8n environment.
-
+[^1]: 在 n8n 中，表达式让你通过执行 JavaScript 代码来动态填充节点参数。你可以不提供静态值，而是使用 n8n 表达式语法，基于来自上一个节点、其他工作流或 n8n 环境的数据来定义该值。

@@ -1,71 +1,71 @@
 ---
-title: "Manage the API channel"
-description: "Manage the API channel for an n8n agent: change the authentication or credential, remove the channel, configure self-hosted instances, and fix errors."
+title: "管理 API 渠道"
+description: "管理 n8n 智能体的 API 渠道：更改认证方式或凭据、移除渠道、配置自托管实例，以及修复错误。"
 ---
 
 
-Manage the API channel for an n8n agent: change the authentication or credential, remove the channel, configure self-hosted instances, and fix errors.
+管理 n8n 智能体的 API 渠道：更改认证方式或凭据、移除渠道、配置自托管实例，以及修复错误。
 
-After you connect the API channel, you change it in the channel settings. Open the agent, go to **Channels**, and select **API**.
+连接 API 渠道之后，你在渠道设置中修改它。打开该智能体，进入**渠道**（Channels），选择 **API**。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-The API channel is available on:
+API 渠道在以下版本可用：
 
-* **n8n Cloud:** All plans from n8n 2.49.0
-* **Self-hosted:** All plans from n8n 2.49.0
+* **n8n Cloud**：自 n8n 2.49.0 起的所有套餐
+* **自托管**：自 n8n 2.49.0 起的所有套餐
   :::
 
 :::note
-**Preview status**
+**预览状态**
 
-The API channel for agents is in Preview and may change in future releases. Avoid relying on it in production.
+智能体的 API 渠道目前处于预览（Preview）阶段，未来版本可能发生变化。请避免在生产环境中依赖它。
 :::
 
-The channel settings show:
+渠道设置会显示：
 
-* **Authentication:** who can send messages to the agent, and the credential that checks them.
-* **Endpoint URL:** the URL your app sends requests to.
-* **API quick start:** example request bodies for messages, conversations, and approvals.
+* **认证**（Authentication）：谁可以向智能体发送消息，以及校验这些消息的凭据。
+* **端点 URL**（Endpoint URL）：你的应用发送请求的 URL。
+* **API 快速开始**（API quick start）：消息、会话和审批的示例请求体。
 
-## Change the authentication or credential
+## 更改认证方式或凭据
 
-1. In **Authentication**, choose **None**, **Header Auth**, or **JWT Auth**.
-2. For **Header Auth** or **JWT Auth**, pick a credential or select **New credential**. If you change the authentication, n8n clears a credential of the other type.
-3. Select **Save**.
+1. 在**认证**中选择 **None**（无）、**Header Auth** 或 **JWT Auth**。
+2. 对于 **Header Auth** 或 **JWT Auth**，请挑选一个凭据或选择**新建凭据**（New credential）。如果你更换认证方式，n8n 会清空另一种类型的凭据。
+3. 选择**保存**（Save）。
 
-The change applies to the next request. If you turn on authentication or switch the credential, update your app at the same time. Otherwise requests fail with a `401` or `403` error.
+更改会作用于下一个请求。如果你开启了认证或更换了凭据，请同时更新你的应用，否则请求会以 `401` 或 `403` 错误失败。
 
-To rotate a secret, edit the credential itself: change the header **Value**, or the JWT **Secret** or **Public Key**. Every agent that uses the credential picks up the change. You can use one credential for the API channel of several agents.
+要轮换密钥（secret），请直接编辑凭据本身：修改请求头的**值**（Value），或 JWT 的 **Secret** 或 **Public Key**。使用该凭据的每个智能体都会应用这一变更。你可以把同一个凭据用于多个智能体的 API 渠道。
 
-## Duplicate or import an agent with an API channel
+## 复制或导入带 API 渠道的智能体
 
-When you duplicate an agent or import it from JSON, the API channel in the copy needs setup before it works. Open the copy's channels, finish the [API channel setup](/build/build-and-manage-agents/api/set-up-the-api-channel/#steps-to-connect-the-api-channel), and update your app to use the copy's endpoint URL. Each agent has its own endpoint URL.
+当你复制一个智能体或从 JSON 导入它时，副本中的 API 渠道需要先完成设置才能工作。打开副本的渠道，完成 [API 渠道设置](/build/build-and-manage-agents/api/set-up-the-api-channel/#连接-api-渠道的步骤)，并更新你的应用以使用副本的端点 URL。每个智能体都有自己的端点 URL。
 
-If you import JSON into an agent that already has a connected API channel, n8n keeps that connection.
+如果你把 JSON 导入一个已经连接了 API 渠道的智能体，n8n 会保留那个连接。
 
-## Remove the API channel
+## 移除 API 渠道
 
-To disconnect the API channel, select **Disconnect**. n8n asks **Remove API?** Confirm with **Yes, remove**.
+要断开 API 渠道，请选择**断开连接**（Disconnect）。n8n 会询问 **Remove API?**（移除 API？）。用**是，移除**（Yes, remove）确认。
 
-After you remove the channel, requests to the endpoint URL get a `404` error with the code `agent_not_found`. To reconnect later, set up the channel again. The endpoint URL stays the same, because it depends on the agent.
+移除渠道后，向端点 URL 发送的请求会得到 `404` 错误，错误码为 `agent_not_found`。以后想重新连接，请重新设置渠道。端点 URL 保持不变，因为它取决于智能体本身。
 
-## Self-hosted configuration
+## 自托管配置
 
-The API channel needs your n8n instance to be reachable from your app. On self-hosted n8n, these environment variables change how the channel works:
+API 渠道要求你的 n8n 实例能被你的应用访问到。在自托管 n8n 上，这些环境变量会改变渠道的行为：
 
-| Variable                                | Default         | Description                                                                                                                                                                                                              |
+| 变量                                | 默认值         | 说明                                                                                                                                                                                                              |
 | --------------------------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `N8N_AGENT_WEBHOOK_URL`                 | -               | The base URL for the endpoint URL. When unset, n8n uses the editor base URL, then the webhook URL. Only main instances serve the endpoint, so set this when your webhook URL points at webhook processes.                |
-| `N8N_ENDPOINT_AGENT_WEBHOOK`            | `agent-webhook` | The path segment of the endpoint URL.                                                                                                                                                                                    |
-| `N8N_AGENTS_WEBHOOK_CHANNEL_RATE_LIMIT` | `300`           | The most requests one IP address can send to the API channel in five minutes. Each main instance counts separately. Set to `0` to turn off the limit, for example when one backend sends the requests of all your users. |
+| `N8N_AGENT_WEBHOOK_URL`                 | -               | 端点 URL 的 base URL。未设置时，n8n 先用编辑器 base URL，再用 webhook URL。只有 main 实例会提供该端点，因此当你的 webhook URL 指向 webhook 进程时请设置它。                |
+| `N8N_ENDPOINT_AGENT_WEBHOOK`            | `agent-webhook` | 端点 URL 的路径段。                                                                                                                                                                                    |
+| `N8N_AGENTS_WEBHOOK_CHANNEL_RATE_LIMIT` | `300`           | 一个 IP 地址在五分钟内向 API 渠道发送的请求数上限。每个 main 实例单独计算。设为 `0` 可关闭限制，例如当所有用户的请求都由同一个后端发出时。 |
 
-For other agent settings, see [Enable agents](/deploy/host-n8n/configure-n8n/set-up-n8n-assistant/#启用智能体).
+其他智能体设置请参见[启用智能体](/deploy/host-n8n/configure-n8n/set-up-n8n-assistant/#启用智能体)。
 
-## Error codes
+## 错误码
 
-Errors use OpenAI's error format, with the code in `error.code`:
+错误使用 OpenAI 的错误格式，错误码位于 `error.code`：
 
 ```json
 {
@@ -78,50 +78,50 @@ Errors use OpenAI's error format, with the code in `error.code`:
 }
 ```
 
-| Status | Code                     | Cause                                                                                                                                                                             | Fix                                                                                                                                                                                                                                             |
+| 状态码 | 错误码                     | 原因                                                                                                                                                                             | 修复方法                                                                                                                                                                                                                                             |
 | ------ | ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `400`  | `invalid_request`        | `input` is missing or empty, `conversation` has the wrong type, or a decision is missing `approved`. Also returned for `"scope": "session"` on an action that doesn't support it. | Check the body against [Send a message](/build/build-and-manage-agents/api/#send-a-message) or [Send a decision](/build/build-and-manage-agents/api/#send-a-decision). `error.param` names the field. |
-| `400`  | `unsupported_parameter`  | The request sets `"stream": true`.                                                                                                                                                | Remove `stream`, or set it to `false`.                                                                                                                                                                                                          |
-| `400`  | `invalid_json`           | The body isn't valid JSON.                                                                                                                                                        | Send valid JSON with `Content-Type: application/json`.                                                                                                                                                                                          |
-| `401`  | `missing_credentials`    | The request doesn't have the header from the Header Auth credential.                                                                                                              | Add the header. Check the header name matches the credential's **Name**.                                                                                                                                                                        |
-| `401`  | `missing_token`          | The request doesn't have an `Authorization: Bearer <token>` header.                                                                                                               | Add the header with a signed JWT.                                                                                                                                                                                                               |
-| `403`  | `invalid_credentials`    | The header value doesn't match the credential's **Value**.                                                                                                                        | Send the exact value from the credential.                                                                                                                                                                                                       |
-| `403`  | `invalid_token`          | The JWT doesn't verify: wrong secret or key, wrong algorithm, or the token expired.                                                                                               | Sign the token with the credential's secret or private key and **Algorithm**. Check the `exp` and `nbf` claims.                                                                                                                                 |
-| `404`  | `agent_not_found`        | No published agent has an API channel at this URL.                                                                                                                                | Publish the agent, check the API channel is connected, and check agents are on in **Instance settings > Agents**.                                                                                                                               |
-| `404`  | `conversation_not_found` | n8n doesn't know the conversation ID.                                                                                                                                             | Send a `conversation.id` from an earlier response, or leave out `conversation` to start a new conversation.                                                                                                                                     |
-| `404`  | `approval_not_found`     | The approval isn't pending anymore. Someone already decided it, it expired, or a new message canceled it.                                                                         | Send the next message, or use the approval URL from the latest response.                                                                                                                                                                        |
-| `404`  | `unknown_route`          | The URL or method is wrong.                                                                                                                                                       | Send a `POST` request to the endpoint URL, which ends in `/responses`.                                                                                                                                                                          |
-| `409`  | `conversation_busy`      | The agent is still answering an earlier message in the same conversation.                                                                                                         | Wait for the earlier response, then send the next message.                                                                                                                                                                                      |
-| `409`  | `approval_pending`       | An action in the conversation is still waiting for a decision.                                                                                                                    | Send a decision to the approval URL first.                                                                                                                                                                                                      |
-| `429`  | -                        | The IP address sent too many requests. The body is `{ "message": "Too many requests" }`, not the OpenAI error format.                                                             | Wait and try again. On self-hosted n8n, raise or turn off the limit with `N8N_AGENTS_WEBHOOK_CHANNEL_RATE_LIMIT`.                                                                                                                               |
-| `500`  | `credential_unavailable` | The channel's credential was deleted, is incomplete, or a JWT Auth credential uses the `none` algorithm.                                                                          | Pick a working credential in the channel settings. For JWT Auth, choose a signing algorithm, not `none`.                                                                                                                                        |
-| `500`  | `agent_error`            | The agent failed while answering, for example because the model provider returned an error.                                                                                       | Check the session in the agent's **Sessions** tab and the n8n logs.                                                                                                                                                                             |
-| `500`  | `input_not_supported`    | A tool asked for input other than approve or deny, which the API channel can't give. n8n cancels the action.                                                                      | Use a tool that only needs approval, or reach the agent through another channel.                                                                                                                                                                |
+| `400`  | `invalid_request`        | `input` 缺失或为空、`conversation` 类型错误，或决定缺少 `approved`。对不支持会话级批准的操作发送 `"scope": "session"` 时也会返回此错误。 | 请对照[发送消息](/build/build-and-manage-agents/api/#发送消息)或[发送决定](/build/build-and-manage-agents/api/#发送决定)检查请求体。`error.param` 会指出有问题的字段。 |
+| `400`  | `unsupported_parameter`  | 请求设置了 `"stream": true`。                                                                                                                                                | 移除 `stream`，或把它设为 `false`。                                                                                                                                                                                                          |
+| `400`  | `invalid_json`           | 请求体不是有效的 JSON。                                                                                                                                                        | 发送有效 JSON，并带上 `Content-Type: application/json`。                                                                                                                                                                                          |
+| `401`  | `missing_credentials`    | 请求缺少 Header Auth 凭据所要求的请求头。                                                                                                              | 添加该请求头。检查请求头名称与凭据的**名称**（Name）一致。                                                                                                                                                                        |
+| `401`  | `missing_token`          | 请求缺少 `Authorization: Bearer <token>` 请求头。                                                                                                               | 添加该请求头，并携带已签名的 JWT。                                                                                                                                                                                                               |
+| `403`  | `invalid_credentials`    | 请求头的值与凭据的**值**（Value）不匹配。                                                                                                                        | 发送与凭据中完全一致的值。                                                                                                                                                                                                       |
+| `403`  | `invalid_token`          | JWT 校验失败：密钥或公钥错误、算法错误，或令牌已过期。                                                                                               | 用凭据的密钥或私钥以及**算法**（Algorithm）为令牌签名。检查 `exp` 和 `nbf` 声明。                                                                                                                                 |
+| `404`  | `agent_not_found`        | 该 URL 上没有带 API 渠道的已发布智能体。                                                                                                                                | 发布该智能体，检查 API 渠道已连接，并检查**实例设置 > 智能体**中智能体功能已开启。                                                                                                                               |
+| `404`  | `conversation_not_found` | n8n 不认识这个会话 ID。                                                                                                                                             | 发送早先响应中的 `conversation.id`，或省略 `conversation` 以开启新会话。                                                                                                                                     |
+| `404`  | `approval_not_found`     | 该审批已不再等待。可能已有人作出决定、已过期，或被一条新消息取消。                                                                         | 发送下一条消息，或使用最近一次响应中的审批 URL。                                                                                                                                                                        |
+| `404`  | `unknown_route`          | URL 或 HTTP 方法错误。                                                                                                                                                       | 向以 `/responses` 结尾的端点 URL 发送 `POST` 请求。                                                                                                                                                                          |
+| `409`  | `conversation_busy`      | 智能体还在回答同一会话中更早的一条消息。                                                                                                         | 等待早先的响应，然后再发送下一条消息。                                                                                                                                                                                      |
+| `409`  | `approval_pending`       | 会话中有一个操作仍在等待决定。                                                                                                                    | 先向审批 URL 发送一个决定。                                                                                                                                                                                                      |
+| `429`  | -                        | 该 IP 地址发送了过多请求。响应体为 `{ "message": "Too many requests" }`，不是 OpenAI 错误格式。                                                             | 稍等后重试。在自托管 n8n 上，可用 `N8N_AGENTS_WEBHOOK_CHANNEL_RATE_LIMIT` 提高或关闭该限制。                                                                                                                               |
+| `500`  | `credential_unavailable` | 渠道的凭据已被删除或信息不完整，或 JWT Auth 凭据使用了 `none` 算法。                                                                          | 在渠道设置中选择一个可用的凭据。对于 JWT Auth，请选择一个签名算法，不要用 `none`。                                                                                                                                        |
+| `500`  | `agent_error`            | 智能体在回答过程中失败，例如模型提供商返回了错误。                                                                                       | 在智能体的**会话**（Sessions）标签页和 n8n 日志中检查该会话。                                                                                                                                                                             |
+| `500`  | `input_not_supported`    | 某个工具要求批准或拒绝之外的输入，而 API 渠道无法提供。n8n 会取消该操作。                                                                      | 改用只需要批准的工具，或通过其他渠道访问智能体。                                                                                                                                                                |
 
-## Troubleshooting
+## 故障排查
 
-### The agent doesn't answer
+### 智能体不回答
 
-Check that:
+检查以下各项：
 
-* You've published the agent. Requests to an unpublished agent get `404` with `agent_not_found`.
-* The request goes to the full endpoint URL, ending in `/responses`.
-* Your HTTP client's timeout is long enough for the agent to finish. If the client closes the connection, n8n stops the run.
+* 你已发布该智能体。向未发布的智能体发送请求会得到 `404`，错误码为 `agent_not_found`。
+* 请求发往完整的端点 URL，以 `/responses` 结尾。
+* 你的 HTTP 客户端的超时时间足够智能体完成回答。如果客户端关闭了连接，n8n 会停止这次运行。
 
-### Requests from a browser fail
+### 来自浏览器的请求失败
 
-Browser apps can't call the endpoint yet. Send requests from your backend instead. This also keeps credentials out of the browser.
+浏览器应用目前还不能调用该端点。请改为从你的后端发送请求。这也能把凭据挡在浏览器之外。
 
-### The OpenAI SDK returns 404
+### OpenAI SDK 返回 404
 
-Set the SDK's base URL to the endpoint URL without `/responses`. The SDK adds `/responses` itself.
+把 SDK 的 base URL 设为不带 `/responses` 的端点 URL。SDK 会自己追加 `/responses`。
 
-### The agent forgets earlier messages
+### 智能体忘记更早的消息
 
-Send the `conversation.id` from the previous response with each new message. Without it, each message starts a new conversation.
+每条新消息都带上前一次响应中的 `conversation.id`。不带它时，每条消息都会开启一个新会话。
 
-## Related resources
+## 相关资源
 
-* [Connect an agent to your app with the API channel](/build/build-and-manage-agents/api/)
-* [Set up the API channel](/build/build-and-manage-agents/api/set-up-the-api-channel/)
+* [通过 API 渠道将智能体连接到你的应用](/build/build-and-manage-agents/api/)
+* [设置 API 渠道](/build/build-and-manage-agents/api/set-up-the-api-channel/)
 

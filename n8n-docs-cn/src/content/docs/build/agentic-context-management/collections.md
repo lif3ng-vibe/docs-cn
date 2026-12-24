@@ -1,171 +1,171 @@
 ---
-title: "Collections"
-description: "Create collections of files that the agents in a project can search, and add them to agents."
+title: "集合"
+description: "创建项目中的智能体可以搜索的文件集合，并把它们添加到智能体。"
 ---
 
 
-Create collections of files that the agents in a project can search, and add them to agents.
+创建项目中的智能体可以搜索的文件集合，并把它们添加到智能体。
 
-A collection is a set of files that you upload once and that the agents in a project can search and read. You manage collections in **Instance settings** > **Context** > **Collections**.
+集合（collection）是一组你只需上传一次的文件，项目中的智能体可以搜索和阅读它们。你在**实例设置**（Instance Settings）> **上下文**（Context）> **集合**（Collections）中管理集合。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Collections are available on:
+集合在以下套餐上可用：
 
-* **n8n Cloud:** Starter, Pro
-* **Self-hosted:** Community, Registered Community, Business
+* **n8n Cloud**：Starter、Pro
+* **自托管**：社区版（Community）、注册社区版（Registered Community）、Business
 
-Collections aren't available on n8n Cloud Enterprise or self-hosted Enterprise yet.
+集合在 n8n Cloud 企业版或自托管企业版上尚不可用。
 
-Collections are available from n8n 3.7.0. n8n turns collections on step by step, so they aren't on every instance yet. On a self-hosted instance, collections need a configured sandbox. See [Turn on collections on a self-hosted instance](#turn-on-collections-on-a-self-hosted-instance).
+集合自 n8n 3.7.0 起可用。n8n 会逐步开启集合，因此并非每个实例都已启用。在自托管实例上，集合需要已配置的沙箱。参见[在自托管实例上开启集合](#在自托管实例上开启集合)。
 :::
 
 :::note
-**Preview status**
+**预览状态**
 
-Collections are in Preview and may change in future releases. Avoid relying on them in production.
+集合目前处于预览（Preview）阶段，未来版本可能发生变化。请避免在生产环境中依赖它们。
 :::
 
-## What collections are for
+## 集合的用途
 
-Use a collection for files that more than one agent needs, such as product documentation, policies, or price lists. When you change the contents of a collection, every agent that uses it gets the change.
+当多个智能体都需要同一批文件（例如产品文档、政策或价格表）时，就使用集合。当你修改某个集合的内容时，使用它的每个智能体都会得到这一变更。
 
-Use an agent's own [knowledge base](/build/build-and-manage-agents/#upload-knowledge) for files that only that agent needs.
+如果文件只有某一个智能体需要，则使用该智能体自己的[知识库](/build/build-and-manage-agents/#上传知识)。
 
-Only agents use collections. n8n Assistant and MCP clients don't read them yet.
+只有智能体会使用集合。n8n Assistant 和 MCP 客户端目前还不读取它们。
 
-## How agents use collections
+## 智能体如何使用集合
 
-* An agent can use the collections of its own project. An agent in your personal project can use the collections in your personal project.
-* An agent can use more than one collection, next to its own knowledge base.
-* The agent gets the name and description of each collection when it looks through its knowledge, and uses them to pick the collection that a request needs.
-* Agents search the files for matching text, not by meaning. Use the words your users use in file names and in the files.
-* A change to a collection reaches every agent that uses it on the agent's next run, including published agents. You don't need to publish the agents again.
-* Collections have no versions. You can't go back to an earlier state of a collection.
+* 智能体可以使用其所属项目的集合。你个人项目中的智能体可以使用个人项目中的集合。
+* 智能体可以在自己的知识库之外使用多个集合。
+* 智能体在浏览自己的知识时会获取每个集合的名称和描述，并用它们来挑选某次请求所需的集合。
+* 智能体在文件中搜索匹配的文本，而不是按语义搜索。请在文件名和文件内容中使用你的用户会使用的词。
+* 对集合的修改会在智能体的下一次运行时到达使用它的每个智能体，包括已发布的智能体。你无需重新发布这些智能体。
+* 集合没有版本。你无法回到某个集合更早的状态。
 
-## Who can manage collections
+## 谁可以管理集合
 
-A collection belongs to one project. Anyone who can edit the agents in that project can manage its collections.
+一个集合属于一个项目。任何能在该项目中编辑智能体的人都可以管理它的集合。
 
-| Role                           | What the role can do                                                                                                          |
+| 角色                           | 可以做的事                                                                                                          |
 | ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
-| Project admin, project editor  | Create, edit, move, and delete the project's collections. Upload and delete files. Add collections to agents and remove them. |
-| You, in your personal project  | The same, for the collections in your personal project.                                                                       |
-| Project viewer                 | See the project's collections, read the files, and see which agents use each collection.                                      |
-| Instance owner, instance admin | Everything, for every collection on the instance.                                                                             |
+| 项目管理员、项目编辑者  | 创建、编辑、移动和删除该项目的集合。上传和删除文件。将集合添加到智能体，或从智能体移除。 |
+| 你（在你的个人项目中）  | 同上，针对你个人项目中的集合。                                                                       |
+| 项目查看者                 | 查看该项目的集合，阅读文件，并查看每个集合被哪些智能体使用。                                      |
+| 实例所有者、实例管理员 | 对实例上的每个集合拥有一切权限。                                                                             |
 
-**Instance settings** > **Context** > **Collections** lists the collections of every project you can access.
+**实例设置** > **上下文** > **集合**会列出你能访问的每个项目的集合。
 
-## Create a collection
+## 创建集合
 
-1. Select **Instance settings** > **Context** > **Collections**.
-2. Select **Create collection**.
-3. Enter a **Name** and a **Description**. Agents use the description to pick the collection that a request needs, so say what the files cover, for example `Customer support: refunds and pricing`.
-4. In **Project**, choose the project whose agents need the collection. n8n preselects your personal project. To change the project later, [move the collection](#move-or-delete-a-collection).
-5. Select **Create collection**. n8n opens the collection.
-6. Under **Contents**, select **Upload file** and choose your files.
+1. 选择**实例设置** > **上下文** > **集合**。
+2. 选择**创建集合**（Create collection）。
+3. 输入**名称**（Name）和**描述**（Description）。智能体靠描述来挑选某次请求所需的集合，因此请说明这些文件涵盖什么，例如 `Customer support: refunds and pricing`。
+4. 在**项目**（Project）中，选择哪些项目的智能体需要这个集合。n8n 会默认选中你的个人项目。以后想更换项目，请[移动该集合](#移动或删除集合)。
+5. 选择**创建集合**。n8n 会打开这个集合。
+6. 在**内容**（Contents）下方，选择**上传文件**（Upload file）并选择你的文件。
 
-You can also create a collection from an agent. In the agent's **Knowledge** tab, select **Add collection**, then **Create collection**. n8n creates the collection in the agent's project, adds it to the agent, and opens it in a new browser tab, where you upload the files.
+你也可以从某个智能体出发创建集合。在该智能体的**知识**（Knowledge）标签页中，选择**添加集合**（Add collection），再选择**创建集合**。n8n 会在该智能体所在的项目中创建集合，把它添加到智能体，并在新的浏览器标签页中打开它，你在那里上传文件。
 
-## Collection file types and limits
+## 集合的文件类型与限制
 
-| Limit                        | Value                                              |
+| 限制                        | 取值                                              |
 | ---------------------------- | -------------------------------------------------- |
-| File types                   | CSV, Markdown (`.md` or `.markdown`), PDF, and TXT |
-| Size of one file             | 25 MB                                              |
-| Files in one upload          | 10                                                 |
-| Total size of one collection | 1.5 GB                                             |
-| Collection name              | 128 characters, unique in its project              |
-| Collection description       | 512 characters, required                           |
+| 文件类型                   | CSV、Markdown（`.md` 或 `.markdown`）、PDF、TXT |
+| 单个文件大小             | 25 MB                                              |
+| 单次上传文件数          | 10                                                 |
+| 单个集合总大小          | 1.5 GB                                             |
+| 集合名称              | 128 个字符，在其所在项目内唯一              |
+| 集合描述       | 512 个字符，必填                           |
 
-The total size limit applies to each collection.
+总大小限制针对每个集合分别生效。
 
-n8n stores a PDF as its text. Agents search that text, without the layout and the images of the PDF. n8n refuses a PDF that has no text to extract, such as a scan.
+n8n 会将 PDF 存储为它的文本。智能体搜索的是这段文本，不包含 PDF 的排版和图片。n8n 会拒绝没有文本可提取的 PDF，例如扫描件。
 
-File names are unique in a collection. To replace a file, upload the new version on its own, then select **Replace file**. Every agent that uses the collection finds the new file. If you upload several files at once, n8n skips the files whose names are already in the collection.
+文件名在一个集合内唯一。要替换某个文件，请单独上传新版本，然后选择**替换文件**（Replace file）。使用该集合的每个智能体都会找到新文件。如果你一次上传多个文件，n8n 会跳过文件名已在集合中的文件。
 
-## Add a collection to an agent
+## 将集合添加到智能体
 
-1. Open the [agent](/build/build-and-manage-agents/), then select the **Knowledge** tab.
-2. Select **Add collection**, or the **+** icon if the agent already uses a collection.
-3. Find the collection in the list and select **Add collection**.
+1. 打开[智能体](/build/build-and-manage-agents/)，然后选择**知识**标签页。
+2. 选择**添加集合**，如果该智能体已在使用某个集合，则选择 **+** 图标。
+3. 在列表中找到该集合并选择**添加集合**。
 
-The change applies to the draft and to the published agent at once, from the agent's next run. You don't need to publish the agent. To remove a collection from an agent, open the same list and select **Remove**.
+这一变更会立即作用于草稿和已发布的智能体，从智能体的下一次运行起生效。你无需发布智能体。要将某个集合从智能体移除，请打开同一个列表并选择**移除**（Remove）。
 
-Each collection lists the agents that use it under **Used by**. Archived agents aren't listed.
+每个集合都会在**使用方**（Used by）下方列出使用它的智能体。已归档的智能体不会列出。
 
-Duplicating an agent or exporting it as JSON doesn't carry its collections along. Add them again to the new agent.
+复制智能体或将其导出为 JSON 时，不会带走它的集合。请重新将集合添加到新智能体。
 
-## Move or delete a collection
+## 移动或删除集合
 
-To move a collection to another project, open the collection's options menu and select **Move**. You need permission to edit agents in both projects.
+要将集合移动到另一个项目，请打开该集合的选项菜单并选择**移动**（Move）。你需要拥有在两个项目中编辑智能体的权限。
 
-* Every agent that uses the collection stops using it, because an agent can only use the collections of its own project. Before you confirm, n8n shows these agents, except archived ones.
-* Moving the collection back doesn't automatically add it to those agents again.
-* If the destination project has a collection with the same name, rename your collection first.
+* 使用该集合的每个智能体都会停止使用它，因为智能体只能使用其所属项目的集合。在你确认之前，n8n 会列出这些智能体（已归档的除外）。
+* 把集合移回来并不会自动把它重新添加到那些智能体。
+* 如果目标项目中已存在同名的集合，请先重命名你的集合。
 
-To delete a collection, open its options menu and select **Delete**. n8n deletes the collection and its files, and removes the collection from every agent that uses it. Deleting can't be undone.
+要删除集合，请打开它的选项菜单并选择**删除**（Delete）。n8n 会删除该集合及其文件，并从使用它的每个智能体中移除该集合。删除操作无法撤销。
 
 :::danger
-**Collections don't transfer when you delete a project or a user**
+**删除项目或用户时，集合不会随之转移**
 
-Deleting a project deletes its collections. Deleting a user deletes the collections in that user's personal project, even when you transfer the user's workflows and credentials. To keep a collection, move it to another project first.
+删除项目会删除它的集合。删除用户会删除该用户个人项目中的集合，即使你转移了该用户的工作流和凭据也是如此。要保留某个集合，请先把它移动到另一个项目。
 :::
 
-## Turn on collections on a self-hosted instance
+## 在自托管实例上开启集合
 
-n8n turns collections on step by step. To turn them on before n8n does, set this environment variable, then restart n8n:
+n8n 会逐步开启集合。如果你想在 n8n 之前开启，请设置这个环境变量，然后重启 n8n：
 
 ```bash
 N8N_KNOWLEDGE_COLLECTIONS_ENABLED=true
 ```
 
-n8n can't turn collections on for an instance with telemetry turned off (`N8N_DIAGNOSTICS_ENABLED=false`), or for one that can't reach n8n's feature flag service. Such an instance needs this variable.
+对于关闭了遥测的实例（`N8N_DIAGNOSTICS_ENABLED=false`），或者无法访问 n8n 功能开关服务的实例，n8n 无法为其开启集合。这类实例需要这个变量。
 
-Collections also need:
+集合还需要：
 
-* **A configured sandbox.** Agents search collection files in the sandbox. Without one, you can create collections, but you can't upload files or add collections to agents. Agents also can't search the collections they already use. n8n shows **Needs a code sandbox**. An instance owner or admin sets up the sandbox in **Instance settings** > **Agents**. See [Configure the shared sandbox](/build/build-and-manage-agents/#configure-the-shared-sandbox).
-* **The knowledge module.** It's on by default. If you turned it off with `N8N_DISABLED_MODULES`, collections are off too.
+* **已配置的沙箱**：智能体在沙箱中搜索集合文件。没有沙箱时，你可以创建集合，但无法上传文件，也无法把集合添加到智能体，智能体也无法搜索它们已在使用的集合。此时 n8n 会显示 **Needs a code sandbox**（需要代码沙箱）。实例所有者或管理员在**实例设置** > **智能体**（Agents）中设置沙箱。参见[配置共享沙箱](/build/build-and-manage-agents/#配置共享沙箱)。
+* **知识模块**：默认开启。如果你用 `N8N_DISABLED_MODULES` 关闭了它，集合也会一并关闭。
 
-| Variable                             | Default | What it does                                                                                               |
+| 变量                             | 默认值 | 作用                                                                                               |
 | ------------------------------------ | ------- | ---------------------------------------------------------------------------------------------------------- |
-| `N8N_KNOWLEDGE_COLLECTIONS_ENABLED`  | `false` | When `true`, turns on collections for the instance. When `false`, n8n decides when to turn collections on. |
-| `N8N_KNOWLEDGE_MAX_FILE_SIZE_MB`     | `25`    | The largest file you can upload, in megabytes.                                                             |
-| `N8N_KNOWLEDGE_MAX_FILES_PER_UPLOAD` | `10`    | The most files you can select for one upload.                                                              |
-| `N8N_KNOWLEDGE_MAX_TOTAL_SIZE_MB`    | `1536`  | The largest total size of one collection, in megabytes.                                                    |
+| `N8N_KNOWLEDGE_COLLECTIONS_ENABLED`  | `false` | 设为 `true` 时为实例开启集合。设为 `false` 时由 n8n 决定何时开启集合。 |
+| `N8N_KNOWLEDGE_MAX_FILE_SIZE_MB`     | `25`    | 可上传的最大文件大小，单位为 MB。                                                             |
+| `N8N_KNOWLEDGE_MAX_FILES_PER_UPLOAD` | `10`    | 单次上传最多可选择的文件数。                                                              |
+| `N8N_KNOWLEDGE_MAX_TOTAL_SIZE_MB`    | `1536`  | 单个集合的最大总大小，单位为 MB。                                                    |
 
-The three limits also apply to the knowledge base of each agent.
+这三项限制同样适用于每个智能体的知识库。
 
-## Troubleshoot collections
+## 集合故障排查
 
-### Collections doesn't appear in Context settings
+### 上下文设置中不显示集合
 
-Collections are available from n8n 3.7.0. Check the version of your instance. n8n also turns collections on step by step, so your instance might not have them yet. On a self-hosted instance, see [Turn on collections on a self-hosted instance](#turn-on-collections-on-a-self-hosted-instance).
+集合自 n8n 3.7.0 起可用。请检查你实例的版本。n8n 还会逐步开启集合，所以你的实例可能尚未获得该功能。在自托管实例上，参见[在自托管实例上开启集合](#在自托管实例上开启集合)。
 
-If **Collections** shows **Disabled** and **Turn on agents to use collections**, agents are turned off on your instance. An instance owner or admin turns on **Enable Agents** in **Instance settings** > **Agents**. See [Enable or disable agents](/build/build-and-manage-agents/#enable-or-disable-agents).
+如果**集合**显示 **Disabled**（已禁用）和 **Turn on agents to use collections**（开启智能体以使用集合），说明你的实例关闭了智能体。实例所有者或管理员需要在**实例设置** > **智能体**中打开 **Enable Agents**（启用智能体）。参见[启用或禁用智能体](/build/build-and-manage-agents/#启用或禁用智能体)。
 
-### n8n shows Needs a code sandbox
+### n8n 显示 Needs a code sandbox
 
-Your instance has no configured sandbox. Until an instance owner or admin sets one up, you can't upload files or add collections to agents, and agents can't search collections. See [Turn on collections on a self-hosted instance](#turn-on-collections-on-a-self-hosted-instance).
+你的实例没有已配置的沙箱。在实例所有者或管理员完成配置之前，你无法上传文件、无法把集合添加到智能体，智能体也无法搜索集合。参见[在自托管实例上开启集合](#在自托管实例上开启集合)。
 
-### n8n refuses a file
+### n8n 拒绝某个文件
 
-* **Wrong file type:** n8n accepts CSV, Markdown, PDF, and TXT files.
-* **Too large or too many:** by default, one file can be up to 25 MB, one upload can hold up to 10 files, and one collection can hold up to 1.5 GB. See [Collection file types and limits](#collection-file-types-and-limits).
-* **Same name:** a file with that name is already in the collection. To replace it, upload the new file on its own and select **Replace file**. n8n stores a PDF as text, so a PDF and a TXT file with the same name count as one name.
-* **PDF without text:** the PDF is a scan or an image. Upload a version that contains text.
+* **文件类型错误**：n8n 只接受 CSV、Markdown、PDF 和 TXT 文件。
+* **文件过大或数量过多**：默认情况下，单个文件最大 25 MB，单次上传最多 10 个文件，单个集合最大 1.5 GB。参见[集合的文件类型与限制](#集合的文件类型与限制)。
+* **文件名重复**：集合中已有同名的文件。要替换它，请单独上传新文件并选择**替换文件**。n8n 会将 PDF 存储为文本，因此同名的 PDF 和 TXT 文件视为同一个名字。
+* **PDF 没有文本**：该 PDF 是扫描件或图片。请上传包含文本的版本。
 
-### An agent doesn't use a collection
+### 智能体没有使用某个集合
 
-Check that you added the collection to the agent, and that the description says what the files cover. Then say in the agent's instructions when to search the collection, for example `Answer questions about refunds from the Customer support collection.`
+检查你是否已把集合添加到智能体，以及描述是否说明了文件涵盖的内容。然后在智能体的指令中说明何时搜索该集合，例如 `Answer questions about refunds from the Customer support collection.`
 
-## Related resources
+## 相关资源
 
-* [Agentic context management](/build/agentic-context-management/)
-* [Build and manage agents](/build/build-and-manage-agents/)
-* [Organize work in projects](/administer/manage-users-and-access/organize-work-in-projects/)
-* [Enable agents on self-hosted n8n](/deploy/host-n8n/configure-n8n/set-up-n8n-assistant/#启用智能体)
-* [Preferences](/build/agentic-context-management/preferences/)
-* [Skills](/build/agentic-context-management/skills/)
+* [智能体上下文管理](/build/agentic-context-management/)
+* [构建并管理智能体](/build/build-and-manage-agents/)
+* [用项目组织工作](/administer/manage-users-and-access/organize-work-in-projects/)
+* [在自托管 n8n 上启用智能体](/deploy/host-n8n/configure-n8n/set-up-n8n-assistant/#启用智能体)
+* [偏好设置](/build/agentic-context-management/preferences/)
+* [技能](/build/agentic-context-management/skills/)
 

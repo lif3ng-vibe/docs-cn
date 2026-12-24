@@ -1,9 +1,9 @@
 ---
-title: "Get number of items returned by last node"
+title: "获取上一个节点返回的条目数量"
 ---
 
 
-To get the number of items returned by the previous node:
+要获取上一个节点返回的条目数量：
 
 **JavaScript**
 
@@ -27,7 +27,7 @@ return [
 ];
 ```
 
-The output will be similar to the following.
+输出结果类似如下。
 
 ```json
 [
@@ -60,7 +60,7 @@ else:
 	]
 ```
 
-The output will be similar to the following.
+输出结果类似如下。
 
 ```json
 [
@@ -71,9 +71,8 @@ The output will be similar to the following.
 ```
 
 
-## Related resources
+## 相关资源
 
-* [Code node cookbook](/build/code-in-n8n/cookbook/code-node/)
-* [Get the binary data buffer](/build/code-in-n8n/cookbook/code-node/get-the-binary-data-buffer/)
-* [Output to the browser console](/build/code-in-n8n/cookbook/code-node/output-to-the-browser-console/)
-
+* [Code 节点 Cookbook](/build/code-in-n8n/cookbook/code-node/)
+* [获取二进制数据缓冲区](/build/code-in-n8n/cookbook/code-node/get-the-binary-data-buffer/)
+* [输出到浏览器控制台](/build/code-in-n8n/cookbook/code-node/output-to-the-browser-console/)

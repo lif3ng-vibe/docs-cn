@@ -9,7 +9,7 @@ description: "访问 n8n 托管文档与指南，设置和管理自托管（self
 你可以在自己的基础设施、本地环境或私有云中自托管 n8n，支持 Docker Compose、一行命令安装等多种部署方式。不确定自托管是否适合你？请参阅[选择 n8n 的使用方式](/choose-how-to-use-n8n/)。
 
 :::tip
-**不想读文档？直接运行这条命令：**
+**不想读文档？直接运行这条命令**：
 
 ```bash
 curl -fsSL https://get.n8n.io | sh
@@ -36,18 +36,18 @@ curl -fsSL https://get.n8n.io | sh
 
 * **一行命令安装**
 
-  **最适合：** 快速搭建，配置极少。
+  **最适合**： 快速搭建，配置极少。
 
-  **要求：** 已安装 curl 的 Linux 或 macOS 系统。
+  **要求**： 已安装 curl 的 Linux 或 macOS 系统。
 
   自动化安装脚本，帮你处理所有依赖和配置。
 
   [一行命令安装指南](/deploy/host-n8n/install-options/one-line-setup/)
 * **Docker Compose**
 
-  **最适合：** 带数据库和附加服务的生产环境部署。
+  **最适合**： 带数据库和附加服务的生产环境部署。
 
-  **要求：** 系统中已安装 Docker 和 Docker Compose。
+  **要求**： 系统中已安装 Docker 和 Docker Compose。
 
   多容器配置，适合需要持久化数据和可扩展性的稳健部署。
 
@@ -89,9 +89,9 @@ curl -fsSL https://get.n8n.io | sh
   [OpenShift 搭建指南](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-openshift-local-crc/)
 * **npm**
 
-  **最适合：** 本地开发或测试。
+  **最适合**： 本地开发或测试。
 
-  **要求：** 系统中已安装 Node.js。
+  **要求**： 系统中已安装 Node.js。
 
   自 n8n 3.0 起 npm 安装已被弃用。建议改用 Docker Compose 或一行命令安装。
 

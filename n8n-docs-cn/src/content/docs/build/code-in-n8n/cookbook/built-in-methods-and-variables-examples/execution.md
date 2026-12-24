@@ -5,7 +5,7 @@ title: "execution"
 
 ## `execution.id` <a id="executionid"></a>
 
-Contains the unique ID of the current workflow execution.
+包含当前工作流执行的唯一 ID。
 
 **JavaScript**
 
@@ -25,15 +25,15 @@ executionId = _execution.id
 
 ## `execution.resumeUrl` <a id="executionresumeurl"></a>
 
-The webhook URL to call to resume a [waiting](/integrations/builtin/core-nodes/n8n-nodes-base-wait/) workflow.
+用于调用以恢复处于[等待](/integrations/builtin/core-nodes/n8n-nodes-base-wait/)状态的工作流的 Webhook URL。
 
-See the [Wait > On webhook call](/integrations/builtin/core-nodes/n8n-nodes-base-wait/#on-webhook-call) documentation to learn more.
+更多信息请参阅 [Wait > On webhook call（Webhook 调用）](/integrations/builtin/core-nodes/n8n-nodes-base-wait/#on-webhook-call)文档。
 
-`execution.resumeUrl` is available in workflows containing a Wait node, along with a node that waits for a webhook response.
+`execution.resumeUrl` 仅在同时包含 Wait 节点和等待 Webhook 响应的节点的工作流中可用。
 
 ## `execution.customData` <a id="executioncustomdata"></a>
 
-This is only available in the Code node.
+仅在 Code 节点中可用。
 
 **JavaScript**
 
@@ -71,11 +71,10 @@ customData = _execution.customData.get("key")
 ```
 
 
-Refer to [Custom executions data](/build/understand-workflows/understand-executions/customize-executions-data/) for more information.
+更多信息请参阅[自定义执行数据](/build/understand-workflows/understand-executions/customize-executions-data/)。
 
 ***
 
-## Related resources
+## 相关资源
 
-* [Built-in methods and variables examples](/build/code-in-n8n/cookbook/built-in-methods-and-variables-examples/)
-
+* [内置方法与变量示例](/build/code-in-n8n/cookbook/built-in-methods-and-variables-examples/)

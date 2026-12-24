@@ -1,172 +1,172 @@
 ---
-title: "Manage the WhatsApp channel"
-description: "Manage the WhatsApp channel for an n8n agent: change the conversation and approval settings, understand Meta status messages, switch credentials, set up the channel again, remove it, and troubleshoot"
+title: "管理 WhatsApp 渠道"
+description: "管理 n8n 智能体的 WhatsApp 渠道：修改对话与审批设置、理解 Meta 状态消息、切换凭据、重新设置渠道、移除渠道，以及排查问题。"
 ---
 
 
-Manage the WhatsApp channel for an n8n agent: change the conversation and approval settings, understand Meta status messages, switch credentials, set up the channel again, remove it, and troubleshoot
+管理 n8n 智能体的 WhatsApp 渠道：修改对话与审批设置、理解 Meta 状态消息、切换凭据、重新设置渠道、移除渠道，以及排查问题。
 
-After you connect WhatsApp, you change it in the channel settings. Open the agent, go to **Channels**, and select **WhatsApp**.
+连接 WhatsApp 之后，你在渠道设置中修改它。打开该智能体，进入**渠道**（Channels），选择 **WhatsApp**。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-The WhatsApp channel is available on:
+WhatsApp 渠道在以下版本可用：
 
-* **n8n Cloud:** All plans from n8n 2.50.0
-* **Self-hosted:** All plans from n8n 2.50.0
+* **n8n Cloud**：自 n8n 2.50.0 起的所有套餐
+* **自托管**：自 n8n 2.50.0 起的所有套餐
   :::
 
 :::note
-**Preview status**
+**预览状态**
 
-The WhatsApp channel for agents is in Preview and may change in future releases. Avoid relying on it in production.
+智能体的 WhatsApp 渠道目前处于预览（Preview）阶段，未来版本可能发生变化。请避免在生产环境中依赖它。
 :::
 
-The channel settings show:
+渠道设置会显示：
 
-* **Meta status:** a message at the top when Meta reports a problem with the number, the display name, or the business. See [Meta status messages](#meta-status-messages).
-* **WhatsApp Credential:** the credential the channel uses.
-* **Conversations:** the typing indicator and media settings.
-* **Appearance in WhatsApp:** the business profile people see, with an **Edit in WhatsApp Manager** link.
-* **Ask before certain actions:** the actions that need approval.
+* **Meta 状态**（Meta status）：当 Meta 报告号码、显示名称或企业存在问题时，顶部会出现一条消息。参见 [Meta 状态消息](#meta-状态消息)。
+* **WhatsApp 凭据**（WhatsApp Credential）：该渠道使用的凭据。
+* **对话**（Conversations）："正在输入"指示器和媒体设置。
+* **在 WhatsApp 中的外观**（Appearance in WhatsApp）：人们看到的企业资料，带一个**在 WhatsApp Manager 中编辑**（Edit in WhatsApp Manager）链接。
+* **特定操作前先询问**（Ask before certain actions）：需要审批的操作。
 
-## Change the conversation settings
+## 更改对话设置
 
-| Setting              | Default | What it does                                                                                                                          |
+| 设置              | 默认值 | 作用                                                                                                                          |
 | -------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| **Typing indicator** | On      | People see "typing…" while the agent works, and their message shows as read.                                                          |
-| **Download media**   | On      | The agent receives images, documents, and audio people send. When it's off, the agent only gets the caption or a note about the file. |
-| **Keep media for**   | 30 days | How long n8n keeps the media people send. You can choose from 1 to 365 days. After that, n8n deletes it.                              |
+| **"正在输入"指示器**（Typing indicator） | 开启      | 智能体处理期间人们会看到"正在输入……"，他们的消息会显示为已读。                                                          |
+| **下载媒体**（Download media）   | 开启      | 智能体会收到人们发送的图片、文档和音频。关闭时，智能体只会收到图注或一条关于该文件的备注。 |
+| **媒体保留时长**（Keep media for）   | 30 天 | n8n 保留人们发送的媒体的时长。可选 1 到 365 天。到期后 n8n 会删除它。                              |
 
-Select **Save** to apply your changes.
+选择**保存**（Save）以应用你的更改。
 
-If you remove the channel, n8n keeps the media until you delete the conversation or the agent.
+如果你移除了渠道，n8n 会保留媒体，直到你删除该对话或该智能体。
 
-## Change the profile people see
+## 更改人们看到的资料
 
-The name, picture, and description people see come from the WhatsApp business profile in Meta. You can't change them in n8n. Select **Edit in WhatsApp Manager** to change them.
+人们看到的名称、头像和描述来自 Meta 中的 WhatsApp 企业资料。你无法在 n8n 中修改它们。选择**在 WhatsApp Manager 中编辑**来修改。
 
-Meta reviews a new display name before people see it. See [Meta status messages](#meta-status-messages).
+Meta 会在人们看到新的显示名称之前先进行审核。参见 [Meta 状态消息](#meta-状态消息)。
 
-## Choose which actions need approval
+## 选择哪些操作需要审批
 
-Turn on **Ask before certain actions**, then choose the **Actions that need approval**:
+开启**特定操作前先询问**，然后选择**需要审批的操作**（Actions that need approval）：
 
-* **Send a direct message**
-* **Add a reaction**
-* **Send a template message**
+* **发送私信**（Send a direct message）
+* **添加回应**（Add a reaction）
+* **发送模板消息**（Send a template message）
 
-When you turn on the setting, n8n selects **Send a direct message** and **Send a template message**. If **Send a direct message** needs approval, template messages need approval too.
+开启该设置时，n8n 会默认选中**发送私信**和**发送模板消息**。如果**发送私信**需要审批，模板消息也需要审批。
 
-## Meta status messages
+## Meta 状态消息
 
-n8n checks the status of the number with Meta every minute while the channel settings are open. If Meta reports a problem, a message appears at the top of the settings and on the channel in the agent.
+在渠道设置打开期间，n8n 每分钟都会向 Meta 检查一次号码状态。如果 Meta 报告了问题，设置顶部和智能体上的渠道处会出现一条消息。
 
-### Problems that stop the agent
+### 会阻断智能体的问题
 
-These problems stop the agent from sending messages, and some stop it from receiving them too:
+这些问题会阻止智能体发送消息，其中一些也会阻止它接收消息：
 
-| Message                                           | What it means                                                                                                 | What to do                                                          |
+| 消息                                           | 含义                                                                                                 | 处理方法                                                          |
 | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| **Your number can't send messages**               | Meta shows the number as disconnected or banned.                                                              | Check the number in WhatsApp Manager.                               |
-| **Your number moved to another WhatsApp account** | The number now belongs to a different WhatsApp Business Account.                                              | Select **Set up again** and use a credential for the new account.   |
-| **Meta can't find your WhatsApp number**          | Someone deleted or moved the number, or the credential lost access to it.                                     | Select **Set up again**.                                            |
-| **Your number is pending activation**             | Meta hasn't activated the number yet. This can take days.                                                     | Wait for Meta to activate it.                                       |
-| **The display name is in review**                 | Meta is reviewing the first display name of the number. The agent can't send messages until Meta approves it. | Wait for the review. This can take days.                            |
-| **The display name wasn't approved**              | Meta declined the first display name. The agent can't send messages.                                          | Select **Submit a new name** and submit a name in WhatsApp Manager. |
+| **你的号码无法发送消息**               | Meta 把该号码显示为已断开或已被封禁。                                                              | 在 WhatsApp Manager 中检查该号码。                               |
+| **你的号码已移到另一个 WhatsApp 账户** | 该号码现在属于另一个 WhatsApp Business 账户。                                              | 选择**重新设置**（Set up again），并使用新账户的凭据。   |
+| **Meta 找不到你的 WhatsApp 号码**          | 有人删除或移动了该号码，或凭据失去了对它的访问权。                                     | 选择**重新设置**。                                            |
+| **你的号码等待激活**             | Meta 尚未激活该号码。这可能需要几天。                                                     | 等待 Meta 激活它。                                       |
+| **显示名称正在审核**                 | Meta 正在审核该号码的第一个显示名称。在 Meta 批准之前，智能体无法发送消息。 | 等待审核。这可能需要几天。                            |
+| **显示名称未获批准**              | Meta 拒绝了第一个显示名称。智能体无法发送消息。                                          | 选择**提交新名称**（Submit a new name），并在 WhatsApp Manager 中提交一个名称。 |
 
-### Problems that limit the agent
+### 会限制智能体的问题
 
-The agent can still reply to people with these problems:
+存在这些问题时，智能体仍然可以回复人们：
 
-| Message                                         | What it means                                                                             | What to do                                                            |
+| 消息                                         | 含义                                                                             | 处理方法                                                            |
 | ----------------------------------------------- | ----------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| **Your number reached its daily message limit** | Meta pauses messages the agent starts until the limit resets, within 24 hours.            | Wait for the limit to reset.                                          |
-| **The display name is in review**               | Meta is reviewing a new display name. The agent keeps the current name.                   | Wait for the review. This can take days.                              |
-| **The display name wasn't approved**            | Meta declined a new display name.                                                         | Select **Submit a new name** to try again.                            |
-| **Your business isn't verified with Meta**      | Messages the agent starts reach up to 250 people a day.                                   | Select **Verify your business** and verify it in Meta Business Suite. |
-| **Your business is in review with Meta**        | Messages the agent starts reach up to 250 people a day until Meta verifies your business. | Wait for the review.                                                  |
+| **你的号码已达到每日消息上限** | Meta 会暂停智能体主动发起的消息，直到限额重置（24 小时内）。            | 等待限额重置。                                          |
+| **显示名称正在审核**               | Meta 正在审核一个新的显示名称。智能体保留当前名称。                   | 等待审核。这可能需要几天。                              |
+| **显示名称未获批准**            | Meta 拒绝了一个新的显示名称。                                                         | 选择**提交新名称**重试。                            |
+| **你的企业尚未通过 Meta 验证**      | 智能体主动发起的消息每天最多触达 250 人。                                   | 选择**验证你的企业**（Verify your business），并在 Meta Business Suite 中完成验证。 |
+| **你的企业正在接受 Meta 审核**        | 在 Meta 验证你的企业之前，智能体主动发起的消息每天最多触达 250 人。 | 等待审核。                                                  |
 
-## Switch to another credential
+## 切换到另一个凭据
 
-In **WhatsApp Credential**, pick another credential and select **Save**. You don't need to set up the channel again, as long as the new credential uses the same Meta app and callback URL.
+在 **WhatsApp 凭据**中挑选另一个凭据并选择**保存**。只要新凭据使用同一个 Meta 应用和回调 URL，你就不需要重新设置渠道。
 
-Each credential can connect only one agent. If another agent already uses the credential, n8n shows its name. Disconnect the channel there first, or use a different credential.
+每个凭据只能连接一个智能体。如果另一个智能体已经在使用该凭据，n8n 会显示它的名字。请先在那里断开该渠道，或改用其他凭据。
 
-## Set up WhatsApp again
+## 重新设置 WhatsApp
 
-If the number moved to another WhatsApp Business Account, or Meta can't find it, select **Set up again** in the status message. n8n asks **Set up WhatsApp again?** Confirm to remove the current connection and its settings. Then repeat the [setup steps](/build/build-and-manage-agents/whatsapp/set-up-the-whatsapp-channel/#steps-to-connect-whatsapp): connect a credential, configure the webhook, and verify it.
+如果号码移到了另一个 WhatsApp Business 账户，或 Meta 找不到它，请在状态消息中选择**重新设置**。n8n 会询问 **Set up WhatsApp again?**（重新设置 WhatsApp？）。确认后会移除当前的连接及其设置。然后重复[设置步骤](/build/build-and-manage-agents/whatsapp/set-up-the-whatsapp-channel/#连接-whatsapp-的步骤)：连接凭据、配置 webhook，并完成验证。
 
-The agent can't send or receive WhatsApp messages until you finish the new setup. You need permission to create credentials to see **Set up again**.
+在你完成新设置之前，智能体无法收发 WhatsApp 消息。你需要拥有创建凭据的权限才能看到**重新设置**。
 
-## Remove WhatsApp
+## 移除 WhatsApp
 
-To disconnect WhatsApp, select **Remove channel** and confirm with **Yes, remove**. Messages already sent stay in WhatsApp. To reconnect later, you set up the channel again.
+要断开 WhatsApp，请选择**移除渠道**（Remove channel），并用**是，移除**（Yes, remove）确认。已经发送的消息会留在 WhatsApp 中。以后想重新连接，请重新设置渠道。
 
-n8n doesn't change anything in Meta. The number stays on WhatsApp and Meta keeps sending messages to the callback URL, but the agent doesn't reply. To use the number somewhere else, change its callback URL in the [Meta App Dashboard](https://developers.facebook.com/apps) under **WhatsApp** > **Configuration**.
+n8n 不会改动 Meta 中的任何内容。号码仍然留在 WhatsApp 上，Meta 也会继续向回调 URL 发送消息，但智能体不会回复。要把号码用在别处，请在 [Meta App Dashboard](https://developers.facebook.com/apps) 的 **WhatsApp** > **配置**（Configuration）下修改它的回调 URL。
 
-## Troubleshooting
+## 故障排查
 
-### Credential problems
+### 凭据问题
 
-When n8n checks the credential with Meta, it can show these messages:
+当 n8n 用 Meta 校验凭据时，可能显示这些消息：
 
-| Message starts with                                                   | Cause                                                                             | Fix                                                                                                                                                                                                                         |
+| 消息开头                                                   | 原因                                                                             | 修复方法                                                                                                                                                                                                                         |
 | --------------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **The credential is missing a field**                                 | One of the four fields is empty.                                                  | Add the **Phone Number ID**, **Messaging Account ID**, **Access Token**, and **App Secret**.                                                                                                                                |
-| **This is a temporary token**                                         | The token is the temporary one from **API Setup**, or it expires within 48 hours. | [Create a permanent access token](/build/build-and-manage-agents/whatsapp/set-up-the-whatsapp-channel/#create-a-permanent-access-token).                                                               |
-| **This credential's access token is from an Employee system user**    | The system user has the **Employee** role.                                        | Generate a token from a system user with the **Admin** role.                                                                                                                                                                |
-| **This credential's access token is missing a WhatsApp permission**   | The token doesn't have both WhatsApp permissions.                                 | Generate a new token with `whatsapp_business_management` and `whatsapp_business_messaging`.                                                                                                                                 |
-| **This credential's access token can't manage the Messaging account** | The system user doesn't have full control of the WhatsApp Business Account.       | Give an **Admin** system user full control of the account, then generate a new token from that user.                                                                                                                        |
-| **Doesn't match a WhatsApp app in Meta**                              | The IDs, token, or app secret don't belong together.                              | Check that you used the **Phone Number ID**, not the phone number itself, that the number belongs to the **Messaging Account ID**, and that the **App Secret** is the 32-character value from **App settings** > **Basic**. |
-| **Couldn't reach Meta to check the credential**                       | n8n couldn't connect to Meta.                                                     | Select **Check again** in a moment.                                                                                                                                                                                         |
-| **You don't have access to this credential**                          | Someone deleted the credential, or nobody shared it with you.                     | Pick another credential, or ask its owner to share it with you.                                                                                                                                                             |
+| **凭据缺少一个字段**                                 | 四个字段之一为空。                                                  | 填写 **Phone Number ID**（电话号码 ID）、**Messaging Account ID**（消息账户 ID）、**Access Token**（访问令牌）和 **App Secret**（应用密钥）。                                                                                                                                |
+| **这是一个临时令牌**                                         | 该令牌是 **API Setup**（API 设置）中的临时令牌，或它将在 48 小时内过期。 | [创建一个永久访问令牌](/build/build-and-manage-agents/whatsapp/set-up-the-whatsapp-channel/#创建永久访问令牌)。                                                               |
+| **此凭据的访问令牌来自 Employee 系统用户**    | 该系统用户拥有 **Employee**（员工）角色。                                        | 从拥有 **Admin**（管理员）角色的系统用户生成令牌。                                                                                                                                                                |
+| **此凭据的访问令牌缺少 WhatsApp 权限**   | 该令牌没有同时具备两个 WhatsApp 权限。                                 | 用 `whatsapp_business_management` 和 `whatsapp_business_messaging` 生成一个新令牌。                                                                                                                                 |
+| **此凭据的访问令牌无法管理该消息账户** | 该系统用户对该 WhatsApp Business 账户没有完全控制权。       | 给一个 **Admin** 系统用户对该账户的完全控制权，然后从该用户生成新令牌。                                                                                                                        |
+| **与 Meta 中的 WhatsApp 应用不匹配**                              | 这些 ID、令牌或应用密钥不相互归属。                              | 检查你填写的是 **Phone Number ID** 而不是电话号码本身、该号码属于该 **Messaging Account ID**，以及 **App Secret** 是 **应用设置**（App settings）> **基本**（Basic）中的那个 32 位字符的值。 |
+| **无法连接 Meta 校验该凭据**                       | n8n 无法连接到 Meta。                                                     | 稍后选择**再次检查**（Check again）。                                                                                                                                                                                         |
+| **你无权访问此凭据**                          | 有人删除了该凭据，或没有人把它共享给你。                     | 挑选另一个凭据，或请它的所有者共享给你。                                                                                                                                                             |
 
-### Meta only accepts HTTPS callback URLs
+### Meta 只接受 HTTPS 回调 URL
 
-Meta only sends messages to HTTPS URLs. On self-hosted n8n, set `N8N_WEBHOOK_URL` to the public HTTPS URL of your instance.
+Meta 只向 HTTPS URL 发送消息。在自托管 n8n 上，请把 `N8N_WEBHOOK_URL` 设置为你实例的公网 HTTPS URL。
 
-### The callback URL is in a different Meta app than your credential
+### 回调 URL 位于与你的凭据不同的 Meta 应用中
 
-You pasted the callback URL and verify token into another Meta app. Paste them into **WhatsApp** > **Configuration** in the Meta app that the credential uses.
+你把回调 URL 和校验令牌粘贴到了另一个 Meta 应用。请把它们粘贴到该凭据所用的 Meta 应用的 **WhatsApp** > **配置**中。
 
-### The webhook never shows as verified
+### webhook 一直未显示为已验证
 
-Check that:
+检查以下各项：
 
-* You selected **Verify and save** in Meta.
-* You copied the whole **Callback URL** and **Verify token**.
-* Meta can reach your n8n instance over HTTPS.
+* 你在 Meta 中选择了**验证并保存**（Verify and save）。
+* 你完整复制了 **Callback URL**（回调 URL）和 **Verify token**（校验令牌）。
+* Meta 能通过 HTTPS 访问到你的 n8n 实例。
 
-### The agent doesn't reply
+### 智能体不回复
 
-Check that:
+检查以下各项：
 
-* You've published the agent.
-* You subscribed to the **messages** webhook field in Meta.
-* The channel settings don't show a [Meta status message](#problems-that-stop-the-agent) that stops the agent.
+* 你已发布该智能体。
+* 你在 Meta 中订阅了 **messages** webhook 字段。
+* 渠道设置中没有显示会阻断智能体的 [Meta 状态消息](#会阻断智能体的问题)。
 
-### The agent can't reach someone
+### 智能体联系不上某人
 
-If the person hasn't messaged the number in the last 24 hours, the agent can only send a template message. Check that WhatsApp Manager has an approved **Utility** template that fits. See [Template messages](/build/build-and-manage-agents/whatsapp/#template-messages).
+如果对方在过去 24 小时内没有给这个号码发过消息，智能体只能发送模板消息。检查 WhatsApp Manager 中是否有一条合适的已批准 **Utility**（实用）模板。参见[模板消息](/build/build-and-manage-agents/whatsapp/#模板消息)。
 
-In a conversation someone started on WhatsApp, the agent can only message that person. To message other people, use a scheduled task.
+在别人从 WhatsApp 发起的对话中，智能体只能给那个人发消息。要给其他人发消息，请使用定时任务。
 
-### WhatsApp is rate-limiting messages
+### WhatsApp 正在对消息限流
 
-Meta limits how many messages a number can send, based on its quality rating and messaging limit. n8n tries to send the message up to four times. If WhatsApp still limits it, n8n pauses sending for 15 minutes. Wait, then try again. If it keeps happening, check the number's quality rating in WhatsApp Manager.
+Meta 会根据号码的质量评级和消息上限限制它能发送的消息数量。n8n 会尝试最多发送四次。如果 WhatsApp 仍然限流，n8n 会暂停发送 15 分钟。请等待后重试。如果持续发生，请在 WhatsApp Manager 中检查该号码的质量评级。
 
-### A file wasn't sent to the agent
+### 某个文件没有送到智能体
 
-Files can be up to 10 MB each. Also check that **Download media** is on.
+文件每个最大 10 MB。同时检查**下载媒体**是否开启。
 
-### The agent can't understand voice messages
+### 智能体听不懂语音消息
 
-n8n doesn't transcribe voice messages. It passes them to the agent as audio files, so the agent's model must accept audio input. If the model can't process audio, the agent says so in its reply. Choose a model that supports audio, or ask people to type their messages. See [Voice messages](/build/build-and-manage-agents/whatsapp/#voice-messages).
+n8n 不转录语音消息。它把语音作为音频文件传给智能体，因此智能体的模型必须接受音频输入。如果模型无法处理音频，智能体会在回复中说明。请选择支持音频的模型，或请人们改用文字发消息。参见[语音消息](/build/build-and-manage-agents/whatsapp/#语音消息)。
 
-## Related resources
+## 相关资源
 
-* [Connect an agent to WhatsApp](/build/build-and-manage-agents/whatsapp/)
-* [Set up the WhatsApp channel](/build/build-and-manage-agents/whatsapp/set-up-the-whatsapp-channel/)
+* [将智能体连接到 WhatsApp](/build/build-and-manage-agents/whatsapp/)
+* [设置 WhatsApp 渠道](/build/build-and-manage-agents/whatsapp/set-up-the-whatsapp-channel/)
 

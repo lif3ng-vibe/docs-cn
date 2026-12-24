@@ -1,86 +1,86 @@
 ---
-title: "Code in n8n"
-description: "Access documentation and guides on using code and expressions in n8n and other developer resources."
+title: "在 n8n 中写代码"
+description: "访问关于在 n8n 中使用代码和表达式的文档与指南，以及其他开发者资源。"
 ---
 
 
-Access documentation and guides on using code and expressions in n8n and other developer resources.
+访问关于在 n8n 中使用代码和表达式的文档与指南，以及其他开发者资源。
 
-n8n is a low-code tool. This means you can do a lot without code, then add code when needed.
+n8n 是一个低代码工具。这意味着你可以在不写代码的情况下完成大量工作，然后在需要时再添加代码。
 
-## In this section
+## 本节内容
 
-* [Using the Code node](/build/code-in-n8n/using-the-code-node/): add JavaScript or Python code to your workflow.
-* [Get coding help from AI](/build/code-in-n8n/get-coding-help-from-ai/): use GPT to generate code in the Code node.
-* [Use built-in shortcuts](/build/code-in-n8n/use-built-in-shortcuts/): reference for n8n's built-in methods and variables for use in expressions and code.
-* [Define custom variables](/build/code-in-n8n/define-custom-variables/): store and reuse values across your workflows.
-* [Cookbook](/build/code-in-n8n/cookbook/): examples and recipes for common coding tasks.
+* [使用 Code 节点](/build/code-in-n8n/using-the-code-node/)：向你的工作流添加 JavaScript 或 Python 代码。
+* [从 AI 获取编码帮助](/build/code-in-n8n/get-coding-help-from-ai/)：用 GPT 在 Code 节点中生成代码。
+* [使用内置快捷方式](/build/code-in-n8n/use-built-in-shortcuts/)：n8n 内置方法和变量的参考，可在表达式和代码中使用。
+* [定义自定义变量](/build/code-in-n8n/define-custom-variables/)：在工作流之间存储和复用值。
+* [编码配方集](/build/code-in-n8n/cookbook/)：常见编码任务的示例与配方。
 
-## Code in your workflows <a id="code-in-your-workflows"></a>
+## 工作流中的代码 <a id="code-in-your-workflows"></a>
 
-There are two places in your workflows where you can use code:
+在你的工作流中，有两个地方可以使用代码：
 
-* **Expressions**
+* **表达式**（Expressions）
 
-  Use expressions[^1] to transform [data](/build/work-with-data/) in your nodes. You can use JavaScript in expressions, as well as n8n's [Built-in methods and variables](/build/code-in-n8n/use-built-in-shortcuts/).
+  使用表达式[^1]来转换节点中的[数据](/build/work-with-data/)。你可以在表达式中使用 JavaScript，也可以使用 n8n 的[内置方法和变量](/build/code-in-n8n/use-built-in-shortcuts/)。
 
-  [→ Expressions](/build/work-with-data/expressions-versus-data-nodes/)
-* **Code node**
+  [→ 表达式](/build/work-with-data/expressions-versus-data-nodes/)
+* **Code 节点**（Code node）
 
-  Use the Code node to add JavaScript or Python to your workflow.
+  使用 Code 节点向你的工作流添加 JavaScript 或 Python。
 
-  [→ Code node](/build/code-in-n8n/using-the-code-node/)
+  [→ Code 节点](/build/code-in-n8n/using-the-code-node/)
 
-## Other technical resources <a id="other-technical-resources"></a>
+## 其他技术资源 <a id="other-technical-resources"></a>
 
-These are features that are relevant to technical users.
+以下是与技术型用户相关的功能。
 
-### Technical nodes <a id="technical-nodes"></a>
+### 技术节点 <a id="technical-nodes"></a>
 
-n8n provides core nodes, which simplify adding key functionality such as API requests, webhooks, scheduling, and file handling.
+n8n 提供核心节点，它们简化了添加关键功能的过程，例如 API 请求、Webhook、定时任务和文件处理。
 
-* **Write a backend**
+* **编写后端**
 
-  The [HTTP Request](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/), [Webhook](/integrations/builtin/core-nodes/n8n-nodes-base-webhook/), and [Code](/build/code-in-n8n/using-the-code-node/) nodes help you make API calls, respond to webhooks, and write any JavaScript in your workflow.
+  [HTTP Request](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)、[Webhook](/integrations/builtin/core-nodes/n8n-nodes-base-webhook/) 和 [Code](/build/code-in-n8n/using-the-code-node/) 节点帮助你发起 API 调用、响应 webhook，并在工作流中编写任意 JavaScript。
 
-  Use this do things like [Create an API endpoint](https://n8n.io/workflows/1750-creating-an-api-endpoint/).
+  用它们可以做诸如[创建一个 API 端点](https://n8n.io/workflows/1750-creating-an-api-endpoint/)这样的事。
 
-  [→ Core nodes](/integrations/builtin/core-nodes/)
-* **Represent complex logic**
+  [→ 核心节点](/integrations/builtin/core-nodes/)
+* **表达复杂逻辑**
 
-  You can build complex flows, using nodes like [If](/integrations/builtin/core-nodes/n8n-nodes-base-if/), [Switch](/integrations/builtin/core-nodes/n8n-nodes-base-switch/), and [Merge](/integrations/builtin/core-nodes/n8n-nodes-base-merge/) nodes.
+  你可以使用 [If](/integrations/builtin/core-nodes/n8n-nodes-base-if/)、[Switch](/integrations/builtin/core-nodes/n8n-nodes-base-switch/) 和 [Merge](/integrations/builtin/core-nodes/n8n-nodes-base-merge/) 等节点构建复杂的流程。
 
-  [→ Flow logic](/build/flow-logic/)
+  [→ 流程逻辑](/build/flow-logic/)
 
-### Other developer resources <a id="other-developer-resources"></a>
+### 其他开发者资源 <a id="other-developer-resources"></a>
 
-* **The n8n API**
+* **n8n API**
 
-  n8n provides an API, where you can programmatically perform many of the same tasks as you can in the GUI. There's an [n8n API node](/integrations/builtin/core-nodes/n8n-nodes-base-n8n/) to access the API in your workflows.
+  n8n 提供 API，让你可以用编程方式完成许多与 GUI 中相同的任务。有一个 [n8n API 节点](/integrations/builtin/core-nodes/n8n-nodes-base-n8n/)可以在工作流中访问该 API。
 
   [→ API](/connect/n8n-api/)
-* **Self-host**
+* **自托管**
 
-  You can self-host n8n. This keeps your data on your own infrastructure.
+  你可以自托管 n8n。这能让你的数据保留在自己的基础设施上。
 
-  [→ Hosting](/deploy/host-n8n/)
-* **Build your own nodes**
+  [→ 托管](/deploy/host-n8n/)
+* **构建自己的节点**
 
-  You can build custom nodes, install them on your n8n instance, and publish them to [npm](https://www.npmjs.com/).
+  你可以构建自定义节点，把它们安装到你的 n8n 实例上，并发布到 [npm](https://www.npmjs.com/)。
 
-  [→ Creating nodes](/connect/create-nodes/overview/)
+  [→ 创建节点](/connect/create-nodes/overview/)
 
-## Related resources
+## 相关资源
 
-* [Build](/build/readme/)
-* [Understand workflows](/build/understand-workflows/)
-* [Build and manage agents](/build/build-and-manage-agents/)
-* [Ways of building workflows](/build/ways-of-building-workflows/)
-* [Manage workflows](/build/manage-workflows/)
-* [Flow logic](/build/flow-logic/)
-* [Work with data](/build/work-with-data/)
-* [Integrate AI](/build/integrate-ai/)
-* [Keyboard shortcuts](/build/keyboard-shortcuts/)
+* [构建](/build/readme/)
+* [理解工作流](/build/understand-workflows/)
+* [构建并管理智能体](/build/build-and-manage-agents/)
+* [构建工作流的方式](/build/ways-of-building-workflows/)
+* [管理工作流](/build/manage-workflows/)
+* [流程逻辑](/build/flow-logic/)
+* [处理数据](/build/work-with-data/)
+* [集成 AI](/build/integrate-ai/)
+* [键盘快捷键](/build/keyboard-shortcuts/)
 
-[^1]: In n8n, expressions allow you to populate node parameters dynamically by executing JavaScript code. Instead of providing a static value, you can use the n8n expression syntax to define the value using data from previous nodes, other workflows, or your n8n environment.
+[^1]: 在 n8n 中，表达式让你可以通过执行 JavaScript 代码来动态填充节点参数。你不必提供静态值，而可以使用 n8n 表达式语法，基于来自先前节点、其他工作流或 n8n 环境的数据来定义取值。
 

@@ -1,150 +1,150 @@
 ---
-title: "Guardrails and approvals"
-description: "Add guardrails to constrain what an n8n agent does, set spend budgets, and use approvals to let people or workflows review sensitive requests before they run."
+title: "护栏与审批"
+description: "添加护栏来约束 n8n 智能体的行为，设置支出预算，并使用审批让人员或工作流在敏感请求运行之前先行审核。"
 ---
 
 
-Add guardrails to constrain what an n8n agent does, set spend budgets, and use approvals to let people or workflows review sensitive requests before they run.
+添加护栏（guardrails）来约束 n8n 智能体的行为，设置支出预算，并使用审批让人员或工作流在敏感请求运行之前先行审核。
 
-Add guardrails to constrain what an agent does, and approvals to let people review sensitive requests before they run.
+添加护栏来约束智能体的行为，添加审批让人员在请求运行之前先行审核。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Agent guardrails and budgets are available from n8n 3.7.0.
+智能体护栏和预算自 n8n 3.7.0 起可用。
 :::
 
 :::note
-**Preview status**
+**预览状态**
 
-Agent guardrails and approvals are in Preview and may change in future releases. Avoid relying on them in production. See [Understand feature availability](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed).
+智能体护栏和审批目前处于预览（Preview）阶段，未来版本可能发生变化。请避免在生产环境中依赖它们。参见[了解功能可用性](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed)。
 :::
 
-Guardrails are rules you attach to an agent. They apply to the whole agent, so you set them up once instead of on each tool. When an event the guardrail checks breaks a rule, the agent runs the response you configured under **When it triggers**: **Block execution**, **Redact the match**, or **Send to review**. Approvals pause the agent until a person or an approval workflow decides what happens next. You can use approvals from a guardrail, from a tool call, or both.
+护栏是附加到智能体上的规则。它们作用于整个智能体，因此你只需设置一次，而不用在每个工具上分别设置。当护栏检查的事件违反某条规则时，智能体执行你在**触发时**（When it triggers）下配置的响应：**阻止执行**（Block execution）、**遮蔽匹配内容**（Redact the match）或**送交审核**（Send to review）。审批会让智能体暂停，直到某个人或某个审批工作流决定下一步如何处理。审批可以来自护栏，也可以来自工具调用，或两者兼用。
 
-Agent guardrails are separate from the [Guardrails node](/integrations/builtin/core-nodes/n8n-nodes-langchain-guardrails/), which checks text inside a workflow.
+智能体护栏独立于 [Guardrails 节点](/integrations/builtin/core-nodes/n8n-nodes-langchain-guardrails/)，后者检查的是工作流内部的文本。
 
 :::caution
-If human review is off on the instance, the agent's guardrails don't run. If a review request can't reach a reviewer, the tool call continues.
+如果实例上关闭了人工审核，智能体的护栏不会运行。如果审核请求无法送达审核人，工具调用会继续执行。
 :::
 
-## Add a guardrail
+## 添加护栏
 
-Each guardrail has a type (what to check), a response (what the agent does when the check fires), and a scope (which events and tools it checks). Agents have no guardrails until you add them.
+每条护栏都有一个类型（检查什么）、一个响应（检查触发时智能体做什么）和一个作用域（检查哪些事件和工具）。在你添加之前，智能体没有任何护栏。
 
-1. Open the agent in the Agent Builder.
-2. Go to the **Guardrails** section and select **Add guardrail**.
-3. Name the guardrail, for example *Jailbreak prevention*.
-4. Under **Guardrail type**, pick a default type, or build a custom check with a workflow.
-5. Configure the check. For **Blocked keywords**, add the keywords to block.
-6. Under **When it triggers**, pick the response: **Block execution**, **Redact the match**, or **Send to review**.
-7. Under **Where it runs**, choose when the guardrail checks. n8n selects all four by default, and you must keep at least one:
-   * **User messages agent**
-   * **Agent responds to user**
-   * **Agent calls a tool**
-   * **Tool responds to agent**
-8. Use **Run on all tools** to choose which tools the guardrail checks. It's on by default. Turn it off to select specific tools. This applies to the two tool events.
-9. Select **Save**. To delete the guardrail, open it and select **Remove**.
+1. 在智能体构建器（Agent Builder）中打开该智能体。
+2. 进入**护栏**（Guardrails）区域并选择**添加护栏**（Add guardrail）。
+3. 为护栏命名，例如 *防越狱*。
+4. 在**护栏类型**（Guardrail type）下，选择一个默认类型，或用工作流构建自定义检查。
+5. 配置检查。对于**屏蔽关键词**（Blocked keywords），添加要屏蔽的关键词。
+6. 在**触发时**下选择响应：**阻止执行**、**遮蔽匹配内容**或**送交审核**。
+7. 在**运行位置**（Where it runs）下，选择护栏何时检查。n8n 默认全选以下四项，你必须至少保留一项：
+   * **用户向智能体发消息**（User messages agent）
+   * **智能体回复用户**（Agent responds to user）
+   * **智能体调用工具**（Agent calls a tool）
+   * **工具响应智能体**（Tool responds to agent）
+8. 用**在所有工具上运行**（Run on all tools）选择护栏检查哪些工具。它默认开启。关闭它即可挑选特定工具。此项只作用于两个工具事件。
+9. 选择**保存**（Save）。要删除护栏，请打开它并选择**移除**（Remove）。
 
-### Default guardrails
+### 默认护栏
 
-n8n ships these guardrails out of the box:
+n8n 开箱即提供这些护栏：
 
-| Type                    | What it checks                                                                     | Default response |
+| 类型                    | 检查的内容                                                                     | 默认响应 |
 | ----------------------- | ---------------------------------------------------------------------------------- | ---------------- |
-| **Blocked keywords**    | Words or phrases you list.                                                         | Block execution  |
-| **PII detection**       | Personally identifiable information, such as names, emails, or ID numbers.         | Redact the match |
-| **Secret keys**         | API keys, tokens, and other credentials.                                           | Redact the match |
-| **URL control**         | URLs that aren't in your **Allowed URLs** list or don't use an **Allowed scheme**. | Block execution  |
-| **Jailbreak detection** | Attempts to bypass the agent's instructions.                                       | Block execution  |
-| **NSFW detection**      | Content that isn't safe for work.                                                  | Block execution  |
-| **Topical alignment**   | Requests that drift off the topics you define.                                     | Block execution  |
+| **屏蔽关键词**（Blocked keywords）    | 你列出的词语或短语。                                                         | 阻止执行  |
+| **PII 检测**（PII detection）       | 个人可识别信息，例如姓名、电子邮箱或证件号码。         | 遮蔽匹配内容 |
+| **密钥检测**（Secret keys）         | API 密钥、令牌和其他凭据。                                           | 遮蔽匹配内容 |
+| **URL 控制**（URL control）         | 不在你的**允许的 URL**（Allowed URLs）列表中、或不使用**允许的协议**（Allowed scheme）的 URL。 | 阻止执行  |
+| **越狱检测**（Jailbreak detection） | 试图绕过智能体指令的行为。                                       | 阻止执行  |
+| **NSFW 检测**（NSFW detection）      | 不适合工作场合的内容。                                                  | 阻止执行  |
+| **主题对齐**（Topical alignment）   | 偏离你所定义主题的请求。                                     | 阻止执行  |
 
-### Custom guardrails with a workflow
+### 用工作流构建自定义护栏
 
-For a check the defaults don't cover, build the rule as a workflow. The agent calls the workflow for each message the guardrail checks, your logic decides whether the request passes, and the workflow returns the result to the agent.
+对于默认类型覆盖不到的检查，可以把规则构建成一个工作流。护栏会对它检查的每条消息调用该工作流，由你的逻辑判断请求是否通过，工作流再把结果返回给智能体。
 
-Build the workflow from the guardrail template:
+从护栏模板构建工作流：
 
-1. A **Request from agent** trigger receives the input from the agent.
-2. Your own logic runs the check.
-3. A **Respond to agent** node returns whether the guardrail passed, with an optional reason.
+1. 一个 **Request from agent**（来自智能体的请求）触发器接收智能体的输入。
+2. 你自己的逻辑执行检查。
+3. 一个 **Respond to agent**（响应智能体）节点返回护栏是否通过，可附带原因。
 
-## Guardrail responses
+## 护栏响应
 
-When a guardrail fires, the agent runs one of three responses:
+护栏触发时，智能体执行三种响应之一：
 
-| Response             | What happens                                                                                                          |
+| 响应             | 结果                                                                                                          |
 | -------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| **Block execution**  | The agent stops and doesn't run the request or tool call.                                                             |
-| **Redact the match** | The agent removes the matched text and continues with the request.                                                    |
-| **Send to review**   | The agent sends the request to an approval workflow and continues based on its decision. See [Approvals](#approvals). |
+| **阻止执行**  | 智能体停止，不运行该请求或工具调用。                                                             |
+| **遮蔽匹配内容** | 智能体移除被匹配的文本，并继续处理该请求。                                                    |
+| **送交审核**   | 智能体把请求发送到一个审批工作流，并根据其决定继续。参见[审批](#审批)。 |
 
-Not every type supports every response. Pattern-based types (keywords, PII, secret keys, URLs) support all three. Model-based types (jailbreak, NSFW, topical alignment) and custom workflow guardrails support **Block execution** or **Send to review**.
+并非每种类型都支持每种响应。基于模式的类型（关键词、PII、密钥、URL）支持全部三种。基于模型的类型（越狱、NSFW、主题对齐）和自定义工作流护栏支持**阻止执行**或**送交审核**。
 
-## Budgets
+## 预算
 
-Set budgets in **Usage and limits**. Budgets cover the estimated cost of the agent's model, including memory and guardrail checks. They don't cover n8n Assistant usage.
+在**用量与限制**（Usage and limits）中设置预算。预算覆盖智能体模型的估算费用，包括记忆和护栏检查。它们不覆盖 n8n Assistant 的用量。
 
-| Setting                  | What happens                                                                                                             |
+| 设置                  | 结果                                                                                                             |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
-| **Cost cap per session** | The agent stops when a session reaches the cap.                                                                          |
-| **Monthly budget**       | The agent stops when it reaches the budget. Set a **Budget alert** to get a warning at a percentage of the budget first. |
+| **单会话费用上限**（Cost cap per session） | 某个会话达到上限时，智能体停止。                                                                          |
+| **月度预算**（Monthly budget）       | 达到预算时，智能体停止。可以设置**预算提醒**（Budget alert），先在预算的某个百分比处获得警告。 |
 
-When a run stops, the chat offers **Increase cap** to raise the limit and continue.
+运行停止时，聊天会提供**提高上限**（Increase cap）来放宽限制并继续。
 
-## Approvals
+## 审批
 
-An approval pauses the agent until a person or a workflow confirms the action. Guardrail reviews always use an approval workflow, while tool approvals can route to a connected channel, the user in the chat, or an approval workflow.
+审批会让智能体暂停，直到某个人或某个工作流确认该操作。护栏审核始终使用审批工作流，而工具审批可以路由到已连接的渠道、聊天中的用户，或一个审批工作流。
 
-### Approve through a connected channel
+### 通过已连接的渠道审批
 
-If the agent has a connected channel such as Slack or Microsoft Teams, you can route tool approvals through it. Pick a user or a channel the approval goes to, and the reviewer approves or rejects from where they already work. For example, send the request to a manager on Slack before the agent sends an email or updates a production record.
+如果智能体连接了 Slack 或 Microsoft Teams 之类的渠道，你可以让工具审批经由该渠道进行。挑选审批送达的用户或渠道，审核人就能在他们已经在工作的地方批准或拒绝。例如，在智能体发送邮件或更新生产记录之前，先把请求发给 Slack 上的某位经理。
 
-Guardrail reviews always go to an approval workflow. You can't send them to a channel.
+护栏审核始终送往审批工作流，不能发到渠道。
 
-### Approve through a workflow
+### 通过工作流审批
 
-Build an approval workflow when you want custom logic to approve the request, or when the reviewer isn't on a connected channel.
+当你想要用自定义逻辑来批准请求，或审核人不在任何已连接渠道上时，就构建一个审批工作流。
 
-Build the workflow from the approval template:
+从审批模板构建工作流：
 
-1. A **Request from agent** trigger receives the request.
-2. Your approval logic runs. This can be a notification, a wait-for-input node, or a rule that automatically approves certain cases.
-3. A **Respond to agent** node returns the decision.
+1. 一个 **Request from agent** 触发器接收请求。
+2. 你的审批逻辑运行。它可以是一个通知、一个等待输入的节点，或一条自动批准特定情况的规则。
+3. 一个 **Respond to agent** 节点返回决定。
 
-The agent pauses while the workflow runs and continues once the response comes back.
+工作流运行期间智能体保持暂停，响应返回后继续。
 
 :::note
-**One template, two uses**
+**一个模板，两种用途**
 
-The same **Request from agent** and **Respond to agent** nodes power custom guardrail workflows and approval workflows. The difference is what the workflow returns: a guardrail workflow returns whether the check passed; an approval workflow returns whether to approve the action.
+同样的 **Request from agent** 和 **Respond to agent** 节点既支撑自定义护栏工作流，也支撑审批工作流。区别在于工作流返回什么：护栏工作流返回检查是否通过；审批工作流返回是否批准该操作。
 :::
 
-### Require approval on a tool
+### 对工具要求审批
 
-Tools support human-in-the-loop approval on their own. Turn it on so the agent pauses before running the tool.
+工具自身支持人在回路（human in the loop）审批。开启它，智能体就会在运行工具之前暂停。
 
-1. Open the agent and select the tool.
-2. Turn on **Require approval**.
-3. Pick who approves: the user in the chat, a user or channel on a connected channel, or an approval workflow.
+1. 打开该智能体并选择该工具。
+2. 开启**要求审批**（Require approval）。
+3. 选择由谁批准：聊天中的用户、已连接渠道上的某个用户或渠道，或一个审批工作流。
 
-For an MCP server tool, set **Require approval** to **Ask all** or **Ask selected**, and choose the tools.
+对于 MCP 服务器工具，把**要求审批**设为**询问全部**（Ask all）或**询问所选**（Ask selected），并挑选具体的工具。
 
-Routing a tool approval to a second party, such as a manager, HR, or an admin, keeps the chat smooth for the end user while the right reviewer owns the sensitive action. Routing to an approval workflow lets you automatically approve the clear cases and only notify a person for the rest.
+把工具审批路由给第二方（例如经理、HR 或管理员），可以让最终用户的聊天保持流畅，同时由合适的审核人掌控敏感操作。路由到审批工作流则让你可以自动批准一目了然的情况，只对其余情况通知某个人。
 
-## Audit guardrail hits
+## 审计护栏触发
 
-Every guardrail that fires is visible in the agent session. Open the session, find the tool call or message that triggered the rule, and see which guardrail ran, what it matched, and the response it produced.
+每条触发的护栏都会在智能体会话中可见。打开该会话，找到触发规则的工具调用或消息，就能看到是哪条护栏运行了、它匹配了什么，以及它产生了哪种响应。
 
-Use the session view to review why an agent blocked a request, redacted a match, or waited on an approval.
+利用会话视图可以审查智能体为什么阻止了某个请求、遮蔽了某处匹配，或在等待某项审批。
 
-## Related resources
+## 相关资源
 
-* [Build and manage agents](/build/build-and-manage-agents/)
-* [Connect an agent to Microsoft Teams](/build/build-and-manage-agents/microsoft-teams/)
-* [Connect an agent to WhatsApp](/build/build-and-manage-agents/whatsapp/)
-* [Connect an agent to your app with the API channel](/build/build-and-manage-agents/api/)
-* [Integrate AI](/build/integrate-ai/)
-* [Guardrails node](/integrations/builtin/core-nodes/n8n-nodes-langchain-guardrails/)
+* [构建并管理智能体](/build/build-and-manage-agents/)
+* [将智能体连接到 Microsoft Teams](/build/build-and-manage-agents/microsoft-teams/)
+* [将智能体连接到 WhatsApp](/build/build-and-manage-agents/whatsapp/)
+* [通过 API 渠道将智能体连接到你的应用](/build/build-and-manage-agents/api/)
+* [集成 AI](/build/integrate-ai/)
+* [Guardrails 节点](/integrations/builtin/core-nodes/n8n-nodes-langchain-guardrails/)
 

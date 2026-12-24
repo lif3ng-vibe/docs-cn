@@ -12,7 +12,7 @@ AWS 提供多种适合托管 n8n 的方式，包括 EC2（虚拟机）和 EKS（
 本指南选用 [EKS](https://aws.amazon.com/eks/) 作为托管选项。使用 Kubernetes 需要一些额外的复杂度和配置，但它是随需求变化扩缩 n8n 的最佳方式。
 
 :::note
-**想要生产级、高可用的方案？**
+**想要生产级、高可用的方案**？
 
 如需带托管 PostgreSQL、Redis 和自动扩缩 worker 的多主实例部署，请参阅[用 Terraform 部署到 AWS](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-aws-with-terraform/)。
 :::

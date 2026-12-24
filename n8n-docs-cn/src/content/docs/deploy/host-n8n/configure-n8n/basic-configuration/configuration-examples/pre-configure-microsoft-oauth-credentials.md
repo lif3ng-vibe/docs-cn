@@ -108,7 +108,7 @@ n8n 启动后，让用户为某个预配置的服务（例如 Microsoft Outlook�
 
 这种方式在三家托管 Kubernetes 服务上都可用，无需额外依赖。
 
-**1. 创建 Secret：**
+**1. 创建 Secret**：
 
 ```yaml
 apiVersion: v1
@@ -121,7 +121,7 @@ stringData:
   credentials-overwrite.json: '{"microsoftOutlookOAuth2Api":{"clientId":"YOUR_CLIENT_ID","clientSecret":"YOUR_CLIENT_SECRET"}}'
 ```
 
-**2. 在 Deployment 中挂载 Secret：**
+**2. 在 Deployment 中挂载 Secret**：
 
 ```yaml
 spec:
@@ -171,13 +171,13 @@ stringData:
 
 这种方式使用 [AWS Secrets Store CSI Driver](https://docs.aws.amazon.com/secretsmanager/latest/userguide/integrating_csi_driver.html) 把 AWS Secrets Manager 中的密钥直接挂载到 Pod，并带来轮换支持、CloudTrail 审计日志和集中式密钥管理。
 
-**前提条件：**
+**前提条件**：
 
 * 集群上已安装 Secrets Store CSI Driver 和 ASCP（AWS Secrets and Configuration Provider）
 * 已为集群配置 IAM OIDC provider（IRSA 需要）
 * 一个具有 `secretsmanager:GetSecretValue` 和 `secretsmanager:DescribeSecret` 权限的 IAM 角色
 
-**1. 在 AWS Secrets Manager 中创建密钥：**
+**1. 在 AWS Secrets Manager 中创建密钥**：
 
 ```bash
 aws secretsmanager create-secret \
@@ -186,7 +186,7 @@ aws secretsmanager create-secret \
   --secret-string '{"microsoftOutlookOAuth2Api":{"clientId":"YOUR_CLIENT_ID","clientSecret":"YOUR_CLIENT_SECRET"}}'
 ```
 
-**2. 创建 IAM 策略：**
+**2. 创建 IAM 策略**：
 
 ```json
 {
@@ -210,7 +210,7 @@ aws iam create-policy \
   --policy-document file://policy.json
 ```
 
-**3. 用 IRSA 创建服务账号：**
+**3. 用 IRSA 创建服务账号**：
 
 ```bash
 eksctl create iamserviceaccount \
@@ -221,7 +221,7 @@ eksctl create iamserviceaccount \
   --approve
 ```
 
-**4. 创建 SecretProviderClass：**
+**4. 创建 SecretProviderClass**：
 
 ```yaml
 apiVersion: secrets-store.csi.x-k8s.io/v1
@@ -238,7 +238,7 @@ spec:
         objectAlias: "credentials-overwrite.json"
 ```
 
-**5. 更新你的 n8n Deployment：**
+**5. 更新你的 n8n Deployment**：
 
 ```yaml
 apiVersion: apps/v1
@@ -270,7 +270,7 @@ spec:
               secretProviderClass: n8n-credentials-overwrite
 ```
 
-**轮换密钥：**
+**轮换密钥**：
 
 要更新凭据，更新 Secrets Manager 中的值即可：
 
@@ -286,14 +286,14 @@ CSI 驱动会按其轮询间隔（默认两分钟）同步更新后的值。由�
 
 这种方式使用 [Secrets Store CSI Driver 的 Azure Key Vault Provider](https://learn.microsoft.com/en-us/azure/aks/csi-secrets-store-driver) 把 Azure Key Vault 中的密钥挂载到 Pod。
 
-**前提条件：**
+**前提条件**：
 
 * AKS 集群上已启用 Secrets Store CSI Driver 和 Azure Key Vault Provider 插件
 * 一个 Azure Key Vault 实例
 * 一个有权访问该保管库的托管标识或服务主体
 * 集群上已启用 Workload Identity（建议优先于 pod identity 使用）
 
-**1. 创建或使用现有的 Key Vault：**
+**1. 创建或使用现有的 Key Vault**：
 
 ```bash
 az keyvault create \
@@ -302,7 +302,7 @@ az keyvault create \
   --location your-region
 ```
 
-**2. 在 Key Vault 中创建密钥：**
+**2. 在 Key Vault 中创建密钥**：
 
 ```bash
 az keyvault secret set \
@@ -311,7 +311,7 @@ az keyvault secret set \
   --value '{"microsoftOutlookOAuth2Api":{"clientId":"YOUR_CLIENT_ID","clientSecret":"YOUR_CLIENT_SECRET"}}'
 ```
 
-**3. 配置 Workload Identity：**
+**3. 配置 Workload Identity**：
 
 创建托管标识并建立联合凭据：
 
@@ -349,7 +349,7 @@ az identity credential create \
   --audience api://AzureADTokenExchange
 ```
 
-**4. 创建 Kubernetes ServiceAccount：**
+**4. 创建 Kubernetes ServiceAccount**：
 
 ```yaml
 apiVersion: v1
@@ -363,7 +363,7 @@ metadata:
     azure.workload.identity/use: "true"
 ```
 
-**5. 创建 SecretProviderClass：**
+**5. 创建 SecretProviderClass**：
 
 ```yaml
 apiVersion: secrets-store.csi.x-k8s.io/v1
@@ -387,7 +387,7 @@ spec:
     tenantId: "YOUR_TENANT_ID"
 ```
 
-**6. 更新你的 n8n Deployment：**
+**6. 更新你的 n8n Deployment**：
 
 ```yaml
 apiVersion: apps/v1
@@ -419,7 +419,7 @@ spec:
               secretProviderClass: n8n-credentials-overwrite
 ```
 
-**轮换密钥：**
+**轮换密钥**：
 
 ```bash
 az keyvault secret set \
@@ -434,20 +434,20 @@ CSI 驱动会按其轮询间隔（默认两分钟）同步。之后重启 n8n Po
 
 这种方式使用 [Secrets Store CSI Driver 的 GCP provider](https://github.com/GoogleCloudPlatform/secrets-store-csi-driver-provider-gcp) 把 Google Secret Manager 中的密钥挂载到 Pod。
 
-**前提条件：**
+**前提条件**：
 
 * 一个启用了 Workload Identity Federation 的 GKE 集群
 * 项目上已启用 Secret Manager API
 * 一个具有 `secretmanager.secretAccessor` 角色的 Google 服务账号
 
-**1. 启用 Secret Manager API：**
+**1. 启用 Secret Manager API**：
 
 ```bash
 gcloud services enable secretmanager.googleapis.com \
   --project your-project-id
 ```
 
-**2. 创建密钥：**
+**2. 创建密钥**：
 
 ```bash
 echo -n '{"microsoftOutlookOAuth2Api":{"clientId":"YOUR_CLIENT_ID","clientSecret":"YOUR_CLIENT_SECRET"}}' | \
@@ -456,7 +456,7 @@ echo -n '{"microsoftOutlookOAuth2Api":{"clientId":"YOUR_CLIENT_ID","clientSecret
     --project your-project-id
 ```
 
-**3. 配置 Workload Identity Federation：**
+**3. 配置 Workload Identity Federation**：
 
 ```bash
 # Create a Google service account <a id="create-a-google-service-account"></a>
@@ -477,7 +477,7 @@ gcloud iam service-accounts add-iam-policy-binding \
   --member="serviceAccount:your-project-id.svc.id.goog[your-namespace/n8n-sa]"
 ```
 
-**4. 创建 Kubernetes ServiceAccount：**
+**4. 创建 Kubernetes ServiceAccount**：
 
 ```yaml
 apiVersion: v1
@@ -489,7 +489,7 @@ metadata:
     iam.gke.io/gcp-service-account: n8n-secret-reader@your-project-id.iam.gserviceaccount.com
 ```
 
-**5. 安装 CSI Driver 和 GCP provider：**
+**5. 安装 CSI Driver 和 GCP provider**：
 
 ```bash
 # Install the CSI driver <a id="install-the-csi-driver"></a>
@@ -501,7 +501,7 @@ helm install csi-secrets-store secrets-store-csi-driver/secrets-store-csi-driver
 kubectl apply -f https://raw.githubusercontent.com/GoogleCloudPlatform/secrets-store-csi-driver-provider-gcp/main/deploy/provider-gcp-plugin.yaml
 ```
 
-**6. 创建 SecretProviderClass：**
+**6. 创建 SecretProviderClass**：
 
 ```yaml
 apiVersion: secrets-store.csi.x-k8s.io/v1
@@ -517,7 +517,7 @@ spec:
         path: "credentials-overwrite.json"
 ```
 
-**7. 更新你的 n8n Deployment：**
+**7. 更新你的 n8n Deployment**：
 
 ```yaml
 apiVersion: apps/v1
@@ -549,7 +549,7 @@ spec:
               secretProviderClass: n8n-credentials-overwrite
 ```
 
-**轮换密钥：**
+**轮换密钥**：
 
 创建密钥的新版本：
 

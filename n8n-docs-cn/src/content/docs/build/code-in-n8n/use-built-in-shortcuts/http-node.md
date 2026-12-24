@@ -1,33 +1,32 @@
 ---
-title: "HTTP node"
-description: "n8n provides these methods to make it easier to perform common tasks in expressions."
+title: "HTTP 节点"
+description: "n8n 提供这些方法，让表达式中的常见任务更容易完成。"
 ---
 
 
-n8n provides these methods to make it easier to perform common tasks in expressions.
+n8n 提供这些方法，让表达式中的常见任务更容易完成。
 
-Variables for working with HTTP node requests and responses when using pagination.
+这些变量用于在分页时处理 HTTP 节点的请求与响应。
 
-Refer to [HTTP Request](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) for guidance on using the HTTP node, including configuring pagination.
+关于 HTTP 节点的使用（包括配置分页），请参阅 [HTTP Request](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)。
 
-Refer to [HTTP Request node cookbook | Pagination](/build/code-in-n8n/cookbook/http-request-node/pagination/) for example pagination configurations.
+分页配置示例请参阅 [HTTP Request 节点 Cookbook | 分页](/build/code-in-n8n/cookbook/http-request-node/pagination/)。
 
 :::note
-**HTTP node only**
+**仅限 HTTP 节点**
 
-These variables are for use in expressions in the HTTP node. You can't use them in other nodes.
+这些变量只能在 HTTP 节点的表达式中使用，不能用于其他节点。
 :::
 
-| Variable     | Description                                                                                                                                                                                  |
+| 变量         | 说明                                                                                                                                                    |
 | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `$pageCount` | The pagination count. Tracks how many pages the node has fetched.                                                                                                                            |
-| `$request`   | The request object sent by the HTTP node.                                                                                                                                                    |
-| `$response`  | The response object from the HTTP call. Includes `$response.body`, `$response.headers`, and `$response.statusCode`. The contents of `body` and `headers` depend on the data sent by the API. |
+| `$pageCount` | 分页计数。记录该节点已经获取了多少页。                                                                                                                            |
+| `$request`   | HTTP 节点发送的请求对象。                                                                                                                                                    |
+| `$response`  | HTTP 调用返回的响应对象。包括 `$response.body`、`$response.headers` 和 `$response.statusCode`。`body` 和 `headers` 的内容取决于该 API 发送的数据。 |
 
-## Related resources
+## 相关资源
 
-* [Use built-in shortcuts](/build/code-in-n8n/use-built-in-shortcuts/)
+* [使用内置捷径](/build/code-in-n8n/use-built-in-shortcuts/)
 * [JMESPath](/build/code-in-n8n/use-built-in-shortcuts/jmespath/)
-* [LangChain Code node](/build/code-in-n8n/use-built-in-shortcuts/langchain-code-node/)
-* [n8n metadata](/build/code-in-n8n/use-built-in-shortcuts/n8n-metadata/)
-
+* [LangChain Code 节点](/build/code-in-n8n/use-built-in-shortcuts/langchain-code-node/)
+* [n8n 元数据](/build/code-in-n8n/use-built-in-shortcuts/n8n-metadata/)

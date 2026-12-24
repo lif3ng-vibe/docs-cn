@@ -1,52 +1,52 @@
 ---
-title: "Agentic context management"
-description: "Give n8n Assistant, agents, and connected MCP clients reusable context about how you and your team build in n8n."
+title: "智能体上下文管理"
+description: "为 n8n Assistant、智能体以及已连接的 MCP 客户端提供可复用的上下文，说明你和团队在 n8n 中的构建方式。"
 ---
 
 
-Give n8n Assistant, agents, and connected MCP clients reusable context about how you and your team build in n8n.
+为 n8n Assistant、智能体以及已连接的 MCP 客户端提供可复用的上下文，说明你和团队在 n8n 中的构建方式。
 
-Agentic context management lets you give AI tools in n8n reusable context, such as your naming rules and preferred nodes, so you don't repeat it in every prompt.
+智能体上下文管理（agentic context management）让你可以为 n8n 中的 AI 工具提供可复用的上下文，例如你的命名规则和偏好节点，从而不必在每条提示词里重复说明。
 
 :::note
-**Preview status**
+**预览状态**
 
-Agentic context management is in Preview and may change in future releases. Avoid relying on it in production.
+智能体上下文管理目前处于预览（Preview）阶段，未来版本可能发生变化。请避免在生产环境中依赖它。
 :::
 
-## How context reaches AI tools
+## 上下文如何到达 AI 工具
 
-You manage context in **Instance settings** > **Context**. n8n stores it once and passes it to every AI surface that reads it:
+你在**实例设置**（Instance Settings）> **上下文**（Context）中管理上下文。n8n 只存储一次，然后将其传递给每个读取它的 AI 界面：
 
-* **n8n Assistant** reads context on every message you send, so an edit applies from your next message.
-* **MCP clients** connected to the [n8n MCP server](/connect/connect-to-n8n-mcp-server/) read context through MCP tools, each time they call them.
-* **Agents** search the collections that you add to them, so a change to a collection applies from the agent's next run.
+* **n8n Assistant** 会在你发送每条消息时读取上下文，因此一次修改从你的下一条消息起生效。
+* 连接到 [n8n MCP 服务器](/connect/connect-to-n8n-mcp-server/)的 **MCP 客户端**通过 MCP 工具读取上下文，每次调用工具时都会读取。
+* **智能体**会搜索你添加给它们的集合，因此对某个集合的修改从智能体的下一次运行起生效。
 
-Context follows n8n's permissions. Each person only receives the context they're allowed to see, and only people with the right role can change context that applies to others.
+上下文遵循 n8n 的权限体系。每个人只会收到其有权查看的上下文，也只有拥有相应角色的人才能修改对他人生效的上下文。
 
-## Types of context
+## 上下文的类型
 
-n8n supports three kinds of context:
+n8n 支持三种上下文：
 
-* [Preferences](/build/agentic-context-management/preferences/): short instructions, such as "Always connect an error workflow", that AI tools apply every time they build workflows and agents for you. You can save a preference for yourself, for a project, or for everyone on the instance.
-* [Skills](/build/agentic-context-management/skills/): instructions, with optional reference files, that agents and n8n Assistant follow for a specific task. You can share a skill across multiple agents. You can create skills in n8n or import them from GitHub.
-* [Collections](/build/agentic-context-management/collections/): sets of files that the agents in a project can search and read. You upload the files once and add the collection to each agent that needs them.
+* [偏好设置](/build/agentic-context-management/preferences/)：简短的指令，例如"始终连接一个错误工作流"，AI 工具在为你构建工作流和智能体时都会应用这些指令。你可以为自己、为某个项目或为实例上的所有人保存偏好设置。
+* [技能](/build/agentic-context-management/skills/)：指令及可选的参考文件，智能体和 n8n Assistant 在执行特定任务时会遵循它们。你可以在多个智能体之间共享同一个技能。你可以在 n8n 中创建技能，也可以从 GitHub 导入。
+* [集合](/build/agentic-context-management/collections/)：供项目中的智能体搜索和阅读的文件集合。你只需上传一次文件，再把该集合添加到每个需要它的智能体即可。
 
-## In this section
+## 本节内容
 
-* [Preferences](/build/agentic-context-management/preferences/): save rules that AI tools apply every time they build for you.
-* [Skills](/build/agentic-context-management/skills/): create skills for agents and n8n Assistant, and import skills from GitHub.
-* [Collections](/build/agentic-context-management/collections/): create collections of files and add them to agents.
+* [偏好设置](/build/agentic-context-management/preferences/)：保存 AI 工具在每次为你构建时都会应用的规则。
+* [技能](/build/agentic-context-management/skills/)：为智能体和 n8n Assistant 创建技能，并从 GitHub 导入技能。
+* [集合](/build/agentic-context-management/collections/)：创建文件集合并把它们添加到智能体。
 
-## Related resources
+## 相关资源
 
-* [Build](/build/readme/)
-* [Ways of building workflows](/build/ways-of-building-workflows/)
-* [Build and manage agents](/build/build-and-manage-agents/)
-* [Integrate AI](/build/integrate-ai/)
-* [Manage workflows](/build/manage-workflows/)
-* [Flow logic](/build/flow-logic/)
-* [Work with data](/build/work-with-data/)
-* [Code in n8n](/build/code-in-n8n/)
-* [Keyboard shortcuts](/build/keyboard-shortcuts/)
+* [构建](/build/readme/)
+* [构建工作流的方式](/build/ways-of-building-workflows/)
+* [构建并管理智能体](/build/build-and-manage-agents/)
+* [集成 AI](/build/integrate-ai/)
+* [管理工作流](/build/manage-workflows/)
+* [流程逻辑](/build/flow-logic/)
+* [处理数据](/build/work-with-data/)
+* [在 n8n 中写代码](/build/code-in-n8n/)
+* [键盘快捷键](/build/keyboard-shortcuts/)
 

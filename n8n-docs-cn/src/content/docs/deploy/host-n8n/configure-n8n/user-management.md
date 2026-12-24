@@ -81,7 +81,7 @@ n8n 建议配置 SMTP 服务器，用于用户邀请和密码重置。
 :::
 
 :::note
-**初次接触 SMTP？**
+**初次接触 SMTP**？
 
 如果你不熟悉 SMTP，SendGrid 的这篇[博客文章](https://sendgrid.com/blog/what-is-an-smtp-server/)提供了简短的介绍，[Wikipedia 的 Simple Mail Transfer Protocol 条目](https://en.wikipedia.org/wiki/Simple_Mail_Transfer_Protocol)则提供了更详细的技术背景。
 :::

@@ -13,8 +13,8 @@ description: "在 n8n 中创建你的第一个智能体，并学习一些关键�
 
 智能体可用范围：
 
-* **n8n Cloud：** 所有套餐
-* **自托管：** 所有版本
+* **n8n Cloud**： 所有套餐
+* **自托管**： 所有版本
 
 自托管从 n8n 2.32.3 起支持智能体。
 :::
@@ -109,9 +109,9 @@ n8n Assistant 根据提示词构建智能体。你描述智能体应该做什么
 
 | 组成部分          | 作用                                                                                                                                                                                                                                                                                                                                                                       |
 | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Model**（模型） | [语言模型](/build/build-and-manage-agents/#choose-a-model)，读取每个问题，决定要做什么，并写出回复。                                                                                                                                                                                                                                               |
-| **Instructions**（指令） | [指令](/build/build-and-manage-agents/#write-instructions)告诉智能体它的任务：用一两句话回答天气问题并给出实用建议，答不上来时如实说明。                                                                                                                                                                                                          |
-| Weather tool（天气工具） | 一个[工具](/build/build-and-manage-agents/#add-tools)，从 Mockingbird 获取某个城市今天的天气。城市由智能体从问题中提取。n8n Assistant 也可能把它构建成一个供智能体调用的小工作流，而不是单个 HTTP 请求。如果是这样，你还会在 **Personal** 中看到 Weather Buddy 旁边多出那个工作流。 |
+| **Model**（模型） | [语言模型](/build/build-and-manage-agents/#选择模型)，读取每个问题，决定要做什么，并写出回复。                                                                                                                                                                                                                                               |
+| **Instructions**（指令） | [指令](/build/build-and-manage-agents/#编写指令)告诉智能体它的任务：用一两句话回答天气问题并给出实用建议，答不上来时如实说明。                                                                                                                                                                                                          |
+| Weather tool（天气工具） | 一个[工具](/build/build-and-manage-agents/#添加工具)，从 Mockingbird 获取某个城市今天的天气。城市由智能体从问题中提取。n8n Assistant 也可能把它构建成一个供智能体调用的小工作流，而不是单个 HTTP 请求。如果是这样，你还会在 **Personal** 中看到 Weather Buddy 旁边多出那个工作流。 |
 
 :::note
 模型、指令和工具的名称由 n8n Assistant 自行决定，你的可能与表中不同。
@@ -128,7 +128,7 @@ Weather Buddy 没有固定步骤。你每次给它发消息，模型都会读取
 * **天气对你意味着什么**：下雨意味着带伞，寒冷干燥的日子意味着穿外套。这两条规则都不是你写的。
 * **出了问题怎么办**：当 Mockingbird 对纽约返回错误时，智能体会告诉你它无法回答，而不是编造天气。
 
-如果你事先就知道步骤，就用工作流。如果请求每次都不同、需要自己摸索出步骤，就用智能体。两者配合得很好：[从工作流中使用你的智能体](#从工作流中使用你的智能体)展示了一个向 Weather Buddy 请求建议的工作流。想看两者的对比，可以观看[构建和管理智能体](/build/build-and-manage-agents/#video-how-agents-fit-with-workflows-and-ai)中的视频。
+如果你事先就知道步骤，就用工作流。如果请求每次都不同、需要自己摸索出步骤，就用智能体。两者配合得很好：[从工作流中使用你的智能体](#从工作流中使用你的智能体)展示了一个向 Weather Buddy 请求建议的工作流。想看两者的对比，可以观看[构建和管理智能体](/build/build-and-manage-agents/#视频智能体如何与工作流和-ai-配合)中的视频。
 
 ## 从工作流中使用你的智能体
 
@@ -213,7 +213,7 @@ You're Weather Buddy. You answer questions about today's weather in European cit
    ![工具选择器中的 HTTP Request](/img/LTAxLnBuZw-build-your-first-agent-optional-04-01.png)
 2. 工具名称输入 `getWeather`，描述输入 `Gets today's weather for a European city`。智能体会读取描述来判断何时使用这个工具。
 3. 在 **URL** 字段中输入 `https://mockingbird.n8n.io/v1/weather`。
-4. 开启 **Send Query Parameters**（发送查询参数）**。Specify Query Parameters**（指定查询参数）保持为 **Using Fields Below**（使用下方字段）。
+4. 开启 **Send Query Parameters**（发送查询参数）。**Specify Query Parameters**（指定查询参数）保持为 **Using Fields Below**（使用下方字段）。
 5. 在 **Query Parameters**（查询参数）下的 **Name**（名称）字段中输入 `city`。
 6. 点击 **Value**（值）字段旁边的**由模型定义此参数**（Let the model define this parameter）图标。字段会显示 **Defined by agent**（由智能体定义），下方出现一个 **Description**（描述）字段。
 7. 在 **Description**（描述）字段中输入 `City name in English, lowercase, for example paris`。智能体会读取描述来决定发送什么，因此它会发送 `munich` 而不是 `München`。

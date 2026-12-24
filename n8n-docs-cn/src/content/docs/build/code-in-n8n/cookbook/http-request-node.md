@@ -1,20 +1,19 @@
 ---
-title: "HTTP Request node"
+title: "HTTP Request 节点"
 ---
 
 
-The HTTP Request node is one of the most versatile nodes in n8n. Use this node to make HTTP requests to query data from any app or service with a REST API.
+HTTP Request 节点是 n8n 中最通用的节点之一。使用该节点可以发起 HTTP 请求，从任何具备 REST API 的应用或服务查询数据。
 
-Refer to [HTTP Request](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) for information on node settings.
+节点设置请参阅 [HTTP Request](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)。
 
-See [Pagination](/build/code-in-n8n/cookbook/http-request-node/pagination/) for examples of paging through results with this node.
+使用该节点对结果进行分页的示例，请参阅[分页](/build/code-in-n8n/cookbook/http-request-node/pagination/)。
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-* [Cookbook](/build/code-in-n8n/cookbook/)
-* [Built-in methods and variables examples](/build/code-in-n8n/cookbook/built-in-methods-and-variables-examples/)
-* [Code node](/build/code-in-n8n/cookbook/code-node/)
+* [Cookbook（代码手册）](/build/code-in-n8n/cookbook/)
+* [内置方法与变量示例](/build/code-in-n8n/cookbook/built-in-methods-and-variables-examples/)
+* [Code 节点](/build/code-in-n8n/cookbook/code-node/)
 * [HTTP Request](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)
-* [Built-in methods and variables reference](/build/code-in-n8n/use-built-in-shortcuts/)
-* [Expressions](/build/work-with-data/expressions-versus-data-nodes/)
-
+* [内置方法与变量参考](/build/code-in-n8n/use-built-in-shortcuts/)
+* [表达式](/build/work-with-data/expressions-versus-data-nodes/)

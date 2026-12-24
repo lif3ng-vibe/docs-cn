@@ -3,9 +3,9 @@ title: "(node-name).all"
 ---
 
 
-This gives access to all the items of the current or parent nodes. If you don't supply any parameters, it returns all the items of the current node.
+该方法用于访问当前节点或父节点的全部条目。如果不传任何参数，它会返回当前节点的所有条目。
 
-## Getting items <a id="getting-items"></a>
+## 获取条目 <a id="getting-items"></a>
 
 **JavaScript**
 
@@ -43,9 +43,9 @@ allItems = _("IF").all(1, 0);
 ```
 
 
-## Accessing item data <a id="accessing-item-data"></a>
+## 访问条目数据 <a id="accessing-item-data"></a>
 
-Get all items output by a previous node, and log out the data they contain:
+获取上一个节点输出的所有条目，并打印它们包含的数据：
 
 **JavaScript**
 
@@ -71,7 +71,6 @@ for item in previousNodeData:
 ```
 
 
-## Related resources
+## 相关资源
 
-* [Built-in methods and variables examples](/build/code-in-n8n/cookbook/built-in-methods-and-variables-examples/)
-
+* [内置方法与变量示例](/build/code-in-n8n/cookbook/built-in-methods-and-variables-examples/)

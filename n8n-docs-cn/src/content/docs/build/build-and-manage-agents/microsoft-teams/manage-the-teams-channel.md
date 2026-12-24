@@ -1,145 +1,145 @@
 ---
-title: "Manage the Teams channel"
-description: "Manage the Microsoft Teams channel for an n8n agent: publish or upload the app, update it, renew the client secret, disconnect Teams, and troubleshoot common problems."
+title: "管理 Teams 渠道"
+description: "管理 n8n 智能体的 Microsoft Teams 渠道：发布或上传应用、更新应用、续期客户端密钥、断开 Teams，以及排查常见问题。"
 ---
 
 
-Manage the Microsoft Teams channel for an n8n agent: publish or upload the app, update it, renew the client secret, disconnect Teams, and troubleshoot common problems.
+管理 n8n 智能体的 Microsoft Teams 渠道：发布或上传应用、更新应用、续期客户端密钥、断开 Teams，以及排查常见问题。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-The Microsoft Teams channel is available on:
+Microsoft Teams 渠道在以下版本可用：
 
-* **n8n Cloud:** All plans
-* **Self-hosted:** All plans from n8n 2.32.3
+* **n8n Cloud**：所有套餐
+* **自托管**：自 n8n 2.32.3 起的所有套餐
   :::
 
 :::note
-**Preview status**
+**预览状态**
 
-The Microsoft Teams channel for agents is in Preview and may change in future releases. Avoid relying on it in production.
+智能体的 Microsoft Teams 渠道目前处于预览（Preview）阶段，未来版本可能发生变化。请避免在生产环境中依赖它。
 :::
 
-After you connect Teams, you change it in the channel settings. Open the agent, go to **Channels**, and select **Microsoft Teams**.
+连接 Teams 之后，你在渠道设置中修改它。打开该智能体，进入**渠道**（Channels），选择 **Microsoft Teams**。
 
-The channel settings show:
+渠道设置会显示：
 
-* **Where it works:** the options from [Where people can use the agent](/build/build-and-manage-agents/microsoft-teams/#where-people-can-use-the-agent), and whether an administrator approved the Microsoft Graph permissions.
-* **Appearance in Teams:** the app's display name, description, and icon. With the recommended setup, this also has the **Install app** menu.
-* **The Azure Bot:** with the recommended setup, **Linked to Azure Bot** and a **Find it in Azure** link. With the manual setup, a **Find your Azure Bot** link.
+* **生效范围**（Where it works）：[人们可以在哪里使用智能体](/build/build-and-manage-agents/microsoft-teams/#人们可以在哪里使用智能体)中的各选项，以及管理员是否已批准 Microsoft Graph 权限。
+* **在 Teams 中的外观**（Appearance in Teams）：应用的显示名称、描述和图标。使用推荐设置时，这里还有**安装应用**（Install app）菜单。
+* **Azure Bot**：使用推荐设置时，显示 **Linked to Azure Bot**（已链接到 Azure Bot）和一个 **Find it in Azure**（在 Azure 中找到它）链接。使用手动设置时，显示一个 **Find your Azure Bot**（找到你的 Azure Bot）链接。
 
-## Upload the app or publish it to your organization
+## 上传应用或把它发布到你的组织
 
-There are two ways to get the app into Teams:
+把应用放进 Teams 有两种方式：
 
-|                              | Install for me (upload)                                | Publish to organization                                                         |
+|                              | 为我安装（上传）                                | 发布到组织                                                         |
 | ---------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------- |
-| **Who can add the app**      | You, and anyone you give the zip file to               | Anyone in your organization, from the Teams app store                           |
-| **Who approves**             | Nobody, if your Teams policy allows custom app uploads | A Teams administrator, unless you are one                                       |
-| **How long it takes**        | Right away                                             | Up to a day before Microsoft lists the app, and longer if it waits for approval |
-| **How updates reach people** | Everyone uploads the new zip file again                | You publish again, and Teams updates the app for everyone                       |
-| **Available in**             | Recommended and manual setup                           | Recommended setup                                                               |
+| **谁可以添加应用**      | 你，以及你把 zip 文件给的任何人               | 你组织中的任何人，从 Teams 应用商店                           |
+| **由谁批准**             | 没有人，如果你的 Teams 策略允许上传自定义应用 | Teams 管理员，除非你自己就是                                       |
+| **需要多长时间**        | 立即可用                                             | Microsoft 最多需要一天才会列出该应用，如果还在等批准则更久 |
+| **更新如何到达用户** | 每个人重新上传新的 zip 文件                | 你再次发布，Teams 会为所有人更新该应用                       |
+| **适用于**             | 推荐设置和手动设置                           | 推荐设置                                                               |
 
-### Install for me
+### 为我安装
 
-**Install for me** downloads the app package. Upload it in Teams under **Apps** > **Manage your apps** > **Upload an app**, then add it to a team or chat. In the manual setup, this is the **Download app package** step.
+**为我安装**（Install for me）会下载应用包。在 Teams 的**应用**（Apps）> **管理你的应用**（Manage your apps）> **上传应用**（Upload an app）中上传它，然后把它添加到某个团队或聊天。在手动设置中，这一步叫**下载应用包**（Download app package）。
 
-If you don't see **Upload an app**, ask your Teams administrator to allow custom app uploads, or publish the app instead.
+如果你看不到**上传应用**，请让 Teams 管理员允许上传自定义应用，或改为发布该应用。
 
-### Publish to your organization
+### 发布到你的组织
 
-**Publish to organization** adds the app to your organization's app catalog in Teams. You find it in the **Install app** step of the recommended setup, and later in the **Install app** menu in the channel settings.
+**发布到组织**会把应用添加到你组织在 Teams 中的应用目录。你可以在推荐设置的**安装应用**步骤中找到它，之后也可以在渠道设置的**安装应用**菜单中找到。
 
-* **If you're a Teams administrator,** n8n publishes the app right away, but Microsoft can take up to a day to list it. Depending on your organization's app policies, a Teams administrator may still need to make it available to everyone in the Teams admin center.
-* **If you aren't,** n8n submits the app for approval. It waits in the Teams admin center under **Teams apps** > **Manage apps**, as **Pending approval**. Nobody can add the app until an administrator approves it. In the setup, select **Copy a request for your administrator** to copy a message with the app name and a link to that page.
+* **如果你是 Teams 管理员**，n8n 会立即发布该应用，但 Microsoft 可能需要最多一天才会列出它。视你组织的应用策略而定，Teams 管理员可能仍需要在 Teams 管理中心把它开放给所有人。
+* **如果你不是**，n8n 会提交该应用等待批准。它会停在 Teams 管理中心的 **Teams 应用**（Teams apps）> **管理应用**（Manage apps）中，状态为 **Pending approval**（待批准）。在管理员批准之前，任何人都无法添加该应用。在设置过程中，选择**复制给你的管理员的请求**（Copy a request for your administrator）可以复制一条包含应用名称和该页面链接的消息。
 
-If the app is waiting for approval or an administrator rejected it, the channel settings say so. If an administrator rejects it, Microsoft doesn't share the reason, so ask them directly.
+如果应用在等待批准，或管理员拒绝了它，渠道设置会说明这一点。如果管理员拒绝了应用，Microsoft 不会透露原因，请直接询问他们。
 
-In the manual setup, n8n can't publish the app for you. Ask a Teams administrator to upload the app package in the Teams admin center instead.
+在手动设置中，n8n 无法替你发布应用。请让 Teams 管理员改为在 Teams 管理中心上传应用包。
 
-## Change where it works or how it looks
+## 更改生效范围或外观
 
-In the channel settings, you can change **Where it works** and **Appearance in Teams**, like the display name and description. Teams keeps the previous version of the app until you send the new one:
+在渠道设置中，你可以修改**生效范围**和**在 Teams 中的外观**，例如显示名称和描述。在你提交新版本之前，Teams 会保留应用的旧版本：
 
-* **Manual setup:** select **Save and download package**, then upload the new package in Teams under **Apps** > **Manage your apps** > **Upload an app**.
-* **Recommended setup:** open the **Install app** menu and select **Publish to organization**, or **Install for me** to download and upload the new package.
+* **手动设置**：选择**保存并下载包**（Save and download package），然后在 Teams 的**应用** > **管理你的应用** > **上传应用**中上传新的包。
+* **推荐设置**：打开**安装应用**菜单，选择**发布到组织**，或选择**为我安装**来下载并上传新的包。
 
-The app uses the agent's name and icon. If you change the agent's name or icon later, the channel settings show **Changes to the agent aren't in Teams yet.** Install or publish the app again to update it.
+应用会使用智能体的名称和图标。如果你之后修改了智能体的名称或图标，渠道设置会显示 **Changes to the agent aren't in Teams yet.**（对智能体的更改尚未同步到 Teams。）请重新安装或发布应用来更新它。
 
-## Switch to another credential or sign-in
+## 切换到另一个凭据或登录
 
-A different credential or Microsoft sign-in means a different bot, so n8n can't swap it into a connected channel. If you pick another one in the channel settings, n8n asks **Set up Microsoft Teams again?** Select **Set up again** to remove the current Teams connection and its settings and start the setup from the beginning. The agent stops answering in Teams until you finish the new setup.
+不同的凭据或 Microsoft 登录意味着不同的机器人，因此 n8n 无法把它直接换进一个已连接的渠道。如果你在渠道设置中选择了另一个，n8n 会询问 **Set up Microsoft Teams again?**（重新设置 Microsoft Teams？）。选择**重新设置**（Set up again）会移除当前的 Teams 连接及其设置，并从头开始设置。在你完成新设置之前，智能体会在 Teams 中停止回复。
 
-## Renew the client secret
+## 续期客户端密钥
 
-Client secrets expire. When the secret expires, the agent stops replying in Teams.
+客户端密钥（client secret）会过期。密钥过期后，智能体会在 Teams 中停止回复。
 
-* **Recommended setup:** n8n creates the secret with the longest lifetime your organization allows, up to 24 months. When the **Create Teams app** step runs again, n8n reuses the app registration and creates a new secret if the current one expires within seven days.
-* **Manual setup:** create a new client secret in Microsoft Entra, then update the credential in n8n.
+* **推荐设置**：n8n 会以你的组织允许的最长有效期创建密钥，最长 24 个月。当**创建 Teams 应用**（Create Teams app）步骤再次运行时，n8n 会复用该应用注册；如果当前密钥将在七天内过期，则创建一个新密钥。
+* **手动设置**：在 Microsoft Entra 中创建一个新的客户端密钥，然后更新 n8n 中的凭据。
 
-## Disconnect Teams
+## 断开 Teams
 
-To disconnect Teams, remove the channel from the agent and confirm with **Yes, remove**. Messages already sent stay in Teams. To reconnect later, you set up the channel again.
+要断开 Teams，请从智能体上移除该渠道，并用**是，移除**（Yes, remove）确认。已经发送的消息会留在 Teams 中。以后想重新连接，请重新设置渠道。
 
-When you disconnect the Teams channel or delete the agent, n8n doesn't delete anything in Microsoft. People may still have the app installed, but the agent no longer responds. For apps the recommended setup created, n8n shows a reminder with an **Open Teams** link to the Teams admin center. If you no longer need these resources, remove them yourself:
+当你断开 Teams 渠道或删除智能体时，n8n 不会删除 Microsoft 侧的任何内容。人们可能仍然安装着该应用，但智能体不再回复。对于由推荐设置创建的应用，n8n 会显示一条提醒，带有一个指向 Teams 管理中心的**打开 Teams**（Open Teams）链接。如果你不再需要这些资源，请自行移除：
 
-* The app registration, in [Microsoft Entra](https://entra.microsoft.com/) under **App registrations**.
-* The Azure Bot, in the [Azure portal](https://portal.azure.com/). With the recommended setup, it's in the `n8n-agents` resource group.
-* The Teams app, in the [Teams admin center](https://admin.teams.microsoft.com/) under **Teams apps** > **Manage apps**, if you published it.
+* 应用注册，位于 [Microsoft Entra](https://entra.microsoft.com/) 的**应用注册**（App registrations）下。
+* Azure Bot，位于 [Azure 门户](https://portal.azure.com/)。使用推荐设置时，它在 `n8n-agents` 资源组中。
+* Teams 应用（如果你发布过它），位于 [Teams 管理中心](https://admin.teams.microsoft.com/)的 **Teams 应用** > **管理应用**下。
 
-## Troubleshooting
+## 故障排查
 
-### Your organization doesn't let you register apps
+### 你的组织不允许你注册应用
 
-Your Microsoft account can't create app registrations. Ask an administrator to give you that permission, or use the [manual setup](/build/build-and-manage-agents/microsoft-teams/set-up-the-teams-channel/#manual-setup) with an app registration an administrator creates for you.
+你的 Microsoft 账号无法创建应用注册。请让管理员授予你这个权限，或使用[手动设置](/build/build-and-manage-agents/microsoft-teams/set-up-the-teams-channel/#手动设置)，由管理员为你创建应用注册。
 
-### Teams apps need a work or school account
+### Teams 应用需要工作或学校账号
 
-You signed in with a personal Microsoft account. Sign in again with your organization's work or school account.
+你用的是个人 Microsoft 账号登录。请改用你组织的工作或学校账号重新登录。
 
-### Your account can't create resources in the Azure subscription
+### 你的账号无法在 Azure 订阅中创建资源
 
-You need the Contributor role on the Azure subscription you picked. Ask your Azure administrator for access, or pick another subscription.
+你需要在你选择的 Azure 订阅上拥有 Contributor（参与者）角色。请向你的 Azure 管理员申请访问权限，或换一个订阅。
 
-### The credential doesn't match an app in Microsoft Entra
+### 凭据与 Microsoft Entra 中的应用不匹配
 
-The credential's details don't match the app registration. Check that:
+凭据的详细内容与应用注册不匹配。请检查：
 
-* The tenant ID and client ID belong to the same app registration.
-* The client secret is the secret's **Value**, not its **Secret ID**.
-* The client secret hasn't expired.
+* 租户 ID 和客户端 ID 属于同一个应用注册。
+* 客户端密钥填写的是密钥的**值**（Value），而不是它的 **Secret ID**。
+* 客户端密钥尚未过期。
 
-### "The Teams bot needs an HTTPS messaging endpoint"
+### "Teams 机器人需要 HTTPS 消息传送端点"
 
-Microsoft only sends messages to HTTPS URLs. On self-hosted n8n, set `N8N_WEBHOOK_URL` to the public HTTPS URL of your instance.
+Microsoft 只向 HTTPS URL 发送消息。在自托管 n8n 上，请把 `N8N_WEBHOOK_URL` 设置为你实例的公网 HTTPS URL。
 
-### No Upload an app option in Teams
+### Teams 中没有"上传应用"选项
 
-Your Teams policy doesn't allow custom app uploads. Ask your Teams administrator to allow them, or publish the app to your organization instead.
+你的 Teams 策略不允许上传自定义应用。请让 Teams 管理员允许它，或改为把应用发布到你的组织。
 
-### The agent doesn't reply in a channel
+### 智能体在频道中不回复
 
-Check that:
+检查以下各项：
 
-* You've published the agent.
-* **Team channels** is on and the latest app package is in Teams.
-* Someone @mentioned the agent in the thread, or **Read all channel messages** is on.
+* 你已发布该智能体。
+* **团队频道**（Team channels）已开启，且最新的应用包已在 Teams 中。
+* 有人在会话串中 @提及 过智能体，或**读取所有频道消息**（Read all channel messages）已开启。
 
-### The agent can't read attached files
+### 智能体无法读取附加的文件
 
-Files in channels and group chats need the `Files.Read.All` application permission. An administrator grants it once with admin consent, together with the other Graph permissions. It can take up to an hour to apply. See [Approve access](/build/build-and-manage-agents/microsoft-teams/set-up-the-teams-channel/#approve-access).
+频道和群聊中的文件需要 `Files.Read.All` 应用程序权限。管理员只需通过管理员同意一次性授予它，与其他 Graph 权限一起。它最多需要一小时才能生效。参见[批准访问](/build/build-and-manage-agents/microsoft-teams/set-up-the-teams-channel/#批准访问)。
 
-### The agent can't find a person or channel
+### 智能体找不到某人或某个频道
 
-Finding people by email needs `User.ReadBasic.All`, and finding channels by name needs `Team.ReadBasic.All` and `Channel.ReadBasic.All`. An administrator approves them in [Approve access](/build/build-and-manage-agents/microsoft-teams/set-up-the-teams-channel/#approve-access). Until then, @mention the agent once in the channel, or give the agent the person's Teams ID.
+按邮箱找人需要 `User.ReadBasic.All`，按名称找频道需要 `Team.ReadBasic.All` 和 `Channel.ReadBasic.All`。管理员会在[批准访问](/build/build-and-manage-agents/microsoft-teams/set-up-the-teams-channel/#批准访问)中批准它们。在此之前，请先在频道中 @提及 一次智能体，或把对方的 Teams ID 告诉智能体。
 
-### The agent can't send a direct message or post
+### 智能体无法发送私信或发帖
 
-Teams only delivers messages the agent starts where people have added the app. For a direct message, the person must have added the app in Teams. For a post, the app must be in that team or group chat. Ask the person, or a team owner, to add the app, then try again.
+Teams 只会把智能体主动发起的消息送达已添加该应用的场所。发私信时，对方必须已在 Teams 中添加该应用。发帖时，该应用必须已在那个团队或群聊中。请请对方或团队所有者添加该应用，然后重试。
 
-## Related resources
+## 相关资源
 
-* [Connect an agent to Microsoft Teams](/build/build-and-manage-agents/microsoft-teams/)
-* [Set up the Teams channel](/build/build-and-manage-agents/microsoft-teams/set-up-the-teams-channel/)
+* [将智能体连接到 Microsoft Teams](/build/build-and-manage-agents/microsoft-teams/)
+* [设置 Teams 渠道](/build/build-and-manage-agents/microsoft-teams/set-up-the-teams-channel/)
 

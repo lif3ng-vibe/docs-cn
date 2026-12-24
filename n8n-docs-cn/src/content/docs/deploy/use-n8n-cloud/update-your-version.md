@@ -15,7 +15,7 @@ n8n 建议你让 Cloud 版本保持最新。在 n8n Cloud 控制台的 **实例�
 打开设置的步骤：
 
 1. 打开 [Cloud 控制台](/deploy/use-n8n-cloud/use-the-cloud-console/)。
-2. 在侧边栏选择 **实例设置**（Instance settings）**。更新**（Updates）部分位于页面顶部。
+2. 在侧边栏选择 **实例设置**（Instance settings）。**更新**（Updates）部分位于页面顶部。
 
 更改设置后，页面底部会出现一个栏，显示未保存变更的数量：
 

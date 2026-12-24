@@ -1,27 +1,26 @@
 ---
 title: "JMESPath"
-description: "A method for working with the JMESPath library in n8n."
+description: "在 n8n 中使用 JMESPath 库的方法。"
 ---
 
 
-A method for working with the JMESPath library in n8n.
+在 n8n 中使用 JMESPath 库的方法。
 
-This is an n8n-provided method for working with the [JMESPath](/build/work-with-data/handle-special-data-types/query-json-data/) library.
+这是 n8n 提供的方法，用于处理 [JMESPath](/build/work-with-data/handle-special-data-types/query-json-data/) 库。
 
 :::note
-**JavaScript only**
+**仅限 JavaScript**
 
-The Python Code node doesn't provide this method. To query JSON in Python, use standard Python instead. Refer to [Query JSON with JMESPath](/build/work-with-data/handle-special-data-types/query-json-data/) for a Python version of each example.
+Python Code 节点不提供该方法。要在 Python 中查询 JSON，请使用标准 Python 语法。每个示例的 Python 版本请参阅[用 JMESPath 查询 JSON](/build/work-with-data/handle-special-data-types/query-json-data/)。
 :::
 
-| Method        | Description                                       | Available in Code node? |
+| 方法          | 说明                                              | Code 节点中可用？       |
 | ------------- | ------------------------------------------------- | :---------------------: |
-| `$jmespath()` | Perform a search on a JSON object using JMESPath. |            ✅            |
+| `$jmespath()` | 使用 JMESPath 对 JSON 对象执行搜索。 |            ✅            |
 
-## Related resources
+## 相关资源
 
-* [Use built-in shortcuts](/build/code-in-n8n/use-built-in-shortcuts/)
-* [HTTP node](/build/code-in-n8n/use-built-in-shortcuts/http-node/)
-* [LangChain Code node](/build/code-in-n8n/use-built-in-shortcuts/langchain-code-node/)
-* [n8n metadata](/build/code-in-n8n/use-built-in-shortcuts/n8n-metadata/)
-
+* [使用内置捷径](/build/code-in-n8n/use-built-in-shortcuts/)
+* [HTTP 节点](/build/code-in-n8n/use-built-in-shortcuts/http-node/)
+* [LangChain Code 节点](/build/code-in-n8n/use-built-in-shortcuts/langchain-code-node/)
+* [n8n 元数据](/build/code-in-n8n/use-built-in-shortcuts/n8n-metadata/)

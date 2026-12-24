@@ -9,7 +9,7 @@ description: "查看生产级 n8n 部署所需的数据库、操作系统、运�
 在你运行一个由自己管理的生产级 n8n 部署之前，请确认你的数据库、操作系统、运行时、存储和部署工具满足 n8n 的要求。
 
 :::note
-**想找快速开始？** 你不需要本页。[一行命令安装](/deploy/host-n8n/install-options/one-line-setup/)只需要 Docker，并会替你处理数据库和存储。[使用 Docker Compose 安装](/deploy/host-n8n/install-options/install-using-docker-compose/)以内置的 SQLite 数据库起步，PostgreSQL 是可选步骤。当你进入生产阶段、自行运行 PostgreSQL、使用队列模式，或部署到 Kubernetes 或裸金属时，再使用本页。
+**想找快速开始**？ 你不需要本页。[一行命令安装](/deploy/host-n8n/install-options/one-line-setup/)只需要 Docker，并会替你处理数据库和存储。[使用 Docker Compose 安装](/deploy/host-n8n/install-options/install-using-docker-compose/)以内置的 SQLite 数据库起步，PostgreSQL 是可选步骤。当你进入生产阶段、自行运行 PostgreSQL、使用队列模式，或部署到 Kubernetes 或裸金属时，再使用本页。
 :::
 
 ## 数据库
