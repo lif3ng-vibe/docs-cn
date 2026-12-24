@@ -1,133 +1,132 @@
 ---
-title: "Apply changes"
-description: "Apply changes from an environment to a project or to a whole n8n instance, resolve blockers, and see how Apply affects the instance."
+title: "应用变更"
+description: "把环境中的变更应用到项目或整个 n8n 实例，解决阻碍项，并了解应用操作对实例的影响。"
 ---
 
 
-Apply changes from an environment to a project or to a whole n8n instance, resolve blockers, and see how Apply affects the instance.
+把环境中的变更应用到项目或整个 n8n 实例，解决阻碍项（blocker），并了解应用操作对实例的影响。
 
-Applying changes brings your work from an environment into your instance. A project apply brings selected changes into one team project. An instance apply makes the whole instance match the environment.
+应用变更会把你的工作从环境带入实例。项目级应用把选定的变更带入一个团队项目；实例级应用让整个实例与环境保持一致。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Environments are available on:
+环境在以下套餐可用：
 
-* **n8n Cloud:** Enterprise
-* **Self-hosted:** Enterprise
+* **n8n Cloud：**企业版
+* **自托管：**企业版
 
-Environments are available from n8n 2.47.0. This page covers Environments, not [Environments (Classic)](/administer/use-source-control-and-environments/), the current default source control feature.
+环境自 n8n 2.47.0 起可用。本页介绍的是环境（Environments），而不是当前默认的源码管理功能[环境（Classic）](/administer/use-source-control-and-environments/)。
 :::
 
 :::note
-**Preview status**
+**预览状态**
 
-Environments are in Preview and may change in future releases. Try them on test instances before you set them up for your production instances. For what Preview means, see [Understand feature availability](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed).
+环境目前处于预览（Preview）阶段，未来版本可能发生变化。在为生产实例配置之前，请先在测试实例上试用。关于预览阶段的含义，参见[了解功能可用性](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed)。
 :::
 
-Before you start, add the environment this instance applies changes from. See [Plan your environments](/administer/environments/plan-your-environments/).
+开始之前，先添加本实例要从中应用变更的环境。参见[规划你的环境](/administer/environments/plan-your-environments/)。
 
-## Add missing projects
+## 添加缺失的项目
 
-A project apply needs the project on the instance. If the environment's branch holds team projects that aren't on this instance yet, add them first. Only instance owners and admins can add missing projects.
+项目级应用要求项目存在于实例上。如果环境的分支里包含本实例上还没有的团队项目，请先添加它们。只有实例所有者和管理员可以添加缺失的项目。
 
-1. Go to **Instance settings** > **Environments**.
-2. On the environment under **Apply changes from**, select **Add N missing projects**, next to **Apply**.
-3. Select the projects to add. Optional: under **Assign a project admin**, select a user for each project.
-4. Confirm **Add N missing projects**.
+1. 进入**实例设置** > **环境**。
+2. 在**从中应用变更**下的环境旁，选择**应用**旁边的**添加 N 个缺失的项目**。
+3. 选择要添加的项目。可选：在**指派项目管理员**下，为每个项目选择一名用户。
+4. 确认**添加 N 个缺失的项目**。
 
-n8n creates the projects empty, with the source's ID, name, icon, and description. It applies no content. If a project has workflows on the branch, open it and run a [project apply](#project-apply).
+n8n 会创建空项目，并沿用源端项目的 ID、名称、图标和描述，不会应用任何内容。如果某个项目在分支上有工作流，请打开该项目并执行一次[项目应用](#项目应用)。
 
-Don't create these projects by hand. A project you create by hand gets a different ID, so Apply doesn't match it, even when the names match, and the project still shows as missing.
+不要手动创建这些项目。手动创建的项目会得到不同的 ID，即使名称相同，Apply 也无法匹配到它，该项目仍会显示为缺失。
 
-## Project apply
+## 项目应用
 
-A project apply brings the changes you select into one team project. Project admins and editors can run it, and you can grant `promotions:apply` to a custom project role. See [Promotion permissions](/administer/environments/promotion-permissions/). The project must exist on the instance with the source's ID. See [Add missing projects](#add-missing-projects). A project apply never deletes projects. All projects on an instance share tags, so a tag rename applies in every project.
+项目应用把你选定的变更带入一个团队项目。项目管理员和编辑员可以执行它，你也可以把 `promotions:apply` 授予自定义项目角色。参见[晋升权限](/administer/environments/promotion-permissions/)。项目必须以源端的 ID 存在于实例上，参见[添加缺失的项目](#添加缺失的项目)。项目应用从不删除项目。一个实例上的所有项目共享标签，因此重命名标签会在每个项目中生效。
 
-1. Open a team project. Next to the project name, a badge with a down arrow shows the number of incoming changes.
-2. Select the badge. The **Changes to apply** page opens.
-3. Select the workflows to apply. n8n includes their dependencies, such as credentials, variables, data tables, and tags.
-4. Inspect the changes. Each resource shows what changed, such as **New**, **Modified**, **Renamed**, **Moved**, **Archived**, or **Deleted**. To compare a workflow visually, select **Show diff**. The diff viewer shows the canvas **Before** and **After**, where **Before** is this instance and **After** is the environment's branch.
-5. Check the **Blockers** tab and resolve any blockers. See [Resolve blockers](#resolve-blockers).
-6. Select **Apply N changes**, then confirm.
+1. 打开一个团队项目。项目名称旁边会有一个带向下箭头的徽标，显示传入变更的数量。
+2. 选择该徽标，会打开**待应用的变更**页面。
+3. 选择要应用的工作流。n8n 会一并包含它们的依赖项，例如凭据、变量、数据表和标签。
+4. 检查变更。每个资源都会显示变化类型，例如**新增**、**修改**、**重命名**、**移动**、**归档**或**删除**。要直观地比较工作流，选择**显示差异**。差异查看器会并排显示画布的**之前**与**之后**，其中**之前**是本实例，**之后**是环境的分支。
+5. 查看**阻碍项**标签页并解决所有阻碍项。参见[解决阻碍项](#解决阻碍项)。
+6. 选择**应用 N 项变更**，然后确认。
 
-## Resolve blockers
+## 解决阻碍项
 
-Before Apply writes anything, n8n checks the changes against the instance. This happens for both project and instance applies. A blocker stops Apply until you resolve it, and Apply changes nothing while blockers remain.
+在 Apply 写入任何内容之前，n8n 会先对照实例检查这些变更。项目应用和实例应用都会执行这一检查。阻碍项会阻止 Apply 继续执行，直到你解决它；只要还有阻碍项，Apply 就不会改动任何内容。
 
-| Blocker                            | What to do                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| 阻碍项                             | 处理方法                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Missing** credential or variable | Select **Add credential** or **Add variable** and create it. For a credential, n8n pre-fills the fields that use expressions on the source. For a variable, n8n fills in the key, and you enter the value for this instance. A credential owned by another project shows as a conflict instead. See [Cross-project dependencies](/administer/environments/known-limitations/#cross-project-dependencies). |
-| **No access**                      | The credential exists, but the project can't use it. Ask an admin to share it with the project.                                                                                                                                                                                                                                                                                                                                |
-| **Conflict**                       | The resource differs on the instance in a way Apply can't fix. Follow the message, then refresh.                                                                                                                                                                                                                                                                                                                               |
-| **Moved**                          | The workflow or folder is in another project on the branch. A project apply can't move items between projects. Move it on the instance to match the branch, or run an instance apply.                                                                                                                                                                                                                                          |
+| **凭据或变量缺失**                 | 选择**添加凭据**或**添加变量**并创建它。对于凭据，n8n 会预填源端使用表达式的那些字段。对于变量，n8n 会填好键名，由你输入本实例的取值。属于其他项目的凭据则会显示为冲突。参见[跨项目依赖](/administer/environments/known-limitations/#cross-project-dependencies)。 |
+| **无访问权限**                     | 凭据存在，但项目无法使用它。请管理员把它共享给该项目。                                                                                                                                                                                                                                                                                                                                |
+| **冲突**                           | 该资源在实例上存在 Apply 无法修复的差异。按照提示处理，然后刷新。                                                                                                                                                                                                                                                                                                                               |
+| **已移动**                         | 该工作流或文件夹位于分支上的另一个项目中。项目应用无法在项目之间移动条目。请在实例上把它移动到与分支一致的位置，或执行一次实例应用。                                                                                                                                                                                                                                                                                                          |
 
-## Confirm destructive changes
+## 确认破坏性变更
 
-Apply asks you to confirm before it:
+在以下操作之前，Apply 会要求你确认：
 
-* Removes or retypes data table columns. This deletes the values in those columns. Rows and other columns stay.
-* Deletes projects, in an instance apply.
+* 删除数据表列或更改其类型。这会删除这些列中的取值，行和其他列保留。
+* 在实例应用中删除项目。
 
-## Instance apply
+## 实例应用
 
 :::danger
-An instance apply overwrites every project to match the environment's branch. It deletes projects and content that aren't on the branch. You can't undo this. Only run it after an instance promote from the source, or after you back up the instance.
+实例应用会覆盖所有项目以匹配环境的分支，并删除分支上不存在的项目和内容。此操作无法撤销。只有在从源端执行过实例晋升之后，或备份实例之后才运行它。
 :::
 
-Use an instance apply to bring an instance fully in line with its environment, for example to seed a new production instance. Only instance owners and admins can run an instance apply. For day-to-day changes, n8n recommends a project apply, which gives you finer control.
+实例应用用于让实例与其环境完全一致，例如为新的生产实例填充初始内容。只有实例所有者和管理员可以执行实例应用。对于日常变更，n8n 建议使用项目应用，它提供更细粒度的控制。
 
-1. Go to **Instance settings** > **Environments**.
-2. On the environment under **Apply changes from**, select **Apply**.
-3. Read the warning and select **Apply**.
-4. If n8n finds blockers or destructive changes, it opens a dialog. Resolve the blockers, review the changes, and confirm. To delete projects that aren't on the branch, confirm **Delete N projects and apply**.
+1. 进入**实例设置** > **环境**。
+2. 在**从中应用变更**下的环境旁，选择**应用**。
+3. 阅读警告，然后选择**应用**。
+4. 如果 n8n 发现阻碍项或破坏性变更，会打开一个对话框。解决阻碍项、复查变更，然后确认。要删除分支上不存在的项目，请确认**删除 N 个项目并应用**。
 
-## What Apply changes on the instance
+## Apply 在实例上更改了什么
 
-Apply brings over the structure of your work, such as workflows, folders, and data table schemas. It doesn't bring over stored content, such as literal credential secrets or data table rows. Agents aren't included yet.
+Apply 会带入你工作的结构，例如工作流、文件夹和数据表结构；不会带入已存储的内容，例如凭据的明文密钥或数据表的行。智能体（AI agent）暂不包含在内。
 
-| Resource    | What Apply does                                                                                                                                                                                                                                                                                          |
+| 资源        | Apply 做什么                                                                                                                                                                                                                                                                                          |
 | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Projects    | An instance apply creates projects that are on the branch and, after you confirm, deletes projects that aren't. A project apply never creates or deletes projects. To add projects that are missing, see [Add missing projects](#add-missing-projects).                                                  |
-| Folders     | Creates, renames, and moves folders within a project to match the branch. A project apply only changes folders that hold a selected workflow.                                                                                                                                                            |
-| Workflows   | Creates or updates them. If you deleted a workflow on the source, Apply deletes it on the instance instead of archiving it. An archived workflow stays archived. Apply doesn't change whether a workflow is published. Workflows that Apply creates arrive unpublished, so publish them on the instance. |
-| Credentials | Links workflows to the credential with the same ID. If it's missing, you create it while you resolve blockers. If it exists and belongs to the project, Apply updates its name and the fields that use expressions, and keeps every other value, such as secrets.                                        |
-| Variables   | The variable must exist on the instance, or you create it while you resolve blockers and enter its value for this instance. Apply never changes the value of an existing variable.                                                                                                                       |
-| Data tables | Creates tables or updates their schema. Existing rows stay. Removing or retyping a column deletes only that column's values, after you confirm.                                                                                                                                                          |
-| Tags        | Creates tags and renames them to match the branch. Apply never deletes tags.                                                                                                                                                                                                                             |
+| 项目        | 实例应用会创建分支上存在的项目，并在你确认后删除分支上不存在的项目。项目应用从不创建或删除项目。要添加缺失的项目，参见[添加缺失的项目](#添加缺失的项目)。                                                  |
+| 文件夹      | 创建、重命名文件夹，并在项目内移动文件夹以匹配分支。项目应用只改动包含所选工作流的文件夹。                                                                                                                                                            |
+| 工作流      | 创建或更新工作流。如果你在源端删除了某个工作流，Apply 会在实例上删除它，而不是归档。已归档的工作流保持归档状态。Apply 不会改变工作流的发布状态。由 Apply 创建的工作流以未发布状态到达，因此需要在实例上发布它们。 |
+| 凭据        | 把工作流关联到同 ID 的凭据。如果凭据缺失，你在解决阻碍项时创建它。如果凭据存在且属于该项目，Apply 会更新其名称和使用表达式的字段，并保留其他所有取值（例如密钥）。                                        |
+| 变量        | 变量必须存在于实例上，或者你在解决阻碍项时创建它并输入本实例的取值。Apply 绝不修改已有变量的取值。                                                                                                                       |
+| 数据表      | 创建数据表或更新其结构。已有的行保留。删除或更改某列类型只会在你确认后删除该列的取值。                                                                                                                                                          |
+| 标签        | 创建标签并重命名以匹配分支。Apply 绝不删除标签。                                                                                                                                                             |
 
-Apply matches content on the instance like this:
+Apply 在实例上按如下方式匹配内容：
 
-* **By ID:** projects, workflows, credentials, and data tables.
-* **By name and scope:** variables.
-* **By ID, then by name:** tags.
+* **按 ID 匹配：**项目、工作流、凭据和数据表。
+* **按名称和作用域匹配：**变量。
+* **先按 ID、再按名称匹配：**标签。
 
-Promote and apply use [n8n packages](/build/manage-workflows/n8n-packages/) to export and import this content.
+晋升和应用使用 [n8n 包](/build/manage-workflows/n8n-packages/)来导出和导入这些内容。
 
-## If Apply stops
+## 如果 Apply 中途停止
 
-### The branch changed
+### 分支已变化
 
-If someone changes the environment's branch after you load the changes, Apply stops before it writes anything. A project apply shows **The branch changed after the page loaded, so Apply didn't change anything.** An instance apply shows **Apply paused**. Check the latest changes, then apply again.
+如果你加载变更之后有人改动了环境的分支，Apply 会在写入任何内容之前停止。项目应用会显示"**页面加载后分支已发生变化，因此 Apply 未做任何修改**"。实例应用会显示"**应用已暂停**"。查看最新的变更，然后重新应用。
 
-### Couldn't apply
+### 无法应用
 
-If an instance apply fails, n8n shows **Couldn't apply to the instance** and **Some changes may already be applied**. n8n doesn't roll back the changes it already made. Apply makes the instance match the branch, so you can run it again to finish.
+如果实例应用失败，n8n 会显示"**无法应用到实例**"和"**部分变更可能已应用**"。n8n 不会回滚已经做出的变更。Apply 的目标是让实例与分支一致，因此你可以再次运行它来完成。
 
-If a project apply fails, n8n shows **Couldn't apply the changes** and one of these:
+如果项目应用失败，n8n 会显示"**无法应用变更**"，以及以下之一：
 
-* **Nothing changed:** fix the cause in the message, then try again.
-* **The request may have run:** the page now shows the latest changes. Check them before you apply again.
+* **未做任何修改**：按照提示修复原因，然后重试。
+* **请求可能已执行**：页面现在会显示最新的变更。再次应用之前请先检查它们。
 
-## Related resources
+## 相关资源
 
-* [Environments](/administer/environments/)
-* [Plan your environments](/administer/environments/plan-your-environments/)
-* [Your first promotion](/administer/environments/first-promotion/)
-* [Promote changes](/administer/environments/promote-changes/)
-* [Promotion reviews](/administer/environments/promotion-reviews/)
-* [Promotion permissions](/administer/environments/promotion-permissions/)
-* [Git-based promotion](/administer/environments/git-based-promotion/)
-* [Known limitations](/administer/environments/known-limitations/)
-* [Upgrade from Environments (Classic)](/administer/environments/upgrade-from-environments-classic/)
-
+* [环境](/administer/environments/)
+* [规划你的环境](/administer/environments/plan-your-environments/)
+* [你的第一次晋升](/administer/environments/first-promotion/)
+* [晋升变更](/administer/environments/promote-changes/)
+* [晋升审查](/administer/environments/promotion-reviews/)
+* [晋升权限](/administer/environments/promotion-permissions/)
+* [基于 Git 的晋升](/administer/environments/git-based-promotion/)
+* [已知限制](/administer/environments/known-limitations/)
+* [从环境（Classic）升级](/administer/environments/upgrade-from-environments-classic/)

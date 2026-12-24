@@ -1,60 +1,59 @@
 ---
-title: "Troubleshoot SAML"
-description: "A list of things to check if you encounter issues with SAML."
+title: "SAML 故障排查"
+description: "遇到 SAML 问题时可以检查的事项清单。"
 ---
 
 
-A list of things to check if you encounter issues with SAML.
+遇到 SAML 问题时可以检查的事项清单。
 
-Troubleshooting SAML SSO helps you find and fix problems when single sign-on (SSO) with SAML doesn't work in n8n.
+对 SAML SSO 进行故障排查，可以帮你在 SAML 单点登录在 n8n 中无法工作时找到并修复问题。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-SAML is available on:
+SAML 可用于：
 
-* **n8n Cloud:** Enterprise
-* **Self-hosted:** Business, Enterprise
+* **n8n Cloud**：企业版
+* **自托管**：Business、企业版
 
-You need to be an instance owner or admin to enable and configure SAML.
+你需要是实例所有者或管理员才能启用和配置 SAML。
 :::
 
-If you get an error when testing your SAML setup, check the following:
+如果你在测试 SAML 设置时遇到错误，请检查以下几项：
 
-* Does the app you created in your IdP support SAML?
-* Did you enter the n8n redirect URL and entity ID in the correct fields in your IdP?
-* Is the metadata XML correct? Check that the metadata you copied into n8n is formatted correctly.
+* 你在 IdP 中创建的应用是否支持 SAML？
+* 你是否把 n8n 的重定向 URL 和实体 ID 填到了 IdP 中正确的字段？
+* 元数据 XML 是否正确？检查复制进 n8n 的元数据格式是否正确。
 
-For more support, use the [forum](https://community.n8n.io/), or contact your support representative if you have a paid support plan.
+如需更多支持，可以使用[论坛](https://community.n8n.io/)；如果你购买了付费支持计划，也可以联系你的支持代表。
 
-## Sign-in errors
+## 登录错误
 
-When n8n rejects a SAML response, the error page shows an error code. The n8n log also shows the Entity ID URL and the ACS URL (the **Redirect URL**) that n8n expects. Compare these with the values in your IdP.
+当 n8n 拒绝某个 SAML 响应时，错误页面会显示一个错误代码。n8n 日志中还会显示 n8n 所期望的 Entity ID URL 和 ACS URL（即 **Redirect URL**）。请把它们与 IdP 中的值进行比对。
 
-| Error code                  | Meaning                                                                          | Fix                                                                                                                                                                                                                                                                                                         |
+| 错误代码                    | 含义                                                                          | 修复方法                                                                                                                                                                                                                                                                                                         |
 | --------------------------- | -------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ERR_AUDIENCE_MISMATCH`     | The audience in the response isn't the n8n **Entity ID URL**.                    | Copy the **Entity ID URL** from **Instance settings** > **Authentication** > **Single sign-on (SSO)** into the IdP, for example **Audience URI** (Okta) or **Identifier** (Microsoft Entra).                                                                                                                |
-| `ERR_RECIPIENT_MISMATCH`    | The destination or the recipient in the response isn't the n8n **Redirect URL**. | Copy the **Redirect URL** from **Instance settings** > **Authentication** > **Single sign-on (SSO)** into the IdP, for example **Single sign-on URL** (Okta) or **Reply URL** (Microsoft Entra). If Okta shows separate **Recipient URL** and **Destination URL** fields, put the **Redirect URL** in both. |
-| `NO_SELECTED_CERTIFICATE`   | The IdP metadata in n8n has no signing certificate.                              | Make sure the IdP metadata contains a signing certificate. Then load the updated metadata into **Instance settings** > **Authentication** > **Single sign-on (SSO)** and select **Save settings**.                                                                                                          |
-| `ERR_SUBJECT_UNCONFIRMED`   | The response expired, or it has no valid subject confirmation.                   | Check the server clocks and the SAML settings of the n8n app in the IdP.                                                                                                                                                                                                                                    |
-| `ERR_INRESPONSETO_MISMATCH` | The request ID is only on the unsigned outer response.                           | Turn on response signing in the IdP.                                                                                                                                                                                                                                                                        |
-| `ERR_REPLAYED_ASSERTION`    | The browser sent the same response twice.                                        | Sign in again.                                                                                                                                                                                                                                                                                              |
+| `ERR_AUDIENCE_MISMATCH`     | 响应中的 audience 不是 n8n 的 **Entity ID URL**。                    | 把来自 **Instance settings** > **Authentication** > **Single sign-on (SSO)** 的 **Entity ID URL** 复制到 IdP 中，例如 **Audience URI**（Okta）或 **Identifier**（Microsoft Entra）。                                                                                                                |
+| `ERR_RECIPIENT_MISMATCH`    | 响应中的 destination 或 recipient 不是 n8n 的 **Redirect URL**。 | 把来自 **Instance settings** > **Authentication** > **Single sign-on (SSO)** 的 **Redirect URL** 复制到 IdP 中，例如 **Single sign-on URL**（Okta）或 **Reply URL**（Microsoft Entra）。如果 Okta 显示了独立的 **Recipient URL** 和 **Destination URL** 字段，请把 **Redirect URL** 同时填到两者。 |
+| `NO_SELECTED_CERTIFICATE`   | n8n 中的 IdP 元数据没有签名证书。                              | 确保 IdP 元数据包含签名证书。然后把更新后的元数据载入 **Instance settings** > **Authentication** > **Single sign-on (SSO)**，并选择 **Save settings**。                                                                                                          |
+| `ERR_SUBJECT_UNCONFIRMED`   | 响应已过期，或没有有效的 subject confirmation。                   | 检查服务器时钟，以及 IdP 中 n8n 应用的 SAML 设置。                                                                                                                                                                                                                                    |
+| `ERR_INRESPONSETO_MISMATCH` | 请求 ID 只存在于未签名的外层响应上。                           | 在 IdP 中开启响应签名。                                                                                                                                                                                                                                                                        |
+| `ERR_REPLAYED_ASSERTION`    | 浏览器把同一个响应发送了两次。                                        | 重新登录。                                                                                                                                                                                                                                                                                              |
 
-If n8n shows the wrong domain in **Instance settings** > **Authentication** > **Single sign-on (SSO)**, set `N8N_EDITOR_BASE_URL` to the public URL of your n8n instance.
+如果 n8n 在 **Instance settings** > **Authentication** > **Single sign-on (SSO)** 中显示的域不对，请把 `N8N_EDITOR_BASE_URL` 设为你 n8n 实例的公开 URL。
 
-The instance owner can still sign in with email and password while you fix the problem.
+在问题修复期间，实例所有者仍可用邮箱和密码登录。
 
-## Users land in the same account after SAML login
+## SAML 登录后用户进入了同一个账户
 
-n8n links each SAML identity to an n8n account by the `userPrincipalName` (`upn`) claim. If your IdP sends the same value for more than one person, they all sign in to the same account. Give each user a distinct value. See [Set up SAML](/administer/manage-users-and-access/verify-user-identity/use-saml/set-up-saml/) for the attribute mapping.
+n8n 通过 `userPrincipalName`（`upn`）声明把每个 SAML 身份关联到一个 n8n 账户。如果你的 IdP 给多个人发送了相同的值，他们会全部登录到同一个账户。请给每个用户一个不同的值。属性映射参见 [设置 SAML](/administer/manage-users-and-access/verify-user-identity/use-saml/set-up-saml/)。
 
-n8n emits an `n8n.audit.user.login.emailConflict` audit event when a SAML login resolves to an existing user whose email differs from the asserted email. Stream it to catch this case. See [Log streaming](/administer/observe-and-log/stream-logs-to-external-systems/#events).
+当一次 SAML 登录解析到的既有用户的邮箱与断言中的邮箱不一致时，n8n 会发出 `n8n.audit.user.login.emailConflict` 审计事件。可以把该事件输出到日志流来发现这种情况。参见 [日志流](/administer/observe-and-log/stream-logs-to-external-systems/#events)。
 
-## Related resources
+## 相关资源
 
-* [Use SAML](/administer/manage-users-and-access/verify-user-identity/use-saml/)
-* [Set up SAML](/administer/manage-users-and-access/verify-user-identity/use-saml/set-up-saml/)
-* [Okta Workforce Identity SAML setup](/administer/manage-users-and-access/verify-user-identity/use-saml/set-up-okta-workforce-identity-saml/)
-* [Azure AD SAML setup](/administer/manage-users-and-access/verify-user-identity/use-saml/set-up-azure-ad-saml/)
-* [Manage users with SAML](/administer/manage-users-and-access/verify-user-identity/use-saml/manage-users-with-saml/)
-
+* [使用 SAML](/administer/manage-users-and-access/verify-user-identity/use-saml/)
+* [设置 SAML](/administer/manage-users-and-access/verify-user-identity/use-saml/set-up-saml/)
+* [Okta Workforce Identity SAML 设置](/administer/manage-users-and-access/verify-user-identity/use-saml/set-up-okta-workforce-identity-saml/)
+* [Azure AD SAML 设置](/administer/manage-users-and-access/verify-user-identity/use-saml/set-up-azure-ad-saml/)
+* [用 SAML 管理用户](/administer/manage-users-and-access/verify-user-identity/use-saml/manage-users-with-saml/)

@@ -1,132 +1,131 @@
 ---
-title: "Create custom instance roles"
-description: "Create and manage custom instance roles with granular permissions in n8n."
+title: "创建自定义实例角色"
+description: "在 n8n 中创建和管理带细粒度权限的自定义实例角色。"
 ---
 
 
-Create and manage custom instance roles with granular permissions in n8n.
+在 n8n 中创建和管理带细粒度权限的自定义实例角色。
 
-A custom instance role is a role that you define yourself, with the exact instance-level permissions you choose.
+自定义实例角色是你自行定义的角色，带有你选择的精确的实例级权限。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Custom instance roles are available on:
+自定义实例角色在以下套餐可用：
 
-* **n8n Cloud:** Enterprise
-* **Self-hosted:** Enterprise
+* **n8n Cloud：**企业版
+* **自托管：**企业版
 
-Custom instance roles are available from n8n 2.30.0 (released July 7, 2026).
+自定义实例角色自 n8n 2.30.0（2026 年 7 月 7 日发布）起可用。
 :::
 
-Custom instance roles let you grant users specific instance-level capabilities without giving them full Admin access. Unlike [built-in roles](/administer/manage-users-and-access/set-permissions-and-roles-rbac/understand-instance-roles/) (Owner, Admin, Member, Chat user), custom instance roles let you define granular permissions for instance settings, user management, and other instance-wide management.
+自定义实例角色让你可以授予用户特定的实例级能力，而不必给他们完整的 Admin 权限。与[内置角色](/administer/manage-users-and-access/set-permissions-and-roles-rbac/understand-instance-roles/)（Owner、Admin、Member、Chat user）不同，自定义实例角色允许你为实例设置、用户管理和其他实例级管理定义细粒度权限。
 
-## Create a custom instance role <a id="create-a-custom-instance-role"></a>
+## 创建自定义实例角色 <a id="create-a-custom-instance-role"></a>
 
-Instance owners and instance admins can create custom instance roles.
+实例所有者和实例管理员可以创建自定义实例角色。
 
-To create a custom instance role:
+创建自定义实例角色的步骤：
 
-1. Go to **Instance settings** > **Roles** > **Instance roles**.
-2. Select **Create role**.
-3. Enter a role name and optional description.
-4. Optionally, select a **Preset** (**Admin**, **Member**) to pre-fill permissions based on a built-in role, then adjust as needed.
-5. Select the permissions for this role:
-   * **Instance settings** > **Manage**: View and change instance-wide settings
-   * **Members** > **Manage**: Invite, remove, and update users across the instance
-   * **Roles** > **Manage project roles**: Create, edit, and delete custom project roles only
-   * **Roles** > **Manage all roles**: Create, edit, and delete all custom roles (instance and project). Selecting this automatically includes **Manage project roles**.
-   * **API keys** > **Manage own**: Create and delete the user's own API keys
-   * **API keys** > **Manage others**: View and delete other users' API keys. Automatically includes **Manage own**.
-   * **Tags** > **View**: View all tags
-   * **Tags** > **Manage**: Create, edit, and delete tags
-   * **Projects** > **Create**: Create new projects
-   * **Insights** > **View**: View instance-level insights
-6. Select **Save**.
+1. 进入**实例设置** > **角色** > **实例角色**。
+2. 选择**创建角色**。
+3. 输入角色名称和可选的描述。
+4. 可选：选择一个**预设**（**Admin**、**Member**），基于内置角色预填权限，然后按需调整。
+5. 为该角色选择权限：
+   * **实例设置** > **管理**：查看和更改实例级设置
+   * **成员** > **管理**：在整个实例范围内邀请、移除和更新用户
+   * **角色** > **管理项目角色**：仅创建、编辑和删除自定义项目角色
+   * **角色** > **管理所有角色**：创建、编辑和删除所有自定义角色（实例角色和项目角色）。选择它会自动包含**管理项目角色**。
+   * **API 密钥** > **管理自己的**：创建和删除用户自己的 API 密钥
+   * **API 密钥** > **管理他人的**：查看和删除其他用户的 API 密钥。自动包含**管理自己的**。
+   * **标签** > **查看**：查看所有标签
+   * **标签** > **管理**：创建、编辑和删除标签
+   * **项目** > **创建**：创建新项目
+   * **洞察** > **查看**：查看实例级洞察
+6. 选择**保存**。
 
-## Assign a custom instance role to users <a id="assign-a-custom-instance-role-to-users"></a>
+## 给用户分配自定义实例角色 <a id="assign-a-custom-instance-role-to-users"></a>
 
-Users with the **Roles: Manage all roles** permission can assign custom instance roles.
+拥有**角色：管理所有角色**权限的用户可以分配自定义实例角色。
 
-To assign a custom instance role:
+分配自定义实例角色的步骤：
 
-1. Go to **Instance settings** > **Users**.
-2. Find the user you want to update.
-3. Select the user's current role to open the role dropdown.
-4. Under **Custom roles**, select the role you want to assign.
+1. 进入**实例设置** > **用户**。
+2. 找到要更新的用户。
+3. 选择该用户当前的角色，打开角色下拉框。
+4. 在**自定义角色**下，选择要分配的角色。
 
-## Edit a custom instance role <a id="edit-a-custom-instance-role"></a>
+## 编辑自定义实例角色 <a id="edit-a-custom-instance-role"></a>
 
-To update an existing custom instance role:
+更新已有自定义实例角色的步骤：
 
-1. Go to **Instance settings** > **Roles** > **Instance roles**.
-2. Find the custom role you want to edit.
-3. Select the **three-dot menu** > **Edit**.
-4. Update the role name, description, or permissions.
-5. Select **Save changes**.
+1. 进入**实例设置** > **角色** > **实例角色**。
+2. 找到要编辑的自定义角色。
+3. 选择**三点菜单** > **编辑**。
+4. 更新角色名称、描述或权限。
+5. 选择**保存更改**。
 
 :::caution
-**Editing affects all assigned users**
+**编辑会影响所有已分配用户**
 
-Changes to a custom instance role take effect for all users with that role across the entire instance.
+对自定义实例角色的更改会对整个实例中拥有该角色的所有用户生效。
 :::
 
-## Duplicate a custom instance role <a id="duplicate-a-custom-instance-role"></a>
+## 复制自定义实例角色 <a id="duplicate-a-custom-instance-role"></a>
 
-To create a new role based on an existing one:
+基于已有角色创建新角色的步骤：
 
-1. Go to **Instance settings** > **Roles** > **Instance roles**.
-2. Find the role you want to duplicate.
-3. Select the **three-dot menu** > **Duplicate**.
-4. Update the role name and permissions as needed.
-5. Select **Create role**.
+1. 进入**实例设置** > **角色** > **实例角色**。
+2. 找到要复制的角色。
+3. 选择**三点菜单** > **复制**。
+4. 按需更新角色名称和权限。
+5. 选择**创建角色**。
 
-## Delete a custom instance role <a id="delete-a-custom-instance-role"></a>
+## 删除自定义实例角色 <a id="delete-a-custom-instance-role"></a>
 
-To delete a custom instance role:
+删除自定义实例角色的步骤：
 
-1. Go to **Instance settings** > **Roles** > **Instance roles**.
-2. Find the role you want to delete.
-3. Select the **three-dot menu** > **Delete**.
-4. Confirm the deletion.
+1. 进入**实例设置** > **角色** > **实例角色**。
+2. 找到要删除的角色。
+3. 选择**三点菜单** > **删除**。
+4. 确认删除。
 
 :::note
-**Reassign users before deletion**
+**删除前先为用户重新分配角色**
 
-If users have this role, reassign them to a different role before deleting it.
+如果有用户正在使用该角色，请在删除之前把他们重新分配到其他角色。
 :::
 
-## Permissions reference <a id="permissions-reference"></a>
+## 权限参考 <a id="permissions-reference"></a>
 
-The table below describes each permission group and its checkboxes as they appear in the **Instance roles** editor.
+下表描述了**实例角色**编辑器中每个权限组及其复选框。
 
-| Group             | Checkbox             | What it allows                                                                                                                        |
+| 组                | 复选框               | 允许的操作                                                                                                                            |
 | ----------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Instance settings | Manage               | View and change instance-wide settings                                                                                                |
-| Members           | Manage               | Invite, remove, and update users across the instance                                                                                  |
-| Roles             | Manage project roles | Create, edit, duplicate, delete, and assign custom project roles only                                                                 |
-| Roles             | Manage all roles     | Create, edit, duplicate, delete, and assign all custom roles (instance and project). Automatically includes **Manage project roles**. |
-| API keys          | Manage own           | Create and delete the user's own API keys                                                                                             |
-| API keys          | Manage others        | View and delete other users' API keys. Automatically includes **Manage own**.                                                         |
-| Tags              | View                 | View all tags                                                                                                                         |
-| Tags              | Manage               | Create, edit, and delete tags                                                                                                         |
-| Projects          | Create               | Create new projects                                                                                                                   |
-| Insights          | View                 | View instance-level insights and usage data                                                                                           |
+| 实例设置          | 管理                 | 查看和更改实例级设置                                                                                                |
+| 成员              | 管理                 | 在整个实例范围内邀请、移除和更新用户                                                                                  |
+| 角色              | 管理项目角色 | 仅创建、编辑、复制、删除和分配自定义项目角色                                                                 |
+| 角色              | 管理所有角色     | 创建、编辑、复制、删除和分配所有自定义角色（实例角色和项目角色）。自动包含**管理项目角色**。 |
+| API 密钥          | 管理自己的           | 创建和删除用户自己的 API 密钥                                                                                             |
+| API 密钥          | 管理他人的        | 查看和删除其他用户的 API 密钥。自动包含**管理自己的**。                                                         |
+| 标签              | 查看                 | 查看所有标签                                                                                                                         |
+| 标签              | 管理                 | 创建、编辑和删除标签                                                                                                         |
+| 项目              | 创建                 | 创建新项目                                                                                                                   |
+| 洞察              | 查看                 | 查看实例级洞察和使用数据                                                                                           |
 
 :::caution
-**Privilege escalation risk**
+**权限提升风险**
 
-Certain permission combinations create a privilege escalation risk:
+某些权限组合会带来权限提升风险：
 
-* A user with **Roles: Manage all roles** can edit their own custom role to add permissions they weren't originally granted.
-* A user with **Members: Manage** can invite a user they control, then grant that user Admin-level access.
-* A user with **Roles: Manage project roles** can edit a custom project role they hold themselves to grant themselves permissions they weren't originally granted in that project.
+* 拥有**角色：管理所有角色**的用户可以编辑自己的自定义角色，加上原本未被授予的权限。
+* 拥有**成员：管理**的用户可以邀请一个受其控制的用户，然后授予该用户 Admin 级别的访问权限。
+* 拥有**角色：管理项目角色**的用户可以编辑自己持有的自定义项目角色，给自己加上原本在该项目中未被授予的权限。
 
-Only assign these permissions to fully trusted users, and avoid combining them unless necessary.
+只把这些权限授予完全可信的用户，并且除非必要，避免组合使用。
 :::
 
-## Related resources
+## 相关资源
 
-* [Custom roles](/administer/manage-users-and-access/set-permissions-and-roles-rbac/#custom-roles)
-* [Create custom project roles](/administer/manage-users-and-access/set-permissions-and-roles-rbac/create-custom-project-roles/)
-
+* [自定义角色](/administer/manage-users-and-access/set-permissions-and-roles-rbac/#custom-roles)
+* [创建自定义项目角色](/administer/manage-users-and-access/set-permissions-and-roles-rbac/create-custom-project-roles/)

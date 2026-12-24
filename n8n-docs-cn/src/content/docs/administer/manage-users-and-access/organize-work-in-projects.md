@@ -1,65 +1,65 @@
 ---
-title: "Organize work in projects"
-description: "Understand how n8n uses projects to group workflows and credentials and control access to them."
+title: "在项目中组织工作"
+description: "了解 n8n 如何用项目来分组工作流和凭据，并控制对它们的访问。"
 ---
 
 
-Understand how n8n uses projects to group workflows and credentials and control access to them.
+了解 n8n 如何用项目来分组工作流和凭据，并控制对它们的访问。
 
-Projects group workflows and credentials[^1], and control which users can access them.
+项目（project）对工作流和凭据[^1]进行分组，并控制哪些用户可以访问它们。
 
-A team project is a project that several users can work in.
+团队项目是可以由多个用户共同工作的项目。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Team projects are available on:
+团队项目在以下套餐可用：
 
-* **n8n Cloud:** Starter (1 project), Pro (3 projects), Enterprise (unlimited)
-* **Self-hosted:** Business (6 projects), Enterprise (unlimited)
+* **n8n Cloud：**Starter（1 个项目）、Pro（3 个项目）、企业版（不限数量）
+* **自托管：**Business（6 个项目）、企业版（不限数量）
 
-They aren't available on the Community and Registered Community editions.
+社区版和注册社区版不提供团队项目。
 
-Which project roles you can assign also depends on your plan or edition. Refer to [Role-based access control (RBAC)](/administer/manage-users-and-access/set-permissions-and-roles-rbac/).
+你可以分配哪些项目角色还取决于你的套餐或版本。参考[基于角色的访问控制（RBAC）](/administer/manage-users-and-access/set-permissions-and-roles-rbac/)。
 :::
 
-n8n assigns [roles](/administer/manage-users-and-access/set-permissions-and-roles-rbac/understand-project-roles/) to users in each project. A single user can have different roles in different projects, which gives them different levels of access.
+n8n 为每个项目中的用户分配[角色](/administer/manage-users-and-access/set-permissions-and-roles-rbac/understand-project-roles/)。同一个用户在不同项目中可以拥有不同角色，从而获得不同的访问级别。
 
-### What projects isolate and what they don't
+### 项目隔离什么、不隔离什么
 
-Projects control who can see and change the workflows, credentials, and data tables in them. They don't isolate infrastructure. Every project on an instance runs on the same n8n deployment and database.
+项目控制谁能查看和修改其中的工作流、凭据和数据表。它们不隔离基础设施。一个实例上的所有项目都运行在同一个 n8n 部署和数据库上。
 
-#### Executions in projects
+#### 项目中的执行
 
-You can see a workflow's executions when your project role, a share on the workflow, or your instance role gives you permission to read executions. Membership in one project doesn't by itself show you the executions of another project.
+当你的项目角色、工作流上的共享，或你的实例角色授予你读取执行的权限时，你就能看到工作流的执行。一个项目的成员身份本身不会让你看到另一个项目的执行。
 
-[Instance owners and instance admins](/administer/manage-users-and-access/set-permissions-and-roles-rbac/understand-instance-roles/) can view saved executions across all projects. The Project Admin role by itself gives no access outside its project.
+[实例所有者和实例管理员](/administer/manage-users-and-access/set-permissions-and-roles-rbac/understand-instance-roles/)可以查看所有项目中的已保存执行。项目管理员角色本身不会带来其项目之外的任何访问权限。
 
-Team project workflows use project roles in the editor. Where workflow sharing is available, a direct share of a workflow in a personal space can give access to the executions of that workflow. It doesn't give access to the rest of the project.
+团队项目的工作流在编辑器中使用项目角色。在支持工作流共享的场景下，对个人空间中某个工作流的直接共享可以让你访问该工作流的执行，但不会让你访问项目的其他内容。
 
-A workflow can call a sub-workflow in another project if the caller policy of the sub-workflow allows it. If **Wait for Sub-Workflow Completion** is on (the default), a successful call returns the output of the sub-workflow. It doesn't give the caller access to the execution history of the sub-workflow.
+如果子工作流的调用方策略（caller policy）允许，一个工作流可以调用另一个项目中的子工作流。开启**等待子工作流完成**（Wait for Sub-Workflow Completion）时（默认开启），调用成功会返回子工作流的输出，但这不会让调用方获得子工作流的执行历史。
 
-#### Data tables in projects
+#### 项目中的数据表
 
-Each [data table](/build/work-with-data/data-tables/) belongs to one project. Unlike workflows and credentials, you can't share a data table on its own. You can list data tables and read their rows in each project where you have the corresponding permissions. Instance owners and instance admins see the data tables in every project.
+每张[数据表](/build/work-with-data/data-tables/)只属于一个项目。与工作流和凭据不同，数据表不能单独共享。你可以在拥有相应权限的每个项目中列出数据表并读取其行。实例所有者和实例管理员能看到每个项目中的数据表。
 
-The **Data Table node** only uses data tables from the project that owns the workflow. It rejects a table ID from another project, even if the person who runs the workflow has access to that project. For more on how data tables work, refer to [Data tables](/build/work-with-data/data-tables/).
+**Data Table 节点**只使用拥有该工作流的项目中的数据表。它会拒绝来自其他项目的表 ID，即使运行工作流的人有权访问那个项目。数据表的更多工作方式参考[数据表](/build/work-with-data/data-tables/)。
 
-#### Variables in projects
+#### 项目中的变量
 
-Global variables are visible to every workflow. Project variables are visible only to workflows that the project owns. If a global variable and a project variable use the same key, `$vars` uses the project value. `$vars` never reads the variables of another project.
+全局变量对所有工作流可见。项目变量只对该项目拥有的工作流可见。如果全局变量和项目变量使用相同的键，`$vars` 会采用项目值。`$vars` 绝不会读取其他项目的变量。
 
-## Personal and team projects <a id="personal-and-team-projects"></a>
+## 个人项目与团队项目 <a id="personal-and-team-projects"></a>
 
-Every user has a personal project that n8n creates automatically, on every plan. On the Community and Registered Community editions, the personal project is the only project a user has, because you can't create team projects there.
+在所有套餐上，每个用户都有一个 n8n 自动创建的个人项目。在社区版和注册社区版上，个人项目是用户唯一拥有的项目，因为那里无法创建团队项目。
 
-On plans that include team projects, instance owners and instance admins can create team projects and add users to them. Refer to [Create and manage projects](/administer/manage-users-and-access/organize-work-in-projects/create-and-manage-projects/).
+在包含团队项目的套餐上，实例所有者和实例管理员可以创建团队项目并向其中添加用户。参考[创建与管理项目](/administer/manage-users-and-access/organize-work-in-projects/create-and-manage-projects/)。
 
-## Plan a project structure for several teams or customers
+## 为多个团队或客户规划项目结构
 
-When one instance serves several teams, business units, or customers, give each one its own team project. Each project then holds its own workflows, credentials, and member list, and members of one project can't see the resources of another unless you share them.
+当一个实例服务多个团队、业务单元或客户时，给每个单位单独的团队项目。这样每个项目持有自己的工作流、凭据和成员列表，一个项目的成员看不到另一个项目的资源，除非你把它们共享出去。
 
-A common layout uses one project per team or customer, plus projects for shared and operational work:
+一种常见布局是每个团队或客户一个项目，再加上用于共享工作和运维工作的项目：
 
 ```
 Instance (visible to instance owners and instance admins)
@@ -77,32 +77,31 @@ Instance (visible to instance owners and instance admins)
 	└── Credentials (internal tooling)
 ```
 
-When you set up this structure:
+搭建这种结构时：
 
-* Give each member the least-privileged [project role](/administer/manage-users-and-access/set-permissions-and-roles-rbac/understand-project-roles/) they need. Most members need Editor or Viewer, not Admin.
-* Keep each team's or customer's credentials in its own project. Share a credential with another project only when that project needs it. Refer to [Share credentials securely](/administer/manage-credentials/share-credentials-securely/).
-* Put reusable sub-workflows in a shared project, and use each sub-workflow's caller policy to control which workflows can call it.
-* On n8n Enterprise 2.11.0 and later, use a [project vault](/administer/manage-credentials/use-external-secret-stores/#project-vaults) for secrets that differ for each team or customer.
+* 给每个成员分配他们所需的权限最小的[项目角色](/administer/manage-users-and-access/set-permissions-and-roles-rbac/understand-project-roles/)。大多数成员需要 Editor 或 Viewer，而不是 Admin。
+* 把每个团队或客户的凭据保存在各自的项目里。只在其他项目确实需要时才把凭据共享出去。参考[安全地共享凭据](/administer/manage-credentials/share-credentials-securely/)。
+* 把可复用的子工作流放在一个共享项目中，并用每个子工作流的调用方策略控制哪些工作流可以调用它。
+* 在 n8n 企业版 2.11.0 及更高版本上，对每个团队或客户取值不同的密钥，使用[项目保险库](/administer/manage-credentials/use-external-secret-stores/#project-vaults)。
 
-Projects separate access, not infrastructure. All projects on an instance share the same n8n deployment and database, as described in [What projects isolate and what they don't](#what-projects-isolate-and-what-they-dont).
+项目隔离的是访问，而不是基础设施。一个实例上的所有项目共用同一个 n8n 部署和数据库，见[项目隔离什么、不隔离什么](#项目隔离什么不隔离什么)。
 
-## Use personal credentials in team projects <a id="use-personal-credentials-in-team-projects"></a>
+## 在团队项目中使用个人凭据 <a id="use-personal-credentials-in-team-projects"></a>
 
-Project members can select their own personal credentials in any workflow in a team project they belong to, without sharing the credential with the project. The credential selector groups credentials into **Available to you** (your personal credentials) and **Available in** *project name*.
+项目成员可以在自己所属团队项目的任何工作流中选择自己的个人凭据，无需把凭据共享给项目。凭据选择器把凭据分成**可供你使用**（你的个人凭据）和**在 *项目名称* 中可用**两组。
 
-Only the owner and people they share the credential with directly can run or publish workflows with it. To let every project member use it, share it with the project. Refer to [Use personal credentials in projects](/administer/manage-credentials/use-personal-credentials-in-projects/).
+只有凭据的所有者和被其直接共享的人能用它运行或发布工作流。要让每个项目成员都能使用，请把它共享给项目。参考[在项目中使用个人凭据](/administer/manage-credentials/use-personal-credentials-in-projects/)。
 
-## In this section
+## 本节内容
 
-* [Create and manage projects](/administer/manage-users-and-access/organize-work-in-projects/create-and-manage-projects/): create projects, add and remove project members, delete projects, and favorite projects.
-* [Move workflows and credentials](/administer/manage-users-and-access/organize-work-in-projects/move-workflows-and-credentials/): move workflows and credentials between projects or users.
+* [创建与管理项目](/administer/manage-users-and-access/organize-work-in-projects/create-and-manage-projects/)：创建项目、添加和移除项目成员、删除项目，以及收藏项目。
+* [移动工作流与凭据](/administer/manage-users-and-access/organize-work-in-projects/move-workflows-and-credentials/)：在项目之间或用户之间移动工作流和凭据。
 
-## Related resources
+## 相关资源
 
-* [Manage users and access](/administer/manage-users-and-access/)
-* [Set permissions and roles (RBAC)](/administer/manage-users-and-access/set-permissions-and-roles-rbac/)
-* [Understand project roles](/administer/manage-users-and-access/set-permissions-and-roles-rbac/understand-project-roles/)
-* [Create custom project roles](/administer/manage-users-and-access/set-permissions-and-roles-rbac/create-custom-project-roles/)
+* [管理用户与访问](/administer/manage-users-and-access/)
+* [设置权限与角色（RBAC）](/administer/manage-users-and-access/set-permissions-and-roles-rbac/)
+* [了解项目角色](/administer/manage-users-and-access/set-permissions-and-roles-rbac/understand-project-roles/)
+* [创建自定义项目角色](/administer/manage-users-and-access/set-permissions-and-roles-rbac/create-custom-project-roles/)
 
-[^1]: In n8n, credentials store authentication information to connect with specific apps and services. After creating credentials with your authentication information (username and password, API key, OAuth secrets, etc.), you can use the associated app node to interact with the service.
-
+[^1]: 在 n8n 中，凭据存储用于连接特定应用和服务的认证信息。在用你的认证信息（用户名和密码、API 密钥、OAuth 密钥等）创建凭据之后，就可以使用相应的应用节点与服务交互。

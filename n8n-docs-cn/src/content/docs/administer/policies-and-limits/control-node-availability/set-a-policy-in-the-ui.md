@@ -1,116 +1,115 @@
 ---
-title: "Set an instance policy in the UI"
-description: "Use the n8n UI to allow or restrict nodes and credential types for the whole instance."
+title: "在 UI 中设置实例策略"
+description: "使用 n8n UI 为整个实例放行或收紧节点与凭据类型。"
 ---
 
 
-Use the n8n UI to allow or restrict nodes and credential types for the whole instance.
+使用 n8n UI 为整个实例放行或收紧节点与凭据类型。
 
-Instance owners and admins can set the instance policy for nodes and credential types in the n8n UI. You can change one type at a time, or many at once.
+实例所有者和管理员可以在 n8n UI 中设置针对节点与凭据类型的实例策略。你可以一次更改一个类型，也可以一次更改多个。
 
 :::note
-**Preview status**
+**预览状态**
 
-Node type policies and credential type policies are in Preview and may change in future releases. Avoid relying on them in production. Refer to [Understand feature availability](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed) for what Preview means.
+节点类型策略和凭据类型策略目前处于预览（Preview）阶段，未来版本可能发生变化。请避免在生产环境中依赖它们。Preview 的含义参见 [了解功能可用性](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed)。
 :::
 
 :::note
-**Feature availability**
+**功能可用性**
 
-The **Node and credential policies** settings page is available from n8n 2.50.0 on 2.x and from n8n 3.4.0 on 3.x. Selecting **Projects decide** and the **Projects** column are available from n8n 3.7.0.
+**Node and credential policies** 设置页面自 2.x 的 n8n 2.50.0 和 3.x 的 n8n 3.4.0 起可用。**Projects decide** 选项和 **Projects** 列自 n8n 3.7.0 起可用。
 :::
 
-This page covers the instance policy. To give a team project its own policy, refer to [Set a project policy in the UI](/administer/policies-and-limits/control-node-availability/set-a-project-policy-in-the-ui/). For rules that the UI doesn't support, refer to [What the UI can't do](#what-the-ui-cant-do).
+本页介绍实例策略。要为团队项目单独设置策略，参见 [在 UI 中设置项目策略](/administer/policies-and-limits/control-node-availability/set-a-project-policy-in-the-ui/)。UI 不支持的规则参见 [UI 做不到的事](#ui-做不到的事)。
 
-## Open the policy pages
+## 打开策略页面
 
-1. Go to **Instance settings** > **Policies**.
-2. In the **Access control** section, select **Configure** on **Node and credential policies**.
-3. Select **Global instance policy**.
+1. 前往 **Instance settings**（实例设置）> **Policies**（策略）。
+2. 在 **Access control** 区域，选择 **Node and credential policies** 上的 **Configure**。
+3. 选择 **Global instance policy**。
 
-The **Node and credential policies** page shows how many nodes and credential types the instance policy restricts, out of the total available.
+**Node and credential policies** 页面会显示实例策略限制了多少个节点和凭据类型（相对于可用总数）。
 
-## Find a node or credential type
+## 查找节点或凭据类型
 
-The **Global instance policy** page has a **Nodes** tab and a **Credentials** tab. Each tab lists the types in a table with these columns:
+**Global instance policy** 页面有 **Nodes** 和 **Credentials** 两个标签页。每个标签页用表格列出类型，包含这些列：
 
-| Column                                        | Shows                                                                                                                                                                                         |
+| 列                                            | 显示内容                                                                                                                                                                                         |
 | --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Name**                                      | The display name of the node or credential type. Community nodes show **Community node** below the name, from n8n 3.6.0.                                                                      |
-| **Access**                                    | **Allowed**, **Restricted**, or **Projects decide**.                                                                                                                                          |
-| **Uses**, **Workflows**, **Active workflows** | How many nodes use the type, in how many workflows, and how many of those workflows are active.                                                                                               |
-| **Projects**                                  | How many team projects restrict the type, for example **Restricted in 2 projects** or **Not restricted in any project**. Select the value to see the access of the type in each team project. |
+| **Name**                                      | 节点或凭据类型的显示名称。从 n8n 3.6.0 起，社区节点会在名称下方显示 **Community node**。                                                                      |
+| **Access**                                    | **Allowed**、**Restricted** 或 **Projects decide**。                                                                                                                                          |
+| **Uses**, **Workflows**, **Active workflows** | 有多少节点使用该类型、分布在多少个工作流中，以及其中有多少工作流处于已激活状态。                                                                                               |
+| **Projects**                                  | 有多少团队项目收紧了该类型，例如 **Restricted in 2 projects** 或 **Not restricted in any project**。选择该值可以查看该类型在每个团队项目中的访问状态。 |
 
-To find a type:
+查找类型的方法：
 
-* Use the search box. It matches the display name and the type name.
-* Use the access filter to show **All**, **Allowed**, **Projects decide**, or **Restricted** types. Each option shows how many types have that access.
-* On the **Nodes** tab, the same filter also has a source section: **All**, **Built-in**, or **Community**. The source section is available from n8n 3.6.0.
+* 使用搜索框。它会匹配显示名称和类型名称。
+* 使用访问过滤器显示 **All**、**Allowed**、**Projects decide** 或 **Restricted** 类型的类型。每个选项会显示拥有该访问状态的类型数量。
+* 在 **Nodes** 标签页，同一个过滤器还有来源区域：**All**、**Built-in** 或 **Community**。来源区域自 n8n 3.6.0 起可用。
 
-## Allow or restrict a type
+## 放行或收紧某个类型
 
-To change the access of one type, use the dropdown in the **Access** column and select one of these options. n8n saves the change at once. There's no **Save** button.
+要更改某个类型的访问状态，使用 **Access** 列中的下拉框并选择其中一个选项。n8n 会立即保存更改，没有 **Save** 按钮。
 
-| Access              | Effect in team projects                      |
+| 访问状态            | 在团队项目中的效果                      |
 | ------------------- | -------------------------------------------- |
-| **Allowed**         | Allowed. A project policy can restrict it.   |
-| **Projects decide** | Restricted until a project policy allows it. |
-| **Restricted**      | Restricted. A project policy can't allow it. |
+| **Allowed**         | 放行。项目策略可以收紧它。   |
+| **Projects decide** | 在项目策略放行之前保持收紧。 |
+| **Restricted**      | 收紧。项目策略无法放行它。 |
 
-n8n first removes the rules that name the type. If the remaining rules already give the type the access you chose, n8n adds no rule. Otherwise, it adds one rule for the type name. The other types in the package don't change.
+n8n 会先移除提到该类型的规则。如果剩余规则已经赋予该类型你所选择的访问状态，n8n 不会添加任何规则；否则，它会为该类型名称添加一条规则。同一个包中的其他类型不受影响。
 
-**Projects decide** means the instance delegates the type to team projects. An instance admin can allow it on the [project policy page](/administer/policies-and-limits/control-node-availability/set-a-project-policy-in-the-ui/), and a user with the **Admin** role in a team project can allow it with the [public API](/administer/policies-and-limits/control-node-availability/set-a-policy-with-the-api/). Personal projects always follow the instance policy, so the type stays blocked there. In n8n 3.5 and earlier, the page calls this access **Open to project opt-in**. In n8n 3.5 and 3.6, the page shows it read-only for a type that a rule delegates, and you can't select it.
+**Projects decide** 表示实例把该类型委托给团队项目决定。实例管理员可以在[项目策略页面](/administer/policies-and-limits/control-node-availability/set-a-project-policy-in-the-ui/)放行它，拥有团队项目 **Admin** 角色的用户可以用 [public API](/administer/policies-and-limits/control-node-availability/set-a-policy-with-the-api/) 放行它。个人项目始终遵循实例策略，因此该类型在那里保持被阻止。在 n8n 3.5 及更早版本中，页面把这种访问状态称为 **Open to project opt-in**。在 n8n 3.5 和 3.6 中，对于由规则委托的类型，页面会以只读方式显示它，你无法选择它。
 
-### Review a change before you restrict
+### 收紧前先确认更改
 
-When you restrict a type that workflows use, or when n8n can't load how many workflows use it, n8n opens a review dialog before it saves the change. The dialog shows:
+当你要收紧某个工作流正在使用的类型，或者 n8n 无法加载有多少工作流正在使用它时，n8n 会在保存更改前打开一个确认对话框。对话框会显示：
 
-* How many uses of the type exist, in how many workflows.
-* How many of those workflows are active.
-* What happens next: affected workflows can't be published. Published workflows stay published, but their executions fail.
+* 该类型有多少处使用，分布在多少个工作流中。
+* 其中多少工作流处于已激活状态。
+* 接下来会发生什么：受影响的工作流将无法发布。已发布的工作流保持已发布状态，但它们的执行会失败。
 
-Select **Restrict** to save the change, or **Cancel** to keep the old access. If no workflow uses the type, n8n saves the change without a dialog. Allowing a type never opens a dialog.
+选择 **Restrict** 保存更改，或选择 **Cancel** 保留原来的访问状态。如果没有工作流使用该类型，n8n 会在不弹对话框的情况下保存更改。放行某个类型永远不会弹出对话框。
 
-When you change an allowed type to **Projects decide**, and workflows use it or n8n can't load how many do, n8n opens a similar review dialog first, because the type becomes restricted in every project that doesn't allow it. Select **Let projects decide** to save the change. Changing a restricted type to **Projects decide** never opens a dialog.
+当你把某个已放行的类型改为 **Projects decide**，且有工作流在使用它、或 n8n 无法加载使用量时，n8n 会先打开一个类似的确认对话框，因为该类型在每个未放行它的项目中都会变为受限。选择 **Let projects decide** 保存更改。把受限类型改为 **Projects decide** 永远不会弹出对话框。
 
-## Change several types at once
+## 一次更改多个类型
 
-To change many types in one step:
+要在一步中更改多个类型：
 
-1. Select the checkbox of each row. The checkbox in the table header selects every row on the current page. To select every row that matches the search and filter, select **Select all** with the number of rows.
-2. In the bar that appears, select **Restrict**, **Let projects decide**, or **Allow**.
+1. 勾选每一行的复选框。表头的复选框会选中当前页的所有行。要选中匹配当前搜索和过滤条件的所有行，选择带行数的 **Select all**。
+2. 在出现的工具栏中，选择 **Restrict**、**Let projects decide** 或 **Allow**。
 
-n8n saves the change in one write. It changes all the selected types or none. The selection stays when you change page, search, or filter.
+n8n 会用一次写入保存更改：要么更改所有选中的类型，要么什么都不改。翻页、搜索或过滤时，选中状态会保留。
 
-## See the details of a type
+## 查看某个类型的详情
 
-Select a row to open the access dialog of that type. It shows:
+选择一行即可打开该类型的访问对话框。它会显示：
 
-* The access of the type, and how many workflows use it.
-* A list of related nodes and credential types that you may want to review, each with its own access. For the **HTTP Request** node, the dialog tells you to restrict credential types on the **Credentials** tab, because the node can call almost any API with a credential.
-* From n8n 3.6.0, node dialogs include an **Actions** tab. Actions have the same access as the node. You can't change them on their own.
+* 该类型的访问状态，以及有多少工作流在使用它。
+* 一份你可能需要一并审查的相关节点与凭据类型列表，每一项都带有自己的访问状态。对于 **HTTP Request** 节点，对话框会提示你在 **Credentials** 标签页收紧凭据类型，因为该节点几乎可以带着凭据调用任何 API。
+* 从 n8n 3.6.0 起，节点对话框包含一个 **Actions** 标签页。动作（action）与该节点拥有相同的访问状态，你无法单独更改它们。
 
-## When two admins change a policy
+## 当两位管理员同时更改策略时
 
-Every save carries the policy version that the page loaded. If another admin changes the policy first, n8n doesn't save your change. It shows the warning **The policy changed**, and reloads the page with the current policy. Make your change again.
+每次保存都会携带页面加载时的策略版本。如果另一位管理员先更改了策略，n8n 不会保存你的更改，而是显示 **The policy changed** 警告，并用当前策略重新加载页面。请重新执行你的更改。
 
-If **Could not save the policy** says that the page can't change this policy, the policy uses several policy documents, or a document that other scopes share. Use the API to change it.
+如果 **Could not save the policy** 提示页面无法更改该策略，说明该策略使用了多个策略文档，或某个由其他作用域共享的文档。请使用 API 来更改它。
 
-## What the UI can't do
+## UI 做不到的事
 
-Use the [public API](/administer/policies-and-limits/control-node-availability/set-a-policy-with-the-api/) for these tasks:
+以下任务请使用 [public API](/administer/policies-and-limits/control-node-availability/set-a-policy-with-the-api/)：
 
-* In n8n 3.6 and earlier, delegate a type to projects.
-* Change the default action of a policy.
-* Write a rule with a `package` selector, or with an `extends` selector for credential types.
-* Change the order of rules.
-* Change a policy that uses several policy documents.
+* 在 n8n 3.6 及更早版本中，把某个类型委托给项目。
+* 更改策略的默认动作。
+* 编写带 `package` 选择器的规则，或针对凭据类型的带 `extends` 选择器的规则。
+* 更改规则的顺序。
+* 更改使用了多个策略文档的策略。
 
-## Related resources
+## 相关资源
 
-* [Node and credential policies](/administer/policies-and-limits/control-node-availability/)
-* [Node type policies](/administer/policies-and-limits/control-node-availability/node-type-policies/)
-* [Credential type policies](/administer/policies-and-limits/control-node-availability/credential-type-policies/)
-* [Set a project policy in the UI](/administer/policies-and-limits/control-node-availability/set-a-project-policy-in-the-ui/)
-* [Set a policy with the API](/administer/policies-and-limits/control-node-availability/set-a-policy-with-the-api/)
-
+* [节点与凭据策略](/administer/policies-and-limits/control-node-availability/)
+* [节点类型策略](/administer/policies-and-limits/control-node-availability/node-type-policies/)
+* [凭据类型策略](/administer/policies-and-limits/control-node-availability/credential-type-policies/)
+* [在 UI 中设置项目策略](/administer/policies-and-limits/control-node-availability/set-a-project-policy-in-the-ui/)
+* [使用 API 设置策略](/administer/policies-and-limits/control-node-availability/set-a-policy-with-the-api/)

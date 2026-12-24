@@ -1,46 +1,45 @@
 ---
-title: "Verify user identity"
+title: "验证用户身份"
 ---
 
 
-Confirm who's signing in to your n8n instance, from two-factor auth to directory-backed single sign-on.
+确认谁在登录你的 n8n 实例，从两步验证到基于目录的单点登录。
 
-In n8n, go to **Instance settings** > **Authentication** to see the sign-in methods for your instance. The page lists single sign-on (SSO) and LDAP, marks the active method, and shows whether two-factor auth is enforced.
+在 n8n 中，进入**实例设置** > **认证**，查看实例的登录方式。该页面列出单点登录（SSO）和 LDAP，标出当前生效的方式，并显示是否强制要求两步验证。
 
-* [Use OIDC](/administer/manage-users-and-access/verify-user-identity/use-oidc/)
-* [Use SAML](/administer/manage-users-and-access/verify-user-identity/use-saml/)
-* [Connect LDAP](/administer/manage-users-and-access/verify-user-identity/connect-ldap/)
+* [使用 OIDC](/administer/manage-users-and-access/verify-user-identity/use-oidc/)
+* [使用 SAML](/administer/manage-users-and-access/verify-user-identity/use-saml/)
+* [连接 LDAP](/administer/manage-users-and-access/verify-user-identity/connect-ldap/)
 
-## Use one sign-in method at a time
+## 同一时间只用一种登录方式
 
-An n8n instance can use only one of SAML, OIDC, or LDAP at a time, with one identity provider (IdP). To use several IdPs, use an identity broker that federates them, such as Okta, and connect n8n to the broker with SAML or OIDC.
+一个 n8n 实例同一时间只能使用 SAML、OIDC 或 LDAP 中的一种，并且只对应一个身份提供方（IdP）。要使用多个 IdP，请用一个能把它们联合起来的身份代理（identity broker），例如 Okta，然后用 SAML 或 OIDC 把 n8n 连接到该代理。
 
-## Switch an instance with existing users to SSO
+## 把已有用户的实例切换到 SSO
 
-When you enable SAML or OIDC on an instance that already has users, n8n keeps their accounts and data. Password login is disabled, except for the instance owner and users with **Allow Manual Login**. The first time a user signs in through your IdP, n8n links their account by email address, so make sure their n8n and IdP emails match. By default, if they don't, n8n creates a new account and leaves the old one unused.
+在已有用户的实例上启用 SAML 或 OIDC 时，n8n 会保留他们的账户和数据。密码登录会被禁用，实例所有者和拥有**允许手动登录**（Allow Manual Login）权限的用户除外。用户第一次通过你的 IdP 登录时，n8n 会按电子邮件地址关联其账户，因此请确保他们的 n8n 邮箱与 IdP 邮箱一致。默认情况下，如果不一致，n8n 会创建一个新账户，旧账户则闲置不用。
 
-## Change your name or email address with SSO
+## 使用 SSO 时更改姓名或电子邮件地址
 
-Users who sign in with SAML or OIDC can't change their name or email address in n8n, and signing in again through your IdP doesn't update them. Contact your instance owner or admin to change them.
+用 SAML 或 OIDC 登录的用户无法在 n8n 中更改自己的姓名或电子邮件地址，通过你的 IdP 重新登录也不会更新它们。请联系你的实例所有者或管理员来更改。
 
-## Change another user's name or email address
+## 更改其他用户的姓名或电子邮件地址
 
-Instance owners and admins can't edit another SSO user's name or email in n8n. To change one user's details, update them in your IdP, then delete the user in n8n and transfer their workflows and credentials, as described in [Add and remove users](/administer/manage-users-and-access/manage-users/add-and-remove-users/). When the user signs in again through your IdP, n8n creates their account with the new details. The new account doesn't keep the user's API keys or MFA setup, and this doesn't work for the instance owner.
+实例所有者和管理员无法在 n8n 中编辑其他 SSO 用户的姓名或邮箱。要更改某个用户的信息，请先在你的 IdP 中更新，然后按照[添加和移除用户](/administer/manage-users-and-access/manage-users/add-and-remove-users/)所述，在 n8n 中删除该用户并转移其工作流和凭据。当该用户再次通过你的 IdP 登录时，n8n 会用新信息创建其账户。新账户不会保留该用户的 API 密钥或 MFA 设置，而且这一做法不适用于实例所有者。
 
-## In this section
+## 本节内容
 
-* [Require two-factor auth](/administer/manage-users-and-access/verify-user-identity/require-two-factor-auth/): enable 2FA for your n8n account.
-* [Connect LDAP](/administer/manage-users-and-access/verify-user-identity/connect-ldap/): use LDAP with n8n.
-* [Use SAML](/administer/manage-users-and-access/verify-user-identity/use-saml/): enable SAML SSO (single sign-on) in n8n.
-* [Use OIDC](/administer/manage-users-and-access/verify-user-identity/use-oidc/): enable OpenID Connect (OIDC) for single sign-on.
-* [Provision users with SCIM](/administer/manage-users-and-access/verify-user-identity/provision-users-with-scim/): create, update, and deactivate users automatically from your identity provider.
+* [要求两步验证](/administer/manage-users-and-access/verify-user-identity/require-two-factor-auth/)：为你的 n8n 账户启用 2FA。
+* [连接 LDAP](/administer/manage-users-and-access/verify-user-identity/connect-ldap/)：在 n8n 中使用 LDAP。
+* [使用 SAML](/administer/manage-users-and-access/verify-user-identity/use-saml/)：在 n8n 中启用 SAML SSO（单点登录）。
+* [使用 OIDC](/administer/manage-users-and-access/verify-user-identity/use-oidc/)：启用 OpenID Connect（OIDC）单点登录。
+* [使用 SCIM 置备用户](/administer/manage-users-and-access/verify-user-identity/provision-users-with-scim/)：由身份提供方自动创建、更新和停用用户。
 
-## Related resources
+## 相关资源
 
-* [Manage users and access](/administer/manage-users-and-access/)
-* [Set up user management](/administer/manage-users-and-access/manage-users/set-up-user-management/)
-* [Add and remove users](/administer/manage-users-and-access/manage-users/add-and-remove-users/)
-* [Understand instance roles](/administer/manage-users-and-access/set-permissions-and-roles-rbac/understand-instance-roles/)
-* [Set permissions and roles (RBAC)](/administer/manage-users-and-access/set-permissions-and-roles-rbac/)
-* [Follow best practices](/administer/manage-users-and-access/follow-best-practices/)
-
+* [管理用户与访问](/administer/manage-users-and-access/)
+* [设置用户管理](/administer/manage-users-and-access/manage-users/set-up-user-management/)
+* [添加和移除用户](/administer/manage-users-and-access/manage-users/add-and-remove-users/)
+* [了解实例角色](/administer/manage-users-and-access/set-permissions-and-roles-rbac/understand-instance-roles/)
+* [设置权限与角色（RBAC）](/administer/manage-users-and-access/set-permissions-and-roles-rbac/)
+* [遵循最佳实践](/administer/manage-users-and-access/follow-best-practices/)

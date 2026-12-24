@@ -1,77 +1,77 @@
 ---
-title: "Use environments programmatically with the public API"
-description: "Use the n8n public API to preview, push, and pull source control changes between environments."
+title: "通过 public API 以编程方式使用环境"
+description: "使用 n8n public API 在环境之间预览、推送和拉取源码管理更改。"
 ---
 
 
-Use the n8n public API to preview, push, and pull source control changes between environments.
+使用 n8n public API 在环境之间预览、推送和拉取源码管理更改。
 
-You can manage n8n environments from scripts and pipelines using the public API, without opening the n8n UI. This lets you automate promotion between instances, for example moving work from a development instance to production on a schedule or as part of a CI/CD pipeline.
+你可以通过 public API 从脚本和流水线管理 n8n 环境，而无需打开 n8n UI。这让你可以在实例之间自动化推进（promotion），例如按计划或作为 CI/CD 流水线的一部分，把工作从开发实例移动到生产实例。
 
 :::note
-**New version available**
+**新版本已推出**
 
-These pages cover Environments (Classic). For the new version, see [Environments](/administer/environments/). Environments are available on n8n Cloud Enterprise and self-hosted Enterprise from n8n 2.47.0. Environments are in Preview and may change in future releases. To compare the versions and upgrade an instance, see [Upgrade from Environments (Classic)](/administer/environments/upgrade-from-environments-classic/).
+这些页面介绍的是环境（经典版）。新版本参见 [环境](/administer/environments/)。环境自 n8n 2.47.0 起在 n8n Cloud 企业版和自托管企业版上可用。环境目前处于 Preview 阶段，未来版本可能变化。要对比两个版本并升级实例，参见 [从环境（经典版）升级](/administer/environments/upgrade-from-environments-classic/)。
 :::
 
-This page explains how the source control API endpoints work together. It assumes you've already connected your instances to Git and understand how push and pull behave in the UI. For that background, read [Push and pull](/administer/use-source-control-and-environments/push-and-pull-changes/) and [Copy work between environments](/administer/use-source-control-and-environments/move-work-between-environments/).
+本页介绍源码管理 API 端点如何协同工作。默认你已把实例连接到 Git，并了解推送与拉取在 UI 中的行为。相关背景请先阅读 [推送与拉取](/administer/use-source-control-and-environments/push-and-pull-changes/)和 [在环境之间复制工作](/administer/use-source-control-and-environments/move-work-between-environments/)。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-The Source Control `status` and `push` endpoints are available from n8n 2.39.0:
+源码管理的 `status` 和 `push` 端点自 n8n 2.39.0 起可用：
 
 * `GET /api/v1/source-control/status`
 * `POST /api/v1/source-control/push`
 
-Environments (Classic) are available on:
+环境（经典版）可用于：
 
-* **n8n Cloud:** Enterprise
-* **Self-hosted:** Business, Enterprise
+* **n8n Cloud**：企业版
+* **自托管**：Business、企业版
 
-Environments (Classic) are available from n8n 1.1.0.
+环境（经典版）自 n8n 1.1.0 起可用。
 :::
 
-## The endpoints
+## 端点一览
 
-The public API exposes three source control operations:
+public API 暴露三个源码管理操作：
 
-| Endpoint                 | Method | What it does                                                                     |
+| 端点                     | 方法   | 作用                                                                     |
 | ------------------------ | ------ | -------------------------------------------------------------------------------- |
-| `/source-control/status` | `GET`  | Previews the pending changes between your instance and Git, in either direction. |
-| `/source-control/push`   | `POST` | Commits and pushes local changes to the connected Git branch.                    |
-| `/source-control/pull`   | `POST` | Fetches changes from the connected Git branch into the instance.                 |
+| `/source-control/status` | `GET`  | 预览实例与 Git 之间待处理的更改，双向均可。 |
+| `/source-control/push`   | `POST` | 提交并推送本地更改到已连接的 Git 分支。                    |
+| `/source-control/pull`   | `POST` | 从已连接的 Git 分支获取更改到实例中。                 |
 
-`push` and `pull` are the same actions as the **Push** and **Pull** buttons in the source control menu. `status` matches the file list the UI shows in the push and pull modals before you confirm. The API exposes it as its own endpoint so a script can do the same review the UI does inline.
+`push` 和 `pull` 与源码管理菜单中的 **Push** 和 **Pull** 按钮执行相同的操作。`status` 对应你在推送和拉取弹窗中确认前 UI 显示的文件列表。API 把它单独作为一个端点暴露，这样脚本就能像 UI 一样先做一遍审查。
 
-For the full request and response schemas, refer to the [Endpoint reference](/connect/n8n-api/api-reference/).
+完整的请求与响应结构参见 [端点参考](/connect/n8n-api/api-reference/)。
 
-### Authentication and scopes
+### 认证与作用域
 
-Every request needs an API key sent in the `X-N8N-API-KEY` header. On Enterprise plans, you can scope each key to the minimum it needs:
+每个请求都需要在 `X-N8N-API-KEY` 请求头中携带 API key。在企业版套餐上，你可以把每个 key 的作用域限制到它所需的最小范围：
 
-| Scope                | Grants                              |
+| 作用域               | 授权内容                              |
 | -------------------- | ----------------------------------- |
-| `sourceControl:pull` | Pull changes into the instance.     |
-| `sourceControl:push` | Push local changes to Git.          |
-| `sourceControl:read` | Read the status of pending changes. |
+| `sourceControl:pull` | 向实例拉取更改。     |
+| `sourceControl:push` | 把本地更改推送到 Git。          |
+| `sourceControl:read` | 读取待处理更改的状态。 |
 
-Scoping keys this way is how you enforce direction. A production instance that should only ever receive changes gets a key with `sourceControl:pull`, so it can't push. Add `sourceControl:read` too if you also want that key to preview incoming changes with `status` before pulling them.
+这样划分 key 的作用域正是你控制流向的手段。一个只应当接收更改的生产实例，拿到的 key 只有 `sourceControl:pull`，因此它无法推送。如果你还想让这个 key 在拉取之前先用 `status` 预览将到来的更改，可以再加上 `sourceControl:read`。
 
-A pull through the API runs as the user who owns the API key. Ownership rules for the pull, such as who owns workflows whose original owner isn't on the instance, apply to that user as in [Workflow and credential owner may change on pull](/administer/use-source-control-and-environments/push-and-pull-changes/#workflow-and-credential-owner-may-change-on-pull). Create the key from a dedicated instance admin account rather than a personal one, so ownership doesn't depend on one person.
+通过 API 进行的拉取会以 API key 属主的身份执行。拉取的属主规则（例如原属主不在实例上时工作流归谁）同样适用于该用户，详见[拉取时工作流与凭据的属主可能变化](/administer/use-source-control-and-environments/push-and-pull-changes/#workflow-and-credential-owner-may-change-on-pull)。请用一个专门的实例管理员账户而不是个人账户来创建这个 key，这样属主关系就不会依赖某一个人。
 
-## Check the status, then act
+## 先查看状态，再执行操作
 
-Don't push blind. `push` requires a `fileNames` array and only commits the files you list there, so call `status` first to see what's eligible.
+不要盲目推送。`push` 需要一个 `fileNames` 数组，且只提交你在其中列出的文件，所以请先调用 `status` 看看哪些文件符合条件。
 
-The steps should be:
+步骤应该是：
 
-1. Call `status` to see what's eligible.
-2. Decide what to include: every file to push everything, or a subset to push only some of it.
-3. Build `fileNames` from the files you picked, keeping only each file's `id` and `type`.
-4. Call `push` with that array.
+1. 调用 `status`，查看哪些文件符合条件。
+2. 决定包含哪些：要全部推送就包含每个文件，要只推送一部分就选一个子集。
+3. 用你选定的文件构建 `fileNames`，只保留每个文件的 `id` 和 `type`。
+4. 用该数组调用 `push`。
 
-Call `status` with a `direction` query parameter to choose which side you're previewing:
+调用 `status` 时传入 `direction` 查询参数，选择你要预览哪一侧：
 
 ```curl
 curl --request GET \
@@ -79,7 +79,7 @@ curl --request GET \
 	--header 'X-N8N-API-KEY: <YOUR-API-KEY>'
 ```
 
-Each file in the response includes its `id`, `name`, `type` (such as `workflow` or `credential`), and `status` (such as `modified` or `new`):
+响应中的每个文件都包含它的 `id`、`name`、`type`（例如 `workflow` 或 `credential`）和 `status`（例如 `modified` 或 `new`）：
 
 ```json
 {
@@ -95,16 +95,16 @@ Each file in the response includes its `id`, `name`, `type` (such as `workflow` 
 }
 ```
 
-## Promotion flow from development to read-only production
+## 从开发环境推送到只读生产环境的流程
 
-This is a common setup: you make changes on a development instance, then promote them to a production instance that only ever receives updates. This example uses a single Git branch shared by both instances.
+这是一个常见结构：你在开发实例上做出更改，然后把它们推进到一个只接收更新的生产实例。本例使用两个实例共享的单个 Git 分支。
 
-Give each instance a scoped API key:
+为每个实例分配一个带作用域的 API key：
 
-* The development instance API key has `sourceControl:read` and `sourceControl:push`.
-* The production instance API key has `sourceControl:read` and `sourceControl:pull`.
+* 开发实例的 API key 拥有 `sourceControl:read` 和 `sourceControl:push`。
+* 生产实例的 API key 拥有 `sourceControl:read` 和 `sourceControl:pull`。
 
-**1. Preview the changes on development.** Call `status` with `direction=push` to see what n8n would commit:
+**1. 在开发实例上预览更改。**调用 `status` 并带上 `direction=push`，查看 n8n 会提交哪些内容：
 
 ```curl
 curl --request GET \
@@ -112,7 +112,7 @@ curl --request GET \
 	--header 'X-N8N-API-KEY: <DEV-API-KEY>'
 ```
 
-**2. Push from development to Git.** Send a commit message and the files to promote, listed in `fileNames` as `id`/`type` pairs. Include every file from step 1's `status` response to promote in entirety, or a subset to promote part of it:
+**2. 从开发环境推送到 Git。**发送一条提交信息以及要推进的文件，在 `fileNames` 中以 `id`/`type` 对列出。要整体推进就包含第 1 步 `status` 响应中的每个文件；要推进一部分就选一个子集：
 
 ```curl
 curl --request POST \
@@ -130,7 +130,7 @@ curl --request POST \
 	}'
 ```
 
-**3. Preview the changes on production.** Call `status` with `direction=pull` to see what n8n would apply, before it touches anything:
+**3. 在生产实例上预览更改。**在 n8n 真正动手之前，调用 `status` 并带上 `direction=pull`，查看它将应用哪些内容：
 
 ```curl
 curl --request GET \
@@ -138,7 +138,7 @@ curl --request GET \
 	--header 'X-N8N-API-KEY: <PROD-API-KEY>'
 ```
 
-**4. Pull into production.** The production instance reads the same branch and applies the changes. Use `force` to accept the incoming version, and set `autoPublish` to publish workflows as they arrive:
+**4. 拉取到生产环境。**生产实例读取同一个分支并应用更改。用 `force` 接受传入的版本，并设置 `autoPublish` 让工作流在到达时即发布：
 
 ```curl
 curl --request POST \
@@ -151,19 +151,19 @@ curl --request POST \
 	}'
 ```
 
-The `autoPublish` parameter accepts `none` (the default), `published` (only republish workflows that are already published on production), or `all` (publish every pulled workflow). For more details on each mode, refer to [Push and pull](/administer/use-source-control-and-environments/push-and-pull-changes/#auto-publish-workflows-on-pull).
+`autoPublish` 参数接受 `none`（默认）、`published`（只重新发布已在生产环境发布的工作流）或 `all`（发布所有被拉取的工作流）。每种模式的细节参见[推送与拉取](/administer/use-source-control-and-environments/push-and-pull-changes/#auto-publish-workflows-on-pull)。
 
 :::note
-**Using multiple branches**
+**使用多个分支**
 
-If your instances use different Git branches, you can't promote directly. Push from development to its branch, merge that branch into the production branch in your Git provider, then pull on production. Refer to [Copy work between environments](/administer/use-source-control-and-environments/move-work-between-environments/) for the branch patterns.
+如果你的实例使用不同的 Git 分支，就无法直接推进。先从开发环境推送到它的分支，在你的 Git 提供方处把该分支合并到生产分支，然后在生产环境拉取。分支模式参见[在环境之间复制工作](/administer/use-source-control-and-environments/move-work-between-environments/)。
 :::
 
-## Scheduled backup flow
+## 定时备份流程
 
-To version your instance in Git on a schedule, fetch every eligible file and push everything on a timer. Run this from a cron job, a CI pipeline, or an n8n workflow on a [Schedule Trigger](/integrations/builtin/core-nodes/n8n-nodes-base-scheduletrigger/)
+要按计划把实例版本化到 Git，可以获取所有符合条件的文件，并定时把全部内容推送上去。通过 cron 任务、CI 流水线，或使用 [Schedule Trigger](/integrations/builtin/core-nodes/n8n-nodes-base-scheduletrigger/) 的 n8n 工作流来运行
 
-**1. Get every eligible file.** Call `status` with `direction=push`:
+**1. 获取所有符合条件的文件。**调用 `status` 并带上 `direction=push`：
 
 ```curl
 curl --request GET \
@@ -171,7 +171,7 @@ curl --request GET \
 	--header 'X-N8N-API-KEY: <YOUR-API-KEY>'
 ```
 
-**2. Push the full list.** Map every file the `status` response returned to its `id` and `type`, and pass that as `fileNames`. Unlike the promotion flow, this job runs unattended and sets `force` to `true`. This skips the conflict check and always overwrites the branch with the instance's current state. Make sure the instance holds the versions you want before each scheduled run, or you risk overwriting more recent changes in Git.
+**2. 推送完整列表。**把 `status` 响应返回的每个文件映射到它的 `id` 和 `type`，并作为 `fileNames` 传入。与推进流程不同，这个任务无人值守运行，并把 `force` 设为 `true`。这会跳过冲突检查，总是用实例当前状态覆盖分支。请确保每次定时运行之前，实例上保存的都是你想要的版本，否则可能会覆盖 Git 中更新的更改。
 
 ```curl
 curl --request POST \
@@ -195,9 +195,9 @@ curl --request POST \
 	}'
 ```
 
-## Handle push conflicts
+## 处理推送冲突
 
-A file is in conflict when both the instance and Git have changed it since the last sync. `status` marks these files with `"conflict": true`. If you call `push` without `force` and any selected file is in conflict, n8n rejects the whole push with a `409` response:
+当实例和 Git 自上次同步之后都改过某个文件时，该文件就处于冲突状态。`status` 会用 `"conflict": true` 标记这些文件。如果你在存在冲突文件的情况下不带 `force` 调用 `push`，n8n 会以 `409` 响应拒绝整次推送：
 
 ```json
 {
@@ -215,7 +215,7 @@ A file is in conflict when both the instance and Git have changed it since the l
 }
 ```
 
-To push anyway and overwrite the conflicting files in Git with the instance's version, set `force` to `true`:
+如果仍要推送，用实例上的版本覆盖 Git 中的冲突文件，请把 `force` 设为 `true`：
 
 ```curl
 curl --request POST \
@@ -234,22 +234,21 @@ curl --request POST \
 	}'
 ```
 
-## What gets pushed and pulled
+## 什么会被推送和拉取
 
-The API commits and applies the same resources as the UI: workflows, credential stubs, variable stubs, data table schemas, projects, folders, and tags. For the full list and the merge behavior for each resource type, refer to [Push and pull](/administer/use-source-control-and-environments/push-and-pull-changes/#what-gets-committed).
+API 提交和应用与 UI 相同的资源：工作流、凭据存根、变量存根、数据表结构、项目、文件夹和标签。完整清单以及每种资源类型的合并行为，参见[推送与拉取](/administer/use-source-control-and-environments/push-and-pull-changes/#what-gets-committed)。
 
-## Related resources
+## 相关资源
 
-* [Use source control and environments](/administer/use-source-control-and-environments/)
-* [Understand source control](/administer/use-source-control-and-environments/understand-source-control/)
-* [Work with environments](/administer/use-source-control-and-environments/work-with-environments/)
-* [Use Git in n8n](/administer/use-source-control-and-environments/use-git-in-n8n/)
-* [Choose branching patterns](/administer/use-source-control-and-environments/choose-branching-patterns/)
-* [Set up source control](/administer/use-source-control-and-environments/set-up-source-control/)
-* [Push and pull changes](/administer/use-source-control-and-environments/push-and-pull-changes/)
-* [Compare versions](/administer/use-source-control-and-environments/compare-versions/)
-* [Move work between environments](/administer/use-source-control-and-environments/move-work-between-environments/)
-* [Tutorial: Create environments with source control](/administer/use-source-control-and-environments/tutorial-create-environments-with-source-control/)
-* [Source control](/connect/n8n-api/instance-operations/source-control/): Request and response schemas for the source control endpoints.
-* [Endpoint reference](/connect/n8n-api/api-reference/): The complete public API schemas.
-
+* [使用源码管理与环境](/administer/use-source-control-and-environments/)
+* [了解源码管理](/administer/use-source-control-and-environments/understand-source-control/)
+* [使用环境](/administer/use-source-control-and-environments/work-with-environments/)
+* [在 n8n 中使用 Git](/administer/use-source-control-and-environments/use-git-in-n8n/)
+* [选择分支模式](/administer/use-source-control-and-environments/choose-branching-patterns/)
+* [设置源码管理](/administer/use-source-control-and-environments/set-up-source-control/)
+* [推送与拉取更改](/administer/use-source-control-and-environments/push-and-pull-changes/)
+* [比较版本](/administer/use-source-control-and-environments/compare-versions/)
+* [在环境之间迁移工作](/administer/use-source-control-and-environments/move-work-between-environments/)
+* [教程：使用源码管理创建环境](/administer/use-source-control-and-environments/tutorial-create-environments-with-source-control/)
+* [源码管理](/connect/n8n-api/instance-operations/source-control/)：源码管理端点的请求与响应结构。
+* [端点参考](/connect/n8n-api/api-reference/)：完整的 public API 结构定义。

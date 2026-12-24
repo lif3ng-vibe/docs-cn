@@ -1,160 +1,159 @@
 ---
-title: "Limit workflow executions"
-description: "Set the instance workflow execution limit in Instance settings, set project limits with the n8n public API, and understand how n8n counts executions and handles refusals."
+title: "限制工作流执行"
+description: "在 Instance settings 中设置实例工作流执行限制，用 n8n public API 设置项目限制，并了解 n8n 如何统计执行次数以及如何处理拒绝。"
 ---
 
 
-Set the instance workflow execution limit in Instance settings, set project limits with the n8n public API, and understand how n8n counts executions and handles refusals.
+在 Instance settings 中设置实例工作流执行限制，用 n8n public API 设置项目限制，并了解 n8n 如何统计执行次数以及如何处理拒绝。
 
-Workflow execution limits cap how many production workflow executions an instance or a project can run in a day, week, or month.
+工作流执行限制为一个实例或一个项目在一天、一周或一个月内可运行的生产工作流执行数量设置上限。
 
 :::note
-**Preview status**
+**预览状态**
 
-Workflow execution limits are in Preview and may change in future releases. Avoid relying on them in production. See [Understand feature availability](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed) for what Preview means.
+工作流执行限制目前处于预览（Preview）阶段，未来版本可能发生变化。请避免在生产环境中依赖它们。Preview 的含义参见 [了解功能可用性](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed)。
 :::
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Workflow execution limits are available on:
+工作流执行限制可用于：
 
-* **n8n Cloud:** Enterprise
-* **Self-hosted:** Enterprise
+* **n8n Cloud**：企业版
+* **自托管**：企业版
 
-Workflow execution limits are available from n8n 3.7.0 through the public API. The **Instance policy** page in **Instance settings** is available from n8n 3.8.0.
+工作流执行限制自 n8n 3.7.0 起可通过 public API 使用。**Instance settings** 中的 **Instance policy** 页面自 n8n 3.8.0 起可用。
 :::
 
-Instance owners and admins set the instance limit in [**Instance settings**](#set-the-instance-limit-in-instance-settings). They set project limits and read usage through the [n8n public API](/connect/n8n-api/execution-limits/). While an instance or project is at its limit, most polling triggers skip new events, and those events don't replay later. Read [What happens when usage reaches a limit](#what-happens-when-usage-reaches-a-limit) before you set a limit on a project that uses polling triggers.
+实例所有者和管理员在 [**Instance settings**](#在-instance-settings-中设置实例限制)中设置实例限制，并通过 [n8n public API](/connect/n8n-api/execution-limits/) 设置项目限制、读取用量。当实例或项目达到限制时，大多数轮询触发器会跳过新事件，这些事件之后也不会重放。在为使用轮询触发器的项目设置限制之前，请先阅读 [用量达到限制时会发生什么](#用量达到限制时会发生什么)。
 
-## What counts toward a limit
+## 什么会计入限制
 
-n8n counts each production workflow execution once when it starts. Workflow execution limits are separate from your plan's [execution quota](/build/understand-workflows/understand-executions/#how-executions-count-towards-quotas). For example, each turn with an agent counts toward your plan's quota but not toward workflow execution limits.
+n8n 在每次生产工作流执行开始时统计一次。工作流执行限制与你套餐的[执行配额](/build/understand-workflows/understand-executions/#how-executions-count-towards-quotas)相互独立。例如，与智能体的每一轮对话会计入套餐配额，但不计入工作流执行限制。
 
-Periods use UTC boundaries: a day starts at 00:00 UTC, a week starts on Monday at 00:00 UTC, and a month is the UTC calendar month.
+时间周期使用 UTC 边界：一天从 UTC 00:00 开始，一周从 UTC 周一 00:00 开始，一个月为 UTC 日历月。
 
-| Counts toward a limit (n8n can refuse it)                                              | Doesn't count (n8n never refuses it)                                            |
+| 计入限制（n8n 可以拒绝它）                                              | 不计入（n8n 从不拒绝它）                                            |
 | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| Executions started by app triggers, polling triggers, and the **Schedule Trigger**     | Manual executions started from the editor                                       |
-| Webhook, form, and hosted chat trigger executions                                      | Error workflows                                                                 |
-| Retries from the **Executions** list or the public API                                 | Sub-workflows called by another workflow                                        |
-| CLI executions (`n8n execute`)                                                         | Executions already in progress, such as workflows resuming from a **Wait** node |
-| Evaluation executions                                                                  | Agent messages and agent executions                                             |
-| MCP `execute_workflow` in `production` mode with a trigger other than **Chat Trigger** | MCP `execute_workflow` in `manual` mode or with **Chat Trigger**                |
+| 由应用触发器、轮询触发器和 **Schedule Trigger** 启动的执行     | 从编辑器发起的手动执行                                       |
+| Webhook、表单和托管聊天触发器执行                                      | 错误工作流                                                                 |
+| 来自 **Executions** 列表或 public API 的重试                                 | 被另一个工作流调用的子工作流                                        |
+| CLI 执行（`n8n execute`）                                                         | 已经在执行中的执行，例如从 **Wait** 节点恢复的工作流 |
+| 评估执行                                                                  | 智能体消息和智能体执行                                             |
+| `production` 模式下、使用 **Chat Trigger** 以外触发器的 MCP `execute_workflow` | `manual` 模式下或使用 **Chat Trigger** 的 MCP `execute_workflow`                |
 
-If another policy blocks a workflow execution before its first node runs, n8n doesn't count that execution toward your limit.
+如果另一条策略在工作流的第一个节点运行之前就阻止了这次执行，n8n 不会把它计入你的限制。
 
-## How instance and project limits combine
+## 实例限制与项目限制如何叠加
 
-Each counted execution counts once toward its project and once toward the instance. The execution runs only if both are under their limits.
+每次被统计的执行会同时计入其所在项目和实例各一次。只有两者都未达到限制时，执行才会运行。
 
-You can set these limits:
+你可以设置这些限制：
 
-* One limit for the instance.
-* One limit for each team project.
-* One limit for personal projects. Each personal project gets this limit separately.
+* 实例一个限制。
+* 每个团队项目各一个限制。
+* 个人项目一个限制。每个个人项目单独获得这个限制。
 
-A project can use a different period from the instance. For example, a project can have a weekly limit and the instance a monthly limit. If both use the same period, or if the project uses a daily period, the project limit can't be higher than the instance limit.
+项目可以使用与实例不同的时间周期。例如，项目可以是周限制，而实例是月限制。如果两者使用相同的周期，或者项目使用按天周期，项目限制就不能高于实例限制。
 
-## Set the instance limit in Instance settings
+## 在 Instance settings 中设置实例限制
 
 :::note
-**Feature availability**
+**功能可用性**
 
-The **Instance policy** page is available from n8n 3.8.0. In earlier versions, use the [public API](/connect/n8n-api/execution-limits/#设置实例限制) to set the instance limit.
+**Instance policy** 页面自 n8n 3.8.0 起可用。在更早的版本中，请使用 [public API](/connect/n8n-api/execution-limits/#设置实例限制)设置实例限制。
 :::
 
-Instance owners and admins set the instance limit in **Instance settings** > **Policies** > **Workflow limits** > **Instance policy**.
+实例所有者和管理员在 **Instance settings** > **Policies** > **Workflow limits** > **Instance policy** 中设置实例限制。
 
-Select a **Period** (**Daily**, **Weekly**, or **Monthly**) and enter a **Hard limit**, then select **Save limits**.
+选择一个 **Period**（**Daily**、**Weekly** 或 **Monthly**），输入 **Hard limit**，然后选择 **Save limits**。
 
-To remove the instance limit, select **Remove instance limits**. n8n removes the maximum and keeps the period. Project limits don't change.
+要移除实例限制，选择 **Remove instance limits**。n8n 会移除最大值并保留周期。项目限制不变。
 
-To do the same with the API, refer to [Set the instance limit](/connect/n8n-api/execution-limits/#设置实例限制).
+要用 API 做同样的事，参见 [设置实例限制](/connect/n8n-api/execution-limits/#设置实例限制)。
 
-## Set limits with the API
+## 使用 API 设置限制
 
-Instance owners and admins set project limits, set the instance limit, and read usage with the n8n public API. Project admins can't change their own project's limit.
+实例所有者和管理员用 n8n public API 设置项目限制、设置实例限制并读取用量。项目管理员无法更改自己项目的限制。
 
-A limit has a period (`day`, `week`, or `month`) and a maximum number of executions. A team project gets its limit in one of two ways:
+一条限制包含一个周期（`day`、`week` 或 `month`）和一个最大执行次数。团队项目通过以下两种方式之一获得限制：
 
-* **A named policy:** a limit with a name that you assign to several projects. Each project counts its own executions against the policy's maximum. Change the policy once, and every project that uses it gets the new limit.
-* **Its own limits:** a period and a maximum that apply to that one project only.
+* **命名策略（named policy）：**一条带名称的限制，你可以把它分配给多个项目。每个项目按该策略的最大值统计自己的执行。只需更改一次策略，所有使用它的项目就会得到新的限制。
+* **项目自己的限制：**只适用于该项目的周期和最大值。
 
-You can also give every new team project a policy when someone creates it, and set one shared limit for all personal projects.
+你还可以在有人创建新的团队项目时给它自动分配一条策略，并为所有个人项目设置一个共享限制。
 
-For the endpoints, API key scopes, request examples, and how to read usage, refer to [Execution limits and usage API](/connect/n8n-api/execution-limits/).
+端点、API key 作用域、请求示例以及如何读取用量，参见 [执行限制与用量 API](/connect/n8n-api/execution-limits/)。
 
-## What happens when usage reaches a limit
+## 用量达到限制时会发生什么
 
-When an instance or project reaches its limit, n8n refuses new counted executions before they start. Refused executions create no execution record, so they don't appear as failed executions in the **Executions** list and don't add to usage.
+当实例或项目达到限制时，n8n 会在新的被统计执行开始之前拒绝它们。被拒绝的执行不会创建执行记录，因此它们不会作为失败的执行出现在 **Executions** 列表中，也不会增加用量。
 
 :::caution
-**Soft limits**
+**软限制**
 
-Usage counts can be up to about 10 seconds old. After a project or the instance reaches its limit, new executions can still start for about 10 seconds, so usage can go over the maximum. If n8n can't read the limits or the usage, for example during a database outage, it lets executions run.
+用量统计最多可能滞后约 10 秒。在项目或实例达到限制后的约 10 秒内，新执行仍可能启动，因此用量可能超出最大值。如果 n8n 无法读取限制或用量（例如数据库中断期间），它会放行执行。
 :::
 
-What the caller sees depends on how the execution started:
+调用方看到什么取决于执行的启动方式：
 
-* **Webhooks:** n8n returns `429 Too Many Requests` with a `Retry-After` header in seconds. Streaming webhooks send an error event and close the stream.
-* **Forms and hosted chat:** the user sees the refusal message. Hosted chat sends an error event and closes the stream.
-* **MCP `execute_workflow`:** the tool call returns the refusal message.
-* **Retries:** a retry from the **Executions** list or the public API fails with the refusal message. The public API returns `429` with a `Retry-After` header.
-* **CLI (`n8n execute`):** n8n prints the refusal message and exits with a non-zero status.
-* **Schedules and event-driven triggers:** n8n skips the execution. It runs the next scheduled tick or trigger event once the limit resets.
-* **Polling triggers:** n8n skips the events. Refer to the warning below.
+* **Webhook：**n8n 返回 `429 Too Many Requests`，并带有以秒为单位的 `Retry-After` 响应头。流式 webhook 会发送一个错误事件并关闭流。
+* **表单和托管聊天：**用户会看到拒绝消息。托管聊天会发送一个错误事件并关闭流。
+* **MCP `execute_workflow`：**工具调用返回拒绝消息。
+* **重试：**来自 **Executions** 列表或 public API 的重试会以拒绝消息失败。public API 返回 `429` 和 `Retry-After` 响应头。
+* **CLI（`n8n execute`）：**n8n 打印拒绝消息并以非零状态退出。
+* **定时与事件驱动触发器：**n8n 跳过该执行。限制重置后，它会运行下一个定时触发或触发器事件。
+* **轮询触发器：**n8n 跳过这些事件。参见下方的警告。
 
-The refusal message names the limit that the project or instance hit and when it resets, in UTC. For example, a webhook call to a project that reached its weekly limit gets this response:
+拒绝消息会说明项目或实例触及的是哪条限制，以及它在何时（UTC）重置。例如，对达到周限制的项目的 webhook 调用会得到如下响应：
 
 ```http
 HTTP/1.1 429 Too Many Requests
 Retry-After: 52310
 ```
 
-The response body's `message` field reads:
+响应体的 `message` 字段内容如下：
 
 ```
 The execution limit of this project is reached (500 of 500). It resets at 2026-12-14T00:00:00.000Z.
 ```
 
-If the project and the instance both hit their limits, the message starts with `Blocked by policy:` and lists both, separated by a semicolon.
+如果项目和实例同时达到各自的限制，消息会以 `Blocked by policy:` 开头，并用分号把两者一起列出。
 
 :::caution
-**Polling triggers skip events while a limit is active**
+**限制生效期间轮询触发器会跳过事件**
 
-When an instance or project reaches its execution limit, most polling triggers move past incoming items and drop them instead of building a backlog. Those skipped events don't replay after the limit resets. Only polling triggers that fetch in bounded batches, such as **Gmail Trigger** (node version 1.4 and later), keep their place and process pending items after reset.
+当实例或项目达到执行限制时，大多数轮询触发器会跳过传入的条目并丢弃它们，而不是积压起来。这些被跳过的事件在限制重置后不会重放。只有按有界批次拉取的轮询触发器（例如 **Gmail Trigger**，节点版本 1.4 及更高）会保持位置，并在重置后处理待处理的条目。
 :::
 
-## What happens when you move a workflow to another project
+## 把工作流移动到其他项目时会发生什么
 
-When you [move a workflow to another project](/administer/manage-users-and-access/organize-work-in-projects/move-workflows-and-credentials/) during a period:
+当你在某个周期内[把工作流移动到其他项目](/administer/manage-users-and-access/organize-work-in-projects/move-workflows-and-credentials/)时：
 
-* Past executions stay counted against the original project. Moving a workflow doesn't transfer past usage.
-* The target project's limit applies from the workflow's next execution. For a personal project, that's the shared personal project limit, if you set one.
-* [Insights](/administer/observe-and-log/track-usage-with-insights/) shows execution history under the workflow's current project, while execution limit usage keeps each execution on the project where it ran. Because of this, totals in **Insights** and execution limit usage can differ after a move.
+* 已过去的执行仍计入原来的项目。移动工作流不会转移过去的使用量。
+* 从该工作流的下一次执行起，适用目标项目的限制。对于个人项目，则是共享的个人项目限制（如果你设置过）。
+* [洞察](/administer/observe-and-log/track-usage-with-insights/)按工作流当前所在项目展示执行历史，而执行限制用量则把每次执行记在它运行时所在的项目上。因此，移动之后 **Insights** 的总计与执行限制用量可能不一致。
 
-## Monitor refused executions
+## 监控被拒绝的执行
 
-Because refused executions don't appear in the **Executions** list, use [log streaming](/administer/observe-and-log/stream-logs-to-external-systems/#policy-events) or server logs to detect and alert on them.
+由于被拒绝的执行不会出现在 **Executions** 列表中，请使用[日志流](/administer/observe-and-log/stream-logs-to-external-systems/#policy-events)或服务器日志来检测它们并设置告警。
 
-* **Log streaming:** subscribe your destination to `n8n.audit.policy.decision.blocked` (under the **Audit** group in **Instance settings** > **Log streaming** > **Events**). Filter for execution limit refusals with `point: "executionAdmission"` and `violations[].kind: "executionLimit"`. Inspect `violations[].scope` (`"project"` or `"instance"`) and `projectId` to see which limit triggered the refusal. On `executionAdmission` refusals, `executionId` isn't present because n8n refuses the execution before creating a record.
-* **Server logs (self-hosted):** n8n logs each refusal at `warn` level in the `policy` log scope. Set [`N8N_LOG_FORMAT`](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/logs/) to `json` to include structured fields, or set `N8N_LOG_SCOPES` to `policy` to isolate policy decision logs.
+* **日志流：**把你的目的地订阅到 `n8n.audit.policy.decision.blocked`（位于 **Instance settings** > **Log streaming** > **Events** 的 **Audit** 分组中）。用 `point: "executionAdmission"` 和 `violations[].kind: "executionLimit"` 过滤执行限制拒绝。检查 `violations[].scope`（`"project"` 或 `"instance"`）和 `projectId` 可以看出触发拒绝的是哪条限制。在 `executionAdmission` 拒绝中不存在 `executionId`，因为 n8n 在创建记录之前就拒绝了执行。
+* **服务器日志（自托管）：**n8n 会以 `warn` 级别在 `policy` 日志作用域中记录每次拒绝。把 [`N8N_LOG_FORMAT`](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/logs/) 设为 `json` 可以包含结构化字段，或把 `N8N_LOG_SCOPES` 设为 `policy` 来单独查看策略决定日志。
 
-## Limitations
+## 限制
 
-* **Only the instance limit in Instance settings:** you set project limits, manage named policies, and read usage through the [n8n public API](/connect/n8n-api/execution-limits/).
-* **Daily usage retention (self-hosted):** n8n keeps daily execution limit usage counts for 430 days by default and deletes older rows once a day. You can set this retention window from 31 to 36,500 days with [`N8N_EXECUTION_LIMITS_USAGE_RETENTION_DAYS`](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/executions/).
+* **Instance settings 中只有实例限制：**项目限制、命名策略的管理和用量读取都要通过 [n8n public API](/connect/n8n-api/execution-limits/) 完成。
+* **按天保留用量数据（自托管）：**n8n 默认把按天的执行限制用量计数保留 430 天，并每天删除一次更旧的行。你可以用 [`N8N_EXECUTION_LIMITS_USAGE_RETENTION_DAYS`](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/executions/) 把保留窗口设在 31 到 36,500 天之间。
 
-## Related resources
+## 相关资源
 
-* [Set policies and limits](/administer/policies-and-limits/)
-* [Node and credential policies](/administer/policies-and-limits/control-node-availability/)
-* [Manage users and access](/administer/manage-users-and-access/)
-* [Organize work in projects](/administer/manage-users-and-access/organize-work-in-projects/)
-* [Move workflows and credentials](/administer/manage-users-and-access/organize-work-in-projects/move-workflows-and-credentials/)
-* [Track usage with Insights](/administer/observe-and-log/track-usage-with-insights/)
-* [Stream logs to external systems](/administer/observe-and-log/stream-logs-to-external-systems/)
-* [Execution limits and usage API](/connect/n8n-api/execution-limits/)
-* [n8n API reference](/connect/n8n-api/api-reference/)
-
+* [设置策略与限制](/administer/policies-and-limits/)
+* [节点与凭据策略](/administer/policies-and-limits/control-node-availability/)
+* [管理用户与访问权限](/administer/manage-users-and-access/)
+* [在项目中组织工作](/administer/manage-users-and-access/organize-work-in-projects/)
+* [移动工作流与凭据](/administer/manage-users-and-access/organize-work-in-projects/move-workflows-and-credentials/)
+* [用洞察跟踪使用情况](/administer/observe-and-log/track-usage-with-insights/)
+* [将日志流式输出到外部系统](/administer/observe-and-log/stream-logs-to-external-systems/)
+* [执行限制与用量 API](/connect/n8n-api/execution-limits/)
+* [n8n API 参考](/connect/n8n-api/api-reference/)

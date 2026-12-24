@@ -1,36 +1,35 @@
 ---
-title: "Move workflows and credentials"
-description: "Move workflows and credentials between projects or users in n8n, which changes their ownership."
+title: "移动工作流与凭据"
+description: "在 n8n 中把工作流和凭据在项目或用户之间移动，这会改变它们的归属。"
 ---
 
 
-Move workflows and credentials between projects or users in n8n, which changes their ownership.
+在 n8n 中把工作流和凭据在项目或用户之间移动，这会改变它们的归属。
 
-Move a workflow or credential to another project or user to change its owner.
+把工作流或凭据移动到另一个项目或用户，即可更改其所有者。
 
-Workflow and credential owners can move them to other users or projects they have access to.
+工作流和凭据的所有者可以把它们移动到其他有权访问的用户或项目。
 
 :::caution
-**Moving revokes sharing**
+**移动会撤销共享**
 
-Moving workflows or credentials removes all existing sharing, which can affect other workflows that share these resources.
+移动工作流或凭据会移除它们已有的全部共享，这可能影响共享了这些资源的其他工作流。
 :::
 
-## Move a workflow or credential <a id="move-workflows-and-credentials-between-projects-or-users"></a>
+## 移动工作流或凭据 <a id="move-workflows-and-credentials-between-projects-or-users"></a>
 
-1. Select **Workflow menu** <img src="/img/ZW51LnBuZw-three-dot-options-menu.png" alt="Workflow menu icon" data-size="line"> or **Credential menu** <img src="/img/ZW51LnBuZw-three-dot-options-menu.png" alt="Credential menu icon" data-size="line"> > **Move**.<br>
+1. 选择**工作流菜单**<img src="/img/ZW51LnBuZw-three-dot-options-menu.png" alt="工作流菜单图标" data-size="line">或**凭据菜单**<img src="/img/ZW51LnBuZw-three-dot-options-menu.png" alt="凭据菜单图标" data-size="line"> > **移动**。<br>
 
-   <div data-gb-custom-block data-tag="hint" data-style="info" class="hint hint-info"><p><strong>Moving workflows with credentials</strong></p><p>When moving a workflow with credentials you have permission to share, you can choose to share the credentials as well. This ensures that the workflow continues to have access to the credentials it needs to execute. n8n notes any credentials that can't be moved (credentials you don't have permission to share).</p></div>
-2. Select the project or user you want to move to.
-3. Select **Next**.
-4. Confirm you understand the impact of the move: workflows may stop working if the credentials they need aren't available in the target project, and n8n removes any current individual sharing.
-5. Confirm the move.
+   <div data-gb-custom-block data-tag="hint" data-style="info" class="hint hint-info"><p><strong>移动带凭据的工作流</strong></p><p>移动一个带有你有权共享的凭据的工作流时，你可以选择一并共享这些凭据。这样能确保工作流继续访问执行所需的凭据。n8n 会指出无法移动的凭据（即你没有权限共享的凭据）。</p></div>
+2. 选择要移动到的项目或用户。
+3. 选择**下一步**。
+4. 确认你了解移动的影响：如果目标项目中没有工作流所需的凭据，工作流可能停止运行，且 n8n 会移除当前所有单独共享。
+5. 确认移动。
 
-When you move a workflow to another project, [workflow execution limits](/administer/policies-and-limits/limit-workflow-executions/#what-happens-when-you-move-a-workflow-to-another-project) count past executions against the original project. The target project's limit applies from the next execution.
+把工作流移动到另一个项目时，[工作流执行限制](/administer/policies-and-limits/limit-workflow-executions/#what-happens-when-you-move-a-workflow-to-another-project)会把过去的执行计入原项目。目标项目的限额从下一次执行开始生效。
 
-## Related resources
+## 相关资源
 
-* [Organize work in projects](/administer/manage-users-and-access/organize-work-in-projects/)
-* [Create and manage projects](/administer/manage-users-and-access/organize-work-in-projects/create-and-manage-projects/)
-* [Use personal credentials in projects](/administer/manage-credentials/use-personal-credentials-in-projects/)
-
+* [在项目中组织工作](/administer/manage-users-and-access/organize-work-in-projects/)
+* [创建与管理项目](/administer/manage-users-and-access/organize-work-in-projects/create-and-manage-projects/)
+* [在项目中使用个人凭据](/administer/manage-credentials/use-personal-credentials-in-projects/)

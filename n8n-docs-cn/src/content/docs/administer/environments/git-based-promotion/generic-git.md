@@ -1,79 +1,78 @@
 ---
 title: "Generic Git"
-description: "Connect Environments to any Git repository, including GitHub and Bitbucket, using an SSH deploy key or a username and access token."
+description: "使用 SSH 部署密钥或用户名加访问令牌，把环境连接到任意 Git 仓库，包括 GitHub 和 Bitbucket。"
 ---
 
 
-Connect Environments to any Git repository, including GitHub and Bitbucket, using an SSH deploy key or a username and access token.
+使用 SSH 部署密钥或用户名加访问令牌，把环境连接到任意 Git 仓库，包括 GitHub 和 Bitbucket。
 
-The Generic Git provider connects an environment to any Git repository by URL, including repositories on GitHub and Bitbucket. It authenticates with an SSH key or with a username and access token.
+Generic Git 提供方通过 URL 把环境连接到任意 Git 仓库，包括 GitHub 和 Bitbucket 上的仓库。它使用 SSH 密钥，或用户名加访问令牌进行认证。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Environments are available on:
+环境在以下套餐可用：
 
-* **n8n Cloud:** Enterprise
-* **Self-hosted:** Enterprise
+* **n8n Cloud：**企业版
+* **自托管：**企业版
 
-Environments are available from n8n 2.47.0. This page covers Environments, not [Environments (Classic)](/administer/use-source-control-and-environments/), the current default source control feature.
+环境自 n8n 2.47.0 起可用。本页介绍的是环境（Environments），而不是当前默认的源码管理功能[环境（Classic）](/administer/use-source-control-and-environments/)。
 :::
 
 :::note
-**Preview status**
+**预览状态**
 
-Environments are in Preview and may change in future releases. Try them on test instances before you set them up for your production instances. For what Preview means, see [Understand feature availability](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed).
+环境目前处于预览（Preview）阶段，未来版本可能发生变化。在为生产实例配置之前，请先在测试实例上试用。关于预览阶段的含义，参见[了解功能可用性](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed)。
 :::
 
-## What Generic Git supports
+## Generic Git 支持哪些功能
 
-| Feature                                    | Supported                                                       |
+| 功能                                       | 是否支持                                                       |
 | ------------------------------------------ | --------------------------------------------------------------- |
-| Authentication                             | SSH key, or username and access token                           |
-| Pick repositories and branches from a list | No. You enter the repository URL and branch.                    |
-| Push each promote to a feature branch      | Yes                                                             |
-| Promotion reviews                          | No. Someone merges the feature branch on the Git host manually. |
+| 认证方式                                   | SSH 密钥，或用户名加访问令牌                           |
+| 从列表中挑选仓库和分支                     | 否。你需要手动输入仓库 URL 和分支。                    |
+| 把每次晋升推送到特性分支                   | 是                                                             |
+| 晋升审查                                   | 否。需要有人在 Git 托管服务上手动合并特性分支。 |
 
-## Connect with an SSH key
+## 使用 SSH 密钥连接
 
-1. In the **Connect Generic Git** dialog, enter a **Name** and set **Authentication** to **SSH key**.
-2. Choose the **SSH key type**. n8n generates the key pair.
-3. Select **Continue**, then **Copy deploy key**.
-4. On your Git host, add the key to the repository as a deploy key with write access.
+1. 在**连接 Generic Git** 对话框中，输入**名称**，并把**认证方式**设为 **SSH 密钥**。
+2. 选择 **SSH 密钥类型**。n8n 会生成密钥对。
+3. 选择**继续**，然后选择**复制部署密钥**。
+4. 在你的 Git 托管服务上，把该密钥作为拥有写权限的部署密钥（deploy key）添加到仓库。
 
-Bitbucket Cloud only offers read-only repository access keys, so connect to Bitbucket Cloud with a username and access token, or add the deploy key to a Bitbucket account instead of the repository. An account key gives n8n access to every repository that account can access, so use a dedicated account.
+Bitbucket Cloud 只提供只读的仓库访问密钥，因此连接 Bitbucket Cloud 请使用用户名加访问令牌，或者把部署密钥添加到 Bitbucket 账户而不是仓库。账户级密钥会让 n8n 访问该账户可访问的所有仓库，所以请使用专用账户。
 
 :::caution
-Use an SSH repository URL that starts with `ssh://`, such as `ssh://git@github.com/acme/n8n.git`. The `git@github.com:acme/n8n.git` form that Environments (Classic) accepts doesn't work.
+请使用以 `ssh://` 开头的 SSH 仓库 URL，例如 `ssh://git@github.com/acme/n8n.git`。环境（Classic）接受的 `git@github.com:acme/n8n.git` 形式不可用。
 :::
 
-To replace the key, edit the provider and select **Generate a new key**. Add the new key to your Git host, then remove the old key there.
+要更换密钥，请编辑该提供方并选择**生成新密钥**。把新密钥添加到你的 Git 托管服务，然后在那里移除旧密钥。
 
-## Connect with a username and access token
+## 使用用户名和访问令牌连接
 
-1. In the **Connect Generic Git** dialog, enter a **Name** and set **Authentication** to **Username and password**.
-2. Enter the **Username** and, in **Password or access token**, an access token with write access to the repository.
-3. Select **Continue**.
+1. 在**连接 Generic Git** 对话框中，输入**名称**，并把**认证方式**设为**用户名和密码**。
+2. 输入**用户名**，并在**密码或访问令牌**中填入一个对仓库拥有写权限的访问令牌。
+3. 选择**继续**。
 
-Use an HTTPS repository URL without credentials in it, such as `https://github.com/acme/n8n.git`.
+请使用不含凭据信息的 HTTPS 仓库 URL，例如 `https://github.com/acme/n8n.git`。
 
-### What access the token needs
+### 令牌需要的权限
 
-Generic Git only runs Git commands. It doesn't call your Git host's API. The token needs read and write access to the repository's code. If you push each promote to a feature branch, it also needs permission to create branches.
+Generic Git 只执行 Git 命令，不调用你的 Git 托管服务的 API。令牌需要对仓库代码的读写权限。如果你把每次晋升推送到特性分支，它还需要创建分支的权限。
 
-Common Git hosts:
+常见 Git 托管服务：
 
-| Git host        | Username                | Token                                                                                                                                                                                   |
+| Git 托管服务    | 用户名                  | 令牌                                                                                                                                                                                   |
 | --------------- | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| GitHub          | Your GitHub username    | Fine-grained personal access token for the repository with **Contents**: **Read and write**. This also covers creating branches.                                                        |
-| GitLab          | Your GitLab username    | Personal, group, or project access token with the `write_repository` scope. For a fine-grained personal access token, add **Code**: **Download**, **Push**, and **Branch**: **Create**. |
-| Bitbucket Cloud | Your Bitbucket username | API token with the `read:repository:bitbucket` and `write:repository:bitbucket` scopes.                                                                                                 |
+| GitHub          | 你的 GitHub 用户名    | 针对该仓库的细粒度个人访问令牌，授予 **Contents**：**Read and write**。这同时也覆盖了创建分支的权限。                                                        |
+| GitLab          | 你的 GitLab 用户名    | 具有 `write_repository` 作用域的个人、群组或项目访问令牌。如果是细粒度个人访问令牌，请添加 **Code**：**Download**、**Push**，以及 **Branch**：**Create**。 |
+| Bitbucket Cloud | 你的 Bitbucket 用户名 | 具有 `read:repository:bitbucket` 和 `write:repository:bitbucket` 作用域的 API 令牌。                                                                                                 |
 
-You can't change the authentication method of a provider. To switch, create another provider.
+你无法更改提供方的认证方式。要切换，请另建一个提供方。
 
-## Related resources
+## 相关资源
 
-* [Git-based promotion](/administer/environments/git-based-promotion/)
+* [基于 Git 的晋升](/administer/environments/git-based-promotion/)
 * [GitLab](/administer/environments/git-based-promotion/gitlab/)
-* [Plan your environments](/administer/environments/plan-your-environments/)
-
+* [规划你的环境](/administer/environments/plan-your-environments/)

@@ -1,118 +1,117 @@
 ---
-title: "Promotion permissions"
-description: "Who can promote, apply, and approve changes with Environments, and the promotion scopes you can assign to project roles."
+title: "晋升权限"
+description: "谁可以使用环境晋升、应用和批准变更，以及可以分配给项目角色的晋升作用域。"
 ---
 
 
-Who can promote, apply, and approve changes with Environments, and the promotion scopes you can assign to project roles.
+谁可以使用环境晋升、应用和批准变更，以及可以分配给项目角色的晋升作用域。
 
-Instance owners and admins can do every promotion action. Project admins and editors can promote, apply, and review changes in their own projects. To give these project actions to other people, add them to a custom project role. n8n controls each action through a permission called a promotion scope.
+实例所有者和管理员可以执行所有晋升操作。项目管理员和编辑员可以在自己的项目里晋升、应用和审查变更。要把这些项目级操作交给其他人，请把他们加入一个自定义项目角色。n8n 通过一种称为晋升作用域（promotion scope）的权限控制每个操作。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Environments are available on:
+环境在以下套餐可用：
 
-* **n8n Cloud:** Enterprise
-* **Self-hosted:** Enterprise
+* **n8n Cloud：**企业版
+* **自托管：**企业版
 
-Environments are available from n8n 2.47.0. This page covers Environments, not [Environments (Classic)](/administer/use-source-control-and-environments/), the current default source control feature. Project-level promotion permissions are available from n8n 3.8.0. In earlier versions, only instance owners and instance admins can promote, apply, and review promotions.
+环境自 n8n 2.47.0 起可用。本页介绍的是环境（Environments），而不是当前默认的源码管理功能[环境（Classic）](/administer/use-source-control-and-environments/)。项目级晋升权限自 n8n 3.8.0 起可用。在更早的版本中，只有实例所有者和实例管理员可以晋升、应用和审查晋升。
 :::
 
 :::note
-**Preview status**
+**预览状态**
 
-Environments are in Preview and may change in future releases. Try them on test instances before you set them up for your production instances. For what Preview means, see [Understand feature availability](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed).
+环境目前处于预览（Preview）阶段，未来版本可能发生变化。在为生产实例配置之前，请先在测试实例上试用。关于预览阶段的含义，参见[了解功能可用性](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed)。
 :::
 
-## Instance-level and project-level actions
+## 实例级与项目级操作
 
-Some promotion actions apply to the whole instance, and others apply within one team project.
+有些晋升操作作用于整个实例，另一些则作用于某个团队项目内部。
 
-Instance owners and instance admins can do everything, including the instance-level actions:
+实例所有者和实例管理员可以做所有事情，包括实例级操作：
 
-* Set up environments and providers.
-* Promote or apply the whole instance.
-* Add missing projects when they apply.
-* See and approve every promotion review.
+* 设置环境和提供方。
+* 晋升或应用整个实例。
+* 应用时添加缺失的项目。
+* 查看并批准所有晋升审查。
 
-Project admins and project editors can act within the projects where they hold the role:
+项目管理员和项目编辑员可以在其拥有该角色的项目内：
 
-* Promote the changes in that project.
-* Apply changes into that project.
-* See and approve that project's promotion reviews.
+* 晋升该项目中的变更。
+* 把变更应用到该项目。
+* 查看并批准该项目的晋升审查。
 
-Project viewers have no promotion scopes. To grant the project-level actions without the full admin or editor role, use [custom project roles](/administer/manage-users-and-access/set-permissions-and-roles-rbac/create-custom-project-roles/).
+项目查看者没有任何晋升作用域。要在不授予完整管理员或编辑员角色的前提下开放这些项目级操作，请使用[自定义项目角色](/administer/manage-users-and-access/set-permissions-and-roles-rbac/create-custom-project-roles/)。
 
-## Promotion scopes
+## 晋升作用域
 
-n8n controls promotion with eight scopes. The first four are instance-level and belong to instance owners and admins. The last four act within a project, so you can assign them to project roles.
+n8n 用八个作用域控制晋升。前四个是实例级的，属于实例所有者和管理员。后四个作用于项目内部，因此可以分配给项目角色。
 
-| Scope                           | Name in the role editor | What it allows                                 | Level    |
+| 作用域                          | 角色编辑器中的名称 | 允许的操作                                     | 层级     |
 | ------------------------------- | ----------------------- | ---------------------------------------------- | -------- |
-| `promotions:manageEnvironments` | —                       | Create and change environments                 | Instance |
-| `promotions:readEnvironments`   | —                       | View environments                              | Instance |
-| `promotions:manageProviders`    | —                       | Create and change Git providers                | Instance |
-| `promotions:readProviders`      | —                       | View Git providers                             | Instance |
-| `promotions:promote`            | **Promote**             | Promote a project's changes to an environment  | Project  |
-| `promotions:apply`              | **Apply**               | Apply an environment's changes into a project  | Project  |
-| `promotions:readReviews`        | **View reviews**        | See a project's promotion reviews in the Inbox | Project  |
-| `promotions:approveReviews`     | **Approve reviews**     | Approve a project's promotion reviews          | Project  |
+| `promotions:manageEnvironments` | —                       | 创建和更改环境                                 | 实例     |
+| `promotions:readEnvironments`   | —                       | 查看环境                               | 实例     |
+| `promotions:manageProviders`    | —                       | 创建和更改 Git 提供方                | 实例     |
+| `promotions:readProviders`      | —                       | 查看 Git 提供方                             | 实例     |
+| `promotions:promote`            | **晋升**             | 把一个项目的变更晋升到环境  | 项目     |
+| `promotions:apply`              | **应用**             | 把环境的变更应用到一个项目  | 项目     |
+| `promotions:readReviews`        | **查看审查**        | 在收件箱中查看一个项目的晋升审查 | 项目     |
+| `promotions:approveReviews`     | **批准审查**     | 批准一个项目的晋升审查          | 项目     |
 
-## Default roles
+## 默认角色
 
-Promotion scopes come with the built-in roles:
+晋升作用域随内置角色提供：
 
-* **Instance owner and instance admin:** all eight scopes, across every project.
-* **Project admin and project editor:** `promotions:promote`, `promotions:apply`, `promotions:readReviews`, and `promotions:approveReviews`, in the projects where they hold the role.
-* **Project viewer:** none.
+* **实例所有者和实例管理员**：全部八个作用域，覆盖所有项目。
+* **项目管理员和项目编辑员**：在他们拥有角色的项目里拥有 `promotions:promote`、`promotions:apply`、`promotions:readReviews` 和 `promotions:approveReviews`。
+* **项目查看者**：没有。
 
-Instance-level promote and apply, and adding missing projects on apply, stay with instance owners and admins. A project admin or editor can't run them, even through an API key.
+实例级的晋升和应用，以及应用时添加缺失的项目，始终由实例所有者和管理员执行。项目管理员或编辑员无法执行这些操作，即使通过 API 密钥也不行。
 
 :::caution
-By default, every project admin and editor can approve the promotion reviews of other members in the same project. To limit who approves, give members a custom project role without **Approve reviews**.
+默认情况下，每个项目管理员和编辑员都可以批准同一项目中其他成员的晋升审查。要限制谁能批准，请给成员分配一个不含**批准审查**的自定义项目角色。
 :::
 
-## Custom project roles for promotions
+## 用于晋升的自定义项目角色
 
-To grant promotion access without the full project admin or editor role, add the project-level scopes to a [custom project role](/administer/manage-users-and-access/set-permissions-and-roles-rbac/create-custom-project-roles/). For example, a reviewer role has **View reviews** and **Approve reviews**.
+要在不授予完整项目管理员或编辑员角色的前提下开放晋升权限，请把项目级作用域加入一个[自定义项目角色](/administer/manage-users-and-access/set-permissions-and-roles-rbac/create-custom-project-roles/)。例如，一个审查者角色拥有**查看审查**和**批准审查**。
 
-Promotion scopes depend on other project permissions. The role editor lists them in each scope's tooltip. Select them in the same role:
+晋升作用域依赖其他项目权限。角色编辑器会在每个作用域的提示（tooltip）里列出它们。请在同一个角色中一并勾选：
 
-* **Approve reviews** needs **View reviews**, because you can't approve a review you can't see.
-* **Promote** also needs **View reviews**, because n8n checks for an open review before it promotes. It also needs **View** and **Export** on the project, **Export** on workflows, and **View** on folders and data tables.
-* **Apply** also needs **View** and **Export** on the project, **Export** on workflows, and **View** on folders, data tables, and credentials. Writing each change also needs the matching folder and workflow permissions, and updating a credential's name, description, or expression fields needs **Edit** on credentials.
+* **批准审查**需要**查看审查**，因为你无法批准自己看不到的审查。
+* **晋升**也需要**查看审查**，因为 n8n 在晋升前会检查是否有进行中的审查。它还需要项目上的**查看**和**导出**、工作流上的**导出**，以及文件夹和数据表上的**查看**。
+* **应用**也需要项目上的**查看**和**导出**、工作流上的**导出**，以及文件夹、数据表和凭据上的**查看**。写入每项变更还需要相应的文件夹和工作流权限，更新凭据的名称、描述或表达式字段还需要凭据上的**编辑**。
 
-## Review visibility and approval
+## 审查可见性与批准
 
-Changing the [promotion reviews settings](/administer/environments/promotion-reviews/#promotion-reviews-settings) needs `promotions:manageEnvironments`.
+更改[晋升审查设置](/administer/environments/promotion-reviews/#promotion-reviews-settings)需要 `promotions:manageEnvironments`。
 
-Who sees and approves a promotion review depends on the review's project:
+谁能看到并批准一次晋升审查，取决于审查所属的项目：
 
-* A review appears in the **Inbox** only for people with `promotions:readReviews` in its project. Instance owners and admins see every review.
-* Approving needs `promotions:approveReviews` in the review's project. A review from an instance-level promotion needs an instance owner or admin.
-* You can't approve a review that includes a promotion you ran, unless you're an instance owner or admin. If no other member of the project has `promotions:approveReviews`, an instance owner or admin approves the review.
-* Anyone with `promotions:approveReviews` in the review's project can close any review there, including another member's. The requester can also close their own review.
+* 一次审查只会出现在其项目中拥有 `promotions:readReviews` 的人的**收件箱**里。实例所有者和管理员能看到所有审查。
+* 批准需要在该审查所属项目中拥有 `promotions:approveReviews`。来自实例级晋升的审查需要实例所有者或管理员来批准。
+* 你无法批准包含你自己执行的晋升的审查，除非你是实例所有者或管理员。如果项目里没有其他成员拥有 `promotions:approveReviews`，则由实例所有者或管理员批准该审查。
+* 在审查所属项目中拥有 `promotions:approveReviews` 的任何人都可以关闭那里的任何审查，包括其他成员的审查。发起人也可以关闭自己的审查。
 
-For how reviews work end to end, see [Promotion reviews](/administer/environments/promotion-reviews/).
+要了解审查从头到尾如何运作，参见[晋升审查](/administer/environments/promotion-reviews/)。
 
-## Promotion scopes on API keys
+## API 密钥上的晋升作用域
 
-Members can add `promotions:promote`, `promotions:apply`, and `promotions:readReviews` to their API keys. You can't add `promotions:approveReviews` to an API key, so approve reviews in n8n. A key acts in every project where its owner's role allows the action, so it can promote only the projects its owner can promote. Promoting or applying the whole instance still needs an instance owner or admin.
+成员可以把 `promotions:promote`、`promotions:apply` 和 `promotions:readReviews` 添加到自己的 API 密钥。`promotions:approveReviews` 不能添加到 API 密钥，因此请在 n8n 中批准审查。密钥在其所有者的角色允许该操作的每个项目中生效，因此它只能晋升其所有者能晋升的项目。晋升或应用整个实例仍需要实例所有者或管理员。
 
-Two details of the promotions API affect existing scripts:
+promotions API 的两个细节会影响现有脚本：
 
-* `PATCH /api/v1/promotions/settings` replaces `PUT`. Send only the settings you want to change, and n8n keeps the rest.
-* Change details leave out any credential the caller can't read, and list it under `missingKeys`.
+* `PATCH /api/v1/promotions/settings` 取代了 `PUT`。只发送你想修改的设置，n8n 会保留其余部分。
+* 变更详情会略过调用者无法读取的凭据，并在 `missingKeys` 中列出它们。
 
-## Related resources
+## 相关资源
 
-* [Environments](/administer/environments/)
-* [Plan your environments](/administer/environments/plan-your-environments/)
-* [Promote changes](/administer/environments/promote-changes/)
-* [Apply changes](/administer/environments/apply-changes/)
-* [Promotion reviews](/administer/environments/promotion-reviews/)
-* [Protect a production instance](/administer/environments/protect-a-production-instance/)
-* [Create custom project roles](/administer/manage-users-and-access/set-permissions-and-roles-rbac/create-custom-project-roles/)
-* [Known limitations](/administer/environments/known-limitations/)
-
+* [环境](/administer/environments/)
+* [规划你的环境](/administer/environments/plan-your-environments/)
+* [晋升变更](/administer/environments/promote-changes/)
+* [应用变更](/administer/environments/apply-changes/)
+* [晋升审查](/administer/environments/promotion-reviews/)
+* [保护生产实例](/administer/environments/protect-a-production-instance/)
+* [创建自定义项目角色](/administer/manage-users-and-access/set-permissions-and-roles-rbac/create-custom-project-roles/)
+* [已知限制](/administer/environments/known-limitations/)

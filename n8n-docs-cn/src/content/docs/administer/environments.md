@@ -1,122 +1,121 @@
 ---
-title: "Environments"
-description: "Move workflows and what they use from development to production through environments."
+title: "环境"
+description: "通过环境（environments）将工作流及其依赖从开发推进到生产。"
 ---
 
 
-Move workflows and what they use from development to production through environments.
+通过环境（environments）将工作流及其依赖从开发推进到生产。
 
-Environments let you move workflows and other n8n resources, such as credentials, variables, and data tables, through the steps of your release process, such as development and production. You build and test changes on one instance, then promote them to the next step.
+环境让你能把工作流和其他 n8n 资源（例如凭据、变量和数据表）沿着发布流程的各个步骤（例如开发和生产）推进。你在一个实例上构建并测试变更，然后把它们晋升（promotion）到下一个步骤。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Environments are available on:
+环境在以下套餐可用：
 
-* **n8n Cloud:** Enterprise
-* **Self-hosted:** Enterprise
+* **n8n Cloud：**企业版
+* **自托管：**企业版
 
-Environments are available from n8n 2.47.0. This page covers Environments, not [Environments (Classic)](/administer/use-source-control-and-environments/), the current default source control feature.
+环境自 n8n 2.47.0 起可用。本页介绍的是环境（Environments），而不是当前默认的源码管理功能[环境（Classic）](/administer/use-source-control-and-environments/)。
 
-Instance owners and admins set up environments and run instance-level promotes and applies. From n8n 3.8.0, project admins and editors can promote, apply, and review changes in their own projects, and you can grant those actions to custom project roles. See [Promotion permissions](/administer/environments/promotion-permissions/).
+实例所有者和管理员负责设置环境，并执行实例级的晋升和应用操作。从 n8n 3.8.0 起，项目管理员和编辑员可以在自己的项目里晋升、应用和审查变更，你也可以把这些操作授予自定义项目角色。参见[晋升权限](/administer/environments/promotion-permissions/)。
 :::
 
 :::note
-**Preview status**
+**预览状态**
 
-Environments are in Preview and may change in future releases. Try them on test instances before you set them up for your production instances. For what Preview means, see [Understand feature availability](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed).
+环境目前处于预览（Preview）阶段，未来版本可能发生变化。在为生产实例配置之前，请先在测试实例上试用。关于预览阶段的含义，参见[了解功能可用性](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed)。
 :::
 
 :::note
-**Limited enterprise readiness**
+**企业就绪程度有限**
 
-Environments have **Limited enterprise readiness**. See [Enterprise readiness](/administer/environments/known-limitations/#enterprise-readiness) for the Enterprise capabilities they don't support yet.
+环境的**企业就绪程度有限**。它们尚未支持的 Enterprise 能力参见[企业就绪程度](/administer/environments/known-limitations/#enterprise-readiness)。
 :::
 
-## Why use environments
+## 为什么要用环境
 
-Separate environments let you change workflows without breaking the ones running in production. A common setup:
+把环境分开，你就能在不影响生产中正在运行的工作流的情况下修改工作流。一种常见配置：
 
-* **Development:** build and change workflows.
-* **Production:** run the live workflows.
+* **开发：**构建和修改工作流。
+* **生产：**运行线上工作流。
 
-## How environments work
+## 环境如何工作
 
-![Change flow: development instance, optional review, the Production environment's Git branch, then the production instance](/img/cmtzLnBuZw-environments-how-it-works.png)
+![变更流向：开发实例、可选的审查、Production 环境的 Git 分支，然后到达生产实例](/img/cmtzLnBuZw-environments-how-it-works.png)
 
-Changes move between instances through an environment:
+变更通过环境在实例之间流动：
 
-1. On the development instance, you promote changes to the Production environment.
-2. Optional: someone approves the changes in a [promotion review](/administer/environments/promotion-reviews/) before they reach the environment.
-3. On the production instance, you apply the changes from the Production environment.
+1. 在开发实例上，你把变更晋升到 Production 环境。
+2. 可选：在变更到达环境之前，有人在[晋升审查](/administer/environments/promotion-reviews/)中批准这些变更。
+3. 在生产实例上，你应用来自 Production 环境的变更。
 
-With Git-based promotion, promoting commits the changes to the Production environment's Git branch.
+采用基于 Git 的晋升时，晋升操作会把变更提交到 Production 环境的 Git 分支。
 
-## Concepts
+## 概念
 
-### Environment
+### 环境
 
-Conceptually, an environment is a step in your release process together with the instance that runs it, such as a staging or production instance. You promote changes to the next environment, and its instance applies them.
+从概念上讲，环境就是发布流程中的一个步骤，以及运行该步骤的实例，例如预发布（staging）实例或生产实例。你把变更晋升到下一个环境，由该环境的实例来应用它们。
 
-Technically, with Git-based promotion, promoted changes wait in a branch of a remote Git repository until the instance applies them. On the instance that promotes, the promote environment configuration points to that repository and branch, and defines how changes reach the branch, for example by pushing a feature branch or opening a merge request. On the instance that applies, the apply environment configuration points to the same repository and branch.
+从技术上讲，采用基于 Git 的晋升时，被晋升的变更会先待在远程 Git 仓库的一个分支里，直到实例应用它们。在执行晋升的实例上，晋升环境配置指向该仓库和分支，并定义变更如何到达该分支，例如推送特性分支或创建合并请求（merge request）。在执行应用的实例上，应用环境配置指向同一个仓库和分支。
 
-### Promote and apply
+### 晋升与应用
 
-Promote and apply are the two promotion actions:
+晋升和应用是两个晋升动作：
 
-* **Promote** sends changes from your instance to an environment.
-* **Apply** brings changes from an environment into your instance.
+* **晋升**把变更从你的实例发送到一个环境。
+* **应用**把变更从一个环境带入你的实例。
 
-The instance that promotes is the source instance, and the instance that applies is the target instance.
+执行晋升的实例是源实例，执行应用的实例是目标实例。
 
-You can promote or apply at two levels:
+你可以在两个层级进行晋升或应用：
 
-* **Project:** promotes or applies one team project. You choose which changes to include.
-* **Instance:** promotes or applies every team project on the instance.
+* **项目：**晋升或应用一个团队项目。你可以选择要包含哪些变更。
+* **实例：**晋升或应用实例上的所有团队项目。
 
 :::caution
-An instance apply overwrites every team project on the instance to match the environment. It also deletes projects that aren't in the environment.
+实例级应用会覆盖实例上的所有团队项目以匹配环境。它还会删除环境中不存在的项目。
 :::
 
-### What you promote
+### 晋升的内容
 
-Workflows are the main unit of promotion. When you select workflows, n8n includes their dependencies: credentials, variables, data tables, and tags. n8n never writes credential secrets, data table rows, or executions to the repository. Variables travel with their values.
+工作流是晋升的基本单元。当你选择工作流时，n8n 会一并包含它们的依赖项：凭据、变量、数据表和标签。n8n 绝不会把凭据密钥、数据表行或执行数据写入仓库。变量会连同其取值一起传输。
 
-Promote and apply use [n8n packages](/build/manage-workflows/n8n-packages/) to export and import content. To learn what Apply changes on an instance, see [Apply changes](/administer/environments/apply-changes/#what-apply-changes-on-the-instance).
+晋升和应用使用 [n8n 包](/build/manage-workflows/n8n-packages/)来导出和导入内容。要了解实例上的"应用变更"具体做什么，参见[应用变更](/administer/environments/apply-changes/#what-apply-changes-on-the-instance)。
 
-### Promotion model
+### 晋升模型
 
-A promotion model is how changes travel between environments. n8n currently supports Git-based promotion, where changes travel through a Git repository. Other models, such as promoting directly from one instance to another, may follow. See [Git-based promotion](/administer/environments/git-based-promotion/).
+晋升模型描述变更如何在环境之间流转。n8n 目前支持基于 Git 的晋升，即变更通过 Git 仓库流转。其他模型（例如直接从一个实例晋升到另一个实例）后续可能推出。参见[基于 Git 的晋升](/administer/environments/git-based-promotion/)。
 
-### Provider
+### 提供方
 
-A provider holds the details n8n uses to connect and authenticate to a Git host, such as an access token or an SSH key. Several environments can use the same provider. The Git provider type you choose decides which extra features you get, such as listing the repositories and branches the provider can access.
+提供方（provider）保存 n8n 连接和认证 Git 托管服务所需的细节，例如访问令牌或 SSH 密钥。多个环境可以共用同一个提供方。你选择的 Git 提供方类型决定了你能获得哪些额外功能，例如列出该提供方可访问的仓库和分支。
 
-## Environments and Environments (Classic)
+## 环境与环境（Classic）
 
-n8n has two versions of this feature:
+n8n 有两个版本的这个功能：
 
-* **Environments** (these pages): in Preview, and available from n8n 2.47.0. Changes move between instances by promoting and applying.
-* [**Environments (Classic)**](/administer/use-source-control-and-environments/)**:** the current default. Changes move by pushing to and pulling from Git.
+* **环境**（即这些页面）：处于预览阶段，自 n8n 2.47.0 起可用。变更通过晋升和应用在实例之间流动。
+* [**环境（Classic）**](/administer/use-source-control-and-environments/)：当前默认版本。变更通过向 Git 推送和从 Git 拉取来流动。
 
-An instance uses one or the other. To compare them and switch, see [Upgrade from Environments (Classic)](/administer/environments/upgrade-from-environments-classic/).
+一个实例只能使用其中一种。要比较两者并进行切换，参见[从环境（Classic）升级](/administer/environments/upgrade-from-environments-classic/)。
 
-## In this section
+## 本节内容
 
-* [Plan your environments](/administer/environments/plan-your-environments/): choose how your instances and environments connect.
-* [Your first promotion](/administer/environments/first-promotion/): bring your work to a new target instance for the first time.
-* [Promote changes](/administer/environments/promote-changes/): send a project or the whole instance to an environment.
-* [Apply changes](/administer/environments/apply-changes/): bring changes from an environment into a project or the whole instance.
-* [Protect a production instance](/administer/environments/protect-a-production-instance/): limit changes in the UI on instances that only apply.
-* [Promotion reviews](/administer/environments/promotion-reviews/): approve promoted changes before they reach the environment's branch.
-* [Promotion permissions](/administer/environments/promotion-permissions/): who can promote, apply, and approve changes, and the promotion scopes you can assign to project roles.
-* [Git-based promotion](/administer/environments/git-based-promotion/): how environments use Git, and the supported Git providers.
-* [Known limitations](/administer/environments/known-limitations/): what Environments don't support yet, and workarounds.
-* [Upgrade from Environments (Classic)](/administer/environments/upgrade-from-environments-classic/): compare the two versions, migrate your instances, and switch back.
+* [规划你的环境](/administer/environments/plan-your-environments/)：选择实例与环境之间如何连接。
+* [你的第一次晋升](/administer/environments/first-promotion/)：第一次把你的工作带到新的目标实例。
+* [晋升变更](/administer/environments/promote-changes/)：把一个项目或整个实例发送到一个环境。
+* [应用变更](/administer/environments/apply-changes/)：把变更从环境带入一个项目或整个实例。
+* [保护生产实例](/administer/environments/protect-a-production-instance/)：限制只在应用端使用的实例上于 UI 中进行的修改。
+* [晋升审查](/administer/environments/promotion-reviews/)：在被晋升的变更到达环境分支之前进行批准。
+* [晋升权限](/administer/environments/promotion-permissions/)：谁可以晋升、应用和批准变更，以及可以分配给项目角色的晋升范围。
+* [基于 Git 的晋升](/administer/environments/git-based-promotion/)：环境如何使用 Git，以及支持的 Git 提供方。
+* [已知限制](/administer/environments/known-limitations/)：环境尚未支持的功能及变通办法。
+* [从环境（Classic）升级](/administer/environments/upgrade-from-environments-classic/)：比较两个版本、迁移你的实例，以及切换回去。
 
-## Related resources
+## 相关资源
 
 * [Administer](/administer/readme/)
-* [Set permissions and roles](/administer/manage-users-and-access/set-permissions-and-roles-rbac/)
-* [n8n packages](/build/manage-workflows/n8n-packages/)
-
+* [设置权限与角色](/administer/manage-users-and-access/set-permissions-and-roles-rbac/)
+* [n8n 包](/build/manage-workflows/n8n-packages/)

@@ -1,86 +1,85 @@
 ---
-title: "Use personal credentials in projects"
-description: "Use your personal credentials in team projects, and understand who can view, use, and edit a credential and who a workflow run acts as."
+title: "在项目中使用个人凭据"
+description: "在团队项目中使用你的个人凭据，并了解谁能查看、使用和编辑凭据，以及一次工作流运行以谁的身份执行。"
 ---
 
 
-Use your personal credentials in team projects, and understand who can view, use, and edit a credential and who a workflow run acts as.
+在团队项目中使用你的个人凭据，并了解谁能查看、使用和编辑凭据，以及一次工作流运行以谁的身份执行。
 
-You can use your personal credentials in any team project you're a member of without sharing them. Only you and people you share them with can run workflows with them.
+你可以在自己加入的任何团队项目中使用个人凭据，无需共享。只有你和被你共享过的人能用它们运行工作流。
 
-This page explains the levels of credential access, how personal credentials behave in team projects, what teammates see when a workflow uses someone else's credential, and who a workflow run acts as. To give other people or projects access to a credential, refer to [Share credentials securely](/administer/manage-credentials/share-credentials-securely/).
+本页介绍凭据访问的层级、个人凭据在团队项目中的行为、工作流使用他人凭据时队友看到什么，以及一次运行以谁的身份执行。要把凭据开放给其他人或项目，参考[安全地共享凭据](/administer/manage-credentials/share-credentials-securely/)。
 
-## Key terms
+## 关键术语
 
-* **Personal credential:** a credential in your personal space, or a credential someone shared directly with you.
-* **Project credential:** a credential that a team project holds, either because someone created it in the project or because someone shared it with the project.
-* **Acting user:** the person a workflow run acts as. For a manual run, it's the person who selected **Execute**. For a triggered run (schedule, webhook, app event, and so on), it's the person who last published the workflow.
+* **个人凭据**：你个人空间中的凭据，或被他人直接共享给你的凭据。
+* **项目凭据**：团队项目持有的凭据，可能是因为有人在项目里创建了它，也可能是因为有人把它共享给了项目。
+* **执行身份用户**（acting user）：一次工作流运行以谁的身份执行。手动运行时，是选择**执行**的那个人；触发运行（定时、Webhook、应用事件等）时，是最后发布该工作流的人。
 
-## Levels of credential access
+## 凭据访问的层级
 
-The credential's **Sharing** tab shows two levels of access:
+凭据的**共享**标签页显示两个访问层级：
 
-| Access level | What you can do                                                                                |
+| 访问层级     | 你能做什么                                                                                |
 | ------------ | ---------------------------------------------------------------------------------------------- |
-| **Can view** | See that the credential exists and where it's used. You can't run or publish anything with it. |
-| **Can use**  | Run and publish workflows with the credential. You can't see or change its details.            |
+| **可查看** | 看到该凭据存在以及它被用在哪里。你不能用它运行或发布任何东西。 |
+| **可使用**  | 用该凭据运行和发布工作流。你无法查看或更改其详情。            |
 
-When you share a credential with a person, n8n gives them the **Can use** role. To see and change its details, you need to own the credential, or have an [instance role](/administer/manage-users-and-access/set-permissions-and-roles-rbac/understand-instance-roles/) that lets you edit all credentials. For credentials a team project holds, your [project role](/administer/manage-users-and-access/set-permissions-and-roles-rbac/understand-project-roles/) decides your access.
+把凭据共享给一个人时，n8n 会给他**可使用**角色。要查看和修改凭据详情，你需要拥有该凭据，或拥有允许编辑所有凭据的[实例角色](/administer/manage-users-and-access/set-permissions-and-roles-rbac/understand-instance-roles/)。对于团队项目持有的凭据，你的[项目角色](/administer/manage-users-and-access/set-permissions-and-roles-rbac/understand-project-roles/)决定你的访问权限。
 
-## Use personal credentials in team projects
+## 在团队项目中使用个人凭据
 
-You can select your own personal credentials in the workflows of any team project you're a member of. You don't need to share the credential with the project first.
+你可以在自己加入的任何团队项目的工作流中选择自己的个人凭据，无需先把凭据共享给项目。
 
-When you open the credential selector on a node, n8n groups the credentials you can select:
+在节点上打开凭据选择器时，n8n 会把你可选的凭据分组：
 
-* **Available to you:** your personal credentials.
-* **Available in** *project name*: credentials the project holds, and credentials available to everyone on the instance.
+* **可供你使用**：你的个人凭据。
+* **在 *项目名称* 中可用**：该项目持有的凭据，以及实例上所有人可用的凭据。
 
-In your personal space, the second group is **Available to everyone** instead.
+在个人空间里，第二组的名称是**所有人可用**。
 
-Only you and people you share the credential with directly can run workflows with your personal credential in that project. Other project members can see that the workflow uses it, but they can't run or publish the workflow with it. To let the whole project use the credential, [share it with the project](/administer/manage-credentials/share-credentials-securely/#share-a-credential).
+只有你和被你直接共享过该凭据的人，才能在该项目中用你的个人凭据运行工作流。其他项目成员能看到工作流用了它，但不能用它运行或发布工作流。要让整个项目都能使用该凭据，请[把它共享给项目](/administer/manage-credentials/share-credentials-securely/#share-a-credential)。
 
 :::note
-**Agents use project credentials only**
+**智能体只能使用项目凭据**
 
-Agents, including AI agents and the Slack and Microsoft Teams integrations, don't offer personal credentials yet. They can only use credentials the project holds.
+各类智能体，包括 AI 智能体以及 Slack 和 Microsoft Teams 集成，暂不支持个人凭据。它们只能使用项目持有的凭据。
 :::
 
-## What teammates see when a workflow uses your credential
+## 工作流使用你的凭据时队友看到什么
 
-Teammates who can't use your credential see its name and owner on the node, for example **Jane's Slack account**. n8n disables **Execute** and **Publish** for them.
+无法使用你的凭据的队友，会在节点上看到它的名称和所有者，例如**Jane 的 Slack 账户**。对他们，n8n 会禁用**执行**和**发布**。
 
-To run the workflow, they can switch the node to their own credential, or ask you to share yours.
+要运行工作流，他们可以把节点切换成自己的凭据，或请你共享你的凭据。
 
-## Who a workflow run acts as
+## 一次工作流运行以谁的身份执行
 
-Every run acts as a person, and that person must be able to use the credentials the workflow needs.
+每一次运行都以某个人的身份执行，而这个人必须能够使用工作流所需的凭据。
 
-* **Manual runs** act as the person who runs the workflow. That person must be able to use every credential in the workflow that the workflow's project doesn't hold.
-* **Triggered runs** of a published workflow act as the person who last published it.
+* **手动运行**以运行工作流的那个人为执行身份。这个人必须能够使用工作流中其所属项目不持有的每一个凭据。
+* **触发运行**（已发布工作流）以最后发布它的人为执行身份。
 
-Credentials the project holds work for every run in that project. They keep working on a schedule even if the publisher's own access changes later.
+项目持有的凭据在该项目中的每一次运行都可用。即使发布者本人的访问权限日后发生变化，它们也能在定时任务中继续工作。
 
-You can't publish a workflow that uses a credential you can't use. The publish check names the credential that blocks it. If a workflow lost its publisher, for example because the publisher's account was deleted, republish it so it runs as you. Refer to [Save and publish workflows](/build/understand-workflows/save-and-publish-workflows/) for how publishing works.
+你无法发布一个使用了你无权使用的凭据的工作流。发布检查会指出阻塞它的凭据。如果一个工作流失去了发布者（例如发布者的账户被删除），请重新发布一次，让它以你的身份运行。发布机制详见[保存并发布工作流](/build/understand-workflows/save-and-publish-workflows/)。
 
-## Credential access for Owners and Admins
+## 所有者和管理员的凭据访问
 
-Instance Owners and Admins can view and share every credential on the instance. Their access to use a credential depends on where the workflow lives:
+实例所有者（Owners）和管理员（Admins）可以查看并共享实例上的所有凭据。他们能否使用某个凭据，取决于工作流所在的位置：
 
-* **In their own personal space:** Owners and Admins can use any credential. The credential's **Sharing** tab shows **Can use in personal space** for their personal space.
-* **In team projects:** their instance role doesn't let them use a member's personal credential that nobody shared with the project. They can see the credential on the node, but they can't run with it.
+* **在他们自己的个人空间中**：所有者和管理员可以使用任何凭据。该凭据的**共享**标签页会为他们的个人空间显示**在个人空间中可使用**。
+* **在团队项目中**：他们的实例角色不允许他们使用无人共享给项目的成员个人凭据。他们能在节点上看到该凭据，但不能用它运行。
 
-## Execution data from credentials you can't use
+## 你无权使用的凭据的执行数据
 
-If an execution used a credential you can't use, n8n hides its data from you. You still see the execution's status and timing. This includes data that came back from a sub-workflow that used the credential, even when the parent workflow doesn't use it itself. The same rules apply to executions you read through the public API or the n8n MCP server.
+如果某次执行使用了你无权使用的凭据，n8n 会对你隐藏它的数据。你仍能看到该执行的状态和计时。这包括来自一个使用了该凭据的子工作流的数据，即使父工作流本身没有使用它。通过公共 API 或 n8n MCP 服务器读取执行记录时，同样适用这些规则。
 
-## Related resources
+## 相关资源
 
-* [Manage credentials](/administer/manage-credentials/)
-* [Share credentials securely](/administer/manage-credentials/share-credentials-securely/)
-* [End-user credentials](/administer/manage-credentials/end-user-credentials/)
-* [Credential overwrites](/administer/manage-credentials/credential-overwrites/)
-* [Use external secret stores](/administer/manage-credentials/use-external-secret-stores/)
-* [Automatic OAuth client registration](/administer/manage-credentials/automatic-oauth-client-registration/)
-* [Organize work in projects](/administer/manage-users-and-access/organize-work-in-projects/)
-
+* [管理凭据](/administer/manage-credentials/)
+* [安全地共享凭据](/administer/manage-credentials/share-credentials-securely/)
+* [终端用户凭据](/administer/manage-credentials/end-user-credentials/)
+* [凭据覆盖](/administer/manage-credentials/credential-overwrites/)
+* [使用外部密钥存储](/administer/manage-credentials/use-external-secret-stores/)
+* [自动 OAuth 客户端注册](/administer/manage-credentials/automatic-oauth-client-registration/)
+* [在项目中组织工作](/administer/manage-users-and-access/organize-work-in-projects/)

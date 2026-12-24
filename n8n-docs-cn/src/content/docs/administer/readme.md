@@ -1,58 +1,57 @@
 ---
-title: "Administer"
-description: "Secure, manage, and operate your n8n instance."
+title: "管理运维"
+description: "保护、管理和运营你的 n8n 实例。"
 ---
 
 
-Secure, manage, and operate your n8n instance.
+保护、管理和运营你的 n8n 实例。
 
-Administer n8n by controlling access, securing credentials, managing changes, and monitoring activity.
+通过控制访问、保护凭据、管理变更和监控活动来管理 n8n。
 
-This section helps you run n8n securely and reliably as usage grows.
+本节帮助你在使用量增长时安全、可靠地运行 n8n。
 
 :::note
-Enterprise teams often spend more time in this section. For a guided path through Enterprise setup, see the [Enterprise Hub](/enterprise-hub/). SSO, directory integration, change control, and centralized logging become more important at scale. Many features covered here, including user management basics, credential security, and operational monitoring, are also useful outside Enterprise.
+企业版团队通常会更频繁地使用本节内容。如需企业版设置的引导式路径，参见 [Enterprise Hub](/enterprise-hub/)。随着规模扩大，SSO、目录集成、变更控制和集中式日志会变得更加重要。本节涵盖的许多功能，包括用户管理基础、凭据安全和运维监控，在企业版之外同样有用。
 :::
 
-Before you plan an upgrade or check whether a feature applies to your instance, see [Understand feature availability](/administer/understand-feature-availability/). The page explains Preview, GA, deprecated, and removed status, Enterprise readiness, n8n versioning, and plan and platform limits.
+在你计划升级、或确认某个功能是否适用于你的实例之前，请参见 [了解功能可用性](/administer/understand-feature-availability/)。该页面解释了 Preview、GA、deprecated 和 removed 状态、企业版就绪度、n8n 版本规则，以及套餐与平台限制。
 
-### A typical administration workflow
+### 典型的管理流程
 
-**Step 1**
-
-
-### Control access
-
-Decide who can sign in, what they can do, and how you organize work. Start with [Manage users and access](/administer/manage-users-and-access/).
-
-**Step 2**
+**第 1 步**
 
 
-### Protect secrets
+### 控制访问
 
-Store and share credentials safely. Use [Manage credentials](/administer/manage-credentials/) to reduce secret sprawl.
+决定谁能登录、他们能做什么，以及你如何组织工作。从 [管理用户与访问权限](/administer/manage-users-and-access/)开始。
 
-**Step 3**
-
-
-### Move changes safely
-
-Use Git-backed workflows to promote changes between environments. See [Use source control and environments](/administer/use-source-control-and-environments/).
-
-**Step 4**
+**第 2 步**
 
 
-### Monitor activity
+### 保护机密信息
 
-Track usage and send signals to your logging tools. Use [Observe and log](/administer/observe-and-log/) to improve visibility.
+安全地存储和共享凭据。使用[管理凭据](/administer/manage-credentials/)来减少机密信息的散落。
 
-## In this section
+**第 3 步**
 
-* [Understand feature availability](/administer/understand-feature-availability/): what Preview, GA, deprecated, and removed mean, how n8n versioning works, and how plan and platform limits apply.
-* [Manage users and access](/administer/manage-users-and-access/): control who can sign in, what they can do, and how you organize work in projects.
-* [Set policies and limits](/administer/policies-and-limits/): control access to node and credential types and limit workflow executions.
-* [Environments](/administer/environments/): move workflows and what they use from development to production.
-* [Environments (Classic)](/administer/use-source-control-and-environments/): use Git-backed source control to move work between n8n instances.
-* [Manage credentials](/administer/manage-credentials/): store and share the authentication details your workflows need without spreading secrets.
-* [Observe and log](/administer/observe-and-log/): track usage across your instance and send events to your own logging tools.
 
+### 安全地迁移变更
+
+使用基于 Git 的工作流在环境之间推进变更。参见 [使用源码管理与环境](/administer/use-source-control-and-environments/)。
+
+**第 4 步**
+
+
+### 监控活动
+
+跟踪使用情况，并把信号发送到你的日志工具。使用[观测与日志](/administer/observe-and-log/)来提升可见性。
+
+## 本节内容
+
+* [了解功能可用性](/administer/understand-feature-availability/)：Preview、GA、deprecated 和 removed 各是什么意思，n8n 版本规则如何运作，以及套餐与平台限制如何生效。
+* [管理用户与访问权限](/administer/manage-users-and-access/)：控制谁能登录、他们能做什么，以及你如何在项目中组织工作。
+* [设置策略与限制](/administer/policies-and-limits/)：控制对节点与凭据类型的访问，并限制工作流执行。
+* [环境](/administer/environments/)：把工作流及其依赖从开发环境迁移到生产环境。
+* [环境（经典版）](/administer/use-source-control-and-environments/)：使用基于 Git 的源码管理在 n8n 实例之间迁移工作。
+* [管理凭据](/administer/manage-credentials/)：存储并共享工作流所需的认证信息，同时避免机密信息四处散落。
+* [观测与日志](/administer/observe-and-log/)：跟踪整个实例的使用情况，并把事件发送到你自己的日志工具。

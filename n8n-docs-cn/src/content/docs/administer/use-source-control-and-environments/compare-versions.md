@@ -1,100 +1,99 @@
 ---
-title: "Compare versions"
-description: "Use workflow diffs to compare local and remote changes"
+title: "比较版本"
+description: "使用工作流差异（diff）比较本地与远程的更改"
 ---
 
 
-Use workflow diffs to compare local and remote changes
+使用工作流差异（diff）比较本地与远程的更改
 
-Workflow diffs allow you to visually compare changes between the workflow you have on an instance and the most recent version saved in your connected Git repository. This helps you understand the exact changes to the workflow before you decide to either push or pull it across different environments.
+工作流差异（workflow diff）让你可以直观比较实例上的工作流与已连接 Git 仓库中最新保存版本之间的更改。这能帮你在决定推送或拉取、跨环境迁移之前，确切了解工作流的改动。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Environments (Classic) are available on:
+环境（经典版）可用于：
 
-* **n8n Cloud:** Enterprise
-* **Self-hosted:** Business, Enterprise
+* **n8n Cloud**：企业版
+* **自托管**：Business、企业版
 
-Environments (Classic) are available from n8n 1.1.0.
+环境（经典版）自 n8n 1.1.0 起可用。
 :::
 
 :::note
-**New version available**
+**新版本已推出**
 
-These pages cover Environments (Classic). For the new version, see [Environments](/administer/environments/). Environments are available on n8n Cloud Enterprise and self-hosted Enterprise from n8n 2.47.0. Environments are in Preview and may change in future releases. To compare the versions and upgrade an instance, see [Upgrade from Environments (Classic)](/administer/environments/upgrade-from-environments-classic/).
+这些页面介绍的是环境（经典版）。新版本参见 [环境](/administer/environments/)。环境自 n8n 2.47.0 起在 n8n Cloud 企业版和自托管企业版上可用。环境目前处于 Preview 阶段，未来版本可能变化。要对比两个版本并升级实例，参见 [从环境（经典版）升级](/administer/environments/upgrade-from-environments-classic/)。
 :::
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Workflow diffs are available on:
+工作流差异可用于：
 
-* **n8n Cloud:** Enterprise
-* **Self-hosted:** Business, Enterprise
+* **n8n Cloud**：企业版
+* **自托管**：Business、企业版
 
-Workflow diffs are only available when you [enable the environments features](/administer/use-source-control-and-environments/set-up-source-control/) on an instance.
+只有在你[为实例启用了环境功能](/administer/use-source-control-and-environments/set-up-source-control/)时，工作流差异才可用。
 :::
 
-## Accessing workflow diffs <a id="accessing-workflow-diffs"></a>
+## 访问工作流差异 <a id="accessing-workflow-diffs"></a>
 
-You can access workflow diffs from two locations:
+你可以从两个位置访问工作流差异：
 
-1. **When pushing changes**: Click the workflow diff icon in the commit modal alongside the workflow you want to review
-2. **When pulling changes**: Click the workflow diff icon in the modified changes modal alongside the workflow you want to review
+1. **推送更改时**：在提交弹窗中，点击要审查的工作流旁边的工作流差异图标
+2. **拉取更改时**：在修改内容弹窗中，点击要审查的工作流旁边的工作流差异图标
 
-## Understanding the workflow diff view <a id="understanding-the-workflow-diff-view"></a>
+## 理解工作流差异视图 <a id="understanding-the-workflow-diff-view"></a>
 
-When you open a workflow diff, n8n displays two workflows stacked vertically:
+打开工作流差异时，n8n 会上下堆叠显示两个工作流：
 
-### When pushing <a id="when-pushing"></a>
+### 推送时 <a id="when-pushing"></a>
 
-* **Top panel** (Remote branch): Latest version in your Git repository
-* **Bottom panel** (Local): Current locally saved version of the workflow
+* **上面板**（远程分支）：Git 仓库中的最新版本
+* **下面板**（本地）：工作流当前的本地保存版本
 
-### When pulling <a id="when-pulling"></a>
+### 拉取时 <a id="when-pulling"></a>
 
-* **Top panel** (Local): Current version on your n8n instance
-* **Bottom panel** (Remote branch): Version you're pulling from the Git repository
+* **上面板**（本地）：你的 n8n 实例上的当前版本
+* **下面板**（远程分支）：你正从 Git 仓库拉取的版本
 
-In both cases, the top panel always displays the workflow that will update with changes.
+两种情况下，上面板显示的都是将要被更新的一方。
 
-The diff view highlights three types of changes:
+差异视图会用三种颜色标出更改：
 
-* **Added nodes and connectors**: New node additions or connectors will show as green along with an "N" icon
-* **Modified nodes and connectors**: Modifications to existing nodes or connectors will show as orange along with a "M" icon
-* **Deleted nodes and connectors**: Node or connector deletions will show as red along with a "D" icon
+* **新增的节点与连线**：新增的节点或连线显示为绿色，并带一个 "N" 图标
+* **修改的节点与连线**：对已有节点或连线的修改显示为橙色，并带一个 "M" 图标
+* **删除的节点与连线**：节点或连线的删除显示为红色，并带一个 "D" 图标
 
-## Reviewing node changes <a id="reviewing-node-changes"></a>
+## 审查节点更改 <a id="reviewing-node-changes"></a>
 
-For modified nodes, you can also compare the specific changes. Click modified nodes to show a JSON diff of the changes. You can review the exact configuration for that node before and after the given change.
+对于被修改的节点，你还可以对比具体的更改。点击被修改的节点可以查看更改的 JSON diff，在变更前后逐项审查该节点的确切配置。
 
-## Viewing the summary of changes <a id="viewing-the-summary-of-changes"></a>
+## 查看更改摘要 <a id="viewing-the-summary-of-changes"></a>
 
-In the top-right corner, the **changes** button shows the number of changes. This represents the total number of changes across node and node connectors, as well as general workflow settings updates.
+右上角的 **changes** 按钮会显示更改数量。它表示节点和节点连线上的更改总数，以及工作流常规设置更新的数量。
 
-## Navigating through each change <a id="navigating-through-each-change"></a>
+## 在各项更改之间导航 <a id="navigating-through-each-change"></a>
 
-You can use the **next** and **previous** arrows in the upper-right corner to cycle through your changes in a logical order. Use the **back** button in the top-left corner to return to the commit or pull modal to select a different workflow to review changes on.
+你可以使用右上角的 **next** 和 **previous** 箭头按合理顺序循环查看各项更改。使用左上角的 **back** 按钮可以返回提交或拉取弹窗，另选一个工作流来审查更改。
 
-## Who can use workflow diffs <a id="who-can-use-workflow-diffs"></a>
+## 谁可以使用工作流差异 <a id="who-can-use-workflow-diffs"></a>
 
-Only users who can push or pull commits for an instance can access workflow diffs:
+只有能为实例推送或拉取提交的用户才能访问工作流差异：
 
-* instance owners
-* instance admins
-* project admins
+* 实例所有者
+* 实例管理员
+* 项目管理员
 
-## Related resources
+## 相关资源
 
-* [Use source control and environments](/administer/use-source-control-and-environments/)
-* [Understand source control](/administer/use-source-control-and-environments/understand-source-control/)
-* [Work with environments](/administer/use-source-control-and-environments/work-with-environments/)
-* [Use Git in n8n](/administer/use-source-control-and-environments/use-git-in-n8n/)
-* [Choose branching patterns](/administer/use-source-control-and-environments/choose-branching-patterns/)
-* [Set up source control](/administer/use-source-control-and-environments/set-up-source-control/)
-* [Push and pull changes](/administer/use-source-control-and-environments/push-and-pull-changes/)
-* [Move work between environments](/administer/use-source-control-and-environments/move-work-between-environments/)
-* [Use environments programmatically with the public API](/administer/use-source-control-and-environments/use-environments-via-api/)
-* [Tutorial: Create environments with source control](/administer/use-source-control-and-environments/tutorial-create-environments-with-source-control/)
-
+* [使用源码管理与环境](/administer/use-source-control-and-environments/)
+* [了解源码管理](/administer/use-source-control-and-environments/understand-source-control/)
+* [使用环境](/administer/use-source-control-and-environments/work-with-environments/)
+* [在 n8n 中使用 Git](/administer/use-source-control-and-environments/use-git-in-n8n/)
+* [选择分支模式](/administer/use-source-control-and-environments/choose-branching-patterns/)
+* [设置源码管理](/administer/use-source-control-and-environments/set-up-source-control/)
+* [推送与拉取更改](/administer/use-source-control-and-environments/push-and-pull-changes/)
+* [在环境之间迁移工作](/administer/use-source-control-and-environments/move-work-between-environments/)
+* [通过 public API 以编程方式使用环境](/administer/use-source-control-and-environments/use-environments-via-api/)
+* [教程：使用源码管理创建环境](/administer/use-source-control-and-environments/tutorial-create-environments-with-source-control/)

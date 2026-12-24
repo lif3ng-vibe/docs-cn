@@ -1,55 +1,54 @@
 ---
-title: "Set up user management"
-description: "Set up user management on n8n Cloud or on a self-hosted n8n instance."
+title: "设置用户管理"
+description: "在 n8n Cloud 或自托管 n8n 实例上设置用户管理。"
 ---
 
 
-Set up user management on n8n Cloud or on a self-hosted n8n instance.
+在 n8n Cloud 或自托管 n8n 实例上设置用户管理。
 
-Set up user management to create accounts for the people who work in your n8n instance. The steps depend on whether you use n8n Cloud or self-host n8n.
+设置用户管理，为在你的 n8n 实例中工作的人创建账户。具体步骤取决于你使用 n8n Cloud 还是自托管 n8n。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-User management, including adding and removing users, is available on:
+用户管理（包括添加和移除用户）在以下套餐可用：
 
-* **n8n Cloud:** Starter, Pro, Enterprise
-* **Self-hosted:** Community, Registered Community, Business, Enterprise
+* **n8n Cloud：**Starter、Pro、企业版
+* **自托管：**社区版、注册社区版、Business、企业版
   :::
 
-## Set up user management on n8n Cloud <a id="set-up-user-management-on-n8n-cloud"></a>
+## 在 n8n Cloud 上设置用户管理 <a id="set-up-user-management-on-n8n-cloud"></a>
 
 :::caution
-**Irreversible upgrade**
+**不可逆的升级**
 
-Once you upgrade your n8n Cloud instance to an n8n version with user management, you can't downgrade your version.
+一旦你把 n8n Cloud 实例升级到带用户管理的 n8n 版本，就无法再降级版本。
 :::
 
-### Step one: In-app setup <a id="step-one-in-app-setup"></a>
+### 第一步：应用内设置 <a id="step-one-in-app-setup"></a>
 
-When you set up user management for the first time, you create an owner account.
+首次设置用户管理时，你会创建一个所有者（owner）账户。
 
-1. Open n8n. The app displays a signup screen.
-2. Enter your details. Your password must be at least eight characters, including at least one number and one capital letter.
-3. Click **Next**. n8n logs you in with your new owner account.
+1. 打开 n8n。应用会显示注册界面。
+2. 输入你的信息。密码至少 8 个字符，并且至少包含一个数字和一个大写字母。
+3. 点击**下一步**。n8n 会用你的新所有者账户为你登录。
 
-You can now invite other people to your n8n instance.
+现在你可以邀请其他人加入你的 n8n 实例了。
 
-### Step two: Invite users <a id="step-two-invite-users"></a>
+### 第二步：邀请用户 <a id="step-two-invite-users"></a>
 
-1. Sign in to your n8n instance with an account that has the **Owner** or **Admin** instance role, or a custom instance role with the **Members** > **Manage** permission. On n8n Cloud, if you're in the n8n Cloud console, select **Open instance** on the **Overview** page.
-2. Select **Instance settings** at the bottom of the left menu.
-3. Select **Users** to go to the **Users** page.
-4. Select **Invite**.
-5. Enter the new user's email address.
-6. Select **Invite user**. n8n sends an email with a link for the new user to join.
+1. 使用拥有 **Owner** 或 **Admin** 实例角色、或拥有**成员** > **管理**权限的自定义实例角色的账户登录你的 n8n 实例。在 n8n Cloud 上，如果你正在 n8n Cloud 控制台里，请在**概览**页面选择**打开实例**。
+2. 在左侧菜单底部选择**实例设置**。
+3. 选择**用户**，进入**用户**页面。
+4. 选择**邀请**。
+5. 输入新用户的电子邮件地址。
+6. 选择**邀请用户**。n8n 会发送一封带有加入链接的邮件给新用户。
 
-## Set up user management on self-hosted n8n <a id="set-up-user-management-on-self-hosted-n8n"></a>
+## 在自托管的 n8n 上设置用户管理 <a id="set-up-user-management-on-self-hosted-n8n"></a>
 
-Self-hosted instances need extra configuration before you can invite users. Follow [Configure self-hosted n8n for user management](/deploy/host-n8n/configure-n8n/user-management/) to configure your instance and start inviting users.
+自托管实例需要额外配置才能邀请用户。请按照[为用户管理配置自托管 n8n](/deploy/host-n8n/configure-n8n/user-management/)配置你的实例并开始邀请用户。
 
-## Related resources
+## 相关资源
 
-* [Manage users](/administer/manage-users-and-access/manage-users/)
-* [Add and remove users](/administer/manage-users-and-access/manage-users/add-and-remove-users/)
-
+* [管理用户](/administer/manage-users-and-access/manage-users/)
+* [添加和移除用户](/administer/manage-users-and-access/manage-users/add-and-remove-users/)

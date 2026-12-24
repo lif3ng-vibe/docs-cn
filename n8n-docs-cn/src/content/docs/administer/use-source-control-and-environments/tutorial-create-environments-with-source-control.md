@@ -1,177 +1,177 @@
 ---
-title: "Tutorial: Create environments with source control"
-description: "How to use n8n's source control feature to create environments."
+title: "教程：使用源码管理创建环境"
+description: "如何使用 n8n 的源码管理功能创建环境。"
 ---
 
 
-How to use n8n's source control feature to create environments.
+如何使用 n8n 的源码管理功能创建环境。
 
-This tutorial walks through the process of setting up environments end-to-end. You'll create two environments: development and production. It uses GitHub as the Git provider. The process is similar for other providers.
+本教程端到端地讲解搭建环境的过程。你会创建两个环境：开发环境和生产环境。教程使用 GitHub 作为 Git 提供方，其他提供方的流程类似。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Environments (Classic) are available on:
+环境（经典版）可用于：
 
-* **n8n Cloud:** Enterprise
-* **Self-hosted:** Business, Enterprise
+* **n8n Cloud**：企业版
+* **自托管**：Business、企业版
 
-Environments (Classic) are available from n8n 1.1.0.
+环境（经典版）自 n8n 1.1.0 起可用。
 
-* You must be an n8n instance owner or instance admin to enable and configure source control.
-* Instance owners and instance admins can push changes to and pull changes from the connected repository.
-* Project admins can push changes to the connected repository. They can't pull changes from the repository.
+* 你必须是 n8n 实例所有者或实例管理员才能启用和配置源码管理。
+* 实例所有者和实例管理员可以向已连接的仓库推送更改、从仓库拉取更改。
+* 项目管理员可以向已连接的仓库推送更改，但不能从仓库拉取更改。
   :::
 
 :::note
-**New version available**
+**新版本已推出**
 
-These pages cover Environments (Classic). For the new version, see [Environments](/administer/environments/). Environments are available on n8n Cloud Enterprise and self-hosted Enterprise from n8n 2.47.0. Environments are in Preview and may change in future releases. To compare the versions and upgrade an instance, see [Upgrade from Environments (Classic)](/administer/environments/upgrade-from-environments-classic/).
+这些页面介绍的是环境（经典版）。新版本参见 [环境](/administer/environments/)。环境自 n8n 2.47.0 起在 n8n Cloud 企业版和自托管企业版上可用。环境目前处于 Preview 阶段，未来版本可能变化。要对比两个版本并升级实例，参见 [从环境（经典版）升级](/administer/environments/upgrade-from-environments-classic/)。
 :::
 
-n8n has built its environments feature on top of Git, a version control software. You link an n8n instance to a Git branch, and use a push-pull pattern to move work between environments. You should have some understanding of environments and Git. If you need more information on these topics, refer to:
+n8n 的环境功能构建在版本控制软件 Git 之上。你把一个 n8n 实例连接到一个 Git 分支，并使用推送-拉取模式在环境之间迁移工作。你应该对环境与 Git 有一些了解。如果需要更多信息，参见：
 
-* [Environments in n8n](/administer/use-source-control-and-environments/work-with-environments/): the purpose of environments, and how they work in n8n.
-* [Git and n8n](/administer/use-source-control-and-environments/use-git-in-n8n/): Git concepts and source control in n8n.
+* [n8n 中的环境](/administer/use-source-control-and-environments/work-with-environments/)：环境的用途，以及它在 n8n 中的运作方式。
+* [Git 与 n8n](/administer/use-source-control-and-environments/use-git-in-n8n/)：Git 概念与 n8n 中的源码管理。
 
-## Choose your source control pattern <a id="choose-your-source-control-pattern"></a>
+## 选择你的源码管理模式 <a id="choose-your-source-control-pattern"></a>
 
-Before setting up source control and environments, you need to plan your environments, and how they relate to Git branches. n8n supports different [Branch patterns](/administer/use-source-control-and-environments/choose-branching-patterns/). For environments, you need to choose between two patterns: multi-instance, multi-branch, or multi-instance, single-branch. This tutorial covers both patterns.
+在设置源码管理和环境之前，你需要规划你的环境，以及它们与 Git 分支的对应关系。n8n 支持多种[分支模式](/administer/use-source-control-and-environments/choose-branching-patterns/)。就环境而言，你需要在两种模式之间做出选择：多实例多分支，或多实例单分支。本教程两种都会讲到。
 
 :::note
-**Recommendation: don't push and pull to the same n8n instance**
+**建议：不要向同一个 n8n 实例既推送又拉取**
 
-You can push work from an instance to a branch, and pull to the same instance. n8n doesn't recommend this. To reduce the risk of merge conflicts and overwriting work, try to create a process where work goes in one direction: either to Git, or from Git, but not both.
+你可以把工作从实例推送到分支，再拉取到同一个实例。n8n 不建议这样做。为了降低合并冲突和覆盖工作的风险，请尽量建立工作单向流动的流程：要么只流向 Git，要么只来自 Git，不要两者兼有。
 :::
 
-### Multiple instances, multiple branches <a id="multiple-instances-multiple-branches"></a>
+### 多实例、多分支 <a id="multiple-instances-multiple-branches"></a>
 
-![Development n8n instance linked to a development branch and production instance linked to a production branch](/img/Wx0aS5wbmc-vc-multi-multi.png)
+![开发 n8n 实例连接到开发分支，生产实例连接到生产分支](/img/Wx0aS5wbmc-vc-multi-multi.png)
 
-The advantages of this pattern are:
+这种模式的优势：
 
-* An added safety layer to prevent changes getting into your production environment by mistake. You have to do a pull request in GitHub to copy work between environments.
-* It supports more than two instances.
+* 多了一层保护，避免变更误入生产环境。你必须先在 GitHub 上发起 pull request，才能在环境之间复制工作。
+* 支持两个以上的实例。
 
-The disadvantage is more manual steps to copy work between environments.
+缺点是在环境之间复制工作需要更多手动步骤。
 
-### Multiple instances, one branch <a id="multiple-instances-one-branch"></a>
+### 多实例、单分支 <a id="multiple-instances-one-branch"></a>
 
-![Development and production n8n instances both connected to the same Git branch](/img/1vbmUucG5n-vc-multi-one.png)
+![开发和生产两个 n8n 实例都连接到同一个 Git 分支](/img/1vbmUucG5n-vc-multi-one.png)
 
-The advantage of this pattern is that work is instantly available to other environments when you push from one instance.
+这种模式的优势是：当你从一个实例推送时，其他环境立刻就能拿到工作。
 
-The disadvantages are:
+缺点是：
 
-* If you push by mistake, there is a risk the work will make it into your production instance. If you [use a GitHub Action to automate pulls](/administer/use-source-control-and-environments/tutorial-create-environments-with-source-control/#optional-use-a-github-action-to-automate-pulls) to production, you must either use the multi-instance, multi-branch pattern, or be careful to never push work that you don't want in production.
-* Pushing and pulling to the same instance can cause data loss as changes are overridden when performing these actions. You should set up processes to ensure content flows in one direction.
+* 如果误推送，工作有可能进入你的生产实例。如果你[使用 GitHub Action 自动拉取](/administer/use-source-control-and-environments/tutorial-create-environments-with-source-control/#optional-use-a-github-action-to-automate-pulls)到生产环境，就必须使用多实例多分支模式，或者格外小心，绝不推送不想进入生产的工作。
+* 对同一个实例既推送又拉取可能导致数据丢失，因为执行这些操作时更改会被覆盖。你应该建立流程，确保内容单向流动。
 
-## Set up your repository <a id="set-up-your-repository"></a>
+## 搭建你的仓库 <a id="set-up-your-repository"></a>
 
-Once you've chosen your pattern, you need to set up your GitHub repository.
+选定模式之后，你需要搭建 GitHub 仓库。
 
-**Multi-branch**
-
-
-1. [Create a new repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository).
-   * Make sure the repository is private, unless you want your workflows, tags, and variable and credential stubs exposed to the internet.
-   * Create the new repository with a README so you can immediately create branches.
-2. Create one branch named `production` and another named `development`. Refer to [Creating and deleting branches within your repository](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-and-deleting-branches-within-your-repository) for guidance.
+**多分支**
 
 
-**Single-branch**
-
-[Create a new repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository).
-
-* Make sure the repository is private, unless you want your workflows, tags, and variable and credential stubs exposed to the internet.
-* Create the new repository with a README. This creates the `main` branch, which you'll connect to.
+1. [创建一个新仓库](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository)。
+   * 确保仓库是私有的，除非你想让自己的工作流、标签、变量存根和凭据存根暴露在互联网上。
+   * 创建仓库时附带 README，这样你就能立即创建分支。
+2. 创建一个名为 `production` 的分支和另一个名为 `development` 的分支。具体指引参见[在仓库中创建与删除分支](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-and-deleting-branches-within-your-repository)。
 
 
-## Connect your n8n instances to your repository <a id="connect-your-n8n-instances-to-your-repository"></a>
+**单分支**
 
-Create two n8n instances, one for development, one for production.
+[创建一个新仓库](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository)。
 
-### Configure Git in n8n <a id="configure-git-in-n8n"></a>
-
-1. Go to **Instance settings** > **Environments**.
-2. Choose your connection method:
-   * **SSH**: In **Git repository URL**, enter the SSH URL for your repository (for example, `git@github.com:username/repo.git`).
-   * **HTTPS**: In **Git repository URL** enter the HTTPS URL for your repository (for example, `https://github.com/username/repo.git`).
-3. Configure authentication based on your connection method:
-   * **For SSH**: n8n supports ED25519 and RSA public key algorithms. ED25519 is the default. Select **RSA** under **SSH Key** if your git host requires RSA. Copy the SSH key.
-   * **For HTTPS**: Enter your credentials:
-     * **Username**: Your Git provider username.
-     * **Token**: Your Personal Access Token (PAT) from your Git provider.
-
-### Set up a deploy key <a id="set-up-a-deploy-key"></a>
-
-Set up SSH access by creating a deploy key for the repository using the SSH key from n8n. The key must have write access. Refer to [GitHub | Managing deploy keys](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys) for guidance.
-
-### Connect n8n and configure your instance <a id="connect-n8n-and-configure-your-instance"></a>
-
-**Multi-branch**
+* 确保仓库是私有的，除非你想让自己的工作流、标签、变量存根和凭据存根暴露在互联网上。
+* 创建仓库时附带 README。这会创建 `main` 分支，你将连接到它。
 
 
-1. In **Instance settings** > **Environments** in n8n, select **Connect**. n8n connects to your Git repository.
-2. Under **Instance settings**, choose which branch you want to use for the current n8n instance. Connect the production branch to the production instance, and the development branch to the development instance.
-3. Production instance only: select **Protected instance** to prevent users editing workflows in this instance.
-4. Select **Save settings**.
+## 把你的 n8n 实例连接到仓库 <a id="connect-your-n8n-instances-to-your-repository"></a>
+
+创建两个 n8n 实例：一个用于开发，一个用于生产。
+
+### 在 n8n 中配置 Git <a id="configure-git-in-n8n"></a>
+
+1. 前往 **Instance settings**（实例设置）> **Environments**（环境）。
+2. 选择你的连接方式：
+   * **SSH**：在 **Git repository URL** 中输入你仓库的 SSH URL（例如 `git@github.com:username/repo.git`）。
+   * **HTTPS**：在 **Git repository URL** 中输入你仓库的 HTTPS URL（例如 `https://github.com/username/repo.git`）。
+3. 根据连接方式配置认证：
+   * **SSH**：n8n 支持 ED25519 和 RSA 公钥算法，默认使用 ED25519。如果你的 Git 托管平台要求 RSA，请在 **SSH Key** 下选择 **RSA**。复制这个 SSH 密钥。
+   * **HTTPS**：输入你的凭据：
+     * **Username**：你的 Git 提供方用户名。
+     * **Token**：来自你的 Git 提供方的个人访问令牌（PAT）。
+
+### 设置部署密钥 <a id="set-up-a-deploy-key"></a>
+
+使用来自 n8n 的 SSH 密钥为仓库创建一个部署密钥（deploy key），即可设置 SSH 访问。该密钥必须拥有写权限。具体指引参见 [GitHub | 管理部署密钥](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys)。
+
+### 连接 n8n 并配置实例 <a id="connect-n8n-and-configure-your-instance"></a>
+
+**多分支**
 
 
-**Single-branch**
+1. 在 n8n 的 **Instance settings** > **Environments** 中，选择 **Connect**。n8n 会连接到你的 Git 仓库。
+2. 在 **Instance settings** 下，选择当前 n8n 实例要使用的分支。把生产分支连接到生产实例，把开发分支连接到开发实例。
+3. 仅生产实例：选择 **Protected instance**，防止用户在此实例中编辑工作流。
+4. 选择 **Save settings**。
 
 
-1. In **Instance settings** > **Environments** in n8n, select **Connect**.
-2. Under **Instance settings**, select the main branch.
-3. Production instance only: select **Protected instance** to prevent users editing workflows in this instance.
-4. Select **Save settings**.
+**单分支**
 
 
-## Push work from development <a id="push-work-from-development"></a>
-
-In your development instance, create a few workflows, tags, variables, and credentials.
-
-To push work to Git:
-
-1. Select **Push** <img src="/img/ljb24ucG5n-push-icon.png" alt="Push icon" data-size="line"> in the main menu.
-2. In the **Commit and push changes** modal, select which workflows and data tables you want to push. You can filter by status (new, modified, deleted) and search for items. n8n automatically pushes tags, and variable and credential stubs.
-
-   n8n pushes the current saved version, not the published version, of the workflow. You need to then separately publish versions on the remote server.
-3. Enter a commit message. This should be a one sentence description of the changes you're making.
-4. Select **Commit and Push**. n8n sends the work to Git, and displays a success message on completion.
-
-## Pull work to production <a id="pull-work-to-production"></a>
-
-Your work is now in GitHub. If you're using a multi-branch setup, it's on the development branch. If you chose the single-branch setup, it's on main.
-
-**Multi-branch**
+1. 在 n8n 的 **Instance settings** > **Environments** 中，选择 **Connect**。
+2. 在 **Instance settings** 下，选择 main 分支。
+3. 仅生产实例：选择 **Protected instance**，防止用户在此实例中编辑工作流。
+4. 选择 **Save settings**。
 
 
-1. In GitHub, create a pull request to merge development into production.
-2. Merge the pull request.
-3. In your production instance, select **Pull** <img src="/img/ljb24ucG5n-pull-icon.png" alt="Pull icon" data-size="line"> in the main menu.
+## 从开发环境推送工作 <a id="push-work-from-development"></a>
+
+在你的开发实例中，创建一些工作流、标签、变量和凭据。
+
+要把工作推送到 Git：
+
+1. 在主菜单中选择 **Push** <img src="/img/ljb24ucG5n-push-icon.png" alt="推送图标" data-size="line">。
+2. 在 **Commit and push changes** 弹窗中，选择要推送的工作流和数据表。你可以按状态（新增、修改、删除）过滤，也可以搜索条目。n8n 会自动推送标签、变量存根和凭据存根。
+
+   n8n 推送的是工作流当前保存的版本，而不是已发布的版本。之后你需要在远程服务器上单独发布版本。
+3. 输入提交信息。它应当是一句话，描述你正在做的更改。
+4. 选择 **Commit and Push**。n8n 会把工作发送到 Git，完成后显示成功消息。
+
+## 拉取工作到生产环境 <a id="pull-work-to-production"></a>
+
+现在你的工作已经在 GitHub 上了。如果你使用多分支结构，它在开发分支上；如果你选择了单分支结构，它在 main 上。
+
+**多分支**
 
 
-**Single-branch**
+1. 在 GitHub 中，创建一个把 development 合并到 production 的 pull request。
+2. 合并这个 pull request。
+3. 在你的生产实例中，在主菜单中选择 **Pull** <img src="/img/ljb24ucG5n-pull-icon.png" alt="拉取图标" data-size="line">。
 
-In your production instance, select **Pull** <img src="/img/ljb24ucG5n-pull-icon.png" alt="Pull icon" data-size="line"> in the main menu.
+
+**单分支**
+
+在你的生产实例中，在主菜单中选择 **Pull** <img src="/img/ljb24ucG5n-pull-icon.png" alt="拉取图标" data-size="line">。
 
 
 <details>
 
-<summary>View screenshot</summary>
+<summary>查看截图</summary>
 
-<figure><img src="/img/9zZWQucG5n-pull-push-menu-closed.png" alt=""><figcaption><p>Pull and push buttons when menu is closed</p></figcaption></figure>
+<figure><img src="/img/9zZWQucG5n-pull-push-menu-closed.png" alt=""><figcaption><p>菜单收起时的拉取与推送按钮</p></figcaption></figure>
 
-<figure><img src="/img/cGVuLnBuZw-pull-push-menu-open.png" alt=""><figcaption><p>Pull and push buttons when menu is open</p></figcaption></figure>
+<figure><img src="/img/cGVuLnBuZw-pull-push-menu-open.png" alt=""><figcaption><p>菜单展开时的拉取与推送按钮</p></figcaption></figure>
 
 </details>
 
-### Optional: Use a GitHub Action to automate pulls <a id="optional-use-a-github-action-to-automate-pulls"></a>
+### 可选：使用 GitHub Action 自动化拉取 <a id="optional-use-a-github-action-to-automate-pulls"></a>
 
-If you want to avoid logging in to your production instance to pull, you can use a [GitHub Action](https://docs.github.com/en/actions/creating-actions/about-custom-actions) and the [n8n API](/connect/n8n-api/) to automatically pull every time you push new work to your production or main branch.
+如果你不想登录生产实例手动拉取，可以使用 [GitHub Action](https://docs.github.com/en/actions/creating-actions/about-custom-actions) 和 [n8n API](/connect/n8n-api/)，在你每次向 production 或 main 分支推送新工作时自动拉取。
 
-A GitHub Action example:
+GitHub Action 示例：
 
 ```yaml
 name: CI
@@ -192,23 +192,22 @@ jobs:
           'Content-Type: application/json' --header 'X-N8N-API-KEY: ${{ secrets.INSTANCE_API_KEY }}'
 ```
 
-## Next steps <a id="next-steps"></a>
+## 后续步骤 <a id="next-steps"></a>
 
-Learn more about:
+进一步了解：
 
-* [Environments in n8n](/administer/use-source-control-and-environments/work-with-environments/) and [Git and n8n](/administer/use-source-control-and-environments/use-git-in-n8n/)
-* [Source control patterns](/administer/use-source-control-and-environments/choose-branching-patterns/)
+* [n8n 中的环境](/administer/use-source-control-and-environments/work-with-environments/)和 [Git 与 n8n](/administer/use-source-control-and-environments/use-git-in-n8n/)
+* [源码管理模式](/administer/use-source-control-and-environments/choose-branching-patterns/)
 
-## Related resources
+## 相关资源
 
-* [Use source control and environments](/administer/use-source-control-and-environments/)
-* [Understand source control](/administer/use-source-control-and-environments/understand-source-control/)
-* [Work with environments](/administer/use-source-control-and-environments/work-with-environments/)
-* [Use Git in n8n](/administer/use-source-control-and-environments/use-git-in-n8n/)
-* [Choose branching patterns](/administer/use-source-control-and-environments/choose-branching-patterns/)
-* [Set up source control](/administer/use-source-control-and-environments/set-up-source-control/)
-* [Push and pull changes](/administer/use-source-control-and-environments/push-and-pull-changes/)
-* [Compare versions](/administer/use-source-control-and-environments/compare-versions/)
-* [Move work between environments](/administer/use-source-control-and-environments/move-work-between-environments/)
-* [Use environments programmatically with the public API](/administer/use-source-control-and-environments/use-environments-via-api/)
-
+* [使用源码管理与环境](/administer/use-source-control-and-environments/)
+* [了解源码管理](/administer/use-source-control-and-environments/understand-source-control/)
+* [使用环境](/administer/use-source-control-and-environments/work-with-environments/)
+* [在 n8n 中使用 Git](/administer/use-source-control-and-environments/use-git-in-n8n/)
+* [选择分支模式](/administer/use-source-control-and-environments/choose-branching-patterns/)
+* [设置源码管理](/administer/use-source-control-and-environments/set-up-source-control/)
+* [推送与拉取更改](/administer/use-source-control-and-environments/push-and-pull-changes/)
+* [比较版本](/administer/use-source-control-and-environments/compare-versions/)
+* [在环境之间迁移工作](/administer/use-source-control-and-environments/move-work-between-environments/)
+* [通过 public API 以编程方式使用环境](/administer/use-source-control-and-environments/use-environments-via-api/)

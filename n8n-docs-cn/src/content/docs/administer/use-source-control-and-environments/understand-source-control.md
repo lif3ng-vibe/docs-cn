@@ -1,44 +1,43 @@
 ---
-title: "Understand source control"
-description: "Understand how source control and environments work in n8n."
+title: "了解源码管理"
+description: "了解 n8n 中源码管理与环境的工作原理。"
 ---
 
 
-Understand how source control and environments work in n8n.
+了解 n8n 中源码管理与环境的工作原理。
 
-Environments (Classic) use Git-based source control to move work between n8n instances.
+环境（经典版）使用基于 Git 的源码管理在 n8n 实例之间迁移工作。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Environments (Classic) are available on:
+环境（经典版）可用于：
 
-* **n8n Cloud:** Enterprise
-* **Self-hosted:** Business, Enterprise
+* **n8n Cloud**：企业版
+* **自托管**：Business、企业版
 
-Environments (Classic) are available from n8n 1.1.0.
+环境（经典版）自 n8n 1.1.0 起可用。
 
-* You must be an n8n instance owner or instance admin to enable and configure source control.
-* Instance owners and instance admins can push changes to and pull changes from the connected repository.
-* Project admins can push changes to the connected repository. They can't pull changes from the repository.
+* 你必须是 n8n 实例所有者或实例管理员才能启用和配置源码管理。
+* 实例所有者和实例管理员可以向已连接的仓库推送更改、从仓库拉取更改。
+* 项目管理员可以向已连接的仓库推送更改，但不能从仓库拉取更改。
   :::
 
 :::note
-**New version available**
+**新版本已推出**
 
-These pages cover Environments (Classic). For the new version, see [Environments](/administer/environments/). Environments are available on n8n Cloud Enterprise and self-hosted Enterprise from n8n 2.47.0. Environments are in Preview and may change in future releases. To compare the versions and upgrade an instance, see [Upgrade from Environments (Classic)](/administer/environments/upgrade-from-environments-classic/).
+这些页面介绍的是环境（经典版）。新版本参见 [环境](/administer/environments/)。环境自 n8n 2.47.0 起在 n8n Cloud 企业版和自托管企业版上可用。环境目前处于 Preview 阶段，未来版本可能变化。要对比两个版本并升级实例，参见 [从环境（经典版）升级](/administer/environments/upgrade-from-environments-classic/)。
 :::
 
-## Related resources
+## 相关资源
 
-* [Use source control and environments](/administer/use-source-control-and-environments/)
-* [Work with environments](/administer/use-source-control-and-environments/work-with-environments/)
-* [Use Git in n8n](/administer/use-source-control-and-environments/use-git-in-n8n/)
-* [Choose branching patterns](/administer/use-source-control-and-environments/choose-branching-patterns/)
-* [Set up source control](/administer/use-source-control-and-environments/set-up-source-control/)
-* [Push and pull changes](/administer/use-source-control-and-environments/push-and-pull-changes/)
-* [Compare versions](/administer/use-source-control-and-environments/compare-versions/)
-* [Move work between environments](/administer/use-source-control-and-environments/move-work-between-environments/)
-* [Use environments programmatically with the public API](/administer/use-source-control-and-environments/use-environments-via-api/)
-* [Tutorial: Create environments with source control](/administer/use-source-control-and-environments/tutorial-create-environments-with-source-control/)
-
+* [使用源码管理与环境](/administer/use-source-control-and-environments/)
+* [使用环境](/administer/use-source-control-and-environments/work-with-environments/)
+* [在 n8n 中使用 Git](/administer/use-source-control-and-environments/use-git-in-n8n/)
+* [选择分支模式](/administer/use-source-control-and-environments/choose-branching-patterns/)
+* [设置源码管理](/administer/use-source-control-and-environments/set-up-source-control/)
+* [推送与拉取更改](/administer/use-source-control-and-environments/push-and-pull-changes/)
+* [比较版本](/administer/use-source-control-and-environments/compare-versions/)
+* [在环境之间迁移工作](/administer/use-source-control-and-environments/move-work-between-environments/)
+* [通过 public API 以编程方式使用环境](/administer/use-source-control-and-environments/use-environments-via-api/)
+* [教程：使用源码管理创建环境](/administer/use-source-control-and-environments/tutorial-create-environments-with-source-control/)

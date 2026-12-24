@@ -1,86 +1,85 @@
 ---
-title: "Share credentials securely"
-description: "Share credentials within an organization."
+title: "安全地共享凭据"
+description: "在组织内共享凭据。"
 ---
 
 
-Share credentials within an organization.
+在组织内共享凭据。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Credential sharing is available on:
+凭据共享在以下套餐可用：
 
-* **n8n Cloud:** All plans
-* **Self-hosted:** Business, Enterprise
+* **n8n Cloud：**所有套餐
+* **自托管：**Business、企业版
   :::
 
-You can share a credential directly with other users to use in their own workflows. Or share a credential in a project[^1] for all members of that project to use. Any users using a shared credential won't be able to view or edit the credential details.
+你可以把凭据直接共享给其他用户，供他们在自己的工作流中使用；也可以把凭据共享到一个项目[^1]里，供该项目的所有成员使用。使用共享凭据的用户无法查看或编辑凭据详情。
 
-You don't need to share your own credentials to use them in a team project you're a member of. Share a credential when other people need to run or publish workflows with it. Refer to [Use personal credentials in projects](/administer/manage-credentials/use-personal-credentials-in-projects/) for how personal credentials work in team projects and who a workflow run acts as.
+你自己作为成员加入的团队项目无需共享即可使用自己的凭据。只有当其他人需要用它运行或发布工作流时才需要共享。个人凭据在团队项目中如何运作、一次工作流运行以谁的身份执行，参考[在项目中使用个人凭据](/administer/manage-credentials/use-personal-credentials-in-projects/)。
 
-Users can share credentials they created and own. Only project admins can share credentials created in and owned by a project. Instance owners and instance admins can view and share all credentials on an instance. On the **Sharing** tab, only the credential's owner, or users with permission to share credentials, can change who the credential is shared with.
+用户可以共享自己创建并拥有的凭据。只有项目管理员可以共享项目创建并拥有的凭据。实例所有者和实例管理员可以查看并共享实例上的所有凭据。在**共享**标签页上，只有凭据的所有者或有共享凭据权限的用户能更改凭据的共享对象。
 
-Refer to [Instance roles](/administer/manage-users-and-access/set-permissions-and-roles-rbac/understand-instance-roles/) for more information about owners and admins.
+关于所有者和管理员的更多信息，参考[实例角色](/administer/manage-users-and-access/set-permissions-and-roles-rbac/understand-instance-roles/)。
 
-In [projects](/administer/manage-users-and-access/set-permissions-and-roles-rbac/), a user's role controls how they can interact with the workflows and credentials associated to the projects they're a member of.
+在[项目](/administer/manage-users-and-access/set-permissions-and-roles-rbac/)中，用户的角色决定了他能以什么方式与所属项目的工作流和凭据交互。
 
 :::note
-**Sharing end-user credentials**
+**共享终端用户凭据**
 
-Sharing an [end-user credential](/administer/manage-credentials/end-user-credentials/) shares the credential itself, not a connection. Users you share it with connect their own account, they don't use yours.
+共享[终端用户凭据](/administer/manage-credentials/end-user-credentials/)共享的是凭据本身，而不是某条连接。被共享的用户会连接自己的账户，不会使用你的。
 :::
 
-## Keep credentials isolated between projects
+## 保持凭据在项目之间隔离
 
-A credential created in a team project is available only to members of that project until someone shares it. When projects separate teams or customers, share a credential across projects only when another project needs it. Review the **Sharing** tab to check who can use it.
+团队项目中创建的凭据在被共享之前，只有该项目的成员可以使用。当项目用于隔离团队或客户时，只在其他项目确实需要时才把凭据跨项目共享。请查看**共享**标签页确认谁能使用它。
 
-For values that differ for each team or customer, such as a separate API key for each customer, store them in an external secrets vault instead of copying credentials between projects. External secrets require an Enterprise plan. Refer to [Use external secret stores](/administer/manage-credentials/use-external-secret-stores/#using-external-secrets-in-projects).
+对于各团队或客户取值不同的内容（例如每个客户一个单独的 API 密钥），请把它们存入外部密钥保险库，而不要在项目之间复制凭据。外部密钥需要企业版（Enterprise）套餐。参考[使用外部密钥存储](/administer/manage-credentials/use-external-secret-stores/#using-external-secrets-in-projects)。
 
-To change which project owns a credential, move it. Moving a credential removes all its existing sharing. Refer to [Move workflows and credentials](/administer/manage-users-and-access/organize-work-in-projects/move-workflows-and-credentials/).
+要更改凭据所属的项目，请移动它。移动凭据会移除它已有的所有共享。参考[移动工作流与凭据](/administer/manage-users-and-access/organize-work-in-projects/move-workflows-and-credentials/)。
 
-## Share a credential <a id="share-a-credential"></a>
+## 共享凭据 <a id="share-a-credential"></a>
 
-To share a credential:
+共享凭据的步骤：
 
-1. From the left menu, select either **Overview** or a project.
-2. Select **Credentials** to see a list of your credentials.
-3. Select the credential you want to share.
-4. Select **Sharing**.
-5. In the **Share with projects or users** dropdown, browse or search for the user or project with which you want to share your credentials.
-6. Select a user or project.
-7. Select **Save** to apply the changes.
+1. 在左侧菜单中选择**概览**或某个项目。
+2. 选择**凭据**，查看你的凭据列表。
+3. 选择你想共享的凭据。
+4. 选择**共享**。
+5. 在**共享给项目或用户**下拉框中，浏览或搜索你想共享给的用户或项目。
+6. 选择一个用户或项目。
+7. 选择**保存**以应用更改。
 
-People you share a credential with get the **Can use** role: they can run and publish workflows with it, but can't see or edit its details.
+被共享的人会获得**可使用**角色：他们可以运行和发布使用该凭据的工作流，但无法查看或编辑凭据详情。
 
-## Understand the Sharing tab
+## 了解共享（Sharing）标签页
 
-The **Sharing** tab lists everyone with access to the credential, and every project that uses it:
+**共享**标签页列出所有有权访问该凭据的人，以及所有使用它的项目：
 
-* **Shared projects:** members can use the credential, according to their [project role](/administer/manage-users-and-access/set-permissions-and-roles-rbac/understand-project-roles/).
-* **Projects that use it without a share:** a member added their personal credential to one of the project's workflows. The project has the **Can view** label, so its members can see the credential on the workflow but can't use or edit it. Members you shared the credential with directly can still use it. To give the whole project access, select **Share**.
+* **已共享的项目**：成员可以按其[项目角色](/administer/manage-users-and-access/set-permissions-and-roles-rbac/understand-project-roles/)使用该凭据。
+* **未通过共享而使用它的项目**：某个成员把自己的个人凭据加进了该项目的一个工作流。该项目带有**可查看**标签，因此其成员能在工作流上看到这个凭据，但无法使用或编辑它。被你直接共享过的成员仍然可以使用它。要让整个项目都能访问，选择**共享**。
 
-In team projects, Owners and Admins follow the same sharing rules as everyone else: they can use your credential only after you share it with them. Their instance role only extends to their own personal space.
+在团队项目中，所有者（Owners）和管理员（Admins）与其他人遵守相同的共享规则：只有你共享之后他们才能使用你的凭据。他们的实例角色只延伸到自己的个人空间。
 
-## Remove access to a credential <a id="remove-access-to-a-credential"></a>
+## 移除对凭据的访问 <a id="remove-access-to-a-credential"></a>
 
-To unshare a credential:
+取消共享凭据的步骤：
 
-1. From the left menu, select either **Overview** or a project.
-2. Select **Credentials** to see a list of your credentials.
-3. Select the credential you want to unshare.
-4. Select **Sharing**.
-5. Select **trash icon**<img src="/img/m9kZS5wbmc-delete-node.png" alt="Trash icon" data-size="line"> on the user or project you want to remove from the list of shared users and projects.
-6. Select **Save** to apply the changes.
+1. 在左侧菜单中选择**概览**或某个项目。
+2. 选择**凭据**，查看你的凭据列表。
+3. 选择你想取消共享的凭据。
+4. 选择**共享**。
+5. 在共享用户和项目列表中，对想移除的用户或项目选择**垃圾桶图标**<img src="/img/m9kZS5wbmc-delete-node.png" alt="垃圾桶图标" data-size="line">。
+6. 选择**保存**以应用更改。
 
-## Related resources
+## 相关资源
 
-* [Manage credentials](/administer/manage-credentials/)
-* [Use personal credentials in projects](/administer/manage-credentials/use-personal-credentials-in-projects/)
-* [End-user credentials](/administer/manage-credentials/end-user-credentials/)
-* [Credential overwrites](/administer/manage-credentials/credential-overwrites/)
-* [Use external secret stores](/administer/manage-credentials/use-external-secret-stores/)
-* [Automatic OAuth client registration](/administer/manage-credentials/automatic-oauth-client-registration/)
+* [管理凭据](/administer/manage-credentials/)
+* [在项目中使用个人凭据](/administer/manage-credentials/use-personal-credentials-in-projects/)
+* [终端用户凭据](/administer/manage-credentials/end-user-credentials/)
+* [凭据覆盖](/administer/manage-credentials/credential-overwrites/)
+* [使用外部密钥存储](/administer/manage-credentials/use-external-secret-stores/)
+* [自动 OAuth 客户端注册](/administer/manage-credentials/automatic-oauth-client-registration/)
 
-[^1]: n8n projects allow you to separate workflows, variables, and credentials into separate groups for easier management. Projects make it easier for teams to collaborate by sharing and compartmentalizing related resources.
-
+[^1]: n8n 项目让你可以把工作流、变量和凭据分入不同的组，便于管理。项目通过共享和隔离相关资源，让团队协作更轻松。

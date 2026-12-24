@@ -1,54 +1,54 @@
 ---
-title: "Move work between environments"
-description: "How to get changes from one environment into another."
+title: "在环境之间迁移工作"
+description: "如何把更改从一个环境迁移到另一个环境。"
 ---
 
 
-How to get changes from one environment into another.
+如何把更改从一个环境迁移到另一个环境。
 
-The steps to send work from one n8n instance to another are different depending on whether you use a single Git branch or multiple branches.
+把工作从一个 n8n 实例发送到另一个实例的步骤，取决于你使用单个 Git 分支还是多个分支。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Environments (Classic) are available on:
+环境（经典版）可用于：
 
-* **n8n Cloud:** Enterprise
-* **Self-hosted:** Business, Enterprise
+* **n8n Cloud**：企业版
+* **自托管**：Business、企业版
 
-Environments (Classic) are available from n8n 1.1.0.
+环境（经典版）自 n8n 1.1.0 起可用。
 :::
 
 :::note
-**New version available**
+**新版本已推出**
 
-These pages cover Environments (Classic). For the new version, see [Environments](/administer/environments/). Environments are available on n8n Cloud Enterprise and self-hosted Enterprise from n8n 2.47.0. Environments are in Preview and may change in future releases. To compare the versions and upgrade an instance, see [Upgrade from Environments (Classic)](/administer/environments/upgrade-from-environments-classic/).
+这些页面介绍的是环境（经典版）。新版本参见 [环境](/administer/environments/)。环境自 n8n 2.47.0 起在 n8n Cloud 企业版和自托管企业版上可用。环境目前处于 Preview 阶段，未来版本可能变化。要对比两个版本并升级实例，参见 [从环境（经典版）升级](/administer/environments/upgrade-from-environments-classic/)。
 :::
 
-## Single branch <a id="single-branch"></a>
+## 单分支 <a id="single-branch"></a>
 
-If you have a single Git branch the steps to copy work are:
+如果你只有单个 Git 分支，复制工作的步骤是：
 
-1. Push work from one instance to the Git branch.
-2. Log in to the other instance to pull the work from Git. You can [automate pulls](#automatically-send-changes-to-n8n).
+1. 把工作从一个实例推送到 Git 分支。
+2. 登录另一个实例，从 Git 拉取这些工作。你可以[自动化拉取](#automatically-send-changes-to-n8n)。
 
-## Multiple branches <a id="multiple-branches"></a>
+## 多分支 <a id="multiple-branches"></a>
 
-If you have more than one Git branch, you need to merge the branches in your Git provider to copy work between environments. You can't copy work directly between environments in n8n.
+如果你有多个 Git 分支，就需要在 Git 提供方处合并分支，才能在环境之间复制工作。你无法在 n8n 中直接在环境之间复制工作。
 
-A common pattern is:
+常见模式是：
 
-1. Do work in your developments instance.
-2. Push the work to the development branch in Git.
-3. Merge your development branch into your production branch. Refer to the documentation for your Git provider for guidance on doing this:
-   * [GitHub: Creating a pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request)
-   * [GitLab: Creating merge requests](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-   * [Git: Basic branching and merging](https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging)
-4. In your production n8n instance, pull the changes. You can [automate pulls](#automatically-send-changes-to-n8n).
+1. 在你的开发实例中完成工作。
+2. 把工作推送到 Git 中的开发分支。
+3. 把开发分支合并到生产分支。具体做法参见你的 Git 提供方的文档：
+   * [GitHub：创建 pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request)
+   * [GitLab：创建 merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
+   * [Git：基本的分支与合并](https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging)
+4. 在你的生产 n8n 实例中拉取这些更改。你可以[自动化拉取](#automatically-send-changes-to-n8n)。
 
-## Automatically send changes to n8n <a id="automatically-send-changes-to-n8n"></a>
+## 自动把更改发送到 n8n <a id="automatically-send-changes-to-n8n"></a>
 
-You can automate parts of the process of copying work, using the `/source-control/pull` API endpoint. Call the API after merging the changes:
+你可以使用 `/source-control/pull` API 端点自动化复制工作流程中的一部分。在合并更改之后调用该 API：
 
 ```curl
 curl --request POST \
@@ -58,9 +58,9 @@ curl --request POST \
 	--data '{"force": true}'
 ```
 
-This means you can use a GitHub Action or GitLab CI/CD to automatically pull changes to the production instance on merge.
+这意味着你可以在合并后用 GitHub Action 或 GitLab CI/CD 自动向生产实例拉取更改。
 
-A GitHub Action example:
+GitHub Action 示例：
 
 ```yaml
 name: CI
@@ -81,16 +81,15 @@ jobs:
           'Content-Type: application/json' --header 'X-N8N-API-KEY: ${{ secrets.INSTANCE_API_KEY }}'
 ```
 
-## Related resources
+## 相关资源
 
-* [Use source control and environments](/administer/use-source-control-and-environments/)
-* [Understand source control](/administer/use-source-control-and-environments/understand-source-control/)
-* [Work with environments](/administer/use-source-control-and-environments/work-with-environments/)
-* [Use Git in n8n](/administer/use-source-control-and-environments/use-git-in-n8n/)
-* [Choose branching patterns](/administer/use-source-control-and-environments/choose-branching-patterns/)
-* [Set up source control](/administer/use-source-control-and-environments/set-up-source-control/)
-* [Push and pull changes](/administer/use-source-control-and-environments/push-and-pull-changes/)
-* [Compare versions](/administer/use-source-control-and-environments/compare-versions/)
-* [Use environments programmatically with the public API](/administer/use-source-control-and-environments/use-environments-via-api/)
-* [Tutorial: Create environments with source control](/administer/use-source-control-and-environments/tutorial-create-environments-with-source-control/)
-
+* [使用源码管理与环境](/administer/use-source-control-and-environments/)
+* [了解源码管理](/administer/use-source-control-and-environments/understand-source-control/)
+* [使用环境](/administer/use-source-control-and-environments/work-with-environments/)
+* [在 n8n 中使用 Git](/administer/use-source-control-and-environments/use-git-in-n8n/)
+* [选择分支模式](/administer/use-source-control-and-environments/choose-branching-patterns/)
+* [设置源码管理](/administer/use-source-control-and-environments/set-up-source-control/)
+* [推送与拉取更改](/administer/use-source-control-and-environments/push-and-pull-changes/)
+* [比较版本](/administer/use-source-control-and-environments/compare-versions/)
+* [通过 public API 以编程方式使用环境](/administer/use-source-control-and-environments/use-environments-via-api/)
+* [教程：使用源码管理创建环境](/administer/use-source-control-and-environments/tutorial-create-environments-with-source-control/)

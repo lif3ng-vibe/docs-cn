@@ -1,126 +1,125 @@
 ---
-title: "End-user credentials"
-description: "Let each user connect their own account to a credential, so a workflow runs with the credentials of the person who triggers it."
+title: "终端用户凭据"
+description: "让每个用户把自己的账户连接到凭据，工作流以触发它的那个人所连接的凭据运行。"
 ---
 
 
-Let each user connect their own account to a credential, so a workflow runs with the credentials of the person who triggers it.
+让每个用户把自己的账户连接到凭据，工作流以触发它的那个人所连接的凭据运行。
 
-End-user credentials let workflows run with the credentials of the person who triggers them, rather than a fixed credential. A project admin creates one credential as a template, and each user connects their own account. n8n uses each user's connected account and keeps their data private.
+终端用户凭据（end-user credentials）让工作流以触发者的凭据运行，而不是使用一个固定的凭据。项目管理员创建一个凭据作为模板，每个用户各自连接自己的账户。n8n 使用每个用户已连接的账户，并保持其数据私密。
 
-With fixed credentials, everyone who runs a workflow uses the same account, which can expose one person's access and data to everyone else. End-user credentials give each user their own connection and isolate their execution data.
+使用固定凭据时，所有运行工作流的人都在用同一个账户，这可能把某个人的访问权限和数据暴露给其他人。终端用户凭据给每个用户各自的连接，并隔离他们的执行数据。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-End-user credentials are available on:
+终端用户凭据在以下套餐可用：
 
-* **n8n Cloud:** Enterprise
-* **Self-hosted:** Enterprise
+* **n8n Cloud：**企业版
+* **自托管：**企业版
   :::
 
 :::note
-**Preview status**
+**预览状态**
 
-End-user credentials are in Preview and may change in future releases. Don't rely on them in production workflows.
+终端用户凭据目前处于预览（Preview）阶段，未来版本可能发生变化。不要在生产工作流中依赖它们。
 :::
 
-## What are end-user credentials
+## 什么是终端用户凭据
 
-When you create or edit a credential, select a **Credential type**:
+创建或编辑凭据时，请选择**凭据类型**：
 
-* **Fixed credential:** Uses the same credential regardless of who runs the workflow. This is the default.
-* **End-user credential:** Uses each user's credential at runtime. Only that user can see and use their credential.
+* **固定凭据**：无论谁运行工作流，都使用同一个凭据。这是默认值。
+* **终端用户凭据**：在运行时使用每个用户自己的凭据。只有该用户能看到并使用自己的凭据。
 
-An end-user credential is a template. The person who creates it configures the connection once, for example the OAuth app details for Gmail. Every user with access connects their own account using that template. Each connection belongs to the user who made it: only they can use it, and only they can see the data it returns.
+终端用户凭据是一个模板。创建者只需配置一次连接，例如 Gmail 的 OAuth 应用信息。每个有权限的用户都基于这个模板连接自己的账户。每条连接都属于创建它的用户：只有他能使用它，也只有他能看到它返回的数据。
 
-### Example
+### 示例
 
-You build a workflow with a manual trigger that reads messages from Gmail and sends a summary to Slack. You create an end-user credential for Gmail as the template. When user A runs the workflow, n8n reads user A's inbox. When user B runs it, n8n reads user B's inbox. Each user only sees their own data.
+你构建了一个带手动触发器的工作流，从 Gmail 读取消息并把摘要发送到 Slack。你为 Gmail 创建一个终端用户凭据作为模板。用户 A 运行工作流时，n8n 读取用户 A 的收件箱；用户 B 运行时，n8n 读取用户 B 的收件箱。每个用户只能看到自己的数据。
 
-## How it works
+## 工作原理
 
-Select credentials on nodes using the credential dropdown, the same as always. There's no separate setting on the node. The node behavior depends on the credential type:
+照常通过凭据下拉框在节点上选择凭据，节点上没有单独的设置。节点行为取决于凭据类型：
 
-* With a fixed credential, the node behaves as it always has.
-* With an end-user credential, the node shows it uses the triggering user's account and prompts them to connect if they haven't yet.
+* 使用固定凭据时，节点行为与过去完全一样。
+* 使用终端用户凭据时，节点会显示它使用的是触发用户的账户，并在该用户尚未连接时提示其连接。
 
-At runtime, n8n resolves the credential to the connected account of the user who triggers the workflow. Every user with workflow access sees the node in the context of their own identity. If they've connected their account, that connection runs. If not, they need to connect before triggering the workflow.
+在运行时，n8n 会把凭据解析为触发工作流的用户所连接的账户。每个拥有工作流访问权限的人都在自己的身份上下文中看到该节点。如果他们已连接账户，就使用那条连接运行；如果还没有，就需要在触发工作流之前先连接。
 
-You can mix fixed and end-user credentials across nodes in one workflow. For example, read from each user's personal Google Calendar with an end-user credential, but send the result through a shared team Slack account with a fixed credential.
+你可以在同一个工作流的不同节点上混用固定凭据和终端用户凭据。例如，用终端用户凭据读取每个用户自己的 Google Calendar，但用一个固定凭据把结果通过团队共享的 Slack 账户发出。
 
-## Requirements and limitations
+## 要求与限制
 
-* **Enterprise only:** End-user credentials require an Enterprise plan.
-* **Controlled creation:** By default, only [project admins](/administer/manage-users-and-access/set-permissions-and-roles-rbac/understand-project-roles/) can create end-user credentials. Grant this permission to other users through [custom project roles](/administer/manage-users-and-access/set-permissions-and-roles-rbac/create-custom-project-roles/). Limiting who can create them keeps credential management central: an admin sets up a template once and shares it to the projects that need it, rather than many users each setting up their own.
-* **Team projects only:** You can only create end-user credentials in team projects, not in personal projects. This keeps them centrally managed, where an admin sets up the credential template, rather than individual users creating their own in personal projects.
-* **OAuth credentials only:** End-user credentials support OAuth-based credential types only.
-* **One connection per user:** Each user can connect a single account per end-user credential template.
-* **Supported triggers:** End-user credential resolution works with the manual trigger, [Chat Hub](/build/ways-of-building-workflows/chat-hub/), the MCP Server Trigger, the [Webhook trigger](/integrations/builtin/core-nodes/n8n-nodes-base-webhook/), the [n8n Form Trigger](/integrations/builtin/core-nodes/n8n-nodes-base-formtrigger/), and the [Chat Trigger](/integrations/builtin/core-nodes/n8n-nodes-langchain-chattrigger/). The Chat Trigger supports **Hosted Chat** only, not Embedded Chat/webhook mode. The Webhook trigger, Form Trigger, and Chat Trigger resolve end-user credentials when they use **n8n User Auth** authentication, so each user runs the workflow with their own connected account. In the Webhook node, this option is called **n8n User Auth (OAuth2)**.
+* **仅企业版**：终端用户凭据需要企业版（Enterprise）套餐。
+* **创建受控**：默认情况下，只有[项目管理员](/administer/manage-users-and-access/set-permissions-and-roles-rbac/understand-project-roles/)可以创建终端用户凭据。你可以通过[自定义项目角色](/administer/manage-users-and-access/set-permissions-and-roles-rbac/create-custom-project-roles/)把这一权限授予其他用户。限制创建者可以让凭据管理保持集中：由管理员一次性设置模板并共享给需要它的项目，而不是让许多用户各自搭建自己的。
+* **仅限团队项目**：终端用户凭据只能在团队项目中创建，不能在个人项目中创建。这样它们才能集中管理——由管理员设置凭据模板，而不是让个人用户在个人项目里各自创建。
+* **仅限 OAuth 凭据**：终端用户凭据只支持基于 OAuth 的凭据类型。
+* **每个用户一条连接**：每个用户对每个终端用户凭据模板只能连接一个账户。
+* **支持的触发器**：终端用户凭据的解析支持手动触发器、[Chat Hub](/build/ways-of-building-workflows/chat-hub/)、MCP Server Trigger、[Webhook 触发器](/integrations/builtin/core-nodes/n8n-nodes-base-webhook/)、[n8n Form 触发器](/integrations/builtin/core-nodes/n8n-nodes-base-formtrigger/)和 [Chat 触发器](/integrations/builtin/core-nodes/n8n-nodes-langchain-chattrigger/)。Chat 触发器仅支持**托管聊天**（Hosted Chat），不支持嵌入式聊天/webhook 模式。Webhook 触发器、Form 触发器和 Chat 触发器在使用 **n8n User Auth** 认证时会解析终端用户凭据，因此每个用户都以自己连接的账户运行工作流。在 Webhook 节点中，该选项名为 **n8n User Auth (OAuth2)**。
 
-## Create an end-user credential
+## 创建终端用户凭据
 
-1. Create a credential or open an existing one.
-2. Under **Credential type**, select **End-user credential**.
-3. Configure the connection. For OAuth credentials, include the **Client ID**, **Client Secret**, and **OAuth Redirect URL** to register with the service.
-4. Select **Save**.
+1. 创建一个凭据，或打开已有的凭据。
+2. 在**凭据类型**下，选择**终端用户凭据**。
+3. 配置连接。对于 OAuth 凭据，需要填写**客户端 ID**、**客户端密钥**和 **OAuth 重定向 URL**，以便在该服务上注册。
+4. 选择**保存**。
 
-Users can now connect their own account to this credential. When a user runs a workflow that uses the credential, n8n prompts them to connect if they haven't already. Users with project access can also connect ahead of time from the n8n UI, by opening a node on the canvas or from the project's **Credentials** list.
+现在用户可以把自己的账户连接到这个凭据了。当用户运行使用该凭据的工作流时，如果尚未连接，n8n 会提示他们连接。拥有项目访问权限的用户也可以提前在 n8n UI 中连接：打开画布上的某个节点，或从项目的**凭据**列表进入。
 
 :::note
-Some trigger nodes, such as the **MCP Server Trigger**, **Webhook**, **Chat Trigger**, and **Form Trigger**, let you require that the triggering user has permission to execute the trigger. When you enable this, only users with a project role that allows workflow execution can trigger it. A user without that role can't connect their account.
+部分触发节点（例如 **MCP Server Trigger**、**Webhook**、**Chat Trigger** 和 **Form Trigger**）允许你要求触发用户拥有执行该触发器的权限。启用后，只有拥有允许执行工作流的项目角色的用户才能触发它。没有该角色的用户无法连接自己的账户。
 :::
 
-## Connect your account
+## 连接你的账户
 
-Before you can use an end-user credential in a workflow, connect your account to the template. You can do this from:
+在工作流中使用终端用户凭据之前，需要先把你的账户连接到模板。你可以从以下位置操作：
 
-* **A node**: when you open a node that uses an end-user credential, it shows whether you've connected your account. If you haven't, select **Connect**.
-* **The credential**: open the end-user credential and connect your account in the credential modal.
-* **The credentials list**: in a project's **Credentials** list, the end-user credential's card has a **Connect** option.
+* **节点**：打开一个使用终端用户凭据的节点时，它会显示你是否已连接账户。如果没有，选择**连接**。
+* **凭据本身**：打开该终端用户凭据，在凭据弹窗中连接你的账户。
+* **凭据列表**：在项目的**凭据**列表里，终端用户凭据的卡片上有**连接**选项。
 
-Complete the OAuth flow for your account. Once connected, the node shows your account, for example **Connected as <you@example.com>**.
+为你的账户完成 OAuth 流程。连接完成后，节点会显示你的账户，例如**已连接为 <you@example.com>**。
 
-Your connection is private. Other users connect their own accounts to the same template and never use yours.
+你的连接是私有的。其他用户会把各自的账户连接到同一个模板，绝不会使用你的连接。
 
-## Execution data and privacy
+## 执行数据与隐私
 
-When a workflow execution uses an end-user credential, the execution metadata is visible to anyone with access to that workflow's executions: the status, when it ran, and that it used an end-user credential. What changes is who can see the data inside.
+当一次工作流执行使用终端用户凭据时，执行元数据对该工作流执行记录的所有可见者开放：状态、运行时间，以及它使用了终端用户凭据这一事实。变化的是谁能看到里面的数据。
 
-Only the user who triggered the workflow with their connected account can see the input and output data for those nodes, including the data returned from the connected service. For everyone else, including instance admins, those nodes show redacted output.
+只有以自己连接的账户触发工作流的那位用户，才能看到这些节点的输入和输出数据，包括从所连接服务返回的数据。对其他人（包括实例管理员）而言，这些节点显示的是脱敏后的输出。
 
-### Admin visibility
+### 管理员可见性
 
-An admin can see that an end-user credential template exists and that it has connections attached. For example, when deleting an end-user credential, an admin sees how many user connections are attached. That count is all they see. They can't:
+管理员可以看到某个终端用户凭据模板存在，以及它附带了连接。例如，删除一个终端用户凭据时，管理员会看到有多少条用户连接挂在上面。他们能看到的只有这个数量。他们不能：
 
-* View anything about individual connections
-* View a connection's secrets
-* Use anyone's connected account in their own workflows
-* See the redacted output of executions that ran on another user's connection
+* 查看任何单条连接的详细信息
+* 查看某条连接的密钥
+* 在自己的工作流中使用任何人的已连接账户
+* 查看在他人连接上运行的执行的脱敏输出
 
-Sharing works the same as any credential, but only shares the template, not the connected accounts. An admin can share it into other projects or with other users, and each recipient connects their own account.
+共享机制与普通凭据相同，但共享的只是模板，而不是已连接的账户。管理员可以把它共享到其他项目或共享给其他用户，每位接收者各自连接自己的账户。
 
 :::caution
-**Deleting an end-user credential removes every connection**
+**删除终端用户凭据会移除所有连接**
 
-Deleting the credential template deletes the whole credential, including every user's connection, not just your own. Any workflow that relies on it stops resolving for those users until the credential is set up again and they reconnect. n8n warns you before you delete an end-user credential that has connections attached.
+删除凭据模板会删除整个凭据，包括每个用户的连接，而不只是你自己的。任何依赖它的工作流在这些用户那里都会停止解析，直到凭据重新创建且他们重新连接。在删除带有连接的终端用户凭据之前，n8n 会向你发出警告。
 :::
 
-## Share end-user credentials across projects
+## 跨项目共享终端用户凭据
 
-Share an end-user credential into other projects using the standard [credential sharing](/administer/manage-credentials/share-credentials-securely/) mechanism. Sharing shares the template, not a connection. Users in the other project see an option to connect their own account. They don't get the original owner's connection.
+使用标准的[凭据共享](/administer/manage-credentials/share-credentials-securely/)机制，把终端用户凭据共享到其他项目。共享的是模板，不是连接。另一个项目里的用户会看到连接自己账户的选项，他们拿不到原始所有者的连接。
 
-Each user only connects once per template. That single connection then resolves for them in every project the template is shared into, so they don't need to reconnect in each project.
+每个用户对每个模板只需连接一次。这一次连接随后会在模板共享到的每个项目中为他们解析，因此他们不需要在每个项目里重新连接。
 
-A good practice is to create your end-user credentials (for example Gmail, Linear, Jira, and Google Sheets) in a single project, then share them into the other projects that need them. Each project gets the same template, and each user's one connection works across all of them.
+一个良好实践是：在同一个项目里创建你的终端用户凭据（例如 Gmail、Linear、Jira 和 Google Sheets），然后共享给需要它们的其他项目。每个项目拿到的是同一个模板，每个用户的一次连接在所有这些项目中都能使用。
 
-## Related resources
+## 相关资源
 
-* [Manage credentials](/administer/manage-credentials/)
-* [Share credentials securely](/administer/manage-credentials/share-credentials-securely/)
-* [Credential overwrites](/administer/manage-credentials/credential-overwrites/)
-* [Use external secret stores](/administer/manage-credentials/use-external-secret-stores/)
-* [Automatic OAuth client registration](/administer/manage-credentials/automatic-oauth-client-registration/)
-* [Create and edit credentials](/build/understand-workflows/create-and-edit-credentials/)
-* [Understand project roles](/administer/manage-users-and-access/set-permissions-and-roles-rbac/understand-project-roles/)
-
+* [管理凭据](/administer/manage-credentials/)
+* [安全地共享凭据](/administer/manage-credentials/share-credentials-securely/)
+* [凭据覆盖](/administer/manage-credentials/credential-overwrites/)
+* [使用外部密钥存储](/administer/manage-credentials/use-external-secret-stores/)
+* [自动 OAuth 客户端注册](/administer/manage-credentials/automatic-oauth-client-registration/)
+* [创建与编辑凭据](/build/understand-workflows/create-and-edit-credentials/)
+* [了解项目角色](/administer/manage-users-and-access/set-permissions-and-roles-rbac/understand-project-roles/)

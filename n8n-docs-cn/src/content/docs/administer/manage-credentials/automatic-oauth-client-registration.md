@@ -1,90 +1,90 @@
 ---
-title: "Automatic OAuth client registration"
-description: "Connect some OAuth2 credentials without an OAuth app of your own. n8n identifies itself to the OAuth2 server with a Client ID Metadata Document (CIMD) or Dynamic Client Registration (DCR)."
+title: "自动 OAuth 客户端注册"
+description: "无需自建 OAuth 应用即可连接部分 OAuth2 凭据。n8n 使用客户端 ID 元数据文档（CIMD）或动态客户端注册（DCR）向 OAuth2 服务器表明自己的身份。"
 ---
 
 
-Connect some OAuth2 credentials without an OAuth app of your own. n8n identifies itself to the OAuth2 server with a Client ID Metadata Document (CIMD) or Dynamic Client Registration (DCR).
+无需自建 OAuth 应用即可连接部分 OAuth2 凭据。n8n 使用客户端 ID 元数据文档（CIMD）或动态客户端注册（DCR）向 OAuth2 服务器表明自己的身份。
 
-With automatic OAuth client registration, some OAuth2 credentials connect without an OAuth app of your own. You don't enter a client ID or client secret.
+通过自动 OAuth 客户端注册，部分 OAuth2 凭据无需你自建 OAuth 应用即可连接，你也不用输入客户端 ID 或客户端密钥。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Client ID Metadata Documents (CIMD) are available on:
+客户端 ID 元数据文档（CIMD）在以下套餐可用：
 
-* **n8n Cloud:** All plans
-* **Self-hosted:** All editions
+* **n8n Cloud：**所有套餐
+* **自托管：**所有版本
 
-CIMD and the **Register Client Automatically** toggle are available from n8n 2.47.0 and n8n 3.1.0. The **Automatic (recommended)** option for app credentials is available from n8n 2.49.0 and n8n 3.2.2.
+CIMD 和**自动注册客户端**（Register Client Automatically）开关自 n8n 2.47.0 与 n8n 3.1.0 起可用。应用凭据的**自动（推荐）**选项自 n8n 2.49.0 与 n8n 3.2.2 起可用。
 
-On n8n Cloud, CIMD is on. On self-hosted instances, CIMD is off by default.
+在 n8n Cloud 上，CIMD 处于开启状态。在自托管实例上，CIMD 默认关闭。
 :::
 
-## Credentials that support automatic registration
+## 支持自动注册的凭据
 
-| Credential                                                                                                                                       | Setting                                                                                                                     | Default                                                                                          |
+| 凭据                                                                                                                                       | 设置                                                                                                                     | 默认                                                                                          |
 | ------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| [MCP credentials](/integrations/builtin/credentials/mcp/), used by the **MCP Client** node and the **MCP Client Tool** node | The **Register Client Automatically** toggle                                                                                | On                                                                                               |
-| MCP registry servers that use MCP OAuth2                                                                                                         | None. n8n always registers the client. Some registry servers have their own credential instead, so check the server's page. | On                                                                                               |
-| App credentials that n8n has tested with automatic registration. Each app's credential page says if it supports it.                              | The **Automatic (recommended)** option, next to **Custom OAuth2**                                                           | **Automatic (recommended)** for new credentials. Existing credentials stay on **Custom OAuth2**. |
+| [MCP 凭据](/integrations/builtin/credentials/mcp/)，供 **MCP Client** 节点和 **MCP Client Tool** 节点使用 | **自动注册客户端**开关                                                                                | 开启                                                                                               |
+| 使用 MCP OAuth2 的 MCP 注册表服务器                                                                                                         | 无。n8n 总是注册客户端。部分注册表服务器有各自的凭据类型，请查看该服务器的页面。 | 开启                                                                                               |
+| n8n 已针对自动注册完成测试的应用凭据。每个应用的凭据页面会说明是否支持。                              | **自动（推荐）**选项，位于**自定义 OAuth2** 旁边                                                           | 新凭据默认为**自动（推荐）**。已有凭据保持**自定义 OAuth2**。 |
 
-The generic OAuth2 API credential doesn't support automatic registration. Enter the client ID and client secret of your own OAuth app.
+通用的 OAuth2 API 凭据不支持自动注册。请输入你自己 OAuth 应用的客户端 ID 和客户端密钥。
 
-If your instance has a managed OAuth app for a service, n8n uses it and hides the **Automatic (recommended)** option.
+如果你的实例上已有某个服务的托管 OAuth 应用，n8n 会直接使用它，并隐藏**自动（推荐）**选项。
 
-## How n8n registers the client: CIMD and DCR
+## n8n 如何注册客户端：CIMD 与 DCR
 
-When you connect a credential with automatic registration, n8n reads the OAuth2 server's metadata and picks one of two methods.
+当你以自动注册方式连接凭据时，n8n 会读取 OAuth2 服务器的元数据，并从两种方法中择一。
 
-With a Client ID Metadata Document (CIMD), n8n's client ID is the URL of a JSON document. The OAuth2 server downloads that document to learn the client's name and redirect URL. n8n sends no registration request and gets no client secret. The [MCP authorization specification](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization) recommends CIMD.
+使用客户端 ID 元数据文档（CIMD）时，n8n 的客户端 ID 是一个 JSON 文档的 URL。OAuth2 服务器会下载该文档以了解客户端的名称和重定向 URL。n8n 不发送注册请求，也拿不到客户端密钥。[MCP 授权规范](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization)推荐使用 CIMD。
 
-With Dynamic Client Registration (DCR, [RFC 7591](https://www.rfc-editor.org/rfc/rfc7591)), n8n sends a registration request to the OAuth2 server. The server returns a client ID, and sometimes a client secret. Each credential registers its own client.
+使用动态客户端注册（DCR，[RFC 7591](https://www.rfc-editor.org/rfc/rfc7591)）时，n8n 会向 OAuth2 服务器发送注册请求。服务器返回一个客户端 ID，有时还有客户端密钥。每个凭据各自注册自己的客户端。
 
-n8n uses CIMD when all these conditions are true:
+当以下所有条件都满足时，n8n 使用 CIMD：
 
-* CIMD is on for the instance. It's on for n8n Cloud. On a self-hosted instance, refer to [Turn on CIMD on a self-hosted instance](#turn-on-cimd-on-a-self-hosted-instance).
-* The document URL is an HTTPS URL with a path.
-* The OAuth2 server supports CIMD, PKCE with the `S256` method, and public clients.
-* The credential doesn't use [JWE token decryption](/deploy/host-n8n/configure-n8n/security/decrypt-oauth-20-tokens-with-jwe/).
+* 实例上 CIMD 已开启。n8n Cloud 上默认开启。自托管实例请参考[在自托管实例上开启 CIMD](#在自托管实例上开启-cimd)。
+* 文档 URL 是一个带路径的 HTTPS URL。
+* OAuth2 服务器支持 CIMD、使用 `S256` 方法的 PKCE，以及公共客户端。
+* 该凭据未使用 [JWE 令牌解密](/deploy/host-n8n/configure-n8n/security/decrypt-oauth-20-tokens-with-jwe/)。
 
-Otherwise n8n uses DCR, and shows an error if the server doesn't support DCR either. A server that supports only CIMD works only when CIMD is on.
+否则 n8n 使用 DCR；如果服务器也不支持 DCR，则会显示错误。只支持 CIMD 的服务器只有在 CIMD 开启时才能工作。
 
-From n8n 2.49.0 and n8n 3.2.2, DCR also needs a server that supports PKCE with `S256`.
+自 n8n 2.49.0 和 n8n 3.2.2 起，DCR 也要求服务器支持使用 `S256` 的 PKCE。
 
-## CIMD on n8n Cloud
+## n8n Cloud 上的 CIMD
 
-On n8n Cloud, CIMD is on and you don't configure anything. All n8n Cloud instances share one client metadata document:
+在 n8n Cloud 上，CIMD 已开启，你无需任何配置。所有 n8n Cloud 实例共用一份客户端元数据文档：
 
 ```
 https://oauth.n8n.cloud/client-metadata.json
 ```
 
-When n8n uses CIMD, this URL is the client ID that the OAuth2 server sees. The document lists `https://oauth.n8n.cloud/oauth2/callback` as its redirect URL, because n8n Cloud sends all OAuth callbacks through that address.
+当 n8n 使用 CIMD 时，这个 URL 就是 OAuth2 服务器看到的客户端 ID。该文档把 `https://oauth.n8n.cloud/oauth2/callback` 列为重定向 URL，因为 n8n Cloud 通过该地址传送所有 OAuth 回调。
 
-If the OAuth2 server doesn't support CIMD, n8n Cloud uses DCR, as described in [How n8n registers the client: CIMD and DCR](#how-n8n-registers-the-client-cimd-and-dcr).
+如果 OAuth2 服务器不支持 CIMD，n8n Cloud 会按[n8n 如何注册客户端：CIMD 与 DCR](#n8n-如何注册客户端cimd-与-dcr)所述改用 DCR。
 
-## Turn on CIMD on a self-hosted instance
+## 在自托管实例上开启 CIMD
 
-CIMD is off by default. The OAuth2 server has to download the metadata document from your instance, and n8n can't tell in advance whether the server can reach it.
+CIMD 默认关闭。OAuth2 服务器需要从你的实例下载元数据文档，而 n8n 无法预先判断服务器能否访问到它。
 
-Turn on CIMD only if your instance has a public HTTPS URL and OAuth2 servers can download `https://<your-n8n-domain>/rest/oauth2-credential/client-metadata.json` without logging in.
+只有当你的实例拥有公开的 HTTPS URL，且 OAuth2 服务器无需登录即可下载 `https://<your-n8n-domain>/rest/oauth2-credential/client-metadata.json` 时，才开启 CIMD。
 
-Keep CIMD off if n8n runs on your computer, on an intranet, or behind a proxy that requires a login, such as an SSO proxy. n8n then uses DCR. To use CIMD anyway, host the document somewhere else. Refer to [Use your own client metadata document](#use-your-own-client-metadata-document).
+如果 n8n 运行在你的电脑、内网，或需要登录的代理（例如 SSO 代理）之后，请保持 CIMD 关闭。此时 n8n 会使用 DCR。如果你仍想使用 CIMD，可以把文档托管在别处，参考[使用你自己的客户端元数据文档](#使用你自己的客户端元数据文档)。
 
-To turn on CIMD:
+开启 CIMD 的步骤：
 
-1. Set `N8N_EDITOR_BASE_URL` to your instance's public HTTPS URL. n8n builds the document URL and the OAuth callback URL from it. If you don't set it, n8n uses the webhook URL.
-2. Set `N8N_OAUTH_CIMD_ENABLED` to `true`. Refer to [Credentials environment variables](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/credentials/).
-3. Restart n8n.
-4. Check that the document loads from outside your network:
+1. 把 `N8N_EDITOR_BASE_URL` 设为实例的公开 HTTPS URL。n8n 会由它生成文档 URL 和 OAuth 回调 URL。如果不设置，n8n 会使用 webhook URL。
+2. 把 `N8N_OAUTH_CIMD_ENABLED` 设为 `true`。参考[凭据环境变量](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/credentials/)。
+3. 重启 n8n。
+4. 检查文档能否从你的网络外部加载：
 
    ```shell
    curl https://<your-n8n-domain>/rest/oauth2-credential/client-metadata.json
    ```
-5. Connect or reconnect your credentials.
+5. 连接或重新连接你的凭据。
 
-The document looks like this:
+文档内容如下：
 
 ```json
 {
@@ -98,95 +98,94 @@ The document looks like this:
 }
 ```
 
-While CIMD is off, the document URL returns `404`.
+CIMD 关闭时，文档 URL 会返回 `404`。
 
-If the document URL isn't an HTTPS URL with a path, n8n uses DCR and logs this warning: `Client ID metadata document URL is not an HTTPS URL with a path, using DCR instead`.
+如果文档 URL 不是带路径的 HTTPS URL，n8n 会改用 DCR，并记录这条警告：`Client ID metadata document URL is not an HTTPS URL with a path, using DCR instead`。
 
-## Use your own client metadata document
+## 使用你自己的客户端元数据文档
 
-You can host the client metadata document on another HTTPS server. This helps when OAuth2 servers can't reach your instance but your users' browsers can: the server only downloads the document, and the OAuth callback goes through the user's browser.
+你可以把客户端元数据文档托管在另一台 HTTPS 服务器上。当 OAuth2 服务器无法访问你的实例、但用户的浏览器可以访问时，这样做很有用：服务器只需下载文档，而 OAuth 回调经过用户的浏览器。
 
-1. Host a JSON document over HTTPS, with no login. Start from the document in [Turn on CIMD on a self-hosted instance](#turn-on-cimd-on-a-self-hosted-instance) and change two things:
-   * Set `client_id` to the document's own URL.
-   * Make sure `redirect_uris` contains your instance's OAuth callback URL: `https://<your-n8n-domain>/rest/oauth2-credential/callback`.
-2. Set `N8N_OAUTH_CLIENT_METADATA_URL` to the document URL.
-3. Set `N8N_OAUTH_CIMD_ENABLED` to `true`.
-4. Restart n8n.
+1. 通过 HTTPS（无需登录）托管一个 JSON 文档。以[在自托管实例上开启 CIMD](#在自托管实例上开启-cimd)中的文档为起点，改两处：
+   * 把 `client_id` 设为文档自身的 URL。
+   * 确保 `redirect_uris` 包含你实例的 OAuth 回调 URL：`https://<your-n8n-domain>/rest/oauth2-credential/callback`。
+2. 把 `N8N_OAUTH_CLIENT_METADATA_URL` 设为该文档 URL。
+3. 把 `N8N_OAUTH_CIMD_ENABLED` 设为 `true`。
+4. 重启 n8n。
 
-If your instance's OAuth callback URL changes, update `redirect_uris`. If the document URL changes, keep the old URL working until all credentials have reconnected.
+如果你实例的 OAuth 回调 URL 发生变化，请更新 `redirect_uris`。如果文档 URL 发生变化，请让旧 URL 继续可用，直到所有凭据都完成重新连接。
 
-## Existing credentials and automatic registration
+## 已有凭据与自动注册
 
-n8n registers the client when you select **Connect my account**, so credentials you connected before CIMD was on keep their DCR client ID. This applies to self-hosted instances where you turned on CIMD, and to n8n Cloud credentials connected before CIMD reached your instance. When you reconnect one, n8n switches to CIMD only if all the conditions in [How n8n registers the client: CIMD and DCR](#how-n8n-registers-the-client-cimd-and-dcr) are true. After the switch, the client ID is the document URL and n8n deletes the stored client secret.
+n8n 在你选择**连接我的账户**时注册客户端，因此在 CIMD 开启之前连接的凭据会保留其 DCR 客户端 ID。这适用于你开启了 CIMD 的自托管实例，以及在 CIMD 到达你的 n8n Cloud 实例之前连接的 n8n Cloud 凭据。重新连接某个凭据时，只有当[n8n 如何注册客户端：CIMD 与 DCR](#n8n-如何注册客户端cimd-与-dcr)中的所有条件都满足时，n8n 才会切换到 CIMD。切换后，客户端 ID 变为文档 URL，n8n 会删除已存储的客户端密钥。
 
-Token refreshes use the stored client ID and don't register a new client.
+令牌刷新使用已存储的客户端 ID，不会注册新的客户端。
 
-## Troubleshoot automatic registration
+## 排查自动注册问题
 
-### An error shows on the OAuth2 server's page
+### OAuth2 服务器页面上显示错误
 
-When CIMD fails, the OAuth2 server shows the error on its own page, not in n8n. For example: `This authorization request is invalid.` On a self-hosted instance, the most common cause is that the server can't download the metadata document.
+CIMD 失败时，OAuth2 服务器会在它自己的页面上显示错误，而不是在 n8n 中。例如：`This authorization request is invalid.` 在自托管实例上，最常见的原因是服务器无法下载元数据文档。
 
-To fix it on a self-hosted instance, do one of the following:
+在自托管实例上，可以采用以下任一方法修复：
 
-* Check that the document loads from outside your network. Refer to [Turn on CIMD on a self-hosted instance](#turn-on-cimd-on-a-self-hosted-instance).
-* Set `N8N_OAUTH_CIMD_ENABLED` to `false`, restart n8n, and reconnect the credential. n8n then uses DCR.
-* Use your own OAuth app. In an MCP credential, turn off **Register Client Automatically**. In other credentials, select **Custom OAuth2**. Then enter a client ID and client secret.
+* 检查文档能否从你的网络外部加载。参考[在自托管实例上开启 CIMD](#在自托管实例上开启-cimd)。
+* 把 `N8N_OAUTH_CIMD_ENABLED` 设为 `false`，重启 n8n，然后重新连接凭据。此时 n8n 会使用 DCR。
+* 使用你自己的 OAuth 应用。在 MCP 凭据中，关闭**自动注册客户端**。在其他凭据中，选择**自定义 OAuth2**，然后输入客户端 ID 和客户端密钥。
 
-On n8n Cloud, you can't turn off CIMD. Use your own OAuth app instead, or contact the server's provider.
+在 n8n Cloud 上，你无法关闭 CIMD。请改用自己的 OAuth 应用，或联系该服务器的提供方。
 
-### The OAuth2 server doesn't support automatic client registration
+### OAuth2 服务器不支持自动客户端注册
 
-n8n shows this error when the server supports neither CIMD nor DCR, or supports only CIMD while CIMD is off on a self-hosted instance:
+当服务器既不支持 CIMD 也不支持 DCR，或只支持 CIMD 而自托管实例上 CIMD 处于关闭状态时，n8n 会显示这个错误：
 
 ```
 The OAuth2 server does not support automatic client registration. Enter the client ID of your own OAuth app instead.
 ```
 
-On a self-hosted instance, if the server supports CIMD, turn CIMD on. If it doesn't, use your own OAuth app.
+在自托管实例上，如果服务器支持 CIMD，请开启 CIMD；如果不支持，请使用你自己的 OAuth 应用。
 
-On n8n Cloud, use your own OAuth app.
+在 n8n Cloud 上，请使用你自己的 OAuth 应用。
 
-### The OAuth2 server doesn't support PKCE
+### OAuth2 服务器不支持 PKCE
 
 ```
 The OAuth2 server does not support PKCE with the S256 method, which automatic client registration requires
 ```
 
-From n8n 2.49.0 and n8n 3.2.2, automatic registration needs a server that supports PKCE with `S256`. If you see this error, use your own OAuth app.
+自 n8n 2.49.0 和 n8n 3.2.2 起，自动注册要求服务器支持使用 `S256` 的 PKCE。如果你看到这个错误，请使用你自己的 OAuth 应用。
 
-### n8n can't read the OAuth2 server's metadata
+### n8n 无法读取 OAuth2 服务器的元数据
 
 ```
 Failed to discover OAuth2 authorization server metadata. Tried: <urls>. Last error: <error>
 ```
 
-n8n didn't get valid metadata from the server. One cause is an `issuer` in the metadata that doesn't match the server URL. For an MCP credential, check the MCP server URL first. If it's correct, contact the server's provider or use your own OAuth app.
+n8n 未能从服务器获取有效元数据。一种原因是元数据中的 `issuer` 与服务器 URL 不匹配。对于 MCP 凭据，请先检查 MCP 服务器 URL。如果无误，请联系该服务器的提供方，或使用你自己的 OAuth 应用。
 
-### The OAuth2 server returned an error
+### OAuth2 服务器返回了错误
 
-If the OAuth2 server sends back an error instead of an authorization code, the n8n window shows `The OAuth2 server returned an error.` When n8n can confirm which server sent the error, the window also shows the server's error code and description, for example `access_denied` after you deny access on the consent page. When n8n can't confirm it, the details stay hidden.
+如果 OAuth2 服务器返回的是错误而不是授权码，n8n 窗口会显示 `The OAuth2 server returned an error.`。当 n8n 能确认是哪台服务器发来的错误时，窗口还会显示该服务器的错误码和描述，例如你在同意页面上拒绝访问后的 `access_denied`。当 n8n 无法确认时，这些细节会保持隐藏。
 
-### The authorization response came from an unexpected server
+### 授权响应来自意外的服务器
 
 ```
 The authorization response came from an unexpected OAuth2 server.
 ```
 
-The response came from a different server than the one n8n sent you to, so n8n stops the connection. Reconnect the credential. If the error comes back, contact the server's provider.
+响应来自的服务器与 n8n 把你引导去的那个不同，因此 n8n 会中止连接。请重新连接凭据。如果错误再次出现，请联系该服务器的提供方。
 
-### Redirect URI errors
+### 重定向 URI 错误
 
-An error about an invalid or mismatched redirect URI means the OAuth2 server rejects n8n's OAuth callback URL. With DCR, check that the server accepts the **OAuth Redirect URL** shown in the credential, character for character. With your own client metadata document, check that `redirect_uris` contains that URL.
+关于重定向 URI 无效或不匹配的错误，意味着 OAuth2 服务器拒绝了 n8n 的 OAuth 回调 URL。使用 DCR 时，请检查服务器是否逐字符接受凭据中显示的 **OAuth 重定向 URL**。使用你自己的客户端元数据文档时，请检查 `redirect_uris` 是否包含该 URL。
 
-## Related resources
+## 相关资源
 
-* [Manage credentials](/administer/manage-credentials/)
-* [Share credentials securely](/administer/manage-credentials/share-credentials-securely/)
-* [Use personal credentials in projects](/administer/manage-credentials/use-personal-credentials-in-projects/)
-* [End-user credentials](/administer/manage-credentials/end-user-credentials/)
-* [Credential overwrites](/administer/manage-credentials/credential-overwrites/)
-* [Use external secret stores](/administer/manage-credentials/use-external-secret-stores/)
-* [MCP credentials](/integrations/builtin/credentials/mcp/)
-* [Credentials environment variables](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/credentials/)
-
+* [管理凭据](/administer/manage-credentials/)
+* [安全地共享凭据](/administer/manage-credentials/share-credentials-securely/)
+* [在项目中使用个人凭据](/administer/manage-credentials/use-personal-credentials-in-projects/)
+* [终端用户凭据](/administer/manage-credentials/end-user-credentials/)
+* [凭据覆盖](/administer/manage-credentials/credential-overwrites/)
+* [使用外部密钥存储](/administer/manage-credentials/use-external-secret-stores/)
+* [MCP 凭据](/integrations/builtin/credentials/mcp/)
+* [凭据环境变量](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/credentials/)

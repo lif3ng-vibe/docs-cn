@@ -1,45 +1,44 @@
 ---
-title: "Manage users"
-description: "Set up user management, invite users, and delete users in n8n."
+title: "管理用户"
+description: "在 n8n 中设置用户管理、邀请用户和删除用户。"
 ---
 
 
-Set up user management, invite users, and delete users in n8n.
+在 n8n 中设置用户管理、邀请用户和删除用户。
 
-You manage who can access your n8n instance from the **Instance settings** > **Users** page, which lists all users, including ones with pending invitations.
+你在**实例设置** > **用户**页面管理谁可以访问你的 n8n 实例。该页面列出所有用户，包括邀请尚未被接受的用户。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-User management, including adding and removing users, is available on:
+用户管理（包括添加和移除用户）在以下套餐可用：
 
-* **n8n Cloud:** Starter, Pro, Enterprise
-* **Self-hosted:** Community, Registered Community, Business, Enterprise
+* **n8n Cloud：**Starter、Pro、企业版
+* **自托管：**社区版、注册社区版、Business、企业版
   :::
 
-## Who can manage users <a id="who-can-manage-users"></a>
+## 谁可以管理用户 <a id="who-can-manage-users"></a>
 
-Your [instance role](/administer/manage-users-and-access/set-permissions-and-roles-rbac/understand-instance-roles/) decides whether you can add and remove users, and set up user management:
+你的[实例角色](/administer/manage-users-and-access/set-permissions-and-roles-rbac/understand-instance-roles/)决定你能否添加和移除用户，以及能否设置用户管理：
 
-* **Owner and Admin:** can invite users, resend invitations, and delete users. On plans without the Admin role, only the owner can do these things.
-* **Member and Chat user:** can't add or remove users.
-* **Custom instance roles:** on Enterprise, you can give a role the **Members** > **Manage** permission to let its users invite, remove, and update users without making them Admins. Refer to [Create custom instance roles](/administer/manage-users-and-access/set-permissions-and-roles-rbac/create-custom-instance-roles/).
+* **所有者和管理员**：可以邀请用户、重发邀请、删除用户。在没有管理员角色的套餐上，只有所有者能做这些事。
+* **成员和聊天用户（Chat user）**：不能添加或移除用户。
+* **自定义实例角色**：在企业版中，你可以给某个角色授予**成员** > **管理**权限，让该角色的用户无需成为管理员即可邀请、移除和更新用户。参考[创建自定义实例角色](/administer/manage-users-and-access/set-permissions-and-roles-rbac/create-custom-instance-roles/)。
 
-The owner sets up user management for the first time. n8n doesn't let you delete the owner.
+用户管理由所有者首次设置。n8n 不允许删除所有者。
 
-If SSO is your authentication method, your identity provider manages your users and n8n blocks invitations. Some SAML and OIDC setups that use SCIM are an exception. Refer to [Verify user identity](/administer/manage-users-and-access/verify-user-identity/).
+如果你的认证方式是 SSO，用户由你的身份提供方管理，n8n 会阻止邀请。使用 SCIM 的部分 SAML 和 OIDC 配置是例外。参考[验证用户身份](/administer/manage-users-and-access/verify-user-identity/)。
 
-## In this section
+## 本节内容
 
-* [Set up user management](/administer/manage-users-and-access/manage-users/set-up-user-management/): set up user management on n8n Cloud or on a self-hosted instance.
-* [Add and remove users](/administer/manage-users-and-access/manage-users/add-and-remove-users/): invite users, resend pending invitations, and delete users.
+* [设置用户管理](/administer/manage-users-and-access/manage-users/set-up-user-management/)：在 n8n Cloud 或自托管实例上设置用户管理。
+* [添加和移除用户](/administer/manage-users-and-access/manage-users/add-and-remove-users/)：邀请用户、重发待处理邀请和删除用户。
 
-## Related resources
+## 相关资源
 
-* [Manage users and access](/administer/manage-users-and-access/)
-* [Organize work in projects](/administer/manage-users-and-access/organize-work-in-projects/)
-* [Set permissions and roles (RBAC)](/administer/manage-users-and-access/set-permissions-and-roles-rbac/)
-* [Verify user identity](/administer/manage-users-and-access/verify-user-identity/)
-* [Node and credential policies](/administer/policies-and-limits/control-node-availability/)
-* [Follow best practices](/administer/manage-users-and-access/follow-best-practices/)
-
+* [管理用户与访问](/administer/manage-users-and-access/)
+* [在项目中组织工作](/administer/manage-users-and-access/organize-work-in-projects/)
+* [设置权限与角色（RBAC）](/administer/manage-users-and-access/set-permissions-and-roles-rbac/)
+* [验证用户身份](/administer/manage-users-and-access/verify-user-identity/)
+* [节点与凭据策略](/administer/policies-and-limits/control-node-availability/)
+* [遵循最佳实践](/administer/manage-users-and-access/follow-best-practices/)

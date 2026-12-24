@@ -1,187 +1,186 @@
 ---
-title: "Node and credential policies"
-description: "Use node type policies and credential type policies to control which nodes and credential types users can use in an instance or a project."
+title: "节点与凭据策略"
+description: "使用节点类型策略和凭据类型策略，控制用户在实例或项目中可以使用哪些节点和凭据类型。"
 ---
 
 
-Use node type policies and credential type policies to control which nodes and credential types users can use in an instance or a project.
+使用节点类型策略和凭据类型策略，控制用户在实例或项目中可以使用哪些节点和凭据类型。
 
-Type policies are rules that decide which nodes and which credential types users can use, for the whole instance or for one project.
+类型策略（type policy）是决定用户可以使用哪些节点和哪些凭据类型的规则，作用范围可以是整个实例，也可以是单个项目。
 
-There are two kinds of policy:
+策略有两种：
 
-* **Node type policies** control which nodes users can add, publish, and run.
-* **Credential type policies** control which credential types workflows can use.
+* **节点类型策略**控制用户可以添加、发布和运行哪些节点。
+* **凭据类型策略**控制工作流可以使用哪些凭据类型。
 
 :::note
-**Preview status**
+**预览状态**
 
-Node type policies and credential type policies are in Preview and may change in future releases. Avoid relying on them in production. Refer to [Understand feature availability](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed) for what Preview means.
+节点类型策略和凭据类型策略目前处于预览（Preview）阶段，未来版本可能发生变化。请避免在生产环境中依赖它们。Preview 的含义参见 [了解功能可用性](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed)。
 :::
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Type policies are available on:
+类型策略可用于：
 
-* **n8n Cloud:** Enterprise
-* **Self-hosted:** Enterprise
+* **n8n Cloud**：企业版
+* **自托管**：企业版
 
-Node type policies and credential type policies are available from n8n 2.45.0. The restrictions that builders see in the editor are available from n8n 2.50.0 on 2.x and from n8n 3.4.0 on 3.x. The **Node and credential policies** settings page is available from n8n 2.50.0 on 2.x and from n8n 3.4.0 on 3.x. The project policy pages are available from n8n 3.7.0. n8n 3.4.1 to 3.5 have an earlier version of them, with fewer features. In n8n 3.6, set project policies with the API.
+节点类型策略和凭据类型策略自 n8n 2.45.0 起可用。构建者在编辑器中看到的限制自 2.x 的 n8n 2.50.0 和 3.x 的 n8n 3.4.0 起可用。**Node and credential policies** 设置页面自 2.x 的 n8n 2.50.0 和 3.x 的 n8n 3.4.0 起可用。项目策略页面自 n8n 3.7.0 起可用。n8n 3.4.1 到 3.5 中存在功能较少的早期版本。在 n8n 3.6 中，请使用 API 设置项目策略。
 :::
 
-An instance owner or admin sets the instance policy, and can give a team project its own policy that restricts types further or allows types set to **Projects decide**. They can do both in the UI or with the [public API](/administer/policies-and-limits/control-node-availability/set-a-policy-with-the-api/). For the UI, refer to [Set an instance policy in the UI](/administer/policies-and-limits/control-node-availability/set-a-policy-in-the-ui/) and [Set a project policy in the UI](/administer/policies-and-limits/control-node-availability/set-a-project-policy-in-the-ui/). A user with the **Admin** role in a project can set that project's policy with the public API.
+实例所有者或管理员设置实例策略，还可以为团队项目单独设置策略，进一步收紧类型，或放行被设为 **Projects decide** 的类型。这两种操作都可以在 UI 中完成，也可以用 [public API](/administer/policies-and-limits/control-node-availability/set-a-policy-with-the-api/) 完成。UI 操作参见 [在 UI 中设置实例策略](/administer/policies-and-limits/control-node-availability/set-a-policy-in-the-ui/)和 [在 UI 中设置项目策略](/administer/policies-and-limits/control-node-availability/set-a-project-policy-in-the-ui/)。拥有项目 **Admin** 角色的用户可以使用 public API 设置该项目的策略。
 
-## In this section
+## 本节内容
 
-* [Node type policies](/administer/policies-and-limits/control-node-availability/node-type-policies/): the node selectors, and what users see when a node is blocked.
-* [Credential type policies](/administer/policies-and-limits/control-node-availability/credential-type-policies/): the credential selectors, including `extends`, and what users see when a credential type is blocked.
-* [Set an instance policy in the UI](/administer/policies-and-limits/control-node-availability/set-a-policy-in-the-ui/): allow or restrict nodes and credential types for the instance.
-* [Set a project policy in the UI](/administer/policies-and-limits/control-node-availability/set-a-project-policy-in-the-ui/): give a team project its own policy, restrict or allow types for that project, and delete the policy.
-* [Set a policy with the API](/administer/policies-and-limits/control-node-availability/set-a-policy-with-the-api/): set instance and project policies, with examples.
+* [节点类型策略](/administer/policies-and-limits/control-node-availability/node-type-policies/)：节点选择器，以及节点被阻止时用户会看到什么。
+* [凭据类型策略](/administer/policies-and-limits/control-node-availability/credential-type-policies/)：凭据选择器（包括 `extends`），以及凭据类型被阻止时用户会看到什么。
+* [在 UI 中设置实例策略](/administer/policies-and-limits/control-node-availability/set-a-policy-in-the-ui/)：为实例放行或收紧节点与凭据类型。
+* [在 UI 中设置项目策略](/administer/policies-and-limits/control-node-availability/set-a-project-policy-in-the-ui/)：为团队项目单独设置策略、收紧或放行该项目的类型，以及删除策略。
+* [使用 API 设置策略](/administer/policies-and-limits/control-node-availability/set-a-policy-with-the-api/)：设置实例和项目策略，附示例。
 
-## How type policies work
+## 类型策略的工作原理
 
-A policy has a list of rules and a default action. Both kinds of policy work in the same way. They differ in what a rule matches. Refer to [Node type policies](/administer/policies-and-limits/control-node-availability/node-type-policies/) and [Credential type policies](/administer/policies-and-limits/control-node-availability/credential-type-policies/) for the selectors of each kind.
+一条策略包含一组规则和一个默认动作。两类策略的运作方式相同，区别在于规则匹配什么对象。每类策略的选择器参见 [节点类型策略](/administer/policies-and-limits/control-node-availability/node-type-policies/)和 [凭据类型策略](/administer/policies-and-limits/control-node-availability/credential-type-policies/)。
 
-Each rule has:
+每条规则包括：
 
-* `id`: a name for the rule, unique in the policy. n8n reports this ID when the rule blocks a node or a credential type.
-* `action`: `allow`, `deny`, or `delegate`. Only the instance policy accepts `delegate`.
-* `selector`: the nodes or credential types the rule matches.
+* `id`：规则名称，在策略内唯一。当该规则阻止某个节点或凭据类型时，n8n 会报告这个 ID。
+* `action`：`allow`、`deny` 或 `delegate`。只有实例策略接受 `delegate`。
+* `selector`：该规则匹配的节点或凭据类型。
 
-n8n checks the rules in order and uses the first rule that matches. If no rule matches, n8n uses the policy's `defaultAction`.
+n8n 按顺序检查规则，使用第一条匹配的规则。如果没有规则匹配，n8n 使用策略的 `defaultAction`。
 
-### How instance and project policies combine
+### 实例策略与项目策略如何叠加
 
-n8n evaluates the instance policy first, then the project policy:
+n8n 先评估实例策略，再评估项目策略：
 
-| Instance verdict | In the UI           | Result                                                                                                                                      |
+| 实例裁决           | 在 UI 中显示        | 结果                                                                                                                                      |
 | ---------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `deny`           | **Restricted**      | The node or credential type is blocked. A project can't allow it again.                                                                     |
-| `allow`          | **Allowed**         | The project policy decides. A project can only restrict further.                                                                            |
-| `delegate`       | **Projects decide** | The node or credential type is blocked unless the project has an explicit `allow` rule for it. The project's `defaultAction` doesn't count. |
+| `deny`           | **Restricted**      | 该节点或凭据类型被阻止。项目无法再放行它。                                                                     |
+| `allow`          | **Allowed**         | 由项目策略决定。项目只能进一步收紧。                                                                            |
+| `delegate`       | **Projects decide** | 该节点或凭据类型默认被阻止，除非项目对它有明确的 `allow` 规则。项目的 `defaultAction` 不算数。 |
 
-Use `delegate` for nodes or credential types you want blocked by default but that a project policy can turn on for that project. An instance owner or admin can turn the type on in the UI, and a user with the **Admin** role in the project can turn it on with the API. Only the instance policy accepts `delegate`.
+对于你希望默认被阻止、但允许项目策略针对该项目开启的节点或凭据类型，可以使用 `delegate`。实例所有者或管理员可以在 UI 中开启该类型，拥有项目 **Admin** 角色的用户可以用 API 开启它。只有实例策略接受 `delegate`。
 
-A personal project always follows the instance policy. You can't set a policy for a personal project.
+个人项目始终遵循实例策略。你不能为个人项目设置策略。
 
-Without any policy, every node and every credential type is available.
+没有任何策略时，所有节点和所有凭据类型都可用。
 
-Use a policy to block nodes per project and keep them installed. On self-hosted instances, use [`NODES_EXCLUDE`](/deploy/host-n8n/configure-n8n/security/block-specific-nodes/) to remove nodes from the whole instance.
+可以用策略按项目阻止节点、同时保持节点处于安装状态。在自托管实例上，如果想把节点从整个实例中移除，使用 [`NODES_EXCLUDE`](/deploy/host-n8n/configure-n8n/security/block-specific-nodes/)。
 
-### Node and credential type policies are independent
+### 节点类型策略与凭据类型策略相互独立
 
-n8n checks a node type policy and a credential type policy separately. If either one blocks something in a workflow, n8n blocks the workflow. A rule in one policy never allows what a rule in the other policy blocks.
+n8n 会分别检查节点类型策略和凭据类型策略。只要其中一条策略阻止了工作流中的某个东西，n8n 就会阻止该工作流。一条策略中的规则永远不会放行另一条策略阻止的东西。
 
-For example, a credential type policy that blocks `slackApi` has these effects:
+例如，阻止 `slackApi` 的凭据类型策略会产生以下效果：
 
-* The **Slack** node can't use a `slackApi` credential.
-* An **HTTP Request** node that uses the same `slackApi` credential can't use it either.
+* **Slack** 节点无法使用 `slackApi` 凭据。
+* 使用同一个 `slackApi` 凭据的 **HTTP Request** 节点也无法使用它。
 
-A node type policy that blocks only the **Slack** node doesn't have the second effect. The **HTTP Request** node can still use the credential. To stop every use of a credential type, block the credential type.
+只阻止 **Slack** 节点的节点类型策略则没有第二种效果。**HTTP Request** 节点仍可使用该凭据。要杜绝某种凭据类型的一切使用，请阻止该凭据类型。
 
-## Where n8n checks type policies
+## n8n 在哪些环节检查类型策略
 
-n8n checks node types and credential types at these points:
+n8n 会在以下环节检查节点类型和凭据类型：
 
-| Point                                                         | Node type policy                                                                                                                    | Credential type policy                                                                                                                    |
+| 环节                                                        | 节点类型策略                                                                                                                    | 凭据类型策略                                                                                                                    |
 | ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| Save a workflow                                               | Refused if the save adds a blocked node type.                                                                                       | Refused if the save adds a blocked credential type.                                                                                       |
-| Publish a workflow                                            | Refused if the workflow has a blocked node type.                                                                                    | Refused if a node uses a blocked credential type.                                                                                         |
-| Run a workflow, including from a trigger or as a sub-workflow | Refused. n8n records a failed execution.                                                                                            | Refused. n8n records a failed execution.                                                                                                  |
-| Move a workflow to another project                            | Allowed. n8n warns you first. If the workflow is published and the target project blocks one of its node types, n8n unpublishes it. | Allowed. n8n warns you first. If the workflow is published and the target project blocks one of its credential types, n8n unpublishes it. |
-| Import a workflow                                             | Checked against the project that receives it.                                                                                       | Checked against the project that receives it.                                                                                             |
-| Create a credential                                           | Not checked.                                                                                                                        | Refused if the type is blocked.                                                                                                           |
-| Change the type of a credential                               | Not checked.                                                                                                                        | Refused if the new type is blocked.                                                                                                       |
-| Move a credential to another project                          | Not checked.                                                                                                                        | Allowed. n8n warns you first. Workflows in the target project can't use the credential if that project blocks its type.                   |
-| Delete a user or a project and transfer their work            | Refused if the target project blocks a node type that a transferred workflow uses.                                                  | Refused if the target project blocks the type of a transferred credential, or a credential type that a transferred workflow uses.         |
-| Use a credential                                              | Refused if the node that asks for it is blocked.                                                                                    | Refused if the credential's type is blocked, for any node.                                                                                |
+| 保存工作流                                              | 如果保存引入了被阻止的节点类型，则拒绝。                                                                                       | 如果保存引入了被阻止的凭据类型，则拒绝。                                                                                       |
+| 发布工作流                                            | 如果工作流包含被阻止的节点类型，则拒绝。                                                                                    | 如果某个节点使用了被阻止的凭据类型，则拒绝。                                                                                         |
+| 运行工作流（包括由触发器或作为子工作流运行） | 拒绝。n8n 记录一次失败的执行。                                                                                            | 拒绝。n8n 记录一次失败的执行。                                                                                                  |
+| 把工作流移动到其他项目                            | 允许。n8n 会先发出警告。如果工作流已发布，且目标项目阻止了它使用的某个节点类型，n8n 会将其取消发布。 | 允许。n8n 会先发出警告。如果工作流已发布，且目标项目阻止了它使用的某个凭据类型，n8n 会将其取消发布。 |
+| 导入工作流                                              | 按接收它的项目进行检查。                                                                                       | 按接收它的项目进行检查。                                                                                             |
+| 创建凭据                                              | 不检查。                                                                                                                        | 如果类型被阻止，则拒绝。                                                                                                           |
+| 更改凭据的类型                                      | 不检查。                                                                                                                        | 如果新类型被阻止，则拒绝。                                                                                                       |
+| 把凭据移动到其他项目                            | 不检查。                                                                                                                        | 允许。n8n 会先发出警告。如果目标项目阻止了该凭据的类型，目标项目中的工作流将无法使用它。                   |
+| 删除用户或项目并转移其工作                        | 如果目标项目阻止了被转移工作流使用的某个节点类型，则拒绝。                                                  | 如果目标项目阻止了被转移凭据的类型，或被转移工作流使用的某个凭据类型，则拒绝。         |
+| 使用凭据                                              | 如果请求使用它的节点被阻止，则拒绝。                                                                                    | 如果凭据的类型被阻止，则对任何节点拒绝。                                                                                |
 
-n8n checks a credential type each time something uses the credential. This includes:
+n8n 在每次有东西使用凭据时都会检查凭据类型，包括：
 
-* A workflow run.
-* A node that loads options for a parameter, such as a dropdown.
-* The credential test.
-* OAuth sign-in.
+* 工作流运行。
+* 为参数加载选项（例如下拉框）的节点。
+* 凭据测试。
+* OAuth 登录。
 
-A credential type policy doesn't check the node that asks for the credential. A node type policy doesn't check the type of the credential.
+凭据类型策略不会检查请求使用凭据的节点。节点类型策略不会检查凭据的类型。
 
-How n8n handles an import depends on where it comes from:
+n8n 如何处理导入，取决于导入来源：
 
-* **Editor:** after the import, n8n shows **Imported with N restricted items** and lists the blocked nodes and credential types. n8n refuses the save if it adds a blocked type to the workflow.
-* **CLI import (`n8n import:workflow` and `n8n import:credentials`):** n8n skips each blocked workflow or credential and imports the rest.
-* **Package import:** n8n refuses the whole package if a workflow or credential in it uses a blocked type.
-* **Source control pull:** n8n skips each blocked workflow or credential and reports it in the pull result.
+* **编辑器：**导入后，n8n 会显示 **Imported with N restricted items**，并列出被阻止的节点和凭据类型。如果保存会给工作流引入被阻止的类型，n8n 会拒绝保存。
+* **CLI 导入（`n8n import:workflow` 和 `n8n import:credentials`）：**n8n 会跳过每个被阻止的工作流或凭据，导入其余部分。
+* **包导入：**如果包中的某个工作流或凭据使用了被阻止的类型，n8n 会拒绝整个包。
+* **源码管理拉取：**n8n 会跳过每个被阻止的工作流或凭据，并在拉取结果中报告。
 
-## Workflows and credentials that already use a blocked type
+## 已在使用被阻止类型的工作流与凭据
 
-A new policy doesn't change existing workflows or credentials, but it limits what users can do with them.
+新策略不会改变既有工作流或凭据，但会限制用户能对它们做什么。
 
-For a workflow that has a blocked node or credential type:
+对于包含被阻止节点或凭据类型的工作流：
 
-| Action                                             | Result                                                                                             |
+| 操作                                             | 结果                                                                                             |
 | -------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Open and edit                                      | Allowed.                                                                                           |
-| Save                                               | Allowed, as long as the save doesn't add a new blocked node type or credential type.               |
-| Publish                                            | Refused.                                                                                           |
-| Run, including from a trigger or as a sub-workflow | Refused. n8n records the run as a failed execution.                                                |
-| Move to another project                            | Allowed. n8n warns you first. If the target project blocks the type, n8n unpublishes the workflow. |
+| 打开并编辑                                      | 允许。                                                                                           |
+| 保存                                               | 允许，只要保存不会引入新的被阻止节点类型或凭据类型。               |
+| 发布                                            | 拒绝。                                                                                           |
+| 运行（包括由触发器或作为子工作流运行） | 拒绝。n8n 把该次运行记录为失败的执行。                                                |
+| 移动到其他项目                            | 允许。n8n 会先发出警告。如果目标项目阻止该类型，n8n 会取消发布该工作流。 |
 
-Published workflows stay marked as published, but they don't run. n8n refuses each execution and records it as failed. When n8n restarts, it logs that the policy blocked the publication, and the workflow stays published. Triggers and webhooks keep working, but n8n refuses each execution that they start. A webhook caller sees the usual response of the webhook's response mode: a webhook that responds immediately returns `200`, and one that waits for the last node returns `500` with the message `Error in workflow`. To run the workflows again, allow the node or credential type, or remove it from the workflow.
+已发布的工作流仍标记为已发布，但不会运行。n8n 会拒绝每次执行并记录为失败。n8n 重启时，会记录策略阻止了发布，该工作流保持已发布状态。触发器和 webhook 仍会工作，但 n8n 会拒绝它们发起的每次执行。webhook 调用方看到的是该 webhook 响应模式下的常规响应：立即响应的 webhook 返回 `200`，等待最后一个节点的 webhook 返回 `500` 和消息 `Error in workflow`。要让这些工作流重新运行，请放行该节点或凭据类型，或把它从工作流中移除。
 
-To find workflows with a blocked node type, use the **Won't execute** filter in the workflows list. The filter doesn't show workflows that only use a blocked credential type.
+要找出包含被阻止节点类型的工作流，可以使用工作流列表中的 **Won't execute** 过滤器。该过滤器不会显示只使用被阻止凭据类型的工作流。
 
-A disabled node still counts. Users can't add a blocked node as disabled and turn it on later.
+被禁用的节点也算数。用户无法以禁用状态添加被阻止的节点之后再启用它。
 
-For a credential of a blocked type:
+对于被阻止类型的凭据：
 
-| Action                                  | Result                                                                                                                  |
+| 操作                                  | 结果                                                                                                                  |
 | --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| See it in lists                         | Allowed. The credential shows a **Restricted** label.                                                                   |
-| Open it, rename it, and edit its fields | Allowed, as long as the credential type doesn't change.                                                                 |
-| Change its type to a blocked type       | Refused.                                                                                                                |
-| Test it, or use it in a workflow        | Refused.                                                                                                                |
-| Sign in with OAuth                      | Refused if the instance policy denies or delegates the type. Refer to the [limitation for OAuth sign-in](#limitations). |
-| Move it to another project              | Allowed. n8n warns you first. Workflows in the target project can't use it if that project blocks its type.             |
+| 在列表中查看它                         | 允许。该凭据会显示 **Restricted** 标签。                                                                   |
+| 打开、重命名并编辑其字段 | 允许，只要凭据类型不变。                                                                 |
+| 把它的类型改成被阻止的类型       | 拒绝。                                                                                                                |
+| 测试它，或在工作流中使用它        | 拒绝。                                                                                                                |
+| 用 OAuth 登录                      | 如果实例策略 deny 或 delegate 该类型，则拒绝。参见 [OAuth 登录的限制](#限制)。 |
+| 把它移动到其他项目              | 允许。n8n 会先发出警告。如果目标项目阻止其类型，目标项目中的工作流将无法使用它。             |
 
-## Ask an admin for access to a blocked type
+## 向管理员申请被阻止类型的访问权限
 
-Where n8n shows a blocked node or credential type, users can contact an admin to ask for access. n8n picks the admin from the policy that blocks the type:
+在 n8n 显示被阻止节点或凭据类型的地方，用户可以联系管理员申请访问权限。n8n 会从阻止该类型的那条策略中挑选管理员：
 
-* **Contact instance admin:** the instance policy blocks the type, or the workflow is in a personal project. The dialog lists instance owners and admins.
-* **Contact project admin:** the project policy blocks the type, or the instance sets it to **Projects decide** and the project hasn't allowed it. The dialog lists members with the **Admin** role in the project. If the project has no such member, the dialog lists instance owners and admins instead.
+* **联系实例管理员**：实例策略阻止了该类型，或该工作流位于个人项目中。对话框会列出实例所有者和管理员。
+* **联系项目管理员**：项目策略阻止了该类型，或实例把该类型设为 **Projects decide** 且项目尚未放行。对话框会列出项目中拥有 **Admin** 角色的成员。如果项目中没有这样的成员，对话框会改为列出实例所有者和管理员。
 
-The dialog shows each admin's name and email address. Select an email address to write to them with the subject already filled in. If n8n can't list anyone, the dialog tells users to ask the person who manages the project or the instance.
+对话框会显示每位管理员的姓名和邮箱地址。选择一个邮箱地址即可给对方写信，主题已自动填好。如果 n8n 无法列出任何人，对话框会提示用户去找管理该项目或实例的人。
 
-## Limitations
+## 限制
 
-* **No wildcards:** a `name` rule matches one exact node type or credential type. For a node, it also matches the generated tool versions of that node. To match many, use a `package` rule or, for credential types, an `extends` rule.
-* **Rules for types that aren't installed:** n8n saves a rule for a package, node, or credential type that isn't installed and returns a `notLoaded` warning. For example, you can block a community node before anyone installs it. n8n rejects two kinds of rule for credential-only nodes: a `package` rule on `n8n-creds-base`, and a node type `name` rule on `n8n-creds-base.<credential-type>`. Write a credential type rule instead.
-* **No nodes are exempt:** if a node type policy denies by default, it also blocks nodes like **Manual Trigger** and **Sticky Note**. Add `allow` rules for every node your users need.
-* **Not a data boundary:** a policy limits what workflows can do in n8n. It doesn't block the service behind a node or a credential type.
-  * **Node type policy:** blocking a node doesn't block the service behind it. Users can still reach the same API with the **HTTP Request** or **Code** node.
-  * **Credential type policy:** blocking a credential type stops workflows from using stored credentials of that type, also in the **HTTP Request** node. Users can still reach the same API with a token that they enter in the **HTTP Request** or **Code** node, or with a generic credential type such as header authentication.
-  * On self-hosted instances, to stop n8n from loading a node at all, use [`NODES_EXCLUDE`](/deploy/host-n8n/configure-n8n/security/block-specific-nodes/).
-* **OAuth sign-in ignores the project policy:** n8n doesn't use the credential's project when it checks OAuth sign-in. It uses only the instance policy. A project policy that blocks an OAuth credential type doesn't stop the sign-in, but the credential still can't be used. If the instance policy delegates an OAuth credential type, sign-in fails even when the project allows the type.
-* **Source control pulls:** a workflow or credential that n8n skips stays different in Git and in n8n until you allow the node or credential type, or remove it. Before you pull, the pull dialog lists these items under **Not pulled · blocked by policy**.
-* **Sub-workflows:** n8n checks a sub-workflow against its own project's policy, not the policy of the workflow that calls it. The exception is a sub-workflow that you define inside a node's parameters. When you save or publish the parent workflow, n8n doesn't check the nodes of that sub-workflow. When the parent workflow runs, n8n checks them against the project of the parent workflow.
-* **Checks that can't finish:** if n8n can't finish a policy check in time, it refuses the action.
-* **Turning type policies off:** on self-hosted instances, the type policies module loads by default. To turn it off, add `type-availability-policies` to `N8N_DISABLED_MODULES` and restart n8n.
-* **Queue mode:** turn type policies on or off the same way on the main instance and on every worker. If you turn them off only on workers, n8n still checks saves and publishes on the main instance, but it doesn't check executions on the workers.
-* **License:** if the license no longer includes type policies while n8n runs, n8n stops enforcing them.
+* **不支持通配符：**`name` 规则只匹配一个确切的节点类型或凭据类型。对节点而言，它还会匹配该节点生成的工具版本。要匹配多个，请使用 `package` 规则，凭据类型则可使用 `extends` 规则。
+* **针对未安装类型的规则：**n8n 会保存针对未安装的包、节点或凭据类型的规则，并返回一条 `notLoaded` 警告。例如，你可以在任何人安装某个社区节点之前就阻止它。n8n 会拒绝两类针对仅凭据节点的规则：针对 `n8n-creds-base` 的 `package` 规则，以及针对 `n8n-creds-base.<credential-type>` 的节点类型 `name` 规则。请改为编写凭据类型规则。
+* **没有节点可豁免：**如果节点类型策略默认 deny，它也会阻止 **Manual Trigger** 和 **Sticky Note** 之类的节点。请为用户需要的每个节点添加 `allow` 规则。
+* **不是数据边界：**策略限制的是工作流在 n8n 内能做什么，它不会阻止节点或凭据类型背后的服务。
+  * **节点类型策略：**阻止一个节点并不能阻止它背后的服务。用户仍可以用 **HTTP Request** 或 **Code** 节点访问同一个 API。
+  * **凭据类型策略：**阻止一个凭据类型会阻止工作流使用该类型的已存凭据，**HTTP Request** 节点也不例外。但用户仍可以在 **HTTP Request** 或 **Code** 节点中手动输入令牌，或使用 header 认证这类通用凭据类型来访问同一个 API。
+  * 在自托管实例上，如果想让 n8n 完全不加载某个节点，使用 [`NODES_EXCLUDE`](/deploy/host-n8n/configure-n8n/security/block-specific-nodes/)。
+* **OAuth 登录忽略项目策略：**n8n 在检查 OAuth 登录时不会使用凭据所在的项目，只用实例策略。阻止 OAuth 凭据类型的项目策略不会阻止登录，但该凭据仍然无法被使用。如果实例策略 delegate 了某个 OAuth 凭据类型，即使项目放行了该类型，登录也会失败。
+* **源码管理拉取：**被 n8n 跳过的工作流或凭据，在 Git 与 n8n 中会保持不一致，直到你放行该节点或凭据类型，或把它移除。拉取之前，拉取对话框会在 **Not pulled · blocked by policy** 下列出这些条目。
+* **子工作流：**n8n 按子工作流自己所在项目的策略检查它，而不是按调用它的工作流的策略。例外是你在某个节点参数中定义的子工作流：保存或发布父工作流时，n8n 不检查该子工作流的节点；父工作流运行时，n8n 会按父工作流所在项目的策略检查它们。
+* **无法完成的检查：**如果 n8n 无法及时完成一次策略检查，它会拒绝该操作。
+* **关闭类型策略：**在自托管实例上，类型策略模块默认加载。要关闭它，把 `type-availability-policies` 加入 `N8N_DISABLED_MODULES` 并重启 n8n。
+* **队列模式：**在主实例和每个 worker 上以同样的方式开启或关闭类型策略。如果只在 worker 上关闭它们，n8n 仍会在主实例上检查保存和发布，但不会在 worker 上检查执行。
+* **许可证：**如果 n8n 运行期间许可证不再包含类型策略，n8n 会停止执行它们。
 
-## Related resources
+## 相关资源
 
-* [Set policies and limits](/administer/policies-and-limits/)
-* [Limit workflow executions](/administer/policies-and-limits/limit-workflow-executions/)
-* [Manage users and access](/administer/manage-users-and-access/)
-* [Understand instance roles](/administer/manage-users-and-access/set-permissions-and-roles-rbac/understand-instance-roles/)
-* [Set permissions and roles (RBAC)](/administer/manage-users-and-access/set-permissions-and-roles-rbac/)
-* [Verify user identity](/administer/manage-users-and-access/verify-user-identity/)
-* [Follow best practices](/administer/manage-users-and-access/follow-best-practices/)
-* [Organize work in projects](/administer/manage-users-and-access/organize-work-in-projects/)
-* [Block specific nodes](/deploy/host-n8n/configure-n8n/security/block-specific-nodes/)
-* [Node type policy endpoint reference](/connect/n8n-api/instance-settings/node-type-policy/)
-* [Credential type policy endpoint reference](/connect/n8n-api/instance-settings/credential-type-policy/)
-
+* [设置策略与限制](/administer/policies-and-limits/)
+* [限制工作流执行](/administer/policies-and-limits/limit-workflow-executions/)
+* [管理用户与访问权限](/administer/manage-users-and-access/)
+* [了解实例角色](/administer/manage-users-and-access/set-permissions-and-roles-rbac/understand-instance-roles/)
+* [设置权限与角色（RBAC）](/administer/manage-users-and-access/set-permissions-and-roles-rbac/)
+* [验证用户身份](/administer/manage-users-and-access/verify-user-identity/)
+* [遵循最佳实践](/administer/manage-users-and-access/follow-best-practices/)
+* [在项目中组织工作](/administer/manage-users-and-access/organize-work-in-projects/)
+* [阻止特定节点](/deploy/host-n8n/configure-n8n/security/block-specific-nodes/)
+* [节点类型策略端点参考](/connect/n8n-api/instance-settings/node-type-policy/)
+* [凭据类型策略端点参考](/connect/n8n-api/instance-settings/credential-type-policy/)

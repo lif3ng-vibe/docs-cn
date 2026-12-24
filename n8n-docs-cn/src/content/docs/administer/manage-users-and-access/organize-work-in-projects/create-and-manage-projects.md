@@ -1,80 +1,79 @@
 ---
-title: "Create and manage projects"
-description: "Create projects, add and remove project members, delete projects, and favorite projects in n8n."
+title: "创建与管理项目"
+description: "在 n8n 中创建项目、添加和移除项目成员、删除项目以及收藏项目。"
 ---
 
 
-Create projects, add and remove project members, delete projects, and favorite projects in n8n.
+在 n8n 中创建项目、添加和移除项目成员、删除项目以及收藏项目。
 
-Create a project to group workflows and credentials, then manage who can access it and what happens to its data when you delete it.
+创建一个项目来分组工作流和凭据，然后管理谁能访问它，以及删除它时其中的数据如何处理。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Team projects are available on:
+团队项目在以下套餐可用：
 
-* **n8n Cloud:** Starter (1 project), Pro (3 projects), Enterprise (unlimited)
-* **Self-hosted:** Business (6 projects), Enterprise (unlimited)
+* **n8n Cloud：**Starter（1 个项目）、Pro（3 个项目）、企业版（不限数量）
+* **自托管：**Business（6 个项目）、企业版（不限数量）
 
-They aren't available on the Community and Registered Community editions.
+社区版和注册社区版不提供团队项目。
 :::
 
-## Create a project <a id="create-a-project"></a>
+## 创建项目 <a id="create-a-project"></a>
 
-Instance owners and instance admins can create projects.
+实例所有者和实例管理员可以创建项目。
 
-To create a project:
+创建项目的步骤：
 
-1. Select <img src="/img/bHVzLnBuZw-plus.png" alt="Plus icon" data-size="line"> **Add project**.
-2. Fill out the project settings.
-3. Select **Save**.
+1. 选择<img src="/img/bHVzLnBuZw-plus.png" alt="加号图标" data-size="line"> **添加项目**。
+2. 填写项目设置。
+3. 选择**保存**。
 
-## Add and remove users in a project <a id="add-and-remove-users-in-a-project"></a>
+## 在项目中添加和移除用户 <a id="add-and-remove-users-in-a-project"></a>
 
-Project admins can add and remove users.
+项目管理员可以添加和移除用户。
 
-To add a user to a project:
+把用户加入项目的步骤：
 
-1. Select the project.
-2. Select **Project settings**.
-3. Under **Project members**, browse for users or search by username or email address.
-4. Select the user you want to add.
-5. Check the [role type](/administer/manage-users-and-access/set-permissions-and-roles-rbac/understand-project-roles/) and change it if needed.
-6. Select **Save**.
+1. 选择该项目。
+2. 选择**项目设置**。
+3. 在**项目成员**下浏览用户，或按用户名或电子邮件地址搜索。
+4. 选择要添加的用户。
+5. 检查[角色类型](/administer/manage-users-and-access/set-permissions-and-roles-rbac/understand-project-roles/)，必要时更改。
+6. 选择**保存**。
 
-To remove a user from a project:
+把用户移出项目的步骤：
 
-1. Select the project.
-2. Select **Project settings**.
-3. Select the **Options menu** <img src="/img/ZW51LnBuZw-three-dot-options-menu.png" alt="Options menu icon" data-size="line"> for the user you want to remove, then select **Remove user**.
-4. Select **Save**.
+1. 选择该项目。
+2. 选择**项目设置**。
+3. 在要移除的用户旁选择**选项菜单**<img src="/img/ZW51LnBuZw-three-dot-options-menu.png" alt="选项菜单图标" data-size="line">，然后选择**移除用户**。
+4. 选择**保存**。
 
-## Delete a project <a id="delete-a-project"></a>
+## 删除项目 <a id="delete-a-project"></a>
 
-To delete a project:
+删除项目的步骤：
 
-1. Select the project.
-2. Select **Project settings**.
-3. Select **Delete project**.
-4. Choose what to do with the project's workflows, credentials, and data tables. You can select:
-   * **Transfer its workflows, credentials and data tables to another project**: n8n prompts you to choose a project to move the data to.
-   * **Delete its workflows, credentials and data tables**: n8n prompts you to confirm that you want to delete all the data in the project.
+1. 选择该项目。
+2. 选择**项目设置**。
+3. 选择**删除项目**。
+4. 选择该项目的工作流、凭据和数据表如何处理。可以选：
+   * **把其中的工作流、凭据和数据表转移到另一个项目**：n8n 会提示你选择接收数据的目标项目。
+   * **删除其中的工作流、凭据和数据表**：n8n 会提示你确认要删除项目中的全部数据。
 
 :::danger
-**Deleting a project with the API**
+**通过 API 删除项目**
 
-The n8n UI asks what to do with a project's workflows, credentials, and data tables when you delete it. The public API doesn't. When you delete a project with the API (`DELETE /projects/{projectId}`), n8n permanently deletes its workflows, credentials, and data tables.
+通过 n8n UI 删除项目时，n8n 会询问项目的工作流、凭据和数据表如何处理。公共 API 则不会。用 API 删除项目（`DELETE /projects/{projectId}`）时，n8n 会永久删除其工作流、凭据和数据表。
 
-To keep this data, transfer it to another project first. You can also delete the project in the UI and choose to transfer its data. Refer to the [API reference](/connect/n8n-api/access-and-organization/projects/) for full, up-to-date information about API endpoints and parameters.
+要保留这些数据，请先把它们转移到另一个项目。你也可以在 UI 中删除项目并选择转移数据。API 端点和参数的完整最新信息参考 [API 参考](/connect/n8n-api/access-and-organization/projects/)。
 :::
 
-## Favorite a project <a id="favorite-a-project"></a>
+## 收藏项目 <a id="favorite-a-project"></a>
 
-You can favorite a team project to pin it for quick access. Open the project and select the star icon in the project header, or select its **Options menu** <img src="/img/ZW51LnBuZw-three-dot-options-menu.png" alt="Options menu icon" data-size="line"> and select **Favorite**. See [Favorite items](/build/manage-workflows/favorite-items/) for details, including how to favorite workflows, folders, and data tables the same way.
+你可以收藏一个团队项目，把它置顶以便快速访问。打开项目并选择项目标题栏中的星形图标，或选择其**选项菜单**<img src="/img/ZW51LnBuZw-three-dot-options-menu.png" alt="选项菜单图标" data-size="line">并选择**收藏**。详情参见[收藏条目](/build/manage-workflows/favorite-items/)，其中介绍了如何用同样的方式收藏工作流、文件夹和数据表。
 
-## Related resources
+## 相关资源
 
-* [Organize work in projects](/administer/manage-users-and-access/organize-work-in-projects/)
-* [Move workflows and credentials](/administer/manage-users-and-access/organize-work-in-projects/move-workflows-and-credentials/)
-* [Understand project roles](/administer/manage-users-and-access/set-permissions-and-roles-rbac/understand-project-roles/)
-
+* [在项目中组织工作](/administer/manage-users-and-access/organize-work-in-projects/)
+* [移动工作流与凭据](/administer/manage-users-and-access/organize-work-in-projects/move-workflows-and-credentials/)
+* [了解项目角色](/administer/manage-users-and-access/set-permissions-and-roles-rbac/understand-project-roles/)

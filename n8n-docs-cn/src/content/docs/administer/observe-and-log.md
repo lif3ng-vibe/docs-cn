@@ -1,19 +1,18 @@
 ---
-title: "Observe and log"
+title: "观测与日志"
 ---
 
 
-Track usage across your instance, and send events from n8n to your own logging tools.
+跟踪整个实例的使用情况，并把 n8n 的事件发送到你自己的日志工具。
 
-## In this section
+## 本节内容
 
-* [Track usage with Insights](/administer/observe-and-log/track-usage-with-insights/): understand workflow execution volume and performance.
-* [Stream logs to external systems](/administer/observe-and-log/stream-logs-to-external-systems/): stream events from n8n to your logging tools.
+* [用洞察跟踪使用情况](/administer/observe-and-log/track-usage-with-insights/)：了解工作流执行的规模与性能。
+* [将日志流式输出到外部系统](/administer/observe-and-log/stream-logs-to-external-systems/)：把 n8n 的事件流式发送到你的日志工具。
 
-## Related resources
+## 相关资源
 
-* [Administer](/administer/readme/)
-* [Manage users and access](/administer/manage-users-and-access/)
-* [Use source control and environments](/administer/use-source-control-and-environments/)
-* [Manage credentials](/administer/manage-credentials/)
-
+* [管理运维](/administer/readme/)
+* [管理用户与访问权限](/administer/manage-users-and-access/)
+* [使用源码管理与环境](/administer/use-source-control-and-environments/)
+* [管理凭据](/administer/manage-credentials/)

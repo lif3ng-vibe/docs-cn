@@ -1,101 +1,100 @@
 ---
-title: "Connect LDAP"
-description: "Using LDAP with n8n."
+title: "连接 LDAP"
+description: "在 n8n 中使用 LDAP。"
 ---
 
 
-Using LDAP with n8n.
+在 n8n 中使用 LDAP。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-LDAP is available on:
+LDAP 在以下可用：
 
-* **n8n Cloud:** Enterprise
-* **Self-hosted:** Business, Enterprise
+* **n8n Cloud：**企业版
+* **自托管：**Business、企业版
 
-You need access to the n8n instance owner account.
+你需要能访问 n8n 实例的所有者账户。
 :::
 
-This page tells you how to enable LDAP in n8n. It assumes you're familiar with LDAP, and have an existing LDAP server set up.
+本页介绍如何在 n8n 中启用 LDAP。它假设你已熟悉 LDAP，并且已有现成的 LDAP 服务器。
 
-LDAP allows users to sign in to n8n with their organization credentials, instead of an n8n login.
+LDAP 让用户可以使用组织凭据登录 n8n，而不是使用 n8n 登录。
 
-## Enable LDAP <a id="enable-ldap"></a>
+## 启用 LDAP <a id="enable-ldap"></a>
 
-1. Log in to n8n as the instance owner.
-2. Select **Instance settings** > **Authentication** > **LDAP**.
-3. Toggle on **Enable LDAP Login**.
-4. Complete the fields with details from your LDAP server. Refer to [Connection settings](#connection-settings).
-5. Select **Test connection** to check your connection setup, or **Save connection** to create the connection.
+1. 以实例所有者身份登录 n8n。
+2. 选择**实例设置** > **认证** > **LDAP**。
+3. 开启**启用 LDAP 登录**（Enable LDAP Login）开关。
+4. 用你的 LDAP 服务器的信息填写各字段。参考[连接设置](#连接设置)。
+5. 选择**测试连接**检查连接配置，或选择**保存连接**创建连接。
 
-After enabling LDAP, anyone on your LDAP server can sign in to the n8n instance, unless you exclude them using the **User Filter** setting.
+启用 LDAP 后，你的 LDAP 服务器上的任何人都可以登录该 n8n 实例，除非你用**用户过滤器**（User Filter）设置把他们排除在外。
 
-You can still create non-LDAP users (email users) on the **Instance settings** > **Users** page.
+你仍然可以在**实例设置** > **用户**页面上创建非 LDAP 用户（邮箱用户）。
 
-## Connection settings
+## 连接设置
 
-These fields appear once you turn on **Enable LDAP Login**.
+开启**启用 LDAP 登录**后会出现这些字段。
 
-| Field                     | What to enter                                                                                                                                                              |
+| 字段                      | 需要填写的内容                                                                                                                                                              |
 | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **LDAP Login**            | The label n8n shows on the username field of the login page, in place of **Email**.                                                                                        |
-| **LDAP Server Address**   | The IP address or domain of your LDAP server.                                                                                                                              |
-| **LDAP Server Port**      | The port n8n connects to. n8n pre-fills `389`, the standard LDAP port. If you select **TLS**, change it to your server's LDAPS port, which is `636` by default.            |
-| **Connection Security**   | **None**, **TLS**, or **STARTTLS**. **TLS** connects with `ldaps://`. **None** and **STARTTLS** connect with `ldap://`. **STARTTLS** then upgrades that connection to TLS. |
-| **Ignore SSL/TLS Issues** | Connect even when the certificate check fails. This field only appears when **Connection Security** isn't **None**.                                                        |
-| **Base DN**               | Where n8n starts looking for users in the directory tree, for example `o=acme,dc=example,dc=com`.                                                                          |
-| **Binding as**            | **Admin** or **Anonymous**. Refer to [Bind methods](#bind-methods).                                                                                                        |
-| **Binding DN**            | The account n8n uses to search the directory, for example `uid=2da2de69435c,ou=Users,o=Acme,dc=com`. This field only appears when **Binding as** is **Admin**.             |
-| **Binding Password**      | The password for the **Binding DN** user. This field only appears when **Binding as** is **Admin**.                                                                        |
-| **User Filter**           | An LDAP query that limits who can sign in, for example `(ObjectClass=user)`. Only the users this query returns can sign in.                                                |
+| **LDAP 登录**            | n8n 在登录页用户名字段上显示的标签，取代 **Email**。                                                                                        |
+| **LDAP 服务器地址**   | 你的 LDAP 服务器的 IP 地址或域名。                                                                                                                              |
+| **LDAP 服务器端口**      | n8n 连接的端口。n8n 预填了 `389`，即标准 LDAP 端口。如果你选择 **TLS**，请改为服务器的 LDAPS 端口，默认为 `636`。            |
+| **连接安全**   | **None**、**TLS** 或 **STARTTLS**。**TLS** 通过 `ldaps://` 连接。**None** 和 **STARTTLS** 通过 `ldap://` 连接，**STARTTLS** 随后会把该连接升级为 TLS。 |
+| **忽略 SSL/TLS 问题** | 即使证书校验失败也进行连接。该字段只在**连接安全**不是 **None** 时出现。                                                        |
+| **Base DN**               | n8n 在目录树中开始查找用户的位置，例如 `o=acme,dc=example,dc=com`。                                                                          |
+| **绑定身份**            | **管理员**或**匿名**。参考[绑定方式](#绑定方式)。                                                                                                        |
+| **绑定 DN**            | n8n 用来搜索目录的账户，例如 `uid=2da2de69435c,ou=Users,o=Acme,dc=com`。该字段只在**绑定身份**为**管理员**时出现。             |
+| **绑定密码**      | **绑定 DN** 用户的密码。该字段只在**绑定身份**为**管理员**时出现。                                                                        |
+| **用户过滤器**           | 限制谁能登录的 LDAP 查询，例如 `(ObjectClass=user)`。只有该查询返回的用户才能登录。                                                |
 
-The **Attribute mapping** fields come next. They tell n8n which LDAP attributes to read for a user's ID, login ID, email, first name, and last name. The right values depend on your directory, and the examples n8n shows in these fields don't suit every server. Query your LDAP server with a tool such as `ldapsearch`, then look at one user entry in the output. Note the attribute names that hold each of the five values, and enter those names in the mapping fields.
+接下来是**属性映射**字段。它们告诉 n8n 应读取哪些 LDAP 属性来获取用户的 ID、登录 ID、邮箱、名字和姓氏。正确的取值取决于你的目录，而且 n8n 在这些字段里展示的示例并不适用于每台服务器。请先用 `ldapsearch` 之类的工具查询你的 LDAP 服务器，然后查看输出中的一个用户条目，记下保存这五个值各自对应的属性名，再把它们填进映射字段。
 
-The synchronization fields come last. They only appear when you turn on **Enable periodic LDAP synchronization**.
+最后是同步字段。它们只在你开启**启用 LDAP 定期同步**（Enable periodic LDAP synchronization）后出现。
 
-**Enforce Email Uniqueness** sits at the bottom of the form, below the synchronization fields. It blocks sign in when more than one LDAP account uses the same email address.
+**强制邮箱唯一**（Enforce Email Uniqueness）位于表单底部、同步字段下方。当多个 LDAP 账户使用同一个邮箱地址时，它会阻止登录。
 
-## Bind methods
+## 绑定方式
 
-n8n uses a simple bind to connect to your LDAP server. **Binding as** sets how:
+n8n 使用简单绑定（simple bind）连接你的 LDAP 服务器。**绑定身份**决定具体方式：
 
-* **Admin**: n8n binds with the **Binding DN** and **Binding Password** you enter.
-* **Anonymous**: n8n sends an empty DN and password, so your server has to allow anonymous search.
+* **管理员**：n8n 用你输入的**绑定 DN** 和**绑定密码**进行绑定。
+* **匿名**：n8n 发送空的 DN 和密码，因此你的服务器必须允许匿名搜索。
 
-n8n doesn't support SASL binds, including GSSAPI and Kerberos. There's no field for a SASL mechanism, a keytab, or a Kerberos ticket cache. If your directory needs Kerberos-based binding, common in Active Directory setups, you can't use LDAP login. n8n also supports [SAML](/administer/manage-users-and-access/verify-user-identity/use-saml/) and [OIDC](/administer/manage-users-and-access/verify-user-identity/use-oidc/) for single sign-on.
+n8n 不支持 SASL 绑定，包括 GSSAPI 和 Kerberos。没有用于 SASL 机制、keytab 或 Kerberos 票据缓存的字段。如果你的目录需要基于 Kerberos 的绑定（这在 Active Directory 部署中很常见），就无法使用 LDAP 登录。n8n 也支持用 [SAML](/administer/manage-users-and-access/verify-user-identity/use-saml/) 和 [OIDC](/administer/manage-users-and-access/verify-user-identity/use-oidc/) 实现单点登录。
 
-## Merging n8n and LDAP accounts <a id="merging-n8n-and-ldap-accounts"></a>
+## 合并 n8n 与 LDAP 账户 <a id="merging-n8n-and-ldap-accounts"></a>
 
-If n8n finds matching accounts (matching emails) for email users and LDAP users, the user must sign in with their LDAP account. n8n instance owner accounts are excluded from this: n8n never converts owner accounts to LDAP users.
+如果 n8n 发现邮箱用户和 LDAP 用户有匹配的账户（邮箱相同），该用户必须用 LDAP 账户登录。n8n 实例所有者账户不在此列：n8n 绝不会把所有者账户转换为 LDAP 用户。
 
-## LDAP user accounts in n8n <a id="ldap-user-accounts-in-n8n"></a>
+## n8n 中的 LDAP 用户账户 <a id="ldap-user-accounts-in-n8n"></a>
 
-On first sign in, n8n creates a user account in n8n for the LDAP user.
+首次登录时，n8n 会为该 LDAP 用户创建一个 n8n 用户账户。
 
-You must manage user details on the LDAP server, not in n8n. If you update or delete a user on your LDAP server, the n8n account updates at the next scheduled sync, or when the user next tries to log in, whichever happens first.
+你必须 LDAP 服务器上管理用户信息，而不是在 n8n 中。如果你在 LDAP 服务器上更新或删除了某个用户，n8n 账户会在下一次定时同步时更新，或在该用户下次尝试登录时更新，以先发生者为准。
 
 :::note
-**User deletion**
+**用户删除**
 
-If you remove a user from your LDAP server, they lose n8n access on the next sync.
+如果你从 LDAP 服务器上移除了某个用户，该用户会在下一次同步时失去 n8n 访问权限。
 :::
 
-## Turn LDAP off <a id="turn-ldap-off"></a>
+## 关闭 LDAP <a id="turn-ldap-off"></a>
 
-To turn LDAP off:
+关闭 LDAP 的步骤：
 
-1. Log in to n8n as the instance owner.
-2. Select **Instance settings** > **Authentication** > **LDAP**.
-3. Toggle off **Enable LDAP Login**.
+1. 以实例所有者身份登录 n8n。
+2. 选择**实例设置** > **认证** > **LDAP**。
+3. 关闭**启用 LDAP 登录**开关。
 
-If you turn LDAP off, n8n converts existing LDAP users to email users on their next login. The users must reset their password.
+关闭 LDAP 后，n8n 会在已有的 LDAP 用户下次登录时把他们转换为邮箱用户。这些用户必须重置密码。
 
-## Related resources
+## 相关资源
 
-* [Verify user identity](/administer/manage-users-and-access/verify-user-identity/)
-* [Require two-factor auth](/administer/manage-users-and-access/verify-user-identity/require-two-factor-auth/)
-* [Use SAML](/administer/manage-users-and-access/verify-user-identity/use-saml/)
-* [Use OIDC](/administer/manage-users-and-access/verify-user-identity/use-oidc/)
-* [Provision users with SCIM](/administer/manage-users-and-access/verify-user-identity/provision-users-with-scim/)
-
+* [验证用户身份](/administer/manage-users-and-access/verify-user-identity/)
+* [要求两步验证](/administer/manage-users-and-access/verify-user-identity/require-two-factor-auth/)
+* [使用 SAML](/administer/manage-users-and-access/verify-user-identity/use-saml/)
+* [使用 OIDC](/administer/manage-users-and-access/verify-user-identity/use-oidc/)
+* [使用 SCIM 置备用户](/administer/manage-users-and-access/verify-user-identity/provision-users-with-scim/)

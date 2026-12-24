@@ -1,77 +1,76 @@
 ---
-title: "Protect a production instance"
-description: "Stop people from changing an instance that only applies changes, such as production, in the UI."
+title: "保护生产实例"
+description: "阻止人们在 UI 中修改只做应用的实例，例如生产实例。"
 ---
 
 
-Stop people from changing an instance that only applies changes, such as production, in the UI.
+阻止人们在 UI 中修改只做应用的实例，例如生产实例。
 
-On instances that only apply changes, such as production, turn on **Protected instance** in **Instance settings** > **Environments**.
+在只应用变更的实例（例如生产实例）上，在**实例设置** > **环境**中开启**受保护实例**。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Environments are available on:
+环境在以下套餐可用：
 
-* **n8n Cloud:** Enterprise
-* **Self-hosted:** Enterprise
+* **n8n Cloud：**企业版
+* **自托管：**企业版
 
-Environments are available from n8n 2.47.0. This page covers Environments, not [Environments (Classic)](/administer/use-source-control-and-environments/), the current default source control feature.
+环境自 n8n 2.47.0 起可用。本页介绍的是环境（Environments），而不是当前默认的源码管理功能[环境（Classic）](/administer/use-source-control-and-environments/)。
 :::
 
 :::note
-**Preview status**
+**预览状态**
 
-Environments are in Preview and may change in future releases. Try them on test instances before you set them up for your production instances. For what Preview means, see [Understand feature availability](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed).
+环境目前处于预览（Preview）阶段，未来版本可能发生变化。在为生产实例配置之前，请先在测试实例上试用。关于预览阶段的含义，参见[了解功能可用性](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed)。
 :::
 
-**Protected instance** blocks most workflow and configuration changes, while allowing the actions listed below. Use it on instances that run live workflows.
+**受保护实例**会阻止大多数工作流和配置修改，同时允许下列操作。请在运行线上工作流的实例上使用它。
 
-## What Protected instance blocks
+## 受保护实例会阻止什么
 
-* Creating, editing, renaming, moving, or deleting workflows, folders, variables, data tables, agents, and apps.
-* Creating credentials and projects.
-* Running workflows manually. The editor shows "This workflow can't be edited or run manually because it's on a protected instance". Published workflows still run from their triggers.
-* Changing data table columns.
+* 创建、编辑、重命名、移动或删除工作流、文件夹、变量、数据表、智能体和应用。
+* 创建凭据和项目。
+* 手动运行工作流。编辑器会显示"此工作流位于受保护实例上，因此无法编辑或手动运行"。已发布的工作流仍会由其触发器运行。
+* 更改数据表的列。
 
-## What people can still do
+## 人们仍然可以做什么
 
-* Edit existing credentials and variable values, and delete or move existing credentials.
-* Edit and delete existing projects.
-* Add, edit, and delete data table rows, and import CSV files into an existing table.
-* Create missing credentials and variables while they resolve Apply blockers.
-* Add missing projects from the environment they apply from.
-* Publish and unpublish workflows in the workflow editor. The workflow list hides these actions.
-* Promote and apply.
+* 编辑已有的凭据和变量取值，删除或移动已有的凭据。
+* 编辑和删除已有的项目。
+* 添加、编辑和删除数据表的行，以及向已有数据表导入 CSV 文件。
+* 在解决 Apply 阻碍项时创建缺失的凭据和变量。
+* 从他们应用来源的环境添加缺失的项目。
+* 在工作流编辑器中发布和取消发布工作流。工作流列表会隐藏这些操作。
+* 晋升和应用。
 
-## Data tables on a protected instance
+## 受保护实例上的数据表
 
-Promote and apply don't copy data table rows, so add data on the instance itself. You can:
+晋升和应用不会复制数据表的行，因此请在实例本身上添加数据。你可以：
 
-* Add and edit rows in the data table UI.
-* Write rows from a published workflow with the [**Data table node**](/integrations/builtin/core-nodes/n8n-nodes-base-datatable/), when the workflow runs from its trigger.
-* Use the public API.
+* 在数据表 UI 中添加和编辑行。
+* 当工作流由其触发器运行时，用[**Data table 节点**](/integrations/builtin/core-nodes/n8n-nodes-base-datatable/)从已发布的工作流写入行。
+* 使用公共 API。
 
-You can't create a data table or change its columns in the UI. A promote only includes data tables that a promoted workflow or agent references by ID. Create or change the table on the source instance, promote a workflow that uses it, then apply it on the protected instance. Removing columns or changing column types needs confirmation on Apply.
+你无法在 UI 中创建数据表或更改它的列。晋升只会包含被晋升的工作流或智能体按 ID 引用的数据表。请在源实例上创建或修改数据表，晋升一个用到它的工作流，然后在受保护实例上应用。删除列或更改列类型需要在应用时确认。
 
-## The public API
+## 公共 API
 
-**Protected instance** also blocks manual runs, data table schema changes, and MCP write tools in the backend. The public API still allows most resource changes, including data table schemas, and promotions. The exception is `POST /api/v1/source-control/push`, which it blocks. Use API key scopes and roles to control who can change what through the API.
+**受保护实例**还会在后端阻止手动运行、数据表结构变更和 MCP 写入工具。公共 API 仍允许大多数资源变更，包括数据表结构和晋升。例外是 `POST /api/v1/source-control/push`，它会被阻止。请用 API 密钥作用域和角色来控制谁能通过 API 更改什么。
 
-## Environments (Classic)
+## 环境（Classic）
 
-Environments (Classic) uses the same setting. Turning it on or off changes it for both. In Classic, a protected instance blocks push in the UI and the API, and allows pull. Disconnecting Git in Classic turns **Protected instance** off.
+环境（Classic）使用同一个设置。开启或关闭会同时作用于两者。在 Classic 中，受保护实例会阻止在 UI 和 API 中推送，并允许拉取。在 Classic 中断开 Git 会把**受保护实例**关闭。
 
-## Related resources
+## 相关资源
 
-* [Environments](/administer/environments/)
-* [Plan your environments](/administer/environments/plan-your-environments/)
-* [Your first promotion](/administer/environments/first-promotion/)
-* [Promote changes](/administer/environments/promote-changes/)
-* [Apply changes](/administer/environments/apply-changes/)
-* [Promotion reviews](/administer/environments/promotion-reviews/)
-* [Promotion permissions](/administer/environments/promotion-permissions/)
-* [Git-based promotion](/administer/environments/git-based-promotion/)
-* [Known limitations](/administer/environments/known-limitations/)
-* [Upgrade from Environments (Classic)](/administer/environments/upgrade-from-environments-classic/)
-
+* [环境](/administer/environments/)
+* [规划你的环境](/administer/environments/plan-your-environments/)
+* [你的第一次晋升](/administer/environments/first-promotion/)
+* [晋升变更](/administer/environments/promote-changes/)
+* [应用变更](/administer/environments/apply-changes/)
+* [晋升审查](/administer/environments/promotion-reviews/)
+* [晋升权限](/administer/environments/promotion-permissions/)
+* [基于 Git 的晋升](/administer/environments/git-based-promotion/)
+* [已知限制](/administer/environments/known-limitations/)
+* [从环境（Classic）升级](/administer/environments/upgrade-from-environments-classic/)

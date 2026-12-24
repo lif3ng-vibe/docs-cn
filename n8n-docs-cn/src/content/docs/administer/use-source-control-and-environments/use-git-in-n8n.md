@@ -1,88 +1,87 @@
 ---
-title: "Use Git in n8n"
-description: "Git concepts and limitations in n8n."
+title: "在 n8n 中使用 Git"
+description: "n8n 中的 Git 概念与限制。"
 ---
 
 
-Git concepts and limitations in n8n.
+n8n 中的 Git 概念与限制。
 
-n8n uses Git to provide source control. To use this feature, it helps to have some knowledge of basic Git concepts. n8n doesn't implement all Git functionality: you shouldn't view n8n's source control as full version control.
+n8n 使用 Git 提供源码管理。要使用该功能，了解一些基本的 Git 概念会有帮助。n8n 并未实现全部 Git 功能：不要把 n8n 的源码管理当成完整的版本控制。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Environments (Classic) are available on:
+环境（经典版）可用于：
 
-* **n8n Cloud:** Enterprise
-* **Self-hosted:** Business, Enterprise
+* **n8n Cloud**：企业版
+* **自托管**：Business、企业版
 
-Environments (Classic) are available from n8n 1.1.0.
+环境（经典版）自 n8n 1.1.0 起可用。
 :::
 
 :::note
-**New version available**
+**新版本已推出**
 
-These pages cover Environments (Classic). For the new version, see [Environments](/administer/environments/). Environments are available on n8n Cloud Enterprise and self-hosted Enterprise from n8n 2.47.0. Environments are in Preview and may change in future releases. To compare the versions and upgrade an instance, see [Upgrade from Environments (Classic)](/administer/environments/upgrade-from-environments-classic/).
+这些页面介绍的是环境（经典版）。新版本参见 [环境](/administer/environments/)。环境自 n8n 2.47.0 起在 n8n Cloud 企业版和自托管企业版上可用。环境目前处于 Preview 阶段，未来版本可能变化。要对比两个版本并升级实例，参见 [从环境（经典版）升级](/administer/environments/upgrade-from-environments-classic/)。
 :::
 
 :::note
-**New to Git and source control?**
+**刚接触 Git 和源码管理？**
 
-If you're new to Git, don't panic. You don't need to learn Git to use n8n. This document explains the concepts you need. You do need some Git knowledge to set up the source control, as this involves work in your Git provider.
+如果你是 Git 新手，不必紧张。使用 n8n 不需要专门学 Git，本文会解释你需要的概念。不过，设置源码管理确实需要一些 Git 知识，因为这涉及在你的 Git 提供方那里操作。
 :::
 
 :::note
-**Familiar with Git and source control?**
+**已经熟悉 Git 和源码管理？**
 
-If you're familiar with Git, don't rely on behaviors matching exactly. In particular, be aware that source control in n8n doesn't support a pull request-style review and merge process, unless you do this outside n8n in your Git provider.
+如果你熟悉 Git，请不要指望行为完全一致。尤其要注意：n8n 的源码管理不支持 pull request 式的审查与合并流程，除非你在 n8n 之外的 Git 提供方里做这件事。
 :::
 
-This page introduces the Git concepts and terminology used in n8n. It doesn't cover everything you need to set up and manage a repository. The person doing the [Setup](/administer/use-source-control-and-environments/set-up-source-control/) should have some familiarity with Git and with their Git hosting provider.
+本页介绍 n8n 中用到的 Git 概念和术语，但不覆盖搭建和管理仓库所需的全部内容。执行[设置](/administer/use-source-control-and-environments/set-up-source-control/)的人应当对 Git 和自己的 Git 托管平台有一定了解。
 
 :::note
-**This is a brief introduction**
+**这只是简要介绍**
 
-Git is a complex topic. This section provides a brief introduction to the key terms you need when using environments in n8n. If you want to learn about Git in depth, refer to [GitHub | Git and GitHub learning resources](https://docs.github.com/en/get-started/quickstart/git-and-github-learning-resources).
+Git 是个复杂的话题。本节只简要介绍在 n8n 中使用环境时需要的关键术语。想深入学习 Git，参见 [GitHub | Git and GitHub learning resources](https://docs.github.com/en/get-started/quickstart/git-and-github-learning-resources)。
 :::
 
-## Git overview <a id="git-overview"></a>
+## Git 概览 <a id="git-overview"></a>
 
-[Git](https://git-scm.com/) is a tool for managing, tracking, and collaborating on multiple versions of documents. It's the basis for widely used platforms such as [GitHub](https://github.com/) and [GitLab](https://about.gitlab.com/).
+[Git](https://git-scm.com/) 是一个用于管理、跟踪文档的多个版本并进行协作的工具。它是 [GitHub](https://github.com/) 和 [GitLab](https://about.gitlab.com/) 这类广泛使用的平台的基础。
 
-## Branches: Multiple copies of a project <a id="branches-multiple-copies-of-a-project"></a>
+## 分支：一个项目的多份副本 <a id="branches-multiple-copies-of-a-project"></a>
 
-Git uses branches to maintain multiple copies of a document alongside each other. Every branch has its own version. A common pattern is to have a main branch, and then everyone who wants to contribute to the project works on their own branch (copy). When they finish their work, their branch is merged back into the main branch.
+Git 使用分支让文档的多份副本并行存在。每个分支都有自己的版本。常见模式是设一个 main 分支，每个想为项目做贡献的人都在自己的分支（副本）上工作；完成后，他们的分支会被合并回 main 分支。
 
-![Main branch with two separate branches forked from it, each merged back into main at a different point](/img/W5jaC5wbmc-simple-git-branch.png)
+![一条 main 分支，以及从它分叉出的两个分支，各自在不同的位置合并回 main](/img/W5jaC5wbmc-simple-git-branch.png)
 
-## Local and remote: Moving work between your machine and a Git provider <a id="local-and-remote-moving-work-between-your-machine-and-a-git-provider"></a>
+## 本地与远程：在你的机器与 Git 提供方之间移动工作 <a id="local-and-remote-moving-work-between-your-machine-and-a-git-provider"></a>
 
-A common pattern when using Git is to install Git on your own computer, and use a Git provider such as GitHub to work with Git in the cloud. In effect, you have a Git repository (project) on GitHub, and work with copies of it on your local machine.
+使用 Git 的常见模式是：在自己电脑上安装 Git，同时使用 GitHub 这类 Git 提供方在云端操作 Git。实际上，你在 GitHub 上有一个 Git 仓库（项目），并在本地机器上操作它的副本。
 
-n8n uses this pattern for source control: you'll work with your workflows on your n8n instance, but send them to your Git provider to store them.
+n8n 的源码管理采用了这种模式：你在自己的 n8n 实例上处理工作流，但把它们发送到你的 Git 提供方去存储。
 
-## Push, pull, and commit <a id="push-pull-and-commit"></a>
+## 推送、拉取与提交 <a id="push-pull-and-commit"></a>
 
-n8n uses three key Git processes:
+n8n 使用三个关键的 Git 流程：
 
-* **Push**: send work from your instance to Git. This saves a copy of your workflows and tags, as well as credential and variable stubs, to Git. You can choose which workflows you want to save.
-* **Pull**: get the workflows, tags, and variables from Git and load it into n8n. You will need to populate any credentials or variable stubs included in the refreshed items.<br>
+* **推送（Push）**：把工作从你的实例发送到 Git。这会把你的工作流和标签，以及凭据存根和变量存根的副本保存到 Git。你可以选择保存哪些工作流。
+* **拉取（Pull）**：从 Git 获取工作流、标签和变量并载入 n8n。你需要为刷新条目中包含的凭据存根或变量存根填好值。<br>
 
-  <div data-gb-custom-block data-tag="hint" data-style="warning" class="hint hint-warning"><p><strong>Pulling overwrites your work</strong></p><p>If you have made changes to a workflow in n8n, you must push the changes to Git before pulling. When you pull, it overwrites any changes you've made if they aren't stored in Git.</p></div>
-* **Commit**: a commit in n8n is a single occurrence of pushing work to Git. In n8n, commit and push happen at the same time.
+  <div data-gb-custom-block data-tag="hint" data-style="warning" class="hint hint-warning"><p><strong>拉取会覆盖你的工作</strong></p><p>如果你在 n8n 中修改了某个工作流，必须在拉取之前把更改推送到 Git。拉取时，任何没有存入 Git 的更改都会被覆盖。</p></div>
+* **提交（Commit）**：n8n 中的提交就是一次向 Git 推送工作。在 n8n 里，提交和推送同时发生。
 
-Refer to [Push and pull](/administer/use-source-control-and-environments/push-and-pull-changes/) for detailed information about how n8n interacts with Git.
+n8n 如何与 Git 交互的详细信息参见 [推送与拉取](/administer/use-source-control-and-environments/push-and-pull-changes/)。
 
-## Related resources
+## 相关资源
 
-* [Use source control and environments](/administer/use-source-control-and-environments/)
-* [Understand source control](/administer/use-source-control-and-environments/understand-source-control/)
-* [Work with environments](/administer/use-source-control-and-environments/work-with-environments/)
-* [Choose branching patterns](/administer/use-source-control-and-environments/choose-branching-patterns/)
-* [Set up source control](/administer/use-source-control-and-environments/set-up-source-control/)
-* [Push and pull changes](/administer/use-source-control-and-environments/push-and-pull-changes/)
-* [Compare versions](/administer/use-source-control-and-environments/compare-versions/)
-* [Move work between environments](/administer/use-source-control-and-environments/move-work-between-environments/)
-* [Use environments programmatically with the public API](/administer/use-source-control-and-environments/use-environments-via-api/)
-* [Tutorial: Create environments with source control](/administer/use-source-control-and-environments/tutorial-create-environments-with-source-control/)
-
+* [使用源码管理与环境](/administer/use-source-control-and-environments/)
+* [了解源码管理](/administer/use-source-control-and-environments/understand-source-control/)
+* [使用环境](/administer/use-source-control-and-environments/work-with-environments/)
+* [选择分支模式](/administer/use-source-control-and-environments/choose-branching-patterns/)
+* [设置源码管理](/administer/use-source-control-and-environments/set-up-source-control/)
+* [推送与拉取更改](/administer/use-source-control-and-environments/push-and-pull-changes/)
+* [比较版本](/administer/use-source-control-and-environments/compare-versions/)
+* [在环境之间迁移工作](/administer/use-source-control-and-environments/move-work-between-environments/)
+* [通过 public API 以编程方式使用环境](/administer/use-source-control-and-environments/use-environments-via-api/)
+* [教程：使用源码管理创建环境](/administer/use-source-control-and-environments/tutorial-create-environments-with-source-control/)

@@ -1,211 +1,210 @@
 ---
-title: "Push and pull changes"
-description: "Send work to Git, and fetch work from Git to your instance."
+title: "推送与拉取更改"
+description: "把工作发送到 Git，以及把 Git 上的工作拉取到你的实例。"
 ---
 
 
-Send work to Git, and fetch work from Git to your instance.
+把工作发送到 Git，以及把 Git 上的工作拉取到你的实例。
 
-Use push and pull to send your work to Git and fetch changes from Git to your n8n instance.
+使用推送（push）与拉取（pull），把你的工作发送到 Git，并把 Git 上的更改取回到你的 n8n 实例。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Environments (Classic) are available on:
+环境（经典版）可用于：
 
-* **n8n Cloud:** Enterprise
-* **Self-hosted:** Business, Enterprise
+* **n8n Cloud**：企业版
+* **自托管**：Business、企业版
 
-Environments (Classic) are available from n8n 1.1.0.
+环境（经典版）自 n8n 1.1.0 起可用。
 :::
 
 :::note
-**New version available**
+**新版本已推出**
 
-These pages cover Environments (Classic). For the new version, see [Environments](/administer/environments/). Environments are available on n8n Cloud Enterprise and self-hosted Enterprise from n8n 2.47.0. Environments are in Preview and may change in future releases. To compare the versions and upgrade an instance, see [Upgrade from Environments (Classic)](/administer/environments/upgrade-from-environments-classic/).
+这些页面介绍的是环境（经典版）。新版本参见 [环境](/administer/environments/)。环境自 n8n 2.47.0 起在 n8n Cloud 企业版和自托管企业版上可用。环境目前处于 Preview 阶段，未来版本可能变化。要对比两个版本并升级实例，参见 [从环境（经典版）升级](/administer/environments/upgrade-from-environments-classic/)。
 :::
 
-This document assumes some familiarity with Git concepts and terminology. Refer to [Git and n8n](/administer/use-source-control-and-environments/use-git-in-n8n/) for an introduction to how n8n works with Git.
+本文假定你对 Git 的概念和术语有一定了解。n8n 如何与 Git 协作的入门介绍参见 [Git 与 n8n](/administer/use-source-control-and-environments/use-git-in-n8n/)。
 
 :::note
-**Recommendation: don't push and pull to the same n8n instance**
+**建议：不要向同一个 n8n 实例既推送又拉取**
 
-You can push work from an instance to a branch, and pull to the same instance. n8n doesn't recommend this. To reduce the risk of merge conflicts and overwriting work, try to create a process where work goes in one direction: either to Git, or from Git, but not both.
+你可以把工作从实例推送到分支，再拉取到同一个实例。n8n 不建议这样做。为了降低合并冲突和覆盖工作的风险，请尽量建立工作单向流动的流程：要么只流向 Git，要么只来自 Git，不要两者兼有。
 :::
 
-## Fetch other people's work <a id="fetch-other-peoples-work"></a>
+## 获取他人的工作 <a id="fetch-other-peoples-work"></a>
 
 :::note
-**n8n roles control which users can pull (fetch) changes**
+**n8n 角色决定哪些用户可以拉取（fetch）更改**
 
-You must be an instance owner or instance admin to pull changes from git.
+你必须拥有实例所有者或实例管理员身份才能从 Git 拉取更改。
 :::
 
-To pull work from Git, select **Pull** <img src="/img/ljb24ucG5n-pull-icon.png" alt="Pull icon" data-size="line"> in the main menu.
+要从 Git 拉取工作，在主菜单中选择 **Pull** <img src="/img/ljb24ucG5n-pull-icon.png" alt="拉取图标" data-size="line">。
 
 <details>
 
-<summary>View screenshot</summary>
+<summary>查看截图</summary>
 
-<figure><img src="/img/9zZWQucG5n-pull-push-menu-closed.png" alt=""><figcaption><p>Pull and push buttons when menu is closed</p></figcaption></figure>
+<figure><img src="/img/9zZWQucG5n-pull-push-menu-closed.png" alt=""><figcaption><p>菜单收起时的拉取与推送按钮</p></figcaption></figure>
 
-<figure><img src="/img/cGVuLnBuZw-pull-push-menu-open.png" alt=""><figcaption><p>Pull and push buttons when menu is open</p></figcaption></figure>
+<figure><img src="/img/cGVuLnBuZw-pull-push-menu-open.png" alt=""><figcaption><p>菜单展开时的拉取与推送按钮</p></figcaption></figure>
 
 </details>
 
-n8n may display a warning about overriding local changes. Select **Pull and override** to override your local work with the content in Git.
+n8n 可能会显示一条关于覆盖本地更改的警告。选择 **Pull and override**，用 Git 中的内容覆盖你的本地工作。
 
-When the changes include new variable or credential stubs, n8n notifies you that you need to populate the values for the items before using them.
-
-:::note
-**How deleted resources are handled**
-
-When workflows, credentials, variables, tags, and data tables are deleted from the repository, your local versions of these resources aren't deleted automatically. Instead, when you pull repository changes, n8n notifies you about any outdated resources and asks if you'd like to delete them.
-:::
-
-### Workflow and credential owner may change on pull <a id="workflow-and-credential-owner-may-change-on-pull"></a>
-
-When you pull from Git to an n8n instance, n8n tries to assign workflows and credentials to a matching user or project.
-
-If the original owner is a user:
-
-If the same owner is available on both instances (matching email), the owner remains the same. If the original owner isn't on the new instance, n8n sets the user performing the pull as the workflow owner.
-
-If the original owner is a [project](/administer/manage-users-and-access/set-permissions-and-roles-rbac/):
-
-n8n matches the project by its ID. If no project with that ID exists on the new instance, n8n creates one with the same ID and name. The user who pulls becomes its project admin. n8n then imports the workflows and credentials into the project.
-
-### Auto publish workflows on pull <a id="auto-publish-workflows-on-pull"></a>
-
-When pulling, you can choose to automatically publish workflows using the **Auto-publish pulled version** dropdown in the pull modal. This has three modes:
-
-* **Off** (default): Don't attempt to publish any workflows. Workflows keep their current local publish state, except a workflow that's archived in Git: n8n unpublishes it.
-* **If workflow already published**: Only attempt to publish workflows that are already published on this instance. New workflows aren't published.
-* **On**: Attempt to publish all pulled workflows, including new ones.
-
-The pull modal always starts with **Auto-publish pulled version** set to **Off**. n8n doesn't remember your choice or let you set a different default, so choose the mode each time you pull. To pull with the same mode every time, call the [pull endpoint of the API](/administer/use-source-control-and-environments/use-environments-via-api/) and set `autoPublish`.
-
-n8n never auto publishes archived workflows, regardless of the auto publish setting.
-
-After a pull with auto publish enabled, n8n displays a results modal showing which workflows were successfully published and which failed. Publishing can fail if a workflow has validation errors or missing credentials.
-
-Auto publish is also available through the [API](/connect/n8n-api/api-reference/) using the `autoPublish` parameter on the pull endpoint, with values `none`, `published`, or `all`.
-
-### Pulling may cause brief service interruption <a id="pulling-may-cause-brief-service-interruption"></a>
-
-If **Auto-publish pulled version** publishes a workflow that's already published, n8n unpublishes it while pulling, then republishes it with the pulled changes. This may result in a few seconds of downtime for the workflow.
-
-With **Auto-publish pulled version** set to **Off**, n8n doesn't do this. A published workflow keeps running its current published version, and the pulled changes don't go live until you publish them. The exception is a workflow that's archived in Git: n8n unpublishes it so it stops running.
-
-## Send your work to Git <a id="send-your-work-to-git"></a>
+当更改中包含新的变量或凭据存根（credential stub）时，n8n 会提醒你：在使用它们之前需要先填好这些条目的值。
 
 :::note
-**n8n roles control which users can push changes**
+**已删除资源的处理方式**
 
-You must be an instance owner, instance admin, or project admin to push changes to git.
+当工作流、凭据、变量、标签和数据表从仓库中删除时，你本地这些资源的版本不会被自动删除。相反，在你拉取仓库更改时，n8n 会提示你哪些资源已过时，并询问你是否要删除它们。
 :::
 
-To push work to Git:
+### 拉取时工作流与凭据的属主可能变化 <a id="workflow-and-credential-owner-may-change-on-pull"></a>
 
-1. Select **Push** <img src="/img/ljb24ucG5n-push-icon.png" alt="Push icon" data-size="line"> in the main menu.
-2. In the **Commit and push changes** modal, select which workflows and data tables you want to push. You can filter by status (new, modified, deleted) and search for items. n8n automatically pushes tags, and variable and credential stubs.
+当你从 Git 拉取到 n8n 实例时，n8n 会尝试把工作流和凭据分配给匹配的用户或项目。
 
-   n8n pushes the current saved version, not the published version, of the workflow. You need to then separately publish versions on the remote server.
-3. Enter a commit message. This should be a one sentence description of the changes you're making.
-4. Select **Commit and Push**. n8n sends the work to Git, and displays a success message on completion.
+如果原属主是用户：
 
-## What gets committed <a id="what-gets-committed"></a>
+如果两个实例上存在同一个属主（邮箱匹配），属主保持不变。如果原属主不在新实例上，n8n 会把执行拉取的用户设为工作流属主。
 
-n8n commits the following to Git:
+如果原属主是[项目](/administer/manage-users-and-access/set-permissions-and-roles-rbac/)：
 
-* Workflows, including their tags and the email address of the workflow owner. You can choose which workflows to push.
-* Credential stubs - ID, name and type. Any other fields are included only if they are [expressions](https://docs.n8n.io/data/expressions/). You can choose which credentials to push.
-* Variable stubs: ID, name, and type. n8n never pushes variable values. After you pull, set the values of new variables on the target instance.
-* Data table schemas (table name and column definitions, not row data). You can choose which data tables to push.
-* Projects
-* Folders
+n8n 按项目 ID 匹配。如果新实例上没有该 ID 的项目，n8n 会以相同的 ID 和名称创建一个项目，执行拉取的用户成为其项目管理员，随后 n8n 把工作流和凭据导入该项目。
 
-## Merge behaviors and conflicts <a id="merge-behaviors-and-conflicts"></a>
+### 拉取时自动发布工作流 <a id="auto-publish-workflows-on-pull"></a>
 
-n8n's implementation of source control is opinionated. It resolves merge conflicts for credentials and variables automatically. n8n can't detect conflicts on workflows.
+拉取时，你可以使用拉取弹窗中的 **Auto-publish pulled version** 下拉框选择自动发布工作流。共有三种模式：
 
-### Workflows <a id="workflows"></a>
+* **Off**（默认）：不尝试发布任何工作流。工作流保持当前的本地发布状态；唯一的例外是 Git 中已归档的工作流：n8n 会将其取消发布。
+* **If workflow already published**：只尝试发布已在此实例上发布的工作流。新工作流不会被发布。
+* **On**：尝试发布所有被拉取的工作流，包括新工作流。
 
-You have to explicitly tell n8n what to do about workflows when pushing or pulling. The Git repository acts as the source of truth.
+拉取弹窗每次都会把 **Auto-publish pulled version** 重置为 **Off**。n8n 不会记住你的选择，也不允许你设置不同的默认值，所以每次拉取时都要重新选择模式。如果想每次都以相同模式拉取，可以调用 [API 的拉取端点](/administer/use-source-control-and-environments/use-environments-via-api/)并设置 `autoPublish`。
 
-When pulling, you might get warned that your local copy of a workflow differs from Git, and if you accept, your local copy would be overridden. Be careful not to lose relevant changes when pulling.
+无论自动发布设置如何，n8n 都不会自动发布已归档的工作流。
 
-When you push, your local workflow will override what's in Git, so make sure that you have the most up to date version or you risk overriding recent changes.
+在启用自动发布的拉取完成后，n8n 会显示一个结果弹窗，列出哪些工作流发布成功、哪些失败。如果工作流存在校验错误或缺少凭据，发布可能会失败。
 
-To prevent the issue described above, you should immediately push your changes to a workflow once you finish working on it. Then it's safe to pull.
+自动发布也可以通过 [API](/connect/n8n-api/api-reference/) 使用：在拉取端点上设置 `autoPublish` 参数，取值为 `none`、`published` 或 `all`。
 
-To avoid losing data:
+### 拉取可能导致短暂的服务中断 <a id="pulling-may-cause-brief-service-interruption"></a>
 
-* Design your source control setup so that workflows flow in one direction. For example, make edits on a development instance, push to Git, then pull to production. Don't make edits on the production instance and push them.
-* Don't push all workflows. Select the ones you need.
-* Be cautious about manually editing files in the Git repository.
+如果 **Auto-publish pulled version** 发布的工作流本来就处于已发布状态，n8n 会在拉取期间先取消发布，再用拉取到的更改重新发布。这可能导致该工作流有几秒钟的停机。
 
-### Credentials, variables and workflow tags <a id="credentials-variables-and-workflow-tags"></a>
+在 **Auto-publish pulled version** 设为 **Off** 时，n8n 不会这样做。已发布的工作流继续运行当前已发布的版本，拉取到的更改要等你发布后才会生效。例外是 Git 中已归档的工作流：n8n 会将其取消发布，让它停止运行。
 
-Credentials and variables can't have merge issues, as n8n chooses the version to keep.
+## 把你的工作发送到 Git <a id="send-your-work-to-git"></a>
 
-On pull:
+:::note
+**n8n 角色决定哪些用户可以推送更改**
 
-* If the tag, variable or credential doesn't exist, n8n creates it.
-* If the tag, variable or credential already exists, n8n doesn't update it, unless:
-  * You set the value of a variable using the API or externally. The new value overwrites any existing value.
-  * The credential name has changed. n8n uses the version in Git.
-  * The name of a tag has changed. n8n updates the tag name. Be careful when renaming tags as tag names are unique and this could cause database issues when it comes to uniqueness during the pull process.
+你必须拥有实例所有者、实例管理员或项目管理员身份才能向 Git 推送更改。
+:::
 
-On push:
+要把工作推送到 Git：
 
-* n8n overwrites the entire variables and tags files.
-* If a credential already exists, n8n overwrites it with the changes, but doesn't apply these changes to existing credentials on pull.
+1. 在主菜单中选择 **Push** <img src="/img/ljb24ucG5n-push-icon.png" alt="推送图标" data-size="line">。
+2. 在 **Commit and push changes** 弹窗中，选择要推送的工作流和数据表。你可以按状态（新增、修改、删除）过滤，也可以搜索条目。n8n 会自动推送标签、变量存根和凭据存根。
 
-### Data tables <a id="data-tables"></a>
+   n8n 推送的是工作流当前保存的版本，而不是已发布的版本。之后你需要在远程服务器上单独发布版本。
+3. 输入提交信息。它应当是一句话，描述你正在做的更改。
+4. 选择 **Commit and Push**。n8n 会把工作发送到 Git，完成后显示成功消息。
 
-n8n syncs data table schemas (table structure and column definitions) across environments. Row data isn't synced.
+## 什么会被提交 <a id="what-gets-committed"></a>
 
-On push:
+n8n 会把以下内容提交到 Git：
 
-* You can select which data tables to include.
-* n8n exports the table name, column names, column types, and column order.
+* 工作流，包括它们的标签和工作流属主的邮箱地址。你可以选择推送哪些工作流。
+* 凭据存根——ID、名称和类型。其他字段只有在它们是[表达式](https://docs.n8n.io/data/expressions/)时才会包含。你可以选择推送哪些凭据。
+* 变量存根：ID、名称和类型。n8n 从不推送变量值。拉取之后，请在目标实例上设置新变量的值。
+* 数据表结构（表名与列定义，不含行数据）。你可以选择推送哪些数据表。
+* 项目
+* 文件夹
 
-On pull:
+## 合并行为与冲突 <a id="merge-behaviors-and-conflicts"></a>
 
-* n8n creates data tables that don't exist locally.
-* n8n updates existing data tables to match the schema in Git: it adds new columns and removes columns that no longer exist in the remote version. n8n keeps the data in the remaining columns.
-* n8n matches data tables by their name within a project. If you delete and recreate a data table with the same name in the source environment, or create it manually with the same name in both environments, n8n treats it as the same table: it reconciles the local table's ID to the incoming one, updates the schema like any other change, and keeps the local rows.
-* If a data table exists locally but not in Git, pulling deletes it, including all its row data. Interactive pulls list the table as **Deleted** in the confirmation dialog before anything happens. Pulls that use the force option, for example, through the API or in automated setups, delete the table without asking. To keep such a table, push it before pulling.
+n8n 对源码管理的实现有自己的取舍：它会自动解决凭据和变量的合并冲突，但无法检测工作流上的冲突。
+
+### 工作流 <a id="workflows"></a>
+
+在推送或拉取时，你必须明确告诉 n8n 如何处理工作流。Git 仓库充当唯一可信来源（source of truth）。
+
+拉取时，你可能会被警告本地的工作流副本与 Git 不同，一旦接受，本地副本就会被覆盖。拉取时请小心，不要弄丢重要的更改。
+
+推送时，你的本地工作流会覆盖 Git 中的内容，所以请确保你手上是最新版本，否则可能会覆盖最近的更改。
+
+要避免上述问题，你应当在完成某个工作流的修改后立即把更改推送到 Git，之后就可以安全地拉取了。
+
+为避免丢失数据：
+
+* 设计你的源码管理结构，让工作流单向流动。例如，在开发实例上修改，推送到 Git，再拉取到生产环境。不要在生产实例上修改并推送。
+* 不要推送所有工作流，只选你需要的。
+* 手动编辑 Git 仓库中的文件时要格外谨慎。
+
+### 凭据、变量与工作流标签 <a id="credentials-variables-and-workflow-tags"></a>
+
+凭据和变量不会出现合并问题，因为由 n8n 决定保留哪个版本。
+
+拉取时：
+
+* 如果标签、变量或凭据不存在，n8n 会创建它。
+* 如果标签、变量或凭据已存在，n8n 不会更新它，除非：
+  * 你通过 API 或外部方式设置了变量的值。新值会覆盖任何已有值。
+  * 凭据的名称发生了变化。n8n 使用 Git 中的版本。
+  * 标签的名称发生了变化。n8n 会更新标签名称。重命名标签时要小心，因为标签名是唯一的，拉取过程中的唯一性检查可能引发数据库问题。
+
+推送时：
+
+* n8n 会整体覆盖变量文件和标签文件。
+* 如果凭据已存在，n8n 会用你的更改覆盖它，但拉取时不会把这些更改应用到既有凭据上。
+
+### 数据表 <a id="data-tables"></a>
+
+n8n 会在环境之间同步数据表结构（表结构与列定义）。行数据不会被同步。
+
+推送时：
+
+* 你可以选择包含哪些数据表。
+* n8n 会导出表名、列名、列类型和列顺序。
+
+拉取时：
+
+* n8n 会创建本地不存在的数据表。
+* n8n 会更新已有数据表以匹配 Git 中的结构：添加新列，并移除远程版本中已不存在的列。n8n 会保留其余列中的数据。
+* n8n 按项目内的名称匹配数据表。如果你在源环境中删除并重建了同名数据表，或在两个环境中都手动创建了同名数据表，n8n 会把它们视为同一张表：它会把本地表的 ID 对齐到传入的那个，像其他更改一样更新结构，并保留本地行数据。
+* 如果某张数据表在本地存在但 Git 中不存在，拉取会删除它，包括它的全部行数据。交互式拉取会在实际操作前的确认对话框中把该表列为 **Deleted**。使用 force 选项的拉取（例如通过 API 或自动化流程）会直接删除该表而不询问。要保留这样的表，请在拉取之前先推送它。
 
 :::caution
-**Column removal causes data loss**
+**删除列会导致数据丢失**
 
-If a pulled data table has columns removed compared to your local version, n8n deletes those columns and their data. This can't be undone. n8n displays a warning in the pull modal when this will happen.
+如果被拉取的数据表相比你的本地版本删除了某些列，n8n 会删除这些列及其数据。此操作无法撤销。在这种情况将要发生时，n8n 会在拉取弹窗中显示警告。
 :::
 
 :::note
-**Manage credentials with an external secrets vault**
+**用外部密钥保管库管理凭据**
 
-If you need different credentials on different n8n environments, use [external secrets](/administer/manage-credentials/use-external-secret-stores/).
+如果你需要在不同的 n8n 环境中使用不同的凭据，请使用[外部密钥](/administer/manage-credentials/use-external-secret-stores/)。
 :::
 
-## Troubleshooting
+## 故障排查
 
-### Cannot push onto read-only branch
+### 无法推送到只读分支
 
-n8n shows this error when **Protected instance** is on for the instance. It doesn't come from a rule on the Git branch. A protected instance can pull but can't push, such as a production instance. Push from your development instance instead, or clear **Protected instance** under **Instance settings** > **Environments** and select **Save settings**. This also lets people edit workflows on that instance.
+当实例开启了 **Protected instance** 时，n8n 会显示这个错误。它并不来自 Git 分支上的规则。受保护实例可以拉取但不能推送，例如生产实例。请改为从你的开发实例推送，或在 **Instance settings** > **Environments** 下清除 **Protected instance** 并选择 **Save settings**。这也会允许人们在该实例上编辑工作流。
 
-## Related resources
+## 相关资源
 
-* [Use source control and environments](/administer/use-source-control-and-environments/)
-* [Understand source control](/administer/use-source-control-and-environments/understand-source-control/)
-* [Work with environments](/administer/use-source-control-and-environments/work-with-environments/)
-* [Use Git in n8n](/administer/use-source-control-and-environments/use-git-in-n8n/)
-* [Choose branching patterns](/administer/use-source-control-and-environments/choose-branching-patterns/)
-* [Set up source control](/administer/use-source-control-and-environments/set-up-source-control/)
-* [Compare versions](/administer/use-source-control-and-environments/compare-versions/)
-* [Move work between environments](/administer/use-source-control-and-environments/move-work-between-environments/)
-* [Use environments programmatically with the public API](/administer/use-source-control-and-environments/use-environments-via-api/)
-* [Tutorial: Create environments with source control](/administer/use-source-control-and-environments/tutorial-create-environments-with-source-control/)
-
+* [使用源码管理与环境](/administer/use-source-control-and-environments/)
+* [了解源码管理](/administer/use-source-control-and-environments/understand-source-control/)
+* [使用环境](/administer/use-source-control-and-environments/work-with-environments/)
+* [在 n8n 中使用 Git](/administer/use-source-control-and-environments/use-git-in-n8n/)
+* [选择分支模式](/administer/use-source-control-and-environments/choose-branching-patterns/)
+* [设置源码管理](/administer/use-source-control-and-environments/set-up-source-control/)
+* [比较版本](/administer/use-source-control-and-environments/compare-versions/)
+* [在环境之间迁移工作](/administer/use-source-control-and-environments/move-work-between-environments/)
+* [通过 public API 以编程方式使用环境](/administer/use-source-control-and-environments/use-environments-via-api/)
+* [教程：使用源码管理创建环境](/administer/use-source-control-and-environments/tutorial-create-environments-with-source-control/)

@@ -1,21 +1,20 @@
 ---
-title: "Set policies and limits"
-description: "Set node and credential policies and workflow execution limits for your n8n instance or individual projects."
+title: "设置策略与限制"
+description: "为你的 n8n 实例或单个项目设置节点与凭据策略，以及工作流执行限制。"
 ---
 
 
-Set node and credential policies and workflow execution limits for your n8n instance or individual projects.
+为你的 n8n 实例或单个项目设置节点与凭据策略，以及工作流执行限制。
 
-You can restrict node and credential types and limit workflow executions across your instance or within individual projects.
+你可以在整个实例或单个项目范围内限制节点和凭据类型，并对工作流执行设限。
 
-## In this section
+## 本节内容
 
-* [Node and credential policies](/administer/policies-and-limits/control-node-availability/): block or allow nodes and credential types for the instance or a project.
-* [Limit workflow executions](/administer/policies-and-limits/limit-workflow-executions/): cap production workflow executions for the instance or a project.
+* [节点与凭据策略](/administer/policies-and-limits/control-node-availability/)：为实例或项目阻止或放行节点与凭据类型。
+* [限制工作流执行](/administer/policies-and-limits/limit-workflow-executions/)：为实例或项目的生产工作流执行设置上限。
 
-## Related resources
+## 相关资源
 
-* [Administer](/administer/readme/)
-* [Manage users and access](/administer/manage-users-and-access/)
-* [Observe and log](/administer/observe-and-log/)
-
+* [管理运维](/administer/readme/)
+* [管理用户与访问权限](/administer/manage-users-and-access/)
+* [观测与日志](/administer/observe-and-log/)

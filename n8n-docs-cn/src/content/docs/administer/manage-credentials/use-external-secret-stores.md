@@ -1,97 +1,97 @@
 ---
-title: "Use external secret stores"
-description: "Use an external secrets vault with n8n."
+title: "使用外部密钥存储"
+description: "在 n8n 中使用外部密钥保险库。"
 ---
 
 
-Use an external secrets vault with n8n.
+在 n8n 中使用外部密钥保险库。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-External secrets are available on:
+外部密钥在以下套餐可用：
 
-* **n8n Cloud:** Enterprise
-* **Self-hosted:** Enterprise
+* **n8n Cloud：**企业版
+* **自托管：**企业版
   :::
 
-n8n supports the following secret providers: 1Password (using [Connect Server](https://developer.1password.com/docs/connect/get-started/)), AWS Secrets Manager, Azure Key Vault, GCP Secrets Manager, HashiCorp Vault, and Infisical. n8n doesn't support [HashiCorp Vault Secrets](https://developer.hashicorp.com/hcp/docs/vault-secrets).
+n8n 支持以下密钥提供方：1Password（通过 [Connect Server](https://developer.1password.com/docs/connect/get-started/)）、AWS Secrets Manager、Azure Key Vault、GCP Secrets Manager、HashiCorp Vault 和 Infisical。n8n 不支持 [HashiCorp Vault Secrets](https://developer.hashicorp.com/hcp/docs/vault-secrets)。
 
-* From n8n 2.10.0 you can connect multiple vaults per secret provider. Older versions only support one vault per provider.
-* From n8n 2.13.0, if enabled, project editors can use external secrets within their projects, and project admins can also manage project vaults.
+* 自 n8n 2.10.0 起，每个密钥提供方可以连接多个保险库（vault）。更早的版本每个提供方只支持一个保险库。
+* 自 n8n 2.13.0 起，如果启用，项目编辑员可以在其项目内使用外部密钥，项目管理员还可以管理项目保险库。
 
-Credentials stored in an external secrets store only resolve in credential fields, not in any other fields supporting expressions.
+存储在外部密钥存储中的密钥只在凭据字段中解析，不能在支持表达式的其他任何字段中使用。
 
-You can use an external secrets store to manage credentials[^1] for n8n.
+你可以使用外部密钥存储来管理 n8n 的凭据[^1]。
 
-n8n stores all credentials encrypted in its database, and restricts access to them by default. With the external secrets feature, you can store sensitive credential information in an external vault, and have n8n load it in when required. This provides an extra layer of security and allows you to manage credentials used across multiple [n8n environments](/administer/use-source-control-and-environments/) in one central place.
+n8n 把所有凭据加密后存入自己的数据库，并默认限制对它们的访问。借助外部密钥功能，你可以把敏感的凭据信息存放在外部保险库中，由 n8n 在需要时加载。这提供了额外一层安全保护，还让你能在同一个中心位置管理跨多个 [n8n 环境](/administer/use-source-control-and-environments/)使用的凭据。
 
-## Global vaults <a id="global-vaults"></a>
+## 全局保险库 <a id="global-vaults"></a>
 
-By default, a secrets vault is **global**: users across the instance can use credentials that reference secrets from that vault.
+默认情况下，密钥保险库是**全局的**：实例上的所有用户都可以在凭据中引用来自该保险库的密钥。
 
-In personal projects, only instance owners and admins can use secrets from global vaults in credentials.
+在个人项目中，只有实例所有者和管理员可以在凭据中使用来自全局保险库的密钥。
 
-## Project vaults <a id="project-vaults"></a>
+## 项目保险库 <a id="project-vaults"></a>
 
-Instance admins can share a vault with a specific [project](/administer/manage-users-and-access/organize-work-in-projects/). Once you assign a vault to a project, only that project’s credentials can reference its secrets. You can choose to tie a vault to a single project or keep it global.
+实例管理员可以把保险库共享给特定的[项目](/administer/manage-users-and-access/organize-work-in-projects/)。一旦把保险库指派给某个项目，就只有该项目的凭据能引用其中的密钥。你可以选择把保险库绑定到单个项目，或保持全局。
 
-To change the vault scope:
+更改保险库作用范围的步骤：
 
-1. In n8n, go to **Instance settings** > **External secrets**.
-2. Find the vault you want to configure and select **Edit**.
-3. Under **Share**, choose one of the following:
-   * **Global**: Share this vault across your entire n8n instance. This allows credentials across the instance to reference these secrets.
-   * **Project**: Restrict this vault to a specific project. Choosing a project limits secret access to only that project's credentials.
-4. **Save** your configuration.
+1. 在 n8n 中，进入**实例设置** > **外部密钥**。
+2. 找到要配置的保险库，选择**编辑**。
+3. 在**共享**下选择以下之一：
+   * **全局**：在整个 n8n 实例范围内共享该保险库，让实例上所有凭据都能引用这些密钥。
+   * **项目**：把该保险库限制在特定项目内。选择一个项目后，只有该项目的凭据可以访问这些密钥。
+4. **保存**你的配置。
 
-## Connect n8n to your secrets store <a id="connect-n8n-to-your-secrets-store"></a>
+## 把 n8n 连接到你的密钥存储 <a id="connect-n8n-to-your-secrets-store"></a>
 
 :::note
-**Secret values**
+**密钥取值**
 
-n8n only supports plaintext values for secrets, not JSON objects.
+n8n 只支持明文取值形式的密钥，不支持 JSON 对象。
 :::
 
-1. In n8n, go to **Instance settings** > **External secrets**.
-2. Click **Add secrets vault**.
-3. Enter a unique name for your vault. This will be the first segment when referencing this vault in a `{{ $secrets.<vault-name>... }}` expression in a credential.
-4. Select one of the supported secret providers.
-5. Enter the credentials for your provider. Refer to the provider-specific sections below for details.
-6. **Save** your configuration.
+1. 在 n8n 中，进入**实例设置** > **外部密钥**。
+2. 点击**添加密钥保险库**。
+3. 为保险库输入一个唯一名称。在凭据中用 `{{ $secrets.<vault-name>... }}` 表达式引用该保险库时，它就是第一段。
+4. 选择一个受支持的密钥提供方。
+5. 输入该提供方所需的凭据。详情参考下面对应的小节。
+6. **保存**你的配置。
 
-As long as you keep this store connected, you can reference its secrets in credentials.
+只要保持该存储处于连接状态，你就可以在凭据中引用其中的密钥。
 
 ### 1Password <a id="id-1password"></a>
 
 :::note
-**1Password Connect Server required**
+**需要 1Password Connect Server**
 
-n8n integrates with [1Password Connect Server](https://developer.1password.com/docs/connect/get-started/), a self-hosted API for machine access to 1Password. This isn't the same as a personal or team 1Password account. You must deploy and run a Connect Server to use this provider.
+n8n 集成的是 [1Password Connect Server](https://developer.1password.com/docs/connect/get-started/)，一个供机器访问 1Password 的自托管 API。它不同于个人或团队的 1Password 账户。要使用该提供方，你必须先部署并运行一个 Connect Server。
 :::
 
-Provide your **Connect Server URL** and **Access Token**. The Connect Server URL is the address where your server is accessible (for example, `http://localhost:8080`). The Access Token is the token you created for the Connect Server integration.
+提供你的 **Connect Server URL** 和 **Access Token**。Connect Server URL 是你的服务器可访问的地址（例如 `http://localhost:8080`）。Access Token 是你为 Connect Server 集成创建的令牌。
 
-n8n reads all vaults and items accessible to the token. Each 1Password item becomes a secret, with the item's fields accessible as properties. Use `{{ $secrets.<vault-name>.<item-title>.<field-label> }}` to access a specific field value.
+n8n 会读取该令牌可访问的所有保险库和条目（item）。每个 1Password 条目会成为一个密钥，条目的各字段以属性形式访问。使用 `{{ $secrets.<vault-name>.<item-title>.<field-label> }}` 访问特定字段值。
 
 ### AWS Secrets Manager <a id="aws-secrets-manager"></a>
 
-Choose an authentication method:
+选择一种认证方式：
 
-* **IAM User:** Provide the **access key ID**, **secret access key**, and **region** for an IAM user.
-* **Auto Detect:** n8n uses the AWS SDK default credential provider chain to find credentials automatically from the environment n8n is running in (for example, environment variables, a shared credentials file, or an EC2/ECS/EKS instance role). Use this if n8n already runs somewhere with AWS credentials available, so you don't have to manage a long-lived access key.
+* **IAM 用户**：提供一个 IAM 用户的**访问密钥 ID**、**秘密访问密钥**和**区域**。
+* **自动检测**：n8n 使用 AWS SDK 默认凭据提供方链，从 n8n 的运行环境中自动查找凭据（例如环境变量、共享凭据文件，或 EC2/ECS/EKS 实例角色）。如果 n8n 已经运行在具备 AWS 凭据的环境中，使用这种方式可以免去管理长期访问密钥。
 
-Whichever method you choose, the underlying IAM identity must have the `secretsmanager:ListSecrets`, `secretsmanager:BatchGetSecretValue`, and `secretsmanager:GetSecretValue` permissions.
+无论选择哪种方式，底层 IAM 身份都必须拥有 `secretsmanager:ListSecrets`、`secretsmanager:BatchGetSecretValue` 和 `secretsmanager:GetSecretValue` 权限。
 
 :::caution
-**Auto Detect and secret scoping with Auto Detect**
+**自动检测及其密钥范围限制**
 
-n8n doesn't take any credentials input for that vault; it resolves whatever identity is available in its runtime environment. That means every vault you configure with Auto Detect on the same n8n instance shares one IAM identity and one set of permissions. You can't assign different IAM scopes (for example, restricting one vault to a project's secrets and another vault to a different project's secrets) to separate Auto Detect vaults.
+n8n 不会为该保险库输入任何凭据，它会解析运行环境中可用的任意身份。这意味着在同一 n8n 实例上，所有以自动检测方式配置的保险库共用同一个 IAM 身份和同一组权限。你无法为不同的自动检测保险库分配不同的 IAM 范围（例如把一个保险库限制在某个项目的密钥、另一个限制在另一个项目的密钥）。
 
-If you need to scope secret access per vault, per project, or per team, use IAM User instead: create a separate IAM user and access key per vault, and attach an ARN-scoped policy to each one (see the restrictive ARN-scoped policy example in the section below). Auto Detect is best suited to a single global vault, or to setups where every project sharing that vault should have the same AWS access.
+如果你需要按保险库、按项目或按团队界定密钥访问范围，请改用 IAM 用户：为每个保险库创建单独的 IAM 用户和访问密钥，并分别附加按 ARN 限定范围的策略（参见下文的受限 ARN 范围策略示例）。自动检测最适合单一的全局保险库，或所有共享该保险库的项目都应拥有相同 AWS 访问权限的部署。
 :::
 
-To give n8n access to all secrets in your AWS Secrets Manager, you can attach the following policy to the IAM user:
+要让 n8n 访问你的 AWS Secrets Manager 中的所有密钥，可以给 IAM 用户附加以下策略：
 
 ```json
 {
@@ -114,11 +114,11 @@ To give n8n access to all secrets in your AWS Secrets Manager, you can attach th
 }
 ```
 
-You can also be more restrictive and give n8n access to select specific AWS Secret Manager secrets. You still need to allow the `secretsmanager:ListSecrets` and `secretsmanager:BatchGetSecretValue` permissions to access all resources. These permissions allow n8n to retrieve ARN-scoped secrets, but don't provide access to the secret values.
+你也可以采用更严格的策略，只让 n8n 访问选定的特定 AWS Secrets Manager 密钥。你仍需允许针对所有资源的 `secretsmanager:ListSecrets` 和 `secretsmanager:BatchGetSecretValue` 权限。这些权限让 n8n 能检索按 ARN 限定范围的密钥，但不会提供对密钥值的访问。
 
-Next, you need set the scope for the `secretsmanager:GetSecretValue` permission to the specific Amazon Resource Names (ARNs) for the secrets you wish to share with n8n. Ensure you use the correct region and account ID in each resource ARNs. You can find the ARN details in the AWS dashboard for your secrets.
+接下来，你需要把 `secretsmanager:GetSecretValue` 权限的范围限定在你希望与 n8n 共享的那些密钥的 Amazon Resource Names（ARN）上。确保每个资源 ARN 中的区域和账户 ID 都正确。你可以在 AWS 控制台中查看密钥的 ARN 详情。
 
-For example, the following IAM policy only allows access to secrets with a name starting with `n8n` in your specified AWS account and region:
+例如，以下 IAM 策略只允许访问你指定的 AWS 账户和区域中名称以 `n8n` 开头的密钥：
 
 ```json
 {
@@ -148,53 +148,53 @@ For example, the following IAM policy only allows access to secrets with a name 
 }
 ```
 
-For more IAM permission policy examples, consult the [AWS documentation](https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access_iam-policies.html#auth-and-access_examples_batch).
+更多 IAM 权限策略示例，请查阅 [AWS 文档](https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access_iam-policies.html#auth-and-access_examples_batch)。
 
 ### Azure Key Vault <a id="azure-key-vault"></a>
 
 :::note
-**Feature availability**
+**功能可用性**
 
-The **Azure Cloud** setting is available from n8n 2.35.0. Earlier versions connect to Azure Public Cloud only. Existing configurations continue to use Azure Public Cloud without changes.
+**Azure Cloud** 设置自 n8n 2.35.0 起可用。更早的版本只能连接 Azure Public Cloud。已有配置会继续使用 Azure Public Cloud，不受影响。
 :::
 
-Provide your **tenant ID**, **client ID**, and **client secret**. Refer to the Azure documentation to [register a Microsoft Entra ID app and create a service principal](https://learn.microsoft.com/en-us/entra/identity-platform/howto-create-service-principal-portal). n8n supports only single-line values for secrets.
+提供你的**租户 ID**、**客户端 ID** 和**客户端密钥**。关于如何[注册 Microsoft Entra ID 应用并创建服务主体](https://learn.microsoft.com/en-us/entra/identity-platform/howto-create-service-principal-portal)，请参考 Azure 文档。n8n 只支持单行取值形式的密钥。
 
-Select the **Azure Cloud** environment that hosts your Key Vault. This sets the vault URL and the Microsoft Entra authority host:
+选择承载你的 Key Vault 的 **Azure Cloud** 环境。它会同时设定保险库 URL 和 Microsoft Entra 颁发机构主机：
 
-| Azure Cloud                      | Vault URL suffix          | Entra authority host                       |
+| Azure Cloud                      | 保险库 URL 后缀           | Entra 颁发机构主机                         |
 | -------------------------------- | ------------------------- | ------------------------------------------ |
-| **Azure Public Cloud** (default) | `vault.azure.net`         | `https://login.microsoftonline.com`        |
+| **Azure Public Cloud**（默认） | `vault.azure.net`         | `https://login.microsoftonline.com`        |
 | **Azure US Government**          | `vault.usgovcloudapi.net` | `https://login.microsoftonline.us`         |
 | **Azure China**                  | `vault.azure.cn`          | `https://login.partner.microsoftonline.cn` |
-| **Custom**                       | You provide the full URL  | You provide the host                       |
+| **Custom**                       | 由你提供完整 URL          | 由你提供主机地址                       |
 
-For **Azure Public Cloud**, **Azure US Government**, and **Azure China**, provide your **Vault Name**. n8n builds the vault URL from the name and the selected cloud's suffix.
+对于 **Azure Public Cloud**、**Azure US Government** 和 **Azure China**，请提供你的**保险库名称**。n8n 会用名称与所选云环境的后缀生成保险库 URL。
 
-For **Custom**, provide the full **Vault URL** (for example, `https://my-vault.vault.usgovcloudapi.net`) instead of a vault name. You can also set an optional **Authority Host** (for example, `https://login.microsoftonline.us`) to authenticate against a different Microsoft Entra authority. Leave **Authority Host** empty to use the default (`https://login.microsoftonline.com`). Use **Custom** for setups such as Azure Stack or proxied environments.
+对于 **Custom**，请提供完整的**保险库 URL**（例如 `https://my-vault.vault.usgovcloudapi.net`），而不是保险库名称。你还可以设置可选的**颁发机构主机**（例如 `https://login.microsoftonline.us`），以便向另一个 Microsoft Entra 颁发机构认证。把**颁发机构主机**留空则使用默认值（`https://login.microsoftonline.com`）。**Custom** 适用于 Azure Stack 或经过代理的环境等部署。
 
 ### GCP Secrets Manager <a id="gcp-secrets-manager"></a>
 
-Provide a **Service Account Key** (JSON) for a service account that has at least these roles: `Secret Manager Secret Accessor` and `Secret Manager Secret Viewer`. Refer to Google's [service account documentation](https://cloud.google.com/iam/docs/service-account-overview) for more information.
+提供一个至少拥有 `Secret Manager Secret Accessor` 和 `Secret Manager Secret Viewer` 角色的服务账户的**服务账户密钥**（JSON）。更多信息参考 Google 的[服务账户文档](https://cloud.google.com/iam/docs/service-account-overview)。
 
 ### HashiCorp Vault <a id="hashicorp-vault"></a>
 
-Provide the **Vault URL** for your vault instance, and select your **Authentication Method**. Enter your authentication details. Optionally provide a namespace.
+提供你的保险库实例的 **Vault URL**，并选择你的**认证方式**，然后输入认证信息。可选：提供命名空间（namespace）。
 
-* Refer to the HashiCorp documentation for your authentication method:
+* 请参考 HashiCorp 文档中对应你认证方式的说明：
   * [Token auth method](https://developer.hashicorp.com/vault/docs/auth/token)
   * [AppRole auth method](https://developer.hashicorp.com/vault/docs/auth/approle)
   * [Userpass auth method](https://developer.hashicorp.com/vault/docs/auth/userpass)
-* If you use vault namespaces, you can enter the namespace n8n should connect to. Refer to [Vault Enterprise namespaces](https://developer.hashicorp.com/vault/docs/enterprise/namespaces) for more information on HashiCorp Vault namespaces.
+* 如果你使用 Vault 命名空间，可以输入 n8n 应连接的命名空间。关于 HashiCorp Vault 命名空间的更多信息，参考 [Vault Enterprise namespaces](https://developer.hashicorp.com/vault/docs/enterprise/namespaces)。
 
-#### Manual KV mount configuration <a id="manual-kv-mount-configuration"></a>
+#### 手动配置 KV 挂载 <a id="manual-kv-mount-configuration"></a>
 
-By default, n8n autodiscovers KV secret engines by reading `sys/mounts`. If your Vault token doesn't have access to `sys/mounts`, you can manually specify the KV engine mount path and version instead:
+默认情况下，n8n 通过读取 `sys/mounts` 自动发现 KV 密钥引擎。如果你的 Vault 令牌无法访问 `sys/mounts`，可以改为手动指定 KV 引擎的挂载路径和版本：
 
-* **KV Mount Path**: The mount path of your KV secret engine (for example, `secret/`). When set, n8n skips `sys/mounts` autodiscovery and uses this path directly. Leave blank to use autodiscovery.
-* **KV Version**: The KV engine version (`v1` or `v2`). Defaults to `v2`. Only applies when you specify a **KV Mount Path**.
+* **KV 挂载路径**：你的 KV 密钥引擎的挂载路径（例如 `secret/`）。设置后，n8n 会跳过 `sys/mounts` 自动发现，直接使用该路径。留空则使用自动发现。
+* **KV 版本**：KV 引擎版本（`v1` 或 `v2`）。默认为 `v2`。只在指定了 **KV 挂载路径**时生效。
 
-Your Vault token still needs read and list access to the KV path itself. The following example shows a minimal Vault policy for a KV v2 mount at `secret/`:
+你的 Vault 令牌仍然需要对 KV 路径本身的读取和列举权限。下面的示例展示了针对 `secret/` 上 KV v2 挂载的最小 Vault 策略：
 
 ```hcl
 # Read and list secrets at the "secret/" KV v2 mount <a id="read-and-list-secrets-at-the-secret-kv-v2-mount"></a>
@@ -206,7 +206,7 @@ path "secret/metadata/*" {
 }
 ```
 
-For KV v1, you only need a single policy path:
+对于 KV v1，只需要一条策略路径：
 
 ```hcl
 # Read and list secrets at the "kv/" KV v1 mount <a id="read-and-list-secrets-at-the-kv-kv-v1-mount"></a>
@@ -218,152 +218,151 @@ path "kv/*" {
 ### Infisical <a id="infisical"></a>
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Infisical secrets management support is available from n8n 2.26.0.
+Infisical 密钥管理支持自 n8n 2.26.0 起可用。
 :::
 
-To connect Infisical, provide the following:
+连接 Infisical 需要提供：
 
-* **Site URL**: the base URL of your Infisical instance. Defaults to `https://app.infisical.com`. Change it only if you're self-hosting Infisical.
-* **Project ID**: the ID of the Infisical project to read secrets from.
-* **Environment**: the environment slug, for example `dev`, `staging`, or `prod`.
-* **Secret Path**: the path within the project to read secrets from. Defaults to `/`.
-* **Authentication Method**: choose **Universal Auth** (recommended) or **Access Token**.
+* **Site URL**：你的 Infisical 实例的基础 URL。默认为 `https://app.infisical.com`。只有在你自行托管 Infisical 时才需要修改。
+* **Project ID**：要读取密钥的 Infisical 项目的 ID。
+* **Environment**：环境标识（slug），例如 `dev`、`staging` 或 `prod`。
+* **Secret Path**：项目中读取密钥的路径。默认为 `/`。
+* **Authentication Method**：选择 **Universal Auth**（推荐）或 **Access Token**。
 
-n8n recommends Universal Auth, which uses an Infisical [Machine Identity](https://infisical.com/docs/documentation/platform/identities/machine-identities). Tokens refresh automatically before they expire.
+n8n 推荐 Universal Auth，它使用 Infisical 的[机器身份（Machine Identity）](https://infisical.com/docs/documentation/platform/identities/machine-identities)，令牌会在过期前自动刷新。
 
-In Infisical, grant the Machine Identity a role with permission to read secrets in the target project. The built-in **Viewer** role works, or you can create a custom role that grants the `secrets` permissions **Read Value** and **Describe Secret** on the target environment and secret path. See Infisical's [project role docs](https://infisical.com/docs/documentation/platform/access-controls/role-based-access-controls).
+在 Infisical 中，为机器身份授予一个可以在目标项目中读取密钥的角色。内置的 **Viewer** 角色即可满足要求，你也可以创建一个自定义角色，在目标环境和密钥路径上授予 `secrets` 权限中的 **Read Value** 和 **Describe Secret**。参见 Infisical 的[项目角色文档](https://infisical.com/docs/documentation/platform/access-controls/role-based-access-controls)。
 
 **Universal Auth**
 
-Provide:
+提供：
 
-* **Client ID**: the machine identity's Client ID.
-* **Client Secret**: the machine identity's Client Secret.
+* **Client ID**：机器身份的 Client ID。
+* **Client Secret**：机器身份的 Client Secret。
 
-In Infisical, create a machine identity, attach it to the project with the role described above, then copy the Client ID and Client Secret. See Infisical's [Universal Auth docs](https://infisical.com/docs/documentation/platform/identities/universal-auth).
+在 Infisical 中，创建一个机器身份，按上述角色把它关联到项目，然后复制 Client ID 和 Client Secret。参见 Infisical 的 [Universal Auth 文档](https://infisical.com/docs/documentation/platform/identities/universal-auth)。
 
 
 **Access Token**
 
-Provide:
+提供：
 
-* **Access Token**: the token issued inside the machine identity.
+* **Access Token**：在机器身份内部签发的令牌。
 
-In Infisical, create a machine identity, attach it to the project with the role described above, then click on `Add Auth Method` and select `Token Auth`. See Infisical's [Token auth docs](https://infisical.com/docs/documentation/platform/identities/token-auth).
+在 Infisical 中，创建一个机器身份，按上述角色把它关联到项目，然后点击 `Add Auth Method` 并选择 `Token Auth`。参见 Infisical 的 [Token auth 文档](https://infisical.com/docs/documentation/platform/identities/token-auth)。
 
 
-## Use secrets in n8n credentials <a id="use-secrets-in-n8n-credentials"></a>
+## 在 n8n 凭据中使用密钥 <a id="use-secrets-in-n8n-credentials"></a>
 
-To use a secret from your store in an n8n credential:
+要在 n8n 凭据中使用你存储中的密钥：
 
-1. Create a new credential, or open an existing one.
-2. On the field where you want to use a secret:
-   1. Hover over the field.
-   2. Select **Expression**.
-3. In the field where you want to use a secret, enter an expression[^2] referencing the secret name:
+1. 创建一个新凭据，或打开已有凭据。
+2. 在想使用密钥的字段上：
+   1. 把鼠标悬停在该字段上。
+   2. 选择**表达式**。
+3. 在想使用密钥的字段中，输入引用密钥名称的表达式[^2]：
 
    ```js
    {{ $secrets.<vault-name>.<secret-name> }}
    ```
 
-   `<vault-name>` is the one you entered when you added the store. Replace `<secret-name>` with the name as it appears in your vault.
+   `<vault-name>` 是你添加存储时输入的名称。把 `<secret-name>` 替换为该密钥在你的保险库中显示的名称。
 
-## Using external secrets with n8n environments <a id="using-external-secrets-with-n8n-environments"></a>
+## 配合 n8n 环境使用外部密钥 <a id="using-external-secrets-with-n8n-environments"></a>
 
-n8n's [Source control and environments](/administer/use-source-control-and-environments/) feature allows you to create different n8n environments, backed by Git. The feature doesn't support using different credentials in different instances. You can use an external secrets vault to provide different credentials for different environments by connecting each n8n instance to a different vault or project environment.
+n8n 的[源码管理与环境](/administer/use-source-control-and-environments/)功能让你可以创建由 Git 支撑的多个 n8n 环境。该功能不支持在不同实例中使用不同的凭据。你可以使用外部密钥保险库为不同环境提供不同的凭据：把每个 n8n 实例连接到不同的保险库或项目环境。
 
-For example, you have two n8n instances, one for development and one for production. In your secrets provider, create a project with two environments, development and production. Generate a token for each environment of your secrets provider. Use the token for the development environment to connect your development n8n instance, and the token for your production environment to connect your production n8n instance.
+例如，你有两个 n8n 实例，一个用于开发、一个用于生产。在你的密钥提供方中，创建一个带两个环境（development 和 production）的项目。为密钥提供方的每个环境各生成一个令牌。用开发环境的令牌连接你的开发 n8n 实例，用生产环境的令牌连接你的生产 n8n 实例。
 
-## Using external secrets in projects <a id="using-external-secrets-in-projects"></a>
+## 在项目中使用外部密钥 <a id="using-external-secrets-in-projects"></a>
 
-You can share a vault with a project so that only that project's credentials can reference its secrets. Refer to [Project vaults](#project-vaults) for setup steps. Project-scoped vaults are available from n8n 2.11.0.
+你可以把保险库共享给某个项目，这样就只有该项目的凭据能引用其中的密钥。设置步骤参考[项目保险库](#project-vaults)。项目级保险库自 n8n 2.11.0 起可用。
 
-### Name secrets for each team or customer
+### 为每个团队或客户命名密钥
 
-When each team or customer has its own value for the same service, such as a separate Salesforce API key, give the secrets a consistent naming pattern. The pattern makes it clear which project a secret belongs to:
+当每个团队或客户对同一个服务拥有自己的取值时（例如各自的 Salesforce API 密钥），请给密钥采用一致的命名模式。这个模式能清楚表明一个密钥属于哪个项目：
 
 ```
 customer_a_salesforce_api_key
 customer_b_salesforce_api_key
 ```
 
-Reference the secret in the credential for that team's or customer's project:
+在该团队或客户项目的凭据中引用密钥：
 
 ```js
 {{ $secrets.<vault-name>.customer_a_salesforce_api_key }}
 ```
 
-For stricter separation, give each project its own [project vault](#project-vaults) instead of sharing one global vault. Credentials in one project then can't reference another project's secrets.
+如需更严格的隔离，可以给每个项目单独的[项目保险库](#project-vaults)，而不是共享一个全局保险库。这样一个项目中的凭据就无法引用另一个项目的密钥。
 
-### Access for project roles <a id="access-for-project-roles"></a>
-
-:::note
-**Feature availability**
-
-Granting project editors and project admins access to external secrets is available from n8n 2.13.0. Before n8n 2.13.0, using external secrets in an [RBAC project](/administer/manage-users-and-access/set-permissions-and-roles-rbac/) required an [instance owner or instance admin](/administer/manage-users-and-access/set-permissions-and-roles-rbac/understand-instance-roles/) as a member of the project.
-:::
-
-From n8n 2.13.0, instance owners and admins can grant [project editors](/administer/manage-users-and-access/set-permissions-and-roles-rbac/understand-project-roles/#project-editor) and [project admins](/administer/manage-users-and-access/set-permissions-and-roles-rbac/understand-project-roles/#project-admin) access to external secrets.
-
-To enable this:
-
-1. Go to **Instance settings** > **External secrets**.
-2. Turn on **Enable external secrets for project roles**.
-
-When enabled, **Project Editors** can:
-
-* View available external secret vaults shared with the project (in **Project** > **Settings**).
-* Use secrets from the project's vaults in credentials.
-
-**Project Admins** get the same access, plus they can:
-
-* Create new vaults for the project (in **Project** > **Settings**).
-* Update and delete vaults assigned to the project.
+### 项目角色的访问权限 <a id="access-for-project-roles"></a>
 
 :::note
-**Global vault access**
+**功能可用性**
 
-Global vaults created in **Instance settings** > **External secrets** are visible in **Project** > **Settings** but are read-only for project roles. Only instance admins can modify or delete global vaults.
+允许项目编辑员和项目管理员访问外部密钥的功能自 n8n 2.13.0 起可用。在 n8n 2.13.0 之前，在 [RBAC 项目](/administer/manage-users-and-access/set-permissions-and-roles-rbac/)中使用外部密钥要求项目成员中必须有[实例所有者或实例管理员](/administer/manage-users-and-access/set-permissions-and-roles-rbac/understand-instance-roles/)。
 :::
 
-### Custom roles <a id="custom-roles"></a>
+自 n8n 2.13.0 起，实例所有者和管理员可以授予[项目编辑员](/administer/manage-users-and-access/set-permissions-and-roles-rbac/understand-project-roles/#project-editor)和[项目管理员](/administer/manage-users-and-access/set-permissions-and-roles-rbac/understand-project-roles/#project-admin)访问外部密钥的权限。
 
-For more fine-grained access control, instance owners and admins can create a [custom project role](/administer/manage-users-and-access/set-permissions-and-roles-rbac/create-custom-project-roles/). Go to **Instance settings** > **Roles** > **Project roles** > **Create role**. In the list of permissions, configure:
+启用方式：
 
-* **Secrets vaults**: Controls vault management (view, create, edit, delete, and sync vaults).
-* **Secrets**: Controls whether the role can use secrets in credential expressions.
+1. 进入**实例设置** > **外部密钥**。
+2. 开启**为项目角色启用外部密钥**。
 
-Both permissions are independent. For example, a role may need only the **Secrets** permission to use secrets in credentials without managing vaults. Refer to [Secret vault scopes](/administer/manage-users-and-access/set-permissions-and-roles-rbac/create-custom-project-roles/#secret-vault-scopes) for the full list of available scopes.
+启用后，**项目编辑员**可以：
 
-## Troubleshooting <a id="troubleshooting"></a>
+* 查看与项目共享的可用外部密钥保险库（位于**项目** > **设置**）。
+* 在凭据中使用项目保险库中的密钥。
 
-### Secrets don't resolve in production <a id="secrets-dont-resolve-in-production"></a>
+**项目管理员**拥有同样的访问权限，此外还可以：
+
+* 为项目创建新保险库（位于**项目** > **设置**）。
+* 更新和删除指派给项目的保险库。
 
 :::note
-**Feature availability**
+**全局保险库的访问**
 
-Using external secrets in your own credentials, as a project editor or admin with [secrets access enabled](#access-for-project-roles), is available from n8n 2.13.0. The restriction below applies only to older versions or when the opt-in toggle is off.
+在**实例设置** > **外部密钥**中创建的全局保险库会出现在**项目** > **设置**中，但对项目角色是只读的。只有实例管理员可以修改或删除全局保险库。
 :::
 
-In versions before n8n 2.13.0 (or when **Enable external secrets for project roles** is off), only instance owners and admins can resolve secrets at runtime. If an owner or admin updates another user's credential with a secrets expression, it may appear to work in preview but fail in production.
+### 自定义角色 <a id="custom-roles"></a>
 
-In this case, only use external secrets in credentials owned by an instance owner or admin.
+如需更细粒度的访问控制，实例所有者和管理员可以创建[自定义项目角色](/administer/manage-users-and-access/set-permissions-and-roles-rbac/create-custom-project-roles/)。进入**实例设置** > **角色** > **项目角色** > **创建角色**。在权限列表中配置：
 
-See [Manage credentials](/administer/manage-credentials/) for other ways to secure and share credentials.
+* **密钥保险库**：控制保险库管理（查看、创建、编辑、删除和同步保险库）。
+* **密钥**：控制该角色能否在凭据表达式中使用密钥。
 
-If you deploy n8n on AWS using the [terraform-aws-n8n](https://github.com/n8n-io/terraform-aws-n8n) module, see [Configure Enterprise features on AWS](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-aws-with-terraform/use-enterprise-features-on-aws/#外部密钥) for how to grant keyless access to AWS Secrets Manager.
+这两项权限相互独立。例如，一个角色可能只需要**密钥**权限，就能在凭据中使用密钥而无需管理保险库。全部可用范围的完整列表参考[密钥保险库范围](/administer/manage-users-and-access/set-permissions-and-roles-rbac/create-custom-project-roles/#secret-vault-scopes)。
 
-## Related resources
+## 故障排查 <a id="troubleshooting"></a>
 
-* [Manage credentials](/administer/manage-credentials/)
-* [Share credentials securely](/administer/manage-credentials/share-credentials-securely/)
-* [End-user credentials](/administer/manage-credentials/end-user-credentials/)
-* [Credential overwrites](/administer/manage-credentials/credential-overwrites/)
-* [Automatic OAuth client registration](/administer/manage-credentials/automatic-oauth-client-registration/)
+### 密钥在生产环境中无法解析 <a id="secrets-dont-resolve-in-production"></a>
 
-[^1]: In n8n, credentials store authentication information to connect with specific apps and services. After creating credentials with your authentication information (username and password, API key, OAuth secrets, etc.), you can use the associated app node to interact with the service.
+:::note
+**功能可用性**
 
-[^2]: In n8n, expressions allow you to populate node parameters dynamically by executing JavaScript code. Instead of providing a static value, you can use the n8n expression syntax to define the value using data from previous nodes, other workflows, or your n8n environment.
+以项目编辑员或管理员身份（且[已启用密钥访问](#access-for-project-roles)）在自己的凭据中使用外部密钥，自 n8n 2.13.0 起可用。下面的限制只适用于更早的版本，或未开启该开关的情况。
+:::
 
+在 n8n 2.13.0 之前的版本（或**为项目角色启用外部密钥**关闭时），只有实例所有者和管理员能在运行时解析密钥。如果所有者或管理员给其他用户的凭据加入了密钥表达式，它在预览时可能看起来正常，但在生产中会失败。
+
+这种情况下，请只在实例所有者或管理员拥有的凭据中使用外部密钥。
+
+保护和共享凭据的其他方式参见[管理凭据](/administer/manage-credentials/)。
+
+如果你使用 [terraform-aws-n8n](https://github.com/n8n-io/terraform-aws-n8n) 模块在 AWS 上部署 n8n，参见[在 AWS 上配置企业版功能](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-aws-with-terraform/use-enterprise-features-on-aws/#外部密钥)了解如何授予对 AWS Secrets Manager 的免密钥访问。
+
+## 相关资源
+
+* [管理凭据](/administer/manage-credentials/)
+* [安全地共享凭据](/administer/manage-credentials/share-credentials-securely/)
+* [终端用户凭据](/administer/manage-credentials/end-user-credentials/)
+* [凭据覆盖](/administer/manage-credentials/credential-overwrites/)
+* [自动 OAuth 客户端注册](/administer/manage-credentials/automatic-oauth-client-registration/)
+
+[^1]: 在 n8n 中，凭据存储用于连接特定应用和服务的认证信息。在用你的认证信息（用户名和密码、API 密钥、OAuth 密钥等）创建凭据之后，就可以使用相应的应用节点与服务交互。
+
+[^2]: 在 n8n 中，表达式让你可以通过执行 JavaScript 代码来动态填充节点参数。你不必提供静态取值，而是可以使用 n8n 表达式语法，用来自先前节点、其他工作流或 n8n 环境的数据来定义取值。

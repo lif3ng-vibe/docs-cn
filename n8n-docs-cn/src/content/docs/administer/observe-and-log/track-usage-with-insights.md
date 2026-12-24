@@ -1,128 +1,127 @@
 ---
-title: "Track usage with Insights"
-description: "Insights"
+title: "用洞察跟踪使用情况"
+description: "洞察（Insights）"
 ---
 
 
-Insights
+洞察（Insights）
 
-Insights gives instance owners and admins visibility into how workflows perform over time. This feature consists of three parts:
+洞察让实例所有者和管理员能够了解工作流随时间的运行表现。该功能由三部分组成：
 
-* [**Insights summary banner**](#insights-summary-banner): Shows key metrics about your instance from the last 7 days at the top of the **Overview** space.
-* [**Insights dashboard**](#insights-dashboard): A more detailed visual breakdown with per-workflow metrics and historical comparisons.
-* [**Time saved (Workflow ROI)**](#setting-the-time-saved-by-a-workflow): For each workflow, you can choose to set a fixed amount of time saved per workflow, or dynamically calculate time saved based on the execution path taken on a specific workflow.
+* [**洞察摘要横幅**](#insights-summary-banner)：在 **Overview** 空间顶部展示你实例最近 7 天的关键指标。
+* [**洞察仪表盘**](#insights-dashboard)：更详细的可视化拆解，包含按工作流细分的指标和历史对比。
+* [**节省时间（工作流 ROI）**](#setting-the-time-saved-by-a-workflow)：对每个工作流，你可以选择设置一个固定的节省时间，或者基于该工作流实际走过的执行路径动态计算节省时间。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-The insights summary banner, which displays activity from the last 7 days, is available on:
+展示最近 7 天活动的洞察摘要横幅可用于：
 
-* **n8n Cloud:** All plans
-* **Self-hosted:** All editions
+* **n8n Cloud**：所有套餐
+* **自托管**：所有版本
 
-The insights dashboard is available on:
+洞察仪表盘可用于：
 
-* **n8n Cloud:** Pro, Enterprise
-* **Self-hosted:** Business, Enterprise
+* **n8n Cloud**：Pro、企业版
+* **自托管**：Business、企业版
   :::
 
-## Insights summary banner <a id="insights-summary-banner"></a>
+## 洞察摘要横幅 <a id="insights-summary-banner"></a>
 
-n8n collects several metrics for both the insights summary banner and dashboard. They include:
+n8n 会为洞察摘要横幅和仪表盘收集多项指标，包括：
 
-* Total production executions (not including sub-workflow executions or manual executions)
-* Total failed production executions
-* Production execution failure rate
-* Time saved (when set on at least one or more active workflows)
-* Run time average (including wait time from any wait nodes)
+* 生产执行总数（不含子工作流执行和手动执行）
+* 失败的生产执行总数
+* 生产执行失败率
+* 节省时间（当至少一个已激活工作流设置了该指标时）
+* 平均运行时长（包含所有等待节点的等待时间）
 
-## Insights dashboard <a id="insights-dashboard"></a>
+## 洞察仪表盘 <a id="insights-dashboard"></a>
 
-Access the **Insights** section from the side navigation. Each metric from the summary banner is also clickable, taking you to the corresponding chart.
+从侧边导航进入 **Insights** 区域。摘要横幅中的每项指标也可以点击，会跳转到对应的图表。
 
-The insights dashboard also has a table showing individual insights from each workflow including total production executions, failed production executions, failure rate, time saved, and run time average.
+洞察仪表盘还有一张表格，展示每个工作流各自的洞察数据，包括生产执行总数、失败的生产执行数、失败率、节省时间和平均运行时长。
 
-## Insights time periods <a id="insights-time-periods"></a>
+## 洞察时间周期 <a id="insights-time-periods"></a>
 
-By default, the insights summary banner and dashboard show a rolling 7 day window with a comparison to the previous period to identify increases or decreases for each metric. On the dashboard, paid plans also display data for other date ranges:
+默认情况下，洞察摘要横幅和仪表盘显示一个滚动 7 天窗口，并与上一周期对比，以识别各项指标的增减。在仪表盘上，付费套餐还会显示其他日期范围的数据：
 
-* **n8n Cloud Pro:** 7 and 14 days
-* **Self-hosted Business:** 24 hours, 7 days, 14 days, and 30 days
-* **n8n Cloud Enterprise, self-hosted Enterprise:** 24 hours, 7 days, 14 days, 30 days, 90 days, 6 months, and 1 year
+* **n8n Cloud Pro**：7 天和 14 天
+* **自托管 Business**：24 小时、7 天、14 天和 30 天
+* **n8n Cloud 企业版与自托管企业版**：24 小时、7 天、14 天、30 天、90 天、6 个月和 1 年
 
-## Setting the time saved by a workflow <a id="setting-the-time-saved-by-a-workflow"></a>
+## 设置工作流的节省时间 <a id="setting-the-time-saved-by-a-workflow"></a>
 
-For each workflow, you can track how much time it saves you. This setting helps you calculate how much time automating a process saves over time vs the manual effort to complete the same task or process.
+对每个工作流，你都可以跟踪它为你节省了多少时间。这项设置能帮你算出：自动化一个流程随时间累积省下的时间，与手动完成同样任务或流程所需投入的对比。
 
-Once configured, n8n calculates the amount of time the workflow saves you based on the number of production executions and displays it on the summary banner and insights dashboard.
+配置完成后，n8n 会根据生产执行的次数计算该工作流为你节省的时间，并显示在摘要横幅和洞察仪表盘上。
 
-You can choose between two methods for calculating time saved:
+计算节省时间有两种方法可选：
 
-### Fixed time saved <a id="fixed-time-saved"></a>
+### 固定节省时间 <a id="fixed-time-saved"></a>
 
-With fixed time saved, you set a single time value that applies to every production execution of the workflow, regardless of which path the execution takes.
+使用固定节省时间时，你设置一个单一的时间值，它对该工作流的每一次生产执行都适用，无论执行走到哪条路径。
 
-To configure fixed time saved:
+配置固定节省时间：
 
-1. Navigate to the workflow
-2. Select the three dots menu in the top right and select **Settings**
-3. In the **Estimated time saved** dropdown, select **Fixed**
-4. Enter the number of minutes of work each execution saves
-5. Save your settings
+1. 进入该工作流
+2. 选择右上角的三点菜单，选择 **Settings**
+3. 在 **Estimated time saved** 下拉框中选择 **Fixed**
+4. 输入每次执行所节省的工作分钟数
+5. 保存你的设置
 
-### Dynamic time saved <a id="dynamic-time-saved"></a>
+### 动态节省时间 <a id="dynamic-time-saved"></a>
 
-Dynamic time saved calculates time savings based on the actual execution path taken, accounting for workflows where different execution paths save different amounts of time.
+动态节省时间基于实际走过的执行路径计算节省的时间，适用于不同执行路径节省时间不同的工作流。
 
-To configure dynamic time saved:
+配置动态节省时间：
 
-1. Navigate to the workflow
-2. Select the three dots menu in the top right and select **Settings**
-3. In the **Estimated time saved** dropdown, select **Dynamic**
-4. Save your settings
-5. Add **Time Saved** nodes to your workflow at the points where time is saved
-6. For each Time Saved node, configure:
-   * **Time saved**: The amount of time saved (in minutes)
-   * **Calculation mode**: Choose whether to calculate the time saved once for all items in an execution, or per item which will multiply minutes saved by the total number of input items
+1. 进入该工作流
+2. 选择右上角的三点菜单，选择 **Settings**
+3. 在 **Estimated time saved** 下拉框中选择 **Dynamic**
+4. 保存你的设置
+5. 在工作流中节省时间的位置添加 **Time Saved**（节省时间）节点
+6. 对每个 Time Saved 节点进行配置：
+   * **Time saved**：节省的时间量（分钟）
+   * **Calculation mode**：选择对执行中的所有条目只计算一次节省时间，还是按条目计算（后者会用节省的分钟数乘以输入条目的总数）
 
-When you use dynamic time saved, n8n adds up the time from all Time Saved nodes that execute during a workflow run to calculate the total time saved for that execution.
-
-:::note
-**Sub-workflow and error workflow support**
-
-Time saved tracking currently only works on parent workflows. Time saved from sub-workflows isn't currently supported, with plans to support this in a future release. Error workflow executions don't contribute to Time saved, even though n8n includes them in the other insights metrics.
-:::
-
-## Disable or configure insights metrics collection <a id="disable-or-configure-insights-metrics-collection"></a>
-
-If you self-host n8n, you can disable or configure insights and metrics collection using [environment variables](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/insights/).
-
-By default, n8n keeps compacted insights data for 365 days (`N8N_INSIGHTS_MAX_AGE_DAYS`). n8n caps retention at 730 days (two years); use a lower number for a shorter window. To turn off insights collection entirely, set `N8N_DISABLED_MODULES=insights` (refer to the [environment variables page](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/insights/)).
+使用动态节省时间时，n8n 会把该次工作流运行中所有被执行的 Time Saved 节点的时间加总，得到该次执行的总节省时间。
 
 :::note
-**Self-host upgrade**
+**子工作流与错误工作流支持**
 
-In older versions, pruning could follow license-driven defaults (commonly 180 days). `N8N_INSIGHTS_MAX_AGE_DAYS` now controls pruning (default 365). Set `N8N_INSIGHTS_MAX_AGE_DAYS=180` if you want a retention window like that previous default.
+节省时间跟踪目前只对父工作流生效。子工作流的节省时间目前不受支持，未来版本计划支持。错误工作流的执行不会计入节省时间，尽管 n8n 会把它们计入其他洞察指标。
 :::
 
-n8n stores recent insights at one-hour granularity, then compacts older data into day-level and week-level summaries. Use [Insights environment variables](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/insights/) to control compaction timing, batch limits, runtime, and delays.
+## 关闭或配置洞察指标收集 <a id="disable-or-configure-insights-metrics-collection"></a>
 
-Raising those thresholds above the defaults keeps finer detail longer. That adds more rows to `insights_by_period` and uses more database space than extending `N8N_INSIGHTS_MAX_AGE_DAYS` alone. Increase `N8N_INSIGHTS_MAX_AGE_DAYS` first if you only need a longer retention window.
+如果你自托管 n8n，可以使用[环境变量](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/insights/)关闭或配置洞察与指标收集。
 
-## Insights FAQs <a id="insights-faqs"></a>
+默认情况下，n8n 会把压缩后的洞察数据保留 365 天（`N8N_INSIGHTS_MAX_AGE_DAYS`）。保留期上限为 730 天（两年）；想要更短的窗口就设一个更小的数字。要彻底关闭洞察收集，请设置 `N8N_DISABLED_MODULES=insights`（参见[环境变量页面](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/insights/)）。
 
-### Which executions do n8n use to calculate the values in the insights banner and dashboard? <a id="which-executions-do-n8n-use-to-calculate-the-values-in-the-insights-banner-and-dashboard"></a>
+:::note
+**自托管升级**
 
-Insights collects data from production executions, for example those from published workflows triggered on a schedule or a webhook. This includes error workflow executions. It doesn't include manual (test) executions or sub-workflow executions.
+在旧版本中，清理（pruning）可能遵循由许可证决定的默认值（通常是 180 天）。现在由 `N8N_INSIGHTS_MAX_AGE_DAYS` 控制清理（默认 365）。如果你想要接近旧默认值的保留窗口，请设置 `N8N_INSIGHTS_MAX_AGE_DAYS=180`。
+:::
 
-n8n records an error workflow execution's own outcome and run time against the error workflow itself, not the workflow that failed. This affects total executions, failure metrics, and run time average. In n8n 2.23.0 and later, error workflow executions don't contribute to Time saved.
+n8n 以一小时粒度存储最近的洞察数据，随后把较旧的数据压缩成按天和按周的汇总。压缩时机、批次上限、运行时长和延迟可以使用 [Insights 环境变量](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/insights/)来控制。
 
-### Does n8n use historic execution data when upgrading to a version with insights? <a id="does-n8n-use-historic-execution-data-when-upgrading-to-a-version-with-insights"></a>
+把这些阈值提高到默认值之上会让细粒度数据保留得更久。这会给 `insights_by_period` 增加更多行，比单独调大 `N8N_INSIGHTS_MAX_AGE_DAYS` 占用更多数据库空间。如果你只是需要更长的保留窗口，请优先调大 `N8N_INSIGHTS_MAX_AGE_DAYS`。
 
-n8n only starts collecting data for insights once you update to n8n 1.89.0, the first supported version. This means it only reports on executions from that point forward and you won't see execution data in insights from prior periods.
+## 洞察常见问题 <a id="insights-faqs"></a>
 
-## Related resources
+### n8n 用哪些执行来计算洞察横幅和仪表盘中的数值？ <a id="which-executions-do-n8n-use-to-calculate-the-values-in-the-insights-banner-and-dashboard"></a>
 
-* [Observe and log](/administer/observe-and-log/)
-* [Stream logs to external systems](/administer/observe-and-log/stream-logs-to-external-systems/)
+洞察从生产执行中收集数据，例如由定时器或 Webhook 触发的已发布工作流的执行。这包括错误工作流的执行，但不包括手动（测试）执行和子工作流执行。
 
+n8n 会把错误工作流执行自身的结果和运行时长记在错误工作流头上，而不是失败的那个工作流头上。这会影响执行总数、失败指标和平均运行时长。从 n8n 2.23.0 起，错误工作流执行不再计入节省时间。
+
+### 升级到带洞察功能的版本时，n8n 会使用历史执行数据吗？ <a id="does-n8n-use-historic-execution-data-when-upgrading-to-a-version-with-insights"></a>
+
+只有在你更新到 n8n 1.89.0（首个受支持的版本）之后，n8n 才开始为洞察收集数据。这意味着它只报告从那个时点之后的执行，你不会在洞察中看到更早时期的执行数据。
+
+## 相关资源
+
+* [观测与日志](/administer/observe-and-log/)
+* [将日志流式输出到外部系统](/administer/observe-and-log/stream-logs-to-external-systems/)

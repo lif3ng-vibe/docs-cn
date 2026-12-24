@@ -1,34 +1,33 @@
 ---
-title: "Use SAML"
+title: "使用 SAML"
 ---
 
 
-This section tells you how to enable SAML SSO (single sign-on) in n8n. It assumes you're familiar with SAML. If you're not, [SAML Explained in Plain English](https://www.onelogin.com/learn/saml) can help you understand how SAML works, and its benefits.
+本节介绍如何在 n8n 中启用 SAML SSO（单点登录）。默认你已熟悉 SAML。如果不熟悉，[SAML Explained in Plain English](https://www.onelogin.com/learn/saml) 可以帮你理解 SAML 的工作原理及其优势。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-SAML is available on:
+SAML 可用于：
 
-* **n8n Cloud:** Enterprise
-* **Self-hosted:** Business, Enterprise
+* **n8n Cloud**：企业版
+* **自托管**：Business、企业版
 
-You need to be an instance owner or admin to enable and configure SAML.
+你需要是实例所有者或管理员才能启用和配置 SAML。
 :::
 
-## In this section
+## 本节内容
 
-* [Set up SAML](/administer/manage-users-and-access/verify-user-identity/use-saml/set-up-saml/): a general guide to setting up SAML in n8n, and links to resources for common IdPs.
-* [Okta Workforce Identity SAML setup](/administer/manage-users-and-access/verify-user-identity/use-saml/set-up-okta-workforce-identity-saml/): step-by-step guidance to configuring Okta.
-* [Azure AD SAML setup](/administer/manage-users-and-access/verify-user-identity/use-saml/set-up-azure-ad-saml/): step-by-step guidance to configuring with Azure AD.
-* [Troubleshooting](/administer/manage-users-and-access/verify-user-identity/use-saml/troubleshoot-saml/): a list of things to check if you encounter issues.
-* [Managing users with SAML](/administer/manage-users-and-access/verify-user-identity/use-saml/manage-users-with-saml/): performing user management tasks with SAML enabled.
+* [设置 SAML](/administer/manage-users-and-access/verify-user-identity/use-saml/set-up-saml/)：在 n8n 中设置 SAML 的通用指南，以及常见 IdP 的资源链接。
+* [Okta Workforce Identity SAML 设置](/administer/manage-users-and-access/verify-user-identity/use-saml/set-up-okta-workforce-identity-saml/)：配置 Okta 的分步指引。
+* [Azure AD SAML 设置](/administer/manage-users-and-access/verify-user-identity/use-saml/set-up-azure-ad-saml/)：使用 Azure AD 配置的分步指引。
+* [故障排查](/administer/manage-users-and-access/verify-user-identity/use-saml/troubleshoot-saml/)：遇到问题时可以检查的事项清单。
+* [用 SAML 管理用户](/administer/manage-users-and-access/verify-user-identity/use-saml/manage-users-with-saml/)：启用 SAML 后执行用户管理任务。
 
-## Related resources
+## 相关资源
 
-* [Verify user identity](/administer/manage-users-and-access/verify-user-identity/)
-* [Require two-factor auth](/administer/manage-users-and-access/verify-user-identity/require-two-factor-auth/)
-* [Connect LDAP](/administer/manage-users-and-access/verify-user-identity/connect-ldap/)
-* [Use OIDC](/administer/manage-users-and-access/verify-user-identity/use-oidc/)
-* [Provision users with SCIM](/administer/manage-users-and-access/verify-user-identity/provision-users-with-scim/)
-
+* [验证用户身份](/administer/manage-users-and-access/verify-user-identity/)
+* [要求双因素认证](/administer/manage-users-and-access/verify-user-identity/require-two-factor-auth/)
+* [连接 LDAP](/administer/manage-users-and-access/verify-user-identity/connect-ldap/)
+* [使用 OIDC](/administer/manage-users-and-access/verify-user-identity/use-oidc/)
+* [使用 SCIM 配置用户](/administer/manage-users-and-access/verify-user-identity/provision-users-with-scim/)

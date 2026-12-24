@@ -1,57 +1,56 @@
 ---
-title: "Node type policies"
-description: "Use node type policies to control which nodes users can add, publish, and run in an instance or a project."
+title: "节点类型策略"
+description: "使用节点类型策略控制用户可以在实例或项目中添加、发布和运行哪些节点。"
 ---
 
 
-Use node type policies to control which nodes users can add, publish, and run in an instance or a project.
+使用节点类型策略控制用户可以在实例或项目中添加、发布和运行哪些节点。
 
-Node type policies decide which nodes users can add, publish, and run. They work like all type policies. Refer to [Node and credential policies](/administer/policies-and-limits/control-node-availability/) for how rules, defaults, and instance and project policies combine.
+节点类型策略决定用户可以添加、发布和运行哪些节点。它的运作方式与所有类型策略相同。规则、默认值以及实例与项目策略如何叠加，参见 [节点与凭据策略](/administer/policies-and-limits/control-node-availability/)。
 
 :::note
-**Preview status**
+**预览状态**
 
-Node type policies are in Preview and may change in future releases. Avoid relying on them in production. Refer to [Understand feature availability](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed) for what Preview means.
+节点类型策略目前处于预览（Preview）阶段，未来版本可能发生变化。请避免在生产环境中依赖它们。Preview 的含义参见 [了解功能可用性](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed)。
 :::
 
-## Node selectors
+## 节点选择器
 
-A node type policy selector matches nodes in one of two ways:
+节点类型策略选择器以两种方式之一匹配节点：
 
-| Selector                                           | Matches                           | Example                                      |
+| 选择器                                             | 匹配对象                           | 示例                                         |
 | -------------------------------------------------- | --------------------------------- | -------------------------------------------- |
-| `{ "kind": "name", "value": "<node-type>" }`       | One node type, by its exact name. | `n8n-nodes-base.executeCommand`              |
-| `{ "kind": "package", "value": "<package-name>" }` | Every node in a package.          | `n8n-nodes-base`, `@n8n/n8n-nodes-langchain` |
+| `{ "kind": "name", "value": "<node-type>" }`       | 一个节点类型，按其确切名称。 | `n8n-nodes-base.executeCommand`              |
+| `{ "kind": "package", "value": "<package-name>" }` | 某个包中的所有节点。          | `n8n-nodes-base`, `@n8n/n8n-nodes-langchain` |
 
-To find a node's type name, select the node on the canvas and copy it. Paste it into a text editor and read the `type` field.
+要找到一个节点的类型名称，在画布上选中该节点并复制，粘贴到文本编辑器里，读取 `type` 字段。
 
-A `name` rule also matches the tool versions of that node. For example, a rule on `n8n-nodes-base.gmail` also blocks the **Gmail Tool** that AI agents use.
+`name` 规则还会匹配该节点的工具版本。例如，针对 `n8n-nodes-base.gmail` 的规则也会阻止智能体使用的 **Gmail Tool**。
 
-## What users see when a node is blocked in the editor
+## 节点在编辑器中被阻止时用户会看到什么
 
-When a node is blocked in a project, users in that project see:
+当某个节点在项目中被阻止时，该项目中的用户会看到：
 
-* **Nodes panel:** blocked nodes don't appear when browsing. They still appear in search, at the end of the list, with a lock. Users can't add them.
-* **Canvas:** a blocked node already in a workflow shows a **Restricted** label.
-* **Node details:** n8n shows **This node is restricted** in place of the node's parameters. Users can select **Contact instance admin** or **Contact project admin**, depending on which policy blocks the node, or **Replace node**. Refer to [Ask an admin for access to a blocked type](/administer/policies-and-limits/control-node-availability/#ask-an-admin-for-access-to-a-blocked-type) for who the dialog lists.
-* **Publish and run:** n8n refuses the action and lists each blocked node type, grouped under **Restricted on this instance** and **Restricted in this project**. Where n8n can find the node, **Show in workflow** selects it. n8n refuses a save in the same way if the save adds a blocked node type that the workflow doesn't already contain.
+* **节点面板：**浏览时不会出现被阻止的节点。它们仍会出现在搜索结果末尾，带有一个锁图标。用户无法添加它们。
+* **画布：**工作流中已有的被阻止节点会显示 **Restricted** 标签。
+* **节点详情：**n8n 会用 **This node is restricted** 替代该节点的参数。用户可以根据阻止该节点的策略选择 **Contact instance admin** 或 **Contact project admin**，也可以选择 **Replace node**。对话框会列出哪些人，参见 [向管理员申请被阻止类型的访问权限](/administer/policies-and-limits/control-node-availability/#ask-an-admin-for-access-to-a-blocked-type)。
+* **发布与运行：**n8n 会拒绝该操作，并列出每个被阻止的节点类型，按 **Restricted on this instance** 和 **Restricted in this project** 分组。在 n8n 能定位到节点的地方，**Show in workflow** 会选中它。如果保存会给工作流引入它原本没有的被阻止节点类型，n8n 会以同样的方式拒绝保存。
 
-## What users see when a node is blocked in agents
+## 节点在智能体中被阻止时用户会看到什么
 
-* **Tool picker:** blocked nodes appear at the end of the list with a lock. Users can't add them. Chat Hub tools work the same way.
-* **Chat:** n8n refuses a call to a blocked tool and marks the step as restricted. The agent tells the user what it couldn't do.
-* **Save and publish:** n8n refuses to save an agent that adds a blocked tool, and refuses to publish an agent that uses one.
-* **AI builders:** if an AI builder adds a blocked node, n8n refuses the save.
+* **工具选择器：**被阻止的节点出现在列表末尾，带有一个锁图标。用户无法添加它们。Chat Hub 工具的行为相同。
+* **聊天：**n8n 会拒绝对被阻止工具的调用，并把该步骤标记为受限。智能体会告诉用户它无法完成什么。
+* **保存与发布：**n8n 会拒绝保存引入了被阻止工具的智能体，也会拒绝发布使用被阻止工具的智能体。
+* **AI 构建器：**如果 AI 构建器添加了被阻止的节点，n8n 会拒绝保存。
 
-## Set a node type policy
+## 设置节点类型策略
 
-To set a node type policy, use the UI for the [instance](/administer/policies-and-limits/control-node-availability/set-a-policy-in-the-ui/) or a [project](/administer/policies-and-limits/control-node-availability/set-a-project-policy-in-the-ui/), or use the [public API](/administer/policies-and-limits/control-node-availability/set-a-policy-with-the-api/).
+要设置节点类型策略，可以使用针对[实例](/administer/policies-and-limits/control-node-availability/set-a-policy-in-the-ui/)或[项目](/administer/policies-and-limits/control-node-availability/set-a-project-policy-in-the-ui/)的 UI，也可以使用 [public API](/administer/policies-and-limits/control-node-availability/set-a-policy-with-the-api/)。
 
-## Related resources
+## 相关资源
 
-* [Node and credential policies](/administer/policies-and-limits/control-node-availability/)
-* [Credential type policies](/administer/policies-and-limits/control-node-availability/credential-type-policies/)
-* [Set an instance policy in the UI](/administer/policies-and-limits/control-node-availability/set-a-policy-in-the-ui/)
-* [Set a project policy in the UI](/administer/policies-and-limits/control-node-availability/set-a-project-policy-in-the-ui/)
-* [Set a policy with the API](/administer/policies-and-limits/control-node-availability/set-a-policy-with-the-api/)
-
+* [节点与凭据策略](/administer/policies-and-limits/control-node-availability/)
+* [凭据类型策略](/administer/policies-and-limits/control-node-availability/credential-type-policies/)
+* [在 UI 中设置实例策略](/administer/policies-and-limits/control-node-availability/set-a-policy-in-the-ui/)
+* [在 UI 中设置项目策略](/administer/policies-and-limits/control-node-availability/set-a-project-policy-in-the-ui/)
+* [使用 API 设置策略](/administer/policies-and-limits/control-node-availability/set-a-policy-with-the-api/)

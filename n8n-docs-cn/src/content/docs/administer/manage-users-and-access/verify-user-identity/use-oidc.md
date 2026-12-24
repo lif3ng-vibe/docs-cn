@@ -1,31 +1,30 @@
 ---
-title: "Use OIDC"
+title: "使用 OIDC"
 ---
 
 
-This section covers how to enable and manage OpenID Connect (OIDC) for single sign-on (SSO). You can learn more about how OIDC works by visiting [what is OpenID Connect](https://openid.net/developers/how-connect-works/) by the OpenID Foundation.
+本节介绍如何为单点登录（SSO）启用和管理 OpenID Connect（OIDC）。想进一步了解 OIDC 的工作原理，可以阅读 OpenID Foundation 的 [什么是 OpenID Connect](https://openid.net/developers/how-connect-works/)。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-OIDC is available on:
+OIDC 可用于：
 
-* **n8n Cloud:** Enterprise
-* **Self-hosted:** Enterprise
+* **n8n Cloud**：企业版
+* **自托管**：企业版
 
-You need to be an instance owner or admin to enable and configure OIDC.
+你需要是实例所有者或管理员才能启用和配置 OIDC。
 :::
 
-## In this section
+## 本节内容
 
-* [Set up OIDC](/administer/manage-users-and-access/verify-user-identity/use-oidc/set-up-oidc/): a general guide to setting up OpenID Connect (OIDC) SSO in n8n.
-* [Troubleshooting](/administer/manage-users-and-access/verify-user-identity/use-oidc/troubleshoot-oidc/): a list of things to check if you encounter issues with OIDC.
+* [设置 OIDC](/administer/manage-users-and-access/verify-user-identity/use-oidc/set-up-oidc/)：在 n8n 中设置 OpenID Connect（OIDC）SSO 的通用指南。
+* [故障排查](/administer/manage-users-and-access/verify-user-identity/use-oidc/troubleshoot-oidc/)：遇到 OIDC 问题时可以检查的事项清单。
 
-## Related resources
+## 相关资源
 
-* [Verify user identity](/administer/manage-users-and-access/verify-user-identity/)
-* [Require two-factor auth](/administer/manage-users-and-access/verify-user-identity/require-two-factor-auth/)
-* [Connect LDAP](/administer/manage-users-and-access/verify-user-identity/connect-ldap/)
-* [Use SAML](/administer/manage-users-and-access/verify-user-identity/use-saml/)
-* [Provision users with SCIM](/administer/manage-users-and-access/verify-user-identity/provision-users-with-scim/)
-
+* [验证用户身份](/administer/manage-users-and-access/verify-user-identity/)
+* [要求双因素认证](/administer/manage-users-and-access/verify-user-identity/require-two-factor-auth/)
+* [连接 LDAP](/administer/manage-users-and-access/verify-user-identity/connect-ldap/)
+* [使用 SAML](/administer/manage-users-and-access/verify-user-identity/use-saml/)
+* [使用 SCIM 配置用户](/administer/manage-users-and-access/verify-user-identity/provision-users-with-scim/)

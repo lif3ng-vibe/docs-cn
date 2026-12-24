@@ -1,75 +1,75 @@
 ---
-title: "Set up Azure AD SAML"
-description: "Use Azure AD with n8n."
+title: "设置 Azure AD SAML"
+description: "将 Azure AD 与 n8n 配合使用。"
 ---
 
 
-Use Azure AD with n8n.
+将 Azure AD 与 n8n 配合使用。
 
-This document provides instructions for configuring Azure AD to send role information to n8n via SAML attributes. This enables automatic role assignment based on Azure AD group membership.
+本文档介绍如何配置 Azure AD，使其通过 SAML 属性向 n8n 发送角色信息，从而基于 Azure AD 组成员身份自动分配角色。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-SAML is available on:
+SAML 可用于：
 
-* **n8n Cloud:** Enterprise
-* **Self-hosted:** Business, Enterprise
+* **n8n Cloud**：企业版
+* **自托管**：Business、企业版
 
-You need to be an instance owner or admin to enable and configure SAML.
+你需要是实例所有者或管理员才能启用和配置 SAML。
 :::
 
-## Prerequisites <a id="prerequisites"></a>
+## 前提条件 <a id="prerequisites"></a>
 
-You need an Azure AD account with access to Enterprise Applications, and the redirect URL and entity ID from n8n's SAML settings.
+你需要一个可以访问企业应用程序（Enterprise Applications）的 Azure AD 账户，以及来自 n8n SAML 设置的重定向 URL 和实体 ID（entity ID）。
 
-Read the [Set up SAML](/administer/manage-users-and-access/verify-user-identity/use-saml/set-up-saml/) guide first.
+请先阅读 [设置 SAML](/administer/manage-users-and-access/verify-user-identity/use-saml/set-up-saml/) 指南。
 
-## What n8n requires <a id="what-n8n-requires"></a>
+## n8n 需要什么 <a id="what-n8n-requires"></a>
 
-n8n expects a custom SAML attribute to be included in the SAML assertion:
+n8n 要求 SAML 断言（assertion）中包含一个自定义 SAML 属性：
 
-| **Attribute Name**  | **Data Type** | **Purpose**                            |
+| **属性名称**          | **数据类型** | **用途**                                |
 | ------------------- | ------------- | -------------------------------------- |
-| n8n\_instance\_role | String        | Controls the user's global role in n8n |
+| n8n\_instance\_role | String        | 控制用户在 n8n 中的全局角色 |
 
-Valid values for `n8n_instance_role`:
+`n8n_instance_role` 的有效取值：
 
-| **Value**         | **Description**                                                                                                   |
+| **取值**          | **说明**                                                                                                   |
 | ----------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `global:owner`    | Full instance owner access                                                                                        |
-| `global:admin`    | Administrator access                                                                                              |
-| `global:member`   | Regular member access (default if not specified)                                                                  |
-| `global:chatUser` | Restricted, non-technical role in n8n designed for securely interacting with AI agents via the Chat Hub interface |
+| `global:owner`    | 完整的实例所有者权限                                                                                        |
+| `global:admin`    | 管理员权限                                                                                              |
+| `global:member`   | 普通成员权限（未指定时的默认值）                                                                  |
+| `global:chatUser` | n8n 中受限的非技术角色，面向通过 Chat Hub 界面与智能体（AI agent）安全交互的场景 |
 
-## Setup <a id="setup"></a>
+## 设置步骤 <a id="setup"></a>
 
-**Step 1: Configure Standard SAML Attributes**
+**第 1 步**：配置标准 SAML 属性
 
-1. In your Azure AD portal, navigate to your n8n Enterprise Application.
-2. Go to **Single sign-on** > **Attributes & Claims**.
-3. Ensure these standard attributes are configured:
+1. 在 Azure AD 门户中，进入你的 n8n 企业应用程序。
+2. 前往 **Single sign-on** > **Attributes & Claims**。
+3. 确保这些标准属性已配置：
 
-   | **Claim Name**                                                       | **Source Attribute**   |
+   | **声明名称**                                                         | **源属性**             |
    | -------------------------------------------------------------------- | ---------------------- |
    | `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress` | user.mail              |
    | `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/firstname`    | user.givenname         |
    | `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/lastname`     | user.surname           |
    | `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/upn`          | user.userprincipalname |
 
-**Step 2: Add the n8n\_instance\_role Claim**
+**第 2 步**：添加 n8n\_instance\_role 声明
 
-This claim uses conditional logic to emit different role values based on Azure AD group membership.
+该声明使用条件逻辑，根据 Azure AD 组成员身份发出不同的角色值。
 
-1. In **Attributes & Claims**, click **Add new claim**.
-2. Configure the basic settings:
-   * **Name**: `n8n_instance_role`
-   * **Namespace**: leave empty
-   * **Source**: `Attribute`
-3. Expand **Claim conditions** and click **Add condition**.
-4. Add conditions for each Azure AD group (in priority order):
+1. 在 **Attributes & Claims** 中，点击 **Add new claim**。
+2. 配置基本设置：
+   * **Name**：`n8n_instance_role`
+   * **Namespace**：留空
+   * **Source**：`Attribute`
+3. 展开 **Claim conditions**，点击 **Add condition**。
+4. 为每个 Azure AD 组添加条件（按优先级顺序）：
 
-   | **User Type** | **Scoped Groups** | **Source** | **Value**         |
+   | **用户类型**  | **作用组**        | **来源**   | **取值**          |
    | ------------- | ----------------- | ---------- | ----------------- |
    | Members       | n8n-chatusers     | Attribute  | `global:chatUser` |
    | Members       | n8n-users         | Attribute  | `global:member`   |
@@ -77,60 +77,59 @@ This claim uses conditional logic to emit different role values based on Azure A
    | Members       | n8n-owners        | Attribute  | `global:owner`    |
 
 :::note
-**Condition order**
+**条件顺序**
 
-Conditions are evaluated in order. Place the most privileged group (owners) at the end.
+条件按顺序求值。把权限最高的组（owners）放在最后。
 :::
 
-5. Click **Save**.
+5. 点击 **Save**。
 
-### Testing the configuration <a id="testing-the-configuration"></a>
+### 测试配置 <a id="testing-the-configuration"></a>
 
-1. In n8n, go to **Instance settings** > **Authentication** > **Single sign-on (SSO)**.
-2. Set **Role assignment** to **Instance roles via SSO**.
-3. Set **Role mapping method** to **Map rules on your IdP**.
-4. Click **Test settings**.
-5. Verify the SAML response shows the correct `n8n_instance_role` value.
+1. 在 n8n 中，前往 **Instance settings** > **Authentication** > **Single sign-on (SSO)**。
+2. 把 **Role assignment** 设为 **Instance roles via SSO**。
+3. 把 **Role mapping method** 设为 **Map rules on your IdP**。
+4. 点击 **Test settings**。
+5. 确认 SAML 响应中显示正确的 `n8n_instance_role` 值。
 
-### Troubleshooting <a id="troubleshooting"></a>
+### 故障排查 <a id="troubleshooting"></a>
 
-**Claim not appearing in SAML response**
+**SAML 响应中没有出现该声明**
 
-* Verify the user is a member of at least one of the configured groups.
-* Check that the groups are assigned to the Enterprise Application.
-* Ensure conditions are configured with `Attribute` as the source.
-* Use a browser extension plugin like 'SAML Chrome Panel' to view the application SAML response.
+* 确认该用户至少是已配置组之一的成员。
+* 检查这些组是否已分配给该企业应用程序。
+* 确保条件的来源配置为 `Attribute`。
+* 使用类似 "SAML Chrome Panel" 的浏览器扩展插件查看应用的 SAML 响应。
 
-**User gets wrong role**
+**用户获得了错误的角色**
 
-* Check condition order (most privileged group should be last).
+* 检查条件顺序（权限最高的组应放在最后）。
 
-## Assigning multiple project roles using app roles instead of group-based claims <a id="assigning-multiple-project-roles-using-app-roles-instead-of-group-based-claims"></a>
+## 用应用角色代替基于组的声明来分配多个项目角色 <a id="assigning-multiple-project-roles-using-app-roles-instead-of-group-based-claims"></a>
 
-Using Azure AD group-based claim conditions for assigning multiple project roles to users often results in only the first matching group claim being sent in the SAML assertion. This means users may see access to only one project despite belonging to several groups.
+使用 Azure AD 基于组的声明条件给用户分配多个项目角色时，SAML 断言中通常只会发送第一个匹配的组声明。这意味着即使用户属于多个组，也可能只能看到一个项目的访问权限。
 
-To reliably assign multiple projects with their respective roles, use **App Roles** defined in the App Registration instead of group-based claims:
+要可靠地分配多个项目及其相应角色，请使用应用注册（App Registration）中定义的**应用角色**，而不是基于组的声明：
 
-1. In the **App Registration** for your n8n SAML app, define App Roles representing each project and permission combination (for example, `<projectId>:<role>`).
-2. Save the updated App Manifest.
-3. In the **Enterprise Application**, assign users or groups to these App Roles under **Users and groups**.
-4. Update the `n8n_projects` SAML claim in **Single sign-on > Attributes & Claims** to source from `user.assignedroles`. This emits all assigned roles as an array in the SAML response.
+1. 在 n8n SAML 应用的 **App Registration** 中，为每个项目与权限的组合定义一个应用角色（例如 `<projectId>:<role>`）。
+2. 保存更新后的 App Manifest。
+3. 在**企业应用程序**的 **Users and groups** 下，把用户或组分配给这些应用角色。
+4. 在 **Single sign-on > Attributes & Claims** 中，把 `n8n_projects` SAML 声明的来源更新为 `user.assignedroles`。这会把所有已分配的角色以数组形式发送在 SAML 响应中。
 
-This setup ensures n8n receives all project assignments correctly, enabling appropriate access across multiple projects. While defining App Roles adds initial administrative overhead, it simplifies ongoing user-role management and guarantees complete project role sync.
+这种设置能确保 n8n 正确收到所有项目分配，实现跨多个项目的相应访问。虽然定义应用角色会增加初始管理成本，但它简化了后续的用户角色管理，并保证项目角色完整同步。
 
-When migrating from group-based claims to App Roles, adjust your role definitions and claims mapping accordingly to prevent incomplete project access.
+从基于组的声明迁移到应用角色时，请相应调整角色定义和声明映射，以免项目访问权限不完整。
 
-## References <a id="references"></a>
+## 参考资料 <a id="references"></a>
 
-* [n8n SAML Setup](https://docs.n8n.io/user-management/saml/setup/)
-* [n8n Okta Guide (reference)](https://docs.n8n.io/user-management/saml/okta/)
-* [Azure AD Claims Customization](https://learn.microsoft.com/en-us/entra/identity-platform/saml-claims-customization)
+* [n8n SAML 设置](https://docs.n8n.io/user-management/saml/setup/)
+* [n8n Okta 指南（参考）](https://docs.n8n.io/user-management/saml/okta/)
+* [Azure AD 声明自定义](https://learn.microsoft.com/en-us/entra/identity-platform/saml-claims-customization)
 
-## Related resources
+## 相关资源
 
-* [Use SAML](/administer/manage-users-and-access/verify-user-identity/use-saml/)
-* [Set up SAML](/administer/manage-users-and-access/verify-user-identity/use-saml/set-up-saml/)
-* [Okta Workforce Identity SAML setup](/administer/manage-users-and-access/verify-user-identity/use-saml/set-up-okta-workforce-identity-saml/)
-* [Troubleshoot SAML](/administer/manage-users-and-access/verify-user-identity/use-saml/troubleshoot-saml/)
-* [Manage users with SAML](/administer/manage-users-and-access/verify-user-identity/use-saml/manage-users-with-saml/)
-
+* [使用 SAML](/administer/manage-users-and-access/verify-user-identity/use-saml/)
+* [设置 SAML](/administer/manage-users-and-access/verify-user-identity/use-saml/set-up-saml/)
+* [Okta Workforce Identity SAML 设置](/administer/manage-users-and-access/verify-user-identity/use-saml/set-up-okta-workforce-identity-saml/)
+* [SAML 故障排查](/administer/manage-users-and-access/verify-user-identity/use-saml/troubleshoot-saml/)
+* [用 SAML 管理用户](/administer/manage-users-and-access/verify-user-identity/use-saml/manage-users-with-saml/)

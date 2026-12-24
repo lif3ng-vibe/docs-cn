@@ -1,36 +1,35 @@
 ---
-title: "Troubleshoot OIDC"
-description: "Things to be aware of and troubleshooting OIDC within n8n"
+title: "OIDC 故障排查"
+description: "在 n8n 中使用 OIDC 时需要注意的事项与故障排查方法"
 ---
 
 
-Things to be aware of and troubleshooting OIDC within n8n
+在 n8n 中使用 OIDC 时需要注意的事项与故障排查方法
 
-Troubleshooting OIDC SSO helps you find and fix problems when single sign-on (SSO) with OpenID Connect (OIDC) doesn't work in n8n.
+对 OIDC SSO 进行故障排查，可以帮你在 OpenID Connect（OIDC）单点登录在 n8n 中无法工作时找到并修复问题。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-OIDC is available on:
+OIDC 可用于：
 
-* **n8n Cloud:** Enterprise
-* **Self-hosted:** Enterprise
+* **n8n Cloud**：企业版
+* **自托管**：企业版
 
-You need to be an instance owner or admin to enable and configure OIDC.
+你需要是实例所有者或管理员才能启用和配置 OIDC。
 :::
 
-## Known issues <a id="known-issues"></a>
+## 已知问题 <a id="known-issues"></a>
 
-### PKCE not supported <a id="pkce-not-supported"></a>
+### 不支持 PKCE <a id="pkce-not-supported"></a>
 
-OIDC providers that require PKCE (Proof Key for Code Exchange) may fail authentication or reject n8n's authorization requests. n8n's current OIDC implementation doesn't support PKCE.
+要求 PKCE（Proof Key for Code Exchange）的 OIDC 提供方可能认证失败，或拒绝 n8n 的授权请求。n8n 当前的 OIDC 实现不支持 PKCE。
 
-The only work around is to configure your OIDC provider to not require PKCE for the n8n client if this option is available in your providers settings.
+唯一的变通办法是，如果你的提供方设置中有该选项，把你的 OIDC 提供方配置为对 n8n 客户端不要求 PKCE。
 
-n8n plans on adding PKCE support in a future release
+n8n 计划在未来的版本中添加 PKCE 支持。
 
-## Related resources
+## 相关资源
 
-* [Use OIDC](/administer/manage-users-and-access/verify-user-identity/use-oidc/)
-* [Set up OIDC](/administer/manage-users-and-access/verify-user-identity/use-oidc/set-up-oidc/)
-
+* [使用 OIDC](/administer/manage-users-and-access/verify-user-identity/use-oidc/)
+* [设置 OIDC](/administer/manage-users-and-access/verify-user-identity/use-oidc/set-up-oidc/)

@@ -1,126 +1,125 @@
 ---
-title: "Promotion reviews"
-description: "Approve promoted changes in n8n before they reach the environment's branch, using promotion reviews."
+title: "晋升审查"
+description: "在被晋升的变更到达环境分支之前，在 n8n 中通过晋升审查批准它们。"
 ---
 
 
-Approve promoted changes in n8n before they reach the environment's branch, using promotion reviews.
+在被晋升的变更到达环境分支之前，在 n8n 中通过晋升审查批准它们。
 
-A promotion review lets someone approve promoted changes on the source instance before they reach the branch of the environment. Instances that apply from that environment get the changes only after approval.
+晋升审查（promotion review）让某个人在源实例上批准被晋升的变更，然后变更才会到达环境的分支。从该环境应用变更的实例只有在批准之后才会拿到这些变更。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Environments are available on:
+环境在以下套餐可用：
 
-* **n8n Cloud:** Enterprise
-* **Self-hosted:** Enterprise
+* **n8n Cloud：**企业版
+* **自托管：**企业版
 
-Environments are available from n8n 2.47.0. This page covers Environments, not [Environments (Classic)](/administer/use-source-control-and-environments/), the current default source control feature.
+环境自 n8n 2.47.0 起可用。本页介绍的是环境（Environments），而不是当前默认的源码管理功能[环境（Classic）](/administer/use-source-control-and-environments/)。
 :::
 
 :::note
-**Preview status**
+**预览状态**
 
-Environments are in Preview and may change in future releases. Try them on test instances before you set them up for your production instances. For what Preview means, see [Understand feature availability](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed).
+环境目前处于预览（Preview）阶段，未来版本可能发生变化。在为生产实例配置之前，请先在测试实例上试用。关于预览阶段的含义，参见[了解功能可用性](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed)。
 :::
 
-## How promotion reviews work
+## 晋升审查如何运作
 
-You turn on promotion reviews on the environment you promote to. Each promote then opens a review instead of changing the environment's branch directly. Reviews appear in **Inbox** in the left menu of the source instance, where you inspect the changes and approve them.
+你在晋升到的那个环境上开启晋升审查。此后每次晋升都会发起一次审查，而不是直接改动环境的分支。审查出现在源实例左侧菜单的**收件箱**里，你在那里检查变更并批准它们。
 
-An instance owner or admin controls reviews across the instance from the promotion reviews card: **Enable promotion reviews** turns them on or off, and **Require approval** can force them for every GitLab environment. See [Promotion reviews settings](#promotion-reviews-settings).
+实例所有者或管理员可以在晋升审查卡片中控制整个实例的审查：**启用晋升审查**用来开启或关闭审查，**要求批准**可以强制所有 GitLab 环境都进行审查。参见[晋升审查设置](#晋升审查设置)。
 
-You can't add changes to an open review. If n8n finds an open review that includes your project in the target environment, **Changes to promote** shows **A review is open** instead of the changes. Once someone merges or closes the review, you can promote the project again. If you close the review in n8n, close its merge request on GitLab too, so it doesn't compete with the next promote.
+你无法向进行中的审查追加变更。如果 n8n 发现目标环境中存在包含你所在项目的进行中的审查，**待晋升的变更**会显示**有审查进行中**，而不是变更列表。一旦有人合并或关闭了该审查，你就可以再次晋升该项目。如果你在 n8n 中关闭了审查，也请在 GitLab 上关闭对应的合并请求，以免它与下一次晋升冲突。
 
-Promoting the whole instance doesn't check for open reviews.
+晋升整个实例时不检查进行中的审查。
 
-Who sees and approves a review depends on its project. A review appears in the **Inbox** for people with `promotions:readReviews` in its project, and approving needs `promotions:approveReviews` in that project. Instance owners and admins see and approve every review, and a review from an instance-level promotion needs an instance owner or admin. You can't approve a review that includes a promotion you ran, unless you're an instance owner or admin. See [Promotion permissions](/administer/environments/promotion-permissions/).
+谁能看到并批准一次审查取决于它所属的项目。审查会出现在其项目中拥有 `promotions:readReviews` 的人的**收件箱**里，批准则需要在项目中拥有 `promotions:approveReviews`。实例所有者和管理员可以查看并批准所有审查，来自实例级晋升的审查需要实例所有者或管理员批准。你无法批准包含你自己执行的晋升的审查，除非你是实例所有者或管理员。参见[晋升权限](/administer/environments/promotion-permissions/)。
 
-### Promotion reviews settings
+### 晋升审查设置
 
-The promotion reviews card in **Instance settings** > **Environments** controls reviews across the instance. Changing these settings needs `promotions:manageEnvironments`.
+**实例设置** > **环境**中的晋升审查卡片控制整个实例的审查。更改这些设置需要 `promotions:manageEnvironments`。
 
-**Enable promotion reviews** turns reviews on or off for the whole instance. When it's off, every promote pushes directly to the environment's branch, with no review.
+**启用晋升审查**为整个实例开启或关闭审查。关闭时，每次晋升都直接推送到环境的分支，没有审查。
 
-When it's on, **Require approval** decides how reviews apply:
+开启时，**要求批准**决定审查如何生效：
 
-* **Set per environment** (default): each environment uses its own review setting.
-* **Always required:** n8n turns on and locks the review setting of every GitLab environment, so every promote to one opens a review. This applies to every way to promote, including API keys and the CLI. Generic Git environments keep their own setting, because n8n can't open reviews for Generic Git.
+* **按环境单独设置**（默认）：每个环境使用自己的审查设置。
+* **始终要求**：n8n 会开启并锁定每个 GitLab 环境的审查设置，因此每次晋升到 GitLab 环境都会发起审查。这适用于所有晋升方式，包括 API 密钥和 CLI。Generic Git 环境保留自己的设置，因为 n8n 无法为 Generic Git 发起审查。
 
-## Supported providers
+## 支持的提供方
 
-Only GitLab supports promotion reviews at the moment. n8n opens a merge request and syncs it to **Inbox**, where you see a visual diff of the changed workflows instead of the raw files. Support for more Git providers is planned, as well as promotion reviews that don't depend on a Git host. With [Generic Git](/administer/environments/git-based-promotion/generic-git/), n8n can push each promote to a feature branch, and someone merges it on the Git host manually.
+目前只有 GitLab 支持晋升审查。n8n 会创建一个合并请求并同步到**收件箱**，你在那里看到的不是原始文件，而是被更改工作流的可视化差异。对更多 Git 提供方的支持已在计划中，不依赖 Git 托管服务的晋升审查也在计划中。使用 [Generic Git](/administer/environments/git-based-promotion/generic-git/) 时，n8n 可以把每次晋升推送到特性分支，由某人在 Git 托管服务上手动合并。
 
-## Promotion reviews with GitLab
+## 配合 GitLab 使用晋升审查
 
-### Turn on promotion reviews
+### 开启晋升审查
 
-On the instance that promotes, edit the environment you promote to and turn on **Open a merge request in GitLab**.
+在执行晋升的实例上，编辑你晋升到的环境，开启**在 GitLab 中打开合并请求**。
 
-Each promote then pushes a feature branch and opens a merge request into the environment's branch. The merge request appears as a promotion review in **Inbox**. **Inbox** lists only merge requests that n8n opened.
+此后每次晋升都会推送一个特性分支，并向环境的分支发起一个合并请求。该合并请求会作为晋升审查出现在**收件箱**中。**收件箱**只列出 n8n 发起的合并请求。
 
-### Review and approve a promotion
+### 审查并批准一次晋升
 
-1. On the instance that promoted the changes, select **Inbox** in the left menu. Promotion reviews have a **Promotion** badge.
-2. Open the review. The **Changes** tab shows each changed workflow and dependency. **Before** is the environment's branch, and **After** is the review.
-3. Select **Approve and merge**. n8n approves the merge request on GitLab, merges it, and deletes its branch. You can't undo this.
+1. 在执行了晋升的实例上，在左侧菜单选择**收件箱**。晋升审查带有**晋升**徽标。
+2. 打开审查。**变更**标签页显示每个被更改的工作流和依赖项。**之前**是环境的分支，**之后**是本次审查的内容。
+3. 选择**批准并合并**。n8n 会在 GitLab 上批准该合并请求、执行合并并删除其分支。此操作无法撤销。
 
-### When you can't approve and merge
+### 无法批准并合并的情况
 
-n8n disables **Approve and merge** when:
+以下情况中 n8n 会禁用**批准并合并**：
 
-* A reviewer requested changes on GitLab.
-* The merge request has conflicts.
-* Someone pushed new commits since you loaded the review.
+* 有审查者在 GitLab 上请求了变更。
+* 合并请求存在冲突。
+* 在你加载审查之后，有人推送了新的提交。
 
-GitLab can also reject the merge, for example when a required pipeline hasn't passed. n8n then shows GitLab's message. Resolve the cause on GitLab, then reload **Inbox**.
+GitLab 也可能拒绝合并，例如所需的流水线尚未通过。此时 n8n 会显示 GitLab 的提示信息。在 GitLab 上解决原因，然后重新加载**收件箱**。
 
-### Close a promotion review
+### 关闭晋升审查
 
-To discard a promotion without merging it, open the review in **Inbox**, select **Close review**, and confirm. n8n closes the review in n8n only. The merge request stays open on GitLab, so close it there too.
+要放弃一次晋升而不合并它，在**收件箱**中打开该审查，选择**关闭审查**并确认。n8n 只会关闭 n8n 里的审查。合并请求在 GitLab 上仍保持打开，所以也要在那里关闭它。
 
-### n8n acts as the token's user
+### n8n 以令牌用户的身份行事
 
-n8n opens, approves, and merges merge requests as the GitLab user of the provider's access token, not as the n8n user who selects **Approve and merge**. n8n adds a note to the merge request with the name of the n8n user who approved it.
+n8n 以提供方访问令牌所属的 GitLab 用户身份发起、批准和合并合并请求，而不是以选择**批准并合并**的那个 n8n 用户身份。n8n 会在合并请求上添加一条备注，写明批准它的 n8n 用户的名字。
 
-Because the same GitLab user opens and approves the merge request, GitLab approval rules that stop authors from approving their own merge requests block **Approve and merge**. Adjust the approval rules, or merge on GitLab.
+由于发起和批准合并请求的是同一个 GitLab 用户，禁止作者批准自己合并请求的 GitLab 批准规则会阻塞**批准并合并**。请调整批准规则，或在 GitLab 上执行合并。
 
-### Review states
+### 审查状态
 
-| State                 | Meaning                                       |
+| 状态                  | 含义                                       |
 | --------------------- | --------------------------------------------- |
-| **Open**              | The review waits for approval.                |
-| **Changes requested** | A reviewer asked for changes on GitLab.       |
-| **Merged**            | The changes are on the environment's branch.  |
-| **Closed**            | Someone closed the review without merging it. |
+| **进行中**              | 审查等待批准。                |
+| **已请求变更** | 审查者在 GitLab 上请求了变更。       |
+| **已合并**            | 变更已进入环境的分支。  |
+| **已关闭**            | 有人关闭了审查，未执行合并。 |
 
-## Approve changes without promotion reviews
+## 在没有晋升审查的情况下批准变更
 
-If promotion reviews aren't available for your setup, for example because you don't use GitLab, you can build an approval step as an n8n workflow. Use it for production changes in shared or high-impact projects.
+如果你的环境配置无法使用晋升审查，例如没有使用 GitLab，你可以把审批步骤构建成一个 n8n 工作流。在共享或高影响项目的生产变更上使用它。
 
-A typical approval workflow:
+一个典型的审批工作流：
 
-1. Receives a change request from a developer through a webhook or an API call.
-2. Notifies a reviewer, for example in Slack or by email.
-3. Waits for the reviewer to approve, for example through an n8n form or an external system.
-4. Deploys the approved change to the target instance.
-5. Logs the result for your audit trail.
+1. 通过 Webhook 或 API 调用接收开发者的变更请求。
+2. 通知审查者，例如通过 Slack 或邮件。
+3. 等待审查者批准，例如通过 n8n 表单或外部系统。
+4. 把批准的变更部署到目标实例。
+5. 记录结果，留作审计依据。
 
 :::caution
-Secure the approval workflow itself. Require authentication on the webhook or API call that starts it. If step 3 uses a form or callback, authenticate that endpoint and verify that the submitter is an authorized reviewer. Give the API key the deploy step uses only the scopes it needs.
+要保护好审批工作流本身。为启动它的 Webhook 或 API 调用加上认证。如果第 3 步使用表单或回调，请对该端点做认证，并核实提交者是获得授权的审查者。部署步骤所用的 API 密钥只授予它需要的那些作用域。
 :::
 
-## Related resources
+## 相关资源
 
-* [Environments](/administer/environments/)
-* [Plan your environments](/administer/environments/plan-your-environments/)
-* [Promote changes](/administer/environments/promote-changes/)
-* [Apply changes](/administer/environments/apply-changes/)
-* [Promotion permissions](/administer/environments/promotion-permissions/)
-* [Git-based promotion](/administer/environments/git-based-promotion/)
-* [Known limitations](/administer/environments/known-limitations/)
-* [Upgrade from Environments (Classic)](/administer/environments/upgrade-from-environments-classic/)
+* [环境](/administer/environments/)
+* [规划你的环境](/administer/environments/plan-your-environments/)
+* [晋升变更](/administer/environments/promote-changes/)
+* [应用变更](/administer/environments/apply-changes/)
+* [晋升权限](/administer/environments/promotion-permissions/)
+* [基于 Git 的晋升](/administer/environments/git-based-promotion/)
+* [已知限制](/administer/environments/known-limitations/)
+* [从环境（Classic）升级](/administer/environments/upgrade-from-environments-classic/)
 * [GitLab](/administer/environments/git-based-promotion/gitlab/)
-* [Workflow reviews](/build/manage-workflows/workflow-reviews/)
-
+* [工作流审查](/build/manage-workflows/workflow-reviews/)

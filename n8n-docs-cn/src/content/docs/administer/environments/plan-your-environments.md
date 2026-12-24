@@ -1,87 +1,86 @@
 ---
-title: "Plan your environments"
-description: "Choose how your n8n instances, environments, and Git branches connect before you set up Environments."
+title: "规划你的环境"
+description: "在配置环境之前，先确定 n8n 实例、环境和 Git 分支之间如何连接。"
 ---
 
 
-Choose how your n8n instances, environments, and Git branches connect before you set up Environments.
+在配置环境之前，先确定 n8n 实例、环境和 Git 分支之间如何连接。
 
-Decide which instances promote changes, which instances apply them, and which repository and branch stand for each environment before you set anything up.
+在动手配置之前，先决定哪些实例晋升变更、哪些实例应用变更，以及每个环境对应哪个仓库和分支。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Environments are available on:
+环境在以下套餐可用：
 
-* **n8n Cloud:** Enterprise
-* **Self-hosted:** Enterprise
+* **n8n Cloud：**企业版
+* **自托管：**企业版
 
-Environments are available from n8n 2.47.0. This page covers Environments, not [Environments (Classic)](/administer/use-source-control-and-environments/), the current default source control feature.
+环境自 n8n 2.47.0 起可用。本页介绍的是环境（Environments），而不是当前默认的源码管理功能[环境（Classic）](/administer/use-source-control-and-environments/)。
 :::
 
 :::note
-**Preview status**
+**预览状态**
 
-Environments are in Preview and may change in future releases. Try them on test instances before you set them up for your production instances. For what Preview means, see [Understand feature availability](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed).
+环境目前处于预览（Preview）阶段，未来版本可能发生变化。在为生产实例配置之前，请先在测试实例上试用。关于预览阶段的含义，参见[了解功能可用性](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed)。
 :::
 
-## How instances and environments relate
+## 实例与环境的关系
 
-Each instance belongs to one environment and promotes to the next. You configure this on each instance separately in **Instance settings** > **Environments**, with up to two environment configurations:
+每个实例都属于一个环境，并向下一个环境晋升。你在每个实例上分别配置，位置在**实例设置** > **环境**，最多可配置两个环境配置项：
 
-* **Apply:** the environment the instance belongs to. The instance applies changes from it.
-* **Promote:** the next environment. The instance promotes changes to it.
+* **应用：**该实例所属的环境。实例从这个环境应用变更。
+* **晋升：**下一个环境。实例把变更晋升到这个环境。
 
-With [Git-based promotion](/administer/environments/git-based-promotion/), each environment configuration uses a provider, repository, and branch. They don't have to match across directions or instances, and several configurations can share a provider. An instance can apply from one repository and promote to another, or use different branches of the same repository. Changes reach the next instance once they're on the branch it applies from, whether n8n commits them there directly or someone merges them in. To approve changes before they reach the branch, use [promotion reviews](/administer/environments/promotion-reviews/) with GitLab.
+采用[基于 Git 的晋升](/administer/environments/git-based-promotion/)时，每个环境配置使用一个提供方、一个仓库和一个分支。它们不必在方向之间或实例之间保持一致，多个配置也可以共用一个提供方。一个实例可以从一个仓库应用变更、向另一个仓库晋升变更，或者使用同一个仓库的不同分支。一旦变更进入某实例应用来源的那个分支，无论是由 n8n 直接提交，还是有人合并进去，这些变更就会到达该实例。要在变更到达分支之前进行批准，可配合 GitLab 使用[晋升审查](/administer/environments/promotion-reviews/)。
 
-Name each environment after its step in your release process, such as Staging or Production. The patterns below are common setups, not the only ones.
+按发布流程中的步骤为每个环境命名，例如 Staging 或 Production。下面的模式是常见配置，但不是唯一选择。
 
-## Development and production
+## 开发与生产
 
-![The development instance promotes to the Production environment, and the production instance applies from it](/img/Byb2QucG5n-environments-dev-prod.png)
+![开发实例向 Production 环境晋升，生产实例从该环境应用变更](/img/Byb2QucG5n-environments-dev-prod.png)
 
-Use this pattern when one team builds on one instance and runs workflows on another.
+当一个团队在一个实例上构建、在另一个实例上运行工作流时，使用这种模式。
 
-| Instance    | Promote changes to                               | Apply changes from                               |
+| 实例        | 晋升变更到                                       | 从哪里应用变更                                   |
 | ----------- | ------------------------------------------------ | ------------------------------------------------ |
-| Development | Production: repository `acme/n8n`, branch `main` | None                                             |
-| Production  | None                                             | Production: repository `acme/n8n`, branch `main` |
+| 开发        | Production：仓库 `acme/n8n`，分支 `main` | 无                                             |
+| 生产        | 无                                             | Production：仓库 `acme/n8n`，分支 `main` |
 
-On the development instance, add a Production promote environment configuration. On the production instance, add a Production apply environment configuration, pointing to the same repository and branch.
+在开发实例上，添加一个 Production 晋升环境配置。在生产实例上，添加一个 Production 应用环境配置，指向相同的仓库和分支。
 
-## Development, staging, and production
+## 开发、预发布与生产
 
-![The staging instance applies from the Staging environment and promotes to the Production environment](/img/HJvZC5wbmc-environments-dev-staging-prod.png)
+![预发布实例从 Staging 环境应用变更，并向 Production 环境晋升](/img/HJvZC5wbmc-environments-dev-staging-prod.png)
 
-Use this pattern when you test changes on a staging instance before they reach production. The staging instance has two environments: it applies changes from Staging and promotes changes to Production.
+当变更在到达生产之前需要先在预发布（staging）实例上测试时，使用这种模式。预发布实例有两个环境：它从 Staging 应用变更，并向 Production 晋升变更。
 
-| Instance    | Promote changes to        | Apply changes from        |
+| 实例        | 晋升变更到                | 从哪里应用变更            |
 | ----------- | ------------------------- | ------------------------- |
-| Development | Staging: branch `staging` | None                      |
-| Staging     | Production: branch `main` | Staging: branch `staging` |
-| Production  | None                      | Production: branch `main` |
+| 开发        | Staging：分支 `staging` | 无                      |
+| 预发布      | Production：分支 `main` | Staging：分支 `staging` |
+| 生产        | 无                      | Production：分支 `main` |
 
-On the development instance, add a Staging promote environment configuration. On the staging instance, add a Staging apply and a Production promote environment configuration. On the production instance, add a Production apply environment configuration. The configurations for the same environment point to the same repository and branch.
+在开发实例上，添加一个 Staging 晋升环境配置。在预发布实例上，添加一个 Staging 应用环境配置和一个 Production 晋升环境配置。在生产实例上，添加一个 Production 应用环境配置。同一环境的环境配置指向相同的仓库和分支。
 
-Staging and Production can be two branches in one repository, as in the table, or branches in two repositories. Use two repositories if different teams own staging and production, or if they need different access rules on your Git host.
+Staging 和 Production 可以是同一个仓库里的两个分支（如上表所示），也可以是两个仓库中的分支。如果预发布和生产由不同团队负责，或者它们在你的 Git 托管服务上需要不同的访问规则，就使用两个仓库。
 
-## Set up a new target instance
+## 设置新的目标实例
 
-To bring your work to a new target instance for the first time, follow [Your first promotion](/administer/environments/first-promotion/). If your instances use Environments (Classic), follow [Migrate from Environments (Classic)](/administer/environments/upgrade-from-environments-classic/#migrate-from-environments-classic).
+要第一次把你的工作带到新的目标实例，请遵循[你的第一次晋升](/administer/environments/first-promotion/)。如果你的实例使用环境（Classic），请遵循[从环境（Classic）迁移](/administer/environments/upgrade-from-environments-classic/#migrate-from-environments-classic)。
 
-## Protect the instances that only apply
+## 保护只做应用的实例
 
-Turn on **Protected instance** on instances that only apply changes, such as production. See [Protect a production instance](/administer/environments/protect-a-production-instance/).
+在只应用变更的实例（例如生产实例）上开启**受保护实例**。参见[保护生产实例](/administer/environments/protect-a-production-instance/)。
 
-## Related resources
+## 相关资源
 
-* [Environments](/administer/environments/)
-* [Your first promotion](/administer/environments/first-promotion/)
-* [Protect a production instance](/administer/environments/protect-a-production-instance/)
-* [Promote changes](/administer/environments/promote-changes/)
-* [Apply changes](/administer/environments/apply-changes/)
-* [Promotion reviews](/administer/environments/promotion-reviews/)
-* [Git-based promotion](/administer/environments/git-based-promotion/)
-* [Known limitations](/administer/environments/known-limitations/)
-* [Upgrade from Environments (Classic)](/administer/environments/upgrade-from-environments-classic/)
-
+* [环境](/administer/environments/)
+* [你的第一次晋升](/administer/environments/first-promotion/)
+* [保护生产实例](/administer/environments/protect-a-production-instance/)
+* [晋升变更](/administer/environments/promote-changes/)
+* [应用变更](/administer/environments/apply-changes/)
+* [晋升审查](/administer/environments/promotion-reviews/)
+* [基于 Git 的晋升](/administer/environments/git-based-promotion/)
+* [已知限制](/administer/environments/known-limitations/)
+* [从环境（Classic）升级](/administer/environments/upgrade-from-environments-classic/)
