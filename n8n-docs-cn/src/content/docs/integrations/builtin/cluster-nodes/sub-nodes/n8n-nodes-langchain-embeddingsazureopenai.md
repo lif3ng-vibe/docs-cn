@@ -3,54 +3,53 @@ title: "Microsoft Foundry Embeddings"
 ---
 
 
-Learn how to use the Microsoft Foundry Embeddings node in n8n. Follow technical documentation to integrate Microsoft Foundry Embeddings node into your workflows.
+了解如何在 n8n 中使用 Microsoft Foundry Embeddings 节点。参考技术文档，把 Microsoft Foundry Embeddings 节点集成到你的工作流中。
 
-Use the Microsoft Foundry Embeddings node to generate embeddings[^1] for a given text.
+用 Microsoft Foundry Embeddings 节点为给定文本生成嵌入（embedding）[^1]。
 
-This node was previously called the **Embeddings Azure OpenAI** node.
+这个节点此前名为 **Embeddings Azure OpenAI** 节点。
 
-On this page, you'll find the node parameters for the Microsoft Foundry Embeddings node, and links to more resources.
+本页列出 Microsoft Foundry Embeddings 节点的节点参数，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Microsoft Foundry credentials documentation](/integrations/builtin/credentials/azureopenai/) for authentication information for this node.
+身份验证的设置指引参见 [Microsoft Foundry 凭据](/integrations/builtin/credentials/azureopenai/)文档。
 :::
 
 :::note
-**Parameter resolution in sub-nodes**
+**子节点中的参数解析**
 
-Sub-nodes behave differently to other nodes when processing multiple items using an expression.
+在处理多个条目时，子节点使用表达式的方式与其他节点不同。
 
-Most nodes, including root nodes, take any number of items as input, process these items, and output the results. You can use expressions to refer to input items, and the node resolves the expression for each item in turn. For example, given an input of five `name` values, the expression `{{ $json.name }}` resolves to each name in turn.
+大多数节点（包括根节点）接受任意数量的条目作为输入，逐个处理这些条目并输出结果。你可以用表达式引用输入条目，节点会依次为每个条目解析表达式。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 会依次解析为每个名称。
 
-In sub-nodes, the expression always resolves to the first item. For example, given an input of five `name` values, the expression `{{ $json.name }}` always resolves to the first name.
+而在子节点中，表达式始终解析为第一个条目。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 始终解析为第一个名称。
 :::
 
-## Node parameters <a id="node-parameters"></a>
+## 节点参数 <a id="node-parameters"></a>
 
-* **Authentication**: Choose how the node signs in to Azure. Each option uses its own credential.
-  * **API Key**: Use a stored API key. This is the default. Refer to [Using API key](/integrations/builtin/credentials/azureopenai/#using-api-key).
-  * **Azure Entra ID (OAuth2)**: Sign in as your Entra application with a client ID and secret. Use this when your organization doesn't allow stored API keys. No API key is stored in n8n. Refer to [Using Microsoft Foundry (Entra ID)](/integrations/builtin/credentials/azureopenai/#using-azure-entra-id-oauth2).
+* **Authentication**：选择节点登录 Azure 的方式。每个选项使用各自的凭据。
+  * **API Key**：使用已存储的 API 密钥。这是默认方式。参见[使用 API key](/integrations/builtin/credentials/azureopenai/#using-api-key)。
+  * **Azure Entra ID (OAuth2)**：用客户端 ID 和密钥以你的 Entra 应用身份登录。当你的组织不允许存储 API 密钥时使用此方式。n8n 中不会存储任何 API 密钥。参见[使用 Microsoft Foundry（Entra ID）](/integrations/builtin/credentials/azureopenai/#using-azure-entra-id-oauth2)。
 
-Both options work with the **Classic** and the **Microsoft Foundry** endpoint types.
+两种方式都适用于 **Classic** 和 **Microsoft Foundry** 端点类型。
 
-## Node options <a id="node-options"></a>
+## 节点选项 <a id="node-options"></a>
 
-* **Model (Deployment) Name**: Select the model (deployment) to use for generating embeddings.
-* **Batch Size**: Enter the maximum number of documents to send in each request.
-* **Strip New Lines**: Select whether to remove new line characters from input text (turned on) or not (turned off). n8n enables this by default.
-* **Timeout**: Enter the maximum amount of time a request can take in seconds. Set to `-1` for no timeout.
+* **Model (Deployment) Name**：选择用于生成嵌入的模型（部署）。
+* **Batch Size**：输入每个请求可发送的最大文档数。
+* **Strip New Lines**：选择是否从输入文本中移除换行符（开启为移除，关闭为不移除）。n8n 默认开启。
+* **Timeout**：输入请求可占用的最长时间（秒）。设为 `-1` 表示不超时。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Microsoft Foundry Embeddings node documentation integration templates](https://n8n.io/integrations/embeddings-azure-openai) or [search all templates](https://n8n.io/workflows/)
+[浏览 Microsoft Foundry Embeddings 节点文档集成模板](https://n8n.io/integrations/embeddings-azure-openai)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [LangChain's Azure OpenAI embeddings documentation](https://docs.langchain.com/oss/javascript/integrations/embeddings/azure_openai) for more information about the service.
+更多关于该服务的信息，参见 [LangChain 的 Azure OpenAI 嵌入文档](https://docs.langchain.com/oss/javascript/integrations/embeddings/azure_openai)。
 
-View n8n's [Advanced AI](/build/integrate-ai/) documentation.
+查看 n8n 的 [Advanced AI](/build/integrate-ai/) 文档。
 
-[^1]: Embeddings are numerical representations of data using vectors. They're used by AI to interpret complex data and relationships by mapping values across many dimensions. Vector databases, or vector stores, are databases designed to store and access embeddings.
-
+[^1]: 嵌入（embedding）是用向量表示数据的数值形式。AI 通过把值映射到多个维度来解读复杂数据和关系。向量数据库（向量存储）就是为存储和访问嵌入而设计的数据库。

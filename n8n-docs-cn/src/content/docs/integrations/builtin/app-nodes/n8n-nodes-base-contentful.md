@@ -3,19 +3,19 @@ title: "Contentful"
 ---
 
 
-Learn how to use the Contentful node in n8n. Follow technical documentation to integrate Contentful node into your workflows.
+了解如何在 n8n 中使用 Contentful 节点。参考技术文档，把 Contentful 节点集成到你的工作流中。
 
-Use the Contentful node to automate work in Contentful, and integrate Contentful with other applications. n8n has built-in support for a wide range of Contentful features, including getting assets, content types, entries, locales, and space.
+用 Contentful 节点自动化 Contentful 中的工作，并把 Contentful 与其他应用集成。n8n 内置支持丰富的 Contentful 功能，包括获取资产（asset）、内容类型（content type）、条目（entry）、语言区域（locale）和空间（space）。
 
-On this page, you'll find a list of operations the Contentful node supports and links to more resources.
+本页列出 Contentful 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [Contentful credentials](/integrations/builtin/credentials/contentful/) for guidance on setting up authentication.
+身份验证的设置指引参见 [Contentful 凭据](/integrations/builtin/credentials/contentful/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Asset
   * Get
@@ -30,7 +30,6 @@ Refer to [Contentful credentials](/integrations/builtin/credentials/contentful/)
 * Space
   * Get
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Contentful node documentation integration templates](https://n8n.io/integrations/contentful) or [search all templates](https://n8n.io/workflows/)
-
+[浏览 Contentful 节点的集成模板](https://n8n.io/integrations/contentful)或[搜索全部模板](https://n8n.io/workflows/)

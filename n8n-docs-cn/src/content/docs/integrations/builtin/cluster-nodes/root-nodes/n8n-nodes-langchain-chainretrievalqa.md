@@ -2,32 +2,30 @@
 title: "Question and Answer Chain"
 ---
 
+了解如何在 n8n 中使用 Question and Answer Chain 节点。参考技术文档，把 Question and Answer Chain 节点集成到你的工作流中。
 
-Learn how to use the Question and Answer Chain node in n8n. Follow technical documentation to integrate Question and Answer Chain node into your workflows.
+用 Question and Answer Chain 节点把[向量存储](#user-content-fn-1)[^1]当作检索器来用。
 
-Use the Question and Answer Chain node to use a [vector store](#user-content-fn-1)[^1] as a retriever.
+本页列出 Question and Answer Chain 节点的节点参数，并提供更多资源的链接。
 
-On this page, you'll find the node parameters for the Question and Answer Chain node, and links to more resources.
-
-## Node parameters <a id="node-parameters"></a>
+## 节点参数 <a id="node-parameters"></a>
 
 ### Query <a id="query"></a>
 
-The question you want to ask.
+你想提出的问题。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse n8n-nodes-langchain.chainretrievalqa integration templates](https://n8n.io/integrations/retrieval-qanda-chain) or [search all templates](https://n8n.io/workflows/)
+[浏览 n8n-nodes-langchain.chainretrievalqa 集成模板](https://n8n.io/integrations/retrieval-qanda-chain)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [LangChain's semantic search tutorial](https://docs.langchain.com/oss/javascript/langchain/knowledge-base) for an example of how LangChain uses a vector store as a retriever.
+更多关于 LangChain 如何把向量存储用作检索器的示例，参见 [LangChain 语义搜索教程](https://docs.langchain.com/oss/javascript/langchain/knowledge-base)。
 
-View n8n's [Advanced AI](/build/integrate-ai/) documentation.
+查看 n8n 的 [Advanced AI](/build/integrate-ai/) 文档。
 
-## Common issues <a id="common-issues"></a>
+## 常见问题 <a id="common-issues"></a>
 
-For common errors or issues and suggested resolution steps, refer to [Common Issues](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-chainretrievalqa/common-issues/).
+常见错误、问题及建议的解决步骤，参见[常见问题](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-chainretrievalqa/common-issues/)。
 
-[^1]: A vector store, or vector database, stores mathematical representations of information. Use with embeddings and retrievers to create a database that your AI can access when answering questions.
-
+[^1]: 向量存储（vector store），即向量数据库，存储信息的数学表示。配合嵌入（embedding）和检索器使用，可创建一个 AI 在回答问题时能访问的数据库。

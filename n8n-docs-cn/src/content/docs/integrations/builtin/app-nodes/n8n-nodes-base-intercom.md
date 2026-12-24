@@ -3,19 +3,19 @@ title: "Intercom"
 ---
 
 
-Learn how to use the Intercom node in n8n. Follow technical documentation to integrate Intercom node into your workflows.
+了解如何在 n8n 中使用 Intercom 节点。参考技术文档，把 Intercom 节点集成到你的工作流中。
 
-Use the Intercom node to automate work in Intercom, and integrate Intercom with other applications. n8n has built-in support for a wide range of Intercom features, including creating, updating, deleting, and getting companies, leads, and users.
+用 Intercom 节点自动化 Intercom 中的工作，并把 Intercom 与其他应用集成。n8n 内置支持丰富的 Intercom 功能，包括创建、更新、删除和获取公司（company）、潜在客户（lead）和用户。
 
-On this page, you'll find a list of operations the Intercom node supports and links to more resources.
+本页列出 Intercom 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [Intercom credentials](/integrations/builtin/credentials/intercom/) for guidance on setting up authentication.
+身份验证的设置指引参见 [Intercom 凭据](/integrations/builtin/credentials/intercom/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Company
   * Create a new company
@@ -36,7 +36,6 @@ Refer to [Intercom credentials](/integrations/builtin/credentials/intercom/) for
   * Get data of all users
   * Update a user
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Intercom node documentation integration templates](https://n8n.io/integrations/intercom) or [search all templates](https://n8n.io/workflows/)
-
+[浏览 Intercom 节点的集成模板](https://n8n.io/integrations/intercom)或[搜索全部模板](https://n8n.io/workflows/)

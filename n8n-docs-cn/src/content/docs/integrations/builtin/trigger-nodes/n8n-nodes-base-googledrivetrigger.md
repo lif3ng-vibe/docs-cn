@@ -3,29 +3,28 @@ title: "Google Drive Trigger"
 ---
 
 
-Learn how to use the Google Drive Trigger node in n8n. Follow technical documentation to integrate Google Drive Trigger node into your workflows.
+了解如何在 n8n 中使用 Google Drive Trigger 节点。参考技术文档，把 Google Drive Trigger 节点集成到你的工作流中。
 
-[Google Drive](https://drive.google.com) is a file storage and synchronization service developed by Google. It allows users to store files on their servers, synchronize files across devices, and share files.
+[Google Drive](https://drive.google.com) 是 Google 开发的文件存储与同步服务。它允许用户把文件存储在 Google 的服务器上、跨设备同步文件，以及分享文件。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Google credentials documentation](/integrations/builtin/credentials/google/) for authentication information for this node.
+本节点的身份验证信息参见 [Google 凭据文档](/integrations/builtin/credentials/google/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [Google Drive Trigger integrations](https://n8n.io/integrations/google-drive-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [Google Drive Trigger 集成](https://n8n.io/integrations/google-drive-trigger/) 页面。
 :::
 
 :::note
-**Manual Executions vs. Activation**
+**手动执行与激活**
 
-On manual executions this node will return the last event matching its search criteria. If no event matches the criteria (for example because you are watching for files to be created but no files have been created so far), an error is thrown. Once saved and published, the node will regularly check for any matching events and will trigger your workflow for each event found.
+手动执行时，此节点会返回匹配其搜索条件的最后一个事件。如果没有事件匹配条件（例如你在监视文件的创建，但目前还没有文件被创建），则会抛出错误。保存并发布后，节点会定期检查匹配的事件，并为找到的每个事件触发你的工作流。
 :::
 
-## Common issues <a id="common-issues"></a>
+## 常见问题 <a id="common-issues"></a>
 
-For common questions or issues and suggested solutions, refer to [Common issues](/integrations/builtin/trigger-nodes/n8n-nodes-base-googledrivetrigger/common-issues/).
-
+常见问题或故障及建议解决方案参见 [常见问题](/integrations/builtin/trigger-nodes/n8n-nodes-base-googledrivetrigger/common-issues/)。

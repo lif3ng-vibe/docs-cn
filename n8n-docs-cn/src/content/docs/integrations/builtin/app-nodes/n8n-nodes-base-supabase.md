@@ -3,25 +3,25 @@ title: "Supabase"
 ---
 
 
-Learn how to use the Supabase node in n8n. Follow technical documentation to integrate Supabase node into your workflows.
+了解如何在 n8n 中使用 Supabase 节点。参考技术文档，把 Supabase 节点集成到你的工作流中。
 
-Use the Supabase node to automate work in Supabase, and integrate Supabase with other applications. n8n has built-in support for a wide range of Supabase features, including creating, deleting, and getting rows.
+用 Supabase 节点自动化 Supabase 中的工作，并把 Supabase 与其他应用集成。n8n 内置支持丰富的 Supabase 功能，包括创建、删除和获取行。
 
-On this page, you'll find a list of operations the Supabase node supports and links to more resources.
+本页列出 Supabase 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [Supabase credentials](/integrations/builtin/credentials/supabase/) for guidance on setting up authentication.
+身份验证的设置指引参见 [Supabase 凭据](/integrations/builtin/credentials/supabase/)。
 :::
 
 :::note
-**This node can be used as an AI tool**
+**此节点可用作 AI 工具**
 
-This node can be used to enhance the capabilities of an AI agent. When used in this way, many parameters can be set automatically, or with information directed by AI - find out more in the [AI tool parameters documentation](/build/integrate-ai/ai-examples/use-ai-for-parameters/).
+此节点可用于增强 AI 智能体的能力。以这种方式使用时，许多参数可以自动设置，或根据 AI 提供的信息设置——更多信息参见 [AI 工具参数文档](/build/integrate-ai/ai-examples/use-ai-for-parameters/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Row
   * Create a new row
@@ -30,29 +30,28 @@ This node can be used to enhance the capabilities of an AI agent. When used in t
   * Get all rows
   * Update a row
 
-## Using custom schemas <a id="using-custom-schemas"></a>
+## 使用自定义 schema <a id="using-custom-schemas"></a>
 
-By default, the Supabase node only fetches the `public` schema. To fetch [custom schemas](https://supabase.com/docs/guides/api/using-custom-schemas), enable **Use Custom Schema**.
+默认情况下，Supabase 节点只获取 `public` schema。要获取[自定义 schema](https://supabase.com/docs/guides/api/using-custom-schemas)，请启用 **Use Custom Schema**。
 
-In the new **Schema** field, provide the custom schema the Supabase node should use.
+在新增的 **Schema** 字段中，填入 Supabase 节点应使用的自定义 schema。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse n8n-nodes-base.supabase integration templates](https://n8n.io/integrations/supabase) or [search all templates](https://n8n.io/workflows/)
+[浏览 n8n-nodes-base.supabase 的集成模板](https://n8n.io/integrations/supabase)或[搜索全部模板](https://n8n.io/workflows/)
 
-### What to do if your operation isn't supported <a id="what-to-do-if-your-operation-isnt-supported"></a>
+### 操作不受支持时怎么办 <a id="what-to-do-if-your-operation-isnt-supported"></a>
 
-If this node doesn't support the operation you want to do, you can use the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to call the service's API.
+如果此节点不支持你想执行的操作，可以使用 [HTTP Request 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)调用该服务的 API。
 
-You can use the credential you created for this service in the HTTP Request node:
+你可以在 HTTP Request 节点中使用为该服务创建的凭据：
 
-1. In the HTTP Request node, select **Authentication** > **Predefined Credential Type**.
-2. Select the service you want to connect to.
-3. Select your credential.
+1. 在 HTTP Request 节点中，选择 **Authentication** > **Predefined Credential Type**。
+2. 选择你要连接的服务。
+3. 选择你的凭据。
 
-Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) for more information.
+更多信息参见[自定义 API 操作](/integrations/builtin/custom-api-actions-for-existing-nodes/)。
 
-## Common issues <a id="common-issues"></a>
+## 常见问题 <a id="common-issues"></a>
 
-For common errors or issues and suggested resolution steps, refer to [Common issues](/integrations/builtin/app-nodes/n8n-nodes-base-supabase/common-issues/).
-
+常见错误或问题及建议的解决步骤，参见[常见问题](/integrations/builtin/app-nodes/n8n-nodes-base-supabase/common-issues/)。

@@ -3,19 +3,19 @@ title: "Unleashed Software"
 ---
 
 
-Learn how to use the Unleashed Software node in n8n. Follow technical documentation to integrate Unleashed Software node into your workflows.
+了解如何在 n8n 中使用 Unleashed Software 节点。参考技术文档，把 Unleashed Software 节点集成到你的工作流中。
 
-Use the Unleashed Software node to automate work in Unleashed Software, and integrate Unleashed Software with other applications. n8n has built-in support for a wide range of Unleashed Software features, including getting sales orders and stock on hand.
+用 Unleashed Software 节点自动化 Unleashed Software 中的工作，并把 Unleashed Software 与其他应用集成。n8n 内置支持丰富的 Unleashed Software 功能，包括获取销售订单（sales order）和现有库存（stock on hand）。
 
-On this page, you'll find a list of operations the Unleashed Software node supports and links to more resources.
+本页列出 Unleashed Software 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [Unleashed Software credentials](/integrations/builtin/credentials/unleashedsoftware/) for guidance on setting up authentication.
+身份验证的设置指引参见 [Unleashed Software 凭据](/integrations/builtin/credentials/unleashedsoftware/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Sales Order
   * Get all sales orders
@@ -23,7 +23,6 @@ Refer to [Unleashed Software credentials](/integrations/builtin/credentials/unle
   * Get a stock on hand
   * Get all stocks on hand
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Unleashed Software node documentation integration templates](https://n8n.io/integrations/unleashed-software) or [search all templates](https://n8n.io/workflows/)
-
+[浏览 Unleashed Software 节点的集成模板](https://n8n.io/integrations/unleashed-software)或[搜索全部模板](https://n8n.io/workflows/)

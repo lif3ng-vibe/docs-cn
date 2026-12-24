@@ -3,31 +3,31 @@ title: "S3"
 ---
 
 
-Learn how to use the S3 node in n8n. Follow technical documentation to integrate S3 node into your workflows.
+了解如何在 n8n 中使用 S3 节点。参考技术文档，把 S3 节点集成到你的工作流中。
 
-Use the S3 node to automate work in non-AWS S3 storage and integrate S3 with other applications. n8n has built-in support for a wide range of S3 features, including creating, deleting, and getting buckets, files, and folders. For AWS S3, use [AWS S3](/integrations/builtin/app-nodes/n8n-nodes-base-awss3/).
+用 S3 节点自动化非 AWS S3 存储中的工作，并把 S3 与其他应用集成。n8n 内置支持丰富的 S3 功能，包括创建、删除和获取存储桶（bucket）、文件和文件夹。对于 AWS S3，请使用 [AWS S3](/integrations/builtin/app-nodes/n8n-nodes-base-awss3/)。
 
-Use the S3 node for non-AWS S3 solutions like:
+S3 节点可用于以下非 AWS S3 方案：
 
 * [MinIO](https://min.io/)
 * [Wasabi](https://wasabi.com/)
 * [Digital Ocean spaces](https://www.digitalocean.com/products/spaces)
 
-On this page, you'll find a list of operations the S3 node supports and links to more resources.
+本页列出 S3 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [S3 credentials](/integrations/builtin/credentials/s3/) for guidance on setting up authentication.
+身份验证的设置指引参见 [S3 凭据](/integrations/builtin/credentials/s3/)。
 :::
 
 :::note
-**This node can be used as an AI tool**
+**此节点可用作 AI 工具**
 
-This node can be used to enhance the capabilities of an AI agent. When used in this way, many parameters can be set automatically, or with information directed by AI - find out more in the [AI tool parameters documentation](/build/integrate-ai/ai-examples/use-ai-for-parameters/).
+此节点可用于增强 AI 智能体的能力。以这种方式使用时，许多参数可以自动设置，或根据 AI 提供的信息设置——更多信息参见 [AI 工具参数文档](/build/integrate-ai/ai-examples/use-ai-for-parameters/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Bucket
   * Create a bucket
@@ -42,21 +42,20 @@ This node can be used to enhance the capabilities of an AI agent. When used in t
   * Get all files
   * Upload a file
 
-  <div data-gb-custom-block data-tag="hint" data-style="info" class="hint hint-info"><p><strong>Attach file for upload</strong></p><p>To attach a file for upload, use another node to pass the file as a data property. Nodes like the <a href="/integrations/builtin/core-nodes/n8n-nodes-base-readwritefile/">Read/Write Files from Disk</a> node or the <a href="/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/">HTTP Request</a> work well.</p></div>
+  <div data-gb-custom-block data-tag="hint" data-style="info" class="hint hint-info"><p><strong>上传时附加文件</strong></p><p>要附加待上传的文件，请使用另一个节点把文件作为 data 属性传入。<a href="/integrations/builtin/core-nodes/n8n-nodes-base-readwritefile/">Read/Write Files from Disk</a> 节点或 <a href="/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/">HTTP Request</a> 节点都可以。</p></div>
 * Folder
   * Create a folder
   * Delete a folder
   * Get all folders
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse S3 node documentation integration templates](https://n8n.io/integrations/s3) or [search all templates](https://n8n.io/workflows/)
+[浏览 S3 节点的集成模板](https://n8n.io/integrations/s3)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Node reference <a id="node-reference"></a>
+## 节点参考 <a id="node-reference"></a>
 
-### Setting file permissions in Wasabi <a id="setting-file-permissions-in-wasabi"></a>
+### 在 Wasabi 中设置文件权限 <a id="setting-file-permissions-in-wasabi"></a>
 
-When uploading files to [Wasabi](https://wasabi.com/), you must set permissions for the files using the **ACL** dropdown and not the toggles.
+向 [Wasabi](https://wasabi.com/) 上传文件时，必须使用 **ACL** 下拉框（而不是开关按钮）来设置文件权限。
 
-![File permissions when using the S3 node with Wasabi](/img/Rvd24ucG5n-acl_dropdown.png)
-
+![通过 Wasabi 使用 S3 节点时的文件权限](/img/Rvd24ucG5n-acl_dropdown.png)

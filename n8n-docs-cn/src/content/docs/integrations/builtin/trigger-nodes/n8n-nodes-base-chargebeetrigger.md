@@ -3,30 +3,29 @@ title: "Chargebee Trigger"
 ---
 
 
-Learn how to use the Chargebee Trigger node in n8n. Follow technical documentation to integrate Chargebee Trigger node into your workflows.
+了解如何在 n8n 中使用 Chargebee Trigger 节点。参考技术文档，把 Chargebee Trigger 节点集成到你的工作流中。
 
-[Chargebee](https://www.chargebee.com/) is a billing platform for subscription based SaaS and eCommerce businesses. Chargebee integrates with payment gateways to let you automate recurring payment collection along with invoicing, taxes, accounting, email notifications, SaaS Metrics and customer management.
+[Chargebee](https://www.chargebee.com/) 是面向订阅制 SaaS 和电商业务的计费平台。Chargebee 与支付网关集成，帮助你自动化定期收款，并一并处理开票、税费、会计、邮件通知、SaaS 指标和客户管理。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Chargebee credentials documentation](/integrations/builtin/credentials/chargebee/) for authentication information for this node.
+本节点的身份验证信息参见 [Chargebee 凭据文档](/integrations/builtin/credentials/chargebee/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [Chargebee Trigger integrations](https://n8n.io/integrations/chargebee-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [Chargebee Trigger 集成](https://n8n.io/integrations/chargebee-trigger/) 页面。
 :::
 
-## Add webhook URL in Chargebee <a id="add-webhook-url-in-chargebee"></a>
+## 在 Chargebee 中添加 Webhook URL <a id="add-webhook-url-in-chargebee"></a>
 
-To add a Webhook URL in Chargebee:
+在 Chargebee 中添加 Webhook URL 的步骤：
 
-1. Open your Chargebee dashboard.
-2. Go to **Settings** > **Configure Chargebee**.
-3. Scroll down and select **Webhooks**.
-4. Select the **Add Webhook** button.
-5. Enter the **Webhook Name** and the **Webhook URL**.
-6. Select **Create**.
-
+1. 打开你的 Chargebee 控制台。
+2. 前往 **Settings** > **Configure Chargebee**。
+3. 向下滚动并选择 **Webhooks**。
+4. 选择 **Add Webhook** 按钮。
+5. 输入 **Webhook Name** 和 **Webhook URL**。
+6. 选择 **Create**。

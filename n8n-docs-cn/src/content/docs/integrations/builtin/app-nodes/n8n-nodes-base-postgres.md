@@ -3,356 +3,356 @@ title: "Postgres"
 ---
 
 
-Learn how to use the Postgres node in n8n. Follow technical documentation to integrate Postgres node into your workflows.
+了解如何在 n8n 中使用 Postgres 节点。参考技术文档，把 Postgres 节点集成到你的工作流中。
 
-Use the Postgres node to automate work in Postgres, and integrate Postgres with other applications. n8n has built-in support for a wide range of Postgres features, including executing queries, as well as inserting and updating rows in a database.
+用 Postgres 节点自动化 Postgres 中的工作，并把 Postgres 与其他应用集成。n8n 内置支持丰富的 Postgres 功能，包括执行查询，以及在数据库中插入和更新行。
 
-On this page, you'll find a list of operations the Postgres node supports and links to more resources.
+本页列出 Postgres 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [Postgres credentials](/integrations/builtin/credentials/postgres/) for guidance on setting up authentication.
+身份验证的设置指引参见 [Postgres 凭据](/integrations/builtin/credentials/postgres/)。
 :::
 
 :::note
-**This node can be used as an AI tool**
+**此节点可用作 AI 工具**
 
-This node can be used to enhance the capabilities of an AI agent. When used in this way, many parameters can be set automatically, or with information directed by AI - find out more in the [AI tool parameters documentation](/build/integrate-ai/ai-examples/use-ai-for-parameters/).
+此节点可用于增强 AI 智能体的能力。以这种方式使用时，许多参数可以自动设置，或根据 AI 提供的信息设置——更多信息参见 [AI 工具参数文档](/build/integrate-ai/ai-examples/use-ai-for-parameters/)。
 :::
 
-## Supported PostgreSQL versions
+## 支持的 PostgreSQL 版本 <a id="supported-postgresql-versions"></a>
 
-The **Postgres** node supports PostgreSQL major versions from 15 to 19 (as of December 2026).
+**Postgres** 节点支持 PostgreSQL 15 到 19 的主要版本（截至 2026 年 12 月）。
 
-This range covers the PostgreSQL servers the node connects to. For the database n8n itself uses, refer to [Supported PostgreSQL versions for the n8n database](/deploy/host-n8n/configure-n8n/choose-n8ns-database/#supported-postgresql-versions). If the node connects to the same server n8n uses for its own database, run a version that's in both ranges.
+这个范围涵盖节点所连接的 PostgreSQL 服务器。对于 n8n 自身使用的数据库，参见 [n8n 数据库支持的 PostgreSQL 版本](/deploy/host-n8n/configure-n8n/choose-n8ns-database/#supported-postgresql-versions)。如果节点连接的服务器就是 n8n 自身数据库所在的服务器，请运行同时位于两个范围内的版本。
 
-When the PostgreSQL project ends support for a major version, n8n drops that version from the range. The [PostgreSQL versioning policy](https://www.postgresql.org/support/versioning/) lists the end-of-life date for each major version. A new PostgreSQL major version is in the range once this page lists it.
+当 PostgreSQL 项目结束对某个主要版本的支持时，n8n 会把该版本从范围中移除。[PostgreSQL 版本策略](https://www.postgresql.org/support/versioning/)列出了每个主要版本的生命周期终止日期。本页列出新的 PostgreSQL 主要版本后，它就会进入支持范围。
 
-n8n doesn't support versions outside this range. The node doesn't check the server version, so it still tries to connect to an unsupported server and doesn't warn you. To check your server's version, run `SHOW server_version;` with the [**Execute Query**](#execute-query) operation or any PostgreSQL client. If your server runs an older version, upgrade it to a version in the range.
+n8n 不支持范围之外的版本。节点不检查服务器版本，因此它仍会尝试连接不受支持的服务器，且不会向你发出警告。要检查服务器的版本，可以使用 [**Execute Query**](#execute-query) 操作或任何 PostgreSQL 客户端运行 `SHOW server_version;`。如果你的服务器运行的是较旧的版本，请升级到支持范围内的版本。
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
-* [**Delete**](#delete): Delete an entire table or rows in a table
-* [**Execute Query**](#execute-query): Execute an SQL query
-* [**Insert**](#insert): Insert rows in a table
-* [**Insert or Update**](#insert-or-update): Insert or update rows in a table
-* [**List Schemas**](#list-schemas): List the schemas, the same ones the **Schema** dropdown offers
-* [**List Tables**](#list-tables): List the tables, views, and foreign tables in a schema
-* [**Select**](#select): Select rows from a table
-* [**Update**](#update): Update rows in a table
+* [**Delete**](#delete)：删除整个表或表中的行
+* [**Execute Query**](#execute-query)：执行 SQL 查询
+* [**Insert**](#insert)：在表中插入行
+* [**Insert or Update**](#insert-or-update)：在表中插入或更新行
+* [**List Schemas**](#list-schemas)：列出模式（schema），与 **Schema** 下拉框提供的相同
+* [**List Tables**](#list-tables)：列出某个模式中的表、视图和外部表
+* [**Select**](#select)：从表中查询行
+* [**Update**](#update)：更新表中的行
 
 ### Delete <a id="delete"></a>
 
-Use this operation to delete an entire table or rows in a table.
+使用此操作删除整个表或表中的行。
 
-Enter these parameters:
+输入以下参数：
 
-* **Credential to connect with**: Create or select an existing [Postgres credential](/integrations/builtin/credentials/postgres/).
-* **Operation**: Select **Delete**.
-* **Schema**: Choose the schema that contains the table you want to work on. Select **From list** to choose the schema from the dropdown list or **By Name** to enter the schema name.
-* **Table**: Choose the table that you want to work on. Select **From list** to choose the table from the dropdown list or **By Name** to enter the table name.
-* **Command**: The deletion action to take:
-  * **Truncate**: Removes the table's data but preserves the table's structure.
-    * **Restart Sequences**: Whether to reset auto increment columns to their initial values as part of the Truncate process.
-  * **Delete**: Delete the rows that match the "Select Rows" condition. If you don't select anything, Postgres deletes all rows.
-    * **Select Rows**: Define a **Column**, **Operator**, and **Value** to match rows on.
-    * **Combine Conditions**: How to combine the conditions in "Select Rows". **AND** requires all conditions to be true, while **OR** requires at least one condition to be true.
-  * **Drop**: Deletes the table's data and structure permanently.
+* **Credential to connect with**：创建或选择一个已有的 [Postgres 凭据](/integrations/builtin/credentials/postgres/)。
+* **Operation**：选择 **Delete**。
+* **Schema**：选择包含你要操作的表的模式（schema）。选择 **From list** 从下拉列表中选择模式，或选择 **By Name** 输入模式名称。
+* **Table**：选择你要操作的表。选择 **From list** 从下拉列表中选择表，或选择 **By Name** 输入表名。
+* **Command**：要执行的删除动作：
+  * **Truncate**：清空表数据但保留表结构。
+    * **Restart Sequences**：是否在 Truncate 过程中把自增列重置为初始值。
+  * **Delete**：删除匹配 "Select Rows" 条件的行。如果不选择任何内容，Postgres 会删除所有行。
+    * **Select Rows**：定义用于匹配行的 **Column**、**Operator** 和 **Value**。
+    * **Combine Conditions**："Select Rows" 中条件的组合方式。**AND** 要求所有条件都为真，**OR** 要求至少一个条件为真。
+  * **Drop**：永久删除表的数据和结构。
 
-#### Delete options <a id="delete-options"></a>
+#### Delete 选项 <a id="delete-options"></a>
 
-* **Cascade**: Whether to also drop all objects that depend on the table, like views and sequences. Available if using **Truncate** or **Drop** commands.
-* **Connection Timeout**: The number of seconds to try to connect to the database.
-* **Delay Closing Idle Connection**: The number of seconds to wait before considering idle connections eligible for closing.
-* **Query Batching**: The way to send queries to the database:
-  * **Single Query**: A single query for all incoming items.
-  * **Independent**: Execute one query for each incoming item.
-  * **Transaction**: Execute all queries in a transaction. If a failure occurs, Postgres rolls back all changes.
-* **Output Large-Format Numbers As**: The format to output `NUMERIC` and `BIGINT` columns as:
-  * **Numbers**: Use this for standard numbers.
-  * **Text**: Use this if you expect numbers longer than 16 digits. Without this, numbers may be incorrect.
+* **Cascade**：是否同时删除所有依赖该表的对象，例如视图和序列。使用 **Truncate** 或 **Drop** 命令时可用。
+* **Connection Timeout**：尝试连接数据库的秒数。
+* **Delay Closing Idle Connection**：把空闲连接视为可关闭前等待的秒数。
+* **Query Batching**：向数据库发送查询的方式：
+  * **Single Query**：对所有传入条目使用单条查询。
+  * **Independent**：为每个传入条目各执行一条查询。
+  * **Transaction**：在一个事务中执行所有查询。如果发生失败，Postgres 会回滚所有更改。
+* **Output Large-Format Numbers As**：`NUMERIC` 和 `BIGINT` 列的输出格式：
+  * **Numbers**：标准数字使用此选项。
+  * **Text**：如果预计数字长度超过 16 位，使用此选项。否则数字可能不正确。
 
 ### Execute Query <a id="execute-query"></a>
 
-Use this operation to execute an SQL query.
+使用此操作执行 SQL 查询。
 
-Enter these parameters:
+输入以下参数：
 
-* **Credential to connect with**: Create or select an existing [Postgres credential](/integrations/builtin/credentials/postgres/).
-* **Operation**: Select **Execute Query**.
-* **Query**: The SQL query to execute. You can use n8n [expressions](/build/work-with-data/expressions-versus-data-nodes/) and placeholders such as `$1`, `$2`, and `$3` for [query parameters](#use-query-parameters).
+* **Credential to connect with**：创建或选择一个已有的 [Postgres 凭据](/integrations/builtin/credentials/postgres/)。
+* **Operation**：选择 **Execute Query**。
+* **Query**：要执行的 SQL 查询。你可以使用 n8n [表达式](/build/work-with-data/expressions-versus-data-nodes/)，以及用于[查询参数](#use-query-parameters)的占位符，如 `$1`、`$2`、`$3`。
 
-#### Execute Query options <a id="execute-query-options"></a>
+#### Execute Query 选项 <a id="execute-query-options"></a>
 
-* **Connection Timeout**: The number of seconds to try to connect to the database.
-* **Delay Closing Idle Connection**: The number of seconds to wait before considering idle connections eligible for closing.
-* **Query Batching**: The way to send queries to the database:
-  * **Single Query**: A single query for all incoming items.
-  * **Independent**: Execute one query for each incoming item.
-  * **Transaction**: Execute all queries in a transaction. If a failure occurs, Postgres rolls back all changes.
-* **Query Parameters**: A comma-separated list of values that you want to use as [query parameters](#use-query-parameters).
-* **Treat query parameters in single quotes as text**: Whether to keep a quoted placeholder, such as `'$1'`, as literal text. The option applies only to quotes that contain just the placeholder, not to text such as `'%$1%'`. To use a value inside a pattern, build the pattern outside the quotes, such as `WHERE name LIKE '%' || $1 || '%'`. The option appears after you add **Query Parameters**, and it's off by default:
-  * **Off**: n8n replaces the `$1` inside the quotes with the parameter value. For a text value, the result is invalid SQL, and Postgres returns a syntax error. To pass a value, remove the quotes: write `WHERE email = $1`, not `WHERE email = '$1'`. n8n quotes text values for you.
-  * **On**: n8n leaves `'$1'` alone, so the query uses the literal text `$1`.
-* **Output Large-Format Numbers As**: The format to output `NUMERIC` and `BIGINT` columns as:
-  * **Numbers**: Use this for standard numbers.
-  * **Text**: Use this if you expect numbers longer than 16 digits. Without this, numbers may be incorrect.
-* **Replace Empty Strings with NULL**: Whether to replace empty strings with NULL in input. This may be useful when working with data exported from spreadsheet software.
+* **Connection Timeout**：尝试连接数据库的秒数。
+* **Delay Closing Idle Connection**：把空闲连接视为可关闭前等待的秒数。
+* **Query Batching**：向数据库发送查询的方式：
+  * **Single Query**：对所有传入条目使用单条查询。
+  * **Independent**：为每个传入条目各执行一条查询。
+  * **Transaction**：在一个事务中执行所有查询。如果发生失败，Postgres 会回滚所有更改。
+* **Query Parameters**：你想用作[查询参数](#use-query-parameters)的值，以逗号分隔。
+* **Treat query parameters in single quotes as text**：是否把带引号的占位符（如 `'$1'`）保留为字面文本。该选项只适用于恰好只包含占位符的引号，不适用于 `'%$1%'` 这样的文本。要在模式中使用值，请在引号外构造模式，例如 `WHERE name LIKE '%' || $1 || '%'`。该选项在添加 **Query Parameters** 后出现，默认关闭：
+  * **Off**：n8n 会把引号内的 `$1` 替换为参数值。对于文本值，结果是无效 SQL，Postgres 会返回语法错误。要传值，请去掉引号：写 `WHERE email = $1`，而不是 `WHERE email = '$1'`。n8n 会替你为文本值加引号。
+  * **On**：n8n 不改动 `'$1'`，查询会使用字面文本 `$1`。
+* **Output Large-Format Numbers As**：`NUMERIC` 和 `BIGINT` 列的输出格式：
+  * **Numbers**：标准数字使用此选项。
+  * **Text**：如果预计数字长度超过 16 位，使用此选项。否则数字可能不正确。
+* **Replace Empty Strings with NULL**：是否把输入中的空字符串替换为 NULL。处理从电子表格软件导出的数据时这可能很有用。
 
 ### Insert <a id="insert"></a>
 
-Use this operation to insert rows in a table.
+使用此操作在表中插入行。
 
-Enter these parameters:
+输入以下参数：
 
-* **Credential to connect with**: Create or select an existing [Postgres credential](/integrations/builtin/credentials/postgres/).
-* **Operation**: Select **Insert**.
-* **Schema**: Choose the schema that contains the table you want to work on. Select **From list** to choose the schema from the dropdown list or **By Name** to enter the schema name.
-* **Table**: Choose the table that you want to work on. Select **From list** to choose the table from the dropdown list or **By Name** to enter the table name.
-* **Mapping Column Mode** (**Data Mode** in node versions 2 and 2.1): How to map column names to incoming data:
-  * **Map Each Column Manually**: Select the values to use for each column.
-  * **Map Automatically** (**Auto-Map Input Data to Columns** in node versions 2 and 2.1): Automatically map incoming data to matching column names in Postgres. The incoming data field names must match the column names in Postgres for this to work. If the names don't match, use an [Edit Fields (Set) node](/integrations/builtin/core-nodes/n8n-nodes-base-set/) before this node to rename the fields.
+* **Credential to connect with**：创建或选择一个已有的 [Postgres 凭据](/integrations/builtin/credentials/postgres/)。
+* **Operation**：选择 **Insert**。
+* **Schema**：选择包含你要操作的表的模式（schema）。选择 **From list** 从下拉列表中选择模式，或选择 **By Name** 输入模式名称。
+* **Table**：选择你要操作的表。选择 **From list** 从下拉列表中选择表，或选择 **By Name** 输入表名。
+* **Mapping Column Mode**（节点版本 2 和 2.1 中为 **Data Mode**）：如何把列名映射到传入数据：
+  * **Map Each Column Manually**：为每一列选择要使用的值。
+  * **Map Automatically**（节点版本 2 和 2.1 中为 **Auto-Map Input Data to Columns**）：自动把传入数据映射到 Postgres 中匹配的列名。要使此方式生效，传入数据的字段名必须与 Postgres 中的列名一致。如果名称不一致，请在此节点前使用 [Edit Fields (Set) 节点](/integrations/builtin/core-nodes/n8n-nodes-base-set/)重命名字段。
 
-#### Insert options <a id="insert-options"></a>
+#### Insert 选项 <a id="insert-options"></a>
 
-* **Connection Timeout**: The number of seconds to try to connect to the database.
-* **Delay Closing Idle Connection**: The number of seconds to wait before considering idle connections eligible for closing.
-* **Load Rows With COPY**: Whether to send all rows in one `COPY` statement, which is faster for large inserts. It's off by default. Available from n8n 2.50.0 and n8n 3.4.0. When you turn it on:
-  * The node inserts all rows, or none.
-  * The output is one item with the number of inserted rows.
-  * **Query Batching**, **Output Columns**, and **Skip on Conflict** aren't available.
-  * Each item needs at least one column value. If any item has none, the node inserts no rows and fails with the error `Load Rows With COPY needs at least one column value in each item`. With **On Error** set to **Continue** or **Continue (using error output)**, the node outputs only the error items and still inserts no rows.
-* **Query Batching**: The way to send queries to the database:
-  * **Single Query**: A single query for all incoming items.
-  * **Independent**: Execute one query for each incoming item.
-  * **Transaction**: Execute all queries in a transaction. If a failure occurs, Postgres rolls back all changes.
-* **Output Columns**: Choose which columns to output. You can select from a list of available columns or specify IDs using [expressions](/build/work-with-data/expressions-versus-data-nodes/).
-* **Output Large-Format Numbers As**: The format to output `NUMERIC` and `BIGINT` columns as:
-  * **Numbers**: Use this for standard numbers.
-  * **Text**: Use this if you expect numbers longer than 16 digits. Without this, numbers may be incorrect.
-* **Skip on Conflict**: Whether to skip the row if the insert violates a unique or exclusion constraint instead of throwing an error.
-* **Replace Empty Strings with NULL**: Whether to replace empty strings with NULL in input. This may be useful when working with data exported from spreadsheet software.
+* **Connection Timeout**：尝试连接数据库的秒数。
+* **Delay Closing Idle Connection**：把空闲连接视为可关闭前等待的秒数。
+* **Load Rows With COPY**：是否用一条 `COPY` 语句发送所有行，对大量插入更快。默认关闭。自 n8n 2.50.0 和 n8n 3.4.0 起可用。打开后：
+  * 节点要么插入所有行，要么一行都不插入。
+  * 输出为一个条目，其中包含插入的行数。
+  * **Query Batching**、**Output Columns** 和 **Skip on Conflict** 不可用。
+  * 每个条目至少需要一个列值。如果任何条目没有列值，节点不会插入任何行，并报错 `Load Rows With COPY needs at least one column value in each item`。如果 **On Error** 设为 **Continue** 或 **Continue (using error output)**，节点只输出错误条目，且仍然不插入任何行。
+* **Query Batching**：向数据库发送查询的方式：
+  * **Single Query**：对所有传入条目使用单条查询。
+  * **Independent**：为每个传入条目各执行一条查询。
+  * **Transaction**：在一个事务中执行所有查询。如果发生失败，Postgres 会回滚所有更改。
+* **Output Columns**：选择要输出的列。你可以从可用列的列表中选择，也可以使用[表达式](/build/work-with-data/expressions-versus-data-nodes/)指定 ID。
+* **Output Large-Format Numbers As**：`NUMERIC` 和 `BIGINT` 列的输出格式：
+  * **Numbers**：标准数字使用此选项。
+  * **Text**：如果预计数字长度超过 16 位，使用此选项。否则数字可能不正确。
+* **Skip on Conflict**：如果插入违反唯一约束或排他约束，是否跳过该行而不是抛出错误。
+* **Replace Empty Strings with NULL**：是否把输入中的空字符串替换为 NULL。处理从电子表格软件导出的数据时这可能很有用。
 
 ### Insert or Update <a id="insert-or-update"></a>
 
-Use this operation to insert or update rows in a table.
+使用此操作在表中插入或更新行。
 
-Enter these parameters:
+输入以下参数：
 
-* **Credential to connect with**: Create or select an existing [Postgres credential](/integrations/builtin/credentials/postgres/).
-* **Operation**: Select **Insert or Update**.
-* **Schema**: Choose the schema that contains the table you want to work on. Select **From list** to choose the schema from the dropdown list or **By Name** to enter the schema name.
-* **Table**: Choose the table that you want to work on. Select **From list** to choose the table from the dropdown list or **By Name** to enter the table name.
-* **Mapping Column Mode** (**Data Mode** in node versions 2 and 2.1): How to map column names to incoming data:
-  * **Map Each Column Manually**: Select the values to use for each column.
-  * **Map Automatically** (**Auto-Map Input Data to Columns** in node versions 2 and 2.1): Automatically map incoming data to matching column names in Postgres. The incoming data field names must match the column names in Postgres for this to work. If the names don't match, use an [Edit Fields (Set) node](/integrations/builtin/core-nodes/n8n-nodes-base-set/) before this node to rename the fields.
+* **Credential to connect with**：创建或选择一个已有的 [Postgres 凭据](/integrations/builtin/credentials/postgres/)。
+* **Operation**：选择 **Insert or Update**。
+* **Schema**：选择包含你要操作的表的模式（schema）。选择 **From list** 从下拉列表中选择模式，或选择 **By Name** 输入模式名称。
+* **Table**：选择你要操作的表。选择 **From list** 从下拉列表中选择表，或选择 **By Name** 输入表名。
+* **Mapping Column Mode**（节点版本 2 和 2.1 中为 **Data Mode**）：如何把列名映射到传入数据：
+  * **Map Each Column Manually**：为每一列选择要使用的值。
+  * **Map Automatically**（节点版本 2 和 2.1 中为 **Auto-Map Input Data to Columns**）：自动把传入数据映射到 Postgres 中匹配的列名。要使此方式生效，传入数据的字段名必须与 Postgres 中的列名一致。如果名称不一致，请在此节点前使用 [Edit Fields (Set) 节点](/integrations/builtin/core-nodes/n8n-nodes-base-set/)重命名字段。
 
-#### Insert or Update options <a id="insert-or-update-options"></a>
+#### Insert or Update 选项 <a id="insert-or-update-options"></a>
 
-* **Connection Timeout**: The number of seconds to try to connect to the database.
-* **Delay Closing Idle Connection**: The number of seconds to wait before considering idle connections eligible for closing.
-* **Query Batching**: The way to send queries to the database:
-  * **Single Query**: A single query for all incoming items.
-  * **Independent**: Execute one query for each incoming item.
-  * **Transaction**: Execute all queries in a transaction. If a failure occurs, Postgres rolls back all changes.
-* **Output Columns**: Choose which columns to output. You can select from a list of available columns or specify IDs using [expressions](/build/work-with-data/expressions-versus-data-nodes/).
-* **Output Large-Format Numbers As**: The format to output `NUMERIC` and `BIGINT` columns as:
-  * **Numbers**: Use this for standard numbers.
-  * **Text**: Use this if you expect numbers longer than 16 digits. Without this, numbers may be incorrect.
-* **Replace Empty Strings with NULL**: Whether to replace empty strings with NULL in input. This may be useful when working with data exported from spreadsheet software.
+* **Connection Timeout**：尝试连接数据库的秒数。
+* **Delay Closing Idle Connection**：把空闲连接视为可关闭前等待的秒数。
+* **Query Batching**：向数据库发送查询的方式：
+  * **Single Query**：对所有传入条目使用单条查询。
+  * **Independent**：为每个传入条目各执行一条查询。
+  * **Transaction**：在一个事务中执行所有查询。如果发生失败，Postgres 会回滚所有更改。
+* **Output Columns**：选择要输出的列。你可以从可用列的列表中选择，也可以使用[表达式](/build/work-with-data/expressions-versus-data-nodes/)指定 ID。
+* **Output Large-Format Numbers As**：`NUMERIC` 和 `BIGINT` 列的输出格式：
+  * **Numbers**：标准数字使用此选项。
+  * **Text**：如果预计数字长度超过 16 位，使用此选项。否则数字可能不正确。
+* **Replace Empty Strings with NULL**：是否把输入中的空字符串替换为 NULL。处理从电子表格软件导出的数据时这可能很有用。
 
-### List Schemas
+### List Schemas <a id="list-schemas"></a>
 
 :::note
-**Feature availability**
+**功能可用性**
 
-The **List Schemas** operation is available from n8n 3.5.0. No n8n 2.x release includes it.
+**List Schemas** 操作自 n8n 3.5.0 起可用。所有 n8n 2.x 版本都不包含它。
 :::
 
-Use this operation to list the schemas in the database. It runs a fixed, read-only query and takes no SQL, so you can give it to an **AI Agent** node as a tool without letting the agent run its own queries.
+使用此操作列出数据库中的模式（schema）。它运行固定的只读查询，不接受 SQL，因此你可以把它作为工具交给 **AI Agent** 节点，而不必担心智能体运行自己的查询。
 
-Enter these parameters:
+输入以下参数：
 
-* **Credential to connect with**: Create or select an existing [Postgres credential](/integrations/builtin/credentials/postgres/).
-* **Operation**: Select **List Schemas**. This operation takes no **Schema** or **Table**.
+* **Credential to connect with**：创建或选择一个已有的 [Postgres 凭据](/integrations/builtin/credentials/postgres/)。
+* **Operation**：选择 **List Schemas**。此操作不接受 **Schema** 或 **Table** 参数。
 
-The node returns one item for each schema, as `{ "schema_name": "public" }`. It runs the same query as the **Schema** dropdown, so the two always agree. The list shows the schemas that the credential's database user owns or has a privilege on. It includes the system schemas `pg_catalog` and `information_schema`, which most workflows filter out.
+节点为每个模式返回一个条目，形如 `{ "schema_name": "public" }`。它运行的查询与 **Schema** 下拉框相同，因此两者总是一致。列表显示凭据的数据库用户拥有或具有权限的模式，其中包含系统模式 `pg_catalog` 和 `information_schema`，大多数工作流会过滤掉它们。
 
-Like the other operations, **List Schemas** runs its query one time for each item the node receives. Turn on **Execute Once** in the node's **Settings** to run it one time.
+与其他操作一样，**List Schemas** 会为节点收到的每个条目各运行一次查询。在节点的 **Settings** 中打开 **Execute Once** 可以只运行一次。
 
-#### List Schemas options
+#### List Schemas 选项 <a id="list-schemas-options"></a>
 
-* **Connection Timeout**: The number of seconds to try to connect to the database.
-* **Delay Closing Idle Connection**: The number of seconds to wait before considering idle connections eligible for closing.
-* **Query Batching**: The way to send queries to the database:
-  * **Single Query**: A single query for all incoming items.
-  * **Independent**: Execute one query for each incoming item.
-  * **Transaction**: Execute all queries in a transaction. If a failure occurs, Postgres rolls back all changes.
-* **Output Large-Format Numbers As**: The format to output `NUMERIC` and `BIGINT` columns as. This operation returns no numeric columns, so the setting makes no difference to its output.
+* **Connection Timeout**：尝试连接数据库的秒数。
+* **Delay Closing Idle Connection**：把空闲连接视为可关闭前等待的秒数。
+* **Query Batching**：向数据库发送查询的方式：
+  * **Single Query**：对所有传入条目使用单条查询。
+  * **Independent**：为每个传入条目各执行一条查询。
+  * **Transaction**：在一个事务中执行所有查询。如果发生失败，Postgres 会回滚所有更改。
+* **Output Large-Format Numbers As**：`NUMERIC` 和 `BIGINT` 列的输出格式。此操作不返回数字列，因此该设置对其输出没有影响。
 
-### List Tables
+### List Tables <a id="list-tables"></a>
 
 :::note
-**Feature availability**
+**功能可用性**
 
-The **List Tables** operation is available from n8n 3.5.0. No n8n 2.x release includes it.
+**List Tables** 操作自 n8n 3.5.0 起可用。所有 n8n 2.x 版本都不包含它。
 :::
 
-Use this operation to list the tables, views, and foreign tables in a schema, for example to loop over every table in it. It runs a fixed, read-only query and takes no SQL, so you can give it to an **AI Agent** node as a tool without letting the agent run its own queries.
+使用此操作列出某个模式中的表、视图和外部表（foreign table），例如用于遍历其中的每张表。它运行固定的只读查询，不接受 SQL，因此你可以把它作为工具交给 **AI Agent** 节点，而不必担心智能体运行自己的查询。
 
-Enter these parameters:
+输入以下参数：
 
-* **Credential to connect with**: Create or select an existing [Postgres credential](/integrations/builtin/credentials/postgres/).
-* **Operation**: Select **List Tables**.
-* **Schema**: Choose the schema that contains the tables you want to list. Select **From List** to choose the schema from the dropdown list or **By Name** to enter the schema name. This is required and defaults to `public`. This operation takes no **Table**.
+* **Credential to connect with**：创建或选择一个已有的 [Postgres 凭据](/integrations/builtin/credentials/postgres/)。
+* **Operation**：选择 **List Tables**。
+* **Schema**：选择包含你要列出的表的模式。选择 **From List** 从下拉列表中选择模式，或选择 **By Name** 输入模式名称。此参数必填，默认为 `public`。此操作不接受 **Table** 参数。
 
-The node returns one item for each entry, as `{ "table_name": "orders", "table_type": "BASE TABLE" }`. A schema holds more than tables, so use `table_type` to tell them apart:
+节点为每个条目各返回一个条目，形如 `{ "table_name": "orders", "table_type": "BASE TABLE" }`。一个模式里的对象不止表，所以要用 `table_type` 来区分：
 
-* `BASE TABLE` is a table. A partitioned table and each of its partitions all report `BASE TABLE`, so the list includes both.
-* `VIEW` is a view.
-* `FOREIGN` is a foreign table.
-* `LOCAL TEMPORARY` is a temporary table that belongs to the database connection the node runs on. Temporary tables from other connections never appear.
+* `BASE TABLE` 是表。分区表和它的每个分区都报告 `BASE TABLE`，因此列表会同时包含两者。
+* `VIEW` 是视图。
+* `FOREIGN` 是外部表。
+* `LOCAL TEMPORARY` 是属于节点运行所在的数据库连接的临时表。其他连接的临时表永远不会出现。
 
-Materialized views never appear. The list only includes entries the credential's database user owns or has a privilege on. A schema with no matching entries, or a schema name that doesn't exist, returns no items rather than an error.
+物化视图永远不会出现。列表只包含凭据的数据库用户拥有或具有权限的条目。没有匹配条目的模式，或不存在的模式名称，会返回空结果而不是报错。
 
-#### List Tables options
+#### List Tables 选项 <a id="list-tables-options"></a>
 
-* **Connection Timeout**: The number of seconds to try to connect to the database.
-* **Delay Closing Idle Connection**: The number of seconds to wait before considering idle connections eligible for closing.
-* **Query Batching**: The way to send queries to the database:
-  * **Single Query**: A single query for all incoming items.
-  * **Independent**: Execute one query for each incoming item.
-  * **Transaction**: Execute all queries in a transaction. If a failure occurs, Postgres rolls back all changes.
-* **Output Large-Format Numbers As**: The format to output `NUMERIC` and `BIGINT` columns as. This operation returns no numeric columns, so the setting makes no difference to its output.
+* **Connection Timeout**：尝试连接数据库的秒数。
+* **Delay Closing Idle Connection**：把空闲连接视为可关闭前等待的秒数。
+* **Query Batching**：向数据库发送查询的方式：
+  * **Single Query**：对所有传入条目使用单条查询。
+  * **Independent**：为每个传入条目各执行一条查询。
+  * **Transaction**：在一个事务中执行所有查询。如果发生失败，Postgres 会回滚所有更改。
+* **Output Large-Format Numbers As**：`NUMERIC` 和 `BIGINT` 列的输出格式。此操作不返回数字列，因此该设置对其输出没有影响。
 
 :::note
-**List Schemas and List Tables run once for each input item**
+**List Schemas 和 List Tables 会为每个输入条目运行一次**
 
-Like the other operations, these run their query one time for each item the node receives, so three input items give you the list three times. Turn on **Execute Once** in the node's **Settings** to run the query one time. When you connect the node to an **AI Agent** node as a tool, **Execute Once** isn't available, and the node runs its query each time the agent calls the tool.
+与其他操作一样，这两项操作会为节点收到的每个条目各运行一次查询，因此三个输入条目会给出三次列表。在节点的 **Settings** 中打开 **Execute Once** 可以只运行一次查询。当你把节点作为工具连接到 **AI Agent** 节点时，**Execute Once** 不可用，节点会在智能体每次调用该工具时运行查询。
 :::
 
 ### Select <a id="select"></a>
 
-Use this operation to select rows in a table.
+使用此操作查询表中的行。
 
-Enter these parameters:
+输入以下参数：
 
-* **Credential to connect with**: Create or select an existing [Postgres credential](/integrations/builtin/credentials/postgres/).
-* **Operation**: Select **Select**.
-* **Schema**: Choose the schema that contains the table you want to work on. Select **From list** to choose the schema from the dropdown list or **By Name** to enter the schema name.
-* **Table**: Choose the table that you want to work on. Select **From list** to choose the table from the dropdown list or **By Name** to enter the table name.
-* **Return All**: Whether to return all results or only up to a given limit.
-* **Limit**: The maximum number of items to return when **Return All** is disabled.
-* **Start After**: Read a large table one page at a time. This parameter is available when **Return All** is disabled. Refer to [Read a Postgres table page by page with Start After](#read-a-postgres-table-page-by-page-with-start-after).
-* **Select Rows**: Set the conditions to select rows. Define a **Column**, **Operator**, and **Value** to match rows on. If you don't select anything, Postgres selects all rows.
-* **Combine Conditions**: How to combine the conditions in **Select Rows**. **AND** requires all conditions to be true, while **OR** requires at least one condition to be true.
-* **Sort**: Choose how to sort the selected rows. Choose a **Column** from a list or by ID and a sort **Direction**.
+* **Credential to connect with**：创建或选择一个已有的 [Postgres 凭据](/integrations/builtin/credentials/postgres/)。
+* **Operation**：选择 **Select**。
+* **Schema**：选择包含你要操作的表的模式（schema）。选择 **From list** 从下拉列表中选择模式，或选择 **By Name** 输入模式名称。
+* **Table**：选择你要操作的表。选择 **From list** 从下拉列表中选择表，或选择 **By Name** 输入表名。
+* **Return All**：是返回全部结果，还是只返回到给定上限为止。
+* **Limit**：**Return All** 关闭时要返回的最大条目数。
+* **Start After**：一次一页地读取大表。**Return All** 关闭时可用此参数。参见[用 Start After 逐页读取 Postgres 表](#read-a-postgres-table-page-by-page-with-start-after)。
+* **Select Rows**：设置查询行的条件。定义用于匹配行的 **Column**、**Operator** 和 **Value**。如果不选择任何内容，Postgres 会查询所有行。
+* **Combine Conditions**：**Select Rows** 中条件的组合方式。**AND** 要求所有条件都为真，**OR** 要求至少一个条件为真。
+* **Sort**：选择如何排序查询到的行。从列表中或按 ID 选择 **Column**，再选择排序 **Direction**。
 
-**Select** returns either all matching rows or the first rows up to the **Limit** value. From n8n 2.50.0 and n8n 3.4.0, on node version 2.7 and higher, **Select** also has a [**Start After**](#read-a-postgres-table-page-by-page-with-start-after) parameter that reads a large table page by page. On earlier n8n releases and node versions, **Select** has no offset or cursor option. To read a large table in batches on those versions, use [**Execute Query**](#execute-query) with a query such as `SELECT * FROM orders WHERE id > $1 ORDER BY id LIMIT 1000`. In [**Query Parameters**](#use-query-parameters), set `$1` to the last `id` you read. To avoid skipped or repeated rows:
+**Select** 会返回所有匹配的行，或最多到 **Limit** 值为止的前几行。从 n8n 2.50.0 和 n8n 3.4.0 起，在节点版本 2.7 及更高版本上，**Select** 还有一个 [**Start After**](#read-a-postgres-table-page-by-page-with-start-after) 参数，可以逐页读取大表。在更早的 n8n 版本和节点版本上，**Select** 没有偏移或游标选项。要在这些版本上分批读取大表，可以使用 [**Execute Query**](#execute-query)，查询形如 `SELECT * FROM orders WHERE id > $1 ORDER BY id LIMIT 1000`。在 [**Query Parameters**](#use-query-parameters) 中，把 `$1` 设为上次读取到的最后一个 `id`。为避免跳过或重复行：
 
-* Use a unique column that can't be NULL. On any other column, the node skips some rows without an error.
-* Don't use a timestamp column. n8n keeps only milliseconds for a `timestamp with time zone`, and for a `timestamp without time zone` before node version 2.9, so the last row of a batch can come back in the next one.
-* For a `NUMERIC` or `BIGINT` column, set **Output Large-Format Numbers As** to **Text**, so the last value keeps all its digits.
-* Changes to the table while you read can still skip or repeat rows, for example a row whose value in that column changes between batches.
+* 使用不能为 NULL 的唯一列。用其他列时，节点会静默跳过一些行而不报错。
+* 不要使用时间戳列。n8n 对 `timestamp with time zone` 只保留毫秒（节点版本 2.9 之前的 `timestamp without time zone` 也是如此），因此一批的最后一行可能出现在下一批。
+* 对于 `NUMERIC` 或 `BIGINT` 列，把 **Output Large-Format Numbers As** 设为 **Text**，让最后一个值保留全部数字位。
+* 读取期间表发生的变化仍可能导致跳过或重复行，例如某一行在该列上的值在两批之间发生了变化。
 
-Run the node again with the last value from the previous batch, for example in a loop, until a batch returns no rows. Pass the node a single item that holds the last value, because the node runs the query once for each input item.
+带着上一批的最后一个值再次运行节点（例如放在循环中），直到某一批返回空结果。传给节点的应该是一个包含最后一个值的单个条目，因为节点会为每个输入条目各运行一次查询。
 
-#### Read a Postgres table page by page with Start After
+#### 用 Start After 逐页读取 Postgres 表 <a id="read-a-postgres-table-page-by-page-with-start-after"></a>
 
 :::note
-**Feature availability**
+**功能可用性**
 
-The **Start After** parameter of the Postgres node is available from n8n 2.50.0 and n8n 3.4.0. It shows on nodes with node version 2.7 or higher.
+Postgres 节点的 **Start After** 参数自 n8n 2.50.0 和 n8n 3.4.0 起可用。它出现在节点版本 2.7 及更高的节点上。
 :::
 
-**Start After** lets the **Select** operation of the Postgres node read a large table one page at a time. **Limit** sets the page size. Each run returns the rows that come after the last row of the previous page.
+**Start After** 让 Postgres 节点的 **Select** 操作一次一页地读取大表。**Limit** 设置页大小。每次运行返回上一页最后一行之后的行。
 
-To read a table page by page:
+要逐页读取一张表：
 
-1. Turn off **Return All** and set **Limit** to the number of rows you want in each page.
-2. Select **Add Start After**.
-3. In **Column**, choose the column to page by, for example the primary key.
-4. Leave **Value** empty to get the first page.
-5. To get the next page, set **Value** to the value of **Column** in the last row of the previous page.
-6. Repeat until a page returns fewer rows than **Limit**.
+1. 关闭 **Return All**，并把 **Limit** 设为每页想要的行数。
+2. 选择 **Add Start After**。
+3. 在 **Column** 中选择用于分页的列，例如主键。
+4. **Value** 留空即可获取第一页。
+5. 要获取下一页，把 **Value** 设为上一页最后一行中 **Column** 的值。
+6. 重复此过程，直到某一页返回的行数少于 **Limit**。
 
-The node runs once for each input item. In a loop, pass it only the last row of the previous page, for example with a **Limit** node that keeps the last item. Then set **Value** with an expression like `{{ $json.id }}`.
+节点会为每个输入条目运行一次。在循环中，只把上一页的最后一行传给它，例如使用只保留最后一个条目的 **Limit** 节点。然后用 `{{ $json.id }}` 这样的表达式设置 **Value**。
 
-Conditions in **Select Rows** apply to every page.
+**Select Rows** 中的条件对每一页都生效。
 
-The node checks **Column** before each page and stops with an error that names the problem. **Column** must meet these requirements:
+节点在读取每一页前都会检查 **Column**，不符合要求时会报错停止，错误信息会说明问题所在。**Column** 必须满足以下要求：
 
-* It has a primary key or a unique index on that column alone. A unique index on more than one column, with a `WHERE` condition, or on an expression doesn't count.
-* It's `NOT NULL`.
-* Its type isn't `timestamp`, `timestamptz`, `bytea`, `interval`, `json`, `jsonb`, or an array.
-* For a text column, no row has empty text. An empty **Value** means the first page, so a page that ends on that row would start the table again.
-* It's in **Output Columns**, if you set that option.
+* 该列上存在主键，或仅针对该列的唯一索引。作用于多列、带 `WHERE` 条件或基于表达式的唯一索引不算数。
+* 它是 `NOT NULL` 的。
+* 它的类型不是 `timestamp`、`timestamptz`、`bytea`、`interval`、`json`、`jsonb` 或数组。
+* 对于文本列，任何行都不能有空文本。空的 **Value** 表示第一页，因此如果某页结束于该行，会重新从头开始读取表。
+* 如果你设置了 **Output Columns** 选项，该列必须包含在其中。
 
-For a `numeric` column, set **Output Large-Format Numbers As** to **Text** in the options. Do the same for a `bigint` column with values above 9007199254740991 or below -9007199254740991.
+对于 `numeric` 列，请在选项中把 **Output Large-Format Numbers As** 设为 **Text**。对于值大于 9007199254740991 或小于 -9007199254740991 的 `bigint` 列也一样。
 
-**Start After** doesn't work on a view, or on a table that other tables inherit from. A partitioned table works.
+**Start After** 不适用于视图，也不适用于被其他表继承的表。分区表可以使用。
 
-**Start After** sets the sort order of the pages:
+**Start After** 决定各页的排序方式：
 
-* Without **Sort** rules, the node sorts by **Column** in ascending order.
-* If you add **Sort** rules, **Column** must be the first rule.
-* To get the highest values first, sort **Column** in descending order. Each page then returns the rows before **Value**.
+* 没有 **Sort** 规则时，节点按 **Column** 升序排序。
+* 如果添加了 **Sort** 规则，**Column** 必须是第一条规则。
+* 要先获取最大的值，按 **Column** 降序排序。此时每页返回的是 **Value** 之前的行。
 
-#### Select options <a id="select-options"></a>
+#### Select 选项 <a id="select-options"></a>
 
-* **Connection Timeout**: The number of seconds to try to connect to the database.
-* **Delay Closing Idle Connection**: The number of seconds to wait before considering idle connections eligible for closing.
-* **Query Batching**: The way to send queries to the database:
-  * **Single Query**: A single query for all incoming items.
-  * **Independent**: Execute one query for each incoming item.
-  * **Transaction**: Execute all queries in a transaction. If a failure occurs, Postgres rolls back all changes.
-* **Output Columns**: Choose which columns to output. You can select from a list of available columns or specify IDs using [expressions](/build/work-with-data/expressions-versus-data-nodes/).
-* **Output Large-Format Numbers As**: The format to output `NUMERIC` and `BIGINT` columns as:
-  * **Numbers**: Use this for standard numbers.
-  * **Text**: Use this if you expect numbers longer than 16 digits. Without this, numbers may be incorrect.
+* **Connection Timeout**：尝试连接数据库的秒数。
+* **Delay Closing Idle Connection**：把空闲连接视为可关闭前等待的秒数。
+* **Query Batching**：向数据库发送查询的方式：
+  * **Single Query**：对所有传入条目使用单条查询。
+  * **Independent**：为每个传入条目各执行一条查询。
+  * **Transaction**：在一个事务中执行所有查询。如果发生失败，Postgres 会回滚所有更改。
+* **Output Columns**：选择要输出的列。你可以从可用列的列表中选择，也可以使用[表达式](/build/work-with-data/expressions-versus-data-nodes/)指定 ID。
+* **Output Large-Format Numbers As**：`NUMERIC` 和 `BIGINT` 列的输出格式：
+  * **Numbers**：标准数字使用此选项。
+  * **Text**：如果预计数字长度超过 16 位，使用此选项。否则数字可能不正确。
 
 ### Update <a id="update"></a>
 
-Use this operation to update rows in a table.
+使用此操作更新表中的行。
 
-Enter these parameters:
+输入以下参数：
 
-* **Credential to connect with**: Create or select an existing [Postgres credential](/integrations/builtin/credentials/postgres/).
-* **Operation**: Select **Update**.
-* **Schema**: Choose the schema that contains the table you want to work on. Select **From list** to choose the schema from the dropdown list or **By Name** to enter the schema name.
-* **Table**: Choose the table that you want to work on. Select **From list** to choose the table from the dropdown list or **By Name** to enter the table name.
-* **Mapping Column Mode** (**Data Mode** in node versions 2 and 2.1): How to map column names to incoming data:
-  * **Map Each Column Manually**: Select the values to use for each column.
-  * **Map Automatically** (**Auto-Map Input Data to Columns** in node versions 2 and 2.1): Automatically map incoming data to matching column names in Postgres. The incoming data field names must match the column names in Postgres for this to work. If the names don't match, use an [Edit Fields (Set) node](/integrations/builtin/core-nodes/n8n-nodes-base-set/) before this node to rename the fields.
+* **Credential to connect with**：创建或选择一个已有的 [Postgres 凭据](/integrations/builtin/credentials/postgres/)。
+* **Operation**：选择 **Update**。
+* **Schema**：选择包含你要操作的表的模式（schema）。选择 **From list** 从下拉列表中选择模式，或选择 **By Name** 输入模式名称。
+* **Table**：选择你要操作的表。选择 **From list** 从下拉列表中选择表，或选择 **By Name** 输入表名。
+* **Mapping Column Mode**（节点版本 2 和 2.1 中为 **Data Mode**）：如何把列名映射到传入数据：
+  * **Map Each Column Manually**：为每一列选择要使用的值。
+  * **Map Automatically**（节点版本 2 和 2.1 中为 **Auto-Map Input Data to Columns**）：自动把传入数据映射到 Postgres 中匹配的列名。要使此方式生效，传入数据的字段名必须与 Postgres 中的列名一致。如果名称不一致，请在此节点前使用 [Edit Fields (Set) 节点](/integrations/builtin/core-nodes/n8n-nodes-base-set/)重命名字段。
 
-#### Update options <a id="update-options"></a>
+#### Update 选项 <a id="update-options"></a>
 
-* **Connection Timeout**: The number of seconds to try to connect to the database.
-* **Delay Closing Idle Connection**: The number of seconds to wait before considering idle connections eligible for closing.
-* **Query Batching**: The way to send queries to the database:
-  * **Single Query**: A single query for all incoming items.
-  * **Independent**: Execute one query for each incoming item.
-  * **Transaction**: Execute all queries in a transaction. If a failure occurs, Postgres rolls back all changes.
-* **Output Columns**: Choose which columns to output. You can select from a list of available columns or specify IDs using [expressions](/build/work-with-data/expressions-versus-data-nodes/).
-* **Output Large-Format Numbers As**: The format to output `NUMERIC` and `BIGINT` columns as:
-  * **Numbers**: Use this for standard numbers.
-  * **Text**: Use this if you expect numbers longer than 16 digits. Without this, numbers may be incorrect.
-* **Replace Empty Strings with NULL**: Whether to replace empty strings with NULL in input. This may be useful when working with data exported from spreadsheet software.
+* **Connection Timeout**：尝试连接数据库的秒数。
+* **Delay Closing Idle Connection**：把空闲连接视为可关闭前等待的秒数。
+* **Query Batching**：向数据库发送查询的方式：
+  * **Single Query**：对所有传入条目使用单条查询。
+  * **Independent**：为每个传入条目各执行一条查询。
+  * **Transaction**：在一个事务中执行所有查询。如果发生失败，Postgres 会回滚所有更改。
+* **Output Columns**：选择要输出的列。你可以从可用列的列表中选择，也可以使用[表达式](/build/work-with-data/expressions-versus-data-nodes/)指定 ID。
+* **Output Large-Format Numbers As**：`NUMERIC` 和 `BIGINT` 列的输出格式：
+  * **Numbers**：标准数字使用此选项。
+  * **Text**：如果预计数字长度超过 16 位，使用此选项。否则数字可能不正确。
+* **Replace Empty Strings with NULL**：是否把输入中的空字符串替换为 NULL。处理从电子表格软件导出的数据时这可能很有用。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse n8n-nodes-base.postgres integration templates](https://n8n.io/integrations/postgres) or [search all templates](https://n8n.io/workflows/)
+[浏览 n8n-nodes-base.postgres 集成模板](https://n8n.io/integrations/postgres)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-n8n provides a trigger node for Postgres. Refer to the [Postgres Trigger node documentation](/integrations/builtin/trigger-nodes/n8n-nodes-base-postgrestrigger/) for more information.
+n8n 为 Postgres 提供了触发器节点。更多信息参见 [Postgres Trigger 节点文档](/integrations/builtin/trigger-nodes/n8n-nodes-base-postgrestrigger/)。
 
-## Use query parameters <a id="use-query-parameters"></a>
+## 使用查询参数 <a id="use-query-parameters"></a>
 
-When creating a query to run on a Postgres database, you can use the **Query Parameters** field in the **Options** section to load data into the query. n8n sanitizes data in query parameters, which prevents SQL injection.
+在创建要在 Postgres 数据库上运行的查询时，你可以使用 **Options** 部分中的 **Query Parameters** 字段向查询中加载数据。n8n 会净化查询参数中的数据，防止 SQL 注入。
 
-For example, you want to find a person by their email address. Given the following input data:
+例如，你想按电子邮箱地址查找一个人。给定以下输入数据：
 
 ```js
 [
@@ -369,22 +369,21 @@ For example, you want to find a person by their email address. Given the followi
 ]
 ```
 
-You can write a query like:
+你可以写出这样的查询：
 
 ```sql
 SELECT * FROM $1:name WHERE email = $2;
 ```
 
-Then in **Query Parameters**, provide the field values to use. You can provide fixed values or expressions. For this example, use expressions so the node can pull the email address from each input item in turn:
+然后在 **Query Parameters** 中提供要使用的字段值。你可以提供固定值或表达式。本例中使用表达式，让节点能依次从每个输入条目中取出电子邮箱地址：
 
 ```js
 // users is an example table name
 {{ [ 'users', $json.email ] }} 
 ```
 
-If your query has a placeholder inside single quotes, such as `'$1'`, refer to **Treat query parameters in single quotes as text** in [Execute Query options](#execute-query-options).
+如果你的查询在单引号内包含占位符，例如 `'$1'`，参见 [Execute Query 选项](#execute-query-options)中的 **Treat query parameters in single quotes as text**。
 
-## Common issues <a id="common-issues"></a>
+## 常见问题 <a id="common-issues"></a>
 
-For common questions or issues and suggested solutions, refer to [Common issues](/integrations/builtin/app-nodes/n8n-nodes-base-postgres/common-issues/).
-
+常见疑问、问题及建议的解决方案，参见[常见问题](/integrations/builtin/app-nodes/n8n-nodes-base-postgres/common-issues/)。

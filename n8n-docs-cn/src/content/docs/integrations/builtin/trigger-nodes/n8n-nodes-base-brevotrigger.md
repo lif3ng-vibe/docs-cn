@@ -3,23 +3,23 @@ title: "Brevo Trigger"
 ---
 
 
-Learn how to use the Brevo Trigger node in n8n. Follow technical documentation to integrate Brevo Trigger node into your workflows.
+了解如何在 n8n 中使用 Brevo Trigger 节点。参考技术文档，把 Brevo Trigger 节点集成到你的工作流中。
 
-[Brevo](https://www.brevo.com/) is a digital marketing platform to help users grow their business.
+[Brevo](https://www.brevo.com/) 是一个数字营销平台，帮助用户发展自己的业务。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Brevo credentials documentation](/integrations/builtin/credentials/brevo/) for authentication information for this node.
+本节点的身份验证信息参见 [Brevo 凭据文档](/integrations/builtin/credentials/brevo/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [Brevo Trigger integrations](https://n8n.io/integrations/brevo-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [Brevo Trigger 集成](https://n8n.io/integrations/brevo-trigger/) 页面。
 :::
 
-## Events <a id="events"></a>
+## 事件 <a id="events"></a>
 
 * Email blocked
 * Email clicked
@@ -34,11 +34,10 @@ For usage examples and templates to help you get started, refer to n8n's [Brevo 
 * Email unique open
 * Email unsubscribed
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-n8n provides an app node for Brevo. Refer to the [Brevo node documentation](/integrations/builtin/app-nodes/n8n-nodes-base-brevo/) for more information.
+n8n 为 Brevo 提供了应用节点。更多信息参见 [Brevo 节点文档](/integrations/builtin/app-nodes/n8n-nodes-base-brevo/)。
 
-View [example workflows and related content](https://n8n.io/integrations/brevo-trigger/) on n8n's website.
+在 n8n 网站上查看[示例工作流和相关内容](https://n8n.io/integrations/brevo-trigger/)。
 
-Refer to [Brevo's documentation](https://developers.brevo.com/) for details about their API.
-
+Brevo API 的详细信息参见 [Brevo 的文档](https://developers.brevo.com/)。

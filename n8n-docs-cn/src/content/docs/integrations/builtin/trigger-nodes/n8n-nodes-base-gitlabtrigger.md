@@ -3,23 +3,23 @@ title: "GitLab Trigger"
 ---
 
 
-Learn how to use the GitLab Trigger node in n8n. Follow technical documentation to integrate GitLab Trigger node into your workflows.
+了解如何在 n8n 中使用 GitLab Trigger 节点。参考技术文档，把 GitLab Trigger 节点集成到你的工作流中。
 
-[GitLab](https://gitlab.com/) is a web-based DevOps lifecycle tool that provides a Git-repository manager providing wiki, issue-tracking, and continuous integration/continuous installation pipeline features.
+[GitLab](https://gitlab.com/) 是一款基于 Web 的 DevOps 生命周期工具，提供 Git 仓库管理器，具备 Wiki、问题跟踪以及持续集成/持续安装流水线功能。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [GitLab credentials documentation](/integrations/builtin/credentials/gitlab/) for authentication information for this node.
+本节点的身份验证信息参见 [GitLab 凭据文档](/integrations/builtin/credentials/gitlab/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [GitLab Trigger integrations](https://n8n.io/integrations/gitlab-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [GitLab Trigger 集成](https://n8n.io/integrations/gitlab-trigger/) 页面。
 :::
 
-## Events <a id="events"></a>
+## 事件 <a id="events"></a>
 
 * Comment
 * Confidential issues
@@ -34,20 +34,19 @@ For usage examples and templates to help you get started, refer to n8n's [GitLab
 * Tag
 * Wiki page
 
-## Working with subgroups and nested repositories
+## 使用子组和嵌套仓库
 
-If your repository is located within nested GitLab groups or subgroups (for example, `https://gitlab.com/org/subgroup1/subgroup2/my-repo`), GitLab's API requires you to URL-encode the namespace path.
+如果你的仓库位于嵌套的 GitLab 组或子组中（例如 `https://gitlab.com/org/subgroup1/subgroup2/my-repo`），GitLab 的 API 要求你对命名空间路径进行 URL 编码。
 
-To configure the node for nested subgroups:
+为嵌套子组配置节点的步骤：
 
-1. **Repository Owner**: Enter the full subgroup hierarchy up to the repository, replacing all forward slashes (`/`) with `%2F`. Example: `org%2Fsubgroup1%2Fsubgroup2`
-2. **Repository Name**: Enter the project's repository slug. Example: `my-repo`
+1. **Repository Owner**：输入直到仓库为止的完整子组层级，并把所有斜杠（`/`）替换为 `%2F`。示例：`org%2Fsubgroup1%2Fsubgroup2`
+2. **Repository Name**：输入项目的仓库 slug。示例：`my-repo`
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-n8n provides an app node for GitLab. Refer to the [GitLab node documentation](/integrations/builtin/app-nodes/n8n-nodes-base-gitlab/) for more information.
+n8n 为 GitLab 提供了一个应用节点。更多信息参见 [GitLab 节点文档](/integrations/builtin/app-nodes/n8n-nodes-base-gitlab/)。
 
-View [example workflows and related content](https://n8n.io/integrations/gitlab-trigger/) on n8n's website.
+在 n8n 网站上查看[示例工作流和相关内容](https://n8n.io/integrations/gitlab-trigger/)。
 
-Refer to [GitLab's documentation](https://docs.gitlab.com/api/rest/) for details about their API.
-
+GitLab API 的详细信息参见 [GitLab 的文档](https://docs.gitlab.com/api/rest/)。

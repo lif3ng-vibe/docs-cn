@@ -3,19 +3,19 @@ title: "GetResponse"
 ---
 
 
-Learn how to use the GetResponse node in n8n. Follow technical documentation to integrate GetResponse node into your workflows.
+了解如何在 n8n 中使用 GetResponse 节点。参考技术文档，把 GetResponse 节点集成到你的工作流中。
 
-Use the GetResponse node to automate work in GetResponse, and integrate GetResponse with other applications. n8n has built-in support for a wide range of GetResponse features, including creating, updating, deleting, and getting contacts.
+用 GetResponse 节点自动化 GetResponse 中的工作，并把 GetResponse 与其他应用集成。n8n 内置支持丰富的 GetResponse 功能，包括创建、更新、删除和获取联系人（contact）。
 
-On this page, you'll find a list of operations the GetResponse node supports and links to more resources.
+本页列出 GetResponse 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [GetResponse credentials](/integrations/builtin/credentials/getresponse/) for guidance on setting up authentication.
+身份验证的设置指引参见 [GetResponse 凭据](/integrations/builtin/credentials/getresponse/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Contact
   * Create a new contact
@@ -24,19 +24,18 @@ Refer to [GetResponse credentials](/integrations/builtin/credentials/getresponse
   * Get all contacts
   * Update contact properties
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse GetResponse node documentation integration templates](https://n8n.io/integrations/getresponse) or [search all templates](https://n8n.io/workflows/)
+[浏览 GetResponse 节点的集成模板](https://n8n.io/integrations/getresponse)或[搜索全部模板](https://n8n.io/workflows/)
 
-### What to do if your operation isn't supported <a id="what-to-do-if-your-operation-isnt-supported"></a>
+### 如果所需操作不受支持 <a id="what-to-do-if-your-operation-isnt-supported"></a>
 
-If this node doesn't support the operation you want to do, you can use the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to call the service's API.
+如果此节点不支持你想执行的操作，可以使用 [HTTP Request 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)调用该服务的 API。
 
-You can use the credential you created for this service in the HTTP Request node:
+你可以在 HTTP Request 节点中使用为该服务创建的凭据：
 
-1. In the HTTP Request node, select **Authentication** > **Predefined Credential Type**.
-2. Select the service you want to connect to.
-3. Select your credential.
+1. 在 HTTP Request 节点中，选择 **Authentication** > **Predefined Credential Type**。
+2. 选择你要连接的服务。
+3. 选择你的凭据。
 
-Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) for more information.
-
+更多信息参见[自定义 API 操作](/integrations/builtin/custom-api-actions-for-existing-nodes/)。

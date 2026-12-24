@@ -2,123 +2,121 @@
 title: "Databricks AI Agent"
 ---
 
+了解如何在 n8n 中使用 Databricks AI Agent 节点：运行 AI 智能体，并把每次运行导出到 Databricks 工作区的 MLflow Tracing。
 
-Learn how to use the Databricks AI Agent node in n8n. Run an AI agent and export each run to MLflow Tracing in your Databricks workspace.
+用 Databricks AI Agent 节点构建一个 AI 智能体[^1]，它的每次运行都会出现在 Databricks 工作区的 [MLflow Tracing](https://docs.databricks.com/aws/en/mlflow3/genai/tracing/) 中。该节点运行的智能体与 [AI Agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/) 节点相同：接受相同的聊天模型、记忆、工具[^2]和输出解析器子节点，并提供相同的选项。它额外提供的是 **Export Traces to MLflow**。开启该选项后，每次运行会在一个 MLflow 实验中生成一条追踪（trace），模型调用和工具调用各对应一个 span，因此运维 Databricks 工作区的团队可以把 n8n 智能体与其他 AI 系统一并查看。
 
-Use the Databricks AI Agent node to build an AI agent[^1] whose runs show up in [MLflow Tracing](https://docs.databricks.com/aws/en/mlflow3/genai/tracing/) in your Databricks workspace. The node runs the same agent as the [AI Agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/) node: it takes the same chat model, memory, tool[^2], and output parser sub-nodes and offers the same options. What it adds is **Export Traces to MLflow**. With the option on, each run creates one trace in an MLflow experiment, with a span for every model call and tool call, so the team that runs your Databricks workspace can inspect n8n agents next to the rest of their AI systems.
-
-On this page, you'll find the prerequisites, setup steps, node parameters, what a trace contains, and how the export behaves when something fails.
+本页内容包括前置条件、设置步骤、节点参数、追踪数据包含的内容，以及导出失败时的行为。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [Databricks credentials](/integrations/builtin/credentials/databricks/) for guidance on setting up authentication. The credential on this node is optional. The agent runs on the credential of the connected chat model sub-node. This node uses its own **Databricks OAuth2 API** credential only to export traces, so select one when you turn on **Export Traces to MLflow**.
+身份验证的设置指引参见 [Databricks 凭据](/integrations/builtin/credentials/databricks/)。此节点上的凭据是可选的。智能体使用所连接聊天模型子节点的凭据运行。此节点自己的 **Databricks OAuth2 API** 凭据只用于导出追踪，所以在开启 **Export Traces to MLflow** 时才需要选择一个。
 :::
 
-## Prerequisites
+## 前置条件
 
-To run the agent, you need a chat model sub-node with its own credential, such as the [Databricks Chat Model](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatdatabricks/) node. To export traces, you also need:
+要运行智能体，需要一个带自己凭据的聊天模型子节点，例如 [Databricks Chat Model](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatdatabricks/) 节点。要导出追踪，还需要：
 
-* A [Databricks OAuth2 credential](/integrations/builtin/credentials/databricks/#supported-authentication-methods) in n8n, with a service principal or user login. A service principal must be a member of the workspace with the **Workspace access** entitlement.
-* **CAN EDIT** on the experiment that receives the traces. **CAN READ** isn't enough: the export fails with a `403` that says the identity doesn't have permission to edit the experiment.
-* For the default experiment the node creates under `/Shared`, no extra grant. Databricks gives all workspace users **CAN MANAGE** on objects in the `/Shared` folder by default, so the identity can create the experiment and write to it. The same default means every workspace user can open and delete those traces. For workflows that handle personal or confidential data, set **Experiment** to a path in a folder you control. Alternatively, create the experiment first and set its permissions before you turn on the export.
+* n8n 中有一个 [Databricks OAuth2 凭据](/integrations/builtin/credentials/databricks/#supported-authentication-methods)，带服务主体或用户登录。服务主体必须是工作区成员，并拥有 **Workspace access** 权限。
+* 对接收追踪数据的实验拥有 **CAN EDIT** 权限。**CAN READ** 不够：导出会失败，返回一个 `403`，提示该身份没有编辑实验的权限。
+* 对于节点在 `/Shared` 下创建的默认实验，无需额外授权。Databricks 默认给所有工作区用户对 `/Shared` 文件夹中对象的 **CAN MANAGE** 权限，因此该身份可以创建实验并写入。同样的默认设置也意味着每个工作区用户都能打开和删除这些追踪数据。对于处理个人或机密数据的工作流，请把 **Experiment** 设为受你控制的文件夹中的路径。或者，先创建实验并设置好权限，再开启导出。
 
-Permission changes take a minute or more to reach the trace service. A run right after a change can still use the old permissions.
+权限变更需要一分钟或更久才会同步到追踪服务。变更后紧接着的一次运行可能仍使用旧权限。
 
-## Set up the node
+## 设置节点
 
-1. Add a **Databricks AI Agent** node to your workflow, for example after a [Chat Trigger](/integrations/builtin/core-nodes/n8n-nodes-langchain-chattrigger/) node.
-2. Select the **+** on the **Chat Model** connector and add a chat model, such as the [Databricks Chat Model](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatdatabricks/) node. Add memory, tools, and an output parser the same way you would for the [AI Agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/) node. The [Databricks Vector Store](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-vectorstoredatabricks/) node and the [Databricks Genie One MCP server](/integrations/builtin/cluster-nodes/sub-nodes/n8n-mcp-registry-databricksgenie/) both work as tools.
-3. Set **Source for Prompt (User Message)** and the [node options](#node-options).
-4. To export traces, select a Databricks OAuth2 credential under **Credential to connect with** and turn on **Export Traces to MLflow**.
-5. In **Experiment**, leave the name empty to let the node create an experiment for the workflow, or enter the path or ID of an existing experiment. Refer to [Node parameters](#node-parameters).
-6. Run the workflow. In Databricks, open **Experiments** in the sidebar, select the experiment, then the **Traces** tab. Each run of the agent appears as one trace with a preview of the question and the answer.
+1. 在工作流中添加一个 **Databricks AI Agent** 节点，例如放在 [Chat Trigger](/integrations/builtin/core-nodes/n8n-nodes-langchain-chattrigger/) 节点之后。
+2. 点击 **Chat Model** 连接点上的 **+**，添加一个聊天模型，例如 [Databricks Chat Model](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatdatabricks/) 节点。然后像为 [AI Agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/) 节点那样添加记忆、工具和输出解析器。[Databricks Vector Store](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-vectorstoredatabricks/) 节点和 [Databricks Genie One MCP server](/integrations/builtin/cluster-nodes/sub-nodes/n8n-mcp-registry-databricksgenie/) 都可以充当工具。
+3. 设置 **Source for Prompt (User Message)** 和[节点选项](#节点选项)。
+4. 要导出追踪，在 **Credential to connect with** 下选择一个 Databricks OAuth2 凭据，并打开 **Export Traces to MLflow**。
+5. 在 **Experiment** 中，留空名称让节点为该工作流自动创建一个实验，或输入现有实验的路径或 ID。参见[节点参数](#节点参数)。
+6. 运行工作流。在 Databricks 中，从侧边栏打开 **Experiments**，选择该实验，再进入 **Traces** 标签页。智能体的每次运行都会显示为一条追踪，带问题和答案的预览。
 
-## Node parameters
+## 节点参数
 
-* **Source for Prompt (User Message)**: Where the user message comes from: **Connected Chat Trigger Node** or **Define below**. Works like the same field on the [AI Agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/) node. The node doesn't offer the **Connected Guardrails Node** source.
-* **Require Specific Output Format**: Turn on to connect an output parser sub-node that shapes the agent's output.
-* **Enable Fallback Model**: Turn on to connect a second chat model that the agent uses when the main model fails.
-* **Export Traces to MLflow**: Whether to send each run to MLflow Tracing in the workspace of the credential selected on this node. Turned off by default.
-* **Experiment**: Where the traces are stored. Shown when **Export Traces to MLflow** is on.
-  * **By Name**: The experiment path, for example `/Shared/my-agent-traces`. The node creates the experiment if it doesn't exist. Leave the field empty to use `/Shared/n8n-workflows-<workflow-id>`, one experiment for each workflow.
-  * **By ID**: The numeric ID of an existing experiment, as shown in its URL in Databricks. An ID that doesn't exist doesn't fail the run: the agent answers, and the export fails afterwards with a warning in the n8n log.
+* **Source for Prompt (User Message)**：用户消息的来源：**Connected Chat Trigger Node** 或 **Define below**。其行为与 [AI Agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/) 节点上的同名字段一致。该节点不提供 **Connected Guardrails Node** 来源。
+* **Require Specific Output Format**：打开后可连接一个输出解析器子节点来塑造智能体的输出。
+* **Enable Fallback Model**：打开后可连接第二个聊天模型，在主模型失败时由智能体改用它。
+* **Export Traces to MLflow**：是否把每次运行发送到此节点所选凭据所属工作区的 MLflow Tracing。默认关闭。
+* **Experiment**：追踪数据的存放位置。在 **Export Traces to MLflow** 打开时显示。
+  * **By Name**：实验路径，例如 `/Shared/my-agent-traces`。实验不存在时节点会自动创建。留空则使用 `/Shared/n8n-workflows-<workflow-id>`，每个工作流一个实验。
+  * **By ID**：现有实验的数字 ID，即它在 Databricks 中 URL 显示的 ID。不存在的 ID 不会让运行失败：智能体照常回答，随后导出失败并在 n8n 日志中留下警告。
 
-## Node options
+## 节点选项
 
-The options are the ones of the AI Agent node. Refer to [Tools Agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/tools-agent/) for **System Message**, **Max Iterations** (default `10`), **Return Intermediate Steps**, **Automatically Passthrough Binary Images**, **Tracing Metadata**, and **Enable Streaming**. Two more options:
+这些选项与 AI Agent 节点的选项相同。**System Message**、**Max Iterations**（默认 `10`）、**Return Intermediate Steps**、**Automatically Passthrough Binary Images**、**Tracing Metadata** 和 **Enable Streaming** 的说明参见 [Tools Agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/tools-agent/)。另外两个选项：
 
-* **Automatically Passthrough Binary PDFs**: Whether to pass binary PDF documents from the input to the model as part of the message. Turned off by default. Use it with a model that accepts PDF input.
-* **Batch Processing**: **Batch Size** sets how many input items the agent processes at once (default `1`), and **Delay Between Batches** waits the given number of milliseconds between batches (default `0`). Use it to stay under the rate limit of a pay-per-token model service.
+* **Automatically Passthrough Binary PDFs**：是否把输入中的二进制 PDF 文档作为消息的一部分传给模型。默认关闭。需搭配接受 PDF 输入的模型使用。
+* **Batch Processing**：**Batch Size** 设置智能体一次处理多少个输入条目（默认 `1`），**Delay Between Batches** 设置批与批之间等待的毫秒数（默认 `0`）。用它来避免超过按 token 计费的模型服务的速率限制。
 
-## What the node exports
+## 节点导出的内容 <a id="what-the-node-exports"></a>
 
-Each item the node processes becomes one trace. A trace holds a tree of spans:
+节点处理的每个条目都成为一条追踪。一条追踪包含一棵 span 树：
 
-* The agent run at the top, with the user message as input and the final answer as output.
-* One span for each model call, with the full message list sent to the model and its completion in OpenAI format. The message list includes the system message, the conversation history loaded from memory, and any images or PDFs passed to the model as base64. The span also records tool calls and the token usage of the call.
-* One span for each tool call, with the arguments and the result. A vector store tool's span shows the documents it returned.
-* One span for each retriever call, when a tool such as the Vector Store Question Answer Tool queries a vector store through a retriever.
+* 顶层是智能体运行本身，输入为用户消息，输出为最终答案。
+* 每次模型调用一个 span，包含发送给模型的完整消息列表和它的 OpenAI 格式补全。消息列表包括系统消息、从记忆加载的会话历史，以及作为 base64 传给模型的图像或 PDF。该 span 还记录工具调用和这次调用的 token 用量。
+* 每次工具调用一个 span，包含参数和结果。向量存储工具的 span 会展示它返回的文档。
+* 每次检索器调用一个 span，出现在 Vector Store Question Answer Tool 这类工具通过检索器查询向量存储时。
 
-Every span carries its start and end time. The trace itself carries:
+每个 span 都带有开始和结束时间。追踪本身携带：
 
-* `client_request_id`: the n8n execution ID, so a trace in the workspace maps back to one execution in n8n.
-* The tags `n8n.source` (`n8n`), `n8n.workflowId`, and `n8n.node` (the node's name).
-* A request preview and a response preview, the first 1,000 characters of the question and the answer, shown as the two columns of the trace list.
-* The total token usage of the run, so the trace list shows cost per run without opening a span.
-* A state: `OK`, or `ERROR` when the run failed. A failed model call makes the trace `ERROR` with the Databricks error message on the model span. A tool that throws is recorded as an `ERROR` tool span, while the trace stays `OK` when the agent recovers and answers.
+* `client_request_id`：n8n 执行 ID，因此工作区里的一条追踪可以对应回 n8n 中的一次执行。
+* 标签 `n8n.source`（`n8n`）、`n8n.workflowId` 和 `n8n.node`（节点名称）。
+* 请求预览和响应预览，即问题和答案的前 1,000 个字符，显示为追踪列表的两列。
+* 整次运行的总 token 用量，因此追踪列表无需点开 span 就能显示每次运行的成本。
+* 一个状态：`OK`，运行失败时为 `ERROR`。模型调用失败会把追踪标记为 `ERROR`，并把 Databricks 错误消息放在模型 span 上。抛异常的工具会被记录为 `ERROR` 工具 span，而智能体恢复并完成回答时，追踪仍是 `OK`。
 
-Streaming runs export the same spans, with end times and token counts filled in. When you cancel a run, the export stops with it. The experiment then shows no trace for the run, or a trace without spans. Either way, n8n logs an export failure. A model span is named `ChatOpenAI` rather than after the model service, because the Databricks Chat Model node calls the gateway through an OpenAI-compatible client.
+流式运行的导出内容相同，只是补齐了结束时间和 token 数。取消运行时，导出也随之停止。此时实验中该次运行要么没有追踪，要么只有一条不带 span 的追踪。无论哪种情况，n8n 都会记录一次导出失败。模型 span 被命名为 `ChatOpenAI` 而不是以模型服务命名，因为 Databricks Chat Model 节点是通过 OpenAI 兼容客户端调用网关的。
 
 :::caution
-**Traces contain your data**
+**追踪数据包含你的数据**
 
-Trace export sends the real prompts, including the system message and memory, model outputs, tool results, and retrieved documents of every run to the Databricks workspace of the selected credential. Inside spans, n8n redacts well-known token formats and labeled secrets such as `password=...`, and nothing else. The question and answer previews shown in the trace list aren't redacted. The export is off by default, and the data goes only to your own workspace, never to n8n or a third party. Agree the setting with your security team before you turn it on for workflows that handle personal or confidential data.
+追踪导出会把每次运行的真实提示词（包括系统消息和记忆）、模型输出、工具结果和检索到的文档，发送到所选凭据所属的 Databricks 工作区。在 span 内部，n8n 只对已知的令牌格式和带有标签的机密（如 `password=...`）做脱敏处理，其余内容一律原样发送。追踪列表中显示的问题和答案预览不做脱敏。导出默认关闭，而且数据只发送到你自己的工作区，绝不会发给 n8n 或第三方。对于处理个人或机密数据的工作流，开启之前请先与你的安全团队达成一致。
 :::
 
-## How export failures behave
+## 导出失败时的行为
 
-Trace export is observability, so it never changes the result of a run:
+追踪导出属于可观测性功能，因此永远不会改变运行的结果：
 
-* When the node can't prepare the export, because the credential doesn't work, the experiment lookup fails, or the identity lacks permission, the agent still runs and answers. n8n writes `Databricks AI Agent: could not prepare MLflow trace export` with the reason to its log.
-* When the trace write fails after the run, the run's output stands and n8n logs `Databricks AI Agent: MLflow trace export failed` with the Databricks error. The warning appears in the n8n server log only, not in the execution.
-* A partial export is possible: Databricks can register the trace but reject the upload of its spans. The trace then appears in the list without spans.
-* The one hard failure is a missing credential. With **Export Traces to MLflow** on and no credential selected, the node fails before any model call with `Select a Databricks credential to export traces to MLflow`.
+* 当节点无法准备导出（凭据不可用、实验查找失败，或身份缺少权限）时，智能体仍会运行并回答。n8n 会把 `Databricks AI Agent: could not prepare MLflow trace export` 连同原因写入日志。
+* 当运行结束后写入追踪失败时，运行结果不受影响，n8n 会记录 `Databricks AI Agent: MLflow trace export failed` 并附带 Databricks 错误。该警告只出现在 n8n 服务器日志中，不会出现在执行结果里。
+* 可能出现部分导出：Databricks 注册了追踪，但拒绝了 span 的上传。此时追踪会出现在列表里，但没有 span。
+* 唯一会让运行硬性失败的是缺少凭据。在 **Export Traces to MLflow** 开启且未选择凭据时，节点会在任何模型调用之前失败，报错 `Select a Databricks credential to export traces to MLflow`。
 
-The export makes three calls for each trace: it registers the trace in the experiment, requests a signed upload URL, and uploads the spans to that URL. The upload URL carries its own short-lived credential, so the workspace token is never sent to it.
+每条追踪的导出包含三次调用：在实验中注册追踪、请求一个签名上传 URL，然后把 span 上传到该 URL。上传 URL 自带一个短期有效的凭据，因此工作区令牌永远不会发送给它。
 
-## Related resources
+## 相关资源
 
-* [AI Agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/) and [Tools Agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/tools-agent/) for the agent's options and common issues
+* [AI Agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/) 和 [Tools Agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/tools-agent/)：智能体的选项与常见问题
 * [Databricks Chat Model](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatdatabricks/)
-* [Databricks Vector Store](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-vectorstoredatabricks/), including a [worked example](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-vectorstoredatabricks/#example-answer-questions-from-a-databricks-index-with-an-ai-agent) of an agent that answers from a Databricks index
+* [Databricks Vector Store](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-vectorstoredatabricks/)，其中包括一个智能体从 Databricks 索引回答问题的[完整示例](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-vectorstoredatabricks/#example-answer-questions-from-a-databricks-index-with-an-ai-agent)
 * [Embeddings Databricks](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-embeddingsdatabricks/)
 * [Databricks Genie One MCP server](/integrations/builtin/cluster-nodes/sub-nodes/n8n-mcp-registry-databricksgenie/)
-* [Databricks credentials](/integrations/builtin/credentials/databricks/)
-* Migrating from the community package: refer to [Migrate from the n8n-nodes-databricks community package](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-vectorstoredatabricks/migrate-from-the-community-package/)
-* [MLflow Tracing](https://docs.databricks.com/aws/en/mlflow3/genai/tracing/) and [MLflow experiment permissions](https://docs.databricks.com/aws/en/security/auth/access-control/#mlflow-experiment-acls) in the Databricks documentation
+* [Databricks 凭据](/integrations/builtin/credentials/databricks/)
+* 从社区包迁移：参见 [Migrate from the n8n-nodes-databricks community package](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-vectorstoredatabricks/migrate-from-the-community-package/)
+* Databricks 文档中的 [MLflow Tracing](https://docs.databricks.com/aws/en/mlflow3/genai/tracing/) 和 [MLflow 实验权限](https://docs.databricks.com/aws/en/security/auth/access-control/#mlflow-experiment-acls)
 
-View n8n's [Advanced AI](/build/integrate-ai/) documentation.
+查看 n8n 的 [Advanced AI](/build/integrate-ai/) 文档。
 
-## Common issues
+## 常见问题
 
 ### Select a Databricks credential to export traces to MLflow
 
-**Export Traces to MLflow** is on, but the node has no credential. Select a Databricks OAuth2 credential under **Credential to connect with**, or turn the option off.
+**Export Traces to MLflow** 已开启，但节点上没有凭据。请在 **Credential to connect with** 下选择一个 Databricks OAuth2 凭据，或关闭该选项。
 
-### No traces appear in the experiment
+### 实验中没有出现追踪数据
 
-The run succeeded but the experiment stays empty. Check the n8n server log for a line that starts with `Databricks AI Agent:`. It names the cause: a `403` means the identity lacks **CAN EDIT** on the experiment, a `404` with `RESOURCE_DOES_NOT_EXIST` means the **By ID** experiment doesn't exist, and a token error means the credential can't reach the workspace. After granting a permission, wait a minute before you run again.
+运行成功，但实验仍是空的。检查 n8n 服务器日志中是否有以 `Databricks AI Agent:` 开头的行。它会指出原因：`403` 表示该身份缺少对实验的 **CAN EDIT** 权限；`404` 加 `RESOURCE_DOES_NOT_EXIST` 表示 **By ID** 指定的实验不存在；令牌错误表示凭据无法访问工作区。授予权限后，等一分钟再重新运行。
 
-### A trace has no spans
+### 追踪数据缺少 span
 
-Databricks registered the trace but rejected the span upload, so the trace list shows the run without its tree. Check the n8n server log for the upload error and the identity's **CAN EDIT** permission on the experiment.
+Databricks 注册了追踪但拒绝了 span 上传，因此追踪列表里该次运行没有 span 树。检查 n8n 服务器日志中的上传错误，以及该身份对实验的 **CAN EDIT** 权限。
 
-### Agent issues
+### 智能体问题
 
-For problems with the agent itself, such as a model that doesn't call tools or hits a rate limit, refer to [Choose a model for agents](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatdatabricks/#choose-a-model-for-agents) on the Databricks Chat Model page and the AI Agent [common issues](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/common-issues/).
+智能体本身的问题（例如模型不调用工具或触发速率限制），参见 Databricks Chat Model 页面的 [Choose a model for agents](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatdatabricks/#choose-a-model-for-agents) 和 AI Agent 的[常见问题](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/common-issues/)。
 
-[^1]: AI agents are artificial intelligence systems capable of responding to requests, making decisions, and performing real-world tasks for users. They use large language models (LLMs) to interpret user input and make decisions about how to best process requests using the information and resources they have available.
+[^1]: AI 智能体是能够响应用户请求、做出决策并执行现实任务的人工智能系统。它们使用大语言模型（LLM）解读用户输入，并根据手头的信息和资源决定如何最好地处理请求。
 
-[^2]: In an AI context, a tool is an add-on resource that the AI can refer to for specific information or functionality when responding to a request. The AI model can use a tool to interact with external systems or complete specific, focused tasks.
-
+[^2]: 在 AI 语境中，工具是 AI 在响应请求时可以调用的附加资源，用于获取特定信息或功能。AI 模型可以用工具与外部系统交互，或完成特定、聚焦的任务。

@@ -3,25 +3,25 @@ title: "X (Formerly Twitter)"
 ---
 
 
-Learn how to use the X (Formerly Twitter) node in n8n. Follow technical documentation to integrate X (Formerly Twitter) node into your workflows.
+了解如何在 n8n 中使用 X (Formerly Twitter) 节点。参考技术文档，把 X (Formerly Twitter) 节点集成到你的工作流中。
 
-Use the X node to automate work in X and integrate X with other applications. n8n has built-in support for a wide range of X features, including creating direct messages and deleting, searching, liking, and retweeting a tweet.
+用 X 节点自动化 X 中的工作，并把 X 与其他应用集成。n8n 内置支持丰富的 X 功能，包括创建私信，以及删除、搜索、点赞和转发（retweet）推文（tweet）。
 
-On this page, you'll find a list of operations the X node supports and links to more resources.
+本页列出 X 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [X credentials](/integrations/builtin/credentials/twitter/) for guidance on setting up authentication.
+身份验证的设置指引参见 [X 凭据](/integrations/builtin/credentials/twitter/)。
 :::
 
 :::note
-**This node can be used as an AI tool**
+**此节点可用作 AI 工具**
 
-This node can be used to enhance the capabilities of an AI agent. When used in this way, many parameters can be set automatically, or with information directed by AI - find out more in the [AI tool parameters documentation](/build/integrate-ai/ai-examples/use-ai-for-parameters/).
+此节点可用于增强 AI 智能体的能力。以这种方式使用时，许多参数可以自动设置，或根据 AI 提供的信息设置——更多信息参见 [AI 工具参数文档](/build/integrate-ai/ai-examples/use-ai-for-parameters/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Direct Message
   * Create a direct message
@@ -36,7 +36,6 @@ This node can be used to enhance the capabilities of an AI agent. When used in t
 * List
   * Add a member to a list
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse X (Formerly Twitter) node documentation integration templates](https://n8n.io/integrations/twitter) or [search all templates](https://n8n.io/workflows/)
-
+[浏览 X (Formerly Twitter) 节点的集成模板](https://n8n.io/integrations/twitter)或[搜索全部模板](https://n8n.io/workflows/)

@@ -3,23 +3,23 @@ title: "ConvertKit Trigger"
 ---
 
 
-Learn how to use the ConvertKit Trigger node in n8n. Follow technical documentation to integrate ConvertKit Trigger node into your workflows.
+了解如何在 n8n 中使用 ConvertKit Trigger 节点。参考技术文档，把 ConvertKit Trigger 节点集成到你的工作流中。
 
-[ConvertKit](https://www.convertkit.com/) is a fully featured email marketing platform. Use ConvertKit to build an email list, send email broadcasts, automate sequences, create segments, and build landing pages.
+[ConvertKit](https://www.convertkit.com/) 是一个功能齐全的邮件营销平台。你可以用 ConvertKit 构建邮件列表、发送邮件群发（broadcast）、自动化邮件序列、创建细分受众（segment）并制作落地页。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [ConvertKit credentials documentation](/integrations/builtin/credentials/convertkit/) for authentication information for this node.
+本节点的身份验证信息参见 [ConvertKit 凭据文档](/integrations/builtin/credentials/convertkit/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [ConvertKit Trigger integrations](https://n8n.io/integrations/convertkit-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [ConvertKit Trigger 集成](https://n8n.io/integrations/convertkit-trigger/) 页面。
 :::
 
-## Events <a id="events"></a>
+## 事件 <a id="events"></a>
 
 * Form subscribe
 * Link click
@@ -33,11 +33,10 @@ For usage examples and templates to help you get started, refer to n8n's [Conver
 * Tag add
 * Tag Remove
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-n8n provides an app node for ConvertKit. Refer to the [ConvertKit node documentation](/integrations/builtin/app-nodes/n8n-nodes-base-convertkit/) for more information.
+n8n 为 ConvertKit 提供了应用节点。更多信息参见 [ConvertKit 节点文档](/integrations/builtin/app-nodes/n8n-nodes-base-convertkit/)。
 
-View [example workflows and related content](https://n8n.io/integrations/convertkit-trigger/) on n8n's website.
+在 n8n 网站上查看[示例工作流和相关内容](https://n8n.io/integrations/convertkit-trigger/)。
 
-Refer to [ConvertKit's documentation](https://developers.kit.com/v4#introduction) for details about their API.
-
+ConvertKit API 的详细信息参见 [ConvertKit 的文档](https://developers.kit.com/v4#introduction)。

@@ -3,19 +3,19 @@ title: "Customer.io"
 ---
 
 
-Learn how to use the Customer.io node in n8n. Follow technical documentation to integrate Customer.io node into your workflows.
+了解如何在 n8n 中使用 Customer.io 节点。参考技术文档，把 Customer.io 节点集成到你的工作流中。
 
-Use the Customer.io node to automate work in Customer.io, and integrate Customer.io with other applications. n8n has built-in support for a wide range of Customer.io features, including creating and updating customers, tracking events, and getting campaigns.
+用 Customer.io 节点自动化 Customer.io 中的工作，并把 Customer.io 与其他应用集成。n8n 内置支持丰富的 Customer.io 功能，包括创建和更新客户（customer）、跟踪事件（event），以及获取营销活动（campaign）。
 
-On this page, you'll find a list of operations the Customer.io node supports and links to more resources.
+本页列出 Customer.io 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [Customer.io credentials](/integrations/builtin/credentials/customerio/) for guidance on setting up authentication.
+身份验证的设置指引参见 [Customer.io 凭据](/integrations/builtin/credentials/customerio/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Customer
   * Create/Update a customer.
@@ -31,19 +31,18 @@ Refer to [Customer.io credentials](/integrations/builtin/credentials/customerio/
   * Add Customer
   * Remove Customer
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Customer.io node documentation integration templates](https://n8n.io/integrations/customerio) or [search all templates](https://n8n.io/workflows/)
+[浏览 Customer.io 节点的集成模板](https://n8n.io/integrations/customerio)或[搜索全部模板](https://n8n.io/workflows/)
 
-### What to do if your operation isn't supported <a id="what-to-do-if-your-operation-isnt-supported"></a>
+### 如果所需操作不受支持 <a id="what-to-do-if-your-operation-isnt-supported"></a>
 
-If this node doesn't support the operation you want to do, you can use the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to call the service's API.
+如果此节点不支持你想执行的操作，可以使用 [HTTP Request 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)调用该服务的 API。
 
-You can use the credential you created for this service in the HTTP Request node:
+你可以在 HTTP Request 节点中使用为该服务创建的凭据：
 
-1. In the HTTP Request node, select **Authentication** > **Predefined Credential Type**.
-2. Select the service you want to connect to.
-3. Select your credential.
+1. 在 HTTP Request 节点中，选择 **Authentication** > **Predefined Credential Type**。
+2. 选择你要连接的服务。
+3. 选择你的凭据。
 
-Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) for more information.
-
+更多信息参见[自定义 API 操作](/integrations/builtin/custom-api-actions-for-existing-nodes/)。

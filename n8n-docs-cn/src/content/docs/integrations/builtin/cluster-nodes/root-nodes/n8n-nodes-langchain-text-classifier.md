@@ -2,41 +2,40 @@
 title: "Text Classifier"
 ---
 
+了解如何在 n8n 中使用 Text Classifier 节点。参考技术文档，把 Text Classifier 节点集成到你的工作流中。
 
-Learn how to use the Text Classifier node in n8n. Follow technical documentation to integrate Text Classifier node into your workflows.
+用 Text Classifier 节点对传入数据做分类。节点把每个条目交给模型，由模型把它归入你在 **Categories** 参数中定义的一个或多个类别。
 
-Use the Text Classifier node to classify (categorize) incoming data. The node passes each item to the model, which assigns it to one or more of the categories you define in the **Categories** parameter.
+本页列出 Text Classifier 节点的节点参数，并提供更多资源的链接。
 
-On this page, you'll find the node parameters for the Text Classifier node, and links to more resources.
+## 节点参数 <a id="node-parameters"></a>
 
-## Node parameters <a id="node-parameters"></a>
+* **Input Prompt**：定义要分类的输入。通常是一个引用输入条目某字段的表达式。例如，如果输入来自聊天触发器，可以用 `{{ $json.chatInput }}`。默认引用 `text` 字段。
+* **Categories**：添加要把输入分类到的类别。每个类别有名称和描述。用描述告诉模型这个类别的含义——含义不明显时这一步很重要。类别数量不限。
 
-* **Input Prompt** defines the input to classify. This is usually an expression that references a field from the input items. For example, this could be `{{ $json.chatInput }}` if the input is a chat trigger. By default it references the `text` field.
-* **Categories**: Add the categories that you want to classify your input as. Categories have a name and a description. Use the description to tell the model what the category means. This is important if the meaning isn't obvious. You can add as many categories as you like.
+## 节点选项 <a id="node-options"></a>
 
-## Node options <a id="node-options"></a>
+* **Allow Multiple Classes To Be True**：你可以配置分类器每个条目只输出一个类别（关闭），或允许模型选出多个类别（打开）。
+* **When No Clear Match**：定义模型找不到合适匹配时该怎么处理。有两个选项：
+  * **Discard Item**（默认）：节点没有检测到任何类别时，丢弃该条目。
+  * **Output on Extra, 'Other' Branch**：创建一个名为 **Other** 的独立输出分支。节点没有检测到任何类别时，把条目输出到这个分支。
+* **Include Confidence Scores**：把模型对每个类别的评分加入输出。该选项默认关闭，关闭时输出不变。节点把评分放在一个 `classification` 对象里，详见[置信度分数](#置信度分数)。
+* **System Prompt Template**：用此选项更改分类所用的系统提示词。它使用 `{categories}` 占位符来代入类别。
+* **Enable Auto-Fixing**：启用后，节点会自动修正模型输出，确保其符合预期格式。做法是把 schema 解析错误发回给 LLM，让它自行修复。
 
-* **Allow Multiple Classes To Be True**: You can configure the classifier to always output a single class per item (turned off), or allow the model to select multiple classes (turned on).
-* **When No Clear Match**: Define what happens if the model can't find a good match for an item. There are two options:
-  * **Discard Item** (the default): If the node doesn't detect any of the categories, it drops the item.
-  * **Output on Extra, 'Other' Branch**: Creates a separate output branch called **Other**. When the node doesn't detect any of the categories, it outputs items in this branch.
-* **Include Confidence Scores**: Add the model's score for each category to the output. The option is off by default, and the output doesn't change while it's off. The node reports the scores in a `classification` object, described in [Confidence scores](#confidence-scores).
-* **System Prompt Template**: Use this option to change the system prompt that's used for the classification. It uses the `{categories}` placeholder for the categories.
-* **Enable Auto-Fixing**: When enabled, the node automatically fixes model outputs to ensure they match the expected format. Do this by sending the schema parsing error to the LLM and asking it to fix it.
-
-## Confidence scores
+## 置信度分数
 
 :::note
-**Feature availability**
+**功能可用性**
 
-The Text Classifier node's **Include Confidence Scores** option is available from n8n 2.45.0. Every version of the node has the option, so a node you already built gets it when you upgrade n8n.
+Text Classifier 节点的 **Include Confidence Scores** 选项从 n8n 2.45.0 起可用。节点的每个版本都带这个选项，因此已建好的节点在升级 n8n 后即可使用。
 :::
 
-Turn on **Include Confidence Scores** to see how strongly the model matched each item. Each routed item keeps its own fields and gains a `classification` object:
+打开 **Include Confidence Scores**，可以查看模型匹配每个条目的强弱程度。每个被路由的条目保留自己的字段，并获得一个 `classification` 对象：
 
-* `category`: the category branch the item went to.
-* `confidence`: the model's score for that category, from 0.0 to 1.0. The node leaves the field out when the model gives no score it can read as a number.
-* `scores`: the model's score for each category you defined, including the ones the item didn't match. The node leaves out a category it can't read, and leaves out `scores` itself when no category has a score.
+* `category`：条目被路由到的类别分支。
+* `confidence`：模型对该类别的评分，取值 0.0 到 1.0。如果模型给出的评分无法被读成数字，节点会省略该字段。
+* `scores`：模型对你定义的每个类别的评分，包括条目未匹配的类别。无法读取的类别会被省略；如果没有任何类别带评分，`scores` 本身也会被省略。
 
 ```json
 {
@@ -52,15 +51,14 @@ Turn on **Include Confidence Scores** to see how strongly the model matched each
 }
 ```
 
-When an item matches more than one category, each copy carries the confidence for its own branch. If you set **When No Clear Match** to **Output on Extra, 'Other' Branch**, items on that branch get a `category` of `Other`. There, `confidence` runs the other way: 1.0 means no category fit the item, and 0.0 means one of them did. The `scores` map covers the categories you defined, so it has no entry for **Other**.
+当一个条目匹配多个类别时，每个副本都带有自己分支的置信度。如果你把 **When No Clear Match** 设为 **Output on Extra, 'Other' Branch**，该分支上的条目会得到 `category` 为 `Other`。在这里 `confidence` 的含义是反过来的：1.0 表示没有任何类别匹配该条目，0.0 表示有类别匹配。`scores` 只覆盖你定义的类别，因此不包含 **Other** 的条目。
 
-The scores are estimates from the model, not measured probabilities. They can change between runs and between models. To find weak classifications, compare the categories in `scores` against each other, which is steadier than a fixed cutoff. If you do filter on a fixed value, check that the field exists first. Set the value from your own data, and check it again after you change the model.
+这些评分是模型的估计值，不是实测概率。它们可能因运行和模型而变化。要找出较弱分类结果，可以比较 `scores` 里各类别之间的相对值，这比用固定阈值更稳妥。如果你确实要按固定值过滤，请先检查字段是否存在。阈值应基于你自己的数据设定，更换模型后要重新校验。
 
-The option also adds the scores to the format the model must return, so each item costs more tokens and the model's answers can change. Test your workflow again after you turn the option on.
+该选项还会把评分加入模型必须返回的格式中，因此每个条目会消耗更多 token，模型的回答也可能变化。打开该选项后请重新测试你的工作流。
 
-The node writes `classification` over a field of the same name on the incoming item. If you name one of your categories `confidence`, the node stops with the error `The category name "confidence" is reserved when confidence scores are on`. Rename the category, or turn off **Include Confidence Scores**.
+节点会把 `classification` 写到传入条目的同名字段上（覆盖原值）。如果你把某个类别命名为 `confidence`，节点会报错停止：`The category name "confidence" is reserved when confidence scores are on`。请重命名该类别，或关闭 **Include Confidence Scores**。
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-View n8n's [Advanced AI](/build/integrate-ai/) documentation.
-
+查看 n8n 的 [Advanced AI](/build/integrate-ai/) 文档。

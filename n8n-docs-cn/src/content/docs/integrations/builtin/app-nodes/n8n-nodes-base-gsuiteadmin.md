@@ -3,25 +3,25 @@ title: "Google Workspace Admin"
 ---
 
 
-Learn how to use the Google Workspace Admin node in n8n. Follow technical documentation to integrate Google Workspace Admin node into your workflows.
+了解如何在 n8n 中使用 Google Workspace Admin 节点。参考技术文档，把 Google Workspace Admin 节点集成到你的工作流中。
 
-Use the Google Workspace Admin node to automate work in Google Workspace Admin, and integrate Google Workspace Admin with other applications. n8n has built-in support for a wide range of Google Workspace Admin features, including creating, updating, deleting, and getting users, groups, and ChromeOS devices.
+用 Google Workspace Admin 节点自动化 Google Workspace Admin 中的工作，并把 Google Workspace Admin 与其他应用集成。n8n 内置支持丰富的 Google Workspace Admin 功能，包括创建、更新、删除和获取用户（user）、群组（group）和 ChromeOS 设备。
 
-On this page, you'll find a list of operations the Google Workspace Admin node supports and links to more resources.
+本页列出 Google Workspace Admin 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [Google credentials](/integrations/builtin/credentials/google/) for guidance on setting up authentication.
+身份验证的设置指引参见 [Google 凭据](/integrations/builtin/credentials/google/)。
 :::
 
 :::note
-**This node can be used as an AI tool**
+**此节点可用作 AI 工具**
 
-This node can be used to enhance the capabilities of an AI agent. When used in this way, many parameters can be set automatically, or with information directed by AI - find out more in the [AI tool parameters documentation](/build/integrate-ai/ai-examples/use-ai-for-parameters/).
+此节点可用于增强 AI 智能体的能力。以这种方式使用时，许多参数可以自动设置，或根据 AI 提供的信息设置——更多信息参见 [AI 工具参数文档](/build/integrate-ai/ai-examples/use-ai-for-parameters/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * ChromeOS Device
   * Get a ChromeOS device
@@ -43,20 +43,19 @@ This node can be used to enhance the capabilities of an AI agent. When used in t
   * Remove a user from a group
   * Update a user
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Google Workspace Admin node documentation integration templates](https://n8n.io/integrations/google-workspace-admin) or [search all templates](https://n8n.io/workflows/)
+[浏览 Google Workspace Admin 节点的集成模板](https://n8n.io/integrations/google-workspace-admin)或[搜索全部模板](https://n8n.io/workflows/)
 
-## How to control which custom fields to fetch for a user <a id="how-to-control-which-custom-fields-to-fetch-for-a-user"></a>
+## 如何控制获取用户时要提取哪些自定义字段 <a id="how-to-control-which-custom-fields-to-fetch-for-a-user"></a>
 
-There are three different ways to control which custom fields to retrieve when getting a user's information. Use the **Custom Fields** parameter to select one of the following:
+获取用户信息时，有三种不同的方式来控制要提取哪些自定义字段。使用 **Custom Fields** 参数选择以下选项之一：
 
-* **Don't Include**: Doesn't include any custom fields.
-* **Custom**: Includes the custom fields from schemas in **Custom Schema Names or IDs**.
-* **Include All**: Include all the fields associated with the user.
+* **Don't Include**：不包含任何自定义字段。
+* **Custom**：包含 **Custom Schema Names or IDs** 中各 schema 的自定义字段。
+* **Include All**：包含与该用户关联的所有字段。
 
-To include custom fields, follow these steps:
+要包含自定义字段，请按以下步骤操作：
 
-1. Select **Custom** from the **Custom Fields** dropdown list.
-2. Select the schema names you want to include in the **Custom Schema Names or IDs** dropdown list.
-
+1. 从 **Custom Fields** 下拉列表中选择 **Custom**。
+2. 在 **Custom Schema Names or IDs** 下拉列表中选择要包含的 schema 名称。

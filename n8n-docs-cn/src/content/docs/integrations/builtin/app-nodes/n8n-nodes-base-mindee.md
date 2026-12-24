@@ -3,91 +3,90 @@ title: "Mindee"
 ---
 
 
-Learn how to use the Mindee node in n8n. Follow technical documentation to integrate Mindee node into your workflows.
+了解如何在 n8n 中使用 Mindee 节点。参考技术文档，把 Mindee 节点集成到你的工作流中。
 
-Use the Mindee node to automate work in Mindee, and integrate Mindee with other applications. n8n has built-in support for a wide range of Mindee features, including data extraction, document classification, and raw text extraction.
+用 Mindee 节点自动化 Mindee 中的工作，并把 Mindee 与其他应用集成。n8n 内置支持广泛的 Mindee 功能，包括数据提取、文档分类和原始文本提取。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [Mindee credentials](/integrations/builtin/credentials/mindee/) for guidance on setting up authentication.
+身份验证的设置指引参见 [Mindee 凭据](/integrations/builtin/credentials/mindee/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
-All operations use one of your Mindee models. You must create a model on the Mindee platform before using it in n8n.
+所有操作都使用你在 Mindee 上创建的某个模型。在 n8n 中使用模型之前，必须先在 Mindee 平台上创建它。
 
-Parameters common to all operations:
+所有操作共有的参数：
 
-* **Document Source**: The file to process. It can be a binary file or a URL:
-  * **Input Data Field Name**: Select the field containing the file data, from the previous node.
-  * **Document URL**: Enter the URL of the document. It must use HTTPS.
-* **Model ID**: Select a model from the list or enter a custom model ID.
+* **Document Source**：要处理的文件，可以是二进制文件或 URL：
+  * **Input Data Field Name**：从上一个节点中选择包含文件数据的字段。
+  * **Document URL**：输入文档的 URL，必须使用 HTTPS。
+* **Model ID**：从列表中选择一个模型，或输入自定义模型 ID。
 
-Options common to all operations:
+所有操作共有的选项：
 
-* **Polling Timeout (Seconds)**: How long to wait for Mindee to finish processing the document. It defaults to 180 seconds. The minimum is 5 seconds.
+* **Polling Timeout (Seconds)**：等待 Mindee 完成文档处理的最长时间。默认 180 秒，最小 5 秒。
 
-### Data Extraction
+### 数据提取（Data Extraction）
 
-Extract data from documents using any Mindee extraction model. You can use a model created either from a template or from scratch.
+使用任意 Mindee 提取模型从文档中提取数据。可以使用基于模板创建的模型，也可以使用从零创建的模型。
 
-The returned fields depend on the model. Refer to your Data Schema for the fields and their types.
+返回的字段取决于模型。字段及其类型参见你的 Data Schema。
 
-**Data Extraction** options:
+**Data Extraction** 的选项：
 
-* **Enable Confidence Scores**: Improve extraction precision and accuracy. Add a confidence score to each extracted field.
-* **Enable Polygons (Location Data)**: Add the polygon coordinates of each extracted field to the response.
-* **Enable RAG**: Enhance extraction accuracy with Retrieval-Augmented Generation using your own documents.
-* **Enable Raw Text**: Extract the raw text of the document.
+* **Enable Confidence Scores**：提高提取的精度与准确性。为每个提取出的字段附加置信度分数。
+* **Enable Polygons (Location Data)**：把每个提取字段的边界框坐标加到响应中。
+* **Enable RAG**：使用你自己的文档，通过检索增强生成（RAG）提升提取准确性。
+* **Enable Raw Text**：提取文档的原始文本。
 
-Each option defaults to **Use Model Default**, which uses the setting on your Mindee model. Choose **Enabled** or **Disabled** to override it for this node.
+每个选项默认为 **Use Model Default**，即沿用你的 Mindee 模型上的设置。选择 **Enabled** 或 **Disabled** 可以为此节点覆盖该默认值。
 
-Some options may consume additional credits. Check the model's [Credit Cost](https://docs.mindee.com/models/pricing) page on the platform.
+部分选项可能会消耗额外的额度。费用情况请查看平台上的模型 [Credit Cost](https://docs.mindee.com/models/pricing) 页面。
 
-### Document Classification
+### 文档分类（Document Classification）
 
-Attribute a class to a given document.
+为给定文档归入一个类别。
 
-Each file processed will return a single class.
+每处理一个文件都会返回一个类别。
 
-### Document Crop Operation
+### 文档裁剪操作（Document Crop Operation）
 
-Identify the borders of documents on each page and match each document to a category.
+识别每页中各个文档的边界，并把每个文档匹配到一个类别。
 
-Each document identified contains its class, coordinates and 0-based page number.
+识别出的每个文档都包含其类别、坐标和从 0 开始的页码。
 
-### Document Split Operation
+### 文档拆分操作（Document Split Operation）
 
-Split a multi-page source file into separate documents and associate a class to each one.
+把多页的源文件拆分成独立的文档，并为每个文档关联一个类别。
 
-Each document identified contains its class and 0-based page range. The first number is the first page, the second is the last page.
+识别出的每个文档都包含其类别和从 0 开始的页码范围。第一个数字是起始页，第二个数字是最后一页。
 
-### Document Raw Text Reading (OCR)
+### 文档原始文本读取（OCR）
 
-Extract the raw text from each page of a document using OCR.
+使用 OCR 从文档的每一页提取原始文本。
 
-## Using Mindee V1
+## 使用 Mindee V1
 
 :::caution
-It's [no longer possible](https://docs.mindee.com/v1/get-started/setup-your-account) to create new Mindee V1 accounts.
+目前已[无法创建](https://docs.mindee.com/v1/get-started/setup-your-account)新的 Mindee V1 账户。
 :::
 
-If you still have access to the [Mindee V1 platform](https://platform.mindee.com/), Mindee nodes created before n8n 2.50.0 or 3.4.0 (node versions 1–3) keep working with these resources: **Invoice** (Predict) and **Receipt** (Predict). New Mindee nodes use the V2 API only.
+如果你仍能访问 [Mindee V1 平台](https://platform.mindee.com/)，在 n8n 2.50.0 或 3.4.0 之前创建的 Mindee 节点（节点版本 1–3）可以继续使用这些资源：**Invoice**（Predict）和 **Receipt**（Predict）。新的 Mindee 节点仅使用 V2 API。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Mindee node documentation integration templates](https://n8n.io/integrations/mindee) or [search all templates](https://n8n.io/workflows/)
+[浏览 Mindee 节点的集成模板](https://n8n.io/integrations/mindee)或[搜索全部模板](https://n8n.io/workflows/)
 
-### What to do if your operation isn't supported <a id="what-to-do-if-your-operation-isnt-supported"></a>
+### 节点不支持你要用的操作时怎么办 <a id="what-to-do-if-your-operation-isnt-supported"></a>
 
-If this node doesn't support the operation you want to do, you can use the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to call the service's API.
+如果该节点不支持你要做的操作，可以用 [HTTP Request 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)调用该服务的 API。
 
-You can use the credential you created for this service in the HTTP Request node:
+你可以在 HTTP Request 节点中使用为该服务创建的凭据：
 
-1. In the HTTP Request node, select **Authentication** > **Predefined Credential Type**.
-2. Select the service you want to connect to.
-3. Select your credential.
+1. 在 HTTP Request 节点中选择 **Authentication** > **Predefined Credential Type**。
+2. 选择你要连接的服务。
+3. 选择你的凭据。
 
-Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) for more information.
-
+更多信息参见 [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/)。

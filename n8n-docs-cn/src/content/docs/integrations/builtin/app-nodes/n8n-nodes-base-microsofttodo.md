@@ -3,31 +3,31 @@ title: "Microsoft To Do"
 ---
 
 
-Learn how to use the Microsoft To Do node in n8n. Follow technical documentation to integrate Microsoft To Do node into your workflows.
+了解如何在 n8n 中使用 Microsoft To Do 节点。参考技术文档，把 Microsoft To Do 节点集成到你的工作流中。
 
-Use the Microsoft To Do node to automate work in Microsoft To Do, and integrate Microsoft To Do with other applications. n8n has built-in support for a wide range of Microsoft To Do features, including creating, updating, deleting, and getting linked resources, lists, and tasks.
+用 Microsoft To Do 节点自动化 Microsoft To Do 中的工作，并把 Microsoft To Do 与其他应用集成。n8n 内置支持广泛的 Microsoft To Do 功能，包括创建、更新、删除和获取关联资源、列表与任务。
 
-On this page, you'll find a list of operations the Microsoft To Do node supports and links to more resources.
+本页列出 Microsoft To Do 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [Microsoft credentials](/integrations/builtin/credentials/microsoft/) for guidance on setting up authentication. This node also supports the [Microsoft Entra Service Principal credentials](/integrations/builtin/credentials/microsoftentraserviceprincipal/) for app-only access with no signed-in user: select **Microsoft Entra Service Principal (App-Only)** in the **Authentication** dropdown.
+身份验证的设置指引参见 [Microsoft 凭据](/integrations/builtin/credentials/microsoft/)。此节点还支持 [Microsoft Entra Service Principal 凭据](/integrations/builtin/credentials/microsoftentraserviceprincipal/)，用于无已登录用户的应用级访问：在 **Authentication** 下拉框中选择 **Microsoft Entra Service Principal (App-Only)**。
 :::
 
 :::note
-**Government Cloud Support**
+**政府云支持**
 
-If you're using a government cloud tenant (US Government, US Government DOD, or China), make sure to select the appropriate **Microsoft Graph API Base URL** in your Microsoft credentials configuration.
+如果你使用的是政府云租户（US Government、US Government DOD 或 China），请务必在 Microsoft 凭据配置中选择合适的 **Microsoft Graph API Base URL**。
 :::
 
 :::note
-**This node can be used as an AI tool**
+**此节点可用作 AI 工具**
 
-This node can be used to enhance the capabilities of an AI agent. When used in this way, many parameters can be set automatically, or with information directed by AI - find out more in the [AI tool parameters documentation](/build/integrate-ai/ai-examples/use-ai-for-parameters/).
+此节点可用于增强 AI 智能体的能力。以这种方式使用时，许多参数可以自动设置，或根据 AI 提供的信息设置——更多信息参见 [AI 工具参数文档](/build/integrate-ai/ai-examples/use-ai-for-parameters/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Linked Resource
   * Create
@@ -48,19 +48,18 @@ This node can be used to enhance the capabilities of an AI agent. When used in t
   * Get All
   * Update
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Microsoft To Do node documentation integration templates](https://n8n.io/integrations/microsoft-to-do) or [search all templates](https://n8n.io/workflows/)
+[浏览 Microsoft To Do 节点的集成模板](https://n8n.io/integrations/microsoft-to-do)或[搜索全部模板](https://n8n.io/workflows/)
 
-### What to do if your operation isn't supported <a id="what-to-do-if-your-operation-isnt-supported"></a>
+### 节点不支持你要用的操作时怎么办 <a id="what-to-do-if-your-operation-isnt-supported"></a>
 
-If this node doesn't support the operation you want to do, you can use the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to call the service's API.
+如果该节点不支持你要做的操作，可以用 [HTTP Request 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)调用该服务的 API。
 
-You can use the credential you created for this service in the HTTP Request node:
+你可以在 HTTP Request 节点中使用为该服务创建的凭据：
 
-1. In the HTTP Request node, select **Authentication** > **Predefined Credential Type**.
-2. Select the service you want to connect to.
-3. Select your credential.
+1. 在 HTTP Request 节点中选择 **Authentication** > **Predefined Credential Type**。
+2. 选择你要连接的服务。
+3. 选择你的凭据。
 
-Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) for more information.
-
+更多信息参见 [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/)。

@@ -2,40 +2,38 @@
 title: "Summarization Chain"
 ---
 
+了解如何在 n8n 中使用 Summarize Chain 节点。参考技术文档，把 Summarize Chain 节点集成到你的工作流中。
 
-Learn how to use the Summarize Chain node in n8n. Follow technical documentation to integrate Summarize Chain node into your workflows.
+用 Summarization Chain 节点对多个文档做摘要。
 
-Use the Summarization Chain node to summarize multiple documents.
+本页列出 Summarization Chain 节点的节点参数，并提供更多资源的链接。
 
-On this page, you'll find the node parameters for the Summarization Chain node, and links to more resources.
+## 节点参数 <a id="node-parameters"></a>
 
-## Node parameters <a id="node-parameters"></a>
+在 **Data to Summarize** 中选择需要摘要的数据类型。所选数据类型决定了其余的节点参数。
 
-Choose the type of data you need to summarize in **Data to Summarize**. The data type you choose determines the other node parameters.
+* **Use Node Input (JSON)** 和 **Use Node Input (Binary)**：对从工作流流入节点的数据做摘要。
+  * 你可以配置 **Chunking Strategy**（分块策略）：选择用什么策略定义数据块的大小。
+    * 如果选择 **Simple (Define Below)**，之后可以设置 **Characters Per Chunk** 和 **Chunk Overlap (Characters)**。
+    * 如果想连接一个提供更多配置选项的分隔器（splitter）子节点，请选择 **Advanced**。
+* **Use Document Loader**：对由文档加载器（document loader）子节点提供的数据做摘要。
 
-* **Use Node Input (JSON)** and **Use Node Input (Binary)**: summarize the data coming into the node from the workflow.
-  * You can configure the **Chunking Strategy**: choose what strategy to use to define the data chunk sizes.
-    * If you choose **Simple (Define Below)** you can then set **Characters Per Chunk** and **Chunk Overlap (Characters)**.
-    * Choose **Advanced** if you want to connect a splitter sub-node that provides more configuration options.
-* **Use Document Loader**: summarize data provided by a document loader sub-node.
+## 节点选项 <a id="node-options"></a>
 
-## Node Options <a id="node-options"></a>
+你可以配置摘要方法和提示词。选择 **Add Option** > **Summarization Method and Prompts**。
 
-You can configure the summarization method and prompts. Select **Add Option** > **Summarization Method and Prompts**.
+**Summarization Method** 中的选项：
 
-Options in **Summarization Method**:
+* **Map Reduce**：先独立摘要每个数据块，再把各段摘要合并。这是推荐选项。
+* **Refine**：先摘要第一个数据块，然后依次用后续每个数据块更新这段摘要。
+* **Stuff**：把所有文本放在一个提示词里发给模型。适用于能放进模型上下文窗口的短文本。
 
-* **Map Reduce**: summarizes each chunk on its own, then combines the summaries. This is the recommended option.
-* **Refine**: summarizes the first chunk, then updates that summary with each next chunk in turn.
-* **Stuff**: sends all the text to the model in one prompt. Use it for short text that fits in the model's context window.
+你可以自定义 **Individual Summary Prompts** 和 **Final Prompt to Combine**。节点里已有示例。必须包含 `"{text}"` 占位符。
 
-You can customize the **Individual Summary Prompts** and the **Final Prompt to Combine**. There are examples in the node. You must include the `"{text}"` placeholder.
+## 模板与示例 <a id="templates-and-examples"></a>
 
-## Templates and examples <a id="templates-and-examples"></a>
+[浏览 Summarization Chain 节点文档的集成模板](https://n8n.io/integrations/summarization-chain)或[搜索全部模板](https://n8n.io/workflows/)
 
-[Browse Summarization Chain node documentation integration templates](https://n8n.io/integrations/summarization-chain) or [search all templates](https://n8n.io/workflows/)
+## 相关资源 <a id="related-resources"></a>
 
-## Related resources <a id="related-resources"></a>
-
-View n8n's [Advanced AI](/build/integrate-ai/) documentation.
-
+查看 n8n 的 [Advanced AI](/build/integrate-ai/) 文档。

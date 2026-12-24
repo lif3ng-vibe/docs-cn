@@ -3,25 +3,25 @@ title: "Jenkins"
 ---
 
 
-Learn how to use the Jenkins node in n8n. Follow technical documentation to integrate Jenkins node into your workflows.
+了解如何在 n8n 中使用 Jenkins 节点。参考技术文档，把 Jenkins 节点集成到你的工作流中。
 
-Use the Jenkins node to automate work in Jenkins, and integrate Jenkins with other applications. n8n has built-in support for a wide range of Jenkins features, including listing builds, managing instances, and creating and copying jobs.
+用 Jenkins 节点自动化 Jenkins 中的工作，并把 Jenkins 与其他应用集成。n8n 内置支持丰富的 Jenkins 功能，包括列出构建、管理实例，以及创建和复制作业（job）。
 
-On this page, you'll find a list of operations the Jenkins node supports and links to more resources.
+本页列出 Jenkins 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [Jenkins credentials](/integrations/builtin/credentials/jenkins/) for guidance on setting up authentication.
+身份验证的设置指引参见 [Jenkins 凭据](/integrations/builtin/credentials/jenkins/)。
 :::
 
 :::note
-**This node can be used as an AI tool**
+**此节点可用作 AI 工具**
 
-This node can be used to enhance the capabilities of an AI agent. When used in this way, many parameters can be set automatically, or with information directed by AI - find out more in the [AI tool parameters documentation](/build/integrate-ai/ai-examples/use-ai-for-parameters/).
+此节点可用于增强 AI 智能体的能力。以这种方式使用时，许多参数可以自动设置，或根据 AI 提供的信息设置——更多信息参见 [AI 工具参数文档](/build/integrate-ai/ai-examples/use-ai-for-parameters/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Build
   * List Builds
@@ -38,7 +38,6 @@ This node can be used to enhance the capabilities of an AI agent. When used in t
   * Trigger a specific job
   * Trigger a specific job
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Jenkins node documentation integration templates](https://n8n.io/integrations/jenkins) or [search all templates](https://n8n.io/workflows/)
-
+[浏览 Jenkins 节点的集成模板](https://n8n.io/integrations/jenkins)或[搜索全部模板](https://n8n.io/workflows/)

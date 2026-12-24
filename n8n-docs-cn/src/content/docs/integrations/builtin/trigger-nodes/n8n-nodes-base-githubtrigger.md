@@ -3,51 +3,51 @@ title: "GitHub Trigger"
 ---
 
 
-Learn how to use the GitHub Trigger node in n8n. Follow technical documentation to integrate GitHub Trigger node into your workflows.
+了解如何在 n8n 中使用 GitHub Trigger 节点。参考技术文档，把 GitHub Trigger 节点集成到你的工作流中。
 
-[GitHub](https://github.com/) provides hosting for software development and version control using Git. It offers the distributed version control and source code management (SCM) functionality of Git, access control and several collaboration features such as bug tracking, feature requests, task management, and wikis for every project.
+[GitHub](https://github.com/) 使用 Git 为软件开发和版本控制提供托管服务。它为每个项目提供 Git 的分布式版本控制与源码管理（SCM）功能、访问控制，以及错误跟踪、功能请求、任务管理和 Wiki 等多项协作功能。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [GitHub credentials documentation](/integrations/builtin/credentials/github/) for authentication information for this node.
+本节点的身份验证信息参见 [GitHub 凭据文档](/integrations/builtin/credentials/github/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [GitHub Trigger integrations](https://n8n.io/integrations/github-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [GitHub Trigger 集成](https://n8n.io/integrations/github-trigger/) 页面。
 :::
 
-## Node parameters
+## 节点参数
 
 ### Resource
 
-Choose where the node listens for events:
+选择节点在何处监听事件：
 
-* **Repository**: Receive events from one repository. Select the **Repository Owner** and the **Repository Name**.
-* **Organization**: Receive events from every repository in an organization. Select the **Organization**.
+* **Repository**：从一个仓库接收事件。选择 **Repository Owner** 和 **Repository Name**。
+* **Organization**：接收组织中每个仓库的事件。选择 **Organization**。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-The **Organization** resource is available from n8n 2.50.0.
+**Organization** 资源自 n8n 2.50.0 起可用。
 :::
 
-When you publish the workflow, n8n creates a webhook with a signing secret on the repository or organization. GitHub signs each event with that secret, and the node rejects events without a valid signature.
+发布工作流时，n8n 会在仓库或组织上创建一个带签名密钥（signing secret）的 Webhook。GitHub 用该密钥对每个事件进行签名，节点会拒绝没有有效签名的事件。
 
-To create the webhook, the GitHub account that the credential uses needs these permissions:
+要创建该 Webhook，凭据所用的 GitHub 账户需要以下权限：
 
-* **Repository**: Admin access to the repository. A personal access token (classic) needs the `repo` or `admin:repo_hook` scope.
-* **Organization**: Owner of the organization. A personal access token (classic) needs the `admin:org_hook` scope. A fine-grained token or a GitHub App needs the organization permission **Webhooks** with read and write access.
+* **Repository**：仓库的管理员访问权限。个人访问令牌（classic）需要 `repo` 或 `admin:repo_hook` 作用域（scope）。
+* **Organization**：组织的所有者。个人访问令牌（classic）需要 `admin:org_hook` 作用域。细粒度令牌或 GitHub App 需要具有读写权限的组织权限 **Webhooks**。
 
 :::caution
-**Event volume**
+**事件量**
 
-An organization webhook sends the selected events for every repository in the organization. For example, **Workflow run** starts an execution for every GitHub Actions run in the organization. Select only the events you need.
+组织级 Webhook 会为组织中的每个仓库发送所选事件。例如，**Workflow run** 会为组织中的每次 GitHub Actions 运行启动一次执行。请只选择你需要的事件。
 :::
 
-## Events <a id="events"></a>
+## 事件 <a id="events"></a>
 
 * Branch protection configuration
 * Branch protection rule
@@ -113,13 +113,12 @@ An organization webhook sends the selected events for every repository in the or
 * Workflow job
 * Workflow run
 
-The **Membership**, **Org block**, **Organization**, and **Team** events only fire when **Resource** is **Organization**.
+**Membership**、**Org block**、**Organization** 和 **Team** 事件仅在 **Resource** 为 **Organization** 时触发。
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-n8n provides an app node for GitHub. Refer to the [GitHub node documentation](/integrations/builtin/app-nodes/n8n-nodes-base-github/) for more information.
+n8n 为 GitHub 提供了一个应用节点。更多信息参见 [GitHub 节点文档](/integrations/builtin/app-nodes/n8n-nodes-base-github/)。
 
-View [example workflows and related content](https://n8n.io/integrations/github-trigger/) on n8n's website.
+在 n8n 网站上查看[示例工作流和相关内容](https://n8n.io/integrations/github-trigger/)。
 
-Refer to [GitHub's documentation](https://docs.github.com/en/rest) for details about their API.
-
+GitHub API 的详细信息参见 [GitHub 的文档](https://docs.github.com/en/rest)。

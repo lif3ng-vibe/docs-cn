@@ -2,20 +2,19 @@
 title: "Tools Agent"
 ---
 
+了解如何在 n8n 中使用 AI Agent 节点的 Tools Agent。参考技术文档，把 Tools Agent 集成到你的工作流中。
 
-Learn how to use the Tools Agent of the AI Agent node in n8n. Follow technical documentation to integrate the Tools Agent into your workflows.
+Tools Agent 使用外部工具[^1]和 API 来执行操作和获取信息。它能理解不同工具的能力，并根据任务判断该用哪个工具。这种智能体有助于把 LLM 与各种外部服务和数据库集成起来。
 
-The Tools Agent uses external tools[^1] and APIs to perform actions and retrieve information. It can understand the capabilities of different tools and determine which tool to use depending on the task. This agent helps integrate LLMs with various external services and databases.
+这个智能体处理工具的能力更强，并且能保证标准的输出格式。
 
-This agent has an enhanced ability to work with tools and can ensure a standard output format.
+Tools Agent 实现了 [LangChain 的工具调用](https://docs.langchain.com/oss/javascript/langchain/tools)接口。该接口描述可用的工具及其 schema。智能体还改进了输出解析能力，因为它把解析器作为格式化工具传给模型。
 
-The Tools Agent implements [LangChain's tool calling](https://docs.langchain.com/oss/javascript/langchain/tools) interface. This interface describes available tools and their schemas. The agent also has improved output parsing capabilities, as it passes the parser to the model as a formatting tool.
+关于 AI Agent 节点本身的更多信息，参见 [AI Agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/)。
 
-Refer to [AI Agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/) for more information on the AI Agent node itself.
+你可以把这个智能体与[聊天触发器](/integrations/builtin/core-nodes/n8n-nodes-langchain-chattrigger/)节点一起使用。连接一个记忆子节点，用户就能进行包含多个提问的持续对话。记忆不会跨会话持久保存。
 
-You can use this agent with the [Chat Trigger](/integrations/builtin/core-nodes/n8n-nodes-langchain-chattrigger/) node. Attach a memory sub-node so that users can have an ongoing conversation with multiple queries. Memory doesn't persist between sessions.
-
-This agent supports the following chat models:
+此智能体支持以下聊天模型：
 
 * [OpenAI Chat Model](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatopenai/)
 * [Groq Chat Model](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatgroq/)
@@ -25,7 +24,7 @@ This agent supports the following chat models:
 
 <details>
 
-<summary>The Tools Agent can use the following tools...</summary>
+<summary>Tools Agent 可以使用以下工具……</summary>
 
 * [Call n8n Workflow](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-toolworkflow/)
 * [Code](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-toolcode/)
@@ -149,95 +148,94 @@ This agent supports the following chat models:
 
 </details>
 
-## Node parameters <a id="node-parameters"></a>
+## 节点参数 <a id="node-parameters"></a>
 
-Configure the Tools Agent using the following parameters.
+使用以下参数配置 Tools Agent。
 
 ### Prompt <a id="prompt"></a>
 
-Select how you want the node to construct the prompt (also known as the user's query or input from the chat).
+选择节点构建提示词（也就是用户查询或聊天输入）的方式。
 
-Choose from:
+可选：
 
-* **Take from previous node automatically**: If you select this option, the node expects an input from a previous node called `chatInput`.
-* **Define below**: If you select this option, provide either static text or an expression for dynamic content to serve as the prompt in the **Prompt (User Message)** field.
+* **Take from previous node automatically**：选择此项时，节点期望前一个节点提供名为 `chatInput` 的输入。
+* **Define below**：选择此项时，在 **Prompt (User Message)** 字段中提供静态文本或生成动态内容的表达式，作为提示词。
 
 ### Require Specific Output Format <a id="require-specific-output-format"></a>
 
-This parameter controls whether you want the node to require a specific output format. When turned on, n8n prompts you to connect one of these output parsers to the node:
+此参数控制是否要求节点按特定格式输出。打开后，n8n 会提示你给节点连接以下输出解析器之一：
 
 * [Auto-fixing Output Parser](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-outputparserautofixing/)
 * [Item List Output Parser](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-outputparseritemlist/)
 * [Structured Output Parser](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-outputparserstructured/)
 
-## Node options <a id="node-options"></a>
+## 节点选项 <a id="node-options"></a>
 
-Refine the Tools Agent node's behavior using these options:
+用以下选项微调 Tools Agent 节点的行为：
 
 ### System Message <a id="system-message"></a>
 
-If you'd like to send a message to the agent before the conversation starts, enter the message you'd like to send.
+如果你想在对话开始前给智能体发一条消息，请输入要发送的内容。
 
-Use this option to guide the agent's decision-making.
+用此选项引导智能体的决策。
 
 ### Max Iterations <a id="max-iterations"></a>
 
-Enter the number of times the model should run to try and generate a good answer from the user's prompt.
+输入模型为从用户提示词生成理想答案而应尝试运行的次数。
 
-Defaults to `10`.
+默认为 `10`。
 
 ### Return Intermediate Steps <a id="return-intermediate-steps"></a>
 
-Select whether to include intermediate steps the agent took in the final output (turned on) or not (turned off).
+选择是否在最终输出中包含智能体走过的中间步骤：包含（打开）或不包含（关闭）。
 
-This could be useful for further refining the agent's behavior based on the steps it took.
+这有助于根据智能体走过的步骤进一步微调它的行为。
 
 ### Tracing Metadata <a id="tracing-metadata"></a>
 
-Add custom key-value metadata to tracing events for this agent. This is useful for filtering and debugging runs in tracing tools like [LangSmith](/build/integrate-ai/langchain-in-n8n/#在自托管的-n8n-实例中使用-langsmith).
+为此智能体的追踪事件添加自定义键值元数据。在 [LangSmith](/build/integrate-ai/langchain-in-n8n/#在自托管的-n8n-实例中使用-langsmith) 这类追踪工具中过滤和调试运行时很有用。
 
-Entries with empty keys or values are ignored.
+键或值为空的条目会被忽略。
 
 ### Automatically Passthrough Binary Images <a id="automatically-passthrough-binary-images"></a>
 
-Use this option to control whether binary images should be automatically passed through to the agent as image type messages (turned on) or not (turned off).
+用此选项控制是否把二进制图像自动以图像类型消息的形式传给智能体：是（打开）或否（关闭）。
 
 ### Enable Streaming <a id="enable-streaming"></a>
 
-When enabled, the AI Agent sends data back to the user in real-time as it generates the answer. This is useful for long-running generations. This is enabled by default.
+启用后，AI Agent 会在生成答案的同时实时把数据返回给用户。这适用于耗时较长的生成任务。默认启用。
 
 :::note
-**Streaming requirements**
+**流式输出的要求**
 
-For streaming to work, your workflow must use a trigger that supports streaming responses, such as the [Chat Trigger](/integrations/builtin/core-nodes/n8n-nodes-langchain-chattrigger/) or [Webhook](/integrations/builtin/core-nodes/n8n-nodes-base-webhook/) node with **Response Mode** set to **Streaming**.
+要启用流式输出，你的工作流必须使用支持流式响应的触发器，例如 [Chat Trigger](/integrations/builtin/core-nodes/n8n-nodes-langchain-chattrigger/)，或把 **Response Mode** 设为 **Streaming** 的 [Webhook](/integrations/builtin/core-nodes/n8n-nodes-base-webhook/) 节点。
 :::
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-Refer to the main AI Agent node's [Templates and examples](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/#templates-and-examples) section.
+参见主 AI Agent 节点的[模板与示例](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/#templates-and-examples)一节。
 
-## Dynamic parameters for tools with `$fromAI()` <a id="dynamic-parameters-for-tools-with-dollarfromai"></a>
+## 用 `$fromAI()` 动态设置工具参数 <a id="dynamic-parameters-for-tools-with-dollarfromai"></a>
 
-To learn how to dynamically populate parameters for app node tools, refer to [Let AI specify tool parameters with `$fromAI()`](/build/integrate-ai/ai-examples/use-ai-for-parameters/).
+想了解如何为应用节点工具动态填充参数，参见 [Let AI specify tool parameters with `$fromAI()`](/build/integrate-ai/ai-examples/use-ai-for-parameters/)。
 
-## Human review for tool calls <a id="human-review-for-tool-calls"></a>
+## 工具调用的人工审核 <a id="human-review-for-tool-calls"></a>
 
-You can require human approval before the AI Agent executes specific tools. This is useful for tools that perform sensitive actions like sending messages, modifying records, or deleting data.
+你可以要求 AI Agent 在执行特定工具前先经过人工批准。对于执行敏感操作的工具——比如发送消息、修改记录或删除数据——这很有用。
 
-To add a human review step:
+添加人工审核步骤的方法：
 
-1. Click the tool connector on the AI Agent node.
-2. In the Tools Panel, find the **Human review** section.
-3. Select your preferred approval channel (Chat, Slack, Telegram, and more) and configure it.
-4. Connect the tools that require approval to the human review step.
+1. 点击 AI Agent 节点上的工具连接点。
+2. 在 Tools Panel 中找到 **Human review** 部分。
+3. 选择你偏好的批准渠道（Chat、Slack、Telegram 等）并完成配置。
+4. 把需要批准的工具连接到人工审核步骤。
 
-When the AI wants to use a gated tool, the workflow pauses and sends an approval request through your chosen channel. The recipient can approve (tool executes) or deny (action canceled).
+当 AI 想使用一个受管控的工具时，工作流会暂停，并通过你选择的渠道发送批准请求。接收方可以批准（执行工具）或拒绝（取消操作）。
 
-For detailed setup instructions and best practices, refer to [Human-in-the-loop for AI tool calls](/build/integrate-ai/ai-examples/human-in-the-loop-for-tools/).
+详细的设置说明和最佳实践，参见 [Human-in-the-loop for AI tool calls](/build/integrate-ai/ai-examples/human-in-the-loop-for-tools/)。
 
-## Common issues <a id="common-issues"></a>
+## 常见问题 <a id="common-issues"></a>
 
-For common questions or issues and suggested solutions, refer to [Common issues](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/common-issues/).
+常见疑问、问题及建议的解决方法，参见[常见问题](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/common-issues/)。
 
-[^1]: In an AI context, a tool is an add-on resource that the AI can refer to for specific information or functionality when responding to a request. The AI model can use a tool to interact with external systems or complete specific, focused tasks.
-
+[^1]: 在 AI 语境中，工具是 AI 在响应请求时可以调用的附加资源，用于获取特定信息或功能。AI 模型可以用工具与外部系统交互，或完成特定、聚焦的任务。

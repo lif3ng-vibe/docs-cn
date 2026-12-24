@@ -3,63 +3,63 @@ title: "Microsoft Outlook"
 ---
 
 
-Learn how to use the Microsoft Outlook node in n8n. Follow technical documentation to integrate Microsoft Outlook node into your workflows.
+了解如何在 n8n 中使用 Microsoft Outlook 节点。参考技术文档，把 Microsoft Outlook 节点集成到你的工作流中。
 
-Use the Microsoft Outlook node to automate work in Microsoft Outlook, and integrate Microsoft Outlook with other applications. n8n has built-in support for a wide range of Microsoft Outlook features, including creating, updating, deleting, and getting folders, messages, and drafts.
+用 Microsoft Outlook 节点自动化 Microsoft Outlook 中的工作，并把 Microsoft Outlook 与其他应用集成。n8n 内置支持广泛的 Microsoft Outlook 功能，包括创建、更新、删除和获取文件夹、消息与草稿。
 
-On this page, you'll find a list of operations the Microsoft Outlook node supports and links to more resources.
+本页列出 Microsoft Outlook 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-This node's **Authentication** dropdown offers three options:
+此节点的 **Authentication** 下拉框提供三个选项：
 
-* **Outlook OAuth2**: the Microsoft Outlook-specific OAuth2 credential (default).
-* **Microsoft OAuth2 (Graph)**: a generic Microsoft Graph credential that you can reuse across other Microsoft nodes. When you select this option, make sure you grant the credential the scopes this node needs (for example, `Mail.ReadWrite`, `Mail.Send`, `Calendars.ReadWrite`, and `Contacts.ReadWrite`).
-* **Microsoft Entra Service Principal (App-Only)**: app-only access through a Microsoft Entra app registration, with no signed-in user, available from version 2 of the node. Refer to [Microsoft Entra Service Principal credentials](/integrations/builtin/credentials/microsoftentraserviceprincipal/) for setup and required application permissions.
+* **Outlook OAuth2**：Microsoft Outlook 专用的 OAuth2 凭据（默认）。
+* **Microsoft OAuth2 (Graph)**：通用的 Microsoft Graph 凭据，可在其他 Microsoft 节点之间复用。选择此选项时，请确保为凭据授予此节点所需的 scope（例如 `Mail.ReadWrite`、`Mail.Send`、`Calendars.ReadWrite` 和 `Contacts.ReadWrite`）。
+* **Microsoft Entra Service Principal (App-Only)**：通过 Microsoft Entra 应用注册实现的应用级访问，无需已登录用户，自该节点版本 2 起可用。设置方式和所需应用权限参见 [Microsoft Entra Service Principal 凭据](/integrations/builtin/credentials/microsoftentraserviceprincipal/)。
 
-Refer to [Microsoft credentials](/integrations/builtin/credentials/microsoft/) for guidance on setting up authentication.
+身份验证的设置指引参见 [Microsoft 凭据](/integrations/builtin/credentials/microsoft/)。
 :::
 
 :::note
-**Government Cloud Support**
+**政府云支持**
 
-If you're using a government cloud tenant (US Government, US Government DOD, or China), make sure to select the appropriate **Microsoft Graph API Base URL** in your Microsoft credentials configuration.
+如果你使用的是政府云租户（US Government、US Government DOD 或 China），请务必在 Microsoft 凭据配置中选择合适的 **Microsoft Graph API Base URL**。
 :::
 
 :::note
-**This node can be used as an AI tool**
+**此节点可用作 AI 工具**
 
-This node can be used to enhance the capabilities of an AI agent. When used in this way, many parameters can be set automatically, or with information directed by AI - find out more in the [AI tool parameters documentation](/build/integrate-ai/ai-examples/use-ai-for-parameters/).
+此节点可用于增强 AI 智能体的能力。以这种方式使用时，许多参数可以自动设置，或根据 AI 提供的信息设置——更多信息参见 [AI 工具参数文档](/build/integrate-ai/ai-examples/use-ai-for-parameters/)。
 :::
 
 :::note
-**Human-in-the-loop for AI tool calls**
+**AI 工具调用中的人在回路**（human-in-the-loop）
 
-This node can be used as a human review step for AI Agent tool calls. When configured this way, the AI Agent will pause and request human approval through this service before executing tools that require oversight. Learn more in [Human-in-the-loop for AI tool calls](/build/integrate-ai/ai-examples/human-in-the-loop-for-tools/).
+此节点可用作 AI 智能体工具调用的人工审核步骤。以这种方式配置时，AI 智能体会在执行需要监督的工具前暂停，并通过该服务请求人工批准。更多信息参见 [AI 工具调用中的人在回路](/build/integrate-ai/ai-examples/human-in-the-loop-for-tools/)。
 :::
 
-## Node versions
+## 节点版本
 
-This page describes **node version 2.2**, the default for new **Microsoft Outlook** nodes.
+本页介绍**节点版本 2.2**，即新建 **Microsoft Outlook** 节点的默认版本。
 
-| Node version             | Status    | Available from | Change type                                       | Summary                                                                                    |
+| 节点版本                   | 状态        | 起始版本      | 变更类型                                            | 摘要                                                                                       |
 | ------------------------ | --------- | -------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| [2.2](#node-version-2.2) | Default   | n8n 3.8.0      | Behavior changed, Default changed                 | All-day events use the **End** date. **Start** and **End** have no default.                |
-| [2.1](#node-version-2.1) | Supported | n8n 3.7.0      | Breaking, Output changed, Added, Removed, Renamed | Custom forms add **Custom Field Name** and remove the **Multiple Choice** dropdown option. |
-| 2                        | Supported | n8n 1.8.0      | Not documented yet                                | Not documented yet                                                                         |
-| 1                        | Supported | n8n 0.100.0    | Not documented yet                                | Not documented yet                                                                         |
+| [2.2](#node-version-2.2) | Default   | n8n 3.8.0      | Behavior changed, Default changed                 | 全天事件使用 **End** 日期。**Start** 和 **End** 不再有默认值。                |
+| [2.1](#node-version-2.1) | Supported | n8n 3.7.0      | Breaking, Output changed, Added, Removed, Renamed | 自定义表单新增 **Custom Field Name**，并移除 **Multiple Choice** 下拉选项。 |
+| 2                        | Supported | n8n 1.8.0      | 尚未记录                                              | 尚未记录                                                                          |
+| 1                        | Supported | n8n 0.100.0    | 尚未记录                                              | 尚未记录                                                                          |
 
-For what each status means and how to move to a newer node version, refer to [Node versions](/integrations/builtin/node-versions/).
+各状态的含义以及如何迁移到更新的节点版本，参见 [节点版本](/integrations/builtin/node-versions/)。
 
-### Choose a node version
+### 选择节点版本
 
-* **New workflows**: use node version 2.2.
-* **Existing workflows on node version 2.1**: to use node version 2.2, add a new **Microsoft Outlook** node and set it up again. There are no **Security** or **Breaking** entries. If you create or update all-day events, check the **Behavior changed** entry: the node now uses the **End** date.
-* **Existing workflows on node version 2**: node version 2.1 has a **Breaking** change. Add a new **Microsoft Outlook** node and set it up again. In the custom form of the **Send and Wait for Response** operation, the **Multiple Choice** option of **Dropdown** elements no longer exists, so use a **Checkboxes** element instead. A **Custom Field Name** changes where the answer appears in the output.
-* **Existing workflows on node version 1**: to use node version 2.2, add a new **Microsoft Outlook** node and set it up again. This page doesn't list the changes up to node version 2, so check every parameter of the new node.
+* **新工作流**：使用节点版本 2.2。
+* **节点版本 2.1 的现有工作流**：要使用节点版本 2.2，添加一个新的 **Microsoft Outlook** 节点并重新配置。没有 **Security** 或 **Breaking** 条目。如果你会创建或更新全天事件，请检查 **Behavior changed** 条目：该节点现在使用 **End** 日期。
+* **节点版本 2 的现有工作流**：节点版本 2.1 包含 **Breaking** 变更。添加一个新的 **Microsoft Outlook** 节点并重新配置。在 **Send and Wait for Response** 操作的自定义表单中，**Dropdown** 元素的 **Multiple Choice** 选项已不存在，请改用 **Checkboxes** 元素。设置 **Custom Field Name** 会改变答案在输出中出现的位置。
+* **节点版本 1 的现有工作流**：要使用节点版本 2.2，添加一个新的 **Microsoft Outlook** 节点并重新配置。本页没有记录到节点版本 2 为止的变更，请检查新节点的每一个参数。
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Calendar
   * Create
@@ -108,91 +108,90 @@ For what each status means and how to move to a newer node version, refer to [No
   * Get
   * Get Many
 
-### Waiting for a response <a id="waiting-for-a-response"></a>
+### 等待响应 <a id="waiting-for-a-response"></a>
 
-By choosing the **Send and Wait for a Response** operation, you can send a message and pause the workflow execution until a person confirms the action or provides more information.
+选择 **Send and Wait for a Response** 操作后，你可以发送消息并暂停工作流执行，直到有人确认操作或提供更多信息。
 
-#### Response Type <a id="response-type"></a>
+#### 响应类型 <a id="response-type"></a>
 
-You can choose between the following types of waiting and approval actions:
+你可以从以下等待与审批操作类型中选择：
 
-* **Approval**: Users can approve or disapprove from within the message.
-* **Free Text**: Users can submit a response with a form.
-* **Custom Form**: Users can submit a response with a custom form.
+* **Approval**：用户可以直接在消息中批准或拒绝。
+* **Free Text**：用户可以通过表单提交响应。
+* **Custom Form**：用户可以通过自定义表单提交响应。
 
-You can customize the waiting and response behavior depending on which response type you choose. You can configure these options in any of the above response types:
+你可以根据选择的响应类型自定义等待与响应行为。以下选项在上述任意响应类型中都可配置：
 
-* **Limit Wait Time**: Whether the workflow will automatically resume execution after a specified time limit. This can be an interval or a specific wall time.
-* **Append n8n Attribution**: Whether to mention in the message that it was sent automatically with n8n (turned on) or not (turned off).
+* **Limit Wait Time**：工作流是否会在指定的时限后自动恢复执行。可以是时间间隔，也可以是某个具体时刻。
+* **Append n8n Attribution**：是否在消息中注明该消息由 n8n 自动发送（开启为注明，关闭为不注明）。
 
-#### Approval response customization <a id="approval-response-customization"></a>
+#### 自定义 Approval 响应 <a id="approval-response-customization"></a>
 
-When using the Approval response type, you can choose whether to present only an approval button or both approval *and* disapproval buttons.
+使用 Approval 响应类型时，你可以选择只显示一个批准按钮，还是同时显示批准 *以及* 拒绝两个按钮。
 
-You can also customize the button labels for the buttons you include.
+你还可以自定义所包含按钮的标签。
 
-#### Free Text response customization <a id="free-text-response-customization"></a>
+#### 自定义 Free Text 响应 <a id="free-text-response-customization"></a>
 
-When using the Free Text response type, you can customize the message button label, the form title and description, and the response button label.
+使用 Free Text 响应类型时，你可以自定义消息按钮标签、表单标题与描述，以及响应按钮的标签。
 
-#### Custom Form response customization <a id="custom-form-response-customization"></a>
+#### 自定义 Custom Form 响应 <a id="custom-form-response-customization"></a>
 
-When using the Custom Form response type, you build a form using the fields and options you want.
+使用 Custom Form 响应类型时，你可以用想要的字段和选项构建表单。
 
-You can customize each form element with the settings outlined in the [n8n Form trigger's form elements](/integrations/builtin/core-nodes/n8n-nodes-base-formtrigger/#form-elements). To add more fields, select the **Add Form Element** button.
+你可以按照 [n8n Form 触发器的表单元素](/integrations/builtin/core-nodes/n8n-nodes-base-formtrigger/#form-elements)中列出的设置来自定义每个表单元素。要添加更多字段，请选择 **Add Form Element** 按钮。
 
-You'll also be able to customize the message button label, the form title and description, and the response button label.
+你还可以自定义消息按钮标签、表单标题与描述，以及响应按钮的标签。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Microsoft Outlook node documentation integration templates](https://n8n.io/integrations/microsoft-outlook) or [search all templates](https://n8n.io/workflows/)
+[浏览 Microsoft Outlook 节点的集成模板](https://n8n.io/integrations/microsoft-outlook)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Outlook's API documentation](https://learn.microsoft.com/en-us/outlook/rest/get-started) for more information about the service.
+更多关于该服务的信息，参见 [Outlook 的 API 文档](https://learn.microsoft.com/en-us/outlook/rest/get-started)。
 
-### What to do if your operation isn't supported <a id="what-to-do-if-your-operation-isnt-supported"></a>
+### 节点不支持你要用的操作时怎么办 <a id="what-to-do-if-your-operation-isnt-supported"></a>
 
-If this node doesn't support the operation you want to do, you can use the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to call the service's API.
+如果该节点不支持你要做的操作，可以用 [HTTP Request 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)调用该服务的 API。
 
-You can use the credential you created for this service in the HTTP Request node:
+你可以在 HTTP Request 节点中使用为该服务创建的凭据：
 
-1. In the HTTP Request node, select **Authentication** > **Predefined Credential Type**.
-2. Select the service you want to connect to.
-3. Select your credential.
+1. 在 HTTP Request 节点中选择 **Authentication** > **Predefined Credential Type**。
+2. 选择你要连接的服务。
+3. 选择你的凭据。
 
-Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) for more information.
+更多信息参见 [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/)。
 
-## Version history
+## 版本历史
 
-Newest node version first. Each entry lists only what changed from the previous node version. Each **Upgrade from** note says what to check in the new node when you [move to a newer node version](/integrations/builtin/node-versions/#迁移到更新的节点版本-).
+最新的节点版本排在最前。每个条目只列出相对上一个节点版本的变更。每条 **Upgrade from** 说明都列出[迁移到更新的节点版本](/integrations/builtin/node-versions/#迁移到更新的节点版本-)时需要在新节点中检查的内容。
 
-Earlier node versions aren't documented yet.
+更早的节点版本尚未记录。
 
-### Node version 2.2
+### 节点版本 2.2 <a id="node-version-2.2"></a>
 
-Available from n8n 3.8.0. Default for new nodes.
+自 n8n 3.8.0 起可用。新节点的默认版本。
 
-These changes apply to the **Create** and **Update** operations of the **Event** resource.
+这些变更适用于 **Event** 资源的 **Create** 和 **Update** 操作。
 
-* **Behavior changed**: with **Is All Day** turned on, the node uses the **End** date. The event lasts until the day before **End**: for an event from 20 to 23 December, set **End** to 24 December. In earlier node versions, the node ignores **End** and the event lasts one day. If **End** is on or before **Start**, the event still lasts one day.
-* **Behavior changed**: with **Is All Day** turned on, a **Start** or **End** without a date, such as `10:30`, causes an error. Earlier node versions read it as that time today.
-* **Default changed**: in the **Create** operation, **Start** and **End** have no default. In earlier node versions, they default to the time n8n started and 30 minutes later.
+* **Behavior changed**：开启 **Is All Day** 后，节点使用 **End** 日期。事件持续到 **End** 的前一天：例如一个 12 月 20 日到 23 日的事件，应把 **End** 设为 12 月 24 日。在更早的节点版本中，节点会忽略 **End**，事件持续一天。如果 **End** 在 **Start** 当天或之前，事件仍持续一天。
+* **Behavior changed**：开启 **Is All Day** 后，**Start** 或 **End** 只给时间不给日期（例如 `10:30`）会报错。更早的节点版本会把它当作今天的时间。
+* **Default changed**：在 **Create** 操作中，**Start** 和 **End** 不再有默认值。更早的节点版本默认取 n8n 的启动时间和 30 分钟后。
 
-**Upgrade from node version 2.1**: for all-day events, set **End** to the first day after the event. Set **Timezone** in **Additional Fields** to the time zone of your dates, so a date with an offset doesn't move to the day before. Set **Start** and **End** in every **Create** operation.
+**Upgrade from node version 2.1**：对于全天事件，把 **End** 设为事件结束后的第一天。在 **Additional Fields** 中把 **Timezone** 设为你的日期所在的时区，避免带时区偏移的日期被挪到前一天。每个 **Create** 操作都要设置 **Start** 和 **End**。
 
-### Node version 2.1
+### 节点版本 2.1 <a id="node-version-2.1"></a>
 
-Available from n8n 3.7.0.
+自 n8n 3.7.0 起可用。
 
-These changes apply to the **Send and Wait for Response** operation with **Response Type** set to **Custom Form**.
+这些变更适用于 **Response Type** 为 **Custom Form** 的 **Send and Wait for Response** 操作。
 
-* **Breaking**: a **Dropdown** element with **Multiple Choice** turned on doesn't carry over. Rebuild it as a **Checkboxes** element.
-* **Output changed**: when a form element has a **Custom Field Name**, the node returns its answer in `data` under that name instead of under the **Label**.
-* **Added**: **Custom Field Name** for every form element type except **Custom HTML**. It sets the name of the field, used in input attributes and referenced by the workflow.
-* **Removed**: the **Multiple Choice** option of **Dropdown** elements. To let users select several options, use a **Checkboxes** element.
-* **Renamed**: **Field Name** becomes **Label**. For a **Hidden Field** element, **Field Name** becomes **Custom Field Name**.
-* **Renamed**: optional form element settings move behind **Add Attributes**. Each form element shows only its required settings and the settings you set.
+* **Breaking**：开启了 **Multiple Choice** 的 **Dropdown** 元素不会被保留。请改用 **Checkboxes** 元素重建。
+* **Output changed**：当表单元素设置了 **Custom Field Name** 时，节点会在 `data` 中以该名称返回其答案，而不是以 **Label** 为键。
+* **Added**：除 **Custom HTML** 外的每种表单元素类型都新增了 **Custom Field Name**。它设置字段的名称，用于 input 属性，并可被工作流引用。
+* **Removed**：**Dropdown** 元素的 **Multiple Choice** 选项。要让用户选择多个选项，请使用 **Checkboxes** 元素。
+* **Renamed**：**Field Name** 更名为 **Label**。对于 **Hidden Field** 元素，**Field Name** 更名为 **Custom Field Name**。
+* **Renamed**：可选的表单元素设置移到了 **Add Attributes** 下。每个表单元素只显示其必填设置和你设置过的设置。
 
-**Upgrade from node version 2**: set up each custom form element again in the new node. Replace a **Dropdown** element that has **Multiple Choice** turned on with a **Checkboxes** element. If you set a **Custom Field Name**, update the expressions in later nodes that read that answer.
-
+**Upgrade from node version 2**：在新节点中重新配置每个自定义表单元素。把开启了 **Multiple Choice** 的 **Dropdown** 元素替换为 **Checkboxes** 元素。如果你设置了 **Custom Field Name**，请更新后续节点中读取该答案的表达式。

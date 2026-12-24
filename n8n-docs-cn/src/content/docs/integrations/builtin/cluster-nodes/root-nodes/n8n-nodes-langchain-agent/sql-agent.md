@@ -2,109 +2,107 @@
 title: "SQL Agent"
 ---
 
-
-Learn how to use the SQL Agent of the AI Agent node in n8n. Follow technical documentation to integrate the SQL Agent into your workflows.
+了解如何在 n8n 中使用 AI Agent 节点的 SQL Agent。参考技术文档，把 SQL Agent 集成到你的工作流中。
 
 :::caution
-**Feature availability**
+**功能可用性**
 
-The SQL Agent is deprecated from n8n 1.82.0. New or updated AI Agent nodes use the [Tools Agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/tools-agent/) instead. Only workflows still using node version 1 of the AI Agent node can select the SQL Agent.
+从 n8n 1.82.0 起，SQL Agent 已弃用。新建或更新的 AI Agent 节点请改用 [Tools Agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/tools-agent/)。只有仍在使用 AI Agent 节点版本 1 的工作流才能选择 SQL Agent。
 
-Node version 1 of the AI Agent node is removed from n8n 3.0, so the SQL Agent stops working for all workflows. See [n8n 3.0 breaking changes](/changelog/v30-breaking-changes/) for details.
+AI Agent 节点的版本 1 将从 n8n 3.0 中移除，届时 SQL Agent 会在所有工作流中停止工作。详情参见 [n8n 3.0 破坏性变更](/changelog/v30-breaking-changes/)。
 :::
 
-The SQL Agent uses a SQL database as a data source. It can understand natural language questions, convert them into SQL queries, execute the queries, and present the results in a user-friendly format. This agent is valuable for building natural language interfaces to databases.
+SQL Agent 使用 SQL 数据库作为数据源。它能理解自然语言提问、把问题转成 SQL 查询、执行查询，并以易读的格式呈现结果。这种智能体适合为数据库构建自然语言交互界面。
 
-Refer to [AI Agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/) for more information on the AI Agent node itself.
+关于 AI Agent 节点本身的更多信息，参见 [AI Agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/)。
 
-## Node parameters <a id="node-parameters"></a>
+## 节点参数 <a id="node-parameters"></a>
 
-Configure the SQL Agent using the following parameters.
+使用以下参数配置 SQL Agent。
 
 ### Data Source <a id="data-source"></a>
 
-Choose the database to use as a data source for the node. Options include:
+选择用作节点数据源的数据库。可选：
 
-* **MySQL**: Select this option to use a MySQL database.
-  * Also select the **Credential for MySQL**.
-* **SQLite**: Select this option to use a SQLite database.
-  * You must add a [Read/Write File From Disk](/integrations/builtin/core-nodes/n8n-nodes-base-readwritefile/) node before the Agent to read your SQLite file.
-  * Also enter the **Input Binary Field** name of your SQLite file coming from the Read/Write File From Disk node.
-* **Postgres**: Select this option to use a Postgres database.
-  * Also select the **Credential for Postgres**.
+* **MySQL**：选择此项使用 MySQL 数据库。
+  * 同时选择 **Credential for MySQL**。
+* **SQLite**：选择此项使用 SQLite 数据库。
+  * 必须在智能体前添加一个 [Read/Write File From Disk](/integrations/builtin/core-nodes/n8n-nodes-base-readwritefile/) 节点来读取你的 SQLite 文件。
+  * 同时输入从 Read/Write File From Disk 节点传入的 SQLite 文件的 **Input Binary Field** 名称。
+* **Postgres**：选择此项使用 Postgres 数据库。
+  * 同时选择 **Credential for Postgres**。
 
 :::caution
-**Postgres and MySQL Agents**
+**Postgres 和 MySQL 智能体**
 
-If you are using [Postgres](/integrations/builtin/credentials/postgres/) or [MySQL](/integrations/builtin/credentials/mysql/), this agent doesn't support the credential tunnel options.
+如果你使用 [Postgres](/integrations/builtin/credentials/postgres/) 或 [MySQL](/integrations/builtin/credentials/mysql/)，此智能体不支持凭据隧道选项。
 :::
 
 ### Prompt <a id="prompt"></a>
 
-Select how you want the node to construct the prompt (also known as the user's query or input from the chat).
+选择节点构建提示词（也就是用户查询或聊天输入）的方式。
 
-Choose from:
+可选：
 
-* **Take from previous node automatically**: If you select this option, the node expects an input from a previous node called `chatInput`.
-* **Define below**: If you select this option, provide either static text or an expression for dynamic content to serve as the prompt in the **Prompt (User Message)** field.
+* **Take from previous node automatically**：选择此项时，节点期望前一个节点提供名为 `chatInput` 的输入。
+* **Define below**：选择此项时，在 **Prompt (User Message)** 字段中提供静态文本或生成动态内容的表达式，作为提示词。
 
-## Node options <a id="node-options"></a>
+## 节点选项 <a id="node-options"></a>
 
-Refine the SQL Agent node's behavior using these options:
+用以下选项微调 SQL Agent 节点的行为：
 
 ### Ignored Tables <a id="ignored-tables"></a>
 
-If you'd like the node to ignore any tables from the database, enter a comma-separated list of tables you'd like it to ignore.
+如果你想让节点忽略数据库中的某些表，请输入要忽略的表名，以逗号分隔。
 
-If left empty, the agent doesn't ignore any tables.
+留空时，智能体不会忽略任何表。
 
 ### Include Sample Rows <a id="include-sample-rows"></a>
 
-Enter the number of sample rows to include in the prompt to the agent. Default is `3`.
+输入要在发送给智能体的提示词中包含的示例行数。默认为 `3`。
 
-Sample rows help the agent understand the schema of the database, but they also increase the number of tokens used.
+示例行能帮助智能体理解数据库的 schema，但也会增加 token 的消耗量。
 
 ### Included Tables <a id="included-tables"></a>
 
-If you'd only like to include specific tables from the database, enter a comma-separated list of tables to include.
+如果你只想包含数据库中的特定表，请输入要包含的表名，以逗号分隔。
 
-If left empty, the agent includes all tables.
+留空时，智能体会包含所有表。
 
 ### Prefix Prompt <a id="prefix-prompt"></a>
 
-Enter a message you'd like to send to the agent before the **Prompt** text. This initial message can provide more context and guidance to the agent about what it can and can't do, and how to format the response.
+输入一条消息，在 **Prompt** 文本之前发送给智能体。这条初始消息可以为智能体提供更多上下文和指引，比如它能做什么、不能做什么，以及如何格式化响应。
 
-n8n fills this field with an example.
+n8n 会在该字段中填入一个示例。
 
 ### Suffix Prompt <a id="suffix-prompt"></a>
 
-Enter a message you'd like to send to the agent after the **Prompt** text.
+输入一条消息，在 **Prompt** 文本之后发送给智能体。
 
-Available LangChain expressions:
+可用的 LangChain 表达式：
 
-* `{chatHistory}`: A history of messages in this conversation, useful for maintaining context.
-* `{input}`: Contains the user prompt.
-* `{agent_scratchpad}`: Information to remember for the next iteration.
+* `{chatHistory}`：本次对话的消息历史，用于维持上下文。
+* `{input}`：包含用户提示词。
+* `{agent_scratchpad}`：下一次迭代要记住的信息。
 
-n8n fills this field with an example.
+n8n 会在该字段中填入一个示例。
 
 ### Limit <a id="limit"></a>
 
-Enter the maximum number of results to return.
+输入返回结果的最大数量。
 
-Default is `10`.
+默认为 `10`。
 
 ### Tracing Metadata <a id="tracing-metadata"></a>
 
-Add custom key-value metadata to tracing events for this agent. This is useful for filtering and debugging runs in tracing tools like [LangSmith](/build/integrate-ai/langchain-in-n8n/#在自托管的-n8n-实例中使用-langsmith).
+为此智能体的追踪事件添加自定义键值元数据。在 [LangSmith](/build/integrate-ai/langchain-in-n8n/#在自托管的-n8n-实例中使用-langsmith) 这类追踪工具中过滤和调试运行时很有用。
 
-Entries with empty keys or values are ignored.
+键或值为空的条目会被忽略。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-Refer to the main AI Agent node's [Templates and examples](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/#templates-and-examples) section.
+参见主 AI Agent 节点的[模板与示例](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/#templates-and-examples)一节。
 
-## Common issues <a id="common-issues"></a>
+## 常见问题 <a id="common-issues"></a>
 
-For common questions or issues and suggested solutions, refer to [Common issues](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/common-issues/).
-
+常见疑问、问题及建议的解决方法，参见[常见问题](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/common-issues/)。

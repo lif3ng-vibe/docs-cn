@@ -3,19 +3,19 @@ title: "npm"
 ---
 
 
-Learn how to use the npm node in n8n. Follow technical documentation to integrate npm node into your workflows.
+了解如何在 n8n 中使用 npm 节点。参考技术文档，把 npm 节点集成到你的工作流中。
 
-Use the npm node to automate work in npm, and integrate npm with other applications.
+用 npm 节点自动化 npm 中的工作，并把 npm 与其他应用集成。
 
-On this page, you'll find a list of operations the npm node supports and links to more resources.
+本页列出 npm 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [npm credentials](/integrations/builtin/credentials/npm/) for guidance on setting up authentication.
+身份验证的设置指引参见 [npm 凭据](/integrations/builtin/credentials/npm/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Package
   * Get Package Metadata
@@ -25,23 +25,22 @@ Refer to [npm credentials](/integrations/builtin/credentials/npm/) for guidance 
   * Get All Tags
   * Update a Tag
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse npm node documentation integration templates](https://n8n.io/integrations/npm) or [search all templates](https://n8n.io/workflows/)
+[浏览 npm 节点的集成模板](https://n8n.io/integrations/npm)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [npm's documentation](https://docs.npmjs.com/) for more information about the service.
+更多关于该服务的信息，参见 [npm 的文档](https://docs.npmjs.com/)。
 
-### What to do if your operation isn't supported <a id="what-to-do-if-your-operation-isnt-supported"></a>
+### 节点不支持你要用的操作时怎么办 <a id="what-to-do-if-your-operation-isnt-supported"></a>
 
-If this node doesn't support the operation you want to do, you can use the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to call the service's API.
+如果该节点不支持你要做的操作，可以用 [HTTP Request 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)调用该服务的 API。
 
-You can use the credential you created for this service in the HTTP Request node:
+你可以在 HTTP Request 节点中使用为该服务创建的凭据：
 
-1. In the HTTP Request node, select **Authentication** > **Predefined Credential Type**.
-2. Select the service you want to connect to.
-3. Select your credential.
+1. 在 HTTP Request 节点中选择 **Authentication** > **Predefined Credential Type**。
+2. 选择你要连接的服务。
+3. 选择你的凭据。
 
-Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) for more information.
-
+更多信息参见 [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/)。

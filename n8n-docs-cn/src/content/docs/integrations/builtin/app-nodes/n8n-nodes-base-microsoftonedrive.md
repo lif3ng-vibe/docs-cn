@@ -3,37 +3,37 @@ title: "Microsoft OneDrive"
 ---
 
 
-Learn how to use the Microsoft OneDrive node in n8n. Follow technical documentation to integrate Microsoft OneDrive node into your workflows.
+了解如何在 n8n 中使用 Microsoft OneDrive 节点。参考技术文档，把 Microsoft OneDrive 节点集成到你的工作流中。
 
-Use the Microsoft OneDrive node to automate work in Microsoft OneDrive, and integrate Microsoft OneDrive with other applications. n8n has built-in support for a wide range of Microsoft OneDrive features, including creating, updating, deleting, and getting files, and folders.
+用 Microsoft OneDrive 节点自动化 Microsoft OneDrive 中的工作，并把 Microsoft OneDrive 与其他应用集成。n8n 内置支持广泛的 Microsoft OneDrive 功能，包括创建、更新、删除和获取文件与文件夹。
 
-On this page, you'll find a list of operations the Microsoft OneDrive node supports and links to more resources.
+本页列出 Microsoft OneDrive 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-This node's **Authentication** dropdown offers three options:
+此节点的 **Authentication** 下拉框提供三个选项：
 
-* **OneDrive OAuth2**: the Microsoft OneDrive-specific OAuth2 credential (default).
-* **Microsoft OAuth2 (Graph)**: a generic Microsoft Graph credential that you can reuse across other Microsoft nodes. When you select this option, make sure you grant the credential the scopes this node needs (for example, `Files.ReadWrite.All`).
-* **Microsoft Entra Service Principal (App-Only)**: app-only access through a Microsoft Entra app registration, with no signed-in user. Refer to [Microsoft Entra Service Principal credentials](/integrations/builtin/credentials/microsoftentraserviceprincipal/) for setup and required application permissions.
+* **OneDrive OAuth2**：Microsoft OneDrive 专用的 OAuth2 凭据（默认）。
+* **Microsoft OAuth2 (Graph)**：通用的 Microsoft Graph 凭据，可在其他 Microsoft 节点之间复用。选择此选项时，请确保为凭据授予此节点所需的 scope（例如 `Files.ReadWrite.All`）。
+* **Microsoft Entra Service Principal (App-Only)**：通过 Microsoft Entra 应用注册实现的应用级访问，无需已登录用户。设置方式和所需应用权限参见 [Microsoft Entra Service Principal 凭据](/integrations/builtin/credentials/microsoftentraserviceprincipal/)。
 
-Refer to [Microsoft credentials](/integrations/builtin/credentials/microsoft/) for guidance on setting up authentication.
+身份验证的设置指引参见 [Microsoft 凭据](/integrations/builtin/credentials/microsoft/)。
 :::
 
 :::note
-**Government Cloud Support**
+**政府云支持**
 
-If you're using a government cloud tenant (US Government, US Government DOD, or China), make sure to select the appropriate **Microsoft Graph API Base URL** in your Microsoft credentials configuration.
+如果你使用的是政府云租户（US Government、US Government DOD 或 China），请务必在 Microsoft 凭据配置中选择合适的 **Microsoft Graph API Base URL**。
 :::
 
 :::note
-**This node can be used as an AI tool**
+**此节点可用作 AI 工具**
 
-This node can be used to enhance the capabilities of an AI agent. When used in this way, many parameters can be set automatically, or with information directed by AI - find out more in the [AI tool parameters documentation](/build/integrate-ai/ai-examples/use-ai-for-parameters/).
+此节点可用于增强 AI 智能体的能力。以这种方式使用时，许多参数可以自动设置，或根据 AI 提供的信息设置——更多信息参见 [AI 工具参数文档](/build/integrate-ai/ai-examples/use-ai-for-parameters/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * File
   * Copy a file
@@ -52,22 +52,21 @@ This node can be used to enhance the capabilities of an AI agent. When used in t
   * Search a folder
   * Share a folder
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Microsoft OneDrive node documentation integration templates](https://n8n.io/integrations/microsoft-onedrive) or [search all templates](https://n8n.io/workflows/)
+[浏览 Microsoft OneDrive 节点的集成模板](https://n8n.io/integrations/microsoft-onedrive)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Microsoft's OneDrive API documentation](https://learn.microsoft.com/en-us/onedrive/developer/rest-api/) for more information about the service.
+更多关于该服务的信息，参见 [Microsoft 的 OneDrive API 文档](https://learn.microsoft.com/en-us/onedrive/developer/rest-api/)。
 
-## Find the folder ID <a id="find-the-folder-id"></a>
+## 查找文件夹 ID <a id="find-the-folder-id"></a>
 
-To perform operations on folders, you need to supply the ID. You can find this:
+要对文件夹执行操作，你需要提供其 ID。可以通过以下方式找到：
 
-* In the URL of the folder
-* By searching for it using the node. You need to do this if using MS 365 (where OneDrive uses SharePoint behind the scenes):
-  1. Select **Resource** > **Folder**.
-  2. Select **Operation** > **Search**.
-  3. In **Query**, enter the folder name.
-  4. Select **Execute step**. n8n runs the query and returns data about the folder, including an `id` field containing the folder ID.
-
+* 在文件夹的 URL 中
+* 用节点搜索它。如果你使用 MS 365（OneDrive 在背后使用 SharePoint），就必须这样做：
+  1. 选择 **Resource** > **Folder**。
+  2. 选择 **Operation** > **Search**。
+  3. 在 **Query** 中输入文件夹名称。
+  4. 选择 **Execute step**。n8n 会运行查询并返回文件夹的相关数据，其中 `id` 字段就是文件夹 ID。

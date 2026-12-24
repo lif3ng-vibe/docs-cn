@@ -3,19 +3,19 @@ title: "Demio"
 ---
 
 
-Learn how to use the Demio node in n8n. Follow technical documentation to integrate Demio node into your workflows.
+了解如何在 n8n 中使用 Demio 节点。参考技术文档，把 Demio 节点集成到你的工作流中。
 
-Use the Demio node to automate work in Demio, and integrate Demio with other applications. n8n has built-in support for a wide range of Demio features, including getting, and registering events and reports.
+用 Demio 节点自动化 Demio 中的工作，并把 Demio 与其他应用集成。n8n 内置支持丰富的 Demio 功能，包括获取活动（event）和报告，以及报名参加活动。
 
-On this page, you'll find a list of operations the Demio node supports and links to more resources.
+本页列出 Demio 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [Demio credentials](/integrations/builtin/credentials/demio/) for guidance on setting up authentication.
+身份验证的设置指引参见 [Demio 凭据](/integrations/builtin/credentials/demio/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Event
   * Get an event
@@ -24,7 +24,6 @@ Refer to [Demio credentials](/integrations/builtin/credentials/demio/) for guida
 * Report
   * Get an event report
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Demio node documentation integration templates](https://n8n.io/integrations/demio) or [search all templates](https://n8n.io/workflows/)
-
+[浏览 Demio 节点的集成模板](https://n8n.io/integrations/demio)或[搜索全部模板](https://n8n.io/workflows/)

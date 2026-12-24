@@ -3,40 +3,39 @@ title: "Certificate Transparency"
 ---
 
 
-Learn how to use the Certificate Transparency object of the Facebook Trigger node in n8n. Follow technical documentation to integrate the Facebook Trigger node's Certificate Transparency object into y
+了解如何在 n8n 中使用 Facebook Trigger 节点的 Certificate Transparency 对象。参考技术文档，把 Facebook Trigger 节点的 Certificate Transparency 对象集成到你的工作流中。
 
-Use this object to receive updates about newly issued certificates for any domains that you have subscribed for certificate alerts or phishing alerts. Refer to [Facebook Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-facebooktrigger/) for more information on the trigger itself.
+使用此对象接收与你订阅了证书提醒（certificate alert）或钓鱼提醒（phishing alert）的域相关的、新签发证书的更新。触发器本身的更多信息参见 [Facebook Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-facebooktrigger/)。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Facebook App credentials documentation](/integrations/builtin/credentials/facebookapp/) for authentication information for this node.
+本节点的身份验证信息参见 [Facebook App 凭据文档](/integrations/builtin/credentials/facebookapp/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [Facebook Trigger integrations](https://n8n.io/integrations/facebook-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [Facebook Trigger 集成](https://n8n.io/integrations/facebook-trigger/) 页面。
 :::
 
-## Trigger configuration <a id="trigger-configuration"></a>
+## 触发器配置 <a id="trigger-configuration"></a>
 
-To configure the trigger with this Object:
+使用此对象配置触发器的步骤：
 
-1. Select the **Credential to connect with**. Select an existing or create a new [Facebook App credential](/integrations/builtin/credentials/facebookapp/).
-2. Enter the **APP ID** of the app connected to your credential. Refer to the [Facebook App credential](/integrations/builtin/credentials/facebookapp/) documentation for more information.
-3. Select **Certificate Transparency** as the **Object**.
-4. **Field Names or IDs**: By default, the node will trigger on all the available events using the `*` wildcard filter. If you'd like to limit the events, use the `X` to remove the star and use the dropdown or an expression to select the updates you're interested in. Options include:
-   * **Certificate**: Notifies you when someone issues a new certificate for your subscribed domains. You'll need to subscribe your domain for certificate alerts.
-   * **Phishing**: Notifies you when someone issues a new certificate that may be phishing one of your legitimate subscribed domains.
-5. In **Options**, turn on the toggle to **Include Values**. This Object type fails without the option enabled.
+1. 选择 **Credential to connect with**。选择已有的，或新建一个 [Facebook App 凭据](/integrations/builtin/credentials/facebookapp/)。
+2. 输入凭据所连接应用的 **APP ID**。更多信息参见 [Facebook App 凭据](/integrations/builtin/credentials/facebookapp/) 文档。
+3. **Object** 选择 **Certificate Transparency**。
+4. **Field Names or IDs**：默认情况下，节点会使用 `*` 通配符过滤器对所有可用事件触发。如果你想限制事件范围，用 `X` 移除星号，再通过下拉框或表达式选择你感兴趣的更新。选项包括：
+   * **Certificate**：当有人为你订阅的域签发新证书时通知你。你需要为你的域订阅证书提醒。
+   * **Phishing**：当有人签发的新证书可能是在仿冒你某个已订阅的合法域时通知你。
+5. 在 **Options** 中，打开 **Include Values** 开关。未启用该选项时，此对象类型会执行失败。
 
-For these alerts, you'll need to subscribe your domain to the relevant alerts:
+要使用这些提醒，你需要把你的域订阅到相应的提醒服务：
 
-* Refer to [Certificate Alerts](https://developers.facebook.com/docs/certificate-transparency-api#certificate-alerts-subscribing) for Certificate Alerts subscriptions.
-* Refer to [Phishing Alerts](https://developers.facebook.com/docs/certificate-transparency-api#phishing-alerts-subscribing) for Phishing Alerts subscriptions.
+* Certificate Alerts 的订阅参见 [Certificate Alerts](https://developers.facebook.com/docs/certificate-transparency-api#certificate-alerts-subscribing)。
+* Phishing Alerts 的订阅参见 [Phishing Alerts](https://developers.facebook.com/docs/certificate-transparency-api#phishing-alerts-subscribing)。
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Webhooks for Certificate Transparency](https://developers.facebook.com/docs/graph-api/webhooks/getting-started/webhooks-for-certificate-transparency) and Meta's [Certificate Transparency](https://developers.facebook.com/docs/graph-api/webhooks/reference/certificate-transparency/) Graph API reference for more information.
-
+更多信息参见 [Webhooks for Certificate Transparency](https://developers.facebook.com/docs/graph-api/webhooks/getting-started/webhooks-for-certificate-transparency) 和 Meta 的 [Certificate Transparency](https://developers.facebook.com/docs/graph-api/webhooks/reference/certificate-transparency/) Graph API 参考文档。

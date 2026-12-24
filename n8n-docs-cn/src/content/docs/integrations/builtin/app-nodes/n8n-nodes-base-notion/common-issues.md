@@ -3,23 +3,23 @@ title: "Common issues"
 ---
 
 
-Documentation for common issues and questions in the Notion node in n8n, a workflow automation platform. Includes details of the issue and suggested solutions.
+自动化工作流平台 n8n 中 Notion 节点常见问题与疑问的文档。包含问题的详情和对应的解决建议。
 
-Here are some common errors and issues with the [Notion node](/integrations/builtin/app-nodes/n8n-nodes-base-notion/) and steps to resolve or troubleshoot them.
+以下是 [Notion 节点](/integrations/builtin/app-nodes/n8n-nodes-base-notion/)的一些常见错误和问题，以及解决或排查步骤。
 
-## Relation property not displaying <a id="relation-property-not-displaying"></a>
+## Relation 属性不显示 <a id="relation-property-not-displaying"></a>
 
-The Notion node only supports displaying the data relation property for [two-way relations](https://www.notion.com/help/relations-and-rollups). When you connect two Notion databases with a two-way relationship, you can select or filter by the relation property when working with the Notion node's **Database Page** resource.
+Notion 节点只支持显示[双向关联（two-way relations）](https://www.notion.com/help/relations-and-rollups)的数据 relation 属性。当你用双向关系连接两个 Notion 数据库时，就可以在 Notion 节点的 **Database Page** 资源中按 relation 属性进行选择或过滤。
 
-To enable two-way relations, edit the relation property in Notion and enable the **Show on \[name of related database]** option to create a reverse relation. Select a name to use for the relation in the new context. The relation is now accessible in n8n when filtering or selecting.
+要启用双向关联，请在 Notion 中编辑 relation 属性，并开启 **Show on \[name of related database]** 选项来创建反向关联。再为新语境中的关联选择一个名称。此后在 n8n 中过滤或选择时就能访问这个关联。
 
-If you need to work with Notion databases with one-way relationship, you can use the [HTTP Request](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) with your existing Notion credentials. For example, to update a one-way relationship, you can send a `PATCH` request to the following URL:
+如果你需要处理单向关系的 Notion 数据库，可以配合已有的 Notion 凭据使用 [HTTP Request](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)。例如，要更新单向关系，可以向以下 URL 发送 `PATCH` 请求：
 
 ```
 https://api.notion.com/v1/pages/<page_id>
 ```
 
-Enable **Send Body**, set the **Body Content Type** to **JSON**, and set **Specify Body** to **Using JSON**. Afterward, you can enter a JSON object like the following into the **JSON** field:
+启用 **Send Body**，把 **Body Content Type** 设为 **JSON**，并把 **Specify Body** 设为 **Using JSON**。之后，你就可以在 **JSON** 字段中输入类似下面这样的 JSON 对象：
 
 ```json
 {
@@ -35,38 +35,37 @@ Enable **Send Body**, set the **Body Content Type** to **JSON**, and set **Speci
 }
 ```
 
-## Create toggle heading <a id="create-toggle-heading"></a>
+## 创建可折叠标题 <a id="create-toggle-heading"></a>
 
-The Notion node allows you to create headings and toggles when adding blocks to **Page**, **Database Page**, or **Block** resources. Creating toggleable headings isn't yet supported by the Notion node itself.
+在向 **Page**、**Database Page** 或 **Block** 资源添加块时，Notion 节点支持创建标题和折叠块。但 Notion 节点本身还不支持创建可折叠的标题（toggleable heading）。
 
-You can work around this be creating a regular heading and then modifying it to enable the [`is_toggleable` property](https://developers.notion.com/reference/block#headings):
+你可以先创建普通标题，再修改它来启用 [`is_toggleable` 属性](https://developers.notion.com/reference/block#headings)：
 
-1. Add a heading with Notion node.
-2. Select the resource you want to add a heading to:
-   * To add a new page with a heading, select the **Page** or **Database Page** resources with the **Create** operation.
-   * To add a heading to an existing page, select the **Block** resource with the **Append After** operation.
-3. Select **Add Block** and set the **Type Name or ID** to either **Heading 1**, **Heading 2**, or **Heading 3**.
-4. Add an [HTTP Request](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) node connected to the Notion node and select the `GET` method.
-5. Set the **URL** to `https://api.notion.com/v1/blocks/<block_ID>`. For example, if your added the heading to an existing page, you could use the following URL: `https://api.notion.com/v1/blocks/{{ $json.results[0].id }}`. If you created a new page instead of appending a block, you may need to discover the block ID by querying the page contents first.
-6. Select **Predefined Credential Type** and connect your existing Notion credentials.
-7. Add an [Edit Fields (Set)](/integrations/builtin/core-nodes/n8n-nodes-base-set/) node after the HTTP Request node.
-8. Add `heading_1.is_toggleable` as a new **Boolean** field set to `true`. Swap `heading_1` for a different heading number as necessary.
-9. Add a second HTTP Request node after the Edit Fields (Set) node.
-10. Set the **Method** to `PATCH` and use `https://api.notion.com/v1/blocks/{{ $json.id }}` as the **URL** value.
-11. Select **Predefined Credential Type** and connect your existing Notion credentials.
-12. Enable **Send Body** and set a parameter.
-13. Set the parameter **Name** to `heading_1` (substitute `heading_1` for the heading level you are using).
-14. Set the parameter **Value** to `{{ $json.heading_1 }}` (substitute `heading_1` for the heading level you are using).
+1. 用 Notion 节点添加一个标题。
+2. 选择要添加标题的资源：
+   * 要创建带标题的新页面，选择 **Page** 或 **Database Page** 资源并使用 **Create** 操作。
+   * 要在已有页面中添加标题，选择 **Block** 资源并使用 **Append After** 操作。
+3. 选择 **Add Block**，并把 **Type Name or ID** 设为 **Heading 1**、**Heading 2** 或 **Heading 3**。
+4. 添加一个连接到 Notion 节点的 [HTTP Request](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) 节点，方法选择 `GET`。
+5. 把 **URL** 设为 `https://api.notion.com/v1/blocks/<block_ID>`。例如，如果标题是添加到已有页面中的，可以使用这样的 URL：`https://api.notion.com/v1/blocks/{{ $json.results[0].id }}`。如果你创建的是新页面而不是追加块，则可能需要先查询页面内容来找到块 ID。
+6. 选择 **Predefined Credential Type**，并连接你已有的 Notion 凭据。
+7. 在 HTTP Request 节点后面添加一个 [Edit Fields (Set)](/integrations/builtin/core-nodes/n8n-nodes-base-set/) 节点。
+8. 添加 `heading_1.is_toggleable` 作为新的 **Boolean** 字段，值设为 `true`。如有必要，把 `heading_1` 换成对应的标题层级编号。
+9. 在 Edit Fields (Set) 节点后面添加第二个 HTTP Request 节点。
+10. 把 **Method** 设为 `PATCH`，**URL** 值使用 `https://api.notion.com/v1/blocks/{{ $json.id }}`。
+11. 选择 **Predefined Credential Type**，并连接你已有的 Notion 凭据。
+12. 启用 **Send Body** 并添加一个参数。
+13. 把参数 **Name** 设为 `heading_1`（把 `heading_1` 替换成你实际使用的标题层级）。
+14. 把参数 **Value** 设为 `{{ $json.heading_1 }}`（把 `heading_1` 替换成你实际使用的标题层级）。
 
-The above sequence will create a regular heading block. It will query the newly created header, add the `is_toggleable` property, and update the heading block.
+以上流程会创建一个普通标题块，然后查询这个新建的标题，添加 `is_toggleable` 属性，最后更新标题块。
 
-## Handle null and empty values <a id="handle-null-and-empty-values"></a>
+## 处理 null 和空值 <a id="handle-null-and-empty-values"></a>
 
-You may receive a validation error when working with the Notion node if you submit fields with empty or null values. This can occur any time you populate fields from previous nodes when that data is missing.
+如果你提交的字段值为空或为 null，使用 Notion 节点时可能会收到验证错误。只要从前序节点填充字段时数据缺失，就可能出现这种情况。
 
-To work around this, check for the existence of the field data before sending it to Notion or use a default value.
+要绕过这个问题，可以在发送到 Notion 之前检查字段数据是否存在，或者使用默认值。
 
-To check for the data before executing the Notion node, use an [If](/integrations/builtin/core-nodes/n8n-nodes-base-if/) node to check whether the field is unset. This allows you to use the [Edit Fields (Set)](/integrations/builtin/core-nodes/n8n-nodes-base-set/) node to conditionally remove the field when it doesn't have a valid value.
+要在 Notion 节点执行前检查数据，可以用 [If](/integrations/builtin/core-nodes/n8n-nodes-base-if/) 节点检查字段是否未设置。这样你就可以用 [Edit Fields (Set)](/integrations/builtin/core-nodes/n8n-nodes-base-set/) 节点在字段没有有效值时按条件移除它。
 
-As an alternative, you can set a default value if the incoming data doesn't provide one.
-
+另一种做法是：如果传入的数据没有提供值，就设置一个默认值。

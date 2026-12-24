@@ -3,56 +3,55 @@ title: "GitHub Document Loader"
 ---
 
 
-Learn how to use the GitHub Document Loader node in n8n. Follow technical documentation to integrate GitHub Document Loader node into your workflows.
+了解如何在 n8n 中使用 GitHub Document Loader 节点。参考技术文档，把 GitHub Document Loader 节点集成到你的工作流中。
 
 :::caution
-**Feature availability**
+**功能可用性**
 
-The GitHub Document Loader node is deprecated from n8n 1.122.0. Refer to [Deprecated and versioned nodes](/integrations/builtin/deprecated-nodes/) for more information.
+GitHub Document Loader 节点自 n8n 1.122.0 起已弃用。更多信息参见[已弃用与版本化节点](/integrations/builtin/deprecated-nodes/)。
 :::
 
-Use the GitHub Document Loader node to load data from a GitHub repository for [vector stores](#user-content-fn-1)[^1] or summarization.
+用 GitHub Document Loader 节点从 GitHub 仓库加载数据，供[向量存储](#user-content-fn-1)[^1]或摘要使用。
 
-On this page, you'll find the node parameters for the GitHub Document Loader node, and links to more resources.
+本页列出 GitHub Document Loader 节点的节点参数，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [GitHub credentials documentation](/integrations/builtin/credentials/github/) for authentication information for this node. This node doesn't support OAuth for authentication.
+身份验证的设置指引参见 [GitHub 凭据](/integrations/builtin/credentials/github/)文档。该节点不支持使用 OAuth 进行身份验证。
 :::
 
 :::note
-**Parameter resolution in sub-nodes**
+**子节点中的参数解析**
 
-Sub-nodes behave differently to other nodes when processing multiple items using an expression.
+在处理多个条目时，子节点使用表达式的方式与其他节点不同。
 
-Most nodes, including root nodes, take any number of items as input, process these items, and output the results. You can use expressions to refer to input items, and the node resolves the expression for each item in turn. For example, given an input of five `name` values, the expression `{{ $json.name }}` resolves to each name in turn.
+大多数节点（包括根节点）接受任意数量的条目作为输入，逐个处理这些条目并输出结果。你可以用表达式引用输入条目，节点会依次为每个条目解析表达式。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 会依次解析为每个名称。
 
-In sub-nodes, the expression always resolves to the first item. For example, given an input of five `name` values, the expression `{{ $json.name }}` always resolves to the first name.
+而在子节点中，表达式始终解析为第一个条目。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 始终解析为第一个名称。
 :::
 
-## Node parameters <a id="node-parameters"></a>
+## 节点参数 <a id="node-parameters"></a>
 
-* **Text Splitting**: Choose from:
-  * **Simple**: Uses the [Recursive Character Text Splitter](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-textsplitterrecursivecharactertextsplitter/) with a chunk size of 1000 and an overlap of 200.
-  * **Custom**: Allows you to connect a text splitter of your choice.
-* **Repository Link**: Enter the URL of your GitHub repository.
-* **Branch**: Enter the branch name to use.
+* **Text Splitting**：从以下选项中选择：
+  * **Simple**：使用 [Recursive Character Text Splitter](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-textsplitterrecursivecharactertextsplitter/)，块大小为 1000，重叠为 200。
+  * **Custom**：允许你连接任选的文本分割器。
+* **Repository Link**：输入你的 GitHub 仓库 URL。
+* **Branch**：输入要使用的分支名称。
 
-## Node options <a id="node-options"></a>
+## 节点选项 <a id="node-options"></a>
 
-* **Recursive**: Select whether to include sub-folders and files (turned on) or not (turned off).
-* **Ignore Paths**: Enter directories to ignore.
+* **Recursive**：选择是否包含子文件夹和文件（开启为包含，关闭为不包含）。
+* **Ignore Paths**：输入要忽略的目录。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse GitHub Document Loader node documentation integration templates](https://n8n.io/integrations/github-document-loader) or [search all templates](https://n8n.io/workflows/)
+[浏览 GitHub Document Loader 节点文档集成模板](https://n8n.io/integrations/github-document-loader)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [LangChain's documentation on document loaders](https://docs.langchain.com/oss/javascript/integrations/document_loaders/file_loaders) for more information about the service.
+更多关于该服务的信息，参见 [LangChain 的文档加载器文档](https://docs.langchain.com/oss/javascript/integrations/document_loaders/file_loaders)。
 
-View n8n's [Advanced AI](/build/integrate-ai/) documentation.
+查看 n8n 的 [Advanced AI](/build/integrate-ai/) 文档。
 
-[^1]: A vector store, or vector database, stores mathematical representations of information. Use with embeddings and retrievers to create a database that your AI can access when answering questions.
-
+[^1]: 向量存储（vector store），即向量数据库，存储信息的数学表示。配合嵌入（embedding）和检索器使用，可创建一个 AI 在回答问题时能访问的数据库。

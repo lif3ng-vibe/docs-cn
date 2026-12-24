@@ -3,19 +3,19 @@ title: "PayPal"
 ---
 
 
-Learn how to use the PayPal node in n8n. Follow technical documentation to integrate PayPal node into your workflows.
+了解如何在 n8n 中使用 PayPal 节点。参考技术文档，把 PayPal 节点集成到你的工作流中。
 
-Use the PayPal node to automate work in PayPal, and integrate PayPal with other applications. n8n has built-in support for a wide range of PayPal features, including creating a batch payout and canceling unclaimed payout items.
+用 PayPal 节点自动化 PayPal 中的工作，并把 PayPal 与其他应用集成。n8n 内置支持丰富的 PayPal 功能，包括创建批量付款（batch payout）和取消未领取的付款项。
 
-On this page, you'll find a list of operations the PayPal node supports and links to more resources.
+本页列出 PayPal 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [PayPal credentials](/integrations/builtin/credentials/paypal/) for guidance on setting up authentication.
+身份验证的设置指引参见 [PayPal 凭据](/integrations/builtin/credentials/paypal/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Payout
   * Create a batch payout
@@ -24,7 +24,6 @@ Refer to [PayPal credentials](/integrations/builtin/credentials/paypal/) for gui
   * Cancels an unclaimed payout item
   * Show payout item details
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse PayPal node documentation integration templates](https://n8n.io/integrations/paypal) or [search all templates](https://n8n.io/workflows/)
-
+[浏览 PayPal 节点的集成模板](https://n8n.io/integrations/paypal)或[搜索全部模板](https://n8n.io/workflows/)

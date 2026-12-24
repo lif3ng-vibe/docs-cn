@@ -3,19 +3,19 @@ title: "Facebook Graph API"
 ---
 
 
-Learn how to use the Facebook Graph API node in n8n. Follow technical documentation to integrate Facebook Graph API node into your workflows.
+了解如何在 n8n 中使用 Facebook Graph API 节点。参考技术文档，把 Facebook Graph API 节点集成到你的工作流中。
 
-Use the Facebook Graph API node to automate work in Facebook Graph API, and integrate Facebook Graph API with other applications. n8n has built-in support for a wide range of Facebook Graph API features, including using queries GET POST DELETE for several parameters like host URL, request methods and much more.
+用 Facebook Graph API 节点自动化 Facebook Graph API 中的工作，并把 Facebook Graph API 与其他应用集成。n8n 内置支持丰富的 Facebook Graph API 功能，包括使用 GET、POST、DELETE 查询，可设置主机 URL、请求方法等多种参数。
 
-On this page, you'll find a list of operations the Facebook Graph API node supports and links to more resources.
+本页列出 Facebook Graph API 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [Facebook Graph API credentials](/integrations/builtin/credentials/facebookgraph/) for guidance on setting up authentication.
+身份验证的设置指引参见 [Facebook Graph API 凭据](/integrations/builtin/credentials/facebookgraph/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * **Default**
   * GET
@@ -26,29 +26,28 @@ Refer to [Facebook Graph API credentials](/integrations/builtin/credentials/face
   * POST
   * DELETE
 
-### Parameters <a id="parameters"></a>
+### 参数 <a id="parameters"></a>
 
 :::note
-**This node can be used as an AI tool**
+**此节点可用作 AI 工具**
 
-This node can be used to enhance the capabilities of an AI agent. When used in this way, many parameters can be set automatically, or with information directed by AI - find out more in the [AI tool parameters documentation](/build/integrate-ai/ai-examples/use-ai-for-parameters/).
+此节点可用于增强 AI 智能体的能力。以这种方式使用时，许多参数可以自动设置，或根据 AI 提供的信息设置——更多信息参见 [AI 工具参数文档](/build/integrate-ai/ai-examples/use-ai-for-parameters/)。
 :::
 
-* **Host URL**: The host URL for the request. The following options are available:
-  * **Default**: Requests are passed to the `graph.facebook.com` host URL. Used for the majority of requests.
-  * **Video**: Requests are passed to the `graph-video.facebook.com` host URL. Used for video upload requests only.
-* **HTTP Request Method**: The method to be used for this request, from the following options:
+* **Host URL**：请求的主机 URL。可用选项如下：
+  * **Default**：请求发往 `graph.facebook.com` 主机 URL。用于大多数请求。
+  * **Video**：请求发往 `graph-video.facebook.com` 主机 URL。仅用于视频上传请求。
+* **HTTP Request Method**：本次请求使用的方法，可选：
   * **GET**
   * **POST**
   * **DELETE**
-* **Graph API Version**: The version of the [Facebook Graph API](https://developers.facebook.com/docs/graph-api/changelog) to be used for this request.
-* **Node**: The node on which to operate, for example `/<page-id>/feed`. Read more about it in the [official Facebook Developer documentation](https://developers.facebook.com/docs/graph-api/using-graph-api).
-* **Edge**: Edge of the node on which to operate. Edges represent collections of objects which are attached to the node.
-* **Ignore SSL Issues**: Toggle to still download the response even if SSL certificate validation isn't possible.
-* **Send Binary File**: Available for `POST` operations. If enabled binary data is sent as the body. Requires setting the following:
-  * **Input Binary Field**: Name of the binary property which contains the data for the file to be uploaded.
+* **Graph API Version**：本次请求使用的 [Facebook Graph API](https://developers.facebook.com/docs/graph-api/changelog) 版本。
+* **Node**：要操作的对象（node），例如 `/<page-id>/feed`。更多信息参见 [Facebook 开发者官方文档](https://developers.facebook.com/docs/graph-api/using-graph-api)。
+* **Edge**：要操作的节点上的边（edge）。边表示附着在节点上的对象集合。
+* **Ignore SSL Issues**：打开后，即使无法完成 SSL 证书校验，也照样下载响应。
+* **Send Binary File**：可用于 `POST` 操作。启用后，二进制数据会作为请求体发送。需要设置以下内容：
+  * **Input Binary Field**：包含要上传文件数据的二进制属性名称。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Facebook Graph API node documentation integration templates](https://n8n.io/integrations/facebook-graph-api) or [search all templates](https://n8n.io/workflows/)
-
+[浏览 Facebook Graph API 节点的集成模板](https://n8n.io/integrations/facebook-graph-api)或[搜索全部模板](https://n8n.io/workflows/)

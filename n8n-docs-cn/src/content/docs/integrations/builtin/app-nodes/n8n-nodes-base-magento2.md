@@ -3,19 +3,19 @@ title: "Magento 2"
 ---
 
 
-Learn how to use the Magento 2 node in n8n. Follow technical documentation to integrate Magento 2 node into your workflows.
+了解如何在 n8n 中使用 Magento 2 节点。参考技术文档，把 Magento 2 节点集成到你的工作流中。
 
-Use the Magento 2 node to automate work in Magento 2, and integrate Magento 2 with other applications. n8n has built-in support for a wide range of Magento 2 features, including creating, updating, deleting, and getting customers, invoices, orders, and projects.
+用 Magento 2 节点自动化 Magento 2 中的工作，并把 Magento 2 与其他应用集成。n8n 内置支持丰富的 Magento 2 功能，包括创建、更新、删除和获取客户（customer）、发票（invoice）、订单（order）和项目。
 
-On this page, you'll find a list of operations the Magento 2 node supports and links to more resources.
+本页列出 Magento 2 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [Magento 2 credentials](/integrations/builtin/credentials/magento2/) for guidance on setting up authentication.
+身份验证的设置指引参见 [Magento 2 凭据](/integrations/builtin/credentials/magento2/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Customer
   * Create a new customer
@@ -37,19 +37,18 @@ Refer to [Magento 2 credentials](/integrations/builtin/credentials/magento2/) fo
   * Get all products
   * Update a product
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Magento 2 node documentation integration templates](https://n8n.io/integrations/magento-2) or [search all templates](https://n8n.io/workflows/)
+[浏览 Magento 2 节点的集成模板](https://n8n.io/integrations/magento-2)或[搜索全部模板](https://n8n.io/workflows/)
 
-### What to do if your operation isn't supported <a id="what-to-do-if-your-operation-isnt-supported"></a>
+### 如果所需操作不受支持 <a id="what-to-do-if-your-operation-isnt-supported"></a>
 
-If this node doesn't support the operation you want to do, you can use the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to call the service's API.
+如果此节点不支持你想执行的操作，可以使用 [HTTP Request 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)调用该服务的 API。
 
-You can use the credential you created for this service in the HTTP Request node:
+你可以在 HTTP Request 节点中使用为该服务创建的凭据：
 
-1. In the HTTP Request node, select **Authentication** > **Predefined Credential Type**.
-2. Select the service you want to connect to.
-3. Select your credential.
+1. 在 HTTP Request 节点中，选择 **Authentication** > **Predefined Credential Type**。
+2. 选择你要连接的服务。
+3. 选择你的凭据。
 
-Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) for more information.
-
+更多信息参见[自定义 API 操作](/integrations/builtin/custom-api-actions-for-existing-nodes/)。

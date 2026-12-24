@@ -3,64 +3,63 @@ title: "Telegram"
 ---
 
 
-Documentation for the Telegram node in n8n, a workflow automation platform. Includes details of operations and configuration, and links to examples and credentials information.
+n8n（自动化工作流平台）中 Telegram 节点的文档。包含操作与配置的详细说明，以及示例和凭据信息的链接。
 
-Use the Telegram node to automate work in [Telegram](https://telegram.org/) and integrate Telegram with other applications. n8n has built-in support for a wide range of Telegram features, including getting files as well as deleting and editing messages.
+用 Telegram 节点自动化 [Telegram](https://telegram.org/) 中的工作，并把 Telegram 与其他应用集成。n8n 内置支持丰富的 Telegram 功能，包括获取文件，以及删除和编辑消息。
 
-On this page, you'll find a list of operations the Telegram node supports and links to more resources.
+本页列出 Telegram 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [Telegram credentials](/integrations/builtin/credentials/telegram/) for guidance on setting up authentication.
+身份验证的设置指引参见 [Telegram 凭据](/integrations/builtin/credentials/telegram/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
-* [**Chat** operations](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/chat-operations/)
-  * [**Get**](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/chat-operations/#get-chat) up-to-date information about a chat.
-  * [**Get Administrators**](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/chat-operations/#get-administrators): Get a list of all administrators in a chat.
-  * [**Get Member**](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/chat-operations/#get-chat-member): Get the details of a chat member.
-  * [**Leave**](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/chat-operations/#leave-chat) a chat.
-  * [**Set Description**](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/chat-operations/#set-description) of a chat.
-  * [**Set Title**](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/chat-operations/#set-title) of a chat.
-* [**Callback** operations](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/callback-operations/)
-  * [**Answer Query**](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/callback-operations/#answer-query): Send answers to callback queries sent from [inline keyboards](https://core.telegram.org/bots/features#inline-keyboards).
-  * [**Answer Inline Query**](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/callback-operations/#answer-inline-query): Send answers to callback queries sent from inline queries.
-* [**File** operations](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/file-operations/)
-  * [**Get File**](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/file-operations/#get-file) from Telegram.
-* [**Message** operations](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/message-operations/)<br>
+* [**Chat** 操作](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/chat-operations/)
+  * [**Get**](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/chat-operations/#get-chat)：获取聊天的最新信息。
+  * [**Get Administrators**](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/chat-operations/#get-administrators)：获取聊天中所有管理员的列表。
+  * [**Get Member**](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/chat-operations/#get-chat-member)：获取聊天成员的详细信息。
+  * [**Leave**](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/chat-operations/#leave-chat)：退出聊天。
+  * [**Set Description**](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/chat-operations/#set-description)：设置聊天的描述。
+  * [**Set Title**](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/chat-operations/#set-title)：设置聊天的标题。
+* [**Callback** 操作](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/callback-operations/)
+  * [**Answer Query**](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/callback-operations/#answer-query)：对来自[内联键盘](https://core.telegram.org/bots/features#inline-keyboards)的回调查询（callback query）发送应答。
+  * [**Answer Inline Query**](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/callback-operations/#answer-inline-query)：对来自内联查询（inline query）的回调查询发送应答。
+* [**File** 操作](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/file-operations/)
+  * [**Get File**](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/file-operations/#get-file)：从 Telegram 获取文件。
+* [**Message** 操作](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/message-operations/)<br>
 
-  * [**Delete Chat Message**](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/message-operations/#delete-chat-message).
-  * [**Edit Message Text**](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/message-operations/#edit-message-text): Edit the text of an existing message.
-  * [**Pin Chat Message**](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/message-operations/#pin-chat-message) for the chat.
-  * [**Send Animation**](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/message-operations/#send-animation) to the chat.
-    * For use with GIFs or H.264/MPEG-4 AVC videos without sound up to 50 MB in size.
-  * [**Send Audio**](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/message-operations/#send-audio) file to the chat and display it in the music player.
-  * [**Send Chat Action**](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/message-operations/#send-chat-action): Tell the user that something is happening on the bot's side. The status is set for 5 seconds or less.
-  * [**Send Document**](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/message-operations/#send-document) to the chat.
-  * [**Send Location**](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/message-operations/#send-location): Send a geolocation to the chat.
-  * [**Send Media Group**](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/message-operations/#send-media-group): Send a group of photos and/or videos.
-  * [**Send Message**](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/message-operations/#send-message) to the chat.
-  * [**Send Photo**](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/message-operations/#send-photo) to the chat.
-  * [**Send Sticker**](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/message-operations/#send-sticker) to the chat.
-    * For use with static .WEBP, animated .TGS, or video .WEBM stickers.
-  * [**Send Video**](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/message-operations/#send-video) to the chat.
-  * [**Unpin Chat Message**](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/message-operations/#unpin-chat-message) from the chat.
+  * [**Delete Chat Message**](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/message-operations/#delete-chat-message)：删除聊天消息。
+  * [**Edit Message Text**](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/message-operations/#edit-message-text)：编辑已有消息的文本。
+  * [**Pin Chat Message**](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/message-operations/#pin-chat-message)：在聊天中置顶消息。
+  * [**Send Animation**](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/message-operations/#send-animation)：向聊天发送动图。
+    * 适用于 GIF 或无声音的 H.264/MPEG-4 AVC 视频，大小不超过 50 MB。
+  * [**Send Audio**](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/message-operations/#send-audio)：向聊天发送音频文件，并在音乐播放器中显示。
+  * [**Send Chat Action**](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/message-operations/#send-chat-action)：告知用户机器人一侧正在处理某些事情。该状态的持续时间不超过 5 秒。
+  * [**Send Document**](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/message-operations/#send-document)：向聊天发送文档。
+  * [**Send Location**](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/message-operations/#send-location)：向聊天发送地理位置。
+  * [**Send Media Group**](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/message-operations/#send-media-group)：发送一组照片和/或视频。
+  * [**Send Message**](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/message-operations/#send-message)：向聊天发送消息。
+  * [**Send Photo**](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/message-operations/#send-photo)：向聊天发送照片。
+  * [**Send Sticker**](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/message-operations/#send-sticker)：向聊天发送贴纸（sticker）。
+    * 适用于静态 .WEBP、动态 .TGS 或视频 .WEBM 贴纸。
+  * [**Send Video**](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/message-operations/#send-video)：向聊天发送视频。
+  * [**Unpin Chat Message**](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/message-operations/#unpin-chat-message)：取消置顶聊天中的消息。
 
-  <div data-gb-custom-block data-tag="hint" data-style="info" class="hint hint-info"><p><strong>Add bot to channel</strong></p><p>To use most of the <strong>Message</strong> operations, you must add your bot to a channel so that it can send messages to that channel. Refer to <a href="/integrations/builtin/app-nodes/n8n-nodes-base-telegram/common-issues/#add-a-bot-to-a-telegram-channel">Common Issues | Add a bot to a Telegram channel</a> for more information.</p></div>
+  <div data-gb-custom-block data-tag="hint" data-style="info" class="hint hint-info"><p><strong>把机器人添加到频道</strong></p><p>要使用大多数 <strong>Message</strong> 操作，你必须把机器人添加到频道，这样它才能向该频道发送消息。更多信息参见 <a href="/integrations/builtin/app-nodes/n8n-nodes-base-telegram/common-issues/#add-a-bot-to-a-telegram-channel">常见问题 | 把机器人添加到 Telegram 频道</a>。</p></div>
 
-  ## Templates and examples
+  ## 模板与示例
 
-[Browse n8n-nodes-base.telegram integration templates](https://n8n.io/integrations/telegram) or [search all templates](https://n8n.io/workflows/)
+[浏览 n8n-nodes-base.telegram 的集成模板](https://n8n.io/integrations/telegram)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Telegram's API documentation](https://core.telegram.org/bots/api) for more information about the service.
+更多关于该服务的信息，参见 [Telegram 的 API 文档](https://core.telegram.org/bots/api)。
 
-n8n provides a trigger node for Telegram. Refer to the [Telegram Trigger node documentation](/integrations/builtin/trigger-nodes/n8n-nodes-base-telegramtrigger/) for more information.
+n8n 为 Telegram 提供了触发器节点。更多信息参见 [Telegram Trigger 节点文档](/integrations/builtin/trigger-nodes/n8n-nodes-base-telegramtrigger/)。
 
-## Common issues <a id="common-issues"></a>
+## 常见问题 <a id="common-issues"></a>
 
-For common errors or issues and suggested resolution steps, refer to [Common Issues](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/common-issues/).
-
+常见错误或问题及建议的解决步骤，参见[常见问题](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/common-issues/)。

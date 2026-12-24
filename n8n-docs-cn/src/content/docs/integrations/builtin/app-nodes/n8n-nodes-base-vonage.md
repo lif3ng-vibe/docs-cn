@@ -3,24 +3,23 @@ title: "Vonage"
 ---
 
 
-Learn how to use the Vonage node in n8n. Follow technical documentation to integrate Vonage node into your workflows.
+了解如何在 n8n 中使用 Vonage 节点。参考技术文档，把 Vonage 节点集成到你的工作流中。
 
-Use the Vonage node to automate work in Vonage, and integrate Vonage with other applications. n8n supports sending SMS with Vonage.
+用 Vonage 节点自动化 Vonage 中的工作，并把 Vonage 与其他应用集成。n8n 支持通过 Vonage 发送 SMS。
 
-On this page, you'll find a list of operations the Vonage node supports and links to more resources.
+本页列出 Vonage 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [Vonage credentials](/integrations/builtin/credentials/vonage/) for guidance on setting up authentication.
+身份验证的设置指引参见 [Vonage 凭据](/integrations/builtin/credentials/vonage/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * SMS
   * Send
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Vonage node documentation integration templates](https://n8n.io/integrations/vonage) or [search all templates](https://n8n.io/workflows/)
-
+[浏览 Vonage 节点的集成模板](https://n8n.io/integrations/vonage)或[搜索全部模板](https://n8n.io/workflows/)

@@ -3,185 +3,184 @@ title: "Custom Endpoint Chat Model"
 ---
 
 
-Learn how to use the Custom Endpoint Chat Model node in n8n. Follow technical documentation to integrate the Custom Endpoint Chat Model node into your workflows.
+了解如何在 n8n 中使用 Custom Endpoint Chat Model 节点。参考技术文档，把 Custom Endpoint Chat Model 节点集成到你的工作流中。
 
-Use the **Custom Endpoint Chat Model** node to give an **AI Agent** a model on any endpoint that speaks the OpenAI API, such as an AI gateway, an API management proxy, or a self-hosted model. Examples include LiteLLM, Portkey, Kong AI Gateway, Azure API Management, vLLM, and NVIDIA NIM.
+用 **Custom Endpoint Chat Model** 节点，把任意一个讲 OpenAI API 的端点上的模型接给 **AI Agent**——例如 AI 网关、API 管理代理或自托管模型。典型例子有 LiteLLM、Portkey、Kong AI Gateway、Azure API Management、vLLM 和 NVIDIA NIM。
 
-The model streams on both API formats, so an agent built on it can stream its answer the same way it does on the other chat model sub-nodes. The gateway must serve streaming for the format you chose.
-
-:::note
-**Feature availability**
-
-The **Custom Endpoint Chat Model** node is available from n8n 2.50.0 and n8n 3.4.0.
-:::
-
-On this page, you'll find the node parameters for the Custom Endpoint Chat Model node and links to more resources.
+模型在两种 API 格式上都支持流式输出，因此基于它构建的智能体可以像其他聊天模型子节点一样流式给出答案。网关必须为你选定的格式提供流式服务。
 
 :::note
-**Credentials**
+**功能可用性**
 
-Refer to the [Custom Model Endpoint credentials documentation](/integrations/builtin/credentials/custommodelendpoint/) for authentication information for this node.
+**Custom Endpoint Chat Model** 节点从 n8n 2.50.0 和 n8n 3.4.0 起可用。
+:::
+
+本页列出 Custom Endpoint Chat Model 节点的节点参数，并提供更多资源的链接。
+
+:::note
+**凭据**
+
+身份验证的设置指引参见 [Custom Model Endpoint 凭据](/integrations/builtin/credentials/custommodelendpoint/)文档。
 :::
 
 :::note
-**Parameter resolution in sub-nodes**
+**子节点中的参数解析**
 
-Sub-nodes behave differently to other nodes when processing multiple items using an expression.
+在处理多个条目时，子节点使用表达式的方式与其他节点不同。
 
-Most nodes, including root nodes, take any number of items as input, process these items, and output the results. You can use expressions to refer to input items, and the node resolves the expression for each item in turn. For example, given an input of five `name` values, the expression `{{ $json.name }}` resolves to each name in turn.
+大多数节点（包括根节点）接受任意数量的条目作为输入，逐个处理这些条目并输出结果。你可以用表达式引用输入条目，节点会依次为每个条目解析表达式。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 会依次解析为每个名称。
 
-In sub-nodes, the expression always resolves to the first item. For example, given an input of five `name` values, the expression `{{ $json.name }}` always resolves to the first name.
+而在子节点中，表达式始终解析为第一个条目。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 始终解析为第一个名称。
 :::
 
-To send a single prompt in a workflow rather than attach a model to an agent, use the [**Custom Model Endpoint**](/integrations/builtin/app-nodes/n8n-nodes-langchain-custommodelendpoint/) node instead.
+如果只是想在工作流中发送单个提示词，而不是给智能体挂载模型，请改用 [**Custom Model Endpoint**](/integrations/builtin/app-nodes/n8n-nodes-langchain-custommodelendpoint/) 节点。
 
-## Node parameters
+## 节点参数
 
 ### Authentication
 
-Choose whether the node uses a **Custom Model Endpoint** credential or an existing **OpenAI** credential. An OpenAI credential works so you can move an existing workflow without rebuilding its credential first, but it can only send a Bearer token and one custom header.
+选择节点使用 **Custom Model Endpoint** 凭据还是已有的 **OpenAI** 凭据。OpenAI 凭据也能用，这样你可以直接迁移现有工作流而不必先重建凭据，但它只能发送一个 Bearer 令牌和一个自定义头。
 
 ### Model
 
-The model to send the prompt to, as your gateway names it.
+要发送提示词的模型，按你的网关所用的名称填写。
 
-**By ID** is the default: type the model name. Use **From List** to pick from the models your gateway reports, which only works when the gateway serves a compatible `GET /models`. Not every gateway serves that route, which is why typing the ID stays the default.
+默认是 **By ID**：直接输入模型名称。**From List** 用于从网关上报的模型中挑选，前提是网关提供兼容的 `GET /models`。并非所有网关都提供该路由，因此直接输入 ID 仍是默认方式。
 
-Model names differ between gateways. The same underlying model might be `gpt-4o` on one gateway and `openai/gpt-4o` on another, so changing gateway can mean changing this field too.
+模型名称因网关而异。同一个底层模型在一个网关上可能叫 `gpt-4o`，在另一个网关上叫 `openai/gpt-4o`，因此更换网关可能意味着也要改这个字段。
 
 ### API Format
 
-Which API of your gateway to call. **Chat Completions** is the default. **Responses** calls your gateway's Responses API instead, which not every gateway serves.
+调用网关的哪个 API。默认为 **Chat Completions**。**Responses** 改为调用网关的 Responses API，并非所有网关都提供该 API。
 
-The choice changes which node options apply. For a tool an **AI Agent** supplies, n8n sends the shape the chosen API needs. A tool you write yourself in **Extra Body** goes to the gateway unchanged, so write it in the shape of the API you chose. The OpenAI built-in tools aren't available on either format.
+这个选择会影响哪些节点选项生效。对于 **AI Agent** 提供的工具，n8n 会按所选 API 需要的形状发送。你在 **Extra Body** 中自己写的工具会原样发给网关，因此请按你选定的 API 形状来写。OpenAI 内置工具在两种格式下都不可用。
 
 ### Headers
 
-Headers for this request only. Values accept expressions.
+仅用于本次请求的头。值可以使用表达式。
 
-An expression here resolves against the first input item of the agent, so one value goes out on every call of a run. To give each item its own header value, use the [**Custom Model Endpoint**](/integrations/builtin/app-nodes/n8n-nodes-langchain-custommodelendpoint/) node, which resolves its headers for each item.
+这里的表达式会基于智能体的第一个输入条目解析，因此一次运行中每次调用发出的都是同一个值。要让每个条目有自己的头值，请使用 [**Custom Model Endpoint**](/integrations/builtin/app-nodes/n8n-nodes-langchain-custommodelendpoint/) 节点，它会为每个条目分别解析头。
 
-Headers your gateway needs on every call belong on the credential instead, as **Gateway Headers**. n8n encrypts those and sends them on the model list as well. They don't travel on the OAuth2 token request.
+网关每次调用都需要头应放到凭据上，即 **Gateway Headers**。n8n 会加密这些头，并在获取模型列表时也一并发送。它们不会随 OAuth2 令牌请求一起发送。
 
 ### Extra Body
 
-JSON merged into the request body, for fields your gateway or provider accepts that this node has no field for.
+合并进请求体的 JSON，用于网关或提供商接受而本节点没有对应字段的字段。
 
 ### Send n8n Context Headers
 
-On by default. Sends three headers so your gateway can attribute usage and cost:
+默认开启。发送三个头，让你的网关能够归因用量与成本：
 
 * `x-n8n-workflow-id`
 * `x-n8n-workflow-name`
 * `x-n8n-execution-id`
 
-A header is only sent when it has a value. n8n URL-encodes a workflow name that contains non-English characters, so it won't break the request.
+头只有在其有值时才会发送。工作流名称包含非英文字符时，n8n 会做 URL 编码，因此不会破坏请求。
 
-The project ID isn't sent, because a node can't read the project it belongs to. To send a project name, add it as a gateway header on the credential or as a per-request header in **Headers**.
+项目 ID 不会被发送，因为节点无法读取自己所属的项目。要发送项目名称，请把它加为凭据上的网关头，或在 **Headers** 中作为每次请求的头添加。
 
-## Node options
+## 节点选项
 
-Use these options to further refine the node's behavior. Some of them only apply to one **API Format**, and n8n hides the ones that don't apply to your choice.
+用这些选项进一步细化节点的行为。其中一些只对某一种 **API Format** 生效，n8n 会隐藏不适用于你选择的那些选项。
 
 ### Frequency Penalty
 
-Use this option to control the chance of the model repeating itself. Higher values reduce the chance of the model repeating itself.
+用此选项控制模型重复自己的概率。值越高，模型重复自己的可能性越低。
 
-Only on **Chat Completions**.
+仅限 **Chat Completions**。
 
 ### Max Output Tokens
 
-Enter the cap on the tokens generated. n8n sends this as `max_output_tokens`.
+输入生成 token 的上限。n8n 以 `max_output_tokens` 发送此项。
 
-Only on **Responses**.
+仅限 **Responses**。
 
 ### Maximum Number of Tokens
 
-Enter the maximum number of tokens used, which sets the completion length. n8n sends this as `max_completion_tokens` for a reasoning model and as `max_tokens` otherwise. Use **Extra Body** to force a different field.
+输入使用的最大 token 数，它决定补全内容的长度。n8n 对推理模型以 `max_completion_tokens` 发送，其他情况以 `max_tokens` 发送。要强制使用其他字段，请用 **Extra Body**。
 
-Only on **Chat Completions**. On **Responses**, use **Max Output Tokens** instead.
+仅限 **Chat Completions**。在 **Responses** 上请改用 **Max Output Tokens**。
 
 ### Max Retries
 
-Enter the maximum number of times to retry a request that times out, hits a rate limit, or fails on the gateway (status 408, 429, or 5xx).
+输入请求的最大重试次数，适用于超时、命中速率限制或在网关上失败（状态码 408、429 或 5xx）的请求。
 
 ### Presence Penalty
 
-Use this option to control the chance of the model talking about new topics. Higher values increase the chance of the model talking about new topics.
+用此选项控制模型谈论新话题的概率。值越高，模型谈论新话题的可能性越大。
 
-Only on **Chat Completions**.
+仅限 **Chat Completions**。
 
 ### Reasoning Summary
 
-Ask a reasoning model to summarize its reasoning. Choose **Auto**, **Concise**, or **Detailed**. Not every model or gateway serves one.
+让推理模型总结自己的推理。可选 **Auto**、**Concise** 或 **Detailed**。并非每个模型或网关都提供此功能。
 
-Only on **Responses**.
+仅限 **Responses**。
 
 ### Sampling Temperature
 
-Use this option to control the randomness of the sampling process. A higher temperature creates more diverse sampling, but increases the risk of hallucinations.
+用此选项控制采样过程的随机性。温度越高，采样越多样，但产生幻觉的风险也越大。
 
 ### Seed
 
-Ask the provider to sample deterministically. Not every provider honors it.
+让提供商进行确定性采样。并非每个提供商都会遵守。
 
-Only on **Chat Completions**.
+仅限 **Chat Completions**。
 
 ### Stop Sequences
 
-Comma-separated strings that end the answer when the model produces one.
+以逗号分隔的字符串，模型生成其中之一即结束回答。
 
-Only on **Chat Completions**.
+仅限 **Chat Completions**。
 
 ### Store Response
 
-Turn this on to let the gateway keep the response, so a later call can refer to it. Off by default.
+开启后，网关会保留响应，后续调用可以引用它。默认关闭。
 
-Only on **Responses**.
+仅限 **Responses**。
 
 ### Timeout
 
-Enter the maximum request time in milliseconds.
+输入请求的最长时间（毫秒）。
 
 ### Top P
 
-Use this option to set the probability the completion should use. Use a lower value to ignore less probable options. Change this or the temperature, not both.
+用此选项设置补全内容采用的概率。取较低值可忽略可能性较低的选项。调整此项或温度，不要同时调整两者。
 
 ### Truncation
 
-What to do when the conversation outgrows the context window. **Auto** drops items from the middle. **Disabled** fails the request.
+会话超出上下文窗口时的处理方式。**Auto** 会从中间丢弃条目。**Disabled** 会让请求失败。
 
-Only on **Responses**.
+仅限 **Responses**。
 
-## Templates and examples
+## 模板与示例
 
-[Search all templates](https://n8n.io/workflows/) for workflows you can adapt.
+[搜索全部模板](https://n8n.io/workflows/)，找到可供你改造的工作流。
 
-## Related resources
+## 相关资源
 
-Refer to the OpenAI API reference for the request and response format these endpoints follow: [Chat Completions](https://platform.openai.com/docs/api-reference/chat) for the default format, and [Responses](https://platform.openai.com/docs/api-reference/responses) when you set **API Format** to **Responses**.
+这些端点遵循的请求与响应格式参见 OpenAI API 参考：默认格式见 [Chat Completions](https://platform.openai.com/docs/api-reference/chat)，把 **API Format** 设为 **Responses** 时见 [Responses](https://platform.openai.com/docs/api-reference/responses)。
 
-To move an existing workflow from the OpenAI Chat Model sub-node with a Base URL override, see [Moving from the OpenAI node with a custom Base URL](/integrations/builtin/credentials/custommodelendpoint/#moving-from-the-openai-node-with-a-custom-base-url).
+要把现有工作流从带 Base URL 覆盖的 OpenAI Chat Model 子节点迁移过来，参见[从自定义 Base URL 的 OpenAI 节点迁移](/integrations/builtin/credentials/custommodelendpoint/#moving-from-the-openai-node-with-a-custom-base-url)。
 
-View n8n's [Advanced AI](/build/integrate-ai/) documentation.
+查看 n8n 的 [Advanced AI](/build/integrate-ai/) 文档。
 
-## Common issues
+## 常见问题
 
-Here are some common errors and issues with the Custom Endpoint Chat Model node and steps to resolve or troubleshoot them.
+以下是 Custom Endpoint Chat Model 节点的一些常见错误与问题，以及解决或排查它们的步骤。
 
 ### `This gateway does not publish a model list`
 
-The gateway doesn't serve a compatible `GET /models`. Not every gateway does, so this isn't always a fault. If your gateway does serve a model list, check that **Base URL** matches the API path, including a version segment such as `/v1` when the gateway requires one. Otherwise switch **Model** to **By ID** and type the name your gateway uses.
+网关没有提供兼容的 `GET /models`。并非所有网关都提供，所以这不一定意味着故障。如果你的网关确实提供模型列表，请检查 **Base URL** 是否与 API 路径匹配，包括网关要求时的版本段（例如 `/v1`）。否则，把 **Model** 切换到 **By ID**，输入你的网关所用的名称。
 
 ### `The credential has no usable Base URL`
 
-**Base URL** on the credential is empty, or isn't an absolute `http` or `https` URL.
+凭据上的 **Base URL** 为空，或不是绝对的 `http` 或 `https` URL。
 
-### The agent fails with the gateway's error
+### 智能体带着网关的错误失败
 
-Check the gateway's own response first. The node surfaces the gateway's error text rather than replacing it with a generic message, so a rejected key, a disabled deployment, and an exhausted quota each read differently.
+先查看网关自身的响应。节点会把网关的错误文本原样呈现，而不是替换成笼统消息，因此被拒绝的密钥、被停用的部署和耗尽的额度各自呈现为不同的报错。
 
-### Tool calling returns an error from the provider
+### 工具调用返回提供商的错误
 
-Not every provider behind a gateway supports tool calling. When the provider doesn't, you get the provider's own error rather than a silent failure.
-
+并非网关背后的每个提供商都支持工具调用。提供商不支持时，你会拿到提供商自己的错误，而不是静默失败。

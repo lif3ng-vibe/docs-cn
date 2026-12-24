@@ -3,23 +3,23 @@ title: "Affinity Trigger"
 ---
 
 
-Learn how to use the Affinity Trigger node in n8n. Follow technical documentation to integrate Affinity Trigger node into your workflows.
+了解如何在 n8n 中使用 Affinity Trigger 节点。参考技术文档，把 Affinity Trigger 节点集成到你的工作流中。
 
-[Affinity](https://www.affinity.co/) is a powerful relationship intelligence platform enabling teams to leverage their network to close the next big deal.
+[Affinity](https://www.affinity.co/) 是一个强大的关系智能平台，帮助团队利用自己的人脉网络促成下一笔大交易。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Affinity credentials documentation](/integrations/builtin/credentials/affinity/) for authentication information for this node.
+本节点的身份验证信息参见 [Affinity 凭据文档](/integrations/builtin/credentials/affinity/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [Affinity Trigger integrations](https://n8n.io/integrations/affinity-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [Affinity Trigger 集成](https://n8n.io/integrations/affinity-trigger/) 页面。
 :::
 
-## Events <a id="events"></a>
+## 事件 <a id="events"></a>
 
 * Field value
   * Created
@@ -56,11 +56,10 @@ For usage examples and templates to help you get started, refer to n8n's [Affini
   * Deleted
   * Updated
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-n8n provides an app node for Affinity. Refer to the [Affinity node documentation](/integrations/builtin/app-nodes/n8n-nodes-base-affinity/) for more information.
+n8n 为 Affinity 提供了应用节点。更多信息参见 [Affinity 节点文档](/integrations/builtin/app-nodes/n8n-nodes-base-affinity/)。
 
-View [example workflows and related content](https://n8n.io/integrations/affinity-trigger/) on n8n's website.
+在 n8n 网站上查看[示例工作流和相关内容](https://n8n.io/integrations/affinity-trigger/)。
 
-Refer to [Affinity's documentation](https://api-docs.affinity.co/) for details about their API.
-
+Affinity API 的详细信息参见 [Affinity 的文档](https://api-docs.affinity.co/)。

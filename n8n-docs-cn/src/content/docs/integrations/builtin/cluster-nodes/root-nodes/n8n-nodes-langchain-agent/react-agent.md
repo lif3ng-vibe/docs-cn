@@ -2,99 +2,97 @@
 title: "ReAct Agent"
 ---
 
-
-Learn how to use the ReAct Agent of the AI Agent node in n8n. Follow technical documentation to integrate the ReAct Agent into your workflows.
+了解如何在 n8n 中使用 AI Agent 节点的 ReAct Agent。参考技术文档，把 ReAct Agent 集成到你的工作流中。
 
 :::caution
-**Feature availability**
+**功能可用性**
 
-The ReAct Agent is deprecated from n8n 1.82.0. New or updated AI Agent nodes use the [Tools Agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/tools-agent/) instead. Only workflows still using node version 1 of the AI Agent node can select the ReAct Agent.
+从 n8n 1.82.0 起，ReAct Agent 已弃用。新建或更新的 AI Agent 节点请改用 [Tools Agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/tools-agent/)。只有仍在使用 AI Agent 节点版本 1 的工作流才能选择 ReAct Agent。
 
-Node version 1 of the AI Agent node is removed from n8n 3.0, so the ReAct Agent stops working for all workflows. See [n8n 3.0 breaking changes](/changelog/v30-breaking-changes/) for details.
+AI Agent 节点的版本 1 将从 n8n 3.0 中移除，届时 ReAct Agent 会在所有工作流中停止工作。详情参见 [n8n 3.0 破坏性变更](/changelog/v30-breaking-changes/)。
 :::
 
-The ReAct Agent node implements [ReAct](https://react-lm.github.io/) logic. ReAct (reasoning and acting) brings together the reasoning powers of chain-of-thought prompting and action plan generation.
+ReAct Agent 节点实现了 [ReAct](https://react-lm.github.io/) 逻辑。ReAct（推理与行动）结合了思维链提示（chain-of-thought prompting）的推理能力和行动计划生成能力。
 
-The ReAct Agent reasons about a given task, determines the necessary actions, and then executes them. It follows the cycle of reasoning and acting until it completes the task. The ReAct agent can break down complex tasks into smaller sub-tasks, prioritise them, and execute them one after the other.
+ReAct Agent 对给定任务进行推理，确定所需的行动，然后执行这些行动。它遵循推理与行动的循环，直到完成任务。ReAct 智能体可以把复杂任务拆成较小的子任务，排定优先级，然后逐一执行。
 
-Refer to [AI Agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/) for more information on the AI Agent node itself.
+关于 AI Agent 节点本身的更多信息，参见 [AI Agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/)。
 
 :::note
-**No memory**
+**不支持记忆**
 
-The ReAct agent doesn't support memory sub-nodes. This means it can't recall previous prompts or simulate an ongoing conversation.
+ReAct 智能体不支持记忆（memory）子节点。这意味着它无法回忆之前的提示词，也无法模拟持续的对话。
 :::
 
-## Node parameters <a id="node-parameters"></a>
+## 节点参数 <a id="node-parameters"></a>
 
-Configure the ReAct Agent using the following parameters.
+使用以下参数配置 ReAct Agent。
 
 ### Prompt <a id="prompt"></a>
 
-Select how you want the node to construct the prompt (also known as the user's query or input from the chat).
+选择节点构建提示词（也就是用户查询或聊天输入）的方式。
 
-Choose from:
+可选：
 
-* **Take from previous node automatically**: If you select this option, the node expects an input from a previous node called `chatInput`.
-* **Define below**: If you select this option, provide either static text or an expression for dynamic content to serve as the prompt in the **Prompt (User Message)** field.
+* **Take from previous node automatically**：选择此项时，节点期望前一个节点提供名为 `chatInput` 的输入。
+* **Define below**：选择此项时，在 **Prompt (User Message)** 字段中提供静态文本或生成动态内容的表达式，作为提示词。
 
 ### Require Specific Output Format <a id="require-specific-output-format"></a>
 
-This parameter controls whether you want the node to require a specific output format. When turned on, n8n prompts you to connect one of these output parsers to the node:
+此参数控制是否要求节点按特定格式输出。打开后，n8n 会提示你给节点连接以下输出解析器之一：
 
 * [Auto-fixing Output Parser](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-outputparserautofixing/)
 * [Item List Output Parser](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-outputparseritemlist/)
 * [Structured Output Parser](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-outputparserstructured/)
 
-## Node options <a id="node-options"></a>
+## 节点选项 <a id="node-options"></a>
 
-Use the options to create a message to send to the agent at the start of the conversation. The message type depends on the model you're using:
+用这些选项创建一条在对话开始时发送给智能体的消息。消息类型取决于你使用的模型：
 
-* **Chat models**: These models have the concept of three components interacting (AI, system, and human). They can receive system messages and human messages (prompts).
-* **Instruct models**: These models don't have the concept of separate AI, system, and human components. They receive one body of text, the instruct message.
+* **聊天模型**：这类模型有三方交互的概念（AI、系统、人类）。它们可以接收系统消息和人类消息（提示词）。
+* **Instruct 模型**：这类模型没有独立的 AI、系统、人类组件的概念。它们只接收一整段文本，即 instruct 消息。
 
 ### Human Message Template <a id="human-message-template"></a>
 
-Use this option to extend the user prompt. This is a way for the agent to pass information from one iteration to the next.
+用此选项扩展用户提示词。这是智能体把信息从一次迭代传递到下一次迭代的方式。
 
-Available LangChain expressions:
+可用的 LangChain 表达式：
 
-* `{input}`: Contains the user prompt.
-* `{agent_scratchpad}`: Information to remember for the next iteration.
+* `{input}`：包含用户提示词。
+* `{agent_scratchpad}`：下一次迭代要记住的信息。
 
 ### Prefix Message <a id="prefix-message"></a>
 
-Enter text to prefix the tools list at the start of the conversation. You don't need to add the list of tools. LangChain automatically adds the tools list.
+输入一段文本，在对话开始时加在工具列表之前。你不需要自己添加工具列表，LangChain 会自动加上。
 
 ### Suffix Message for Chat Model <a id="suffix-message-for-chat-model"></a>
 
-Add text to append after the tools list at the start of the conversation when the agent uses a chat model. You don't need to add the list of tools. LangChain automatically adds the tools list.
+当智能体使用聊天模型时，添加一段文本，在对话开始时附在工具列表之后。你不需要自己添加工具列表，LangChain 会自动加上。
 
 ### Suffix Message for Regular Model <a id="suffix-message-for-regular-model"></a>
 
-Add text to append after the tools list at the start of the conversation when the agent uses a regular/instruct model. You don't need to add the list of tools. LangChain automatically adds the tools list.
+当智能体使用普通/instruct 模型时，添加一段文本，在对话开始时附在工具列表之后。你不需要自己添加工具列表，LangChain 会自动加上。
 
 ### Return Intermediate Steps <a id="return-intermediate-steps"></a>
 
-Select whether to include intermediate steps the agent took in the final output (turned on) or not (turned off).
+选择是否在最终输出中包含智能体走过的中间步骤：包含（打开）或不包含（关闭）。
 
-This could be useful for further refining the agent's behavior based on the steps it took.
+这有助于根据智能体走过的步骤进一步微调它的行为。
 
 ### Tracing Metadata <a id="tracing-metadata"></a>
 
-Add custom key-value metadata to tracing events for this agent. This is useful for filtering and debugging runs in tracing tools like [LangSmith](/build/integrate-ai/langchain-in-n8n/#在自托管的-n8n-实例中使用-langsmith).
+为此智能体的追踪事件添加自定义键值元数据。在 [LangSmith](/build/integrate-ai/langchain-in-n8n/#在自托管的-n8n-实例中使用-langsmith) 这类追踪工具中过滤和调试运行时很有用。
 
-Entries with empty keys or values are ignored.
+键或值为空的条目会被忽略。
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to LangChain's [ReAct Agents](https://docs.langchain.com/oss/javascript/langchain/agents) documentation for more information.
+更多信息参见 LangChain 的 [ReAct Agents](https://docs.langchain.com/oss/javascript/langchain/agents) 文档。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-Refer to the main AI Agent node's [Templates and examples](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/#templates-and-examples) section.
+参见主 AI Agent 节点的[模板与示例](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/#templates-and-examples)一节。
 
-## Common issues <a id="common-issues"></a>
+## 常见问题 <a id="common-issues"></a>
 
-For common questions or issues and suggested solutions, refer to [Common issues](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/common-issues/).
-
+常见疑问、问题及建议的解决方法，参见[常见问题](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/common-issues/)。

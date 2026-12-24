@@ -3,19 +3,19 @@ title: "Storyblok"
 ---
 
 
-Learn how to use the Storyblok node in n8n. Follow technical documentation to integrate Storyblok node into your workflows.
+了解如何在 n8n 中使用 Storyblok 节点。参考技术文档，把 Storyblok 节点集成到你的工作流中。
 
-Use the Storyblok node to automate work in Storyblok, and integrate Storyblok with other applications. n8n has built-in support for a wide range of Storyblok features, including getting, deleting, and publishing stories.
+用 Storyblok 节点自动化 Storyblok 中的工作，并把 Storyblok 与其他应用集成。n8n 内置支持丰富的 Storyblok 功能，包括获取、删除和发布 story。
 
-On this page, you'll find a list of operations the Storyblok node supports and links to more resources.
+本页列出 Storyblok 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [Storyblok credentials](/integrations/builtin/credentials/storyblok/) for guidance on setting up authentication.
+身份验证的设置指引参见 [Storyblok 凭据](/integrations/builtin/credentials/storyblok/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 ### Content API <a id="content-api"></a>
 
@@ -32,7 +32,6 @@ Refer to [Storyblok credentials](/integrations/builtin/credentials/storyblok/) f
   * Publish a story
   * Unpublish a story
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Storyblok node documentation integration templates](https://n8n.io/integrations/storyblok) or [search all templates](https://n8n.io/workflows/)
-
+[浏览 Storyblok 节点的集成模板](https://n8n.io/integrations/storyblok)或[搜索全部模板](https://n8n.io/workflows/)

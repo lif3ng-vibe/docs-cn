@@ -3,19 +3,19 @@ title: "Venafi TLS Protect Datacenter"
 ---
 
 
-Learn how to use the Venafi TLS Protect Datacenter node in n8n. Follow technical documentation to integrate Venafi TLS Protect Datacenter node into your workflows.
+了解如何在 n8n 中使用 Venafi TLS Protect Datacenter 节点。参考技术文档，把 Venafi TLS Protect Datacenter 节点集成到你的工作流中。
 
-Use the Venafi TLS Protect Datacenter node to automate work in Venafi TLS Protect Datacenter, and integrate Venafi TLS Protect Datacenter with other applications. n8n has built-in support for a wide range of Venafi TLS Protect Datacenter features, including creating, deleting, and getting certificates.
+用 Venafi TLS Protect Datacenter 节点自动化 Venafi TLS Protect Datacenter 中的工作，并把 Venafi TLS Protect Datacenter 与其他应用集成。n8n 内置支持广泛的 Venafi TLS Protect Datacenter 功能，包括创建、删除和获取证书。
 
-On this page, you'll find a list of operations the Venafi TLS Protect Datacenter node supports and links to more resources.
+本页列出 Venafi TLS Protect Datacenter 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [Venafi TLS Protect Datacenter credentials](/integrations/builtin/credentials/venafitlsprotectdatacenter/) for guidance on setting up authentication.
+身份验证的设置指引参见 [Venafi TLS Protect Datacenter 凭据](/integrations/builtin/credentials/venafitlsprotectdatacenter/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Certificate
   * Create
@@ -27,25 +27,24 @@ Refer to [Venafi TLS Protect Datacenter credentials](/integrations/builtin/crede
 * Policy
   * Get
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Venafi TLS Protect Datacenter node documentation integration templates](https://n8n.io/integrations/venafi-tls-protect-datacenter) or [search all templates](https://n8n.io/workflows/)
+[浏览 Venafi TLS Protect Datacenter 节点的集成模板](https://n8n.io/integrations/venafi-tls-protect-datacenter)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-n8n also provides:
+n8n 还提供：
 
-* A [node](/integrations/builtin/app-nodes/n8n-nodes-base-venafitlsprotectcloud/) and [trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-venafitlsprotectcloudtrigger/) node for Venafi TLS Protect Cloud.
+* Venafi TLS Protect Cloud 的[节点](/integrations/builtin/app-nodes/n8n-nodes-base-venafitlsprotectcloud/)和[触发器节点](/integrations/builtin/trigger-nodes/n8n-nodes-base-venafitlsprotectcloudtrigger/)。
 
-### What to do if your operation isn't supported <a id="what-to-do-if-your-operation-isnt-supported"></a>
+### 操作不受支持时怎么办 <a id="what-to-do-if-your-operation-isnt-supported"></a>
 
-If this node doesn't support the operation you want to do, you can use the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to call the service's API.
+如果此节点不支持你想执行的操作，可以使用 [HTTP Request 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)调用该服务的 API。
 
-You can use the credential you created for this service in the HTTP Request node:
+你可以在 HTTP Request 节点中使用为该服务创建的凭据：
 
-1. In the HTTP Request node, select **Authentication** > **Predefined Credential Type**.
-2. Select the service you want to connect to.
-3. Select your credential.
+1. 在 HTTP Request 节点中，选择 **Authentication** > **Predefined Credential Type**。
+2. 选择你要连接的服务。
+3. 选择你的凭据。
 
-Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) for more information.
-
+更多信息参见[自定义 API 操作](/integrations/builtin/custom-api-actions-for-existing-nodes/)。

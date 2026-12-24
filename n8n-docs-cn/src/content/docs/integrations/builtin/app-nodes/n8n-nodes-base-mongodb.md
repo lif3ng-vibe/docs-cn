@@ -3,25 +3,25 @@ title: "MongoDB"
 ---
 
 
-Learn how to use the MongoDB node in n8n. Follow technical documentation to integrate MongoDB node into your workflows.
+了解如何在 n8n 中使用 MongoDB 节点。参考技术文档，把 MongoDB 节点集成到你的工作流中。
 
-Use the MongoDB node to automate work in MongoDB, and integrate MongoDB with other applications. n8n has built-in support for a wide range of MongoDB features, including aggregating, updating, finding, deleting, and getting documents as well as creating, updating, listing, and dropping search indexes. All operations in this Node make use of the [MongoDB Node driver](https://www.mongodb.com/docs/drivers/node/current/).
+用 MongoDB 节点自动化 MongoDB 中的工作，并把 MongoDB 与其他应用集成。n8n 内置支持广泛的 MongoDB 功能，包括聚合、更新、查找、删除和获取文档，以及创建、更新、列出和删除搜索索引。此节点的所有操作都基于 [MongoDB Node driver](https://www.mongodb.com/docs/drivers/node/current/)。
 
-On this page, you'll find a list of operations the MongoDB node supports and links to more resources.
+本页列出 MongoDB 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [MongoDB credentials](/integrations/builtin/credentials/mongodb/) for guidance on setting up authentication.
+身份验证的设置指引参见 [MongoDB 凭据](/integrations/builtin/credentials/mongodb/)。
 :::
 
 :::note
-**This node can be used as an AI tool**
+**此节点可用作 AI 工具**
 
-This node can be used to enhance the capabilities of an AI agent. When used in this way, many parameters can be set automatically, or with information directed by AI - find out more in the [AI tool parameters documentation](/build/integrate-ai/ai-examples/use-ai-for-parameters/).
+此节点可用于增强 AI 智能体的能力。以这种方式使用时，许多参数可以自动设置，或根据 AI 提供的信息设置——更多信息参见 [AI 工具参数文档](/build/integrate-ai/ai-examples/use-ai-for-parameters/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Document
   * Aggregate documents
@@ -37,7 +37,6 @@ This node can be used to enhance the capabilities of an AI agent. When used in t
   * List search indexes
   * Update search indexes
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse MongoDB node documentation integration templates](https://n8n.io/integrations/mongodb) or [search all templates](https://n8n.io/workflows/)
-
+[浏览 MongoDB 节点的集成模板](https://n8n.io/integrations/mongodb)或[搜索全部模板](https://n8n.io/workflows/)

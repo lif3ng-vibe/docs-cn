@@ -3,19 +3,19 @@ title: "SeaTable"
 ---
 
 
-Learn how to use the SeaTable node in n8n. Follow technical documentation to integrate SeaTable node into your workflows.
+了解如何在 n8n 中使用 SeaTable 节点。参考技术文档，把 SeaTable 节点集成到你的工作流中。
 
-Use the SeaTable node to automate work in SeaTable, and integrate SeaTable with other applications. n8n has built-in support for a wide range of SeaTable features, including creating, updating, deleting, updating, and getting rows.
+用 SeaTable 节点自动化 SeaTable 中的工作，并把 SeaTable 与其他应用集成。n8n 内置支持丰富的 SeaTable 功能，包括创建、更新、删除和获取行（row）。
 
-On this page, you'll find a list of operations the SeaTable node supports and links to more resources.
+本页列出 SeaTable 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [SeaTable credentials](/integrations/builtin/credentials/seatable/) for guidance on setting up authentication.
+身份验证的设置指引参见 [SeaTable 凭据](/integrations/builtin/credentials/seatable/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Row
   * Create
@@ -24,7 +24,6 @@ Refer to [SeaTable credentials](/integrations/builtin/credentials/seatable/) for
   * Get All
   * Update
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse SeaTable node documentation integration templates](https://n8n.io/integrations/seatable) or [search all templates](https://n8n.io/workflows/)
-
+[浏览 SeaTable 节点的集成模板](https://n8n.io/integrations/seatable)或[搜索全部模板](https://n8n.io/workflows/)

@@ -3,19 +3,19 @@ title: "Oura"
 ---
 
 
-Learn how to use the Oura node in n8n. Follow technical documentation to integrate Oura node into your workflows.
+了解如何在 n8n 中使用 Oura 节点。参考技术文档，把 Oura 节点集成到你的工作流中。
 
-Use the Oura node to automate work in Oura, and integrate Oura with other applications. n8n has built-in support for a wide range of Oura features, including getting profiles, and summaries.
+用 Oura 节点自动化 Oura 中的工作，并把 Oura 与其他应用集成。n8n 内置支持丰富的 Oura 功能，包括获取个人资料和摘要（summary）。
 
-On this page, you'll find a list of operations the Oura node supports and links to more resources.
+本页列出 Oura 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [Oura credentials](/integrations/builtin/credentials/oura/) for guidance on setting up authentication.
+身份验证的设置指引参见 [Oura 凭据](/integrations/builtin/credentials/oura/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Profile
   * Get the user's personal information.
@@ -24,7 +24,6 @@ Refer to [Oura credentials](/integrations/builtin/credentials/oura/) for guidanc
   * Get the user's readiness summary.
   * Get the user's sleep summary
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Oura node documentation integration templates](https://n8n.io/integrations/oura) or [search all templates](https://n8n.io/workflows/)
-
+[浏览 Oura 节点的集成模板](https://n8n.io/integrations/oura)或[搜索全部模板](https://n8n.io/workflows/)

@@ -3,109 +3,109 @@ title: "Slack"
 ---
 
 
-Learn how to use the Slack node in n8n. Follow technical documentation to integrate Slack node into your workflows.
+了解如何在 n8n 中使用 Slack 节点。参考技术文档，把 Slack 节点集成到你的工作流中。
 
-Use the Slack node to automate work in Slack, and integrate Slack with other applications. n8n has built-in support for a wide range of Slack features, including creating, archiving, and closing channels, getting users and files, as well as deleting messages.
+用 Slack 节点自动化 Slack 中的工作，并把 Slack 与其他应用集成。n8n 内置支持丰富的 Slack 功能，包括创建、归档和关闭频道，获取用户和文件，以及删除消息。
 
-On this page, you'll find a list of operations the Slack node supports and links to more resources.
+本页列出 Slack 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [Slack credentials](/integrations/builtin/credentials/slack/) for guidance on setting up authentication.
+身份验证的设置指引参见 [Slack 凭据](/integrations/builtin/credentials/slack/)。
 :::
 
 :::note
-**Human-in-the-loop for AI tool calls**
+**AI 工具调用中的人在回路**
 
-This node can be used as a human review step for AI Agent tool calls. When configured this way, the AI Agent will pause and request human approval through this service before executing tools that require oversight. Learn more in [Human-in-the-loop for AI tool calls](/build/integrate-ai/ai-examples/human-in-the-loop-for-tools/).
+此节点可用作 AI 智能体工具调用的人工审核步骤。以这种方式配置时，AI 智能体会在执行需要监督的工具前暂停，并通过该服务请求人工批准。更多信息参见 [AI 工具调用中的人在回路](/build/integrate-ai/ai-examples/human-in-the-loop-for-tools/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * **Channel**
-  * **Archive** a channel.
-  * **Close** a direct message or multi-person direct message.
-  * **Create** a public or private channel-based conversation.
-  * **Get** information about a channel.
-  * **Get Many**: Get a list of channels in Slack.
-  * **History**: Get a channel's history of messages and events.
-  * **Invite** a user to a channel.
-  * **Join** an existing channel.
-  * **Kick**: Remove a user from a channel.
-  * **Leave** a channel.
-  * **Member**: List the members of a channel.
-  * **Open** or resume a direct message or multi-person direct message.
-  * **Rename** a channel.
-  * **Replies**: Get a thread of messages posted to a channel.
-  * **Sets purpose** of a channel.
-  * **Sets topic** of a channel.
-  * **Unarchive** a channel.
+  * **Archive**：归档频道。
+  * **Close**：关闭单聊或多人单聊。
+  * **Create**：创建基于频道的公开或私密会话（conversation）。
+  * **Get**：获取频道信息。
+  * **Get Many**：获取 Slack 中频道的列表。
+  * **History**：获取频道的消息与事件历史。
+  * **Invite**：邀请用户加入频道。
+  * **Join**：加入已有频道。
+  * **Kick**：将用户移出频道。
+  * **Leave**：退出频道。
+  * **Member**：列出频道的成员。
+  * **Open**：打开或恢复单聊或多人单聊。
+  * **Rename**：重命名频道。
+  * **Replies**：获取发布到频道的消息串（thread）。
+  * **Sets purpose**：设置频道的说明（purpose）。
+  * **Sets topic**：设置频道的主题（topic）。
+  * **Unarchive**：取消归档频道。
 * **File**
-  * **Get** a file.
-  * **Get Many**: Get and filter team files.
-  * **Upload**: Create or upload an existing file.
+  * **Get**：获取文件。
+  * **Get Many**：获取并筛选团队的文件。
+  * **Upload**：创建或上传已有文件。
 * **Message**
-  * **Delete** a message
-  * **Get permalink**: Get a message's permalink.
-  * **Search** for messages
-  * **Send** a message
-  * **Send and Wait for Response**: Send a message and wait for a response from the recipient before continuing. Approvers can also respond directly inside Slack. Refer to [Approvals in Slack](/integrations/builtin/app-nodes/n8n-nodes-base-slack/approvals/) for more information.
-  * **Update** a message
+  * **Delete**：删除消息。
+  * **Get permalink**：获取消息的永久链接（permalink）。
+  * **Search**：搜索消息。
+  * **Send**：发送消息。
+  * **Send and Wait for Response**：发送消息并等待收件人响应后再继续。审批人也可以直接在 Slack 中响应。更多信息参见 [Slack 内审批](/integrations/builtin/app-nodes/n8n-nodes-base-slack/approvals/)。
+  * **Update**：更新消息。
 * **Reaction**
-  * **Add** a reaction to a message.
-  * **Get** a message's reactions.
-  * **Remove** a reaction from a message.
+  * **Add**：为消息添加表情回应（reaction）。
+  * **Get**：获取消息的表情回应。
+  * **Remove**：移除消息上的表情回应。
 * **Star**
-  * **Add** a star to an item.
-  * **Delete** a star from an item.
-  * **Get Many**: Get a list of an authenticated user's stars.
+  * **Add**：为条目添加星标。
+  * **Delete**：移除条目上的星标。
+  * **Get Many**：获取当前已验证用户的星标列表。
 * **User**
-  * **Get** information about a user.
-  * **Get Many**: Get a list of users.
-  * **Get User's Profile**.
-  * **Get User's Status**.
-  * **Update User's Profile**.
+  * **Get**：获取用户信息。
+  * **Get Many**：获取用户列表。
+  * **Get User's Profile**：获取用户资料。
+  * **Get User's Status**：获取用户状态。
+  * **Update User's Profile**：更新用户资料。
 * **User Group**
-  * **Create** a user group.
-  * **Disable** a user group.
-  * **Enable** a user group.
-  * **Get Many**: Get a list of user groups.
-  * **Update** a user group.
+  * **Create**：创建用户组。
+  * **Disable**：停用用户组。
+  * **Enable**：启用用户组。
+  * **Get Many**：获取用户组列表。
+  * **Update**：更新用户组。
 
-## Message search and version-specific behavior <a id="message-search-and-version-specific-behavior"></a>
+## 消息搜索与版本特定行为 <a id="message-search-and-version-specific-behavior"></a>
 
-### Search messages <a id="search-messages"></a>
+### 搜索消息 <a id="search-messages"></a>
 
-Node version 2.7 and above uses the [Real-time Search API](https://docs.slack.dev/apis/web-api/real-time-search-api/) (`assistant.search.context`) for the **Message > Search** operation. Node version 2.6 and below use the deprecated [`search.messages`](https://api.slack.com/methods/search.messages) endpoint. n8n gates this by node version, so the change doesn't affect existing workflows on node version 2.6 and below.
+节点版本 2.7 及以上在 **Message > Search** 操作中使用[实时搜索 API](https://docs.slack.dev/apis/web-api/real-time-search-api/)（`assistant.search.context`）。节点版本 2.6 及以下使用已弃用的 [`search.messages`](https://api.slack.com/methods/search.messages) 端点。n8n 按节点版本进行区分，因此该变更不影响使用节点版本 2.6 及以下的现有工作流。
 
-On node version 2.7 and above:
+在节点版本 2.7 及以上：
 
-* **New options**: **Channel Types** (public, private, group DM, DM), **After** and **Before** (date filters), and **Keyword Search Only** (disables semantic search).
-* **Semantic search**: by default, Slack may apply semantic search to question-style queries (for example, queries that start with a question word or end with a question mark), so results aren't always strictly literal keyword matches. Enable **Keyword Search Only** to force literal matching. Semantic ranking requires Slack AI (a paid plan).
-* **Limit**: **Return All** is removed from node version 2.7 and above. Only **Limit** remains, capped at 50. The endpoint returns 20 results per request and rate limits aggressively (around 10 requests per minute per user), so it isn't built for exhaustive retrieval. Node version 2.6 and below keep **Return All**.
-* **Authentication**: the endpoint needs a user token, so use OAuth2 or supply a user token with Access Token authentication. A bot token can't call this endpoint, and the Slack app must have AI features enabled. If you use OAuth2, reconnect your existing credential so it picks up the new `search:read.*` scopes.
-* **Output fields**: results use `content`, `message_ts`, `channel_id`, `channel_name`, and `author_name`, instead of the previous `text`, `ts`, `channel`, and `username`.
+* **新选项**：**Channel Types**（公开、私密、群组 DM、DM）、**After** 和 **Before**（日期过滤），以及 **Keyword Search Only**（禁用语义搜索）。
+* **语义搜索**：默认情况下，Slack 可能会对疑问式查询（例如以疑问词开头或以问号结尾的查询）应用语义搜索，因此结果并不总是严格的字面关键词匹配。启用 **Keyword Search Only** 可强制字面匹配。语义排序需要 Slack AI（付费套餐）。
+* **Limit**：节点版本 2.7 及以上移除了 **Return All**，只保留 **Limit**，上限为 50。该端点每次请求返回 20 个结果，并且有严格的速率限制（每个用户每分钟约 10 次请求），因此并不适合穷举式检索。节点版本 2.6 及以下保留 **Return All**。
+* **Authentication**：该端点需要用户令牌（user token），因此请使用 OAuth2，或在 Access Token 身份验证方式下提供用户令牌。机器人令牌（bot token）无法调用该端点，且 Slack 应用必须启用 AI 功能。如果你使用 OAuth2，请重新连接已有凭据，以获取新的 `search:read.*` 权限范围。
+* **Output fields**：结果改用 `content`、`message_ts`、`channel_id`、`channel_name` 和 `author_name`，取代之前的 `text`、`ts`、`channel` 和 `username`。
 
 ### Custom Bot Profile Photo <a id="custom-bot-profile-photo"></a>
 
-From node version 2.6, the **Message > Send** option **Custom Bot Profile Photo** (custom icon or emoji) is only available with **Access Token** authentication, not OAuth2. It relies on the `chat:write.customize` scope, which is a bot-token-only scope that the OAuth2 user-token path can't use. Node version 2.5 and below still show the option with OAuth2, though Slack ignores it in that case.
+从节点版本 2.6 起，**Message > Send** 的选项 **Custom Bot Profile Photo**（自定义图标或 emoji）仅在使用 **Access Token** 身份验证时可用，OAuth2 不支持。它依赖 `chat:write.customize` 权限范围，这是仅限机器人令牌（bot token）使用的权限范围，OAuth2 的用户令牌路径无法使用。节点版本 2.5 及以下在 OAuth2 下仍会显示该选项，但 Slack 会忽略它。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Slack node documentation integration templates](https://n8n.io/integrations/slack) or [search all templates](https://n8n.io/workflows/)
+[浏览 Slack 节点的集成模板](https://n8n.io/integrations/slack)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Slack's documentation](https://api.slack.com/) for more information about the service.
+更多关于该服务的信息，参见 [Slack 的文档](https://api.slack.com/)。
 
-## Required scopes <a id="required-scopes"></a>
+## 所需权限范围 <a id="required-scopes"></a>
 
-Once you create a Slack app for your [Slack credentials](/integrations/builtin/credentials/slack/), you must add the appropriate scopes to your Slack app for this node to work. Start with the scopes listed in the [Scopes | Slack credentials](/integrations/builtin/credentials/slack/#scopes) page.
+为 [Slack 凭据](/integrations/builtin/credentials/slack/)创建 Slack 应用后，你必须为该 Slack 应用添加适当的权限范围（scope），此节点才能正常工作。先从 [Scopes | Slack 凭据](/integrations/builtin/credentials/slack/#scopes)页面列出的权限范围开始。
 
-If those aren't enough, use the table below to look up the resource and operation you want to use, then follow the link to Slack's API documentation to find the correct scopes.
+如果这些权限范围不够用，可以用下面的表格查找你要使用的资源和操作，然后按照链接前往 Slack 的 API 文档，找到正确的权限范围。
 
-| **Resource** | **Operation**              | **Slack API method**                                                                                                                                                                                                                                         |
+| **资源** | **操作**                   | **Slack API 方法**                                                                                                                                                                                                                                           |
 | ------------ | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Channel      | Archive                    | [conversations.archive](https://api.slack.com/methods/conversations.archive)                                                                                                                                                                                 |
 | Channel      | Close                      | [conversations.close](https://api.slack.com/methods/conversations.close)                                                                                                                                                                                     |
@@ -129,7 +129,7 @@ If those aren't enough, use the table below to look up the resource and operatio
 | File         | Upload                     | [files.upload](https://api.slack.com/methods/files.upload)                                                                                                                                                                                                   |
 | Message      | Delete                     | [chat.delete](https://api.slack.com/methods/chat.delete)                                                                                                                                                                                                     |
 | Message      | Get Permalink              | [chat.getPermalink](https://api.slack.com/methods/chat.getPermalink)                                                                                                                                                                                         |
-| Message      | Search                     | Node version 2.7 and above: [assistant.search.context](https://docs.slack.dev/reference/methods/assistant.search.context) (Real-time Search API). Node version 2.6 and below: [search.messages](https://api.slack.com/methods/search.messages) (deprecated). |
+| Message      | Search                     | 节点版本 2.7 及以上：[assistant.search.context](https://docs.slack.dev/reference/methods/assistant.search.context)（实时搜索 API）。节点版本 2.6 及以下：[search.messages](https://api.slack.com/methods/search.messages)（已弃用）。 |
 | Message      | Send                       | [chat.postMessage](https://api.slack.com/methods/chat.postMessage)                                                                                                                                                                                           |
 | Message      | Send and Wait for Response | [chat.postMessage](https://api.slack.com/methods/chat.postMessage)                                                                                                                                                                                           |
 | Message      | Update                     | [chat.update](https://api.slack.com/methods/chat.update)                                                                                                                                                                                                     |
@@ -150,15 +150,14 @@ If those aren't enough, use the table below to look up the resource and operatio
 | User Group   | Get Many                   | [usergroups.list](https://api.slack.com/methods/usergroups.list)                                                                                                                                                                                             |
 | User Group   | Update                     | [usergroups.update](https://api.slack.com/methods/usergroups.update)                                                                                                                                                                                         |
 
-### What to do if your operation isn't supported <a id="what-to-do-if-your-operation-isnt-supported"></a>
+### 操作不受支持时怎么办 <a id="what-to-do-if-your-operation-isnt-supported"></a>
 
-If this node doesn't support the operation you want to do, you can use the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to call the service's API.
+如果此节点不支持你想执行的操作，可以使用 [HTTP Request 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)调用该服务的 API。
 
-You can use the credential you created for this service in the HTTP Request node:
+你可以在 HTTP Request 节点中使用为该服务创建的凭据：
 
-1. In the HTTP Request node, select **Authentication** > **Predefined Credential Type**.
-2. Select the service you want to connect to.
-3. Select your credential.
+1. 在 HTTP Request 节点中，选择 **Authentication** > **Predefined Credential Type**。
+2. 选择你要连接的服务。
+3. 选择你的凭据。
 
-Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) for more information.
-
+更多信息参见[自定义 API 操作](/integrations/builtin/custom-api-actions-for-existing-nodes/)。

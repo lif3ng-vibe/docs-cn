@@ -1,25 +1,24 @@
 ---
-title: "Common issues"
+title: "常见问题"
 ---
 
 
-Documentation for common issues and questions in the WhatsApp Business Cloud node in n8n, a workflow automation platform. Includes details of the issue and suggested solutions.
+自动化工作流平台 n8n 中 WhatsApp Business Cloud 节点的常见问题与疑问文档。包含问题的详细信息与建议的解决方案。
 
-Here are some common errors and issues with the [WhatsApp Business Cloud node](/integrations/builtin/app-nodes/n8n-nodes-base-whatsapp/) and steps to resolve or troubleshoot them.
+以下是 [WhatsApp Business Cloud 节点](/integrations/builtin/app-nodes/n8n-nodes-base-whatsapp/)的一些常见错误与问题，以及解决或排查步骤。
 
 ## Bad request - please check your parameters <a id="bad-request-please-check-your-parameters"></a>
 
-This error occurs when WhatsApp Business Cloud rejects your request because of a problem with its parameters. It's common to see this when using the **Send Template** operation if the data you send doesn't match the format of your template.
+当 WhatsApp Business Cloud 因请求参数存在问题而拒绝请求时，就会出现这个错误。使用 **Send Template** 操作时，如果发送的数据与模板格式不匹配，很容易出现这个错误。
 
-To resolve this issue, review the parameters in your [message template](https://www.facebook.com/business/help/2055875911147364?id=2129163877102343). Pay attention to each parameter's data type and the order they're defined in the template.
+要解决这个问题，请检查你的[消息模板](https://www.facebook.com/business/help/2055875911147364?id=2129163877102343)中的参数。注意每个参数的数据类型，以及它们在模板中的定义顺序。
 
-Check the data that n8n is mapping to the template parameters. If you're using expressions to set parameter values, check the input data to make sure each item resolves to a valid value. You may want to use the [Edit Fields (Set) node](/integrations/builtin/core-nodes/n8n-nodes-base-set/) or set a fallback value to ensure you send a value with the correct format.
+检查 n8n 映射到模板参数的数据。如果你在用表达式设置参数值，请检查输入数据，确保每个条目都能解析出有效值。你可能需要使用 [Edit Fields (Set) 节点](/integrations/builtin/core-nodes/n8n-nodes-base-set/)或设置回退值，以确保发送的值格式正确。
 
-## Working with non-text media <a id="working-with-non-text-media"></a>
+## 处理非文本媒体 <a id="working-with-non-text-media"></a>
 
-The WhatsApp Business Cloud node can work with non-text messages and media like images, audio, documents, and more.
+WhatsApp Business Cloud 节点可以处理非文本消息和媒体，例如图像、音频、文档等。
 
-If your operation includes a **Input Data Field Name** or **Property Name** parameter, set this to the field name itself rather than referencing the data in an expression.
+如果你的操作包含 **Input Data Field Name** 或 **Property Name** 参数，请将其设置为字段名本身，而不是用表达式去引用数据。
 
-For example, if you are trying to send a message with an "Image" **MessageType** and **Take Image From** set to "n8n", set **Input Data Field Name** to a field name like `data` instead of an expression like `{{ $json.input.data }}`.
-
+例如，如果你想发送一条 **MessageType** 为 "Image"、**Take Image From** 设为 "n8n" 的消息，请把 **Input Data Field Name** 设置为 `data` 这样的字段名，而不是 `{{ $json.input.data }}` 这样的表达式。

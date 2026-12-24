@@ -3,130 +3,129 @@ title: "Zep Vector Store"
 ---
 
 
-Learn how to use the Zep Vector Store node in n8n. Follow technical documentation to integrate Zep Vector Store node into your workflows.
+了解如何在 n8n 中使用 Zep Vector Store 节点。参考技术文档，把 Zep Vector Store 节点集成到你的工作流中。
 
 :::caution
-**Feature availability**
+**功能可用性**
 
-The Zep Vector Store node is deprecated from n8n 1.108.0. Refer to [Deprecated and versioned nodes](/integrations/builtin/deprecated-nodes/) for more information.
+Zep Vector Store 节点自 n8n 1.108.0 起已弃用。更多信息参见[已弃用与版本化节点](/integrations/builtin/deprecated-nodes/)。
 :::
 
-Use the Zep Vector Store to interact with Zep vector databases. You can insert documents into a vector database, get documents from a vector database, retrieve documents to provide them to a retriever connected to a chain[^1], or connect it directly to an agent[^2] to use as a tool[^3].
+用 Zep Vector Store 与 Zep 向量数据库交互。你可以把文档插入向量数据库、从向量数据库获取文档、检索文档提供给连接到链[^1]的检索器，或者把它直接连接到智能体[^2]用作工具[^3]。
 
-On this page, you'll find the node parameters for the Zep Vector Store node, and links to more resources.
-
-:::note
-**Credentials**
-
-Refer to the [Zep credentials documentation](/integrations/builtin/credentials/zep/) for authentication information for this node.
-:::
+本页列出 Zep Vector Store 节点的节点参数，并提供更多资源的链接。
 
 :::note
-**Examples and templates**
+**凭据**
 
-For usage examples and templates to help you get started, refer to n8n's [Zep Vector Store integrations](https://n8n.io/integrations/zep-vector-store/) page.
+身份验证的设置指引参见 [Zep 凭据](/integrations/builtin/credentials/zep/)文档。
 :::
 
 :::note
-**Parameter resolution in sub-nodes**
+**示例与模板**
 
-Sub-nodes behave differently to other nodes when processing multiple items using an expression.
-
-Most nodes, including root nodes, take any number of items as input, process these items, and output the results. You can use expressions to refer to input items, and the node resolves the expression for each item in turn. For example, given an input of five `name` values, the expression `{{ $json.name }}` resolves to each name in turn.
-
-In sub-nodes, the expression always resolves to the first item. For example, given an input of five `name` values, the expression `{{ $json.name }}` always resolves to the first name.
+帮助你上手的使用示例和模板参见 n8n 的 [Zep Vector Store 集成](https://n8n.io/integrations/zep-vector-store/)页面。
 :::
 
-## Node usage patterns <a id="node-usage-patterns"></a>
+:::note
+**子节点中的参数解析**
 
-You can use the Zep Vector Store node in the following patterns.
+在处理多个条目时，子节点使用表达式的方式与其他节点不同。
 
-### Use as a regular node to insert, update, and retrieve documents <a id="use-as-a-regular-node-to-insert-update-and-retrieve-documents"></a>
+大多数节点（包括根节点）接受任意数量的条目作为输入，逐个处理这些条目并输出结果。你可以用表达式引用输入条目，节点会依次为每个条目解析表达式。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 会依次解析为每个名称。
 
-You can use the Zep Vector Store as a regular node to insert or get documents. This pattern places the Zep Vector Store in the regular connection flow without using an agent.
+而在子节点中，表达式始终解析为第一个条目。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 始终解析为第一个名称。
+:::
 
-You can see an example of this in scenario 1 of [this template](https://n8n.io/workflows/2621-ai-agent-to-chat-with-files-in-supabase-storage/) (the example uses Supabase, but the pattern is the same).
+## 节点使用模式 <a id="node-usage-patterns"></a>
 
-### Connect directly to an AI agent as a tool <a id="connect-directly-to-an-ai-agent-as-a-tool"></a>
+你可以按以下模式使用 Zep Vector Store 节点。
 
-You can connect the Zep Vector Store node directly to the tool connector of an [AI agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/) to use a vector store as a resource when answering queries.
+### 作为常规节点插入、更新和检索文档 <a id="use-as-a-regular-node-to-insert-update-and-retrieve-documents"></a>
 
-Here, the connection would be: AI agent (tools connector) -> Zep Vector Store node.
+你可以把 Zep Vector Store 当作常规节点来插入或获取文档。这种模式把 Zep Vector Store 放在常规连线流程中，不使用智能体。
 
-### Use a retriever to fetch documents <a id="use-a-retriever-to-fetch-documents"></a>
+你可以在[这个模板](https://n8n.io/workflows/2621-ai-agent-to-chat-with-files-in-supabase-storage/)的场景 1 中看到示例（示例使用 Supabase，但模式相同）。
 
-You can use the [Vector Store Retriever](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-retrievervectorstore/) node with the Zep Vector Store node to fetch documents from the Zep Vector Store node. This is often used with the [Question and Answer Chain](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-chainretrievalqa/) node to fetch documents from the vector store that match the given chat input.
+### 作为工具直接连接到 AI 智能体 <a id="connect-directly-to-an-ai-agent-as-a-tool"></a>
 
-An [example of the connection flow](https://n8n.io/workflows/1960-ask-questions-about-a-pdf-using-ai/) (the example uses Pinecone, but the pattern in the same) would be: Question and Answer Chain (Retriever connector) -> Vector Store Retriever (Vector Store connector) -> Zep Vector Store.
+你可以把 Zep Vector Store 节点直接连接到 [AI 智能体](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/)的工具连接口，让向量存储在回答查询时充当资源。
 
-### Use the Vector Store Question Answer Tool to answer questions <a id="use-the-vector-store-question-answer-tool-to-answer-questions"></a>
+此时连线方式为：AI 智能体（工具连接口）-> Zep Vector Store 节点。
 
-Another pattern uses the [Vector Store Question Answer Tool](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-toolvectorstore/) to summarize results and answer questions from the Zep Vector Store node. Rather than connecting the Zep Vector Store directly as a tool, this pattern uses a tool specifically designed to summarizes data in the vector store.
+### 使用检索器获取文档 <a id="use-a-retriever-to-fetch-documents"></a>
 
-The [connections flow](https://n8n.io/workflows/2621-ai-agent-to-chat-with-files-in-supabase-storage/) (this example uses Supabase, but the pattern is the same) in this case would look like this: AI agent (tools connector) -> Vector Store Question Answer Tool (Vector Store connector) -> Zep Vector store.
+你可以把 [Vector Store Retriever](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-retrievervectorstore/) 节点与 Zep Vector Store 节点搭配使用，从 Zep Vector Store 节点获取文档。这通常与 [Question and Answer Chain](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-chainretrievalqa/) 节点一起使用，从向量存储中获取与给定聊天输入匹配的文档。
 
-## Node parameters <a id="node-parameters"></a>
+一个[连线流程示例](https://n8n.io/workflows/1960-ask-questions-about-a-pdf-using-ai/)（示例使用 Pinecone，但模式相同）是：Question and Answer Chain（检索器连接口）-> Vector Store Retriever（向量存储连接口）-> Zep Vector Store。
 
-This Vector Store node has four modes: **Get Many**, **Insert Documents**, **Retrieve Documents (As Vector Store for Chain/Tool)**, and **Retrieve Documents (As Tool for AI Agent)**. The mode you select determines the operations you can perform with the node and what inputs and outputs are available.
+### 使用 Vector Store Question Answer Tool 回答问题 <a id="use-the-vector-store-question-answer-tool-to-answer-questions"></a>
 
-### Rerank Results <a id="rerank-results"></a>
+另一种模式使用 [Vector Store Question Answer Tool](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-toolvectorstore/) 来汇总结果并回答来自 Zep Vector Store 节点的问题。这种模式不是把 Zep Vector Store 直接作为工具连接，而是使用一个专门为汇总向量存储数据而设计的工具。
 
-Enables reranking. If you enable this option, you must connect a reranking node, such as [Reranker Cohere](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-rerankercohere/), to the vector store. That node will then rerank the results for queries. You can use this option with the `Get Many`, `Retrieve Documents (As Vector Store for Chain/Tool)` and `Retrieve Documents (As Tool for AI Agent)` modes.
+此时[连线流程](https://n8n.io/workflows/2621-ai-agent-to-chat-with-files-in-supabase-storage/)（示例使用 Supabase，但模式相同）如下：AI 智能体（工具连接口）-> Vector Store Question Answer Tool（向量存储连接口）-> Zep Vector Store。
 
-### Insert Documents parameters <a id="insert-documents-parameters"></a>
+## 节点参数 <a id="node-parameters"></a>
 
-* **Collection Name**: Enter the collection name to store the data in.
+这个向量存储节点有四种模式：**Get Many**、**Insert Documents**、**Retrieve Documents (As Vector Store for Chain/Tool)** 和 **Retrieve Documents (As Tool for AI Agent)**。你选择的模式决定了可以用节点执行的操作，以及可用的输入和输出。
 
-### Get Many parameters <a id="get-many-parameters"></a>
+### 重排结果 <a id="rerank-results"></a>
 
-* **Collection Name**: Enter the collection name to retrieve the data from.
-* **Prompt**: Enter the search query.
-* **Limit**: Enter how many results to retrieve from the vector store. For example, set this to `10` to get the ten best results.
+启用重排。如果启用此选项，你必须把一个重排节点（例如 [Reranker Cohere](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-rerankercohere/)）连接到向量存储。该节点随后会为查询重排结果。你可以在 `Get Many`、`Retrieve Documents (As Vector Store for Chain/Tool)` 和 `Retrieve Documents (As Tool for AI Agent)` 模式下使用此选项。
 
-### Retrieve Documents (As Vector Store for Chain/Tool) parameters <a id="retrieve-documents-as-vector-store-for-chaintool-parameters"></a>
+### Insert Documents 参数 <a id="insert-documents-parameters"></a>
 
-* **Collection Name**: Enter the collection name to retrieve the data from.
+* **Collection Name**：输入用于存储数据的集合名称。
 
-### Retrieve Documents (As Tool for AI Agent) parameters <a id="retrieve-documents-as-tool-for-ai-agent-parameters"></a>
+### Get Many 参数 <a id="get-many-parameters"></a>
 
-* **Name**: The name of the vector store.
-* **Description**: Explain to the LLM what this tool does. A good, specific description allows LLMs to produce expected results more often.
-* **Collection Name**: Enter the collection name to retrieve the data from.
-* **Limit**: Enter how many results to retrieve from the vector store. For example, set this to `10` to get the ten best results.
+* **Collection Name**：输入用于检索数据的集合名称。
+* **Prompt**：输入搜索查询。
+* **Limit**：输入要从向量存储检索多少条结果。例如，设为 `10` 可获得最好的十条结果。
 
-## Node options <a id="node-options"></a>
+### Retrieve Documents (As Vector Store for Chain/Tool) 参数 <a id="retrieve-documents-as-vector-store-for-chaintool-parameters"></a>
+
+* **Collection Name**：输入用于检索数据的集合名称。
+
+### Retrieve Documents (As Tool for AI Agent) 参数 <a id="retrieve-documents-as-tool-for-ai-agent-parameters"></a>
+
+* **Name**：向量存储的名称。
+* **Description**：向 LLM 解释这个工具做什么。一条好的、具体的描述能让 LLM 更稳定地产出预期结果。
+* **Collection Name**：输入用于检索数据的集合名称。
+* **Limit**：输入要从向量存储检索多少条结果。例如，设为 `10` 可获得最好的十条结果。
+
+## 节点选项 <a id="node-options"></a>
 
 ### Embedding Dimensions <a id="embedding-dimensions"></a>
 
-Must be the same when embedding the data and when querying it.
+嵌入数据和查询数据时必须相同。
 
-This sets the size of the array of floats used to represent the semantic meaning of a text document.
+它设置用于表示文本文档语义含义的浮点数数组的长度。
 
 ### Is Auto Embedded <a id="is-auto-embedded"></a>
 
-Available in the **Insert Documents** Operation Mode, enabled by default.
+在 **Insert Documents** 操作模式下可用，默认开启。
 
-Disable this to configure your embeddings in Zep instead of in n8n.
+禁用此项后，可以在 Zep 中而不是 n8n 中配置你的嵌入。
 
 ### Metadata Filter <a id="metadata-filter"></a>
 
-Available in **Get Many** mode. When searching for data, use this to match with metadata associated with the document.
+在 **Get Many** 模式下可用。搜索数据时，用它按与文档关联的元数据进行匹配。
 
-This is an `AND` query. If you specify more than one metadata filter field, all of them must match.
+这是一个 `AND` 查询。如果你指定了多个元数据过滤字段，则所有字段都必须匹配。
 
-When inserting data, the metadata is set using the document loader. Refer to [Default Data Loader](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-documentdefaultdataloader/) for more information on loading documents.
+插入数据时，元数据通过文档加载器设置。加载文档的更多信息参见 [Default Data Loader](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-documentdefaultdataloader/)。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Zep Vector Store node documentation integration templates](https://n8n.io/integrations/zep-vector-store) or [search all templates](https://n8n.io/workflows/)
+[浏览 Zep Vector Store 节点文档集成模板](https://n8n.io/integrations/zep-vector-store)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-View n8n's [Advanced AI](/build/integrate-ai/) documentation.
+查看 n8n 的 [Advanced AI](/build/integrate-ai/) 文档。
 
-[^1]: AI chains allow you to interact with large language models (LLMs) and other resources in sequences of calls to components. AI chains in n8n don't use persistent memory, so you can't use them to reference previous context (use AI agents for this).
+[^1]: AI 链让你可以按一系列对组件的调用来与大语言模型（LLM）及其他资源交互。n8n 中的 AI 链不使用持久化记忆，因此无法用它们引用之前的上下文（请改用 AI 智能体）。
 
-[^2]: AI agents are artificial intelligence systems capable of responding to requests, making decisions, and performing real-world tasks for users. They use large language models (LLMs) to interpret user input and make decisions about how to best process requests using the information and resources they have available.
+[^2]: AI 智能体是能够响应请求、做出决策并为用户执行实际任务的人工智能系统。它们使用大语言模型（LLM）来理解用户输入，并根据自己掌握的信息和资源，决定如何最佳地处理请求。
 
-[^3]: In an AI context, a tool is an add-on resource that the AI can refer to for specific information or functionality when responding to a request. The AI model can use a tool to interact with external systems or complete specific, focused tasks.
-
+[^3]: 在 AI 语境中，工具是 AI 在响应请求时可以查用的附加资源，用于获取特定信息或功能。AI 模型可以用工具与外部系统交互，或完成特定的、聚焦的任务。

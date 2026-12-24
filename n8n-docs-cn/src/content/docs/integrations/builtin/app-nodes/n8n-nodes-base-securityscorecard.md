@@ -3,19 +3,19 @@ title: "SecurityScorecard"
 ---
 
 
-Learn how to use the SecurityScorecard node in n8n. Follow technical documentation to integrate SecurityScorecard node into your workflows.
+了解如何在 n8n 中使用 SecurityScorecard 节点。参考技术文档，把 SecurityScorecard 节点集成到你的工作流中。
 
-Use the SecurityScorecard node to automate work in SecurityScorecard, and integrate SecurityScorecard with other applications. n8n has built-in support for a wide range of SecurityScorecard features, including creating, updating, deleting, and getting portfolio, as well as getting a company's data.
+用 SecurityScorecard 节点自动化 SecurityScorecard 中的工作，并把 SecurityScorecard 与其他应用集成。n8n 内置支持丰富的 SecurityScorecard 功能，包括创建、更新、删除和获取组合（portfolio），以及获取公司数据。
 
-On this page, you'll find a list of operations the SecurityScorecard node supports and links to more resources.
+本页列出 SecurityScorecard 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [SecurityScorecard credentials](/integrations/builtin/credentials/securityscorecard/) for guidance on setting up authentication.
+身份验证的设置指引参见 [SecurityScorecard 凭据](/integrations/builtin/credentials/securityscorecard/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Company
   * Get company factor scores and issue counts
@@ -43,7 +43,6 @@ Refer to [SecurityScorecard credentials](/integrations/builtin/credentials/secur
   * Generate a report
   * Get list of recently generated report
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse SecurityScorecard node documentation integration templates](https://n8n.io/integrations/securityscorecard) or [search all templates](https://n8n.io/workflows/)
-
+[浏览 SecurityScorecard 节点的集成模板](https://n8n.io/integrations/securityscorecard)或[搜索全部模板](https://n8n.io/workflows/)

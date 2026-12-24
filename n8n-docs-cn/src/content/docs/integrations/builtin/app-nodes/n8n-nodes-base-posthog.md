@@ -3,19 +3,19 @@ title: "PostHog"
 ---
 
 
-Learn how to use the PostHog node in n8n. Follow technical documentation to integrate PostHog node into your workflows.
+了解如何在 n8n 中使用 PostHog 节点。参考技术文档，把 PostHog 节点集成到你的工作流中。
 
-Use the PostHog node to automate work in PostHog, and integrate PostHog with other applications. n8n has built-in support for a wide range of PostHog features, including creating aliases, events, and identity, as well as tracking pages.
+用 PostHog 节点自动化 PostHog 中的工作，并把 PostHog 与其他应用集成。n8n 内置支持丰富的 PostHog 功能，包括创建别名（alias）、事件（event）和身份（identity），以及跟踪页面。
 
-On this page, you'll find a list of operations the PostHog node supports and links to more resources.
+本页列出 PostHog 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [PostHog credentials](/integrations/builtin/credentials/posthog/) for guidance on setting up authentication.
+身份验证的设置指引参见 [PostHog 凭据](/integrations/builtin/credentials/posthog/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Alias
   * Create an alias
@@ -27,7 +27,6 @@ Refer to [PostHog credentials](/integrations/builtin/credentials/posthog/) for g
   * Track a page
   * Track a screen
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse PostHog node documentation integration templates](https://n8n.io/integrations/posthog) or [search all templates](https://n8n.io/workflows/)
-
+[浏览 PostHog 节点的集成模板](https://n8n.io/integrations/posthog)或[搜索全部模板](https://n8n.io/workflows/)

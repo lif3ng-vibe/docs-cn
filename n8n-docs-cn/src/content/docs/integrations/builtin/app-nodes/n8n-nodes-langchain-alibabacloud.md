@@ -3,137 +3,136 @@ title: "Qwen Cloud"
 ---
 
 
-Interact with models available on Qwen Cloud. This page explains how to use the node in n8n workflows to generate text completions, analyze or generate images, and create videos from text
+与 Qwen Cloud 上可用的模型交互。本页说明如何在 n8n 工作流中使用该节点来生成文本补全、分析或生成图像，以及从文本创建视频
 
 :::note
-On n8n Cloud, you can use the Qwen Cloud node with [Gateway credits](/deploy/use-n8n-cloud/gateway-credits/) instead of your own Qwen Cloud API key. Select **Use Gateway credits** in the node's credential field to run the node without a Qwen Cloud account.
+在 n8n Cloud 上，你可以使用[网关额度](/deploy/use-n8n-cloud/gateway-credits/)来运行 Qwen Cloud 节点，而不必使用自己的 Qwen Cloud API key。在节点的凭据字段中选择 **Use Gateway credits**，即可在没有 Qwen Cloud 账户的情况下运行该节点。
 :::
 
-The Qwen Cloud node lets you call models available on Qwen Cloud from n8n. Use it to generate completions, analyze or create images, and produce short videos from text or images.
+Qwen Cloud 节点让你可以在 n8n 中调用 Qwen Cloud 上可用的模型。用它来生成补全、分析或创建图像，以及根据文本或图像生成短视频。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Qwen Cloud credentials documentation](/integrations/builtin/credentials/alibaba/) for authentication information for this node.
+本节点的身份验证信息参见 [Qwen Cloud 凭据文档](/integrations/builtin/credentials/alibaba/)。
 :::
 
-## Resources and operations <a id="resources-and-operations"></a>
+## 资源与操作 <a id="resources-and-operations"></a>
 
-* **Text**: Message a model to create text completions and agent-like responses.
-* **Image**: Analyze images with vision-language models or generate images from prompts.
-* **Video**: Generate short videos from text or from one or more images.
+* **Text**：与模型对话，创建文本补全和类似智能体的响应。
+* **Image**：用视觉语言模型分析图像，或根据提示词生成图像。
+* **Video**：根据文本或一张或多张图像生成短视频。
 
-### Message a model <a id="message-a-model"></a>
+### 与模型对话 <a id="message-a-model"></a>
 
-Create a completion with a Qwen model.
+使用 Qwen 模型创建补全。
 
-**Parameters**
+**参数**
 
-* **Model** (type: options, field: `modelId`): The model to use for generation (for example, Qwen3.5 Flash, Qwen3 Max).
-* **Messages** (type: fixedCollection, field: `messages`): One or more messages forming the conversation.
-  * Message values:
-    * **Content** (type: string, field: `content`): The content of the message.
-    * **Role** (type: options, field: `role`): The role of the message sender (User or Assistant).
-* **Simplify Output** (type: boolean, field: `simplify`): Return a simplified version of the response instead of the full raw API output.
+* **Model**（type: options, field: `modelId`）：用于生成的模型（例如 Qwen3.5 Flash、Qwen3 Max）。
+* **Messages**（type: fixedCollection, field: `messages`）：构成对话的一条或多条消息。
+  * Message 取值：
+    * **Content**（type: string, field: `content`）：消息的内容。
+    * **Role**（type: options, field: `role`）：消息发送者的角色（User 或 Assistant）。
+* **Simplify Output**（type: boolean, field: `simplify`）：返回简化版的响应，而不是完整的原始 API 输出。
 
-**Options**
+**选项**
 
-* **Enable Search** (type: boolean, field: `enableSearch`): Enable web search for up-to-date information.
-* **Max Tokens** (type: number, field: `maxTokens`): Maximum number of tokens to generate.
-* **Max Tools Iterations** (type: number, field: `maxToolsIterations`): Maximum number of tool-calling iterations before stopping. Set to zero for unlimited.
-* **Repetition Penalty** (type: number, field: `repetitionPenalty`): Penalty for token repetition. Higher values reduce repetition.
-* **Seed** (type: number, field: `seed`): Random seed for reproducible outputs.
-* **Stop Sequences** (type: string, field: `stop`): Comma-separated list of sequences where the API will stop generating.
-* **System Message** (type: string, field: `system`): System instruction for the model.
-* **Temperature** (type: number, field: `temperature`): Controls randomness. Lower = more deterministic.
-* **Top K** (type: number, field: `topK`): Limits sampling pool to top K tokens.
-* **Top P** (type: number, field: `topP`): Nucleus sampling parameter.
+* **Enable Search**（type: boolean, field: `enableSearch`）：启用联网搜索，以获取最新信息。
+* **Max Tokens**（type: number, field: `maxTokens`）：生成的最大 token 数。
+* **Max Tools Iterations**（type: number, field: `maxToolsIterations`）：停止前工具调用迭代的最大次数。设为 0 表示不限次数。
+* **Repetition Penalty**（type: number, field: `repetitionPenalty`）：对 token 重复的惩罚。值越高，重复越少。
+* **Seed**（type: number, field: `seed`）：用于可复现输出的随机种子。
+* **Stop Sequences**（type: string, field: `stop`）：以逗号分隔的停止序列列表，API 生成到这些序列时会停止。
+* **System Message**（type: string, field: `system`）：给模型的系统指令。
+* **Temperature**（type: number, field: `temperature`）：控制随机性。值越低越确定。
+* **Top K**（type: number, field: `topK`）：将采样池限制为概率最高的 K 个 token。
+* **Top P**（type: number, field: `topP`）：核采样（nucleus sampling）参数。
 
-### Analyze image <a id="analyze-image"></a>
+### 分析图像 <a id="analyze-image"></a>
 
-Take images as input and ask vision-language questions about them.
+以图像作为输入，并就图像提出视觉语言问题。
 
-**Parameters**
+**参数**
 
-* **Model** (type: options, field: `modelId`): Vision-language model to use (for example, Qwen-VL Flash).
-* **Input Type** (type: options, field: `inputType`): How to provide the image (URL or binary data).
-* **Image URL** (type: string, field: `imageUrl`): The URL of the image to analyze (required when using URL input).
-* **Input Data Field Name** (type: string, field: `binaryPropertyName`): Binary field name to read the image from when using binary input.
-* **Question** (type: string, field: `question`): The question or instruction about the image.
-* **Simplify Output** (type: boolean, field: `simplify`): Return a simplified version of the response.
+* **Model**（type: options, field: `modelId`）：要使用的视觉语言模型（例如 Qwen-VL Flash）。
+* **Input Type**（type: options, field: `inputType`）：提供图像的方式（URL 或二进制数据）。
+* **Image URL**（type: string, field: `imageUrl`）：要分析的图像的 URL（使用 URL 输入时必填）。
+* **Input Data Field Name**（type: string, field: `binaryPropertyName`）：使用二进制输入时，读取图像的二进制字段名。
+* **Question**（type: string, field: `question`）：关于该图像的问题或指令。
+* **Simplify Output**（type: boolean, field: `simplify`）：返回简化版的响应。
 
-**Options**
+**选项**
 
-* **Temperature** (type: number, field: `temperature`): Controls randomness for the vision model.
-* **Max Tokens** (type: number, field: `maxTokens`): Maximum number of tokens for the vision model output.
+* **Temperature**（type: number, field: `temperature`）：控制视觉模型的随机性。
+* **Max Tokens**（type: number, field: `maxTokens`）：视觉模型输出的最大 token 数。
 
-### Generate an image <a id="generate-an-image"></a>
+### 生成图像 <a id="generate-an-image"></a>
 
-Create an image from a text prompt.
+根据文本提示词创建图像。
 
-**Parameters**
+**参数**
 
-* **Model** (type: options, field: `modelId`): Image-generation model to use (for example, Z-Image Turbo).
-* **Prompt** (type: string, field: `prompt`): The text prompt describing the image to generate.
-* **Download Image** (type: boolean, field: `downloadImage`): When true, download the generated image as binary data; otherwise only the URL is returned.
+* **Model**（type: options, field: `modelId`）：要使用的图像生成模型（例如 Z-Image Turbo）。
+* **Prompt**（type: string, field: `prompt`）：描述要生成图像的文本提示词。
+* **Download Image**（type: boolean, field: `downloadImage`）：为 true 时，将生成的图像下载为二进制数据；否则只返回 URL。
 
-**Options**
+**选项**
 
-* **Size** (type: options, field: `size`): The size of the generated image (for example, 1024*1024, 1664*928).
-* **Prompt Extend** (type: boolean, field: `promptExtend`): Automatically extend and enhance the prompt.
+* **Size**（type: options, field: `size`）：生成图像的尺寸（例如 1024*1024、1664*928）。
+* **Prompt Extend**（type: boolean, field: `promptExtend`）：自动扩展和优化提示词。
 
-### Generate video from text <a id="generate-video-from-text"></a>
+### 从文本生成视频 <a id="generate-video-from-text"></a>
 
-Generate a short video from a text prompt.
+根据文本提示词生成短视频。
 
-**Parameters**
+**参数**
 
-* **Model** (type: options, field: `modelId`): Text-to-video model to use (for example, Wan 2.6 Text-to-Video).
-* **Prompt** (type: string, field: `prompt`): The text prompt to generate the video from.
-* **Resolution** (type: options, field: `resolution`): Resolution tier (720P or 1080P).
-* **Duration (Seconds)** (type: number, field: `duration`): Duration of the generated video in seconds (2–15).
-* **Shot Type** (type: options, field: `shotType`): Single or Multi (multi-shot narrative).
-* **Download Video** (type: boolean, field: `downloadVideo`): When true, download the generated video as binary data; otherwise only the URL is returned.
-* **Simplify Output** (type: boolean, field: `simplify`): Return a simplified response.
+* **Model**（type: options, field: `modelId`）：要使用的文生视频模型（例如 Wan 2.6 Text-to-Video）。
+* **Prompt**（type: string, field: `prompt`）：用于生成视频的文本提示词。
+* **Resolution**（type: options, field: `resolution`）：分辨率档位（720P 或 1080P）。
+* **Duration (Seconds)**（type: number, field: `duration`）：生成视频的时长，单位为秒（2–15）。
+* **Shot Type**（type: options, field: `shotType`）：Single 或 Multi（多镜头叙事）。
+* **Download Video**（type: boolean, field: `downloadVideo`）：为 true 时，将生成的视频下载为二进制数据；否则只返回 URL。
+* **Simplify Output**（type: boolean, field: `simplify`）：返回简化版的响应。
 
-**Options**
+**选项**
 
-* **Prompt Extend** (type: boolean, field: `promptExtend`): Automatically extend and enhance the prompt.
-* **Audio** (type: boolean, field: `audio`): Whether to generate audio for the video.
-* **Audio Input Type** (type: options, field: `audioInputType`): Must be specified when the **Audio** option is activated. It defines how to provide audio, via an audio URL, or a binary file.
-* **Audio URL** (type: string, field: `audioUrl`): Must be specified when **Audio Input Type** is set to URL. Defines the URL of the audio file to use.
-* **Audio Data Field Name** (type: string, field: `audioBinaryPropertyName`): Must be specified when **Audio Input Type** is set to **Binary File**. Defines the binary field name for audio input.
+* **Prompt Extend**（type: boolean, field: `promptExtend`）：自动扩展和优化提示词。
+* **Audio**（type: boolean, field: `audio`）：是否为视频生成音频。
+* **Audio Input Type**（type: options, field: `audioInputType`）：激活 **Audio** 选项时必须指定。定义提供音频的方式，通过音频 URL 或二进制文件。
+* **Audio URL**（type: string, field: `audioUrl`）：**Audio Input Type** 设为 URL 时必须指定。定义要使用的音频文件的 URL。
+* **Audio Data Field Name**（type: string, field: `audioBinaryPropertyName`）：**Audio Input Type** 设为 **Binary File** 时必须指定。定义音频输入的二进制字段名。
 
-### Generate video from image <a id="generate-video-from-image"></a>
+### 从图像生成视频 <a id="generate-video-from-image"></a>
 
-Generate a video from one or more images using Wan models.
+使用 Wan 模型从一张或多张图像生成视频。
 
-**Parameters**
+**参数**
 
-* **Model** (type: options, field: `modelId`): Image-to-video model to use (for example, Wan 2.6 Image-to-Video Flash).
-* **Input Type** (type: options, field: `inputType`): Defines how to provide the image, via an image URL, or a binary file.
-* **Image URL** (type: string, field: `imgUrl`): URL of the first-frame image to generate video from.
-* **Input Data Field Name** (type: string, field: `binaryPropertyName`): Binary field name to read the image from when using binary input.
-* **Prompt** (type: string, field: `prompt`): Optional text describing desired content and visual characteristics.
-* **Resolution** (type: options, field: `resolution`): Resolution tier (720P or 1080P).
-* **Duration (Seconds)** (type: number, field: `duration`): Duration in seconds (2–15).
-* **Shot Type** (type: options, field: `shotType`): Single or multi-shot narrative.
-* **Download Video** (type: boolean, field: `downloadVideo`): When true, download the generated video as binary data; otherwise only the URL is returned.
-* **Simplify Output** (type: boolean, field: `simplify`): Return a simplified response.
+* **Model**（type: options, field: `modelId`）：要使用的图生视频模型（例如 Wan 2.6 Image-to-Video Flash）。
+* **Input Type**（type: options, field: `inputType`）：定义提供图像的方式，通过图像 URL 或二进制文件。
+* **Image URL**（type: string, field: `imgUrl`）：用作视频首帧的图像 URL。
+* **Input Data Field Name**（type: string, field: `binaryPropertyName`）：使用二进制输入时，读取图像的二进制字段名。
+* **Prompt**（type: string, field: `prompt`）：可选文本，描述想要的内容和视觉特征。
+* **Resolution**（type: options, field: `resolution`）：分辨率档位（720P 或 1080P）。
+* **Duration (Seconds)**（type: number, field: `duration`）：时长，单位为秒（2–15）。
+* **Shot Type**（type: options, field: `shotType`）：单镜头或多镜头叙事。
+* **Download Video**（type: boolean, field: `downloadVideo`）：为 true 时，将生成的视频下载为二进制数据；否则只返回 URL。
+* **Simplify Output**（type: boolean, field: `simplify`）：返回简化版的响应。
 
-**Options**
+**选项**
 
-* **Prompt Extend** (type: boolean, field: `promptExtend`): Automatically extend and enhance the prompt.
-* **Audio** (type: boolean, field: `audio`): Whether to generate audio for the video.
-* **Audio Input Type** (type: options, field: `audioInputType`): Defines how to provide audio, via an audio URL, or a binary file.
-* **Audio URL** (type: string, field: `audioUrl`): URL of the audio file to use, when **Audio Input Type** is set to URL.
-* **Audio Data Field Name** (type: string, field: `audioBinaryPropertyName`): Binary field name for audio input, when **Audio Input Type** is set to binary data.
+* **Prompt Extend**（type: boolean, field: `promptExtend`）：自动扩展和优化提示词。
+* **Audio**（type: boolean, field: `audio`）：是否为视频生成音频。
+* **Audio Input Type**（type: options, field: `audioInputType`）：定义提供音频的方式，通过音频 URL 或二进制文件。
+* **Audio URL**（type: string, field: `audioUrl`）：**Audio Input Type** 设为 URL 时，要使用的音频文件的 URL。
+* **Audio Data Field Name**（type: string, field: `audioBinaryPropertyName`）：**Audio Input Type** 设为二进制数据时，音频输入的二进制字段名。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Qwen Cloud node documentation integration templates](https://n8n.io/integrations/alibaba-cloud-model-studio) or [search all templates](https://n8n.io/workflows/)
+[浏览 Qwen Cloud 节点的集成模板](https://n8n.io/integrations/alibaba-cloud-model-studio)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Qwen Cloud documentation](https://docs.qwencloud.com/) for more information about available models and API behavior.
-
+可用模型与 API 行为的更多信息，参见 [Qwen Cloud 文档](https://docs.qwencloud.com/)。

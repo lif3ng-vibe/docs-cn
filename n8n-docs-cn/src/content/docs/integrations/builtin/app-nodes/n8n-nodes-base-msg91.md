@@ -3,30 +3,29 @@ title: "MSG91"
 ---
 
 
-Learn how to use the MSG91 node in n8n. Follow technical documentation to integrate MSG91 node into your workflows.
+了解如何在 n8n 中使用 MSG91 节点。参考技术文档，把 MSG91 节点集成到你的工作流中。
 
-Use the MSG91 node to automate work in MSG91, and integrate MSG91 with other applications. n8n supports sending SMS with MSG91.
+用 MSG91 节点自动化 MSG91 中的工作，并把 MSG91 与其他应用集成。n8n 支持通过 MSG91 发送 SMS。
 
-On this page, you'll find a list of operations the MSG91 node supports and links to more resources.
+本页列出 MSG91 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [MSG91 credentials](/integrations/builtin/credentials/msg91/) for guidance on setting up authentication.
+身份验证的设置指引参见 [MSG91 凭据](/integrations/builtin/credentials/msg91/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * SMS
   * Send SMS
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse MSG91 node documentation integration templates](https://n8n.io/integrations/msg91) or [search all templates](https://n8n.io/workflows/)
+[浏览 MSG91 节点的集成模板](https://n8n.io/integrations/msg91)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Find your Sender ID <a id="find-your-sender-id"></a>
+## 查找你的 Sender ID <a id="find-your-sender-id"></a>
 
-1. Log in to your MSG91 dashboard.
-2. Select **Sender Id** in the left panel.
-3. If you don't already have one, select **Add Sender Id +**, fill in the details, and select **Save Sender Id**.
-
+1. 登录你的 MSG91 控制台。
+2. 在左侧面板选择 **Sender Id**。
+3. 如果还没有 Sender Id，选择 **Add Sender Id +**，填写相关信息，然后选择 **Save Sender Id**。

@@ -3,19 +3,18 @@ title: "Formstack Trigger"
 ---
 
 
-Learn how to use the Formstack Trigger node in n8n. Follow technical documentation to integrate Formstack Trigger node into your workflows.
+了解如何在 n8n 中使用 Formstack Trigger 节点。参考技术文档，把 Formstack Trigger 节点集成到你的工作流中。
 
-[Formstack](https://www.formstack.com/) is a workplace productivity platform that helps organizations streamline digital work through no-code online forms, documents, and signatures.
+[Formstack](https://www.formstack.com/) 是一个职场生产力平台，帮助企业通过无代码在线表单、文档和签名简化数字化工作。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Formstack Trigger credentials documentation](/integrations/builtin/credentials/formstacktrigger/) for authentication information for this node.
+本节点的身份验证信息参见 [Formstack Trigger 凭据文档](/integrations/builtin/credentials/formstacktrigger/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [Formstack Trigger integrations](https://n8n.io/integrations/formstack-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [Formstack Trigger 集成](https://n8n.io/integrations/formstack-trigger/) 页面。
 :::
-

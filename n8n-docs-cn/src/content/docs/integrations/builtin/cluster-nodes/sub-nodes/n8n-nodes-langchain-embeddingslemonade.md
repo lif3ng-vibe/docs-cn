@@ -3,43 +3,42 @@ title: "Embeddings Lemonade"
 ---
 
 
-Learn how to use the Embeddings Lemonade node in n8n. Follow technical documentation to integrate Embeddings Lemonade node into your workflows.
+了解如何在 n8n 中使用 Embeddings Lemonade 节点。参考技术文档，把 Embeddings Lemonade 节点集成到你的工作流中。
 
-Use the Embeddings Lemonade node to generate vector embeddings using models hosted and managed by a Lemonade server. This node is useful for workflows that perform semantic search, clustering, similarity matching, or any task that requires numerical vector representations of text.
+用 Embeddings Lemonade 节点，借助由 Lemonade 服务器托管和管理的模型生成向量嵌入。该节点适用于执行语义搜索、聚类、相似度匹配或任何需要文本数值向量表示的工作流。
 
-On this page, you'll find a list of operations the Embeddings Lemonade node supports, and links to more resources.
+本页列出 Embeddings Lemonade 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Lemonade credentials documentation](/integrations/builtin/credentials/lemonade/) for authentication information for this node.
+身份验证的设置指引参见 [Lemonade 凭据](/integrations/builtin/credentials/lemonade/)文档。
 :::
 
 :::note
-**Parameter resolution in sub-nodes**
+**子节点中的参数解析**
 
-Sub-nodes behave differently to other nodes when processing multiple items using an expression.
+在处理多个条目时，子节点使用表达式的方式与其他节点不同。
 
-Most nodes, including root nodes, take any number of items as input, process these items, and output the results. You can use expressions to refer to input items, and the node resolves the expression for each item in turn. For example, given an input of five `name` values, the expression `{{ $json.name }}` resolves to each name in turn.
+大多数节点（包括根节点）接受任意数量的条目作为输入，逐个处理这些条目并输出结果。你可以用表达式引用输入条目，节点会依次为每个条目解析表达式。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 会依次解析为每个名称。
 
-In sub-nodes, the expression always resolves to the first item. For example, given an input of five `name` values, the expression `{{ $json.name }}` always resolves to the first name.
+而在子节点中，表达式始终解析为第一个条目。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 始终解析为第一个名称。
 :::
 
-## Node parameters <a id="node-parameters"></a>
+## 节点参数 <a id="node-parameters"></a>
 
-Configure the node with the following parameters.
+用以下参数配置节点。
 
 ### Model <a id="model"></a>
 
-The model which will generate the embeddings. Models are loaded and managed through the Lemonade server configured for this node. Select the desired model from the list of available options served by your Lemonade instance.
+将生成嵌入的模型。模型通过为本节点配置的 Lemonade 服务器加载和管理。从你的 Lemonade 实例提供的可用选项列表中选择想要的模型。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Embeddings Lemonade node documentation integration templates](https://n8n.io/integrations/embeddings-lemonade) or [search all templates](https://n8n.io/workflows/)
+[浏览 Embeddings Lemonade 节点文档集成模板](https://n8n.io/integrations/embeddings-lemonade)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Lemonade Server's documentation](https://lemonade-server.ai/docs/) for more information about the service.
+更多关于该服务的信息，参见 [Lemonade Server 的文档](https://lemonade-server.ai/docs/)。
 
-View n8n's [Advanced AI](/build/integrate-ai/) documentation.
-
+查看 n8n 的 [Advanced AI](/build/integrate-ai/) 文档。

@@ -3,46 +3,45 @@ title: "Medium"
 ---
 
 
-Learn how to use the Medium node in n8n. Follow technical documentation to integrate Medium node into your workflows.
+了解如何在 n8n 中使用 Medium 节点。参考技术文档，把 Medium 节点集成到你的工作流中。
 
-Use the Medium node to automate work in Medium, and integrate Medium with other applications. n8n has built-in support for a wide range of Medium features, including creating posts, and getting publications.
+用 Medium 节点自动化 Medium 中的工作，并把 Medium 与其他应用集成。n8n 内置支持广泛的 Medium 功能，包括创建文章和获取刊物。
 
-On this page, you'll find a list of operations the Medium node supports and links to more resources.
+本页列出 Medium 节点支持的操作，并提供更多资源的链接。
 
 :::caution
-**Medium API no longer supported**
+**Medium API 已不再受支持**
 
-Medium has stopped supporting the Medium API. The Medium node still appears within n8n, but you won't be able to configure new API keys to authenticate with.
+Medium 已停止支持 Medium API。Medium 节点仍会出现在 n8n 中，但你无法再配置新的 API key 用于身份验证。
 
-Refer to [Medium credentials](/integrations/builtin/credentials/medium/) for guidance on setting up existing API keys.
+配置现有 API key 的指引参见 [Medium 凭据](/integrations/builtin/credentials/medium/)。
 :::
 
 :::note
-**This node can be used as an AI tool**
+**此节点可用作 AI 工具**
 
-This node can be used to enhance the capabilities of an AI agent. When used in this way, many parameters can be set automatically, or with information directed by AI - find out more in the [AI tool parameters documentation](/build/integrate-ai/ai-examples/use-ai-for-parameters/).
+此节点可用于增强 AI 智能体的能力。以这种方式使用时，许多参数可以自动设置，或根据 AI 提供的信息设置——更多信息参见 [AI 工具参数文档](/build/integrate-ai/ai-examples/use-ai-for-parameters/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Post
   * Create a post
 * Publication
   * Get all publications
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Medium node documentation integration templates](https://n8n.io/integrations/medium) or [search all templates](https://n8n.io/workflows/)
+[浏览 Medium 节点的集成模板](https://n8n.io/integrations/medium)或[搜索全部模板](https://n8n.io/workflows/)
 
-### What to do if your operation isn't supported <a id="what-to-do-if-your-operation-isnt-supported"></a>
+### 节点不支持你要用的操作时怎么办 <a id="what-to-do-if-your-operation-isnt-supported"></a>
 
-If this node doesn't support the operation you want to do, you can use the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to call the service's API.
+如果该节点不支持你要做的操作，可以用 [HTTP Request 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)调用该服务的 API。
 
-You can use the credential you created for this service in the HTTP Request node:
+你可以在 HTTP Request 节点中使用为该服务创建的凭据：
 
-1. In the HTTP Request node, select **Authentication** > **Predefined Credential Type**.
-2. Select the service you want to connect to.
-3. Select your credential.
+1. 在 HTTP Request 节点中选择 **Authentication** > **Predefined Credential Type**。
+2. 选择你要连接的服务。
+3. 选择你的凭据。
 
-Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) for more information.
-
+更多信息参见 [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/)。

@@ -3,19 +3,19 @@ title: "KoboToolbox"
 ---
 
 
-Learn how to use the KoboToolbox node in n8n. Follow technical documentation to integrate KoboToolbox node into your workflows.
+了解如何在 n8n 中使用 KoboToolbox 节点。参考技术文档，把 KoboToolbox 节点集成到你的工作流中。
 
-Use the KoboToolbox node to automate work in KoboToolbox, and integrate KoboToolbox with other applications. n8n has built-in support for a wide range of KoboToolbox features, including creating, updating, deleting, and getting files, forms, hooks, and submissions.
+用 KoboToolbox 节点自动化 KoboToolbox 中的工作，并把 KoboToolbox 与其他应用集成。n8n 内置支持丰富的 KoboToolbox 功能，包括创建、更新、删除和获取文件、表单（form）、hook 和提交记录（submission）。
 
-On this page, you'll find a list of operations the KoboToolbox node supports and links to more resources.
+本页列出 KoboToolbox 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [KoboToolbox credentials](/integrations/builtin/credentials/kobotoolbox/) for guidance on setting up authentication.
+身份验证的设置指引参见 [KoboToolbox 凭据](/integrations/builtin/credentials/kobotoolbox/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * File
   * Create
@@ -39,48 +39,48 @@ Refer to [KoboToolbox credentials](/integrations/builtin/credentials/kobotoolbox
   * Get Validation Status
   * Update Validation Status
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse KoboToolbox node documentation integration templates](https://n8n.io/integrations/kobotoolbox) or [search all templates](https://n8n.io/workflows/)
+[浏览 KoboToolbox 节点的集成模板](https://n8n.io/integrations/kobotoolbox)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Options <a id="options"></a>
+## 选项 <a id="options"></a>
 
-### Query Options <a id="query-options"></a>
+### 查询选项 <a id="query-options"></a>
 
-The Query Submission operation supports query options:
+Query Submission 操作支持查询选项：
 
-* In the main section of the **Parameters** panel:
-  * **Start** controls the index offset to start the query from (to use the API pagination logic).
-  * **Limit** sets the maximum number of records to return. Note that the API always has a limit of 30,000 returned records, whatever value you provide.
-* In the **Query Options** section, you can activate the following parameters:
-  * **Query** lets you specify filter predicates in MongoDB's JSON query format. For example: `{"status": "success", "_submission_time": {"$lt": "2021-11-01T01:02:03"}}` queries for all submissions with the value `success` for the field `status`, and submitted before November 1st, 2021, 01:02:03.
-  * **Fields** lets you specify the list of fields you want to fetch, to make the response lighter.
-  * **Sort** lets you provide a list of sorting criteria in MongoDB JSON format. For example, `{"status": 1, "_submission_time": -1}` specifies a sort order by ascending status, and then descending submission time.
+* 在 **Parameters** 面板的主区域中：
+  * **Start** 控制查询从哪个索引偏移量开始（以使用 API 的分页逻辑）。
+  * **Limit** 设置返回记录的最大数量。注意，无论你提供什么值，API 的返回记录上限始终是 30,000 条。
+* 在 **Query Options** 部分，你可以启用以下参数：
+  * **Query** 允许你以 MongoDB 的 JSON 查询格式指定过滤条件。例如：`{"status": "success", "_submission_time": {"$lt": "2021-11-01T01:02:03"}}` 会查询所有 `status` 字段取值为 `success`、且提交时间早于 2021 年 11 月 1 日 01:02:03 的提交记录。
+  * **Fields** 允许你指定要获取的字段列表，以减轻响应体积。
+  * **Sort** 允许你以 MongoDB JSON 格式提供排序条件列表。例如，`{"status": 1, "_submission_time": -1}` 指定先按 status 升序、再按提交时间降序的排序方式。
 
-More details about these options can be found in the [Formhub API docs](https://github.com/SEL-Columbia/formhub/wiki/Formhub-Access-Points-\(API\)#api-parameters)
+关于这些选项的更多细节，参见 [Formhub API 文档](https://github.com/SEL-Columbia/formhub/wiki/Formhub-Access-Points-\(API\)#api-parameters)。
 
-### Submission options <a id="submission-options"></a>
+### 提交选项 <a id="submission-options"></a>
 
-All operations that return form submission data offer options to tweak the response. These include:
+所有返回表单提交数据的操作都提供调整响应的选项，包括：
 
-* Download options lets you download any attachment linked to each particular form submissions, such as pictures and videos. It also lets you select the naming pattern, and the file size to download (if available - typically for images).
-* Formatting options perform some reformatting as described in [About reformatting](#about-reformatting).
+* 下载选项（Download options）让你可以下载每条表单提交所关联的附件（例如图片和视频），还可以选择命名模式以及要下载的文件尺寸（如果可用——通常针对图片）。
+* 格式化选项（Formatting options）会执行一些重新格式化，如[关于重新格式化](#about-reformatting)所述。
 
-#### About reformatting <a id="about-reformatting"></a>
+#### 关于重新格式化 <a id="about-reformatting"></a>
 
-The default JSON format for KoboToolbox submission data is sometimes hard to deal with, because it's not schema-aware, and all fields are therefore returned as strings.
+KoboToolbox 提交数据的默认 JSON 格式有时很难处理，因为它不感知 schema，所有字段都以字符串形式返回。
 
-This node provides a lightweight opinionated reformatting logic, enabled with the **Reformat?** parameter, available on all operations that return form submissions: the submission query, get, and the attachment download operations.
+此节点提供一套轻量且带主见（opinionated）的重新格式化逻辑，通过 **Reformat?** 参数启用，可用于所有返回表单提交的操作：提交查询、获取和附件下载操作。
 
-When enabled, the reformatting:
+启用后，重新格式化会：
 
-* Reorganizes the JSON into a multi-level hierarchy following the form's groups. By default, question grouping hierarchy is materialized by a `/` character in the field names, for example `Group1/Question1`. With reformatting enabled, n8n reorganizes these into `Group1.Question1`, as nested JSON objects.
-* Renames fields to trim `_` (not supported by many downstream systems).
-* Parses all geospatial fields (Point, Line, and Area question types) into their standard GeoJSON equivalent.
-* Splits all fields matching any of the **Multiselect Mask** wildcard masks into an array. Since the multi-select fields appear as space-separated strings, they can't be guessed algorithmically, so you must provide a field naming mask. Format the masks as a comma-separated list. Lists support the `*` wildcard.
-* Converts all fields matching any of the **Number Mask** wildcard masks into a JSON float.
+* 按表单的分组把 JSON 重组为多级层次结构。默认情况下，问题的分组层次通过字段名中的 `/` 字符体现，例如 `Group1/Question1`。启用重新格式化后，n8n 会把它们重组为嵌套 JSON 对象 `Group1.Question1`。
+* 重命名字段以去除 `_`（许多下游系统不支持该字符）。
+* 把所有地理空间字段（Point、Line 和 Area 问题类型）解析为对应的标准 GeoJSON。
+* 把匹配任何 **Multiselect Mask** 通配符掩码的字段拆分为数组。由于多选字段显示为以空格分隔的字符串，无法通过算法推断，所以你必须提供字段命名掩码。掩码写成以逗号分隔的列表。列表支持 `*` 通配符。
+* 把匹配任何 **Number Mask** 通配符掩码的字段转换为 JSON 浮点数。
 
-Here's a detailed example in JSON:
+下面是一个详细的 JSON 示例：
 
 ```json
 {
@@ -111,7 +111,7 @@ Here's a detailed example in JSON:
 }
 ```
 
-With reformatting enabled, and the appropriate masks for multi-select and number formatting (for example, `Crops_*` and `*_sqm` respectively), n8n parses it into:
+启用重新格式化，并为多选和数字格式设置合适的掩码（例如分别为 `Crops_*` 和 `*_sqm`）后，n8n 会将其解析为：
 
 ```json
 {
@@ -183,15 +183,14 @@ With reformatting enabled, and the appropriate masks for multi-select and number
 }
 ```
 
-### What to do if your operation isn't supported <a id="what-to-do-if-your-operation-isnt-supported"></a>
+### 如果所需操作不受支持 <a id="what-to-do-if-your-operation-isnt-supported"></a>
 
-If this node doesn't support the operation you want to do, you can use the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to call the service's API.
+如果此节点不支持你想执行的操作，可以使用 [HTTP Request 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)调用该服务的 API。
 
-You can use the credential you created for this service in the HTTP Request node:
+你可以在 HTTP Request 节点中使用为该服务创建的凭据：
 
-1. In the HTTP Request node, select **Authentication** > **Predefined Credential Type**.
-2. Select the service you want to connect to.
-3. Select your credential.
+1. 在 HTTP Request 节点中，选择 **Authentication** > **Predefined Credential Type**。
+2. 选择你要连接的服务。
+3. 选择你的凭据。
 
-Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) for more information.
-
+更多信息参见[自定义 API 操作](/integrations/builtin/custom-api-actions-for-existing-nodes/)。

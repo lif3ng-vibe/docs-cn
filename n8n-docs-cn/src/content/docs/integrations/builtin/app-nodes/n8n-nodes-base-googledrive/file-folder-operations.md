@@ -1,43 +1,42 @@
 ---
-title: "File and Folder operations"
+title: "File and Folder 操作"
 ---
 
 
-Documentation for the File and Folder operations in Google Drive node in n8n, a workflow automation platform. Includes details of operations and configuration, and links to examples and credentials in
+自动化工作流平台 n8n 中 Google Drive 节点 File and Folder 操作的文档。包含操作与配置的详细信息，并提供示例与凭据信息的链接。
 
-Use this operation to search for files and folders in Google Drive. Refer to [Google Drive](/integrations/builtin/app-nodes/n8n-nodes-base-googledrive/) for more information on the Google Drive node itself.
+此操作用于在 Google Drive 中搜索文件与文件夹。Google Drive 节点本身的更多信息参见 [Google Drive](/integrations/builtin/app-nodes/n8n-nodes-base-googledrive/)。
 
 :::note
-**This node can be used as an AI tool**
+**此节点可用作 AI 工具**
 
-This node can be used to enhance the capabilities of an AI agent. When used in this way, many parameters can be set automatically, or with information directed by AI - find out more in the [AI tool parameters documentation](/build/integrate-ai/ai-examples/use-ai-for-parameters/).
+此节点可用于增强 AI 智能体的能力。以这种方式使用时，许多参数可以自动设置，或根据 AI 提供的信息设置——更多信息参见 [AI 工具参数文档](/build/integrate-ai/ai-examples/use-ai-for-parameters/)。
 :::
 
-## Search files and folders <a id="search-files-and-folders"></a>
+## 搜索文件与文件夹 <a id="search-files-and-folders"></a>
 
-Use this operation to search for files and folders in a drive.
+此操作用于在云端硬盘中搜索文件与文件夹。
 
-Enter these parameters:
+输入以下参数：
 
-* **Credential to connect with**: Create or select an existing [Google Drive credentials](/integrations/builtin/credentials/google/).
-* **Resource**: Select **File/Folder**.
-* **Operation**: Select **Search**.
-* **Search Method**: Choose how you want to search:
-  * **Search File/Folder Name**: Fill out the **Search Query** with the name of the file or folder you want to search for. Returns files and folders that are partial matches for the query as well.
-  * **Advanced Search**: Fill out the **Query String** to search for files and folders using [Google query string syntax](https://developers.google.com/drive/api/guides/search-files).
-* **Return All**: Choose whether to return all results or only up to a given limit.
-* **Limit**: The maximum number of items to return when **Return All** is disabled.
-* **Filter**: Choose whether to limit the scope of your search:
-  * **Drive**: The drive you want to search in. By default, uses your personal "My Drive". Select **From list** to choose the drive from the dropdown list, **By URL** to enter the URL of the drive, or **By ID** to enter the `driveId`.
-    * You can find the `driveId` by visiting the shared drive in your browser and copying the last URL component: `https://drive.google.com/drive/u/1/folders/driveId`.
-  * **Folder**: The folder to search in. Select **From list** to choose the folder from the dropdown list, **By URL** to enter the URL of the folder, or **By ID** to enter the `folderId`.
-    * You can find the `folderId` by visiting the shared folder in your browser and copying the last URL component: `https://drive.google.com/drive/u/1/folders/folderId`.
-  * **What to Search**: Whether to search for **Files and Folders**, **Files**, or **Folders**.
-  * **Include Trashed Items**: Whether to also return items in the Drive's trash.
+* **Credential to connect with**：创建或选择已有的 [Google Drive 凭据](/integrations/builtin/credentials/google/)。
+* **Resource**：选择 **File/Folder**。
+* **Operation**：选择 **Search**。
+* **Search Method**：选择搜索方式：
+  * **Search File/Folder Name**：在 **Search Query** 中填写要搜索的文件或文件夹名称。返回的结果也包含与查询部分匹配的文件和文件夹。
+  * **Advanced Search**：填写 **Query String**，使用 [Google 查询字符串语法](https://developers.google.com/drive/api/guides/search-files)搜索文件和文件夹。
+* **Return All**：选择返回全部结果，还是只返回到给定上限为止。
+* **Limit**：禁用 **Return All** 时返回条目数的上限。
+* **Filter**：选择是否限制搜索范围：
+  * **Drive**：要搜索的云端硬盘。默认使用你的个人"My Drive"。选择 **From list** 从下拉列表中选择云端硬盘，选择 **By URL** 输入云端硬盘的 URL，或选择 **By ID** 输入 `driveId`。
+    * 你可以在浏览器中打开该共享云端硬盘，并复制 URL 的最后一段来找到 `driveId`：`https://drive.google.com/drive/u/1/folders/driveId`。
+  * **Folder**：要搜索的文件夹。选择 **From list** 从下拉列表中选择文件夹，选择 **By URL** 输入文件夹的 URL，或选择 **By ID** 输入 `folderId`。
+    * 你可以在浏览器中打开该共享文件夹，并复制 URL 的最后一段来找到 `folderId`：`https://drive.google.com/drive/u/1/folders/folderId`。
+  * **What to Search**：搜索 **Files and Folders**、**Files** 还是 **Folders**。
+  * **Include Trashed Items**：是否也返回云端硬盘回收站中的条目。
 
-### Options <a id="options"></a>
+### 选项 <a id="options"></a>
 
-* **Fields**: Select the fields to return. Can be one or more of the following: **\[All]**, **explicitlyTrashed**, **exportLinks**, **hasThumbnail**, **iconLink**, **ID**, **Kind**, **mimeType**, **Name**, **Permissions**, **Shared**, **Spaces**, **Starred**, **thumbnailLink**, **Trashed**, **Version**, or **webViewLink**.
+* **Fields**：选择要返回的字段。可以是以下一项或多项：**\[All]**、**explicitlyTrashed**、**exportLinks**、**hasThumbnail**、**iconLink**、**ID**、**Kind**、**mimeType**、**Name**、**Permissions**、**Shared**、**Spaces**、**Starred**、**thumbnailLink**、**Trashed**、**Version** 或 **webViewLink**。
 
-Refer to the [Method: files.list | Google Drive](https://developers.google.com/drive/api/reference/rest/v2/files/list) API documentation for more information.
-
+更多信息参见 [Method: files.list | Google Drive](https://developers.google.com/drive/api/reference/rest/v2/files/list) API 文档。

@@ -3,23 +3,23 @@ title: "Customer.io Trigger"
 ---
 
 
-Learn how to use the Customer.io Trigger node in n8n. Follow technical documentation to integrate Customer.io Trigger node into your workflows.
+了解如何在 n8n 中使用 Customer.io Trigger 节点。参考技术文档，把 Customer.io Trigger 节点集成到你的工作流中。
 
-[Customer.io](https://customer.io/) enables users to send newsletters to selected segments of customers using their website data. You can send targeted emails, push notifications, and SMS to lower churn, create stronger relationships, and drive subscriptions.
+[Customer.io](https://customer.io/) 让用户利用网站数据向选定的客户细分（segment）发送新闻通讯。你可以发送定向邮件、推送通知和短信，以降低流失率、建立更牢固的客户关系并推动订阅增长。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Customer.io credentials documentation](/integrations/builtin/credentials/customerio/) for authentication information for this node.
+本节点的身份验证信息参见 [Customer.io 凭据文档](/integrations/builtin/credentials/customerio/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [Customer.io Trigger integrations](https://n8n.io/integrations/customerio-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [Customer.io Trigger 集成](https://n8n.io/integrations/customerio-trigger/) 页面。
 :::
 
-## Events <a id="events"></a>
+## 事件 <a id="events"></a>
 
 * Customer
   * Subscribed
@@ -58,11 +58,10 @@ For usage examples and templates to help you get started, refer to n8n's [Custom
   * Failed
   * Sent
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-n8n provides an app node for Customer.io. Refer to the [Customer.io node documentation](/integrations/builtin/app-nodes/n8n-nodes-base-customerio/) for more information.
+n8n 为 Customer.io 提供了应用节点。更多信息参见 [Customer.io 节点文档](/integrations/builtin/app-nodes/n8n-nodes-base-customerio/)。
 
-View [example workflows and related content](https://n8n.io/integrations/customerio-trigger/) on n8n's website.
+在 n8n 网站上查看[示例工作流和相关内容](https://n8n.io/integrations/customerio-trigger/)。
 
-Refer to [Customer.io's documentation](https://docs.customer.io/api/) for details about their API.
-
+Customer.io API 的详细信息参见 [Customer.io 的文档](https://docs.customer.io/api/)。

@@ -3,68 +3,68 @@ title: "Databricks Genie One MCP server"
 ---
 
 
-Connect an n8n AI agent to Databricks Genie One through the Databricks Genie One MCP server in n8n's MCP servers registry, and tune the agent for Genie's polling.
+通过 n8n MCP 服务器注册表中的 Databricks Genie One MCP server，把 n8n AI 智能体连接到 Databricks Genie One，并针对 Genie 的轮询调优智能体。
 
-The **Databricks Genie One** tile in n8n's [MCP servers](/build/integrate-ai/mcp-servers/) registry connects an AI agent to the [Genie One MCP server](https://docs.databricks.com/aws/en/agents/mcp-tools/genie-mcp) in your Databricks workspace, through the AI Gateway endpoint of the workspace. Genie One is the Databricks assistant for business users. It routes each question to the relevant Genie Agent in your workspace, or to other governed data assets when no agent matches, then generates and runs SQL to answer it. To call one specific Genie Agent (formerly a Genie space) by its **Agent ID**, use the [Databricks node](/integrations/builtin/app-nodes/n8n-nodes-base-databricks/) instead. The agent appends the **Powered by Databricks Genie** label to replies that used Genie One, and every answer links back to the conversation in Databricks. Refer to [Genie attribution](#genie-attribution) for which agents add the label and when they skip it.
+n8n 的 [MCP 服务器](/build/integrate-ai/mcp-servers/)注册表中的 **Databricks Genie One** 磁贴，通过工作区的 AI Gateway 端点，把 AI 智能体连接到 Databricks 工作区中的 [Genie One MCP server](https://docs.databricks.com/aws/en/agents/mcp-tools/genie-mcp)。Genie One 是 Databricks 面向业务用户的助手。它把每个问题路由到你工作区中相关的 Genie Agent，在没有匹配的 agent 时路由到其他受治理的数据资产，然后生成并运行 SQL 来回答。要按 **Agent ID** 调用某个特定的 Genie Agent（旧称 Genie space），请改用 [Databricks 节点](/integrations/builtin/app-nodes/n8n-nodes-base-databricks/)。智能体会在使用了 Genie One 的回复后附上 **Powered by Databricks Genie** 标签，并且每条回答都会链接回 Databricks 中的对话。哪些智能体会添加标签、何时省略标签，参见 [Genie 署名](#genie-署名)。
 
-On this page, you'll find the prerequisites, setup steps, agent settings, and known issues for using Genie with an n8n agent.
+本页介绍在 n8n 智能体中使用 Genie 的前置条件、设置步骤、智能体配置和已知问题。
 
 :::note
-**Credentials**
+**凭据**
 
-The tile uses a [Databricks OAuth2 credential](/integrations/builtin/credentials/databricks/#using-oauth2-with-user-login) with user login. It doesn't offer service principals or personal access tokens.
+该磁贴使用带用户登录的 [Databricks OAuth2 凭据](/integrations/builtin/credentials/databricks/#using-oauth2-with-user-login)。它不支持服务主体（service principal）或个人访问令牌。
 :::
 
-## Prerequisites
+## 前置条件
 
-* A Databricks account admin has [created a custom OAuth app connection](/integrations/builtin/credentials/databricks/#create-a-custom-oauth-app-connection) whose scopes cover the tile's request. The tile requests the `ai-gateway` and `offline_access` scopes. An app connection with just those two scopes is the narrowest setup and n8n recommends it when the connection serves only Genie. The **All APIs** option doesn't cover `ai-gateway` in n8n's testing, so an app connection that also serves the Databricks node or the Databricks Chat Model node needs **All APIs** and `ai-gateway`. If connecting or running the agent fails with an `ai-gateway` scope error, the admin [adds the `ai-gateway` scope](/integrations/builtin/credentials/databricks/#add-the-ai-gateway-scope-for-the-genie-one-mcp-server) to the app connection, and you reconnect the credential.
-* You have **CAN RUN** on each Genie Agent that Genie One should answer from, **CAN USE** on at least one SQL warehouse, and **EXECUTE** on `system.ai.genie_one_mcp`. Refer to [Required Databricks privileges](/integrations/builtin/credentials/databricks/#required-databricks-privileges).
-* A chat model that calls tools reliably. n8n recommends the [Databricks Chat Model](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatdatabricks/) node with Llama 3.3 70B or Qwen 3.5. Refer to [Choose a model for agents](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatdatabricks/#choose-a-model-for-agents).
+* Databricks 账户管理员已[创建自定义 OAuth 应用连接](/integrations/builtin/credentials/databricks/#create-a-custom-oauth-app-connection)，其 scope 覆盖该磁贴的请求。磁贴请求 `ai-gateway` 和 `offline_access` 两个 scope。只包含这两个 scope 的应用连接是权限最小的配置；如果该连接只服务于 Genie，n8n 推荐这样做。在 n8n 的测试中，**All APIs** 选项并不涵盖 `ai-gateway`，因此如果该连接同时还要服务 Databricks 节点或 Databricks Chat Model 节点，就需要同时勾选 **All APIs** 和 `ai-gateway`。如果连接或运行智能体时报 `ai-gateway` scope 错误，管理员需要[给应用连接添加 `ai-gateway` scope](/integrations/builtin/credentials/databricks/#add-the-ai-gateway-scope-for-the-genie-one-mcp-server)，然后你重新连接凭据。
+* 对于 Genie One 要用来回答问题的每个 Genie Agent，你需要 **CAN RUN** 权限；至少一个 SQL 仓库需要 **CAN USE** 权限；`system.ai.genie_one_mcp` 需要 **EXECUTE** 权限。参见 [Databricks 所需权限](/integrations/builtin/credentials/databricks/#required-databricks-privileges)。
+* 一个能可靠调用工具的聊天模型。n8n 推荐使用 [Databricks Chat Model](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatdatabricks/) 节点搭配 Llama 3.3 70B 或 Qwen 3.5。参见[为智能体选择模型](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatdatabricks/#choose-a-model-for-agents)。
 
 :::caution
-**Endpoint change on October 30, 2026**
+**2026 年 10 月 30 日的端点变更**
 
-Databricks retires the beta Genie MCP endpoint on November 30, 2026, and serves Genie One through its AI Gateway endpoint instead. From October 30, 2026, the tile calls the AI Gateway endpoint, which needs the `ai-gateway` scope in place of `genie`. This applies to n8n Cloud and self-hosted instances alike, because the tile's endpoint comes from the MCP registry and not from the n8n version you run. Each instance picks up the change at its next registry refresh, within eight hours, or when it restarts. A credential connected before the change keeps a `genie` token that the new endpoint rejects with `Invalid scope, required scopes: ai-gateway`.
+Databricks 将于 2026 年 11 月 30 日停用 beta 版 Genie MCP 端点，改为通过 AI Gateway 端点提供 Genie One。自 2026 年 10 月 30 日起，磁贴会调用 AI Gateway 端点，它需要 `ai-gateway` scope 来替代 `genie`。这一点对 n8n Cloud 和自托管实例同样适用，因为磁贴的端点来自 MCP 注册表，而不是你运行的 n8n 版本。每个实例会在下一次注册表刷新时（8 小时内）或重启时获取这一变更。在变更之前连接的凭据仍持有 `genie` 令牌，新端点会以 `Invalid scope, required scopes: ai-gateway` 拒绝它。
 
-**What to do:** A Databricks account admin adds the `ai-gateway` scope to the app connection. Then each user opens their credential, selects **Switch account**, and signs in with the same Databricks account. Refer to [Existing credential fails with an ai-gateway scope error](#existing-credential-fails-with-an-ai-gateway-scope-error).
+**应对措施**：Databricks 账户管理员给应用连接添加 `ai-gateway` scope。然后每个用户打开自己的凭据，选择 **Switch account**，用同一个 Databricks 账户重新登录。参见[已有凭据出现 ai-gateway scope 错误](#已有凭据出现-ai-gateway-scope-错误)。
 :::
 
-## Connect Genie to an agent
+## 把 Genie 连接到智能体
 
-The Genie MCP server uses one authentication type, user login. The agent asks Genie questions as the Databricks user who connected the credential, so each n8n user creates their own credential.
+Genie MCP 服务器只使用一种身份验证类型：用户登录。智能体会以连接凭据的 Databricks 用户身份向 Genie 提问，因此每个 n8n 用户都要创建自己的凭据。
 
-1. Open an [AI Agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/) node on the canvas and select the **+** on its **Tool** connector.
-2. Search for `Databricks Genie One`, or open the **MCP Servers** section to browse the registry.
-3. Select the **Databricks Genie One** tile. n8n adds a node named **Databricks Genie One MCP** to the agent and opens its settings.
-4. Under **Credential to connect with**, select **Create new credential**.
-5. Enter your workspace URL as the **Host**, for example `https://adb-1234567890123456.7.azuredatabricks.net`.
-6. Enter the **Client ID** and **Client Secret** from the custom OAuth app connection your admin created.
-7. Select **Connect** and sign in to Databricks.
-8. In **Tools to Include**, keep **All** so the agent can ask, poll, fetch results, and cancel. Refer to [Tools](#tools).
-9. Set the agent's **Max Iterations** option to 30 or more. Refer to [Configure the agent for Genie](#configure-the-agent-for-genie).
+1. 在画布上打开一个 [AI Agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/) 节点，在其 **Tool** 连接口上选择 **+**。
+2. 搜索 `Databricks Genie One`，或打开 **MCP Servers** 分区浏览注册表。
+3. 选择 **Databricks Genie One** 磁贴。n8n 会向智能体添加一个名为 **Databricks Genie One MCP** 的节点，并打开其设置。
+4. 在 **Credential to connect with** 下，选择 **Create new credential**。
+5. 把你的工作区 URL 填为 **Host**，例如 `https://adb-1234567890123456.7.azuredatabricks.net`。
+6. 输入管理员创建的自定义 OAuth 应用连接中的 **Client ID** 和 **Client Secret**。
+7. 选择 **Connect** 并登录 Databricks。
+8. **Tools to Include** 保持 **All**，这样智能体才能提问、轮询、获取结果和取消。参见[工具](#工具)。
+9. 把智能体的 **Max Iterations** 选项设为 30 或更高。参见[为 Genie 配置智能体](#为-genie-配置智能体)。
 
-Send the agent a question about your data, for example "How many trips are in the trips table?". The reply includes Genie's answer and an **Explore in Databricks** link.
+向智能体提出一个关于你数据的问题，例如"trips 表里有多少条行程？"。回复会包含 Genie 的答案和一个 **Explore in Databricks** 链接。
 
-## Tools
+## 工具
 
-Genie One exposes four tools to n8n. Databricks routes each question to a Genie Agent, or to other workspace data when none matches, so there's no agent parameter. The table shows Databricks' short tool names. In n8n, the agent sees each name prefixed with the node's name, for example `Databricks_Genie_One_MCP_genie_ask` for the default node name. A node you renamed, or added before the tile was renamed, keeps its own name as the prefix, for example `Databricks_Genie_MCP_genie_ask`. Don't reference the short names in prompts.
+Genie One 向 n8n 暴露四个工具。Databricks 会把每个问题路由到某个 Genie Agent，没有匹配时路由到其他工作区数据，因此没有 agent 参数。表中列出的是 Databricks 的短工具名。在 n8n 中，智能体看到的名称会加上节点名前缀，例如默认节点名对应 `Databricks_Genie_One_MCP_genie_ask`。你重命名过的节点，或在磁贴改名之前添加的节点，会沿用自身名称作为前缀，例如 `Databricks_Genie_MCP_genie_ask`。不要在提示词里引用这些短名称。
 
-| Tool                     | What it does                                                                                                                             |
+| 工具 | 作用 |
 | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `genie_ask`              | Starts a Genie conversation with a question, or continues one with a `conversation_id`. Returns a status without waiting for the answer. |
-| `genie_poll_response`    | Checks whether Genie has finished. Databricks recommends waiting 2 to 5 seconds between polls.                                           |
-| `genie_get_query_result` | Fetches the full result rows of the SQL Genie ran, when the answer summary isn't enough.                                                 |
-| `genie_cancel_response`  | Cancels a running Genie turn.                                                                                                            |
+| `genie_ask` | 用一个提问开启 Genie 对话，或用 `conversation_id` 继续对话。立即返回状态，不等待答案。 |
+| `genie_poll_response` | 检查 Genie 是否已完成。Databricks 建议两次轮询之间间隔 2 到 5 秒。 |
+| `genie_get_query_result` | 当答案摘要不够用时，获取 Genie 运行的 SQL 的完整结果行。 |
+| `genie_cancel_response` | 取消正在进行的 Genie 回合。 |
 
-Databricks also lists `view_ask`, which it offers only to MCP Apps clients in place of `genie_ask`, so n8n's agent doesn't see it.
+Databricks 还列出了 `view_ask`，它只向 MCP Apps 客户端提供、用来替代 `genie_ask`，因此 n8n 的智能体看不到它。
 
-## Configure the agent for Genie
+## 为 Genie 配置智能体
 
-Genie answers asynchronously. The agent calls `genie_ask`, then calls `genie_poll_response` until Genie reports it has finished. Each poll costs one agent iteration: the `genie_poll_response` call plus the model turn that decides to poll again. Databricks states that Genie turns typically complete in 70 to 260 seconds and recommends 2 to 5 seconds between polls, so one answer can take from 14 to 130 iterations.
+Genie 异步回答。智能体先调用 `genie_ask`，然后反复调用 `genie_poll_response`，直到 Genie 报告完成。每次轮询消耗一次智能体迭代：一次 `genie_poll_response` 调用加上模型决定是否继续轮询的那一轮。Databricks 表示 Genie 回合通常在 70 到 260 秒内完成，并建议轮询间隔 2 到 5 秒，因此一个答案可能需要 14 到 130 次迭代。
 
-* **Raise Max Iterations.** The AI Agent's default of 10 fails on realistic questions. Set **Max Iterations** to 30 or more. Questions at the slow end of Databricks' range can still hit the limit, so raise it further if you see cutoffs.
-* **Know how the cutoff looks.** AI Agent node version 3 fails the execution with `Max iterations (30) reached`. Older AI Agent versions succeed with the reply `Agent stopped due to max iterations.`, which looks like an answer but isn't one. Genie keeps running the turn on the Databricks side after a cutoff.
-* **Guide the model.** A system message like the following keeps the loop tight and preserves the attribution link:
+* **调高 Max Iterations**。AI Agent 默认值 10 在真实问题上会不够用。把 **Max Iterations** 设为 30 或更高。落在 Databricks 慢端的问题仍可能触顶，如果看到被截断，就再调高。
+* **了解截断时的表现**。AI Agent 节点版本 3 会让执行以 `Max iterations (30) reached` 失败。更早的 AI Agent 版本会以回复 `Agent stopped due to max iterations.` 结束且显示成功，看起来像答案，其实不是。截断后 Genie 仍在 Databricks 侧继续运行该回合。
+* **引导模型**。类似下面这样的系统消息能让轮询循环紧凑，并保住署名链接：
 
   ```
   To answer data questions, ask Genie the question, then poll until the status is completed.
@@ -72,58 +72,57 @@ Genie answers asynchronously. The agent calls `genie_ask`, then calls `genie_pol
   Include any [Explore in Databricks](url) link from the tool result in your reply, verbatim.
   ```
 
-  Don't name the tools in the system message. A model that follows the prompt literally then calls the short names, which don't match the names n8n registers, and no tool runs.
-* **Watch chat model rate limits.** Genie itself didn't throttle in n8n's tests, but pay-per-token model endpoints do. Three concurrent agent runs are enough to fail the execution with a rate limit error from the chat model. Use a provisioned throughput endpoint or keep concurrency low.
+  不要在系统消息里点名工具。照字面执行提示词的模型随后会调用这些短名称，而它们与 n8n 注册的名称不符，结果没有任何工具被调用。
+* **留意聊天模型的速率限制**。在 n8n 的测试中 Genie 本身没有限流，但按 token 计费的模型端点会。三个并发的智能体运行就足以让执行因聊天模型的速率限制错误而失败。请使用预置吞吐量（provisioned throughput）端点，或保持低并发。
 
-## Genie attribution
+## Genie 署名
 
-Databricks requires Genie-powered integrations to identify Genie. In n8n:
+Databricks 要求基于 Genie 的集成标明 Genie 身份。在 n8n 中：
 
-* The AI Agent node (version 3 or later) and n8n Agents append the **Powered by Databricks Genie** label after the reply when the run called a Genie One tool. n8n adds the label in code after the model answers, so a system message can't drop it. The AI Agent node skips the label when **Require Specific Output Format** is on, because the structured output must stay parseable.
-* Every completed Genie answer includes an **Explore in Databricks** link that opens the conversation in Genie in your workspace, so users can inspect the SQL and results. Genie instructs the model to render this link verbatim, and n8n passes the tool result through unchanged. Don't strip the link in your system message or output parsing.
+* 当运行调用过 Genie One 工具时，AI Agent 节点（版本 3 及以上）和 n8n Agents 会在回复后附上 **Powered by Databricks Genie** 标签。n8n 在模型回答之后用代码添加标签，因此系统消息无法去掉它。开启 **Require Specific Output Format** 时 AI Agent 节点会跳过标签，因为结构化输出必须保持可解析。
+* 每条完成的 Genie 回答都包含一个 **Explore in Databricks** 链接，会在你工作区的 Genie 中打开该对话，用户可以查看 SQL 和结果。Genie 会指示模型原样渲染这个链接，n8n 也原样传递工具结果。不要在系统消息或输出解析中剥离这个链接。
 
-## Related resources
+## 相关资源
 
-* [Databricks credentials](/integrations/builtin/credentials/databricks/), including the `ai-gateway` scope setup for admins
-* [Databricks Chat Model node](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatdatabricks/)
-* [Databricks node](/integrations/builtin/app-nodes/n8n-nodes-base-databricks/) for calling a Genie Agent's REST API directly without an AI agent
-* [MCP servers](/build/integrate-ai/mcp-servers/) for how the registry works
-* [Genie One MCP server](https://docs.databricks.com/aws/en/agents/mcp-tools/genie-mcp) in the Databricks documentation
+* [Databricks 凭据](/integrations/builtin/credentials/databricks/)，包括面向管理员的 `ai-gateway` scope 设置
+* [Databricks Chat Model 节点](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatdatabricks/)
+* [Databricks 节点](/integrations/builtin/app-nodes/n8n-nodes-base-databricks/)：无需 AI 智能体，直接调用 Genie Agent 的 REST API
+* [MCP 服务器](/build/integrate-ai/mcp-servers/)：了解注册表的工作方式
+* Databricks 文档中的 [Genie One MCP server](https://docs.databricks.com/aws/en/agents/mcp-tools/genie-mcp)
 
-## Common issues
+## 常见问题
 
-### New credential fails with an ai-gateway scope error
+### 新建凭据时出现 ai-gateway scope 错误
 
-On some Databricks accounts, selecting **Connect** in the credential fails with:
+在某些 Databricks 账户上，在凭据中选择 **Connect** 会失败并报：
 
 ```
 access_denied: Scopes 'ai-gateway' are not assigned to the client <client-id>
 ```
 
-On other Databricks accounts, connecting succeeds, but the agent fails as soon as it runs with `Invalid scope, required scopes: ai-gateway`, because n8n connects to Genie One to load its tools. In both cases the custom OAuth app connection doesn't have the `ai-gateway` scope, and the **All APIs** option doesn't stand in for it. A Databricks account admin needs to [add the `ai-gateway` scope](/integrations/builtin/credentials/databricks/#add-the-ai-gateway-scope-for-the-genie-one-mcp-server) to the app connection, in the account console's scope picker or with the Databricks CLI. Then reconnect the credential, so n8n receives a token with the new scope.
+在另一些 Databricks 账户上，连接能成功，但智能体一运行就失败并报 `Invalid scope, required scopes: ai-gateway`，因为 n8n 需要连接 Genie One 来加载它的工具。无论哪种情况，都是自定义 OAuth 应用连接缺少 `ai-gateway` scope，而 **All APIs** 选项并不能替代它。Databricks 账户管理员需要在账户控制台的 scope 选择器中（或用 Databricks CLI）[给应用连接添加 `ai-gateway` scope](/integrations/builtin/credentials/databricks/#add-the-ai-gateway-scope-for-the-genie-one-mcp-server)。然后重新连接凭据，n8n 才能拿到带新 scope 的令牌。
 
-### Existing credential fails with an ai-gateway scope error
+### 已有凭据出现 ai-gateway scope 错误
 
-A credential that worked before makes the agent fail as soon as it runs, with:
+之前一直正常的凭据，会让智能体一运行就失败，报错为：
 
 ```
 Could not connect to your MCP server. Authentication failed. Streamable HTTP error: Error POSTing to endpoint: Invalid scope, required scopes: ai-gateway
 ```
 
-The credential holds a token with the `genie` scope from before the tile moved to the AI Gateway endpoint. Databricks issues only the scopes the app connection allows, so the fix has two parts: a Databricks account admin [adds the `ai-gateway` scope](/integrations/builtin/credentials/databricks/#add-the-ai-gateway-scope-for-the-genie-one-mcp-server) to the app connection, then you open the credential in n8n, select **Switch account**, and sign in again. Reconnecting before the admin adds the scope doesn't help: the consent screen can show `ai-gateway`, but the token n8n receives still lacks it and the same error returns.
+该凭据持有的令牌带有磁贴迁移到 AI Gateway 端点之前的 `genie` scope。Databricks 只会签发应用连接允许的 scope，因此修复分两步：Databricks 账户管理员先[给应用连接添加 `ai-gateway` scope](/integrations/builtin/credentials/databricks/#add-the-ai-gateway-scope-for-the-genie-one-mcp-server)，然后你在 n8n 中打开凭据，选择 **Switch account**，重新登录。在管理员添加 scope 之前重连没有用：同意页面可能显示 `ai-gateway`，但 n8n 拿到的令牌仍然缺少它，同样的错误会再次出现。
 
-### Max iterations reached
+### 达到最大迭代次数
 
-The execution fails with `Max iterations (10) reached` or the agent replies `Agent stopped due to max iterations.`. Genie hadn't finished when the agent ran out of iterations. Raise **Max Iterations** to 30 or more on the AI Agent node. Refer to [Configure the agent for Genie](#configure-the-agent-for-genie).
+执行以 `Max iterations (10) reached` 失败，或智能体回复 `Agent stopped due to max iterations.`。原因是智能体迭代用尽时 Genie 还没完成。把 AI Agent 节点上的 **Max Iterations** 调到 30 或更高。参见[为 Genie 配置智能体](#为-genie-配置智能体)。
 
-### The agent never calls Genie
+### 智能体从不调用 Genie
 
-The agent uses all its iterations without a single tool call. Two causes look the same in the execution log:
+智能体把迭代全部用完，却没有一次工具调用。两种原因在执行日志里看起来一样：
 
-* Your system message names the tools, for example `genie_ask`. The model calls the short names, which don't match the prefixed names n8n registers, and no tool runs. Describe the flow without tool names, as in [Configure the agent for Genie](#configure-the-agent-for-genie).
-* The chat model isn't returning tool calls the agent can execute. Switch to a model that calls tools reliably, such as Llama 3.3 70B or Qwen 3.5 through the [Databricks Chat Model](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatdatabricks/#choose-a-model-for-agents) node.
+* 你的系统消息点名了工具，例如 `genie_ask`。模型会调用短名称，它们与 n8n 注册的带前缀名称不符，结果没有任何工具被调用。请像[为 Genie 配置智能体](#为-genie-配置智能体)中那样，不点名工具地描述流程。
+* 聊天模型没有返回智能体能执行的工具调用。换一个能可靠调用工具的模型，例如通过 [Databricks Chat Model](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatdatabricks/#choose-a-model-for-agents) 节点使用 Llama 3.3 70B 或 Qwen 3.5。
 
-### Genie reports a SQL or permission error
+### Genie 报告 SQL 或权限错误
 
-Genie returns its own error text, for example `[TABLE_OR_VIEW_NOT_FOUND] The table or view samples.nyctaxi.does_not_exist cannot be found`, and the agent relays it. Fix the underlying data or grant issue in Databricks. The connected user needs **CAN RUN** on the Genie Agent that answered and the Unity Catalog privileges on the tables it uses.
-
+Genie 会返回它自己的错误文本，例如 `[TABLE_OR_VIEW_NOT_FOUND] The table or view samples.nyctaxi.does_not_exist cannot be found`，智能体会照原样转述。请在 Databricks 中修复底层数据或授权问题。连接用户需要对做出回答的 Genie Agent 拥有 **CAN RUN** 权限，并拥有其所用表的 Unity Catalog 权限。

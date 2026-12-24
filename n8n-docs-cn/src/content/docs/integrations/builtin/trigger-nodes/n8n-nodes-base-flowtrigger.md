@@ -3,35 +3,34 @@ title: "Flow Trigger"
 ---
 
 
-Learn how to use the Flow Trigger node in n8n. Follow technical documentation to integrate Flow Trigger node into your workflows.
+了解如何在 n8n 中使用 Flow Trigger 节点。参考技术文档，把 Flow Trigger 节点集成到你的工作流中。
 
 :::caution
-**Feature availability**
+**功能可用性**
 
-The Flow service has shut down and its API no longer responds, so the Flow and Flow Trigger nodes can't connect to it. Workflows using these nodes will fail. Remove them or switch to another service.
+Flow 服务已经停运，其 API 不再响应，因此 Flow 和 Flow Trigger 节点无法连接到它。使用这些节点的工作流会执行失败。请移除这些节点，或改用其他服务。
 :::
 
-Flow is modern task and project management software for teams. It brings together tasks, projects, timelines, and conversations, and integrates with a lot of tools.
+Flow 是一款面向团队的现代任务与项目管理软件。它把任务、项目、时间线和会话整合在一起，并与许多工具集成。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Flow credentials documentation](/integrations/builtin/credentials/flow/) for authentication information for this node.
+本节点的身份验证信息参见 [Flow 凭据文档](/integrations/builtin/credentials/flow/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [Flow Trigger integrations](https://n8n.io/integrations/flow-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [Flow Trigger 集成](https://n8n.io/integrations/flow-trigger/) 页面。
 :::
 
-## Events <a id="events"></a>
+## 事件 <a id="events"></a>
 
 * New Flow event
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-n8n provides an app node for Flow. Refer to the [Flow node documentation](/integrations/builtin/app-nodes/n8n-nodes-base-flow/) for more information.
+n8n 为 Flow 提供了一个应用节点。更多信息参见 [Flow 节点文档](/integrations/builtin/app-nodes/n8n-nodes-base-flow/)。
 
-View [example workflows and related content](https://n8n.io/integrations/flow-trigger/) on n8n's website.
-
+在 n8n 网站上查看[示例工作流和相关内容](https://n8n.io/integrations/flow-trigger/)。

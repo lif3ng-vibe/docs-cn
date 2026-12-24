@@ -3,19 +3,19 @@ title: "Iterable"
 ---
 
 
-Learn how to use the Iterable node in n8n. Follow technical documentation to integrate Iterable node into your workflows.
+了解如何在 n8n 中使用 Iterable 节点。参考技术文档，把 Iterable 节点集成到你的工作流中。
 
-Use the Iterable node to automate work in Iterable, and integrate Iterable with other applications. n8n has built-in support for a wide range of Iterable features, including creating users, recording the actions performed by the users, and adding and removing users from the list.
+用 Iterable 节点自动化 Iterable 中的工作，并把 Iterable 与其他应用集成。n8n 内置支持丰富的 Iterable 功能，包括创建用户、记录用户执行的操作，以及在列表中添加和移除用户。
 
-On this page, you'll find a list of operations the Iterable node supports and links to more resources.
+本页列出 Iterable 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [Iterable credentials](/integrations/builtin/credentials/iterable/) for guidance on setting up authentication.
+身份验证的设置指引参见 [Iterable 凭据](/integrations/builtin/credentials/iterable/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Event
   * Record the actions a user perform
@@ -27,7 +27,6 @@ Refer to [Iterable credentials](/integrations/builtin/credentials/iterable/) for
   * Add user to list
   * Remove a user from a list
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Iterable node documentation integration templates](https://n8n.io/integrations/iterable) or [search all templates](https://n8n.io/workflows/)
-
+[浏览 Iterable 节点的集成模板](https://n8n.io/integrations/iterable)或[搜索全部模板](https://n8n.io/workflows/)

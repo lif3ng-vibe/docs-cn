@@ -2,48 +2,47 @@
 title: "Azure AI Search Vector Store"
 ---
 
+了解如何在 n8n 中使用 Azure AI Search Vector Store 节点。参考技术文档，把 Azure AI Search Vector Store 节点集成到你的工作流中。
 
-Learn how to use the Azure AI Search Vector Store node in n8n. Follow technical documentation to integrate Azure AI Search Vector Store node into your workflows.
+Azure AI Search（前身为 Azure Cognitive Search）是一项带向量搜索能力的云搜索服务，适用于 RAG 和语义搜索应用。用此节点把向量嵌入连同内容和元数据一起存储、检索和查询。
 
-Azure AI Search (formerly Azure Cognitive Search) is a cloud search service with vector search capabilities for RAG and semantic search applications. Use this node to store, retrieve, and query vector embeddings alongside their content and metadata.
-
-On this page, you'll find the node parameters for the Azure AI Search Vector Store node, and links to more resources.
+本页列出 Azure AI Search Vector Store 节点的节点参数，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Azure AI Search credentials documentation](/integrations/builtin/credentials/azureaisearch/) for authentication information for this node.
+本节点的身份验证信息参见 [Azure AI Search 凭据文档](/integrations/builtin/credentials/azureaisearch/)。
 :::
 
 :::note
-**Parameter resolution in sub-nodes**
+**子节点中的参数解析**
 
-Sub-nodes behave differently to other nodes when processing multiple items using an expression.
+用表达式处理多个条目时，子节点的行为与其他节点不同。
 
-Most nodes, including root nodes, take any number of items as input, process these items, and output the results. You can use expressions to refer to input items, and the node resolves the expression for each item in turn. For example, given an input of five `name` values, the expression `{{ $json.name }}` resolves to each name in turn.
+大多数节点（包括根节点）可以接收任意数量的条目作为输入，处理这些条目并输出结果。你可以用表达式引用输入条目，节点会依次对每个条目解析表达式。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 会依次解析为每个 name。
 
-In sub-nodes, the expression always resolves to the first item. For example, given an input of five `name` values, the expression `{{ $json.name }}` always resolves to the first name.
+而在子节点中，表达式始终解析为第一个条目。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 总是解析为第一个 name。
 :::
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Before using this node, you need:
+使用此节点之前，你需要：
 
-1. An [Azure subscription](https://azure.microsoft.com)
-2. An [Azure AI Search service](https://learn.microsoft.com/azure/search/search-create-service-portal)
-3. API key authentication configured (admin key for write operations, query key for read-only)
+1. 一个 [Azure 订阅](https://azure.microsoft.com)
+2. 一个 [Azure AI Search 服务](https://learn.microsoft.com/azure/search/search-create-service-portal)
+3. 已配置的 API key 身份验证（写操作用 admin key，只读用 query key）
 
-   See [credentials documentation](/integrations/builtin/credentials/azureaisearch/) for setup instructions.
+   设置说明参见[凭据文档](/integrations/builtin/credentials/azureaisearch/)。
 
-### Index configuration <a id="index-configuration"></a>
+### 索引配置 <a id="index-configuration"></a>
 
-The node automatically creates indexes if they don't exist. When auto-creating, the node configures:
+索引不存在时节点会自动创建。自动创建时，节点会配置：
 
-* Vector fields with appropriate dimensions based on your embeddings model
-* HNSW algorithm for efficient similarity search with cosine metric
-* Content and metadata fields for filtering and retrieval
+* 根据你的嵌入模型维度设置合适的向量字段
+* 采用 HNSW 算法、cosine 度量的高效相似度搜索
+* 用于过滤和检索的内容与元数据字段
 
-You can also pre-create indexes in Azure Portal for custom configurations. Example schema:
+你也可以在 Azure Portal 中预先创建索引以获得自定义配置。schema 示例：
 
 ```json
 {
@@ -97,255 +96,254 @@ You can also pre-create indexes in Azure Portal for custom configurations. Examp
 ```
 
 :::note
-**Vector dimensions**
+**向量维度**
 
-The `vectorSearchDimensions` value must match your embeddings model output.
+`vectorSearchDimensions` 的值必须与你的嵌入模型输出一致。
 :::
 
-## Node usage patterns <a id="node-usage-patterns"></a>
+## 节点使用模式 <a id="node-usage-patterns"></a>
 
-### Use as a regular node to insert and retrieve documents <a id="use-as-a-regular-node-to-insert-and-retrieve-documents"></a>
+### 作为普通节点插入和检索文档 <a id="use-as-a-regular-node-to-insert-and-retrieve-documents"></a>
 
-Use the node directly in workflows to insert or retrieve documents without an agent. See [this template](https://n8n.io/workflows/2621-ai-agent-to-chat-with-files-in-supabase-storage/) for an example pattern (uses Supabase, but the pattern is identical).
+在工作流中直接使用节点即可插入或检索文档，无需智能体。示例模式参见[这个模板](https://n8n.io/workflows/2621-ai-agent-to-chat-with-files-in-supabase-storage/)（用的是 Supabase，但模式完全相同）。
 
-### Connect directly to an AI agent as a tool <a id="connect-directly-to-an-ai-agent-as-a-tool"></a>
+### 作为工具直接连接到 AI 智能体 <a id="connect-directly-to-an-ai-agent-as-a-tool"></a>
 
-Connect to an [AI agent's](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/) tool connector to use the vector store as a searchable knowledge base:
+连到[智能体（AI agent）](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/)的工具连接点，把向量存储当作可搜索的知识库使用：
 
-AI agent (tools connector) → Azure AI Search Vector Store node
+AI agent（工具连接点）→ Azure AI Search Vector Store 节点
 
-### Use a retriever to fetch documents <a id="use-a-retriever-to-fetch-documents"></a>
+### 用检索器获取文档 <a id="use-a-retriever-to-fetch-documents"></a>
 
-Use with [Vector Store Retriever](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-retrievervectorstore/) and [Question and Answer Chain](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-chainretrievalqa/) for retrieval-augmented generation:
+与 [Vector Store Retriever](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-retrievervectorstore/) 和 [Question and Answer Chain](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-chainretrievalqa/) 搭配，用于检索增强生成：
 
-Question and Answer Chain (Retriever) → Vector Store Retriever (Vector Store) → Azure AI Search Vector Store
+Question and Answer Chain（Retriever）→ Vector Store Retriever（Vector Store）→ Azure AI Search Vector Store
 
-See [this example workflow](https://n8n.io/workflows/1960-ask-questions-about-a-pdf-using-ai/).
+参见[这个示例工作流](https://n8n.io/workflows/1960-ask-questions-about-a-pdf-using-ai/)。
 
-### Use the Vector Store Question Answer Tool <a id="use-the-vector-store-question-answer-tool"></a>
+### 使用 Vector Store Question Answer Tool <a id="use-the-vector-store-question-answer-tool"></a>
 
-Use [Vector Store Question Answer Tool](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-toolvectorstore/) to summarize and answer questions:
+用 [Vector Store Question Answer Tool](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-toolvectorstore/) 来汇总结果并回答问题：
 
-AI agent (tools) → Vector Store Question Answer Tool (Vector Store) → Azure AI Search Vector Store
+AI agent（工具）→ Vector Store Question Answer Tool（Vector Store）→ Azure AI Search Vector Store
 
-See [this example](https://n8n.io/workflows/2465-building-your-first-whatsapp-chatbot/).
+参见[这个示例](https://n8n.io/workflows/2465-building-your-first-whatsapp-chatbot/)。
 
-## Node parameters <a id="node-parameters"></a>
+## 节点参数 <a id="node-parameters"></a>
 
-This Vector Store node has five modes: **Get Many**, **Insert Documents**, **Retrieve Documents (As Vector Store for Chain/Tool)**, **Retrieve Documents (As Tool for AI Agent)**, and **Update Documents**. The mode you select determines the operations you can perform with the node and what inputs and outputs are available.
+此向量存储节点有五种模式：**Get Many**、**Insert Documents**、**Retrieve Documents (As Vector Store for Chain/Tool)**、**Retrieve Documents (As Tool for AI Agent)** 和 **Update Documents**。所选模式决定了你能用节点执行哪些操作，以及有哪些输入和输出可用。
 
 **Get Many**
 
-In this mode, you can retrieve multiple documents from your vector database by providing a prompt. The prompt will be embedded and used for similarity search. The node will return the documents that are most similar to the prompt with their similarity score. This is useful if you want to retrieve a list of similar documents and pass them to an agent as additional context.
+在此模式下，你可以提供一段提示词来从向量数据库检索多个文档。提示词会被嵌入并用于相似度搜索。节点返回与提示词最相似的文档及其相似度得分。如果你想要检索一组相似文档并把它们作为补充上下文传给智能体，这个模式很有用。
 
 **Insert Documents**
 
-Use Insert Documents mode to insert new documents into your vector database.
+使用 Insert Documents 模式把新文档写入你的向量数据库。
 
 **Retrieve Documents (As Vector Store for Chain/Tool)**
 
-Use Retrieve Documents (As Vector Store for Chain/Tool) mode with a vector-store retriever to retrieve documents from a vector database and provide them to the retriever connected to a chain. In this mode you must connect the node to a retriever node or root node.
+将 Retrieve Documents (As Vector Store for Chain/Tool) 模式与向量存储检索器搭配，从向量数据库检索文档并提供给连接到链的检索器。在此模式下，必须把节点连接到一个检索器节点或根节点。
 
 **Retrieve Documents (As Tool for AI Agent)**
 
-Use Retrieve Documents (As Tool for AI Agent) mode to use the vector store as a tool resource when answering queries. When formulating responses, the agent uses the vector store when the vector store name and description match the question details.
+使用 Retrieve Documents (As Tool for AI Agent) 模式，在回答查询时把向量存储当作工具资源。构建响应时，当向量存储的名称和描述与问题细节匹配，智能体就会使用该向量存储。
 
 **Update Documents**
 
-Use Update Documents mode to update documents in a vector database by ID. Fill in the **ID** with the ID of the embedding entry to update.
+使用 Update Documents 模式按 ID 更新向量数据库中的文档。在 **ID** 中填写要更新的嵌入条目 ID。
 
 ### Rerank Results <a id="rerank-results"></a>
 
-Enables reranking. If you enable this option, you must connect a reranking node, such as [Reranker Cohere](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-rerankercohere/), to the vector store. That node will then rerank the results for queries. You can use this option with the `Get Many`, `Retrieve Documents (As Vector Store for Chain/Tool)` and `Retrieve Documents (As Tool for AI Agent)` modes.
+启用重排序。如果启用此选项，必须给向量存储连接一个重排序节点，例如 [Reranker Cohere](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-rerankercohere/)。该节点会随后对查询结果重新排序。此选项可用于 `Get Many`、`Retrieve Documents (As Vector Store for Chain/Tool)` 和 `Retrieve Documents (As Tool for AI Agent)` 模式。
 
 :::note
-**Azure AI Search semantic reranking**
+**Azure AI Search 的语义重排序**
 
-Azure AI Search has built-in [semantic reranking](https://learn.microsoft.com/azure/search/semantic-search-overview) available when you use **Semantic Hybrid** query mode with a semantic configuration. To use it:
+当你在 **Semantic Hybrid** 查询模式下使用语义配置时，Azure AI Search 提供内置的[语义重排序](https://learn.microsoft.com/azure/search/semantic-search-overview)。使用方法：
 
-1. Set **Query Mode** to **Semantic Hybrid** in Options
-2. Set **Semantic Configuration** to your configuration name (defaults to `semantic-search-config` if not specified)
+1. 在 Options 中把 **Query Mode** 设为 **Semantic Hybrid**
+2. 把 **Semantic Configuration** 设为你的配置名（未指定时默认为 `semantic-search-config`）
 
-The built-in semantic reranker uses machine learning models to improve relevance. You can chain an additional reranking node after semantic reranking for further refinement.
+内置语义重排序器用机器学习模型来提升相关性。你可以在语义重排序之后再串联一个重排序节点做进一步精排。
 
-[Semantic reranking](https://learn.microsoft.com/azure/search/semantic-search-overview) is only available if your index has a semantic configuration defined.
+[语义重排序](https://learn.microsoft.com/azure/search/semantic-search-overview)只在你的索引定义了语义配置时可用。
 :::
 
-### Get Many parameters <a id="get-many-parameters"></a>
+### Get Many 参数 <a id="get-many-parameters"></a>
 
-* **Endpoint**: Your Azure AI Search endpoint (format: `https://your-service.search.windows.net`)
-* **Index Name**: The index to query
-* **Limit**: Maximum documents to return (default: 4)
+* **Endpoint**：你的 Azure AI Search 端点（格式：`https://your-service.search.windows.net`）
+* **Index Name**：要查询的索引
+* **Limit**：返回文档的最大数量（默认：4）
 
-### Insert Documents parameters <a id="insert-documents-parameters"></a>
+### Insert Documents 参数 <a id="insert-documents-parameters"></a>
 
-* **Endpoint**: Your Azure AI Search endpoint
-* **Index Name**: The index to use (created automatically if it doesn't exist)
-* **Batch Size**: Number of documents uploaded per batch to Azure AI Search. Adjust based on document size and your service tier limits. This controls upload batching only—embedding generation batching is configured in embedding nodes.
+* **Endpoint**：你的 Azure AI Search 端点
+* **Index Name**：要使用的索引（不存在时自动创建）
+* **Batch Size**：每批上传到 Azure AI Search 的文档数。请根据文档大小和你的服务层级限制调整。它只控制上传的分批——嵌入生成的分批在嵌入节点中配置。
 
-### Update Documents parameters <a id="update-documents-parameters"></a>
+### Update Documents 参数 <a id="update-documents-parameters"></a>
 
-* **Endpoint**: Your Azure AI Search endpoint
-* **Index Name**: The index to update
+* **Endpoint**：你的 Azure AI Search 端点
+* **Index Name**：要更新的索引
 
-### Retrieve Documents parameters (As Vector Store for Chain/Tool) <a id="retrieve-documents-parameters-as-vector-store-for-chaintool"></a>
+### Retrieve Documents 参数（As Vector Store for Chain/Tool） <a id="retrieve-documents-parameters-as-vector-store-for-chaintool"></a>
 
-* **Endpoint**: Your Azure AI Search endpoint
-* **Index Name**: The index to query
+* **Endpoint**：你的 Azure AI Search 端点
+* **Index Name**：要查询的索引
 
-### Retrieve Documents (As Tool for AI Agent) parameters <a id="retrieve-documents-as-tool-for-ai-agent-parameters"></a>
+### Retrieve Documents (As Tool for AI Agent) 参数 <a id="retrieve-documents-as-tool-for-ai-agent-parameters"></a>
 
-* **Name**: Tool name shown to the LLM
-* **Description**: Explain to the LLM what this tool does. Be specific to help the LLM choose when to use this tool.
-* **Endpoint**: Your Azure AI Search endpoint
-* **Index Name**: The index to query
-* **Limit**: Maximum results to retrieve (e.g., `10` for ten best matches)
+* **Name**：展示给 LLM 的工具名称
+* **Description**：向 LLM 解释这个工具做什么。描述要具体，帮助 LLM 判断何时使用这个工具。
+* **Endpoint**：你的 Azure AI Search 端点
+* **Index Name**：要查询的索引
+* **Limit**：检索结果的最大数量（例如设为 `10` 即取最匹配的十条）
 
-## Node options <a id="node-options"></a>
+## 节点选项 <a id="node-options"></a>
 
 ### Options <a id="options"></a>
 
-* **Filter**: [OData filter expression](https://learn.microsoft.com/azure/search/search-query-odata-filter) to filter results by document fields or metadata. See filter examples below.
-* **Query Mode**: Search strategy to use:
-  * **Vector**: Similarity search using embeddings only
-  * **Keyword**: Full-text search using BM25 ranking
-  * **Hybrid** (default): Combines vector and keyword search with Reciprocal Rank Fusion (RRF)
-  * **Semantic Hybrid**: Hybrid search with [semantic reranking](https://learn.microsoft.com/azure/search/semantic-search-overview) for improved relevance
-* **Semantic Configuration**: Name of the semantic configuration to use for [semantic ranking](https://learn.microsoft.com/azure/search/semantic-search-overview). Defaults to `semantic-search-config` if not specified. Only required if you pre-created an index with a custom semantic configuration name.
+* **Filter**：[OData 过滤表达式](https://learn.microsoft.com/azure/search/search-query-odata-filter)，按文档字段或元数据过滤结果。过滤示例见下文。
+* **Query Mode**：要使用的搜索策略：
+  * **Vector**：仅使用嵌入的相似度搜索
+  * **Keyword**：使用 BM25 排序的全文搜索
+  * **Hybrid**（默认）：结合向量搜索和关键词搜索，用倒数排序融合（RRF）合并结果
+  * **Semantic Hybrid**：混合搜索加[语义重排序](https://learn.microsoft.com/azure/search/semantic-search-overview)，提升相关性
+* **Semantic Configuration**：用于[语义排序](https://learn.microsoft.com/azure/search/semantic-search-overview)的语义配置名称。未指定时默认为 `semantic-search-config`。只有当你预先创建了带自定义语义配置名的索引时才需要填写。
 
 :::note
-**Query mode selection**
+**查询模式选择**
 
-Use **Vector** for semantic similarity, **Keyword** for exact term matching, **Hybrid** for balanced results, or **Semantic Hybrid** when you've configured semantic search in your index for maximum relevance.
+语义相似度用 **Vector**，精确词匹配用 **Keyword**，均衡结果用 **Hybrid**，已在索引中配置了语义搜索并追求最高相关性时用 **Semantic Hybrid**。
 :::
 
-### OData filter examples <a id="odata-filter-examples"></a>
+### OData 过滤示例 <a id="odata-filter-examples"></a>
 
-Azure AI Search uses [OData syntax](https://learn.microsoft.com/azure/search/search-query-odata-filter) for filtering. Metadata fields are accessed using `metadata/fieldName` format.
+Azure AI Search 使用 [OData 语法](https://learn.microsoft.com/azure/search/search-query-odata-filter)进行过滤。元数据字段用 `metadata/fieldName` 格式访问。
 
-**Filter by document ID:**
+**按文档 ID 过滤：**
 
 ```
 id eq '3da6491a-f930-4a4e-9471-c05dcd450ba0'
 ```
 
-**Filter by metadata field:**
+**按元数据字段过滤：**
 
 ```
 metadata/source eq 'user-guide'
 ```
 
-**Complex AND filter:**
+**复杂 AND 过滤：**
 
 ```
 metadata/category eq 'technology' and metadata/author eq 'John'
 ```
 
-**Complex OR filter:**
+**复杂 OR 过滤：**
 
 ```
 metadata/source eq 'user-guide' or metadata/rating ge 4
 ```
 
-**Numeric comparison:**
+**数值比较：**
 
 ```
 metadata/rating ge 4 and metadata/rating lt 10
 ```
 
-**String matching with NOT:**
+**带 NOT 的字符串匹配：**
 
 ```
 metadata/category eq 'technology' and metadata/title ne 'Deprecated'
 ```
 
-**Supported OData operators:**
+**支持的 OData 运算符：**
 
-* Comparison: `eq`, `ne`, `gt`, `ge`, `lt`, `le`
-* Logical: `and`, `or`, `not`
-* String functions: `startswith()`, `endswith()`, `contains()`
-* Collection functions: `any()`, `all()`
+* 比较：`eq`、`ne`、`gt`、`ge`、`lt`、`le`
+* 逻辑：`and`、`or`、`not`
+* 字符串函数：`startswith()`、`endswith()`、`contains()`
+* 集合函数：`any()`、`all()`
 
 :::note
-**Filter format**
+**过滤格式**
 
-Filters work across all query modes (Vector, Keyword, Hybrid, Semantic Hybrid) and all operation modes (retrieve, load, retrieve-as-tool).
+过滤器对所有查询模式（Vector、Keyword、Hybrid、Semantic Hybrid）和所有操作模式（retrieve、load、retrieve-as-tool）都有效。
 :::
 
-## Azure AI Search specific features <a id="azure-ai-search-specific-features"></a>
+## Azure AI Search 的特有功能 <a id="azure-ai-search-specific-features"></a>
 
-### Hybrid search with RRF <a id="hybrid-search-with-rrf"></a>
+### 带 RRF 的混合搜索 <a id="hybrid-search-with-rrf"></a>
 
-Azure AI Search's hybrid search uses Reciprocal Rank Fusion to merge vector and keyword results, providing better accuracy than either method alone.
+Azure AI Search 的混合搜索使用倒数排序融合来合并向量结果与关键词结果，准确性优于任何单一方法。
 
-### [Semantic ranking](https://learn.microsoft.com/azure/search/semantic-search-overview) <a id="semantic-rankinghttpslearnmicrosoftcomazuresearchsemantic-search-overview"></a>
+### [语义排序](https://learn.microsoft.com/azure/search/semantic-search-overview) <a id="semantic-rankinghttpslearnmicrosoftcomazuresearchsemantic-search-overview"></a>
 
-Semantic Hybrid mode applies machine learning models to rerank results based on semantic understanding of your query. This requires a semantic configuration in your index.
+Semantic Hybrid 模式用机器学习模型基于对查询的语义理解对结果重新排序。这要求你的索引中有语义配置。
 
-### OData filters <a id="odata-filters"></a>
+### OData 过滤器 <a id="odata-filters"></a>
 
-Use OData syntax to filter by document fields or metadata before vector search executes. This improves performance and precision when you need results from specific sources or with certain attributes.
+在向量搜索执行前，用 OData 语法按文档字段或元数据过滤。当你只需要来自特定来源或带特定属性的结果时，这能提升性能和精度。
 
-### HNSW algorithm <a id="hnsw-algorithm"></a>
+### HNSW 算法 <a id="hnsw-algorithm"></a>
 
-Azure AI Search uses Hierarchical Navigable Small World (HNSW) graphs for approximate nearest neighbor search, providing fast retrieval at scale with configurable accuracy/speed tradeoffs.
+Azure AI Search 使用分层可导航小世界（HNSW）图做近似最近邻搜索，在大规模场景下检索速度快，并可在精度与速度之间权衡配置。
 
-## Troubleshooting <a id="troubleshooting"></a>
+## 故障排查 <a id="troubleshooting"></a>
 
-### Index issues <a id="index-issues"></a>
+### 索引问题 <a id="index-issues"></a>
 
-**Index not found**: Verify the index name is correct (case-sensitive) and exists in your Azure AI Search service. If using auto-creation, check that the index was created successfully.
+**找不到索引**：核对索引名是否正确（区分大小写）并确认它存在于你的 Azure AI Search 服务中。如果用的是自动创建，检查索引是否创建成功。
 
-**Vector dimension mismatch**: Ensure your embedding model dimensions match the index vector field dimensions. Check the index schema to confirm the `vectorSearchDimensions` setting.
+**向量维度不匹配**：确保你的嵌入模型维度与索引向量字段的维度一致。检查索引 schema，确认 `vectorSearchDimensions` 的设置。
 
-**Document insert failures**:
+**文档插入失败**：
 
-* Verify write permissions (admin API key required)
-* Check document fields match your index schema
-* Ensure required fields are provided in documents
-* Review batch size settings if experiencing timeouts with large document sets
+* 确认写权限（需要 admin API key）
+* 检查文档字段是否与索引 schema 匹配
+* 确保文档提供了必填字段
+* 大文档集出现超时时，检查批量大小设置
 
-### Filter issues <a id="filter-issues"></a>
+### 过滤问题 <a id="filter-issues"></a>
 
-**Filter not working**:
+**过滤器不生效**：
 
-* Verify OData syntax is correct
-* Ensure metadata fields use `metadata/` prefix: `metadata/source eq 'value'`
-* Check that filtered fields are marked as `filterable` in your index schema
-* Test with simple filters first (`id eq 'value'`) before complex expressions
+* 确认 OData 语法正确
+* 确保元数据字段使用 `metadata/` 前缀：`metadata/source eq 'value'`
+* 检查被过滤的字段是否在索引 schema 中标记为 `filterable`
+* 先用简单过滤器测试（`id eq 'value'`），再试复杂表达式
 
-**Invalid OData syntax**:
+**无效的 OData 语法**：
 
-* Use single quotes for string values: `metadata/source eq 'value'`
-* Use proper operators: `eq`, `ne`, `gt`, `ge`, `lt`, `le`, `and`, `or`, `not`
-* Refer to [OData filter documentation](https://learn.microsoft.com/azure/search/search-query-odata-filter) for syntax details
+* 字符串值用单引号：`metadata/source eq 'value'`
+* 使用正确的运算符：`eq`、`ne`、`gt`、`ge`、`lt`、`le`、`and`、`or`、`not`
+* 语法细节参见 [OData 过滤文档](https://learn.microsoft.com/azure/search/search-query-odata-filter)
 
-### Connection issues <a id="connection-issues"></a>
+### 连接问题 <a id="connection-issues"></a>
 
-**Unable to connect**:
+**无法连接**：
 
-* Verify endpoint URL format: `https://your-service.search.windows.net`
-* Confirm your Azure AI Search service is running and accessible
-* Check network security groups, firewall rules, and private endpoint configurations
-* For Azure-hosted n8n, verify virtual network peering or service endpoint configuration if using private endpoints
+* 核对端点 URL 格式：`https://your-service.search.windows.net`
+* 确认你的 Azure AI Search 服务正在运行且可访问
+* 检查网络安全组、防火墙规则和私有端点配置
+* 如果使用私有端点，Azure 托管的 n8n 需要确认虚拟网络对等连接或服务端点配置
 
-### Authentication issues <a id="authentication-issues"></a>
+### 身份验证问题 <a id="authentication-issues"></a>
 
-For authentication troubleshooting including API key errors, refer to the [credentials documentation troubleshooting section](/integrations/builtin/credentials/azureaisearch/#troubleshooting).
+包括 API key 错误在内的身份验证故障排查，参见[凭据文档的故障排查部分](/integrations/builtin/credentials/azureaisearch/#troubleshooting)。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Azure AI Search Vector Store node documentation integration templates](https://n8n.io/integrations/azure-ai-search-vector-store) or [search all templates](https://n8n.io/workflows/)
+[浏览 Azure AI Search Vector Store 节点文档的集成模板](https://n8n.io/integrations/azure-ai-search-vector-store)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-* [Azure AI Search Vector Search documentation](https://learn.microsoft.com/azure/search/vector-search-overview)
-* [Azure AI Search REST API reference](https://learn.microsoft.com/rest/api/searchservice/)
-* [OData filter syntax for Azure AI Search](https://learn.microsoft.com/azure/search/search-query-odata-filter)
+* [Azure AI Search Vector Search 文档](https://learn.microsoft.com/azure/search/vector-search-overview)
+* [Azure AI Search REST API 参考](https://learn.microsoft.com/rest/api/searchservice/)
+* [Azure AI Search 的 OData 过滤语法](https://learn.microsoft.com/azure/search/search-query-odata-filter)
 
-View n8n's [Advanced AI](/build/integrate-ai/) documentation.
+查看 n8n 的 [Advanced AI](/build/integrate-ai/) 文档。
 
 ### Self-hosted AI Starter Kit <a id="self-hosted-ai-starter-kit"></a>
 
-New to working with AI and using self-hosted n8n? Try n8n's [self-hosted AI Starter Kit](/deploy/host-n8n/deploy-with-the-ai-starter-kit/) to get started with a proof-of-concept or demo playground using Ollama, Qdrant, and PostgreSQL.
-
+刚接触 AI 并且在用自托管 n8n？试试 n8n 的 [self-hosted AI Starter Kit](/deploy/host-n8n/deploy-with-the-ai-starter-kit/)，用 Ollama、Qdrant 和 PostgreSQL 搭建一个概念验证或演示环境。

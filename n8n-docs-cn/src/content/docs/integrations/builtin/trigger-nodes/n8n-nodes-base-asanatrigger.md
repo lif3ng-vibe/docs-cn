@@ -3,31 +3,30 @@ title: "Asana Trigger"
 ---
 
 
-Learn how to use the Asana Trigger node in n8n. Follow technical documentation to integrate Asana Trigger node into your workflows.
+了解如何在 n8n 中使用 Asana Trigger 节点。参考技术文档，把 Asana Trigger 节点集成到你的工作流中。
 
-[Asana](https://asana.com/) is a web and mobile application designed to help teams organize, track, and manage their work.
+[Asana](https://asana.com/) 是一款 Web 和移动端应用，帮助团队组织、跟踪和管理他们的工作。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Asana credentials documentation](/integrations/builtin/credentials/asana/) for authentication information for this node.
+本节点的身份验证信息参见 [Asana 凭据文档](/integrations/builtin/credentials/asana/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [Asana Trigger integrations](https://n8n.io/integrations/asana-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [Asana Trigger 集成](https://n8n.io/integrations/asana-trigger/) 页面。
 :::
 
-## Events <a id="events"></a>
+## 事件 <a id="events"></a>
 
 * New Asana event
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-n8n provides an app node for Asana. Refer to the [Asana node documentation](/integrations/builtin/app-nodes/n8n-nodes-base-asana/) for more information.
+n8n 为 Asana 提供了应用节点。更多信息参见 [Asana 节点文档](/integrations/builtin/app-nodes/n8n-nodes-base-asana/)。
 
-View [example workflows and related content](https://n8n.io/integrations/asana-trigger/) on n8n's website.
+在 n8n 网站上查看[示例工作流和相关内容](https://n8n.io/integrations/asana-trigger/)。
 
-Refer to [Asana's documentation](https://developers.asana.com/reference/rest-api-reference) for details about their API.
-
+Asana API 的详细信息参见 [Asana 的文档](https://developers.asana.com/reference/rest-api-reference)。

@@ -3,49 +3,49 @@ title: "Discord"
 ---
 
 
-Learn how to use the Discord node in n8n. Follow technical documentation to integrate Discord node into your workflows.
+了解如何在 n8n 中使用 Discord 节点。参考技术文档，把 Discord 节点集成到你的工作流中。
 
-Use the Discord node to automate work in Discord, and integrate Discord with other applications. n8n has built-in support for a wide range of Discord features, including sending messages in a Discord channel and managing channels.
+用 Discord 节点自动化 Discord 中的工作，并把 Discord 与其他应用集成。n8n 内置支持丰富的 Discord 功能，包括在 Discord 频道中发送消息和管理频道。
 
-On this page, you'll find a list of operations the Discord node supports and links to more resources.
+本页列出 Discord 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [Discord credentials](/integrations/builtin/credentials/discord/) for guidance on setting up authentication.
+身份验证的设置指引参见 [Discord 凭据](/integrations/builtin/credentials/discord/)。
 :::
 
 :::note
-**This node can be used as an AI tool**
+**此节点可用作 AI 工具**
 
-This node can be used to enhance the capabilities of an AI agent. When used in this way, many parameters can be set automatically, or with information directed by AI - find out more in the [AI tool parameters documentation](/build/integrate-ai/ai-examples/use-ai-for-parameters/).
+此节点可用于增强 AI 智能体的能力。以这种方式使用时，许多参数可以自动设置，或根据 AI 提供的信息设置——更多信息参见 [AI 工具参数文档](/build/integrate-ai/ai-examples/use-ai-for-parameters/)。
 :::
 
 :::note
-**Human-in-the-loop for AI tool calls**
+**AI 工具调用中的人在回路**（human-in-the-loop）
 
-This node can be used as a human review step for AI Agent tool calls. When configured this way, the AI Agent will pause and request human approval through this service before executing tools that require oversight. Learn more in [Human-in-the-loop for AI tool calls](/build/integrate-ai/ai-examples/human-in-the-loop-for-tools/).
+此节点可用作 AI 智能体工具调用的人工审核步骤。以这种方式配置时，AI 智能体会在执行需要监督的工具前暂停，并通过该服务请求人工批准。更多信息参见 [AI 工具调用中的人在回路](/build/integrate-ai/ai-examples/human-in-the-loop-for-tools/)。
 :::
 
-## Node versions
+## 节点版本
 
-This page describes **node version 2.1**, the default for new **Discord** nodes.
+本页介绍**节点版本 2.1**，即新建 **Discord** 节点的默认版本。
 
-| Node version             | Status    | Available from | Change type                                       | Summary                                                                                    |
+| 节点版本                   | 状态        | 起始版本      | 变更类型                                             | 摘要                                                                                       |
 | ------------------------ | --------- | -------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| [2.1](#node-version-2.1) | Default   | n8n 3.7.0      | Breaking, Output changed, Added, Removed, Renamed | Custom forms add **Custom Field Name** and remove the **Multiple Choice** dropdown option. |
-| 2                        | Supported | n8n 1.17.0     | Not documented yet                                | Not documented yet                                                                         |
-| 1                        | Supported | n8n 0.31.0     | Not documented yet                                | Not documented yet                                                                         |
+| [2.1](#node-version-2.1) | Default   | n8n 3.7.0      | Breaking, Output changed, Added, Removed, Renamed | 自定义表单新增 **Custom Field Name**，并移除 **Multiple Choice** 下拉选项。 |
+| 2                        | Supported | n8n 1.17.0     | 尚未记录                                | 尚未记录                                                                         |
+| 1                        | Supported | n8n 0.31.0     | 尚未记录                                | 尚未记录                                                                         |
 
-For what each status means and how to move to a newer node version, refer to [Node versions](/integrations/builtin/node-versions/).
+各状态的含义以及如何迁移到更新的节点版本，参见 [节点版本](/integrations/builtin/node-versions/)。
 
-### Choose a node version
+### 选择节点版本
 
-* **New workflows**: use node version 2.1.
-* **Existing workflows on node version 2**: node version 2.1 has a **Breaking** change. Add a new **Discord** node and set it up again. In the custom form of the **Send and Wait for Response** operation, the **Multiple Choice** option of **Dropdown** elements no longer exists, so use a **Checkboxes** element instead. A **Custom Field Name** changes where the answer appears in the output.
-* **Existing workflows on node version 1**: to use node version 2.1, add a new **Discord** node and set it up again. This page doesn't list the changes up to node version 2, so check every parameter of the new node.
+* **新建工作流**：使用节点版本 2.1。
+* **使用节点版本 2 的现有工作流**：节点版本 2.1 有 **Breaking** 变更。添加一个新的 **Discord** 节点并重新设置。在 **Send and Wait for Response** 操作的自定义表单中，**Dropdown** 元素的 **Multiple Choice** 选项已不存在，请改用 **Checkboxes** 元素。**Custom Field Name** 会改变答案在输出中出现的位置。
+* **使用节点版本 1 的现有工作流**：要使用节点版本 2.1，请添加一个新的 **Discord** 节点并重新设置。本页没有列出直到节点版本 2 为止的变更，因此请检查新节点的每个参数。
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Channel
   * Create
@@ -69,83 +69,82 @@ For what each status means and how to move to a newer node version, refer to [No
   * Timeout
   * Unban
 
-### Waiting for a response <a id="waiting-for-a-response"></a>
+### 等待响应 <a id="waiting-for-a-response"></a>
 
-By choosing the **Send and Wait for a Response** operation, you can send a message and pause the workflow execution until a person confirms the action or provides more information.
+选择 **Send and Wait for a Response** 操作，你可以在发送消息后暂停工作流执行，直到有人确认操作或提供更多信息。
 
-#### Response Type <a id="response-type"></a>
+#### 响应类型 <a id="response-type"></a>
 
-You can choose between the following types of waiting and approval actions:
+你可以在以下等待与批准方式之间选择：
 
-* **Approval**: Users can approve or disapprove from within the message.
-* **Free Text**: Users can submit a response with a form.
-* **Custom Form**: Users can submit a response with a custom form.
+* **Approval**：用户直接在消息中批准或不批准。
+* **Free Text**：用户通过表单提交回复。
+* **Custom Form**：用户通过自定义表单提交回复。
 
-You can customize the waiting and response behavior depending on which response type you choose. You can configure these options in any of the above response types:
+你可以根据所选的响应类型自定义等待与响应行为。以下选项在上述任何响应类型中都可以配置：
 
-* **Limit Wait Time**: Whether the workflow will automatically resume execution after a specified time limit. This can be an interval or a specific wall time.
-* **Append n8n Attribution**: Whether to mention in the message that it was sent automatically with n8n (turned on) or not (turned off).
+* **Limit Wait Time**：工作流是否在指定的时限后自动恢复执行。可以是一段时间间隔，也可以是具体的时刻。
+* **Append n8n Attribution**：是否在消息中注明它是 n8n 自动发送的（开启为注明，关闭为不注明）。
 
-#### Approval response customization <a id="approval-response-customization"></a>
+#### Approval 响应的自定义 <a id="approval-response-customization"></a>
 
-When using the Approval response type, you can choose whether to present only an approval button or both approval *and* disapproval buttons.
+使用 Approval 响应类型时，你可以选择只显示一个批准按钮，还是同时显示批准*和*不批准按钮。
 
-You can also customize the button labels for the buttons you include.
+你也可以自定义所包含按钮的按钮文字。
 
-#### Free Text response customization <a id="free-text-response-customization"></a>
+#### Free Text 响应的自定义 <a id="free-text-response-customization"></a>
 
-When using the Free Text response type, you can customize the message button label, the form title and description, and the response button label.
+使用 Free Text 响应类型时，你可以自定义消息按钮文字、表单标题与描述，以及响应按钮文字。
 
-#### Custom Form response customization <a id="custom-form-response-customization"></a>
+#### Custom Form 响应的自定义 <a id="custom-form-response-customization"></a>
 
-When using the Custom Form response type, you build a form using the fields and options you want.
+使用 Custom Form 响应类型时，你可以用想要的字段和选项搭建一个表单。
 
-You can customize each form element with the settings outlined in the [n8n Form trigger's form elements](/integrations/builtin/core-nodes/n8n-nodes-base-formtrigger/#form-elements). To add more fields, select the **Add Form Element** button.
+你可以按照 [n8n Form 触发器的表单元素](/integrations/builtin/core-nodes/n8n-nodes-base-formtrigger/#form-elements)中列出的设置自定义每个表单元素。要添加更多字段，选择 **Add Form Element** 按钮。
 
-You'll also be able to customize the message button label, the form title and description, and the response button label.
+你还可以自定义消息按钮文字、表单标题与描述，以及响应按钮文字。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse n8n-nodes-base.discord integration templates](https://n8n.io/integrations/discord) or [search all templates](https://n8n.io/workflows/)
+[浏览 n8n-nodes-base.discord 集成模板](https://n8n.io/integrations/discord)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Discord's documentation](https://discord.com/developers/docs/intro) for more information about the service.
+更多关于该服务的信息，参见 [Discord 文档](https://discord.com/developers/docs/intro)。
 
-### What to do if your operation isn't supported <a id="what-to-do-if-your-operation-isnt-supported"></a>
+### 如果所需操作不受支持 <a id="what-to-do-if-your-operation-isnt-supported"></a>
 
-If this node doesn't support the operation you want to do, you can use the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to call the service's API.
+如果此节点不支持你想执行的操作，可以使用 [HTTP Request 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)调用该服务的 API。
 
-You can use the credential you created for this service in the HTTP Request node:
+你可以在 HTTP Request 节点中使用为该服务创建的凭据：
 
-1. In the HTTP Request node, select **Authentication** > **Predefined Credential Type**.
-2. Select the service you want to connect to.
-3. Select your credential.
+1. 在 HTTP Request 节点中，选择 **Authentication** > **Predefined Credential Type**。
+2. 选择你要连接的服务。
+3. 选择你的凭据。
 
-Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) for more information.
+更多信息参见[自定义 API 操作](/integrations/builtin/custom-api-actions-for-existing-nodes/)。
 
-## Common issues <a id="common-issues"></a>
+## 常见问题 <a id="common-issues"></a>
 
-For common errors or issues and suggested resolution steps, refer to [Common Issues](/integrations/builtin/app-nodes/n8n-nodes-base-discord/common-issues/).
+常见错误或问题及建议的处理步骤，参见 [常见问题](/integrations/builtin/app-nodes/n8n-nodes-base-discord/common-issues/)。
 
-## Version history
+## 版本历史
 
-Newest node version first. Each entry lists only what changed from the previous node version. Each **Upgrade from** note says what to check in the new node when you [move to a newer node version](/integrations/builtin/node-versions/#迁移到更新的节点版本-).
+最新的节点版本排在最前。每个条目只列出相对上一个节点版本的变更。每条 **Upgrade from** 说明都列出[迁移到更新的节点版本](/integrations/builtin/node-versions/#迁移到更新的节点版本-)时需要在新节点中检查的内容。
 
-Earlier node versions aren't documented yet.
+更早的节点版本尚未记录。
 
-### Node version 2.1
+### 节点版本 2.1 <a id="node-version-2.1"></a>
 
-Available from n8n 3.7.0. Default for new nodes.
+从 n8n 3.7.0 起可用。新建节点的默认版本。
 
-These changes apply to the **Send and Wait for Response** operation with **Response Type** set to **Custom Form**.
+以下变更适用于 **Response Type** 设为 **Custom Form** 的 **Send and Wait for Response** 操作。
 
-* **Breaking**: a **Dropdown** element with **Multiple Choice** turned on doesn't carry over. Rebuild it as a **Checkboxes** element.
-* **Output changed**: when a form element has a **Custom Field Name**, the node returns its answer in `data` under that name instead of under the **Label**.
-* **Added**: **Custom Field Name** for every form element type except **Custom HTML**. It sets the name of the field, used in input attributes and referenced by the workflow.
-* **Removed**: the **Multiple Choice** option of **Dropdown** elements. To let users select several options, use a **Checkboxes** element.
-* **Renamed**: **Field Name** becomes **Label**. For a **Hidden Field** element, **Field Name** becomes **Custom Field Name**.
-* **Renamed**: optional form element settings move behind **Add Attributes**. Each form element shows only its required settings and the settings you set.
+* **Breaking**：开启了 **Multiple Choice** 的 **Dropdown** 元素不会被保留。请重建为 **Checkboxes** 元素。
+* **Output changed**：当表单元素设置了 **Custom Field Name** 时，节点会在 `data` 中以该名称返回其答案，而不是放在 **Label** 下。
+* **Added**：为除 **Custom HTML** 外的每种表单元素类型新增 **Custom Field Name**。它设置字段的名称，用于 input 属性，并可供工作流引用。
+* **Removed**：移除 **Dropdown** 元素的 **Multiple Choice** 选项。要让用户选择多个选项，请使用 **Checkboxes** 元素。
+* **Renamed**：**Field Name** 改名为 **Label**。对 **Hidden Field** 元素，**Field Name** 改名为 **Custom Field Name**。
+* **Renamed**：表单元素的可选设置移入 **Add Attributes** 之后。每个表单元素只显示其必填设置和你已设置的选项。
 
-**Upgrade from node version 2**: set up each custom form element again in the new node. Replace a **Dropdown** element that has **Multiple Choice** turned on with a **Checkboxes** element. If you set a **Custom Field Name**, update the expressions in later nodes that read that answer.
-
+**从节点版本 2 升级**：在新节点中重新设置每个自定义表单元素。把开启了 **Multiple Choice** 的 **Dropdown** 元素替换为 **Checkboxes** 元素。如果设置了 **Custom Field Name**，请更新后续节点中读取该答案的表达式。

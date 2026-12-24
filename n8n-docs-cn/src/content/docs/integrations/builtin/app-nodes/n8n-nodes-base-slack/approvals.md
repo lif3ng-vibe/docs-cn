@@ -1,77 +1,77 @@
 ---
-title: "Approvals"
+title: "审批"
 ---
 
 
-Learn how approvers can approve or decline n8n workflow actions directly inside Slack with the Slack node's Send and Wait for Response operation.
+了解审批人如何通过 Slack 节点的 Send and Wait for Response 操作，直接在 Slack 中批准或拒绝 n8n 工作流操作。
 
-With the **Message** > **Send and Wait for Response** operation, approvers can approve or decline directly inside Slack. No browser page opens: the workflow resumes as soon as someone responds, and the output records who responded.
+使用 **Message** > **Send and Wait for Response** 操作，审批人可以直接在 Slack 中批准或拒绝。无需打开浏览器页面：只要有人响应，工作流就会继续执行，并且输出会记录响应者是谁。
 
-## How it differs from link buttons
+## 与链接按钮的区别
 
-| What                           | Link buttons (default)                                                                                                              | Approvals in Slack                                                                                                                                                              |
+| 什么                           | 链接按钮（默认）                                                                                                                    | Slack 内审批                                                                                                                                                                    |
 | ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Where the decision happens     | Opens an n8n page in the browser                                                                                                    | One click inside Slack                                                                                                                                                          |
-| Who can respond                | Anyone who can click the link                                                                                                       | Only the approvers you list (an empty list lets anyone who can see the message respond). Anyone else gets a private note you can word yourself, and the workflow keeps waiting. |
-| Output                         | `approved` and `respondedAt`                                                                                                        | Adds who responded (ID, name, username, and email) plus the channel and message                                                                                                 |
-| The message after the decision | Unchanged. The buttons stay clickable, but later clicks show a "no action required" page. The first decision stands.                | Your choice: show the outcome and remove the buttons (default), remove the buttons only, or leave the message unchanged                                                         |
-| Security                       | Signed links: no one can tamper with the URL or its action, but anyone who has the link can respond, and n8n can't tell who clicked | n8n verifies every callback came from Slack (using Slack's request signing) and checks the responder against your approver list                                                 |
+| 决策在哪里进行                 | 在浏览器中打开 n8n 页面                                                                                                             | 在 Slack 内一键完成                                                                                                                                                             |
+| 谁可以响应                     | 任何能点击该链接的人                                                                                                                | 只有你列出的审批人（列表为空时，任何能看到消息的人都可以响应）。其他人会收到一条措辞可自定义的私密提示，工作流继续等待。                                                       |
+| 输出                           | `approved` 和 `respondedAt`                                                                                                         | 额外记录响应者（ID、姓名、用户名和邮箱），以及频道和消息                                                                                                                        |
+| 决策后的消息                   | 保持不变。按钮仍可点击，但后续点击会显示"无需操作"页面。以第一次决策为准。                                                          | 由你选择：显示结果并移除按钮（默认）、仅移除按钮，或保持消息不变                                                                                                                |
+| 安全性                         | 签名链接：没人能篡改 URL 或其动作，但任何拿到链接的人都可以响应，n8n 也无法知道是谁点击的                                            | n8n 验证每个回调确实来自 Slack（使用 Slack 的请求签名），并根据你的审批人列表检查响应者                                                                                         |
 
-## Requirements
+## 前置要求
 
-To approve within Slack, you need:
+要在 Slack 内审批，你需要：
 
-* Your n8n instance to be reachable from Slack over public HTTPS. Slack calls your instance back when someone responds, so an instance running on localhost won't work.
-* A Slack credential, using either an API access token or OAuth2.
-* The **Signature Secret** field of your Slack credential must contain your Slack app's signing secret, found in **Settings** > **Basic Information**. Without it, the buttons render but clicks don't resume the workflow.
-* **Response Type** set to **Approval**.
-* The `users:read` and `users:read.email` scopes. The responder's ID, name, and username come from Slack's interaction payload; the email comes from the Slack API and needs these scopes. Missing scopes just mean the output omits the email. If you use an OAuth2 credential created before this feature existed, reconnect it so it picks up the `users:read.email` scope.
+* 你的 n8n 实例必须能通过公网 HTTPS 被 Slack 访问。有人响应时 Slack 会回调你的实例，因此运行在 localhost 上的实例无法使用。
+* 一个 Slack 凭据，使用 API 访问令牌（API access token）或 OAuth2。
+* Slack 凭据的 **Signature Secret** 字段必须填入 Slack 应用的签名密钥（signing secret），可在 **Settings** > **Basic Information** 中找到。没有它，按钮能正常显示，但点击不会恢复工作流。
+* **Response Type** 设置为 **Approval**。
+* `users:read` 和 `users:read.email` 权限范围（scope）。响应者的 ID、姓名和用户名来自 Slack 的交互负载（payload），邮箱来自 Slack API，需要这些权限范围。缺少权限范围只会导致输出中不含邮箱。如果你使用的是此功能出现之前创建的 OAuth2 凭据，请重新连接它，以便获得 `users:read.email` 权限范围。
 
-## Set up approvals
+## 设置审批
 
-### 1. Create a Slack app and credential
+### 1. 创建 Slack 应用与凭据
 
-Follow [Using API access token](/integrations/builtin/credentials/slack/#using-api-access-token) or [Using OAuth2](/integrations/builtin/credentials/slack/#using-oauth2) to create a Slack app and set up your credential. When you configure your app's scopes, add `users:read` and `users:read.email` so the output can include the responder's email.
+按照 [Using API access token](/integrations/builtin/credentials/slack/#using-api-access-token) 或 [Using OAuth2](/integrations/builtin/credentials/slack/#using-oauth2) 创建 Slack 应用并设置凭据。配置应用权限范围时，添加 `users:read` 和 `users:read.email`，让输出能包含响应者的邮箱。
 
-### 2. Turn on Interactivity
+### 2. 开启 Interactivity
 
-1. Go to [Your Apps](https://api.slack.com/apps) in Slack and select the app you want to use.
-2. Go to **Features** > **Interactivity & Shortcuts** and turn on **Interactivity**.
-3. In **Request URL**, enter `https://<your-n8n-instance>/webhook-waiting-slack`. All workflows on the instance share this one URL. If you changed the `N8N_ENDPOINT_WEBHOOK_WAIT` environment variable, adjust the path to match.
-4. Select **Save Changes**.
+1. 在 Slack 中前往 [Your Apps](https://api.slack.com/apps)，选择你要使用的应用。
+2. 前往 **Features** > **Interactivity & Shortcuts**，开启 **Interactivity**。
+3. 在 **Request URL** 中填入 `https://<your-n8n-instance>/webhook-waiting-slack`。实例上的所有工作流共用这一个 URL。如果你修改过 `N8N_ENDPOINT_WEBHOOK_WAIT` 环境变量，请相应调整路径。
+4. 选择 **Save Changes**。
 
 :::note
-Slack allows one **Request URL** per app, so one Slack app serves one n8n instance.
+Slack 对每个应用只允许一个 **Request URL**，因此一个 Slack 应用对应一个 n8n 实例。
 :::
 
-### 3. Add the signing secret to your credential
+### 3. 把签名密钥添加到凭据
 
-1. In your Slack app, go to **Settings** > **Basic Information** and copy the **Signing Secret** from the **App Credentials** section.
-2. In n8n, paste it into the **Signature Secret** field of your Slack credential.
+1. 在 Slack 应用中，前往 **Settings** > **Basic Information**，从 **App Credentials** 部分复制 **Signing Secret**。
+2. 在 n8n 中，把它粘贴到 Slack 凭据的 **Signature Secret** 字段。
 
-n8n uses the signing secret to verify that each callback comes from Slack. n8n rejects callbacks that fail verification, and the workflow keeps waiting.
+n8n 使用签名密钥验证每个回调确实来自 Slack。验证不通过的回调会被 n8n 拒绝，工作流继续等待。
 
-### 4. Configure the node
+### 4. 配置节点
 
-In the Slack node, select the **Message** resource with the **Send and Wait for Response** operation, and set **Response Type** to **Approval**. The settings below then appear under the **Advanced Interactivity** section header.
+在 Slack 节点中，选择 **Message** 资源和 **Send and Wait for Response** 操作，并把 **Response Type** 设置为 **Approval**。以下设置会出现在 **Advanced Interactivity** 部分标题下。
 
-* **Capture Who Responded**: turn this on to switch the approval buttons to Slack interactive buttons and record who responded. The remaining settings appear once it's on.
-* **Restrict Who Can Approve**: select the users allowed to act. You can also specify user IDs with an expression. Anyone not on the list who clicks gets a private notice, and the workflow keeps waiting.
-* **Unauthorized Reply**: the private (ephemeral) message shown to someone who clicks but isn't on the approver list. Defaults to `You are not authorized to respond to this request.`
-* **After Decision**: what happens to the original Slack message once someone approves or declines.
-  * **Show Outcome and Remove Buttons** (default): removes the buttons and adds a line naming the decision and the responder.
-  * **Remove Buttons Only**: removes the buttons without adding an outcome line.
-  * **Keep Message Unchanged**: leaves the message as sent, buttons included. Later clicks don't change the recorded decision, which is the first one.
+* **Capture Who Responded**：开启后，审批按钮会切换为 Slack 交互按钮，并记录响应者。开启后才会显示其余设置。
+* **Restrict Who Can Approve**：选择允许执行操作的用户。也可以用表达式指定用户 ID。不在列表中的人点击后会收到一条私密提示，工作流继续等待。
+* **Unauthorized Reply**：向点击了按钮但不在审批人列表中的人显示的私密（ephemeral）消息。默认为 `You are not authorized to respond to this request.`
+* **After Decision**：有人批准或拒绝后，原 Slack 消息的处理方式。
+  * **Show Outcome and Remove Buttons**（默认）：移除按钮，并添加一行说明决策内容和响应者。
+  * **Remove Buttons Only**：仅移除按钮，不添加结果说明。
+  * **Keep Message Unchanged**：消息保持发送时的原样，包括按钮。后续点击不会改变已记录的决策——以第一次为准。
 
-If you leave the approver list empty, anyone who can see the message can approve or decline. In a channel, that's every member. The list controls who can respond, not who can see the request, so post sensitive approvals to a private channel or direct message.
+如果审批人列表留空，任何能看到消息的人都可以批准或拒绝。在频道中，即所有成员。该列表控制的是谁可以响应，而不是谁能看到请求，因此敏感的审批请发布到私密频道或私信中。
 
-### 5. Test it
+### 5. 测试
 
-Execute the workflow, select **Approve** in Slack, and check the node output.
+执行工作流，在 Slack 中选择 **Approve**，然后检查节点输出。
 
-## Node output
+## 节点输出
 
-When someone responds in Slack, the node outputs the decision and the responder:
+当有人在 Slack 中响应时，节点会输出决策和响应者：
 
 ```json
 {
@@ -91,20 +91,19 @@ When someone responds in Slack, the node outputs the decision and the responder:
 }
 ```
 
-With link buttons, the output contains only `approved` and `respondedAt`.
+使用链接按钮时，输出只包含 `approved` 和 `respondedAt`。
 
-## When you get link buttons instead
+## 什么时候会改为返回链接按钮
 
-The node behaves as before, sending buttons that open an n8n confirmation page, when any of these apply:
+在以下任一情况下，节点会像以前一样发送打开 n8n 确认页面的按钮：
 
-* **Response Type** is **Free Text** or **Custom Form**.
-* **Capture Who Responded** is off.
+* **Response Type** 为 **Free Text** 或 **Custom Form**。
+* **Capture Who Responded** 处于关闭状态。
 
-Existing workflows keep working unchanged.
+已有工作流保持原样，不受影响。
 
-## Troubleshooting
+## 故障排查
 
-* **The buttons don't do anything, or Slack shows a warning**: the **Request URL** is wrong, your instance isn't publicly reachable over HTTPS, or the **Signature Secret** is missing or wrong. Slack shows the same warning for a rejected callback as for an unreachable URL.
-* **Someone gets a "not authorized" reply**: that user isn't listed in **Restrict Who Can Approve**. The wording comes from **Unauthorized Reply**.
-* **The workflow never resumes although someone responded**: the **Signature Secret** is missing or doesn't match your app's **Signing Secret**. n8n rejects callbacks it can't verify, and the workflow keeps waiting.
-
+* **按钮没有任何反应，或 Slack 显示警告**：**Request URL** 不正确、实例无法通过 HTTPS 公网访问，或 **Signature Secret** 缺失或不正确。对于被拒绝的回调和无法访问的 URL，Slack 会显示同样的警告。
+* **有人收到"未授权"回复**：该用户不在 **Restrict Who Can Approve** 列表中。回复措辞来自 **Unauthorized Reply**。
+* **有人响应了但工作流始终不恢复**：**Signature Secret** 缺失，或与应用的 **Signing Secret** 不匹配。n8n 会拒绝无法验证的回调，工作流继续等待。

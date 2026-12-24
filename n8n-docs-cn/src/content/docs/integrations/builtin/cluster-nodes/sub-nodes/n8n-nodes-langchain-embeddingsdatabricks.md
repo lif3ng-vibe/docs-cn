@@ -3,111 +3,110 @@ title: "Embeddings Databricks"
 ---
 
 
-Learn how to use the Embeddings Databricks node in n8n. Generate embeddings with a Databricks model service and pair the node with the Databricks Vector Store node.
+了解如何在 n8n 中使用 Embeddings Databricks 节点。用 Databricks 模型服务生成嵌入，并把该节点与 Databricks Vector Store 节点搭配使用。
 
-Use the Embeddings Databricks node to generate embeddings[^1] for text with an embeddings model served by your Databricks workspace. The node queries [Unity AI Gateway model services](https://docs.databricks.com/aws/en/ai-gateway/model-services), the same gateway the [Databricks Chat Model](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatdatabricks/) node uses. Its main job is to pair with the [Databricks Vector Store](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-vectorstoredatabricks/) node, which needs an embeddings connection in every operation mode.
+用 Embeddings Databricks 节点，借助你的 Databricks 工作区提供的嵌入模型为文本生成嵌入（embedding）[^1]。该节点查询 [Unity AI Gateway 模型服务](https://docs.databricks.com/aws/en/ai-gateway/model-services)，与 [Databricks Chat Model](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatdatabricks/) 节点使用的是同一个网关。它的主要职责是与 [Databricks Vector Store](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-vectorstoredatabricks/) 节点搭配——后者在任何操作模式下都需要一个嵌入连接。
 
-On this page, you'll find the prerequisites, setup steps, pairing rules, node parameters, and known issues for the Embeddings Databricks node.
+本页介绍 Embeddings Databricks 节点的前置条件、设置步骤、配对规则、节点参数和已知问题。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [Databricks credentials](/integrations/builtin/credentials/databricks/) for guidance on setting up authentication. The node accepts the **Databricks OAuth2 API** credential only, with a service principal or user login. It doesn't accept a personal access token.
+身份验证的设置指引参见 [Databricks 凭据](/integrations/builtin/credentials/databricks/)。该节点只接受 **Databricks OAuth2 API** 凭据，且需使用服务主体或用户登录。不接受个人访问令牌。
 :::
 
 :::note
-**Parameter resolution in sub-nodes**
+**子节点中的参数解析**
 
-Sub-nodes behave differently to other nodes when processing multiple items using an expression.
+在处理多个条目时，子节点使用表达式的方式与其他节点不同。
 
-Most nodes, including root nodes, take any number of items as input, process these items, and output the results. You can use expressions to refer to input items, and the node resolves the expression for each item in turn. For example, given an input of five `name` values, the expression `{{ $json.name }}` resolves to each name in turn.
+大多数节点（包括根节点）接受任意数量的条目作为输入，逐个处理这些条目并输出结果。你可以用表达式引用输入条目，节点会依次为每个条目解析表达式。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 会依次解析为每个名称。
 
-In sub-nodes, the expression always resolves to the first item. For example, given an input of five `name` values, the expression `{{ $json.name }}` always resolves to the first name.
+而在子节点中，表达式始终解析为第一个条目。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 始终解析为第一个名称。
 :::
 
-## Prerequisites
+## 前置条件
 
-* A Databricks workspace with Unity AI Gateway enabled.
-* A [Databricks OAuth2 credential](/integrations/builtin/credentials/databricks/#supported-authentication-methods) in n8n, using either a service principal or user login.
-* The identity the credential authenticates as needs **USE CATALOG** and **USE SCHEMA** on the catalog and schema that hold the model service, and **EXECUTE** on the model service. Databricks grants **EXECUTE** on the `system.ai` model services to all workspace users by default. Refer to [Required Databricks privileges](/integrations/builtin/credentials/databricks/#required-databricks-privileges).
+* 一个启用了 Unity AI Gateway 的 Databricks 工作区。
+* n8n 中的一个 [Databricks OAuth2 凭据](/integrations/builtin/credentials/databricks/#supported-authentication-methods)，使用服务主体或用户登录。
+* 凭据所用的身份需要对承载模型服务的目录和架构（schema）拥有 **USE CATALOG** 和 **USE SCHEMA** 权限，并对模型服务拥有 **EXECUTE** 权限。Databricks 默认把 `system.ai` 模型服务的 **EXECUTE** 权限授予所有工作区用户。参见 [Databricks 所需权限](/integrations/builtin/credentials/databricks/#required-databricks-privileges)。
 
-## Set up the node
+## 设置节点
 
-1. Add a [Databricks Vector Store](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-vectorstoredatabricks/) node, or another node that takes an embeddings sub-node, to your workflow.
-2. Select the **+** on the node's **Embedding** connector, then select **Embeddings Databricks**.
-3. Under **Credential to connect with**, select an existing Databricks OAuth2 credential or create a new one.
-4. In **Model**, open the list and pick a model service. n8n loads the model services the credential can access that support embeddings, and leaves out chat models. Type to filter the list. To use a service that isn't listed, switch to **ID** and enter its full name, for example `system.ai.gte-large-en`.
+1. 向工作流添加一个 [Databricks Vector Store](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-vectorstoredatabricks/) 节点，或其他接受嵌入子节点的节点。
+2. 选择节点 **Embedding** 连接口上的 **+**，然后选择 **Embeddings Databricks**。
+3. 在 **Credential to connect with** 下，选择一个已有的 Databricks OAuth2 凭据或创建新凭据。
+4. 在 **Model** 中打开列表并挑选一个模型服务。n8n 会加载该凭据可访问且支持嵌入的模型服务，并排除聊天模型。输入文字可过滤列表。要使用未列出的服务，切换到 **ID** 并输入其完整名称，例如 `system.ai.gte-large-en`。
 
-## Pair the node with a Databricks index
+## 把节点与 Databricks 索引配对
 
-Which model you pick depends on the index the Databricks Vector Store node works with:
+选哪个模型取决于 Databricks Vector Store 节点所用的索引：
 
-* **Managed index** (a Delta Sync index with a Databricks embedding model): Databricks embeds the queries itself with the index's own model. The Embeddings Databricks node must be connected, but it's never called, so any model service works.
-* **Self-managed index** (a Direct Access index, or a Delta Sync index with its own vector column): the Embeddings Databricks node embeds every search query, and on a Direct Access index every inserted document. Pick the model and dimension the index was built with. An index built with `databricks-gte-large-en`, which has 1024 dimensions, needs the `system.ai.gte-large-en` model service. A different model fails with `query vector dimension <n> does not match index vector dimension <m>` on a search, and with `Databricks rejected the upsert into <index>. Failed primary keys: ...` on an insert.
+* **托管索引**（带 Databricks 嵌入模型的 Delta Sync 索引）：Databricks 会用索引自带的模型自行嵌入查询。Embeddings Databricks 节点必须连接，但不会被调用，因此任何模型服务都可以。
+* **自管索引**（Direct Access 索引，或自带向量列的 Delta Sync 索引）：Embeddings Databricks 节点会嵌入每一条搜索查询，在 Direct Access 索引上还会嵌入每一条插入的文档。请选择构建索引时使用的模型和维度。用 `databricks-gte-large-en`（1024 维）构建的索引需要 `system.ai.gte-large-en` 模型服务。换用其他模型，搜索时会报 `query vector dimension <n> does not match index vector dimension <m>`，插入时会报 `Databricks rejected the upsert into <index>. Failed primary keys: ...`。
 
-Refer to [Index types and embeddings](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-vectorstoredatabricks/#index-types-and-embeddings) on the Databricks Vector Store page for how the vector store node decides which query form to send.
+向量存储节点如何决定发送哪种查询形式，参见 Databricks Vector Store 页面上的[索引类型与嵌入](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-vectorstoredatabricks/#index-types-and-embeddings)。
 
-The node is a standard embeddings sub-node, so it also works with the other vector store nodes in n8n, such as the [Simple Vector Store](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-vectorstoreinmemory/).
+该节点是标准的嵌入子节点，因此也能与 n8n 中的其他向量存储节点搭配，例如 [Simple Vector Store](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-vectorstoreinmemory/)。
 
-## Node parameters
+## 节点参数
 
-* **Model**: The Unity AI Gateway model service that generates the embeddings, named `catalog.schema.service`.
-  * **From List**: Choose from the model services the credential can access that support embeddings.
-  * **ID**: Enter the full name of a model service directly. Use this for a service that supports embeddings but isn't advertised as embeddings-capable.
+* **Model**：生成嵌入的 Unity AI Gateway 模型服务，命名为 `catalog.schema.service`。
+  * **From List**：从该凭据可访问且支持嵌入的模型服务中选择。
+  * **ID**：直接输入模型服务的完整名称。适用于支持嵌入但未标明支持嵌入的服务。
 
-## Node options
+## 节点选项
 
-* **Batch Size**: The maximum number of documents to send in one request. Default `512`, maximum `2048`. Refer to [Rate limits](#rate-limits) before lowering it.
-* **Strip New Lines**: Whether to remove new line characters from the input text before embedding it. Turned on by default.
-* **Timeout**: The maximum time a request may take, in milliseconds. Default `360000` (six minutes). A request that runs out of time fails with `Request timed out.`
-* **Max Retries**: How many times to retry a failed request. Default `2`.
+* **Batch Size**：单个请求可发送的最大文档数。默认 `512`，上限 `2048`。调低之前先阅读[速率限制](#rate-limits)。
+* **Strip New Lines**：是否在嵌入前移除输入文本中的换行符。默认开启。
+* **Timeout**：请求可占用的最长时间（毫秒）。默认 `360000`（六分钟）。超时的请求会以 `Request timed out.` 失败。
+* **Max Retries**：失败请求的重试次数。默认 `2`。
 
-## Rate limits
+## 速率限制 <a id="rate-limits"></a>
 
-Pay-per-token model services are rate limited per workspace. When the Databricks Vector Store node inserts documents, it embeds them in chunks of its **Embedding Batch Size** (`200` by default), and each chunk is split into requests of this node's **Batch Size** that go out in parallel. A small **Batch Size** turns one chunk into many simultaneous requests, which can exceed the workspace limit of the model service. The node retries a rejected request with backoff up to **Max Retries**, then the insert fails with `Databricks rate limit reached for <service>: REQUEST_LIMIT_EXCEEDED: Exceeded workspace QPS rate limit`. The node doesn't write the chunk that hit the limit, but chunks it embedded and wrote before it stay in the index, so check the index before you retry.
+按 token 计费的模型服务按工作区限流。Databricks Vector Store 节点插入文档时，会按其 **Embedding Batch Size**（默认 `200`）分块嵌入，每个块再按本节点的 **Batch Size** 拆分为并行发出的请求。过小的 **Batch Size** 会把一个块拆成大量同时发出的请求，可能超出模型服务的工作区限额。节点会以退避（backoff）方式重试被拒绝的请求，直到 **Max Retries** 次数用尽，之后插入会以 `Databricks rate limit reached for <service>: REQUEST_LIMIT_EXCEEDED: Exceeded workspace QPS rate limit` 失败。命中限额的块不会被写入，但此前已嵌入并写入的块仍会留在索引中，因此重试前请检查索引。
 
-To avoid it, keep **Batch Size** at its default so a chunk goes out in one request, keep concurrent inserts low, or use a [provisioned throughput](https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/deploy-prov-throughput-foundation-model-apis) endpoint for the model.
+要避免此问题，可让 **Batch Size** 保持默认值，使一个块只发出一个请求；保持较低的并发插入量；或为模型使用[预置吞吐量（provisioned throughput）](https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/deploy-prov-throughput-foundation-model-apis)端点。
 
-## Related resources
+## 相关资源
 
 * [Databricks Vector Store](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-vectorstoredatabricks/)
 * [Databricks AI Agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-databricksaiagent/)
 * [Databricks Chat Model](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatdatabricks/)
-* [Databricks credentials](/integrations/builtin/credentials/databricks/)
-* [Unity AI Gateway model services](https://docs.databricks.com/aws/en/ai-gateway/model-services) in the Databricks documentation
-* Migrating from the community package: refer to [Migrate from the n8n-nodes-databricks community package](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-vectorstoredatabricks/migrate-from-the-community-package/)
+* [Databricks 凭据](/integrations/builtin/credentials/databricks/)
+* Databricks 文档中的 [Unity AI Gateway 模型服务](https://docs.databricks.com/aws/en/ai-gateway/model-services)
+* 从社区包迁移：参见[从 n8n-nodes-databricks 社区包迁移](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-vectorstoredatabricks/migrate-from-the-community-package/)
 
-View n8n's [Advanced AI](/build/integrate-ai/) documentation.
+查看 n8n 的 [Advanced AI](/build/integrate-ai/) 文档。
 
-## Common issues
+## 常见问题
 
-### No model services found
+### 没有可用的模型服务
 
-The model list is empty and the node reports `No model services found`. Unity AI Gateway isn't enabled on the workspace, or the credential's identity can't access any model service. Check the workspace settings, then grant **USE CATALOG**, **USE SCHEMA**, and **EXECUTE** on at least one model service.
+模型列表为空，节点报告 `No model services found`。工作区未启用 Unity AI Gateway，或凭据的身份无法访问任何模型服务。检查工作区设置，然后至少为一个模型服务授予 **USE CATALOG**、**USE SCHEMA** 和 **EXECUTE** 权限。
 
-### No embeddings-capable model services found
+### 没有支持嵌入的模型服务
 
-The credential can see model services, but none advertises embeddings. Switch **Model** to **ID** and enter the service name directly. Chat-only services don't work in this node.
+凭据能看到模型服务，但没有任何一个标明支持嵌入。把 **Model** 切换到 **ID**，直接输入服务名称。纯聊天服务在本节点中不可用。
 
-### Model service not found
+### 找不到模型服务
 
-The node fails with `The resource you are requesting could not be found`, and the error description names the missing service. The **Model** name doesn't exist in the workspace. Check the three-part name, or pick the service **From List**.
+节点以 `The resource you are requesting could not be found` 失败，错误描述中会指明缺失的服务。**Model** 名称在工作区中不存在。检查三段式名称，或改用 **From List** 选择服务。
 
-### Query vector dimension doesn't match the index
+### 查询向量维度与索引不匹配
 
-The model doesn't match the index the Databricks Vector Store node searches. Refer to [Pair the node with a Databricks index](#pair-the-node-with-a-databricks-index).
+模型与 Databricks Vector Store 节点搜索的索引不匹配。参见[把节点与 Databricks 索引配对](#把节点与-databricks-索引配对)。
 
-### Rate limit reached
+### 达到速率限制
 
-The execution fails with `Databricks rate limit reached for <service>` and a 429 status. Refer to [Rate limits](#rate-limits).
+执行以 `Databricks rate limit reached for <service>` 和 429 状态失败。参见[速率限制](#rate-limits)。
 
-### Host must use HTTPS
+### 主机必须使用 HTTPS
 
-The node fails with `Databricks host must use https` because the credential's **Host** isn't an `https://` URL, for example because it starts with `http://` or has no scheme. Every request carries a token, so the node refuses plain HTTP. Enter the full workspace URL with `https://`.
+节点以 `Databricks host must use https` 失败，因为凭据的 **Host** 不是 `https://` URL，例如以 `http://` 开头或没有协议前缀。每个请求都携带令牌，因此节点拒绝明文 HTTP。请输入带 `https://` 的完整工作区 URL。
 
-### Connection error
+### 连接错误
 
-The node reports `Connection error.` without a Databricks message. The credential's **Host** doesn't point at a Databricks workspace, or the workspace isn't reachable from your n8n instance. Check the host URL and the network path.
+节点报告 `Connection error.`，没有 Databricks 消息。凭据的 **Host** 没有指向 Databricks 工作区，或你的 n8n 实例无法访问该工作区。检查主机 URL 和网络路径。
 
-[^1]: Embeddings are numerical representations of data using vectors. They're used by AI to interpret complex data and relationships by mapping values across many dimensions. Vector databases, or vector stores, are databases designed to store and access embeddings.
-
+[^1]: 嵌入（embedding）是用向量表示数据的数值形式。AI 通过把值映射到多个维度来解读复杂数据和关系。向量数据库（向量存储）就是为存储和访问嵌入而设计的数据库。

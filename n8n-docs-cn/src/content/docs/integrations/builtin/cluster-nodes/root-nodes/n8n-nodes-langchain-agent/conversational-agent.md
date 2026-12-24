@@ -2,63 +2,62 @@
 title: "Conversational Agent"
 ---
 
-
-Learn how to use the Conversational Agent of the AI Agent node in n8n. Follow technical documentation to integrate the Conversational Agent into your workflows.
+了解如何在 n8n 中使用 AI Agent 节点的 Conversational Agent。参考技术文档，把 Conversational Agent 集成到你的工作流中。
 
 :::caution
-**Feature availability**
+**功能可用性**
 
-The Conversational Agent is deprecated from n8n 1.82.0. New or updated AI Agent nodes use the [Tools Agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/tools-agent/) instead. Only workflows still using node version 1 of the AI Agent node can select the Conversational Agent.
+从 n8n 1.82.0 起，Conversational Agent 已弃用。新建或更新的 AI Agent 节点请改用 [Tools Agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/tools-agent/)。只有仍在使用 AI Agent 节点版本 1 的工作流才能选择 Conversational Agent。
 
-Node version 1 of the AI Agent node is removed from n8n 3.0, so the Conversational Agent stops working for all workflows. See [n8n 3.0 breaking changes](/changelog/v30-breaking-changes/) for details.
+AI Agent 节点的版本 1 将从 n8n 3.0 中移除，届时 Conversational Agent 会在所有工作流中停止工作。详情参见 [n8n 3.0 破坏性变更](/changelog/v30-breaking-changes/)。
 :::
 
-The Conversational Agent has human-like conversations. It can maintain context, understand user intent, and provide relevant answers. This agent is typically used for building chatbots, virtual assistants, and customer support systems.
+Conversational Agent 能像人一样对话。它可以维持上下文、理解用户意图并给出贴切的回答。这种智能体通常用于构建聊天机器人、虚拟助手和客服系统。
 
-The Conversational Agent describes tools[^1] in the system prompt and parses JSON responses for tool calls. If your preferred AI model doesn't support tool calling or you're handling simpler interactions, this agent is a good general option. It's more flexible but may be less accurate than the [Tools Agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/tools-agent/).
+Conversational Agent 在系统提示词中描述工具[^1]，并解析工具调用的 JSON 响应。如果你的首选 AI 模型不支持工具调用，或者你要处理的是较简单的交互，这个智能体是一个不错的通用选择。它更灵活，但准确性可能不如 [Tools Agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/tools-agent/)。
 
-Refer to [AI Agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/) for more information on the AI Agent node itself.
+关于 AI Agent 节点本身的更多信息，参见 [AI Agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/)。
 
-You can use this agent with the [Chat Trigger](/integrations/builtin/core-nodes/n8n-nodes-langchain-chattrigger/) node. Attach a memory sub-node so that users can have an ongoing conversation with multiple queries. Memory doesn't persist between sessions.
+你可以把这个智能体与[聊天触发器](/integrations/builtin/core-nodes/n8n-nodes-langchain-chattrigger/)节点一起使用。连接一个记忆子节点，用户就能进行包含多个提问的持续对话。记忆不会跨会话持久保存。
 
-## Node parameters <a id="node-parameters"></a>
+## 节点参数 <a id="node-parameters"></a>
 
-Configure the Conversational Agent using the following parameters.
+使用以下参数配置 Conversational Agent。
 
 ### Prompt <a id="prompt"></a>
 
-Select how you want the node to construct the prompt (also known as the user's query or input from the chat).
+选择节点构建提示词（也就是用户查询或聊天输入）的方式。
 
-Choose from:
+可选：
 
-* **Take from previous node automatically**: If you select this option, the node expects an input from a previous node called `chatInput`.
-* **Define below**: If you select this option, provide either static text or an expression for dynamic content to serve as the prompt in the **Prompt (User Message)** field.
+* **Take from previous node automatically**：选择此项时，节点期望前一个节点提供名为 `chatInput` 的输入。
+* **Define below**：选择此项时，在 **Prompt (User Message)** 字段中提供静态文本或生成动态内容的表达式，作为提示词。
 
 ### Require Specific Output Format <a id="require-specific-output-format"></a>
 
-This parameter controls whether you want the node to require a specific output format. When turned on, n8n prompts you to connect one of these output parsers to the node:
+此参数控制是否要求节点按特定格式输出。打开后，n8n 会提示你给节点连接以下输出解析器之一：
 
 * [Auto-fixing Output Parser](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-outputparserautofixing/)
 * [Item List Output Parser](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-outputparseritemlist/)
 * [Structured Output Parser](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-outputparserstructured/)
 
-## Node options <a id="node-options"></a>
+## 节点选项 <a id="node-options"></a>
 
-Refine the Conversational Agent node's behavior using these options:
+用以下选项微调 Conversational Agent 节点的行为：
 
 ### Human Message <a id="human-message"></a>
 
-Tell the agent about the tools it can use and add context to the user's input.
+告诉智能体它可以使用的工具有哪些，并为用户输入补充上下文。
 
-You must include these expressions and variable:
+必须包含以下表达式和变量：
 
-* `{tools}`: A LangChain expression that provides a string of the tools you've connected to the Agent. Provide some context or explanation about who should use the tools and how they should use them.
-* `{format_instructions}`: A LangChain expression that provides the schema or format from the output parser node you've connected. Since the instructions themselves are context, you don't need to provide context for this expression.
-* `{{input}}`: A LangChain variable containing the user's prompt. This variable populates with the value of the **Prompt** parameter. Provide some context that this is the user's input.
+* `{tools}`：一个 LangChain 表达式，提供已连接到智能体的工具清单字符串。请补充一些上下文或说明，指出谁该使用这些工具、该怎么用。
+* `{format_instructions}`：一个 LangChain 表达式，提供你已连接的输出解析器节点的 schema 或格式。由于指令本身就是上下文，无需再为这个表达式提供上下文。
+* `{{input}}`：一个 LangChain 变量，包含用户的提示词。该变量会填充为 **Prompt** 参数的值。请补充一些说明，表明这是用户的输入。
 
-Here's an example of how you might use these strings:
+下面是一个使用这些字符串的示例：
 
-Example:
+示例：
 
 ```
 TOOLS
@@ -78,35 +77,34 @@ Here is the user's input (remember to respond with a markdown code snippet of a 
 
 ### System Message <a id="system-message"></a>
 
-If you'd like to send a message to the agent before the conversation starts, enter the message you'd like to send.
+如果你想在对话开始前给智能体发一条消息，请输入要发送的内容。
 
-Use this option to guide the agent's decision-making.
+用此选项引导智能体的决策。
 
 ### Max Iterations <a id="max-iterations"></a>
 
-Enter the number of times the model should run to try and generate a good answer from the user's prompt.
+输入模型为从用户提示词生成理想答案而应尝试运行的次数。
 
-Defaults to `10`.
+默认为 `10`。
 
 ### Return Intermediate Steps <a id="return-intermediate-steps"></a>
 
-Select whether to include intermediate steps the agent took in the final output (turned on) or not (turned off).
+选择是否在最终输出中包含智能体走过的中间步骤：包含（打开）或不包含（关闭）。
 
-This could be useful for further refining the agent's behavior based on the steps it took.
+这有助于根据智能体走过的步骤进一步微调它的行为。
 
 ### Tracing Metadata <a id="tracing-metadata"></a>
 
-Add custom key-value metadata to tracing events for this agent. This is useful for filtering and debugging runs in tracing tools like [LangSmith](/build/integrate-ai/langchain-in-n8n/#在自托管的-n8n-实例中使用-langsmith).
+为此智能体的追踪事件添加自定义键值元数据。在 [LangSmith](/build/integrate-ai/langchain-in-n8n/#在自托管的-n8n-实例中使用-langsmith) 这类追踪工具中过滤和调试运行时很有用。
 
-Entries with empty keys or values are ignored.
+键或值为空的条目会被忽略。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-Refer to the main AI Agent node's [Templates and examples](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/#templates-and-examples) section.
+参见主 AI Agent 节点的[模板与示例](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/#templates-and-examples)一节。
 
-## Common issues <a id="common-issues"></a>
+## 常见问题 <a id="common-issues"></a>
 
-For common questions or issues and suggested solutions, refer to [Common issues](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/common-issues/).
+常见疑问、问题及建议的解决方法，参见[常见问题](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/common-issues/)。
 
-[^1]: In an AI context, a tool is an add-on resource that the AI can refer to for specific information or functionality when responding to a request. The AI model can use a tool to interact with external systems or complete specific, focused tasks.
-
+[^1]: 在 AI 语境中，工具是 AI 在响应请求时可以调用的附加资源，用于获取特定信息或功能。AI 模型可以用工具与外部系统交互，或完成特定、聚焦的任务。

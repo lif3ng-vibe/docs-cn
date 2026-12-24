@@ -1,96 +1,95 @@
 ---
-title: "Draft Operations"
+title: "Draft 操作"
 ---
 
 
-Learn how to use the Draft Operations of the Gmail node in n8n. Follow technical documentation to integrate Draft Operations into your workflows.
+了解如何在 n8n 中使用 Gmail 节点的 Draft 操作。参考技术文档，把 Draft 操作集成到你的工作流中。
 
-Use the Draft operations to create, delete, or get a draft or list drafts in Gmail. Refer to the [Gmail node](/integrations/builtin/app-nodes/n8n-nodes-base-gmail/) for more information on the Gmail node itself.
+用 Draft 操作在 Gmail 中创建、删除或获取草稿，或列出草稿。Gmail 节点本身的更多信息参见 [Gmail 节点](/integrations/builtin/app-nodes/n8n-nodes-base-gmail/)。
 
-## Create a draft <a id="create-a-draft"></a>
+## 创建草稿 <a id="create-a-draft"></a>
 
-Use this operation to create a new draft.
+此操作用于创建新草稿。
 
-Enter these parameters:
+输入以下参数：
 
-* Select the **Credential to connect with** or create a new one.
-* **Resource**: Select **Draft**.
-* **Operation**: Select **Create**.
-* **Subject**: Enter the subject line.
-* Select the **Email Type**. Choose from **Text** or **HTML**.
-* **Message**: Enter the email message body.
+* 选择 **Credential to connect with** 或创建新凭据。
+* **Resource**：选择 **Draft**。
+* **Operation**：选择 **Create**。
+* **Subject**：输入主题行。
+* 选择 **Email Type**。从 **Text** 或 **HTML** 中选择。
+* **Message**：输入邮件正文。
 
-### Create draft options <a id="create-draft-options"></a>
+### 创建草稿选项 <a id="create-draft-options"></a>
 
-Use these options to further refine the node's behavior:
+使用这些选项进一步细化节点行为：
 
-* **Attachments**: Select **Add Attachment** to add an attachment. Enter the **Attachment Field Name (in Input)** to identify which field from the input node contains the attachment.
-  * For multiple properties, enter a comma-separated list.
-* **BCC**: Enter one or more email addresses for blind copy recipients. Separate multiple email addresses with a comma, for example `jay@gatsby.com, jon@smith.com`.
-* **CC**: Enter one or more email addresses for carbon copy recipients. Separate multiple email addresses with a comma, for example `jay@gatsby.com, jon@smith.com`.
-* **From Alias Name or ID**: Select an alias to send the draft from. This field populates based on the credential you selected in the parameters.
-* **Send Replies To**: Enter an email address to set as the reply to address.
-* **Thread ID**: If you want this draft attached to a thread, enter the ID for that thread.
-* **To Email**: Enter one or more email addresses for recipients. Separate multiple email addresses with a comma, for example `jay@gatsby.com, jon@smith.com`.
+* **Attachments**：选择 **Add Attachment** 添加附件。输入 **Attachment Field Name (in Input)**，指明输入节点的哪个字段包含附件。
+  * 如有多个属性，输入逗号分隔的列表。
+* **BCC**：输入一个或多个密送收件人的邮箱地址。多个地址用逗号分隔，例如 `jay@gatsby.com, jon@smith.com`。
+* **CC**：输入一个或多个抄送收件人的邮箱地址。多个地址用逗号分隔，例如 `jay@gatsby.com, jon@smith.com`。
+* **From Alias Name or ID**：选择用于发送草稿的别名。此字段会根据你在参数中选择的凭据自动填充。
+* **Send Replies To**：输入一个邮箱地址作为回复地址。
+* **Thread ID**：如果要把此草稿挂到某个会话（thread）上，输入该会话的 ID。
+* **To Email**：输入一个或多个收件人的邮箱地址。多个地址用逗号分隔，例如 `jay@gatsby.com, jon@smith.com`。
 
-Refer to the [Gmail API Method: users.drafts.create](https://developers.google.com/gmail/api/reference/rest/v1/users.drafts/create) documentation for more information.
+更多信息参见 [Gmail API Method: users.drafts.create](https://developers.google.com/gmail/api/reference/rest/v1/users.drafts/create) 文档。
 
-## Delete a draft <a id="delete-a-draft"></a>
+## 删除草稿 <a id="delete-a-draft"></a>
 
-Use this operation to delete a draft.
+此操作用于删除草稿。
 
-Enter these parameters:
+输入以下参数：
 
-* Select the **Credential to connect with** or create a new one.
-* **Resource**: Select **Draft**.
-* **Operation**: Select **Delete**.
-* **Draft ID**: Enter the ID of the draft you wish to delete.
+* 选择 **Credential to connect with** 或创建新凭据。
+* **Resource**：选择 **Draft**。
+* **Operation**：选择 **Delete**。
+* **Draft ID**：输入要删除的草稿的 ID。
 
-Refer to the [Gmail API Method: users.drafts.delete](https://developers.google.com/gmail/api/reference/rest/v1/users.drafts/delete) documentation for more information.
+更多信息参见 [Gmail API Method: users.drafts.delete](https://developers.google.com/gmail/api/reference/rest/v1/users.drafts/delete) 文档。
 
-## Get a draft <a id="get-a-draft"></a>
+## 获取草稿 <a id="get-a-draft"></a>
 
-Use this operation to get a single draft.
+此操作用于获取单个草稿。
 
-Enter these parameters:
+输入以下参数：
 
-* Select the **Credential to connect with** or create a new one.
-* **Resource**: Select **Draft**.
-* **Operation**: Select **Get**.
-* **Draft ID**: Enter the ID of the draft you wish to get information about.
+* 选择 **Credential to connect with** 或创建新凭据。
+* **Resource**：选择 **Draft**。
+* **Operation**：选择 **Get**。
+* **Draft ID**：输入要获取信息的草稿的 ID。
 
-### Get draft options <a id="get-draft-options"></a>
+### 获取草稿选项 <a id="get-draft-options"></a>
 
-Use these options to further refine the node's behavior:
+使用这些选项进一步细化节点行为：
 
-* **Attachment Prefix**: Enter a prefix for the name of the binary property the node should write any attachments to. n8n adds an index starting with `0` to the prefix. For example, if you enter \`attachment\_' as the prefix, the first attachment saves to 'attachment\_0'.
-* **Download Attachments**: Select whether the node should download the draft's attachments (turned on) or not (turned off).
+* **Attachment Prefix**：输入节点存放附件的二进制属性名称的前缀。n8n 会给前缀加上从 `0` 开始的索引。例如，如果你输入 \`attachment\_' 作为前缀，第一个附件会保存到 'attachment\_0'。
+* **Download Attachments**：选择节点是否下载草稿的附件（开启）或不下载（关闭）。
 
-Refer to the [Gmail API Method: users.drafts.get](https://developers.google.com/gmail/api/reference/rest/v1/users.drafts/get) documentation for more information.
+更多信息参见 [Gmail API Method: users.drafts.get](https://developers.google.com/gmail/api/reference/rest/v1/users.drafts/get) 文档。
 
-## Get Many drafts <a id="get-many-drafts"></a>
+## 获取多个草稿 <a id="get-many-drafts"></a>
 
-Use this operation to get two or more drafts.
+此操作用于获取两个或更多草稿。
 
-Enter these parameters:
+输入以下参数：
 
-* Select the **Credential to connect with** or create a new one.
-* **Resource**: Select **Draft**.
-* **Operation**: Select **Get Many**.
-* **Return All**: Choose whether the node returns all drafts (turned on) or only up to a set limit (turned off).
-* **Limit**: Enter the maximum number of drafts to return. Only used if you've turned off **Return All**.
+* 选择 **Credential to connect with** 或创建新凭据。
+* **Resource**：选择 **Draft**。
+* **Operation**：选择 **Get Many**。
+* **Return All**：选择节点返回全部草稿（开启），还是只返回到设定上限为止（关闭）。
+* **Limit**：输入要返回的草稿数上限。仅在关闭 **Return All** 时使用。
 
-### Get Many drafts options <a id="get-many-drafts-options"></a>
+### 获取多个草稿选项 <a id="get-many-drafts-options"></a>
 
-Use these options to further refine the node's behavior:
+使用这些选项进一步细化节点行为：
 
-* **Attachment Prefix**: Enter a prefix for the name of the binary property the node should write any attachments to. n8n adds an index starting with `0` to the prefix. For example, if you enter \`attachment\_' as the prefix, the first attachment saves to 'attachment\_0'.
-* **Download Attachments**: Select whether the node should download the draft's attachments (turned on) or not (turned off).
-* **Include Spam and Trash**: Select whether the node should get drafts in the Spam and Trash folders (turned on) or not (turned off).
+* **Attachment Prefix**：输入节点存放附件的二进制属性名称的前缀。n8n 会给前缀加上从 `0` 开始的索引。例如，如果你输入 \`attachment\_' 作为前缀，第一个附件会保存到 'attachment\_0'。
+* **Download Attachments**：选择节点是否下载草稿的附件（开启）或不下载（关闭）。
+* **Include Spam and Trash**：选择节点是否获取 Spam 和 Trash 文件夹中的草稿（开启）或不获取（关闭）。
 
-Refer to the [Gmail API Method: users.drafts.list](https://developers.google.com/gmail/api/reference/rest/v1/users.drafts/list) documentation for more information.
+更多信息参见 [Gmail API Method: users.drafts.list](https://developers.google.com/gmail/api/reference/rest/v1/users.drafts/list) 文档。
 
-## Common issues <a id="common-issues"></a>
+## 常见问题 <a id="common-issues"></a>
 
-For common errors or issues and suggested resolution steps, refer to [Common Issues](/integrations/builtin/app-nodes/n8n-nodes-base-gmail/common-issues/).
-
+常见错误、问题与建议的解决步骤，参见[常见问题](/integrations/builtin/app-nodes/n8n-nodes-base-gmail/common-issues/)。

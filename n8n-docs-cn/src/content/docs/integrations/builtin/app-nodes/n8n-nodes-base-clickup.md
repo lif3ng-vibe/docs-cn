@@ -3,25 +3,25 @@ title: "ClickUp"
 ---
 
 
-Learn how to use the ClickUp node in n8n. Follow technical documentation to integrate ClickUp node into your workflows.
+了解如何在 n8n 中使用 ClickUp 节点。参考技术文档，把 ClickUp 节点集成到你的工作流中。
 
-Use the ClickUp node to automate work in ClickUp, and integrate ClickUp with other applications. n8n has built-in support for a wide range of ClickUp features, including creating, getting, deleting, and updating folders, checklists, tags, comments, and goals.
+用 ClickUp 节点自动化 ClickUp 中的工作，并把 ClickUp 与其他应用集成。n8n 内置支持丰富的 ClickUp 功能，包括创建、获取、删除和更新文件夹（folder）、清单（checklist）、标签（tag）、评论（comment）和目标（goal）。
 
-On this page, you'll find a list of operations the ClickUp node supports and links to more resources.
+本页列出 ClickUp 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [ClickUp credentials](/integrations/builtin/credentials/clickup/) for guidance on setting up authentication.
+身份验证的设置指引参见 [ClickUp 凭据](/integrations/builtin/credentials/clickup/)。
 :::
 
 :::note
-**This node can be used as an AI tool**
+**此节点可用作 AI 工具**
 
-This node can be used to enhance the capabilities of an AI agent. When used in this way, many parameters can be set automatically, or with information directed by AI - find out more in the [AI tool parameters documentation](/build/integrate-ai/ai-examples/use-ai-for-parameters/).
+此节点可用于增强 AI 智能体的能力。以这种方式使用时，许多参数可以自动设置，或根据 AI 提供的信息设置——更多信息参见 [AI 工具参数文档](/build/integrate-ai/ai-examples/use-ai-for-parameters/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Checklist
   * Create a checklist
@@ -95,28 +95,27 @@ This node can be used to enhance the capabilities of an AI agent. When used in t
   * Get all time entry tags
   * Remove tag from time entry
 
-## Operation details <a id="operation-details"></a>
+## 操作详情 <a id="operation-details"></a>
 
 ### Get a task <a id="get-a-task"></a>
 
-When using the **Get a task** operation, you can optionally enable the following:
+使用 **Get a task** 操作时，你可以选择启用以下选项：
 
-* **Include Subtasks**: When enabled, also fetches and includes subtasks for the specified task.
-* **Include Markdown Description**: When enabled, includes the `markdown_description` field in the response, which preserves links and formatting in the task description. This is useful if your task descriptions contain links or rich formatting.
+* **Include Subtasks**：启用后，会一并获取并包含指定任务的子任务。
+* **Include Markdown Description**：启用后，响应中会包含 `markdown_description` 字段，保留任务描述中的链接和格式。如果任务描述包含链接或富文本格式，这项功能会很有用。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse ClickUp node documentation integration templates](https://n8n.io/integrations/clickup) or [search all templates](https://n8n.io/workflows/)
+[浏览 ClickUp 节点的集成模板](https://n8n.io/integrations/clickup)或[搜索全部模板](https://n8n.io/workflows/)
 
-### What to do if your operation isn't supported <a id="what-to-do-if-your-operation-isnt-supported"></a>
+### 如果所需操作不受支持 <a id="what-to-do-if-your-operation-isnt-supported"></a>
 
-If this node doesn't support the operation you want to do, you can use the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to call the service's API.
+如果此节点不支持你想执行的操作，可以使用 [HTTP Request 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)调用该服务的 API。
 
-You can use the credential you created for this service in the HTTP Request node:
+你可以在 HTTP Request 节点中使用为该服务创建的凭据：
 
-1. In the HTTP Request node, select **Authentication** > **Predefined Credential Type**.
-2. Select the service you want to connect to.
-3. Select your credential.
+1. 在 HTTP Request 节点中，选择 **Authentication** > **Predefined Credential Type**。
+2. 选择你要连接的服务。
+3. 选择你的凭据。
 
-Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) for more information.
-
+更多信息参见[自定义 API 操作](/integrations/builtin/custom-api-actions-for-existing-nodes/)。

@@ -3,25 +3,25 @@ title: "TheHive 5"
 ---
 
 
-Learn how to use the TheHive 5 node in n8n. Follow technical documentation to integrate TheHive 5 node into your workflows.
+了解如何在 n8n 中使用 TheHive 5 节点。参考技术文档，把 TheHive 5 节点集成到你的工作流中。
 
-Use the TheHive 5 node to automate work in TheHive, and integrate TheHive with other applications. n8n has built-in support for a wide range of TheHive features, including creating alerts, counting tasks logs, cases, and observables.
+用 TheHive 5 节点自动化 TheHive 中的工作，并把 TheHive 与其他应用集成。n8n 内置支持丰富的 TheHive 功能，包括创建告警（alert），统计任务日志（task log）、案件（case）和可观察项（observable）。
 
-On this page, you'll find a list of operations the TheHive node supports and links to more resources.
+本页列出 TheHive 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**TheHive and TheHive 5**
+**TheHive 与 TheHive 5**
 
-n8n provides two nodes for TheHive. Use this node (TheHive 5) if you want to use TheHive's version 5 API. If you want to use version 3 or 4, use [TheHive](/integrations/builtin/app-nodes/n8n-nodes-base-thehive/).
+n8n 为 TheHive 提供了两个节点。如果要使用 TheHive 的 5 版 API，请使用本节点（TheHive 5）；如果要使用 3 或 4 版，请使用 [TheHive](/integrations/builtin/app-nodes/n8n-nodes-base-thehive/)。
 :::
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [TheHive credentials](/integrations/builtin/credentials/thehive5/) for guidance on setting up authentication.
+身份验证的设置指引参见 [TheHive 凭据](/integrations/builtin/credentials/thehive5/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Alert
   * Create
@@ -80,13 +80,12 @@ Refer to [TheHive credentials](/integrations/builtin/credentials/thehive5/) for 
   * Get
   * Search
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse TheHive 5 node documentation integration templates](https://n8n.io/integrations/thehive-5) or [search all templates](https://n8n.io/workflows/)
+[浏览 TheHive 5 节点的集成模板](https://n8n.io/integrations/thehive-5)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-n8n provides a trigger node for TheHive. Refer to the [TheHive 5 Trigger node documentation](/integrations/builtin/trigger-nodes/n8n-nodes-base-thehive5trigger/) for more information.
+n8n 为 TheHive 提供了触发器节点。更多信息参见 [TheHive 5 Trigger 节点文档](/integrations/builtin/trigger-nodes/n8n-nodes-base-thehive5trigger/)。
 
-Refer to TheHive's [documentation](https://docs.strangebee.com/) for more information about the service.
-
+更多关于该服务的信息，参见 TheHive 的[文档](https://docs.strangebee.com/)。

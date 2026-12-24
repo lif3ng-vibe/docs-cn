@@ -3,85 +3,85 @@ title: "Databricks Trigger"
 ---
 
 
-Start n8n workflows when a Databricks job run or pipeline update starts, succeeds, or fails. Set up the polling trigger or a webhook alternative.
+当 Databricks 作业运行（run）或管道更新（update）开始、成功或失败时，启动 n8n 工作流。可以配置轮询触发器，或改用 Webhook 方案。
 
-Use the Databricks Trigger node to respond to events in [Databricks](https://www.databricks.com/) and integrate Databricks with other applications. The node starts a workflow when a run of a Databricks job or an update of a Databricks pipeline starts, succeeds, or fails.
-
-:::note
-**Credentials**
-
-Refer to [Databricks credentials](/integrations/builtin/credentials/databricks/) for guidance on setting up authentication. The node accepts the **Databricks** (access token) and **Databricks OAuth2 API** credentials.
-:::
-
-## Set up the trigger
-
-1. Add a **Databricks Trigger** node to a workflow. In the node picker, search for `Databricks` and open the **Databricks** entry. It lists the job events as triggers; pick any of them, then set **Resource** and **Events** in the node.
-2. Set **Authentication** to **Access Token** or **OAuth2** and select the credential. For an **OAuth2** credential, set its **Grant Type** to **Client Credentials (Service Principal)** for a service principal, or to **Authorization Code (User)** for a signed-in user. Refer to [Use a service principal](#use-a-service-principal).
-3. Set **Resource** to **Job** to watch the runs of a job, or to **Pipeline** to watch the updates of a Databricks pipeline.
-4. Select the job in **Job**, or the pipeline in **Pipeline**. Each field offers three modes:
-   * **From List**: select from the workspace. Type to filter by name. The pipeline list also matches the ID. Databricks lists only the jobs the credential's identity has **CAN VIEW** on.
-   * **By ID**: enter the ID. A job ID is a whole number, for example `281874479417551`. A pipeline ID is a UUID, for example `8199cd89-e2f5-4169-a6aa-656a24c8886d`.
-   * **By URL**: paste the page URL from Databricks, for example `https://<your-workspace>/jobs/<job-id>` or `https://<your-workspace>/pipelines/<pipeline-id>`. The node also accepts the hash form of both pages, such as `https://<your-workspace>/?o=<workspace-id>#job/<job-id>` and `https://<your-workspace>/?o=<workspace-id>#joblist/pipelines/<pipeline-id>`.
-5. Select the **Events** that start the workflow. Refer to [Events](#events).
-6. Keep **Simplify** on to get the output described in [Output](#output). Turn it off to get the raw Databricks object.
-7. Under **Poll Times**, select a poll **Mode** to set how often the trigger checks Databricks. The default is **Every Minute**. Refer to [How the trigger polls](#how-the-trigger-polls).
-8. Select **Fetch Test Event** to check the setup. Refer to [Test the trigger](#test-the-trigger).
-9. Publish the workflow.
-
-## Events
-
-The trigger starts the workflow once for each event of each run or update. It doesn't report a run or update again after it has reported it as finished, for example after a repair of a job run.
-
-### Job events
-
-Available when **Resource** is **Job**. The default selection is **Run Failed** and **Run Succeeded**.
-
-* **Run Failed**: a run ended with any result other than a full success. This includes canceled, skipped, and partly failed runs (`SUCCESS_WITH_FAILURES`).
-* **Run Started**: the trigger saw a new run of the job.
-* **Run Succeeded**: a run ended with every task successful. The termination code is `SUCCESS`.
-
-A run that starts and ends between two polls produces two items in the same execution when you select both **Run Started** and its final event. Both items then carry the same finished timing.
-
-### Pipeline events
-
-Available when **Resource** is **Pipeline**. The default selection is **Update Completed** and **Update Failed**.
-
-* **Update Completed**: an update ran to completion.
-* **Update Failed**: an update failed, or Databricks canceled it. Stopping a pipeline cancels the running update, so a stop produces this event.
-* **Update Started**: the trigger saw a new update of the pipeline.
+用 Databricks Trigger 节点响应 [Databricks](https://www.databricks.com/) 中的事件，并把 Databricks 与其他应用集成。当 Databricks 作业的一次运行或 Databricks 管道的一次更新开始、成功或失败时，节点会启动工作流。
 
 :::note
-**Continuous pipelines**
+**凭据**
 
-A continuous pipeline runs one update until you stop it, so **Update Completed** never happens for it. **Update Started** happens when the pipeline starts or restarts. **Update Failed** happens when the update fails or when you stop the pipeline. Refer to [Watch a pipeline through a job](#watch-a-pipeline-through-a-job) for a way to get a completion signal.
+身份验证的设置指引参见 [Databricks 凭据](/integrations/builtin/credentials/databricks/)。此节点接受 **Databricks**（access token）和 **Databricks OAuth2 API** 凭据。
 :::
 
-## Output
+## 设置触发器
 
-With **Simplify** on, each item has the same top-level keys for both resources: `event`, the watched object (`job` or `pipeline`), the run or update, `result`, and `timing`. `result` is absent on **Run Started** and **Update Started**. The node drops keys that have no value.
+1. 把 **Databricks Trigger** 节点添加到工作流。在节点选择器中搜索 `Databricks` 并打开 **Databricks** 条目。它会列出可作为触发器的作业事件，任选其一，然后在节点中设置 **Resource** 和 **Events**。
+2. 把 **Authentication** 设为 **Access Token** 或 **OAuth2**，然后选择凭据。对于 **OAuth2** 凭据：服务主体（service principal）请把 **Grant Type** 设为 **Client Credentials (Service Principal)**，已登录用户请设为 **Authorization Code (User)**。参见[使用服务主体](#使用服务主体)。
+3. 把 **Resource** 设为 **Job** 以监控作业的运行，或设为 **Pipeline** 以监控 Databricks 管道的更新。
+4. 在 **Job** 中选择作业，或在 **Pipeline** 中选择管道。每个字段提供三种模式：
+   * **From List**：从工作区中选择。输入文字可按名称过滤。管道列表还会匹配 ID。Databricks 只列出凭据身份具有 **CAN VIEW** 权限的作业。
+   * **By ID**：输入 ID。作业 ID 是整数，例如 `281874479417551`；管道 ID 是 UUID，例如 `8199cd89-e2f5-4169-a6aa-656a24c8886d`。
+   * **By URL**：粘贴 Databricks 中的页面 URL，例如 `https://<your-workspace>/jobs/<job-id>` 或 `https://<your-workspace>/pipelines/<pipeline-id>`。节点也接受这两种页面的 hash 形式，例如 `https://<your-workspace>/?o=<workspace-id>#job/<job-id>` 和 `https://<your-workspace>/?o=<workspace-id>#joblist/pipelines/<pipeline-id>`。
+5. 选择启动工作流的 **Events**。参见[事件](#事件)。
+6. 保持 **Simplify** 开启，即可得到[输出](#输出)中描述的输出格式。关闭它则获取原始 Databricks 对象。
+7. 在 **Poll Times** 下选择轮询 **Mode**，设置触发器检查 Databricks 的频率。默认为 **Every Minute**。参见[触发器如何轮询](#触发器如何轮询)。
+8. 选择 **Fetch Test Event** 检查设置。参见[测试触发器](#测试触发器)。
+9. 发布工作流。
 
-### Job output
+## 事件
 
-| Field               | Value                                                                                                                                                                                                                                                                                                                                                                                                           |
-| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `event`             | `runStarted`, `runSucceeded`, or `runFailed`.                                                                                                                                                                                                                                                                                                                                                                   |
-| `job.id`            | The job ID.                                                                                                                                                                                                                                                                                                                                                                                                     |
-| `run.id`            | The run ID. Pass it to the **Get Run** or **Get Run Output** operation of the Databricks node, as in [Example: Notify when a job run fails](/integrations/builtin/app-nodes/n8n-nodes-base-databricks/#example-notify-when-a-job-run-fails).                                                                                                                                               |
-| `run.name`          | The run name.                                                                                                                                                                                                                                                                                                                                                                                                   |
-| `run.url`           | The run page URL in Databricks.                                                                                                                                                                                                                                                                                                                                                                                 |
-| `run.trigger`       | What started the run, for example `ONE_TIME`.                                                                                                                                                                                                                                                                                                                                                                   |
-| `run.creator`       | The user or service principal that created the run.                                                                                                                                                                                                                                                                                                                                                             |
-| `run.parameters`    | The job parameters of the run, as name and value pairs. A parameter without a value shows its default.                                                                                                                                                                                                                                                                                                          |
-| `result.state`      | The life cycle state. `TERMINATED` for a finished run.                                                                                                                                                                                                                                                                                                                                                          |
-| `result.code`       | The termination code, for example `SUCCESS`, `SUCCESS_WITH_FAILURES`, `USER_CANCELED`, or `RUN_EXECUTION_ERROR`. A run canceled by a user has `USER_CANCELED`. `CANCELED` means Databricks canceled the run, for example when it exceeded its maximum duration. Refer to `termination_details.code` in the [Databricks API reference](https://docs.databricks.com/api/workspace/jobs/getrun) for the full list. |
-| `result.type`       | The termination type, for example `SUCCESS` or `CLIENT_ERROR`.                                                                                                                                                                                                                                                                                                                                                  |
-| `result.message`    | The termination message. Absent when Databricks gives none.                                                                                                                                                                                                                                                                                                                                                     |
-| `timing.startedAt`  | The start time in UTC.                                                                                                                                                                                                                                                                                                                                                                                          |
-| `timing.endedAt`    | The end time in UTC. Absent while the run is still going.                                                                                                                                                                                                                                                                                                                                                       |
-| `timing.durationMs` | The run duration in milliseconds. On a **Run Started** item, the time the run had been going when the trigger polled.                                                                                                                                                                                                                                                                                           |
-| `timing.queuedMs`   | The time the run waited in the queue, in milliseconds.                                                                                                                                                                                                                                                                                                                                                          |
+每个运行或更新的每个事件都会让触发器启动一次工作流。一旦把某个运行或更新上报为已结束，触发器就不会再次上报它，例如作业运行修复（repair）之后的情况。
 
-A **Run Failed** item looks like this:
+### Job 事件
+
+**Resource** 为 **Job** 时可用。默认选中 **Run Failed** 和 **Run Succeeded**。
+
+* **Run Failed**：一次运行以任何非完全成功的结果结束。包括已取消、已跳过和部分失败的运行（`SUCCESS_WITH_FAILURES`）。
+* **Run Started**：触发器发现了作业的新运行。
+* **Run Succeeded**：一次运行结束时所有任务都成功。终止代码为 `SUCCESS`。
+
+如果你同时选中了 **Run Started** 和它的结束事件，那么在两次轮询之间开始并结束的运行会在同一次执行中产生两个条目（item）。这两个条目会带有相同的结束时间信息。
+
+### Pipeline 事件
+
+**Resource** 为 **Pipeline** 时可用。默认选中 **Update Completed** 和 **Update Failed**。
+
+* **Update Completed**：一次更新已运行完毕。
+* **Update Failed**：一次更新失败，或被 Databricks 取消。停止管道会取消正在进行的更新，因此停止操作会产生此事件。
+* **Update Started**：触发器发现了管道的新更新。
+
+:::note
+**连续型管道**
+
+连续型管道（continuous pipeline）会持续运行一次更新，直到你停止它，因此它永远不会出现 **Update Completed**。管道启动或重启时会出现 **Update Started**。更新失败或你停止管道时会出现 **Update Failed**。要获取完成信号，参见[通过作业监控管道](#通过作业监控管道)。
+:::
+
+## 输出
+
+开启 **Simplify** 时，两种资源的每个条目都有相同的顶层键：`event`、被监控的对象（`job` 或 `pipeline`）、运行或更新、`result` 以及 `timing`。**Run Started** 和 **Update Started** 条目中没有 `result`。节点会丢弃没有值的键。
+
+### Job 输出
+
+| 字段                | 值 |
+| ------------------- | --- |
+| `event`             | `runStarted`、`runSucceeded` 或 `runFailed`。 |
+| `job.id`            | 作业 ID。 |
+| `run.id`            | 运行 ID。把它传给 Databricks 节点的 **Get Run** 或 **Get Run Output** 操作，示例参见 [示例：作业运行失败时发送通知](/integrations/builtin/app-nodes/n8n-nodes-base-databricks/#example-notify-when-a-job-run-fails)。 |
+| `run.name`          | 运行名称。 |
+| `run.url`           | Databricks 中该运行的页面 URL。 |
+| `run.trigger`       | 启动这次运行的方式，例如 `ONE_TIME`。 |
+| `run.creator`       | 创建这次运行的用户或服务主体。 |
+| `run.parameters`    | 这次运行的作业参数，以名称和值对的形式呈现。没有值的参数会显示其默认值。 |
+| `result.state`      | 生命周期状态。运行已结束时为 `TERMINATED`。 |
+| `result.code`       | 终止代码，例如 `SUCCESS`、`SUCCESS_WITH_FAILURES`、`USER_CANCELED` 或 `RUN_EXECUTION_ERROR`。被用户取消的运行为 `USER_CANCELED`。`CANCELED` 表示运行由 Databricks 取消，例如超出最大运行时长时。完整列表参见 [Databricks API 参考](https://docs.databricks.com/api/workspace/jobs/getrun)中的 `termination_details.code`。 |
+| `result.type`       | 终止类型，例如 `SUCCESS` 或 `CLIENT_ERROR`。 |
+| `result.message`    | 终止消息。Databricks 未提供时不存在。 |
+| `timing.startedAt`  | 开始时间（UTC）。 |
+| `timing.endedAt`    | 结束时间（UTC）。运行仍在进行时不存在。 |
+| `timing.durationMs` | 运行时长（毫秒）。在 **Run Started** 条目上，是触发器轮询时该运行已经运行的时间。 |
+| `timing.queuedMs`   | 运行在队列中等待的时间（毫秒）。 |
+
+一个 **Run Failed** 条目如下所示：
 
 ```json
 {
@@ -110,25 +110,25 @@ A **Run Failed** item looks like this:
 }
 ```
 
-### Pipeline output
+### Pipeline 输出
 
-| Field               | Value                                                                                                                                                                                                                    |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `event`             | `updateStarted`, `updateCompleted`, or `updateFailed`.                                                                                                                                                                   |
-| `pipeline.id`       | The pipeline ID.                                                                                                                                                                                                         |
-| `pipeline.name`     | The pipeline name. Absent when the Databricks event carries none.                                                                                                                                                        |
-| `pipeline.url`      | The pipeline page URL in Databricks.                                                                                                                                                                                     |
-| `update.id`         | The update ID.                                                                                                                                                                                                           |
-| `update.url`        | The update page URL in Databricks.                                                                                                                                                                                       |
-| `result.state`      | `COMPLETED`, `FAILED`, or `CANCELED`.                                                                                                                                                                                    |
-| `result.message`    | The message of the Databricks event, for example `Update 01ee1d is COMPLETED.`.                                                                                                                                          |
-| `result.errors`     | The exceptions of a failed update. Each entry has `type`, `code`, `sqlState`, `message`, and `stack`, where `stack` lists `class`, `method`, `file`, and `line` for each frame. Absent when the event has no exceptions. |
-| `timing.startedAt`  | The time of the first in-flight event the trigger saw for the update. Absent when the trigger saw only the final event, for example when the update was already running when you published the workflow.                 |
-| `timing.runningAt`  | The time the update reached the `RUNNING` state. Absent when the trigger didn't see that event.                                                                                                                          |
-| `timing.endedAt`    | The time of the final event. Absent on **Update Started**.                                                                                                                                                               |
-| `timing.durationMs` | `endedAt` minus `runningAt`, in milliseconds. Absent when `runningAt` is absent.                                                                                                                                         |
+| 字段                | 值 |
+| ------------------- | --- |
+| `event`             | `updateStarted`、`updateCompleted` 或 `updateFailed`。 |
+| `pipeline.id`       | 管道 ID。 |
+| `pipeline.name`     | 管道名称。Databricks 事件未携带时不存在。 |
+| `pipeline.url`      | Databricks 中该管道的页面 URL。 |
+| `update.id`         | 更新 ID。 |
+| `update.url`        | Databricks 中该更新的页面 URL。 |
+| `result.state`      | `COMPLETED`、`FAILED` 或 `CANCELED`。 |
+| `result.message`    | Databricks 事件的消息，例如 `Update 01ee1d is COMPLETED.`。 |
+| `result.errors`     | 失败更新的异常信息。每个条目包含 `type`、`code`、`sqlState`、`message` 和 `stack`，其中 `stack` 为每一帧列出 `class`、`method`、`file` 和 `line`。事件没有异常时不存在。 |
+| `timing.startedAt`  | 触发器看到的该更新第一个进行中事件的时间。触发器只看到最终事件时不存在，例如发布工作流时更新已经在运行的情况。 |
+| `timing.runningAt`  | 更新进入 `RUNNING` 状态的时间。触发器未看到该事件时不存在。 |
+| `timing.endedAt`    | 最终事件的时间。**Update Started** 条目上不存在。 |
+| `timing.durationMs` | `endedAt` 减去 `runningAt`，单位毫秒。`runningAt` 不存在时此值也不存在。 |
 
-An **Update Completed** item looks like this:
+一个 **Update Completed** 条目如下所示：
 
 ```json
 {
@@ -155,53 +155,53 @@ An **Update Completed** item looks like this:
 }
 ```
 
-### Raw output
+### 原始输出
 
-With **Simplify** off, each item is the object Databricks returns, plus the `event` key. For a job, this is a run as the Jobs API lists it. For a pipeline, this is an `update_progress` event as the Pipelines API lists it. Refer to [list runs](https://docs.databricks.com/api/jobs/v2/list-runs) and [list pipeline events](https://docs.databricks.com/api/pipelines/v2/events) in the Databricks API reference.
+关闭 **Simplify** 时，每个条目就是 Databricks 返回的对象，外加 `event` 键。对作业而言，这是 Jobs API 列出的运行；对管道而言，这是 Pipelines API 列出的 `update_progress` 事件。可查阅 Databricks API 参考中的 [list runs](https://docs.databricks.com/api/jobs/v2/list-runs) 和 [list pipeline events](https://docs.databricks.com/api/pipelines/v2/events)。
 
-## How the trigger polls
+## 触发器如何轮询
 
-The node checks Databricks on the schedule in **Poll Times**. An event reaches the workflow up to one poll interval after it happens. Refer to [Get events in seconds with a webhook](#get-events-in-seconds-with-a-webhook) if that's too slow.
+节点按 **Poll Times** 中设置的计划检查 Databricks。事件发生后，最多经过一个轮询间隔才会到达工作流。如果这样太慢，参见[用 Webhook 在数秒内获取事件](#用-webhook-在数秒内获取事件)。
 
-* The first time you publish the workflow, the trigger starts from that moment. For a job, it doesn't report runs that started earlier. For a pipeline, it still reports the end of an update that was already running when you published, without `timing.startedAt`, `timing.runningAt`, or `timing.durationMs`.
-* When you unpublish and publish again, the trigger continues from where it stopped and reports what happened while the workflow stayed unpublished. When you change the job or pipeline, or switch **Resource**, it starts fresh from that moment.
-* The trigger still reports a run or update that Databricks lists late, and reports it once. It reports a long run when the run ends, no matter how long the run takes.
-* If a job starts more than 1,000 runs between two polls, the trigger reports the most recent 1,000 and writes a warning to the n8n log.
-* Every poll makes at least one request to Databricks, so **Every Minute** is at least 1,440 requests a day for each trigger node. A poll that finds nothing doesn't create an execution. For a job that runs a few times a day, **Every X** with 10 or 15 minutes is enough. A pipeline poll reads every event in its window, not only update events, so a busy pipeline costs more for each poll than a job.
+* 第一次发布工作流时，触发器从那一刻开始。对作业而言，它不会上报更早开始的运行。对管道而言，发布时已经在运行的更新，其结束事件仍会被上报，但不含 `timing.startedAt`、`timing.runningAt` 或 `timing.durationMs`。
+* 取消发布后再次发布时，触发器会从上次停止的地方继续，并上报工作流处于未发布状态期间发生的事情。更改作业或管道，或切换 **Resource** 后，它会从那一刻重新开始。
+* 对 Databricks 延迟列出的运行或更新，触发器仍会上报，且只上报一次。无论运行耗时多久，触发器都会在运行结束时上报。
+* 如果某个作业在两次轮询之间启动了超过 1,000 次运行，触发器只上报最近的 1,000 次，并向 n8n 日志写入一条警告。
+* 每次轮询至少向 Databricks 发出一个请求，因此对每个触发节点来说，**Every Minute** 意味着每天至少 1,440 个请求。没有发现任何内容的轮询不会创建执行。对一天只运行几次的作业，**Every X** 设为 10 或 15 分钟就够了。管道轮询会读取其时间窗口内的每个事件，而不仅是更新事件，因此繁忙的管道每次轮询的开销比作业大。
 
-## Test the trigger
+## 测试触发器
 
-Select **Fetch Test Event** to run the trigger once by hand. For a job, the node reads the latest 25 runs. Each run gives one item: **Run Started** while it runs, or its final event once it has finished. For a pipeline, the node reads the latest 100 events and returns the update events among them. An update can give both its start and its end. The node lists items oldest first and keeps only the events in your **Events** selection. The test returns nothing when no run or update matches, for example when you select only **Run Started** and no run is going. A test doesn't change what the published workflow reports later.
+选择 **Fetch Test Event** 可以手动运行一次触发器。对作业而言，节点读取最新的 25 次运行。每次运行产生一个条目：运行中为 **Run Started**，已结束则为其最终事件。对管道而言，节点读取最新的 100 个事件并返回其中的更新事件。一次更新可能同时返回其开始和结束。节点按从旧到新的顺序列出条目，只保留 **Events** 选中的事件。没有匹配的运行或更新时，测试不会返回任何内容，例如只选中 **Run Started** 而当前没有运行在进行的情况。测试不会影响已发布工作流之后的上报内容。
 
-## Use a service principal
+## 使用服务主体
 
-The trigger runs unattended for as long as the workflow stays published, so use a credential that belongs to a service principal. That's an **OAuth2** credential with **Grant Type** set to **Client Credentials (Service Principal)**. A credential tied to a person stops working when that person leaves or revokes consent. Refer to [Using OAuth2 (service principal)](/integrations/builtin/credentials/databricks/#using-oauth2-service-principal) for the setup steps. Track the expiry date of the secret. The trigger stops when the secret lapses.
+只要工作流保持已发布状态，触发器就会无人值守地持续运行，因此请使用属于服务主体的凭据。也就是 **Grant Type** 设为 **Client Credentials (Service Principal)** 的 **OAuth2** 凭据。绑定到个人的凭据，在该人员离开或撤销授权后就会失效。设置步骤参见 [Using OAuth2 (service principal)](/integrations/builtin/credentials/databricks/#using-oauth2-service-principal)。请留意密钥（secret）的到期时间。密钥失效后触发器会停止运行。
 
-### Grant CAN VIEW
+### 授予 CAN VIEW
 
-The credential's identity needs **CAN VIEW** on each job or pipeline you watch. It's the lowest permission level for both. To grant it on a job, open the job in Databricks and select **Edit permissions** in the **Job details** pane. Pick the user or service principal, set the permission to **Can View**, then select **Add** and **Save**. For a pipeline, grant it in the pipeline's permissions settings. Refer to the Databricks documentation on [job permissions](https://docs.databricks.com/aws/en/jobs/privileges) and the [pipeline access control list](https://docs.databricks.com/aws/en/security/auth/access-control/#lakeflow-pipelines-acls). The [Required Databricks privileges](/integrations/builtin/credentials/databricks/#required-databricks-privileges) table lists the other privileges the credential needs.
+凭据的身份需要对你监控的每个作业或管道拥有 **CAN VIEW** 权限。这是两者的最低权限级别。要在作业上授予该权限，在 Databricks 中打开该作业，在 **Job details** 窗格中选择 **Edit permissions**。选择用户或服务主体，把权限设为 **Can View**，然后选择 **Add** 和 **Save**。对管道，则在管道的权限设置中授予。可参考 Databricks 关于 [job permissions](https://docs.databricks.com/aws/en/jobs/privileges) 和 [pipeline access control list](https://docs.databricks.com/aws/en/security/auth/access-control/#lakeflow-pipelines-acls) 的文档。[所需的 Databricks 权限](/integrations/builtin/credentials/databricks/#required-databricks-privileges)表列出了凭据所需的其他权限。
 
-## Get events in seconds with a webhook
+## 用 Webhook 在数秒内获取事件
 
-The trigger polls, so an event reaches the workflow up to one poll interval after it happens. If you need a job event within seconds, let Databricks push it to a [Webhook](/integrations/builtin/core-nodes/n8n-nodes-base-webhook/) node instead. Databricks job notifications can call a webhook when a run starts, succeeds, or fails. Pipelines can't send webhooks. Refer to [Watch a pipeline through a job](#watch-a-pipeline-through-a-job).
+触发器使用轮询，因此事件发生后最多经过一个轮询间隔才会到达工作流。如果你需要在数秒内拿到作业事件，可以让 Databricks 改为把它推送到 [Webhook](/integrations/builtin/core-nodes/n8n-nodes-base-webhook/) 节点。Databricks 的作业通知可以在运行开始、成功或失败时调用 Webhook。管道无法发送 Webhook。参见[通过作业监控管道](#通过作业监控管道)。
 
-Before you start:
+开始之前：
 
-* A Databricks workspace admin must create the notification destination. Databricks doesn't sign the payload, so the Basic Auth username and password on the Webhook node are the only check.
-* The payload holds only IDs, so the workflow reads the run with the Databricks node.
-* Databricks documents no retry, so keep a Databricks Trigger node as the fallback for missed events.
-* Databricks doesn't guarantee the order of the calls. A `jobs.on_success` call can arrive before the `jobs.on_start` call of the same run, and the first run after you add a destination can skip `jobs.on_start`. Branch on `$json.body.event_type`, not on the order the calls arrive in.
-* Databricks must reach your n8n instance over HTTPS. For a self-hosted instance behind a firewall, allow the Databricks outbound IP ranges listed under **Networking requirements** on the [notification destinations](https://docs.databricks.com/aws/en/admin/workspace-settings/notification-destinations) page.
+* 通知目标（notification destination）必须由 Databricks 工作区管理员创建。Databricks 不对负载（payload）签名，因此 Webhook 节点上的 Basic Auth 用户名和密码是唯一的校验手段。
+* 负载只包含 ID，因此工作流需要用 Databricks 节点读取这次运行。
+* Databricks 文档未说明有重试机制，因此请保留一个 Databricks Trigger 节点，作为漏收事件的回退方案。
+* Databricks 不保证调用的顺序。`jobs.on_success` 调用可能先于同一次运行的 `jobs.on_start` 调用到达，而且添加目标后的第一次运行可能跳过 `jobs.on_start`。请基于 `$json.body.event_type` 分支，不要基于调用到达的顺序。
+* Databricks 必须能通过 HTTPS 访问你的 n8n 实例。对防火墙后面的自托管实例，请放行[通知目标](https://docs.databricks.com/aws/en/admin/workspace-settings/notification-destinations)页面中 **Networking requirements** 下列出的 Databricks 出站 IP 段。
 
-To set it up:
+设置步骤：
 
-1. In n8n, add a **Webhook** node. Set **HTTP Method** to **POST**. Set **Authentication** to **Basic Auth** and create a **Basic Auth** credential with a **User** and a **Password**. Keep **Respond** at **Immediately**. Copy the **Production URL**.
-2. Add a **Databricks** node after the Webhook node. Set **Resource** to **Job** and **Operation** to **Get Run**. Set **Run** to **By ID** and enter the expression `{{ $json.body.run.run_id }}`. The node returns the full run, with `run_state`, `run_result`, and `run_error_message`. Refer to [Get Run](/integrations/builtin/app-nodes/n8n-nodes-base-databricks/#get-run).
-3. Publish the workflow.
-4. In Databricks, a workspace admin creates the destination. Select your username in the top bar, then **Settings**. In the **Workspace admin** section, open the **Notifications** tab and select **Manage**. Select **Add destination**, choose **Webhook**, enter the production URL, and enter the **User** and **Password** from step 1. Select **Create**. Refer to [Manage notification destinations](https://docs.databricks.com/aws/en/admin/workspace-settings/notification-destinations).
-5. In the job, open the **Job details** pane and select **Edit notifications** under **Job notifications**. Select **Add notification**, choose the destination in **Destination**, and check **Start**, **Success**, or **Failure**. Select **Save**. Refer to [Add notifications on a job](https://docs.databricks.com/aws/en/jobs/notifications).
+1. 在 n8n 中添加一个 **Webhook** 节点。把 **HTTP Method** 设为 **POST**。把 **Authentication** 设为 **Basic Auth**，创建一个含 **User** 和 **Password** 的 **Basic Auth** 凭据。**Respond** 保持 **Immediately**。复制 **Production URL**。
+2. 在 Webhook 节点后添加一个 **Databricks** 节点。把 **Resource** 设为 **Job**、**Operation** 设为 **Get Run**。把 **Run** 设为 **By ID**，输入表达式 `{{ $json.body.run.run_id }}`。节点会返回完整的运行信息，包含 `run_state`、`run_result` 和 `run_error_message`。参见 [Get Run](/integrations/builtin/app-nodes/n8n-nodes-base-databricks/#get-run)。
+3. 发布工作流。
+4. 在 Databricks 中，由工作区管理员创建通知目标。在顶栏选择你的用户名，然后选择 **Settings**。在 **Workspace admin** 部分，打开 **Notifications** 标签页并选择 **Manage**。选择 **Add destination**，选择 **Webhook**，输入生产 URL，再输入第 1 步中的 **User** 和 **Password**。选择 **Create**。参见 [Manage notification destinations](https://docs.databricks.com/aws/en/admin/workspace-settings/notification-destinations)。
+5. 在作业中，打开 **Job details** 窗格，在 **Job notifications** 下选择 **Edit notifications**。选择 **Add notification**，在 **Destination** 中选择刚创建的目标，然后勾选 **Start**、**Success** 或 **Failure**。选择 **Save**。参见 [Add notifications on a job](https://docs.databricks.com/aws/en/jobs/notifications)。
 
-Databricks then sends one POST request for each event. The body arrives in `$json.body`:
+之后，Databricks 会为每个事件发送一个 POST 请求。请求体在 `$json.body` 中：
 
 ```json
 {
@@ -212,45 +212,45 @@ Databricks then sends one POST request for each event. The body arrives in `$jso
 }
 ```
 
-`event_type` is `jobs.on_start`, `jobs.on_success`, `jobs.on_failure`, or `jobs.on_duration_warning_threshold_exceeded`. Check only the boxes you need in Databricks, or branch on `$json.body.event_type` with an [If](/integrations/builtin/core-nodes/n8n-nodes-base-if/) node. A job can notify up to three destinations for each event type.
+`event_type` 的取值为 `jobs.on_start`、`jobs.on_success`、`jobs.on_failure` 或 `jobs.on_duration_warning_threshold_exceeded`。在 Databricks 中只勾选你需要的复选框，或者用 [If](/integrations/builtin/core-nodes/n8n-nodes-base-if/) 节点基于 `$json.body.event_type` 分支。每个事件类型，一个作业最多可以通知三个目标。
 
-## Watch a pipeline through a job
+## 通过作业监控管道
 
-The **Pipeline** resource watches every update of a Databricks pipeline, whatever started it. In three cases, watch a job instead.
+**Pipeline** 资源会监控 Databricks 管道的每一次更新，无论它是谁启动的。以下三种情况请改为监控作业。
 
-### The pipeline runs as a task in a job
+### 管道作为作业中的任务运行
 
-Watch the job when you care about the job as a whole, for example when other tasks follow the pipeline task. The job sees only the updates it started. Watch the pipeline when you need the exceptions and stack of a failed update in `result.errors`.
+如果你关心的是作业整体，例如管道任务之后还有其他任务，就监控作业。作业只看到它自己启动的更新。如果你需要失败更新的异常和堆栈信息（`result.errors`），就监控管道。
 
-### The pipeline is continuous
+### 管道是连续型的
 
-A continuous pipeline never produces **Update Completed**. To get a completion signal, run it from a triggered job with a pipeline task. The job runs the pipeline as a single update that completes, so **Run Succeeded** on the job and **Update Completed** on the pipeline both happen. The pipeline then processes data when the job runs, not continuously.
+连续型管道永远不会产生 **Update Completed**。要获得完成信号，可以从一个带管道任务的触发式作业中运行它。作业把管道作为一次会完成的更新来运行，因此作业上的 **Run Succeeded** 和管道上的 **Update Completed** 都会出现。这样，管道只在作业运行时处理数据，而不是持续处理。
 
-### You need the event within seconds
+### 你需要在数秒内拿到事件
 
-Jobs can send webhooks, but pipelines can't. A job with a pipeline task gives the pipeline the webhook path in [Get events in seconds with a webhook](#get-events-in-seconds-with-a-webhook).
+作业可以发送 Webhook，管道不能。带管道任务的作业可以为管道提供[用 Webhook 在数秒内获取事件](#用-webhook-在数秒内获取事件)中的方案。
 
-Refer to [Pipeline task for jobs](https://docs.databricks.com/aws/en/jobs/tasks/pipeline) and [Triggered vs. continuous pipeline mode](https://docs.databricks.com/aws/en/ldp/concepts/pipeline-mode) for more information.
+更多信息参见 [Pipeline task for jobs](https://docs.databricks.com/aws/en/jobs/tasks/pipeline) 和 [Triggered vs. continuous pipeline mode](https://docs.databricks.com/aws/en/ldp/concepts/pipeline-mode)。
 
-## Common issues
+## 常见问题
 
-### The trigger doesn't start the workflow
+### 触发器没有启动工作流
 
-* The first time you publish the workflow, the trigger starts from that moment and doesn't replay older runs. Start a new run or update to test it.
-* Open the **Executions** list. A failed poll shows there with the Databricks error.
-* For a job, a missing **CAN VIEW** permission doesn't produce an error. The trigger polls without failing and never fires. Refer to [Permission errors](#permission-errors).
-* Check the **Events** selection. **Run Started** and **Update Started** aren't selected by default.
-* A continuous pipeline never produces **Update Completed**. Refer to [Watch a pipeline through a job](#watch-a-pipeline-through-a-job).
-* A run that's still going produces only **Run Started**. Its final event follows once Databricks reports it as finished.
-* The credential expired. A service principal secret lasts at most 730 days, and a user-login connection ends when its refresh token expires. Refer to [OAuth secrets expire](/integrations/builtin/credentials/databricks/#create-a-service-principal-and-oauth-secret) and [Configure token lifetimes](/integrations/builtin/credentials/databricks/#configure-token-lifetimes).
+* 第一次发布工作流时，触发器从那一刻开始，不会重放更早的运行。启动一次新的运行或更新来测试。
+* 打开 **Executions** 列表。失败的轮询会显示在那里，并带有 Databricks 错误。
+* 对作业而言，缺少 **CAN VIEW** 权限不会报错。触发器照常轮询且不失败，但永远不会触发。参见[权限错误](#权限错误)。
+* 检查 **Events** 选择。**Run Started** 和 **Update Started** 默认未选中。
+* 连续型管道永远不会产生 **Update Completed**。参见[通过作业监控管道](#通过作业监控管道)。
+* 仍在进行的运行只会产生 **Run Started**。等 Databricks 上报它结束后，最终事件才会出现。
+* 凭据已过期。服务主体密钥最长有效 730 天，用户登录连接会在其刷新令牌（refresh token）过期后失效。参见 [OAuth secrets expire](/integrations/builtin/credentials/databricks/#create-a-service-principal-and-oauth-secret) 和 [Configure token lifetimes](/integrations/builtin/credentials/databricks/#configure-token-lifetimes)。
 
-### The job or pipeline isn't in the list
+### 作业或管道不在列表中
 
-Databricks lists only the jobs the credential's identity has **CAN VIEW** on. The search scans at most the first 1,000 jobs or pipelines of the workspace. Use **By ID** or **By URL** instead, or grant **CAN VIEW** first.
+Databricks 只列出凭据身份具有 **CAN VIEW** 权限的作业。搜索最多扫描工作区的前 1,000 个作业或管道。请改用 **By ID** 或 **By URL**，或先授予 **CAN VIEW**。
 
-### Permission errors
+### 权限错误
 
-When the credential's identity lacks **CAN VIEW**, Databricks rejects the request with `PERMISSION_DENIED`. n8n shows the Databricks message as the error and adds one of these hints as the description:
+凭据身份缺少 **CAN VIEW** 时，Databricks 会以 `PERMISSION_DENIED` 拒绝请求。n8n 会把 Databricks 的消息显示为错误，并在描述中附加以下提示之一：
 
 ```
 Grant Can View on the job to the user or service principal of the credential, then retry.
@@ -260,27 +260,26 @@ Grant Can View on the job to the user or service principal of the credential, th
 Grant Can View on the pipeline to the user or service principal of the credential, then retry.
 ```
 
-You see the error in the node when you select **Fetch Test Event**. In a published workflow, each failed poll appears as a failed execution in the **Executions** list. Refer to [Grant CAN VIEW](#grant-can-view).
+选择 **Fetch Test Event** 时，你会在节点中看到该错误。在已发布的工作流中，每次失败的轮询都会在 **Executions** 列表中显示为一次失败的执行。参见[授予 CAN VIEW](#授予-can-view)。
 
-For a job, Databricks answers the run list with an empty result instead of `PERMISSION_DENIED` when the identity lacks **CAN VIEW**. **Fetch Test Event** then returns nothing, and a published trigger polls without errors and never fires. The only visible sign is that the job is missing from the **From List** picker. Grant **CAN VIEW** on the job, then select **Fetch Test Event** again. The trigger reports runs that happened in the five minutes before the grant on its next poll.
+对作业而言，当身份缺少 **CAN VIEW** 时，Databricks 会用空结果回答运行列表请求，而不是返回 `PERMISSION_DENIED`。此时 **Fetch Test Event** 不会返回任何内容，已发布的触发器轮询也不报错、永不触发。唯一可见的迹象是 **From List** 选择器里找不到该作业。先在作业上授予 **CAN VIEW**，再重新选择 **Fetch Test Event**。触发器会在下一次轮询时上报授予前五分钟内发生的运行。
 
-### Invalid job or pipeline ID
+### 作业或管道 ID 无效
 
-The node checks the ID before it calls Databricks:
+节点会在调用 Databricks 之前检查 ID：
 
-* `Job ID must be a whole number`: use the numeric ID shown in the job URL in Databricks.
-* `Job ID is too large to send exactly`: IDs above `9007199254740991` lose precision in JavaScript, so the node can't watch this job.
-* `Pipeline ID must be a UUID`: use the ID shown in the pipeline URL in Databricks, for example `8199cd89-e2f5-4169-a6aa-656a24c8886d`.
+* `Job ID must be a whole number`：使用 Databricks 中作业 URL 显示的数字 ID。
+* `Job ID is too large to send exactly`：大于 `9007199254740991` 的 ID 在 JavaScript 中会丢失精度，因此节点无法监控这个作业。
+* `Pipeline ID must be a UUID`：使用 Databricks 中管道 URL 显示的 ID，例如 `8199cd89-e2f5-4169-a6aa-656a24c8886d`。
 
-### Unexpected response
+### 意外响应
 
-n8n shows `Databricks did not return a JSON list of job runs` or `Databricks did not return a JSON list of pipeline events` when the **Host** in the credential isn't a Databricks workspace URL. Check the **Host** and retry.
+当凭据中的 **Host** 不是 Databricks 工作区 URL 时，n8n 会显示 `Databricks did not return a JSON list of job runs` 或 `Databricks did not return a JSON list of pipeline events`。请检查 **Host** 并重试。
 
-## Related resources
+## 相关资源
 
-* [Databricks node](/integrations/builtin/app-nodes/n8n-nodes-base-databricks/)
-* [Databricks credentials](/integrations/builtin/credentials/databricks/)
+* [Databricks 节点](/integrations/builtin/app-nodes/n8n-nodes-base-databricks/)
+* [Databricks 凭据](/integrations/builtin/credentials/databricks/)
 * [Jobs API: list runs](https://docs.databricks.com/api/jobs/v2/list-runs)
 * [Pipelines API: list pipeline events](https://docs.databricks.com/api/pipelines/v2/events)
 * [Databricks access control lists](https://docs.databricks.com/aws/en/security/auth/access-control/)
-

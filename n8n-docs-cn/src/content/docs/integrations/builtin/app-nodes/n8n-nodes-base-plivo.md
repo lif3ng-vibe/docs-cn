@@ -3,19 +3,19 @@ title: "Plivo"
 ---
 
 
-Learn how to use the Plivo node in n8n. Follow technical documentation to integrate Plivo node into your workflows.
+了解如何在 n8n 中使用 Plivo 节点。参考技术文档，把 Plivo 节点集成到你的工作流中。
 
-Use the Plivo node to automate work in Plivo, and integrate Plivo with other applications. n8n has built-in support for a wide range of Plivo features, including making calls, and sending SMS/MMS.
+用 Plivo 节点自动化 Plivo 中的工作，并把 Plivo 与其他应用集成。n8n 内置支持丰富的 Plivo 功能，包括拨打电话和发送 SMS/MMS。
 
-On this page, you'll find a list of operations the Plivo node supports and links to more resources.
+本页列出 Plivo 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [Plivo credentials](/integrations/builtin/credentials/plivo/) for guidance on setting up authentication.
+身份验证的设置指引参见 [Plivo 凭据](/integrations/builtin/credentials/plivo/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Call
   * Make a voice call
@@ -24,7 +24,6 @@ Refer to [Plivo credentials](/integrations/builtin/credentials/plivo/) for guida
 * SMS
   * Send an SMS message.
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Plivo node documentation integration templates](https://n8n.io/integrations/plivo) or [search all templates](https://n8n.io/workflows/)
-
+[浏览 Plivo 节点的集成模板](https://n8n.io/integrations/plivo)或[搜索全部模板](https://n8n.io/workflows/)

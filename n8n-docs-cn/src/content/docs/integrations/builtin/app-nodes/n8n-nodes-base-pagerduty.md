@@ -3,19 +3,19 @@ title: "PagerDuty"
 ---
 
 
-Learn how to use the PagerDuty node in n8n. Follow technical documentation to integrate PagerDuty node into your workflows.
+了解如何在 n8n 中使用 PagerDuty 节点。参考技术文档，把 PagerDuty 节点集成到你的工作流中。
 
-Use the PagerDuty node to automate work in PagerDuty, and integrate PagerDuty with other applications. n8n has built-in support for a wide range of PagerDuty features, including creating incident notes, as well as updating, and getting all log entries and users.
+用 PagerDuty 节点自动化 PagerDuty 中的工作，并把 PagerDuty 与其他应用集成。n8n 内置支持丰富的 PagerDuty 功能，包括创建事件备注（incident note），以及更新、获取全部日志条目（log entry）和用户。
 
-On this page, you'll find a list of operations the PagerDuty node supports and links to more resources.
+本页列出 PagerDuty 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [PagerDuty credentials](/integrations/builtin/credentials/pagerduty/) for guidance on setting up authentication.
+身份验证的设置指引参见 [PagerDuty 凭据](/integrations/builtin/credentials/pagerduty/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Incident
   * Create an incident
@@ -31,19 +31,18 @@ Refer to [PagerDuty credentials](/integrations/builtin/credentials/pagerduty/) f
 * User
   * Get a user
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse PagerDuty node documentation integration templates](https://n8n.io/integrations/pagerduty) or [search all templates](https://n8n.io/workflows/)
+[浏览 PagerDuty 节点的集成模板](https://n8n.io/integrations/pagerduty)或[搜索全部模板](https://n8n.io/workflows/)
 
-### What to do if your operation isn't supported <a id="what-to-do-if-your-operation-isnt-supported"></a>
+### 操作不受支持时怎么办 <a id="what-to-do-if-your-operation-isnt-supported"></a>
 
-If this node doesn't support the operation you want to do, you can use the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to call the service's API.
+如果此节点不支持你想执行的操作，可以使用 [HTTP Request 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)调用该服务的 API。
 
-You can use the credential you created for this service in the HTTP Request node:
+你可以在 HTTP Request 节点中使用为该服务创建的凭据：
 
-1. In the HTTP Request node, select **Authentication** > **Predefined Credential Type**.
-2. Select the service you want to connect to.
-3. Select your credential.
+1. 在 HTTP Request 节点中，选择 **Authentication** > **Predefined Credential Type**。
+2. 选择你要连接的服务。
+3. 选择你的凭据。
 
-Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) for more information.
-
+更多信息参见[自定义 API 操作](/integrations/builtin/custom-api-actions-for-existing-nodes/)。

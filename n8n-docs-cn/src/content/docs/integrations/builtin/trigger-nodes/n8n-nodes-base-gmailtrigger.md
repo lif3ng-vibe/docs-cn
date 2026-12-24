@@ -3,55 +3,54 @@ title: "Gmail Trigger"
 ---
 
 
-Learn how to use the Gmail Trigger node in n8n. Follow technical documentation to integrate Gmail Trigger node into your workflows.
+了解如何在 n8n 中使用 Gmail Trigger 节点。参考技术文档，把 Gmail Trigger 节点集成到你的工作流中。
 
-[Gmail](https://www.gmail.com) is an email service developed by Google. The Gmail Trigger node can start a workflow based on events in Gmail.
+[Gmail](https://www.gmail.com) 是 Google 开发的电子邮件服务。Gmail Trigger 节点可以基于 Gmail 中的事件启动工作流。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Google credentials documentation](/integrations/builtin/credentials/google/) for authentication information for this node.
+本节点的身份验证信息参见 [Google 凭据文档](/integrations/builtin/credentials/google/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [Gmail Trigger integrations](https://n8n.io/integrations/gmail-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [Gmail Trigger 集成](https://n8n.io/integrations/gmail-trigger/) 页面。
 :::
 
-## Events <a id="events"></a>
+## 事件 <a id="events"></a>
 
-* **Message Received**: The node triggers for new messages at the selected **Poll Time**.
+* **Message Received**：节点在所选的 **Poll Time** 对新消息触发。
 
-## Node parameters <a id="node-parameters"></a>
+## 节点参数 <a id="node-parameters"></a>
 
-Configure the node with these parameters:
+用这些参数配置节点：
 
-* **Credential to connect with**: Select or create a new Google credential to use for the trigger. Refer to [Google credentials](/integrations/builtin/credentials/google/) for more information on setting up a new credential.
-* **Poll Times**: Select a poll **Mode** to set how often to trigger the poll. Your **Mode** selection will add or remove relevant fields. Refer to [Poll Mode options](/integrations/builtin/trigger-nodes/n8n-nodes-base-gmailtrigger/poll-mode-options/) to configure the parameters for each mode type.
-* **Simplify**: Choose whether to return a simplified version of the response (turned on, default) or the raw data (turned off).
-  * The simplified version returns email message IDs, labels, and email headers, including: From, To, CC, BCC, and Subject.
-* **Max Emails per Poll**: Enter the maximum number of emails the node fetches per poll cycle. The default is 10, with a maximum of 50. If there are more unread emails than the limit, the node queues the remaining emails and fetches them in the next poll cycle.
+* **Credential to connect with**：选择或新建一个用于触发器的 Google 凭据。新建凭据的更多信息参见 [Google 凭据](/integrations/builtin/credentials/google/)。
+* **Poll Times**：选择轮询 **Mode** 来设置轮询触发频率。**Mode** 的选择会相应增删相关字段。每种模式类型的参数配置参见 [轮询模式选项](/integrations/builtin/trigger-nodes/n8n-nodes-base-gmailtrigger/poll-mode-options/)。
+* **Simplify**：选择返回简化版响应（开启，默认）还是原始数据（关闭）。
+  * 简化版返回邮件消息 ID、标签和邮件标头，包括：From、To、CC、BCC 和 Subject。
+* **Max Emails per Poll**：输入节点在每个轮询周期获取的邮件数上限。默认为 10，最大为 50。如果未读邮件数超过该上限，节点会把剩余邮件排队，在下一个轮询周期获取。
 
-## Node filters <a id="node-filters"></a>
+## 节点过滤器 <a id="node-filters"></a>
 
-Use these filters to further refine the node's behavior:
+用这些过滤器进一步细化节点的行为：
 
-* **Include Spam and Trash**: Select whether the node should trigger on new messages in the Spam and Trash folders (turned on) or not (turned off).
-* **Label Names or IDs**: Only trigger on messages with the selected labels added to them. Select the Label names you want to apply or enter an expression to specify IDs. The dropdown populates based on the **Credential** you selected.
-* **Search**: Enter Gmail search refine filters, like `from:`, to trigger the node on the filtered conditions only. Refer to [Refine searches in Gmail](https://support.google.com/mail/answer/7190?hl=en) for more information.
-* **Read Status**: Choose whether to receive **Unread and read emails**, **Unread emails only** (default), or **Read emails only**.
-* **Sender**: Enter an email or a part of a sender name to trigger only on messages from that sender.
+* **Include Spam and Trash**：选择节点是否对 Spam 和 Trash 文件夹中的新消息触发（开启）或不触发（关闭）。
+* **Label Names or IDs**：仅对添加了所选标签的消息触发。选择要应用的标签名称，或输入表达式来指定 ID。下拉选项基于你所选的 **Credential** 填充。
+* **Search**：输入 Gmail 搜索过滤条件（如 `from:`），使节点仅对过滤出的条件触发。更多信息参见 [在 Gmail 中细化搜索](https://support.google.com/mail/answer/7190?hl=en)。
+* **Read Status**：选择接收 **Unread and read emails**、**Unread emails only**（默认）还是 **Read emails only**。
+* **Sender**：输入一个邮箱地址或发件人名称的一部分，仅对该发件人的消息触发。
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-n8n provides an app node for Gmail. Refer to the [Gmail node documentation](/integrations/builtin/app-nodes/n8n-nodes-base-gmail/) for more information.
+n8n 为 Gmail 提供了一个应用节点。更多信息参见 [Gmail 节点文档](/integrations/builtin/app-nodes/n8n-nodes-base-gmail/)。
 
-View [example workflows and related content](https://n8n.io/integrations/gmail-trigger/) on n8n's website.
+在 n8n 网站上查看[示例工作流和相关内容](https://n8n.io/integrations/gmail-trigger/)。
 
-Refer to [Google's Gmail API documentation](https://developers.google.com/gmail/api/guides) for details about their API.
+Gmail API 的详细信息参见 [Google 的 Gmail API 文档](https://developers.google.com/gmail/api/guides)。
 
-## Common issues <a id="common-issues"></a>
+## 常见问题 <a id="common-issues"></a>
 
-For common questions or issues and suggested solutions, refer to [Common issues](/integrations/builtin/trigger-nodes/n8n-nodes-base-gmailtrigger/common-issues/).
-
+常见问题或故障及建议解决方案参见 [常见问题](/integrations/builtin/trigger-nodes/n8n-nodes-base-gmailtrigger/common-issues/)。

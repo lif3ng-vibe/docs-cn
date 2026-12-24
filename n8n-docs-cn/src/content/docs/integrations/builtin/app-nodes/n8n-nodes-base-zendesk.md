@@ -3,25 +3,25 @@ title: "Zendesk"
 ---
 
 
-Learn how to use the Zendesk node in n8n. Follow technical documentation to integrate Zendesk node into your workflows.
+了解如何在 n8n 中使用 Zendesk 节点。参考技术文档，把 Zendesk 节点集成到你的工作流中。
 
-Use the Zendesk node to automate work in Zendesk, and integrate Zendesk with other applications. n8n has built-in support for a wide range of Zendesk features, including creating, and deleting tickets, users, and organizations.
+用 Zendesk 节点自动化 Zendesk 中的工作，并把 Zendesk 与其他应用集成。n8n 内置支持广泛的 Zendesk 功能，包括创建和删除工单、用户和组织。
 
-On this page, you'll find a list of operations the Zendesk node supports and links to more resources.
+本页列出 Zendesk 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [Zendesk credentials](/integrations/builtin/credentials/zendesk/) for guidance on setting up authentication.
+身份验证的设置指引参见 [Zendesk 凭据](/integrations/builtin/credentials/zendesk/)。
 :::
 
 :::note
-**This node can be used as an AI tool**
+**此节点可用作 AI 工具**
 
-This node can be used to enhance the capabilities of an AI agent. When used in this way, many parameters can be set automatically, or with information directed by AI - find out more in the [AI tool parameters documentation](/build/integrate-ai/ai-examples/use-ai-for-parameters/).
+此节点可用于增强 AI 智能体的能力。以这种方式使用时，许多参数可以自动设置，或根据 AI 提供的信息设置——更多信息参见 [AI 工具参数文档](/build/integrate-ai/ai-examples/use-ai-for-parameters/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Ticket
   * Create a ticket
@@ -52,32 +52,31 @@ This node can be used to enhance the capabilities of an AI agent. When used in t
   * Update a organization
 
 :::caution
-**Tag Replacement Behavior**
+**标签替换行为**
 
-When using the Zendesk node's "Update Ticket" operation and specifying the `Tag Names or IDs` field, the entire list of tags on the ticket **will be replaced**. Any tags not included in the update will be removed from the ticket due to how the Zendesk API processes tag updates by default.
+使用 Zendesk 节点的 "Update Ticket" 操作并在 `Tag Names or IDs` 字段中指定值时，工单上的整个标签列表**都会被替换**。由于 Zendesk API 默认处理标签更新的方式，未包含在更新中的任何标签都会从工单中移除。
 
-**To avoid accidental tag removal:**
+**避免误删标签：**
 
-* First retrieve the ticket's tags and merge them with your new tags before updating.
-* Alternatively, use the HTTP Request node with Zendesk's `additional_tags` property to add tags without removing existing ones.
-* You can also call the ticket's `/tags` endpoint to add tags without replacing existing ones ([Zendesk tags endpoint documentation](https://developer.zendesk.com/api-reference/ticketing/ticket-management/tags/)).
+* 先检索工单上已有的标签，与新标签合并后再更新。
+* 或者，使用 HTTP Request 节点配合 Zendesk 的 `additional_tags` 属性来添加标签，且不移除现有标签。
+* 你也可以调用工单的 `/tags` 端点来添加标签而不替换现有标签（[Zendesk 标签端点文档](https://developer.zendesk.com/api-reference/ticketing/ticket-management/tags/)）。
 
-See the official documentation for details: [Adding tags to tickets without overwriting existing tags](https://developer.zendesk.com/documentation/ticketing/managing-tickets/adding-tags-to-tickets-without-overwriting-existing-tags/).
+详情参见官方文档：[Adding tags to tickets without overwriting existing tags](https://developer.zendesk.com/documentation/ticketing/managing-tickets/adding-tags-to-tickets-without-overwriting-existing-tags/)。
 :::
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Zendesk node documentation integration templates](https://n8n.io/integrations/zendesk) or [search all templates](https://n8n.io/workflows/)
+[浏览 Zendesk 节点的集成模板](https://n8n.io/integrations/zendesk)或[搜索全部模板](https://n8n.io/workflows/)
 
-### What to do if your operation isn't supported <a id="what-to-do-if-your-operation-isnt-supported"></a>
+### 操作不受支持时怎么办 <a id="what-to-do-if-your-operation-isnt-supported"></a>
 
-If this node doesn't support the operation you want to do, you can use the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to call the service's API.
+如果此节点不支持你想执行的操作，可以使用 [HTTP Request 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)调用该服务的 API。
 
-You can use the credential you created for this service in the HTTP Request node:
+你可以在 HTTP Request 节点中使用为该服务创建的凭据：
 
-1. In the HTTP Request node, select **Authentication** > **Predefined Credential Type**.
-2. Select the service you want to connect to.
-3. Select your credential.
+1. 在 HTTP Request 节点中，选择 **Authentication** > **Predefined Credential Type**。
+2. 选择你要连接的服务。
+3. 选择你的凭据。
 
-Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) for more information.
-
+更多信息参见[自定义 API 操作](/integrations/builtin/custom-api-actions-for-existing-nodes/)。

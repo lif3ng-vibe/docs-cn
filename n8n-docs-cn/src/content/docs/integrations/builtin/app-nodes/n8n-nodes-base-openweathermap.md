@@ -3,30 +3,29 @@ title: "OpenWeatherMap"
 ---
 
 
-Learn how to use the OpenWeatherMap node in n8n. Follow technical documentation to integrate OpenWeatherMap node into your workflows.
+了解如何在 n8n 中使用 OpenWeatherMap 节点。参考技术文档，把 OpenWeatherMap 节点集成到你的工作流中。
 
-Use the OpenWeatherMap node to automate work in OpenWeatherMap, and integrate OpenWeatherMap with other applications. n8n supports retrieving current and upcoming weather data with OpenWeatherMap.
+用 OpenWeatherMap 节点自动化 OpenWeatherMap 中的工作，并把 OpenWeatherMap 与其他应用集成。n8n 支持通过 OpenWeatherMap 获取当前和未来的天气数据。
 
-On this page, you'll find a list of operations the OpenWeatherMap node supports and links to more resources.
+本页列出 OpenWeatherMap 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [OpenWeatherMap credentials](/integrations/builtin/credentials/openweathermap/) for guidance on setting up authentication.
+身份验证的设置指引参见 [OpenWeatherMap 凭据](/integrations/builtin/credentials/openweathermap/)。
 :::
 
 :::note
-**This node can be used as an AI tool**
+**此节点可用作 AI 工具**
 
-This node can be used to enhance the capabilities of an AI agent. When used in this way, many parameters can be set automatically, or with information directed by AI - find out more in the [AI tool parameters documentation](/build/integrate-ai/ai-examples/use-ai-for-parameters/).
+此节点可用于增强 AI 智能体的能力。以这种方式使用时，许多参数可以自动设置，或根据 AI 提供的信息设置——更多信息参见 [AI 工具参数文档](/build/integrate-ai/ai-examples/use-ai-for-parameters/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Returns the current weather data
 * Returns the weather data for the next 5 days
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse OpenWeatherMap node documentation integration templates](https://n8n.io/integrations/openweathermap) or [search all templates](https://n8n.io/workflows/)
-
+[浏览 OpenWeatherMap 节点的集成模板](https://n8n.io/integrations/openweathermap)或[搜索全部模板](https://n8n.io/workflows/)

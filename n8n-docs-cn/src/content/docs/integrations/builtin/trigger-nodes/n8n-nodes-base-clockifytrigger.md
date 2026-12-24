@@ -3,21 +3,20 @@ title: "Clockify Trigger"
 ---
 
 
-Learn how to use the Clockify Trigger node in n8n. Follow technical documentation to integrate Clockify Trigger node into your workflows.
+了解如何在 n8n 中使用 Clockify Trigger 节点。参考技术文档，把 Clockify Trigger 节点集成到你的工作流中。
 
-[Clockify](https://clockify.me/) is a free time tracker and timesheet app for tracking work hours across projects.
+[Clockify](https://clockify.me/) 是一款免费的计时和工时表应用，用于跟踪各项目的工作时长。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Clockify credentials documentation](/integrations/builtin/credentials/clockify/) for authentication information for this node.
+本节点的身份验证信息参见 [Clockify 凭据文档](/integrations/builtin/credentials/clockify/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [Clockify Trigger integrations](https://n8n.io/integrations/clockify-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [Clockify Trigger 集成](https://n8n.io/integrations/clockify-trigger/) 页面。
 :::
 
-This node uses the workflow timezone setting to specify the range of time entries starting time. Configure the timezone in your [Workflow Settings](/build/manage-workflows/configure-workflow-settings/) if you want this trigger node to retrieve the right time entries.
-
+此节点使用工作流时区设置来指定时间条目（time entry）开始时间的范围。如果你希望此触发节点能获取到正确的时间条目，请在[工作流设置](/build/manage-workflows/configure-workflow-settings/)中配置时区。

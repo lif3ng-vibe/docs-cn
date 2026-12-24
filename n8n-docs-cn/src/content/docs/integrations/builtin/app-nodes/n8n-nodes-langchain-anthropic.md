@@ -3,23 +3,23 @@ title: "Anthropic"
 ---
 
 
-Learn how to use the Anthropic node in n8n. Follow technical documentation to integrate Anthropic node into your workflows.
+了解如何在 n8n 中使用 Anthropic 节点。参考技术文档，把 Anthropic 节点集成到你的工作流中。
 
 :::note
-On n8n Cloud, you can use the Anthropic node with [Gateway credits](/deploy/use-n8n-cloud/gateway-credits/) instead of your own Anthropic API key. Select **Use Gateway credits** in the node's credential field to run the node without an Anthropic account.
+在 n8n Cloud 上，你可以使用[网关额度](/deploy/use-n8n-cloud/gateway-credits/)来运行 Anthropic 节点，而不必使用自己的 Anthropic API key。在节点的凭据字段中选择 **Use Gateway credits**，即可在没有 Anthropic 账户的情况下运行该节点。
 :::
 
-Use the Anthropic node to automate work in Anthropic and integrate Anthropic with other applications. n8n has built-in support for a wide range of Anthropic features, including analyzing, uploading, getting, and deleting documents, files, and images, and generating, improving, or templatizing prompts.
+用 Anthropic 节点自动化 Anthropic 中的工作，并把 Anthropic 与其他应用集成。n8n 内置支持广泛的 Anthropic 功能，包括分析、上传、获取和删除文档、文件与图像，以及生成、改进提示词或将提示词模板化。
 
-On this page, you'll find a list of operations the Anthropic node supports, and links to more resources.
+本页列出 Anthropic 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Anthropic credentials documentation](/integrations/builtin/credentials/anthropic/) for authentication information for this node.
+本节点的身份验证信息参见 [Anthropic 凭据文档](/integrations/builtin/credentials/anthropic/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Document:
   * Analyze Document: Take in documents and answer questions about them.
@@ -37,23 +37,22 @@ Refer to the [Anthropic credentials documentation](/integrations/builtin/credent
 * Text:
   * Message a Model: Create a completion with an Anthropic model.
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Anthropic node documentation integration templates](https://n8n.io/integrations/anthropic) or [search all templates](https://n8n.io/workflows/)
+[浏览 Anthropic 节点的集成模板](https://n8n.io/integrations/anthropic)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Anthropic's documentation](https://docs.anthropic.com/en/api/overview) for more information about the service.
+更多关于该服务的信息，参见 [Anthropic 的文档](https://docs.anthropic.com/en/api/overview)。
 
-### What to do if your operation isn't supported <a id="what-to-do-if-your-operation-isnt-supported"></a>
+### 操作不受支持时怎么办 <a id="what-to-do-if-your-operation-isnt-supported"></a>
 
-If this node doesn't support the operation you want to do, you can use the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to call the service's API.
+如果此节点不支持你想执行的操作，可以使用 [HTTP Request 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)调用该服务的 API。
 
-You can use the credential you created for this service in the HTTP Request node:
+你可以在 HTTP Request 节点中使用为该服务创建的凭据：
 
-1. In the HTTP Request node, select **Authentication** > **Predefined Credential Type**.
-2. Select the service you want to connect to.
-3. Select your credential.
+1. 在 HTTP Request 节点中，选择 **Authentication** > **Predefined Credential Type**。
+2. 选择你要连接的服务。
+3. 选择你的凭据。
 
-Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) for more information.
-
+更多信息参见[自定义 API 操作](/integrations/builtin/custom-api-actions-for-existing-nodes/)。

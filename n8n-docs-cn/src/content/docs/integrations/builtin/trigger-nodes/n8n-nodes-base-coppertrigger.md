@@ -3,33 +3,32 @@ title: "Copper Trigger"
 ---
 
 
-Learn how to use the Copper Trigger node in n8n. Follow technical documentation to integrate Copper Trigger node into your workflows.
+了解如何在 n8n 中使用 Copper Trigger 节点。参考技术文档，把 Copper Trigger 节点集成到你的工作流中。
 
-[Copper](https://www.copper.com/) is a CRM that focuses on strong integration with Google Workspace. It's mainly targeted towards small and medium-sized businesses.
+[Copper](https://www.copper.com/) 是一款侧重与 Google Workspace 深度集成的 CRM，主要面向中小型企业。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Copper credentials documentation](/integrations/builtin/credentials/copper/) for authentication information for this node.
+本节点的身份验证信息参见 [Copper 凭据文档](/integrations/builtin/credentials/copper/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [Copper Trigger integrations](https://n8n.io/integrations/copper-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [Copper Trigger 集成](https://n8n.io/integrations/copper-trigger/) 页面。
 :::
 
-## Events <a id="events"></a>
+## 事件 <a id="events"></a>
 
 * Delete
 * New
 * Update
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-n8n provides an app node for Copper. Refer to the [Copper node documentation](/integrations/builtin/app-nodes/n8n-nodes-base-copper/) for more information.
+n8n 为 Copper 提供了应用节点。更多信息参见 [Copper 节点文档](/integrations/builtin/app-nodes/n8n-nodes-base-copper/)。
 
-View [example workflows and related content](https://n8n.io/integrations/copper-trigger/) on n8n's website.
+在 n8n 网站上查看[示例工作流和相关内容](https://n8n.io/integrations/copper-trigger/)。
 
-Refer to [Copper's documentation](https://developer.copper.com/) for details about their API.
-
+Copper API 的详细信息参见 [Copper 的文档](https://developer.copper.com/)。

@@ -3,70 +3,69 @@ title: "Kafka"
 ---
 
 
-Learn how to use the Kafka node in n8n. Follow technical documentation to integrate Kafka node into your workflows.
+了解如何在 n8n 中使用 Kafka 节点。参考技术文档，把 Kafka 节点集成到你的工作流中。
 
-Use the Kafka node to automate work in Kafka, and integrate Kafka with other applications. n8n has built-in support for a wide range of Kafka features, including sending messages.
+用 Kafka 节点自动化 Kafka 中的工作，并把 Kafka 与其他应用集成。n8n 内置支持丰富的 Kafka 功能，包括发送消息。
 
-On this page, you'll find a list of operations the Kafka node supports and links to more resources.
+本页列出 Kafka 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [Kafka credentials](/integrations/builtin/credentials/kafka/) for guidance on setting up authentication.
+身份验证的设置指引参见 [Kafka 凭据](/integrations/builtin/credentials/kafka/)。
 :::
 
 :::note
 **Schema Registry**
 
-To encode messages with an authenticated Confluent Schema Registry (for example, Confluent Cloud), enable **Use Schema Registry** in the node and add a [Schema Registry credential](/integrations/builtin/credentials/schemaregistry/).
+要使用经过身份验证的 Confluent Schema Registry（例如 Confluent Cloud）对消息进行编码，请在节点中启用 **Use Schema Registry**，并添加 [Schema Registry 凭据](/integrations/builtin/credentials/schemaregistry/)。
 :::
 
 :::note
-**This node can be used as an AI tool**
+**此节点可用作 AI 工具**
 
-This node can be used to enhance the capabilities of an AI agent. When used in this way, many parameters can be set automatically, or with information directed by AI - find out more in the [AI tool parameters documentation](/build/integrate-ai/ai-examples/use-ai-for-parameters/).
+此节点可用于增强 AI 智能体的能力。以这种方式使用时，许多参数可以自动设置，或根据 AI 提供的信息设置——更多信息参见 [AI 工具参数文档](/build/integrate-ai/ai-examples/use-ai-for-parameters/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Send message
 
-## Kafka node version 2
+## Kafka 节点版本 2 <a id="kafka-node-version-2"></a>
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Version 2 of the Kafka node is the default from n8n 2.45.0: nodes you add from the Nodes panel use version 2. Version 2 is available from n8n 2.36.0 for workflows that opt in. Existing workflows keep the version they were built with until you switch them.
+从 n8n 2.45.0 起，Kafka 节点版本 2 是默认版本：从节点面板添加的节点使用版本 2。对于选择启用的工作流，版本 2 自 n8n 2.36.0 起可用。现有工作流会保留创建时所用的版本，直到你手动切换。
 :::
 
-Version 2 runs on a new, actively maintained Kafka engine. The node keeps the same operation, fields, and credential as version 1. Two things change:
+版本 2 运行在一个新的、持续维护的 Kafka 引擎上。节点保留了与版本 1 相同的操作、字段和凭据。有两处变化：
 
-* **Compression** becomes a dropdown with **GZIP**, **LZ4**, **Snappy**, **Zstd**, and **None** (the default). Version 1 offers a GZIP on/off toggle only. A version 1 Kafka Trigger can't decode **LZ4**, **Snappy**, or **Zstd**, so keep **GZIP** or **None** while version 1 triggers consume the topic.
-* With **Acks** on, version 2 waits for acknowledgment from all in-sync replicas, as the option's description states. Version 1 waited for the topic leader only. With **Acks** off (the default), neither version waits.
+* **Compression** 变成了一个下拉框，选项为 **GZIP**、**LZ4**、**Snappy**、**Zstd** 和 **None**（默认值）。版本 1 只提供 GZIP 的开/关切换。版本 1 的 Kafka Trigger 无法解码 **LZ4**、**Snappy** 或 **Zstd**，因此在版本 1 触发器还在消费该 topic 时，请保持 **GZIP** 或 **None**。
+* 开启 **Acks** 时，版本 2 会等待所有同步副本（in-sync replica）的确认，与该选项的描述一致。版本 1 只等待 topic leader 的确认。关闭 **Acks** 时（默认值），两个版本都不等待。
 
-### Switch a workflow to Kafka node version 2
+### 把工作流切换到 Kafka 节点版本 2
 
-Nodes you add from the Nodes panel are already version 2. The editor has no version picker, so to move an existing version 1 workflow:
+从节点面板添加的节点已经是版本 2。编辑器没有版本选择器，因此要迁移现有的版本 1 工作流，需要这样做：
 
-1. Download the workflow (**Workflow menu** > **Export JSON**) and keep that file unchanged: it's your rollback point.
-2. In a copy of the file, set `"typeVersion": 2` on the Kafka node.
-3. Import the copy into a new, empty workflow (**Workflow menu** > **Import JSON**). Importing adds nodes next to any already on the canvas, so don't import into the workflow that still holds the version 1 node.
-4. Re-select the Kafka credential on the node if the import cleared it. To move production to version 2, unpublish the version 1 workflow, then publish the version 2 workflow.
+1. 下载工作流（**Workflow menu** > **Export JSON**），并保持该文件不变：这是你的回退点。
+2. 在该文件的副本中，为 Kafka 节点设置 `"typeVersion": 2`。
+3. 把该副本导入一个新的空工作流（**Workflow menu** > **Import JSON**）。导入会把节点添加到画布上已有节点的旁边，所以不要导入到仍包含版本 1 节点的工作流中。
+4. 如果导入清除了节点上的凭据，请重新选择 Kafka 凭据。要把生产环境切换到版本 2，先取消发布版本 1 工作流，再发布版本 2 工作流。
 
-Refer to [Export and import workflows](/build/manage-workflows/export-and-import/) for details on the menu.
+菜单相关详情参见[导出和导入工作流](/build/manage-workflows/export-and-import/)。
 
-n8n checks with every build that version 2's native component loads in the official n8n Docker images, on both amd64 and arm64. Other install methods, such as npm or custom images, aren't checked.
+n8n 在每次构建时都会检查版本 2 的原生组件能否在官方 n8n Docker 镜像中加载（amd64 和 arm64 两种架构均会检查）。其他安装方式（例如 npm 或自定义镜像）不在检查范围内。
 
-### Roll back to Kafka node version 1
+### 回退到 Kafka 节点版本 1
 
-The editor has no control to change an existing node's version. If the original version 1 workflow still exists, unpublish the version 2 workflow, then publish the original again. Otherwise, use one of these paths. Prefer the first if you still have the export from step 1 of the switch. Use the second for a workflow that started on version 2 and has no version 1 export.
+编辑器没有更改现有节点版本的控制项。如果原始的版本 1 工作流仍然存在，取消发布版本 2 工作流，然后重新发布原始工作流即可。否则，请使用以下方法之一：如果你还保留着切换步骤 1 中的导出文件，优先用第一种；对于一开始就是版本 2、没有版本 1 导出文件的工作流，用第二种。
 
-* **Restore the export:** unpublish the version 2 workflow. Then import the file from step 1 of the switch into a new, empty workflow (**Workflow menu** > **Import JSON**), or restore the previous version from [workflow history](/build/manage-workflows/view-change-history/), if your plan keeps it. Re-select the Kafka credential if the import cleared it, then publish the restored workflow.
-* **Edit the workflow JSON:** unpublish the version 2 workflow and export it (**Workflow menu** > **Export JSON**). In a copy of the file, set `"typeVersion": 1` on the Kafka node, then import the copy into a new, empty workflow. Re-select the Kafka credential if the import cleared it, then publish the restored workflow. A node you add from the Nodes panel is version 2, so adding a new node doesn't roll you back.
+* **恢复导出文件**：取消发布版本 2 工作流。然后把切换步骤 1 中的文件导入一个新的空工作流（**Workflow menu** > **Import JSON**），或者（如果你的套餐保留了历史记录）从[工作流历史](/build/manage-workflows/view-change-history/)恢复上一个版本。如果导入清除了凭据，请重新选择 Kafka 凭据，然后发布恢复后的工作流。
+* **编辑工作流 JSON**：取消发布版本 2 工作流并导出它（**Workflow menu** > **Export JSON**）。在该文件的副本中，为 Kafka 节点设置 `"typeVersion": 1`，然后把该副本导入一个新的空工作流。如果导入清除了凭据，请重新选择 Kafka 凭据，然后发布恢复后的工作流。从节点面板添加的节点是版本 2，因此新增节点并不能让你回退。
 
-To consume messages with version 2, including how to choose the consumer group ID, refer to [Kafka Trigger version 2](/integrations/builtin/trigger-nodes/n8n-nodes-base-kafkatrigger/#kafka-trigger-version-2).
+要用版本 2 消费消息（包括如何选择 consumer group ID），参见 [Kafka Trigger version 2](/integrations/builtin/trigger-nodes/n8n-nodes-base-kafkatrigger/#kafka-trigger-version-2)。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Kafka node documentation integration templates](https://n8n.io/integrations/kafka) or [search all templates](https://n8n.io/workflows/)
-
+[浏览 Kafka 节点的集成模板](https://n8n.io/integrations/kafka)或[搜索全部模板](https://n8n.io/workflows/)

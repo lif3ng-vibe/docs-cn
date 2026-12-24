@@ -1,102 +1,101 @@
 ---
-title: "Chat operations"
+title: "聊天操作"
 ---
 
 
-Documentation for the Chat operations in the Telegram node in n8n, a workflow automation platform. Includes details to configure all Chat operations.
+n8n（自动化工作流平台）中 Telegram 节点聊天操作（Chat operations）的文档。包含配置所有聊天操作的详细说明。
 
-Use these operations to get information about chats, members, administrators, leave chat, and set chat titles and descriptions. Refer to [Telegram](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/) for more information on the Telegram node itself.
+这些操作用于获取聊天、成员和管理员的信息，退出聊天，以及设置聊天标题和描述。Telegram 节点本身的更多信息参见 [Telegram](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/)。
 
 :::note
-**This node can be used as an AI tool**
+**此节点可用作 AI 工具**
 
-This node can be used to enhance the capabilities of an AI agent. When used in this way, many parameters can be set automatically, or with information directed by AI - find out more in the [AI tool parameters documentation](/build/integrate-ai/ai-examples/use-ai-for-parameters/).
+此节点可用于增强 AI 智能体的能力。以这种方式使用时，许多参数可以自动设置，或根据 AI 提供的信息设置——更多信息参见 [AI 工具参数文档](/build/integrate-ai/ai-examples/use-ai-for-parameters/)。
 :::
 
 ## Get Chat <a id="get-chat"></a>
 
-Use this operation to get up to date information about a chat using the Bot API [getChat](https://core.telegram.org/bots/api#getchat) method.
+此操作使用 Bot API 的 [getChat](https://core.telegram.org/bots/api#getchat) 方法获取聊天的最新信息。
 
-Enter these parameters:
+输入以下参数：
 
-* **Credential to connect with**: Create or select an existing [Telegram credential](/integrations/builtin/credentials/telegram/).
-* **Resource**: Select **Chat**.
-* **Operation**: Select **Get**.
-* **Chat ID**: Enter the Chat ID or username of the target channel in the format `@channelusername`.
-  * To feed a Chat ID directly into this node, use the [Telegram Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-telegramtrigger/) node. Refer to [Common Issues | Get the Chat ID](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/common-issues/#get-the-chat-id) for more information.
+* **Credential to connect with**：创建或选择一个已有的 [Telegram 凭据](/integrations/builtin/credentials/telegram/)。
+* **Resource**：选择 **Chat**。
+* **Operation**：选择 **Get**。
+* **Chat ID**：输入目标频道的 Chat ID 或用户名，格式为 `@channelusername`。
+  * 要把 Chat ID 直接传入该节点，可使用 [Telegram Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-telegramtrigger/) 节点。更多信息参见[常见问题 | 获取 Chat ID](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/common-issues/#get-the-chat-id)。
 
-Refer to the Telegram Bot API [getChat](https://core.telegram.org/bots/api#getchat) documentation for more information.
+更多信息参见 Telegram Bot API 的 [getChat](https://core.telegram.org/bots/api#getchat) 文档。
 
 ## Get Administrators <a id="get-administrators"></a>
 
-Use this operation to get a list of all administrators in a chat using the Bot API [getChatAdministrators](https://core.telegram.org/bots/api#getchatadministrators) method.
+此操作使用 Bot API 的 [getChatAdministrators](https://core.telegram.org/bots/api#getchatadministrators) 方法获取聊天中所有管理员的列表。
 
-Enter these parameters:
+输入以下参数：
 
-* **Credential to connect with**: Create or select an existing [Telegram credential](/integrations/builtin/credentials/telegram/).
-* **Resource**: Select **Chat**.
-* **Operation**: Select **Get Administrators**.
-* **Chat ID**: Enter the Chat ID or username of the target channel in the format `@channelusername`.
-  * To feed a Chat ID directly into this node, use the [Telegram Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-telegramtrigger/) node. Refer to [Common Issues | Get the Chat ID](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/common-issues/#get-the-chat-id) for more information.
+* **Credential to connect with**：创建或选择一个已有的 [Telegram 凭据](/integrations/builtin/credentials/telegram/)。
+* **Resource**：选择 **Chat**。
+* **Operation**：选择 **Get Administrators**。
+* **Chat ID**：输入目标频道的 Chat ID 或用户名，格式为 `@channelusername`。
+  * 要把 Chat ID 直接传入该节点，可使用 [Telegram Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-telegramtrigger/) 节点。更多信息参见[常见问题 | 获取 Chat ID](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/common-issues/#get-the-chat-id)。
 
-Refer to the Telegram Bot API [getChatAdministrators](https://core.telegram.org/bots/api#getchatadministrators) documentation for more information.
+更多信息参见 Telegram Bot API 的 [getChatAdministrators](https://core.telegram.org/bots/api#getchatadministrators) 文档。
 
 ## Get Chat Member <a id="get-chat-member"></a>
 
-Use this operation to get the details of a chat member using the Bot API [getChatMember](https://core.telegram.org/bots/api#getchatmember) method.
+此操作使用 Bot API 的 [getChatMember](https://core.telegram.org/bots/api#getchatmember) 方法获取聊天成员的详细信息。
 
-Enter these parameters:
+输入以下参数：
 
-* **Credential to connect with**: Create or select an existing [Telegram credential](/integrations/builtin/credentials/telegram/).
-* **Resource**: Select **Chat**.
-* **Operation**: Select **Get Member**.
-* **Chat ID**: Enter the Chat ID or username of the target channel in the format `@channelusername`.
-  * To feed a Chat ID directly into this node, use the [Telegram Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-telegramtrigger/) node. Refer to [Common Issues | Get the Chat ID](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/common-issues/#get-the-chat-id) for more information.
-* **User ID**: Enter the unique identifier of the user whose information you want to get.
+* **Credential to connect with**：创建或选择一个已有的 [Telegram 凭据](/integrations/builtin/credentials/telegram/)。
+* **Resource**：选择 **Chat**。
+* **Operation**：选择 **Get Member**。
+* **Chat ID**：输入目标频道的 Chat ID 或用户名，格式为 `@channelusername`。
+  * 要把 Chat ID 直接传入该节点，可使用 [Telegram Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-telegramtrigger/) 节点。更多信息参见[常见问题 | 获取 Chat ID](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/common-issues/#get-the-chat-id)。
+* **User ID**：输入你要获取其信息的用户的唯一标识符。
 
-Refer to the Telegram Bot API [getChatMember](https://core.telegram.org/bots/api#getchatmember) documentation for more information.
+更多信息参见 Telegram Bot API 的 [getChatMember](https://core.telegram.org/bots/api#getchatmember) 文档。
 
 ## Leave Chat <a id="leave-chat"></a>
 
-Use this operation to leave a chat using the Bot API [leaveChat](https://core.telegram.org/bots/api#leavechat) method.
+此操作使用 Bot API 的 [leaveChat](https://core.telegram.org/bots/api#leavechat) 方法退出聊天。
 
-Enter these parameters:
+输入以下参数：
 
-* **Credential to connect with**: Create or select an existing [Telegram credential](/integrations/builtin/credentials/telegram/).
-* **Resource**: Select **Chat**.
-* **Operation**: Select **Leave**.
-* **Chat ID**: Enter the Chat ID or username of the channel you wish to leave in the format `@channelusername`.
-  * To feed a Chat ID directly into this node, use the [Telegram Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-telegramtrigger/) node. Refer to [Common Issues | Get the Chat ID](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/common-issues/#get-the-chat-id) for more information.
+* **Credential to connect with**：创建或选择一个已有的 [Telegram 凭据](/integrations/builtin/credentials/telegram/)。
+* **Resource**：选择 **Chat**。
+* **Operation**：选择 **Leave**。
+* **Chat ID**：输入你要退出的频道的 Chat ID 或用户名，格式为 `@channelusername`。
+  * 要把 Chat ID 直接传入该节点，可使用 [Telegram Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-telegramtrigger/) 节点。更多信息参见[常见问题 | 获取 Chat ID](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/common-issues/#get-the-chat-id)。
 
-Refer to the Telegram Bot API [leaveChat](https://core.telegram.org/bots/api#leavechat) documentation for more information.
+更多信息参见 Telegram Bot API 的 [leaveChat](https://core.telegram.org/bots/api#leavechat) 文档。
 
 ## Set Description <a id="set-description"></a>
 
-Use this operation to set the description of a chat using the Bot API [setChatDescription](https://core.telegram.org/bots/api#setchatdescription) method.
+此操作使用 Bot API 的 [setChatDescription](https://core.telegram.org/bots/api#setchatdescription) 方法设置聊天的描述。
 
-Enter these parameters:
+输入以下参数：
 
-* **Credential to connect with**: Create or select an existing [Telegram credential](/integrations/builtin/credentials/telegram/).
-* **Resource**: Select **Chat**.
-* **Operation**: Select **Set Description**.
-* **Chat ID**: Enter the Chat ID or username of the channel you wish to leave in the format `@channelusername`.
-  * To feed a Chat ID directly into this node, use the [Telegram Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-telegramtrigger/) node. Refer to [Common Issues | Get the Chat ID](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/common-issues/#get-the-chat-id) for more information.
-* **Description**: Enter the new description you'd like to set the chat to use, maximum of 255 characters.
+* **Credential to connect with**：创建或选择一个已有的 [Telegram 凭据](/integrations/builtin/credentials/telegram/)。
+* **Resource**：选择 **Chat**。
+* **Operation**：选择 **Set Description**。
+* **Chat ID**：输入目标频道的 Chat ID 或用户名，格式为 `@channelusername`。
+  * 要把 Chat ID 直接传入该节点，可使用 [Telegram Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-telegramtrigger/) 节点。更多信息参见[常见问题 | 获取 Chat ID](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/common-issues/#get-the-chat-id)。
+* **Description**：输入要为聊天设置的新描述，最多 255 个字符。
 
-Refer to the Telegram Bot API [setChatDescription](https://core.telegram.org/bots/api#setchatdescription) documentation for more information.
+更多信息参见 Telegram Bot API 的 [setChatDescription](https://core.telegram.org/bots/api#setchatdescription) 文档。
 
 ## Set Title <a id="set-title"></a>
 
-Use this operation to set the title of a chat using the Bot API [setChatTitle](https://core.telegram.org/bots/api#setchattitle) method.
+此操作使用 Bot API 的 [setChatTitle](https://core.telegram.org/bots/api#setchattitle) 方法设置聊天的标题。
 
-Enter these parameters:
+输入以下参数：
 
-* **Credential to connect with**: Create or select an existing [Telegram credential](/integrations/builtin/credentials/telegram/).
-* **Resource**: Select **Chat**.
-* **Operation**: Select **Set Title**.
-* **Chat ID**: Enter the Chat ID or username of the channel you wish to leave in the format `@channelusername`.
-  * To feed a Chat ID directly into this node, use the [Telegram Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-telegramtrigger/) node. Refer to [Common Issues | Get the Chat ID](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/common-issues/#get-the-chat-id) for more information.
-* **Title**: Enter the new title you'd like to set the chat to use, maximum of 255 characters.
+* **Credential to connect with**：创建或选择一个已有的 [Telegram 凭据](/integrations/builtin/credentials/telegram/)。
+* **Resource**：选择 **Chat**。
+* **Operation**：选择 **Set Title**。
+* **Chat ID**：输入目标频道的 Chat ID 或用户名，格式为 `@channelusername`。
+  * 要把 Chat ID 直接传入该节点，可使用 [Telegram Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-telegramtrigger/) 节点。更多信息参见[常见问题 | 获取 Chat ID](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/common-issues/#get-the-chat-id)。
+* **Title**：输入要为聊天设置的新标题，最多 255 个字符。
 
-Refer to the Telegram Bot API [setChatTitle](https://core.telegram.org/bots/api#setchattitle) documentation for more information.
-
+更多信息参见 Telegram Bot API 的 [setChatTitle](https://core.telegram.org/bots/api#setchattitle) 文档。

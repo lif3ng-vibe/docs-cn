@@ -3,57 +3,56 @@ title: "File operations"
 ---
 
 
-Documentation for the File operations in OpenAI node in n8n, a workflow automation platform. Includes details of operations and configuration, and links to examples and credentials information.
+自动化工作流平台 n8n 中 OpenAI 节点 File 操作的文档。包含操作与配置的详细信息，以及示例和凭据信息的链接。
 
-Use this operation to create, delete, list, message, or update a file in OpenAI. Refer to [OpenAI](/integrations/builtin/app-nodes/n8n-nodes-langchain-openai/) for more information on the OpenAI node itself.
+使用这个操作可以在 OpenAI 中创建、删除、列出、更新文件或向文件发送消息。关于 OpenAI 节点本身的更多信息，参见 [OpenAI](/integrations/builtin/app-nodes/n8n-nodes-langchain-openai/)。
 
 ## Delete a File <a id="delete-a-file"></a>
 
-Use this operation to delete a file from the server.
+使用这个操作可以从服务器删除文件。
 
-Enter these parameters:
+输入这些参数：
 
-* **Credential to connect with**: Create or select an existing [OpenAI credential](/integrations/builtin/credentials/openai/).
-* **Resource**: Select **File**.
-* **Operation**: Select **Delete a File**.
-* **File**: Enter the ID of the file to use for this operation or select the file name from the dropdown.
+* **Credential to connect with**：创建或选择一个已有的 [OpenAI 凭据](/integrations/builtin/credentials/openai/)。
+* **Resource**：选择 **File**。
+* **Operation**：选择 **Delete a File**。
+* **File**：输入用于此操作的文件 ID，或从下拉列表中选择文件名。
 
-Refer to [Delete file | OpenAI](https://platform.openai.com/docs/api-reference/files/delete) documentation for more information.
+更多信息参见 [Delete file | OpenAI](https://platform.openai.com/docs/api-reference/files/delete) 文档。
 
 ## List Files <a id="list-files"></a>
 
-Use this operation to list files that belong to the user's organization.
+使用这个操作可以列出属于用户组织的文件。
 
-Enter these parameters:
+输入这些参数：
 
-* **Credential to connect with**: Create or select an existing [OpenAI credential](/integrations/builtin/credentials/openai/).
-* **Resource**: Select **File**.
-* **Operation**: Select **List Files**.
+* **Credential to connect with**：创建或选择一个已有的 [OpenAI 凭据](/integrations/builtin/credentials/openai/)。
+* **Resource**：选择 **File**。
+* **Operation**：选择 **List Files**。
 
-### Options <a id="options"></a>
+### 选项 <a id="options"></a>
 
-* **Purpose**: Use this to only return files with the given purpose. Use **Assistants** to return only files related to Assistants and Message operations. Use **Fine-Tune** for files related to [Fine-tuning](https://platform.openai.com/docs/api-reference/fine-tuning).
+* **Purpose**：用于只返回具有给定用途的文件。用 **Assistants** 只返回与 Assistants 和 Message 操作相关的文件。用 **Fine-Tune** 返回与[微调](https://platform.openai.com/docs/api-reference/fine-tuning)相关的文件。
 
-Refer to [List files | OpenAI](https://platform.openai.com/docs/api-reference/files/list) documentation for more information.
+更多信息参见 [List files | OpenAI](https://platform.openai.com/docs/api-reference/files/list) 文档。
 
 ## Upload a File <a id="upload-a-file"></a>
 
-Use this operation to upload a file. This can be used across various operations.
+使用这个操作可以上传文件。可用于多种操作。
 
-Enter these parameters:
+输入这些参数：
 
-* **Credential to connect with**: Create or select an existing [OpenAI credential](/integrations/builtin/credentials/openai/).
-* **Resource**: Select **File**.
-* **Operation**: Select **Upload a File**.
-* **Input Data Field Name**: Defaults to `data`. Enter the name of the binary property which contains the file. The size of individual files can be a maximum of 512 MB or 2 million tokens for Assistants.
+* **Credential to connect with**：创建或选择一个已有的 [OpenAI 凭据](/integrations/builtin/credentials/openai/)。
+* **Resource**：选择 **File**。
+* **Operation**：选择 **Upload a File**。
+* **Input Data Field Name**：默认为 `data`。输入包含文件的二进制属性的名称。单个文件最大可为 512 MB，Assistants 用途下最大为 200 万 token。
 
-### Options <a id="options"></a>
+### 选项 <a id="options"></a>
 
-* **Purpose**: Enter the intended purpose of the uploaded file. Use **Assistants** for files associated with Assistants and Message operations. Use **Fine-Tune** for [Fine-tuning](https://platform.openai.com/docs/api-reference/fine-tuning).
+* **Purpose**：输入上传文件的预期用途。与 Assistants 和 Message 操作相关的文件用 **Assistants**。[微调](https://platform.openai.com/docs/api-reference/fine-tuning)用 **Fine-Tune**。
 
-Refer to [Upload file | OpenAI](https://platform.openai.com/docs/api-reference/files/create) documentation for more information.
+更多信息参见 [Upload file | OpenAI](https://platform.openai.com/docs/api-reference/files/create) 文档。
 
-## Common issues <a id="common-issues"></a>
+## 常见问题 <a id="common-issues"></a>
 
-For common errors or issues and suggested resolution steps, refer to [Common Issues](/integrations/builtin/app-nodes/n8n-nodes-langchain-openai/common-issues/).
-
+常见错误或问题及建议的解决步骤，参见[常见问题](/integrations/builtin/app-nodes/n8n-nodes-langchain-openai/common-issues/)。

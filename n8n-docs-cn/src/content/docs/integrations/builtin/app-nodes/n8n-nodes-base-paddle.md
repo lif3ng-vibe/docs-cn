@@ -3,19 +3,19 @@ title: "Paddle"
 ---
 
 
-Learn how to use the Paddle node in n8n. Follow technical documentation to integrate Paddle node into your workflows.
+了解如何在 n8n 中使用 Paddle 节点。参考技术文档，把 Paddle 节点集成到你的工作流中。
 
-Use the Paddle node to automate work in Paddle, and integrate Paddle with other applications. n8n has built-in support for a wide range of Paddle features, including creating, updating, and getting coupons, as well as getting plans, products, and users.
+用 Paddle 节点自动化 Paddle 中的工作，并把 Paddle 与其他应用集成。n8n 内置支持丰富的 Paddle 功能，包括创建、更新和获取优惠券（coupon），以及获取套餐（plan）、产品和用户。
 
-On this page, you'll find a list of operations the Paddle node supports and links to more resources.
+本页列出 Paddle 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [Paddle credentials](/integrations/builtin/credentials/paddle/) for guidance on setting up authentication.
+身份验证的设置指引参见 [Paddle 凭据](/integrations/builtin/credentials/paddle/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Coupon
   * Create a coupon.
@@ -32,7 +32,6 @@ Refer to [Paddle credentials](/integrations/builtin/credentials/paddle/) for gui
 * User
   * Get all users
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Paddle node documentation integration templates](https://n8n.io/integrations/paddle) or [search all templates](https://n8n.io/workflows/)
-
+[浏览 Paddle 节点的集成模板](https://n8n.io/integrations/paddle)或[搜索全部模板](https://n8n.io/workflows/)

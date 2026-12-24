@@ -3,25 +3,25 @@ title: "NASA"
 ---
 
 
-Learn how to use the NASA node in n8n. Follow technical documentation to integrate NASA node into your workflows.
+了解如何在 n8n 中使用 NASA 节点。参考技术文档，把 NASA 节点集成到你的工作流中。
 
-Use the NASA node to automate work in NASA, and integrate NASA with other applications. n8n has built-in support for a wide range of NASA features, including retrieving imagery and data.
+用 NASA 节点自动化 NASA 中的工作，并把 NASA 与其他应用集成。n8n 内置支持广泛的 NASA 功能，包括获取图像和数据。
 
-On this page, you'll find a list of operations the NASA node supports and links to more resources.
+本页列出 NASA 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [NASA credentials](/integrations/builtin/credentials/nasa/) for guidance on setting up authentication.
+身份验证的设置指引参见 [NASA 凭据](/integrations/builtin/credentials/nasa/)。
 :::
 
 :::note
-**This node can be used as an AI tool**
+**此节点可用作 AI 工具**
 
-This node can be used to enhance the capabilities of an AI agent. When used in this way, many parameters can be set automatically, or with information directed by AI - find out more in the [AI tool parameters documentation](/build/integrate-ai/ai-examples/use-ai-for-parameters/).
+此节点可用于增强 AI 智能体的能力。以这种方式使用时，许多参数可以自动设置，或根据 AI 提供的信息设置——更多信息参见 [AI 工具参数文档](/build/integrate-ai/ai-examples/use-ai-for-parameters/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Astronomy Picture of the Day
   * Get the Astronomy Picture of the Day
@@ -54,7 +54,6 @@ This node can be used to enhance the capabilities of an AI agent. When used in t
 * Earth Assets
   * Retrieve Earth assets
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse NASA node documentation integration templates](https://n8n.io/integrations/nasa) or [search all templates](https://n8n.io/workflows/)
-
+[浏览 NASA 节点的集成模板](https://n8n.io/integrations/nasa)或[搜索全部模板](https://n8n.io/workflows/)

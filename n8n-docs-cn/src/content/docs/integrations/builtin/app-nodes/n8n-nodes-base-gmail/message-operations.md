@@ -1,222 +1,221 @@
 ---
-title: "Message Operations"
+title: "Message 操作"
 ---
 
 
-Learn how to use the Message Operations of the Gmail node in n8n. Follow technical documentation to integrate Message Operations into your workflows.
+了解如何在 n8n 中使用 Gmail 节点的 Message 操作。参考技术文档，把 Message 操作集成到你的工作流中。
 
-Use the Message operations to send, reply to, delete, mark read or unread, add a label to, remove a label from, or get a message or get a list of messages in Gmail. Refer to the [Gmail node](/integrations/builtin/app-nodes/n8n-nodes-base-gmail/) for more information on the Gmail node itself.
-
-:::note
-**Human-in-the-loop for AI tool calls**
-
-This node can be used as a human review step for AI Agent tool calls. When configured this way, the AI Agent will pause and request human approval through this service before executing tools that require oversight. Learn more in [Human-in-the-loop for AI tool calls](/build/integrate-ai/ai-examples/human-in-the-loop-for-tools/).
-:::
-
-## Add Label to a message <a id="add-label-to-a-message"></a>
-
-Use this operation to add one or more labels to a message.
-
-Enter these parameters:
-
-* Select the **Credential to connect with** or create a new one.
-* **Resource**: Select **Message**.
-* **Operation**: Select **Add Label**.
-* **Message ID**: Enter the ID of the message you want to add the label to.
-* **Label Names or IDs**: Select the Label names you want to add or enter an expression to specify IDs. The dropdown populates based on the **Credential** you selected.
-
-Refer to the [Gmail API Method: users.messages.modify](https://developers.google.com/gmail/api/reference/rest/v1/users.messages/modify) documentation for more information.
-
-## Delete a message <a id="delete-a-message"></a>
-
-Use this operation to immediately and permanently delete a message.
+用 Message 操作在 Gmail 中发送消息、回复消息、删除消息、标记已读或未读、为消息添加或移除标签、获取单条消息或获取消息列表。Gmail 节点本身的更多信息参见 [Gmail 节点](/integrations/builtin/app-nodes/n8n-nodes-base-gmail/)。
 
 :::note
-**Permanent deletion**
+**AI 工具调用的人在回路**
 
-This operation can't be undone. For recoverable deletions, use the [Thread Trash operation](/integrations/builtin/app-nodes/n8n-nodes-base-gmail/thread-operations/#trash-a-thread) instead.
+此节点可用作 AI 智能体工具调用的人工审核环节。以此方式配置后，AI 智能体会暂停执行，并在执行需要监督的工具之前，通过该服务请求人工批准。更多信息参见 [AI 工具调用的人在回路](/build/integrate-ai/ai-examples/human-in-the-loop-for-tools/)。
 :::
 
-Enter these parameters:
+## 为消息添加标签 <a id="add-label-to-a-message"></a>
 
-* Select the **Credential to connect with** or create a new one.
-* **Resource**: Select **Message**.
-* **Operation**: Select **Delete**.
-* **Message ID**: Enter the ID of the message you want to delete.
+此操作用于为消息添加一个或多个标签。
 
-Refer to the [Gmail API Method: users.messages.delete](https://developers.google.com/gmail/api/reference/rest/v1/users.messages/delete) documentation for more information.
+输入以下参数：
 
-## Get a message <a id="get-a-message"></a>
+* 选择 **Credential to connect with** 或创建新凭据。
+* **Resource**：选择 **Message**。
+* **Operation**：选择 **Add Label**。
+* **Message ID**：输入要添加标签的消息的 ID。
+* **Label Names or IDs**：选择要添加的标签名称，或输入表达式指定 ID。下拉列表会根据你选择的 **Credential** 自动填充。
 
-Use this operation to get a single message.
+更多信息参见 [Gmail API Method: users.messages.modify](https://developers.google.com/gmail/api/reference/rest/v1/users.messages/modify) 文档。
 
-Enter these parameters:
+## 删除消息 <a id="delete-a-message"></a>
 
-* Select the **Credential to connect with** or create a new one.
-* **Resource**: Select **Message**.
-* **Operation**: Select **Get**.
-* **Message ID**: Enter the ID of the message you wish to retrieve.
-* **Simplify**: Choose whether to return a simplified version of the response (turned on) or the raw data (turned off). Default is on.
-  * This is the same as setting the `format` for the API call to `metadata`, which returns email message IDs, labels, and email headers, including: From, To, CC, BCC, and Subject.
-
-Refer to the [Gmail API Method: users.messages.get](https://developers.google.com/gmail/api/reference/rest/v1/users.messages/get) documentation for more information.
-
-## Get Many messages <a id="get-many-messages"></a>
-
-Use this operation to get two or more messages.
-
-Enter these parameters:
-
-* Select the **Credential to connect with** or create a new one.
-* **Resource**: Select **Message**.
-* **Operation**: Select **Get Many**.
-* **Return All**: Choose whether the node returns all messages (turned on) or only up to a set limit (turned off).
-* **Limit**: Enter the maximum number of messages to return. Only used if you've turned off **Return All**.
-* **Simplify**: Choose whether to return a simplified version of the response (turned on) or the raw data (turned off). Default is on.
-  * This is the same as setting the `format` for the API call to `metadata`, which returns email message IDs, labels, and email headers, including: From, To, CC, BCC, and Subject.
-
-### Get Many messages filters <a id="get-many-messages-filters"></a>
-
-Use these filters to further refine the node's behavior:
-
-* **Include Spam and Trash**: Select whether the node should get messages in the Spam and Trash folders (turned on) or not (turned off).
-* **Label Names or IDs**: Only return messages with the selected labels added to them. Select the Label names you want to apply or enter an expression to specify IDs. The dropdown populates based on the **Credential** you selected.
-* **Search**: Enter Gmail search refine filters, like `from:`, to filter the messages returned. Refer to [Refine searches in Gmail](https://support.google.com/mail/answer/7190?hl=en) for more information.
-* **Read Status**: Choose whether to receive **Unread and read emails**, **Unread emails only** (default), or **Read emails only**.
-* **Received After**: Return only those emails received after the specified date and time. Use the date picker to select the day and time or enter an expression to set a date as a string in ISO format or a timestamp in milliseconds. Refer to [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) for more information on formatting the string.
-* **Received Before**: Return only those emails received before the specified date and time. Use the date picker to select the day and time or enter an expression to set a date as a string in ISO format or a timestamp in milliseconds. Refer to [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) for more information on formatting the string.
-* **Sender**: Enter an email or a part of a sender name to return messages from only that sender.
-
-Refer to the [Gmail API Method: users.messages.list](https://developers.google.com/gmail/api/reference/rest/v1/users.messages/list) documentation for more information.
-
-## Mark as Read <a id="mark-as-read"></a>
-
-Use this operation to mark a message as read.
-
-Enter these parameters:
-
-* Select the **Credential to connect with** or create a new one.
-* **Resource**: Select **Message**.
-* **Operation**: Select **Mark as Read**.
-* **Message ID**: Enter the ID of the message you wish to mark as read.
-
-Refer to the [Gmail API Method: users.messages.modify](https://developers.google.com/gmail/api/reference/rest/v1/users.messages/modify) documentation for more information.
-
-## Mark as Unread <a id="mark-as-unread"></a>
-
-Use this operation to mark a message as unread.
-
-Enter these parameters:
-
-* Select the **Credential to connect with** or create a new one.
-* **Resource**: Select **Message**.
-* **Operation**: Select **Mark as Unread**.
-* **Message ID**: Enter the ID of the message you wish to mark as unread.
-
-Refer to the [Gmail API Method: users.messages.modify](https://developers.google.com/gmail/api/reference/rest/v1/users.messages/modify) documentation for more information.
-
-## Remove Label from a message <a id="remove-label-from-a-message"></a>
-
-Use this operation to remove one or more labels from a message.
-
-Enter these parameters:
-
-* Select the **Credential to connect with** or create a new one.
-* **Resource**: Select **Message**.
-* **Operation**: Select **Remove Label**.
-* **Message ID**: Enter the ID of the message you want to remove the label from.
-* **Label Names or IDs**: Select the Label names you want to remove or enter an expression to specify IDs. The dropdown populates based on the **Credential** you selected.
-
-Refer to the [Gmail API Method: users.messages.modify](https://developers.google.com/gmail/api/reference/rest/v1/users.messages/modify) documentation for more information.
-
-## Reply to a message <a id="reply-to-a-message"></a>
-
-Use this operation to send a message as a reply to an existing message.
-
-Enter these parameters:
-
-* Select the **Credential to connect with** or create a new one.
-* **Resource**: Select **Message**.
-* **Operation**: Select **Reply**.
-* **Message ID**: Enter the ID of the message you want to reply to.
-* Select the **Email Type**. Choose from **Text** or **HTML**.
-* **Message**: Enter the email message body.
-
-### Reply options <a id="reply-options"></a>
-
-Use these options to further refine the node's behavior:
-
-* **Append n8n attribution**: By default, the node appends the statement `This email was sent automatically with n8n` to the end of the email. To remove this statement, turn this option off.
-* **Attachments**: Select **Add Attachment** to add an attachment. Enter the **Attachment Field Name (in Input)** to identify which field from the input node contains the attachment.
-  * For multiple properties, enter a comma-separated list.
-* **BCC**: Enter one or more email addresses for blind copy recipients. Separate multiple email addresses with a comma, for example `jay@gatsby.com, jon@smith.com`.
-* **CC**: Enter one or more email addresses for carbon copy recipients. Separate multiple email addresses with a comma, for example `jay@gatsby.com, jon@smith.com`.
-* **Sender Name**: Enter the name you want displayed in your recipients' email as the sender.
-* **Reply to Sender Only**: Choose whether to reply all (turned off) or reply to the sender only (turned on).
-
-Refer to the [Gmail API Method: users.messages.send](https://developers.google.com/gmail/api/reference/rest/v1/users.messages/send) documentation for more information.
-
-## Send a message <a id="send-a-message"></a>
-
-Use this operation to send a message.
-
-Enter these parameters:
-
-* Select the **Credential to connect with** or create a new one.
-* **Resource**: Select **Message**.
-* **Operation**: Select **Send**.
-* **To**: Enter the email address you want the email sent to.
-* **Subject**: Enter the subject line.
-* Select the **Email Type**. Choose from **Text** or **HTML**.
-* **Message**: Enter the email message body.
-
-### Send options <a id="send-options"></a>
-
-Use these options to further refine the node's behavior:
-
-* **Append n8n attribution**: By default, the node appends the statement `This email was sent automatically with n8n` to the end of the email. To remove this statement, turn this option off.
-* **Attachments**: Select **Add Attachment** to add an attachment. Enter the **Attachment Field Name (in Input)** to identify which field from the input node contains the attachment.
-  * For multiple properties, enter a comma-separated list.
-* **BCC**: Enter one or more email addresses for blind copy recipients. Separate multiple email addresses with a comma, for example `jay@gatsby.com, jon@smith.com`.
-* **CC**: Enter one or more email addresses for carbon copy recipients. Separate multiple email addresses with a comma, for example `jay@gatsby.com, jon@smith.com`.
-* **Sender Name**: Enter the name you want displayed in your recipients' email as the sender.
-* **Send Replies To**: Enter an email address to set as the reply to address.
-* **Reply to Sender Only**: Choose whether to reply all (turned off) or reply to the sender only (turned on).
-
-Refer to the [Gmail API Method: users.messages.send](https://developers.google.com/gmail/api/reference/rest/v1/users.messages/send) documentation for more information.
-
-## Send a message and wait for approval <a id="send-a-message-and-wait-for-approval"></a>
-
-Use this operation to send a message and wait for approval from the recipient before continuing the workflow execution.
+此操作用于立即并永久删除消息。
 
 :::note
-**Use Wait for complex approvals**
+**永久删除**
 
-The **Send and Wait for Approval** operation is well-suited for simple approval processes. For more complex approvals, consider using the [Wait node](/integrations/builtin/core-nodes/n8n-nodes-base-wait/).
+此操作无法撤销。需要可恢复的删除时，请改用 [Thread Trash 操作](/integrations/builtin/app-nodes/n8n-nodes-base-gmail/thread-operations/#trash-a-thread)。
 :::
 
-Enter these parameters:
+输入以下参数：
 
-* Select the **Credential to connect with** or create a new one.
-* **Resource**: Select **Message**.
-* **Operation**: Select **Send and Wait for Approval**.
-* **To**: Enter the email address you want the email sent to.
-* **Subject**: Enter the subject line.
-* **Message**: Enter the email message body.
+* 选择 **Credential to connect with** 或创建新凭据。
+* **Resource**：选择 **Message**。
+* **Operation**：选择 **Delete**。
+* **Message ID**：输入要删除的消息的 ID。
 
-### Send and wait for approval options <a id="send-and-wait-for-approval-options"></a>
+更多信息参见 [Gmail API Method: users.messages.delete](https://developers.google.com/gmail/api/reference/rest/v1/users.messages/delete) 文档。
 
-Use these options to further refine the node's behavior:
+## 获取消息 <a id="get-a-message"></a>
 
-* **Type of Approval**: Choose **Approve Only** (default) to include only an approval button or **Approve and Disapprove** to also include a disapproval option.
-* **Approve Button Label**: The label to use for the approval button (**Approve** by default).
-* **Approve Button Style**: Whether to style the approval button as a **Primary** (default) or **Secondary** button.
-* **Disapprove Button Label**: The label to use for the disapproval button (**Decline** by default). Only visible when you set **Type of Approval** to **Approve and Disapprove**.
-* **Disapprove Button Style**: Whether to style the disapproval button as a **Primary** or **Secondary** (default) button. Only visible when you set **Type of Approval** to **Approve and Disapprove**.
+此操作用于获取单条消息。
 
-Refer to the [Gmail API Method: users.messages.send](https://developers.google.com/gmail/api/reference/rest/v1/users.messages/send) documentation for more information.
+输入以下参数：
 
-## Common issues <a id="common-issues"></a>
+* 选择 **Credential to connect with** 或创建新凭据。
+* **Resource**：选择 **Message**。
+* **Operation**：选择 **Get**。
+* **Message ID**：输入要检索的消息的 ID。
+* **Simplify**：选择返回简化的响应（开启），还是原始数据（关闭）。默认开启。
+  * 这等同于把 API 调用的 `format` 设为 `metadata`，会返回邮件消息 ID、标签和邮件头，包括 From、To、CC、BCC 和 Subject。
 
-For common errors or issues and suggested resolution steps, refer to [Common Issues](/integrations/builtin/app-nodes/n8n-nodes-base-gmail/common-issues/).
+更多信息参见 [Gmail API Method: users.messages.get](https://developers.google.com/gmail/api/reference/rest/v1/users.messages/get) 文档。
 
+## 获取多条消息 <a id="get-many-messages"></a>
+
+此操作用于获取两条或更多消息。
+
+输入以下参数：
+
+* 选择 **Credential to connect with** 或创建新凭据。
+* **Resource**：选择 **Message**。
+* **Operation**：选择 **Get Many**。
+* **Return All**：选择节点返回全部消息（开启），还是只返回到设定上限为止（关闭）。
+* **Limit**：输入要返回的消息数上限。仅在关闭 **Return All** 时使用。
+* **Simplify**：选择返回简化的响应（开启），还是原始数据（关闭）。默认开启。
+  * 这等同于把 API 调用的 `format` 设为 `metadata`，会返回邮件消息 ID、标签和邮件头，包括 From、To、CC、BCC 和 Subject。
+
+### 获取多条消息的过滤条件 <a id="get-many-messages-filters"></a>
+
+使用这些过滤条件进一步细化节点行为：
+
+* **Include Spam and Trash**：选择节点是否获取 Spam 和 Trash 文件夹中的消息（开启）或不获取（关闭）。
+* **Label Names or IDs**：只返回带有所选标签的消息。选择要应用的标签名称，或输入表达式指定 ID。下拉列表会根据你选择的 **Credential** 自动填充。
+* **Search**：输入 Gmail 搜索过滤符（如 `from:`）来过滤返回的消息。更多信息参见 [Refine searches in Gmail](https://support.google.com/mail/answer/7190?hl=en)。
+* **Read Status**：选择接收 **Unread and read emails**、**Unread emails only**（默认）还是 **Read emails only**。
+* **Received After**：只返回在指定日期和时间之后收到的邮件。使用日期选择器选择日期和时间，或输入表达式把日期设为 ISO 格式的字符串或毫秒时间戳。关于字符串格式的更多信息，参见 [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601)。
+* **Received Before**：只返回在指定日期和时间之前收到的邮件。使用日期选择器选择日期和时间，或输入表达式把日期设为 ISO 格式的字符串或毫秒时间戳。关于字符串格式的更多信息，参见 [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601)。
+* **Sender**：输入邮箱地址或发件人名称的一部分，只返回该发件人的消息。
+
+更多信息参见 [Gmail API Method: users.messages.list](https://developers.google.com/gmail/api/reference/rest/v1/users.messages/list) 文档。
+
+## 标记为已读 <a id="mark-as-read"></a>
+
+此操作用于把消息标记为已读。
+
+输入以下参数：
+
+* 选择 **Credential to connect with** 或创建新凭据。
+* **Resource**：选择 **Message**。
+* **Operation**：选择 **Mark as Read**。
+* **Message ID**：输入要标记为已读的消息的 ID。
+
+更多信息参见 [Gmail API Method: users.messages.modify](https://developers.google.com/gmail/api/reference/rest/v1/users.messages/modify) 文档。
+
+## 标记为未读 <a id="mark-as-unread"></a>
+
+此操作用于把消息标记为未读。
+
+输入以下参数：
+
+* 选择 **Credential to connect with** 或创建新凭据。
+* **Resource**：选择 **Message**。
+* **Operation**：选择 **Mark as Unread**。
+* **Message ID**：输入要标记为未读的消息的 ID。
+
+更多信息参见 [Gmail API Method: users.messages.modify](https://developers.google.com/gmail/api/reference/rest/v1/users.messages/modify) 文档。
+
+## 从消息中移除标签 <a id="remove-label-from-a-message"></a>
+
+此操作用于从消息中移除一个或多个标签。
+
+输入以下参数：
+
+* 选择 **Credential to connect with** 或创建新凭据。
+* **Resource**：选择 **Message**。
+* **Operation**：选择 **Remove Label**。
+* **Message ID**：输入要移除标签的消息的 ID。
+* **Label Names or IDs**：选择要移除的标签名称，或输入表达式指定 ID。下拉列表会根据你选择的 **Credential** 自动填充。
+
+更多信息参见 [Gmail API Method: users.messages.modify](https://developers.google.com/gmail/api/reference/rest/v1/users.messages/modify) 文档。
+
+## 回复消息 <a id="reply-to-a-message"></a>
+
+此操作用于把一条消息作为对现有消息的回复发送。
+
+输入以下参数：
+
+* 选择 **Credential to connect with** 或创建新凭据。
+* **Resource**：选择 **Message**。
+* **Operation**：选择 **Reply**。
+* **Message ID**：输入要回复的消息的 ID。
+* 选择 **Email Type**。从 **Text** 或 **HTML** 中选择。
+* **Message**：输入邮件正文。
+
+### 回复选项 <a id="reply-options"></a>
+
+使用这些选项进一步细化节点行为：
+
+* **Append n8n attribution**：默认情况下，节点会在邮件末尾附加语句 `This email was sent automatically with n8n`。要移除该语句，关闭此选项。
+* **Attachments**：选择 **Add Attachment** 添加附件。输入 **Attachment Field Name (in Input)**，指明输入节点的哪个字段包含附件。
+  * 如有多个属性，输入逗号分隔的列表。
+* **BCC**：输入一个或多个密送收件人的邮箱地址。多个地址用逗号分隔，例如 `jay@gatsby.com, jon@smith.com`。
+* **CC**：输入一个或多个抄送收件人的邮箱地址。多个地址用逗号分隔，例如 `jay@gatsby.com, jon@smith.com`。
+* **Sender Name**：输入在收件人邮件中显示的发件人名称。
+* **Reply to Sender Only**：选择全部回复（关闭），还是只回复发件人（开启）。
+
+更多信息参见 [Gmail API Method: users.messages.send](https://developers.google.com/gmail/api/reference/rest/v1/users.messages/send) 文档。
+
+## 发送消息 <a id="send-a-message"></a>
+
+此操作用于发送消息。
+
+输入以下参数：
+
+* 选择 **Credential to connect with** 或创建新凭据。
+* **Resource**：选择 **Message**。
+* **Operation**：选择 **Send**。
+* **To**：输入要接收邮件的邮箱地址。
+* **Subject**：输入主题行。
+* 选择 **Email Type**。从 **Text** 或 **HTML** 中选择。
+* **Message**：输入邮件正文。
+
+### 发送选项 <a id="send-options"></a>
+
+使用这些选项进一步细化节点行为：
+
+* **Append n8n attribution**：默认情况下，节点会在邮件末尾附加语句 `This email was sent automatically with n8n`。要移除该语句，关闭此选项。
+* **Attachments**：选择 **Add Attachment** 添加附件。输入 **Attachment Field Name (in Input)**，指明输入节点的哪个字段包含附件。
+  * 如有多个属性，输入逗号分隔的列表。
+* **BCC**：输入一个或多个密送收件人的邮箱地址。多个地址用逗号分隔，例如 `jay@gatsby.com, jon@smith.com`。
+* **CC**：输入一个或多个抄送收件人的邮箱地址。多个地址用逗号分隔，例如 `jay@gatsby.com, jon@smith.com`。
+* **Sender Name**：输入在收件人邮件中显示的发件人名称。
+* **Send Replies To**：输入一个邮箱地址作为回复地址。
+* **Reply to Sender Only**：选择全部回复（关闭），还是只回复发件人（开启）。
+
+更多信息参见 [Gmail API Method: users.messages.send](https://developers.google.com/gmail/api/reference/rest/v1/users.messages/send) 文档。
+
+## 发送消息并等待批准 <a id="send-a-message-and-wait-for-approval"></a>
+
+此操作用于发送一条消息，并等待收件人批准后再继续工作流的执行。
+
+:::note
+**复杂审批请使用 Wait**
+
+**Send and Wait for Approval** 操作非常适合简单的审批流程。对于更复杂的审批，可以考虑使用 [Wait 节点](/integrations/builtin/core-nodes/n8n-nodes-base-wait/)。
+:::
+
+输入以下参数：
+
+* 选择 **Credential to connect with** 或创建新凭据。
+* **Resource**：选择 **Message**。
+* **Operation**：选择 **Send and Wait for Approval**。
+* **To**：输入要接收邮件的邮箱地址。
+* **Subject**：输入主题行。
+* **Message**：输入邮件正文。
+
+### 发送并等待批准选项 <a id="send-and-wait-for-approval-options"></a>
+
+使用这些选项进一步细化节点行为：
+
+* **Type of Approval**：选择 **Approve Only**（默认），只包含一个批准按钮；或选择 **Approve and Disapprove**，同时包含不批准选项。
+* **Approve Button Label**：批准按钮使用的文字（默认为 **Approve**）。
+* **Approve Button Style**：批准按钮的样式是 **Primary**（默认）还是 **Secondary**。
+* **Disapprove Button Label**：不批准按钮使用的文字（默认为 **Decline**）。仅当把 **Type of Approval** 设为 **Approve and Disapprove** 时可见。
+* **Disapprove Button Style**：不批准按钮的样式是 **Primary** 还是 **Secondary**（默认）。仅当把 **Type of Approval** 设为 **Approve and Disapprove** 时可见。
+
+更多信息参见 [Gmail API Method: users.messages.send](https://developers.google.com/gmail/api/reference/rest/v1/users.messages/send) 文档。
+
+## 常见问题 <a id="common-issues"></a>
+
+常见错误、问题与建议的解决步骤，参见[常见问题](/integrations/builtin/app-nodes/n8n-nodes-base-gmail/common-issues/)。

@@ -3,54 +3,53 @@ title: "Google Sheets"
 ---
 
 
-Documentation for the Google Sheets node in n8n. Includes details of operations and configuration, and links to examples and credentials information.
+n8n 中 Google Sheets 节点的文档。包含操作与配置的详细信息，并提供示例与凭据信息的链接。
 
-Use the Google Sheets node to automate work in Google Sheets, and integrate Google Sheets with other applications. n8n has built-in support for a wide range of Google Sheets features, including creating, updating, deleting, appending, removing and getting documents.
+用 Google Sheets 节点自动化 Google Sheets 中的工作，并把 Google Sheets 与其他应用集成。n8n 内置支持丰富的 Google Sheets 功能，包括创建、更新、删除、追加、移除和获取文档。
 
-On this page, you'll find a list of operations the Google Sheets node supports and links to more resources.
+本页列出 Google Sheets 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [Google Sheets credentials](/integrations/builtin/credentials/google/) for guidance on setting up authentication.
+身份验证的设置指引参见 [Google Sheets 凭据](/integrations/builtin/credentials/google/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * **Document**
-  * [**Create**](/integrations/builtin/app-nodes/n8n-nodes-base-googlesheets/document-operations/#create-a-spreadsheet) a spreadsheet.
-  * [**Delete**](/integrations/builtin/app-nodes/n8n-nodes-base-googlesheets/document-operations/#delete-a-spreadsheet) a spreadsheet.
+  * [**Create**](/integrations/builtin/app-nodes/n8n-nodes-base-googlesheets/document-operations/#create-a-spreadsheet)：创建电子表格。
+  * [**Delete**](/integrations/builtin/app-nodes/n8n-nodes-base-googlesheets/document-operations/#delete-a-spreadsheet)：删除电子表格。
 * **Sheet Within Document**
-  * [**Append or Update Row**](/integrations/builtin/app-nodes/n8n-nodes-base-googlesheets/sheet-operations/#append-or-update-row): Append a new row, or update the current one if it already exists.
-  * [**Append Row**](/integrations/builtin/app-nodes/n8n-nodes-base-googlesheets/sheet-operations/#append-row): Create a new row.
-  * [**Clear**](/integrations/builtin/app-nodes/n8n-nodes-base-googlesheets/sheet-operations/#clear-a-sheet) all data from a sheet.
-  * [**Create**](/integrations/builtin/app-nodes/n8n-nodes-base-googlesheets/sheet-operations/#create-a-new-sheet) a new sheet.
-  * [**Delete**](/integrations/builtin/app-nodes/n8n-nodes-base-googlesheets/sheet-operations/#delete-a-sheet) a sheet.
-  * [**Delete Rows or Columns**](/integrations/builtin/app-nodes/n8n-nodes-base-googlesheets/sheet-operations/#delete-rows-or-columns): Delete columns and rows from a sheet.
-  * [**Get Row(s)**](/integrations/builtin/app-nodes/n8n-nodes-base-googlesheets/sheet-operations/#get-rows): Read all rows in a sheet.
-  * [**Update Row**](/integrations/builtin/app-nodes/n8n-nodes-base-googlesheets/sheet-operations/#update-row): Update a row in a sheet.
+  * [**Append or Update Row**](/integrations/builtin/app-nodes/n8n-nodes-base-googlesheets/sheet-operations/#append-or-update-row)：追加新行；如果已存在则更新当前行。
+  * [**Append Row**](/integrations/builtin/app-nodes/n8n-nodes-base-googlesheets/sheet-operations/#append-row)：创建新行。
+  * [**Clear**](/integrations/builtin/app-nodes/n8n-nodes-base-googlesheets/sheet-operations/#clear-a-sheet)：清空工作表中的所有数据。
+  * [**Create**](/integrations/builtin/app-nodes/n8n-nodes-base-googlesheets/sheet-operations/#create-a-new-sheet)：创建新工作表。
+  * [**Delete**](/integrations/builtin/app-nodes/n8n-nodes-base-googlesheets/sheet-operations/#delete-a-sheet)：删除工作表。
+  * [**Delete Rows or Columns**](/integrations/builtin/app-nodes/n8n-nodes-base-googlesheets/sheet-operations/#delete-rows-or-columns)：从工作表中删除行和列。
+  * [**Get Row(s)**](/integrations/builtin/app-nodes/n8n-nodes-base-googlesheets/sheet-operations/#get-rows)：读取工作表中的所有行。
+  * [**Update Row**](/integrations/builtin/app-nodes/n8n-nodes-base-googlesheets/sheet-operations/#update-row)：更新工作表中的一行。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Google Sheets integration templates](https://n8n.io/integrations/google-sheets) or [search all templates](https://n8n.io/workflows/)
+[浏览 Google Sheets 的集成模板](https://n8n.io/integrations/google-sheets)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Google Sheet's API documentation](https://developers.google.com/sheets/api) for more information about the service.
+更多关于该服务的信息，参见 [Google Sheets 的 API 文档](https://developers.google.com/sheets/api)。
 
-## Common issues <a id="common-issues"></a>
+## 常见问题 <a id="common-issues"></a>
 
-For common questions or issues and suggested solutions, refer to [Common issues](/integrations/builtin/app-nodes/n8n-nodes-base-googlesheets/common-issues/).
+常见疑问、问题与建议的解决方法，参见[常见问题](/integrations/builtin/app-nodes/n8n-nodes-base-googlesheets/common-issues/)。
 
-### What to do if your operation isn't supported <a id="what-to-do-if-your-operation-isnt-supported"></a>
+### 操作不受支持时怎么办 <a id="what-to-do-if-your-operation-isnt-supported"></a>
 
-If this node doesn't support the operation you want to do, you can use the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to call the service's API.
+如果此节点不支持你想执行的操作，可以使用 [HTTP Request 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)调用该服务的 API。
 
-You can use the credential you created for this service in the HTTP Request node:
+你可以在 HTTP Request 节点中使用为该服务创建的凭据：
 
-1. In the HTTP Request node, select **Authentication** > **Predefined Credential Type**.
-2. Select the service you want to connect to.
-3. Select your credential.
+1. 在 HTTP Request 节点中，选择 **Authentication** > **Predefined Credential Type**。
+2. 选择你要连接的服务。
+3. 选择你的凭据。
 
-Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) for more information.
-
+更多信息参见[自定义 API 操作](/integrations/builtin/custom-api-actions-for-existing-nodes/)。

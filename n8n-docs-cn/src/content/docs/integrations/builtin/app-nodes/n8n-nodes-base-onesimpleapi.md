@@ -3,19 +3,19 @@ title: "One Simple API"
 ---
 
 
-Learn how to use the One Simple API node in n8n. Follow technical documentation to integrate One Simple API node into your workflows.
+了解如何在 n8n 中使用 One Simple API 节点。参考技术文档，把 One Simple API 节点集成到你的工作流中。
 
-Use the One Simple API node to automate work in One Simple API, and integrate One Simple API with other applications. n8n has built-in support for a wide range of One Simple API features, including getting profiles, retrieving information, and generating utilities.
+用 One Simple API 节点自动化 One Simple API 中的工作，并把 One Simple API 与其他应用集成。n8n 内置支持丰富的 One Simple API 功能，包括获取个人资料、检索信息和生成实用工具。
 
-On this page, you'll find a list of operations the One Simple API node supports and links to more resources.
+本页列出 One Simple API 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [One Simple API credentials](/integrations/builtin/credentials/onesimpleapi/) for guidance on setting up authentication.
+身份验证的设置指引参见 [One Simple API 凭据](/integrations/builtin/credentials/onesimpleapi/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Information
   * Convert a value between currencies
@@ -32,11 +32,10 @@ Refer to [One Simple API credentials](/integrations/builtin/credentials/onesimpl
   * Get SEO information from website
   * Create a screenshot from a webpage
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse One Simple API node documentation integration templates](https://n8n.io/integrations/one-simple-api) or [search all templates](https://n8n.io/workflows/)
+[浏览 One Simple API 节点的集成模板](https://n8n.io/integrations/one-simple-api)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [One Simple API's documentation](https://onesimpleapi.com/docs) for more information about the service.
-
+更多关于该服务的信息，参见 [One Simple API 的文档](https://onesimpleapi.com/docs)。

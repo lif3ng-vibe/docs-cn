@@ -3,71 +3,70 @@ title: "Microsoft Excel (SharePoint)"
 ---
 
 
-Learn how to use the Microsoft Excel (SharePoint) node in n8n. Follow technical documentation to integrate Microsoft Excel (SharePoint) node into your workflows.
+了解如何在 n8n 中使用 Microsoft Excel (SharePoint) 节点。参考技术文档，把 Microsoft Excel (SharePoint) 节点集成到你的工作流中。
 
-Use the Microsoft Excel (SharePoint) node to read and write Excel workbooks stored in SharePoint document libraries, including workbooks shared through Microsoft Teams sites.
+用 Microsoft Excel (SharePoint) 节点读写存储在 SharePoint 文档库中的 Excel 工作簿，包括通过 Microsoft Teams 站点共享的工作簿。
 
-On this page, you'll find a list of operations the Microsoft Excel (SharePoint) node supports, guidance on choosing a workbook, and links to more resources.
+本页列出 Microsoft Excel (SharePoint) 节点支持的操作、选择工作簿的指引，以及更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-The node offers two ways to sign in, chosen with the **Authentication** dropdown:
+此节点通过 **Authentication** 下拉框选择两种登录方式之一：
 
-* **Microsoft OAuth2 (Graph)**: sign in as a person with the generic [Microsoft OAuth2 credential](/integrations/builtin/credentials/microsoft/). Enter the scopes the node needs in the credential's **Scope** field: `Sites.Read.All` to browse and read, `Sites.ReadWrite.All` to write. Include `openid offline_access` so the credential can refresh its tokens. For example, to perform all of the node's operations: `openid offline_access Sites.ReadWrite.All`.
-* **Microsoft Entra Service Principal (App-Only)**: sign in as an app, for unattended workflows where no user is present, with the [Microsoft Entra Service Principal credential](/integrations/builtin/credentials/microsoftentraserviceprincipal/). Grant the app registration `Sites.Read.All` to read and `Sites.ReadWrite.All` to write, with admin consent. To limit the app to specific sites, grant `Sites.Selected` for each site instead.
+* **Microsoft OAuth2 (Graph)**：以个人身份登录，使用通用的 [Microsoft OAuth2 凭据](/integrations/builtin/credentials/microsoft/)。在凭据的 **Scope** 字段中填入节点需要的 scope：浏览和读取用 `Sites.Read.All`，写入用 `Sites.ReadWrite.All`。还要包含 `openid offline_access`，凭据才能刷新 token。例如，要执行此节点的全部操作，可填写：`openid offline_access Sites.ReadWrite.All`。
+* **Microsoft Entra Service Principal (App-Only)**：以应用身份登录，适用于没有用户在场的无人值守工作流，使用 [Microsoft Entra Service Principal 凭据](/integrations/builtin/credentials/microsoftentraserviceprincipal/)。为应用注册授予 `Sites.Read.All`（读取）和 `Sites.ReadWrite.All`（写入）权限，并取得管理员同意。如果只想让应用访问特定站点，可以改为对每个站点授予 `Sites.Selected`。
 
-These are the only credentials the node accepts. The node-specific **Microsoft Excel** and **Microsoft SharePoint** credentials don't work with it: the Excel credential doesn't include the SharePoint (`Sites.*`) scopes, and the SharePoint credential issues tokens for the SharePoint REST API rather than for Microsoft Graph, which this node uses.
+此节点只接受以上两种凭据。节点专用的 **Microsoft Excel** 和 **Microsoft SharePoint** 凭据都无法用于它：Excel 凭据不包含 SharePoint（`Sites.*`）scope，而 SharePoint 凭据签发的是面向 SharePoint REST API 的 token，不是此节点所用的 Microsoft Graph token。
 :::
 
-## Which Excel node should I use?
+## 该用哪个 Excel 节点？
 
-n8n has two Excel nodes:
+n8n 有两个 Excel 节点：
 
-* **Microsoft Excel (OneDrive)**: for workbooks stored in a personal or business OneDrive.
-* **Microsoft Excel (SharePoint)** (this node): for workbooks stored in SharePoint document libraries, including files that live behind a Teams site. This node also supports app-only sign in, so it suits unattended workflows.
+* **Microsoft Excel (OneDrive)**：用于存储在个人或企业 OneDrive 中的工作簿。
+* **Microsoft Excel (SharePoint)**（本节点）：用于存储在 SharePoint 文档库中的工作簿，包括位于 Teams 站点后面的文件。此节点还支持应用级登录，因此适合无人值守的工作流。
 
-If someone shared a workbook link with you and the link points at a SharePoint site, this is the node to use.
+如果有人把工作簿链接分享给你，且链接指向 SharePoint 站点，就用这个节点。
 
-## Choosing a workbook
+## 选择工作簿
 
-There are three ways to point the node at a workbook:
+让节点指向某个工作簿有三种方式：
 
-* **Paste the workbook's address** (the default): copy the link from SharePoint or Excel (**Share** > **Copy link**) and paste it into the **Workbook** field. The link straight from the copy button works as-is, and you don't need to choose a site or library first.
-* **Pick from a list**: choose the **Site** and **Document Library**, then search for the workbook by name.
-* **By ID**: paste the workbook's ID directly.
+* **粘贴工作簿地址**（默认）：从 SharePoint 或 Excel 复制链接（**Share** > **Copy link**），粘贴到 **Workbook** 字段。直接从复制按钮得到的链接无需修改即可使用，你也不需要先选择站点或文档库。
+* **从列表中选择**：先选择 **Site** 和 **Document Library**，再按名称搜索工作簿。
+* **按 ID**：直接粘贴工作簿的 ID。
 
-## Operations
+## 操作
 
-* **Sheet**:
-  * Append: append rows to the end of a sheet.
-  * Append or Update: append a new row or update the current one if it already exists.
-  * Clear: clear a sheet or a range.
-  * Delete: delete a sheet.
-  * Get Many: retrieve a list of the workbook's sheets.
-  * Get Rows: read rows from a range or the used range of a sheet.
-  * Update: update rows matched by a column value.
-* **Table**:
-  * Append: append rows to the end of a table.
-  * Convert to Range: convert a table to a plain range of cells.
-  * Create: create a table from a range of cells.
-  * Delete: delete a table.
-  * Get Columns: retrieve a list of the table's columns.
-  * Get Many: retrieve a list of the workbook's tables.
-  * Get Rows: retrieve a list of the table's rows.
-  * Lookup: look for a specific column value and then return the matching row.
-* **Workbook**:
-  * Add Sheet: add a new sheet to the workbook.
-  * Delete: delete a workbook.
-  * Get Many: retrieve a list of the document library's workbooks.
+* **Sheet**：
+  * Append：把行追加到工作表末尾。
+  * Append or Update：追加新行；如果已存在则更新当前行。
+  * Clear：清空工作表或某个范围。
+  * Delete：删除工作表。
+  * Get Many：获取工作簿的工作表列表。
+  * Get Rows：从某个范围或工作表已用范围中读取行。
+  * Update：更新按列值匹配到的行。
+* **Table**：
+  * Append：把行追加到表末尾。
+  * Convert to Range：把表转换为普通的单元格区域。
+  * Create：从单元格区域创建表。
+  * Delete：删除表。
+  * Get Columns：获取表的列列表。
+  * Get Many：获取工作簿的表列表。
+  * Get Rows：获取表的行列表。
+  * Lookup：查找特定列值并返回匹配的行。
+* **Workbook**：
+  * Add Sheet：向工作簿添加新工作表。
+  * Delete：删除工作簿。
+  * Get Many：获取文档库中的工作簿列表。
 
-More operations are on the way. This page is updated as they ship.
+更多操作还在开发中，上线后本页会随之更新。
 
-## Templates and examples
+## 模板与示例
 
-[Search all templates](https://n8n.io/workflows/) for examples using this node.
+[搜索全部模板](https://n8n.io/workflows/)，查找使用此节点的示例。
 
-## Related resources
+## 相关资源
 
-Refer to [Microsoft's Excel Graph API documentation](https://learn.microsoft.com/en-us/graph/api/resources/excel) for more information about the service.
-
+更多关于该服务的信息，参见 [Microsoft 的 Excel Graph API 文档](https://learn.microsoft.com/en-us/graph/api/resources/excel)。

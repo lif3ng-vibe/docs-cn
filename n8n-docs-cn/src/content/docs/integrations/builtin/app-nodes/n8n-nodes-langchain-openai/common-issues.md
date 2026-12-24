@@ -3,17 +3,17 @@ title: "Common issues"
 ---
 
 
-Documentation for common issues and questions in the OpenAI node in n8n, a workflow automation platform. Includes details of the issue and suggested solutions.
+自动化工作流平台 n8n 中 OpenAI 节点的常见问题与疑问文档。包含问题的详细信息与建议的解决方案。
 
-Here are some common errors and issues with the [OpenAI node](/integrations/builtin/app-nodes/n8n-nodes-langchain-openai/) and steps to resolve or troubleshoot them.
+以下是 [OpenAI 节点](/integrations/builtin/app-nodes/n8n-nodes-langchain-openai/)的一些常见错误与问题，以及解决或排查步骤。
 
 ### The service is receiving too many requests from you <a id="the-service-is-receiving-too-many-requests-from-you"></a>
 
-This error displays when you've exceeded [OpenAI's rate limits](https://platform.openai.com/docs/guides/rate-limits).
+当你超出 [OpenAI 的速率限制](https://platform.openai.com/docs/guides/rate-limits)时，会显示这个错误。
 
-There are two ways to work around this issue:
+有两种办法可以绕过这个问题：
 
-1. Split your data up into smaller chunks using the [Loop Over Items](/integrations/builtin/core-nodes/n8n-nodes-base-splitinbatches/) node and add a [Wait](/integrations/builtin/core-nodes/n8n-nodes-base-wait/) node at the end for a time amount that will help. Copy the code below and paste it into a workflow to use as a template.
+1. 用 [Loop Over Items](/integrations/builtin/core-nodes/n8n-nodes-base-splitinbatches/) 节点把数据拆分成更小的块，并在末尾加一个 [Wait](/integrations/builtin/core-nodes/n8n-nodes-base-wait/) 节点，设置一段有帮助的等待时间。复制下面的代码并粘贴到工作流中作为模板使用。
 
    ```
    {
@@ -123,61 +123,60 @@ There are two ways to work around this issue:
        "pinData": {}
    }
    ```
-2. Use the [HTTP Request](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) node with the built-in batch-limit option against the [OpenAI API](https://platform.openai.com/docs/quickstart) instead of using the OpenAI node.
+2. 不用 OpenAI 节点，改用 [HTTP Request](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) 节点配合内置的批量限制选项来调用 [OpenAI API](https://platform.openai.com/docs/quickstart)。
 
 ### Insufficient quota <a id="insufficient-quota"></a>
 
 :::note
-**Quota issues**
+**配额问题**
 
-There are a number of OpenAI issues surrounding quotas, including failures when quotas have been recently topped up. To avoid these issues, ensure that there is credit in the account and issue a new API key from the [API keys screen](https://platform.openai.com/settings/organization/api-keys).
+OpenAI 围绕配额有不少已知问题，包括刚充值后仍然失败。要避免这些问题，请确保账户中有余额，并在 [API keys screen](https://platform.openai.com/settings/organization/api-keys) 上签发一个新的 API key。
 :::
 
-This error displays when your OpenAI account doesn't have enough credits or capacity to fulfill your request. This may mean that your OpenAI trial period has ended, that your account needs more credit, or that you've gone over a usage limit.
+当你的 OpenAI 账户没有足够的余额或容量来满足请求时，会显示这个错误。这可能意味着你的 OpenAI 试用期已结束、账户需要更多余额，或者你已超出某个用量限制。
 
-To troubleshoot this error, on your [OpenAI settings](https://platform.openai.com/settings/organization/billing/overview) page:
+要排查这个错误，在你的 [OpenAI 设置](https://platform.openai.com/settings/organization/billing/overview)页面上：
 
-* Select the correct organization for your API key in the first selector in the upper-left corner.
-* Select the correct project for your API key in the second selector in the upper-left corner.
-* Check the organization-level [billing overview](https://platform.openai.com/settings/organization/billing/overview) page to ensure that the organization has enough credit. Double-check that you select the correct organization for this page.
-* Check the organization-level [usage limits](https://platform.openai.com/settings/organization/limits) page. Double-check that you select the correct organization for this page and scroll to the **Usage limits** section to verify that you haven't exceeded your organization's usage limits.
-* Check your OpenAI project's usage limits. Double-check that you select the correct project in the second selector in the upper-left corner. Select **Project** > **Limits** to view or change the project limits.
-* Check that the [OpenAI API](https://status.openai.com/) is operating as expected.
+* 在左上角第一个选择器中为你的 API key 选择正确的组织。
+* 在左上角第二个选择器中为你的 API key 选择正确的项目。
+* 检查组织级别的[账单概览](https://platform.openai.com/settings/organization/billing/overview)页面，确保组织有足够余额。再次确认你在这个页面上选择的是正确的组织。
+* 检查组织级别的[用量限制](https://platform.openai.com/settings/organization/limits)页面。再次确认你在这个页面上选择的是正确的组织，并滚动到 **Usage limits** 部分，确认你没有超出组织的用量限制。
+* 检查你的 OpenAI 项目的用量限制。再次确认你在左上角第二个选择器中选择了正确的项目。选择 **Project** > **Limits** 来查看或更改项目限制。
+* 检查 [OpenAI API](https://status.openai.com/) 是否运行正常。
 
 :::note
-**Balance waiting period**
+**余额等待期**
 
-After topping up your balance, there may be a delay before your OpenAI account reflects the new balance.
+充值后，OpenAI 账户反映新余额之前可能会有延迟。
 :::
 
-In n8n:
+在 n8n 中：
 
-* check that the [OpenAI credentials](/integrations/builtin/credentials/openai/) use a valid [OpenAI API key](https://platform.openai.com/api-keys) for the account you've added money to
-* ensure that you connect the [OpenAI node](/integrations/builtin/app-nodes/n8n-nodes-langchain-openai/) to the correct [OpenAI credentials](/integrations/builtin/credentials/openai/)
+* 检查 [OpenAI 凭据](/integrations/builtin/credentials/openai/)是否对你已充值的账户使用了有效的 [OpenAI API key](https://platform.openai.com/api-keys)
+* 确保你把 [OpenAI 节点](/integrations/builtin/app-nodes/n8n-nodes-langchain-openai/)连接到正确的 [OpenAI 凭据](/integrations/builtin/credentials/openai/)
 
-If you find yourself frequently running out of account credits, consider turning on auto recharge in your [OpenAI billing settings](https://platform.openai.com/settings/organization/billing/overview) to automatically reload your account with credits when your balance reaches $0.
+如果你经常用尽账户余额，可以考虑在 [OpenAI 账单设置](https://platform.openai.com/settings/organization/billing/overview)中开启自动充值，当余额达到 $0 时自动为账户补充额度。
 
 ### Bad request - please check your parameters <a id="bad-request-please-check-your-parameters"></a>
 
-This error displays when the request results in an error but n8n wasn't able to interpret the error message from OpenAI.
+当请求出错但 n8n 无法解析 OpenAI 返回的错误信息时，会显示这个错误。
 
-To begin troubleshooting, try running the same operation using the [HTTP Request](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) node, which should provide a more detailed error message.
+排查时，可以先用 [HTTP Request](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) 节点运行同样的操作，它通常会给出更详细的错误信息。
 
 ### Referenced node is unexecuted <a id="referenced-node-is-unexecuted"></a>
 
-This error displays when a previous node in the workflow hasn't executed and isn't providing output that this node needs as input.
+当工作流中的前序节点尚未执行、没有提供本节点需要的输入时，会显示这个错误。
 
-The full text of this error will tell you the exact node that isn't executing in this format:
+这个错误的完整文本会以下面的格式告诉你具体是哪个节点没有执行：
 
 ```
 An expression references the node '<node-name>', but it hasn’t been executed yet. Either change the expression, or re-wire your workflow to make sure that node executes first.
 ```
 
-To begin troubleshooting, test the workflow up to the named node.
+排查时，先测试工作流到被点名的那个节点为止。
 
-For nodes that call JavaScript or other custom code, determine if a node has executed before trying to use the value by calling:
+对于调用 JavaScript 或其他自定义代码的节点，可以在使用值之前先通过下面的调用判断节点是否已执行：
 
 ```js
 $("<node-name>").isExecuted
 ```
-

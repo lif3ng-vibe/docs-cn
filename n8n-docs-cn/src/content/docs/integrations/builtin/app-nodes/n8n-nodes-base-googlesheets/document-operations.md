@@ -1,53 +1,52 @@
 ---
-title: "Document operations"
+title: "Document 操作"
 ---
 
 
-Documentation for the Document operations in Google Sheets node in n8n, a workflow automation platform. Includes details of operations and configuration, and links to examples and credentials informat
+自动化工作流平台 n8n 中 Google Sheets 节点 Document 操作的文档。包含操作与配置的详细信息，并提供示例与凭据信息的链接。
 
-Use this operation to create or delete a Google spreadsheet from Google Sheets. Refer to [Google Sheets](/integrations/builtin/app-nodes/n8n-nodes-base-googlesheets/) for more information on the Google Sheets node itself.
+此操作用于通过 Google Sheets 创建或删除 Google 电子表格。Google Sheets 节点本身的更多信息参见 [Google Sheets](/integrations/builtin/app-nodes/n8n-nodes-base-googlesheets/)。
 
 :::note
-**This node can be used as an AI tool**
+**此节点可用作 AI 工具**
 
-This node can be used to enhance the capabilities of an AI agent. When used in this way, many parameters can be set automatically, or with information directed by AI - find out more in the [AI tool parameters documentation](/build/integrate-ai/ai-examples/use-ai-for-parameters/).
+此节点可用于增强 AI 智能体的能力。以这种方式使用时，许多参数可以自动设置，或根据 AI 提供的信息设置——更多信息参见 [AI 工具参数文档](/build/integrate-ai/ai-examples/use-ai-for-parameters/)。
 :::
 
-## Create a spreadsheet <a id="create-a-spreadsheet"></a>
+## 创建电子表格 <a id="create-a-spreadsheet"></a>
 
-Use this operation to create a new spreadsheet.
+此操作用于创建新的电子表格。
 
-Enter these parameters:
+输入以下参数：
 
-* **Credential to connect with**: Create or select an existing [Google Sheets credentials](/integrations/builtin/credentials/google/).
-* **Resource**: Select **Document**.
-* **Operation**: Select **Create**.
-* **Title**: Enter the title of the new spreadsheet you want to create.
-* **Sheets**: Add the **Title(s)** of the sheet(s) you want to create within the spreadsheet.
+* **Credential to connect with**：创建或选择已有的 [Google Sheets 凭据](/integrations/builtin/credentials/google/)。
+* **Resource**：选择 **Document**。
+* **Operation**：选择 **Create**。
+* **Title**：输入要创建的新电子表格的标题。
+* **Sheets**：添加要在电子表格中创建的工作表 **Title(s)**。
 
-### Options <a id="options"></a>
+### 选项 <a id="options"></a>
 
-* **Locale**: Enter the locale of the spreadsheet. This affects formatting details such as functions, dates, and currency. Use one of the following formats:
-  * `en` (639-1)
-  * `fil` (639-2 if no 639-1 format exists)
-  * `en_US` (combination of ISO language and country).
-  * Refer to [List of ISO 639 language codes](https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes) and [List of ISO 3166 country codes](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes) for language and country codes. Note that Google doesn't support all locales/languages.
-* **Recalculation Interval**: Enter the desired recalculation interval for the spreadsheet functions. This affects how often `NOW`, `TODAY`, `RAND`, and `RANDBETWEEN` are updated. Select **On Change** for recalculating whenever there is a change in the spreadsheet, **Minute** for recalculating every minute, or **Hour** for recalculating every hour. Refer to [Set a spreadsheet’s location & calculation settings](https://support.google.com/docs/answer/58515) for more information about these options.
+* **Locale**：输入电子表格的区域设置。这会影响格式细节，例如函数、日期和货币。使用以下格式之一：
+  * `en`（639-1）
+  * `fil`（不存在 639-1 格式时用 639-2）
+  * `en_US`（ISO 语言与国家的组合）。
+  * 语言与国家代码参见 [ISO 639 语言代码列表](https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes)和 [ISO 3166 国家代码列表](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes)。注意 Google 并不支持所有区域设置/语言。
+* **Recalculation Interval**：输入电子表格函数所需的重算间隔。这会影响 `NOW`、`TODAY`、`RAND` 和 `RANDBETWEEN` 的更新频率。选择 **On Change** 表示电子表格一旦有变化就重算，**Minute** 表示每分钟重算，**Hour** 表示每小时重算。关于这些选项的更多信息，参见 [Set a spreadsheet's location & calculation settings](https://support.google.com/docs/answer/58515)。
 
-Refer to the [Method: spreadsheets.create | Google Sheets](https://developers.google.com/sheets/api/reference/rest/v4/spreadsheets/create) API documentation for more information.
+更多信息参见 [Method: spreadsheets.create | Google Sheets](https://developers.google.com/sheets/api/reference/rest/v4/spreadsheets/create) API 文档。
 
-## Delete a spreadsheet <a id="delete-a-spreadsheet"></a>
+## 删除电子表格 <a id="delete-a-spreadsheet"></a>
 
-Use this operation to delete an existing spreadsheet.
+此操作用于删除已有的电子表格。
 
-Enter these parameters:
+输入以下参数：
 
-* **Credential to connect with**: Create or select an existing [Google Sheets credentials](/integrations/builtin/credentials/google/).
-* **Resource**: Select **Document**.
-* **Operation**: Select **Delete**.
-* **Document**: Choose a spreadsheet you want to delete.
-  * Select **From list** to choose the title from the dropdown list, **By URL** to enter the url of the spreadsheet, or **By ID** to enter the `spreadsheetId`.
-  * You can find the `spreadsheetId` in a Google Sheets URL: `https://docs.google.com/spreadsheets/d/spreadsheetId/edit#gid=0`.
+* **Credential to connect with**：创建或选择已有的 [Google Sheets 凭据](/integrations/builtin/credentials/google/)。
+* **Resource**：选择 **Document**。
+* **Operation**：选择 **Delete**。
+* **Document**：选择要删除的电子表格。
+  * 选择 **From list** 从下拉列表中选择名称，选择 **By URL** 输入电子表格的 URL，或选择 **By ID** 输入 `spreadsheetId`。
+  * 你可以在 Google Sheets 的 URL 中找到 `spreadsheetId`：`https://docs.google.com/spreadsheets/d/spreadsheetId/edit#gid=0`。
 
-Refer to the [Method: files.delete | Google Drive](https://developers.google.com/drive/api/reference/rest/v2/files/delete) API documentation for more information.
-
+更多信息参见 [Method: files.delete | Google Drive](https://developers.google.com/drive/api/reference/rest/v2/files/delete) API 文档。

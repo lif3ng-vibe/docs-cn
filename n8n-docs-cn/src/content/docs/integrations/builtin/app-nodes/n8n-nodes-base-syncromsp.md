@@ -3,19 +3,19 @@ title: "SyncroMSP"
 ---
 
 
-Learn how to use the SyncroMSP node in n8n. Follow technical documentation to integrate SyncroMSP node into your workflows.
+了解如何在 n8n 中使用 SyncroMSP 节点。参考技术文档，把 SyncroMSP 节点集成到你的工作流中。
 
-Use the SyncroMSP node to automate work in SyncroMSP, and integrate SyncroMSP with other applications. n8n has built-in support for a wide range of SyncroMSP features, including creating and deleting new customers, tickets, and contacts.
+用 SyncroMSP 节点自动化 SyncroMSP 中的工作，并把 SyncroMSP 与其他应用集成。n8n 内置支持丰富的 SyncroMSP 功能，包括创建和删除新客户、工单（ticket）和联系人。
 
-On this page, you'll find a list of operations the SyncroMSP node supports and links to more resources.
+本页列出 SyncroMSP 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [SyncroMSP credentials](/integrations/builtin/credentials/syncromsp/) for guidance on setting up authentication.
+身份验证的设置指引参见 [SyncroMSP 凭据](/integrations/builtin/credentials/syncromsp/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Contact
   * Create new contact
@@ -42,7 +42,6 @@ Refer to [SyncroMSP credentials](/integrations/builtin/credentials/syncromsp/) f
   * Retrieve all tickets
   * Update ticket
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse SyncroMSP node documentation integration templates](https://n8n.io/integrations/syncromsp) or [search all templates](https://n8n.io/workflows/)
-
+[浏览 SyncroMSP 节点的集成模板](https://n8n.io/integrations/syncromsp)或[搜索全部模板](https://n8n.io/workflows/)

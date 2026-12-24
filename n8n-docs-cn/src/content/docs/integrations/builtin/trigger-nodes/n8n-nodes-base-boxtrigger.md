@@ -3,27 +3,26 @@ title: "Box Trigger"
 ---
 
 
-Learn how to use the Box Trigger node in n8n. Follow technical documentation to integrate Box Trigger node into your workflows.
+了解如何在 n8n 中使用 Box Trigger 节点。参考技术文档，把 Box Trigger 节点集成到你的工作流中。
 
-[Box](https://www.box.com/) is a cloud computing company which provides file sharing, collaborating, and other tools for working with files uploaded to its servers.
+[Box](https://www.box.com/) 是一家云计算公司，提供文件共享、协作等工具，用于处理上传到其服务器的文件。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Box credentials documentation](/integrations/builtin/credentials/box/) for authentication information for this node.
+本节点的身份验证信息参见 [Box 凭据文档](/integrations/builtin/credentials/box/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [Box Trigger integrations](https://n8n.io/integrations/box-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [Box Trigger 集成](https://n8n.io/integrations/box-trigger/) 页面。
 :::
 
-## Find your Box Target ID <a id="find-your-box-target-id"></a>
+## 查找你的 Box Target ID <a id="find-your-box-target-id"></a>
 
-To get your Target ID in Box:
+获取你在 Box 中的 Target ID：
 
-1. Open the file/folder that you would like to monitor.
-2. Copy the string of characters after `folder/` in your URL. This is the target ID. For example, if the URL is `https://app.box.com/folder/12345`, then `12345` is the target ID.
-3. Paste it in the **Target ID** field in n8n.
-
+1. 打开你想要监控的文件/文件夹。
+2. 复制 URL 中 `folder/` 后面的字符串，这就是 target ID。例如，如果 URL 是 `https://app.box.com/folder/12345`，那么 `12345` 就是 target ID。
+3. 把它粘贴到 n8n 的 **Target ID** 字段中。

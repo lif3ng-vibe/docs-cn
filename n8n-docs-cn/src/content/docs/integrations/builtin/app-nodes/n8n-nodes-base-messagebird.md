@@ -3,26 +3,25 @@ title: "MessageBird"
 ---
 
 
-Learn how to use the MessageBird node in n8n. Follow technical documentation to integrate MessageBird node into your workflows.
+了解如何在 n8n 中使用 MessageBird 节点。参考技术文档，把 MessageBird 节点集成到你的工作流中。
 
-Use the MessageBird node to automate work in MessageBird, and integrate MessageBird with other applications. n8n has built-in support for a wide range of MessageBird features, including sending messages, and getting balances.
+用 MessageBird 节点自动化 MessageBird 中的工作，并把 MessageBird 与其他应用集成。n8n 内置支持广泛的 MessageBird 功能，包括发送消息和查询余额。
 
-On this page, you'll find a list of operations the MessageBird node supports and links to more resources.
+本页列出 MessageBird 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [MessageBird credentials](/integrations/builtin/credentials/messagebird/) for guidance on setting up authentication.
+身份验证的设置指引参见 [MessageBird 凭据](/integrations/builtin/credentials/messagebird/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * SMS
   * Send text messages (SMS)
 * Balance
   * Get the balance
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse MessageBird node documentation integration templates](https://n8n.io/integrations/messagebird) or [search all templates](https://n8n.io/workflows/)
-
+[浏览 MessageBird 节点的集成模板](https://n8n.io/integrations/messagebird)或[搜索全部模板](https://n8n.io/workflows/)

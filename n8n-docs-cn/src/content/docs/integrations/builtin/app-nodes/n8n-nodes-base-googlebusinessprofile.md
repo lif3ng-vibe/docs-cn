@@ -3,19 +3,19 @@ title: "Google Business Profile"
 ---
 
 
-Learn how to use the Google Business Profile node in n8n. Follow technical documentation to integrate Google Business Profile node into your workflows.
+了解如何在 n8n 中使用 Google Business Profile 节点。参考技术文档，把 Google Business Profile 节点集成到你的工作流中。
 
-Use the Google Business Profile node to automate work in Google Business Profile and integrate Google Business Profile with other applications. n8n has built-in support for a wide range of Google Business Profile features, which includes creating, updating, and deleting posts and reviews.
+用 Google Business Profile 节点自动化 Google Business Profile 中的工作，并把 Google Business Profile 与其他应用集成。n8n 内置支持丰富的 Google Business Profile 功能，包括创建、更新和删除帖子（post）与评论（review）。
 
-On this page, you'll find a list of operations the Google Business Profile node supports, and links to more resources.
+本页列出 Google Business Profile 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Google credentials documentation](/integrations/builtin/credentials/google/) for authentication information for this node.
+此节点的身份验证信息参见 [Google 凭据文档](/integrations/builtin/credentials/google/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Post
   * Create
@@ -29,25 +29,24 @@ Refer to the [Google credentials documentation](/integrations/builtin/credential
   * Get Many
   * Reply
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Google Business Profile node documentation integration templates](https://n8n.io/integrations/google-business-profile) or [search all templates](https://n8n.io/workflows/)
+[浏览 Google Business Profile 节点的集成模板](https://n8n.io/integrations/google-business-profile)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-n8n provides a trigger node for Google Business Profile. Refer to the [Google Business Profile Trigger node documentation](/integrations/builtin/trigger-nodes/n8n-nodes-base-googlebusinessprofiletrigger/) for more information.
+n8n 为 Google Business Profile 提供了触发器节点。更多信息参见 [Google Business Profile Trigger 节点文档](/integrations/builtin/trigger-nodes/n8n-nodes-base-googlebusinessprofiletrigger/)。
 
-Refer to [Google Business Profile's documentation](https://developers.google.com/my-business/reference/rest) for more information about the service.
+更多关于该服务的信息，参见 [Google Business Profile 的文档](https://developers.google.com/my-business/reference/rest)。
 
-### What to do if your operation isn't supported <a id="what-to-do-if-your-operation-isnt-supported"></a>
+### 操作不受支持时怎么办 <a id="what-to-do-if-your-operation-isnt-supported"></a>
 
-If this node doesn't support the operation you want to do, you can use the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to call the service's API.
+如果此节点不支持你想执行的操作，可以使用 [HTTP Request 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)调用该服务的 API。
 
-You can use the credential you created for this service in the HTTP Request node:
+你可以在 HTTP Request 节点中使用为该服务创建的凭据：
 
-1. In the HTTP Request node, select **Authentication** > **Predefined Credential Type**.
-2. Select the service you want to connect to.
-3. Select your credential.
+1. 在 HTTP Request 节点中，选择 **Authentication** > **Predefined Credential Type**。
+2. 选择你要连接的服务。
+3. 选择你的凭据。
 
-Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) for more information.
-
+更多信息参见[自定义 API 操作](/integrations/builtin/custom-api-actions-for-existing-nodes/)。

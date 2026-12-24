@@ -3,19 +3,19 @@ title: "ConvertKit"
 ---
 
 
-Learn how to use the ConvertKit node in n8n. Follow technical documentation to integrate ConvertKit node into your workflows.
+了解如何在 n8n 中使用 ConvertKit 节点。参考技术文档，把 ConvertKit 节点集成到你的工作流中。
 
-Use the ConvertKit node to automate work in ConvertKit, and integrate ConvertKit with other applications. n8n has built-in support for a wide range of ConvertKit features, including creating and deleting custom fields, getting tags, and adding subscribers.
+用 ConvertKit 节点自动化 ConvertKit 中的工作，并把 ConvertKit 与其他应用集成。n8n 内置支持丰富的 ConvertKit 功能，包括创建和删除自定义字段、获取标签（tag），以及添加订阅者（subscriber）。
 
-On this page, you'll find a list of operations the ConvertKit node supports and links to more resources.
+本页列出 ConvertKit 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [ConvertKit credentials](/integrations/builtin/credentials/convertkit/) for guidance on setting up authentication.
+身份验证的设置指引参见 [ConvertKit 凭据](/integrations/builtin/credentials/convertkit/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Custom Field
   * Create a field
@@ -38,7 +38,6 @@ Refer to [ConvertKit credentials](/integrations/builtin/credentials/convertkit/)
   * List subscriptions to a tag including subscriber data
   * Delete a tag from a subscriber
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse ConvertKit node documentation integration templates](https://n8n.io/integrations/convertkit) or [search all templates](https://n8n.io/workflows/)
-
+[浏览 ConvertKit 节点的集成模板](https://n8n.io/integrations/convertkit)或[搜索全部模板](https://n8n.io/workflows/)

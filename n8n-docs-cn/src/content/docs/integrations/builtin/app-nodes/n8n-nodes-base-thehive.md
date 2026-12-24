@@ -3,27 +3,27 @@ title: "TheHive"
 ---
 
 
-Learn how to use the TheHive node in n8n. Follow technical documentation to integrate TheHive node into your workflows.
+了解如何在 n8n 中使用 TheHive 节点。参考技术文档，把 TheHive 节点集成到你的工作流中。
 
-Use the TheHive node to automate work in TheHive, and integrate TheHive with other applications. n8n has built-in support for a wide range of TheHive features, including creating alerts, counting tasks logs, cases, and observables.
+用 TheHive 节点自动化 TheHive 中的工作，并把 TheHive 与其他应用集成。n8n 内置支持丰富的 TheHive 功能，包括创建告警（alert），统计任务日志（task log）、案件（case）和可观察项（observable）。
 
-On this page, you'll find a list of operations the TheHive node supports and links to more resources.
+本页列出 TheHive 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**TheHive and TheHive 5**
+**TheHive 与 TheHive 5**
 
-n8n provides two nodes for TheHive. Use this node (TheHive) if you want to use TheHive's version 3 or 4 API. If you want to use version 5, use [TheHive 5](/integrations/builtin/app-nodes/n8n-nodes-base-thehive5/).
+n8n 为 TheHive 提供了两个节点。如果要使用 TheHive 的 3 或 4 版 API，请使用本节点（TheHive）；如果要使用版本 5，请使用 [TheHive 5](/integrations/builtin/app-nodes/n8n-nodes-base-thehive5/)。
 :::
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [TheHive credentials](/integrations/builtin/credentials/thehive/) for guidance on setting up authentication.
+身份验证的设置指引参见 [TheHive 凭据](/integrations/builtin/credentials/thehive/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
-The available operations depend on your API version. To see the operations list, create your credentials, including selecting your API version. Then return to the node, select the resource you want to use, and n8n displays the available operations for your API version.
+可用操作取决于你的 API 版本。要查看操作列表，请先创建凭据（其中包括选择 API 版本）。然后回到节点，选择要使用的资源，n8n 就会显示你的 API 版本可用的操作。
 
 * Alert
 * Case
@@ -31,28 +31,27 @@ The available operations depend on your API version. To see the operations list,
 * Observable
 * Task
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse TheHive node documentation integration templates](https://n8n.io/integrations/thehive) or [search all templates](https://n8n.io/workflows/)
+[浏览 TheHive 节点的集成模板](https://n8n.io/integrations/thehive)或[搜索全部模板](https://n8n.io/workflows/)
 
-### What to do if your operation isn't supported <a id="what-to-do-if-your-operation-isnt-supported"></a>
+### 操作不受支持时怎么办 <a id="what-to-do-if-your-operation-isnt-supported"></a>
 
-If this node doesn't support the operation you want to do, you can use the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to call the service's API.
+如果此节点不支持你想执行的操作，可以使用 [HTTP Request 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)调用该服务的 API。
 
-You can use the credential you created for this service in the HTTP Request node:
+你可以在 HTTP Request 节点中使用为该服务创建的凭据：
 
-1. In the HTTP Request node, select **Authentication** > **Predefined Credential Type**.
-2. Select the service you want to connect to.
-3. Select your credential.
+1. 在 HTTP Request 节点中，选择 **Authentication** > **Predefined Credential Type**。
+2. 选择你要连接的服务。
+3. 选择你的凭据。
 
-Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) for more information.
+更多信息参见[自定义 API 操作](/integrations/builtin/custom-api-actions-for-existing-nodes/)。
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-n8n provides a trigger node for TheHive. Refer to the [TheHive Trigger node documentation](/integrations/builtin/trigger-nodes/n8n-nodes-base-thehivetrigger/) for more information.
+n8n 为 TheHive 提供了触发器节点。更多信息参见 [TheHive Trigger 节点文档](/integrations/builtin/trigger-nodes/n8n-nodes-base-thehivetrigger/)。
 
-Refer to TheHive's documentation for more information about the service:
+更多关于该服务的信息，参见 TheHive 的文档：
 
-* The API docs for TheHive 3 and 4 are no longer online. Refer to the [TheHive 5 API documentation](https://docs.strangebee.com/thehive/api-docs/) for the current API.
-* [Cortex API guide](https://docs.strangebee.com/cortex/api/api-guide/), for Cortex, the analysis engine that works with TheHive.
-
+* TheHive 3 和 4 的 API 文档已下线。当前 API 参见 [TheHive 5 API 文档](https://docs.strangebee.com/thehive/api-docs/)。
+* [Cortex API 指南](https://docs.strangebee.com/cortex/api/api-guide/)：面向 Cortex——与 TheHive 配合使用的分析引擎。

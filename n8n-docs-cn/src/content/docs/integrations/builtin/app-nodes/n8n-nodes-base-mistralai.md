@@ -3,54 +3,53 @@ title: "Mistral AI"
 ---
 
 
-Learn how to use the Mistral AI node in n8n. Follow technical documentation to integrate Mistral AI node into your workflows.
+了解如何在 n8n 中使用 Mistral AI 节点。参考技术文档，把 Mistral AI 节点集成到你的工作流中。
 
-Use the Mistral AI node to automate work in Mistral AI and integrate Mistral AI with other applications. n8n has built-in support for extracting text with various models, file types, and input methods.
+用 Mistral AI 节点自动化 Mistral AI 中的工作，并把 Mistral AI 与其他应用集成。n8n 内置支持使用各种模型、文件类型和输入方式提取文本。
 
-On this page, you'll find a list of operations the Mistral AI node supports, and links to more resources.
+本页列出 Mistral AI 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Mistral Cloud credentials documentation](/integrations/builtin/credentials/mistral/) for authentication information for this node.
+此节点的身份验证信息参见 [Mistral Cloud 凭据文档](/integrations/builtin/credentials/mistral/)。
 :::
 
-## Node parameters <a id="node-parameters"></a>
+## 节点参数 <a id="node-parameters"></a>
 
-* **Resource**: The resource that Mistral AI should operate on. The current implementation supports the "Document" resource.
-* **Operation**: The operation to perform:
-  * **Extract Text**: Extracts text from a document or image using optical character recognition (OCR).
-* **Model**: The model to use for the given operation. The current version requires the `mistral-ocr-latest` model.
-* **Document Type**: The document format to process. Can be "Document" or "Image".
-* **Input Type**: How to input the document:
-  * **Binary Data**: Pass the document to this node as a binary field.
-  * **URL**: Fetch the document from a given URL.
-* **Input Binary Field**: When using the "Binary Data" input type, defines the name of the input binary field containing the file.
-* **URL**: When using the "URL" input type, the URL of the document or image to process.
+* **Resource**：Mistral AI 要操作的资源。当前实现支持 "Document" 资源。
+* **Operation**：要执行的操作：
+  * **Extract Text**：通过光学字符识别（OCR）从文档或图片中提取文本。
+* **Model**：用于当前操作的模型。当前版本要求使用 `mistral-ocr-latest` 模型。
+* **Document Type**：要处理的文档格式，可以是 "Document" 或 "Image"。
+* **Input Type**：文档的输入方式：
+  * **Binary Data**：把文档作为二进制字段传给此节点。
+  * **URL**：从给定的 URL 获取文档。
+* **Input Binary Field**：当使用 "Binary Data" 输入方式时，定义包含文件的输入二进制字段的名称。
+* **URL**：当使用 "URL" 输入方式时，要处理的文档或图片的 URL。
 
-## Node options <a id="node-options"></a>
+## 节点选项 <a id="node-options"></a>
 
-* **Enable Batch Processing**: Whether to process multiple documents in the same API call. This may reduce your costs by bundling requests.
-* **Batch Size**: When using "Enable Batch Processing", sets the maximum number of documents to process per batch.
-* **Delete Files After Processing**: When using "Enable Batch Processing", whether to delete the files from Mistral Cloud after processing.
+* **Enable Batch Processing**：是否在同一次 API 调用中处理多个文档。把请求打包在一起可能降低你的成本。
+* **Batch Size**：使用 "Enable Batch Processing" 时，设置每批最多处理多少个文档。
+* **Delete Files After Processing**：使用 "Enable Batch Processing" 时，处理完成后是否从 Mistral Cloud 删除这些文件。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse MistralAI node documentation integration templates](https://n8n.io/integrations/mistral-ai) or [search all templates](https://n8n.io/workflows/)
+[浏览 MistralAI 节点的集成模板](https://n8n.io/integrations/mistral-ai)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Mistral AI's documentation](https://docs.mistral.ai/api/) for more information about the service.
+更多关于该服务的信息，参见 [Mistral AI 的文档](https://docs.mistral.ai/api/)。
 
-### What to do if your operation isn't supported <a id="what-to-do-if-your-operation-isnt-supported"></a>
+### 节点不支持你要用的操作时怎么办 <a id="what-to-do-if-your-operation-isnt-supported"></a>
 
-If this node doesn't support the operation you want to do, you can use the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to call the service's API.
+如果该节点不支持你要做的操作，可以用 [HTTP Request 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)调用该服务的 API。
 
-You can use the credential you created for this service in the HTTP Request node:
+你可以在 HTTP Request 节点中使用为该服务创建的凭据：
 
-1. In the HTTP Request node, select **Authentication** > **Predefined Credential Type**.
-2. Select the service you want to connect to.
-3. Select your credential.
+1. 在 HTTP Request 节点中选择 **Authentication** > **Predefined Credential Type**。
+2. 选择你要连接的服务。
+3. 选择你的凭据。
 
-Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) for more information.
-
+更多信息参见 [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/)。

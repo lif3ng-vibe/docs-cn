@@ -1,76 +1,75 @@
 ---
-title: "Label Operations"
+title: "Label 操作"
 ---
 
 
-Learn how to use the Label Operations of the Gmail node in n8n. Follow technical documentation to integrate Label Operations into your workflows.
+了解如何在 n8n 中使用 Gmail 节点的 Label 操作。参考技术文档，把 Label 操作集成到你的工作流中。
 
-Use the Label operations to create, delete, or get a label or list labels in Gmail. Refer to the [Gmail node](/integrations/builtin/app-nodes/n8n-nodes-base-gmail/) for more information on the Gmail node itself.
+用 Label 操作在 Gmail 中创建、删除或获取标签（label），或列出标签。Gmail 节点本身的更多信息参见 [Gmail 节点](/integrations/builtin/app-nodes/n8n-nodes-base-gmail/)。
 
-## Create a label <a id="create-a-label"></a>
+## 创建标签 <a id="create-a-label"></a>
 
-Use this operation to create a new label.
+此操作用于创建新标签。
 
-Enter these parameters:
+输入以下参数：
 
-* Select the **Credential to connect with** or create a new one.
-* **Resource**: Select **Label**.
-* **Operation**: Select **Create**.
-* **Name**: Enter a display name for the label.
+* 选择 **Credential to connect with** 或创建新凭据。
+* **Resource**：选择 **Label**。
+* **Operation**：选择 **Create**。
+* **Name**：输入标签的显示名称。
 
-### Create label options <a id="create-label-options"></a>
+### 创建标签选项 <a id="create-label-options"></a>
 
-Use these options to further refine the node's behavior:
+使用这些选项进一步细化节点行为：
 
-* **Label List Visibility**: Sets the visibility of the label in the label list in the Gmail web interface. Choose from:
-  * **Hide**: Don't show the label in the label list.
-  * **Show** (default): Show the label in the label list.
-  * **Show if Unread**: Show the label if there are any unread messages with that label.
-* **Message List Visibility**: Sets the visibility of messages with this label in the message list in the Gmail web interface. Choose whether to **Show** or **Hide** messages with this label.
+* **Label List Visibility**：设置该标签在 Gmail 网页版界面标签列表中的可见性。可选：
+  * **Hide**：不在标签列表中显示该标签。
+  * **Show**（默认）：在标签列表中显示该标签。
+  * **Show if Unread**：当存在带有该标签的未读消息时显示该标签。
+* **Message List Visibility**：设置带有该标签的消息在 Gmail 网页版界面消息列表中的可见性。选择 **Show** 或 **Hide** 带有该标签的消息。
 
-Refer to the [Gmail API Method: users.labels.create](https://developers.google.com/gmail/api/reference/rest/v1/users.labels/create) documentation for more information.
+更多信息参见 [Gmail API Method: users.labels.create](https://developers.google.com/gmail/api/reference/rest/v1/users.labels/create) 文档。
 
-## Delete a label <a id="delete-a-label"></a>
+## 删除标签 <a id="delete-a-label"></a>
 
-Use this operation to delete an existing label.
+此操作用于删除已有的标签。
 
-Enter these parameters:
+输入以下参数：
 
-* Select the **Credential to connect with** or create a new one.
-* **Resource**: Select **Label**.
-* **Operation**: Select **Delete**.
-* **Label ID**: Enter the ID of the label you want to delete.
+* 选择 **Credential to connect with** 或创建新凭据。
+* **Resource**：选择 **Label**。
+* **Operation**：选择 **Delete**。
+* **Label ID**：输入要删除的标签的 ID。
 
-Refer to the [Gmail API Method: users.labels.delete](https://developers.google.com/gmail/api/reference/rest/v1/users.labels/delete) documentation for more information.
+更多信息参见 [Gmail API Method: users.labels.delete](https://developers.google.com/gmail/api/reference/rest/v1/users.labels/delete) 文档。
 
-## Get a label <a id="get-a-label"></a>
+## 获取标签 <a id="get-a-label"></a>
 
-Use this operation to get an existing label.
+此操作用于获取已有的标签。
 
-Enter these parameters:
+输入以下参数：
 
-* Select the **Credential to connect with** or create a new one.
-* **Resource**: Select **Label**.
-* **Operation**: Select **Get**.
-* **Label ID**: Enter the ID of the label you want to get.
+* 选择 **Credential to connect with** 或创建新凭据。
+* **Resource**：选择 **Label**。
+* **Operation**：选择 **Get**。
+* **Label ID**：输入要获取的标签的 ID。
 
-Refer to the [Gmail API Method: users.labels.get](https://developers.google.com/gmail/api/reference/rest/v1/users.labels/get) documentation for more information.
+更多信息参见 [Gmail API Method: users.labels.get](https://developers.google.com/gmail/api/reference/rest/v1/users.labels/get) 文档。
 
-## Get Many labels <a id="get-many-labels"></a>
+## 获取多个标签 <a id="get-many-labels"></a>
 
-Use this operation to get two or more labels.
+此操作用于获取两个或更多标签。
 
-Enter these parameters:
+输入以下参数：
 
-* Select the **Credential to connect with** or create a new one.
-* **Resource**: Select **Label**.
-* **Operation**: Select **Get Many**.
-* **Return All**: Choose whether the node returns all labels (turned on) or only up to a set limit (turned off).
-* **Limit**: Enter the maximum number of labels to return. Only used if you've turned off **Return All**.
+* 选择 **Credential to connect with** 或创建新凭据。
+* **Resource**：选择 **Label**。
+* **Operation**：选择 **Get Many**。
+* **Return All**：选择节点返回全部标签（开启），还是只返回到设定上限为止（关闭）。
+* **Limit**：输入要返回的标签数上限。仅在关闭 **Return All** 时使用。
 
-Refer to the [Gmail API Method: users.labels.list](https://developers.google.com/gmail/api/reference/rest/v1/users.labels/list) documentation for more information.
+更多信息参见 [Gmail API Method: users.labels.list](https://developers.google.com/gmail/api/reference/rest/v1/users.labels/list) 文档。
 
-## Common issues <a id="common-issues"></a>
+## 常见问题 <a id="common-issues"></a>
 
-For common errors or issues and suggested resolution steps, refer to [Common Issues](/integrations/builtin/app-nodes/n8n-nodes-base-gmail/common-issues/).
-
+常见错误、问题与建议的解决步骤，参见[常见问题](/integrations/builtin/app-nodes/n8n-nodes-base-gmail/common-issues/)。

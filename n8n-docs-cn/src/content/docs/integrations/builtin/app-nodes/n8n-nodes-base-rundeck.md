@@ -3,46 +3,45 @@ title: "Rundeck"
 ---
 
 
-Learn how to use the Rundeck node in n8n. Follow technical documentation to integrate Rundeck node into your workflows.
+了解如何在 n8n 中使用 Rundeck 节点。参考技术文档，把 Rundeck 节点集成到你的工作流中。
 
-Use the Rundeck node to automate work in Rundeck, and integrate Rundeck with other applications. n8n has built-in support for executing jobs and getting metadata.
+用 Rundeck 节点自动化 Rundeck 中的工作，并把 Rundeck 与其他应用集成。n8n 内置支持执行作业（job）和获取元数据。
 
-On this page, you'll find a list of operations the Rundeck node supports and links to more resources.
+本页列出 Rundeck 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [Rundeck credentials](/integrations/builtin/credentials/rundeck/) for guidance on setting up authentication.
+身份验证的设置指引参见 [Rundeck 凭据](/integrations/builtin/credentials/rundeck/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * **Job**
   * Execute a job
   * Get metadata of a job
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Rundeck node documentation integration templates](https://n8n.io/integrations/rundeck) or [search all templates](https://n8n.io/workflows/)
+[浏览 Rundeck 节点的集成模板](https://n8n.io/integrations/rundeck)或[搜索全部模板](https://n8n.io/workflows/)
 
-### What to do if your operation isn't supported <a id="what-to-do-if-your-operation-isnt-supported"></a>
+### 操作不受支持时怎么办 <a id="what-to-do-if-your-operation-isnt-supported"></a>
 
-If this node doesn't support the operation you want to do, you can use the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to call the service's API.
+如果此节点不支持你想执行的操作，可以使用 [HTTP Request 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)调用该服务的 API。
 
-You can use the credential you created for this service in the HTTP Request node:
+你可以在 HTTP Request 节点中使用为该服务创建的凭据：
 
-1. In the HTTP Request node, select **Authentication** > **Predefined Credential Type**.
-2. Select the service you want to connect to.
-3. Select your credential.
+1. 在 HTTP Request 节点中，选择 **Authentication** > **Predefined Credential Type**。
+2. 选择你要连接的服务。
+3. 选择你的凭据。
 
-Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) for more information.
+更多信息参见[自定义 API 操作](/integrations/builtin/custom-api-actions-for-existing-nodes/)。
 
-## Find the job ID <a id="find-the-job-id"></a>
+## 查找作业 ID <a id="find-the-job-id"></a>
 
-1. Access your Rundeck dashboard.
-2. Open the project that contains the job you want to use with n8n.
-3. In the sidebar, select **JOBS**.
-4. Under **All Jobs**, select the name of the job you want to use with n8n.
-5. In the top left corner, under the name of the job, copy the string that's displayed in smaller font below the job name. This is your job ID.
-6. Paste this job ID in the **Job Id** field in n8n.
-
+1. 访问你的 Rundeck 仪表盘。
+2. 打开包含你要在 n8n 中使用的作业的项目。
+3. 在侧边栏中选择 **JOBS**。
+4. 在 **All Jobs** 下，选择你要在 n8n 中使用的作业名称。
+5. 在左上角作业名称下方，复制以较小字号显示在作业名称下面的字符串。这就是你的作业 ID。
+6. 把这个作业 ID 粘贴到 n8n 的 **Job Id** 字段中。

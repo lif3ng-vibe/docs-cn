@@ -3,54 +3,53 @@ title: "Facebook Lead Ads Trigger"
 ---
 
 
-Learn how to use the Facebook Lead Ads Trigger node in n8n. Follow technical documentation to integrate Facebook Lead Ads Trigger node into your workflows.
+了解如何在 n8n 中使用 Facebook Lead Ads Trigger 节点。参考技术文档，把 Facebook Lead Ads Trigger 节点集成到你的工作流中。
 
-Use the Facebook Lead Ads Trigger node to respond to events in [Facebook Lead Ads](https://www.facebook.com/business/ads/lead-ads/) and integrate Facebook Lead Ads with other applications. n8n has built-in support for responding to new leads.
+用 Facebook Lead Ads Trigger 节点响应 [Facebook Lead Ads](https://www.facebook.com/business/ads/lead-ads/) 中的事件，并把 Facebook Lead Ads 与其他应用集成。n8n 内置支持响应新的潜在客户（lead）。
 
-On this page, you'll find a list of events the Facebook Lead Ads Trigger node can respond to, and links to more resources.
+本页列出 Facebook Lead Ads Trigger 节点可以响应的事件，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Facebook Lead Ads credentials documentation](/integrations/builtin/credentials/facebookleadads/) for authentication information for this node.
+本节点的身份验证信息参见 [Facebook Lead Ads 凭据文档](/integrations/builtin/credentials/facebookleadads/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [Facebook Lead Ads Trigger integrations](https://n8n.io/integrations/facebook-lead-ads-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [Facebook Lead Ads Trigger 集成](https://n8n.io/integrations/facebook-lead-ads-trigger/) 页面。
 :::
 
-## Events <a id="events"></a>
+## 事件 <a id="events"></a>
 
 * New lead
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-View [example workflows and related content](https://n8n.io/integrations/facebook-lead-ads-trigger/) on n8n's website.
+在 n8n 网站上查看[示例工作流和相关内容](https://n8n.io/integrations/facebook-lead-ads-trigger/)。
 
-Refer to [Facebook Lead Ads' documentation](https://developers.facebook.com/docs/marketing-api/guides/lead-ads/) for details about their API.
+Facebook Lead Ads API 的详细信息参见 [Facebook Lead Ads 的文档](https://developers.facebook.com/docs/marketing-api/guides/lead-ads/)。
 
-## Common issues <a id="common-issues"></a>
+## 常见问题 <a id="common-issues"></a>
 
-Here are some common errors and issues with the Facebook Lead Ads Trigger node and steps to resolve or troubleshoot them.
+以下是 Facebook Lead Ads Trigger 节点的一些常见错误和问题，以及相应的解决或排查步骤。
 
-### Workflow only works in testing or production <a id="workflow-only-works-in-testing-or-production"></a>
+### 工作流只在测试或生产环境之一生效 <a id="workflow-only-works-in-testing-or-production"></a>
 
-Facebook Lead Ads only allows you to register a single webhook per app. This means that every time you switch from using the testing URL to the production URL (and vice versa), Facebook Lead Ads overwrites the registered webhook URL.
+Facebook Lead Ads 只允许每个应用注册一个 Webhook。这意味着每次你从测试 URL 切换到生产 URL（或反向切换）时，Facebook Lead Ads 都会覆盖已注册的 Webhook URL。
 
-You may have trouble with this if you try to test a workflow that's also published. Facebook Lead Ads will only send events to one of the two webhook URLs, so the other will never receive event notifications.
+如果你尝试测试一个已发布的工作流，可能会因此遇到问题。Facebook Lead Ads 只会把事件发送到两个 Webhook URL 中的一个，因此另一个永远收不到事件通知。
 
-To work around this, you can disable your workflow when testing:
+要绕开这个问题，你可以在测试时停用工作流：
 
 :::caution
-**Halts production traffic**
+**中断生产流量**
 
-This workaround temporarily disables your production workflow for testing. Your workflow will no longer receive production traffic while it's unpublished.
+这一变通方法会在测试期间临时停用你的生产工作流。工作流处于未发布状态时，将不再接收生产流量。
 :::
 
-1. Go to your workflow page.
-2. From the workflow settings dropdown, click **Unpublish** to disable the workflow temporarily.
-3. Test your workflow using the test webhook URL.
-4. When you finish testing, click **Publish**. The production webhook URL should resume working.
-
+1. 前往你的工作流页面。
+2. 在工作流设置下拉菜单中，点击 **Unpublish** 临时停用工作流。
+3. 使用测试 Webhook URL 测试你的工作流。
+4. 测试完成后，点击 **Publish**。生产 Webhook URL 应会恢复工作。

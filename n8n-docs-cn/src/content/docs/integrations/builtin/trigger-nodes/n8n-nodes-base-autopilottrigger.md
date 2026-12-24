@@ -3,23 +3,23 @@ title: "Autopilot Trigger"
 ---
 
 
-Learn how to use the Autopilot Trigger node in n8n. Follow technical documentation to integrate Autopilot Trigger node into your workflows.
+了解如何在 n8n 中使用 Autopilot Trigger 节点。参考技术文档，把 Autopilot Trigger 节点集成到你的工作流中。
 
-[Autopilot](https://www.autopilothq.com/) is a visual marketing software that allows you to automate and personalize your marketing across the entire customer journey.
+[Autopilot](https://www.autopilothq.com/) 是一款可视化营销软件，让你在整个客户旅程中实现营销自动化和个性化。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Autopilot credentials documentation](/integrations/builtin/credentials/autopilot/) for authentication information for this node.
+本节点的身份验证信息参见 [Autopilot 凭据文档](/integrations/builtin/credentials/autopilot/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [Autopilot Trigger integrations](https://n8n.io/integrations/autopilot-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [Autopilot Trigger 集成](https://n8n.io/integrations/autopilot-trigger/) 页面。
 :::
 
-## Events <a id="events"></a>
+## 事件 <a id="events"></a>
 
 * Contact added
 * Contact added to a list
@@ -28,4 +28,3 @@ For usage examples and templates to help you get started, refer to n8n's [Autopi
 * Contact removed from a list
 * Contact unsubscribed
 * Contact updated
-

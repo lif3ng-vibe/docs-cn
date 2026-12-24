@@ -3,26 +3,25 @@ title: "UpLead"
 ---
 
 
-Learn how to use the UpLead node in n8n. Follow technical documentation to integrate UpLead node into your workflows.
+了解如何在 n8n 中使用 UpLead 节点。参考技术文档，把 UpLead 节点集成到你的工作流中。
 
-Use the UpLead node to automate work in UpLead, and integrate UpLead with other applications. n8n supports several UpLead operations, including getting company information.
+用 UpLead 节点自动化 UpLead 中的工作，并把 UpLead 与其他应用集成。n8n 支持多种 UpLead 操作，包括获取公司信息。
 
-On this page, you'll find a list of operations the UpLead node supports and links to more resources.
+本页列出 UpLead 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [UpLead credentials](/integrations/builtin/credentials/uplead/) for guidance on setting up authentication.
+身份验证的设置指引参见 [UpLead 凭据](/integrations/builtin/credentials/uplead/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Company
   * Enrich
 * Person
   * Enrich
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse UpLead node documentation integration templates](https://n8n.io/integrations/uplead) or [search all templates](https://n8n.io/workflows/)
-
+[浏览 UpLead 节点的集成模板](https://n8n.io/integrations/uplead)或[搜索全部模板](https://n8n.io/workflows/)

@@ -3,19 +3,19 @@ title: "Tapfiliate"
 ---
 
 
-Learn how to use the Tapfiliate node in n8n. Follow technical documentation to integrate Tapfiliate node into your workflows.
+了解如何在 n8n 中使用 Tapfiliate 节点。参考技术文档，把 Tapfiliate 节点集成到你的工作流中。
 
-Use the Tapfiliate node to automate work in Tapfiliate, and integrate Tapfiliate with other applications. n8n has built-in support for a wide range of Tapfiliate features, including creating and deleting affiliates, and adding affiliate metadata.
+用 Tapfiliate 节点自动化 Tapfiliate 中的工作，并把 Tapfiliate 与其他应用集成。n8n 内置支持丰富的 Tapfiliate 功能，包括创建和删除联盟会员（affiliate），以及添加联盟会员元数据。
 
-On this page, you'll find a list of operations the Tapfiliate node supports and links to more resources.
+本页列出 Tapfiliate 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [Tapfiliate credentials](/integrations/builtin/credentials/tapfiliate/) for guidance on setting up authentication.
+身份验证的设置指引参见 [Tapfiliate 凭据](/integrations/builtin/credentials/tapfiliate/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Affiliate
   * Create an affiliate
@@ -33,7 +33,6 @@ Refer to [Tapfiliate credentials](/integrations/builtin/credentials/tapfiliate/)
   * Get an affiliate in a program
   * Get all affiliates in program
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Tapfiliate node documentation integration templates](https://n8n.io/integrations/tapfiliate) or [search all templates](https://n8n.io/workflows/)
-
+[浏览 Tapfiliate 节点的集成模板](https://n8n.io/integrations/tapfiliate)或[搜索全部模板](https://n8n.io/workflows/)

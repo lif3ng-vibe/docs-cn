@@ -3,43 +3,42 @@ title: "Jina AI"
 ---
 
 
-Learn how to use the Jina AI node in n8n. Follow technical documentation to integrate Jina AI node into your workflows.
+了解如何在 n8n 中使用 Jina AI 节点。参考技术文档，把 Jina AI 节点集成到你的工作流中。
 
-Use the Jina AI node to automate work in Jina AI and integrate Jina AI with other applications. n8n has built-in support for a wide range of Jina AI features.
+用 Jina AI 节点自动化 Jina AI 中的工作，并把 Jina AI 与其他应用集成。n8n 内置支持丰富的 Jina AI 功能。
 
-On this page, you'll find a list of operations the Jina AI node supports, and links to more resources.
+本页列出 Jina AI 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Jina AI credentials documentation](/integrations/builtin/credentials/jinaai/) for authentication information for this node.
+此节点的身份验证信息参见 [Jina AI 凭据文档](/integrations/builtin/credentials/jinaai/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
-* **Reader**:
-  * **Read**: Fetches content from a URL and converts it to clean, LLM-friendly formats.
-  * **Search**: Performs a web search using Jina AI and returns the top results as clean, LLM-friendly formats.
-* **Research**:
-  * **Deep Research**: Research a topic and generate a structured research report.
+* **Reader**：
+  * **Read**：从 URL 抓取内容，并将其转换为干净、对 LLM 友好的格式。
+  * **Search**：使用 Jina AI 执行网络搜索，并以干净、对 LLM 友好的格式返回排在前面的结果。
+* **Research**：
+  * **Deep Research**：研究某个主题并生成结构化研究报告。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Jina AI node documentation integration templates](https://n8n.io/integrations/jina-ai) or [search all templates](https://n8n.io/workflows/)
+[浏览 Jina AI 节点的集成模板](https://n8n.io/integrations/jina-ai)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Jina AI's reader API documentation](https://r.jina.ai/docs) and [Jina AI's search API documentation](https://s.jina.ai/docs) for more information about the service.
+更多关于该服务的信息，参见 [Jina AI 的 reader API 文档](https://r.jina.ai/docs)和 [Jina AI 的 search API 文档](https://s.jina.ai/docs)。
 
-### What to do if your operation isn't supported <a id="what-to-do-if-your-operation-isnt-supported"></a>
+### 如果所需操作不受支持 <a id="what-to-do-if-your-operation-isnt-supported"></a>
 
-If this node doesn't support the operation you want to do, you can use the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to call the service's API.
+如果此节点不支持你想执行的操作，可以使用 [HTTP Request 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)调用该服务的 API。
 
-You can use the credential you created for this service in the HTTP Request node:
+你可以在 HTTP Request 节点中使用为该服务创建的凭据：
 
-1. In the HTTP Request node, select **Authentication** > **Predefined Credential Type**.
-2. Select the service you want to connect to.
-3. Select your credential.
+1. 在 HTTP Request 节点中，选择 **Authentication** > **Predefined Credential Type**。
+2. 选择你要连接的服务。
+3. 选择你的凭据。
 
-Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) for more information.
-
+更多信息参见[自定义 API 操作](/integrations/builtin/custom-api-actions-for-existing-nodes/)。

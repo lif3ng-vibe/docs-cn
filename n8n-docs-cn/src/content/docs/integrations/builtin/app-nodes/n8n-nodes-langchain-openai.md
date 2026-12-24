@@ -3,31 +3,31 @@ title: "OpenAI"
 ---
 
 
-Learn how to use the OpenAI node in n8n. Follow technical documentation to integrate OpenAI node into your workflows.
+了解如何在 n8n 中使用 OpenAI 节点。参考技术文档，把 OpenAI 节点集成到你的工作流中。
 
 :::note
-On n8n Cloud, you can use the OpenAI node with [Gateway credits](/deploy/use-n8n-cloud/gateway-credits/) instead of your own OpenAI API key. Select **Use Gateway credits** in the node's credential field to run the node without an OpenAI account.
+在 n8n Cloud 上，你可以使用[网关额度](/deploy/use-n8n-cloud/gateway-credits/)来运行 OpenAI 节点，而不必使用自己的 OpenAI API key。在节点的凭据字段中选择 **Use Gateway credits**，即可在没有 OpenAI 账户的情况下运行该节点。
 :::
 
-Use the OpenAI node to automate work in OpenAI and integrate OpenAI with other applications. n8n has built-in support for a wide range of OpenAI features, including creating images and assistants, as well as chatting with models.
+用 OpenAI 节点自动化 OpenAI 中的工作，并把 OpenAI 与其他应用集成。n8n 内置支持广泛的 OpenAI 功能，包括创建图像和助手，以及与模型对话。
 
-On this page, you'll find a list of operations the OpenAI node supports and links to more resources.
+本页列出 OpenAI 节点支持的操作，并提供更多资源的链接。
 
 :::caution
-**Feature availability**
+**功能可用性**
 
-OpenAI node version 2 is available from n8n 1.117.0. It supports the OpenAI Responses API, and removes support for [the Assistants API, which OpenAI has announced plans to retire](https://platform.openai.com/docs/assistants/migration).
+OpenAI 节点版本 2 自 n8n 1.117.0 起可用。它支持 OpenAI Responses API，并移除了对 Assistants API 的支持（[OpenAI 已宣布计划退役该 API](https://platform.openai.com/docs/assistants/migration)）。
 
-The OpenAI node is available from n8n 1.29.0, replacing the OpenAI assistant node.
+OpenAI 节点自 n8n 1.29.0 起可用，取代了 OpenAI assistant 节点。
 :::
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [OpenAI credentials](/integrations/builtin/credentials/openai/) for guidance on setting up authentication.
+身份验证的设置指引参见 [OpenAI 凭据](/integrations/builtin/credentials/openai/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * **Text**
   * [**Generate a Chat Completion**](/integrations/builtin/app-nodes/n8n-nodes-langchain-openai/text-operations/#generate-a-chat-completion)
@@ -53,53 +53,52 @@ Refer to [OpenAI credentials](/integrations/builtin/credentials/openai/) for gui
   * [**Update a Conversation**](/integrations/builtin/app-nodes/n8n-nodes-langchain-openai/conversation-operations/#update-a-conversation)
   * [**Remove a Conversation**](/integrations/builtin/app-nodes/n8n-nodes-langchain-openai/conversation-operations/#remove-a-conversation)
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse n8n-nodes-langchain.openai integration templates](https://n8n.io/integrations/openai) or [search all templates](https://n8n.io/workflows/)
+[浏览 n8n-nodes-langchain.openai 的集成模板](https://n8n.io/integrations/openai)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [OpenAI's documentation](https://developers.openai.com/api/docs) for more information about the service.
+更多关于该服务的信息，参见 [OpenAI 的文档](https://developers.openai.com/api/docs)。
 
-Refer to [OpenAI's assistants documentation](https://platform.openai.com/docs/assistants/how-it-works/objects) for more information about how assistants work.
+关于助手如何工作的更多信息，参见 [OpenAI 的 assistants 文档](https://platform.openai.com/docs/assistants/how-it-works/objects)。
 
-For help dealing with rate limits, refer to [Handling rate limits](/integrations/builtin/handle-rate-limits/).
+处理速率限制的帮助，参见[处理速率限制](/integrations/builtin/handle-rate-limits/)。
 
-This node reaches an OpenAI-compatible gateway or proxy through a **Base URL** override on its credential. When the gateway needs an authentication method this credential can't send, such as a key in a named header with no `Authorization` header or OAuth2 client credentials, use the [**Custom Model Endpoint**](/integrations/builtin/app-nodes/n8n-nodes-langchain-custommodelendpoint/) node instead.
+该节点通过凭据上的 **Base URL** 覆盖来访问与 OpenAI 兼容的网关或代理。当网关需要这个凭据无法发送的身份验证方式时——例如放在自定义命名标头（而非 `Authorization` 标头）中的 key，或 OAuth2 client credentials——请改用 [**Custom Model Endpoint**](/integrations/builtin/app-nodes/n8n-nodes-langchain-custommodelendpoint/) 节点。
 
-### What to do if your operation isn't supported <a id="what-to-do-if-your-operation-isnt-supported"></a>
+### 操作不受支持时怎么办 <a id="what-to-do-if-your-operation-isnt-supported"></a>
 
-If this node doesn't support the operation you want to do, you can use the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to call the service's API.
+如果此节点不支持你想执行的操作，可以使用 [HTTP Request 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)调用该服务的 API。
 
-You can use the credential you created for this service in the HTTP Request node:
+你可以在 HTTP Request 节点中使用为该服务创建的凭据：
 
-1. In the HTTP Request node, select **Authentication** > **Predefined Credential Type**.
-2. Select the service you want to connect to.
-3. Select your credential.
+1. 在 HTTP Request 节点中，选择 **Authentication** > **Predefined Credential Type**。
+2. 选择你要连接的服务。
+3. 选择你的凭据。
 
-Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) for more information.
+更多信息参见[自定义 API 操作](/integrations/builtin/custom-api-actions-for-existing-nodes/)。
 
-## Using tools with OpenAI assistants <a id="using-tools-with-openai-assistants"></a>
+## 在 OpenAI 助手中使用工具 <a id="using-tools-with-openai-assistants"></a>
 
-Some operations allow you to connect tools. [Tools](/build/integrate-ai/understand-ai-components/how-tools-work/) act like addons that your AI can use to access extra context or resources.
+有些操作允许你连接工具。[工具](/build/integrate-ai/understand-ai-components/how-tools-work/)就像插件一样，你的 AI 可以用它来访问额外的上下文或资源。
 
-Select the **Tools** connector to browse the available tools and add them.
+选择 **Tools** 连接器来浏览可用工具并添加它们。
 
-Once you add a tool connection, the OpenAI node becomes a [root node](#user-content-fn-1)[^1], allowing it to form a [cluster node](#user-content-fn-2)[^2] with the tools sub-nodes[^3]. See [Node types](/integrations/builtin/node-types/#cluster-nodes) for more information on cluster nodes and root nodes.
+添加工具连线后，OpenAI 节点就变成[根节点](#user-content-fn-1)[^1]，可以与工具子节点[^3]一起组成[集群节点](#user-content-fn-2)[^2]。关于集群节点和根节点的更多信息，参见[节点类型](/integrations/builtin/node-types/#cluster-nodes)。
 
-### Operations that support tool connectors <a id="operations-that-support-tool-connectors"></a>
+### 支持工具连接器的操作 <a id="operations-that-support-tool-connectors"></a>
 
 * **Text**
   * [**Generate a Chat Completion**](/integrations/builtin/app-nodes/n8n-nodes-langchain-openai/text-operations/#generate-a-chat-completion)
   * [**Generate a Model Response**](/integrations/builtin/app-nodes/n8n-nodes-langchain-openai/text-operations/#generate-a-model-response)
 
-## Common issues <a id="common-issues"></a>
+## 常见问题 <a id="common-issues"></a>
 
-For common questions or issues and suggested solutions, refer to [Common issues](/integrations/builtin/app-nodes/n8n-nodes-langchain-openai/common-issues/).
+常见疑问或问题及建议的解决方案，参见[常见问题](/integrations/builtin/app-nodes/n8n-nodes-langchain-openai/common-issues/)。
 
-[^1]: Each n8n cluster node contains a single root node that defines the main functionality of the cluster. One or more sub-nodes attach to the root node to extend its functionality.
+[^1]: 每个 n8n 集群节点都包含一个根节点，定义该集群的主要功能。一个或多个子节点连接到根节点，以扩展其功能。
 
-[^2]: In n8n, cluster nodes are groups of nodes that work together to provide functionality in a workflow. They consist of a root node and one or more sub-nodes that extend the node's functionality.
+[^2]: 在 n8n 中，集群节点是在工作流中协同工作以提供功能的节点组。它们由一个根节点和一个或多个扩展节点功能的子节点组成。
 
-[^3]: n8n cluster nodes consist of one or more sub-nodes connected to a root node. Sub-nodes extend the functionality of the root node, providing access to specific services or resources or offering specific types of dedicated processing, like calculator functionality, for example.
-
+[^3]: n8n 集群节点由连接到一个根节点的一个或多个子节点组成。子节点扩展根节点的功能，提供对特定服务或资源的访问，或提供特定类型的专用处理，例如计算器功能。

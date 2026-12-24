@@ -3,27 +3,26 @@ title: "Google Business Profile Trigger"
 ---
 
 
-Learn how to use the Google Business Profile Trigger node in n8n. Follow technical documentation to integrate Google Business Profile Trigger node into your workflows.
+了解如何在 n8n 中使用 Google Business Profile Trigger 节点。参考技术文档，把 Google Business Profile Trigger 节点集成到你的工作流中。
 
-Use the Google Business Profile Trigger node to respond to events in [Google Business Profile](https://www.google.com/business/) and integrate Google Business Profile with other applications. n8n has built-in support for responding to new reviews.
+用 Google Business Profile Trigger 节点响应 [Google Business Profile](https://www.google.com/business/) 中的事件，并把 Google Business Profile 与其他应用集成。n8n 内置支持响应新评价。
 
-On this page, you'll find a list of events the Google Business Profile Trigger node can respond to and links to more resources.
+本页列出 Google Business Profile Trigger 节点可以响应的事件，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Google credentials documentation](/integrations/builtin/credentials/google/) for authentication information for this node.
+本节点的身份验证信息参见 [Google 凭据文档](/integrations/builtin/credentials/google/)。
 :::
 
-## Events <a id="events"></a>
+## 事件 <a id="events"></a>
 
 * Review Added
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-n8n provides an app node for Google Business Profile. Refer to the [Google Business Profile node documentation](/integrations/builtin/app-nodes/n8n-nodes-base-googlebusinessprofile/) for more information.
+n8n 为 Google Business Profile 提供了一个应用节点。更多信息参见 [Google Business Profile 节点文档](/integrations/builtin/app-nodes/n8n-nodes-base-googlebusinessprofile/)。
 
-View [example workflows and related content](https://n8n.io/integrations/google-business-profile-trigger/) on n8n's website.
+在 n8n 网站上查看[示例工作流和相关内容](https://n8n.io/integrations/google-business-profile-trigger/)。
 
-Refer to [Google Business Profile's documentation](https://developers.google.com/my-business/reference/rest) for details about their API.
-
+Google Business Profile API 的详细信息参见 [Google Business Profile 的文档](https://developers.google.com/my-business/reference/rest)。

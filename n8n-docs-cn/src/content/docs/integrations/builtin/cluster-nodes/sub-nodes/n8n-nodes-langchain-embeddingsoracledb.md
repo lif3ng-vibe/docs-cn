@@ -3,51 +3,50 @@ title: "Embeddings Oracle Database"
 ---
 
 
-Learn how to use the Embeddings Oracle Database node in n8n. Follow technical documentation to integrate Embeddings Oracle Database node into your workflows.
+了解如何在 n8n 中使用 Embeddings Oracle Database 节点。参考技术文档，把 Embeddings Oracle Database 节点集成到你的工作流中。
 
-Use the Embeddings Oracle Database node to generate embeddings[^1] with ONNX models stored in Oracle Database. This node is useful for workflows that perform semantic search, similarity matching, retrieval-augmented generation, or other tasks that require vector representations of text.
+用 Embeddings Oracle Database 节点，借助存储在 Oracle Database 中的 ONNX 模型生成嵌入（embedding）[^1]。该节点适用于执行语义搜索、相似度匹配、检索增强生成（RAG）或任何需要文本向量表示的工作流。
 
-On this page, you'll find the node parameters for the Embeddings Oracle Database node, and links to more resources.
+本页列出 Embeddings Oracle Database 节点的节点参数，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Oracle Database credentials documentation](/integrations/builtin/credentials/oracledb/) for authentication information for this node.
+身份验证的设置指引参见 [Oracle Database 凭据](/integrations/builtin/credentials/oracledb/)文档。
 :::
 
 :::note
-**ONNX models**
+**ONNX 模型**
 
-Your Oracle Database instance must support Oracle AI Vector Search and ONNX model execution capabilities.
+你的 Oracle Database 实例必须支持 Oracle AI Vector Search 和 ONNX 模型执行能力。
 
-Import one or more ONNX embedding models into Oracle Database before using this node. Only imported models are available for selection.
+使用该节点前，先把一个或多个 ONNX 嵌入模型导入 Oracle Database。只有已导入的模型可供选择。
 :::
 
 :::note
-**Parameter resolution in sub-nodes**
+**子节点中的参数解析**
 
-Sub-nodes behave differently to other nodes when processing multiple items using an expression.
+在处理多个条目时，子节点使用表达式的方式与其他节点不同。
 
-Most nodes, including root nodes, take any number of items as input, process these items, and output the results. You can use expressions to refer to input items, and the node resolves the expression for each item in turn. For example, given an input of five `name` values, the expression `{{ $json.name }}` resolves to each name in turn.
+大多数节点（包括根节点）接受任意数量的条目作为输入，逐个处理这些条目并输出结果。你可以用表达式引用输入条目，节点会依次为每个条目解析表达式。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 会依次解析为每个名称。
 
-In sub-nodes, the expression always resolves to the first item. For example, given an input of five `name` values, the expression `{{ $json.name }}` always resolves to the first name.
+而在子节点中，表达式始终解析为第一个条目。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 始终解析为第一个名称。
 :::
 
-## Node parameters
+## 节点参数
 
-* **Model**: Select the ONNX model used to generate embeddings. Choose a model from the list of models available in your Oracle Database instance or specify a model ID manually. The selected model determines the embedding dimensions and supported input types.
+* **Model**：选择用于生成嵌入的 ONNX 模型。可从你的 Oracle Database 实例中可用的模型列表里选择，或手动指定模型 ID。所选模型决定了嵌入的维度和受支持的输入类型。
 
-The node loads available models from the `USER_MINING_MODELS` view in the configured Oracle Database connection. Only models accessible to the current database user are displayed.
+节点会从所配置的 Oracle Database 连接的 `USER_MINING_MODELS` 视图中加载可用模型。只显示当前数据库用户可访问的模型。
 
-## Templates and examples
+## 模板与示例
 
-[Browse Embeddings Oracle Database node documentation integration templates](https://n8n.io/integrations/embeddings-oracle-database) or [search all templates](https://n8n.io/workflows/)
+[浏览 Embeddings Oracle Database 节点文档集成模板](https://n8n.io/integrations/embeddings-oracle-database)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources
+## 相关资源
 
-Refer to [Oracle's ONNX model import documentation](https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/import-onnx-models-oracle-ai-database-end-end-example.html) for more information about importing ONNX models into Oracle Database.
+把 ONNX 模型导入 Oracle Database 的更多信息，参见 [Oracle 的 ONNX 模型导入文档](https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/import-onnx-models-oracle-ai-database-end-end-example.html)。
 
-View n8n's [Advanced AI](/build/integrate-ai/) documentation.
+查看 n8n 的 [Advanced AI](/build/integrate-ai/) 文档。
 
-[^1]: Embeddings are numerical representations of data using vectors. They're used by AI to interpret complex data and relationships by mapping values across many dimensions. Vector databases, or vector stores, are databases designed to store and access embeddings.
-
+[^1]: 嵌入（embedding）是用向量表示数据的数值形式。AI 通过把值映射到多个维度来解读复杂数据和关系。向量数据库（向量存储）就是为存储和访问嵌入而设计的数据库。

@@ -3,46 +3,45 @@ title: "Default Data Loader"
 ---
 
 
-Learn how to use the Default Data Loader node in n8n. Follow technical documentation to integrate Default Data Loader node into your workflows.
+了解如何在 n8n 中使用 Default Data Loader 节点。参考技术文档，把 Default Data Loader 节点集成到你的工作流中。
 
-Use the Default Data Loader node to load binary data files or JSON data for [vector stores](#user-content-fn-1)[^1] or summarization.
+用 Default Data Loader 节点加载二进制数据文件或 JSON 数据，供[向量存储](#user-content-fn-1)[^1]或摘要使用。
 
-On this page, you'll find a list of parameters the Default Data Loader node supports, and links to more resources.
+本页列出 Default Data Loader 节点支持的参数，并提供更多资源的链接。
 
 :::note
-**Parameter resolution in sub-nodes**
+**子节点中的参数解析**
 
-Sub-nodes behave differently to other nodes when processing multiple items using an expression.
+在处理多个条目时，子节点使用表达式的方式与其他节点不同。
 
-Most nodes, including root nodes, take any number of items as input, process these items, and output the results. You can use expressions to refer to input items, and the node resolves the expression for each item in turn. For example, given an input of five `name` values, the expression `{{ $json.name }}` resolves to each name in turn.
+大多数节点（包括根节点）接受任意数量的条目作为输入，逐个处理这些条目并输出结果。你可以用表达式引用输入条目，节点会依次为每个条目解析表达式。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 会依次解析为每个名称。
 
-In sub-nodes, the expression always resolves to the first item. For example, given an input of five `name` values, the expression `{{ $json.name }}` always resolves to the first name.
+而在子节点中，表达式始终解析为第一个条目。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 始终解析为第一个名称。
 :::
 
-## Node parameters <a id="node-parameters"></a>
+## 节点参数 <a id="node-parameters"></a>
 
-* **Text Splitting**: Choose from:
-  * **Simple**: Uses the [Recursive Character Text Splitter](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-textsplitterrecursivecharactertextsplitter/) with a chunk size of 1000 and an overlap of 200.
-  * **Custom**: Allows you to connect a text splitter of your choice.
-* **Type of Data**: Select **Binary** or **JSON**.
-* **Mode**: Choose from:
-  * **Load All Input Data**: Use all the node's input data.
-  * **Load Specific Data**: Use [expressions](/build/work-with-data/expressions-versus-data-nodes/) to define the data you want to load. You can add text as well as expressions. This means you can create a custom document from a mix of text and expressions.
-* **Data Format**: Displays when you set **Type of Data** to **Binary**. Select the file MIME type for your binary data. Set to **Automatically Detect by MIME Type** if you want n8n to set the data format for you. If you set a specific data format and the incoming file MIME type doesn't match it, the node errors. If you use **Automatically Detect by MIME Type**, the node falls back to text format if it can't match the file MIME type to a supported data format.
+* **Text Splitting**：从以下选项中选择：
+  * **Simple**：使用 [Recursive Character Text Splitter](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-textsplitterrecursivecharactertextsplitter/)，块大小为 1000，重叠为 200。
+  * **Custom**：允许你连接任选的文本分割器。
+* **Type of Data**：选择 **Binary** 或 **JSON**。
+* **Mode**：从以下选项中选择：
+  * **Load All Input Data**：使用节点的全部输入数据。
+  * **Load Specific Data**：用[表达式](/build/work-with-data/expressions-versus-data-nodes/)定义你要加载的数据。你既可以添加文本，也可以添加表达式。这意味着你可以用文本与表达式的组合创建自定义文档。
+* **Data Format**：把 **Type of Data** 设为 **Binary** 时显示。为你的二进制数据选择文件的 MIME 类型。如果想让 n8n 替你设置数据格式，选择 **Automatically Detect by MIME Type**。如果你设置了具体的数据格式，而传入文件的 MIME 类型与之不符，节点会报错。如果使用 **Automatically Detect by MIME Type**，当文件 MIME 类型匹配不到受支持的数据格式时，节点会回退为文本格式。
 
-## Node options <a id="node-options"></a>
+## 节点选项 <a id="node-options"></a>
 
-* **Metadata**: Set the metadata that should accompany the document in the vector store. This is what you match to using the **Metadata Filter** option when retrieving data using the vector store nodes.
+* **Metadata**：设置要随文档一同存入向量存储的元数据。用向量存储节点检索数据时，**Metadata Filter** 选项匹配的就是它。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Default Data Loader node documentation integration templates](https://n8n.io/integrations/default-data-loader) or [search all templates](https://n8n.io/workflows/)
+[浏览 Default Data Loader 节点文档集成模板](https://n8n.io/integrations/default-data-loader)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [LangChain's documentation on document loaders](https://docs.langchain.com/oss/javascript/integrations/document_loaders/file_loaders) for more information about the service.
+更多关于该服务的信息，参见 [LangChain 的文档加载器文档](https://docs.langchain.com/oss/javascript/integrations/document_loaders/file_loaders)。
 
-View n8n's [Advanced AI](/build/integrate-ai/) documentation.
+查看 n8n 的 [Advanced AI](/build/integrate-ai/) 文档。
 
-[^1]: A vector store, or vector database, stores mathematical representations of information. Use with embeddings and retrievers to create a database that your AI can access when answering questions.
-
+[^1]: 向量存储（vector store），即向量数据库，存储信息的数学表示。配合嵌入（embedding）和检索器使用，可创建一个 AI 在回答问题时能访问的数据库。

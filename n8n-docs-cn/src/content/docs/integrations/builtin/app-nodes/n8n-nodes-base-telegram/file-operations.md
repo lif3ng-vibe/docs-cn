@@ -1,29 +1,28 @@
 ---
-title: "File operations"
+title: "文件操作"
 ---
 
 
-Documentation for the File operations in the Telegram node in n8n, a workflow automation platform. Includes details to configure all File operations.
+n8n（自动化工作流平台）中 Telegram 节点文件操作（File operations）的文档。包含配置所有文件操作的详细说明。
 
-Use this operation to get a file from Telegram. Refer to [Telegram](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/) for more information on the Telegram node itself.
+此操作用于从 Telegram 获取文件。Telegram 节点本身的更多信息参见 [Telegram](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/)。
 
 :::note
-**This node can be used as an AI tool**
+**此节点可用作 AI 工具**
 
-This node can be used to enhance the capabilities of an AI agent. When used in this way, many parameters can be set automatically, or with information directed by AI - find out more in the [AI tool parameters documentation](/build/integrate-ai/ai-examples/use-ai-for-parameters/).
+此节点可用于增强 AI 智能体的能力。以这种方式使用时，许多参数可以自动设置，或根据 AI 提供的信息设置——更多信息参见 [AI 工具参数文档](/build/integrate-ai/ai-examples/use-ai-for-parameters/)。
 :::
 
 ## Get File <a id="get-file"></a>
 
-Use this operation to get a file from Telegram using the Bot API [getFile](https://core.telegram.org/bots/api#getfile) method.
+此操作使用 Bot API 的 [getFile](https://core.telegram.org/bots/api#getfile) 方法从 Telegram 获取文件。
 
-Enter these parameters:
+输入以下参数：
 
-* **Credential to connect with**: Create or select an existing [Telegram credential](/integrations/builtin/credentials/telegram/).
-* **Resource**: Select **File**.
-* **Operation**: Select **Get**.
-* **File ID**: Enter the ID of the file you want to get.
-* **Download**: Choose whether you want the node to download the file (turned on) or not (turned off).
+* **Credential to connect with**：创建或选择一个已有的 [Telegram 凭据](/integrations/builtin/credentials/telegram/)。
+* **Resource**：选择 **File**。
+* **Operation**：选择 **Get**。
+* **File ID**：输入你要获取的文件的 ID。
+* **Download**：选择是否让节点下载该文件（开启为下载，关闭为不下载）。
 
-Refer to the Telegram Bot API [getFile](https://core.telegram.org/bots/api#getfile) documentation for more information.
-
+更多信息参见 Telegram Bot API 的 [getFile](https://core.telegram.org/bots/api#getfile) 文档。

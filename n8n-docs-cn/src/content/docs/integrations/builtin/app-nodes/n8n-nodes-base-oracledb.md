@@ -3,67 +3,67 @@ title: "Oracle Database"
 ---
 
 
-Learn how to use the Oracle Database node in n8n. Follow technical documentation to integrate Oracle Database node into your workflows.
+了解如何在 n8n 中使用 Oracle Database 节点。参考技术文档，把 Oracle Database 节点集成到你的工作流中。
 
-Use the Oracle Database node to automate work in Oracle Database, and integrate Oracle Database with other applications. n8n has built-in support for a wide range of Oracle Database features which includes executing an SQL statement, fetching, inserting, updating or deleting data from Oracle Database. This node uses the [node-oracledb driver](https://github.com/oracle/node-oracledb) internally.
+用 Oracle Database 节点自动化 Oracle Database 中的工作，并把 Oracle Database 与其他应用集成。n8n 内置支持丰富的 Oracle Database 功能，包括执行 SQL 语句，以及从 Oracle Database 中查询、插入、更新或删除数据。此节点内部使用 [node-oracledb 驱动](https://github.com/oracle/node-oracledb)。
 
-On this page, you'll find a list of operations the Oracle Database node supports and links to more resources.
+本页列出 Oracle Database 节点支持的操作，并提供更多资源的链接。
 
 :::note
-Refer to [Oracle Database credentials](/integrations/builtin/credentials/oracledb/) for guidance on setting up authentication.
+身份验证的设置指引参见 [Oracle Database 凭据](/integrations/builtin/credentials/oracledb/)。
 
-Requires Oracle Database **19c or later**. For advanced Oracle Database features like Transparent Application Continuity (TAC) and Sharding, also requires Oracle Client Libraries **19c or later**.
+需要 Oracle Database **19c 或更高版本**。要使用 Transparent Application Continuity（TAC）和分片（Sharding）等 Oracle Database 高级功能，还需要 Oracle Client Libraries **19c 或更高版本**。
 :::
 
 :::note
-**This node can be used as an AI tool**
+**此节点可用作 AI 工具**
 
-This node can be used to enhance the capabilities of an AI agent. When used in this way, many parameters can be set automatically, or with information directed by AI - find out more in the [AI tool parameters documentation](/build/integrate-ai/ai-examples/use-ai-for-parameters/).
+此节点可用于增强 AI 智能体的能力。以这种方式使用时，许多参数可以自动设置，或根据 AI 提供的信息设置——更多信息参见 [AI 工具参数文档](/build/integrate-ai/ai-examples/use-ai-for-parameters/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
-* [**Delete**](#delete): Delete an entire table or rows in a table
-* [**Execute SQL**](#execute-sql): Execute an SQL statement
-* [**Insert**](#insert): Insert rows in a table
-* [**Insert or Update**](#insert-or-update): Insert or update rows in a table
-* [**Select**](#select): Select rows from a table
-* [**Update**](#update): Update rows in a table
+* [**Delete**](#delete)：删除整个表或表中的行
+* [**Execute SQL**](#execute-sql)：执行 SQL 语句
+* [**Insert**](#insert)：在表中插入行
+* [**Insert or Update**](#insert-or-update)：在表中插入或更新行
+* [**Select**](#select)：从表中查询行
+* [**Update**](#update)：更新表中的行
 
 ### Delete <a id="delete"></a>
 
-Use this operation to delete an entire table or rows in a table.
+使用此操作删除整个表或表中的行。
 
-Enter these parameters:
+输入以下参数：
 
-* **Credential to connect with**: Create or select an existing [Oracle Database credential](/integrations/builtin/credentials/oracledb/).
-* **Operation**: Select **Delete**.
-* **Schema**: Choose the schema that contains the table you want to work on. Select **From list** to choose the schema from the dropdown list or **By Name** to enter the schema name.
-* **Table**: Choose the table that you want to work on. Select **From list** to choose the table from the dropdown list, or select **By Name** to enter the table name.
-* **Command**: The deletion action to take:
-  * **Truncate**: Removes the table's data but preserves the table's structure.
-  * **Delete**: Delete the rows that match the "Select Rows" condition. If you don't select anything, Oracle Database deletes all rows.
-    * **Select Rows**: Define a **Column**, **Operator**, and **Value** to match rows on. The value can be passed as JSON using expression or string.
-    * **Combine Conditions**: How to combine the conditions in "Select Rows". The **AND** requires all conditions to be true, while **OR** requires at least one condition to be true.
-  * **Drop**: Deletes the table's data and structure permanently.
+* **Credential to connect with**：创建或选择一个已有的 [Oracle Database 凭据](/integrations/builtin/credentials/oracledb/)。
+* **Operation**：选择 **Delete**。
+* **Schema**：选择包含你要操作的表的模式（schema）。选择 **From list** 从下拉列表中选择模式，或选择 **By Name** 输入模式名称。
+* **Table**：选择你要操作的表。选择 **From list** 从下拉列表中选择表，或选择 **By Name** 输入表名。
+* **Command**：要执行的删除动作：
+  * **Truncate**：清空表数据但保留表结构。
+  * **Delete**：删除匹配 "Select Rows" 条件的行。如果不选择任何内容，Oracle Database 会删除所有行。
+    * **Select Rows**：定义用于匹配行的 **Column**、**Operator** 和 **Value**。该值可以通过表达式以 JSON 形式传入，也可以用字符串。
+    * **Combine Conditions**："Select Rows" 中条件的组合方式。**AND** 要求所有条件都为真，**OR** 要求至少一个条件为真。
+  * **Drop**：永久删除表的数据和结构。
 
-#### Delete options <a id="delete-options"></a>
+#### Delete 选项 <a id="delete-options"></a>
 
-* **Auto Commit**: When this property is set to true, the transaction in the current connection is automatically committed at the end of statement execution.
-* **Statement Batching**: The way to send statements to the database:
-  * **Single Statement**: A single statement for all incoming items.
-  * **Independently**: Execute one statement per incoming item of the execution.
-  * **Transaction**: Execute all statements in a transaction. If a failure occurs, Oracle Database rolls back all changes.
+* **Auto Commit**：此属性设为 true 时，当前连接中的事务会在语句执行结束时自动提交。
+* **Statement Batching**：向数据库发送语句的方式：
+  * **Single Statement**：对所有传入条目使用单条语句。
+  * **Independently**：为执行的每个传入条目各执行一条语句。
+  * **Transaction**：在一个事务中执行所有语句。如果发生失败，Oracle Database 会回滚所有更改。
 
 ### Execute SQL <a id="execute-sql"></a>
 
-Use this operation to execute an SQL statement.
+使用此操作执行 SQL 语句。
 
-Enter these parameters:
+输入以下参数：
 
-* **Credential to connect with**: Create or select an existing [Oracle Database credential](/integrations/builtin/credentials/oracledb/).
-* **Operation**: Execute SQL **Execute SQL**.
-* **Statement**: The SQL statement to execute. You can use n8n [expressions](/build/work-with-data/expressions-versus-data-nodes/) and positional parameters like `:1`, `:2`, or named parameters like `:name`, `:id` to use with [Use bind parameters](#use-bind-parameters). To run a PL/SQL procedure, for example `demo`, you can use:
+* **Credential to connect with**：创建或选择一个已有的 [Oracle Database 凭据](/integrations/builtin/credentials/oracledb/)。
+* **Operation**：Execute SQL（**Execute SQL**）。
+* **Statement**：要执行的 SQL 语句。你可以使用 n8n [表达式](/build/work-with-data/expressions-versus-data-nodes/)，也可以使用位置参数（如 `:1`、`:2`）或命名参数（如 `:name`、`:id`），配合[使用绑定参数](#use-bind-parameters)使用。要运行 PL/SQL 过程，例如 `demo`，可以这样写：
 
 ```sql
 BEGIN
@@ -71,170 +71,170 @@ BEGIN
 END;
 ```
 
-#### Execute Statement options <a id="execute-statement-options"></a>
+#### Execute Statement 选项 <a id="execute-statement-options"></a>
 
-* **Auto Commit**: When this property is set to true, the transaction in the current connection is automatically committed at the end of statement execution.
-* **Bind Variable Placeholder Values**: Enter the values for the bind parameters used in the statement [Use bind parameters](#use-bind-parameters).
-* **Output Numbers As String**: Indicates if the numbers should be retrieved as a String.
-* **Fetch Array Size**: This property is a number that sets the size of an internal buffer used for fetching query rows from Oracle Database. Changing it may affect query performance but does not affect how many rows are returned to the application.
-* **Number of Rows to Prefetch**: This property is a query tuning option to set the number of additional rows the underlying Oracle driver fetches during the internal initial statement execution phase of a query.
+* **Auto Commit**：此属性设为 true 时，当前连接中的事务会在语句执行结束时自动提交。
+* **Bind Variable Placeholder Values**：输入语句中使用的绑定参数的值，参见[使用绑定参数](#use-bind-parameters)。
+* **Output Numbers As String**：指定是否以字符串形式获取数字。
+* **Fetch Array Size**：此属性是一个数字，设置从 Oracle Database 获取查询行时使用的内部缓冲区的大小。更改它可能影响查询性能，但不影响返回给应用的行数。
+* **Number of Rows to Prefetch**：此属性是查询调优选项，设置底层 Oracle 驱动在查询的内部初始语句执行阶段额外获取的行数。
 
 ### Insert <a id="insert"></a>
 
-Use this operation to insert rows in a table.
+使用此操作在表中插入行。
 
-Enter these parameters:
+输入以下参数：
 
-* **Credential to connect with**: Create or select an existing [Oracle Database credential](/integrations/builtin/credentials/oracledb/).
-* **Operation**: Select **Insert**.
-* **Schema**: Choose the schema that contains the table you want to work on. Select **From list** to choose the schema from the dropdown list or **By Name** to enter the schema name.
-* **Table**: Choose the table that you want to work on. Select **From list** to choose the table from the dropdown list, or select **By Name** to enter the table name.
-* **Mapping Column Mode**: How to map column names to incoming data:
-  * **Map Each Column Manually**: Select the values to use for each column [Use n8n expressions for bind values](#use-n8n-expressions-for-bind-values).
-  * **Map Automatically**: Automatically map incoming data to matching column names in Oracle Database. The incoming data field names must match the column names in Oracle Database for this to work. If necessary, consider using the [edit fields (set) node](/integrations/builtin/core-nodes/n8n-nodes-base-set/) before this node to adjust the format as needed.
+* **Credential to connect with**：创建或选择一个已有的 [Oracle Database 凭据](/integrations/builtin/credentials/oracledb/)。
+* **Operation**：选择 **Insert**。
+* **Schema**：选择包含你要操作的表的模式（schema）。选择 **From list** 从下拉列表中选择模式，或选择 **By Name** 输入模式名称。
+* **Table**：选择你要操作的表。选择 **From list** 从下拉列表中选择表，或选择 **By Name** 输入表名。
+* **Mapping Column Mode**：如何把列名映射到传入数据：
+  * **Map Each Column Manually**：为每一列选择要使用的值，参见[使用 n8n 表达式作为绑定值](#use-n8n-expressions-for-bind-values)。
+  * **Map Automatically**：自动把传入数据映射到 Oracle Database 中匹配的列名。要使此方式生效，传入数据的字段名必须与 Oracle Database 中的列名一致。如有需要，可考虑在此节点前使用 [edit fields (set) 节点](/integrations/builtin/core-nodes/n8n-nodes-base-set/)调整格式。
 
-#### Insert options <a id="insert-options"></a>
+#### Insert 选项 <a id="insert-options"></a>
 
-* **Auto Commit**: When this property is set to true, the transaction in the current connection is automatically committed at the end of statement execution.
-* **Output Columns**: Choose which columns to output. You can select from a list of available columns or specify IDs using [expressions](/build/work-with-data/expressions-versus-data-nodes/).
-* **Statement Batching**: The way to send statements to the database:
-  * **Single Statement**: A single statement for all incoming items.
-  * **Independently**: Execute one statement per incoming item of the execution.
-  * **Transaction**: Execute all statements in a transaction. If a failure occurs, Oracle Database rolls back all changes.
+* **Auto Commit**：此属性设为 true 时，当前连接中的事务会在语句执行结束时自动提交。
+* **Output Columns**：选择要输出的列。你可以从可用列的列表中选择，也可以使用[表达式](/build/work-with-data/expressions-versus-data-nodes/)指定 ID。
+* **Statement Batching**：向数据库发送语句的方式：
+  * **Single Statement**：对所有传入条目使用单条语句。
+  * **Independently**：为执行的每个传入条目各执行一条语句。
+  * **Transaction**：在一个事务中执行所有语句。如果发生失败，Oracle Database 会回滚所有更改。
 
 ### Insert or Update <a id="insert-or-update"></a>
 
-Use this operation to insert or update rows in a table.
+使用此操作在表中插入或更新行。
 
-Enter these parameters:
+输入以下参数：
 
-* **Credential to connect with**: Create or select an existing [Oracle Database credential](/integrations/builtin/credentials/oracledb/).
-* **Operation**: Select **Insert or Update**.
-* **Schema**: Choose the schema that contains the table you want to work on. Select **From list** to choose the schema from the dropdown list or **By Name** to enter the schema name.
-* **Table**: Choose the table that you want to work on. Select **From list** to choose the table from the dropdown list, or select **By Name** to enter the table name.
-* **Mapping Column Mode**: How to map column names to incoming data:
-  * **Map Each Column Manually**: Select the values to use for each column [Use n8n expressions for bind values](#use-n8n-expressions-for-bind-values).
-  * **Map Automatically**: Automatically map incoming data to matching column names in Oracle Database. The incoming data field names must match the column names in Oracle Database for this to work. If necessary, consider using the [edit fields (set) node](/integrations/builtin/core-nodes/n8n-nodes-base-set/) before this node to adjust the format as needed.
+* **Credential to connect with**：创建或选择一个已有的 [Oracle Database 凭据](/integrations/builtin/credentials/oracledb/)。
+* **Operation**：选择 **Insert or Update**。
+* **Schema**：选择包含你要操作的表的模式（schema）。选择 **From list** 从下拉列表中选择模式，或选择 **By Name** 输入模式名称。
+* **Table**：选择你要操作的表。选择 **From list** 从下拉列表中选择表，或选择 **By Name** 输入表名。
+* **Mapping Column Mode**：如何把列名映射到传入数据：
+  * **Map Each Column Manually**：为每一列选择要使用的值，参见[使用 n8n 表达式作为绑定值](#use-n8n-expressions-for-bind-values)。
+  * **Map Automatically**：自动把传入数据映射到 Oracle Database 中匹配的列名。要使此方式生效，传入数据的字段名必须与 Oracle Database 中的列名一致。如有需要，可考虑在此节点前使用 [edit fields (set) 节点](/integrations/builtin/core-nodes/n8n-nodes-base-set/)调整格式。
 
-#### Insert or Update options <a id="insert-or-update-options"></a>
+#### Insert or Update 选项 <a id="insert-or-update-options"></a>
 
-* **Auto Commit**: When this property is set to true, the transaction in the current connection is automatically committed at the end of statement execution.
-* **Output Columns**: Choose which columns to output. You can select from a list of available columns or specify IDs using [expressions](/build/work-with-data/expressions-versus-data-nodes/).
-* **Statement Batching**: The way to send statements to the database:
-  * **Single Statement**: A single statement for all incoming items.
-  * **Independently**: Execute one statement per incoming item of the execution.
-  * **Transaction**: Execute all statements in a transaction. If a failure occurs, Oracle Database rolls back all changes.
+* **Auto Commit**：此属性设为 true 时，当前连接中的事务会在语句执行结束时自动提交。
+* **Output Columns**：选择要输出的列。你可以从可用列的列表中选择，也可以使用[表达式](/build/work-with-data/expressions-versus-data-nodes/)指定 ID。
+* **Statement Batching**：向数据库发送语句的方式：
+  * **Single Statement**：对所有传入条目使用单条语句。
+  * **Independently**：为执行的每个传入条目各执行一条语句。
+  * **Transaction**：在一个事务中执行所有语句。如果发生失败，Oracle Database 会回滚所有更改。
 
 ### Select <a id="select"></a>
 
-Use this operation to select rows in a table.
+使用此操作查询表中的行。
 
-Enter these parameters:
+输入以下参数：
 
-* **Credential to connect with**: Create or select an existing [Oracle Database credential](/integrations/builtin/credentials/oracledb/).
-* **Operation**: Select **Select**.
-* **Schema**: Choose the schema that contains the table you want to work on. Select **From list** to choose the schema from the dropdown list or **By Name** to enter the schema name.
-* **Table**: Choose the table that you want to work on. Select **From list** to choose the table from the dropdown list, or select **By Name** to enter the table name.
-* **Return All**: Whether to return all results or only up to a given limit.
-* **Limit**: The maximum number of items to return when **Return All** is disabled.
-* **Start After**: Read a large table one page at a time. This parameter is available when **Return All** is disabled. Refer to [Read an Oracle Database table page by page with Start After](#read-an-oracle-database-table-page-by-page-with-start-after).
-* **Select Rows**: Set the conditions to select rows. Define a **Column**, **Operator**, and **Value**(as `json`) to match rows on. The **Value** can vary by type — for example with Fixed mode:
+* **Credential to connect with**：创建或选择一个已有的 [Oracle Database 凭据](/integrations/builtin/credentials/oracledb/)。
+* **Operation**：选择 **Select**。
+* **Schema**：选择包含你要操作的表的模式（schema）。选择 **From list** 从下拉列表中选择模式，或选择 **By Name** 输入模式名称。
+* **Table**：选择你要操作的表。选择 **From list** 从下拉列表中选择表，或选择 **By Name** 输入表名。
+* **Return All**：是返回全部结果，还是只返回到给定上限为止。
+* **Limit**：**Return All** 关闭时要返回的最大条目数。
+* **Start After**：一次一页地读取大表。**Return All** 关闭时可用此参数。参见[用 Start After 逐页读取 Oracle Database 表](#read-an-oracle-database-table-page-by-page-with-start-after)。
+* **Select Rows**：设置查询行的条件。定义用于匹配行的 **Column**、**Operator** 和 **Value**（`json` 格式）。**Value** 的类型可以不同——例如在 Fixed 模式下：
   * String: "hello", hellowithoutquotes, "hello with space"
   * Number: 12
   * JSON: { "key": "val" }
 
-If you don't select anything, Oracle Database selects all rows.
+如果不选择任何内容，Oracle Database 会查询所有行。
 
-* **Combine Conditions**: How to combine the conditions in **Select Rows**. The **AND** requires all conditions to be true, while **OR** requires at least one condition to be true.
-* **Sort**: Choose how to sort the selected rows. Choose a **Column** from a list or by ID and a sort **Direction**.
+* **Combine Conditions**：**Select Rows** 中条件的组合方式。**AND** 要求所有条件都为真，**OR** 要求至少一个条件为真。
+* **Sort**：选择如何排序查询到的行。从列表中或按 ID 选择 **Column**，再选择排序 **Direction**。
 
-#### Read an Oracle Database table page by page with Start After
+#### 用 Start After 逐页读取 Oracle Database 表 <a id="read-an-oracle-database-table-page-by-page-with-start-after"></a>
 
 :::note
-**Feature availability**
+**功能可用性**
 
-The **Start After** parameter of the **Oracle Database** node is available from n8n 3.4.1. No n8n 2.x release includes it.
+**Oracle Database** 节点的 **Start After** 参数自 n8n 3.4.1 起可用。所有 n8n 2.x 版本都不包含它。
 :::
 
-**Start After** lets the **Select** operation of the Oracle Database node read a large table one page at a time. **Limit** sets the page size. Each run returns the rows that come after the last row of the previous page.
+**Start After** 让 Oracle Database 节点的 **Select** 操作一次一页地读取大表。**Limit** 设置页大小。每次运行返回上一页最后一行之后的行。
 
-To read a table page by page:
+要逐页读取一张表：
 
-1. Turn off **Return All** and set **Limit** to the number of rows you want in each page.
-2. Select **Add Start After**.
-3. In **Column**, choose the column to page by, for example the primary key.
-4. Leave **Value** empty to get the first page.
-5. To get the next page, set **Value** to the value of **Column** in the last row of the previous page.
-6. Repeat until a page returns fewer rows than **Limit**.
+1. 关闭 **Return All**，并把 **Limit** 设为每页想要的行数。
+2. 选择 **Add Start After**。
+3. 在 **Column** 中选择用于分页的列，例如主键。
+4. **Value** 留空即可获取第一页。
+5. 要获取下一页，把 **Value** 设为上一页最后一行中 **Column** 的值。
+6. 重复此过程，直到某一页返回的行数少于 **Limit**。
 
-When no rows remain, the Oracle Database node returns one item with `success: true` instead of an empty page. Stop the loop when the last item has no value for **Column**, and don't pass that item to **Value**. An empty **Value** starts the table again.
+当没有剩余行时，Oracle Database 节点会返回一个带 `success: true` 的条目，而不是空页。当最后一个条目没有 **Column** 值时停止循环，并且不要把这个条目传给 **Value**。空的 **Value** 会重新从头开始读取表。
 
-The node runs once for each input item. In a loop, pass it only the last row of the previous page, for example with a **Limit** node that keeps the last item. Then set **Value** with an expression like `{{ $json.ID }}`.
+节点会为每个输入条目运行一次。在循环中，只把上一页的最后一行传给它，例如使用只保留最后一个条目的 **Limit** 节点。然后用 `{{ $json.ID }}` 这样的表达式设置 **Value**。
 
-Conditions in **Select Rows** apply to every page.
+**Select Rows** 中的条件对每一页都生效。
 
-The node checks **Column** before each page and stops with an error that names the problem. **Column** must meet these requirements:
+节点在读取每一页前都会检查 **Column**，不符合要求时会报错停止，错误信息会说明问题所在。**Column** 必须满足以下要求：
 
-* It has a primary key, a unique constraint, or a unique index on that column alone. A key, constraint, or index on more than one column doesn't count.
-* It's `NOT NULL`.
-* Its type is `NUMBER`, `VARCHAR2`, `NVARCHAR2`, `CHAR`, or `NCHAR`.
-* For a text column, the `NLS_SORT` setting of the database session is `BINARY`. With another setting, use a `NUMBER` column.
-* It's in **Output Columns**, if you set that option.
+* 该列上存在主键、唯一约束，或仅针对该列的唯一索引。作用于多列的键、约束或索引不算数。
+* 它是 `NOT NULL` 的。
+* 它的类型是 `NUMBER`、`VARCHAR2`、`NVARCHAR2`、`CHAR` 或 `NCHAR`。
+* 对于文本列，数据库会话的 `NLS_SORT` 设置必须是 `BINARY`。如果是其他设置，请改用 `NUMBER` 列。
+* 如果你设置了 **Output Columns** 选项，该列必须包含在其中。
 
-For some `NUMBER` columns, turn on **Output Numbers As String** in the options. Without it, n8n would round the values, so the node stops with an error. This applies when:
+对于某些 `NUMBER` 列，请在选项中打开 **Output Numbers As String**。否则 n8n 会对值做四舍五入，节点会报错停止。以下情况适用：
 
-* The declaration of **Column** has decimal places and a precision above 15, for example `NUMBER(18,2)`. The node checks the declaration, not the values.
-* **Column** has values above 9007199254740991 or below -9007199254740991.
-* The declaration of **Column** is `NUMBER` with no precision or scale, and its values have a fraction.
+* **Column** 的声明带有小数位且精度高于 15，例如 `NUMBER(18,2)`。节点检查的是声明，而不是实际值。
+* **Column** 中存在大于 9007199254740991 或小于 -9007199254740991 的值。
+* **Column** 的声明是不带精度和标度的 `NUMBER`，且其值带有小数部分。
 
-**Start After** sets the sort order of the pages:
+**Start After** 决定各页的排序方式：
 
-* Without **Sort** rules, the node sorts by **Column** in ascending order.
-* If you add **Sort** rules, **Column** must be the first rule.
-* To get the highest values first, sort **Column** in descending order. Each page then returns the rows before **Value**.
+* 没有 **Sort** 规则时，节点按 **Column** 升序排序。
+* 如果添加了 **Sort** 规则，**Column** 必须是第一条规则。
+* 要先获取最大的值，按 **Column** 降序排序。此时每页返回的是 **Value** 之前的行。
 
-#### Select options <a id="select-options"></a>
+#### Select 选项 <a id="select-options"></a>
 
-* **Auto Commit**: When this property is set to true, the transaction in the current connection is automatically committed at the end of statement execution.
-* **Output Columns**: Choose which columns to output. You can select from a list of available columns or specify IDs using [expressions](/build/work-with-data/expressions-versus-data-nodes/). If you set **Start After**, include its **Column** here.
-* **Output Numbers As String**: Indicates if the numbers should be retrieved as a String.
-* **Fetch Array Size**: This property is a number that sets the size of an internal buffer used for fetching query rows from Oracle Database. Changing it may affect query performance but does not affect how many rows are returned to the application.
-* **Number of Rows to Prefetch**: This property is a query tuning option to set the number of additional rows the underlying Oracle driver fetches during the internal initial statement execution phase of a query.
+* **Auto Commit**：此属性设为 true 时，当前连接中的事务会在语句执行结束时自动提交。
+* **Output Columns**：选择要输出的列。你可以从可用列的列表中选择，也可以使用[表达式](/build/work-with-data/expressions-versus-data-nodes/)指定 ID。如果设置了 **Start After**，请把它的 **Column** 包含在这里。
+* **Output Numbers As String**：指定是否以字符串形式获取数字。
+* **Fetch Array Size**：此属性是一个数字，设置从 Oracle Database 获取查询行时使用的内部缓冲区的大小。更改它可能影响查询性能，但不影响返回给应用的行数。
+* **Number of Rows to Prefetch**：此属性是查询调优选项，设置底层 Oracle 驱动在查询的内部初始语句执行阶段额外获取的行数。
 
 ### Update <a id="update"></a>
 
-Use this operation to update rows in a table.
+使用此操作更新表中的行。
 
-Enter these parameters:
+输入以下参数：
 
-* **Credential to connect with**: Create or select an existing [Oracle Database credential](/integrations/builtin/credentials/oracledb/).
-* **Operation**: Select **Update**.
-* **Schema**: Choose the schema that contains the table you want to work on. Select **From list** to choose the schema from the dropdown list or **By Name** to enter the schema name.
-* **Table**: Choose the table that you want to work on. Select **From list** to choose the table from the dropdown list, or select **By Name** to enter the table name.
-* **Mapping Column Mode**: How to map column names to incoming data:
-  * **Map Each Column Manually**: Select the values to use for each column [Use n8n expressions for bind values](#use-n8n-expressions-for-bind-values).
-  * **Map Automatically**: Automatically map incoming data to matching column names in Oracle Database. The incoming data field names must match the column names in Oracle Database for this to work. If necessary, consider using the [edit fields (set) node](/integrations/builtin/core-nodes/n8n-nodes-base-set/) before this node to adjust the format as needed.
+* **Credential to connect with**：创建或选择一个已有的 [Oracle Database 凭据](/integrations/builtin/credentials/oracledb/)。
+* **Operation**：选择 **Update**。
+* **Schema**：选择包含你要操作的表的模式（schema）。选择 **From list** 从下拉列表中选择模式，或选择 **By Name** 输入模式名称。
+* **Table**：选择你要操作的表。选择 **From list** 从下拉列表中选择表，或选择 **By Name** 输入表名。
+* **Mapping Column Mode**：如何把列名映射到传入数据：
+  * **Map Each Column Manually**：为每一列选择要使用的值，参见[使用 n8n 表达式作为绑定值](#use-n8n-expressions-for-bind-values)。
+  * **Map Automatically**：自动把传入数据映射到 Oracle Database 中匹配的列名。要使此方式生效，传入数据的字段名必须与 Oracle Database 中的列名一致。如有需要，可考虑在此节点前使用 [edit fields (set) 节点](/integrations/builtin/core-nodes/n8n-nodes-base-set/)调整格式。
 
-#### Update options <a id="update-options"></a>
+#### Update 选项 <a id="update-options"></a>
 
-* **Auto Commit**: When this property is set to true, the transaction in the current connection is automatically committed at the end of statement execution.
-* **Output Columns**: Choose which columns to output. You can select from a list of available columns or specify IDs using [expressions](/build/work-with-data/expressions-versus-data-nodes/).
-* **Statement Batching**: The way to send statements to the database:
-  * **Single Statement**: A single statement for all incoming items.
-  * **Independently**: Execute one statement per incoming item of the execution.
-  * **Transaction**: Execute all statements in a transaction. If a failure occurs, Oracle Database rolls back all changes.
+* **Auto Commit**：此属性设为 true 时，当前连接中的事务会在语句执行结束时自动提交。
+* **Output Columns**：选择要输出的列。你可以从可用列的列表中选择，也可以使用[表达式](/build/work-with-data/expressions-versus-data-nodes/)指定 ID。
+* **Statement Batching**：向数据库发送语句的方式：
+  * **Single Statement**：对所有传入条目使用单条语句。
+  * **Independently**：为执行的每个传入条目各执行一条语句。
+  * **Transaction**：在一个事务中执行所有语句。如果发生失败，Oracle Database 会回滚所有更改。
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [SQL Language Reference](https://www.oracle.com/pls/topic/lookup?ctx=dblatest\&id=SQLRF) for more information about the service.
+更多关于该服务的信息，参见 [SQL Language Reference](https://www.oracle.com/pls/topic/lookup?ctx=dblatest\&id=SQLRF)。
 
-Refer to [node-oracledb documentation](https://node-oracledb.readthedocs.io/en/latest/) for more information about the node-oracledb driver.
+更多关于 node-oracledb 驱动的信息，参见 [node-oracledb 文档](https://node-oracledb.readthedocs.io/en/latest/)。
 
-## Use bind parameters <a id="use-bind-parameters"></a>
+## 使用绑定参数 <a id="use-bind-parameters"></a>
 
-When creating a statement to run on an Oracle database instance, you can use the **Bind Variable Placeholder Values** field in the **Options** section to load data into the statement. n8n sanitizes data in statement parameters, which prevents SQL injection.
+在创建要在 Oracle 数据库实例上运行的语句时，你可以使用 **Options** 部分中的 **Bind Variable Placeholder Values** 字段向语句中加载数据。n8n 会净化语句参数中的数据，防止 SQL 注入。
 
-For example, you would want to find specific fruits by their color. Given the following input data:
+例如，你想按颜色查找特定的水果。给定以下输入数据：
 
 ```js
 [
@@ -251,57 +251,56 @@ For example, you would want to find specific fruits by their color. Given the fo
 ]
 ```
 
-You can write a statement like:
+你可以写出这样的语句：
 
 ```sql
 SELECT * FROM FRUITS WHERE COLOR = :col
 ```
 
-Then in **Bind Variable Placeholder Values**, provide the field values to use. You can provide fixed values or expressions. For this example, use expressions so the node can pull the color from each input item in turn:
+然后在 **Bind Variable Placeholder Values** 中提供要使用的字段值。你可以提供固定值或表达式。本例中使用表达式，让节点能依次从每个输入条目中取出颜色：
 
 ```js
 // fruits is an example table name
 fruits, {{ $json.color }} 
 ```
 
-## Use n8n Expressions for bind values <a id="use-n8n-expressions-for-bind-values"></a>
+## 使用 n8n 表达式作为绑定值 <a id="use-n8n-expressions-for-bind-values"></a>
 
-For **Values to Send**, you can provide inputs using n8n Expressions. Below are examples for different data types — you can either enter constant values or reference fields from previous items (`$json`):
+对于 **Values to Send**，你可以使用 n8n 表达式提供输入。下面是不同数据类型的示例——你可以输入常量值，或引用之前条目中的字段（`$json`）：
 
 ### JSON <a id="json"></a>
 
-* Constant: `{{ { k1: "v1", k2: "v2" } }}`
-* From a previous item: `{{ $json.COL_JSON }}`
+* 常量：`{{ { k1: "v1", k2: "v2" } }}`
+* 来自上一个条目：`{{ $json.COL_JSON }}`
 
 ### VECTOR <a id="vector"></a>
 
-* Constant: `{{ [1, 2, 3, 4.5] }}`
-* From a previous item: `{{ $json.COL_VECTOR }}`
+* 常量：`{{ [1, 2, 3, 4.5] }}`
+* 来自上一个条目：`{{ $json.COL_VECTOR }}`
 
 ### BLOB <a id="blob"></a>
 
-* Constant: `{{ [94, 87, 34] }}` or `{{ ' BLOB data string' }}`
-* From a previous item: `{{ $json.COL_BLOB }}`
+* 常量：`{{ [94, 87, 34] }}` 或 `{{ ' BLOB data string' }}`
+* 来自上一个条目：`{{ $json.COL_BLOB }}`
 
 ### RAW <a id="raw"></a>
 
-* Constant: `{{ [94, 87, 34] }}`
-* From a previous item: `{{ $json.COL_RAW }}`
+* 常量：`{{ [94, 87, 34] }}`
+* 来自上一个条目：`{{ $json.COL_RAW }}`
 
 ### BOOLEAN <a id="boolean"></a>
 
-* Constant: `{{ true }}`
-* From a previous item: `{{ $json.COL_BOOLEAN }}`
+* 常量：`{{ true }}`
+* 来自上一个条目：`{{ $json.COL_BOOLEAN }}`
 
 ### NUMBER <a id="number"></a>
 
-* Constant: `1234`
-* From a previous item: `{{ $json.COL_NUMBER }}`
+* 常量：`1234`
+* 来自上一个条目：`{{ $json.COL_NUMBER }}`
 
 ## VARCHAR <a id="varchar"></a>
 
-* Constant: `' Hello World '`
-* From a previous item: `{{ $json.COL_CHAR }}`
+* 常量：`' Hello World '`
+* 来自上一个条目：`{{ $json.COL_CHAR }}`
 
-These examples assume JSON keys (e.g. `COL_JSON, COL_VECTOR`) map directly to the respective SQL column types.
-
+这些示例假定 JSON 键（例如 `COL_JSON, COL_VECTOR`）直接映射到对应的 SQL 列类型。

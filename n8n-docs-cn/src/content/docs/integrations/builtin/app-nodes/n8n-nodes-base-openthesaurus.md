@@ -3,23 +3,22 @@ title: "OpenThesaurus"
 ---
 
 
-Learn how to use the OpenThesaurus node in n8n. Follow technical documentation to integrate OpenThesaurus node into your workflows.
+了解如何在 n8n 中使用 OpenThesaurus 节点。参考技术文档，把 OpenThesaurus 节点集成到你的工作流中。
 
-Use the OpenThesaurus node to automate work in OpenThesaurus, and integrate OpenThesaurus with other applications. n8n supports synonym look-up for German words.
+用 OpenThesaurus 节点自动化 OpenThesaurus 中的工作，并把 OpenThesaurus 与其他应用集成。n8n 支持查询德语单词的同义词。
 
-On this page, you'll find a list of operations the OpenThesaurus node supports and links to more resources.
+本页列出 OpenThesaurus 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-OpenThesaurus node doesn't require authentication.
+OpenThesaurus 节点不需要身份验证。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Get synonyms for a German word in German
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse OpenThesaurus node documentation integration templates](https://n8n.io/integrations/openthesaurus) or [search all templates](https://n8n.io/workflows/)
-
+[浏览 OpenThesaurus 节点的集成模板](https://n8n.io/integrations/openthesaurus)或[搜索全部模板](https://n8n.io/workflows/)

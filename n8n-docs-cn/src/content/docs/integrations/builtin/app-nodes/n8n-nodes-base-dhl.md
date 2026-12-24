@@ -3,30 +3,29 @@ title: "DHL"
 ---
 
 
-Learn how to use the DHL node in n8n. Follow technical documentation to integrate DHL node into your workflows.
+了解如何在 n8n 中使用 DHL 节点。参考技术文档，把 DHL 节点集成到你的工作流中。
 
-Use the DHL node to automate work in DHL, and integrate DHL with other applications. n8n has built-in support for a wide range of DHL features, including tracking shipment.
+用 DHL 节点自动化 DHL 中的工作，并把 DHL 与其他应用集成。n8n 内置支持丰富的 DHL 功能，包括追踪货件。
 
-On this page, you'll find a list of operations the DHL node supports and links to more resources.
+本页列出 DHL 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [DHL credentials](/integrations/builtin/credentials/dhl/) for guidance on setting up authentication.
+身份验证的设置指引参见 [DHL 凭据](/integrations/builtin/credentials/dhl/)。
 :::
 
 :::note
-**This node can be used as an AI tool**
+**此节点可用作 AI 工具**
 
-This node can be used to enhance the capabilities of an AI agent. When used in this way, many parameters can be set automatically, or with information directed by AI - find out more in the [AI tool parameters documentation](/build/integrate-ai/ai-examples/use-ai-for-parameters/).
+此节点可用于增强 AI 智能体的能力。以这种方式使用时，许多参数可以自动设置，或根据 AI 提供的信息设置——更多信息参见 [AI 工具参数文档](/build/integrate-ai/ai-examples/use-ai-for-parameters/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Shipment
   * Get Tracking Details
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse DHL node documentation integration templates](https://n8n.io/integrations/dhl) or [search all templates](https://n8n.io/workflows/)
-
+[浏览 DHL 节点的集成模板](https://n8n.io/integrations/dhl)或[搜索全部模板](https://n8n.io/workflows/)

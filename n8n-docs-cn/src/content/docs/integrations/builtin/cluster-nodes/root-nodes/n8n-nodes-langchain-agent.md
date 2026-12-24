@@ -2,46 +2,44 @@
 title: "AI Agent"
 ---
 
+了解如何在 n8n 中使用 AI Agent 节点。参考技术文档，把 AI Agent 节点集成到你的工作流中。
 
-Learn how to use the AI Agent node in n8n. Follow technical documentation to integrate AI Agent node into your workflows.
+AI Agent 节点让你能在 n8n 中构建智能体（AI agent）。连接一个聊天模型和一个或多个工具，智能体会自行决定调用哪些工具来完成任务。
 
-The AI Agent node lets you build an AI agent in n8n. Connect a chat model and one or more tools, and the agent decides which tools to call to complete a task.
-
-An [AI agent](#user-content-fn-1)[^1] is an autonomous system that receives data, makes rational decisions, and acts within its environment to achieve specific goals. The AI agent's environment is everything the agent can access that isn't the agent itself. This agent uses external tools[^2] and APIs to perform actions and retrieve information. It can understand the capabilities of different tools and determine which tool to use depending on the task.
+[智能体](#user-content-fn-1)[^1]是一种自主系统：接收数据、做出理性决策，并在其所处环境中行动以达成特定目标。智能体的环境是指智能体能访问的、不属于智能体自身的一切事物。该智能体使用外部工具[^2]和 API 来执行操作和获取信息。它能理解不同工具的能力，并根据任务判断该用哪个工具。
 
 :::note
-**Connect a tool**
+**连接工具**
 
-You must connect at least one tool [sub-node](/integrations/builtin/cluster-nodes/sub-nodes/) to an AI Agent node.
+你必须给 AI Agent 节点连接至少一个工具[子节点（sub-node）](/integrations/builtin/cluster-nodes/sub-nodes/)。
 :::
 
 :::caution
-**Feature availability**
+**功能可用性**
 
-The AI Agent node's agent type setting is deprecated from n8n 1.82.0. All AI Agent nodes now work as a `Tools Agent`, which was the recommended and most frequently used setting. Workflows or templates using an older AI Agent node set to `Tools Agent` continue to work as expected.
+从 n8n 1.82.0 起，AI Agent 节点的智能体类型设置已弃用。所有 AI Agent 节点现在都作为 `Tools Agent` 运行——这是过去推荐且使用最广泛的设置。使用旧版 AI Agent 节点且设置为 `Tools Agent` 的工作流或模板仍可正常工作。
 
-The version of the node (v1) that has the agent type setting **will be removed from n8n 3.0**. If you're using v1 of the AI Agent node, update to the latest version. For use cases like an SQL Agent, use a Postgres/MySQL tool sub-node with a recent Agent node instead.
+带智能体类型设置的节点版本（v1）**将从 n8n 3.0 起移除**。如果你在用 v1 版 AI Agent 节点，请更新到最新版本。SQL Agent 这类用例，可改用近期的 Agent 节点配合 Postgres/MySQL 工具子节点。
 :::
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse n8n-nodes-langchain.agent integration templates](https://n8n.io/integrations/agent) or [search all templates](https://n8n.io/workflows/)
+[浏览 n8n-nodes-langchain.agent 集成模板](https://n8n.io/integrations/agent)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [LangChain's documentation on agents](https://docs.langchain.com/oss/javascript/langchain/agents) for more information about the service.
+更多关于该服务的信息，参见 [LangChain 智能体文档](https://docs.langchain.com/oss/javascript/langchain/agents)。
 
-New to AI Agents? Read the [n8n blog introduction to AI agents](https://blog.n8n.io/ai-agents/).
+如果你刚接触 AI 智能体，可以阅读 [n8n 博客上的 AI 智能体入门介绍](https://blog.n8n.io/ai-agents/)。
 
-To connect a registry MCP server as a tool with one click, see [MCP servers](/build/integrate-ai/mcp-servers/).
+想一键把 registry MCP 服务器作为工具接入，参见 [MCP 服务器](/build/integrate-ai/mcp-servers/)。
 
-View n8n's [Advanced AI](/build/integrate-ai/) documentation.
+查看 n8n 的 [Advanced AI](/build/integrate-ai/) 文档。
 
-## Common issues <a id="common-issues"></a>
+## 常见问题 <a id="common-issues"></a>
 
-For common errors or issues and suggested resolution steps, refer to [Common Issues](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/common-issues/).
+常见错误、问题及建议的解决步骤，参见[常见问题](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/common-issues/)。
 
-[^1]: AI agents are artificial intelligence systems capable of responding to requests, making decisions, and performing real-world tasks for users. They use large language models (LLMs) to interpret user input and make decisions about how to best process requests using the information and resources they have available.
+[^1]: AI 智能体是能够响应用户请求、做出决策并执行现实任务的人工智能系统。它们使用大语言模型（LLM）解读用户输入，并根据手头的信息和资源决定如何最好地处理请求。
 
-[^2]: In an AI context, a tool is an add-on resource that the AI can refer to for specific information or functionality when responding to a request. The AI model can use a tool to interact with external systems or complete specific, focused tasks.
-
+[^2]: 在 AI 语境中，工具是 AI 在响应请求时可以调用的附加资源，用于获取特定信息或功能。AI 模型可以用工具与外部系统交互，或完成特定、聚焦的任务。

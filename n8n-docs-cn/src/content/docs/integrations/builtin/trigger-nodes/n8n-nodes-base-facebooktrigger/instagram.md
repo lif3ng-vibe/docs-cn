@@ -3,40 +3,39 @@ title: "Instagram"
 ---
 
 
-Learn how to use the Instagram object of the Facebook Trigger node in n8n. Follow technical documentation to integrate the Facebook Trigger node's Instagram object into your workflows.
+了解如何在 n8n 中使用 Facebook Trigger 节点的 Instagram 对象。参考技术文档，把 Facebook Trigger 节点的 Instagram 对象集成到你的工作流中。
 
-Use this object to receive updates when someone comments on the Media objects of your app users; @mentions your app users; or when Stories of your app users expire. Refer to [Facebook Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-facebooktrigger/) for more information on the trigger itself.
+使用此对象在以下情况接收更新：有人评论你应用用户的 Media 对象；@提及你应用的用户；或你应用用户的快拍（Stories）到期。触发器本身的更多信息参见 [Facebook Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-facebooktrigger/)。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Facebook App credentials documentation](/integrations/builtin/credentials/facebookapp/) for authentication information for this node.
+本节点的身份验证信息参见 [Facebook App 凭据文档](/integrations/builtin/credentials/facebookapp/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [Facebook Trigger integrations](https://n8n.io/integrations/facebook-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [Facebook Trigger 集成](https://n8n.io/integrations/facebook-trigger/) 页面。
 :::
 
-## Trigger configuration <a id="trigger-configuration"></a>
+## 触发器配置 <a id="trigger-configuration"></a>
 
-To configure the trigger with this Object:
+使用此对象配置触发器的步骤：
 
-1. Select the **Credential to connect with**. Select an existing or create a new [Facebook App credential](/integrations/builtin/credentials/facebookapp/).
-2. Enter the **APP ID** of the app connected to your credential. Refer to the [Facebook App credential](/integrations/builtin/credentials/facebookapp/) documentation for more information.
-3. Select **Instagram** as the **Object**.
-4. **Field Names or IDs**: By default, the node will trigger on all the available events using the `*` wildcard filter. If you'd like to limit the events, use the `X` to remove the star and use the dropdown or an expression to select the updates you're interested in. Options include:
-   * **Comments**: Notifies you when anyone comments on an IG Media owned by your app's Instagram user.
+1. 选择 **Credential to connect with**。选择已有的，或新建一个 [Facebook App 凭据](/integrations/builtin/credentials/facebookapp/)。
+2. 输入凭据所连接应用的 **APP ID**。更多信息参见 [Facebook App 凭据](/integrations/builtin/credentials/facebookapp/) 文档。
+3. **Object** 选择 **Instagram**。
+4. **Field Names or IDs**：默认情况下，节点会使用 `*` 通配符过滤器对所有可用事件触发。如果你想限制事件范围，用 `X` 移除星号，再通过下拉框或表达式选择你感兴趣的更新。选项包括：
+   * **Comments**：当有人评论你的应用的 Instagram 用户所拥有的 IG Media 时通知你。
    * **Messaging Handover**
-   * **Mentions**: Notifies you whenever an Instagram user @mentions an Instagram Business or Creator Account in a comment or caption.
-   * **Messages**: Notifies you when anyone messages your app's Instagram user.
-   * **Messaging Seen**: Notifies you when someone sees a message sent by your app's Instagram user.
+   * **Mentions**：当 Instagram 用户在评论或说明文字中 @提及某个 Instagram Business 或 Creator Account 时通知你。
+   * **Messages**：当有人给你的应用的 Instagram 用户发消息时通知你。
+   * **Messaging Seen**：当有人看到你的应用的 Instagram 用户发送的消息时通知你。
    * **Standby**
-   * **Story Insights**: Notifies you one hour after a story expires with metrics describing interactions on a story.
-5. In **Options**, turn on the toggle to **Include Values**. This Object type fails without the option enabled.
+   * **Story Insights**：在快拍到期一小时后，用描述该快拍互动情况的指标通知你。
+5. 在 **Options** 中，打开 **Include Values** 开关。未启用该选项时，此对象类型会执行失败。
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Webhooks for Instagram](https://developers.facebook.com/docs/graph-api/webhooks/getting-started/webhooks-for-instagram) and Meta's [Instagram](https://developers.facebook.com/docs/graph-api/webhooks/reference/instagram/) Graph API reference for more information.
-
+更多信息参见 [Webhooks for Instagram](https://developers.facebook.com/docs/graph-api/webhooks/getting-started/webhooks-for-instagram) 以及 Meta 的 [Instagram](https://developers.facebook.com/docs/graph-api/webhooks/reference/instagram/) Graph API 参考文档。

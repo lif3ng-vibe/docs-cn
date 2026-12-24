@@ -3,19 +3,19 @@ title: "Kitemaker"
 ---
 
 
-Learn how to use the Kitemaker node in n8n. Follow technical documentation to integrate Kitemaker node into your workflows.
+了解如何在 n8n 中使用 Kitemaker 节点。参考技术文档，把 Kitemaker 节点集成到你的工作流中。
 
-Use the Kitemaker node to automate work in Kitemaker, and integrate Kitemaker with other applications. n8n has built-in support for a wide range of Kitemaker features, including retrieving data on organizations, spaces and users, as well as creating, getting, and updating work items.
+用 Kitemaker 节点自动化 Kitemaker 中的工作，并把 Kitemaker 与其他应用集成。n8n 内置支持丰富的 Kitemaker 功能，包括检索组织（organization）、空间（space）和用户的数据，以及创建、获取和更新工作项。
 
-On this page, you'll find a list of operations the Kitemaker node supports and links to more resources.
+本页列出 Kitemaker 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [Kitemaker credentials](/integrations/builtin/credentials/kitemaker/) for guidance on setting up authentication.
+身份验证的设置指引参见 [Kitemaker 凭据](/integrations/builtin/credentials/kitemaker/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Organization
   * Retrieve data on the logged-in user's organization.
@@ -29,7 +29,6 @@ Refer to [Kitemaker credentials](/integrations/builtin/credentials/kitemaker/) f
   * Get All
   * Update
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Kitemaker node documentation integration templates](https://n8n.io/integrations/kitemaker) or [search all templates](https://n8n.io/workflows/)
-
+[浏览 Kitemaker 节点的集成模板](https://n8n.io/integrations/kitemaker)或[搜索全部模板](https://n8n.io/workflows/)

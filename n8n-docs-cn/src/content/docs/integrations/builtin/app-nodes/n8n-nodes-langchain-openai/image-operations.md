@@ -3,82 +3,81 @@ title: "Image operations"
 ---
 
 
-Documentation for the Image operations in OpenAI node in n8n, a workflow automation platform. Includes details of operations and configuration, and links to examples and credentials information.
+自动化工作流平台 n8n 中 OpenAI 节点 Image 操作的文档。包含操作与配置的详细信息，以及示例和凭据信息的链接。
 
-Use this operation to analyze or generate an image in OpenAI. Refer to [OpenAI](/integrations/builtin/app-nodes/n8n-nodes-langchain-openai/) for more information on the OpenAI node itself.
+使用这个操作可以在 OpenAI 中分析或生成图像。关于 OpenAI 节点本身的更多信息，参见 [OpenAI](/integrations/builtin/app-nodes/n8n-nodes-langchain-openai/)。
 
 ## Analyze Image <a id="analyze-image"></a>
 
-Use this operation to take in images and answer questions about them.
+使用这个操作可以接收图像并回答与图像相关的问题。
 
-Enter these parameters:
+输入这些参数：
 
-* **Credential to connect with**: Create or select an existing [OpenAI credential](/integrations/builtin/credentials/openai/).
-* **Resource**: Select **Image**.
-* **Operation**: Select **Analayze Image**.
-* **Model**: Select the model you want to use to analyze an image.
-* **Text Input**: Ask a question about the image.
-* **Input Type**: Select how you'd like to input the image. Options include:
-  * **Image URL(s)**: Enter the **URL(s)** of the image(s) to analyze. Add multiple URLs in a comma-separated list.
-  * **Binary File(s)**: Enter the name of the binary property which contains the image(s) in the **Input Data Field Name**.
+* **Credential to connect with**：创建或选择一个已有的 [OpenAI 凭据](/integrations/builtin/credentials/openai/)。
+* **Resource**：选择 **Image**。
+* **Operation**：选择 **Analayze Image**。
+* **Model**：选择用于分析图像的模型。
+* **Text Input**：就图像提出问题。
+* **Input Type**：选择输入图像的方式。选项包括：
+  * **Image URL(s)**：输入要分析图像的 **URL(s)**。多个 URL 用逗号分隔的列表添加。
+  * **Binary File(s)**：在 **Input Data Field Name** 中输入包含图像的二进制属性的名称。
 
-### Options <a id="options"></a>
+### 选项 <a id="options"></a>
 
-* **Detail**: Specify the balance between response time versus token usage.
-* **Length of Description (Max Tokens)**: Defaults to 300. Fewer tokens will result in shorter, less detailed image description.
+* **Detail**：指定响应时间与 token 用量之间的平衡。
+* **Length of Description (Max Tokens)**：默认为 300。token 数越少，图像描述越短、越不详细。
 
-Refer to [Images | OpenAI](https://platform.openai.com/docs/api-reference/images) documentation for more information.
+更多信息参见 [Images | OpenAI](https://platform.openai.com/docs/api-reference/images) 文档。
 
 ## Generate an Image <a id="generate-an-image"></a>
 
-Use this operation to create an image from a text prompt.
+使用这个操作可以根据文本提示词创建图像。
 
-Enter these parameters:
+输入这些参数：
 
-* **Credential to connect with**: Create or select an existing [OpenAI credential](/integrations/builtin/credentials/openai/).
-* **Resource**: Select **Image**.
-* **Operation**: Select **Generate an Image**.
-* **Model**: Select the model you want to use to generate an image.
-* **Prompt**: Enter the text description of the desired image(s). The maximum length is 1000 characters for `dall-e-2` and 4000 characters for `dall-e-3`.
+* **Credential to connect with**：创建或选择一个已有的 [OpenAI 凭据](/integrations/builtin/credentials/openai/)。
+* **Resource**：选择 **Image**。
+* **Operation**：选择 **Generate an Image**。
+* **Model**：选择用于生成图像的模型。
+* **Prompt**：输入想要的图像的文本描述。`dall-e-2` 最大长度为 1000 个字符，`dall-e-3` 最大长度为 4000 个字符。
 
-### Options <a id="options"></a>
+### 选项 <a id="options"></a>
 
-* **Quality**: The quality of the image you generate. **HD** creates images with finer details and greater consistency across the image. This option is only supported for `dall-e-3`. Otherwise, choose **Standard**.
-* **Resolution**: Select the resolution of the generated images. Select **1024x1024** for `dall-e-2`. Select one of **1024x1024**, **1792x1024**, or **1024x1792** for `dall-e-3` models.
-* **Style**: Select the style of the generated images. This option is only supported for `dall-e-3`.
-  * **Natural**: Use this to produce more natural looking images.
-  * **Vivid**: Use this to produce hyper-real and dramatic images.
-* **Respond with image URL(s)**: Whether to return image URL(s) instead of binary file(s).
-* **Put Output in Field**: Defaults to `data`. Enter the name of the output field to put the binary file data in. Only available if **Respond with image URL(s)** is turned off.
+* **Quality**：生成图像的质量。**HD** 生成的图像细节更精细、整体一致性更强。只有 `dall-e-3` 支持这个选项。否则请选 **Standard**。
+* **Resolution**：选择生成图像的分辨率。`dall-e-2` 选择 **1024x1024**。`dall-e-3` 模型可选 **1024x1024**、**1792x1024** 或 **1024x1792**。
+* **Style**：选择生成图像的风格。只有 `dall-e-3` 支持这个选项。
+  * **Natural**：用它生成更自然的图像。
+  * **Vivid**：用它生成超写实、戏剧感强的图像。
+* **Respond with image URL(s)**：是否返回图像 URL(s) 而不是二进制文件。
+* **Put Output in Field**：默认为 `data`。输入用于存放二进制文件数据的输出字段名。仅在 **Respond with image URL(s)** 关闭时可用。
 
-Refer to [Create image | OpenAI](https://platform.openai.com/docs/api-reference/images/create) documentation for more information.
+更多信息参见 [Create image | OpenAI](https://platform.openai.com/docs/api-reference/images/create) 文档。
 
 ## Edit an Image <a id="edit-an-image"></a>
 
-Use this operation to edit an image from a text prompt.
+使用这个操作可以根据文本提示词编辑图像。
 
-Enter these parameters:
+输入这些参数：
 
-* **Credential to connect with**: Create or select an existing [OpenAI credential](/integrations/builtin/credentials/openai/).
-* **Resource**: Select **Image**.
-* **Operation**: Select **Edit Image**.
-* **Model**: Select the model you want to use to generate an image. Supports `dall-e-2` and `gpt-image-1`.
-* **Prompt**: Enter the text description of the desired edits to the input image(s).
-* **Image(s)**: Add one or more binary fields to include images with your prompt. Each image should be a png, webp, or jpg file less than 50MB. You can provide up to 16 images.
-* **Number of Images**: The number of images to generate. Must be between 1 and 10.
-* **Size**: The size and dimensions of the generated images (in px).
-* **Quality**: The quality of the image that will be generated (auto, low, medium, high, standard). Only supported for `gpt-image-1`.
-* **Output Format**: The format in which the generated images are returned (png, webp, or jpg). Only supported for gpt-image-1.
-* **Output Compression**: The compression level (0-100%) for the generated images. Only supported for `gpt-image-1` with webp or jpeg output formats.
+* **Credential to connect with**：创建或选择一个已有的 [OpenAI 凭据](/integrations/builtin/credentials/openai/)。
+* **Resource**：选择 **Image**。
+* **Operation**：选择 **Edit Image**。
+* **Model**：选择用于生成图像的模型。支持 `dall-e-2` 和 `gpt-image-1`。
+* **Prompt**：输入对输入图像想要的修改的文本描述。
+* **Image(s)**：添加一个或多个二进制字段，把图像随提示词一起提供。每张图像应为小于 50MB 的 png、webp 或 jpg 文件。最多提供 16 张图像。
+* **Number of Images**：要生成的图像数量。必须在 1 到 10 之间。
+* **Size**：生成图像的尺寸（单位为 px）。
+* **Quality**：要生成图像的质量（auto、low、medium、high、standard）。仅 `gpt-image-1` 支持。
+* **Output Format**：生成图像的返回格式（png、webp 或 jpg）。仅 gpt-image-1 支持。
+* **Output Compression**：生成图像的压缩级别（0-100%）。仅 `gpt-image-1` 在 webp 或 jpeg 输出格式下支持。
 
-### Options <a id="options"></a>
+### 选项 <a id="options"></a>
 
-* **Background**: Allows to set transparency for the background of the generated image(s). Only supported for `gpt-image-1`.
-* **Input Fidelity**: Control how much effort the model will exert to match the style and features of input images. Only supported for `gpt-image-1`.
-* **Image Mask**: Name of the binary property that contains the image. A second image whose fully transparent areas (for example, where alpha is zero) shows where the image should be edited. If there are multiple images provided, the mask will be applied on the first image. Must be a valid PNG file, less than 4MB, and have the same dimensions as image.
-* **User**: A unique identifier representing your end-user, which can help OpenAI to monitor and detect abuse.
+* **Background**：可以为生成图像的背景设置透明度。仅 `gpt-image-1` 支持。
+* **Input Fidelity**：控制模型尽力匹配输入图像风格和特征的程度。仅 `gpt-image-1` 支持。
+* **Image Mask**：包含图像的二进制属性的名称。第二张图像中完全透明的区域（例如 alpha 为零的地方）标示图像应被编辑的位置。如果提供了多张图像，遮罩会应用在第一张图像上。必须是小于 4MB 的有效 PNG 文件，且与图像尺寸相同。
+* **User**：代表你的最终用户的唯一标识符，可以帮助 OpenAI 监控和检测滥用行为。
 
-## Common issues <a id="common-issues"></a>
+## 常见问题 <a id="common-issues"></a>
 
-For common errors or issues and suggested resolution steps, refer to [Common Issues](/integrations/builtin/app-nodes/n8n-nodes-langchain-openai/common-issues/).
-
+常见错误或问题及建议的解决步骤，参见[常见问题](/integrations/builtin/app-nodes/n8n-nodes-langchain-openai/common-issues/)。

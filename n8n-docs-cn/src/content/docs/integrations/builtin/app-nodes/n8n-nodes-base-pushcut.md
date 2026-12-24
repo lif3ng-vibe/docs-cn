@@ -3,24 +3,23 @@ title: "Pushcut"
 ---
 
 
-Learn how to use the Pushcut node in n8n. Follow technical documentation to integrate Pushcut node into your workflows.
+了解如何在 n8n 中使用 Pushcut 节点。参考技术文档，把 Pushcut 节点集成到你的工作流中。
 
-Use the Pushcut node to automate work in Pushcut, and integrate Pushcut with other applications. n8n supports sending notifications with Pushcut.
+用 Pushcut 节点自动化 Pushcut 中的工作，并把 Pushcut 与其他应用集成。n8n 支持通过 Pushcut 发送通知。
 
-On this page, you'll find a list of operations the Pushcut node supports and links to more resources.
+本页列出 Pushcut 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [Pushcut credentials](/integrations/builtin/credentials/pushcut/) for guidance on setting up authentication.
+身份验证的设置指引参见 [Pushcut 凭据](/integrations/builtin/credentials/pushcut/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Notification
   * Send a notification
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Pushcut node documentation integration templates](https://n8n.io/integrations/pushcut) or [search all templates](https://n8n.io/workflows/)
-
+[浏览 Pushcut 节点的集成模板](https://n8n.io/integrations/pushcut)或[搜索全部模板](https://n8n.io/workflows/)

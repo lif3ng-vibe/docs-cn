@@ -3,25 +3,25 @@ title: "Trello"
 ---
 
 
-Learn how to use the Trello node in n8n. Follow technical documentation to integrate Trello node into your workflows.
+了解如何在 n8n 中使用 Trello 节点。参考技术文档，把 Trello 节点集成到你的工作流中。
 
-Use the Trello node to automate work in Trello, and integrate Trello with other applications. n8n has built-in support for a wide range of Trello features, including creating and updating cards, and adding and removing members.
+用 Trello 节点自动化 Trello 中的工作，并把 Trello 与其他应用集成。n8n 内置支持丰富的 Trello 功能，包括创建和更新卡片（card），以及添加和移除成员。
 
-On this page, you'll find a list of operations the Trello node supports and links to more resources.
+本页列出 Trello 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [Trello credentials](/integrations/builtin/credentials/trello/) for guidance on setting up authentication.
+身份验证的设置指引参见 [Trello 凭据](/integrations/builtin/credentials/trello/)。
 :::
 
 :::note
-**This node can be used as an AI tool**
+**此节点可用作 AI 工具**
 
-This node can be used to enhance the capabilities of an AI agent. When used in this way, many parameters can be set automatically, or with information directed by AI - find out more in the [AI tool parameters documentation](/build/integrate-ai/ai-examples/use-ai-for-parameters/).
+此节点可用于增强 AI 智能体的能力。以这种方式使用时，许多参数可以自动设置，或根据 AI 提供的信息设置——更多信息参见 [AI 工具参数文档](/build/integrate-ai/ai-examples/use-ai-for-parameters/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Attachment
   * Create a new attachment for a card
@@ -73,27 +73,26 @@ This node can be used to enhance the capabilities of an AI agent. When used in t
   * Get all the cards in a list
   * Update a list
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Trello node documentation integration templates](https://n8n.io/integrations/trello) or [search all templates](https://n8n.io/workflows/)
+[浏览 Trello 节点的集成模板](https://n8n.io/integrations/trello)或[搜索全部模板](https://n8n.io/workflows/)
 
-### What to do if your operation isn't supported <a id="what-to-do-if-your-operation-isnt-supported"></a>
+### 操作不受支持时怎么办 <a id="what-to-do-if-your-operation-isnt-supported"></a>
 
-If this node doesn't support the operation you want to do, you can use the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to call the service's API.
+如果此节点不支持你想执行的操作，可以使用 [HTTP Request 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)调用该服务的 API。
 
-You can use the credential you created for this service in the HTTP Request node:
+你可以在 HTTP Request 节点中使用为该服务创建的凭据：
 
-1. In the HTTP Request node, select **Authentication** > **Predefined Credential Type**.
-2. Select the service you want to connect to.
-3. Select your credential.
+1. 在 HTTP Request 节点中，选择 **Authentication** > **Predefined Credential Type**。
+2. 选择你要连接的服务。
+3. 选择你的凭据。
 
-Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) for more information.
+更多信息参见[自定义 API 操作](/integrations/builtin/custom-api-actions-for-existing-nodes/)。
 
-## Find the List ID <a id="find-the-list-id"></a>
+## 查找 List ID <a id="find-the-list-id"></a>
 
-1. Open the Trello board that contains the list.
-2. If the list doesn't have any cards, add a card to the list.
-3. Open the card, add `.json` at the end of the URL, and press enter.
-4. In the JSON file, you will see a field called `idList`.
-5. Copy the contents of the `idList`field and paste it in the \***List ID** field in n8n.
-
+1. 打开包含该列表（list）的 Trello 看板（board）。
+2. 如果该列表中没有任何卡片，先向列表添加一张卡片。
+3. 打开这张卡片，在 URL 末尾加上 `.json`，然后按回车。
+4. 在 JSON 文件中，你会看到一个名为 `idList` 的字段。
+5. 复制 `idList` 字段的内容，并粘贴到 n8n 的 \***List ID** 字段中。

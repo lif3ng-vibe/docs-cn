@@ -3,33 +3,32 @@ title: "Figma Trigger (Beta)"
 ---
 
 
-Learn how to use the Figma Trigger node in n8n. Follow technical documentation to integrate Figma Trigger node into your workflows.
+了解如何在 n8n 中使用 Figma Trigger 节点。参考技术文档，把 Figma Trigger 节点集成到你的工作流中。
 
-[Figma](https://www.figma.com/) is a prototyping tool which is primarily web-based, with more offline features enabled by desktop applications for macOS and Windows.
+[Figma](https://www.figma.com/) 是一款以网页为主的原型设计工具，macOS 和 Windows 桌面应用则提供了更多离线功能。
 
 :::caution
-**Supported Figma Plans**
+**支持的 Figma 套餐**
 
-Figma doesn't support webhooks on the free "Starter" plan. Your team needs to be on the "Professional" plan to use this node.
+Figma 不在免费的 "Starter" 套餐中提供 Webhook。你的团队需要使用 "Professional" 套餐才能使用此节点。
 :::
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Figma credentials documentation](/integrations/builtin/credentials/figma/) for authentication information for this node.
+本节点的身份验证信息参见 [Figma 凭据文档](/integrations/builtin/credentials/figma/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [Figma Trigger integrations](https://n8n.io/integrations/figma-trigger-beta/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [Figma Trigger 集成](https://n8n.io/integrations/figma-trigger-beta/) 页面。
 :::
 
-## Events <a id="events"></a>
+## 事件 <a id="events"></a>
 
-* **File Commented**: Triggers when someone comments on a file.
-* **File Deleted**: Triggers when someone deletes an individual file, but not when someone deletes an entire folder with all files.
-* **File Updated**: Triggers when someone saves or deletes a file. A save occurs when someone closes a file within 30 seconds after making changes.
-* **File Version Updated**: Triggers when someone creates a named version in the version history of a file.
-* **Library Publish**: Triggers when someone publishes a library file.
-
+* **File Commented**：当有人评论某个文件时触发。
+* **File Deleted**：当有人删除单个文件时触发；删除整个文件夹（连同其中所有文件）时不会触发。
+* **File Updated**：当有人保存或删除文件时触发。只要有人在做出更改后 30 秒内关闭文件，就算一次保存。
+* **File Version Updated**：当有人在文件的版本历史中创建命名版本时触发。
+* **Library Publish**：当有人发布库文件时触发。

@@ -3,110 +3,109 @@ title: "Text operations"
 ---
 
 
-Documentation for the Text operations in OpenAI node in n8n, a workflow automation platform. Includes details of operations and configuration, and links to examples and credentials information.
+自动化工作流平台 n8n 中 OpenAI 节点 Text 操作的文档。包含操作与配置的详细信息，以及示例和凭据信息的链接。
 
-Use this operation to message a model or classify text for violations in OpenAI. Refer to [OpenAI](/integrations/builtin/app-nodes/n8n-nodes-langchain-openai/) for more information on the OpenAI node itself.
+使用这个操作可以在 OpenAI 中向模型发消息，或对文本做违规分类。关于 OpenAI 节点本身的更多信息，参见 [OpenAI](/integrations/builtin/app-nodes/n8n-nodes-langchain-openai/)。
 
 :::note
-**Previous node versions**
+**以前的节点版本**
 
-n8n 1.117.0 introduces the OpenAI node V2 that supports the OpenAI Responses API. It renames the 'Message a Model' operation to 'Generate a Chat Completion' to clarify its association with the Chat Completions API and introduces a separate 'Generate a Model Response' operation that uses the Responses API.
+n8n 1.117.0 引入了支持 OpenAI Responses API 的 OpenAI 节点 V2。它把 'Message a Model' 操作改名为 'Generate a Chat Completion'，以明确其与 Chat Completions API 的关联，并新增了一个使用 Responses API 的独立操作 'Generate a Model Response'。
 :::
 
 ## Generate a Chat Completion <a id="generate-a-chat-completion"></a>
 
-Use this operation to send a message or prompt to an OpenAI model - using the Chat Completions API - and receive a response.
+使用这个操作可以向 OpenAI 模型发送消息或提示词——使用 Chat Completions API——并接收响应。
 
-Enter these parameters:
+输入这些参数：
 
-* **Credential to connect with**: Create or select an existing [OpenAI credential](/integrations/builtin/credentials/openai/).
-* **Resource**: Select **Text**.
-* **Operation**: Select **Generate a Chat Completion**.
-* **Model**: Select the model you want to use. If you’re not sure which model to use, try `gpt-4o` if you need high intelligence or `gpt-4o-mini` if you need the fastest speed and lowest cost. Refer to [Models overview | OpenAI Platform](https://platform.openai.com/docs/models) for more information.
-* **Messages**: Enter a **Text** prompt and assign a **Role** that the model will use to generate responses. Refer to [Prompt engineering | OpenAI](https://platform.openai.com/docs/guides/prompt-engineering) for more information on how to write a better prompt by using these roles. Choose from one of these roles:
-  * **User**: Sends a message as a user and gets a response from the model.
-  * **Assistant**: Tells the model to adopt a specific tone or personality.
-  * **System**: By default, there is no system message. You can define instructions in the user message, but the instructions set in the system message are more effective. You can set more than one system message per conversation. Use this to set the model's behavior or context for the next user message.
-* **Simplify Output**: Turn on to return a simplified version of the response instead of the raw data.
-* **Output Content as JSON**: Turn on to attempt to return the response in JSON format. Compatible with `GPT-4 Turbo` and all `GPT-3.5 Turbo` models newer than `gpt-3.5-turbo-1106`.
+* **Credential to connect with**：创建或选择一个已有的 [OpenAI 凭据](/integrations/builtin/credentials/openai/)。
+* **Resource**：选择 **Text**。
+* **Operation**：选择 **Generate a Chat Completion**。
+* **Model**：选择你想用的模型。如果不确定用哪个模型：需要高智能可以试 `gpt-4o`，需要最快速度和最低成本可以试 `gpt-4o-mini`。更多信息参见 [Models overview | OpenAI Platform](https://platform.openai.com/docs/models)。
+* **Messages**：输入 **Text** 提示词，并分配模型生成响应时使用的 **Role**。关于如何用这些角色写出更好的提示词，参见 [Prompt engineering | OpenAI](https://platform.openai.com/docs/guides/prompt-engineering)。从以下角色中选择：
+  * **User**：以用户身份发送消息，并从模型获得响应。
+  * **Assistant**：让模型采用特定的语气或人设。
+  * **System**：默认没有系统消息。你可以在用户消息中定义指令，但设置在系统消息中的指令更有效。每个会话可以设置多条系统消息。用它为下一条用户消息设定模型的行为或上下文。
+* **Simplify Output**：开启后返回响应的简化版本，而不是原始数据。
+* **Output Content as JSON**：开启后尝试以 JSON 格式返回响应。兼容 `GPT-4 Turbo` 和所有比 `gpt-3.5-turbo-1106` 更新的 `GPT-3.5 Turbo` 模型。
 
-### Options <a id="options"></a>
+### 选项 <a id="options"></a>
 
-* **Frequency Penalty**: Apply a penalty to reduce the model's tendency to repeat similar lines. The range is between `0.0` and `2.0`.
-* **Maximum Number of Tokens**: Set the maximum number of tokens for the response. One token is roughly four characters for standard English text. Use this to limit the length of the output.
-* **Number of Completions**: Defaults to 1. Set the number of completions you want to generate for each prompt. Use carefully since setting a high number will quickly consume your tokens.
-* **Presence Penalty**: Apply a penalty to influence the model to discuss new topics. The range is between `0.0` and `2.0`.
-* **Output Randomness (Temperature)**: Adjust the randomness of the response. The range is between `0.0` (deterministic) and `1.0` (maximum randomness). We recommend altering this or **Output Randomness (Top P)** but not both. Start with a medium temperature (around `0.7`) and adjust based on the outputs you observe. If the responses are too repetitive or rigid, increase the temperature. If they’re too chaotic or off-track, decrease it. Defaults to `1.0`.
-* **Output Randomness (Top P)**: Adjust the Top P setting to control the diversity of the assistant's responses. For example, `0.5` means half of all likelihood-weighted options are considered. We recommend altering this or **Output Randomness (Temperature)** but not both. Defaults to `1.0`.
+* **Frequency Penalty**：施加惩罚以减少模型重复相似句子的倾向。范围在 `0.0` 到 `2.0` 之间。
+* **Maximum Number of Tokens**：设置响应的最大 token 数。对标准英文文本来说，一个 token 大约相当于四个字符。用它限制输出长度。
+* **Number of Completions**：默认为 1。设置每个提示词要生成的补全数量。请谨慎使用，设置过高的数字会很快消耗你的 token。
+* **Presence Penalty**：施加惩罚以引导模型谈论新话题。范围在 `0.0` 到 `2.0` 之间。
+* **Output Randomness (Temperature)**：调整响应的随机性。范围在 `0.0`（确定性）到 `1.0`（最大随机性）之间。建议只调整这一项或 **Output Randomness (Top P)**，不要两个都调。从中等温度（约 `0.7`）开始，再根据观察到的输出调整。如果响应太重复或太死板，就调高温度；如果太混乱或跑偏，就调低。默认为 `1.0`。
+* **Output Randomness (Top P)**：调整 Top P 设置来控制助手响应的多样性。例如，`0.5` 表示只考虑按可能性加权的一半选项。建议只调整这一项或 **Output Randomness (Temperature)**，不要两个都调。默认为 `1.0`。
 
-Refer to [Chat Completions | OpenAI](https://platform.openai.com/docs/api-reference/chat) documentation for more information.
+更多信息参见 [Chat Completions | OpenAI](https://platform.openai.com/docs/api-reference/chat) 文档。
 
 ## Generate a Model Response <a id="generate-a-model-response"></a>
 
-Use this operation to send a message or prompt to an OpenAI model - using the Responses API - and receive a response.
+使用这个操作可以向 OpenAI 模型发送消息或提示词——使用 Responses API——并接收响应。
 
-Enter these parameters:
+输入这些参数：
 
-* **Credential to connect with**: Create or select an existing [OpenAI credential](/integrations/builtin/credentials/openai/).
-* **Resource**: Select **Text**.
-* **Operation**: Select **Generate a Model Response**.
-* **Model**: Select the model you want to use. Refer to [Models overview | OpenAI Platform](https://platform.openai.com/docs/models) for an overview.
-* **Messages**: Choose from one of these a **Message Types**:
-  * **Text**: Enter a **Text** prompt and assign a **Role** that the model will use to generate responses. Refer to [Prompt engineering | OpenAI](https://platform.openai.com/docs/guides/prompt-engineering) for more information on how to write a better prompt by using these roles.
-  * **Image**: Provide an **Image** either through an Image URL, a File ID (using the [OpenAI Files API](https://platform.openai.com/docs/api-reference/files)) or by passing binary data from an earlier node in your workflow.
-  * **File**: Provide a **File** in a supported format (currently: PDF only), either through a File URL, a File ID (using the [OpenAI Files API](https://platform.openai.com/docs/api-reference/files)) or by passing binary data from an earlier node in your workflow.
-  * For any message type, you can choose from one of these roles:
-    * **User**: Sends a message as a user and gets a response from the model.
-    * **Assistant**: Tells the model to adopt a specific tone or personality.
-    * **System**: By default, the system message is `"You are a helpful assistant"`. You can define instructions in the user message, but the instructions set in the system message are more effective. You can only set one system message per conversation. Use this to set the model's behavior or context for the next user message.
-* **Simplify Output**: Turn on to return a simplified version of the response instead of the raw data.
+* **Credential to connect with**：创建或选择一个已有的 [OpenAI 凭据](/integrations/builtin/credentials/openai/)。
+* **Resource**：选择 **Text**。
+* **Operation**：选择 **Generate a Model Response**。
+* **Model**：选择你想用的模型。概览参见 [Models overview | OpenAI Platform](https://platform.openai.com/docs/models)。
+* **Messages**：从这些 **Message Types** 中选择：
+  * **Text**：输入 **Text** 提示词，并分配模型生成响应时使用的 **Role**。关于如何用这些角色写出更好的提示词，参见 [Prompt engineering | OpenAI](https://platform.openai.com/docs/guides/prompt-engineering)。
+  * **Image**：通过图像 URL、File ID（使用 [OpenAI Files API](https://platform.openai.com/docs/api-reference/files)）或传递工作流中前序节点的二进制数据来提供 **Image**。
+  * **File**：以受支持的格式（目前仅支持 PDF）提供 **File**，可以通过 File URL、File ID（使用 [OpenAI Files API](https://platform.openai.com/docs/api-reference/files)）或传递工作流中前序节点的二进制数据。
+  * 对任何消息类型，你都可以从以下角色中选择：
+    * **User**：以用户身份发送消息，并从模型获得响应。
+    * **Assistant**：让模型采用特定的语气或人设。
+    * **System**：默认的系统消息为 `"You are a helpful assistant"`。你可以在用户消息中定义指令，但设置在系统消息中的指令更有效。每个会话只能设置一条系统消息。用它为下一条用户消息设定模型的行为或上下文。
+* **Simplify Output**：开启后返回响应的简化版本，而不是原始数据。
 
-### Built-in Tools <a id="built-in-tools"></a>
+### 内置工具 <a id="built-in-tools"></a>
 
-The OpenAI Responses API provides a range of [built-in tools](https://platform.openai.com/docs/guides/tools) to enrich the model's response:
+OpenAI Responses API 提供了一系列[内置工具](https://platform.openai.com/docs/guides/tools)来丰富模型的响应：
 
-* **Web Search**: Allows models to search the web for the latest information before generating a response.
-* **MCP Servers**: Allows models to connect to remote MCP servers. Find out more about [using remote MCP servers as tools](https://platform.openai.com/docs/guides/tools-connectors-mcp).
-* **File Search**: Allow models to search your knowledgebase from previously uploaded files for relevant information before generating a response. Refer to the [OpenAI documentation](https://platform.openai.com/docs/guides/tools-file-search) for more information.
-* **Code Interpreter**: Allows models to write and run Python code in a sandboxed environment.
+* **Web Search**：允许模型在生成响应之前联网搜索最新信息。
+* **MCP Servers**：允许模型连接到远程 MCP 服务器。关于[把远程 MCP 服务器用作工具](https://platform.openai.com/docs/guides/tools-connectors-mcp)的更多信息。
+* **File Search**：允许模型在生成响应之前，从之前上传的文件中搜索你的知识库以获取相关信息。更多信息参见 [OpenAI 文档](https://platform.openai.com/docs/guides/tools-file-search)。
+* **Code Interpreter**：允许模型在沙箱环境中编写和运行 Python 代码。
 
-### Options <a id="options"></a>
+### 选项 <a id="options"></a>
 
-* **Maximum Number of Tokens**: Set the maximum number of tokens for the response. One token is roughly four characters for standard English text. Use this to limit the length of the output.
-* **Output Randomness (Temperature)**: Adjust the randomness of the response. The range is between `0.0` (deterministic) and `1.0` (maximum randomness). We recommend altering this or **Output Randomness (Top P)** but not both. Start with a medium temperature (around `0.7`) and adjust based on the outputs you observe. If the responses are too repetitive or rigid, increase the temperature. If they’re too chaotic or off-track, decrease it. Defaults to `1.0`.
-* **Output Randomness (Top P)**: Adjust the Top P setting to control the diversity of the assistant's responses. For example, `0.5` means half of all likelihood-weighted options are considered. We recommend altering this or **Output Randomness (Temperature)** but not both. Defaults to `1.0`.
-* **Conversation ID**: The conversation that this response belongs to. Input items and output items from this response are automatically added to this conversation after this response completes.
-* **Previous Response ID**: The ID of the previous response to continue from. Can't be used in conjunction with Conversation ID.
-* **Reasoning**: The level of reasoning effort the model should spend to generate the response. Includes the ability to return a **Summary** of the reasoning performed by the model (for example, for debugging purposes).
-* **Store**: Whether to store the generated model response for later retrieval via API. Defaults to `true`.
-* **Output Format**: Whether to return the response as **Text**, in a specified **JSON Schema** or as a **JSON Object**.
-* **Background**: Whether to run the model in [background mode](https://platform.openai.com/docs/guides/background). This allows executing long-running tasks more reliably.
+* **Maximum Number of Tokens**：设置响应的最大 token 数。对标准英文文本来说，一个 token 大约相当于四个字符。用它限制输出长度。
+* **Output Randomness (Temperature)**：调整响应的随机性。范围在 `0.0`（确定性）到 `1.0`（最大随机性）之间。建议只调整这一项或 **Output Randomness (Top P)**，不要两个都调。从中等温度（约 `0.7`）开始，再根据观察到的输出调整。如果响应太重复或太死板，就调高温度；如果太混乱或跑偏，就调低。默认为 `1.0`。
+* **Output Randomness (Top P)**：调整 Top P 设置来控制助手响应的多样性。例如，`0.5` 表示只考虑按可能性加权的一半选项。建议只调整这一项或 **Output Randomness (Temperature)**，不要两个都调。默认为 `1.0`。
+* **Conversation ID**：这个响应所属的会话。该响应完成后，它的输入条目和输出条目会自动加入这个会话。
+* **Previous Response ID**：要接续的上一个响应的 ID。不能与 Conversation ID 同时使用。
+* **Reasoning**：模型生成响应时应投入的推理力度。包括返回模型所做推理的**摘要**（**Summary**）的能力（例如用于调试）。
+* **Store**：是否存储生成的模型响应，以便之后通过 API 取回。默认为 `true`。
+* **Output Format**：以 **Text**、指定的 **JSON Schema** 还是 **JSON Object** 返回响应。
+* **Background**：是否以[后台模式](https://platform.openai.com/docs/guides/background)运行模型。这样可以更可靠地执行长时间运行的任务。
 
-Refer to [Responses | OpenAI](https://platform.openai.com/docs/api-reference/responses/create) documentation for more information.
+更多信息参见 [Responses | OpenAI](https://platform.openai.com/docs/api-reference/responses/create) 文档。
 
 ## Classify Text for Violations <a id="classify-text-for-violations"></a>
 
-Use this operation to identify and flag content that might be harmful. OpenAI model will analyze the text and return a response containing:
+使用这个操作可以识别并标记可能有害的内容。OpenAI 模型会分析文本并返回包含以下内容的响应：
 
-* `flagged`: A boolean field indicating if the content is potentially harmful.
-* `categories`: A list of category-specific violation flags.
-* `category_scores`: Scores for each category.
+* `flagged`：布尔字段，标示内容是否有潜在危害。
+* `categories`：按类别划分的违规标记列表。
+* `category_scores`：每个类别的分数。
 
-Enter these parameters:
+输入这些参数：
 
-* **Credential to connect with**: Create or select an existing [OpenAI credential](/integrations/builtin/credentials/openai/).
-* **Resource**: Select **Text**.
-* **Operation**: Select **Classify Text for Violations**.
-* **Text Input**: Enter text to classify if it violates the moderation policy.
-* **Simplify Output**: Turn on to return a simplified version of the response instead of the raw data.
+* **Credential to connect with**：创建或选择一个已有的 [OpenAI 凭据](/integrations/builtin/credentials/openai/)。
+* **Resource**：选择 **Text**。
+* **Operation**：选择 **Classify Text for Violations**。
+* **Text Input**：输入要判断是否违反内容审核政策的文本。
+* **Simplify Output**：开启后返回响应的简化版本，而不是原始数据。
 
-### Options <a id="options"></a>
+### 选项 <a id="options"></a>
 
-* **Use Stable Model**: Turn on to use the stable version of the model instead of the latest version, accuracy may be slightly lower.
+* **Use Stable Model**：开启后使用模型的稳定版本而不是最新版本，准确率可能略低。
 
-Refer to [Moderations | OpenAI](https://platform.openai.com/docs/api-reference/moderations) documentation for more information.
+更多信息参见 [Moderations | OpenAI](https://platform.openai.com/docs/api-reference/moderations) 文档。
 
-## Common issues <a id="common-issues"></a>
+## 常见问题 <a id="common-issues"></a>
 
-For common errors or issues and suggested resolution steps, refer to [Common Issues](/integrations/builtin/app-nodes/n8n-nodes-langchain-openai/common-issues/).
-
+常见错误或问题及建议的解决步骤，参见[常见问题](/integrations/builtin/app-nodes/n8n-nodes-langchain-openai/common-issues/)。

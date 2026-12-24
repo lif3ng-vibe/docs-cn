@@ -3,47 +3,46 @@ title: "Embeddings HuggingFace Inference"
 ---
 
 
-Learn how to use the Embeddings HuggingFace Inference node in n8n. Follow technical documentation to integrate Embeddings HuggingFace Inference node into your workflows.
+了解如何在 n8n 中使用 Embeddings HuggingFace Inference 节点。参考技术文档，把 Embeddings HuggingFace Inference 节点集成到你的工作流中。
 
-Use the Embeddings HuggingFace Inference node to generate embeddings[^1] for a given text.
+用 Embeddings HuggingFace Inference 节点为给定文本生成嵌入（embedding）[^1]。
 
-On this page, you'll find the node parameters for the Embeddings HuggingFace Inference, and links to more resources.
+本页列出 Embeddings HuggingFace Inference 的节点参数，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Hugging Face credentials documentation](/integrations/builtin/credentials/huggingface/) for authentication information for this node.
+身份验证的设置指引参见 [Hugging Face 凭据](/integrations/builtin/credentials/huggingface/)文档。
 :::
 
 :::note
-**Parameter resolution in sub-nodes**
+**子节点中的参数解析**
 
-Sub-nodes behave differently to other nodes when processing multiple items using an expression.
+在处理多个条目时，子节点使用表达式的方式与其他节点不同。
 
-Most nodes, including root nodes, take any number of items as input, process these items, and output the results. You can use expressions to refer to input items, and the node resolves the expression for each item in turn. For example, given an input of five `name` values, the expression `{{ $json.name }}` resolves to each name in turn.
+大多数节点（包括根节点）接受任意数量的条目作为输入，逐个处理这些条目并输出结果。你可以用表达式引用输入条目，节点会依次为每个条目解析表达式。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 会依次解析为每个名称。
 
-In sub-nodes, the expression always resolves to the first item. For example, given an input of five `name` values, the expression `{{ $json.name }}` always resolves to the first name.
+而在子节点中，表达式始终解析为第一个条目。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 始终解析为第一个名称。
 :::
 
-## Node parameters <a id="node-parameters"></a>
+## 节点参数 <a id="node-parameters"></a>
 
-* **Model**: Select the model to use to generate the embedding.
+* **Model**：选择用于生成嵌入的模型。
 
-Refer to the [Hugging Face models documentation](https://huggingface.co/models?other=embeddings) for available models.
+可用模型参见 [Hugging Face 模型文档](https://huggingface.co/models?other=embeddings)。
 
-## Node options <a id="node-options"></a>
+## 节点选项 <a id="node-options"></a>
 
-* **Custom Inference Endpoint**: Enter the URL of your deployed model, hosted by HuggingFace. If you set this, n8n ignores the **Model Name**.
+* **Custom Inference Endpoint**：输入你部署在 HuggingFace 上的模型 URL。设置此项后，n8n 会忽略 **Model Name**。
 
-Refer to [HuggingFace's guide to inference](https://huggingface.co/inference-endpoints) for more information.
+更多信息参见 [HuggingFace 的推理指南](https://huggingface.co/inference-endpoints)。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Embeddings HuggingFace Inference node documentation integration templates](https://n8n.io/integrations/embeddings-hugging-face-inference) or [search all templates](https://n8n.io/workflows/)
+[浏览 Embeddings HuggingFace Inference 节点文档集成模板](https://n8n.io/integrations/embeddings-hugging-face-inference)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-View n8n's [Advanced AI](/build/integrate-ai/) documentation.
+查看 n8n 的 [Advanced AI](/build/integrate-ai/) 文档。
 
-[^1]: Embeddings are numerical representations of data using vectors. They're used by AI to interpret complex data and relationships by mapping values across many dimensions. Vector databases, or vector stores, are databases designed to store and access embeddings.
-
+[^1]: 嵌入（embedding）是用向量表示数据的数值形式。AI 通过把值映射到多个维度来解读复杂数据和关系。向量数据库（向量存储）就是为存储和访问嵌入而设计的数据库。

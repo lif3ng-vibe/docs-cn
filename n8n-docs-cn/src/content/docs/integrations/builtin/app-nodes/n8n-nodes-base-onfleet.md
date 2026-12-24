@@ -3,19 +3,19 @@ title: "Onfleet"
 ---
 
 
-Learn how to use the Onfleet node in n8n. Follow technical documentation to integrate Onfleet node into your workflows.
+了解如何在 n8n 中使用 Onfleet 节点。参考技术文档，把 Onfleet 节点集成到你的工作流中。
 
-Use the Onfleet node to automate work in Onfleet, and integrate Onfleet with other applications. n8n has built-in support for a wide range of Onfleet features, including creating and deleting tasks in Onfleet as well as retrieving organizations' details.
+用 Onfleet 节点自动化 Onfleet 中的工作，并把 Onfleet 与其他应用集成。n8n 内置支持丰富的 Onfleet 功能，包括在 Onfleet 中创建和删除任务（task），以及检索组织（organization）详情。
 
-On this page, you'll find a list of operations the Onfleet node supports and links to more resources.
+本页列出 Onfleet 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [Onfleet credentials](/integrations/builtin/credentials/onfleet/) for guidance on setting up authentication.
+身份验证的设置指引参见 [Onfleet 凭据](/integrations/builtin/credentials/onfleet/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Admin
   * Create a new Onfleet admin
@@ -64,7 +64,6 @@ Refer to [Onfleet credentials](/integrations/builtin/credentials/onfleet/) for g
   * Get a specific Onfleet worker schedule
   * Update an Onfleet worker
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Onfleet node documentation integration templates](https://n8n.io/integrations/onfleet) or [search all templates](https://n8n.io/workflows/)
-
+[浏览 Onfleet 节点的集成模板](https://n8n.io/integrations/onfleet)或[搜索全部模板](https://n8n.io/workflows/)

@@ -3,19 +3,18 @@ title: "Webex by Cisco Trigger"
 ---
 
 
-Learn how to use the Webex by Cisco Trigger node in n8n. Follow technical documentation to integrate Webex by Cisco Trigger node into your workflows.
+了解如何在 n8n 中使用 Webex by Cisco Trigger 节点。参考技术文档，把 Webex by Cisco Trigger 节点集成到你的工作流中。
 
-[Webex by Cisco](https://webex.com/) is a web conferencing and videoconferencing application.
+[Webex by Cisco](https://webex.com/) 是一款网络会议和视频会议应用。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Webex by Cisco credentials documentation](/integrations/builtin/credentials/ciscowebex/) for authentication information for this node.
+本节点的身份验证信息参见 [Webex by Cisco 凭据文档](/integrations/builtin/credentials/ciscowebex/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [Webex by Cisco Trigger integrations](https://n8n.io/integrations/webex-by-cisco-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [Webex by Cisco Trigger 集成](https://n8n.io/integrations/webex-by-cisco-trigger/) 页面。
 :::
-

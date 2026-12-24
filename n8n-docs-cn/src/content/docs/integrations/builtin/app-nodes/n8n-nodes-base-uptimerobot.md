@@ -3,19 +3,19 @@ title: "UptimeRobot"
 ---
 
 
-Learn how to use the UptimeRobot node in n8n. Follow technical documentation to integrate UptimeRobot node into your workflows.
+了解如何在 n8n 中使用 UptimeRobot 节点。参考技术文档，把 UptimeRobot 节点集成到你的工作流中。
 
-Use the UptimeRobot node to automate work in UptimeRobot, and integrate UptimeRobot with other applications. n8n has built-in support for a wide range of UptimeRobot features, including creating and deleting alerts, as well as getting account details.
+用 UptimeRobot 节点自动化 UptimeRobot 中的工作，并把 UptimeRobot 与其他应用集成。n8n 内置支持丰富的 UptimeRobot 功能，包括创建和删除告警联系人，以及获取账户详情。
 
-On this page, you'll find a list of operations the UptimeRobot node supports and links to more resources.
+本页列出 UptimeRobot 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [UptimeRobot credentials](/integrations/builtin/credentials/uptimerobot/) for guidance on setting up authentication.
+身份验证的设置指引参见 [UptimeRobot 凭据](/integrations/builtin/credentials/uptimerobot/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Account
   * Get account details
@@ -44,7 +44,6 @@ Refer to [UptimeRobot credentials](/integrations/builtin/credentials/uptimerobot
   * Get a public status page
   * Get all a public status pages
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse UptimeRobot node documentation integration templates](https://n8n.io/integrations/uptimerobot) or [search all templates](https://n8n.io/workflows/)
-
+[浏览 UptimeRobot 节点的集成模板](https://n8n.io/integrations/uptimerobot)或[搜索全部模板](https://n8n.io/workflows/)

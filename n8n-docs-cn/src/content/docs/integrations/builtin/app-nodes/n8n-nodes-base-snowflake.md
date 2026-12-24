@@ -3,53 +3,52 @@ title: "Snowflake"
 ---
 
 
-Learn how to use the Snowflake node in n8n. Follow technical documentation to integrate Snowflake node into your workflows.
+了解如何在 n8n 中使用 Snowflake 节点。参考技术文档，把 Snowflake 节点集成到你的工作流中。
 
-Use the Snowflake node to automate work in Snowflake, and integrate Snowflake with other applications. n8n has built-in support for a wide range of Snowflake features, including executing SQL queries, and inserting rows in a database.
+用 Snowflake 节点自动化 Snowflake 中的工作，并把 Snowflake 与其他应用集成。n8n 内置支持丰富的 Snowflake 功能，包括执行 SQL 查询，以及向数据库插入行。
 
-On this page, you'll find a list of operations the Snowflake node supports and links to more resources.
+本页列出 Snowflake 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [Snowflake credentials](/integrations/builtin/credentials/snowflake/) for guidance on setting up authentication.
+身份验证的设置指引参见 [Snowflake 凭据](/integrations/builtin/credentials/snowflake/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Execute an SQL query.
 * Insert rows in database.
 * Update rows in database.
 
-### Execute an SQL query <a id="execute-an-sql-query"></a>
+### 执行 SQL 查询 <a id="execute-an-sql-query"></a>
 
-When executing SQL queries on Snowflake, you can use parameterized queries to safely pass values into your SQL statements.
+在 Snowflake 上执行 SQL 查询时，你可以使用参数化查询（parameterized query）将值安全地传入 SQL 语句。
 
-#### Use query parameters <a id="use-query-parameters"></a>
+#### 使用查询参数 <a id="use-query-parameters"></a>
 
-Use the **Query Parameters** field in the **Options** section to bind values to your query. n8n sanitizes data in query parameters, which prevents SQL injection.
+使用 **Options** 部分中的 **Query Parameters** 字段把值绑定到你的查询。n8n 会对查询参数中的数据进行清理（sanitize），从而防止 SQL 注入。
 
-In your SQL query, use placeholders `$1`, `$2`, `$3`, and so on to indicate where parameter values should be inserted. For example:
+在 SQL 查询中，使用占位符 `$1`、`$2`、`$3` 等标明参数值的插入位置。例如：
 
 ```sql
 SELECT * FROM users WHERE email = $1 AND status = $2;
 ```
 
-Then in **Query Parameters**, provide the values to bind. You can provide fixed values or expressions. Use expressions to pull data from input items:
+然后在 **Query Parameters** 中提供要绑定的值，可以是固定值，也可以是表达式。使用表达式从输入条目（item）中提取数据：
 
 ```js
 {{ $json.email }}, {{ $json.status }}
 ```
 
-Each parameter value should be separated by a comma. The first value binds to `$1`, the second to `$2`, and so on.
+每个参数值之间用逗号分隔。第一个值绑定到 `$1`，第二个绑定到 `$2`，依此类推。
 
 :::caution
-**Security recommendation**
+**安全建议**
 
-When your query includes any external or untrusted input, use query parameters instead of interpolating `{{ }}` expressions directly into the query string. This prevents SQL injection attacks by ensuring values are properly sanitized.
+当查询中包含任何外部或不可信输入时，请使用查询参数，而不要把 `{{ }}` 表达式直接拼接进查询字符串。这样能确保值得到妥善清理，从而防止 SQL 注入攻击。
 :::
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Snowflake node documentation integration templates](https://n8n.io/integrations/snowflake) or [search all templates](https://n8n.io/workflows/)
-
+[浏览 Snowflake 节点的集成模板](https://n8n.io/integrations/snowflake)或[搜索全部模板](https://n8n.io/workflows/)

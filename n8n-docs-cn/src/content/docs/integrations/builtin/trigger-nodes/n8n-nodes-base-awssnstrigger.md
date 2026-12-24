@@ -3,31 +3,30 @@ title: "AWS SNS Trigger"
 ---
 
 
-Learn how to use the AWS SNS Trigger node in n8n. Follow technical documentation to integrate AWS SNS Trigger node into your workflows.
+了解如何在 n8n 中使用 AWS SNS Trigger 节点。参考技术文档，把 AWS SNS Trigger 节点集成到你的工作流中。
 
-[AWS SNS](https://aws.amazon.com/sns/) is a notification service provided as part of Amazon Web Services. It provides a low-cost infrastructure for the mass delivery of messages, predominantly to mobile users.
+[AWS SNS](https://aws.amazon.com/sns/) 是 Amazon Web Services 提供的通知服务。它以低成本的基础设施支持大规模消息投递，主要面向移动用户。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [AWS credentials documentation](/integrations/builtin/credentials/aws/) for authentication information for this node.
+本节点的身份验证信息参见 [AWS 凭据文档](/integrations/builtin/credentials/aws/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [AWS SNS Trigger integrations](https://n8n.io/integrations/aws-sns-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [AWS SNS Trigger 集成](https://n8n.io/integrations/aws-sns-trigger/) 页面。
 :::
 
-## Events <a id="events"></a>
+## 事件 <a id="events"></a>
 
 * New AWS SNS event
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-n8n provides an app node for AWS SNS. Refer to the [AWS SNS node documentation](/integrations/builtin/app-nodes/n8n-nodes-base-awssns/) for more information.
+n8n 为 AWS SNS 提供了应用节点。更多信息参见 [AWS SNS 节点文档](/integrations/builtin/app-nodes/n8n-nodes-base-awssns/)。
 
-View [example workflows and related content](https://n8n.io/integrations/aws-sns-trigger/) on n8n's website.
+在 n8n 网站上查看[示例工作流和相关内容](https://n8n.io/integrations/aws-sns-trigger/)。
 
-Refer to [AWS SNS's documentation](https://docs.aws.amazon.com/sns/latest/api/Welcome.html) for details about their API.
-
+AWS SNS API 的详细信息参见 [AWS SNS 的文档](https://docs.aws.amazon.com/sns/latest/api/Welcome.html)。

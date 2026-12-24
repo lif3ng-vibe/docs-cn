@@ -3,46 +3,45 @@ title: "Grist"
 ---
 
 
-Learn how to use the Grist node in n8n. Follow technical documentation to integrate Grist node into your workflows.
+了解如何在 n8n 中使用 Grist 节点。参考技术文档，把 Grist 节点集成到你的工作流中。
 
-Use the Grist node to automate work in Grist, and integrate Grist with other applications. n8n has built-in support for a wide range of Grist features, including creating, updating, deleting, and reading rows in a table.
+用 Grist 节点自动化 Grist 中的工作，并把 Grist 与其他应用集成。n8n 内置支持丰富的 Grist 功能，包括创建、更新、删除和读取表中的行。
 
-On this page, you'll find a list of operations the Grist node supports and links to more resources.
+本页列出 Grist 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [Grist credentials](/integrations/builtin/credentials/grist/) for guidance on setting up authentication.
+身份验证的设置指引参见 [Grist 凭据](/integrations/builtin/credentials/grist/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Create rows in a table
 * Delete rows from a table
 * Read rows from a table
 * Update rows in a table
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Grist node documentation integration templates](https://n8n.io/integrations/grist) or [search all templates](https://n8n.io/workflows/)
+[浏览 Grist 节点的集成模板](https://n8n.io/integrations/grist)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Get the Row ID <a id="get-the-row-id"></a>
+## 获取 Row ID <a id="get-the-row-id"></a>
 
-To update or delete a particular record, you need the Row ID. There are two ways to get the Row ID:
+要更新或删除某条记录，你需要 Row ID。获取 Row ID 有两种方式：
 
-**Create a Row ID column in Grist**
+**在 Grist 中创建一个 Row ID 列**
 
-Create a new column in your Grist table with the formula `$id`.
+在 Grist 表中新建一个列，公式为 `$id`。
 
-**Use the Get All operation**
+**使用 Get All 操作**
 
-The **Get All** operation returns the Row ID of each record along with the fields.
+**Get All** 操作会随字段一起返回每条记录的 Row ID。
 
-You can get it with the expression `{{$("GristNodeName").item.json.id}}`.
+你可以用表达式 `{{$("GristNodeName").item.json.id}}` 获取它。
 
-## Filter records when using the Get All operation <a id="filter-records-when-using-the-get-all-operation"></a>
+## 使用 Get All 操作时过滤记录 <a id="filter-records-when-using-the-get-all-operation"></a>
 
-* Select **Add Option** and select **Filter** from the dropdown list.
-* You can add filters for any number of columns. The result will only include records which match all the columns.
-* For each column, you can enter any number of values separated by commas. The result will include records which match any of the values for that column.
-
+* 选择 **Add Option**，然后从下拉列表中选择 **Filter**。
+* 你可以为任意数量的列添加过滤条件。结果只会包含匹配所有列的记录。
+* 对于每一列，你可以输入任意多个以逗号分隔的值。结果会包含匹配该列任意一个值的记录。

@@ -3,19 +3,19 @@ title: "Travis CI"
 ---
 
 
-Learn how to use the Travis CI node in n8n. Follow technical documentation to integrate Travis CI node into your workflows.
+了解如何在 n8n 中使用 Travis CI 节点。参考技术文档，把 Travis CI 节点集成到你的工作流中。
 
-Use the Travis CI node to automate work in Travis CI, and integrate Travis CI with other applications. n8n has built-in support for a wide range of Travis CI features, including cancelling and getting builds.
+用 Travis CI 节点自动化 Travis CI 中的工作，并把 Travis CI 与其他应用集成。n8n 内置支持丰富的 Travis CI 功能，包括取消和获取构建（build）。
 
-On this page, you'll find a list of operations the Travis CI node supports and links to more resources.
+本页列出 Travis CI 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [Travis CI credentials](/integrations/builtin/credentials/travisci/) for guidance on setting up authentication.
+身份验证的设置指引参见 [Travis CI 凭据](/integrations/builtin/credentials/travisci/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Build
   * Cancel a build
@@ -24,7 +24,6 @@ Refer to [Travis CI credentials](/integrations/builtin/credentials/travisci/) fo
   * Restart a build
   * Trigger a build
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Travis CI node documentation integration templates](https://n8n.io/integrations/travisci) or [search all templates](https://n8n.io/workflows/)
-
+[浏览 Travis CI 节点的集成模板](https://n8n.io/integrations/travisci)或[搜索全部模板](https://n8n.io/workflows/)

@@ -3,27 +3,26 @@ title: "Acuity Scheduling Trigger"
 ---
 
 
-Learn how to use the Acuity Scheduling Trigger node in n8n. Follow technical documentation to integrate Acuity Scheduling Trigger node into your workflows.
+了解如何在 n8n 中使用 Acuity Scheduling Trigger 节点。参考技术文档，把 Acuity Scheduling Trigger 节点集成到你的工作流中。
 
-[Acuity Scheduling](https://acuityscheduling.com/) is a cloud-based appointment scheduling software solution that enables business owners to manage their appointments online. It has the capability to automatically sync calendars according to users' time zones and can send regular alerts and reminders to users regarding their appointment schedules.
+[Acuity Scheduling](https://acuityscheduling.com/) 是一款基于云的预约排期软件，帮助商家在线管理预约。它能根据用户的时区自动同步日历，并可以定期向用户发送有关预约安排的提醒和通知。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Acuity Scheduling credentials documentation](/integrations/builtin/credentials/acuityscheduling/) for authentication information for this node.
+本节点的身份验证信息参见 [Acuity Scheduling 凭据文档](/integrations/builtin/credentials/acuityscheduling/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [Acuity Scheduling Trigger integrations](https://n8n.io/integrations/acuity-scheduling-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [Acuity Scheduling Trigger 集成](https://n8n.io/integrations/acuity-scheduling-trigger/) 页面。
 :::
 
-## Events <a id="events"></a>
+## 事件 <a id="events"></a>
 
 * Appointment canceled
 * Appointment changed
 * Appointment rescheduled
 * Appointment scheduled
 * Order completed
-

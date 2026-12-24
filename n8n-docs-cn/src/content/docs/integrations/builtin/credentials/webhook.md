@@ -43,7 +43,7 @@ Read more about [HTTP headers](https://developer.mozilla.org/en-US/docs/Web/HTTP
 
 ## Using n8n User Auth (OAuth2)
 
-This method doesn't use a credential. By default, only users of this n8n instance can call the webhook. Each call needs an OAuth2 bearer token that the instance issues, and the workflow runs as the calling user. Refer to [Using n8n User Auth (OAuth2)](/integrations/builtin/core-nodes/n8n-nodes-base-webhook/#using-n8n-user-auth-oauth2) to set it up, and to [Calling a webhook that uses n8n User Auth (OAuth2)](/integrations/builtin/core-nodes/n8n-nodes-base-webhook/#calling-a-webhook-that-uses-n8n-user-auth-oauth2) to call the webhook from your own application.
+This method doesn't use a credential. By default, only users of this n8n instance can call the webhook. Each call needs an OAuth2 bearer token that the instance issues, and the workflow runs as the calling user. Refer to [Using n8n User Auth (OAuth2)](/integrations/builtin/core-nodes/n8n-nodes-base-webhook/#使用-n8n-user-auth-oauth2) to set it up, and to [Calling a webhook that uses n8n User Auth (OAuth2)](/integrations/builtin/core-nodes/n8n-nodes-base-webhook/#调用使用-n8n-user-auth-oauth2-的-webhook) to call the webhook from your own application.
 
 ## Using JWT auth <a id="using-jwt-auth"></a>
 

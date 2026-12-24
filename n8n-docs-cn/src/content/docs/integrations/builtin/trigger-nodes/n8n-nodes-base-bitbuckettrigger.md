@@ -3,19 +3,18 @@ title: "Bitbucket Trigger"
 ---
 
 
-Learn how to use the Bitbucket Trigger node in n8n. Follow technical documentation to integrate Bitbucket Trigger node into your workflows.
+了解如何在 n8n 中使用 Bitbucket Trigger 节点。参考技术文档，把 Bitbucket Trigger 节点集成到你的工作流中。
 
-[Bitbucket](https://bitbucket.org/) is a web-based version control repository hosting service owned by Atlassian, for source code and development projects that use either Mercurial or Git revision control systems.
+[Bitbucket](https://bitbucket.org/) 是 Atlassian 旗下的基于 Web 的版本控制仓库托管服务，面向使用 Mercurial 或 Git 版本控制系统的源代码和开发项目。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Bitbucket credentials documentation](/integrations/builtin/credentials/bitbucket/) for authentication information for this node.
+本节点的身份验证信息参见 [Bitbucket 凭据文档](/integrations/builtin/credentials/bitbucket/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [Bitbucket Trigger integrations](https://n8n.io/integrations/bitbucket-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [Bitbucket Trigger 集成](https://n8n.io/integrations/bitbucket-trigger/) 页面。
 :::
-

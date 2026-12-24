@@ -2,26 +2,24 @@
 title: "Information Extractor"
 ---
 
+了解如何在 n8n 中使用 Information Extractor 节点。参考技术文档，把 Information Extractor 节点集成到你的工作流中。
 
-Learn how to use the Information Extractor node in n8n. Follow technical documentation to integrate Information Extractor node into your workflows.
+用 Information Extractor 节点从传入数据中提取结构化信息。
 
-Use the Information Extractor node to extract structured information from incoming data.
+本页列出 Information Extractor 节点的节点参数，并提供更多资源的链接。
 
-On this page, you'll find the node parameters for the Information Extractor node, and links to more resources.
+## 节点参数 <a id="node-parameters"></a>
 
-## Node parameters <a id="node-parameters"></a>
+* **Text**：定义要从中提取信息的输入文本。通常是一个引用输入条目某字段的表达式。例如，如果输入来自聊天触发器，可以用 `{{ $json.chatInput }}`；如果上一个节点是 Extract from PDF，则可以用 `{{ $json.text }}`。
+* 用 **Schema Type** 选择描述目标输出数据格式的方式。可选：
+  * **From Attribute Descriptions**：通过指定属性列表及其描述来定义 schema。
+  * **Generate From JSON Example**：输入一个示例 JSON 对象来自动生成 schema。节点会使用该对象的属性类型和名称，忽略其实际值。从 JSON 示例生成 schema 时，n8n 会把每个字段都当作必填字段。
+  * **Define using JSON Schema**：手动输入 JSON schema。创建有效的 JSON schema 时可阅读 JSON Schema [指南与示例](https://json-schema.org/learn/miscellaneous-examples)。
 
-* **Text** defines the input text to extract information from. This is usually an expression that references a field from the input items. For example, this could be `{{ $json.chatInput }}` if the input is a chat trigger, or `{{ $json.text }}` if a previous node is Extract from PDF.
-* Use **Schema Type** to choose how you want to describe the desired output data format. You can choose between:
-  * **From Attribute Descriptions**: This option allows you to define the schema by specifying the list of attributes and their descriptions.
-  * **Generate From JSON Example**: Input an example JSON object to automatically generate the schema. The node uses the object property types and names. It ignores the actual values. n8n treats every field as mandatory when generating schemas from JSON examples.
-  * **Define using JSON Schema**: Manually input the JSON schema. Read the JSON Schema [guides and examples](https://json-schema.org/learn/miscellaneous-examples) for help creating a valid JSON schema.
+## 节点选项 <a id="node-options"></a>
 
-## Node options <a id="node-options"></a>
+* **System Prompt Template**：用此选项更改信息提取所用的系统提示词。n8n 会自动在提示词后附加格式规范说明。
 
-* **System Prompt Template**: Use this option to change the system prompt that's used for the information extraction. n8n automatically appends format specification instructions to the prompt.
+## 相关资源 <a id="related-resources"></a>
 
-## Related resources <a id="related-resources"></a>
-
-View n8n's [Advanced AI](/build/integrate-ai/) documentation.
-
+查看 n8n 的 [Advanced AI](/build/integrate-ai/) 文档。

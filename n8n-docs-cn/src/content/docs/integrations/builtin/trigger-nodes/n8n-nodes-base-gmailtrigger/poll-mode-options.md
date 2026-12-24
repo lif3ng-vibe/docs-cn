@@ -1,74 +1,73 @@
 ---
-title: "Poll mode options"
+title: "轮询模式选项"
 ---
 
 
-Learn about the poll mode options available to the Gmail Trigger node in n8n and how to configure them.
+了解 n8n 中 Gmail Trigger 节点可用的轮询模式选项，以及如何配置它们。
 
-Use the [Gmail Trigger node's](/integrations/builtin/trigger-nodes/n8n-nodes-base-gmailtrigger/) **Poll Time** parameter to set how often to trigger the poll. Your **Mode** selection will add or remove relevant fields.
+使用 [Gmail Trigger 节点](/integrations/builtin/trigger-nodes/n8n-nodes-base-gmailtrigger/)的 **Poll Time** 参数设置轮询触发频率。**Mode** 的选择会相应增删相关字段。
 
-## Poll mode options <a id="poll-mode-options"></a>
+## 轮询模式选项 <a id="poll-mode-options"></a>
 
-Refer to the sections below for details on using each **Mode**.
+每种 **Mode** 的使用详情参见下文各节。
 
-#### Every Hour mode <a id="every-hour-mode"></a>
+#### Every Hour 模式 <a id="every-hour-mode"></a>
 
-Enter the **Minute** of the hour to trigger the poll, from `0` to `59`.
+输入在一小时内的第几分钟触发轮询（**Minute**），取值范围 `0` 到 `59`。
 
-#### Every Day mode <a id="every-day-mode"></a>
+#### Every Day 模式 <a id="every-day-mode"></a>
 
-* Enter the **Hour** of the day to trigger the poll in 24-hour format, from `0` to `23`.
-* Enter the **Minute** of the hour to trigger the poll, from `0` to `59`.
+* 输入在一天中的第几小时触发轮询（24 小时制，**Hour**），取值范围 `0` 到 `23`。
+* 输入在一小时内的第几分钟触发轮询（**Minute**），取值范围 `0` 到 `59`。
 
-#### Every Week mode <a id="every-week-mode"></a>
+#### Every Week 模式 <a id="every-week-mode"></a>
 
-* Enter the **Hour** of the day to trigger the poll in 24-hour format, from `0` to `23`.
-* Enter the **Minute** of the hour to trigger the poll, from `0` to `59`.
-* Select the **Weekday** to trigger the poll.
+* 输入在一天中的第几小时触发轮询（24 小时制，**Hour**），取值范围 `0` 到 `23`。
+* 输入在一小时内的第几分钟触发轮询（**Minute**），取值范围 `0` 到 `59`。
+* 选择触发轮询的星期（**Weekday**）。
 
-#### Every Month mode <a id="every-month-mode"></a>
+#### Every Month 模式 <a id="every-month-mode"></a>
 
-* Enter the **Hour** of the day to trigger the poll in 24-hour format, from `0` to `23`.
-* Enter the **Minute** of the hour to trigger the poll, from `0` to `59`.
-* Enter the **Day of the Month** to trigger the poll, from `0` to `31`.
+* 输入在一天中的第几小时触发轮询（24 小时制，**Hour**），取值范围 `0` 到 `23`。
+* 输入在一小时内的第几分钟触发轮询（**Minute**），取值范围 `0` 到 `59`。
+* 输入在一个月中的第几天触发轮询（**Day of the Month**），取值范围 `0` 到 `31`。
 
-#### Every X mode <a id="every-x-mode"></a>
+#### Every X 模式 <a id="every-x-mode"></a>
 
-* Enter the **Value** of measurement for how often to trigger the poll in either minutes or hours.
-* Select the **Unit** for the value. Supported units are **Minutes** and **Hours**.
+* 输入轮询触发频率的数值 **Value**，以分钟或小时计。
+* 为该数值选择 **Unit**。支持的单位为 **Minutes** 和 **Hours**。
 
-#### Custom mode <a id="custom-mode"></a>
+#### Custom 模式 <a id="custom-mode"></a>
 
-Enter a custom **Cron Expression** to trigger the poll. Use these values and ranges:
+输入自定义的 **Cron Expression** 来触发轮询。可用的取值和范围如下：
 
-* Seconds: `0` - `59`
-* Minutes: `0` - `59`
-* Hours: `0` - `23`
-* Day of Month: `1` - `31`
-* Months: `0` - `11` (Jan - Dec)
-* Day of Week: `0` - `6` (Sun - Sat)
+* 秒（Seconds）：`0` - `59`
+* 分钟（Minutes）：`0` - `59`
+* 小时（Hours）：`0` - `23`
+* 日（Day of Month）：`1` - `31`
+* 月（Months）：`0` - `11`（1 月 - 12 月）
+* 星期（Day of Week）：`0` - `6`（周日 - 周六）
 
-To generate a Cron expression, you can use [crontab guru](https://crontab.guru). Paste the Cron expression that you generated using crontab guru in the **Cron Expression** field in n8n.
+可以用 [crontab guru](https://crontab.guru) 生成 Cron 表达式。把你用 crontab guru 生成的表达式粘贴到 n8n 的 **Cron Expression** 字段中。
 
-**Examples**
+**示例**
 
-If you want to trigger your workflow every day at 04:08:30, enter the following in the **Cron Expression** field.
+如果你想每天在 04:08:30 触发工作流，在 **Cron Expression** 字段中输入以下内容。
 
 ```
 30 8 4 * * *
 ```
 
-If you want to trigger your workflow every day at 04:08, enter the following in the **Cron Expression** field.
+如果你想每天在 04:08 触发工作流，在 **Cron Expression** 字段中输入以下内容。
 
 ```
 8 4 * * *
 ```
 
-**Why there are six asterisks in the Cron expression**
+**为什么 Cron 表达式里有六个星号**
 
-The sixth asterisk in the Cron expression represents seconds. Setting this is optional. The node will execute even if you don't set the value for seconds.
+Cron 表达式中的第六个星号代表秒。这一项是可选的。即使不设置秒的值，节点也会执行。
 
 |   \*   |   \*   |  \*  |      \*      |   \*  |      \*     |
 | :----: | :----: | :--: | :----------: | :---: | :---------: |
-| second | minute | hour | day of month | month | day of week |
-
+| 秒 | 分钟 | 小时 | 日 | 月 | 星期 |

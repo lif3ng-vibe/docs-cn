@@ -1,58 +1,57 @@
 ---
-title: "Common issues"
+title: "常见问题"
 ---
 
 
-Documentation for common issues and questions in the Gmail node in n8n, a workflow automation platform. Includes details of the issue and suggested solutions.
+n8n（自动化工作流平台）中 Gmail 节点常见问题与疑问的文档。包含问题的详细说明和建议的解决方案。
 
-Here are some common errors and issues with the [Gmail node](/integrations/builtin/app-nodes/n8n-nodes-base-gmail/) and steps to resolve or troubleshoot them.
+以下是 [Gmail 节点](/integrations/builtin/app-nodes/n8n-nodes-base-gmail/)的一些常见错误和问题，以及解决或排查它们的步骤。
 
-## Remove the n8n attribution from sent messages <a id="remove-the-n8n-attribution-from-sent-messages"></a>
+## 去除已发送邮件中的 n8n 署名 <a id="remove-the-n8n-attribution-from-sent-messages"></a>
 
-If you're using the node to [send a message](/integrations/builtin/app-nodes/n8n-nodes-base-gmail/message-operations/#send-a-message) or [reply to a message](/integrations/builtin/app-nodes/n8n-nodes-base-gmail/message-operations/#reply-to-a-message), the node appends this statement to the end of the email:
+如果你用节点[发送消息](/integrations/builtin/app-nodes/n8n-nodes-base-gmail/message-operations/#send-a-message)或[回复消息](/integrations/builtin/app-nodes/n8n-nodes-base-gmail/message-operations/#reply-to-a-message)，节点会把这句话附加到邮件末尾：
 
 > This email was sent automatically with n8n
 
-To remove this attribution:
+要去除这个署名：
 
-1. In the node's **Options** section, select **Add option**.
-2. Select **Append n8n attribution**.
-3. Turn the toggle off.
+1. 在节点的 **Options** 部分，选择 **Add option**。
+2. 选择 **Append n8n attribution**。
+3. 关闭开关。
 
-Refer to [Send options](/integrations/builtin/app-nodes/n8n-nodes-base-gmail/message-operations/#send-options) and [Reply options](/integrations/builtin/app-nodes/n8n-nodes-base-gmail/message-operations/#reply-options) for more information.
+更多信息参见[发送选项](/integrations/builtin/app-nodes/n8n-nodes-base-gmail/message-operations/#send-options)和[回复选项](/integrations/builtin/app-nodes/n8n-nodes-base-gmail/message-operations/#reply-options)。
 
-## Forbidden - perhaps check your credentials <a id="forbidden-perhaps-check-your-credentials"></a>
+## Forbidden——可能需要检查你的凭据 <a id="forbidden-perhaps-check-your-credentials"></a>
 
-This error displays next to certain dropdowns in the node, like the **Label Names or IDs** dropdown. The full text looks something like this:
+该错误会显示在节点中某些下拉框旁边，例如 **Label Names or IDs** 下拉框。完整文本类似这样：
 
 ```
 There was a problem loading the parameter options from server: "Forbidden - perhaps check your credentials?"
 ```
 
-The error most often displays when you're using a Google Service Account as the credential and the credential doesn't have **Impersonate a User** turned on.
+最常见的情形是：你使用 Google Service Account 作为凭据，而凭据没有开启 **Impersonate a User**。
 
-Refer to [Google Service Account: Finish your n8n credential](/integrations/builtin/credentials/google/service-account/#finish-your-n8n-credential) for more information.
+更多信息参见 [Google Service Account：完成 n8n 凭据设置](/integrations/builtin/credentials/google/service-account/#finish-your-n8n-credential)。
 
-## 401 unauthorized error <a id="id-401-unauthorized-error"></a>
+## 401 unauthorized 错误 <a id="id-401-unauthorized-error"></a>
 
-The full text of the error looks like this:
+错误的完整文本如下：
 
 ```
 401 - {"error":"unauthorized_client","error_description":"Client is unauthorized to retrieve access tokens using this method, or client not authorized for any of the scopes requested."}
 ```
 
-This error occurs when there's an issue with the credential you're using and its scopes or permissions.
+出现此错误，说明你使用的凭据及其权限范围（scope）或权限有问题。
 
-To resolve:
+解决方法：
 
-1. For [OAuth2](/integrations/builtin/credentials/google/oauth-single-service/) credentials, make sure you've enabled the Gmail API in **APIs & Services > Library**. Refer to [Google OAuth2 Single Service - Enable APIs](/integrations/builtin/credentials/google/oauth-single-service/#enable-apis) for more information.
-2. For [Service Account](/integrations/builtin/credentials/google/service-account/) credentials:
-   1. [Enable domain-wide delegation](/integrations/builtin/credentials/google/service-account/#enable-domain-wide-delegation).
-   2. Make sure you add the Gmail API as part of the domain-wide delegation configuration.
+1. 对于 [OAuth2](/integrations/builtin/credentials/google/oauth-single-service/) 凭据，请确认已在 **APIs & Services > Library** 中启用 Gmail API。更多信息参见 [Google OAuth2 Single Service——启用 API](/integrations/builtin/credentials/google/oauth-single-service/#enable-apis)。
+2. 对于 [Service Account](/integrations/builtin/credentials/google/service-account/) 凭据：
+   1. [启用全网域委托](/integrations/builtin/credentials/google/service-account/#enable-domain-wide-delegation)。
+   2. 确保把 Gmail API 加入全网域委托的配置中。
 
-## Bad request - please check your parameters <a id="bad-request-please-check-your-parameters"></a>
+## Bad request——请检查你的参数 <a id="bad-request-please-check-your-parameters"></a>
 
-This error most often occurs if you enter a Message ID, Thread ID, or Label ID that doesn't exist.
+此错误最常在输入了不存在的 Message ID、Thread ID 或 Label ID 时出现。
 
-Try a **Get** operation with the ID to confirm it exists.
-
+用该 ID 执行一次 **Get** 操作，确认它是否存在。

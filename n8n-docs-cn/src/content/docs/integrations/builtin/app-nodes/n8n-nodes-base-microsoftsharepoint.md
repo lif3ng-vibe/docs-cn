@@ -3,99 +3,98 @@ title: "Microsoft SharePoint"
 ---
 
 
-Learn how to use the Microsoft SharePoint node in n8n. Follow technical documentation to integrate Microsoft SharePoint node into your workflows.
+了解如何在 n8n 中使用 Microsoft SharePoint 节点。参考技术文档，把 Microsoft SharePoint 节点集成到你的工作流中。
 
-Use the Microsoft SharePoint node to automate work in Microsoft SharePoint and integrate Microsoft SharePoint with other applications. n8n has built-in support for a wide range of Microsoft SharePoint features, which includes downloading, uploading, and updating files, managing items in lists, and getting lists and list items.
+用 Microsoft SharePoint 节点自动化 Microsoft SharePoint 中的工作，并把 Microsoft SharePoint 与其他应用集成。n8n 内置支持广泛的 Microsoft SharePoint 功能，包括下载、上传和更新文件，管理列表中的条目，以及获取列表和列表条目。
 
-On this page, you'll find a list of operations the Microsoft SharePoint node supports, guidance on signing in and choosing a site, what changed in version 2 of the node, and links to more resources.
+本页列出 Microsoft SharePoint 节点支持的操作、登录与选择站点的指引、节点版本 2 的变更内容，以及更多资源的链接。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-From n8n 2.37.0, adding the Microsoft SharePoint node to a workflow creates version 2 of the node, which uses the Microsoft Graph API. Workflows built with version 1 stay on version 1 and keep working unchanged, with the credential they already use. Refer to [What changed from version 1](#what-changed-from-version-1).
+自 n8n 2.37.0 起，把 Microsoft SharePoint 节点添加到工作流会创建节点版本 2，它使用 Microsoft Graph API。用版本 1 构建的工作流继续停留在版本 1，使用原有凭据原样运行。参见[与版本 1 相比的变更](#与版本-1-相比的变更)。
 :::
 
 :::note
-**Credentials**
+**凭据**
 
-Version 2 of the node offers two ways to sign in, chosen with the **Authentication** dropdown:
+节点的版本 2 通过 **Authentication** 下拉框提供两种登录方式：
 
-* **Microsoft OAuth2 (Graph)**: sign in as a person with the generic [Microsoft OAuth2 credential](/integrations/builtin/credentials/microsoft/). Enter the scopes the node needs in the credential's **Scope** field: `Sites.Read.All` to read, `Sites.ReadWrite.All` to write. Include `openid offline_access` so the credential can refresh its tokens. For example, to perform all the node's operations: `openid offline_access Sites.ReadWrite.All`. If your organization grants access site by site, use `openid offline_access Sites.Selected` instead and refer to [Per-site access](#per-site-access).
-* **Microsoft Entra Service Principal (App-Only)**: sign in as an app, for unattended workflows where no user is present, with the [Microsoft Entra Service Principal credential](/integrations/builtin/credentials/microsoftentraserviceprincipal/). Grant the app registration the `Sites.Read.All` application permission to read and `Sites.ReadWrite.All` to write, with admin consent. To limit the app to specific sites, grant `Sites.Selected` instead and [grant access per site](/integrations/builtin/credentials/microsoftentraserviceprincipal/#grant-access-per-site).
+* **Microsoft OAuth2 (Graph)**：以个人身份登录，使用通用的 [Microsoft OAuth2 凭据](/integrations/builtin/credentials/microsoft/)。在凭据的 **Scope** 字段中填入节点需要的 scope：读取用 `Sites.Read.All`，写入用 `Sites.ReadWrite.All`。还要包含 `openid offline_access`，凭据才能刷新 token。例如，要执行此节点的全部操作，可填写：`openid offline_access Sites.ReadWrite.All`。如果你的组织按站点逐一授权，请改用 `openid offline_access Sites.Selected`，并参见[按站点授权](#按站点授权)。
+* **Microsoft Entra Service Principal (App-Only)**：以应用身份登录，适用于没有用户在场的无人值守工作流，使用 [Microsoft Entra Service Principal 凭据](/integrations/builtin/credentials/microsoftentraserviceprincipal/)。为应用注册授予 `Sites.Read.All` 应用程序权限（读取）和 `Sites.ReadWrite.All`（写入），并取得管理员同意。如果只想让应用访问特定站点，请改为授予 `Sites.Selected`，并[按站点授予访问权限](/integrations/builtin/credentials/microsoftentraserviceprincipal/#grant-access-per-site)。
 
-Version 1 of the node uses the node-specific [Microsoft SharePoint credential](/integrations/builtin/credentials/microsoft/#sharepoint). Version 2 doesn't offer it: its tokens are issued for the older SharePoint REST API and don't work with Microsoft Graph.
+节点的版本 1 使用节点专用的 [Microsoft SharePoint 凭据](/integrations/builtin/credentials/microsoft/#sharepoint)。版本 2 不再提供该凭据：它的 token 面向较旧的 SharePoint REST API，无法用于 Microsoft Graph。
 :::
 
-## Choosing how to sign in
+## 选择登录方式
 
-Both sign-in methods support every operation. Pick based on how the workflow runs:
+两种登录方式都支持所有操作。请根据工作流的运行方式选择：
 
 |                    | Microsoft OAuth2 (Graph)                                                                             | Microsoft Entra Service Principal (App-Only)                                                                                           |
 | ------------------ | ---------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| Signs in as        | A person                                                                                             | An app registration                                                                                                                    |
-| Best for           | Workflows that act as you, or trying the node out                                                    | Unattended, shared, or production workflows with no user present                                                                       |
-| What it can access | What the signed-in user can access, within the scopes you grant                                      | Every site in the tenant, unless you use [per-site access](#per-site-access)                                                           |
-| Consent            | The signing-in user consents at sign-in (an admin may need to allow it)                              | An administrator grants admin consent once                                                                                             |
-| Stops working when | The user's session is revoked, for example after they leave the organization or reset their password | The client secret or certificate expires                                                                                               |
-| Setup guide        | [Microsoft OAuth2 credential](/integrations/builtin/credentials/microsoft/)     | [Microsoft Entra Service Principal credential](/integrations/builtin/credentials/microsoftentraserviceprincipal/) |
+| 登录身份            | 个人                                                                                                 | 应用注册                                                                                                                    |
+| 最适合             | 以你的身份操作的工作流，或试用节点                                                                     | 无人值守、共享或无用户在场的生产工作流                                                                       |
+| 可访问范围          | 已登录用户能访问的内容，以你授予的 scope 为限                                      | 租户中的所有站点，除非你使用[按站点授权](#按站点授权)                                                           |
+| 同意方式            | 登录的用户在登录时同意（可能需要管理员允许）                              | 管理员一次性授予管理员同意                                                                                             |
+| 失效条件            | 用户的会话被撤销，例如用户离开组织或重置密码之后 | 客户端密钥或证书过期                                                                                               |
+| 设置指南            | [Microsoft OAuth2 凭据](/integrations/builtin/credentials/microsoft/)     | [Microsoft Entra Service Principal 凭据](/integrations/builtin/credentials/microsoftentraserviceprincipal/) |
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
-* **File**:
-  * Download: Download a file.
-  * Update: Rename a file, replace its contents, or both.
-  * Upload: Upload a file to a document library.
-* **Item**:
-  * Create: Create an item in an existing list.
-  * Create or Update: Create a new item, or update the current one if it already exists (upsert).
-  * Delete: Delete an item from a list.
-  * Get: Retrieve an item from a list.
-  * Get Many: Get specific items in a list or list many items.
-  * Update: Update an item in an existing list.
-* **List**:
-  * Get: Retrieve details of a single list.
-  * Get Many: Retrieve a list of lists.
+* **File**：
+  * Download：下载文件。
+  * Update：重命名文件、替换其内容，或两者都做。
+  * Upload：把文件上传到文档库。
+* **Item**：
+  * Create：在现有列表中创建条目。
+  * Create or Update：创建新条目；如果已存在则更新当前条目（upsert）。
+  * Delete：从列表中删除条目。
+  * Get：从列表中获取条目。
+  * Get Many：获取列表中的特定条目，或列出大量条目。
+  * Update：更新现有列表中的条目。
+* **List**：
+  * Get：获取单个列表的详情。
+  * Get Many：获取列表的列表。
 
-## Choosing a site
+## 选择站点
 
-Every operation starts from a **Site**. Set it in one of three ways:
+每个操作都从 **Site** 开始。有三种设置方式：
 
-* **From List**: search your organization's sites by name. Site search needs a tenant-wide read permission (`Sites.Read.All` or `Sites.ReadWrite.All`); it's not available with per-site access.
-* **By URL**: paste the full site address, for example `https://contoso.sharepoint.com/sites/mysite`.
-* **By ID**: paste the site's ID in any form Microsoft Graph documents: the composite ID returned by the site picker and Graph (`contoso.sharepoint.com,<site-GUID>,<web-GUID>`), a bare site GUID, a hostname (the tenant root site), or `root`. To find a site's composite ID, request it by address: `GET https://graph.microsoft.com/v1.0/sites/contoso.sharepoint.com:/sites/mysite`.
+* **From List**：按名称搜索你组织的站点。站点搜索需要租户级读取权限（`Sites.Read.All` 或 `Sites.ReadWrite.All`）；按站点授权下不可用。
+* **By URL**：粘贴完整的站点地址，例如 `https://contoso.sharepoint.com/sites/mysite`。
+* **By ID**：粘贴 Microsoft Graph 文档支持的任一形式的站点 ID：站点选择器和 Graph 返回的复合 ID（`contoso.sharepoint.com,<site-GUID>,<web-GUID>`）、纯站点 GUID、主机名（租户根站点），或 `root`。要找到站点的复合 ID，可以按地址请求：`GET https://graph.microsoft.com/v1.0/sites/contoso.sharepoint.com:/sites/mysite`。
 
-## Per-site access
+## 按站点授权
 
-Some organizations don't grant apps tenant-wide access to SharePoint. Instead, they use the `Sites.Selected` permission and grant the app access to individual sites. The node supports this fully: every operation and picker works, except searching for sites, which Microsoft Graph doesn't support without a tenant-wide read permission. Set the **Site** field to **By URL** or **By ID** instead; neither needs search.
+一些组织不会给应用授予租户级的 SharePoint 访问权限，而是使用 `Sites.Selected` 权限，把应用授权到单个站点。此节点完全支持这种方式：所有操作和选择器都能正常工作，只有站点搜索除外——没有租户级读取权限时 Microsoft Graph 不支持它。这时请把 **Site** 字段设为 **By URL** 或 **By ID**，两者都不需要搜索。
 
-To set up per-site access:
+设置按站点授权：
 
-* **Signing in as an app**: grant the app registration the `Sites.Selected` application permission with admin consent, then grant the app `read` or `write` access on each site. Refer to [Grant access per site](/integrations/builtin/credentials/microsoftentraserviceprincipal/#grant-access-per-site), or to [Provision a SharePoint app registration with the Azure CLI](/integrations/builtin/credentials/microsoftentraserviceprincipal-sharepoint/) for a copy-paste setup including the permission manifest.
-* **Signing in as a person**: set the credential's **Scope** field to `openid offline_access Sites.Selected`. The same per-site grants apply to the app registration, and the signed-in account also needs access to the site.
+* **以应用身份登录**：给应用注册授予 `Sites.Selected` 应用程序权限并取得管理员同意，然后为每个站点授予应用 `read` 或 `write` 访问权限。参见 [Grant access per site](/integrations/builtin/credentials/microsoftentraserviceprincipal/#grant-access-per-site)，或 [Provision a SharePoint app registration with the Azure CLI](/integrations/builtin/credentials/microsoftentraserviceprincipal-sharepoint/)——后者提供包含权限清单的复制即用配置。
+* **以个人身份登录**：把凭据的 **Scope** 字段设为 `openid offline_access Sites.Selected`。按站点的授权同样要授予应用注册，且已登录的账户也需要能访问该站点。
 
-## What changed from version 1
+## 与版本 1 相比的变更
 
-Version 2 is a rebuild of the node on the Microsoft Graph API. Existing workflows stay on the version they were built with, so nothing changes until you add a new node or switch a workflow over. When you do:
+版本 2 是基于 Microsoft Graph API 重建的节点。现有工作流继续使用构建时所用的版本，因此在你添加新节点或切换工作流之前，一切都不会变。届时：
 
-* **The credential changes.** Version 2 signs in with the generic Microsoft OAuth2 credential or, new in version 2, the Microsoft Entra Service Principal credential for unattended, app-only workflows. The version 1 **Microsoft SharePoint** credential isn't offered on version 2: its tokens target the older SharePoint REST API and fail against Microsoft Graph. Version 1 workflows keep using it unchanged.
-* **Item updates use Microsoft's documented route.** Version 1 updated items through a route that worked but isn't in Microsoft's documentation. Version 2 sends updates to the documented Microsoft Graph endpoint and returns the same output as before, so your workflows won't notice a difference. Version 2 is also stricter when matching columns identify more than one item: both **Update** and **Create or Update** stop with a clear error, instead of creating a duplicate as version 1's **Create or Update** did.
-* **File downloads fetch a download link first.** Version 2 asks Microsoft Graph for the file's metadata and a short-lived, pre-authorized download link, then fetches the contents from that link. n8n doesn't attach your sign-in details to the link request, because the link is already authorized. The downloaded file is identical to version 1's, including its name.
+* **凭据改变**。版本 2 使用通用的 Microsoft OAuth2 凭据登录；版本 2 还新增了 Microsoft Entra Service Principal 凭据，用于无人值守的应用级工作流。版本 1 的 **Microsoft SharePoint** 凭据在版本 2 中不再提供：其 token 面向较旧的 SharePoint REST API，无法用于 Microsoft Graph。版本 1 的工作流可以继续原样使用它。
+* **条目更新改用微软文档记载的路由**。版本 1 更新条目所用的路由虽然能用，但未出现在微软文档中。版本 2 把更新发送到文档记载的 Microsoft Graph 端点，输出与之前相同，工作流不会察觉差异。当匹配列命中多个条目时，版本 2 也更严格：**Update** 和 **Create or Update** 都会报出清晰的错误并停止，而不像版本 1 的 **Create or Update** 那样创建重复条目。
+* **文件下载先获取下载链接**。版本 2 会先向 Microsoft Graph 请求文件的元数据和一个短期预授权的下载链接，再从该链接取回内容。由于链接本身已获授权，n8n 不会在请求该链接时附带你的登录信息。下载的文件与版本 1 完全一致，包括文件名。
 
-## Common issues
+## 常见问题
 
-* **Site search fails with per-site permissions.** Microsoft Graph can't list sites for a credential that only has per-site access. Switch the **Site** field to **By URL** or **By ID** mode, or grant a tenant-wide read permission (`Sites.Read.All` or `Sites.ReadWrite.All`) if you need search.
-* **A 403 error names a missing permission.** The node's permission errors name the Microsoft Graph permission the operation needs, for example `Sites.ReadWrite.All (or Sites.Selected granted with write access for this site)`. Grant it, with admin consent for application permissions, then retry. With per-site access, also check that the app has been granted access to the site you're using.
-* **The Service Principal credential test passes but operations fail.** From n8n 2.40.0, the connection test only checks that the app registration can sign in, not which permissions it holds. Check that the SharePoint application permission has admin consent and, with per-site access, that the app has been granted access to the site. Refer to the [Microsoft Entra Service Principal credential documentation](/integrations/builtin/credentials/microsoftentraserviceprincipal/).
-* **Connecting a credential fails with an AADSTS error code.** Microsoft rejected the sign-in or token exchange, for example AADSTS7000215 (invalid client secret), AADSTS7000222 (expired client secret), or AADSTS700027 (rejected certificate assertion). Refer to [Common issues in the Microsoft Entra Service Principal credential documentation](/integrations/builtin/credentials/microsoftentraserviceprincipal/#common-issues).
-* **Uploads over 250 MB fail.** **File: Upload** and **File: Update** send the contents in a single request, which is capped at 250 MB. Uploading larger files in pieces isn't supported yet.
-* **Filtering a large list fails.** SharePoint only filters lists with more than 5,000 items on indexed columns. Add an index in SharePoint (**List settings** > **Indexed columns**) or filter on an indexed column.
-* **Creating or updating an item fails with a unique-constraints error.** A column in the list enforces unique values, and the value you're writing already exists on another item. Change the value, or relax **Enforce unique values** for the column in SharePoint.
+* **按站点权限下站点搜索失败**。只有按站点访问权限的凭据无法通过 Microsoft Graph 列出站点。请把 **Site** 字段切换到 **By URL** 或 **By ID** 模式；如果需要搜索，则授予租户级读取权限（`Sites.Read.All` 或 `Sites.ReadWrite.All`）。
+* **403 错误指明了缺失的权限**。节点的权限错误会指出该操作所需的 Microsoft Graph 权限，例如 `Sites.ReadWrite.All (or Sites.Selected granted with write access for this site)`。授予该权限（应用程序权限需要管理员同意），然后重试。使用按站点授权时，还要确认应用已被授权访问你正在使用的站点。
+* **Service Principal 凭据测试通过但操作失败**。自 n8n 2.40.0 起，连接测试只检查应用注册能否登录，不检查它持有哪些权限。请确认 SharePoint 应用程序权限已取得管理员同意；使用按站点授权时，还要确认应用已被授权访问该站点。参见 [Microsoft Entra Service Principal 凭据文档](/integrations/builtin/credentials/microsoftentraserviceprincipal/)。
+* **连接凭据时报 AADSTS 错误码**。Microsoft 拒绝了登录或 token 交换，例如 AADSTS7000215（客户端密钥无效）、AADSTS7000222（客户端密钥过期）或 AADSTS700027（证书断言被拒绝）。参见 [Microsoft Entra Service Principal 凭据文档中的常见问题](/integrations/builtin/credentials/microsoftentraserviceprincipal/#common-issues)。
+* **上传超过 250 MB 的文件失败**。**File: Upload** 和 **File: Update** 在单个请求中发送内容，上限为 250 MB。目前不支持分段上传更大的文件。
+* **过滤大列表失败**。SharePoint 只对超过 5,000 条的列表在索引列上过滤。请在 SharePoint 中添加索引（**List settings** > **Indexed columns**），或改用已建索引的列过滤。
+* **创建或更新条目时报唯一性约束错误**。列表中的某列强制唯一值，而你要写入的值已存在于另一个条目上。请更改该值，或在 SharePoint 中放宽该列的 **Enforce unique values**。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Microsoft SharePoint node documentation integration templates](https://n8n.io/integrations/microsoft-sharepoint) or [search all templates](https://n8n.io/workflows/)
+[浏览 Microsoft SharePoint 节点的集成模板](https://n8n.io/integrations/microsoft-sharepoint)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Version 2 of the node uses the Microsoft Graph API. Refer to [Microsoft's Graph documentation for SharePoint](https://learn.microsoft.com/en-us/graph/api/resources/sharepoint) for more information about the service. Version 1 uses the [SharePoint REST API](https://learn.microsoft.com/en-us/sharepoint/dev/sp-add-ins/get-to-know-the-sharepoint-rest-service).
-
+节点的版本 2 使用 Microsoft Graph API。更多关于该服务的信息，参见 [Microsoft 面向 SharePoint 的 Graph 文档](https://learn.microsoft.com/en-us/graph/api/resources/sharepoint)。版本 1 使用 [SharePoint REST API](https://learn.microsoft.com/en-us/sharepoint/dev/sp-add-ins/get-to-know-the-sharepoint-rest-service)。

@@ -3,13 +3,13 @@ title: "PostBin"
 ---
 
 
-Learn how to use the PostBin node in n8n. Follow technical documentation to integrate PostBin node into your workflows.
+了解如何在 n8n 中使用 PostBin 节点。参考技术文档，把 PostBin 节点集成到你的工作流中。
 
-PostBin is a service that helps you test API clients and webhooks. Use the PostBin node to automate work in PostBin, and integrate PostBin with other applications. n8n has built-in support for a wide range of PostBin features, including creating and deleting bins, and getting and sending requests.
+PostBin 是一项帮助你测试 API 客户端和 Webhook 的服务。用 PostBin 节点自动化 PostBin 中的工作，并把 PostBin 与其他应用集成。n8n 内置支持丰富的 PostBin 功能，包括创建和删除 bin，以及获取和发送请求。
 
-On this page, you'll find a list of operations the PostBin node supports, and links to more resources.
+本页列出 PostBin 节点支持的操作，并提供更多资源的链接。
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Bin
   * Create
@@ -20,23 +20,22 @@ On this page, you'll find a list of operations the PostBin node supports, and li
   * Remove First
   * Send
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse PostBin node documentation integration templates](https://n8n.io/integrations/postbin) or [search all templates](https://n8n.io/workflows/)
+[浏览 PostBin 节点的集成模板](https://n8n.io/integrations/postbin)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Send requests <a id="send-requests"></a>
+## 发送请求 <a id="send-requests"></a>
 
-To send requests to a PostBin bin:
+要向 PostBin 的 bin 发送请求：
 
-1. Go to [PostBin](https://www.toptal.com/developers/postbin/) and follow the steps to generate a new bin. PostBin gives you a unique URL, including a bin ID.
-2. In the PostBin node, select the **Request** resource.
-3. Choose the type of **Operation** you want to perform.
-4. Enter your bin ID in **Bin ID**.
+1. 前往 [PostBin](https://www.toptal.com/developers/postbin/)，按步骤生成一个新 bin。PostBin 会给你一个唯一 URL，其中包含 bin ID。
+2. 在 PostBin 节点中，选择 **Request** 资源。
+3. 选择你要执行的 **Operation** 类型。
+4. 在 **Bin ID** 中输入你的 bin ID。
 
-## Create and manage bins <a id="create-and-manage-bins"></a>
+## 创建和管理 bin <a id="create-and-manage-bins"></a>
 
-You can create and manage PostBin bins using the PostBin node.
+你可以使用 PostBin 节点创建和管理 PostBin 的 bin。
 
-1. In **Resource**, select **Bin**.
-2. Choose an **Operation**. You can create, delete, or get a bin.
-
+1. 在 **Resource** 中选择 **Bin**。
+2. 选择一个 **Operation**。你可以创建、删除或获取 bin。

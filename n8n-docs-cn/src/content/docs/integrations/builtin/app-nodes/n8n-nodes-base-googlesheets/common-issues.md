@@ -1,31 +1,30 @@
 ---
-title: "Common issues"
+title: "常见问题"
 ---
 
 
-Documentation for common questions and solutions in the Google Sheets node in n8n, a workflow automation platform. Includes details of the issue and suggested resolutions.
+自动化工作流平台 n8n 中 Google Sheets 节点的常见疑问与解决方法文档。包含问题详情和建议的解决方案。
 
-Here are some common errors and issues with the [Google Sheets node](/integrations/builtin/app-nodes/n8n-nodes-base-googlesheets/) and steps to resolve or troubleshoot them.
+以下是 [Google Sheets 节点](/integrations/builtin/app-nodes/n8n-nodes-base-googlesheets/)的一些常见错误与问题，以及解决或排查它们的步骤。
 
-## Append an array <a id="append-an-array"></a>
+## 追加数组 <a id="append-an-array"></a>
 
-To insert an array of data into Google Sheets, you must convert the array into a valid JSON (key, value) format.
+要把数组数据插入 Google Sheets，你必须把数组转换成合法的 JSON（键、值）格式。
 
-To do so, consider using:
+为此，可以考虑使用：
 
-1. The [Split Out](/integrations/builtin/core-nodes/n8n-nodes-base-splitout/) node.
-2. The [AI Transform](/integrations/builtin/core-nodes/n8n-nodes-base-aitransform/) node. For example, try entering something like:
+1. [Split Out](/integrations/builtin/core-nodes/n8n-nodes-base-splitout/) 节点。
+2. [AI Transform](/integrations/builtin/core-nodes/n8n-nodes-base-aitransform/) 节点。例如，可以尝试输入类似下面的内容：
 
    ```
    Convert 'languages' array to JSON (key, value) pairs.
    ```
-3. The [Code node](/integrations/builtin/core-nodes/n8n-nodes-base-code/).
+3. [Code 节点](/integrations/builtin/core-nodes/n8n-nodes-base-code/)。
 
-## Column names were updated after the node's setup <a id="column-names-were-updated-after-the-nodes-setup"></a>
+## 列名在配置节点之后发生了变化 <a id="column-names-were-updated-after-the-nodes-setup"></a>
 
-You'll receive this error if the Google Sheet's column names have changed since you set up the node.
+如果你配置节点之后 Google Sheet 的列名发生了变化，就会收到这个错误。
 
-To refresh the column names, re-select **Mapping Column Mode**. This should prompt the node to fetch the column names again.
+要刷新列名，请重新选择 **Mapping Column Mode**。这会让节点重新获取列名。
 
-Once the column names refresh, update the node parameters.
-
+列名刷新后，更新节点参数。

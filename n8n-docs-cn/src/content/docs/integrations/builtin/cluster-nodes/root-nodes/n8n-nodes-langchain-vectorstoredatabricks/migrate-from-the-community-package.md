@@ -2,50 +2,48 @@
 title: "Migrate from the community package"
 ---
 
+把工作流从 n8n-nodes-databricks 社区包迁移到内置的 Databricks 节点：节点对照、字段差异和行为变化。
 
-Move workflows from the n8n-nodes-databricks community package to the built-in Databricks nodes: node mapping, field differences, and behavior changes.
+内置 Databricks 节点取代了 [n8n-nodes-databricks](https://www.npmjs.com/package/n8n-nodes-databricks) 社区包。本页把每个社区节点对应到其内置等价节点，列出移动过的字段，并说明可以预期的行为变化。
 
-The built-in Databricks nodes replace the [n8n-nodes-databricks](https://www.npmjs.com/package/n8n-nodes-databricks) community package. This page maps each community node to its built-in counterpart, lists the fields that moved, and describes the behavior changes to expect.
+社区节点与内置节点的节点类型不同，因此无法就地转换节点。对于工作流中的每个社区节点，做法是：添加内置节点、迁移设置、重新连线，然后删除社区节点。
 
-Community nodes and built-in nodes have different node types, so you can't convert a node in place. For each community node in a workflow: add the built-in node, copy the settings over, reconnect it, and delete the community node.
+内置 AI 节点需要带服务主体或用户登录的 [Databricks OAuth2 凭据](/integrations/builtin/credentials/databricks/#supported-authentication-methods)。社区包的主机加个人访问令牌（personal access token）凭据在 AI 节点上没有内置等价物；只有内置的 [Databricks](/integrations/builtin/app-nodes/n8n-nodes-base-databricks/) 和 [Databricks Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-databrickstrigger/) 节点接受个人访问令牌。
 
-The built-in AI nodes need a [Databricks OAuth2 credential](/integrations/builtin/credentials/databricks/#supported-authentication-methods) with a service principal or user login. The community package's host and personal access token credential has no built-in equivalent for the AI nodes; only the built-in [Databricks](/integrations/builtin/app-nodes/n8n-nodes-base-databricks/) and [Databricks Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-databrickstrigger/) nodes accept a personal access token.
+## 节点对照
 
-## Node mapping
-
-| Community node          | Built-in node                                                                                                                             | What changed                                                                                                                                                                                                                                                                                                                       |
+| 社区节点                 | 内置节点                                                                                                                                    | 变化内容                                                                                                                                                                                                                                                                                                                               |
 | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Databricks              | [Databricks](/integrations/builtin/app-nodes/n8n-nodes-base-databricks/)                                             | Same resources. The built-in node adds Job operations and a [Databricks Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-databrickstrigger/) node.                                                                                                                                                 |
-| Databricks Chat Model   | [Databricks Chat Model](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatdatabricks/)         | **Model** selects a Unity AI Gateway model service, `catalog.schema.service`, instead of a serving endpoint. The **Conversation ID** and **Return Trace** options don't exist.                                                                                                                                                     |
-| Embeddings Databricks   | [Embeddings Databricks](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-embeddingsdatabricks/)     | **Serving Endpoint** becomes **Model**, a list of the embeddings-capable model services.                                                                                                                                                                                                                                           |
-| Databricks Vector Store | [Databricks Vector Store](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-vectorstoredatabricks/) | **Index Name** becomes **Index**, a list or the full `catalog.schema.index` name. **Text Column** becomes **Content Column**, picked from the index's columns. **Metadata Columns** is a multi-select instead of a comma-separated list. **Score Threshold** is gone; use **Limit**. New: **Search Mode** and **Metadata Filter**. |
-| Databricks AI Agent     | [Databricks AI Agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-databricksaiagent/)         | **Enable MLflow Tracking** becomes **Export Traces to MLflow**. The default experiment path `/Shared/n8n-workflows-<workflow-id>` stays the same, and the new **Experiment** field lets you pick an existing experiment. The credential on the agent is only needed for the export.                                                |
+| Databricks              | [Databricks](/integrations/builtin/app-nodes/n8n-nodes-base-databricks/)                                             | 资源相同。内置节点增加了 Job 操作和一个 [Databricks Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-databrickstrigger/) 节点。                                                                                                                                                                     |
+| Databricks Chat Model   | [Databricks Chat Model](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatdatabricks/)         | **Model** 改为选择 Unity AI Gateway 模型服务 `catalog.schema.service`，而不是 serving endpoint。**Conversation ID** 和 **Return Trace** 选项不再存在。                                                                                                                                                                              |
+| Embeddings Databricks   | [Embeddings Databricks](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-embeddingsdatabricks/)     | **Serving Endpoint** 变为 **Model**，即支持嵌入的模型服务列表。                                                                                                                                                                                                                                                                      |
+| Databricks Vector Store | [Databricks Vector Store](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-vectorstoredatabricks/) | **Index Name** 变为 **Index**，是一个下拉列表或完整的 `catalog.schema.index` 名称。**Text Column** 变为 **Content Column**，从索引的列中选取。**Metadata Columns** 改为多选，而不是逗号分隔列表。**Score Threshold** 已移除，请改用 **Limit**。新增：**Search Mode** 和 **Metadata Filter**。 |
+| Databricks AI Agent     | [Databricks AI Agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-databricksaiagent/)         | **Enable MLflow Tracking** 变为 **Export Traces to MLflow**。默认实验路径 `/Shared/n8n-workflows-<workflow-id>` 保持不变，新增的 **Experiment** 字段让你可以选择一个现有实验。智能体上的凭据只在导出时需要。                                                                                                                 |
 
-## Field differences on the Vector Store node
+## Vector Store 节点上的字段差异
 
-| Community field                             | Built-in field              | Notes                                                                                                                                                                                    |
+| 社区字段                                     | 内置字段                    | 说明                                                                                                                                                                                     |
 | ------------------------------------------- | --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Index Name** (text)                       | **Index**                   | Pick **From List**, or enter the full name in **Name**. In **Insert Documents** mode the list shows Direct Access indexes only.                                                          |
-| **Text Column** (default `text`)            | **Content Column**          | Picked from the index's columns. Leave it empty on a managed index to use the embedding source column.                                                                                   |
-| **Metadata Columns** (comma-separated text) | **Metadata Columns** option | A multi-select. Empty returns every column except the primary key, the content column, and the vector column.                                                                            |
-| **Score Threshold** (default `0.8`)         | None                        | Use **Limit**. Refer to [No score threshold](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-vectorstoredatabricks/#no-score-threshold) for why. |
-| None                                        | **Search Mode** option      | **Vector** or **Hybrid**.                                                                                                                                                                |
-| None                                        | **Metadata Filter** option  | A JSON filter sent as `filters_json`.                                                                                                                                                    |
+| **Index Name**（文本）                       | **Index**                   | 选择 **From List**，或在 **Name** 中输入完整名称。在 **Insert Documents** 模式下，列表只显示 Direct Access 索引。                                                                          |
+| **Text Column**（默认 `text`）              | **Content Column**          | 从索引的列中选取。在托管索引上留空即可使用嵌入源列。                                                                                                                                      |
+| **Metadata Columns**（逗号分隔文本）        | **Metadata Columns** 选项   | 一个多选控件。留空则返回除主键、内容列和向量列之外的每一列。                                                                                                                              |
+| **Score Threshold**（默认 `0.8`）           | 无                          | 请改用 **Limit**。原因参见 [No score threshold](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-vectorstoredatabricks/#no-score-threshold)。 |
+| 无                                          | **Search Mode** 选项        | **Vector** 或 **Hybrid**。                                                                                                                                                                |
+| 无                                          | **Metadata Filter** 选项    | 一个以 `filters_json` 发送的 JSON 过滤器。                                                                                                                                                |
 
-## Behavior changes to expect
+## 需要预期的行为变化
 
-* **Searches on managed indexes work.** The community node always sent `query_vector`, so every search on a Delta Sync index with Databricks-computed embeddings failed. The built-in node sends `query_text` or `query_vector` as the index requires. Refer to [Index types and embeddings](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-vectorstoredatabricks/#index-types-and-embeddings).
-* **No results dropped by a threshold.** The community node's **Score Threshold** defaulted to `0.8`, which discarded every result on indexes whose similarity scores sit far below that. The built-in node returns the top **Limit** results.
-* **Hybrid search and metadata filters** are available in all search modes, including when an agent uses the index as a tool.
-* **Inserts are checked before the request.** A Delta Sync index or a wrong **Content Column** fails with a message that names the problem instead of a raw API error.
-* **The agent doesn't drift.** The built-in Databricks AI Agent runs the AI Agent node's own code instead of a fork, so it has the same options and gets the same fixes.
-* **Traces keep landing in the same experiment** when you replace the agent node inside an existing workflow, because the default experiment path contains the workflow ID.
+* **托管索引上的搜索可以正常工作。** 社区节点总是发送 `query_vector`，因此凡是在由 Databricks 计算嵌入的 Delta Sync 索引上的搜索都会失败。内置节点会按索引要求发送 `query_text` 或 `query_vector`。参见 [Index types and embeddings](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-vectorstoredatabricks/#index-types-and-embeddings)。
+* **不再有结果被阈值丢弃。** 社区节点的 **Score Threshold** 默认为 `0.8`，会把相似度得分远低于该值的索引上的所有结果都丢弃。内置节点返回得分最高的 **Limit** 条结果。
+* **混合搜索和元数据过滤** 在所有搜索模式下都可用，包括智能体把索引当作工具使用的场景。
+* **插入操作会在请求前做校验。** 如果是 Delta Sync 索引或选错了 **Content Column**，会返回一条指出问题的错误消息，而不是原始的 API 报错。
+* **智能体不会偏离。** 内置 Databricks AI Agent 运行 AI Agent 节点自身的代码而不是某个分支版本，因此它拥有相同的选项，也能获得相同的修复。
+* **追踪数据仍落在同一个实验里**，你在现有工作流中替换智能体节点时也是如此，因为默认实验路径包含工作流 ID。
 
-## Related resources
+## 相关资源
 
 * [Databricks Vector Store](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-vectorstoredatabricks/)
 * [Embeddings Databricks](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-embeddingsdatabricks/)
 * [Databricks AI Agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-databricksaiagent/)
 * [Databricks Chat Model](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatdatabricks/)
-* [Databricks credentials](/integrations/builtin/credentials/databricks/)
-
+* [Databricks 凭据](/integrations/builtin/credentials/databricks/)

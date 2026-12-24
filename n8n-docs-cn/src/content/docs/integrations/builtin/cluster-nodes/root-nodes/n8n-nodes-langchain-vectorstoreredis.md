@@ -3,152 +3,152 @@ title: "Redis Vector Store"
 ---
 
 
-Learn how to use the Redis Vector Store node in n8n. Follow technical documentation to integrate Redis Vector Store node into your workflows.
+了解如何在 n8n 中使用 Redis Vector Store 节点。参考技术文档，把 Redis Vector Store 节点集成到你的工作流中。
 
-Use the Redis Vector Store node to interact with your Redis database as a [vector store](#user-content-fn-1)[^1]. You can insert documents into the vector database, get documents from the vector database, retrieve documents using a retriever connected to a chain[^2], or connect it directly to an agent[^3] to use as a tool[^4].
+用 Redis Vector Store 节点把你的 Redis 数据库当作[向量存储](#user-content-fn-1)[^1]来交互。你可以把文档插入向量数据库、从向量数据库获取文档、用连接到链[^2]的检索器检索文档，或者把它直接连接到智能体[^3]用作工具[^4]。
 
-On this page, you'll find the node parameters for the Redis Vector Store node, and links to more resources.
+本页列出 Redis Vector Store 节点的节点参数，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Redis credentials documentation](/integrations/builtin/credentials/redis/) for authentication information for this node.
+身份验证的设置指引参见 [Redis 凭据](/integrations/builtin/credentials/redis/)文档。
 :::
 
 :::note
-**Parameter resolution in sub-nodes**
+**子节点中的参数解析**
 
-Sub-nodes behave differently to other nodes when processing multiple items using an expression.
+在处理多个条目时，子节点使用表达式的方式与其他节点不同。
 
-Most nodes, including root nodes, take any number of items as input, process these items, and output the results. You can use expressions to refer to input items, and the node resolves the expression for each item in turn. For example, given an input of five `name` values, the expression `{{ $json.name }}` resolves to each name in turn.
+大多数节点（包括根节点）接受任意数量的条目作为输入，逐个处理这些条目并输出结果。你可以用表达式引用输入条目，节点会依次为每个条目解析表达式。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 会依次解析为每个名称。
 
-In sub-nodes, the expression always resolves to the first item. For example, given an input of five `name` values, the expression `{{ $json.name }}` always resolves to the first name.
+而在子节点中，表达式始终解析为第一个条目。例如，输入五个 `name` 值时，表达式 `{{ $json.name }}` 始终解析为第一个名称。
 :::
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Redis query filters and the **Metadata Schema** option are available from node version 1.4 of the Redis Vector Store node. For earlier node versions, refer to [Metadata Filter](#metadata-filter).
+Redis 查询过滤器和 **Metadata Schema** 选项从 Redis Vector Store 节点的节点版本 1.4 起可用。更早的节点版本参见 [Metadata Filter](#metadata-filter)。
 
-Existing Redis Vector Store nodes keep their node version, and their indexes keep working. To use node version 1.4, add a new Redis Vector Store node with a new index, then reimport your documents. Don't point a node version 1.4 node at an index that an earlier node version created. Its metadata will be missing, and filters will return wrong results.
+现有的 Redis Vector Store 节点保持其节点版本不变，索引也继续可用。要使用节点版本 1.4，请添加一个新的 Redis Vector Store 节点并搭配新索引，然后重新导入你的文档。不要把节点版本 1.4 的节点指向由更早版本创建的索引——那样元数据会缺失，过滤器会返回错误结果。
 :::
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Before using this node, you need a Redis database with the [Redis Query Engine](https://redis.io/docs/latest/develop/ai/search-and-query/?utm_source=n8n\&utm_medium=docs) enabled. Use one of the following:
+使用该节点前，你需要一个启用了 [Redis Query Engine](https://redis.io/docs/latest/develop/ai/search-and-query/?utm_source=n8n\&utm_medium=docs) 的 Redis 数据库。可以选用以下任意一种：
 
-* **Redis Open Source (v8.0 and later)** : includes the Redis Query Engine by default
-* [**Redis Cloud**](https://cloud.redis.io/?utm_source=n8n\&utm_medium=docs) : fully managed service
-* [**Redis Software**](https://redis.io/software/?utm_source=n8n\&utm_medium=docs) : self-managed deployment
+* **Redis Open Source (v8.0 and later)**：默认包含 Redis Query Engine
+* [**Redis Cloud**](https://cloud.redis.io/?utm_source=n8n\&utm_medium=docs)：全托管服务
+* [**Redis Software**](https://redis.io/software/?utm_source=n8n\&utm_medium=docs)：自管部署
 
 :::note
-**A new index will be created if you don't have one.**
+**如果你还没有索引，n8n 会自动创建一个新索引。**
 
-Creating your own indices in advance is only necessary if you want to use a custom index schema or reuse an existing index. Otherwise, you can skip this step and let the node create a new index for you based on the options you specify.
+提前自建索引只在你需要自定义索引 schema 或复用已有索引时才有必要。否则，你可以跳过这一步，让节点根据你指定的选项为你创建一个新索引。
 :::
 
-## Node usage patterns <a id="node-usage-patterns"></a>
+## 节点使用模式 <a id="node-usage-patterns"></a>
 
-You can use the Redis Vector Store node in the following patterns:
+你可以按以下模式使用 Redis Vector Store 节点：
 
-### Use as a regular node to insert and retrieve documents <a id="use-as-a-regular-node-to-insert-and-retrieve-documents"></a>
+### 作为常规节点插入和检索文档 <a id="use-as-a-regular-node-to-insert-and-retrieve-documents"></a>
 
-You can use the Redis Vector Store as a regular node to insert or get documents. This pattern places the Redis Vector Store in the regular connection flow without using an agent.
+你可以把 Redis Vector Store 当作常规节点来插入或获取文档。这种模式把 Redis Vector Store 放在常规连线流程中，不使用智能体。
 
-You can see an example in [this template](https://n8n.io/workflows/10887-reduce-llm-costs-with-semantic-caching-using-redis-vector-store-and-huggingface/) where the semantic cache is stored in Redis and retrieved using the Redis Vector Store node in the start of the workflow.
+你可以在[这个模板](https://n8n.io/workflows/10887-reduce-llm-costs-with-semantic-caching-using-redis-vector-store-and-huggingface/)中看到示例：语义缓存存储在 Redis 中，并在工作流开始处用 Redis Vector Store 节点检索。
 
-### Connect directly to an AI agent as a tool <a id="connect-directly-to-an-ai-agent-as-a-tool"></a>
+### 作为工具直接连接到 AI 智能体 <a id="connect-directly-to-an-ai-agent-as-a-tool"></a>
 
-You can connect the Redis Vector Store node directly to the tool[^4] connector of an [AI agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/) to use a vector store as a resource when answering queries.
+你可以把 Redis Vector Store 节点直接连接到 [AI 智能体](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/)的工具[^4]连接口，让向量存储在回答查询时充当资源。
 
-Here, the connection would be: AI agent (tools connector) -> Redis Vector Store node.
+此时连线方式为：AI 智能体（工具连接口）-> Redis Vector Store 节点。
 
-### Use a retriever to fetch documents <a id="use-a-retriever-to-fetch-documents"></a>
+### 使用检索器获取文档 <a id="use-a-retriever-to-fetch-documents"></a>
 
-You can use the [Vector Store Retriever](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-retrievervectorstore/) node with the Redis Vector Store node to fetch documents from the Redis Vector Store node. This is often used with the [Question and Answer Chain](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-chainretrievalqa/) node to fetch documents from the vector store that match the given chat input.
+你可以把 [Vector Store Retriever](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-retrievervectorstore/) 节点与 Redis Vector Store 节点搭配使用，从 Redis Vector Store 节点获取文档。这通常与 [Question and Answer Chain](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-chainretrievalqa/) 节点一起使用，从向量存储中获取与给定聊天输入匹配的文档。
 
-An [example of the connection flow](https://n8n.io/workflows/1960-ask-questions-about-a-pdf-using-ai/) (the linked example uses Pinecone, but the pattern is the same) would be: Question and Answer Chain (Retriever connector) -> Vector Store Retriever (Vector Store connector) -> Redis Vector Store.
+一个[连线流程示例](https://n8n.io/workflows/1960-ask-questions-about-a-pdf-using-ai/)（链接示例使用 Pinecone，但模式相同）是：Question and Answer Chain（检索器连接口）-> Vector Store Retriever（向量存储连接口）-> Redis Vector Store。
 
-### Use the Vector Store Question Answer Tool to answer questions <a id="use-the-vector-store-question-answer-tool-to-answer-questions"></a>
+### 使用 Vector Store Question Answer Tool 回答问题 <a id="use-the-vector-store-question-answer-tool-to-answer-questions"></a>
 
-Another pattern uses the [Vector Store Question Answer Tool](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-toolvectorstore/) to summarize results and answer questions from the Redis Vector Store node. Rather than connecting the Redis Vector Store directly as a tool, this pattern uses a tool specifically designed to summarizes data in the vector store.
+另一种模式使用 [Vector Store Question Answer Tool](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-toolvectorstore/) 来汇总结果并回答来自 Redis Vector Store 节点的问题。这种模式不是把 Redis Vector Store 直接作为工具连接，而是使用一个专门为汇总向量存储数据而设计的工具。
 
-This [template](https://n8n.io/workflows/10837-chat-with-github-issues-using-openai-and-redis-vector-search/) shows how to use the Vector Store Question Answer Tool with the Redis Vector Store node. The connections flow in this case would look like this: AI agent (tools connector) -> Vector Store Question Answer Tool (Vector Store connector) -> Redis Vector store.
+这个[模板](https://n8n.io/workflows/10837-chat-with-github-issues-using-openai-and-redis-vector-search/)展示了如何把 Vector Store Question Answer Tool 与 Redis Vector Store 节点搭配使用。此时连线流程如下：AI 智能体（工具连接口）-> Vector Store Question Answer Tool（向量存储连接口）-> Redis Vector Store。
 
-## Node parameters <a id="node-parameters"></a>
+## 节点参数 <a id="node-parameters"></a>
 
-This Vector Store node has four modes: **Get Many**, **Insert Documents**, **Retrieve Documents (As Vector Store for Chain/Tool)**, and **Retrieve Documents (As Tool for AI Agent)**. The mode you select determines the operations you can perform with the node and what inputs and outputs are available.
+这个向量存储节点有四种模式：**Get Many**、**Insert Documents**、**Retrieve Documents (As Vector Store for Chain/Tool)** 和 **Retrieve Documents (As Tool for AI Agent)**。你选择的模式决定了可以用节点执行的操作，以及可用的输入和输出。
 
-### Rerank Results <a id="rerank-results"></a>
+### 重排结果 <a id="rerank-results"></a>
 
-Enables reranking. If you enable this option, you must connect a reranking node, such as [Reranker Cohere](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-rerankercohere/), to the vector store. That node will then rerank the results for queries. You can use this option with the `Get Many`, `Retrieve Documents (As Vector Store for Chain/Tool)` and `Retrieve Documents (As Tool for AI Agent)` modes.
+启用重排。如果启用此选项，你必须把一个重排节点（例如 [Reranker Cohere](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-rerankercohere/)）连接到向量存储。该节点随后会为查询重排结果。你可以在 `Get Many`、`Retrieve Documents (As Vector Store for Chain/Tool)` 和 `Retrieve Documents (As Tool for AI Agent)` 模式下使用此选项。
 
-### Get Many parameters <a id="get-many-parameters"></a>
+### Get Many 参数 <a id="get-many-parameters"></a>
 
-* **Redis Index**: Enter the name of the Redis vector search index to use. Optionally choose an existing one from the list.
-* **Prompt**: Enter the search query.
-* **Limit**: Enter how many results to retrieve from the vector store. For example, set this to `10` to get the ten best results.
+* **Redis Index**：输入要使用的 Redis 向量搜索索引名称。也可以从列表中选择一个已有的索引。
+* **Prompt**：输入搜索查询。
+* **Limit**：输入要从向量存储检索多少条结果。例如，设为 `10` 可获得最好的十条结果。
 
-This Operation Mode includes the [Metadata Filter](#metadata-filter) **Node option**. From node version 1.4, it also includes the [Metadata Schema](#metadata-schema) **Node option**.
+此操作模式包含 [Metadata Filter](#metadata-filter) **节点选项**。从节点版本 1.4 起，它还包含 [Metadata Schema](#metadata-schema) **节点选项**。
 
-### Insert Documents parameters <a id="insert-documents-parameters"></a>
+### Insert Documents 参数 <a id="insert-documents-parameters"></a>
 
-* **Redis Index**: Enter the name of the Redis vector search index to use. Optionally choose an existing one from the list.
+* **Redis Index**：输入要使用的 Redis 向量搜索索引名称。也可以从列表中选择一个已有的索引。
 
-From node version 1.4, this Operation Mode includes the [Metadata Schema](#metadata-schema) **Node option**.
+从节点版本 1.4 起，此操作模式包含 [Metadata Schema](#metadata-schema) **节点选项**。
 
-### Retrieve Documents (As Vector Store for Chain/Tool) parameters <a id="retrieve-documents-as-vector-store-for-chaintool-parameters"></a>
+### Retrieve Documents (As Vector Store for Chain/Tool) 参数 <a id="retrieve-documents-as-vector-store-for-chaintool-parameters"></a>
 
-* **Redis Index**: Enter the name of the Redis vector search index to use. Optionally choose an existing one from the list.
+* **Redis Index**：输入要使用的 Redis 向量搜索索引名称。也可以从列表中选择一个已有的索引。
 
-This Operation Mode includes the [Metadata Filter](#metadata-filter) **Node option**. From node version 1.4, it also includes the [Metadata Schema](#metadata-schema) **Node option**.
+此操作模式包含 [Metadata Filter](#metadata-filter) **节点选项**。从节点版本 1.4 起，它还包含 [Metadata Schema](#metadata-schema) **节点选项**。
 
-### Retrieve Documents (As Tool for AI Agent) parameters <a id="retrieve-documents-as-tool-for-ai-agent-parameters"></a>
+### Retrieve Documents (As Tool for AI Agent) 参数 <a id="retrieve-documents-as-tool-for-ai-agent-parameters"></a>
 
-* **Name**: The name of the vector store.
-* **Description**: Explain to the LLM what this tool does. A good, specific description allows LLMs to produce expected results more often.
-* **Redis Index**: Enter the name of the Redis vector search index to use. Optionally choose an existing one from the list.
-* **Limit**: Enter how many results to retrieve from the vector store. For example, set this to `10` to get the ten best results.
+* **Name**：向量存储的名称。
+* **Description**：向 LLM 解释这个工具做什么。一条好的、具体的描述能让 LLM 更稳定地产出预期结果。
+* **Redis Index**：输入要使用的 Redis 向量搜索索引名称。也可以从列表中选择一个已有的索引。
+* **Limit**：输入要从向量存储检索多少条结果。例如，设为 `10` 可获得最好的十条结果。
 
-This Operation Mode includes the [Metadata Filter](#metadata-filter) **Node option**. From node version 1.4, it also includes the [Metadata Schema](#metadata-schema) **Node option**.
+此操作模式包含 [Metadata Filter](#metadata-filter) **节点选项**。从节点版本 1.4 起，它还包含 [Metadata Schema](#metadata-schema) **节点选项**。
 
 ### Include Metadata <a id="include-metadata"></a>
 
-Whether to include document metadata.
+是否包含文档元数据。
 
-You can use this with the [Get Many](#get-many-parameters) and [Retrieve Documents (As Tool for AI Agent)](#retrieve-documents-as-tool-for-ai-agent-parameters) modes.
+可在 [Get Many](#get-many-parameters) 和 [Retrieve Documents (As Tool for AI Agent)](#retrieve-documents-as-tool-for-ai-agent-parameters) 模式下使用。
 
-## Node options <a id="node-options"></a>
+## 节点选项 <a id="node-options"></a>
 
 ### Metadata Filter <a id="metadata-filter"></a>
 
-The **Metadata Filter** option limits results to documents whose metadata matches a filter. It's available for the [Get Many](#get-many-parameters), [Retrieve Documents (As Vector Store for Chain/Tool)](#retrieve-documents-as-vector-store-for-chaintool-parameters), and [Retrieve Documents (As Tool for AI Agent)](#retrieve-documents-as-tool-for-ai-agent-parameters) operation modes. The filter syntax depends on the node version.
+**Metadata Filter** 选项把结果限制在元数据匹配过滤器的文档范围内。它适用于 [Get Many](#get-many-parameters)、[Retrieve Documents (As Vector Store for Chain/Tool)](#retrieve-documents-as-vector-store-for-chaintool-parameters) 和 [Retrieve Documents (As Tool for AI Agent)](#retrieve-documents-as-tool-for-ai-agent-parameters) 操作模式。过滤器语法取决于节点版本。
 
-When inserting data, the document loader sets the metadata. Refer to [Default Data Loader](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-documentdefaultdataloader/) for more information on loading documents.
+插入数据时，元数据由文档加载器设置。加载文档的更多信息参见 [Default Data Loader](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-documentdefaultdataloader/)。
 
-#### Redis query filters in node version 1.4
+#### 节点版本 1.4 中的 Redis 查询过滤器
 
-From node version 1.4, **Metadata Filter** takes a Redis query expression. You can filter on tag, numeric, text, and geo fields, and combine conditions with AND and OR logic. A filter only works on a field that the index stores with a matching type. Refer to [Metadata Schema](#metadata-schema) to set field types.
+从节点版本 1.4 起，**Metadata Filter** 接收一个 Redis 查询表达式。你可以按 tag、numeric、text 和 geo 字段过滤，并用 AND 和 OR 逻辑组合条件。过滤器只对索引中以匹配类型存储的字段生效。字段类型的设置参见 [Metadata Schema](#metadata-schema)。
 
-| Filter type   | Example                                  | Matches documents where                  |
+| 过滤类型 | 示例 | 匹配的文档 |
 | ------------- | ---------------------------------------- | ---------------------------------------- |
-| Tag           | `@category:{electronics}`                | `category` is `electronics`              |
-| Several tags  | `@category:{electronics\|books}`         | `category` is `electronics` or `books`   |
-| Numeric range | `@price:[0 100]`                         | `price` is from 0 to 100                 |
-| Combined      | `@category:{electronics} @price:[0 100]` | both conditions match                    |
-| Text          | `@description:laptop`                    | `description` contains the word `laptop` |
+| Tag | `@category:{electronics}` | `category` 为 `electronics` |
+| 多个 tag | `@category:{electronics\|books}` | `category` 为 `electronics` 或 `books` |
+| 数值范围 | `@price:[0 100]` | `price` 在 0 到 100 之间 |
+| 组合 | `@category:{electronics} @price:[0 100]` | 两个条件都匹配 |
+| Text | `@description:laptop` | `description` 包含单词 `laptop` |
 
-For the full syntax, refer to [LangChain's Redis Vector Store advanced features documentation](https://docs.langchain.com/oss/javascript/integrations/vectorstores/redis#advanced-features) and the [Redis Query Engine documentation](https://redis.io/docs/latest/develop/ai/search-and-query/query/).
+完整语法参见 [LangChain 的 Redis Vector Store 高级特性文档](https://docs.langchain.com/oss/javascript/integrations/vectorstores/redis#advanced-features)和 [Redis Query Engine 文档](https://redis.io/docs/latest/develop/ai/search-and-query/query/)。
 
-#### Comma-separated filters in node version 1.3 and earlier
+#### 节点版本 1.3 及更早的逗号分隔过滤器
 
-In node version 1.3 and earlier, **Metadata Filter** takes a comma-separated list of words, for example `Item1,Item2,Item3`. The node runs an `OR` query, so a document matches if at least one of the words matches.
+在节点版本 1.3 及更早版本中，**Metadata Filter** 接收一个以逗号分隔的词列表，例如 `Item1,Item2,Item3`。节点执行 `OR` 查询，只要至少一个词匹配，文档即匹配。
 
 ### Metadata Schema
 
-The **Metadata Schema** option sets the type of each metadata field in the index. It's available from node version 1.4 for the [Insert Documents](#insert-documents-parameters), [Get Many](#get-many-parameters), [Retrieve Documents (As Vector Store for Chain/Tool)](#retrieve-documents-as-vector-store-for-chaintool-parameters), and [Retrieve Documents (As Tool for AI Agent)](#retrieve-documents-as-tool-for-ai-agent-parameters) operation modes.
+**Metadata Schema** 选项为索引中的每个元数据字段设置类型。从节点版本 1.4 起可用于 [Insert Documents](#insert-documents-parameters)、[Get Many](#get-many-parameters)、[Retrieve Documents (As Vector Store for Chain/Tool)](#retrieve-documents-as-vector-store-for-chaintool-parameters) 和 [Retrieve Documents (As Tool for AI Agent)](#retrieve-documents-as-tool-for-ai-agent-parameters) 操作模式。
 
-Enter a JSON array with one object for each metadata field. Each object needs a `name` and a `type`, and can have an `options` object:
+输入一个 JSON 数组，每个元数据字段对应一个对象。每个对象都需要 `name` 和 `type`，还可以包含一个 `options` 对象：
 
 ```json
 [
@@ -159,76 +159,75 @@ Enter a JSON array with one object for each metadata field. Each object needs a 
 ]
 ```
 
-If the JSON isn't valid, or a field has a missing name or an unknown type, the node stops with an error and leaves the index unchanged.
+如果 JSON 无效，或某个字段缺少名称、类型未知，节点会报错停止，索引保持不变。
 
-| Type      | Use it for                                                           | Example filter                  |
+| 类型 | 用途 | 过滤器示例 |
 | --------- | -------------------------------------------------------------------- | ------------------------------- |
-| `tag`     | Exact matches on categories, labels, and status values               | `@category:{electronics}`       |
-| `text`    | Full-text search on descriptions and content                         | `@description:laptop`           |
-| `numeric` | Ranges of prices, scores, and dates (store dates as Unix timestamps) | `@price:[0 100]`                |
-| `geo`     | Locations, stored as `"<longitude>,<latitude>"`                      | `@location:[-73.98 40.75 5 km]` |
+| `tag` | 对分类、标签和状态值做精确匹配 | `@category:{electronics}` |
+| `text` | 对描述和内容做全文搜索 | `@description:laptop` |
+| `numeric` | 价格、分数和日期的范围（日期存为 Unix 时间戳） | `@price:[0 100]` |
+| `geo` | 位置，以 `"<longitude>,<latitude>"` 形式存储 | `@location:[-73.98 40.75 5 km]` |
 
-| Option          | Field types       | Description                                                                        |
+| 选项 | 适用的字段类型 | 说明 |
 | --------------- | ----------------- | ---------------------------------------------------------------------------------- |
-| `sortable`      | `numeric`, `text` | Lets Redis sort results on the field. Default: `false`.                            |
-| `separator`     | `tag`             | The character that separates several tags in one value. Default: `,`.              |
-| `caseSensitive` | `tag`             | Matches tags with case sensitivity. Default: `false`.                              |
-| `weight`        | `text`            | The weight of the field when Redis scores text matches. Default: `1.0`.            |
-| `noStem`        | `text`            | Turns off stemming, so `laptops` doesn't match `laptop`. Default: `false`.         |
-| `noindex`       | All types         | Stores the field without indexing it, so you can't filter on it. Default: `false`. |
+| `sortable` | `numeric`、`text` | 允许 Redis 按该字段对结果排序。默认：`false`。 |
+| `separator` | `tag` | 在一个值中分隔多个 tag 的字符。默认：`,`。 |
+| `caseSensitive` | `tag` | 匹配 tag 时区分大小写。默认：`false`。 |
+| `weight` | `text` | Redis 给文本匹配打分时该字段的权重。默认：`1.0`。 |
+| `noStem` | `text` | 关闭词干提取，使 `laptops` 不匹配 `laptop`。默认：`false`。 |
+| `noindex` | 所有类型 | 存储字段但不建索引，因此无法对它过滤。默认：`false`。 |
 
-If you leave **Metadata Schema** empty, the node infers a type for each field from all the documents you insert:
+如果 **Metadata Schema** 留空，节点会根据你插入的全部文档为每个字段推断类型：
 
-| Metadata values                                | Inferred type |
+| 元数据值 | 推断的类型 |
 | ---------------------------------------------- | ------------- |
-| Numbers or dates                               | `numeric`     |
-| Arrays                                         | `tag`         |
-| Strings in the form `"<longitude>,<latitude>"` | `geo`         |
-| Any other strings                              | `text`        |
+| 数字或日期 | `numeric` |
+| 数组 | `tag` |
+| `"<longitude>,<latitude>"` 形式的字符串 | `geo` |
+| 其他任意字符串 | `text` |
 
-A plain string field becomes `text`, so tag filters such as `@category:{electronics}` don't match it. To use tag filters on a string field, declare the field as `tag` in **Metadata Schema**.
+普通字符串字段会被推断为 `text`，因此 `@category:{electronics}` 这类 tag 过滤器匹配不到它。要在字符串字段上使用 tag 过滤器，请在 **Metadata Schema** 中把该字段声明为 `tag`。
 
-For more details, refer to [LangChain's Redis Vector Store documentation](https://docs.langchain.com/oss/javascript/integrations/vectorstores/redis#advanced-features).
+更多细节参见 [LangChain 的 Redis Vector Store 文档](https://docs.langchain.com/oss/javascript/integrations/vectorstores/redis#advanced-features)。
 
-### Redis Configuration Options <a id="redis-configuration-options"></a>
+### Redis 配置选项 <a id="redis-configuration-options"></a>
 
-Available for all operation modes:
+适用于所有操作模式：
 
-* **Metadata Key**: Enter the key for the metadata field in the Redis hash (default: `metadata`).
-* **Key Prefix**: Enter the key prefix for storing documents (default: `doc:`).
-* **Content Key**: Enter the key for the content field in the Redis hash (default: `content`).
-* **Embedding Key**: Enter the key for the embedding field in the Redis hash (default: `embedding`).
+* **Metadata Key**：输入 Redis 哈希中元数据字段的键（默认：`metadata`）。
+* **Key Prefix**：输入存储文档的键前缀（默认：`doc:`）。
+* **Content Key**：输入 Redis 哈希中内容字段的键（默认：`content`）。
+* **Embedding Key**：输入 Redis 哈希中嵌入字段的键（默认：`embedding`）。
 
-### Insert Options <a id="insert-options"></a>
+### 插入选项 <a id="insert-options"></a>
 
-Available for the [Insert Documents](#insert-documents-parameters) operation mode:
+适用于 [Insert Documents](#insert-documents-parameters) 操作模式：
 
-* **Overwrite Documents**: Select whether to overwrite existing documents (turned on) or not (turned off). Also deletes the index.
-* **Time-to-Live**: Enter the time-to-live for documents in seconds. Does not expire the index.
+* **Overwrite Documents**：选择是否覆盖已有文档（开启为覆盖，关闭为不覆盖）。同时会删除索引。
+* **Time-to-Live**：输入文档的存活时间（秒）。不会使索引过期。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Redis Vector Store node documentation integration templates](https://n8n.io/integrations/redis-vector-store) or [search all templates](https://n8n.io/workflows/)
+[浏览 Redis Vector Store 节点文档集成模板](https://n8n.io/integrations/redis-vector-store)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to:
+参见：
 
-* [Redis Vector Search documentation](https://redis.io/docs/latest/develop/ai/search-and-query/vectors/) for more information about Redis vector capabilities.
-* [RediSearch documentation](https://redis.io/docs/latest/develop/ai/search-and-query/query/) for detailed query syntax and filter expressions.
-* [LangChain's Redis Vector Store documentation](https://docs.langchain.com/oss/javascript/integrations/vectorstores/redis) for more information about the service, including [advanced filtering and custom schema features](https://docs.langchain.com/oss/javascript/integrations/vectorstores/redis#advanced-features).
+* [Redis Vector Search 文档](https://redis.io/docs/latest/develop/ai/search-and-query/vectors/)：了解 Redis 向量能力的更多信息。
+* [RediSearch 文档](https://redis.io/docs/latest/develop/ai/search-and-query/query/)：详细的查询语法与过滤器表达式。
+* [LangChain 的 Redis Vector Store 文档](https://docs.langchain.com/oss/javascript/integrations/vectorstores/redis)：了解该服务的更多信息，包括[高级过滤与自定义 schema 特性](https://docs.langchain.com/oss/javascript/integrations/vectorstores/redis#advanced-features)。
 
-View n8n's [Advanced AI](/build/integrate-ai/) documentation.
+查看 n8n 的 [Advanced AI](/build/integrate-ai/) 文档。
 
 ### Self-hosted AI Starter Kit <a id="self-hosted-ai-starter-kit"></a>
 
-New to working with AI and using self-hosted n8n? Try n8n's [self-hosted AI Starter Kit](/deploy/host-n8n/deploy-with-the-ai-starter-kit/) to get started with a proof-of-concept or demo playground using Ollama, Qdrant, and PostgreSQL.
+刚接触 AI，又想用自托管的 n8n？试试 n8n 的 [self-hosted AI Starter Kit](/deploy/host-n8n/deploy-with-the-ai-starter-kit/)，借助 Ollama、Qdrant 和 PostgreSQL 搭建一个概念验证或演示用的试验场。
 
-[^1]: A vector store, or vector database, stores mathematical representations of information. Use with embeddings and retrievers to create a database that your AI can access when answering questions.
+[^1]: 向量存储（vector store），即向量数据库，存储信息的数学表示。配合嵌入（embedding）和检索器使用，可创建一个 AI 在回答问题时能访问的数据库。
 
-[^2]: AI chains allow you to interact with large language models (LLMs) and other resources in sequences of calls to components. AI chains in n8n don't use persistent memory, so you can't use them to reference previous context (use AI agents for this).
+[^2]: AI 链让你可以按一系列对组件的调用来与大语言模型（LLM）及其他资源交互。n8n 中的 AI 链不使用持久化记忆，因此无法用它们引用之前的上下文（请改用 AI 智能体）。
 
-[^3]: AI agents are artificial intelligence systems capable of responding to requests, making decisions, and performing real-world tasks for users. They use large language models (LLMs) to interpret user input and make decisions about how to best process requests using the information and resources they have available.
+[^3]: AI 智能体是能够响应请求、做出决策并为用户执行实际任务的人工智能系统。它们使用大语言模型（LLM）来理解用户输入，并根据自己掌握的信息和资源，决定如何最佳地处理请求。
 
-[^4]: In an AI context, a tool is an add-on resource that the AI can refer to for specific information or functionality when responding to a request. The AI model can use a tool to interact with external systems or complete specific, focused tasks.
-
+[^4]: 在 AI 语境中，工具是 AI 在响应请求时可以查用的附加资源，用于获取特定信息或功能。AI 模型可以用工具与外部系统交互，或完成特定的、聚焦的任务。

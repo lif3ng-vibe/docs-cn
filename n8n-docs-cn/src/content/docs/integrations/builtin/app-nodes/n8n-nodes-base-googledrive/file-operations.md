@@ -1,215 +1,214 @@
 ---
-title: "File operations"
+title: "File 操作"
 ---
 
 
-Documentation for the File operations in Google Drive node in n8n, a workflow automation platform. Includes details of operations and configuration, and links to examples and credentials information.
+自动化工作流平台 n8n 中 Google Drive 节点 File 操作的文档。包含操作与配置的详细信息，并提供示例与凭据信息的链接。
 
-Use this operation to create, delete, change, and manage files in Google Drive. Refer to [Google Drive](/integrations/builtin/app-nodes/n8n-nodes-base-googledrive/) for more information on the Google Drive node itself.
+此操作用于在 Google Drive 中创建、删除、更改和管理文件。Google Drive 节点本身的更多信息参见 [Google Drive](/integrations/builtin/app-nodes/n8n-nodes-base-googledrive/)。
 
 :::note
-**This node can be used as an AI tool**
+**此节点可用作 AI 工具**
 
-This node can be used to enhance the capabilities of an AI agent. When used in this way, many parameters can be set automatically, or with information directed by AI - find out more in the [AI tool parameters documentation](/build/integrate-ai/ai-examples/use-ai-for-parameters/).
+此节点可用于增强 AI 智能体的能力。以这种方式使用时，许多参数可以自动设置，或根据 AI 提供的信息设置——更多信息参见 [AI 工具参数文档](/build/integrate-ai/ai-examples/use-ai-for-parameters/)。
 :::
 
-## Copy a file <a id="copy-a-file"></a>
+## 复制文件 <a id="copy-a-file"></a>
 
-Use this operation to copy a file to a drive.
+此操作用于把文件复制到云端硬盘。
 
-Enter these parameters:
+输入以下参数：
 
-* **Credential to connect with**: Create or select an existing [Google Drive credentials](/integrations/builtin/credentials/google/).
-* **Resource**: Select **File**.
-* **Operation**: Select **Copy**.
-* **File**: Choose a file you want to copy.
-  * Select **From list** to choose the title from the dropdown list, **By URL** to enter the URL of the file, or **By ID** to enter the `fileId`.
-  * You can find the `fileId` in a shareable Google Drive file URL: `https://docs.google.com/document/d/fileId/edit#gid=0`. In your Google Drive, select **Share > Copy link** to get the shareable file URL.
-* **File Name**: The name to use for the new copy of the file.
-* **Copy In The Same Folder**: Choose whether to copy the file to the same folder. If disabled, set the following:
-  * **Parent Drive**: Select **From list** to choose the drive from the dropdown list, **By URL** to enter the URL of the drive, or **By ID** to enter the `driveId`.
-  * **Parent Folder**: Select **From list** to choose the folder from the dropdown list, **By URL** to enter the URL of the folder, or **By ID** to enter the `folderId`.
-  * You can find the `driveId` and `folderID` by visiting the shared drive or folder in your browser and copying the last URL component: `https://drive.google.com/drive/u/1/folders/driveId`.
+* **Credential to connect with**：创建或选择已有的 [Google Drive 凭据](/integrations/builtin/credentials/google/)。
+* **Resource**：选择 **File**。
+* **Operation**：选择 **Copy**。
+* **File**：选择要复制的文件。
+  * 选择 **From list** 从下拉列表中选择名称，选择 **By URL** 输入文件的 URL，或选择 **By ID** 输入 `fileId`。
+  * 你可以在可共享的 Google Drive 文件 URL 中找到 `fileId`：`https://docs.google.com/document/d/fileId/edit#gid=0`。在你的 Google Drive 中，选择 **Share > Copy link** 获取可共享的文件 URL。
+* **File Name**：文件新副本使用的名称。
+* **Copy In The Same Folder**：选择是否把文件复制到同一个文件夹。如果禁用，请设置以下内容：
+  * **Parent Drive**：选择 **From list** 从下拉列表中选择云端硬盘，选择 **By URL** 输入云端硬盘的 URL，或选择 **By ID** 输入 `driveId`。
+  * **Parent Folder**：选择 **From list** 从下拉列表中选择文件夹，选择 **By URL** 输入文件夹的 URL，或选择 **By ID** 输入 `folderId`。
+  * 你可以在浏览器中打开该共享云端硬盘或文件夹，并复制 URL 的最后一段来找到 `driveId` 和 `folderID`：`https://drive.google.com/drive/u/1/folders/driveId`。
 
-### Options <a id="options"></a>
+### 选项 <a id="options"></a>
 
-* **Copy Requires Writer Permissions**: Select whether to enable readers and commenters to copy, print, or download the new file.
-* **Description**: A short description of the file.
+* **Copy Requires Writer Permissions**：选择是否允许阅读者和评论者复制、打印或下载新文件。
+* **Description**：文件的简短描述。
 
-Refer to the [Method: files.copy | Google Drive](https://developers.google.com/drive/api/reference/rest/v2/files/copy) API documentation for more information.
+更多信息参见 [Method: files.copy | Google Drive](https://developers.google.com/drive/api/reference/rest/v2/files/copy) API 文档。
 
-## Create from text <a id="create-from-text"></a>
+## 从文本创建 <a id="create-from-text"></a>
 
-Use this operation to create a new file in a drive from provided text.
+此操作用于根据提供的文本在云端硬盘中创建新文件。
 
-Enter these parameters:
+输入以下参数：
 
-* **Credential to connect with**: Create or select an existing [Google Drive credentials](/integrations/builtin/credentials/google/).
-* **Resource**: Select **File**.
-* **Operation**: Select **Create From Text**.
-* **File Content**: Enter the file content to use to create the new file.
-* **File Name**: The name to use for the new file.
-* **Parent Drive**: Select **From list** to choose the drive from the dropdown list, **By URL** to enter the URL of the drive, or **By ID** to enter the `driveId`.
-* **Parent Folder**: Select **From list** to choose the folder from the dropdown list, **By URL** to enter the URL of the folder, or **By ID** to enter the `folderId`.
+* **Credential to connect with**：创建或选择已有的 [Google Drive 凭据](/integrations/builtin/credentials/google/)。
+* **Resource**：选择 **File**。
+* **Operation**：选择 **Create From Text**。
+* **File Content**：输入用于创建新文件的文件内容。
+* **File Name**：新文件使用的名称。
+* **Parent Drive**：选择 **From list** 从下拉列表中选择云端硬盘，选择 **By URL** 输入云端硬盘的 URL，或选择 **By ID** 输入 `driveId`。
+* **Parent Folder**：选择 **From list** 从下拉列表中选择文件夹，选择 **By URL** 输入文件夹的 URL，或选择 **By ID** 输入 `folderId`。
 
-You can find the `driveId` and `folderID` by visiting the shared drive or folder in your browser and copying the last URL component: `https://drive.google.com/drive/u/1/folders/driveId`.
+你可以在浏览器中打开该共享云端硬盘或文件夹，并复制 URL 的最后一段来找到 `driveId` 和 `folderID`：`https://drive.google.com/drive/u/1/folders/driveId`。
 
-### Options <a id="options"></a>
+### 选项 <a id="options"></a>
 
-* **APP Properties**: A bundle of arbitrary key-value pairs which are private to the requesting app.
-* **Properties**: A bundle of arbitrary key-value pairs which are visible to all apps.
-* **Keep Revision Forever**: Choose whether to set the `keepForever` field in the new head revision. This only applies to files with binary content. You can keep a maximum of 200 revisions, after which you must delete the pinned revisions.
-* **OCR Language**: An [ISO 639-1](https://en.wikipedia.org/wiki/ISO_639-1) language code to help the OCR interpret the content during import.
-* **Use Content As Indexable Text**: Choose whether to mark the uploaded content as indexable text.
-* **Convert to Google Document**: Choose whether to create a Google Document instead of the default `.txt` format. You must enable the Google Docs API in the [Google API Console](https://console.cloud.google.com/apis/library/docs.googleapis.com) for this to work.
+* **APP Properties**：一组任意键值对，仅对发起请求的应用可见。
+* **Properties**：一组任意键值对，对所有应用可见。
+* **Keep Revision Forever**：选择是否在新头部修订版本中设置 `keepForever` 字段。这只对包含二进制内容的文件生效。最多可保留 200 个修订版本，超过后你必须删除已固定的修订版本。
+* **OCR Language**：一个 [ISO 639-1](https://en.wikipedia.org/wiki/ISO_639-1) 语言代码，帮助 OCR 在导入期间解读内容。
+* **Use Content As Indexable Text**：选择是否把上传的内容标记为可索引文本。
+* **Convert to Google Document**：选择是否创建 Google Document，而不是默认的 `.txt` 格式。要使其生效，你必须在 [Google API Console](https://console.cloud.google.com/apis/library/docs.googleapis.com) 中启用 Google Docs API。
 
-Refer to the [Method: files.insert | Google Drive](https://developers.google.com/drive/api/reference/rest/v2/files/insert) API documentation for more information.
+更多信息参见 [Method: files.insert | Google Drive](https://developers.google.com/drive/api/reference/rest/v2/files/insert) API 文档。
 
-## Delete a file <a id="delete-a-file"></a>
+## 删除文件 <a id="delete-a-file"></a>
 
-Use this operation to delete a file from a drive.
+此操作用于从云端硬盘中删除文件。
 
-Enter these parameters:
+输入以下参数：
 
-* **Credential to connect with**: Create or select an existing [Google Drive credentials](/integrations/builtin/credentials/google/).
-* **Resource**: Select **File**.
-* **Operation**: Select **Delete**.
-* **File**: Choose a file you want to delete.
-  * Select **From list** to choose the title from the dropdown list, **By URL** to enter the URL of the file, or **By ID** to enter the `fileId`.
-  * You can find the `fileId` in a shareable Google Drive file URL: `https://docs.google.com/document/d/fileId/edit#gid=0`. In your Google Drive, select **Share > Copy link** to get the shareable file URL.
+* **Credential to connect with**：创建或选择已有的 [Google Drive 凭据](/integrations/builtin/credentials/google/)。
+* **Resource**：选择 **File**。
+* **Operation**：选择 **Delete**。
+* **File**：选择要删除的文件。
+  * 选择 **From list** 从下拉列表中选择名称，选择 **By URL** 输入文件的 URL，或选择 **By ID** 输入 `fileId`。
+  * 你可以在可共享的 Google Drive 文件 URL 中找到 `fileId`：`https://docs.google.com/document/d/fileId/edit#gid=0`。在你的 Google Drive 中，选择 **Share > Copy link** 获取可共享的文件 URL。
 
-### Options <a id="options"></a>
+### 选项 <a id="options"></a>
 
-* **Delete Permanently**: Choose whether to delete the file now instead of moving it to the trash.
+* **Delete Permanently**：选择是立即删除文件，还是把它移入回收站。
 
-Refer to the [Method: files.delete | Google Drive](https://developers.google.com/drive/api/reference/rest/v2/files/delete) API documentation for more information.
+更多信息参见 [Method: files.delete | Google Drive](https://developers.google.com/drive/api/reference/rest/v2/files/delete) API 文档。
 
-## Download a file <a id="download-a-file"></a>
+## 下载文件 <a id="download-a-file"></a>
 
-Use this operation to download a file from a drive.
+此操作用于从云端硬盘中下载文件。
 
-Enter these parameters:
+输入以下参数：
 
-* **Credential to connect with**: Create or select an existing [Google Drive credentials](/integrations/builtin/credentials/google/).
-* **Resource**: Select **File**.
-* **Operation**: Select **Download**.
-* **File**: Choose a file you want to download.
-  * Select **From list** to choose the title from the dropdown list, **By URL** to enter the URL of the file, or **By ID** to enter the `fileId`.
-  * You can find the `fileId` in a shareable Google Drive file URL: `https://docs.google.com/document/d/fileId/edit#gid=0`. In your Google Drive, select **Share > Copy link** to get the shareable file URL.
+* **Credential to connect with**：创建或选择已有的 [Google Drive 凭据](/integrations/builtin/credentials/google/)。
+* **Resource**：选择 **File**。
+* **Operation**：选择 **Download**。
+* **File**：选择要下载的文件。
+  * 选择 **From list** 从下拉列表中选择名称，选择 **By URL** 输入文件的 URL，或选择 **By ID** 输入 `fileId`。
+  * 你可以在可共享的 Google Drive 文件 URL 中找到 `fileId`：`https://docs.google.com/document/d/fileId/edit#gid=0`。在你的 Google Drive 中，选择 **Share > Copy link** 获取可共享的文件 URL。
 
-### Options <a id="options"></a>
+### 选项 <a id="options"></a>
 
-* **Put Output File in Field**: Choose the field name to place the binary file contents to make it available to following nodes.
-* **Google File Conversion**: Choose the formats to export as when downloading Google Files:
-  * **Google Docs**: Choose the export format to use when downloading Google Docs files: **HTML**, **MS Word Document**, **Open Office Document**, **PDF**, **Rich Text (rtf)**, or **Text (txt)**.
-  * **Google Drawings**: Choose the export format to use when downloading Google Drawing files: **JPEG**, **PDF**, **PNG**, or **SVG**.
-  * **Google Slides**: Choose the export format to use when downloading Google Slides files: **MS PowerPoint**, **OpenOffice Presentation**, or **PDF**.
-  * **Google Sheets**: Choose the export format to use when downloading Google Sheets files: **CSV**, **MS Excel**, **Open Office Sheet**, or **PDF**.
-* **File Name**: The name to use for the downloaded file.
+* **Put Output File in Field**：选择存放二进制文件内容的字段名，使其可供后续节点使用。
+* **Google File Conversion**：选择下载 Google 文件时导出的格式：
+  * **Google Docs**：选择下载 Google Docs 文件时使用的导出格式：**HTML**、**MS Word Document**、**Open Office Document**、**PDF**、**Rich Text (rtf)** 或 **Text (txt)**。
+  * **Google Drawings**：选择下载 Google Drawing 文件时使用的导出格式：**JPEG**、**PDF**、**PNG** 或 **SVG**。
+  * **Google Slides**：选择下载 Google Slides 文件时使用的导出格式：**MS PowerPoint**、**OpenOffice Presentation** 或 **PDF**。
+  * **Google Sheets**：选择下载 Google Sheets 文件时使用的导出格式：**CSV**、**MS Excel**、**Open Office Sheet** 或 **PDF**。
+* **File Name**：下载文件使用的名称。
 
-Refer to the [Method: files.get | Google Drive](https://developers.google.com/drive/api/reference/rest/v2/files/get) API documentation for more information.
+更多信息参见 [Method: files.get | Google Drive](https://developers.google.com/drive/api/reference/rest/v2/files/get) API 文档。
 
-## Move a file <a id="move-a-file"></a>
+## 移动文件 <a id="move-a-file"></a>
 
-Use this operation to move a file to a different location in a drive.
+此操作用于把文件移动到云端硬盘中的其他位置。
 
-Enter these parameters:
+输入以下参数：
 
-* **Credential to connect with**: Create or select an existing [Google Drive credentials](/integrations/builtin/credentials/google/).
-* **Resource**: Select **File**.
-* **Operation**: Select **Move**.
-* **File**: Choose a file you want to move.
-  * Select **From list** to choose the title from the dropdown list, **By URL** to enter the URL of the file, or **By ID** to enter the `fileId`.
-  * You can find the `fileId` in a shareable Google Drive file URL: `https://docs.google.com/document/d/fileId/edit#gid=0`. In your Google Drive, select **Share > Copy link** to get the shareable file URL.
-* **Parent Drive**: Select **From list** to choose the drive from the dropdown list, **By URL** to enter the URL of the drive, or **By ID** to enter the `driveId`.
-* **Parent Folder**: Select **From list** to choose the folder from the dropdown list, **By URL** to enter the URL of the folder, or **By ID** to enter the `folderId`.
+* **Credential to connect with**：创建或选择已有的 [Google Drive 凭据](/integrations/builtin/credentials/google/)。
+* **Resource**：选择 **File**。
+* **Operation**：选择 **Move**。
+* **File**：选择要移动的文件。
+  * 选择 **From list** 从下拉列表中选择名称，选择 **By URL** 输入文件的 URL，或选择 **By ID** 输入 `fileId`。
+  * 你可以在可共享的 Google Drive 文件 URL 中找到 `fileId`：`https://docs.google.com/document/d/fileId/edit#gid=0`。在你的 Google Drive 中，选择 **Share > Copy link** 获取可共享的文件 URL。
+* **Parent Drive**：选择 **From list** 从下拉列表中选择云端硬盘，选择 **By URL** 输入云端硬盘的 URL，或选择 **By ID** 输入 `driveId`。
+* **Parent Folder**：选择 **From list** 从下拉列表中选择文件夹，选择 **By URL** 输入文件夹的 URL，或选择 **By ID** 输入 `folderId`。
 
-You can find the `driveId` and `folderID` by visiting the shared drive or folder in your browser and copying the last URL component: `https://drive.google.com/drive/u/1/folders/driveId`.
+你可以在浏览器中打开该共享云端硬盘或文件夹，并复制 URL 的最后一段来找到 `driveId` 和 `folderID`：`https://drive.google.com/drive/u/1/folders/driveId`。
 
-Refer to the [Method: parents.insert | Google Drive](https://developers.google.com/drive/api/reference/rest/v2/parents/insert) API documentation for more information.
+更多信息参见 [Method: parents.insert | Google Drive](https://developers.google.com/drive/api/reference/rest/v2/parents/insert) API 文档。
 
-## Share a file <a id="share-a-file"></a>
+## 共享文件 <a id="share-a-file"></a>
 
-Use this operation to add sharing permissions to a file.
+此操作用于为文件添加共享权限。
 
-Enter these parameters:
+输入以下参数：
 
-* **Credential to connect with**: Create or select an existing [Google Drive credentials](/integrations/builtin/credentials/google/).
-* **Resource**: Select **File**.
-* **Operation**: Select **Share**.
-* **File**: Choose a file you want to share.
-  * Select **From list** to choose the title from the dropdown list, **By URL** to enter the URL of the file, or **By ID** to enter the `fileId`.
-  * You can find the `fileId` in a shareable Google Drive file URL: `https://docs.google.com/document/d/fileId/edit#gid=0`. In your Google Drive, select **Share > Copy link** to get the shareable file URL.
-* **Permissions**: The permissions to add to the file:
-  * **Role**: Select what users can do with the file. Can be one of **Commenter**, **File Organizer**, **Organizer**, **Owner**, **Reader**, **Writer**.
-  * **Type**: Select the scope of the new permission:
-    * **User**: Grant permission to a specific user, defined by entering their **Email Address**.
-    * **Group**: Grant permission to a specific group, defined by entering its **Email Address**.
-    * **Domain**: Grant permission to a complete domain, defined by the **Domain**.
-    * **Anyone**: Grant permission to anyone. Can optionally **Allow File Discovery** to make the file discoverable through search.
+* **Credential to connect with**：创建或选择已有的 [Google Drive 凭据](/integrations/builtin/credentials/google/)。
+* **Resource**：选择 **File**。
+* **Operation**：选择 **Share**。
+* **File**：选择要共享的文件。
+  * 选择 **From list** 从下拉列表中选择名称，选择 **By URL** 输入文件的 URL，或选择 **By ID** 输入 `fileId`。
+  * 你可以在可共享的 Google Drive 文件 URL 中找到 `fileId`：`https://docs.google.com/document/d/fileId/edit#gid=0`。在你的 Google Drive 中，选择 **Share > Copy link** 获取可共享的文件 URL。
+* **Permissions**：要添加到文件的权限：
+  * **Role**：选择用户可以对该文件执行的操作。可以是 **Commenter**、**File Organizer**、**Organizer**、**Owner**、**Reader**、**Writer** 之一。
+  * **Type**：选择新权限的范围：
+    * **User**：向特定用户授予权限，通过输入其 **Email Address** 指定。
+    * **Group**：向特定群组授予权限，通过输入其 **Email Address** 指定。
+    * **Domain**：向整个域授予权限，由 **Domain** 指定。
+    * **Anyone**：向所有人授予权限。可以选择开启 **Allow File Discovery**，让该文件可通过搜索被发现。
 
-### Options <a id="options"></a>
+### 选项 <a id="options"></a>
 
-* **Email Message**: A plain text custom message to include in the notification email.
-* **Move to New Owners Root**: Available when trying to transfer ownership while sharing an item not in a shared drive. When enabled, moves the file to the new owner's My Drive root folder.
-* **Send Notification Email**: Whether to send a notification email when sharing to users or groups.
-* **Transfer Ownership**: Whether to transfer ownership to the specified user and downgrade the current owner to writer permissions.
-* **Use Domain Admin Access**: Whether to perform the action as a domain administrator.
+* **Email Message**：包含在通知邮件中的纯文本自定义消息。
+* **Move to New Owners Root**：在共享不在共享云端硬盘中的条目时尝试转移所有权时可用。启用后，会把文件移动到新所有者的 My Drive 根文件夹。
+* **Send Notification Email**：与用户或群组共享时是否发送通知邮件。
+* **Transfer Ownership**：是否把所有权转移给指定用户，并将当前所有者降级为写入者权限。
+* **Use Domain Admin Access**：是否以域管理员身份执行该操作。
 
-Refer to the [REST Resources: files | Google Drive](https://developers.google.com/drive/api/reference/rest/v2/files) API documentation for more information.
+更多信息参见 [REST Resources: files | Google Drive](https://developers.google.com/drive/api/reference/rest/v2/files) API 文档。
 
-## Update a file <a id="update-a-file"></a>
+## 更新文件 <a id="update-a-file"></a>
 
-Use this operation to update a file.
+此操作用于更新文件。
 
-Enter these parameters:
+输入以下参数：
 
-* **Credential to connect with**: Create or select an existing [Google Drive credentials](/integrations/builtin/credentials/google/).
-* **Resource**: Select **File**.
-* **Operation**: Select **Update**.
-* **File to Update**: Choose a file you want to update.
-  * Select **From list** to choose the title from the dropdown list, **By URL** to enter the URL of the file, or **By ID** to enter the `fileId`.
-  * You can find the `fileId` in a shareable Google Drive file URL: `https://docs.google.com/document/d/fileId/edit#gid=0`. In your Google Drive, select **Share > Copy link** to get the shareable file URL.
-* **Change File Content**: Choose whether to send new binary data to replace the existing file content. If enabled, fill in the following:
-  * **Input Data Field Name**: The name of the input field that contains the binary file data you wish to use.
-* **New Updated File Name**: A new name for the file if you want to update the filename.
+* **Credential to connect with**：创建或选择已有的 [Google Drive 凭据](/integrations/builtin/credentials/google/)。
+* **Resource**：选择 **File**。
+* **Operation**：选择 **Update**。
+* **File to Update**：选择要更新的文件。
+  * 选择 **From list** 从下拉列表中选择名称，选择 **By URL** 输入文件的 URL，或选择 **By ID** 输入 `fileId`。
+  * 你可以在可共享的 Google Drive 文件 URL 中找到 `fileId`：`https://docs.google.com/document/d/fileId/edit#gid=0`。在你的 Google Drive 中，选择 **Share > Copy link** 获取可共享的文件 URL。
+* **Change File Content**：选择是否发送新的二进制数据来替换现有文件内容。如果启用，请填写以下内容：
+  * **Input Data Field Name**：包含你要使用的二进制文件数据的输入字段名称。
+* **New Updated File Name**：如果要更新文件名，为文件指定的新名称。
 
-### Options <a id="options"></a>
+### 选项 <a id="options"></a>
 
-* **APP Properties**: A bundle of arbitrary key-value pairs which are private to the requesting app.
-* **Properties**: A bundle of arbitrary key-value pairs which are visible to all apps.
-* **Keep Revision Forever**: Choose whether to set the `keepForever` field in the new head revision. This only applies to files with binary content. You can keep a maximum of 200 revisions, after which you must delete the pinned revisions.
-* **OCR Language**: An [ISO 639-1](https://en.wikipedia.org/wiki/ISO_639-1) language code to help the OCR interpret the content during import.
-* **Use Content As Indexable Text**: Choose whether to mark the uploaded content as indexable text.
-* **Move to Trash**: Whether to move the file to the trash. Only possible for the file owner.
-* **Return Fields**: Return metadata fields about the file. Can be one or more of the following: **\[All]**, **explicitlyTrashed**, **exportLinks**, **hasThumbnail**, **iconLink**, **ID**, **Kind**, **mimeType**, **Name**, **Permissions**, **Shared**, **Spaces**, **Starred**, **thumbnailLink**, **Trashed**, **Version**, or **webViewLink**.
+* **APP Properties**：一组任意键值对，仅对发起请求的应用可见。
+* **Properties**：一组任意键值对，对所有应用可见。
+* **Keep Revision Forever**：选择是否在新头部修订版本中设置 `keepForever` 字段。这只对包含二进制内容的文件生效。最多可保留 200 个修订版本，超过后你必须删除已固定的修订版本。
+* **OCR Language**：一个 [ISO 639-1](https://en.wikipedia.org/wiki/ISO_639-1) 语言代码，帮助 OCR 在导入期间解读内容。
+* **Use Content As Indexable Text**：选择是否把上传的内容标记为可索引文本。
+* **Move to Trash**：是否把文件移入回收站。只有文件所有者可以执行。
+* **Return Fields**：返回与文件相关的元数据字段。可以是以下一项或多项：**\[All]**、**explicitlyTrashed**、**exportLinks**、**hasThumbnail**、**iconLink**、**ID**、**Kind**、**mimeType**、**Name**、**Permissions**、**Shared**、**Spaces**、**Starred**、**thumbnailLink**、**Trashed**、**Version** 或 **webViewLink**。
 
-Refer to the [Method: files.update | Google Drive](https://developers.google.com/drive/api/reference/rest/v2/files/update) API documentation for more information.
+更多信息参见 [Method: files.update | Google Drive](https://developers.google.com/drive/api/reference/rest/v2/files/update) API 文档。
 
-## Upload a file <a id="upload-a-file"></a>
+## 上传文件 <a id="upload-a-file"></a>
 
-Use this operation to upload a file.
+此操作用于上传文件。
 
-Enter these parameters:
+输入以下参数：
 
-* **Credential to connect with**: Create or select an existing [Google Drive credentials](/integrations/builtin/credentials/google/).
-* **Resource**: Select **File**.
-* **Operation**: Select **Upload**.
-* **Input Data Field Name**: The name of the input field that contains the binary file data you wish to use.
-* **File Name**: The name to use for the new file.
-* **Parent Drive**: Select **From list** to choose the drive from the dropdown list, **By URL** to enter the URL of the drive, or **By ID** to enter the `driveId`.
-* **Parent Folder**: Select **From list** to choose the folder from the dropdown list, **By URL** to enter the URL of the folder, or **By ID** to enter the `folderId`.
+* **Credential to connect with**：创建或选择已有的 [Google Drive 凭据](/integrations/builtin/credentials/google/)。
+* **Resource**：选择 **File**。
+* **Operation**：选择 **Upload**。
+* **Input Data Field Name**：包含你要使用的二进制文件数据的输入字段名称。
+* **File Name**：新文件使用的名称。
+* **Parent Drive**：选择 **From list** 从下拉列表中选择云端硬盘，选择 **By URL** 输入云端硬盘的 URL，或选择 **By ID** 输入 `driveId`。
+* **Parent Folder**：选择 **From list** 从下拉列表中选择文件夹，选择 **By URL** 输入文件夹的 URL，或选择 **By ID** 输入 `folderId`。
 
-You can find the `driveId` and `folderID` by visiting the shared drive or folder in your browser and copying the last URL component: `https://drive.google.com/drive/u/1/folders/driveId`.
+你可以在浏览器中打开该共享云端硬盘或文件夹，并复制 URL 的最后一段来找到 `driveId` 和 `folderID`：`https://drive.google.com/drive/u/1/folders/driveId`。
 
-### Options <a id="options"></a>
+### 选项 <a id="options"></a>
 
-* **APP Properties**: A bundle of arbitrary key-value pairs which are private to the requesting app.
-* **Properties**: A bundle of arbitrary key-value pairs which are visible to all apps.
-* **Keep Revision Forever**: Choose whether to set the `keepForever` field in the new head revision. This only applies to files with binary content. You can keep a maximum of 200 revisions, after which you must delete the pinned revisions.
-* **OCR Language**: An [ISO 639-1](https://en.wikipedia.org/wiki/ISO_639-1) language code to help the OCR interpret the content during import.
-* **Use Content As Indexable Text**: Choose whether to mark the uploaded content as indexable text.
-* **Simplify Output**: Choose whether to return a simplified version of the response instead of including all fields.
+* **APP Properties**：一组任意键值对，仅对发起请求的应用可见。
+* **Properties**：一组任意键值对，对所有应用可见。
+* **Keep Revision Forever**：选择是否在新头部修订版本中设置 `keepForever` 字段。这只对包含二进制内容的文件生效。最多可保留 200 个修订版本，超过后你必须删除已固定的修订版本。
+* **OCR Language**：一个 [ISO 639-1](https://en.wikipedia.org/wiki/ISO_639-1) 语言代码，帮助 OCR 在导入期间解读内容。
+* **Use Content As Indexable Text**：选择是否把上传的内容标记为可索引文本。
+* **Simplify Output**：选择返回简化的响应，还是包含所有字段的完整响应。
 
-Refer to the [Method: files.insert | Google Drive](https://developers.google.com/drive/api/reference/rest/v2/files/insert) API documentation for more information.
-
+更多信息参见 [Method: files.insert | Google Drive](https://developers.google.com/drive/api/reference/rest/v2/files/insert) API 文档。

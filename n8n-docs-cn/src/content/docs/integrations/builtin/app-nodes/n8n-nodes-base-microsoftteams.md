@@ -3,58 +3,58 @@ title: "Microsoft Teams"
 ---
 
 
-Learn how to use the Microsoft Teams node in n8n. Follow technical documentation to integrate Microsoft Teams node into your workflows.
+了解如何在 n8n 中使用 Microsoft Teams 节点。参考技术文档，把 Microsoft Teams 节点集成到你的工作流中。
 
-Use the Microsoft Teams node to automate work in Microsoft Teams, and integrate Microsoft Teams with other applications. n8n has built-in support for a wide range of Microsoft Teams features, including channels, chats, channel and chat messages, chat members, online meetings, and tasks.
+用 Microsoft Teams 节点自动化 Microsoft Teams 中的工作，并把 Microsoft Teams 与其他应用集成。n8n 内置支持广泛的 Microsoft Teams 功能，包括频道、聊天、频道与聊天消息、聊天成员、联机会议和任务。
 
-On this page, you'll find a list of operations the Microsoft Teams node supports and links to more resources.
+本页列出 Microsoft Teams 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-From version 2 of the node, the **Authentication** dropdown offers three options:
+自节点版本 2 起，**Authentication** 下拉框提供三个选项：
 
-* **Teams OAuth2**: the Microsoft Teams-specific OAuth2 credential (default). Its default scopes cover every resource on this page, including `Chat.ReadWrite` for chat members and chat messages, from n8n 2.39.0, `OnlineMeetings.ReadWrite` for online meetings, and, from n8n 2.41.0, `TeamworkTag.Read` for team tag mentions.
-* **Microsoft OAuth2 (Graph)**: a generic Microsoft Graph credential that you can reuse across other Microsoft nodes. When you select this option, grant the credential the scopes this node needs. Refer to [Default scopes for Microsoft Teams](/integrations/builtin/credentials/microsoft/#default-scopes-for-microsoft-teams) for the full list.
-* **Service Principal (App-Only)**: app-only access through a Microsoft Entra app registration, with no signed-in user. Some resources need a signed-in user and aren't available with this credential. Refer to [Service Principal credential support](#service-principal-credential-support) on this page, and to [Microsoft Entra Service Principal credentials](/integrations/builtin/credentials/microsoftentraserviceprincipal/) for setup and the required application permissions.
+* **Teams OAuth2**：Microsoft Teams 专用的 OAuth2 凭据（默认）。其默认 scope 覆盖本页的所有资源，包括聊天成员和聊天消息所需的 `Chat.ReadWrite`（自 n8n 2.39.0）、联机会议所需的 `OnlineMeetings.ReadWrite`，以及团队标签提及所需的 `TeamworkTag.Read`（自 n8n 2.41.0）。
+* **Microsoft OAuth2 (Graph)**：通用的 Microsoft Graph 凭据，可在其他 Microsoft 节点之间复用。选择此选项时，请为凭据授予此节点所需的 scope。完整清单参见 [Default scopes for Microsoft Teams](/integrations/builtin/credentials/microsoft/#default-scopes-for-microsoft-teams)。
+* **Service Principal (App-Only)**：通过 Microsoft Entra 应用注册实现的应用级访问，无需已登录用户。部分资源需要已登录用户，此凭据不可用。参见本页的 [Service Principal 凭据支持](#service-principal-凭据支持)，以及 [Microsoft Entra Service Principal 凭据](/integrations/builtin/credentials/microsoftentraserviceprincipal/)了解设置方式和所需的应用程序权限。
 
-If you connected a Teams OAuth2 credential before n8n 2.39.0, reconnect it so it picks up `OnlineMeetings.ReadWrite`. If the credential uses **Custom Scopes**, add the scope to **Enabled Scopes** instead.
+如果你在 n8n 2.39.0 之前连接过 Teams OAuth2 凭据，请重新连接，让它获得 `OnlineMeetings.ReadWrite`。如果凭据使用 **Custom Scopes**，请改为把该 scope 加到 **Enabled Scopes**。
 
-On n8n Cloud, the managed **Teams OAuth2** credential needs a Microsoft Entra administrator to approve its permissions for your organization before users who aren't administrators can connect or reconnect it, and again when n8n adds a scope that needs admin consent. Refer to [Microsoft Teams on Cloud: Admin approval](/integrations/builtin/credentials/microsoft/#microsoft-teams-on-cloud-admin-approval) for the steps and for why reconnecting alone fails.
+在 n8n Cloud 上，托管 **Teams OAuth2** 凭据需要 Microsoft Entra 管理员先为你的组织批准其权限，非管理员用户才能连接或重新连接；n8n 添加需要管理员同意的新 scope 时也要重新批准。步骤以及为什么仅重新连接会失败，参见 [Microsoft Teams on Cloud: Admin approval](/integrations/builtin/credentials/microsoft/#microsoft-teams-on-cloud-admin-approval)。
 
-Refer to [Microsoft credentials](/integrations/builtin/credentials/microsoft/) for guidance on setting up authentication.
+身份验证的设置指引参见 [Microsoft 凭据](/integrations/builtin/credentials/microsoft/)。
 :::
 
 :::note
-**Government Cloud Support**
+**政府云支持**
 
-If you're using a government cloud tenant (US Government, US Government DOD, or China), make sure to select the appropriate **Microsoft Graph API Base URL** in your Microsoft credentials configuration.
+如果你使用的是政府云租户（US Government、US Government DOD 或 China），请务必在 Microsoft 凭据配置中选择合适的 **Microsoft Graph API Base URL**。
 :::
 
 :::note
-**This node can be used as an AI tool**
+**此节点可用作 AI 工具**
 
-This node can be used to enhance the capabilities of an AI agent. When used in this way, many parameters can be set automatically, or with information directed by AI - find out more in the [AI tool parameters documentation](/build/integrate-ai/ai-examples/use-ai-for-parameters/).
+此节点可用于增强 AI 智能体的能力。以这种方式使用时，许多参数可以自动设置，或根据 AI 提供的信息设置——更多信息参见 [AI 工具参数文档](/build/integrate-ai/ai-examples/use-ai-for-parameters/)。
 :::
 
 :::note
-**Human-in-the-loop for AI tool calls**
+**AI 工具调用中的人在回路**（human-in-the-loop）
 
-This node can be used as a human review step for AI Agent tool calls. When configured this way, the AI Agent will pause and request human approval through this service before executing tools that require oversight. Learn more in [Human-in-the-loop for AI tool calls](/build/integrate-ai/ai-examples/human-in-the-loop-for-tools/).
+此节点可用作 AI 智能体工具调用的人工审核步骤。以这种方式配置时，AI 智能体会在执行需要监督的工具前暂停，并通过该服务请求人工批准。更多信息参见 [AI 工具调用中的人在回路](/build/integrate-ai/ai-examples/human-in-the-loop-for-tools/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 :::note
-**Feature availability**
+**功能可用性**
 
-* The Chat Member and Online Meeting resources, and the Channel Message **Get**, **Get Many Replies**, and **Reply** operations, are available from n8n 2.39.0.
+* Chat Member 和 Online Meeting 资源，以及 Channel Message 的 **Get**、**Get Many Replies** 和 **Reply** 操作，自 n8n 2.39.0 起可用。
 
-* The Chat Member **Add** and **Remove** operations, the Channel Message and Chat Message **Delete** and **Undo Delete** operations, the Online Meeting **Create or Get**, **Delete**, and **Update** operations, and Online Meeting support for the **Service Principal (App-Only)** credential are available from n8n 2.40.0.
+* Chat Member 的 **Add** 和 **Remove** 操作，Channel Message 和 Chat Message 的 **Delete** 与 **Undo Delete** 操作，Online Meeting 的 **Create or Get**、**Delete** 和 **Update** 操作，以及 **Service Principal (App-Only)** 凭据对 Online Meeting 的支持，自 n8n 2.40.0 起可用。
 
-* The Chat resource is available from n8n 2.41.0.
+* Chat 资源自 n8n 2.41.0 起可用。
 
-* The Activity Notification resource is available from n8n 2.42.0.
+* Activity Notification 资源自 n8n 2.42.0 起可用。
   :::
 
 * Activity Notification
@@ -108,169 +108,169 @@ This node can be used as a human review step for AI Agent tool calls. When confi
   * Get Many
   * Update
 
-### Waiting for a response <a id="waiting-for-a-response"></a>
+### 等待响应 <a id="waiting-for-a-response"></a>
 
-By choosing the **Send and Wait for a Response** operation, you can send a message and pause the workflow execution until a person confirms the action or provides more information.
+选择 **Send and Wait for a Response** 操作后，你可以发送消息并暂停工作流执行，直到有人确认操作或提供更多信息。
 
-#### Response Type <a id="response-type"></a>
+#### 响应类型 <a id="response-type"></a>
 
-You can choose between the following types of waiting and approval actions:
+你可以从以下等待与审批操作类型中选择：
 
-* **Approval**: Users can approve or disapprove from within the message.
-* **Free Text**: Users can submit a response with a form.
-* **Custom Form**: Users can submit a response with a custom form.
+* **Approval**：用户可以直接在消息中批准或拒绝。
+* **Free Text**：用户可以通过表单提交响应。
+* **Custom Form**：用户可以通过自定义表单提交响应。
 
-You can customize the waiting and response behavior depending on which response type you choose. You can configure these options in any of the above response types:
+你可以根据选择的响应类型自定义等待与响应行为。以下选项在上述任意响应类型中都可配置：
 
-* **Limit Wait Time**: Whether the workflow will automatically resume execution after a specified time limit. This can be an interval or a specific wall time.
-* **Append n8n Attribution**: Whether to mention in the message that it was sent automatically with n8n (turned on) or not (turned off).
+* **Limit Wait Time**：工作流是否会在指定的时限后自动恢复执行。可以是时间间隔，也可以是某个具体时刻。
+* **Append n8n Attribution**：是否在消息中注明该消息由 n8n 自动发送（开启为注明，关闭为不注明）。
 
-#### Approval response customization <a id="approval-response-customization"></a>
+#### 自定义 Approval 响应 <a id="approval-response-customization"></a>
 
-When using the Approval response type, you can choose whether to present only an approval button or both approval *and* disapproval buttons.
+使用 Approval 响应类型时，你可以选择只显示一个批准按钮，还是同时显示批准 *以及* 拒绝两个按钮。
 
-You can also customize the button labels for the buttons you include.
+你还可以自定义所包含按钮的标签。
 
-#### Free Text response customization <a id="free-text-response-customization"></a>
+#### 自定义 Free Text 响应 <a id="free-text-response-customization"></a>
 
-When using the Free Text response type, you can customize the message button label, the form title and description, and the response button label.
+使用 Free Text 响应类型时，你可以自定义消息按钮标签、表单标题与描述，以及响应按钮的标签。
 
-#### Custom Form response customization <a id="custom-form-response-customization"></a>
+#### 自定义 Custom Form 响应 <a id="custom-form-response-customization"></a>
 
-When using the Custom Form response type, you build a form using the fields and options you want.
+使用 Custom Form 响应类型时，你可以用想要的字段和选项构建表单。
 
-You can customize each form element with the settings outlined in the [n8n Form trigger's form elements](/integrations/builtin/core-nodes/n8n-nodes-base-formtrigger/#form-elements). To add more fields, select the **Add Form Element** button.
+你可以按照 [n8n Form 触发器的表单元素](/integrations/builtin/core-nodes/n8n-nodes-base-formtrigger/#form-elements)中列出的设置来自定义每个表单元素。要添加更多字段，请选择 **Add Form Element** 按钮。
 
-You'll also be able to customize the message button label, the form title and description, and the response button label.
+你还可以自定义消息按钮标签、表单标题与描述，以及响应按钮的标签。
 
-## Mentions
+## 提及
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Mentions on the Microsoft Teams node are available from n8n 2.41.0.
+Microsoft Teams 节点的提及功能自 n8n 2.41.0 起可用。
 :::
 
-The Channel Message **Create** and **Reply** operations and the Chat Message **Create** operation have a **Mentions** field. Each row in the field @mentions one person or one team tag, and n8n adds the mention to the message for you. On a channel message, set **Mention Type** to **User** or **Team Tag** first. A chat message mentions users only, because a team tag belongs to a team. Refer to Microsoft's [`chatMessageMention` resource type](https://learn.microsoft.com/en-us/graph/api/resources/chatmessagemention) for how Microsoft Teams stores a mention.
+Channel Message 的 **Create** 和 **Reply** 操作以及 Chat Message 的 **Create** 操作都有一个 **Mentions** 字段。该字段中的每一行会 @提及一个人或一个团队标签，n8n 会替你把提及加入消息。在频道消息中，先把 **Mention Type** 设为 **User** 或 **Team Tag**。聊天消息只能提及用户，因为团队标签属于团队。Microsoft Teams 如何存储提及，参见微软的 [`chatMessageMention` 资源类型](https://learn.microsoft.com/en-us/graph/api/resources/chatmessagemention)。
 
-Don't type the name into **Message** as well, or it shows up twice.
+不要再把名称输入 **Message** 字段，否则会显示两次。
 
-**Mention Placement**, an option in the operation's **Options** collection, sets where the mentions go. **Start of Message**, the default, gives `@Jane please review this`. **End of Message** gives `please review this @Jane`.
+**Mention Placement** 是操作 **Options** 集合中的一个选项，用于设置提及出现的位置。默认的 **Start of Message** 会得到 `@Jane please review this`；**End of Message** 会得到 `please review this @Jane`。
 
 :::caution
-**Mentions make the message HTML**
+**提及会让消息变成 HTML**
 
-A mention makes Microsoft Teams render the message as HTML, even when **Content Type** is **Text**. Line breaks you type into **Message** stop showing as line breaks, so use `<br>` instead.
+有提及存在时，Microsoft Teams 会把消息按 HTML 渲染，即使 **Content Type** 是 **Text**。你输入 **Message** 的换行不再显示为换行，请改用 `<br>`。
 :::
 
-### Mention a user
+### 提及用户
 
-In a **Mentions** row on Channel Message **Create** or **Reply**, set **Mention Type** to **User**. Chat Message **Create** has no **Mention Type**, because its rows are users already. Then fill in the **User** field:
+在 Channel Message **Create** 或 **Reply** 的 **Mentions** 行中，把 **Mention Type** 设为 **User**。Chat Message **Create** 没有 **Mention Type**，因为它的行本身就是用户。然后填写 **User** 字段：
 
-* **From List**: search your Microsoft Entra directory and pick the user. Entries pair the display name with the user principal name (UPN), such as `Jane Smith (jane@contoso.com)`, because display names aren't unique in a tenant. Guest users work here too.
-* **By ID**: enter the user's object ID, such as `7e2f1174-e8ee-4859-b8b1-a8d1cc63d276`, or their UPN or email address, such as `jacob@contoso.com`. For a guest user, use the object ID: a guest's UPN contains `#EXT#`, which this field rejects.
+* **From List**：搜索你的 Microsoft Entra 目录并选择用户。条目由显示名和用户主体名（UPN）组成，例如 `Jane Smith (jane@contoso.com)`，因为显示名在租户中不唯一。来宾用户（guest）也可以在这里选择。
+* **By ID**：输入用户的对象 ID，例如 `7e2f1174-e8ee-4859-b8b1-a8d1cc63d276`，或其 UPN 或电子邮件地址，例如 `jacob@contoso.com`。来宾用户请用对象 ID：来宾的 UPN 包含 `#EXT#`，此字段不接受。
 
-n8n looks the user up in Microsoft Entra before it sends the message, so the mention shows their directory display name rather than the text you entered.
+n8n 会在发送消息前到 Microsoft Entra 中查找该用户，因此提及显示的是目录中的显示名，而不是你输入的文本。
 
-### Mention a team tag
+### 提及团队标签
 
-A team tag belongs to a team, so tag mentions work on channel messages only. Set the operation's **Team** to the team that owns the tag, then add a **Mentions** row, set **Mention Type** to **Team Tag**, and fill in the **Team Tag** field:
+团队标签属于某个团队，因此标签提及只适用于频道消息。把操作的 **Team** 设为拥有该标签的团队，然后添加一个 **Mentions** 行，把 **Mention Type** 设为 **Team Tag**，并填写 **Team Tag** 字段：
 
-* **From List**: pick one of the team's tags. Each entry shows how many members carry it, such as `Engineering (4 members)`.
-* **By ID**: enter the tag ID that `GET /v1.0/teams/<team-id>/tags` returns. The tag must belong to the team you selected, or the node fails when it looks the tag up.
+* **From List**：选择该团队的某个标签。每个条目会显示有多少成员带有此标签，例如 `Engineering (4 members)`。
+* **By ID**：输入 `GET /v1.0/teams/<team-id>/tags` 返回的标签 ID。标签必须属于你选择的团队，否则节点在查找标签时会失败。
 
-Mentioning a tag notifies everyone who carries it. The Microsoft Teams node mentions a team's existing tags and can't create new ones.
+提及一个标签会通知所有带有它的成员。Microsoft Teams 节点只能提及团队已有的标签，不能创建新标签。
 
-### Mention permissions
+### 提及所需权限
 
-User mentions need the `User.Read.All` permission and team tag mentions need `TeamworkTag.Read`. The **Teams OAuth2** credential requests both by default. Add them by hand if the credential uses **Custom Scopes**, or if you authenticate with **Microsoft OAuth2 (Graph)**. A Microsoft Entra admin must consent to them.
+用户提及需要 `User.Read.All` 权限，团队标签提及需要 `TeamworkTag.Read`。**Teams OAuth2** 凭据默认会请求这两个权限。如果凭据使用 **Custom Scopes**，或者你用 **Microsoft OAuth2 (Graph)** 进行身份验证，则需要手动添加。这些权限必须由 Microsoft Entra 管理员同意。
 
-If you connected a Teams OAuth2 credential before n8n 2.41.0, reconnect it so it picks up `TeamworkTag.Read`. Without the scope, a team tag mention fails with a permission error.
+如果你在 n8n 2.41.0 之前连接过 Teams OAuth2 凭据，请重新连接，让它获得 `TeamworkTag.Read`。缺少该 scope 时，团队标签提及会因权限错误而失败。
 
-Mentions aren't available with the **Service Principal (App-Only)** credential, which can't run any of the three operations that support them. Refer to [Service Principal credential support](#service-principal-credential-support).
+**Service Principal (App-Only)** 凭据无法使用提及功能，它不能运行支持提及的三种操作中的任何一种。参见 [Service Principal 凭据支持](#service-principal-凭据支持)。
 
-## Delete and restore messages
+## 删除和恢复消息
 
-The Channel Message and Chat Message **Delete** operations soft delete a message: Microsoft Teams hides it from the channel or chat but keeps it, so the **Undo Delete** operation of the same resource can restore it. Both operations run as the signed-in user. You can delete and restore your own messages. Whether you can delete other people's messages depends on your role in the team and on your organization's Microsoft Teams messaging policies. When Microsoft Teams doesn't allow it, the operation fails with a permission error.
+Channel Message 和 Chat Message 的 **Delete** 操作采用软删除：Microsoft Teams 会在频道或聊天中隐藏该消息但保留它，同一资源的 **Undo Delete** 操作可以恢复。这两个操作都以已登录用户身份运行。你可以删除并恢复自己的消息。能否删除他人的消息取决于你在团队中的角色以及你组织的 Microsoft Teams 消息传递策略。当 Microsoft Teams 不允许时，操作会因权限错误而失败。
 
-Both operations take a **Message ID**. To find it, copy the message link in Microsoft Teams: the message ID is the number at the end of the link's path, before the `?`. A chat message also needs the **Chat**. A channel message also needs the **Team** and **Channel**. To delete or restore a reply in a channel, add the **Parent Message ID** option and enter the ID of the message the reply belongs to, which is the `parentMessageId` parameter in the reply's link.
+这两个操作都需要 **Message ID**。要找到它，请在 Microsoft Teams 中复制消息链接：消息 ID 是链接路径末尾、`?` 之前的数字。聊天消息还需要 **Chat**；频道消息还需要 **Team** 和 **Channel**。要删除或恢复频道中的回复，请添加 **Parent Message ID** 选项并输入该回复所属消息的 ID，也就是回复链接中的 `parentMessageId` 参数。
 
-Deleting and restoring channel messages needs the `ChannelMessage.ReadWrite` scope, which the **Teams OAuth2** credential requests by default from n8n 2.40.0. A credential you connected before n8n 2.40.0 doesn't have it, so **Delete** and **Undo Delete** fail with a 403 error until you reconnect the credential. If the credential uses **Custom Scopes**, add the scope to **Enabled Scopes** before you reconnect.
+删除和恢复频道消息需要 `ChannelMessage.ReadWrite` scope，**Teams OAuth2** 凭据自 n8n 2.40.0 起默认会请求它。在 n8n 2.40.0 之前连接的凭据没有该 scope，因此 **Delete** 和 **Undo Delete** 会报 403 错误，直到你重新连接凭据。如果凭据使用 **Custom Scopes**，请在重新连接前把该 scope 加到 **Enabled Scopes**。
 
-`ChannelMessage.ReadWrite` needs admin consent. If you aren't a Microsoft Entra administrator, ask one to grant admin consent for the app's new permissions first, for example by reconnecting the credential themselves and selecting **Consent on behalf of your organization**. If you reconnect without that consent, Microsoft stops at **Approval required** and the credential is left without a token, so every operation fails, not only the delete.
+`ChannelMessage.ReadWrite` 需要管理员同意。如果你不是 Microsoft Entra 管理员，请先请管理员为应用的新权限授予管理员同意，例如由管理员亲自重新连接凭据并选择 **Consent on behalf of your organization**。如果没有该同意就重新连接，Microsoft 会停在 **Approval required**，凭据拿不到 token，导致所有操作（不只是删除）都失败。
 
-Chat messages use the `Chat.ReadWrite` scope, which the credential already includes. With the **Microsoft OAuth2 (Graph)** credential, add the scopes yourself.
+聊天消息使用 `Chat.ReadWrite` scope，凭据已包含。使用 **Microsoft OAuth2 (Graph)** 凭据时请自行添加。
 
-The **Delete** and **Undo Delete** operations aren't available with the **Service Principal (App-Only)** credential, because Microsoft Graph offers them only for a signed-in user. Refer to [Service Principal credential support](#service-principal-credential-support).
+**Delete** 和 **Undo Delete** 操作不适用于 **Service Principal (App-Only)** 凭据，因为 Microsoft Graph 只为已登录用户提供它们。参见 [Service Principal 凭据支持](#service-principal-凭据支持)。
 
-## Chats and chat members
+## 聊天与聊天成员
 
-The Chat resource (available from n8n 2.41.0) works with the signed-in user's chats. **Get Many** lists them, **Get** returns one chat that you pick from the list or give by ID, and **Create** starts a new one. A chat ID starts with `19:`. You find it after `conversations/` in the address bar of the Teams web app, or in the `id` field of a Chat **Get Many** result. n8n adds you to a new chat automatically, so list only the other people under **Other Participants**. **Chat Type** sets what you create:
+Chat 资源（自 n8n 2.41.0 起可用）操作的是已登录用户的聊天。**Get Many** 列出它们，**Get** 返回你从列表中挑选或按 ID 给出的单个聊天，**Create** 开启新聊天。聊天 ID 以 `19:` 开头。你可以在 Teams Web 应用的地址栏中 `conversations/` 之后找到它，或在 Chat **Get Many** 结果的 `id` 字段中找到。n8n 会自动把你加入新聊天，所以 **Other Participants** 下只需列出其他人。**Chat Type** 决定你创建的聊天类型：
 
-* **One-on-One**: a chat between you and one other person. If you already have a chat with that person, Microsoft Teams returns the existing chat instead of creating a new one.
-* **Group**: a chat with one or more other people. You can give it a **Topic**, and add or remove members later with the Chat Member operations.
+* **One-on-One**：你和另一个人之间的聊天。如果你已经和对方有聊天，Microsoft Teams 会返回现有聊天而不是创建新的。
+* **Group**：与一个或多个其他人的聊天。可以给它一个 **Topic**，之后用 Chat Member 操作添加或移除成员。
 
-For each participant, pick the user from the list or enter their user principal name or object ID. Set **Role** to **Guest** for a guest account in your tenant, because Microsoft Teams rejects a guest as an owner. For a person from another organization, enter their object ID and their organization's **Tenant ID**.
+对每个参与者，从列表中选择用户，或输入其用户主体名或对象 ID。租户中的来宾账户请把 **Role** 设为 **Guest**，因为 Microsoft Teams 不接受来宾作为所有者。对于来自其他组织的人，请输入其对象 ID 及其组织的 **Tenant ID**。
 
-The Chat Member **Remove** operation takes the member's membership ID, not their user ID. Pick the member from the list, or use the `id` field from a Chat Member **Get Many** result. Microsoft Teams refuses to remove a member from a one-on-one chat, and refuses to remove the last owner of a group chat.
+Chat Member 的 **Remove** 操作需要成员的成员身份 ID（membership ID），而不是其用户 ID。从列表中选择该成员，或使用 Chat Member **Get Many** 结果中的 `id` 字段。Microsoft Teams 拒绝从一对一聊天中移除成员，也拒绝移除群聊的最后一名所有者。
 
-The Chat and Chat Member resources aren't available with the **Service Principal (App-Only)** credential. Refer to [Service Principal credential support](#service-principal-credential-support).
+Chat 和 Chat Member 资源不适用于 **Service Principal (App-Only)** 凭据。参见 [Service Principal 凭据支持](#service-principal-凭据支持)。
 
-## Service Principal credential support
+## Service Principal 凭据支持
 
-The **Service Principal (App-Only)** credential has no signed-in user, so the Microsoft Teams node can't run operations that act as one. The list below states what's available for each resource. For the unavailable resources and operations, the node hides their fields and shows a notice when you select this credential. A workflow that still uses one of them fails with an error before the node sends any request.
+**Service Principal (App-Only)** 凭据没有已登录用户，因此 Microsoft Teams 节点无法运行为用户身份执行的操作。下面的列表说明了每个资源可用的内容。对于不可用的资源和操作，选择此凭据时节点会隐藏其字段并显示提示。工作流如果仍使用其中之一，节点会在发出任何请求之前报错。
 
-* **Activity Notification**: Send. It needs the `TeamsActivity.Send` application permission and a companion Teams app installed for the recipient. Refer to [Send an activity notification](#send-an-activity-notification).
-* **Channel**: all operations.
-* **Channel Message**: Get, Get Many, and Get Many Replies. Create and Reply aren't available, because app-only Microsoft Graph only supports migration import for channel messages. Delete and Undo Delete aren't available either, because Microsoft Graph offers them only for a signed-in user. Use an OAuth2 credential for these four operations.
-* **Chat**: not available. App-only Microsoft Graph has no signed-in user whose chats it could list, get, or create.
-* **Chat Member**: not available. The node's chat picker lists the signed-in user's chats, which app-only access can't do, so the node blocks the whole resource, including chats given by ID.
-* **Chat Message**: not available. The node sends and reads chat messages as the signed-in user.
-* **Online Meeting**: all operations, run on behalf of the user you select in the **Organizer** field, which the node shows when you select this credential. Pick the organizer from the list, or enter their user principal name or object ID. The app registration needs the `OnlineMeetings.ReadWrite.All` application permission (`OnlineMeetings.Read.All` is enough for Get), `User.Read.All` to pick the organizer from the list or by user principal name, and a Microsoft Teams application access policy that lets the app act on the organizer's meetings. Without the policy, the operations fail with a 403 error. Refer to [Allow app-only online meetings](/integrations/builtin/credentials/microsoftentraserviceprincipal/#allow-app-only-online-meetings) for the setup.
-* **Task**: all operations. Get Many always lists the tasks of a plan: the node hides the **Tasks For** option, so **Group Member** isn't available. The node also hides the **Team** picker, and the **Plan**, **Bucket**, and **Assigned To** fields accept an ID only.
+* **Activity Notification**：Send。需要 `TeamsActivity.Send` 应用程序权限，并且接收者要安装配套 Teams 应用。参见[发送活动通知](#send-an-activity-notification)。
+* **Channel**：所有操作。
+* **Channel Message**：Get、Get Many 和 Get Many Replies。Create 和 Reply 不可用，因为仅应用的 Microsoft Graph 对频道消息只支持迁移导入。Delete 和 Undo Delete 也不可用，因为 Microsoft Graph 只为已登录用户提供它们。这四个操作请使用 OAuth2 凭据。
+* **Chat**：不可用。仅应用的 Microsoft Graph 没有已登录用户，无法列出、获取或创建其聊天。
+* **Chat Member**：不可用。节点的聊天选择器列出的是已登录用户的聊天，仅应用访问做不到，因此节点屏蔽了整个资源，包括按 ID 给出的聊天。
+* **Chat Message**：不可用。节点以已登录用户身份发送和读取聊天消息。
+* **Online Meeting**：所有操作，代表你在 **Organizer** 字段中选择的用户执行——选择此凭据时节点会显示该字段。可从列表中选择组织者，或输入其用户主体名或对象 ID。应用注册需要 `OnlineMeetings.ReadWrite.All` 应用程序权限（Get 用 `OnlineMeetings.Read.All` 即可）、`User.Read.All`（用于从列表或按用户主体名选择组织者），以及一条允许应用操作组织者会议的 Microsoft Teams 应用程序访问策略。缺少该策略时操作会报 403 错误。设置方式参见 [Allow app-only online meetings](/integrations/builtin/credentials/microsoftentraserviceprincipal/#allow-app-only-online-meetings)。
+* **Task**：所有操作。Get Many 总是列出某个计划的任务：节点会隐藏 **Tasks For** 选项，因此 **Group Member** 不可用。节点还会隐藏 **Team** 选择器，**Plan**、**Bucket** 和 **Assigned To** 字段只接受 ID。
 
-Refer to [Microsoft Entra Service Principal credentials](/integrations/builtin/credentials/microsoftentraserviceprincipal/) for the application permissions each operation needs.
+每个操作所需的应用程序权限参见 [Microsoft Entra Service Principal 凭据](/integrations/builtin/credentials/microsoftentraserviceprincipal/)。
 
-## Send an activity notification
+## 发送活动通知 <a id="send-an-activity-notification"></a>
 
 :::note
-**Feature availability**
+**功能可用性**
 
-The Activity Notification resource is available from n8n 2.42.0.
+Activity Notification 资源自 n8n 2.42.0 起可用。
 :::
 
-The Activity Notification **Send** operation posts a notification to one user's activity feed, the **Activity** tab in Microsoft Teams. It doesn't send a chat or channel message, so it also works with the **Service Principal (App-Only)** credential, which can't send messages. Use it to ping a person from an unattended workflow, for example when an approval is due.
+Activity Notification 的 **Send** 操作会向某个用户的活动动态（activity feed，即 Microsoft Teams 中的 **Activity** 标签页）发布通知。它不发送聊天或频道消息，因此也适用于无法发消息的 **Service Principal (App-Only)** 凭据。可以在无人值守的工作流中用它提醒某人，例如审批到期时。
 
-Microsoft Teams only shows the notification if the recipient has a companion Teams app that names your credential's client ID. Without it, Microsoft Graph rejects the request with an HTTP 403 error. An administrator sets the app up once per tenant, then installs it for each recipient. Refer to [Set up the companion Teams app](#set-up-the-companion-teams-app).
+只有当接收者安装了指明你凭据 client ID 的配套 Teams 应用时，Microsoft Teams 才会显示该通知。否则 Microsoft Graph 会以 HTTP 403 错误拒绝请求。管理员需要为每个租户设置一次应用，然后为每个接收者安装。参见[设置配套 Teams 应用](#设置配套-teams-应用)。
 
-### Fields
+### 字段
 
-| Field                 | Description                                                                                                                                                                                                                                                                               |
+| 字段                  | 说明                                                                                                                                                                                                                                                                            |
 | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Recipient**         | The user who gets the notification. **From List** searches your Microsoft Entra directory. **By ID** takes the user's object ID or user principal name (UPN), such as `jacob@contoso.com`. Give a guest user by their object ID: a guest's UPN contains `#EXT#`, which the field rejects. |
-| **Headline**          | The bold first line of the notification. Keep it short so it fits on one line.                                                                                                                                                                                                            |
-| **Preview Text**      | The second line. Teams shows the first 150 characters.                                                                                                                                                                                                                                    |
-| **Topic**             | The third line, in grey. Name the item the notification is about, for example the workflow or the order.                                                                                                                                                                                  |
-| **Topic Link**        | The Microsoft Teams link that opens when the user selects the notification. It must be an `https` link on a Microsoft Teams domain, such as `https://teams.microsoft.com/l/chat/0/0?users=someone@contoso.com`. Refer to [Topic Link](#topic-link).                                       |
-| **Chain ID** (option) | A number that links related notifications. A new notification with the same Chain ID replaces the earlier one in the activity feed. Leave it at `0` to send the notification without a chain.                                                                                             |
+| **Recipient**         | 接收通知的用户。**From List** 搜索你的 Microsoft Entra 目录。**By ID** 接受用户的对象 ID 或用户主体名（UPN），例如 `jacob@contoso.com`。来宾用户请用对象 ID：来宾的 UPN 包含 `#EXT#`，此字段不接受。 |
+| **Headline**          | 通知的加粗首行。请保持简短，能放在一行内。                                                                                                                                                                                                            |
+| **Preview Text**      | 第二行。Teams 只显示前 150 个字符。                                                                                                                                                                                                                                    |
+| **Topic**             | 第三行，灰色。写明通知针对的事项，例如工作流或订单。                                                                                                                                                                                  |
+| **Topic Link**        | 用户选择通知时打开的 Microsoft Teams 链接。必须是 Microsoft Teams 域名上的 `https` 链接，例如 `https://teams.microsoft.com/l/chat/0/0?users=someone@contoso.com`。参见 [Topic Link](#topic-link)。                                       |
+| **Chain ID**（选项）  | 用于关联相关通知的编号。带有相同 Chain ID 的新通知会替换活动动态中较早的那条。保持为 `0` 则发送不带链条的通知。                                                                                             |
 
-The node calls Microsoft Graph's [`sendActivityNotification`](https://learn.microsoft.com/en-us/graph/api/userteamwork-sendactivitynotification?view=graph-rest-1.0) for the user with the `systemDefault` activity type. On success it returns `{ "success": true }`. Team and chat recipients, and custom activity types, aren't supported.
+节点会以 `systemDefault` 活动类型为该用户调用 Microsoft Graph 的 [`sendActivityNotification`](https://learn.microsoft.com/en-us/graph/api/userteamwork-sendactivitynotification?view=graph-rest-1.0)。成功时返回 `{ "success": true }`。不支持团队和聊天接收者，也不支持自定义活动类型。
 
-### Set up the companion Teams app
+### 设置配套 Teams 应用
 
-Complete these steps once per tenant. A Microsoft Entra administrator grants the permission, and a Teams administrator publishes and installs the app.
+每个租户完成一次这些步骤。Microsoft Entra 管理员授予权限，Teams 管理员发布并安装应用。
 
-The companion app must name the client ID of the app registration your credential authenticates as. For the **Service Principal (App-Only)** credential, that's its **Application (Client) ID**. For a **Teams OAuth2** or **Microsoft OAuth2 (Graph)** credential, it's the **Client ID** of your own app registration. On n8n Cloud, the Teams OAuth2 credential can connect through an app registration that n8n manages, and that client ID isn't shown, so use a Service Principal credential or a credential with your own app registration instead.
+配套应用必须写明你凭据所用的应用注册的 client ID。对于 **Service Principal (App-Only)** 凭据，就是它的 **Application (Client) ID**。对于 **Teams OAuth2** 或 **Microsoft OAuth2 (Graph)** 凭据，则是你自己应用注册的 **Client ID**。在 n8n Cloud 上，Teams OAuth2 凭据可以通过 n8n 管理的应用注册连接，而那个 client ID 不会显示，因此请改用 Service Principal 凭据或使用你自己应用注册的凭据。
 
-#### Grant the Microsoft Graph permission
+#### 授予 Microsoft Graph 权限
 
-* **Service Principal (App-Only)**: in the [Microsoft Entra admin center](https://entra.microsoft.com/), open the app registration, select **API permissions** > **Add a permission** > **Microsoft Graph** > **Application permissions**, add `TeamsActivity.Send`, and grant admin consent. Refer to [Add application permissions](/integrations/builtin/credentials/microsoftentraserviceprincipal/#add-application-permissions). To pick the recipient **From List**, also add `User.Read.All`.
-* **Teams OAuth2**: the credential requests the delegated `TeamsActivity.Send` scope by default from n8n 2.42.0. If you connected the credential before n8n 2.42.0, reconnect it so it picks up the scope. If the credential uses **Custom Scopes**, add `TeamsActivity.Send` to **Enabled Scopes** first.
-* **Microsoft OAuth2 (Graph)**: add `TeamsActivity.Send` to the credential's **Scope** field and reconnect.
+* **Service Principal (App-Only)**：在 [Microsoft Entra 管理中心](https://entra.microsoft.com/)打开应用注册，选择 **API permissions** > **Add a permission** > **Microsoft Graph** > **Application permissions**，添加 `TeamsActivity.Send`，并授予管理员同意。参见 [Add application permissions](/integrations/builtin/credentials/microsoftentraserviceprincipal/#add-application-permissions)。要从列表中选择接收者，还需添加 `User.Read.All`。
+* **Teams OAuth2**：凭据自 n8n 2.42.0 起默认请求委托的 `TeamsActivity.Send` scope。如果你在 n8n 2.42.0 之前连接过凭据，请重新连接以获得该 scope。如果凭据使用 **Custom Scopes**，请先把 `TeamsActivity.Send` 加到 **Enabled Scopes**。
+* **Microsoft OAuth2 (Graph)**：把 `TeamsActivity.Send` 加到凭据的 **Scope** 字段并重新连接。
 
-#### Build the app package
+#### 构建应用包
 
-The package is a flat zip file of three files: `manifest.json`, a 192x192 PNG named `color.png`, and a 32x32 PNG named `outline.png`. The only part that matters to Microsoft Graph is `webApplicationInfo.id`, which must be your client ID. The app needs no bot, tab, or other capability.
+包是一个扁平的 zip 文件，包含三个文件：`manifest.json`、名为 `color.png` 的 192x192 PNG，以及名为 `outline.png` 的 32x32 PNG。对 Microsoft Graph 唯一重要的是 `webApplicationInfo.id`，它必须是你的 client ID。应用不需要 bot、标签页或其他能力。
 
 **manifest.json**
 
@@ -307,27 +307,27 @@ The package is a flat zip file of three files: `manifest.json`, a 192x192 PNG na
 ```
 
 
-Replace `<new-guid>` with a new GUID for the app, for example from `uuidgen`, and `<application-client-id>` with your client ID in both places. Then zip the three files without a folder:
+把 `<new-guid>` 替换为为该应用生成的新 GUID（例如来自 `uuidgen`），并把 `<application-client-id>` 在两处都替换为你的 client ID。然后把三个文件不带文件夹打成 zip：
 
 ```bash
 zip -j n8n-notifications.zip manifest.json color.png outline.png
 ```
 
-#### Publish the app to your organization's catalog
+#### 把应用发布到你组织的目录
 
-In the [Teams admin center](https://admin.teams.microsoft.com/), go to **Teams apps** > **Manage apps**, select **Actions** > **Upload new app**, and upload the zip file. Only an administrator can do this: app-only access can't publish to the catalog, which is why n8n can't set the app up for you.
+在 [Teams 管理中心](https://admin.teams.microsoft.com/)，进入 **Teams apps** > **Manage apps**，选择 **Actions** > **Upload new app**，上传 zip 文件。只有管理员能做这件事：应用级访问无法发布到目录，因此 n8n 无法替你完成应用设置。
 
-#### Install the app for each recipient
+#### 为每个接收者安装应用
 
-Install the app in the recipient's personal scope with Microsoft Graph. You can send the requests from [Graph Explorer](https://developer.microsoft.com/en-us/graph/graph-explorer): open **Modify permissions** and consent to `AppCatalog.Read.All` and `TeamsAppInstallation.ReadWriteForUser` before sending. Any tool that calls Microsoft Graph as your app registration works too, with the `TeamsAppInstallation.ReadWriteForUser.All` application permission.
+用 Microsoft Graph 把应用安装到接收者的个人作用域。你可以在 [Graph Explorer](https://developer.microsoft.com/en-us/graph/graph-explorer) 中发送这些请求：发送前打开 **Modify permissions** 并同意 `AppCatalog.Read.All` 和 `TeamsAppInstallation.ReadWriteForUser`。任何能以你的应用注册身份调用 Microsoft Graph 的工具也可以，但需要 `TeamsAppInstallation.ReadWriteForUser.All` 应用程序权限。
 
-First, look up the app's catalog ID. It differs from the `id` in the manifest, which Microsoft Graph calls `externalId`:
+先查询应用的目录 ID。它不同于 manifest 中的 `id`（Microsoft Graph 把后者称为 `externalId`）：
 
 ```http
 GET https://graph.microsoft.com/v1.0/appCatalogs/teamsApps?$filter=externalId eq '<manifest-id>'
 ```
 
-Then install the app for the recipient, using the `id` from the response as `<catalog-app-id>`:
+然后用响应中的 `id` 作为 `<catalog-app-id>`，为接收者安装应用：
 
 ```http
 POST https://graph.microsoft.com/v1.0/users/<user-id>/teamwork/installedApps
@@ -338,50 +338,49 @@ Content-Type: application/json
 }
 ```
 
-An HTTP 409 response means the app is already installed for that user. Repeat the install for every user who should receive notifications.
+HTTP 409 响应表示该用户已安装此应用。为每个应接收通知的用户重复安装。
 
-#### Allow time for the install to propagate
+#### 等待安装传播完成
 
-The install takes time to propagate. Until it does, Microsoft Graph keeps returning the "not installed" HTTP 403 error. In n8n's tests, the first notification went through about five minutes after the install. A 403 right after the install doesn't mean the install failed.
+安装需要时间传播。在传播完成之前，Microsoft Graph 会持续返回 "not installed" 的 HTTP 403 错误。根据 n8n 的测试，安装后大约五分钟第一条通知就发送成功。安装后立刻出现的 403 并不代表安装失败。
 
 ### Topic Link
 
-Teams opens the **Topic Link** when the user selects the notification. Microsoft Graph accepts only Microsoft Teams links, so the notification can't link to the n8n execution or to any other website. The node checks the link before it sends the request. Links on the Teams domains of the sovereign clouds, such as `teams.microsoft.us`, work too.
+用户选择通知时，Teams 会打开 **Topic Link**。Microsoft Graph 只接受 Microsoft Teams 链接，因此通知不能链接到 n8n 执行或其他任何网站。节点会在发送请求前检查链接。主权云（sovereign cloud）的 Teams 域名上的链接也可以，例如 `teams.microsoft.us`。
 
-The link must also open something real, or Teams shows an error when the user selects the notification. Use one of these:
+链接还必须指向真实存在的内容，否则用户选择通知时 Teams 会报错。可以使用以下之一：
 
-* A chat link such as `https://teams.microsoft.com/l/chat/0/0?users=someone@contoso.com`, which opens a chat with that person.
-* A channel, message, or meeting link that you copy from Teams, which opens that item.
+* 类似 `https://teams.microsoft.com/l/chat/0/0?users=someone@contoso.com` 的聊天链接，打开与该用户的聊天。
+* 从 Teams 复制的频道、消息或会议链接，打开对应内容。
 
-Refer to Microsoft's [deep links to Teams chats, channels, and messages](https://learn.microsoft.com/en-us/microsoftteams/platform/concepts/build-and-test/deep-link-teams) for the link formats.
+链接格式参见微软的 [Teams 聊天、频道和消息的 deep links](https://learn.microsoft.com/en-us/microsoftteams/platform/concepts/build-and-test/deep-link-teams)。
 
-### Common errors
+### 常见错误
 
-| Error                                                                           | Cause                                                                                                                                                                 | Fix                                                                                                                                                                                                                                     |
+| 错误                                                                            | 原因                                                                                                                                                                  | 解决方法                                                                                                                                                                                                                                |
 | ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `The companion Teams app is not installed for this recipient`                   | Microsoft Graph returned HTTP 403. The recipient has no installed app that names your client ID under `webApplicationInfo.id`, or the install hasn't propagated yet.  | Complete [Set up the companion Teams app](#set-up-the-companion-teams-app). Check that `webApplicationInfo.id` matches the credential's client ID. A bot app with the same ID doesn't count. Allow about five minutes after installing. |
-| `The app registration is missing the TeamsActivity.Send application permission` | Microsoft Graph returned HTTP 403 to a Service Principal credential. The app registration lacks the `TeamsActivity.Send` application permission or its admin consent. | Add the permission and grant admin consent. As an alternative, add the `TeamsActivity.Send.User` resource-specific permission to the companion app's manifest and install the updated app for the recipient.                            |
-| `The credential is missing the TeamsActivity.Send permission`                   | Microsoft Graph returned HTTP 403 to an OAuth2 credential. The token lacks the delegated `TeamsActivity.Send` scope.                                                  | Reconnect the credential. With **Custom Scopes**, add the scope to **Enabled Scopes** first. On a **Microsoft OAuth2 (Graph)** credential, add it to **Scope**.                                                                         |
-| `The Topic Link is required`, `The Topic Link must be a Microsoft Teams link`   | The node checked the link before sending. It's empty, not `https`, or not on a Microsoft Teams domain.                                                                | Enter a Teams deep link. Refer to [Topic Link](#topic-link).                                                                                                                                                                            |
-| `The recipient was not found`                                                   | Microsoft Graph returned HTTP 404 for the user ID or UPN.                                                                                                             | Check the value, or pick the user **From List**. Give guest users by object ID.                                                                                                                                                         |
+| `The companion Teams app is not installed for this recipient`                   | Microsoft Graph 返回 HTTP 403。接收者没有安装在 `webApplicationInfo.id` 中指明你 client ID 的应用，或安装尚未传播完成。  | 完成[设置配套 Teams 应用](#设置配套-teams-应用)。检查 `webApplicationInfo.id` 是否与凭据的 client ID 一致。相同 ID 的 bot 应用不算数。安装后等待约五分钟。 |
+| `The app registration is missing the TeamsActivity.Send application permission` | Microsoft Graph 对 Service Principal 凭据返回 HTTP 403。应用注册缺少 `TeamsActivity.Send` 应用程序权限或其管理员同意。 | 添加权限并授予管理员同意。或者，把 `TeamsActivity.Send.User` 资源特定权限加到配套应用的 manifest 中，并为接收者安装更新后的应用。                            |
+| `The credential is missing the TeamsActivity.Send permission`                   | Microsoft Graph 对 OAuth2 凭据返回 HTTP 403。token 缺少委托的 `TeamsActivity.Send` scope。                                                  | 重新连接凭据。使用 **Custom Scopes** 时，先把该 scope 加到 **Enabled Scopes**。对于 **Microsoft OAuth2 (Graph)** 凭据，把它加到 **Scope**。                                                                         |
+| `The Topic Link is required`, `The Topic Link must be a Microsoft Teams link`   | 节点在发送前检查了链接。链接为空、不是 `https`，或不在 Microsoft Teams 域名上。                                                                | 输入 Teams deep link。参见 [Topic Link](#topic-link)。                                                                                                                                                                            |
+| `The recipient was not found`                                                   | Microsoft Graph 对该用户 ID 或 UPN 返回 HTTP 404。                                                                                                             | 检查该值，或用 **From List** 选择用户。来宾用户请用对象 ID。                                                                                                                                                         |
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Microsoft Teams node documentation integration templates](https://n8n.io/integrations/microsoft-teams) or [search all templates](https://n8n.io/workflows/)
+[浏览 Microsoft Teams 节点的集成模板](https://n8n.io/integrations/microsoft-teams)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Microsoft Teams' API documentation](https://learn.microsoft.com/en-us/graph/api/overview?view=graph-rest-1.0) for more information about the service.
+更多关于该服务的信息，参见 [Microsoft Teams 的 API 文档](https://learn.microsoft.com/en-us/graph/api/overview?view=graph-rest-1.0)。
 
-### What to do if your operation isn't supported <a id="what-to-do-if-your-operation-isnt-supported"></a>
+### 节点不支持你要用的操作时怎么办 <a id="what-to-do-if-your-operation-isnt-supported"></a>
 
-If this node doesn't support the operation you want to do, you can use the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to call the service's API.
+如果该节点不支持你要做的操作，可以用 [HTTP Request 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)调用该服务的 API。
 
-You can use the credential you created for this service in the HTTP Request node:
+你可以在 HTTP Request 节点中使用为该服务创建的凭据：
 
-1. In the HTTP Request node, select **Authentication** > **Predefined Credential Type**.
-2. Select the service you want to connect to.
-3. Select your credential.
+1. 在 HTTP Request 节点中选择 **Authentication** > **Predefined Credential Type**。
+2. 选择你要连接的服务。
+3. 选择你的凭据。
 
-Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) for more information.
-
+更多信息参见 [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/)。

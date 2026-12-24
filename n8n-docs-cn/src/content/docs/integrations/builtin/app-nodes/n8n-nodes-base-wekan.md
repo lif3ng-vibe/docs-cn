@@ -3,19 +3,19 @@ title: "Wekan"
 ---
 
 
-Learn how to use the Wekan node in n8n. Follow technical documentation to integrate Wekan node into your workflows.
+了解如何在 n8n 中使用 Wekan 节点。参考技术文档，把 Wekan 节点集成到你的工作流中。
 
-Use the Wekan node to automate work in Wekan, and integrate Wekan with other applications. n8n has built-in support for a wide range of Wekan features, including creating, updating, deleting, and getting boards and cards.
+用 Wekan 节点自动化 Wekan 中的工作，并把 Wekan 与其他应用集成。n8n 内置支持广泛的 Wekan 功能，包括创建、更新、删除和获取看板与卡片。
 
-On this page, you'll find a list of operations the Wekan node supports and links to more resources.
+本页列出 Wekan 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [Wekan credentials](/integrations/builtin/credentials/wekan/) for guidance on setting up authentication.
+身份验证的设置指引参见 [Wekan 凭据](/integrations/builtin/credentials/wekan/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Board
   * Create a new board
@@ -48,23 +48,22 @@ Refer to [Wekan credentials](/integrations/builtin/credentials/wekan/) for guida
   * Get the data of a list
   * Get all board lists
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Wekan node documentation integration templates](https://n8n.io/integrations/wekan) or [search all templates](https://n8n.io/workflows/)
+[浏览 Wekan 节点的集成模板](https://n8n.io/integrations/wekan)或[搜索全部模板](https://n8n.io/workflows/)
 
-### What to do if your operation isn't supported <a id="what-to-do-if-your-operation-isnt-supported"></a>
+### 操作不受支持时怎么办 <a id="what-to-do-if-your-operation-isnt-supported"></a>
 
-If this node doesn't support the operation you want to do, you can use the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to call the service's API.
+如果此节点不支持你想执行的操作，可以使用 [HTTP Request 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)调用该服务的 API。
 
-You can use the credential you created for this service in the HTTP Request node:
+你可以在 HTTP Request 节点中使用为该服务创建的凭据：
 
-1. In the HTTP Request node, select **Authentication** > **Predefined Credential Type**.
-2. Select the service you want to connect to.
-3. Select your credential.
+1. 在 HTTP Request 节点中，选择 **Authentication** > **Predefined Credential Type**。
+2. 选择你要连接的服务。
+3. 选择你的凭据。
 
-Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) for more information.
+更多信息参见[自定义 API 操作](/integrations/builtin/custom-api-actions-for-existing-nodes/)。
 
-## Load all the parameters for the node <a id="load-all-the-parameters-for-the-node"></a>
+## 加载节点的全部参数 <a id="load-all-the-parameters-for-the-node"></a>
 
-To load all the parameters, for example, Author ID, you need to give admin permissions to the user. Refer to the [Wekan documentation](https://github.com/wekan/wekan/wiki/Features#members-click-member-initials-or-avatar--permissions-adminnormalcomment-only) to learn how to change permissions.
-
+要加载全部参数（例如 Author ID），你需要给该用户授予管理员权限。如何修改权限参见 [Wekan 文档](https://github.com/wekan/wekan/wiki/Features#members-click-member-initials-or-avatar--permissions-adminnormalcomment-only)。

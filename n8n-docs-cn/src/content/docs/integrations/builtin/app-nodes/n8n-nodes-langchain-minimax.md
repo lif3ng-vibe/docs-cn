@@ -3,131 +3,130 @@ title: "MiniMax"
 ---
 
 
-The MiniMax node lets you interact with MiniMax AI models from n8n. This documentation explains how to integrate MiniMax into your n8n workflows to generate images, produce speech from text, generate
+MiniMax 节点让你可以在 n8n 中与 MiniMax AI 模型交互。本文档说明如何把 MiniMax 集成到你的 n8n 工作流中，以生成图像、从文本合成语音、生成
 
 :::note
-On n8n Cloud, you can use the MiniMax node with [Gateway credits](/deploy/use-n8n-cloud/gateway-credits/) instead of your own MiniMax API key. Select **Use Gateway credits** in the node's credential field to run the node without a MiniMax account.
+在 n8n Cloud 上，你可以使用[网关额度](/deploy/use-n8n-cloud/gateway-credits/)来运行 MiniMax 节点，而不必使用自己的 MiniMax API key。在节点的凭据字段中选择 **Use Gateway credits**，即可在没有 MiniMax 账户的情况下运行该节点。
 :::
 
-The MiniMax node connects n8n workflows to MiniMax AI models. Use it to generate images from text prompts, synthesize speech, create videos from text or images, and send messages to MiniMax language models.
+MiniMax 节点把 n8n 工作流连接到 MiniMax AI 模型。用它根据文本提示词生成图像、合成语音、根据文本或图像创建视频，以及向 MiniMax 语言模型发送消息。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [MiniMax credentials documentation](/integrations/builtin/credentials/minimax/) for authentication information for this node.
+本节点的身份验证信息参见 [MiniMax 凭据文档](/integrations/builtin/credentials/minimax/)。
 :::
 
-## Resources and operations <a id="resources-and-operations"></a>
+## 资源与操作 <a id="resources-and-operations"></a>
 
-* **Audio**: Convert text to speech using MiniMax speech synthesis models.
-* **Image**: Generate images from a text prompt.
-* **Text**: Send messages to a MiniMax language model and receive responses.
-* **Video**: Generate videos from a text prompt or a first-frame image.
+* **Audio**：使用 MiniMax 语音合成模型把文本转换为语音。
+* **Image**：根据文本提示词生成图像。
+* **Text**：向 MiniMax 语言模型发送消息并接收响应。
+* **Video**：根据文本提示词或首帧图像生成视频。
 
-### Text to speech <a id="text-to-speech"></a>
+### 文本转语音 <a id="text-to-speech"></a>
 
-Convert text to speech using a MiniMax speech synthesis model.
+使用 MiniMax 语音合成模型把文本转换为语音。
 
-**Parameters**
+**参数**
 
-* **Model** (type: options, field: `modelId`): The speech synthesis model to use. Default: `speech-2.8-hd`
-* **Text** (type: string, field: `text`): The text to convert to speech. Maximum 10,000 characters. Required.
-* **Voice ID** (type: string, field: `voiceId`): The voice to use for synthesis. Browse available voices in the [MiniMax documentation](https://platform.minimax.io/docs/faq/system-voice-id). Default: `English_Graceful_Lady`. Required.
-* **Download Audio** (type: boolean, field: `downloadAudio`): Whether to download the generated audio as binary data. When disabled, the node returns only the audio URL. Default: `true`
+* **Model**（type: options, field: `modelId`）：要使用的语音合成模型。默认：`speech-2.8-hd`
+* **Text**（type: string, field: `text`）：要转换为语音的文本。最多 10,000 个字符。必填。
+* **Voice ID**（type: string, field: `voiceId`）：用于合成的音色。可用音色请在 [MiniMax 文档](https://platform.minimax.io/docs/faq/system-voice-id)中浏览。默认：`English_Graceful_Lady`。必填。
+* **Download Audio**（type: boolean, field: `downloadAudio`）：是否把生成的音频下载为二进制数据。关闭时，节点只返回音频 URL。默认：`true`
 
-**Options**
+**选项**
 
-* **Audio Format** (type: options, field: `audioFormat`): Output audio format. Options: MP3, PCM, FLAC, WAV. The node supports WAV in non-streaming mode only. Default: `mp3`
-* **Emotion** (type: options, field: `emotion`): Emotion to apply to the synthesized speech. The model automatically selects the most natural emotion. Default: `calm`
-* **Language Boost** (type: options, field: `languageBoost`): Enhance recognition accuracy for a specific language. Default: `auto`
-* **Pitch** (type: number, field: `pitch`): Pitch adjustment for the speech, from –12 to 12. `0` keeps the original pitch. Default: `0`
-* **Speed** (type: number, field: `speed`): Speech speed from 0.5 to 2. Higher values produce faster speech. Default: `1`
-* **Volume** (type: number, field: `volume`): Speech volume from 0.1 to 10. Higher values produce louder speech. Default: `1`
+* **Audio Format**（type: options, field: `audioFormat`）：输出音频格式。选项：MP3、PCM、FLAC、WAV。节点仅在非流式模式下支持 WAV。默认：`mp3`
+* **Emotion**（type: options, field: `emotion`）：应用于合成语音的情感。模型会自动选择最自然的情感。默认：`calm`
+* **Language Boost**（type: options, field: `languageBoost`）：提升特定语言的识别准确率。默认：`auto`
+* **Pitch**（type: number, field: `pitch`）：语音的音高调整，范围 –12 到 12。`0` 保持原始音高。默认：`0`
+* **Speed**（type: number, field: `speed`）：语速，范围 0.5 到 2。值越大语速越快。默认：`1`
+* **Volume**（type: number, field: `volume`）：音量，范围 0.1 到 10。值越大声音越响。默认：`1`
 
-### Generate an image <a id="generate-an-image"></a>
+### 生成图像 <a id="generate-an-image"></a>
 
-Create an image from a text prompt using a MiniMax image generation model.
+使用 MiniMax 图像生成模型根据文本提示词创建图像。
 
-**Parameters**
+**参数**
 
-* **Model** (type: options, field: `modelId`): The image generation model to use. Default: `image-01`
-* **Prompt** (type: string, field: `prompt`): Text description of the image to generate. Maximum 1500 characters. Required.
-* **Aspect Ratio** (type: options, field: `aspectRatio`): The aspect ratio of the generated image. Options include 1:1, 16:9, 9:16, 4:3, 3:4, 3:2, 2:3, and 21:9. Default: `1:1`
-* **Number of Images** (type: number, field: `numberOfImages`): Number of images to generate per request, from one to nine. Default: `1`
-* **Download Image** (type: boolean, field: `downloadImage`): Whether to download the generated image as binary data. When disabled, the node returns only the image URL. Default: `true`
+* **Model**（type: options, field: `modelId`）：要使用的图像生成模型。默认：`image-01`
+* **Prompt**（type: string, field: `prompt`）：要生成图像的文本描述。最多 1500 个字符。必填。
+* **Aspect Ratio**（type: options, field: `aspectRatio`）：生成图像的宽高比。选项包括 1:1、16:9、9:16、4:3、3:4、3:2、2:3 和 21:9。默认：`1:1`
+* **Number of Images**（type: number, field: `numberOfImages`）：每次请求生成的图像数量，范围 1 到 9。默认：`1`
+* **Download Image**（type: boolean, field: `downloadImage`）：是否把生成的图像下载为二进制数据。关闭时，节点只返回图像 URL。默认：`true`
 
-**Options**
+**选项**
 
-* **Prompt Optimizer** (type: boolean, field: `promptOptimizer`): Whether to automatically optimize the prompt for better results. Default: `false`
-* **Seed** (type: number, field: `seed`): Random seed for reproducible outputs. Using the same seed with the same parameters produces the same image. Default: `0`
+* **Prompt Optimizer**（type: boolean, field: `promptOptimizer`）：是否自动优化提示词以获得更好的效果。默认：`false`
+* **Seed**（type: number, field: `seed`）：用于可复现输出的随机种子。相同参数使用相同种子会生成相同的图像。默认：`0`
 
-### Message a model <a id="message-a-model"></a>
+### 与模型对话 <a id="message-a-model"></a>
 
-Send one or more messages to a MiniMax language model and receive its response.
+向 MiniMax 语言模型发送一条或多条消息，并接收其响应。
 
-**Parameters**
+**参数**
 
-* **Model** (type: options, field: `modelId`): The language model to use. Default: `MiniMax-M2.7`
-* **Messages** (type: fixedCollection, field: `messages`): One or more messages forming the conversation. Each message has:
-  * **Prompt** (type: string, field: `content`): The text content of the message.
-  * **Role** (type: options, field: `role`): The role of the message sender. Use `user` to send a message and receive a response, or `assistant` to set the model's tone or persona.
-* **Simplify Output** (type: boolean, field: `simplify`): When enabled, the node returns a simplified response rather than the full raw API output. Default: `true`
+* **Model**（type: options, field: `modelId`）：要使用的语言模型。默认：`MiniMax-M2.7`
+* **Messages**（type: fixedCollection, field: `messages`）：构成对话的一条或多条消息。每条消息包含：
+  * **Prompt**（type: string, field: `content`）：消息的文本内容。
+  * **Role**（type: options, field: `role`）：消息发送者的角色。用 `user` 发送消息并接收响应，或用 `assistant` 设定模型的语气或人设。
+* **Simplify Output**（type: boolean, field: `simplify`）：开启时，节点返回简化版的响应，而不是完整的原始 API 输出。默认：`true`
 
-**Options**
+**选项**
 
-* **Hide Thinking** (type: boolean, field: `hideThinking`): Strip chain-of-thought reasoning from the response, returning only the final answer. Default: `true`
-* **Maximum Number of Tokens** (type: number, field: `maxTokens`): Maximum number of tokens to generate. Default: `1024`
-* **Max Tool Calls Iterations** (type: number, field: `maxToolsIterations`): Maximum number of tool-iteration cycles the model runs before stopping. One iteration can include multiple tool calls. Set to `0` for no limit. Default: `15`
-* **Output Randomness (Temperature)** (type: number, field: `temperature`): Controls the randomness of the output. Lower values make the output more deterministic and repetitive. Range: 0–1. Default: `0.7`
-* **Output Randomness (Top P)** (type: number, field: `topP`): Maximum cumulative probability of tokens to consider when sampling. Range: 0–1. Default: `0.95`
-* **System Message** (type: string, field: `system`): A system-level instruction that guides the model's behavior and tone.
+* **Hide Thinking**（type: boolean, field: `hideThinking`）：从响应中剥离思维链推理，只返回最终答案。默认：`true`
+* **Maximum Number of Tokens**（type: number, field: `maxTokens`）：生成的最大 token 数。默认：`1024`
+* **Max Tool Calls Iterations**（type: number, field: `maxToolsIterations`）：模型停止前运行的工具迭代轮数上限。一轮迭代可以包含多次工具调用。设为 `0` 表示不限制。默认：`15`
+* **Output Randomness (Temperature)**（type: number, field: `temperature`）：控制输出的随机性。值越低，输出越确定、越容易重复。范围：0–1。默认：`0.7`
+* **Output Randomness (Top P)**（type: number, field: `topP`）：采样时考虑的 token 的最大累计概率。范围：0–1。默认：`0.95`
+* **System Message**（type: string, field: `system`）：引导模型行为和语气的系统级指令。
 
-### Generate video from text <a id="generate-video-from-text"></a>
+### 从文本生成视频 <a id="generate-video-from-text"></a>
 
-Generate a video from a text prompt using a MiniMax video generation model.
+使用 MiniMax 视频生成模型根据文本提示词生成视频。
 
-**Parameters**
+**参数**
 
-* **Model** (type: options, field: `modelId`): The video generation model to use. Default: `MiniMax-Hailuo-2.3`
-* **Prompt** (type: string, field: `prompt`): Text description of the video. Maximum 2000 characters. You can control camera movements using `[command]` syntax, for example `[Push in]` or `[Pan left]`. Required.
-* **Duration (Seconds)** (type: options, field: `duration`): Duration of the generated video. Options: 6 seconds or 10 seconds. Default: `6`
-* **Resolution** (type: options, field: `resolution`): Resolution of the generated video. Available options depend on the model. Options: 720P, 768P, 1080P. Default: `768P`
-* **Download Video** (type: boolean, field: `downloadVideo`): Whether to download the generated video as binary data. When disabled, the node returns only the video URL. Default: `true`
+* **Model**（type: options, field: `modelId`）：要使用的视频生成模型。默认：`MiniMax-Hailuo-2.3`
+* **Prompt**（type: string, field: `prompt`）：视频的文本描述。最多 2000 个字符。你可以使用 `[command]` 语法控制镜头运动，例如 `[Push in]` 或 `[Pan left]`。必填。
+* **Duration (Seconds)**（type: options, field: `duration`）：生成视频的时长。选项：6 秒或 10 秒。默认：`6`
+* **Resolution**（type: options, field: `resolution`）：生成视频的分辨率。可用选项取决于模型。选项：720P、768P、1080P。默认：`768P`
+* **Download Video**（type: boolean, field: `downloadVideo`）：是否把生成的视频下载为二进制数据。关闭时，节点只返回视频 URL。默认：`true`
 
-**Options**
+**选项**
 
-* **Prompt Optimizer** (type: boolean, field: `promptOptimizer`): Whether to automatically optimize the prompt for better results. Default: `true`
+* **Prompt Optimizer**（type: boolean, field: `promptOptimizer`）：是否自动优化提示词以获得更好的效果。默认：`true`
 
-### Generate video from image <a id="generate-video-from-image"></a>
+### 从图像生成视频 <a id="generate-video-from-image"></a>
 
-Generate a video using an image as the first frame.
+使用一张图像作为首帧来生成视频。
 
-**Parameters**
+**参数**
 
-* **Model** (type: options, field: `modelId`): The video generation model to use. Default: `MiniMax-Hailuo-2.3`
-* **Image Input Type** (type: options, field: `imageInputType`): How to provide the first frame image. Options: URL or Binary File. Default: `url`
-* **Image URL** (type: string, field: `imageUrl`): Public URL of the first frame image. Supports JPG, JPEG, PNG, and WebP files up to 20MB. Displayed when **Image Input Type** is `URL`. Required.
-* **Input Data Field Name** (type: string, field: `binaryPropertyName`): The name of the input field containing the binary image data. Displayed when **Image Input Type** is `Binary File`. Default: `data`. Required.
-* **Prompt** (type: string, field: `prompt`): Optional text description of the video. Maximum 2000 characters. You can control camera movements using `[command]` syntax, for example `[Zoom in]`.
-* **Duration (Seconds)** (type: options, field: `duration`): Duration of the generated video. Options: 6 seconds or 10 seconds. Default: `6`
-* **Resolution** (type: options, field: `resolution`): Resolution of the generated video. Available options depend on the model. Options: 512P, 720P, 768P, 1080P. Default: `768P`
-* **Download Video** (type: boolean, field: `downloadVideo`): Whether to download the generated video as binary data. When disabled, the node returns only the video URL. Default: `true`
+* **Model**（type: options, field: `modelId`）：要使用的视频生成模型。默认：`MiniMax-Hailuo-2.3`
+* **Image Input Type**（type: options, field: `imageInputType`）：提供首帧图像的方式。选项：URL 或 Binary File。默认：`url`
+* **Image URL**（type: string, field: `imageUrl`）：首帧图像的公开 URL。支持最大 20MB 的 JPG、JPEG、PNG 和 WebP 文件。当 **Image Input Type** 为 `URL` 时显示。必填。
+* **Input Data Field Name**（type: string, field: `binaryPropertyName`）：包含二进制图像数据的输入字段名。当 **Image Input Type** 为 `Binary File` 时显示。默认：`data`。必填。
+* **Prompt**（type: string, field: `prompt`）：视频的可选文本描述。最多 2000 个字符。你可以使用 `[command]` 语法控制镜头运动，例如 `[Zoom in]`。
+* **Duration (Seconds)**（type: options, field: `duration`）：生成视频的时长。选项：6 秒或 10 秒。默认：`6`
+* **Resolution**（type: options, field: `resolution`）：生成视频的分辨率。可用选项取决于模型。选项：512P、720P、768P、1080P。默认：`768P`
+* **Download Video**（type: boolean, field: `downloadVideo`）：是否把生成的视频下载为二进制数据。关闭时，节点只返回视频 URL。默认：`true`
 
-**Options**
+**选项**
 
-* **Prompt Optimizer** (type: boolean, field: `promptOptimizer`): Whether to automatically optimize the prompt. Default: `true`
-* **Last Frame Image Input Type** (type: options, field: `lastFrameInputType`): Provide a last frame image to generate a first-and-last-frame video. MiniMax-Hailuo-2.3 and MiniMax-Hailuo-02 support this option only. Default: `none`
-  * **Last Frame Image URL** (type: string, field: `lastFrameImageUrl`): Public URL of the last frame image. Displayed when **Last Frame Image Input Type** is `URL`.
-  * **Last Frame Data Field Name** (type: string, field: `lastFrameBinaryPropertyName`): The binary field name containing the last frame image. Displayed when **Last Frame Image Input Type** is `Binary File`. Default: `lastFrame`
-* **Subject Reference Input Type** (type: options, field: `subjectReferenceInputType`): Provide a face photo to maintain facial consistency in the generated video. MiniMax-Hailuo-2.3 supports this option only. Default: `none`
-  * **Subject Reference Image URL** (type: string, field: `subjectReferenceImageUrl`): Public URL of the reference face image. Displayed when **Subject Reference Input Type** is `URL`.
-  * **Subject Reference Data Field Name** (type: string, field: `subjectReferenceBinaryPropertyName`): The binary field name containing the reference face image. Displayed when **Subject Reference Input Type** is `Binary File`. Default: `subjectReference`
+* **Prompt Optimizer**（type: boolean, field: `promptOptimizer`）：是否自动优化提示词。默认：`true`
+* **Last Frame Image Input Type**（type: options, field: `lastFrameInputType`）：提供尾帧图像，生成首尾帧视频。仅 MiniMax-Hailuo-2.3 和 MiniMax-Hailuo-02 支持此选项。默认：`none`
+  * **Last Frame Image URL**（type: string, field: `lastFrameImageUrl`）：尾帧图像的公开 URL。当 **Last Frame Image Input Type** 为 `URL` 时显示。
+  * **Last Frame Data Field Name**（type: string, field: `lastFrameBinaryPropertyName`）：包含尾帧图像的二进制字段名。当 **Last Frame Image Input Type** 为 `Binary File` 时显示。默认：`lastFrame`
+* **Subject Reference Input Type**（type: options, field: `subjectReferenceInputType`）：提供一张人脸照片，以在生成的视频中保持面部一致性。仅 MiniMax-Hailuo-2.3 支持此选项。默认：`none`
+  * **Subject Reference Image URL**（type: string, field: `subjectReferenceImageUrl`）：参考人脸图像的公开 URL。当 **Subject Reference Input Type** 为 `URL` 时显示。
+  * **Subject Reference Data Field Name**（type: string, field: `subjectReferenceBinaryPropertyName`）：包含参考人脸图像的二进制字段名。当 **Subject Reference Input Type** 为 `Binary File` 时显示。默认：`subjectReference`
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse MiniMax node documentation integration templates](https://n8n.io/integrations/minimax) or [search all templates](https://n8n.io/workflows/)
+[浏览 MiniMax 节点的集成模板](https://n8n.io/integrations/minimax)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to the [MiniMax documentation](https://platform.minimax.io/docs) for more information about the service.
-
+更多关于该服务的信息，参见 [MiniMax 文档](https://platform.minimax.io/docs)。

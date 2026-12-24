@@ -3,25 +3,25 @@ title: "Jira Software"
 ---
 
 
-Learn how to use the Jira Software node in n8n. Follow technical documentation to integrate Jira Software node into your workflows.
+了解如何在 n8n 中使用 Jira Software 节点。参考技术文档，把 Jira Software 节点集成到你的工作流中。
 
-Use the Jira Software node to automate work in Jira, and integrate Jira with other applications. n8n has built-in support for a wide range of Jira features, including creating, updating, deleting, and getting issues, and users.
+用 Jira Software 节点自动化 Jira 中的工作，并把 Jira 与其他应用集成。n8n 内置支持丰富的 Jira 功能，包括创建、更新、删除和获取事项（issue）和用户。
 
-On this page, you'll find a list of operations the Jira Software node supports and links to more resources.
+本页列出 Jira Software 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [Jira credentials](/integrations/builtin/credentials/jira/) for guidance on setting up authentication.
+身份验证的设置指引参见 [Jira 凭据](/integrations/builtin/credentials/jira/)。
 :::
 
 :::note
-**This node can be used as an AI tool**
+**此节点可用作 AI 工具**
 
-This node can be used to enhance the capabilities of an AI agent. When used in this way, many parameters can be set automatically, or with information directed by AI - find out more in the [AI tool parameters documentation](/build/integrate-ai/ai-examples/use-ai-for-parameters/).
+此节点可用于增强 AI 智能体的能力。以这种方式使用时，许多参数可以自动设置，或根据 AI 提供的信息设置——更多信息参见 [AI 工具参数文档](/build/integrate-ai/ai-examples/use-ai-for-parameters/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Issue
   * Get issue changelog
@@ -48,36 +48,35 @@ This node can be used to enhance the capabilities of an AI agent. When used in t
   * Delete a user.
   * Retrieve a user.
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Jira Software node documentation integration templates](https://n8n.io/integrations/jira-software) or [search all templates](https://n8n.io/workflows/)
+[浏览 Jira Software 节点的集成模板](https://n8n.io/integrations/jira-software)或[搜索全部模板](https://n8n.io/workflows/)
 
-### What to do if your operation isn't supported <a id="what-to-do-if-your-operation-isnt-supported"></a>
+### 如果所需操作不受支持 <a id="what-to-do-if-your-operation-isnt-supported"></a>
 
-If this node doesn't support the operation you want to do, you can use the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to call the service's API.
+如果此节点不支持你想执行的操作，可以使用 [HTTP Request 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)调用该服务的 API。
 
-You can use the credential you created for this service in the HTTP Request node:
+你可以在 HTTP Request 节点中使用为该服务创建的凭据：
 
-1. In the HTTP Request node, select **Authentication** > **Predefined Credential Type**.
-2. Select the service you want to connect to.
-3. Select your credential.
+1. 在 HTTP Request 节点中，选择 **Authentication** > **Predefined Credential Type**。
+2. 选择你要连接的服务。
+3. 选择你的凭据。
 
-Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) for more information.
+更多信息参见[自定义 API 操作](/integrations/builtin/custom-api-actions-for-existing-nodes/)。
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to the [official JQL documentation](https://www.atlassian.com/software/jira/guides/expand-jira/jql) about Jira Query Language (JQL) to learn more about it.
+更多关于 Jira Query Language（JQL）的内容，参见[官方 JQL 文档](https://www.atlassian.com/software/jira/guides/expand-jira/jql)。
 
-## Fetch issues for a specific project <a id="fetch-issues-for-a-specific-project"></a>
+## 获取特定项目的事项 <a id="fetch-issues-for-a-specific-project"></a>
 
-The **Get All** operation returns all the issues from Jira. To fetch issues for a particular project, you need to use Jira Query Language (JQL).
+**Get All** 操作会返回 Jira 中的所有事项。要获取特定项目的事项，需要使用 Jira Query Language（JQL）。
 
-For example, if you want to receive all the issues of a project named `n8n`, you'd do something like this:
+例如，如果你想接收名为 `n8n` 的项目的全部事项，可以这样做：
 
-* Select **Get All** from the **Operation** dropdown list.
-* Toggle **Return All** to true.
-* Select **Add Option** and select **JQL**.
-* Enter `project=n8n` in the **JQL** field.
+* 从 **Operation** 下拉列表中选择 **Get All**。
+* 把 **Return All** 切换为 true。
+* 选择 **Add Option**，然后选择 **JQL**。
+* 在 **JQL** 字段中输入 `project=n8n`。
 
-This query will fetch all the issues in the project named `n8n`. Enter the name of your project instead of `n8n` to fetch all the issues for your project.
-
+这条查询会获取名为 `n8n` 的项目中的全部事项。把 `n8n` 替换成你的项目名称，即可获取你的项目的全部事项。

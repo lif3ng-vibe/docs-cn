@@ -1,549 +1,549 @@
 ---
-title: "Message operations"
+title: "消息操作"
 ---
 
 
-Documentation for the Message operations in the Telegram node in n8n, a workflow automation platform. Includes details to configure all Message operations.
+n8n（自动化工作流平台）中 Telegram 节点消息操作（Message operations）的文档。包含配置所有消息操作的详细说明。
 
-Use these operations to send, edit, and delete messages in a chat; send files to a chat; and pin/unpin message from a chat. Refer to [Telegram](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/) for more information on the Telegram node itself.
+这些操作用于在聊天中发送、编辑和删除消息，向聊天发送文件，以及在聊天中置顶/取消置顶消息。Telegram 节点本身的更多信息参见 [Telegram](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/)。
 
 :::note
-**Add bot to channel**
+**把机器人添加到频道**
 
-To use most of these operations, you must add your bot to a channel so that it can send messages to that channel. Refer to [Common Issues | Add a bot to a Telegram channel](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/common-issues/#add-a-bot-to-a-telegram-channel) for more information.
+要使用大多数操作，你必须把机器人添加到频道，这样它才能向该频道发送消息。更多信息参见[常见问题 | 把机器人添加到 Telegram 频道](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/common-issues/#add-a-bot-to-a-telegram-channel)。
 :::
 
 :::note
-**This node can be used as an AI tool**
+**此节点可用作 AI 工具**
 
-This node can be used to enhance the capabilities of an AI agent. When used in this way, many parameters can be set automatically, or with information directed by AI - find out more in the [AI tool parameters documentation](/build/integrate-ai/ai-examples/use-ai-for-parameters/).
+此节点可用于增强 AI 智能体的能力。以这种方式使用时，许多参数可以自动设置，或根据 AI 提供的信息设置——更多信息参见 [AI 工具参数文档](/build/integrate-ai/ai-examples/use-ai-for-parameters/)。
 :::
 
 :::note
-**Human-in-the-loop for AI tool calls**
+**AI 工具调用中的人在回路**
 
-This node can be used as a human review step for AI Agent tool calls. When configured this way, the AI Agent will pause and request human approval through this service before executing tools that require oversight. Learn more in [Human-in-the-loop for AI tool calls](/build/integrate-ai/ai-examples/human-in-the-loop-for-tools/).
+此节点可用作 AI 智能体工具调用的人工审核步骤。以这种方式配置时，AI 智能体会在执行需要监督的工具前暂停，并通过该服务请求人工批准。更多信息参见 [AI 工具调用中的人在回路](/build/integrate-ai/ai-examples/human-in-the-loop-for-tools/)。
 :::
 
 ## Delete Chat Message <a id="delete-chat-message"></a>
 
-Use this operation to delete a message from chat using the Bot API [deleteMessage](https://core.telegram.org/bots/api#deletemessage) method.
+此操作使用 Bot API 的 [deleteMessage](https://core.telegram.org/bots/api#deletemessage) 方法从聊天中删除消息。
 
-Enter these parameters:
+输入以下参数：
 
-* **Credential to connect with**: Create or select an existing [Telegram credential](/integrations/builtin/credentials/telegram/).
-* **Resource**: Select **Message**.
-* **Operation**: Select **Delete Chat Message**.
-* **Chat ID**: Enter the Chat ID or username of the channel you wish to delete in the format `@channelusername`.
-  * To feed a Chat ID directly into this node, use the [Telegram Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-telegramtrigger/) node. Refer to [Common Issues | Get the Chat ID](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/common-issues/#get-the-chat-id) for more information.
-* **Message ID**: Enter the unique identifier of the message you want to delete.
+* **Credential to connect with**：创建或选择一个已有的 [Telegram 凭据](/integrations/builtin/credentials/telegram/)。
+* **Resource**：选择 **Message**。
+* **Operation**：选择 **Delete Chat Message**。
+* **Chat ID**：输入你要从中删除消息的频道的 Chat ID 或用户名，格式为 `@channelusername`。
+  * 要把 Chat ID 直接传入该节点，可使用 [Telegram Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-telegramtrigger/) 节点。更多信息参见[常见问题 | 获取 Chat ID](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/common-issues/#get-the-chat-id)。
+* **Message ID**：输入你要删除的消息的唯一标识符。
 
-Refer to the Telegram Bot API [deleteMessage](https://core.telegram.org/bots/api#deletemessage) documentation for more information.
+更多信息参见 Telegram Bot API 的 [deleteMessage](https://core.telegram.org/bots/api#deletemessage) 文档。
 
 ## Edit Message Text <a id="edit-message-text"></a>
 
-Use this operation to edit the text of an existing message using the Bot API [editMessageText](https://core.telegram.org/bots/api#editmessagetext) method.
+此操作使用 Bot API 的 [editMessageText](https://core.telegram.org/bots/api#editmessagetext) 方法编辑已有消息的文本。
 
-Enter these parameters:
+输入以下参数：
 
-* **Credential to connect with**: Create or select an existing [Telegram credential](/integrations/builtin/credentials/telegram/).
-* **Resource**: Select **Message**.
-* **Operation**: Select **Edit Message Text**.
-* **Chat ID**: Enter the Chat ID or username of the channel you wish to leave in the format `@channelusername`.
-  * To feed a Chat ID directly into this node, use the [Telegram Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-telegramtrigger/) node. Refer to [Common Issues | Get the Chat ID](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/common-issues/#get-the-chat-id) for more information.
-* **Message ID**: Enter the unique identifier of the message you want to edit.
-* **Reply Markup**: Select whether to use the **Inline Keyboard** to display the InlineKeyboardMarkup **None** not to. This sets the `reply_markup` parameter. Refer to the [InlineKeyboardMarkup](https://core.telegram.org/bots/api#inlinekeyboardmarkup) documentation for more information.
-* **Text**: Enter the text you want to edit the message to.
+* **Credential to connect with**：创建或选择一个已有的 [Telegram 凭据](/integrations/builtin/credentials/telegram/)。
+* **Resource**：选择 **Message**。
+* **Operation**：选择 **Edit Message Text**。
+* **Chat ID**：输入目标频道的 Chat ID 或用户名，格式为 `@channelusername`。
+  * 要把 Chat ID 直接传入该节点，可使用 [Telegram Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-telegramtrigger/) 节点。更多信息参见[常见问题 | 获取 Chat ID](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/common-issues/#get-the-chat-id)。
+* **Message ID**：输入你要编辑的消息的唯一标识符。
+* **Reply Markup**：选择是否使用 **Inline Keyboard** 来显示 InlineKeyboardMarkup（选 **None** 则不使用）。此参数设置 `reply_markup`。更多信息参见 [InlineKeyboardMarkup](https://core.telegram.org/bots/api#inlinekeyboardmarkup) 文档。
+* **Text**：输入要把消息编辑成的新文本。
 
-Refer to the Telegram Bot API [editMessageText](https://core.telegram.org/bots/api#editmessagetext) documentation for more information.
+更多信息参见 Telegram Bot API 的 [editMessageText](https://core.telegram.org/bots/api#editmessagetext) 文档。
 
-### Edit Message Text additional fields <a id="edit-message-text-additional-fields"></a>
+### Edit Message Text 附加字段 <a id="edit-message-text-additional-fields"></a>
 
-Use the **Additional Fields** to further refine the behavior of the node. Select **Add Field** to add any of the following:
+使用 **Additional Fields** 进一步细化节点行为。选择 **Add Field** 添加以下任意字段：
 
-* **Disable WebPage Preview**: Select whether you want to enable link previews for links in this message (turned off) or disable link previews for links in this message (turned on). This sets the `link_preview_options` parameter for `is_disabled`. Refer to the [LinkPreviewOptions](https://core.telegram.org/bots/api#linkpreviewoptions) documentation for more information.
-* **Parse Mode**: Choose whether the message should be parsed using **HTML** (default), **Markdown (Legacy)**, or **MarkdownV2**. This sets the `parse_mode` parameter.
+* **Disable WebPage Preview**：选择是否要为该消息中的链接启用链接预览（关闭）或禁用链接预览（开启）。此参数会为 `is_disabled` 设置 `link_preview_options`。更多信息参见 [LinkPreviewOptions](https://core.telegram.org/bots/api#linkpreviewoptions) 文档。
+* **Parse Mode**：选择消息使用 **HTML**（默认）、**Markdown (Legacy)** 还是 **MarkdownV2** 解析。此参数设置 `parse_mode`。
 
 ## Pin Chat Message <a id="pin-chat-message"></a>
 
-Use this operation to pin a message for the chat using the Bot API [pinChatMessage](https://core.telegram.org/bots/api#pinchatmessage) method.
+此操作使用 Bot API 的 [pinChatMessage](https://core.telegram.org/bots/api#pinchatmessage) 方法为聊天置顶消息。
 
-Enter these parameters:
+输入以下参数：
 
-* **Credential to connect with**: Create or select an existing [Telegram credential](/integrations/builtin/credentials/telegram/).
-* **Resource**: Select **Message**.
-* **Operation**: Select **Pin Chat Message**.
-* **Chat ID**: Enter the Chat ID or username of the channel you wish to pin the message to in the format `@channelusername`.
-  * To feed a Chat ID directly into this node, use the [Telegram Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-telegramtrigger/) node. Refer to [Common Issues | Get the Chat ID](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/common-issues/#get-the-chat-id) for more information.
-* **Message ID**: Enter the unique identifier of the message you want to pin.
+* **Credential to connect with**：创建或选择一个已有的 [Telegram 凭据](/integrations/builtin/credentials/telegram/)。
+* **Resource**：选择 **Message**。
+* **Operation**：选择 **Pin Chat Message**。
+* **Chat ID**：输入你要置顶消息的频道的 Chat ID 或用户名，格式为 `@channelusername`。
+  * 要把 Chat ID 直接传入该节点，可使用 [Telegram Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-telegramtrigger/) 节点。更多信息参见[常见问题 | 获取 Chat ID](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/common-issues/#get-the-chat-id)。
+* **Message ID**：输入你要置顶的消息的唯一标识符。
 
-Refer to the Telegram Bot API [pinChatMessage](https://core.telegram.org/bots/api#pinchatmessage) documentation for more information.
+更多信息参见 Telegram Bot API 的 [pinChatMessage](https://core.telegram.org/bots/api#pinchatmessage) 文档。
 
-### Pin Chat Message additional fields <a id="pin-chat-message-additional-fields"></a>
+### Pin Chat Message 附加字段 <a id="pin-chat-message-additional-fields"></a>
 
-Use the **Additional Fields** to further refine the behavior of the node. Select **Add Field** to add any of the following:
+使用 **Additional Fields** 进一步细化节点行为。选择 **Add Field** 添加以下任意字段：
 
-* **Disable Notifications**: By default, Telegram will notify all chat members that the message has been pinned. If you don't want these notifications to go out, turn this control on. Sets the `disable_notification` parameter to `true`.
+* **Disable Notifications**：默认情况下，Telegram 会通知所有聊天成员消息已被置顶。如果不想发出这些通知，请开启此开关。该设置会把 `disable_notification` 参数设为 `true`。
 
 ## Send Animation <a id="send-animation"></a>
 
-Use this operation to send GIFs or H.264/MPEG-4 AVC videos without sound up to 50 MB in size to the chat using the Bot API [sendAnimation](https://core.telegram.org/bots/api#sendanimation) method.
+此操作使用 Bot API 的 [sendAnimation](https://core.telegram.org/bots/api#sendanimation) 方法向聊天发送 GIF 或无声音、大小不超过 50 MB 的 H.264/MPEG-4 AVC 视频。
 
-Enter these parameters:
+输入以下参数：
 
-* **Credential to connect with**: Create or select an existing [Telegram credential](/integrations/builtin/credentials/telegram/).
-* **Resource**: Select **Message**.
-* **Operation**: Select **Send Animation**.
-* **Chat ID**: Enter the Chat ID or username of the channel you wish to send the animation to in the format `@channelusername`.
-  * To feed a Chat ID directly into this node, use the [Telegram Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-telegramtrigger/) node. Refer to [Common Issues | Get the Chat ID](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/common-issues/#get-the-chat-id) for more information.
-* **Binary File**: To send a binary file from the node itself, turn this option on. If you turn this parameter on, you must enter the **Input Binary Field** containing the file you want to send.
-* **Animation**: If you aren't using the **Binary File**, enter the animation to send here. Pass a `file_id` to send a file that exists on the Telegram servers (recommended) or an HTTP URL for Telegram to get a file from the internet.
-* **Reply Markup**: Use this parameter to set more interface options. Refer to [Reply Markup parameters](#reply-markup-parameters) for more information on these options and how to use them.
+* **Credential to connect with**：创建或选择一个已有的 [Telegram 凭据](/integrations/builtin/credentials/telegram/)。
+* **Resource**：选择 **Message**。
+* **Operation**：选择 **Send Animation**。
+* **Chat ID**：输入你要向其发送动图的频道的 Chat ID 或用户名，格式为 `@channelusername`。
+  * 要把 Chat ID 直接传入该节点，可使用 [Telegram Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-telegramtrigger/) 节点。更多信息参见[常见问题 | 获取 Chat ID](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/common-issues/#get-the-chat-id)。
+* **Binary File**：要从节点自身发送二进制文件，请开启此选项。开启后，必须填写包含要发送文件的 **Input Binary Field**。
+* **Animation**：如果不使用 **Binary File**，在此填写要发送的动图。可传入 `file_id` 发送 Telegram 服务器上已有的文件（推荐），或传入 HTTP URL 让 Telegram 从互联网获取文件。
+* **Reply Markup**：使用此参数设置更多界面选项。这些选项及用法的更多信息参见 [Reply Markup 参数](#reply-markup-parameters)。
 
-Refer to the Telegram Bot API [sendAnimation](https://core.telegram.org/bots/api#sendanimation) documentation for more information.
+更多信息参见 Telegram Bot API 的 [sendAnimation](https://core.telegram.org/bots/api#sendanimation) 文档。
 
-### Send Animation additional fields <a id="send-animation-additional-fields"></a>
+### Send Animation 附加字段 <a id="send-animation-additional-fields"></a>
 
-Use the **Additional Fields** to further refine the behavior of the node using optional fields in Telegram's sendAnimation method. Select **Add Field** to add any of the following:
+使用 **Additional Fields** 中的可选字段（来自 Telegram 的 sendAnimation 方法）进一步细化节点行为。选择 **Add Field** 添加以下任意字段：
 
-* **Caption**: Enter a caption text for the animation, max of 1024 characters.
-* **Disable Notification**: Choose whether to send the notification silently (turned on) or with a standard notification (turned off).
-* **Duration**: Enter the animation's duration in seconds.
-* **Height**: Enter the height of the animation.
-* **Parse Mode**: Enter the parser to use for any related text. Options include **HTML** (default), **Markdown (Legacy)**, **MarkdownV2**. Refer to Telegram's [Formatting options](https://core.telegram.org/bots/api#formatting-options) for more information on these options.
-* **Reply To Message ID**: If the message is a reply, enter the ID of the message it's replying to.
-* **Message Thread ID**: Enter a unique identifier for the target message thread (topic) of the forum; for forum supergroups only.
-* **Thumbnail**: Add the thumbnail of the file sent. Ignore this field if thumbnail generation for the file is supported server-side. The thumbnail should meet these specs:
-  * JPEG format
-  * Less than 200 KB in size
-  * Width and height less than 320px.
-* **Width**: Enter the width of the video clip.
+* **Caption**：输入动图的说明文字，最多 1024 个字符。
+* **Disable Notification**：选择静默发送通知（开启）还是以标准通知发送（关闭）。
+* **Duration**：输入动图的时长（秒）。
+* **Height**：输入动图的高度。
+* **Parse Mode**：输入用于相关文本的解析器。选项包括 **HTML**（默认）、**Markdown (Legacy)** 和 **MarkdownV2**。这些选项的更多信息参见 Telegram 的 [Formatting options](https://core.telegram.org/bots/api#formatting-options)。
+* **Reply To Message ID**：如果该消息是回复，输入它所回复消息的 ID。
+* **Message Thread ID**：输入论坛（forum）目标消息串（话题）的唯一标识符；仅限论坛超级群组。
+* **Thumbnail**：添加所发送文件的缩略图。如果该文件的缩略图可由服务端生成，请忽略此字段。缩略图应满足以下规格：
+  * JPEG 格式
+  * 大小小于 200 KB
+  * 宽度和高度小于 320px。
+* **Width**：输入视频片段的宽度。
 
 ### Send Audio <a id="send-audio"></a>
 
-Use this operation to send an audio file to the chat and display it in the music player using the Bot API [sendAudio](https://core.telegram.org/bots/api#sendaudio) method.
+此操作使用 Bot API 的 [sendAudio](https://core.telegram.org/bots/api#sendaudio) 方法向聊天发送音频文件，并在音乐播放器中显示。
 
-Enter these parameters:
+输入以下参数：
 
-* **Credential to connect with**: Create or select an existing [Telegram credential](/integrations/builtin/credentials/telegram/).
-* **Resource**: Select **Message**.
-* **Operation**: Select **Send Audio**.
-* **Chat ID**: Enter the Chat ID or username of the channel you wish to send the audio to in the format `@channelusername`.
-  * To feed a Chat ID directly into this node, use the [Telegram Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-telegramtrigger/) node. Refer to [Common Issues | Get the Chat ID](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/common-issues/#get-the-chat-id) for more information.
-* **Binary File**: To send a binary file from the node itself, turn this option on. If you turn this parameter on, you must enter the **Input Binary Field** containing the file you want to send.
-* **Audio**: If you aren't using the **Binary File**, enter the audio to send here. Pass a `file_id` to send a file that exists on the Telegram servers (recommended) or an HTTP URL for Telegram to get a file from the internet.
-* **Reply Markup**: Use this parameter to set more interface options. Refer to [Reply Markup parameters](#reply-markup-parameters) for more information on these options and how to use them.
+* **Credential to connect with**：创建或选择一个已有的 [Telegram 凭据](/integrations/builtin/credentials/telegram/)。
+* **Resource**：选择 **Message**。
+* **Operation**：选择 **Send Audio**。
+* **Chat ID**：输入你要向其发送音频的频道的 Chat ID 或用户名，格式为 `@channelusername`。
+  * 要把 Chat ID 直接传入该节点，可使用 [Telegram Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-telegramtrigger/) 节点。更多信息参见[常见问题 | 获取 Chat ID](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/common-issues/#get-the-chat-id)。
+* **Binary File**：要从节点自身发送二进制文件，请开启此选项。开启后，必须填写包含要发送文件的 **Input Binary Field**。
+* **Audio**：如果不使用 **Binary File**，在此填写要发送的音频。可传入 `file_id` 发送 Telegram 服务器上已有的文件（推荐），或传入 HTTP URL 让 Telegram 从互联网获取文件。
+* **Reply Markup**：使用此参数设置更多界面选项。这些选项及用法的更多信息参见 [Reply Markup 参数](#reply-markup-parameters)。
 
-Refer to the Telegram Bot API [sendAudio](https://core.telegram.org/bots/api#sendaudio) documentation for more information.
+更多信息参见 Telegram Bot API 的 [sendAudio](https://core.telegram.org/bots/api#sendaudio) 文档。
 
-### Send Audio additional fields <a id="send-audio-additional-fields"></a>
+### Send Audio 附加字段 <a id="send-audio-additional-fields"></a>
 
-Use the **Additional Fields** to further refine the behavior of the node using optional fields in Telegram's sendAudio method. Select **Add Field** to add any of the following:
+使用 **Additional Fields** 中的可选字段（来自 Telegram 的 sendAudio 方法）进一步细化节点行为。选择 **Add Field** 添加以下任意字段：
 
-* **Caption**: Enter a caption text for the audio, max of 1024 characters.
-* **Disable Notification**: Choose whether to send the notification silently (turned on) or with a standard notification (turned off).
-* **Duration**: Enter the audio's duration in seconds.
-* **Parse Mode**: Enter the parser to use for any related text. Options include **HTML** (default), **Markdown (Legacy)**, **MarkdownV2**. Refer to Telegram's [Formatting options](https://core.telegram.org/bots/api#formatting-options) for more information on these options.
-* **Performer**: Enter the name of the performer.
-* **Reply To Message ID**: If the message is a reply, enter the ID of the message it's replying to.
-* **Message Thread ID**: Enter a unique identifier for the target message thread (topic) of the forum; for forum supergroups only.
-* **Title**: Enter the audio track's name.
-* **Thumbnail**: Add the thumbnail of the file sent. Ignore this field if thumbnail generation for the file is supported server-side. The thumbnail should meet these specs:
-  * JPEG format
-  * Less than 200 KB in size
-  * Width and height less than 320px.
+* **Caption**：输入音频的说明文字，最多 1024 个字符。
+* **Disable Notification**：选择静默发送通知（开启）还是以标准通知发送（关闭）。
+* **Duration**：输入音频的时长（秒）。
+* **Parse Mode**：输入用于相关文本的解析器。选项包括 **HTML**（默认）、**Markdown (Legacy)** 和 **MarkdownV2**。这些选项的更多信息参见 Telegram 的 [Formatting options](https://core.telegram.org/bots/api#formatting-options)。
+* **Performer**：输入表演者姓名。
+* **Reply To Message ID**：如果该消息是回复，输入它所回复消息的 ID。
+* **Message Thread ID**：输入论坛（forum）目标消息串（话题）的唯一标识符；仅限论坛超级群组。
+* **Title**：输入音频曲目的名称。
+* **Thumbnail**：添加所发送文件的缩略图。如果该文件的缩略图可由服务端生成，请忽略此字段。缩略图应满足以下规格：
+  * JPEG 格式
+  * 大小小于 200 KB
+  * 宽度和高度小于 320px。
 
 ## Send Chat Action <a id="send-chat-action"></a>
 
-Use this operation when you need to tell the user that something is happening on the bot's side. The status is set for 5 seconds or less using the Bot API [sendChatAction](https://core.telegram.org/bots/api#sendchataction) method.
+当你需要告知用户机器人一侧正在处理某些事情时，可以使用此操作。该状态使用 Bot API 的 [sendChatAction](https://core.telegram.org/bots/api#sendchataction) 方法设置，持续时间不超过 5 秒。
 
-Enter these parameters:
+输入以下参数：
 
-* **Credential to connect with**: Create or select an existing [Telegram credential](/integrations/builtin/credentials/telegram/).
-* **Resource**: Select **Message**.
-* **Operation**: Select **Send Chat Action**.
-* **Chat ID**: Enter the Chat ID or username of the channel you wish to send the chat action to in the format `@channelusername`.
-  * To feed a Chat ID directly into this node, use the [Telegram Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-telegramtrigger/) node. Refer to [Common Issues | Get the Chat ID](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/common-issues/#get-the-chat-id) for more information.
-* **Action**: Select the action you'd like to broadcast the bot as taking. The options here include: **Find Location**, **Typing**, **Recording** audio or video, and **Uploading** file types.
+* **Credential to connect with**：创建或选择一个已有的 [Telegram 凭据](/integrations/builtin/credentials/telegram/)。
+* **Resource**：选择 **Message**。
+* **Operation**：选择 **Send Chat Action**。
+* **Chat ID**：输入你要向其发送聊天动作的频道的 Chat ID 或用户名，格式为 `@channelusername`。
+  * 要把 Chat ID 直接传入该节点，可使用 [Telegram Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-telegramtrigger/) 节点。更多信息参见[常见问题 | 获取 Chat ID](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/common-issues/#get-the-chat-id)。
+* **Action**：选择要播报给用户的机器人动作。可选项包括：**Find Location**（查找位置）、**Typing**（输入中）、**Recording**（正在录制）音频或视频，以及 **Uploading**（正在上传）各类文件。
 
-Refer to Telegram's Bot API [sendChatAction](https://core.telegram.org/bots/api#sendchataction) documentation for more information.
+更多信息参见 Telegram Bot API 的 [sendChatAction](https://core.telegram.org/bots/api#sendchataction) 文档。
 
 ## Send Document <a id="send-document"></a>
 
-Use this operation to send a document to the chat using the Bot API [sendDocument](https://core.telegram.org/bots/api#senddocument) method.
+此操作使用 Bot API 的 [sendDocument](https://core.telegram.org/bots/api#senddocument) 方法向聊天发送文档。
 
-Enter these parameters:
+输入以下参数：
 
-* **Credential to connect with**: Create or select an existing [Telegram credential](/integrations/builtin/credentials/telegram/).
-* **Resource**: Select **Message**.
-* **Operation**: Select **Send Document**.
-* **Chat ID**: Enter the Chat ID or username of the channel you wish to send the document to in the format `@channelusername`.
-  * To feed a Chat ID directly into this node, use the [Telegram Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-telegramtrigger/) node. Refer to [Common Issues | Get the Chat ID](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/common-issues/#get-the-chat-id) for more information.
-* **Binary File**: To send a binary file from the node itself, turn this option on. If you turn this parameter on, you must enter the **Input Binary Field** containing the file you want to send.
-* **Document**: If you aren't using the **Binary File**, enter the document to send here. Pass a `file_id` to send a file that exists on the Telegram servers (recommended) or an HTTP URL for Telegram to get a file from the internet.
-* **Reply Markup**: Use this parameter to set more interface options. Refer to [Reply Markup parameters](#reply-markup-parameters) for more information on these options and how to use them.
+* **Credential to connect with**：创建或选择一个已有的 [Telegram 凭据](/integrations/builtin/credentials/telegram/)。
+* **Resource**：选择 **Message**。
+* **Operation**：选择 **Send Document**。
+* **Chat ID**：输入你要向其发送文档的频道的 Chat ID 或用户名，格式为 `@channelusername`。
+  * 要把 Chat ID 直接传入该节点，可使用 [Telegram Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-telegramtrigger/) 节点。更多信息参见[常见问题 | 获取 Chat ID](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/common-issues/#get-the-chat-id)。
+* **Binary File**：要从节点自身发送二进制文件，请开启此选项。开启后，必须填写包含要发送文件的 **Input Binary Field**。
+* **Document**：如果不使用 **Binary File**，在此填写要发送的文档。可传入 `file_id` 发送 Telegram 服务器上已有的文件（推荐），或传入 HTTP URL 让 Telegram 从互联网获取文件。
+* **Reply Markup**：使用此参数设置更多界面选项。这些选项及用法的更多信息参见 [Reply Markup 参数](#reply-markup-parameters)。
 
-Refer to Telegram's Bot API [sendDocument](https://core.telegram.org/bots/api#sendchataction) documentation for more information.
+更多信息参见 Telegram Bot API 的 [sendDocument](https://core.telegram.org/bots/api#sendchataction) 文档。
 
-### Send Document additional fields <a id="send-document-additional-fields"></a>
+### Send Document 附加字段 <a id="send-document-additional-fields"></a>
 
-Use the **Additional Fields** to further refine the behavior of the node using optional fields in Telegram's sendDocument method. Select **Add Field** to add any of the following:
+使用 **Additional Fields** 中的可选字段（来自 Telegram 的 sendDocument 方法）进一步细化节点行为。选择 **Add Field** 添加以下任意字段：
 
-* **Caption**: Enter a caption text for the file, max of 1024 characters.
-* **Disable Notification**: Choose whether to send the notification silently (turned on) or with a standard notification (turned off).
-* **Parse Mode**: Enter the parser to use for any related text. Options include **HTML** (default), **Markdown (Legacy)**, **MarkdownV2**. Refer to [Formatting options](https://core.telegram.org/bots/api#formatting-options) for more information on these options.
-* **Reply To Message ID**: If the message is a reply, enter the ID of the message it's replying to.
-* **Message Thread ID**: Enter a unique identifier for the target message thread (topic) of the forum; for forum supergroups only.
-* **Thumbnail**: Add the thumbnail of the file sent. Ignore this field if thumbnail generation for the file is supported server-side. The thumbnail should meet these specs:
-  * JPEG format
-  * Less than 200 KB in size
-  * Width and height less than 320px.
+* **Caption**：输入文件的说明文字，最多 1024 个字符。
+* **Disable Notification**：选择静默发送通知（开启）还是以标准通知发送（关闭）。
+* **Parse Mode**：输入用于相关文本的解析器。选项包括 **HTML**（默认）、**Markdown (Legacy)** 和 **MarkdownV2**。更多信息参见 [Formatting options](https://core.telegram.org/bots/api#formatting-options)。
+* **Reply To Message ID**：如果该消息是回复，输入它所回复消息的 ID。
+* **Message Thread ID**：输入论坛（forum）目标消息串（话题）的唯一标识符；仅限论坛超级群组。
+* **Thumbnail**：添加所发送文件的缩略图。如果该文件的缩略图可由服务端生成，请忽略此字段。缩略图应满足以下规格：
+  * JPEG 格式
+  * 大小小于 200 KB
+  * 宽度和高度小于 320px。
 
 ## Send Location <a id="send-location"></a>
 
-Use this operation to send a geolocation to the chat using the Bot API [sendLocation](https://core.telegram.org/bots/api#sendlocation) method.
+此操作使用 Bot API 的 [sendLocation](https://core.telegram.org/bots/api#sendlocation) 方法向聊天发送地理位置。
 
-Enter these parameters:
+输入以下参数：
 
-* **Credential to connect with**: Create or select an existing [Telegram credential](/integrations/builtin/credentials/telegram/).
-* **Resource**: Select **Message**.
-* **Operation**: Select **Send Location**.
-* **Chat ID**: Enter the Chat ID or username of the channel you wish to send the location to in the format `@channelusername`.
-  * To feed a Chat ID directly into this node, use the [Telegram Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-telegramtrigger/) node. Refer to [Common Issues | Get the Chat ID](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/common-issues/#get-the-chat-id) for more information.
-* **Latitude**: Enter the latitude of the location.
-* **Longitude**: Enter the longitude of the location.
-* **Reply Markup**: Use this parameter to set more interface options. Refer to [Reply Markup parameters](#reply-markup-parameters) for more information on these options and how to use them.
+* **Credential to connect with**：创建或选择一个已有的 [Telegram 凭据](/integrations/builtin/credentials/telegram/)。
+* **Resource**：选择 **Message**。
+* **Operation**：选择 **Send Location**。
+* **Chat ID**：输入你要向其发送位置的频道的 Chat ID 或用户名，格式为 `@channelusername`。
+  * 要把 Chat ID 直接传入该节点，可使用 [Telegram Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-telegramtrigger/) 节点。更多信息参见[常见问题 | 获取 Chat ID](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/common-issues/#get-the-chat-id)。
+* **Latitude**：输入位置的纬度。
+* **Longitude**：输入位置的经度。
+* **Reply Markup**：使用此参数设置更多界面选项。这些选项及用法的更多信息参见 [Reply Markup 参数](#reply-markup-parameters)。
 
-Refer to Telegram's Bot API [sendLocation](https://core.telegram.org/bots/api#sendlocation) documentation for more information.
+更多信息参见 Telegram Bot API 的 [sendLocation](https://core.telegram.org/bots/api#sendlocation) 文档。
 
-### Send Location additional fields <a id="send-location-additional-fields"></a>
+### Send Location 附加字段 <a id="send-location-additional-fields"></a>
 
-Use the **Additional Fields** to further refine the behavior of the node using optional fields in Telegram's sendLocation method. Select **Add Field** to add any of the following:
+使用 **Additional Fields** 中的可选字段（来自 Telegram 的 sendLocation 方法）进一步细化节点行为。选择 **Add Field** 添加以下任意字段：
 
-* **Disable Notification**: Choose whether to send the notification silently (turned on) or with a standard notification (turned off).
-* **Reply To Message ID**: If the message is a reply, enter the ID of the message it's replying to.
-* **Message Thread ID**: Enter a unique identifier for the target message thread (topic) of the forum; for forum supergroups only.
+* **Disable Notification**：选择静默发送通知（开启）还是以标准通知发送（关闭）。
+* **Reply To Message ID**：如果该消息是回复，输入它所回复消息的 ID。
+* **Message Thread ID**：输入论坛（forum）目标消息串（话题）的唯一标识符；仅限论坛超级群组。
 
 ## Send Media Group <a id="send-media-group"></a>
 
-Use this operation to send a group of photos and/or videos using the Bot API [sendMediaGroup](https://core.telegram.org/bots/api#sendmediagroup) method.
+此操作使用 Bot API 的 [sendMediaGroup](https://core.telegram.org/bots/api#sendmediagroup) 方法发送一组照片和/或视频。
 
-Enter these parameters:
+输入以下参数：
 
-* **Credential to connect with**: Create or select an existing [Telegram credential](/integrations/builtin/credentials/telegram/).
-* **Resource**: Select **Message**.
-* **Operation**: Select **Send Media Group**.
-* **Chat ID**: Enter the Chat ID or username of the channel you wish to send the media group to in the format `@channelusername`.
-  * To feed a Chat ID directly into this node, use the [Telegram Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-telegramtrigger/) node. Refer to [Common Issues | Get the Chat ID](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/common-issues/#get-the-chat-id) for more information.
-* **Media**: Use **Add Media** to add different media types to your media group. For each medium, select:
-  * **Type**: The type of media this is. Choose from **Photo** and **Video**.
-  * **Media File**: Enter the media file to send. Pass a `file_id` to send a file that exists on the Telegram servers (recommended) or an HTTP URL for Telegram to get a file from the internet.
-  * **Additional Fields**: For each media file, you can choose to add these fields:
-    * **Caption**: Enter a caption text for the file, max of 1024 characters.
-    * **Parse Mode**: Enter the parser to use for any related text. Options include **HTML** (default), **Markdown (Legacy)**, **MarkdownV2**. Refer to [Formatting options](https://core.telegram.org/bots/api#formatting-options) for more information on these options.
+* **Credential to connect with**：创建或选择一个已有的 [Telegram 凭据](/integrations/builtin/credentials/telegram/)。
+* **Resource**：选择 **Message**。
+* **Operation**：选择 **Send Media Group**。
+* **Chat ID**：输入你要向其发送媒体组的频道的 Chat ID 或用户名，格式为 `@channelusername`。
+  * 要把 Chat ID 直接传入该节点，可使用 [Telegram Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-telegramtrigger/) 节点。更多信息参见[常见问题 | 获取 Chat ID](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/common-issues/#get-the-chat-id)。
+* **Media**：使用 **Add Media** 向媒体组添加不同类型的媒体。对每个媒体项，选择：
+  * **Type**：该媒体的类型。可选 **Photo** 或 **Video**。
+  * **Media File**：输入要发送的媒体文件。可传入 `file_id` 发送 Telegram 服务器上已有的文件（推荐），或传入 HTTP URL 让 Telegram 从互联网获取文件。
+  * **Additional Fields**：对每个媒体文件，可以选择添加以下字段：
+    * **Caption**：输入文件的说明文字，最多 1024 个字符。
+    * **Parse Mode**：输入用于相关文本的解析器。选项包括 **HTML**（默认）、**Markdown (Legacy)** 和 **MarkdownV2**。更多信息参见 [Formatting options](https://core.telegram.org/bots/api#formatting-options)。
 
-Refer to Telegram's Bot API [sendMediaGroup](https://core.telegram.org/bots/api#sendmediagroup) documentation for more information.
+更多信息参见 Telegram Bot API 的 [sendMediaGroup](https://core.telegram.org/bots/api#sendmediagroup) 文档。
 
-### Send Media Group additional fields <a id="send-media-group-additional-fields"></a>
+### Send Media Group 附加字段 <a id="send-media-group-additional-fields"></a>
 
-Use the **Additional Fields** to further refine the behavior of the node using optional fields in Telegram's sendMediaGroup method. Select **Add Field** to add any of the following:
+使用 **Additional Fields** 中的可选字段（来自 Telegram 的 sendMediaGroup 方法）进一步细化节点行为。选择 **Add Field** 添加以下任意字段：
 
-* **Disable Notification**: Choose whether to send the notification silently (turned on) or with a standard notification (turned off).
-* **Reply To Message ID**: If the message is a reply, enter the ID of the message it's replying to.
-* **Message Thread ID**: Enter a unique identifier for the target message thread (topic) of the forum; for forum supergroups only.
+* **Disable Notification**：选择静默发送通知（开启）还是以标准通知发送（关闭）。
+* **Reply To Message ID**：如果该消息是回复，输入它所回复消息的 ID。
+* **Message Thread ID**：输入论坛（forum）目标消息串（话题）的唯一标识符；仅限论坛超级群组。
 
 ## Send Message <a id="send-message"></a>
 
-Use this operation to send a message to the chat using the Bot API [sendMessage](https://core.telegram.org/bots/api#sendmessage) method.
+此操作使用 Bot API 的 [sendMessage](https://core.telegram.org/bots/api#sendmessage) 方法向聊天发送消息。
 
-Enter these parameters:
+输入以下参数：
 
-* **Credential to connect with**: Create or select an existing [Telegram credential](/integrations/builtin/credentials/telegram/).
-* **Resource**: Select **Message**.
-* **Operation**: Select **Send Message**.
-* **Chat ID**: Enter the Chat ID or username of the channel you wish to send the message to in the format `@channelusername`.
-  * To feed a Chat ID directly into this node, use the [Telegram Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-telegramtrigger/) node. Refer to [Common Issues | Get the Chat ID](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/common-issues/#get-the-chat-id) for more information.
-* **Text**: Enter the text to send, max 4096 characters after entities parsing.
+* **Credential to connect with**：创建或选择一个已有的 [Telegram 凭据](/integrations/builtin/credentials/telegram/)。
+* **Resource**：选择 **Message**。
+* **Operation**：选择 **Send Message**。
+* **Chat ID**：输入你要向其发送消息的频道的 Chat ID 或用户名，格式为 `@channelusername`。
+  * 要把 Chat ID 直接传入该节点，可使用 [Telegram Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-telegramtrigger/) 节点。更多信息参见[常见问题 | 获取 Chat ID](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/common-issues/#get-the-chat-id)。
+* **Text**：输入要发送的文本，实体解析（entities parsing）后最多 4096 个字符。
 
-Refer to Telegram's Bot API [sendMessage](https://core.telegram.org/bots/api#sendmessage) documentation for more information.
+更多信息参见 Telegram Bot API 的 [sendMessage](https://core.telegram.org/bots/api#sendmessage) 文档。
 
 :::caution
-**Send Message limits**
+**Send Message 限制**
 
-Telegram limits the number of messages you can send to 30 per second. If you expect to hit this limit, refer to [Send more than 30 messages per second](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/common-issues/#send-more-than-30-messages-per-second) for a suggested workaround.
+Telegram 限制每秒最多发送 30 条消息。如果预计会触及该限制，参见[每秒发送超过 30 条消息](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/common-issues/#send-more-than-30-messages-per-second)了解建议的解决方法。
 :::
 
-### Send Message additional fields <a id="send-message-additional-fields"></a>
+### Send Message 附加字段 <a id="send-message-additional-fields"></a>
 
-Use the **Additional Fields** to further refine the behavior of the node using optional fields in Telegram's sendMessage method. Select **Add Field** to add any of the following:
+使用 **Additional Fields** 中的可选字段（来自 Telegram 的 sendMessage 方法）进一步细化节点行为。选择 **Add Field** 添加以下任意字段：
 
-* **Append n8n Attribution**: Choose whether to include the phrase `This message was sent automatically with n8n` to the end of the message (turned on, default) or not (turned off).
-* **Disable Notification**: Choose whether to send the notification silently (turned on) or with a standard notification (turned off).
-* **Disable WebPage Preview**: Select whether you want to enable link previews for links in this message (turned off) or disable link previews for links in this message (turned on). This sets the `link_preview_options` parameter for `is_disabled`. Refer to the [LinkPreviewOptions](https://core.telegram.org/bots/api#linkpreviewoptions) documentation for more information.
-* **Parse Mode**: Enter the parser to use for any related text. Options include **HTML**, **Markdown (Legacy)**, and **MarkdownV2**. If you leave this field unset, the **Send Message** operation applies **Markdown (Legacy)**, not **HTML**. Escape Markdown characters that aren't part of valid formatting, or the Telegram API can return an HTTP 400 error. Set the parse mode explicitly and format your text to match it. Refer to Telegram's [Formatting options](https://core.telegram.org/bots/api#formatting-options) for more information on these options.
-* **Reply To Message ID**: If the message is a reply, enter the ID of the message it's replying to.
-* **Message Thread ID**: Enter a unique identifier for the target message thread (topic) of the forum; for forum supergroups only.
+* **Append n8n Attribution**：选择是否在消息末尾附上 `This message was sent automatically with n8n` 这句话（开启为附上，默认；关闭为不附上）。
+* **Disable Notification**：选择静默发送通知（开启）还是以标准通知发送（关闭）。
+* **Disable WebPage Preview**：选择是否要为该消息中的链接启用链接预览（关闭）或禁用链接预览（开启）。此参数会为 `is_disabled` 设置 `link_preview_options`。更多信息参见 [LinkPreviewOptions](https://core.telegram.org/bots/api#linkpreviewoptions) 文档。
+* **Parse Mode**：输入用于相关文本的解析器。选项包括 **HTML**、**Markdown (Legacy)** 和 **MarkdownV2**。如果不设置此字段，**Send Message** 操作会应用 **Markdown (Legacy)** 而不是 **HTML**。请转义不属于有效格式语法的 Markdown 字符，否则 Telegram API 可能返回 HTTP 400 错误。请显式设置解析模式，并让文本格式与之匹配。这些选项的更多信息参见 Telegram 的 [Formatting options](https://core.telegram.org/bots/api#formatting-options)。
+* **Reply To Message ID**：如果该消息是回复，输入它所回复消息的 ID。
+* **Message Thread ID**：输入论坛（forum）目标消息串（话题）的唯一标识符；仅限论坛超级群组。
 
 ## Send and Wait for Response <a id="send-and-wait-for-response"></a>
 
-Use this operation to send a message to the chat using the Bot API [`sendMessage`](https://core.telegram.org/bots/api#sendmessage) method and pause the workflow execution until the user confirms the operation.
+此操作使用 Bot API 的 [`sendMessage`](https://core.telegram.org/bots/api#sendmessage) 方法向聊天发送消息，并暂停工作流执行，直到用户确认该操作。
 
-Enter these parameters:
+输入以下参数：
 
-* **Credential to connect with**: Create or select an existing [Telegram credential](/integrations/builtin/credentials/telegram/).
-* **Resource**: Select **Message**.
-* **Operation**: Select **Send and Wait for Response**.
-* **Chat ID**: Enter the Chat ID or username of the channel you wish to send the message to in the format `@channelusername`.
-  * To feed a Chat ID directly into this node, use the [Telegram Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-telegramtrigger/) node. Refer to [Common Issues | Get the Chat ID](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/common-issues/#get-the-chat-id) for more information.
-* **Message**: Enter the text to send.
-* **Response Type**: The approval or response type to use:
-  * **Approval**: Users can approve or disapprove from within the message.
-  * **Free Text**: Users can submit a response with a form.
-  * **Custom Form**: Users can submit a response with a custom form.
+* **Credential to connect with**：创建或选择一个已有的 [Telegram 凭据](/integrations/builtin/credentials/telegram/)。
+* **Resource**：选择 **Message**。
+* **Operation**：选择 **Send and Wait for Response**。
+* **Chat ID**：输入你要向其发送消息的频道的 Chat ID 或用户名，格式为 `@channelusername`。
+  * 要把 Chat ID 直接传入该节点，可使用 [Telegram Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-telegramtrigger/) 节点。更多信息参见[常见问题 | 获取 Chat ID](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/common-issues/#get-the-chat-id)。
+* **Message**：输入要发送的文本。
+* **Response Type**：要使用的批准或响应类型：
+  * **Approval**：用户可以直接在消息中批准或不批准。
+  * **Free Text**：用户可以通过表单提交响应。
+  * **Custom Form**：用户可以通过自定义表单提交响应。
 
-Refer to Telegram's Bot API [`sendMessage`](https://core.telegram.org/bots/api#sendmessage) documentation for more information.
+更多信息参见 Telegram Bot API 的 [`sendMessage`](https://core.telegram.org/bots/api#sendmessage) 文档。
 
 :::caution
-**Send Message limits**
+**Send Message 限制**
 
-Telegram limits the number of messages you can send to 30 per second. If you expect to hit this limit, refer to [Send more than 30 messages per second](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/common-issues/#send-more-than-30-messages-per-second) for a suggested workaround.
+Telegram 限制每秒最多发送 30 条消息。如果预计会触及该限制，参见[每秒发送超过 30 条消息](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/common-issues/#send-more-than-30-messages-per-second)了解建议的解决方法。
 :::
 
-### Send and Wait for Response additional fields <a id="send-and-wait-for-response-additional-fields"></a>
+### Send and Wait for Response 附加字段 <a id="send-and-wait-for-response-additional-fields"></a>
 
-The additional fields depend on which **Response Type** you choose.
+附加字段取决于你选择的 **Response Type**。
 
 #### Approval <a id="approval"></a>
 
-The **Approval** response type adds these options:
+**Approval** 响应类型会添加以下选项：
 
-* **Type of Approval**: Whether to present only an approval button or both an approval and disapproval buttons.
-* **Button Label**: The label for the approval or disapproval button. The default choice is `✅ Approve` and `❌ Decline` for approval and disapproval actions respectively.
-* **Limit Wait Time**: Whether the workflow will automatically resume execution after a specified time limit. This can be an interval or a specific wall time.
-* **Approve Within Chat**: Whether approvers respond with a single tap on the message's buttons, instead of opening a link in their browser. You'll find it under the **Advanced Interactivity** section header. Refer to [Approve Within Chat](#approve-within-chat) below for more information.
+* **Type of Approval**：只显示批准按钮，还是同时显示批准和不批准按钮。
+* **Button Label**：批准或不批准按钮的标签。批准与不批准操作分别默认为 `✅ Approve` 和 `❌ Decline`。
+* **Limit Wait Time**：工作流是否会在指定时限后自动恢复执行。可以是一段时间间隔，也可以是某个具体时刻。
+* **Approve Within Chat**：审批人是否只需单击消息上的按钮即可响应，而无需在浏览器中打开链接。你可以在 **Advanced Interactivity** 部分标题下找到它。更多信息参见下文[在聊天内审批](#approve-within-chat)。
 
-#### Approve within chat
-
-:::note
-**Requirements**
-
-To use **Approve Within Chat**, your n8n instance must be reachable from the internet over HTTPS, on port `443`, `80`, `88`, or `8443` (the ports Telegram supports for webhooks). There's nothing to register on Telegram's side and no extra secrets to configure: n8n registers the webhook for you, using your existing [Telegram credential](/integrations/builtin/credentials/telegram/).
-:::
-
-When you turn on **Approve Within Chat**, approvers respond with a single tap on the message's buttons, instead of opening a link in their browser:
-
-* The node's output includes the responder's Telegram user ID, username, and name.
-* You can restrict who's allowed to respond. A tap from anyone else doesn't resolve the execution, and that person sees a popup telling them they aren't authorized.
-* After a decision, n8n edits the message: how depends on the **After Decision** option below.
-
-Telegram allows only one webhook per bot. If you also use a [Telegram Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-telegramtrigger/) with the same bot, n8n automatically shares that webhook between the trigger and **Approve Within Chat**: you don't need a second bot. If the trigger was activated before this feature was available, re-activate its workflow (or update it to the latest version) so button taps reach n8n. If the bot's webhook is already used by something outside n8n, use a different bot for **Approve Within Chat**, or turn the option off.
+#### 在聊天内审批 <a id="approve-within-chat"></a>
 
 :::note
-**Fallback to link buttons**
+**前置要求**
 
-If your instance isn't reachable over public HTTPS, or you turn **Approve Within Chat** off, the node falls back to sending link buttons instead.
+要使用 **Approve Within Chat**，你的 n8n 实例必须能通过 HTTPS 从互联网访问，端口为 `443`、`80`、`88` 或 `8443`（Telegram 支持 Webhook 的端口）。Telegram 一侧无需注册任何内容，也无需配置额外的密钥：n8n 会使用你已有的 [Telegram 凭据](/integrations/builtin/credentials/telegram/)为你注册 Webhook。
+:::
+
+开启 **Approve Within Chat** 后，审批人只需单击消息上的按钮即可响应，而无需在浏览器中打开链接：
+
+* 节点的输出会包含响应者的 Telegram 用户 ID、用户名和姓名。
+* 你可以限制谁有权响应。其他人的点击不会结束该次执行，且对方会看到一条提示其未获授权的弹窗。
+* 决策产生后，n8n 会编辑该消息：具体方式取决于下文的 **After Decision** 选项。
+
+Telegram 只允许每个机器人使用一个 Webhook。如果你还在同一个机器人上使用 [Telegram Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-telegramtrigger/) 节点，n8n 会自动在触发器与 **Approve Within Chat** 之间共用该 Webhook：无需第二个机器人。如果该触发器在此功能可用之前就已激活，请重新激活其工作流（或更新到最新版本），以便按钮点击能到达 n8n。如果该机器人的 Webhook 已被 n8n 之外的程序占用，请为 **Approve Within Chat** 使用另一个机器人，或关闭该选项。
+
+:::note
+**回退为链接按钮**
+
+如果你的实例无法通过公网 HTTPS 访问，或者你关闭了 **Approve Within Chat**，节点会改为发送链接按钮。
 :::
 
 :::note
-**Private chats, groups, and channels**
+**私聊、群组和频道**
 
-Button taps behave the same way in private chats, groups, and channels. As with any other **Message** operation, your bot needs to be a member of the channel to post and edit messages there. Refer to [Common Issues | Add a bot to a Telegram channel](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/common-issues/#add-a-bot-to-a-telegram-channel) for more information.
+按钮点击在私聊、群组和频道中的表现一致。与其他 **Message** 操作一样，机器人必须是频道成员才能在其中发送和编辑消息。更多信息参见[常见问题 | 把机器人添加到 Telegram 频道](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/common-issues/#add-a-bot-to-a-telegram-channel)。
 :::
 
-Turning on **Approve Within Chat** reveals these fields beneath it, in the same **Advanced Interactivity** section:
+开启 **Approve Within Chat** 后，其下方会显示以下字段（同属 **Advanced Interactivity** 部分）：
 
-* **Restrict Who Can Approve**: The Telegram user IDs allowed to approve or decline. Separate multiple IDs with a comma. If you leave this empty, anyone who can see the message can respond.
-* **Unauthorized Reply**: The message shown, as a Telegram popup, to someone who taps a button but isn't on the approver list.
-* **After Decision**: What happens to the message after someone responds:
-  * **Show Outcome and Remove Buttons**: Removes the buttons and adds a line showing who approved or declined.
-  * **Remove Buttons Only**: Removes the buttons without adding an outcome line.
-  * **Keep Message Unchanged**: Leaves the message as it was.
+* **Restrict Who Can Approve**：允许批准或拒绝的 Telegram 用户 ID。多个 ID 用逗号分隔。如果留空，任何能看到消息的人都可以响应。
+* **Unauthorized Reply**：向点击了按钮但不在审批人列表中的人显示的 Telegram 弹窗消息。
+* **After Decision**：有人响应后消息的处理方式：
+  * **Show Outcome and Remove Buttons**：移除按钮，并添加一行显示批准或拒绝者。
+  * **Remove Buttons Only**：仅移除按钮，不添加结果说明。
+  * **Keep Message Unchanged**：消息保持原样。
 
 #### Free Text <a id="free-text"></a>
 
-When using the Free Text response type, the following options are available:
+使用 Free Text 响应类型时，可使用以下选项：
 
-* **Message Button Label**: The label to use for message button. The default choice is `Respond`.
-* **Response Form Title**: The title of the form where users provide their response.
-* **Response Form Description**: A description for the form where users provide their response.
-* **Response Form Button Label**: The label for the button on the form to submit their response. The default choice is `Submit`.
-* **Limit Wait Time**: Whether the workflow will automatically resume execution after a specified time limit. This can be an interval or a specific wall time.
+* **Message Button Label**：消息按钮使用的标签。默认为 `Respond`。
+* **Response Form Title**：用户填写响应的表单的标题。
+* **Response Form Description**：用户填写响应的表单的描述。
+* **Response Form Button Label**：表单上提交响应按钮的标签。默认为 `Submit`。
+* **Limit Wait Time**：工作流是否会在指定时限后自动恢复执行。可以是一段时间间隔，也可以是某个具体时刻。
 
 #### Custom Form <a id="custom-form"></a>
 
-When using the Custom Form response type, you build a form using the fields and options you want.
+使用 Custom Form 响应类型时，你可以用所需的字段和选项搭建一个表单。
 
-You can customize each form element with the settings outlined in the [n8n Form trigger's form elements](/integrations/builtin/core-nodes/n8n-nodes-base-formtrigger/#form-elements). To add more fields, select the **Add Form Element** button.
+你可以按照 [n8n Form 触发器的表单元素](/integrations/builtin/core-nodes/n8n-nodes-base-formtrigger/#form-elements)中列出的设置来自定义每个表单元素。要添加更多字段，请选择 **Add Form Element** 按钮。
 
-The following options are also available:
+此外还可以使用以下选项：
 
-* **Message Button Label**: The label to use for message button. The default choice is `Respond`.
-* **Response Form Title**: The title of the form where users provide their response.
-* **Response Form Description**: A description for the form where users provide their response.
-* **Response Form Button Label**: The label for the button on the form to submit their response. The default choice is `Submit`.
-* **Limit Wait Time**: Whether the workflow will automatically resume execution after a specified time limit. This can be an interval or a specific wall time.
+* **Message Button Label**：消息按钮使用的标签。默认为 `Respond`。
+* **Response Form Title**：用户填写响应的表单的标题。
+* **Response Form Description**：用户填写响应的表单的描述。
+* **Response Form Button Label**：表单上提交响应按钮的标签。默认为 `Submit`。
+* **Limit Wait Time**：工作流是否会在指定时限后自动恢复执行。可以是一段时间间隔，也可以是某个具体时刻。
 
 ## Send Photo <a id="send-photo"></a>
 
-Use this operation to send a photo to the chat using the Bot API [sendPhoto](https://core.telegram.org/bots/api#sendphoto) method.
+此操作使用 Bot API 的 [sendPhoto](https://core.telegram.org/bots/api#sendphoto) 方法向聊天发送照片。
 
-Enter these parameters:
+输入以下参数：
 
-* **Credential to connect with**: Create or select an existing [Telegram credential](/integrations/builtin/credentials/telegram/).
-* **Resource**: Select **Message**.
-* **Operation**: Select **Send Photo**.
-* **Chat ID**: Enter the Chat ID or username of the channel you wish to send the photo to in the format `@channelusername`.
-  * To feed a Chat ID directly into this node, use the [Telegram Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-telegramtrigger/) node. Refer to [Common Issues | Get the Chat ID](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/common-issues/#get-the-chat-id) for more information.
-* **Binary File**: To send a binary file from the node itself, turn this option on. If you turn this parameter on, you must enter the **Input Binary Field** containing the file you want to send.
-* **Photo**: If you aren't using the **Binary File**, enter the photo to send here. Pass a `file_id` to send a file that exists on the Telegram servers (recommended) or an HTTP URL for Telegram to get a file from the internet.
-* **Reply Markup**: Use this parameter to set more interface options. Refer to [Reply Markup parameters](#reply-markup-parameters) for more information on these options and how to use them.
+* **Credential to connect with**：创建或选择一个已有的 [Telegram 凭据](/integrations/builtin/credentials/telegram/)。
+* **Resource**：选择 **Message**。
+* **Operation**：选择 **Send Photo**。
+* **Chat ID**：输入你要向其发送照片的频道的 Chat ID 或用户名，格式为 `@channelusername`。
+  * 要把 Chat ID 直接传入该节点，可使用 [Telegram Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-telegramtrigger/) 节点。更多信息参见[常见问题 | 获取 Chat ID](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/common-issues/#get-the-chat-id)。
+* **Binary File**：要从节点自身发送二进制文件，请开启此选项。开启后，必须填写包含要发送文件的 **Input Binary Field**。
+* **Photo**：如果不使用 **Binary File**，在此填写要发送的照片。可传入 `file_id` 发送 Telegram 服务器上已有的文件（推荐），或传入 HTTP URL 让 Telegram 从互联网获取文件。
+* **Reply Markup**：使用此参数设置更多界面选项。这些选项及用法的更多信息参见 [Reply Markup 参数](#reply-markup-parameters)。
 
-Refer to Telegram's Bot API [sendPhoto](https://core.telegram.org/bots/api#sendphoto) documentation for more information.
+更多信息参见 Telegram Bot API 的 [sendPhoto](https://core.telegram.org/bots/api#sendphoto) 文档。
 
-### Send Photo additional fields <a id="send-photo-additional-fields"></a>
+### Send Photo 附加字段 <a id="send-photo-additional-fields"></a>
 
-Use the **Additional Fields** to further refine the behavior of the node using optional fields in Telegram's sendPhoto method. Select **Add Field** to add any of the following:
+使用 **Additional Fields** 中的可选字段（来自 Telegram 的 sendPhoto 方法）进一步细化节点行为。选择 **Add Field** 添加以下任意字段：
 
-* **Caption**: Enter a caption text for the file, max of 1024 characters.
-* **Disable Notification**: Choose whether to send the notification silently (turned on) or with a standard notification (turned off).
-* **Parse Mode**: Enter the parser to use for any related text. Options include **HTML** (default), **Markdown (Legacy)**, **MarkdownV2**. Refer to Telegram's [Formatting options](https://core.telegram.org/bots/api#formatting-options) for more information on these options.
-* **Reply To Message ID**: If the message is a reply, enter the ID of the message it's replying to.
-* **Message Thread ID**: Enter a unique identifier for the target message thread (topic) of the forum; for forum supergroups only.
+* **Caption**：输入文件的说明文字，最多 1024 个字符。
+* **Disable Notification**：选择静默发送通知（开启）还是以标准通知发送（关闭）。
+* **Parse Mode**：输入用于相关文本的解析器。选项包括 **HTML**（默认）、**Markdown (Legacy)** 和 **MarkdownV2**。这些选项的更多信息参见 Telegram 的 [Formatting options](https://core.telegram.org/bots/api#formatting-options)。
+* **Reply To Message ID**：如果该消息是回复，输入它所回复消息的 ID。
+* **Message Thread ID**：输入论坛（forum）目标消息串（话题）的唯一标识符；仅限论坛超级群组。
 
 ## Send Sticker <a id="send-sticker"></a>
 
-Use this method to send static .WEBP, animated .TGS, or video .WEBM stickers using the Bot API [sendSticker](https://core.telegram.org/bots/api#sendsticker) method.
+此操作使用 Bot API 的 [sendSticker](https://core.telegram.org/bots/api#sendsticker) 方法发送静态 .WEBP、动态 .TGS 或视频 .WEBM 贴纸。
 
-Enter these parameters:
+输入以下参数：
 
-* **Credential to connect with**: Create or select an existing [Telegram credential](/integrations/builtin/credentials/telegram/).
-* **Resource**: Select **Message**.
-* **Operation**: Select **Send Sticker**.
-* **Chat ID**: Enter the Chat ID or username of the channel you wish to send the sticker to in the format `@channelusername`.
-  * To feed a Chat ID directly into this node, use the [Telegram Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-telegramtrigger/) node. Refer to [Common Issues | Get the Chat ID](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/common-issues/#get-the-chat-id) for more information.
-* **Binary File**: To send a binary file from the node itself, turn this option on. If you turn this parameter on, you must enter the **Input Binary Field** containing the file you want to send.
-* **Sticker**: If you aren't using the **Binary File**, enter the photo to send here. Pass a `file_id` to send a file that exists on the Telegram servers (recommended) or an HTTP URL for Telegram to get a file from the internet.
-* **Reply Markup**: Use this parameter to set more interface options. Refer to [Reply Markup parameters](#reply-markup-parameters) for more information on these options and how to use them.
+* **Credential to connect with**：创建或选择一个已有的 [Telegram 凭据](/integrations/builtin/credentials/telegram/)。
+* **Resource**：选择 **Message**。
+* **Operation**：选择 **Send Sticker**。
+* **Chat ID**：输入你要向其发送贴纸的频道的 Chat ID 或用户名，格式为 `@channelusername`。
+  * 要把 Chat ID 直接传入该节点，可使用 [Telegram Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-telegramtrigger/) 节点。更多信息参见[常见问题 | 获取 Chat ID](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/common-issues/#get-the-chat-id)。
+* **Binary File**：要从节点自身发送二进制文件，请开启此选项。开启后，必须填写包含要发送文件的 **Input Binary Field**。
+* **Sticker**：如果不使用 **Binary File**，在此填写要发送的贴纸。可传入 `file_id` 发送 Telegram 服务器上已有的文件（推荐），或传入 HTTP URL 让 Telegram 从互联网获取文件。
+* **Reply Markup**：使用此参数设置更多界面选项。这些选项及用法的更多信息参见 [Reply Markup 参数](#reply-markup-parameters)。
 
-Refer to Telegram's Bot API [sendSticker](https://core.telegram.org/bots/api#sendsticker) documentation for more information.
+更多信息参见 Telegram Bot API 的 [sendSticker](https://core.telegram.org/bots/api#sendsticker) 文档。
 
-### Send Sticker additional fields <a id="send-sticker-additional-fields"></a>
+### Send Sticker 附加字段 <a id="send-sticker-additional-fields"></a>
 
-Use the **Additional Fields** to further refine the behavior of the node using optional fields in Telegram's sendSticker method. Select **Add Field** to add any of the following:
+使用 **Additional Fields** 中的可选字段（来自 Telegram 的 sendSticker 方法）进一步细化节点行为。选择 **Add Field** 添加以下任意字段：
 
-* **Disable Notification**: Choose whether to send the notification silently (turned on) or with a standard notification (turned off).
-* **Reply To Message ID**: If the message is a reply, enter the ID of the message it's replying to.
-* **Message Thread ID**: Enter a unique identifier for the target message thread (topic) of the forum; for forum supergroups only.
+* **Disable Notification**：选择静默发送通知（开启）还是以标准通知发送（关闭）。
+* **Reply To Message ID**：如果该消息是回复，输入它所回复消息的 ID。
+* **Message Thread ID**：输入论坛（forum）目标消息串（话题）的唯一标识符；仅限论坛超级群组。
 
 ## Send Video <a id="send-video"></a>
 
-Use this operation to send a video to the chat using the Bot API [sendVideo](https://core.telegram.org/bots/api#sendvideo) method.
+此操作使用 Bot API 的 [sendVideo](https://core.telegram.org/bots/api#sendvideo) 方法向聊天发送视频。
 
-Enter these parameters:
+输入以下参数：
 
-* **Credential to connect with**: Create or select an existing [Telegram credential](/integrations/builtin/credentials/telegram/).
-* **Resource**: Select **Message**.
-* **Operation**: Select **Send Video**.
-* **Chat ID**: Enter the Chat ID or username of the channel you wish to send the video to in the format `@channelusername`.
-  * To feed a Chat ID directly into this node, use the [Telegram Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-telegramtrigger/) node. Refer to [Common Issues | Get the Chat ID](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/common-issues/#get-the-chat-id) for more information.
-* **Binary File**: To send a binary file from the node itself, turn this option on. If you turn this parameter on, you must enter the **Input Binary Field** containing the file you want to send.
-* **Video**: If you aren't using the **Binary File**, enter the video to send here. Pass a `file_id` to send a file that exists on the Telegram servers (recommended) or an HTTP URL for Telegram to get a file from the internet.
-* **Reply Markup**: Use this parameter to set more interface options. Refer to [Reply Markup parameters](#reply-markup-parameters) for more information on these options and how to use them.
+* **Credential to connect with**：创建或选择一个已有的 [Telegram 凭据](/integrations/builtin/credentials/telegram/)。
+* **Resource**：选择 **Message**。
+* **Operation**：选择 **Send Video**。
+* **Chat ID**：输入你要向其发送视频的频道的 Chat ID 或用户名，格式为 `@channelusername`。
+  * 要把 Chat ID 直接传入该节点，可使用 [Telegram Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-telegramtrigger/) 节点。更多信息参见[常见问题 | 获取 Chat ID](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/common-issues/#get-the-chat-id)。
+* **Binary File**：要从节点自身发送二进制文件，请开启此选项。开启后，必须填写包含要发送文件的 **Input Binary Field**。
+* **Video**：如果不使用 **Binary File**，在此填写要发送的视频。可传入 `file_id` 发送 Telegram 服务器上已有的文件（推荐），或传入 HTTP URL 让 Telegram 从互联网获取文件。
+* **Reply Markup**：使用此参数设置更多界面选项。这些选项及用法的更多信息参见 [Reply Markup 参数](#reply-markup-parameters)。
 
-Refer to Telegram's Bot API [sendVideo](https://core.telegram.org/bots/api#sendvideo) documentation for more information.
+更多信息参见 Telegram Bot API 的 [sendVideo](https://core.telegram.org/bots/api#sendvideo) 文档。
 
-### Send Video additional fields <a id="send-video-additional-fields"></a>
+### Send Video 附加字段 <a id="send-video-additional-fields"></a>
 
-Use the **Additional Fields** to further refine the behavior of the node using optional fields in Telegram's sendVideo method. Select **Add Field** to add any of the following:
+使用 **Additional Fields** 中的可选字段（来自 Telegram 的 sendVideo 方法）进一步细化节点行为。选择 **Add Field** 添加以下任意字段：
 
-* **Caption**: Enter a caption text for the video, max of 1024 characters.
-* **Disable Notification**: Choose whether to send the notification silently (turned on) or with a standard notification (turned off).
-* **Duration**: Enter the video's duration in seconds.
-* **Height**: Enter the height of the video.
-* **Parse Mode**: Enter the parser to use for any related text. Options include **HTML** (default), **Markdown (Legacy)**, **MarkdownV2**. Refer to Telegram's [Formatting options](https://core.telegram.org/bots/api#formatting-options) for more information on these options.
-* **Reply To Message ID**: If the message is a reply, enter the ID of the message it's replying to.
-* **Message Thread ID**: Enter a unique identifier for the target message thread (topic) of the forum; for forum supergroups only.
-* **Thumbnail**: Add the thumbnail of the file sent. Ignore this field if thumbnail generation for the file is supported server-side. The thumbnail should meet these specs:
-  * JPEG format
-  * Less than 200 KB in size
-  * Width and height less than 320px.
-* **Width**: Enter the width of the video.
+* **Caption**：输入视频的说明文字，最多 1024 个字符。
+* **Disable Notification**：选择静默发送通知（开启）还是以标准通知发送（关闭）。
+* **Duration**：输入视频的时长（秒）。
+* **Height**：输入视频的高度。
+* **Parse Mode**：输入用于相关文本的解析器。选项包括 **HTML**（默认）、**Markdown (Legacy)** 和 **MarkdownV2**。这些选项的更多信息参见 Telegram 的 [Formatting options](https://core.telegram.org/bots/api#formatting-options)。
+* **Reply To Message ID**：如果该消息是回复，输入它所回复消息的 ID。
+* **Message Thread ID**：输入论坛（forum）目标消息串（话题）的唯一标识符；仅限论坛超级群组。
+* **Thumbnail**：添加所发送文件的缩略图。如果该文件的缩略图可由服务端生成，请忽略此字段。缩略图应满足以下规格：
+  * JPEG 格式
+  * 大小小于 200 KB
+  * 宽度和高度小于 320px。
+* **Width**：输入视频的宽度。
 
 ## Unpin Chat Message <a id="unpin-chat-message"></a>
 
-Use this operation to unpin a message from the chat using the Bot API [unpinChatMessage](https://core.telegram.org/bots/api#unpinchatmessage) method.
+此操作使用 Bot API 的 [unpinChatMessage](https://core.telegram.org/bots/api#unpinchatmessage) 方法取消置顶聊天中的消息。
 
-Enter these parameters:
+输入以下参数：
 
-* **Credential to connect with**: Create or select an existing [Telegram credential](/integrations/builtin/credentials/telegram/).
-* **Resource**: Select **Message**.
-* **Operation**: Select **Pin Chat Message**.
-* **Chat ID**: Enter the Chat ID or username of the channel you wish to unpin the message from in the format `@channelusername`.
-  * To feed a Chat ID directly into this node, use the [Telegram Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-telegramtrigger/) node. Refer to [Common Issues | Get the Chat ID](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/common-issues/#get-the-chat-id) for more information.
-* **Message ID**: Enter the unique identifier of the message you want to unpin.
+* **Credential to connect with**：创建或选择一个已有的 [Telegram 凭据](/integrations/builtin/credentials/telegram/)。
+* **Resource**：选择 **Message**。
+* **Operation**：选择 **Pin Chat Message**。
+* **Chat ID**：输入你要从中取消置顶消息的频道的 Chat ID 或用户名，格式为 `@channelusername`。
+  * 要把 Chat ID 直接传入该节点，可使用 [Telegram Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-telegramtrigger/) 节点。更多信息参见[常见问题 | 获取 Chat ID](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/common-issues/#get-the-chat-id)。
+* **Message ID**：输入你要取消置顶的消息的唯一标识符。
 
-Refer to the Telegram Bot API [unpinChatMessage](https://core.telegram.org/bots/api#unpinchatmessage) documentation for more information.
+更多信息参见 Telegram Bot API 的 [unpinChatMessage](https://core.telegram.org/bots/api#unpinchatmessage) 文档。
 
-## Reply Markup parameters <a id="reply-markup-parameters"></a>
+## Reply Markup 参数 <a id="reply-markup-parameters"></a>
 
-For most of the **Message** **Send** actions (such as Send Animation, Send Audio), use the **Reply Markup** parameter to set more interface options:
+对于大多数 **Message** 的 **Send** 类操作（例如 Send Animation、Send Audio），可以使用 **Reply Markup** 参数设置更多界面选项：
 
-* **Force Reply**: The Telegram client will act as if the user has selected the bot's message and tapped **Reply**, automatically displaying a reply interface to the user. Refer to [Force Reply parameters](#force-reply-parameters) for further guidance on this option.
-* **Inline Keyboard**: Display an inline keyboard right next to the message. Refer to [Inline Keyboard parameters](#inline-keyboard-parameters) for further guidance on this option.
-* **Reply Keyboard**: Display a custom keyboard with reply options. Refer to [Reply Keyboard parameters](#reply-keyboard-parameters) for further guidance on this option.
-* **Reply Keyboard Remove**: The Telegram client will remove the current custom keyboard and display the default letter-keyboard. Refer to [Reply Keyboard parameters](#reply-keyboard-remove-parameters) for further guidance on this option.
+* **Force Reply**：Telegram 客户端会表现得就像用户已选中机器人的消息并点击了 **Reply**，自动向用户显示回复界面。此选项的进一步说明参见 [Force Reply 参数](#force-reply-parameters)。
+* **Inline Keyboard**：在消息旁边显示内联键盘（inline keyboard）。此选项的进一步说明参见 [Inline Keyboard 参数](#inline-keyboard-parameters)。
+* **Reply Keyboard**：显示带有回复选项的自定义键盘。此选项的进一步说明参见 [Reply Keyboard 参数](#reply-keyboard-parameters)。
+* **Reply Keyboard Remove**：Telegram 客户端会移除当前的自定义键盘，并显示默认的字母键盘。此选项的进一步说明参见 [Reply Keyboard 参数](#reply-keyboard-remove-parameters)。
 
 :::note
-**Telegram Business accounts**
+**Telegram Business 账户**
 
-Telegram restricts the following options in channels and for messages sent on behalf of a Telegram Business account:
+Telegram 会在频道中，以及以 Telegram Business 账户名义发送的消息中，限制以下选项：
 
 * Force Reply
 * Reply Keyboard
 * Reply Keyboard Remove
   :::
 
-### Force Reply parameters <a id="force-reply-parameters"></a>
+### Force Reply 参数 <a id="force-reply-parameters"></a>
 
-**Force Reply** is useful if you want to create user-friendly step-by-step interfaces without having to sacrifice privacy mode.
+如果你想打造对用户友好的分步式界面，又不想牺牲隐私模式（privacy mode），**Force Reply** 会很有用。
 
-If you select **Reply Markup > Force Reply**, choose from these **Force Reply** parameters:
+如果选择 **Reply Markup > Force Reply**，可以从以下 **Force Reply** 参数中进行选择：
 
-* **Force Reply**: Turn on to show the reply interface to the user, as if they had selected the bot's message and tapped **Reply**.
-* **Selective**: Turn this on if you want to force reply from these users only:
-  * Users that are `@mentioned` in the text of the message.
-  * The sender of the original message, if this Send Animation message is a reply to a message.
+* **Force Reply**：开启后向用户显示回复界面，就像他们已选中机器人的消息并点击了 **Reply**。
+* **Selective**：如果只想让以下用户强制回复，请开启此项：
+  * 在消息文本中被 `@mentioned`（@提及）的用户。
+  * 原消息的发送者（如果本条 Send Animation 消息是对某条消息的回复）。
 
-Refer to [ForceReply](https://core.telegram.org/bots/api#forcereply) for more information.
+更多信息参见 [ForceReply](https://core.telegram.org/bots/api#forcereply)。
 
-### Inline Keyboard parameters <a id="inline-keyboard-parameters"></a>
+### Inline Keyboard 参数 <a id="inline-keyboard-parameters"></a>
 
-If you select **Reply Markup > Inline Keyboard**, define the inline keyboard buttons you want to display using the **Add Button** option. To add more rows to your keyboard, use **Add Keyboard Row**.
+如果选择 **Reply Markup > Inline Keyboard**，可以使用 **Add Button** 选项定义要显示的内联键盘按钮。要添加更多键盘行，请使用 **Add Keyboard Row**。
 
-Refer to [InlineKeyboardMarkup](https://core.telegram.org/bots/api#inlinekeyboardmarkup) and [InlineKeyboardButtons](https://core.telegram.org/bots/api#inlinekeyboardbutton) for more information.
+更多信息参见 [InlineKeyboardMarkup](https://core.telegram.org/bots/api#inlinekeyboardmarkup) 和 [InlineKeyboardButtons](https://core.telegram.org/bots/api#inlinekeyboardbutton)。
 
-### Reply Keyboard parameters <a id="reply-keyboard-parameters"></a>
+### Reply Keyboard 参数 <a id="reply-keyboard-parameters"></a>
 
-If you select **Reply Markup > Reply Keyboard**, use the **Reply Keyboard** section to define the buttons and rows in your Reply Keyboard.
+如果选择 **Reply Markup > Reply Keyboard**，可以使用 **Reply Keyboard** 部分定义 Reply Keyboard 中的按钮和行。
 
-Use the **Reply Keyboard Options** to further refine the keyboard's behavior:
+使用 **Reply Keyboard Options** 进一步细化键盘行为：
 
-* **Resize Keyboard**: Choose whether to request the Telegram client to resize the keyboard vertically for optimal fit (turned on) or whether to use the same height as the app's standard keyboard (turned off).
-* **One Time Keyboard**: Choose whether the Telegram client should hide the keyboard as soon as a user uses it (turned on) or to keep displaying it (turned off).
-* **Selective**: Turn this on if you want to show the keyboard to these users only:
-  * Users that are `@mentioned` in the text of the message.
-  * The sender of the original message, if this Send Animation message is a reply to a message.
+* **Resize Keyboard**：选择是否请求 Telegram 客户端在垂直方向调整键盘大小以获得最佳适配（开启），还是使用与应用标准键盘相同的高度（关闭）。
+* **One Time Keyboard**：选择 Telegram 客户端是否应在用户使用后立即隐藏键盘（开启），还是继续显示（关闭）。
+* **Selective**：如果只想让以下用户看到键盘，请开启此项：
+  * 在消息文本中被 `@mentioned`（@提及）的用户。
+  * 原消息的发送者（如果本条 Send Animation 消息是对某条消息的回复）。
 
-Refer to [ReplyKeyboardMarkup](https://core.telegram.org/bots/api#replykeyboardmarkup) for more information.
+更多信息参见 [ReplyKeyboardMarkup](https://core.telegram.org/bots/api#replykeyboardmarkup)。
 
-### Reply Keyboard Remove parameters <a id="reply-keyboard-remove-parameters"></a>
+### Reply Keyboard Remove 参数 <a id="reply-keyboard-remove-parameters"></a>
 
-If you select **Reply Markup > Reply Keyboard Remove**, choose from these **Reply Keyboard Remove** parameters:
+如果选择 **Reply Markup > Reply Keyboard Remove**，可以从以下 **Reply Keyboard Remove** 参数中进行选择：
 
-* **Remove Keyboard**: Choose whether to request the Telegram client to remove the custom keyboard (turned on) or to keep it (turned off).
-* **Selective**: Turn this on if you want to remove the keyboard for these users only:
-  * Users that are `@mentioned` in the text of the message.
-  * The sender of the original message, if this Send Animation message is a reply to a message.
+* **Remove Keyboard**：选择是否请求 Telegram 客户端移除自定义键盘（开启），还是保留（关闭）。
+* **Selective**：如果只想为以下用户移除键盘，请开启此项：
+  * 在消息文本中被 `@mentioned`（@提及）的用户。
+  * 原消息的发送者（如果本条 Send Animation 消息是对某条消息的回复）。
 
-Refer to [ReplyKeyboardRemove](https://core.telegram.org/bots/api#replykeyboardremove) for more information.
+更多信息参见 [ReplyKeyboardRemove](https://core.telegram.org/bots/api#replykeyboardremove)。
 

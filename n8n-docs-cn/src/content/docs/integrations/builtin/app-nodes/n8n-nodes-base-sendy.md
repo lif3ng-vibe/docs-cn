@@ -3,19 +3,19 @@ title: "Sendy"
 ---
 
 
-Learn how to use the Sendy node in n8n. Follow technical documentation to integrate Sendy node into your workflows.
+了解如何在 n8n 中使用 Sendy 节点。参考技术文档，把 Sendy 节点集成到你的工作流中。
 
-Use the Sendy node to automate work in Sendy, and integrate Sendy with other applications. n8n has built-in support for a wide range of Sendy features, including creating campaigns, and adding, counting, deleting, and getting subscribers.
+用 Sendy 节点自动化 Sendy 中的工作，并把 Sendy 与其他应用集成。n8n 内置支持丰富的 Sendy 功能，包括创建营销活动（campaign），以及添加、统计、删除和获取订阅者（subscriber）。
 
-On this page, you'll find a list of operations the Sendy node supports and links to more resources.
+本页列出 Sendy 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [Sendy credentials](/integrations/builtin/credentials/sendy/) for guidance on setting up authentication.
+身份验证的设置指引参见 [Sendy 凭据](/integrations/builtin/credentials/sendy/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Campaign
   * Create a campaign
@@ -26,7 +26,6 @@ Refer to [Sendy credentials](/integrations/builtin/credentials/sendy/) for guida
   * Unsubscribe user from a list
   * Get the status of subscriber
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Sendy node documentation integration templates](https://n8n.io/integrations/sendy) or [search all templates](https://n8n.io/workflows/)
-
+[浏览 Sendy 节点的集成模板](https://n8n.io/integrations/sendy)或[搜索全部模板](https://n8n.io/workflows/)

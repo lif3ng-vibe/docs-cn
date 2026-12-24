@@ -3,30 +3,30 @@ title: "Application"
 ---
 
 
-Learn how to use the Application object of the Facebook Trigger node in n8n. Follow technical documentation to integrate the Facebook Trigger node's Application object into your workflows.
+了解如何在 n8n 中使用 Facebook Trigger 节点的 Application 对象。参考技术文档，把 Facebook Trigger 节点的 Application 对象集成到你的工作流中。
 
-Use this object to receive updates sent to a specific app. Refer to [Facebook Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-facebooktrigger/) for more information on the trigger itself.
+使用此对象接收发送到特定应用的更新。触发器本身的更多信息参见 [Facebook Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-facebooktrigger/)。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Facebook App credentials documentation](/integrations/builtin/credentials/facebookapp/) for authentication information for this node.
+本节点的身份验证信息参见 [Facebook App 凭据文档](/integrations/builtin/credentials/facebookapp/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [Facebook Trigger integrations](https://n8n.io/integrations/facebook-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [Facebook Trigger 集成](https://n8n.io/integrations/facebook-trigger/) 页面。
 :::
 
-## Trigger configuration <a id="trigger-configuration"></a>
+## 触发器配置 <a id="trigger-configuration"></a>
 
-To configure the trigger with this Object:
+使用此对象配置触发器的步骤：
 
-1. Select the **Credential to connect with**. Select an existing or create a new [Facebook App credential](/integrations/builtin/credentials/facebookapp/).
-2. Enter the **APP ID** of the app connected to your credential. Refer to the [Facebook App credential](/integrations/builtin/credentials/facebookapp/) documentation for more information.
-3. Select **Application** as the **Object**.
-4. **Field Names or IDs**: By default, the node will trigger on all the available events using the `*` wildcard filter. If you'd like to limit the events, use the `X` to remove the star and use the dropdown or an expression to select the updates you're interested in. Options include:
+1. 选择 **Credential to connect with**。选择已有的，或新建一个 [Facebook App 凭据](/integrations/builtin/credentials/facebookapp/)。
+2. 输入凭据所连接应用的 **APP ID**。更多信息参见 [Facebook App 凭据](/integrations/builtin/credentials/facebookapp/) 文档。
+3. **Object** 选择 **Application**。
+4. **Field Names or IDs**：默认情况下，节点会使用 `*` 通配符过滤器对所有可用事件触发。如果你想限制事件范围，用 `X` 移除星号，再通过下拉框或表达式选择你感兴趣的更新。选项包括：
    * **Add Account**
    * **Ads Rules Engine**
    * **Async Requests**
@@ -35,9 +35,8 @@ To configure the trigger with this Object:
    * **Oe Reseller Onboarding Request Created**
    * **Plugin Comment**
    * **Plugin Comment Reply**
-5. In **Options**, turn on the toggle to **Include Values**. This Object type fails without the option enabled.
+5. 在 **Options** 中，打开 **Include Values** 开关。未启用该选项时，此对象类型会执行失败。
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to Meta's [Application](https://developers.facebook.com/docs/graph-api/webhooks/reference/application/) Graph API reference for more information.
-
+更多信息参见 Meta 的 [Application](https://developers.facebook.com/docs/graph-api/webhooks/reference/application/) Graph API 参考文档。

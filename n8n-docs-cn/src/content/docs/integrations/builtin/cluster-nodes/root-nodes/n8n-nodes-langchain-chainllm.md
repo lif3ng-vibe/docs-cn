@@ -2,92 +2,90 @@
 title: "Basic LLM Chain"
 ---
 
+了解如何在 n8n 中使用 Basic LLM Chain 节点。参考技术文档，把 Basic LLM Chain 节点集成到你的工作流中。
 
-Learn how to use the Basic LLM Chain node in n8n. Follow technical documentation to integrate Basic LLM Chain node into your workflows.
+用 Basic LLM Chain 节点设置模型要使用的提示词，并可选地为响应配置一个解析器。
 
-Use the Basic LLM Chain node to set the prompt that the model will use along with setting an optional parser for the response.
-
-On this page, you'll find the node parameters for the Basic LLM Chain node and links to more resources.
+本页列出 Basic LLM Chain 节点的节点参数，并提供更多资源的链接。
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [Basic LLM Chain integrations](https://n8n.io/integrations/basic-llm-chain/) page.
+入门用例示例和模板，参见 n8n 的 [Basic LLM Chain 集成](https://n8n.io/integrations/basic-llm-chain/)页面。
 :::
 
-## Node parameters <a id="node-parameters"></a>
+## 节点参数 <a id="node-parameters"></a>
 
 ### Prompt <a id="prompt"></a>
 
-Select how you want the node to construct the prompt (also known as the user's query or input from the chat).
+选择节点构建提示词（也就是用户查询或聊天输入）的方式。
 
-Choose from:
+可选：
 
-* **Take from previous node automatically**: If you select this option, the node expects an input from a previous node called `chatInput`.
-* **Define below**: If you select this option, provide either static text or an expression for dynamic content to serve as the prompt in the **Prompt (User Message)** field.
+* **Take from previous node automatically**：选择此项时，节点期望前一个节点提供名为 `chatInput` 的输入。
+* **Define below**：选择此项时，在 **Prompt (User Message)** 字段中提供静态文本或生成动态内容的表达式，作为提示词。
 
 ### Require Specific Output Format <a id="require-specific-output-format"></a>
 
-This parameter controls whether you want the node to require a specific output format. When turned on, n8n prompts you to connect one of these output parsers to the node:
+此参数控制是否要求节点按特定格式输出。打开后，n8n 会提示你给节点连接以下输出解析器之一：
 
 * [Auto-fixing Output Parser](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-outputparserautofixing/)
 * [Item List Output Parser](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-outputparseritemlist/)
 * [Structured Output Parser](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-outputparserstructured/)
 
-## Chat Messages <a id="chat-messages"></a>
+## 聊天消息 <a id="chat-messages"></a>
 
-Use **Chat Messages** when you're using a chat model to set a message.
+当你使用聊天模型来设置消息时，请使用 **Chat Messages**。
 
-n8n ignores these options if you don't connect a chat model. Select the **Type Name or ID** you want the node to use:
+如果没有连接聊天模型，n8n 会忽略这些选项。选择你希望节点使用的 **Type Name or ID**：
 
 #### AI <a id="ai"></a>
 
-Enter a sample expected response in the **Message** field. The model will try to respond in the same way in its messages.
+在 **Message** 字段中输入一段预期的示例响应。模型会在自己的消息中尝试以同样的方式回应。
 
 #### System <a id="system"></a>
 
-Enter a system **Message** to include with the user input to help guide the model in what it should do.
+输入一条系统 **Message**，与用户输入一起传给模型，帮助引导模型该做什么。
 
-Use this option for things like defining tone, for example: `Always respond talking like a pirate`.
+这个选项适合用来定义语气之类的东西，例如：`Always respond talking like a pirate`。
 
 #### User <a id="user"></a>
 
-Enter a sample user input. Using this with the AI option can help improve the output of the agent. Using both together provides a sample of an input and expected response (the **AI Message**) for the model to follow.
+输入一段示例用户输入。它与 AI 选项搭配使用有助于提升智能体的输出质量。两者一起提供了输入与预期响应（即 **AI Message**）的示例，供模型参照。
 
-Select one of these input types:
+选择以下输入类型之一：
 
-* **Text**: Enter a sample user input as a text **Message**.
-* **Image (Binary)**: Select a binary input from a previous node. Enter the **Image Data Field Name** to identify which binary field from the previous node contains the image data.
-* **Image (URL)**: Use this option to feed an image in from a URL. Enter the **Image URL**.
+* **Text**：以文本 **Message** 的形式输入示例用户输入。
+* **Image (Binary)**：从前一个节点选择一个二进制输入。输入 **Image Data Field Name**，标明前一个节点中包含图像数据的二进制字段。
+* **Image (URL)**：用此选项从 URL 输入图像。输入 **Image URL**。
 
-For both the **Image** types, select the **Image Details** to control how the model processes the image and generates its textual understanding. Choose from:
+对于两种 **Image** 类型，都请选择 **Image Details**，控制模型如何处理图像并生成对图像的文字理解。可选：
 
-* **Auto**: The model uses the auto setting, which looks at the image input size and decide if it should use the Low or High setting.
-* **Low**: The model receives a low-resolution 512px x 512px version of the image and represents the image with a budget of 65 tokens. This allows the API to return faster responses and consume fewer input tokens. Use this option for use cases that don't require high detail.
-* **High**: The model can access the low-resolution image and then creates detailed crops of input images as 512px squares based on the input image size. Each of the detailed crops uses twice the token budget (65 tokens) for a total of 129 tokens. Use this option for use cases that require high detail.
+* **Auto**：模型使用 auto 设置，根据图像输入的大小自行决定用 Low 还是 High。
+* **Low**：模型收到一个 512px x 512px 的低分辨率图像版本，用 65 个 token 的预算来表示该图像。这能让 API 响应更快、消耗更少的输入 token。适用于不需要高细节的用例。
+* **High**：模型先访问低分辨率图像，然后根据输入图像的尺寸生成 512px 方块的细节裁剪。每个细节裁剪消耗两倍的 token 预算（65 个），总计 129 个。适用于需要高细节的用例。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Basic LLM Chain node documentation integration templates](https://n8n.io/integrations/basic-llm-chain) or [search all templates](https://n8n.io/workflows/)
+[浏览 Basic LLM Chain 节点文档的集成模板](https://n8n.io/integrations/basic-llm-chain)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [LangChain's models documentation](https://docs.langchain.com/oss/javascript/langchain/models) for more information about the service.
+更多关于该服务的信息，参见 [LangChain 模型文档](https://docs.langchain.com/oss/javascript/langchain/models)。
 
-View n8n's [Advanced AI](/build/integrate-ai/) documentation.
+查看 n8n 的 [Advanced AI](/build/integrate-ai/) 文档。
 
-## Common issues <a id="common-issues"></a>
+## 常见问题 <a id="common-issues"></a>
 
-Here are some common errors and issues with the Basic LLM Chain node and steps to resolve or troubleshoot them.
+以下是 Basic LLM Chain 节点的一些常见错误和问题，以及解决或排查它们的步骤。
 
 ### No prompt specified error <a id="no-prompt-specified-error"></a>
 
-This error displays when the **Prompt** is empty or invalid.
+当 **Prompt** 为空或无效时会显示这个错误。
 
-You might see this error in one of two scenarios:
+以下两种场景下你可能会遇到这个错误：
 
-1. When you've set the **Prompt** to **Define below** and haven't entered anything in the **Text** field.
-   * To resolve, enter a valid prompt in the **Text** field.
-2. When you've set the **Prompt** to **Connected Chat Trigger Node** and the incoming data has no field called `chatInput`.
-   * The node expects the `chatInput` field. If your previous node doesn't have this field, add an [Edit Fields (Set)](/integrations/builtin/core-nodes/n8n-nodes-base-set/) node to edit an incoming field name to `chatInput`.
-
+1. 你把 **Prompt** 设为 **Define below**，但没有在 **Text** 字段中输入任何内容。
+   * 解决方法：在 **Text** 字段里输入有效的提示词。
+2. 你把 **Prompt** 设为 **Connected Chat Trigger Node**，而传入数据中没有名为 `chatInput` 的字段。
+   * 节点期望有 `chatInput` 字段。如果前一个节点没有这个字段，可以添加一个 [Edit Fields (Set)](/integrations/builtin/core-nodes/n8n-nodes-base-set/) 节点，把传入字段名改成 `chatInput`。

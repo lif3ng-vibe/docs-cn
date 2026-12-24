@@ -3,7 +3,6 @@ title: "Customer Messenger (n8n Training)"
 ---
 
 
-Learn how to use the Customer Messenger (n8n Training) node in n8n. Follow technical documentation to integrate Customer Messenger (n8n Training) node into your workflows.
+了解如何在 n8n 中使用 Customer Messenger (n8n Training) 节点。参考技术文档，把 Customer Messenger (n8n Training) 节点集成到你的工作流中。
 
-Use this node only for the n8n new user onboarding tutorial. It provides no further functionality.
-
+此节点仅用于 n8n 新用户入门教程，不提供其他功能。

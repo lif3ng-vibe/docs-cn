@@ -3,55 +3,54 @@ title: "Page"
 ---
 
 
-Learn how to use the Page object of the Facebook Trigger node in n8n. Follow technical documentation to integrate the Facebook Trigger node's Page object into your workflows.
+了解如何在 n8n 中使用 Facebook Trigger 节点的 Page 对象。参考技术文档，把 Facebook Trigger 节点的 Page 对象集成到你的工作流中。
 
-Use this object to receive updates when updates to your page profile fields or profile settings occur or someone mentions your page. Refer to [Facebook Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-facebooktrigger/) for more information on the trigger itself.
+使用此对象在以下情况接收更新：你的主页（Page）资料字段或资料设置发生变更，或有人提及你的主页。触发器本身的更多信息参见 [Facebook Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-facebooktrigger/)。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Facebook App credentials documentation](/integrations/builtin/credentials/facebookapp/) for authentication information for this node.
+本节点的身份验证信息参见 [Facebook App 凭据文档](/integrations/builtin/credentials/facebookapp/)。
 :::
 
 :::note
-**Examples and templates**
+**示例与模板**
 
-For usage examples and templates to help you get started, refer to n8n's [Facebook Trigger integrations](https://n8n.io/integrations/facebook-trigger/) page.
+帮助你上手的用法示例和模板，参见 n8n 的 [Facebook Trigger 集成](https://n8n.io/integrations/facebook-trigger/) 页面。
 :::
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-This Object requires some configuration in your app and page before you can use the trigger:
+在使用此触发器之前，需要先对你的应用和主页做一些配置：
 
-1. At least one page admin needs to grant the `manage_pages` permission to your app.
-2. The page admin needs to have at least moderator privileges. If they don't, they won't receive all content.
-3. You'll also need to add the app to your page, and you may need to go to the [Graph API explorer](https://developers.facebook.com/tools/explorer/) and execute this call with your app token:
+1. 至少一名主页管理员需要向你的应用授予 `manage_pages` 权限。
+2. 该主页管理员需要至少拥有 moderator（审核员）权限。否则他们无法收到全部内容。
+3. 你还需要把应用添加到你的主页，并且可能需要前往 [Graph API explorer](https://developers.facebook.com/tools/explorer/)，用你的应用 token 执行以下调用：
 
    ```
    {page-id}/subscribed_apps?subscribed_fields=feed
    ```
 
-## Trigger configuration <a id="trigger-configuration"></a>
+## 触发器配置 <a id="trigger-configuration"></a>
 
-To configure the trigger with this Object:
+使用此对象配置触发器的步骤：
 
-1. Select the **Credential to connect with**. Select an existing or create a new [Facebook App credential](/integrations/builtin/credentials/facebookapp/).
-2. Enter the **APP ID** of the app connected to your credential. Refer to the [Facebook App credential](/integrations/builtin/credentials/facebookapp/) documentation for more information.
-3. Select **Page** as the **Object**.
-4. **Field Names or IDs**: By default, the node will trigger on all the available events using the `*` wildcard filter. If you'd like to limit the events, use the `X` to remove the star and use the dropdown or an expression to select the updates you're interested in. Options include individual profile fields, as well as:
-   * **Feed**: Describes most changes to a page's feed, including posts, likes, shares, and so on.
-   * **Leadgen**: Notifies you when a page's lead generation settings change.
-   * **Live Videos**: Notifies you when a page's live video status changes.
-   * **Mention**: Notifies you when new mentions in pages, comments, and so on occur.
-   * **Merchant Review**: Notifies you when a page's merchant review settings change.
-   * **Page Change Proposal**: Notifies you when Facebook suggests proposed changes for your Facebook Page.
-   * **Page Upcoming Change**: Notifies you about upcoming changes that will occur on your Facebook Page. Facebook has suggested these changes and they may have a deadline to accept or reject before automatically taking effect.
-   * **Product Review**: Notifies you when a page's product review settings change.
-   * **Ratings**: Notifies you when a page's ratings change, including new ratings or when a user comments on or reacts to a rating.
-   * **Videos**: Notifies you when the encoding status of a video on a page changes.
-5. In **Options**, turn on the toggle to **Include Values**. This Object type fails without the option enabled.
+1. 选择 **Credential to connect with**。选择已有的，或新建一个 [Facebook App 凭据](/integrations/builtin/credentials/facebookapp/)。
+2. 输入凭据所连接应用的 **APP ID**。更多信息参见 [Facebook App 凭据](/integrations/builtin/credentials/facebookapp/) 文档。
+3. **Object** 选择 **Page**。
+4. **Field Names or IDs**：默认情况下，节点会使用 `*` 通配符过滤器对所有可用事件触发。如果你想限制事件范围，用 `X` 移除星号，再通过下拉框或表达式选择你感兴趣的更新。选项包括各个资料字段，以及：
+   * **Feed**：描述主页 Feed 的大部分变更，包括帖子、点赞、分享等。
+   * **Leadgen**：当主页的线索收集（lead generation）设置变更时通知你。
+   * **Live Videos**：当主页的直播视频状态变更时通知你。
+   * **Mention**：当主页、评论等出现新的提及（mention）时通知你。
+   * **Merchant Review**：当主页的商家评价设置变更时通知你。
+   * **Page Change Proposal**：当 Facebook 为你的 Facebook 主页提出变更建议时通知你。
+   * **Page Upcoming Change**：告知你即将发生在你的 Facebook 主页上的变更。这些变更由 Facebook 提出，可能设有接受或拒绝的截止时间，逾期将自动生效。
+   * **Product Review**：当主页的商品评价设置变更时通知你。
+   * **Ratings**：当主页的评分变更时通知你，包括新评分，或用户对评分发表评论或作出回应。
+   * **Videos**：当主页上某个视频的编码状态变更时通知你。
+5. 在 **Options** 中，打开 **Include Values** 开关。未启用该选项时，此对象类型会执行失败。
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Webhooks for Pages](https://developers.facebook.com/docs/graph-api/webhooks/getting-started/webhooks-for-pages) and Meta's [Page](https://developers.facebook.com/docs/graph-api/webhooks/reference/page/) Graph API reference for more information.
-
+更多信息参见 [Webhooks for Pages](https://developers.facebook.com/docs/graph-api/webhooks/getting-started/webhooks-for-pages) 以及 Meta 的 [Page](https://developers.facebook.com/docs/graph-api/webhooks/reference/page/) Graph API 参考文档。

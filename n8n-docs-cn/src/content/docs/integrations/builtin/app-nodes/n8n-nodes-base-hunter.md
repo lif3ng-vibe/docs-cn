@@ -3,25 +3,24 @@ title: "Hunter"
 ---
 
 
-Learn how to use the Hunter node in n8n. Follow technical documentation to integrate Hunter node into your workflows.
+了解如何在 n8n 中使用 Hunter 节点。参考技术文档，把 Hunter 节点集成到你的工作流中。
 
-Use the Hunter node to automate work in Hunter, and integrate Hunter with other applications. n8n has built-in support for a wide range of Hunter features, including getting, generating, and verifying email addresses.
+用 Hunter 节点自动化 Hunter 中的工作，并把 Hunter 与其他应用集成。n8n 内置支持丰富的 Hunter 功能，包括获取、生成和验证电子邮件地址。
 
-On this page, you'll find a list of operations the Hunter node supports and links to more resources.
+本页列出 Hunter 节点支持的操作，并提供更多资源的链接。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [Hunter credentials](/integrations/builtin/credentials/hunter/) for guidance on setting up authentication.
+身份验证的设置指引参见 [Hunter 凭据](/integrations/builtin/credentials/hunter/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Get every email address found on the internet using a given domain name, with sources
 * Generate or retrieve the most likely email address from a domain name, a first name and a last name
 * Verify the deliverability of an email address
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Hunter node documentation integration templates](https://n8n.io/integrations/hunter) or [search all templates](https://n8n.io/workflows/)
-
+[浏览 Hunter 节点的集成模板](https://n8n.io/integrations/hunter)或[搜索全部模板](https://n8n.io/workflows/)
