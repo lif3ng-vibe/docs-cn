@@ -3,9 +3,9 @@ title: "n8n Form"
 ---
 
 
-Documentation for the n8n Form node in n8n, a workflow automation platform. Includes guidance on usage and links to examples.
+本文档介绍 n8n（一个工作流自动化平台）中的 n8n Form 节点，包含使用指引与示例链接。
 
-Use the n8n Form node to create user-facing forms with multiple steps. You can add other nodes with custom logic between to process user input. You must start the workflow with the [n8n Form Trigger node](/integrations/builtin/core-nodes/n8n-nodes-base-formtrigger/).
+用 n8n Form 节点创建面向用户的多步骤表单。你可以在中间加入其他节点，用自定义逻辑处理用户输入。工作流必须以 [n8n Form Trigger 节点](/integrations/builtin/core-nodes/n8n-nodes-base-formtrigger/)开头。
 
 **可导入的工作流模板**：[在 n8n 模板库查看](https://raw.githubusercontent.com/n8n-io/n8n-docs/refs/heads/main/docs/_workflows/integrations/builtin/core-nodes/n8n-nodes-base.form/mutually-exclusive-branching.json)，或复制下方 JSON 后在 n8n 画布粘贴导入：
 
@@ -286,72 +286,72 @@ Use the n8n Form node to create user-facing forms with multiple steps. You can a
 ```
 
 
-## Setting up the node <a id="setting-up-the-node"></a>
+## 设置节点 <a id="setting-up-the-node"></a>
 
-### Set default selections with query parameters <a id="set-default-selections-with-query-parameters"></a>
+### 用查询参数设置默认选中值 <a id="set-default-selections-with-query-parameters"></a>
 
-You can set the initial values for fields by using [query parameters](https://en.wikipedia.org/wiki/Query_string#Web_forms) with the initial URL provided by the [n8n Form Trigger node](/integrations/builtin/core-nodes/n8n-nodes-base-formtrigger/). Every page in the form receives the same query parameters sent to the n8n Form Trigger node URL.
+你可以在 [n8n Form Trigger 节点](/integrations/builtin/core-nodes/n8n-nodes-base-formtrigger/)提供的初始 URL 上使用[查询参数](https://en.wikipedia.org/wiki/Query_string#Web_forms)来设置字段的初始值。发送到 n8n Form Trigger 节点 URL 的同一组查询参数，会被表单中的每个页面收到。
 
 :::note
-**Only for production**
+**仅限生产环境**
 
-Query parameters are only available when using the form in production mode. n8n won't populate field values from query parameters in testing mode.
+查询参数只在使用生产模式的表单时可用。在测试模式下，n8n 不会用查询参数填充字段值。
 :::
 
-When using query parameters, [percent-encode](https://en.wikipedia.org/wiki/Percent-encoding) any field names or values that use special characters. This ensures n8n uses the initial values for the given fields. You can use tools like [URL Encode/Decode](https://www.url-encode-decode.com/) to format your query parameters using percent-encoding.
+使用查询参数时，请对包含特殊字符的字段名或值进行[百分号编码](https://en.wikipedia.org/wiki/Percent-encoding)。这能保证 n8n 对这些字段使用设定的初始值。你可以用 [URL Encode/Decode](https://www.url-encode-decode.com/) 这类工具，以百分号编码格式化查询参数。
 
-As an example, imagine you have a form with the following properties:
+举个例子，假设你有一个表单，属性如下：
 
-* Production URL: `https://my-account.n8n.cloud/form/my-form`
-* Fields:
-  * `name`: `Jane Doe`
-  * `email`: `jane.doe@example.com`
+* Production URL：`https://my-account.n8n.cloud/form/my-form`
+* 字段：
+  * `name`：`Jane Doe`
+  * `email`：`jane.doe@example.com`
 
-With query parameters and percent-encoding, you could use the following URL to set initial field values to the data above:
+配合查询参数和百分号编码，你可以用下面的 URL 把字段的初始值设为上述数据：
 
 ```
 https://my-account.n8n.cloud/form/my-form?email=jane.doe%40example.com&name=Jane%20Doe
 ```
 
-Here, percent-encoding replaces the at-symbol (`@`) with the string `%40` and the space character ( ) with the string `%20`. This will set the initial value for these fields no matter which page of the form they appear on.
+这里，百分号编码把 @ 符号（`@`）替换为字符串 `%40`，把空格字符替换为字符串 `%20`。无论这些字段出现在表单的哪一页，这都会设置它们的初始值。
 
-### Displaying custom HTML <a id="displaying-custom-html"></a>
+### 显示自定义 HTML <a id="displaying-custom-html"></a>
 
-You can display custom HTML on your form by adding a **Custom HTML** field to your form. This provides an **HTML** box where you can insert arbitrary HTML code to display as part of the form page.
+在表单中添加一个 **Custom HTML** 字段，即可在表单上显示自定义 HTML。它会提供一个 **HTML** 输入框，你可以在其中插入任意 HTML 代码，作为表单页面的一部分显示。
 
-You can use the HTML field to enrich your form page by including things like links, images, videos, and more. n8n will render the content with the rest of the form fields in the normal document flow.
+你可以用 HTML 字段丰富表单页面，比如加入链接、图片、视频等。n8n 会把内容与其他表单字段一起，按正常文档流渲染。
 
-Because custom HTML content is read-only, these fields aren't included in the form output data by default. To include the raw HTML content in the node output, provide a name for the data using the **Element Name** field.
+由于自定义 HTML 内容是只读的，这些字段默认不会包含在表单输出数据中。要把原始 HTML 内容包含在节点输出中，请用 **Element Name** 字段为数据指定名称。
 
-The HTML field doesn't support `<script>`, `<style>`, or `<input>` elements.
+HTML 字段不支持 `<script>`、`<style>` 或 `<input>` 元素。
 
-If you're using the [Form Ending](#form-ending) Page Type, you can fully customize the final page that you send users (including the use of `<script>`, `<style>`, and `<input>` elements) by selecting the **On n8n Form Submission** parameter to **Show Text**.
+如果你使用 [Form Ending](#form-ending) 页面类型，可以把 **On n8n Form Submission** 参数选为 **Show Text**，从而完全自定义发送给用户的最终页面（包括使用 `<script>`、`<style>` 和 `<input>` 元素）。
 
-### Including hidden fields <a id="including-hidden-fields"></a>
+### 包含隐藏字段 <a id="including-hidden-fields"></a>
 
-It's possible to include fields in a form without displaying them to users. This is useful when you want to pass extra data to the form that doesn't require interactive user input.
+可以在表单中加入不向用户显示的字段。当你想向表单传入不需要用户交互输入的额外数据时，这很有用。
 
-To add fields that won't show up on the form, use the **Hidden Field** form element. There, you can define the **Field Name** and optionally provide a default value by filling out the **Field Value**.
+要添加不会出现在表单上的字段，请使用 **Hidden Field** 表单元素。在那里你可以定义 **Field Name**，并可选地填写 **Field Value** 提供默认值。
 
-When serving the form, you can pass values for hidden fields using [query parameters](#set-default-selections-with-query-parameters).
+提供表单时，你可以用[查询参数](#set-default-selections-with-query-parameters)为隐藏字段传值。
 
-### Defining the form using JSON <a id="defining-the-form-using-json"></a>
+### 用 JSON 定义表单 <a id="defining-the-form-using-json"></a>
 
-Use **Define Form** > **Using JSON** to define the fields of your form with a [JSON array of objects](/build/work-with-data/understand-n8ns-data-structure/). Each object defines a single field by using a combination of these keys:
+用 **Define Form** > **Using JSON**，以 [JSON 对象数组](/build/work-with-data/understand-n8ns-data-structure/)定义表单字段。每个对象用以下键的组合定义单个字段：
 
-* `fieldLabel`: The label that appears above the input field on the rendered form.
-* `fieldName`: The field name that is used in the output of the Form node and to reference the field in expressions.
-* `fieldType`: Choose from `checkbox`, `date`, `dropdown`, `email`, `file`, `hiddenField`, `html`, `number`, `password`, `radio`, `text`, or `textarea`.
-  * Use `date` to include a date picker in the form. Refer to [Date and time with Luxon](/build/work-with-data/handle-special-data-types/work-with-dates-and-times/) for more information on formatting dates.
-  * When using `dropdown`, set the choices with `fieldOptions` (reference the example below). By default, the dropdown is single-choice. To make it multiple-choice, set `multiselect` to `true`. As an alternative, you can use `checkbox` or `radio` together with `fieldOptions` too.
-  * When using `file`, set `multipleFiles` to `true` to allow users to select more than one file. To define the file types to allow, set `acceptFileTypes` to a string containing a comma-separated list of file extensions (reference the example below).
-  * Use `hiddenField` to add a hidden field to your form. Refer to [Including hidden fields](#including-hidden-fields) for more information.
-  * Use `html` to display custom HTML on your form. Refer to [Displaying custom HTML](#displaying-custom-html) for more information.
-* `placeholder`: Specify placeholder data for the field. You can use this for every `fieldType` except `dropdown`, `checkbox`, `radio`, `date`, and `file`.
-* `defaultValue`: Specify a value that will be pre-filled or pre-selected in the form element. You can use this for every `fieldType` except `password`, `html`, `hiddenField` and `file`.
-* `requiredField`: Require users to complete this field on the form.
+* `fieldLabel`：显示在渲染后的表单中输入框上方的标签。
+* `fieldName`：在 Form 节点输出中使用的字段名，也是在表达式中引用该字段所用的名称。
+* `fieldType`：可选 `checkbox`、`date`、`dropdown`、`email`、`file`、`hiddenField`、`html`、`number`、`password`、`radio`、`text` 或 `textarea`。
+  * 使用 `date` 可在表单中加入日期选择器。日期格式化的更多信息参见 [Date and time with Luxon](/build/work-with-data/handle-special-data-types/work-with-dates-and-times/)。
+  * 使用 `dropdown` 时，用 `fieldOptions` 设置选项（参考下方示例）。默认情况下，下拉框为单选。要改为多选，把 `multiselect` 设为 `true`。你也可以改用 `checkbox` 或 `radio` 搭配 `fieldOptions`。
+  * 使用 `file` 时，把 `multipleFiles` 设为 `true` 可允许用户选择多个文件。要定义允许的文件类型，把 `acceptFileTypes` 设为一个包含逗号分隔文件扩展名列表的字符串（参考下方示例）。
+  * 使用 `hiddenField` 可在表单中加入隐藏字段。更多信息参见[包含隐藏字段](#including-hidden-fields)。
+  * 使用 `html` 可在表单上显示自定义 HTML。更多信息参见[显示自定义 HTML](#displaying-custom-html)。
+* `placeholder`：为字段指定 placeholder 数据。除 `dropdown`、`checkbox`、`radio`、`date` 和 `file` 外，所有 `fieldType` 都可以使用。
+* `defaultValue`：指定在表单元素中预填或预选的值。除 `password`、`html`、`hiddenField` 和 `file` 外，所有 `fieldType` 都可以使用。
+* `requiredField`：要求用户必须在表单中完成此字段。
 
-An example JSON that shows the general format required and the keys available:
+下面的示例 JSON 展示了所需的总体格式和可用的键：
 
 ```javascript
 // Use the "requiredField" key on any field to mark it as mandatory
@@ -470,32 +470,32 @@ An example JSON that shows the general format required and the keys available:
 
 ### Form Ending <a id="form-ending"></a>
 
-Use the **Form Ending** Page Type to end a form and either show a completion page, redirect the user to a URL, or display custom HTML or text. Only one Form Ending page displays per execution, even when n8n executes [multiple branches](#forms-with-branches) that contain Form Ending nodes.
+用 **Form Ending** 页面类型结束表单，可以显示完成页、把用户重定向到某个 URL，或显示自定义 HTML 或文本。即使 n8n 执行的[多个分支](#forms-with-branches)中包含多个 Form Ending 节点，每次执行也只显示一个 Form Ending 页面。
 
-Choose between these options when using **On n8n Form Submission**:
+使用 **On n8n Form Submission** 时，可在以下选项中选择：
 
-* **Show Completion Screen**: Shows users a final screen to confirm that they submitted the form.
-  * Fill in **Completion Title** to set the `h1` title on the form.
-  * n8n displays the **Completion Message** as a subtitle below the main `h1` title on the form. Use `\n` or `<br>` to add a line break.
-  * Select **Add option** and fill in **Completion Page Title** to set the page's title in the browser tab.
-* **Redirect to URL**: Redirect the user to a specified URL when the form completes.
-  * Fill in the **URL** field with the page you want to redirect to when users complete the form.
-* **Show Text**: Display a final page defined by arbitrary plain text and HTML.
-  * Fill in the **Text** field with the HTML or plain text content you wish to show.
-* **Return Binary File**: Return a binary file upon completion.
-  * Fill in **Completion Title** to set the `h1` title on the form.
-  * n8n displays the **Completion Message** as a subtitle below the main `h1` title on the form. Use `\n` or `<br>` to add a line break.
-  * Provide the **Input Data Field Name** containing the binary file to return to the user.
+* **Show Completion Screen**：向用户显示最终界面，确认他们已提交表单。
+  * 填写 **Completion Title** 来设置表单上的 `h1` 标题。
+  * n8n 会把 **Completion Message** 显示为表单上主 `h1` 标题下方的副标题。用 `\n` 或 `<br>` 添加换行。
+  * 选择 **Add option** 并填写 **Completion Page Title**，设置浏览器标签页中的页面标题。
+* **Redirect to URL**：表单完成后把用户重定向到指定的 URL。
+  * 在 **URL** 字段中填写用户完成表单后要重定向到的页面。
+* **Show Text**：显示由任意纯文本和 HTML 定义的最终页面。
+  * 在 **Text** 字段中填写你想显示的 HTML 或纯文本内容。
+* **Return Binary File**：完成时返回一个二进制文件。
+  * 填写 **Completion Title** 来设置表单上的 `h1` 标题。
+  * n8n 会把 **Completion Message** 显示为表单上主 `h1` 标题下方的副标题。用 `\n` 或 `<br>` 添加换行。
+  * 提供包含要返回给用户的二进制文件的 **Input Data Field Name**。
 
-### Forms with branches <a id="forms-with-branches"></a>
+### 含分支的表单 <a id="forms-with-branches"></a>
 
-The n8n Form node executes and displays its associated form page whenever it receives data from a previous node. When building forms with n8n, to avoid confusion, it's important to understand how forms behave when branching occurs.
+n8n Form 节点只要收到来自上一个节点的数据，就会执行并显示其关联的表单页面。用 n8n 构建表单时，为避免混淆，理解分支发生时表单的行为非常重要。
 
-#### Workflows with mutually exclusive branches <a id="workflows-with-mutually-exclusive-branches"></a>
+#### 互斥分支的工作流 <a id="workflows-with-mutually-exclusive-branches"></a>
 
-Form workflows containing mutually exclusive branches work as expected. n8n will execute a single branch according to the submitted data and conditions you outline. As it executes, n8n will display each page in the branch, ending with an n8n Form node with the **Form Ending** page type.
+包含互斥分支的表单工作流会按预期工作。n8n 会根据提交的数据和你设定的条件执行单个分支。执行过程中，n8n 会显示该分支中的每个页面，最后以一个 **Form Ending** 页面类型的 n8n Form 节点结束。
 
-This workflow demonstrates mutually exclusive branching. Each selection can only execute a single branch.
+这个工作流演示了互斥分支。每个选择只能执行单个分支。
 
 **可导入的工作流模板**：[在 n8n 模板库查看](https://raw.githubusercontent.com/n8n-io/n8n-docs/refs/heads/main/docs/_workflows/integrations/builtin/core-nodes/n8n-nodes-base.form/mutually-exclusive-branching.json)，或复制下方 JSON 后在 n8n 画布粘贴导入：
 
@@ -776,13 +776,13 @@ This workflow demonstrates mutually exclusive branching. Each selection can only
 ```
 
 
-#### Workflows that may execute multiple branches <a id="workflows-that-may-execute-multiple-branches"></a>
+#### 可能执行多个分支的工作流 <a id="workflows-that-may-execute-multiple-branches"></a>
 
-Form workflows that send data to multiple branches at the same time require more care. When multiple branches receive data during an execution (for example, from a [switch](/integrations/builtin/core-nodes/n8n-nodes-base-switch/) node), n8n executes each branch that receives data [sequentially](/build/flow-logic/understand-execution-order/). Upon reaching the end of one branch, the execution will move to the next branch with data.
+同时向多个分支发送数据的表单工作流需要更多小心。当一次执行中有多个分支收到数据时（例如来自 [switch](/integrations/builtin/core-nodes/n8n-nodes-base-switch/) 节点），n8n 会[依次](/build/flow-logic/understand-execution-order/)执行每个收到数据的分支。到达一个分支的末尾后，执行会移动到下一个有数据的分支。
 
-n8n only executes a single **Form Ending** n8n Form node for each execution. When multiple branches of a form workflow receive data, n8n ignores all Form Ending nodes except for the one associated with the final branch.
+每次执行中，n8n 只执行一个 **Form Ending** 类型的 n8n Form 节点。当表单工作流的多个分支收到数据时，n8n 会忽略除与最终分支关联的那个之外的所有 Form Ending 节点。
 
-This workflow may execute more than one branch during an execution. Here, n8n executes all valid branches sequentially. This impacts which n8n Form nodes n8n executes (in particular, which **Form Ending** node displays):
+这个工作流在一次执行中可能执行不止一个分支。这里 n8n 会依次执行所有有效分支。这会影响 n8n 执行哪些 n8n Form 节点（尤其是显示哪个 **Form Ending** 节点）：
 
 **可导入的工作流模板**：[在 n8n 模板库查看](https://raw.githubusercontent.com/n8n-io/n8n-docs/refs/heads/main/docs/_workflows/integrations/builtin/core-nodes/n8n-nodes-base.form/multiple-branch-execution.json)，或复制下方 JSON 后在 n8n 画布粘贴导入：
 
@@ -1397,34 +1397,34 @@ This workflow may execute more than one branch during an execution. Here, n8n ex
 ```
 
 
-### Node options <a id="node-options"></a>
+### 节点选项 <a id="node-options"></a>
 
-Select **Add Option** to view more configuration options:
+选择 **Add Option** 查看更多配置选项：
 
-* **Form Title**: The title for your form. n8n displays the **Form Title** as the webpage title and main `h1` title on the form.
-* **Form Description**: The description for your form. n8n displays the **Form Description** as a subtitle below the main `h1` title on the form. This field supports HTML. Use `\n` or `<br>` to add a line break. The Form Description also populates the [HTML meta description](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/meta/name#standard_metadata_names_defined_in_the_html_specification) for the page.
-* **Button Label**: The label to use for your form's submit button. n8n displays the **Button Label** as the name of the submit button.
-* **Custom Form Styling**: Override the default styling of the public form interface with CSS. The field pre-populates with the default styling so you can change only what you need to.
-* **Completion Page Title**: The title for the final completion page of the form.
+* **Form Title**：表单的标题。n8n 会把 **Form Title** 显示为网页标题，以及表单上的主 `h1` 标题。
+* **Form Description**：表单的描述。n8n 会把 **Form Description** 显示为表单上主 `h1` 标题下方的副标题。此字段支持 HTML。用 `\n` 或 `<br>` 添加换行。Form Description 还会填充页面的 [HTML meta description](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/meta/name#standard_metadata_names_defined_in_the_html_specification)。
+* **Button Label**：表单提交按钮使用的标签。n8n 会把 **Button Label** 显示为提交按钮的名称。
+* **Custom Form Styling**：用 CSS 覆盖公开表单界面的默认样式。该字段会预填默认样式，你只需修改需要的部分。
+* **Completion Page Title**：表单最终完成页的标题。
 
-## Running the node <a id="running-the-node"></a>
+## 运行节点 <a id="running-the-node"></a>
 
-### Build and test workflows <a id="build-and-test-workflows"></a>
+### 构建与测试工作流 <a id="build-and-test-workflows"></a>
 
-While building or testing a workflow, use the **Test URL** in the [n8n Form Trigger node](/integrations/builtin/core-nodes/n8n-nodes-base-formtrigger/). Using a test URL ensures that you can view the incoming data in the editor UI, which is useful for debugging.
+在构建或测试工作流时，使用 [n8n Form Trigger 节点](/integrations/builtin/core-nodes/n8n-nodes-base-formtrigger/)中的 **Test URL**。测试 URL 能保证你在编辑器 UI 中看到传入的数据，这对调试很有用。
 
-There are two ways to test:
+有两种测试方式：
 
-* Select **Execute Step**. n8n opens the form. When you submit the form, n8n runs the node and any previous nodes, but not the rest of the workflow.
-* Select **Execute Workflow**. n8n opens the form. When you submit the form, n8n runs the workflow.
+* 选择 **Execute Step**。n8n 会打开表单。提交表单后，n8n 会运行该节点及其之前的节点，但不运行工作流的其余部分。
+* 选择 **Execute Workflow**。n8n 会打开表单。提交表单后，n8n 会运行整个工作流。
 
-### Production workflows <a id="production-workflows"></a>
+### 生产工作流 <a id="production-workflows"></a>
 
-When your workflow is ready, switch to using the n8n Form Trigger's **Production URL** by opening the trigger node and selecting the **Production URL** in the **From URLS** selector. You can then publish your workflow, and n8n runs it automatically when a user submits the form.
+工作流就绪后，打开触发器节点，在 **From URLS** 选择器中选择 **Production URL**，切换为使用 n8n Form Trigger 的 **Production URL**。之后你可以发布工作流，用户提交表单时 n8n 会自动运行它。
 
-When working with a production URL, ensure that you have saved and published the workflow. Data flowing through the Form trigger isn't visible in the editor UI with the production URL.
+使用生产 URL 时，请确保已保存并发布工作流。使用生产 URL 时，流经 Form 触发器的数据不会显示在编辑器 UI 中。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse n8n Form node documentation integration templates](https://n8n.io/integrations/n8n-form) or [search all templates](https://n8n.io/workflows/)
+[浏览 n8n Form 节点文档集成模板](https://n8n.io/integrations/n8n-form)或[搜索全部模板](https://n8n.io/workflows/)
 

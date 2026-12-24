@@ -3,133 +3,132 @@ title: "Chat"
 ---
 
 
-Learn how to use the Chat node in n8n. Follow technical documentation to integrate the Chat node into your workflows.
+了解如何在 n8n 中使用 Chat 节点。参考技术文档，把 Chat 节点集成到你的工作流中。
 
-Use the Chat node with the [Chat Trigger](/integrations/builtin/core-nodes/n8n-nodes-langchain-chattrigger/) node to send messages into the chat and optionally wait for responses from users. This enables human-in-the-loop (HITL) use cases in chat workflows, allowing you to have multiple chat interactions within a single execution. The Chat node also works as a tool for AI Agents.
+把 Chat 节点与 [Chat Trigger](/integrations/builtin/core-nodes/n8n-nodes-langchain-chattrigger/) 节点搭配使用，向聊天中发送消息，并可选择等待用户回复。这在聊天工作流中支持人在回路（HITL）场景，让你可以在一次执行中进行多轮聊天交互。Chat 节点也可以用作 AI 智能体的工具。
 
 :::note
-**Chat Trigger node**
+**Chat Trigger 节点**
 
-The Chat node requires a [Chat Trigger](/integrations/builtin/core-nodes/n8n-nodes-langchain-chattrigger/) node to be present in the workflow, with the [Response Mode](/integrations/builtin/core-nodes/n8n-nodes-langchain-chattrigger/#response-mode) set to 'Using Response Nodes'.
+工作流中必须有 [Chat Trigger](/integrations/builtin/core-nodes/n8n-nodes-langchain-chattrigger/) 节点，且其 [Response Mode](/integrations/builtin/core-nodes/n8n-nodes-langchain-chattrigger/#response-mode) 设为 'Using Response Nodes'。
 :::
 
 :::caution
-**Embedded mode not supported**
+**不支持内嵌模式**
 
-The Chat node isn't supported when the Chat Trigger node is set to **Embedded** mode. In Embedded mode, use the [Respond to Webhook](/integrations/builtin/core-nodes/n8n-nodes-base-respondtowebhook/) node instead.
+Chat Trigger 节点设为 **Embedded** 模式时不支持 Chat 节点。在内嵌模式下，请改用 [Respond to Webhook](/integrations/builtin/core-nodes/n8n-nodes-base-respondtowebhook/) 节点。
 :::
 
 :::note
-**Previous version**
+**旧版本**
 
-In previous versions, this node was called "Respond to Chat" and used a single "Wait for User Reply" toggle. The functionality has been reorganized into two distinct actions with additional response types.
+在旧版本中，此节点名为 "Respond to Chat"，只有一个 "Wait for User Reply" 开关。现在这些功能被重组为两个独立的操作，并增加了更多响应类型。
 :::
 
-## Node parameters <a id="node-parameters"></a>
+## 节点参数 <a id="node-parameters"></a>
 
 :::note
-**This node can be used as an AI tool**
+**此节点可用作 AI 工具**
 
-This node can be used to enhance the capabilities of an AI agent. When used in this way, many parameters can be set automatically, or with information directed by AI - find out more in the [AI tool parameters documentation](/build/integrate-ai/ai-examples/use-ai-for-parameters/).
+此节点可用于增强 AI 智能体的能力。以这种方式使用时，许多参数可以自动设置，或根据 AI 提供的信息设置——更多信息参见 [AI 工具参数文档](/build/integrate-ai/ai-examples/use-ai-for-parameters/)。
 :::
 
 :::note
-**Human-in-the-loop for AI tool calls**
+**AI 工具调用的人在回路**
 
-This node can be used as a human review step for AI Agent tool calls. When configured this way, the AI Agent will pause and request human approval through this service before executing tools that require oversight. Learn more in [Human-in-the-loop for AI tool calls](/build/integrate-ai/ai-examples/human-in-the-loop-for-tools/).
+此节点可用作 AI 智能体工具调用的人工审核步骤。以这种方式配置时，AI 智能体会在执行需要监督的工具之前暂停，并通过此服务请求人工批准。更多信息参见 [AI 工具调用的人在回路](/build/integrate-ai/ai-examples/human-in-the-loop-for-tools/)。
 :::
 
-Configure this node using the following parameters.
+使用以下参数配置此节点。
 
 ### Operation <a id="operation"></a>
 
-The Chat node supports the following operations:
+Chat 节点支持以下操作：
 
-* **Send Message**: Send a message to the chat. The workflow execution continues immediately after sending.
-* **Send and Wait for Response**: Send a message to the chat and wait for a response from the user. This operation pauses the workflow execution until the user submits a response.
+* **Send Message**：向聊天发送消息。发送后工作流执行立即继续。
+* **Send and Wait for Response**：向聊天发送消息并等待用户回复。此操作会暂停工作流执行，直到用户提交回复。
 
-Choosing **Send and Wait for Response** activates additional parameters and options as discussed in [waiting for a response](#waiting-for-a-response).
+选择 **Send and Wait for Response** 后会启用更多参数和选项，参见[等待回复](#waiting-for-a-response)。
 
 ### Message <a id="message"></a>
 
-The message to send to the chat. This parameter is available for both operations.
+要发送到聊天的消息。此参数对两种操作都可用。
 
-## Node options <a id="node-options"></a>
+## 节点选项 <a id="node-options"></a>
 
-Use these **Options** to further refine the node's behavior.
+用以下 **Options** 进一步调整节点行为。
 
 ### Add Memory Input Connection <a id="add-memory-input-connection"></a>
 
-Choose whether you want to commit the messages from the Chat node to a connected memory. Using a shared memory between an agent or chain [root node](/integrations/builtin/cluster-nodes/root-nodes/) and the Chat node attaches the same session key to these messages and lets you capture the full message history.
+选择是否把 Chat 节点的消息写入已连接的记忆。在智能体或链的[根节点](/integrations/builtin/cluster-nodes/root-nodes/)与 Chat 节点之间使用共享记忆，会为这些消息附加相同的会话键，让你能够捕获完整的消息历史。
 
-## Waiting for a response <a id="waiting-for-a-response"></a>
+## 等待回复 <a id="waiting-for-a-response"></a>
 
-By choosing the **Send and Wait for Response** operation, you can send a message and pause the workflow execution until a person responds. This enables multi-turn conversations and approval workflows within a single execution.
+选择 **Send and Wait for Response** 操作后，你可以发送消息并暂停工作流执行，直到有人回复。这让你能在一次执行中进行多轮对话和审批工作流。
 
 ### Response Type <a id="response-type"></a>
 
-You can choose between the following types of responses:
+可以从以下响应类型中选择：
 
-* **Free Text**: Users can type any response in the chat. This is the same behavior as the previous "Wait for User Reply" option.
-* **Approval**: Users can approve or disapprove using inline buttons in the message. You can also optionally allow users to type custom responses.
+* **Free Text**：用户可以在聊天中输入任意回复。这与旧版 "Wait for User Reply" 选项的行为相同。
+* **Approval**：用户通过消息中的内联按钮表示批准或拒绝。也可以选择允许用户输入自定义回复。
 
-Different parameters and options are available depending on which type you choose.
+可用的参数和选项取决于你选择的类型。
 
-### Free Text parameters and options <a id="free-text-parameters-and-options"></a>
+### Free Text 参数与选项 <a id="free-text-parameters-and-options"></a>
 
-When using the Free Text response type, the user can type any message as their response.
+使用 Free Text 响应类型时，用户可以输入任意消息作为回复。
 
-**Use cases:**
+**适用场景**：
 
-* Open-ended questions
-* Collecting detailed feedback
-* Requesting specific information
+* 开放式问题
+* 收集详细反馈
+* 请求特定信息
 
-**Options:**
+**可选选项**：
 
-* **Limit Wait Time**: Whether the workflow automatically resumes execution after a specified time limit. This can be an interval or a specific wall time.
+* **Limit Wait Time**：是否在达到指定时间限制后自动恢复工作流执行。可以是一段时间间隔，也可以是具体时刻。
 
-### Approval parameters and options <a id="approval-parameters-and-options"></a>
+### Approval 参数与选项 <a id="approval-parameters-and-options"></a>
 
-When using the Approval response type, the message displays inline buttons that users can click to approve or disapprove. This response type follows the same pattern as other human-in-the-loop (HITL) nodes in n8n.
+使用 Approval 响应类型时，消息会显示内联按钮，用户可以点击来批准或拒绝。此响应类型遵循与 n8n 其他人在回路（HITL）节点相同的模式。
 
-**Use cases:**
+**适用场景**：
 
-* Simple yes/no decisions
-* Approval workflows
-* Confirmations
+* 简单的是/否决策
+* 审批工作流
+* 确认操作
 
-When using the Approval response type, the following parameters are available:
+使用 Approval 响应类型时，可以使用以下参数：
 
-* **Type of Approval**: Whether to present only an approval button or both approval and disapproval buttons.
-  * **Approve Only**: Displays a single approval button
-  * **Approve and Disapprove**: Displays both buttons (default)
-* **Approve Button Label**: The text to display on the approval button. Default: `Approve`
-* **Disapprove Button Label**: The text to display on the disapproval button (only shown when Type of Approval is "Approve and Disapprove"). Default: `Disapprove`
-* **Block User Input**: Whether to prevent users from typing custom messages (enabled) or allow them to type responses (disabled, default).
-  * When **disabled** (default): Users can click buttons or type a custom message. Typed messages are treated as disapproval with a custom message.
-  * When **enabled**: Users can only interact using the buttons.
+* **Type of Approval**：是只显示批准按钮，还是同时显示批准和拒绝按钮。
+  * **Approve Only**：只显示一个批准按钮
+  * **Approve and Disapprove**：显示两个按钮（默认）
+* **Approve Button Label**：批准按钮上显示的文字。默认：`Approve`
+* **Disapprove Button Label**：拒绝按钮上显示的文字（仅在 Type of Approval 为 "Approve and Disapprove" 时显示）。默认：`Disapprove`
+* **Block User Input**：是否禁止用户输入自定义消息（开启）或允许用户输入回复（关闭，默认）。
+  * **关闭**时（默认）：用户可以点击按钮或输入自定义消息。输入的消息会被视为带自定义消息的拒绝。
+  * **开启**时：用户只能通过按钮交互。
 
-The Approval response type also offers the following option:
+Approval 响应类型还提供以下选项：
 
-* **Limit Wait Time**: Whether the workflow automatically resumes execution after a specified time limit. This can be an interval or a specific wall time.
+* **Limit Wait Time**：是否在达到指定时间限制后自动恢复工作流执行。可以是一段时间间隔，也可以是具体时刻。
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-View n8n's [Advanced AI](/build/integrate-ai/) documentation.
+查看 n8n 的 [Advanced AI](/build/integrate-ai/) 文档。
 
-Refer to the [Chat Trigger](/integrations/builtin/core-nodes/n8n-nodes-langchain-chattrigger/) node documentation for information about setting up the chat interface.
+聊天界面的设置方法参见 [Chat Trigger](/integrations/builtin/core-nodes/n8n-nodes-langchain-chattrigger/) 节点文档。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse n8n integration templates](https://n8n.io/integrations/) or [search all templates](https://n8n.io/workflows/)
+[浏览 n8n 集成模板](https://n8n.io/integrations/)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Common issues <a id="common-issues"></a>
+## 常见问题 <a id="common-issues"></a>
 
-* The Chat node isn't supported when the Chat Trigger node's **Mode** is set to **Embedded**. In Embedded mode, the Chat Trigger node only offers **Respond to Webhook** as a response mode. Use the [Respond to Webhook](/integrations/builtin/core-nodes/n8n-nodes-base-respondtowebhook/) node instead.
-* The Chat node doesn't work when used as a tool of a sub-agent.
-* The Chat node doesn't work when used in a sub-workflow. This includes usage in a sub-workflow that's being used as a tool for an AI Agent.
-* Make sure the Chat Trigger node's Response Mode is set to "Using Response Nodes" for the Chat node to function properly.
+* Chat Trigger 节点的 **Mode** 设为 **Embedded** 时不支持 Chat 节点。在内嵌模式下，Chat Trigger 节点只提供 **Respond to Webhook** 作为响应模式。请改用 [Respond to Webhook](/integrations/builtin/core-nodes/n8n-nodes-base-respondtowebhook/) 节点。
+* Chat 节点作为子智能体的工具使用时无法工作。
+* Chat 节点在子工作流中使用时无法工作，包括在用作 AI 智能体工具的子工作流中使用。
+* 请确保 Chat Trigger 节点的 Response Mode 设为 "Using Response Nodes"，Chat 节点才能正常工作。
 
-For common questions or issues with the Chat Trigger node, refer to [Common Chat Trigger Node Issues](/integrations/builtin/core-nodes/n8n-nodes-langchain-chattrigger/common-issues/).
-
+Chat Trigger 节点的常见疑问与问题参见 [Chat Trigger 节点常见问题](/integrations/builtin/core-nodes/n8n-nodes-langchain-chattrigger/common-issues/)。

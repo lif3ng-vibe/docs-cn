@@ -3,30 +3,29 @@ title: "Limit"
 ---
 
 
-Documentation for the Limit node in n8n, a workflow automation platform. Includes guidance on usage, and links to examples.
+本文档介绍 n8n（一个工作流自动化平台）中的 Limit 节点，包含使用指引与示例链接。
 
-Use the Limit node to remove items beyond a defined maximum number. You can choose whether n8n takes the items from the beginning or end of the input data.
+用 Limit 节点移除超出设定上限的条目。你可以选择 n8n 从输入数据的开头还是结尾保留条目。
 
-## Node parameters <a id="node-parameters"></a>
+## 节点参数 <a id="node-parameters"></a>
 
-Configure this node using the following parameters.
+使用以下参数配置此节点。
 
 ### Max Items <a id="max-items"></a>
 
-Enter the maximum number of items that n8n should keep. If the input data contains more than this value, n8n removes the items.
+输入 n8n 应保留的最大条目数。如果输入数据中的条目数超过此值，n8n 会移除多余的条目。
 
 ### Keep <a id="keep"></a>
 
-If the node has to remove items, select where it keeps the input items from:
+如果节点需要移除条目，请选择从输入数据的哪个位置保留条目：
 
-* **First Items**: Keeps the **Max Items** number of items from the beginning of the input data.
-* **Last Items**: Keeps the **Max Items** number of items from the end of the input data.
+* **First Items**：保留输入数据开头的 **Max Items** 个条目。
+* **Last Items**：保留输入数据结尾的 **Max Items** 个条目。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Limit integration templates](https://n8n.io/integrations/limit) or [search all templates](https://n8n.io/workflows/)
+[浏览 Limit 集成模板](https://n8n.io/integrations/limit)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Learn more about [data structure and data flow](/build/work-with-data/) in n8n workflows.
-
+了解更多 n8n 工作流中的[数据结构与数据流](/build/work-with-data/)。

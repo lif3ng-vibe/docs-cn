@@ -3,34 +3,33 @@ title: "Workflow Trigger"
 ---
 
 
-Learn how to use the Workflow Trigger node in n8n. Follow technical documentation to integrate Workflow Trigger node into your workflows.
+了解如何在 n8n 中使用 Workflow Trigger 节点。参考技术文档，把 Workflow Trigger 节点集成到你的工作流中。
 
-The Workflow Trigger node gets triggered when a workflow is updated or activated.
+工作流被更新或激活时，Workflow Trigger 节点会被触发。
 
 :::caution
-**Feature availability**
+**功能可用性**
 
-The Workflow Trigger node is deprecated from n8n 1.64.0. n8n moved its functionality to the [n8n Trigger node](/integrations/builtin/core-nodes/n8n-nodes-base-n8ntrigger/). Refer to [Deprecated and versioned nodes](/integrations/builtin/deprecated-nodes/) for more information.
+Workflow Trigger 节点自 n8n 1.64.0 起已弃用。n8n 把其功能移到了 [n8n Trigger 节点](/integrations/builtin/core-nodes/n8n-nodes-base-n8ntrigger/)。更多信息参见[已弃用与版本化节点](/integrations/builtin/deprecated-nodes/)。
 :::
 
 :::note
-**Keep in mind**
+**请注意**
 
-If you want to use the Workflow Trigger node for a workflow, add the node to the workflow. You don't have to create a separate workflow.
+如果要在某个工作流中使用 Workflow Trigger 节点，把该节点添加到这个工作流即可，无需单独创建工作流。
 :::
 
-The Workflow Trigger node gets triggered for the workflow that it gets added to. You can use the Workflow Trigger node to trigger a workflow to notify the state of the workflow.
+Workflow Trigger 节点只会在它所在的工作流中被触发。可以用它触发工作流，通知该工作流的状态。
 
-## Node parameters <a id="node-parameters"></a>
+## 节点参数 <a id="node-parameters"></a>
 
-The node includes a single parameter to identify the **Events** that should trigger it. Choose from these events:
+节点只有一个参数，用于选择触发它的 **Events**。可从以下事件中选择：
 
-* **Active Workflow Updated**: If you select this event, the node triggers when this workflow is updated.
-* **Workflow Activated**: If you select this event, the node triggers when this workflow is activated.
+* **Active Workflow Updated**：选择此事件后，此工作流被更新时节点触发。
+* **Workflow Activated**：选择此事件后，此工作流被激活时节点触发。
 
-You can select one or both of these events.
+可以只选其一，也可以两个都选。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Workflow Trigger node documentation integration templates](https://n8n.io/integrations/workflow-trigger) or [search all templates](https://n8n.io/workflows/)
-
+[浏览 Workflow Trigger 节点的集成模板](https://n8n.io/integrations/workflow-trigger)或[搜索全部模板](https://n8n.io/workflows/)

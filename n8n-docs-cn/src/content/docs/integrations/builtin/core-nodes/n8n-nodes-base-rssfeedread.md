@@ -3,23 +3,22 @@ title: "RSS Read"
 ---
 
 
-Documentation for the RSS Read node in n8n, a workflow automation platform. Includes guidance on usage, and links to examples.
+这里是 n8n（工作流自动化平台）RSS Read 节点的文档，包含使用指引和示例链接。
 
-Use the RSS Read node to read data from RSS feeds published on the internet.
+使用 RSS Read 节点读取互联网上发布的 RSS 源（feed）中的数据。
 
-## Node parameters <a id="node-parameters"></a>
+## 节点参数 <a id="node-parameters"></a>
 
-* **URL**: Enter the URL for the RSS publication you want to read.
+* **URL**：输入要读取的 RSS 发布源的 URL。
 
-## Node options <a id="node-options"></a>
+## 节点选项 <a id="node-options"></a>
 
-* **Ignore SSL Issues**: Choose whether n8n should ignore SSL/TLS verification (turned on) or not (turned off).
+* **Ignore SSL Issues**：选择 n8n 是否忽略 SSL/TLS 验证（开启为忽略，关闭为不忽略）。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse RSS Read integration templates](https://n8n.io/integrations/rss-read) or [search all templates](https://n8n.io/workflows/)
+[浏览 RSS Read 的集成模板](https://n8n.io/integrations/rss-read)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-n8n provides a trigger node for RSS Read. Refer to the [RSS Feed Trigger node documentation](/integrations/builtin/core-nodes/n8n-nodes-base-rssfeedreadtrigger/) for more information.
-
+n8n 为 RSS Read 提供了一个触发器节点。更多信息参见 [RSS Feed Trigger 节点文档](/integrations/builtin/core-nodes/n8n-nodes-base-rssfeedreadtrigger/)。

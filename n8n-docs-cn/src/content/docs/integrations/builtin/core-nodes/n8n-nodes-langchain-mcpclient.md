@@ -3,51 +3,50 @@ title: "MCP Client"
 ---
 
 
-Learn how to use the MCP Client node in n8n. Follow technical documentation to integrate MCP Client node into your workflows.
+了解如何在 n8n 中使用 MCP Client 节点。参考技术文档，把 MCP Client 节点集成到你的工作流中。
 
-The MCP Client node is a [Model Context Protocol (MCP)](https://modelcontextprotocol.io/introduction) client that allows you to use the tools that are exposed by an external MCP server.
+MCP Client 节点是一个 [Model Context Protocol（MCP）](https://modelcontextprotocol.io/introduction)客户端，让你可以使用外部 MCP 服务器暴露的工具。
 
-You can use the MCP Client node to use MCP tools as regular steps in a workflow.
+可以用 MCP Client 节点把 MCP 工具当作工作流中的普通步骤来使用。
 
-If you want to use MCP tools as tools for an AI Agent, use the [MCP Client Tool node](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-toolmcp/) instead.
+如果把 MCP 工具用作 AI 智能体的工具，请改用 [MCP Client Tool 节点](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-toolmcp/)。
 
 :::note
-**Credentials**
+**凭据**
 
-The MCP Client node supports [Bearer](/integrations/builtin/credentials/httprequest/#using-bearer-auth), generic [header](/integrations/builtin/credentials/httprequest/#using-header-auth), multiple headers, and [OAuth2](/integrations/builtin/credentials/mcp/#using-oauth2) authentication methods.
+MCP Client 节点支持 [Bearer](/integrations/builtin/credentials/httprequest/#using-bearer-auth)、通用 [header](/integrations/builtin/credentials/httprequest/#using-header-auth)、多 header 和 [OAuth2](/integrations/builtin/credentials/mcp/#using-oauth2) 身份验证方法。
 :::
 
-## Node parameters <a id="node-parameters"></a>
+## 节点参数 <a id="node-parameters"></a>
 
-Configure the node with the following parameters.
+使用以下参数配置节点。
 
-* **Server Transport**: The transport protocol used by the MCP Server endpoint you want to connect to.
-* **MCP Endpoint URL**: The URL of the external MCP Server. For example, `https://mcp.notion.com/mcp`.
-* **Authentication**: The authentication method for authentication to your MCP server. The MCP Client node supports [bearer](/integrations/builtin/credentials/httprequest/#using-bearer-auth), generic [header](/integrations/builtin/credentials/httprequest/#using-header-auth), multiple headers, and [OAuth2](/integrations/builtin/credentials/mcp/#using-oauth2) authentication. Select **None** to attempt to connect without authentication.
-  * **Multiple Headers Auth**: Use this when your MCP server requires more than one header, for example an API key and a username. Add each header as a **Name** and **Value** pair in the credential. You can add as many headers as you need.
-* **Tool**: Select the tool to use in the node. The list of tools is automatically fetched from the external MCP server.
-* **Input Mode**:
-  * **Manual**: Specify each tool parameter manually.
-  * **JSON**: Specify tool parameters as a JSON object. Use this mode for tools with nested parameters.
+* **Server Transport**：要连接的 MCP Server 端点使用的传输协议。
+* **MCP Endpoint URL**：外部 MCP Server 的 URL。例如 `https://mcp.notion.com/mcp`。
+* **Authentication**：连接 MCP 服务器的身份验证方法。MCP Client 节点支持 [bearer](/integrations/builtin/credentials/httprequest/#using-bearer-auth)、通用 [header](/integrations/builtin/credentials/httprequest/#using-header-auth)、多 header 和 [OAuth2](/integrations/builtin/credentials/mcp/#using-oauth2) 身份验证。选择 **None** 则尝试不进行身份验证直接连接。
+  * **Multiple Headers Auth**：当 MCP 服务器需要多个 header（例如一个 API key 和一个用户名）时使用。在凭据中把每个 header 添加为一对 **Name** 和 **Value**。可以按需添加任意数量的 header。
+* **Tool**：选择节点中要使用的工具。工具列表会自动从外部 MCP 服务器获取。
+* **Input Mode**：
+  * **Manual**：手动指定每个工具参数。
+  * **JSON**：把工具参数指定为 JSON 对象。参数嵌套的工具使用此模式。
 
-## Options <a id="options"></a>
+## 选项 <a id="options"></a>
 
-* **Convert to Binary**: Whether to convert images and audio to binary data. If false, images and audio are returned as base64 encoded strings.
-* **Timeout**: Time in milliseconds to wait for tool calls to finish.
+* **Convert to Binary**：是否把图片和音频转换为二进制数据。为 false 时，图片和音频以 base64 编码的字符串返回。
+* **Timeout**：等待工具调用完成的毫秒数。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse MCP Client node documentation integration templates](https://n8n.io/integrations/mcp-client) or [search all templates](https://n8n.io/workflows/)
+[浏览 MCP Client 节点的集成模板](https://n8n.io/integrations/mcp-client)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-To use MCP tools with AI Agents, n8n has the [MCP Client Tool node](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-toolmcp/).
+要把 MCP 工具与 AI 智能体搭配使用，n8n 提供 [MCP Client Tool 节点](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-toolmcp/)。
 
-n8n also has an [MCP Server Trigger](/integrations/builtin/core-nodes/n8n-nodes-langchain-mcptrigger/) node that allows you to expose n8n tools to external AI Agents.
+n8n 还提供 [MCP Server Trigger](/integrations/builtin/core-nodes/n8n-nodes-langchain-mcptrigger/) 节点，可以把 n8n 工具暴露给外部 AI 智能体。
 
-Refer to the [MCP documentation](https://modelcontextprotocol.io/introduction) and [MCP specification](https://modelcontextprotocol.io/specification/) for more details about the protocol, servers, and clients.
+关于协议、服务器和客户端的更多细节，参见 [MCP 文档](https://modelcontextprotocol.io/introduction)和 [MCP 规范](https://modelcontextprotocol.io/specification/)。
 
-Refer to [LangChain's documentation on tools](https://langchain-ai.github.io/langgraphjs/how-tos/tool-calling/) for more information about tools in LangChain.
+更多关于 LangChain 中工具的信息，参见 [LangChain 的工具文档](https://langchain-ai.github.io/langgraphjs/how-tos/tool-calling/)。
 
-View n8n's [Advanced AI](/build/integrate-ai/) documentation.
-
+查看 n8n 的 [Advanced AI](/build/integrate-ai/) 文档。

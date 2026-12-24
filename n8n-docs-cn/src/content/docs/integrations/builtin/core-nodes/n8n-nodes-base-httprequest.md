@@ -3,51 +3,51 @@ title: "HTTP Request"
 ---
 
 
-Learn how to use the HTTP Request node in n8n. Follow technical documentation to integrate the HTTP Request node into your workflows.
+了解如何在 n8n 中使用 HTTP Request 节点。参考技术文档，把 HTTP Request 节点集成到你的工作流中。
 
-The **HTTP Request** node calls any REST API, so you can query data from an app or service that doesn't have a dedicated n8n node.
+**HTTP Request** 节点可以调用任何 REST API，因此你可以从没有专用 n8n 节点的应用或服务中查询数据。
 
-You can use the **HTTP Request** node as a regular node or attached to an [**AI Agent**](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/tools-agent/) node to use as a [tool](/build/integrate-ai/understand-ai-components/how-tools-work/). When using this node, you're creating a REST API call. You need some understanding of basic API terminology and concepts.
+你可以把 **HTTP Request** 节点当作普通节点使用，也可以把它附加到 [**AI Agent**](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/tools-agent/) 节点上，作为[工具](/build/integrate-ai/understand-ai-components/how-tools-work/)使用。使用此节点时，你实际上是在发起一次 REST API 调用，因此需要对基本的 API 术语和概念有一定了解。
 
-You can create an HTTP request two ways: configure the [node parameters](#node-parameters) or [import a curl command](#import-curl-command).
+创建 HTTP 请求有两种方式：配置[节点参数](#node-parameters)，或[导入 curl 命令](#import-curl-command)。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to [HTTP Request credentials](/integrations/builtin/credentials/httprequest/) for guidance on setting up authentication.
+身份验证的设置指引参见 [HTTP Request 凭据](/integrations/builtin/credentials/httprequest/)。
 :::
 
-## Node versions
+## 节点版本
 
-This page describes **node version 4.5**, the default for new **HTTP Request** nodes.
+本页描述**节点版本 4.5**，即新建 **HTTP Request** 节点的默认版本。
 
-| Node version                                                                                                          | Status    | Available from | Change type                       | Summary                                                                            |
+| 节点版本                                                                                                              | 状态      | 起始版本     | 变更类型                           | 摘要                                                                               |
 | --------------------------------------------------------------------------------------------------------------------- | --------- | -------------- | --------------------------------- | ---------------------------------------------------------------------------------- |
-| [4.5](https://docs.n8n.io/pages/UqeHYDcZfYoUZD4qn1EU#node-version-4.5)                                                | Default   | n8n 2.33.0     | Output changed                    | With **On Error** set to continue, error items include the response body.          |
-| [4.4](https://docs.n8n.io/pages/UqeHYDcZfYoUZD4qn1EU#node-version-4.4)                                                | Supported | n8n 2.5.0      | Security, Default changed         | Credentials aren't sent when a redirect goes to another domain.                    |
-| [4.3](https://docs.n8n.io/pages/UqeHYDcZfYoUZD4qn1EU#node-version-4.3)                                                | Supported | n8n 1.117.0    | Behavior changed                  | A repeated query parameter, header, or form field name keeps every value.          |
-| [4.2](https://docs.n8n.io/pages/UqeHYDcZfYoUZD4qn1EU#node-version-4.2)                                                | Supported | n8n 1.37.0     | Behavior changed                  | Form-Data bodies keep fields that share a name.                                    |
-| [4.1](https://docs.n8n.io/pages/UqeHYDcZfYoUZD4qn1EU#node-version-4.1)                                                | Supported | n8n 0.228.0    | Behavior changed                  | With redirects turned off, non-GET requests don't follow redirects.                |
-| [4](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/version-history/#node-version-4) | Supported | n8n 0.223.0    | Default changed, Behavior changed | The node follows redirects by default. JSON body field names support dot notation. |
-| [3](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/version-history/#node-version-3) | Supported | n8n 0.196.0    | Breaking, Added                   | Redesigned parameters. Adds cURL import.                                           |
-| [2](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/version-history/#node-version-2) | Supported | n8n 0.178.0    | Breaking, Authentication changed  | Reuse credentials from other n8n integrations.                                     |
-| [1](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/version-history/#node-version-1) | Supported | n8n 0.2.0      | Initial                           | First node version.                                                                |
+| [4.5](https://docs.n8n.io/pages/UqeHYDcZfYoUZD4qn1EU#node-version-4.5)                                                | Default   | n8n 2.33.0     | Output changed                    | **On Error** 设为继续时，错误条目会包含响应体。                                     |
+| [4.4](https://docs.n8n.io/pages/UqeHYDcZfYoUZD4qn1EU#node-version-4.4)                                                | Supported | n8n 2.5.0      | Security, Default changed         | 重定向到另一个域名时不发送凭据。                                                   |
+| [4.3](https://docs.n8n.io/pages/UqeHYDcZfYoUZD4qn1EU#node-version-4.3)                                                | Supported | n8n 1.117.0    | Behavior changed                  | 重复的查询参数、header 或表单字段名会保留所有值。                                   |
+| [4.2](https://docs.n8n.io/pages/UqeHYDcZfYoUZD4qn1EU#node-version-4.2)                                                | Supported | n8n 1.37.0     | Behavior changed                  | Form-Data 请求体会保留同名字段。                                                   |
+| [4.1](https://docs.n8n.io/pages/UqeHYDcZfYoUZD4qn1EU#node-version-4.1)                                                | Supported | n8n 0.228.0    | Behavior changed                  | 关闭重定向后，非 GET 请求不跟随重定向。                                             |
+| [4](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/version-history/#node-version-4) | Supported | n8n 0.223.0    | Default changed, Behavior changed | 节点默认跟随重定向。JSON 请求体字段名支持点号表示法。                               |
+| [3](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/version-history/#node-version-3) | Supported | n8n 0.196.0    | Breaking, Added                   | 重新设计的参数。新增 cURL 导入。                                                   |
+| [2](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/version-history/#node-version-2) | Supported | n8n 0.178.0    | Breaking, Authentication changed  | 复用来自其他 n8n 集成的凭据。                                                      |
+| [1](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/version-history/#node-version-1) | Supported | n8n 0.2.0      | Initial                           | 第一个节点版本。                                                                   |
 
-For what each status means and how to move to a newer node version, refer to [Node versions](/integrations/builtin/node-versions/).
+各状态的含义以及如何迁移到更新的节点版本，参见 [Node versions](/integrations/builtin/node-versions/)。
 
-### Choose a node version
+### 选择节点版本
 
-* **New workflows**: use node version 4.5.
-* **Existing workflows on node version 3 to 4.4**: to use node version 4.5, add a new **HTTP Request** node and set it up again. Node version 4.4 has a **Security** change: the node stops sending credentials when a redirect goes to another domain. Also check the **Behavior changed** entries between your node version and 4.5, because they can change the request the node sends.
-* **Existing workflows on node version 1 or 2**: node version 3 has a **Breaking** change. It renames, moves, or removes most parameters, so add a new **HTTP Request** node and set it up again. If you paste the node JSON with node version 3, n8n drops renamed and moved settings without a warning. **Method** falls back to GET. Check every setting after the change. Refer to [Parameter changes in node version 3](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/version-history/#parameter-changes-in-node-version-3).
+* **新工作流**：使用节点版本 4.5。
+* **位于节点版本 3 至 4.4 的现有工作流**：要使用节点版本 4.5，添加一个新的 **HTTP Request** 节点并重新设置。节点版本 4.4 有 **Security** 变更：当重定向指向另一个域名时，节点不再发送凭据。还要检查你的节点版本与 4.5 之间的 **Behavior changed** 条目，因为它们可能改变节点发送的请求。
+* **位于节点版本 1 或 2 的现有工作流**：节点版本 3 有 **Breaking** 变更。它重命名、移动或移除了大多数参数，因此请添加一个新的 **HTTP Request** 节点并重新设置。如果你粘贴节点版本 3 的节点 JSON，n8n 会在不发出警告的情况下丢弃被重命名和被移动的设置。**Method** 会回退为 GET。变更后请检查每一项设置。参见[节点版本 3 中的参数变更](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/version-history/#parameter-changes-in-node-version-3)。
 
-## Node parameters <a id="node-parameters"></a>
+## 节点参数 <a id="node-parameters"></a>
 
-These parameters apply to node version 4.5. Where a parameter or behavior only exists from a certain node version, its description says so.
+这些参数适用于节点版本 4.5。某个参数或行为只在特定节点版本之后才存在时，说明中会注明。
 
 ### Method <a id="method"></a>
 
-Select the method to use for the request:
+选择请求使用的方法：
 
 * DELETE
 * GET
@@ -57,7 +57,7 @@ Select the method to use for the request:
 * POST
 * PUT
 
-To use WebDAV methods, select **Add Option**, then turn on [**Enable WebDAV Methods**](#enable-webdav-methods). It adds these methods to **Method**:
+要使用 WebDAV 方法，选择 **Add Option**，然后开启[**Enable WebDAV Methods**](#启用-webdav-方法)。它会把这些方法加入 **Method**：
 
 * COPY
 * MKCOL
@@ -67,32 +67,32 @@ To use WebDAV methods, select **Add Option**, then turn on [**Enable WebDAV Meth
 * SEARCH
 
 :::note
-**Feature availability**
+**功能可用性**
 
-The SEARCH method is available from n8n 2.50.0 and n8n 3.4.0.
+SEARCH 方法从 n8n 2.50.0 和 n8n 3.4.0 起可用。
 :::
 
-Node version 2 and earlier call this parameter **Request Method**.
+节点版本 2 及更早版本把此参数称为 **Request Method**。
 
 ### URL <a id="url"></a>
 
-Enter the endpoint you want to use.
+输入你要使用的端点。
 
 ### Authentication <a id="authentication"></a>
 
-n8n recommends using the **Predefined Credential Type** option when it's available. It offers an easier way to set up and manage credentials, compared to configuring generic credentials.
+当服务支持时，n8n 推荐使用 **Predefined Credential Type** 选项。与配置通用凭据相比，这种方式更易于设置和管理凭据。
 
-From node version 2, **Authentication** offers **Predefined Credential Type** and **Generic Credential Type**. Node version 1 lists each authentication method as its own option.
+从节点版本 2 起，**Authentication** 提供 **Predefined Credential Type** 和 **Generic Credential Type**。节点版本 1 把每种身份验证方法单独列为一个选项。
 
 #### Predefined credentials <a id="predefined-credentials"></a>
 
-Credentials for integrations supported by n8n, including both built-in and community nodes. Use **Predefined Credential Type** for custom operations without extra setup. Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) for more information.
+n8n 所支持集成的凭据，包括内置节点和社区节点。用 **Predefined Credential Type** 无需额外设置即可执行自定义操作。更多信息参见[自定义 API 操作](/integrations/builtin/custom-api-actions-for-existing-nodes/)。
 
 #### Generic credentials <a id="generic-credentials"></a>
 
-Credentials for integrations not supported by n8n. You'll need to manually configure the authentication process, including specifying the required API endpoints, necessary parameters, and the authentication method.
+n8n 不支持的集成的凭据。你需要手动配置身份验证过程，包括指定所需的 API 端点、必要的参数以及身份验证方法。
 
-You can select one of the following methods:
+可以选择以下方法之一：
 
 * Basic auth
 * Custom auth
@@ -103,316 +103,315 @@ You can select one of the following methods:
 * Query auth
 * Simplified Custom Auth
 
-Refer to [HTTP request credentials](/integrations/builtin/credentials/httprequest/) for more information on setting up each credential type.
+每种凭据类型的设置详情参见 [HTTP request 凭据](/integrations/builtin/credentials/httprequest/)。
 
 ### SSL Certificates
 
-To send client SSL certificates with the request, turn on **SSL Certificates** in the node **Settings**. Then, on the **Parameters** tab, select or create an SSL Certificates credential in **Credential for SSL Certificates**.
+要在请求中发送客户端 SSL 证书，请在节点 **Settings** 中开启 **SSL Certificates**。然后在 **Parameters** 标签页中，在 **Credential for SSL Certificates** 中选择或创建一个 SSL Certificates 凭据。
 
 ### Send Query Parameters <a id="send-query-parameters"></a>
 
-Query parameters act as filters on HTTP requests. If the API you're interacting with supports them and the request you're making needs a filter, turn this option on.
+查询参数充当 HTTP 请求上的过滤器。如果你要交互的 API 支持查询参数，而且你发起的请求需要过滤条件，请开启此选项。
 
-**Specify your query parameters** using one of the available options:
+用以下可用选项之一**指定查询参数**：
 
-* **Using Fields Below**: Enter **Name**/**Value** pairs of **Query Parameters**. To enter more query parameter name/value pairs, select **Add Parameter**. The name is the name of the field you're filtering on, and the value is the filter value.
-* **Using JSON**: Enter **JSON** to define your query parameters.
+* **Using Fields Below**：输入 **Query Parameters** 的 **Name**/**Value** 键值对。要输入更多查询参数键值对，选择 **Add Parameter**。名称是你过滤所用字段的名称，值是过滤值。
+* **Using JSON**：输入 **JSON** 来定义查询参数。
 
-From node version 4.3, if you enter the same name more than once in **Using Fields Below**, the node sends all the values as an array. Use the [**Array Format in Query Parameters**](#array-format-in-query-parameters) option to choose how the node writes the array in the URL.
+从节点版本 4.3 起，如果你在 **Using Fields Below** 中多次输入同一个名称，节点会把所有值作为数组发送。用 [**Array Format in Query Parameters**](#array-format-in-query-parameters) 选项可以选择节点把数组写入 URL 的方式。
 
-Refer to your service's API documentation for detailed guidance.
+详细指引请查阅你所用服务的 API 文档。
 
 ### Send Headers <a id="send-headers"></a>
 
-Use this parameter to send headers with your request. Headers contain metadata or context about your request.
+用此参数在请求中发送 header。header 包含关于请求的元数据或上下文信息。
 
-**Specify Headers** using one of the available options:
+用以下可用选项之一**指定 header**：
 
-* **Using Fields Below**: Enter **Name**/**Value** pairs of **Header Parameters**. To enter more header parameter name/value pairs, select **Add Parameter**. The name is the header you wish to set, and the value is the value you want to pass for that header.
-* **Using JSON**: Enter **JSON** to define your header parameters.
+* **Using Fields Below**：输入 **Header Parameters** 的 **Name**/**Value** 键值对。要输入更多 header 参数键值对，选择 **Add Parameter**。名称是你想设置的 header，值是你想为该 header 传入的值。
+* **Using JSON**：输入 **JSON** 来定义 header 参数。
 
-From node version 4.3, if you enter the same header name more than once in **Using Fields Below**, the node keeps all the values.
+从节点版本 4.3 起，如果你在 **Using Fields Below** 中多次输入同一个 header 名，节点会保留所有值。
 
-Refer to your service's API documentation for detailed guidance.
+详细指引请查阅你所用服务的 API 文档。
 
 ### Send Body <a id="send-body"></a>
 
-If you need to send a body with your API request, turn this option on.
+如果需要在 API 请求中发送请求体，请开启此选项。
 
-Then select the **Body Content Type** that best matches the format for the body content you wish to send.
+然后选择与你要发送的请求体内容格式最匹配的 **Body Content Type**。
 
 #### Form URLencoded <a id="form-urlencoded"></a>
 
-Use this option to send your body as `application/x-www-form-urlencoded`.
+用此选项以 `application/x-www-form-urlencoded` 格式发送请求体。
 
-**Specify Body** using one of the available options:
+用以下可用选项之一**指定请求体**：
 
-* **Using Fields Below**: Enter **Name**/**Value** pairs of **Body Parameters**. To enter more body parameter name/value pairs, select **Add Parameter**. The name should be the form field name, and the value is what you wish to set that field to.
-* **Using Single Field**: Enter your name/value pairs in a single **Body** parameter with format `fieldname1=value1&fieldname2=value2`.
+* **Using Fields Below**：输入 **Body Parameters** 的 **Name**/**Value** 键值对。要输入更多请求体参数键值对，选择 **Add Parameter**。名称应为表单字段名，值是你想为该字段设置的值。
+* **Using Single Field**：在一个 **Body** 参数中以 `fieldname1=value1&fieldname2=value2` 的格式输入你的键值对。
 
-From node version 4.3, if you enter the same field name more than once in **Using Fields Below**, the node sends all the values.
+从节点版本 4.3 起，如果你在 **Using Fields Below** 中多次输入同一个字段名，节点会发送所有值。
 
-Refer to your service's API documentation for detailed guidance.
+详细指引请查阅你所用服务的 API 文档。
 
 #### Form-Data <a id="form-data"></a>
 
-Use this option to send your body as `multipart/form-data`.
+用此选项以 `multipart/form-data` 格式发送请求体。
 
-Configure your **Body Parameters** by selecting the **Parameter Type**:
+通过选择 **Parameter Type** 来配置 **Body Parameters**：
 
-* Choose **Form Data** to enter **Name**/**Value** pairs.
-* Choose **n8n Binary File** to pull the body from a file the node has access to.
-  * **Name**: Enter the ID of the field to set.
-  * **Input Data Field Name**: Enter the name of the incoming field containing the binary file data you want to process.
+* 选择 **Form Data** 输入 **Name**/**Value** 键值对。
+* 选择 **n8n Binary File** 从节点可访问的文件中取出请求体。
+  * **Name**：输入要设置的字段 ID。
+  * **Input Data Field Name**：输入包含你要处理的二进制文件数据的传入字段名称。
 
-Select **Add Parameter** to enter more parameters.
+选择 **Add Parameter** 输入更多参数。
 
-From node version 4.2, the node sends every field, even when two fields share a name.
+从节点版本 4.2 起，节点会发送每个字段，即使两个字段同名。
 
-Refer to your service's API documentation for detailed guidance.
+详细指引请查阅你所用服务的 API 文档。
 
 #### JSON <a id="json"></a>
 
-Use this option to send your body as JSON.
+用此选项以 JSON 格式发送请求体。
 
-**Specify Body** using one of the available options:
+用以下可用选项之一**指定请求体**：
 
-* **Using Fields Below**: Enter **Name**/**Value** pairs of **Body Parameters**. To enter more body parameter name/value pairs, select **Add Parameter**.
-* **Using JSON**: Enter **JSON** to define your body.
+* **Using Fields Below**：输入 **Body Parameters** 的 **Name**/**Value** 键值对。要输入更多请求体参数键值对，选择 **Add Parameter**。
+* **Using JSON**：输入 **JSON** 来定义请求体。
 
-From node version 4, a field name with dots in **Using Fields Below** creates a nested object. For example, the name `user.name` with the value `Ana` sends `{"user": {"name": "Ana"}}`.
+从节点版本 4 起，**Using Fields Below** 中带点号的字段名会创建嵌套对象。例如，名称 `user.name` 与值 `Ana` 会发送 `{"user": {"name": "Ana"}}`。
 
-Refer to your service's API documentation for detailed guidance.
+详细指引请查阅你所用服务的 API 文档。
 
 #### n8n Binary File <a id="n8n-binary-file"></a>
 
-Use this option to send the contents of a file stored in n8n as the body.
+用此选项把存储在 n8n 中的文件内容作为请求体发送。
 
-Enter the name of the incoming field that contains the file as the **Input Data Field Name**.
+在 **Input Data Field Name** 中输入包含该文件的传入字段名称。
 
-Refer to your service's API documentation for detailed guidance on how to format the file.
+文件格式化方式的详细指引请查阅你所用服务的 API 文档。
 
 #### Raw <a id="raw"></a>
 
-Use this option to send raw data in the body.
+用此选项在请求体中发送原始数据。
 
-* **Content Type**: Enter the `Content-Type` header to use for the raw body content. Refer to the IANA [Media types](https://www.iana.org/assignments/media-types/media-types.xhtml) documentation for a full list of MIME content types.
-* **Body**: Enter the raw body content to send.
+* **Content Type**：输入用于原始请求体内容的 `Content-Type` 头。完整的 MIME 内容类型列表参见 IANA [Media types](https://www.iana.org/assignments/media-types/media-types.xhtml) 文档。
+* **Body**：输入要发送的原始请求体内容。
 
-Refer to your service's API documentation for detailed guidance.
+详细指引请查阅你所用服务的 API 文档。
 
-## Node options <a id="node-options"></a>
+## 节点选项 <a id="node-options"></a>
 
-Select **Add Option** to view and select these options. Options are available to all parameters unless otherwise noted.
+选择 **Add Option** 查看并选择这些选项。除非另有说明，这些选项对所有参数可用。
 
 ### Array Format in Query Parameters <a id="array-format-in-query-parameters"></a>
 
 :::note
-**Option availability**
+**选项可用性**
 
-This option is only available when you turn on **Send Query Parameters**.
+只有开启 **Send Query Parameters** 后，此选项才可用。
 :::
 
-Use this option to control the format for arrays included in query parameters. Choose from these options:
+用此选项控制查询参数中数组的格式。可选：
 
-* **No Brackets**: Arrays will format as the name=value for each item in the array, for example: `foo=bar&foo=qux`.
-* **Brackets Only**: The node adds square brackets after each array name, for example: `foo[]=bar&foo[]=qux`.
-* **Brackets with Indices**: The node adds square brackets with an index value after each array name, for example: `foo[0]=bar&foo[1]=qux`.
+* **No Brackets**：数组会格式化为数组中每个条目一个 name=value，例如：`foo=bar&foo=qux`。
+* **Brackets Only**：节点会在每个数组名后面加方括号，例如：`foo[]=bar&foo[]=qux`。
+* **Brackets with Indices**：节点会在每个数组名后面加带索引值的方括号，例如：`foo[0]=bar&foo[1]=qux`。
 
-Refer to your service's API documentation for guidance on which option to use.
+该用哪个选项，请查阅你所用服务的 API 文档。
 
 ### Batching <a id="batching"></a>
 
-Control how to batch large numbers of input items:
+控制如何分批处理大量输入条目：
 
-* **Items per Batch**: Enter the number of input items to include in each batch.
-* **Batch Interval**: Enter the time to wait between each batch of requests in milliseconds. Enter 0 for no batch interval.
+* **Items per Batch**：输入每批包含的输入条目数。
+* **Batch Interval**：输入每批请求之间等待的时间（毫秒）。输入 0 表示无批次间隔。
 
-### Enable WebDAV methods
+### 启用 WebDAV 方法
 
-Use the **Enable WebDAV Methods** option to add the WebDAV request methods to **Method**. This option is off by default.
+用 **Enable WebDAV Methods** 选项把 WebDAV 请求方法加入 **Method**。此选项默认关闭。
 
-Turn this option on to add the WebDAV methods to **Method**.
+开启此选项即可把 WebDAV 方法加入 **Method**。
 
 ### Ignore SSL Issues <a id="ignore-ssl-issues"></a>
 
-By default, n8n only downloads the response if SSL certificate validation succeeds. If you'd like to download the response even if SSL certificate validation fails, turn this option on.
+默认情况下，只有 SSL 证书验证成功时 n8n 才会下载响应。如果你希望即使 SSL 证书验证失败也下载响应，请开启此选项。
 
 ### Lowercase Headers <a id="lowercase-headers"></a>
 
-Choose whether to lowercase header names (turned on, default) or not (turned off).
+选择是否把 header 名转为小写（开启，默认）或保持原样（关闭）。
 
 ### Redirects <a id="redirects"></a>
 
-Choose whether to follow redirects or not. If turned on, enter the maximum number of redirects the request should follow in **Max Redirects**.
+选择是否跟随重定向。开启后，在 **Max Redirects** 中输入请求应跟随的最大重定向次数。
 
-From node version 4, the node follows redirects by default. From node version 4.1, requests that don't use GET don't follow redirects when you turn this option off.
+从节点版本 4 起，节点默认跟随重定向。从节点版本 4.1 起，关闭此选项时，不使用 GET 的请求不会跟随重定向。
 
 ### Send Credentials on Cross-Origin Redirect
 
-Choose whether to send credentials, like the `Authorization` header, when a redirect points to a different domain.
+选择当重定向指向另一个域名时，是否发送凭据（如 `Authorization` 头）。
 
-From node version 4.4, the node doesn't send credentials to another domain unless you turn this option on.
+从节点版本 4.4 起，除非你开启此选项，节点不会把凭据发送到另一个域名。
 
 ### Response <a id="response"></a>
 
-Use this option to set some details about the expected API response, including:
+用此选项设置关于预期 API 响应的一些细节，包括：
 
-* **Include Response Headers and Status**: By default, the node returns only the body. Turn this option on to return the full response (headers and response status code) as well as the body.
-* **Never Error**: By default, the node returns success only when the response returns with a 2xx code. Turn this option on to return success regardless of the code returned.
-* **Response Format**: Select the format in which the data gets returned. Choose from:
-  * **Autodetect** (default): The node detects and formats the response based on the data returned.
-  * **File**: Select this option to put the response into a file. Enter the field name where you want the file returned in **Put Output in Field**.
-  * **JSON**: Select this option to format the response as JSON.
-  * **Text**: Select this option to format the response as plain text. Enter the field name where you want the file returned in **Put Output in Field**.
+* **Include Response Headers and Status**：默认情况下，节点只返回响应体。开启此选项可同时返回完整响应（header 和响应状态码）与响应体。
+* **Never Error**：默认情况下，只有响应返回 2xx 状态码时节点才返回成功。开启此选项后，无论返回什么状态码都返回成功。
+* **Response Format**：选择数据返回的格式。可选：
+  * **Autodetect**（默认）：节点根据返回的数据检测并格式化响应。
+  * **File**：选择此选项可把响应放入文件。在 **Put Output in Field** 中输入你希望返回文件的字段名。
+  * **JSON**：选择此选项可把响应格式化为 JSON。
+  * **Text**：选择此选项可把响应格式化为纯文本。在 **Put Output in Field** 中输入你希望返回文件的字段名。
 
 ### Pagination <a id="pagination"></a>
 
-Use this option to paginate results, useful for handling query results that are too big for the API to return in a single call.
+用此选项对结果分页，适合处理结果太多、API 无法一次返回的情况。
 
 :::note
-**Inspect the API data first**
+**先查看 API 数据**
 
-Some options for pagination require knowledge of the data returned by the API you're using. Before setting up pagination, either check the API documentation, or do an API call without pagination, to see the data it returns.
+分页的某些选项需要了解你所用 API 返回的数据。设置分页之前，请先查看 API 文档，或做一次不带分页的 API 调用，看看它返回什么数据。
 :::
 
 <details>
 
-<summary>Understand pagination</summary>
+<summary>理解分页</summary>
 
-Pagination means splitting a large set of data into multiple pages. The amount of data on each page depends on the limit you set.
+分页指把一个大数据集拆分成多页。每页的数据量取决于你设置的限制。
 
-For example, you make an API call to an endpoint called `/users`. The API wants to send back information on 300 users, but this is too much data for the API to send in one response.
+例如，你调用一个名为 `/users` 的端点。API 想要返回 300 个用户的信息，但这些数据太多，无法在一次响应中发送。
 
-If the API supports pagination, you can incrementally fetch the data. To do this, you call `/users` with a pagination limit, and a page number or URL to tell the API which page to send. In this example, say you use a limit of 10, and start from page 0. The API sends the first 10 users in its response. You then call the API again, increasing the page number by 1, to get the next 10 results.
+如果 API 支持分页，你可以增量获取数据。为此，你调用 `/users` 时带上分页限制，以及页码或 URL，告诉 API 要发送哪一页。在这个例子中，假设限制为 10，从第 0 页开始。API 在响应中发送前 10 个用户。然后你再次调用 API，把页码加 1，获取下 10 条结果。
 
 </details>
 
-Configure the pagination settings:
+配置分页设置：
 
-* **Pagination Mode**:
-  * **Off**: Turn off pagination.
-  * **Update a Parameter in Each Request**: Use this when you need to dynamically set parameters for each request.
-  * **Response Contains Next URL**: Use this when the API response includes the URL of the next page. Use an expression to set **Next URL**.
+* **Pagination Mode**：
+  * **Off**：关闭分页。
+  * **Update a Parameter in Each Request**：当你需要为每个请求动态设置参数时使用。
+  * **Response Contains Next URL**：当 API 响应包含下一页 URL 时使用。用表达式设置 **Next URL**。
 
-For example setups, refer to [HTTP Request node cookbook | Pagination](/build/code-in-n8n/cookbook/http-request-node/pagination/).
+示例配置参见 [HTTP Request node cookbook | Pagination](/build/code-in-n8n/cookbook/http-request-node/pagination/)。
 
-n8n provides built-in variables for working with HTTP node requests and responses when using pagination:
+n8n 为使用分页时的 HTTP 节点请求和响应提供了内置变量：
 
-| Variable     | Description                                                                                                                                                                                  |
+| 变量         | 说明                                                                                                                                                                                         |
 | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `$pageCount` | The pagination count. Tracks how many pages the node has fetched.                                                                                                                            |
-| `$request`   | The request object sent by the HTTP node.                                                                                                                                                    |
-| `$response`  | The response object from the HTTP call. Includes `$response.body`, `$response.headers`, and `$response.statusCode`. The contents of `body` and `headers` depend on the data sent by the API. |
+| `$pageCount` | 分页计数。跟踪节点已获取的页数。                                                                                                                                                             |
+| `$request`   | HTTP 节点发送的请求对象。                                                                                                                                                                    |
+| `$response`  | 来自 HTTP 调用的响应对象。包含 `$response.body`、`$response.headers` 和 `$response.statusCode`。`body` 和 `headers` 的内容取决于 API 发送的数据。                                            |
 
 :::note
-**API differences**
+**API 差异**
 
-Different APIs implement pagination in different ways. Check the API documentation for the API you're using for details. You need to find out things like:
+不同 API 实现分页的方式不同。详情请查阅你所用 API 的文档。你需要弄清楚：
 
-* Does the API provide the URL for the next page?
-* Are there API-specific limits on page size or page number?
-* The structure of the data that the API returns.
+* API 是否提供下一页的 URL？
+* 页大小或页码是否有 API 特定的限制？
+* API 返回数据的结构。
   :::
 
 ### Proxy <a id="proxy"></a>
 
-Use this option if you need to specify an HTTP proxy.
+如果需要指定 HTTP 代理，请使用此选项。
 
-Enter the **Proxy** the request should use. This takes precedence over global settings defined with the [`HTTP_PROXY`, `HTTPS_PROXY`, or `ALL_PROXY` environment variables](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/deployment/).
+输入请求应使用的 **Proxy**。它的优先级高于用 [`HTTP_PROXY`、`HTTPS_PROXY` 或 `ALL_PROXY` 环境变量](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/deployment/)定义的全局设置。
 
 ### Timeout <a id="timeout"></a>
 
-Use this option to set how long the node should wait for the server to send response headers (and start the response body). The node aborts requests that exceed this value for the initial response.
+用此选项设置节点应等待服务器发送响应头（并开始响应体）的时长。对于初始响应超过此值的请求，节点会中止。
 
-Enter the **Timeout** time to wait in milliseconds.
+输入等待的 **Timeout** 时长（毫秒）。
 
-## Error output
+## 错误输出
 
-When **On Error** in the node **Settings** is set to **Continue** or **Continue (using error output)**, the node returns an item for each failed request instead of stopping the workflow. The item has an `error` field.
+当节点 **Settings** 中的 **On Error** 设为 **Continue** 或 **Continue (using error output)** 时，节点会为每个失败的请求返回一条条目，而不是让工作流停止。该条目有一个 `error` 字段。
 
-From node version 4.5, the item also has a `details` object with the error `message`, the `httpCode`, and the response `body`. If the response body is JSON, `body` is an object, so you can read its fields in later nodes.
+从节点版本 4.5 起，该条目还有一个 `details` 对象，其中包含错误 `message`、`httpCode` 和响应 `body`。如果响应体是 JSON，`body` 就是一个对象，你可以在后续节点中读取它的字段。
 
-## Tool-only options <a id="tool-only-options"></a>
+## 仅限工具的选项 <a id="tool-only-options"></a>
 
-The following options are only available when attached to an [**AI Agent**](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/tools-agent/) node as a [tool](/build/integrate-ai/understand-ai-components/how-tools-work/). Node versions 3 to 4.5 work as a tool.
+以下选项只在把节点作为[工具](/build/integrate-ai/understand-ai-components/how-tools-work/)附加到 [**AI Agent**](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/tools-agent/) 节点时可用。节点版本 3 至 4.5 可作为工具使用。
 
 ### Optimize Response <a id="optimize-response"></a>
 
-Whether to optimize the tool response to reduce the amount of data passed to the LLM. Optimizing the response can reduce costs and can help the LLM ignore unimportant details, often leading to better results.
+是否优化工具响应，以减少传给 LLM 的数据量。优化响应可以降低成本，还能帮助 LLM 忽略不重要的细节，通常能得到更好的结果。
 
-When optimizing responses, you select an expected response type, which determines other options you can configure. The supported response types are:
+优化响应时，你要选择一种预期的响应类型，它决定了你还能配置哪些选项。支持的响应类型有：
 
-#### JSON response
+#### JSON 响应
 
-When expecting a **JSON** response, you can configure which parts of the JSON data to use as a response with the following choices:
+当预期响应为 **JSON** 时，你可以通过以下选择配置用 JSON 数据的哪些部分作为响应：
 
-* **Field Containing Data**: This field identifies a specific part of the JSON object that contains your relevant data. You can leave this blank to use the entire response.
-* **Include Fields**: This is how you choose which fields you want in your response object. There are three choices:
-  * **All**: Include all fields in the response object.
-  * **Selected**: Include only the fields specified below.
-    * **Fields**: A comma-separated list of fields to include in the response. You can use dot notation to specify nested fields. You can drag fields from the Input panel to add them to the field list.
-  * **Exclude**: Include all fields *except* the fields specified below.
-    * **Fields**: A comma-separated list of fields to exclude from the response. You can use dot notation to specify nested fields. You can drag fields from the Input panel to add them to the field list.
+* **Field Containing Data**：此字段标识 JSON 对象中包含相关数据的特定部分。留空则使用整个响应。
+* **Include Fields**：用于选择响应对象中要包含哪些字段。有三种选择：
+  * **All**：包含响应对象中的所有字段。
+  * **Selected**：只包含下面指定的字段。
+    * **Fields**：用逗号分隔的、要包含在响应中的字段列表。可以用点号表示法指定嵌套字段。你可以从 Input 面板拖动字段，把它们加入字段列表。
+  * **Exclude**：包含所有字段，*除了*下面指定的字段。
+    * **Fields**：用逗号分隔的、要从响应中排除的字段列表。可以用点号表示法指定嵌套字段。你可以从 Input 面板拖动字段，把它们加入字段列表。
 
-#### HTML response <a id="html"></a>
+#### HTML 响应 <a id="html"></a>
 
-When expecting **HTML**, you can identify the part of an HTML document relevant to the LLM and optimize the response with the following options:
+当预期响应为 **HTML** 时，你可以找出 HTML 文档中与 LLM 相关的部分，并用以下选项优化响应：
 
-* **Selector (CSS)**: A specific element or element type to include in the response HTML. Uses the `body` element by default.
-* **Return Only Content**: Whether to strip HTML tags and attributes from the response, leaving only the actual content. This uses fewer tokens and may be easier for the model to understand.
-  * **Elements To Omit**: A comma-separated list of CSS selectors to exclude when extracting content.
-* **Truncate Response**: Whether to limit the response size to save tokens.
-  * **Max Response Characters**: The maximum number of characters to include in the HTML response. The default value is 1000.
+* **Selector (CSS)**：要包含在响应 HTML 中的特定元素或元素类型。默认使用 `body` 元素。
+* **Return Only Content**：是否从响应中剥离 HTML 标签和属性，只保留实际内容。这会消耗更少的 token，模型也更容易理解。
+  * **Elements To Omit**：提取内容时要排除的 CSS 选择器列表（逗号分隔）。
+* **Truncate Response**：是否限制响应大小以节省 token。
+  * **Max Response Characters**：HTML 响应中包含的最大字符数。默认值为 1000。
 
-#### Text response <a id="text"></a>
+#### 文本响应 <a id="text"></a>
 
-When expecting a generic **Text** response, you can optimize the results with the following options:
+当预期响应为通用 **Text** 时，你可以用以下选项优化结果：
 
-* **Truncate Response**: Whether to limit the response size to save tokens.
-  * **Max Response Characters**: The maximum number of characters to include in the HTML response. The default value is 1000.
+* **Truncate Response**：是否限制响应大小以节省 token。
+  * **Max Response Characters**：HTML 响应中包含的最大字符数。默认值为 1000。
 
-## Import curl command <a id="import-curl-command"></a>
+## 导入 curl 命令 <a id="import-curl-command"></a>
 
-[curl](https://curl.se/) is a command line tool and library for transferring data with URLs.
+[curl](https://curl.se/) 是一个用于通过 URL 传输数据的命令行工具和库。
 
-You can use curl to call REST APIs. If the API documentation of the service you want to use provides curl examples, you can copy them out of the documentation and into n8n to configure the HTTP Request node.
+你可以用 curl 调用 REST API。如果你想使用的服务的 API 文档提供了 curl 示例，可以把它们从文档中复制出来，粘贴到 n8n 中来配置 HTTP Request 节点。
 
-From node version 3, you can import a curl command:
+从节点版本 3 起，你可以导入 curl 命令：
 
 :::note
-**Import format**
+**导入格式**
 
-This option always imports any parameter values as strings. To keep numbers and booleans in their original types, switch **Using Fields Below** to **Using JSON** and paste your JSON object containing the parameters.
+此选项总是把所有参数值导入为字符串。要保留数字和布尔值的原始类型，把 **Using Fields Below** 切换为 **Using JSON**，并粘贴包含参数的 JSON 对象。
 :::
 
-1. From the HTTP Request node's **Parameters** tab, select **Import cURL**. The **Import cURL command** modal opens.
-2. Paste your curl command into the text box.
-3. Select **Import**. n8n loads the request configuration into the node fields. This overwrites any existing configuration.
+1. 在 HTTP Request 节点的 **Parameters** 标签页中，选择 **Import cURL**。会打开 **Import cURL command** 弹窗。
+2. 把你的 curl 命令粘贴到文本框中。
+3. 选择 **Import**。n8n 会把请求配置加载到节点字段中。这会覆盖任何已有配置。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse HTTP Request integration templates](https://n8n.io/integrations/http-request) or [search all templates](https://n8n.io/workflows/).
+[浏览 HTTP Request 集成模板](https://n8n.io/integrations/http-request)或[搜索全部模板](https://n8n.io/workflows/)。
 
-## FAQ
+## 常见问题（FAQ）
 
-### How do I call an API without writing code?
+### 不写代码如何调用 API？
 
-Use the HTTP Request node to query data from any app or service with a REST API. Set the [node parameters](#node-parameters) (method, URL, query parameters, headers, and body), or [import a curl command](#import-curl-command) from the service's API documentation and n8n fills the fields for you.
+用 HTTP Request 节点从任何有 REST API 的应用或服务查询数据。设置[节点参数](#node-parameters)（方法、URL、查询参数、header 和请求体），或从服务的 API 文档[导入 curl 命令](#import-curl-command)，n8n 会帮你填好这些字段。
 
-### How do I authenticate an API request?
+### 如何对 API 请求进行身份验证？
 
-Set this up in the [Authentication](#authentication) section. Use a **Predefined Credential Type** when n8n supports the service, since it's the easiest to set up. For other APIs, use generic credentials, which support Basic auth, Header auth, OAuth1, OAuth2, and more. Refer to [HTTP Request credentials](/integrations/builtin/credentials/httprequest/).
+在 [Authentication](#authentication) 区段设置。当 n8n 支持该服务时，使用 **Predefined Credential Type**，因为它最易设置。对于其他 API，使用通用凭据，它支持 Basic auth、Header auth、OAuth1、OAuth2 等。参见 [HTTP Request 凭据](/integrations/builtin/credentials/httprequest/)。
 
-### How do I handle an API that returns results across many pages?
+### 如何处理跨多页返回结果的 API？
 
-Turn on the [Pagination](#pagination) option. Set a **Pagination Mode** to update a parameter on each request, or to follow the next-page URL in the response, so n8n fetches every page instead of just the first.
+开启 [Pagination](#pagination) 选项。把 **Pagination Mode** 设为在每次请求中更新一个参数，或跟随响应中的下一页 URL，让 n8n 获取每一页而不是只获取第一页。
 
-## Common issues <a id="common-issues"></a>
+## 常见问题 <a id="common-issues"></a>
 
-For common questions or issues and suggested solutions, refer to [Common Issues](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/common-issues/).
+常见问题与建议的解决方案参见 [常见问题](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/common-issues/)。
 
-## Version history
+## 版本历史
 
-The version history for each node version is on its own page: [HTTP Request node version history](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/version-history/).
-
+每个节点版本的变更历史在独立页面：[HTTP Request 节点版本历史](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/version-history/)。

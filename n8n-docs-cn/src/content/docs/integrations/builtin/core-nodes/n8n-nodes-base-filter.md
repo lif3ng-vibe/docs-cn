@@ -3,42 +3,42 @@ title: "Filter"
 ---
 
 
-Documentation for the Filter node in n8n, a workflow automation platform. Includes guidance on usage, and links to examples.
+本文档介绍 n8n（一个工作流自动化平台）中的 Filter 节点，包含使用指引与示例链接。
 
-Filter items based on a condition. If the item meets the condition, the Filter node passes it on to the next node in the Filter node output. If the item doesn't meet the condition, the Filter node omits the item from its output.
+根据条件过滤条目。如果条目满足条件，Filter 节点会把它传递给输出连线的下一个节点；如果不满足条件，Filter 节点会在输出中省略该条目。
 
-## Node parameters <a id="node-parameters"></a>
+## 节点参数 <a id="node-parameters"></a>
 
-Create filter comparison **Conditions** to perform your filter.
+创建过滤用的比较 **Conditions**。
 
-* Use the data type dropdown to select the data type and comparison operation type for your condition. For example, to filter for dates after a particular date, select **Date & Time > is after**.
-* The fields and values to enter into the condition change based on the data type and comparison you select. Refer to [Available data type comparisons](#available-data-type-comparisons) for a full list of all comparisons by data type.
+* 用数据类型下拉框选择条件的数据类型和比较操作类型。例如，要过滤某个特定日期之后的日期，选择 **Date & Time > is after**。
+* 条件中要输入的字段和值会随你选择的数据类型和比较而变化。各数据类型的完整比较列表参见[可用的数据类型比较](#available-data-type-comparisons)。
 
-Select **Add condition** to create more conditions.
+选择 **Add condition** 来创建更多条件。
 
-### Combining conditions <a id="combining-conditions"></a>
+### 组合条件 <a id="combining-conditions"></a>
 
-You can choose to keep items:
+你可以选择在以下情况下保留条目：
 
-* When they meet all conditions: Create two or more conditions and select **AND** in the dropdown between them.
-* When they meet any of the conditions: Create two or more conditions and select **OR** in the dropdown between them.
+* 满足全部条件时：创建两个或更多条件，并在条件之间的下拉框中选择 **AND**。
+* 满足任一条件时：创建两个或更多条件，并在条件之间的下拉框中选择 **OR**。
 
-You can't create a mix of AND and OR rules.
+你无法混用 AND 和 OR 规则。
 
-## Node options <a id="node-options"></a>
+## 节点选项 <a id="node-options"></a>
 
-* **Ignore Case**: Whether to ignore letter case (turned on) or be case sensitive (turned off).
-* **Less Strict Type Validation**: Whether you want n8n to attempt to convert value types based on the operator you choose (turned on) or not (turned off). Turn this on when facing a "wrong type:" error in your node.
+* **Ignore Case**：是否忽略字母大小写（开启），还是区分大小写（关闭）。
+* **Less Strict Type Validation**：是否让 n8n 根据你选择的运算符尝试转换值类型（开启），还是不转换（关闭）。当节点报 "wrong type:" 错误时，请开启此项。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Filter integration templates](https://n8n.io/integrations/filter) or [search all templates](https://n8n.io/workflows/)
+[浏览 Filter 集成模板](https://n8n.io/integrations/filter)或[搜索全部模板](https://n8n.io/workflows/)
 
-### Available data type comparisons <a id="available-data-type-comparisons"></a>
+### 可用的数据类型比较 <a id="available-data-type-comparisons"></a>
 
 #### String <a id="string"></a>
 
-String data type supports these comparisons:
+字符串数据类型支持以下比较：
 
 * exists
 * does not exist
@@ -57,7 +57,7 @@ String data type supports these comparisons:
 
 #### Number <a id="number"></a>
 
-Number data type supports these comparisons:
+数字数据类型支持以下比较：
 
 * exists
 * does not exist
@@ -72,7 +72,7 @@ Number data type supports these comparisons:
 
 #### Date & Time <a id="date-and-time"></a>
 
-Date & Time data type supports these comparisons:
+日期与时间数据类型支持以下比较：
 
 * exists
 * does not exist
@@ -87,7 +87,7 @@ Date & Time data type supports these comparisons:
 
 #### Boolean <a id="boolean"></a>
 
-Boolean data type supports these comparisons:
+布尔数据类型支持以下比较：
 
 * exists
 * does not exist
@@ -100,7 +100,7 @@ Boolean data type supports these comparisons:
 
 #### Array <a id="array"></a>
 
-Array data type supports these comparisons:
+数组数据类型支持以下比较：
 
 * exists
 * does not exist
@@ -117,10 +117,9 @@ Array data type supports these comparisons:
 
 #### Object <a id="object"></a>
 
-Object data type supports these comparisons:
+对象数据类型支持以下比较：
 
 * exists
 * does not exist
 * is empty
 * is not empty
-

@@ -1,48 +1,47 @@
 ---
-title: "Common issues"
+title: "常见问题"
 ---
 
 
-Documentation for common issues and questions in the Schedule Trigger node in n8n, a workflow automation platform. Includes details of the issue and suggested solutions.
+这里是 n8n（工作流自动化平台）Schedule Trigger 节点的常见问题和疑问文档，包含问题描述和建议解决方案。
 
-Here are some common errors and issues with the [Schedule Trigger node](/integrations/builtin/core-nodes/n8n-nodes-base-scheduletrigger/) and steps to resolve or troubleshoot them.
+以下是 [Schedule Trigger 节点](/integrations/builtin/core-nodes/n8n-nodes-base-scheduletrigger/)的常见错误和问题，以及解决或排查步骤。
 
-## Invalid cron expression <a id="invalid-cron-expression"></a>
+## 无效的 Cron 表达式 <a id="invalid-cron-expression"></a>
 
-This error occurs when you set **Trigger Interval** to **Custom (Cron)** and n8n doesn't understand your cron expression. This may mean that there is a mistake in your cron expression or that you're using an incompatible syntax.
+当你把 **Trigger Interval** 设置为 **Custom (Cron)** 而 n8n 无法解析你的 cron 表达式时，会出现此错误。这可能意味着 cron 表达式有误，或你使用了不兼容的语法。
 
-To debug, check that the following:
+排查时请检查以下内容：
 
-* That your cron expression follows the syntax used in the [cron examples](/integrations/builtin/core-nodes/n8n-nodes-base-scheduletrigger/#custom-cron-interval)
-* That your cron expression (after removing the [seconds column](/integrations/builtin/core-nodes/n8n-nodes-base-scheduletrigger/#why-there-are-six-asterisks-in-the-cron-expression)) validates on [crontab guru](https://crontab.guru/)
+* 你的 cron 表达式遵循 [cron 示例](/integrations/builtin/core-nodes/n8n-nodes-base-scheduletrigger/#custom-cron-interval)中使用的语法
+* 你的 cron 表达式（去掉[秒列](/integrations/builtin/core-nodes/n8n-nodes-base-scheduletrigger/#why-there-are-six-asterisks-in-the-cron-expression)之后）能在 [crontab guru](https://crontab.guru/) 上通过校验
 
-## Scheduled workflows run at the wrong time <a id="scheduled-workflows-run-at-the-wrong-time"></a>
+## 定时工作流在错误的时间运行 <a id="scheduled-workflows-run-at-the-wrong-time"></a>
 
-If the Schedule Trigger node runs at the wrong time, it may mean that you need to adjust the time zone n8n uses.
+如果 Schedule Trigger 节点在错误的时间运行，可能说明你需要调整 n8n 使用的时区。
 
-### Adjust the timezone globally <a id="adjust-the-timezone-globally"></a>
+### 全局调整时区 <a id="adjust-the-timezone-globally"></a>
 
-If you're using [n8n Cloud](/deploy/use-n8n-cloud/), follow the instructions on the [set the Cloud instance timezone](/deploy/use-n8n-cloud/configure-cloud/set-your-timezone/) page to ensure that n8n executes in sync with your local time.
+如果你使用 [n8n Cloud](/deploy/use-n8n-cloud/)，请按照[设置 Cloud 实例时区](/deploy/use-n8n-cloud/configure-cloud/set-your-timezone/)页面上的说明操作，确保 n8n 与你的本地时间同步执行。
 
-If you're [self hosting](/deploy/host-n8n/), set your global timezone using the [`GENERIC_TIMEZONE` environment variable](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/timezone-and-localization/).
+如果是[自托管](/deploy/host-n8n/)，请使用 [`GENERIC_TIMEZONE` 环境变量](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/timezone-and-localization/)设置全局时区。
 
-### Adjust the timezone for an individual workflow <a id="adjust-the-timezone-for-an-individual-workflow"></a>
+### 为单个工作流调整时区 <a id="adjust-the-timezone-for-an-individual-workflow"></a>
 
-To set the timezone for an individual workflow:
+为单个工作流设置时区：
 
-1. Open the workflow on the canvas.
-2. Select the <img src="/img/50YWwucG5n-three-dots-horizontal.png" alt="Workflow menu icon" data-size="line"> **Workflow menu** in the upper-right corner.
-3. Select **Settings**.
-4. Change the **Timezone** setting.
-5. Select **Save**.
+1. 在画布上打开该工作流。
+2. 选择右上角的 <img src="/img/50YWwucG5n-three-dots-horizontal.png" alt="Workflow menu icon" data-size="line"> **Workflow menu**。
+3. 选择 **Settings**。
+4. 更改 **Timezone** 设置。
+5. 选择 **Save**。
 
-### Variables not working as expected <a id="variables-not-working-as-expected"></a>
+### 变量未按预期工作 <a id="variables-not-working-as-expected"></a>
 
-While variables can be used in the scheduled trigger, their values only get evaluated when the workflow is published. After publishing the workflow, you can alter a variable's value in the settings but it won't change how often the workflow runs. To work around this, you must stop and then publish a new version of the workflow to apply the updated variable value.
+虽然定时触发器中可以使用变量，但变量的值只在工作流发布时求值。发布工作流后，你可以在设置中修改变量的值，但这不会改变工作流的运行频率。要绕过这一限制，你必须停止工作流，然后发布新版本的工作流，以应用更新后的变量值。
 
-### Changing the trigger interval <a id="changing-the-trigger-interval"></a>
+### 更改触发间隔 <a id="changing-the-trigger-interval"></a>
 
-You can update the scheduled trigger interval at any time but it only gets updated when the workflow is published. If you change the trigger interval after the workflow is published, the changes won't take effect until you unpublish the workflow and then publish a new version of the workflow.
+你可以随时更新定时触发器的间隔，但它只在工作流发布时才会更新。如果在工作流发布后更改触发间隔，更改要等你取消发布工作流并发布新版本后才会生效。
 
-Also, the schedule begins from the time when you publish the workflow. For example, if you had originally set a schedule of every 1 hour and it should execute at 12:00, if you changed it to a 2 hour schedule and publish a new version of the workflow at 11:30, the next execution will be at 13:30, 2 hours from when you published it.
-
+此外，定时从你发布工作流的时间开始计算。例如，如果你最初设置了每 1 小时一次、应在 12:00 执行的定时，随后把它改为每 2 小时一次，并在 11:30 发布了新版本的工作流，那么下次执行将是 13:30，即发布后 2 小时。

@@ -3,21 +3,20 @@ title: "n8n Trigger"
 ---
 
 
-Learn how to use the n8n Trigger node in n8n. Follow technical documentation to integrate n8n Trigger node into your workflows.
+了解如何在 n8n 中使用 n8n Trigger 节点。参考技术文档，把 n8n Trigger 节点集成到你的工作流中。
 
-The n8n Trigger node triggers when the workflow containing this node updates or gets published, or when the n8n instance starts or restarts. This node only responds to events in its own workflow; changes to other workflows won't trigger it.
+n8n Trigger 节点在包含此节点的工作流更新或发布时触发，或在 n8n 实例启动或重启时触发。此节点只响应自己所在工作流中的事件；其他工作流的变更不会触发它。
 
-## Node parameters <a id="node-parameters"></a>
+## 节点参数 <a id="node-parameters"></a>
 
-The node includes a single parameter to identify the **Events** that should trigger it. Choose from these events:
+节点包含一个参数，用于选择触发它的 **Events**。可从以下事件中选择：
 
-* **Published Workflow Updated**: If you select this event, the node triggers when the workflow containing this node is updated. Changes to other workflows won't trigger this node.
-* **Instance started**: If you select this event, the node triggers when the n8n instance starts or restarts.
-* **Workflow Published**: If you select this event, the node triggers when the workflow containing this node is published. Publishing other workflows won't trigger this node.
+* **Published Workflow Updated**：选择此事件后，包含此节点的工作流更新时节点触发。其他工作流的变更不会触发此节点。
+* **Instance started**：选择此事件后，n8n 实例启动或重启时节点触发。
+* **Workflow Published**：选择此事件后，包含此节点的工作流发布时节点触发。发布其他工作流不会触发此节点。
 
-You can select one or more of these events.
+你可以选择其中一个或多个事件。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse n8n Trigger node documentation integration templates](https://n8n.io/integrations/n8n-trigger) or [search all templates](https://n8n.io/workflows/)
-
+[浏览 n8n Trigger 节点的集成模板](https://n8n.io/integrations/n8n-trigger)或[搜索全部模板](https://n8n.io/workflows/)

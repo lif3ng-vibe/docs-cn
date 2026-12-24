@@ -3,93 +3,93 @@ title: "Switch"
 ---
 
 
-Documentation for the Switch node in n8n, a workflow automation platform. Includes guidance on usage, and links to examples.
+本文介绍 n8n（一个工作流自动化平台）中的 Switch 节点，包含使用指引和示例链接。
 
-Use the **Switch** node to route a workflow conditionally based on comparison operations. It's similar to the [**If**](/integrations/builtin/core-nodes/n8n-nodes-base-if/) node, but supports multiple output routes.
+用 **Switch** 节点基于比较操作条件性地路由工作流。它与 [**If**](/integrations/builtin/core-nodes/n8n-nodes-base-if/) 节点类似，但支持多条输出路由。
 
-## Node versions
+## 节点版本
 
-This page describes **node version 3.5**, the default for new **Switch** nodes.
+本页介绍**节点版本 3.5**，即新建 **Switch** 节点的默认版本。
 
-| Node version             | Status    | Available from | Change type                   | Summary                                                                     |
+| 节点版本                 | 状态       | 起始版本     | 变更类型                       | 摘要                                                                        |
 | ------------------------ | --------- | -------------- | ----------------------------- | --------------------------------------------------------------------------- |
-| [3.5](#node-version-3.5) | Default   | n8n 2.44.0     | Behavior changed              | With **Ignore Case** on, regex conditions match uppercase patterns too.     |
-| [3.4](#node-version-3.4) | Supported | n8n 1.123.0    | Behavior changed              | **Number** conditions treat an empty string or empty array as empty, not 0. |
-| [3.3](#node-version-3.3) | Supported | n8n 1.112.0    | Behavior changed              | **Number of Outputs** can't be an expression.                               |
-| [3.2](#node-version-3.2) | Supported | n8n 1.59.0     | Behavior changed              | With type conversion on, the string "false" counts as false.                |
-| [3.1](#node-version-3.1) | Supported | n8n 1.56.0     | Renamed                       | **Convert types where required** moves out of **Options**.                  |
-| [3](#node-version-3)     | Supported | n8n 1.24.0     | Breaking, Added               | New conditions builder, fallback and multi-match options.                   |
-| [2](#node-version-2)     | Supported | n8n 1.14.0     | Breaking, Connections changed | One output for each rule, instead of four fixed outputs.                    |
-| [1](#node-version-1)     | Supported | n8n 0.40.0     | Initial                       | First node version, with four outputs.                                      |
+| [3.5](#node-version-3.5) | Default   | n8n 2.44.0     | Behavior changed              | 开启 **Ignore Case** 时，正则条件也会匹配大写模式。                          |
+| [3.4](#node-version-3.4) | Supported | n8n 1.123.0    | Behavior changed              | **Number** 条件把空字符串或空数组视为空，而不是 0。                         |
+| [3.3](#node-version-3.3) | Supported | n8n 1.112.0    | Behavior changed              | **Number of Outputs** 不能使用表达式。                                      |
+| [3.2](#node-version-3.2) | Supported | n8n 1.59.0     | Behavior changed              | 开启类型转换后，字符串 "false" 会被视为 false。                             |
+| [3.1](#node-version-3.1) | Supported | n8n 1.56.0     | Renamed                       | **Convert types where required** 从 **Options** 中移出。                    |
+| [3](#node-version-3)     | Supported | n8n 1.24.0     | Breaking, Added               | 全新的条件构建器，新增回退与多匹配选项。                                    |
+| [2](#node-version-2)     | Supported | n8n 1.14.0     | Breaking, Connections changed | 每条规则一个输出，取代原先的四个固定输出。                                  |
+| [1](#node-version-1)     | Supported | n8n 0.40.0     | Initial                       | 首个节点版本，带四个输出。                                                  |
 
-For what each status means and how to move to a newer node version, refer to [Node versions](/integrations/builtin/node-versions/).
+各状态的含义以及如何迁移到更新的节点版本，参见 [节点版本](/integrations/builtin/node-versions/)。
 
-### Choose a node version
+### 选择节点版本
 
-* **New workflows**: use node version 3.5.
-* **Existing workflows on node version 3 to 3.4**: there are no **Security** or **Breaking** entries on the way to node version 3.5, but the **Behavior changed** entries can send an item to another output.
-  * To use node version 3.5, add a new **Switch** node and set the rules again. Connect each output where the old node's matching output went, then delete the old node.
-  * If you used **Convert types where required** on node version 3, turn it on again in the new node.
-  * If you change `typeVersion` in the workflow JSON instead, the node keeps the condition behavior of its old node version until you open it in the editor. Opening the node applies the behavior of the new node version.
-* **Existing workflows on node version 1 or 2**: node version 3 has a **Breaking** change: rules use a new conditions builder. Add a new **Switch** node, set the rules again, and check the connections on each output. Refer to [Parameter changes in node version 3](#parameter-changes-in-node-version-3).
+* **新建工作流**：使用节点版本 3.5。
+* **节点版本 3 到 3.4 的现有工作流**：迁移到节点版本 3.5 的路径上没有 **Security** 或 **Breaking** 条目，但 **Behavior changed** 条目可能把条目送往另一个输出。
+  * 要使用节点版本 3.5，添加一个新的 **Switch** 节点并重新设置规则。把每个输出连接到旧节点对应输出去往的位置，然后删除旧节点。
+  * 如果你在节点版本 3 中使用了 **Convert types where required**，请在新节点中重新开启。
+  * 如果你改为在 workflow JSON 中修改 `typeVersion`，节点会保持旧节点版本的条件行为，直到你在编辑器中打开它。打开节点即会应用新节点版本的行为。
+* **节点版本 1 或 2 的现有工作流**：节点版本 3 有一项 **Breaking** 变更：规则改用新的条件构建器。添加一个新的 **Switch** 节点，重新设置规则，并检查每个输出的连线。参见[节点版本 3 中的参数变更](#parameter-changes-in-node-version-3)。
 
-## Node parameters <a id="node-parameters"></a>
+## 节点参数 <a id="node-parameters"></a>
 
-These parameters apply to node version 3.5. Where a parameter or behavior only exists from a certain node version, its description says so.
+这些参数适用于节点版本 3.5。某个参数或行为如果只在特定节点版本之后才存在，其说明中会注明。
 
-Select the **Mode** the node should use:
+选择节点要使用的 **Mode**：
 
-* **Rules**: Select this mode to build a matching rule for each output.
-* **Expression**: Select this mode to write an expression to return the output index programmatically.
+* **Rules**：选择此模式为每个输出构建匹配规则。
+* **Expression**：选择此模式编写表达式，以编程方式返回输出索引。
 
-Node configuration depends on the **Mode** you select.
+节点配置取决于你选择的 **Mode**。
 
 ### Rules <a id="rules"></a>
 
-To configure the node with this operation, use these parameters:
+使用以下参数配置此操作：
 
-* Create **Routing Rules** to define comparison conditions.
-  * Use the data type dropdown to select the data type and comparison operation type for your condition. For example, to create a rules for dates after a particular date, select **Date & Time > is after**.
-  * The fields and values to enter into the condition change based on the data type and comparison you select. Refer to [Available data type comparisons](#available-data-type-comparisons) for a full list of all comparisons by data type.
-* **Rename Output**: Turn this control on to rename the output field to put matching data into. Enter your desired **Output Name**.
-* **Convert types where required**: Turn on to let n8n convert values to the data type of the condition. When it's off, a value that doesn't match the data type stops the node with an error. From node version 3.1, this is a main parameter. Node version 3 has it in **Options**.
+* 创建 **Routing Rules** 来定义比较条件。
+  * 用数据类型下拉框为条件选择数据类型和比较操作类型。例如，要创建"晚于某一日期"的规则，选择 **Date & Time > is after**。
+  * 条件中要填写的字段和值会随你选择的数据类型和比较方式而变化。各数据类型的全部比较方式参见[可用的数据类型比较](#available-data-type-comparisons)。
+* **Rename Output**：打开此开关可重命名用于存放匹配数据的输出字段。输入你想要的 **Output Name**。
+* **Convert types where required**：开启后，n8n 会把值转换为条件所需的数据类型。关闭时，与数据类型不匹配的值会让节点报错停止。从节点版本 3.1 起，这是一项主参数；节点版本 3 中它位于 **Options** 里。
 
-Select **Add Routing Rule** to add more rules. Each rule has its own output.
+选择 **Add Routing Rule** 添加更多规则。每条规则都有自己的输出。
 
-From node version 3.4, a **Number** condition treats an empty string or an empty array as an empty value, not as 0. From node version 3.5, with **Ignore Case** on, a **matches regex** or **does not match regex** condition ignores case in the pattern as well as in the value. For example, `[A-Z]` matches lowercase letters.
+从节点版本 3.4 起，**Number** 条件把空字符串或空数组视为空值，而不是 0。从节点版本 3.5 起，开启 **Ignore Case** 后，**matches regex** 或 **does not match regex** 条件在忽略值大小写的同时也会忽略模式的大小写。例如 `[A-Z]` 也能匹配小写字母。
 
-#### Rule options <a id="rule-options"></a>
+#### 规则选项 <a id="rule-options"></a>
 
-You can further configure the node with this operation using these **Options**:
+可以用以下 **Options** 进一步配置此操作：
 
-* **Fallback Output**: Choose how to route the workflow when an item doesn't match any of the rules or conditions.
-  * **None**: Ignore the item. This is the default behavior.
-  * **Extra Output**: Send items to an extra, separate output.
-  * **Output 0**, **Output 1**, and so on: Send items to the same output as the items that match that rule.
-* **Rename Fallback Output**: With **Fallback Output** set to **Extra Output**, enter a name for the extra output.
-* **Ignore Case**: Set whether to ignore letter case when evaluating conditions (turned on) or enforce letter case (turned off).
-* **Send data to all matching outputs**: Set whether to send data to all outputs meeting conditions (turned on) or whether to send the data to the first output matching the conditions (turned off).
+* **Fallback Output**：选择条目不匹配任何规则或条件时工作流的路由方式。
+  * **None**：忽略该条目。这是默认行为。
+  * **Extra Output**：把条目发送到一个额外的独立输出。
+  * **Output 0**、**Output 1** 等：把条目发送到与匹配该规则的条目相同的输出。
+* **Rename Fallback Output**：当 **Fallback Output** 设为 **Extra Output** 时，为该额外输出输入名称。
+* **Ignore Case**：设置评估条件时是否忽略字母大小写（开关打开则忽略，关闭则区分大小写）。
+* **Send data to all matching outputs**：设置是把数据发送到所有满足条件的输出（开关打开），还是只发送到第一个满足条件的输出（开关关闭）。
 
 ### Expression <a id="expression"></a>
 
-To configure the node with this operation, use these parameters:
+使用以下参数配置此操作：
 
-* **Number of Outputs**: Set how many outputs the node should have. From node version 3.3, enter a fixed number. You can't use an expression.
-* **Output Index**: Create an expression to calculate which input item should be routed to which output. The expression must return a number.
+* **Number of Outputs**：设置节点应有多少个输出。从节点版本 3.3 起，只能输入固定数字，不能使用表达式。
+* **Output Index**：编写表达式，计算哪个输入条目应路由到哪个输出。表达式必须返回数字。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Switch integration templates](https://n8n.io/integrations/switch) or [search all templates](https://n8n.io/workflows/).
+[浏览 Switch 节点的集成模板](https://n8n.io/integrations/switch)或[搜索全部模板](https://n8n.io/workflows/)。
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Splitting with conditionals](/build/flow-logic/split-with-conditionals/) for more information on using conditionals to create complex logic in n8n.
+更多关于在 n8n 中用条件判断构建复杂逻辑的信息，参见[用条件判断分流](/build/flow-logic/split-with-conditionals/)。
 
-### Available data type comparisons <a id="available-data-type-comparisons"></a>
+### 可用的数据类型比较 <a id="available-data-type-comparisons"></a>
 
 #### String <a id="string"></a>
 
-String data type supports these comparisons:
+String 数据类型支持以下比较方式：
 
 * exists
 * does not exist
@@ -108,7 +108,7 @@ String data type supports these comparisons:
 
 #### Number <a id="number"></a>
 
-Number data type supports these comparisons:
+Number 数据类型支持以下比较方式：
 
 * exists
 * does not exist
@@ -123,7 +123,7 @@ Number data type supports these comparisons:
 
 #### Date & Time <a id="date-and-time"></a>
 
-Date & Time data type supports these comparisons:
+Date & Time 数据类型支持以下比较方式：
 
 * exists
 * does not exist
@@ -138,7 +138,7 @@ Date & Time data type supports these comparisons:
 
 #### Boolean <a id="boolean"></a>
 
-Boolean data type supports these comparisons:
+Boolean 数据类型支持以下比较方式：
 
 * exists
 * does not exist
@@ -151,7 +151,7 @@ Boolean data type supports these comparisons:
 
 #### Array <a id="array"></a>
 
-Array data type supports these comparisons:
+Array 数据类型支持以下比较方式：
 
 * exists
 * does not exist
@@ -168,85 +168,84 @@ Array data type supports these comparisons:
 
 #### Object <a id="object"></a>
 
-Object data type supports these comparisons:
+Object 数据类型支持以下比较方式：
 
 * exists
 * does not exist
 * is empty
 * is not empty
 
-## Version history
+## 版本历史
 
-Newest node version first. Each entry lists only what changed from the previous node version. Each **Upgrade from** note says what to check in the new node when you [move to a newer node version](/integrations/builtin/node-versions/#move-to-a-newer-node-version).
+按节点版本从新到旧排列。每个条目只列出相对上一个节点版本的变化。每条 **Upgrade from** 说明指出[迁移到更新的节点版本](/integrations/builtin/node-versions/#move-to-a-newer-node-version)时需要在新节点中检查的内容。
 
-### Node version 3.5
+### 节点版本 3.5 <a id="node-version-3.5"></a>
 
-Available from n8n 2.44.0. Default for new nodes.
+从 n8n 2.44.0 起可用。新建节点的默认版本。
 
-* **Behavior changed**: with **Ignore Case** on, **matches regex** and **does not match regex** ignore case in the pattern too. Earlier node versions lowercase the value but not the pattern, so a pattern like `[A-Z]` never matches.
+* **Behavior changed**：开启 **Ignore Case** 后，**matches regex** 和 **does not match regex** 也会忽略模式中的大小写。更早的节点版本只把值转为小写而不处理模式，因此 `[A-Z]` 这类模式永远无法匹配。
 
-**Upgrade from node version 3.4**: check regex rules with **Ignore Case** on. Items can go to another output.
+**从节点版本 3.4 升级**：检查开启了 **Ignore Case** 的正则规则。条目可能被送往另一个输出。
 
-### Node version 3.4
+### 节点版本 3.4 <a id="node-version-3.4"></a>
 
-Available from n8n 1.123.0.
+从 n8n 1.123.0 起可用。
 
-* **Behavior changed**: in **Number** conditions, an empty string or an empty array counts as an empty value. Earlier node versions convert them to 0, so **is empty** is false and **is equal to** 0 is true. With **Convert types where required** off, earlier node versions stop with a `Wrong type` error for these values instead.
+* **Behavior changed**：在 **Number** 条件中，空字符串或空数组视为空值。更早的节点版本会把它们转换为 0，因此 **is empty** 为 false、**is equal to** 0 为 true。关闭 **Convert types where required** 时，更早的节点版本会改为报 `Wrong type` 错误并停止。
 
-### Node version 3.3
+### 节点版本 3.3 <a id="node-version-3.3"></a>
 
-Available from n8n 1.112.0.
+从 n8n 1.112.0 起可用。
 
-* **Behavior changed**: in **Expression** mode, **Number of Outputs** only accepts a fixed number. Earlier node versions accept an expression.
+* **Behavior changed**：在 **Expression** 模式中，**Number of Outputs** 只接受固定数字。更早的节点版本接受表达式。
 
-**Upgrade from node version 3.2**: if **Number of Outputs** uses an expression, replace it with a number.
+**从节点版本 3.2 升级**：如果 **Number of Outputs** 使用了表达式，请替换为数字。
 
-### Node version 3.2
+### 节点版本 3.2 <a id="node-version-3.2"></a>
 
-Available from n8n 1.59.0.
+从 n8n 1.59.0 起可用。
 
-* **Behavior changed**: with **Convert types where required** on, Boolean conditions read the strings `"true"` and `"false"` as booleans. Earlier node versions treat any non-empty string as true.
+* **Behavior changed**：开启 **Convert types where required** 后，Boolean 条件会把字符串 `"true"` 和 `"false"` 读取为布尔值。更早的节点版本把任何非空字符串都视为 true。
 
-### Node version 3.1
+### 节点版本 3.1 <a id="node-version-3.1"></a>
 
-Available from n8n 1.56.0.
+从 n8n 1.56.0 起可用。
 
-* **Renamed**: **Convert types where required** moves from **Options** to the main parameters. It's off by default.
+* **Renamed**：**Convert types where required** 从 **Options** 移到主参数中。默认关闭。
 
-**Upgrade from node version 3**: if you turned it on in **Options**, turn on the new main parameter. If you paste the node JSON with a later node version, n8n drops the old option.
+**从节点版本 3 升级**：如果你曾在 **Options** 中开启它，请开启新的主参数。如果你粘贴带有更新节点版本的节点 JSON，n8n 会丢弃旧选项。
 
-### Node version 3
+### 节点版本 3 <a id="node-version-3"></a>
 
-Available from n8n 1.24.0.
+从 n8n 1.24.0 起可用。
 
-* **Breaking**: rules use a new conditions builder, like the **If** node. To map node version 2 rules, refer to [Parameter changes in node version 3](#parameter-changes-in-node-version-3).
-* **Added**: **Options** with **Fallback Output**, **Rename Fallback Output**, **Ignore Case**, **Less Strict Type Validation**, and **Send data to all matching outputs**. **Less Strict Type Validation** is the earlier label of **Convert types where required**. Refer to [Changes without a new node version](#changes-without-a-new-node-version).
-* **Added**: **Rename Output** for each rule.
+* **Breaking**：规则改用新的条件构建器，与 **If** 节点一致。要映射节点版本 2 的规则，参见[节点版本 3 中的参数变更](#parameter-changes-in-node-version-3)。
+* **Added**：新增 **Options**，包含 **Fallback Output**、**Rename Fallback Output**、**Ignore Case**、**Less Strict Type Validation** 和 **Send data to all matching outputs**。**Less Strict Type Validation** 是 **Convert types where required** 的早期标签。参见[未发布新节点版本的变更](#changes-without-a-new-node-version)。
+* **Added**：每条规则新增 **Rename Output**。
 
-#### Parameter changes in node version 3
+#### 节点版本 3 中的参数变更 <a id="parameter-changes-in-node-version-3"></a>
 
-| Node version 2                                                                       | Node version 3 and later                    |
+| 节点版本 2                                                                            | 节点版本 3 及更高版本                        |
 | ------------------------------------------------------------------------------------ | ------------------------------------------- |
-| **Data Type**, **Value 1**, and **Routing Rules** with **Operation** and **Value 2** | **Routing Rules**, each with **Conditions** |
-| **Output Key** in each rule                                                          | **Rename Output** and **Output Name**       |
+| **Data Type**、**Value 1**，以及带 **Operation** 和 **Value 2** 的 **Routing Rules** | **Routing Rules**，每条带 **Conditions**    |
+| 每条规则中的 **Output Key**                                                          | **Rename Output** 和 **Output Name**        |
 | **Fallback Output Name or ID**                                                       | **Options** > **Fallback Output**           |
-| **Outputs Amount** (Expression mode)                                                 | **Number of Outputs**                       |
-| **Output** (Expression mode)                                                         | **Output Index**                            |
+| **Outputs Amount**（Expression 模式）                                                | **Number of Outputs**                       |
+| **Output**（Expression 模式）                                                        | **Output Index**                            |
 
-### Node version 2
+### 节点版本 2 <a id="node-version-2"></a>
 
-Available from n8n 1.14.0.
+从 n8n 1.14.0 起可用。
 
-* **Breaking**: each rule gets its own output, named with **Output Key**. Node version 1 has four fixed outputs, and each rule picks one with **Output**.
-* **Connections changed**: the number of outputs follows the number of rules. In Expression mode, **Outputs Amount** sets it.
+* **Breaking**：每条规则拥有自己的输出，用 **Output Key** 命名。节点版本 1 有四个固定输出，每条规则用 **Output** 选择其中一个。
+* **Connections changed**：输出数量随规则数量变化。在 Expression 模式中由 **Outputs Amount** 设置。
 
-### Node version 1
+### 节点版本 1 <a id="node-version-1"></a>
 
-Available from n8n 0.40.0.
+从 n8n 0.40.0 起可用。
 
-* **Initial**: the first node version. It has four outputs, numbered 0 to 3.
+* **Initial**：首个节点版本。有四个输出，编号 0 到 3。
 
-### Changes without a new node version
+### 未发布新节点版本的变更 <a id="changes-without-a-new-node-version"></a>
 
-* **Renamed** from n8n 1.59.0: the type conversion setting has the label **Convert types where required** in node versions 3 to 3.5. In n8n 1.58.x and earlier, its label is **Less Strict Type Validation**.
-
+* **Renamed**（自 n8n 1.59.0 起）：类型转换设置在节点版本 3 到 3.5 中的标签为 **Convert types where required**。在 n8n 1.58.x 及更早版本中，其标签为 **Less Strict Type Validation**。

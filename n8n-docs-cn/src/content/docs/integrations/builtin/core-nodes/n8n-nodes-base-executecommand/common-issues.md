@@ -1,22 +1,22 @@
 ---
-title: "Common issues"
+title: "常见问题"
 ---
 
 
-Documentation for common issues and questions in the Execute Command node in n8n, a workflow automation platform. Includes details of the issue and suggested solutions.
+本文档列出 n8n（一个工作流自动化平台）中 Execute Command 节点的常见问题与疑问，包含问题描述及建议的解决方案。
 
-Here are some common errors and issues with the [Execute Command node](/integrations/builtin/core-nodes/n8n-nodes-base-executecommand/) and steps to resolve or troubleshoot them.
+以下是 [Execute Command 节点](/integrations/builtin/core-nodes/n8n-nodes-base-executecommand/)的一些常见错误与问题，以及排查或解决步骤。
 
 ## Command failed: \<command> /bin/sh: \<command>: not found <a id="command-failed-andltcommandandgt-binsh-andltcommandandgt-not-found"></a>
 
-This error occurs when the shell environment can't find one of the commands in the **Command** parameter.
+当 shell 环境找不到 **Command** 参数中的某个命令时，就会出现此错误。
 
-To fix this error, review the following:
+要修复此错误，请检查以下几点：
 
-* Check that the command and its arguments don't have typos in the **Command** parameter.
-* Check that the command is in the `PATH` of the user running n8n.
-* If you are running n8n with Docker, check if the command is available within the container by trying to run it manually. If your command isn't included in the container, you might have to extend the official n8n image with a [custom image](https://docs.docker.com/build/building/base-images/) that includes your command.
-  * If n8n is already running:
+* 检查 **Command** 参数中的命令及其参数是否有拼写错误。
+* 检查该命令是否位于运行 n8n 的用户的 `PATH` 中。
+* 如果你用 Docker 运行 n8n，请手动尝试运行该命令，确认它在容器内可用。如果容器中没有包含你的命令，你可能需要用一个包含该命令的[自定义镜像](https://docs.docker.com/build/building/base-images/)来扩展官方 n8n 镜像。
+  * 如果 n8n 已在运行：
 
     ```sh
     # Find n8n's container ID, it will be the first column
@@ -24,7 +24,7 @@ To fix this error, review the following:
     # Try to execute the command within the running container
     docker container exec <container_ID> <command_to_run>
     ```
-  * If n8n isn't running:
+  * 如果 n8n 未在运行：
 
     ```sh
     # Start up a new container that runs the command instead of n8n
@@ -34,25 +34,24 @@ To fix this error, review the following:
 
 ## Error: stdout maxBuffer length exceeded <a id="error-stdout-maxbuffer-length-exceeded"></a>
 
-This error happens when your command returns more output than the Execute Command node is able to process at one time.
+当命令返回的输出超过 Execute Command 节点一次能处理的量时，就会发生此错误。
 
-To avoid this error, reduce output your command produces. Check your command's manual page or documentation to see if there are flags to limit or filter output. If not, you may need to pipe the output to another command to remove unneeded info.
+要避免此错误，请减少命令产生的输出。查看命令的手册页或文档，看是否有用于限制或过滤输出的选项（flag）。如果没有，你可能需要把输出通过管道传给另一个命令，以去掉不需要的信息。
 
-## PowerShell commands get truncated at line breaks
+## PowerShell 命令在换行处被截断
 
-On Windows, the Execute Command node passes the **Command** parameter to the system shell as a single string. If your command contains line breaks, the shell only executes the first line and ignores the rest.
+在 Windows 上，Execute Command 节点会把 **Command** 参数作为单个字符串传给系统 shell。如果命令包含换行符，shell 只执行第一行，忽略其余部分。
 
-This is a Windows shell limitation. The underlying `cmd.exe` process treats each line break as the end of the command.
+这是 Windows shell 的限制。底层的 `cmd.exe` 进程会把每个换行符都当作命令的结束。
 
-To fix this, write your PowerShell command on a single line. If the command is complex, join statements with semicolons:
+要解决此问题，请把 PowerShell 命令写成单行。如果命令较复杂，用分号连接各语句：
 
 ```powershell
 powershell -Command "Get-ChildItem C:\Data; Write-Output 'Done'"
 ```
 
-For longer scripts, save the script to a file and run it with the `-File` flag instead:
+对于较长的脚本，改为把脚本保存到文件，再用 `-File` 标志运行：
 
 ```powershell
 powershell -File C:\Scripts\my-script.ps1
 ```
-

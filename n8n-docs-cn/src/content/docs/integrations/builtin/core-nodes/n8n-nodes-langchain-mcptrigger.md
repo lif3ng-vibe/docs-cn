@@ -3,79 +3,79 @@ title: "MCP Server Trigger"
 ---
 
 
-Learn how to use the MCP Server Trigger node in n8n. Follow technical documentation to integrate the MCP Server Trigger node into your workflows.
+了解如何在 n8n 中使用 MCP Server Trigger 节点。参考技术文档，把 MCP Server Trigger 节点集成到你的工作流中。
 
-Use the MCP Server Trigger node to allow n8n to act as a [Model Context Protocol (MCP)](https://modelcontextprotocol.io/introduction) server, making n8n tools and workflows available to MCP clients.
-
-:::note
-**Credentials**
-
-Refer to the [HTTP Request credentials documentation](/integrations/builtin/credentials/httprequest/) for authentication information for this node.
-:::
-
-## How the MCP Server Trigger node works <a id="how-the-mcp-server-trigger-node-works"></a>
-
-The MCP Server Trigger node acts as an entry point into n8n for MCP clients. It operates by exposing a URL that MCP clients can interact with to access n8n tools.
-
-Unlike conventional [trigger nodes](#user-content-fn-1)[^1], which respond to events and pass their output to the next [connected node](/build/understand-workflows/workflow-components/connect-nodes-together/), the MCP Server Trigger node only connects to and executes [tool](/build/integrate-ai/understand-ai-components/how-tools-work/) nodes. Clients can list the available tools and call individual tools to perform work.
-
-You can expose n8n workflows to clients by attaching them with the [Custom n8n Workflow Tool](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-toolworkflow/) node.
+用 MCP Server Trigger 节点让 n8n 充当 [Model Context Protocol（MCP）](https://modelcontextprotocol.io/introduction)服务器，把 n8n 的工具和工作流提供给 MCP 客户端。
 
 :::note
-**Server-Sent Events (SSE) and streamable HTTP support**
+**凭据**
 
-The MCP Server Trigger node supports both [Server-Sent Events (SSE)](https://modelcontextprotocol.io/docs/concepts/transports#server-sent-events-sse), a long-lived transport built on top of HTTP, and [streamable HTTP](https://modelcontextprotocol.io/specification/2025-03-26/basic/transports#streamable-http) for connections between clients and the server. It currently doesn't support [standard input/output (stdio)](https://modelcontextprotocol.io/docs/concepts/transports#standard-input%2Foutput-stdio) transport.
+此节点的身份验证信息参见 [HTTP Request 凭据文档](/integrations/builtin/credentials/httprequest/)。
 :::
 
-## Node parameters <a id="node-parameters"></a>
+## MCP Server Trigger 节点的工作原理 <a id="how-the-mcp-server-trigger-node-works"></a>
 
-Use these parameters to configure your node.
+MCP Server Trigger 节点充当 MCP 客户端进入 n8n 的入口。它通过暴露一个 URL 工作，MCP 客户端与该 URL 交互即可访问 n8n 工具。
+
+传统的[触发器节点](#user-content-fn-1)[^1]响应事件并把输出传给下一个[已连接节点](/build/understand-workflows/workflow-components/connect-nodes-together/)；与之不同，MCP Server Trigger 节点只连接并执行[工具](/build/integrate-ai/understand-ai-components/how-tools-work/)节点。客户端可以列出可用工具，并调用单个工具来执行任务。
+
+可以用 [Custom n8n Workflow Tool](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-toolworkflow/) 节点把 n8n 工作流挂载上去，暴露给客户端。
+
+:::note
+**Server-Sent Events（SSE）与 streamable HTTP 支持**
+
+MCP Server Trigger 节点同时支持 [Server-Sent Events（SSE）](https://modelcontextprotocol.io/docs/concepts/transports#server-sent-events-sse)（一种构建在 HTTP 之上的长连接传输方式）和 [streamable HTTP](https://modelcontextprotocol.io/specification/2025-03-26/basic/transports#streamable-http) 用于客户端与服务端之间的连接。目前不支持[标准输入/输出（stdio）](https://modelcontextprotocol.io/docs/concepts/transports#standard-input%2Foutput-stdio)传输方式。
+:::
+
+## 节点参数 <a id="node-parameters"></a>
+
+用这些参数配置节点。
 
 ### MCP URL <a id="mcp-url"></a>
 
-The MCP Server Trigger node has two **MCP URLs**: test and production. n8n displays the URLs at the top of the node panel.
+MCP Server Trigger 节点有两个 **MCP URL**：测试和生产。n8n 会在节点面板顶部显示这些 URL。
 
-Select **Test URL** or **Production URL** to toggle which URL n8n displays.
+选择 **Test URL** 或 **Production URL** 切换 n8n 显示的 URL。
 
-* **Test**: n8n registers a test MCP URL when you select **Listen for Test Event** or **Execute workflow**, if the workflow isn't active. When you call the MCP URL, n8n displays the data in the workflow.
-* **Production**: n8n registers a production MCP URL when you publish the workflow. When using the production URL, n8n doesn't display the data in the workflow. You can still view workflow data for a production execution: select the **Executions** tab in the workflow, then select the workflow execution you want to view.
+* **Test**：如果工作流尚未激活，选择 **Listen for Test Event** 或 **Execute workflow** 时，n8n 会注册一个测试 MCP URL。调用该 MCP URL 时，n8n 会在工作流中显示数据。
+* **Production**：发布工作流时，n8n 会注册一个生产 MCP URL。使用生产 URL 时，n8n 不会在工作流中显示数据。你仍可以查看生产执行的工作流数据：在工作流中选择 **Executions** 标签页，然后选择要查看的工作流执行。
 
 ### Authentication <a id="authentication"></a>
 
-You can require authentication for clients connecting to your MCP URL. Choose from:
+你可以要求连接到 MCP URL 的客户端进行身份验证。可选：
 
 * None
-* **n8n User Auth (OAuth2)**: available on node version 2 and later. The caller has to give consent to use their n8n account.
+* **n8n User Auth (OAuth2)**：节点版本 2 及更高版本可用。调用方必须授权同意使用其 n8n 账号。
 * Bearer auth
 * Header auth
 
-When you select **n8n User Auth (OAuth2)**, additional parameters appear. The available parameters depend on the node version:
+选择 **n8n User Auth (OAuth2)** 后会出现更多参数。可用参数取决于节点版本：
 
-* **Require Workflow Execute Permission**: whether the triggering user must also have permission to execute the workflow in the project it belongs to. Enabled by default.
-* **Trusted Source Name or ID**: the identity provider whose access tokens can call this MCP server.
-* **Include User in Output**: available on node version 2.1 and later. Whether to include the calling user's ID, email, and name in the trigger output and in the request the connected tools receive. Enabled by default.
+* **Require Workflow Execute Permission**：触发用户是否还必须拥有在该工作流所属项目中执行此工作流的权限。默认开启。
+* **Trusted Source Name or ID**：其访问令牌可以调用此 MCP 服务器的身份提供方。
+* **Include User in Output**：节点版本 2.1 及更高版本可用。是否在触发器输出以及已连接工具收到的请求中包含调用用户的 ID、邮箱和姓名。默认开启。
 
-Refer to the [HTTP request credentials](/integrations/builtin/credentials/httprequest/) for more information on setting up each credential type.
+各凭据类型的设置方法参见 [HTTP request 凭据](/integrations/builtin/credentials/httprequest/)。
 
 ### Path <a id="path"></a>
 
-By default, this field contains a randomly generated MCP URL path, to avoid conflicts with other MCP Server Trigger nodes.
+默认情况下，此字段包含随机生成的 MCP URL 路径，以避免与其他 MCP Server Trigger 节点冲突。
 
-You can manually specify a URL path, including adding route parameters. For example, you may need to do this if you use n8n to prototype an API and want consistent endpoint URLs.
+你可以手动指定 URL 路径，包括添加路由参数。例如，用 n8n 原型化 API 并希望端点 URL 保持一致时，就可能需要这样做。
 
 ### Instructions
 
-Optional instructions sent to MCP clients when they connect. Clients that support server instructions typically add them to the model's system prompt. Use them for guidance that spans multiple tools, such as tool-choice rules or multi-step workflows.
+客户端连接时发送给它们的可选说明。支持服务器说明的客户端通常会把这些说明加入模型的系统提示词。用于跨多个工具的指引，例如工具选择规则或多步骤工作流。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse MCP Server Trigger node documentation integration templates](https://n8n.io/integrations/mcp-server-trigger) or [search all templates](https://n8n.io/workflows/)
+[浏览 MCP Server Trigger 节点的集成模板](https://n8n.io/integrations/mcp-server-trigger)或[搜索全部模板](https://n8n.io/workflows/)
 
-### Integrating with Claude Desktop <a id="integrating-with-claude-desktop"></a>
+### 与 Claude Desktop 集成 <a id="integrating-with-claude-desktop"></a>
 
-You can connect to the MCP Server Trigger node from [Claude Desktop](https://claude.ai/download) by running a gateway to proxy SSE messages to stdio-based servers.
+可以通过运行一个网关把 SSE 消息代理到基于 stdio 的服务器，从而从 [Claude Desktop](https://claude.ai/download) 连接到 MCP Server Trigger 节点。
 
-To do so, add the following to your Claude Desktop configuration:
+为此，把以下内容添加到你的 Claude Desktop 配置中：
 
 ```json
 {
@@ -96,46 +96,46 @@ To do so, add the following to your Claude Desktop configuration:
 }
 ```
 
-Be sure to replace the `<MCP_URL>` and `<MCP_BEARER_TOKEN>` placeholders with the values from your MCP Server Trigger node parameters and credentials.
+务必把 `<MCP_URL>` 和 `<MCP_BEARER_TOKEN>` 占位符替换为 MCP Server Trigger 节点参数和凭据中的值。
 
-## Limitations <a id="limitations"></a>
+## 限制 <a id="limitations"></a>
 
-### Configuring the MCP Server Trigger node with webhook replicas <a id="configuring-the-mcp-server-trigger-node-with-webhook-replicas"></a>
+### 通过 webhook 副本配置 MCP Server Trigger 节点 <a id="configuring-the-mcp-server-trigger-node-with-webhook-replicas"></a>
 
-The MCP Server Trigger node relies on Server-Sent Events (SSE) or streamable HTTP, which require the same server instance to handle persistent connections. This can cause problems when running n8n in [queue mode](/deploy/host-n8n/configure-n8n/scaling/enable-queue-mode/) depending on your [webhook processor](/deploy/host-n8n/configure-n8n/scaling/enable-queue-mode/#webhook-processors) configuration:
+MCP Server Trigger 节点依赖 Server-Sent Events（SSE）或 streamable HTTP，这要求由同一个服务器实例处理持久连接。在[队列模式](/deploy/host-n8n/configure-n8n/scaling/enable-queue-mode/)下运行 n8n 时，根据你的 [webhook 处理器](/deploy/host-n8n/configure-n8n/scaling/enable-queue-mode/#webhook-processors)配置，这可能会引发问题：
 
-* If you use queue mode with a **single webhook replica**, the MCP Server Trigger node works as expected.
-* If you run **multiple webhook replicas**, you need to route all `/mcp*` requests to a single, dedicated webhook replica. Create a separate replica set with one webhook container for MCP requests. Afterward, update your ingress or load balancer configuration to direct all `/mcp*` traffic to that instance.
+* 如果你使用队列模式且只有**单个 webhook 副本**，MCP Server Trigger 节点会按预期工作。
+* 如果你运行**多个 webhook 副本**，需要把所有 `/mcp*` 请求路由到单一专用 webhook 副本。为 MCP 请求创建一个只含一个 webhook 容器的独立副本集，然后更新 ingress 或负载均衡配置，把所有 `/mcp*` 流量导向该实例。
 
 :::caution
-**Caution when running with multiple webhook replicas**
+**使用多个 webhook 副本运行时的注意事项**
 
-If you run an MCP Server Trigger node with multiple webhook replicas and don't route all `/mcp*` requests to a single, dedicated webhook replica, your SSE and streamable HTTP connections will frequently break or fail to reliably deliver events.
+如果在多个 webhook 副本下运行 MCP Server Trigger 节点，却没有把所有 `/mcp*` 请求路由到单一专用 webhook 副本，你的 SSE 和 streamable HTTP 连接会频繁中断，或无法可靠地投递事件。
 :::
 
-### claude.ai asks users to sign in when Authentication is None <a id="claudeai-asks-users-to-sign-in-when-authentication-is-none"></a>
+### claude.ai 在 Authentication 为 None 时仍要求用户登录 <a id="claudeai-asks-users-to-sign-in-when-authentication-is-none"></a>
 
-claude.ai custom connectors ask you to sign in to n8n even when you set **Authentication** to **None**. claude.ai is the only client known to do this.
+即使把 **Authentication** 设为 **None**，claude.ai 的自定义连接器仍会要求你登录 n8n。目前已知的客户端中只有 claude.ai 会这样。
 
-Your instance offers n8n user authentication for other triggers. claude.ai assumes every MCP endpoint on your domain uses it.
+你的实例为其他触发器提供了 n8n 用户身份验证，claude.ai 会假定你域名下的每个 MCP 端点都启用了它。
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-n8n also provides an [MCP Client Tool](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-toolmcp/) node that allows you to connect your n8n AI agents to external tools.
+n8n 还提供 [MCP Client Tool](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-toolmcp/) 节点，可以把 n8n AI 智能体连接到外部工具。
 
-Refer to the [MCP documentation](https://modelcontextprotocol.io/introduction) and [MCP specification](https://modelcontextprotocol.io/specification/) for more details about the protocol, servers, and clients.
+关于协议、服务器和客户端的更多细节，参见 [MCP 文档](https://modelcontextprotocol.io/introduction)和 [MCP 规范](https://modelcontextprotocol.io/specification/)。
 
-## Common issues <a id="common-issues"></a>
+## 常见问题 <a id="common-issues"></a>
 
-Here are some common errors and issues with the MCP Server Trigger node and steps to resolve or troubleshoot them.
+以下是 MCP Server Trigger 节点的一些常见错误与问题，以及解决或排查的步骤。
 
-### Running the MCP Server Trigger node with a reverse proxy <a id="running-the-mcp-server-trigger-node-with-a-reverse-proxy"></a>
+### 通过反向代理运行 MCP Server Trigger 节点 <a id="running-the-mcp-server-trigger-node-with-a-reverse-proxy"></a>
 
-When running n8n behind a reverse proxy like nginx, you may experience problems if the MCP endpoint isn't configured for SSE or streamable HTTP.
+在 nginx 等反向代理之后运行 n8n 时，如果 MCP 端点没有针对 SSE 或 streamable HTTP 做配置，可能会遇到问题。
 
-Specifically, you need to disable proxy buffering for the endpoint. Other items you might want to adjust include disabling gzip compression (n8n handles this itself), disabling chunked transfer encoding, and setting the `Connection` to an empty string to remove it from the forwarded headers. Explicitly disabling these in the MCP endpoint ensures they're not inherited from other places in your nginx configuration.
+具体来说，需要为该端点禁用代理缓冲。其他可能需要调整的项包括：禁用 gzip 压缩（n8n 自己处理压缩）、禁用 chunked 传输编码，以及把 `Connection` 设为空字符串以从转发的 header 中移除。在 MCP 端点中显式禁用这些项，可以确保它们不会从 nginx 配置的其他位置继承。
 
-An example nginx location block for serving MCP traffic with these settings may look like this:
+按这些设置服务 MCP 流量的 nginx location 块示例：
 
 ```
 location /mcp/ {
@@ -151,5 +151,4 @@ location /mcp/ {
 }
 ```
 
-[^1]: A trigger node is a special node responsible for executing the workflow in response to certain conditions. All production workflows need at least one trigger to determine when the workflow should run.
-
+[^1]: 触发器节点是一种特殊节点，负责在满足特定条件时执行工作流。所有生产工作流都至少需要一个触发器来决定工作流何时运行。

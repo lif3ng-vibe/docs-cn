@@ -1,88 +1,88 @@
 ---
-title: "Crypto"
+title: "加密（Crypto）"
 ---
 
 
-Documentation for the Crypto node in n8n, a workflow automation platform. Includes guidance on usage, and links to examples.
+本文介绍 n8n（一个工作流自动化平台）中的 Crypto 节点，包含使用指引和示例链接。
 
-Use the Crypto node to perform cryptographic operations in workflows.
-
-:::note
-**Credentials**
-
-Refer to the [Crypto credentials documentation](/integrations/builtin/credentials/crypto/) for authentication information for this node.
-:::
-
-## Actions <a id="actions"></a>
-
-* [**Decrypt** a string](#decrypt-parameters) with a passphrase or private key
-* [**Encrypt** a string](#encrypt-parameters) with a passphrase or public key
-* [**Generate** a random string](#generate-parameters)
-* [**Hash** a text or file](#hash-parameters) in a specified format
-* [**Hmac** a text or file](#hmac-parameters) in a specified format
-* [**Sign** a string](#sign-parameters) using a private key
-
-## Node parameters <a id="node-parameters"></a>
+用 Crypto 节点在工作流中执行加密相关的操作。
 
 :::note
-**This node can be used as an AI tool**
+**凭据**
 
-This node can be used to enhance the capabilities of an AI agent. When used in this way, many parameters can be set automatically, or with information directed by AI - find out more in the [AI tool parameters documentation](/build/integrate-ai/ai-examples/use-ai-for-parameters/).
+此节点的身份验证信息参见 [Crypto 凭据文档](/integrations/builtin/credentials/crypto/)。
 :::
 
-Node parameters depend on the action you select.
+## 操作 <a id="actions"></a>
 
-The **Hmac**, **Sign**, **Encrypt**, and **Decrypt** actions need [Crypto credentials](/integrations/builtin/credentials/crypto/). Each action uses the credential field it needs:
+* 用口令（passphrase）或私钥[**Decrypt** 字符串](#decrypt-parameters)
+* 用口令或公钥[**Encrypt** 字符串](#encrypt-parameters)
+* [**Generate** 随机字符串](#generate-parameters)
+* 按指定格式[**Hash** 文本或文件](#hash-parameters)
+* 按指定格式[**Hmac** 文本或文件](#hmac-parameters)
+* 用私钥[**Sign** 字符串](#sign-parameters)
 
-* **Hmac** uses the **Hmac Secret**.
-* **Sign** uses the **Private Key**.
-* **Encrypt** and **Decrypt** use the **Encryption Passphrase** for symmetric mode, or the **Encryption Public Key** and **Encryption Private Key** for asymmetric mode.
+## 节点参数 <a id="node-parameters"></a>
 
-### Decrypt parameters <a id="decrypt-parameters"></a>
+:::note
+**此节点可用作 AI 工具**
 
-* **Mode**: Select the mode to use. This must match the mode used to encrypt the value. Choose from:
-  * **Symmetric (Passphrase)**: Decrypt with a passphrase using an authenticated cipher.
-  * **Asymmetric (RSA)**: Decrypt with an RSA private key.
-* **Cipher**: When you select **Symmetric (Passphrase)**, choose the authenticated cipher to use. This must match the cipher used to encrypt the value. Choose from:
+此节点可用于增强 AI 智能体的能力。以这种方式使用时，许多参数可以自动设置，或根据 AI 提供的信息设置——更多信息参见 [AI 工具参数文档](/build/integrate-ai/ai-examples/use-ai-for-parameters/)。
+:::
+
+节点参数取决于所选的操作。
+
+**Hmac**、**Sign**、**Encrypt** 和 **Decrypt** 操作需要 [Crypto 凭据](/integrations/builtin/credentials/crypto/)。每种操作使用各自需要的凭据字段：
+
+* **Hmac** 使用 **Hmac Secret**。
+* **Sign** 使用 **Private Key**。
+* **Encrypt** 和 **Decrypt** 在对称模式下使用 **Encryption Passphrase**，在非对称模式下使用 **Encryption Public Key** 和 **Encryption Private Key**。
+
+### Decrypt 参数 <a id="decrypt-parameters"></a>
+
+* **Mode**：选择要使用的模式，必须与加密该值时用的模式一致。可选：
+  * **Symmetric (Passphrase)**：用口令配合认证加密算法（authenticated cipher）解密。
+  * **Asymmetric (RSA)**：用 RSA 私钥解密。
+* **Cipher**：选择 **Symmetric (Passphrase)** 时，选择要使用的认证加密算法，必须与加密该值时用的算法一致。可选：
   * **AES-256-GCM**
   * **AES-192-GCM**
   * **AES-128-GCM**
   * **ChaCha20-Poly1305**
-* **Value**: Enter the base64 string produced by the **Encrypt** action.
-* **Property Name**: Enter the name of the property you want to write the decrypted value to.
+* **Value**：输入 **Encrypt** 操作生成的 base64 字符串。
+* **Property Name**：输入要写入解密结果的属性名。
 
-### Encrypt parameters <a id="encrypt-parameters"></a>
+### Encrypt 参数 <a id="encrypt-parameters"></a>
 
-* **Mode**: Select the mode to use. Choose from:
-  * **Symmetric (Passphrase)**: Encrypt with a passphrase using an authenticated cipher.
-  * **Asymmetric (RSA)**: Encrypt with an RSA public key.
-* **Cipher**: When you select **Symmetric (Passphrase)**, choose the authenticated cipher to use. You must select the same cipher when you decrypt the value. Choose from:
+* **Mode**：选择要使用的模式。可选：
+  * **Symmetric (Passphrase)**：用口令配合认证加密算法加密。
+  * **Asymmetric (RSA)**：用 RSA 公钥加密。
+* **Cipher**：选择 **Symmetric (Passphrase)** 时，选择要使用的认证加密算法，解密该值时必须选择相同的算法。可选：
   * **AES-256-GCM**
   * **AES-192-GCM**
   * **AES-128-GCM**
   * **ChaCha20-Poly1305**
-* **Value**: Enter the value you want to encrypt.
-* **Property Name**: Enter the name of the property you want to write the encrypted value to. The node writes the result as a base64 string.
+* **Value**：输入要加密的值。
+* **Property Name**：输入要写入加密结果的属性名。节点会以 base64 字符串的形式写出结果。
 
 :::note
-**RSA payload size**
+**RSA 负载大小**
 
-Asymmetric (RSA) mode can only encrypt small payloads, around 190 bytes with a 2048-bit key. Use symmetric mode for larger data.
+非对称（RSA）模式只能加密较小的负载：使用 2048 位密钥时约为 190 字节。更大的数据请使用对称模式。
 :::
 
-### Generate parameters <a id="generate-parameters"></a>
+### Generate 参数 <a id="generate-parameters"></a>
 
-* **Property Name**: Enter the name of the property to write the random string to.
-* **Type**: Select the encoding type to use to generate the string. Choose from:
+* **Property Name**：输入要写入随机字符串的属性名。
+* **Type**：选择生成字符串所用的编码类型。可选：
   * **ASCII**
   * **BASE64**
   * **HEX**
   * **UUID**
-* **Length**: When you select **ASCII**, **BASE64**, or **HEX**, enter the length of the generated string. The default is `32`.
+* **Length**：选择 **ASCII**、**BASE64** 或 **HEX** 时，输入生成字符串的长度，默认为 `32`。
 
-### Hash parameters <a id="hash-parameters"></a>
+### Hash 参数 <a id="hash-parameters"></a>
 
-* **Type**: Select the hash type to use. Choose from:
+* **Type**：选择要使用的哈希类型。可选：
   * **MD5**
   * **SHA256**
   * **SHA3-256**
@@ -90,20 +90,20 @@ Asymmetric (RSA) mode can only encrypt small payloads, around 190 bytes with a 2
   * **SHA3-512**
   * **SHA384**
   * **SHA512**
-* **Binary File**: Turn this parameter on if the data you want to hash is from a binary file.
-  * **Value**: If you turn off **Binary File**, enter the value you want to hash.
-  * **Binary Property Name**: If you turn on **Binary File**, enter the name of the binary property that contains the data you want to hash.
-* **Property Name**: Enter the name of the property you want to write the hash to.
-* **Encoding**: Select the encoding type to use. Choose from:
+* **Binary File**：如果要哈希的数据来自二进制文件，打开此参数。
+  * **Value**：关闭 **Binary File** 时，输入要哈希的值。
+  * **Binary Property Name**：打开 **Binary File** 时，输入包含待哈希数据的二进制属性名。
+* **Property Name**：输入要写入哈希值的属性名。
+* **Encoding**：选择要使用的编码类型。可选：
   * **BASE64**
   * **HEX**
 
-### Hmac parameters <a id="hmac-parameters"></a>
+### Hmac 参数 <a id="hmac-parameters"></a>
 
-* **Binary File**: Turn this parameter on if the data you want to create an Hmac for is from a binary file.
-  * **Value**: If you turn off **Binary File**, enter the value you want to create an Hmac for.
-  * **Binary Property Name**: If you turn on **Binary File**, enter the name of the binary property that contains the data you want to create an Hmac for.
-* **Type**: Select the hash type to use. Choose from:
+* **Binary File**：如果要计算 Hmac 的数据来自二进制文件，打开此参数。
+  * **Value**：关闭 **Binary File** 时，输入要计算 Hmac 的值。
+  * **Binary Property Name**：打开 **Binary File** 时，输入包含待计算 Hmac 数据的二进制属性名。
+* **Type**：选择要使用的哈希类型。可选：
   * **MD5**
   * **SHA256**
   * **SHA3-256**
@@ -111,25 +111,24 @@ Asymmetric (RSA) mode can only encrypt small payloads, around 190 bytes with a 2
   * **SHA3-512**
   * **SHA384**
   * **SHA512**
-* **Property Name**: Enter the name of the property you want to write the Hmac to.
-* **Encoding**: Select the encoding type to use. Choose from:
+* **Property Name**：输入要写入 Hmac 的属性名。
+* **Encoding**：选择要使用的编码类型。可选：
   * **BASE64**
   * **HEX**
 
-This action uses the **Hmac Secret** from your [Crypto credentials](/integrations/builtin/credentials/crypto/).
+此操作使用 [Crypto 凭据](/integrations/builtin/credentials/crypto/)中的 **Hmac Secret**。
 
-### Sign parameters <a id="sign-parameters"></a>
+### Sign 参数 <a id="sign-parameters"></a>
 
-* **Value**: Enter the value you want to sign.
-* **Property Name**: Enter the name of the property you want to write the signed value to.
-* **Algorithm Name or ID**: Choose an algorithm name from the list or specify an ID using an [expression](/build/work-with-data/expressions-versus-data-nodes/).
-* **Encoding**: Select the encoding type to use. Choose from:
+* **Value**：输入要签名的值。
+* **Property Name**：输入要写入签名结果的属性名。
+* **Algorithm Name or ID**：从列表中选择算法名，或用[表达式](/build/work-with-data/expressions-versus-data-nodes/)指定 ID。
+* **Encoding**：选择要使用的编码类型。可选：
   * **BASE64**
   * **HEX**
 
-This action uses the **Private Key** from your [Crypto credentials](/integrations/builtin/credentials/crypto/).
+此操作使用 [Crypto 凭据](/integrations/builtin/credentials/crypto/)中的 **Private Key**。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Crypto integration templates](https://n8n.io/integrations/crypto) or [search all templates](https://n8n.io/workflows/)
-
+[浏览 Crypto 节点的集成模板](https://n8n.io/integrations/crypto)或[搜索全部模板](https://n8n.io/workflows/)

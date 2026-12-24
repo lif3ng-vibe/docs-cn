@@ -3,64 +3,63 @@ title: "Summarize"
 ---
 
 
-Documentation for the Summarize node in n8n, a workflow automation platform. Includes guidance on usage, and links to examples.
+本文介绍 n8n（一个工作流自动化平台）中的 Summarize 节点，包含使用指引和示例链接。
 
-Use the Summarize node to aggregate items together, in a manner similar to Excel pivot tables.
+用 Summarize 节点把多个条目聚合到一起，方式类似于 Excel 的数据透视表。
 
-## Node parameters <a id="node-parameters"></a>
+## 节点参数 <a id="node-parameters"></a>
 
 ### Fields to Summarize <a id="fields-to-summarize"></a>
 
-Use these fields to define how you want to summarize your input data.
+用这些字段定义你希望如何汇总输入数据。
 
-* **Aggregation**: Select the aggregation method to use on a given field. Options include:
-  * **Append**: Append
-    * If you select this option, decide whether you want to **Include Empty Values** or not.
-  * **Average**: Calculate the numeric average of your input data.
-  * **Concatenate**: Combine together values in your input data.
-    * If you select this option, decide whether you want to **Include Empty Values** or not.
-    * **Separator**: Select the separator you want to insert between concatenated values.
-  * **Count**: Count the total number of values in your input data.
-  * **Count Unique**: Count the number of unique values in your input data.
-  * **Max**: Find the highest numeric value in your input data.
-  * **Min**: Find the lowest numeric value in your input data.
-  * **Sum**: Add together the numeric values in your input data.
-* **Field**: Enter the name of the field you want to perform the aggregation on.
+* **Aggregation**：选择对指定字段使用的聚合方法。可选值包括：
+  * **Append**：追加
+    * 选择此选项后，需要决定是否开启 **Include Empty Values**。
+  * **Average**：计算输入数据的数值平均值。
+  * **Concatenate**：把输入数据中的多个值拼接在一起。
+    * 选择此选项后，需要决定是否开启 **Include Empty Values**。
+    * **Separator**：选择要在拼接值之间插入的分隔符。
+  * **Count**：统计输入数据中值的总数。
+  * **Count Unique**：统计输入数据中不重复值的数量。
+  * **Max**：找出输入数据中的最大数值。
+  * **Min**：找出输入数据中的最小数值。
+  * **Sum**：把输入数据中的数值相加。
+* **Field**：输入要执行聚合的字段名。
 
 ### Fields to Split By <a id="fields-to-split-by"></a>
 
-Enter the name of the input fields that you want to split the summary by (similar to a group by statement). This allows you to get separate summaries based on values in other fields.
+输入要按其拆分汇总结果的输入字段名（类似 group by 语句）。这样可以根据其他字段中的值得到分组的汇总结果。
 
-For example, if our input data contains columns for `Sales Rep` and `Deal Amount` and we're performing a **Sum** on the `Deal Amount` field, we could split by `Sales Rep` to get a **Sum** total for each Sales Rep.
+例如，输入数据包含 `Sales Rep` 和 `Deal Amount` 两列，并且我们对 `Deal Amount` 字段做 **Sum** 运算，那么可以按 `Sales Rep` 拆分，得到每个销售代表的 **Sum** 合计。
 
-To enter multiple fields to split by, enter a comma-separated list.
+要按多个字段拆分，输入以逗号分隔的字段列表。
 
-## Node options <a id="node-options"></a>
+## 节点选项 <a id="node-options"></a>
 
 ### Continue if Field Not Found <a id="continue-if-field-not-found"></a>
 
-By default, if a **Field to Summarize** isn't in any items, the node throws an error. Use this option to continue and return a single empty item (turned on) instead or keep the default error behavior (turned off).
+默认情况下，如果任何条目中都不存在某个 **Field to Summarize**，节点会抛出错误。使用此选项可以改为继续执行并返回一个空条目（开关打开），或保持默认的报错行为（开关关闭）。
 
 ### Disable Dot Notation <a id="disable-dot-notation"></a>
 
-By default, n8n enables dot notation to reference child fields in the format `parent.child`. Use this option to disable dot notation (turned on) or to continue using dot (turned off).
+默认情况下，n8n 启用点号表示法，以 `parent.child` 的格式引用子字段。使用此选项可以禁用点号表示法（开关打开）或继续使用点号（开关关闭）。
 
 ### Output Format <a id="output-format"></a>
 
-Select the format for your output format. This option is recommended if you're using **Fields to Split By**
+选择输出的格式。如果你使用了 **Fields to Split By**，推荐使用此选项。
 
-* **Each Split in a Separate Item**: Use this option to generate a separate output item for each split out field.
-* **All Splits in a Single Item**: Use this option to generate a single item that lists the split out fields.
+* **Each Split in a Separate Item**：为每个拆分出的字段生成一个单独的输出条目。
+* **All Splits in a Single Item**：生成一个列出所有拆分字段的单个条目。
 
 ## Ignore items without valid fields to group by <a id="ignore-items-without-valid-fields-to-group-by"></a>
 
-Set whether to ignore input items that don't contain the **Fields to Split By** (turned on) or not (turned off).
+设置是否忽略不包含 **Fields to Split By** 的输入条目（开关打开则忽略，关闭则不忽略）。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Summarize integration templates](https://n8n.io/integrations/summarize) or [search all templates](https://n8n.io/workflows/)
+[浏览 Summarize 节点的集成模板](https://n8n.io/integrations/summarize)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Learn more about [data structure and data flow](/build/work-with-data/) in n8n workflows.
-
+进一步了解 n8n 工作流中的[数据结构与数据流](/build/work-with-data/)。

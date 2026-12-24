@@ -3,57 +3,57 @@ title: "Loop Over Items (Split in Batches)"
 ---
 
 
-Documentation for the Loop Over Items node in n8n, a workflow automation platform. Includes guidance on usage, and links to examples.
+本文介绍 n8n（一个工作流自动化平台）中的 Loop Over Items 节点，包含使用指引和示例链接。
 
-The Loop Over Items node helps you loop through data when needed.
+Loop Over Items 节点用于在需要时遍历数据。
 
-The node saves the original incoming data, and with each iteration, returns a predefined amount of data through the **loop** output.
+节点会保存原始输入数据，每次迭代通过 **loop** 输出返回预定义数量的数据。
 
-When the node execution completes, it combines all of the processed data and returns it through the **done** output.
+节点执行完成后，会把所有已处理的数据合并起来，通过 **done** 输出返回。
 
-## When to use the Loop Over Items node <a id="when-to-use-the-loop-over-items-node"></a>
+## 何时使用 Loop Over Items 节点 <a id="when-to-use-the-loop-over-items-node"></a>
 
-By default, n8n nodes are designed to process a list of input items (with some exceptions, detailed below). Depending on what you're trying to achieve, you often don't need the Loop Over Items node in your workflow. You can learn more about how n8n processes multiple items on the [looping in n8n](/build/flow-logic/loop/) page.
+默认情况下，n8n 节点会一次处理一批输入条目（少数例外见下文）。根据你要实现的目标，工作流中通常并不需要 Loop Over Items 节点。关于 n8n 如何处理多个条目的更多信息，参见 [n8n 中的循环](/build/flow-logic/loop/) 页面。
 
-These links highlight some of the cases where the Loop Over Items node can be useful:
+以下链接列出了 Loop Over Items 节点比较有用的几种场景：
 
-* [Loop until all items are processed](/build/flow-logic/loop/#loop-until-all-items-are-processed): describes how the Loop Over Items node differs from normal item processing and when you might want to incorporate this node.
-* [Node exceptions](/build/flow-logic/loop/#node-exceptions): outlines specific cases and nodes where you may need to use the Loop Over Items node to manually build looping logic.
-* [Avoiding rate limiting](/integrations/builtin/handle-rate-limits/): demonstrates how to batch API requests to avoid rate limits from other services.
+* [循环处理直到所有条目处理完毕](/build/flow-logic/loop/#loop-until-all-items-are-processed)：说明 Loop Over Items 节点与普通条目处理方式的差异，以及你可能想在何时引入该节点。
+* [节点例外](/build/flow-logic/loop/#node-exceptions)：列出一些特定场景与节点——这些情况下你可能需要用 Loop Over Items 节点手动构建循环逻辑。
+* [避免速率限制](/integrations/builtin/handle-rate-limits/)：演示如何对 API 请求分批，以避免触发其他服务的速率限制。
 
-## Node parameters <a id="node-parameters"></a>
+## 节点参数 <a id="node-parameters"></a>
 
 ### Batch Size <a id="batch-size"></a>
 
-Enter the number of items to return with each call.
+输入每次调用返回的条目数量。
 
-## Node options <a id="node-options"></a>
+## 节点选项 <a id="node-options"></a>
 
 ### Reset <a id="reset"></a>
 
-If turned on, the node will reset with the current input-data newly initialized with each loop. Use this when you want the Loop Over Items node to treat incoming data as a new set of data instead of a continuation of previous items.
+开启后，节点每次循环都会重置，当前输入数据会重新初始化。当你希望 Loop Over Items 节点把输入数据当作全新的一组数据，而不是此前条目的延续时，使用该选项。
 
-For example, you can use the Loop Over Items node with the reset option and an [If node](/integrations/builtin/core-nodes/n8n-nodes-base-if/) to query a paginated service when you don't know how many pages you need in advance. The loop queries pages one at a time, performs any processing, and increments the page number. The loop reset ensures the loop recognizes each iteration as a new set of data. The If node evaluates an exit condition to decide whether to perform another iteration or not.
+例如，把 Loop Over Items 节点与 reset 选项、[If 节点](/integrations/builtin/core-nodes/n8n-nodes-base-if/)搭配使用，就能在事先不知道需要多少页的情况下查询分页服务。循环每次查询一页，完成处理后把页码加一。重置循环能确保循环把每次迭代都识别为新的一组数据。If 节点评估退出条件，决定是否进行下一次迭代。
 
 :::caution
-**Include a valid termination condition**
+**务必设置有效的终止条件**
 
-For workflows like the example described above, it's critical to include a valid termination condition for the loop. If your termination condition never matches, your workflow execution will get stuck in an infinite loop.
+对于类似上文示例的工作流，为循环设置有效的终止条件至关重要。如果终止条件始终不匹配，工作流执行就会陷入无限循环。
 :::
 
-When enabled, you can adjust the reset conditions by switching the parameter representation from **Fixed** to **Expression**. The results of your expression evaluation determine when the node will reset item processing.
+启用后，可以把参数表示从 **Fixed** 切换为 **Expression** 来调整重置条件。表达式求值的结果决定节点何时重置条目处理。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Loop Over Items (Split in Batches) integration templates](https://n8n.io/integrations/split-in-batches) or [search all templates](https://n8n.io/workflows/)
+[浏览 Loop Over Items (Split in Batches) 节点的集成模板](https://n8n.io/integrations/split-in-batches)或[搜索全部模板](https://n8n.io/workflows/)
 
-### Read RSS feed from two different sources <a id="read-rss-feed-from-two-different-sources"></a>
+### 从两个不同来源读取 RSS 订阅源 <a id="read-rss-feed-from-two-different-sources"></a>
 
-This workflow allows you to read an RSS feed from two different sources using the Loop Over Items node. You need the Loop Over Items node in the workflow as the RSS Feed Read node only processes the first item it receives. You can also find the [workflow](https://n8n.io/workflows/687-read-rss-feed-from-two-different-sources/) on n8n.io.
+这个工作流演示如何用 Loop Over Items 节点从两个不同来源读取 RSS 订阅源。工作流中需要 Loop Over Items 节点，因为 RSS Feed Read 节点只处理它收到的第一条条目。你也可以在 n8n.io 上找到这个[工作流](https://n8n.io/workflows/687-read-rss-feed-from-two-different-sources/)。
 
-The example walks through building the workflow, but assumes you are already familiar with n8n. To build your first workflow, including learning how to add nodes to a workflow, refer to [Try it out](/build-your-first-workflow/).
+本示例会带你一步步构建工作流，但假定你已经熟悉 n8n。如果要构建第一个工作流（包括学习如何向工作流添加节点），参见[试一试](/build-your-first-workflow/)。
 
-The final workflow looks like this:
+最终的工作流如下：
 
 **可导入的工作流模板**：[在 n8n 模板库查看](https://raw.githubusercontent.com/n8n-io/n8n-docs/refs/heads/main/docs/_workflows/integrations/builtin/core-nodes/n8n-nodes-base.splitinbatches/rss-feed-example.json)，或复制下方 JSON 后在 n8n 画布粘贴导入：
 
@@ -167,11 +167,11 @@ The final workflow looks like this:
 ```
 
 
-Copy the workflow file above and paste into your instance, or manually build it by following these steps:
+复制上方的工作流文件并粘贴到你的实例中，或者按以下步骤手动搭建：
 
-1. Add the manual trigger.
-2. Add the Code node.
-3. Copy this code into the Code node:
+1. 添加手动触发器。
+2. 添加 Code 节点。
+3. 把这段代码复制到 Code 节点中：
 
    ```js
    return [
@@ -187,18 +187,17 @@ Copy the workflow file above and paste into your instance, or manually build it 
    	}
    ];
    ```
-4. Add the Loop Over Items node.
-5. Configure Loop Over Items: set the batch size to `1` in the **Batch Size** field.
-6. Add the RSS Feed Read node.
-7. Select **Execute Workflow**. This runs the workflow to load data into the RSS Feed Read node.
-8. Configure RSS Feed Read: map `url` from the input to the **URL** field. You can do this by dragging and dropping from the **INPUT** panel, or using this expression: `{{ $json.url }}`.
-9. Select **Execute Workflow** to run the workflow and see the resulting data.
+4. 添加 Loop Over Items 节点。
+5. 配置 Loop Over Items：在 **Batch Size** 字段中把批量大小设置为 `1`。
+6. 添加 RSS Feed Read 节点。
+7. 选择 **Execute Workflow**。这一步会运行工作流，把数据加载到 RSS Feed Read 节点。
+8. 配置 RSS Feed Read：把输入中的 `url` 映射到 **URL** 字段。可以从 **INPUT** 面板拖拽完成，或使用表达式 `{{ $json.url }}`。
+9. 选择 **Execute Workflow** 运行工作流，查看结果数据。
 
-### Check that the node has processed all items <a id="check-that-the-node-has-processed-all-items"></a>
+### 检查节点是否已处理完所有条目 <a id="check-that-the-node-has-processed-all-items"></a>
 
-To check if the node still has items to process, use the following expression: `{{$("Loop Over Items").context["noItemsLeft"]}}`. This expression returns a boolean value. If the node still has data to process, the expression returns `false`, otherwise it returns `true`.
+要检查节点是否还有待处理的条目，使用以下表达式：`{{$("Loop Over Items").context["noItemsLeft"]}}`。该表达式返回布尔值。如果节点还有数据要处理，表达式返回 `false`，否则返回 `true`。
 
-### Get the current running index of the node <a id="get-the-current-running-index-of-the-node"></a>
+### 获取节点当前的运行索引 <a id="get-the-current-running-index-of-the-node"></a>
 
-To get the current running index of the node, use the following expression: `{{$("Loop Over Items").context["currentRunIndex"];}}`.
-
+要获取节点当前的运行索引，使用以下表达式：`{{$("Loop Over Items").context["currentRunIndex"];}}`。

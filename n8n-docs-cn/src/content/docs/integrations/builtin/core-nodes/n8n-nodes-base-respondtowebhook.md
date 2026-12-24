@@ -3,177 +3,176 @@ title: "Respond to Webhook"
 ---
 
 
-Documentation for the Respond to Webhook node in n8n, a workflow automation platform. Includes guidance on usage, and links to examples.
+这里是 n8n（工作流自动化平台）Respond to Webhook 节点的文档，包含使用指引和示例链接。
 
-Use the Respond to Webhook node to control the response to incoming webhooks. This node works with the [Webhook](/integrations/builtin/core-nodes/n8n-nodes-base-webhook/) node.
+使用 Respond to Webhook 节点控制对传入 Webhook 的响应。此节点与 [Webhook](/integrations/builtin/core-nodes/n8n-nodes-base-webhook/) 节点配合使用。
 
 :::note
-**Runs once for the first data item**
+**只对第一个数据条目运行一次**
 
-The Respond to Webhook node runs once, using the first incoming data item. Refer to [Return more than one data item](#return-more-than-one-data-item-deprecated) for more information.
+Respond to Webhook 节点只运行一次，使用第一个传入的数据条目。更多信息参见 [返回多个数据条目](#return-more-than-one-data-item-deprecated)。
 :::
 
-## Node versions
+## 节点版本
 
-This page describes **node version 1.5**, the default for new **Respond to Webhook** nodes from n8n 1.123.0.
+本页描述的是**节点版本 1.5**，自 n8n 1.123.0 起它是新建 **Respond to Webhook** 节点的默认版本。
 
-| Node version             | Status    | Available from | Change type                         | Summary                                                                |
-| ------------------------ | --------- | -------------- | ----------------------------------- | ---------------------------------------------------------------------- |
-| [1.5](#node-version-1.5) | Default   | n8n 1.103.0    | Added                               | Streams the response when the trigger uses streaming.                  |
-| [1.4](#node-version-1.4) | Supported | n8n 1.96.0     | Added, Connections changed          | The **Response** output is optional, and off by default.               |
-| [1.3](#node-version-1.3) | Supported | n8n 1.94.0     | Output changed, Connections changed | Adds a second output with the response sent to the webhook.            |
-| [1.2](#node-version-1.2) | Supported | n8n 1.90.0     | Behavior changed                    | **Respond With** can't be an expression.                               |
-| [1.1](#node-version-1.1) | Supported | n8n 1.36.0     | Behavior changed                    | Stops with an error if the workflow has no **Webhook** node before it. |
-| [1](#node-version-1)     | Supported | n8n 0.148.0    | Initial                             | First node version.                                                    |
+| 节点版本                 | 状态      | 可用版本起 | 变更类型                            | 摘要                                                                   |
+| ------------------------ | --------- | ---------- | ----------------------------------- | ---------------------------------------------------------------------- |
+| [1.5](#node-version-1.5) | Default   | n8n 1.103.0 | Added                               | 当触发器使用流式传输时，以流式返回响应。                               |
+| [1.4](#node-version-1.4) | Supported | n8n 1.96.0  | Added, Connections changed          | **Response** 输出变为可选，且默认关闭。                                |
+| [1.3](#node-version-1.3) | Supported | n8n 1.94.0  | Output changed, Connections changed | 新增第二个输出，包含发送给 webhook 的响应。                            |
+| [1.2](#node-version-1.2) | Supported | n8n 1.90.0  | Behavior changed                    | **Respond With** 不能再使用表达式。                                    |
+| [1.1](#node-version-1.1) | Supported | n8n 1.36.0  | Behavior changed                    | 如果工作流中在它之前没有 **Webhook** 节点，则报错停止。                |
+| [1](#node-version-1)     | Supported | n8n 0.148.0 | Initial                             | 首个节点版本。                                                         |
 
-For what each status means and how to move to a newer node version, refer to [Node versions](/integrations/builtin/node-versions/).
+各状态的含义以及如何升级到更新的节点版本，参见[节点版本](/integrations/builtin/node-versions/)。
 
-### Choose a node version
+### 选择节点版本
 
-* **New workflows**: use node version 1.5.
-* **Existing workflows on node version 1 to 1.4**: to use node version 1.5, add a new **Respond to Webhook** node and set it up again. Check these in the new node:
-  * If the old node is on node version 1 or 1.1 and **Respond With** uses an expression, pick a fixed value. From node version 1.2, **Respond With** doesn't accept an expression.
-  * If the old node is on node version 1.3 and you use its **Response** output, turn on **Enable Response Output Branch** to get that output back.
+* **新工作流**：使用节点版本 1.5。
+* **使用节点版本 1 到 1.4 的现有工作流**：要使用节点版本 1.5，请添加一个新的 **Respond to Webhook** 节点并重新配置。在新节点中检查以下内容：
+  * 如果旧节点是版本 1 或 1.1 且 **Respond With** 使用了表达式，请改为固定值。从节点版本 1.2 起，**Respond With** 不再接受表达式。
+  * 如果旧节点是版本 1.3 且你使用了它的 **Response** 输出，请开启 **Enable Response Output Branch** 来恢复该输出。
 
-## How to use Respond to Webhook <a id="how-to-use-respond-to-webhook"></a>
+## 如何使用 Respond to Webhook <a id="how-to-use-respond-to-webhook"></a>
 
-To use the Respond to Webhook node:
+使用 Respond to Webhook 节点：
 
-1. Add a [Webhook](/integrations/builtin/core-nodes/n8n-nodes-base-webhook/) node as the trigger node for the workflow.
-2. In the Webhook node, set **Respond** to **Using 'Respond to Webhook' node**.
-3. Add the Respond to Webhook node anywhere in your workflow. If you want it to return data from other nodes, place it after those nodes.
+1. 添加一个 [Webhook](/integrations/builtin/core-nodes/n8n-nodes-base-webhook/) 节点作为工作流的触发器节点。
+2. 在 Webhook 节点中，把 **Respond** 设置为 **Using 'Respond to Webhook' node**。
+3. 把 Respond to Webhook 节点添加到工作流中的任意位置。如果希望它返回其他节点的数据，请把它放在这些节点之后。
 
-From node version 1.1, the node stops with the error `No Webhook node found in the workflow` if no **Webhook**, **Form Trigger**, **Chat Trigger**, or **Wait** node comes before it.
+从节点版本 1.1 起，如果它之前没有 **Webhook**、**Form Trigger**、**Chat Trigger** 或 **Wait** 节点，节点会报错 `No Webhook node found in the workflow` 并停止。
 
-## Node parameters <a id="node-parameters"></a>
+## 节点参数 <a id="node-parameters"></a>
 
-These parameters apply to node version 1.5. Configure the node behavior using these parameters.
+这些参数适用于节点版本 1.5。使用这些参数配置节点行为。
 
 ### Respond With <a id="respond-with"></a>
 
-Choose what data to send in the webhook response.
+选择要在 webhook 响应中发送的数据。
 
-* **All Incoming Items**: Respond with all the JSON items from the input.
-* **Binary File**: Respond with a binary file defined in **Response Data Source**.
-* **First Incoming Item**: Respond with the first incoming item's JSON.
-* **JSON**: Respond with a JSON object defined in **Response Body**.
-* **JWT Token**: Respond with a JSON Web Token (JWT).
-* **No Data**: No response payload.
-* **Redirect**: Redirect to a URL set in **Redirect URL**.
-* **Text**: Respond with text set in **Response Body**. This sends HTML by default (`Content-Type: text/html`).
+* **All Incoming Items**：以输入中的所有 JSON 条目响应。
+* **Binary File**：以 **Response Data Source** 中定义的二进制文件响应。
+* **First Incoming Item**：以第一个传入条目的 JSON 响应。
+* **JSON**：以 **Response Body** 中定义的 JSON 对象响应。
+* **JWT Token**：以 JSON Web Token（JWT）响应。
+* **No Data**：没有响应负载。
+* **Redirect**：重定向到 **Redirect URL** 中设置的 URL。
+* **Text**：以 **Response Body** 中设置的文本响应。默认发送 HTML（`Content-Type: text/html`）。
 
-From node version 1.2, you can't set **Respond With** with an expression.
+从节点版本 1.2 起，不能通过表达式设置 **Respond With**。
 
-## Node options <a id="node-options"></a>
+## 节点选项 <a id="node-options"></a>
 
-Select **Add Option** to view and set the options.
+选择 **Add Option** 查看并设置选项。
 
-* **Response Code**: Set the [response code](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status) to use.
-* **Response Headers**: Define the response headers to send.
-* **Put Response in Field**: Available when you respond with **All Incoming Items** or **First Incoming Item**. Set the field name for the field containing the response data.
-* **Enable Streaming**: When enabled, sends the data back to the user using streaming. Requires a trigger configured with the **Response mode** **Streaming**. On by default. From node version 1.5.
+* **Response Code**：设置要使用的[响应代码](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status)。
+* **Response Headers**：定义要发送的响应头。
+* **Put Response in Field**：在以 **All Incoming Items** 或 **First Incoming Item** 响应时可用。设置包含响应数据的字段名称。
+* **Enable Streaming**：启用后，使用流式传输把数据返回给用户。需要触发器配置了 **Response mode** 为 **Streaming**。默认开启。自节点版本 1.5 起。
 
-## How n8n secures HTML responses <a id="how-n8n-secures-html-responses"></a>
+## n8n 如何保护 HTML 响应 <a id="how-n8n-secures-html-responses"></a>
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Automatic wrapping of HTML responses to webhooks in `<iframe>` tags was introduced in n8n 1.103.0.
+自 n8n 1.103.0 起，n8n 会自动把发给 webhook 的 HTML 响应用 `<iframe>` 标签包裹。
 :::
 
-Starting with n8n 1.103.0, n8n automatically wraps HTML responses to webhooks in `<iframe>` tags. This is a security mechanism to protect the instance users.
+从 n8n 1.103.0 开始，n8n 会自动把发给 webhook 的 HTML 响应用 `<iframe>` 标签包裹。这是一种保护实例用户的安全机制。
 
-This has the following implications:
+这带来以下影响：
 
-* HTML renders in a sandboxed iframe instead of directly in the parent document.
-* JavaScript code that attempts to access the top-level window or local storage will fail.
-* Authentication headers aren't available in the sandboxed iframe (for example, basic auth). You need to use an alternative approach, like embedding a short-lived access token within the HTML.
-* Relative URLs (for example, `<form action="/">`) won't work. Use absolute URLs instead.
+* HTML 在沙箱化的 iframe 中渲染，而不是直接在父文档中渲染。
+* 试图访问顶层窗口或本地存储的 JavaScript 代码会失败。
+* 沙箱化的 iframe 中无法使用身份验证头（例如 basic auth）。你需要改用其他方式，例如在 HTML 中内嵌短时效的访问令牌。
+* 相对 URL（例如 `<form action="/">`）无法使用。请改用绝对 URL。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Respond to Webhook integration templates](https://n8n.io/integrations/respond-to-webhook) or [search all templates](https://n8n.io/workflows/).
+[浏览 Respond to Webhook 的集成模板](https://n8n.io/integrations/respond-to-webhook)或[搜索全部模板](https://n8n.io/workflows/)。
 
-## Workflow behavior <a id="workflow-behavior"></a>
+## 工作流行为 <a id="workflow-behavior"></a>
 
-When using the Respond to Webhook node, workflows behave as follows:
+使用 Respond to Webhook 节点时，工作流的行为如下：
 
-* The workflow finishes without executing the Respond to Webhook node: it returns a standard message with a 200 status.
-* The workflow errors before the first Respond to Webhook node executes: the workflow returns an error message with a 500 status.
-* A second Respond to Webhook node executes after the first one: the workflow ignores it.
-* A Respond to Webhook node executes but there was no webhook: the workflow ignores the Respond to Webhook node.
+* 工作流执行结束但没有执行 Respond to Webhook 节点：返回带 200 状态的标准消息。
+* 在第一个 Respond to Webhook 节点执行之前工作流出错：工作流返回带 500 状态的错误消息。
+* 第二个 Respond to Webhook 节点在第一个之后执行：工作流会忽略它。
+* Respond to Webhook 节点执行了但并不存在 webhook：工作流会忽略该 Respond to Webhook 节点。
 
-## Output the response sent to the webhook <a id="output-the-response-sent-to-the-webhook"></a>
+## 输出发送给 webhook 的响应 <a id="output-the-response-sent-to-the-webhook"></a>
 
-By default, the Respond to Webhook node has a single output branch that contains the node's input data.
+默认情况下，Respond to Webhook 节点只有一个输出分支，包含节点的输入数据。
 
-You can optionally enable a second output branch containing the response sent to the webhook. To enable this secondary output, open the **Respond to Webhook** node on the canvas and select the **Settings** tab. Activate the **Enable Response Output Branch** option. This option is available from node version 1.4. Node version 1.3 always has both outputs.
+你也可以选择启用第二个输出分支，包含发送给 webhook 的响应。要启用此二级输出，请在画布上打开 **Respond to Webhook** 节点并选择 **Settings** 标签页，激活 **Enable Response Output Branch** 选项。此选项自节点版本 1.4 起可用。节点版本 1.3 始终有两个输出。
 
-The node will now have two outputs:
+此时节点将有两个输出：
 
-* **Input Data**: The original output, passing on the node's input.
-* **Response**: The response object sent to the webhook.
+* **Input Data**：原始输出，传递节点的输入。
+* **Response**：发送给 webhook 的响应对象。
 
-## Return more than one data item (deprecated) <a id="return-more-than-one-data-item-deprecated"></a>
+## 返回多个数据条目（已弃用） <a id="return-more-than-one-data-item-deprecated"></a>
 
 :::caution
-**Feature availability**
+**功能可用性**
 
-Returning more than one data item via the workarounds in this section is deprecated from n8n 1.22.0. In later versions, n8n added support for returning all data items using the **All Incoming Items** option.
+自 n8n 1.22.0 起，通过本节中的变通方法返回多个数据条目已被弃用。在后续版本中，n8n 增加了使用 **All Incoming Items** 选项返回全部数据条目的支持。
 :::
 
-The Respond to Webhook node runs once, using the first incoming data item. This includes when using [expressions](/build/work-with-data/expressions-versus-data-nodes/). You can't force looping using the Loop node: the workflow will run, but the webhook response will still only contain the results of the first execution.
+Respond to Webhook 节点只运行一次，使用第一个传入的数据条目。使用[表达式](/build/work-with-data/expressions-versus-data-nodes/)时也是如此。你无法用 Loop 节点强制循环：工作流会运行，但 webhook 响应仍只包含第一次执行的结果。
 
-If you need to return more than one data item, choose one of these options:
+如果需要返回多个数据条目，可以从以下选项中选择：
 
-* Instead of using the Respond to Webhook node, use the **When Last Node Finishes** option in **Respond** in the Webhook node. Use this when you want to return the final data that the workflow outputs.
-* Use the [Aggregate](/integrations/builtin/core-nodes/n8n-nodes-base-aggregate/) node to turn multiple items into a single item before passing the data to the Respond to Webhook node. Set **Aggregate** to **All Item Data (Into a Single List)**.
+* 不使用 Respond to Webhook 节点，而是使用 Webhook 节点 **Respond** 中的 **When Last Node Finishes** 选项。当你想返回工作流最终输出的数据时使用此方式。
+* 使用 [Aggregate](/integrations/builtin/core-nodes/n8n-nodes-base-aggregate/) 节点把多个条目合并为单个条目，再把数据传给 Respond to Webhook 节点。把 **Aggregate** 设置为 **All Item Data (Into a Single List)**。
 
-## Version history
+## 版本历史
 
-Newest node version first. Each entry lists only what changed from the previous node version. Each **Upgrade from** note says what to check in the new node when you [move to a newer node version](/integrations/builtin/node-versions/#move-to-a-newer-node-version).
+最新的节点版本在前。每个条目只列出与上一个节点版本相比的变更。每条 **Upgrade from** 说明列出了[升级到更新的节点版本](/integrations/builtin/node-versions/#move-to-a-newer-node-version)时需要在新节点中检查的内容。
 
-### Node version 1.5
+### 节点版本 1.5 <a id="node-version-1.5"></a>
 
-Available from n8n 1.103.0. Default for new nodes from n8n 1.123.0.
+自 n8n 1.103.0 起可用。自 n8n 1.123.0 起为新建节点的默认版本。
 
-* **Added**: **Enable Streaming** option, on by default. When the trigger uses **Streaming** as its response mode, the node streams its response to the caller. Earlier node versions don't stream.
+* **Added**：新增 **Enable Streaming** 选项，默认开启。当触发器使用 **Streaming** 作为响应模式时，节点会以流式方式把响应传给调用方。更早的节点版本不支持流式。
 
-### Node version 1.4
+### 节点版本 1.4 <a id="node-version-1.4"></a>
 
-Available from n8n 1.96.0.
+自 n8n 1.96.0 起可用。
 
-* **Added**: **Enable Response Output Branch** in the **Settings** tab, off by default.
-* **Connections changed**: the node has one output unless you turn on **Enable Response Output Branch**. Node version 1.3 always has two.
+* **Added**：在 **Settings** 标签页新增 **Enable Response Output Branch**，默认关闭。
+* **Connections changed**：除非开启 **Enable Response Output Branch**，否则节点只有一个输出。节点版本 1.3 始终有两个。
 
-**Upgrade from node version 1.3**: if a node is connected to the **Response** output, turn on **Enable Response Output Branch** to keep that output.
+**Upgrade from node version 1.3**：如果有节点连线到 **Response** 输出，请开启 **Enable Response Output Branch** 以保留该输出。
 
-### Node version 1.3
+### 节点版本 1.3 <a id="node-version-1.3"></a>
 
-Available from n8n 1.94.0.
+自 n8n 1.94.0 起可用。
 
-* **Output changed**: a second output, **Response**, has the response the node sent to the webhook.
-* **Connections changed**: the node always has two outputs, **Input Data** and **Response**.
+* **Output changed**：新增第二个输出 **Response**，包含节点发送给 webhook 的响应。
+* **Connections changed**：节点始终有两个输出 **Input Data** 和 **Response**。
 
-### Node version 1.2
+### 节点版本 1.2 <a id="node-version-1.2"></a>
 
-Available from n8n 1.90.0.
+自 n8n 1.90.0 起可用。
 
-* **Behavior changed**: **Respond With** only accepts a fixed value. Earlier node versions accept an expression.
+* **Behavior changed**：**Respond With** 只接受固定值。更早的节点版本接受表达式。
 
-**Upgrade from node version 1.1**: if **Respond With** uses an expression, pick a fixed value.
+**Upgrade from node version 1.1**：如果 **Respond With** 使用了表达式，请改为固定值。
 
-### Node version 1.1
+### 节点版本 1.1 <a id="node-version-1.1"></a>
 
-Available from n8n 1.36.0.
+自 n8n 1.36.0 起可用。
 
-* **Behavior changed**: the node stops with the error `No Webhook node found in the workflow` if no **Webhook**, **Form Trigger**, **Chat Trigger**, or **Wait** node comes before it. Node version 1 runs without a response.
+* **Behavior changed**：如果它之前没有 **Webhook**、**Form Trigger**、**Chat Trigger** 或 **Wait** 节点，节点会报错 `No Webhook node found in the workflow` 并停止。节点版本 1 无响应也能运行。
 
-The **Form Trigger** node counts from n8n 1.39.0, the **Chat Trigger** node from n8n 1.56.0, and the **Wait** node from n8n 1.62.1. In earlier releases, the node stops with this error even when one of those nodes comes before it.
+**Form Trigger** 节点从 n8n 1.39.0 起计入，**Chat Trigger** 节点从 n8n 1.56.0 起计入，**Wait** 节点从 n8n 1.62.1 起计入。在更早的版本中，即使这些节点之一位于它之前，节点也会报此错误停止。
 
-### Node version 1
+### 节点版本 1 <a id="node-version-1"></a>
 
-Available from n8n 0.148.0.
+自 n8n 0.148.0 起可用。
 
-* **Initial**: the first node version.
-
+* **Initial**：首个节点版本。

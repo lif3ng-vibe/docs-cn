@@ -1,52 +1,51 @@
 ---
-title: "Data Table"
+title: "数据表（Data Table）"
 ---
 
 
-Documentation for the data table node in n8n, a workflow automation platform. Includes guidance on usage, and links to examples.
+本文介绍 n8n（一个工作流自动化平台）中的数据表节点，包含使用指引和示例链接。
 
-Use the Data Table node to create and manage internal data tables. Data tables allow you to store structured data directly inside n8n and use it across workflows.
+用 Data Table 节点创建和管理内部数据表。数据表让你能直接在 n8n 内存储结构化数据，并在多个工作流中使用。
 
-You can use the Data Table node to:
+你可以用 Data Table 节点：
 
-* Create, list, and manage data tables
-* Insert, update, delete, and upsert rows in data tables
-* Query and retrieve rows using matching conditions
+* 创建、列出和管理数据表
+* 在数据表中插入、更新、删除和 upsert 行
+* 用匹配条件查询和获取行
 
 :::note
-**Working with data tables**
+**使用数据表**
 
-As well as using the Data Tables node in a workflow, you can view and manage data tables manually from the **Data Tables** tab in your project **Overview**.
+除了在工作流中使用 Data Table 节点，你还可以在项目 **Overview** 的 **Data Tables** 标签页中手动查看和管理数据表。
 
-For information about working with data tables in this tab, and guidance on when to use data tables and their limitations, see [Data tables](/build/work-with-data/data-tables/).
+关于在此标签页中使用数据表的信息，以及何时使用数据表和其局限性的指引，参见[数据表](/build/work-with-data/data-tables/)。
 :::
 
-## Resources <a id="resources"></a>
+## 资源 <a id="resources"></a>
 
-The Data Table node supports the following resources:
+Data Table 节点支持以下资源：
 
-* **Data Table:** Create, list, update, and delete tables.
-* **Row:** Insert, retrieve, update, delete, and upsert rows within a table.
+* **Data Table**：创建、列出、更新和删除表。
+* **Row**：在表内插入、获取、更新、删除和 upsert 行。
 
-### Operations <a id="operations"></a>
+### 操作 <a id="operations"></a>
 
-See available operations below. For detailed information on parameters for different operation types, refer to the [Table operations](/integrations/builtin/core-nodes/n8n-nodes-base-datatable/tables/) and [Row operations](/integrations/builtin/core-nodes/n8n-nodes-base-datatable/rows/) pages.
+可用操作见下方。不同操作类型的参数详情，参见[表操作](/integrations/builtin/core-nodes/n8n-nodes-base-datatable/tables/)和[行操作](/integrations/builtin/core-nodes/n8n-nodes-base-datatable/rows/)页面。
 
 * **Rows**
-  * [**Delete:**](/integrations/builtin/core-nodes/n8n-nodes-base-datatable/rows/#delete-row) Delete one or more rows.
-  * [**Get:**](/integrations/builtin/core-nodes/n8n-nodes-base-datatable/rows/#get-row) Get one or more rows from your table based on defined filters.
-  * [**If Row Exists:**](/integrations/builtin/core-nodes/n8n-nodes-base-datatable/rows/#if-row-exists) Specify a set of conditions to match input items that exist in the data table.
-  * [**If Row Does Not Exist:**](/integrations/builtin/core-nodes/n8n-nodes-base-datatable/rows/#if-row-does-not-exist) Specify a set of conditions to match input items that don't exist in the data table.
-  * [**Insert:**](/integrations/builtin/core-nodes/n8n-nodes-base-datatable/rows/#insert-row) Insert rows into an existing table.
-  * [**Update:**](/integrations/builtin/core-nodes/n8n-nodes-base-datatable/rows/#update-row) Update one or more rows.
-  * [**Upsert:**](/integrations/builtin/core-nodes/n8n-nodes-base-datatable/rows/#upsert-row) Upsert one or more rows. If the row exists, it's updated; otherwise, a new row is created.
+  * [**Delete:**](/integrations/builtin/core-nodes/n8n-nodes-base-datatable/rows/#delete-row) 删除一行或多行。
+  * [**Get:**](/integrations/builtin/core-nodes/n8n-nodes-base-datatable/rows/#get-row) 根据定义的过滤条件从表中获取一行或多行。
+  * [**If Row Exists:**](/integrations/builtin/core-nodes/n8n-nodes-base-datatable/rows/#if-row-exists) 指定一组条件，匹配存在于数据表中的输入条目。
+  * [**If Row Does Not Exist:**](/integrations/builtin/core-nodes/n8n-nodes-base-datatable/rows/#if-row-does-not-exist) 指定一组条件，匹配不存在于数据表中的输入条目。
+  * [**Insert:**](/integrations/builtin/core-nodes/n8n-nodes-base-datatable/rows/#insert-row) 向现有表插入行。
+  * [**Update:**](/integrations/builtin/core-nodes/n8n-nodes-base-datatable/rows/#update-row) 更新一或多行。
+  * [**Upsert:**](/integrations/builtin/core-nodes/n8n-nodes-base-datatable/rows/#upsert-row) upsert 一行或多行。行存在则更新，否则新建一行。
 * **Tables**
-  * [**Create:**](/integrations/builtin/core-nodes/n8n-nodes-base-datatable/tables/#create-a-data-table) Create a new data table.
-  * [**Delete:**](/integrations/builtin/core-nodes/n8n-nodes-base-datatable/tables/#delete-a-data-table) Delete an existing data table.
-  * [**List:**](/integrations/builtin/core-nodes/n8n-nodes-base-datatable/tables/#list-data-tables) List existing data tables.
-  * [**Update:**](/integrations/builtin/core-nodes/n8n-nodes-base-datatable/tables/#update-a-data-table) Update an existing data table.
+  * [**Create:**](/integrations/builtin/core-nodes/n8n-nodes-base-datatable/tables/#create-a-data-table) 新建数据表。
+  * [**Delete:**](/integrations/builtin/core-nodes/n8n-nodes-base-datatable/tables/#delete-a-data-table) 删除现有数据表。
+  * [**List:**](/integrations/builtin/core-nodes/n8n-nodes-base-datatable/tables/#list-data-tables) 列出现有数据表。
+  * [**Update:**](/integrations/builtin/core-nodes/n8n-nodes-base-datatable/tables/#update-a-data-table) 更新现有数据表。
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-[Data tables](/build/work-with-data/data-tables/) explains how to create and manage data tables.
-
+[数据表](/build/work-with-data/data-tables/)介绍如何创建和管理数据表。

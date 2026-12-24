@@ -1,80 +1,79 @@
 ---
-title: "Evaluation"
+title: "评估（Evaluation）"
 ---
 
 
-Documentation for the Evaluation node in n8n, a workflow automation platform. Includes guidance on usage and links to examples.
+本文介绍 n8n（一个工作流自动化平台）中的 Evaluation 节点，包含使用指引和示例链接。
 
-The Evaluation node performs various operations related to [evaluations](/build/integrate-ai/test-and-improve-ai-workflows/understand-why-to-test/) to validate your AI workflow reliability.
+Evaluation 节点执行与[评估](/build/integrate-ai/test-and-improve-ai-workflows/understand-why-to-test/)相关的各种操作，用来验证你的 AI 工作流的可靠性。
 
-Use the Evaluation node in these scenarios:
+在以下场景中使用 Evaluation 节点：
 
-* To conditionally execute logic based on whether the workflow is under evaluation
-* To write evaluation outcomes back to a Google Sheet datasetor
-* To log scoring metrics for your evaluation performance to n8n's evaluations tab
+* 根据工作流是否处于评估状态来有条件地执行逻辑
+* 把评估结果写回 Google Sheets 数据集
+* 把评估表现的评分指标记录到 n8n 的评估标签页
 
 :::note
-**Credentials for Google Sheets**
+**Google Sheets 凭据**
 
-The Evaluation node's **Set Outputs** operation records evaluation results to data tables or Google Sheets. To use Google Sheets as a recording location, configure a [Google Sheets credential](/integrations/builtin/credentials/google/).
+Evaluation 节点的 **Set Outputs** 操作会把评估结果记录到数据表或 Google Sheets。要用 Google Sheets 作为记录位置，请配置 [Google Sheets 凭据](/integrations/builtin/credentials/google/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
-The Evaluation node offers the following operations:
+Evaluation 节点提供以下操作：
 
-* [**Set Outputs**](#set-outputs): Write the results of an evaluation back to a data table or Google Sheet dataset.
-* [**Set Metrics**](#set-metrics): Record metrics scoring the evaluation performance to n8n's **Evaluations** tab.
-* [**Check If Evaluating**](#check-if-evaluating): Branches the workflow execution logic depending on whether the current execution is an evaluation.
+* [**Set Outputs**](#set-outputs)：把评估结果写回数据表或 Google Sheets 数据集。
+* [**Set Metrics**](#set-metrics)：把评估表现的评分指标记录到 n8n 的 **Evaluations** 标签页。
+* [**Check If Evaluating**](#check-if-evaluating)：根据当前执行是否为评估来分支工作流执行逻辑。
 
-The parameters and options available depend on the operation you select.
+可用参数和选项取决于所选的操作。
 
 ### Set Outputs <a id="set-outputs"></a>
 
-The **Set Outputs** operation has the following parameters:
+**Set Outputs** 操作有以下参数：
 
-* **Source:** Select the location to which you want to output the evaluation results. Default value is **Data table**.
+* **Source**：选择评估结果的输出位置。默认值为 **Data table**。
 
-  Source settings differ depending on **Source** selection.
+  Source 的设置随所选 **Source** 不同而不同。
 
-  * When **Source** is **Data table**:
-    * **Data table:** Select a data table by name or ID
-  * When **Source** is **Google Sheets**:
-    * **Credential to connect with**: Create or select an existing [Google Sheets credentials](/integrations/builtin/credentials/google/).
-    * **Document Containing Dataset**: Choose the spreadsheet document you want to write the evaluation results to. Usually this is the same document you select in the [Evaluation Trigger](/integrations/builtin/core-nodes/n8n-nodes-base-evaluationtrigger/) node.
-    * Select **From list** to choose the spreadsheet title from the dropdown list, **By URL** to enter the url of the spreadsheet, or **By ID** to enter the `spreadsheetId`.
-      * You can find the `spreadsheetId` in a Google Sheets URL: `https://docs.google.com/spreadsheets/d/spreadsheetId/edit#gid=0`.
-    * **Sheet Containing Dataset**: Choose the sheet you want to write the evaluation results to. Usually this is the same sheet you select in the [Evaluation Trigger](/integrations/builtin/core-nodes/n8n-nodes-base-evaluationtrigger/) node.
-      * Select **From list** to choose the sheet title from the dropdown list, **By URL** to enter the url of the sheet, **By ID** to enter the `sheetId`, or **By Name** to enter the sheet title.
-      * You can find the `sheetId` in a Google Sheets URL: `https://docs.google.com/spreadsheets/d/aBC-123_xYz/edit#gid=sheetId`.
+  * 当 **Source** 为 **Data table** 时：
+    * **Data table**：按名称或 ID 选择数据表
+  * 当 **Source** 为 **Google Sheets** 时：
+    * **Credential to connect with**：创建或选择现有的 [Google Sheets 凭据](/integrations/builtin/credentials/google/)。
+    * **Document Containing Dataset**：选择要把评估结果写入的电子表格文档。通常与你在 [Evaluation Trigger](/integrations/builtin/core-nodes/n8n-nodes-base-evaluationtrigger/) 节点中选择的文档相同。
+    * 选择 **From list** 从下拉列表中选电子表格标题，**By URL** 输入电子表格的 URL，或 **By ID** 输入 `spreadsheetId`。
+      * `spreadsheetId` 可以在 Google Sheets 的 URL 中找到：`https://docs.google.com/spreadsheets/d/spreadsheetId/edit#gid=0`。
+    * **Sheet Containing Dataset**：选择要把评估结果写入的工作表。通常与你在 [Evaluation Trigger](/integrations/builtin/core-nodes/n8n-nodes-base-evaluationtrigger/) 节点中选择的工作表相同。
+      * 选择 **From list** 从下拉列表中选工作表标题，**By URL** 输入工作表的 URL，**By ID** 输入 `sheetId`，或 **By Name** 输入工作表标题。
+      * `sheetId` 可以在 Google Sheets 的 URL 中找到：`https://docs.google.com/spreadsheets/d/aBC-123_xYz/edit#gid=sheetId`。
 
-You define the items to write to the data table or Google Sheet in the **Outputs** section. For each output, you set the following:
+要写入数据表或 Google Sheets 的条目在 **Outputs** 部分定义。每个输出设置以下内容：
 
-* **Name**: The Google Sheet column name to write the evaluation results to.
-* **Value**: The value to write to the Google Sheet.
+* **Name**：要写入评估结果的 Google Sheets 列名。
+* **Value**：要写入 Google Sheets 的值。
 
 ### Set Metrics <a id="set-metrics"></a>
 
-The **Set Metrics** operation includes a **Metrics to Return** section where you define the metrics to record and track for your evaluations. You can see the metric results in your workflow's **Evaluations** tab.
+**Set Metrics** 操作包含 **Metrics to Return** 部分，用于定义要记录和跟踪的评估指标。指标结果可以在工作流的 **Evaluations** 标签页查看。
 
-For each metric you wish to record, you set the following details:
+每个要记录的指标设置以下内容：
 
-* **Name**: The name to use for the metric.
-* **Value**: The numeric value to record. Once you run your evaluation, you can drag and drop values from previous nodes here. Metric values must be numeric.
+* **Name**：指标使用的名称。
+* **Value**：要记录的数值。运行评估后，可以把前序节点的值拖放到这里。指标值必须是数字。
 
 ### Check If Evaluating <a id="check-if-evaluating"></a>
 
-The **Check If Evaluating** operation doesn't have any parameters. This operation provides branching output connectors so that you can conditionally execute logic depending on whether the current execution is an evaluation or not.
+**Check If Evaluating** 操作没有任何参数。它提供分支输出连接点，让你可以根据当前执行是否为评估来有条件地执行逻辑。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Evaluation node documentation integration templates](https://n8n.io/integrations/evaluation) or [search all templates](https://n8n.io/workflows/)
+[浏览 Evaluation 节点的集成模板](https://n8n.io/integrations/evaluation)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-To learn more about n8n evaluations, check out the [evaluations documentation](/build/integrate-ai/test-and-improve-ai-workflows/understand-why-to-test/)
+进一步了解 n8n 的评估，参见[评估文档](/build/integrate-ai/test-and-improve-ai-workflows/understand-why-to-test/)
 
-n8n provides a trigger node for evaluations. Refer to the [Evaluation Trigger node documentation](/integrations/builtin/core-nodes/n8n-nodes-base-evaluationtrigger/) for more information.
+n8n 为评估提供了触发器节点。更多信息参见 [Evaluation Trigger 节点文档](/integrations/builtin/core-nodes/n8n-nodes-base-evaluationtrigger/)。
 
-For common questions or issues and suggested solutions, refer to the evaluations [tips and common issues](/build/integrate-ai/test-and-improve-ai-workflows/fix-common-issues/) page.
-
+常见疑问、问题及建议的解决方法，参见评估的[提示与常见问题](/build/integrate-ai/test-and-improve-ai-workflows/fix-common-issues/)页面。

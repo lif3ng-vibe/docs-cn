@@ -1,58 +1,58 @@
 ---
-title: "Date & Time"
+title: "日期与时间（Date & Time）"
 ---
 
 
-Documentation for the Date & Time node in n8n, a workflow automation platform. Includes guidance on usage, and links to examples.
+本文介绍 n8n（一个工作流自动化平台）中的 Date & Time 节点，包含使用指引和示例链接。
 
-The Date & Time node manipulates date and time data and convert it to different formats.
+Date & Time 节点用于处理日期和时间数据，并将其转换为不同的格式。
 
 :::note
-**Timezone settings**
+**时区设置**
 
-The node relies on the timezone setting. n8n uses either:
+该节点依赖时区设置。n8n 使用以下二者之一：
 
-1. The workflow timezone, if set. Refer to [Workflow settings](/build/manage-workflows/configure-workflow-settings/) for more information.
-2. The n8n instance timezone, if the workflow timezone isn't set. The default is `America/New York` for self-hosted instances. n8n Cloud tries to detect the instance owner's timezone when they sign up, falling back to GMT as the default. Self-hosted users can change the instance setting using [Environment variables](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/timezone-and-localization/). n8n Cloud instance owners can [change the instance timezone](/deploy/use-n8n-cloud/configure-cloud/set-your-timezone/) in the n8n Cloud console.
+1. 工作流时区（如果已设置）。更多信息参见 [Workflow settings](/build/manage-workflows/configure-workflow-settings/)。
+2. n8n 实例时区（如果未设置工作流时区）。自托管实例的默认值为 `America/New York`。n8n Cloud 会在实例所有者注册时尝试检测其时区，检测不到则回退为 GMT。自托管用户可以用[环境变量](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/timezone-and-localization/)修改实例设置；n8n Cloud 实例所有者可以在 n8n Cloud 控制台中[更改实例时区](/deploy/use-n8n-cloud/configure-cloud/set-your-timezone/)。
    :::
 
 :::note
-**Date and time in other nodes**
+**其他节点中的日期与时间**
 
-You can work with data and time in the Code node, and in expressions in any node. n8n supports Luxon to help work with date and time in JavaScript. Refer to [Date and time with Luxon](/build/work-with-data/handle-special-data-types/work-with-dates-and-times/) for more information.
+你可以在 Code 节点以及任意节点的表达式中处理日期和时间。n8n 支持 Luxon，帮助你在 JavaScript 中处理日期和时间。更多信息参见[用 Luxon 处理日期与时间](/build/work-with-data/handle-special-data-types/work-with-dates-and-times/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
-* **Add to a Date**: Add a specified amount of time to a date.
-* **Extract Part of a Date**: Extract part of a date, such as the year, month, or day.
-* **Format a Date**: Transform a date's format to a new format using preset options or a custom expression.
-* **Get Current Date**: Get the current date and choose whether to include the current time or not. Useful for triggering other flows and conditional logic.
-* **Get Time Between Dates**: Calculate the amount of time in specific units between two dates.
-* **Round a Date**: Round a date up or down to the nearest unit of your choice, such as month, day, or hour.
-* **Subtract From a Date**: Subtract a specified amount of time from a date.
+* **Add to a Date**：给日期加上指定的时间量。
+* **Extract Part of a Date**：提取日期的一部分，如年、月或日。
+* **Format a Date**：用预设选项或自定义表达式把日期转换为新格式。
+* **Get Current Date**：获取当前日期，并可选择是否包含当前时间。适合用于触发其他流程和条件逻辑。
+* **Get Time Between Dates**：以指定单位计算两个日期之间的时间量。
+* **Round a Date**：把日期向上或向下取整到所选的单位，如月、日或小时。
+* **Subtract From a Date**：从日期中减去指定的时间量。
 
-Refer to the sections below for parameters and options specific to each operation.
+每个操作各自的参数和选项见下文对应小节。
 
 ## Add to a Date <a id="add-to-a-date"></a>
 
-Configure the node for this operation using these parameters:
+用以下参数为此操作配置节点：
 
-* **Date to Add To**: Enter the date you want to change.
-* **Time Unit to Add**: Select the time unit for the **Duration** parameter.
-* **Duration**: Enter the number of time units to add to the date.
-* **Output Field Name**: Enter the name of the field to output the new date to.
+* **Date to Add To**：输入要更改的日期。
+* **Time Unit to Add**：为 **Duration** 参数选择时间单位。
+* **Duration**：输入要加到日期上的时间单位数量。
+* **Output Field Name**：输入输出新日期的字段名。
 
-### Add to a Date options <a id="add-to-a-date-options"></a>
+### Add to a Date 选项 <a id="add-to-a-date-options"></a>
 
-This operation has one option: **Include Input Fields**. If you'd like to include all of the input fields in the output, turn this option on. If turned off, only the **Output Field Name** and its contents are output.
+此操作只有一个选项：**Include Input Fields**。要把所有输入字段都包含进输出，就打开此选项；关闭时只输出 **Output Field Name** 及其内容。
 
 ## Extract Part of a Date <a id="extract-part-of-a-date"></a>
 
-Configure the node for this operation using these parameters:
+用以下参数为此操作配置节点：
 
-* **Date**: Enter the date you want to round or extract part of.
-* **Part**: Select the part of the date you want to extract. Choose from:
+* **Date**：输入要取整或提取部分的日期。
+* **Part**：选择要提取的日期部分。可选：
   * **Year**
   * **Month**
   * **Week**
@@ -60,61 +60,61 @@ Configure the node for this operation using these parameters:
   * **Hour**
   * **Minute**
   * **Second**
-* **Output Field Name**: Enter the name of the field to output the extracted date part to.
+* **Output Field Name**：输入输出所提取日期部分的字段名。
 
-### Extract Part of a Date options <a id="extract-part-of-a-date-options"></a>
+### Extract Part of a Date 选项 <a id="extract-part-of-a-date-options"></a>
 
-This operation has one option: **Include Input Fields**. If you'd like to include all of the input fields in the output, turn this option on. If turned off, only the **Output Field Name** and its contents are output.
+此操作只有一个选项：**Include Input Fields**。要把所有输入字段都包含进输出，就打开此选项；关闭时只输出 **Output Field Name** 及其内容。
 
 ## Format a Date <a id="format-a-date"></a>
 
-Configure the node for this operation using these parameters:
+用以下参数为此操作配置节点：
 
-* **Date**: Enter the date you want to format.
-* **Format**: Select the format you want to change the date to. Choose from:
-  * **Custom Format**: Enter your own custom format using Luxon's [special tokens](https://moment.github.io/luxon/#/formatting?id=table-of-tokens). Tokens are case-sensitive.
-  * **MM/DD/YYYY**: For `4 September 1986`, this formats the date as `09/04/1986`.
-  * **YYYY/MM/DD**: For `4 September 1986`, this formats the date as `1986/09/04`.
-  * **MMMM DD YYYY**: For `4 September 1986`, this formats the date as `September 04 1986`.
-  * **MM-DD-YYYY**: For `4 September 1986`, this formats the date as `09-04-1986`.
-  * **YYYY-MM-DD**: For `4 September 1986`, this formats the date as `1986-09-04`.
-* **Output Field Name**: Enter the name of the field to output the formatted date to.
+* **Date**：输入要格式化的日期。
+* **Format**：选择要把日期转换成的格式。可选：
+  * **Custom Format**：用 Luxon 的[特殊标记](https://moment.github.io/luxon/#/formatting?id=table-of-tokens)输入自定义格式。标记区分大小写。
+  * **MM/DD/YYYY**：对于 `4 September 1986`，格式化为 `09/04/1986`。
+  * **YYYY/MM/DD**：对于 `4 September 1986`，格式化为 `1986/09/04`。
+  * **MMMM DD YYYY**：对于 `4 September 1986`，格式化为 `September 04 1986`。
+  * **MM-DD-YYYY**：对于 `4 September 1986`，格式化为 `09-04-1986`。
+  * **YYYY-MM-DD**：对于 `4 September 1986`，格式化为 `1986-09-04`。
+* **Output Field Name**：输入输出格式化日期的字段名。
 
-### Format a Date options <a id="format-a-date-options"></a>
+### Format a Date 选项 <a id="format-a-date-options"></a>
 
-This operation includes these options:
+此操作包含以下选项：
 
-* **Include Input Fields**: If you'd like to include all of the input fields in the output, turn this option on. If turned off, only the **Output Field Name** and its contents are output.
-* **From Date Format**: If the node isn't recognizing the **Date** format correctly, enter the format for that **Date** here so the node can process it properly. Use Luxon's [special tokens](https://moment.github.io/luxon/#/formatting?id=table-of-tokens) to enter the format. Tokens are case-sensitive
-* **Use Workflow Timezone**: Whether to use the input's time zone (turned off) or the workflow's timezone (turned on).
+* **Include Input Fields**：要把所有输入字段都包含进输出，就打开此选项；关闭时只输出 **Output Field Name** 及其内容。
+* **From Date Format**：如果节点无法正确识别 **Date** 的格式，在这里输入该 **Date** 的格式，让节点能正确处理。格式用 Luxon 的[特殊标记](https://moment.github.io/luxon/#/formatting?id=table-of-tokens)书写。标记区分大小写。
+* **Use Workflow Timezone**：选择使用输入数据的时区（关闭）还是工作流时区（开启）。
 
 ## Get Current Date <a id="get-current-date"></a>
 
-Configure the node for this operation using these parameters:
+用以下参数为此操作配置节点：
 
-* **Include Current Time**: Choose whether to include the current time (turned on) or to set the time to midnight (turned off).
-* **Output Field Name**: Enter the name of the field to output the current date to.
+* **Include Current Time**：选择包含当前时间（开启）还是把时间设为午夜（关闭）。
+* **Output Field Name**：输入输出当前日期的字段名。
 
-### Get Current Date options <a id="get-current-date-options"></a>
+### Get Current Date 选项 <a id="get-current-date-options"></a>
 
-This operation includes these options:
+此操作包含以下选项：
 
-* **Include Input Fields**: If you'd like to include all of the input fields in the output, turn this option on. If turned off, only the **Output Field Name** and its contents are output.
-* **Timezone**: Set the timezone to use. If left blank, the node uses the n8n instance's timezone.
+* **Include Input Fields**：要把所有输入字段都包含进输出，就打开此选项；关闭时只输出 **Output Field Name** 及其内容。
+* **Timezone**：设置要使用的时区。留空时，节点使用 n8n 实例的时区。
 
 :::note
-**+00:00 timezone**
+**+00:00 时区**
 
-Use `GMT` for +00:00 timezone.
++00:00 时区请使用 `GMT`。
 :::
 
 ## Get Time Between Dates <a id="get-time-between-dates"></a>
 
-Configure the node for this operation using these parameters:
+用以下参数为此操作配置节点：
 
-* **Start Date**: Enter the earlier date you want to compare.
-* **End Date**: Enter the later date you want to compare.
-* **Units**: Select the units you want to calculate the time between. You can include multiple units. Choose from:
+* **Start Date**：输入要比较的较早日期。
+* **End Date**：输入要比较的较晚日期。
+* **Units**：选择计算时间间隔所用的单位，可以选多个。可选：
   * **Year**
   * **Month**
   * **Week**
@@ -123,11 +123,11 @@ Configure the node for this operation using these parameters:
   * **Minute**
   * **Second**
   * **Millisecond**
-* **Output Field Name**: Enter the name of the field to output the calculated time between to.
+* **Output Field Name**：输入输出计算所得时间间隔的字段名。
 
-### Get Time Between Dates options <a id="get-time-between-dates-options"></a>
+### Get Time Between Dates 选项 <a id="get-time-between-dates-options"></a>
 
-The Get Time Between Dates operation includes the **Include Input Fields** option as well as an **Output as ISO String** option. If you leave this option off, each unit you selected will return its own time difference calculation, for example:
+Get Time Between Dates 操作包含 **Include Input Fields** 选项和 **Output as ISO String** 选项。关闭后者时，你选择的每个单位会各自返回一个时间差计算结果，例如：
 
 ```
 timeDifference
@@ -136,29 +136,29 @@ months : 3
 days : 13
 ```
 
-If you turn on the **Output as ISO String** option, the node formats the output as a single ISO duration string, for example: `P1Y3M13D`.
+打开 **Output as ISO String** 选项后，节点会把输出格式化为单个 ISO 时长字符串，例如：`P1Y3M13D`。
 
-ISO duration format displays a format as `P<n>Y<n>M<n>DT<n>H<n>M<n>S`. `<n>` is the number for the unit after it.
+ISO 时长格式的形式为 `P<n>Y<n>M<n>DT<n>H<n>M<n>S`，`<n>` 是其后单位对应的数字。
 
-* P = period (duration). It begins all ISO duration strings.
-* Y = years
-* M = months
-* W = weeks
-* D = days
-* T = delineator between dates and times, used to avoid confusion between months and minutes
-* H = hours
-* M = minutes
-* S = seconds
+* P = 周期（时长），所有 ISO 时长字符串都以它开头。
+* Y = 年
+* M = 月
+* W = 周
+* D = 日
+* T = 日期与时间之间的分隔符，用于避免月和分钟混淆
+* H = 小时
+* M = 分钟
+* S = 秒
 
-Milliseconds don't get their own unit, but instead are decimal seconds. For example, 2.1 milliseconds is `0.0021S`.
+毫秒没有自己的单位，而是以小数秒表示。例如 2.1 毫秒写作 `0.0021S`。
 
 ## Round a Date <a id="round-a-date"></a>
 
-Configure the node for this operation using these parameters:
+用以下参数为此操作配置节点：
 
-* **Date**: Enter the date you'd like to round.
-* **Mode**: Choose whether to **Round Down** or **Round Up**.
-* **To Nearest**: Select the unit you'd like to round to. Choose from:
+* **Date**：输入要取整的日期。
+* **Mode**：选择 **Round Down** 还是 **Round Up**。
+* **To Nearest**：选择取整到的单位。可选：
   * **Year**
   * **Month**
   * **Week**
@@ -166,34 +166,33 @@ Configure the node for this operation using these parameters:
   * **Hour**
   * **Minute**
   * **Second**
-* **Output Field Name**: Enter the name of the field to output the rounded date to.
+* **Output Field Name**：输入输出取整后日期的字段名。
 
-### Round a Date options <a id="round-a-date-options"></a>
+### Round a Date 选项 <a id="round-a-date-options"></a>
 
-This operation has one option: **Include Input Fields**. If you'd like to include all of the input fields in the output, turn this option on. If turned off, only the **Output Field Name** and its contents are output.
+此操作只有一个选项：**Include Input Fields**。要把所有输入字段都包含进输出，就打开此选项；关闭时只输出 **Output Field Name** 及其内容。
 
 ## Subtract From a Date <a id="subtract-from-a-date"></a>
 
-Configure the node for this operation using these parameters:
+用以下参数为此操作配置节点：
 
-* **Date to Subtract From**: Enter the date you'd like to subtract from.
-* **Time Unit to Subtract**: Select the unit for the **Duration** amount you want to subtract.
-* **Duration**: Enter the amount of the time units you want to subtract from the **Date to Subtract From**.
-* **Output Field Name**: Enter the name of the field to output the rounded date to.
+* **Date to Subtract From**：输入要从中减去时间的日期。
+* **Time Unit to Subtract**：为要减去的 **Duration** 数量选择单位。
+* **Duration**：输入要从 **Date to Subtract From** 中减去的时间单位数量。
+* **Output Field Name**：输入输出结果日期的字段名。
 
-### Subtract From a Date options <a id="subtract-from-a-date-options"></a>
+### Subtract From a Date 选项 <a id="subtract-from-a-date-options"></a>
 
-This operation has one option: **Include Input Fields**. If you'd like to include all of the input fields in the output, turn this option on. If turned off, only the **Output Field Name** and its contents are output.
+此操作只有一个选项：**Include Input Fields**。要把所有输入字段都包含进输出，就打开此选项；关闭时只输出 **Output Field Name** 及其内容。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Date & Time integration templates](https://n8n.io/integrations/date-and-time) or [search all templates](https://n8n.io/workflows/)
+[浏览 Date & Time 节点的集成模板](https://n8n.io/integrations/date-and-time)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-The Date & Time node uses [Luxon](https://moment.github.io/luxon). You can also use Luxon in the [Code](/build/code-in-n8n/using-the-code-node/) node and [expressions](/build/work-with-data/expressions-versus-data-nodes/). Refer to [Date and time with Luxon](/build/work-with-data/handle-special-data-types/work-with-dates-and-times/) for more information.
+Date & Time 节点使用 [Luxon](https://moment.github.io/luxon)。你也可以在 [Code](/build/code-in-n8n/using-the-code-node/) 节点和[表达式](/build/work-with-data/expressions-versus-data-nodes/)中使用 Luxon。更多信息参见[用 Luxon 处理日期与时间](/build/work-with-data/handle-special-data-types/work-with-dates-and-times/)。
 
-### Supported date formats <a id="supported-date-formats"></a>
+### 支持的日期格式 <a id="supported-date-formats"></a>
 
-n8n supports all date formats [supported by Luxon](https://moment.github.io/luxon/#/formatting?id=table-of-tokens). Tokens are case-sensitive.
-
+n8n 支持 [Luxon 支持的所有日期格式](https://moment.github.io/luxon/#/formatting?id=table-of-tokens)。标记区分大小写。

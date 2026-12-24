@@ -3,51 +3,50 @@ title: "TOTP"
 ---
 
 
-Documentation for the TOTP node in n8n, a workflow automation platform. Includes guidance on usage, and links to examples.
+本文介绍 n8n（一个工作流自动化平台）中的 TOTP 节点，包含使用指引和示例链接。
 
-The TOTP node provides a way to generate a TOTP (time-based one-time password).
-
-:::note
-**Credentials**
-
-Refer to [TOTP credentials](/integrations/builtin/credentials/totp/) for guidance on setting up authentication.
-:::
-
-## Node parameters <a id="node-parameters"></a>
+TOTP 节点用于生成 TOTP（基于时间的一次性密码）。
 
 :::note
-**This node can be used as an AI tool**
+**凭据**
 
-This node can be used to enhance the capabilities of an AI agent. When used in this way, many parameters can be set automatically, or with information directed by AI - find out more in the [AI tool parameters documentation](/build/integrate-ai/ai-examples/use-ai-for-parameters/).
+身份验证的设置指引参见 [TOTP 凭据](/integrations/builtin/credentials/totp/)。
 :::
 
-Configure this node with these parameters.
+## 节点参数 <a id="node-parameters"></a>
+
+:::note
+**此节点可用作 AI 工具**
+
+此节点可用于增强 AI 智能体的能力。以这种方式使用时，许多参数可以自动设置，或根据 AI 提供的信息设置——更多信息参见 [AI 工具参数文档](/build/integrate-ai/ai-examples/use-ai-for-parameters/)。
+:::
+
+使用以下参数配置此节点。
 
 ### Credential to connect with <a id="credential-to-connect-with"></a>
 
-Select or create a [TOTP credential](/integrations/builtin/credentials/totp/) for the node to use.
+为节点选择或创建一个 [TOTP 凭据](/integrations/builtin/credentials/totp/)。
 
 ### Operation <a id="operation"></a>
 
-**Generate Secret** is the only operation currently supported.
+**Generate Secret** 是目前唯一支持的操作。
 
-## Node options <a id="node-options"></a>
+## 节点选项 <a id="node-options"></a>
 
-Use these **Options** to further configure the node.
+用以下 **Options** 进一步配置节点。
 
 ### Algorithm <a id="algorithm"></a>
 
-Select the HMAC hashing algorithm to use. Default is SHA1.
+选择要使用的 HMAC 哈希算法。默认为 SHA1。
 
 ### Digits <a id="digits"></a>
 
-Enter the number of digits in the generated code. Default is `6`.
+输入生成代码的位数。默认为 `6`。
 
 ### Period <a id="period"></a>
 
-Enter how many seconds the TOTP is valid for. Default is `30`.
+输入 TOTP 的有效秒数。默认为 `30`。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse TOTP integration templates](https://n8n.io/integrations/totp) or [search all templates](https://n8n.io/workflows/)
-
+[浏览 TOTP 节点的集成模板](https://n8n.io/integrations/totp)或[搜索全部模板](https://n8n.io/workflows/)

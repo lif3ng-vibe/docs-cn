@@ -3,93 +3,92 @@ title: "Read/Write Files from Disk"
 ---
 
 
-Documentation for the Read/Write Files from Disk node in n8n, a workflow automation platform. Includes guidance on usage, and links to examples.
+这里是 n8n（工作流自动化平台）Read/Write Files from Disk 节点的文档，包含使用指引和示例链接。
 
-Use the Read/Write Files from Disk node to read and write files from/to the machine where n8n is running.
+使用 Read/Write Files from Disk 节点在运行 n8n 的机器上读取和写入文件。
 
-The paths this node can access depend on your n8n deployment. Refer to [File locations](#file-locations) for details.
+此节点可访问的路径取决于你的 n8n 部署方式。详情参见[文件位置](#file-locations)。
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
-* [**Read File(s) From Disk**](#read-files-from-disk): Use this operation to retrieve one or more files from the computer that runs n8n.
-* [**Write File to Disk**](#write-file-to-disk): Use this operation to create a binary file on the computer that runs n8n.
+* [**Read File(s) From Disk**](#read-files-from-disk)：使用此操作从运行 n8n 的计算机上获取一个或多个文件。
+* [**Write File to Disk**](#write-file-to-disk)：使用此操作在运行 n8n 的计算机上创建二进制文件。
 
-Refer to the sections below for more information on configuring the node for each operation.
+每个操作的节点配置详情参见下文各节。
 
 ## Read File(s) From Disk <a id="read-files-from-disk"></a>
 
-Configure this operation with these parameters:
+使用以下参数配置此操作：
 
-* **File(s) Selector**: Enter the path of the file you want to read.
-  * To enter multiple files, enter a page path pattern. You can use these characters to define a path pattern:
-    * `*`: Matches any character zero or more times, excluding path separators.
-    * `**`: Matches any character zero or more times, include path separators.
-    * `?`: Matches any character except for path separators one time.
-    * `[]`: Matches any characters inside the brackets. For example, `[abc]` would match the characters `a`, `b`, or `c`, and nothing else.
+* **File(s) Selector**：输入要读取的文件路径。
+  * 要输入多个文件，请输入路径模式（path pattern）。可以使用以下字符来定义路径模式：
+    * `*`：匹配任意字符零次或多次，不含路径分隔符。
+    * `**`：匹配任意字符零次或多次，包含路径分隔符。
+    * `?`：匹配除路径分隔符外的任意字符一次。
+    * `[]`：匹配方括号内的任意字符。例如，`[abc]` 只匹配字符 `a`、`b` 或 `c`。
 
-Refer to [Picomatch's Basic globbing](https://github.com/micromatch/picomatch#basic-globbing) documentation for more information on these characters and their expected behavior.
+这些字符及其预期行为的更多信息，参见 [Picomatch 的 Basic globbing 文档](https://github.com/micromatch/picomatch#basic-globbing)。
 
-### Read File(s) From Disk options <a id="read-files-from-disk-options"></a>
+### Read File(s) From Disk 选项 <a id="read-files-from-disk-options"></a>
 
-You can also configure this operation with these **Options**:
+还可以使用这些 **Options** 配置此操作：
 
-* **File Extension**: Enter the extension for the file in the node output.
-* **File Name**: Enter the name for the file in the node output.
-* **MIME Type**: Enter the file's MIME type in the node output. Refer to [Common MIME types](https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_types/Common_types) for a list of file extensions and their MIME types.
-* **Put Output File in Field**: Enter the name of the field in the output data to contain the file.
+* **File Extension**：输入节点输出中文件的扩展名。
+* **File Name**：输入节点输出中文件的名称。
+* **MIME Type**：输入节点输出中文件的 MIME 类型。文件扩展名及其 MIME 类型列表参见 [Common MIME types](https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_types/Common_types)。
+* **Put Output File in Field**：输入输出数据中包含该文件的字段名称。
 
 ## Write File to Disk <a id="write-file-to-disk"></a>
 
-Configure this operation with these parameters:
+使用以下参数配置此操作：
 
-* **File Path and Name**: Enter the destination for the file, the file's name, and the file's extension.
-* **Input Binary Field**: Enter the name of the field in the node input data that will contain the binary file.
+* **File Path and Name**：输入文件的目标位置、文件名和文件扩展名。
+* **Input Binary Field**：输入节点输入数据中将包含二进制文件的字段名称。
 
-### Write File to Disk options <a id="write-file-to-disk-options"></a>
+### Write File to Disk 选项 <a id="write-file-to-disk-options"></a>
 
-You can also configure this operation with these **Options**:
+还可以使用这些 **Options** 配置此操作。
 
-This operation includes a single option, whether to **Append** data to an existing file instead of creating a new one (turned on) or to create a new file instead of appending to existing (turned off).
+此操作只有一个选项：是将数据 **Append**（追加）到现有文件而不是创建新文件（开启），还是创建新文件而不是追加到现有文件（关闭）。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Read/Write Files from Disk integration templates](https://n8n.io/integrations/readwrite-files-from-disk) or [search all templates](https://n8n.io/workflows/)
+[浏览 Read/Write Files from Disk 的集成模板](https://n8n.io/integrations/readwrite-files-from-disk)或[搜索全部模板](https://n8n.io/workflows/)
 
-## File locations <a id="file-locations"></a>
+## 文件位置 <a id="file-locations"></a>
 
-The paths this node can read from and write to depend on your n8n deployment.
+此节点可读写的路径取决于你的 n8n 部署方式。
 
 ### n8n Cloud <a id="n8n-cloud"></a>
 
-On n8n Cloud, the node can only access paths under `/home/node/`. Paths outside this directory (for example, `/tmp/` or `/data/`) fail with an access error.
+在 n8n Cloud 上，此节点只能访问 `/home/node/` 下的路径。此目录之外的路径（例如 `/tmp/` 或 `/data/`）会报访问错误。
 
 :::note
-**Field placeholders on Cloud**
+**Cloud 上的字段占位符**
 
-The default placeholders in the node's **File(s) Selector** and **File Path and Name** fields (such as `/home/user/Pictures/**/*.png` and `/data/example.jpg`) are examples. On Cloud, replace them with a path under `/home/node/`.
+节点 **File(s) Selector** 和 **File Path and Name** 字段中的默认占位符（例如 `/home/user/Pictures/**/*.png` 和 `/data/example.jpg`）只是示例。在 Cloud 上，请把它们替换为 `/home/node/` 下的路径。
 :::
 
 :::caution
-**Cloud filesystem is ephemeral**
+**Cloud 文件系统是临时的**
 
-Files this node writes on Cloud aren't guaranteed to persist across workflow executions, worker restarts, or instance redeploys. Don't use this node to store files you need to keep.
+无法保证此节点在 Cloud 上写入的文件能在多次工作流执行、worker 重启或实例重新部署之间持久保存。不要用此节点存储需要保留的文件。
 
-n8n reserves the `/home/node/.n8n/` directory for its internal state. Don't write your own files there.
+n8n 将 `/home/node/.n8n/` 目录保留用于其内部状态。不要把自己的文件写到这里。
 
-For persistent file handling on Cloud, use a cloud storage node such as [AWS S3](/integrations/builtin/app-nodes/n8n-nodes-base-awss3/), [Google Drive](/integrations/builtin/app-nodes/n8n-nodes-base-googledrive/), or [FTP](/integrations/builtin/core-nodes/n8n-nodes-base-ftp/).
+要在 Cloud 上持久化处理文件，请使用云存储节点，例如 [AWS S3](/integrations/builtin/app-nodes/n8n-nodes-base-awss3/)、[Google Drive](/integrations/builtin/app-nodes/n8n-nodes-base-googledrive/) 或 [FTP](/integrations/builtin/core-nodes/n8n-nodes-base-ftp/)。
 :::
 
-### Self-hosted n8n <a id="self-hosted-n8n"></a>
+### 自托管的 n8n <a id="self-hosted-n8n"></a>
 
-On self-hosted n8n, by default the node can access any path the n8n process can reach. To restrict access, set the [`N8N_RESTRICT_FILE_ACCESS_TO`](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/security/) environment variable to one or more allowed directories (semicolon-separated).
+在自托管的 n8n 上，默认情况下此节点可以访问 n8n 进程能触及的任何路径。要限制访问，请将 [`N8N_RESTRICT_FILE_ACCESS_TO`](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/security/) 环境变量设置为一个或多个允许的目录（以分号分隔）。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Starting in n8n 2.0, `N8N_RESTRICT_FILE_ACCESS_TO` defaults to `~/.n8n-files`. To allow file operations elsewhere, set the variable explicitly. Refer to [n8n 2.0 breaking changes](/changelog/v20-breaking-changes/#set-default-value-for-n8n_restrict_file_access_to) for details.
+从 n8n 2.0 起，`N8N_RESTRICT_FILE_ACCESS_TO` 默认为 `~/.n8n-files`。要在其他位置进行文件操作，请显式设置该变量。详情参见 [n8n 2.0 破坏性变更](/changelog/v20-breaking-changes/#set-default-value-for-n8n_restrict_file_access_to)。
 :::
 
-If you run n8n in Docker, paths refer to the n8n container's filesystem, not the Docker host. To make host directories available to this node, mount them as volumes into the container.
+如果你在 Docker 中运行 n8n，路径指向的是 n8n 容器的文件系统，而不是 Docker 主机。要让此节点使用主机目录，请把它们作为卷挂载到容器中。
 
-n8n recommends using absolute file paths to prevent errors.
-
+n8n 建议使用绝对文件路径以避免出错。

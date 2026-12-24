@@ -3,213 +3,212 @@ title: "Schedule Trigger"
 ---
 
 
-Learn how to use the Schedule Trigger node in n8n. Follow technical documentation to integrate Schedule Trigger node into your workflows.
+了解如何在 n8n 中使用 Schedule Trigger 节点。参考技术文档，把 Schedule Trigger 节点集成到你的工作流中。
 
-Use the Schedule Trigger node to run workflows at fixed intervals and times. This works in a similar way to the Cron software utility in Unix-like systems.
+使用 Schedule Trigger 节点按固定间隔和时间运行工作流。其工作方式与类 Unix 系统中的 Cron 软件工具类似。
 
 :::note
-**You must publish the workflow**
+**必须发布工作流**
 
-If a workflow uses the Schedule node as a trigger, make sure that you save and publish the workflow.
+如果工作流使用 Schedule 节点作为触发器，请确保保存并发布该工作流。
 :::
 
 :::note
-**Timezone settings**
+**时区设置**
 
-The node relies on the timezone setting. n8n uses either:
+节点依赖时区设置。n8n 会使用：
 
-1. The workflow timezone, if set. Refer to [Workflow settings](/build/manage-workflows/configure-workflow-settings/) for more information.
-2. The n8n instance timezone, if the workflow timezone isn't set. The default is `America/New York` for self-hosted instances. n8n Cloud tries to detect the instance owner's timezone when they sign up, falling back to GMT as the default. Self-hosted users can change the instance setting using [Environment variables](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/timezone-and-localization/). n8n Cloud instance owners can [change the instance timezone](/deploy/use-n8n-cloud/configure-cloud/set-your-timezone/) in the n8n Cloud console.
+1. 工作流时区（如果已设置）。更多信息参见[工作流设置](/build/manage-workflows/configure-workflow-settings/)。
+2. n8n 实例时区（如果未设置工作流时区）。自托管实例的默认值为 `America/New York`。n8n Cloud 会在实例所有者注册时尝试检测其时区，检测失败则回退为默认的 GMT。自托管用户可以使用[环境变量](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/timezone-and-localization/)更改实例设置。n8n Cloud 实例所有者可以在 n8n Cloud 控制台中[更改实例时区](/deploy/use-n8n-cloud/configure-cloud/set-your-timezone/)。
    :::
 
-## Node versions
+## 节点版本
 
-This page describes **node version 1.4**, the default for new **Schedule Trigger** nodes.
+本页描述的是**节点版本 1.4**，它是新建 **Schedule Trigger** 节点的默认版本。
 
-| Node version             | Status    | Available from | Change type      | Summary                                                         |
-| ------------------------ | --------- | -------------- | ---------------- | --------------------------------------------------------------- |
-| [1.4](#node-version-1.4) | Default   | n8n 2.36.0     | Added            | Adds settings for executions missed while the instance is down. |
-| [1.3](#node-version-1.3) | Supported | n8n 1.121.0    | Behavior changed | An interval out of range stops the trigger with an error.       |
-| [1.2](#node-version-1.2) | Supported | n8n 1.39.0     | Behavior changed | An empty **Trigger at Minute** counts as 0.                     |
-| [1.1](#node-version-1.1) | Supported | n8n 0.233.0    | Behavior changed | Cron expressions use standard month and weekday numbers.        |
-| [1](#node-version-1)     | Supported | n8n 0.199.0    | Initial          | First node version.                                             |
+| 节点版本                 | 状态      | 可用版本起  | 变更类型         | 摘要                                                            |
+| ------------------------ | --------- | ----------- | ---------------- | --------------------------------------------------------------- |
+| [1.4](#node-version-1.4) | Default   | n8n 2.36.0  | Added            | 新增实例停机期间错过的执行的设置。                              |
+| [1.3](#node-version-1.3) | Supported | n8n 1.121.0 | Behavior changed | 超出范围的间隔会让触发器报错停止。                              |
+| [1.2](#node-version-1.2) | Supported | n8n 1.39.0  | Behavior changed | 空的 **Trigger at Minute** 按 0 计。                            |
+| [1.1](#node-version-1.1) | Supported | n8n 0.233.0 | Behavior changed | Cron 表达式使用标准的月份和星期数字。                           |
+| [1](#node-version-1)     | Supported | n8n 0.199.0 | Initial          | 首个节点版本。                                                  |
 
-For what each status means and how to move to a newer node version, refer to [Node versions](/integrations/builtin/node-versions/).
+各状态的含义以及如何升级到更新的节点版本，参见[节点版本](/integrations/builtin/node-versions/)。
 
-### Choose a node version
+### 选择节点版本
 
-* **New workflows**: use node version 1.4.
-* **Existing workflows on node version 1 to 1.3**: to choose what happens with missed executions, add a new **Schedule Trigger** node on node version 1.4 and set the rules again. There are no **Security** or **Breaking** entries on the way.
-  * Check that each interval is in range. From node version 1.3, a value out of range stops the trigger with an error when you publish the workflow.
-  * The **Behavior changed** entries for node versions 1.1 and 1.2 don't apply from n8n 1.51.0, because all node versions run the same scheduling code. On an older n8n release, read them before you move a node version 1 workflow, because a **Custom (Cron)** month like `11` changes meaning.
+* **新工作流**：使用节点版本 1.4。
+* **使用节点版本 1 到 1.3 的现有工作流**：要选择如何处理错过的执行，请添加一个新的节点版本 1.4 的 **Schedule Trigger** 节点并重新设置规则。途中没有 **Security** 或 **Breaking** 条目。
+  * 检查每个间隔是否在范围内。从节点版本 1.3 起，发布工作流时，超出范围的值会让触发器报错停止。
+  * 节点版本 1.1 和 1.2 的 **Behavior changed** 条目自 n8n 1.51.0 起不再适用，因为所有节点版本运行的调度代码相同。在较旧的 n8n 版本上，迁移节点版本 1 的工作流之前请先阅读这些条目，因为 **Custom (Cron)** 中像 `11` 这样的月份含义会发生变化。
 
-## Node parameters <a id="node-parameters"></a>
+## 节点参数 <a id="node-parameters"></a>
 
-These parameters apply to node version 1.4.
+这些参数适用于节点版本 1.4。
 
-Add **Trigger Rules** to determine when the trigger should run.
+添加 **Trigger Rules** 来决定触发器何时运行。
 
-Use the **Trigger Interval** to select the time interval unit of measure to schedule the trigger for. All other parameters depend on the interval you select. Choose from:
+使用 **Trigger Interval** 选择调度触发器的时间间隔单位。其他所有参数都取决于你选择的间隔。可选：
 
-* [Seconds trigger interval](#seconds-trigger-interval)
-* [Minutes trigger interval](#minutes-trigger-interval)
-* [Hours trigger interval](#hours-trigger-interval)
-* [Days trigger interval](#days-trigger-interval)
-* [Weeks trigger interval](#weeks-trigger-interval)
-* [Months trigger interval](#months-trigger-interval)
-* [Custom (Cron) interval](#custom-cron-interval)
+* [Seconds 触发间隔](#seconds-trigger-interval)
+* [Minutes 触发间隔](#minutes-trigger-interval)
+* [Hours 触发间隔](#hours-trigger-interval)
+* [Days 触发间隔](#days-trigger-interval)
+* [Weeks 触发间隔](#weeks-trigger-interval)
+* [Months 触发间隔](#months-trigger-interval)
+* [Custom (Cron) 间隔](#custom-cron-interval)
 
-You can add multiple **Trigger Rules** to run the node on different schedules.
+你可以添加多个 **Trigger Rules**，让节点按不同的定时运行。
 
-Refer to the sections below for more detail on configuring each **Trigger Interval**. Refer to [Templates and examples](#templates-and-examples) for further examples.
+每个 **Trigger Interval** 的配置详情参见下文各节。更多示例参见 [模板与示例](#templates-and-examples)。
 
-From node version 1.3, the node checks each interval when you publish the workflow. If a value is out of range, the trigger stops with the error `Invalid interval`. The ranges are: seconds 1 to 59, minutes 1 to 59, hours 1 to 23, days 1 to 31, and months 1 or more.
+从节点版本 1.3 起，发布工作流时节点会检查每个间隔。如果值超出范围，触发器会报错 `Invalid interval` 并停止。范围为：秒 1 到 59，分 1 到 59，时 1 到 23，天 1 到 31，月 1 或更大。
 
 :::note
-**Default timing from n8n 2.45.0**
+**自 n8n 2.45.0 起的默认计时**
 
-Schedule Trigger nodes use the durable scheduler by default, as long as `N8N_USE_WORKFLOW_PUBLICATION_SERVICE` stays on (its default). The Seconds and Minutes trigger intervals run at uniform intervals measured from workflow publication, rather than on clock boundaries. Custom (Cron) intervals keep their timing. See [Schedule Trigger timing](/deploy/host-n8n/configure-n8n/durable-scheduler/#trigger-node-mode) for clock-aligned timing, or [Use the in-memory scheduler](/deploy/host-n8n/configure-n8n/durable-scheduler/#使用内存调度器) to switch schedulers.
+只要 `N8N_USE_WORKFLOW_PUBLICATION_SERVICE` 保持开启（其默认值），Schedule Trigger 节点就默认使用持久化调度器（durable scheduler）。Seconds 和 Minutes 触发间隔以工作流发布时间为起点按均匀间隔运行，而不是按整点边界运行。Custom (Cron) 间隔保持原有计时。要对齐整点计时，参见 [Schedule Trigger timing](/deploy/host-n8n/configure-n8n/durable-scheduler/#trigger-node-mode)；要切换调度器，参见 [使用内存调度器](/deploy/host-n8n/configure-n8n/durable-scheduler/#使用内存调度器)。
 :::
 
-### Seconds trigger interval <a id="seconds-trigger-interval"></a>
+### Seconds 触发间隔 <a id="seconds-trigger-interval"></a>
 
-* **Seconds Between Triggers**: Enter the number of seconds between each workflow trigger. For example, if you enter `30` here, the trigger will run every 30 seconds.
+* **Seconds Between Triggers**：输入每次工作流触发之间的秒数。例如，在这里输入 `30`，触发器就会每 30 秒运行一次。
 
-### Minutes trigger interval <a id="minutes-trigger-interval"></a>
+### Minutes 触发间隔 <a id="minutes-trigger-interval"></a>
 
-* **Minutes Between Triggers**: Enter the number of minutes between each workflow trigger. For example, if you enter `5` here, the trigger will run every 5 minutes.
+* **Minutes Between Triggers**：输入每次工作流触发之间的分钟数。例如，在这里输入 `5`，触发器就会每 5 分钟运行一次。
 
-### Hours trigger interval <a id="hours-trigger-interval"></a>
+### Hours 触发间隔 <a id="hours-trigger-interval"></a>
 
-* **Hours Between Triggers**: Enter the number of hours between each workflow trigger.
-* **Trigger at Minute**: Enter the minute past the hour to trigger the node when it runs, from `0` to `59`.
+* **Hours Between Triggers**：输入每次工作流触发之间的小时数。
+* **Trigger at Minute**：输入节点运行时在整点后第几分钟触发，取值 `0` 到 `59`。
 
-For example, if you enter `6` **Hours Between Triggers** and `30` **Trigger at Minute**, the node will run every six hours at 30 minutes past the hour.
+例如，输入 **Hours Between Triggers** 为 `6`、**Trigger at Minute** 为 `30`，节点就会每 6 小时在整点后 30 分钟运行一次。
 
-### Days trigger interval <a id="days-trigger-interval"></a>
+### Days 触发间隔 <a id="days-trigger-interval"></a>
 
-* **Days Between Triggers**: Enter the number of days between each workflow trigger.
-* **Trigger at Hour**: Select the hour of the day to trigger the node.
-* **Trigger at Minute**: Enter the minute past the hour to trigger the node when it runs, from `0` to `59`.
+* **Days Between Triggers**：输入每次工作流触发之间的天数。
+* **Trigger at Hour**：选择一天中触发节点的小时。
+* **Trigger at Minute**：输入节点运行时在整点后第几分钟触发，取值 `0` 到 `59`。
 
-For example, if you enter `2` **Days Between Triggers**, **9am** for **Trigger at Hour**, and `15` **Trigger at Minute**, the node will run every two days at 9:15am.
+例如，输入 **Days Between Triggers** 为 `2`、**Trigger at Hour** 为 **9am**、**Trigger at Minute** 为 `15`，节点就会每两天在上午 9:15 运行一次。
 
-### Weeks trigger interval <a id="weeks-trigger-interval"></a>
+### Weeks 触发间隔 <a id="weeks-trigger-interval"></a>
 
-* **Weeks Between Triggers**: Enter the number of weeks between each workflow trigger.
-* **Trigger on Weekdays**: Select the day(s) of the week you want to trigger the node.
-* **Trigger at Hour**: Select the hour of the day to trigger the node.
-* **Trigger at Minute**: Enter the minute past the hour to trigger the node when it runs, from `0` to `59`.
+* **Weeks Between Triggers**：输入每次工作流触发之间的周数。
+* **Trigger on Weekdays**：选择一周中要触发节点的日期。
+* **Trigger at Hour**：选择一天中触发节点的小时。
+* **Trigger at Minute**：输入节点运行时在整点后第几分钟触发，取值 `0` 到 `59`。
 
-For example, if you enter `2` **Weeks Between Triggers**, **Monday** for **Trigger on Weekdays**, **3pm** for **Trigger at Hour**, and `30` **Trigger at Minute**, the node will run every two weeks on Monday at 3:30 PM.
+例如，输入 **Weeks Between Triggers** 为 `2`、**Trigger on Weekdays** 为 **Monday**、**Trigger at Hour** 为 **3pm**、**Trigger at Minute** 为 `30`，节点就会每两周在周一 15:30 运行一次。
 
-### Months trigger interval <a id="months-trigger-interval"></a>
+### Months 触发间隔 <a id="months-trigger-interval"></a>
 
-* **Months Between Triggers**: Enter the number of months between each workflow trigger.
-* **Trigger at Day of Month**: Enter the day of the month the day should trigger at, from `1` to `31`. If a month doesn't have this day, the node won't trigger. For example, if you enter `30` here, the node won't trigger in February.
-* **Trigger at Hour**: Select the hour of the day to trigger the node.
-* **Trigger at Minute**: Enter the minute past the hour to trigger the node when it runs, from `0` to `59`.
+* **Months Between Triggers**：输入每次工作流触发之间的月数。
+* **Trigger at Day of Month**：输入每月触发节点的日期，取值 `1` 到 `31`。如果某个月没有这一天，节点就不会触发。例如，在这里输入 `30`，节点在二月就不会触发。
+* **Trigger at Hour**：选择一天中触发节点的小时。
+* **Trigger at Minute**：输入节点运行时在整点后第几分钟触发，取值 `0` 到 `59`。
 
-For example, if you enter `3` **Months Between Triggers**, `28` **Trigger at Day of Month**, **9am** for **Trigger at Hour**, and `0` **Trigger at Minute**, the node will run each quarter on the 28th day of the month at 9:00 AM.
+例如，输入 **Months Between Triggers** 为 `3`、**Trigger at Day of Month** 为 `28`、**Trigger at Hour** 为 **9am**、**Trigger at Minute** 为 `0`，节点就会每季度在当月 28 日上午 9:00 运行一次。
 
-### Custom (Cron) interval <a id="custom-cron-interval"></a>
+### Custom (Cron) 间隔 <a id="custom-cron-interval"></a>
 
-Enter a custom cron **Expression** to set the schedule for the trigger.
+输入自定义 cron **Expression** 来设置触发器的定时。
 
-To generate a Cron expression, you can use [crontab guru](https://crontab.guru). Paste the Cron expression that you generated using crontab guru in the **Expression** field in n8n.
+你可以使用 [crontab guru](https://crontab.guru) 生成 Cron 表达式。把用 crontab guru 生成的 Cron 表达式粘贴到 n8n 的 **Expression** 字段中。
 
-#### Examples <a id="examples"></a>
+#### 示例 <a id="examples"></a>
 
-| Type                | Cron Expression    | Description                                                  |
+| 类型               | Cron 表达式        | 说明                                                         |
 | ------------------- | ------------------ | ------------------------------------------------------------ |
-| Every X Seconds     | `*/10 * * * * *`   | Every 10 seconds.                                            |
-| Every X Minutes     | `*/5 * * * *`      | Every 5 minutes.                                             |
-| Hourly              | `0 * * * *`        | Every hour on the hour.                                      |
-| Daily               | `0 6 * * *`        | At 6:00 AM every day.                                        |
-| Weekly              | `0 12 * * 1`       | At noon every Monday.                                        |
-| Monthly             | `0 0 1 * *`        | At midnight on the 1st of every month.                       |
-| Every X Days        | `0 0 */3 * *`      | At midnight every 3rd day.                                   |
-| Only Weekdays       | `0 9 * * 1-5`      | At 9:00 AM Monday through Friday.                            |
-| Custom Hourly Range | `0 9-17 * * *`     | Every hour from 9:00 AM to 5:00 PM every day.                |
-| Quarterly           | `0 0 1 1,4,7,10 *` | At midnight on the 1st of January, April, July, and October. |
+| 每隔 X 秒           | `*/10 * * * * *`   | 每 10 秒一次。                                               |
+| 每隔 X 分钟         | `*/5 * * * *`      | 每 5 分钟一次。                                              |
+| 每小时              | `0 * * * *`        | 每小时整点。                                                 |
+| 每天                | `0 6 * * *`        | 每天 6:00。                                                  |
+| 每周                | `0 12 * * 1`       | 每周一中午 12 点。                                           |
+| 每月                | `0 0 1 * *`        | 每月 1 日零点。                                              |
+| 每隔 X 天           | `0 0 */3 * *`      | 每 3 天零点一次。                                            |
+| 仅工作日            | `0 9 * * 1-5`      | 周一至周五上午 9:00。                                        |
+| 自定义小时范围      | `0 9-17 * * *`     | 每天上午 9:00 到下午 5:00 之间的每个整点。                   |
+| 每季度              | `0 0 1 1,4,7,10 *` | 1 月、4 月、7 月和 10 月的 1 日零点。                        |
 
 :::caution
-**Using variables in the Cron expression**
+**在 Cron 表达式中使用变量**
 
-While variables can be used in the scheduled trigger, their values only get evaluated when the workflow is published. If you alter a variable's value in the settings after a workflow is published, the changes won't alter the cron schedule. To re-evaluate the variable, unpublish the workflow and then re-publish it.
+定时触发器中可以使用变量，但变量的值只在工作流发布时求值。发布工作流后在设置中修改变量的值，不会改变 cron 定时。要重新求值变量，请取消发布工作流，然后重新发布。
 :::
 
-#### Why there are six asterisks in the Cron expression <a id="why-there-are-six-asterisks-in-the-cron-expression"></a>
+#### 为什么 Cron 表达式中有六个星号 <a id="why-there-are-six-asterisks-in-the-cron-expression"></a>
 
-The sixth asterisk in the Cron expression represents seconds. Setting this is optional. The node will execute even if you don't set the value for seconds.
+Cron 表达式中的第六个星号表示秒。此设置是可选的。即使不设置秒的值，节点也会执行。
 
 |   (\*)   |   \*   |  \*  |      \*      |   \*  |          \*          |
 | :------: | :----: | :--: | :----------: | :---: | :------------------: |
 | (second) | minute | hour | day of month | month | day of week(Sun-Sat) |
 
-## Node options <a id="node-options"></a>
+## 节点选项 <a id="node-options"></a>
 
-The node's **Settings** tab offers options controlling what happens when an execution misses its scheduled time, for example because the instance was down. From node version 1.4:
+节点的 **Settings** 标签页提供了一些选项，用于控制执行错过计划时间时的处理方式（例如实例停机导致）。自节点版本 1.4 起：
 
-* **If Execution Is Missed**: What to do with missed executions. Choose from:
-  * **Don't Run Missed Executions** (default): Discard missed executions and resume on schedule.
-  * **Run the Most Recent Missed Execution**: Run a single catch-up execution at the most recent missed time, then resume on schedule.
-  * **Run the Most Recent Missed Execution Per Rule**: Like the previous option, but each trigger rule runs its own catch-up execution.
-* **Missed Execution Grace Period (Seconds)**: How late an execution may start before it counts as missed. Set to `0` to use the instance setting (`N8N_SCHEDULER_MISFIRE_GRACE`, 60 seconds by default). n8n raises values below the instance minimum (60 seconds with the defaults) to it, and caps values above 30 days.
+* **If Execution Is Missed**：如何处理错过的执行。可选：
+  * **Don't Run Missed Executions**（默认）：丢弃错过的执行，并按计划继续。
+  * **Run the Most Recent Missed Execution**：在最近一个错过的时间点运行一次补跑执行，然后按计划继续。
+  * **Run the Most Recent Missed Execution Per Rule**：与上一选项类似，但每条触发规则各自运行一次补跑执行。
+* **Missed Execution Grace Period (Seconds)**：执行可以晚多久开始而不算错过。设为 `0` 表示使用实例设置（`N8N_SCHEDULER_MISFIRE_GRACE`，默认 60 秒）。低于实例最小值（默认配置下为 60 秒）的值会被 n8n 提升到该最小值，超过 30 天的值会被封顶。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-These options are available from n8n 2.36, on Schedule Trigger nodes added from that version on. They take effect only when the instance runs the [durable scheduler](/deploy/host-n8n/configure-n8n/durable-scheduler/), which is on by default from n8n 2.45.0. If you set `N8N_SCHEDULER_ENABLED=false`, Schedule Trigger nodes use the in-memory scheduler, which never runs missed executions.
+这些选项自 n8n 2.36 起、在该版本及之后添加的 Schedule Trigger 节点上可用。它们只在实例运行[持久化调度器](/deploy/host-n8n/configure-n8n/durable-scheduler/)（自 n8n 2.45.0 起默认开启）时生效。如果你设置 `N8N_SCHEDULER_ENABLED=false`，Schedule Trigger 节点会使用内存调度器，后者从不运行错过的执行。
 :::
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse n8n-nodes-base.scheduletrigger integration templates](https://n8n.io/integrations/schedule-trigger) or [search all templates](https://n8n.io/workflows/).
+[浏览 n8n-nodes-base.scheduletrigger 的集成模板](https://n8n.io/integrations/schedule-trigger)或[搜索全部模板](https://n8n.io/workflows/)。
 
-## Common issues <a id="common-issues"></a>
+## 常见问题 <a id="common-issues"></a>
 
-For common questions or issues and suggested solutions, refer to [Common Issues](/integrations/builtin/core-nodes/n8n-nodes-base-scheduletrigger/common-issues/).
+常见疑问、问题及建议的解决方案参见 [常见问题](/integrations/builtin/core-nodes/n8n-nodes-base-scheduletrigger/common-issues/)。
 
-## Version history
+## 版本历史
 
-Newest node version first. Each entry lists only what changed from the previous node version. Each **Upgrade from** note says what to check in the new node when you [move to a newer node version](/integrations/builtin/node-versions/#move-to-a-newer-node-version).
+最新的节点版本在前。每个条目只列出与上一个节点版本相比的变更。每条 **Upgrade from** 说明列出了[升级到更新的节点版本](/integrations/builtin/node-versions/#move-to-a-newer-node-version)时需要在新节点中检查的内容。
 
-### Node version 1.4
+### 节点版本 1.4 <a id="node-version-1.4"></a>
 
-Available from n8n 2.36.0. Default for new nodes.
+自 n8n 2.36.0 起可用。为新建节点的默认版本。
 
-* **Added**: **If Execution Is Missed** and **Missed Execution Grace Period (Seconds)** in the **Settings** tab. They decide what happens to executions that come due while the instance is down. They work only with the durable scheduler. The default, **Don't Run Missed Executions**, matches what earlier node versions do with the durable scheduler from n8n 2.36.0.
+* **Added**：在 **Settings** 标签页新增 **If Execution Is Missed** 和 **Missed Execution Grace Period (Seconds)**。它们决定实例停机期间到期的执行如何处理。它们只在持久化调度器下生效。默认值 **Don't Run Missed Executions** 与自 n8n 2.36.0 起更早节点版本在持久化调度器下的行为一致。
 
-**Upgrade from node version 1.3**: nothing changes until you pick another option in **If Execution Is Missed**.
+**Upgrade from node version 1.3**：只要不在 **If Execution Is Missed** 中选择其他选项，行为就不会变化。
 
-### Node version 1.3
+### 节点版本 1.3 <a id="node-version-1.3"></a>
 
-Available from n8n 1.121.0.
+自 n8n 1.121.0 起可用。
 
-* **Behavior changed**: when you publish the workflow, the node checks that each interval is in range, for example 1 to 23 for **Hours Between Triggers**. A value out of range stops the trigger with the error `Invalid interval`. Earlier node versions accept the value, and the schedule doesn't run as you expect.
+* **Behavior changed**：发布工作流时，节点会检查每个间隔是否在范围内，例如 **Hours Between Triggers** 为 1 到 23。超出范围的值会让触发器报错 `Invalid interval` 并停止。更早的节点版本会接受该值，但定时不会按预期运行。
 
-**Upgrade from node version 1.2**: check that every **Trigger Rules** interval is in range before you publish the workflow.
+**Upgrade from node version 1.2**：发布工作流之前，检查每条 **Trigger Rules** 的间隔是否在范围内。
 
-### Node version 1.2
+### 节点版本 1.2 <a id="node-version-1.2"></a>
 
-Available from n8n 1.39.0.
+自 n8n 1.39.0 起可用。
 
-* **Behavior changed**: an empty **Trigger at Minute** counts as minute 0.
+* **Behavior changed**：空的 **Trigger at Minute** 按第 0 分钟计。
 
-From n8n 1.51.0, node versions 1 to 1.2 run the same scheduling code, so this difference no longer exists. In current releases (tested on n8n 3.4.5), if you clear **Trigger at Minute** in the editor, it goes back to 0 and the node runs at minute 0. If the workflow JSON sets the minute to `null`, for example in a workflow built through the API, every node version picks a fixed minute that differs per workflow.
+从 n8n 1.51.0 起，节点版本 1 到 1.2 运行相同的调度代码，因此这一差异不再存在。在当前版本（已在 n8n 3.4.5 上测试）中，如果你在编辑器中清空 **Trigger at Minute**，它会回到 0，节点在第 0 分钟运行。如果工作流 JSON 把分钟设为 `null`（例如通过 API 构建的工作流），每个节点版本都会选择一个因工作流而异的固定分钟。
 
-### Node version 1.1
+### 节点版本 1.1 <a id="node-version-1.1"></a>
 
-Available from n8n 0.233.0.
+自 n8n 0.233.0 起可用。
 
-* **Behavior changed**: in a **Custom (Cron)** expression, months use the standard numbers 1 to 12, and both 0 and 7 mean Sunday. In node version 1, the node passed the expression to a library that counted months from 0.
+* **Behavior changed**：在 **Custom (Cron)** 表达式中，月份使用标准数字 1 到 12，0 和 7 都表示周日。在节点版本 1 中，节点把表达式交给一个从 0 开始计月份的库。
 
-From n8n 1.51.0, node versions 1 to 1.2 run the same scheduling code, so this difference no longer exists. This changed existing node version 1 nodes: in n8n 1.50.0, month `11` in a node version 1 cron expression means December. From n8n 1.51.0, it means November.
+从 n8n 1.51.0 起，节点版本 1 到 1.2 运行相同的调度代码，因此这一差异不再存在。这改变了现有的节点版本 1 节点：在 n8n 1.50.0 中，节点版本 1 cron 表达式里的月份 `11` 表示 12 月；从 n8n 1.51.0 起，它表示 11 月。
 
-### Node version 1
+### 节点版本 1 <a id="node-version-1"></a>
 
-Available from n8n 0.199.0.
+自 n8n 0.199.0 起可用。
 
-* **Initial**: the first node version.
-
+* **Initial**：首个节点版本。

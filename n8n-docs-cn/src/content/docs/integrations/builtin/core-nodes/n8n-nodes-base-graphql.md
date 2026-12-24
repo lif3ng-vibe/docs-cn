@@ -3,65 +3,64 @@ title: "GraphQL"
 ---
 
 
-Documentation for the GraphQL node in n8n, a workflow automation platform. Includes guidance on usage, and links to examples.
+本文档介绍 n8n（一个工作流自动化平台）中的 GraphQL 节点，包含使用指引与示例链接。
 
-[GraphQL](https://graphql.org/) is an open-source data query and manipulation language for APIs, and a runtime for fulfilling queries with existing data. Use the GraphQL node to query a GraphQL endpoint.
+[GraphQL](https://graphql.org/) 是一种面向 API 的开源数据查询与操作语言，也是一个用现有数据完成查询的运行时。用 GraphQL 节点查询 GraphQL 端点。
 
-## Node parameters <a id="node-parameters"></a>
+## 节点参数 <a id="node-parameters"></a>
 
 :::note
-**This node can be used as an AI tool**
+**此节点可用作 AI 工具**
 
-This node can be used to enhance the capabilities of an AI agent. When used in this way, many parameters can be set automatically, or with information directed by AI - find out more in the [AI tool parameters documentation](/build/integrate-ai/ai-examples/use-ai-for-parameters/).
+此节点可用于增强 AI 智能体的能力。以这种方式使用时，许多参数可以自动设置，或根据 AI 提供的信息设置——更多信息参见 [AI 工具参数文档](/build/integrate-ai/ai-examples/use-ai-for-parameters/)。
 :::
 
 ### Authentication <a id="authentication"></a>
 
-Select the type of authentication to use. n8n recommends using **Predefined Credential Type** when it's available for the service you want to connect to. It offers an easier way to set up and manage credentials, compared to configuring generic credentials manually.
+选择要使用的身份验证类型。当你要连接的服务支持时，n8n 推荐使用 **Predefined Credential Type**。与手动配置通用凭据相比，这种方式更易于设置和管理凭据。
 
-If you select **Predefined Credential Type**, a **Credential Type** parameter appears. Select the app or service you want to use, then select an existing credential for it or create a new one. Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) for more information.
+如果选择 **Predefined Credential Type**，会出现一个 **Credential Type** 参数。选择要使用的应用或服务，然后为它选择一个已有凭据，或新建一个凭据。更多信息参见[自定义 API 操作](/integrations/builtin/custom-api-actions-for-existing-nodes/)。
 
-If you select any other authentication method except **None**, a **Credential for** parameter appears for you to select an existing or create a new authentication credential for that authentication type.
+如果选择 **None** 以外的任何其他身份验证方法，会出现一个 **Credential for** 参数，用于为该身份验证类型选择已有凭据或新建凭据。
 
 ### HTTP Request Method <a id="http-request-method"></a>
 
-Select the underlying HTTP Request method the node should use. Choose from:
+选择节点应使用的底层 HTTP Request 方法。可选：
 
 * **GET**
-* **POST**: If you select this method, you'll also need to select the **Request Format** the node should use for the query payload. Choose from:
+* **POST**：如果选择此方法，还需要选择节点构造查询载荷所用的 **Request Format**。可选：
   * **GraphQL (Raw)**
   * **JSON**
 
 ### Endpoint <a id="endpoint"></a>
 
-Enter the GraphQL Endpoint you'd like to hit.
+输入你要访问的 GraphQL 端点（Endpoint）。
 
 ### Ignore SSL Issues <a id="ignore-ssl-issues"></a>
 
-When you turn on this control, n8n ignores SSL certificate validation failure.
+开启此开关后，n8n 会忽略 SSL 证书验证失败。
 
 ### Query <a id="query"></a>
 
-Enter the GraphQL query you want to execute.
+输入你要执行的 GraphQL 查询。
 
-Refer to [Related Resources](#related-resources) for information on writing your query.
+如何编写查询，参见[相关资源](#related-resources)。
 
 ### Response Format <a id="response-format"></a>
 
-Select the format you'd like to receive query results in. Choose between:
+选择接收查询结果的格式。可选：
 
 * **JSON**
-* **String**: If you select this format, enter a **Response Data Property Name** to define the property the string is written to.
+* **String**：如果选择此格式，需要输入 **Response Data Property Name**，定义字符串写入的属性。
 
 ## Headers <a id="headers"></a>
 
-Enter any **Headers** you want to pass as part of the query as **Name** / **Value** pairs.
+以 **Name** / **Value** 键值对的形式，输入你要在查询中传递的 **Headers**。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse GraphQL integration templates](https://n8n.io/integrations/graphql) or [search all templates](https://n8n.io/workflows/)
+[浏览 GraphQL 集成模板](https://n8n.io/integrations/graphql)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-To use the GraphQL node, you need to understand GraphQL query language. GraphQL have their own [Introduction to GraphQL](https://graphql.org/learn/) tutorial.
-
+要使用 GraphQL 节点，你需要了解 GraphQL 查询语言。GraphQL 官方提供了 [GraphQL 入门](https://graphql.org/learn/)教程。

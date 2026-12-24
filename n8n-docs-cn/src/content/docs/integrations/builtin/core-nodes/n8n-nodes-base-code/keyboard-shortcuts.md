@@ -1,380 +1,379 @@
 ---
-title: "Keyboard shortcuts"
+title: "键盘快捷键"
 ---
 
 
-A list of the keyboard shortcuts, for multiple platforms, which are supported by the Code node editor.
+Code 节点编辑器支持的多平台键盘快捷键列表。
 
-The Code node editing environment supports a range of keyboard shortcuts to speed up and enhance your experience. Select the appropriate tab to see the relevant shortcuts for your operating system.
+Code 节点的编辑环境支持一系列快捷键，帮你提速并改善使用体验。选择对应的标签页，查看你的操作系统适用的快捷键。
 
-## Cursor Movement <a id="cursor-movement"></a>
+## 光标移动 <a id="cursor-movement"></a>
 
 **Windows**
 
 
-<table><thead><tr><th width="349">Action</th><th>Shortcut</th></tr></thead><tbody><tr><td>Move cursor left</td><td><kbd>← Left</kbd></td></tr><tr><td>Move cursor right</td><td><kbd>→ Right</kbd></td></tr><tr><td>Move cursor up</td><td><kbd>↑ Up</kbd></td></tr><tr><td>Move cursor down</td><td><kbd>↓ Down</kbd></td></tr><tr><td>Move cursor by word left</td><td><kbd>^ Ctrl</kbd> + <kbd>← Left</kbd></td></tr><tr><td>Move cursor by word right</td><td><kbd>^ Ctrl</kbd> + <kbd>→ Right</kbd></td></tr><tr><td>Move to line start</td><td><kbd>⤒ Home</kbd> <strong>or</strong> <kbd>^ Ctrl</kbd> + <kbd>← Left</kbd></td></tr><tr><td>Move to line end</td><td><kbd>⤓ End</kbd> <strong>or</strong> <kbd>^ Ctrl</kbd> + <kbd>→ Right</kbd></td></tr><tr><td>Move to document start</td><td><kbd>^ Ctrl</kbd> <strong>or</strong> <kbd>⤒ Home</kbd></td></tr><tr><td>Move to document end</td><td><kbd>^ Ctrl</kbd> <strong>or</strong> <kbd>⤓ End</kbd></td></tr><tr><td>Move page up</td><td><kbd>⇞ Page Up</kbd></td></tr><tr><td>Move page down</td><td><kbd>⇟ Page Down</kbd></td></tr></tbody></table>
+<table><thead><tr><th width="349">操作</th><th>快捷键</th></tr></thead><tbody><tr><td>光标左移</td><td><kbd>← Left</kbd></td></tr><tr><td>光标右移</td><td><kbd>→ Right</kbd></td></tr><tr><td>光标上移</td><td><kbd>↑ Up</kbd></td></tr><tr><td>光标下移</td><td><kbd>↓ Down</kbd></td></tr><tr><td>按词左移光标</td><td><kbd>^ Ctrl</kbd> + <kbd>← Left</kbd></td></tr><tr><td>按词右移光标</td><td><kbd>^ Ctrl</kbd> + <kbd>→ Right</kbd></td></tr><tr><td>移到行首</td><td><kbd>⤒ Home</kbd> <strong>或</strong> <kbd>^ Ctrl</kbd> + <kbd>← Left</kbd></td></tr><tr><td>移到行尾</td><td><kbd>⤓ End</kbd> <strong>或</strong> <kbd>^ Ctrl</kbd> + <kbd>→ Right</kbd></td></tr><tr><td>移到文档开头</td><td><kbd>^ Ctrl</kbd> <strong>或</strong> <kbd>⤒ Home</kbd></td></tr><tr><td>移到文档结尾</td><td><kbd>^ Ctrl</kbd> <strong>或</strong> <kbd>⤓ End</kbd></td></tr><tr><td>上翻一页</td><td><kbd>⇞ Page Up</kbd></td></tr><tr><td>下翻一页</td><td><kbd>⇟ Page Down</kbd></td></tr></tbody></table>
 
 
 **macOS**
 
 
-| Action                    | Shortcut                                                                      |
+| 操作                      | 快捷键                                                                        |
 | ------------------------- | ----------------------------------------------------------------------------- |
-| Move cursor left          | <kbd>← Left</kbd> **or** <kbd>^ Ctrl</kbd> + <kbd>B</kbd>                     |
-| Move cursor right         | <kbd>→ Right</kbd> **or** <kbd>^ Ctrl</kbd> + <kbd>F</kbd>                    |
-| Move cursor up            | <kbd>↑ Up</kbd> **or** <kbd>^ Ctrl</kbd> + <kbd>P</kbd>                       |
-| Move cursor down          | <kbd>↓ Down</kbd> **or** <kbd>^ Ctrl</kbd> + <kbd>N</kbd>                     |
-| Move cursor by word left  | <kbd>⌥ Option</kbd> + <kbd>← Left</kbd>                                       |
-| Move cursor by word right | <kbd>⌥ Option</kbd> + <kbd>→ Right</kbd>                                      |
-| Move to line start        | <kbd>⌘ Cmd</kbd> + <kbd>← Left</kbd> **or** <kbd>^ Ctrl</kbd> + <kbd>A</kbd>  |
-| Move to line end          | <kbd>⌘ Cmd</kbd> + <kbd>→ Right</kbd> **or** <kbd>^ Ctrl</kbd> + <kbd>E</kbd> |
-| Move to document start    | <kbd>⌘ Cmd</kbd> + <kbd>↑ Up</kbd>                                            |
-| Move to document end      | <kbd>⌘ Cmd</kbd> + <kbd>↓ Down</kbd>                                          |
-| Move page up              | <kbd>⇞ Page Up</kbd>                                                          |
-| Move page down            | <kbd>⇟ Page Down</kbd>                                                        |
+| 光标左移                  | <kbd>← Left</kbd> **或** <kbd>^ Ctrl</kbd> + <kbd>B</kbd>                     |
+| 光标右移                  | <kbd>→ Right</kbd> **或** <kbd>^ Ctrl</kbd> + <kbd>F</kbd>                    |
+| 光标上移                  | <kbd>↑ Up</kbd> **或** <kbd>^ Ctrl</kbd> + <kbd>P</kbd>                       |
+| 光标下移                  | <kbd>↓ Down</kbd> **或** <kbd>^ Ctrl</kbd> + <kbd>N</kbd>                     |
+| 按词左移光标              | <kbd>⌥ Option</kbd> + <kbd>← Left</kbd>                                       |
+| 按词右移光标              | <kbd>⌥ Option</kbd> + <kbd>→ Right</kbd>                                      |
+| 移到行首                  | <kbd>⌘ Cmd</kbd> + <kbd>← Left</kbd> **或** <kbd>^ Ctrl</kbd> + <kbd>A</kbd>  |
+| 移到行尾                  | <kbd>⌘ Cmd</kbd> + <kbd>→ Right</kbd> **或** <kbd>^ Ctrl</kbd> + <kbd>E</kbd> |
+| 移到文档开头              | <kbd>⌘ Cmd</kbd> + <kbd>↑ Up</kbd>                                            |
+| 移到文档结尾              | <kbd>⌘ Cmd</kbd> + <kbd>↓ Down</kbd>                                          |
+| 上翻一页                  | <kbd>⇞ Page Up</kbd>                                                          |
+| 下翻一页                  | <kbd>⇟ Page Down</kbd>                                                        |
 
 
 **Linux**
 
 
-<table><thead><tr><th width="349">Action</th><th>Shortcut</th></tr></thead><tbody><tr><td>Move cursor left</td><td><kbd>← Left</kbd></td></tr><tr><td>Move cursor right</td><td><kbd>→ Right</kbd></td></tr><tr><td>Move cursor up</td><td><kbd>↑ Up</kbd></td></tr><tr><td>Move cursor down</td><td><kbd>↓ Down</kbd></td></tr><tr><td>Move cursor by word left</td><td><kbd>^ Ctrl</kbd> + <kbd>← Left</kbd></td></tr><tr><td>Move cursor by word right</td><td><kbd>^ Ctrl</kbd> + <kbd>→ Right</kbd></td></tr><tr><td>Move to line start</td><td><kbd>⤒ Home</kbd> <strong>or</strong> <kbd>^ Ctrl</kbd> + <kbd>← Left</kbd></td></tr><tr><td>Move to line end</td><td><kbd>⤓ End</kbd> <strong>or</strong> <kbd>^ Ctrl</kbd> + <kbd>→ Right</kbd></td></tr><tr><td>Move to document start</td><td><kbd>^ Ctrl</kbd> <strong>or</strong> <kbd>⤒ Home</kbd></td></tr><tr><td>Move to document end</td><td><kbd>^ Ctrl</kbd> <strong>or</strong> <kbd>⤓ End</kbd></td></tr><tr><td>Move page up</td><td><kbd>⇞ Page Up</kbd></td></tr><tr><td>Move page down</td><td><kbd>⇟ Page Down</kbd></td></tr></tbody></table>
+<table><thead><tr><th width="349">操作</th><th>快捷键</th></tr></thead><tbody><tr><td>光标左移</td><td><kbd>← Left</kbd></td></tr><tr><td>光标右移</td><td><kbd>→ Right</kbd></td></tr><tr><td>光标上移</td><td><kbd>↑ Up</kbd></td></tr><tr><td>光标下移</td><td><kbd>↓ Down</kbd></td></tr><tr><td>按词左移光标</td><td><kbd>^ Ctrl</kbd> + <kbd>← Left</kbd></td></tr><tr><td>按词右移光标</td><td><kbd>^ Ctrl</kbd> + <kbd>→ Right</kbd></td></tr><tr><td>移到行首</td><td><kbd>⤒ Home</kbd> <strong>或</strong> <kbd>^ Ctrl</kbd> + <kbd>← Left</kbd></td></tr><tr><td>移到行尾</td><td><kbd>⤓ End</kbd> <strong>或</strong> <kbd>^ Ctrl</kbd> + <kbd>→ Right</kbd></td></tr><tr><td>移到文档开头</td><td><kbd>^ Ctrl</kbd> <strong>或</strong> <kbd>⤒ Home</kbd></td></tr><tr><td>移到文档结尾</td><td><kbd>^ Ctrl</kbd> <strong>或</strong> <kbd>⤓ End</kbd></td></tr><tr><td>上翻一页</td><td><kbd>⇞ Page Up</kbd></td></tr><tr><td>下翻一页</td><td><kbd>⇟ Page Down</kbd></td></tr></tbody></table>
 
 
-## Selection <a id="selection"></a>
+## 选择 <a id="selection"></a>
 
 **Windows**
 
 
-| Action                          | Shortcut                                               |
+| 操作                            | 快捷键                                                 |
 | ------------------------------- | ------------------------------------------------------ |
-| Selection with any movement key | <kbd>⇧ Shift</kbd> + \[Movement Key]                   |
-| Select all                      | <kbd>^ Ctrl</kbd> + <kbd>A</kbd>                       |
-| Select line                     | <kbd>^ Ctrl</kbd> + <kbd>L</kbd>                       |
-| Select next occurrence          | <kbd>^ Ctrl</kbd> + <kbd>D</kbd>                       |
-| Select all occurrences          | <kbd>⇧ Shift</kbd> + <kbd>^ Ctrl</kbd> + <kbd>L</kbd>  |
-| Go to matching bracket          | <kbd>⇧ Shift</kbd> + <kbd>^ Ctrl</kbd> + <kbd>\\</kbd> |
+| 用任意移动键选择                | <kbd>⇧ Shift</kbd> + \[Movement Key]                   |
+| 全选                            | <kbd>^ Ctrl</kbd> + <kbd>A</kbd>                       |
+| 选择整行                        | <kbd>^ Ctrl</kbd> + <kbd>L</kbd>                       |
+| 选择下一个匹配项                | <kbd>^ Ctrl</kbd> + <kbd>D</kbd>                       |
+| 选择所有匹配项                  | <kbd>⇧ Shift</kbd> + <kbd>^ Ctrl</kbd> + <kbd>L</kbd>  |
+| 跳到匹配的括号                  | <kbd>⇧ Shift</kbd> + <kbd>^ Ctrl</kbd> + <kbd>\\</kbd> |
 
 
 **macOS**
 
 
-| Action                          | Shortcut                                              |
+| 操作                            | 快捷键                                                |
 | ------------------------------- | ----------------------------------------------------- |
-| Selection with any movement key | <kbd>⇧ Shift</kbd> + \[Movement Key]                  |
-| Select all                      | <kbd>⌘ Cmd</kbd> + <kbd>A</kbd>                       |
-| Select line                     | <kbd>⌘ Cmd</kbd> + <kbd>L</kbd>                       |
-| Select next occurrence          | <kbd>⌘ Cmd</kbd> + <kbd>D</kbd>                       |
-| Go to matching bracket          | <kbd>⇧ Shift</kbd> + <kbd>⌘ Cmd</kbd> + <kbd>\\</kbd> |
+| 用任意移动键选择                | <kbd>⇧ Shift</kbd> + \[Movement Key]                  |
+| 全选                            | <kbd>⌘ Cmd</kbd> + <kbd>A</kbd>                       |
+| 选择整行                        | <kbd>⌘ Cmd</kbd> + <kbd>L</kbd>                       |
+| 选择下一个匹配项                | <kbd>⌘ Cmd</kbd> + <kbd>D</kbd>                       |
+| 跳到匹配的括号                  | <kbd>⇧ Shift</kbd> + <kbd>⌘ Cmd</kbd> + <kbd>\\</kbd> |
 
 
 **Linux**
 
 
-| Action                          | Shortcut                                               |
+| 操作                            | 快捷键                                                 |
 | ------------------------------- | ------------------------------------------------------ |
-| Selection with any movement key | <kbd>⇧ Shift</kbd> + \[Movement Key]                   |
-| Select all                      | <kbd>^ Ctrl</kbd> + <kbd>A</kbd>                       |
-| Select line                     | <kbd>^ Ctrl</kbd> + <kbd>L</kbd>                       |
-| Select next occurrence          | <kbd>^ Ctrl</kbd> + <kbd>D</kbd>                       |
-| Select all occurrences          | <kbd>⇧ Shift</kbd> + <kbd>^ Ctrl</kbd> + <kbd>L</kbd>  |
-| Go to matching bracket          | <kbd>⇧ Shift</kbd> + <kbd>^ Ctrl</kbd> + <kbd>\\</kbd> |
+| 用任意移动键选择                | <kbd>⇧ Shift</kbd> + \[Movement Key]                   |
+| 全选                            | <kbd>^ Ctrl</kbd> + <kbd>A</kbd>                       |
+| 选择整行                        | <kbd>^ Ctrl</kbd> + <kbd>L</kbd>                       |
+| 选择下一个匹配项                | <kbd>^ Ctrl</kbd> + <kbd>D</kbd>                       |
+| 选择所有匹配项                  | <kbd>⇧ Shift</kbd> + <kbd>^ Ctrl</kbd> + <kbd>L</kbd>  |
+| 跳到匹配的括号                  | <kbd>⇧ Shift</kbd> + <kbd>^ Ctrl</kbd> + <kbd>\\</kbd> |
 
 
-## Basic Operations <a id="basic-operations"></a>
+## 基本操作 <a id="basic-operations"></a>
 
 **Windows**
 
 
-| Action                    | Shortcut                                                                                      |
+| 操作                      | 快捷键                                                                                        |
 | ------------------------- | --------------------------------------------------------------------------------------------- |
-| New line with indentation | <kbd>Enter ⏎</kbd>                                                                            |
-| Undo                      | <kbd>^ Ctrl</kbd> + <kbd>Z</kbd>                                                              |
-| Redo                      | <kbd>^ Ctrl</kbd> + <kbd>Y</kbd> **or** <kbd>^ Ctrl</kbd> + <kbd>⇧ Shift</kbd> + <kbd>V</kbd> |
-| Undo selection            | <kbd>^ Ctrl</kbd> + <kbd>U</kbd>                                                              |
-| Copy                      | <kbd>^ Ctrl</kbd> + <kbd>C</kbd>                                                              |
-| Cut                       | <kbd>^ Ctrl</kbd> + <kbd>X</kbd>                                                              |
-| Paste                     | <kbd>^ Ctrl</kbd> + <kbd>V</kbd>                                                              |
+| 带缩进换行                | <kbd>Enter ⏎</kbd>                                                                            |
+| 撤销                      | <kbd>^ Ctrl</kbd> + <kbd>Z</kbd>                                                              |
+| 重做                      | <kbd>^ Ctrl</kbd> + <kbd>Y</kbd> **或** <kbd>^ Ctrl</kbd> + <kbd>⇧ Shift</kbd> + <kbd>V</kbd> |
+| 撤销选择                  | <kbd>^ Ctrl</kbd> + <kbd>U</kbd>                                                              |
+| 复制                      | <kbd>^ Ctrl</kbd> + <kbd>C</kbd>                                                              |
+| 剪切                      | <kbd>^ Ctrl</kbd> + <kbd>X</kbd>                                                              |
+| 粘贴                      | <kbd>^ Ctrl</kbd> + <kbd>V</kbd>                                                              |
 
 
 **macOS**
 
 
-| Action                    | Shortcut                                                                                    |
+| 操作                      | 快捷键                                                                                      |
 | ------------------------- | ------------------------------------------------------------------------------------------- |
-| New line with indentation | <kbd>Enter ⏎</kbd>                                                                          |
-| Undo                      | <kbd>⌘ Cmd</kbd> + <kbd>Z</kbd>                                                             |
-| Redo                      | <kbd>⌘ Cmd</kbd> + <kbd>Y</kbd> **or** <kbd>⌘ Cmd</kbd> + <kbd>⇧ Shift</kbd> + <kbd>Y</kbd> |
-| Undo selection            | <kbd>⌘ Cmd</kbd> + <kbd>U</kbd>                                                             |
-| Copy                      | <kbd>⌘ Cmd</kbd> + <kbd>C</kbd>                                                             |
-| Cut                       | <kbd>⌘ Cmd</kbd> + <kbd>X</kbd>                                                             |
-| Paste                     | <kbd>⌘ Cmd</kbd> + <kbd>V</kbd>                                                             |
+| 带缩进换行                | <kbd>Enter ⏎</kbd>                                                                          |
+| 撤销                      | <kbd>⌘ Cmd</kbd> + <kbd>Z</kbd>                                                             |
+| 重做                      | <kbd>⌘ Cmd</kbd> + <kbd>Y</kbd> **或** <kbd>⌘ Cmd</kbd> + <kbd>⇧ Shift</kbd> + <kbd>Y</kbd> |
+| 撤销选择                  | <kbd>⌘ Cmd</kbd> + <kbd>U</kbd>                                                             |
+| 复制                      | <kbd>⌘ Cmd</kbd> + <kbd>C</kbd>                                                             |
+| 剪切                      | <kbd>⌘ Cmd</kbd> + <kbd>X</kbd>                                                             |
+| 粘贴                      | <kbd>⌘ Cmd</kbd> + <kbd>V</kbd>                                                             |
 
 
 **Linux**
 
 
-| Action                    | Shortcut                                                                                      |
+| 操作                      | 快捷键                                                                                        |
 | ------------------------- | --------------------------------------------------------------------------------------------- |
-| New line with indentation | <kbd>Enter ⏎</kbd>                                                                            |
-| Undo                      | <kbd>^ Ctrl</kbd> + <kbd>Z</kbd>                                                              |
-| Redo                      | <kbd>^ Ctrl</kbd> + <kbd>Y</kbd> **or** <kbd>^ Ctrl</kbd> + <kbd>⇧ Shift</kbd> + <kbd>V</kbd> |
-| Undo selection            | <kbd>^ Ctrl</kbd> + <kbd>U</kbd>                                                              |
-| Copy                      | <kbd>^ Ctrl</kbd> + <kbd>C</kbd>                                                              |
-| Cut                       | <kbd>^ Ctrl</kbd> + <kbd>X</kbd>                                                              |
-| Paste                     | <kbd>^ Ctrl</kbd> + <kbd>V</kbd>                                                              |
+| 带缩进换行                | <kbd>Enter ⏎</kbd>                                                                            |
+| 撤销                      | <kbd>^ Ctrl</kbd> + <kbd>Z</kbd>                                                              |
+| 重做                      | <kbd>^ Ctrl</kbd> + <kbd>Y</kbd> **或** <kbd>^ Ctrl</kbd> + <kbd>⇧ Shift</kbd> + <kbd>V</kbd> |
+| 撤销选择                  | <kbd>^ Ctrl</kbd> + <kbd>U</kbd>                                                              |
+| 复制                      | <kbd>^ Ctrl</kbd> + <kbd>C</kbd>                                                              |
+| 剪切                      | <kbd>^ Ctrl</kbd> + <kbd>X</kbd>                                                              |
+| 粘贴                      | <kbd>^ Ctrl</kbd> + <kbd>V</kbd>                                                              |
 
 
-## Delete Operations <a id="delete-operations"></a>
+## 删除操作 <a id="delete-operations"></a>
 
 **Windows**
 
 
-| Action                 | Shortcut                                              |
+| 操作                   | 快捷键                                                |
 | ---------------------- | ----------------------------------------------------- |
-| Delete character left  | <kbd>⌫ Backspace</kbd>                                |
-| Delete character right | <kbd>⌦ Del</kbd>                                      |
-| Delete word left       | <kbd>^ Ctrl</kbd> + <kbd>⌫ Backspace</kbd>            |
-| Delete word right      | <kbd>^ Ctrl</kbd> + <kbd>⌦ Del</kbd>                  |
-| Delete line            | <kbd>⇧ Shift</kbd> + <kbd>^ Ctrl</kbd> + <kbd>K</kbd> |
+| 向左删除字符           | <kbd>⌫ Backspace</kbd>                                |
+| 向右删除字符           | <kbd>⌦ Del</kbd>                                      |
+| 向左删除一个词         | <kbd>^ Ctrl</kbd> + <kbd>⌫ Backspace</kbd>            |
+| 向右删除一个词         | <kbd>^ Ctrl</kbd> + <kbd>⌦ Del</kbd>                  |
+| 删除整行               | <kbd>⇧ Shift</kbd> + <kbd>^ Ctrl</kbd> + <kbd>K</kbd> |
 
 
 **macOS**
 
 
-| Action                 | Shortcut                                                                                                |
+| 操作                   | 快捷键                                                                                                  |
 | ---------------------- | ------------------------------------------------------------------------------------------------------- |
-| Delete character left  | <kbd>⌫ Backspace</kbd>                                                                                  |
-| Delete character right | <kbd>⌦ Del</kbd>                                                                                        |
-| Delete word left       | <kbd>⌥ Option</kbd> + <kbd>⌫ Backspace</kbd> **or** <kbd>^ Ctrl</kbd> + <kbd>⌘ Cmd</kbd> + <kbd>H</kbd> |
-| Delete word right      | <kbd>⌥ Option</kbd> + <kbd>⌦ Del</kbd> **or** <kbd>Fn</kbd> + <kbd>⌥ Option</kbd> + <kbd>⌦ Del</kbd>    |
-| Delete line            | <kbd>⇧ Shift</kbd> + <kbd>⌘ Cmd</kbd> + <kbd>K</kbd>                                                    |
-| Delete to line start   | <kbd>⌘ Cmd</kbd> + <kbd>⌫ Backspace</kbd>                                                               |
-| Delete to line end     | <kbd>⌘ Cmd</kbd> + <kbd>⌦ Del</kbd> **or** <kbd>^ Ctrl</kbd> + <kbd>K</kbd>                             |
+| 向左删除字符           | <kbd>⌫ Backspace</kbd>                                                                                  |
+| 向右删除字符           | <kbd>⌦ Del</kbd>                                                                                        |
+| 向左删除一个词         | <kbd>⌥ Option</kbd> + <kbd>⌫ Backspace</kbd> **或** <kbd>^ Ctrl</kbd> + <kbd>⌘ Cmd</kbd> + <kbd>H</kbd> |
+| 向右删除一个词         | <kbd>⌥ Option</kbd> + <kbd>⌦ Del</kbd> **或** <kbd>Fn</kbd> + <kbd>⌥ Option</kbd> + <kbd>⌦ Del</kbd>    |
+| 删除整行               | <kbd>⇧ Shift</kbd> + <kbd>⌘ Cmd</kbd> + <kbd>K</kbd>                                                    |
+| 删除到行首             | <kbd>⌘ Cmd</kbd> + <kbd>⌫ Backspace</kbd>                                                               |
+| 删除到行尾             | <kbd>⌘ Cmd</kbd> + <kbd>⌦ Del</kbd> **或** <kbd>^ Ctrl</kbd> + <kbd>K</kbd>                             |
 
 
 **Linux**
 
 
-| Action                 | Shortcut                                              |
+| 操作                   | 快捷键                                                |
 | ---------------------- | ----------------------------------------------------- |
-| Delete character left  | <kbd>⌫ Backspace</kbd>                                |
-| Delete character right | <kbd>⌦ Del</kbd>                                      |
-| Delete word left       | <kbd>^ Ctrl</kbd> + <kbd>⌫ Backspace</kbd>            |
-| Delete word right      | <kbd>^ Ctrl</kbd> + <kbd>⌦ Del</kbd>                  |
-| Delete line            | <kbd>⇧ Shift</kbd> + <kbd>^ Ctrl</kbd> + <kbd>K</kbd> |
+| 向左删除字符           | <kbd>⌫ Backspace</kbd>                                |
+| 向右删除字符           | <kbd>⌦ Del</kbd>                                      |
+| 向左删除一个词         | <kbd>^ Ctrl</kbd> + <kbd>⌫ Backspace</kbd>            |
+| 向右删除一个词         | <kbd>^ Ctrl</kbd> + <kbd>⌦ Del</kbd>                  |
+| 删除整行               | <kbd>⇧ Shift</kbd> + <kbd>^ Ctrl</kbd> + <kbd>K</kbd> |
 
 
-## Line Operations <a id="line-operations"></a>
+## 行操作 <a id="line-operations"></a>
 
 **Windows**
 
 
-| Action               | Shortcut                                                                   |
-| -------------------- | -------------------------------------------------------------------------- |
-| Move line up         | <kbd>⎇ Alt</kbd> + <kbd>↑ Up</kbd>                                         |
-| Move line down       | <kbd>⎇ Alt</kbd> + <kbd>↓ Down</kbd>                                       |
-| Copy line up         | <kbd>⇧ Shift</kbd> + <kbd>⎇ Alt</kbd> + <kbd>↑ Up</kbd>                    |
-| Copy line down       | <kbd>⇧ Shift</kbd> + <kbd>⎇ Alt</kbd> + <kbd>↓ Down</kbd>                  |
-| Toggle line comment  | <kbd>^ Ctrl</kbd> + <kbd>/</kbd>                                           |
-| Add line comment     | <kbd>^ Ctrl</kbd> + <kbd>K</kbd> **then** <kbd>^ Ctrl</kbd> + <kbd>C</kbd> |
-| Remove line comment  | <kbd>^ Ctrl</kbd> + <kbd>K</kbd> **then** <kbd>^ Ctrl</kbd> + <kbd>U</kbd> |
-| Toggle block comment | <kbd>⇧ Shift</kbd> + <kbd>⎇ Alt</kbd> + <kbd>A</kbd>                       |
+| 操作               | 快捷键                                                                     |
+| ------------------ | -------------------------------------------------------------------------- |
+| 上移一行           | <kbd>⎇ Alt</kbd> + <kbd>↑ Up</kbd>                                         |
+| 下移一行           | <kbd>⎇ Alt</kbd> + <kbd>↓ Down</kbd>                                       |
+| 向上复制一行       | <kbd>⇧ Shift</kbd> + <kbd>⎇ Alt</kbd> + <kbd>↑ Up</kbd>                    |
+| 向下复制一行       | <kbd>⇧ Shift</kbd> + <kbd>⎇ Alt</kbd> + <kbd>↓ Down</kbd>                  |
+| 切换行注释         | <kbd>^ Ctrl</kbd> + <kbd>/</kbd>                                           |
+| 添加行注释         | <kbd>^ Ctrl</kbd> + <kbd>K</kbd> **然后** <kbd>^ Ctrl</kbd> + <kbd>C</kbd> |
+| 移除行注释         | <kbd>^ Ctrl</kbd> + <kbd>K</kbd> **然后** <kbd>^ Ctrl</kbd> + <kbd>U</kbd> |
+| 切换块注释         | <kbd>⇧ Shift</kbd> + <kbd>⎇ Alt</kbd> + <kbd>A</kbd>                       |
 
 
 **macOS**
 
 
-| Action               | Shortcut                                                                 |
-| -------------------- | ------------------------------------------------------------------------ |
-| Move line up         | <kbd>⌥ Option</kbd> + <kbd>↑ Up</kbd>                                    |
-| Move line down       | <kbd>⌥ Option</kbd> + <kbd>↓ Down</kbd>                                  |
-| Copy line up         | <kbd>⇧ Shift</kbd> + <kbd>⌥ Option</kbd> + <kbd>↑ Up</kbd>               |
-| Copy line down       | <kbd>⇧ Shift</kbd> + <kbd>⌥ Option</kbd> + <kbd>↓ Down</kbd>             |
-| Toggle line comment  | <kbd>⌘ Cmd</kbd> + <kbd>/</kbd>                                          |
-| Add line comment     | <kbd>⌘ Cmd</kbd> + <kbd>K</kbd> **then** <kbd>⌘ Cmd</kbd> + <kbd>C</kbd> |
-| Remove line comment  | <kbd>⌘ Cmd</kbd> + <kbd>K</kbd> **then** <kbd>⌘ Cmd</kbd> + <kbd>U</kbd> |
-| Toggle block comment | <kbd>⇧ Shift</kbd> + <kbd>⌥ Option</kbd> + <kbd>A</kbd>                  |
-| Split line           | <kbd>^ Ctrl</kbd> + <kbd>O</kbd>                                         |
-| Transpose characters | <kbd>^ Ctrl</kbd> + <kbd>T</kbd>                                         |
+| 操作               | 快捷键                                                                   |
+| ------------------ | ------------------------------------------------------------------------ |
+| 上移一行           | <kbd>⌥ Option</kbd> + <kbd>↑ Up</kbd>                                    |
+| 下移一行           | <kbd>⌥ Option</kbd> + <kbd>↓ Down</kbd>                                  |
+| 向上复制一行       | <kbd>⇧ Shift</kbd> + <kbd>⌥ Option</kbd> + <kbd>↑ Up</kbd>               |
+| 向下复制一行       | <kbd>⇧ Shift</kbd> + <kbd>⌥ Option</kbd> + <kbd>↓ Down</kbd>             |
+| 切换行注释         | <kbd>⌘ Cmd</kbd> + <kbd>/</kbd>                                          |
+| 添加行注释         | <kbd>⌘ Cmd</kbd> + <kbd>K</kbd> **然后** <kbd>⌘ Cmd</kbd> + <kbd>C</kbd> |
+| 移除行注释         | <kbd>⌘ Cmd</kbd> + <kbd>K</kbd> **然后** <kbd>⌘ Cmd</kbd> + <kbd>U</kbd> |
+| 切换块注释         | <kbd>⇧ Shift</kbd> + <kbd>⌥ Option</kbd> + <kbd>A</kbd>                  |
+| 拆分行             | <kbd>^ Ctrl</kbd> + <kbd>O</kbd>                                         |
+| 交换字符           | <kbd>^ Ctrl</kbd> + <kbd>T</kbd>                                         |
 
 
 **Linux**
 
 
-| Action               | Shortcut                                                                   |
-| -------------------- | -------------------------------------------------------------------------- |
-| Move line up         | <kbd>⎇ Alt</kbd> + <kbd>↑ Up</kbd>                                         |
-| Move line down       | <kbd>⎇ Alt</kbd> + <kbd>↓ Down</kbd>                                       |
-| Copy line up         | <kbd>⇧ Shift</kbd> + <kbd>⎇ Alt</kbd> + <kbd>↑ Up</kbd>                    |
-| Copy line down       | <kbd>⇧ Shift</kbd> + <kbd>⎇ Alt</kbd> + <kbd>↓ Down</kbd>                  |
-| Toggle line comment  | <kbd>^ Ctrl</kbd> + <kbd>/</kbd>                                           |
-| Add line comment     | <kbd>^ Ctrl</kbd> + <kbd>K</kbd> **then** <kbd>^ Ctrl</kbd> + <kbd>C</kbd> |
-| Remove line comment  | <kbd>^ Ctrl</kbd> + <kbd>K</kbd> **then** <kbd>^ Ctrl</kbd> + <kbd>U</kbd> |
-| Toggle block comment | <kbd>⇧ Shift</kbd> + <kbd>⎇ Alt</kbd> + <kbd>A</kbd>                       |
+| 操作               | 快捷键                                                                     |
+| ------------------ | -------------------------------------------------------------------------- |
+| 上移一行           | <kbd>⎇ Alt</kbd> + <kbd>↑ Up</kbd>                                         |
+| 下移一行           | <kbd>⎇ Alt</kbd> + <kbd>↓ Down</kbd>                                       |
+| 向上复制一行       | <kbd>⇧ Shift</kbd> + <kbd>⎇ Alt</kbd> + <kbd>↑ Up</kbd>                    |
+| 向下复制一行       | <kbd>⇧ Shift</kbd> + <kbd>⎇ Alt</kbd> + <kbd>↓ Down</kbd>                  |
+| 切换行注释         | <kbd>^ Ctrl</kbd> + <kbd>/</kbd>                                           |
+| 添加行注释         | <kbd>^ Ctrl</kbd> + <kbd>K</kbd> **然后** <kbd>^ Ctrl</kbd> + <kbd>C</kbd> |
+| 移除行注释         | <kbd>^ Ctrl</kbd> + <kbd>K</kbd> **然后** <kbd>^ Ctrl</kbd> + <kbd>U</kbd> |
+| 切换块注释         | <kbd>⇧ Shift</kbd> + <kbd>⎇ Alt</kbd> + <kbd>A</kbd>                       |
 
 
-## Autocomplete <a id="autocomplete"></a>
+## 自动补全 <a id="autocomplete"></a>
 
 **Windows**
 
 
-| Action                      | Shortcut                                   |
+| 操作                        | 快捷键                                     |
 | --------------------------- | ------------------------------------------ |
-| Start completion            | <kbd>^ Ctrl</kbd> + <kbd>Space</kbd>       |
-| Accept completion           | <kbd>Enter ⏎</kbd> **or** <kbd>Tab ⇥</kbd> |
-| Close completion            | <kbd>⎋ Esc</kbd>                           |
-| Navigate completion options | <kbd>↑ Up</kbd> **or** <kbd>↓ Down</kbd>   |
+| 开始补全                    | <kbd>^ Ctrl</kbd> + <kbd>Space</kbd>       |
+| 接受补全                    | <kbd>Enter ⏎</kbd> **或** <kbd>Tab ⇥</kbd> |
+| 关闭补全                    | <kbd>⎋ Esc</kbd>                           |
+| 在补全选项间导航            | <kbd>↑ Up</kbd> **或** <kbd>↓ Down</kbd>   |
 
 
 **macOS**
 
 
-| Action                      | Shortcut                                   |
+| 操作                        | 快捷键                                     |
 | --------------------------- | ------------------------------------------ |
-| Start completion            | <kbd>^ Ctrl</kbd> + <kbd>Space</kbd>       |
-| Accept completion           | <kbd>Enter ⏎</kbd> **or** <kbd>Tab ⇥</kbd> |
-| Close completion            | <kbd>⎋ Esc</kbd>                           |
-| Navigate completion options | <kbd>↑ Up</kbd> **or** <kbd>↓ Down</kbd>   |
+| 开始补全                    | <kbd>^ Ctrl</kbd> + <kbd>Space</kbd>       |
+| 接受补全                    | <kbd>Enter ⏎</kbd> **或** <kbd>Tab ⇥</kbd> |
+| 关闭补全                    | <kbd>⎋ Esc</kbd>                           |
+| 在补全选项间导航            | <kbd>↑ Up</kbd> **或** <kbd>↓ Down</kbd>   |
 
 
 **Linux**
 
 
-| Action                      | Shortcut                                   |
+| 操作                        | 快捷键                                     |
 | --------------------------- | ------------------------------------------ |
-| Start completion            | <kbd>^ Ctrl</kbd> + <kbd>Space</kbd>       |
-| Accept completion           | <kbd>Enter ⏎</kbd> **or** <kbd>Tab ⇥</kbd> |
-| Close completion            | <kbd>⎋ Esc</kbd>                           |
-| Navigate completion options | <kbd>↑ Up</kbd> **or** <kbd>↓ Down</kbd>   |
+| 开始补全                    | <kbd>^ Ctrl</kbd> + <kbd>Space</kbd>       |
+| 接受补全                    | <kbd>Enter ⏎</kbd> **或** <kbd>Tab ⇥</kbd> |
+| 关闭补全                    | <kbd>⎋ Esc</kbd>                           |
+| 在补全选项间导航            | <kbd>↑ Up</kbd> **或** <kbd>↓ Down</kbd>   |
 
 
-## Indentation <a id="indentation"></a>
+## 缩进 <a id="indentation"></a>
 
 **Windows**
 
 
-| Action       | Shortcut                                                                       |
-| ------------ | ------------------------------------------------------------------------------ |
-| Indent more  | <kbd>Tab ⇥</kbd> **or** <kbd>^ Ctrl</kbd> + <kbd>]</kbd>                       |
-| Indent less  | <kbd>⇧ Shift</kbd> + <kbd>Tab ⇥</kbd> **or** <kbd>^ Ctrl</kbd> + <kbd>\[</kbd> |
+| 操作       | 快捷键                                                                         |
+| ---------- | ------------------------------------------------------------------------------ |
+| 增加缩进   | <kbd>Tab ⇥</kbd> **或** <kbd>^ Ctrl</kbd> + <kbd>]</kbd>                       |
+| 减少缩进   | <kbd>⇧ Shift</kbd> + <kbd>Tab ⇥</kbd> **或** <kbd>^ Ctrl</kbd> + <kbd>\[</kbd> |
 
 
 **macOS**
 
 
-| Action       | Shortcut                         |
-| ------------ | -------------------------------- |
-| Indent more  | <kbd>⌘ Cmd</kbd> + <kbd>]</kbd>  |
-| Indent less  | <kbd>⌘ Cmd</kbd> + <kbd>\[</kbd> |
+| 操作       | 快捷键                           |
+| ---------- | -------------------------------- |
+| 增加缩进   | <kbd>⌘ Cmd</kbd> + <kbd>]</kbd>  |
+| 减少缩进   | <kbd>⌘ Cmd</kbd> + <kbd>\[</kbd> |
 
 
 **Linux**
 
 
-| Action        | Shortcut                                                                       |
-| ------------- | ------------------------------------------------------------------------------ |
-| Indent more   | <kbd>Tab ⇥</kbd> **or** <kbd>^ Ctrl</kbd> + <kbd>]</kbd>                       |
-| Indent less   | <kbd>⇧ Shift</kbd> + <kbd>Tab ⇥</kbd> **or** <kbd>^ Ctrl</kbd> + <kbd>\[</kbd> |
+| 操作       | 快捷键                                                                         |
+| ---------- | ------------------------------------------------------------------------------ |
+| 增加缩进   | <kbd>Tab ⇥</kbd> **或** <kbd>^ Ctrl</kbd> + <kbd>]</kbd>                       |
+| 减少缩进   | <kbd>⇧ Shift</kbd> + <kbd>Tab ⇥</kbd> **或** <kbd>^ Ctrl</kbd> + <kbd>\[</kbd> |
 
 
-## Code Folding <a id="code-folding"></a>
+## 代码折叠 <a id="code-folding"></a>
 
 **Windows**
 
 
-| Action       | Shortcut                                                                   |
-| ------------ | -------------------------------------------------------------------------- |
-| Fold code    | <kbd>^ Ctrl</kbd> + <kbd>⇧ Shift</kbd> + <kbd>\[</kbd>                     |
-| Unfold code  | <kbd>^ Ctrl</kbd> + <kbd>⇧ Shift</kbd> + <kbd>]</kbd>                      |
-| Fold all     | <kbd>^ Ctrl</kbd> + <kbd>K</kbd> **then** <kbd>^ Ctrl</kbd> + <kbd>0</kbd> |
-| Unfold all   | <kbd>^ Ctrl</kbd> + <kbd>K</kbd> **then** <kbd>^ Ctrl</kbd> + <kbd>J</kbd> |
+| 操作       | 快捷键                                                                     |
+| ---------- | -------------------------------------------------------------------------- |
+| 折叠代码   | <kbd>^ Ctrl</kbd> + <kbd>⇧ Shift</kbd> + <kbd>\[</kbd>                     |
+| 展开代码   | <kbd>^ Ctrl</kbd> + <kbd>⇧ Shift</kbd> + <kbd>]</kbd>                      |
+| 折叠全部   | <kbd>^ Ctrl</kbd> + <kbd>K</kbd> **然后** <kbd>^ Ctrl</kbd> + <kbd>0</kbd> |
+| 展开全部   | <kbd>^ Ctrl</kbd> + <kbd>K</kbd> **然后** <kbd>^ Ctrl</kbd> + <kbd>J</kbd> |
 
 
 **macOS**
 
 
-| Action       | Shortcut                                                                 |
-| ------------ | ------------------------------------------------------------------------ |
-| Fold code    | <kbd>⌘ Cmd</kbd> + <kbd>⌥ Option</kbd> + <kbd>\[</kbd>                   |
-| Unfold code  | <kbd>⌘ Cmd</kbd> + <kbd>⌥ Option</kbd> + <kbd>]</kbd>                    |
-| Fold all     | <kbd>⌘ Cmd</kbd> + <kbd>K</kbd> **then** <kbd>⌘ Cmd</kbd> + <kbd>0</kbd> |
-| Unfold all   | <kbd>⌘ Cmd</kbd> + <kbd>K</kbd> **then** <kbd>⌘ Cmd</kbd> + <kbd>J</kbd> |
+| 操作       | 快捷键                                                                   |
+| ---------- | ------------------------------------------------------------------------ |
+| 折叠代码   | <kbd>⌘ Cmd</kbd> + <kbd>⌥ Option</kbd> + <kbd>\[</kbd>                   |
+| 展开代码   | <kbd>⌘ Cmd</kbd> + <kbd>⌥ Option</kbd> + <kbd>]</kbd>                    |
+| 折叠全部   | <kbd>⌘ Cmd</kbd> + <kbd>K</kbd> **然后** <kbd>⌘ Cmd</kbd> + <kbd>0</kbd> |
+| 展开全部   | <kbd>⌘ Cmd</kbd> + <kbd>K</kbd> **然后** <kbd>⌘ Cmd</kbd> + <kbd>J</kbd> |
 
 
 **Linux**
 
 
-| Action        | Shortcut                                                                   |
-| ------------- | -------------------------------------------------------------------------- |
-| Fold code     | <kbd>^ Ctrl</kbd> + <kbd>⇧ Shift</kbd> + <kbd>\[</kbd>                     |
-| Unfold code   | <kbd>^ Ctrl</kbd> + <kbd>⇧ Shift</kbd> + <kbd>]</kbd>                      |
-| Fold all      | <kbd>^ Ctrl</kbd> + <kbd>K</kbd> **then** <kbd>^ Ctrl</kbd> + <kbd>0</kbd> |
-| Unfold all    | <kbd>^ Ctrl</kbd> + <kbd>K</kbd> **then** <kbd>^ Ctrl</kbd> + <kbd>J</kbd> |
+| 操作       | 快捷键                                                                     |
+| ---------- | -------------------------------------------------------------------------- |
+| 折叠代码   | <kbd>^ Ctrl</kbd> + <kbd>⇧ Shift</kbd> + <kbd>\[</kbd>                     |
+| 展开代码   | <kbd>^ Ctrl</kbd> + <kbd>⇧ Shift</kbd> + <kbd>]</kbd>                      |
+| 折叠全部   | <kbd>^ Ctrl</kbd> + <kbd>K</kbd> **然后** <kbd>^ Ctrl</kbd> + <kbd>0</kbd> |
+| 展开全部   | <kbd>^ Ctrl</kbd> + <kbd>K</kbd> **然后** <kbd>^ Ctrl</kbd> + <kbd>J</kbd> |
 
 
-## Multi-cursor <a id="multi-cursor"></a>
+## 多光标 <a id="multi-cursor"></a>
 
 **Windows**
 
 
-| Action                       | Shortcut                                                 |
+| 操作                         | 快捷键                                                   |
 | ---------------------------- | -------------------------------------------------------- |
-| Add cursor at click position | <kbd>⎇ Alt</kbd> + <kbd>Left Button</kbd>                |
-| Add cursor above             | <kbd>^ Ctrl</kbd> + <kbd>⎇ Alt</kbd> + <kbd>↑ Up</kbd>   |
-| Add cursor below             | <kbd>^ Ctrl</kbd> + <kbd>⎇ Alt</kbd> + <kbd>↓ Down</kbd> |
-| Add cursors to line ends     | <kbd>⇧ Shift</kbd> + <kbd>⎇ Alt</kbd> + <kbd>I</kbd>     |
-| Clear multiple cursors       | <kbd>⎋ Esc</kbd>                                         |
+| 在点击位置添加光标           | <kbd>⎇ Alt</kbd> + <kbd>Left Button</kbd>                |
+| 在上方添加光标               | <kbd>^ Ctrl</kbd> + <kbd>⎇ Alt</kbd> + <kbd>↑ Up</kbd>   |
+| 在下方添加光标               | <kbd>^ Ctrl</kbd> + <kbd>⎇ Alt</kbd> + <kbd>↓ Down</kbd> |
+| 在每行行尾添加光标           | <kbd>⇧ Shift</kbd> + <kbd>⎇ Alt</kbd> + <kbd>I</kbd>     |
+| 清除多光标                   | <kbd>⎋ Esc</kbd>                                         |
 
 
 **macOS**
 
 
-| Action                       | Shortcut                                                    |
+| 操作                         | 快捷键                                                      |
 | ---------------------------- | ----------------------------------------------------------- |
-| Add cursor at click position | <kbd>⌥ Option</kbd> + <kbd>Left Button</kbd>                |
-| Add cursor above             | <kbd>^ Ctrl</kbd> + <kbd>⌥ Option</kbd> + <kbd>↑ Up</kbd>   |
-| Add cursor below             | <kbd>^ Ctrl</kbd> + <kbd>⌥ Option</kbd> + <kbd>↓ Down</kbd> |
-| Add cursors to line ends     | <kbd>⇧ Shift</kbd> + <kbd>⌥ Option</kbd> + <kbd>I</kbd>     |
-| Clear multiple cursors       | <kbd>⎋ Esc</kbd>                                            |
+| 在点击位置添加光标           | <kbd>⌥ Option</kbd> + <kbd>Left Button</kbd>                |
+| 在上方添加光标               | <kbd>^ Ctrl</kbd> + <kbd>⌥ Option</kbd> + <kbd>↑ Up</kbd>   |
+| 在下方添加光标               | <kbd>^ Ctrl</kbd> + <kbd>⌥ Option</kbd> + <kbd>↓ Down</kbd> |
+| 在每行行尾添加光标           | <kbd>⇧ Shift</kbd> + <kbd>⌥ Option</kbd> + <kbd>I</kbd>     |
+| 清除多光标                   | <kbd>⎋ Esc</kbd>                                            |
 
 
 **Linux**
 
 
-| Action                       | Shortcut                                                 |
+| 操作                         | 快捷键                                                   |
 | ---------------------------- | -------------------------------------------------------- |
-| Add cursor at click position | <kbd>⎇ Alt</kbd> + <kbd>Left Button</kbd>                |
-| Add cursor above             | <kbd>^ Ctrl</kbd> + <kbd>⎇ Alt</kbd> + <kbd>↑ Up</kbd>   |
-| Add cursor below             | <kbd>^ Ctrl</kbd> + <kbd>⎇ Alt</kbd> + <kbd>↓ Down</kbd> |
-| Add cursors to line ends     | <kbd>⇧ Shift</kbd> + <kbd>⎇ Alt</kbd> + <kbd>I</kbd>     |
-| Clear multiple cursors       | <kbd>⎋ Esc</kbd>                                         |
+| 在点击位置添加光标           | <kbd>⎇ Alt</kbd> + <kbd>Left Button</kbd>                |
+| 在上方添加光标               | <kbd>^ Ctrl</kbd> + <kbd>⎇ Alt</kbd> + <kbd>↑ Up</kbd>   |
+| 在下方添加光标               | <kbd>^ Ctrl</kbd> + <kbd>⎇ Alt</kbd> + <kbd>↓ Down</kbd> |
+| 在每行行尾添加光标           | <kbd>⇧ Shift</kbd> + <kbd>⎇ Alt</kbd> + <kbd>I</kbd>     |
+| 清除多光标                   | <kbd>⎋ Esc</kbd>                                         |
 
 
-## Formatting <a id="formatting"></a>
+## 格式化 <a id="formatting"></a>
 
 **Windows**
 
 
-| Action          | Shortcut                                             |
-| --------------- | ---------------------------------------------------- |
-| Format document | <kbd>⇧ Shift</kbd> + <kbd>⎇ Alt</kbd> + <kbd>F</kbd> |
+| 操作           | 快捷键                                               |
+| -------------- | ---------------------------------------------------- |
+| 格式化文档     | <kbd>⇧ Shift</kbd> + <kbd>⎇ Alt</kbd> + <kbd>F</kbd> |
 
 
 **macOS**
 
 
-| Action          | Shortcut                                             |
-| --------------- | ---------------------------------------------------- |
-| Format document | <kbd>⇧ Shift</kbd> + <kbd>⌘ Cmd</kbd> + <kbd>F</kbd> |
+| 操作           | 快捷键                                               |
+| -------------- | ---------------------------------------------------- |
+| 格式化文档     | <kbd>⇧ Shift</kbd> + <kbd>⌘ Cmd</kbd> + <kbd>F</kbd> |
 
 
 **Linux**
 
 
-| Action          | Shortcut                                              |
-| --------------- | ----------------------------------------------------- |
-| Format document | <kbd>^ Ctrl</kbd> + <kbd>⇧ Shift</kbd> + <kbd>I</kbd> |
+| 操作           | 快捷键                                                |
+| -------------- | ----------------------------------------------------- |
+| 格式化文档     | <kbd>^ Ctrl</kbd> + <kbd>⇧ Shift</kbd> + <kbd>I</kbd> |
 
 
-## Search & Navigation <a id="search-and-navigation"></a>
-
+## 搜索与导航 <a id="search-and-navigation"></a>

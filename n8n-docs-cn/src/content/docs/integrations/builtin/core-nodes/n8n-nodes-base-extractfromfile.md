@@ -3,31 +3,31 @@ title: "Extract From File"
 ---
 
 
-Documentation for the Extract From File node in n8n, a workflow automation platform. Includes guidance on usage, and links to examples.
+本文档介绍 n8n（一个工作流自动化平台）中的 Extract From File 节点，包含使用指引与示例链接。
 
-A common pattern in n8n workflows is to receive a file, either from an [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) (for files you are fetching from a website), a [Webhook Node](/integrations/builtin/core-nodes/n8n-nodes-base-webhook/) (for files which are sent to your workflow from elsewhere), or from a local source. Data obtained in this way is often in a binary format, for example a spreadsheet or PDF.
+n8n 工作流中的一个常见模式是接收文件，文件可能来自 [HTTP Request 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)（从网站获取的文件）、[Webhook 节点](/integrations/builtin/core-nodes/n8n-nodes-base-webhook/)（从别处发送到你工作流的文件），或来自本地来源。以这种方式获得的数据通常是二进制格式，例如电子表格或 PDF。
 
-The Extract From File node extracts data from a binary format file and converts it to JSON, which can then be easily manipulated by the rest of your workflow. For converting JSON back into a binary file type, please see the [Convert to File](/integrations/builtin/core-nodes/n8n-nodes-base-converttofile/) node.
+Extract From File 节点从二进制格式文件中提取数据，并转换为 JSON，之后工作流的其余部分就能轻松处理这些数据。要把 JSON 转回二进制文件类型，请参见 [Convert to File](/integrations/builtin/core-nodes/n8n-nodes-base-converttofile/) 节点。
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
-Use the **Operations** drop-down to select the format of the source file to extract data from.
+用 **Operations** 下拉框选择要从中提取数据的源文件格式。
 
-* **Extract From CSV**: The "Comma Separated Values" file type is commonly used for tabulated data.
-* **Extract From HTML**: Extract fields from standard web page HTML format files.
-* **Extract From JSON**: Extract JSON data from a binary file.
-* **Extract From ICS**: Extract fields from iCalendar format files.
-* **Extract From ODS**: Extract fields from ODS spreadsheet files.
-* **Extract From PDF**: Extract fields from Portable Document Format files.
-* **Extract From RTF**: Extract fields from Rich Text Format files.
-* **Extract From Text File**: Extract fields from a standard text file format.
-* **Extract From XLS**: Extract fields from a Microsoft Excel file (older format).
-* **Extract From XLSX**: Extract fields from a Microsoft Excel file.
-* **Move File to Base64 String**: Converts binary data to a text-friendly [base64](https://datatracker.ietf.org/doc/html/rfc4648#section-4) format.
+* **Extract From CSV**："逗号分隔值"（Comma Separated Values）文件类型，常用于表格数据。
+* **Extract From HTML**：从标准网页 HTML 格式文件中提取字段。
+* **Extract From JSON**：从二进制文件中提取 JSON 数据。
+* **Extract From ICS**：从 iCalendar 格式文件中提取字段。
+* **Extract From ODS**：从 ODS 电子表格文件中提取字段。
+* **Extract From PDF**：从便携文档格式（PDF）文件中提取字段。
+* **Extract From RTF**：从富文本格式（Rich Text Format）文件中提取字段。
+* **Extract From Text File**：从标准文本文件格式中提取字段。
+* **Extract From XLS**：从 Microsoft Excel 文件（旧格式）中提取字段。
+* **Extract From XLSX**：从 Microsoft Excel 文件中提取字段。
+* **Move File to Base64 String**：把二进制数据转换为对文本友好的 [base64](https://datatracker.ietf.org/doc/html/rfc4648#section-4) 格式。
 
-## Example workflow <a id="example-workflow"></a>
+## 示例工作流 <a id="example-workflow"></a>
 
-In this example, a Webhook node is used to trigger the workflow. When a CSV file is sent to the webhook address, the file data is output and received by the Extract From File node.
+在此示例中，工作流由 Webhook 节点触发。当 CSV 文件发送到 webhook 地址时，文件数据被输出，并由 Extract From File 节点接收。
 
 **可导入的工作流模板**：[在 n8n 模板库查看](https://raw.githubusercontent.com/n8n-io/n8n-docs/refs/heads/main/docs/_workflows/integrations/builtin/core-nodes/n8n-nodes-base.extractfromfile/webhook-example.json)，或复制下方 JSON 后在 n8n 画布粘贴导入：
 
@@ -97,7 +97,7 @@ In this example, a Webhook node is used to trigger the workflow. When a CSV file
 ```
 
 
-Set to operate as 'Extract from CSV', the node then outputs the data as a series of JSON 'row' objects:
+把节点设为 'Extract from CSV' 操作后，节点会把数据输出为一系列 JSON 的 'row' 对象：
 
 ```
 {
@@ -111,54 +111,53 @@ Set to operate as 'Extract from CSV', the node then outputs the data as a series
 ```
 
 :::note
-**Receiving files with a webhook**
+**通过 webhook 接收文件**
 
-Select the Webhook Node's **Add Options** button and select **Raw body**, then enable that setting to get the node to output the binary file that the subsequent node is expecting.
+选择 Webhook 节点的 **Add Options** 按钮，选择 **Raw body** 并启用该设置，让节点输出后续节点期望的二进制文件。
 :::
 
-## Node parameters <a id="node-parameters"></a>
+## 节点参数 <a id="node-parameters"></a>
 
 ### Input Binary Field <a id="input-binary-field"></a>
 
-Enter the name of the field from the node input data that contains the binary file. The default is 'data'.
+输入节点输入数据中包含二进制文件的字段名称。默认值为 'data'。
 
 ### Destination Output Field <a id="destination-output-field"></a>
 
-Enter the name of the field in the node output that will contain the extracted data.
+输入节点输出中包含提取数据的字段名称。
 
-This parameter is only available for these operations:
+此参数仅对以下操作可用：
 
 * Extract From JSON
 * Extract From ICS
 * Extract From Text File
 * Move File to Base64 String
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Extract From File integration templates](https://n8n.io/integrations/extract-from-file) or [search all templates](https://n8n.io/workflows/)
+[浏览 Extract From File 集成模板](https://n8n.io/integrations/extract-from-file)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Troubleshoot CSV import issues
+## 排查 CSV 导入问题
 
-The CSV parser is strict. It reads the first row to learn how many columns the file has, then requires every following row to have exactly that many fields. Two of the most common failures are silent, so check the output rather than the workflow status.
+CSV 解析器很严格。它会先读取第一行，得知文件有多少列，然后要求之后的每一行都恰好有这么多字段。最常见的两类失败是静默发生的，所以要检查输出，而不是只看工作流状态。
 
 ### "Invalid Record Length: expect 7, got 8 on line 12"
 
-The line in the message has more (or fewer) fields than the first row. In practice the extra field is almost always a delimiter inside a text value that wasn't quoted: an unquoted `Acme, Inc.` in a company column splits into two fields. The rows around it still parse, so the error names the first row that happened to contain one.
+消息中的那一行比第一行拥有更多（或更少）字段。实际上，多余的字段几乎总是文本值中未被加引号的分隔符：公司列中未加引号的 `Acme, Inc.` 会拆成两个字段。它周围的行仍能正常解析，所以报错只会指出恰好含有该问题的第一行。
 
-Fix it in the export by quoting any field that can contain the delimiter, doubling any quote mark inside the value:
+在导出环节修复它：给任何可能包含分隔符的字段加上引号，并把值内部的引号字符双写：
 
 ```
 company,email
 "Acme, Inc.",buyer@example.com
 ```
 
-A value containing a line break needs the same treatment. If the source system can't quote properly, clean the file before the node runs. Normalizing rows in a [Code node](/integrations/builtin/core-nodes/n8n-nodes-base-code/) is more reliable than loosening the parse: a row that silently shifts by one column writes the wrong value into the wrong field.
+包含换行符的值也需要同样处理。如果源系统无法正确加引号，请在节点运行前清理文件。在 [Code 节点](/integrations/builtin/core-nodes/n8n-nodes-base-code/)中规范化行，比放宽解析更可靠：某行悄悄偏移一列，就会把错误的值写进错误的字段。
 
-### Rows come out as a single column, with no error
+### 行被合并为单列，且没有报错
 
-This is a delimiter mismatch: a semicolon- or tab-separated export parsed as comma-separated. Nothing fails. Each line becomes one field, so the output has a single key and the next node's expressions stop matching. Open the file in a text editor and confirm which character actually separates the values before changing anything in the workflow.
+这是分隔符不匹配：以分号或制表符分隔的导出文件被当作逗号分隔来解析。没有任何失败。每一行都变成一个字段，因此输出只有一个键，下一个节点的表达式不再匹配。在改动工作流之前，先用文本编辑器打开文件，确认实际分隔值的是哪个字符。
 
-### Rows merge together, or the data stops partway through
+### 多行合并在一起，或数据中途停止
 
-An unbalanced quote mark: an odd number of `"` characters makes the parser treat everything after it as one long quoted value. As a result, several rows arrive as one item and the following rows look missing. The file usually got there through a manual edit or a hand-rolled export. Scan for a quote mark that has no matching closing quote. Check across line breaks too, because a field that legitimately spans several lines opens its quote on one line and closes it on another.
-
+引号不配对：`"` 字符数量为奇数时，解析器会把它之后的所有内容当成一个超长的带引号值。结果是多行数据合并成一条条目，而后面的行看起来凭空消失。这种情况通常源于手动编辑或手写的导出逻辑。逐个检查有没有缺少配对闭合引号的引号字符。跨行也要检查：合法跨越多行的字段，会在某一行打开引号，到另一行才闭合。

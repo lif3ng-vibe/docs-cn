@@ -3,83 +3,82 @@ title: "RSS Feed Trigger"
 ---
 
 
-Learn how to use the RSS Feed Trigger node in n8n. Follow technical documentation to integrate RSS Feed Trigger node into your workflows.
+了解如何在 n8n 中使用 RSS Feed Trigger 节点。参考技术文档，把 RSS Feed Trigger 节点集成到你的工作流中。
 
-The RSS Feed Trigger node allows you to start an n8n workflow when a new RSS feed item has been published.
+RSS Feed Trigger 节点让你在发布新的 RSS 源条目时启动 n8n 工作流。
 
-On this page, you'll find a list of operations the RSS Feed Trigger node supports, and links to more resources.
+本页列出 RSS Feed Trigger 节点支持的操作，并提供更多资源的链接。
 
-## Node parameters <a id="node-parameters"></a>
+## 节点参数 <a id="node-parameters"></a>
 
-* **Poll Times**: Select a poll **Mode** to set how often to trigger the poll. Your **Mode** selection will add or remove relevant fields. Refer to the sections below to configure the parameters for each mode type.
-* **Feed URL**: Enter the URL of the RSS feed to poll.
+* **Poll Times**：选择轮询 **Mode** 来设置触发轮询的频率。你选择的 **Mode** 会增删相关字段。每种模式的参数配置参见下文各节。
+* **Feed URL**：输入要轮询的 RSS 源的 URL。
 
-#### Every Hour mode <a id="every-hour-mode"></a>
+#### Every Hour 模式 <a id="every-hour-mode"></a>
 
-Enter the **Minute** of the hour to trigger the poll, from `0` to `59`.
+输入触发轮询的小时内分钟数 **Minute**，取值 `0` 到 `59`。
 
-#### Every Day mode <a id="every-day-mode"></a>
+#### Every Day 模式 <a id="every-day-mode"></a>
 
-* Enter the **Hour** of the day to trigger the poll in 24-hour format, from `0` to `23`.
-* Enter the **Minute** of the hour to trigger the poll, from `0` to `59`.
+* 以 24 小时制输入触发轮询的一天中的小时数 **Hour**，取值 `0` 到 `23`。
+* 输入触发轮询的小时内分钟数 **Minute**，取值 `0` 到 `59`。
 
-#### Every Week mode <a id="every-week-mode"></a>
+#### Every Week 模式 <a id="every-week-mode"></a>
 
-* Enter the **Hour** of the day to trigger the poll in 24-hour format, from `0` to `23`.
-* Enter the **Minute** of the hour to trigger the poll, from `0` to `59`.
-* Select the **Weekday** to trigger the poll.
+* 以 24 小时制输入触发轮询的一天中的小时数 **Hour**，取值 `0` 到 `23`。
+* 输入触发轮询的小时内分钟数 **Minute**，取值 `0` 到 `59`。
+* 选择触发轮询的 **Weekday**。
 
-#### Every Month mode <a id="every-month-mode"></a>
+#### Every Month 模式 <a id="every-month-mode"></a>
 
-* Enter the **Hour** of the day to trigger the poll in 24-hour format, from `0` to `23`.
-* Enter the **Minute** of the hour to trigger the poll, from `0` to `59`.
-* Enter the **Day of the Month** to trigger the poll, from `0` to `31`.
+* 以 24 小时制输入触发轮询的一天中的小时数 **Hour**，取值 `0` 到 `23`。
+* 输入触发轮询的小时内分钟数 **Minute**，取值 `0` 到 `59`。
+* 输入触发轮询的月中日期 **Day of the Month**，取值 `0` 到 `31`。
 
-#### Every X mode <a id="every-x-mode"></a>
+#### Every X 模式 <a id="every-x-mode"></a>
 
-* Enter the **Value** of measurement for how often to trigger the poll in either minutes or hours.
-* Select the **Unit** for the value. Supported units are **Minutes** and **Hours**.
+* 输入触发轮询频率的度量 **Value**，以分钟或小时为单位。
+* 为该值选择 **Unit**。支持的单位有 **Minutes** 和 **Hours**。
 
-#### Custom mode <a id="custom-mode"></a>
+#### Custom 模式 <a id="custom-mode"></a>
 
-Enter a custom **Cron Expression** to trigger the poll. Use these values and ranges:
+输入自定义 **Cron Expression** 来触发轮询。使用以下值和范围：
 
-* Seconds: `0` - `59`
-* Minutes: `0` - `59`
-* Hours: `0` - `23`
-* Day of Month: `1` - `31`
-* Months: `0` - `11` (Jan - Dec)
-* Day of Week: `0` - `6` (Sun - Sat)
+* 秒：`0` - `59`
+* 分：`0` - `59`
+* 时：`0` - `23`
+* 月中日期：`1` - `31`
+* 月：`0` - `11`（1 月 - 12 月）
+* 周中日期：`0` - `6`（周日 - 周六）
 
-To generate a Cron expression, you can use [crontab guru](https://crontab.guru). Paste the Cron expression that you generated using crontab guru in the **Cron Expression** field in n8n.
+你可以使用 [crontab guru](https://crontab.guru) 生成 Cron 表达式。把用 crontab guru 生成的 Cron 表达式粘贴到 n8n 的 **Cron Expression** 字段中。
 
-**Examples**
+**示例**
 
-If you want to trigger your workflow every day at 04:08:30, enter the following in the **Cron Expression** field.
+如果想每天在 04:08:30 触发工作流，请在 **Cron Expression** 字段中输入以下内容。
 
 ```
 30 8 4 * * *
 ```
 
-If you want to trigger your workflow every day at 04:08, enter the following in the **Cron Expression** field.
+如果想每天在 04:08 触发工作流，请在 **Cron Expression** 字段中输入以下内容。
 
 ```
 8 4 * * *
 ```
 
-**Why there are six asterisks in the Cron expression**
+**为什么 Cron 表达式中有六个星号**
 
-The sixth asterisk in the Cron expression represents seconds. Setting this is optional. The node will execute even if you don't set the value for seconds.
+Cron 表达式中的第六个星号表示秒。此设置是可选的。即使不设置秒的值，节点也会执行。
 
 |   \*   |   \*   |  \*  |      \*      |   \*  |      \*     |
 | :----: | :----: | :--: | :----------: | :---: | :---------: |
 | second | minute | hour | day of month | month | day of week |
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse RSS Feed Trigger node documentation integration templates](https://n8n.io/integrations/rss-feed-trigger) or [search all templates](https://n8n.io/workflows/)
+[浏览 RSS Feed Trigger 节点的集成模板](https://n8n.io/integrations/rss-feed-trigger)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-n8n provides an app node for RSS Feeds. Refer to the [RSS Read node documentation](/integrations/builtin/core-nodes/n8n-nodes-base-rssfeedread/) for more information.
-
+n8n 为 RSS Feeds 提供了一个应用节点。更多信息参见 [RSS Read 节点文档](/integrations/builtin/core-nodes/n8n-nodes-base-rssfeedread/)。

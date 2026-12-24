@@ -3,113 +3,113 @@ title: "Edit Fields (Set)"
 ---
 
 
-Documentation for the Edit Fields node in n8n, a workflow automation platform. Includes guidance on usage, and links to examples.
+这里是 n8n（工作流自动化平台）Edit Fields 节点的文档，包含使用指引和示例链接。
 
-Use the Edit Fields node to set workflow data. This node can set new data as well as overwrite data that already exists. This node is crucial in workflows which expect incoming data from previous nodes, such as when inserting values to Google Sheets or databases.
+使用 Edit Fields 节点设置工作流数据。此节点既可以设置新数据，也可以覆盖已有数据。对于期望从前序节点接收数据的工作流（例如向 Google Sheets 或数据库插入值时），此节点至关重要。
 
-## Node versions
+## 节点版本
 
-This page describes **node version 3.5**, the default for new **Edit Fields** nodes.
+本页描述的是**节点版本 3.5**，它是新建 **Edit Fields** 节点的默认版本。
 
-| Node version             | Status    | Available from | Change type                                | Summary                                                                                        |
-| ------------------------ | --------- | -------------- | ------------------------------------------ | ---------------------------------------------------------------------------------------------- |
-| [3.5](#node-version-3.5) | Default   | n8n 2.32.0     | Output changed                             | The node writes dates as text, not as date objects.                                            |
-| [3.4](#node-version-3.4) | Supported | n8n 1.47.0     | Behavior changed, Renamed                  | The node keeps binary data by default when you include other input fields.                     |
-| [3.3](#node-version-3.3) | Supported | n8n 1.28.0     | Breaking, Default changed, Renamed         | Drag-and-drop **Fields to Set**. The node leaves out other input fields by default.            |
-| [3.2](#node-version-3.2) | Supported | n8n 1.12.0     | Behavior changed                           | The node sets empty values to null without an error.                                           |
-| [3.1](#node-version-3.1) | Supported | n8n 1.10.0     | Behavior changed                           | An empty text field stops the node with an error. Node version 3 writes "undefined" or "null". |
-| [3](#node-version-3)     | Supported | n8n 1.8.0      | Breaking, Added, Removed, Behavior changed | New **Edit Fields** node with typed fields and a JSON mode.                                    |
-| [2](#node-version-2)     | Supported | n8n 0.223.0    | Behavior changed                           | The node writes number values given as text as numbers.                                        |
-| [1](#node-version-1)     | Supported | n8n 0.2.0      | Initial                                    | First node version.                                                                            |
+| 节点版本                 | 状态      | 可用版本起 | 变更类型                                   | 摘要                                                                                           |
+| ------------------------ | --------- | ---------- | ------------------------------------------ | ---------------------------------------------------------------------------------------------- |
+| [3.5](#node-version-3.5) | Default   | n8n 2.32.0 | Output changed                             | 节点把日期写为文本，而不是日期对象。                                                           |
+| [3.4](#node-version-3.4) | Supported | n8n 1.47.0 | Behavior changed, Renamed                  | 包含其他输入字段时，节点默认保留二进制数据。                                                   |
+| [3.3](#node-version-3.3) | Supported | n8n 1.28.0 | Breaking, Default changed, Renamed         | 支持拖放 **Fields to Set**。节点默认不包含其他输入字段。                                       |
+| [3.2](#node-version-3.2) | Supported | n8n 1.12.0 | Behavior changed                           | 节点把空值设为 null 而不报错。                                                                 |
+| [3.1](#node-version-3.1) | Supported | n8n 1.10.0 | Behavior changed                           | 空文本字段会让节点报错停止。节点版本 3 会写入 "undefined" 或 "null"。                          |
+| [3](#node-version-3)     | Supported | n8n 1.8.0  | Breaking, Added, Removed, Behavior changed | 全新的 **Edit Fields** 节点，支持类型化字段和 JSON 模式。                                       |
+| [2](#node-version-2)     | Supported | n8n 0.223.0 | Behavior changed                          | 节点把以文本形式给出的数字值写成数字。                                                         |
+| [1](#node-version-1)     | Supported | n8n 0.2.0  | Initial                                    | 首个节点版本。                                                                                 |
 
-For what each status means and how to move to a newer node version, refer to [Node versions](/integrations/builtin/node-versions/).
+各状态的含义以及如何升级到更新的节点版本，参见[节点版本](/integrations/builtin/node-versions/)。
 
-### Choose a node version
+### 选择节点版本
 
-* **New workflows**: use node version 3.5.
-* **Existing workflows on node version 3.3 or 3.4**: to use node version 3.5, add a new **Edit Fields (Set)** node and set the fields again. There are no **Security** or **Breaking** entries on the way. Check the **Output changed** entry if later nodes use date values.
-* **Existing workflows on node version 3 to 3.2**: node version 3.3 has a **Breaking** change. Add a new **Edit Fields (Set)** node and set the fields again. If you paste the node JSON with the new node version, the node keeps only **Options** and drops **Fields to Set** without a warning. The new node leaves out other input fields unless you turn on **Include Other Input Fields**. Refer to [Parameter changes in node version 3.3](#parameter-changes-in-node-version-3.3).
-* **Existing workflows on node version 1 or 2**: node version 3 has a **Breaking** change. Add a new **Edit Fields (Set)** node and set your values again. If you paste the node JSON with node version 3 or later, the node drops **Values to Set** and **Keep Only Set** without a warning. Refer to [Parameter changes in node version 3](#parameter-changes-in-node-version-3).
+* **新工作流**：使用节点版本 3.5。
+* **使用节点版本 3.3 或 3.4 的现有工作流**：要使用节点版本 3.5，请添加一个新的 **Edit Fields (Set)** 节点并重新设置字段。途中没有 **Security** 或 **Breaking** 条目。如果后续节点使用日期值，请查看 **Output changed** 条目。
+* **使用节点版本 3 到 3.2 的现有工作流**：节点版本 3.3 有一处 **Breaking** 变更。请添加一个新的 **Edit Fields (Set)** 节点并重新设置字段。如果粘贴带新节点版本的节点 JSON，节点只会保留 **Options** 并静默丢弃 **Fields to Set**。除非开启 **Include Other Input Fields**，否则新节点不会包含其他输入字段。参见 [节点版本 3.3 中的参数变更](#parameter-changes-in-node-version-3.3)。
+* **使用节点版本 1 或 2 的现有工作流**：节点版本 3 有一处 **Breaking** 变更。请添加一个新的 **Edit Fields (Set)** 节点并重新设置你的值。如果粘贴带节点版本 3 或更高版本的节点 JSON，节点会静默丢弃 **Values to Set** 和 **Keep Only Set**。参见 [节点版本 3 中的参数变更](#parameter-changes-in-node-version-3)。
 
-## Node parameters <a id="node-parameters"></a>
+## 节点参数 <a id="node-parameters"></a>
 
-These are the settings and options available in the **Edit Fields** node, node version 3.5. Where a parameter or behavior only exists from a certain node version, its description says so.
+以下是 **Edit Fields** 节点（节点版本 3.5）中可用的设置和选项。如果某个参数或行为只在某个节点版本之后存在，其说明中会注明。
 
 ### Mode <a id="mode"></a>
 
-You can either use **Manual Mapping** to edit fields using the GUI or **JSON** to write JSON that n8n adds to the input data.
+你可以使用 **Manual Mapping** 通过 GUI 编辑字段，或使用 **JSON** 编写由 n8n 添加到输入数据中的 JSON。
 
 ### Fields to Set <a id="fields-to-set"></a>
 
-If you select **Mode** > **Manual Mapping**, you can configure the fields by dragging and dropping values from **INPUT**. From node version 3.3.
+选择 **Mode** > **Manual Mapping** 后，你可以通过从 **INPUT** 拖放值来配置字段。自节点版本 3.3 起。
 
-The default behavior when you drag a value is:
+拖动值时的默认行为是：
 
-* n8n sets the value's name as the field name.
-* The field value contains an expression which accesses the value.
+* n8n 把值的名称设为字段名称。
+* 字段值包含一个访问该值的表达式。
 
-If you don't want to use expressions:
+如果不想使用表达式：
 
-1. Hover over a field. n8n displays the **Fixed | Expressions** toggle.
-2. Select **Fixed**.
+1. 把鼠标悬停在字段上。n8n 会显示 **Fixed | Expressions** 切换开关。
+2. 选择 **Fixed**。
 
-You can do this for both the name and value of the field.
+字段的名称和值都可以这样操作。
 
-![A field being dragged from INPUT into Fields to Set, then its Value toggled from Expression to Fixed](/img/Z2xlLmdpZg-drag-drop-fixed-toggle.gif)
+![把一个字段从 INPUT 拖入 Fields to Set，然后将其 Value 从 Expression 切换为 Fixed](/img/Z2xlLmdpZg-drag-drop-fixed-toggle.gif)
 
-If a value is empty (`null` or undefined), the node sets the field to `null`. From node version 3.5, the node writes date and time values as text in ISO 8601 format, including inside objects and arrays.
+如果值为空（`null` 或 undefined），节点会把该字段设为 `null`。自节点版本 3.5 起，节点把日期和时间值写为 ISO 8601 格式的文本，包括对象和数组内的值。
 
 ### Include Other Input Fields <a id="include-in-output"></a>
 
-Turn on to keep input fields that you don't set in **Fields to Set**. It's off by default, so the output only has the fields you set. From node version 3.3.
+开启后会保留你没有在 **Fields to Set** 中设置的输入字段。默认关闭，因此输出只包含你设置的字段。自节点版本 3.3 起。
 
-When you turn it on, choose which input fields to keep in **Input Fields to Include**:
+开启后，在 **Input Fields to Include** 中选择要保留的输入字段：
 
-* **All**: keep every input field.
-* **Selected**: keep only the fields you list in **Fields to Include**.
-* **All Except**: keep every field except the ones you list in **Fields to Exclude**.
+* **All**：保留所有输入字段。
+* **Selected**：只保留你在 **Fields to Include** 中列出的字段。
+* **All Except**：保留除你在 **Fields to Exclude** 中列出的字段之外的所有字段。
 
-## Node options <a id="node-options"></a>
+## 节点选项 <a id="node-options"></a>
 
-Use these options to customize the behavior of the node.
+使用这些选项自定义节点行为。
 
 ### Strip Binary Data <a id="include-binary-data"></a>
 
-Only available when **Include Other Input Fields** is on.
+仅在 **Include Other Input Fields** 开启时可用。
 
-If the input data includes binary data, the node keeps it in the output. Add this option and leave it on to remove binary data from the output. From node version 3.4.
+如果输入数据包含二进制数据，节点会把它保留在输出中。添加此选项并保持开启，即可从输出中移除二进制数据。自节点版本 3.4 起。
 
 ### Ignore Type Conversion Errors <a id="ignore-type-conversion-errors"></a>
 
-Manual Mapping only.
+仅限 Manual Mapping。
 
-Enabling this allows n8n to ignore some data type errors when mapping fields.
+启用后，n8n 在映射字段时可以忽略部分数据类型错误。
 
 ### Support Dot Notation <a id="support-dot-notation"></a>
 
-By default, n8n supports dot notation.
+默认情况下，n8n 支持点号表示法。
 
-For example, when using manual mapping, the node follows the dot notation for the **Name** field. That means if you set the name in the **Name** field as `number.one` and the value in the **Value** field as `20`, the resulting JSON is:
+例如，使用手动映射时，节点会对 **Name** 字段应用点号表示法。也就是说，如果你把 **Name** 字段中的名称设为 `number.one`，把 **Value** 字段中的值设为 `20`，得到的 JSON 是：
 
 ```json
 { "number": { "one": 20} }
 ```
 
-You can prevent this behavior by selecting **Add Option** > **Support Dot Notation**, and setting the **Dot Notion** field to off. Now the resulting JSON is:
+你可以选择 **Add Option** > **Support Dot Notation**，并把 **Dot Notion** 字段设为关闭来阻止这一行为。此时得到的 JSON 是：
 
 ```json
 { "number.one": 20 }
 ```
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Edit Fields (Set) integration templates](https://n8n.io/integrations/set) or [search all templates](https://n8n.io/workflows/).
+[浏览 Edit Fields (Set) 的集成模板](https://n8n.io/integrations/set)或[搜索全部模板](https://n8n.io/workflows/)。
 
-## Arrays and expressions in JSON Output mode <a id="arrays-and-expressions-in-json-output-mode"></a>
+## JSON 输出模式中的数组和表达式 <a id="arrays-and-expressions-in-json-output-mode"></a>
 
-You can use arrays and expressions when creating your JSON Output.
+创建 JSON Output 时可以使用数组和表达式。
 
-For example, given this input data generated by the Customer Datastore node:
+例如，给定以下由 Customer Datastore 节点生成的输入数据：
 
 ```json
 [
@@ -156,7 +156,7 @@ For example, given this input data generated by the Customer Datastore node:
 ]
 ```
 
-Add the following JSON in the **JSON** field, with **Include Other Input Fields** turned on and **Input Fields to Include** set to **All**:
+在 **JSON** 字段中添加以下 JSON，同时开启 **Include Other Input Fields** 并把 **Input Fields to Include** 设为 **All**：
 
 ```json
 {
@@ -170,7 +170,7 @@ Add the following JSON in the **JSON** field, with **Include Other Input Fields*
 }
 ```
 
-You get this output:
+你会得到如下输出：
 
 ```json
 [
@@ -267,38 +267,38 @@ You get this output:
 ]
 ```
 
-## Version history
+## 版本历史
 
-Newest node version first. Each entry lists only what changed from the previous node version. Each **Upgrade from** note says what to check in the new node when you [move to a newer node version](/integrations/builtin/node-versions/#move-to-a-newer-node-version).
+最新的节点版本在前。每个条目只列出与上一个节点版本相比的变更。每条 **Upgrade from** 说明列出了[升级到更新的节点版本](/integrations/builtin/node-versions/#move-to-a-newer-node-version)时需要在新节点中检查的内容。
 
-### Node version 3.5
+### 节点版本 3.5 <a id="node-version-3.5"></a>
 
-Available from n8n 2.32.0. Default for new nodes.
+自 n8n 2.32.0 起可用。为新建节点的默认版本。
 
-* **Output changed**: the node writes date and time values as text in ISO 8601 format, even when they're inside an object or array. Earlier node versions pass a date object to the next node, which turns into text only when n8n saves or sends the data.
+* **Output changed**：节点把日期和时间值写为 ISO 8601 格式的文本，即使它们位于对象或数组内。更早的节点版本会把日期对象传给下一个节点，只有当 n8n 保存或发送数据时才转为文本。
 
-**Upgrade from node version 3.4**: if a later node uses date methods on these fields, for example in a **Code** node, convert the text back to a date first.
+**Upgrade from node version 3.4**：如果后续节点对这些字段使用日期方法（例如在 **Code** 节点中），请先把文本转换回日期。
 
-### Node version 3.4
+### 节点版本 3.4 <a id="node-version-3.4"></a>
 
-Available from n8n 1.47.0.
+自 n8n 1.47.0 起可用。
 
-* **Behavior changed**: when **Include Other Input Fields** is on, the node keeps binary data from the input by default. In earlier node versions, binary data is only kept if you add **Include Binary File**.
-* **Renamed**: **Include Binary File** is replaced by **Strip Binary Data**, which works the other way round.
+* **Behavior changed**：开启 **Include Other Input Fields** 时，节点默认保留输入中的二进制数据。在更早的节点版本中，只有添加 **Include Binary File** 才会保留二进制数据。
+* **Renamed**：**Include Binary File** 被 **Strip Binary Data** 取代，后者的逻辑正好相反。
 
-**Upgrade from node version 3.3**: if you don't want binary data in the output, add **Strip Binary Data**.
+**Upgrade from node version 3.3**：如果不想在输出中包含二进制数据，请添加 **Strip Binary Data**。
 
-### Node version 3.3
+### 节点版本 3.3 <a id="node-version-3.3"></a>
 
-Available from n8n 1.28.0.
+自 n8n 1.28.0 起可用。
 
-* **Breaking**: **Fields to Set** uses a new drag-and-drop list. Fields from earlier node versions don't carry over.
-* **Default changed**: the output only has the fields you set, unless you turn on **Include Other Input Fields**. In earlier node versions, **Include in Output** keeps all input fields by default.
-* **Renamed**: **Include in Output** is replaced by **Include Other Input Fields** and **Input Fields to Include**.
+* **Breaking**：**Fields to Set** 改用新的拖放列表。更早节点版本的字段无法迁移。
+* **Default changed**：输出只包含你设置的字段，除非开启 **Include Other Input Fields**。在更早的节点版本中，**Include in Output** 默认保留所有输入字段。
+* **Renamed**：**Include in Output** 被 **Include Other Input Fields** 和 **Input Fields to Include** 取代。
 
-#### Parameter changes in node version 3.3
+#### 节点版本 3.3 中的参数变更 <a id="parameter-changes-in-node-version-3.3"></a>
 
-| Node version 3.2                                                         | Node version 3.3 and later                                                              |
+| 节点版本 3.2                                                             | 节点版本 3.3 及之后                                                                     |
 | ------------------------------------------------------------------------ | --------------------------------------------------------------------------------------- |
 | **Fields to Set**, with **Name**, **Type**, and **Value** for each field | **Fields to Set**, a drag-and-drop list with a name, a type, and a value for each field |
 | **Include in Output**: **All Input Fields**                              | **Include Other Input Fields** on, **Input Fields to Include**: **All**                 |
@@ -306,47 +306,46 @@ Available from n8n 1.28.0.
 | **Include in Output**: **Selected Input Fields**                         | **Include Other Input Fields** on, **Input Fields to Include**: **Selected**            |
 | **Include in Output**: **All Input Fields Except**                       | **Include Other Input Fields** on, **Input Fields to Include**: **All Except**          |
 
-### Node version 3.2
+### 节点版本 3.2 <a id="node-version-3.2"></a>
 
-Available from n8n 1.12.0.
+自 n8n 1.12.0 起可用。
 
-* **Behavior changed**: the node sets a field with an empty value (`null` or undefined) to `null`, whatever its type. Node version 3.1 stops with an error for an empty text field.
+* **Behavior changed**：节点会把值为空（`null` 或 undefined）的字段设为 `null`，无论其类型如何。节点版本 3.1 遇到空文本字段会报错停止。
 
-### Node version 3.1
+### 节点版本 3.1 <a id="node-version-3.1"></a>
 
-Available from n8n 1.10.0.
+自 n8n 1.10.0 起可用。
 
-* **Behavior changed**: a text field with an empty value stops the node with an error. With **Ignore Type Conversion Errors**, the node sets it to `null`. Node version 3 writes the text "undefined" or "null".
+* **Behavior changed**：值为空的文本字段会让节点报错停止。如果开启 **Ignore Type Conversion Errors**，节点会把它设为 `null`。节点版本 3 会写入文本 "undefined" 或 "null"。
 
-### Node version 3
+### 节点版本 3 <a id="node-version-3"></a>
 
-Available from n8n 1.8.0.
+自 n8n 1.8.0 起可用。
 
-* **Breaking**: n8n redesigned the node and renamed it from **Set** to **Edit Fields (Set)**. Values from node version 2 don't carry over.
-* **Added**: **Mode**, with **Manual Mapping** and **JSON**.
-* **Added**: types for each field: string, number, boolean, array, and object, with **Ignore Type Conversion Errors**.
-* **Added**: **Include in Output**, to choose which input fields to keep, and the **Include Binary File** option.
-* **Removed**: **Keep Only Set**. Use **Include in Output** set to **No Input Fields** instead.
-* **Behavior changed**: the node drops binary data from the input unless you add **Include Binary File**. Node version 2 keeps it.
+* **Breaking**：n8n 重新设计了节点，把它从 **Set** 更名为 **Edit Fields (Set)**。节点版本 2 的值无法迁移。
+* **Added**：新增 **Mode**，包含 **Manual Mapping** 和 **JSON**。
+* **Added**：为每个字段新增类型：string、number、boolean、array 和 object，并提供 **Ignore Type Conversion Errors**。
+* **Added**：新增 **Include in Output**（选择要保留哪些输入字段）和 **Include Binary File** 选项。
+* **Removed**：**Keep Only Set**。请改用 **Include in Output** 并设为 **No Input Fields**。
+* **Behavior changed**：除非添加 **Include Binary File**，否则节点会丢弃输入中的二进制数据。节点版本 2 会保留它。
 
-#### Parameter changes in node version 3
+#### 节点版本 3 中的参数变更 <a id="parameter-changes-in-node-version-3"></a>
 
-| Node version 2                                                                          | Node version 3                                            |
+| 节点版本 2                                                                              | 节点版本 3                                                |
 | --------------------------------------------------------------------------------------- | --------------------------------------------------------- |
 | **Values to Set** > **Boolean**, **Number**, or **String**, with **Name** and **Value** | **Fields to Set**, with **Name**, **Type**, and **Value** |
 | **Keep Only Set** on                                                                    | **Include in Output**: **No Input Fields**                |
 | **Keep Only Set** off                                                                   | **Include in Output**: **All Input Fields**               |
 | **Options** > **Dot Notation**                                                          | **Options** > **Support Dot Notation**                    |
 
-### Node version 2
+### 节点版本 2 <a id="node-version-2"></a>
 
-Available from n8n 0.223.0.
+自 n8n 0.223.0 起可用。
 
-* **Behavior changed**: a **Number** value that arrives as text, for example `"42"` from an expression, becomes the number 42. Node version 1 writes the text.
+* **Behavior changed**：以文本形式到来的 **Number** 值（例如表达式给出的 `"42"`）会变成数字 42。节点版本 1 会写入文本。
 
-### Node version 1
+### 节点版本 1 <a id="node-version-1"></a>
 
-Available from n8n 0.2.0.
+自 n8n 0.2.0 起可用。
 
-* **Initial**: the first node version.
-
+* **Initial**：首个节点版本。

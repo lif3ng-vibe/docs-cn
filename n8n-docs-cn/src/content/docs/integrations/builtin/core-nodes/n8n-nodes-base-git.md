@@ -3,158 +3,157 @@ title: "Git"
 ---
 
 
-Documentation for the Git node in n8n, a workflow automation platform. Includes guidance on usage, and links to examples.
+本文档介绍 n8n（一个工作流自动化平台）中的 Git 节点，包含使用指引与示例链接。
 
-[Git](https://git-scm.com/) is a free and open-source distributed version control system designed to handle everything from small to large projects with speed and efficiency.
+[Git](https://git-scm.com/) 是一个免费开源的分布式版本控制系统，能快速高效地处理从小到大的各种项目。
 
 :::caution
-**Security considerations**
+**安全注意事项**
 
-The Git node can run commands on the host machine. This is a security risk if your instance has untrusted users, so from n8n 3.8.0, n8n [disables](/deploy/host-n8n/configure-n8n/security/block-specific-nodes/#exclude-nodes) the node by default.
+Git 节点可以在主机上运行命令。如果你的实例中有不受信任的用户，这就是一种安全风险。因此从 n8n 3.8.0 起，n8n 默认[禁用](/deploy/host-n8n/configure-n8n/security/block-specific-nodes/#exclude-nodes)该节点。
 :::
 
 :::note
-**Feature availability**
+**功能可用性**
 
-The Git node is available on:
+Git 节点在以下环境可用：
 
-* **Self-hosted:** All editions
+* **自托管**：所有版本
 
-It isn't available on n8n Cloud instances.
+n8n Cloud 实例上不可用。
 :::
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [Git credentials documentation](/integrations/builtin/credentials/git/) for authentication information for this node.
+此节点的身份验证信息参见 [Git 凭据文档](/integrations/builtin/credentials/git/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
-* **Add** a file or folder to commit. Performs a [git add](https://git-scm.com/docs/git-add).
-* **Add Config**: Add configuration property. Performs a [git config](https://git-scm.com/docs/git-config) set or add.
-* **Clone** a repository: Performs a [git clone](https://git-scm.com/docs/git-clone).
-* **Commit** files or folders to git. Performs a [git commit](https://git-scm.com/docs/git-commit).
-* **Fetch** from remote repository. Performs a [git fetch](https://git-scm.com/docs/git-fetch).
-* **List Config**: Return current configuration. Performs a [git config](https://git-scm.com/docs/git-config) query.
-* **Log**: Return git commit history. Performs a [git log](https://git-scm.com/docs/git-log).
-* **Pull** from remote repository: Performs a [git pull](https://git-scm.com/docs/git-pull).
-* **Push** to remote repository: Performs a [git push](https://git-scm.com/docs/git-push).
-* **Push Tags** to remote repository: Performs a [git push --tags](https://git-scm.com/docs/git-push#Documentation/git-push.txt---tags).
-* Return **Status** of current repository: Performs a [git status](https://git-scm.com/docs/git-status).
-* **Switch Branch:** Performs a [git switch](https://git-scm.com/docs/git-switch).
-* Create a new **Tag**: Performs a [git tag](https://git-scm.com/docs/git-tag).
-* **User Setup**: Set the user.
+* **Add**：把文件或文件夹加入提交。执行 [git add](https://git-scm.com/docs/git-add)。
+* **Add Config**：添加配置属性。执行 [git config](https://git-scm.com/docs/git-config) 的 set 或 add。
+* **Clone** 仓库：执行 [git clone](https://git-scm.com/docs/git-clone)。
+* **Commit** 文件或文件夹到 git。执行 [git commit](https://git-scm.com/docs/git-commit)。
+* **Fetch** 远程仓库。执行 [git fetch](https://git-scm.com/docs/git-fetch)。
+* **List Config**：返回当前配置。执行 [git config](https://git-scm.com/docs/git-config) 查询。
+* **Log**：返回 git 提交历史。执行 [git log](https://git-scm.com/docs/git-log)。
+* **Pull** 远程仓库：执行 [git pull](https://git-scm.com/docs/git-pull)。
+* **Push** 到远程仓库：执行 [git push](https://git-scm.com/docs/git-push)。
+* **Push Tags** 到远程仓库：执行 [git push --tags](https://git-scm.com/docs/git-push#Documentation/git-push.txt---tags)。
+* 返回当前仓库的 **Status**：执行 [git status](https://git-scm.com/docs/git-status)。
+* **Switch Branch**：执行 [git switch](https://git-scm.com/docs/git-switch)。
+* 创建新的 **Tag**：执行 [git tag](https://git-scm.com/docs/git-tag)。
+* **User Setup**：设置用户。
 
-Refer to the sections below for more details on the parameters and options for each operation.
+每个操作的参数与选项详情参见下方章节。
 
 ## Add <a id="add"></a>
 
-Configure this operation with these parameters:
+用以下参数配置此操作：
 
-* **Repository Path**: Enter the local path of the git repository.
-* **Paths to Add**: Enter a comma-separated list of paths of files or folders to add in this field. You can use absolute paths or relative paths from the **Repository Path**.
+* **Repository Path**：输入 git 仓库的本地路径。
+* **Paths to Add**：在此字段中输入用逗号分隔的、要添加的文件或文件夹路径列表。你可以使用绝对路径，或相对于 **Repository Path** 的相对路径。
 
 ## Add Config <a id="add-config"></a>
 
-Configure this operation with these parameters:
+用以下参数配置此操作：
 
-* **Repository Path**: Enter the local path of the git repository.
-* **Key**: Enter the name of the key to set.
-* **Value**: Enter the value of the key to set.
+* **Repository Path**：输入 git 仓库的本地路径。
+* **Key**：输入要设置的键名称。
+* **Value**：输入要设置的键的值。
 
-### Add Config options <a id="add-config-options"></a>
+### Add Config 选项 <a id="add-config-options"></a>
 
-The add config operation adds the **Mode** option. Choose whether to **Set** or **Append** the setting in the local config.
+add config 操作新增 **Mode** 选项。选择在本地配置中是 **Set**（设置）还是 **Append**（追加）该设置。
 
 ## Clone <a id="clone"></a>
 
-Configure this operation with these parameters:
+用以下参数配置此操作：
 
-* **Repository Path**: Enter the local path of the git repository.
-* **Authentication**: Select **Authenticate** to pass credentials in. Select **None** to not use authentication.
-  * **Credential for Git**: If you select **Authenticate**, you must select or create credentials for the node to use. Refer to [Git credential](/integrations/builtin/credentials/git/) for more information.
-* **New Repository Path**: Enter the local path where you'd like to locate the cloned repository.
-* **Source Repository**: Enter the URL or path of the repository you want to clone.
+* **Repository Path**：输入 git 仓库的本地路径。
+* **Authentication**：选择 **Authenticate** 传入凭据，选择 **None** 则不使用身份验证。
+  * **Credential for Git**：如果选择 **Authenticate**，你必须选择或创建供节点使用的凭据。更多信息参见 [Git 凭据](/integrations/builtin/credentials/git/)。
+* **New Repository Path**：输入你想存放克隆仓库的本地路径。
+* **Source Repository**：输入要克隆的仓库的 URL 或路径。
 
 ## Commit <a id="commit"></a>
 
-Configure this operation with these parameters:
+用以下参数配置此操作：
 
-* **Repository Path**: Enter the local path of the git repository.
-* **Message**: Enter the commit message to use in this field.
+* **Repository Path**：输入 git 仓库的本地路径。
+* **Message**：在此字段中输入要使用的提交信息。
 
-### Commit options <a id="commit-options"></a>
+### Commit 选项 <a id="commit-options"></a>
 
-The commit operation adds the **Paths to Add** option. To commit all "added" files and folders, leave this field blank. To commit specific "added" files and folders, enter a comma-separated list of paths of files or folders in this field.
+commit 操作新增 **Paths to Add** 选项。要提交所有"已添加"的文件和文件夹，请留空此字段。要提交特定的"已添加"文件和文件夹，请在此字段中输入用逗号分隔的文件或文件夹路径列表。
 
-You can use absolute paths or relative paths from the **Repository Path**.
+你可以使用绝对路径，或相对于 **Repository Path** 的相对路径。
 
 ## Fetch <a id="fetch"></a>
 
-This operation only prompts you to enter the local path of the git repository in the **Repository Path** parameter.
+此操作只要求你在 **Repository Path** 参数中输入 git 仓库的本地路径。
 
 ## List Config <a id="list-config"></a>
 
-This operation only prompts you to enter the local path of the git repository in the **Repository Path** parameter.
+此操作只要求你在 **Repository Path** 参数中输入 git 仓库的本地路径。
 
 ## Log <a id="log"></a>
 
-Configure this operation with these parameters:
+用以下参数配置此操作：
 
-* **Repository Path**: Enter the local path of the git repository.
-* **Return All**: When turned on, the node will return all results. When turned off, the node will return results up to the set **Limit**.
-* **Limit**: Only available when you turn off **Return All**. Enter the maximum number of results to return.
+* **Repository Path**：输入 git 仓库的本地路径。
+* **Return All**：开启后，节点会返回全部结果；关闭后，节点最多返回设定的 **Limit** 条结果。
+* **Limit**：仅在关闭 **Return All** 时可用。输入要返回的最大结果数。
 
-### Log options <a id="log-options"></a>
+### Log 选项 <a id="log-options"></a>
 
-The log operation adds the **File** option. Enter the path of a file or folder to get the history of in this field.
+log 操作新增 **File** 选项。在此字段中输入想要获取历史记录的文件或文件夹路径。
 
-You can use absolute paths or relative paths from the **Repository Path**.
+你可以使用绝对路径，或相对于 **Repository Path** 的相对路径。
 
 ## Pull <a id="pull"></a>
 
-This operation only prompts you to enter the local path of the git repository in the **Repository Path** parameter.
+此操作只要求你在 **Repository Path** 参数中输入 git 仓库的本地路径。
 
 ## Push <a id="push"></a>
 
-Configure this operation with these parameters:
+用以下参数配置此操作：
 
-* **Repository Path**: Enter the local path of the git repository.
-* **Authentication**: Select **Authenticate** to pass credentials in or **None** to not use authentication.
-  * If you select **Authenticate**, you must select or create **Credential for Git** for the node to use. Refer to [Git credential](/integrations/builtin/credentials/git/) for more information.
+* **Repository Path**：输入 git 仓库的本地路径。
+* **Authentication**：选择 **Authenticate** 传入凭据，或选择 **None** 不使用身份验证。
+  * 如果选择 **Authenticate**，你必须选择或创建供节点使用的 **Credential for Git**。更多信息参见 [Git 凭据](/integrations/builtin/credentials/git/)。
 
-### Push options <a id="push-options"></a>
+### Push 选项 <a id="push-options"></a>
 
-The push operation adds the **Target Repository** option. Enter the URL or path of the repository to push to in this field.
+push 操作新增 **Target Repository** 选项。在此字段中输入要推送到的仓库的 URL 或路径。
 
 ## Push Tags <a id="push-tags"></a>
 
-This operation only prompts you to enter the local path of the git repository in the **Repository Path** parameter.
+此操作只要求你在 **Repository Path** 参数中输入 git 仓库的本地路径。
 
 ## Status <a id="status"></a>
 
-This operation only prompts you to enter the local path of the git repository in the **Repository Path** parameter.
+此操作只要求你在 **Repository Path** 参数中输入 git 仓库的本地路径。
 
 ## Switch Branch <a id="switch-branch"></a>
 
-Configure this operation with these parameters:
+用以下参数配置此操作：
 
-* **Repository Path**: Enter the local path of the git repository.
-* **Branch Name**: Enter the name of the branch to which you want to switch.
+* **Repository Path**：输入 git 仓库的本地路径。
+* **Branch Name**：输入你要切换到的分支名称。
 
 ## Tag <a id="tag"></a>
 
-Configure this operation with these parameters:
+用以下参数配置此操作：
 
-* **Repository Path**: Enter the local path of the git repository.
-* **Name**: Enter the name of the tag to create in this field.
+* **Repository Path**：输入 git 仓库的本地路径。
+* **Name**：在此字段中输入要创建的标签名称。
 
 ## User Setup <a id="user-setup"></a>
 
-This operation only prompts you to enter the local path of the git repository in the **Repository Path** parameter.
+此操作只要求你在 **Repository Path** 参数中输入 git 仓库的本地路径。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Git integration templates](https://n8n.io/integrations/git) or [search all templates](https://n8n.io/workflows/)
-
+[浏览 Git 集成模板](https://n8n.io/integrations/git)或[搜索全部模板](https://n8n.io/workflows/)

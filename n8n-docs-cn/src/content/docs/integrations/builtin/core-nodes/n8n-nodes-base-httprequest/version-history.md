@@ -1,122 +1,121 @@
 ---
-title: "Version history"
+title: "版本历史"
 ---
 
 
-What changed in each node version of the HTTP Request node, and what to check when you move a workflow to a newer node version.
+本文档列出 [**HTTP Request**](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) 节点每个节点版本的变化，以及把工作流迁移到更新节点版本时需要检查的内容。
 
-This page lists what changed in each node version of the [**HTTP Request**](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) node. Newest node version first. Each entry lists only what changed from the previous node version.
+本页列出 [**HTTP Request**](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) 节点每个节点版本的变化，最新的节点版本排在最前。每个条目只列出相对上一个节点版本的变化。
 
-Each **Upgrade from** note says what to check in the new **HTTP Request** node when you [move to a newer node version](/integrations/builtin/node-versions/#move-to-a-newer-node-version).
+每条 **Upgrade from** 注释说明[迁移到更新节点版本](/integrations/builtin/node-versions/#move-to-a-newer-node-version)时，需要在新的 **HTTP Request** 节点中检查什么。
 
-## Node version 4.5
+## 节点版本 4.5
 
-Available from n8n 2.33.0. Default for new nodes.
+从 n8n 2.33.0 起可用。新节点的默认版本。
 
-* **Output changed**: when **On Error** is set to **Continue** or **Continue (using error output)**, each error item has a `details` object next to `error`. It holds the error message, the HTTP status code, and the response body of the failed request. A JSON response body arrives as an object.
+* **输出变更**：当 **On Error** 设为 **Continue** 或 **Continue (using error output)** 时，每条错误条目在 `error` 旁边都有一个 `details` 对象。其中包含错误消息、HTTP 状态码，以及失败请求的响应体。JSON 响应体会以对象形式出现。
 
-**Upgrade from node version 4.4**: if a later node reads error items, check that the extra `details` field doesn't affect it, for example when it writes the whole item to a database.
+**从节点版本 4.4 升级**：如果后面的节点会读取错误条目，检查新增的 `details` 字段是否会影响它，例如在把整个条目写入数据库时。
 
-## Node version 4.4
+## 节点版本 4.4
 
-Available from n8n 2.5.0.
+从 n8n 2.5.0 起可用。
 
-* **Security**: when a redirect goes to a different domain, the node no longer sends your credentials, like the `Authorization` header, to that domain.
-* **Default changed**: **Send Credentials on Cross-Origin Redirect** is off unless you turn it on. Node versions 3 to 4.3 send credentials to the other domain when you don't set this option. Node versions 1 and 2 always send them.
+* **安全性**：当重定向到另一个域名时，节点不再把你的凭据（如 `Authorization` 头）发送到该域名。
+* **默认值变更**：除非你手动开启，**Send Credentials on Cross-Origin Redirect** 默认关闭。节点版本 3 至 4.3 在未设置此选项时会把凭据发送到另一个域名。节点版本 1 和 2 总是发送。
 
-**Upgrade from node version 4.3**: if an API redirects to another domain and needs your credentials there, add the **Send Credentials on Cross-Origin Redirect** option and turn it on.
+**从节点版本 4.3 升级**：如果某个 API 重定向到另一个域名并且需要你在那边提供凭据，请添加 **Send Credentials on Cross-Origin Redirect** 选项并开启它。
 
-## Node version 4.3
+## 节点版本 4.3
 
-Available from n8n 1.117.0.
+从 n8n 1.117.0 起可用。
 
-* **Behavior changed**: if you enter the same name more than once in **Using Fields Below**, the node keeps all the values. This applies to query parameters, headers, and **Form URLencoded** body fields. Earlier node versions send only the last value.
+* **行为变更**：如果你在 **Using Fields Below** 中多次输入同一个名称，节点会保留所有值。这适用于查询参数、header 以及 **Form URLencoded** 请求体字段。更早的节点版本只发送最后一个值。
 
-**Upgrade from node version 4.2**: if you repeat a name on purpose to override an earlier value, remove the extra entries.
+**从节点版本 4.2 升级**：如果你是为了覆盖前面的值而故意重复名称，请移除多余的条目。
 
-## Node version 4.2
+## 节点版本 4.2
 
-Available from n8n 1.37.0.
+从 n8n 1.37.0 起可用。
 
-* **Behavior changed**: **Form-Data** bodies send every field, even when two fields share a name. Earlier node versions send only the last of those fields.
+* **行为变更**：**Form-Data** 请求体会发送每个字段，即使两个字段同名。更早的节点版本只发送其中最后一个字段。
 
-## Node version 4.1
+## 节点版本 4.1
 
-Available from n8n 0.228.0.
+从 n8n 0.228.0 起可用。
 
-* **Behavior changed**: when you turn off **Redirects** > **Follow Redirects**, requests that don't use GET, like POST, don't follow redirects. In node version 4, they could still follow redirects.
+* **行为变更**：当你关闭 **Redirects** > **Follow Redirects** 时，不使用 GET 的请求（如 POST）不再跟随重定向。在节点版本 4 中，它们仍可能跟随重定向。
 
-From n8n 1.30.1, node versions 3 and 4 don't follow these redirects either, so node versions 3, 4, and 4.1 behave the same. In n8n 1.30.0 and earlier, node versions 3 and 4 follow them.
+从 n8n 1.30.1 起，节点版本 3 和 4 也不再跟随这类重定向，因此节点版本 3、4 和 4.1 行为一致。在 n8n 1.30.0 及更早版本中，节点版本 3 和 4 会跟随。
 
-## Node version 4
+## 节点版本 4 <a id="node-version-4"></a>
 
-Available from n8n 0.223.0.
+从 n8n 0.223.0 起可用。
 
-* **Default changed**: the node follows redirects by default. In node version 3, you have to turn on **Redirects** > **Follow Redirects**.
-* **Behavior changed**: in a **JSON** body built with **Using Fields Below**, a field name with dots creates a nested object. For example, `user.name` sends `{"user": {"name": "..."}}`. Node version 3 sends a field with the literal name `user.name`.
+* **默认值变更**：节点默认跟随重定向。在节点版本 3 中，你必须手动开启 **Redirects** > **Follow Redirects**。
+* **行为变更**：在用 **Using Fields Below** 构建的 **JSON** 请求体中，带点号的字段名会创建嵌套对象。例如，`user.name` 会发送 `{"user": {"name": "..."}}`。节点版本 3 会发送一个字面名为 `user.name` 的字段。
 
-**Upgrade from node version 3**: if an API answers with a redirect that you don't want to follow, add the **Redirects** option and turn off **Follow Redirects**. If a JSON field name must keep its dots, use **Using JSON** instead of **Using Fields Below**.
+**从节点版本 3 升级**：如果某个 API 返回你不希望跟随的重定向，请添加 **Redirects** 选项并关闭 **Follow Redirects**。如果 JSON 字段名必须保留点号，请用 **Using JSON** 而不是 **Using Fields Below**。
 
-## Node version 3
+## 节点版本 3 <a id="node-version-3"></a>
 
-Available from n8n 0.196.0.
+从 n8n 0.196.0 起可用。
 
-* **Breaking**: n8n redesigned the node's parameters. Node version 3 renames most parameters from node version 2, moves them into **Options**, or removes them. If you paste the node JSON with node version 3, n8n drops renamed and moved settings without a warning. For example, a node with **Request Method** set to POST, body parameters, and a timeout keeps only **URL** and **Timeout**, and the method falls back to GET. Check every setting of the node after the change.
-* **Added**: **Import cURL**, to fill in the node from a curl command.
-* **Added**: **Send Query Parameters**, **Send Headers**, and **Send Body**, each with a choice between fields and JSON.
-* **Added**: the **Batching**, **Array Format in Query Parameters**, **Redirects**, and **Response** options.
-* **Removed**: **Split Into Items**. Node version 3 always splits a response that's a JSON array into one item per element, like node version 2 with **Split Into Items** turned on.
+* **破坏性变更**：n8n 重新设计了节点的参数。节点版本 3 重命名了节点版本 2 的大多数参数，把它们移入 **Options**，或直接移除。如果你粘贴节点版本 3 的节点 JSON，n8n 会在不发出警告的情况下丢弃被重命名和被移动的设置。例如，一个设置了 **Request Method** 为 POST、带请求体参数和超时的节点，只保留 **URL** 和 **Timeout**，方法回退为 GET。变更后请检查节点的每一项设置。
+* **新增**：**Import cURL**，用于从 curl 命令填入节点。
+* **新增**：**Send Query Parameters**、**Send Headers** 和 **Send Body**，每个都可在字段和 JSON 之间选择。
+* **新增**：**Batching**、**Array Format in Query Parameters**、**Redirects** 和 **Response** 选项。
+* **移除**：**Split Into Items**。节点版本 3 总会把 JSON 数组响应拆成每个元素一条条目，与开启 **Split Into Items** 的节点版本 2 相同。
 
-### Parameter changes in node version 3
+### 节点版本 3 中的参数变更 <a id="parameter-changes-in-node-version-3"></a>
 
-| Node version 2                                                          | Node version 3 and later                                                                            |
+| 节点版本 2                                                              | 节点版本 3 及更高版本                                                                                  |
 | ----------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
 | **Request Method**                                                      | **Method**                                                                                          |
 | **Ignore SSL Issues (Insecure)**                                        | **Options** > **Ignore SSL Issues (Insecure)**                                                      |
-| **JSON/RAW Parameters**                                                 | **Specify Query Parameters**, **Specify Headers**, and **Specify Body**, each set to **Using JSON** |
+| **JSON/RAW Parameters**                                                 | **Specify Query Parameters**、**Specify Headers** 和 **Specify Body**，各设为 **Using JSON** |
 | **Query Parameters**                                                    | **Send Query Parameters**                                                                           |
 | **Headers**                                                             | **Send Headers**                                                                                    |
 | **Body Parameters**                                                     | **Send Body**                                                                                       |
 | **Options** > **Body Content Type**                                     | **Send Body** > **Body Content Type**                                                               |
-| **Options** > **MIME Type**                                             | **Body Content Type** set to **Raw**, then **Content Type**                                         |
-| **Send Binary File** and **Input Binary Field**                         | **Send Body** with **Body Content Type** set to **n8n Binary File**, and **Input Data Field Name**  |
+| **Options** > **MIME Type**                                             | **Body Content Type** 设为 **Raw**，然后是 **Content Type**                                         |
+| **Send Binary File** 和 **Input Binary Field**                         | **Send Body** 且 **Body Content Type** 设为 **n8n Binary File**，以及 **Input Data Field Name**  |
 | **Response Format**                                                     | **Options** > **Response** > **Response Format**                                                    |
-| **Property Name** or **Put Output File in Field**                       | **Options** > **Response** > **Put Output in Field**                                                |
+| **Property Name** 或 **Put Output File in Field**                       | **Options** > **Response** > **Put Output in Field**                                                |
 | **Options** > **Full Response**                                         | **Options** > **Response** > **Include Response Headers and Status**                                |
 | **Options** > **Ignore Response Code**                                  | **Options** > **Response** > **Never Error**                                                        |
-| **Options** > **Follow GET/HEAD Redirect** and **Follow All Redirects** | **Options** > **Redirects**                                                                         |
-| **Options** > **Batch Size** and **Batch Interval**                     | **Options** > **Batching** > **Items per Batch** and **Batch Interval (ms)**                        |
-| **Options** > **Split Into Items**                                      | Removed. The node always splits a JSON array response into one item per element.                    |
+| **Options** > **Follow GET/HEAD Redirect** 和 **Follow All Redirects** | **Options** > **Redirects**                                                                         |
+| **Options** > **Batch Size** 和 **Batch Interval**                     | **Options** > **Batching** > **Items per Batch** 和 **Batch Interval (ms)**                        |
+| **Options** > **Split Into Items**                                      | 已移除。节点总是会把 JSON 数组响应拆成每个元素一条条目。                    |
 
-**Proxy** and **Timeout** stay in **Options** with the same names.
+**Proxy** 和 **Timeout** 保留在 **Options** 中，名称不变。
 
-Two settings keep their names but give a different result:
+有两个设置名称不变，但结果不同：
 
-* **Response Format**: **String** in node version 2 turns a JSON response into an object. **Text** in node version 3 keeps the response as a string.
-* **Send Binary File**: node version 2 needs **Body Content Type** set to **RAW/Custom** or **Form-Data Multipart**, and doesn't send the file's MIME type as the `Content-Type` header. Node version 3 sends the file's MIME type.
+* **Response Format**：节点版本 2 中的 **String** 会把 JSON 响应转成对象。节点版本 3 中的 **Text** 会把响应保留为字符串。
+* **Send Binary File**：节点版本 2 需要 **Body Content Type** 设为 **RAW/Custom** 或 **Form-Data Multipart**，并且不把文件的 MIME 类型作为 `Content-Type` 头发送。节点版本 3 会发送文件的 MIME 类型。
 
-## Node version 2
+## 节点版本 2 <a id="node-version-2"></a>
 
-Available from n8n 0.178.0.
+从 n8n 0.178.0 起可用。
 
-* **Breaking**: an **Authentication** value from node version 1, like **Basic Auth**, doesn't exist in node version 2. Select the authentication method again in the new node.
-* **Authentication changed**: choose **Predefined Credential Type** to reuse a credential from another n8n integration, or **Generic Credential Type** for Basic auth, Digest auth, Header auth, OAuth1, OAuth2, or Query auth. Node version 1 lists each authentication method as its own option.
+* **破坏性变更**：节点版本 1 的 **Authentication** 值（如 **Basic Auth**）在节点版本 2 中不存在。请在新节点中重新选择身份验证方法。
+* **身份验证变更**：选择 **Predefined Credential Type** 可复用来自其他 n8n 集成的凭据，或选择 **Generic Credential Type** 使用 Basic auth、Digest auth、Header auth、OAuth1、OAuth2 或 Query auth。节点版本 1 把每种身份验证方法单独列为一个选项。
 
-## Node version 1
+## 节点版本 1 <a id="node-version-1"></a>
 
-Available from n8n 0.2.0.
+从 n8n 0.2.0 起可用。
 
-* **Initial**: the first node version.
+* **初始**：第一个节点版本。
 
-## Changes without a new node version
+## 未随新节点版本发布的变更
 
-These changes apply to the listed node versions, because they didn't need a new node version:
+这些变更适用于列出的节点版本，因为它们不需要新的节点版本：
 
-* **Added** from n8n 2.50.0 and n8n 3.4.0: the SEARCH method in **Enable WebDAV Methods**. Node versions 3 to 4.5.
-* **Added** from n8n 2.40.0: **Enable WebDAV Methods**, which adds COPY, MKCOL, MOVE, PROPFIND, and REPORT to **Method**. Node versions 3 to 4.5.
-* **Added** from n8n 2.5.0: **Send Credentials on Cross-Origin Redirect**. Node versions 3 to 4.5. In node versions 3 to 4.3, credentials are still sent to another domain unless you turn this option off.
-* **Added** from n8n 1.90.0: you can attach node versions 3 to 4.5 to an **AI Agent** node as a tool, with the tool-only **Optimize Response** options. This replaced the separate **HTTP Request Tool** node.
-* **Added** from n8n 1.53.0: **Lowercase Headers**. Node versions 3 to 4.5.
-* **Added** from n8n 1.40.0: **SSL Certificates**. Node versions 3 to 4.5.
-* **Added** from n8n 1.15.1: **Pagination**. Node versions 3 to 4.5.
-
+* **新增**（自 n8n 2.50.0 和 n8n 3.4.0 起）：**Enable WebDAV Methods** 中的 SEARCH 方法。节点版本 3 至 4.5。
+* **新增**（自 n8n 2.40.0 起）：**Enable WebDAV Methods**，它会把 COPY、MKCOL、MOVE、PROPFIND 和 REPORT 加入 **Method**。节点版本 3 至 4.5。
+* **新增**（自 n8n 2.5.0 起）：**Send Credentials on Cross-Origin Redirect**。节点版本 3 至 4.5。在节点版本 3 至 4.3 中，除非你关闭此选项，凭据仍会发送到另一个域名。
+* **新增**（自 n8n 1.90.0 起）：你可以把节点版本 3 至 4.5 作为工具挂到 **AI Agent** 节点上，并使用仅限工具的 **Optimize Response** 选项。这取代了独立的 **HTTP Request Tool** 节点。
+* **新增**（自 n8n 1.53.0 起）：**Lowercase Headers**。节点版本 3 至 4.5。
+* **新增**（自 n8n 1.40.0 起）：**SSL Certificates**。节点版本 3 至 4.5。
+* **新增**（自 n8n 1.15.1 起）：**Pagination**。节点版本 3 至 4.5。

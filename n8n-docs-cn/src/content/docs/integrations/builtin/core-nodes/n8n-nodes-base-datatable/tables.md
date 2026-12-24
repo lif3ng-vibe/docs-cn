@@ -1,73 +1,72 @@
 ---
-title: "Table operations"
+title: "表操作"
 ---
 
 
-Reference documentation for Data Table node table operations, including create, delete, list, and update.
+Data Table 节点表操作的参考文档，包括创建、删除、列出和更新。
 
-Use table operations to create, delete, list and update data tables. Refer to the [Data Table node](/integrations/builtin/core-nodes/n8n-nodes-base-datatable/) documentation for more information on the node itself.
+用表操作创建、删除、列出和更新数据表。节点本身的更多信息参见 [Data Table 节点](/integrations/builtin/core-nodes/n8n-nodes-base-datatable/)文档。
 
-### Create a data table <a id="create-a-data-table"></a>
+### 创建数据表 <a id="create-a-data-table"></a>
 
-Use this operation to create a new data table.
+用此操作新建数据表。
 
-Enter these parameters:
+输入以下参数：
 
-* **Resource:** Select **Table**.
-* **Operation:** Select **Create**.
-* **Name:** Enter a name for the data table, or define using an expression.
-* **Columns:** Click **Add Column** to define parameters for the columns of the data table. You can add multiple columns. For each one:
-  * **Name:** Set a name for the column, or define using an expression.
-  * **Type:** Select the data type for the column: **Boolean**, **Date**, **Number**, or **String**.:
+* **Resource**：选择 **Table**。
+* **Operation**：选择 **Create**。
+* **Name**：输入数据表名称，或用表达式定义。
+* **Columns**：点击 **Add Column** 为数据表的列定义参数。可以添加多列。每一列：
+  * **Name**：设置列名，或用表达式定义。
+  * **Type**：选择列的数据类型：**Boolean**、**Date**、**Number** 或 **String**。
 
-#### Create a data table options <a id="create-a-data-table-options"></a>
+#### 创建数据表选项 <a id="create-a-data-table-options"></a>
 
-Use these options to further refine the action's behavior:
+用这些选项进一步细化操作行为：
 
-* **Reuse Existing Tables:** Enable to return an existing table if one exists with the same name, without throwing an error.
+* **Reuse Existing Tables**：开启后，如果已存在同名表，直接返回现有表而不报错。
 
-### Delete a data table <a id="delete-a-data-table"></a>
+### 删除数据表 <a id="delete-a-data-table"></a>
 
-Use this operation to permanently delete an existing data table. This action can't be undone.
+用此操作永久删除现有数据表。此操作无法撤销。
 
-Enter these parameters:
+输入以下参数：
 
-* **Resource:** Select **Table**.
-* **Operation:** Select **Delete**.
-* **Data table:** Select how to identify the data table to delete:
-  * **From list:** Select the table from a drop-down list of all your data tables.
-  * **By Name:** Enter the name of your data table.
-  * **By ID:** Enter the ID of your data table
+* **Resource**：选择 **Table**。
+* **Operation**：选择 **Delete**。
+* **Data table**：选择标识待删除数据表的方式：
+  * **From list**：从所有数据表的下拉列表中选择。
+  * **By Name**：输入数据表名称。
+  * **By ID**：输入数据表 ID
 
-### List data tables <a id="list-data-tables"></a>
+### 列出数据表 <a id="list-data-tables"></a>
 
-Use this operation to list existing data tables. You can return all tables, all tables up to a defined limit, or filter for tables to return.
+用此操作列出现有数据表。可以返回全部表、按上限返回部分表，或过滤要返回的表。
 
-Enter these parameters:
+输入以下参数：
 
-* **Resource:** Select **Table**.
-* **Operation:** Select **List**.
-* **Return All:** Enable to return all matching tables. Or, disable and enter a **Limit** for the number of tables to return, for example `50`.
+* **Resource**：选择 **Table**。
+* **Operation**：选择 **List**。
+* **Return All**：开启后返回所有匹配的表。也可以关闭它，在 **Limit** 中输入返回的表数量，例如 `50`。
 
-#### List data tables options <a id="list-data-tables-options"></a>
+#### 列出数据表选项 <a id="list-data-tables-options"></a>
 
-Use these options to further refine the action's behavior:
+用这些选项进一步细化操作行为：
 
-* **Filter by Name:** Enter a value or expression to return data tables whose names contain the specified text. Matching is case-insensitive.
-* **Sort Field:** Select a field to sort results on.
-* **Sort Direction:** Select whether to sort results in **Ascending** or **Descending** direction.
+* **Filter by Name**：输入值或表达式，返回名称包含指定文本的数据表。匹配不区分大小写。
+* **Sort Field**：选择用于排序的字段。
+* **Sort Direction**：选择按 **Ascending** 还是 **Descending** 方向排序。
 
-### Update a data table <a id="update-a-data-table"></a>
+### 更新数据表 <a id="update-a-data-table"></a>
 
-Use this operation to update the name of an existing data tables.
+用此操作更新现有数据表的名称。
 
-Enter these parameters:
+输入以下参数：
 
-* **Resource:** Select **Table**.
-* **Operation:** Select **Update**.
-* **Data table:** Select how to identify the data table to update:
-  * **From list:** Select the table from a drop-down list of all your data tables.
-  * **By Name:** Enter the name of your data table.
-  * **By ID:** Enter the ID of your data table
-* **New name:** Enter a value or expression to set a new name for the data table.
-
+* **Resource**：选择 **Table**。
+* **Operation**：选择 **Update**。
+* **Data table**：选择标识待更新数据表的方式：
+  * **From list**：从所有数据表的下拉列表中选择。
+  * **By Name**：输入数据表名称。
+  * **By ID**：输入数据表 ID
+* **New name**：输入值或表达式，为数据表设置新名称。

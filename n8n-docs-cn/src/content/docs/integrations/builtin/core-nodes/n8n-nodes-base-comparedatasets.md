@@ -1,41 +1,41 @@
 ---
-title: "Compare Datasets"
+title: "比较数据集（Compare Datasets）"
 ---
 
 
-Documentation for the Compare Datasets node in n8n, a workflow automation platform. Includes guidance on usage, and links to examples.
+本文介绍 n8n（一个工作流自动化平台）中的 Compare Datasets 节点，包含使用指引和示例链接。
 
-The Compare Datasets node helps you compare data from two input streams.
+Compare Datasets 节点帮助你比较来自两个输入流的数据。
 
-## Node parameters <a id="node-parameters"></a>
+## 节点参数 <a id="node-parameters"></a>
 
-1. Decide which fields to compare. In **Input A Field**, enter the name of the field you want to use from input stream A. In **Input B Field**, enter the name of the field you want to use from input stream B.
-2. **Optional**: You can compare by multiple fields. Select **Add Fields to Match** to set up more comparisons.
-3. Choose how to handle differences between the datasets. In **When There Are Differences**, select one of the following:
-   * **Use Input A Version** to treat input stream A as the source of truth.
-   * **Use Input B Version** to treat input stream B as the source of truth.
-   * **Use a Mix of Versions** to use different inputs for different fields.
-     * Use **Prefer** to select either **Input A Version** or **Input B Version** as the main source of truth.
-     * Enter input fields that are exceptions to **For Everything Except** to pull from the other input source. To add multiple input fields, enter a comma-separated list.
-   * **Include Both Versions** to include both input streams in the output, which may make the structure more complex.
-4. Decide whether to use **Fuzzy Compare**. When turned on, the comparison will tolerate small type differences when comparing fields. For example, the number 3 and the string `3` are treated as the same with **Fuzzy Compare** turned on, but wouldn't be treated the same with it turned off.
+1. 确定要比较哪些字段。在 **Input A Field** 中输入要用输入流 A 的哪个字段，在 **Input B Field** 中输入要用输入流 B 的哪个字段。
+2. **可选**：可以按多个字段比较。选择 **Add Fields to Match** 配置更多比较条件。
+3. 选择如何处理数据集之间的差异。在 **When There Are Differences** 中选择以下选项之一：
+   * **Use Input A Version**：把输入流 A 当作唯一权威来源。
+   * **Use Input B Version**：把输入流 B 当作唯一权威来源。
+   * **Use a Mix of Versions**：不同字段取用不同的输入。
+     * 用 **Prefer** 选择以 **Input A Version** 还是 **Input B Version** 作为主要权威来源。
+     * 在 **For Everything Except** 中输入例外的输入字段，这些字段将从另一个输入来源取值。要添加多个输入字段，输入逗号分隔的列表。
+   * **Include Both Versions**：把两个输入流都放进输出，这会让数据结构更复杂。
+4. 决定是否使用 **Fuzzy Compare**。开启后，比较字段时会容忍微小的类型差异。例如开启 **Fuzzy Compare** 时，数字 3 和字符串 `3` 会被视为相同；关闭时则不会。
 
-## Understand item comparison <a id="understand-item-comparison"></a>
+## 理解条目比较 <a id="understand-item-comparison"></a>
 
-Item comparison is a two stage process:
+条目比较分两个阶段：
 
-1. n8n checks if the values of the fields you selected to compare match across both inputs.
-2. If the fields to compare match, n8n then compares all fields within the items, to determine if the items are the same or different.
+1. n8n 检查所选比较字段在两个输入中的值是否一致。
+2. 如果比较字段匹配，n8n 再比较条目内的所有字段，判断条目是相同还是不同。
 
-## Node options <a id="node-options"></a>
+## 节点选项 <a id="node-options"></a>
 
-Use the node **Options** to refine your comparison or tweak comparison behavior.
+用节点 **Options** 细化比较或调整比较行为。
 
 ### Fields to Skip Comparing <a id="fields-to-skip-comparing"></a>
 
-Enter field names that you want to ignore in the comparison.
+输入要在比较中忽略的字段名。
 
-For example, if you compare the two datasets below using `person.language` as the **Fields to Match**, n8n returns them as different. If you add `person.name` to **Fields to Skip Comparing**, n8n returns them as matching.
+例如，用 `person.language` 作为 **Fields to Match** 比较下面的两个数据集，n8n 会判定它们不同；如果把 `person.name` 加入 **Fields to Skip Comparing**，n8n 会判定它们相同。
 
 ```json
 	// Input 1
@@ -90,13 +90,13 @@ For example, if you compare the two datasets below using `person.language` as th
 
 ### Disable Dot Notation <a id="disable-dot-notation"></a>
 
-Whether to disallow referencing child fields using `parent.child` in the field name (turned on) or allow it (turned off, default).
+是否禁止在字段名中用 `parent.child` 引用子字段（开启为禁止，默认关闭即允许）。
 
 ### Multiple Matches <a id="multiple-matches"></a>
 
-Choose how to handle duplicate data. The default is **Include All Matches**. You can choose **Include First Match Only**.
+选择如何处理重复数据。默认为 **Include All Matches**，也可以选择 **Include First Match Only**。
 
-For example, given these two datasets:
+例如，给定这两个数据集：
 
 ```json
 	// Input 1
@@ -143,20 +143,19 @@ For example, given these two datasets:
 	]
 ```
 
-n8n returns three items in the **Same Branch** tab. The data is the same in both branches.
+n8n 会在 **Same Branch** 标签页返回三个条目。两个分支中的数据相同。
 
-If you select **Include First Match Only**, n8n returns two items, in the **Same Branch** tab. The data is the same in both branches, but n8n only returns the first occurrence of the matching "apple" items.
+如果选择 **Include First Match Only**，n8n 在 **Same Branch** 标签页返回两个条目。两个分支的数据依然相同，只是 n8n 只返回匹配到的 "apple" 条目中的第一个。
 
-## Understand the output <a id="understand-the-output"></a>
+## 理解输出 <a id="understand-the-output"></a>
 
-There are four output options:
+有四种输出：
 
-* **In A only Branch**: Contains data that occurs only in the first input.
-* **Same Branch**: Contains data that's the same in both inputs.
-* **Different Branch**: Contains data that's different between inputs.
-* **In B only Branch**: Contains data that occurs only in the second output.
+* **In A only Branch**：包含只出现在第一个输入中的数据。
+* **Same Branch**：包含在两个输入中相同的数据。
+* **Different Branch**：包含两个输入之间不同的数据。
+* **In B only Branch**：包含只出现在第二个输入中的数据。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Compare Datasets integration templates](https://n8n.io/integrations/compare-datasets) or [search all templates](https://n8n.io/workflows/)
-
+[浏览 Compare Datasets 节点的集成模板](https://n8n.io/integrations/compare-datasets)或[搜索全部模板](https://n8n.io/workflows/)

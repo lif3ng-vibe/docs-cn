@@ -1,65 +1,64 @@
 ---
-title: "Email Trigger (IMAP)"
+title: "邮件触发器（IMAP）"
 ---
 
 
-Learn how to use the Email Trigger (IMAP) Trigger node in n8n. Follow technical documentation to integrate Email Trigger (IMAP) Trigger node into your workflows.
+了解如何在 n8n 中使用 Email Trigger (IMAP) 触发器节点。参考技术文档，把 Email Trigger (IMAP) 触发器节点集成到你的工作流中。
 
-Use the IMAP Email node to receive emails using an IMAP email server. This node is a trigger node.
+用 IMAP Email 节点通过 IMAP 邮件服务器接收邮件。该节点是一个触发器节点。
 
 :::note
-**Credential**
+**凭据**
 
-Refer to the [IMAP credentials documentation](/integrations/builtin/credentials/imap/) for authentication information for this node.
+此节点的身份验证信息参见 [IMAP 凭据文档](/integrations/builtin/credentials/imap/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Receive an email
 
-## Node parameters <a id="node-parameters"></a>
+## 节点参数 <a id="node-parameters"></a>
 
-Configure the node using the following parameters.
+用以下参数配置节点。
 
 ### Credential to connect with <a id="credential-to-connect-with"></a>
 
-Select or create an [IMAP credential](/integrations/builtin/credentials/imap/) to connect to the server with.
+选择或创建一个 [IMAP 凭据](/integrations/builtin/credentials/imap/)来连接服务器。
 
 ### Mailbox Name <a id="mailbox-name"></a>
 
-Enter the mailbox from which you want to receive emails.
+输入要从中接收邮件的 mailbox。
 
 ### Action <a id="action"></a>
 
-Choose whether you want an email marked as read when n8n receives it. **None** will leave it marked unread. **Mark as Read** will mark it as read.
+选择 n8n 收到邮件后是否将其标记为已读。**None** 会保持未读状态，**Mark as Read** 会标记为已读。
 
 ### Download Attachments <a id="download-attachments"></a>
 
-This toggle controls whether to download email attachments (turned on) or not (turned off). Only set this if necessary, since it increases processing.
+此开关控制是否下载邮件附件（开启为下载，关闭为不下载）。非必要不要打开，因为会增加处理开销。
 
 ### Format <a id="format"></a>
 
-Choose the format to return the message in from these options:
+从以下选项中选择返回消息的格式：
 
-* **RAW**: This format returns the full email message data with body content in the raw field as a base64url encoded string. It doesn't use the payload field.
-* **Resolved**: This format returns the full email with all data resolved and attachments saved as binary data.
-* **Simple**: This format returns the full email. Don't use it if you want to gather inline attachments.
+* **RAW**：返回完整的邮件数据，正文内容以 base64url 编码字符串放在 raw 字段中，不使用 payload 字段。
+* **Resolved**：返回解析完所有数据的完整邮件，附件保存为二进制数据。
+* **Simple**：返回完整邮件。如果要收集内嵌附件，不要使用此格式。
 
-## Node options <a id="node-options"></a>
+## 节点选项 <a id="node-options"></a>
 
-You can further configure the node using these **Options**.
+你可以用这些 **Options** 进一步配置节点。
 
 ### Custom Email Rules <a id="custom-email-rules"></a>
 
-Enter custom email fetching rules to determine which emails the node fetches.
+输入自定义邮件获取规则，决定节点抓取哪些邮件。
 
-Refer to [node-imap's search function criteria](https://github.com/mscdex/node-imap) for more information.
+更多信息参见 [node-imap 的搜索条件说明](https://github.com/mscdex/node-imap)。
 
 ### Force Reconnect Every Minutes <a id="force-reconnect-every-minutes"></a>
 
-Set an interval in minutes to force reconnection.
+设置一个以分钟为单位的间隔，强制重新连接。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Email Trigger (IMAP) node documentation integration templates](https://n8n.io/integrations/email-trigger-imap) or [search all templates](https://n8n.io/workflows/)
-
+[浏览 Email Trigger (IMAP) 节点的集成模板](https://n8n.io/integrations/email-trigger-imap)或[搜索全部模板](https://n8n.io/workflows/)

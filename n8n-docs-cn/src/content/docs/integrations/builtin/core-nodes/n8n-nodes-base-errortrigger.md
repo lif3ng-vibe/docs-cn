@@ -1,43 +1,43 @@
 ---
-title: "Error Trigger"
+title: "错误触发器（Error Trigger）"
 ---
 
 
-Learn how to use the Error Trigger node in n8n. Follow technical documentation to integrate Error Trigger node into your workflows.
+了解如何在 n8n 中使用 Error Trigger 节点。参考技术文档，把 Error Trigger 节点集成到你的工作流中。
 
-When an automatic workflow run fails, the **Error Trigger** node starts the error workflow selected in that workflow's settings and passes it details about the failure.
+当工作流的自动运行失败时，**Error Trigger** 节点会启动该工作流设置中选定的错误工作流，并把失败的详细信息传给它。
 
-You can use the Error Trigger node to create error workflows. When another linked workflow fails, this node gets details about the failed workflow and the errors, and runs the error workflow.
+你可以用 Error Trigger 节点创建错误工作流。当其他关联工作流失败时，此节点会获取失败工作流和错误的详细信息，并运行错误工作流。
 
-## Usage <a id="usage"></a>
+## 用法 <a id="usage"></a>
 
-1. Create a new workflow, with the Error Trigger as the first node.
-2. Give the workflow a name, for example `Error Handler`.
-3. Select **Save**.
-4. In the workflow where you want to use this error workflow:
-   1. Select **Options** <img src="/img/ZW51LnBuZw-three-dot-options-menu.png" alt="Options menu icon" data-size="line"> > **Settings**.
-   2. In **Error workflow**, select the workflow you just created. For example, if you used the name Error Handler, select **Error handler**.
-   3. Select **Save**. Now, when this workflow errors, the related error workflow runs.
+1. 新建一个工作流，把 Error Trigger 作为第一个节点。
+2. 给工作流命名，例如 `Error Handler`。
+3. 选择 **Save**。
+4. 在要使用此错误工作流的工作流中：
+   1. 选择 **Options** <img src="/img/ZW51LnBuZw-three-dot-options-menu.png" alt="Options menu icon" data-size="line"> > **Settings**。
+   2. 在 **Error workflow** 中选择刚创建的工作流。例如，如果命名为 Error Handler，就选择 **Error handler**。
+   3. 选择 **Save**。此后该工作流出错时，对应的错误工作流就会运行。
 
-Note the following:
+请注意以下几点：
 
-* You have to publish the workflow that uses the **Error Trigger** node.
-* If a workflow contains the Error Trigger node, by default, the workflow uses itself as the error workflow.
-* You can't test error workflows when running workflows manually. The Error Trigger only runs when an automatic workflow errors.
+* 使用 **Error Trigger** 节点的工作流必须发布。
+* 如果工作流包含 Error Trigger 节点，默认情况下工作流会把自身用作错误工作流。
+* 手动运行工作流时无法测试错误工作流。Error Trigger 只在工作流自动运行出错时触发。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Error Trigger node documentation integration templates](https://n8n.io/integrations/error-trigger) or [search all templates](https://n8n.io/workflows/)
+[浏览 Error Trigger 节点的集成模板](https://n8n.io/integrations/error-trigger)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-You can use the [Stop And Error](/integrations/builtin/core-nodes/n8n-nodes-base-stopanderror/) node to send custom messages to the Error Trigger.
+可以用 [Stop And Error](/integrations/builtin/core-nodes/n8n-nodes-base-stopanderror/) 节点向 Error Trigger 发送自定义消息。
 
-Read more about [Error workflows](/build/flow-logic/handle-errors-gracefully/) in n8n workflows.
+进一步了解 n8n 工作流中的[错误工作流](/build/flow-logic/handle-errors-gracefully/)。
 
-## Error data <a id="error-data"></a>
+## 错误数据 <a id="error-data"></a>
 
-The default error data received by the Error Trigger is:
+Error Trigger 收到的默认错误数据如下：
 
 ```json
 [
@@ -62,13 +62,13 @@ The default error data received by the Error Trigger is:
 
 ```
 
-All information is always present, except:
+所有信息始终存在，以下除外：
 
-* `execution.id`: requires the execution to be saved in the database. Not present if the error is in the trigger node of the main workflow, as the workflow doesn't execute.
-* `execution.url`: requires the execution to be saved in the database. Not present if the error is in the trigger node of the main workflow, as the workflow doesn't execute.
-* `execution.retryOf`: only present when the execution is a retry of a failed execution.
+* `execution.id`：需要执行已保存到数据库。如果错误发生在主工作流的触发器节点中则不存在，因为工作流没有执行。
+* `execution.url`：需要执行已保存到数据库。如果错误发生在主工作流的触发器节点中则不存在，因为工作流没有执行。
+* `execution.retryOf`：仅当该执行是对某次失败执行的重试时才存在。
 
-If the error is caused by the trigger node of the main workflow, rather than a later stage, the data sent to the error workflow is different. There's less information in `execution{}` and more in `trigger{}`:
+如果错误由主工作流的触发器节点引起，而不是后续阶段，发送到错误工作流的数据会有所不同：`execution{}` 中的信息更少，`trigger{}` 中的信息更多：
 
 ```json
 {
@@ -94,4 +94,3 @@ If the error is caused by the trigger node of the main workflow, rather than a l
   }
 }
 ```
-

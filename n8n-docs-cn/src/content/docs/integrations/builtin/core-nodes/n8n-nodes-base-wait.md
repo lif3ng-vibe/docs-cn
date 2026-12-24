@@ -3,231 +3,230 @@ title: "Wait"
 ---
 
 
-Documentation for the Wait node in n8n, a workflow automation platform. Includes guidance on usage, and links to examples.
+本文介绍 n8n（一个工作流自动化平台）中的 Wait 节点，包含使用指引和示例链接。
 
-Use the Wait node pause your workflow's execution. When the workflow pauses it offloads the execution data to the database. When the resume condition is met, the workflow reloads the data and the execution continues.
+用 Wait 节点暂停工作流的执行。工作流暂停时，执行数据会被转存到数据库。当恢复条件满足时，工作流会重新加载数据并继续执行。
 
-## Node versions
+## 节点版本
 
-This page describes **node version 1.2**, the default for new **Wait** nodes.
+本页介绍**节点版本 1.2**，即新建 **Wait** 节点的默认版本。
 
-| Node version             | Status    | Available from           | Change type                                | Summary                                                                     |
+| 节点版本                 | 状态       | 起始版本                     | 变更类型                                    | 摘要                                                                        |
 | ------------------------ | --------- | ------------------------ | ------------------------------------------ | --------------------------------------------------------------------------- |
-| [1.2](#node-version-1.2) | Default   | n8n 2.50.0 and n8n 3.4.0 | Behavior changed                           | A **Custom HTML** form element shows expression values unchanged.           |
-| [1.1](#node-version-1.1) | Supported | n8n 1.32.0               | Behavior changed, Default changed, Removed | Waits 5 seconds by default. Receives files on webhook resume automatically. |
-| [1](#node-version-1)     | Supported | n8n 0.135.0              | Initial                                    | First node version.                                                         |
+| [1.2](#node-version-1.2) | Default   | n8n 2.50.0 和 n8n 3.4.0  | Behavior changed                           | **Custom HTML** 表单元素按原样显示表达式值。                             |
+| [1.1](#node-version-1.1) | Supported | n8n 1.32.0               | Behavior changed, Default changed, Removed | 默认等待 5 秒。webhook 恢复时自动接收文件。                                  |
+| [1](#node-version-1)     | Supported | n8n 0.135.0              | Initial                                    | 首个节点版本。                                                        |
 
-For what each status means and how to move to a newer node version, refer to [Node versions](/integrations/builtin/node-versions/).
+各状态的含义以及如何迁移到更新的节点版本，参见 [节点版本](/integrations/builtin/node-versions/)。
 
-### Choose a node version
+### 选择节点版本
 
-* **New workflows**: use node version 1.2.
-* **Existing workflows on node version 1.1**: add a new **Wait** node on node version 1.2 if a **Custom HTML** form element uses an expression whose value can contain `$`. There are no **Security** or **Breaking** entries.
-* **Existing workflows on node version 1**: to use node version 1.2, add a new **Wait** node and set it up again. There are no **Security** or **Breaking** entries. If the old node waits for the default of 1 hour, set **Wait Amount** and **Wait Unit** in the new node, because its default is 5 seconds.
+* **新建工作流**：使用节点版本 1.2。
+* **节点版本 1.1 的现有工作流**：如果某个 **Custom HTML** 表单元素使用了取值可能包含 `$` 的表达式，请在节点版本 1.2 上添加新的 **Wait** 节点。没有 **Security** 或 **Breaking** 条目。
+* **节点版本 1 的现有工作流**：要使用节点版本 1.2，添加新的 **Wait** 节点并重新配置。没有 **Security** 或 **Breaking** 条目。如果旧节点等待的是默认的 1 小时，请在新节点中设置 **Wait Amount** 和 **Wait Unit**，因为新版本的默认值是 5 秒。
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
-These parameters apply to node version 1.2.
+这些参数适用于节点版本 1.2。
 
-The Wait node can **Resume** on the following conditions:
+Wait 节点可以在以下条件下恢复执行（**Resume**）：
 
-* [**After Time Interval**](#after-time-interval): The node waits for a certain amount of time.
-* [**At Specified Time**](#at-specified-time): The node waits until a specific time.
-* [**On Webhook Call**](#on-webhook-call): The node waits until it receives an HTTP call.
-* [**On Form Submitted**](#on-form-submitted): The node waits until it receives a form submission.
+* [**After Time Interval**](#after-time-interval)：节点等待一段时间。
+* [**At Specified Time**](#at-specified-time)：节点等待到特定时间。
+* [**On Webhook Call**](#on-webhook-call)：节点等待直到收到 HTTP 调用。
+* [**On Form Submitted**](#on-form-submitted)：节点等待直到收到表单提交。
 
-Refer to the more detailed sections below for more detailed instructions.
+更详细的说明见下方各节。
 
 ### After Time Interval <a id="after-time-interval"></a>
 
-Wait for a certain amount of time.
+等待一段时间。
 
-This parameter includes two more fields:
+此参数还包含两个字段：
 
-* **Wait Amount**: Enter the amount of time to wait. The default is 5.
-* **Wait Unit**: Select the unit of measure for the **Wait Amount**. The default is **Seconds**. Choose from:
+* **Wait Amount**：输入要等待的时间量。默认为 5。
+* **Wait Unit**：选择 **Wait Amount** 的计量单位。默认为 **Seconds**。可选：
   * **Seconds**
   * **Minutes**
   * **Hours**
   * **Days**
 
-From node version 1.1, a new node waits 5 seconds. Node version 1 defaults to 1 hour.
+从节点版本 1.1 起，新建节点默认等待 5 秒。节点版本 1 默认为 1 小时。
 
-Refer to [Time-based operations](#time-based-operations) for more detail on how these intervals work and the timezone used.
+关于这些时间间隔的工作方式及所用时区的更多细节，参见[基于时间的操作](#time-based-operations)。
 
 ### At Specified Time <a id="at-specified-time"></a>
 
-Wait until a specific date and time to continue. Use the date and time picker to set the **Date and Time**.
+等待到特定日期和时间再继续。用日期时间选择器设置 **Date and Time**。
 
-Refer to [Time-based operations](#time-based-operations) for more detail on the timezone used.
+所用时区的更多细节参见[基于时间的操作](#time-based-operations)。
 
 ### On Webhook Call <a id="on-webhook-call"></a>
 
-This parameter enables your workflows to resume when the Wait node receives an HTTP call.
+此参数让工作流可以在 Wait 节点收到 HTTP 调用时恢复执行。
 
-The webhook URL that resumes the execution when called is generated at runtime. The Wait node provides the `$execution.resumeUrl` variable so that you can reference and send the yet-to-be-generated URL wherever needed, for example to a third-party service or in an email.
+被调用后恢复执行的 webhook URL 在运行时生成。Wait 节点提供 `$execution.resumeUrl` 变量，让你在 URL 尚未生成时就能引用并发送到需要的地方，例如第三方服务或邮件中。
 
-When the workflow executes, the Wait node generates the resume URL and the webhook(s) in your workflow using the `$execution.resumeUrl`. This generated URL is unique to each execution, so your workflow can contain multiple Wait nodes and as the webhook URL is called it will resume each Wait node sequentially.
+工作流执行时，Wait 节点会用 `$execution.resumeUrl` 生成恢复 URL 以及工作流中的 webhook。生成的 URL 对每次执行都是唯一的，因此工作流可以包含多个 Wait 节点——webhook URL 被调用时，会按顺序恢复每个 Wait 节点。
 
-For this **Resume** style, set more parameters listed below.
+对于这种 **Resume** 方式，还需设置以下参数。
 
 #### Authentication <a id="authentication"></a>
 
-Select if and how incoming resume-webhook-requests to `$execution.resumeUrl` should be authenticated. Options include:
+选择是否验证、以及如何验证发往 `$execution.resumeUrl` 的恢复 webhook 请求。可选值包括：
 
-* **Basic Auth**: Use basic authentication. Select or enter a new **Credential for Basic Auth** to use.
-* **Header Auth**: Use header authentication. Select or enter a new **Credential for Header Auth** to use.
-* **JWT Auth**: Use JWT authentication. Select or enter a new **Credential for JWT Auth** to use.
-* **None**: Don't use authentication.
+* **Basic Auth**：使用基本身份验证。选择或新建要使用的 **Credential for Basic Auth**。
+* **Header Auth**：使用 header 身份验证。选择或新建要使用的 **Credential for Header Auth**。
+* **JWT Auth**：使用 JWT 身份验证。选择或新建要使用的 **Credential for JWT Auth**。
+* **None**：不使用身份验证。
 
 :::note
-**Auth reference**
+**身份验证参考**
 
-Refer to the [Webhook node | Authentication documentation](/integrations/builtin/core-nodes/n8n-nodes-base-webhook/#supported-authentication-methods) for more information on each auth type.
+各身份验证类型的更多信息，参见 [Webhook 节点 | 身份验证文档](/integrations/builtin/core-nodes/n8n-nodes-base-webhook/#supported-authentication-methods)。
 :::
 
 #### HTTP Method <a id="http-method"></a>
 
-Select the HTTP method the webhook should use. Refer to the [Webhook node | HTTP Method documentation](/integrations/builtin/core-nodes/n8n-nodes-base-webhook/#http-method) for more information.
+选择 webhook 要使用的 HTTP 方法。更多信息参见 [Webhook 节点 | HTTP Method 文档](/integrations/builtin/core-nodes/n8n-nodes-base-webhook/#http-method)。
 
 #### Response Code <a id="response-code"></a>
 
-Enter the Response Code the webhook should return. You can use common codes or enter a custom code.
+输入 webhook 要返回的响应代码（Response Code）。可以使用常见代码，也可以输入自定义代码。
 
 #### Respond <a id="respond"></a>
 
-Set when and how to respond to the webhook from these options:
+从以下选项中选择响应 webhook 的时机和方式：
 
-* **Immediately**: Respond as soon as the node executes.
-* **When Last Node Finishes**: Return the response code and the data output from the last node executed in the workflow. If you select this option, also set:
-  * **Response Data**: Select what data should be returned and what format to use. Options include:
-    * **All Entries**: Returns all the entries of the last node in an array.
-    * **First Entry JSON**: Return the JSON data of the first entry of the last node in a JSON object.
-    * **First Entry Binary**: Return the binary data of the first entry of the last node in a binary file.
-    * **No Response Body**: Return with no body.
-* **Using 'Respond to Webhook' Node**: Respond as defined in the [Respond to Webhook](/integrations/builtin/core-nodes/n8n-nodes-base-respondtowebhook/) node.
+* **Immediately**：节点执行后立即响应。
+* **When Last Node Finishes**：返回响应代码，以及工作流中最后执行的节点输出的数据。选择此选项后还需设置：
+  * **Response Data**：选择要返回的数据及使用的格式。可选值包括：
+    * **All Entries**：以数组形式返回最后一个节点的全部条目。
+    * **First Entry JSON**：以 JSON 对象形式返回最后一个节点第一条条目的 JSON 数据。
+    * **First Entry Binary**：以二进制文件形式返回最后一个节点第一条条目的二进制数据。
+    * **No Response Body**：不返回响应体。
+* **Using 'Respond to Webhook' Node**：按 [Respond to Webhook](/integrations/builtin/core-nodes/n8n-nodes-base-respondtowebhook/) 节点中的定义响应。
 
 #### Limit Wait Time <a id="limit-wait-time"></a>
 
-Set whether the workflow will automatically resume execution after a specific limit type (turned on) or not (turned off). If turned on, also set:
+设置是否在达到特定限制类型后自动恢复工作流执行（开关打开则启用，关闭则不启用）。开启后还需设置：
 
-* **Limit Type**: Select what type of limit to enforce from these options:
-  * **After Time Interval**: Wait for a certain amount of time.
-    * Enter the limit's **Amount** of time.
-    * Select the limit's **Unit** of time.
-  * **At Specified Time**: Wait until a specific date and time to resume.
-    * **Max Date and Time**: Use the date and time picker to set the specified time the node should resume.
+* **Limit Type**：从以下选项中选择要采用的限制类型：
+  * **After Time Interval**：等待一段时间。
+    * 输入限制的时长 **Amount**。
+    * 选择限制的时间单位 **Unit**。
+  * **At Specified Time**：等待到特定日期和时间再恢复。
+    * **Max Date and Time**：用日期时间选择器设置节点应恢复的指定时间。
 
-#### On Webhook Call options <a id="on-webhook-call-options"></a>
+#### On Webhook Call 选项 <a id="on-webhook-call-options"></a>
 
-* **Field Name for Binary Data**: Enter the name of the binary property to write the data of the received file to. This option's only relevant if binary data is received. From node version 1.1, the node receives files without extra settings.
-* **Ignore Bots**: Set whether to ignore requests from bots like link previewers and web crawlers (turned on) or not (turned off).
-* **IP(s) Allowlist**: Enter IP addresses here to limit who (or what) can invoke the webhook URL. Enter a comma-separated list of allowed IP addresses. Access from IPs outside the allowlist throws a 403 error. If left blank, all IP addresses can invoke the webhook URL.
-* **No Response Body**: Set whether n8n should send a body in the response (turned off) or prevent n8n from sending a body in the response (turned on).
-* **Raw Body**: Set whether to return the body in a raw format like JSON or XML (turned on) or not (turned off).
-* **Response Data**: Enter any custom data you want to send in the response.
-* **Response Headers**: Send more headers in the webhook response. Refer to [MDN Web Docs | Response header](https://developer.mozilla.org/en-US/docs/Glossary/Response_header) to learn more about response headers.
-* **Webhook Suffix**: Enter a suffix to append to the resume URL. This is useful for creating unique webhook URLs for each Wait node when a workflow contains multiple Wait nodes. Note that the generated `$resumeWebhookUrl` won't automatically include this suffix, you must manually append it to the webhook URL before exposing it.
+* **Field Name for Binary Data**：输入用于写入所收到文件数据的二进制属性名。此选项只在收到二进制数据时才有意义。从节点版本 1.1 起，节点无需额外设置即可接收文件。
+* **Ignore Bots**：设置是否忽略来自链接预览器、网页爬虫等机器人的请求（开关打开则忽略，关闭则不忽略）。
+* **IP(s) Allowlist**：在此输入 IP 地址，限制谁（或什么）可以调用 webhook URL。输入以逗号分隔的允许 IP 列表。白名单之外的 IP 访问会抛出 403 错误。留空则所有 IP 地址都可以调用该 webhook URL。
+* **No Response Body**：设置是让 n8n 在响应中包含响应体（开关关闭），还是阻止 n8n 发送响应体（开关打开）。
+* **Raw Body**：设置是否以 JSON 或 XML 等原始格式返回响应体（开关打开则返回，关闭则不返回）。
+* **Response Data**：输入要在响应中发送的任意自定义数据。
+* **Response Headers**：在 webhook 响应中发送更多 header。响应 header 的更多信息参见 [MDN Web Docs | Response header](https://developer.mozilla.org/en-US/docs/Glossary/Response_header)。
+* **Webhook Suffix**：输入要追加到恢复 URL 末尾的后缀。当工作流包含多个 Wait 节点时，这有助于为每个 Wait 节点创建唯一的 webhook URL。注意生成的 `$resumeWebhookUrl` 不会自动包含该后缀，必须在对外提供之前手动把它追加到 webhook URL 上。
 
-#### On Webhook Call limitations <a id="on-webhook-call-limitations"></a>
+#### On Webhook Call 的限制 <a id="on-webhook-call-limitations"></a>
 
-There are some limitations to keep in mind when using On Webhook Call:
+使用 On Webhook Call 时需要注意以下限制：
 
-* Partial executions of your workflow changes the `$resumeWebhookUrl`, so be sure that the node sending this URL to your desired third-party runs in the same execution as the Wait node.
+* 工作流的部分执行（partial execution）会改变 `$resumeWebhookUrl`，因此请确保把这个 URL 发送到目标第三方服务的节点与 Wait 节点在同一次执行中运行。
 
 ### On Form Submitted <a id="on-form-submitted"></a>
 
-Wait for a form submission before continuing. Set up these parameters:
+等待表单提交后再继续。需设置以下参数：
 
 #### Form Title <a id="form-title"></a>
 
-Enter the title to display at the top of the form.
+输入显示在表单顶部的标题。
 
 #### Form Description <a id="form-description"></a>
 
-Enter a form description to display beneath the title. This description can help prompt the user on how to complete the form.
+输入显示在标题下方的表单描述。这段描述可以提示用户如何填写表单。
 
 #### Form Fields <a id="form-fields"></a>
 
-Set up each field you want to appear on your form using these parameters:
+用以下参数配置表单中要显示的每个字段：
 
-* **Field Label**: Enter the field label you want to appear in the form.
-* **Field Type**: Select the type of field to display in the form. Choose from:
+* **Field Label**：输入要显示在表单中的字段标签。
+* **Field Type**：选择要在表单中显示的字段类型。可选：
   * **Date**
-  * **Dropdown List**: Enter each dropdown options in the **Field Options**.
-    * **Multiple Choice**: Select whether the user can select a single dropdown option (turned off) or multiple dropdown options (turned on)
+  * **Dropdown List**：在 **Field Options** 中输入每个下拉选项。
+    * **Multiple Choice**：设置用户是只能选择单个下拉选项（开关关闭）还是可以选择多个下拉选项（开关打开）
   * **Number**
   * **Password**
   * **Text**
   * **Textarea**
-* **Required Field**: Set whether the user must complete this field in order to submit the form (turned on) or if the user can submit the form without completing it (turned off).
+* **Required Field**：设置用户是否必须填写此字段才能提交表单（开关打开则必须填写，关闭则可不填写直接提交）。
 
 #### Respond When <a id="respond-when"></a>
 
-Set when to respond to the form submission. Choose from:
+设置何时响应表单提交。可选：
 
-* **Form Is Submitted**: Respond as soon as this node receives the form submission.
-* **Workflow Finishes**: Respond when the last node of this workflow finishes.
-* **Using 'Respond to Webhook' Node**: Respond when the [Respond to Webhook](/integrations/builtin/core-nodes/n8n-nodes-base-respondtowebhook/) node executes.
+* **Form Is Submitted**：此节点收到表单提交后立即响应。
+* **Workflow Finishes**：工作流最后一个节点结束后响应。
+* **Using 'Respond to Webhook' Node**：[Respond to Webhook](/integrations/builtin/core-nodes/n8n-nodes-base-respondtowebhook/) 节点执行时响应。
 
 #### Limit Wait Time <a id="limit-wait-time"></a>
 
-Set whether the workflow will automatically resume execution after a specific limit type (turned on) or not (turned off).
+设置是否在达到特定限制类型后自动恢复工作流执行（开关打开则启用，关闭则不启用）。
 
-If turned on, also set:
+开启后还需设置：
 
-* **Limit Type**: Select what type of limit to enforce from these options:
-  * **After Time Interval**: Wait for a certain amount of time.
-    * Enter the limit's **Amount** of time.
-    * Select the limit's **Unit** of time.
-  * **At Specified Time**: Wait until a specific date and time to resume.
-    * **Max Date and Time**: Use the date and time picker to set the specified time the node should resume.
+* **Limit Type**：从以下选项中选择要采用的限制类型：
+  * **After Time Interval**：等待一段时间。
+    * 输入限制的时长 **Amount**。
+    * 选择限制的时间单位 **Unit**。
+  * **At Specified Time**：等待到特定日期和时间再恢复。
+    * **Max Date and Time**：用日期时间选择器设置节点应恢复的指定时间。
 
-#### On Form Response options <a id="on-form-response-options"></a>
+#### On Form Response 选项 <a id="on-form-response-options"></a>
 
-* **Form Response**: Choose how and what you want the form to **Respond With** from these options:
-  * **Form Submitted Text**: The form displays whatever text is entered in **Text to Show** after a user fills out the form. Use this option if you want to display a confirmation message.
-  * **Redirect URL**: The form will redirect the user to the **URL to Redirect to** after they fill out the form. This must be a valid URL.
-* **Webhook Suffix**: Enter a suffix to append to the resume URL. This is useful for creating unique webhook URLs for each Wait node when a workflow contains multiple Wait nodes. Note that the generated `$resumeWebhookUrl` won't automatically include this suffix, you must manually append it to the webhook URL before exposing it.
+* **Form Response**：从以下选项中选择表单 **Respond With** 的方式和内容：
+  * **Form Submitted Text**：用户填写表单后，表单会显示 **Text to Show** 中输入的文本。想显示确认消息时使用此选项。
+  * **Redirect URL**：用户填写表单后，表单会把用户重定向到 **URL to Redirect to**。必须是有效 URL。
+* **Webhook Suffix**：输入要追加到恢复 URL 末尾的后缀。当工作流包含多个 Wait 节点时，这有助于为每个 Wait 节点创建唯一的 webhook URL。注意生成的 `$resumeWebhookUrl` 不会自动包含该后缀，必须在对外提供之前手动把它追加到 webhook URL 上。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Wait integration templates](https://n8n.io/integrations/wait) or [search all templates](https://n8n.io/workflows/).
+[浏览 Wait 节点的集成模板](https://n8n.io/integrations/wait)或[搜索全部模板](https://n8n.io/workflows/)。
 
-## Time-based operations <a id="time-based-operations"></a>
+## 基于时间的操作 <a id="time-based-operations"></a>
 
-For the time-based resume operations, note that:
+对于基于时间的恢复操作，请注意：
 
-* For wait times less than 65 seconds, the workflow doesn't offload execution data to the database. Instead, the process continues to run and the execution resumes after the specified interval passes.
-* The n8n server time is always used regardless of the timezone setting. Workflow timezone settings, and any changes made to them, don't affect the Wait node interval or specified time.
+* 等待时间少于 65 秒时，工作流不会把执行数据转存到数据库，而是进程继续运行，指定的时间间隔过后执行即恢复。
+* 无论时区设置如何，都始终使用 n8n 服务器时间。工作流时区设置及其后续变更不影响 Wait 节点的时间间隔或指定时间。
 
-## Version history
+## 版本历史
 
-Newest node version first. Each entry lists only what changed from the previous node version. Each **Upgrade from** note says what to check in the new node when you [move to a newer node version](/integrations/builtin/node-versions/#move-to-a-newer-node-version).
+按节点版本从新到旧排列。每个条目只列出相对上一个节点版本的变化。每条 **Upgrade from** 说明指出[迁移到更新的节点版本](/integrations/builtin/node-versions/#move-to-a-newer-node-version)时需要在新节点中检查的内容。
 
-### Node version 1.2
+### 节点版本 1.2 <a id="node-version-1.2"></a>
 
-Available from n8n 2.50.0 and n8n 3.4.0. Default for new nodes.
+从 n8n 2.50.0 和 n8n 3.4.0 起可用。新建节点的默认版本。
 
-* **Behavior changed**: with **Resume** set to **On Form Submitted**, a **Custom HTML** form element shows the value of each `{{ }}` expression unchanged. In earlier node versions, `$&`, `$$`, `$'`, and `` $` `` in a value change the text. For example, `$$` shows as `$`, and `$&` shows the expression itself.
+* **Behavior changed**：**Resume** 设为 **On Form Submitted** 时，**Custom HTML** 表单元素会按原样显示每个 `{{ }}` 表达式的值。在更早的节点版本中，值里的 `$&`、`$$`、`$'` 和 `` $` `` 会改变文本。例如 `$$` 显示为 `$`，`$&` 显示表达式本身。
 
-**Upgrade from node version 1.1**: if you doubled `$` signs in an expression value to work around this, remove the extra `$` signs.
+**从节点版本 1.1 升级**：如果你曾为了绕过此问题而在表达式值里把 `$` 写成两个，请删除多余的 `$`。
 
-### Node version 1.1
+### 节点版本 1.1 <a id="node-version-1.1"></a>
 
-Available from n8n 1.32.0.
+从 n8n 1.32.0 起可用。
 
-* **Default changed**: **Wait Amount** defaults to 5 and **Wait Unit** to **Seconds**. Node version 1 defaults to 1 hour.
-* **Behavior changed**: with **Resume** set to **On Webhook Call**, when n8n can't parse the request body, for example an image or a PDF, the node stores it as binary data. Node version 1 needs the **Binary File** option for this.
-* **Behavior changed**: with **Resume** set to **On Webhook Call**, the node reads a text body as data. Node version 1 with **Binary File** on stores it as binary data.
-* **Removed**: the **Binary File** option.
-* **Renamed**: **Put Output File in Field** becomes **Field Name for Binary Data**, for every HTTP method.
+* **Default changed**：**Wait Amount** 默认为 5，**Wait Unit** 默认为 **Seconds**。节点版本 1 默认为 1 小时。
+* **Behavior changed**：**Resume** 设为 **On Webhook Call** 时，如果 n8n 无法解析请求体（例如图片或 PDF），节点会把它存为二进制数据。节点版本 1 需要借助 **Binary File** 选项才能做到。
+* **Behavior changed**：**Resume** 设为 **On Webhook Call** 时，节点会把文本请求体读取为数据。开启 **Binary File** 的节点版本 1 会把它存为二进制数据。
+* **Removed**：移除了 **Binary File** 选项。
+* **Renamed**：所有 HTTP 方法下，**Put Output File in Field** 更名为 **Field Name for Binary Data**。
 
-**Upgrade from node version 1**: if the old node waits for the default of 1 hour, set **Wait Amount** to 1 and **Wait Unit** to **Hours** in the new node. If you doubled `$` signs in a **Custom HTML** expression value to work around the behavior that node version 1.2 fixes, remove the extra `$` signs. If the old node uses **Binary File** with **Resume** set to **On Webhook Call**, check **Field Name for Binary Data** in the new node.
+**从节点版本 1 升级**：如果旧节点等待的是默认的 1 小时，请在新节点中把 **Wait Amount** 设为 1、**Wait Unit** 设为 **Hours**。如果你曾在 **Custom HTML** 表达式值里把 `$` 写成两个来绕过节点版本 1.2 修复的行为，请删除多余的 `$`。如果旧节点在 **Resume** 设为 **On Webhook Call** 时使用了 **Binary File**，请检查新节点中的 **Field Name for Binary Data**。
 
-### Node version 1
+### 节点版本 1 <a id="node-version-1"></a>
 
-Available from n8n 0.135.0.
+从 n8n 0.135.0 起可用。
 
-* **Initial**: the first node version.
-
+* **Initial**：首个节点版本。

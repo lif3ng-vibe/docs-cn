@@ -3,36 +3,35 @@ title: "Stop And Error"
 ---
 
 
-Documentation for the Stop And Error node in n8n, a workflow automation platform. Includes guidance on usage, and links to examples.
+本文介绍 n8n（一个工作流自动化平台）中的 Stop And Error 节点，包含使用指引和示例链接。
 
-Use the Stop And Error node to display custom error messages, cause executions to fail under certain conditions, and send custom error information to error workflows.
+用 Stop And Error 节点显示自定义错误消息、让执行在特定条件下失败，并向错误工作流发送自定义错误信息。
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Error Message
 * Error Object
 
-## Node parameters <a id="node-parameters"></a>
+## 节点参数 <a id="node-parameters"></a>
 
-Both operations include one node parameter, the **Error Type**. Use this parameter to select the type of error to throw. Choose between the two operations: **Error Message** and **Error Object**.
+两个操作都有一个节点参数：**Error Type**。用它选择要抛出的错误类型。可在两个操作之间选择：**Error Message** 和 **Error Object**。
 
-The other parameters depend on which operation you select.
+其余参数取决于你选择的操作。
 
-### Error Message parameters <a id="error-message-parameters"></a>
+### Error Message 参数 <a id="error-message-parameters"></a>
 
-The Error Message Error Type adds one parameter, the **Error Message** field. Enter the message you'd like to throw.
+Error Message 错误类型会增加一个参数：**Error Message** 字段。输入要抛出的消息。
 
-### Error Object parameters <a id="error-object-parameters"></a>
+### Error Object 参数 <a id="error-object-parameters"></a>
 
-The Error Object Error Type adds one parameter, the **Error Object**. Enter a JSON object that contains the error properties you'd like to throw.
+Error Object 错误类型会增加一个参数：**Error Object**。输入一个 JSON 对象，包含要抛出的错误属性。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse Stop And Error integration templates](https://n8n.io/integrations/stop-and-error) or [search all templates](https://n8n.io/workflows/)
+[浏览 Stop And Error 节点的集成模板](https://n8n.io/integrations/stop-and-error)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-You can use the Stop And Error node with the [Error trigger](/integrations/builtin/core-nodes/n8n-nodes-base-errortrigger/) node.
+可以把 Stop And Error 节点与 [Error Trigger](/integrations/builtin/core-nodes/n8n-nodes-base-errortrigger/) 节点搭配使用。
 
-Read more about [Error workflows](/build/flow-logic/handle-errors-gracefully/) in n8n workflows.
-
+进一步了解 n8n 工作流中的[错误工作流](/build/flow-logic/handle-errors-gracefully/)。

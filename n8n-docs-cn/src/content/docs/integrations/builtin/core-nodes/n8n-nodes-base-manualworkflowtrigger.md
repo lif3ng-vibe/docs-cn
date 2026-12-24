@@ -3,26 +3,25 @@ title: "Manual Trigger"
 ---
 
 
-Learn how to use the Manual Trigger node in n8n. Follow technical documentation to integrate Manual Trigger node into your workflows.
+了解如何在 n8n 中使用 Manual Trigger 节点。参考技术文档，把 Manual Trigger 节点集成到你的工作流中。
 
-Use this node if you want to start a workflow by selecting **Execute Workflow** and don't want any option for the workflow to run automatically.
+如果你想通过选择 **Execute Workflow** 来启动工作流，且不希望工作流有任何自动运行的方式，就可以使用此节点。
 
-Workflows always need a trigger, or start point. Most workflows start with a trigger node firing in response to an external event or the [Schedule Trigger](/integrations/builtin/core-nodes/n8n-nodes-base-scheduletrigger/) firing on a set schedule.
+工作流总是需要一个触发器，也就是起始点。大多数工作流以触发器节点开头，由它响应外部事件，或由 [Schedule Trigger](/integrations/builtin/core-nodes/n8n-nodes-base-scheduletrigger/) 按设定的定时触发。
 
-The Manual Trigger node serves as the workflow trigger for workflows that don't have an automatic trigger.
+对于没有自动触发器的工作流，Manual Trigger 节点可以充当其工作流触发器。
 
-Use this trigger:
+在以下情况下使用此触发器：
 
-* To test your workflow before you add an automatic trigger of some kind.
-* When you don't want the workflow to run automatically.
+* 在添加某种自动触发器之前测试你的工作流。
+* 不希望工作流自动运行时。
 
-## Common issues <a id="common-issues"></a>
+## 常见问题 <a id="common-issues"></a>
 
-Here are some common errors and issues with the Manual Trigger node and steps to resolve or troubleshoot them.
+以下是 Manual Trigger 节点的常见错误和问题，以及解决或排查步骤。
 
-### Only one 'Manual Trigger' node is allowed in a workflow <a id="only-one-manual-trigger-node-is-allowed-in-a-workflow"></a>
+### 一个工作流中只允许一个 “Manual Trigger” 节点 <a id="only-one-manual-trigger-node-is-allowed-in-a-workflow"></a>
 
-This error displays if you try to add a Manual Trigger node to a workflow which already includes a Manual Trigger node.
+如果你试图向已包含 Manual Trigger 节点的工作流中再添加一个 Manual Trigger 节点，就会显示此错误。
 
-Remove your existing Manual Trigger or edit your workflow to connect that trigger to a different node.
-
+移除现有的 Manual Trigger，或编辑工作流，把该触发器连线到其他节点。

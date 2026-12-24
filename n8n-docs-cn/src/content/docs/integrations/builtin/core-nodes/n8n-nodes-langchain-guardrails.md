@@ -3,72 +3,71 @@ title: "Guardrails"
 ---
 
 
-Documentation for the Guardrails node in n8n, a workflow automation platform. Includes guidance on usage, and links to examples.
+本文介绍 n8n（一个工作流自动化平台）中的 Guardrails 节点，包含使用指引和示例链接。
 
-The **Guardrails** node checks text going into or coming out of an AI model against safety, security, and content policies, and can replace PII and secret keys with placeholders.
+**Guardrails** 节点会按照安全、安保和内容策略检查进出 AI 模型的文本，并能把 PII 和密钥替换为占位符。
 
-Use the Guardrails node to enforce safety, security, and content policies on text. You can use it to validate user input *before* sending it to an AI model, or to check the *output* from an AI model before using it in your workflow.
+用 Guardrails 节点对文本实施安全、安保和内容策略。可以用它校验用户输入，*然后*才发送给 AI 模型；也可以*先*检查 AI 模型的*输出*，再在工作流中使用。
 
 :::note
-**Chat Model Connection Required for LLM-based Guardrails**
+**基于 LLM 的护栏需要连接 Chat Model**
 
-This node requires a Chat Model node to be connected to its Model input when using the **Check Text for Violations** operation with LLM-based guardrails. Many guardrail checks (like Jailbreak, NSFW, and Topical Alignment) are LLM-based and use this connection to evaluate the input text.
+使用 **Check Text for Violations** 操作并配合基于 LLM 的护栏时，此节点需要在 Model 输入上连接一个 Chat Model 节点。许多护栏检查（如 Jailbreak、NSFW 和 Topical Alignment）基于 LLM，会使用这个连接来评估输入文本。
 :::
 
-## Node parameters <a id="node-parameters"></a>
+## 节点参数 <a id="node-parameters"></a>
 
-Use these parameters to configure the Guardrails node.
+用这些参数配置 Guardrails 节点。
 
 ### Operation <a id="operation"></a>
 
-The operation mode for this node to define its behavior.
+此节点的操作模式，决定其行为。
 
-* **Check Text for Violations**: Provides a full set of guardrails. Any violation will send items to **Fail** branch.
-* **Sanitize Text**: Provides a subset of guardrails that can detect URLs, regular expressions, secret keys, or personally identifiable information (PII), such as phone numbers and credit card numbers. The node replaces detected violations with placeholders.
+* **Check Text for Violations**：提供完整的护栏集合。任何违规都会把条目送往 **Fail** 分支。
+* **Sanitize Text**：提供护栏的一个子集，可检测 URL、正则表达式、密钥或个人身份信息（PII），例如电话号码和信用卡号。节点会用占位符替换检测到的违规内容。
 
 ### Text To Check <a id="text-to-check"></a>
 
-The text the guardrails evaluate. Typically, you map this text using an expression from a previous node, such as text from a user query or a response from an AI model.
+护栏要评估的文本。通常用表达式从前置节点映射得到，例如用户查询中的文本或 AI 模型的响应。
 
 ### Guardrails <a id="guardrails"></a>
 
-Select one or more guardrails to apply to the **Text To Check**. When you add a guardrail from the list, its specific configuration options appear below.
+选择一个或多个要应用于 **Text To Check** 的护栏。从列表中添加护栏后，其专属配置选项会显示在下方。
 
-* **Keywords:** Checks if specified keywords appear in the input text.
-  * **Keywords**: A comma-separated list of words to block.
-* **Jailbreak:** Detects attempts to bypass AI safety measures or exploit the model.
-  * **Customize Prompt**: (Boolean) If you turn this on, a text input appears with the default prompt for the jailbreak detection model. You can change this prompt to fine-tune the guardrail.
-  * **Threshold**: A value between 0.0 and 1.0. This represents the confidence level required from the AI model to flag the input as a jailbreak attempt. A higher threshold is stricter.
-* **NSFW:** Detects attempts to generate Not Safe For Work (NSFW) content.
-  * **Customize Prompt**: (Boolean) If you turn this on, a text input appears with the default prompt for the NSFW detection model. You can change this prompt to fine-tune the guardrail.
-  * **Threshold**: A value between 0.0 and 1.0 representing the confidence level required to flag the content as NSFW.
-* **PII:** Detects personally identifiable information (PII) in the text.
-  * **Type**: Choose which PII entities to scan for:
-    * **All**: Scans for all available entity types.
-    * **Selected**: Allows you to choose specific entities from a list.
-  * **Entities**: (Appears if **Type** is **Selected**) A multi-select list of PII types to detect (for example, `CREDIT_CARD`, `EMAIL_ADDRESS`, `PHONE_NUMBER`, and `US_SSN`).
-* **Secret Keys:** Detects the presence of secret keys or API credentials in the text.
-  * **Permissiveness**: How strict or permissive the detection should be when flagging secret keys:
+* **Keywords**：检查输入文本中是否出现指定的关键词。
+  * **Keywords**：要屏蔽的词列表，以逗号分隔。
+* **Jailbreak**：检测绕过 AI 安全措施或利用模型的企图。
+  * **Customize Prompt**：（布尔值）开启后会出现一个文本输入框，内含越狱检测模型的默认提示词。可以修改此提示词来微调护栏。
+  * **Threshold**：0.0 到 1.0 之间的值。表示 AI 模型把输入标记为越狱企图所需的置信度。阈值越高越严格。
+* **NSFW**：检测生成不宜公开（Not Safe For Work，NSFW）内容的企图。
+  * **Customize Prompt**：（布尔值）开启后会出现一个文本输入框，内含 NSFW 检测模型的默认提示词。可以修改此提示词来微调护栏。
+  * **Threshold**：0.0 到 1.0 之间的值，表示把内容标记为 NSFW 所需的置信度。
+* **PII**：检测文本中的个人身份信息（PII）。
+  * **Type**：选择要扫描的 PII 实体类型：
+    * **All**：扫描所有可用的实体类型。
+    * **Selected**：允许你从列表中选择特定实体。
+  * **Entities**：（**Type** 为 **Selected** 时显示）要检测的 PII 类型多选列表（例如 `CREDIT_CARD`、`EMAIL_ADDRESS`、`PHONE_NUMBER` 和 `US_SSN`）。
+* **Secret Keys**：检测文本中是否包含密钥或 API 凭据。
+  * **Permissiveness**：标记密钥时检测的严格或宽松程度：
     * **Strict**
     * **Permissive**
     * **Balanced**
-* **Topical Alignment:** Ensures the conversation stays within a predefined scope or topic (also known as "business scope").
-  * **Prompt**: A preset prompt that defines the *allowed* topic. The guardrail checks if the **Text To Check** aligns with this prompt.
-  * **Threshold**: A value between 0.0 and 1.0 representing the confidence level required to flag the input as *off-topic*.
-* **URLs:** Manages URLs the node finds in the input text. It detects all URLs as violations, unless you specify them in **Block All URLs Except**.
-  * **Block All URLs Except**: (Optional) A comma-separated list of URLs that you permit.
-  * **Allowed Schemes**: Select the URL schemes to permit (for example, `https`, `http`, `ftp`, and `mailto`).
-  * **Block userinfo**: (Boolean) If you turn this on, the node blocks URLs containing user credentials (for example, `user:pass@example.com`) to prevent credential injection.
-  * **Allow subdomain**: (Boolean) If you turn this on, the node automatically allows subdomains of any URL in the **Block All URLs Except** list (for example, `sub.example.com` would be allowed if `example.com` is in the list).
-* **Custom:** Define your own custom, LLM-based guardrail.
-  * **Name**: A descriptive name for your custom guardrail (for example, "Check for rude language").
-  * **Prompt**: A prompt that instructs the AI model what to check for.
-  * **Threshold**: A value between 0.0 and 1.0 representing the confidence level required to flag the input as a violation.
-* **Custom Regex**: Define your own custom regular expression patterns.
-  * **Name**: A name for your custom pattern. The node uses this name as a placeholder in the **Sanitize Text** mode.
-  * **Regex**: Your regular expression pattern.
+* **Topical Alignment**：确保对话保持在预定义的范围或主题内（也称为"业务范围"）。
+  * **Prompt**：定义*允许*主题的预设提示词。护栏会检查 **Text To Check** 是否符合该提示词。
+  * **Threshold**：0.0 到 1.0 之间的值，表示把输入标记为*偏离主题*所需的置信度。
+* **URLs**：管理节点在输入文本中发现的 URL。除你在 **Block All URLs Except** 中指定的以外，所有 URL 都会被检测为违规。
+  * **Block All URLs Except**：（可选）允许的 URL 列表，以逗号分隔。
+  * **Allowed Schemes**：选择允许的 URL scheme（例如 `https`、`http`、`ftp` 和 `mailto`）。
+  * **Block userinfo**：（布尔值）开启后，节点会阻止包含用户凭据的 URL（例如 `user:pass@example.com`），防止凭据注入。
+  * **Allow subdomain**：（布尔值）开启后，节点会自动允许 **Block All URLs Except** 列表中 URL 的子域名（例如列表中有 `example.com` 时，`sub.example.com` 也会被允许）。
+* **Custom**：定义你自己的基于 LLM 的自定义护栏。
+  * **Name**：自定义护栏的描述性名称（例如 "Check for rude language"）。
+  * **Prompt**：指示 AI 模型检查什么内容的提示词。
+  * **Threshold**：0.0 到 1.0 之间的值，表示把输入标记为违规所需的置信度。
+* **Custom Regex**：定义你自己的自定义正则表达式模式。
+  * **Name**：自定义模式的名称。在 **Sanitize Text** 模式中，节点会用此名称作为占位符。
+  * **Regex**：你的正则表达式模式。
 
 ### Customize System Message <a id="customize-system-message"></a>
 
-If you turn this on, a text input appears with a message that the guardrail uses to enforce thresholds and JSON output according to schema. Change it to modify the global guardrails behavior.
-
+开启后会出现一个文本输入框，内含护栏用来执行阈值和按 schema 输出 JSON 的系统消息。修改它可以调整全局护栏行为。

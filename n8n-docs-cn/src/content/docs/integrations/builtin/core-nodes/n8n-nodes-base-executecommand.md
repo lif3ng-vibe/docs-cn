@@ -3,78 +3,78 @@ title: "Execute Command"
 ---
 
 
-Documentation for the Execute Command node in n8n, a workflow automation platform. Includes guidance on usage, and links to examples.
+本文档介绍 n8n（一个工作流自动化平台）中的 Execute Command 节点，包含使用指引与示例链接。
 
-The Execute Command node runs shell commands on the host machine that runs n8n.
+Execute Command 节点在运行 n8n 的主机上执行 shell 命令。
 
 :::caution
-**Security considerations**
+**安全注意事项**
 
-The Execute Command node can introduce significant security risks in environments that operate with untrusted users. Because of this, the node is [disabled](/deploy/host-n8n/configure-n8n/security/block-specific-nodes/#exclude-nodes) by default from n8n 2.0.
+在存在不受信任用户的环境中，Execute Command 节点可能带来重大安全风险。因此，从 n8n 2.0 起，该节点默认被[禁用](/deploy/host-n8n/configure-n8n/security/block-specific-nodes/#exclude-nodes)。
 :::
 
 :::note
-**Which shell runs the command?**
+**由哪个 shell 执行命令**？
 
-This node executes the command in the default shell of the host machine. For example, `cmd` on Windows and `zsh` on macOS.
+此节点在主机的默认 shell 中执行命令。例如，Windows 上是 `cmd`，macOS 上是 `zsh`。
 
-If you run n8n with Docker, your command will run in the n8n container and not the Docker host.
+如果你用 Docker 运行 n8n，命令会在 n8n 容器内运行，而不是在 Docker 宿主机上。
 
-If you're using [queue mode](/deploy/host-n8n/configure-n8n/scaling/enable-queue-mode/), the command runs on the worker that's executing the task in production mode. When running manual executions, it runs on the main instance, unless you set `OFFLOAD_MANUAL_EXECUTIONS_TO_WORKERS` to `true`.
+如果你使用[队列模式](/deploy/host-n8n/configure-n8n/scaling/enable-queue-mode/)，生产模式下命令会在正在执行任务的 worker 上运行；手动执行时则在主实例上运行，除非你把 `OFFLOAD_MANUAL_EXECUTIONS_TO_WORKERS` 设为 `true`。
 :::
 
 :::note
-**Feature availability**
+**功能可用性**
 
-The Execute Command node is available on:
+Execute Command 节点在以下环境可用：
 
-* **Self-hosted:** All editions
+* **自托管**：所有版本
 
-It isn't available on n8n Cloud.
+该节点在 n8n Cloud 上不可用。
 :::
 
-## Node parameters <a id="node-parameters"></a>
+## 节点参数 <a id="node-parameters"></a>
 
-Configure the node using the following parameters.
+使用以下参数配置节点。
 
 ### Execute Once <a id="execute-once"></a>
 
-Choose whether you want the node to execute only once (turned on) or once for every item it receives as input (turned off).
+选择节点是只执行一次（开启），还是对收到的每个条目各执行一次（关闭）。
 
 ### Command <a id="command"></a>
 
-Enter the command to execute on the host machine. Refer to sections below for examples of running [multiple commands](#run-multiple-commands) and [cURL commands](#run-curl-command).
+输入要在主机上执行的命令。下方章节给出了运行[多条命令](#run-multiple-commands)和 [cURL 命令](#run-curl-command)的示例。
 
-#### Run multiple commands <a id="run-multiple-commands"></a>
+#### 运行多条命令 <a id="run-multiple-commands"></a>
 
-Use one of two methods to run multiple commands in one Execute Command node:
+在一个 Execute Command 节点中运行多条命令，可用以下两种方法之一：
 
-* Enter each command on one line separated by `&&`. For example, you can combine the change directory (cd) command with the list (ls) command using `&&`.
+* 把每条命令写在一行内，用 `&&` 分隔。例如，你可以用 `&&` 把切换目录（cd）命令和列表（ls）命令组合起来。
 
   ```bash
   cd bin && ls
   ```
-* Enter each command on a separate line. For example, you can write the list (ls) command on a new line after the change directory (cd) command.
+* 每条命令单独占一行。例如，你可以在切换目录（cd）命令的下一行写列表（ls）命令。
 
   ```bash
   cd bin
   ls
   ```
 
-#### Run cURL command <a id="run-curl-command"></a>
+#### 运行 cURL 命令 <a id="run-curl-command"></a>
 
-You can also use the [HTTP Request](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) node to make a cURL request.
+你也可以使用 [HTTP Request](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) 节点发起 cURL 请求。
 
-If you want to run the curl command in the Execute Command node, you will have to build a Docker image based on the existing n8n image. The default n8n Docker image uses Alpine Linux.
+如果你想在 Execute Command 节点中运行 curl 命令，需要基于现有的 n8n 镜像构建一个 Docker 镜像。默认的 n8n Docker 镜像使用 Alpine Linux。
 
 :::note
-**`apk` isn't included in the n8n image**
+**`apk` 未包含在 n8n 镜像中**
 
-The `apk` package manager was removed from the official n8n Docker image. To install a package like `curl`, you need to restore `apk` from a fresh Alpine base image first, as shown below.
+`apk` 包管理器已从官方 n8n Docker 镜像中移除。要安装 `curl` 这类软件包，你需要先从全新的 Alpine 基础镜像恢复 `apk`，如下所示。
 :::
 
-1. Create a file named `Dockerfile`.
-2. Add the below code snippet to the Dockerfile.
+1. 创建一个名为 `Dockerfile` 的文件。
+2. 把下面的代码片段添加到 Dockerfile 中。
 
 ```shell
    FROM n8nio/n8n
@@ -89,20 +89,19 @@ The `apk` package manager was removed from the official n8n Docker image. To ins
    USER node
 ```
 
-3. In the same folder, execute the command below to build the Docker image.
+3. 在同一文件夹中执行以下命令构建 Docker 镜像。
 
 ```shell
    docker build -t n8n-curl .
 ```
 
-4. Replace the Docker image you used before. For example, replace `n8nio/n8n` with `n8n-curl`.
-5. Run the newly created Docker image. You'll now be able to execute curl using the Execute Command Node.
+4. 替换你之前使用的 Docker 镜像。例如，把 `n8nio/n8n` 替换为 `n8n-curl`。
+5. 运行新构建的 Docker 镜像。现在你就可以用 Execute Command 节点执行 curl 了。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse n8n-nodes-base.executecommand integration templates](https://n8n.io/integrations/execute-command) or [search all templates](https://n8n.io/workflows/)
+[浏览 n8n-nodes-base.executecommand 集成模板](https://n8n.io/integrations/execute-command)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Common issues <a id="common-issues"></a>
+## 常见问题 <a id="common-issues"></a>
 
-For common questions or issues and suggested solutions, refer to [Common Issues](/integrations/builtin/core-nodes/n8n-nodes-base-executecommand/common-issues/).
-
+常见问题与建议的解决方案参见 [常见问题](/integrations/builtin/core-nodes/n8n-nodes-base-executecommand/common-issues/)。

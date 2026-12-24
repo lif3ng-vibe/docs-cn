@@ -3,101 +3,101 @@ title: "If"
 ---
 
 
-Documentation for the If node in n8n, a workflow automation platform. Includes guidance on usage, and links to examples.
+本文档介绍 n8n（一个工作流自动化平台）中的 If 节点，包含使用指引与示例链接。
 
-Use the **If** node to split a workflow into a true branch and a false branch, based on conditions you set.
+用 **If** 节点根据你设置的条件，把工作流拆分成 true 分支和 false 分支。
 
-## Node versions
+## 节点版本
 
-This page describes **node version 2.4**, the default for new **If** nodes.
+本页描述**节点版本 2.4**，即新建 **If** 节点的默认版本。
 
-| Node version             | Status    | Available from | Change type              | Summary                                                                     |
-| ------------------------ | --------- | -------------- | ------------------------ | --------------------------------------------------------------------------- |
-| [2.4](#node-version-2.4) | Default   | n8n 2.44.0     | Behavior changed         | With **Ignore Case** on, regex conditions match uppercase patterns too.     |
-| [2.3](#node-version-2.3) | Supported | n8n 1.123.0    | Behavior changed         | **Number** conditions treat an empty string or empty array as empty, not 0. |
-| [2.2](#node-version-2.2) | Supported | n8n 1.59.0     | Behavior changed         | With type conversion on, the string "false" counts as false.                |
-| [2.1](#node-version-2.1) | Supported | n8n 1.56.0     | Renamed                  | **Convert types where required** moves out of **Options**.                  |
-| [2](#node-version-2)     | Supported | n8n 1.21.0     | Breaking, Added, Removed | New conditions builder with more data types and AND/OR between conditions.  |
-| [1](#node-version-1)     | Supported | n8n 0.2.0      | Initial                  | First node version.                                                         |
+| 节点版本             | 状态      | 起始版本     | 变更类型                  | 摘要                                                                       |
+| -------------------- | --------- | ------------ | ------------------------- | -------------------------------------------------------------------------- |
+| [2.4](#节点版本-24) | Default   | n8n 2.44.0   | Behavior changed          | 开启 **Ignore Case** 时，regex 条件也会匹配大写模式。                      |
+| [2.3](#节点版本-23) | Supported | n8n 1.123.0  | Behavior changed          | **Number** 条件把空字符串或空数组视为空值，而不是 0。                      |
+| [2.2](#节点版本-22) | Supported | n8n 1.59.0   | Behavior changed          | 开启类型转换后，字符串 "false" 计为 false。                                |
+| [2.1](#节点版本-21) | Supported | n8n 1.56.0   | Renamed                   | **Convert types where required** 从 **Options** 中移出。                   |
+| [2](#节点版本-2)     | Supported | n8n 1.21.0   | Breaking, Added, Removed  | 新的条件构建器，支持更多数据类型，条件间可用 AND/OR。                      |
+| [1](#节点版本-1)     | Supported | n8n 0.2.0    | Initial                   | 第一个节点版本。                                                           |
 
-For what each status means and how to move to a newer node version, refer to [Node versions](/integrations/builtin/node-versions/).
+各状态的含义以及如何迁移到更新的节点版本，参见 [Node versions](/integrations/builtin/node-versions/)。
 
-### Choose a node version
+### 选择节点版本
 
-* **New workflows**: use node version 2.4.
-* **Existing workflows on node version 2 to 2.3**: there are no **Security** or **Breaking** entries on the way to node version 2.4, but the **Behavior changed** entries can send an item to the other branch.
-  * To use node version 2.4, add a new **If** node and set the conditions again. Connect its **true** and **false** outputs where the old node's outputs went, then delete the old node.
-  * If you used **Convert types where required** on node version 2, turn it on again in the new node.
-  * If you change `typeVersion` in the workflow JSON instead, the node keeps the condition behavior of its old node version until you open it in the editor. Opening the node applies the behavior of the new node version.
-* **Existing workflows on node version 1**: node version 2 has a **Breaking** change: it uses a new conditions builder. Add a new **If** node and set the conditions again. Refer to [Parameter changes in node version 2](#parameter-changes-in-node-version-2).
+* **新工作流**：使用节点版本 2.4。
+* **位于节点版本 2 至 2.3 的现有工作流**：迁移到节点版本 2.4 的路上没有 **Security** 或 **Breaking** 条目，但 **Behavior changed** 条目可能把条目送到另一个分支。
+  * 要使用节点版本 2.4，添加一个新的 **If** 节点并重新设置条件。把它的 **true** 和 **false** 输出接到旧节点输出原本连接的位置，然后删除旧节点。
+  * 如果你在节点版本 2 上使用了 **Convert types where required**，请在新节点中再次开启。
+  * 如果你改为在 workflow JSON 中修改 `typeVersion`，节点会保持旧节点版本的条件行为，直到你在编辑器中打开它。打开节点会应用新节点版本的行为。
+* **位于节点版本 1 的现有工作流**：节点版本 2 有 **Breaking** 变更：它使用新的条件构建器。请添加一个新的 **If** 节点并重新设置条件。参见[节点版本 2 中的参数变更](#节点版本-2-中的参数变更)。
 
-## Node parameters
+## 节点参数
 
-These parameters apply to node version 2.4. Where a parameter or behavior only exists from a certain node version, its description says so.
+这些参数适用于节点版本 2.4。某个参数或行为只在特定节点版本之后才存在时，说明中会注明。
 
 ### Conditions <a id="add-conditions"></a>
 
-Create comparison **Conditions** for your If node.
+为 If 节点创建比较用的 **Conditions**。
 
-* Use the data type dropdown to select the data type and comparison operation type for your condition. For example, to filter for dates after a particular date, select **Date & Time > is after**.
-* The fields and values to enter into the condition change based on the data type and comparison you select. Refer to [Available data type comparisons](#available-data-type-comparisons) for a full list of all comparisons by data type.
+* 用数据类型下拉框选择条件的数据类型和比较操作类型。例如，要过滤某个特定日期之后的日期，选择 **Date & Time > is after**。
+* 条件中要输入的字段和值会随你选择的数据类型和比较而变化。各数据类型的完整比较列表参见[可用的数据类型比较](#available-data-type-comparisons)。
 
-Select **Add condition** to create more conditions.
+选择 **Add condition** 来创建更多条件。
 
-Items that meet the conditions go to the **true** output. All other items go to the **false** output.
+满足条件的条目进入 **true** 输出，其余条目进入 **false** 输出。
 
-From node version 2.3, a **Number** condition treats an empty string or an empty array as an empty value, not as 0. From node version 2.4, with **Ignore Case** on, a **matches regex** or **does not match regex** condition ignores case in the pattern as well as in the value. For example, `[A-Z]` matches lowercase letters.
+从节点版本 2.3 起，**Number** 条件会把空字符串或空数组视为空值，而不是 0。从节点版本 2.4 起，开启 **Ignore Case** 后，**matches regex** 和 **does not match regex** 条件在模式与值中都会忽略大小写。例如，`[A-Z]` 也能匹配小写字母。
 
-#### Combining conditions <a id="combining-conditions"></a>
+#### 组合条件 <a id="combining-conditions"></a>
 
-You can choose to keep data:
+你可以选择在以下情况下保留数据：
 
-* When it meets all conditions: Create two or more conditions and select **AND** in the dropdown between them.
-* When it meets any of the conditions: Create two or more conditions and select **OR** in the dropdown between them.
+* 满足全部条件时：创建两个或更多条件，并在条件之间的下拉框中选择 **AND**。
+* 满足任一条件时：创建两个或更多条件，并在条件之间的下拉框中选择 **OR**。
 
 ### Convert types where required
 
-Turn on to let n8n convert values to the condition's data type, for example the string `"10"` to the number 10. When it's off, a value that doesn't match the data type stops the node with an error.
+开启后，n8n 会把值转换为条件的数据类型，例如把字符串 `"10"` 转为数字 10。关闭时，与数据类型不匹配的值会让节点报错停止。
 
-From node version 2.2, with this turned on, the strings `"true"` and `"false"` convert to the matching boolean. From node version 2.1, this is a main parameter. Node version 2 has it in **Options**.
+从节点版本 2.2 起，开启此项后，字符串 `"true"` 和 `"false"` 会转换为对应的布尔值。从节点版本 2.1 起，这是一个主参数。节点版本 2 中它位于 **Options**。
 
-## Node options
+## 节点选项
 
 ### Ignore Case
 
-Turn on to ignore letter case when the node compares text.
+开启后，节点在比较文本时忽略字母大小写。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse If integration templates](https://n8n.io/integrations/if) or [search all templates](https://n8n.io/workflows/).
+[浏览 If 集成模板](https://n8n.io/integrations/if)或[搜索全部模板](https://n8n.io/workflows/)。
 
-## Branch execution with If and Merge nodes <a id="branch-execution-with-if-and-merge-nodes"></a>
+## 使用 If 和 Merge 节点时的分支执行 <a id="branch-execution-with-if-and-merge-nodes"></a>
 
 :::note
-**0.236.0 and below**
+**0.236.0 及更早**
 
-n8n removed this execution behavior in n8n 1.0. This section applies to workflows using the **v0 (legacy)** workflow execution order. By default, this is all workflows built before n8n 1.0. You can change the execution order in your [workflow settings](/build/manage-workflows/configure-workflow-settings/).
+n8n 在 n8n 1.0 中移除了这种执行行为。本节适用于使用 **v0 (legacy)** 工作流执行顺序的工作流。默认情况下，这包括所有在 n8n 1.0 之前构建的工作流。你可以在[工作流设置](/build/manage-workflows/configure-workflow-settings/)中更改执行顺序。
 :::
 
-If you add a Merge node to a workflow containing an If node, it can result in both output data streams of the If node executing.
+如果你在一个包含 If 节点的工作流中再加入 Merge 节点，可能会导致 If 节点的两条输出数据流都被执行。
 
-One data stream triggers the Merge node, which then goes and executes the other data stream.
+一条数据流触发 Merge 节点，Merge 节点随后会去执行另一条数据流。
 
-For example, in the screenshot below there's a workflow containing an Edit Fields node, If node, and Merge node. The standard If node behavior is to execute one data stream (in the screenshot, this is the **true** output). However, due to the Merge node, both data streams execute, despite the If node not sending any data down the **false** data stream.
+例如，在下面的截图中，工作流包含 Edit Fields 节点、If 节点和 Merge 节点。If 节点的标准行为是只执行一条数据流（截图中是 **true** 输出）。然而由于 Merge 节点的存在，两条数据流都执行了，尽管 If 节点并没有向 **false** 数据流发送任何数据。
 
-![A workflow with an Edit Fields node, an If node, and a Merge node connected in sequence](/img/b2RlLnBuZw-if-merge-node.png)
+![一个按顺序连接了 Edit Fields 节点、If 节点和 Merge 节点的工作流](/img/b2RlLnBuZw-if-merge-node.png)
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Splitting with conditionals](/build/flow-logic/split-with-conditionals/) for more information on using conditionals to create complex logic in n8n.
+关于用条件判断在 n8n 中创建复杂逻辑的更多信息，参见[用条件拆分数据流](/build/flow-logic/split-with-conditionals/)。
 
-If you need more than two conditional outputs, use the [Switch node](/integrations/builtin/core-nodes/n8n-nodes-base-switch/).
+如果你需要两个以上的条件输出，请使用 [Switch 节点](/integrations/builtin/core-nodes/n8n-nodes-base-switch/)。
 
-### Available data type comparisons <a id="available-data-type-comparisons"></a>
+### 可用的数据类型比较 <a id="available-data-type-comparisons"></a>
 
 #### String <a id="string"></a>
 
-String data type supports these comparisons:
+字符串数据类型支持以下比较：
 
 * exists
 * does not exist
@@ -116,7 +116,7 @@ String data type supports these comparisons:
 
 #### Number <a id="number"></a>
 
-Number data type supports these comparisons:
+数字数据类型支持以下比较：
 
 * exists
 * does not exist
@@ -131,7 +131,7 @@ Number data type supports these comparisons:
 
 #### Date & Time <a id="date-and-time"></a>
 
-Date & Time data type supports these comparisons:
+日期与时间数据类型支持以下比较：
 
 * exists
 * does not exist
@@ -146,7 +146,7 @@ Date & Time data type supports these comparisons:
 
 #### Boolean <a id="boolean"></a>
 
-Boolean data type supports these comparisons:
+布尔数据类型支持以下比较：
 
 * exists
 * does not exist
@@ -159,7 +159,7 @@ Boolean data type supports these comparisons:
 
 #### Array <a id="array"></a>
 
-Array data type supports these comparisons:
+数组数据类型支持以下比较：
 
 * exists
 * does not exist
@@ -176,71 +176,70 @@ Array data type supports these comparisons:
 
 #### Object <a id="object"></a>
 
-Object data type supports these comparisons:
+对象数据类型支持以下比较：
 
 * exists
 * does not exist
 * is empty
 * is not empty
 
-## Version history
+## 版本历史
 
-Newest node version first. Each entry lists only what changed from the previous node version. Each **Upgrade from** note says what to check in the new node when you [move to a newer node version](/integrations/builtin/node-versions/#move-to-a-newer-node-version).
+最新的节点版本排在最前。每个条目只列出相对上一个节点版本的变化。每条 **Upgrade from** 注释说明[迁移到更新节点版本](/integrations/builtin/node-versions/#move-to-a-newer-node-version)时需要在新节点中检查什么。
 
-### Node version 2.4
+### 节点版本 2.4
 
-Available from n8n 2.44.0. Default for new nodes.
+从 n8n 2.44.0 起可用。新节点的默认版本。
 
-* **Behavior changed**: with **Ignore Case** on, **matches regex** and **does not match regex** ignore case in the pattern too. Earlier node versions lowercase the value but not the pattern, so a pattern like `[A-Z]` never matches.
+* **行为变更**：开启 **Ignore Case** 时，**matches regex** 和 **does not match regex** 也会忽略模式中的大小写。更早的节点版本只把值转为小写而不处理模式，因此像 `[A-Z]` 这样的模式永远无法匹配。
 
-**Upgrade from node version 2.3**: check regex conditions with **Ignore Case** on. Items that went to the false branch can now go to the true branch.
+**从节点版本 2.3 升级**：在开启 **Ignore Case** 的情况下检查 regex 条件。原本进入 false 分支的条目现在可能进入 true 分支。
 
-### Node version 2.3
+### 节点版本 2.3
 
-Available from n8n 1.123.0.
+从 n8n 1.123.0 起可用。
 
-* **Behavior changed**: in **Number** conditions, an empty string or an empty array counts as an empty value. Earlier node versions convert them to 0, so **is empty** is false and **is equal to** 0 is true.
+* **行为变更**：在 **Number** 条件中，空字符串或空数组计为空值。更早的节点版本会把它们转换为 0，因此 **is empty** 为 false，而 **is equal to** 0 为 true。
 
-**Upgrade from node version 2.2**: check **Number** conditions on fields that can be empty, for example cells from a spreadsheet.
+**从节点版本 2.2 升级**：检查可能为空的字段上的 **Number** 条件，例如来自电子表格的单元格。
 
-### Node version 2.2
+### 节点版本 2.2
 
-Available from n8n 1.59.0.
+从 n8n 1.59.0 起可用。
 
-* **Behavior changed**: with **Convert types where required** on, Boolean conditions read the strings `"true"` and `"false"` as booleans. Earlier node versions treat any non-empty string as true, so `"false"` counts as true.
+* **行为变更**：开启 **Convert types where required** 后，布尔条件会把字符串 `"true"` 和 `"false"` 读作布尔值。更早的节点版本把任何非空字符串都视为 true，因此 `"false"` 也计为 true。
 
-### Node version 2.1
+### 节点版本 2.1
 
-Available from n8n 1.56.0.
+从 n8n 1.56.0 起可用。
 
-* **Renamed**: **Convert types where required** moves from **Options** to the main parameters. It's off by default.
+* **重命名**：**Convert types where required** 从 **Options** 移到主参数中。默认关闭。
 
-**Upgrade from node version 2**: if you turned on **Convert types where required** in **Options**, turn on the new main parameter. If you paste the node JSON with a later node version, n8n drops the old option.
+**从节点版本 2 升级**：如果你曾在 **Options** 中开启 **Convert types where required**，请开启新的主参数。如果你粘贴更高节点版本的节点 JSON，n8n 会丢弃旧选项。
 
-### Node version 2
+### 节点版本 2
 
-Available from n8n 1.21.0.
+从 n8n 1.21.0 起可用。
 
-* **Breaking**: the conditions use a new builder. To map node version 1 conditions, refer to [Parameter changes in node version 2](#parameter-changes-in-node-version-2).
-* **Added**: Array and Object data types. Refer to [Available data type comparisons](#available-data-type-comparisons).
-* **Added**: **Options** with **Ignore Case** and **Less Strict Type Validation**. **Less Strict Type Validation** is the earlier label of **Convert types where required**. Refer to [Changes without a new node version](#changes-without-a-new-node-version).
-* **Removed**: **Combine**. Use **AND** or **OR** between conditions instead.
+* **破坏性变更**：条件使用新的构建器。要映射节点版本 1 的条件，参见[节点版本 2 中的参数变更](#节点版本-2-中的参数变更)。
+* **新增**：Array 和 Object 数据类型。参见[可用的数据类型比较](#available-data-type-comparisons)。
+* **新增**：**Options**，其中包含 **Ignore Case** 和 **Less Strict Type Validation**。**Less Strict Type Validation** 是 **Convert types where required** 的早期名称。参见[未随新节点版本发布的变更](#未随新节点版本发布的变更)。
+* **移除**：**Combine**。改为在条件之间使用 **AND** 或 **OR**。
 
-#### Parameter changes in node version 2
+#### 节点版本 2 中的参数变更
 
-| Node version 1                                                                                                             | Node version 2 and later                                                                 |
+| 节点版本 1                                                                                                                 | 节点版本 2 及更高版本                                                                    |
 | -------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| **Conditions** > **Boolean**, **Date & Time**, **Number**, or **String**, with **Value 1**, **Operation**, and **Value 2** | **Conditions**: pick the data type and comparison in one dropdown, then enter the values |
-| **Combine**: **ALL**                                                                                                       | **AND** between conditions                                                               |
-| **Combine**: **ANY**                                                                                                       | **OR** between conditions                                                                |
+| **Conditions** > **Boolean**、**Date & Time**、**Number** 或 **String**，带 **Value 1**、**Operation** 和 **Value 2** | **Conditions**：在一个下拉框中选择数据类型和比较，然后输入值 |
+| **Combine**：**ALL**                                                                                                       | 条件之间用 **AND**                                                                       |
+| **Combine**：**ANY**                                                                                                       | 条件之间用 **OR**                                                                        |
 
-### Node version 1
+### 节点版本 1
 
-Available from n8n 0.2.0.
+从 n8n 0.2.0 起可用。
 
-* **Initial**: the first node version.
+* **初始**：第一个节点版本。
 
-### Changes without a new node version
+### 未随新节点版本发布的变更
 
-* **Renamed** from n8n 1.59.0: the type conversion setting has the label **Convert types where required** in node versions 2 to 2.4. In n8n 1.58.x and earlier, its label is **Less Strict Type Validation**.
-
+* **重命名**（自 n8n 1.59.0 起）：类型转换设置在节点版本 2 至 2.4 中的标签是 **Convert types where required**。在 n8n 1.58.x 及更早版本中，它的标签是 **Less Strict Type Validation**。

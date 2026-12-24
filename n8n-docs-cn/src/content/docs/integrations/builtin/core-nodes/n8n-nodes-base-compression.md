@@ -1,56 +1,55 @@
 ---
-title: "Compression"
+title: "压缩（Compression）"
 ---
 
 
-Documentation for the Compression node in n8n, a workflow automation platform. Includes guidance on usage, and links to examples.
+本文介绍 n8n（一个工作流自动化平台）中的 Compression 节点，包含使用指引和示例链接。
 
-Use the Compression node to compress and decompress files. Supports Zip, Gzip, Tar, and Tar.gz formats.
+用 Compression 节点压缩和解压文件，支持 Zip、Gzip、Tar 和 Tar.gz 格式。
 
-## Node parameters <a id="node-parameters"></a>
+## 节点参数 <a id="node-parameters"></a>
 
 :::note
-**This node can be used as an AI tool**
+**此节点可用作 AI 工具**
 
-This node can be used to enhance the capabilities of an AI agent. When used in this way, many parameters can be set automatically, or with information directed by AI - find out more in the [AI tool parameters documentation](/build/integrate-ai/ai-examples/use-ai-for-parameters/).
+此节点可用于增强 AI 智能体的能力。以这种方式使用时，许多参数可以自动设置，或根据 AI 提供的信息设置——更多信息参见 [AI 工具参数文档](/build/integrate-ai/ai-examples/use-ai-for-parameters/)。
 :::
 
-The node parameters depend on which **Operation** you select. Choose to:
+节点参数取决于所选的 **Operation**，可以选择：
 
-* **Compress**: Create a compressed file from your input data.
-* **Decompress**: Decompress an existing compressed file.
+* **Compress**：用输入数据创建一个压缩文件。
+* **Decompress**：解压现有的压缩文件。
 
-Refer to the sections below for parameters specific to each **Operation**.
+每个 **Operation** 各自的参数见下文对应小节。
 
 ### Compress <a id="compress"></a>
 
-* **Input Binary Field(s)**: Enter the name of the fields in the input data that contain the binary files you want to compress. To compress more than one file, use a comma-separated list.
-* **Output Format**: Choose whether to format the compressed output as **Zip**, **Gzip**, **Tar**, or **Tar (Gzip)**.
-* **File Name**: Enter the name of the compressed file the node creates.
-* **Put Output File in Field**: Enter the name of the field in the output data to contain the file.
+* **Input Binary Field(s)**：填写输入数据中包含待压缩二进制文件的字段名。要压缩多个文件，使用逗号分隔的列表。
+* **Output Format**：选择压缩输出的格式：**Zip**、**Gzip**、**Tar** 或 **Tar (Gzip)**。
+* **File Name**：输入节点创建的压缩文件名。
+* **Put Output File in Field**：输入输出数据中存放该文件的字段名。
 
 ### Decompress <a id="decompress"></a>
 
-The Decompress operation detects the archive format from the file extension and supports the following formats:
+Decompress 操作会根据文件扩展名判断归档格式，支持以下格式：
 
 * `.zip`
-* `.gz` and `.gzip`
+* `.gz` 和 `.gzip`
 * `.tar`
-* `.tar.gz` and `.tgz`
+* `.tar.gz` 和 `.tgz`
 
-When you decompress a `.tar.gz` or `.tgz` archive, the node extracts all member files in a single step. You don't need to decompress the gzip layer separately.
+解压 `.tar.gz` 或 `.tgz` 归档时，节点会一步提取所有成员文件，无需单独解压 gzip 层。
 
-* **Input Binary Field(s)**: Enter the name of the fields in the input data that contain the binary files you want to decompress. To decompress more than one file, use a comma-separated list.
-* **Output Prefix**: Enter a prefix to add to the output file name. The node uses this prefix, followed by an incrementing index, to name each extracted file.
+* **Input Binary Field(s)**：填写输入数据中包含待解压二进制文件的字段名。要解压多个文件，使用逗号分隔的列表。
+* **Output Prefix**：输入要加在输出文件名前面的前缀。节点用这个前缀加上递增的序号来命名每个提取出的文件。
 
 :::caution
 
-#### Unsupported formats
+#### 不支持的格式
 
-If you pass a file with an unsupported extension, the node throws an error instead of silently producing empty output. Supported formats are `zip`, `gzip`, `tar`, `tar.gz`, and `tgz`.
+如果传入扩展名不支持的文件，节点会抛出错误，而不是静默生成空输出。支持的格式有 `zip`、`gzip`、`tar`、`tar.gz` 和 `tgz`。
 :::
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse n8n-nodes-base.compression integration templates](https://n8n.io/integrations/compression) or [search all templates](https://n8n.io/workflows/)
-
+[浏览 n8n-nodes-base.compression 的集成模板](https://n8n.io/integrations/compression)或[搜索全部模板](https://n8n.io/workflows/)

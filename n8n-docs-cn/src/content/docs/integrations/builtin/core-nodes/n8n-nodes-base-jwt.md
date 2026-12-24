@@ -3,103 +3,102 @@ title: "JWT"
 ---
 
 
-Documentation for the JWT node in n8n, a workflow automation platform. Includes guidance on usage, and links to examples.
+本文档介绍 n8n（一个工作流自动化平台）中的 JWT 节点，包含使用指引与示例链接。
 
-Work with JSON web tokens in your n8n workflows.
+在 n8n 工作流中处理 JSON Web 令牌（JWT）。
 
 :::note
-**Credentials**
+**凭据**
 
-Refer to the [JWT credentials documentation](/integrations/builtin/credentials/jwt/) for authentication information for this node.
+此节点的身份验证信息参见 [JWT 凭据文档](/integrations/builtin/credentials/jwt/)。
 :::
 
-## Operations <a id="operations"></a>
+## 操作 <a id="operations"></a>
 
 * Decode
 * Sign
 * Verify
 
-## Node parameters <a id="node-parameters"></a>
+## 节点参数 <a id="node-parameters"></a>
 
 :::note
-**This node can be used as an AI tool**
+**此节点可用作 AI 工具**
 
-This node can be used to enhance the capabilities of an AI agent. When used in this way, many parameters can be set automatically, or with information directed by AI - find out more in the [AI tool parameters documentation](/build/integrate-ai/ai-examples/use-ai-for-parameters/).
+此节点可用于增强 AI 智能体的能力。以这种方式使用时，许多参数可以自动设置，或根据 AI 提供的信息设置——更多信息参见 [AI 工具参数文档](/build/integrate-ai/ai-examples/use-ai-for-parameters/)。
 :::
 
-* **Credential to connect with**: Select or create a [JWT credential](/integrations/builtin/credentials/jwt/) to connect with.
-* **Token**: Enter the token to **Verify** or **Decode**.
-* If you select the **Sign** operation, you'll also have this parameter:
-  * **Use JSON to Build Payload**: When turned on, the node uses JSON to build the claims. The selection here influences what appears in the Payload Claims section.
+* **Credential to connect with**：选择或创建一个用于连接的 [JWT 凭据](/integrations/builtin/credentials/jwt/)。
+* **Token**：输入要 **Verify** 或 **Decode** 的令牌。
+* 如果选择 **Sign** 操作，还会有这个参数：
+  * **Use JSON to Build Payload**：开启后，节点会用 JSON 构建 claims（声明）。此处的选择会影响 Payload Claims 区段中显示的内容。
 
 ## Payload Claims <a id="payload-claims"></a>
 
-The node only displays payload claims if you select the **Sign** operation. What you see depends on what you select for **Use JSON to Build Payload**:
+只有在选择 **Sign** 操作时，节点才会显示 payload claims。显示的内容取决于 **Use JSON to Build Payload** 的选择：
 
-* If you select **Use JSON to Build Payload**, this section displays a JSON editor where you can construct the claims.
-* If you don't select **Use JSON to Build Payload**, this section prompts you to **Add Claim**.
+* 如果选择 **Use JSON to Build Payload**，此区段会显示一个 JSON 编辑器，你可以在其中构建 claims。
+* 如果没有选择 **Use JSON to Build Payload**，此区段会提示你 **Add Claim**。
 
-You can add the following claims.
+你可以添加以下 claims。
 
 ### Audience <a id="audience"></a>
 
-The **Audience** or `aud` claim identifies the intended recipients of the JWT.
+**Audience**（即 `aud`）声明标识 JWT 的预期接收方。
 
-Refer to ["aud" (Audience) Claim](https://datatracker.ietf.org/doc/html/rfc7519#section-4.1.3) for more information.
+更多信息参见 ["aud" (Audience) Claim](https://datatracker.ietf.org/doc/html/rfc7519#section-4.1.3)。
 
 ### Expires In <a id="expires-in"></a>
 
-The **Expires In** or `exp` claim identifies the time after which the JWT expires and must not be accepted for processing.
+**Expires In**（即 `exp`）声明标识 JWT 过期、此后不再接受处理的时间。
 
-Refer to ["exp" (Expiration Time) Claim](https://datatracker.ietf.org/doc/html/rfc7519#section-4.1.4) for more information.
+更多信息参见 ["exp" (Expiration Time) Claim](https://datatracker.ietf.org/doc/html/rfc7519#section-4.1.4)。
 
 ### Issuer <a id="issuer"></a>
 
-The **Issuer** or `iss` claim identifies the principal that issued the JWT.
+**Issuer**（即 `iss`）声明标识签发 JWT 的主体。
 
-Refer to ["iss" (Issuer) Claim](https://datatracker.ietf.org/doc/html/rfc7519#section-4.1.1) for more information.
+更多信息参见 ["iss" (Issuer) Claim](https://datatracker.ietf.org/doc/html/rfc7519#section-4.1.1)。
 
 ### JWT ID <a id="jwt-id"></a>
 
-The **JWT ID** or `jti` claim provides a unique identifier for the JWT.
+**JWT ID**（即 `jti`）声明为 JWT 提供一个唯一标识符。
 
-Refer to ["jti" (JWT ID) Claim](https://datatracker.ietf.org/doc/html/rfc7519#section-4.1.7) for more information.
+更多信息参见 ["jti" (JWT ID) Claim](https://datatracker.ietf.org/doc/html/rfc7519#section-4.1.7)。
 
 ### Not Before <a id="not-before"></a>
 
-The **Not Before** or `nbf` claim identifies the time before which the JWT must not be accepted for processing.
+**Not Before**（即 `nbf`）声明标识在此时间之前不得接受 JWT 处理。
 
-Refer to ["nbf" (Not Before) Claim](https://datatracker.ietf.org/doc/html/rfc7519#section-4.1.5) for more information.
+更多信息参见 ["nbf" (Not Before) Claim](https://datatracker.ietf.org/doc/html/rfc7519#section-4.1.5)。
 
 ### Subject <a id="subject"></a>
 
-The **Subject** or `sub` claim identifies the principal that's the subject of the JWT.
+**Subject**（即 `sub`）声明标识 JWT 所描述的主体。
 
-Refer to ["sub" (Subject) Claim](https://datatracker.ietf.org/doc/html/rfc7519#section-4.1.2) for more information.
+更多信息参见 ["sub" (Subject) Claim](https://datatracker.ietf.org/doc/html/rfc7519#section-4.1.2)。
 
-## Node options <a id="node-options"></a>
+## 节点选项 <a id="node-options"></a>
 
-### Decode node options <a id="decode-node-options"></a>
+### Decode 节点选项 <a id="decode-node-options"></a>
 
-The **Return Additional Info** toggle controls how much information the node returns.
+**Return Additional Info** 开关控制节点返回多少信息。
 
-When turned on, the node returns the complete decoded token with information about the header and signature. When turned off, the node only returns the payload.
+开启后，节点返回完整解码的令牌，其中包含 header 和签名的信息；关闭后，节点只返回 payload。
 
-### Sign node options <a id="sign-node-options"></a>
+### Sign 节点选项 <a id="sign-node-options"></a>
 
-Use the **Override Algorithm** control to select the algorithm to use for verifying the token. This algorithm will override the algorithm selected in the credentials.
+用 **Override Algorithm** 控件选择用于验证令牌的算法。该算法会覆盖凭据中选择的算法。
 
-### Verify node options <a id="verify-node-options"></a>
+### Verify 节点选项 <a id="verify-node-options"></a>
 
-This operation includes several node options:
+此操作包含以下节点选项：
 
-* **Return Additional Info**: This toggle controls how much information the node returns. When turned on, the node returns the complete decoded token with information about the header and signature. When turned off, the node only returns the payload.
-* **Ignore Expiration**: This toggle controls whether the node should ignore the token's expiration time claim (`exp`). Refer to ["exp" (Expiration Time) Claim](https://datatracker.ietf.org/doc/html/rfc7519#section-4.1.4) for more information.
-* **Ignore Not Before Claim**: This toggle controls whether to ignore the token's not before claim (`nbf`). Refer to ["nbf" (Not Before) Claim](https://datatracker.ietf.org/doc/html/rfc7519#section-4.1.5) for more information.
-* **Clock Tolerance**: Enter the number of seconds to tolerate when checking the `nbf` and `exp` claims. This allows you to deal with small clock differences among different servers. Refer to ["exp" (Expiration Time) Claim](https://datatracker.ietf.org/doc/html/rfc7519#section-4.1.4) for more information.
-* **Override Algorithm**: The algorithm to use for verifying the token. This algorithm will override the algorithm selected in the credentials.
+* **Return Additional Info**：此开关控制节点返回多少信息。开启后，节点返回完整解码的令牌，其中包含 header 和签名的信息；关闭后，节点只返回 payload。
+* **Ignore Expiration**：此开关控制节点是否忽略令牌的过期时间声明（`exp`）。更多信息参见 ["exp" (Expiration Time) Claim](https://datatracker.ietf.org/doc/html/rfc7519#section-4.1.4)。
+* **Ignore Not Before Claim**：此开关控制是否忽略令牌的 not before 声明（`nbf`）。更多信息参见 ["nbf" (Not Before) Claim](https://datatracker.ietf.org/doc/html/rfc7519#section-4.1.5)。
+* **Clock Tolerance**：输入检查 `nbf` 和 `exp` 声明时可容忍的秒数。这能帮你应对不同服务器之间的小时钟差。更多信息参见 ["exp" (Expiration Time) Claim](https://datatracker.ietf.org/doc/html/rfc7519#section-4.1.4)。
+* **Override Algorithm**：用于验证令牌的算法。该算法会覆盖凭据中选择的算法。
 
-## Templates and examples <a id="templates-and-examples"></a>
+## 模板与示例 <a id="templates-and-examples"></a>
 
-[Browse JWT integration templates](https://n8n.io/integrations/jwt) or [search all templates](https://n8n.io/workflows/)
-
+[浏览 JWT 集成模板](https://n8n.io/integrations/jwt)或[搜索全部模板](https://n8n.io/workflows/)

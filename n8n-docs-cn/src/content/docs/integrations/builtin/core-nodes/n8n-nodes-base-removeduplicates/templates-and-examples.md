@@ -1,29 +1,29 @@
 ---
-title: "Templates and examples"
+title: "模板与示例"
 ---
 
 
-Documentation for templates and examples in the Remove Duplicates node in n8n, a workflow automation platform. Includes templates using the node and examples of how to use it.
+这里是 n8n（工作流自动化平台）Remove Duplicates 节点的模板与示例文档，包含使用该节点的模板和使用示例。
 
-Here are some templates and examples for the [Remove Duplicates node](/integrations/builtin/core-nodes/n8n-nodes-base-removeduplicates/).
+以下是 [Remove Duplicates 节点](/integrations/builtin/core-nodes/n8n-nodes-base-removeduplicates/)的一些模板和示例。
 
 :::note
-**Continuous examples**
+**连续的示例**
 
-The examples included in this section are a sequence. Follow from one to another to avoid unexpected results.
+本节的示例是一个连续序列。请按顺序逐个操作，以避免出现意外结果。
 :::
 
-## Templates <a id="templates"></a>
+## 模板 <a id="templates"></a>
 
-[Browse Remove Duplicates node templates and Examples integration templates](https://n8n.io/integrations/remove-duplicates) or [search all templates](https://n8n.io/workflows/)
+[浏览 Remove Duplicates 节点的集成模板](https://n8n.io/integrations/remove-duplicates)或[搜索全部模板](https://n8n.io/workflows/)
 
-## Set up sample data using the Code node <a id="set-up-sample-data-using-the-code-node"></a>
+## 用 Code 节点准备示例数据 <a id="set-up-sample-data-using-the-code-node"></a>
 
-Create a workflow with some example input data to try out the Remove Duplicates node.
+创建一个带示例输入数据的工作流来试用 Remove Duplicates 节点。
 
-1. Add a Code node to the canvas and connect it to the Manual Trigger node.
-2. In the Code node, set **Mode** to **Run Once for Each Item** and **Language** to **JavaScript**.
-3. Paste the following JavaScript code snippet in the **JavaScript** field:
+1. 在画布上添加一个 Code 节点，并把它连线到 Manual Trigger 节点。
+2. 在 Code 节点中，把 **Mode** 设置为 **Run Once for Each Item**，把 **Language** 设置为 **JavaScript**。
+3. 在 **JavaScript** 字段中粘贴以下 JavaScript 代码片段：
 
 ```js
 let data =[];
@@ -50,17 +50,17 @@ return {
 }
 ```
 
-4. Add a Split Out node to the canvas and connect it to the Code node.
-5. In the Split Out node, enter `data` in the **Fields To Split Out** field.
+4. 在画布上添加一个 Split Out 节点，并把它连线到 Code 节点。
+5. 在 Split Out 节点中，在 **Fields To Split Out** 字段中输入 `data`。
 
-## Removing duplicates from the current input <a id="removing-duplicates-from-the-current-input"></a>
+## 从当前输入中移除重复项 <a id="removing-duplicates-from-the-current-input"></a>
 
-1. Add a Remove Duplicates node to the canvas and connect it to the Split Out node. Choose **Remove items repeated within current input** as the **Action** to start.
-2. Open the Remove Duplicates node and ensure that the **Operation** is set to **Remove Items Repeated Within Current Input**.
-3. Choose **All fields** in the **Compare** field.
-4. Select **Execute step** to run the Remove Duplicates node, removing duplicated data in the current input.
+1. 在画布上添加一个 Remove Duplicates 节点，并把它连线到 Split Out 节点。选择 **Remove items repeated within current input** 作为启动用的 **Action**。
+2. 打开 Remove Duplicates 节点，确认 **Operation** 已设置为 **Remove Items Repeated Within Current Input**。
+3. 在 **Compare** 字段中选择 **All fields**。
+4. 选择 **Execute step** 运行 Remove Duplicates 节点，移除当前输入中的重复数据。
 
-n8n removes the items that have the same data across all fields. Your output in table view should look like this:
+n8n 会移除所有字段数据都相同的条目。表格视图中的输出应如下所示：
 
 | **id** | **name**      | **job**           | **last\_updated**        |
 | ------ | ------------- | ----------------- | ------------------------ |
@@ -73,25 +73,25 @@ n8n removes the items that have the same data across all fields. Your output in 
 | 7      | Lady Gaga     | Pop star          | 2024-09-15T14:45:30.493Z |
 | 8      | Rihanna       | Pop star          | 2024-10-01T11:50:22.493Z |
 
-5. Open the Remove Duplicates node again and change the **Compare** parameter to **Selected Fields**.
-6. In the **Fields To Compare** field, enter `job`.
-7. Select **Execute step** to run the Remove Duplicates node, removing duplicated data in the current input.
+5. 再次打开 Remove Duplicates 节点，把 **Compare** 参数改为 **Selected Fields**。
+6. 在 **Fields To Compare** 字段中输入 `job`。
+7. 选择 **Execute step** 运行 Remove Duplicates 节点，移除当前输入中的重复数据。
 
-n8n removes the items in the current input that have the same `job` data. Your output in table view should look like this:
+n8n 会移除当前输入中 `job` 数据相同的条目。表格视图中的输出应如下所示：
 
 | **id** | **name**     | **job**           | **last\_updated**        |
 | ------ | ------------ | ----------------- | ------------------------ |
 | 1      | Taylor Swift | Pop star          | 2024-09-20T10:12:43.493Z |
 | 2      | Ed Sheeran   | Singer-songwriter | 2024-10-05T08:30:59.493Z |
 
-## Keep items where the value is new <a id="keep-items-where-the-value-is-new"></a>
+## 保留值为新值的条目 <a id="keep-items-where-the-value-is-new"></a>
 
-1. Open the Remove Duplicates node and set the **Operation** to **Remove Items Processed in Previous Executions**.
-2. Set the **Keep Items Where** parameter to **Value Is New**.
-3. Set the **Value to Dedupe On** parameter to `{{ $json.name }}`.
-4. On the canvas, select **Execute workflow** to run the workflow. Open the Remove Duplicates node to examine the results.
+1. 打开 Remove Duplicates 节点，把 **Operation** 设置为 **Remove Items Processed in Previous Executions**。
+2. 把 **Keep Items Where** 参数设置为 **Value Is New**。
+3. 把 **Value to Dedupe On** 参数设置为 `{{ $json.name }}`。
+4. 在画布上选择 **Execute workflow** 运行工作流。打开 Remove Duplicates 节点查看结果。
 
-n8n compares the current input data to the items stored from previous executions. Since this is the first time running the Remove Duplicates node with this operation, n8n processes all data items and places them into the **Kept** output tab. The order of the items may be different than the order in the input data:
+n8n 会把当前输入数据与之前执行中存储的条目进行比较。由于这是首次以该操作运行 Remove Duplicates 节点，n8n 会处理所有数据条目并把它们放入 **Kept** 输出标签页。条目的顺序可能与输入数据中的顺序不同：
 
 | **id** | **name**      | **job**           | **last\_updated**        |
 | ------ | ------------- | ----------------- | ------------------------ |
@@ -108,21 +108,21 @@ n8n compares the current input data to the items stored from previous executions
 | 8      | Rihanna       | Pop star          | 2024-10-01T11:50:22.493Z |
 
 :::note
-**Items are only compared against previous executions**
+**只与之前的执行进行比较**
 
-The current input items are only compared against the stored items from previous executions. This means that items repeated within the current input aren't removed in this mode of operation. If you need to remove duplicate items within the current input *and* across executions, connect two Remove Duplicate nodes together sequentially. Set the first to use the **Remove Items Repated Within Current Input** operation and the second to use the **Remove Items Processed in Previous Executions** operation.
+当前输入的条目只与之前执行中存储的条目进行比较。这意味着在此操作模式下，当前输入内部重复的条目不会被移除。如果需要移除当前输入内部*以及*跨执行的重复条目，请按顺序连线两个 Remove Duplicates 节点。把第一个节点设置为使用 **Remove Items Repated Within Current Input** 操作，第二个节点设置为使用 **Remove Items Processed in Previous Executions** 操作。
 :::
 
-5. Open the Code node and uncomment (remove the `//` from) the line for "Tom Hanks."
-6. On the canvas, select **Execute workflow** again. Open the Remove Duplicates node again to examine the results.
+5. 打开 Code 节点，取消注释（移除 `//`）“Tom Hanks” 那一行。
+6. 在画布上再次选择 **Execute workflow**。再次打开 Remove Duplicates 节点查看结果。
 
-n8n compares the current input data to the items stored from previous executions. This time, the **Kept** tab contains the one new record from the Code node:
+n8n 会把当前输入数据与之前执行中存储的条目进行比较。这一次，**Kept** 标签页包含来自 Code 节点的一条新记录：
 
 | **id** | **name**  | **job** | **last\_updated**        |
 | ------ | --------- | ------- | ------------------------ |
 | 9      | Tom Hanks | Actor   | 2024-10-17T13:58:31.493Z |
 
-The **Discarded** tab contains the items processed by the previous execution:
+**Discarded** 标签页包含上一次执行处理过的条目：
 
 | **id** | **name**      | **job**           | **last\_updated**        |
 | ------ | ------------- | ----------------- | ------------------------ |
@@ -138,19 +138,19 @@ The **Discarded** tab contains the items processed by the previous execution:
 | 7      | Lady Gaga     | Pop star          | 2024-09-15T14:45:30.493Z |
 | 8      | Rihanna       | Pop star          | 2024-10-01T11:50:22.493Z |
 
-Before continuing, clear the duplication history to get ready for the next example:
+继续之前，先清除去重历史，为下一个示例做好准备：
 
-7. Open the Remove Duplicates node and set the **Operation** to **Clear Deduplication History**.
-8. Select **Execute step** to clear the current duplication history.
+7. 打开 Remove Duplicates 节点，把 **Operation** 设置为 **Clear Deduplication History**。
+8. 选择 **Execute step** 清除当前的去重历史。
 
-## Keep items where the value is higher than any previous value <a id="keep-items-where-the-value-is-higher-than-any-previous-value"></a>
+## 保留值大于此前所有值的条目 <a id="keep-items-where-the-value-is-higher-than-any-previous-value"></a>
 
-1. Open the Remove Duplicates node and set the **Operation** to **Remove Items Processed in Previous Executions**.
-2. Set the **Keep Items Where** parameter to **Value Is Higher than Any Previous Value**.
-3. Set the **Value to Dedupe On** parameter to `{{ $json.id }}`.
-4. On the canvas, select **Execute workflow** to run the workflow. Open the Remove Duplicates node to examine the results.
+1. 打开 Remove Duplicates 节点，把 **Operation** 设置为 **Remove Items Processed in Previous Executions**。
+2. 把 **Keep Items Where** 参数设置为 **Value Is Higher than Any Previous Value**。
+3. 把 **Value to Dedupe On** 参数设置为 `{{ $json.id }}`。
+4. 在画布上选择 **Execute workflow** 运行工作流。打开 Remove Duplicates 节点查看结果。
 
-n8n compares the current input data to the items stored from previous executions. Since this is the first time running the Remove Duplicates node after clearing the history, n8n processes all data items and places them into the **Kept** output tab. The order of the items may be different than the order in the input data:
+n8n 会把当前输入数据与之前执行中存储的条目进行比较。由于这是清除去重历史后首次运行 Remove Duplicates 节点，n8n 会处理所有数据条目并把它们放入 **Kept** 输出标签页。条目的顺序可能与输入数据中的顺序不同：
 
 | **id** | **name**      | **job**           | **last\_updated**        |
 | ------ | ------------- | ----------------- | ------------------------ |
@@ -167,16 +167,16 @@ n8n compares the current input data to the items stored from previous executions
 | 8      | Rihanna       | Pop star          | 2024-10-01T11:50:22.493Z |
 | 9      | Tom Hanks     | Actor             | 2024-10-17T13:58:31.493Z |
 
-5. Open the Code node and uncomment (remove the `//` from) the lines for "Madonna" and "Bob Dylan."
-6. On the canvas, select **Execute workflow** again. Open the Remove Duplicates node again to examine the results.
+5. 打开 Code 节点，取消注释（移除 `//`）“Madonna” 和 “Bob Dylan” 那几行。
+6. 在画布上再次选择 **Execute workflow**。再次打开 Remove Duplicates 节点查看结果。
 
-n8n compares the current input data to the items stored from previous executions. This time, the **Kept** tab contains a single entry for "Bob Dylan." n8n keeps this item because its `id` column value (15) is higher than any previous values (the previous maximum value was 9):
+n8n 会把当前输入数据与之前执行中存储的条目进行比较。这一次，**Kept** 标签页只包含 “Bob Dylan” 的一条记录。n8n 保留此条目是因为它的 `id` 列值（15）大于此前所有值（之前的最大值为 9）：
 
 | **id** | **name**  | **job**     | **last\_updated**        |
 | ------ | --------- | ----------- | ------------------------ |
 | 15     | Bob Dylan | Folk singer | 2024-09-24T08:03:16.493Z |
 
-The **Discarded** tab contains the 13 items with an `id` column value equal to or less than the previous maximum value (9). Even though it's new, this table includes the entry for "Madonna" because its `id` value isn't larger than the previous maximum value:
+**Discarded** 标签页包含 `id` 列值等于或小于此前最大值（9）的 13 个条目。虽然它是新条目，此表仍包含 “Madonna” 的记录，因为它的 `id` 值不大于此前的最大值：
 
 | **id** | **name**      | **job**           | **last\_updated**        |
 | ------ | ------------- | ----------------- | ------------------------ |
@@ -194,19 +194,19 @@ The **Discarded** tab contains the 13 items with an `id` column value equal to o
 | 8      | Rihanna       | Pop star          | 2024-10-01T11:50:22.493Z |
 | 9      | Tom Hanks     | Actor             | 2024-10-17T13:58:31.493Z |
 
-Before continuing, clear the duplication history to get ready for the next example:
+继续之前，先清除去重历史，为下一个示例做好准备：
 
-7. Open the Remove Duplicates node and set the **Operation** to **Clear Deduplication History**.
-8. Select **Execute step** to clear the current duplication history.
+7. 打开 Remove Duplicates 节点，把 **Operation** 设置为 **Clear Deduplication History**。
+8. 选择 **Execute step** 清除当前的去重历史。
 
-## Keep items where the value is a date later than any previous date <a id="keep-items-where-the-value-is-a-date-later-than-any-previous-date"></a>
+## 保留日期晚于此前所有日期的条目 <a id="keep-items-where-the-value-is-a-date-later-than-any-previous-date"></a>
 
-1. Open the Remove Duplicates node and set the **Operation** to **Remove Items Processed in Previous Executions**.
-2. Set the **Keep Items Where** parameter to **Value Is a Date Later than Any Previous Date**.
-3. Set the **Value to Dedupe On** parameter to `{{ $json.last_updated }}`.
-4. On the canvas, select **Execute workflow** to run the workflow. Open the Remove Duplicates node to examine the results.
+1. 打开 Remove Duplicates 节点，把 **Operation** 设置为 **Remove Items Processed in Previous Executions**。
+2. 把 **Keep Items Where** 参数设置为 **Value Is a Date Later than Any Previous Date**。
+3. 把 **Value to Dedupe On** 参数设置为 `{{ $json.last_updated }}`。
+4. 在画布上选择 **Execute workflow** 运行工作流。打开 Remove Duplicates 节点查看结果。
 
-n8n compares the current input data to the items stored from previous executions. Since this is the first time running the Remove Duplicates node after clearing the history, n8n processes all data items and places them into the **Kept** output tab. The order of the items may be different than the order in the input data:
+n8n 会把当前输入数据与之前执行中存储的条目进行比较。由于这是清除去重历史后首次运行 Remove Duplicates 节点，n8n 会处理所有数据条目并把它们放入 **Kept** 输出标签页。条目的顺序可能与输入数据中的顺序不同：
 
 | **id** | **name**      | **job**           | **last\_updated**        |
 | ------ | ------------- | ----------------- | ------------------------ |
@@ -225,16 +225,16 @@ n8n compares the current input data to the items stored from previous executions
 | 9      | Tom Hanks     | Actor             | 2024-10-17T13:58:31.493Z |
 | 15     | Bob Dylan     | Folk singer       | 2024-09-24T08:03:16.493Z |
 
-5. Open the Code node and uncomment (remove the `//` from) the lines for "Harry Nilsson" and "Kylie Minogue."
-6. On the canvas, select **Execute workflow** again. Open the Remove Duplicates node again to examine the results.
+5. 打开 Code 节点，取消注释（移除 `//`）“Harry Nilsson” 和 “Kylie Minogue” 那几行。
+6. 在画布上再次选择 **Execute workflow**。再次打开 Remove Duplicates 节点查看结果。
 
-n8n compares the current input data to the items stored from previous executions. This time, the **Kept** tab contains a single entry for "Kylie Minogue." n8n keeps this item because its `last_updated` column value (`2024-10-24T08:03:16.493Z`) is later than any previous values (the previous latest date was `2024-10-17T17:11:38.493Z`):
+n8n 会把当前输入数据与之前执行中存储的条目进行比较。这一次，**Kept** 标签页只包含 “Kylie Minogue” 的一条记录。n8n 保留此条目是因为它的 `last_updated` 列值（`2024-10-24T08:03:16.493Z`）晚于此前所有值（之前最晚的日期为 `2024-10-17T17:11:38.493Z`）：
 
 | **id** | **name**      | **job**  | **last\_updated**        |
 | ------ | ------------- | -------- | ------------------------ |
 | 11     | Kylie Minogue | Pop star | 2024-10-24T08:03:16.493Z |
 
-The **Discarded** tab contains the 15 items with a `last_updated` column value equal to or earlier than the previous latest date (`2024-10-17T17:11:38.493Z`). Even though it's new, this table includes the entry for "Harry Nilsson" because its `last_updated` value isn't later than the previous maximum value:
+**Discarded** 标签页包含 `last_updated` 列值等于或早于此前最晚日期（`2024-10-17T17:11:38.493Z`）的 15 个条目。虽然它是新条目，此表仍包含 “Harry Nilsson” 的记录，因为它的 `last_updated` 值不晚于此前的最大值：
 
 | **id** | **name**      | **job**           | **last\_updated**        |
 | ------ | ------------- | ----------------- | ------------------------ |
@@ -253,4 +253,3 @@ The **Discarded** tab contains the 15 items with a `last_updated` column value e
 | 8      | Rihanna       | Pop star          | 2024-10-01T11:50:22.493Z |
 | 9      | Tom Hanks     | Actor             | 2024-10-17T13:58:31.493Z |
 | 15     | Bob Dylan     | Folk singer       | 2024-09-24T08:03:16.493Z |
-
