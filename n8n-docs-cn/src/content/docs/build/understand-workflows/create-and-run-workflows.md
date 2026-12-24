@@ -1,53 +1,53 @@
 ---
-title: "Create and run workflows"
-description: "Create, run, and publish workflows."
+title: "创建并运行工作流"
+description: "创建、运行和发布工作流。"
 ---
 
 
-Create, run, and publish workflows.
+创建、运行和发布工作流。
 
-A workflow[^1] is a collection of nodes connected together to automate a process. You build workflows on the [workflow canvas](#user-content-fn-2)[^2].
+工作流（workflow）[^1]是一组相互连接的节点，用来自动化一个流程。你在[工作流画布](#user-content-fn-2)[^2]上构建工作流。
 
-## Create a workflow <a id="create-a-workflow"></a>
+## 创建工作流 <a id="create-a-workflow"></a>
 
-1. Select the <img src="/img/dG9uLnBuZw-universal-resource-button.png" alt="universal create resource icon" data-size="line"> **button** in the upper-left corner of the side menu. Select workflow.
-2. If your n8n instance supports projects, you'll also need to choose whether to create the workflow inside your **personal space** or a specific **project** you have access to. If you're using the community version, you'll always create workflows inside your personal space.
-3. Get started by adding a trigger node: select **Add first step...**
+1. 选择侧边菜单左上角的 <img src="/img/dG9uLnBuZw-universal-resource-button.png" alt="通用创建资源图标" data-size="line"> **按钮**。然后选择工作流。
+2. 如果你的 n8n 实例支持项目，你还需要选择在**个人空间**还是你有权访问的某个**项目**中创建工作流。如果你用的是社区版，工作流始终会创建在你的个人空间里。
+3. 从添加触发器节点开始：选择 **Add first step...**
 
-Or:
+另一种方式：
 
-1. Select the <img src="/img/dG9uLnBuZw-universal-resource-button.png" alt="universal create resource icon" data-size="line"> **create** button in the upper-right corner from either the **Overview** page or a specific **project**. Select workflow.
-2. If you're doing this from the **Overview** page, you'll create the workflow inside your personal space. If you're doing this from inside a project, you'll create the workflow inside that specific project.
-3. Get started by adding a trigger node: select **Add first step...**
+1. 在 **Overview** 页面或某个**项目**中，选择右上角的 <img src="/img/dG9uLnBuZw-universal-resource-button.png" alt="通用创建资源图标" data-size="line"> **create** 按钮。然后选择工作流。
+2. 如果你是在 **Overview** 页面操作，工作流会创建在你的个人空间里。如果你是在某个项目内操作，工作流会创建在那个项目里。
+3. 从添加触发器节点开始：选择 **Add first step...**
 
-If it's your first time building a workflow, you may want to use the [quickstart guides](/build-your-first-workflow/) to quickly try out n8n features.
+如果你是第一次构建工作流，可以用[快速入门指南](/build-your-first-workflow/)快速体验 n8n 的功能。
 
-## Run workflows manually <a id="run-workflows-manually"></a>
+## 手动运行工作流 <a id="run-workflows-manually"></a>
 
-You may need to run your workflow manually when building and testing, or if your workflow doesn't have a trigger node.
+在构建和测试时，或者当你的工作流没有触发器节点时，可能需要手动运行工作流。
 
-To run manually, select **Execute Workflow**.
+手动运行的方法是选择 **Execute Workflow**。
 
-## Run workflows automatically <a id="run-workflows-automatically"></a>
+## 自动运行工作流 <a id="run-workflows-automatically"></a>
 
-All new workflows are unpublished by default. See [Publishing and saving workflows](/build/understand-workflows/save-and-publish-workflows/).
+所有新工作流默认都是未发布状态。参见[发布与保存工作流](/build/understand-workflows/save-and-publish-workflows/)。
 
-You need to publish workflows that start with a trigger node or Webhook node so that they can run automatically. When a workflow isn't published, you must run it manually.
+以触发器节点或 Webhook 节点开头的工作流需要发布后才能自动运行。工作流未发布时，你必须手动运行它。
 
-To publish your workflow, open your workflow and click **Publish**. The option to unpublish is in the workflow settings menu.
+发布工作流的方法：打开工作流并点击 **Publish**。取消发布的选项在工作流设置菜单里。
 
-Published workflows run whenever its trigger conditions are met.
+已发布的工作流会在其触发条件满足时运行。
 
-## Related resources
+## 相关资源
 
-* [Understand workflows](/build/understand-workflows/)
-* [Save and publish workflows](/build/understand-workflows/save-and-publish-workflows/)
-* [Create and edit credentials](/build/understand-workflows/create-and-edit-credentials/)
-* [Use Gateway credits](/build/understand-workflows/use-gateway-credits/)
-* [Workflow components](/build/understand-workflows/workflow-components/)
-* [Understand executions](/build/understand-workflows/understand-executions/)
+* [理解工作流](/build/understand-workflows/)
+* [保存与发布工作流](/build/understand-workflows/save-and-publish-workflows/)
+* [创建与编辑凭据](/build/understand-workflows/create-and-edit-credentials/)
+* [使用网关额度](/build/understand-workflows/use-gateway-credits/)
+* [工作流组件](/build/understand-workflows/workflow-components/)
+* [理解执行](/build/understand-workflows/understand-executions/)
 
-[^1]: An n8n workflow is a collection of nodes that automate a process. Workflows begin execution when a trigger condition occurs and execute sequentially to achieve complex tasks.
+[^1]: n8n 工作流是一组用来自动化流程的节点。当触发条件出现时工作流开始执行，并按顺序运行以完成复杂任务。
 
-[^2]: The canvas is the main interface for building workflows in n8n's editor UI. You use the canvas to add and connect nodes to compose workflows.
+[^2]: 画布是 n8n 编辑器 UI 中构建工作流的主界面。你在画布上添加并连接节点来组成工作流。
 

@@ -1,91 +1,91 @@
 ---
-title: "Self-healing workflows"
-description: "Let the n8n Assistant investigate failed production workflows and prepare fixes for you to review."
+title: "自愈工作流"
+description: "让 n8n Assistant 排查失败的生产工作流，准备好修复方案供你审阅。"
 ---
 
 
-Let the n8n Assistant investigate failed production workflows and prepare fixes for you to review.
+让 n8n Assistant 排查失败的生产工作流，准备好修复方案供你审阅。
 
-Self-healing lets the [n8n Assistant](/build/ways-of-building-workflows/n8n-assistant/) investigate failed production workflows. It prepares fixes for you to review in your **Inbox**.
+自愈（self-healing）让 [n8n Assistant](/build/ways-of-building-workflows/n8n-assistant/) 排查失败的生产工作流。它会准备好修复方案，放进你的 **Inbox** 供你审阅。
 
-The Assistant reads the failed execution, investigates the cause, and proposes changes. You decide what to publish.
+Assistant 会读取失败的执行、排查原因并提出修改。发布什么由你决定。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Self-healing requires the n8n Assistant. It is available on:
+自愈依赖 n8n Assistant。它在以下环境可用：
 
-* **n8n Cloud:** Starter and Pro.
-* **Self-hosted:** Community, Registered Community, and Business.
+* **n8n Cloud**：Starter 和 Pro。
+* **自托管**：Community、Registered Community 和 Business。
 
-It isn't available on Enterprise plans.
+企业版套餐不可用。
 
-Self-healing workflows started rolling out gradually on n8n Cloud from n8n 2.49.5.
+自愈工作流自 n8n 2.49.5 起在 n8n Cloud 上逐步推出。
 :::
 
 :::note
-**Preview status**
+**Preview 状态**
 
-Self-healing workflows are in [Preview](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed) and may change. Avoid relying on self-healing for production recovery.
+自愈工作流处于 [Preview](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed) 阶段，可能变动。不要依赖自愈来做生产环境恢复。
 :::
 
-Each investigation uses [Assistant credits](/deploy/use-n8n-cloud/assistant-credits/) on n8n Cloud, or tokens from your AI provider on self-hosted instances. Usage applies even when the Assistant can't produce a fix.
+在 n8n Cloud 上，每次排查会消耗 [Assistant 额度](/deploy/use-n8n-cloud/assistant-credits/)；在自托管实例上则消耗你的 AI 提供商的 token。即使 Assistant 最终拿不出修复方案，用量照算。
 
-## Before you start
+## 开始之前
 
-* [Publish your workflow](/build/understand-workflows/save-and-publish-workflows/). Self-healing skips failures while you have saved changes that you haven't published.
-* In [workflow settings](/build/manage-workflows/configure-workflow-settings/), check that **Save failed production executions** is **Save** or **Default - Save**.
-* For team projects, you need permission to manage project settings. Reviewers need edit access to the workflows they review. Publishing also requires publish permission.
+* [发布你的工作流](/build/understand-workflows/save-and-publish-workflows/)。如果你有已保存但未发布的改动，自愈会跳过这些失败。
+* 在[工作流设置](/build/manage-workflows/configure-workflow-settings/)中，确认 **Save failed production executions** 是 **Save** 或 **Default - Save**。
+* 对于团队项目，你需要管理项目设置的权限。评审者需要对他们所评审工作流的编辑权限。发布还需要发布权限。
 
-On self-hosted instances, [set up the n8n Assistant](/deploy/host-n8n/configure-n8n/set-up-n8n-assistant/), then set `N8N_INSTANCE_AI_WORKFLOW_SUGGESTIONS_ENABLED=true` and restart n8n.
+在自托管实例上，先[设置 n8n Assistant](/deploy/host-n8n/configure-n8n/set-up-n8n-assistant/)，然后设置 `N8N_INSTANCE_AI_WORKFLOW_SUGGESTIONS_ENABLED=true` 并重启 n8n。
 
-On self-hosted instances, `EXECUTIONS_DATA_SAVE_ON_ERROR` defaults to `all`, which saves failed production executions. A workflow's **Save failed production executions** setting can override this default.
+在自托管实例上，`EXECUTIONS_DATA_SAVE_ON_ERROR` 默认为 `all`，会保存失败的生产执行。工作流的 **Save failed production executions** 设置可以覆盖这个默认值。
 
-## Enable self-healing
+## 启用自愈
 
-1. Open your project. For a personal project, select **Self-healing**. For a team project, open **Settings** > **Self-healing**.
-2. Select **Add configuration**.
-3. Under **Workflows**, choose **All** or **Select manually**. If you choose **Select manually**, add at least one workflow.
-4. Keep **Include sub-workflows** enabled if fixes can also change called sub-workflows in the same project.
-5. For a team project, select **Reviewers**. In a personal project, you review the results yourself.
-6. Select **Create configuration**.
+1. 打开你的项目。对于个人项目，选择 **Self-healing**。对于团队项目，打开 **Settings** > **Self-healing**。
+2. 选择 **Add configuration**。
+3. 在 **Workflows** 下，选择 **All** 或 **Select manually**。如果选 **Select manually**，至少添加一个工作流。
+4. 如果修复可能同时改动同项目中被子调用的工作流，请保持 **Include sub-workflows** 开启。
+5. 对于团队项目，选择 **Reviewers**。个人项目里由你自己审阅结果。
+6. 选择 **Create configuration**。
 
-The configuration starts active. The Assistant investigates new production failures using the access of the person who enabled it. Manual tests and retries don't trigger investigations.
+配置创建后即处于激活状态。Assistant 会以启用者的权限排查新的生产失败。手动测试和重试不会触发排查。
 
-## Review a result
+## 审阅结果
 
-Open **Inbox** from the left menu. A result can include changes to several workflows in the same project.
+从左侧菜单打开 **Inbox**。一个结果可能包含对同一项目内多个工作流的修改。
 
-* For **Fix ready**, read **Report** and inspect **Changes**. Open **Review** to choose your next action.
-* For **Needs attention**, read the report to see what needs your help. Use **Continue in…** to continue with the Assistant or editor.
-* For **Could not fix**, find the report under **Closed**. It explains why the Assistant couldn't produce a fix.
+* 对于 **Fix ready**，阅读 **Report** 并检查 **Changes**。打开 **Review** 选择你的下一步操作。
+* 对于 **Needs attention**，阅读报告了解哪里需要你出手。用 **Continue in…** 继续交给 Assistant 或编辑器处理。
+* 对于 **Could not fix**，可在 **Closed** 下找到报告。它会解释 Assistant 为什么拿不出修复方案。
 
-For **Fix ready**, select **Apply and publish** to save and publish the proposed changes. Select **Discard and close** to reject them.
+对于 **Fix ready**，选择 **Apply and publish** 可保存并发布所提议的修改。选择 **Discard and close** 则拒绝它们。
 
-**Continue with Assistant** and **Continue with Editor** save any proposed changes as unpublished changes and close the review. Test and edit the workflow before publishing it yourself.
+**Continue with Assistant** 和 **Continue with Editor** 会把所提议的修改保存为未发布改动并关闭本次审阅。先测试和编辑工作流，再自行发布。
 
-Review every affected workflow before publishing. A change to a shared sub-workflow can affect other workflows that call it. Verification can use simulations, so **Fix ready** doesn't guarantee that the next production execution will succeed. During a self-healing investigation, the Assistant can't create credentials or edit data tables.
+发布前请逐个检查受影响的工作流。对共享子工作流的修改会影响调用它的其他工作流。验证过程可能使用模拟，所以 **Fix ready** 并不保证下一次生产执行一定成功。在自愈排查期间，Assistant 无法创建凭据或编辑数据表。
 
-## Pause self-healing
+## 暂停自愈
 
-Turn off the configuration's **Active** switch to stop new investigations and cancel those in progress. Existing results remain available. Deleting the configuration also deletes its investigation history and results.
+关闭配置的 **Active** 开关，即可停止新的排查并取消进行中的排查。已有结果仍然可用。删除配置会同时删除它的排查历史和结果。
 
-## If an investigation doesn't start
+## 排查没有启动时
 
-Check that the configuration is active, the workflow is fully published, and n8n saves failed executions. An investigation or open review already in progress blocks another investigation for that workflow.
+检查配置是否处于激活状态、工作流是否已完整发布，以及 n8n 是否在保存失败的执行。已有进行中的排查或未关闭的审阅，会阻止对该工作流的另一次排查。
 
-After **Could not fix**, self-healing waits 24 hours before investigating another failure of the same published version. Publishing a different version ends this wait. A new production failure must occur before another investigation starts.
+在 **Could not fix** 之后，自愈会等待 24 小时才会再次排查同一已发布版本的失败。发布另一个版本会结束这段等待。另一次排查启动前必须先发生一次新的生产失败。
 
-## Related resources
+## 相关资源
 
-* [Manage workflows](/build/manage-workflows/)
-* [Configure workflow settings](/build/manage-workflows/configure-workflow-settings/)
-* [Tag workflows](/build/manage-workflows/tag-workflows/)
-* [Favorite items](/build/manage-workflows/favorite-items/)
-* [View change history](/build/manage-workflows/view-change-history/)
-* [Review workflows](/build/manage-workflows/workflow-reviews/)
-* [Export and import](/build/manage-workflows/export-and-import/)
-* [n8n packages](/build/manage-workflows/n8n-packages/)
-* [Share with others](/build/manage-workflows/share-with-others/)
-* [Handle workflow errors](/build/flow-logic/handle-errors-gracefully/)
+* [管理工作流](/build/manage-workflows/)
+* [配置工作流设置](/build/manage-workflows/configure-workflow-settings/)
+* [为工作流打标签](/build/manage-workflows/tag-workflows/)
+* [收藏条目](/build/manage-workflows/favorite-items/)
+* [查看变更历史](/build/manage-workflows/view-change-history/)
+* [评审工作流](/build/manage-workflows/workflow-reviews/)
+* [导出与导入](/build/manage-workflows/export-and-import/)
+* [n8n 包](/build/manage-workflows/n8n-packages/)
+* [与他人共享](/build/manage-workflows/share-with-others/)
+* [处理工作流错误](/build/flow-logic/handle-errors-gracefully/)
 

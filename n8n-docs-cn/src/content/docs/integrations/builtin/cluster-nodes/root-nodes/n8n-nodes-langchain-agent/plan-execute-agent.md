@@ -54,7 +54,7 @@ Available LangChain expressions:
 
 ### Tracing Metadata <a id="tracing-metadata"></a>
 
-Add custom key-value metadata to tracing events for this agent. This is useful for filtering and debugging runs in tracing tools like [LangSmith](/build/integrate-ai/langchain-in-n8n/#use-langsmith-with-a-self-hosted-n8n-instance).
+Add custom key-value metadata to tracing events for this agent. This is useful for filtering and debugging runs in tracing tools like [LangSmith](/build/integrate-ai/langchain-in-n8n/#在自托管的-n8n-实例中使用-langsmith).
 
 Entries with empty keys or values are ignored.
 

@@ -1,344 +1,344 @@
 ---
-title: "Build custom MCP servers"
-description: "Package workflows, agents, nodes, and skills into your own MCP server, share it with your project, and connect AI clients to it."
+title: "构建自定义 MCP 服务器"
+description: "把工作流、智能体、节点和技能打包成你自己的 MCP 服务器，与项目成员共享，并连接 AI 客户端。"
 ---
 
 
-Package workflows, agents, nodes, and skills into your own MCP server, share it with your project, and connect AI clients to it.
+把工作流、智能体、节点和技能打包成你自己的 MCP 服务器，与项目成员共享，并连接 AI 客户端。
 
-Custom MCP servers let you bring workflows, agents, nodes, and skills together in one shareable package. You then share the package with your team through a unique MCP connection. Find custom MCP servers in the **MCP** tab of a project.
+自定义 MCP 服务器让你把工作流、智能体、节点和技能打包成一个可分享的包，然后通过一个唯一的 MCP 连接与团队共享。自定义 MCP 服务器位于项目的 **MCP** 标签页中。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Custom MCP servers are available on:
+自定义 MCP 服务器在以下套餐可用：
 
-* **n8n Cloud:** Starter, Pro
-* **Self-hosted:** Community, Registered Community, Business
+* **n8n Cloud**：Starter、Pro
+* **自托管**：社区版、注册社区版、Business
 
-Custom MCP servers are available from n8n 3.6.0.
+自定义 MCP 服务器自 n8n 3.6.0 起可用。
 :::
 
 :::note
-**Preview status**
+**预览状态**
 
-Custom MCP servers are in [Preview](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed) and may change in future releases. They aren't on every instance yet. Avoid relying on them in production.
+自定义 MCP 服务器目前处于[预览（Preview）](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed)阶段，后续版本可能发生变化。它们尚未出现在每个实例上。请避免在生产环境中依赖它们。
 :::
 
-## What custom MCP servers are for
+## 自定义 MCP 服务器用来做什么
 
-Use a custom MCP server to convert workflows, agents, skills, and nodes into a set of tools that you can give your team, such as "Marketing tools" or "Support triage". The team uses the tools in the AI clients they already have, such as Claude, ChatGPT, or Cursor. You choose each tool, its name, and its description. People connect with their own n8n account, and see only the tools you added.
+用自定义 MCP 服务器把工作流、智能体、技能和节点转换成一组工具交给你的团队，例如"营销工具"或"支持工单分类"。团队在他们已有的 AI 客户端中使用这些工具，例如 Claude、ChatGPT 或 Cursor。由你来挑选每个工具、命名并撰写描述。用户用自己的 n8n 账号连接，并且只能看到你添加的工具。
 
-n8n has three ways to offer tools over MCP:
+n8n 提供三种通过 MCP 提供工具的方式：
 
-| Option                                                                                                           | Use it when                                                                                                                                                                                                                                                                               |
+| 方式                                                                                                             | 适用场景                                                                                                                                                                                                                                                                               |
 | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Custom MCP server                                                                                                | You need control and visibility over what a server does. You choose each tool and who can connect, you can block a person, and the log shows each tool call with the person, the client, and the result. Each project can have multiple servers.                                          |
-| [Instance-level n8n MCP server](/connect/connect-to-n8n-mcp-server/)                        | You want an AI client to build, change, and run workflows on the whole instance.                                                                                                                                                                                                          |
-| [MCP Server Trigger](/integrations/builtin/core-nodes/n8n-nodes-langchain-mcptrigger/) node | You already have an MCP server that one workflow builds. For a new server, use a custom MCP server. Unlike the node, a custom MCP server combines workflows, agents, nodes, and skills from the whole project, always has people sign in with their n8n account, and logs each tool call. |
+| 自定义 MCP 服务器                                                                                                | 你需要对服务器的行为拥有控制权和可见性。由你挑选每个工具、决定谁能连接，可以封禁某个人，日志会记录每次工具调用及其调用者、客户端和结果。每个项目可以有多个服务器。                                          |
+| [实例级 n8n MCP 服务器](/connect/connect-to-n8n-mcp-server/)                        | 你想让 AI 客户端在整个实例上构建、修改和运行工作流。                                                                                                                                                                                                          |
+| [MCP Server Trigger](/integrations/builtin/core-nodes/n8n-nodes-langchain-mcptrigger/) 节点 | 你已经有一个由单个工作流构成的 MCP 服务器。要新建服务器，请使用自定义 MCP 服务器。与该节点不同，自定义 MCP 服务器可以组合整个项目中的工作流、智能体、节点和技能，始终要求用户用 n8n 账号登录，并记录每次工具调用。 |
 
-## What a custom MCP server contains
+## 自定义 MCP 服务器包含什么
 
-A server belongs to one project. It has a name, a URL, a description, and the items that you add. Each item is a tool or a skill that AI clients can use:
+一个服务器属于一个项目。它有名称、URL、描述，以及你添加的条目。每个条目都是 AI 客户端可以使用的工具或技能：
 
-| Item          | What AI clients get                                                   | Requirements                                                                                                                                             |
+| 条目          | AI 客户端得到的东西                                                   | 要求                                                                                                                                             |
 | ------------- | --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Workflows** | A tool that runs the workflow and returns its output                  | The project owns the workflow, the workflow is published, and it starts with a supported trigger. See [Add workflows as tools](#add-workflows-as-tools). |
-| **Agents**    | A tool that sends a message to the agent and returns its answer       | The agent is published. See [Add agents as tools](#add-agents-as-tools).                                                                                 |
-| **Tools**     | A tool that runs one node, such as an HTTP request or a Slack message | The node can run as a tool. See [Add nodes as tools](#add-nodes-as-tools).                                                                               |
-| **Skills**    | Instructions that the AI client reads                                 | A [skill](/build/agentic-context-management/skills/) of the project, or a Global skill. See [Add skills](#add-skills).              |
+| **工作流** | 运行该工作流并返回其输出的工具                  | 项目拥有该工作流，工作流已发布，且以受支持的触发器开始。参见[把工作流添加为工具](#把工作流添加为工具)。 |
+| **智能体**    | 向该智能体发送消息并返回其回答的工具       | 智能体已发布。参见[把智能体添加为工具](#把智能体添加为工具)。                                                                                 |
+| **工具**     | 运行单个节点的工具，例如发起 HTTP 请求或发送 Slack 消息 | 该节点可以作为工具运行。参见[把节点添加为工具](#把节点添加为工具)。                                                                               |
+| **技能**    | 供 AI 客户端阅读的说明 | 项目中的一个[技能](/build/agentic-context-management/skills/)，或全局技能。参见[添加技能](#添加技能)。              |
 
-The server's description goes to AI clients as the server's instructions. Each tool's description tells AI clients when to call the tool.
+服务器的描述会作为服务器的指令发送给 AI 客户端。每个工具的描述则告诉 AI 客户端何时调用该工具。
 
-### Server limits
+### 服务器限制
 
-| Limit                | Value                                                                                              |
+| 限制                | 数值                                                                                              |
 | -------------------- | -------------------------------------------------------------------------------------------------- |
-| Server name          | 128 characters                                                                                     |
-| Server URL           | 64 characters. Lowercase letters, digits, and single hyphens between them. Unique on the instance. |
-| Server description   | 2,000 characters                                                                                   |
-| Tool name            | 64 characters. Lowercase letters, digits, and underscores. Unique in the server.                   |
-| Tool description     | 2,000 characters                                                                                   |
-| Input description    | 1,000 characters                                                                                   |
-| Fixed input value    | 16 KB                                                                                              |
-| Skills in one server | 100                                                                                                |
+| 服务器名称          | 128 个字符                                                                                     |
+| 服务器 URL           | 64 个字符。只能包含小写字母、数字，以及它们之间的单个连字符。在实例内唯一。 |
+| 服务器描述   | 2,000 个字符                                                                                   |
+| 工具名称            | 64 个字符。只能包含小写字母、数字和下划线。在服务器内唯一。                   |
+| 工具描述     | 2,000 个字符                                                                                   |
+| 输入描述    | 1,000 个字符                                                                                   |
+| 固定输入值    | 16 KB                                                                                              |
+| 单个服务器中的技能数 | 100                                                                                                |
 
-The tool names `list_skills` and `read_skill` are reserved for the n8n MCP server. The server uses them to give its skills to AI clients.
+工具名称 `list_skills` 和 `read_skill` 是 n8n MCP 服务器的保留名称。服务器用它们把技能提供给 AI 客户端。
 
-## Who can build and connect
+## 谁可以构建与连接
 
-A server's project decides who can change it and who can connect to it:
+服务器所属的项目决定了谁可以修改它、谁可以连接它：
 
-| Role                        | View the server | Create, edit, and delete servers | Connect an AI client                                    |
+| 角色                        | 查看服务器 | 创建、编辑和删除服务器 | 连接 AI 客户端                                    |
 | --------------------------- | --------------- | -------------------------------- | ------------------------------------------------------- |
-| Project admin               | Yes             | Yes                              | Yes                                                     |
-| Project editor              | Yes             | Yes                              | Yes                                                     |
-| Project viewer              | Yes             | No                               | Yes                                                     |
-| Chat user                   | No              | No                               | Yes                                                     |
-| Owner of a personal project | Yes             | Yes                              | Yes. In a personal project, only the owner can connect. |
+| 项目管理员               | 是             | 是                              | 是                                                     |
+| 项目编辑者              | 是             | 是                              | 是                                                     |
+| 项目查看者              | 是             | 否                               | 是                                                     |
+| Chat 用户                   | 否              | 否                               | 是                                                     |
+| 个人项目的所有者 | 是             | 是                              | 是。在个人项目中，只有所有者可以连接。 |
 
-People outside the project can't connect, even with the server URL. Instance owners and admins can see and manage the servers of every project.
+项目以外的人即使拿到服务器 URL 也无法连接。实例所有者和管理员可以查看并管理所有项目的服务器。
 
-## Create a custom MCP server
+## 创建自定义 MCP 服务器
 
-1. Open a project, then select the **MCP** tab. You can also select **+** > **New MCP server** in the left menu.
-2. Select **Create MCP server**.
-3. In **Project**, choose the project. Only members of this project can connect.
-4. In **Name**, enter a name, for example `Marketing tools`.
-5. Check the **URL**. n8n fills it in from the name. AI clients connect to this URL.
-6. Optional: in **Description**, say what the server is for and who uses it. AI clients read this when they connect.
-7. Select **Create**.
+1. 打开一个项目，然后选择 **MCP** 标签页。你也可以在左侧菜单中选择 **+** > **新建 MCP 服务器**。
+2. 选择 **Create MCP server**。
+3. 在 **Project** 中选择项目。只有该项目的成员可以连接。
+4. 在 **Name** 中输入名称，例如 `Marketing tools`。
+5. 检查 **URL**。n8n 会根据名称自动填充。AI 客户端通过这个 URL 连接。
+6. 可选：在 **Description** 中说明该服务器的用途和使用者。AI 客户端连接时会读取这段描述。
+7. 选择 **Create**。
 
-n8n opens the server on the **Build** tab. Add the items in **Capabilities**.
+n8n 会在 **Build** 标签页打开该服务器。在 **Capabilities** 中添加条目。
 
-The server URL has the form `https://<your-n8n-host>/mcp-servers/<url-field-value>`, where `<url-field-value>` is the value in **URL**. A URL that a deleted or renamed server used stays reserved while the project exists, so no other server can take it.
+服务器 URL 的形式为 `https://<your-n8n-host>/mcp-servers/<url-field-value>`，其中 `<url-field-value>` 是 **URL** 中的值。被删除或重命名的服务器用过的 URL 在项目存在期间会一直保留，其他服务器无法占用。
 
-## Add workflows as tools
+## 把工作流添加为工具
 
-1. On the **Build** tab, select **Add workflow**.
-2. Select the workflows. n8n lists the workflows that the project owns, and shows why a workflow can't be a tool.
-3. Select **Add**.
+1. 在 **Build** 标签页选择 **Add workflow**。
+2. 选择工作流。n8n 会列出项目拥有的工作流，并说明某个工作流不能作为工具的原因。
+3. 选择 **Add**。
 
-n8n writes a draft of the tool name and description for each workflow. Check them, and change them if necessary. See [Name and describe tools](#name-and-describe-tools).
+n8n 会为每个工作流起草工具名称和描述。请检查它们，必要时进行修改。参见[为工具命名并撰写描述](#为工具命名并撰写描述)。
 
-A workflow can be a tool when it meets all of the following criteria:
+工作流满足以下所有条件时才能成为工具：
 
-* The project owns it. A workflow that another project shares with this project can't be a tool.
-* It's published. A server always runs the published version.
-* It starts with one of these triggers: **Execute Sub-workflow Trigger**, **Webhook**, **Form Trigger**, **Chat Trigger**, or **Schedule Trigger**.
-* Its settings allow calls from other workflows.
-* It has no node that can't run as a tool.
+* 该项目拥有它。其他项目共享给本项目的工作流不能成为工具。
+* 它已发布。服务器始终运行已发布的版本。
+* 它以下列触发器之一开始：**Execute Sub-workflow Trigger**、**Webhook**、**Form Trigger**、**Chat Trigger** 或 **Schedule Trigger**。
+* 它的设置允许来自其他工作流的调用。
+* 它没有不能作为工具运行的节点。
 
-### Inputs and output of a workflow tool
+### 工作流工具的输入与输出
 
-Select a workflow tool, then open **Advanced**. **Inputs** lists the inputs that the workflow trigger declares. For each input, choose where the value comes from:
+选择一个工作流工具，然后打开 **Advanced**。**Inputs** 列出工作流触发器声明的输入。对每个输入，选择值的来源：
 
-* **AI**: the AI client fills in the value. Add a **Description for the model** that says what to send, for example the format.
-* **Fixed**: n8n sends the same **Value** on every call. AI clients don't see this input.
+* **AI**：由 AI 客户端填写该值。添加一段 **Description for the model**，说明应发送什么，例如格式。
+* **Fixed**：n8n 在每次调用时发送相同的 **Value**。AI 客户端看不到这个输入。
 
-**Output** shows the output fields of the last successful execution. AI clients get the result as JSON text. Run the workflow once to see its output fields.
+**Output** 显示最近一次成功执行的输出字段。AI 客户端会以 JSON 文本的形式拿到结果。先运行一次工作流才能看到它的输出字段。
 
-## Add agents as tools
+## 把智能体添加为工具
 
-1. On the **Build** tab, select **Add agent**.
-2. Select a published agent of the project.
-3. Select **Add**.
+1. 在 **Build** 标签页选择 **Add agent**。
+2. 选择项目的一个已发布智能体。
+3. 选择 **Add**。
 
-An AI client sends a message to the agent and gets its answer. An agent can't ask an AI client for approval. If one of the agent's tools has **Require approval** on, the call returns an error when the agent tries to use that tool. To prevent this, turn off **Require approval** for that tool in the agent.
+AI 客户端向智能体发送消息并获得其回答。智能体无法向 AI 客户端请求批准。如果智能体的某个工具开启了 **Require approval**，当智能体尝试使用该工具时，调用会返回错误。要避免这种情况，请在智能体中为该工具关闭 **Require approval**。
 
-## Add nodes as tools
+## 把节点添加为工具
 
-1. On the **Build** tab, select **Add tool**.
-2. Select a node, then set its parameters and its credential.
-3. Save the tool.
+1. 在 **Build** 标签页选择 **Add tool**。
+2. 选择一个节点，然后设置它的参数和凭据。
+3. 保存该工具。
 
-Set the parameters that AI clients mustn't change to fixed values. For the **HTTP Request** node, n8n needs these values to be fixed:
+把 AI 客户端不允许改动的参数设为固定值。对于 **HTTP Request** 节点，n8n 要求以下值必须固定：
 
-* The URL. A URL that uses an expression isn't allowed, because an AI client could change it.
-* The proxy, and the next page URL in pagination. n8n doesn't allow a proxy from an expression, or a next page URL that comes from the response.
+* URL。不允许使用表达式的 URL，因为 AI 客户端可能改动它。
+* 代理，以及分页中的下一页 URL。n8n 不允许来自表达式的代理，也不允许来自响应的下一页 URL。
 
-The credential must belong to the project or be shared with it.
+凭据必须属于该项目，或已共享给该项目。
 
-## Add skills
+## 添加技能
 
-1. On the **Build** tab, in **Skills**, select **Add skill**.
-2. Search for a skill, then select **Add**. You can add the project's skills and Global skills.
+1. 在 **Build** 标签页的 **Skills** 中，选择 **Add skill**。
+2. 搜索技能，然后选择 **Add**。你可以添加项目的技能和全局技能。
 
-AI clients get the skills in one of two ways:
+AI 客户端通过以下两种方式之一获取技能：
 
-* A client that supports the [MCP skills extension](https://modelcontextprotocol.io/seps/2640-skills-extension) reads them as resources, and loads a skill when a task matches its description.
-* Other clients get two tools, `list_skills` and `read_skill`, that do the same reads.
+* 支持 [MCP skills 扩展](https://modelcontextprotocol.io/seps/2640-skills-extension)的客户端把它们作为资源读取，并在任务匹配其描述时加载对应技能。
+* 其他客户端会得到 `list_skills` 和 `read_skill` 两个工具，执行同样的读取操作。
 
-A server serves the latest saved version of each skill. A skill that someone deleted or moved to another project stops working in the server. Remove it from the server.
+服务器提供每个技能的最新已保存版本。被删除或移动到其他项目的技能会在服务器中失效。请把它从服务器中移除。
 
-## Name and describe tools
+## 为工具命名并撰写描述
 
-AI clients see each tool's name and description, and use them to decide which tool to call. When you add a workflow, n8n writes a draft with n8n Assistant. Select **Generate** to write a new draft.
+AI 客户端会看到每个工具的名称和描述，并据此决定调用哪个工具。添加工作流时，n8n 会用 n8n Assistant 起草名称和描述。选择 **Generate** 可以重新起草。
 
-* Use a name that says what the tool does, for example `create_support_ticket`.
-* Start the description with when to call the tool, then say what it returns.
-* Describe each AI input, so that the client sends a value in the right format.
+* 名称要能说明工具的用途，例如 `create_support_ticket`。
+* 描述的开头说明何时调用该工具，然后说明它返回什么。
+* 描述每个 AI 输入，让客户端以正确的格式发送值。
 
-A tool without a description shows **Add a description**. AI clients need it to pick the right tool.
+没有描述的工具会显示 **Add a description**。AI 客户端需要描述才能选对工具。
 
-## Build a server with n8n Assistant
+## 用 n8n Assistant 搭建服务器
 
-On a server, select **Assistant** to open n8n Assistant. It can add tools, improve their descriptions, and get a workflow ready to be a tool. On an empty server, select **Build with Assistant**, then say what the server is for and who uses it. n8n Assistant picks the workflows and names each tool.
+在服务器上选择 **Assistant** 打开 n8n Assistant。它可以添加工具、改进工具描述，并把工作流准备好作为工具使用。在空服务器上选择 **Build with Assistant**，说明服务器的用途和使用者即可。n8n Assistant 会挑选工作流并为每个工具命名。
 
-## Build a server from an MCP client
+## 从 MCP 客户端搭建服务器
 
-An MCP client connected to the [instance-level n8n MCP server](/connect/connect-to-n8n-mcp-server/) can build custom MCP servers with these tools:
+连接到[实例级 n8n MCP 服务器](/connect/connect-to-n8n-mcp-server/)的 MCP 客户端可以用以下工具搭建自定义 MCP 服务器：
 
-| Tool                                     | What it does                                                                             |
+| 工具                                     | 作用                                                                             |
 | ---------------------------------------- | ---------------------------------------------------------------------------------------- |
-| `list_custom_mcp_servers`                | Lists the servers you can see                                                            |
-| `get_custom_mcp_server`                  | Reads a server with its tools and skills                                                 |
-| `create_custom_mcp_server`               | Creates a server                                                                         |
-| `update_custom_mcp_server`               | Changes a server's name, URL, description, or skills                                     |
-| `delete_custom_mcp_server`               | Deletes a server                                                                         |
-| `list_custom_mcp_server_tool_candidates` | Lists the workflows, agents, and skills that you can add, and why an item can't be added |
-| `add_custom_mcp_server_workflow_tools`   | Adds workflows as tools                                                                  |
-| `add_custom_mcp_server_agent_tool`       | Adds an agent as a tool                                                                  |
-| `add_custom_mcp_server_node_tool`        | Adds a node as a tool                                                                    |
-| `update_custom_mcp_server_tool`          | Changes a tool's name, description, or inputs                                            |
-| `remove_custom_mcp_server_tool`          | Removes a tool                                                                           |
+| `list_custom_mcp_servers`                | 列出你能看到的服务器                                                            |
+| `get_custom_mcp_server`                  | 读取一个服务器及其工具和技能                                                 |
+| `create_custom_mcp_server`               | 创建一个服务器                                                                         |
+| `update_custom_mcp_server`               | 修改服务器的名称、URL、描述或技能                                     |
+| `delete_custom_mcp_server`               | 删除一个服务器                                                                         |
+| `list_custom_mcp_server_tool_candidates` | 列出可以添加的工作流、智能体和技能，以及某个条目不能添加的原因 |
+| `add_custom_mcp_server_workflow_tools`   | 把工作流添加为工具                                                                  |
+| `add_custom_mcp_server_agent_tool`       | 把一个智能体添加为工具                                                                  |
+| `add_custom_mcp_server_node_tool`        | 把一个节点添加为工具                                                                    |
+| `update_custom_mcp_server_tool`          | 修改工具的名称、描述或输入                                            |
+| `remove_custom_mcp_server_tool`          | 移除一个工具                                                                           |
 
-The roles of [Who can build and connect](#who-can-build-and-connect) apply to these tools.
+[谁可以构建与连接](#谁可以构建与连接)中的角色规则同样适用于这些工具。
 
-When you connect an MCP client with OAuth, the consent screen shows these tools in the **Custom MCP servers** group:
+当你用 OAuth 连接 MCP 客户端时，授权界面会在 **Custom MCP servers** 分组中显示这些工具：
 
-| OAuth scope       | Tools                                              |
+| OAuth scope       | 工具                                              |
 | ----------------- | -------------------------------------------------- |
-| `mcpServer:read`  | `list_custom_mcp_servers`, `get_custom_mcp_server` |
-| `mcpServer:write` | All the tools in the table above                   |
+| `mcpServer:read`  | `list_custom_mcp_servers`、`get_custom_mcp_server` |
+| `mcpServer:write` | 上表中的所有工具                   |
 
-## Test a server in your own AI client
+## 在你自己的 AI 客户端中测试服务器
 
-Before you share a server, connect it to your own AI client:
+在分享服务器之前，先把它连接到你自己的 AI 客户端：
 
-1. Open the server, then select **Connect**.
-2. Choose your AI client, and follow the steps.
+1. 打开该服务器，然后选择 **Connect**。
+2. 选择你的 AI 客户端，并按照步骤操作。
 
-The steps are the same as on the share page. See [Connect an AI client to a custom MCP server](#connect-an-ai-client-to-a-custom-mcp-server).
+这些步骤与分享页上的相同。参见[将 AI 客户端连接到自定义 MCP 服务器](#将-ai-客户端连接到自定义-mcp-服务器)。
 
-## Share a server
+## 分享服务器
 
-Open the server's **Options menu** <img src="/img/ZW51LnBuZw-three-dot-options-menu.png" alt="Options menu icon" data-size="line">, then select **Copy share link**. Send the link to the project's members. You can share a server after you add one or more tools.
+打开服务器的**选项菜单**（Options menu） <img src="/img/ZW51LnBuZw-three-dot-options-menu.png" alt="选项菜单图标" data-size="line">，然后选择 **Copy share link**。把链接发送给项目成员。添加了至少一个工具之后才能分享服务器。
 
-The share page shows the server's name, its tools, its URL, and the setup steps for each AI client. People who aren't signed in to n8n see a message that they must sign in. Only members of the project can connect. For a personal project, only the owner can connect.
+分享页会显示服务器的名称、工具、URL，以及每个 AI 客户端的设置步骤。未登录 n8n 的用户会看到必须先登录的提示。只有项目成员可以连接。对于个人项目，只有所有者可以连接。
 
-To copy only the server URL, select **Copy server URL**.
+如果只想复制服务器 URL，选择 **Copy server URL**。
 
-## Connect an AI client to a custom MCP server
+## 将 AI 客户端连接到自定义 MCP 服务器
 
-Open the share link, then choose your AI client. The share page has steps for these clients:
+打开分享链接，然后选择你的 AI 客户端。分享页为以下客户端提供了操作步骤：
 
-| Client                         | How to add the server                                                                                                                                                                                                                                                  |
+| 客户端                         | 如何添加该服务器                                                                                                                                                                                                                                                  |
 | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Claude                         | Select **Add to Claude**, or in Claude go to **Customize** > **Connectors**, select **Add custom connector**, and paste the URL. On Claude Team and Enterprise plans, an owner adds the server for the organization, then each person connects with their own account. |
-| ChatGPT                        | On the web, open **Plugins** and select **+**. Select **Add custom MCP server**, enter the server URL, and choose OAuth. On ChatGPT Business plans, only admins and owners can add plugins.                                                                            |
-| Mistral Vibe                   | Open **Connectors**, select **Add Connector**, open **Custom MCP Connector**, enter a name without spaces, and paste the URL. Only an administrator can add a custom connector.                                                                                        |
-| Claude Code, Codex, Gemini CLI | Run the command from the share page in a terminal, then run the sign-in command.                                                                                                                                                                                       |
-| Cursor, VS Code                | Select **Add to** and the client name, or paste the URL where the client asks for a server URL.                                                                                                                                                                        |
-| Antigravity, Devin             | Add the entry from the share page to the MCP configuration file of the client.                                                                                                                                                                                         |
+| Claude                         | 选择 **Add to Claude**，或在 Claude 中进入 **Customize** > **Connectors**，选择 **Add custom connector** 并粘贴 URL。在 Claude Team 和 Enterprise 套餐上，由所有者为组织添加该服务器，然后每个人用自己的账号连接。 |
+| ChatGPT                        | 在网页端打开 **Plugins** 并选择 **+**。选择 **Add custom MCP server**，输入服务器 URL，并选择 OAuth。在 ChatGPT Business 套餐上，只有管理员和所有者可以添加插件。                                                                            |
+| Mistral Vibe                   | 打开 **Connectors**，选择 **Add Connector**，打开 **Custom MCP Connector**，输入不含空格的名称，并粘贴 URL。只有管理员可以添加自定义连接器。                                                                                        |
+| Claude Code, Codex, Gemini CLI | 在终端运行分享页上的命令，然后运行登录命令。                                                                                                                                                                                       |
+| Cursor, VS Code                | 选择 **Add to** 和客户端名称，或在客户端要求填写服务器 URL 的地方粘贴该 URL。                                                                                                                                                                        |
+| Antigravity, Devin             | 把分享页上的条目添加到客户端的 MCP 配置文件中。                                                                                                                                                                                         |
 
-After you add the server, the client opens n8n. Sign in, then select **Allow**. The client can now see the server's tools, and use them on your behalf.
+添加服务器后，客户端会打开 n8n。登录，然后选择 **Allow**。此后客户端就能看到服务器的工具，并代表你使用它们。
 
-n8n refuses the connection in these cases:
+在以下情况下，n8n 会拒绝连接：
 
-* You aren't a member of the server's project.
-* Your role in the project can't connect.
-* A project admin or editor blocked you. See [Manage who can connect](#manage-who-can-connect).
+* 你不是该服务器所属项目的成员。
+* 你在该项目中的角色无法连接。
+* 项目管理员或编辑者封禁了你。参见[管理谁可以连接](#管理谁可以连接)。
 
-## Manage who can connect
+## 管理谁可以连接
 
-The **Access** tab of a server lists each person who connected, with their client, **First use**, and **Last use**. Open the person's **Options menu** <img src="/img/ZW51LnBuZw-three-dot-options-menu.png" alt="Options menu icon" data-size="line"> for these actions:
+服务器的 **Access** 标签页列出每个已连接的人，及其客户端、**First use** 和 **Last use**。打开该用户的**选项菜单** <img src="/img/ZW51LnBuZw-three-dot-options-menu.png" alt="选项菜单图标" data-size="line"> 可以执行以下操作：
 
-| Action             | What it does                                                                                                |
+| 操作             | 作用                                                                                                |
 | ------------------ | ----------------------------------------------------------------------------------------------------------- |
-| **Block**          | All the person's clients lose access now. The person can't connect again until you restore access.          |
-| **Restore access** | Ends the block. The person must sign in again from their AI client.                                         |
-| **Remove**         | Deletes the person's connections from the list and ends a block. A member of the project can connect again. |
+| **Block**          | 该用户的所有客户端立即失去访问权。在恢复访问之前，该用户无法再次连接。          |
+| **Restore access** | 解除封禁。该用户必须从其 AI 客户端重新登录。                                         |
+| **Remove**         | 把该用户的连接从列表中删除并解除封禁。项目成员可以再次连接。 |
 
-To stop a person from connecting for good, remove them from the project.
+要永久禁止某个人连接，请把他移出该项目。
 
-## Read the tool call log
+## 查看工具调用日志
 
-The **Logs** tab lists each tool call with the **Tool**, the **Person**, the **Client**, the **Status**, the start time, and the **Run time**. A call has one of these statuses:
+**Logs** 标签页列出每次工具调用的 **Tool**、**Person**、**Client**、**Status**、开始时间和 **Run time**。调用有以下几种状态：
 
-* **Succeeded**: the tool returned a result.
-* **Error**: the tool returned an error.
-* **Unfinished**: the run didn't end before the call returned.
+* **Succeeded**：工具返回了结果。
+* **Error**：工具返回了错误。
+* **Unfinished**：在调用返回之前运行尚未结束。
 
-Filter the log by tool, person, status, or start time. Select **View execution** to open a workflow tool's execution. Turn on **Auto refresh** to see new calls as they come in.
+你可以按工具、人员、状态或开始时间过滤日志。选择 **View execution** 可以打开工作流工具的执行记录。开启 **Auto refresh** 可以实时看到新进来的调用。
 
-## Rename, change the URL, or delete a server
+## 重命名、更改 URL 或删除服务器
 
-Open the server's **Options menu** <img src="/img/ZW51LnBuZw-three-dot-options-menu.png" alt="Options menu icon" data-size="line">:
+打开服务器的**选项菜单** <img src="/img/ZW51LnBuZw-three-dot-options-menu.png" alt="选项菜单图标" data-size="line">：
 
-* **Rename**: change the name. To change the URL too, select **Change the URL too**. The old URL stays reserved and stops working. Each person who connected must add the new URL and sign in again. n8n shows how many people this affects.
-* **Delete**: AI clients lose access to the tools now. The URL stays reserved while the project exists. You can't undo this.
+* **Rename**：修改名称。如果也要更改 URL，选择 **Change the URL too**。旧 URL 保持被占用状态并停止工作。每个已连接的人必须添加新 URL 并重新登录。n8n 会显示这会影响多少人。
+* **Delete**：AI 客户端立即失去对这些工具的访问权。项目存在期间 URL 保持被占用状态。此操作无法撤销。
 
-## Tools that stop working
+## 失效的工具
 
-n8n checks a server's tools each time you open it. A tool that can't run shows a badge, and AI clients get an error when they call it:
+n8n 会在你每次打开服务器时检查其中的工具。无法运行的工具会显示徽标，AI 客户端调用它会得到错误：
 
-| Badge                   | Cause                                                            | Fix                               |
+| 徽标                   | 原因                                                            | 解决办法                               |
 | ----------------------- | ---------------------------------------------------------------- | --------------------------------- |
-| **Not published**       | The workflow or the agent isn't published.                       | Publish it.                       |
-| **Workflow deleted**    | Someone deleted the workflow or the agent.                       | Remove the tool.                  |
-| **Trigger missing**     | The workflow doesn't start with a supported trigger.             | Add a supported trigger.          |
-| **Unsupported node**    | The workflow uses a node that can't run as a tool.               | Remove the node.                  |
-| **Calls not allowed**   | The workflow settings don't allow calls from other workflows.    | Change the workflow settings.     |
-| **Fixed value invalid** | A fixed input value doesn't match the type of the trigger input. | Update the value in **Advanced**. |
+| **Not published**       | 工作流或智能体未发布。                       | 发布它。                       |
+| **Workflow deleted**    | 有人删除了该工作流或智能体。                       | 移除该工具。                  |
+| **Trigger missing**     | 工作流没有以受支持的触发器开始。             | 添加一个受支持的触发器。          |
+| **Unsupported node**    | 工作流使用了不能作为工具运行的节点。               | 移除该节点。                  |
+| **Calls not allowed**   | 工作流设置不允许来自其他工作流的调用。    | 修改工作流设置。     |
+| **Fixed value invalid** | 某个固定输入值与触发器输入的类型不匹配。 | 在 **Advanced** 中更新该值。 |
 
-A tool also stops working when its workflow or agent moves to another project, when its credential isn't available to the project, or when agents are off on the instance.
+当工具所属的工作流或智能体移动到其他项目、凭据对项目不可用，或实例上关闭了智能体功能时，工具也会失效。
 
-## Turn custom MCP servers on or off
+## 开启或关闭自定义 MCP 服务器
 
-Instance owners and admins control custom MCP servers for the whole instance:
+实例所有者和管理员控制整个实例的自定义 MCP 服务器：
 
-1. Select **Instance settings** > **MCP servers**.
-2. Turn **Enable MCP servers** on or off.
+1. 选择 **Instance settings** > **MCP servers**。
+2. 开启或关闭 **Enable MCP servers**。
 
-Once the feature is available on the instance, the **Enable MCP servers** switch is on by default, except on the Enterprise plan. On Enterprise, the switch is off until an instance owner or admin turns it on. An Enterprise instance that already has an active server keeps the switch on.
+功能在实例上可用后，**Enable MCP servers** 开关默认开启，Enterprise 套餐除外。在 Enterprise 上，开关默认关闭，直到实例所有者或管理员开启。已经拥有活动服务器的 Enterprise 实例会保持开关开启。
 
-When custom MCP servers are off, n8n hides the **MCP** tab and blocks the server URLs. Saved servers stay, and work again when you turn custom MCP servers back on.
+自定义 MCP 服务器关闭时，n8n 会隐藏 **MCP** 标签页并阻断服务器 URL。已保存的服务器会保留，重新开启自定义 MCP 服务器后即可继续使用。
 
-## Turn on custom MCP servers on a self-hosted instance
+## 在自托管实例上启用自定义 MCP 服务器
 
-n8n is turning on custom MCP servers gradually, with the `155_custom_mcp_servers` feature flag. To turn them on yourself, set `N8N_FEATURE_FLAG_OVERRIDES`. For example, add this value to your `.env` file. If `N8N_FEATURE_FLAG_OVERRIDES` already has other entries, keep them in the same JSON object.
+n8n 正在通过 `155_custom_mcp_servers` 功能标志逐步启用自定义 MCP 服务器。要自行开启，请设置 `N8N_FEATURE_FLAG_OVERRIDES`。例如，把下面的值加进你的 `.env` 文件。如果 `N8N_FEATURE_FLAG_OVERRIDES` 已有其他条目，请保留在同一个 JSON 对象中。
 
 ```bash
 N8N_FEATURE_FLAG_OVERRIDES='{"155_custom_mcp_servers":"test"}'
 ```
 
-Restart n8n to apply the change. The value must be the string `"test"`. A boolean value, such as `true`, doesn't turn custom MCP servers on.
+重启 n8n 以应用更改。该值必须是字符串 `"test"`。布尔值（例如 `true`）无法开启自定义 MCP 服务器。
 
-Custom MCP servers are part of the `mcp-servers` module. If you turned off this module with `N8N_DISABLED_MODULES`, custom MCP servers are off too.
+自定义 MCP 服务器属于 `mcp-servers` 模块。如果你用 `N8N_DISABLED_MODULES` 关闭了该模块，自定义 MCP 服务器也会被关闭。
 
-### Custom MCP server environment variables
+### 自定义 MCP 服务器环境变量
 
-| Variable                              | Default | What it does                                                                                                                                                                                                                              |
+| 变量                              | 默认值 | 作用                                                                                                                                                                                                                              |
 | ------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `N8N_MCP_SERVERS_MAX_CONCURRENT_RUNS` | `10`    | The maximum number of tool calls that can run at the same time for each server, in each main process. When a server reaches this limit, n8n answers new calls with an error that says the server is busy. Set to `0` to remove the limit. |
-| `N8N_MCP_SERVERS_RATE_LIMIT`          | `100`   | The maximum number of requests from one IP address to the server URLs, in each five-minute window. Set to `0` to remove the limit.                                                                                                        |
+| `N8N_MCP_SERVERS_MAX_CONCURRENT_RUNS` | `10`    | 每个服务器在每个主进程中可同时运行的工具调用数量上限。服务器达到该上限时，n8n 会回复一个表示服务器繁忙的错误。设为 `0` 表示取消限制。 |
+| `N8N_MCP_SERVERS_RATE_LIMIT`          | `100`   | 每个 5 分钟窗口内，来自单个 IP 地址对服务器 URL 的请求数量上限。设为 `0` 表示取消限制。                                                                                                        |
 
-## Troubleshoot custom MCP servers
+## 自定义 MCP 服务器故障排查
 
-### The MCP tab doesn't appear
+### MCP 标签页没有出现
 
-On a self-hosted instance, first check the feature flag. When the flag is off, n8n also hides **Instance settings** > **MCP servers**. See [Turn on custom MCP servers on a self-hosted instance](#turn-on-custom-mcp-servers-on-a-self-hosted-instance).
+在自托管实例上，先检查功能标志。标志关闭时，n8n 也会隐藏 **Instance settings** > **MCP servers**。参见[在自托管实例上启用自定义 MCP 服务器](#在自托管实例上启用自定义-mcp-服务器)。
 
-Then check that custom MCP servers are on in **Instance settings** > **MCP servers**.
+然后检查 **Instance settings** > **MCP servers** 中自定义 MCP 服务器是否已开启。
 
-### A workflow doesn't appear in Add workflow, or you can't select it
+### 工作流没有出现在 Add workflow 中，或无法选中
 
-The workflow must belong to the server's project, be published, start with a supported trigger, allow calls from other workflows, and have no node that can't run as a tool. See [Add workflows as tools](#add-workflows-as-tools).
+工作流必须属于服务器的项目、已发布、以受支持的触发器开始、允许来自其他工作流的调用，且没有不能作为工具运行的节点。参见[把工作流添加为工具](#把工作流添加为工具)。
 
-### A tool call returns "The workflow is still running"
+### 工具调用返回"The workflow is still running"
 
-A tool call waits 50 seconds for its execution, because most AI clients stop waiting after 60 seconds. If the execution takes longer, the call returns this message and the execution continues. The tool call log shows the call as **Unfinished**. Make the workflow faster, or start the long part in a separate workflow.
+工具调用会等待其执行最多 50 秒，因为大多数 AI 客户端在 60 秒后就不再等待。如果执行耗时更长，调用会返回这条消息，而执行会继续进行。工具调用日志会把这次调用显示为 **Unfinished**。请加快工作流速度，或把耗时的部分放到单独的工作流中运行。
 
-### An AI client says that the server is busy
+### AI 客户端提示服务器繁忙
 
-The server reached the limit of tool calls that can run at the same time. Try again later. On a self-hosted instance, change `N8N_MCP_SERVERS_MAX_CONCURRENT_RUNS`.
+服务器达到了可同时运行的工具调用数量上限。请稍后重试。在自托管实例上，可以调整 `N8N_MCP_SERVERS_MAX_CONCURRENT_RUNS`。
 
-### An AI client stops working after a URL change
+### URL 更改后 AI 客户端无法工作
 
-Each person must add the new URL to their client and sign in again. The old URL doesn't redirect.
+每个人都要把新 URL 添加到自己的客户端并重新登录。旧 URL 不会重定向。
 
-## Related resources
+## 相关资源
 
-* [Integrate AI](/build/integrate-ai/)
-* [MCP servers](/build/integrate-ai/mcp-servers/)
-* [Understand AI components](/build/integrate-ai/understand-ai-components/)
-* [LangChain in n8n](/build/integrate-ai/langchain-in-n8n/)
-* [Test and improve AI workflows](/build/integrate-ai/test-and-improve-ai-workflows/)
-* [AI examples](/build/integrate-ai/ai-examples/)
-* [Skills](/build/agentic-context-management/skills/)
-* [Build and manage agents](/build/build-and-manage-agents/)
-* [Use n8n Assistant](/build/ways-of-building-workflows/n8n-assistant/)
-* [Connect to n8n MCP server](/connect/connect-to-n8n-mcp-server/)
-* [MCP server tools reference](/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference/)
+* [集成 AI](/build/integrate-ai/)
+* [MCP 服务器](/build/integrate-ai/mcp-servers/)
+* [理解 AI 组件](/build/integrate-ai/understand-ai-components/)
+* [n8n 中的 LangChain](/build/integrate-ai/langchain-in-n8n/)
+* [测试并改进 AI 工作流](/build/integrate-ai/test-and-improve-ai-workflows/)
+* [AI 示例](/build/integrate-ai/ai-examples/)
+* [技能](/build/agentic-context-management/skills/)
+* [构建和管理智能体](/build/build-and-manage-agents/)
+* [使用 n8n Assistant](/build/ways-of-building-workflows/n8n-assistant/)
+* [连接 n8n MCP 服务器](/connect/connect-to-n8n-mcp-server/)
+* [MCP 服务器工具参考](/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference/)
 

@@ -1,66 +1,66 @@
 ---
-title: "Understand why to test"
-description: "Use n8n evaluations to build reliable AI workflows. Build confidence in your LLM-powered workflows by comparing the output from known test cases."
+title: "理解为什么要测试"
+description: "使用 n8n 评估构建可靠的 AI 工作流。通过比较已知测试用例的输出，为你的 LLM 驱动的工作流建立信心。"
 ---
 
 
-Use n8n evaluations to build reliable AI workflows. Build confidence in your LLM-powered workflows by comparing the output from known test cases.
+使用 n8n 评估构建可靠的 AI 工作流。通过比较已知测试用例的输出，为你的 LLM 驱动的工作流建立信心。
 
-## What are evaluations? <a id="what-are-evaluations"></a>
+## 什么是评估？ <a id="what-are-evaluations"></a>
 
-Evaluation is a crucial technique for checking that your AI workflow is reliable. It can be the difference between a flaky proof of concept and a solid production workflow. It's important both in the building phase and after deploying to production.
+评估（evaluation）是检验 AI 工作流可靠性的关键手段。它决定了你交付的是一个时灵时不灵的概念验证，还是一个稳固的生产工作流。无论在搭建阶段还是部署到生产之后，它都很重要。
 
-The foundation of evaluation is running a test dataset through your workflow. This dataset contains multiple test cases. Each test case contains a sample input for your workflow, and often includes the expected output(s) too.
+评估的基础是把测试数据集跑过你的工作流。这个数据集包含多个测试用例。每个测试用例含有工作流的一个示例输入，通常还包含预期输出。
 
-Evaluation allows you to:
+评估让你能够：
 
-* **Test your workflow over a range of inputs** so you know how it performs on edge cases
-* **Make changes with confidence** without inadvertently making things worse elsewhere
-* **Compare performance** across different models or prompts
+* **在一系列输入上测试你的工作流**，从而了解它在边缘情况下的表现
+* **放心地做出修改**，而不会在无意间把别处改坏
+* **比较表现**，跨不同模型或提示词进行对比
 
-The following video explains what evaluations are, why they're useful, and how they work:
+以下视频解释了评估是什么、为什么有用、如何工作：
 
-[▶ Embedded video / content](https://www.youtube.com/embed/5LlF196PKaE)
+[▶ 嵌入的视频 / 内容](https://www.youtube.com/embed/5LlF196PKaE)
 
-## Why is evaluation needed? <a id="why-is-evaluation-needed"></a>
+## 为什么需要评估？ <a id="why-is-evaluation-needed"></a>
 
-AI models are fundamentally different than code. Code is deterministic and you can reason about it. This is difficult to do with LLMs, since they're black boxes. Instead, you must *measure* LLM output by running data through them and observing the output.
+AI 模型与代码有着根本区别。代码是确定性的，你可以推理它。LLM 则很难做到这一点，因为它们是黑盒。替代办法是*测量* LLM 的输出：把数据跑进去，观察输出。
 
-You can only build confidence that your model performs reliably after you have run it over multiple inputs that accurately reflect all the edge cases that it will have to deal with in production.
+只有当你用能准确覆盖生产环境中所有边缘情况的多个输入运行过模型之后，才能建立起"模型表现可靠"的信心。
 
-## Two types of evaluation <a id="two-types-of-evaluation"></a>
+## 两种评估类型 <a id="two-types-of-evaluation"></a>
 
-### Light evaluation (pre-deployment) <a id="light-evaluation-pre-deployment"></a>
+### 轻量评估（部署前） <a id="light-evaluation-pre-deployment"></a>
 
-Building a clean, comprehensive dataset is hard. In the initial building phase, it often makes sense to generate just a handful of examples. These can be enough to iterate the workflow to a releasable state (or a proof of concept). You can visually compare the results to get a sense of the workflow's quality, without setting up formal metrics.
+构建一个干净、全面的数据集并不容易。在初始搭建阶段，只生成少量示例往往就足够了。这些示例足以把工作流迭代到可发布的状态（或概念验证）。你可以通过直观比较结果来感受工作流的质量，而不必搭建正式的指标。
 
-### Metric-based evaluation (post-deployment) <a id="metric-based-evaluation-post-deployment"></a>
+### 基于指标的评估（部署后） <a id="metric-based-evaluation-post-deployment"></a>
 
-Once you deploy your workflow, it's easier to build a bigger, more representative dataset from production executions. When you discover a bug, you can add the input that caused it to the dataset. When fixing the bug, it's important to run the whole dataset over the workflow again as a [regression test](https://en.wikipedia.org/wiki/Regression_testing) to check that the fix hasn't inadvertently made something else worse.
+工作流部署之后，就更容易从生产执行中构建更大、更有代表性的数据集。发现某个 bug 时，你可以把导致它的输入加入数据集。修复 bug 时，重要的是把整个数据集重新跑一遍工作流，作为[回归测试](https://en.wikipedia.org/wiki/Regression_testing)，确认修复没有在无意间把别的东西改坏。
 
-Since there are too many test cases to check individually, evaluations measure the quality of the outputs using a metric, a numeric value representing a particular characteristic. This also allows you to track quality changes between runs.
+由于测试用例太多，无法逐个人工检查，评估会使用指标来衡量输出质量——指标是表示某一特定特征的数值。这也让你能够跟踪各次运行之间的质量变化。
 
-### Comparison of evaluation types <a id="comparison-of-evaluation-types"></a>
+### 评估类型对比 <a id="comparison-of-evaluation-types"></a>
 
-|                                                                                          | Light evaluation (pre-deployment)              | Metric-based evaluation (post-deployment)             |
+|                                                                                          | 轻量评估（部署前）              | 基于指标的评估（部署后）             |
 | ---------------------------------------------------------------------------------------- | ---------------------------------------------- | ----------------------------------------------------- |
-| <p><strong>Performance improvements</strong><br><strong>with each iteration</strong></p> | Large                                          | Small                                                 |
-| **Dataset size**                                                                         | Small                                          | Large                                                 |
-| **Dataset sources**                                                                      | <p>Hand-generated<br>AI-generated<br>Other</p> | <p>Production executions<br>AI-generated<br>Other</p> |
-| **Actual outputs**                                                                       | Required                                       | Required                                              |
-| **Expected outputs**                                                                     | Optional                                       | Required (usually)                                    |
-| **Evaluation** **metric**                                                                | Optional                                       | Required                                              |
+| <p><strong>每次迭代带来的</strong><br><strong>性能提升</strong></p> | 大                                          | 小                                                 |
+| **数据集规模**                                                                         | 小                                          | 大                                                 |
+| **数据集来源**                                                                      | <p>人工生成<br>AI 生成<br>其他</p> | <p>生产执行<br>AI 生成<br>其他</p> |
+| **实际输出**                                                                       | 必需                                       | 必需                                              |
+| **预期输出**                                                                     | 可选                                       | 必需（通常）                                    |
+| **评估** **指标**                                                                | 可选                                       | 必需                                              |
 
-## Learn more <a id="learn-more"></a>
+## 了解更多 <a id="learn-more"></a>
 
-* [Light evaluations](/build/integrate-ai/test-and-improve-ai-workflows/run-quick-evaluations/): Perfect for evaluating your AI workflows against hand-selected test cases during development.
-* [Metric-based evaluations](/build/integrate-ai/test-and-improve-ai-workflows/use-metrics-to-measure-quality/): Advanced evaluations to maintain performance and correctness in production by using scoring and metrics with large datasets.
-* [Tips and common issues](/build/integrate-ai/test-and-improve-ai-workflows/fix-common-issues/): Learn how to set up specific evaluation use cases and work around common issues.
+* [轻量评估](/build/integrate-ai/test-and-improve-ai-workflows/run-quick-evaluations/)：最适合在开发过程中用手工挑选的测试用例评估你的 AI 工作流。
+* [基于指标的评估](/build/integrate-ai/test-and-improve-ai-workflows/use-metrics-to-measure-quality/)：进阶评估，用评分和指标配合大型数据集，在生产环境中保持性能与正确性。
+* [技巧与常见问题](/build/integrate-ai/test-and-improve-ai-workflows/fix-common-issues/)：了解如何搭建特定评估用例，以及如何绕开常见问题。
 
-## Related resources
+## 相关资源
 
-* [Test and improve AI workflows](/build/integrate-ai/test-and-improve-ai-workflows/)
-* [Run quick evaluations](/build/integrate-ai/test-and-improve-ai-workflows/run-quick-evaluations/)
-* [Use metrics to measure quality](/build/integrate-ai/test-and-improve-ai-workflows/use-metrics-to-measure-quality/)
-* [Fix common issues](/build/integrate-ai/test-and-improve-ai-workflows/fix-common-issues/)
+* [测试并改进 AI 工作流](/build/integrate-ai/test-and-improve-ai-workflows/)
+* [运行快速评估](/build/integrate-ai/test-and-improve-ai-workflows/run-quick-evaluations/)
+* [用指标衡量质量](/build/integrate-ai/test-and-improve-ai-workflows/use-metrics-to-measure-quality/)
+* [修复常见问题](/build/integrate-ai/test-and-improve-ai-workflows/fix-common-issues/)
 

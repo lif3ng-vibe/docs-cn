@@ -1,29 +1,29 @@
 ---
-title: "Customize executions data"
-description: "Add custom data to your workflow executions using the Code node. You can then filter executions by this data."
+title: "自定义执行数据"
+description: "用 Code 节点给工作流执行添加自定义数据。之后即可按这些数据过滤执行。"
 ---
 
 
-Add custom data to your workflow executions using the Code node. You can then filter executions by this data.
+用 Code 节点给工作流执行添加自定义数据。之后即可按这些数据过滤执行。
 
-You can set custom data on your workflow using the Code node or the [Execution Data node](/integrations/builtin/core-nodes/n8n-nodes-base-executiondata/). n8n records this with each execution. You can then use this data when filtering the executions list, or fetch it in your workflows using the Code node.
+你可以用 Code 节点或 [Execution Data 节点](/integrations/builtin/core-nodes/n8n-nodes-base-executiondata/)为工作流设置自定义数据。n8n 会把数据记录到每次执行上。之后你可以在过滤执行列表时使用这些数据，或在你的工作流里用 Code 节点取回它们。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Custom executions data is available on:
+自定义执行数据在以下环境可用：
 
-* **n8n Cloud:** Pro, Enterprise
-* **Self-hosted:** Registered Community, Enterprise
+* **n8n Cloud**：Pro、Enterprise
+* **自托管**：Registered Community、Enterprise
   :::
 
-## Set and access custom data using the Code node <a id="set-and-access-custom-data-using-the-code-node"></a>
+## 用 Code 节点设置和访问自定义数据 <a id="set-and-access-custom-data-using-the-code-node"></a>
 
-This section describes how to set and access data using the Code node. Refer to [Execution Data node](/integrations/builtin/core-nodes/n8n-nodes-base-executiondata/) for information on using the Execution Data node to set data. You can't retrieve custom data using the Execution Data node.
+本节介绍如何用 Code 节点设置和访问数据。用 Execution Data 节点设置数据的信息参见 [Execution Data 节点](/integrations/builtin/core-nodes/n8n-nodes-base-executiondata/)。你无法用 Execution Data 节点读取自定义数据。
 
-### Set custom executions data <a id="set-custom-executions-data"></a>
+### 设置自定义执行数据 <a id="set-custom-executions-data"></a>
 
-Set a single piece of extra data:
+设置一条额外的数据：
 
 **JavaScript**
 
@@ -41,7 +41,7 @@ _execution.customData.set("key", "value");
 ```
 
 
-Set all extra data. This overwrites the whole custom data object for this execution:
+设置全部额外数据。这会覆盖该执行的自定义数据对象整体：
 
 **JavaScript**
 
@@ -59,16 +59,16 @@ _execution.customData.setAll({"key1": "value1", "key2": "value2"})
 ```
 
 
-There are limitations:
+有一些限制：
 
-* They must be strings
-* `key` has a maximum length of 50 characters
-* `value` has a maximum length of 255 characters
-* n8n supports a maximum of 10 items of custom data
+* 必须是字符串
+* `key` 最长 50 个字符
+* `value` 最长 255 个字符
+* n8n 最多支持 10 条自定义数据
 
-### Access the custom data object during execution <a id="access-the-custom-data-object-during-execution"></a>
+### 在执行期间访问自定义数据对象 <a id="access-the-custom-data-object-during-execution"></a>
 
-You can retrieve the custom data object, or a specific value in it, during an execution:
+你可以在执行期间读取自定义数据对象，或其中的某个具体值：
 
 **JavaScript**
 
@@ -94,13 +94,13 @@ customData = _execution.customData.get("key");
 ```
 
 
-## Related resources
+## 相关资源
 
-* [Understand executions](/build/understand-workflows/understand-executions/)
-* [Manual, partial, and production executions](/build/understand-workflows/understand-executions/types-of-executions/)
-* [View all executions](/build/understand-workflows/understand-executions/view-all-executions/)
-* [View executions for a single workflow](/build/understand-workflows/understand-executions/view-executions-for-a-single-workflow/)
-* [Debug and re-run past executions](/build/understand-workflows/understand-executions/debug-executions/)
-* [Stream real-time responses](/build/understand-workflows/understand-executions/stream-real-time-responses/)
-* [Dirty nodes](/build/understand-workflows/understand-executions/understand-dirty-nodes/)
+* [理解执行](/build/understand-workflows/understand-executions/)
+* [手动、部分与生产执行](/build/understand-workflows/understand-executions/types-of-executions/)
+* [查看全部执行](/build/understand-workflows/understand-executions/view-all-executions/)
+* [查看单个工作流的执行](/build/understand-workflows/understand-executions/view-executions-for-a-single-workflow/)
+* [调试并重跑历史执行](/build/understand-workflows/understand-executions/debug-executions/)
+* [流式返回实时响应](/build/understand-workflows/understand-executions/stream-real-time-responses/)
+* [脏节点](/build/understand-workflows/understand-executions/understand-dirty-nodes/)
 

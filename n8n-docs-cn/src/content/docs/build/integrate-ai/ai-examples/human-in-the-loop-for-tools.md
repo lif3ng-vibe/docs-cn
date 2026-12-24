@@ -1,101 +1,101 @@
 ---
-title: "Human-in-the-loop for tools"
-description: "Learn how to require human approval before an AI Agent executes specific tools in n8n."
+title: "工具中的人在回路"
+description: "了解如何在 n8n 中要求 AI 智能体在执行特定工具前先获得人工批准。"
 ---
 
 
-Learn how to require human approval before an AI Agent executes specific tools in n8n.
+了解如何在 n8n 中要求 AI 智能体在执行特定工具前先获得人工批准。
 
-You can make an AI agent wait for human approval, in Slack, n8n Chat, or another channel, before it runs a specific tool.
+你可以让 AI 智能体在运行某个特定工具之前，先通过 Slack、n8n Chat 或其他渠道等待人工批准。
 
-You can require human approval before an AI Agent executes a specific tool. When a tool requires human review, the workflow pauses and waits for a person to take one of the following actions:
+你可以要求 AI 智能体在执行某个特定工具前先获得人工批准。当某个工具需要人工审核时，工作流会暂停并等待人工执行以下操作之一：
 
-* **Approve**: The tool executes with the input specified by the AI.
-* **Deny**: The action is canceled and doesn't run.
+* **批准**（Approve）：工具按 AI 指定的输入执行。
+* **拒绝**（Deny）：取消该操作，不予执行。
 
-This feature allows for selective oversight of tool use within AI workflows, making it easier to apply additional review to tools with higher risk, such as sending messages, modifying records, or deleting data.
+这一功能可以对 AI 工作流中的工具使用进行选择性监督，便于对风险更高的工具（例如发送消息、修改记录、删除数据）施加额外的审核。
 
-## When to use human review <a id="when-to-use-human-review"></a>
+## 何时使用人工审核 <a id="when-to-use-human-review"></a>
 
-Human-in-the-loop (HITL) review is useful when:
+以下情况适合启用人在回路（human-in-the-loop，HITL）审核：
 
-* **Tools perform irreversible actions**: Deleting data, sending external communications, or making purchases.
-* **Compliance requirements exist**: Regulated industries may require human approval for certain automated actions.
-* **High-value decisions are involved**: Actions that have significant business impact benefit from human oversight.
-* **You're building trust in AI workflows**: Start with human review enabled, then reduce oversight as confidence grows.
+* **工具会执行不可逆操作**：删除数据、对外发送通讯或进行购买。
+* **存在合规要求**：受监管的行业可能要求某些自动化操作必须经过人工批准。
+* **涉及高价值决策**：对业务有重大影响的操作值得由人来把关。
+* **你正在为 AI 工作流建立信任**：可以先开启人工审核，随着信心增强再逐步减少监督。
 
-HITL can be applied to all tools connected to an AI Agent node, or just selected individual tools, offering more precise control than general output gating.
+HITL 可以应用于连接到 AI Agent 节点的所有工具，也可以只应用于选定的个别工具，比笼统的输出把关控制得更精细。
 
-## How it works <a id="how-it-works"></a>
+## 工作原理 <a id="how-it-works"></a>
 
-1. The AI Agent determines it needs to use a tool that has human review enabled.
-2. The workflow pauses and sends an approval request through your configured channel (such as Slack, Telegram, or the n8n Chat interface).
-3. A human reviewer receives the request showing which tool the AI wants to use and with what parameters.
-4. The reviewer either approves or denies the request.
-5. If approved, the tool executes with the AI-specified input. If denied, the action is canceled and the AI is informed of the rejection.
+1. AI 智能体判断自己需要使用一个启用了人工审核的工具。
+2. 工作流暂停，并通过你配置的渠道（例如 Slack、Telegram 或 n8n Chat 界面）发送批准请求。
+3. 人工审核者收到请求，其中显示 AI 想使用的工具以及所用参数。
+4. 审核者批准或拒绝该请求。
+5. 如果批准，工具按 AI 指定的输入执行；如果拒绝，则取消该操作，并告知 AI 该请求已被拒绝。
 
 :::note
-**Different approval channels**
+**批准渠道可以不同**
 
-The review step can happen through a different channel than the main interaction. For example, you could have users interact with an AI agent through the n8n Chat interface, but route approval requests to a specific person in Slack.
+审核步骤所用的渠道可以不同于主要交互渠道。例如，你可以让用户通过 n8n Chat 界面与 AI 智能体交互，而把批准请求路由给 Slack 中的某位特定人员。
 :::
 
-## Setting up human review for tools <a id="setting-up-human-review-for-tools"></a>
+## 为工具设置人工审核 <a id="setting-up-human-review-for-tools"></a>
 
-### Step 1: Open the Tools Panel <a id="step-1-open-the-tools-panel"></a>
+### 第 1 步：打开工具面板 <a id="step-1-open-the-tools-panel"></a>
 
-In your workflow, click the **Tools** connector on an AI Agent node to open the Tools Panel.
+在你的工作流中，点击 AI Agent 节点上的 **Tools** 连接点，打开工具面板（Tools Panel）。
 
-### Step 2: Add a human review step <a id="step-2-add-a-human-review-step"></a>
+### 第 2 步：添加人工审核步骤 <a id="step-2-add-a-human-review-step"></a>
 
-1. In the Tools Panel, find the **Human review** section.
-2. Select your preferred approval channel from the available options.
-3. Configure the approval channel with the appropriate credentials and settings.
+1. 在工具面板中找到 **Human review** 区域。
+2. 从可用选项中选择你偏好的批准渠道。
+3. 用相应的凭据和设置配置该批准渠道。
 
-### Step 3: Connect tools to the review step <a id="step-3-connect-tools-to-the-review-step"></a>
+### 第 3 步：把工具连接到审核步骤 <a id="step-3-connect-tools-to-the-review-step"></a>
 
-1. Add the tools that require approval to the human review step's tool connector.
-2. Configure each tool as you normally would.
+1. 把需要批准的工具添加到人工审核步骤的工具连接点上。
+2. 按常规方式配置每个工具。
 
-## Available approval channels <a id="available-approval-channels"></a>
+## 可用的批准渠道 <a id="available-approval-channels"></a>
 
-You can use any of the following services as your human review channel:
+以下任意服务都可以作为你的人工审核渠道：
 
-| Channel                                                                                                    | Description                                       |
+| 渠道                                                                                                       | 说明                                        |
 | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
-| [Chat](/integrations/builtin/core-nodes/n8n-nodes-langchain-chat/)                    | n8n's built-in chat interface                     |
-| [Slack](/integrations/builtin/app-nodes/n8n-nodes-base-slack/)                        | Send approval requests to a Slack channel or DM   |
-| [Discord](/integrations/builtin/app-nodes/n8n-nodes-base-discord/)                    | Send approval requests to a Discord channel       |
-| [Telegram](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/)                  | Send approval requests through Telegram           |
-| [Microsoft Teams](/integrations/builtin/app-nodes/n8n-nodes-base-microsoftteams/)     | Send approval requests to a Teams channel or chat |
-| [Gmail](/integrations/builtin/app-nodes/n8n-nodes-base-gmail/)                        | Send approval requests via email                  |
-| [WhatsApp Business Cloud](/integrations/builtin/app-nodes/n8n-nodes-base-whatsapp/)   | Send approval requests through WhatsApp           |
-| [Google Chat](/integrations/builtin/app-nodes/n8n-nodes-base-googlechat/)             | Send approval requests to Google Chat             |
-| [Microsoft Outlook](/integrations/builtin/app-nodes/n8n-nodes-base-microsoftoutlook/) | Send approval requests via Outlook email          |
+| [Chat](/integrations/builtin/core-nodes/n8n-nodes-langchain-chat/)                    | n8n 内置的聊天界面                     |
+| [Slack](/integrations/builtin/app-nodes/n8n-nodes-base-slack/)                        | 向 Slack 频道或私信发送批准请求   |
+| [Discord](/integrations/builtin/app-nodes/n8n-nodes-base-discord/)                    | 向 Discord 频道发送批准请求       |
+| [Telegram](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/)                  | 通过 Telegram 发送批准请求           |
+| [Microsoft Teams](/integrations/builtin/app-nodes/n8n-nodes-base-microsoftteams/)     | 向 Teams 频道或聊天发送批准请求 |
+| [Gmail](/integrations/builtin/app-nodes/n8n-nodes-base-gmail/)                        | 通过邮件发送批准请求                  |
+| [WhatsApp Business Cloud](/integrations/builtin/app-nodes/n8n-nodes-base-whatsapp/)   | 通过 WhatsApp 发送批准请求           |
+| [Google Chat](/integrations/builtin/app-nodes/n8n-nodes-base-googlechat/)             | 向 Google Chat 发送批准请求             |
+| [Microsoft Outlook](/integrations/builtin/app-nodes/n8n-nodes-base-microsoftoutlook/) | 通过 Outlook 邮件发送批准请求          |
 
-## Using expressions in human review tools <a id="using-expressions-in-human-review-tools"></a>
+## 在人工审核工具中使用表达式 <a id="using-expressions-in-human-review-tools"></a>
 
-### The $tool variable <a id="the-dollartool-variable"></a>
+### $tool 变量 <a id="the-dollartool-variable"></a>
 
-When configuring the human review step, you can use the `$tool` variable to construct a message for the reviewer that provides context about what the AI is trying to do. This variable has two properties:
+配置人工审核步骤时，你可以使用 `$tool` 变量来构造发给审核者的消息，为其提供 AI 正在尝试做什么的上下文。该变量有两个属性：
 
-| Property           | Description                                                                                                                                                          |
+| 属性               | 说明                                                                                                                                                          |
 | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `$tool.name`       | The name of the tool the AI Agent is trying to call. This is the node name as shown on the canvas in n8n.                                                            |
-| `$tool.parameters` | The parameters the AI Agent is trying to use in the tool call. This includes any fields in the tool's input schema that are configured with `$fromAI()` expressions. |
+| `$tool.name`       | AI 智能体尝试调用的工具名称，即在 n8n 画布上显示的节点名称。                                                            |
+| `$tool.parameters` | AI 智能体在这次工具调用中尝试使用的参数，其中包括工具输入 schema 中配置了 `$fromAI()` 表达式的所有字段。 |
 
-**Example message configuration:**
+**消息配置示例**：
 
 ```
 The AI wants to use {{ $tool.name }} with the following parameters:
 {{ JSON.stringify($tool.parameters, null, 2) }}
 ```
 
-This helps reviewers understand exactly what action the AI is attempting before they approve or deny the request.
+这有助于审核者在批准或拒绝请求之前，确切了解 AI 正在尝试执行什么操作。
 
-### Showing source context and policy version <a id="showing-source-context-and-policy-version"></a>
+### 展示来源上下文与政策版本 <a id="showing-source-context-and-policy-version"></a>
 
-When an AI agent acts on its interpretation of a rule or document, such as approving a payment or updating a record under a policy that changes over time, you can show the reviewer the source text and policy version alongside the proposed tool call:
+当 AI 智能体依据自己对某条规则或文档的理解采取行动时——例如按照一份会随时间变化的政策来批准付款或更新记录——你可以在展示待执行的工具调用的同时，把来源文本和政策版本一并呈现给审核者：
 
 ```
 Proposed action: {{ $tool.name }}
@@ -107,45 +107,45 @@ Source clause: {{ $json.sourceClause }}
 Review required: {{ $json.reviewRequired }}
 ```
 
-`policyVersion`, `sourceClause`, and `reviewRequired` are example field names. n8n doesn't provide them. In a human review step, `$json` is the input item the AI Agent received, so these fields only contain values if an earlier node in the workflow passes them to the agent. If the agent gets the policy through one of its own tools, such as a vector store, these fields are empty.
+`policyVersion`、`sourceClause` 和 `reviewRequired` 只是示例字段名，n8n 并不提供这些字段。在人工审核步骤中，`$json` 是 AI Agent 收到的输入条目，因此只有当工作流中更早的节点把这些字段传给智能体时，它们才会有值。如果智能体是通过它自己的某个工具（例如向量存储）获取政策的，这些字段就是空的。
 
-When the reviewer approves, n8n runs the tool with the exact parameters shown in the message. Before approving, the reviewer should check that the parameters are consistent with the current policy version. If the policy has changed or a required review condition isn't met, the reviewer should deny the request.
+审核者批准后，n8n 会按消息中展示的参数原样运行该工具。因此批准之前，审核者应检查这些参数与当前政策版本是否一致。如果政策已变更，或者不满足必要的审核条件，审核者应当拒绝该请求。
 
-To check the policy version automatically when the tool runs, put the check inside the gated tool. For example, use a [Call n8n Workflow Tool](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-toolworkflow/) whose sub-workflow checks the version before it performs the action.
+如果希望在工具运行时自动检查政策版本，可以把检查逻辑放进受把关的工具内部。例如，使用一个 [Call n8n Workflow Tool](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-toolworkflow/)，让它的子工作流在执行操作之前先检查版本。
 
-### Using $fromAI() in human review tools <a id="using-dollarfromai-in-human-review-tools"></a>
+### 在人工审核工具中使用 $fromAI() <a id="using-dollarfromai-in-human-review-tools"></a>
 
-The [`$fromAI()` function](/build/integrate-ai/ai-examples/use-ai-for-parameters/) works with tools connected to human review steps. This means the AI can dynamically specify tool parameters, and those AI-determined values are what the human reviewer sees and approves.
+[`$fromAI()` 函数](/build/integrate-ai/ai-examples/use-ai-for-parameters/)同样适用于连接到人工审核步骤的工具。也就是说，AI 可以动态指定工具参数，而人工审核者看到并批准的正是这些由 AI 确定的值。
 
-## System prompt best practices <a id="system-prompt-best-practices"></a>
+## 系统提示词最佳实践 <a id="system-prompt-best-practices"></a>
 
-For the AI Agent to correctly interpret and handle denied tool call attempts, include information about the human review setup in your system prompt.
+为了让 AI 智能体正确理解并处理被拒绝的工具调用，请在系统提示词（system prompt）中加入人工审核设置的相关信息。
 
 :::caution
-**System prompt configuration required**
+**必须配置系统提示词**
 
-Make sure you include the tool setup and human review steps in your system prompt. This helps the AI understand which tools require approval and how to respond gracefully when a tool call is denied.
+请务必在系统提示词中写明工具设置和人工审核步骤。这有助于 AI 理解哪些工具需要批准，以及在工具调用被拒绝时如何得体地回应。
 :::
 
-Consider including:
+建议包含以下内容：
 
-* Which tools require human approval
-* What happens when approval is denied
-* How the AI should respond to rejections (for example, inform the user, suggest alternatives, or ask for clarification)
+* 哪些工具需要人工批准
+* 批准被拒绝时会发生什么
+* AI 应如何回应拒绝（例如告知用户、给出替代建议，或请求澄清）
 
-## Chaining and sub-agents <a id="chaining-and-subagents"></a>
+## 链式调用与子智能体 <a id="chaining-and-subagents"></a>
 
-When using an AI Agent as a tool for another AI Agent, human review steps in the sub-agent work correctly.
+当一个 AI Agent 作为另一个 AI Agent 的工具使用时，子智能体中的人工审核步骤也能正常工作。
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-* [AI examples](/build/integrate-ai/ai-examples/)
-* [Use Google Sheets as a data source](/build/integrate-ai/ai-examples/use-google-sheets-as-a-data-source/)
-* [Call APIs](/build/integrate-ai/ai-examples/call-apis/)
-* [Use website content](/build/integrate-ai/ai-examples/use-website-content/)
-* [Set a human fallback for AI workflows](/build/integrate-ai/ai-examples/set-a-human-fallback-for-ai-workflows/)
-* [Use AI for parameters](/build/integrate-ai/ai-examples/use-ai-for-parameters/)
-* [AI Agent node](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/)
+* [AI 示例](/build/integrate-ai/ai-examples/)
+* [用 Google Sheets 作为数据源](/build/integrate-ai/ai-examples/use-google-sheets-as-a-data-source/)
+* [调用 API](/build/integrate-ai/ai-examples/call-apis/)
+* [使用网站内容](/build/integrate-ai/ai-examples/use-website-content/)
+* [为 AI 工作流设置人工回退](/build/integrate-ai/ai-examples/set-a-human-fallback-for-ai-workflows/)
+* [用 AI 填充参数](/build/integrate-ai/ai-examples/use-ai-for-parameters/)
+* [AI Agent 节点](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/)
 * [Tools Agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/tools-agent/)
-* [What is a tool in AI?](/build/integrate-ai/understand-ai-components/how-tools-work/)
+* [AI 中的工具是什么？](/build/integrate-ai/understand-ai-components/how-tools-work/)
 

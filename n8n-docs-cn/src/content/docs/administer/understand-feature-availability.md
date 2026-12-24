@@ -25,7 +25,7 @@ n8n offers two primary deployment options:
 * **n8n Cloud**: a managed setup on an instance run by n8n.
 * **Self-hosted**: run n8n on your own machine or infrastructure, or on your cloud platform of choice.
 
-Most features are available on both platforms. Only a few exist on one platform or the other. For example, the [AI Transform](/integrations/builtin/core-nodes/n8n-nodes-base-aitransform/) node is only available on n8n Cloud, while [LangSmith tracing](/build/integrate-ai/langchain-in-n8n/#use-langsmith-with-a-self-hosted-n8n-instance) is only available on self-hosted.
+Most features are available on both platforms. Only a few exist on one platform or the other. For example, the [AI Transform](/integrations/builtin/core-nodes/n8n-nodes-base-aitransform/) node is only available on n8n Cloud, while [LangSmith tracing](/build/integrate-ai/langchain-in-n8n/#在自托管的-n8n-实例中使用-langsmith) is only available on self-hosted.
 
 ### Platform limits in the docs
 

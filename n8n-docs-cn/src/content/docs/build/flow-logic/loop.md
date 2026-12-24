@@ -1,76 +1,76 @@
 ---
-title: "Loop"
+title: "循环"
 ---
 
 
-Looping is useful when you want to process multiple items or perform an action repeatedly, such as sending a message to every contact in your address book. n8n handles this repetitive processing automatically, meaning you don't need to specifically build loops into your workflows. There are [some nodes](#node-exceptions) where this isn't true.
+当你需要处理多个条目或重复执行某个操作（例如给通讯录里的每个联系人发一条消息）时，循环就很有用。n8n 会自动处理这类重复操作，因此你无需专门在工作流里搭建循环。只有[少数节点](#node-exceptions)是例外。
 
-Looping is one part of n8n's [flow logic](/build/flow-logic/), alongside [splitting](/build/flow-logic/split-with-conditionals/) and [merging](/build/flow-logic/merge-data/) data streams, and [waiting](/build/flow-logic/wait/) between executions.
+循环是 n8n [流程逻辑](/build/flow-logic/)的一部分，与之并列的还有数据流的[分流](/build/flow-logic/split-with-conditionals/)、[合并](/build/flow-logic/merge-data/)，以及执行之间的[等待](/build/flow-logic/wait/)。
 
-## Using loops in n8n <a id="using-loops-in-n8n"></a>
+## 在 n8n 中使用循环 <a id="using-loops-in-n8n"></a>
 
-n8n nodes take any number of items as input, process these items, and output the results. You can think of each item as a single data point, or a single row in the output table of a node.
+n8n 节点可以接受任意数量的条目作为输入，处理这些条目并输出结果。你可以把每个条目理解为一个独立的数据点，或者节点输出表中的一行。
 
-![The Customer Datastore node output](/img/m9kZS5wbmc-customer_datastore_node.png)
+![Customer Datastore 节点的输出](/img/m9kZS5wbmc-customer_datastore_node.png)
 
-Nodes usually run once for each item. For example, if you wanted to send the name and notes of the customers in the Customer Datastore node as a message on Slack, you would:
+节点通常会对每个条目各运行一次。例如，如果你想把 Customer Datastore 节点中客户的姓名和备注作为消息发送到 Slack，你需要：
 
-1. Connect the Slack node to the Customer Datastore node.
-2. Configure the parameters.
-3. Execute the node.
+1. 把 Slack 节点连接到 Customer Datastore 节点。
+2. 配置参数。
+3. 执行节点。
 
-You would receive five messages: one for each item.
+你会收到五条消息：每个条目一条。
 
-This is how you can process multiple items without having to explicitly connect nodes in a loop.
+这就是无需显式地把节点连成循环就能处理多个条目的方式。
 
-### Executing nodes once <a id="executing-nodes-once"></a>
+### 让节点只执行一次 <a id="executing-nodes-once"></a>
 
-For situations where you don't want a node to process all received items, for example sending a Slack message only to the first customer, you can do so by toggling the **Execute Once** parameter in the **Settings** tab of that node This setting is helpful when the incoming data contains multiple items and you want to only process the first one.
+如果你不希望某个节点处理收到的全部条目——例如只给第一位客户发送 Slack 消息——可以打开该节点**设置**（Settings）标签页中的 **Execute Once** 参数。当传入数据包含多个条目而你只想处理第一个时，这个设置很有用。
 
-## Creating loops <a id="creating-loops"></a>
+## 创建循环 <a id="creating-loops"></a>
 
-n8n typically handles the iteration for all incoming items. However, there are certain scenarios where you will have to create a loop to iterate through all items. Refer to [Node exceptions](#node-exceptions) for a list of nodes that don't automatically iterate over all incoming items.
+n8n 通常会自动对所有传入条目进行迭代。但在某些场景下，你必须手动创建循环才能遍历所有条目。哪些节点不会自动迭代所有传入条目，请参阅[节点例外](#node-exceptions)。
 
-### Loop until a condition is met <a id="loop-until-a-condition-is-met"></a>
+### 循环直到满足条件 <a id="loop-until-a-condition-is-met"></a>
 
-To create a loop in an n8n workflow, connect the output of one node to the input of a previous node. Add an [IF](/integrations/builtin/core-nodes/n8n-nodes-base-if/) node to check when to stop the loop.
+要在 n8n 工作流中创建循环，把某个节点的输出连接到前面节点的输入即可，再加一个 [IF](/integrations/builtin/core-nodes/n8n-nodes-base-if/) 节点来判断何时停止循环。
 
-Here is an [example workflow](https://n8n.io/workflows/1130) that implements a loop with an `IF` node:
+下面是一个用 `IF` 节点实现循环的[示例工作流](https://n8n.io/workflows/1130)：
 
-![Workflow canvas showing an IF node connected back to a previous node to form a loop, checking a condition to stop it](/img/bG93LnBuZw-example_workflow.png)
+![工作流画布：IF 节点回连到前面的节点构成循环，并通过条件判断来停止循环](/img/bG93LnBuZw-example_workflow.png)
 
-### Loop until all items are processed <a id="loop-until-all-items-are-processed"></a>
+### 循环直到处理完所有条目 <a id="loop-until-all-items-are-processed"></a>
 
-Use the [Loop Over Items](/integrations/builtin/core-nodes/n8n-nodes-base-splitinbatches/) node when you want to loop until all items are processed. To process each item individually, set **Batch Size** to `1`.
+当你想循环处理完所有条目时，使用 [Loop Over Items](/integrations/builtin/core-nodes/n8n-nodes-base-splitinbatches/) 节点。要逐条处理，把 **Batch Size** 设为 `1`。
 
-You can batch the data in groups and process these batches. This approach is useful for avoiding API rate limits when processing large incoming data or when you want to process a specific group of returned items. Combine batching with a [Wait](/build/flow-logic/wait/) node between batches to slow down processing further.
+你可以把数据分批后再逐批处理。这种方式在处理大批量传入数据时可以避免触发 API 速率限制（rate limit），也适合只需处理返回结果中某一部分的情况。在批次之间加一个 [Wait](/build/flow-logic/wait/) 节点，可以进一步放慢处理速度。
 
-The Loop Over Items node stops executing after all the incoming items get divided into batches and passed on to the next node in the workflow so it's not necessary to add an IF node to stop the loop.
+当所有传入条目都被分成批次并传递给工作流中的下一个节点后，Loop Over Items 节点就会停止执行，因此不需要再加 IF 节点来终止循环。
 
-## Node exceptions <a id="node-exceptions"></a>
+## 节点例外 <a id="node-exceptions"></a>
 
-Nodes and operations where you need to design a loop into your workflow:
+需要在工作流中专门设计循环的节点和操作：
 
-* [CrateDB](/integrations/builtin/app-nodes/n8n-nodes-base-cratedb/) executes once for `insert` and `update`.
-* [Code](/integrations/builtin/core-nodes/n8n-nodes-base-code/) node in **Run Once for All Items** mode: processes all the items based on the entered code snippet.
-* [Execute Workflow](/integrations/builtin/core-nodes/n8n-nodes-base-executeworkflow/) node in **Run Once for All Items** mode.
-* [HTTP Request](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/): you must handle pagination yourself. If your API call returns paginated results you must create a loop to fetch one page at a time.
-* [Microsoft SQL](/integrations/builtin/app-nodes/n8n-nodes-base-microsoftsql/) executes once for `insert`, `update`, and `delete`.
-* [MongoDB](/integrations/builtin/app-nodes/n8n-nodes-base-mongodb/) executes once for `insert` and `update`.
-* [QuestDB](/integrations/builtin/app-nodes/n8n-nodes-base-questdb/) executes once for `insert`.
-* [Redis](/integrations/builtin/app-nodes/n8n-nodes-base-redis/):
-  * Info: this operation executes only once, regardless of the number of items in the incoming data.
-* [RSS Read](/integrations/builtin/core-nodes/n8n-nodes-base-rssfeedread/) executes once for the requested URL.
-* [TimescaleDB](/integrations/builtin/app-nodes/n8n-nodes-base-timescaledb/) executes once for `insert` and `update`.
+* [CrateDB](/integrations/builtin/app-nodes/n8n-nodes-base-cratedb/)：`insert` 和 `update` 操作只执行一次。
+* **Run Once for All Items** 模式下的 [Code](/integrations/builtin/core-nodes/n8n-nodes-base-code/) 节点：基于输入的代码片段对所有条目做一次处理。
+* **Run Once for All Items** 模式下的 [Execute Workflow](/integrations/builtin/core-nodes/n8n-nodes-base-executeworkflow/) 节点。
+* [HTTP Request](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)：必须自行处理分页。如果你的 API 调用返回分页结果，就必须创建循环来逐页获取。
+* [Microsoft SQL](/integrations/builtin/app-nodes/n8n-nodes-base-microsoftsql/)：`insert`、`update`、`delete` 操作只执行一次。
+* [MongoDB](/integrations/builtin/app-nodes/n8n-nodes-base-mongodb/)：`insert` 和 `update` 操作只执行一次。
+* [QuestDB](/integrations/builtin/app-nodes/n8n-nodes-base-questdb/)：`insert` 操作只执行一次。
+* [Redis](/integrations/builtin/app-nodes/n8n-nodes-base-redis/)：
+  * Info：无论传入数据有多少条目，该操作只执行一次。
+* [RSS Read](/integrations/builtin/core-nodes/n8n-nodes-base-rssfeedread/)：对请求的 URL 只执行一次。
+* [TimescaleDB](/integrations/builtin/app-nodes/n8n-nodes-base-timescaledb/)：`insert` 和 `update` 操作只执行一次。
 
-## Related resources
+## 相关资源
 
-* [Flow logic](/build/flow-logic/)
-* [Split with conditionals](/build/flow-logic/split-with-conditionals/)
-* [Merge data](/build/flow-logic/merge-data/)
-* [Wait](/build/flow-logic/wait/)
-* [Understand execution order](/build/flow-logic/understand-execution-order/)
-* [Break workflows into smaller parts](/build/flow-logic/break-workflows-into-smaller-parts/)
-* [Convert to sub-workflows](/build/flow-logic/convert-to-sub-workflows/)
-* [Handle errors gracefully](/build/flow-logic/handle-errors-gracefully/)
+* [流程逻辑](/build/flow-logic/)
+* [用条件分流](/build/flow-logic/split-with-conditionals/)
+* [合并数据](/build/flow-logic/merge-data/)
+* [等待](/build/flow-logic/wait/)
+* [理解执行顺序](/build/flow-logic/understand-execution-order/)
+* [把工作流拆分成更小的部分](/build/flow-logic/break-workflows-into-smaller-parts/)
+* [转换为子工作流](/build/flow-logic/convert-to-sub-workflows/)
+* [优雅地处理错误](/build/flow-logic/handle-errors-gracefully/)
 

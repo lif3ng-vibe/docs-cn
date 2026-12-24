@@ -14,8 +14,8 @@
 | B2 | Deploy① host-n8n 配置/运维（use-env-vars 全系+scaling 等） | 60 | ✅ | 174161e1 |
 | B3 | Deploy② scaling/security/install-options/OEM/task-runners | 43 | ✅ | 84ffc1db |
 | B4 | Deploy③ 云厂商+运维+架构+n8n Cloud | 49 | ✅ | c53fa30d |
-| B5 | Build① agentic-context/agents/apps/code-in-n8n/flow-logic 头部 | 43 | ✅ | （本提交） |
-| B6 | Build② flow-logic+work-with-data | ~40 | ⬜ | |
+| B5 | Build① agentic-context/agents/apps/code-in-n8n/flow-logic 头部 | 43 | ✅ | 2bd3097d |
+| B6 | Build② flow-logic/integrate-ai/manage-workflows/understand-workflows | 56 | ✅ | （本提交） |
 | B7 | Build③ code-in-n8n+integrate-ai+agents+apps | ~60 | ⬜ | |
 | B8 | Connect① n8n-api+cli+sdk+mcp | ~45 | ⬜ | |
 | B9 | Connect② create-nodes | ~45 | ⬜ | |

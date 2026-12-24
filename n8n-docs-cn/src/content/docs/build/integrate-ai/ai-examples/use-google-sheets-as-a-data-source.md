@@ -1,12 +1,12 @@
 ---
-title: "Use Google Sheets as a data source"
-description: "Use the n8n workflow tool to load data from Google Sheets into your AI workflow."
+title: "用 Google Sheets 作为数据源"
+description: "使用 n8n workflow 工具把 Google Sheets 中的数据加载进你的 AI 工作流。"
 ---
 
 
-Use the n8n workflow tool to load data from Google Sheets into your AI workflow.
+使用 n8n workflow 工具把 Google Sheets 中的数据加载进你的 AI 工作流。
 
-Use n8n to bring your own data to AI. This workflow uses the [Chat Trigger](/integrations/builtin/core-nodes/n8n-nodes-langchain-chattrigger/) to provide the chat interface, and the [Call n8n Workflow Tool](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-toolworkflow/) to call a second workflow that queries Google Sheets.
+用 n8n 可以把你自己的数据带给 AI。该工作流使用 [Chat Trigger](/integrations/builtin/core-nodes/n8n-nodes-langchain-chattrigger/) 提供聊天界面，并使用 [Call n8n Workflow Tool](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-toolworkflow/) 调用第二个工作流来查询 Google Sheets。
 
 **可导入的工作流模板**：[在 n8n 模板库查看](https://raw.githubusercontent.com/n8n-io/n8n-docs/refs/heads/main/docs/_workflows/advanced-ai/examples/chat_with_google_sheets_docs_version.json)，或复制下方 JSON 后在 n8n 画布粘贴导入：
 
@@ -669,35 +669,35 @@ Use n8n to bring your own data to AI. This workflow uses the [Chat Trigger](/int
 ```
 
 
-## Key features <a id="key-features"></a>
+## 关键特性 <a id="key-features"></a>
 
-This workflow uses:
+该工作流使用了：
 
-* [Chat Trigger](/integrations/builtin/core-nodes/n8n-nodes-langchain-chattrigger/): start your workflow and respond to user chat interactions. The node provides a customizable chat interface.
-* [Agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/): the key piece of the AI workflow. The Agent interacts with other components of the workflow and makes decisions about what tools to use.
-* [Call n8n Workflow Tool](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-toolworkflow/): plug in n8n workflows as custom tools. In AI, a tool is an interface the AI can use to interact with the world (in this case, the data provided by your workflow). The AI model uses the tool to access information beyond its built-in dataset.
+* [Chat Trigger](/integrations/builtin/core-nodes/n8n-nodes-langchain-chattrigger/)：启动工作流并响应用户的聊天交互。该节点提供了一个可自定义的聊天界面。
+* [Agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/)：AI 工作流的核心部件。智能体与工作流中的其他组件交互，并决定使用哪些工具。
+* [Call n8n Workflow Tool](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-toolworkflow/)：把 n8n 工作流接入为自定义工具。在 AI 中，工具是 AI 用来与外界交互的接口（在这里就是你的工作流提供的数据）。AI 模型借助该工具访问其内置数据集之外的信息。
 
-## Using the example <a id="using-the-example"></a>
+## 使用该示例 <a id="using-the-example"></a>
 
-To load the template into your n8n instance:
+把模板加载到你的 n8n 实例中：
 
-1. Download the workflow JSON file.
-2. Open a new workflow in your n8n instance.
-3. Copy in the JSON, or select **Workflow menu** <img src="/img/50YWwucG5n-three-dots-horizontal.png" alt="Workflow menu icon" data-size="line"> > **Import JSON**.
+1. 下载工作流 JSON 文件。
+2. 在你的 n8n 实例中打开一个新工作流。
+3. 粘贴 JSON，或点击**工作流菜单**（Workflow menu） <img src="/img/50YWwucG5n-three-dots-horizontal.png" alt="工作流菜单图标" data-size="line"> > **导入 JSON**（Import JSON）。
 
-The example workflows use Sticky Notes to guide you:
+示例工作流用便签（sticky note）为你提供指引：
 
-* Yellow: notes and information.
-* Green: instructions to run the workflow.
-* Orange: you need to change something to make the workflow work.
-* Blue: draws attention to a key feature of the example.
+* 黄色：备注与信息。
+* 绿色：运行工作流的操作说明。
+* 橙色：你需要改动某些内容才能让工作流跑起来。
+* 蓝色：提示该示例的一个关键特性。
 
-## Related resources
+## 相关资源
 
-* [AI examples](/build/integrate-ai/ai-examples/)
-* [Call APIs](/build/integrate-ai/ai-examples/call-apis/)
-* [Use website content](/build/integrate-ai/ai-examples/use-website-content/)
-* [Human-in-the-loop for tools](/build/integrate-ai/ai-examples/human-in-the-loop-for-tools/)
-* [Set a human fallback for AI workflows](/build/integrate-ai/ai-examples/set-a-human-fallback-for-ai-workflows/)
-* [Use AI for parameters](/build/integrate-ai/ai-examples/use-ai-for-parameters/)
+* [AI 示例](/build/integrate-ai/ai-examples/)
+* [调用 API](/build/integrate-ai/ai-examples/call-apis/)
+* [使用网站内容](/build/integrate-ai/ai-examples/use-website-content/)
+* [工具中的人在回路](/build/integrate-ai/ai-examples/human-in-the-loop-for-tools/)
+* [为 AI 工作流设置人工回退](/build/integrate-ai/ai-examples/set-a-human-fallback-for-ai-workflows/)
+* [用 AI 填充参数](/build/integrate-ai/ai-examples/use-ai-for-parameters/)
 

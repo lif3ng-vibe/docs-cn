@@ -1,26 +1,26 @@
 ---
-title: "Export a package"
-description: "Export workflows, agents, folders, or whole projects into a .n8np package, and control how n8n handles their dependencies."
+title: "导出包"
+description: "把工作流、智能体、文件夹或整个项目导出成 .n8np 包，并控制 n8n 如何处理它们的依赖。"
 ---
 
 
-Export workflows, agents, folders, or whole projects into a .n8np package, and control how n8n handles their dependencies.
+把工作流、智能体、文件夹或整个项目导出成 .n8np 包，并控制 n8n 如何处理它们的依赖。
 
 :::note
-**Preview status**
+**Preview 状态**
 
-n8n packages are in Preview. The export options may change in future releases.
+n8n 包目前处于 Preview 阶段。导出选项在未来版本中可能变动。
 :::
 
-Export writes an [n8n package](/build/manage-workflows/n8n-packages/), a [.n8np archive](/build/manage-workflows/n8n-packages/package-format/), containing what you asked for, plus references to everything those workflows need on the target instance. Export doesn't modify the source instance.
+导出会生成一个 [n8n 包](/build/manage-workflows/n8n-packages/)，即一个 [.n8np 归档](/build/manage-workflows/n8n-packages/package-format/)，其中包含你指定的内容，以及这些工作流在目标实例上所需的一切引用。导出不会修改源实例。
 
-Use the [n8n CLI](/connect/n8n-cli/):
+使用 [n8n CLI](/connect/n8n-cli/)：
 
 ```bash
 n8n-cli package export --workflow-id=<workflow-id> --output=triage.n8np
 ```
 
-Or call the endpoint directly:
+或直接调用端点：
 
 ```bash
 curl -X POST 'https://n8n.example.com/api/v1/n8n-packages/export' \
@@ -30,11 +30,11 @@ curl -X POST 'https://n8n.example.com/api/v1/n8n-packages/export' \
 	-o triage.n8np
 ```
 
-For the full request and response schema, see the `N8nPackage` section of the [endpoint reference](/connect/n8n-api/api-reference/).
+完整的请求与响应模式请参见[端点参考](/connect/n8n-api/api-reference/)中的 `N8nPackage` 部分。
 
-## Choose what to export
+## 选择要导出的内容 <a id="choose-what-to-export"></a>
 
-Pass at least one ID. Repeat a flag to name several: there's no comma-separated form.
+至少传入一个 ID。要指定多个就重复该参数：没有逗号分隔的写法。
 
 ```bash
 # Two workflows
@@ -53,55 +53,55 @@ n8n-cli package export --workflow-id=wf7Kq2 --agent-id=agSup01 --output=support.
 n8n-cli package export --project-id=prTeam9 --project-id=prOps3 --output=teams.n8np
 ```
 
-Workflow, agent, and folder IDs can be combined. Project IDs can't be combined with any of them, because a project package has a different shape. Mixing the two groups returns a `400`.
+工作流、智能体和文件夹 ID 可以组合。项目 ID 不能与它们中的任何一个组合，因为项目包的形态不同。混用这两组会返回 `400`。
 
-A folder always brings its nested folders and their workflows. Folder and project exports leave out archived workflows, unless you set `--include-archived-workflows=true`. A workflow you name by ID always exports, even when it's archived. If you name a workflow that's also inside a folder you named, it's exported once, inside the folder.
+文件夹总会连带其嵌套的文件夹及其中的工作流。文件夹导出和项目导出会略过已归档的工作流，除非你设置 `--include-archived-workflows=true`。按 ID 指定的工作流总会被导出，即使它已归档。如果你指定的工作流同时也在你指定的文件夹里，它只会被导出一次，位于该文件夹内。
 
-n8n caps each group of IDs at 300. That's per group, so one export can name 300 workflows, 300 agents, and 300 folders. Exceeding the cap returns a `400`, and the CLI doesn't catch it before sending the request.
+n8n 把每组 ID 的数量上限设为 300。这是按组计算的，所以一次导出可以指定 300 个工作流、300 个智能体和 300 个文件夹。超过上限会返回 `400`，且 CLI 在发送请求前不会拦截。
 
-An empty project exports as project metadata only, with no `workflows` list in the manifest.
+空项目导出后只包含项目元数据，manifest 中没有 `workflows` 列表。
 
-## Export flags
+## 导出参数
 
-| Flag                           | Description                                                                                                                                                                                                                                                   |
+| 参数                           | 说明                                                                                                                                                                                                                                                          |
 | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--workflow-id`, `-w`          | Workflow ID to include. Repeat to export several.                                                                                                                                                                                                             |
-| `--agent-id`                   | Agent ID to include. Repeat to export several.                                                                                                                                                                                                                |
-| `--folder-id`                  | Folder ID to include, with everything nested inside it. Repeat to export several.                                                                                                                                                                             |
-| `--project-id`, `-p`           | Project ID to include. Repeat to export several. Can't be combined with `--workflow-id`, `--agent-id`, or `--folder-id`.                                                                                                                                      |
-| `--output`, `-o`               | File to write the package to. Defaults to `export.n8np` in the current directory.                                                                                                                                                                             |
-| `--version-policy`             | `latest` (default), `published-strict`, `prefer-published`, or `ignore-unpublished`. Which version of each workflow and agent n8n exports. See [Workflow versions](#workflow-versions).                                                                       |
-| `--include-variable-values`    | `true` (default) or `false`. Whether variable values are bundled. See [Variable values](#variable-values).                                                                                                                                                    |
-| `--include-tags`               | `true` (default) or `false`. Whether the tags on the exported workflows are bundled.                                                                                                                                                                          |
-| `--include-archived-workflows` | `false` (default) or `true`. Whether folder and project exports include their archived workflows.                                                                                                                                                             |
-| `--credential-export-policy`   | `expression-values-only` (default) or `no-values`. Whether credential fields set by an expression are bundled. See [Credential values](#credential-values).                                                                                                   |
-| `--dependency-policy`          | `fail` (default), `include-in-package`, or `reference-only`. How n8n handles a workflow or agent the package depends on that you didn't name, such as a sub-workflow, an error workflow, or a sub-agent. See [Workflow dependencies](#workflow-dependencies). |
+| `--workflow-id`, `-w`          | 要包含的工作流 ID。重复使用可导出多个。                                                                                                                                                                                                             |
+| `--agent-id`                   | 要包含的智能体 ID。重复使用可导出多个。                                                                                                                                                                                                                |
+| `--folder-id`                  | 要包含的文件夹 ID，连同其内部嵌套的所有内容。重复使用可导出多个。                                                                                                                                                                             |
+| `--project-id`, `-p`           | 要包含的项目 ID。重复使用可导出多个。不能与 `--workflow-id`、`--agent-id` 或 `--folder-id` 组合。                                                                                                                                                    |
+| `--output`, `-o`               | 写入包的目标文件。默认为当前目录下的 `export.n8np`。                                                                                                                                                                                          |
+| `--version-policy`             | `latest`（默认）、`published-strict`、`prefer-published` 或 `ignore-unpublished`。决定 n8n 导出每个工作流和智能体的哪个版本。见[工作流版本](#工作流版本)。                                                                       |
+| `--include-variable-values`    | `true`（默认）或 `false`。是否打包变量的值。见[变量值](#变量值)。                                                                                                                                                  |
+| `--include-tags`               | `true`（默认）或 `false`。是否打包导出工作流上的标签。                                                                                                                                                                                          |
+| `--include-archived-workflows` | `false`（默认）或 `true`。文件夹导出和项目导出是否包含其中的已归档工作流。                                                                                                                                                             |
+| `--credential-export-policy`   | `expression-values-only`（默认）或 `no-values`。是否打包由表达式设置的凭据字段。见[凭据值](#credential-values)。                                                                                                   |
+| `--dependency-policy`          | `fail`（默认）、`include-in-package` 或 `reference-only`。决定 n8n 如何处理包所依赖但你未指定的工作流或智能体，例如子工作流、错误工作流或子智能体。见[工作流依赖](#工作流依赖)。 |
 
 :::note
-The `n8n-cli package export` flags are shown here in kebab-case. `--help` prints the equivalent camelCase names (`--workflowId`, `--includeTags`, `--dependencyPolicy`), and error messages use them too. Both spellings work.
+这里的 `n8n-cli package export` 参数以 kebab-case 形式展示。`--help` 会输出等价的 camelCase 名称（`--workflowId`、`--includeTags`、`--dependencyPolicy`），错误消息里也用这种写法。两种拼写都可用。
 :::
 
-`--output` overwrites an existing file without warning. n8n writes nothing when the export fails, so a failed run leaves the previous file in place.
+`--output` 会直接覆盖已存在的文件而不发出警告。导出失败时 n8n 不会写入任何内容，因此失败的运行不会动到原来的文件。
 
-## Workflow dependencies
+## 工作流依赖
 
-If a workflow calls a sub-workflow, or names an error workflow, that's a dependency of the package. `--dependency-policy` decides what n8n does when a dependency isn't in the set of IDs you named.
+如果一个工作流调用了子工作流，或指定了错误工作流，那它就是这个包的依赖。当依赖不在你指定的 ID 集合里时，`--dependency-policy` 决定 n8n 的处理方式。
 
-The policy only applies to workflows and agents. It doesn't affect the credentials, data tables, variables, or tags they use. An agent's sub-agents and the workflows it uses as tools count as dependencies too.
+该策略只作用于工作流和智能体。不影响它们使用的凭据、数据表、变量或标签。智能体的子智能体以及它作为工具使用的工作流也算依赖。
 
-| Value                | What it does                                                                                                                           |
+| 取值                 | 作用                                                                                                                           |
 | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `fail` (default)     | Abort the export and list what's missing, up to 20 IDs                                                                                 |
-| `include-in-package` | Walk the dependency graph and add the missing workflows and agents to the package                                                      |
-| `reference-only`     | Leave them out, and record them in `requirements.workflows` or `requirements.agents` as entities the target instance must already have |
+| `fail`（默认）     | 中止导出并列出缺失项，最多 20 个 ID                                                                                  |
+| `include-in-package` | 遍历依赖图，把缺失的工作流和智能体加入包                                                                                      |
+| `reference-only`     | 不包含它们，而是在 `requirements.workflows` 或 `requirements.agents` 中记录为目标实例必须已具备的实体 |
 
-**`fail` and `include-in-package` follow the whole chain.** If workflow A calls B and B calls C, exporting A and B still fails on C. Only `reference-only` stops at direct references, on the assumption that a referenced workflow and its own dependencies already exist on the target together.
+**`fail` 和 `include-in-package` 会跟随整条依赖链**。如果工作流 A 调用 B，B 又调用 C，那么导出 A 和 B 仍会因 C 而失败。只有 `reference-only` 止步于直接引用，其假设是：被引用的工作流连同它自己的依赖已在目标实例上共同存在。
 
-**An error workflow counts as a dependency.** A workflow with an error workflow configured under **Settings > Error workflow** fails a default export unless you include that workflow too. The exceptions are the literal value `DEFAULT` and any error workflow set by an expression, which n8n ignores.
+**错误工作流也算依赖**。一个在 **Settings > Error workflow** 下配置了错误工作流的工作流，在默认导出下会失败，除非你把那个工作流也包含进来。例外是字面值 `DEFAULT` 以及任何由表达式设置的错误工作流，n8n 会忽略它们。
 
-n8n never treats a reference set by an expression as a dependency, and never rewrites one on import. Only static references count.
+n8n 从不把由表达式设置的引用当作依赖，也绝不会在导入时改写这类引用。只有静态引用才算数。
 
-The everyday promotion case has two forms:
+日常的环境晋升场景有两种写法：
 
 ```bash
 # Name the dependency yourself
@@ -114,116 +114,116 @@ n8n-cli package export --workflow-id=wf7Kq2 \
 ```
 
 :::caution
-On a project export, `include-in-package` can pull in projects you didn't ask for. A dependency owned by another project brings that project's shell and folder chain into the archive. The CLI's summary counts the projects you named rather than the projects in the archive, so it under-reports when this happens. Extract the archive or read the manifest to see what you actually got.
+在项目导出中，`include-in-package` 可能把你没指定的项目也拉进来。一个属于其他项目的依赖会把该项目的壳及其文件夹链一并带进归档。CLI 的摘要统计的是你指定的项目数而不是归档里的项目数，所以发生这种情况时会少报。想看清实际得到了什么，请解压归档或读取 manifest。
 :::
 
-## Workflow versions
+## 工作流版本
 
-`--version-policy` decides which version of each workflow travels in the package:
+`--version-policy` 决定每个工作流随包携带的是哪个版本：
 
-| Value                | What it does                                                                                     |
+| 取值                 | 作用                                                                                             |
 | -------------------- | ------------------------------------------------------------------------------------------------ |
-| `latest` (default)   | Export the current draft                                                                         |
-| `published-strict`   | Export the published version. Abort the export if a workflow has none, and list up to 20 of them |
-| `prefer-published`   | Export the published version, or the draft for a workflow that isn't published                   |
-| `ignore-unpublished` | Export the published version, and leave out workflows that aren't published                      |
+| `latest`（默认）   | 导出当前草稿                                                                         |
+| `published-strict`   | 导出已发布版本。如果某工作流没有已发布版本，则中止导出，最多列出 20 个此类工作流 |
+| `prefer-published`   | 导出已发布版本；未发布的工作流则导出其草稿                   |
+| `ignore-unpublished` | 导出已发布版本，并略过未发布的工作流                      |
 
-For a workflow, the policy only picks the nodes and connections. Its name, settings, and tags always come from its current draft. The policy applies to agents too.
+对工作流而言，该策略只决定节点和连线；其名称、设置和标签始终来自当前草稿。该策略同样适用于智能体。
 
-An archived workflow has no published version, so it always exports its draft, whatever the policy.
+已归档的工作流没有已发布版本，因此无论策略如何，它总是导出草稿。
 
-A dependency that `ignore-unpublished` leaves out counts as missing. Under `--dependency-policy=fail` or `include-in-package`, the export aborts. Under `reference-only`, n8n records it in the manifest's `requirements`.
+被 `ignore-unpublished` 略过的依赖按缺失处理。在 `--dependency-policy=fail` 或 `include-in-package` 下，导出中止。在 `reference-only` 下，n8n 把它记录到 manifest 的 `requirements` 中。
 
-## Variable values
+## 变量值
 
-By default, a variable referenced by an exported workflow travels with its value. With `--include-variable-values=false`, the variable still travels, and still appears in the manifest and in `requirements.variables`, but its `value` field is left out.
+默认情况下，被导出工作流引用的变量会连同它的值一起随包携带。使用 `--include-variable-values=false` 时，变量仍然随包携带，也仍会出现在 manifest 和 `requirements.variables` 中，但它的 `value` 字段会被省略。
 
-Turning values off changes what happens on import: the target instance creates the variable empty rather than filling it in. It doesn't stop the variable traveling.
+关闭值会影响导入时的行为：目标实例创建的变量是空值，而不是自动填好。这并不阻止变量本身随包迁移。
 
-Bundling values needs the `variable:list` API key scope, but only when the exported workflows reference at least one variable. Without it, the export returns a `403` telling you to add the scope or set `--include-variable-values=false`. Every role that can create an API key can assign `variable:list`, so a `403` here means the key you used was created without it.
+打包变量值需要 `variable:list` API key 作用域，但仅当导出的工作流引用了至少一个变量时才需要。缺少它时，导出会返回 `403`，提示你添加该作用域或设置 `--include-variable-values=false`。凡是能创建 API key 的角色都可以授予 `variable:list`，所以这里的 `403` 意味着你使用的 key 创建时没有带上它。
 
-n8n finds variable references by scanning node parameters and workflow settings for `$vars.NAME`, `$vars['NAME']`, and `$vars["NAME"]`.
+n8n 通过扫描节点参数和工作流设置中的 `$vars.NAME`、`$vars['NAME']` 和 `$vars["NAME"]` 来发现变量引用。
 
-An export is blocked when one variable name would resolve to two different variables in the same package, because the package can only carry one of them.
+当同一个变量名在同一包内会解析到两个不同的变量时，导出会被阻止，因为包只能携带其中之一。
 
-## Credential values
+## 凭据值 <a id="credential-values"></a>
 
-By default, a bundled credential carries the fields whose value is an n8n expression, such as `={{ $secrets.apiKey }}`. It also carries the settings those fields depend on. For example, the CA certificate field only appears in the credential form when SSL is enabled, so if it holds an expression, the SSL setting travels too. Other values you typed in, such as a host or a password, never travel, and neither do OAuth tokens, for security reasons. With `--credential-export-policy=no-values`, each credential file holds only the credential's ID, name, and type.
+默认情况下，打包的凭据会携带那些值为 n8n 表达式的字段，例如 `={{ $secrets.apiKey }}`。它还会携带这些字段所依赖的设置。例如，CA 证书字段只有在启用 SSL 时才会出现在凭据表单中，所以如果它保存的是表达式，SSL 设置也会随包携带。出于安全原因，你手动输入的其他值（例如主机地址或密码）从不随包迁移，OAuth 令牌也一样。使用 `--credential-export-policy=no-values` 时，每个凭据文件只保存凭据的 ID、名称和类型。
 
-Expression values let the target instance create a working credential that reads its secrets from its own store. To use them, import with `--credential-missing-mode=create-with-values`. See [Credentials](/build/manage-workflows/n8n-packages/how-import-works/#credentials).
+表达式值让目标实例能够创建一个可用的凭据，从它自己的密钥存储读取密钥。要使用它们，请在导入时加 `--credential-missing-mode=create-with-values`。参见 [凭据](/build/manage-workflows/n8n-packages/how-import-works/#凭据-)。
 
-## Tags
+## 标签
 
-With `--include-tags=false`, no tag data travels: the exported workflows carry no tag references and the archive has no `tags/` directory.
+使用 `--include-tags=false` 时，没有任何标签数据随包迁移：导出的工作流不带标签引用，归档里也没有 `tags/` 目录。
 
-This matters more on import than it looks. A workflow that carries a tag list, including an empty one, overwrites the target workflow's tags with exactly that list. A workflow with no tag list at all leaves the target's tags alone. So `--include-tags=false` is the option that preserves existing tags on the target.
+这一点在导入时的影响比看起来更大。携带标签列表的工作流（即使是空列表）会用该列表精确覆盖目标工作流的标签。完全不带标签列表的工作流则不会碰目标的标签。所以 `--include-tags=false` 才是保留目标上既有标签的选项。
 
-If the source instance sets `N8N_WORKFLOW_TAGS_DISABLED=true`, tags are left out of every export regardless of this flag, with no warning.
+如果源实例设置了 `N8N_WORKFLOW_TAGS_DISABLED=true`，那么无论此参数如何，所有导出都会略过标签，且没有任何警告。
 
-## What the response tells you
+## 响应包含哪些信息
 
-A successful export returns the archive as `application/gzip`, with an `X-N8n-Export-Counts` header carrying the real per-entity counts:
+成功的导出会以 `application/gzip` 返回归档，并附带 `X-N8n-Export-Counts` 请求头，携带各类实体的真实数量：
 
 ```
 X-N8n-Export-Counts: {"agents":0,"workflows":2,"folders":0,"credentials":1,"dataTables":1,"variables":1,"tags":1}
 ```
 
-These are the counts of what ended up in the archive, after folder contents and any auto-included sub-workflows and sub-agents, so they don't have to match the number of IDs you asked for. The header has no `projects` key. The CLI prints a summary built from it.
+这些是文件夹内容以及任何自动加入的子工作流和子智能体计入后、最终进入归档的内容数量，因此不一定与你请求的 ID 数量一致。该请求头没有 `projects` 键。CLI 会根据它打印一份摘要。
 
-`credentials` counts bundled credential files, so a credential you can't read is recorded as a requirement without adding to the count. `variables` counts bundled variable files rather than referenced names.
+`credentials` 统计的是打包的凭据文件数，所以一个你无权读取的凭据会被记录为需求项而不计入数量。`variables` 统计的是打包的变量文件数，而不是被引用的变量名。
 
-The download file name is always `export.n8np`, whatever you exported. The CLI writes to `--output` instead.
+下载文件名始终是 `export.n8np`，无论你导出了什么。CLI 则写入 `--output` 指定的文件。
 
-## Permissions
+## 权限
 
-Export needs an API key with:
+导出需要一个具备以下作用域的 API key：
 
-* `workflow:export`, when you name workflow or folder IDs. Folders use the workflow scope.
-* `agent:export`, when you name agent IDs.
-* `project:export`, when you name project IDs, including for the agents in those projects.
-* `variable:list`, when values are bundled and the workflows reference at least one variable.
+* 指定工作流或文件夹 ID 时需要 `workflow:export`。文件夹使用工作流作用域。
+* 指定智能体 ID 时需要 `agent:export`。
+* 指定项目 ID 时需要 `project:export`，包括这些项目中的智能体。
+* 打包变量值且工作流引用了至少一个变量时需要 `variable:list`。
 
-On top of the API key, you can only export what you can read: n8n checks your own access to each workflow, agent, folder, project, and credential as it builds the package. A credential you can't read is recorded as a requirement rather than bundled.
+除了 API key 之外，你只能导出自己能读取的内容：n8n 在构建包的过程中会逐一检查你对每个工作流、智能体、文件夹、项目和凭据的访问权限。你无权读取的凭据会被记录为需求项，而不是打包进来。
 
-Export needs no license feature. For the full matrix, see [Limits and permissions](/build/manage-workflows/n8n-packages/limits-and-permissions/).
+导出不需要任何许可证功能。完整矩阵参见[限制与权限](/build/manage-workflows/n8n-packages/limits-and-permissions/)。
 
-## Errors
+## 错误
 
-| Status | Cause                                                                                                                                                                                                                                            |
+| 状态   | 原因                                                                                                                                                                                                                                            |
 | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `400`  | A requested workflow, agent, folder, or project doesn't exist, or you can't access it. Also mixing ID groups, passing no IDs, exceeding 300 IDs in a group, or an export blocked by `--dependency-policy` or `--version-policy=published-strict` |
-| `403`  | The API key is missing a scope it needs                                                                                                                                                                                                          |
+| `400`  | 请求的工作流、智能体、文件夹或项目不存在，或你无法访问它。也包括混用 ID 组、未传 ID、某组超过 300 个 ID，或导出被 `--dependency-policy` 或 `--version-policy=published-strict` 阻止 |
+| `403`  | API key 缺少所需的作用域                                                                                                                                                                                                          |
 
-A missing entity and an inaccessible one return the same `400` with the same message, so you can't use export to test whether an ID exists. Export never returns a `404`.
+实体不存在和无法访问返回的是同一个 `400` 和同样的消息，所以你无法借导出来探测某个 ID 是否存在。导出永远不会返回 `404`。
 
-Error bodies carry a `message` only.
+错误响应体只带一个 `message`。
 
-## Events
+## 事件 <a id="events"></a>
 
-Every export emits an event on both the log streaming and telemetry paths, so you can audit what left an instance.
+每次导出都会在日志流和遥测两条路径上发出事件，方便你审计实例中移出了什么。
 
-| Event                                  | Emitted when         |
+| 事件                                   | 触发时机         |
 | -------------------------------------- | -------------------- |
-| `n8n.audit.n8n-package.export.success` | The export succeeded |
-| `n8n.audit.n8n-package.export.failed`  | The export failed    |
+| `n8n.audit.n8n-package.export.success` | 导出成功 |
+| `n8n.audit.n8n-package.export.failed`  | 导出失败    |
 
-The success event carries the user and the `workflowIds`, `agentIds`, `folderIds`, and `projectIds` that actually ended up in the package, so it reflects folder contents and auto-included dependencies rather than what you asked for. Each list is present only when it isn't empty.
+成功事件携带用户，以及实际进入包里的 `workflowIds`、`agentIds`、`folderIds` 和 `projectIds`，因此它反映的是文件夹内容和自动加入的依赖，而不是你请求的内容。每个列表仅在非空时才会出现。
 
-The failure event carries the user, the IDs requested, and a `reason` of `access-denied`, `entity-not-found`, `blocked`, or `validation`.
+失败事件携带用户、请求的 ID，以及 `reason`：`access-denied`、`entity-not-found`、`blocked` 或 `validation`。
 
-Log streaming events carry IDs. Telemetry events emit counts to keep the data anonymized.
+日志流事件携带 ID。遥测事件只发出数量以保持数据匿名。
 
-## Read next
+## 后续阅读
 
-* [Import a package](/build/manage-workflows/n8n-packages/import-a-package/) to move the file onto another instance.
-* [Package format](/build/manage-workflows/n8n-packages/package-format/) for what you'll find inside the archive.
-* [Limits and permissions](/build/manage-workflows/n8n-packages/limits-and-permissions/) for the size caps and the full scope matrix.
+* [导入包](/build/manage-workflows/n8n-packages/import-a-package/)：把文件迁移到另一个实例。
+* [包格式](/build/manage-workflows/n8n-packages/package-format/)：归档里能找到什么。
+* [限制与权限](/build/manage-workflows/n8n-packages/limits-and-permissions/)：大小上限和完整的作用域矩阵。
 
-## Related resources
+## 相关资源
 
-* [n8n packages](/build/manage-workflows/n8n-packages/)
-* [Package format](/build/manage-workflows/n8n-packages/package-format/)
-* [Import a package](/build/manage-workflows/n8n-packages/import-a-package/)
-* [How import works](/build/manage-workflows/n8n-packages/how-import-works/)
-* [Limits and permissions](/build/manage-workflows/n8n-packages/limits-and-permissions/)
+* [n8n 包](/build/manage-workflows/n8n-packages/)
+* [包格式](/build/manage-workflows/n8n-packages/package-format/)
+* [导入包](/build/manage-workflows/n8n-packages/import-a-package/)
+* [导入的工作方式](/build/manage-workflows/n8n-packages/how-import-works/)
+* [限制与权限](/build/manage-workflows/n8n-packages/limits-and-permissions/)
 

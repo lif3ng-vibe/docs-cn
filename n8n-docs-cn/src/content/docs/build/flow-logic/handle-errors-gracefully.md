@@ -1,39 +1,39 @@
 ---
-title: "Handle errors gracefully"
-description: "How to handle execution errors."
+title: "优雅地处理错误"
+description: "如何处理执行错误。"
 ---
 
 
-How to handle execution errors.
+如何处理执行错误。
 
-When designing your [flow logic](/build/flow-logic/), it's a good practice to consider potential errors, and set up methods to handle them gracefully. With an error workflow, you can control how n8n responds to a workflow execution failure.
+在设计[流程逻辑](/build/flow-logic/)时，最好预先考虑可能出现的错误，并设置优雅的处理方式。借助错误工作流（error workflow），你可以控制 n8n 在工作流执行失败时如何响应。
 
 :::note
-**Investigating errors**
+**排查错误**
 
-To investigate failed executions, you can:
+要排查失败的执行，你可以：
 
-* Review your [Executions](/build/understand-workflows/understand-executions/), for a [single workflow](/build/understand-workflows/understand-executions/view-executions-for-a-single-workflow/) or [all workflows you have access to](/build/understand-workflows/understand-executions/view-all-executions/). You can [load data from previous execution](/build/understand-workflows/understand-executions/debug-executions/) into your current workflow.
-* Enable [Log streaming](/administer/observe-and-log/stream-logs-to-external-systems/).
+* 查看[执行记录](/build/understand-workflows/understand-executions/)，既可以看[单个工作流](/build/understand-workflows/understand-executions/view-executions-for-a-single-workflow/)的，也可以看[你有权限访问的所有工作流](/build/understand-workflows/understand-executions/view-all-executions/)的。你还可以把[上一次执行的数据](/build/understand-workflows/understand-executions/debug-executions/)加载到当前工作流中。
+* 启用[日志流](/administer/observe-and-log/stream-logs-to-external-systems/)。
   :::
 
-## How do I set up an error workflow? <a id="create-and-set-an-error-workflow"></a>
+## 如何设置错误工作流？ <a id="create-and-set-an-error-workflow"></a>
 
-For each workflow, you can set an error workflow in **Workflow Settings**. It runs if an execution fails. This means you can, for example, send email or Slack alerts when a workflow execution errors. The error workflow must start with the [Error Trigger](/integrations/builtin/core-nodes/n8n-nodes-base-errortrigger/).
+对于每个工作流，你都可以在**工作流设置**（Workflow Settings）中指定一个错误工作流。当某次执行失败时，它就会运行。这意味着你可以在工作流执行出错时发送邮件或 Slack 告警。错误工作流必须以 [Error Trigger](/integrations/builtin/core-nodes/n8n-nodes-base-errortrigger/) 作为起始节点。
 
-You can use the same error workflow for multiple workflows.
+多个工作流可以共用同一个错误工作流。
 
-1. Create a new workflow, with the Error Trigger as the first node.
-2. Give the workflow a name, for example `Error Handler`.
-3. Select **Save**.
-4. In the workflow where you want to use this error workflow:
-   1. Select **Options** <img src="/img/ZW51LnBuZw-three-dot-options-menu.png" alt="Options menu icon" data-size="line"> > **Settings**.
-   2. In **Error workflow**, select the workflow you just created. For example, if you used the name Error Handler, select **Error handler**.
-   3. Select **Save**. Now, when this workflow errors, the related error workflow runs.
+1. 新建一个工作流，把 Error Trigger 作为第一个节点。
+2. 给工作流命名，例如 `Error Handler`。
+3. 点击**保存**（Save）。
+4. 在要使用该错误工作流的工作流中：
+   1. 点击**选项**（Options） <img src="/img/ZW51LnBuZw-three-dot-options-menu.png" alt="选项菜单图标" data-size="line"> > **设置**（Settings）。
+   2. 在**错误工作流**（Error workflow）中选择你刚创建的工作流。例如，如果你用的名字是 Error Handler，就选择 **Error handler**。
+   3. 点击**保存**。此后该工作流出错时，对应的错误工作流就会运行。
 
-## What data does an error workflow receive? <a id="error-data"></a>
+## 错误工作流会收到哪些数据？ <a id="error-data"></a>
 
-The default error data received by the Error Trigger is:
+Error Trigger 收到的默认错误数据如下：
 
 ```json
 [
@@ -58,13 +58,13 @@ The default error data received by the Error Trigger is:
 
 ```
 
-All information is always present, except:
+所有信息通常都会存在，但以下情况除外：
 
-* `execution.id`: requires the execution to be saved in the database. Not present if the error is in the trigger node of the main workflow, as the workflow doesn't execute.
-* `execution.url`: requires the execution to be saved in the database. Not present if the error is in the trigger node of the main workflow, as the workflow doesn't execute.
-* `execution.retryOf`: only present when the execution is a retry of a failed execution.
+* `execution.id`：要求该执行已保存到数据库中。如果错误发生在主工作流的触发器节点上，则不会存在该字段，因为工作流并未执行。
+* `execution.url`：要求该执行已保存到数据库中。如果错误发生在主工作流的触发器节点上，则不会存在该字段，因为工作流并未执行。
+* `execution.retryOf`：仅当该执行是对某次失败执行的重试时才会存在。
 
-If the error is caused by the trigger node of the main workflow, rather than a later stage, the data sent to the error workflow is different. There's less information in `execution{}` and more in `trigger{}`:
+如果错误是由主工作流的触发器节点（而非后续环节）引起的，发送给错误工作流的数据会有所不同：`execution{}` 中的信息更少，`trigger{}` 中的信息更多：
 
 ```json
 {
@@ -91,20 +91,20 @@ If the error is caused by the trigger node of the main workflow, rather than a l
 }
 ```
 
-## How do I make a workflow fail on purpose with the Stop and Error node? <a id="cause-a-workflow-execution-failure-using-stop-and-error"></a>
+## 如何用 Stop and Error 节点让工作流故意失败？ <a id="cause-a-workflow-execution-failure-using-stop-and-error"></a>
 
-When you create and set an error workflow, n8n runs it when an execution fails. Usually, this is due to things like errors in node settings, or the workflow running out of memory.
+设置好错误工作流后，只要某次执行失败，n8n 就会运行它。失败通常源于节点配置错误或工作流内存耗尽等问题。
 
-You can add the [Stop And Error](/integrations/builtin/core-nodes/n8n-nodes-base-stopanderror/) node to your workflow to force executions to fail under your chosen circumstances, and trigger the error workflow.
+你可以在工作流中添加 [Stop And Error](/integrations/builtin/core-nodes/n8n-nodes-base-stopanderror/) 节点，在你指定的条件下强制执行失败，从而触发错误工作流。
 
-## Related resources
+## 相关资源
 
-* [Flow logic](/build/flow-logic/)
-* [Split with conditionals](/build/flow-logic/split-with-conditionals/)
-* [Merge data](/build/flow-logic/merge-data/)
-* [Loop](/build/flow-logic/loop/)
-* [Wait](/build/flow-logic/wait/)
-* [Understand execution order](/build/flow-logic/understand-execution-order/)
-* [Break workflows into smaller parts](/build/flow-logic/break-workflows-into-smaller-parts/)
-* [Convert to sub-workflows](/build/flow-logic/convert-to-sub-workflows/)
+* [流程逻辑](/build/flow-logic/)
+* [用条件分流](/build/flow-logic/split-with-conditionals/)
+* [合并数据](/build/flow-logic/merge-data/)
+* [循环](/build/flow-logic/loop/)
+* [等待](/build/flow-logic/wait/)
+* [理解执行顺序](/build/flow-logic/understand-execution-order/)
+* [把工作流拆分成更小的部分](/build/flow-logic/break-workflows-into-smaller-parts/)
+* [转换为子工作流](/build/flow-logic/convert-to-sub-workflows/)
 

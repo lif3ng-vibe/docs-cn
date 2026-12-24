@@ -1,46 +1,46 @@
 ---
-title: "How tools work"
-description: "Understand tools in the context of AI. Learn what's special about tools in n8n."
+title: "工具的工作原理"
+description: "在 AI 的语境下理解工具。了解 n8n 中工具的独特之处。"
 ---
 
 
-Understand tools in the context of AI. Learn what's special about tools in n8n.
+在 AI 的语境下理解工具。了解 n8n 中工具的独特之处。
 
-In AI, 'tools' has a specific meaning. Tools act like addons that your AI can use to access extra context or resources.
+在 AI 中，"工具"有特定含义。工具就像插件（addon），你的 AI 可以借助它们访问额外的上下文或资源。
 
-Here are a couple of other ways of expressing it:
+还有几种别的说法：
 
-> Tools are interfaces that an agent can use to interact with the world ([source](https://langchain-ai.github.io/langgraphjs/how-tos/tool-calling/))
+> 工具是智能体用来与外界交互的接口（[来源](https://langchain-ai.github.io/langgraphjs/how-tos/tool-calling/)）
 
-> We can think of these tools as being almost like functions that your AI model can call ([source](https://www.udemy.com/course/chatgpt-and-langchain-the-complete-developers-masterclass/))
+> 我们可以把这些工具近似理解为 AI 模型可以调用的函数（[来源](https://www.udemy.com/course/chatgpt-and-langchain-the-complete-developers-masterclass/)）
 
-## AI tools in n8n <a id="ai-tools-in-n8n"></a>
+## n8n 中的 AI 工具 <a id="ai-tools-in-n8n"></a>
 
-n8n provides built in nodes[^1] and a registry of [MCP servers](/build/integrate-ai/mcp-servers/) that you can connect to your [AI agent](#user-content-fn-2)[^2] as tools. Built-in nodes include popular services such as [Wikipedia](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-toolwikipedia/) and [SerpAPI](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-toolserpapi/). Apart from these, n8n provides three especially powerful tools:
+n8n 提供了内置节点[^1]和一个 [MCP 服务器](/build/integrate-ai/mcp-servers/)注册表，你可以把它们作为工具连接到你的 [AI 智能体](#user-content-fn-2)[^2]。内置节点包括 [Wikipedia](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-toolwikipedia/)、[SerpAPI](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-toolserpapi/) 等热门服务。除此之外，n8n 还提供了三个格外强大的工具：
 
-* [Call n8n Workflow Tool](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-toolworkflow/): use this to load any n8n workflow as a tool.
-* [Custom Code Tool](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-toolcode/): write code that your agent can run.
-* [HTTP Request Tool](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/): make calls to fetch a website or data from an API.
+* [Call n8n Workflow Tool](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-toolworkflow/)：用它把任意 n8n 工作流加载为工具。
+* [Custom Code Tool](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-toolcode/)：编写你的智能体可以运行的代码。
+* [HTTP Request Tool](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)：发起调用，抓取网页或从 API 获取数据。
 
-The next three examples highlight the Call n8n Workflow Tool:
+接下来的三个示例重点展示 Call n8n Workflow Tool：
 
-* [Chat with Google Sheets](/build/integrate-ai/ai-examples/use-google-sheets-as-a-data-source/)
-* [Call an API to fetch data](/build/integrate-ai/ai-examples/call-apis/)
-* [Set up a human fallback](/build/integrate-ai/ai-examples/set-a-human-fallback-for-ai-workflows/)
+* [与 Google Sheets 对话](/build/integrate-ai/ai-examples/use-google-sheets-as-a-data-source/)
+* [调用 API 获取数据](/build/integrate-ai/ai-examples/call-apis/)
+* [设置人工回退](/build/integrate-ai/ai-examples/set-a-human-fallback-for-ai-workflows/)
 
-You can also learn how to [let AI dynamically specify parameters for tools with the `$fromAI()` function](/build/integrate-ai/ai-examples/use-ai-for-parameters/).
+你还可以学习如何[让 AI 用 `$fromAI()` 函数为工具动态指定参数](/build/integrate-ai/ai-examples/use-ai-for-parameters/)。
 
-## Related resources
+## 相关资源
 
-* [Understand AI components](/build/integrate-ai/understand-ai-components/)
-* [What chains do](/build/integrate-ai/understand-ai-components/what-chains-do/)
-* [What agents do](/build/integrate-ai/understand-ai-components/what-agents-do/)
-* [How memory works](/build/integrate-ai/understand-ai-components/how-memory-works/)
-* [Store and search data with vectors](/build/integrate-ai/understand-ai-components/store-and-search-data-with-vectors/)
-* [Retrieve relevant context](/build/integrate-ai/understand-ai-components/retrieve-relevant-context/)
-* [Agents vs chains](/build/integrate-ai/understand-ai-components/agents-vs-chains/)
+* [理解 AI 组件](/build/integrate-ai/understand-ai-components/)
+* [链的作用](/build/integrate-ai/understand-ai-components/what-chains-do/)
+* [智能体的作用](/build/integrate-ai/understand-ai-components/what-agents-do/)
+* [记忆的工作原理](/build/integrate-ai/understand-ai-components/how-memory-works/)
+* [用向量存储和检索数据](/build/integrate-ai/understand-ai-components/store-and-search-data-with-vectors/)
+* [检索相关上下文](/build/integrate-ai/understand-ai-components/retrieve-relevant-context/)
+* [智能体与链的对比](/build/integrate-ai/understand-ai-components/agents-vs-chains/)
 
-[^1]: n8n cluster nodes consist of one or more sub-nodes connected to a root node. Sub-nodes extend the functionality of the root node, providing access to specific services or resources or offering specific types of dedicated processing, like calculator functionality, for example.
+[^1]: n8n 集群节点由一个根节点和一个或多个子节点组成。子节点扩展根节点的功能，提供对特定服务或资源的访问，或提供特定类型的专用处理能力，例如计算器功能。
 
-[^2]: AI agents are artificial intelligence systems capable of responding to requests, making decisions, and performing real-world tasks for users. They use large language models (LLMs) to interpret user input and make decisions about how to best process requests using the information and resources they have available.
+[^2]: AI 智能体（AI agent）是能够响应请求、做出决策并替用户完成真实任务的人工智能系统。它们使用大语言模型（LLM）来理解用户输入，并利用手头可用的信息和资源决定如何最优地处理请求。
 

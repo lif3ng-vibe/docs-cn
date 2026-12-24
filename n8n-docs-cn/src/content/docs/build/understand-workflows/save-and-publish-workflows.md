@@ -1,144 +1,144 @@
 ---
-title: "Save and publish workflows"
-description: "Save, publish, unpublish, and name workflow versions."
+title: "保存与发布工作流"
+description: "保存、发布、取消发布并为工作流版本命名。"
 ---
 
 
-Save, publish, unpublish, and name workflow versions.
+保存、发布、取消发布并为工作流版本命名。
 
-n8n auto saves your workflow while you're editing. When you're ready to put the workflow into production, publish your workflow. This approach prevents accidental production changes while enabling safe iteration and review.
+编辑时 n8n 会自动保存你的工作流。当你准备把工作流投入生产时，就发布它。这种方式可以防止意外的生产变更，同时支持安全的迭代和评审。
 
-## How saving works <a id="how-saving-works"></a>
+## 保存如何运作 <a id="how-saving-works"></a>
 
-Changes save automatically as you edit, typically within 1 to 5 seconds. No manual save button is required. All edits remain in draft until you publish.
+改动会随你的编辑自动保存，通常在 1 到 5 秒内完成。无需手动点保存按钮。所有编辑都保持草稿状态，直到你发布。
 
-## How publishing works <a id="how-publishing-works"></a>
+## 发布如何运作 <a id="how-publishing-works"></a>
 
-Publishing makes your workflow live and locks it to a specific version. Production executions will use this published version, not your latest edits. When you publish, your workflow will enable the following:
+发布让工作流上线并锁定到特定版本。生产执行会使用这个已发布版本，而不是你最新的编辑。发布时，你的工作流会启用以下内容：
 
-* Webhook and form triggers will use their production URLs
-* Schedules will run at the times you've defined
-* Events from connected apps will trigger this workflow
+* Webhook 和表单触发器将使用它们的生产 URL
+* 定时任务将按你定义的时间运行
+* 来自已连接应用的事件会触发这个工作流
 
-Publishing is asynchronous. When you publish, n8n works out which triggers changed between your last published version and the new one, then applies only those changes in the background. Triggers that haven't changed keep running without interruption. The new version goes live as part of this process. The **Publish** button shows **Publishing** until n8n confirms the result. n8n stores this state on the server, so if you reload the page during a publish, the button still shows **Publishing** and updates when the result arrives.
+发布是异步的。发布时，n8n 会计算出上次已发布版本与新版本之间哪些触发器发生了变化，然后只在后台应用这些变化。没有变化的触发器继续不间断运行。新版本会作为这一过程的一部分上线。在 n8n 确认结果之前，**Publish** 按钮会显示 **Publishing**。n8n 把这个状态存在服务器上，所以即使你在发布过程中刷新页面，按钮仍会显示 **Publishing**，并在结果到达时更新。
 
-**Initial state** When you open a workflow with no publishable changes, the Publish button is disabled.
+**初始状态** 当你打开一个没有可发布改动的工作流时，Publish 按钮处于禁用状态。
 
-![Disabled, greyed-out Publish button because there are no unpublished changes](/img/RpYWwucG5n-publish-initial.png)
+![Publish 按钮因没有未发布改动而禁用置灰](/img/RpYWwucG5n-publish-initial.png)
 
-**Ready to publish** When the workflow is not yet published but has changes, the button becomes active.
+**可以发布** 当工作流尚未发布但已有改动时，按钮变为可用。
 
-![Active Publish button for a workflow that has unpublished changes](/img/YWR5LnBuZw-publish-ready.png)
+![有未发布改动的工作流的可用 Publish 按钮](/img/YWR5LnBuZw-publish-ready.png)
 
-**Published, up to date** The workflow is currently published and there are no new changes since the last publish.
+**已发布，最新** 工作流当前已发布，且自上次发布以来没有新改动。
 
-![Publish button showing the workflow is published and up to date, with no pending changes](/img/NoZWQucG5n-published.png)
+![Publish 按钮显示工作流已发布且为最新、没有待发布的改动](/img/NoZWQucG5n-published.png)
 
-**Published, has changes** The workflow is published, but you've made changes since the last publish that haven't gone live yet.
+**已发布，有改动** 工作流已发布，但你在上次发布之后做了尚未上线的改动。
 
-![Publish button showing the workflow is published but has changes not yet live](/img/mdlcy5wbmc-published-changes.png)
+![Publish 按钮显示工作流已发布但有尚未上线的改动](/img/mdlcy5wbmc-published-changes.png)
 
-**Published, invalid changes** The workflow is published, but it's not in a state to be republished (no trigger requires publishing).
+**已发布，改动无效** 工作流已发布，但当前状态无法再次发布（没有需要发布的触发器）。
 
-![Publish button showing the workflow can't be republished because no trigger requires publishing](/img/WxpZC5wbmc-published-invalid.png)
+![Publish 按钮显示无法再次发布，因为没有触发器需要发布](/img/WxpZC5wbmc-published-invalid.png)
 
-**Published, error** The workflow is published, but there are errors in your recent changes that need to be fixed before you can publish again.
+**已发布，出错** 工作流已发布，但你最近的改动有错误，必须先修复才能再次发布。
 
-![Publish button showing an error state because recent changes contain errors to fix](/img/Jyb3IucG5n-published-error.png)
+![Publish 按钮显示错误状态，因为最近的改动有待修复的错误](/img/Jyb3IucG5n-published-error.png)
 
-**Publishing** After you publish, n8n registers your triggers in the background. The button shows this state until n8n confirms the result.
+**发布中** 发布之后，n8n 会在后台注册你的触发器。在 n8n 确认结果之前，按钮一直显示这个状态。
 
-**Published, partial** n8n published the new version, but at least one trigger failed to activate, for example because a connected app was unavailable. The workflow keeps running the triggers that did activate, and n8n doesn't unpublish it. Hover over the button to see which triggers failed, then publish again to retry them.
+**已发布，部分成功** n8n 已发布新版本，但至少有一个触发器未能激活，例如因为已连接的应用不可用。工作流继续运行已激活的触发器，n8n 不会取消发布。把鼠标悬停在按钮上可以看到哪些触发器失败了，然后再次发布即可重试。
 
-**Failed to publish** None of the workflow's triggers activated, so the workflow isn't running. The published version stays set, so you can publish again to retry.
+**发布失败** 工作流的触发器一个都没有激活，所以工作流没有运行。已发布版本保持不变，你可以再次发布重试。
 
-## How collaboration works <a id="how-collaboration-works"></a>
+## 协作如何运作 <a id="how-collaboration-works"></a>
 
-Only one person can edit a workflow at a time. If someone else is currently editing:
+同一时间只能有一个人编辑工作流。如果其他人正在编辑：
 
-* You see the workflow in read-only mode
-* The edit lock releases when they stop editing or become inactive
-* You can then take over editing with the latest changes
+* 你会以只读模式看到工作流
+* 对方停止编辑或转为不活跃时，编辑锁会释放
+* 然后你可以在最新改动的基础上接管编辑
 
-## Checking publishing status <a id="checking-publishing-status"></a>
+## 查看发布状态 <a id="checking-publishing-status"></a>
 
-On the **Workflows** page, if a workflow is published an indicator will be displayed on the card.
+在 **Workflows** 页面上，工作流已发布时卡片上会显示一个标识。
 
-![Published indicator badge on a workflow card in the Workflows list](/img/xpc3QucG5n-published-indicator-wf-list.png)
+![Workflows 列表工作流卡片上的已发布标识](/img/xpc3QucG5n-published-indicator-wf-list.png)
 
-## Publishing a workflow <a id="publishing-a-workflow"></a>
+## 发布工作流 <a id="publishing-a-workflow"></a>
 
-The **Publish** button in the canvas header is enabled whenever there are unpublished changes.
+只要存在未发布的改动，画布头部的 **Publish** 按钮就可用。
 
-Each time you make a change to a workflow, n8n autosaves those changes to a new version of the workflow. These saved versions go live in production only when you publish the workflow after the changes.
+每次你对工作流做出改动，n8n 都会把这些改动自动保存为工作流的一个新版本。这些已保存的版本只有在你改动之后发布工作流时才会进入生产。
 
-1. Click the **Publish** button (or use hotkey `Shift` + `p`) to open the publishing modal
-2. The version name defaults to a UUID. Customize the name if you'd like and add a description of the version.
-3. Click **Publish** to make your changes live in production. Production executions always point to the currently published version.
+1. 点击 **Publish** 按钮（或用快捷键 `Shift` + `p`）打开发布弹窗
+2. 版本名称默认是一个 UUID。你可以自定义名称，并为版本添加描述。
+3. 点击 **Publish** 让你的改动进入生产。生产执行始终指向当前已发布的版本。
 
-   If you only update workflow settings, n8n will re-publish the version without requiring you to take any action.
+   如果你只更新了工作流设置，n8n 会重新发布该版本，无需你执行任何操作。
 
-![Publish modal with an editable version name (defaulting to a UUID) and description field](/img/ZGFsLnBuZw-publish-modal.png)
+![发布弹窗，包含可编辑的版本名称（默认为 UUID）和描述字段](/img/ZGFsLnBuZw-publish-modal.png)
 
 :::note
-**Workflow reviews**
+**工作流评审**
 
-If workflow reviews are enabled for your instance, you can submit a version for review instead of publishing immediately. While a review is open, n8n blocks publishing that workflow. Refer to [Workflow reviews](/build/manage-workflows/workflow-reviews/) for plan availability and how reviews work.
+如果你的实例启用了工作流评审，你可以提交一个版本供评审，而不是立即发布。评审进行期间，n8n 会阻止发布该工作流。套餐可用性和评审的工作方式参见[工作流评审](/build/manage-workflows/workflow-reviews/)。
 :::
 
-## Naming versions <a id="naming-versions"></a>
+## 命名版本 <a id="naming-versions"></a>
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Named versions are available on:
+已命名版本在以下环境可用：
 
-* **n8n Cloud:** Pro, Enterprise
-* **Self-hosted:** Business, Enterprise
+* **n8n Cloud**：Pro、Enterprise
+* **自托管**：Business、Enterprise
   :::
 
-Named versions let you give a meaningful name and description to any workflow version. This helps you identify important milestones in your workflow's development. Named versions are also protected from automatic [version history pruning](/build/manage-workflows/view-change-history/), so they persist indefinitely.
+命名版本让你可以为任何工作流版本起一个有意义的名称并添加描述。这有助于你识别工作流演进中的重要节点。已命名版本还能免于自动的[版本历史清理](/build/manage-workflows/view-change-history/)，因此会永久保留。
 
-To name a version from the canvas header:
+从画布头部命名版本：
 
-1. Select the dropdown arrow next to the **Publish** button (or use hotkey `Cmd/Ctrl` + `s`).
-2. Select **Name version**.
-3. Enter a name and optional description.
-4. Select **Save**.
+1. 选择 **Publish** 按钮旁的下拉箭头（或用快捷键 `Cmd/Ctrl` + `s`）。
+2. 选择 **Name version**。
+3. 输入名称和可选的描述。
+4. 选择 **Save**。
 
-![Publish button's dropdown menu with the Name version option](/img/b3duLnBuZw-publish-dropdown.png)
+![Publish 按钮的下拉菜单，包含 Name version 选项](/img/b3duLnBuZw-publish-dropdown.png)
 
-To name a version from the version history page:
+从版本历史页面命名版本：
 
-1. Open the version history by selecting the history icon in the header.
-2. On the version you want to name, select **Options** <img src="/img/ZW51LnBuZw-three-dot-options-menu.png" alt="Options icon" data-size="line">.
-3. Select **Name version**.
-4. Enter a name and optional description.
-5. Select **Save**.
+1. 选择头部的历史图标打开版本历史。
+2. 在你想命名的版本上，选择 **Options** <img src="/img/ZW51LnBuZw-three-dot-options-menu.png" alt="Options 图标" data-size="line">。
+3. 选择 **Name version**。
+4. 输入名称和可选的描述。
+5. 选择 **Save**。
 
-## Managing version history <a id="managing-version-history"></a>
+## 管理版本历史 <a id="managing-version-history"></a>
 
-View and manage version history by clicking the history icon in the header. In the version history view, you can perform these actions:
+点击头部的历史图标即可查看和管理版本历史。在版本历史视图中，你可以执行这些操作：
 
-* Unpublish the workflow to remove it from production
-* Restore a previous version. Restoring lets you work on a version without affecting the production execution.
-* Publish another version of the workflow
-* Name a version to protect it from pruning
+* 取消发布工作流，把它移出生产
+* 恢复某个过往版本。恢复让你可以在不影响生产执行的情况下处理某个版本。
+* 发布工作流的另一个版本
+* 命名版本以防被清理
 
-## How to unpublish a workflow <a id="how-to-unpublish-a-workflow"></a>
+## 如何取消发布工作流 <a id="how-to-unpublish-a-workflow"></a>
 
-Unpublish a workflow from either:
+取消发布工作流的入口：
 
-* The dropdown arrow next to the **Publish** button in the canvas header (or use hotkey `Cmd/Ctrl` + `u`).
-* In the workflow list
-* The version history page (unpublish action on published versions)
+* 画布头部 **Publish** 按钮旁的下拉箭头（或用快捷键 `Cmd/Ctrl` + `u`）。
+* 工作流列表
+* 版本历史页面（对已发布版本执行取消发布操作）
 
-## Related resources
+## 相关资源
 
-* [Understand workflows](/build/understand-workflows/)
-* [Create and run workflows](/build/understand-workflows/create-and-run-workflows/)
-* [Create and edit credentials](/build/understand-workflows/create-and-edit-credentials/)
-* [Use Gateway credits](/build/understand-workflows/use-gateway-credits/)
-* [Workflow components](/build/understand-workflows/workflow-components/)
-* [Understand executions](/build/understand-workflows/understand-executions/)
+* [理解工作流](/build/understand-workflows/)
+* [创建并运行工作流](/build/understand-workflows/create-and-run-workflows/)
+* [创建与编辑凭据](/build/understand-workflows/create-and-edit-credentials/)
+* [使用网关额度](/build/understand-workflows/use-gateway-credits/)
+* [工作流组件](/build/understand-workflows/workflow-components/)
+* [理解执行](/build/understand-workflows/understand-executions/)
 

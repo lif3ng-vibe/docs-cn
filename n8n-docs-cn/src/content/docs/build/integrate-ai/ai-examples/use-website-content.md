@@ -1,12 +1,12 @@
 ---
-title: "Use website content"
-description: "Scrape a website, load the data into Pinecone, then query it using a chat workflow."
+title: "使用网站内容"
+description: "抓取一个网站，把数据加载到 Pinecone，然后通过聊天工作流进行查询。"
 ---
 
 
-Scrape a website, load the data into Pinecone, then query it using a chat workflow.
+抓取一个网站，把数据加载到 Pinecone，然后通过聊天工作流进行查询。
 
-Use n8n to scrape a website, load the data into Pinecone, then query it using a chat workflow. This workflow uses the [HTTP node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to get website data, extracts the relevant content using the [HTML node](/integrations/builtin/core-nodes/n8n-nodes-base-html/), then uses the [Pinecone Vector Store node](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-vectorstorepinecone/) to send it to Pinecone.
+用 n8n 抓取网站，把数据加载进 Pinecone，再通过聊天工作流查询。该工作流使用 [HTTP 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)获取网站数据，用 [HTML 节点](/integrations/builtin/core-nodes/n8n-nodes-base-html/)提取相关内容，然后用 [Pinecone Vector Store 节点](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-vectorstorepinecone/)把数据发送到 Pinecone。
 
 **可导入的工作流模板**：[在 n8n 模板库查看](https://raw.githubusercontent.com/n8n-io/n8n-docs/refs/heads/main/docs/_workflows/advanced-ai/examples/populate_a_pinecone_vector_database_from_a_website.json)，或复制下方 JSON 后在 n8n 画布粘贴导入：
 
@@ -733,36 +733,36 @@ Use n8n to scrape a website, load the data into Pinecone, then query it using a 
 ```
 
 
-## Key features <a id="key-features"></a>
+## 关键特性 <a id="key-features"></a>
 
-This workflow uses:
+该工作流使用了：
 
-* [HTTP node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/): fetches website data.
-* [HTML node](/integrations/builtin/core-nodes/n8n-nodes-base-html/): simplifies the data by extracting the main content from the page.
-* [Pinecone Vector Store node](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-vectorstorepinecone/) and [Embeddings OpenAI](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-embeddingsopenai/): transform the data into vectors and store it in Pinecone.
-* [Chat Trigger](/integrations/builtin/core-nodes/n8n-nodes-langchain-chattrigger/) and [Question and Answer Chain](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-chainretrievalqa/) to query the vector database.
+* [HTTP 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)：获取网站数据。
+* [HTML 节点](/integrations/builtin/core-nodes/n8n-nodes-base-html/)：通过提取页面主体内容来简化数据。
+* [Pinecone Vector Store 节点](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-vectorstorepinecone/)和 [Embeddings OpenAI](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-embeddingsopenai/)：把数据转换为向量并存储到 Pinecone。
+* [Chat Trigger](/integrations/builtin/core-nodes/n8n-nodes-langchain-chattrigger/)和[问答链](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-chainretrievalqa/)，用于查询向量数据库。
 
-## Using the example <a id="using-the-example"></a>
+## 使用该示例 <a id="using-the-example"></a>
 
-To load the template into your n8n instance:
+把模板加载到你的 n8n 实例中：
 
-1. Download the workflow JSON file.
-2. Open a new workflow in your n8n instance.
-3. Copy in the JSON, or select **Workflow menu** <img src="/img/50YWwucG5n-three-dots-horizontal.png" alt="Workflow menu icon" data-size="line"> > **Import JSON**.
+1. 下载工作流 JSON 文件。
+2. 在你的 n8n 实例中打开一个新工作流。
+3. 粘贴 JSON，或点击**工作流菜单**（Workflow menu） <img src="/img/50YWwucG5n-three-dots-horizontal.png" alt="工作流菜单图标" data-size="line"> > **导入 JSON**（Import JSON）。
 
-The example workflows use Sticky Notes to guide you:
+示例工作流用便签（sticky note）为你提供指引：
 
-* Yellow: notes and information.
-* Green: instructions to run the workflow.
-* Orange: you need to change something to make the workflow work.
-* Blue: draws attention to a key feature of the example.
+* 黄色：备注与信息。
+* 绿色：运行工作流的操作说明。
+* 橙色：你需要改动某些内容才能让工作流跑起来。
+* 蓝色：提示该示例的一个关键特性。
 
-## Related resources
+## 相关资源
 
-* [AI examples](/build/integrate-ai/ai-examples/)
-* [Use Google Sheets as a data source](/build/integrate-ai/ai-examples/use-google-sheets-as-a-data-source/)
-* [Call APIs](/build/integrate-ai/ai-examples/call-apis/)
-* [Human-in-the-loop for tools](/build/integrate-ai/ai-examples/human-in-the-loop-for-tools/)
-* [Set a human fallback for AI workflows](/build/integrate-ai/ai-examples/set-a-human-fallback-for-ai-workflows/)
-* [Use AI for parameters](/build/integrate-ai/ai-examples/use-ai-for-parameters/)
+* [AI 示例](/build/integrate-ai/ai-examples/)
+* [用 Google Sheets 作为数据源](/build/integrate-ai/ai-examples/use-google-sheets-as-a-data-source/)
+* [调用 API](/build/integrate-ai/ai-examples/call-apis/)
+* [工具中的人在回路](/build/integrate-ai/ai-examples/human-in-the-loop-for-tools/)
+* [为 AI 工作流设置人工回退](/build/integrate-ai/ai-examples/set-a-human-fallback-for-ai-workflows/)
+* [用 AI 填充参数](/build/integrate-ai/ai-examples/use-ai-for-parameters/)
 

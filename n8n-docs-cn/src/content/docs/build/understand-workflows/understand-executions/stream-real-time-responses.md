@@ -1,49 +1,49 @@
 ---
-title: "Stream real-time responses"
-description: "Build a workflow with streaming responses"
+title: "流式返回实时响应"
+description: "构建带流式响应的工作流"
 ---
 
 
-Build a workflow with streaming responses
+构建带流式响应的工作流
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Available on all plans.
+所有套餐均可用。
 :::
 
-Streaming responses let you send data back to users as an AI Agent node generates it. This is useful for chatbots, where you want to show the user the answer as it's generated to provide a better user experience.
+流式响应让你可以在 AI Agent 节点生成数据的同时把它发回给用户。这对聊天机器人很有用：答案边生成边展示给用户，带来更好的使用体验。
 
-You can enable streaming using either:
+你可以通过以下任一方式启用流式：
 
-* The [Chat Trigger](/integrations/builtin/core-nodes/n8n-nodes-langchain-chattrigger/)
-* The [Webhook node](/integrations/builtin/core-nodes/n8n-nodes-base-webhook/)
+* [Chat Trigger](/integrations/builtin/core-nodes/n8n-nodes-langchain-chattrigger/)
+* [Webhook 节点](/integrations/builtin/core-nodes/n8n-nodes-base-webhook/)
 
-In both cases, set the node's **Response Mode** to **Streaming**.
+两种情况下，都把节点的 **Response Mode** 设为 **Streaming**。
 
-## Configure nodes for streaming <a id="configure-nodes-for-streaming"></a>
+## 为流式配置节点 <a id="configure-nodes-for-streaming"></a>
 
-To stream data, you need to add nodes to the workflow that support streaming output. Not all nodes support this feature.
+要流式传输数据，你需要在工作流里添加支持流式输出的节点。并非所有节点都支持该功能。
 
-1. Choose a node that supports streaming, such as:
+1. 选择一个支持流式的节点，例如：
    * [AI agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/)
    * [Respond to Webhook](/integrations/builtin/core-nodes/n8n-nodes-base-respondtowebhook/)
-2. You can disable streaming in the options of these nodes. By default, they stream data whenever the executed trigger has its `Response Mode` set to `Streaming response`.
+2. 你可以在这些节点的选项中关闭流式。默认情况下，只要所执行的触发器的 `Response Mode` 设为 `Streaming response`，它们就会流式传输数据。
 
-## Important information <a id="important-information"></a>
+## 重要信息 <a id="important-information"></a>
 
-Keep in mind the following details when configuring streaming responses:
+配置流式响应时请注意以下细节：
 
-* **Trigger**: Your trigger node must support streaming and have streaming configured. Without this, the workflow behaves according to your response mode settings.
-* **Node configuration**: Even with streaming enabled on the trigger, you need at least one node configured to stream data. Otherwise, your workflow will send no data.
+* **触发器**：你的触发器节点必须支持流式并已配置流式。否则工作流会按你的响应模式设置来表现。
+* **节点配置**：即使触发器已启用流式，你也需要至少一个节点配置为流式传输数据。否则工作流不会发送任何数据。
 
-## Related resources
+## 相关资源
 
-* [Understand executions](/build/understand-workflows/understand-executions/)
-* [Manual, partial, and production executions](/build/understand-workflows/understand-executions/types-of-executions/)
-* [View all executions](/build/understand-workflows/understand-executions/view-all-executions/)
-* [View executions for a single workflow](/build/understand-workflows/understand-executions/view-executions-for-a-single-workflow/)
-* [Debug and re-run past executions](/build/understand-workflows/understand-executions/debug-executions/)
-* [Customize executions data](/build/understand-workflows/understand-executions/customize-executions-data/)
-* [Dirty nodes](/build/understand-workflows/understand-executions/understand-dirty-nodes/)
+* [理解执行](/build/understand-workflows/understand-executions/)
+* [手动、部分与生产执行](/build/understand-workflows/understand-executions/types-of-executions/)
+* [查看全部执行](/build/understand-workflows/understand-executions/view-all-executions/)
+* [查看单个工作流的执行](/build/understand-workflows/understand-executions/view-executions-for-a-single-workflow/)
+* [调试并重跑历史执行](/build/understand-workflows/understand-executions/debug-executions/)
+* [自定义执行数据](/build/understand-workflows/understand-executions/customize-executions-data/)
+* [脏节点](/build/understand-workflows/understand-executions/understand-dirty-nodes/)
 

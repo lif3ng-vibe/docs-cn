@@ -1,104 +1,104 @@
 ---
-title: "Run quick evaluations"
-description: "Use light evaluations during development to build reliable LLM-based workflows by checking the results of executing against known test cases."
+title: "运行快速评估"
+description: "在开发过程中使用轻量评估，对照已知测试用例检查执行结果，构建可靠的基于 LLM 的工作流。"
 ---
 
 
-Use light evaluations during development to build reliable LLM-based workflows by checking the results of executing against known test cases.
+在开发过程中使用轻量评估，对照已知测试用例检查执行结果，构建可靠的基于 LLM 的工作流。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Light evaluations are available on:
+轻量评估在以下环境可用：
 
-* **n8n Cloud:** All plans
-* **Self-hosted:** Registered Community, Business, Enterprise
+* **n8n Cloud**：所有套餐
+* **自托管**：注册社区版、Business、Enterprise
   :::
 
-## What are light evaluations? <a id="what-are-light-evaluations"></a>
+## 什么是轻量评估？ <a id="what-are-light-evaluations"></a>
 
-When building your workflow, you often want to test it with a handful of examples to get a sense of how it performs and make improvements. At this stage of workflow development, looking over workflow outputs for each example is often enough. The benefits of setting up more [formal scoring or metrics](/build/integrate-ai/test-and-improve-ai-workflows/use-metrics-to-measure-quality/) don't yet justify the effort.
+搭建工作流时，你常常想用少量示例测试它，了解其表现并加以改进。在工作流开发的这个阶段，逐个查看每个示例的工作流输出通常就足够了。此时还不需要投入精力去搭建更正式的[评分或指标](/build/integrate-ai/test-and-improve-ai-workflows/use-metrics-to-measure-quality/)。
 
-Light evaluation allows you to run the examples in a test dataset through your workflow one-by-one, writing the outputs back to your dataset. You can then examine those outputs next to each other, and visually compare them to the expected outputs (if you have them).
+轻量评估让你可以把测试数据集中的示例逐条跑过你的工作流，并把输出写回数据集。之后你可以并排查看这些输出，与预期输出（如果有）进行直观比较。
 
-## How it works <a id="how-it-works"></a>
+## 工作原理 <a id="how-it-works"></a>
 
 :::note
-**Credentials for Google Sheets**
+**Google Sheets 凭据**
 
-Evaluations use data tables or Google Sheets to store the test dataset. To use Google Sheets as a dataset source, configure a [Google Sheets credential](/integrations/builtin/credentials/google/).
+评估使用数据表或 Google Sheets 存储测试数据集。要使用 Google Sheets 作为数据集来源，请配置 [Google Sheets 凭据](/integrations/builtin/credentials/google/)。
 :::
 
-Light evaluations take place in the 'Editor' tab of your workflow, although you’ll find instructions on how to set it up in the 'Evaluations' tab.
+轻量评估在工作流的"Editor"（编辑器）标签页中进行，不过你会在"Evaluations"（评估）标签页里找到设置说明。
 
-Steps:
+步骤：
 
-1. Create a dataset
-2. Wire the dataset up to the workflow
-3. Write workflow outputs back to dataset
-4. Run evaluation
+1. 创建数据集
+2. 把数据集接入工作流
+3. 把工作流输出写回数据集
+4. 运行评估
 
-The following explanation will use a sample workflow that assigns a category and priority to incoming support tickets.
+下面的讲解会用一个为新收到的支持工单分配类别和优先级的示例工作流。
 
-![Example AI workflow](/img/bG93LnBuZw-example-ai-workflow.png)
+![示例 AI 工作流](/img/bG93LnBuZw-example-ai-workflow.png)
 
-### 1. Create a dataset <a id="id-1-create-a-dataset"></a>
+### 1. 创建数据集 <a id="id-1-create-a-dataset"></a>
 
-Create a data table or Google Sheet with a handful of examples for your workflow. Your dataset should contain columns for:
+创建一个数据表或 Google Sheet，放入少量工作流示例。数据集应包含以下列：
 
-* The workflow input
-* (Optional) The expected or correct workflow output
-* The actual output
+* 工作流输入
+* （可选）预期的或正确的工作流输出
+* 实际输出
 
-Leave the actual output column or columns blank, since you'll be filling them during the evaluation.
+实际输出列留空即可，评估时会填充它们。
 
-<figure><img src="/img/XNldC5wbmc-sample-dataset.png" alt=""><figcaption><p>A <a href="https://docs.google.com/spreadsheets/d/1uuPS5cHtSNZ6HNLOi75A2m8nVWZrdBZ_Ivf58osDAS8/edit?gid=294497137#gid=294497137">sample dataset</a> for the support ticket classification workflow.</p></figcaption></figure>
+<figure><img src="/img/XNldC5wbmc-sample-dataset.png" alt=""><figcaption><p>支持工单分类工作流的一个<a href="https://docs.google.com/spreadsheets/d/1uuPS5cHtSNZ6HNLOi75A2m8nVWZrdBZ_Ivf58osDAS8/edit?gid=294497137#gid=294497137">示例数据集</a>。</p></figcaption></figure>
 
-### 2. Wire the dataset up to your workflow <a id="id-2-wire-the-dataset-up-to-your-workflow"></a>
+### 2. 把数据集接入你的工作流 <a id="id-2-wire-the-dataset-up-to-your-workflow"></a>
 
-#### Insert an evaluation trigger to pull in your dataset <a id="insert-an-evaluation-trigger-to-pull-in-your-dataset"></a>
+#### 插入评估触发器以引入数据集 <a id="insert-an-evaluation-trigger-to-pull-in-your-dataset"></a>
 
-Each time the [evaluation trigger](/integrations/builtin/core-nodes/n8n-nodes-base-evaluationtrigger/) runs, it will output a single item representing one row of your dataset.
+[评估触发器](/integrations/builtin/core-nodes/n8n-nodes-base-evaluationtrigger/)每次运行都会输出一个条目，代表数据集中的一行。
 
-Clicking the 'Evaluate all' button to the left of the evaluation trigger will run your workflow multiple times in sequence, once for each row in your dataset. This is a special behavior of the evaluation trigger.
+点击评估触发器左侧的"Evaluate all"按钮，会让工作流按顺序运行多次，数据集的每一行各运行一次。这是评估触发器的一种特殊行为。
 
-While wiring the trigger up, you often only want to run it once. You can do this by either:
+在接线调试阶段，你往往只想运行一次。可以通过以下任一方式实现：
 
-* Setting the trigger's 'Max rows to process' to 1
-* Clicking on the 'Execute node' button on the trigger (rather than the 'Evaluate all' button)
+* 把触发器的"Max rows to process"设为 1
+* 点击触发器上的"Execute node"按钮（而不是"Evaluate all"按钮）
 
-#### Wire the trigger up to your workflow <a id="wire-the-trigger-up-to-your-workflow"></a>
+#### 把触发器接入你的工作流 <a id="wire-the-trigger-up-to-your-workflow"></a>
 
-You can now connect the evaluation trigger to the rest of your workflow and reference the data that it outputs. At a minimum, you need to use the dataset’s input column(s) later in the workflow.
+现在可以把评估触发器连接到工作流的其余部分，并引用它输出的数据。至少要在工作流后续用到数据集的输入列。
 
-If you have multiple triggers in your workflow you will need to [merge their branches together](/build/integrate-ai/test-and-improve-ai-workflows/fix-common-issues/#combining-multiple-triggers).
+如果你的工作流中有多个触发器，需要[把它们的分支合并起来](/build/integrate-ai/test-and-improve-ai-workflows/fix-common-issues/#combining-multiple-triggers)。
 
-<figure><img src="/img/2dlci5wbmc-connecting-evaluation-trigger.png" alt=""><figcaption><p>The support ticket classification workflow with the evaluation trigger added in and wired up.</p></figcaption></figure>
+<figure><img src="/img/2dlci5wbmc-connecting-evaluation-trigger.png" alt=""><figcaption><p>加入评估触发器并接线后的支持工单分类工作流。</p></figcaption></figure>
 
-### 3. Write workflow outputs back to dataset <a id="id-3-write-workflow-outputs-back-to-dataset"></a>
+### 3. 把工作流输出写回数据集 <a id="id-3-write-workflow-outputs-back-to-dataset"></a>
 
-To populate the output column(s) of your dataset when the evaluation runs:
+要在评估运行时填充数据集的输出列：
 
-* Insert the 'Set outputs' action of the [evaluation node](/integrations/builtin/core-nodes/n8n-nodes-base-evaluation/)
-* Wire it up to your workflow at a point after it has produced the outputs you're evaluating
-* In the node's parameters, map the workflow outputs into the correct dataset column
+* 插入[评估节点](/integrations/builtin/core-nodes/n8n-nodes-base-evaluation/)的"Set outputs"操作
+* 把它接到工作流中已产出待评估输出之后的位置
+* 在节点参数中，把工作流输出映射到正确的数据集列
 
-<figure><img src="/img/5vZGUucG5n-connecting-set-outputs-node.png" alt=""><figcaption><p>The support ticket classification workflow with the 'set outputs' node added in and wired up.</p></figcaption></figure>
+<figure><img src="/img/5vZGUucG5n-connecting-set-outputs-node.png" alt=""><figcaption><p>加入"set outputs"节点并接线后的支持工单分类工作流。</p></figcaption></figure>
 
-### 4. Run evaluation <a id="id-4-run-evaluation"></a>
+### 4. 运行评估 <a id="id-4-run-evaluation"></a>
 
-Click on the **Execute workflow** button to the left of the evaluation trigger. The workflow will execute multiple times, once for each row of the dataset:
+点击评估触发器左侧的 **Execute workflow** 按钮。工作流会运行多次，数据集的每一行各运行一次：
 
-![Execute workflow button](/img/HRvbi5wbmc-execute-workflow-button.png)
+![Execute workflow 按钮](/img/HRvbi5wbmc-execute-workflow-button.png)
 
-Review the outputs of each execution in the data table or Google Sheet, and examine the execution details using the workflow's 'executions' tab if you need to.
+在数据表或 Google Sheet 中查看每次执行的输出，必要时可通过工作流的"executions"标签页检查执行详情。
 
-Once your dataset grows past a handful of examples, consider [metric-based evaluation](/build/integrate-ai/test-and-improve-ai-workflows/use-metrics-to-measure-quality/) to get a numerical view of performance. See also [tips and common issues](/build/integrate-ai/test-and-improve-ai-workflows/fix-common-issues/).
+当数据集的示例数量超过少量级别后，考虑使用[基于指标的评估](/build/integrate-ai/test-and-improve-ai-workflows/use-metrics-to-measure-quality/)来获得数值化的表现视图。另请参阅[技巧与常见问题](/build/integrate-ai/test-and-improve-ai-workflows/fix-common-issues/)。
 
-## Related resources
+## 相关资源
 
-* [Test and improve AI workflows](/build/integrate-ai/test-and-improve-ai-workflows/)
-* [Understand why to test](/build/integrate-ai/test-and-improve-ai-workflows/understand-why-to-test/)
-* [Use metrics to measure quality](/build/integrate-ai/test-and-improve-ai-workflows/use-metrics-to-measure-quality/)
-* [Fix common issues](/build/integrate-ai/test-and-improve-ai-workflows/fix-common-issues/)
+* [测试并改进 AI 工作流](/build/integrate-ai/test-and-improve-ai-workflows/)
+* [理解为什么要测试](/build/integrate-ai/test-and-improve-ai-workflows/understand-why-to-test/)
+* [用指标衡量质量](/build/integrate-ai/test-and-improve-ai-workflows/use-metrics-to-measure-quality/)
+* [修复常见问题](/build/integrate-ai/test-and-improve-ai-workflows/fix-common-issues/)
 

@@ -1,55 +1,55 @@
 ---
-title: "Tag workflows"
-description: "Use tags to label workflows, making it easier to browse your workflows."
+title: "为工作流打标签"
+description: "用标签标记工作流，让工作流更好浏览。"
 ---
 
 
-Use tags to label workflows, making it easier to browse your workflows.
+用标签标记工作流，让工作流更好浏览。
 
-Workflow tags allow you to label your workflows. You can then filter workflows by tag.
+工作流标签让你可以给工作流做标记，然后按标签过滤工作流。
 
-Tags are global. This means when you create a tag, it's available to all users on your n8n instance.
+标签是全局的。也就是说，你创建的标签会对你 n8n 实例上的所有用户可用。
 
-## Add a tag to a workflow <a id="add-a-tag-to-a-workflow"></a>
+## 给工作流添加标签 <a id="add-a-tag-to-a-workflow"></a>
 
-To add a tag to your workflow:
+给工作流添加标签的方法：
 
-1. In your workflow, select **+ Add tag**.
-2. Select an existing tag, or enter a new tag name.
-3. Once you select a tag and click away from the tag modal, n8n displays the tag next to the workflow name.
+1. 在工作流中选择 **+ Add tag**。
+2. 选择一个既有标签，或输入新的标签名。
+3. 选好标签并点击标签弹窗之外的位置后，n8n 会把该标签显示在工作流名称旁边。
 
-You can add more than one tag.
+你可以添加多个标签。
 
-## Filter by tag <a id="filter-by-tag"></a>
+## 按标签过滤 <a id="filter-by-tag"></a>
 
-When browsing the workflows on your instance, you can filter by tag.
+浏览实例上的工作流时，你可以按标签过滤。
 
-1. On the **Workflows** page, select **Filters**.
-2. Select **Tags**.
-3. Select the tag or tags you want to filter by. n8n lists the workflows with that tag.
+1. 在 **Workflows** 页面选择 **Filters**。
+2. 选择 **Tags**。
+3. 选择你要用来过滤的一个或多个标签。n8n 会列出带有该标签的工作流。
 
-## Manage tags <a id="manage-tags"></a>
+## 管理标签 <a id="manage-tags"></a>
 
-You can edit existing tags. Instance owners can delete tags.
+你可以编辑既有标签。实例所有者（owner）可以删除标签。
 
-1. Select **Manage tags**. This is available from **Filters** > **Tags** on the **Workflows** page, or in the **+ Add tag** modal in your workflow.
-2. Hover over the tag you want to change.
-3. Select **Edit** <img src="/img/ZGl0LnBuZw-edit.png" alt="Add node icon" data-size="line"> to rename it, or **Delete** <img src="/img/xldGUucG5n-delete.png" alt="Add node icon" data-size="line"> to delete it.
+1. 选择 **Manage tags**。入口在 **Workflows** 页面的 **Filters** > **Tags**，或工作流里的 **+ Add tag** 弹窗。
+2. 把鼠标悬停到想改动的标签上。
+3. 选择 **Edit** <img src="/img/ZGl0LnBuZw-edit.png" alt="添加节点图标" data-size="line"> 重命名，或 **Delete** <img src="/img/xldGUucG5n-delete.png" alt="添加节点图标" data-size="line"> 删除。
 
 :::caution
-**Global tags**
+**全局标签**
 
-Tags are global. If you edit or delete a tag, this affects all users of your n8n instance.
+标签是全局的。编辑或删除一个标签会影响你 n8n 实例上的所有用户。
 :::
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-* [Manage workflows](/build/manage-workflows/)
-* [Configure workflow settings](/build/manage-workflows/configure-workflow-settings/)
-* [Favorite items](/build/manage-workflows/favorite-items/): Pin workflows, folders, projects, and data tables for quick access.
-* [View change history](/build/manage-workflows/view-change-history/)
-* [Review workflows](/build/manage-workflows/workflow-reviews/)
-* [Export and import](/build/manage-workflows/export-and-import/)
-* [n8n packages](/build/manage-workflows/n8n-packages/)
-* [Share with others](/build/manage-workflows/share-with-others/)
+* [管理工作流](/build/manage-workflows/)
+* [配置工作流设置](/build/manage-workflows/configure-workflow-settings/)
+* [收藏条目](/build/manage-workflows/favorite-items/)：置顶工作流、文件夹、项目和数据表，便于快速访问。
+* [查看变更历史](/build/manage-workflows/view-change-history/)
+* [评审工作流](/build/manage-workflows/workflow-reviews/)
+* [导出与导入](/build/manage-workflows/export-and-import/)
+* [n8n 包](/build/manage-workflows/n8n-packages/)
+* [与他人共享](/build/manage-workflows/share-with-others/)
 

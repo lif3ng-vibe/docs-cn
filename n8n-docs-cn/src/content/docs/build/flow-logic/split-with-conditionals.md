@@ -1,35 +1,35 @@
 ---
-title: "Split with conditionals"
-description: "Split workflows into multiple paths using If and Switch"
+title: "用条件分流"
+description: "使用 If 和 Switch 把工作流分成多条路径"
 ---
 
 
-Split workflows into multiple paths using If and Switch
+使用 If 和 Switch 把工作流分成多条路径
 
-You add conditional logic to an n8n workflow with the **IF** or **Switch** node, which splits one branch into several, for example by whether an issue is urgent.
+你可以在 n8n 工作流中用 **IF** 或 **Switch** 节点添加条件逻辑，它会把一条分支拆成多条，例如根据问题是否紧急来分流。
 
-Splitting uses the [IF](/integrations/builtin/core-nodes/n8n-nodes-base-if/) or [Switch](/integrations/builtin/core-nodes/n8n-nodes-base-switch/) nodes. It turns a single-branch workflow into a multi-branch workflow. This is a key piece of n8n's [flow logic](/build/flow-logic/).
+分流使用 [IF](/integrations/builtin/core-nodes/n8n-nodes-base-if/) 或 [Switch](/integrations/builtin/core-nodes/n8n-nodes-base-switch/) 节点，把单分支工作流变成多分支工作流。这是 n8n [流程逻辑](/build/flow-logic/)的关键一环。
 
-Compare these workflows:
+对比这两个工作流：
 
-![Diagram comparing a linear bug-report workflow with one that branches by urgency and support plan](/img/bG93LnBuZw-single-multi-branch-workflow.png)
+![示意图：对比线性的问题报告工作流与按紧急程度和支持套餐分流的工作流](/img/bG93LnBuZw-single-multi-branch-workflow.png)
 
-The first workflow is linear: a user submits a bug and the workflow emails support. The second workflow starts the same way but splits depending on whether the user marked the issue urgent, then splits again by the user's support plan.
+第一个工作流是线性的：用户提交一个问题（bug），工作流给支持团队发邮件。第二个工作流的开头相同，但会根据用户是否将问题标记为紧急而分流，然后再按用户的支持套餐再次分流。
 
-This is the power of splitting and conditional nodes in n8n.
+这就是 n8n 中分流与条件节点的威力。
 
-Refer to the [IF](/integrations/builtin/core-nodes/n8n-nodes-base-if/) or [Switch](/integrations/builtin/core-nodes/n8n-nodes-base-switch/) documentation for usage details.
+具体用法请参阅 [IF](/integrations/builtin/core-nodes/n8n-nodes-base-if/) 或 [Switch](/integrations/builtin/core-nodes/n8n-nodes-base-switch/) 的文档。
 
-After splitting, you can [merge the branches back together](/build/flow-logic/merge-data/). The [execution order](/build/flow-logic/understand-execution-order/) of a multi-branch workflow depends on how you arrange the branches on the canvas.
+分流之后，你可以[把各分支重新合并](/build/flow-logic/merge-data/)。多分支工作流的[执行顺序](/build/flow-logic/understand-execution-order/)取决于你在画布上如何排布各分支。
 
-## Related resources
+## 相关资源
 
-* [Flow logic](/build/flow-logic/)
-* [Merge data](/build/flow-logic/merge-data/)
-* [Loop](/build/flow-logic/loop/)
-* [Wait](/build/flow-logic/wait/)
-* [Understand execution order](/build/flow-logic/understand-execution-order/)
-* [Break workflows into smaller parts](/build/flow-logic/break-workflows-into-smaller-parts/)
-* [Convert to sub-workflows](/build/flow-logic/convert-to-sub-workflows/)
-* [Handle errors gracefully](/build/flow-logic/handle-errors-gracefully/)
+* [流程逻辑](/build/flow-logic/)
+* [合并数据](/build/flow-logic/merge-data/)
+* [循环](/build/flow-logic/loop/)
+* [等待](/build/flow-logic/wait/)
+* [理解执行顺序](/build/flow-logic/understand-execution-order/)
+* [把工作流拆分成更小的部分](/build/flow-logic/break-workflows-into-smaller-parts/)
+* [转换为子工作流](/build/flow-logic/convert-to-sub-workflows/)
+* [优雅地处理错误](/build/flow-logic/handle-errors-gracefully/)
 

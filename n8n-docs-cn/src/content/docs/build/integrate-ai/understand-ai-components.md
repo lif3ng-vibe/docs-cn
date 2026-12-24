@@ -1,26 +1,26 @@
 ---
-title: "Understand AI components"
+title: "理解 AI 组件"
 ---
 
 
-Learn the core building blocks of AI workflows in n8n: chains, agents, memory, tools, and vector databases.
+了解 n8n 中 AI 工作流的核心构件：链、智能体、记忆、工具和向量数据库。
 
-## In this section
+## 本节内容
 
-* [What chains do](/build/integrate-ai/understand-ai-components/what-chains-do/): understand chains in the context of AI.
-* [What agents do](/build/integrate-ai/understand-ai-components/what-agents-do/): understand how n8n provides agents.
-* [How memory works](/build/integrate-ai/understand-ai-components/how-memory-works/): understand memory in the context of AI.
-* [How tools work](/build/integrate-ai/understand-ai-components/how-tools-work/): understand tools in the context of AI.
-* [Store and search data with vectors](/build/integrate-ai/understand-ai-components/store-and-search-data-with-vectors/): understand vector databases, embeddings, and retrievers.
-* [Retrieve relevant context](/build/integrate-ai/understand-ai-components/retrieve-relevant-context/): use Retrieval-Augmented Generation (RAG) to give models access to context-specific resources.
-* [Agents vs chains](/build/integrate-ai/understand-ai-components/agents-vs-chains/): a workflow example demonstrating key differences between agents and chains.
+* [链的作用](/build/integrate-ai/understand-ai-components/what-chains-do/)：在 AI 的语境下理解链。
+* [智能体的作用](/build/integrate-ai/understand-ai-components/what-agents-do/)：了解 n8n 如何提供智能体。
+* [记忆的工作原理](/build/integrate-ai/understand-ai-components/how-memory-works/)：在 AI 的语境下理解记忆。
+* [工具的工作原理](/build/integrate-ai/understand-ai-components/how-tools-work/)：在 AI 的语境下理解工具。
+* [用向量存储和检索数据](/build/integrate-ai/understand-ai-components/store-and-search-data-with-vectors/)：了解向量数据库、嵌入和检索器。
+* [检索相关上下文](/build/integrate-ai/understand-ai-components/retrieve-relevant-context/)：使用检索增强生成（RAG）让模型访问特定上下文的资源。
+* [智能体与链的对比](/build/integrate-ai/understand-ai-components/agents-vs-chains/)：用一个工作流示例演示智能体与链的关键差异。
 
-## Related resources
+## 相关资源
 
-* [Integrate AI](/build/integrate-ai/)
-* [MCP servers](/build/integrate-ai/mcp-servers/)
-* [Build custom MCP servers](/build/integrate-ai/build-custom-mcp-servers/)
-* [LangChain in n8n](/build/integrate-ai/langchain-in-n8n/)
-* [Test and improve AI workflows](/build/integrate-ai/test-and-improve-ai-workflows/)
-* [AI examples](/build/integrate-ai/ai-examples/)
+* [集成 AI](/build/integrate-ai/)
+* [MCP 服务器](/build/integrate-ai/mcp-servers/)
+* [构建自定义 MCP 服务器](/build/integrate-ai/build-custom-mcp-servers/)
+* [n8n 中的 LangChain](/build/integrate-ai/langchain-in-n8n/)
+* [测试并改进 AI 工作流](/build/integrate-ai/test-and-improve-ai-workflows/)
+* [AI 示例](/build/integrate-ai/ai-examples/)
 

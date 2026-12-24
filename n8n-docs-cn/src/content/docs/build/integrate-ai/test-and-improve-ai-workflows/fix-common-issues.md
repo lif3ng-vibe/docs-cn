@@ -1,63 +1,63 @@
 ---
-title: "Fix common issues"
-description: "Details of how to set up specific use cases and address common issues with workflow evaluations."
+title: "修复常见问题"
+description: "如何搭建特定用例并解决工作流评估的常见问题。"
 ---
 
 
-Details of how to set up specific use cases and address common issues with workflow evaluations.
+如何搭建特定用例并解决工作流评估的常见问题。
 
-## Combining multiple triggers <a id="combining-multiple-triggers"></a>
+## 组合多个触发器 <a id="combining-multiple-triggers"></a>
 
-If you have another trigger in the workflow already, you have two potential starting points: that trigger and the [evaluation trigger](/integrations/builtin/core-nodes/n8n-nodes-base-evaluationtrigger/). To make sure your workflow works as expected no matter which trigger executes, you will need to merge these branches together.
+如果工作流里已经有另一个触发器，你就会有两个潜在的起点：那个触发器和[评估触发器](/integrations/builtin/core-nodes/n8n-nodes-base-evaluationtrigger/)。要确保无论哪个触发器执行，工作流都按预期工作，你需要把这两条分支合并起来。
 
-<figure><img src="/img/NoZXMucG5n-merging-trigger-branches.png" alt=""><figcaption><p>Logic to merge two trigger branches together so that they have the same data format and can be referenced from a single node.</p></figcaption></figure>
+<figure><img src="/img/NoZXMucG5n-merging-trigger-branches.png" alt=""><figcaption><p>合并两条触发器分支的逻辑，使它们具有相同的数据格式，并能从单个节点引用。</p></figcaption></figure>
 
-To do so:
+具体做法：
 
-1. **Get the data format of the other trigger**:
-   * Execute the other trigger.
-   * Open it and navigate to the JSON view of its output pane.
-   * Click the **copy** button on the right.
-2. **Re-shape the evaluation trigger data to match**:
-   * Insert an [Edit Fields (Set) node](/integrations/builtin/core-nodes/n8n-nodes-base-set/) after the evaluation trigger and connect them together.
-   * Change its mode to **JSON**.
-   * Paste your data into the 'JSON' field, removing the `[` and `]` on the first and last lines.
-   * Switch the field type to **Expression**.
-   * Map in the data from the trigger by dragging it from the input pane.
-   * For strings, make sure to replace the entire value (including the quotes) and add `.toJsonString()` to the end of the expression.
-3. **Merge the branches using a 'No-op' node**: Insert a [No-op node](/integrations/builtin/core-nodes/n8n-nodes-base-noop/) and wire both the other trigger and the Set node up to it. The 'No-op' node just outputs whatever input it receives.
-4. **Reference the 'No-op' node outputs in the rest of the workflow**: Since both paths will flow through this node with the same format, you can be sure that your input data will always be there.
+1. **获取另一个触发器的数据格式**：
+   * 执行那个触发器。
+   * 打开它，进入其输出面板的 JSON 视图。
+   * 点击右侧的**复制**（copy）按钮。
+2. **把评估触发器的数据整形为相同格式**：
+   * 在评估触发器之后插入一个 [Edit Fields（Set）节点](/integrations/builtin/core-nodes/n8n-nodes-base-set/)，并把它们连接起来。
+   * 把它的模式改为 **JSON**。
+   * 把你的数据粘贴进"JSON"字段，去掉首尾两行的 `[` 和 `]`。
+   * 把字段类型切换为 **Expression**。
+   * 从输入面板把触发器数据拖进来完成映射。
+   * 对于字符串，务必替换整个值（包括引号），并在表达式末尾加上 `.toJsonString()`。
+3. **用"No-op"节点合并分支**：插入一个 [No-op 节点](/integrations/builtin/core-nodes/n8n-nodes-base-noop/)，把另一个触发器和 Set 节点都连到它上面。"No-op"节点只是原样输出它收到的输入。
+4. **在工作流的其余部分引用"No-op"节点的输出**：由于两条路径都会以相同格式经过这个节点，你可以确信输入数据始终存在。
 
-## Avoiding evaluation breaking the chat <a id="avoiding-evaluation-breaking-the-chat"></a>
+## 避免评估破坏聊天 <a id="avoiding-evaluation-breaking-the-chat"></a>
 
-n8n's internal chat reads the output data of the last executed node in the workflow. After adding an evaluation node with the ['set outputs' operation](/integrations/builtin/core-nodes/n8n-nodes-base-evaluation/#set-outputs), this data may not be in the expected format, or even contain the chat response.
+n8n 的内部聊天会读取工作流中最后执行的节点的输出数据。添加带["set outputs"操作](/integrations/builtin/core-nodes/n8n-nodes-base-evaluation/#set-outputs)的评估节点后，这份数据可能不符合预期格式，甚至不再包含聊天响应。
 
-![Agent node with a second output branch wired to a No-op node, positioned to execute last](/img/FuY2gucG5n-add-second-output-branch.png)
+![Agent 节点的第二个输出分支连接到一个 No-op 节点，位置安排使其最后执行](/img/FuY2gucG5n-add-second-output-branch.png)
 
-The solution is to add an extra branch coming out of your agent. [Lower branches execute later](/build/flow-logic/understand-execution-order/) in n8n, which means any node you attach to this branch will execute last. You can use a no-op node here since it only needs to pass the agent output through.
+解决办法是从你的智能体引出一条额外的分支。在 n8n 中[位置靠下的分支更晚执行](/build/flow-logic/understand-execution-order/)，也就是说挂到这条分支上的任何节点都会最后执行。这里可以用一个 no-op 节点，因为它只需要把智能体的输出传递下去。
 
-## Accessing tool data when calculating metrics <a id="accessing-tool-data-when-calculating-metrics"></a>
+## 计算指标时访问工具数据 <a id="accessing-tool-data-when-calculating-metrics"></a>
 
-Sometimes you need to know what happened in executed sub-nodes of an agent, for example to check whether it executed a tool. You can't reference these nodes directly with expressions, but you can enable the **Return intermediate steps** option in the agent. This will add an extra output field called `intermediateSteps` which you can use in later nodes:
+有时你需要知道智能体已执行的子节点中发生了什么，例如检查它是否执行了某个工具。你无法用表达式直接引用这些节点，但可以启用智能体中的 **Return intermediate steps** 选项。这会添加一个名为 `intermediateSteps` 的额外输出字段，供后续节点使用：
 
-![Enable return intermediate steps](/img/GVwcy5wbmc-enable-return-intermediate-steps.png)
+![启用返回中间步骤](/img/GVwcy5wbmc-enable-return-intermediate-steps.png)
 
-## Multiple evaluations in the same workflow <a id="multiple-evaluations-in-the-same-workflow"></a>
+## 同一工作流中的多个评估 <a id="multiple-evaluations-in-the-same-workflow"></a>
 
-You can only have one evaluation set up per workflow. In other words, you can only have one evaluation trigger per workflow.
+每个工作流只能设置一个评估。换句话说，每个工作流只能有一个评估触发器。
 
-Even so, you can still test different parts of your workflow with different evaluations by putting those parts in [sub-workflows](/build/flow-logic/break-workflows-into-smaller-parts/) and evaluating each sub-workflow.
+即便如此，你仍然可以用不同的评估测试工作流的不同部分：把这些部分放进[子工作流](/build/flow-logic/break-workflows-into-smaller-parts/)，再分别对每个子工作流进行评估。
 
-## Dealing with inconsistent results <a id="dealing-with-inconsistent-results"></a>
+## 处理不一致的结果 <a id="dealing-with-inconsistent-results"></a>
 
-Metrics can often have noise: they may be different across evaluation runs of the exact same workflow. This is because the workflow itself may return different results, or any LLM-based metrics might have natural variation in them.
+指标常常带有噪声：对同一个工作流多次运行评估，结果可能不同。这是因为工作流本身可能返回不同结果，或者任何基于 LLM 的指标天然存在波动。
 
-You can compensate for this by duplicating the rows of your dataset, so that each row appears more than once in the dataset. Since this means that each input will effectively be running multiple times, it will smooth out any variations.
+你可以通过复制数据集中的行来弥补，让每行在数据集中出现多次。这意味着每个输入实际上会运行多次，从而抹平各种波动。
 
-## Related resources
+## 相关资源
 
-* [Test and improve AI workflows](/build/integrate-ai/test-and-improve-ai-workflows/)
-* [Understand why to test](/build/integrate-ai/test-and-improve-ai-workflows/understand-why-to-test/)
-* [Run quick evaluations](/build/integrate-ai/test-and-improve-ai-workflows/run-quick-evaluations/)
-* [Use metrics to measure quality](/build/integrate-ai/test-and-improve-ai-workflows/use-metrics-to-measure-quality/)
+* [测试并改进 AI 工作流](/build/integrate-ai/test-and-improve-ai-workflows/)
+* [理解为什么要测试](/build/integrate-ai/test-and-improve-ai-workflows/understand-why-to-test/)
+* [运行快速评估](/build/integrate-ai/test-and-improve-ai-workflows/run-quick-evaluations/)
+* [用指标衡量质量](/build/integrate-ai/test-and-improve-ai-workflows/use-metrics-to-measure-quality/)
 

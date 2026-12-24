@@ -1,71 +1,71 @@
 ---
-title: "View change history"
-description: "View and restore previous versions of your workflow."
+title: "查看变更历史"
+description: "查看并恢复工作流的过往版本。"
 ---
 
 
-View and restore previous versions of your workflow.
+查看并恢复工作流的过往版本。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Full workflow history is available on:
+完整工作流历史在以下环境可用：
 
-* **n8n Cloud:** Enterprise
-* **Self-hosted:** Enterprise
+* **n8n Cloud**：Enterprise
+* **自托管**：Enterprise
   :::
 
-Versions from the last 24 hours are available for all users. Versions from the last five days are available on n8n Cloud Pro.
+过去 24 小时内的版本对所有用户可用。过去五天内的版本在 n8n Cloud Pro 上可用。
 
-Use workflow history to view and restore previous versions of your workflows.
+使用工作流历史查看并恢复工作流的过往版本。
 
-## Understand workflow history <a id="understand-workflow-history"></a>
+## 理解工作流历史 <a id="understand-workflow-history"></a>
 
-n8n creates a new version when you:
+以下情况会创建新版本：
 
-* Save your workflow.
-* Restore an old version. n8n saves the latest version before restoring.
-* Pull from a Git repository using [Source control](/administer/use-source-control-and-environments/). Note that n8n saves versions to the instance database, not to Git.
+* 保存工作流。
+* 恢复旧版本。n8n 会在恢复前保存最新版本。
+* 使用[源码管理](/administer/use-source-control-and-environments/)从 Git 仓库拉取。注意 n8n 把版本保存到实例数据库，而不是 Git。
 
-Changes to workflow settings do not create a new version.
+修改工作流设置不会创建新版本。
 
 :::note
-**Workflow history and execution history**
+**工作流历史与执行历史**
 
-Don't confuse workflow history with the [Workflow-level executions list](/build/understand-workflows/understand-executions/view-executions-for-a-single-workflow/).
+不要把工作流历史和[工作流级执行列表](/build/understand-workflows/understand-executions/view-executions-for-a-single-workflow/)混为一谈。
 
-Executions are workflow runs. With the executions list, you can see previous runs of the current version of the workflow. You can copy previous executions into the editor to [Debug and re-run past executions](/build/understand-workflows/understand-executions/debug-executions/) in your current workflow.
+执行是工作流的运行。通过执行列表，你可以看到工作流当前版本过去的运行情况。你可以把之前的执行复制进编辑器，在当前工作流中[调试并重跑历史执行](/build/understand-workflows/understand-executions/debug-executions/)。
 
-Workflow history is previous versions of the workflow: for example, a version with a different node, or different parameters set.
+工作流历史则是工作流的过往版本：例如一个节点不同的版本，或参数设置不同的版本。
 :::
 
-## View workflow history <a id="view-workflow-history"></a>
+## 查看工作流历史 <a id="view-workflow-history"></a>
 
-To view a workflow's history:
+查看工作流历史的方法：
 
-1. Open the workflow.
-2. Select **Workflow history** <img src="/img/b3J5LnBuZw-workflow-history.png" alt="Workflow history icon" data-size="line">. n8n opens a menu showing the saved workflow versions, and a canvas with a preview of the selected version.
+1. 打开工作流。
+2. 选择 **Workflow history** <img src="/img/b3J5LnBuZw-workflow-history.png" alt="工作流历史图标" data-size="line">。n8n 会打开一个菜单，列出已保存的工作流版本，并显示一个画布预览选中的版本。
 
-## Restore or copy previous versions <a id="restore-or-copy-previous-versions"></a>
+## 恢复或复制过往版本 <a id="restore-or-copy-previous-versions"></a>
 
-You can restore a previous workflow version, or make a copy of it:
+你可以恢复某个过往版本，也可以复制一份：
 
-1. On the version you want to restore or copy, select **Options** <img src="/img/ZW51LnBuZw-three-dot-options-menu.png" alt="Options icon" data-size="line">.
-2. Choose what you want to do:
-   * **Restore version**: replace your current workflow with the selected version.
-   * **Clone to new workflow**: create a new workflow based on the selected version.
-   * **Open version in new tab**: open a second tab displaying the selected version. Use this to compare versions.
-   * **Download**: download the version as JSON.
-   * **Name version**: give the version a name and description. n8n never prunes named versions automatically. Refer to [Naming versions](/build/understand-workflows/save-and-publish-workflows/#naming-versions) for more details. Named versions are available on n8n Cloud Pro and Enterprise, and self-hosted Business and Enterprise.
+1. 在想恢复或复制的版本上，选择 **Options** <img src="/img/ZW51LnBuZw-three-dot-options-menu.png" alt="Options 图标" data-size="line">。
+2. 选择你想做的事：
+   * **Restore version**：用选中的版本替换你当前的工作流。
+   * **Clone to new workflow**：基于选中的版本创建一个新工作流。
+   * **Open version in new tab**：在新标签页中打开显示选中的版本。可用于对比版本。
+   * **Download**：把该版本下载为 JSON。
+   * **Name version**：给版本命名并添加描述。n8n 永远不会自动清理已命名的版本。更多细节参见[命名版本](/build/understand-workflows/save-and-publish-workflows/#naming-versions)。已命名版本在 n8n Cloud Pro 和 Enterprise、自托管 Business 和 Enterprise 上可用。
 
-## Related resources
+## 相关资源
 
-* [Manage workflows](/build/manage-workflows/)
-* [Configure workflow settings](/build/manage-workflows/configure-workflow-settings/)
-* [Tag workflows](/build/manage-workflows/tag-workflows/)
-* [Favorite items](/build/manage-workflows/favorite-items/)
-* [Review workflows](/build/manage-workflows/workflow-reviews/)
-* [Export and import](/build/manage-workflows/export-and-import/)
-* [n8n packages](/build/manage-workflows/n8n-packages/)
-* [Share with others](/build/manage-workflows/share-with-others/)
+* [管理工作流](/build/manage-workflows/)
+* [配置工作流设置](/build/manage-workflows/configure-workflow-settings/)
+* [为工作流打标签](/build/manage-workflows/tag-workflows/)
+* [收藏条目](/build/manage-workflows/favorite-items/)
+* [评审工作流](/build/manage-workflows/workflow-reviews/)
+* [导出与导入](/build/manage-workflows/export-and-import/)
+* [n8n 包](/build/manage-workflows/n8n-packages/)
+* [与他人共享](/build/manage-workflows/share-with-others/)
 

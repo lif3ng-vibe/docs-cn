@@ -1,170 +1,170 @@
 ---
-title: "Review workflows"
-description: "Submit a workflow version for review before publishing, compare changes with a visual diff, discuss in activity comments, and approve or request changes."
+title: "评审工作流"
+description: "发布前提交工作流版本供评审，用可视化 diff 对比变更，在动态评论中讨论，然后批准或要求修改。"
 ---
 
 
-Submit a workflow version for review before publishing, compare changes with a visual diff, discuss in activity comments, and approve or request changes.
+发布前提交工作流版本供评审，用可视化 diff 对比变更，在动态评论中讨论，然后批准或要求修改。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Workflow reviews are available on:
+工作流评审在以下环境可用：
 
-* **n8n Cloud:** Enterprise
-* **Self-hosted:** Enterprise
+* **n8n Cloud**：Enterprise
+* **自托管**：Enterprise
 
-Workflow reviews are available from n8n 2.37.0. An instance admin must enable the feature in **Instance settings** > **Policies**.
+工作流评审自 n8n 2.37.0 起可用。必须由实例管理员在 **Instance settings** > **Policies** 中启用该功能。
 :::
 
 :::note
-**Preview status**
+**Preview 状态**
 
-Workflow reviews are in Preview and may change before general availability. Avoid relying on them in production workflows.
+工作流评审处于 Preview 阶段，在正式发布前可能变动。不要在生产工作流上依赖它。
 :::
 
-Workflow reviews let your team approve a specific [workflow version](/build/manage-workflows/view-change-history/) before it's published. From the **Publish** menu, choose **Submit for review** instead of publishing directly, and assign a reviewer. On approval, n8n publishes that version automatically.
+工作流评审让你的团队在工作流发布之前批准某个具体的[工作流版本](/build/manage-workflows/view-change-history/)。在 **Publish** 菜单里选择 **Submit for review** 而不是直接发布，并指定一位评审者。批准后，n8n 会自动发布该版本。
 
-Reviews are optional after you enable the feature, unless an admin requires them for the instance or the project (see [Require reviews](#require-reviews)). Where reviews are optional, you can still publish directly unless that workflow already has an open review.
+启用该功能后评审是可选的，除非管理员要求实例或项目必须评审（参见[要求评审](#要求评审)）。在评审可选的情况下，你仍然可以直接发布，除非该工作流已经有一个进行中的评审。
 
-n8n doesn't send email or other external notifications when you assign a reviewer or when a reviewer requests changes. Check **Inbox** in the left menu for requests that need your attention.
+指派评审者或评审者要求修改时，n8n 不会发送邮件或其他外部通知。请在左侧菜单的 **Inbox** 里查看需要你处理的事项。
 
-## How reviews work
+## 评审如何运作
 
-A review is tied to one saved version of a workflow, the *pinned version*. You can keep editing while a review is open. New saves create newer versions and don't change the pinned version until someone submits those changes to the review.
+一个评审绑定到工作流的某一个已保存版本，即*固定版本*（pinned version）。评审进行期间你可以继续编辑。新的保存会产生更新的版本，但在有人把这些修改提交到评审之前，不会改变固定版本。
 
-### What a review covers
+### 评审覆盖什么
 
-A review covers the contents of one workflow: its nodes and connections, as captured in the pinned saved version. The visual diff and the approval only apply to those contents.
+评审只覆盖一个工作流的内容：即固定保存版本中记录的节点和连线。可视化 diff 和批准也只作用于这些内容。
 
-A review doesn't cover the resources the workflow depends on. These aren't part of the diff, aren't gated by approval, and apply to the published workflow as soon as you change them, even while a review is open:
+评审不覆盖工作流依赖的资源。它们不属于 diff 的一部分，不受批准约束，而且一旦你改动就会立即作用于已发布的工作流，即使评审还在进行中：
 
-* **Workflow settings**, such as the timezone, error workflow, and execution order.
-* **Credentials** the workflow uses.
-* **Variables**.
-* **Data tables**.
-* **Sub-workflows** the workflow calls. Each sub-workflow is its own workflow with its own review, if any.
+* **工作流设置**，例如时区、错误工作流和执行顺序。
+* 工作流使用的**凭据**。
+* **变量**。
+* **数据表**。
+* 工作流调用的**子工作流**。每个子工作流都是独立的工作流，有自己的评审（如有）。
 
-### Review statuses
+### 评审状态
 
-* **Waiting for review**: the pinned version is waiting for a decision. n8n blocks publishing.
-* **Changes requested**: the reviewer asked for updates. n8n keeps publishing blocked until someone submits a newer version (the review returns to **Waiting for review**) and someone approves that version.
-* **Approved**: the reviewer or an admin approved. The review closes, publishing is unblocked. n8n publishes the pinned version as the **requester** (the user who submitted the workflow for review), so publish history and audit trails attribute the publish to them, not to the approving reviewer. In rare cases, n8n can't publish the version automatically: the review stays approved and closed. In these cases, publish the version yourself using the **Publish** button in the editor.
-* **Closed** (no approval): the requester, or anyone who can approve the review, can close it without approving (see [Close a review](#close-a-review)). n8n also closes a review without approving it when there's nothing left to review, for example if the workflow is deleted, archived, or moved out of the project. Those reviews appear under **Inbox** > **Closed**, and **Activity** shows why the review closed.
+* **Waiting for review**：固定版本等待决定。n8n 阻止发布。
+* **Changes requested**：评审者要求更新。在有人提交更新的版本（评审回到 **Waiting for review**）且该版本获得批准之前，n8n 一直阻止发布。
+* **Approved**：评审者或管理员已批准。评审关闭，发布解锁。n8n 会以**请求者**（提交工作流评审的用户）的身份发布固定版本，因此发布历史和审计记录会把这次发布归到请求者名下，而不是批准的评审者。少数情况下 n8n 无法自动发布该版本：评审保持已批准并关闭的状态。这种情况请用编辑器里的 **Publish** 按钮自行发布该版本。
+* **Closed**（未批准）：请求者或任何有权批准该评审的人可以在不批准的情况下关闭它（参见[关闭评审](#关闭评审)）。当已没有可评审的内容时（例如工作流被删除、归档或移出了项目），n8n 也会在不批准的情况下关闭评审。这些评审出现在 **Inbox** > **Closed** 下，**Activity** 会显示评审关闭的原因。
 
-### Publishing while a review is open
+### 评审进行中发布
 
-While a review is open (`Waiting for review` or `Changes requested`), n8n blocks publishing that workflow from the editor, the public API, and the n8n MCP server. You can still unpublish a workflow. That doesn't close the review or unblock publishing a new version.
+评审进行中（`Waiting for review` 或 `Changes requested`）时，n8n 会阻止从编辑器、公共 API 和 n8n MCP 服务器发布该工作流。你仍然可以取消发布一个工作流。这不会关闭评审，也不会解锁新版本的发布。
 
-A workflow can have only one open review at a time. While that review is open, choosing **Publish** or **Submit for review** again doesn't start a new review. Submit your newer saved version to the existing review instead (see [Submit later changes to an open review](#submit-later-changes-to-an-open-review)).
+一个工作流同一时间只能有一个进行中的评审。在该评审进行期间，再次选择 **Publish** 或 **Submit for review** 不会开启新的评审。请把更新后的已保存版本提交给现有评审（参见[向进行中的评审提交后续修改](#向进行中的评审提交后续修改)）。
 
-## Enable workflow reviews
+## 启用工作流评审
 
-Instance admins enable workflow reviews for the whole instance in **Instance settings** > **Policies**, under **Reviews**. Turn on **Enable publish reviews**.
+实例管理员在 **Instance settings** > **Policies** 的 **Reviews** 下为整个实例启用工作流评审。打开 **Enable publish reviews**。
 
-## Require reviews
+## 要求评审
 
-Workflow reviews are opt-in by default. Users choose whether to submit a workflow for review or publish it directly. Admins can make reviews mandatory on these levels:
+工作流评审默认由用户自行选择。用户可以决定把工作流提交评审还是直接发布。管理员可以在以下层级把评审设为强制：
 
-* The whole instance, in **Instance settings** > **Policies** > **Reviews**.
-* Selected team projects, set by an instance admin in **Instance settings** > **Policies** > **Reviews** > **View all**.
-* A single team project, set by a project admin in the project settings, under **Reviews**.
+* 整个实例：**Instance settings** > **Policies** > **Reviews**。
+* 选定的团队项目：由实例管理员在 **Instance settings** > **Policies** > **Reviews** > **View all** 中设置。
+* 单个团队项目：由项目管理员在项目设置的 **Reviews** 下设置。
 
-A lower level always respects a requirement from a higher level. For example, if the instance requires reviews, project admins can't change the project setting. A lower level can only add a requirement where no higher level sets one.
+低层级始终服从高层级的要求。例如实例要求评审时，项目管理员无法更改项目设置。低层级只能在高层级未设置要求的地方追加要求。
 
-If no admin requires reviews, you can turn on **Review required** for a workflow to always submit it for review instead of publishing directly. This setting only applies to you (see [Review required preference](#review-required-preference)).
+如果没有管理员强制评审，你可以为某个工作流打开 **Review required**，让它总是提交评审而不是直接发布。这项设置只对你自己生效（参见 [Review required 偏好设置](#review-required-偏好设置)）。
 
-When reviews are mandatory:
+评审为强制时：
 
-* The editor offers **Submit for review** instead of **Publish**. **Review required** shows on and locked, with the level that sets it.
-* n8n rejects a publish of any version that isn't live and has no approved review. This applies to the editor, the public API, and the n8n MCP server, for every user, including admins. Instance admins and project admins can approve their own reviews.
-* You can publish a version that has an approved review, for example to roll back to it.
-* You can unpublish without a review.
+* 编辑器提供 **Submit for review** 而不是 **Publish**。**Review required** 显示为已开启并锁定，同时显示设置它的层级。
+* n8n 会拒绝发布任何未上线且没有获批评审的版本。这适用于编辑器、公共 API 和 n8n MCP 服务器，对所有用户生效，包括管理员。实例管理员和项目管理员可以批准自己发起的评审。
+* 你可以发布已有获批评审的版本，例如回滚到该版本。
+* 无需评审即可取消发布。
 
-Personal spaces never require reviews.
+个人空间从不要求评审。
 
-Changing a requirement doesn't close open reviews or unpublish workflows. Open reviews still block publishing.
+更改要求不会关闭进行中的评审，也不会取消发布工作流。进行中的评审仍会阻止发布。
 
-For more about instance security policies, refer to [Manage security policies](/deploy/host-n8n/configure-n8n/security/manage-security-policies/).
+实例安全策略的更多信息请参阅[管理安全策略](/deploy/host-n8n/configure-n8n/security/manage-security-policies/)。
 
-## Submit or update a review
+## 提交或更新评审
 
-A *version* is the snapshot of the workflow being reviewed and published. The *review* is the request and discussion around that version. You name each one separately, so the submit flow asks for both.
+*版本*（version）是被评审和发布的那个工作流快照。*评审*（review）是围绕该版本的请求和讨论。两者分别命名，所以提交流程会要求你填写两者。
 
-1. Open the workflow and select **Publish** (or press `Shift`+`P`).
-2. Choose **Submit for review** instead of publishing directly.
-3. On the first step, enter a **Version name** for the snapshot (required). Optionally describe the version changes.
-4. On the next step, enter a **Review title** and assign a **Reviewer** (both required). Optionally add a **Review description**.
-5. Select **Submit**.
+1. 打开工作流并选择 **Publish**（或按 `Shift`+`P`）。
+2. 选择 **Submit for review** 而不是直接发布。
+3. 在第一步，为快照输入一个 **Version name**（必填）。也可以描述版本变更。
+4. 在下一步，输入 **Review title** 并指定 **Reviewer**（均为必填）。也可以添加 **Review description**。
+5. 选择 **Submit**。
 
-The reviewer needs `workflow:read` on that workflow. They don't need `workflow:publish`.
+评审者需要对该工作流的 `workflow:read` 权限。他们不需要 `workflow:publish`。
 
-n8n creates a review for the current saved version. Open it from **Inbox** in the left menu.
+n8n 会为当前已保存版本创建一个评审。从左侧菜单的 **Inbox** 打开它。
 
-### Submit later changes to an open review
+### 向进行中的评审提交后续修改
 
-1. Open the workflow.
-2. Select **Submit changes** from the review status in the editor header.
-3. Enter a **Version name** for the newer version (required). Optionally describe the version changes.
-4. Optionally update the **Review description**, then select **Submit**.
+1. 打开工作流。
+2. 在编辑器头部的评审状态中选择 **Submit changes**。
+3. 为更新的版本输入 **Version name**（必填）。也可以描述版本变更。
+4. 也可以更新 **Review description**，然后选择 **Submit**。
 
-n8n updates the open review to that newer version. If the review was in **Changes requested**, it returns to **Waiting for review**.
+n8n 会把进行中的评审更新到那个更新的版本。如果评审原本处于 **Changes requested**，它会回到 **Waiting for review**。
 
-### Review required preference
+### Review required 偏好设置
 
-In the **Publish** menu, you can turn on **Review required** for the current workflow. When it's on, choosing **Publish** opens the submit-for-review modal for you instead of publishing directly.
+在 **Publish** 菜单中，你可以为当前工作流打开 **Review required**。开启后，选择 **Publish** 时为你打开的是提交评审弹窗，而不是直接发布。
 
-Your browser stores this preference for that workflow. It isn't saved on the workflow itself, so it has no effect on other users. An open review still blocks publishing for everyone until that review closes.
+这个偏好由你的浏览器按工作流存储。它不保存在工作流本身上，因此对其他用户没有影响。评审进行期间，发布对所有人仍然被阻止，直到评审关闭。
 
-If the instance or the project requires reviews, **Review required** shows on and you can't turn it off.
+如果实例或项目要求评审，**Review required** 显示为已开启且无法关闭。
 
-## Review a submission
+## 审阅提交内容
 
-A review detail has two tabs:
+评审详情有两个标签页：
 
-* **Activity**: description, activity feed, and comments. Comments stay visible after the review closes. Comments aren't anchored to a specific node in this release.
-* **Changes**: a visual workflow diff between the currently **Published** version and the version **In review**. The diff works like [workflow diffs for source control](/administer/use-source-control-and-environments/compare-versions/).
+* **Activity**：描述、动态流和评论。评论在评审关闭后仍然可见。本版本中评论不能锚定到具体节点。
+* **Changes**：当前 **Published** 版本与 **In review** 版本之间的可视化工作流 diff。diff 的用法与[源码管理的工作流 diff](/administer/use-source-control-and-environments/compare-versions/)相同。
 
-People who can open the review can comment on **Activity** without deciding. To decide, the assigned reviewer, or a project admin or instance admin, can choose:
+能打开评审的人可以在 **Activity** 中评论而不做决定。要做决定，由被指派的评审者、项目管理员或实例管理员选择：
 
-* **Approve**: closes the review and publishes the pinned version as the requester.
-* **Request changes**: keeps the review open so editors can update the workflow and resubmit.
+* **Approve**：关闭评审，并以请求者身份发布固定版本。
+* **Request changes**：保持评审开放，让编辑者可以更新工作流并重新提交。
 
-### Close a review
+### 关闭评审
 
-To end a review without approving it, open the review and select **Close review**. The requester, the assigned reviewer, and project or instance admins can close a review.
+要在不批准的情况下结束评审，打开评审并选择 **Close review**。请求者、被指派的评审者以及项目管理员或实例管理员都可以关闭评审。
 
-Closing doesn't publish the workflow or change what's published, and you can't undo it. **Activity** shows who closed the review.
+关闭不会发布工作流，也不会改变已发布的内容，而且无法撤销。**Activity** 会显示是谁关闭了评审。
 
-## Permissions
+## 权限
 
-| Action                                                  | Who can do it                                                                                                               |
+| 操作                                                    | 谁可以执行                                                                                                               |
 | ------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| Enable or disable workflow reviews for the instance     | Instance admins with access to **Instance settings** > **Policies**                                                         |
-| Require reviews for the instance or for single projects | Instance admins with access to **Instance settings** > **Policies**                                                         |
-| Require reviews for a project                           | Project admins                                                                                                              |
-| Submit a workflow for review                            | Users with `workflow:publish` on that workflow                                                                              |
-| Update an open review with a newer version              | Users with `workflow:publish` on that workflow                                                                              |
-| See that a review is in progress                        | Users who can open the workflow, including viewers and editors. They can't open review details unless they're listed below. |
-| Open review details and appear in **Inbox**             | The requester, authors on the review, the assigned reviewer, and project or instance admins. Admins see all reviews.        |
-| Appear as a reviewer                                    | Users with at least `workflow:read` on that workflow                                                                        |
-| Approve or request changes                              | The assigned reviewer, or a project admin or instance admin. Authors can't decide unless they also have one of those roles. |
-| Close a review without approving                        | The requester, the assigned reviewer, or a project admin or instance admin                                                  |
+| 为实例启用或禁用工作流评审     | 有权访问 **Instance settings** > **Policies** 的实例管理员                                                         |
+| 要求实例或单个项目必须评审 | 有权访问 **Instance settings** > **Policies** 的实例管理员                                                         |
+| 要求某个项目必须评审                           | 项目管理员                                                                                                              |
+| 把工作流提交评审                            | 对该工作流拥有 `workflow:publish` 的用户                                                                              |
+| 用更新的版本更新进行中的评审              | 对该工作流拥有 `workflow:publish` 的用户                                                                              |
+| 知道某个评审正在进行                        | 能打开该工作流的用户，包括查看者和编辑者。除非同时出现在下方列表中，否则他们无法打开评审详情。 |
+| 打开评审详情并出现在 **Inbox** 中             | 请求者、评审上的作者（authors）、被指派的评审者，以及项目管理员或实例管理员。管理员能看到所有评审。        |
+| 成为可选择的评审者                                    | 对该工作流至少拥有 `workflow:read` 的用户                                                                        |
+| 批准或要求修改                              | 被指派的评审者，或项目管理员或实例管理员。作者除非同时拥有其中一种角色，否则不能做决定。 |
+| 不批准而关闭评审                        | 请求者、被指派的评审者，或项目管理员或实例管理员                                                  |
 
-The **requester** is the user who submitted the workflow for review. **Authors** are the requester and anyone who later submitted a newer version to the same open review.
+**请求者**（requester）是把工作流提交评审的用户。**作者**（authors）指请求者以及后来向同一个开放评审提交了更新版本的任何人。
 
-## Related resources
+## 相关资源
 
-* [Manage workflows](/build/manage-workflows/)
-* [Configure workflow settings](/build/manage-workflows/configure-workflow-settings/)
-* [Tag workflows](/build/manage-workflows/tag-workflows/)
-* [Favorite items](/build/manage-workflows/favorite-items/)
-* [View change history](/build/manage-workflows/view-change-history/)
-* [Export and import](/build/manage-workflows/export-and-import/)
-* [n8n packages](/build/manage-workflows/n8n-packages/)
-* [Share with others](/build/manage-workflows/share-with-others/)
-* [Save and publish workflows](/build/understand-workflows/save-and-publish-workflows/)
-* [Compare changes with workflow diffs](/administer/use-source-control-and-environments/compare-versions/)
-* [Manage security policies](/deploy/host-n8n/configure-n8n/security/manage-security-policies/)
-* [Understand project roles](/administer/manage-users-and-access/set-permissions-and-roles-rbac/understand-project-roles/)
+* [管理工作流](/build/manage-workflows/)
+* [配置工作流设置](/build/manage-workflows/configure-workflow-settings/)
+* [为工作流打标签](/build/manage-workflows/tag-workflows/)
+* [收藏条目](/build/manage-workflows/favorite-items/)
+* [查看变更历史](/build/manage-workflows/view-change-history/)
+* [导出与导入](/build/manage-workflows/export-and-import/)
+* [n8n 包](/build/manage-workflows/n8n-packages/)
+* [与他人共享](/build/manage-workflows/share-with-others/)
+* [保存与发布工作流](/build/understand-workflows/save-and-publish-workflows/)
+* [用工作流 diff 对比变更](/administer/use-source-control-and-environments/compare-versions/)
+* [管理安全策略](/deploy/host-n8n/configure-n8n/security/manage-security-policies/)
+* [理解项目角色](/administer/manage-users-and-access/set-permissions-and-roles-rbac/understand-project-roles/)
 

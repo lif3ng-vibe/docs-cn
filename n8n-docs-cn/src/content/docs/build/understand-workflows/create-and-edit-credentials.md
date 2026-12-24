@@ -1,72 +1,72 @@
 ---
-title: "Create and edit credentials"
-description: "Creating and editing credentials."
+title: "创建与编辑凭据"
+description: "创建和编辑凭据。"
 ---
 
 
-Creating and editing credentials.
+创建和编辑凭据。
 
-Credentials are securely stored authentication information used to connect n8n workflows to external services such as APIs, or databases.
-
-:::note
-On n8n Cloud, supported AI models and services don't need a credential at all: select **Use Gateway credits** on the node to run it with [Gateway credits](/build/understand-workflows/use-gateway-credits/) instead of your own API key.
-:::
-
-## Create a credential <a id="create-a-credential"></a>
-
-1. Select the <img src="/img/dG9uLnBuZw-universal-resource-button.png" alt="universal create resource icon" data-size="line"> **Create** button in the upper-left corner of the side menu. Select credential.
-2. If your n8n instance supports projects[^1], you'll also need to choose whether to create the credential inside your personal space or a specific project you have access to. If you're using the community version, you'll create the credential inside your personal space.
-3. Select the app or service you wish to connect to.
-
-Or:
-
-1. Using the <img src="/img/dG9uLnBuZw-universal-resource-button.png" alt="universal create resource icon" data-size="line"> **Create** button in the upper-right corner from either the **Overview** page or a specific project. Select Credential.
-2. If you're doing this from the **Overview** page, you'll create the credential inside your personal space. If you're doing this from inside a project, you'll create the credential inside that specific project.
-3. Select the app or service you wish to connect to.
-
-You can also create new credential in the credential drop down when editing a node on the workflow editor.
-
-Once in the credential modal, enter the details required by your service. Refer to your service's page in the [credentials library](/integrations/builtin/credentials/) for guidance.
-
-When you save a credential, n8n tests it to confirm it works.
+凭据（credential）是安全存放的身份验证信息，用于把 n8n 工作流连接到 API 或数据库等外部服务。
 
 :::note
-**Credentials naming**
-
-n8n names new credentials "*node name* account" by default. You can rename the credentials by clicking on the name, similarly to renaming nodes. It's good practice to give them names that identify the app or service, type, and purpose of the credential. A naming convention makes it easier to keep track of and identify your credentials.
+在 n8n Cloud 上，受支持的 AI 模型和服务根本不需要凭据：在节点上选择 **Use Gateway credits**，即可用[网关额度](/build/understand-workflows/use-gateway-credits/)运行，而不必使用你自己的 API key。
 :::
 
-## Choose a credential type <a id="choose-a-credential-type"></a>
+## 创建凭据 <a id="create-a-credential"></a>
 
-When you create or edit an OAuth credential, you choose a **Credential type**:
+1. 选择侧边菜单左上角的 <img src="/img/dG9uLnBuZw-universal-resource-button.png" alt="通用创建资源图标" data-size="line"> **Create** 按钮。然后选择凭据。
+2. 如果你的 n8n 实例支持项目[^1]，你还需要选择在个人空间还是你有权访问的某个项目中创建凭据。如果你用的是社区版，凭据会创建在个人空间里。
+3. 选择你想连接的应用或服务。
 
-* **Fixed credential**: the same credential is used regardless of who runs the workflow. This is the default credential behaviour.
-* **End-user credential**: each user's credential is used at runtime, and can only be seen and used by that user.
+另一种方式：
 
-End-user credentials let a workflow run with the credentials of the person who triggers it, and keep each user's data private to them. The choice between **Fixed credential** and **End-user credential** types appears for OAuth credentials on n8n Cloud Enterprise and self-hosted Enterprise. To learn how to set them up, see [End-user credentials](/administer/manage-credentials/end-user-credentials/).
+1. 在 **Overview** 页面或某个具体项目中，选择右上角的 <img src="/img/dG9uLnBuZw-universal-resource-button.png" alt="通用创建资源图标" data-size="line"> **Create** 按钮。然后选择 Credential。
+2. 如果你是在 **Overview** 页面操作，凭据会创建在你的个人空间里。如果你是在某个项目内操作，凭据会创建在那个项目里。
+3. 选择你想连接的应用或服务。
 
-## Allowed HTTP request domains <a id="allowed-http-request-domains"></a>
+你也可以在工作流编辑器中编辑节点时，从凭据下拉框里创建新凭据。
 
-The **Allowed HTTP Request Domains** field appears on many n8n credentials for web-based APIs and services. It controls which domains the credential is permitted to be used against when the credential is selected in an **HTTP Request** node. It has no effect when the credential is used in its own dedicated node.
+进入凭据弹窗后，填写你的服务所要求的详情。操作指引参见[凭据库](/integrations/builtin/credentials/)中该服务的页面。
 
-The field has three options:
+保存凭据时，n8n 会测试它以确认可用。
 
-* **All**: The credential can be used against any URL.
-* **Specific Domains**: Restrict to specific domains (provide a comma-separated list like `httpbin.org, api.github.com`)
-* **None**: The credential is blocked entirely from use in the **HTTP Request** node.
+:::note
+**凭据命名**
 
-This field prevents credential misuse, for example sending the credential to URLs outside the intended domain.
+n8n 默认把新凭据命名为“*节点名称* account”。你可以点击名称重命名，与重命名节点的方式相同。建议用能识别应用或服务、类型和用途的名称来命名凭据。统一的命名规范让凭据更容易追踪和识别。
+:::
 
-## Expressions in credentials <a id="expressions-in-credentials"></a>
+## 选择凭据类型 <a id="choose-a-credential-type"></a>
 
-You can use expressions[^2] to set credentials dynamically as your workflow runs:
+创建或编辑 OAuth 凭据时，你要选择一种**凭据类型**（Credential type）：
 
-1. In your workflow, find the data path containing the credential. This varies depending on the exact parameter names in your data. Make sure that the data containing the credential is available in the workflow when you get to the node that needs it.
-2. When creating your credential, hover over the field where you want to use an expression.
-3. Toggle **Expression** on.
-4. Enter your expression.
+* **固定凭据（Fixed credential）**：无论谁运行工作流，都使用同一个凭据。这是默认的凭据行为。
+* **终端用户凭据（End-user credential）**：运行时使用每个用户自己的凭据，且只有该用户能查看和使用。
 
-### Example workflow <a id="example-workflow"></a>
+终端用户凭据让工作流以触发者的凭据运行，并把每个用户的数据仅保留给其本人。**固定凭据**与**终端用户凭据**之间的选择项只出现在 n8n Cloud Enterprise 和自托管 Enterprise 的 OAuth 凭据上。如何配置请参见[终端用户凭据](/administer/manage-credentials/end-user-credentials/)。
+
+## 允许的 HTTP 请求域名 <a id="allowed-http-request-domains"></a>
+
+许多面向 Web 的 API 和服务的 n8n 凭据上都有 **Allowed HTTP Request Domains** 字段。它控制在 **HTTP Request** 节点中选择该凭据时，允许对哪些域名使用它。当凭据被用于它自己的专用节点时，此字段不起作用。
+
+该字段有三个选项：
+
+* **All**：凭据可对任何 URL 使用。
+* **Specific Domains**：限制为特定域名（提供逗号分隔的列表，如 `httpbin.org, api.github.com`）
+* **None**：完全禁止在 **HTTP Request** 节点中使用该凭据。
+
+这个字段可以防止凭据被滥用，例如把凭据发送到预期域名之外的 URL。
+
+## 凭据中的表达式 <a id="expressions-in-credentials"></a>
+
+你可以使用表达式[^2]在工作流运行时动态设置凭据：
+
+1. 在工作流中找到包含凭据的数据路径。具体取决于你数据里的参数名。请确保在你到达需要它的节点时，包含凭据的数据在工作流中可用。
+2. 创建凭据时，把鼠标悬停在你想使用表达式的字段上。
+3. 打开 **Expression** 开关。
+4. 输入你的表达式。
+
+### 示例工作流 <a id="example-workflow"></a>
 
 **可导入的工作流模板**：[在 n8n 模板库查看](https://raw.githubusercontent.com/n8n-io/n8n-docs/refs/heads/main/docs/_workflows/credentials/dynamic_credentials_using_expressions.json)，或复制下方 JSON 后在 n8n 画布粘贴导入：
 
@@ -222,31 +222,31 @@ You can use expressions[^2] to set credentials dynamically as your workflow runs
 ```
 
 
-#### Using the example <a id="using-the-example"></a>
+#### 使用示例 <a id="using-the-example"></a>
 
-To load the template into your n8n instance:
+把模板加载进你的 n8n 实例：
 
-1. Download the workflow JSON file.
-2. Open a new workflow in your n8n instance.
-3. Copy in the JSON, or select **Workflow menu** <img src="/img/50YWwucG5n-three-dots-horizontal.png" alt="Workflow menu icon" data-size="line"> > **Import JSON**.
+1. 下载工作流 JSON 文件。
+2. 在你的 n8n 实例中新建一个工作流。
+3. 粘贴 JSON 内容，或选择 **Workflow menu** <img src="/img/50YWwucG5n-three-dots-horizontal.png" alt="工作流菜单图标" data-size="line"> > **Import JSON**。
 
-The example workflows use Sticky Notes to guide you:
+示例工作流用便签来引导你：
 
-* Yellow: notes and information.
-* Green: instructions to run the workflow.
-* Orange: you need to change something to make the workflow work.
-* Blue: draws attention to a key feature of the example.
+* 黄色：说明与信息。
+* 绿色：运行工作流的操作指引。
+* 橙色：你需要改动某些内容工作流才能正常运行。
+* 蓝色：提醒你注意示例的关键特性。
 
-## Related resources
+## 相关资源
 
-* [Understand workflows](/build/understand-workflows/)
-* [Create and run workflows](/build/understand-workflows/create-and-run-workflows/)
-* [Save and publish workflows](/build/understand-workflows/save-and-publish-workflows/)
-* [Use Gateway credits](/build/understand-workflows/use-gateway-credits/)
-* [Workflow components](/build/understand-workflows/workflow-components/)
-* [Understand executions](/build/understand-workflows/understand-executions/)
+* [理解工作流](/build/understand-workflows/)
+* [创建并运行工作流](/build/understand-workflows/create-and-run-workflows/)
+* [保存与发布工作流](/build/understand-workflows/save-and-publish-workflows/)
+* [使用网关额度](/build/understand-workflows/use-gateway-credits/)
+* [工作流组件](/build/understand-workflows/workflow-components/)
+* [理解执行](/build/understand-workflows/understand-executions/)
 
-[^1]: n8n projects allow you to separate workflows, variables, and credentials into separate groups for easier management. Projects make it easier for teams to collaborate by sharing and compartmentalizing related resources.
+[^1]: n8n 项目让你可以把工作流、变量和凭据拆分到不同的组里，方便管理。项目通过共享和隔离相关资源，让团队协作更轻松。
 
-[^2]: In n8n, expressions allow you to populate node parameters dynamically by executing JavaScript code. Instead of providing a static value, you can use the n8n expression syntax to define the value using data from previous nodes, other workflows, or your n8n environment.
+[^2]: 在 n8n 中，表达式让你可以通过执行 JavaScript 代码来动态填充节点参数。你不必提供静态值，而是可以用 n8n 表达式语法，基于来自先前节点、其他工作流或 n8n 环境的数据来定义值。
 

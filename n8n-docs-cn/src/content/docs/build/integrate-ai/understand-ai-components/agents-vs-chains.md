@@ -1,14 +1,14 @@
 ---
-title: "Agents vs chains"
-description: "A workflow example that demonstrates key differences between agents and chains."
+title: "智能体与链的对比"
+description: "一个演示智能体与链之间关键差异的工作流示例。"
 ---
 
 
-A workflow example that demonstrates key differences between agents and chains.
+一个演示智能体与链之间关键差异的工作流示例。
 
-An n8n AI agent decides which tools to call and can use memory, while a chain runs a sequence of LLM calls without tools or memory.
+n8n 的 AI 智能体可以决定调用哪些工具，并能使用记忆；而链只是按顺序执行一系列 LLM 调用，既没有工具也没有记忆。
 
-In this workflow you can choose whether your chat query goes to an agent[^1] or chain[^2]. It shows some of the ways that agents are more powerful than chains.
+在这个工作流中，你可以选择聊天查询发给智能体[^1]还是链[^2]。它展示了智能体比链更强大的若干方面。
 
 **可导入的工作流模板**：[在 n8n 模板库查看](https://raw.githubusercontent.com/n8n-io/n8n-docs/refs/heads/main/docs/_workflows/advanced-ai/examples/agents_vs_chains.json)，或复制下方 JSON 后在 n8n 画布粘贴导入：
 
@@ -375,45 +375,45 @@ In this workflow you can choose whether your chat query goes to an agent[^1] or 
 ```
 
 
-## Key features <a id="key-features"></a>
+## 关键特性 <a id="key-features"></a>
 
-This workflow uses:
+该工作流使用了：
 
-* [Chat Trigger](/integrations/builtin/core-nodes/n8n-nodes-langchain-chattrigger/): start your workflow and respond to user chat interactions. The node provides a customizable chat interface.
-* [Switch node](/integrations/builtin/core-nodes/n8n-nodes-base-switch/): directs your query to either the agent or chain, depending on which you specify in your query. If you say "agent" it sends it to the agent. If you say "chain" it sends it to the chain.
-* [Agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/): the Agent node interacts with other components of the workflow and makes decisions about what tools[^3] to use.
-* [Basic LLM Chain](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-chainllm/): the Basic LLM Chain node supports chatting with a connected LLM, but doesn't support memory[^4] or tools.
+* [Chat Trigger](/integrations/builtin/core-nodes/n8n-nodes-langchain-chattrigger/)：启动工作流并响应用户的聊天交互。该节点提供了一个可自定义的聊天界面。
+* [Switch 节点](/integrations/builtin/core-nodes/n8n-nodes-base-switch/)：根据你在查询中指定的对象，把查询导向智能体或链。如果你说了"agent"，它就发给智能体；如果你说了"chain"，它就发给链。
+* [Agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/)：Agent 节点与工作流中的其他组件交互，并决定使用哪些工具[^3]。
+* [Basic LLM Chain](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-chainllm/)：Basic LLM Chain 节点支持与所连接的 LLM 聊天，但不支持记忆[^4]和工具。
 
-## Using the example <a id="using-the-example"></a>
+## 使用该示例 <a id="using-the-example"></a>
 
-To load the template into your n8n instance:
+把模板加载到你的 n8n 实例中：
 
-1. Download the workflow JSON file.
-2. Open a new workflow in your n8n instance.
-3. Copy in the JSON, or select **Workflow menu** <img src="/img/50YWwucG5n-three-dots-horizontal.png" alt="Workflow menu icon" data-size="line"> > **Import JSON**.
+1. 下载工作流 JSON 文件。
+2. 在你的 n8n 实例中打开一个新工作流。
+3. 粘贴 JSON，或点击**工作流菜单**（Workflow menu） <img src="/img/50YWwucG5n-three-dots-horizontal.png" alt="工作流菜单图标" data-size="line"> > **导入 JSON**（Import JSON）。
 
-The example workflows use Sticky Notes to guide you:
+示例工作流用便签（sticky note）为你提供指引：
 
-* Yellow: notes and information.
-* Green: instructions to run the workflow.
-* Orange: you need to change something to make the workflow work.
-* Blue: draws attention to a key feature of the example.
+* 黄色：备注与信息。
+* 绿色：运行工作流的操作说明。
+* 橙色：你需要改动某些内容才能让工作流跑起来。
+* 蓝色：提示该示例的一个关键特性。
 
-## Related resources
+## 相关资源
 
-* [Understand AI components](/build/integrate-ai/understand-ai-components/)
-* [What chains do](/build/integrate-ai/understand-ai-components/what-chains-do/)
-* [What agents do](/build/integrate-ai/understand-ai-components/what-agents-do/)
-* [How memory works](/build/integrate-ai/understand-ai-components/how-memory-works/)
-* [How tools work](/build/integrate-ai/understand-ai-components/how-tools-work/)
-* [Store and search data with vectors](/build/integrate-ai/understand-ai-components/store-and-search-data-with-vectors/)
-* [Retrieve relevant context](/build/integrate-ai/understand-ai-components/retrieve-relevant-context/)
+* [理解 AI 组件](/build/integrate-ai/understand-ai-components/)
+* [链的作用](/build/integrate-ai/understand-ai-components/what-chains-do/)
+* [智能体的作用](/build/integrate-ai/understand-ai-components/what-agents-do/)
+* [记忆的工作原理](/build/integrate-ai/understand-ai-components/how-memory-works/)
+* [工具的工作原理](/build/integrate-ai/understand-ai-components/how-tools-work/)
+* [用向量存储和检索数据](/build/integrate-ai/understand-ai-components/store-and-search-data-with-vectors/)
+* [检索相关上下文](/build/integrate-ai/understand-ai-components/retrieve-relevant-context/)
 
-[^1]: AI agents are artificial intelligence systems capable of responding to requests, making decisions, and performing real-world tasks for users. They use large language models (LLMs) to interpret user input and make decisions about how to best process requests using the information and resources they have available.
+[^1]: AI 智能体（AI agent）是能够响应请求、做出决策并替用户完成真实任务的人工智能系统。它们使用大语言模型（LLM）来理解用户输入，并利用手头可用的信息和资源决定如何最优地处理请求。
 
-[^2]: AI chains allow you to interact with large language models (LLMs) and other resources in sequences of calls to components. AI chains in n8n don't use persistent memory, so you can't use them to reference previous context (use AI agents for this).
+[^2]: AI 链（chain）让你以一系列组件调用与 LLM 及其他资源交互。n8n 中的 AI 链不使用持久化记忆，因此无法引用先前的上下文（这种需求请用 AI 智能体）。
 
-[^3]: In an AI context, a tool is an add-on resource that the AI can refer to for specific information or functionality when responding to a request. The AI model can use a tool to interact with external systems or complete specific, focused tasks.
+[^3]: 在 AI 语境中，工具（tool）是 AI 在响应请求时可以调用的附加资源，用于获取特定信息或功能。AI 模型可以借助工具与外部系统交互，或完成特定且聚焦的任务。
 
-[^4]: In an AI context, memory allows AI tools to persist message context across interactions. This allows you to have a continuing conversations with AI agents, for example, without submitting ongoing context with each message. In n8n, AI agent nodes can use memory, but AI chains can't.
+[^4]: 在 AI 语境中，记忆（memory）让 AI 工具在多次交互之间保留消息上下文。这样一来，例如你可以与 AI 智能体持续对话，而不必在每条消息里都重复之前的上下文。在 n8n 中，AI 智能体节点可以使用记忆，AI 链则不行。
 

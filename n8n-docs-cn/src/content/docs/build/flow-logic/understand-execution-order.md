@@ -1,30 +1,30 @@
 ---
-title: "Understand execution order"
-description: "How n8n decides the node execution order in multi-branch workflows."
+title: "理解执行顺序"
+description: "在多分支工作流中，n8n 如何决定节点的执行顺序。"
 ---
 
 
-How n8n decides the node execution order in multi-branch workflows.
+在多分支工作流中，n8n 如何决定节点的执行顺序。
 
-Execution order is part of your workflow's [flow logic](/build/flow-logic/), and matters most in workflows that [split into multiple branches](/build/flow-logic/split-with-conditionals/).
+执行顺序是工作流[流程逻辑](/build/flow-logic/)的一部分，在工作流[分流成多个分支](/build/flow-logic/split-with-conditionals/)时最为关键。
 
-n8n's node execution order depends on the version of n8n you're using:
+n8n 的节点执行顺序取决于你使用的 n8n 版本：
 
-* For workflows created before n8n 1.0: n8n executes the first node of each branch, then the second node of each branch, and so on.
-* For workflows created from n8n 1.0: executes each branch in turn, completing one branch before starting another. n8n orders the branches based on their position on the canvas[^1], from topmost to bottommost. If two branches are at the same height, the leftmost branch executes first.
+* 对于 n8n 1.0 之前创建的工作流：n8n 先执行每个分支的第一个节点，再执行每个分支的第二个节点，依此类推。
+* 对于 n8n 1.0 起创建的工作流：逐条分支依次执行，一条分支完成后才开始下一条。n8n 按分支在画布[^1]上的位置排序，从最上方到最下方。如果两条分支处于同一高度，则最左边的分支先执行。
 
-You can change the execution order in your [workflow settings](/build/manage-workflows/configure-workflow-settings/).
+你可以在[工作流设置](/build/manage-workflows/configure-workflow-settings/)中更改执行顺序。
 
-## Related resources
+## 相关资源
 
-* [Flow logic](/build/flow-logic/)
-* [Split with conditionals](/build/flow-logic/split-with-conditionals/)
-* [Merge data](/build/flow-logic/merge-data/)
-* [Loop](/build/flow-logic/loop/)
-* [Wait](/build/flow-logic/wait/)
-* [Break workflows into smaller parts](/build/flow-logic/break-workflows-into-smaller-parts/)
-* [Convert to sub-workflows](/build/flow-logic/convert-to-sub-workflows/)
-* [Handle errors gracefully](/build/flow-logic/handle-errors-gracefully/)
+* [流程逻辑](/build/flow-logic/)
+* [用条件分流](/build/flow-logic/split-with-conditionals/)
+* [合并数据](/build/flow-logic/merge-data/)
+* [循环](/build/flow-logic/loop/)
+* [等待](/build/flow-logic/wait/)
+* [把工作流拆分成更小的部分](/build/flow-logic/break-workflows-into-smaller-parts/)
+* [转换为子工作流](/build/flow-logic/convert-to-sub-workflows/)
+* [优雅地处理错误](/build/flow-logic/handle-errors-gracefully/)
 
-[^1]: The canvas is the main interface for building workflows in n8n's editor UI. You use the canvas to add and connect nodes to compose workflows.
+[^1]: 画布（canvas）是 n8n 编辑器 UI 中搭建工作流的主界面。你通过在画布上添加并连接节点来组合出工作流。
 

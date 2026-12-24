@@ -41,7 +41,8 @@ function idsFromDist(distRoot) {
     const norm = raw.endsWith('/') ? raw : raw + '/';
     const html = readFileSync(f, 'utf8');
     const ids = [];
-    for (const m of html.matchAll(/\sid="([^"]+)"/g)) if (!ids.includes(m[1])) ids.push(m[1]);
+    // 只取标题元素上的 id；`<a id>` 显式碎片不计（译员补碎片保锚点会让 id 数失配）
+    for (const m of html.matchAll(/<h[1-6][^>]*\sid="([^"]+)"/g)) if (!ids.includes(m[1])) ids.push(m[1]);
     if (ids.length) map.set(norm, ids);
   }
   return map;

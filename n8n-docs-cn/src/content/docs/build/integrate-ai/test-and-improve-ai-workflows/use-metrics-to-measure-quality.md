@@ -1,112 +1,112 @@
 ---
-title: "Use metrics to measure quality"
-description: "Use metric-based evaluations to measure, score, and improve production AI-based workflow performance over time."
+title: "用指标衡量质量"
+description: "使用基于指标的评估，随时间推移衡量、评分并改进生产环境 AI 工作流的表现。"
 ---
 
 
-Use metric-based evaluations to measure, score, and improve production AI-based workflow performance over time.
+使用基于指标的评估，随时间推移衡量、评分并改进生产环境 AI 工作流的表现。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Metric-based evaluation is available on:
+基于指标的评估在以下环境可用：
 
-* **n8n Cloud:** Pro, Enterprise
-* **Self-hosted:** Enterprise
+* **n8n Cloud**：Pro、Enterprise
+* **自托管**：Enterprise
 
-On n8n Cloud Starter and self-hosted Registered Community, metric-based evaluation is available for a single workflow.
+在 n8n Cloud Starter 和自托管注册社区版上，基于指标的评估可用于单个工作流。
 :::
 
-### What are metric-based evaluations? <a id="what-are-metric-based-evaluations"></a>
+### 什么是基于指标的评估？ <a id="what-are-metric-based-evaluations"></a>
 
-Once your workflow is ready for deployment, you often want to test it on more examples than [when you were building it](/build/integrate-ai/test-and-improve-ai-workflows/run-quick-evaluations/).
+当你的工作流准备好部署后，你往往想在比[搭建阶段](/build/integrate-ai/test-and-improve-ai-workflows/run-quick-evaluations/)更多的示例上测试它。
 
-For example, when production executions start to turn up edge cases, you want to add them to your test dataset so that you can make sure they're covered.
+例如，当生产执行开始暴露出边缘情况时，你会想把它们加进测试数据集，确保它们被覆盖到。
 
-For large datasets like the ones built from production data, it can be hard to get a sense of performance just by eyeballing the results. Instead, you must measure performance. Metric-based evaluations can assign one or more scores to each test run, which you can compare to previous runs. Individual scores get rolled up to measure performance on the whole dataset.
+对于从生产数据构建的大型数据集，光靠肉眼查看结果很难了解表现。你必须进行测量。基于指标的评估可以为每次测试运行赋予一个或多个分数，供你与之前的运行比较。单个分数会汇总起来，衡量在整个数据集上的表现。
 
-This feature allows you to run evaluations that calculate metrics, track how those metrics change between runs and drill down into the reasons for those changes.
+借助该功能，你可以运行计算指标的评估，跟踪这些指标在多次运行之间的变化，并深入分析变化的原因。
 
-Metrics can be deterministic functions (such as the distance between two strings) or you can calculate them using AI. Metrics often involve checking how far away the output is from a *reference output* (also called ground truth). To do so, the dataset must contain that reference output. Some evaluations don't need this reference output though (for example, checking text for sentiment or toxicity).
+指标可以是确定性函数（例如两个字符串之间的距离），也可以用 AI 来计算。指标通常涉及检查输出与*参考输出*（reference output，也称 ground truth）的差距。为此，数据集必须包含这份参考输出。不过有些评估并不需要参考输出（例如检查文本的情感倾向或毒性）。
 
-## How it works <a id="how-it-works"></a>
+## 工作原理 <a id="how-it-works"></a>
 
 :::note
-**Credentials for Google Sheets**
+**Google Sheets 凭据**
 
-Evaluations use data tables or Google Sheets to store the test dataset. To use Google Sheets as a dataset source, configure a [Google Sheets credential](/integrations/builtin/credentials/google/).
+评估使用数据表或 Google Sheets 存储测试数据集。要使用 Google Sheets 作为数据集来源，请配置 [Google Sheets 凭据](/integrations/builtin/credentials/google/)。
 :::
 
-1. Set up [light evaluation](/build/integrate-ai/test-and-improve-ai-workflows/run-quick-evaluations/)
-2. Add metrics to workflow
-3. Run evaluation and view results
+1. 搭建[轻量评估](/build/integrate-ai/test-and-improve-ai-workflows/run-quick-evaluations/)
+2. 在工作流中添加指标
+3. 运行评估并查看结果
 
-### 1. Set up light evaluation <a id="id-1-set-up-light-evaluation"></a>
+### 1. 搭建轻量评估 <a id="id-1-set-up-light-evaluation"></a>
 
-Follow the [setup instructions](/build/integrate-ai/test-and-improve-ai-workflows/run-quick-evaluations/) to create a dataset and wire it up to your workflow, writing outputs back to the dataset.
+按照[搭建说明](/build/integrate-ai/test-and-improve-ai-workflows/run-quick-evaluations/)创建数据集并接入你的工作流，把输出写回数据集。
 
-The following steps use the same support ticket classification workflow from the light evaluation docs. A Webhook trigger, or an Evaluation Trigger that fetches a dataset row, passes the ticket to an AI Agent that calculates the message category and priority. An Evaluation node then writes the outputs back to the dataset:
+以下步骤沿用轻量评估文档中的支持工单分类工作流。Webhook 触发器，或获取数据集行的 Evaluation Trigger，把工单传给一个 AI 智能体，由它计算消息的类别和优先级。随后 Evaluation 节点把输出写回数据集：
 
-![Support ticket classification workflow with a Webhook and dataset trigger, AI Agent, and Set outputs evaluation node](/img/bG93LnBuZw-light-evaluation-workflow.png)
+![带 Webhook 与数据集触发器、AI Agent 和 Set outputs 评估节点的支持工单分类工作流](/img/bG93LnBuZw-light-evaluation-workflow.png)
 
-### 2. Add metrics to workflow <a id="id-2-add-metrics-to-workflow"></a>
+### 2. 在工作流中添加指标 <a id="id-2-add-metrics-to-workflow"></a>
 
-Metrics are dimensions used to score the output of your workflow. They often compare the actual workflow output with a reference output. It's common to use AI to calculate metrics, although it's sometimes possible to just use code. In n8n, metrics are always numbers.
+指标是给工作流输出打分时使用的维度。它们通常会把实际工作流输出与参考输出进行比较。虽然有时直接用代码就能算，但更常见的做法是用 AI 计算指标。在 n8n 中，指标始终是数字。
 
-You need to add the logic to calculate the metrics for your workflow, at a point after it has produced the outputs. You can add any reference outputs your metric uses as a column in your dataset. This makes sure they it will be available in the workflow, since they will be output by the evaluation trigger.
+你需要在工作流产出输出之后的位置添加计算指标的逻辑。你的指标用到的任何参考输出，都可以作为一列加进数据集。这能确保工作流中拿得到它们，因为评估触发器会把它们输出出来。
 
-Use the **Set Metrics** operation to calculate:
+使用 **Set Metrics** 操作来计算：
 
-* **Correctness (AI-based)**: Whether the answer's meaning is consistent with a supplied reference answer. Uses a scale of 1 to 5, with 5 being the best.
-* **Helpfulness (AI-based)**: Whether the response answers the given query. Uses a scale of 1 to 5, with 5 being the best.
-* **String Similarity**: How close the answer is to the reference answer, measured character-by-character (edit distance). Returns a score between 0 and 1.
-* **Categorization**: Whether the answer is an exact match with the reference answer. Returns 1 when matching and 0 otherwise.
-* **Tools Used**: Whether the execution used tools or not. Returns a score between 0 and 1.
+* **Correctness**（AI-based）：回答的含义是否与给定的参考答案一致。采用 1 到 5 的量表，5 为最佳。
+* **Helpfulness**（AI-based）：响应是否回答了给定的问题。采用 1 到 5 的量表，5 为最佳。
+* **String Similarity**：回答与参考答案的接近程度，逐字符测量（编辑距离）。返回 0 到 1 之间的分数。
+* **Categorization**：回答是否与参考答案完全一致。匹配返回 1，否则返回 0。
+* **Tools Used**：本次执行是否使用了工具。返回 0 到 1 之间的分数。
 
-You can also add custom metrics. Just calculate the metrics within the workflow and then map them into an Evaluation node. Use the **Set Metrics** operation and choose **Custom Metrics** as the Metric. You can then set the names and values for the metrics you want to return.
+你还可以添加自定义指标。只需在工作流中算出指标，然后映射进 Evaluation 节点。使用 **Set Metrics** 操作，并在 Metric 中选择 **Custom Metrics**，即可设置要返回的指标名称和值。
 
-For example:
+例如：
 
-* [RAG document relevance](https://n8n.io/workflows/4273): when working with a vector database, whether the documents retrieved are relevant to the question.
+* [RAG 文档相关性](https://n8n.io/workflows/4273)：使用向量数据库时，检索到的文档是否与问题相关。
 
-Calculating metrics can add latency and cost, so you may only want to do it when running an evaluation and avoid it when making a production execution. You can do this by putting the metric logic after a ['check if evaluating' operation](/integrations/builtin/core-nodes/n8n-nodes-base-evaluation/#check-if-evaluating).
+计算指标会增加延迟和成本，因此你可能只想在运行评估时计算，而在生产执行时避免。做法是把指标逻辑放到一个["check if evaluating"操作](/integrations/builtin/core-nodes/n8n-nodes-base-evaluation/#check-if-evaluating)之后。
 
-![Check if evaluating node](/img/aW5nLnBuZw-check-if-evaluating.png)
+![Check if evaluating 节点](/img/aW5nLnBuZw-check-if-evaluating.png)
 
-### 3. Run evaluation and view results <a id="id-3-run-evaluation-and-view-results"></a>
+### 3. 运行评估并查看结果 <a id="id-3-run-evaluation-and-view-results"></a>
 
-Switch to the **Evaluations** tab on your workflow and click the **Run Test** button. An evaluation will start. Once the evaluation has finished, it will display a summary score for each metric.
+切换到工作流的 **Evaluations** 标签页，点击 **Run Test** 按钮。评估随即开始。评估完成后，会显示每个指标的汇总分数。
 
-You can see the results for each test case by clicking on the test run row. Clicking on an individual test case will open the execution that produced it (in a new tab).
+点击某次测试运行所在的行，可以查看每个测试用例的结果。点击单个测试用例会打开产出它的那次执行（在新标签页中）。
 
-#### Run test cases in parallel <a id="run-test-cases-in-parallel"></a>
+#### 并行运行测试用例 <a id="run-test-cases-in-parallel"></a>
 
-On plans that support concurrency, **Run Test** is a split-button. The caret to the right opens a popover with a slider that controls how many test cases run at the same time.
+在支持并发的套餐上，**Run Test** 是一个分体式按钮。右侧的下拉箭头会打开一个带滑块的弹窗，控制同时运行多少个测试用例。
 
-<figure><img src="/img/W5jeS5wbmc-run-test-concurrency.png" alt=""><figcaption><p>The concurrency popover, with the slider at 3 of a maximum of 5 parallel test cases.</p></figcaption></figure>
+<figure><img src="/img/W5jeS5wbmc-run-test-concurrency.png" alt=""><figcaption><p>并发弹窗，滑块位于最多 5 个并行测试用例中的 3 个。</p></figcaption></figure>
 
-The default maximum depends on your plan:
+默认上限取决于你的套餐：
 
-| Plan                                         | Maximum parallel test cases |
+| 套餐                                         | 并行测试用例上限 |
 | -------------------------------------------- | --------------------------- |
-| Self-hosted Community, n8n Cloud Pro         | 1 (sequential)              |
-| Self-hosted Business                         | 3                           |
-| n8n Cloud Enterprise, self-hosted Enterprise | 5                           |
+| 自托管社区版、n8n Cloud Pro         | 1（顺序执行）              |
+| 自托管 Business                         | 3                           |
+| n8n Cloud Enterprise、自托管 Enterprise | 5                           |
 
-When the maximum is `1`, the caret and popover are hidden and **Run Test** is a plain button — runs are sequential, identical to earlier versions.
+上限为 `1` 时，下拉箭头和弹窗会被隐藏，**Run Test** 是一个普通按钮——按顺序运行，与早期版本完全相同。
 
-Self-hosted instances can override the maximum with the [`N8N_CONCURRENCY_EVALUATION_LIMIT`](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/executions/) environment variable, regardless of plan tier.
+自托管实例可以用 [`N8N_CONCURRENCY_EVALUATION_LIMIT`](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/executions/) 环境变量覆盖该上限，不受套餐档位影响。
 
 :::note
-**LLM rate limits**
+**LLM 速率限制**
 
-Higher concurrency speeds up evaluation runs but increases the chance of hitting upstream LLM rate limits. If you see rate-limit errors, lower the slider.
+更高的并发可以加快评估运行，但也更容易触发上游 LLM 的速率限制。如果看到速率限制错误，请调低滑块。
 :::
 
-## Related resources
+## 相关资源
 
-* [Test and improve AI workflows](/build/integrate-ai/test-and-improve-ai-workflows/)
-* [Understand why to test](/build/integrate-ai/test-and-improve-ai-workflows/understand-why-to-test/)
-* [Run quick evaluations](/build/integrate-ai/test-and-improve-ai-workflows/run-quick-evaluations/)
-* [Fix common issues](/build/integrate-ai/test-and-improve-ai-workflows/fix-common-issues/)
+* [测试并改进 AI 工作流](/build/integrate-ai/test-and-improve-ai-workflows/)
+* [理解为什么要测试](/build/integrate-ai/test-and-improve-ai-workflows/understand-why-to-test/)
+* [运行快速评估](/build/integrate-ai/test-and-improve-ai-workflows/run-quick-evaluations/)
+* [修复常见问题](/build/integrate-ai/test-and-improve-ai-workflows/fix-common-issues/)
 

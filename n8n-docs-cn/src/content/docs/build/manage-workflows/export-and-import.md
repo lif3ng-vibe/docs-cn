@@ -1,69 +1,69 @@
 ---
-title: "Export and import"
-description: "Different ways to export and import workflows in n8n."
+title: "导出与导入"
+description: "在 n8n 中导出和导入工作流的几种方式。"
 ---
 
 
-Different ways to export and import workflows in n8n.
+在 n8n 中导出和导入工作流的几种方式。
 
-n8n saves workflows in JSON format. You can export your workflows as JSON files or import JSON files into your n8n library. You can export and import workflows in several ways.
+n8n 以 JSON 格式保存工作流。你可以把工作流导出为 JSON 文件，也可以把 JSON 文件导入你的 n8n 库。导出和导入工作流有多种方式。
 
 :::caution
-**Sharing credentials**
+**共享凭据须知**
 
-Exported workflow JSON files include [credential](/key-concept-glossary/#credential-n8n) names and IDs. While IDs aren't sensitive, the names could be, depending on how you name your credentials. HTTP Request nodes may contain authentication headers when imported from cURL. Remove or anonymize this information from the JSON file before sharing to protect your credentials.
+导出的工作流 JSON 文件包含[凭据](/key-concept-glossary/#credential-n8n)的名称和 ID。ID 本身并不敏感，但名称是否敏感取决于你的命名习惯。从 cURL 导入的 HTTP Request 节点可能包含身份验证请求头。共享 JSON 文件前，请先删除或匿名化这些信息，以保护你的凭据。
 :::
 
-## Copy-Paste <a id="copy-paste"></a>
+## 复制粘贴 <a id="copy-paste"></a>
 
-You can copy and paste a workflow or parts of it by selecting the nodes you want to copy to the clipboard (`Ctrl + c` or `cmd +c`) and pasting it (`Ctrl + v` or `cmd + v`) into the Editor UI.
+你可以复制并粘贴整个工作流或其中一部分：选中要复制的节点复制到剪贴板（`Ctrl + c` 或 `cmd +c`），再粘贴（`Ctrl + v` 或 `cmd + v`）到编辑器 UI 中。
 
-To select all nodes or a group of nodes, click and drag: ![Select a group of nodes](/img/2Rlcy5naWY-selectingnodes.gif)
+要选中全部节点或一组节点，请按住鼠标拖动：![选择一组节点](/img/2Rlcy5naWY-selectingnodes.gif)
 
-## From the Editor UI menu <a id="from-the-editor-ui-menu"></a>
+## 通过编辑器 UI 菜单 <a id="from-the-editor-ui-menu"></a>
 
-From the Canvas header, select the Workflow menu <img src="/img/50YWwucG5n-three-dots-horizontal.png" alt="Workflow menu icon" data-size="line"> to see the following options:
+在画布头部选择 Workflow menu <img src="/img/50YWwucG5n-three-dots-horizontal.png" alt="工作流菜单图标" data-size="line">，可以看到以下选项：
 
-* **Export JSON**: Downloads your current workflow as a JSON file to your computer.
-* **Import JSON**: Imports a workflow as a JSON file from your computer.
+* **Export JSON**：把当前工作流下载为 JSON 文件保存到你的电脑。
+* **Import JSON**：从你的电脑导入 JSON 格式的工作流文件。
 
 :::note
-The **Import from URL** option was removed in n8n 3.0. To import a workflow that's hosted online, download the JSON file and use **Import JSON**, or copy the JSON and paste it onto the canvas.
+**Import from URL** 选项已在 n8n 3.0 中移除。要导入托管在线的工作流，请先下载 JSON 文件再用 **Import JSON** 导入，或直接复制 JSON 内容粘贴到画布上。
 :::
 
-## From the command line <a id="from-the-command-line"></a>
+## 通过命令行 <a id="from-the-command-line"></a>
 
-### Using the n8n CLI
+### 使用 n8n CLI
 
-The `n8n-cli package` commands bundle workflows into a portable `.n8np` file you can import into another instance. See [n8n packages](/build/manage-workflows/n8n-packages/), and [Export a package](/build/manage-workflows/n8n-packages/export-a-package/) for the available options. n8n packages are in Preview and may change in future releases.
+`n8n-cli package` 命令可以把工作流打包成一个可移植的 `.n8np` 文件，然后导入另一个实例。参见 [n8n 包](/build/manage-workflows/n8n-packages/)以及 [Export a package](/build/manage-workflows/n8n-packages/export-a-package/) 中的可用选项。n8n 包目前处于 Preview 阶段，未来版本可能变动。
 
 :::note
-The n8n CLI is the method n8n recommends for moving workflows between instances from the command line. It runs from any machine with network access, carries the folders, projects, and references a workflow needs, and checks an import before writing anything.
+对于从命令行在实例之间迁移工作流，n8n CLI 是 n8n 推荐的方式。它可以在任何有网络连接的机器上运行，携带工作流所需的文件夹、项目和引用，并在写入之前校验导入内容。
 :::
 
-### Using the Server CLI
+### 使用 Server CLI
 
-* Export: See the [export commands](/deploy/host-n8n/configure-n8n/use-the-command-line/#export-entities) for exporting workflows or credentials.
-* Import: See the [import commands](/deploy/host-n8n/configure-n8n/use-the-command-line/#import-entities) for importing workflows or credentials.
+* 导出：导出工作流或凭据请参见[导出命令](/deploy/host-n8n/configure-n8n/use-the-command-line/#export-entities)。
+* 导入：导入工作流或凭据请参见[导入命令](/deploy/host-n8n/configure-n8n/use-the-command-line/#import-entities)。
 
 :::note
-n8n recommends the [n8n CLI](#using-the-n8n-cli) over the Server CLI export and import commands for new work. We plan to deprecated Server CLI export and import commands, though this is not yet scheduled.
+对于新工作，n8n 建议[使用 n8n CLI](#使用-n8n-cli) 而不是 Server CLI 的导出与导入命令。我们计划弃用 Server CLI 的导出与导入命令，但目前尚未排定时间。
 :::
 
-## From the n8n API
+## 通过 n8n API
 
-The n8n API can export and import [n8n packages](/build/manage-workflows/n8n-packages/), which carry workflows along with the folders, projects, and references they need. n8n packages are in Preview and may change in future releases.
+n8n API 可以导出和导入 [n8n 包](/build/manage-workflows/n8n-packages/)，其中包含工作流以及所需的文件夹、项目和引用。n8n 包目前处于 Preview 阶段，未来版本可能变动。
 
-To move a single workflow as JSON instead, use the workflow endpoints in the [n8n API](/connect/n8n-api/).
+如果只想把单个工作流以 JSON 形式迁移，请使用 [n8n API](/connect/n8n-api/) 中的工作流端点。
 
-## Related resources
+## 相关资源
 
-* [Manage workflows](/build/manage-workflows/)
-* [Configure workflow settings](/build/manage-workflows/configure-workflow-settings/)
-* [Tag workflows](/build/manage-workflows/tag-workflows/)
-* [Favorite items](/build/manage-workflows/favorite-items/)
-* [View change history](/build/manage-workflows/view-change-history/)
-* [Review workflows](/build/manage-workflows/workflow-reviews/)
-* [n8n packages](/build/manage-workflows/n8n-packages/)
-* [Share with others](/build/manage-workflows/share-with-others/)
+* [管理工作流](/build/manage-workflows/)
+* [配置工作流设置](/build/manage-workflows/configure-workflow-settings/)
+* [为工作流打标签](/build/manage-workflows/tag-workflows/)
+* [收藏条目](/build/manage-workflows/favorite-items/)
+* [查看变更历史](/build/manage-workflows/view-change-history/)
+* [评审工作流](/build/manage-workflows/workflow-reviews/)
+* [n8n 包](/build/manage-workflows/n8n-packages/)
+* [与他人共享](/build/manage-workflows/share-with-others/)
 

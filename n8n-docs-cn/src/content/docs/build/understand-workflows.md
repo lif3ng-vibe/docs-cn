@@ -1,35 +1,35 @@
 ---
-title: "Understand workflows"
-description: "Learn about the key components of a workflow in n8n."
+title: "理解工作流"
+description: "了解 n8n 工作流的关键组成部分。"
 ---
 
 
-Learn about the key components of a workflow in n8n.
+了解 n8n 工作流的关键组成部分。
 
-A workflow[^1] is a collection of nodes connected together to automate a process. [Create](/build/understand-workflows/create-and-run-workflows/) a workflow, or use a [workflow template](/build/ways-of-building-workflows/use-templates/) to help you get started. Once it's running, you can [share](/build/manage-workflows/share-with-others/) it with others.
+工作流（workflow）[^1]是一组相互连接的节点，用来自动化一个流程。你可以[创建](/build/understand-workflows/create-and-run-workflows/)工作流，或使用[工作流模板](/build/ways-of-building-workflows/use-templates/)帮你快速上手。工作流跑起来之后，你还可以把它[共享](/build/manage-workflows/share-with-others/)给他人。
 
-If it's your first time building a workflow, you may want to use the [quickstart guide](/build-your-first-workflow/) to quickly try out n8n features.
+如果你是第一次构建工作流，可以用[快速入门指南](/build-your-first-workflow/)快速体验 n8n 的功能。
 
-## In this section
+## 本节内容
 
-* [Create and run workflows](/build/understand-workflows/create-and-run-workflows/): create, run, and publish workflows.
-* [Save and publish workflows](/build/understand-workflows/save-and-publish-workflows/): save, publish, unpublish, and name workflow versions.
-* [Create and edit credentials](/build/understand-workflows/create-and-edit-credentials/): securely store the authentication details your workflows need.
-* [Use Gateway credits](/build/understand-workflows/use-gateway-credits/): run supported AI models and services without setting up your own credentials.
-* [Workflow components](/build/understand-workflows/workflow-components/): the building blocks of a workflow, such as nodes and connections.
-* [Understand executions](/build/understand-workflows/understand-executions/): what an execution is, and how to view, filter, and debug them.
+* [创建并运行工作流](/build/understand-workflows/create-and-run-workflows/)：创建、运行和发布工作流。
+* [保存与发布工作流](/build/understand-workflows/save-and-publish-workflows/)：保存、发布、取消发布并为工作流版本命名。
+* [创建与编辑凭据](/build/understand-workflows/create-and-edit-credentials/)：安全存放工作流所需的身份验证信息。
+* [使用网关额度](/build/understand-workflows/use-gateway-credits/)：无需配置自己的凭据即可运行受支持的 AI 模型和服务。
+* [工作流组件](/build/understand-workflows/workflow-components/)：工作流的构建块，例如节点和连线。
+* [理解执行](/build/understand-workflows/understand-executions/)：什么是执行，以及如何查看、过滤和调试它们。
 
-## Related resources
+## 相关资源
 
-* [Build](/build/readme/)
-* [Build and manage agents](/build/build-and-manage-agents/)
-* [Ways of building workflows](/build/ways-of-building-workflows/)
-* [Manage workflows](/build/manage-workflows/)
-* [Flow logic](/build/flow-logic/)
-* [Work with data](/build/work-with-data/)
-* [Code in n8n](/build/code-in-n8n/)
-* [Integrate AI](/build/integrate-ai/)
-* [Keyboard shortcuts](/build/keyboard-shortcuts/)
+* [构建](/build/readme/)
+* [构建并管理智能体](/build/build-and-manage-agents/)
+* [构建工作流的方式](/build/ways-of-building-workflows/)
+* [管理工作流](/build/manage-workflows/)
+* [流程逻辑](/build/flow-logic/)
+* [处理数据](/build/work-with-data/)
+* [n8n 中的代码](/build/code-in-n8n/)
+* [集成 AI](/build/integrate-ai/)
+* [键盘快捷键](/build/keyboard-shortcuts/)
 
-[^1]: An n8n workflow is a collection of nodes that automate a process. Workflows begin execution when a trigger condition occurs and execute sequentially to achieve complex tasks.
+[^1]: n8n 工作流是一组用来自动化流程的节点。当触发条件出现时工作流开始执行，并按顺序运行以完成复杂任务。
 

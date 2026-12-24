@@ -1,108 +1,108 @@
 ---
-title: "Configure workflow settings"
-description: "Manage settings for an individual workflow."
+title: "配置工作流设置"
+description: "管理单个工作流的设置。"
 ---
 
 
-Manage settings for an individual workflow.
+管理单个工作流的设置。
 
-You can customize workflow behavior for individual workflows using workflow settings.
+你可以通过工作流设置为单个工作流自定义其行为。
 
-## Access workflow settings <a id="access-workflow-settings"></a>
+## 访问工作流设置 <a id="access-workflow-settings"></a>
 
-To open the settings:
+打开设置的方法：
 
-1. Open your workflow.
-2. Select the **Workflow menu** <img src="/img/50YWwucG5n-three-dots-horizontal.png" alt="Workflow menu icon" data-size="line"> in the upper-right corner.
-3. Select **Settings**. n8n opens the **Workflow settings** modal.
+1. 打开你的工作流。
+2. 选择右上角的 **Workflow menu** <img src="/img/50YWwucG5n-three-dots-horizontal.png" alt="工作流菜单图标" data-size="line">。
+3. 选择 **Settings**。n8n 会打开 **Workflow settings** 弹窗。
 
-## Available settings <a id="available-settings"></a>
+## 可用设置 <a id="available-settings"></a>
 
-The following settings are available:
+可用设置如下：
 
 ### Execution order <a id="execution-order"></a>
 
-Choose the execution order for multi-branch workflows:
+为多分支工作流选择执行顺序：
 
-**v1 (recommended)** executes each branch in turn, completing one branch before starting another. n8n orders the branches based on their position on the canvas[^1], from topmost to bottommost. If two branches are at the same height, the leftmost branch executes first.
+**v1**（推荐）依次执行每个分支，完成一个分支后再开始下一个。n8n 依据分支在画布[^1]上的位置排序，从最上方到最下方。如果两个分支处于同一高度，则最左边的分支先执行。
 
-**v0 (legacy)** executes the first node of each branch, then the second node of each branch, and so on.
+**v0**（旧版）先执行每个分支的第一个节点，再执行每个分支的第二个节点，依此类推。
 
-### Error Workflow (to notify when this one errors) <a id="error-workflow-to-notify-when-this-one-errors"></a>
+### Error Workflow（出错时通知用） <a id="error-workflow-to-notify-when-this-one-errors"></a>
 
-Select a workflow to trigger if the current workflow fails. See [error workflows](/build/flow-logic/handle-errors-gracefully/) for more details.
+选择一个工作流，在当前工作流失败时触发。更多细节参见[错误工作流](/build/flow-logic/handle-errors-gracefully/)。
 
 ### This workflow can be called by <a id="this-workflow-can-be-called-by"></a>
 
-Choose which other workflows can call this workflow.
+选择哪些其他工作流可以调用本工作流。
 
 ### Timezone <a id="timezone"></a>
 
-Sets the timezone for this workflow. The timezone setting is important for the Schedule Trigger node.
+为本工作流设置时区。时区设置对 Schedule Trigger 节点非常重要。
 
-You can set your n8n instance's timezone to configure the default timezone workflows use:
+你可以设置 n8n 实例的时区，以此配置工作流使用的默认时区：
 
-* [Set a n8n Cloud instance timezone](/deploy/use-n8n-cloud/configure-cloud/set-your-timezone/)
-* [Configure the timezone for self-hosted instances](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/timezone-and-localization/)
+* [设置 n8n Cloud 实例的时区](/deploy/use-n8n-cloud/configure-cloud/set-your-timezone/)
+* [为自托管实例配置时区](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/timezone-and-localization/)
 
-If you don't configure the workflow or instance timezone, n8n defaults to the EDT (New York) timezone.
+如果你既没有配置工作流时区，也没有配置实例时区，n8n 默认使用 EDT（纽约）时区。
 
 ### Save failed production executions <a id="save-failed-production-executions"></a>
 
-Whether n8n should save failed executions for published workflows.
+是否为已发布的工作流保存失败的执行。
 
 ### Save successful production executions <a id="save-successful-production-executions"></a>
 
-Whether n8n should save successful executions for published workflows.
+是否为已发布的工作流保存成功的执行。
 
 ### Save manual executions <a id="save-manual-executions"></a>
 
-Whether n8n should save executions for workflows started by the user in the editor.
+是否保存用户在编辑器中手动启动的工作流执行。
 
 ### Save execution progress <a id="save-execution-progress"></a>
 
-Whether n8n should save execution data for each node.
+是否为每个节点保存执行数据。
 
-If set to **Save**, the workflow resumes from where it stopped in case of an error. This may increase latency.
+如果设为 **Save**，工作流出错时会从停止的位置继续执行。这可能会增加延迟。
 
 ### Timeout Workflow <a id="timeout-workflow"></a>
 
-Whether n8n should cancel the current workflow execution after a certain amount of time elapses.
+是否在一定时间过后取消当前的工作流执行。
 
-When enabled, the **Timeout After** option appears. Here, you can set the time (in hours, minutes, and seconds) after which the workflow should timeout. For n8n Cloud users, n8n enforces a maximum available timeout for each plan.
+启用后会出现 **Timeout After** 选项。在这里可以设置工作流超时的时间（时、分、秒）。对于 n8n Cloud 用户，n8n 会按套餐强制一个可用的最大超时时间。
 
 ### Redact production execution data <a id="redact-production-execution-data"></a>
 
-Controls whether n8n redacts execution data from production (non-manually triggered) executions. When set to **Redact**, n8n hides the input and output data of each node and replaces it with a redacted indicator.
+控制 n8n 是否对生产（非手动触发）执行的执行数据进行脱敏。设为 **Redact** 时，n8n 会隐藏每个节点的输入与输出数据，并用脱敏标识替代。
 
 ### Redact manual execution data <a id="redact-manual-execution-data"></a>
 
-Controls whether n8n redacts execution data from manually triggered executions. When set to **Redact**, n8n hides the input and output data of each node and replaces it with a redacted indicator.
+控制 n8n 是否对手动触发的执行的执行数据进行脱敏。设为 **Redact** 时，n8n 会隐藏每个节点的输入与输出数据，并用脱敏标识替代。
 
-If your instance admin [enforces data redaction instance-wide](/deploy/host-n8n/configure-n8n/security/redact-execution-data/#instance-level-enforcement), n8n locks the settings covered by the enforced scope to **Redact**. You can't turn them off here.
+如果你的实例管理员[在实例层面强制开启数据脱敏](/deploy/host-n8n/configure-n8n/security/redact-execution-data/#instance-level-enforcement)，n8n 会把强制范围内的设置锁定为 **Redact**，你无法在这里关闭它们。
 
-Refer to [Execution data redaction](/deploy/host-n8n/configure-n8n/security/redact-execution-data/) for details on redaction policies, revealing data, and permission requirements.
+脱敏策略、数据查看以及权限要求的详情请参阅[执行数据脱敏](/deploy/host-n8n/configure-n8n/security/redact-execution-data/)。
 
 ### Estimated time saved <a id="estimated-time-saved"></a>
 
-An estimate of the number of minutes each of execution of this workflow saves you.
+对每次执行该工作流所节省分钟数的估算。
 
-Setting this lets n8n calculate the amount of time saved for [insights](/administer/observe-and-log/track-usage-with-insights/).
+设置此项后，n8n 便能计算出[洞察](/administer/observe-and-log/track-usage-with-insights/)中的节省时间。
 
 ### Custom span attributes <a id="custom-span-attributes"></a>
 
-Add custom key-value attributes to the workflow's OpenTelemetry span. Refer to [Custom span attributes](/img/cmlidXRlcw-add-custom-span-attributes.png) for details.
+为工作流的 OpenTelemetry span 添加自定义键值属性。详情请参阅 [Custom span attributes](/img/cmlidXRlcw-add-custom-span-attributes.png)。
 
-## Related resources
+## 相关资源
 
-* [Manage workflows](/build/manage-workflows/)
-* [Tag workflows](/build/manage-workflows/tag-workflows/)
-* [Favorite items](/build/manage-workflows/favorite-items/)
-* [View change history](/build/manage-workflows/view-change-history/)
-* [Review workflows](/build/manage-workflows/workflow-reviews/)
-* [Export and import](/build/manage-workflows/export-and-import/)
-* [n8n packages](/build/manage-workflows/n8n-packages/)
-* [Share with others](/build/manage-workflows/share-with-others/)
+* [管理工作流](/build/manage-workflows/)
+* [为工作流打标签](/build/manage-workflows/tag-workflows/)
+* [收藏条目](/build/manage-workflows/favorite-items/)
+* [查看变更历史](/build/manage-workflows/view-change-history/)
+* [评审工作流](/build/manage-workflows/workflow-reviews/)
+* [导出与导入](/build/manage-workflows/export-and-import/)
+* [n8n 包](/build/manage-workflows/n8n-packages/)
+* [与他人共享](/build/manage-workflows/share-with-others/)
 
-[^1]: The canvas is the main interface for building workflows in n8n's editor UI. You use the canvas to add and connect nodes to compose workflows.
+[^1]: 画布是 n8n 编辑器 UI 中构建工作流的主界面。你在画布上添加并连接节点来组成工作流。
 

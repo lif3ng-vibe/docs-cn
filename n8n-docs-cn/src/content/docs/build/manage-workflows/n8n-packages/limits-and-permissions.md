@@ -1,146 +1,146 @@
 ---
-title: "Limits and permissions"
-description: "Size limits, license features, API key scopes, and the events n8n emits when you export or import a package."
+title: "限制与权限"
+description: "导出或导入包时的大小限制、许可证功能、API key 作用域，以及 n8n 发出的事件。"
 ---
 
 
-Size limits, license features, API key scopes, and the events n8n emits when you export or import a package.
+导出或导入包时的大小限制、许可证功能、API key 作用域，以及 n8n 发出的事件。
 
 :::note
-**Preview status**
+**Preview 状态**
 
-n8n packages are in Preview. These limits and requirements may change in future releases.
+n8n 包目前处于 Preview 阶段。这些限制和要求在未来版本中可能变动。
 :::
 
-Reference for what constrains [package](/build/manage-workflows/n8n-packages/) export and import: size caps, license features, API key scopes, and observability.
+本页是[包](/build/manage-workflows/n8n-packages/)导出与导入所受约束的参考：大小上限、许可证功能、API key 作用域和可观测性。
 
-## Package size limits
+## 包大小限制
 
-Four environment variables cap what an import accepts. They protect the instance against a small archive that expands to an enormous one:
+四个环境变量限制一次导入能接受的内容。它们保护实例免受"小归档解压成庞然大物"的伤害：
 
-| Variable                            | Default               | What it caps                                                                         |
+| 变量                                | 默认值                | 限制的对象                                                                         |
 | ----------------------------------- | --------------------- | ------------------------------------------------------------------------------------ |
-| `N8N_IMPORT_MAX_UNCOMPRESSED_BYTES` | `314572800` (300 MiB) | Total uncompressed size of every file in the archive, checked as the archive is read |
-| `N8N_IMPORT_MAX_ENTRY_BYTES`        | `5242880` (5 MiB)     | Uncompressed size of any single file                                                 |
-| `N8N_IMPORT_MAX_ENTRIES`            | `5000`                | Number of entries in the archive, counting directories                               |
-| `N8N_IMPORT_MAX_PATH_LENGTH`        | `1024`                | Length of any entry path, in characters                                              |
+| `N8N_IMPORT_MAX_UNCOMPRESSED_BYTES` | `314572800`（300 MiB） | 归档中所有文件解压后的总大小，在读取归档时检查 |
+| `N8N_IMPORT_MAX_ENTRY_BYTES`        | `5242880`（5 MiB）     | 单个文件解压后的大小                                                 |
+| `N8N_IMPORT_MAX_ENTRIES`            | `5000`                | 归档中的条目数，目录也计入                               |
+| `N8N_IMPORT_MAX_PATH_LENGTH`        | `1024`                | 任何条目路径的长度，以字符计                                              |
 
-Exceeding any of them returns a `400` naming which limit was hit.
+超出其中任何一个都会返回 `400`，并注明触发了哪条限制。
 
 :::caution
-The upload itself is capped separately, by [`N8N_PAYLOAD_SIZE_MAX`](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/endpoints/), which defaults to 16 MiB and isn't specific to packages. That cap applies to the compressed file, so it's usually the one you hit first: a package only reaches 300 MiB uncompressed if it compresses to under 16 MiB.
+上传本身另有一条独立的限制：[`N8N_PAYLOAD_SIZE_MAX`](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/endpoints/)，默认 16 MiB，且并非针对包。这条限制作用于压缩后的文件，所以通常是你先碰到的那个：包只有在压缩后小于 16 MiB 时，解压后才能达到 300 MiB。
 
-If you're importing large packages, raise `N8N_PAYLOAD_SIZE_MAX` first. Raising the import limits on their own changes nothing. An upload over the cap returns a `413`.
+如果你要导入大包，请先调高 `N8N_PAYLOAD_SIZE_MAX`。只调高导入限制不会有任何变化。超过上限的上传会返回 `413`。
 :::
 
-A few more limits apply to an import request and aren't configurable: exactly one file per request, and 64 KB per option field, which is the practical cap on a `--bindings` value.
+还有一些限制作用于导入请求本身且不可配置：每次请求只能有一个文件，每个选项字段最多 64 KB——这也是 `--bindings` 值的实际上限。
 
-Export caps IDs at 300 per group, counted separately for workflow, agent, folder, and project IDs. See [Choose what to export](/build/manage-workflows/n8n-packages/export-a-package/#choose-what-to-export).
+导出把每组 ID 限制在 300 个，工作流、智能体、文件夹和项目 ID 分别计数。参见[选择要导出的内容](/build/manage-workflows/n8n-packages/export-a-package/#选择要导出的内容-)。
 
-## Archive validation
+## 归档校验
 
-Beyond the size caps, n8n rejects an archive that isn't shaped like a package, each with a `400`:
+除大小限制之外，n8n 还会拒绝任何不像包的归档，每种情况都返回 `400`：
 
-* `manifest.json` has to be the first file in the archive.
-* Entry paths have to use only letters, digits, `.`, `_`, `/`, and `-`, so an archive with non-ASCII paths is rejected.
-* Paths have to be relative, can't escape the package root, and have to be unique.
-* Entries have to be files or directories. Symlinks and hardlinks are rejected.
-* `packageFormatVersion` has to match exactly. See [Version compatibility](/build/manage-workflows/n8n-packages/package-format/#version-compatibility).
+* `manifest.json` 必须是归档中的第一个文件。
+* 条目路径只能使用字母、数字、`.`、`_`、`/` 和 `-`，因此包含非 ASCII 路径的归档会被拒绝。
+* 路径必须是相对路径，不能逃出包根目录，且必须唯一。
+* 条目必须是文件或目录。符号链接和硬链接会被拒绝。
+* `packageFormatVersion` 必须精确匹配。参见[版本兼容性](/build/manage-workflows/n8n-packages/package-format/#版本兼容性-)。
 
-Files the manifest doesn't reference are ignored, though they still count toward the size and entry limits.
+manifest 未引用的文件会被忽略，但它们仍计入大小和条目数限制。
 
-## License features
+## 许可证功能
 
-There's no license feature for packages themselves. The feature is available on n8n Cloud and self-hosted n8n, on all plans and editions, and export needs no license feature at all.
+包功能本身没有对应的许可证功能。该功能在 n8n Cloud 和自托管 n8n 上的所有套餐和版本都可用，导出更是完全不需要任何许可证功能。
 
-Import checks two license features, and only for what it would actually do:
+导入会检查两项许可证功能，且只针对它真正要做的事：
 
-* **Folders**, when the import actually creates or removes a folder. A folder package always needs it, even when its folders already exist on the target.
-* **Variables**, only when the import would actually create or overwrite a variable. A package whose variables all resolve on the target writes none, so it needs neither the license nor a variable scope.
+* **文件夹**，当导入真正创建或移除文件夹时。文件夹包始终需要它，即使其文件夹在目标上早已存在。
+* **变量**，仅当导入真正创建或覆盖变量时。变量在目标上全部能解析的包一个变量都不写，因此既不需要许可证也不需要变量作用域。
 
-Importing a project package also needs a license that supports team projects.
+导入项目包还需要支持团队项目的许可证。
 
-A missing license feature returns a `403` naming the feature.
+缺少许可证功能会返回 `403`，并注明缺少的功能。
 
-Packages are only reachable through the [n8n API](/connect/n8n-api/), so the API has to be enabled on the instance. To stop packages moving in or out of an instance, [disable the public API](/deploy/host-n8n/configure-n8n/security/disable-the-public-api/), or don't issue API keys carrying the `workflow:export`, `agent:export`, `project:export`, `workflow:import`, and `agent:import` scopes.
+包只能通过 [n8n API](/connect/n8n-api/) 访问，所以实例上必须启用 API。要阻止包进出某个实例，可以[禁用公共 API](/deploy/host-n8n/configure-n8n/security/disable-the-public-api/)，或者不要签发带有 `workflow:export`、`agent:export`、`project:export`、`workflow:import` 和 `agent:import` 作用域的 API key。
 
-## API key scopes
+## API key 作用域
 
-The package endpoints authenticate with an API key, and the import is attributed to that key's user.
+包端点使用 API key 做身份验证，导入操作会计入该 key 所属用户名下。
 
-### Export
+### 导出 <a id="export"></a>
 
-| Scope             | Needed when                                                                   |
+| 作用域            | 需要它的时机                                                                   |
 | ----------------- | ----------------------------------------------------------------------------- |
-| `workflow:export` | You name workflow or folder IDs. Folders use the workflow scope               |
-| `agent:export`    | You name agent IDs                                                            |
-| `project:export`  | You name project IDs, including for the agents in those projects              |
-| `variable:list`   | Variable values are bundled and the workflows reference at least one variable |
+| `workflow:export` | 你指定了工作流或文件夹 ID。文件夹使用工作流作用域               |
+| `agent:export`    | 你指定了智能体 ID                                                            |
+| `project:export`  | 你指定了项目 ID，包括这些项目中的智能体              |
+| `variable:list`   | 打包变量值，且工作流引用了至少一个变量 |
 
-### Import
+### 导入 <a id="import"></a>
 
-| Scope                               | Needed when                                                                                                                                                            |
+| 作用域                              | 需要它的时机                                                                                                                                                            |
 | ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `workflow:import`                   | The package contains workflows                                                                                                                                         |
-| `folder:create` and `folder:update` | The package is a folder package. A project package needs only `folder:create`, and only when the import actually creates a folder                                      |
-| `workflow:delete`                   | The import archives or restores an existing workflow, the folder conflict policy `overwrite` actually removes a workflow, or `--deleted-workflow-ids` names a workflow |
-| `folder:delete`                     | The folder conflict policy `overwrite`, set directly or through `--project-conflict-policy=overwrite`, actually removes a folder                                       |
-| `workflow:activate`                 | The import plans to publish a workflow, including a republish under the default `--publishing-policy=preserve-published-state`                                         |
-| `workflow:deactivate`               | The import plans to unpublish a workflow under `--publishing-policy=match-source` or `unpublish-all`                                                                   |
-| `project:create`                    | The import actually creates a project                                                                                                                                  |
-| `project:update`                    | The import actually changes a project's details under `--project-conflict-policy=overwrite`                                                                            |
-| `credential:create`                 | The import actually creates a credential under `--credential-missing-mode=create-with-values`                                                                          |
-| `credential:update`                 | The import actually changes a credential under `--credential-conflict-policy=overwrite`                                                                                |
-| `dataTable:create`                  | The package references data tables and `--data-table-missing-mode` is `create`                                                                                         |
-| `dataTable:update`                  | The import actually changes a data table under `--data-table-schema-conflict-policy=overwrite` or `overwrite-non-destructive`                                          |
-| `variable:create`                   | The import actually creates a variable                                                                                                                                 |
-| `variable:update`                   | The import actually overwrites a variable                                                                                                                              |
-| `tag:create`                        | The import actually creates a tag                                                                                                                                      |
-| `tag:update`                        | The import actually renames or reconciles a tag                                                                                                                        |
+| `workflow:import`                   | 包里包含工作流                                                                                                                                         |
+| `folder:create` 和 `folder:update` | 包是文件夹包。项目包只需要 `folder:create`，且仅在导入真正创建文件夹时                                      |
+| `workflow:delete`                   | 导入会归档或恢复既有工作流、文件夹冲突策略 `overwrite` 真正移除了某个工作流，或 `--deleted-workflow-ids` 指定了某个工作流 |
+| `folder:delete`                     | 文件夹冲突策略 `overwrite`（直接设置或通过 `--project-conflict-policy=overwrite` 间接设置）真正移除了某个文件夹                                       |
+| `workflow:activate`                 | 导入计划发布某个工作流，包括默认 `--publishing-policy=preserve-published-state` 下的重新发布                                         |
+| `workflow:deactivate`               | 导入计划在 `--publishing-policy=match-source` 或 `unpublish-all` 下取消发布某个工作流                                                                   |
+| `project:create`                    | 导入真正创建了项目                                                                                                                                  |
+| `project:update`                    | 导入在 `--project-conflict-policy=overwrite` 下真正修改了项目详情                                                                            |
+| `credential:create`                 | 导入在 `--credential-missing-mode=create-with-values` 下真正创建了凭据                                                                          |
+| `credential:update`                 | 导入在 `--credential-conflict-policy=overwrite` 下真正修改了凭据                                                                                |
+| `dataTable:create`                  | 包引用了数据表，且 `--data-table-missing-mode` 为 `create`                                                                                         |
+| `dataTable:update`                  | 导入在 `--data-table-schema-conflict-policy=overwrite` 或 `overwrite-non-destructive` 下真正修改了数据表                                          |
+| `variable:create`                   | 导入真正创建了变量                                                                                                                                 |
+| `variable:update`                   | 导入真正覆盖了变量                                                                                                                              |
+| `tag:create`                        | 导入真正创建了标签                                                                                                                                  |
+| `tag:update`                        | 导入真正重命名或调和（reconcile）了标签                                                                                                                        |
 
-An import with agents also needs agent and skill scopes, depending on what it creates, updates, and publishes.
+含智能体的导入还需要智能体和技能作用域，取决于它创建、更新和发布了什么。
 
-The same scopes apply when you [import a selection from a project package](/build/manage-workflows/n8n-packages/import-a-package/#import-a-selection-from-a-project-package).
+[从项目包中选择性导入](/build/manage-workflows/n8n-packages/import-a-package/#从项目包中选择性导入-)时适用同样的作用域。
 
-Most scopes are judged from what the import will really write, so a package whose tags or variables all already match on the target needs no tag or variable scope. The exceptions are `workflow:import`, `workflow:delete` for `--deleted-workflow-ids`, the folder scopes for a folder package, and `dataTable:create` for a workflow or folder package. These are judged from what the package declares and the options you pass, so a workflow or folder package needs `dataTable:create` even when every referenced table already exists.
+大多数作用域根据导入真正会写入的内容来判定，所以一个标签或变量在目标上全部已经匹配的包，不需要标签或变量作用域。例外是 `workflow:import`、针对 `--deleted-workflow-ids` 的 `workflow:delete`、文件夹包所需的文件夹作用域，以及工作流包和文件夹包所需的 `dataTable:create`。这些根据包声明的内容和你传入的选项判定，所以工作流包或文件夹包即使引用的表全都已存在，也需要 `dataTable:create`。
 
-A member-role API key can't import a project package that creates a project or changes its details, because `project:create` and `project:update` are owner and admin scopes. Members can hold every other scope in these tables.
+成员（member）角色的 API key 无法导入会创建项目或修改项目详情的项目包，因为 `project:create` 和 `project:update` 是 owner 和 admin 作用域。成员可以持有这些表中其余的全部作用域。
 
-API key scopes are checked on top of your own permissions, not instead of them. On export you can only take what you can read, so n8n checks your access to each workflow, folder, project, and credential. On import it checks your permission to write to the target project. A credential you can't read is recorded as a requirement rather than bundled, so a partial view of an instance produces a package that says plainly what the target has to supply.
+API key 作用域是在你自身权限之外额外检查的，而不是取而代之。导出时你只能带走自己能读取的内容，所以 n8n 会检查你对每个工作流、文件夹、项目和凭据的访问权限。导入时它检查你是否对目标项目有写入权限。你无权读取的凭据会被记录为需求项而不是打包进来，因此对实例的不完整可见性会产生一个明确写出"目标需要补齐什么"的包。
 
-If your role doesn't let you create a tag, or create or change a data table, n8n reports a blocking issue rather than a `403`. A missing API key scope is a `403`. See [Why an import is refused](/build/manage-workflows/n8n-packages/how-import-works/#why-an-import-is-refused).
+如果你的角色不允许你创建标签，或创建、修改数据表，n8n 会报告一个阻塞问题而不是 `403`。缺少 API key 作用域才是 `403`。参见[导入被拒绝的原因](/build/manage-workflows/n8n-packages/how-import-works/#导入被拒绝的原因-)。
 
-## Variable limit
+## 变量限额
 
-Instances have a limit on how many variables they can hold, counted across global and project-scoped variables together. n8n refuses an import whose new variables would take you over the limit, before writing anything. The issue tells you the limit, the headroom left, how many the import wanted, and which variables they were.
+实例对能容纳的变量数量有上限，全局与项目作用域变量合并计算。如果新变量会让你超出限额，n8n 在写入任何内容之前就会拒绝导入。该问题会告诉你限额是多少、剩余余量、导入想要多少个，以及具体是哪些变量。
 
-Only new variables count against the limit. Overwriting an existing variable consumes no headroom, because that variable already counts. n8n also counts what the import would really create, so one global variable needed by several projects in a package counts once.
+只有新变量计入限额。覆盖既有变量不占用余量，因为那个变量本来就已经计入。n8n 统计的也是导入真正会创建的数量，所以一个被包里多个项目共同需要的全局变量只计一次。
 
-## Events
+## 事件
 
-Both operations emit events on the log streaming and telemetry paths, so you can audit who moved what.
+两种操作都会在日志流和遥测路径上发出事件，方便你审计谁移动了什么。
 
-| Event                                  | Emitted when       |
+| 事件                                   | 触发时机       |
 | -------------------------------------- | ------------------ |
-| `n8n.audit.n8n-package.export.success` | An export succeeds |
-| `n8n.audit.n8n-package.export.failed`  | An export fails    |
-| `n8n.audit.n8n-package.import.success` | An import succeeds |
-| `n8n.audit.n8n-package.import.failed`  | An import fails    |
+| `n8n.audit.n8n-package.export.success` | 导出成功 |
+| `n8n.audit.n8n-package.export.failed`  | 导出失败    |
+| `n8n.audit.n8n-package.import.success` | 导入成功 |
+| `n8n.audit.n8n-package.import.failed`  | 导入失败    |
 
-Subscribe a log streaming destination to all four to track every package moving in or out of the instance. Log streaming events carry entity IDs, and the matching telemetry events carry per-entity counts instead. A failure event classifies the reason as `access-denied`, `entity-not-found`, `blocked`, or `validation`.
+给日志流目的地订阅全部四个事件，即可追踪进出实例的每一个包。日志流事件携带实体 ID，对应的遥测事件则携带按实体统计的数量。失败事件会把原因归类为 `access-denied`、`entity-not-found`、`blocked` 或 `validation`。
 
-For what each event's payload holds, see [Events](/build/manage-workflows/n8n-packages/export-a-package/#events) on the export page and [Events](/build/manage-workflows/n8n-packages/import-a-package/#events) on the import page.
+每个事件的载荷包含什么，请参见导出页的[事件](/build/manage-workflows/n8n-packages/export-a-package/#事件-)和导入页的[事件](/build/manage-workflows/n8n-packages/import-a-package/#事件-)。
 
-## Read next
+## 后续阅读
 
-* [Export a package](/build/manage-workflows/n8n-packages/export-a-package/) and [Import a package](/build/manage-workflows/n8n-packages/import-a-package/) for the options these limits apply to.
-* [How import works](/build/manage-workflows/n8n-packages/how-import-works/) for how the license and scope checks fit into an import.
+* [导出包](/build/manage-workflows/n8n-packages/export-a-package/)和[导入包](/build/manage-workflows/n8n-packages/import-a-package/)：这些限制所作用的选项。
+* [导入的工作方式](/build/manage-workflows/n8n-packages/how-import-works/)：许可证和作用域检查在导入中的位置。
 
-## Related resources
+## 相关资源
 
-* [n8n packages](/build/manage-workflows/n8n-packages/)
-* [Package format](/build/manage-workflows/n8n-packages/package-format/)
-* [Export a package](/build/manage-workflows/n8n-packages/export-a-package/)
-* [Import a package](/build/manage-workflows/n8n-packages/import-a-package/)
-* [How import works](/build/manage-workflows/n8n-packages/how-import-works/)
+* [n8n 包](/build/manage-workflows/n8n-packages/)
+* [包格式](/build/manage-workflows/n8n-packages/package-format/)
+* [导出包](/build/manage-workflows/n8n-packages/export-a-package/)
+* [导入包](/build/manage-workflows/n8n-packages/import-a-package/)
+* [导入的工作方式](/build/manage-workflows/n8n-packages/how-import-works/)
 

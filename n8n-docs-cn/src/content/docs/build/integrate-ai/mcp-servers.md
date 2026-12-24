@@ -1,49 +1,49 @@
 ---
-title: "MCP servers"
-description: "Connect an AI agent to an MCP registry server in one click."
+title: "MCP 服务器"
+description: "一键把 AI 智能体连接到 MCP 注册表服务器。"
 ---
 
 
-Connect an AI agent to an MCP registry server in one click.
+一键把 AI 智能体连接到 MCP 注册表服务器。
 
-n8n's node panel includes a registry of [Model Context Protocol (MCP)](https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro) servers you can connect to an agent in one click. Select a server, sign in, and its tools are available to your agent.
+n8n 的节点面板内置了一个 [Model Context Protocol（MCP）](https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro)服务器注册表，你可以一键把其中的服务器连接到智能体。选择一个服务器，登录，它的工具就可以供你的智能体使用。
 
-You can also connect MCP servers in the registry to [n8n Assistant](/build/ways-of-building-workflows/n8n-assistant/).
+你还可以把注册表中的 MCP 服务器连接到 [n8n Assistant](/build/ways-of-building-workflows/n8n-assistant/)。
 
-## Add a registry server to an agent
+## 把注册表服务器添加到智能体
 
-1. Open the tools panel on an [AI Agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/) node in the canvas (by clicking on "Tool +"), or in [Build and manage agents](/build/build-and-manage-agents/#添加工具) by clicking on "Add Tool".
-2. Search for the service you want to connect with the search bar (such as Notion or Linear) or click the "MCP Servers" section to view all available servers.
-3. Select the server, then sign in when prompted.
-4. Choose which of the server's tools to expose to the agent with "Tools to include": all, a selected list, or all except a selected list.
+1. 在画布上打开 [AI Agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/) 节点的工具面板（点击"Tool +"），或在[构建和管理智能体](/build/build-and-manage-agents/#添加工具)中点击"Add Tool"。
+2. 用搜索栏搜索你想连接的服务（例如 Notion 或 Linear），或点击"MCP Servers"分区查看所有可用服务器。
+3. 选择该服务器，然后在提示时登录。
+4. 通过"Tools to include"选择把该服务器的哪些工具暴露给智能体：全部、选中的列表，或除选中列表之外的全部。
 
-n8n creates an [MCP credential](/integrations/builtin/credentials/mcp/) automatically when you sign in from the panel.
+当你从面板登录时，n8n 会自动创建 [MCP 凭据](/integrations/builtin/credentials/mcp/)。
 
-## Find available servers
+## 查找可用服务器
 
-The list of registry servers changes often. Browse the current list in the node panel instead of relying on a static list here.
+注册表服务器的列表变化频繁。请在节点面板中浏览当前列表，不要依赖这里的静态清单。
 
-Some servers need setup on the provider's side before you can connect, and have their own page. Refer to [Databricks Genie One MCP server](/integrations/builtin/cluster-nodes/sub-nodes/n8n-mcp-registry-databricksgenie/) for the OAuth scope an admin must add and the agent settings Genie needs. For Supabase, follow the [Supabase OAuth2 credential setup](/integrations/builtin/credentials/supabase/#using-oauth2), including the application permissions required by the Supabase MCP server.
+有些服务器需要先在提供商一侧完成设置才能连接，它们有独立的页面。管理员需要添加的 OAuth scope 以及 Genie 所需的智能体设置，请参阅 [Databricks Genie One MCP server](/integrations/builtin/cluster-nodes/sub-nodes/n8n-mcp-registry-databricksgenie/)。对于 Supabase，请按照 [Supabase OAuth2 凭据设置](/integrations/builtin/credentials/supabase/#using-oauth2)操作，包括 Supabase MCP 服务器所需的应用权限。
 
-If the server you want isn't in the registry yet, use the [MCP Client Tool](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-toolmcp/) node to connect to any MCP server manually with its connection URL and credentials.
+如果你想要的服务器还不在注册表中，可以使用 [MCP Client Tool](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-toolmcp/) 节点，用它的连接 URL 和凭据手动连接任意 MCP 服务器。
 
-## How to choose between a built-in tool (node) and an MCP server as an agent tool
+## 如何在内置工具（节点）与 MCP 服务器之间选择智能体工具
 
-Both give an agent access to a service. A built-in tool gives you tighter control, because you fix the operation and can pin parameters so the model only fills in the fields you leave open. An MCP server gives the agent more room, at the cost of control and more context per call.
+两者都能让智能体访问某个服务。内置工具的控制更精细，因为你可以固定操作，还可以固定参数，让模型只填写你留空的字段。MCP 服务器则给智能体更大的发挥空间，代价是控制力下降，且每次调用的上下文更多。
 
-|                        | Built-in tool (n8n integration)                                                                                                        | MCP server                                                                  |
+|                        | 内置工具（n8n 集成）                                                                                                        | MCP 服务器                                                                  |
 | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| **Use when**           | You know which action the agent needs and want it tightly scoped                                                                       | The agent needs a range of actions, or you don't know in advance which one  |
-| **Scope**              | One node operation, for example send a Slack message                                                                                   | Every tool the server exposes, from one single connection                   |
-| **You configure**      | Any parameters you want fixed, e.g. which channel, message type or message text                                                        | The tools you want to allow or exclude                                      |
-| **The agent supplies** | Only the fields you [leave open to the model](/build/integrate-ai/ai-examples/use-ai-for-parameters/), you choose | Which tool call to make (out of the allowed tools) and all of its arguments |
+| **适用场景**           | 你明确知道智能体需要哪个操作，并希望范围严格受限                                                                       | 智能体需要一组操作，或者你事先不确定是哪一个  |
+| **范围**              | 单个节点操作，例如发送一条 Slack 消息                                                                                   | 一次连接即可获得服务器暴露的所有工具                   |
+| **由你配置**      | 任何你想固定的参数，例如频道、消息类型或消息文本                                                        | 你想允许或排除的工具                                      |
+| **由智能体提供** | 只有你[留给模型填写](/build/integrate-ai/ai-examples/use-ai-for-parameters/)的那些字段 | 调用哪个工具（在允许的工具范围内）及其全部参数 |
 
-## Related resources
+## 相关资源
 
-* [Integrate AI](/build/integrate-ai/)
-* [Build custom MCP servers](/build/integrate-ai/build-custom-mcp-servers/)
-* [Understand AI components](/build/integrate-ai/understand-ai-components/)
-* [LangChain in n8n](/build/integrate-ai/langchain-in-n8n/)
-* [Test and improve AI workflows](/build/integrate-ai/test-and-improve-ai-workflows/)
-* [AI examples](/build/integrate-ai/ai-examples/)
+* [集成 AI](/build/integrate-ai/)
+* [构建自定义 MCP 服务器](/build/integrate-ai/build-custom-mcp-servers/)
+* [理解 AI 组件](/build/integrate-ai/understand-ai-components/)
+* [n8n 中的 LangChain](/build/integrate-ai/langchain-in-n8n/)
+* [测试并改进 AI 工作流](/build/integrate-ai/test-and-improve-ai-workflows/)
+* [AI 示例](/build/integrate-ai/ai-examples/)
 
