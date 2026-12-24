@@ -1,115 +1,115 @@
 ---
-title: "Deploy to Hetzner"
+title: "部署到 Hetzner"
 ---
 
 
-This hosting guide shows you how to self-host n8n on a Hetzner cloud server. It uses:
+本托管指南演示如何在 Hetzner 云服务器上自托管 n8n。它使用：
 
-* [Caddy](https://caddyserver.com) (a reverse proxy) to allow access to the Server from the internet.
-* [Docker Compose](https://docs.docker.com/compose/) to create and define the application components and how they work together.
+* [Caddy](https://caddyserver.com)（一个反向代理）让互联网可以访问服务器。
+* [Docker Compose](https://docs.docker.com/compose/) 用于创建并定义应用的各个组件及其协作方式。
 
-Once n8n is up and running, an optional last section covers adding n8n Assistant.
+n8n 启动运行后，最后一节是可选内容，介绍如何添加 n8n Assistant。
 
 :::note
-**Self-hosting knowledge prerequisites**
+**自托管知识前置条件**
 
-Self-hosting n8n requires technical knowledge, including:
+自托管 n8n 需要一定的技术知识，包括：
 
-* Setting up and configuring servers and containers
-* Managing application resources and scaling
-* Securing servers and applications
-* Configuring n8n
+* 搭建和配置服务器与容器
+* 管理应用资源与扩缩容
+* 保护服务器与应用安全
+* 配置 n8n
 
-n8n recommends self-hosting for expert users. Mistakes can lead to data loss, security issues, and downtime. If you aren't experienced at managing servers, n8n recommends [n8n Cloud](https://n8n.io/cloud/).
+n8n 建议只有专家用户才自行托管。操作失误可能导致数据丢失、安全问题与停机。如果你没有管理服务器的经验，n8n 推荐 [n8n Cloud](https://n8n.io/cloud/)。
 :::
 
 :::note
-**Stable and Beta versions**
+**稳定版与 Beta 版**
 
-n8n releases a new minor version most weeks. The `stable` version is for production use. `beta` is the most recent release. The `beta` version may be unstable. To report issues, use the [forum](https://community.n8n.io/c/questions/12).
+n8n 大多数周都会发布新的次版本。`stable` 版本面向生产使用；`beta` 是最新的发布版本，可能不稳定。如需报告问题，请使用[论坛](https://community.n8n.io/c/questions/12)。
 
-Current `stable`: 3.7.5 Current `beta`: 3.8.1
+当前 `stable`：3.7.5 当前 `beta`：3.8.1
 :::
 
-## Create a server <a id="create-a-server"></a>
+## 创建服务器 <a id="create-a-server"></a>
 
-1. [Log in](https://console.hetzner.cloud/) to the Hetzner Cloud Console.
-2. Select the project to host the server, or create a new project by selecting **+ NEW PROJECT**.
-3. Select **+ CREATE SERVER** on the project tile you want to add it to.
+1. [登录](https://console.hetzner.cloud/) Hetzner Cloud 控制台。
+2. 选择要承载服务器的项目，或选择 **+ NEW PROJECT** 新建一个项目。
+3. 在要加入的项目卡片上选择 **+ CREATE SERVER**。
 
-You can change most of the settings to suit your needs, but as this guide uses Docker to run the application, under the **Image** section, select "Docker CE" from the **APPS** tab.
+大多数设置都可以按你的需求调整，但由于本指南使用 Docker 运行应用，请在 **Image** 部分从 **APPS** 标签页中选择 "Docker CE"。
 
 :::note
-**Type**
+**类型**
 
-When creating the server, Hetzner asks you to choose a plan. For most usage levels, the CPX11 type is enough. If you plan to add n8n Assistant, choose a plan with at least 4 GB RAM / 2 vCPU instead. CPX11 doesn't have enough headroom once the sandbox is added.
+创建服务器时，Hetzner 会让你选择套餐。对大多数使用量来说，CPX11 类型就足够。如果你计划添加 n8n Assistant，请改选至少 4 GB 内存 / 2 vCPU 的套餐。加入沙箱之后 CPX11 的余量不够。
 :::
 
 :::note
-**SSH keys**
+**SSH 密钥**
 
-Hetzner lets you choose between SSH and password-based authentication. SSH is more secure. The rest of this guide assumes you are using SSH.
+Hetzner 允许你在 SSH 和密码认证之间选择。SSH 更安全。本指南余下内容假设你使用 SSH。
 :::
 
-## Log in to your server <a id="log-in-to-your-server"></a>
+## 登录你的服务器 <a id="log-in-to-your-server"></a>
 
-The rest of this guide requires you to log in to the server using a terminal with SSH. Refer to [Access with SSH/rsync/BorgBackup](https://docs.hetzner.com/robot/storage-box/access/access-ssh-rsync-borg) for more information. You can find the public IP in the listing of the servers in your project.
+本指南余下的部分要求你用终端通过 SSH 登录服务器。更多信息请参阅[用 SSH/rsync/BorgBackup 访问](https://docs.hetzner.com/robot/storage-box/access/access-ssh-rsync-borg)。你可以在项目的服务器列表中找到公网 IP。
 
-## Install Docker Compose <a id="install-docker-compose"></a>
+## 安装 Docker Compose <a id="install-docker-compose"></a>
 
-The Hetzner Docker app image doesn't have Docker compose installed. Install it with the following commands:
+Hetzner 的 Docker 应用镜像没有安装 Docker compose。用以下命令安装：
 
 ```shell
 apt update && apt -y upgrade
 apt install docker-compose-plugin
 ```
 
-## Clone configuration repository <a id="clone-configuration-repository"></a>
+## 克隆配置仓库 <a id="clone-configuration-repository"></a>
 
-Docker Compose, n8n, and Caddy require a series of folders and configuration files. You can clone these from [this repository](https://github.com/n8n-io/n8n-docker-caddy) into the root user folder of the server. The following steps will tell you which file to change and what changes to make.
+Docker Compose、n8n 和 Caddy 需要一系列文件夹和配置文件。你可以从[这个仓库](https://github.com/n8n-io/n8n-docker-caddy)把它们克隆到服务器的 root 用户目录。下面的步骤会说明要改哪个文件、怎么改。
 
-Clone the repository with the following command:
+用以下命令克隆仓库：
 
 ```shell
 git clone https://github.com/n8n-io/n8n-docker-caddy.git
 ```
 
-And change directory to the root of the repository you cloned:
+然后切换到克隆下来的仓库根目录：
 
 ```shell
 cd n8n-docker-caddy
 ```
 
-## Default folders and files <a id="default-folders-and-files"></a>
+## 默认文件夹与文件 <a id="default-folders-and-files"></a>
 
-The host operating system (the server) copies the two folders you created to Docker containers to make them available to Docker. The two folders are:
+宿主操作系统（服务器）会把你创建的两个文件夹复制到 Docker 容器中，使其对 Docker 可用。这两个文件夹是：
 
-* `caddy_config`: Holds the Caddy configuration files.
-* `local_files`: A folder for files you upload or add using n8n.
+* `caddy_config`：存放 Caddy 的配置文件。
+* `local_files`:存放你用 n8n 上传或添加的文件的文件夹。
 
-### Create Docker volume <a id="create-docker-volume"></a>
+### 创建 Docker 卷 <a id="create-docker-volume"></a>
 
-To persist the Caddy cache between restarts and speed up start times, create [a Docker volume](https://docs.docker.com/storage/volumes/) that Docker reuses between restarts:
+为了让 Caddy 缓存在重启之间保留并加快启动速度，创建一个 Docker 会在重启之间复用的 [Docker 卷](https://docs.docker.com/storage/volumes/)：
 
 ```shell
 docker volume create caddy_data
 ```
 
-Create a Docker volume for the n8n data:
+为 n8n 数据创建一个 Docker 卷：
 
 ```shell
 sudo docker volume create n8n_data
 ```
 
-## Set up DNS <a id="set-up-dns"></a>
+## 设置 DNS <a id="set-up-dns"></a>
 
-n8n typically operates on a subdomain. Create a DNS record with your provider for the subdomain and point it to the IP address of the server. The exact steps for this depend on your DNS provider, but typically you need to create a new "A" record for the n8n subdomain. DigitalOcean provide [An Introduction to DNS Terminology, Components, and Concepts](https://www.digitalocean.com/community/tutorials/an-introduction-to-dns-terminology-components-and-concepts).
+n8n 通常运行在一个子域名上。在你的域名服务商处为该子域名创建 DNS 记录，并指向服务器的 IP 地址。具体步骤取决于你的 DNS 服务商，但通常你需要为 n8n 子域名创建一条新的 "A" 记录。DigitalOcean 提供了 [DNS 术语、组件与概念入门](https://www.digitalocean.com/community/tutorials/an-introduction-to-dns-terminology-components-and-concepts)。
 
-## Open ports <a id="open-ports"></a>
+## 开放端口 <a id="open-ports"></a>
 
-n8n runs as a web application, so the server needs to allow incoming access to traffic on port 80 for non-secure traffic, and port 443 for secure traffic.
+n8n 作为 Web 应用运行，因此服务器需要放行入站流量：非加密流量走端口 80，加密流量走端口 443。
 
-Open the following ports in the server's firewall by running the following two commands:
+运行以下两条命令，在服务器的防火墙中开放这些端口：
 
 ```shell
 sudo ufw allow 80
@@ -117,45 +117,45 @@ sudo ufw allow 443
 ```
 
 :::note
-If you add n8n Assistant later, its sandbox services stay internal to the Compose network. You don't need to open any additional ports for them.
+如果你之后添加 n8n Assistant，它的沙箱服务会保留在 Compose 网络内部，你不需要为它们开放任何额外端口。
 :::
 
-## Configure n8n <a id="configure-n8n"></a>
+## 配置 n8n <a id="configure-n8n"></a>
 
-n8n needs some environment variables set to pass to the application running in the Docker container. The example `.env` file contains placeholders you need to replace with values of your own.
+n8n 需要设置一些环境变量，传递给 Docker 容器中运行的应用。示例 `.env` 文件包含若干占位符，你需要用自己的取值替换。
 
-Open the file with the following command:
+用以下命令打开文件：
 
 ```shell
 nano .env
 ```
 
-The file contains inline comments to help you know what to change.
+文件里有内联注释，帮你判断要改什么。
 
-Refer to [Environment variables](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/) for n8n environment variables details.
+关于 n8n 环境变量的详细信息，请参阅[环境变量](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/)。
 
-## The Docker Compose file <a id="the-docker-compose-file"></a>
+## Docker Compose 文件 <a id="the-docker-compose-file"></a>
 
-The Docker Compose file (`docker-compose.yml`) defines the services the application needs, in this case Caddy and n8n. There's no separate database service. n8n uses its built-in SQLite database by default.
+Docker Compose 文件（`docker-compose.yml`）定义应用所需的服务，这里就是 Caddy 和 n8n。没有单独的数据库服务。n8n 默认使用内置的 SQLite 数据库。
 
-* The Caddy service definition defines the ports it uses and the local volumes to copy to the containers.
-* The n8n service definition defines the ports it uses, the environment variables n8n needs to run (some defined in the `.env` file), and the volumes it needs to copy to the containers.
+* Caddy 的 service 定义声明了它使用的端口，以及要复制到容器中的本地卷。
+* n8n 的 service 定义声明了它使用的端口、n8n 运行所需的环境变量（部分定义在 `.env` 文件中），以及要复制到容器中的卷。
 
-The Docker Compose file uses the environment variables set in the `.env` file, so you shouldn't need to change it's content, but to take a look, run the following command:
+Docker Compose 文件使用 `.env` 文件中设置的环境变量，所以你不需要改动它的内容；想看一眼的话，运行以下命令：
 
 ```shell
 nano docker-compose.yml
 ```
 
-## Configure Caddy <a id="configure-caddy"></a>
+## 配置 Caddy <a id="configure-caddy"></a>
 
-Caddy needs to know which domains it should serve, and which port to expose to the outside world. Edit the `Caddyfile` file in the `caddy_config` folder.
+Caddy 需要知道它要服务哪些域名，以及向外部世界暴露哪个端口。编辑 `caddy_config` 文件夹中的 `Caddyfile`。
 
 ```shell
 nano caddy_config/Caddyfile
 ```
 
-Change the placeholder subdomain to yours. If you followed the steps to name the subdomain n8n, your full domain is similar to `n8n.example.com`. The `n8n` in the `reverse_proxy` setting tells Caddy to use the service definition defined in the `docker-compose.yml` file:
+把占位子域名改成你自己的。如果你按前面的步骤把子域名命名为 n8n，那么完整域名类似 `n8n.example.com`。`reverse_proxy` 设置中的 `n8n` 告诉 Caddy 使用 `docker-compose.yml` 文件中定义的 service 定义：
 
 ```
 n8n.<domain>.<suffix> {
@@ -165,37 +165,37 @@ n8n.<domain>.<suffix> {
 }
 ```
 
-## Start Docker Compose <a id="start-docker-compose"></a>
+## 启动 Docker Compose <a id="start-docker-compose"></a>
 
-Start n8n and Caddy with the following command:
+用以下命令启动 n8n 和 Caddy：
 
 ```shell
 docker compose up -d
 ```
 
-This may take a few minutes.
+这可能需要几分钟。
 
-## Test your setup <a id="test-your-setup"></a>
+## 测试你的部署 <a id="test-your-setup"></a>
 
-In your browser, open the URL formed of the subdomain and domain name defined earlier. Enter the user name and password defined earlier, and you should be able to access n8n.
+在浏览器中打开由前面定义的子域名和域名组成的 URL。输入前面定义的用户名和密码，你应该就能访问 n8n 了。
 
-## Stop n8n and Caddy <a id="stop-n8n-and-caddy"></a>
+## 停止 n8n 和 Caddy <a id="stop-n8n-and-caddy"></a>
 
-You can stop n8n and Caddy with the following command:
+你可以用以下命令停止 n8n 和 Caddy：
 
 ```shell
 sudo docker compose stop
 ```
 
-## Optional: Add n8n Assistant <a id="optional-add-n8n-assistant"></a>
+## 可选：添加 n8n Assistant <a id="optional-add-n8n-assistant"></a>
 
-n8n Assistant needs a sandbox to run code in. You can add the same sandbox stack used in the [Docker Compose guide](/deploy/host-n8n/install-options/install-using-docker-compose/) to this setup. A few things are worth knowing before you start:
+n8n Assistant 需要一个沙箱来运行代码。你可以把 [Docker Compose 指南](/deploy/host-n8n/install-options/install-using-docker-compose/)中使用的同一套沙箱栈加到这套部署里。开始之前有几点值得注意：
 
-* This sandbox is for development and testing only. The stack below uses n8n's own bundled sandbox (`n8n-sandbox`), whose runner runs with `privileged: true` and gives weak isolation. Since a Hetzner server with a public domain is often a real deployment, don't use this stack for production. Run nothing else on the server. If you need a more isolated sandbox on a single Linux VM, [install Sysbox on the VM](https://github.com/n8n-io/n8n-sandbox-service/blob/main/docs/quickstart-linux.md) and follow its steps to run the runner with Sysbox instead of `privileged: true`. The Compose file in this guide doesn't include those changes. See [Set up n8n Assistant](/deploy/host-n8n/configure-n8n/set-up-n8n-assistant/) for other production options.
-* **Resize if needed.** The sandbox runner uses Docker-in-Docker, which needs more headroom than n8n alone. Make sure you provision at least 4 GB RAM / 2 vCPU.
-* **No networking changes required.** Caddy only ever proxies n8n itself; the sandbox services stay internal to the Compose network and don't need DNS, firewall, or Caddyfile changes.
+* 这个沙箱只用于开发和测试。下面的栈使用 n8n 自带的沙箱（`n8n-sandbox`），其 runner 以 `privileged: true` 运行，隔离性较弱。由于带公网域名的 Hetzner 服务器往往就是真实部署，不要把这个栈用于生产环境。不要在这台服务器上运行任何其他东西。如果你需要在单台 Linux VM 上获得隔离更强的沙箱，可以[在 VM 上安装 Sysbox](https://github.com/n8n-io/n8n-sandbox-service/blob/main/docs/quickstart-linux.md)，并按其步骤用 Sysbox 而不是 `privileged: true` 来运行 runner。本指南的 Compose 文件不包含这些改动。其他生产方案请参阅[设置 n8n Assistant](/deploy/host-n8n/configure-n8n/set-up-n8n-assistant/)。
+* **必要时先扩容**。 沙箱 runner 使用 Docker-in-Docker，比单独跑 n8n 需要更多余量。请确保至少配置 4 GB 内存 / 2 vCPU。
+* **无需改动网络**。 Caddy 只代理 n8n 本身；沙箱服务保持在 Compose 网络内部，不需要 DNS、防火墙或 Caddyfile 的任何改动。
 
-1. Add the sandbox secrets to `.env`, alongside the variables already there:
+1. 把沙箱密钥加进 `.env`，与已有变量放在一起：
 
    ```
    # Sandbox service secrets — pick your own values
@@ -206,7 +206,7 @@ n8n Assistant needs a sandbox to run code in. You can add the same sandbox stack
    # Web search: secret for the bundled SearXNG instance — pick your own value
    SEARXNG_SECRET=change-me-searxng-secret
    ```
-2. Create a `searxng-settings.yml` file alongside your other config files (the stock SearXNG image only serves HTML; this turns on the JSON API n8n's web search needs):
+2. 在其他配置文件旁边创建一个 `searxng-settings.yml` 文件（原版 SearXNG 镜像只提供 HTML 输出；这一步会打开 n8n 网络搜索所需的 JSON API）：
 
    ```yaml
    use_default_settings: true
@@ -215,7 +215,7 @@ n8n Assistant needs a sandbox to run code in. You can add the same sandbox stack
        - html
        - json
    ```
-3. Open `docker-compose.yml` and add the sandbox and search services alongside the existing `caddy` and `n8n` services:
+3. 打开 `docker-compose.yml`，在已有的 `caddy` 和 `n8n` 服务旁边加上沙箱与搜索服务：
 
    ```yaml
    volumes:
@@ -296,7 +296,7 @@ n8n Assistant needs a sandbox to run code in. You can add the same sandbox stack
          - ./searxng-settings.yml:/etc/searxng/settings.yml:ro
        # Internal-only: n8n reaches it by service name. Never publish its port, and don't route Caddy to it.
    ```
-4. Add the matching sandbox variables to the existing `n8n` service's `environment` block:
+4. 把对应的沙箱变量加进已有 `n8n` 服务的 `environment` 块：
 
    ```yaml
    environment:
@@ -311,49 +311,49 @@ n8n Assistant needs a sandbox to run code in. You can add the same sandbox stack
     sandbox-api:
       condition: service_healthy
    ```
-5. Restart everything so the new services pick up the changes:
+5. 重启全部服务，让新服务加载改动：
 
    ```bash
    sudo docker compose up -d
    ```
-6. Add your model API key. See [Set up n8n Assistant](/deploy/host-n8n/configure-n8n/set-up-n8n-assistant/) for the full reference, including how to pick a model provider. Web search works out of the box via the bundled SearXNG service above; add a Brave Search key instead if you'd rather use that.
+6. 添加你的模型 API 密钥。完整说明（包括如何选择模型提供方）请参阅[设置 n8n Assistant](/deploy/host-n8n/configure-n8n/set-up-n8n-assistant/)。网络搜索通过上面的内置 SearXNG 服务开箱即用；如果你更想用 Brave Search，也可以改填 Brave Search 的密钥。
 
 :::caution
-Replace the `change-me-...` placeholders in `.env` with your own unique secrets before exposing this Droplet to the internet. `sandbox-runner-1` runs privileged Docker-in-Docker. Never publish its ports, and don't route Caddy to it.
+在把这个服务器暴露到互联网之前，请把 `.env` 里的 `change-me-...` 占位符换成你自己的唯一密钥。`sandbox-runner-1` 以特权方式运行 Docker-in-Docker。绝不要发布它的端口，也不要把 Caddy 路由到它。
 :::
 
-## Updating <a id="updating"></a>
+## 更新 <a id="updating"></a>
 
-If you run n8n using a Docker Compose file, follow these steps to update n8n:
+如果你用 Docker Compose 文件运行 n8n，按以下步骤更新 n8n：
 
 ```sh
-# Navigate to the directory containing your docker compose file <a id="navigate-to-the-directory-containing-your-docker-compose-file"></a>
+# 切换到包含 docker compose 文件的目录 <a id="navigate-to-the-directory-containing-your-docker-compose-file"></a>
 cd </path/to/your/compose/file/directory>
 
-# Pull latest version <a id="pull-latest-version"></a>
+# 拉取最新版本 <a id="pull-latest-version"></a>
 docker compose pull
 
-# Stop and remove older version <a id="stop-and-remove-older-version"></a>
+# 停止并移除旧版本 <a id="stop-and-remove-older-version"></a>
 docker compose down
 
-# Start the container <a id="start-the-container"></a>
+# 启动容器 <a id="start-the-container"></a>
 docker compose up -d
 ```
 
-## Next steps <a id="next-steps"></a>
+## 后续步骤 <a id="next-steps"></a>
 
-* Learn more about [configuring](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/) and [scaling](/deploy/host-n8n/configure-n8n/scaling/) n8n.
-* Or explore using n8n: try the [Quickstarts](/build-your-first-workflow/).
+* 进一步了解 n8n 的[配置](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/)与[扩缩容](/deploy/host-n8n/configure-n8n/scaling/)。
+* 或者开始探索 n8n 的用法：试试[快速开始](/build-your-first-workflow/)。
 
-## Related resources
+## 相关资源
 
-* [Use a cloud provider](/deploy/host-n8n/install-options/use-a-cloud-provider/)
+* [使用云提供商](/deploy/host-n8n/install-options/use-a-cloud-provider/)
 * [DigitalOcean](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-digital-ocean/)
 * [Heroku](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-heroku/)
 * [AWS](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-aws/)
 * [Azure](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-azure/)
 * [Google Cloud Run](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-google-cloud-run/)
 * [Google Kubernetes Engine](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-google-kubernetes/)
-* [OpenShift Local (CRC)](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-openshift-local-crc/)
-* [Use Docker Compose](/deploy/host-n8n/install-options/use-a-cloud-provider/use-docker-compose/)
+* [OpenShift Local（CRC）](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-openshift-local-crc/)
+* [使用 Docker Compose](/deploy/host-n8n/install-options/use-a-cloud-provider/use-docker-compose/)
 

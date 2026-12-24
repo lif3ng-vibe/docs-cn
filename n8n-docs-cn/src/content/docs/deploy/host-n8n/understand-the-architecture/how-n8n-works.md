@@ -1,20 +1,19 @@
 ---
-title: "How n8n works"
-description: "Understand n8n's architecture"
+title: "n8n 的工作原理"
+description: "了解 n8n 的架构"
 ---
 
 
-Understand n8n's architecture
+了解 n8n 的架构
 
-Understanding n8n's underlying architecture is helpful if you need to:
+如果你需要做以下事情，理解 n8n 的底层架构会很有帮助：
 
-* Embed n8n
-* Customize n8n's default databases
+* 嵌入 n8n
+* 自定义 n8n 的默认数据库
 
-This section is a work in progress. If you have questions, please try the [forum](https://community.n8n.io/) and let n8n know which architecture documents would be useful for you.
+本节内容仍在完善中。如果你有疑问，请到[论坛](https://community.n8n.io/)提问，并告诉 n8n 你希望看到哪些架构文档。
 
-## Related resources
+## 相关资源
 
-* [Understand the architecture](/deploy/host-n8n/understand-the-architecture/)
-* [Understand the database](/deploy/host-n8n/understand-the-architecture/understand-the-database/)
-
+* [了解架构](/deploy/host-n8n/understand-the-architecture/)
+* [了解数据库](/deploy/host-n8n/understand-the-architecture/understand-the-database/)

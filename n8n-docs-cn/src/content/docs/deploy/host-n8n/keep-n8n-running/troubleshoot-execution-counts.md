@@ -1,121 +1,120 @@
 ---
-title: "Troubleshoot execution counts"
-description: "Diagnose missing execution counts on self-hosted n8n, monitor the execution ledger, and replay parked rows."
+title: "排查执行计数问题"
+description: "排查自托管 n8n 上执行计数缺失的问题，监控执行账本，并重放已搁置的行。"
 ---
 
 
-Diagnose missing execution counts on self-hosted n8n, monitor the execution ledger, and replay parked rows.
+排查自托管 n8n 上执行计数缺失的问题，监控执行账本，并重放已搁置的行。
 
-n8n doesn't update its execution counts when a workflow runs. It records each execution in the execution ledger and adds it to the counts later. These counts drive the usage n8n reports for your license and your [workflow execution limit](/administer/policies-and-limits/limit-workflow-executions/) usage. They also appear in the `n8n_production_executions`, `n8n_production_root_executions`, and `n8n_manual_executions` metrics on your [Prometheus `/metrics` endpoint](/deploy/host-n8n/keep-n8n-running/monitor-n8n/#metrics).
+工作流运行时，n8n 并不会立即更新执行计数，而是把每次执行记录到执行账本（execution ledger）中，之后再计入计数。这些计数决定了 n8n 为你的许可证上报的用量，以及[工作流执行上限](/administer/policies-and-limits/limit-workflow-executions/)的用量。它们也会出现在 [Prometheus `/metrics` 端点](/deploy/host-n8n/keep-n8n-running/monitor-n8n/#metrics)的 `n8n_production_executions`、`n8n_production_root_executions` 和 `n8n_manual_executions` 指标中。
 
-If your workflows ran but these counts are lower than expected, n8n either hasn't processed those executions yet or set them aside after an error. Use this page to find which, and to recover set-aside executions without rerunning workflows.
+如果你的工作流已经运行，但这些计数低于预期，说明 n8n 要么尚未处理这些执行，要么在出错后把它们搁置了。通过本页可以判断属于哪种情况，并在不重新运行工作流的前提下恢复被搁置的执行。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-The `execution-ledger:replay` command and the parked rows metric are available from n8n 3.7.0. This release also enables the `execution-ledger` and `execution-limits` modules by default.
+`execution-ledger:replay` 命令与已搁置行指标自 n8n 3.7.0 起可用。该版本还默认启用了 `execution-ledger` 和 `execution-limits` 模块。
 :::
 
-The execution ledger records when workflow executions start and end. It isn't a list of workflow runs or a backup of execution data. This page uses these terms:
+执行账本记录工作流执行的开始与结束时间。它不是工作流运行列表，也不是执行数据的备份。本页使用以下术语：
 
-* **Fold**: the background task that processes ledger records in batches and updates the counts.
-* **Step**: one count the fold keeps up to date, such as workflow statistics. Refer to [Fold steps](#fold-steps).
-* **Registered step**: a step n8n can run on your instance because its module is enabled.
-* **Parked**: a row set aside after a step fails again following a retry, or when a main instance can't read a value written by a newer main during a rolling upgrade. Parked rows wait for you to replay them.
+* **Fold**：分批处理账本记录并更新计数的后台任务。
+* **步骤**（step）：由 Fold 保持最新的一项计数，例如工作流统计。参见 [Fold 步骤](#fold-步骤)。
+* **已注册步骤**：因所属模块已启用，n8n 可以在你的实例上运行的步骤。
+* **已搁置**（parked）：某步骤在重试后再次失败时被搁置的行，或在滚动升级期间，主实例无法读取由较新主实例写入的值时被搁置的行。已搁置的行会等待你重放。
 
-## Fold steps
+## Fold 步骤
 
-The execution ledger fold runs each batch of records through one or more *steps*. Each step keeps its own count up to date, and a failure in one step doesn't stop the others. Metrics, logs, and the replay command use the step name:
+执行账本的 Fold 会把每一批记录交由一个或多个*步骤*处理。每个步骤各自保持自己的计数最新，某个步骤失败不会影响其他步骤。指标、日志和重放命令都会使用步骤名称：
 
-| Step                    | What it updates                                                                                                |
+| 步骤                    | 更新的内容                                                                                                       |
 | ----------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `workflow_statistics`   | Workflow statistics, which n8n uses for license usage.                                                         |
-| `execution_limit_usage` | Usage counts for execution limits. This step runs unless you add `execution-limits` to `N8N_DISABLED_MODULES`. |
+| `workflow_statistics`   | 工作流统计，n8n 用它计算许可证用量。                                                                           |
+| `execution_limit_usage` | 执行上限的用量计数。除非你把 `execution-limits` 加入 `N8N_DISABLED_MODULES`，否则该步骤会一直运行。             |
 
-## Diagnose missing execution counts
+## 排查执行计数缺失
 
-Check the [execution ledger metrics](#execution-ledger-metrics) to distinguish a backlog from a counting error:
+查看[执行账本指标](#执行账本指标)，区分是积压还是计数错误：
 
-| What you see                                               | What to do                                                                                                                                                                                                   |
+| 现象                                                       | 处理方法                                                                                                                                                                                                     |
 | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| The oldest unprocessed row keeps getting older.            | Check your main instance logs for errors in the `execution-ledger` scope. The fold isn't keeping up. Replay doesn't process rows in the backlog.                                                             |
-| The parked rows metric shows a nonzero count for a `step`. | Check the logs for the error from that step and fix it before replaying. When a step fails again after a retry, n8n sets the batch aside (*parks* it) for that step. Other steps can still count those rows. |
-| The `step` label shows `_unreadable`.                      | Finish upgrading all main instances before replaying. During a rolling upgrade, an older main may not recognize values from a newer main.                                                                    |
+| 最旧的未处理行越来越旧。                                   | 检查主实例日志中 `execution-ledger` 作用域下的错误。Fold 的处理速度跟不上了。重放不会处理积压中的行。                                                                                                         |
+| 已搁置行指标显示某个 `step` 的计数非零。                   | 在日志中查找该步骤的错误并在重放前修复。当某步骤在重试后再次失败时，n8n 会为该步骤搁置（*park*）这一批记录。其他步骤仍可统计这些行。                                                                         |
+| `step` 标签显示 `_unreadable`。                            | 先完成所有主实例的升级再重放。滚动升级期间，较旧的主实例可能无法识别较新主实例写入的值。                                                                                                                     |
 
-If you haven't enabled metrics, check your main instance logs. By default, n8n logs errors in the `execution-ledger` scope and includes the failed step's name in the `step` field.
+如果你尚未启用指标，可以查看主实例日志。默认情况下，n8n 会在 `execution-ledger` 作用域下记录错误，并在 `step` 字段中带上失败步骤的名称。
 
 :::caution
-Setting `N8N_LOG_SCOPES=execution-ledger` hides all log entries outside this scope, including errors from other parts of n8n. Remove the setting after you finish diagnosing.
+设置 `N8N_LOG_SCOPES=execution-ledger` 会隐藏该作用域之外的所有日志条目，包括 n8n 其他部分的错误。排查完成后请移除该设置。
 :::
 
-## Replay parked execution ledger rows
+## 重放已搁置的执行账本行
 
-Replay updates counts. It doesn't rerun workflows, and you don't need to stop n8n. Run the [Server CLI](/deploy/host-n8n/configure-n8n/use-the-command-line/#running-cli-commands) with the same n8n version, database settings, and enabled modules as your main instances.
+重放只更新计数，不会重新运行工作流，也无需停止 n8n。请使用与主实例相同的 n8n 版本、数据库设置和已启用模块来运行 [Server CLI](/deploy/host-n8n/configure-n8n/use-the-command-line/#running-cli-commands)。
 
-1. Fix the cause of the failure, then pass the step name from the metric or log to `--step`. For example, to recover workflow statistics, use the `workflow_statistics` step from the [fold steps](#fold-steps) table:
+1. 修复失败原因，然后把指标或日志中的步骤名称传给 `--step`。例如，要恢复工作流统计，请使用 [Fold 步骤](#fold-步骤)表中的 `workflow_statistics` 步骤：
 
    ```shell
    n8n execution-ledger:replay --step workflow_statistics
    ```
 
-   This updates only the named step, so other steps don't count the same records again.
+   这只会更新指定名称的步骤，其他步骤不会重复统计同一批记录。
 
-   For `_unreadable` rows, wait until all main instances finish upgrading, then run:
+   对于 `_unreadable` 行，请等所有主实例完成升级后再运行：
 
    ```shell
    n8n execution-ledger:replay --step _unreadable
    ```
 
-   n8n sends rows it can now read to every registered step. Rows it still can't read stay parked.
-2. Check the CLI summary for the number of replayed and remaining rows. Replay only processes rows n8n parked for the selected step before the command started. If a batch fails, earlier successful batches stay counted. Fix the error, then run the command again to process the remaining rows.
+   n8n 会把现在能读取的行发送给每个已注册步骤。仍无法读取的行继续保持搁置状态。
+2. 在 CLI 汇总输出中查看已重放和剩余的行数。重放只处理命令启动前 n8n 为所选步骤搁置的行。如果某一批失败，之前成功的批次仍保持已统计状态。修复错误后再次运行命令即可处理剩余的行。
 
-If the command reports that a step isn't registered, check whether its module is disabled. If the step is no longer available, you can't replay its rows. They stay parked until they expire.
+如果命令提示某步骤未注册，请检查其模块是否已被禁用。如果该步骤已不再可用，就无法重放它的行。这些行会保持搁置状态直到过期。
 
-## Parked row retention
+## 已搁置行的保留期
 
-n8n prunes expired parked rows once a day. By default, it keeps rows for 430 days, based on when the execution event occurred, not when n8n parked the row. You can change the retention period with [`N8N_EXECUTION_LEDGER_PARKED_RETENTION_DAYS`](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/executions/).
+n8n 每天清理一次过期的已搁置行。默认保留 430 天，以执行事件发生的时间为准，而不是 n8n 搁置该行的时间。你可以通过 [`N8N_EXECUTION_LEDGER_PARKED_RETENTION_DAYS`](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/executions/) 调整保留期。
 
 :::caution
-Replay parked rows before they expire. You can't replay pruned rows, and the affected cumulative counts can stay permanently low. Don't delete parked rows by hand.
+请在已搁置行过期前重放它们。已清理的行无法重放，受影响的累计计数可能永久偏低。不要手动删除已搁置的行。
 :::
 
-## Execution ledger metrics
+## 执行账本指标
 
-To expose execution ledger metrics on your [Prometheus `/metrics` endpoint](/deploy/host-n8n/keep-n8n-running/monitor-n8n/#metrics), set both variables on your main instances:
+要在 [Prometheus `/metrics` 端点](/deploy/host-n8n/keep-n8n-running/monitor-n8n/#metrics)上暴露执行账本指标，请在主实例上设置以下两个变量：
 
 ```shell
 N8N_METRICS=true
 N8N_METRICS_INCLUDE_EXECUTION_LEDGER_METRICS=true
 ```
 
-Only main instances expose these metrics. The metric names use the default `n8n_` prefix.
+只有主实例会暴露这些指标。指标名称使用默认的 `n8n_` 前缀。
 
-| Metric                                                     | Type    | What it measures                                                                                                                         |
+| 指标                                                       | 类型    | 含义                                                                                                                                     |
 | ---------------------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `n8n_execution_ledger_backlog_rows`                        | Gauge   | Upper-bound estimate of rows the fold hasn't picked up yet.                                                                              |
-| `n8n_execution_ledger_backlog_oldest_row_age_seconds`      | Gauge   | Age in seconds of the oldest unprocessed row. Zero when the ledger has no backlog.                                                       |
-| `n8n_execution_ledger_fold_last_success_timestamp_seconds` | Gauge   | Unix timestamp in seconds of the most recent fold that completed, even if it found no rows. A completed fold can still have parked rows. |
-| `n8n_execution_ledger_fold_rows_total`                     | Counter | Rows the fold picked up, including rows it parked.                                                                                       |
-| `n8n_execution_ledger_fold_step_failures_total{step}`      | Counter | Failed attempts by step, including failed retries. This counts attempts, not rows.                                                       |
-| `n8n_execution_ledger_parked_rows{step}`                   | Gauge   | Parked rows by step. Includes `_unreadable` and steps that aren't registered.                                                            |
+| `n8n_execution_ledger_backlog_rows`                        | Gauge   | 对 Fold 尚未处理的行数的上限估计。                                                                                                       |
+| `n8n_execution_ledger_backlog_oldest_row_age_seconds`      | Gauge   | 最旧未处理行的年龄（秒）。账本没有积压时为 0。                                                                                           |
+| `n8n_execution_ledger_fold_last_success_timestamp_seconds` | Gauge   | 最近一次完成的 Fold 的 Unix 时间戳（秒），即使那次 Fold 没有处理任何行也会更新。已完成的 Fold 仍可能留下已搁置行。                        |
+| `n8n_execution_ledger_fold_rows_total`                     | Counter | Fold 已处理的行数，包括被搁置的行。                                                                                                      |
+| `n8n_execution_ledger_fold_step_failures_total{step}`      | Counter | 按步骤统计的失败尝试次数，包括失败的重试。统计的是尝试次数，不是行数。                                                                   |
+| `n8n_execution_ledger_parked_rows{step}`                   | Gauge   | 按步骤统计的已搁置行数。包括 `_unreadable` 和未注册的步骤。                                                                              |
 
-Only the main instance that runs the fold updates its timestamp and counters. If you run multiple main instances, use `max()` across them for the last successful fold timestamp and `sum()` for each `_total` counter.
+只有运行 Fold 的那个主实例会更新自己的时间戳和计数器。如果你运行多个主实例，对最近一次成功的 Fold 时间戳请跨实例取 `max()`，对每个 `_total` 计数器请取 `sum()`。
 
-To find steps with parked rows in a single n8n deployment, use this PromQL query. Use `max`, not `sum`, because all main instances read the same counts:
+要在单个 n8n 部署中找出存在已搁置行的步骤，可使用以下 PromQL 查询。请用 `max` 而不是 `sum`，因为所有主实例读取的是同一份计数：
 
 ```promql
 max by (step) (n8n_execution_ledger_parked_rows) > 0
 ```
 
-The parked row gauge can lag changes by up to 60 seconds. Once a step has no parked rows, its series disappears rather than reporting zero. During a database outage, the gauge can report `NaN` after the cached count expires. Don't treat an unknown count as zero.
+已搁置行 Gauge 可能滞后实际变化最多 60 秒。某个步骤一旦没有已搁置行，其时间序列会直接消失，而不是报告 0。数据库中断期间，缓存计数过期后该 Gauge 可能报告 `NaN`。不要把未知计数当作 0。
 
-## Related resources
+## 相关资源
 
-* [Keep n8n running](/deploy/host-n8n/keep-n8n-running/)
-* [Set up logging](/deploy/host-n8n/keep-n8n-running/set-up-logging/)
-* [Monitor n8n](/deploy/host-n8n/keep-n8n-running/monitor-n8n/)
-* [Visualize metrics with Grafana](/deploy/host-n8n/keep-n8n-running/visualize-metrics-with-grafana/)
-* [Back up and restore](/deploy/host-n8n/keep-n8n-running/backup-and-restore/)
-* [Update n8n](/deploy/host-n8n/keep-n8n-running/update-n8n/)
-* [Trace executions with OpenTelemetry](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/)
-
+* [保持 n8n 运行](/deploy/host-n8n/keep-n8n-running/)
+* [设置日志](/deploy/host-n8n/keep-n8n-running/set-up-logging/)
+* [监控 n8n](/deploy/host-n8n/keep-n8n-running/monitor-n8n/)
+* [用 Grafana 可视化指标](/deploy/host-n8n/keep-n8n-running/visualize-metrics-with-grafana/)
+* [备份与恢复](/deploy/host-n8n/keep-n8n-running/backup-and-restore/)
+* [更新 n8n](/deploy/host-n8n/keep-n8n-running/update-n8n/)
+* [用 OpenTelemetry 追踪执行](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/)

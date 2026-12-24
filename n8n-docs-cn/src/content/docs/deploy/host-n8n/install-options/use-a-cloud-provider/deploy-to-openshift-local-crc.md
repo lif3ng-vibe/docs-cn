@@ -1,50 +1,50 @@
 ---
-title: "Deploy to OpenShift Local (CRC)"
+title: "部署到 OpenShift Local（CRC）"
 ---
 
 
-This guide walks you through deploying n8n on OpenShift Local (CRC), Red Hat's tool for running a local OpenShift cluster. It mirrors AWS/EKS deployment, but runs entirely on your local machine. It's designed for testing n8n in an OpenShift environment locally, without cloud costs.
+本指南带你把 n8n 部署到 OpenShift Local（CRC）——Red Hat 用于运行本地 OpenShift 集群的工具。它与 AWS/EKS 部署互为映照，但完全在你的本地机器上运行。它专为在本地 OpenShift 环境中测试 n8n 而设计，不产生云成本。
 
-You will need a machine with significant resources available, given how many resources OpenShift itself consumes.
+由于 OpenShift 本身消耗大量资源，你需要一台资源充裕的机器。
 
-## OpenShift concepts vs standard Kubernetes <a id="openshift-concepts-vs-standard-kubernetes"></a>
+## OpenShift 概念与标准 Kubernetes 对照 <a id="openshift-concepts-vs-standard-kubernetes"></a>
 
-OpenShift is built on Kubernetes but uses different terminology and has stricter security defaults. If you are familiar with standard Kubernetes, or with a guide that targets a managed Kubernetes service such as EKS, the table below maps the equivalent concepts so you know what to expect.
+OpenShift 构建在 Kubernetes 之上，但使用了不同的术语，且安全默认值更严格。如果你熟悉标准 Kubernetes，或熟悉面向托管 Kubernetes 服务（如 EKS）的指南，下表把等价概念对应起来，让你心中有数。
 
-| Standard Kubernetes / EKS    | OpenShift Local (CRC)                                     |
+| 标准 Kubernetes / EKS        | OpenShift Local（CRC）                                    |
 | ---------------------------- | --------------------------------------------------------- |
-| `kubectl`                    | `oc` (OpenShift CLI; also understands `kubectl` commands) |
-| Namespace                    | Project (same concept, different command)                 |
-| Ingress / LoadBalancer       | Route (built into OpenShift, no controller needed)        |
-| EBS StorageClass (gp3)       | CRC built-in storage provisioner (no setup needed)        |
-| RDS PostgreSQL               | In-cluster PostgreSQL via Helm (Bitnami)                  |
-| ElastiCache Redis            | In-cluster Redis via Helm (Bitnami)                       |
-| AWS S3                       | MinIO in-cluster (S3-compatible)                          |
-| Pod Identity / IRSA          | Access keys via Kubernetes Secret                         |
-| AWS Load Balancer Controller | Not needed (Routes are built-in)                          |
-| OIDC / IAM                   | Not needed                                                |
-| \~$135–400/month             | Free (runs on your machine)                               |
+| `kubectl`                    | `oc`（OpenShift CLI，也能识别 `kubectl` 命令）            |
+| Namespace                    | Project（同一概念，命令不同）                             |
+| Ingress / LoadBalancer       | Route（内置于 OpenShift，无需控制器）                     |
+| EBS StorageClass (gp3)       | CRC 内置存储供应器（无需配置）                            |
+| RDS PostgreSQL               | 集群内 PostgreSQL，经 Helm（Bitnami）                     |
+| ElastiCache Redis            | 集群内 Redis，经 Helm（Bitnami）                          |
+| AWS S3                       | 集群内 MinIO（S3 兼容）                                   |
+| Pod Identity / IRSA          | 经 Kubernetes Secret 使用访问密钥                         |
+| AWS Load Balancer Controller | 不需要（Route 内置）                                      |
+| OIDC / IAM                   | 不需要                                                    |
+| 约 $135–400/月               | 免费（在你自己的机器上运行）                              |
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Before starting, confirm your machine has:
+开始之前，确认你的机器具备：
 
-* **CPU**: 4 or more physical cores (not just threads) with virtualization support
-* **RAM**: 32+ GB free minimum (CRC reserves 9 GB for its VM)
-* **Disk**: 100 GB free
-* **OS**: Ubuntu (22.04 LTS or newer)
+* **CPU**：4 个及以上物理核心（不只是线程），支持虚拟化
+* **内存**：至少 32 GB 以上空闲（CRC 会为它的 VM 预留 9 GB）
+* **磁盘**：100 GB 空闲
+* **操作系统**：Ubuntu（22.04 LTS 或更新）
 
-## Prepare Ubuntu <a id="prepare-ubuntu"></a>
+## 准备 Ubuntu <a id="prepare-ubuntu"></a>
 
-### Open a terminal <a id="open-a-terminal"></a>
+### 打开终端 <a id="open-a-terminal"></a>
 
-Press `Ctrl+Alt+T` or search for **Terminal** in the Applications menu.
+按 `Ctrl+Alt+T`，或在应用程序菜单中搜索 **Terminal**。
 
-Every command in this guide is typed into the terminal and run by pressing **Enter**.
+本指南中的每条命令都输入到终端中，按 **Enter** 运行。
 
-### Update your system <a id="update-your-system"></a>
+### 更新系统 <a id="update-your-system"></a>
 
-Start with a system update to avoid dependency issues:
+先更新系统，避免依赖问题：
 
 ```shell
 sudo apt update && sudo apt upgrade -y
@@ -53,52 +53,52 @@ sudo apt update && sudo apt upgrade -y
 :::note
 **sudo**
 
-`sudo` means “run as administrator”. You will be prompted for your password. Characters you type won't appear on screen, this is normal.
+`sudo` 意为"以管理员身份运行"。系统会提示你输入密码。你键入的字符不会显示在屏幕上，这是正常的。
 :::
 
-### Check CPU virtualization support <a id="check-cpu-virtualization-support"></a>
+### 检查 CPU 虚拟化支持 <a id="check-cpu-virtualization-support"></a>
 
-CRC runs a virtual machine. Your CPU must support hardware virtualization:
+CRC 运行一台虚拟机。你的 CPU 必须支持硬件虚拟化：
 
 ```shell
 egrep -c '(vmx|svm)' /proc/cpuinfo
 ```
 
-* **Output `0`**: Virtualization is disabled. Enter your BIOS/UEFI settings and enable VT-x (Intel) or AMD-V (AMD), then reboot and try again.
-* **Output `1` or higher**: You are good to continue.
+* **输出 `0`**：虚拟化被禁用。进入 BIOS/UEFI 设置并启用 VT-x（Intel）或 AMD-V（AMD），然后重启再试。
+* **输出 `1` 或更高**：可以继续。
 
-### Install KVM and libvirt <a id="install-kvm-and-libvirt"></a>
+### 安装 KVM 与 libvirt <a id="install-kvm-and-libvirt"></a>
 
-KVM is Linux’s built-in hypervisor. CRC uses it to run the OpenShift cluster VM:
+KVM 是 Linux 内置的虚拟机管理程序（hypervisor）。CRC 用它来运行 OpenShift 集群虚拟机：
 
 ```shell
 sudo apt install -y qemu-kvm libvirt-daemon-system libvirt-clients bridge-utils
 ```
 
-Install `virtiofsd`, which CRC requires to share the filesystem with the cluster VM:
+安装 `virtiofsd`，CRC 需要它与集群虚拟机共享文件系统：
 
 ```shell
 sudo apt install -y virtiofsd
 ```
 
-Start the libvirt service and configure it to start automatically on boot:
+启动 libvirt 服务并配置为开机自启：
 
 ```shell
 sudo systemctl start libvirtd
 sudo systemctl enable libvirtd
 ```
 
-Verify it's running:
+确认它正在运行：
 
 ```shell
 sudo systemctl status libvirtd
 ```
 
-Look for `Active: active (running)` in green. Press `q` to exit.
+应能看到绿色的 `Active: active (running)`。按 `q` 退出。
 
-### Add user to required groups <a id="add-user-to-required-groups"></a>
+### 把用户加入所需用户组 <a id="add-user-to-required-groups"></a>
 
-This allows you to use KVM and libvirt without typing `sudo` for every command:
+这样你就能使用 KVM 和 libvirt，而不必每条命令都输入 `sudo`：
 
 ```shell
 sudo usermod -aG libvirt $USER
@@ -106,28 +106,28 @@ sudo usermod -aG kvm $USER
 ```
 
 :::note
-**Warning**
+**警告**
 
-**You must log out and log back in (or reboot) for this to take effect.** If you skip this step, CRC will fail with a “permission denied” error.
+**你必须注销并重新登录（或重启），这一步才会生效**。如果跳过，CRC 会报 "permission denied" 错误而失败。
 :::
 
-Reboot now:
+现在重启：
 
 ```shell
 sudo reboot
 ```
 
-After logging back in, open a terminal and verify group membership:
+重新登录后，打开终端并验证组成员身份：
 
 ```shell
 groups
 ```
 
-You should see `libvirt` and `kvm` listed.
+你应该能看到 `libvirt` 和 `kvm`。
 
-### Install NetworkManager <a id="install-networkmanager"></a>
+### 安装 NetworkManager <a id="install-networkmanager"></a>
 
-CRC requires NetworkManager to manage DNS entries for the cluster’s internal domains (`*.apps-crc.testing`, `api.crc.testing`):
+CRC 需要 NetworkManager 为集群的内部域名（`*.apps-crc.testing`、`api.crc.testing`）管理 DNS 条目：
 
 ```shell
 sudo apt install -y network-manager
@@ -135,68 +135,68 @@ sudo systemctl start NetworkManager
 sudo systemctl enable NetworkManager
 ```
 
-Verify it's connected:
+确认它已连接：
 
 ```shell
 nmcli general status
 ```
 
-The `STATE` column should show `connected`.
+`STATE` 列应显示 `connected`。
 
-## Install tools <a id="install-tools"></a>
+## 安装工具 <a id="install-tools"></a>
 
-### Get a Red Hat account and pull secret <a id="get-a-red-hat-account-and-pull-secret"></a>
+### 获取 Red Hat 账号与 pull secret <a id="get-a-red-hat-account-and-pull-secret"></a>
 
-CRC requires a free Red Hat account to pull container images.
+CRC 需要一个免费的 Red Hat 账号来拉取容器镜像。
 
-1. [Create a free Red Hat account](https://console.redhat.com/), if you don't already have one.
-2. In [console.redhat.com/openshift/create/local](https://console.redhat.com/openshift/create/local), click **Download OpenShift Local**.
-3. Select **Linux**, and download the `.tar.xz` file to `~/Downloads`.
-4. On the same page of the Red Hat console, click **Copy pull secret**. Paste it into a text file and save it for later.
+1. 如果你还没有 Red Hat 账号，[注册一个免费的 Red Hat 账号](https://console.redhat.com/)。
+2. 在 [console.redhat.com/openshift/create/local](https://console.redhat.com/openshift/create/local) 页面，点击 **Download OpenShift Local**。
+3. 选择 **Linux**，把 `.tar.xz` 文件下载到 `~/Downloads`。
+4. 在 Red Hat 控制台的同一页面，点击 **Copy pull secret**。把它粘贴到一个文本文件中保存，稍后使用。
 
-### Install CRC <a id="install-crc"></a>
+### 安装 CRC <a id="install-crc"></a>
 
-Open a terminal in your Downloads folder.
+在你的 Downloads 文件夹中打开终端。
 
 ```shell
 cd ~/Downloads
 ```
 
-Extract the archive.
+解压压缩包。
 
 ```shell
 tar xf crc-linux-amd64.tar.xz
 ```
 
-Move the `crc` binary to a system-wide location, so it's available in any terminal:
+把 `crc` 二进制文件移动到系统级位置，让它在任何终端都可用：
 
 ```shell
 sudo mv crc-*-linux-amd64/crc /usr/local/bin/
 ```
 
-Verify the installation:
+验证安装：
 
 ```shell
 crc version
 ```
 
-A version number should print to the terminal.
+终端应打印出版本号。
 
-### Install Helm <a id="install-helm"></a>
+### 安装 Helm <a id="install-helm"></a>
 
-Helm installs n8n and supporting services into the cluster:
+Helm 用于把 n8n 和配套服务安装进集群：
 
 ```shell
 curl https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash
 ```
 
-Verify:
+验证：
 
 ```shell
 helm version
 ```
 
-### Set environment variables <a id="set-environment-variables"></a>
+### 设置环境变量 <a id="set-environment-variables"></a>
 
 ```shell
 export NAMESPACE=n8n-$(date +%Y%m%d)
@@ -204,52 +204,52 @@ echo "Namespace:$NAMESPACE"
 ```
 
 :::note
-**Variable persistence**
+**变量持久性**
 
-These variables only last for the current terminal session. Re-run this line whenever you open a new terminal before continuing.
+这些变量只在当前终端会话内有效。每次打开新终端，请先重新运行这一行再继续。
 :::
 
-## Start OpenShift Local <a id="start-openshift-local"></a>
+## 启动 OpenShift Local <a id="start-openshift-local"></a>
 
-### Run CRC setup <a id="run-crc-setup"></a>
+### 运行 CRC setup <a id="run-crc-setup"></a>
 
-You only need to run this once. It configures KVM networking, checks system requirements, and downloads the CRC bundle (\~2.5 GB):
+这一步只需运行一次。它会配置 KVM 网络、检查系统要求，并下载 CRC bundle（约 2.5 GB）：
 
 ```shell
 crc setup
 ```
 
-This takes several minutes. If it reports any missing packages, install them with `sudo apt install -y <package-name>` and re-run.
+这需要几分钟。如果它报告缺少某些软件包，用 `sudo apt install -y <package-name>` 安装后重新运行。
 
-### Configure CRC memory and start the cluster <a id="configure-crc-memory-and-start-the-cluster"></a>
+### 配置 CRC 内存并启动集群 <a id="configure-crc-memory-and-start-the-cluster"></a>
 
-CRC defaults to 9 GB of RAM for its VM. n8n and its supporting services need more headroom. Set the memory to 14 GB before starting:
+CRC 默认给它的 VM 分配 9 GB 内存。n8n 及其配套服务需要更多余量。启动前把内存设为 14 GB：
 
 ```shell
 crc config set memory 14336
 ```
 
-You only need to run this once. The setting persists across `crc stop` / `crc start` cycles.
+这一步只需运行一次。该设置在 `crc stop` / `crc start` 循环之间保持有效。
 
-**Recommended:** Save your pull secret to a file first so you don’t have to paste it every time:
+**建议**：先把 pull secret 保存到文件，这样就不用每次粘贴：
 
 ```shell
-# Open the file, paste your pull secret (from earlier), then Ctrl+O to save, Ctrl+X to exit <a id="open-the-file-paste-your-pull-secret-from-earlier-then-ctrlo-to-save-ctrlx-to-exit"></a>
+# 打开文件，粘贴你的 pull secret（来自前文），然后 Ctrl+O 保存、Ctrl+X 退出 <a id="open-the-file-paste-your-pull-secret-from-earlier-then-ctrlo-to-save-ctrlx-to-exit"></a>
 nano ~/pull-secret.txt
 
-# Restrict permissions so only you can read it <a id="restrict-permissions-so-only-you-can-read-it"></a>
+# 收紧权限，让只有你能读取 <a id="restrict-permissions-so-only-you-can-read-it"></a>
 chmod 600 ~/pull-secret.txt
 ```
 
-Start CRC using the file:
+使用该文件启动 CRC：
 
 ```shell
 crc start --pull-secret-file ~/pull-secret.txt
 ```
 
-Alternatively, run `crc start` without the flag and paste the secret when prompted.
+也可以不带该参数运行 `crc start`，在提示时粘贴 secret。
 
-**This takes 10–15 minutes.** When complete you will see something like:
+**这一步需要 10–15 分钟**。完成后你会看到类似：
 
 ```
 Started the OpenShift cluster.
@@ -266,89 +266,89 @@ Log in as user:
   Password: developer
 ```
 
-**Save the `kubeadmin` password now.** You will need it in the next step. You can retrieve it later using `crc console --credentials`.
+**现在就保存 `kubeadmin` 密码**。下一步会用到它。之后你也可以用 `crc console --credentials` 取回。
 
-### Verify DNS resolution <a id="verify-dns-resolution"></a>
+### 验证 DNS 解析 <a id="verify-dns-resolution"></a>
 
-On Ubuntu, CRC configures the system resolver automatically with NetworkManager and systemd-resolved. No manual `/etc/hosts` entries are needed.
+在 Ubuntu 上，CRC 会通过 NetworkManager 和 systemd-resolved 自动配置系统解析器，无需手动添加 `/etc/hosts` 条目。
 
-Verify the API is reachable:
+验证 API 可达：
 
 ```shell
 sudo ss -tlnp | grep 6443
 ```
 
-You should see a process bound to `127.0.0.1:6443`. If nothing appears, re-run `crc start`. If DNS doesn't resolve `*.apps-crc.testing`, see the troubleshooting section.
+你应该看到一个绑定在 `127.0.0.1:6443` 上的进程。如果没有输出，重新运行 `crc start`。如果 DNS 无法解析 `*.apps-crc.testing`，参见故障排查部分。
 
-### Configure your shell <a id="configure-your-shell"></a>
+### 配置你的 shell <a id="configure-your-shell"></a>
 
-CRC bundles the `oc` CLI inside the VM. This command makes it available in your terminal:
+CRC 把 `oc` CLI 打包在 VM 内。这条命令让它在你的终端中可用：
 
 ```shell
 eval $(crc oc-env)
 ```
 
-To make this permanent so you don't have to run it every time you open a terminal:
+要永久生效，免得每次打开终端都要重新运行：
 
 ```shell
 echo 'eval $(crc oc-env)' >> ~/.bashrc
 source ~/.bashrc
 ```
 
-Verify `oc` works:
+验证 `oc` 可用：
 
 ```shell
 oc version
 ```
 
-### Log in to the cluster <a id="log-in-to-the-cluster"></a>
+### 登录集群 <a id="log-in-to-the-cluster"></a>
 
 ```shell
 oc login -u kubeadmin -p <your-kubeadmin-password> https://api.crc.testing:6443
 ```
 
-Replace `<your-kubeadmin-password>` with the password printed when you [configured CRC memory and started the cluster](#configure-crc-memory-and-start-the-cluster).
+把 `<your-kubeadmin-password>` 替换为你[配置 CRC 内存并启动集群](#configure-crc-memory-and-start-the-cluster)时打印的密码。
 
-Verify you are logged in:
+确认已登录：
 
 ```shell
 oc whoami
 ```
 
-`kubeadmin` should print to the screen.
+屏幕上应打印出 `kubeadmin`。
 
-## Standalone deployment <a id="standalone-deployment"></a>
+## 单实例部署 <a id="standalone-deployment"></a>
 
-Standalone mode runs n8n as a single pod with SQLite. No external database or Redis is required. This is ideal for exploring n8n and testing workflows locally.
+单实例模式用一个 pod 运行 n8n，搭配 SQLite，不需要外部数据库或 Redis。适合在本地探索 n8n 和测试工作流。
 
-### Create the project <a id="create-the-project"></a>
+### 创建项目 <a id="create-the-project"></a>
 
-In OpenShift, a **project** is the same as a Kubernetes namespace: an isolated space for your resources:
+在 OpenShift 中，**项目**（project）等同于 Kubernetes namespace：一个隔离的资源空间：
 
 ```shell
 oc new-project $NAMESPACE
 ```
 
-### Grant the required security permission <a id="grant-the-required-security-permission"></a>
+### 授予所需的安全权限 <a id="grant-the-required-security-permission"></a>
 
-OpenShift enforces strict security policies called **Security Context Constraints (SCCs)**. By default, pods can't run with a specific user ID. The n8n chart runs as user ID `1000`, so you must explicitly allow this.
+OpenShift 强制执行名为 **Security Context Constraints**（SCC）的严格安全策略。默认情况下，pod 不能以特定用户 ID 运行。n8n chart 以用户 ID `1000` 运行，所以必须显式允许。
 
-Use the full explicit form. The shorthand `-z` flag can silently fail in some OpenShift versions:
+请使用完整显式形式。简写的 `-z` 标志在某些 OpenShift 版本中可能静默失败：
 
 ```shell
 oc adm policy add-scc-to-user anyuid \
   system:serviceaccount:$NAMESPACE:n8n
 ```
 
-Verify the binding was created:
+验证绑定已创建：
 
 ```shell
 oc get rolebindings -n $NAMESPACE
 ```
 
-You should see a binding referencing `system:openshift:scc:anyuid`.
+你应该能看到一条引用 `system:openshift:scc:anyuid` 的绑定。
 
-### Create the required secret <a id="create-the-required-secret"></a>
+### 创建所需的 secret <a id="create-the-required-secret"></a>
 
 ```shell
 oc create secret generic n8n-secrets \
@@ -359,24 +359,24 @@ oc create secret generic n8n-secrets \
   --from-literal=N8N_PROTOCOL="http"
 ```
 
-**Back up the encryption key immediately:**
+**立即备份加密密钥**：
 
 ```shell
 oc get secret n8n-secrets -n $NAMESPACE \
   -o jsonpath='{.data.N8N_ENCRYPTION_KEY}' | base64 --decode
 ```
 
-Copy that output and store it somewhere safe. Losing it means all stored credentials in your workflows become permanently unreadable.
+复制该输出并存放到安全的地方。一旦丢失，工作流中所有已存储的凭据都将永久无法读取。
 
-### Create your values file <a id="create-your-values-file"></a>
+### 创建你的 values 文件 <a id="create-your-values-file"></a>
 
-Create a file called `n8n-standalone-values.yaml`. You can use `nano` (a simple text editor):
+创建一个名为 `n8n-standalone-values.yaml` 的文件。你可以用 `nano`（一个简单的文本编辑器）：
 
 ```shell
 nano n8n-standalone-values.yaml
 ```
 
-Paste the following, then press `Ctrl+O` to save and `Ctrl+X` to exit:
+粘贴以下内容，然后按 `Ctrl+O` 保存、`Ctrl+X` 退出：
 
 ```yaml
 # n8n-standalone-values.yaml <a id="n8n-standalone-valuesyaml"></a>
@@ -425,21 +425,21 @@ config:
   timezone: UTC
 ```
 
-### Deploy n8n <a id="deploy-n8n"></a>
+### 部署 n8n <a id="deploy-n8n"></a>
 
-The n8n Helm chart hard codes `seccompProfile: RuntimeDefault` in the pod spec. OpenShift 4.14+ converts this to a deprecated alpha annotation that's rejected at admission, even when `anyuid` SCC is granted. The fix is to pull the chart locally, remove those two lines, and install from the patched copy.
+n8n Helm chart 在 pod spec 中硬编码了 `seccompProfile: RuntimeDefault`。OpenShift 4.14+ 会把它转换成一个已弃用的 alpha 注解，准入控制会拒绝它，即使已授予 `anyuid` SCC。解决办法是把 chart 拉取到本地、删掉那两行，再从修补后的副本安装。
 
-**Pull and patch the chart:**
+**拉取并修补 chart**：
 
 ```shell
 helm pull oci://ghcr.io/n8n-io/n8n-helm-chart/n8n --version 1.0.3 --untar
 sed -i '/seccompProfile:/d; /type: RuntimeDefault/d' ~/n8n/templates/deployment-main.yaml
 
-# Confirm the lines are gone (should return no output) <a id="confirm-the-lines-are-gone-should-return-no-output"></a>
+# 确认这些行已删除（应无输出） <a id="confirm-the-lines-are-gone-should-return-no-output"></a>
 grep -n "seccomp\|RuntimeDefault" ~/n8n/templates/deployment-main.yaml
 ```
 
-**Install from the patched chart:**
+**从修补后的 chart 安装**：
 
 ```shell
 helm install n8n ~/n8n/ \
@@ -449,73 +449,73 @@ helm install n8n ~/n8n/ \
   --timeout 10m
 ```
 
-### Access n8n using port forward <a id="access-n8n-using-port-forward"></a>
+### 通过端口转发访问 n8n <a id="access-n8n-using-port-forward"></a>
 
-OpenShift Routes require a hostname, which adds complexity for standalone local access. Port-forward is simpler:
+OpenShift Route 需要主机名，这会给本地单实例访问带来额外复杂度。端口转发更简单：
 
 ```shell
 oc port-forward service/n8n-main --namespace $NAMESPACE 5678:5678
 ```
 
-Leave this running, then open your browser to:
+保持它运行，然后在浏览器中打开：
 
 ```
 http://localhost:5678
 ```
 
-n8n will prompt you to create an owner account.
+n8n 会提示你创建所有者账号。
 
 :::note
-**Stop tunnel**
+**停止隧道**
 
-Press `Ctrl+C` to stop the tunnel. Re-run the `port-forward` command to access n8n again later.
+按 `Ctrl+C` 停止隧道。之后再次访问 n8n 时，重新运行 `port-forward` 命令即可。
 :::
 
-### Check deployment status <a id="check-deployment-status"></a>
+### 检查部署状态 <a id="check-deployment-status"></a>
 
 ```shell
 oc get pods -n $NAMESPACE
 ```
 
-Expected:
+预期输出：
 
 ```
 NAME                       READY   STATUS    RESTARTS   AGE
 n8n-main-7d9f8b-xxxx       1/1     Running   0          3m
 ```
 
-**Standalone deployment complete.**
+**单实例部署到此完成**。
 
-## Multi-instance queue mode <a id="multi-instance-queue-mode"></a>
+## 多实例队列模式 <a id="multi-instance-queue-mode"></a>
 
-Multi-instance queue mode runs multiple n8n pods with a shared database, message queue, and object storage. It requires an [n8n Enterprise license](https://n8n.io/pricing/).
+多实例队列模式运行多个 n8n pod，共享数据库、消息队列和对象存储。它需要 [n8n 企业版许可证](https://n8n.io/pricing/)。
 
-Instead of AWS managed services, this guide uses in-cluster equivalents that mirror what you would find in an on-premises or customer OpenShift environment:
+本指南不使用 AWS 托管服务，而是使用集群内的等价组件，对应你在本地部署或客户 OpenShift 环境中会看到的东西：
 
-| AWS Service       | Local Equivalent                          |
+| AWS 服务          | 本地等价组件                              |
 | ----------------- | ----------------------------------------- |
-| RDS PostgreSQL    | PostgreSQL (Bitnami Helm chart)           |
-| ElastiCache Redis | Redis (Bitnami Helm chart)                |
-| S3                | MinIO (S3-compatible, Bitnami Helm chart) |
+| RDS PostgreSQL    | PostgreSQL（Bitnami Helm chart）          |
+| ElastiCache Redis | Redis（Bitnami Helm chart）               |
+| S3                | MinIO（S3 兼容，Bitnami Helm chart）      |
 
-### Install in-cluster services <a id="install-in-cluster-services"></a>
+### 安装集群内服务 <a id="install-in-cluster-services"></a>
 
-#### Create the Project and add Bitnami Helm repo <a id="create-the-project-and-add-bitnami-helm-repo"></a>
+#### 创建项目并添加 Bitnami Helm 仓库 <a id="create-the-project-and-add-bitnami-helm-repo"></a>
 
 ```shell
 oc new-project $NAMESPACE
 ```
 
-Add the Bitnami chart repository (only needed once):
+添加 Bitnami chart 仓库（只需一次）：
 
 ```shell
 helm repo add bitnami https://charts.bitnami.com/bitnami
 helm repo update
 ```
 
-#### Install PostgreSQL <a id="install-postgresql"></a>
+#### 安装 PostgreSQL <a id="install-postgresql"></a>
 
-In the command below, replace `YourStrongPassword123` with a suitable complex password.
+在下面的命令中，把 `YourStrongPassword123` 替换成一个足够复杂的密码。
 
 ```shell
 helm install postgresql bitnami/postgresql \
@@ -528,20 +528,20 @@ helm install postgresql bitnami/postgresql \
 ```
 
 :::note
-**Flag**
+**标志**
 
-The `global.compatibility.openshift.adaptSecurityContext=auto` flag tells Bitnami to let OpenShift assign the correct user ID automatically (avoids SCC errors).
+`global.compatibility.openshift.adaptSecurityContext=auto` 标志告诉 Bitnami 让 OpenShift 自动分配正确的用户 ID（避免 SCC 报错）。
 :::
 
-Save the endpoint, as it's fixed for in-cluster services:
+记下端点，集群内服务的端点是固定的：
 
 ```
 postgresql.YOUR_NAMESPACE.svc.cluster.local
 ```
 
-Replace `YOUR_NAMESPACE` with your actual `$NAMESPACE` value (e.g. `n8n-20260306`).
+把 `YOUR_NAMESPACE` 替换为你实际的 `$NAMESPACE` 值（例如 `n8n-20260306`）。
 
-#### Install Redis <a id="install-redis"></a>
+#### 安装 Redis <a id="install-redis"></a>
 
 ```shell
 helm install redis bitnami/redis \
@@ -552,11 +552,11 @@ helm install redis bitnami/redis \
   --wait
 ```
 
-Redis endpoint: `redis-master.$NAMESPACE.svc.cluster.local`
+Redis 端点：`redis-master.$NAMESPACE.svc.cluster.local`
 
-#### Install MinIO (S3-compatible storage) <a id="install-minio-s3-compatible-storage"></a>
+#### 安装 MinIO（S3 兼容存储） <a id="install-minio-s3-compatible-storage"></a>
 
-In the command below, replace `MinioStrongPassword123` with a suitable complex password.
+在下面的命令中，把 `MinioStrongPassword123` 替换成一个足够复杂的密码。
 
 ```shell
 helm install minio bitnami/minio \
@@ -567,48 +567,48 @@ helm install minio bitnami/minio \
   --wait
 ```
 
-MinIO endpoint: `http://minio:9000` (within the same namespace, just the service name works)
+MinIO 端点：`http://minio:9000`（在同一 namespace 内，直接用服务名即可）
 
-#### Create the n8n storage bucket in MinIO <a id="create-the-n8n-storage-bucket-in-minio"></a>
+#### 在 MinIO 中创建 n8n 存储桶 <a id="create-the-n8n-storage-bucket-in-minio"></a>
 
-MinIO needs a bucket created before n8n can use it. Use the MinIO web console:
+MinIO 需要先创建存储桶，n8n 才能使用。用 MinIO 的 Web 控制台：
 
-**Open the MinIO console:**
+**打开 MinIO 控制台**：
 
 ```shell
 oc port-forward svc/minio 9001:9001 -n $NAMESPACE
 ```
 
-Leave this running, then open your browser to `http://localhost:9001`.
+保持它运行，然后在浏览器中打开 `http://localhost:9001`。
 
-Log in with:
+使用以下凭据登录：
 
-* **Username:** `minioadmin`
-* **Password:** `MinioStrongPassword123`
+* **用户名**：`minioadmin`
+* **密码**：`MinioStrongPassword123`
 
-In the console:
+在控制台中：
 
-1. Click **Buckets** in the left sidebar → **Create Bucket**
-2. **Bucket Name:** `n8n-data`
-3. Click **Create Bucket**
+1. 点击左侧边栏的 **Buckets** → **Create Bucket**
+2. **Bucket Name**：`n8n-data`
+3. 点击 **Create Bucket**
 
-Go back to the terminal and press `Ctrl+C` to stop the port-forward.
+回到终端，按 `Ctrl+C` 停止端口转发。
 
-### Deploy n8n <a id="deploy-n8n"></a>
+### 部署 n8n <a id="deploy-n8n"></a>
 
-#### Grant SCC for n8n <a id="grant-scc-for-n8n"></a>
+#### 为 n8n 授予 SCC <a id="grant-scc-for-n8n"></a>
 
 ```shell
 oc adm policy add-scc-to-user anyuid \
   system:serviceaccount:$NAMESPACE:n8n-enterprise
 ```
 
-Verify that `oc get rolebindings -n $NAMESPACE` shows a binding for `system:openshift:scc:anyuid`.
+确认 `oc get rolebindings -n $NAMESPACE` 显示了 `system:openshift:scc:anyuid` 的绑定。
 
-#### Create required secrets <a id="create-required-secrets"></a>
+#### 创建所需的 secret <a id="create-required-secrets"></a>
 
 ```shell
-# Core n8n secrets <a id="core-n8n-secrets"></a>
+# n8n 核心密钥 <a id="core-n8n-secrets"></a>
 oc create secret generic n8n-enterprise-secrets \
   --namespace $NAMESPACE \
   --from-literal=N8N_ENCRYPTION_KEY="$(openssl rand -hex 32)" \
@@ -617,32 +617,32 @@ oc create secret generic n8n-enterprise-secrets \
   --from-literal=N8N_PROTOCOL="http"
 ```
 
-**Back up the encryption key immediately:**
+**立即备份加密密钥**：
 
 ```shell
 oc get secret n8n-enterprise-secrets -n $NAMESPACE \
   -o jsonpath='{.data.N8N_ENCRYPTION_KEY}' | base64 --decode
 ```
 
-Store that value somewhere safe.
+把该值存放到安全的地方。
 
-In the commands below, replace `YourStrongPassword123` and `MinioStrongPassword123` with the passwords from the earlier steps.
+在下面的命令中，把 `YourStrongPassword123` 和 `MinioStrongPassword123` 替换为前面步骤设置的密码。
 
 ```shell
-# Database password (must match what you set when installing PostgreSQL) <a id="database-password-must-match-what-you-set-when-installing-postgresql"></a>
+# 数据库密码（必须与安装 PostgreSQL 时设置的一致） <a id="database-password-must-match-what-you-set-when-installing-postgresql"></a>
 oc create secret generic n8n-enterprise-db-secret \
   --namespace $NAMESPACE \
   --from-literal=password='YourStrongPassword123'
 
-# MinIO credentials <a id="minio-credentials"></a>
+# MinIO 凭据 <a id="minio-credentials"></a>
 oc create secret generic n8n-minio-secret \
   --namespace $NAMESPACE \
   --from-literal=root-password='MinioStrongPassword123'
 ```
 
-#### Create values file <a id="create-values-file"></a>
+#### 创建 values 文件 <a id="create-values-file"></a>
 
-Create `n8n-multimain-ocp-values.yaml`. Replace the **3 placeholder values** marked `# <-- REPLACE`:
+创建 `n8n-multimain-ocp-values.yaml`。替换标注 `# <-- REPLACE` 的 **3 个占位值**：
 
 ```shell
 nano n8n-multimain-ocp-values.yaml
@@ -721,37 +721,37 @@ serviceAccount:
   name: n8n
 ```
 
-Save and exit nano (`Ctrl+O`, `Ctrl+X`).
+保存并退出 nano（`Ctrl+O`、`Ctrl+X`）。
 
-**Before deploying**, replace the two `YOUR_NAMESPACE` placeholders with your actual namespace value:
+**部署之前**，把两处 `YOUR_NAMESPACE` 占位符替换为你实际的 namespace 值：
 
 ```shell
-# Check your namespace value <a id="check-your-namespace-value"></a>
+# 查看你的 namespace 值 <a id="check-your-namespace-value"></a>
 echo $NAMESPACE
 
-# Replace in the file (this edits it automatically) <a id="replace-in-the-file-this-edits-it-automatically"></a>
+# 在文件中替换（会自动编辑文件） <a id="replace-in-the-file-this-edits-it-automatically"></a>
 sed -i "s/YOUR_NAMESPACE/$NAMESPACE/g" n8n-multimain-ocp-values.yaml
 ```
 
-Verify the replacements:
+验证替换结果：
 
 ```shell
 grep "svc.cluster.local" n8n-multimain-ocp-values.yaml
 ```
 
-Both lines should show your actual namespace name, not `YOUR_NAMESPACE`.
+两行都应显示你实际的 namespace 名称，而不是 `YOUR_NAMESPACE`。
 
-#### Deploy n8n <a id="deploy-n8n"></a>
+#### 部署 n8n <a id="deploy-n8n"></a>
 
-If you didn't patch the chart previously, pull and patch it now:
+如果你之前没有修补过 chart，先拉取并修补：
 
 ```shell
 helm pull oci://ghcr.io/n8n-io/n8n-helm-chart/n8n --version 1.0.3 --untar
 sed -i '/seccompProfile:/d; /type: RuntimeDefault/d' ~/n8n/templates/deployment-main.yaml
-grep -n "seccomp\|RuntimeDefault" ~/n8n/templates/deployment-main.yaml  # should return nothing
+grep -n "seccomp\|RuntimeDefault" ~/n8n/templates/deployment-main.yaml  # 应无输出
 ```
 
-Install from the patched chart:
+从修补后的 chart 安装：
 
 ```shell
 helm install n8n ~/n8n/ \
@@ -761,26 +761,26 @@ helm install n8n ~/n8n/ \
   --timeout 15m
 ```
 
-#### Create a route for external access <a id="create-a-route-for-external-access"></a>
+#### 创建 Route 供外部访问 <a id="create-a-route-for-external-access"></a>
 
-In OpenShift, a **Route** exposes a service to the outside world. It's the equivalent of a Kubernetes Ingress or LoadBalancer, and requires no extra controller:
+在 OpenShift 中，**Route** 把服务暴露给外部世界。它等价于 Kubernetes 的 Ingress 或 LoadBalancer，不需要额外的控制器：
 
 ```shell
 oc expose svc/n8n-main -n $NAMESPACE
 ```
 
-Get the URL:
+获取 URL：
 
 ```shell
 export ROUTE=$(oc get route n8n-main -n $NAMESPACE -o jsonpath='{.spec.host}')
 echo "n8n URL: http://$ROUTE"
 ```
 
-The URL will look like: `http://n8n-main-n8n-20260306.apps-crc.testing`
+URL 类似：`http://n8n-main-n8n-20260306.apps-crc.testing`
 
-#### Update the host secret <a id="update-the-host-secret"></a>
+#### 更新 host secret <a id="update-the-host-secret"></a>
 
-n8n needs to know its public URL. Update the secret with the Route hostname, then restart the pods:
+n8n 需要知道自己的公开 URL。用 Route 主机名更新 secret，然后重启 pod：
 
 ```shell
 ENCRYPTION_KEY=$(oc get secret n8n-enterprise-secrets -n $NAMESPACE \
@@ -797,19 +797,19 @@ oc create secret generic n8n-enterprise-secrets \
 oc rollout restart deployment -n $NAMESPACE
 ```
 
-Wait for the rollout to complete:
+等待 rollout 完成：
 
 ```shell
 oc rollout status deployment/n8n-main -n $NAMESPACE
 ```
 
-#### Verify all pods are running <a id="verify-all-pods-are-running"></a>
+#### 确认所有 pod 都在运行 <a id="verify-all-pods-are-running"></a>
 
 ```shell
 oc get pods -n $NAMESPACE
 ```
 
-Expected (all `Running`):
+预期输出（全部 `Running`）：
 
 ```
 NAME                                    READY   STATUS    RESTARTS   AGE
@@ -823,103 +823,103 @@ redis-master-0                          1/1     Running   0          15m
 minio-xxxx-xxxx                         1/1     Running   0          15m
 ```
 
-Open your browser to the URL printed above.
+在浏览器中打开上文打印的 URL。
 
-**Multi-instance deployment complete.**
+**多实例部署到此完成**。
 
-## Updating n8n <a id="updating-n8n"></a>
+## 更新 n8n <a id="updating-n8n"></a>
 
-To change configuration or upgrade the chart version, pull and re-patch the new chart version, then upgrade:
+要修改配置或升级 chart 版本，请拉取并重新修补新的 chart 版本，然后升级：
 
 ```shell
-# Remove the old local chart copy <a id="remove-the-old-local-chart-copy"></a>
+# 删除本地旧的 chart 副本 <a id="remove-the-old-local-chart-copy"></a>
 rm -rf ~/n8n/
 
-# Pull and patch the new version <a id="pull-and-patch-the-new-version"></a>
+# 拉取并修补新版本 <a id="pull-and-patch-the-new-version"></a>
 helm pull oci://ghcr.io/n8n-io/n8n-helm-chart/n8n --version <new-version> --untar
 sed -i '/seccompProfile:/d; /type: RuntimeDefault/d' ~/n8n/templates/deployment-main.yaml
 
-# Standalone <a id="standalone"></a>
+# 单实例 <a id="standalone"></a>
 helm upgrade n8n ~/n8n/ \
   --namespace $NAMESPACE \
   --values n8n-standalone-values.yaml
 
-# Multi-instance <a id="multi-instance"></a>
+# 多实例 <a id="multi-instance"></a>
 helm upgrade n8n ~/n8n/ \
   --namespace $NAMESPACE \
   --values n8n-multimain-ocp-values.yaml
 ```
 
-## Stopping and resuming CRC <a id="stopping-and-resuming-crc"></a>
+## 停止与恢复 CRC <a id="stopping-and-resuming-crc"></a>
 
-CRC doesn't need to be deleted between sessions. You can stop and restart it:
+CRC 不必在两次使用之间删除。你可以停止并重新启动它：
 
 ```shell
-# Stop the cluster (saves state) <a id="stop-the-cluster-saves-state"></a>
+# 停止集群（保存状态） <a id="stop-the-cluster-saves-state"></a>
 crc stop
 
-# Start it again later <a id="start-it-again-later"></a>
+# 之后再次启动 <a id="start-it-again-later"></a>
 crc start
 ```
 
-After restarting, re-run:
+重启后，重新运行：
 
 ```shell
 eval $(crc oc-env)
-export NAMESPACE=n8n-YYYYMMDD   # use your original date
+export NAMESPACE=n8n-YYYYMMDD   # 使用你最初部署的日期
 oc login -u kubeadmin -p <password> https://api.crc.testing:6443
 ```
 
-## Troubleshooting <a id="troubleshooting"></a>
+## 故障排查 <a id="troubleshooting"></a>
 
-### `crc setup` fails with “libvirt not found” <a id="crc-setup-fails-with-libvirt-not-found"></a>
+### `crc setup` 失败，报 "libvirt not found" <a id="crc-setup-fails-with-libvirt-not-found"></a>
 
 ```shell
 sudo apt install -y qemu-kvm libvirt-daemon-system libvirt-clients
 sudo systemctl start libvirtd
 ```
 
-Then re-run `crc setup`.
+然后重新运行 `crc setup`。
 
-### `crc start` fails with “insufficient memory” <a id="crc-start-fails-with-insufficient-memory"></a>
+### `crc start` 失败，报 "insufficient memory" <a id="crc-start-fails-with-insufficient-memory"></a>
 
-CRC requires at least 9 GB of free RAM. Close other applications and try again. If you [followed instructions for configuring CRC memory](#configure-crc-memory-and-start-the-cluster), CRC is configured to use 14 GB.
+CRC 需要至少 9 GB 空闲内存。关闭其他应用后再试。如果你[按说明配置了 CRC 内存](#configure-crc-memory-and-start-the-cluster)，CRC 已被配置为使用 14 GB。
 
-### n8n pod stuck in `Pending` or never created SCC error <a id="n8n-pod-stuck-in-pending-or-never-created-scc-error"></a>
+### n8n pod 卡在 `Pending`，或从未创建，报 SCC 错误 <a id="n8n-pod-stuck-in-pending-or-never-created-scc-error"></a>
 
-Check events for the error:
+查看事件中的报错：
 
 ```shell
 oc get events -n $NAMESPACE --sort-by='.lastTimestamp' | tail -20
 ```
 
-If you see `unable to validate against any security context constraint` or `seccomp may not be set`, the chart’s hard coded `seccompProfile: RuntimeDefault` is being rejected. OpenShift 4.14+ converts this to a deprecated alpha annotation that admission rejects even when `anyuid` SCC is granted.
+如果你看到 `unable to validate against any security context constraint` 或 `seccomp may not be set`，说明 chart 中硬编码的 `seccompProfile: RuntimeDefault` 被拒绝了。OpenShift 4.14+ 会把它转换成一个已弃用的 alpha 注解，即使已授予 `anyuid` SCC，准入控制也会拒绝。
 
-**1. Grant anyuid using the explicit form** (the `-z` shorthand can silently fail):
+**1. 用显式形式授予 anyuid**（`-z` 简写可能静默失败）：
 
 ```shell
-# For standalone <a id="for-standalone"></a>
+# 单实例 <a id="for-standalone"></a>
 oc adm policy add-scc-to-user anyuid \
   system:serviceaccount:$NAMESPACE:n8n
 
-# For multi-instance <a id="for-multi-instance"></a>
+# 多实例 <a id="for-multi-instance"></a>
 oc adm policy add-scc-to-user anyuid \
   system:serviceaccount:$NAMESPACE:n8n-enterprise
 ```
 
-Verify: run `oc get rolebindings -n $NAMESPACE`. You should see a binding for `system:openshift:scc:anyuid`.
+验证：运行 `oc get rolebindings -n $NAMESPACE`。你应该能看到 `system:openshift:scc:anyuid` 的绑定。
 
-**2. Pull the chart locally and remove the `seccompProfile` lines:**
+**2. 本地拉取 chart 并移除 `seccompProfile` 行**：
 
 ```shell
 helm pull oci://ghcr.io/n8n-io/n8n-helm-chart/n8n --version 1.0.3 --untar
 sed -i '/seccompProfile:/d; /type: RuntimeDefault/d' ~/n8n/templates/deployment-main.yaml
 
-# Confirm they're gone (should return no output) <a id="confirm-theyre-gone-should-return-no-output"></a>
+# 确认已删除（应无输出） <a id="confirm-theyre-gone-should-return-no-output"></a>
 grep -n "seccomp\|RuntimeDefault" ~/n8n/templates/deployment-main.yaml
 ```
 
-**3. Uninstall and reinstall from the patched chart:**
+**3. 卸载后从修补过的 chart 重新安装**：
 
 ```shell
 helm uninstall n8n -n $NAMESPACE
@@ -930,26 +930,26 @@ helm install n8n ~/n8n/ \
   --timeout 10m
 ```
 
-### Route URL returns “Application not available” <a id="route-url-returns-application-not-available"></a>
+### Route URL 返回 "Application not available" <a id="route-url-returns-application-not-available"></a>
 
-The pods may still be starting. Check:
+pod 可能仍在启动。检查：
 
 ```shell
 oc get pods -n $NAMESPACE
 oc rollout status deployment/n8n-main -n $NAMESPACE
 ```
 
-Also confirm the Route exists:
+同时确认 Route 存在：
 
 ```shell
 oc get route -n $NAMESPACE
 ```
 
-### n8n pod stuck in `Pending` with `Insufficient memory` <a id="n8n-pod-stuck-in-pending-with-insufficient-memory"></a>
+### n8n pod 卡在 `Pending`，报 `Insufficient memory` <a id="n8n-pod-stuck-in-pending-with-insufficient-memory"></a>
 
-The CRC node doesn’t have enough free memory to schedule the pod.
+CRC 节点没有足够的空闲内存来调度该 pod。
 
-**Fix:** Increase CRC’s VM memory and restart:
+**解决办法**：调大 CRC 的 VM 内存并重启：
 
 ```shell
 crc stop
@@ -957,13 +957,13 @@ crc config set memory 14336
 crc start
 ```
 
-After CRC restarts, the pod should schedule automatically. If the pod is still pending after a few minutes, delete it to force a reschedule:
+CRC 重启后，pod 应能自动调度。如果几分钟后 pod 仍处于 pending，删除它以强制重新调度：
 
 ```shell
 oc delete pod -n $NAMESPACE -l app.kubernetes.io/component=main
 ```
 
-If your machine can’t spare 14 GB, you can also lower the pod’s memory request in `n8n-standalone-values.yaml`:
+如果你的机器腾不出 14 GB，也可以在 `n8n-standalone-values.yaml` 中调低 pod 的内存请求：
 
 ```yaml
 resources:
@@ -972,17 +972,17 @@ resources:
       memory: 256Mi
 ```
 
-Then upgrade: `helm upgrade n8n ~/n8n/ -n $NAMESPACE -f n8n-standalone-values.yaml`
+然后升级：`helm upgrade n8n ~/n8n/ -n $NAMESPACE -f n8n-standalone-values.yaml`
 
-### DNS not resolving `.apps-crc.testing` or `api.crc.testing` <a id="dns-not-resolving-apps-crctesting-or-apicrctesting"></a>
+### DNS 无法解析 `.apps-crc.testing` 或 `api.crc.testing` <a id="dns-not-resolving-apps-crctesting-or-apicrctesting"></a>
 
-On Ubuntu, CRC configures DNS automatically. If it fails, restart NetworkManager:
+在 Ubuntu 上，CRC 会自动配置 DNS。如果失败，重启 NetworkManager：
 
 ```shell
 sudo systemctl restart NetworkManager
 ```
 
-If still broken, add entries manually (CRC routes traffic through `127.0.0.1`):
+如果仍然不行，手动添加条目（CRC 的流量经 `127.0.0.1` 路由）：
 
 ```shell
 sudo tee -a /etc/hosts <<EOF
@@ -994,79 +994,79 @@ EOF
 ```
 
 :::note
-**Subdomains**
+**子域名**
 
-When you expose Routes in the multi-instance section, new `*.apps-crc.testing` subdomains are created. Add them to `/etc/hosts` pointing to `127.0.0.1` if your browser can’t reach them.
+在多实例部分暴露 Route 时，会创建新的 `*.apps-crc.testing` 子域名。如果你的浏览器无法访问它们，把这些子域名加入 `/etc/hosts` 并指向 `127.0.0.1`。
 :::
 
-### n8n pod crashes with `EACCES: permission denied` writing to `/home/node/.n8n/` <a id="n8n-pod-crashes-with-eacces-permission-denied-writing-to-homenoden8n"></a>
+### n8n pod 崩溃，向 `/home/node/.n8n/` 写入时报 `EACCES: permission denied` <a id="n8n-pod-crashes-with-eacces-permission-denied-writing-to-homenoden8n"></a>
 
-This means the pod is running as a random OpenShift-assigned UID instead of UID 1000 (the `node` user the n8n image expects). It happens when `securityContext.enabled: false` is set in values without `runAsUser: 1000` and `fsGroup: 1000`, OpenShift assigns a random UID that can’t write to the PVC.
+这说明 pod 以 OpenShift 随机分配的 UID 运行，而不是 UID 1000（n8n 镜像期望的 `node` 用户）。当 values 中设置了 `securityContext.enabled: false` 却没有 `runAsUser: 1000` 和 `fsGroup: 1000` 时会发生：OpenShift 分配一个随机 UID，无法写入 PVC。
 
-**Fix:** Ensure `securityContext.enabled: true` is set in your values file, and that the chart has been patched to remove `seccompProfile` (see the SCC error section above). Both are required together.
+**解决办法**：确保 values 文件中设置了 `securityContext.enabled: true`，并且 chart 已修补以移除 `seccompProfile`（参见上文的 SCC 错误部分）。两者必须同时满足。
 
-### View pod logs <a id="view-pod-logs"></a>
+### 查看 pod 日志 <a id="view-pod-logs"></a>
 
 ```shell
-# Main process <a id="main-process"></a>
+# 主进程 <a id="main-process"></a>
 oc logs -n $NAMESPACE -l app.kubernetes.io/component=main --tail=50
 
-# Workers <a id="workers"></a>
+# worker <a id="workers"></a>
 oc logs -n $NAMESPACE -l app.kubernetes.io/component=worker --tail=50
 
-# Webhook processors <a id="webhook-processors"></a>
+# webhook 处理器 <a id="webhook-processors"></a>
 oc logs -n $NAMESPACE -l app.kubernetes.io/component=webhook-processor --tail=50
 ```
 
-### All events in the namespace <a id="all-events-in-the-namespace"></a>
+### namespace 中的全部事件 <a id="all-events-in-the-namespace"></a>
 
 ```shell
 oc get events -n $NAMESPACE --sort-by='.lastTimestamp'
 ```
 
-## Quick Reference <a id="quick-reference"></a>
+## 快速参考 <a id="quick-reference"></a>
 
-### Re-export variables after reopening terminal <a id="re-export-variables-after-reopening-terminal"></a>
+### 重新打开终端后重新导出变量 <a id="re-export-variables-after-reopening-terminal"></a>
 
 ```shell
 eval $(crc oc-env)
-export NAMESPACE=n8n-YYYYMMDD   # use the date from your original deployment
+export NAMESPACE=n8n-YYYYMMDD   # 使用你最初部署的日期
 oc login -u kubeadmin -p <password> https://api.crc.testing:6443
 ```
 
-### Check cluster status <a id="check-cluster-status"></a>
+### 检查集群状态 <a id="check-cluster-status"></a>
 
 ```shell
 crc status
 ```
 
-### Open the OpenShift web console <a id="open-the-openshift-web-console"></a>
+### 打开 OpenShift Web 控制台 <a id="open-the-openshift-web-console"></a>
 
 ```shell
 crc console
 ```
 
-Log in with `kubeadmin` / your password to see a graphical view of everything running.
+用 `kubeadmin` / 你的密码登录，即可图形化查看所有正在运行的内容。
 
-### Things to save <a id="things-to-save"></a>
+### 需要保存的东西 <a id="things-to-save"></a>
 
-| Item                            | Why it matters                                |
+| 条目                            | 为什么重要                                    |
 | ------------------------------- | --------------------------------------------- |
-| `kubeadmin` password            | Log in to the cluster                         |
-| n8n encryption key              | Lose this = all stored credentials unreadable |
-| `n8n-standalone-values.yaml`    | Required for `helm upgrade`                   |
-| `n8n-multimain-ocp-values.yaml` | Required for `helm upgrade`                   |
-| MinIO root password             | Access the MinIO console                      |
-| PostgreSQL password             | Database access                               |
+| `kubeadmin` 密码                | 登录集群                                      |
+| n8n 加密密钥                    | 丢失即所有已存储凭据无法读取                  |
+| `n8n-standalone-values.yaml`    | `helm upgrade` 必需                           |
+| `n8n-multimain-ocp-values.yaml` | `helm upgrade` 必需                           |
+| MinIO root 密码                 | 访问 MinIO 控制台                             |
+| PostgreSQL 密码                 | 访问数据库                                    |
 
-## Next steps <a id="next-steps"></a>
+## 后续步骤 <a id="next-steps"></a>
 
-* Learn more about [configuring](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/) and [scaling](/deploy/host-n8n/configure-n8n/scaling/) n8n.
-* Or explore using n8n: try the [Quickstarts](/build-your-first-workflow/).
+* 进一步了解 n8n 的[配置](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/)与[扩缩容](/deploy/host-n8n/configure-n8n/scaling/)。
+* 或者开始探索 n8n 的用法：试试[快速开始](/build-your-first-workflow/)。
 
-## Related resources
+## 相关资源
 
-* [Use a cloud provider](/deploy/host-n8n/install-options/use-a-cloud-provider/)
+* [使用云提供商](/deploy/host-n8n/install-options/use-a-cloud-provider/)
 * [DigitalOcean](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-digital-ocean/)
 * [Heroku](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-heroku/)
 * [Hetzner Cloud](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-hetzner/)
@@ -1074,5 +1074,5 @@ Log in with `kubeadmin` / your password to see a graphical view of everything ru
 * [Azure](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-azure/)
 * [Google Cloud Run](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-google-cloud-run/)
 * [Google Kubernetes Engine](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-google-kubernetes/)
-* [Use Docker Compose](/deploy/host-n8n/install-options/use-a-cloud-provider/use-docker-compose/)
+* [使用 Docker Compose](/deploy/host-n8n/install-options/use-a-cloud-provider/use-docker-compose/)
 

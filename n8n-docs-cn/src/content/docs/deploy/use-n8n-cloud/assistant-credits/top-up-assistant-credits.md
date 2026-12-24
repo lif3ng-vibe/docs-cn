@@ -1,69 +1,68 @@
 ---
-title: "Top up Assistant credits"
-description: "Buy extra Assistant credits manually or with auto top-up in the n8n Cloud console, so you can keep using n8n Assistant after your monthly allowance runs out."
+title: "充值 Assistant 额度"
+description: "在 n8n Cloud 控制台中手动购买或自动充值额外的 Assistant 额度，让你在每月额度用完后继续使用 n8n Assistant。"
 ---
 
 
-Buy extra Assistant credits manually or with auto top-up in the n8n Cloud console, so you can keep using n8n Assistant after your monthly allowance runs out.
+在 n8n Cloud 控制台中手动购买或自动充值额外的 Assistant 额度，让你在每月额度用完后继续使用 n8n Assistant。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Assistant credit top-ups are available on:
+Assistant 额度充值适用于：
 
-* **n8n Cloud:** Starter, Pro
+* **n8n Cloud**：Starter、Pro
 
-They aren't available on n8n Cloud Enterprise or self-hosted n8n. Assistant credit top-ups require an active paid subscription. Free trials include a one-time allowance of Assistant credits, but not top-ups: if you use up your trial credits, upgrade to a paid plan to get more.
+n8n Cloud Enterprise 和自托管 n8n 不提供该功能。Assistant 额度充值需要有效的付费订阅。免费试用包含一次性 Assistant 额度，但不支持充值：如果试用额度用完，请升级到付费套餐获取更多额度。
 :::
 
-Your n8n Cloud plan includes a monthly allowance of [Assistant credits](/deploy/use-n8n-cloud/assistant-credits/) that resets on the first day of every month. If you use up your included credits before the reset, top up with extra credits so you can keep using n8n Assistant. n8n Assistant only draws from extra credits after your included credits run out, and uses them at the same rate.
+你的 n8n Cloud 套餐每月包含一定额度的 [Assistant 额度](/deploy/use-n8n-cloud/assistant-credits/)，每月 1 日重置。如果在重置前用完了包含额度，可以充值额外额度，继续使用 n8n Assistant。只有在包含额度用完后，n8n Assistant 才会使用额外额度，且消耗速率相同。
 
-You can buy extra credits manually whenever you need them, or turn on auto top-up so n8n buys them for you.
+你可以在需要时手动购买额外额度，也可以开启自动充值，让 n8n 替你购买。
 
-Only the instance owner can top up.
+只有实例所有者可以充值。
 
 :::caution
-**Assistant credits only pay for n8n Assistant**
+**Assistant 额度只用于支付 n8n Assistant**
 
-Extra Assistant credits pay for your conversations with the n8n Assistant and [self-healing investigations](/build/manage-workflows/self-healing-workflows/). They don't pay for AI model calls that your workflows or agents make when they run. For those, [top up Gateway credits](/deploy/use-n8n-cloud/gateway-credits/top-up-gateway-credits/) instead, or use your own provider credentials. Top-ups are final, so check which balance you're topping up before you pay.
+额外的 Assistant 额度用于支付你与 n8n Assistant 的对话以及[自愈排查](/build/manage-workflows/self-healing-workflows/)，不支付工作流或智能体运行时发起的 AI 模型调用。这类调用请改为[充值网关额度](/deploy/use-n8n-cloud/gateway-credits/top-up-gateway-credits/)，或使用你自己的服务商凭据。充值后不予退还，付款前请确认你充值的是哪份余额。
 :::
 
-## Top up manually
+## 手动充值
 
-1. Open the [n8n Cloud console](/deploy/use-n8n-cloud/use-the-cloud-console/) and select **Assistant credits** in the sidebar.
-2. On the **Balance** card, select **Top up**.
-3. Choose a credit package.
-4. Read the credit terms and select the checkbox to accept them.
-5. Select **Continue to checkout** and complete the payment. Taxes may apply depending on your billing country.
+1. 打开 [n8n Cloud 控制台](/deploy/use-n8n-cloud/use-the-cloud-console/)，在侧边栏选择 **Assistant 额度**。
+2. 在 **余额**（Balance）卡片上，选择 **充值**。
+3. 选择一个额度包。
+4. 阅读额度条款，勾选复选框表示接受。
+5. 选择 **继续结账** 并完成付款。根据你的账单所在国家/地区，可能需要缴税。
 
-Your new extra credits appear on the page once the payment completes. They expire 12 months after purchase.
+付款完成后，新购买的额外额度就会显示在页面上，购买 12 个月后过期。
 
-## Set up auto top-up
+## 设置自动充值
 
-Auto top-up buys extra credits whenever your extra credit balance drops below a threshold you set. Use it if you rely on n8n Assistant every day and don't want it to pause when your included credits run out. Auto top-up always charges the payment method saved on your subscription.
+当你的额外额度余额低于你设定的阈值时，自动充值会自动购买额外额度。如果你每天都依赖 n8n Assistant，不希望它在包含额度用完时暂停，就启用这个功能。自动充值始终使用订阅中保存的付款方式扣款。
 
-1. Open the [Cloud console](/deploy/use-n8n-cloud/use-the-cloud-console/) and select **Assistant credits** in the sidebar.
-2. In the **Auto top-up extra credits** card, turn on auto top-up.
-3. Set **When extra credits drop to** (the extra credit balance that triggers a top-up) and **Top up extra credits to** (the extra credit balance to refill to). The Cloud console shows the minimum values you can set.
-4. Optionally, set a **Monthly auto top-up limit** to cap how much auto top-up can charge per month. The limit is on by default.
-5. Select **Save changes**, then select **Turn on auto top-up** to confirm.
+1. 打开 [Cloud 控制台](/deploy/use-n8n-cloud/use-the-cloud-console/)，在侧边栏选择 **Assistant 额度**。
+2. 在 **自动充值额外额度**（Auto top-up extra credits）卡片中，开启自动充值。
+3. 设置 **额外额度降至**（When extra credits drop to，触发充值的额外额度余额）和 **将额外额度充至**（Top up extra credits to，充值后要达到的余额）。Cloud 控制台会显示可设置的最小值。
+4. 可选：设置 **每月自动充值上限**（Monthly auto top-up limit），限制自动充值每月的扣款金额。该上限默认开启。
+5. 选择 **保存更改**，然后选择 **开启自动充值** 确认。
 
 :::note
-Auto top-up only looks at your extra credits. Your included credits don't count toward the threshold, so auto top-up keeps a reserve of extra credits ready for when your included credits run out.
+自动充值只看你的额外额度。包含额度不计入阈值，因此自动充值会为你储备额外额度，以备包含额度用完时使用。
 :::
 
-How auto top-up behaves:
+自动充值的行为规则：
 
-* If you set a monthly limit, auto top-up pauses once it has charged that amount in the current calendar month (UTC), and resumes the next month.
-* Auto top-up settings for Assistant credits are separate from auto top-up for [Gateway credits](/deploy/use-n8n-cloud/gateway-credits/top-up-gateway-credits/). Turning one on doesn't turn on the other.
+* 如果你设置了每月上限，自动充值在当前自然月（UTC）内扣款达到该金额后即暂停，下月恢复。
+* Assistant 额度的自动充值设置与[网关额度](/deploy/use-n8n-cloud/gateway-credits/top-up-gateway-credits/)的自动充值相互独立，开启其中一个不会开启另一个。
 
-## Refunds
+## 退款
 
-Top-ups are final. n8n doesn't refund unused credits except where required by law. If you think a charge is wrong, [contact n8n support](https://www.n8n.io/contact). For expiry and forfeiture rules, refer to [Credit expiry and forfeiture](/deploy/use-n8n-cloud/assistant-credits/#credit-expiry-and-forfeiture).
+充值后不予退还。除法律要求外，n8n 不退还未使用的额度。如果你认为某笔扣款有误，请[联系 n8n 支持](https://www.n8n.io/contact)。过期与作废规则请参阅[额度过期与作废](/deploy/use-n8n-cloud/assistant-credits/#额度过期与作废)。
 
-## Related resources
+## 相关资源
 
-* [Assistant credits](/deploy/use-n8n-cloud/assistant-credits/)
-* [Track Assistant credit spend](/deploy/use-n8n-cloud/assistant-credits/track-assistant-credit-spend/)
-* [Top up Gateway credits](/deploy/use-n8n-cloud/gateway-credits/top-up-gateway-credits/)
-
+* [Assistant 额度](/deploy/use-n8n-cloud/assistant-credits/)
+* [追踪 Assistant 额度消耗](/deploy/use-n8n-cloud/assistant-credits/track-assistant-credit-spend/)
+* [充值网关额度](/deploy/use-n8n-cloud/gateway-credits/top-up-gateway-credits/)

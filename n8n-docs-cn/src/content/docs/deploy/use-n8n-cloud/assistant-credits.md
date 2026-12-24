@@ -1,134 +1,133 @@
 ---
-title: "Assistant credits"
-description: "Understand Assistant credits: the monthly allowance included in your n8n Cloud plan, extra credits, and how n8n bills your n8n Assistant usage."
+title: "Assistant 额度"
+description: "了解 Assistant 额度：n8n Cloud 套餐每月包含的额度、额外额度，以及 n8n 如何对你的 n8n Assistant 用量计费。"
 ---
 
 
-Understand Assistant credits: the monthly allowance included in your n8n Cloud plan, extra credits, and how n8n bills your n8n Assistant usage.
+了解 Assistant 额度：n8n Cloud 套餐每月包含的额度、额外额度，以及 n8n 如何对你的 n8n Assistant 用量计费。
 
-Assistant credits pay for your usage of [n8n Assistant](/build/ways-of-building-workflows/n8n-assistant/). Your n8n Cloud plan includes a monthly allowance of Assistant credits that resets on the first day of every month, so you can use n8n Assistant without buying anything. If you use up your allowance before it resets, you can buy extra credits to keep going until the next reset.
+Assistant 额度（Assistant credits）用于支付你对 [n8n Assistant](/build/ways-of-building-workflows/n8n-assistant/) 的使用。你的 n8n Cloud 套餐每月包含一定额度的 Assistant 额度，每月 1 日重置，因此无需购买即可使用 n8n Assistant。如果额度在重置前用完，你可以购买额外额度，继续用到下一次重置。
 
-Assistant credits only pay for n8n Assistant. They don't pay for AI model calls that your workflows or agents make when they run, such as the model behind an AI Agent node. Those calls use [Gateway credits](/deploy/use-n8n-cloud/gateway-credits/) or your own provider credentials.
+Assistant 额度只用于支付 n8n Assistant 的费用，不支付工作流或智能体运行时发起的 AI 模型调用（例如 AI Agent 节点背后的模型）。这些调用使用[网关额度](/deploy/use-n8n-cloud/gateway-credits/)或你自己的服务商凭据。
 
-## In this section
+## 本节内容
 
-* [Top up Assistant credits](/deploy/use-n8n-cloud/assistant-credits/top-up-assistant-credits/): buy extra credits manually or automatically.
-* [Track Assistant credit spend](/deploy/use-n8n-cloud/assistant-credits/track-assistant-credit-spend/): monitor your balance, spend, and top-up history.
+* [充值 Assistant 额度](/deploy/use-n8n-cloud/assistant-credits/top-up-assistant-credits/)：手动或自动购买额外额度。
+* [追踪 Assistant 额度消耗](/deploy/use-n8n-cloud/assistant-credits/track-assistant-credit-spend/)：监控你的余额、消耗和充值历史。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Assistant credits are available on:
+Assistant 额度适用于：
 
-* **n8n Cloud:** Starter, Pro
+* **n8n Cloud**：Starter、Pro
 
-They aren't available on n8n Cloud Enterprise or self-hosted n8n. Free trials include a one-time allowance of Assistant credits.
+n8n Cloud Enterprise 和自托管 n8n 不提供该功能。免费试用包含一次性 Assistant 额度。
 :::
 
-## How Assistant credits work
+## Assistant 额度的工作方式
 
-The n8n Assistant uses credits based on the tokens that the underlying AI model processes for each message or [self-healing investigation](/build/manage-workflows/self-healing-workflows/). The [virtual browser](/img/WJyb3dzZXI-virtual-browser.png) also uses credits for each minute a browser is open and for data through a location proxy. Longer conversations, larger workflows, and debugging sessions use more credits than short, focused requests. A message you stop partway through, or one that ends in an error, still uses credits for the work n8n Assistant did before it stopped.
+n8n Assistant 按底层 AI 模型为每条消息或每次[自愈排查](/build/manage-workflows/self-healing-workflows/)处理的 token 数量消耗额度。[虚拟浏览器](/img/WJyb3dzZXI-virtual-browser.png)也会消耗额度：浏览器每开启一分钟计一次，通过位置代理传输的数据同样计费。较长的对话、较大的工作流和调试会话，比简短、聚焦的请求消耗更多额度。你中途停止的消息，或以错误告终的消息，仍会为 n8n Assistant 停止前已完成的工作消耗额度。
 
-Your Assistant credit balance has two parts:
+你的 Assistant 额度余额由两部分组成：
 
-* **Included credits**: the monthly allowance that comes with your plan. It resets on the first day of every month.
-* **Extra credits**: credits you buy on top of your allowance. They carry over from month to month.
+* **包含额度**：套餐自带的每月额度，每月 1 日重置。
+* **额外额度**：在套餐额度之外购买的额度，可逐月结转。
 
-n8n Assistant always uses your included credits first. When they run out, it draws from your extra credits at the same rate, so n8n Assistant works the same way whichever credits it's using. If you haven't bought any extra credits, n8n Assistant pauses until your included credits reset.
+n8n Assistant 总是先用你的包含额度；用完后按相同速率从额外额度中扣减，因此无论使用哪种额度，n8n Assistant 的工作方式都一样。如果你没有购买任何额外额度，n8n Assistant 会暂停，直到你的包含额度重置。
 
-This is the main difference from [Gateway credits](/deploy/use-n8n-cloud/gateway-credits/), which are a single prepaid balance: with Gateway credits, you only have what you've bought. With Assistant credits, your plan tops you up every month, and extra credits are optional.
+这是与[网关额度](/deploy/use-n8n-cloud/gateway-credits/)的主要区别——网关额度是单一的预付余额：你只有自己买到的部分。而 Assistant 额度由套餐每月自动补充，额外额度则是可选的。
 
-Running a workflow doesn't use Assistant credits, even if the n8n Assistant built it. Self-healing investigations of failed workflows use Assistant credits, even when the Assistant can't produce a fix.
+运行工作流不消耗 Assistant 额度，即使这个工作流是 n8n Assistant 构建的。对失败工作流进行自愈排查会消耗 Assistant 额度，即使 Assistant 最终无法给出修复方案。
 
-## Included monthly allowance
+## 每月包含的额度
 
-The size of your monthly allowance depends on your plan. For the current allowance on each plan, refer to [n8n plans and pricing](https://n8n.io/pricing/).
+每月额度的大小取决于你的套餐。各套餐当前的额度请参阅 [n8n 套餐与定价](https://n8n.io/pricing/)。
 
-How the allowance works:
+额度的规则如下：
 
-* Included credits reset on the first day of every calendar month, at midnight UTC. The reset doesn't follow your billing date.
-* Unused included credits don't roll over. Each reset replaces any credits left over with a fresh allowance.
-* If you start a paid plan partway through a month, you get the full monthly allowance for that month, not a reduced one.
-* If you upgrade, your included credits for the current month change to the new plan's full allowance straight away.
-* If you downgrade, you keep the higher allowance until the next reset. The lower allowance applies from then on.
-* If you cancel your subscription, your included credits stop when the cancellation takes effect.
+* 包含额度在每个自然月的 1 日 UTC 零点重置，重置不跟随你的账单日期。
+* 未用完的包含额度不结转。每次重置都会用一份新额度替换剩余额度。
+* 如果你在月中开始付费套餐，当月仍可获得完整的每月额度，不会打折。
+* 升级套餐后，当月的包含额度会立即变为新套餐的完整额度。
+* 降级套餐后，在下次重置前你仍保留较高的额度，从那次重置起改用较低的额度。
+* 如果你取消订阅，包含额度会在取消生效时停止。
 
-### Assistant credits during a free trial
+### 免费试用期间的 Assistant 额度
 
-Free trials include a one-time allowance of Assistant credits instead of a monthly one. The trial allowance doesn't reset. Topping up isn't available during a free trial, so if you use up your trial credits, upgrade to a paid plan to keep using n8n Assistant. Refer to [Try free then choose a plan](/deploy/use-n8n-cloud/start-your-free-trial/) for details.
+免费试用包含的是一次性 Assistant 额度，而不是每月额度，且试用额度不会重置。免费试用期间无法充值，因此如果试用额度用完，请升级到付费套餐以继续使用 n8n Assistant。详情参阅[先免费试用再选择套餐](/deploy/use-n8n-cloud/start-your-free-trial/)。
 
-## Extra credits
+## 额外额度
 
-Extra credits let you keep using n8n Assistant after you've used up your included credits for the month. They're optional: if you never buy any, n8n Assistant pauses when your included credits run out and resumes at the next reset.
+额外额度让你在当月包含额度用完后继续使用 n8n Assistant。它是可选的：如果你从不购买，n8n Assistant 会在包含额度用完时暂停，并在下次重置时恢复。
 
-* n8n Assistant only draws from extra credits after your included credits run out.
-* Extra credits cost the same number of credits per message as included credits. Nothing changes in how n8n Assistant works.
-* Extra credits carry over from month to month until they expire, 12 months after purchase.
-* Only the instance owner can buy extra credits, and buying them requires an active paid subscription.
+* 只有在包含额度用完后，n8n Assistant 才会使用额外额度。
+* 额外额度与包含额度按每条消息消耗相同的额度数。n8n Assistant 的工作方式没有任何变化。
+* 额外额度可逐月结转，直到过期——购买 12 个月后失效。
+* 只有实例所有者可以购买额外额度，且购买需要有效的付费订阅。
 
-You can buy extra credits manually or set up auto top-up so n8n buys them for you. Refer to [Top up Assistant credits](/deploy/use-n8n-cloud/assistant-credits/top-up-assistant-credits/) for details.
+你可以手动购买额外额度，也可以设置自动充值，让 n8n 替你购买。详情参阅[充值 Assistant 额度](/deploy/use-n8n-cloud/assistant-credits/top-up-assistant-credits/)。
 
-## Your Assistant credit balance
+## 你的 Assistant 额度余额
 
-Each Cloud instance has one Assistant credit balance, shared by everyone who uses n8n Assistant on that instance. Included and extra credits both come from this shared balance.
+每个 Cloud 实例只有一个 Assistant 额度余额，由该实例上所有使用 n8n Assistant 的人共享。包含额度和额外额度都来自这份共享余额。
 
-You can see the balance in the editor, in the credits menu of the n8n Assistant panel, and on the **Assistant credits** page in the [n8n Cloud console](/deploy/use-n8n-cloud/use-the-cloud-console/). That page also shows your spend over time and which users use the most credits. Refer to [Track Assistant credit spend](/deploy/use-n8n-cloud/assistant-credits/track-assistant-credit-spend/) for details.
+你可以在编辑器中、n8n Assistant 面板的额度菜单里，以及 [n8n Cloud 控制台](/deploy/use-n8n-cloud/use-the-cloud-console/)的 **Assistant 额度**页面查看余额。该页面还会展示你随时间的消耗情况，以及哪些用户消耗的额度最多。详情参阅[追踪 Assistant 额度消耗](/deploy/use-n8n-cloud/assistant-credits/track-assistant-credit-spend/)。
 
-## When your Assistant credits run out
+## Assistant 额度用尽时
 
-When your included credits and your extra credits are both used up, n8n Assistant pauses for everyone on the instance:
+当包含额度和额外额度都用完时，n8n Assistant 会对实例上的所有人暂停：
 
-* In the editor, n8n Assistant shows **You've run out of AI credits**, and you can't send new messages.
-* On the **Assistant credits** page in the Cloud console, a banner shows **The Assistant is paused for your instance**.
+* 在编辑器中，n8n Assistant 会显示 **你已用完 AI 额度**（You've run out of AI credits），并且你无法再发送新消息。
+* 在 Cloud 控制台的 **Assistant 额度**页面，横幅会显示 **Assistant 已在你的实例上暂停**（The Assistant is paused for your instance）。
 
-If your credits run out in the middle of a message, n8n lets that message finish rather than stopping it partway through. Your usage can go slightly past your balance as a result.
+如果额度在一条消息处理到一半时用完，n8n 会让这条消息处理完毕，而不是中途停止。因此你的用量可能略微超过余额。
 
-To start using n8n Assistant again:
+要重新使用 n8n Assistant：
 
-* On a paid plan, the instance owner can [buy extra credits](/deploy/use-n8n-cloud/assistant-credits/top-up-assistant-credits/), or you can wait for your included credits to reset on the first day of the next month.
-* On a free trial, upgrade to a paid plan.
+* 付费套餐：实例所有者可以[购买额外额度](/deploy/use-n8n-cloud/assistant-credits/top-up-assistant-credits/)，你也可以等包含额度在下月 1 日重置。
+* 免费试用：升级到付费套餐。
 
-Workflow executions continue when your Assistant credits run out. New self-healing investigations require available Assistant credits.
+Assistant 额度用完后，工作流执行仍会继续；新的自愈排查则需要有可用的 Assistant 额度。
 
-## Credit expiry and forfeiture
+## 额度过期与作废
 
-Assistant credits follow the same expiry and forfeiture rules as Gateway credits:
+Assistant 额度遵循与网关额度相同的过期与作废规则：
 
-* n8n uses included credits before extra credits. Among extra credits, n8n uses the credits that expire soonest first.
-* Included credits expire when your allowance resets on the first day of the next month.
-* Extra credits expire 12 months after purchase.
-* Credits aren't cash and you can't transfer them to another account.
-* Top-ups are final. n8n doesn't refund unused credits except where required by law.
-* If you close your n8n account, you forfeit any remaining credits. Canceling your subscription doesn't forfeit extra credits while your account still exists.
+* n8n 先用包含额度，再用额外额度；在额外额度中，优先使用最先过期的额度。
+* 包含额度在下月 1 日额度重置时过期。
+* 额外额度在购买 12 个月后过期。
+* 额度不是现金，不能转移到其他账号。
+* 充值后不予退还。除法律要求外，n8n 不退还未使用的额度。
+* 如果你关闭 n8n 账号，剩余额度将被作废。只要账号仍然存在，取消订阅不会作废额外额度。
 
-## Assistant credits and Gateway credits
+## Assistant 额度与网关额度
 
-Assistant credits and Gateway credits are separate balances that pay for different things:
+Assistant 额度和网关额度是两份独立的余额，支付的内容不同：
 
-|                         | Assistant credits                                                                                                                | Gateway credits                                             |
+|                         | Assistant 额度                                                                                                                   | 网关额度                                                    |
 | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
-| What they pay for       | Your conversations with the n8n Assistant, including when it builds a workflow or agent for you, and self-healing investigations | AI models and tool services used by nodes in your workflows |
-| What they don't pay for | AI model calls that your workflows or agents make when they run                                                                  | n8n Assistant                                               |
-| What your plan includes | A monthly allowance that resets on the first day of every month                                                                  | A small one-time amount of free credit at sign-up           |
-| Buying more             | Extra credits, used only after your included credits run out                                                                     | Top-ups that add to your balance                            |
-| Where you manage them   | The **Assistant credits** page in the Cloud console                                                                              | The **Gateway credits** page in the Cloud console           |
+| 支付的内容               | 你与 n8n Assistant 的对话（包括它为你构建工作流或智能体时）以及自愈排查                                                           | 工作流中节点使用的 AI 模型和工具服务                        |
+| 不支付的内容             | 工作流或智能体运行时发起的 AI 模型调用                                                                                           | n8n Assistant                                               |
+| 套餐包含的内容           | 每月额度，每月 1 日重置                                                                                                          | 注册时赠送的一次性少量免费额度                              |
+| 购买更多                 | 额外额度，仅在包含额度用完后使用                                                                                                 | 充值，直接增加你的余额                                      |
+| 管理位置                 | Cloud 控制台中的 **Assistant 额度**页面                                                                                          | Cloud 控制台中的 **网关额度**页面                           |
 
-Topping up one doesn't add to the other. If n8n Assistant builds a workflow with a node that uses Gateway credits, running that node spends Gateway credits, not Assistant credits.
+给其中一种充值不会增加另一种。如果 n8n Assistant 构建的工作流中包含使用网关额度的节点，运行该节点消耗的是网关额度，而不是 Assistant 额度。
 
-## n8n Assistant on self-hosted n8n
+## 自托管 n8n 上的 n8n Assistant
 
-Self-hosted n8n doesn't use Assistant credits. On a self-hosted instance, n8n Assistant runs on AI models from your own provider account, which bills you directly. Refer to [Set up n8n Assistant](/deploy/host-n8n/configure-n8n/set-up-n8n-assistant/) for details.
+自托管的 n8n 不使用 Assistant 额度。在自托管实例上，n8n Assistant 运行在你自己服务商账号的 AI 模型上，费用由服务商直接向你收取。详情参阅[设置 n8n Assistant](/deploy/host-n8n/configure-n8n/set-up-n8n-assistant/)。
 
-## Related resources
+## 相关资源
 
-* [Use n8n Cloud](/deploy/use-n8n-cloud/)
-* [Try free then choose a plan](/deploy/use-n8n-cloud/start-your-free-trial/)
-* [Use the Cloud console](/deploy/use-n8n-cloud/use-the-cloud-console/)
-* [Update your version](/deploy/use-n8n-cloud/update-your-version/)
-* [Configure Cloud](/deploy/use-n8n-cloud/configure-cloud/)
-* [Gateway credits](/deploy/use-n8n-cloud/gateway-credits/)
-* [Understand concurrency](/deploy/use-n8n-cloud/understand-concurrency/)
-* [Download workflows](/deploy/use-n8n-cloud/download-workflows/)
-* [Use n8n Assistant](/build/ways-of-building-workflows/n8n-assistant/)
-* [n8n plans and pricing](https://n8n.io/pricing/)
-
+* [使用 n8n Cloud](/deploy/use-n8n-cloud/)
+* [先免费试用再选择套餐](/deploy/use-n8n-cloud/start-your-free-trial/)
+* [使用 Cloud 控制台](/deploy/use-n8n-cloud/use-the-cloud-console/)
+* [更新你的版本](/deploy/use-n8n-cloud/update-your-version/)
+* [配置 Cloud](/deploy/use-n8n-cloud/configure-cloud/)
+* [网关额度](/deploy/use-n8n-cloud/gateway-credits/)
+* [了解并发](/deploy/use-n8n-cloud/understand-concurrency/)
+* [下载工作流](/deploy/use-n8n-cloud/download-workflows/)
+* [使用 n8n Assistant](/build/ways-of-building-workflows/n8n-assistant/)
+* [n8n 套餐与定价](https://n8n.io/pricing/)

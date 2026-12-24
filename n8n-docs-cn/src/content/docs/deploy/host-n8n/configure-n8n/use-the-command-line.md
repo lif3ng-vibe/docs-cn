@@ -499,7 +499,7 @@ n8n community-node --uninstall --credential evolutionApi --userId 1234
 n8n execution-ledger:replay --step workflow_statistics
 ```
 
-必须用 `--step` 指定一个步骤。前提条件以及如何选择要重放的步骤，参见[重放搁置的执行台账行](/deploy/host-n8n/keep-n8n-running/troubleshoot-execution-counts/#replay-parked-execution-ledger-rows)。
+必须用 `--step` 指定一个步骤。前提条件以及如何选择要重放的步骤，参见[重放搁置的执行台账行](/deploy/host-n8n/keep-n8n-running/troubleshoot-execution-counts/#重放已搁置的执行账本行)。
 
 ## 安全审计 <a id="security-audit"></a>
 

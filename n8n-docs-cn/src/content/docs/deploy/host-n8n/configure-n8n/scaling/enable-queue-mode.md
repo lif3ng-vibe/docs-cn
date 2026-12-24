@@ -154,7 +154,7 @@ docker run --name n8n-queue -p 5679:5678 n8nio/n8n worker
 
 在 n8n 中选择**实例设置** > **Workers**，即可查看运行中的 worker 及其性能指标。
 
-在 n8n Cloud 上，参阅[查看队列模式实例的 worker](/deploy/use-n8n-cloud/understand-concurrency/#see-the-workers-of-a-queue-mode-instance)。
+在 n8n Cloud 上，参阅[查看队列模式实例的 worker](/deploy/use-n8n-cloud/understand-concurrency/#查看队列模式实例的-worker)。
 
 ## 以队列方式运行 n8n <a id="running-n8n-with-queues"></a>
 

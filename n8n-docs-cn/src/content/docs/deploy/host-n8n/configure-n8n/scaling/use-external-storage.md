@@ -207,7 +207,7 @@ n8n 会记录每次执行的数据存放在哪里，因此切换模式不会破�
 
 n8n 自行清理 S3 中的执行数据，使用标准的[执行记录清理](/deploy/host-n8n/configure-n8n/scaling/manage-execution-data/#enable-executions-pruning)设置（即 `EXECUTIONS_DATA_*` 变量）。与二进制数据不同，执行数据不依赖 S3 生命周期规则。不要为执行数据添加生命周期规则，否则可能删除 n8n 仍在引用的数据。
 
-如果你使用 [terraform-aws-n8n](https://github.com/n8n-io/terraform-aws-n8n) 模块在 AWS 上部署 n8n，模块专属的配置方法请参阅 [在 AWS 上配置企业版功能](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-aws-with-terraform/use-enterprise-features-on-aws/#execution-data-in-s3)。
+如果你使用 [terraform-aws-n8n](https://github.com/n8n-io/terraform-aws-n8n) 模块在 AWS 上部署 n8n，模块专属的配置方法请参阅 [在 AWS 上配置企业版功能](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-aws-with-terraform/use-enterprise-features-on-aws/#s3-中的执行数据)。
 
 要在同时存放执行数据的桶中让二进制数据过期，请阅读[二进制数据与执行数据共用存储时的生命周期规则](#二进制数据与执行数据共用存储时的生命周期规则)。
 

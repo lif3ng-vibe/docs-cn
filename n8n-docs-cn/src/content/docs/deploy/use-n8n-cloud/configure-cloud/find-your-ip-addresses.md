@@ -1,19 +1,19 @@
 ---
-title: "Find your IP addresses"
+title: "查找你的 IP 地址"
 ---
 
 
-When a workflow on n8n Cloud sends an outbound request, for example from the **HTTP Request** node or an app node, the request comes from one of the IP addresses on this page. Use these addresses to allowlist n8n Cloud in a firewall or a service that limits access by IP address. Inbound webhook traffic to your instance doesn't use these addresses.
+n8n Cloud 上的工作流发出出站请求时（例如通过 **HTTP 请求**（HTTP Request）节点或应用节点），请求来自本页列出的某个 IP 地址。在防火墙或按 IP 限制访问的服务中，可以用这些地址把 n8n Cloud 加入白名单。进入你实例的入站 Webhook 流量不使用这些地址。
 
-## How n8n Cloud outbound IP addresses work
+## n8n Cloud 出站 IP 地址的工作原理
 
-n8n Cloud runs on shared infrastructure. Many instances share each address, so there's no address unique to your instance. Your instance normally keeps the same address. It changes only in rare cases where n8n has to move instances between clusters. n8n doesn't send advance notice of these changes.
+n8n Cloud 运行在共享基础设施上，每个地址由许多实例共用，因此没有专属于你实例的地址。你的实例通常保持同一个地址不变，只有在极少数情况下（n8n 需要在集群之间迁移实例时）才会变更。n8n 不会提前通知这些变更。
 
-Because these addresses are shared, an IP allowlist alone doesn't prove a request came from your instance. Always require authentication on the services you expose to n8n Cloud.
+由于这些地址是共享的，仅凭 IP 白名单无法证明请求来自你的实例。对暴露给 n8n Cloud 的服务，务必始终要求身份验证。
 
-## n8n Cloud outbound IP address list
+## n8n Cloud 出站 IP 地址列表
 
-n8n recommends that you allowlist every address in this list. In practice, these addresses rarely change. The most reliable way to know which address your instance uses at any point in time is to [check it with a workflow](#find-the-address-your-instance-currently-uses). n8n may add new addresses over time, so if your allowlist starts blocking requests from n8n Cloud, check this page for new ones. Entries ending in `/28` are blocks of 16 addresses. Entries ending in `/32` are single addresses.
+n8n 建议你把这个列表中的所有地址都加入白名单。实际上这些地址很少变更。想知道你的实例在某个时间点使用哪个地址，最可靠的方式是[用工作流检查](#查找实例当前使用的地址)。n8n 可能会随时间新增地址，因此如果白名单开始拦截来自 n8n Cloud 的请求，请回到本页查看是否有新地址。以 `/28` 结尾的条目是包含 16 个地址的地址块；以 `/32` 结尾的条目是单个地址。
 
 ```
 4.165.103.112/28
@@ -44,26 +44,25 @@ n8n recommends that you allowlist every address in this list. In practice, these
 98.67.244.108/32
 ```
 
-## Find the address your instance currently uses
+## 查找实例当前使用的地址
 
-To allowlist a narrower set, check which address your instance uses now:
+如果想加入白名单的地址范围更小，可以检查你的实例当前使用的地址：
 
-1. Create a workflow with a **Manual Trigger** node and an **HTTP Request** node.
-2. In the **HTTP Request** node, set **Method** to `GET` and **URL** to an IP echo service, for example `https://api.ipify.org?format=json`. A third party, not n8n, runs this example service.
-3. Select **Execute workflow**. The **HTTP Request** node's output shows your instance's current outbound address in the `ip` field.
+1. 创建一个包含 **手动触发器**（Manual Trigger）节点和 **HTTP 请求**（HTTP Request）节点的工作流。
+2. 在 **HTTP 请求**节点中，把 **Method** 设为 `GET`，**URL** 设为一个 IP 回显服务，例如 `https://api.ipify.org?format=json`。该示例服务由第三方（而非 n8n）运营。
+3. 选择 **执行工作流**。**HTTP 请求**节点的输出会在 `ip` 字段中显示实例当前的出站地址。
 
-To confirm over time that the address hasn't changed, add a **Schedule Trigger** node, connect it to the **HTTP Request** node, and publish the workflow.
+如果想长期确认地址没有变化，可以添加一个 **定时触发器**（Schedule Trigger）节点，连接到 **HTTP 请求**节点，然后发布该工作流。
 
 :::caution
-**A single address isn't guaranteed**
+**单个地址并无保证**
 
-This workflow is a convenience, not a guarantee. Your instance's address can change without notice. If you allowlist only that address, your workflows may stop working when it changes.
+这个工作流只是便捷手段，不是保证。实例地址可能在不通知的情况下变更。如果你只把这一个地址加入白名单，地址一旦变更，你的工作流可能会停止工作。
 :::
 
-## Related resources
+## 相关资源
 
-* [Configure Cloud](/deploy/use-n8n-cloud/configure-cloud/)
-* [Set your timezone](/deploy/use-n8n-cloud/configure-cloud/set-your-timezone/)
-* [Manage your data](/deploy/use-n8n-cloud/configure-cloud/manage-your-data/)
-* [Change instance ownership or username](/deploy/use-n8n-cloud/configure-cloud/change-instance-ownership-or-username/)
-
+* [配置 Cloud](/deploy/use-n8n-cloud/configure-cloud/)
+* [设置你的时区](/deploy/use-n8n-cloud/configure-cloud/set-your-timezone/)
+* [管理你的数据](/deploy/use-n8n-cloud/configure-cloud/manage-your-data/)
+* [更改实例所有权或用户名](/deploy/use-n8n-cloud/configure-cloud/change-instance-ownership-or-username/)

@@ -1,84 +1,84 @@
 ---
-title: "Set up logging"
+title: "设置日志"
 ---
 
 
-Logging is an important feature for debugging. n8n uses the [winston](https://www.npmjs.com/package/winston) logging library.
+日志是调试的重要功能。n8n 使用 [winston](https://www.npmjs.com/package/winston) 日志库。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-All logging options described in this document (except Log streaming) are available on:
+本文介绍的所有日志选项（日志流除外）可用于：
 
-* **n8n Cloud:** All plans
-* **Self-hosted:** All editions
+* **n8n Cloud**：所有套餐
+* **自托管**：所有版本
 
-[Log streaming](/administer/observe-and-log/stream-logs-to-external-systems/) is available on:
+[日志流](/administer/observe-and-log/stream-logs-to-external-systems/)可用于：
 
-* **n8n Cloud:** Enterprise
-* **Self-hosted:** Enterprise
+* **n8n Cloud**：Enterprise
+* **自托管**：Enterprise
   :::
 
-## How do I set up logging in n8n? <a id="setup"></a>
+## 如何在 n8n 中设置日志？ <a id="setup"></a>
 
-To set up logging in n8n, you need to set the following environment variables (you can also set the values in the [configuration file](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/))
+要在 n8n 中设置日志，你需要设置以下环境变量（也可以在[配置文件](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/)中设置这些值）
 
-| Setting in the configuration file | Using environment variables | Description                                                                                                                                                                                                |
+| 配置文件中的设置          | 对应环境变量            | 说明                                                                                                                                                                                                       |
 | --------------------------------- | --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| n8n.log.level                     | N8N\_LOG\_LEVEL             | The log output level. The available options (from lowest to highest level) are error, warn, info, and debug. The default value is `info`. Refer to [Log levels](#log-levels) for more about these options. |
-| n8n.log.output                    | N8N\_LOG\_OUTPUT            | Where to output logs. The available options are `console` and `file`. Multiple values can be used separated by a comma (`,`). `console` is used by default.                                                |
-| n8n.log.file.location             | N8N\_LOG\_FILE\_LOCATION    | The log file location, used only if log output is set to file. By default, `<n8nFolderPath>/logs/n8n.log` is used.                                                                                         |
-| n8n.log.file.fileSizeMax          | N8N\_LOG\_FILE\_SIZE\_MAX   | The maximum size (in MB) for each log file. By default, n8n uses 16 MB.                                                                                                                                    |
-| n8n.log.file.fileCountMax         | N8N\_LOG\_FILE\_COUNT\_MAX  | The maximum number of log files to keep. The default value is 100. This value should be set when using workers.                                                                                            |
+| n8n.log.level                     | N8N\_LOG\_LEVEL             | 日志输出级别。可用选项（从低到高）为 error、warn、info 和 debug。默认值为 `info`。关于这些选项的更多信息，请参阅[日志级别](#log-levels)。                                                                  |
+| n8n.log.output                    | N8N\_LOG\_OUTPUT            | 日志输出位置。可用选项为 `console` 和 `file`，可用逗号（`,`）分隔设置多个值。默认使用 `console`。                                                                                                            |
+| n8n.log.file.location             | N8N\_LOG\_FILE\_LOCATION    | 日志文件位置，仅在日志输出设为 file 时使用。默认为 `<n8nFolderPath>/logs/n8n.log`。                                                                                                                          |
+| n8n.log.file.fileSizeMax          | N8N\_LOG\_FILE\_SIZE\_MAX   | 每个日志文件的最大大小（MB）。默认为 16 MB。                                                                                                                                                                |
+| n8n.log.file.fileCountMax         | N8N\_LOG\_FILE\_COUNT\_MAX  | 保留的日志文件数量上限。默认值为 100。使用 worker 时应设置此值。                                                                                                                                            |
 
 ```bash
-# Set the logging level to 'debug' <a id="set-the-logging-level-to-debug"></a>
+# 把日志级别设为 'debug' <a id="set-the-logging-level-to-debug"></a>
 export N8N_LOG_LEVEL=debug
 
-# Set log output to both console and a log file <a id="set-log-output-to-both-console-and-a-log-file"></a>
+# 把日志同时输出到控制台和日志文件 <a id="set-log-output-to-both-console-and-a-log-file"></a>
 export N8N_LOG_OUTPUT=console,file
 
-# Set a save location for the log file <a id="set-a-save-location-for-the-log-file"></a>
+# 设置日志文件的保存位置 <a id="set-a-save-location-for-the-log-file"></a>
 export N8N_LOG_FILE_LOCATION=/home/jim/n8n/logs/n8n.log
 
-# Set a 50 MB maximum size for each log file <a id="set-a-50-mb-maximum-size-for-each-log-file"></a>
+# 把每个日志文件的最大大小设为 50 MB <a id="set-a-50-mb-maximum-size-for-each-log-file"></a>
 export N8N_LOG_FILE_SIZE_MAX=50
 
-# Set 60 as the maximum number of log files to be kept <a id="set-60-as-the-maximum-number-of-log-files-to-be-kept"></a>
+# 把保留的日志文件数量上限设为 60 <a id="set-60-as-the-maximum-number-of-log-files-to-be-kept"></a>
 export N8N_LOG_FILE_COUNT_MAX=60
 ```
 
-### Log levels <a id="log-levels"></a>
+### 日志级别 <a id="log-levels"></a>
 
-n8n uses standard log levels to report:
+n8n 使用标准日志级别来报告：
 
-* `silent`: outputs nothing at all
-* `error`: outputs only errors and nothing else
-* `warn`: outputs errors and warning messages
-* `info`: contains useful information about progress
-* `debug`: the most verbose output. n8n outputs a lot of information to help you debug issues.
+* `silent`：什么都不输出
+* `error`：只输出错误，别的不输出
+* `warn`：输出错误和警告消息
+* `info`：包含关于进展的有用信息
+* `debug`：最详细的输出。n8n 会输出大量信息，帮助你调试问题。
 
-## How do I add logging during development? <a id="development"></a>
+## 如何在开发过程中添加日志？ <a id="development"></a>
 
-During development, adding log messages is a good practice. It assists in debugging errors. To configure logging for development, follow the guide below.
+开发过程中添加日志消息是一种良好实践，有助于调试错误。要为开发配置日志，请按下面的指南操作。
 
-### Implementation details <a id="implementation-details"></a>
+### 实现细节 <a id="implementation-details"></a>
 
-n8n uses the `LoggerProxy` class, located in the `workflow` package. Calling the `LoggerProxy.init()` by passing in an instance of `Logger`, initializes the class before the usage.
+n8n 使用位于 `workflow` 包中的 `LoggerProxy` 类。传入一个 `Logger` 实例调用 `LoggerProxy.init()`，即可在使用前完成该类的初始化。
 
-The initialization process happens only once. The [`start.ts`](https://github.com/n8n-io/n8n/blob/master/packages/cli/src/commands/start.ts) file already does this process for you. If you are creating a new command from scratch, you need to initialize the `LoggerProxy` class.
+初始化过程只发生一次。[`start.ts`](https://github.com/n8n-io/n8n/blob/master/packages/cli/src/commands/start.ts) 文件已经替你完成了这个过程。如果你要从零创建一个新命令，则需要自行初始化 `LoggerProxy` 类。
 
-Once the `Logger` implementation gets created in the `cli` package, it can be obtained by calling the `getInstance` convenience method from the exported module.
+`Logger` 实现创建于 `cli` 包之后，可以通过调用导出模块中的 `getInstance` 便捷方法来获取它。
 
-Check the [start.ts](https://github.com/n8n-io/n8n/blob/master/packages/cli/src/commands/start.ts) file to learn more about how this process works.
+查看 [start.ts](https://github.com/n8n-io/n8n/blob/master/packages/cli/src/commands/start.ts) 文件，进一步了解这个过程的运作方式。
 
-### Adding logs <a id="adding-logs"></a>
+### 添加日志 <a id="adding-logs"></a>
 
-Once the `LoggerProxy` class gets initialized in the project, you can import it to any other file and add logs.
+`LoggerProxy` 类在项目中完成初始化后，你就可以把它导入任何其他文件并添加日志。
 
-Convenience methods are provided for all logging levels, so new logs can be added whenever needed using the format `Logger.<logLevel>('<message>', ...meta)`, where `meta` represents any additional properties desired beyond `message`.
+系统为所有日志级别提供了便捷方法，因此可以随时用 `Logger.<logLevel>('<message>', ...meta)` 的格式添加新日志，其中 `meta` 表示除 `message` 之外所需的任意附加属性。
 
-In the example above, we use the standard log levels described [above](#log-levels). The `message` argument is a string, and `meta` is a data object.
+在上面的示例中，我们使用了[上文](#log-levels)介绍的标准日志级别。`message` 参数是字符串，`meta` 是数据对象。
 
 ```js
 // You have to import the LoggerProxy. We rename it to Logger to make it easier
@@ -92,24 +92,24 @@ import {
 Logger.info(`Polling trigger initiated for workflow "${workflow.name}"`, {workflowName: workflow.name, workflowId: workflow.id});
 ```
 
-When creating new loggers, some useful standards to keep in mind are:
+创建新的日志记录时，有几条有用的标准值得记牢：
 
-* Craft log messages to be as human-readable as possible. For example, always wrap names in quotes.
-* Duplicating information in the log message and metadata, like workflow name in the above example, can be useful as messages are easier to search and metadata enables easier filtering.
-* Include multiple IDs (for example, `executionId`, `workflowId`, and `sessionId`) throughout all logs.
-* Use node types instead of node names (or both) as this is more consistent, and so easier to search.
+* 把日志消息写得尽可能人类可读。例如，始终用引号包住名称。
+* 在日志消息和元数据中重复信息（如上例中的工作流名称）是有益的：消息更易搜索，元数据更易过滤。
+* 在所有日志中包含多个 ID（例如 `executionId`、`workflowId` 和 `sessionId`）。
+* 使用节点类型而不是节点名称（或两者都写），这样更一致，也更容易搜索。
 
-## Are front-end logs available? <a id="front-end-logs"></a>
+## 前端日志可用吗？ <a id="front-end-logs"></a>
 
-As of now, front-end logs aren't available. Using `Logger` or `LoggerProxy` would yield errors in the `editor-ui` package. This functionality will get implemented in the future versions.
+目前前端日志尚不可用。在 `editor-ui` 包中使用 `Logger` 或 `LoggerProxy` 会报错。该功能将在未来的版本中实现。
 
-## Related resources
+## 相关资源
 
-* [Keep n8n running](/deploy/host-n8n/keep-n8n-running/)
-* [Monitor n8n](/deploy/host-n8n/keep-n8n-running/monitor-n8n/)
-* [Troubleshoot execution counts](/deploy/host-n8n/keep-n8n-running/troubleshoot-execution-counts/)
-* [Visualize metrics with Grafana](/deploy/host-n8n/keep-n8n-running/visualize-metrics-with-grafana/)
-* [Back up and restore](/deploy/host-n8n/keep-n8n-running/backup-and-restore/)
-* [Update n8n](/deploy/host-n8n/keep-n8n-running/update-n8n/)
-* [Trace executions with OpenTelemetry](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/)
+* [让 n8n 持续运行](/deploy/host-n8n/keep-n8n-running/)
+* [监控 n8n](/deploy/host-n8n/keep-n8n-running/monitor-n8n/)
+* [排查执行计数问题](/deploy/host-n8n/keep-n8n-running/troubleshoot-execution-counts/)
+* [用 Grafana 可视化指标](/deploy/host-n8n/keep-n8n-running/visualize-metrics-with-grafana/)
+* [备份与恢复](/deploy/host-n8n/keep-n8n-running/backup-and-restore/)
+* [更新 n8n](/deploy/host-n8n/keep-n8n-running/update-n8n/)
+* [用 OpenTelemetry 追踪执行](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/)
 

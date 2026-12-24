@@ -50,7 +50,7 @@ n8n_scaling_mode_queue_jobs_failed 0
 n8n_scaling_mode_queue_jobs_waiting 0
 ```
 
-如果你使用 [terraform-aws-n8n](https://github.com/n8n-io/terraform-aws-n8n) 模块在 AWS 上部署 n8n，包括 Bull 队列深度指标在内的模块专属配置请参阅[在 AWS 上配置企业版功能](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-aws-with-terraform/use-enterprise-features-on-aws/#prometheus-metrics)。
+如果你使用 [terraform-aws-n8n](https://github.com/n8n-io/terraform-aws-n8n) 模块在 AWS 上部署 n8n，包括 Bull 队列深度指标在内的模块专属配置请参阅[在 AWS 上配置企业版功能](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-aws-with-terraform/use-enterprise-features-on-aws/#prometheus-指标)。
 
 ## 相关资源
 

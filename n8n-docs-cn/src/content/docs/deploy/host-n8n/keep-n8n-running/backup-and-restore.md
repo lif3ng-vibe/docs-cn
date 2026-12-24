@@ -1,114 +1,114 @@
 ---
-title: "Back up and restore"
-description: "Back up and restore a self-hosted n8n instance, including what CLI backups contain, what they miss, and how to recover a full instance."
+title: "备份与恢复"
+description: "备份和恢复自托管的 n8n 实例，包括 CLI 备份包含什么、缺少什么，以及如何恢复完整实例。"
 ---
 
 
-Back up and restore a self-hosted n8n instance, including what CLI backups contain, what they miss, and how to recover a full instance.
+备份和恢复自托管的 n8n 实例，包括 CLI 备份包含什么、缺少什么，以及如何恢复完整实例。
 
-Back up a self-hosted n8n instance so you can recover from data loss, roll back a failed update, or move to a new server. A complete backup includes more than the CLI export commands produce on their own. This page explains what a complete backup contains, what the CLI `--backup` flag exports, and how to restore each kind of backup.
+备份自托管的 n8n 实例，以便从数据丢失中恢复、回滚失败的更新，或迁移到新服务器。完整备份包含的内容多于 CLI 导出命令单独产出的内容。本页介绍完整备份包含什么、CLI 的 `--backup` 标志会导出什么，以及如何恢复每种备份。
 
-## What a complete backup includes
+## 完整备份包含什么
 
-A complete backup of a self-hosted n8n instance consists of two parts:
+自托管 n8n 实例的完整备份由两部分组成：
 
-* The `.n8n` user folder, `~/.n8n` by default. It holds the `config` file, which stores the credential encryption key. With the default SQLite database, it also holds the database file itself. If binary data or execution data uses the `filesystem` storage mode, it holds that data too.
+* `.n8n` 用户文件夹，默认位于 `~/.n8n`。它保存着存储凭据加密密钥的 `config` 文件。使用默认 SQLite 数据库时，它还保存数据库文件本身。如果二进制数据或执行数据使用 `filesystem` 存储模式，它也保存这些数据。
 
-You can change the folder's location with the `N8N_USER_FOLDER` environment variable: n8n uses the `.n8n` subfolder of the path you set.
+你可以用 `N8N_USER_FOLDER` 环境变量更改该文件夹的位置：n8n 会使用你所设路径下的 `.n8n` 子文件夹。
 
-* Your external database, if you use PostgreSQL instead of the default SQLite. Back it up with your database's own tooling. The `.n8n` folder is still part of the backup, because credentials in the database are encrypted with the key it holds.
+* 你的外部数据库（如果你用 PostgreSQL 而不是默认的 SQLite）。请用数据库自己的工具备份它。`.n8n` 文件夹仍然是备份的一部分，因为数据库中的凭据是用它持有的密钥加密的。
 
-If you configured external storage for binary data or execution data, such as S3 or Azure Blob Storage, back that storage up as well. If binary data or execution data is stored on a custom filesystem path, include that location in your backup too. If you load custom nodes from directories set in the `N8N_CUSTOM_EXTENSIONS` environment variable, back those directories up as well: a restored instance without them is missing the nodes its workflows reference.
+如果你为二进制数据或执行数据配置了外部存储，例如 S3 或 Azure Blob Storage，也要备份该存储。如果二进制数据或执行数据存放在自定义文件系统路径上，也要把该位置纳入备份。如果你从 `N8N_CUSTOM_EXTENSIONS` 环境变量指定的目录加载自定义节点，也要备份这些目录：恢复出来的实例如果没有它们，就会缺少工作流引用的节点。
 
-With the default SQLite database, stop n8n before copying the `.n8n` folder. Copying the database file while n8n is writing to it can produce an inconsistent backup. If you can't stop n8n, use a tool that takes a consistent snapshot of the SQLite file instead.
+使用默认 SQLite 数据库时，复制 `.n8n` 文件夹前请先停止 n8n。在 n8n 正在写入时复制数据库文件可能产生不一致的备份。如果无法停止 n8n，请改用能对 SQLite 文件做一致性快照的工具。
 
-If you run n8n in Docker, the `.n8n` folder lives in the `n8n_data` volume, mounted at `/home/node/.n8n`. For more information about persistent data in Docker, see [Install with Docker](/deploy/host-n8n/install-options/install-with-docker/).
+如果你用 Docker 运行 n8n，`.n8n` 文件夹位于挂载在 `/home/node/.n8n` 的 `n8n_data` 卷中。关于 Docker 中持久数据的更多信息，请参阅[用 Docker 安装](/deploy/host-n8n/install-options/install-with-docker/)。
 
 :::note
-**The encryption key is required to restore credentials**
+**恢复凭据必须有加密密钥**
 
-n8n saves credentials to the database in encrypted form. Without the encryption key from the `config` file, or a custom `N8N_ENCRYPTION_KEY`, a restored database or encrypted credential export can't be decrypted. For more information, see [Set a custom encryption key](/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/set-a-custom-encryption-key/).
+n8n 以加密形式把凭据保存到数据库。没有 `config` 文件中的加密密钥或自定义的 `N8N_ENCRYPTION_KEY`，恢复出来的数据库或加密的凭据导出将无法解密。更多信息请参阅[设置自定义加密密钥](/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/set-a-custom-encryption-key/)。
 :::
 
-n8n recommends taking a full backup before updating. For update procedures, see [Update n8n](/deploy/host-n8n/keep-n8n-running/update-n8n/).
+n8n 建议在更新前做一次完整备份。更新流程请参阅[更新 n8n](/deploy/host-n8n/keep-n8n-running/update-n8n/)。
 
-## Back up workflows and credentials with the CLI
+## 用 CLI 备份工作流与凭据
 
-You can export workflows and credentials to JSON files using the [Server CLI](/deploy/host-n8n/configure-n8n/use-the-command-line/):
+你可以使用 [Server CLI](/deploy/host-n8n/configure-n8n/use-the-command-line/) 把工作流和凭据导出为 JSON 文件：
 
 ```bash
 n8n export:workflow --backup --output=backups/workflows/
 n8n export:credentials --backup --output=backups/credentials/
 ```
 
-The `--backup` flag sets `--all --pretty --separate`, so each workflow and credential is written as a separate, readable JSON file.
+`--backup` 标志等价于 `--all --pretty --separate`，因此每个工作流和凭据都会写成单独、可读的 JSON 文件。
 
-Use a different output directory for each command. `import:credentials --separate` currently fails when the input directory also contains workflow files. This is a [known issue](https://github.com/n8n-io/n8n/issues/37814).
+两条命令请使用不同的输出目录。当输入目录中同时含有工作流文件时，`import:credentials --separate` 目前会失败。这是一个[已知问题](https://github.com/n8n-io/n8n/issues/37814)。
 
-If you run n8n in Docker, a `backups/` directory inside the container isn't persisted: only the `.n8n` folder is in a volume. Bind-mount a host directory for your backups, or copy the exported files out of the container before recreating it.
+如果你用 Docker 运行 n8n，容器内的 `backups/` 目录不会被持久化：只有 `.n8n` 文件夹在卷中。请为备份绑定挂载一个宿主机目录，或在重建容器之前把导出的文件复制出来。
 
-### What a CLI backup doesn't contain
+### CLI 备份不包含的内容
 
-The `--backup` exports contain workflows and credentials only. They don't include:
+`--backup` 导出只包含工作流和凭据，不包括：
 
-* Users and their roles. After importing into a fresh instance, n8n shows the owner setup screen again, and the first person to complete it becomes the owner.
-* Execution history and logs.
-* Variables.
-* Instance settings, including the encryption key.
+* 用户及其角色。导入到全新实例后，n8n 会再次显示所有者设置界面，第一个完成设置的人成为所有者。
+* 执行历史与日志。
+* 变量。
+* 实例设置，包括加密密钥。
 
-This means a CLI backup is enough to move workflows between instances, but not enough to recover a full instance on its own. For that, keep a backup of the `.n8n` folder and the external database as described in [What a complete backup includes](#what-a-complete-backup-includes).
+这意味着 CLI 备份足以在实例之间迁移工作流，但单靠它不足以恢复完整实例。要做到这一点，请按[完整备份包含什么](#完整备份包含什么)所述，同时备份 `.n8n` 文件夹和外部数据库。
 
-## Restore
+## 恢复
 
-### Restore workflows and credentials
+### 恢复工作流与凭据
 
-Import the files from your CLI backup. On a fresh instance, complete the owner setup first: the import commands need an existing user, and imported credentials need an owner. If your instance has multiple users or projects, use `--userId` or `--projectId` to assign the imported credentials.
+导入 CLI 备份中的文件。在全新实例上，先完成所有者设置：导入命令需要一个已存在的用户，导入的凭据需要一个所有者。如果你的实例有多个用户或项目，请用 `--userId` 或 `--projectId` 为导入的凭据指定归属。
 
 ```bash
 n8n import:workflow --separate --input=backups/workflows/
 n8n import:credentials --separate --input=backups/credentials/
 ```
 
-Exports include the original workflow and credential IDs. If the target instance already has items with the same IDs, they're overwritten. Imported workflows are deactivated by default. Activate them in the UI after importing, or pass `--activeState=fromJson` to restore each workflow's exported active state, which only works in queue or multi-main mode. For the full list of flags and caveats, see [Use the command line](/deploy/host-n8n/configure-n8n/use-the-command-line/).
+导出内容包含原始的工作流和凭据 ID。如果目标实例已有相同 ID 的条目，它们会被覆盖。导入的工作流默认处于未激活状态。导入后可在 UI 中激活它们，或传入 `--activeState=fromJson` 来恢复每个工作流导出时的激活状态（仅在队列模式或多主实例模式下有效）。完整的标志列表与注意事项请参阅[使用命令行](/deploy/host-n8n/configure-n8n/use-the-command-line/)。
 
-To restore credentials, the importing instance must be able to decrypt them. You have two options:
+要恢复凭据，导入方实例必须能解密它们。你有两个选择：
 
-* Use the same encryption key as the exporting instance. Restore the `config` file to the `.n8n` folder, or set the same `N8N_ENCRYPTION_KEY` environment variable.
-* Export with the `--decrypted` flag, which writes credentials in plain text.
+* 使用与导出方实例相同的加密密钥。把 `config` 文件恢复到 `.n8n` 文件夹，或设置相同的 `N8N_ENCRYPTION_KEY` 环境变量。
+* 使用 `--decrypted` 标志导出，凭据会以明文写出。
 
 :::caution
-**Sensitive information**
+**敏感信息**
 
-A `--decrypted` export contains all credential data in plain text. Store it with the same care as the credentials themselves, and delete it once the restore is complete.
+`--decrypted` 导出包含明文的全部凭据数据。请像对待凭据本身一样谨慎保管，恢复完成后立即删除。
 :::
 
-### Restore the full instance
+### 恢复完整实例
 
-To restore a complete instance:
+要恢复一个完整实例：
 
-1. Stop n8n.
-2. Restore the `.n8n` folder to its original location, plus any custom-node directories you configured with `N8N_CUSTOM_EXTENSIONS`.
-3. Restore your PostgreSQL database from its backup, if you use one.
-4. Restore your deployment configuration: the environment variables for your database connection, a custom `N8N_ENCRYPTION_KEY` if you use one, and any external storage settings. Without them, a restored instance can't reach its database or decrypt its data.
-5. Start n8n.
+1. 停止 n8n。
+2. 把 `.n8n` 文件夹恢复到原位置，同时恢复你用 `N8N_CUSTOM_EXTENSIONS` 配置的所有自定义节点目录。
+3. 如果你使用 PostgreSQL，从备份恢复数据库。
+4. 恢复你的部署配置：数据库连接的环境变量、自定义的 `N8N_ENCRYPTION_KEY`（如果使用），以及所有外部存储设置。缺少它们，恢复出来的实例无法连上数据库，也无法解密数据。
+5. 启动 n8n。
 
-With the default SQLite database, the `.n8n` folder holds everything needed to recover the instance: the SQLite database file, which contains users, settings, and execution data, the encryption key, and, on filesystem storage modes, binary and execution data. With PostgreSQL, the `.n8n` folder still holds the encryption key, and the database backup holds the rest.
+使用默认 SQLite 数据库时，`.n8n` 文件夹就包含恢复实例所需的一切：SQLite 数据库文件（含用户、设置和执行数据）、加密密钥，以及在文件系统存储模式下的二进制数据和执行数据。使用 PostgreSQL 时，`.n8n` 文件夹仍保存加密密钥，其余内容在数据库备份中。
 
-## Related content
+## 相关内容
 
-* [Keep n8n running](/deploy/host-n8n/keep-n8n-running/): guides for operating a self-hosted n8n instance.
-* [Use the command line](/deploy/host-n8n/configure-n8n/use-the-command-line/): the full Server CLI reference, including all export and import flags.
-* [Set a custom encryption key](/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/set-a-custom-encryption-key/): how to provide `N8N_ENCRYPTION_KEY` explicitly.
-* [Choose n8n's database](/deploy/host-n8n/configure-n8n/choose-n8ns-database/): SQLite and PostgreSQL configuration.
-* [Update n8n](/deploy/host-n8n/keep-n8n-running/update-n8n/): update procedures for npm and Docker installations.
+* [让 n8n 持续运行](/deploy/host-n8n/keep-n8n-running/)：运营自托管 n8n 实例的指南。
+* [使用命令行](/deploy/host-n8n/configure-n8n/use-the-command-line/)：完整的 Server CLI 参考，包括所有导出与导入标志。
+* [设置自定义加密密钥](/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/set-a-custom-encryption-key/)：如何显式提供 `N8N_ENCRYPTION_KEY`。
+* [选择 n8n 的数据库](/deploy/host-n8n/configure-n8n/choose-n8ns-database/)：SQLite 与 PostgreSQL 配置。
+* [更新 n8n](/deploy/host-n8n/keep-n8n-running/update-n8n/)：npm 和 Docker 安装的更新流程。
 
-## Related resources
+## 相关资源
 
-* [Keep n8n running](/deploy/host-n8n/keep-n8n-running/)
-* [Set up logging](/deploy/host-n8n/keep-n8n-running/set-up-logging/)
-* [Monitor n8n](/deploy/host-n8n/keep-n8n-running/monitor-n8n/)
-* [Troubleshoot execution counts](/deploy/host-n8n/keep-n8n-running/troubleshoot-execution-counts/)
-* [Visualize metrics with Grafana](/deploy/host-n8n/keep-n8n-running/visualize-metrics-with-grafana/)
-* [Update n8n](/deploy/host-n8n/keep-n8n-running/update-n8n/)
-* [Trace executions with OpenTelemetry](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/)
+* [让 n8n 持续运行](/deploy/host-n8n/keep-n8n-running/)
+* [设置日志](/deploy/host-n8n/keep-n8n-running/set-up-logging/)
+* [监控 n8n](/deploy/host-n8n/keep-n8n-running/monitor-n8n/)
+* [排查执行计数问题](/deploy/host-n8n/keep-n8n-running/troubleshoot-execution-counts/)
+* [用 Grafana 可视化指标](/deploy/host-n8n/keep-n8n-running/visualize-metrics-with-grafana/)
+* [更新 n8n](/deploy/host-n8n/keep-n8n-running/update-n8n/)
+* [用 OpenTelemetry 追踪执行](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/)
 

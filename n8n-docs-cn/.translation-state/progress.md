@@ -12,8 +12,8 @@
 | B0 | 工程搭建 + 全量导入（EN 基线入库）+ 基线构建 | 1471 | ✅ | 50a63785 |
 | B1 | 入门+杂项（index/choose-how-to-use/build-first-*/learning-paths/glossary/enterprise-hub/privacy/community-license） | 13 | ✅ | 485d0771 |
 | B2 | Deploy① host-n8n 配置/运维（use-env-vars 全系+scaling 等） | 60 | ✅ | 174161e1 |
-| B3 | Deploy② scaling/security/install-options/OEM/task-runners | 43 | ✅ | （本提交） |
-| B4 | Deploy③ 剩余 | ~52 | ⬜ | |
+| B3 | Deploy② scaling/security/install-options/OEM/task-runners | 43 | ✅ | 84ffc1db |
+| B4 | Deploy③ 云厂商+运维+架构+n8n Cloud | 49 | ✅ | （本提交） |
 | B5 | Build① understand-workflows+ways-of-building+manage-workflows | ~55 | ⬜ | |
 | B6 | Build② flow-logic+work-with-data | ~40 | ⬜ | |
 | B7 | Build③ code-in-n8n+integrate-ai+agents+apps | ~60 | ⬜ | |

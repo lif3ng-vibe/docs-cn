@@ -1,78 +1,77 @@
 ---
-title: "Top up Gateway credits"
-description: "Add credit to your Gateway credits balance manually or with auto top-up in the n8n Cloud console."
+title: "充值网关额度"
+description: "在 n8n Cloud 控制台中手动或通过自动充值的方式为你的网关额度余额增加额度。"
 ---
 
 
-Add credit to your Gateway credits balance manually or with auto top-up in the n8n Cloud console.
+在 n8n Cloud 控制台中手动或通过自动充值的方式为你的网关额度余额增加额度。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Gateway credit top-ups are available on:
+网关额度充值适用于：
 
-* **n8n Cloud:** Starter, Pro
+* **n8n Cloud**：Starter、Pro
 
-They aren't available on n8n Cloud Enterprise or self-hosted n8n. Gateway credit top-ups require an active paid subscription. Free trials include Gateway credits, but not top-ups: if you use up your free credit during a trial, upgrade to a paid plan to add more.
+n8n Cloud Enterprise 和自托管 n8n 不提供该功能。网关额度充值需要有效的付费订阅。免费试用包含网关额度，但不支持充值：如果试用期间用完了免费额度，请升级到付费套餐补充。
 :::
 
-When your [Gateway credits](/deploy/use-n8n-cloud/gateway-credits/) balance runs low, top it up from the n8n Cloud console. You can add credit manually whenever you need it, or turn on auto top-up so n8n refills your balance for you.
+当你的[网关额度](/deploy/use-n8n-cloud/gateway-credits/)余额不足时，可以在 n8n Cloud 控制台中充值。你可以在需要时手动增加额度，也可以开启自动充值，让 n8n 替你补充余额。
 
-Only the instance owner can top up.
+只有实例所有者可以充值。
 
-## Topping up Gateway credits after subscription cancellation
+## 取消订阅后为网关额度充值
 
-Gateway credit top-ups are available only with an active paid n8n Cloud subscription on Starter or Pro plans. If you cancel your subscription renewal, you keep access to your instance and any remaining Gateway credits until the end of your current billing period. However, you can't purchase additional Gateway credits during this time, and the **Top up** option no longer appears on the Gateway credits page.
+网关额度充值只对 Starter 或 Pro 套餐上有效的 n8n Cloud 付费订阅开放。如果你取消了订阅续订，在当前计费周期结束前仍可访问实例和剩余的网关额度，但在此期间无法购买更多网关额度，网关额度页面上也不再显示 **充值**（Top up）选项。
 
-To buy more Gateway credits after canceling your subscription renewal, resubscribe to a paid Starter or Pro plan in the [Cloud console](/deploy/use-n8n-cloud/use-the-cloud-console/). After you resubscribe, you can select **Top up** again under **Gateway credits** → **Balance**.
+取消订阅续订后想购买更多网关额度，请在 [Cloud 控制台](/deploy/use-n8n-cloud/use-the-cloud-console/)重新订阅付费的 Starter 或 Pro 套餐。重新订阅后，即可再次在 **网关额度**（Gateway credits）→ **余额**（Balance）下选择 **充值**（Top up）。
 
 :::caution
-**Gateway credits don't pay for n8n Assistant**
+**网关额度不支付 n8n Assistant 的费用**
 
-Gateway credits only pay for AI models and services that nodes use in your workflows. To get more credits for n8n Assistant, [top up Assistant credits](/deploy/use-n8n-cloud/assistant-credits/top-up-assistant-credits/) instead. Top-ups are final, so check which balance you're topping up before you pay.
+网关额度只支付工作流中节点使用的 AI 模型和服务。要为 n8n Assistant 获取更多额度，请改为[充值 Assistant 额度](/deploy/use-n8n-cloud/assistant-credits/top-up-assistant-credits/)。充值后不予退还，付款前请确认你充值的是哪份余额。
 :::
 
-## Top up manually
+## 手动充值
 
-1. Open the [Cloud console](/deploy/use-n8n-cloud/use-the-cloud-console/) and select **Gateway credits** in the sidebar.
-2. On the **Balance** card, select **Top up**.
-3. Choose an amount.
-4. Read the credit terms and select the checkbox to accept them.
-5. Select **Continue to checkout** and complete the payment. You can pay with the payment method saved on your subscription or with a different one. Taxes may apply depending on your billing country. n8n emails you an invoice.
+1. 打开 [Cloud 控制台](/deploy/use-n8n-cloud/use-the-cloud-console/)，在侧边栏选择 **网关额度**。
+2. 在 **余额**（Balance）卡片上，选择 **充值**。
+3. 选择充值金额。
+4. 阅读额度条款，勾选复选框表示接受。
+5. 选择 **继续结账** 并完成付款。你可以使用订阅中保存的付款方式付款，也可以使用其他付款方式。根据你的账单所在国家/地区，可能需要缴税。n8n 会把发票发送到你的邮箱。
 
-Your new balance appears on the page once the payment completes.
+付款完成后，新余额就会显示在页面上。
 
-## Set up auto top-up
+## 设置自动充值
 
-Auto top-up refills your balance whenever it drops below a threshold you set, keeping it above zero so workflows that rely on Gateway credits keep running. Unlike manual top-ups, auto top-up always charges the payment method saved on your subscription.
+只要余额低于你设定的阈值，自动充值就会自动补充，让余额保持在零以上，依赖网关额度的工作流得以持续运行。与手动充值不同，自动充值始终使用订阅中保存的付款方式扣款。
 
-1. Open the [Cloud console](/deploy/use-n8n-cloud/use-the-cloud-console/) and select **Gateway credits** in the sidebar.
-2. On the **Auto top-up** card, turn on auto top-up.
-3. Set **When balance drops to** (the balance that triggers a top-up) and **Top up to** (the balance to refill to).
-4. Optionally, turn on **Monthly auto top-up limit** to cap how much auto top-up can add per month.
-5. Select **Save changes**, then select **Turn on auto top-up** to confirm.
+1. 打开 [Cloud 控制台](/deploy/use-n8n-cloud/use-the-cloud-console/)，在侧边栏选择 **网关额度**。
+2. 在 **自动充值**（Auto top-up）卡片上，开启自动充值。
+3. 设置 **余额降至**（When balance drops to，触发充值的余额）和 **充至**（Top up to，充值后要达到的余额）。
+4. 可选：开启 **每月自动充值上限**（Monthly auto top-up limit），限制自动充值每月可增加的金额。
+5. 选择 **保存更改**，然后选择 **开启自动充值** 确认。
 
 :::note
-If your balance is already below the threshold when you save, n8n triggers a one-time top-up straight away to reach your target balance. The page shows the estimated cost before you save.
+如果保存时余额已低于阈值，n8n 会立即触发一次性充值，使余额达到目标值。保存前页面会显示预估费用。
 :::
 
-How auto top-up behaves:
+自动充值的行为规则：
 
-* n8n emails you an invoice each time auto top-up adds credit.
-* If you set a monthly limit, auto top-up pauses once it adds that amount in the current month, and resumes the next month.
-* If a payment fails, n8n retries. If the retries also fail, n8n turns auto top-up off and emails you. Because auto top-up always charges the payment method saved on your subscription, fix that payment method before turning it back on.
+* 自动充值每次增加额度后，n8n 都会把发票发送到你的邮箱。
+* 如果你设置了每月上限，自动充值当月增加的金额达到上限后即暂停，下月恢复。
+* 付款失败时 n8n 会重试；如果重试仍失败，n8n 会关闭自动充值并发邮件通知你。由于自动充值始终使用订阅中保存的付款方式扣款，重新开启前请先修复该付款方式。
 
-## Overspend
+## 超额消耗
 
-Your balance can run out in the middle of an execution. When that happens, n8n lets the in-flight Gateway requests finish rather than stopping them partway through, so your balance can dip slightly below zero. n8n deducts the overspent amount from your next top-up, and the deduction appears in your [top-up history](/deploy/use-n8n-cloud/gateway-credits/track-gateway-credit-spend/#top-up-history).
+余额可能在某次执行中途用完。此时 n8n 会让进行中的网关请求处理完毕而不是中途停止，因此余额可能略微跌破零。n8n 会从你下次充值中扣除超支的金额，这笔扣除会出现在你的[充值历史](/deploy/use-n8n-cloud/gateway-credits/track-gateway-credit-spend/#充值历史)中。
 
-## Refunds
+## 退款
 
-Top-ups are final. n8n doesn't refund unused credits except where required by law. If you think a charge is wrong, [contact n8n support](https://www.n8n.io/contact). For expiry and forfeiture rules, refer to [Credit expiry and forfeiture](/deploy/use-n8n-cloud/gateway-credits/#credit-expiry-and-forfeiture).
+充值后不予退还。除法律要求外，n8n 不退还未使用的额度。如果你认为某笔扣款有误，请[联系 n8n 支持](https://www.n8n.io/contact)。过期与作废规则请参阅[额度过期与作废](/deploy/use-n8n-cloud/gateway-credits/#额度过期与作废)。
 
-## Related resources
+## 相关资源
 
-* [Gateway credits](/deploy/use-n8n-cloud/gateway-credits/): how Gateway credits work.
-* [Track Gateway credit spend](/deploy/use-n8n-cloud/gateway-credits/track-gateway-credit-spend/): monitor your balance, spend, and top-up history.
-* [Service pricing page](https://app.n8n.cloud/service-pricing): current rates for all supported services and models.
-
+* [网关额度](/deploy/use-n8n-cloud/gateway-credits/)：网关额度的工作方式。
+* [追踪网关额度消耗](/deploy/use-n8n-cloud/gateway-credits/track-gateway-credit-spend/)：监控你的余额、消耗和充值历史。
+* [服务定价页](https://app.n8n.cloud/service-pricing)：所有受支持服务和模型的当前费率。

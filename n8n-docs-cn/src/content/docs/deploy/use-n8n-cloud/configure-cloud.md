@@ -1,25 +1,24 @@
 ---
-title: "Configure Cloud"
+title: "配置 Cloud"
 ---
 
 
-Configure timezone, IP addresses, data management, and ownership settings for your n8n Cloud instance.
+为你的 n8n Cloud 实例配置时区、IP 地址、数据管理和所有权设置。
 
-## In this section
+## 本节内容
 
-* [Set your timezone](/deploy/use-n8n-cloud/configure-cloud/set-your-timezone/): set your timezone on n8n Cloud.
-* [Find your IP addresses](/deploy/use-n8n-cloud/configure-cloud/find-your-ip-addresses/): the IP addresses n8n Cloud uses.
-* [Manage your data](/deploy/use-n8n-cloud/configure-cloud/manage-your-data/): manage your data on n8n Cloud.
-* [Change instance ownership or username](/deploy/use-n8n-cloud/configure-cloud/change-instance-ownership-or-username/): transfer ownership or change your username.
+* [设置你的时区](/deploy/use-n8n-cloud/configure-cloud/set-your-timezone/)：在 n8n Cloud 上设置时区。
+* [查找你的 IP 地址](/deploy/use-n8n-cloud/configure-cloud/find-your-ip-addresses/)：n8n Cloud 使用的 IP 地址。
+* [管理你的数据](/deploy/use-n8n-cloud/configure-cloud/manage-your-data/)：管理你在 n8n Cloud 上的数据。
+* [更改实例所有权或用户名](/deploy/use-n8n-cloud/configure-cloud/change-instance-ownership-or-username/)：转移所有权或更改用户名。
 
-## Related resources
+## 相关资源
 
-* [Use n8n Cloud](/deploy/use-n8n-cloud/)
-* [Try free then choose a plan](/deploy/use-n8n-cloud/start-your-free-trial/)
-* [Use the Cloud console](/deploy/use-n8n-cloud/use-the-cloud-console/)
-* [Update your version](/deploy/use-n8n-cloud/update-your-version/)
-* [Gateway credits](/deploy/use-n8n-cloud/gateway-credits/)
-* [Assistant credits](/deploy/use-n8n-cloud/assistant-credits/)
-* [Understand concurrency](/deploy/use-n8n-cloud/understand-concurrency/)
-* [Download workflows](/deploy/use-n8n-cloud/download-workflows/)
-
+* [使用 n8n Cloud](/deploy/use-n8n-cloud/)
+* [先免费试用再选择套餐](/deploy/use-n8n-cloud/start-your-free-trial/)
+* [使用 Cloud 控制台](/deploy/use-n8n-cloud/use-the-cloud-console/)
+* [更新你的版本](/deploy/use-n8n-cloud/update-your-version/)
+* [网关额度](/deploy/use-n8n-cloud/gateway-credits/)
+* [Assistant 额度](/deploy/use-n8n-cloud/assistant-credits/)
+* [了解并发](/deploy/use-n8n-cloud/understand-concurrency/)
+* [下载工作流](/deploy/use-n8n-cloud/download-workflows/)

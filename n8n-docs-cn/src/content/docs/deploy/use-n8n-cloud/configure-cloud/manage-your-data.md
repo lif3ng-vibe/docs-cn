@@ -1,99 +1,98 @@
 ---
-title: "Manage your data"
-description: "How to manage your data on n8n Cloud."
+title: "管理你的数据"
+description: "如何管理你在 n8n Cloud 上的数据。"
 ---
 
 
-How to manage your data on n8n Cloud.
+如何管理你在 n8n Cloud 上的数据。
 
-There are two concerns when managing data on n8n Cloud:
+在 n8n Cloud 上管理数据时需要关注两点：
 
-* Memory usage: complex workflows processing large amounts of data can exceed n8n's memory limits. If this happens, the instance can crash and become inaccessible.
-* Data storage: depending on your execution settings and volume, your n8n database can grow in size and run out of storage.
+* 内存占用：处理大量数据的复杂工作流可能超出 n8n 的内存上限，导致实例崩溃、无法访问。
+* 数据存储：取决于执行设置和数据量，n8n 数据库可能不断增大并耗尽存储空间。
 
-To avoid these issues, n8n recommends that you build your workflows with memory efficiency in mind, and don't save unnecessary data
+为避免这些问题，n8n 建议你在构建工作流时注意内存效率，并且不保存不必要的数据。
 
-## Memory limits on each n8n Cloud plan <a id="memory-limits-on-each-cloud-plan"></a>
+## 各 n8n Cloud 套餐的内存上限 <a id="memory-limits-on-each-cloud-plan"></a>
 
-Current plans:
+当前套餐：
 
-* Trial: 640MiB RAM, 10 millicore CPU burstable
-* Starter: 640MiB RAM, 10 millicore CPU burstable
-* Pro-1 (10k executions): 640MiB RAM, 20 millicore CPU burstable
-* Pro-2 (50k executions): 1280MiB RAM, 80 millicore CPU burstable
-* Enterprise: 4096MiB RAM, 80 millicore CPU burstable
+* Trial：640MiB RAM，10 millicore 可突发 CPU
+* Starter：640MiB RAM，10 millicore 可突发 CPU
+* Pro-1（1 万次执行）：640MiB RAM，20 millicore 可突发 CPU
+* Pro-2（5 万次执行）：1280MiB RAM，80 millicore 可突发 CPU
+* Enterprise：4096MiB RAM，80 millicore 可突发 CPU
 
-Legacy plans:
+旧版套餐：
 
-* Start: 320MiB RAM, 10 millicore CPU burstable
-* Power: 1280MiB RAM, 80 millicore CPU burstable
+* Start：320MiB RAM，10 millicore 可突发 CPU
+* Power：1280MiB RAM，80 millicore 可突发 CPU
 
-n8n gives each instance up to 100GB of data storage.
+n8n 为每个实例提供最多 100GB 的数据存储空间。
 
-## How to reduce memory consumption in your workflow <a id="how-to-reduce-memory-consumption-in-your-workflow"></a>
+## 如何降低工作流的内存消耗 <a id="how-to-reduce-memory-consumption-in-your-workflow"></a>
 
-The way you build workflows affects how much data they consume when executed. Although these guidelines aren't applicable to all cases, they provide a baseline of best practices to avoid exceeding instance memory.
+构建工作流的方式会影响执行时的数据消耗。虽然这些指南并不适用于所有情况，但它们提供了避免超出实例内存的基本最佳实践。
 
-* Split the data processed into smaller chunks. For example, instead of fetching 10,000 rows with each execution, process 200 rows with each execution.
-* Avoid using the Code node where possible.
-* Avoid manual executions when processing larger amounts of data.
-* Split the workflow up into sub-workflows and ensure each sub-workflow returns a limited amount of data to its parent workflow.
+* 把要处理的数据拆成更小的块。例如，不要每次执行取回 10000 行，而是每次执行处理 200 行。
+* 尽量避免使用 **Code** 节点。
+* 在处理较大量数据时避免手动执行。
+* 把工作流拆分为子工作流（sub-workflow），并确保每个子工作流只向父工作流返回有限的数据量。
 
-Splitting the workflow might seem counter-intuitive at first as it usually requires adding at least two more nodes: the [Loop Over Items](/integrations/builtin/core-nodes/n8n-nodes-base-splitinbatches/) node to split up the items into smaller batches and the [Execute Workflow](/integrations/builtin/core-nodes/n8n-nodes-base-executeworkflow/) node to start the sub-workflow.
+拆分工作流乍看之下有悖直觉，因为它通常至少需要增加两个节点：用于把条目拆成更小批次的[循环处理条目](/integrations/builtin/core-nodes/n8n-nodes-base-splitinbatches/)（Loop Over Items）节点，以及用于启动子工作流的[执行工作流](/integrations/builtin/core-nodes/n8n-nodes-base-executeworkflow/)（Execute Workflow）节点。
 
-However, as long as your sub-workflow does the heavy lifting for each batch and then returns only a small result set to the main workflow, this reduces memory consumption. This is because the sub-workflow only holds the data for the current batch in memory, after which the memory is free again.
+不过，只要子工作流为每个批次完成主要处理，然后只把较小的结果集返回给主工作流，就能降低内存消耗。因为子工作流只在内存中保存当前批次的数据，之后内存就会释放。
 
-Note that n8n itself consumes memory to run. On average, the software alone uses around 180MiB RAM.
+注意 n8n 本身运行也要消耗内存，仅软件部分平均就占用约 180MiB RAM。
 
-Interactions with the UI also consume memory. Playing around with the workflow UI while it performs heavy executions could also push the memory capacity over the limit.
+与 UI 的交互同样消耗内存。在工作流执行重负载任务时频繁操作工作流 UI，也可能把内存推向超限。
 
-## How to manage execution data on n8n Cloud <a id="how-to-manage-execution-data-on-cloud"></a>
+## 如何在 n8n Cloud 上管理执行数据 <a id="how-to-manage-execution-data-on-cloud"></a>
 
-Execution data includes node data, parameters, variables, execution context, and binary data references. It's text-based.
+执行数据包括节点数据、参数、变量、执行上下文和二进制数据引用，都是文本类数据。
 
-Binary data is non-textual data that n8n can't represent as plain text. This is files and media such as images, documents, audio files, and videos. It's much larger than textual data.
+二进制数据是 n8n 无法用纯文本表示的非文本数据，例如图片、文档、音频和视频等文件与媒体，体积远大于文本数据。
 
-If a workflow consumes a large amounts of data and is past testing stage, it's a good option to stop saving the successful executions.
+如果某个工作流消耗大量数据且已过测试阶段，停止保存成功执行是个不错的选择。
 
-There are two ways you can control how much execution data n8n stores in the database:
+有两种方式可以控制 n8n 在数据库中保存多少执行数据：
 
-In the n8n Cloud console:
+在 n8n Cloud 控制台中：
 
-1. Open the [Cloud console](/deploy/use-n8n-cloud/use-the-cloud-console/) and select **Instance settings**.
-2. In the **Runtime** section, under **Executions to save**, deselect the execution types you don't want to log: **Manual**, **Failed**, or **Successful**.
-3. Select **Save and restart** in the bar at the bottom of the page. Your instance restarts to apply the change.
+1. 打开 [Cloud 控制台](/deploy/use-n8n-cloud/use-the-cloud-console/)，选择 **实例设置**（Instance settings）。
+2. 在 **运行时**（Runtime）部分的 **要保存的执行**（Executions to save）下，取消勾选不想记录的执行类型：**手动**（Manual）、**失败**（Failed）或 **成功**（Successful）。
+3. 在页面底部的栏中选择 **保存并重启**（Save and restart）。实例会重启以应用变更。
 
-In your workflow settings:
+在工作流设置中：
 
-1. Select the **Options** <img src="/img/ZW51LnBuZw-three-dot-options-menu.png" alt="Options menu" data-size="line"> menu.
-2. Select **Settings**. n8n opens the **Workflow settings** modal.
-3. Change **Save successful production executions** to **Do not save**.
+1. 选择 **选项**（Options）<img src="/img/ZW51LnBuZw-three-dot-options-menu.png" alt="选项菜单" data-size="line"> 菜单。
+2. 选择 **设置**（Settings）。n8n 会打开 **工作流设置**（Workflow settings）弹窗。
+3. 把 **保存成功的生产执行**（Save successful production executions）改为 **不保存**（Do not save）。
 
-## n8n Cloud data pruning and out of memory incident prevention <a id="cloud-data-pruning-and-out-of-memory-incident-prevention"></a>
+## n8n Cloud 数据清理与内存溢出事故预防 <a id="cloud-data-pruning-and-out-of-memory-incident-prevention"></a>
 
-### Automatic data pruning <a id="automatic-data-pruning"></a>
+### 自动数据清理 <a id="automatic-data-pruning"></a>
 
-n8n automatically prunes execution logs after a certain time or once you reach the max storage limit, whichever comes first. The pruning always happens from oldest to newest and the limits depend on your n8n Cloud plan:
+n8n 会在达到一定时间或最大存储上限（以先到者为准）后自动清理执行日志。清理始终从最旧的记录开始，上限取决于你的 n8n Cloud 套餐：
 
-* Start and Starter plans: max 2500 executions saved and 7 days execution log retention;
-* Pro plans: max 25000 executions saved and 30 days execution log retention;
-* Enterprise plan: max 50000 executions saved and unlimited execution log retention time.
+* Start 和 Starter 套餐：最多保存 2500 条执行，执行日志保留 7 天；
+* Pro 套餐：最多保存 25000 条执行，执行日志保留 30 天；
+* Enterprise 套餐：最多保存 50000 条执行，执行日志保留时间不限。
 
-You reach the maximum storage limit either by exceeding the maximum number of saved executions or by exceeding the instance's database storage size. If the instance's database reaches this limit, n8n removes only the execution data and keeps the execution record. Pruning based on execution count or retention time, however, removes the record completely.
+超过可保存执行的最大数量，或超过实例数据库的存储大小，都会达到最大存储上限。当实例数据库达到该上限时，n8n 只删除执行数据、保留执行记录；而基于执行数量或保留时间的清理则会把记录彻底删除。
 
-### Manual data pruning <a id="manual-data-pruning"></a>
+### 手动数据清理 <a id="manual-data-pruning"></a>
 
-Heavier executions and use cases can exceed database capacity despite the automatic pruning practices. In cases like this, n8n will manually prune data to protect instance stability.
+即使有自动清理机制，较重的执行和使用场景仍可能超出数据库容量。这种情况下，n8n 会手动清理数据以保障实例稳定。
 
-1. An alert system warns n8n if an instance is at 85% disk capacity.
-2. n8n prunes execution data. n8n does this by running a backup of the instance (workflows, users, credentials and execution data) and restoring it without execution data.
+1. 告警系统会在实例磁盘用量达到 85% 时向 n8n 发出警告。
+2. n8n 清理执行数据，方式是对实例（工作流、用户、凭据和执行数据）做一次备份，再在不带执行数据的情况下恢复。
 
-Due to the human steps in this process, the alert system isn't perfect. If warnings are triggered after hours or if data consumption rates are high, there might not be time to prune the data before the remaining disk space fills up.
+由于这个流程包含人工步骤，告警系统并不完美。如果告警在非工作时间触发，或数据消耗速度过快，可能来不及在剩余磁盘空间耗尽前完成清理。
 
-## Related resources
+## 相关资源
 
-* [Configure Cloud](/deploy/use-n8n-cloud/configure-cloud/)
-* [Set your timezone](/deploy/use-n8n-cloud/configure-cloud/set-your-timezone/)
-* [Find your IP addresses](/deploy/use-n8n-cloud/configure-cloud/find-your-ip-addresses/)
-* [Change instance ownership or username](/deploy/use-n8n-cloud/configure-cloud/change-instance-ownership-or-username/)
-
+* [配置 Cloud](/deploy/use-n8n-cloud/configure-cloud/)
+* [设置你的时区](/deploy/use-n8n-cloud/configure-cloud/set-your-timezone/)
+* [查找你的 IP 地址](/deploy/use-n8n-cloud/configure-cloud/find-your-ip-addresses/)
+* [更改实例所有权或用户名](/deploy/use-n8n-cloud/configure-cloud/change-instance-ownership-or-username/)

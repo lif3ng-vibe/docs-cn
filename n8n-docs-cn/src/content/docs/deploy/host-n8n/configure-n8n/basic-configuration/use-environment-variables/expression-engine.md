@@ -66,7 +66,7 @@ n8n 可以不经沙箱直接对简单表达式求值。它只对使用一组固�
 
 ## 追踪表达式求值
 
-这些变量控制 `expression.evaluate` OpenTelemetry span。与上面的变量一样，它们只对 `vm` 和 `quickjs` 后端引擎有效。这些 span 还需要开启 OpenTelemetry，即设置 `N8N_OTEL_ENABLED` 或在 **Instance settings > OpenTelemetry** 中开启 **Enable OpenTelemetry**。请参阅[选择 n8n 导出哪些 span](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/choose-which-spans-n8n-exports/#trace-expression-evaluations)。
+这些变量控制 `expression.evaluate` OpenTelemetry span。与上面的变量一样，它们只对 `vm` 和 `quickjs` 后端引擎有效。这些 span 还需要开启 OpenTelemetry，即设置 `N8N_OTEL_ENABLED` 或在 **Instance settings > OpenTelemetry** 中开启 **Enable OpenTelemetry**。请参阅[选择 n8n 导出哪些 span](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/choose-which-spans-n8n-exports/#追踪表达式求值)。
 
 | Variable                                       | Type    | Default | Description                                                                                                                                                                                                                               |
 | ---------------------------------------------- | ------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

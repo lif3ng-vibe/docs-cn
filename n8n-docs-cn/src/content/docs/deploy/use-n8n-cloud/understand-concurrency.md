@@ -1,63 +1,62 @@
 ---
-title: "Understand concurrency"
+title: "了解并发"
 ---
 
 
 :::note
-**Only for n8n Cloud**
+**仅适用于 n8n Cloud**
 
-This document discusses concurrency in n8n Cloud. Read [self-hosted n8n concurrency control](/deploy/host-n8n/configure-n8n/scaling/control-concurrency/) to learn how concurrency works with self-hosted n8n instances.
+本文讨论 n8n Cloud 中的并发。自托管 n8n 实例的并发机制请参阅[自托管 n8n 并发控制](/deploy/host-n8n/configure-n8n/scaling/control-concurrency/)。
 :::
 
-Too many concurrent executions can cause performance degradation and unresponsiveness. To prevent this and improve instance stability, n8n sets concurrency limits for production executions in regular mode.
+过多的并发执行会导致性能下降甚至实例无响应。为避免这种情况、提升实例稳定性，n8n 为常规模式下的生产执行设置了并发上限。
 
-Any executions beyond the limits queue for later processing. These executions remain in the queue until concurrency capacity frees up, and are then processed in FIFO order.
+超出上限的执行会排队等待后续处理，并一直留在队列中，直到并发容量空闲出来，再按 FIFO（先进先出）顺序处理。
 
-## Concurrency limits <a id="concurrency-limits"></a>
+## 并发上限 <a id="concurrency-limits"></a>
 
-n8n limits the number of concurrent executions for Cloud instances according to their plan. Refer to [Pricing](https://n8n.io/pricing/) for details.
+n8n 根据 Cloud 实例的套餐限制并发执行数量。详情请参阅[定价](https://n8n.io/pricing/)。
 
-You can view the number of active executions and your plan's concurrency limit at the top of a project's or workflow's executions tab.
+你可以在项目或工作流的执行标签页顶部，查看当前活跃执行的数量以及套餐的并发上限。
 
-## Details <a id="details"></a>
+## 细节 <a id="details"></a>
 
-Some other details about concurrency to keep in mind:
+关于并发还需要注意以下几点：
 
-* Concurrency control applies only to production executions: those started from a webhook or trigger node. It doesn't apply to any other kinds, such as manual executions, sub-workflow executions, or error executions.
-* [Test evaluations](#user-content-fn-1)[^1] don't count towards production concurrency limits. They use a separate per-plan limit for how many test cases can run in parallel within a single test run: self-hosted Community and n8n Cloud Pro run 1 (sequential), self-hosted Business runs 3, and Enterprise (both n8n Cloud and self-hosted) runs 5. You can adjust the value for a given run from the **Run Test** popover. Refer to [Metric-based evaluations](/build/integrate-ai/test-and-improve-ai-workflows/use-metrics-to-measure-quality/#run-test-cases-in-parallel) for details.
-* You can't retry queued executions. Cancelling or deleting a queued execution also removes it from the queue.
-* On instance startup, n8n resumes queued executions up to the concurrency limit and re-enqueues the rest.
+* 并发控制只作用于生产执行，即由 Webhook 或触发器节点启动的执行；不适用于其他类型，例如手动执行、子工作流执行或错误执行。
+* [测试评估](#user-content-fn-1)[^1]不计入生产并发上限。每次测试运行（test run）中可以并行运行的测试用例数量另有按套餐划分的限制：自托管社区版和 n8n Cloud Pro 为 1（顺序执行），自托管 Business 为 3，Enterprise（无论 n8n Cloud 还是自托管）为 5。你可以在 **运行测试**（Run Test）气泡框中调整某次运行的该数值。详情参阅[基于指标的评估](/build/integrate-ai/test-and-improve-ai-workflows/use-metrics-to-measure-quality/#run-test-cases-in-parallel)。
+* 排队中的执行无法重试。取消或删除一个排队中的执行也会把它从队列中移除。
+* 实例启动时，n8n 会恢复排队中的执行，直到达到并发上限，其余的重新入队。
 
-## Comparison to queue mode <a id="comparison-to-queue-mode"></a>
+## 与队列模式的对比 <a id="comparison-to-queue-mode"></a>
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Queue mode is available for n8n Cloud Enterprise plans. To enable it, [contact n8n](https://n8n-community.typeform.com/to/y9X2YuGa).
+队列模式适用于 n8n Cloud Enterprise 套餐。如需启用，请[联系 n8n](https://n8n-community.typeform.com/to/y9X2YuGa)。
 :::
 
-Concurrency in queue mode is a separate mechanism from concurrency in regular mode. In queue mode, the concurrency settings determine how many jobs each worker can run in parallel. In regular mode, concurrency limits apply to the entire instance.
+队列模式下的并发是与常规模式相互独立的另一套机制。队列模式下，并发设置决定每个 worker 可以并行运行多少个任务；常规模式下，并发上限作用于整个实例。
 
-### See the workers of a queue-mode instance
+### 查看队列模式实例的 worker
 
-On a Cloud instance that runs in queue mode, go to **Instance settings** > **Workers** to see the workers that run your executions. Each worker shows the worker pool it belongs to and the queue it takes executions from.
+在以队列模式运行的 Cloud 实例上，进入 **实例设置**（Instance settings）> **Workers**，即可查看运行你执行的 worker。每个 worker 会显示所属的 worker 池，以及它从哪个队列获取执行。
 
-If **Workers** isn't in **Instance settings**, [contact n8n](https://n8n-community.typeform.com/to/y9X2YuGa) to turn it on for your instance.
+如果 **实例设置**（Instance settings）里没有 **Workers**，请[联系 n8n](https://n8n-community.typeform.com/to/y9X2YuGa) 为你的实例开启。
 
-n8n sets the number of workers for your instance. To change it, [contact n8n](https://n8n-community.typeform.com/to/y9X2YuGa).
+worker 数量由 n8n 为你的实例设定。如需更改，请[联系 n8n](https://n8n-community.typeform.com/to/y9X2YuGa)。
 
-For how queue mode works, refer to [Enable queue mode](/deploy/host-n8n/configure-n8n/scaling/enable-queue-mode/) in the self-hosted docs.
+队列模式的工作原理请参阅自托管文档中的[启用队列模式](/deploy/host-n8n/configure-n8n/scaling/enable-queue-mode/)。
 
-## Related resources
+## 相关资源
 
-* [Use n8n Cloud](/deploy/use-n8n-cloud/)
-* [Try free then choose a plan](/deploy/use-n8n-cloud/start-your-free-trial/)
-* [Use the Cloud console](/deploy/use-n8n-cloud/use-the-cloud-console/)
-* [Update your version](/deploy/use-n8n-cloud/update-your-version/)
-* [Configure Cloud](/deploy/use-n8n-cloud/configure-cloud/)
-* [Gateway credits](/deploy/use-n8n-cloud/gateway-credits/)
-* [Assistant credits](/deploy/use-n8n-cloud/assistant-credits/)
-* [Download workflows](/deploy/use-n8n-cloud/download-workflows/)
+* [使用 n8n Cloud](/deploy/use-n8n-cloud/)
+* [先免费试用再选择套餐](/deploy/use-n8n-cloud/start-your-free-trial/)
+* [使用 Cloud 控制台](/deploy/use-n8n-cloud/use-the-cloud-console/)
+* [更新你的版本](/deploy/use-n8n-cloud/update-your-version/)
+* [配置 Cloud](/deploy/use-n8n-cloud/configure-cloud/)
+* [网关额度](/deploy/use-n8n-cloud/gateway-credits/)
+* [Assistant 额度](/deploy/use-n8n-cloud/assistant-credits/)
+* [下载工作流](/deploy/use-n8n-cloud/download-workflows/)
 
-[^1]: In n8n, evaluation allows you to tag and organize execution history and compare it against new executions. You can use this to understand how your workflow performs over time as you make changes. In particular, this is useful while developing AI-centered workflows.
-
+[^1]: 在 n8n 中，评估（evaluation）让你可以标记和整理执行历史，并将其与新的执行进行对比，从而了解工作流在变更过程中的表现。这在开发以 AI 为核心的工作流时尤其有用。

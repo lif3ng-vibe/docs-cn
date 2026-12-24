@@ -270,7 +270,7 @@ n8n 实测了一个引擎成本最明显的场景：一个节点有 33 个参数
 
 引擎的耗时和错误指标只覆盖真正进入引擎的表达式。开启原生计算后，引擎留下的是高成本表达式、失去了简单表达式，因此即使实例整体工作量下降，其平均耗时也可能上升。
 
-要定位个别缓慢或失败的表达式，请[用 OpenTelemetry 追踪表达式计算](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/choose-which-spans-n8n-exports/#trace-expression-evaluations)。n8n 以原生方式计算的表达式不会产生 span。
+要定位个别缓慢或失败的表达式，请[用 OpenTelemetry 追踪表达式计算](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/choose-which-spans-n8n-exports/#追踪表达式求值)。n8n 以原生方式计算的表达式不会产生 span。
 
 ## 在编辑器中使用 quickjs 引擎
 

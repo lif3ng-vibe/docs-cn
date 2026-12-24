@@ -1,26 +1,25 @@
 ---
-title: "Change instance ownership or username"
+title: "更改实例所有权或用户名"
 ---
 
 
-### Change instance ownership <a id="change-instance-ownership"></a>
+### 更改实例所有权 <a id="change-instance-ownership"></a>
 
-You can change the ownership of an instance by selecting the owner's name or avatar at the bottom of the left menu, then selecting **Personal settings** and editing the **Email** field. After making the changes, select **Save**. Note that for the change to be effective, the new email address must not be associated with any other n8n account, as each instance can have only one **unique owner email**. If the intended email is already linked to an existing user, change or delete that user first so the email becomes available.
+要更改实例的所有权，请在左侧菜单底部选择所有者的姓名或头像，然后选择 **个人设置**（Personal settings），编辑 **邮箱**（Email）字段，最后选择 **保存**（Save）。注意：新邮箱地址不能已关联任何其他 n8n 账号，否则变更不会生效——每个实例只能有一个**唯一的所有者邮箱**。如果目标邮箱已绑定现有用户，请先更改或删除该用户，让这个邮箱释放出来。
 
-Changing emails will change the owner of the instance, the email you log in with, and the email your invoices and general communication gets sent to.
+更改邮箱会同时更改实例的所有者、你登录用的邮箱，以及接收发票和日常通知的邮箱。
 
-If the instance is deactivated, there will be no **Personal settings** page and no possibility to change the email address or the owner info.
+如果实例已停用，就不会有 **个人设置**（Personal settings）页面，也无法更改邮箱地址或所有者信息。
 
-### Change instance username <a id="change-instance-username"></a>
+### 更改实例用户名 <a id="change-instance-username"></a>
 
-It's not currently possible to change usernames.
+目前无法更改用户名。
 
-If you want your instance to have a different name you will need to create a new account and transfer your work into it. [The import/export documentation](/build/manage-workflows/export-and-import/) explains how you can transfer your work to a new n8n instance.
+如果你想让实例使用别的名称，需要新建一个账号，并把工作内容迁移过去。[导入/导出文档](/build/manage-workflows/export-and-import/)说明了如何把你的工作迁移到新的 n8n 实例。
 
-### Related resources
+### 相关资源
 
-* [Configure Cloud](/deploy/use-n8n-cloud/configure-cloud/)
-* [Set your timezone](/deploy/use-n8n-cloud/configure-cloud/set-your-timezone/)
-* [Find your IP addresses](/deploy/use-n8n-cloud/configure-cloud/find-your-ip-addresses/)
-* [Manage your data](/deploy/use-n8n-cloud/configure-cloud/manage-your-data/)
-
+* [配置 Cloud](/deploy/use-n8n-cloud/configure-cloud/)
+* [设置你的时区](/deploy/use-n8n-cloud/configure-cloud/set-your-timezone/)
+* [查找你的 IP 地址](/deploy/use-n8n-cloud/configure-cloud/find-your-ip-addresses/)
+* [管理你的数据](/deploy/use-n8n-cloud/configure-cloud/manage-your-data/)

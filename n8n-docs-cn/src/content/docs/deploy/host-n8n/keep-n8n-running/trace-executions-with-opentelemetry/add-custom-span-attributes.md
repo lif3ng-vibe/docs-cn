@@ -1,78 +1,78 @@
 ---
-title: "Add custom span attributes"
-description: "Add your own attributes to the project, workflow, and node spans that n8n exports, and change their prefixes."
+title: "添加自定义 span 属性"
+description: "为 n8n 导出的项目、工作流和节点 span 添加你自己的属性，并修改它们的前缀。"
 ---
 
 
-Add your own attributes to the project, workflow, and node spans that n8n exports, and change their prefixes.
+为 n8n 导出的项目、工作流和节点 span 添加你自己的属性，并修改它们的前缀。
 
-You can add custom attributes to project, workflow, and node spans. n8n exports each custom attribute as an OpenTelemetry span attribute to your configured observability backend.
+你可以为项目、工作流和节点 span 添加自定义属性。n8n 会把每个自定义属性作为 OpenTelemetry span 属性导出到你配置的可观测性后端。
 
 :::note
-**Preview status**
+**预览状态**
 
-OpenTelemetry tracing is in Preview and may change in future releases. Avoid relying on it in production workflows. Refer to [Understand feature availability](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed) for what Preview means.
+OpenTelemetry 追踪处于预览（Preview）阶段，后续版本可能变化。请避免在生产工作流中依赖它。Preview 的含义请参阅[了解功能可用性](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed)。
 :::
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Custom span attributes are available on:
+自定义 span 属性可用于：
 
-* **Self-hosted:** Enterprise
+* **自托管**：Enterprise
 
-They aren't available on n8n Cloud.
+n8n Cloud 不提供该功能。
 
-Project and workflow custom span attributes are available from n8n 2.24.0. Node custom span attributes are available from n8n 2.22.0.
+项目和工作流自定义 span 属性自 n8n 2.24.0 起可用；节点自定义 span 属性自 n8n 2.22.0 起可用。
 :::
 
-Don't include secrets, personal data, or other sensitive values in attribute values.
+不要在属性值中包含密钥、个人数据或其他敏感值。
 
-n8n supports the following custom attribute levels:
+n8n 支持以下自定义属性层级：
 
-| Level    | Configure in          | Exported span                                          | Default attribute prefix    |
+| 层级     | 配置位置              | 导出的 span                                             | 默认属性前缀                |
 | -------- | --------------------- | ------------------------------------------------------ | --------------------------- |
-| Project  | **Project settings**  | `workflow.execute`, and `node.execute` from n8n 2.42.0 | `n8n.project.custom.<key>`  |
-| Workflow | **Workflow settings** | `workflow.execute`                                     | `n8n.workflow.custom.<key>` |
-| Node     | Node **Settings** tab | `node.execute`                                         | `n8n.node.custom.<key>`     |
+| Project  | **Project settings**  | `workflow.execute`，以及 n8n 2.42.0 起的 `node.execute` | `n8n.project.custom.<key>`  |
+| Workflow | **Workflow settings** | `workflow.execute`                                      | `n8n.workflow.custom.<key>` |
+| Node     | 节点的 **Settings** 标签页 | `node.execute`                                      | `n8n.node.custom.<key>`     |
 
-## Add project span attributes <a id="add-project-span-attributes"></a>
+## 添加项目 span 属性 <a id="add-project-span-attributes"></a>
 
-To add project-level span attributes:
+添加项目级 span 属性的步骤：
 
-1. Open a project.
-2. Select **Project settings**.
-3. Under **Custom Span Attributes**, add one or more span attributes.
-4. Select **Save**.
+1. 打开一个项目。
+2. 选择 **Project settings**。
+3. 在 **Custom Span Attributes** 下，添加一个或多个 span 属性。
+4. 选择 **Save**。
 
-Use plain text for project attribute values.
+项目属性值请使用纯文本。
 
-## Add workflow span attributes <a id="add-workflow-span-attributes"></a>
+## 添加工作流 span 属性 <a id="add-workflow-span-attributes"></a>
 
-To add workflow-level span attributes:
+添加工作流级 span 属性的步骤：
 
-1. Open the workflow.
-2. Open **Workflow settings**.
-3. Under **Custom Span Attributes**, select **Configure**.
-4. Add one or more span attributes.
-5. Select **Save**.
+1. 打开该工作流。
+2. 打开 **Workflow settings**。
+3. 在 **Custom Span Attributes** 下，选择 **Configure**。
+4. 添加一个或多个 span 属性。
+5. 选择 **Save**。
 
-Use plain text for workflow attribute values.
+工作流属性值请使用纯文本。
 
-## Add node span attributes <a id="add-node-span-attributes"></a>
+## 添加节点 span 属性 <a id="add-node-span-attributes"></a>
 
-To add node-level span attributes:
+添加节点级 span 属性的步骤：
 
-1. Open the node and select the **Settings** tab.
-2. Under **Custom Span Attributes**, select **Add Attribute**.
-3. Enter a **Key**. Keys must be plain text.
-4. Enter a **Value**. Values can be plain text or expressions, such as `={{ $json.environment }}`.
+1. 打开节点并选择 **Settings** 标签页。
+2. 在 **Custom Span Attributes** 下，选择 **Add Attribute**。
+3. 输入 **Key**。键必须是纯文本。
+4. 输入 **Value**。值可以是纯文本或表达式，例如 `={{ $json.environment }}`。
 
-Node attribute values must resolve to a string, number, or boolean.
+节点属性值必须解析为字符串、数字或布尔值。
 
-## Add attributes programmatically in a custom node <a id="add-attributes-programmatically-in-a-custom-node"></a>
+## 在自定义节点中以编程方式添加属性 <a id="add-attributes-programmatically-in-a-custom-node"></a>
 
-If you're [building a custom node](/connect/create-nodes/overview/), you can attach custom key-value pairs from code. Call `setMetadata` from the node's `execute` method:
+如果你正在[构建自定义节点](/connect/create-nodes/overview/)，可以在代码中附加自定义键值对。在节点的 `execute` 方法中调用 `setMetadata`：
 
 ```typescript
 async execute(this: IExecuteFunctions): Promise<INodeExecutionData[][]> {
@@ -88,98 +88,98 @@ async execute(this: IExecuteFunctions): Promise<INodeExecutionData[][]> {
 }
 ```
 
-By default, n8n prefixes each key with `n8n.node.custom.`. You can [change the attribute prefixes](#change-the-attribute-prefixes). Values must be strings, numbers, or boolean.
+默认情况下，n8n 会给每个键加上 `n8n.node.custom.` 前缀。你可以[修改属性前缀](#修改属性前缀)。值必须是字符串、数字或布尔值。
 
-This API isn't available from the Code node. It's intended for node authors who want to enrich spans with domain-specific data.
+Code 节点中无法使用此 API。它面向希望通过领域专属数据丰富 span 的节点作者。
 
-If a node sets an attribute key here that's also configured as a [custom node span attribute](#add-node-span-attributes), the programmatic value takes precedence.
+如果节点在这里设置的属性键同时被配置为[自定义节点 span 属性](#add-node-span-attributes)，以编程设置的值为准。
 
-## Change the attribute prefixes
+## 修改属性前缀
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Custom attribute prefixes are available from n8n 2.46.0.
+自定义属性前缀自 n8n 2.46.0 起可用。
 :::
 
-n8n adds a prefix to custom attribute keys. To change or remove the prefix, set `N8N_OTEL_TRACES_CUSTOM_ATTRIBUTE_PREFIXES` to a JSON object. The object accepts these keys, each with a string value:
+n8n 会给自定义属性键加前缀。要修改或移除前缀，请把 `N8N_OTEL_TRACES_CUSTOM_ATTRIBUTE_PREFIXES` 设为一个 JSON 对象。该对象接受以下键，每个键的值为字符串：
 
-| Key        | Sets the prefix for | Default prefix         |
-| ---------- | ------------------- | ---------------------- |
-| `project`  | Project attributes  | `n8n.project.custom.`  |
-| `workflow` | Workflow attributes | `n8n.workflow.custom.` |
-| `node`     | Node attributes     | `n8n.node.custom.`     |
+| 键         | 设置哪种属性的前缀   | 默认前缀               |
+| ---------- | -------------------- | ---------------------- |
+| `project`  | 项目属性             | `n8n.project.custom.`  |
+| `workflow` | 工作流属性           | `n8n.workflow.custom.` |
+| `node`     | 节点属性             | `n8n.node.custom.`     |
 
-An empty string removes the prefix. A key you leave out keeps its default prefix. Set the same value on the main instance, workers, and webhook processors.
+空字符串表示移除前缀。省略的键保留默认前缀。请在主实例、worker 和 webhook 处理器上设置相同的值。
 
-To remove both prefixes and use attribute names exactly as entered in the UI:
+要移除全部前缀、按 UI 中输入的原样使用属性名：
 
 ```bash
-# A project attribute named team becomes team
+# 名为 team 的项目属性变为 team
 export N8N_OTEL_TRACES_CUSTOM_ATTRIBUTE_PREFIXES='{"project":"","node":""}'
 ```
 
-Set custom prefixes:
+设置自定义前缀：
 
 ```bash
-# A project attribute named team becomes acme.project.team
+# 名为 team 的项目属性变为 acme.project.team
 export N8N_OTEL_TRACES_CUSTOM_ATTRIBUTE_PREFIXES='{"project":"acme.project.","node":"acme.node."}'
 ```
 
-Change only one prefix:
+只修改一个前缀：
 
 ```bash
-# A project attribute named team becomes acme.team
-# Node attributes keep their default prefix
+# 名为 team 的项目属性变为 acme.team
+# 节点属性保留默认前缀
 export N8N_OTEL_TRACES_CUSTOM_ATTRIBUTE_PREFIXES='{"project":"acme."}'
 ```
 
-If the value isn't valid JSON, uses any other key, or has a non-string value, n8n logs a warning and uses the default prefixes for all levels.
+如果值不是合法 JSON、使用了其他键，或值不是字符串，n8n 会记录一条警告，并对所有层级使用默认前缀。
 
-If you change a prefix, a custom key can end up the same as another key on the same span:
+修改前缀后，自定义键可能与同一 span 上的其他键同名：
 
-* If it's the same as a built-in attribute, such as `n8n.workflow.id` or `service.name`, n8n keeps its own value and drops yours.
-* If two levels use the same key, the more specific level wins. Node wins over workflow, and workflow wins over project.
+* 如果与内置属性同名（例如 `n8n.workflow.id` 或 `service.name`），n8n 保留自己的值并丢弃你的值。
+* 如果两个层级使用相同的键，更具体的层级胜出。节点胜过工作流，工作流胜过项目。
 
 :::caution
-**OpenTelemetry standard attributes**
+**OpenTelemetry 标准属性**
 
-n8n doesn't check custom keys against the [OpenTelemetry semantic conventions](https://opentelemetry.io/docs/specs/semconv/). If your key matches a standard attribute, such as `user.id` or `http.request.method`, your backend reads your value as that attribute. Avoid standard keys unless your value has the standard meaning.
+n8n 不会把自定义键与 [OpenTelemetry 语义约定](https://opentelemetry.io/docs/specs/semconv/)核对。如果你的键与标准属性同名（例如 `user.id` 或 `http.request.method`），你的后端会把你的值当作该属性读取。除非你的值确实具有标准含义，否则请避免使用标准键名。
 :::
 
-## Change exported telemetry with an external hook
+## 用外部钩子修改导出的遥测数据
 
 :::note
-**Feature availability**
+**功能可用性**
 
-The `otel.configure` external hook is available from n8n 2.47.0.
+`otel.configure` 外部钩子自 n8n 2.47.0 起可用。
 :::
 
-With the `otel.configure` [external hook](/deploy/host-n8n/configure-n8n/external-hooks/), you can add your own resource attributes and `baggage` entries to what n8n sends. n8n runs the hook once when it starts. If you change the hook file, restart n8n.
+通过 `otel.configure` [外部钩子](/deploy/host-n8n/configure-n8n/external-hooks/)，你可以在 n8n 发送的内容中添加自己的资源属性和 `baggage` 条目。n8n 在启动时运行一次该钩子。如果修改了钩子文件，需要重启 n8n。
 
-The hook gives you four functions. You pass each one a function of your own, called a mapper:
+钩子提供四个函数。你要向每个函数传入自己的函数，称为映射器（mapper）：
 
-| Function                                | What it does                                                                                                                                                                                                                                                                                     |
+| 函数                                    | 作用                                                                                                                                                                                                                                                                                             |
 | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `registerResourceAttributeMapper`       | Adds resource attributes to each exported span. n8n keeps its own value for `service.name`, `service.version`, `n8n.instance.id`, and `n8n.instance.role`.                                                                                                                                       |
-| `registerOutboundBaggageMapper`         | Adds entries to the `baggage` header on outbound requests. You need [outbound trace headers](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/propagate-trace-context/#outbound-trace-headers) turned on and `baggage` included in `OTEL_PROPAGATORS`. |
-| `dangerouslyOverrideResourceAttributes` | From n8n 2.49.0. Replaces resource attributes that n8n sets, such as `service.name`.                                                                                                                                                                                                             |
-| `dangerouslyOverrideSpanAttributes`     | From n8n 2.49.0. Replaces attributes on each exported span, such as `gen_ai.agent.id`. Return `{}` for spans you don't want to change.                                                                                                                                                           |
+| `registerResourceAttributeMapper`       | 为每个导出的 span 添加资源属性。n8n 对 `service.name`、`service.version`、`n8n.instance.id` 和 `n8n.instance.role` 保留自己的值。                                                                                                                                                                 |
+| `registerOutboundBaggageMapper`         | 在出站请求的 `baggage` 头中添加条目。你需要开启[出站追踪头](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/propagate-trace-context/#出站追踪头)，并且 `OTEL_PROPAGATORS` 中包含 `baggage`。                                                                      |
+| `dangerouslyOverrideResourceAttributes` | 自 n8n 2.49.0 起。替换 n8n 设置的资源属性，例如 `service.name`。                                                                                                                                                                                                                                  |
+| `dangerouslyOverrideSpanAttributes`     | 自 n8n 2.49.0 起。替换每个导出 span 上的属性，例如 `gen_ai.agent.id`。对不想修改的 span 返回 `{}`。                                                                                                                                                                                               |
 
 :::caution
-**Use your collector instead**
+**请改用你的 collector**
 
-n8n doesn't recommend the `dangerouslyOverride` functions. Change n8n's own attributes in your OpenTelemetry Collector, and use these functions only when you have no other way.
+n8n 不建议使用 `dangerouslyOverride` 系列函数。请在你的 OpenTelemetry Collector 中修改 n8n 自身的属性，只有在别无他法时才使用这些函数。
 :::
 
-A mapper gets the attributes of one span and returns an object of keys and values:
+映射器接收一个 span 的属性，返回一个键值对象：
 
-* Return string values. n8n ignores other values.
-* Don't make the mapper `async`.
-* If a mapper throws an error, n8n logs a warning and skips it.
-* In a `dangerouslyOverride` mapper, n8n ignores keys that start with `n8n.`.
+* 只返回字符串值，其他值会被 n8n 忽略。
+* 不要把映射器写成 `async`。
+* 如果映射器抛出错误，n8n 会记录一条警告并跳过它。
+* 在 `dangerouslyOverride` 映射器中，n8n 会忽略以 `n8n.` 开头的键。
 
-To try the example below, save it as a file. Then set `EXTERNAL_HOOK_FILES` to its path on the main instance, workers, and webhook processors:
+要试用下面的示例，把它保存为一个文件。然后在主实例、worker 和 webhook 处理器上把 `EXTERNAL_HOOK_FILES` 设为它的路径：
 
 ```js
 // Copy the project ID to a resource attribute and a baggage entry
@@ -200,13 +200,13 @@ module.exports = {
 };
 ```
 
-## Related resources
+## 相关资源
 
-* [Trace executions with OpenTelemetry](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/)
-* [Set up OpenTelemetry tracing](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/set-up-tracing/)
-* [Choose which spans n8n exports](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/choose-which-spans-n8n-exports/)
-* [Propagate trace context](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/propagate-trace-context/)
-* [Span reference](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/span-reference/)
-* [Troubleshoot OpenTelemetry tracing](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/troubleshoot-tracing/)
-* [OpenTelemetry environment variables](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/opentelemetry/)
+* [用 OpenTelemetry 追踪执行](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/)
+* [设置 OpenTelemetry 追踪](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/set-up-tracing/)
+* [选择 n8n 导出哪些 span](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/choose-which-spans-n8n-exports/)
+* [传播追踪上下文](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/propagate-trace-context/)
+* [Span 参考](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/span-reference/)
+* [OpenTelemetry 追踪故障排查](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/troubleshoot-tracing/)
+* [OpenTelemetry 环境变量](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/opentelemetry/)
 

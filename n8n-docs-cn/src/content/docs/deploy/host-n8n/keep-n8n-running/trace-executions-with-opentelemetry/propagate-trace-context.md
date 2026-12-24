@@ -1,97 +1,97 @@
 ---
-title: "Propagate trace context"
-description: "Link n8n traces to upstream callers and downstream services with W3C trace context and baggage headers."
+title: "传播追踪上下文"
+description: "用 W3C trace context 和 baggage 头把 n8n 追踪与上游调用方和下游服务关联起来。"
 ---
 
 
-Link n8n traces to upstream callers and downstream services with W3C trace context and baggage headers.
+用 W3C trace context 和 baggage 头把 n8n 追踪与上游调用方和下游服务关联起来。
 
-n8n continues a trace that an inbound request started, and passes it on to the services your workflows call.
-
-:::note
-**Preview status**
-
-OpenTelemetry tracing is in Preview and may change in future releases. Avoid relying on it in production workflows. Refer to [Understand feature availability](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed) for what Preview means.
-:::
-
-## How n8n propagates trace context
-
-n8n handles trace context propagation in these cases:
-
-* **Inbound**: If a webhook request includes a [W3C `traceparent` header](https://www.w3.org/TR/trace-context/), n8n uses it as the parent for the workflow span. This links the n8n workflow trace to the upstream caller. From n8n 2.47.0, n8n also reads a [`baggage` header](https://www.w3.org/TR/baggage/). It reads the header only to forward it, so **Send outbound trace headers** has to be on. Refer to [Forward caller baggage](#forward-caller-baggage).
-* **Outbound**: HTTP Request nodes (and other nodes that use the n8n HTTP helpers) can add `traceparent`, `tracestate`, and `baggage` headers to outbound requests. Downstream services that support W3C trace context can continue the trace. Refer to [Outbound trace headers](#outbound-trace-headers).
-* **Sub-workflows**: A sub-workflow's span uses the parent workflow's span as its parent.
-* **Resumed workflows**: When a workflow resumes after a wait, the new span links back to the previous span using a span link.
-
-## Outbound trace headers
+n8n 会延续入站请求发起的追踪，并把追踪传递给你的工作流所调用的服务。
 
 :::note
-**Feature availability**
+**预览状态**
 
-Sending the `baggage` header on outbound requests and the `OTEL_PROPAGATORS` environment variable are available from n8n 2.47.0.
+OpenTelemetry 追踪处于预览（Preview）阶段，后续版本可能变化。请避免在生产工作流中依赖它。Preview 的含义请参阅[了解功能可用性](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed)。
 :::
 
-**Send outbound trace headers** decides whether n8n adds any tracing header to outbound requests. It's on by default. Set it under **Instance settings > OpenTelemetry**, or with the `N8N_OTEL_TRACES_INJECT_OUTBOUND` environment variable. As with the other fields in **Instance settings > OpenTelemetry**, n8n disables the field when you set the environment variable.
+## n8n 如何传播追踪上下文
 
-`OTEL_PROPAGATORS` names which headers n8n writes while the toggle is on:
+n8n 在以下场景处理追踪上下文传播：
 
-| `N8N_OTEL_TRACES_INJECT_OUTBOUND` | `OTEL_PROPAGATORS` | Headers n8n sends                      |
+* **入站**：如果 webhook 请求带有 [W3C `traceparent` 头](https://www.w3.org/TR/trace-context/)，n8n 会把它用作工作流 span 的父级，从而把 n8n 工作流追踪与上游调用方关联起来。从 n8n 2.47.0 起，n8n 还会读取 [`baggage` 头](https://www.w3.org/TR/baggage/)。读取该头只是为了转发它，因此必须开启 **发送出站追踪头**。请参阅[转发调用方的 baggage](#转发调用方的-baggage)。
+* **出站**：HTTP Request 节点（以及使用 n8n HTTP 辅助工具的其他节点）可以在出站请求上添加 `traceparent`、`tracestate` 和 `baggage` 头。支持 W3C trace context 的下游服务可以延续追踪。请参阅[出站追踪头](#出站追踪头)。
+* **子工作流**：子工作流的 span 以父工作流的 span 作为父级。
+* **恢复的工作流**：当工作流在等待后恢复时，新的 span 会用 span link 关联回之前的 span。
+
+## 出站追踪头
+
+:::note
+**功能可用性**
+
+在出站请求上发送 `baggage` 头以及 `OTEL_PROPAGATORS` 环境变量自 n8n 2.47.0 起可用。
+:::
+
+**发送出站追踪头** 决定 n8n 是否向出站请求添加任何追踪头，默认开启。你可以在 **实例设置** > **OpenTelemetry** 下设置它，或使用 `N8N_OTEL_TRACES_INJECT_OUTBOUND` 环境变量。与 **实例设置** > **OpenTelemetry** 中的其他字段一样，一旦设置了环境变量，n8n 会禁用该字段。
+
+`OTEL_PROPAGATORS` 决定开关打开时 n8n 写入哪些头：
+
+| `N8N_OTEL_TRACES_INJECT_OUTBOUND` | `OTEL_PROPAGATORS` | n8n 发送的头                            |
 | --------------------------------- | ------------------ | -------------------------------------- |
-| Off                               | Any value          | None                                   |
-| On                                | Not set            | `traceparent`, `tracestate`, `baggage` |
-| On                                | `tracecontext`     | `traceparent`, `tracestate`            |
-| On                                | `baggage`          | `baggage`                              |
-| On                                | `none`             | None                                   |
+| 关闭                              | 任意值             | 无                                     |
+| 开启                              | 未设置             | `traceparent`、`tracestate`、`baggage` |
+| 开启                              | `tracecontext`     | `traceparent`、`tracestate`            |
+| 开启                              | `baggage`          | `baggage`                              |
+| 开启                              | `none`             | 无                                     |
 
-n8n sends `tracestate` only when the trace has one, and `baggage` only when the execution has entries.
+n8n 只在追踪携带 `tracestate` 时发送它，只在执行携带条目时发送 `baggage`。
 
-`OTEL_PROPAGATORS` is a standard OpenTelemetry variable. It takes a comma-separated list of names and defaults to `tracecontext,baggage`. Case doesn't matter. n8n leaves out a name it doesn't support, such as `b3`, and logs a warning.
+`OTEL_PROPAGATORS` 是标准的 OpenTelemetry 变量，接受逗号分隔的名称列表，默认为 `tracecontext,baggage`，大小写不敏感。n8n 会略过它不支持的名称（例如 `b3`）并记录一条警告。
 
-It affects outbound headers only. It doesn't change what n8n reads from an inbound request.
+它只影响出站头，不会改变 n8n 从入站请求中读取的内容。
 
-n8n reads `OTEL_PROPAGATORS` once at startup, so a change needs a restart. The **Send outbound trace headers** toggle applies without one.
+n8n 在启动时读取一次 `OTEL_PROPAGATORS`，因此修改需要重启。**发送出站追踪头** 开关则无需重启即可生效。
 
-To stop n8n from sending any tracing header:
+要阻止 n8n 发送任何追踪头：
 
 ```bash
 export N8N_OTEL_TRACES_INJECT_OUTBOUND=false
 ```
 
-To keep trace context but drop the `baggage` header:
+要保留追踪上下文但去掉 `baggage` 头：
 
 ```bash
 export OTEL_PROPAGATORS=tracecontext
 ```
 
-### Forward caller baggage
+### 转发调用方的 baggage
 
-When a webhook request carries a [W3C `baggage` header](https://www.w3.org/TR/baggage/), n8n forwards those entries on the outbound requests that the execution makes. A downstream service can then put the same entries, such as a tenant ID, on its own telemetry.
+当 webhook 请求携带 [W3C `baggage` 头](https://www.w3.org/TR/baggage/)时，n8n 会在该执行发起的出站请求上转发这些条目。下游服务随后可以把同样的条目（例如租户 ID）放到自己的遥测数据上。
 
-Forwarding needs OpenTelemetry turned on, **Send outbound trace headers** on, and `baggage` among the propagators.
+转发需要满足：OpenTelemetry 已开启、**发送出站追踪头** 已开启，且 propagators 中包含 `baggage`。
 
 :::caution
-**Caller baggage leaves your instance**
+**调用方的 baggage 会离开你的实例**
 
-n8n forwards the caller's entries to every host the execution calls, third-party APIs included. A sub-workflow or an error workflow sends the baggage of the run that started it. The entries come from the caller, so n8n can't tell whether they're safe to share. To keep trace context and drop the caller's entries, set `OTEL_PROPAGATORS=tracecontext`.
+n8n 会把调用方的条目转发给该执行调用的每一个主机，包括第三方 API。子工作流和错误工作流会发送启动它的那次运行的 baggage。条目来自调用方，n8n 无法判断它们是否适合分享。要保留追踪上下文但丢弃调用方的条目，请设置 `OTEL_PROPAGATORS=tracecontext`。
 :::
 
-How n8n handles the entries:
+n8n 处理这些条目的方式：
 
-* n8n drops every entry whose key starts with `n8n.`. That prefix is reserved for n8n's own attributes, so a caller can't forge one.
-* n8n drops entries past the OpenTelemetry limits: 180 entries, 4,096 bytes for a single entry, and 8,192 bytes in total. A dropped entry never reaches the downstream service.
-* n8n saves the entries on the execution, so they survive a [queue mode](/deploy/host-n8n/configure-n8n/scaling/enable-queue-mode/) worker and a resume after a Wait node.
-* n8n forwards the entries without recording them. A `tenant.id` entry goes out on the headers but never appears as a [span attribute](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/span-reference/).
-* An [`otel.configure` external hook](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/add-custom-span-attributes/#change-exported-telemetry-with-an-external-hook) can add entries of its own. Those win over the caller's when both set the same key.
+* n8n 会丢弃所有键以 `n8n.` 开头的条目。该前缀保留给 n8n 自己的属性，调用方无法伪造。
+* n8n 会丢弃超出 OpenTelemetry 限制的条目：最多 180 个条目、单个条目最多 4,096 字节、总量最多 8,192 字节。被丢弃的条目永远不会到达下游服务。
+* n8n 把条目保存在执行上，因此它们能穿过[队列模式](/deploy/host-n8n/configure-n8n/scaling/enable-queue-mode/)的 worker，也能在 Wait 节点之后的恢复中保留。
+* n8n 转发条目但不记录它们。`tenant.id` 条目会出现在请求头上，但永远不会作为 [span 属性](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/span-reference/)出现。
+* [`otel.configure` 外部钩子](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/add-custom-span-attributes/#用外部钩子修改导出的遥测数据)可以添加自己的条目。当与调用方的条目设置相同键时，以钩子的为准。
 
-## Related resources
+## 相关资源
 
-* [Trace executions with OpenTelemetry](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/)
-* [Set up OpenTelemetry tracing](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/set-up-tracing/)
-* [Choose which spans n8n exports](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/choose-which-spans-n8n-exports/)
-* [Add custom span attributes](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/add-custom-span-attributes/)
-* [Span reference](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/span-reference/)
-* [Troubleshoot OpenTelemetry tracing](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/troubleshoot-tracing/)
-* [OpenTelemetry environment variables](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/opentelemetry/)
-* [W3C Trace Context specification](https://www.w3.org/TR/trace-context/)
-* [W3C Baggage specification](https://www.w3.org/TR/baggage/)
+* [用 OpenTelemetry 追踪执行](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/)
+* [设置 OpenTelemetry 追踪](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/set-up-tracing/)
+* [选择 n8n 导出哪些 span](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/choose-which-spans-n8n-exports/)
+* [添加自定义 span 属性](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/add-custom-span-attributes/)
+* [Span 参考](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/span-reference/)
+* [OpenTelemetry 追踪故障排查](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/troubleshoot-tracing/)
+* [OpenTelemetry 环境变量](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/opentelemetry/)
+* [W3C Trace Context 规范](https://www.w3.org/TR/trace-context/)
+* [W3C Baggage 规范](https://www.w3.org/TR/baggage/)
 

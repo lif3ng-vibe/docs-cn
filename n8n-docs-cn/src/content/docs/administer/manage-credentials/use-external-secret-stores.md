@@ -353,7 +353,7 @@ In this case, only use external secrets in credentials owned by an instance owne
 
 See [Manage credentials](/administer/manage-credentials/) for other ways to secure and share credentials.
 
-If you deploy n8n on AWS using the [terraform-aws-n8n](https://github.com/n8n-io/terraform-aws-n8n) module, see [Configure Enterprise features on AWS](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-aws-with-terraform/use-enterprise-features-on-aws/#external-secrets) for how to grant keyless access to AWS Secrets Manager.
+If you deploy n8n on AWS using the [terraform-aws-n8n](https://github.com/n8n-io/terraform-aws-n8n) module, see [Configure Enterprise features on AWS](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-aws-with-terraform/use-enterprise-features-on-aws/#外部密钥) for how to grant keyless access to AWS Secrets Manager.
 
 ## Related resources
 

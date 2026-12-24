@@ -1,54 +1,53 @@
 ---
-title: "Track Gateway credit spend"
-description: "Monitor your Gateway credits balance, spend by model or workflow, and top-up history in the n8n Cloud console."
+title: "追踪网关额度消耗"
+description: "在 n8n Cloud 控制台中监控你的网关额度余额、按模型或工作流的消耗以及充值历史。"
 ---
 
 
-Monitor your Gateway credits balance, spend by model or workflow, and top-up history in the n8n Cloud console.
+在 n8n Cloud 控制台中监控你的网关额度余额、按模型或工作流的消耗以及充值历史。
 
-The **Gateway credits** page in the n8n Cloud console shows your balance, your spend over time, and your top-up history. To open it, go to the [Cloud console](/deploy/use-n8n-cloud/use-the-cloud-console/) and select **Gateway credits** in the sidebar. You can also select **Manage** next to your Gateway balance on the **Overview** page.
+n8n Cloud 控制台的 **网关额度**页面显示你的余额、随时间的消耗和充值历史。打开方式：进入 [Cloud 控制台](/deploy/use-n8n-cloud/use-the-cloud-console/)，在侧边栏选择 **网关额度**；也可以在 **概览**（Overview）页面中，选择网关余额旁边的 **管理**（Manage）。
 
-You can also see your current balance in the editor, next to the Gateway credits option on supported nodes.
+你也可以在编辑器中查看当前余额，位置在受支持节点的网关额度选项旁边。
 
-## Balance
+## 余额
 
-The balance card shows your remaining credit, including how much of your free sign-up credit is left. If you're on a paid plan, you can top up from here. Refer to [Top up Gateway credits](/deploy/use-n8n-cloud/gateway-credits/top-up-gateway-credits/) for details.
+余额卡片显示你剩余的额度，包括注册赠送的免费额度还剩多少。如果你在付费套餐上，可以直接在这里充值。详情参阅[充值网关额度](/deploy/use-n8n-cloud/gateway-credits/top-up-gateway-credits/)。
 
-## Spend
+## 消耗
 
-The spend chart shows how your credit usage breaks down over time. You can:
+消耗图表展示你的额度用量随时间的构成。你可以：
 
-* Change the time range to see recent or longer-term usage.
-* Group spend by model or service, to see which providers cost the most.
-* Group spend by workflow, to see which of your workflows consume the most credit.
+* 更改时间范围，查看近期或更长期的用量。
+* 按模型或服务分组，看看哪些服务商花费最多。
+* 按工作流分组，看看哪些工作流消耗的额度最多。
 
-Grouping by workflow helps you find a workflow that's spending more than you expect, for example one that calls a model on a frequent schedule.
+按工作流分组能帮你找出消耗超出预期的工作流，例如按很高频率定时调用某个模型的工作流。
 
-## Top-up history
+## 充值历史
 
-The top-up history lists every credit added to your balance: your free sign-up credit, manual top-ups, and auto top-ups. Each entry shows the amount, the date, and when those credits expire. Refunded top-ups stay in the list, marked as refunded.
+充值历史列出所有计入你余额的额度：注册赠送的免费额度、手动充值和自动充值。每条记录显示金额、日期以及这些额度的过期时间。已退款的充值仍保留在列表中，并标注为已退款。
 
-If your balance dipped below zero because n8n let in-flight requests finish, the overspent amount is deducted from your next top-up and shown here. Refer to [Overspend](/deploy/use-n8n-cloud/gateway-credits/top-up-gateway-credits/#overspend) for details.
+如果余额因为 n8n 让进行中的请求处理完毕而跌破零，超支的金额会从你下次充值中扣除，并显示在这里。详情参阅[超额消耗](/deploy/use-n8n-cloud/gateway-credits/top-up-gateway-credits/#超额消耗)。
 
-## Notifications
+## 通知
 
-n8n emails the instance owner about balance changes:
+余额发生以下变化时，n8n 会给实例所有者发送邮件：
 
-* When your balance runs low, so you can top up before workflows stop.
-* When your balance is empty.
-* When an auto top-up adds credit, fails to charge your payment method, or pauses because it reached your monthly limit.
+* 余额不足时，让你能在工作流停止前充值。
+* 余额用完时。
+* 自动充值增加额度、扣款失败，或因达到每月上限而暂停时。
 
-## When your balance runs out
+## 余额用尽时
 
-When your balance reaches zero, nodes using Gateway credits fail until you add credit. Executions that don't use Gateway credits keep running as normal.
+余额归零后，使用网关额度的节点会失败，直到你补充额度；不使用网关额度的执行照常继续。
 
-* On a paid plan, [top up your balance](/deploy/use-n8n-cloud/gateway-credits/top-up-gateway-credits/) or set up auto top-up to avoid interruptions.
-* On a free trial, top-ups aren't available: upgrade to a paid plan to add more credit.
-* On any plan, you can switch the affected nodes to your own credentials. Refer to [Use Gateway credits](/build/understand-workflows/use-gateway-credits/) for how to switch.
+* 付费套餐：[为余额充值](/deploy/use-n8n-cloud/gateway-credits/top-up-gateway-credits/)或设置自动充值，避免中断。
+* 免费试用：无法充值，请升级到付费套餐补充额度。
+* 任何套餐：都可以把受影响的节点切换为你自己的凭据。切换方法请参阅[使用网关额度](/build/understand-workflows/use-gateway-credits/)。
 
-## Related resources
+## 相关资源
 
-* [Gateway credits](/deploy/use-n8n-cloud/gateway-credits/): how Gateway credits work.
-* [Top up Gateway credits](/deploy/use-n8n-cloud/gateway-credits/top-up-gateway-credits/): add credit manually or automatically.
-* [Service pricing page](https://app.n8n.cloud/service-pricing): current rates for all supported services and models.
-
+* [网关额度](/deploy/use-n8n-cloud/gateway-credits/)：网关额度的工作方式。
+* [充值网关额度](/deploy/use-n8n-cloud/gateway-credits/top-up-gateway-credits/)：手动或自动增加额度。
+* [服务定价页](https://app.n8n.cloud/service-pricing)：所有受支持服务和模型的当前费率。

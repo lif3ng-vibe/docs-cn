@@ -1,37 +1,37 @@
 ---
-title: "Span reference"
-description: "Look up how n8n nests the OpenTelemetry spans it exports and the attributes on each span, and learn how to read the span of a crashed execution."
+title: "Span 参考"
+description: "查询 n8n 导出的 OpenTelemetry span 如何嵌套、每个 span 上的属性，并了解如何解读一次崩溃执行的 span。"
 ---
 
 
-Look up how n8n nests the OpenTelemetry spans it exports and the attributes on each span, and learn how to read the span of a crashed execution.
+查询 n8n 导出的 OpenTelemetry span 如何嵌套、每个 span 上的属性，并了解如何解读一次崩溃执行的 span。
 
-Look up how n8n nests the spans it exports, the attributes on each span, and how to read the span of a crashed execution.
+查询 n8n 导出的 span 如何嵌套、每个 span 上的属性，以及如何解读一次崩溃执行的 span。
 
 :::note
-**Preview status**
+**预览状态**
 
-OpenTelemetry tracing is in Preview and may change in future releases. Avoid relying on it in production workflows. Refer to [Understand feature availability](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed) for what Preview means.
+OpenTelemetry 追踪处于预览（Preview）阶段，后续版本可能变化。请避免在生产工作流中依赖它。Preview 的含义请参阅[了解功能可用性](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed)。
 :::
 
-## Resource attributes
+## 资源属性
 
-Each span includes resource attributes that identify the n8n instance:
+每个 span 都包含标识 n8n 实例的资源属性：
 
-* `service.name` (default `n8n`)
-* `service.version` (the n8n version)
+* `service.name`（默认 `n8n`）
+* `service.version`（n8n 版本）
 * `n8n.instance.id`
-* `n8n.instance.role` (for example, `main`, `worker`, or `webhook`)
+* `n8n.instance.role`（例如 `main`、`worker` 或 `webhook`）
 
-## Span hierarchy
+## Span 层级
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Sub-node span nesting is available from n8n 3.7.0. Before that, every node span sits directly under `workflow.execute`.
+子节点 span 嵌套自 n8n 3.7.0 起可用。在此之前，每个节点 span 都直接位于 `workflow.execute` 之下。
 :::
 
-Most node spans are direct children of `workflow.execute`. [Sub-node](/key-concept-glossary/#sub-node-n8n) spans are different: they sit under the span of the node that uses them. For example, the chat model, memory, and tool spans of an **AI Agent** node sit under the **AI Agent** span:
+大多数节点 span 是 `workflow.execute` 的直接子级。[子节点](/key-concept-glossary/#sub-node-n8n) span 不同：它们位于使用它们的节点的 span 之下。例如，**AI Agent** 节点的聊天模型、记忆和工具 span 都位于 **AI Agent** span 之下：
 
 ```mermaid
 graph TD
@@ -44,162 +44,162 @@ graph TD
 	W --> N["node.execute: next node"]
 ```
 
-When [outbound trace headers](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/propagate-trace-context/#outbound-trace-headers) are on, a tool passes its own span to the service it calls. If that service, such as an MCP server, sends its own traces to the same backend, its spans show up under the tool's span.
+开启[出站追踪头](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/propagate-trace-context/#出站追踪头)后，工具会把自己的 span 传给它调用的服务。如果该服务（例如 MCP server）也把追踪发到同一个后端，它的 span 会显示在该工具的 span 之下。
 
-You can't turn the nesting off. If a query or dashboard looks for node spans directly under `workflow.execute`, it won't find the sub-node spans that sit under the span of the node that uses them. Span names, attributes, and trace IDs stay the same.
+这种嵌套无法关闭。如果某个查询或看板寻找直接位于 `workflow.execute` 之下的节点 span，它将找不到位于使用它们的节点的 span 之下的子节点 span。span 名称、属性和 trace ID 保持不变。
 
-### When spans don't nest as expected
+### span 未按预期嵌套时
 
-* **The same node runs twice in parallel:** n8n tracks one span per node name, so two parallel runs of one node share a span. This happens when an **AI Agent** node before node version 3 calls the same tool twice at once, or when a sub-agent runs its tools in parallel. In that case:
-  * The first run's span ends when the second run starts, with `n8n.node.termination_reason` set to `replaced_by_concurrent_run`.
-  * The child spans of both runs sit under the second run's span. If n8n [sends a `traceparent`](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/propagate-trace-context/#outbound-trace-headers), both runs send that span too.
-  * That span ends when the first of the two runs finishes, and shows only that run's item counts and status. If the other run fails, you won't see its error in the trace.
-* **After a wait:** An **AI Agent** node of node version 3 that waits, for example for a human-in-the-loop tool, has no span when it resumes. Its tool and chat model spans after the wait sit directly under `workflow.execute`.
-* **Sub-workflows:** A sub-workflow's `workflow.execute` span sits under the parent workflow's `workflow.execute` span, not under the span of the **Execute Sub-workflow** or **Call n8n Workflow Tool** node that started it.
+* **同一节点并行运行两次**： n8n 按节点名各追踪一个 span，因此一个节点的两次并行运行共享同一个 span。当 3 之前的节点版本的 **AI Agent** 节点同时调用同一工具两次，或子智能体并行运行其工具时会发生这种情况。此时：
+  * 第一次运行的 span 在第二次运行开始时结束，`n8n.node.termination_reason` 被设为 `replaced_by_concurrent_run`。
+  * 两次运行的子 span 都位于第二次运行的 span 之下。如果 n8n [发送了 `traceparent`](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/propagate-trace-context/#出站追踪头)，两次运行也会发送该 span。
+  * 该 span 在两次运行中先结束的那个完成时结束，且只显示该运行的条目数和状态。如果另一次运行失败，你在追踪中看不到它的错误。
+* **等待之后**： 处于等待状态的节点版本 3 的 **AI Agent** 节点（例如等待一个人在回路工具）在恢复时没有自己的 span。等待之后它的工具和聊天模型 span 会直接位于 `workflow.execute` 之下。
+* **子工作流：** 子工作流的 `workflow.execute` span 位于父工作流的 `workflow.execute` span 之下，而不是位于启动它的 **Execute Sub-workflow** 或 **Call n8n Workflow Tool** 节点的 span 之下。
 
-## Workflow span (`workflow.execute`) <a id="workflow-span-workflowexecute"></a>
+## 工作流 span（`workflow.execute`） <a id="workflow-span-workflowexecute"></a>
 
-| Attribute                      | Description                                                                                                                                                                                                  |
+| 属性                           | 说明                                                                                                                                                                                                           |
 | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `n8n.workflow.id`              | Workflow ID.                                                                                                                                                                                                 |
-| `n8n.workflow.name`            | Workflow name.                                                                                                                                                                                               |
-| `n8n.workflow.version_id`      | Workflow version ID.                                                                                                                                                                                         |
-| `n8n.workflow.node_count`      | Number of nodes in the workflow. Absent on a [rebuilt span](#tracked-and-rebuilt-spans) for a crashed execution.                                                                                             |
-| `n8n.project.id`               | Project ID. Available from n8n 2.23.0.                                                                                                                                                                       |
-| `n8n.project.name`             | Project name. Team projects only: a personal project's name contains its owner's name and email, so n8n leaves it out. Available from n8n 2.44.0.                                                            |
-| `n8n.execution.id`             | Execution ID.                                                                                                                                                                                                |
-| `n8n.execution.mode`           | Execution mode (for example, `manual`, `webhook`, `trigger`, `retry`).                                                                                                                                       |
-| `n8n.execution.status`         | Final execution status, including `crashed` for a [crashed execution](#crashed-executions).                                                                                                                  |
-| `n8n.execution.is_retry`       | `true` if the execution is a retry.                                                                                                                                                                          |
-| `n8n.execution.retry_of`       | The original execution ID, when the execution is a retry.                                                                                                                                                    |
-| `n8n.execution.error_type`     | Error class name, set when the execution fails. `WorkflowCrashedError` on a crash.                                                                                                                           |
-| `n8n.execution.crash.detector` | Which check found the crash: `stall`, `queue-recovery`, `startup-recovery`, `start-failure`, or `workflow-deactivation`. See [How n8n detects a crash](#how-n8n-detects-a-crash). Available from n8n 2.42.0. |
-| `n8n.execution.reconstructed`  | `true` when n8n rebuilt the span after a crash, `false` when it ended the original span. See [Tracked and rebuilt spans](#tracked-and-rebuilt-spans). Available from n8n 2.42.0.                             |
-| `n8n.continuation.reason`      | Set on a span link when the workflow resumes after a wait.                                                                                                                                                   |
-| `n8n.project.custom.<key>`     | Custom attributes set through [project-level custom span attributes](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/add-custom-span-attributes/).                |
-| `n8n.workflow.custom.<key>`    | Custom attributes set through [workflow-level custom span attributes](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/add-custom-span-attributes/).               |
+| `n8n.workflow.id`              | 工作流 ID。                                                                                                                                                                                                    |
+| `n8n.workflow.name`            | 工作流名称。                                                                                                                                                                                                  |
+| `n8n.workflow.version_id`      | 工作流版本 ID。                                                                                                                                                                                               |
+| `n8n.workflow.node_count`      | 工作流中的节点数。崩溃执行的[重建 span](#已记录与重建的-span)上没有此属性。                                                                                                                              |
+| `n8n.project.id`               | 项目 ID。自 n8n 2.23.0 起可用。                                                                                                                                                                               |
+| `n8n.project.name`             | 项目名称。仅限团队项目：个人项目的名称包含其所有者的姓名和邮箱，因此 n8n 不导出它。自 n8n 2.44.0 起可用。                                                                                                        |
+| `n8n.execution.id`             | 执行 ID。                                                                                                                                                                                                     |
+| `n8n.execution.mode`           | 执行模式（例如 `manual`、`webhook`、`trigger`、`retry`）。                                                                                                                                                      |
+| `n8n.execution.status`         | 最终执行状态，包括[崩溃执行](#崩溃的执行)的 `crashed`。                                                                                                                                                        |
+| `n8n.execution.is_retry`       | 如果该执行是重试则为 `true`。                                                                                                                                                                                 |
+| `n8n.execution.retry_of`       | 执行为重试时的原始执行 ID。                                                                                                                                                                                   |
+| `n8n.execution.error_type`     | 错误类名，执行失败时设置。崩溃时为 `WorkflowCrashedError`。                                                                                                                                                    |
+| `n8n.execution.crash.detector` | 发现崩溃的检查项：`stall`、`queue-recovery`、`startup-recovery`、`start-failure` 或 `workflow-deactivation`。参见 [n8n 如何检测崩溃](#n8n-如何检测崩溃)。自 n8n 2.42.0 起可用。                                |
+| `n8n.execution.reconstructed`  | n8n 在崩溃后重建该 span 时为 `true`，结束原始 span 时为 `false`。参见[已记录与重建的 span](#已记录与重建的-span)。自 n8n 2.42.0 起可用。                                                                      |
+| `n8n.continuation.reason`      | 工作流在等待后恢复时设置在 span link 上。                                                                                                                                                                     |
+| `n8n.project.custom.<key>`     | 通过[项目级自定义 span 属性](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/add-custom-span-attributes/)设置的自定义属性。                                     |
+| `n8n.workflow.custom.<key>`    | 通过[工作流级自定义 span 属性](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/add-custom-span-attributes/)设置的自定义属性。                                    |
 
-## Node span (`node.execute`) <a id="node-span-nodeexecute"></a>
+## 节点 span（`node.execute`） <a id="node-span-nodeexecute"></a>
 
-| Attribute                     | Description                                                                                                                                                                                                                                                                                      |
+| 属性                          | 说明                                                                                                                                                                                                                                                                                              |
 | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `n8n.node.id`                 | Node ID.                                                                                                                                                                                                                                                                                         |
-| `n8n.node.name`               | Node name.                                                                                                                                                                                                                                                                                       |
-| `n8n.node.type`               | Node type (for example, `n8n-nodes-base.httpRequest`).                                                                                                                                                                                                                                           |
-| `n8n.node.type_version`       | Node type version.                                                                                                                                                                                                                                                                               |
-| `n8n.node.items.input`        | Number of input items the node received.                                                                                                                                                                                                                                                         |
-| `n8n.node.items.output`       | Number of output items the node produced.                                                                                                                                                                                                                                                        |
-| `n8n.node.termination_reason` | Why a node span ended without a normal completion: `workflow_cancelled`, `workflow_crashed`, or `replaced_by_concurrent_run`. The last means an [overlapping run](#when-spans-dont-nest-as-expected) of the same node replaced the span. It has no error status and is available from n8n 3.7.0. |
-| `n8n.node.custom.<key>`       | Custom attributes set through [node-level custom span attributes](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/add-custom-span-attributes/) in the node settings or `metadata.tracing` in custom node code.                                        |
+| `n8n.node.id`                 | 节点 ID。                                                                                                                                                                                                                                                                                         |
+| `n8n.node.name`               | 节点名称。                                                                                                                                                                                                                                                                                        |
+| `n8n.node.type`               | 节点类型（例如 `n8n-nodes-base.httpRequest`）。                                                                                                                                                                                                                                                   |
+| `n8n.node.type_version`       | 节点类型版本。                                                                                                                                                                                                                                                                                    |
+| `n8n.node.items.input`        | 节点收到的输入条目数。                                                                                                                                                                                                                                                                            |
+| `n8n.node.items.output`       | 节点产出的输出条目数。                                                                                                                                                                                                                                                                            |
+| `n8n.node.termination_reason` | 节点 span 未正常完成而结束的原因：`workflow_cancelled`、`workflow_crashed` 或 `replaced_by_concurrent_run`。最后一种表示同一节点的[重叠运行](#span-未按预期嵌套时)替换了该 span。它没有错误状态，自 n8n 3.7.0 起可用。                                                                            |
+| `n8n.node.custom.<key>`       | 通过节点设置中的[节点级自定义 span 属性](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/add-custom-span-attributes/)或自定义节点代码中的 `metadata.tracing` 设置的自定义属性。                                                                      |
 
-Node spans also carry `n8n.project.id` from n8n 2.42.0, and `n8n.execution.id`, `n8n.workflow.id`, `n8n.workflow.name`, and `n8n.project.name` from n8n 2.44.0, with the same values as their workflow span. To find every span of one execution in Jaeger, search for the tag `n8n.execution.id=<execution-id>`.
+节点 span 自 n8n 2.42.0 起还会携带 `n8n.project.id`，自 n8n 2.44.0 起还会携带 `n8n.execution.id`、`n8n.workflow.id`、`n8n.workflow.name` 和 `n8n.project.name`，取值与所属工作流 span 相同。要在 Jaeger 中找到某次执行的全部 span，可按标签 `n8n.execution.id=<execution-id>` 搜索。
 
-When a node fails, n8n records an `exception` event on the span with the standard OpenTelemetry exception attributes (`exception.type`, `exception.message`, `exception.stacktrace`).
+节点失败时，n8n 会在该 span 上记录一个 `exception` 事件，带有标准 OpenTelemetry 异常属性（`exception.type`、`exception.message`、`exception.stacktrace`）。
 
-## Agent run span (`<agent name>.generate` or `<agent name>.stream`) <a id="agent-run-span"></a>
+## 智能体运行 span（`<agent name>.generate` 或 `<agent name>.stream`） <a id="agent-run-span"></a>
 
-| Attribute                | Description                                                                                                  |
+| 属性                     | 说明                                                                                                         |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------ |
-| `gen_ai.operation.name`  | Always `invoke_agent`.                                                                                       |
-| `gen_ai.agent.name`      | Agent name.                                                                                                  |
-| `gen_ai.request.model`   | Model ID, as `<provider>/<model name>`, when known.                                                          |
-| `gen_ai.conversation.id` | Thread ID.                                                                                                   |
-| `gen_ai.prompt`          | Serialized prompt, tool count, and tool catalog. Omitted when `N8N_AGENTS_TRACING_RECORD_INPUTS` is `false`. |
-| `agent_id`               | Agent ID.                                                                                                    |
-| `project_id`             | Project ID.                                                                                                  |
-| `thread_id`              | Thread ID.                                                                                                   |
-| `source`                 | Where the run started (for example, `workflow`, or a chat integration name).                                 |
-| `user_id`                | User ID, when known.                                                                                         |
-| `model_id`               | Model ID, as `<provider>/<model name>`, when known.                                                          |
-| `execution_id`           | Execution ID, for workflow-triggered runs.                                                                   |
-| `workflow_id`            | Workflow ID, for workflow-triggered runs.                                                                    |
-| `node_id`                | Node ID, for workflow-triggered runs.                                                                        |
+| `gen_ai.operation.name`  | 始终为 `invoke_agent`。                                                                                      |
+| `gen_ai.agent.name`      | 智能体名称。                                                                                                 |
+| `gen_ai.request.model`   | 模型 ID，已知时为 `<provider>/<model name>`。                                                                |
+| `gen_ai.conversation.id` | 线程 ID。                                                                                                    |
+| `gen_ai.prompt`          | 序列化后的提示词、工具数量和工具目录。`N8N_AGENTS_TRACING_RECORD_INPUTS` 为 `false` 时省略。                  |
+| `agent_id`               | 智能体 ID。                                                                                                  |
+| `project_id`             | 项目 ID。                                                                                                    |
+| `thread_id`              | 线程 ID。                                                                                                    |
+| `source`                 | 运行的启动来源（例如 `workflow` 或某个聊天集成的名称）。                                                     |
+| `user_id`                | 用户 ID，已知时提供。                                                                                        |
+| `model_id`               | 模型 ID，已知时为 `<provider>/<model name>`。                                                                |
+| `execution_id`           | 执行 ID，针对由工作流触发的运行。                                                                            |
+| `workflow_id`            | 工作流 ID，针对由工作流触发的运行。                                                                          |
+| `node_id`                | 节点 ID，针对由工作流触发的运行。                                                                            |
 
-## Tool call span (`execute_tool <tool name>`) <a id="tool-call-span"></a>
+## 工具调用 span（`execute_tool <tool name>`） <a id="tool-call-span"></a>
 
-| Attribute                    | Description                                                                      |
+| 属性                         | 说明                                                                             |
 | ---------------------------- | -------------------------------------------------------------------------------- |
-| `gen_ai.operation.name`      | Always `execute_tool`.                                                           |
-| `gen_ai.tool.name`           | Tool name.                                                                       |
-| `gen_ai.tool.call.id`        | Tool call ID.                                                                    |
-| `gen_ai.agent.name`          | Agent name.                                                                      |
-| `gen_ai.tool.call.arguments` | Tool call arguments. Omitted when `N8N_AGENTS_TRACING_RECORD_INPUTS` is `false`. |
-| `gen_ai.tool.call.result`    | Tool call result. Omitted when `N8N_AGENTS_TRACING_RECORD_OUTPUTS` is `false`.   |
+| `gen_ai.operation.name`      | 始终为 `execute_tool`。                                                          |
+| `gen_ai.tool.name`           | 工具名称。                                                                       |
+| `gen_ai.tool.call.id`        | 工具调用 ID。                                                                    |
+| `gen_ai.agent.name`          | 智能体名称。                                                                     |
+| `gen_ai.tool.call.arguments` | 工具调用参数。`N8N_AGENTS_TRACING_RECORD_INPUTS` 为 `false` 时省略。             |
+| `gen_ai.tool.call.result`    | 工具调用结果。`N8N_AGENTS_TRACING_RECORD_OUTPUTS` 为 `false` 时省略。            |
 
-## Expression span
+## 表达式 span
 
-Each `expression.evaluate` span carries these attributes:
+每个 `expression.evaluate` span 携带以下属性：
 
-| Attribute                     | Description                                       |
+| 属性                          | 说明                                              |
 | ----------------------------- | ------------------------------------------------- |
-| `expression.engine`           | The backend expression engine, `vm` or `quickjs`. |
-| `expression.duration_seconds` | How long the evaluation took.                     |
-| `expression.outcome`          | `healthy`, `slow`, or `error`.                    |
-| `expression.error.type`       | The error type, when the evaluation failed.       |
+| `expression.engine`           | 后端表达式引擎，`vm` 或 `quickjs`。               |
+| `expression.duration_seconds` | 求值耗时。                                        |
+| `expression.outcome`          | `healthy`、`slow` 或 `error`。                    |
+| `expression.error.type`       | 错误类型，求值失败时提供。                        |
 
-To turn on expression spans, refer to [Trace expression evaluations](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/choose-which-spans-n8n-exports/#trace-expression-evaluations).
+要开启表达式 span，请参阅[追踪表达式求值](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/choose-which-spans-n8n-exports/#追踪表达式求值)。
 
-## Crashed executions
+## 崩溃的执行
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Spans for crashed executions are available from n8n 2.42.0.
+崩溃执行的 span 自 n8n 2.42.0 起可用。
 :::
 
-An execution is `crashed` when the n8n instance running it stopped without recording a result, for example after an out-of-memory kill or a container eviction. n8n marks the execution `crashed` later, once it notices the execution can't finish. Before n8n 2.42.0, these executions produced no span, so the error rate in your trace backend missed every platform failure. From n8n 2.42.0, a crashed execution produces one `workflow.execute` span.
+当运行它的 n8n 实例在未记录结果的情况下停止（例如内存耗尽被杀或容器被驱逐）时，该执行被标记为 `crashed`。n8n 会在之后察觉到执行无法完成时才把它标记为 `crashed`。在 n8n 2.42.0 之前，这类执行不产生任何 span，因此追踪后端中的错误率完全漏掉了平台故障。从 n8n 2.42.0 起，崩溃执行会产生一个 `workflow.execute` span。
 
-### Receive crashed spans
+### 接收崩溃 span
 
-The instance that notices the crash emits the span, not the instance that ran the execution. In [queue mode](/deploy/host-n8n/configure-n8n/scaling/enable-queue-mode/), that's the main instance, so enable OpenTelemetry on the main instance, not only on the workers. In regular mode, the single main instance runs and checks its own executions, so the normal setup covers it.
+发出该 span 的是察觉到崩溃的实例，而不是运行该执行的实例。在[队列模式](/deploy/host-n8n/configure-n8n/scaling/enable-queue-mode/)下，这是主实例，所以要在主实例上启用 OpenTelemetry，而不是只在 worker 上。在常规模式下，唯一的 main 实例既运行也检查自己的执行，正常配置即可覆盖。
 
-### Read a crashed span
+### 解读崩溃 span
 
-A crashed span carries the usual [workflow span attributes](#workflow-span-workflowexecute) plus:
+崩溃 span 带有常规的[工作流 span 属性](#workflow-span-workflowexecute)，外加：
 
-| Attribute                      | Value                                                                                                                              |
+| 属性                           | 值                                                                                                                                  |
 | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
 | `n8n.execution.status`         | `crashed`                                                                                                                          |
 | `n8n.execution.error_type`     | `WorkflowCrashedError`                                                                                                             |
-| `n8n.execution.crash.detector` | Which check found the crash. See [How n8n detects a crash](#how-n8n-detects-a-crash).                                              |
-| `n8n.execution.reconstructed`  | `false` when n8n ended the original span, `true` when it rebuilt one. See [Tracked and rebuilt spans](#tracked-and-rebuilt-spans). |
+| `n8n.execution.crash.detector` | 发现崩溃的检查项。参见 [n8n 如何检测崩溃](#n8n-如何检测崩溃)。                                                                     |
+| `n8n.execution.reconstructed`  | n8n 结束原始 span 时为 `false`，重建一个时为 `true`。参见[已记录与重建的 span](#已记录与重建的-span)。                             |
 
-The span has status error and an `exception` event.
+该 span 状态为 error，并带有一个 `exception` 事件。
 
-### How n8n detects a crash
+### n8n 如何检测崩溃
 
-| Detector                | Meaning                                                                          |
+| 探测器                  | 含义                                                                             |
 | ----------------------- | -------------------------------------------------------------------------------- |
-| `stall`                 | Queue mode. The worker stopped renewing its job lock.                            |
-| `queue-recovery`        | Queue mode. A periodic check found a running execution with no job in the queue. |
-| `startup-recovery`      | n8n restarted and found an execution still marked as running.                    |
-| `start-failure`         | The execution couldn't start.                                                    |
-| `workflow-deactivation` | Someone unpublished the workflow while it had executions in progress.            |
+| `stall`                 | 队列模式。worker 停止续期它的任务锁。                                            |
+| `queue-recovery`        | 队列模式。周期性检查发现一个正在运行、但队列中没有对应任务的执行。               |
+| `startup-recovery`      | n8n 重启后发现一个仍标记为运行中的执行。                                         |
+| `start-failure`         | 执行无法启动。                                                                   |
+| `workflow-deactivation` | 有人在执行进行中时取消了该工作流的发布。                                         |
 
-### Tracked and rebuilt spans
+### 已记录与重建的 span
 
-The instance that starts an execution opens its `workflow.execute` span. If the same instance detects the crash, it ends that span in place with `n8n.execution.reconstructed=false`. The span keeps every attribute set at start. Node spans still open on that instance end with `n8n.node.termination_reason=workflow_crashed`.
+启动执行的实例会打开它的 `workflow.execute` span。如果同一实例检测到崩溃，它会就地结束该 span 并置 `n8n.execution.reconstructed=false`。该 span 保留启动时设置的所有属性。该实例上仍处于打开状态的节点 span 会以 `n8n.node.termination_reason=workflow_crashed` 结束。
 
-If a different instance detects the crash, for example after the main instance restarted, no open span exists. n8n rebuilds a `workflow.execute` span in the same trace from the trace context stored on the execution, with `n8n.execution.reconstructed=true`. A rebuilt span carries the workflow ID, workflow name, workflow version ID, project ID, project and workflow [custom span attributes](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/add-custom-span-attributes/), execution ID, execution mode, `n8n.execution.is_retry`, and `n8n.execution.retry_of`. It lacks:
+如果由另一个实例检测到崩溃（例如主实例重启之后），则不存在打开的 span。n8n 会从执行上存储的追踪上下文出发，在同一条追踪中重建一个 `workflow.execute` span，并置 `n8n.execution.reconstructed=true`。重建的 span 携带工作流 ID、工作流名称、工作流版本 ID、项目 ID、项目和[工作流自定义 span 属性](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/add-custom-span-attributes/)、执行 ID、执行模式、`n8n.execution.is_retry` 和 `n8n.execution.retry_of`。它缺少：
 
-* `n8n.workflow.node_count`.
-* Node spans of its own. Node spans exported before the crash stay in the trace. The node that was running when the instance died has no span.
-* A span link to the previous span, when the execution had resumed from a wait.
+* `n8n.workflow.node_count`。
+* 它自己的节点 span。崩溃前已导出的节点 span 仍留在追踪中。实例死掉时正在运行的节点没有 span。
+* 指向前一个 span 的 span link（当执行曾从等待中恢复时）。
 
-Its workflow custom attributes come from the workflow's current settings, not the version that ran.
+它的工作流自定义属性来自该工作流当前的设置，而不是运行时的那个版本。
 
-### Crashed execution caveats
+### 崩溃执行的注意事项
 
-* **Duration is detection lag, not run time.** A crashed span ends when n8n detected the crash, not when the instance died. That's one to two minutes for `stall`, the next periodic check for `queue-recovery`, and the next restart for `startup-recovery`. Exclude spans with `n8n.execution.status=crashed` from latency metrics. Count them in error-rate metrics only.
-* **Rebuilt spans show a missing parent.** The stored trace context is the original span's ID, and OpenTelemetry can't reuse a span ID. The rebuilt span is a child of the span that never ended, so Jaeger and similar backends flag a missing parent. Expect the warning.
-* **Stalled queue jobs changed status.** Before n8n 2.42.0, a job whose worker died ended as `error`. From n8n 2.42.0 it ends as `crashed` with detector `stall`. Alerts that match only `n8n.execution.status=error` miss these.
+* **时长反映的是检测滞后，不是运行时间**。 崩溃 span 在 n8n 检测到崩溃时结束，而不是实例死掉时。对 `stall` 来说是 1 到 2 分钟，对 `queue-recovery` 是下一次周期性检查，对 `startup-recovery` 是下一次重启。请把 `n8n.execution.status=crashed` 的 span 从延迟指标中排除，只计入错误率指标。
+* **重建的 span 显示缺少父 span**。 存储的追踪上下文是原始 span 的 ID，而 OpenTelemetry 无法复用 span ID。重建的 span 是那个从未结束的 span 的子级，因此 Jaeger 等后端会标记缺少父 span。出现该警告属预期行为。
+* **卡住的队列任务状态发生了变化**。 在 n8n 2.42.0 之前，worker 死掉的任务以 `error` 结束；从 n8n 2.42.0 起，它以 `crashed` 结束，探测器为 `stall`。只匹配 `n8n.execution.status=error` 的告警会漏掉这些。
 
-## Related resources
+## 相关资源
 
-* [Trace executions with OpenTelemetry](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/)
-* [Set up OpenTelemetry tracing](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/set-up-tracing/)
-* [Choose which spans n8n exports](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/choose-which-spans-n8n-exports/)
-* [Propagate trace context](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/propagate-trace-context/)
-* [Add custom span attributes](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/add-custom-span-attributes/)
-* [Troubleshoot OpenTelemetry tracing](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/troubleshoot-tracing/)
+* [用 OpenTelemetry 追踪执行](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/)
+* [设置 OpenTelemetry 追踪](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/set-up-tracing/)
+* [选择 n8n 导出哪些 span](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/choose-which-spans-n8n-exports/)
+* [传播追踪上下文](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/propagate-trace-context/)
+* [添加自定义 span 属性](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/add-custom-span-attributes/)
+* [OpenTelemetry 追踪故障排查](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/troubleshoot-tracing/)
 

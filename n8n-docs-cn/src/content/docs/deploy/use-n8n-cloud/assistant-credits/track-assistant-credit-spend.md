@@ -1,60 +1,59 @@
 ---
-title: "Track Assistant credit spend"
-description: "Monitor your Assistant credit balance, spend, top users, and top-up history in the n8n Cloud console and the n8n Assistant panel."
+title: "追踪 Assistant 额度消耗"
+description: "在 n8n Cloud 控制台和 n8n Assistant 面板中监控你的 Assistant 额度余额、消耗、消耗最多的用户和充值历史。"
 ---
 
 
-Monitor your Assistant credit balance, spend, top users, and top-up history in the n8n Cloud console and the n8n Assistant panel.
+在 n8n Cloud 控制台和 n8n Assistant 面板中监控你的 Assistant 额度余额、消耗、消耗最多的用户和充值历史。
 
-The **Assistant credits** page in the n8n Cloud console shows your [Assistant credit](/deploy/use-n8n-cloud/assistant-credits/) balance, spend over time, top users, and top-up history. To open it, go to the [Cloud console](/deploy/use-n8n-cloud/use-the-cloud-console/) and select **Assistant credits** in the sidebar. You can also select **Manage** next to your Assistant balance on the **Overview** page.
+n8n Cloud 控制台的 **Assistant 额度**页面显示你的 [Assistant 额度](/deploy/use-n8n-cloud/assistant-credits/)余额、随时间的消耗、消耗最多的用户和充值历史。打开方式：进入 [Cloud 控制台](/deploy/use-n8n-cloud/use-the-cloud-console/)，在侧边栏选择 **Assistant 额度**；也可以在 **概览**（Overview）页面中，选择 Assistant 余额旁边的 **管理**（Manage）。
 
-You can also check your balance in the editor, from the n8n Assistant panel.
+你也可以在编辑器中通过 n8n Assistant 面板查看余额。
 
-## Balance
+## 余额
 
-The balance card shows how many credits you have available, split into two parts:
+余额卡片显示你可用的额度数量，分为两部分：
 
-* **Included**: how many of this month's included credits remain, and the date they reset.
-* **Extra credits**: how many purchased extra credits remain. Extra credits carry over from month to month until they expire.
+* **包含额度**：本月包含额度还剩多少，以及重置日期。
+* **额外额度**：购买的额外额度还剩多少。额外额度可逐月结转，直到过期。
 
-During a free trial, the card shows how much of your trial allowance remains.
+免费试用期间，卡片显示试用额度还剩多少。
 
-A status label shows which credits n8n Assistant is using right now:
+状态标签显示 n8n Assistant 当前正在使用哪种额度：
 
-* **Within included**: n8n Assistant is using your included credits.
-* **Using extra credits**: your included credits have run out, and n8n Assistant is using extra credits.
-* **Paused — no extra credits**: you've used up both, and n8n Assistant stays paused until you top up or your included credits reset.
+* **在包含额度内**（Within included）：n8n Assistant 正在使用你的包含额度。
+* **正在使用额外额度**（Using extra credits）：你的包含额度已用完，n8n Assistant 正在使用额外额度。
+* **已暂停——无额外额度**（Paused — no extra credits）：两种额度都已用完，n8n Assistant 会保持暂停，直到你充值或包含额度重置。
 
-If you're the instance owner on a paid plan, you can top up from here. Refer to [Top up Assistant credits](/deploy/use-n8n-cloud/assistant-credits/top-up-assistant-credits/) for details.
+如果你是付费套餐上的实例所有者，可以直接在这里充值。详情参阅[充值 Assistant 额度](/deploy/use-n8n-cloud/assistant-credits/top-up-assistant-credits/)。
 
-## Spend
+## 消耗
 
-The spend chart shows how many credits your instance used over the last 24 hours, 7 days, or 30 days. It splits usage into included credits and extra credits, so you can see how often you go past your monthly allowance.
+消耗图表显示你的实例在过去 24 小时、7 天或 30 天使用的额度数量，并把用量拆分为包含额度和额外额度两部分，让你看出自己超出每月额度的频率。
 
-If you use extra credits every month, compare the cost of topping up with the allowance on a higher plan. Refer to [n8n plans and pricing](https://n8n.io/pricing/).
+如果你每月都要使用额外额度，可以对比一下充值费用与升级到更高套餐获得的额度。请参阅 [n8n 套餐与定价](https://n8n.io/pricing/)。
 
-## Top users
+## 消耗最多的用户
 
-Everyone on your instance shares one Assistant credit balance. The top users card shows which users use the most credits, as a percentage of total usage, and groups everyone else under **Other users**.
+实例上的所有人共享同一份 Assistant 额度余额。消耗最多的用户卡片按占总用量的百分比显示哪些用户使用额度最多，其余用户则归入 **其他用户**（Other users）。
 
-## Top-up history
+## 充值历史
 
-The top-up history lists the extra credits added to your balance, from both manual top-ups and auto top-ups. Each entry shows the amount, the date, and when those credits expire.
+充值历史列出所有计入你余额的额外额度，包括手动充值和自动充值。每条记录显示金额、日期以及这些额度的过期时间。
 
-## Check your balance in the editor
+## 在编辑器中查看余额
 
-In the editor, open the credits menu in the n8n Assistant panel to see:
+在编辑器中，打开 n8n Assistant 面板的额度菜单，可以看到：
 
-* How many credits your instance has left. This number includes both included and extra credits.
-* How many credits the current conversation has used so far.
+* 实例剩余的额度数量，包含额度和额外额度都计入其中。
+* 当前对话到目前为止消耗的额度数量。
 
-When your balance drops to 10% or less, a banner above the chat input warns you that you're running low. You can dismiss the banner. It appears again the next time your balance crosses the threshold.
+当余额降到 10% 或更低时，聊天输入框上方的横幅会提醒你额度即将用尽。你可以关闭这个横幅，下次余额再次越过该阈值时会重新出现。
 
-When your balance runs out, n8n Assistant shows **You've run out of AI credits**, and you can't send new messages. Refer to [When your Assistant credits run out](/deploy/use-n8n-cloud/assistant-credits/#when-your-assistant-credits-run-out) for how to get more.
+余额用完时，n8n Assistant 会显示 **你已用完 AI 额度**（You've run out of AI credits），并且你无法再发送新消息。如何获取更多额度请参阅[Assistant 额度用尽时](/deploy/use-n8n-cloud/assistant-credits/#assistant-额度用尽时)。
 
-## Related resources
+## 相关资源
 
-* [Assistant credits](/deploy/use-n8n-cloud/assistant-credits/)
-* [Top up Assistant credits](/deploy/use-n8n-cloud/assistant-credits/top-up-assistant-credits/)
-* [Track Gateway credit spend](/deploy/use-n8n-cloud/gateway-credits/track-gateway-credit-spend/)
-
+* [Assistant 额度](/deploy/use-n8n-cloud/assistant-credits/)
+* [充值 Assistant 额度](/deploy/use-n8n-cloud/assistant-credits/top-up-assistant-credits/)
+* [追踪网关额度消耗](/deploy/use-n8n-cloud/gateway-credits/track-gateway-credit-spend/)

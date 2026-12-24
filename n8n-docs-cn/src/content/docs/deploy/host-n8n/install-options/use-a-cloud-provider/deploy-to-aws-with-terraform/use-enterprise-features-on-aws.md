@@ -1,22 +1,22 @@
 ---
-title: "Configure Enterprise features on AWS"
-description: "Configure execution data in S3, Prometheus metrics, OpenTelemetry tracing, log streaming, and external secrets in the terraform-aws-n8n module."
+title: "在 AWS 上配置企业版功能"
+description: "在 terraform-aws-n8n 模块中配置 S3 执行数据、Prometheus 指标、OpenTelemetry 追踪、日志流和外部密钥。"
 ---
 
 
-Configure execution data in S3, Prometheus metrics, OpenTelemetry tracing, log streaming, and external secrets in the terraform-aws-n8n module.
+在 terraform-aws-n8n 模块中配置 S3 执行数据、Prometheus 指标、OpenTelemetry 追踪、日志流和外部密钥。
 
-The [terraform-aws-n8n](https://github.com/n8n-io/terraform-aws-n8n) module provides Terraform inputs that wire up several of n8n's Enterprise features for the AWS deployment. This page covers each feature's module-specific setup. For what each feature does and how to use it, see the linked n8n feature pages.
+[terraform-aws-n8n](https://github.com/n8n-io/terraform-aws-n8n) 模块提供了一组 Terraform 输入，可为 AWS 部署接入 n8n 的多项企业版功能。本页介绍每项功能对应的模块专属设置。关于各功能的作用与用法，请参阅链接到的 n8n 功能页面。
 
-## Execution data in S3
+## S3 中的执行数据
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Storing execution data in S3 requires n8n 2.27.0 or later, and an Enterprise license with the `feat:executionDataS3` entitlement.
+将执行数据存入 S3 需要 n8n 2.27.0 或更高版本，以及带有 `feat:executionDataS3` 权限项的企业版许可证。
 :::
 
-The module always stores n8n's binary data in S3. From n8n 2.27.0, you can offload execution data to the same bucket instead of PostgreSQL, which relieves database write pressure at scale:
+模块始终把 n8n 的二进制数据存放在 S3 中。从 n8n 2.27.0 起，你可以把执行数据也卸载到同一个存储桶，而不再写进 PostgreSQL，从而在大规模场景下减轻数据库写入压力：
 
 ```hcl
 module "n8n" {
@@ -27,31 +27,31 @@ module "n8n" {
 }
 ```
 
-Only new executions move to S3: there's no backfill, and switching the mode back doesn't affect data already written under either mode. See [Use external storage](/deploy/host-n8n/configure-n8n/scaling/use-external-storage/) for how n8n uses external storage.
+只有新的执行会转入 S3：没有回填机制，而且把模式切回去也不影响之前在任一模式下已写入的数据。关于 n8n 如何使用外部存储，请参阅[使用外部存储](/deploy/host-n8n/configure-n8n/scaling/use-external-storage/)。
 
 :::caution
-**S3 execution data has no automatic backup**
+**S3 中的执行数据没有自动备份**
 
-Unlike PostgreSQL, the module doesn't version or back up the S3 bucket. If execution history matters to you, add S3 versioning or a replication rule to the bucket (the `s3_bucket_name` output) yourself.
+与 PostgreSQL 不同，模块不会对 S3 存储桶做版本管理或备份。如果执行历史对你很重要，请自行给存储桶（`s3_bucket_name` 输出值）加上 S3 版本控制或复制规则。
 :::
 
-If you add a lifecycle rule, scope it to binary data objects only. n8n prunes execution data in S3 itself using its execution-pruning settings; don't add a lifecycle rule for it, because that can delete data n8n still references.
+如果你要添加生命周期规则，请只把它限定在二进制数据对象上。n8n 会依据自己的执行数据清理设置自行删除 S3 中的执行数据，不要为它再添加生命周期规则，否则可能删掉 n8n 仍在引用的数据。
 
-## Prometheus metrics
+## Prometheus 指标
 
-Set `n8n_metrics_enabled = true` to expose n8n's built-in Prometheus endpoint at `/metrics` on port `5678`, the same port the chart already uses for the UI and API. See [Enable Prometheus metrics](/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/enable-prometheus-metrics/) for what n8n exposes. The module doesn't configure scraping: add scrape annotations to the `n8n-main` Service, or create a `ServiceMonitor` if you run the Prometheus Operator.
+设置 `n8n_metrics_enabled = true` 即可在端口 `5678` 的 `/metrics` 路径上暴露 n8n 内置的 Prometheus 端点——这也是图表（chart）已用于 UI 和 API 的同一端口。关于 n8n 暴露了哪些内容，请参阅[启用 Prometheus 指标](/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/enable-prometheus-metrics/)。模块不配置抓取（scraping）：请给 `n8n-main` Service 添加抓取注解，如果你运行 Prometheus Operator，也可以创建 `ServiceMonitor`。
 
-n8n's own `/metrics` endpoint doesn't report a usable Bull queue depth in a multi-main topology. Set `redis_exporter_enabled = true` to deploy a [redis\_exporter](https://github.com/oliver006/redis_exporter) alongside the release, which exposes queue depth as `redis_key_size{key="<prefix>:jobs:wait"}` and `redis_key_size{key="<prefix>:jobs:active"}` on port `9121`. This is the same queue depth KEDA scales workers on.
+在多主实例拓扑下，n8n 自身的 `/metrics` 端点无法报告可用的 Bull 队列深度。设置 `redis_exporter_enabled = true` 可以在发布之外额外部署一个 [redis\_exporter](https://github.com/oliver006/redis_exporter)，它在端口 `9121` 上以 `redis_key_size{key="<prefix>:jobs:wait"}` 和 `redis_key_size{key="<prefix>:jobs:active"}` 暴露队列深度。这正是 KEDA 用来扩缩 worker 的同一队列深度指标。
 
-## OpenTelemetry tracing
+## OpenTelemetry 追踪
 
 :::note
-**Preview status**
+**预览状态**
 
-OpenTelemetry tracing in n8n may change and isn't recommended for production use.
+n8n 的 OpenTelemetry 追踪功能可能变化，不建议用于生产环境。
 :::
 
-Set `n8n_otel_enabled = true` to turn on n8n's workflow and node tracing on every n8n container. Point `n8n_otel_exporter_otlp_endpoint` at your OpenTelemetry collector's base URL (n8n appends `/v1/traces` itself):
+设置 `n8n_otel_enabled = true` 可在每个 n8n 容器上开启工作流与节点追踪。将 `n8n_otel_exporter_otlp_endpoint` 指向你的 OpenTelemetry collector 的基础 URL（n8n 会自行追加 `/v1/traces`）：
 
 ```hcl
 module "n8n" {
@@ -62,17 +62,17 @@ module "n8n" {
 }
 ```
 
-The module doesn't deploy a collector. Deploy one separately, for example with the upstream `open-telemetry/opentelemetry-collector` Helm chart. See [Trace executions with OpenTelemetry](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/) for the available tuning variables and what n8n traces.
+模块不会部署 collector。请单独部署一个，例如使用上游的 `open-telemetry/opentelemetry-collector` Helm chart。关于可用的调优变量以及 n8n 会追踪哪些内容，请参阅[用 OpenTelemetry 追踪执行](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/)。
 
-## Log streaming
+## 日志流
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Log streaming requires n8n 2.19.0 or later, and an Enterprise license.
+日志流需要 n8n 2.19.0 或更高版本，以及企业版许可证。
 :::
 
-Set `n8n_log_streaming_managed_by_env = true` to configure [log streaming](/administer/observe-and-log/stream-logs-to-external-systems/) destinations from Terraform instead of the UI:
+设置 `n8n_log_streaming_managed_by_env = true` 可以改用 Terraform 而不是 UI 来配置[日志流](/administer/observe-and-log/stream-logs-to-external-systems/)目的地：
 
 ```hcl
 module "n8n" {
@@ -92,13 +92,13 @@ module "n8n" {
 }
 ```
 
-n8n reapplies these destinations on every startup, and the Log Streaming settings in the UI become read-only. Setting `n8n_log_streaming_managed_by_env` back to `false` keeps the last applied destinations but restores UI access.
+n8n 会在每次启动时重新应用这些目的地，并且 UI 中的日志流设置会变为只读。把 `n8n_log_streaming_managed_by_env` 改回 `false` 会保留最后应用的目的地，但恢复 UI 的可操作性。
 
-## External secrets
+## 外部密钥
 
-n8n's [External Secrets](/administer/manage-credentials/use-external-secret-stores/) feature resolves workflow credential values from an external vault at runtime. It requires an Enterprise license with the `feat:externalSecrets` entitlement, and is on by default (`n8n_external_secrets_enabled = true`); set it to `false` to disable it even on a license that includes it.
+n8n 的[外部密钥（External Secrets）](/administer/manage-credentials/use-external-secret-stores/)功能会在运行时从外部 vault 解析工作流凭据的取值。它需要带有 `feat:externalSecrets` 权限项的企业版许可证，并且默认开启（`n8n_external_secrets_enabled = true`）；即使许可证包含该功能，也可以把它设为 `false` 来禁用。
 
-Connecting a vault provider is a manual step in the n8n UI (**Instance settings** > **External secrets**) in every case. Terraform can't create that connection. What the module can do is grant the n8n pod's Pod Identity role read access to specific AWS Secrets Manager secrets, so you can choose automatic credential detection in the UI instead of pasting static IAM user keys:
+无论哪种情况，连接 vault 提供方都是 n8n UI 中的手动步骤（**实例设置** > **外部密钥**）。Terraform 无法替你建立这个连接。模块能做的，是授予 n8n pod 的 Pod Identity 角色读取指定 AWS Secrets Manager 密钥的权限，这样你就可以在 UI 中选择自动凭据检测，而不必粘贴静态的 IAM 用户密钥：
 
 ```hcl
 module "n8n" {
@@ -109,11 +109,11 @@ module "n8n" {
 }
 ```
 
-`n8n_external_secrets_aws_secret_names` is required and doesn't accept a wildcard: list every secret name explicitly, since n8n's AWS Secrets Manager integration otherwise has no other way to restrict which secrets it can read.
+`n8n_external_secrets_aws_secret_names` 为必填项且不接受通配符：请逐个显式列出每个密钥名称，因为 n8n 的 AWS Secrets Manager 集成没有其他方式来限定可读取的密钥范围。
 
-## Credential overwrites
+## 凭据覆盖
 
-[Credential overwrites](/administer/manage-credentials/credential-overwrites/) let you preconfigure shared credential fields and hide them from users. Supply the JSON payload through a Kubernetes Secret you manage yourself, and reference it with `n8n_credentials_overwrite_secret_ref`:
+[凭据覆盖（credential overwrites）](/administer/manage-credentials/credential-overwrites/)让你预先配置共享的凭据字段并对用户隐藏。请通过一个你自己管理的 Kubernetes Secret 提供 JSON 载荷，并用 `n8n_credentials_overwrite_secret_ref` 引用它：
 
 ```hcl
 module "n8n" {
@@ -125,14 +125,14 @@ module "n8n" {
 }
 ```
 
-n8n reads this file once, at startup. After rotating the Secret's contents, restart the main, worker, and webhook processor deployments to pick up the change.
+n8n 只会在启动时读取一次这个文件。轮换 Secret 内容后，需要重启 main、worker 和 webhook processor 这几个 deployment 才能生效。
 
-## Related resources
+## 相关资源
 
-* [Deploy to AWS with Terraform](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-aws-with-terraform/)
-* [Deploy your first n8n instance on AWS](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-aws-with-terraform/deploy-your-first-instance/)
-* [Scale and run at high availability on AWS](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-aws-with-terraform/scale-and-run-at-high-availability/)
-* [Customize the AWS infrastructure](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-aws-with-terraform/customize-the-infrastructure/)
-* [Maintain and tear down the AWS deployment](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-aws-with-terraform/maintain-and-tear-down/)
-* [Use external storage](/deploy/host-n8n/configure-n8n/scaling/use-external-storage/)
+* [用 Terraform 部署到 AWS](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-aws-with-terraform/)
+* [在 AWS 上部署你的第一个 n8n 实例](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-aws-with-terraform/deploy-your-first-instance/)
+* [在 AWS 上扩容并以高可用方式运行](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-aws-with-terraform/scale-and-run-at-high-availability/)
+* [自定义 AWS 基础设施](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-aws-with-terraform/customize-the-infrastructure/)
+* [维护并销毁 AWS 部署](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-aws-with-terraform/maintain-and-tear-down/)
+* [使用外部存储](/deploy/host-n8n/configure-n8n/scaling/use-external-storage/)
 

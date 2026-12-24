@@ -1,70 +1,69 @@
 ---
-title: "Update your version"
-description: "How to update your n8n version on Cloud."
+title: "更新你的版本"
+description: "如何在 Cloud 上更新 n8n 版本。"
 ---
 
 
-How to update your n8n version on Cloud.
+如何在 Cloud 上更新 n8n 版本。
 
-n8n recommends keeping your Cloud version up to date. In the **Updates** section of **Instance settings** in the n8n Cloud console, you choose which n8n version your instance runs, and control when and how automatic updates happen. Check the [Release notes](/changelog/readme/) to learn about changes in each version.
+n8n 建议你让 Cloud 版本保持最新。在 n8n Cloud 控制台的 **实例设置**（Instance settings）中的 **更新**（Updates）部分，你可以选择实例运行的 n8n 版本，并控制自动更新的时机和方式。各版本的变更内容请查看[发布说明](/changelog/readme/)。
 
 :::note
-Only instance owners can change these settings. Contact your instance owner if you don't have permission to update n8n Cloud.
+只有实例所有者可以更改这些设置。如果你没有更新 n8n Cloud 的权限，请联系你的实例所有者。
 :::
 
-To open the settings:
+打开设置的步骤：
 
-1. Open the [Cloud console](/deploy/use-n8n-cloud/use-the-cloud-console/).
-2. In the sidebar, select **Instance settings**. The **Updates** section is at the top of the page.
+1. 打开 [Cloud 控制台](/deploy/use-n8n-cloud/use-the-cloud-console/)。
+2. 在侧边栏选择 **实例设置**（Instance settings）**。更新**（Updates）部分位于页面顶部。
 
-When you change a setting, a bar appears at the bottom of the page with the number of unsaved changes:
+更改设置后，页面底部会出现一个栏，显示未保存变更的数量：
 
-* If you changed the n8n version, select **Save and restart**. Your instance restarts and is unavailable for one to two minutes.
-* If you only changed the release track, update cadence, or maintenance window, select **Save**. These settings apply without a restart.
+* 如果你更改了 n8n 版本，请选择 **保存并重启**（Save and restart）。实例会重启，期间有一到两分钟不可用。
+* 如果你只更改了发布通道、更新节奏或维护窗口，请选择 **保存**（Save）。这些设置无需重启即可生效。
 
-Select **Discard all** to undo your unsaved changes.
+选择 **全部放弃**（Discard all）可撤销未保存的变更。
 
-## n8n version
+## n8n 版本
 
-The **n8n version** dropdown sets the version your instance runs. To compare versions before you change, select **Open changelog**.
+**n8n 版本**（n8n version）下拉框设定实例运行的版本。更改前想对比各版本，请选择 **打开变更日志**（Open changelog）。
 
-To change the version:
+更改版本的步骤：
 
-1. Choose a version from the **n8n version** dropdown.
-2. Select **Save and restart**.
-3. If the new version is a major version or runs a database migration, n8n asks you to confirm. Read the warning, then select **Update and restart**. You can't roll back these updates to the previous version.
+1. 从 **n8n 版本**（n8n version）下拉框中选择一个版本。
+2. 选择 **保存并重启**（Save and restart）。
+3. 如果新版本是大版本，或需要执行数据库迁移，n8n 会要求你确认。阅读警告后选择 **更新并重启**（Update and restart）。这类更新无法回退到之前的版本。
 
-## Release track
+## 发布通道
 
-The release track sets which n8n release stream your instance follows. n8n tests both tracks. They differ in how soon new releases reach your instance, and how long each release has run in production before it does:
+发布通道（release track）决定你的实例跟随哪条 n8n 发布流。两条通道都经过 n8n 测试，区别在于新版本多快到达你的实例，以及每个版本在到达之前已在生产环境运行了多久：
 
-* **Beta**: new releases delivered as soon as they're ready. Choose Beta to try the latest features first.
-* **Stable**: a later, more proven patch of a release, cut after it's spent time on the Beta track. n8n recommends Stable for all mission-critical workloads.
+* **Beta**：新版本一就绪就推送。想第一时间试用最新功能就选 Beta。
+* **Stable**：同一版本更晚、经过更多验证的补丁，在 Beta 通道上运行一段时间后裁出。n8n 建议所有关键业务负载使用 Stable。
 
-You can switch between tracks at any time. For how n8n versions and feature availability relate to your release track, see [Understand feature availability](/administer/understand-feature-availability/#feature-availability-by-n8n-version).
+你可以随时在两条通道之间切换。n8n 版本和功能可用性如何随发布通道变化，请参阅[了解功能可用性](/administer/understand-feature-availability/#feature-availability-by-n8n-version)。
 
-## Update cadence
+## 更新节奏
 
-The update cadence sets how often n8n upgrades your instance to a newer build. n8n upgrades every instance at least every two weeks, so security fixes reach everyone, whichever cadence you choose:
+更新节奏（update cadence）决定 n8n 多久把你的实例升级到较新的构建。无论你选择哪种节奏，n8n 都会至少每两周升级一次所有实例，确保安全修复覆盖所有用户：
 
-* **Every 2 weeks**: n8n upgrades your instance about every two weeks. Recommended for most instances.
-* **Every new release**: upgrades to each new release as it ships, on average one release per day. Great for trying out new features.
+* **每 2 周**：n8n 大约每两周升级一次你的实例。适合大多数实例。
+* **每个新版本**：每个新版本发布即升级，平均每天一个版本。适合尝鲜新功能。
 
-## Maintenance window
+## 维护窗口
 
-The maintenance window sets when n8n can apply upgrades, so you can reduce disruption. Each upgrade takes one to two minutes of downtime. Times use your instance's time zone, shown in the setting's description.
+维护窗口（maintenance window）决定 n8n 可以在什么时间应用升级，帮你减少中断。每次升级需要一到两分钟的停机时间。时间使用实例所在时区，具体见该设置的说明。
 
-* **Anytime**: n8n applies upgrades as soon as they're available.
-* **Pick a window**: n8n only applies upgrades between the **Start time** and **End time** you set.
+* **任意时间**：升级一就绪 n8n 就应用。
+* **选择窗口**：n8n 只在你设置的 **开始时间**（Start time）和 **结束时间**（End time）之间应用升级。
 
-## Related resources
+## 相关资源
 
-* [Use n8n Cloud](/deploy/use-n8n-cloud/)
-* [Try free then choose a plan](/deploy/use-n8n-cloud/start-your-free-trial/)
-* [Use the Cloud console](/deploy/use-n8n-cloud/use-the-cloud-console/)
-* [Configure Cloud](/deploy/use-n8n-cloud/configure-cloud/)
-* [Gateway credits](/deploy/use-n8n-cloud/gateway-credits/)
-* [Assistant credits](/deploy/use-n8n-cloud/assistant-credits/)
-* [Understand concurrency](/deploy/use-n8n-cloud/understand-concurrency/)
-* [Download workflows](/deploy/use-n8n-cloud/download-workflows/)
-
+* [使用 n8n Cloud](/deploy/use-n8n-cloud/)
+* [先免费试用再选择套餐](/deploy/use-n8n-cloud/start-your-free-trial/)
+* [使用 Cloud 控制台](/deploy/use-n8n-cloud/use-the-cloud-console/)
+* [配置 Cloud](/deploy/use-n8n-cloud/configure-cloud/)
+* [网关额度](/deploy/use-n8n-cloud/gateway-credits/)
+* [Assistant 额度](/deploy/use-n8n-cloud/assistant-credits/)
+* [了解并发](/deploy/use-n8n-cloud/understand-concurrency/)
+* [下载工作流](/deploy/use-n8n-cloud/download-workflows/)
