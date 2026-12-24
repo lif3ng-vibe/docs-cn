@@ -1,23 +1,22 @@
 ---
-title: "Cluster nodes"
+title: "集群节点"
 ---
 
 
-Understand cluster nodes in n8n, and browse the cluster nodes library.
+了解 n8n 中的集群节点（cluster nodes），并浏览集群节点库。
 
-[Cluster nodes](/key-concept-glossary/#cluster-node-n8n) are node groups that work together to provide functionality in an n8n workflow. Instead of using a single node, you use a [root node](/key-concept-glossary/#root-node-n8n) and one or more [sub-nodes](/key-concept-glossary/#sub-node-n8n) that extend the functionality of the node.
+[集群节点](/key-concept-glossary/#cluster-node-n8n)是在 n8n 工作流中协同工作以提供某项功能的一组节点。你不是使用单个节点，而是使用一个[根节点](/key-concept-glossary/#root-node-n8n)和一个或多个[子节点](/key-concept-glossary/#sub-node-n8n)来扩展该节点的功能。
 
-![A workflow diagram with one root node connected to two sub-nodes](/img/2Rlcy5wbmc-root-sub-nodes.png)
+![一个工作流图：一个根节点连接到两个子节点](/img/2Rlcy5wbmc-root-sub-nodes.png)
 
-## Root nodes <a id="root-nodes"></a>
+## 根节点 <a id="root-nodes"></a>
 
-Each cluster starts with one [root node](#user-content-fn-1)[^1].
+每个集群都从一个[根节点](#user-content-fn-1)[^1]开始。
 
-## Sub-nodes <a id="sub-nodes"></a>
+## 子节点 <a id="sub-nodes"></a>
 
-Each root node can have one or more sub-nodes[^2] attached to it.
+每个根节点都可以挂载一个或多个子节点[^2]。
 
-[^1]: Each n8n cluster node contains a single root node that defines the main functionality of the cluster. One or more sub-nodes attach to the root node to extend its functionality.
+[^1]: 每个 n8n 集群节点都包含一个根节点，由它定义集群的主要功能。一个或多个子节点挂载到该根节点上，以扩展其功能。
 
-[^2]: n8n cluster nodes consist of one or more sub-nodes connected to a root node. Sub-nodes extend the functionality of the root node, providing access to specific services or resources or offering specific types of dedicated processing, like calculator functionality, for example.
-
+[^2]: n8n 集群节点由连接到根节点的一个或多个子节点组成。子节点扩展根节点的功能，提供对特定服务或资源的访问，或提供特定类型的专用处理，例如计算器功能。

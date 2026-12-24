@@ -1,27 +1,26 @@
 ---
-title: "Risks"
+title: "风险"
 ---
 
 
-Installing community nodes from npm means you are installing unverified code from a public source into your n8n instance. This has some risks.
+从 npm 安装社区节点意味着你在把来自公开来源的未验证代码安装进你的 n8n 实例。这存在一些风险。
 
-Risks include:
+风险包括：
 
-* System security: community nodes have full access to the machine that n8n runs on, and can do anything, including malicious actions.
-* Data security: any community node that you use has access to data in your workflows.
-* Breaking changes: node developers may introduce breaking changes in new versions of their nodes. A breaking change is an update that breaks previous functionality. Depending on the node versioning approach that a node developer chooses, upgrading to a version with a breaking change could cause all workflows using the node to break. Be careful when upgrading your nodes.
+* 系统安全：社区节点对运行 n8n 的机器拥有完全访问权限，可以做任何事，包括恶意操作。
+* 数据安全：你使用的任何社区节点都能访问你工作流中的数据。
+* 破坏性变更：节点开发者可能在新版本中引入破坏性变更。破坏性变更指会破坏既有功能的更新。视节点开发者选择的版本管理方式而定，升级到带破坏性变更的版本可能导致所有使用该节点的工作流出问题。升级节点时务必小心。
 
 :::note
-**n8n vets verified community nodes**
+**n8n 会审核验证社区节点**
 
-In addition to publicly available community nodes from npm, n8n inspects some nodes and makes them available as [verified community node inside the nodes panel](/integrations/community-nodes/installation-and-management/install-verified-community-nodes/). These nodes have to meet a set of data and system security requirements for approval.
+除了 npm 上公开可用的社区节点，n8n 还会对部分节点进行检查，让它们以[节点面板内验证社区节点](/integrations/community-nodes/installation-and-management/install-verified-community-nodes/)的形式提供。这些节点必须满足一套数据与系统安全要求才能获得批准。
 :::
 
-## Report bad community nodes <a id="report-bad-community-nodes"></a>
+## 举报有问题的社区节点 <a id="report-bad-community-nodes"></a>
 
-You can report bad community nodes to \[<security@n8n.io>]\(mailto: <security@n8n.io>)
+你可以把有问题的社区节点举报到 \[<security@n8n.io>]\(mailto: <security@n8n.io>)
 
-## Disable community nodes <a id="disable-community-nodes"></a>
+## 禁用社区节点 <a id="disable-community-nodes"></a>
 
-If you are self-hosting n8n, you can disable community nodes by setting `N8N_COMMUNITY_PACKAGES_ENABLED` to `false`. On n8n Cloud, the instance owner can turn off **Verified community nodes** in **Instance settings** in the [n8n Cloud console](/deploy/use-n8n-cloud/use-the-cloud-console/). See [troubleshooting](/integrations/community-nodes/troubleshooting/) for more information.
-
+如果你在自托管 n8n，可以把 `N8N_COMMUNITY_PACKAGES_ENABLED` 设为 `false` 来禁用社区节点。在 n8n Cloud 上，实例所有者可以在 [n8n Cloud 控制台](/deploy/use-n8n-cloud/use-the-cloud-console/)的 **Instance settings** 中关闭 **Verified community nodes**。更多信息参见[故障排查](/integrations/community-nodes/troubleshooting/)。

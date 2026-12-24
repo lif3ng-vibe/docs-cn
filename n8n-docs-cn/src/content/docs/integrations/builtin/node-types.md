@@ -1,52 +1,51 @@
 ---
-title: "Node types"
+title: "节点类型"
 ---
 
 
-Learn about n8n's core nodes, cluster nodes, credentials, and community nodes.
+了解 n8n 的核心节点、集群节点、凭据和社区节点。
 
-This section contains the node[^1] library: reference documentation for every built-in node in n8n, and their credentials.
+本节包含节点[^1]库：n8n 中每个内置节点及其凭据的参考文档。
 
-### Node operations: Triggers and Actions <a id="node-operations-triggers-and-actions"></a>
+### 节点操作：触发器与动作 <a id="node-operations-triggers-and-actions"></a>
 
-When you add a node to a workflow, n8n displays a list of available operations. An operation is something a node does, such as getting or sending data.
+把节点添加到工作流时，n8n 会显示可用操作列表。操作是节点所做的事情，例如获取或发送数据。
 
-There are two types of operation:
+操作有两种类型：
 
-* Triggers start a workflow in response to specific events or conditions in your services. When you select a Trigger, n8n adds a trigger node to your workflow, with the Trigger operation you chose pre-selected. When you search for a node in n8n, Trigger operations have a bolt icon <img src="/img/Z2VyLnBuZw-trigger.png" alt="Trigger icon" data-size="line">.
-* Actions are operations that represent specific tasks within a workflow, which you can use to manipulate data, perform operations on external systems, and trigger events in other systems as part of your workflows. When you select an Action, n8n adds a node to your workflow, with the Action operation you chose pre-selected.
+* 触发器（Trigger）在服务发生特定事件或满足特定条件时启动工作流。选择触发器后，n8n 会把一个触发器节点添加到你的工作流，并预选你选择的触发器操作。在 n8n 中搜索节点时，触发器操作带有闪电图标 <img src="/img/Z2VyLnBuZw-trigger.png" alt="Trigger icon" data-size="line">。
+* 动作（Action）是表示工作流中具体任务的操作，你可以用它来处理数据、对外部系统执行操作，以及在工作流中触发其他系统的事件。选择动作后，n8n 会把一个节点添加到你的工作流，并预选你选择的动作操作。
 
-## Core nodes <a id="core-nodes"></a>
+## 核心节点 <a id="core-nodes"></a>
 
-Core nodes can be actions or triggers[^2]. Whereas most nodes connect to a specific external service, core nodes provide functionality such as logic, scheduling, or generic API calls.
+核心节点可以是动作，也可以是触发器[^2]。大多数节点连接到特定的外部服务，而核心节点提供逻辑、定时或通用 API 调用等功能。
 
-## Cluster nodes <a id="cluster-nodes"></a>
+## 集群节点 <a id="cluster-nodes"></a>
 
-[Cluster nodes](/key-concept-glossary/#cluster-node-n8n) are node groups that work together to provide functionality in an n8n workflow. Instead of using a single node, you use a [root node](/key-concept-glossary/#root-node-n8n) and one or more [sub-nodes](/key-concept-glossary/#sub-node-n8n) that extend the functionality of the node.
+[集群节点](/key-concept-glossary/#cluster-node-n8n)是在 n8n 工作流中协同工作以提供某项功能的一组节点。你不是使用单个节点，而是使用一个[根节点](/key-concept-glossary/#root-node-n8n)和一个或多个[子节点](/key-concept-glossary/#sub-node-n8n)来扩展该节点的功能。
 
-![A workflow diagram with one root node connected to two sub-nodes](/img/2Rlcy5wbmc-root-sub-nodes.png)
+![一个工作流图：一个根节点连接到两个子节点](/img/2Rlcy5wbmc-root-sub-nodes.png)
 
-## Credentials <a id="credentials"></a>
+## 凭据 <a id="credentials"></a>
 
-External services need a way to identify and authenticate users. This data can range from an API key over an email/password combination to a long multi-line private key. You can save these in n8n as credentials[^3].
+外部服务需要一种识别和验证用户身份的方式。这些数据可以是 API key、邮箱/密码组合，也可以是很长的多行私钥。你可以把它们作为凭据[^3]保存在 n8n 中。
 
-Nodes in n8n can then request that credential information. As another layer of security, only node types with specific access rights can access the credentials.
+n8n 中的节点随后可以请求该凭据信息。作为另一层安全保障，只有具有特定访问权限的节点类型才能访问凭据。
 
-To make sure that the data is secure, it gets saved to the database encrypted. n8n uses a random personal encryption key, which it automatically generates on the first run of n8n and then saves under `~/.n8n/config`.
+为保证数据安全，凭据会加密后存入数据库。n8n 使用一个随机的个人加密密钥，它在 n8n 首次运行时自动生成，之后保存在 `~/.n8n/config` 下。
 
-To learn more about creating, managing, and sharing credentials, refer to [Manage credentials](/build/understand-workflows/create-and-edit-credentials/).
+要了解更多关于创建、管理和共享凭据的内容，参见[管理凭据](/build/understand-workflows/create-and-edit-credentials/)。
 
-## Community nodes <a id="community-nodes"></a>
+## 社区节点 <a id="community-nodes"></a>
 
-n8n supports community nodes. Refer to [Community nodes](/integrations/community-nodes/installation-and-management/) for guidance on installing and using these nodes.
+n8n 支持社区节点。安装和使用这些节点的指引参见[社区节点](/integrations/community-nodes/installation-and-management/)。
 
-For help building and publishing your own community nodes to [npm](https://www.npmjs.com/), refer to [Create nodes](/connect/create-nodes/overview/) for more information.
+要把你自己构建的社区节点发布到 [npm](https://www.npmjs.com/)，更多信息参见[创建节点](/connect/create-nodes/overview/)。
 
-See [Built-in nodes](/integrations/builtin/) for other integration topics.
+其他集成主题参见[内置节点](/integrations/builtin/)。
 
-[^1]: In n8n, nodes are individual components that you compose to create workflows. Nodes define when the workflow should run, allow you to fetch, send, and process data, can define flow control logic, and connect with external services.
+[^1]: 在 n8n 中，节点是你组合起来创建工作流的独立组件。节点定义工作流何时运行，让你能获取、发送和处理数据，可以定义流程控制逻辑，还能连接外部服务。
 
-[^2]: A trigger node is a special node responsible for executing the workflow in response to certain conditions. All production workflows need at least one trigger to determine when the workflow should run.
+[^2]: 触发器节点是一种特殊节点，负责响应特定条件来执行工作流。所有生产工作流都至少需要一个触发器来决定工作流何时运行。
 
-[^3]: In n8n, credentials store authentication information to connect with specific apps and services. After creating credentials with your authentication information (username and password, API key, OAuth secrets, etc.), you can use the associated app node to interact with the service.
-
+[^3]: 在 n8n 中，凭据存储用于连接特定应用和服务的身份验证信息。创建包含你身份验证信息（用户名和密码、API key、OAuth secrets 等）的凭据后，你就可以用对应的应用节点与服务交互。

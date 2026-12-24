@@ -1,9 +1,8 @@
 ---
-title: "Trigger nodes"
+title: "触发器节点"
 ---
 
 
-This section provides information about [n8n's Triggers](#user-content-fn-1)[^1].
+本节提供 [n8n 触发器](#user-content-fn-1)[^1]的相关信息。
 
-[^1]: A trigger node is a special node responsible for executing the workflow in response to certain conditions. All production workflows need at least one trigger to determine when the workflow should run.
-
+[^1]: 触发器节点是一种特殊节点，负责响应特定条件来执行工作流。所有生产工作流都至少需要一个触发器来决定工作流何时运行。

@@ -28,10 +28,10 @@ title: "HTTP Request"
 | [4.3](https://docs.n8n.io/pages/UqeHYDcZfYoUZD4qn1EU#node-version-4.3)                                                | Supported | n8n 1.117.0    | Behavior changed                  | 重复的查询参数、header 或表单字段名会保留所有值。                                   |
 | [4.2](https://docs.n8n.io/pages/UqeHYDcZfYoUZD4qn1EU#node-version-4.2)                                                | Supported | n8n 1.37.0     | Behavior changed                  | Form-Data 请求体会保留同名字段。                                                   |
 | [4.1](https://docs.n8n.io/pages/UqeHYDcZfYoUZD4qn1EU#node-version-4.1)                                                | Supported | n8n 0.228.0    | Behavior changed                  | 关闭重定向后，非 GET 请求不跟随重定向。                                             |
-| [4](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/version-history/#node-version-4) | Supported | n8n 0.223.0    | Default changed, Behavior changed | 节点默认跟随重定向。JSON 请求体字段名支持点号表示法。                               |
-| [3](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/version-history/#node-version-3) | Supported | n8n 0.196.0    | Breaking, Added                   | 重新设计的参数。新增 cURL 导入。                                                   |
-| [2](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/version-history/#node-version-2) | Supported | n8n 0.178.0    | Breaking, Authentication changed  | 复用来自其他 n8n 集成的凭据。                                                      |
-| [1](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/version-history/#node-version-1) | Supported | n8n 0.2.0      | Initial                           | 第一个节点版本。                                                                   |
+| [4](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/version-history/#节点版本-4-) | Supported | n8n 0.223.0    | Default changed, Behavior changed | 节点默认跟随重定向。JSON 请求体字段名支持点号表示法。                               |
+| [3](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/version-history/#节点版本-3-) | Supported | n8n 0.196.0    | Breaking, Added                   | 重新设计的参数。新增 cURL 导入。                                                   |
+| [2](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/version-history/#节点版本-2-) | Supported | n8n 0.178.0    | Breaking, Authentication changed  | 复用来自其他 n8n 集成的凭据。                                                      |
+| [1](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/version-history/#节点版本-1-) | Supported | n8n 0.2.0      | Initial                           | 第一个节点版本。                                                                   |
 
 各状态的含义以及如何迁移到更新的节点版本，参见 [Node versions](/integrations/builtin/node-versions/)。
 
@@ -39,7 +39,7 @@ title: "HTTP Request"
 
 * **新工作流**：使用节点版本 4.5。
 * **位于节点版本 3 至 4.4 的现有工作流**：要使用节点版本 4.5，添加一个新的 **HTTP Request** 节点并重新设置。节点版本 4.4 有 **Security** 变更：当重定向指向另一个域名时，节点不再发送凭据。还要检查你的节点版本与 4.5 之间的 **Behavior changed** 条目，因为它们可能改变节点发送的请求。
-* **位于节点版本 1 或 2 的现有工作流**：节点版本 3 有 **Breaking** 变更。它重命名、移动或移除了大多数参数，因此请添加一个新的 **HTTP Request** 节点并重新设置。如果你粘贴节点版本 3 的节点 JSON，n8n 会在不发出警告的情况下丢弃被重命名和被移动的设置。**Method** 会回退为 GET。变更后请检查每一项设置。参见[节点版本 3 中的参数变更](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/version-history/#parameter-changes-in-node-version-3)。
+* **位于节点版本 1 或 2 的现有工作流**：节点版本 3 有 **Breaking** 变更。它重命名、移动或移除了大多数参数，因此请添加一个新的 **HTTP Request** 节点并重新设置。如果你粘贴节点版本 3 的节点 JSON，n8n 会在不发出警告的情况下丢弃被重命名和被移动的设置。**Method** 会回退为 GET。变更后请检查每一项设置。参见[节点版本 3 中的参数变更](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/version-history/#节点版本-3-中的参数变更-)。
 
 ## 节点参数 <a id="node-parameters"></a>
 

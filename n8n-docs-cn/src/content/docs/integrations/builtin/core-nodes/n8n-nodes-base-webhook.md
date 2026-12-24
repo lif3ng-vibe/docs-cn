@@ -241,7 +241,7 @@ n8n 1.103.0 引入了把发往 webhook 的 HTML 响应自动包裹进 `<iframe>`
 
 ## 版本历史
 
-按节点版本从新到旧排列。每个条目只列出相对上一个节点版本的变化。每条 **Upgrade from** 说明指出[迁移到更新的节点版本](/integrations/builtin/node-versions/#move-to-a-newer-node-version)时需要在新节点中检查的内容。
+按节点版本从新到旧排列。每个条目只列出相对上一个节点版本的变化。每条 **Upgrade from** 说明指出[迁移到更新的节点版本](/integrations/builtin/node-versions/#迁移到更新的节点版本-)时需要在新节点中检查的内容。
 
 ### 节点版本 2.3 <a id="node-version-2.3"></a>
 

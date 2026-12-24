@@ -1,36 +1,35 @@
 ---
-title: "Install verified community nodes"
+title: "安装验证社区节点"
 ---
 
 
 :::note
-**Limited to n8n instance owners and admins**
+**仅限 n8n 实例所有者和管理员**
 
-The n8n instance owner and admin accounts can install and manage verified community nodes. The instance owner is the person who sets up and manages user management. All members of an n8n instance can use already installed community nodes in their workflows.
+n8n 实例所有者和管理员账户可以安装和管理验证社区节点。实例所有者是设置和管理用户管理功能的人。n8n 实例的所有成员都可以在自己的工作流中使用已安装的社区节点。
 :::
 
-## Install a community node <a id="install-a-community-node"></a>
+## 安装社区节点 <a id="install-a-community-node"></a>
 
-To install a [verified community node](/connect/create-nodes/deploy-your-node/submit-community-nodes/#submit-your-node-for-verification-by-n8n):
+要安装[验证社区节点](/connect/create-nodes/deploy-your-node/submit-community-nodes/#submit-your-node-for-verification-by-n8n)：
 
-1. Go to the **Canvas** and open the **nodes panel** (either by selecting '+' or pressing ++n++).
-2. **Search** for the node that you're looking for. If there is a matching verified community node, you will see a **More from the community** section at the bottom of the nodes panel.
-3. Select the node you want to install. This takes you to a detailed view of the node, showing all the supported actions.
-4. Select **install**. This will install the node for your instance and enable all members to use it in their workflows.
-5. You can now add the node to your workflows.
+1. 进入**画布**，打开**节点面板**（选择 '+' 或按 ++n++）。
+2. **搜索**你要找的节点。如果有匹配的验证社区节点，节点面板底部会出现 **More from the community** 区块。
+3. 选择你要安装的节点。这会打开该节点的详情视图，显示其支持的全部动作。
+4. 选择 **install**。这会为你的实例安装该节点，并允许所有成员在工作流中使用它。
+5. 现在你可以把该节点添加到你的工作流了。
 
 :::note
-**Enable installation of verified community nodes**
+**启用验证社区节点的安装**
 
-If you don't want verified community nodes to appear in the nodes panel, turn **Verified community nodes** off in **Instance settings** in the [n8n Cloud console](/deploy/use-n8n-cloud/use-the-cloud-console/). If you're self-hosting, use [environment variables](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/nodes/) to control the availability of this feature.
+如果你不想让验证社区节点出现在节点面板中，可以在 [n8n Cloud 控制台](/deploy/use-n8n-cloud/use-the-cloud-console/)的 **Instance settings** 中关闭 **Verified community nodes**。如果你在自托管，可以用[环境变量](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/nodes/)控制该功能的可用性。
 :::
 
-## Uninstall a community node <a id="uninstall-a-community-node"></a>
+## 卸载社区节点 <a id="uninstall-a-community-node"></a>
 
-To uninstall a community node:
+要卸载社区节点：
 
-1. Go to **Instance settings** > **Community nodes**.
-2. On the node you want to install, select **Options** <img src="/img/ZW51LnBuZw-three-dot-options-menu.png" alt="Three dots options menu" data-size="line">.
-3. Select **Uninstall package**.
-4. Select **Uninstall Package** in the confirmation modal.
-
+1. 进入 **Instance settings** > **Community nodes**。
+2. 在你想卸载的节点上，选择 **Options** <img src="/img/ZW51LnBuZw-three-dot-options-menu.png" alt="Three dots options menu" data-size="line">。
+3. 选择 **Uninstall package**。
+4. 在确认弹窗中选择 **Uninstall Package**。

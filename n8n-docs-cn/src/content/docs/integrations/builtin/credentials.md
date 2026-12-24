@@ -1,7 +1,6 @@
 ---
-title: "Credentials"
+title: "凭据"
 ---
 
 
-This section contains step-by-step information about authenticating the different nodes in n8n.
-
+本节包含为 n8n 中各类节点设置身份验证的分步说明。

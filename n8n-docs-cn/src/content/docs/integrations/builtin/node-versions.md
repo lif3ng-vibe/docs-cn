@@ -1,64 +1,63 @@
 ---
-title: "Node versions"
+title: "节点版本"
 ---
 
 
-What a node version is, how to find which node version a node uses, what each status and change type means, and how to move a workflow to a newer node version.
+什么是节点版本、如何查找节点使用的节点版本、各状态与变更类型的含义，以及如何把工作流迁移到更新的节点版本。
 
-Use this page to find which node version a node uses, check what its status means, and move a workflow to a newer node version.
+用本页查找节点使用的节点版本、确认其状态的含义，并把工作流迁移到更新的节点版本。
 
-## How node versions work
+## 节点版本如何运作
 
-n8n nodes have node versions. A new node version can add, rename, or remove parameters, or change how the node behaves. Node pages with a **Node versions** table list each node version, its status, and the n8n release it's available from.
+n8n 节点有节点版本。新的节点版本可以新增、重命名或移除参数，或改变节点的行为。带 **Node versions** 表格的节点页面会列出每个节点版本、其状态，以及该版本自哪个 n8n 发布版起可用。
 
-Node versions have their own numbers, apart from n8n versions. Each node version ships in an n8n release, so your n8n version decides which node versions you can use.
+节点版本有自己独立的编号，与 n8n 版本分开。每个节点版本随某个 n8n 发布版发布，因此你的 n8n 版本决定了你能使用哪些节点版本。
 
-When you add a node, it gets the default node version for that node. The node keeps that node version, even after you update n8n. Existing workflows keep running the way they did, unless a later n8n release removes that node version. A workflow that uses a removed node version fails until you replace the node.
+添加节点时，节点会使用该节点默认的节点版本。即使你之后更新 n8n，节点也会保持该节点版本。除非后续某个 n8n 发布版移除了该节点版本，否则现有工作流会照常运行。使用已移除节点版本的工作流会一直失败，直到你替换该节点。
 
-## Find which node version a node uses
+## 查找节点使用的节点版本
 
-Open the node and select the **Settings** tab. The node version is at the bottom of the tab.
+打开节点并选择 **Settings** 标签页。节点版本显示在该标签页底部。
 
-## Status values
+## 状态值
 
-Each node keeps the node version it had when you added it. In the editor, you can't switch an existing node to another node version. To move to another node version, add a new node in its place and set it up again.
+每个节点都保留你添加它时所用的节点版本。在编辑器中，你不能把现有节点切换到其他节点版本。要迁移到其他节点版本，请在原位置添加一个新节点并重新配置。
 
-* **Default**: the node version that new nodes get. Use it unless you need a feature or behavior of an older node version.
-* **Supported**: an older node version that still works. Workflows that already use it keep running, and you can edit its settings. New features may only arrive in newer node versions.
-* **Deprecated**: a node version n8n plans to remove. Workflows that already use it keep running, but the editor locks the node, so you can't change its settings. Replace it with a node on a newer node version. Refer to [Deprecated and versioned nodes](/integrations/builtin/deprecated-nodes/).
-* **Removed**: the node version doesn't exist in current n8n releases. Workflows that use it don't run on current releases until you replace the node.
+* **Default**：新节点默认使用的节点版本。除非你需要旧节点版本的某个功能或行为，否则请使用它。
+* **Supported**：仍然可用的旧节点版本。已在用的工作流继续运行，你也可以编辑其设置。新功能可能只在更新的节点版本中提供。
+* **Deprecated**：n8n 计划移除的节点版本。已在用的工作流继续运行，但编辑器会锁定该节点，你无法更改其设置。请用处于更新节点版本的节点替换它。参见[已弃用与版本化节点](/integrations/builtin/deprecated-nodes/)。
+* **Removed**：该节点版本在当前 n8n 发布版中已不存在。使用它的工作流无法在当前发布版上运行，直到你替换该节点。
 
-## Change types
+## 变更类型
 
-Each row in a **Node versions** table and each entry in a **Version history** starts with one or more change types from this list. The same labels mark changes that came without a new node version.
+**Node versions** 表格中的每一行、**Version history** 中的每一条都以该列表中的一个或多个变更类型开头。没有伴随新节点版本的变更也使用相同的标签。
 
-* **Initial**: the first node version of the node.
-* **Breaking**: existing settings work differently or no longer exist, so a workflow may need changes after you switch.
-* **Behavior changed**: the same settings give a different result.
-* **Default changed**: a setting has a new default value in new nodes.
-* **Output changed**: the items the node outputs have a different shape or content.
-* **Connections changed**: the node has a different number of inputs or outputs.
-* **Authentication changed**: the ways the node can authenticate changed.
-* **Added**: a new parameter, option, operation, or mode.
-* **Removed**: the node version drops a parameter, option, operation, or mode.
-* **Renamed**: a parameter or option has a new name or a new place in the node.
-* **Security**: the change fixes a security issue.
+* **Initial**：该节点的首个节点版本。
+* **Breaking**：现有设置的行为不同或已不存在，切换后工作流可能需要修改。
+* **Behavior changed**：相同设置得到不同结果。
+* **Default changed**：某项设置在新节点中有了新的默认值。
+* **Output changed**：节点输出的条目在结构或内容上有所不同。
+* **Connections changed**：节点的输入或输出数量发生变化。
+* **Authentication changed**：节点的身份验证方式发生变化。
+* **Added**：新增参数、选项、操作或模式。
+* **Removed**：该节点版本移除了某个参数、选项、操作或模式。
+* **Renamed**：参数或选项改名，或在节点中的位置发生变化。
+* **Security**：该变更修复了安全问题。
 
-## Move to a newer node version
+## 迁移到更新的节点版本 <a id="move-to-a-newer-node-version"></a>
 
-In the editor, you can't switch an existing node to another node version. To move to a newer node version:
+在编辑器中，你不能把现有节点切换到其他节点版本。要迁移到更新的节点版本：
 
-1. Add a new node of the same type. It gets the default node version.
-2. Set it up again, and connect it in place of the old node.
-3. Delete the old node.
+1. 添加一个同类型的新节点。它会使用默认的节点版本。
+2. 重新配置它，并把它连接到原节点的位置。
+3. 删除原节点。
 
-Before you switch, read the node page's **Version history**. Each **Upgrade from** note says what to check in the new node.
+切换前，请先阅读节点页面的 **Version history**。每条 **Upgrade from** 说明都指出切换后需要在新节点中检查的内容。
 
-## Self-hosted instances on an older n8n release
+## 使用旧版 n8n 的自托管实例
 
-You can only use node versions available in your release. Compare your n8n version with the **Available from** column in the node page's **Node versions** table.
+你只能使用你的发布版中可用的节点版本。把你的 n8n 版本与节点页面 **Node versions** 表格中的 **Available from** 列进行比对。
 
-## Related resources
+## 相关资源
 
-* [Deprecated and versioned nodes](/integrations/builtin/deprecated-nodes/): lists of removed, deprecated, and versioned nodes.
-
+* [已弃用与版本化节点](/integrations/builtin/deprecated-nodes/)：已移除、已弃用与版本化节点的列表。

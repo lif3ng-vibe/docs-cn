@@ -1,71 +1,70 @@
 ---
-title: "GUI installation"
+title: "通过 GUI 安装"
 ---
 
 
 :::note
-**Owner and Admin users only**
+**仅限所有者和管理员用户**
 
-Only users with an Owner or Admin role can install and manage community nodes from npm on a self-hosted n8n instance. The instance owner is the person who sets up and manages user management.
+在自托管的 n8n 实例上，只有 Owner 或 Admin 角色的用户才能从 npm 安装和管理社区节点。实例所有者是设置和管理用户管理功能的人。
 :::
 
-## Install a community node <a id="install-a-community-node"></a>
+## 安装社区节点 <a id="install-a-community-node"></a>
 
-To install a community node from npm:
+要从 npm 安装社区节点：
 
-1. Go to **Instance settings** > **Community nodes**.
-2. Select **Install**.
-3. Find the node you want to install:
-   1. Select **Browse**. n8n takes you to an npm search results page, showing all npm packages tagged with the keyword `n8n-community-node-package`.
-   2. Browse the list of results. You can filter the results or add more keywords.
-   3. Once you find the package you want, make a note of the package name. If you want to install a specific version, make a note of the version number as well.
-   4. Return to n8n.
-4. Enter the npm package name, and optionally a version number or dist-tag. For example, consider a community node designed to access a weather API called "Storms." The package name is n8n-node-storms, and it has three major versions.<br>
+1. 进入 **Instance settings** > **Community nodes**。
+2. 选择 **Install**。
+3. 找到你要安装的节点：
+   1. 选择 **Browse**。n8n 会打开 npm 搜索结果页，显示所有带 `n8n-community-node-package` 关键字标签的 npm 包。
+   2. 浏览结果列表。你可以过滤结果，或添加更多关键字。
+   3. 找到想要的包后，记下包名。如果要安装特定版本，也记下版本号。
+   4. 回到 n8n。
+4. 输入 npm 包名，也可以附带版本号或 dist-tag。例如，假设有一个社区节点用于访问名为 "Storms" 的天气 API。包名是 n8n-node-storms，它有三个主要版本。<br>
 
-   * To install the latest version of a package called n8n-node-weather: enter `n8n-nodes-storms` in **Enter npm package name**.
-   * To install version 2.3: enter `n8n-node-storms@2.3` in **Enter npm package name**.
-   * To install from a dist-tag such as `beta`: enter `n8n-node-storms@beta` in **Enter npm package name**. You can use any [npm dist-tag](https://docs.npmjs.com/cli/commands/npm-dist-tag) published by the package author, such as `beta`, `next`, or `latest`.
+   * 要安装名为 n8n-node-weather 的包的最新版本：在 **Enter npm package name** 中输入 `n8n-nodes-storms`。
+   * 要安装 2.3 版本：在 **Enter npm package name** 中输入 `n8n-node-storms@2.3`。
+   * 要从 `beta` 这样的 dist-tag 安装：在 **Enter npm package name** 中输入 `n8n-node-storms@beta`。包作者发布的任何 [npm dist-tag](https://docs.npmjs.com/cli/commands/npm-dist-tag) 都可以用，例如 `beta`、`next` 或 `latest`。
 
-   <div data-gb-custom-block data-tag="hint" data-style="info" class="hint hint-info"><p><strong>Dist-tags resolve once at install time</strong></p><p>When you install a package using a dist-tag, n8n resolves the tag to its current version at that moment. Future updates don't follow the dist-tag. For example, if you install <code>n8n-node-storms@beta</code> and <code>beta</code> points to version <code>2.0.0-beta.1</code>, n8n installs that specific version. Later updates compare against the installed semver version, not the <code>beta</code> tag.</p></div>
-5. Agree to the [risks](/integrations/community-nodes/risks/) of using community nodes: select **I understand the risks of installing unverified code from a public source.**
-6. Select **Install**. n8n installs the node, and returns to the **Community nodes** list in **Instance settings**.
+   <div data-gb-custom-block data-tag="hint" data-style="info" class="hint hint-info"><p><strong>dist-tag 只在安装时解析一次</strong></p><p>用 dist-tag 安装包时，n8n 会在那一刻把该标签解析为它的当前版本。后续更新不会跟随这个 dist-tag。例如，如果你安装 <code>n8n-node-storms@beta</code>，而 <code>beta</code> 指向版本 <code>2.0.0-beta.1</code>，n8n 会安装那个具体版本。之后的更新会与已安装的 semver 版本比较，而不是与 <code>beta</code> 标签比较。</p></div>
+5. 同意使用社区节点的[风险](/integrations/community-nodes/risks/)：选择 **I understand the risks of installing unverified code from a public source.**
+6. 选择 **Install**。n8n 会安装该节点，并返回 **Instance settings** 中的 **Community nodes** 列表。
 
 :::note
-**Nodes on the blocklist**
+**屏蔽列表中的节点**
 
-n8n maintains a blocklist of community nodes that it prevents you from installing. Refer to [n8n community node blocklist](/integrations/community-nodes/blocklist/) for more information.
+n8n 维护着一个社区节点屏蔽列表，会阻止你安装其中的节点。更多信息参见 [n8n 社区节点屏蔽列表](/integrations/community-nodes/blocklist/)。
 :::
 
-## Uninstall a community node <a id="uninstall-a-community-node"></a>
+## 卸载社区节点 <a id="uninstall-a-community-node"></a>
 
-To uninstall a community node:
+要卸载社区节点：
 
-1. Go to **Instance settings** > **Community nodes**.
-2. On the node you want to install, select **Options** <img src="/img/ZW51LnBuZw-three-dot-options-menu.png" alt="Three dots options menu" data-size="line">.
-3. Select **Uninstall package**.
-4. Select **Uninstall Package** in the confirmation modal.
+1. 进入 **Instance settings** > **Community nodes**。
+2. 在你想卸载的节点上，选择 **Options** <img src="/img/ZW51LnBuZw-three-dot-options-menu.png" alt="Three dots options menu" data-size="line">。
+3. 选择 **Uninstall package**。
+4. 在确认弹窗中选择 **Uninstall Package**。
 
-## Upgrade a community node <a id="upgrade-a-community-node"></a>
+## 升级社区节点 <a id="upgrade-a-community-node"></a>
 
 :::caution
-**Breaking changes in versions**
+**版本中的破坏性变更**
 
-Node developers may introduce breaking changes in new versions of their nodes. A breaking change is an update that breaks previous functionality. Depending on the node versioning approach that a node developer chooses, upgrading to a version with a breaking change could cause all workflows using the node to break. Be careful when upgrading your nodes. If you find that an upgrade causes issues, you can [downgrade](#downgrade-a-community-node).
+节点开发者可能在新版本中引入破坏性变更。破坏性变更指会破坏既有功能的更新。视节点开发者选择的版本管理方式而定，升级到带破坏性变更的版本可能导致所有使用该节点的工作流出问题。升级节点时务必小心。如果升级引发问题，你可以[降级](#downgrade-a-community-node)。
 :::
 
-\### Upgrade to the latest version
+\### 升级到最新版本
 
-You can upgrade community nodes to the latest version from the node list in **Instance settings** > **Community nodes**.
+你可以在 **Instance settings** > **Community nodes** 的节点列表中把社区节点升级到最新版本。
 
-When a new version of a community node is available, n8n displays an **Update** button on the node. Click the button to upgrade to the latest version.
+当社区节点有新版本可用时，n8n 会在该节点上显示 **Update** 按钮。点击该按钮即可升级到最新版本。
 
-### Upgrade to a specific version <a id="upgrade-to-a-specific-version"></a>
+### 升级到指定版本 <a id="upgrade-to-a-specific-version"></a>
 
-To upgrade to a specific version (a version other than the latest), uninstall the node, then reinstall it, making sure to specify the target version. Follow the [Installation](#install-a-community-node) instructions for more guidance.
+要升级到指定版本（非最新版本），先卸载该节点，再重新安装，并确保指定目标版本。具体操作参见[安装](#install-a-community-node)说明。
 
-## Downgrade a community node <a id="downgrade-a-community-node"></a>
+## 降级社区节点 <a id="downgrade-a-community-node"></a>
 
-If there is a problem with a particular version of a community node, you may want to roll back to a previous version.
+如果社区节点的某个特定版本有问题，你可能想回滚到之前的版本。
 
-To do this, uninstall the community node, then reinstall it, targeting a specific node version. Follow the [Installation](#install-a-community-node) instructions for more guidance.
-
+为此，先卸载该社区节点，再重新安装并指定目标节点版本。具体操作参见[安装](#install-a-community-node)说明。

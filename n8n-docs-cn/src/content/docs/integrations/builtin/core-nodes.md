@@ -1,9 +1,8 @@
 ---
-title: "Core nodes"
+title: "核心节点"
 ---
 
 
-This section provides information about n8n's core nodes[^1].
+本节提供 n8n 核心节点[^1]的相关信息。
 
-[^1]: In n8n, nodes are individual components that you compose to create workflows. Nodes define when the workflow should run, allow you to fetch, send, and process data, can define flow control logic, and connect with external services.
-
+[^1]: 在 n8n 中，节点是你组合起来创建工作流的独立组件。节点定义工作流何时运行，让你能获取、发送和处理数据，可以定义流程控制逻辑，还能连接外部服务。

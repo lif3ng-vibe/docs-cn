@@ -1,20 +1,19 @@
 ---
-title: "Troubleshooting"
+title: "故障排查"
 ---
 
 
-## Error: Missing packages <a id="error-missing-packages"></a>
+## 错误：缺少包 <a id="error-missing-packages"></a>
 
-n8n installs community nodes directly onto the hard disk. The files must be available at startup for n8n to load them. If the packages aren't available at startup, you get an error warning of missing packages.
+n8n 把社区节点直接安装到硬盘上。这些文件必须在启动时可用，n8n 才能加载它们。如果启动时包不可用，你会看到缺少包的错误警告。
 
-If running n8n using Docker: depending on your Docker setup, you may lose the packages when you recreate your container or upgrade your n8n version. You must either:
+如果用 Docker 运行 n8n：视你的 Docker 设置而定，重建容器或升级 n8n 版本时可能会丢失这些包。你必须二选一：
 
-* Persist the contents of the `~/.n8n/nodes` directory. This is the best option. If you follow the [Docker installation](/deploy/host-n8n/install-options/install-with-docker/) guide, the setup steps include persisting this directory.
-* Set the `N8N_REINSTALL_MISSING_PACKAGES` environment variable to `true`.
+* 持久化 `~/.n8n/nodes` 目录的内容。这是最佳方案。按照 [Docker 安装](/deploy/host-n8n/install-options/install-with-docker/)指南操作时，其中的设置步骤已包含持久化该目录。
+* 把 `N8N_REINSTALL_MISSING_PACKAGES` 环境变量设为 `true`。
 
-The second option might increase startup time and may cause health checks to fail.
+第二种方案可能延长启动时间，还可能导致健康检查失败。
 
-## Prevent loading community nodes on n8n cloud <a id="prevent-loading-community-nodes-on-n8n-cloud"></a>
+## 在 n8n Cloud 上阻止加载社区节点 <a id="prevent-loading-community-nodes-on-n8n-cloud"></a>
 
-If your n8n Cloud instance crashes and fails to start, you can prevent installed community nodes from loading on instance startup. In the [n8n Cloud console](/deploy/use-n8n-cloud/use-the-cloud-console/), go to **Instance settings**, turn on **Disable all community nodes**, then select **Save and restart**. This setting is only visible when **Verified community nodes** is on. If your instance is offline, you can still [sign in to the Cloud console with a magic link](/deploy/use-n8n-cloud/use-the-cloud-console/#通过魔法链接打开-cloud-控制台).
-
+如果你的 n8n Cloud 实例崩溃且无法启动，你可以阻止已安装的社区节点在实例启动时加载。在 [n8n Cloud 控制台](/deploy/use-n8n-cloud/use-the-cloud-console/)中，进入 **Instance settings**，打开 **Disable all community nodes**，然后选择 **Save and restart**。该设置仅在 **Verified community nodes** 开启时可见。如果实例已离线，你仍可以[用魔法链接登录 Cloud 控制台](/deploy/use-n8n-cloud/use-the-cloud-console/#通过魔法链接打开-cloud-控制台)。

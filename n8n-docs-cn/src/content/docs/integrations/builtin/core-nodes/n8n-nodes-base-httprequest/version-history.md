@@ -7,7 +7,7 @@ title: "版本历史"
 
 本页列出 [**HTTP Request**](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) 节点每个节点版本的变化，最新的节点版本排在最前。每个条目只列出相对上一个节点版本的变化。
 
-每条 **Upgrade from** 注释说明[迁移到更新节点版本](/integrations/builtin/node-versions/#move-to-a-newer-node-version)时，需要在新的 **HTTP Request** 节点中检查什么。
+每条 **Upgrade from** 注释说明[迁移到更新节点版本](/integrations/builtin/node-versions/#迁移到更新的节点版本-)时，需要在新的 **HTTP Request** 节点中检查什么。
 
 ## 节点版本 4.5
 

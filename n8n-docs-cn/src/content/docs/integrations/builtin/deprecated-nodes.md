@@ -1,21 +1,21 @@
 ---
-title: "Deprecated nodes"
+title: "已弃用节点"
 ---
 
 
-n8n improves its node library over time. This page lists removed nodes (fully removed), deprecated nodes (retired but still functional), and versioned nodes (active with multiple versions available). For what Deprecated and Removed mean for any n8n feature, not just nodes, see [Understand feature availability](/administer/understand-feature-availability/#功能成熟度previewgadeprecated-与-removed).
+n8n 会持续改进节点库。本页列出已移除节点（彻底移除）、已弃用节点（退役但仍可用）和版本化节点（仍在使用、有多个版本可用）。Deprecated 和 Removed 对 n8n 任何功能（不只是节点）的含义，参见[了解功能可用性](/administer/understand-feature-availability/#功能成熟度previewgadeprecated-与-removed)。
 
-## Deprecated nodes <a id="deprecated-nodes"></a>
+## 已弃用节点 <a id="deprecated-nodes"></a>
 
-n8n won't release further updates or bug fixes for deprecated nodes. Existing workflows that use them continue to run, but you should migrate to a supported alternative.
+n8n 不会再为已弃用节点发布更新或错误修复。使用它们的现有工作流会继续运行，但你应该迁移到受支持的替代方案。
 
 :::note
-**Migrate deprecated nodes**
+**迁移已弃用节点**
 
-Replace deprecated nodes in your workflows before n8n removes them in a future release.
+在 n8n 于未来发布版中移除这些节点之前，请替换你工作流中的已弃用节点。
 :::
 
-| Node                           | Final node version |
+| 节点                           | 最终节点版本 |
 | ------------------------------ | :----------------: |
 | Line                           |          1         |
 | Line Tool                      |          1         |
@@ -25,17 +25,17 @@ Replace deprecated nodes in your workflows before n8n removes them in a future r
 | Spreadsheet File               |          2         |
 | Tool Executor                  |          1         |
 
-## Removed nodes <a id="removed-nodes"></a>
+## 已移除节点 <a id="removed-nodes"></a>
 
-When n8n removes a node, it is usually in a major release. Before that, n8n deprecates the node, either because a newer node replaces it or because the external service it connects to shut down. From the version in the table, any workflow that still contains the node fails to run. A published workflow that contains the node doesn't run after you upgrade. Earlier versions of n8n still run the node, unless its external service shut down.
+n8n 移除节点通常发生在大版本发布中。在此之前，n8n 会先弃用该节点，原因要么是有更新的节点取代了它，要么是它连接的外部服务已关闭。从表中列出的版本起，任何仍包含该节点的工作流都无法运行。包含该节点的已发布（published）工作流在你升级后也无法运行。更早的 n8n 版本仍会运行该节点，除非其外部服务已关闭。
 
 :::caution
-**Replace removed nodes before you upgrade**
+**升级前替换已移除的节点**
 
-Before you upgrade to a version that removes a node, add a new replacement node to your workflows and remove the old one. You can't edit an existing deprecated node in the editor. For the steps for each node, see [n8n 3.0 breaking changes](/changelog/v30-breaking-changes/#removed-nodes) and [n8n 2.0 breaking changes](/changelog/v20-breaking-changes/).
+在升级到会移除某个节点的版本之前，请先在工作流中添加新的替代节点并移除旧节点。你不能在编辑器中编辑现有的已弃用节点。各节点的具体步骤参见 [n8n 3.0 破坏性变更](/changelog/v30-breaking-changes/#removed-nodes)和 [n8n 2.0 破坏性变更](/changelog/v20-breaking-changes/)。
 :::
 
-| Node                          | n8n version | Final node version |
+| 节点                          | n8n 版本 | 最终节点版本 |
 | ----------------------------- | :---------: | :----------------: |
 | Embeddings Google PaLM        |    1.61.0   |          1         |
 | Google PaLM Chat Model        |    1.61.0   |          1         |
@@ -80,13 +80,13 @@ Before you upgrade to a version that removes a node, add a new replacement node 
 | Zep Vector Store: Insert      |     3.0     |          1         |
 | Zep Vector Store: Load        |     3.0     |          1         |
 
-## Versioned nodes <a id="versioned-nodes"></a>
+## 版本化节点 <a id="versioned-nodes"></a>
 
-When n8n makes significant improvements to a node, n8n releases a new default version and keeps older versions available. Existing workflows using an older version continue to work unchanged.
+当 n8n 对某个节点做出重大改进时，会发布一个新的默认版本，并保留旧版本可用。使用旧版本的现有工作流继续照常运行。
 
-Always use the current version in new workflows to get the latest features and bug fixes.
+在新工作流中始终使用当前版本，以获得最新的功能和错误修复。
 
-| Node                               | Current node version | Previous node versions                                              |
+| 节点                               | 当前节点版本 | 之前的节点版本                                              |
 | ---------------------------------- | :------------------: | ------------------------------------------------------------------- |
 | AI Agent                           |          3.1         | 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2, 2.1, 2.2, 2.3, 3 |
 | AI Agent Tool                      |           3          | 2.2                                                                 |
@@ -285,4 +285,3 @@ Always use the current version in new workflows to get the latest features and b
 | Xero                               |          1.1         | 1                                                                   |
 | Zendesk                            |          1.1         | 1                                                                   |
 | Zendesk Trigger                    |          1.1         | 1                                                                   |
-

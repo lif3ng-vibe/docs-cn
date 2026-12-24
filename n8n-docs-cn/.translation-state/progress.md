@@ -20,8 +20,11 @@
 | B8 | Connect① MCP/API 概览+CLI/SDK+create-nodes reference base-files | 21 | ✅ | 7c5450e9 |
 | B9 | Connect② create-nodes 余量/n8n-api 全系/workflow-sdk | 69 | ✅ | 4ee17069 |
 | B10 | Administer 全部（WIP 残留 69 页核对采用 + 补译 work-with-environments） | 70 | ✅ | c8f0fbb0 |
-| B11 | Contribute + changelog 迁移指南（口径待用户：release-notes 历史长卷 37 万字节是否全译） | 10+ | ⬜ | |
-| B12+ | 集成节点参考 integrations/*（967 页，按子目录分批） | 967 | ⬜ | |
+| B11 | Contribute 全系 + changelog（4 个 release-notes 长卷口径 A：英文保留+中文导读） | 20 | ✅ | 8ccfe773 |
+| B12 | 集成① core-nodes 81 + builtin 根 10 + community-nodes 10 | 101 | ⬜ | |
+| B13 | 集成② app-nodes 312 | 312 | ⬜ | |
+| B14 | 集成③ trigger-nodes 107 + cluster-nodes 112 | 219 | ⬜ | |
+| B15 | 集成④ credentials 333 | 333 | ⬜ | |
 | BZ | 终检（锚点+残留+CJK 粗体）+ 阶段 B 构建 + 阶段 C 五处同步 | - | ⬜ | |
 
 ## 已译文件清单
@@ -47,9 +50,13 @@
 
 ## 板块进度
 
-- Get started+杂项 ✅｜Deploy ✅（152）｜Build ✅（159）｜Connect ✅（90）｜Administer ✅（70）｜Contribute ⬜｜集成参考 ⬜（967）｜changelog：release-notes 历史长卷按默认口径 A（保留英文 + 页首中文导读，B0 回帖已声明，用户未改选）
+- Get started+杂项 ✅｜Deploy ✅（152）｜Build ✅（159）｜Connect ✅（90）｜Administer ✅（70）｜Contribute ✅｜changelog ✅（4 个 release-notes 长卷按默认口径 A：保留英文 + 页首中文导读，用户未改选）｜集成参考 ⬜（967：core-nodes 40/81 进行中）｜
+
+## BZ 终检清单（新增）
+
+- group-labels.json 组标签仍全英文（`__section__Get started`/`Deploy` 等 + 内容目录组）——终检时译顶层板块与内容组标签（集成产品名组保留）
 
 ## 下一步
 
-1. B11 Contribute + changelog 迁移指南（~10 页）→ B12+ 集成节点参考 integrations/*（967 页，按子目录分批）；每批链 = 2 并发子代理 → post-fix → fix-bold-cjk → 构建 → repair-inbound-anchors → 重建校验（锚点差分+粗体+残留分诊）→ commit+push+回帖
-2. 全部批次完 → 终检 → 阶段 B（`DOCS_BASE=/docs-cn/n8n/` 构建演练）→ 阶段 C 五处同步 → done
+1. B12 集成①（core-nodes 余 41 页 + builtin 根 10 + community 10）→ B13 app-nodes 312 → B14 trigger+cluster 219 → B15 credentials 333；每子批链 = 2 并发子代理 → fix-bold → 构建 → repair-inbound-anchors → 重建校验（锚点差分+粗体）→ commit+push+回帖
+2. 全部批次完 → 终检（含 BZ 清单）→ 阶段 B（`DOCS_BASE=/docs-cn/n8n/` 构建演练）→ 阶段 C 五处同步 → done

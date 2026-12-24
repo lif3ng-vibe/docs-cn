@@ -185,7 +185,7 @@ n8n 在 n8n 1.0 中移除了这种执行行为。本节适用于使用 **v0 (leg
 
 ## 版本历史
 
-最新的节点版本排在最前。每个条目只列出相对上一个节点版本的变化。每条 **Upgrade from** 注释说明[迁移到更新节点版本](/integrations/builtin/node-versions/#move-to-a-newer-node-version)时需要在新节点中检查什么。
+最新的节点版本排在最前。每个条目只列出相对上一个节点版本的变化。每条 **Upgrade from** 注释说明[迁移到更新节点版本](/integrations/builtin/node-versions/#迁移到更新的节点版本-)时需要在新节点中检查什么。
 
 ### 节点版本 2.4
 

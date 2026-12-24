@@ -1,7 +1,6 @@
 ---
-title: "App nodes"
+title: "应用节点"
 ---
 
 
-This section provides information about n8n's Actions.
-
+本节提供 n8n Actions 的相关信息。

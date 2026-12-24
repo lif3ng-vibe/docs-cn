@@ -178,7 +178,7 @@ Send Email（SMTP）节点不支持设置 `In-Reply-To` 和 `References` 等邮�
 
 ## 版本历史
 
-最新的节点版本在前。每个条目只列出与上一个节点版本相比的变更。每条 **Upgrade from** 说明列出了[升级到更新的节点版本](/integrations/builtin/node-versions/#move-to-a-newer-node-version)时需要在新节点中检查的内容。
+最新的节点版本在前。每个条目只列出与上一个节点版本相比的变更。每条 **Upgrade from** 说明列出了[升级到更新的节点版本](/integrations/builtin/node-versions/#迁移到更新的节点版本-)时需要在新节点中检查的内容。
 
 更早的节点版本暂无文档。
 

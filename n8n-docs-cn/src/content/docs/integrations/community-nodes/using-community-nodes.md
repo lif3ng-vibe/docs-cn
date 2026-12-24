@@ -1,15 +1,14 @@
 ---
-title: "Using community nodes"
+title: "使用社区节点"
 ---
 
 
-To use community nodes, you first need to [install](/integrations/community-nodes/installation-and-management/) them.
+要使用社区节点，你需要先[安装](/integrations/community-nodes/installation-and-management/)它们。
 
-## Adding community nodes to your workflow <a id="adding-community-nodes-to-your-workflow"></a>
+## 把社区节点添加到你的工作流 <a id="adding-community-nodes-to-your-workflow"></a>
 
-After installing a community node, you can use it like any other node. n8n displays the node in search results in the **Nodes** panel. n8n marks community nodes with a **Package** <img src="/img/YWdlLnBuZw-package.png" alt="Package icon" data-size="line"> icon in the nodes panel.
+安装社区节点后，你可以像使用其他节点一样使用它。n8n 会在 **Nodes** 面板的搜索结果中显示该节点。n8n 在节点面板中用 **Package** <img src="/img/YWdlLnBuZw-package.png" alt="Package icon" data-size="line"> 图标标记社区节点。
 
-## Community nodes with duplicate names <a id="community-nodes-with-duplicate-names"></a>
+## 同名社区节点 <a id="community-nodes-with-duplicate-names"></a>
 
-It's possible for several community nodes to have the same name. If you use two nodes with the same name in your workflow, they'll look the same, unless they have different icons.
-
+多个社区节点可能同名。如果你在工作流中使用两个同名节点，它们看起来会一样，除非它们的图标不同。

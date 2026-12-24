@@ -1,14 +1,13 @@
 ---
-title: "Blocklist"
+title: "屏蔽列表"
 ---
 
 
-n8n maintains a blocklist of community nodes. You can't install any node on this list.
+n8n 维护着一个社区节点屏蔽列表（blocklist）。你无法安装该列表中的任何节点。
 
-n8n may add community nodes to the blocklist for a range of reasons, including:
+n8n 可能出于多种原因把社区节点加入屏蔽列表，包括：
 
-* The node is intentionally malicious
-* It's low quality (low enough to be harmful)
+* 该节点存在蓄意的恶意行为
+* 质量过低（低到会造成危害的程度）
 
-If you are a community node creator whose node is on the blocklist, and you believe this is a mistake, contact \[<hello@n8n.io>]\(mailto: <hello@n8n.io>).
-
+如果你是社区节点作者，且你的节点被列入屏蔽列表，而你认为这是一个错误，请联系 \[<hello@n8n.io>]\(mailto: <hello@n8n.io>)。

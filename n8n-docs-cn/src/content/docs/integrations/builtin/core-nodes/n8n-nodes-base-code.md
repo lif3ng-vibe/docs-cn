@@ -192,7 +192,7 @@ n8n 内置了方法和变量，可用于：
 
 ## 版本历史
 
-按节点版本从新到旧排列。每个条目只列出相对上一版本的变化。每条 **Upgrade from** 说明指出[升级到更新的节点版本](/integrations/builtin/node-versions/#move-to-a-newer-node-version)时应在新节点中检查的内容。
+按节点版本从新到旧排列。每个条目只列出相对上一版本的变化。每条 **Upgrade from** 说明指出[升级到更新的节点版本](/integrations/builtin/node-versions/#迁移到更新的节点版本-)时应在新节点中检查的内容。
 
 ### 节点版本 2
 
