@@ -25,7 +25,7 @@ description: Use when the user asks to 汉化并部署 a documentation site, 收
 
 ## CI 模式协议
 
-env 注入参数：`UPSTREAM_REPO`（上游 git 仓库，**可空=闭源站镜像汉化**）、`DOCS_URL`、`SITE_MODE`（`mirror`=在线文档站镜像/翻译，缺省；`from-md`=上游仅仓库 Markdown，走「自建模式」节；`design`=已译 Markdown 站出设计稿自建并行站，走「设计稿模式」节）、`SLUG`（可空，workflow 从仓库名/域名自动推导；design 模式为派生的 `<源站 slug>-site`）、`SOURCE_SLUG`/`SOURCE_DIR`（仅 design：源站 slug 与其中文站目录）、`DESIGN_NOTES`（仅 design：设计倾向补充，可空）、`SUBDIR`（monorepo 子目录，可空）、`SCOPE`（范围裁剪，可空）、`GLOSSARY_NOTES`（可空）、`DEPLOY_MODE`（auto=自动合 master 上线 / review=建 PR 等人工，缺省 auto）、`ISSUE_NUMBER`、`RESUME`（1=续跑，0=全新）。
+env 注入参数：`UPSTREAM_REPO`（上游 git 仓库，**可空=闭源站镜像汉化**）、`DOCS_URL`、`SITE_MODE`（`mirror`=在线文档站镜像/翻译，缺省；`from-md`=上游仅仓库 Markdown，走「自建模式」节；`design`=已译 Markdown 站出设计稿自建并行站，走「设计稿模式」节）、`SLUG`（可空，workflow 从仓库名/域名自动推导；design 模式为派生的 `<源站 slug>-site`）、`SOURCE_SLUG`/`SOURCE_DIR`（仅 design：源站 slug 与其中文站目录）、`DESIGN_NOTES`（仅 design：设计倾向补充，可空）、`SUBDIR`（monorepo 子目录，可空）、`SCOPE`（范围裁剪，可空）、`GLOSSARY_NOTES`（可空）、`DEPLOY_MODE`（auto=自动合 master 上线 / review=建 PR 等人工，缺省 auto）、`ISSUE_NUMBER`、`RESUME`（1=续跑，0=全新）、`RUN_STARTED`（本 run 开始时刻 ISO——临期收敛计时基准，见进度纪律）。
 
 ### 状态契约（STATUS 文件）
 
@@ -41,7 +41,8 @@ env 注入参数：`UPSTREAM_REPO`（上游 git 仓库，**可空=闭源站镜�
 
 1. 读 `./$SLUG-docs-cn/.translation-state/progress.md`——**权威状态，git 已提交内容为准**；issue 线程（`gh issue view $ISSUE_NUMBER --comments`）只作对照参考
 2. 抽查已提交批次构建绿（不重译已 commit 的批次）
-3. 从 progress.md 的「下一步」继续
+3. 顶端若是 `WIP: 异常中断残留` 提交（workflow 残留兜底步的死后产物，issue #31 起）：先核对其中内容再决定采用或重做——它可能是写了一半的批次，**不算已验收批次**
+4. 从 progress.md 的「下一步」继续
 
 ### 推送凭据口径（CI）
 
@@ -58,6 +59,7 @@ push 一律用 checkout 预配的 origin 凭据（`DOCS_CN_PAT`，fine-grained P
 2. **立即 `git push origin HEAD` checkpoint**（本地模式无此步）
 3. `node /tmp/gh-comment/gh-comment.cjs post --issue $ISSUE_NUMBER --file <正文文件>` 回帖一行进度（批次名/页数/状态）
 4. 死于任何时刻最多丢当前未提交批——**不要攒大 commit**
+5. **临期收敛**（issue #31 起，防 job 硬超时腰斩）：`RUN_STARTED`（env，ISO）= 本 run 开始时刻，job 硬超时 350 分钟；每完成一批用 `date -u +%s` 与 `date -u -d "$RUN_STARTED" +%s` 对比估已用时——**剩 <25 分钟不开新批次**：当前批收尾 commit+push；全部批次已完成则照常收官写 `done`，否则 STATUS 写 `paused:needs-input` 并回帖「临期收敛：剩 N 批未完成，评论 /continue 继续」（把保上下文做在死前，而非死后靠残留兜底步）
 
 ### 429 / 额度协议
 
@@ -245,3 +247,4 @@ curl -s https://github.com/lif3ng-vibe/docs-compare/releases/download/latest/sit
 | from-md 设计稿未 push 就回帖 | raw URL 404，用户看不到截图 | 先 checkpoint push 再回帖（截图路径随分支提交） |
 | from-md 无上游工程时另选冷门框架 | CI 构建段无先例可抄，构建段返工 | 默认 Astro Starlight；跟随上游框架仅当其自带站点工程 |
 | 结束不写 STATUS 文件 | workflow 判 unknown 走失败回帖路径 | done/paused:* 状态契约，checkpoint 随带 |
+| 临期（剩 <25 分钟）仍开新批次 | job 350 分钟硬超时到点强杀，死在批中 | 对比 RUN_STARTED 临期收敛：只收官 push + 回帖（进度纪律第 5 条，issue #31） |
