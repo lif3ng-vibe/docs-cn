@@ -18,8 +18,8 @@
 | B6 | Build② flow-logic/integrate-ai/manage-workflows/understand-workflows | 56 | ✅ | 419dbd10 |
 | B7 | Build③ understand-workflows 全系+work-with-data 全系+ways-of-building | 60 | ✅ | 54b2dd88 |
 | B8 | Connect① MCP/API 概览+CLI/SDK+create-nodes reference base-files | 21 | ✅ | 7c5450e9 |
-| B9 | Connect② create-nodes | ~45 | ⬜ | |
-| B10 | Administer 全部 | 70 | ⬜ | |
+| B9 | Connect② create-nodes 余量/n8n-api 全系/workflow-sdk | 69 | ✅ | 4ee17069 |
+| B10 | Administer 全部（WIP 残留 69 页核对采用 + 补译 work-with-environments） | 70 | ✅ | c8f0fbb0 |
 | B11 | Contribute + changelog 迁移指南（口径待用户：release-notes 历史长卷 37 万字节是否全译） | 10+ | ⬜ | |
 | B12+ | 集成节点参考 integrations/*（967 页，按子目录分批） | 967 | ⬜ | |
 | BZ | 终检（锚点+残留+CJK 粗体）+ 阶段 B 构建 + 阶段 C 五处同步 | - | ⬜ | |
@@ -32,6 +32,8 @@
 - B1 附加：post-import-fixes（HTML CDN 图补下载 96 张+改写 158、图标清除 15、非 .md 内链归化 10）、跨页锚点回修 v2（自动配对 152 条）
 - B2（60 页）：deploy/host-n8n 全系配置与运维（环境变量参考 30 页、配置示例 15 页、scaling/队列模式/持久化调度器等 15 页）
 - B3（43 页）：scaling 5 + security 15 + set-up-apps/assistant 2 + task-runners/CLI/用户管理 4 + OEM 4 + AI starter kit 1 + install-options 12（install-with-npm 标题 id 数 +1（译员补显式锚点），自动配对跳过、显式映射兜底）
+- B9（69 页）：create-nodes 余量 18 + n8n-api 全系 47（build-and-run/instance-operations/instance-settings/models/pagination）+ workflow-sdk 3 + CLI 1（API 参考页 OpenAPI JSON/端点/参数名原样保留）
+- B10（70 页）：administer 全板块——environments 13、manage-credentials 7、manage-users-and-access 22、observe-and-log 3、policies-and-limits 8、readme/understand-feature-availability/use-source-control-and-environments 全系 17（显式锚点 189 处保留；understand-feature-availability 入站锚点约 60 条由自动配对回修）
 
 ## 锚点状态
 
@@ -45,9 +47,9 @@
 
 ## 板块进度
 
-- Get started+杂项 ✅｜Deploy ✅（152）｜Build ✅（159）｜Connect ⬜（90）｜Administer ⬜（70）｜Contribute ⬜｜集成参考 ⬜（967）｜changelog 口径待用户
+- Get started+杂项 ✅｜Deploy ✅（152）｜Build ✅（159）｜Connect ✅（90）｜Administer ✅（70）｜Contribute ⬜｜集成参考 ⬜（967）｜changelog：release-notes 历史长卷按默认口径 A（保留英文 + 页首中文导读，B0 回帖已声明，用户未改选）
 
 ## 下一步
 
-1. B3（deploy/use-n8n-cloud+troubleshooting，43 页，清单 /tmp/batch-deploy-3.txt）起继续；每批链 = 2 并发子代理 → post-fix → fix-bold-cjk → 构建 → repair-inbound-anchors → 重建校验（锚点差分+粗体+残留分诊）→ commit+push+回帖
-2. 全部批次完 → 阶段 B（`DOCS_BASE=/docs-cn/n8n/` 构建演练）→ 阶段 C 五处同步 → done
+1. B11 Contribute + changelog 迁移指南（~10 页）→ B12+ 集成节点参考 integrations/*（967 页，按子目录分批）；每批链 = 2 并发子代理 → post-fix → fix-bold-cjk → 构建 → repair-inbound-anchors → 重建校验（锚点差分+粗体+残留分诊）→ commit+push+回帖
+2. 全部批次完 → 终检 → 阶段 B（`DOCS_BASE=/docs-cn/n8n/` 构建演练）→ 阶段 C 五处同步 → done
