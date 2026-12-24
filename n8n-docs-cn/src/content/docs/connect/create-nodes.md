@@ -1,0 +1,26 @@
+---
+title: "Create nodes"
+description: "Plan, build, test, and deploy a custom n8n node."
+---
+
+
+Plan, build, test, and deploy a custom n8n node.
+
+Plan, build, test, and deploy a custom n8n node.
+
+## In this section
+
+* [Overview](/connect/create-nodes/overview/): what node creation involves, and how to get started.
+* [Plan your node](/connect/create-nodes/plan-your-node/): choose a node type, building style, and file structure.
+* [Build your node](/connect/create-nodes/build-your-node/): set up your environment and write the node.
+* [Test your node](/connect/create-nodes/test-your-node/): run your node locally, lint it, and troubleshoot issues.
+* [Deploy your node](/connect/create-nodes/deploy-your-node/): submit a community node, or install a private node.
+
+## Related resources
+
+* [Connect](/connect/readme/)
+* [n8n API](/connect/n8n-api/)
+* [n8n CLI](/connect/n8n-cli/)
+* [Connect to n8n MCP server](/connect/connect-to-n8n-mcp-server/)
+* [Connect to the n8n docs MCP server](/connect/connect-to-n8n-docs-mcp-server/)
+

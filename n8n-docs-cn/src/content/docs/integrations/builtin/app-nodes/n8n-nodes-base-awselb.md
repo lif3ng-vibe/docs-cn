@@ -1,0 +1,51 @@
+---
+title: "AWS Elastic Load Balancing"
+---
+
+
+Learn how to use the AWS Elastic Load Balancing node in n8n. Follow technical documentation to integrate AWS Elastic Load Balancing node into your workflows.
+
+Use the AWS Elastic Load Balancing node to automate work in AWS ELB, and integrate AWS ELB with other applications. n8n has built-in support for a wide range of AWS ELB features, including adding, getting, removing, deleting certificates and load balancers.
+
+On this page, you'll find a list of operations the AWS ELB node supports and links to more resources.
+
+:::note
+**Credentials**
+
+Refer to [AWS ELB credentials](/integrations/builtin/credentials/aws/) for guidance on setting up authentication.
+:::
+
+## Operations <a id="operations"></a>
+
+* Listener Certificate
+  * Add
+  * Get Many
+  * Remove
+* Load Balancer
+  * Create
+  * Delete
+  * Get
+  * Get Many
+
+This node supports creating and managing application and network load balancers. It doesn't currently support gateway load balancers.
+
+## Templates and examples <a id="templates-and-examples"></a>
+
+[Browse AWS Elastic Load Balancing node documentation integration templates](https://n8n.io/integrations/aws-elb) or [search all templates](https://n8n.io/workflows/)
+
+## Related resources <a id="related-resources"></a>
+
+Refer to [AWS ELB's documentation](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html) for more information on this service.
+
+### What to do if your operation isn't supported <a id="what-to-do-if-your-operation-isnt-supported"></a>
+
+If this node doesn't support the operation you want to do, you can use the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to call the service's API.
+
+You can use the credential you created for this service in the HTTP Request node:
+
+1. In the HTTP Request node, select **Authentication** > **Predefined Credential Type**.
+2. Select the service you want to connect to.
+3. Select your credential.
+
+Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) for more information.
+

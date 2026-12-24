@@ -1,0 +1,21 @@
+---
+title: "Webex by Cisco Trigger"
+---
+
+
+Learn how to use the Webex by Cisco Trigger node in n8n. Follow technical documentation to integrate Webex by Cisco Trigger node into your workflows.
+
+[Webex by Cisco](https://webex.com/) is a web conferencing and videoconferencing application.
+
+:::note
+**Credentials**
+
+Refer to the [Webex by Cisco credentials documentation](/integrations/builtin/credentials/ciscowebex/) for authentication information for this node.
+:::
+
+:::note
+**Examples and templates**
+
+For usage examples and templates to help you get started, refer to n8n's [Webex by Cisco Trigger integrations](https://n8n.io/integrations/webex-by-cisco-trigger/) page.
+:::
+

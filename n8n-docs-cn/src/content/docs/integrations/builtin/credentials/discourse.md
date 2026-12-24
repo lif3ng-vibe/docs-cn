@@ -1,0 +1,34 @@
+---
+title: "Discourse credentials"
+---
+
+
+Documentation for Discourse credentials. Use these credentials to authenticate Discourse in n8n, a workflow automation platform.
+
+You can use these credentials to authenticate the following nodes:
+
+* [Discourse](/integrations/builtin/app-nodes/n8n-nodes-base-discourse/)
+
+## Prerequisites <a id="prerequisites"></a>
+
+* Host an instance of [Discourse](https://discourse.org/)
+* Create an account on your hosted instance and make sure that you are an admin
+
+## Supported authentication methods <a id="supported-authentication-methods"></a>
+
+* API key
+
+## Related resources <a id="related-resources"></a>
+
+Refer to [Discourse's API documentation](https://docs.discourse.org/) for more information about the service.
+
+## Using API key <a id="using-api-key"></a>
+
+To configure this credential, you'll need:
+
+* The **URL** of your Discourse instance, for example `https://community.n8n.io`
+* An **API Key**: Create an API key through the Discourse admin panel. Refer to the [Discourse create and configure an API key documentation](https://meta.discourse.org/t/create-and-configure-an-api-key/230124) for instructions on creating an API key and specifying a username.
+* A **Username**: Use your own name, `system`, or another user.
+
+Refer to the Authentication section of the [Discourse API documentation](https://docs.discourse.org/) for examples.
+

@@ -1,0 +1,21 @@
+---
+title: "Eventbrite Trigger"
+---
+
+
+Learn how to use the Eventbrite Trigger node in n8n. Follow technical documentation to integrate Eventbrite Trigger node into your workflows.
+
+[Eventbrite](https://www.eventbrite.com/) is an event management and ticketing website. The service allows users to browse, create, and promote local events.
+
+:::note
+**Credentials**
+
+Refer to the [Eventbrite credentials documentation](/integrations/builtin/credentials/eventbrite/) for authentication information for this node.
+:::
+
+:::note
+**Examples and templates**
+
+For usage examples and templates to help you get started, refer to n8n's [Eventbrite Trigger integrations](https://n8n.io/integrations/eventbrite-trigger/) page.
+:::
+

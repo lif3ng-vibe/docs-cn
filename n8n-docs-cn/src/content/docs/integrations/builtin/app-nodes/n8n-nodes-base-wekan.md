@@ -1,0 +1,70 @@
+---
+title: "Wekan"
+---
+
+
+Learn how to use the Wekan node in n8n. Follow technical documentation to integrate Wekan node into your workflows.
+
+Use the Wekan node to automate work in Wekan, and integrate Wekan with other applications. n8n has built-in support for a wide range of Wekan features, including creating, updating, deleting, and getting boards and cards.
+
+On this page, you'll find a list of operations the Wekan node supports and links to more resources.
+
+:::note
+**Credentials**
+
+Refer to [Wekan credentials](/integrations/builtin/credentials/wekan/) for guidance on setting up authentication.
+:::
+
+## Operations <a id="operations"></a>
+
+* Board
+  * Create a new board
+  * Delete a board
+  * Get the data of a board
+  * Get all user boards
+* Card
+  * Create a new card
+  * Delete a card
+  * Get a card
+  * Get all cards
+  * Update a card
+* Card Comment
+  * Create a comment on a card
+  * Delete a comment from a card
+  * Get a card comment
+  * Get all card comments
+* Checklist
+  * Create a new checklist
+  * Delete a checklist
+  * Get the data of a checklist
+  * Returns all checklists for the card
+* Checklist Item
+  * Delete a checklist item
+  * Get a checklist item
+  * Update a checklist item
+* List
+  * Create a new list
+  * Delete a list
+  * Get the data of a list
+  * Get all board lists
+
+## Templates and examples <a id="templates-and-examples"></a>
+
+[Browse Wekan node documentation integration templates](https://n8n.io/integrations/wekan) or [search all templates](https://n8n.io/workflows/)
+
+### What to do if your operation isn't supported <a id="what-to-do-if-your-operation-isnt-supported"></a>
+
+If this node doesn't support the operation you want to do, you can use the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to call the service's API.
+
+You can use the credential you created for this service in the HTTP Request node:
+
+1. In the HTTP Request node, select **Authentication** > **Predefined Credential Type**.
+2. Select the service you want to connect to.
+3. Select your credential.
+
+Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) for more information.
+
+## Load all the parameters for the node <a id="load-all-the-parameters-for-the-node"></a>
+
+To load all the parameters, for example, Author ID, you need to give admin permissions to the user. Refer to the [Wekan documentation](https://github.com/wekan/wekan/wiki/Features#members-click-member-initials-or-avatar--permissions-adminnormalcomment-only) to learn how to change permissions.
+

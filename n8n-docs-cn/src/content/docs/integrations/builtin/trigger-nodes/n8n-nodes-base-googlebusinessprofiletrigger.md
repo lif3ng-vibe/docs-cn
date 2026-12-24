@@ -1,0 +1,29 @@
+---
+title: "Google Business Profile Trigger"
+---
+
+
+Learn how to use the Google Business Profile Trigger node in n8n. Follow technical documentation to integrate Google Business Profile Trigger node into your workflows.
+
+Use the Google Business Profile Trigger node to respond to events in [Google Business Profile](https://www.google.com/business/) and integrate Google Business Profile with other applications. n8n has built-in support for responding to new reviews.
+
+On this page, you'll find a list of events the Google Business Profile Trigger node can respond to and links to more resources.
+
+:::note
+**Credentials**
+
+Refer to the [Google credentials documentation](/integrations/builtin/credentials/google/) for authentication information for this node.
+:::
+
+## Events <a id="events"></a>
+
+* Review Added
+
+## Related resources <a id="related-resources"></a>
+
+n8n provides an app node for Google Business Profile. Refer to the [Google Business Profile node documentation](/integrations/builtin/app-nodes/n8n-nodes-base-googlebusinessprofile/) for more information.
+
+View [example workflows and related content](https://n8n.io/integrations/google-business-profile-trigger/) on n8n's website.
+
+Refer to [Google Business Profile's documentation](https://developers.google.com/my-business/reference/rest) for details about their API.
+

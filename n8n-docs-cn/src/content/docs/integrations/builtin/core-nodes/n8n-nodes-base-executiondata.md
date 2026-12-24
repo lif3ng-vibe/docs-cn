@@ -1,0 +1,41 @@
+---
+title: "Execution Data"
+---
+
+
+Documentation for the Execution Data node in n8n, a workflow automation platform. Includes guidance on usage, and links to examples.
+
+Use this node to save metadata for workflow executions. You can then search by this data in the **Executions** list.
+
+You can retrieve custom execution data during workflow execution using the Code node. Refer to [Custom executions data](/build/understand-workflows/understand-executions/customize-executions-data/) for more information.
+
+:::note
+**Feature availability**
+
+Custom executions data is available on:
+
+* **n8n Cloud:** Pro, Enterprise
+* **Self-hosted:** Registered Community, Enterprise
+  :::
+
+## Operations <a id="operations"></a>
+
+* Save Execution Data for Search
+
+## Data to Save <a id="data-to-save"></a>
+
+Add a **Saved Field** for each key/value pair of metadata you'd like to save.
+
+## Limitations <a id="limitations"></a>
+
+The Execution Data node has the following restrictions when storing execution metadata:
+
+* `key`: limited to 50 characters
+* `value`: limited to 512 characters
+
+If either the `key` or `value` exceed the above limitations, n8n truncates to their maximum length and outputs a log entry.
+
+## Templates and examples <a id="templates-and-examples"></a>
+
+[Browse Execution Data integration templates](https://n8n.io/integrations/execution-data) or [search all templates](https://n8n.io/workflows/)
+

@@ -1,0 +1,41 @@
+---
+title: "Configure n8n"
+description: "Configure a self-hosted n8n instance, including database, security, scaling, and license settings."
+---
+
+
+Configure a self-hosted n8n instance, including database, security, scaling, and license settings.
+
+Configure a self-hosted n8n instance, including database, security, scaling, and license settings.
+
+## In this section
+
+* [Basic configuration](/deploy/host-n8n/configure-n8n/basic-configuration/): set environment variables, and browse configuration examples.
+* [Choose n8n's database](/deploy/host-n8n/configure-n8n/choose-n8ns-database/): SQLite and PostgreSQL configuration.
+* [External hooks](/deploy/host-n8n/configure-n8n/external-hooks/): run your own code at specific points in n8n's lifecycle.
+* [Use the command line](/deploy/host-n8n/configure-n8n/use-the-command-line/): the n8n CLI reference.
+* [User management](/deploy/host-n8n/configure-n8n/user-management/): manage users on a self-hosted instance.
+* [Change instance owner email](/deploy/host-n8n/configure-n8n/change-instance-owner-email/): update the email address of the instance owner.
+* [Manage settings using environment variables](/deploy/host-n8n/configure-n8n/manage-settings-using-environment-variables/): configure instance settings without the UI.
+* [Set up task runners](/deploy/host-n8n/configure-n8n/set-up-task-runners/): run Code node executions in external processes.
+* [Expression engines](/deploy/host-n8n/configure-n8n/expression-engines/): how n8n evaluates expressions, and how to move from the legacy engine to the sandboxed engine.
+* [Durable scheduler](/deploy/host-n8n/configure-n8n/durable-scheduler/): make scheduled triggers resilient to restarts.
+* [System tasks](/deploy/host-n8n/configure-n8n/system-tasks/): the Prometheus metrics n8n's system tasks expose.
+* [Set up n8n Assistant](/deploy/host-n8n/configure-n8n/set-up-n8n-assistant/): configure AI-assisted building for self-hosted n8n.
+* [Set up apps](/deploy/host-n8n/configure-n8n/set-up-apps/): enable apps and configure their domain, DNS, and TLS.
+* [Deploy n8n in canvas-only mode](/deploy/host-n8n/configure-n8n/deploy-n8n-in-canvas-only-mode/): restrict an instance to the workflow canvas.
+* [Manage your license](/deploy/host-n8n/configure-n8n/manage-your-license/): activate, renew, and manage your n8n license.
+* [Report usage from air-gapped instances](/deploy/host-n8n/configure-n8n/report-usage-from-air-gapped-instances/): collect daily usage reports from instances that can't reach the internet.
+* [Security](/deploy/host-n8n/configure-n8n/security/): audit, harden, and restrict a self-hosted instance.
+* [Scaling](/deploy/host-n8n/configure-n8n/scaling/): configure n8n for a large number of users, workflows, or executions.
+
+## Related resources
+
+* [Host n8n](/deploy/host-n8n/)
+* [Install options](/deploy/host-n8n/install-options/)
+* [Keep n8n running](/deploy/host-n8n/keep-n8n-running/)
+* [Understand the architecture](/deploy/host-n8n/understand-the-architecture/)
+* [Deploy as an OEM integration](/deploy/host-n8n/deploy-as-an-oem-integration/)
+* [Deploy with the AI starter kit](/deploy/host-n8n/deploy-with-the-ai-starter-kit/)
+* [Compare editions](/deploy/host-n8n/community-edition-features/)
+

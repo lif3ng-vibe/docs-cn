@@ -1,0 +1,80 @@
+---
+title: "Build with AI"
+description: "Everything an AI coding agent needs to write n8n workflows as code: the MCP builder tools, the docs servers, Markdown access, and the recommended order."
+---
+
+
+Everything an AI coding agent needs to write n8n workflows as code: the MCP builder tools, the docs servers, Markdown access, and the recommended order.
+
+This page lists what an AI coding agent needs to write [Workflow SDK](/connect/workflow-sdk/) code for your n8n instance, and the order in which to use it. Point your agent here, or paste the table into its instructions.
+
+## What to connect
+
+| Resource                | Where                                                                                                    | Use it for                                                                                                                                  |
+| ----------------------- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| n8n MCP server          | Your instance, see [Connect to n8n MCP server](/connect/connect-to-n8n-mcp-server/) | The builder tools below, plus workflow, execution, and credential management on your instance                                               |
+| GitBook docs MCP server | `https://docs.n8n.io/~gitbook/mcp`                                                                       | Searching and reading the n8n docs, see [Connect to the n8n docs MCP server](/connect/connect-to-n8n-docs-mcp-server/) |
+| Kapa.ai docs MCP server | `https://n8n.mcp.kapa.ai`                                                                                | Questions the docs alone don't answer: forum threads and blog posts                                                                         |
+| Docs as Markdown        | Append `.md` to any docs URL, or fetch `https://docs.n8n.io/llms.txt` for the index                      | Reading a page without HTML                                                                                                                 |
+| n8n CLI skill           | `n8n-cli skill install --global`, see [n8n CLI](/connect/n8n-cli/)                  | Managing workflows from the terminal with JSON, without an MCP server                                                                       |
+
+The SDK itself ships inside n8n as the `@n8n/workflow-sdk` package. Your agent doesn't install it.
+
+## The builder tools
+
+:::note
+**Feature availability**
+
+The Workflow SDK builder tools are available from n8n 2.12.0. Some tools need a later version, which the table lists.
+:::
+
+These tools on the n8n MCP server read and write Workflow SDK code. Parameters and output are in the [MCP server tools reference](/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference/#workflow-builder).
+
+| Tool                          | What it returns                                                                                                                                                 |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `get_workflow_sdk_reference`  | The SDK reference: how to declare and wire nodes, expressions, and the rules that workflow code must follow. Call it first.                                     |
+| `get_workflow_best_practices` | A guide for one workflow technique, such as `chatbot` or `data_extraction`. Pass `list` to see the techniques. Available from n8n 2.26.0.                       |
+| `search_nodes`                | Node ids and the resource or operation values a node needs, from a service name or a task.                                                                      |
+| `get_node_types`              | TypeScript type definitions for the nodes you plan to use, with their parameters.                                                                               |
+| `explore_node_resources`      | Live options for a node, such as the channels a Slack credential can see. Available from n8n 2.27.0.                                                            |
+| `validate_node_config`        | Checks one node configuration against its schema. Available from n8n 2.25.1.                                                                                    |
+| `validate_workflow`           | Checks a whole file. Returns errors and a hint when the code is invalid.                                                                                        |
+| `create_workflow_from_code`   | Validates the code, saves it as a new workflow, and returns its URL.                                                                                            |
+| `update_workflow`             | Applies an ordered batch of partial changes to an existing workflow, such as `addNode`, `updateNodeParameters`, or `addConnection`. It doesn't take a new file. |
+
+## The order that works
+
+Agents that skip the reference guess the syntax and loop on validation errors. Give your agent this sequence:
+
+1. Call `get_workflow_sdk_reference` once, without `section`.
+2. Call `get_workflow_best_practices` for the technique, when one applies and the instance runs n8n 2.26.0 or later.
+3. Call `search_nodes`, then `get_node_types`, for every node the workflow needs.
+4. Write the file. Declare the nodes first, compose the workflow last, one `export default`.
+5. For a new workflow, call `create_workflow_from_code`. If the code fails to parse, fix what the `hint` says and call it again. If the response has `warnings` or `skippedGroups`, repair them with `update_workflow`.
+6. For an existing workflow, call `update_workflow` with an `operations` array.
+7. Run the workflow once and read the execution with `get_workflow_execution` before reporting success.
+
+:::caution
+`create_workflow_from_code` saves the workflow but doesn't publish it. Publish the workflow in the editor, or call `publish_workflow`, before a trigger can fire.
+:::
+
+## A prompt to start from
+
+Paste this into your agent and change the last sentence:
+
+```
+You build n8n workflows as Workflow SDK code through the n8n MCP server.
+Before writing code, call get_workflow_sdk_reference once, without a section.
+For each node, call search_nodes and get_node_types to get the exact type id, version, and parameter names.
+Write one file with export default workflow(...). Call create_workflow_from_code.
+If it returns an error, fix the code and call it again. Then return the workflow URL.
+Task: build a workflow that ...
+```
+
+## Related resources
+
+* [Workflow SDK](/connect/workflow-sdk/)
+* [Quickstart](/connect/workflow-sdk/quickstart/)
+* [MCP client connection examples](/connect/connect-to-n8n-mcp-server/mcp-client-examples/)
+* [Connect to the n8n docs MCP server](/connect/connect-to-n8n-docs-mcp-server/)
+
