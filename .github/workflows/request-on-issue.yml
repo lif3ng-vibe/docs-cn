@@ -28,7 +28,10 @@ name: Repo request（任意需求：提案→continue→执行）
 # - Push 权限预检（仅执行阶段）：workflow 文件推送需 fine-grained PAT 的 Workflows
 #   写权限，先验证再烧 token；临时预检文件会被 GitHub 注册成 workflow，故必须是合法
 #   且仅 workflow_dispatch 的空壳，加减两 commit 后 PR diff 净值为零
-# - 硬超时 timeout-minutes: 350（GitHub job 上限 360，留余量）
+# - 硬超时 timeout-minutes: 350（GitHub job 上限 360，留余量）。到点强杀整 job：失败回帖走
+#   scripts/ci-fail-reply.mjs 归因（RUN_STARTED 已运行时长 ≥340 分钟且退出码未及写入 → 判
+#   「硬超时」，issue #31——旧版内联脚本 set -u 下读未写入的 CLAUDE_CODE 先崩，零回帖），
+#   残留兜底步把未推 checkpoint 与工作区半成品补推上分支，评论 continue 从断点续跑
 # - claude 走自定义中转端点：secrets ANTHROPIC_BASE_URL / ANTHROPIC_AUTH_TOKEN
 #   （可选 ANTHROPIC_MODEL 指定中转端模型名）
 
@@ -178,6 +181,10 @@ jobs:
           mkdir -p /tmp/gh-comment
           cp scripts/gh-comment.cjs scripts/fix-comment-links.mjs scripts/comment-link-audit.mjs /tmp/gh-comment/
           node /tmp/gh-comment/gh-comment.cjs selftest 2>&1 || echo "⚠️ 包装器自检失败——回帖走降级路径（原文发出）"
+          # ci-fail-reply（失败回帖归因模块）同样以 master 检出树为准复制到 /tmp：失败场景下
+          # 分支工作树可能是坏树或旧分支没这文件——失败回帖步优先用 /tmp 副本
+          cp scripts/ci-fail-reply.mjs /tmp/gh-comment/ 2>/dev/null \
+            || echo "⚠️ master 尚无 ci-fail-reply.mjs——失败回帖步将走降级路径"
 
       - name: 提案阶段开工回帖
         if: env.DOCS_RUN != 'false' && env.REQUEST_PHASE == 'propose'
@@ -287,6 +294,8 @@ jobs:
 
           先了解全貌：README.md、PRODUCT.md、DESIGN.md、sites.json、package.json、scripts/ 与 .github/workflows/ 的文件清单；涉及具体站点或汉化管线时再读 .claude/skills/publishing-docs-cn/SKILL.md 与对应站点工程的 README。分析方式 = 入口文件 + 针对性抽查，不要全量扫描站点目录（node_modules/dist 一律跳过）。
 
+          临期收敛（防 job 硬超时腰斩，issue #31）：RUN_STARTED（env 已注入，ISO）= 本 run 开始时刻，job 硬超时 350 分钟；剩 <25 分钟停止扩展分析，立即产出提案回帖 + STATUS=PROPOSED 收尾。
+
           任务 issue：#${ISSUE_NUMBER}——gh issue view ${ISSUE_NUMBER} 读标题/正文/评论。表单字段：需求描述（必填）、验收标准（可选）、约束（可选）、执行方式（合并策略，与方案内容无关）。评论里若有用户补充说明，一并纳入。
 
           回帖出口（硬性）：全部回帖一律 node /tmp/gh-comment/gh-comment.cjs post --issue ${ISSUE_NUMBER} --file <正文文件> 发出（包装器先 lint/autofix 链接粘连再发，勿直接 gh issue comment）；正文里裸 URL 一律写成 Markdown 链接 [文字](URL)，不得不用裸 URL 时其后必须留空格或换行，链接目标里不写全角标点。
@@ -318,7 +327,7 @@ jobs:
 
           上下文重建（开工必做）：
           1. gh issue view ${ISSUE_NUMBER} --comments 通读全部评论：找 <!-- request-proposal --> 提案评论；用户最新的 continue 评论 = 选定与修订指令（带方案号按其选，带修订要求逐条落实；裸 continue = 推荐方案；若是对你此前 needs-input 提问的答复，按答复继续）
-          2. RESUME=1 时：先 git log --oneline -30 与 issue 评论对齐——已 commit 的批次绝不重做，从断点继续；RESUME=0 全新开工
+          2. RESUME=1 时：先 git log --oneline -30 与 issue 评论对齐——已 commit 的批次绝不重做，从断点继续（顶端「WIP: 异常中断残留」提交是残留兜底步的死后产物，先核对其中内容再决定采用或重做，不算已验收批次）；RESUME=0 全新开工
           3. 读需求涉及的模块；涉及汉化管线先读 .claude/skills/publishing-docs-cn/SKILL.md 对应节；涉及站点工程读其项目内 README/构建配方
 
           执行纪律：
@@ -328,6 +337,7 @@ jobs:
           - 完成判据 = 表单「验收标准」逐条达成（表单没给验收标准时，按提案里承诺的验证方式逐条对照）
           - 不确定点协议：需求歧义/构建挂死/多方案难取舍/与约束冲突 → 不许猜：node /tmp/gh-comment/gh-comment.cjs post --issue ${ISSUE_NUMBER} --file <正文文件> 提问（附证据与候选项）→ gh issue edit ${ISSUE_NUMBER} --add-label needs-input → STATUS 写 paused:needs-input → push 后正常退出
           - 持续 429 / 额度耗尽：回帖说明（已完成/剩余/如何 continue）→ gh issue edit ${ISSUE_NUMBER} --add-label quota-blocked → STATUS 写 paused:quota → 正常退出
+          - 临期收敛（防 job 硬超时腰斩，issue #31）：RUN_STARTED（env 已注入，ISO）= 本 run 开始时刻，job 硬超时 350 分钟；每完成一批用 date -u +%s 与 date -u -d "$RUN_STARTED" +%s 对比估已用时，剩 <25 分钟不开新批次——当前批收尾 commit+push；全部批次已完成则照常收官写 done，否则 STATUS 写 paused:needs-input 并回帖「临期收敛：剩 N 批未完成，评论 continue 继续」（把保上下文做在死前，而非死后靠残留兜底）
 
           收官（全部批次完成且验收达成）：
           - git fetch origin master && git merge --no-edit origin/master（冲突解不了 → 按不确定点协议回帖暂停；能解就解，规则 = 双方改动并存，合并后重跑受影响校验）
@@ -363,6 +373,46 @@ jobs:
           echo "CLAUDE_STATUS=$STATUS" >> "$GITHUB_ENV"
           echo "CONTRACT_END=$CONTRACT_END" >> "$GITHUB_ENV"
           echo "claude 退出码=$CLAUDE_CODE，phase=$REQUEST_PHASE，STATUS=$STATUS，CONTRACT_END=$CONTRACT_END"
+
+      - name: 残留兜底 push（死后保上下文：补推未推 checkpoint + 半成品 WIP commit）
+        # issue #31：执行阶段死于超时/被杀时，最后一批可能已 commit 未 push、工作区半成品散落——
+        # 全部补推上 request 分支（不合并不上线，continue 从断点续跑），失败回帖步随后引用
+        # checkpoint sha。仅执行阶段：提案阶段工作树是 master，绝不能把 master 工作树 WIP 推上去。
+        # 门禁/预检失败时不跑（分支可能未检出）；best-effort：任何失败只警告，不挡失败回帖步
+        if: always() && env.DOCS_RUN != 'false' && env.REQUEST_PHASE == 'execute' && env.RESUME != '' && steps.preflight.outcome != 'failure' && (!startsWith(env.CLAUDE_CODE, '0') || failure() || (env.CLAUDE_STATUS != 'done' && !startsWith(env.CLAUDE_STATUS, 'paused')))
+        run: |
+          set -uo pipefail
+          if [ -z "${BRANCH:-}" ]; then
+            echo "::warning::BRANCH 未写入，残留兜底跳过"
+            exit 0
+          fi
+          git config user.name "lifeng" || true
+          git config user.email "294916781@qq.com" || true
+          # ① 已 commit 未 push 的 checkpoint 补推（幂等：已同步时 push 报 up-to-date 退出 0）
+          if git push origin "HEAD:$BRANCH"; then
+            echo "✅ checkpoint 已确保在远端 $BRANCH"
+          else
+            echo "::warning::checkpoint 补推失败——continue 首批会重试"
+          fi
+          # ② 工作区半成品 → WIP commit + push（>2000 文件疑似坏树形态，放弃防污染分支；
+          #    瞬时文件（claude-run.log 等）已进 .gitignore 不会混入）
+          if [ -n "$(git status --porcelain)" ]; then
+            git add -A
+            N="$(git diff --cached --numstat | wc -l)"
+            if [ "$N" -gt 2000 ]; then
+              echo "::warning::残留改动 $N 个文件，疑似坏树形态，放弃 WIP commit"
+              git reset -q
+            elif ! git diff --cached --quiet; then
+              if git commit -q -m "WIP: 异常中断残留（continue 先核对）" && git push origin "HEAD:$BRANCH"; then
+                echo "✅ 工作区半成品已 WIP commit + push"
+              else
+                echo "::warning::WIP commit/push 失败——半成品只在本地，continue 时先核对 git status"
+              fi
+            fi
+          else
+            echo "工作区干净，无半成品"
+          fi
+          exit 0
 
       - name: 提案评论机械校验（STATUS=PROPOSED 时 issue 上必须确有提案评论）
         if: success() && startsWith(env.CLAUDE_CODE, '0') && env.CLAUDE_STATUS == 'PROPOSED'
@@ -435,51 +485,52 @@ jobs:
           gh issue edit "$ISSUE_NUMBER" --remove-label blocked || true
           gh issue edit "$ISSUE_NUMBER" --add-label awaiting-review || true
 
-      - name: 失败回帖（429/静默退出 → quota-blocked；其他 → blocked + continue 指引）
-        # 静默退出 = 退出码 0 但 STATUS 非契约终态（phase:STATUS 见 CONTRACT_END 判定）：
-        # 文件缺失（unknown）、空、claude 自行写的契约外中间态都算
+      - name: 失败回帖（归因走 scripts/ci-fail-reply.mjs 模块，node --test 单测覆盖）
+        # 静默退出 = 退出码 0 但 STATUS 非契约终态（phase:STATUS 终态判定见 CONTRACT_END）：
+        # 文件缺失（unknown）、空、claude 自行写的契约外中间态都算。
+        # job 级 timeout 强杀 → CLAUDE_CODE 未及写入，模块按 RUN_STARTED 已运行时长判「硬超时」
+        # 并回帖（litellm 实录 issue #31：旧版内联脚本 set -u 下读未定义变量先崩，零回帖）
         if: always() && env.DOCS_RUN != 'false' && steps.preflight.outcome != 'failure' && (!startsWith(env.CLAUDE_CODE, '0') || failure() || env.CONTRACT_END != '1')
         env:
           GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -euo pipefail
-          if [ -f claude-run.log ] && grep -q 'Background tasks still running' claude-run.log; then
-            LABEL="blocked"
-            REASON="后台子代理被 print 模式等待上限截断（退出码 0，STATUS=${CLAUDE_STATUS:-空}）——CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0 未生效或 CLI 行为变更"
-            NEXT="评论 \`continue\` 从断点续跑（已完成批次不会重做）；并核对运行步的 CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS 环境变量是否仍被当前 CLI 版本识别。"
-          elif [ -f claude-run.log ] \
-             && grep -Eiq 'API Error:.*(429|529|rate.?limit|overloaded)|rate_limit_error|usage limit (reached|exceeded)|insufficient (credits?|balance|quota|funds)' claude-run.log; then
-            # 只认 API 错误行形态——裸 grep '429' 会误命中收官叙述里的历史叙述
-            LABEL="quota-blocked"
-            REASON="额度/限流耗尽（claude 日志见 API Error 429/限流/credit 不足）"
-            NEXT="等额度恢复后在本 issue 评论 \`continue\`，CI 会从最后一次断点续跑，已完成批次不会重做。"
-          elif [ "${CLAUDE_CODE}" = "0" ] && [ "${CONTRACT_END:-0}" = "0" ]; then
-            LABEL="quota-blocked"
-            REASON="claude 中途静默退出（退出码 0 但 STATUS=${CLAUDE_STATUS:-空}——未按状态契约写终态，通常死在批次中途）——常见为端点断流或额度耗尽"
-            NEXT="评论 \`continue\` 从断点续跑（已完成批次不会重做）；反复出现请检查中转端点额度与稳定性。"
-          elif [ "${CLAUDE_CODE}" != "0" ]; then
-            LABEL="blocked"
-            REASON="claude 进程异常退出（退出码 ${CLAUDE_CODE}）"
-            NEXT="检查下方日志末尾定位原因；处理后评论 \`continue\` 从断点续跑。"
-          else
-            LABEL="blocked"
-            REASON="claude 正常退出，但收尾阶段失败（提案机械校验 / 合并或 PR 创建之一）"
-            NEXT="常见三种：① 交付物问题——\`continue\` 从断点续跑修复；② 合并冲突——\`continue\` 后 CI 解冲突（双方改动并存）；③ 若日志见 GitHub Actions is not permitted to create or approve pull requests——仓库 Settings → Actions → General 取消勾选「Forbid GitHub Actions from creating or approving pull requests」后重跑。看 run 日志定位。"
+          if [ -z "${ISSUE_NUMBER:-}" ]; then
+            echo "::warning::ISSUE_NUMBER 未写入（门禁早期失败），失败无处回帖——看本 run 日志"
+            exit 0
           fi
-          {
-            echo "需求执行中断 ⛔ ${REASON}"
-            echo
-            echo "${NEXT}"
-            echo
-            echo "<details><summary>日志末尾（点击展开）</summary>"
-            echo
-            echo '```'
-            if [ -f claude-run.log ]; then tail -c 4000 claude-run.log; else echo "（无日志文件）"; fi
-            echo '```'
-            echo "</details>"
-          } > fail-body.md
-          node /tmp/gh-comment/gh-comment.cjs post --issue "$ISSUE_NUMBER" --file fail-body.md
-          gh issue edit "$ISSUE_NUMBER" --add-label "$LABEL" || true
+          # 归因 → LABEL/正文全在 node 模块里（node 参数默认值天然免疫 unbound；模块以 /tmp
+          # 副本优先，分支工作树坏树/旧分支缺文件都不影响）
+          MOD=/tmp/gh-comment/ci-fail-reply.mjs
+          [ -f "$MOD" ] || MOD=scripts/ci-fail-reply.mjs
+          LABEL=blocked
+          if [ -f "$MOD" ]; then
+            LABEL="$(node "$MOD" --kind request \
+              --phase "${REQUEST_PHASE:-}" \
+              --claude-code "${CLAUDE_CODE:-unknown}" \
+              --claude-status "${CLAUDE_STATUS:-}" \
+              --run-started "${RUN_STARTED:-}" \
+              --log claude-run.log \
+              --branch "${BRANCH:-}" \
+              --run-url "$RUN_URL" \
+              --out fail-body.md)" || { LABEL=blocked; echo "::warning::归因模块异常退出，label 用默认 blocked"; }
+            [ -f fail-body.md ] || printf '需求中断 ⛔（归因模块异常，未产出详情）——评论 `continue` 从断点续跑（已完成批次不会重做）。\n' > fail-body.md
+          else
+            # 模块缺失降级（master/分支均无该文件的过渡期）：最小回帖，绝不静默
+            echo "::warning::ci-fail-reply 模块缺失，降级最小回帖（无归因无上下文包）"
+            {
+              echo "需求中断 ⛔ claude 退出码 ${CLAUDE_CODE:-unknown}，STATUS=${CLAUDE_STATUS:-空}——归因模块缺失，详情看 [run 日志]($RUN_URL)。"
+              echo
+              echo "评论 \`continue\` 从断点续跑（已完成批次不会重做）。"
+            } > fail-body.md
+          fi
+          # post 失败降级 gh issue comment 再兜一道；仍失败 ::warning:: 告警不静默
+          node /tmp/gh-comment/gh-comment.cjs post --issue "$ISSUE_NUMBER" --file fail-body.md \
+            || gh issue comment "$ISSUE_NUMBER" --body-file fail-body.md \
+            || echo "::warning::两种通道发帖都失败——失败回帖未发出，请人工到 issue 说明"
+          gh issue edit "$ISSUE_NUMBER" --add-label "${LABEL:-blocked}" \
+            || echo "::warning::label ${LABEL:-blocked} 打不上——请在 issue 上手动补打"
 
       - name: 回帖链接审计（本 run 发出的评论重跑 lint，粘连自动 edit 更正）
         # 兜底：无论评论走哪条通道发出（包装器 / issue close -c / 动态回帖），本 run 的 bot 评论
@@ -501,5 +552,5 @@ jobs:
         # 非零退出，或退出码 0 但 STATUS 非契约终态（静默退出）——与失败回帖条件同口径
         if: always() && env.DOCS_RUN != 'false' && (!startsWith(env.CLAUDE_CODE, '0') || env.CONTRACT_END != '1')
         run: |
-          echo "::error::claude 退出码 $CLAUDE_CODE，STATUS=${CLAUDE_STATUS:-空}——失败详情与 continue 指引见 issue #${ISSUE_NUMBER} 回帖"
+          echo "::error::claude 退出码 ${CLAUDE_CODE:-unknown}，STATUS=${CLAUDE_STATUS:-空}——失败详情与 continue 指引见 issue #${ISSUE_NUMBER:-?} 回帖"
           exit 1

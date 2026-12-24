@@ -7,3 +7,15 @@ orca-main/
 worktrunk-main/
 gstack-main/
 .request-state/
+
+# CI 管线瞬时文件（run 步中间产物，绝不入库；残留兜底 WIP commit 靠它防污染，issue #31）
+claude-run.log
+compare-run.log
+issue-body.md
+parse-err.log
+parse-err-post.md
+sync-changes.json
+pr-body.md
+done-body.md
+fail-body.md
+audit-report.json
