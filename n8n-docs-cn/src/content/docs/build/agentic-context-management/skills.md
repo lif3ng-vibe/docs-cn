@@ -330,7 +330,7 @@ n8n MCP 服务器提供这些技能工具：
 | `update_skill`      | 修改一条技能。内容变更会创建一个新版本。                    |
 | `delete_skill`      | 删除一条技能。当某个智能体正在使用它时，n8n 会拒绝删除。                        |
 
-技能工具对你能看到的每条技能都可用，无论**为 MCP 客户端启用**设置如何。对于已同步的技能，`search_n8n_skills` 和 `get_skill` 还会返回它的同步状态和来源仓库。各工具的参数与输出请参见 MCP 服务器工具参考中的[技能](/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference/#skills)。
+技能工具对你能看到的每条技能都可用，无论**为 MCP 客户端启用**设置如何。对于已同步的技能，`search_n8n_skills` 和 `get_skill` 还会返回它的同步状态和来源仓库。各工具的参数与输出请参见 MCP 服务器工具参考中的[技能](/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference/#技能)。
 
 ### 用技能来源工具从 GitHub 导入技能
 

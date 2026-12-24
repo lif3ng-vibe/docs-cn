@@ -1,19 +1,19 @@
 ---
-title: "HTTP request helpers"
+title: "HTTP 请求助手"
 ---
 
 
-n8n provides a flexible helper for making HTTP requests, which abstracts away most of the complexity.
+n8n 提供了一个灵活的 HTTP 请求助手（helper），它把大部分复杂性都抽象掉了。
 
 :::note
-**Programmatic style only**
+**仅限程序化风格**
 
-The information in this document is for node building using the programmatic style. It doesn't apply to declarative style nodes.
+本文档中的信息适用于使用程序化风格构建的节点。不适用于声明式风格节点。
 :::
 
-## Usage <a id="usage"></a>
+## 用法 <a id="usage"></a>
 
-Call the helper inside the `execute` function.
+在 `execute` 函数内部调用该助手。
 
 ```typescript
 // If no auth needed
@@ -27,7 +27,7 @@ const response = await this.helpers.httpRequestWithAuthentication.call(
 );
 ```
 
-`options` is an object:
+`options` 是一个对象：
 
 ```typescript
 {
@@ -59,55 +59,54 @@ const response = await this.helpers.httpRequestWithAuthentication.call(
 }	
 ```
 
-`url` is required. The other fields are optional. The default method is `GET`.
+`url` 是必填的。其余字段均为可选。默认方法为 `GET`。
 
-Some notes about the possible fields:
+关于各可选字段的一些说明：
 
-* `body`: you can use a regular JavaScript object for JSON payload, a buffer for file uploads, an instance of FormData for `multipart/form-data`, and `URLSearchParams` for `application/x-www-form-urlencoded`.
-* `headers`: a key-value pair.
-  * If `body` is an instance of `FormData` then n8n adds `content-type: multipart/form-data` automatically.
-  * If `body` is an instance of `URLSearchParams`, then n8n adds `content-type: application/x-www-form-urlencoded`.
-  * To override this behavior, set a `content-type` header.
-* `arrayFormat`: if your query string contains an array of data, such as `const qs = {IDs: [15,17]}`, the value of `arrayFormat` defines how n8n formats it.
-  * `indices` (default): `{ a: ['b', 'c'] }` as `a[0]=b&a[1]=c`
-  * `brackets`: `{ a: ['b', 'c'] }` as `a[]=b&a[]=c`
-  * `repeat`: `{ a: ['b', 'c'] }` as `a=b&a=c`
-  * `comma`: `{ a: ['b', 'c'] }` as `a=b,c`
-* `auth`: Used for Basic auth. Provide `username` and `password`. n8n recommends omitting this, and using `helpers.httpRequestWithAuthentication(...)` instead.
-* `disableFollowRedirect`: By default, n8n follows redirects. You can set this to true to prevent this from happening.
-* `skipSslCertificateValidation`: Used for calling HTTPS services without proper certificate
-* `returnFullResponse`: Instead of returning just the body, returns an object with more data in the following format: `{body: body, headers: object, statusCode: 200, statusMessage: 'OK'}`
-* `encoding`: n8n can detect the content type, but you can specify `arrayBuffer` to receive a Buffer you can read from and interact with.
+* `body`：JSON 载荷可以使用普通的 JavaScript 对象，文件上传可以使用 Buffer，`multipart/form-data` 可以使用 FormData 实例，`application/x-www-form-urlencoded` 可以使用 `URLSearchParams`。
+* `headers`：键值对。
+  * 如果 `body` 是 `FormData` 实例，n8n 会自动添加 `content-type: multipart/form-data`。
+  * 如果 `body` 是 `URLSearchParams` 实例，n8n 会自动添加 `content-type: application/x-www-form-urlencoded`。
+  * 要覆盖这一行为，请设置一个 `content-type` 请求头。
+* `arrayFormat`：如果你的查询字符串包含数组数据，例如 `const qs = {IDs: [15,17]}`，`arrayFormat` 的取值决定了 n8n 如何格式化它。
+  * `indices`（默认）：`{ a: ['b', 'c'] }` 格式化为 `a[0]=b&a[1]=c`
+  * `brackets`：`{ a: ['b', 'c'] }` 格式化为 `a[]=b&a[]=c`
+  * `repeat`：`{ a: ['b', 'c'] }` 格式化为 `a=b&a=c`
+  * `comma`：`{ a: ['b', 'c'] }` 格式化为 `a=b,c`
+* `auth`：用于 Basic auth。需要提供 `username` 和 `password`。n8n 建议省略此项，改用 `helpers.httpRequestWithAuthentication(...)`。
+* `disableFollowRedirect`：默认情况下，n8n 会跟随重定向。将此项设为 true 可以阻止这一行为。
+* `skipSslCertificateValidation`：用于调用证书不合规的 HTTPS 服务
+* `returnFullResponse`：不再只返回响应体，而是返回一个包含更多数据的对象，格式如下：`{body: body, headers: object, statusCode: 200, statusMessage: 'OK'}`
+* `encoding`：n8n 能够自动检测内容类型，但你也可以指定 `arrayBuffer`，以接收一个可供读取和操作的 Buffer。
 
-## Example <a id="example"></a>
+## 示例 <a id="example"></a>
 
-For an example, refer to the [Mattermost node](https://github.com/n8n-io/n8n/blob/master/packages/nodes-base/nodes/Mattermost/v1/MattermostV1.node.ts).
+示例请参阅 [Mattermost 节点](https://github.com/n8n-io/n8n/blob/master/packages/nodes-base/nodes/Mattermost/v1/MattermostV1.node.ts)。
 
-## Deprecation of the previous helper <a id="deprecation-of-the-previous-helper"></a>
+## 旧助手的弃用 <a id="deprecation-of-the-previous-helper"></a>
 
 :::caution
-**Feature availability**
+**功能可用性**
 
-The previous `this.helpers.request(options)` implementation, which used and exposed the `request-promise` library, was removed from n8n 1.0.
+之前使用并暴露 `request-promise` 库的 `this.helpers.request(options)` 实现已在 n8n 1.0 中被移除。
 :::
 
-To minimize incompatibility, n8n made a transparent conversion to another library called `Axios`.
+为了尽量减少不兼容问题，n8n 对其做了到另一个库 `Axios` 的透明转换。
 
-If you are having issues, please report them in the [Community Forums](https://community.n8n.io/) or on [GitHub](https://github.com/n8n-io/n8n/issues).
+如果你遇到问题，请在[社区论坛](https://community.n8n.io/)或 [GitHub](https://github.com/n8n-io/n8n/issues) 上反馈。
 
-## Migration guide to the new helper <a id="migration-guide-to-the-new-helper"></a>
+## 迁移到新助手的指南 <a id="migration-guide-to-the-new-helper"></a>
 
-The new helper is much more robust, library agnostic, and easier to use.
+新助手更加健壮、不依赖特定库，也更容易使用。
 
-New nodes should all use the new helper. You should strongly consider migrating existing custom nodes to the new helper. These are the main considerations when migrating:
+新节点都应使用新助手。你应当认真考虑把现有的自定义节点迁移到新助手。迁移时的主要注意事项如下：
 
-* Accepts `url`. Doesn't accept `uri`.
-* `encoding: null` now must be `encoding: arrayBuffer`.
-* `rejectUnauthorized: false` is now `skipSslCertificateValidation: true`
-* Use `body` according to `content-type` headers to clarify the payload.
-* `resolveWithFullResponse` is now `returnFullResponse` and has similar behavior
+* 接受 `url`。不接受 `uri`。
+* `encoding: null` 现在必须写作 `encoding: arrayBuffer`。
+* `rejectUnauthorized: false` 现在写作 `skipSslCertificateValidation: true`
+* 根据 `content-type` 请求头使用相应的 `body` 来明确载荷类型。
+* `resolveWithFullResponse` 现在是 `returnFullResponse`，行为类似
 
-## Related resources
+## 相关资源
 
-* [Node building reference](/connect/create-nodes/build-your-node/reference/)
-
+* [节点构建参考](/connect/create-nodes/build-your-node/reference/)

@@ -1,25 +1,25 @@
 ---
-title: "Codex files"
+title: "Codex 文件"
 ---
 
 
-The codex file contains metadata about your node. This file is the JSON file at the root of your node. For example, the [`GithubIssues.node.json`](https://github.com/n8n-io/n8n-nodes-starter/blob/master/nodes/GithubIssues/GithubIssues.node.json) file in the n8n starter.
+codex 文件包含关于你节点的元数据。这个文件是位于节点根目录的 JSON 文件。例如 n8n starter 中的 [`GithubIssues.node.json`](https://github.com/n8n-io/n8n-nodes-starter/blob/master/nodes/GithubIssues/GithubIssues.node.json) 文件。
 
-The codex filename must match the node base filename. For example, for a node base file named `GithubIssues.node.ts`, name the codex `GithubIssues.node.json`.
+codex 文件名必须与节点基础文件名一致。例如，节点基础文件名为 `GithubIssues.node.ts` 时，codex 应命名为 `GithubIssues.node.json`。
 
-| Field           | Required | Description                                                                                                                                |
+| 字段            | 必填 | 说明                                                                                  |
 | --------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| `node`          | Yes      | Identifies the node, in the format `<package-name>.<node-name>`. See [Node identifier](#node-identifier).                                  |
-| `nodeVersion`   | Yes      | The version of your node, for example `"1.0"`. See [Node version](#node-version).                                                          |
-| `codexVersion`  | Yes      | The codex file version. The current version is `"1.0"`.                                                                                    |
-| `resources`     | Yes      | Links to your node documentation. See [Documentation links](#documentation-links).                                                         |
-| `categories`    | No       | The categories n8n adds your node to in the nodes panel. See [Node categories](#node-categories).                                          |
-| `subcategories` | No       | The subcategories of your node within a category. See [AI subcategories](#ai-subcategories).                                               |
-| `alias`         | No       | An array of extra search terms that find your node in the nodes panel, for example `["issues", "bug tracker"]` for the GitHub Issues node. |
+| `node`          | 是      | 标识节点，格式为 `<package-name>.<node-name>`。参见[节点标识符](#节点标识符)。                                  |
+| `nodeVersion`   | 是      | 你的节点版本，例如 `"1.0"`。参见[节点版本](#节点版本)。                                                          |
+| `codexVersion`  | 是      | codex 文件的版本。当前版本为 `"1.0"`。                                                                                    |
+| `resources`     | 是      | 指向你的节点文档的链接。参见[文档链接](#文档链接)。                                                         |
+| `categories`    | 否       | n8n 在节点面板中把你的节点归入的类别。参见[节点类别](#node-categories)。                                          |
+| `subcategories` | 否       | 你的节点在某个类别下的子类别。参见 [AI 子类别](#ai-子类别)。                                               |
+| `alias`         | 否       | 一组额外的搜索词，用于在节点面板中找到你的节点，例如 GitHub Issues 节点的 `["issues", "bug tracker"]`。 |
 
-## Example codex file
+## codex 文件示例
 
-This codex file belongs to the GitHub Issues node from the n8n starter, a node named `githubIssues`, published in a package named `n8n-nodes-github`:
+下面的 codex 文件属于 n8n starter 中的 GitHub Issues 节点，节点名为 `githubIssues`，发布在名为 `n8n-nodes-github` 的包中：
 
 ```json
 {
@@ -43,43 +43,43 @@ This codex file belongs to the GitHub Issues node from the n8n starter, a node n
 }
 ```
 
-## Node identifier
+## 节点标识符
 
-The `node` field identifies your node, in the format `<package-name>.<node-name>`:
+`node` 字段标识你的节点，格式为 `<package-name>.<node-name>`：
 
-* `<package-name>` is the `name` in your `package.json`, which starts with `n8n-nodes-` or `@<scope>/n8n-nodes-`.
-* `<node-name>` is the `name` in your main node file.
+* `<package-name>` 是 `package.json` 中的 `name`，以 `n8n-nodes-` 或 `@<scope>/n8n-nodes-` 开头。
+* `<node-name>` 是主节点文件中的 `name`。
 
-For example, if you publish the GitHub Issues node in a package named `n8n-nodes-github`, the `name` in `GithubIssues.node.ts` is `githubIssues`, so `node` is `n8n-nodes-github.githubIssues`.
+例如，如果你把 GitHub Issues 节点发布在名为 `n8n-nodes-github` 的包中，`GithubIssues.node.ts` 中的 `name` 是 `githubIssues`，那么 `node` 就是 `n8n-nodes-github.githubIssues`。
 
-A package can contain more than one node, for example an action node and its trigger. The `<node-name>` part tells them apart, so each node's codex file has a different value, such as `n8n-nodes-github.githubIssues` and `n8n-nodes-github.githubIssuesTrigger`. n8n's built-in nodes use the same format, for example `n8n-nodes-base.github` and `n8n-nodes-base.githubTrigger`.
+一个包可以包含多个节点，例如一个动作节点及其触发器。`<node-name>` 部分用于区分它们，因此每个节点的 codex 文件取值不同，例如 `n8n-nodes-github.githubIssues` 和 `n8n-nodes-github.githubIssuesTrigger`。n8n 的内置节点也使用相同的格式，例如 `n8n-nodes-base.github` 和 `n8n-nodes-base.githubTrigger`。
 
-## Node version
+## 节点版本
 
-The `nodeVersion` field should have the same value as the `version` parameter in your main node file, written as a string with a decimal, for example `"1.0"` or `"2.1"`. It's the version of your node, not the `version` in your `package.json`.
+`nodeVersion` 字段应与主节点文件中的 `version` 参数取值相同，写成带小数的字符串，例如 `"1.0"` 或 `"2.1"`。它是你的节点的版本，而不是 `package.json` 里的 `version`。
 
-If your node has more than one version, use its `defaultVersion`. If it doesn't set one, use the highest version. For example, for a node with `version: [1, 2]`, set `"nodeVersion": "2.0"`.
+如果你的节点有多个版本，请使用它的 `defaultVersion`。如果没有设置，则使用最高的版本。例如，对于 `version: [1, 2]` 的节点，应设置 `"nodeVersion": "2.0"`。
 
-## Documentation links
+## 文档链接
 
-The `resources` object holds the links to your node documentation:
+`resources` 对象保存指向你的节点文档的链接：
 
-| Field                     | Description                                                                                                                                                                         |
+| 字段                      | 说明                                                                                                                                                                         |
 | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `primaryDocumentation`    | The documentation of your node. n8n uses the first link as the help link of your node in the GUI, unless your node's description sets a `documentationUrl` that starts with `http`. |
-| `credentialDocumentation` | The documentation of your node's credentials. n8n doesn't show this link in the GUI. To give your credentials a help link, set `documentationUrl` in your credentials file.         |
+| `primaryDocumentation`    | 你的节点的文档。除非节点的 description 设置了以 `http` 开头的 `documentationUrl`，否则 n8n 会把第一个链接用作该节点在 GUI 中的帮助链接。 |
+| `credentialDocumentation` | 你的节点凭据的文档。n8n 不会在 GUI 中显示这个链接。要为凭据提供帮助链接，请在凭据文件中设置 `documentationUrl`。         |
 
-Each field is an array of objects with a `url`, for example `[{ "url": "https://github.com/<your-org>/n8n-nodes-github#readme" }]`.
+每个字段都是一个包含 `url` 的对象数组，例如 `[{ "url": "https://github.com/<your-org>/n8n-nodes-github#readme" }]`。
 
 :::caution
-Always include the `resources` object in your codex file, even if your node has no documentation yet. If it's missing, n8n ignores the whole codex file, so your node also loses its categories, subcategories, and search terms.
+即使你的节点还没有文档，也要始终在 codex 文件中包含 `resources` 对象。如果缺少它，n8n 会忽略整个 codex 文件，你的节点也会因此丢失类别、子类别和搜索词。
 :::
 
-## Node categories <a id="node-categories"></a>
+## 节点类别 <a id="node-categories"></a>
 
-You can define one or more categories in your codex file. This helps n8n put the node in the correct category in the nodes panel.
+你可以在 codex 文件中定义一个或多个类别。这有助于 n8n 在节点面板中把节点归入正确的类别。
 
-Choose from these categories:
+请从以下类别中选择：
 
 * Data & Storage
 * Finance & Accounting
@@ -93,33 +93,33 @@ Choose from these categories:
 * Utility
 * AI
 
-You must match the syntax. For example, `Data & Storage` not `data and storage`.
+你必须完全匹配语法。例如应写 `Data & Storage`，而不是 `data and storage`。
 
-### AI subcategories
+### AI 子类别
 
-The `subcategories` field is an object with a category name as the key and an array of subcategories as the value. Community nodes use it for the `AI` category. If your node is in the `AI` category, set `subcategories.AI` to one or more of these subcategories:
+`subcategories` 字段是一个对象，以类别名为键，以子类别数组为值。社区节点将它用于 `AI` 类别。如果你的节点属于 `AI` 类别，请把 `subcategories.AI` 设置为以下子类别中的一个或多个：
 
-| Subcategory              | Use it for                                                                               |
+| 子类别                    | 用途                                                                               |
 | ------------------------ | ---------------------------------------------------------------------------------------- |
-| `Agents`                 | Autonomous nodes that interact and make decisions.                                       |
-| `Chains`                 | Structured assemblies for specific tasks.                                                |
-| `Language Models`        | AI models that understand and generate language.                                         |
-| `Memory`                 | Storing and retrieving information during execution.                                     |
-| `Output Parsers`         | Making sure the output follows a defined format.                                         |
-| `Tools`                  | Utility components that give an agent extra capabilities.                                |
-| `Vector Stores`          | Storing and accessing vector data in services like Supabase, Pinecone, and MongoDB.      |
-| `Retrievers`             | Fetching relevant information from a source.                                             |
-| `Rerankers`              | Reordering retrieved documents by relevance, for example, the results of a vector store. |
-| `Embeddings`             | Turning text into vector representations.                                                |
-| `Document Loaders`       | Loading documents for processing.                                                        |
-| `Text Splitters`         | Breaking text into smaller parts.                                                        |
-| `Root Nodes`             | AI nodes that run in the main workflow rather than as a sub-node.                        |
-| `Model Context Protocol` | Adding a set of tools from an external MCP server.                                       |
-| `Human in the Loop`      | Asking for approval through services like Slack and Telegram before making tool calls.   |
-| `Evaluation`             | Testing and scoring the output of AI workflows.                                          |
-| `Miscellaneous`          | Other AI-related nodes.                                                                  |
+| `Agents`                 | 能够交互并做出决策的自主节点。                                       |
+| `Chains`                 | 面向特定任务的结构化组合。                                                |
+| `Language Models`        | 能理解并生成语言的 AI 模型。                                         |
+| `Memory`                 | 在执行过程中存储和检索信息。                                     |
+| `Output Parsers`         | 确保输出遵循预定义的格式。                                         |
+| `Tools`                  | 为智能体（AI agent）提供额外能力的实用组件。                                |
+| `Vector Stores`          | 在 Supabase、Pinecone、MongoDB 等服务中存储和访问向量数据。      |
+| `Retrievers`             | 从数据源获取相关信息。                                             |
+| `Rerankers`              | 按相关性对检索到的文档重新排序，例如向量存储的结果。 |
+| `Embeddings`             | 把文本转换为向量表示。                                                        |
+| `Document Loaders`       | 加载文档以供处理。                                                        |
+| `Text Splitters`         | 把文本拆分成更小的部分。                                                        |
+| `Root Nodes`             | 在主工作流中运行、而非作为子节点运行的 AI 节点。                        |
+| `Model Context Protocol` | 添加来自外部 MCP 服务器的一组工具。                                       |
+| `Human in the Loop`      | 在调用工具之前，通过 Slack、Telegram 等服务请求批准。   |
+| `Evaluation`             | 对 AI 工作流的输出进行测试和评分。                                          |
+| `Miscellaneous`          | 其他与 AI 相关的节点。                                                                  |
 
-You must match the syntax, as with categories. An AI node that runs in the main workflow, rather than as a sub-node of another node, also needs `Root Nodes` to appear in the regular nodes panel search. For example:
+与类别一样，你必须完全匹配语法。在主工作流中运行、而非作为另一个节点的子节点运行的 AI 节点，还需要 `Root Nodes` 才能出现在常规节点面板的搜索中。例如：
 
 ```json
 {
@@ -130,7 +130,6 @@ You must match the syntax, as with categories. An AI node that runs in the main 
 }
 ```
 
-## Related resources
+## 相关资源
 
-* [Node building reference](/connect/create-nodes/build-your-node/reference/)
-
+* [节点构建参考](/connect/create-nodes/build-your-node/reference/)

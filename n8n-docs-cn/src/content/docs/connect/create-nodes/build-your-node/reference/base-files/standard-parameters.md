@@ -1,38 +1,38 @@
 ---
-title: "Standard parameters"
-description: "A reference document listing the standard parameters of the node base file."
+title: "标准参数"
+description: "列出节点基础文件标准参数的参考文档。"
 ---
 
 
-A reference document listing the standard parameters of the node base file.
+列出节点基础文件标准参数的参考文档。
 
-These are the standard parameters for the [node base file](/connect/create-nodes/build-your-node/reference/base-files/). They're the same for all node types.
+这些是[节点基础文件](/connect/create-nodes/build-your-node/reference/base-files/)的标准参数。对所有节点类型而言，它们都是相同的。
 
 ## `displayName` <a id="displayname"></a>
 
-*String* | *Required*
+*字符串* | *必填*
 
-This is the name users see in the n8n GUI.
+这是用户在 n8n GUI 中看到的名称。
 
 ## `name` <a id="name"></a>
 
-*String* | *Required*
+*字符串* | *必填*
 
-The internal name of the object. Used to reference it from other places in the node.
+对象的内部名称。用于从节点的其他位置引用该对象。
 
 ## `icon` <a id="icon"></a>
 
-*String* or *Object* | *Required*
+*字符串* 或 *对象* | *必填*
 
-Specifies an icon for a particular node. n8n recommends uploading your own image file.
+为特定节点指定图标。n8n 建议上传你自己的图片文件。
 
-You can provide the icon file name as a string, or as an object to handle different icons for light and dark modes. If the icon works in both light and dark modes, use a string that starts with `file:`, indicating the path to the icon file. For example:
+你可以把图标文件名作为字符串提供，也可以作为对象提供，以便为浅色和深色模式分别处理不同的图标。如果图标在浅色和深色模式下都适用，请使用以 `file:` 开头的字符串，表示图标文件的路径。例如：
 
 ```
 icon: 'file:exampleNodeIcon.svg'
 ```
 
-To provide different icons for light and dark modes, use an object with `light` and `dark` properties. For example:
+要为浅色和深色模式提供不同的图标，请使用带有 `light` 和 `dark` 属性的对象。例如：
 
 ```
 icon: { 
@@ -41,127 +41,127 @@ icon: {
 }
 ```
 
-n8n recommends using an SVG for your node icon, but you can also use PNG. If using PNG, the icon resolution should be 60x60px. Node icons should have a square or near-square aspect ratio.
+n8n 建议节点图标使用 SVG，但也可以使用 PNG。如果使用 PNG，图标分辨率应为 60x60px。节点图标应呈正方形或接近正方形的宽高比。
 
 :::note
-**Don't reference Font Awesome**
+**不要引用 Font Awesome**
 
-If you want to use a Font Awesome icon in your node, download and embed the image. Don't set `defaults.color`: it only tints Font Awesome icons, and n8n 3.0 removes it.
+如果你想在节点中使用 Font Awesome 图标，请下载并内嵌该图片。不要设置 `defaults.color`：它只会给 Font Awesome 图标着色，而且 n8n 3.0 已将其移除。
 :::
 
 ## `group` <a id="group"></a>
 
-*Array of strings* | *Required*
+*字符串数组* | *必填*
 
-Tells n8n how the node behaves when the workflow runs. Options are:
+告诉 n8n 该节点在工作流运行时的行为方式。可选值有：
 
-* `trigger`: node waits for a trigger.
-* `schedule`: node waits for a timer to expire.
-* `input`, `output`, `transform`: these currently have no effect.
-* An empty array, `[]`. Use this as the default option if you don't need `trigger` or `schedule`.
+* `trigger`：节点等待触发器。
+* `schedule`：节点等待计时器到期。
+* `input`、`output`、`transform`：这些目前没有任何效果。
+* 空数组 `[]`。如果你不需要 `trigger` 或 `schedule`，请将其作为默认选项。
 
 ## `description` <a id="description"></a>
 
-*String* | *Required*
+*字符串* | *必填*
 
-A short description of the node. n8n uses this in the GUI.
+节点的简短描述。n8n 会在 GUI 中使用它。
 
 ## `defaults` <a id="defaults"></a>
 
-*Object* | *Required*
+*对象* | *必填*
 
-Contains essential brand and name settings.
+包含关键的品牌和名称设置。
 
-The object can include:
+该对象可以包括：
 
-* `name`: String. Used as the node name on the canvas if the `displayName` is too long.
-* `color`: String. Deprecated since n8n 1.52.0 and removed in n8n 3.0. It only tinted Font Awesome icons. Use a file [icon](#icon) instead.
+* `name`：字符串。当 `displayName` 过长时，用作画布上的节点名称。
+* `color`：字符串。自 n8n 1.52.0 起已弃用，并在 n8n 3.0 中被移除。它只用于给 Font Awesome 图标着色。请改用文件形式的[图标](#icon)。
 
 ## `forceInputNodeExecution` <a id="forceinputnodeexecution"></a>
 
-*Boolean* | *Optional*
+*布尔值* | *可选*
 
-When building a multi-input node, you can choose to force all preceding nodes on all branches to execute before the node runs. The default is `false` (requiring only one input branch to run).
+在构建多输入节点时，你可以选择强制所有分支上的全部前序节点在该节点运行之前先执行。默认值为 `false`（只要求一个输入分支运行）。
 
 ## `inputs` <a id="inputs"></a>
 
-*Array of strings* | *Required*
+*字符串数组* | *必填*
 
-Names the input connectors. Controls the number of connectors the node has on the input side. If you need only one connector, use `inputs: [NodeConnectionTypes.Main]`.
+为输入连接器命名。控制节点在输入侧拥有的连接器数量。如果只需要一个连接器，请使用 `inputs: [NodeConnectionTypes.Main]`。
 
 ## `outputs` <a id="outputs"></a>
 
-*Array of strings* | *Required*
+*字符串数组* | *必填*
 
-Names the output connectors. Controls the number of connectors the node has on the output side. If you need only one connector, use `outputs: [NodeConnectionTypes.Main]`.
+为输出连接器命名。控制节点在输出侧拥有的连接器数量。如果只需要一个连接器，请使用 `outputs: [NodeConnectionTypes.Main]`。
 
 ## `requiredInputs` <a id="requiredinputs"></a>
 
-*Integer* or *Array* | *Optional*
+*整数* 或 *数组* | *可选*
 
-Used for multi-input nodes. Specify inputs by number that must have data (their branches must run) before the node can execute.
+用于多输入节点。按编号指定哪些输入必须已有数据（其分支必须已运行），节点才能执行。
 
 ## `credentials` <a id="credentials"></a>
 
-*Array of objects* | *Required*
+*对象数组* | *必填*
 
-This parameter tells n8n the credential options. Each object defines an authentication type.
+该参数告诉 n8n 可用的凭据选项。每个对象定义一种认证类型。
 
-The object must include:
+该对象必须包括：
 
-* `name`: the credential name. Must match the `name` property in the credential file. For example, `name: 'asanaApi'` in [`Asana.node.ts`](https://github.com/n8n-io/n8n/blob/master/packages/nodes-base/nodes/Asana/Asana.node.ts) links to `name = 'asanaApi'` in [`AsanaApi.credential.ts`](https://github.com/n8n-io/n8n/blob/master/packages/nodes-base/credentials/AsanaApi.credentials.ts).
-* `required`: Boolean. Specify whether authentication is required to use this node.
+* `name`：凭据名称。必须与凭据文件中的 `name` 属性一致。例如，[`Asana.node.ts`](https://github.com/n8n-io/n8n/blob/master/packages/nodes-base/nodes/Asana/Asana.node.ts) 中的 `name: 'asanaApi'` 链接到 [`AsanaApi.credential.ts`](https://github.com/n8n-io/n8n/blob/master/packages/nodes-base/credentials/AsanaApi.credentials.ts) 中的 `name = 'asanaApi'`。
+* `required`：布尔值。指定使用该节点是否必须进行认证。
 
 ## `requestDefaults` <a id="requestdefaults"></a>
 
-*Object* | *Required*
+*对象* | *必填*
 
-Set up the basic information for the API calls the node makes.
+为节点发起的 API 调用设置基础信息。
 
-This object must include:
+该对象必须包括：
 
-* `baseURL`: The API base URL.
+* `baseURL`：API 的基础 URL。
 
-You can also add:
+你还可以添加：
 
-* `headers`: an object describing the API call headers, such as content type.
-* `url`: string. Appended to the `baseURL`. You can usually leave this out. It's more common to provide this in the `operations`.
+* `headers`：描述 API 调用请求头的对象，例如内容类型。
+* `url`：字符串。会追加到 `baseURL` 之后。通常可以省略。更常见的做法是在 `operations` 中提供它。
 
 ## `properties` <a id="properties"></a>
 
-*Array of objects* | *Required*
+*对象数组* | *必填*
 
-This contains the resource and operations objects that define node behaviors, as well as objects to set up mandatory and optional fields that can receive user input.
+这里包含定义节点行为的资源（resource）和操作（operations）对象，以及用于设置可接收用户输入的必填和可选字段的对象。
 
-### Resource objects <a id="resource-objects"></a>
+### 资源对象 <a id="resource-objects"></a>
 
-A resource object includes the following parameters:
+资源对象包含以下参数：
 
-* `displayName`: String. This should always be `Resource`.
-* `name`: String. This should always be `resource`.
-* `type`: String. Tells n8n which UI element to use, and what input type to expect. For example, `options` results in n8n adding a dropdown that allows users to choose one option. Refer to [Node UI elements](/connect/create-nodes/build-your-node/reference/node-ui-elements/) for more information.
-* `noDataExpression`: Boolean. Prevents using an expression for the parameter. Must always be `true` for `resource`.
+* `displayName`：字符串。应始终为 `Resource`。
+* `name`：字符串。应始终为 `resource`。
+* `type`：字符串。告诉 n8n 使用哪种 UI 元素，以及期望什么输入类型。例如，`options` 会让 n8n 添加一个下拉框，允许用户选择一个选项。更多信息请参阅[节点 UI 元素](/connect/create-nodes/build-your-node/reference/node-ui-elements/)。
+* `noDataExpression`：布尔值。禁止对该参数使用表达式。对于 `resource` 必须始终为 `true`。
 
-### Operations objects <a id="operations-objects"></a>
+### 操作对象 <a id="operations-objects"></a>
 
-The operations object defines the available operations on a resource.
+操作对象定义某个资源上可用的操作。
 
-* `displayName`: String. This should always be `Options`.
-* `name`: String. This should always be `option`.
-* `type`: String. Tells n8n which UI element to use, and what input type to expect. For example, `dateTime` results in n8n adding a date picker. Refer to [Node UI elements](/connect/create-nodes/build-your-node/reference/node-ui-elements/) for more information.
-* `noDataExpression`: Boolean. Prevents using an expression for the parameter. Must always be `true` for `operation`.
-* `options`: Array of objects. Each objects describes an operation's behavior, such as its routing, the REST verb it uses, and so on. An `options` object includes:
-  * `name`. String.
-  * `value`. String.
-  * `action`: String. This parameter combines the resource and operation. You should always include it, as n8n will use it in future versions. For example, given a resource called `"Card"` and an operation `"Get all"`, your action is `"Get all cards"`.
-  * `description`: String.
-  * `routing`: Object containing request details.
+* `displayName`：字符串。应始终为 `Options`。
+* `name`：字符串。应始终为 `option`。
+* `type`：字符串。告诉 n8n 使用哪种 UI 元素，以及期望什么输入类型。例如，`dateTime` 会让 n8n 添加一个日期选择器。更多信息请参阅[节点 UI 元素](/connect/create-nodes/build-your-node/reference/node-ui-elements/)。
+* `noDataExpression`：布尔值。禁止对该参数使用表达式。对于 `operation` 必须始终为 `true`。
+* `options`：对象数组。每个对象描述一个操作的行为，例如其路由、使用的 REST 动词等。`options` 对象包括：
+  * `name`。字符串。
+  * `value`。字符串。
+  * `action`：字符串。该参数把资源和操作组合在一起。你应当始终包含它，因为 n8n 的后续版本会使用它。例如，给定一个名为 `"Card"` 的资源和一个操作 `"Get all"`，你的 action 就是 `"Get all cards"`。
+  * `description`：字符串。
+  * `routing`：包含请求细节的对象。
 
-### Additional fields objects <a id="additional-fields-objects"></a>
+### 附加字段对象 <a id="additional-fields-objects"></a>
 
-These objects define optional parameters. n8n displays them under **Additional Fields** in the GUI. Users can choose which parameters to set.
+这些对象定义可选参数。n8n 会在 GUI 中把它们显示在 **Additional Fields** 之下。用户可以选择要设置哪些参数。
 
-The objects must include:
+这些对象必须包括：
 
 ```js
 displayName: 'Additional Fields',
@@ -183,13 +183,12 @@ displayOptions: {
 }
 ```
 
-For more information about UI element types, refer to [UI elements](/connect/create-nodes/build-your-node/reference/node-ui-elements/).
+关于 UI 元素类型的更多信息，请参阅 [UI 元素](/connect/create-nodes/build-your-node/reference/node-ui-elements/)。
 
-## Related resources
+## 相关资源
 
-* [Base files](/connect/create-nodes/build-your-node/reference/base-files/)
-* [Structure](/connect/create-nodes/build-your-node/reference/base-files/structure/)
-* [Declarative-style parameters](/connect/create-nodes/build-your-node/reference/base-files/declarative-style-parameters/)
-* [Programmatic-style parameters](/connect/create-nodes/build-your-node/reference/base-files/programmatic-style-parameters/)
-* [Programmatic-style execute method](/connect/create-nodes/build-your-node/reference/base-files/programmatic-style-execute-method/)
-
+* [基础文件](/connect/create-nodes/build-your-node/reference/base-files/)
+* [文件结构](/connect/create-nodes/build-your-node/reference/base-files/structure/)
+* [声明式风格参数](/connect/create-nodes/build-your-node/reference/base-files/declarative-style-parameters/)
+* [程序化风格参数](/connect/create-nodes/build-your-node/reference/base-files/programmatic-style-parameters/)
+* [程序化风格 execute 方法](/connect/create-nodes/build-your-node/reference/base-files/programmatic-style-execute-method/)

@@ -1,21 +1,21 @@
 ---
-title: "Item linking"
+title: "条目关联"
 ---
 
 
 :::note
-**Programmatic-style nodes only**
+**仅限程序化风格节点**
 
-This guidance applies to programmatic-style nodes. If you're using declarative style, n8n handles paired items for you automatically.
+本指南适用于程序化风格节点。如果你使用声明式风格，n8n 会自动为你处理条目的配对。
 :::
 
-Use n8n's item linking to access data from items that precede the current item. n8n needs to know which input item a given output item comes from. If this information is missing, expressions in other nodes may break. As a node developer, you must ensure any items returned by your node support this.
+使用 n8n 的条目关联（item linking）来访问当前条目之前的条目中的数据。n8n 需要知道某个输出条目来自哪个输入条目。如果缺少这一信息，其他节点中的表达式可能会失效。作为节点开发者，你必须确保节点返回的所有条目都支持这一点。
 
-This applies to programmatic nodes (including trigger nodes). You don't need to consider item linking when building a declarative-style node. Refer to [Choose your node building approach](/connect/create-nodes/plan-your-node/choose-a-node-building-style/) for more information on node styles.
+这适用于程序化节点（包括触发器节点）。构建声明式风格节点时不需要考虑条目关联。关于节点风格的更多信息，请参阅[选择节点构建方式](/connect/create-nodes/plan-your-node/choose-a-node-building-style/)。
 
-Start by reading [Item linking concepts](/build/work-with-data/reference-data/link-data-items/how-items-link-through-workflows/), which provides a conceptual overview of item linking, and details of the scenarios where n8n can handle the linking automatically.
+请先阅读[条目关联概念](/build/work-with-data/reference-data/link-data-items/how-items-link-through-workflows/)，它对条目关联做了概念性概述，并详细说明了 n8n 可以自动处理关联的场景。
 
-If you need to handle item linking manually, do this by setting `pairedItem` on each item your node returns:
+如果需要手动处理条目关联，可以通过在节点返回的每个条目上设置 `pairedItem` 来实现：
 
 ```typescript
 // Use the pairedItem information of the incoming item
@@ -40,7 +40,6 @@ newItem = {
 };
 ```
 
-## Related resources
+## 相关资源
 
-* [Node building reference](/connect/create-nodes/build-your-node/reference/)
-
+* [节点构建参考](/connect/create-nodes/build-your-node/reference/)

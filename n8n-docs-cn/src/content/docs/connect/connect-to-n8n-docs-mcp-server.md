@@ -1,44 +1,44 @@
 ---
-title: "Connect to the n8n docs MCP server"
-description: "Connect an AI tool to an n8n docs Model Context Protocol (MCP) server to search and answer questions from the documentation and wider knowledge base."
+title: "连接 n8n 文档 MCP 服务器"
+description: "将 AI 工具连接到 n8n 文档模型上下文协议（MCP）服务器，以搜索文档及更广泛的知识库并回答问题。"
 ---
 
 
-Connect an AI tool to an n8n docs Model Context Protocol (MCP) server to search and answer questions from the documentation and wider knowledge base.
+将 AI 工具连接到 n8n 文档模型上下文协议（Model Context Protocol，MCP）服务器，即可搜索文档及更广泛的知识库并回答问题。
 
-The n8n documentation publishes two [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) servers. Connect an AI tool to a server to let it search n8n's knowledge and answer your questions as you work.
+n8n 文档发布了两个[模型上下文协议（MCP）](https://modelcontextprotocol.io/)服务器。将 AI 工具连接到其中一台服务器，就能让它在工作时搜索 n8n 的知识并回答你的问题。
 
-The two servers draw on different sources, so pick the one that fits how you want your AI tool to answer:
+这两台服务器的数据来源不同，请根据你希望 AI 工具如何作答来选择：
 
-| Server                  | Sources                                                                                              | Best for                                                                                                                                                                   |
+| 服务器                  | 来源                                                                                              | 最适合的场景                                                                                                                                                               |
 | ----------------------- | ---------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **GitBook docs server** | The published n8n docs only                                                                          | Searching and reading exact documentation pages. The docs are the single, authoritative source.                                                                            |
-| **Kapa.ai server**      | The docs, the [community forum](https://community.n8n.io/), and the [n8n blog](https://blog.n8n.io/) | Broader questions that the docs alone don't cover, such as troubleshooting and real-world examples. This is the same engine that powers the AI Assistant on the docs site. |
+| **GitBook 文档服务器** | 仅限已发布的 n8n 文档                                                                          | 搜索并阅读精确的文档页面。文档是唯一、权威的来源。                                                                            |
+| **Kapa.ai 服务器**      | 文档、[社区论坛](https://community.n8n.io/)以及 [n8n 博客](https://blog.n8n.io/) | 文档本身覆盖不到的更宽泛问题，例如故障排查和实际使用案例。这也是文档站上 AI Assistant 背后的同一套引擎。 |
 
-You can connect both. Use the GitBook server when you want answers grounded in the docs, and the Kapa.ai server when you want answers drawn from n8n's wider knowledge base.
+你可以两台都连。想要答案立足于文档时用 GitBook 服务器，想要答案来自 n8n 更广泛的知识库时用 Kapa.ai 服务器。
 
-Both servers use HTTP transport, so your AI tool needs to support remote MCP servers over HTTP. Neither supports stdio or SSE.
+两台服务器都使用 HTTP 传输，因此你的 AI 工具需要支持基于 HTTP 的远程 MCP 服务器。两者都不支持 stdio 或 SSE。
 
-## MCP server URLs
+## MCP 服务器 URL
 
-Use the endpoint for the server you want:
+使用你所选服务器对应的端点：
 
-| Server              | URL                                |
+| 服务器              | URL                                |
 | ------------------- | ---------------------------------- |
-| GitBook docs server | `https://docs.n8n.io/~gitbook/mcp` |
-| Kapa.ai server      | `https://n8n.mcp.kapa.ai`          |
+| GitBook 文档服务器 | `https://docs.n8n.io/~gitbook/mcp` |
+| Kapa.ai 服务器      | `https://n8n.mcp.kapa.ai`          |
 
-## Connect your AI tool
+## 连接你的 AI 工具
 
-The steps differ by tool, but each one needs a server URL from above. The following examples set up both servers. To connect only one, keep the entry you want and remove the other.
+具体步骤因工具而异，但每个工具都需要用到上文的某个服务器 URL。以下示例会同时配置两台服务器。如果只想连接一台，保留你需要的那个条目并删掉另一个即可。
 
 :::note
-The Kapa.ai server requires authentication. Your AI tool opens a browser-based sign-in flow when you first connect to it, or the first time you use it. Follow the prompts to approve the connection.
+Kapa.ai 服务器需要身份验证。首次连接它或首次使用它时，你的 AI 工具会打开基于浏览器的登录流程。按提示批准连接即可。
 :::
 
 ### Claude Code
 
-Run these commands in your terminal:
+在你的终端里运行以下命令：
 
 ```bash
 claude mcp add --transport http n8n-docs https://docs.n8n.io/~gitbook/mcp
@@ -47,7 +47,7 @@ claude mcp add --transport http n8n-kapa https://n8n.mcp.kapa.ai
 
 ### Cursor
 
-Add the servers to your `mcp.json` file:
+将服务器添加到你的 `mcp.json` 文件中：
 
 ```json
 {
@@ -64,7 +64,7 @@ Add the servers to your `mcp.json` file:
 
 ### VS Code
 
-Add the servers to your `mcp.json` file:
+将服务器添加到你的 `mcp.json` 文件中：
 
 ```json
 {
@@ -81,26 +81,26 @@ Add the servers to your `mcp.json` file:
 }
 ```
 
-### Other tools
+### 其他工具
 
-For any other MCP client, add a new remote (HTTP) server in its MCP settings and enter a server URL:
+对于其他任何 MCP 客户端，在其 MCP 设置中添加一个新的远程（HTTP）服务器，并填入服务器 URL：
 
 ```
 https://docs.n8n.io/~gitbook/mcp
 https://n8n.mcp.kapa.ai
 ```
 
-After you connect, your tool can search n8n's knowledge as you work.
+连接完成后，你的工具就能在工作中随时搜索 n8n 的知识了。
 
 :::note
-The exact configuration steps and file locations vary between tools and versions. Check your tool's documentation for how it adds a remote MCP server. For more on the Kapa.ai server, see the [Kapa.ai MCP documentation](https://docs.kapa.ai/overview/build-with-ai).
+具体的配置步骤和文件位置因工具与版本而异。关于如何添加远程 MCP 服务器，请查阅你所用工具的文档。想进一步了解 Kapa.ai 服务器，请参阅 [Kapa.ai MCP 文档](https://docs.kapa.ai/overview/build-with-ai)。
 :::
 
-## Related resources
+## 相关资源
 
 * [Connect](/connect/readme/)
 * [n8n API](/connect/n8n-api/)
 * [n8n CLI](/connect/n8n-cli/)
-* [Connect to n8n MCP server](/connect/connect-to-n8n-mcp-server/)
-* [Create nodes](/connect/create-nodes/)
+* [连接 n8n MCP 服务器](/connect/connect-to-n8n-mcp-server/)
+* [创建节点](/connect/create-nodes/)
 

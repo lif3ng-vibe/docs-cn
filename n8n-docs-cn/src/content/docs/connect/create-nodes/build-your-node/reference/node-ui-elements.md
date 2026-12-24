@@ -1,13 +1,13 @@
 ---
-title: "Node UI elements"
+title: "节点 UI 元素"
 ---
 
 
-n8n provides a set of predefined UI components (based on a JSON file) that allows users to input all sorts of data types. The following UI elements are available in n8n.
+n8n 提供了一组预定义的 UI 组件（基于 JSON 文件），让用户能够输入各种类型的数据。以下是 n8n 中可用的 UI 元素。
 
-## String <a id="string"></a>
+## 字符串（String） <a id="string"></a>
 
-Basic configuration:
+基本配置：
 
 ```typescript
 {
@@ -30,9 +30,9 @@ Basic configuration:
 }
 ```
 
-![String field example: a Name input with Fixed/Expression toggle and the value n8n typed in](/img/JpbmcucG5n-string.png)
+![字符串字段示例：一个 Name 输入框，带固定/表达式切换，已输入值 n8n](/img/JpbmcucG5n-string.png)
 
-String field for inputting passwords:
+用于输入密码的字符串字段：
 
 ```typescript
 {
@@ -58,9 +58,9 @@ String field for inputting passwords:
 }
 ```
 
-![Password field example: a Password input showing masked dots instead of the typed value](/img/29yZC5wbmc-password.png)
+![密码字段示例：一个 Password 输入框，以掩码圆点显示输入的值](/img/29yZC5wbmc-password.png)
 
-String field with more than one row:
+多行字符串字段：
 
 ```typescript
 {
@@ -86,22 +86,22 @@ String field with more than one row:
 }
 ```
 
-![Multi-row string field example: a Description textarea spanning several lines of text](/img/b3dzLnBuZw-multiple-rows.png)
+![多行字符串字段示例：一个 Description 文本域，可跨多行输入文本](/img/b3dzLnBuZw-multiple-rows.png)
 
-### Support drag and drop for data keys <a id="support-drag-and-drop-for-data-keys"></a>
+### 支持拖拽数据键 <a id="support-drag-and-drop-for-data-keys"></a>
 
-Users can drag and drop data values to map them to fields. Dragging and dropping creates an expression[^1] to load the data value. n8n supports this automatically.
+用户可以拖放数据值，将其映射到字段上。拖放操作会创建一个表达式[^1]来加载数据值。n8n 会自动支持这一功能。
 
-You need to add an extra configuration option to support dragging and dropping data keys:
+你需要添加一个额外的配置选项来支持拖放数据键：
 
-* `requiresDataPath: 'single'`: for fields that require a single string.
-* `requiresDataPath: 'multiple'`: for fields that can accept a comma-separated list of string.
+* `requiresDataPath: 'single'`：用于需要单个字符串的字段。
+* `requiresDataPath: 'multiple'`：用于可以接受逗号分隔的字符串列表的字段。
 
-The [Compare Datasets node code](https://github.com/n8n-io/n8n/blob/master/packages/nodes-base/nodes/CompareDatasets/CompareDatasets.node.ts) has examples.
+[Compare Datasets 节点代码](https://github.com/n8n-io/n8n/blob/master/packages/nodes-base/nodes/CompareDatasets/CompareDatasets.node.ts)中有示例。
 
-## Number <a id="number"></a>
+## 数字（Number） <a id="number"></a>
 
-Number field with decimal points:
+带小数点的数字字段：
 
 ```typescript
 {
@@ -129,11 +129,11 @@ Number field with decimal points:
 }
 ```
 
-![Decimal number field example: an Amount input showing the value 10.00](/img/bWFsLnBuZw-decimal.png)
+![小数数字字段示例：一个 Amount 输入框，显示值 10.00](/img/bWFsLnBuZw-decimal.png)
 
-## Collection <a id="collection"></a>
+## 集合（Collection） <a id="collection"></a>
 
-Use the `collection` type when you need to display optional fields.
+当你需要显示可选字段时，使用 `collection` 类型。
 
 ```typescript
 {
@@ -177,11 +177,11 @@ Use the `collection` type when you need to display optional fields.
 }
 ```
 
-![Collection field example: a Filters group with an optional Type dropdown open, listing Automated, Past, and Upcoming](/img/aW9uLnBuZw-collection.png)
+![集合字段示例：一个 Filters 分组，可选的 Type 下拉框已展开，列出 Automated、Past 和 Upcoming](/img/aW9uLnBuZw-collection.png)
 
-## DateTime <a id="datetime"></a>
+## 日期时间（DateTime） <a id="datetime"></a>
 
-The `dateTime` type provides a date picker.
+`dateTime` 类型提供一个日期选择器。
 
 ```typescript
 {
@@ -203,11 +203,11 @@ The `dateTime` type provides a date picker.
 }
 ```
 
-![DateTime field example: a date input opening a calendar picker to choose a date and time](/img/GltZS5wbmc-datetime.png)
+![日期时间字段示例：一个日期输入框，打开日历选择器以选择日期和时间](/img/GltZS5wbmc-datetime.png)
 
-## Boolean <a id="boolean"></a>
+## 布尔值（Boolean） <a id="boolean"></a>
 
-The `boolean` type adds a toggle for entering true or false.
+`boolean` 类型添加一个用于输入 true 或 false 的开关。
 
 ```typescript
 {
@@ -229,11 +229,11 @@ The `boolean` type adds a toggle for entering true or false.
 }
 ```
 
-![Boolean field example: a Wait for Image toggle switched on](/img/ZWFuLnBuZw-boolean.png)
+![布尔字段示例：Wait for Image 开关处于开启状态](/img/ZWFuLnBuZw-boolean.png)
 
-## Color <a id="color"></a>
+## 颜色（Color） <a id="color"></a>
 
-The `color` type provides a color selector.
+`color` 类型提供一个颜色选择器。
 
 ```typescript
 {
@@ -254,11 +254,11 @@ The `color` type provides a color selector.
 }
 ```
 
-![Color field example: a Background Color input with its picker swatch expanded](/img/2xvci5wbmc-color.png)
+![颜色字段示例：一个 Background Color 输入框，取色器色块已展开](/img/2xvci5wbmc-color.png)
 
-## Options <a id="options"></a>
+## 选项（Options） <a id="options"></a>
 
-The `options` type adds an options list. Users can select a single value.
+`options` 类型添加一个选项列表。用户只能选择一个值。
 
 ```typescript
 {
@@ -290,11 +290,11 @@ The `options` type adds an options list. Users can select a single value.
 }
 ```
 
-![Options field example: a Resource dropdown open showing single-select choices Image and Template](/img/b25zLnBuZw-options.png)
+![选项字段示例：Resource 下拉框已展开，显示可单选的 Image 和 Template](/img/b25zLnBuZw-options.png)
 
-## Multi-options <a id="multi-options"></a>
+## 多选（Multi-options） <a id="multi-options"></a>
 
-The `multiOptions` type adds an options list. Users can select more than one value.
+`multiOptions` 类型添加一个选项列表。用户可以选择多个值。
 
 ```typescript
 {
@@ -326,13 +326,13 @@ The `multiOptions` type adds an options list. Users can select more than one val
 }
 ```
 
-![Multi-options field example: an Events field with Plan Created and Plan Deleted both selected as removable tags](/img/lvbnMucG5n-multioptions.png)
+![多选字段示例：Events 字段同时选中 Plan Created 和 Plan Deleted，显示为可移除的标签](/img/lvbnMucG5n-multioptions.png)
 
-## Filter <a id="filter"></a>
+## 过滤器（Filter） <a id="filter"></a>
 
-Use this component to evaluate, match, or filter incoming data.
+使用该组件对传入数据进行求值、匹配或过滤。
 
-This is the code from n8n's own If node. It shows a filter component working with a [collection](#collection) component where users can configure the filter's behavior.
+下面是 n8n 自带 If 节点的代码。它展示了 filter 组件与 [collection](#collection) 组件配合使用，用户可以在其中配置过滤器的行为。
 
 ```typescript
 {
@@ -374,11 +374,11 @@ options: [
 },
 ```
 
-![Filter field example: a Conditions builder with two rules joined by OR, using ends with and contains operators](/img/x0ZXIucG5n-filter.png)
+![过滤器字段示例：一个 Conditions 构建器，两条规则以 OR 连接，分别使用“以……结尾”和“包含”运算符](/img/x0ZXIucG5n-filter.png)
 
-## Assignment collection (drag and drop) <a id="assignment-collection-drag-and-drop"></a>
+## 赋值集合（拖放） <a id="assignment-collection-drag-and-drop"></a>
 
-Use the drag and drop component when you want users to pre-fill name and value parameters with a single drag interaction.
+当你希望用户通过一次拖放操作就能预填 name 和 value 参数时，可以使用拖放组件。
 
 ```typescript
 {
@@ -389,13 +389,13 @@ Use the drag and drop component when you want users to pre-fill name and value p
 },
 ```
 
-You can see an example in n8n's [Edit Fields (Set) node](https://github.com/n8n-io/n8n/tree/0faeab1228e26d69a2a93bdb2f89523cca1e4036/packages/nodes-base/nodes/Set/v2):
+你可以在 n8n 的 [Edit Fields (Set) 节点](https://github.com/n8n-io/n8n/tree/0faeab1228e26d69a2a93bdb2f89523cca1e4036/packages/nodes-base/nodes/Set/v2)中看到示例：
 
-![A gif showing the drag and drop action, as well as changing a field to fixed](/img/Z2xlLmdpZg-drag-drop-fixed-toggle.gif)
+![一张动图，展示拖放操作，以及把一个字段切换为固定值](/img/Z2xlLmdpZg-drag-drop-fixed-toggle.gif)
 
-## Fixed collection <a id="fixed-collection"></a>
+## 固定集合（Fixed collection） <a id="fixed-collection"></a>
 
-Use the `fixedCollection` type to group fields that are semantically related.
+使用 `fixedCollection` 类型把语义上相关的字段分组到一起。
 
 ```typescript
 {
@@ -442,23 +442,23 @@ Use the `fixedCollection` type to group fields that are semantically related.
 }
 ```
 
-![Fixed collection example: a Metadata group with two repeated Name/Value field pairs and an Add Metadata button](/img/aW9uLnBuZw-fixed-collection.png)
+![固定集合示例：一个 Metadata 分组，包含两组重复的 Name/Value 字段对和一个 Add Metadata 按钮](/img/aW9uLnBuZw-fixed-collection.png)
 
-## Resource locator <a id="resource-locator"></a>
+## 资源定位器（Resource locator） <a id="resource-locator"></a>
 
-![Resource locator field example: a Card field with its mode dropdown open, offering By ID, By URL, and From list](/img/dG9yLnBuZw-resource-locator.png)
+![资源定位器字段示例：一个 Card 字段，模式下拉框已展开，提供 By ID、By URL 和 From list 选项](/img/dG9yLnBuZw-resource-locator.png)
 
-The resource locator element helps users find a specific resource in an external service, such as a card or label in Trello.
+资源定位器元素帮助用户在外部服务中查找特定资源，例如 Trello 中的卡片或标签。
 
-The following options are available:
+可用选项如下：
 
 * ID
 * URL
-* List: allows users to select or search from a prepopulated list. This option requires more coding, as you must populate the list, and handle searching if you choose to support it.
+* List：允许用户从预先加载的列表中选择或搜索。这个选项需要更多编码工作，因为你必须填充列表，并且如果选择支持搜索，还要处理搜索逻辑。
 
-You can choose which types to include.
+你可以选择包含哪些类型。
 
-Example:
+示例：
 
 ```typescript
 {
@@ -539,19 +539,19 @@ Example:
 },
 ```
 
-Refer to the following for live examples:
+实时示例请参阅：
 
-* Refer to [`CardDescription.ts`](https://github.com/n8n-io/n8n/blob/master/packages/nodes-base/nodes/Trello/CardDescription.ts) and [`Trello.node.ts`](https://github.com/n8n-io/n8n/blob/master/packages/nodes-base/nodes/Trello/Trello.node.ts) in n8n's Trello node for an example of a list with search that includes `searchFilterRequired: true`.
-* Refer to [`GoogleDrive.node.ts`](https://github.com/n8n-io/n8n/blob/master/packages/nodes-base/nodes/Google/Drive/GoogleDrive.node.ts) for an example where users can browse the list or search.
+* n8n 的 Trello 节点中的 [`CardDescription.ts`](https://github.com/n8n-io/n8n/blob/master/packages/nodes-base/nodes/Trello/CardDescription.ts) 和 [`Trello.node.ts`](https://github.com/n8n-io/n8n/blob/master/packages/nodes-base/nodes/Trello/Trello.node.ts)，展示了带搜索且包含 `searchFilterRequired: true` 的列表示例。
+* [`GoogleDrive.node.ts`](https://github.com/n8n-io/n8n/blob/master/packages/nodes-base/nodes/Google/Drive/GoogleDrive.node.ts)，展示了用户既可以浏览列表也可以搜索的示例。
 
-## Resource mapper <a id="resource-mapper"></a>
+## 资源映射器（Resource mapper） <a id="resource-mapper"></a>
 
-If your node performs insert, update, or upsert operations, you need to send data from the node in a format supported by the service you're integrating with. A common pattern is to use a Set node before the node that sends data, to convert the data to match the schema of the service you're connecting to. The resource mapper UI component provides a way to get data into the required format directly within the node, rather than using a Set node. The resource mapper component can also validate input data against the schema provided in the node, and cast input data into the expected type.
+如果你的节点执行插入、更新或 upsert 操作，你需要以所接入服务支持的格式从节点发送数据。一种常见做法是在发送数据的节点之前放一个 Set 节点，把数据转换成与所连接服务的模式（schema）匹配的格式。资源映射器 UI 组件提供了一种方式，可以直接在节点内部把数据转换为所需格式，而不必使用 Set 节点。资源映射器组件还可以根据节点中提供的模式校验输入数据，并把输入数据转换成期望的类型。
 
 :::note
-**Mapping and matching**
+**映射与匹配**
 
-Mapping is the process of setting the input data to use as values when updating row(s). Matching is the process of using column names to identify the row(s) to update.
+映射（mapping）是指设置更新行（row）时用作值（value）的输入数据。匹配（matching）是指用列名来识别要更新的行。
 :::
 
 ```js
@@ -589,13 +589,13 @@ Mapping is the process of setting the input data to use as values when updating 
 },
 ```
 
-Refer to the [Postgres node (version 2)](https://github.com/n8n-io/n8n/tree/master/packages/nodes-base/nodes/Postgres/v2) for a live example using a database schema.
+使用数据库模式的实际示例请参阅 [Postgres 节点（版本 2）](https://github.com/n8n-io/n8n/tree/master/packages/nodes-base/nodes/Postgres/v2)。
 
-Refer to the [Google Sheets node (version 2)](https://github.com/n8n-io/n8n/tree/master/packages/nodes-base/nodes/Google/Sheet/v2) for a live example using a schema-less service.
+无模式（schema-less）服务的实际示例请参阅 [Google Sheets 节点（版本 2）](https://github.com/n8n-io/n8n/tree/master/packages/nodes-base/nodes/Google/Sheet/v2)。
 
-### Resource mapper type options interface <a id="resource-mapper-type-options-interface"></a>
+### 资源映射器类型选项接口 <a id="resource-mapper-type-options-interface"></a>
 
-The `typeOptions` section must implement the following interface:
+`typeOptions` 部分必须实现以下接口：
 
 ```js
 export interface ResourceMapperTypeOptions {
@@ -630,11 +630,11 @@ export interface ResourceMapperTypeOptions {
 }
 ```
 
-### Resource mapper method <a id="resource-mapper-method"></a>
+### 资源映射器方法 <a id="resource-mapper-method"></a>
 
-This method contains your node-specific logic for fetching the data schema. Every node must implement its own logic for fetching the schema, and setting up each UI field according to the schema.
+该方法包含你节点特有的、用于获取数据模式的逻辑。每个节点都必须实现自己的模式获取逻辑，并根据该模式设置各个 UI 字段。
 
-It must return a value that implements the `ResourceMapperFields` interface:
+它必须返回一个实现 `ResourceMapperFields` 接口的值：
 
 ```js
 interface ResourceMapperField {
@@ -663,7 +663,7 @@ interface ResourceMapperField {
 }
 ```
 
-Refer to the [Postgres resource mapping method](https://github.com/n8n-io/n8n/blob/master/packages/nodes-base/nodes/Postgres/v2/methods/resourceMapping.ts) and [Google Sheets resource mapping method](https://github.com/n8n-io/n8n/blob/master/packages/nodes-base/nodes/Google/Sheet/v2/methods/resourceMapping.ts) for live examples.
+实际示例请参阅 [Postgres 资源映射方法](https://github.com/n8n-io/n8n/blob/master/packages/nodes-base/nodes/Postgres/v2/methods/resourceMapping.ts)和 [Google Sheets 资源映射方法](https://github.com/n8n-io/n8n/blob/master/packages/nodes-base/nodes/Google/Sheet/v2/methods/resourceMapping.ts)。
 
 ## JSON <a id="json"></a>
 
@@ -687,11 +687,11 @@ Refer to the [Postgres resource mapping method](https://github.com/n8n-io/n8n/bl
 }
 ```
 
-![JSON field example: a Content (JSON) code editor with syntax-highlighted keys and values](/img/c29uLnBuZw-json.png)
+![JSON 字段示例：一个 Content (JSON) 代码编辑器，键和值带语法高亮](/img/c29uLnBuZw-json.png)
 
 ## HTML <a id="html"></a>
 
-The HTML editor allows users to create HTML templates in their workflows. The editor supports standard HTML, CSS in `<style>` tags, and expressions wrapped in `{{}}`. Users can add `<script>` tags to pull in additional JavaScript. n8n doesn't run this JavaScript during workflow execution.
+HTML 编辑器允许用户在工作流中创建 HTML 模板。该编辑器支持标准 HTML、`<style>` 标签中的 CSS，以及包裹在 `{{}}` 中的表达式。用户可以添加 `<script>` 标签来引入额外的 JavaScript。n8n 不会在工作流执行期间运行这些 JavaScript。
 
 ```js
 {
@@ -707,11 +707,11 @@ The HTML editor allows users to create HTML templates in their workflows. The ed
 },
 ```
 
-Refer to [`Html.node.ts`](https://github.com/n8n-io/n8n/blob/master/packages/nodes-base/nodes/Html/Html.node.ts) for a live example.
+实际示例请参阅 [`Html.node.ts`](https://github.com/n8n-io/n8n/blob/master/packages/nodes-base/nodes/Html/Html.node.ts)。
 
-## Notice <a id="notice"></a>
+## 通知（Notice） <a id="notice"></a>
 
-Display a yellow box with a hint or extra info. Refer to [Node UI design](/connect/create-nodes/plan-your-node/node-ui-design/) for guidance on writing good hints and info text.
+显示一个带有提示或额外信息的黄色方框。关于如何写好提示和信息文字的指南，请参阅[节点 UI 设计](/connect/create-nodes/plan-your-node/node-ui-design/)。
 
 ```js
 {
@@ -722,18 +722,18 @@ Display a yellow box with a hint or extra info. Refer to [Node UI design](/conne
 },
 ```
 
-![Notice field example: a pale yellow info box displaying placeholder text](/img/RpY2UucG5n-notice.png)
+![Notice 字段示例：一个浅黄色信息框，显示占位文字](/img/RpY2UucG5n-notice.png)
 
-## Hints <a id="hints"></a>
+## 提示（Hints） <a id="hints"></a>
 
-There are two types of hints: parameter hints and node hints:
+提示分为两类：参数提示和节点提示：
 
-* Parameter hints are small lines of text below a user input field.
-* Node hints are a more powerful and flexible option than [Notice](#notice). Use them to display longer hints, in the input panel, output panel, or node details view.
+* 参数提示是用户输入字段下方的几行小字。
+* 节点提示比[通知](#notice)更强大、更灵活。可以用它们在输入面板、输出面板或节点详情视图中显示较长的提示。
 
-### Add a parameter hint <a id="add-a-parameter-hint"></a>
+### 添加参数提示 <a id="add-a-parameter-hint"></a>
 
-Add the `hint` parameter to a UI element:
+在 UI 元素中添加 `hint` 参数：
 
 ```ts
 {
@@ -745,9 +745,9 @@ Add the `hint` parameter to a UI element:
 }
 ```
 
-### Add a node hint <a id="add-a-node-hint"></a>
+### 添加节点提示 <a id="add-a-node-hint"></a>
 
-Define the node's hints in the `hints` property within the node `description`:
+在节点 `description` 的 `hints` 属性中定义节点的提示：
 
 ```ts
 description: INodeTypeDescription = {
@@ -771,9 +771,9 @@ description: INodeTypeDescription = {
 }
 ```
 
-### Add a dynamic hint to a programmatic-style node <a id="add-a-dynamic-hint-to-a-programmatic-style-node"></a>
+### 为程序化风格节点添加动态提示 <a id="add-a-dynamic-hint-to-a-programmatic-style-node"></a>
 
-In programmatic-style nodes you can create a dynamic message that includes information from the node execution. As it relies on the node output data, you can't display this type of hint until after execution.
+在程序化风格节点中，你可以创建包含节点执行信息的动态消息。由于它依赖节点输出数据，这种提示只能在执行之后显示。
 
 ```ts
 if (operation === 'select' && items.length > 1 && !node.executeOnce) {
@@ -791,11 +791,10 @@ if (operation === 'select' && items.length > 1 && !node.executeOnce) {
 return [returnData];
 ```
 
-For a live example of a dynamic hint in a programmatic-style node, view the [Split Out node code](https://github.com/n8n-io/n8n/blob/master/packages/nodes-base/nodes/Transform/SplitOut/SplitOut.node.ts#L266).
+程序化风格节点中动态提示的实际示例，请查看 [Split Out 节点代码](https://github.com/n8n-io/n8n/blob/master/packages/nodes-base/nodes/Transform/SplitOut/SplitOut.node.ts#L266)。
 
-## Related resources
+## 相关资源
 
-* [Node building reference](/connect/create-nodes/build-your-node/reference/)
+* [节点构建参考](/connect/create-nodes/build-your-node/reference/)
 
-[^1]: In n8n, expressions allow you to populate node parameters dynamically by executing JavaScript code. Instead of providing a static value, you can use the n8n expression syntax to define the value using data from previous nodes, other workflows, or your n8n environment.
-
+[^1]: 在 n8n 中，表达式（expression）允许你通过执行 JavaScript 代码来动态填充节点参数。你可以不提供静态值，而是使用 n8n 表达式语法，基于来自前序节点、其他工作流或你的 n8n 环境的数据来定义值。

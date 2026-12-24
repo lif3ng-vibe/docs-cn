@@ -1,28 +1,28 @@
 ---
-title: "Build your node"
+title: "构建你的节点"
 ---
 
 
-This section provides tutorials on building nodes. It covers:
+本节提供构建节点的教程。内容涵盖：
 
-## In this section
+## 本节内容
 
-* [Set up your development environment](/connect/create-nodes/build-your-node/set-up-your-development-environment/): install the tools you need to build a node.
-* [Using the `n8n-node` tool](/connect/create-nodes/build-your-node/using-the-n8n-node-tool/): create, build, and test your node.
-* [Tutorial: Build a declarative-style node](/connect/create-nodes/build-your-node/tutorial-build-a-declarative-style-node/): build a node using the declarative style.
-* [Tutorial: Build a programmatic-style node](/connect/create-nodes/build-your-node/tutorial-build-a-programmatic-style-node/): build a node using the programmatic style.
-* [Reference](/connect/create-nodes/build-your-node/reference/): parameter definitions, code standards, error handling, versioning, and more.
+* [搭建你的开发环境](/connect/create-nodes/build-your-node/set-up-your-development-environment/)：安装构建节点所需的工具。
+* [使用 `n8n-node` 工具](/connect/create-nodes/build-your-node/using-the-n8n-node-tool/)：创建、构建并测试你的节点。
+* [教程：构建声明式风格节点](/connect/create-nodes/build-your-node/tutorial-build-a-declarative-style-node/)：使用声明式风格构建节点。
+* [教程：构建编程式风格节点](/connect/create-nodes/build-your-node/tutorial-build-a-programmatic-style-node/)：使用编程式风格构建节点。
+* [参考](/connect/create-nodes/build-your-node/reference/)：参数定义、代码规范、错误处理、版本管理等。
 
-Coming soon:
+即将推出：
 
-* More tutorials
-* Revised guidance on standards
+* 更多教程
+* 修订后的规范指引
 
-## Related resources
+## 相关资源
 
-* [Create nodes](/connect/create-nodes/)
-* [Overview](/connect/create-nodes/overview/)
-* [Plan your node](/connect/create-nodes/plan-your-node/)
-* [Test your node](/connect/create-nodes/test-your-node/)
-* [Deploy your node](/connect/create-nodes/deploy-your-node/)
+* [创建节点](/connect/create-nodes/)
+* [概述](/connect/create-nodes/overview/)
+* [规划你的节点](/connect/create-nodes/plan-your-node/)
+* [测试你的节点](/connect/create-nodes/test-your-node/)
+* [部署你的节点](/connect/create-nodes/deploy-your-node/)
 

@@ -157,7 +157,7 @@ n8n Assistant 从你的下一条消息起应用新偏好设置。MCP 客户端�
 
 只有你的实例开启了偏好设置时，n8n 才会提供这些权限。如果你在偏好设置开启之前连接了客户端，请重新连接以授予这些权限。参见[审查和撤销客户端访问](/connect/connect-to-n8n-mcp-server/#revoking-client-access)。
 
-各工具的参数与输出请参见 MCP 服务器工具参考中的[用户偏好设置](/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference/#user-preferences)。
+各工具的参数与输出请参见 MCP 服务器工具参考中的[用户偏好设置](/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference/#用户偏好)。
 
 ## 写出有效的偏好设置
 

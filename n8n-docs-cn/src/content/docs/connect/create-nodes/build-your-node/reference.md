@@ -1,29 +1,29 @@
 ---
-title: "Reference"
+title: "参考"
 ---
 
 
-This section contains reference information for node builders. It covers node UI elements, key parameters in your node's base and credentials files, and the guidelines for submitting your node for [verification by n8n](/integrations/community-nodes/installation-and-management/install-verified-community-nodes/).
+本节包含面向节点构建者的参考信息。内容涵盖节点 UI 元素、节点基础文件与凭据文件中的关键参数，以及提交节点供 [n8n 验证](/integrations/community-nodes/installation-and-management/install-verified-community-nodes/)所需的准则。
 
-## In this section
+## 本节内容
 
-* [Node UI elements](/connect/create-nodes/build-your-node/reference/node-ui-elements/): the predefined UI components available for your node's parameters.
-* [Code standards](/connect/create-nodes/build-your-node/reference/code-standards/): good code practices for node building.
-* [Error handling](/connect/create-nodes/build-your-node/reference/error-handling/): the error classes n8n provides for node implementations.
-* [Versioning](/connect/create-nodes/build-your-node/reference/versioning/): make changes to an existing node without breaking its current behavior.
-* [Base files](/connect/create-nodes/build-your-node/reference/base-files/): the core code of your node, for declarative and programmatic styles.
-* [Codex files](/connect/create-nodes/build-your-node/reference/codex-files/): the JSON file that holds your node's metadata.
-* [Credentials files](/connect/create-nodes/build-your-node/reference/credentials-files/): define the authorization methods for your node.
-* [HTTP request helpers](/connect/create-nodes/build-your-node/reference/http-request-helpers/): make HTTP requests from your node.
-* [Item linking](/connect/create-nodes/build-your-node/reference/item-linking/): link output items back to the items that generated them.
-* [UX guidelines](/connect/create-nodes/build-your-node/reference/ux-guidelines/): the UI conventions a verified community node must follow.
-* [Verification guidelines](/connect/create-nodes/build-your-node/reference/verification-guidelines/): the requirements for n8n to verify your community node.
+* [节点 UI 元素](/connect/create-nodes/build-your-node/reference/node-ui-elements/)：节点参数可用的预定义 UI 组件。
+* [代码规范](/connect/create-nodes/build-your-node/reference/code-standards/)：节点构建的良好代码实践。
+* [错误处理](/connect/create-nodes/build-your-node/reference/error-handling/)：n8n 为节点实现提供的错误类。
+* [版本管理](/connect/create-nodes/build-your-node/reference/versioning/)：在不破坏现有行为的前提下修改已有节点。
+* [基础文件](/connect/create-nodes/build-your-node/reference/base-files/)：节点的核心代码，适用于声明式与编程式风格。
+* [Codex 文件](/connect/create-nodes/build-your-node/reference/codex-files/)：存放节点元数据的 JSON 文件。
+* [凭据文件](/connect/create-nodes/build-your-node/reference/credentials-files/)：定义节点的授权方式。
+* [HTTP 请求助手](/connect/create-nodes/build-your-node/reference/http-request-helpers/)：从节点中发起 HTTP 请求。
+* [条目关联](/connect/create-nodes/build-your-node/reference/item-linking/)：把输出条目关联回生成它们的条目。
+* [UX 准则](/connect/create-nodes/build-your-node/reference/ux-guidelines/)：已验证社区节点必须遵循的 UI 约定。
+* [验证准则](/connect/create-nodes/build-your-node/reference/verification-guidelines/)：n8n 验证你的社区节点所需的条件。
 
-## Related resources
+## 相关资源
 
-* [Build your node](/connect/create-nodes/build-your-node/)
-* [Set up your development environment](/connect/create-nodes/build-your-node/set-up-your-development-environment/)
-* [Using the n8n-node tool](/connect/create-nodes/build-your-node/using-the-n8n-node-tool/)
-* [Tutorial: Build a declarative-style node](/connect/create-nodes/build-your-node/tutorial-build-a-declarative-style-node/)
-* [Tutorial: Build a programmatic-style node](/connect/create-nodes/build-your-node/tutorial-build-a-programmatic-style-node/)
+* [构建你的节点](/connect/create-nodes/build-your-node/)
+* [搭建你的开发环境](/connect/create-nodes/build-your-node/set-up-your-development-environment/)
+* [使用 n8n-node 工具](/connect/create-nodes/build-your-node/using-the-n8n-node-tool/)
+* [教程：构建声明式风格节点](/connect/create-nodes/build-your-node/tutorial-build-a-declarative-style-node/)
+* [教程：构建编程式风格节点](/connect/create-nodes/build-your-node/tutorial-build-a-programmatic-style-node/)
 

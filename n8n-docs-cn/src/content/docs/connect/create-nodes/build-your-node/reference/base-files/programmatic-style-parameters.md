@@ -1,34 +1,34 @@
 ---
-title: "Programmatic-style parameters"
-description: "A reference document listing the programmatic-style parameters of the node base file."
+title: "编程式风格参数"
+description: "列出节点基础文件编程式风格参数的参考文档。"
 ---
 
 
-A reference document listing the programmatic-style parameters of the node base file.
+列出节点基础文件编程式风格参数的参考文档。
 
-These are the parameters available for [node base file](/connect/create-nodes/build-your-node/reference/base-files/) of programmatic-style nodes.
+这些是编程式风格节点的[节点基础文件](/connect/create-nodes/build-your-node/reference/base-files/)中可用的参数。
 
-This document gives short code snippets to help understand the code structure and concepts. For a full walk-through of building a node, including real-world code examples, refer to [Build a programmatic-style node](/connect/create-nodes/build-your-node/tutorial-build-a-programmatic-style-node/).
+本文档提供简短的代码片段，帮助理解代码结构和概念。要获得构建节点的完整分步讲解（包括真实代码示例），请参阅[构建编程式风格节点](/connect/create-nodes/build-your-node/tutorial-build-a-programmatic-style-node/)。
 
-Programmatic-style nodes also use the `execute()` method. Refer to [Programmatic-style execute method](/connect/create-nodes/build-your-node/reference/base-files/programmatic-style-execute-method/) for more information.
+编程式风格节点还会用到 `execute()` 方法。更多信息请参阅[编程式风格 execute 方法](/connect/create-nodes/build-your-node/reference/base-files/programmatic-style-execute-method/)。
 
-Refer to [Standard parameters](/connect/create-nodes/build-your-node/reference/base-files/standard-parameters/) for parameters available to all nodes.
+所有节点都可用的参数请参阅[标准参数](/connect/create-nodes/build-your-node/reference/base-files/standard-parameters/)。
 
 ## `defaultVersion` <a id="defaultversion"></a>
 
-*Number* | *Optional*
+*数字* | *可选*
 
-Use `defaultVersion` when using the full versioning approach.
+使用完整版本管理方式时，请使用 `defaultVersion`。
 
-n8n support two methods of node versioning. Refer to [Node versioning](/connect/create-nodes/build-your-node/reference/versioning/) for more information.
+n8n 支持两种节点版本管理方式。更多信息请参阅[节点版本管理](/connect/create-nodes/build-your-node/reference/versioning/)。
 
-## `methods` and `loadOptions` <a id="methods-and-loadoptions"></a>
+## `methods` 与 `loadOptions` <a id="methods-and-loadoptions"></a>
 
-*Object* | *Optional*
+*对象* | *可选*
 
-Contains the `loadOptions` method for programmatic-style nodes. You can use this method to query the service to get user-specific settings (such as getting a user's email labels from Gmail), then return them and render them in the GUI so the user can include them in subsequent queries.
+包含编程式风格节点的 `loadOptions` 方法。你可以用该方法查询服务以获取用户专属的设置（例如从 Gmail 获取用户的邮件标签），然后将其返回并渲染到 GUI 中，让用户能在后续查询里使用它们。
 
-For example, n8n's [Gmail node](https://github.com/n8n-io/n8n/blob/master/packages/nodes-base/nodes/Google/Gmail/Gmail.node.ts) uses `loadOptions` to get all email labels:
+例如，n8n 的 [Gmail 节点](https://github.com/n8n-io/n8n/blob/master/packages/nodes-base/nodes/Google/Gmail/Gmail.node.ts)使用 `loadOptions` 获取所有邮件标签：
 
 ```js
 	methods = {
@@ -60,27 +60,27 @@ For example, n8n's [Gmail node](https://github.com/n8n-io/n8n/blob/master/packag
 
 ## `version` <a id="version"></a>
 
-*Number* or *Array* | *Optional*
+*数字* 或 *数组* | *可选*
 
-Use `version` when using the light versioning approach.
+使用轻量版本管理方式时，请使用 `version`。
 
-If you have one version of your node, this can be a number. If you want to support multiple versions, turn this into an array, containing numbers for each node version.
+如果你的节点只有一个版本，这里可以是数字。若要支持多个版本，把它变成数组，其中包含每个节点版本的数字。
 
-n8n support two methods of node versioning. Programmatic-style nodes can use either. Refer to [Node versioning](/connect/create-nodes/build-your-node/reference/versioning/) for more information.
+n8n 支持两种节点版本管理方式。编程式风格节点两者皆可使用。更多信息请参阅[节点版本管理](/connect/create-nodes/build-your-node/reference/versioning/)。
 
 ## `features` <a id="features"></a>
 
-*Object* | *Optional*
+*对象* | *可选*
 
-Define named feature flags evaluated against the node version. Use features to control parameter visibility with `@feature` in `displayOptions`, or check them in code with `this.isNodeFeatureEnabled()`.
+定义针对节点版本求值的具名功能标志。用 features 配合 `displayOptions` 中的 `@feature` 来控制参数的可见性，或在代码中用 `this.isNodeFeatureEnabled()` 检查它们。
 
-Refer to [Feature-based versioning](/connect/create-nodes/build-your-node/reference/versioning/#feature-based-versioning) for more information.
+更多信息请参阅[基于功能的版本管理](/connect/create-nodes/build-your-node/reference/versioning/#feature-based-versioning)。
 
-## Related resources
+## 相关资源
 
-* [Base files](/connect/create-nodes/build-your-node/reference/base-files/)
-* [Structure](/connect/create-nodes/build-your-node/reference/base-files/structure/)
-* [Standard parameters](/connect/create-nodes/build-your-node/reference/base-files/standard-parameters/)
-* [Declarative-style parameters](/connect/create-nodes/build-your-node/reference/base-files/declarative-style-parameters/)
-* [Programmatic-style execute method](/connect/create-nodes/build-your-node/reference/base-files/programmatic-style-execute-method/)
+* [基础文件](/connect/create-nodes/build-your-node/reference/base-files/)
+* [结构](/connect/create-nodes/build-your-node/reference/base-files/structure/)
+* [标准参数](/connect/create-nodes/build-your-node/reference/base-files/standard-parameters/)
+* [声明式风格参数](/connect/create-nodes/build-your-node/reference/base-files/declarative-style-parameters/)
+* [编程式风格 execute 方法](/connect/create-nodes/build-your-node/reference/base-files/programmatic-style-execute-method/)
 

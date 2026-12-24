@@ -1,21 +1,21 @@
 ---
-title: "Credentials files"
+title: "凭据文件"
 ---
 
 
-The credentials file defines the authorization methods for the node. The settings in this file affect what n8n displays in the **Credentials** modal, and must reflect the authentication requirements of the service you're connecting to.
+凭据文件定义节点的授权方式。该文件中的设置会影响 n8n 在**凭据**（credential）弹窗中显示的内容，并且必须与你所接入服务的认证要求相匹配。
 
-In the credentials file, you can use all the [n8n UI elements](/connect/create-nodes/build-your-node/reference/node-ui-elements/). n8n encrypts the data that's stored using credentials using an encryption key.
+在凭据文件中，你可以使用所有 [n8n UI 元素](/connect/create-nodes/build-your-node/reference/node-ui-elements/)。n8n 会使用加密密钥对凭据存储的数据进行加密。
 
-## Structure of the credentials file <a id="structure-of-the-credentials-file"></a>
+## 凭据文件的结构 <a id="structure-of-the-credentials-file"></a>
 
-The credentials file follows this basic structure:
+凭据文件遵循以下基本结构：
 
-1. Import statements
-2. Create a class for the credentials
-3. Within the class, define the properties that control authentication for the node.
+1. 导入语句
+2. 为凭据创建一个类
+3. 在类中，定义控制节点认证方式的属性。
 
-### Outline structure <a id="outline-structure"></a>
+### 概要结构 <a id="outline-structure"></a>
 
 ```js
 import {
@@ -57,42 +57,42 @@ export class ExampleNode implements ICredentialType {
 }
 ```
 
-## Parameters <a id="parameters"></a>
+## 参数 <a id="parameters"></a>
 
 ### `name` <a id="name"></a>
 
-String. The internal name of the object. Used to reference it from other places in the node.
+字符串。对象的内部名称。用于从节点的其他位置引用该对象。
 
 ### `displayName` <a id="displayname"></a>
 
-String. The name n8n uses in the GUI.
+字符串。n8n 在 GUI 中使用的名称。
 
 ### `documentationUrl` <a id="documentationurl"></a>
 
-String. URL to your credentials documentation.
+字符串。指向你的凭据文档的 URL。
 
 ### `properties` <a id="properties"></a>
 
-Each object contains:
+每个对象包含：
 
-* `displayName`: the name n8n uses in the GUI.
-* `name`: the internal name of the object. Used to reference it from other places in the node.
-* `type`: the data type expected, such as `string`.
-* `default`: the URL that n8n should use to test credentials.
+* `displayName`：n8n 在 GUI 中使用的名称。
+* `name`：对象的内部名称。用于从节点的其他位置引用该对象。
+* `type`：期望的数据类型，例如 `string`。
+* `default`：n8n 测试凭据时应使用的 URL。
 
 ### `authenticate` <a id="authenticate"></a>
 
-* `authenticate`: Object. Contains objects that tell n8n how to inject the authentication data as part of the API request.
+* `authenticate`：对象。包含若干对象，告诉 n8n 如何把认证数据作为 API 请求的一部分注入。
 
 #### `type` <a id="type"></a>
 
-String. If you're using an authentication method that sends data in the header, body, or query string, set this to `'generic'`.
+字符串。如果你使用的认证方式是在请求头、请求体或查询字符串中发送数据，请将其设置为 `'generic'`。
 
 #### `properties` <a id="properties"></a>
 
-Object. Defines the authentication methods. Options are:
+对象。定义认证方式。可选值有：
 
-* `body`: Object. Sends authentication data in the request body. Can contain nested objects.
+* `body`：对象。在请求体中发送认证数据。可以包含嵌套对象。
 
 ```typescript
 authenticate: IAuthenticateGeneric = {
@@ -106,7 +106,7 @@ authenticate: IAuthenticateGeneric = {
 };
 ```
 
-* `header`: Object. Send authentication data in the request header.
+* `header`：对象。在请求头中发送认证数据。
 
 ```typescript
 authenticate: IAuthenticateGeneric = {
@@ -119,7 +119,7 @@ authenticate: IAuthenticateGeneric = {
 };
 ```
 
-* `qs`: Object. Stands for "query string." Send authentication data in the request query string.
+* `qs`：对象。即 "query string"（查询字符串）的缩写。在请求的查询字符串中发送认证数据。
 
 ```typescript
 authenticate: IAuthenticateGeneric = {
@@ -132,7 +132,7 @@ authenticate: IAuthenticateGeneric = {
 };
 ```
 
-* `auth`: Object. Used for Basic Auth. Requires `username` and `password` as the key names.
+* `auth`：对象。用于 Basic Auth。键名必须使用 `username` 和 `password`。
 
 ```typescript
 authenticate: IAuthenticateGeneric = {
@@ -148,7 +148,7 @@ authenticate: IAuthenticateGeneric = {
 
 ### `test` <a id="test"></a>
 
-Provide a `request` object containing a URL and authentication type that n8n can use to test the credential.
+提供一个包含 URL 和认证类型的 `request` 对象，供 n8n 测试凭据时使用。
 
 ```typescript
 test: ICredentialTestRequest = {
@@ -159,7 +159,6 @@ test: ICredentialTestRequest = {
 	};
 ```
 
-## Related resources
+## 相关资源
 
-* [Node building reference](/connect/create-nodes/build-your-node/reference/)
-
+* [节点构建参考](/connect/create-nodes/build-your-node/reference/)

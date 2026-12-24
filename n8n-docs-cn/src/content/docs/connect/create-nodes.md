@@ -1,26 +1,26 @@
 ---
-title: "Create nodes"
-description: "Plan, build, test, and deploy a custom n8n node."
+title: "创建节点"
+description: "规划、构建、测试并部署自定义 n8n 节点。"
 ---
 
 
-Plan, build, test, and deploy a custom n8n node.
+规划、构建、测试并部署自定义 n8n 节点。
 
-Plan, build, test, and deploy a custom n8n node.
+规划、构建、测试并部署自定义 n8n 节点。
 
-## In this section
+## 本节内容
 
-* [Overview](/connect/create-nodes/overview/): what node creation involves, and how to get started.
-* [Plan your node](/connect/create-nodes/plan-your-node/): choose a node type, building style, and file structure.
-* [Build your node](/connect/create-nodes/build-your-node/): set up your environment and write the node.
-* [Test your node](/connect/create-nodes/test-your-node/): run your node locally, lint it, and troubleshoot issues.
-* [Deploy your node](/connect/create-nodes/deploy-your-node/): submit a community node, or install a private node.
+* [概述](/connect/create-nodes/overview/)：节点创建涉及哪些内容，以及如何入门。
+* [规划你的节点](/connect/create-nodes/plan-your-node/)：选择节点类型、构建方式和文件结构。
+* [构建你的节点](/connect/create-nodes/build-your-node/)：搭建环境并编写节点。
+* [测试你的节点](/connect/create-nodes/test-your-node/)：在本地运行节点、执行 lint 并排查问题。
+* [部署你的节点](/connect/create-nodes/deploy-your-node/)：提交社区节点，或安装私有节点。
 
-## Related resources
+## 相关资源
 
 * [Connect](/connect/readme/)
 * [n8n API](/connect/n8n-api/)
 * [n8n CLI](/connect/n8n-cli/)
-* [Connect to n8n MCP server](/connect/connect-to-n8n-mcp-server/)
-* [Connect to the n8n docs MCP server](/connect/connect-to-n8n-docs-mcp-server/)
+* [连接 n8n MCP 服务器](/connect/connect-to-n8n-mcp-server/)
+* [连接 n8n 文档 MCP 服务器](/connect/connect-to-n8n-docs-mcp-server/)
 

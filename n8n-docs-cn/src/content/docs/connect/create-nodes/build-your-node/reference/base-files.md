@@ -1,31 +1,31 @@
 ---
-title: "Base files"
+title: "基础文件"
 ---
 
 
-The node base file contains the core code of your node. All nodes must have a base file. The contents of this file are different depending on whether you're building a declarative-style or programmatic-style node. For guidance on which style to use, refer to [Choose your node building approach](/connect/create-nodes/plan-your-node/choose-a-node-building-style/).
+节点基础文件包含节点的核心代码。所有节点都必须有基础文件。文件内容会因你构建的是声明式风格节点还是编程式风格节点而不同。关于该选哪种风格的指引，请参阅[选择你的节点构建方式](/connect/create-nodes/plan-your-node/choose-a-node-building-style/)。
 
-These documents give short code snippets to help understand the code structure and concepts. For full walk-throughs of building a node, including real-world code examples, refer to [Build a declarative-style node](/connect/create-nodes/build-your-node/tutorial-build-a-declarative-style-node/) or [Build a programmatic-style node](/connect/create-nodes/build-your-node/tutorial-build-a-programmatic-style-node/).
+这些文档提供了简短的代码片段，帮助理解代码结构和概念。要获得构建节点的完整分步讲解（包括真实代码示例），请参阅[构建声明式风格节点](/connect/create-nodes/build-your-node/tutorial-build-a-declarative-style-node/)或[构建编程式风格节点](/connect/create-nodes/build-your-node/tutorial-build-a-programmatic-style-node/)。
 
-You can also explore the [n8n-nodes-starter](https://github.com/n8n-io/n8n-nodes-starter) and n8n's own [nodes](https://github.com/n8n-io/n8n/tree/master/packages/nodes-base/nodes) for a wider range of examples. The starter contains basic examples that you can build on. The n8n [Mattermost node](https://github.com/n8n-io/n8n/tree/master/packages/nodes-base/nodes/Mattermost) is a good example of a more complex programmatic-style node, including versioning.
+你也可以浏览 [n8n-nodes-starter](https://github.com/n8n-io/n8n-nodes-starter) 以及 n8n 自己的[节点](https://github.com/n8n-io/n8n/tree/master/packages/nodes-base/nodes)，获取更丰富的示例。starter 中含有可以在此基础上扩展的基础示例。n8n 的 [Mattermost 节点](https://github.com/n8n-io/n8n/tree/master/packages/nodes-base/nodes/Mattermost)是较复杂的编程式风格节点的好例子，其中也包括版本管理。
 
-## In this section
+## 本节内容
 
-For all nodes, refer to the:
+所有节点请参阅：
 
-* [Structure of the node base file](/connect/create-nodes/build-your-node/reference/base-files/structure/)
-* [Standard parameters](/connect/create-nodes/build-your-node/reference/base-files/standard-parameters/)
+* [节点基础文件的结构](/connect/create-nodes/build-your-node/reference/base-files/structure/)
+* [标准参数](/connect/create-nodes/build-your-node/reference/base-files/standard-parameters/)
 
-For declarative-style nodes, refer to the:
+声明式风格节点请参阅：
 
-* [Declarative-style parameters](/connect/create-nodes/build-your-node/reference/base-files/declarative-style-parameters/)
+* [声明式风格参数](/connect/create-nodes/build-your-node/reference/base-files/declarative-style-parameters/)
 
-For programmatic-style nodes, refer to the:
+编程式风格节点请参阅：
 
-* [Programmatic-style parameters](/connect/create-nodes/build-your-node/reference/base-files/programmatic-style-parameters/)
-* [Programmatic-style execute() method](/connect/create-nodes/build-your-node/reference/base-files/programmatic-style-execute-method/)
+* [编程式风格参数](/connect/create-nodes/build-your-node/reference/base-files/programmatic-style-parameters/)
+* [编程式风格 execute() 方法](/connect/create-nodes/build-your-node/reference/base-files/programmatic-style-execute-method/)
 
-## Related resources
+## 相关资源
 
-* [Node building reference](/connect/create-nodes/build-your-node/reference/)
+* [节点构建参考](/connect/create-nodes/build-your-node/reference/)
 

@@ -1,35 +1,35 @@
 ---
-title: "Code standards"
+title: "代码规范"
 ---
 
 
-Following defined code standards when building your node makes your code more readable and maintainable, and helps avoid errors. This document provides guidance on good code practices for node building. It focuses on code details. For UI standards and UX guidance, refer to [Node UI design](/connect/create-nodes/plan-your-node/node-ui-design/).
+在构建节点时遵循既定的代码规范，能让你的代码更易读、更易维护，并有助于避免错误。本文档提供节点构建方面的良好代码实践指南，侧重于代码细节。关于 UI 标准和 UX 指南，请参阅[节点 UI 设计](/connect/create-nodes/plan-your-node/node-ui-design/)。
 
-## Use the linter <a id="use-the-linter"></a>
+## 使用 linter <a id="use-the-linter"></a>
 
-The n8n node linter provides automatic checking for many of the node-building standards. You should ensure your node passes the linter's checks before publishing it. Refer to the [n8n node linter](/connect/create-nodes/test-your-node/node-linter/) documentation for more information.
+n8n 节点 linter 会对许多节点构建标准进行自动检查。在发布节点之前，你应当确保它通过 linter 的检查。更多信息请参阅 [n8n 节点 linter](/connect/create-nodes/test-your-node/node-linter/) 文档。
 
-## Use the n8n-node tool <a id="use-the-n8n-node-tool"></a>
+## 使用 n8n-node 工具 <a id="use-the-n8n-node-tool"></a>
 
-n8n recommends using the [`n8n-node` CLI tool](/connect/create-nodes/build-your-node/using-the-n8n-node-tool/) to build and test your node. In particular, this is important if you plan on [submitting your node for verification](/connect/create-nodes/deploy-your-node/submit-community-nodes/#submit-your-node-for-verification-by-n8n). This ensures that your node has the correct structure and follows community node requirements. It also simplifies linting and testing.
+n8n 建议使用 [`n8n-node` CLI 工具](/connect/create-nodes/build-your-node/using-the-n8n-node-tool/)来构建和测试你的节点。如果你计划[提交节点以供验证](/connect/create-nodes/deploy-your-node/submit-community-nodes/#submit-your-node-for-verification-by-n8n)，这一点尤其重要。它能确保你的节点结构正确、符合社区节点要求，还能简化 lint 和测试。
 
-## Use the declarative style
+## 使用声明式风格
 
-Build your node in the declarative style. It's the default, and it keeps your node shorter and easier to maintain by describing requests in the `routing` key instead of an `execute()` method.
+请用声明式风格构建节点。它是默认风格，通过在 `routing` 键中描述请求（而不是编写 `execute()` 方法），让你的节点更短、更易维护。
 
-Use the programmatic style only when your node needs it: trigger nodes, non-REST APIs, nodes that transform incoming data, or nodes that need feature-based versioning. Declarative nodes can still use light versioning. Refer to [Choose your node building approach](/connect/create-nodes/plan-your-node/choose-a-node-building-style/) for the full list and for a side-by-side comparison of the two styles.
+只有当节点确实需要时才使用程序化风格：触发器节点、非 REST API、转换传入数据的节点，或需要按功能做版本管理的节点。声明式节点仍然可以使用轻量级版本管理。完整清单以及两种风格的逐项对比，请参阅[选择节点构建方式](/connect/create-nodes/plan-your-node/choose-a-node-building-style/)。
 
-## Write in TypeScript <a id="write-in-typescript"></a>
+## 使用 TypeScript 编写 <a id="write-in-typescript"></a>
 
-All n8n code is TypeScript. Writing your nodes in TypeScript can speed up development and reduce bugs.
+n8n 的所有代码都是 TypeScript。用 TypeScript 编写节点可以加快开发速度并减少 bug。
 
-## Detailed guidelines for writing a node <a id="detailed-guidelines-for-writing-a-node"></a>
+## 编写节点的详细指南 <a id="detailed-guidelines-for-writing-a-node"></a>
 
-These guidelines apply to any node you build.
+这些指南适用于你构建的任何节点。
 
-### Resources and operations <a id="resources-and-operations"></a>
+### 资源与操作 <a id="resources-and-operations"></a>
 
-If your node can perform several operations, call the parameter that sets the operation `Operation`. If your node can do these operations on more than one resource, create a `Resource` parameter. The following code sample shows a basic resource and operations setup:
+如果你的节点可以执行多种操作，请把设置操作的参数命名为 `Operation`。如果节点能对多个资源执行这些操作，请再创建一个 `Resource` 参数。下面的代码示例展示了基本的资源与操作设置：
 
 ```js
 export const ExampleNode implements INodeType {
@@ -78,27 +78,27 @@ export const ExampleNode implements INodeType {
 }
 ```
 
-### Reuse internal parameter names <a id="reuse-internal-parameter-names"></a>
+### 复用内部参数名 <a id="reuse-internal-parameter-names"></a>
 
-All resource and operation fields in an n8n node have two settings: a display name, set using the `name` parameter, and an internal name, set using the `value` parameter. Reusing the internal name for fields allows n8n to preserve user-entered data if a user switches operations.
+n8n 节点中的所有资源和操作字段都有两个设置：显示名称，通过 `name` 参数设置；以及内部名称，通过 `value` 参数设置。在字段之间复用内部名称，可以让 n8n 在用户切换操作时保留用户已输入的数据。
 
-For example: you're building a node with a resource named 'Order'. This resource has several operations, including Get, Edit, and Delete. Each of these operations uses an order ID to perform the operation on the specified order. You need to display an ID field for the user. This field has a display label, and an internal name. By using the same internal name (set in `value`) for the operation ID field on each resource, a user can enter the ID with the Get operation selected, and not lose it if they switch to Edit.
+例如：你正在构建一个带有名为 "Order" 的资源的节点。该资源有多种操作，包括 Get、Edit 和 Delete。每种操作都使用一个订单 ID 来对指定订单执行操作。你需要向用户显示一个 ID 字段。这个字段有一个显示标签和一个内部名称。通过在每个资源的操作 ID 字段上使用相同的内部名称（在 `value` 中设置），用户可以在选中 Get 操作时输入 ID，即使切换到 Edit 也不会丢失它。
 
-When reusing the internal name, you must ensure that only one field is visible to the user at a time. You can control this using `displayOptions`.
+复用内部名称时，你必须确保同一时间只向用户显示一个字段。你可以用 `displayOptions` 来控制这一点。
 
-## Detailed guidelines for writing a programmatic-style node <a id="detailed-guidelines-for-writing-a-programmatic-style-node"></a>
+## 编写程序化风格节点的详细指南 <a id="detailed-guidelines-for-writing-a-programmatic-style-node"></a>
 
-These guidelines apply when building nodes using the programmatic node-building style. They aren't relevant when using the declarative style. For more information on different node-building styles, refer to [Choose your node building approach](/connect/create-nodes/plan-your-node/choose-a-node-building-style/).
+这些指南适用于使用程序化节点构建风格构建的节点。使用声明式风格时不适用。关于不同节点构建风格的更多信息，请参阅[选择节点构建方式](/connect/create-nodes/plan-your-node/choose-a-node-building-style/)。
 
-### Don't change incoming data <a id="dont-change-incoming-data"></a>
+### 不要修改传入的数据 <a id="dont-change-incoming-data"></a>
 
-Never change the incoming data a node receives (data accessible with `this.getInputData()`) as all nodes share it. If you need to add, change, or delete data, clone the incoming data and return the new data. If you don't do this, sibling nodes that execute after the current one will operate on the altered data and process incorrect data.
+绝不要修改节点接收到的传入数据（即通过 `this.getInputData()` 访问的数据），因为所有节点共享这些数据。如果需要添加、更改或删除数据，请克隆传入数据并返回新数据。不这样做的话，在当前节点之后执行的同级节点将在被改动过的数据上运行，从而处理错误的数据。
 
-It's not necessary to always clone all the data. For example, if a node changes the binary data but not the JSON data, you can create a new item that reuses the reference to the JSON item.
+并不总是需要克隆全部数据。例如，如果节点只改动了二进制数据而没有改动 JSON 数据，你可以创建一个新条目，复用指向该 JSON 条目的引用。
 
-### Use the built in request library <a id="use-the-built-in-request-library"></a>
+### 使用内置的请求库 <a id="use-the-built-in-request-library"></a>
 
-Some third-party services have their own libraries on npm, which make it easier to create an integration. The problem with these packages is that you add another dependency (plus all the dependencies of the dependencies). This adds more and more code, which has to be loaded, can introduce security vulnerabilities, bugs, and so on. Instead, use the built-in module:
+一些第三方服务在 npm 上有自己的库，可以更方便地创建集成。这些包的问题在于你会引入另一个依赖（外加依赖的依赖的全部依赖）。这会让代码越积越多，这些代码需要被加载，还可能引入安全漏洞、bug 等。请改用内置模块：
 
 ```typescript
 // If no auth needed
@@ -112,11 +112,10 @@ const response = await this.helpers.httpRequestWithAuthentication.call(
 );
 ```
 
-This uses the npm package [Axios](https://www.npmjs.com/package/axios).
+它使用的是 npm 包 [Axios](https://www.npmjs.com/package/axios)。
 
-Refer to [HTTP helpers](/connect/create-nodes/build-your-node/reference/http-request-helpers/) for more information, and for migration instructions for the removed `this.helpers.request`.
+更多信息请参阅 [HTTP 助手](/connect/create-nodes/build-your-node/reference/http-request-helpers/)，其中还包含已被移除的 `this.helpers.request` 的迁移说明。
 
-## Related resources
+## 相关资源
 
-* [Node building reference](/connect/create-nodes/build-your-node/reference/)
-
+* [节点构建参考](/connect/create-nodes/build-your-node/reference/)
