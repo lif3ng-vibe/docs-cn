@@ -1,82 +1,82 @@
 ---
-title: "Expression engines"
-description: "How a self-hosted n8n instance evaluates expressions, what the sandbox limits are, how the sandboxed engines differ from the legacy engine, and how to move an instance from legacy to vm."
+title: "表达式引擎"
+description: "自托管 n8n 实例如何计算表达式、沙箱限制是什么、沙箱化引擎与 legacy 引擎有何差异，以及如何把实例从 legacy 迁移到 vm。"
 ---
 
 
-How a self-hosted n8n instance evaluates expressions, what the sandbox limits are, how the sandboxed engines differ from the legacy engine, and how to move an instance from legacy to vm.
+自托管 n8n 实例如何计算表达式、沙箱限制是什么、沙箱化引擎与 legacy 引擎有何差异，以及如何把实例从 legacy 迁移到 vm。
 
-The expression engine is the part of n8n that evaluates [expressions](/build/work-with-data/expressions-versus-data-nodes/). On a self-hosted instance, you choose which engine runs them and how it's limited.
+表达式引擎是 n8n 中负责计算[表达式](/build/work-with-data/expressions-versus-data-nodes/)的部分。在自托管实例上，你可以选择用哪个引擎来计算表达式，以及如何对它加以限制。
 
-Use this page to:
+本页可帮你：
 
-* [Choose an engine](#how-n8n-evaluates-expressions) and understand its [limits](#sandbox-limits-for-the-vm-and-quickjs-engines).
-* [Move from the legacy engine to the vm engine](#move-from-the-legacy-engine-to-the-vm-engine).
-* [Make expressions faster](#make-expressions-faster).
-* [Monitor the expression engine](#monitor-the-expression-engine-with-prometheus-metrics).
+* [选择引擎](#n8n-如何计算表达式)并了解其[限制](#vm-与-quickjs-引擎的沙箱限制)。
+* [从 legacy 引擎迁移到 vm 引擎](#从-legacy-引擎迁移到-vm-引擎)。
+* [让表达式更快](#让表达式更快)。
+* [监控表达式引擎](#用-prometheus-指标监控表达式引擎)。
 
-For the list of settings, refer to [Expression engine environment variables](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/expression-engine/).
+设置清单请参阅[表达式引擎环境变量](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/expression-engine/)。
 
-## How n8n evaluates expressions
+## n8n 如何计算表达式
 
-n8n evaluates expressions in two places, and each has its own engine:
+n8n 在两个地方计算表达式，各自有独立的引擎：
 
-* **Backend:** the n8n server evaluates expressions when a workflow runs. `N8N_EXPRESSION_ENGINE` selects this engine.
-* **Editor:** your browser evaluates expressions while you build a workflow, to preview their results. `N8N_EXPRESSION_ENGINE_FRONTEND` selects this engine.
+* **后端**：工作流运行时由 n8n 服务器计算表达式。`N8N_EXPRESSION_ENGINE` 选择这个引擎。
+* **编辑器**：你搭建工作流时由浏览器计算表达式以预览结果。`N8N_EXPRESSION_ENGINE_FRONTEND` 选择这个引擎。
 
-The two settings are independent. A change to the editor's engine doesn't change how workflows run.
+这两个设置相互独立。更改编辑器的引擎不会影响工作流的运行方式。
 
-The backend has three engines:
+后端有三种引擎：
 
-| Engine    | How it runs expressions                                                                                      | Status                                                                    |
+| 引擎      | 运行表达式的方式                                                                                              | 状态                                                                      |
 | --------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------- |
-| `vm`      | In an isolated V8 environment inside the n8n process, with its own memory, a time limit, and a memory limit. | Default from n8n 2.35.0. Use this engine.                                 |
-| `quickjs` | In a QuickJS sandbox compiled to WebAssembly, with a time limit and a memory limit.                          | n8n doesn't support `quickjs` on the backend. Don't use it in production. |
-| `legacy`  | In the same JavaScript environment as n8n, without isolation.                                                | Deprecated. n8n plans to remove it in a future version.                   |
+| `vm`      | 在 n8n 进程内的隔离 V8 环境中运行，拥有独立的内存、时间限制和内存限制。                                      | 自 n8n 2.35.0 起为默认。请使用此引擎。                                    |
+| `quickjs` | 在编译为 WebAssembly 的 QuickJS 沙箱中运行，有时间限制和内存限制。                                            | n8n 在后端不支持 `quickjs`。不要在生产环境使用。                          |
+| `legacy`  | 在与 n8n 相同的 JavaScript 环境中运行，没有隔离。                                                             | 已弃用。n8n 计划在未来版本中移除。                                        |
 
-The editor has two engines, `legacy` (the default) and `quickjs`. n8n recommends `quickjs`. Refer to [Use the quickjs engine in the editor](#use-the-quickjs-engine-in-the-editor).
+编辑器有两种引擎：`legacy`（默认）和 `quickjs`。n8n 推荐 `quickjs`。参阅[在编辑器中使用 quickjs 引擎](#在编辑器中使用-quickjs-引擎)。
 
 :::caution
-**Avoid the `legacy` expression engine**
+**避免使用 `legacy` 表达式引擎**
 
-The `legacy` engine runs expressions without isolation, so it gives less protection against malicious expressions than the sandboxed engines. When the backend uses `legacy`, n8n logs a deprecation warning at startup. While you use it, only give permission to create or edit workflows to users you fully trust.
+`legacy` 引擎在没有隔离的情况下运行表达式，因此对恶意表达式的防护弱于沙箱化引擎。后端使用 `legacy` 时，n8n 会在启动时记录一条弃用警告。在使用期间，请只把创建或编辑工作流的权限授予你完全信任的用户。
 :::
 
-## Sandbox limits for the vm and quickjs engines
+## vm 与 quickjs 引擎的沙箱限制
 
-The `vm` and `quickjs` engines limit each expression. The `legacy` engine has no limits.
+`vm` 和 `quickjs` 引擎会对每个表达式施加限制。`legacy` 引擎没有任何限制。
 
-| Limit                   | Default | Setting                              | Error you see                      |
+| 限制                    | 默认值  | 设置项                               | 报错信息                           |
 | ----------------------- | ------- | ------------------------------------ | ---------------------------------- |
-| Time for one expression | 5000 ms | `N8N_EXPRESSION_ENGINE_TIMEOUT`      | `Expression timed out`             |
-| Memory for one sandbox  | 128 MiB | `N8N_EXPRESSION_ENGINE_MEMORY_LIMIT` | `Expression exceeded memory limit` |
+| 单个表达式的时间        | 5000 ms | `N8N_EXPRESSION_ENGINE_TIMEOUT`      | `Expression timed out`             |
+| 单个沙箱的内存          | 128 MiB | `N8N_EXPRESSION_ENGINE_MEMORY_LIMIT` | `Expression exceeded memory limit` |
 
-On the `vm` engine, n8n can't reuse a sandbox that exceeds the memory limit. Later expressions in the same execution that need the engine also fail. The next execution gets a new sandbox.
+在 `vm` 引擎上，n8n 无法复用超出内存限制的沙箱。同一次执行中后续需要该引擎的表达式也会失败。下一次执行会得到新的沙箱。
 
-The editor's `quickjs` engine always uses a 5000 ms time limit and a 128 MiB memory limit. The backend settings don't change them.
+编辑器的 `quickjs` 引擎始终使用 5000 ms 时间限制和 128 MiB 内存限制，后端设置不会改变它们。
 
-## How the vm and quickjs engines differ from the legacy engine
+## vm 与 quickjs 引擎与 legacy 引擎的差异
 
-The sandboxed engines work on a copy of your workflow data. The `legacy` engine works on the data itself. Most expressions give the same result on every engine. These are the differences you may see after you move from `legacy`:
+沙箱化引擎处理的是工作流数据的副本，而 `legacy` 引擎直接处理数据本身。大多数表达式在各引擎上结果相同。从 `legacy` 迁移后你可能看到以下差异：
 
-| What the expression does                                                                                         | On `legacy`                                                      | On `vm` and `quickjs`                                                                                               | What to do                                                                                                                                                      |
+| 表达式行为                                                                                                       | 在 `legacy` 上                                                   | 在 `vm` 和 `quickjs` 上                                                                                             | 处理办法                                                                                                                                                        |
 | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Writes to workflow data, such as `{{ $json.count++ }}`, `{{ $json.list.push(1) }}`, or `{{ $json.list.sort() }}` | The change stays in the node data, and later expressions see it. | The expression returns the same value, but the change applies to a copy that n8n discards when the expression ends. | Don't use expressions to store state. Use an **Edit Fields** node, or `$getWorkflowStaticData('global')` in a JavaScript **Code** node.                         |
-| Calls a method of a class instance in node output, such as `{{ $json._id.toString() }}` on a MongoDB `ObjectId`  | Calls the method.                                                | The instance arrives as a plain object without its methods. `toString()` gives `[object Object]`.                   | Node output must contain JSON values. Use a node version that returns them, for example **MongoDB** node version 1.4. In a **Code** node, return plain objects. |
-| Reads the output of a **Function**, **Function Item**, or **LangChain Code** node                                | Returns the value.                                               | Can return `undefined`.                                                                                             | Replace these deprecated nodes with the **Code** node.                                                                                                          |
-| Reads a field that holds a function or a symbol                                                                  | Returns the value.                                               | Returns `undefined`.                                                                                                | Return JSON values from the node.                                                                                                                               |
-| Reads a field that holds a Promise, a `WeakMap`, or a similar object                                             | Returns the object.                                              | Returns an empty object.                                                                                            | Return JSON values from the node.                                                                                                                               |
-| Reads an array with empty slots from workflow data                                                               | Skips the empty slots.                                           | Treats each empty slot as `undefined`.                                                                              | Remove empty slots before the expression, for example with `filter()` in a **Code** node.                                                                       |
-| Runs for a long time or builds a large value                                                                     | No limit.                                                        | Fails at the time or memory limit.                                                                                  | Refer to [Sandbox limits for the vm and quickjs engines](#sandbox-limits-for-the-vm-and-quickjs-engines).                                                       |
-| Contains a chain of thousands of operators                                                                       | Returns `null`.                                                  | Fails with an error.                                                                                                | Split the expression.                                                                                                                                           |
+| 写入工作流数据，例如 `{{ $json.count++ }}`、`{{ $json.list.push(1) }}` 或 `{{ $json.list.sort() }}`              | 更改会留在节点数据中，后续表达式能看到它。                       | 表达式返回相同的值，但更改只作用于一个副本，n8n 会在表达式结束时丢弃该副本。                                       | 不要用表达式保存状态。请使用 **Edit Fields** 节点，或在 JavaScript **Code** 节点中使用 `$getWorkflowStaticData('global')`。                                     |
+| 调用节点输出中类实例的方法，例如对 MongoDB `ObjectId` 调用 `{{ $json._id.toString() }}`                         | 正常调用该方法。                                                 | 实例到达时是普通对象，不带方法。`toString()` 会得到 `[object Object]`。                                            | 节点输出必须包含 JSON 值。请使用能返回 JSON 值的节点版本，例如 **MongoDB** 节点 1.4 版。在 **Code** 节点中返回普通对象。                                        |
+| 读取 **Function**、**Function Item** 或 **LangChain Code** 节点的输出                                           | 返回该值。                                                       | 可能返回 `undefined`。                                                                                              | 用 **Code** 节点替换这些已弃用的节点。                                                                                                                          |
+| 读取值为函数或 symbol 的字段                                                                                    | 返回该值。                                                       | 返回 `undefined`。                                                                                                  | 让节点返回 JSON 值。                                                                                                                                            |
+| 读取值为 Promise、`WeakMap` 或类似对象的字段                                                                    | 返回该对象。                                                     | 返回空对象。                                                                                                        | 让节点返回 JSON 值。                                                                                                                                            |
+| 读取工作流数据中含有空槽（empty slot）的数组                                                                    | 跳过空槽。                                                       | 把每个空槽视为 `undefined`。                                                                                        | 在表达式之前移除空槽，例如在 **Code** 节点中用 `filter()`。                                                                                                     |
+| 长时间运行或构建很大的值                                                                                        | 没有限制。                                                       | 在时间或内存限制处失败。                                                                                            | 参阅[vm 与 quickjs 引擎的沙箱限制](#vm-与-quickjs-引擎的沙箱限制)。                                                                                             |
+| 包含上千个运算符组成的链                                                                                        | 返回 `null`。                                                    | 报错失败。                                                                                                          | 拆分表达式。                                                                                                                                                    |
 
-Class instances usually only exist while the data is in memory. After n8n saves and reloads execution data, the data is plain JSON and gives the same result on every engine. This happens in queue mode, for example, or when you open a past execution.
+类实例通常只在数据位于内存中时存在。n8n 保存并重新加载执行数据后，数据就是纯 JSON，在各引擎上结果一致。例如队列模式下就是如此，或者当你打开历史执行时也会如此。
 
-`extractUrlPath()` can give a different result across engines for host names with non-ASCII characters and for some `file:` URLs. Refer to [String](/build/work-with-data/transform-data/expression-reference/string/).
+对于含非 ASCII 字符的主机名和某些 `file:` URL，`extractUrlPath()` 在不同引擎上可能给出不同结果。参阅[String](/build/work-with-data/transform-data/expression-reference/string/)。
 
-### Examples of expressions to change
+### 需要修改的表达式示例
 
-A counter that relies on a write to workflow data works on `legacy` only:
+依赖写入工作流数据的计数器只在 `legacy` 上有效：
 
 ```
 // Works on legacy only: the write is lost on vm and quickjs
@@ -86,7 +86,7 @@ A counter that relies on a write to workflow data works on `legacy` only:
 {{ $json.counter + 1 }}
 ```
 
-A method call on a class instance returns a different value in the sandbox:
+对类实例调用方法在沙箱中会返回不同的值：
 
 ```
 // On legacy: "65f1c0ffee0123456789abcd". On vm and quickjs: "[object Object]"
@@ -96,60 +96,60 @@ A method call on a class instance returns a different value in the sandbox:
 {{ $json._id }}
 ```
 
-## Move from the legacy engine to the vm engine
+## 从 legacy 引擎迁移到 vm 引擎
 
-If your instance sets `N8N_EXPRESSION_ENGINE=legacy`, n8n logs a deprecation warning at startup. Follow these steps to move to `vm`.
+如果实例设置了 `N8N_EXPRESSION_ENGINE=legacy`，n8n 会在启动时记录一条弃用警告。请按以下步骤迁移到 `vm`。
 
-1. **Update n8n.** Use the latest stable version. Recent releases made the `vm` engine faster, reduced its memory use, and reduced its differences from `legacy`.
-2. **Check your workflows** for the patterns in [How the vm and quickjs engines differ from the legacy engine](#how-the-vm-and-quickjs-engines-differ-from-the-legacy-engine) and [Expressions that stay slow in the sandbox](#expressions-that-stay-slow-in-the-sandbox).
-3. **Switch a test instance first.** Remove `N8N_EXPRESSION_ENGINE`, or set it to `vm`. If the instance is busy, also apply the [recommended settings](#recommended-settings). Restart n8n.
-4. **Run your busiest workflows** with realistic data. Compare the results and the execution times with the `legacy` instance.
-5. **Watch the metrics** in [Monitor the expression engine with Prometheus metrics](#monitor-the-expression-engine-with-prometheus-metrics), together with CPU, memory, and event loop lag.
-6. **Switch production** when the test instance behaves as expected. In queue mode, apply the same settings to main, worker, and webhook processes.
+1. **更新 n8n**。使用最新的稳定版本。近期版本让 `vm` 引擎更快、内存占用更低，并缩小了与 `legacy` 的差异。
+2. **检查你的工作流**是否存在[vm 与 quickjs 引擎与 legacy 引擎的差异](#vm-与-quickjs-引擎与-legacy-引擎的差异)和[在沙箱中依然缓慢的表达式](#在沙箱中依然缓慢的表达式)中列出的模式。
+3. **先在测试实例上切换**。移除 `N8N_EXPRESSION_ENGINE`，或将其设为 `vm`。如果实例负载较高，请同时采用[推荐设置](#推荐设置)。重启 n8n。
+4. **用真实数据运行你负载最高的工作流**，将结果和执行时间与 `legacy` 实例对比。
+5. **观察[用 Prometheus 指标监控表达式引擎](#用-prometheus-指标监控表达式引擎)中的指标**，同时关注 CPU、内存和事件循环延迟。
+6. **在测试实例表现符合预期后切换生产环境**。在队列模式下，main、worker 和 webhook 进程都要应用相同的设置。
 
 ```bash
-# Before: the legacy engine
+# 之前：legacy 引擎
 export N8N_EXPRESSION_ENGINE=legacy
 
-# After: the vm engine
+# 之后：vm 引擎
 export N8N_EXPRESSION_ENGINE=vm
 ```
 
-### Go back to the legacy engine
+### 回退到 legacy 引擎
 
-If you hit a problem that you can't solve on `vm`, go back to the previous behavior:
+如果遇到在 `vm` 上无法解决的问题，可以回到之前的行为：
 
-1. Set `N8N_EXPRESSION_ENGINE=legacy`.
-2. Set `N8N_EXPRESSION_ENGINE_NATIVE_EVALUATION=false`. Native evaluation is on by default from n8n 2.50.7, 3.4.4, and 3.5.3. It applies to every engine, so it stays on with `legacy` until you turn it off.
-3. Restart every n8n process: main, worker, and webhook processes.
+1. 设置 `N8N_EXPRESSION_ENGINE=legacy`。
+2. 设置 `N8N_EXPRESSION_ENGINE_NATIVE_EVALUATION=false`。原生计算自 n8n 2.50.7、3.4.4 和 3.5.3 起默认开启。它适用于所有引擎，因此在 `legacy` 上也会保持开启，除非你手动关闭。
+3. 重启所有 n8n 进程：main、worker 和 webhook 进程。
 
-No data changes. If the first setting alone solves your problem, you can turn native evaluation on again.
+数据不会有任何变化。如果仅第一个设置就解决了问题，可以重新开启原生计算。
 
-The `legacy` engine runs expressions without isolation. Report the problem to n8n so that you can return to `vm`.
+`legacy` 引擎在没有隔离的情况下运行表达式。请把问题报告给 n8n，以便你能回到 `vm`。
 
-## Make expressions faster
+## 让表达式更快
 
-A sandbox costs time for each expression, and time and memory for each sandbox that n8n creates. The `legacy` engine has neither cost, which is why some instances stayed on it. The settings below and changes to your workflows can reduce this overhead.
+沙箱会为每个表达式付出时间成本，并为 n8n 创建的每个沙箱付出时间和内存成本。`legacy` 引擎没有这些成本，这也是一些实例一直停留在它上面的原因。下面的设置和工作流层面的调整可以降低这部分开销。
 
-### Recommended settings
+### 推荐设置
 
-The defaults suit most instances. If your instance handles many items, webhook requests, or executions:
+默认设置适合大多数实例。如果你的实例要处理大量条目、Webhook 请求或执行：
 
-1. Update to the latest stable n8n version. Recent versions made the `vm` engine faster and reduced the memory of each sandbox.
-2. Keep `N8N_EXPRESSION_ENGINE_NATIVE_EVALUATION` at `true`. n8n then evaluates simple expressions without a sandbox. Available from n8n 2.43.0, and on by default from n8n 2.50.7, 3.4.4, and 3.5.3.
-3. Keep `N8N_EXPRESSION_ENGINE_LAZY_ACQUIRE` at `true`. n8n then creates a sandbox only when an expression needs the engine. Available from n8n 2.40.0, and on by default from n8n 2.50.7, 3.4.4, and 3.5.3.
-4. Keep `N8N_EXPRESSION_ENGINE_COMPILE_CACHE` at `true`. n8n then creates sandboxes faster on the `vm` engine. Available from n8n 2.40.0, and on by default from n8n 2.50.7, 3.4.4, and 3.5.3.
+1. 更新到最新的 n8n 稳定版本。近期版本让 `vm` 引擎更快，并降低了每个沙箱的内存占用。
+2. 保持 `N8N_EXPRESSION_ENGINE_NATIVE_EVALUATION` 为 `true`。这样 n8n 会在沙箱之外计算简单表达式。自 n8n 2.43.0 起可用，自 n8n 2.50.7、3.4.4 和 3.5.3 起默认开启。
+3. 保持 `N8N_EXPRESSION_ENGINE_LAZY_ACQUIRE` 为 `true`。这样 n8n 只在表达式需要引擎时才创建沙箱。自 n8n 2.40.0 起可用，自 n8n 2.50.7、3.4.4 和 3.5.3 起默认开启。
+4. 保持 `N8N_EXPRESSION_ENGINE_COMPILE_CACHE` 为 `true`。这样 n8n 在 `vm` 引擎上能更快地创建沙箱。自 n8n 2.40.0 起可用，自 n8n 2.50.7、3.4.4 和 3.5.3 起默认开启。
 
-These three settings are on by default from n8n 2.50.7, 3.4.4, and 3.5.3. On earlier versions that support them, set `N8N_EXPRESSION_ENGINE_NATIVE_EVALUATION`, `N8N_EXPRESSION_ENGINE_LAZY_ACQUIRE`, and `N8N_EXPRESSION_ENGINE_COMPILE_CACHE` to `true`. n8n reads these settings at startup. In [queue mode](/deploy/host-n8n/configure-n8n/scaling/enable-queue-mode/), set the same values on main, worker, and webhook processes.
+这三项设置自 n8n 2.50.7、3.4.4 和 3.5.3 起默认开启。在支持它们的更早版本上，请把 `N8N_EXPRESSION_ENGINE_NATIVE_EVALUATION`、`N8N_EXPRESSION_ENGINE_LAZY_ACQUIRE` 和 `N8N_EXPRESSION_ENGINE_COMPILE_CACHE` 设为 `true`。n8n 在启动时读取这些设置。在[队列模式](/deploy/host-n8n/configure-n8n/scaling/enable-queue-mode/)下，main、worker 和 webhook 进程要设置相同的值。
 
-Two settings that don't help throughput:
+两个对吞吐量没有帮助的设置：
 
-* A larger `N8N_EXPRESSION_ENGINE_POOL_SIZE`. The pool is a buffer for short bursts. Under sustained load, n8n creates sandboxes as needed.
-* A larger `N8N_EXPRESSION_ENGINE_MEMORY_LIMIT`. Raise it only if an expression needs more than 128 MiB, and first check the [slow patterns](#expressions-that-stay-slow-in-the-sandbox).
+* 调大 `N8N_EXPRESSION_ENGINE_POOL_SIZE`。池只是应对短时突发的缓冲。在持续负载下，n8n 会按需创建沙箱。
+* 调大 `N8N_EXPRESSION_ENGINE_MEMORY_LIMIT`。只有当表达式需要超过 128 MiB 时才调大，并先检查[缓慢模式](#在沙箱中依然缓慢的表达式)。
 
-### Evaluate simple expressions without a sandbox
+### 不用沙箱计算简单表达式
 
-Most expressions in a workflow are small. They read a field, compare two values, or tidy up some text:
+工作流中的大多数表达式都很小：读取一个字段、比较两个值，或整理一些文本：
 
 ```
 {{ $json.email }}
@@ -159,54 +159,54 @@ Most expressions in a workflow are small. They read a field, compare two values,
 Hello {{ $json.firstName.trim() }}
 ```
 
-A sandbox costs more than the work these expressions do. With native evaluation on, n8n computes them directly. Native evaluation is on by default from n8n 2.50.7, 3.4.4, and 3.5.3. To turn it off, set `N8N_EXPRESSION_ENGINE_NATIVE_EVALUATION=false`. n8n doesn't run the expression as JavaScript on this path. It reads the parsed expression and supports only a fixed set of operations. Every other expression runs in the engine that `N8N_EXPRESSION_ENGINE` selects, as before.
+对这些表达式来说，创建沙箱的成本高于表达式本身的工作。开启原生计算后，n8n 会直接计算它们。原生计算自 n8n 2.50.7、3.4.4 和 3.5.3 起默认开启。要关闭它，请设置 `N8N_EXPRESSION_ENGINE_NATIVE_EVALUATION=false`。在这条路径上，n8n 不会把表达式当作 JavaScript 运行，而是读取解析后的表达式，只支持一组固定的操作。其余所有表达式仍和以前一样，在 `N8N_EXPRESSION_ENGINE` 选择的引擎中运行。
 
-Simple here means a fixed list of reads, operators, and methods. Every expression outside that list goes to the engine, unchanged. The full list is in [When native evaluation helps](#when-native-evaluation-helps).
+这里的"简单"指一组固定的读取、运算符和方法。不在此清单内的表达式都会原样交给引擎处理。完整清单见[原生计算何时有效](#原生计算何时有效)。
 
-Native evaluation applies to every backend engine, including `legacy`. It has no time limit of its own: n8n sends work that's too large to the engine. With `vm` and `quickjs`, the sandbox limits then apply.
+原生计算适用于所有后端引擎，包括 `legacy`。它自身没有时间限制：工作量过大的任务会被交给引擎。使用 `vm` 和 `quickjs` 时，随后适用沙箱限制。
 
-### When native evaluation helps
+### 原生计算何时有效
 
-| Workflow condition                                                                   | What happens                                                                                                                                                                  | What to do                                                                                                                    |
+| 工作流情况                                                                           | 会发生什么                                                                                                                                                                    | 处理办法                                                                                                                      |
 | ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| A node receives many items, and its parameters hold simple expressions.              | n8n evaluates each parameter once for each item. Every one of those evaluations skips the sandbox.                                                                            | Keep the expressions in per-item parameters simple.                                                                           |
-| Many executions or webhook requests use only simple expressions.                     | With lazy creation on, n8n creates no sandbox. With lazy creation off, n8n usually takes a sandbox when an execution starts, before it knows whether an expression needs one. | Keep `N8N_EXPRESSION_ENGINE_LAZY_ACQUIRE` and native evaluation on. Both are on by default from n8n 2.50.7, 3.4.4, and 3.5.3. |
-| A parameter uses something outside the list below.                                   | The expression runs in the engine, at the same cost as before.                                                                                                                | If the parameter runs for many items, compute the value in an earlier node and read the result with a simple expression.      |
-| The workflow contains a **Function**, **Function Item**, or **LangChain Code** node. | n8n doesn't use native evaluation anywhere in that workflow.                                                                                                                  | Replace these deprecated nodes with the **Code** node.                                                                        |
-| Node output holds class instances, or large or deeply nested values.                 | n8n starts the expression natively, then hands it to the engine.                                                                                                              | Return JSON values from the node, and keep the values that expressions read small.                                            |
+| 节点接收大量条目，且其参数使用简单表达式。                                           | n8n 会对每个条目各计算一次参数，这些计算全部跳过沙箱。                                                                                                                        | 保持按条目计算的参数中的表达式尽量简单。                                                                                      |
+| 大量执行或 Webhook 请求只使用简单表达式。                                            | 开启惰性创建时，n8n 不会创建沙箱；关闭惰性创建时，n8n 通常会在执行开始时就取用一个沙箱，此时还不知道表达式是否需要它。                                                        | 保持 `N8N_EXPRESSION_ENGINE_LAZY_ACQUIRE` 和原生计算开启。自 n8n 2.50.7、3.4.4 和 3.5.3 起两者都默认开启。                     |
+| 参数用到了下面清单之外的内容。                                                       | 表达式在引擎中运行，成本与之前相同。                                                                                                                                          | 如果该参数要按多个条目运行，请在更早的节点中算好该值，再用简单表达式读取结果。                                                |
+| 工作流包含 **Function**、**Function Item** 或 **LangChain Code** 节点。              | n8n 在该工作流中不会使用原生计算。                                                                                                                                            | 用 **Code** 节点替换这些已弃用的节点。                                                                                        |
+| 节点输出包含类实例，或很大、嵌套很深的值。                                           | n8n 先以原生方式开始计算表达式，然后把它交给引擎。                                                                                                                            | 让节点返回 JSON 值，并保持表达式读取的值尽量小。                                                                              |
 
 <details>
 
-<summary>What an expression can use and still qualify for native evaluation</summary>
+<summary>表达式可以使用哪些内容并仍符合原生计算条件</summary>
 
-An expression qualifies for native evaluation when it only uses the following:
+表达式只使用以下内容时符合原生计算条件：
 
-* Reads of `$json`, `$parameter`, `$vars`, `$binary`, `$itemIndex`, and `$runIndex`, including nested fields and optional chaining (`?.`).
-* Reads of other nodes: `$('Node name').item`, `.first()`, `.last()`, and `.all()`, the same on `$input`, and `$node['Node name'].json`.
-* Text, number, boolean, and `null` values, and arrays of them.
-* Comparison, arithmetic, and logical operators, and the conditional operator (`a ? b : c`).
-* Text, number, and array methods that don't change the value they're called on, such as `toUpperCase()`, `trim()`, `includes()`, `replace()`, `slice()`, `toFixed()`, `join()`, and `concat()`.
-* `some()`, `every()`, `find()`, `filter()`, and `map()` with a one-parameter arrow function, such as `$json.items.filter(i => i.active)`.
-* Number-like fields of `$now` and `$today`, such as `$now.year` or `$now.toMillis()`.
-* Most n8n [data transformation functions](/build/work-with-data/transform-data/expression-reference/), except the ones for dates.
+* 读取 `$json`、`$parameter`、`$vars`、`$binary`、`$itemIndex` 和 `$runIndex`，包括嵌套字段和可选链（`?.`）。
+* 读取其他节点：`$('Node name').item`、`.first()`、`.last()` 和 `.all()`，以及 `$input` 上的相同方法，还有 `$node['Node name'].json`。
+* 文本、数字、布尔值和 `null` 值，以及由它们组成的数组。
+* 比较、算术和逻辑运算符，以及条件运算符（`a ? b : c`）。
+* 不改变调用值本身的文本、数字和数组方法，例如 `toUpperCase()`、`trim()`、`includes()`、`replace()`、`slice()`、`toFixed()`、`join()` 和 `concat()`。
+* 带单参数箭头函数的 `some()`、`every()`、`find()`、`filter()` 和 `map()`，例如 `$json.items.filter(i => i.active)`。
+* `$now` 和 `$today` 的类数字字段，例如 `$now.year` 或 `$now.toMillis()`。
+* 大多数 n8n [数据转换函数](/build/work-with-data/transform-data/expression-reference/)，日期类的除外。
 
-Anything else goes to the engine, unchanged. This includes function definitions, nested arrow functions, methods that change an array such as `sort()` or `push()`, date functions, `$jmespath()`, and reads of `$execution` or `$workflow`.
+其他任何内容都会原样交给引擎处理，包括函数定义、嵌套箭头函数、会改变数组的方法（如 `sort()` 或 `push()`）、日期函数、`$jmespath()`，以及对 `$execution` 或 `$workflow` 的读取。
 
 </details>
 
-### Expressions that stay slow in the sandbox
+### 在沙箱中依然缓慢的表达式
 
-Three patterns can stay slow on the `vm` and `quickjs` engines, each for a different reason.
+有三种模式在 `vm` 和 `quickjs` 引擎上可能依然缓慢，原因各不相同。
 
-**Going through all items in a parameter that runs once per item.** n8n evaluates most node parameters once for each input item. Take this parameter:
+**在按条目各运行一次的参数中遍历所有条目**。n8n 会对每个输入条目各计算一次大多数节点参数。以下面这个参数为例：
 
 ```
 {{ $input.all().map(item => item.json.id) }}
 ```
 
-It goes through every item, for every item: 1,000 items mean 1,000,000 item reads. This repeated work exists on every engine. The sandbox can add to it, because an expression that runs in the engine may also copy the items it reads into the sandbox. Read the current item with `$json` instead. If you need a value computed from all items, compute it once in an earlier node, such as **Aggregate**, **Summarize**, or **Code**, and read the result.
+它会为每个条目遍历所有条目：1,000 个条目意味着 1,000,000 次条目读取。这种重复工作在每个引擎上都存在。沙箱还会放大它，因为在引擎中运行的表达式可能还会把它读取的条目复制进沙箱。请改用 `$json` 读取当前条目。如果需要从所有条目计算出一个值，请在更早的节点（例如 **Aggregate**、**Summarize** 或 **Code**）中算一次，然后读取结果。
 
-**Copying a list before you read it.** In the sandbox, a copy forces n8n to move the whole list across at once. The copy is usually unnecessary, because an expression can't change workflow data in the sandbox:
+**读取列表前先复制一份**。在沙箱中，复制会迫使 n8n 一次性把整个列表搬过去。这种复制通常没有必要，因为表达式在沙箱中改不了工作流数据：
 
 ```
 // Slow: copies the list, then reads it
@@ -220,80 +220,80 @@ It goes through every item, for every item: 1,000 items mean 1,000,000 item read
 {{ $json.rows.map(r => r.id) }}
 ```
 
-**Building one very large value in an expression.** The whole value must fit in the memory limit. Move heavy transformations to a **Code** node.
+**在表达式中构建一个非常大的值**。整个值必须装进内存限制内。请把重量级转换移到 **Code** 节点。
 
-To find these patterns, search your workflows for `$input.all()`, `$items(`, and `.all()` in node parameters.
+要找出这些模式，请在工作流的节点参数中搜索 `$input.all()`、`$items(` 和 `.all()`。
 
-### A measured example
+### 一个实测示例
 
-n8n measured one case where the cost of the engine shows most: a node with 33 parameters that each read one field, such as `{{ $json.name }}`, for 2,000 input items. The table shows the time for one evaluation, compared with `legacy`:
+n8n 实测了一个引擎成本最明显的场景：一个节点有 33 个参数、每个参数读取一个字段（例如 `{{ $json.name }}`），输入 2,000 个条目。下表展示单次计算耗时（以 `legacy` 为基准）：
 
-| Configuration                         | Time for one evaluation, `legacy` = 1 |
+| 配置                                  | 单次计算耗时（`legacy` = 1）          |
 | ------------------------------------- | ------------------------------------- |
 | `legacy`                              | 1                                     |
 | `vm`                                  | 1.65                                  |
-| Native evaluation on, with any engine | 0.31                                  |
+| 开启原生计算（任意引擎）              | 0.31                                  |
 
-Read this as one example, not as a rule for your instance:
+请把这当作一个示例，而不是你实例的通用规律：
 
-* It comes from one machine and one workflow shape, where every expression qualifies for native evaluation.
-* It measures expression evaluation only, not the work that nodes do.
-* Expressions that do more work, or read large data, have a different ratio.
+* 它来自一台机器和一种工作流形态，其中每个表达式都符合原生计算条件。
+* 它只测量表达式计算本身，不包括节点做的工作。
+* 做更多工作或读取大量数据的表达式会有不同的比值。
 
-Among the n8n Cloud instances that n8n observed with native evaluation on, over seven days in November 2026, n8n evaluated about three in four expressions natively. The share differed between groups of instances, and it doesn't predict the share on yours.
+在 n8n 观察到的开启了原生计算的 n8n Cloud 实例中（2026 年 11 月的七天期间），约四分之三的表达式由原生方式计算。该比例在不同实例组之间有差异，也不能预测你的实例上的比例。
 
-After you update n8n or change a setting, measure your own workflows: compare execution duration, CPU, and event loop lag for the same workload before and after.
+更新 n8n 或更改设置后，请测量你自己的工作流：对比相同负载在变更前后的执行时长、CPU 和事件循环延迟。
 
-## Monitor the expression engine with Prometheus metrics
+## 用 Prometheus 指标监控表达式引擎
 
-With `N8N_METRICS=true`, n8n exposes [Prometheus metrics](/deploy/host-n8n/keep-n8n-running/monitor-n8n/) for expression evaluation. The names below use the default `n8n_` prefix.
+设置 `N8N_METRICS=true` 后，n8n 会暴露用于表达式计算的 [Prometheus 指标](/deploy/host-n8n/keep-n8n-running/monitor-n8n/)。下面的名称使用默认的 `n8n_` 前缀。
 
-n8n only emits these metrics when the backend uses the `vm` or `quickjs` engine and `N8N_EXPRESSION_ENGINE_OBSERVABILITY_ENABLED` keeps its default, `true`. With `legacy`, none of them exist, including the native evaluation counter.
+只有当后端使用 `vm` 或 `quickjs` 引擎，且 `N8N_EXPRESSION_ENGINE_OBSERVABILITY_ENABLED` 保持默认值 `true` 时，n8n 才会发出这些指标。使用 `legacy` 时这些指标都不存在，包括原生计算计数器。
 
-| Metric                                                                        | Type      | What it tells you                                                                                                                                                                                                                                                      |
+| 指标                                                                          | 类型      | 说明                                                                                                                                                                                                                                                                   |
 | ----------------------------------------------------------------------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `n8n_expression_evaluation_duration_seconds`                                  | Histogram | Duration of each engine evaluation, by `status` (`success` or `error`) and error `type`. Doesn't include native evaluations.                                                                                                                                           |
-| `n8n_expression_native_evaluations_total`                                     | Counter   | Expressions that reached native evaluation, by `result`: `handled` (evaluated natively), `declined` (not a simple expression, sent to the engine), or `fallback` (the data needed the engine, with a `reason`). An expression that fails natively counts as `handled`. |
-| `n8n_expression_pool_acquired_total`                                          | Counter   | Sandboxes taken from the pool. With lazy creation on, these are the sandboxes acquired when an expression needs the engine.                                                                                                                                            |
-| `n8n_expression_pool_cold_start_sync_total`                                   | Counter   | Sandboxes that n8n had to create while a request waited, because the pool was empty.                                                                                                                                                                                   |
-| `n8n_expression_pool_cold_start_sync_duration_seconds`                        | Histogram | How long those creations took.                                                                                                                                                                                                                                         |
-| `n8n_expression_pool_replenish_failed_total`                                  | Counter   | Failed attempts to refill the pool.                                                                                                                                                                                                                                    |
-| `n8n_expression_code_cache_hit_total`, `n8n_expression_code_cache_miss_total` | Counter   | Use of the compiled expression cache.                                                                                                                                                                                                                                  |
+| `n8n_expression_evaluation_duration_seconds`                                  | Histogram | 每次引擎计算的耗时，按 `status`（`success` 或 `error`）和错误 `type` 拆分。不包含原生计算。                                                                                                                                                                            |
+| `n8n_expression_native_evaluations_total`                                     | Counter   | 进入原生计算的表达式数量，按 `result` 拆分：`handled`（原生计算完成）、`declined`（不是简单表达式，转交引擎）或 `fallback`（数据需要引擎，附带 `reason`）。原生计算失败的表达式仍计为 `handled`。    |
+| `n8n_expression_pool_acquired_total`                                          | Counter   | 从池中取用的沙箱数量。开启惰性创建时，即在表达式需要引擎时取用的沙箱。                                                                                                                                                                                                 |
+| `n8n_expression_pool_cold_start_sync_total`                                   | Counter   | 因池为空，n8n 不得不在请求等待时创建的沙箱数量。                                                                                                                                                                                                                       |
+| `n8n_expression_pool_cold_start_sync_duration_seconds`                        | Histogram | 这些创建花了多久。                                                                                                                                                                                                                                                     |
+| `n8n_expression_pool_replenish_failed_total`                                  | Counter   | 补充池失败的次数。                                                                                                                                                                                                                                                     |
+| `n8n_expression_code_cache_hit_total`, `n8n_expression_code_cache_miss_total` | Counter   | 编译表达式缓存的使用情况。                                                                                                                                                                                                                                             |
 
-What to read from them:
+如何解读：
 
-* **The native share:** `handled` divided by the sum of `handled`, `declined`, and `fallback`.
-* **A high `declined` count:** your workflows use many expressions that don't qualify. Start with the nodes that process the most items.
-* **A high `fallback` count:** read its `reason` label. `too_large`, `too_deep`, and `too_much_work` point to large or deeply nested data. `unsupported_type`, `unsupported_method`, and `replace_pattern` point to data or calls that native evaluation doesn't support.
-* **Slow engine evaluations:** the share of evaluations above a threshold, for example 50 ms.
-* **Engine errors:** the error rate by `type`, such as `timeout` and `memory_limit`.
+* **原生占比**：`handled` 除以 `handled`、`declined` 与 `fallback` 之和。
+* **`declined` 偏高**：你的工作流使用了许多不符合条件的表达式。先从处理条目最多的节点入手。
+* **`fallback` 偏高**：查看其 `reason` 标签。`too_large`、`too_deep` 和 `too_much_work` 指向过大或嵌套过深的数据；`unsupported_type`、`unsupported_method` 和 `replace_pattern` 指向原生计算不支持的数据或调用。
+* **引擎计算缓慢**：超过某个阈值（例如 50 ms）的计算占比。
+* **引擎错误**：按 `type` 统计的错误率，例如 `timeout` 和 `memory_limit`。
 
-The engine's duration and error metrics only cover the expressions that reach the engine. When you turn on native evaluation, the engine keeps the costly expressions and loses the simple ones, so its average duration can go up even though the instance does less work.
+引擎的耗时和错误指标只覆盖真正进入引擎的表达式。开启原生计算后，引擎留下的是高成本表达式、失去了简单表达式，因此即使实例整体工作量下降，其平均耗时也可能上升。
 
-To find individual slow or failing expressions, [trace expression evaluations with OpenTelemetry](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/choose-which-spans-n8n-exports/#trace-expression-evaluations). Expressions that n8n evaluates natively don't create a span.
+要定位个别缓慢或失败的表达式，请[用 OpenTelemetry 追踪表达式计算](/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/choose-which-spans-n8n-exports/#trace-expression-evaluations)。n8n 以原生方式计算的表达式不会产生 span。
 
-## Use the quickjs engine in the editor
+## 在编辑器中使用 quickjs 引擎
 
-`N8N_EXPRESSION_ENGINE_FRONTEND=quickjs` makes the editor evaluate expression previews in a QuickJS sandbox, isolated from the rest of the page. It's available from n8n 2.41.0, and n8n recommends it. The default is `legacy`.
+`N8N_EXPRESSION_ENGINE_FRONTEND=quickjs` 会让编辑器在与页面其他部分隔离的 QuickJS 沙箱中计算表达式预览。自 n8n 2.41.0 起可用，n8n 推荐使用。默认值为 `legacy`。
 
-The sandbox needs WebAssembly. n8n's default content security policy allows it. If you set your own `N8N_CONTENT_SECURITY_POLICY`, its `script-src` directive must also allow WebAssembly. Without a `script-src` directive, the browser applies `default-src` to scripts, so the same rule applies to `default-src`.
+沙箱需要 WebAssembly。n8n 的默认内容安全策略允许它。如果你设置了自己的 `N8N_CONTENT_SECURITY_POLICY`，其 `script-src` 指令也必须允许 WebAssembly。如果没有 `script-src` 指令，浏览器会对脚本应用 `default-src`，因此同样的规则也适用于 `default-src`。
 
-* Add `'wasm-unsafe-eval'`, which n8n recommends because it allows nothing else.
-* A policy that already contains `'unsafe-eval'` also allows WebAssembly.
+* 添加 `'wasm-unsafe-eval'`，n8n 推荐此项，因为它不放开其他任何东西。
+* 已包含 `'unsafe-eval'` 的策略同样允许 WebAssembly。
 
-With neither, the browser blocks the sandbox and the editor falls back to `legacy`. Because `legacy` itself needs `'unsafe-eval'`, expression previews then show `null`. Workflow executions aren't affected.
+两者都没有时，浏览器会阻止沙箱，编辑器回退到 `legacy`。由于 `legacy` 本身需要 `'unsafe-eval'`，表达式预览此时会显示 `null`。工作流执行不受影响。
 
-To check which engine the editor uses:
+检查编辑器使用的引擎：
 
-* **The configured engine:** call `GET /rest/settings` and read `data.expressionEngine`. This is the setting. It stays `quickjs` even when the sandbox failed to start.
-* **The engine that runs:** open the browser console and reload the editor. The error `Failed to initialize the expression engine`, or a content security policy error about WebAssembly, means that the sandbox didn't start.
+* **配置的引擎**：调用 `GET /rest/settings` 并读取 `data.expressionEngine`。这是配置值；即使沙箱启动失败，它仍显示 `quickjs`。
+* **实际运行的引擎**：打开浏览器控制台并重新加载编辑器。出现 `Failed to initialize the expression engine` 错误，或与 WebAssembly 相关的内容安全策略错误，说明沙箱没有启动。
 
-## Related resources
+## 相关资源
 
-* [Configure n8n](/deploy/host-n8n/configure-n8n/)
-* [Expression engine environment variables](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/expression-engine/)
-* [Security environment variables](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/security/)
-* [Monitor n8n](/deploy/host-n8n/keep-n8n-running/monitor-n8n/)
-* [Fix memory issues](/deploy/host-n8n/configure-n8n/scaling/fix-memory-issues/)
-* [Measure performance](/deploy/host-n8n/configure-n8n/scaling/measure-performance/)
+* [配置 n8n](/deploy/host-n8n/configure-n8n/)
+* [表达式引擎环境变量](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/expression-engine/)
+* [安全环境变量](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/security/)
+* [监控 n8n](/deploy/host-n8n/keep-n8n-running/monitor-n8n/)
+* [解决内存问题](/deploy/host-n8n/configure-n8n/scaling/fix-memory-issues/)
+* [测量性能](/deploy/host-n8n/configure-n8n/scaling/measure-performance/)
 

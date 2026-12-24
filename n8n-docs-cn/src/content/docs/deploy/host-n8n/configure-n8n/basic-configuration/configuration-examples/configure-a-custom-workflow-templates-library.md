@@ -1,73 +1,73 @@
 ---
-title: "Configure a custom workflow templates library"
-description: "Set up a custom workflow template library for your self-hosted n8n instance."
+title: "配置自定义工作流模板库"
+description: "为你的自托管 n8n 实例搭建自定义工作流模板库。"
 ---
 
 
-Set up a custom workflow template library for your self-hosted n8n instance.
+为你的自托管 n8n 实例搭建自定义工作流模板库。
 
-n8n provides a library of workflow templates[^1]. When self-hosting n8n, you can:
+n8n 提供了一个工作流模板库[^1]。自托管 n8n 时，你可以：
 
-* Continue to use n8n's workflow templates library (this is the default behavior)
-* Disable workflow templates
-* Create your own workflow templates library
+* 继续使用 n8n 的工作流模板库（这是默认行为）
+* 禁用工作流模板
+* 创建你自己的工作流模板库
 
-## Disable workflow templates <a id="disable-workflow-templates"></a>
+## 禁用工作流模板 <a id="disable-workflow-templates"></a>
 
-In your environment variables, set `N8N_TEMPLATES_ENABLED` to false.
+在环境变量中把 `N8N_TEMPLATES_ENABLED` 设为 false。
 
-## Use your own workflow templates library <a id="use-your-own-workflow-templates-library"></a>
+## 使用你自己的工作流模板库 <a id="use-your-own-workflow-templates-library"></a>
 
-In your environment variables, set `N8N_TEMPLATES_HOST` to the base URL of your API.
+在环境变量中把 `N8N_TEMPLATES_HOST` 设为你的 API 的基础 URL。
 
-#### Endpoints <a id="endpoints"></a>
+#### 端点 <a id="endpoints"></a>
 
-Your API must provide the same endpoints and data structure as n8n's.
+你的 API 必须提供与 n8n 相同的端点和数据结构。
 
-The endpoints are:
+端点如下：
 
 | Method | Path                          | Purpose                                      |
 | ------ | ----------------------------- | -------------------------------------------- |
-| GET    | `/templates/workflows/<id>`   | Fetch template metadata for preview/browsing |
-| GET    | `/workflows/templates/<id>`   | Fetch workflow data to import onto canvas    |
-| GET    | `/templates/search`           | Search for workflow templates                |
-| GET    | `/templates/collections/<id>` | Get a specific template collection           |
-| GET    | `/templates/collections`      | List all template collections                |
-| GET    | `/templates/categories`       | List all template categories                 |
-| GET    | `/health`                     | Health check endpoint                        |
+| GET    | `/templates/workflows/<id>`   | 获取用于预览/浏览的模板元数据 |
+| GET    | `/workflows/templates/<id>`   | 获取可导入画布的工作流数据 |
+| GET    | `/templates/search`           | 搜索工作流模板                |
+| GET    | `/templates/collections/<id>` | 获取特定的模板合集           |
+| GET    | `/templates/collections`      | 列出所有模板合集                |
+| GET    | `/templates/categories`       | 列出所有模板分类                 |
+| GET    | `/health`                     | 健康检查端点                        |
 
 :::caution
-**Critical: Two different response formats required**
+**关键：需要两种不同的响应格式**
 
-The two workflow endpoints require **different response formats**:
+两个工作流端点要求**不同的响应格式**：
 
-* **`/templates/workflows/{id}`**: Returns the template itself, which includes the workflow in the `workflow` key
-* **`/workflows/templates/{id}`**: Returns the workflow the template contains
+* **`/templates/workflows/{id}`**：返回模板本身，工作流包含在 `workflow` 键中
+* **`/workflows/templates/{id}`**：返回模板所包含的工作流
 
-See Schemas below for details.
+详情参见下文的数据结构。
 :::
 
-#### Query parameters <a id="query-parameters"></a>
+#### 查询参数 <a id="query-parameters"></a>
 
-The `/templates/search` endpoint accepts the following query parameters:
+`/templates/search` 端点接受以下查询参数：
 
 | Parameter  | Type                                         | Description                                      |
 | ---------- | -------------------------------------------- | ------------------------------------------------ |
-| `page`     | integer                                      | The page of results to return                    |
-| `rows`     | integer                                      | The maximum number of results to return per page |
-| `category` | comma-separated list of strings (categories) | The categories to search within                  |
-| `search`   | string                                       | The search query                                 |
+| `page`     | integer                                      | 要返回的结果页码                    |
+| `rows`     | integer                                      | 每页返回的最大结果数 |
+| `category` | comma-separated list of strings (categories) | 要搜索的分类                  |
+| `search`   | string                                       | 搜索关键词                                 |
 
-The `/templates/collections` endpoint accepts the following query parameters:
+`/templates/collections` 端点接受以下查询参数：
 
 | Parameter  | Type                                         | Description                     |
 | ---------- | -------------------------------------------- | ------------------------------- |
-| `category` | comma-separated list of strings (categories) | The categories to search within |
-| `search`   | string                                       | The search query                |
+| `category` | comma-separated list of strings (categories) | 要搜索的分类 |
+| `search`   | string                                       | 搜索关键词                |
 
-#### Schemas <a id="schemas"></a>
+#### 数据结构 <a id="schemas"></a>
 
-The key difference between the two workflow endpoints:
+两个工作流端点的关键区别：
 
 ```json
 // GET /templates/workflows/{id} returns (wrapped):
@@ -95,15 +95,15 @@ The key difference between the two workflow endpoints:
 }
 ```
 
-Detailed schemas for response objects:
+响应对象的详细结构：
 
 <details>
 
-<summary>Show <code>workflow</code> item data schema</summary>
+<summary>查看 <code>workflow</code> 条目数据结构</summary>
 
-Used by `/templates/workflows/{id}` endpoint (wrapped in a `workflow` key).
+由 `/templates/workflows/{id}` 端点使用（包裹在 `workflow` 键中）。
 
-This schema describes the template metadata used for displaying templates in search/browse UI. It includes a nested `workflow` property that contains the actual importable workflow definition.
+该结构描述在搜索/浏览 UI 中展示模板时使用的模板元数据。它包含一个嵌套的 `workflow` 属性，其中存放实际可导入的工作流定义。
 
 ```json
 {
@@ -380,7 +380,7 @@ This schema describes the template metadata used for displaying templates in sea
 
 <details>
 
-<summary>Show <code>category</code> item data schema</summary>
+<summary>查看 <code>category</code> 条目数据结构</summary>
 
 ```json
 {
@@ -405,7 +405,7 @@ This schema describes the template metadata used for displaying templates in sea
 
 <details>
 
-<summary>Show <code>collection</code> item data schema</summary>
+<summary>查看 <code>collection</code> 条目数据结构</summary>
 
 ```json
 {
@@ -458,23 +458,22 @@ This schema describes the template metadata used for displaying templates in sea
 
 </details>
 
-You can also interactively explore n8n's API endpoints:
+你还可以交互式地探索 n8n 的 API 端点：
 
 <https://api.n8n.io/templates/categories> <https://api.n8n.io/templates/collections> <https://api.n8n.io/templates/search> <https://api.n8n.io/health>
 
-You can [contact us](mailto:help@n8n.io) for more support.
+如需更多支持，可以[联系我们](mailto:help@n8n.io)。
 
-## Add your workflows to the n8n library <a id="add-your-workflows-to-the-n8n-library"></a>
+## 把你的工作流提交到 n8n 模板库 <a id="add-your-workflows-to-the-n8n-library"></a>
 
-You can submit your workflows to n8n's template library.
+你可以把自己的工作流提交到 n8n 的模板库。
 
-n8n is working on a creator program, and developing a marketplace of templates. This is an ongoing project, and details are likely to change.
+n8n 正在筹备创作者计划，并开发模板市场。这是一个进行中的项目，细节可能随时变化。
 
-Refer to [n8n Creator hub](https://www.notion.so/n8n/n8n-Creator-hub-7bd2cbe0fce0449198ecb23ff4a2f76f) for information on how to submit templates and become a creator.
+如何提交模板和成为创作者，请参阅 [n8n Creator hub](https://www.notion.so/n8n/n8n-Creator-hub-7bd2cbe0fce0449198ecb23ff4a2f76f)。
 
-## Related resources
+## 相关资源
 
-* [Configuration examples](/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/)
+* [配置示例](/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/)
 
-[^1]: n8n templates are pre-built workflows designed by n8n and community members that you can import into your n8n instance. When using templates, you may need to fill in credentials and adjust the configuration to suit your needs.
-
+[^1]: n8n 模板是由 n8n 和社区成员预先构建的工作流，你可以直接导入自己的 n8n 实例。使用模板时，可能需要填入凭据并调整配置以符合你的需求。

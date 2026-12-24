@@ -1,28 +1,27 @@
 ---
-title: "Configure workflow timeouts"
-description: "Set execution timeouts to determine how long workflows can run."
+title: "配置工作流超时"
+description: "设置执行超时，限定工作流可以运行多久。"
 ---
 
 
-Set execution timeouts to determine how long workflows can run.
+设置执行超时，限定工作流可以运行多久。
 
-A workflow times out and gets canceled after this time (in seconds). If the workflow runs in the main process, a soft timeout happens (takes effect after the current node finishes). If a workflow runs in its own process, n8n attempts a soft timeout first, then kills the process after waiting for a fifth of the given timeout duration.
+超过该时长（单位为秒）后，工作流会超时并被取消。如果工作流在主进程中运行，会触发软超时（在当前节点执行完毕后生效）。如果工作流在自己的进程中运行，n8n 会先尝试软超时，再等待给定超时时长的五分之一，之后杀死该进程。
 
-`EXECUTIONS_TIMEOUT` default is `-1`. For example, if you want to set the timeout to one hour:
+`EXECUTIONS_TIMEOUT` 的默认值为 `-1`。例如，想把超时设为一小时：
 
 ```bash
 export EXECUTIONS_TIMEOUT=3600
 ```
 
-You can also set maximum execution time (in seconds) for each workflow individually. For example, if you want to set maximum execution time to two hours:
+你还可以为每个工作流单独设置最长执行时间（单位为秒）。例如，想把最长执行时间设为两小时：
 
 ```bash
 export EXECUTIONS_TIMEOUT_MAX=7200
 ```
 
-Refer to [Environment variables reference](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/executions/) for more information on these variables.
+关于这些变量的更多信息，请参阅[环境变量参考](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/executions/)。
 
-## Related resources
+## 相关资源
 
-* [Configuration examples](/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/)
-
+* [配置示例](/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/)

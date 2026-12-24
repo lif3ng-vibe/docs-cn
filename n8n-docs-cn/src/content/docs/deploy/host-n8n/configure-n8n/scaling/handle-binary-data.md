@@ -8,7 +8,7 @@ How to handle large files without degrading n8n's performance.
 
 Binary data is any file-type data, such as image files or documents generated or processed during the execution of a workflow.
 
-In queue mode, binary data storage also backs webhook responses too large to send through the queue. Refer to [Large webhook responses](/deploy/host-n8n/configure-n8n/scaling/enable-queue-mode/#large-webhook-responses) for details.
+In queue mode, binary data storage also backs webhook responses too large to send through the queue. Refer to [Large webhook responses](/deploy/host-n8n/configure-n8n/scaling/enable-queue-mode/#大型-webhook-响应) for details.
 
 ## Binary data storage mode <a id="binary-data-storage-mode"></a>
 

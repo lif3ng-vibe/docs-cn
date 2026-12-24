@@ -1,198 +1,198 @@
 ---
-title: "Manage settings using environment variables"
-description: "Configure a self-hosted n8n instance owner, SSO, security policy, log streaming, MCP, and community packages from environment variables."
+title: "使用环境变量管理设置"
+description: "通过环境变量配置自托管 n8n 的实例所有者、SSO、安全策略、日志流、MCP 和社区包。"
 ---
 
 
-Configure a self-hosted n8n instance owner, SSO, security policy, log streaming, MCP, and community packages from environment variables.
+通过环境变量配置自托管 n8n 的实例所有者、SSO、安全策略、日志流、MCP 和社区包。
 
-You can manage a subset of instance settings from environment variables, instead of configuring them through the UI. This is useful when you provision n8n instances automatically, such as through an internal deployment pipeline.
+你可以通过环境变量管理一部分实例设置，而不必在 UI 中配置。当你以自动化方式创建 n8n 实例（例如通过内部部署流水线）时，这非常有用。
 
-Each supported area has a dedicated environment variable named `<AREA>_MANAGED_BY_ENV`. Set this variable to `true` to activate environment variable management for that area. n8n then applies the related environment variables and locks the matching UI controls.
+每个受支持的范围都有一个名为 `<AREA>_MANAGED_BY_ENV` 的专用环境变量。将该变量设为 `true` 即可启用该范围的环境变量管理。之后 n8n 会应用相关的环境变量，并锁定 UI 中对应的控件。
 
-## How it works <a id="how-it-works"></a>
+## 工作方式 <a id="how-it-works"></a>
 
-When you set `<AREA>_MANAGED_BY_ENV` to `true`:
+将 `<AREA>_MANAGED_BY_ENV` 设为 `true` 后：
 
-* n8n reapplies the settings from environment variables **on every startup**.
-* The matching UI controls become **read-only**.
+* n8n 会在**每次启动时**重新应用来自环境变量的设置。
+* UI 中对应的控件变为**只读**。
 
-When `<AREA>_MANAGED_BY_ENV` is `false` (the default), n8n ignores the related environment variables, even if you set them.
+当 `<AREA>_MANAGED_BY_ENV` 为 `false`（默认值）时，即使你设置了相关环境变量，n8n 也会忽略它们。
 
 :::note
-**Values persist when you turn off `*_MANAGED_BY_ENV`**
+**关闭 `*_MANAGED_BY_ENV` 后取值仍会保留**
 
-Setting `*_MANAGED_BY_ENV` back to `false` restores UI write access but keeps the values that were last applied. Edit them through the UI afterward if you want to change them.
+把 `*_MANAGED_BY_ENV` 改回 `false` 会恢复 UI 的写入权限，但保留最后一次应用的值。之后如果想修改，请通过 UI 编辑。
 :::
 
 :::note
-**Unexpected read-only UI controls**
+**出现意外的只读 UI 控件**
 
-If a setting appears as read-only and you didn't expect it, check whether the matching `*_MANAGED_BY_ENV` variable is `true` in your environment.
+如果某个设置显示为只读且出乎你的意料，请检查环境中对应的 `*_MANAGED_BY_ENV` 变量是否为 `true`。
 :::
 
-The supported areas and their activating variables:
+受支持的范围及其激活变量：
 
-* Instance owner: `N8N_INSTANCE_OWNER_MANAGED_BY_ENV`
-* SSO: `N8N_SSO_MANAGED_BY_ENV`
-* Security policy: `N8N_SECURITY_POLICY_MANAGED_BY_ENV`
-* Log streaming: `N8N_LOG_STREAMING_MANAGED_BY_ENV`
-* MCP: `N8N_MCP_MANAGED_BY_ENV`
-* Community packages: `N8N_COMMUNITY_PACKAGES_MANAGED_BY_ENV`
+* 实例所有者：`N8N_INSTANCE_OWNER_MANAGED_BY_ENV`
+* SSO：`N8N_SSO_MANAGED_BY_ENV`
+* 安全策略：`N8N_SECURITY_POLICY_MANAGED_BY_ENV`
+* 日志流：`N8N_LOG_STREAMING_MANAGED_BY_ENV`
+* MCP：`N8N_MCP_MANAGED_BY_ENV`
+* 社区包：`N8N_COMMUNITY_PACKAGES_MANAGED_BY_ENV`
 
 :::note
-**Set `<AREA>_MANAGED_BY_ENV` to activate the group**
+**设置 `<AREA>_MANAGED_BY_ENV` 以启用该组**
 
-The other environment variables for an area have no effect unless `<AREA>_MANAGED_BY_ENV` is `true`. Set it to `true` to activate the group.
+除非 `<AREA>_MANAGED_BY_ENV` 为 `true`，否则该范围的其他环境变量不会生效。请将其设为 `true` 以启用该组。
 :::
 
-## Instance owner <a id="instance-owner"></a>
+## 实例所有者 <a id="instance-owner"></a>
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Instance owner management through environment variables is available from n8n 2.17.0.
+通过环境变量管理实例所有者的功能自 n8n 2.17.0 起可用。
 :::
 
-Pre-provision the [instance owner](/deploy/host-n8n/configure-n8n/user-management/) from environment variables instead of going through the in-app setup. To change the owner email after setup, see [Change the instance owner email for self-hosted n8n](/deploy/host-n8n/configure-n8n/change-instance-owner-email/).
+通过环境变量预先配置[实例所有者](/deploy/host-n8n/configure-n8n/user-management/)，而不必走应用内设置流程。设置完成后若要更改所有者邮箱，请参阅[更改自托管 n8n 的实例所有者邮箱](/deploy/host-n8n/configure-n8n/change-instance-owner-email/)。
 
 :::caution
-**`N8N_INSTANCE_OWNER_PASSWORD_HASH` must be a bcrypt hash**
+**`N8N_INSTANCE_OWNER_PASSWORD_HASH` 必须是 bcrypt 哈希**
 
-This variable expects a pre-hashed bcrypt value. Setting a plaintext password breaks login.
+此变量要求预先哈希好的 bcrypt 值。设置明文密码会导致无法登录。
 :::
 
-| Variable                            | Type    | Default | Description                                                                                                                                                                                                       |
+| 变量                                 | 类型    | 默认值  | 说明                                                                                                                                                                                                             |
 | ----------------------------------- | ------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `N8N_INSTANCE_OWNER_MANAGED_BY_ENV` | Boolean | `false` | Set to `true` to manage the instance owner from environment variables. When `true`, n8n overwrites the instance owner details below on every startup, locks the UI control for that user, and rejects API writes. |
-| `N8N_INSTANCE_OWNER_EMAIL`          | String  | -       | Email address for the instance owner.                                                                                                                                                                             |
-| `N8N_INSTANCE_OWNER_FIRST_NAME`     | String  | -       | First name for the instance owner.                                                                                                                                                                                |
-| `N8N_INSTANCE_OWNER_LAST_NAME`      | String  | -       | Last name for the instance owner.                                                                                                                                                                                 |
-| `N8N_INSTANCE_OWNER_PASSWORD_HASH`  | String  | -       | Bcrypt hash of the instance owner's password. Setting a plaintext password breaks login.                                                                                                                          |
+| `N8N_INSTANCE_OWNER_MANAGED_BY_ENV` | Boolean | `false` | 设为 `true` 即可通过环境变量管理实例所有者。为 `true` 时，n8n 会在每次启动时覆盖下方的实例所有者信息，锁定该用户的 UI 控件，并拒绝 API 写入。                                                                     |
+| `N8N_INSTANCE_OWNER_EMAIL`          | String  | -       | 实例所有者的电子邮件地址。                                                                                                                                                                                       |
+| `N8N_INSTANCE_OWNER_FIRST_NAME`     | String  | -       | 实例所有者的名（first name）。                                                                                                                                                                                   |
+| `N8N_INSTANCE_OWNER_LAST_NAME`      | String  | -       | 实例所有者的姓（last name）。                                                                                                                                                                                    |
+| `N8N_INSTANCE_OWNER_PASSWORD_HASH`  | String  | -       | 实例所有者密码的 Bcrypt 哈希。设置明文密码会导致无法登录。                                                                                                                                                       |
 
 :::caution
-**Owner email must be unique**
+**所有者邮箱必须唯一**
 
-`N8N_INSTANCE_OWNER_EMAIL` must not already belong to another user on the instance. This setting updates the existing instance owner account; it doesn't transfer ownership to another existing user or merge user accounts. To use an email address that already belongs to another user, change or delete that user first so the email becomes available.
+`N8N_INSTANCE_OWNER_EMAIL` 不能已经是实例上其他用户的邮箱。此设置更新现有的实例所有者账户，不会把所有权转移给另一个现有用户，也不会合并用户账户。要使用已被其他用户占用的邮箱，请先更改或删除该用户，让该邮箱腾出来。
 :::
 
 ## SSO <a id="sso"></a>
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Single sign-on is available on:
+单点登录在以下方案中可用：
 
-* **Self-hosted:** Business, Enterprise
+* **自托管**：Business、Enterprise
 
-n8n Cloud Enterprise also supports single sign-on, but not through the environment variables on this page.
+n8n Cloud 企业版同样支持单点登录，但不能通过本页的环境变量配置。
 
-Managing SSO from environment variables is available from n8n 2.18.0.
+通过环境变量管理 SSO 的功能自 n8n 2.18.0 起可用。
 :::
 
-Configure [single sign-on](/deploy/host-n8n/configure-n8n/security/configure-sso/) from environment variables.
+通过环境变量配置[单点登录](/deploy/host-n8n/configure-n8n/security/configure-sso/)。
 
-### Activation and shared settings <a id="activation-and-shared-settings"></a>
+### 激活与共享设置 <a id="activation-and-shared-settings"></a>
 
-| Variable                         | Type                                                                   | Default    | Description                                                                                                                                                                                                                           |
+| 变量                             | 类型                                                                   | 默认值     | 说明                                                                                                                                                                                                                                  |
 | -------------------------------- | ---------------------------------------------------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `N8N_SSO_MANAGED_BY_ENV`         | Boolean                                                                | `false`    | Set to `true` to manage SSO from environment variables. When `true`, n8n applies the SSO variables on every startup and locks the matching UI controls.                                                                               |
-| `N8N_SSO_USER_ROLE_PROVISIONING` | Enum string: `disabled`, `instance_role`, `instance_and_project_roles` | `disabled` | How n8n provisions roles for users who sign in through SSO. `disabled` doesn't provision any roles. `instance_role` provisions the instance-level role only. `instance_and_project_roles` provisions both instance and project roles. |
+| `N8N_SSO_MANAGED_BY_ENV`         | Boolean                                                                | `false`    | 设为 `true` 即可通过环境变量管理 SSO。为 `true` 时，n8n 会在每次启动时应用 SSO 变量，并锁定 UI 中对应的控件。                                                                                                                           |
+| `N8N_SSO_USER_ROLE_PROVISIONING` | Enum string: `disabled`, `instance_role`, `instance_and_project_roles` | `disabled` | n8n 如何为通过 SSO 登录的用户配置角色。`disabled` 不配置任何角色；`instance_role` 只配置实例级角色；`instance_and_project_roles` 同时配置实例角色和项目角色。                                                                           |
 
 ### OIDC <a id="oidc"></a>
 
-| Variable                          | Type    | Default | Description                                                                                                                  |
+| 变量                              | 类型    | 默认值  | 说明                                                                                                                         |
 | --------------------------------- | ------- | ------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `N8N_SSO_OIDC_LOGIN_ENABLED`      | Boolean | `false` | Whether to enable OIDC login.                                                                                                |
-| `N8N_SSO_OIDC_CLIENT_ID`          | String  | -       | OIDC client ID issued by your identity provider.                                                                             |
-| `N8N_SSO_OIDC_CLIENT_SECRET`      | String  | -       | OIDC client secret issued by your identity provider.                                                                         |
-| `N8N_SSO_OIDC_DISCOVERY_ENDPOINT` | String  | -       | OIDC discovery endpoint URL (the `.well-known/openid-configuration` URL for your identity provider).                         |
-| `N8N_SSO_OIDC_PROMPT`             | String  | -       | Optional OIDC `prompt` parameter to send with the authorization request, for example `login` or `consent`.                   |
-| `N8N_SSO_OIDC_ACR_VALUES`         | String  | -       | Optional OIDC `acr_values` parameter. Use this to request a specific authentication context, for example a step-up MFA flow. |
+| `N8N_SSO_OIDC_LOGIN_ENABLED`      | Boolean | `false` | 是否启用 OIDC 登录。                                                                                                         |
+| `N8N_SSO_OIDC_CLIENT_ID`          | String  | -       | 身份提供商签发的 OIDC 客户端 ID。                                                                                            |
+| `N8N_SSO_OIDC_CLIENT_SECRET`      | String  | -       | 身份提供商签发的 OIDC 客户端密钥。                                                                                           |
+| `N8N_SSO_OIDC_DISCOVERY_ENDPOINT` | String  | -       | OIDC 发现端点 URL（身份提供商的 `.well-known/openid-configuration` URL）。                                                    |
+| `N8N_SSO_OIDC_PROMPT`             | String  | -       | 随授权请求一起发送的可选 OIDC `prompt` 参数，例如 `login` 或 `consent`。                                                      |
+| `N8N_SSO_OIDC_ACR_VALUES`         | String  | -       | 可选的 OIDC `acr_values` 参数。用于请求特定的身份验证上下文，例如逐步升级的 MFA 流程。                                        |
 
 ### SAML <a id="saml"></a>
 
 :::caution
-**SAML metadata variables are mutually exclusive**
+**SAML 元数据变量互斥**
 
-Set either `N8N_SSO_SAML_METADATA` (inline XML) or `N8N_SSO_SAML_METADATA_URL` (URL), not both.
+设置 `N8N_SSO_SAML_METADATA`（内联 XML）或 `N8N_SSO_SAML_METADATA_URL`（URL）之一，不要同时设置两者。
 :::
 
-| Variable                     | Type    | Default | Description                                                                                                            |
+| 变量                         | 类型    | 默认值  | 说明                                                                                                                   |
 | ---------------------------- | ------- | ------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `N8N_SSO_SAML_LOGIN_ENABLED` | Boolean | `false` | Whether to enable SAML login.                                                                                          |
-| `N8N_SSO_SAML_METADATA`      | String  | -       | SAML identity provider metadata as an XML string. Mutually exclusive with `N8N_SSO_SAML_METADATA_URL`; don't set both. |
-| `N8N_SSO_SAML_METADATA_URL`  | String  | -       | URL to fetch SAML identity provider metadata from. Mutually exclusive with `N8N_SSO_SAML_METADATA`; don't set both.    |
+| `N8N_SSO_SAML_LOGIN_ENABLED` | Boolean | `false` | 是否启用 SAML 登录。                                                                                                   |
+| `N8N_SSO_SAML_METADATA`      | String  | -       | 以 XML 字符串表示的 SAML 身份提供商元数据。与 `N8N_SSO_SAML_METADATA_URL` 互斥，两者不可同时设置。                     |
+| `N8N_SSO_SAML_METADATA_URL`  | String  | -       | 用于获取 SAML 身份提供商元数据的 URL。与 `N8N_SSO_SAML_METADATA` 互斥，两者不可同时设置。                              |
 
-## Security policy <a id="security-policy"></a>
+## 安全策略 <a id="security-policy"></a>
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Managing the security policy from environment variables is available from n8n 2.18.0. `N8N_DATA_REDACTION_ENFORCEMENT_SCOPE` is available from n8n 2.50.7 and n8n 3.7.0, and requires an Enterprise license with the data redaction feature. n8n 3.0.x to 3.6.x don't include it.
+通过环境变量管理安全策略的功能自 n8n 2.18.0 起可用。`N8N_DATA_REDACTION_ENFORCEMENT_SCOPE` 自 n8n 2.50.7 和 n8n 3.7.0 起可用，且需要带数据脱敏功能的企业版权益；n8n 3.0.x 至 3.6.x 不包含它。
 :::
 
-Manage the instance security policy from environment variables, including MFA enforcement, personal space restrictions, and the data redaction enforcement scope.
+通过环境变量管理实例安全策略，包括 MFA 强制、个人空间限制以及数据脱敏强制范围。
 
-| Variable                                | Type                                                       | Default | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| 变量                                    | 类型                                                       | 默认值  | 说明                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | --------------------------------------- | ---------------------------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `N8N_SECURITY_POLICY_MANAGED_BY_ENV`    | Boolean                                                    | `false` | Set to `true` to manage the security policy from environment variables. When `true`, n8n applies the security policy variables on every startup and locks the matching UI controls.                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| `N8N_MFA_ENFORCED_ENABLED`              | Boolean                                                    | `false` | Whether to enforce two-factor authentication for all users (`true`) or not (`false`).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| `N8N_PERSONAL_SPACE_PUBLISHING_ENABLED` | Boolean                                                    | `true`  | Whether users can publish from their personal space (`true`) or not (`false`).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `N8N_PERSONAL_SPACE_SHARING_ENABLED`    | Boolean                                                    | `true`  | Whether users can share resources from their personal space (`true`) or not (`false`).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| `N8N_DATA_REDACTION_ENFORCEMENT_SCOPE`  | Enum string: `none`, `production`, `manual-and-production` | `none`  | <p>The minimum redaction scope that n8n enforces on every workflow:</p><ul><li><code>none</code>: n8n doesn't enforce redaction. Each workflow uses its own redaction settings.</li><li><code>production</code>: n8n redacts data from production executions.</li><li><code>manual-and-production</code>: n8n redacts data from manual and production executions.</li></ul><p>Requires an Enterprise license with the data redaction feature. When <code>N8N\_SECURITY\_POLICY\_MANAGED\_BY\_ENV</code> is <code>true</code>, n8n doesn't start if the value isn't one of these three. Available from n8n 2.50.7 and n8n 3.7.0.</p> |
+| `N8N_SECURITY_POLICY_MANAGED_BY_ENV`    | Boolean                                                    | `false` | 设为 `true` 即可通过环境变量管理安全策略。为 `true` 时，n8n 会在每次启动时应用安全策略变量，并锁定 UI 中对应的控件。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `N8N_MFA_ENFORCED_ENABLED`              | Boolean                                                    | `false` | 是否对所有用户强制启用双因素认证（`true`）或不强制（`false`）。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `N8N_PERSONAL_SPACE_PUBLISHING_ENABLED` | Boolean                                                    | `true`  | 用户能否从个人空间发布（`true`）或不能（`false`）。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `N8N_PERSONAL_SPACE_SHARING_ENABLED`    | Boolean                                                    | `true`  | 用户能否共享个人空间中的资源（`true`）或不能（`false`）。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `N8N_DATA_REDACTION_ENFORCEMENT_SCOPE`  | Enum string: `none`, `production`, `manual-and-production` | `none`  | <p>n8n 对每个工作流强制执行的最小脱敏范围：</p><ul><li><code>none</code>：n8n 不强制脱敏，每个工作流使用自己的脱敏设置。</li><li><code>production</code>：n8n 对生产执行中的数据进行脱敏。</li><li><code>manual-and-production</code>：n8n 对手动执行和生产执行中的数据进行脱敏。</li></ul><p>需要带数据脱敏功能的企业版权益。当 <code>N8N\_SECURITY\_POLICY\_MANAGED\_BY\_ENV</code> 为 <code>true</code> 时，如果取值不是这三者之一，n8n 将无法启动。自 n8n 2.50.7 和 n8n 3.7.0 起可用。</p> |
 
-## Log streaming <a id="log-streaming"></a>
+## 日志流 <a id="log-streaming"></a>
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Managing log streaming from environment variables is available from n8n 2.19.0.
+通过环境变量管理日志流的功能自 n8n 2.19.0 起可用。
 :::
 
-Manage [log streaming](/administer/observe-and-log/stream-logs-to-external-systems/) destinations from environment variables. See [Configure using environment variables](/administer/observe-and-log/stream-logs-to-external-systems/#configure-using-environment-variables) for the per-destination JSON shape.
+通过环境变量管理[日志流](/administer/observe-and-log/stream-logs-to-external-systems/)目标。每种目标的 JSON 结构请参阅[使用环境变量配置](/administer/observe-and-log/stream-logs-to-external-systems/#configure-using-environment-variables)。
 
-| Variable                           | Type        | Default | Description                                                                                                                                                                 |
+| 变量                               | 类型        | 默认值  | 说明                                                                                                                                                                        |
 | ---------------------------------- | ----------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `N8N_LOG_STREAMING_MANAGED_BY_ENV` | Boolean     | `false` | Set to `true` to manage log streaming from environment variables. When `true`, n8n applies the log streaming variables on every startup and locks the matching UI controls. |
-| `N8N_LOG_STREAMING_DESTINATIONS`   | JSON string | -       | JSON array of log streaming destinations. Each destination is an object with a `type` of `webhook`, `syslog`, or `sentry`, plus the configuration for that type.            |
+| `N8N_LOG_STREAMING_MANAGED_BY_ENV` | Boolean     | `false` | 设为 `true` 即可通过环境变量管理日志流。为 `true` 时，n8n 会在每次启动时应用日志流变量，并锁定 UI 中对应的控件。                                                             |
+| `N8N_LOG_STREAMING_DESTINATIONS`   | JSON string | -       | 日志流目标的 JSON 数组。每个目标都是一个对象，其 `type` 为 `webhook`、`syslog` 或 `sentry`，并包含该类型对应的配置。                                                         |
 
 ## MCP <a id="mcp"></a>
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Managing instance-level MCP access from environment variables is available from n8n 2.20.0.
+通过环境变量管理实例级 MCP 访问的功能自 n8n 2.20.0 起可用。
 :::
 
-Manage [instance-level MCP access](/connect/connect-to-n8n-mcp-server/) from environment variables.
+通过环境变量管理[实例级 MCP 访问](/connect/connect-to-n8n-mcp-server/)。
 
-| Variable                 | Type    | Default | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| 变量                     | 类型    | 默认值  | 说明                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | ------------------------ | ------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `N8N_MCP_MANAGED_BY_ENV` | Boolean | `false` | Set to `true` to manage MCP settings from environment variables. When `true`, n8n applies the MCP variables on every startup and locks the matching UI controls.                                                                                                                                                                                                                                                                                                                                                   |
-| `N8N_MCP_ACCESS_ENABLED` | Boolean | `false` | Whether to enable instance-level MCP access (`true`) or not (`false`).                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| `N8N_MCP_SKILLS_ENABLED` | Boolean | -       | Whether MCP clients can use skills through the MCP skills extension (`true`) or not (`false`). When `N8N_MCP_MANAGED_BY_ENV` is `true`, this sets the **Skills** setting in **Instance settings** > **Instance-level MCP**. The `128_mcp_skills_extension` feature flag must also be on. If you don't set `N8N_MCP_SKILLS_ENABLED`, n8n keeps the saved setting. Without a saved setting, the extension is off on an Enterprise plan and on for other plans. `N8N_MCP_SKILLS_ENABLED` is available from n8n 3.8.0. |
+| `N8N_MCP_MANAGED_BY_ENV` | Boolean | `false` | 设为 `true` 即可通过环境变量管理 MCP 设置。为 `true` 时，n8n 会在每次启动时应用 MCP 变量，并锁定 UI 中对应的控件。                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `N8N_MCP_ACCESS_ENABLED` | Boolean | `false` | 是否启用实例级 MCP 访问（`true`）或不启用（`false`）。                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `N8N_MCP_SKILLS_ENABLED` | Boolean | -       | MCP 客户端能否通过 MCP 技能扩展使用技能（`true`）或不能（`false`）。当 `N8N_MCP_MANAGED_BY_ENV` 为 `true` 时，它设置**实例设置** > **实例级 MCP** 中的**技能**设置。还必须开启 `128_mcp_skills_extension` 功能标志。如果不设置 `N8N_MCP_SKILLS_ENABLED`，n8n 会保留已保存的设置；没有已保存设置时，该扩展在企业版套餐中为关闭，在其他套餐中为开启。`N8N_MCP_SKILLS_ENABLED` 自 n8n 3.8.0 起可用。                                                          |
 
-## Community packages <a id="community-packages"></a>
+## 社区包 <a id="community-packages"></a>
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Managing installed community packages from environment variables is available from n8n 2.21.0.
+通过环境变量管理已安装社区包的功能自 n8n 2.21.0 起可用。
 :::
 
-Manage the set of installed [community packages](/integrations/community-nodes/installation-and-management/) from environment variables. n8n reconciles the installed packages against the list on every startup. Managed packages can't be uninstalled or updated through the UI.
+通过环境变量管理已安装[社区包](/integrations/community-nodes/installation-and-management/)的集合。n8n 会在每次启动时将已安装的包与列表对齐。受管包无法通过 UI 卸载或更新。
 
-`N8N_COMMUNITY_PACKAGES_ENABLED` must also be set to `true` (the default). When community packages are disabled, n8n ignores `N8N_COMMUNITY_PACKAGES_MANAGED_BY_ENV` and logs a warning.
+`N8N_COMMUNITY_PACKAGES_ENABLED` 也必须设为 `true`（默认值）。社区包被禁用时，n8n 会忽略 `N8N_COMMUNITY_PACKAGES_MANAGED_BY_ENV` 并记录警告。
 
-| Variable                                | Type        | Default | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| 变量                                    | 类型        | 默认值  | 说明                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | --------------------------------------- | ----------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `N8N_COMMUNITY_PACKAGES_MANAGED_BY_ENV` | Boolean     | `false` | Set to `true` to manage installed community packages from environment variables. When `true`, n8n reconciles the installed packages against `N8N_COMMUNITY_PACKAGES` on every startup, installing missing packages, correcting versions, and **uninstalling any currently-installed packages that aren't in the list**. The **Community nodes** settings page becomes read-only: you can't install, update, or uninstall packages from the UI while this is enabled. |
-| `N8N_COMMUNITY_PACKAGES`                | JSON string | -       | JSON array of community packages to install. Each entry is an object with a `name` (required) and optional `version` and `checksum` fields. You can also embed the version in the name as `<package-name>@<version>`. See [environment variable installation](/integrations/community-nodes/installation-and-management/environment-variable-installation/) for the full per-field reference.                                                   |
+| `N8N_COMMUNITY_PACKAGES_MANAGED_BY_ENV` | Boolean     | `false` | 设为 `true` 即可通过环境变量管理已安装的社区包。为 `true` 时，n8n 会在每次启动时将已安装的包与 `N8N_COMMUNITY_PACKAGES` 对齐：安装缺失的包、修正版本，并**卸载所有已安装但不在列表中的包**。**社区节点**设置页面将变为只读：启用期间你无法在 UI 中安装、更新或卸载包。                                                                                                                                     |
+| `N8N_COMMUNITY_PACKAGES`                | JSON string | -       | 要安装的社区包的 JSON 数组。每一项都是一个对象，包含 `name`（必填）以及可选的 `version` 和 `checksum` 字段。也可以把版本嵌入名称中，写成 `<package-name>@<version>`。各字段的完整说明请参阅[环境变量安装](/integrations/community-nodes/installation-and-management/environment-variable-installation/)。                                                                                   |
 
-## Combined example <a id="combined-example"></a>
+## 综合示例 <a id="combined-example"></a>
 
-The following example configures an instance with all six areas managed by environment variables. It creates the instance owner, configures OIDC SSO, enforces MFA, registers a webhook log streaming destination, enables MCP access, and manages a community package.
+下面的示例配置一个实例，六个范围全部由环境变量管理：创建实例所有者、配置 OIDC SSO、强制启用 MFA、注册一个 webhook 日志流目标、启用 MCP 访问，并管理一个社区包。
 
 ```bash
 # Instance owner <a id="instance-owner"></a>
@@ -230,11 +230,11 @@ export N8N_COMMUNITY_PACKAGES_MANAGED_BY_ENV=true
 export N8N_COMMUNITY_PACKAGES='[{"name":"n8n-nodes-foo","version":"1.2.3"}]'
 ```
 
-## Set environment variables <a id="set-environment-variables"></a>
+## 设置环境变量 <a id="set-environment-variables"></a>
 
-For the supported ways to set environment variables, see [Configuration methods](/deploy/host-n8n/configure-n8n/basic-configuration/).
+设置环境变量的受支持方式请参阅[配置方法](/deploy/host-n8n/configure-n8n/basic-configuration/)。
 
-## Related resources
+## 相关资源
 
-* [Configure n8n](/deploy/host-n8n/configure-n8n/)
+* [配置 n8n](/deploy/host-n8n/configure-n8n/)
 

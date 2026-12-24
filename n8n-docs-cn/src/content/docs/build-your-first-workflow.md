@@ -208,7 +208,7 @@ n8n Assistant 根据提示词构建工作流。你描述自己想要什么，逐
    ![给新数据表添加列](/img/LTA0LnBuZw-build-your-first-workflow-optional-05-04.png)
 
    回到工作流标签页。
-5. 在 **Data table** 列表中选择刚创建的数据表，并把 **Mapping Column Mode**（列映射模式）改为 **Map Automatically**（自动映射）。**Add weather report** 的 `report` 字段与数据表中的列同名，所以 n8n 会自动帮你映射。
+5. 在 **Data table** 列表中选择刚创建的数据表，并把 **Mapping Column Mode**（列映射模式）改为 **Map Automatically**（自动映射）**。Add weather report** 的 `report` 字段与数据表中的列同名，所以 n8n 会自动帮你映射。
 
    ![选中数据表并设置为 Map Automatically 的 Data table 节点](/img/LTA1LnBuZw-build-your-first-workflow-optional-05-05.png)
 6. 把节点重命名为 `Save weather log`。

@@ -1,18 +1,18 @@
 ---
-title: "Configure webhook URLs with reverse proxy"
-description: "Customize n8n webhook URLs for compatibility with reverse proxy setups."
+title: "通过反向代理配置 Webhook URL"
+description: "自定义 n8n Webhook URL，兼容反向代理部署。"
 ---
 
 
-Customize n8n webhook URLs for compatibility with reverse proxy setups.
+自定义 n8n Webhook URL，兼容反向代理部署。
 
-n8n creates the webhook URL by combining `N8N_PROTOCOL`, `N8N_HOST` and `N8N_PORT`. If n8n runs behind a reverse proxy, that won't work. That's because n8n runs internally on port 5678 but the reverse proxy exposes it to the web on port 443.
+n8n 通过组合 `N8N_PROTOCOL`、`N8N_HOST` 和 `N8N_PORT` 生成 Webhook URL。如果 n8n 运行在反向代理后面，这就不行了：n8n 内部运行在 5678 端口，而反向代理把对外暴露的端口变成 443。
 
-When running n8n behind a reverse proxy, it's important to do the following:
+在反向代理后面运行 n8n 时，必须做好以下几点：
 
-* set the webhook URL manually with the `N8N_WEBHOOK_URL` environment variable so that n8n can display it in the editor UI and register the correct webhook URLs with external services. (`N8N_WEBHOOK_URL` replaces `WEBHOOK_URL`, which is deprecated from n8n 2.35.0; n8n logs a deprecation warning if you still use `WEBHOOK_URL`.)
-* Set the `N8N_PROXY_HOPS` environment variable to `1`.
-* On the last proxy on the request path, set the following headers to pass on information about the initial request:
+* 用 `N8N_WEBHOOK_URL` 环境变量手动设置 Webhook URL，这样 n8n 才能在编辑器 UI 中正确显示它，并向外部服务注册正确的 Webhook URL。（`N8N_WEBHOOK_URL` 取代了自 n8n 2.35.0 起弃用的 `WEBHOOK_URL`；如果仍在使用 `WEBHOOK_URL`，n8n 会记录一条弃用警告。）
+* 将 `N8N_PROXY_HOPS` 环境变量设为 `1`。
+* 在请求路径上的最后一层代理上，设置以下请求头以传递初始请求的信息：
   * [`X-Forwarded-For`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Forwarded-For)
   * [`X-Forwarded-Host`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Forwarded-Host)
   * [`X-Forwarded-Proto`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Forwarded-Proto)
@@ -22,56 +22,56 @@ export N8N_WEBHOOK_URL=https://n8n.example.com/
 export N8N_PROXY_HOPS=1
 ```
 
-Refer to [Environment variables reference](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/endpoints/) for more information on this variable.
+关于该变量的更多信息，请参阅[环境变量参考](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/endpoints/)。
 
-If you also run n8n's [instance-level MCP server](/connect/connect-to-n8n-mcp-server/) behind the same reverse proxy, make sure it forwards the [MCP request headers](/connect/connect-to-n8n-mcp-server/#mcp-request-headers) too.
+如果你还把 n8n 的[实例级 MCP 服务器](/connect/connect-to-n8n-mcp-server/)也放在同一个反向代理后面，请确保代理同样转发 [MCP 请求头](/connect/connect-to-n8n-mcp-server/#mcp-request-headers)。
 
-## Serve forms from a separate hostname behind an authentication proxy
+## 在认证代理后从独立主机名提供表单
 
 :::note
-**Feature availability**
+**功能可用性**
 
-`N8N_INSECURE_DISABLE_FORM_HTML_SANDBOX` is available from n8n 2.15.0.
+`N8N_INSECURE_DISABLE_FORM_HTML_SANDBOX` 从 n8n 2.15.0 起可用。
 :::
 
-Some authentication proxies, such as Google Identity-Aware Proxy, use a session cookie. To put n8n forms behind such a proxy, serve webhooks and forms from their own hostname. Then set [`N8N_INSECURE_DISABLE_FORM_HTML_SANDBOX`](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/security/) to `true`. Ensure the conditions in [When it's safe to disable the form sandbox](#when-its-safe-to-disable-the-form-sandbox) are met.
+某些认证代理（例如 Google Identity-Aware Proxy）依赖会话 cookie。要把 n8n 表单放到这类代理后面，需要用独立的主机名提供 Webhook 和表单，然后将 [`N8N_INSECURE_DISABLE_FORM_HTML_SANDBOX`](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/security/) 设为 `true`，并确保满足[何时可以安全地禁用表单沙箱](#何时可以安全地禁用表单沙箱)中的条件。
 
-The setting applies to every page that n8n serves as a form:
+该设置作用于 n8n 以表单形式提供的所有页面：
 
-* Pages from the [n8n Form Trigger](/integrations/builtin/core-nodes/n8n-nodes-base-formtrigger/) and [n8n Form](/integrations/builtin/core-nodes/n8n-nodes-base-form/) nodes, including form completion pages
-* Forms from the [Wait](/integrations/builtin/core-nodes/n8n-nodes-base-wait/#on-form-submitted) node when it resumes **On Form Submitted**
-* Approval forms from the **Send and Wait for Response** operation of app nodes such as Slack and Microsoft Teams
+* [n8n Form Trigger](/integrations/builtin/core-nodes/n8n-nodes-base-formtrigger/) 和 [n8n Form](/integrations/builtin/core-nodes/n8n-nodes-base-form/) 节点的页面，包括表单完成页
+* [Wait](/integrations/builtin/core-nodes/n8n-nodes-base-wait/#on-form-submitted) 节点在恢复时采用 **On Form Submitted**（表单提交后继续）方式的表单
+* Slack、Microsoft Teams 等应用节点 **Send and Wait for Response** 操作生成的审批表单
 
-### Why form submissions fail behind an authentication proxy
+### 为什么在认证代理后表单提交会失败
 
-n8n serves form pages with a `sandbox` directive in the Content Security Policy (CSP) header. The sandbox gives the page an opaque origin. As a result, the browser sends the form submission with `Origin: null` and without cookies. The proxy doesn't get its session cookie and rejects the request. The form loads, but submitting it shows **Problem submitting response**, and no execution starts.
+n8n 提供表单页面时，会在 Content Security Policy（CSP）响应头中带上 `sandbox` 指令。沙箱让页面获得一个不透明的源（opaque origin），于是浏览器提交表单时 `Origin` 为 `null` 且不带 cookie。代理收不到自己的会话 cookie，便会拒绝请求。表单能正常加载，但提交时会显示 **Problem submitting response**，也不会启动任何执行。
 
-Setting `N8N_INSECURE_DISABLE_FORM_HTML_SANDBOX` to `true` removes the `sandbox` directive from form pages. The form page keeps its real origin, and the browser sends the proxy's session cookie with the submission.
+把 `N8N_INSECURE_DISABLE_FORM_HTML_SANDBOX` 设为 `true` 会从表单页面移除 `sandbox` 指令。表单页面保留真实源，浏览器提交时会带上代理的会话 cookie。
 
-### When it's safe to disable the form sandbox
+### 何时可以安全地禁用表单沙箱
 
 :::danger
-**The form sandbox protects the people who open your forms**
+**表单沙箱保护的是打开你表单的人**
 
-Form pages can show HTML from the workflow, for example from **Custom HTML** form elements and completion pages. The sandbox stops that HTML from using the n8n session of the person who opens the form. Without the sandbox, if the form shares a hostname with the editor, a script on the page can send requests to n8n as that person.
+表单页面可能展示来自工作流的 HTML，例如 **Custom HTML** 表单元素和完成页的内容。沙箱会阻止这些 HTML 使用表单打开者的 n8n 会话。没有沙箱时，如果表单与编辑器共用主机名，页面上的脚本就能以该用户的身份向 n8n 发送请求。
 :::
 
-Only set `N8N_INSECURE_DISABLE_FORM_HTML_SANDBOX` to `true` when all three conditions are true:
+只有以下三个条件同时成立时，才应把 `N8N_INSECURE_DISABLE_FORM_HTML_SANDBOX` 设为 `true`：
 
-* `N8N_WEBHOOK_URL` and `N8N_EDITOR_BASE_URL` use different hostnames, for example `hooks.example.com` and `n8n.example.com`. A different port on the same hostname isn't enough, because browsers share cookies across ports.
-* The webhook hostname serves only webhook and form paths. Configure your proxy so that the editor and n8n's internal REST API (`/rest`) aren't reachable on it. Users don't sign in to n8n through the webhook hostname.
-* n8n runs with `NODE_ENV=production`. The official n8n Docker image sets this for you. If you install n8n with npm, set it yourself. Without it, n8n runs in development mode and accepts cross-origin requests from any website.
+* `N8N_WEBHOOK_URL` 与 `N8N_EDITOR_BASE_URL` 使用不同的主机名，例如 `hooks.example.com` 和 `n8n.example.com`。同一主机名换端口是不够的，因为浏览器会跨端口共享 cookie。
+* Webhook 主机名只提供 Webhook 和表单路径。请配置代理，确保编辑器和 n8n 的内部 REST API（`/rest`）在该主机名上不可访问。用户不通过 Webhook 主机名登录 n8n。
+* n8n 以 `NODE_ENV=production` 运行。官方 n8n Docker 镜像已替你设置好；用 npm 安装 n8n 时则需要自己设置。缺少它时，n8n 会以开发模式运行并接受来自任意网站的跨源请求。
 
-By default, n8n serves webhooks and forms on these paths. If you changed them with the [endpoint environment variables](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/endpoints/), use your values instead:
+默认情况下，n8n 在以下路径提供 Webhook 和表单。如果你曾用[端点环境变量](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/endpoints/)改过它们，请换成你自己的值：
 
-* Forms: `/form/`, `/form-test/`, and `/form-waiting/`, set by `N8N_ENDPOINT_FORM`, `N8N_ENDPOINT_FORM_TEST`, and `N8N_ENDPOINT_FORM_WAIT`
-* Webhooks: `/webhook/`, `/webhook-test/`, and `/webhook-waiting/`, set by `N8N_ENDPOINT_WEBHOOK`, `N8N_ENDPOINT_WEBHOOK_TEST`, and `N8N_ENDPOINT_WEBHOOK_WAIT`
+* 表单：`/form/`、`/form-test/`、`/form-waiting/`，由 `N8N_ENDPOINT_FORM`、`N8N_ENDPOINT_FORM_TEST` 和 `N8N_ENDPOINT_FORM_WAIT` 设置
+* Webhook：`/webhook/`、`/webhook-test/`、`/webhook-waiting/`，由 `N8N_ENDPOINT_WEBHOOK`、`N8N_ENDPOINT_WEBHOOK_TEST` 和 `N8N_ENDPOINT_WEBHOOK_WAIT` 设置
 
-With this setup, the browser doesn't send the n8n session cookie to the webhook hostname. A script on the form page can't send authenticated requests to n8n on the editor hostname.
+这样配置后，浏览器不会向 Webhook 主机名发送 n8n 会话 cookie，表单页面上的脚本也无法以编辑器主机名上的 n8n 为目标发送经过认证的请求。
 
-### Example configuration for forms on a separate hostname
+### 在独立主机名上提供表单的示例配置
 
-This example serves the editor on `n8n.example.com`, and webhooks and forms on `hooks.example.com`:
+本示例把编辑器放在 `n8n.example.com`，把 Webhook 和表单放在 `hooks.example.com`：
 
 ```bash
 # The editor stays on the main hostname
@@ -84,15 +84,14 @@ export NODE_ENV=production
 export N8N_INSECURE_DISABLE_FORM_HTML_SANDBOX=true
 ```
 
-`N8N_WEBHOOK_URL` is available from n8n 2.30.0. On earlier versions, use `WEBHOOK_URL` instead.
+`N8N_WEBHOOK_URL` 从 n8n 2.30.0 起可用。更早的版本请改用 `WEBHOOK_URL`。
 
-### Test forms from the editor behind an authentication proxy
+### 在认证代理后从编辑器测试表单
 
-From n8n 2.47.0, the editor opens test forms on a webhook hostname behind an authentication proxy. When you select **Execute workflow** or **Execute step** on a workflow with an **n8n Form Trigger** node, the editor opens the test form in a new window. If you aren't signed in to the proxy yet, the proxy's sign-in page shows first. After you sign in, the form loads.
+从 n8n 2.47.0 起，编辑器可以在认证代理后面的 Webhook 主机名上打开测试表单。当你在包含 **n8n Form Trigger** 节点的工作流上选择 **Execute workflow** 或 **Execute step** 时，编辑器会在新窗口中打开测试表单。如果你还没有登录代理，会先看到代理的登录页；登录之后表单才会加载。
 
-On earlier versions, the editor doesn't open the test form in this setup. To test the form, open the **n8n Form Trigger** node, copy its **Test URL**, and open it in a new browser tab.
+更早的版本在这种配置下不会打开测试表单。要测试表单，请打开 **n8n Form Trigger** 节点，复制它的 **Test URL**，并在新的浏览器标签页中打开。
 
-## Related resources
+## 相关资源
 
-* [Configuration examples](/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/)
-
+* [配置示例](/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/)

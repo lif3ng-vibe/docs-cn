@@ -1,26 +1,25 @@
 ---
-title: "External hooks"
-description: "Environment variables to integrate external hooks into your self-hosted n8n instance."
+title: "外部钩子"
+description: "把外部钩子集成到自托管 n8n 实例的环境变量。"
 ---
 
 
-Environment variables to integrate external hooks into your self-hosted n8n instance.
+把外部钩子集成到自托管 n8n 实例的环境变量。
 
 :::note
-**File-based configuration**
+**基于文件的配置**
 
-You can add `_FILE` to individual variables to provide their configuration in a separate file. Refer to [Keeping sensitive data in separate files](/deploy/host-n8n/configure-n8n/basic-configuration/#keeping-sensitive-data-in-separate-files) for more details.
+你可以为单个变量名追加 `_FILE`，把它的配置放到单独的文件里。详情请参阅[把敏感数据保存在单独的文件中](/deploy/host-n8n/configure-n8n/basic-configuration/#keeping-sensitive-data-in-separate-files)。
 :::
 
-You can define external hooks that n8n executes whenever a specific operation runs. Refer to [External hooks](/deploy/host-n8n/configure-n8n/external-hooks/) for the full reference, including available hooks and file formatting.
+你可以定义外部钩子（external hooks），让 n8n 在特定操作运行时执行它们。包括可用钩子和文件格式在内的完整参考请参阅[外部钩子](/deploy/host-n8n/configure-n8n/external-hooks/)。
 
 | Variable                        | Type   | Default | Description                                                                                                                            |
 | ------------------------------- | ------ | ------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `EXTERNAL_HOOK_FILES`           | String | -       | Files containing backend external hooks. Provide multiple files separated by the character defined in `EXTERNAL_HOOK_FILES_SEPARATOR`. |
-| `EXTERNAL_HOOK_FILES_SEPARATOR` | String | `:`     | Separator character for `EXTERNAL_HOOK_FILES`. Use `;` on Windows to avoid conflicts with drive-letter paths like `C:\`.               |
-| `EXTERNAL_FRONTEND_HOOKS_URLS`  | String | -       | URLs to files containing frontend external hooks. Provide multiple URLs as a colon-separated list ("`:`").                             |
+| `EXTERNAL_HOOK_FILES`           | String | -       | 包含后端外部钩子的文件。多个文件以 `EXTERNAL_HOOK_FILES_SEPARATOR` 定义的字符分隔。 |
+| `EXTERNAL_HOOK_FILES_SEPARATOR` | String | `:`     | `EXTERNAL_HOOK_FILES` 的分隔字符。在 Windows 上使用 `;`，以避免与 `C:\` 这类盘符路径冲突。               |
+| `EXTERNAL_FRONTEND_HOOKS_URLS`  | String | -       | 包含前端外部钩子的文件的 URL。多个 URL 以冒号分隔（"`:`"）。                             |
 
-## Related resources
+## 相关资源
 
-* [Environment variables](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/)
-
+* [环境变量](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/)

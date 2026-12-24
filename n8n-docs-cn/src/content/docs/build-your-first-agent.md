@@ -213,7 +213,7 @@ You're Weather Buddy. You answer questions about today's weather in European cit
    ![工具选择器中的 HTTP Request](/img/LTAxLnBuZw-build-your-first-agent-optional-04-01.png)
 2. 工具名称输入 `getWeather`，描述输入 `Gets today's weather for a European city`。智能体会读取描述来判断何时使用这个工具。
 3. 在 **URL** 字段中输入 `https://mockingbird.n8n.io/v1/weather`。
-4. 开启 **Send Query Parameters**（发送查询参数）。**Specify Query Parameters**（指定查询参数）保持为 **Using Fields Below**（使用下方字段）。
+4. 开启 **Send Query Parameters**（发送查询参数）**。Specify Query Parameters**（指定查询参数）保持为 **Using Fields Below**（使用下方字段）。
 5. 在 **Query Parameters**（查询参数）下的 **Name**（名称）字段中输入 `city`。
 6. 点击 **Value**（值）字段旁边的**由模型定义此参数**（Let the model define this parameter）图标。字段会显示 **Defined by agent**（由智能体定义），下方出现一个 **Description**（描述）字段。
 7. 在 **Description**（描述）字段中输入 `City name in English, lowercase, for example paris`。智能体会读取描述来决定发送什么，因此它会发送 `munich` 而不是 `München`。

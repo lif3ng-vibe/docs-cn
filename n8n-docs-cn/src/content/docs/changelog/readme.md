@@ -510,7 +510,7 @@ Set `N8N_WEBHOOK_RESPONSE_RELAY_OFFLOAD_ENABLED=true` on your workers and n8n st
 
 Offloading needs a `N8N_DEFAULT_BINARY_DATA_MODE` that stores data (any mode except `default`) and storage that every instance can read. n8n recommends `s3` or `azure`, since both stream the body a chunk at a time. Only a main instance running n8n 2.34.0 or later can read an offloaded body, so the variable ships turned off: upgrade your main and webhook instances first, then enable it on your workers.
 
-Refer to [Large webhook responses](/deploy/host-n8n/configure-n8n/scaling/enable-queue-mode/#large-webhook-responses) for the full configuration, upgrade order, and troubleshooting.
+Refer to [Large webhook responses](/deploy/host-n8n/configure-n8n/scaling/enable-queue-mode/#大型-webhook-响应) for the full configuration, upgrade order, and troubleshooting.
 
 ## Read and write SharePoint Excel workbooks directly in n8n
 

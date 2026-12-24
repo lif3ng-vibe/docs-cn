@@ -1,20 +1,20 @@
 ---
-title: "Pre-configure Microsoft OAuth credentials"
-description: "Use credential overwrites to pre-configure Microsoft OAuth2 credentials in n8n so users can connect without their own app registration."
+title: "预配置 Microsoft OAuth 凭据"
+description: "使用凭据覆盖（credential overwrites）在 n8n 中预配置 Microsoft OAuth2 凭据，让用户无需自行注册应用即可连接。"
 ---
 
 
-Use credential overwrites to pre-configure Microsoft OAuth2 credentials in n8n so users can connect without their own app registration.
+使用凭据覆盖（credential overwrites）在 n8n 中预配置 Microsoft OAuth2 凭据，让用户无需自行注册应用即可连接。
 
-After [setting up a Microsoft Entra ID app registration with delegated access](/integrations/builtin/credentials/microsoftentra/#delegated-access-for-organisation-wide-microsoft-integrations), you can use [credential overwrites](/administer/manage-credentials/credential-overwrites/) to inject the Client ID and Client Secret into n8n at startup. This means users in your organisation can connect to Microsoft services without completing their own OAuth app registration.
+在[创建具有委托访问权限的 Microsoft Entra ID 应用注册](/integrations/builtin/credentials/microsoftentra/#delegated-access-for-organisation-wide-microsoft-integrations)之后，你可以使用[凭据覆盖](/administer/manage-credentials/credential-overwrites/)在 n8n 启动时注入 Client ID 和 Client Secret。这样，组织内的用户无需自行完成 OAuth 应用注册即可连接 Microsoft 服务。
 
-n8n supports three environment variables for credential overwrites. This guide uses `CREDENTIALS_OVERWRITE_DATA_FILE`. Refer to [Credentials environment variables](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/credentials/) for the full variable reference.
+n8n 支持三个用于凭据覆盖的环境变量。本指南使用 `CREDENTIALS_OVERWRITE_DATA_FILE`。完整变量参考请参阅[凭据环境变量](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/credentials/)。
 
-## Create the credentials file <a id="create-the-credentials-file"></a>
+## 创建凭据文件 <a id="create-the-credentials-file"></a>
 
-On the host running n8n, create a file named `credentials-overwrite.json` in the same directory as your `docker-compose.yaml`.
+在运行 n8n 的主机上，在与 `docker-compose.yaml` 相同的目录中创建一个名为 `credentials-overwrite.json` 的文件。
 
-The file contains a JSON object keyed by the n8n credential type name. For example, to pre-configure Microsoft Outlook:
+该文件包含一个 JSON 对象，以 n8n 凭据类型名称作为键。例如，预配置 Microsoft Outlook：
 
 ```json
 {
@@ -25,7 +25,7 @@ The file contains a JSON object keyed by the n8n credential type name. For examp
 }
 ```
 
-To pre-configure multiple Microsoft services at once, add each credential type as a separate key:
+想一次预配置多个 Microsoft 服务，把每种凭据类型分别作为一个键加入：
 
 ```json
 {
@@ -41,9 +41,9 @@ To pre-configure multiple Microsoft services at once, add each credential type a
 ```
 
 :::note
-**Minified JSON**
+**JSON 必须是压缩格式**
 
-n8n requires the JSON to be minified (no spaces or newlines). The examples above are formatted for readability. Make sure your actual file contains no extra whitespace:
+n8n 要求 JSON 是压缩过的（不含空格和换行）。上面的示例为了可读性做了格式化。请确保你的实际文件不含多余空白：
 
 ```json
 {"microsoftOutlookOAuth2Api":{"clientId":"YOUR_CLIENT_ID","clientSecret":"YOUR_CLIENT_SECRET"}}
@@ -51,11 +51,11 @@ n8n requires the JSON to be minified (no spaces or newlines). The examples above
 
 :::
 
-Refer to [Required scopes by integration](/integrations/builtin/credentials/microsoftentra/#required-scopes-by-integration) for the credential type name of each Microsoft service.
+各 Microsoft 服务的凭据类型名称请参阅[各集成的所需权限范围](/integrations/builtin/credentials/microsoftentra/#required-scopes-by-integration)。
 
 ## Docker Compose <a id="docker-compose"></a>
 
-Mount the credentials file as a read-only volume and set the environment variable in your `compose.yaml`:
+把凭据文件以只读卷的形式挂载，并在 `compose.yaml` 中设置环境变量：
 
 ```yaml
 services:
@@ -84,31 +84,31 @@ volumes:
     external: true
 ```
 
-Apply the changes by restarting the container:
+重启容器以应用更改：
 
 ```bash
 docker compose up -d
 ```
 
-## Verify the overwrite is applied <a id="verify-the-overwrite-is-applied"></a>
+## 验证覆盖是否生效 <a id="verify-the-overwrite-is-applied"></a>
 
-After n8n starts, have a user create a new credential for one of the pre-configured services (for example, Microsoft Outlook). They should see a **Managed OAuth2 (recommended)** option in the credential selection.
+n8n 启动后，让用户为某个预配置的服务（例如 Microsoft Outlook）创建新凭据。他们应该在凭据选择中看到 **Managed OAuth2 (recommended)** 选项。
 
-![Microsoft Entra credentials screen](/img/F1dGgucG5n-microsoft-entra-oauth.png)
+![Microsoft Entra 凭据界面](/img/F1dGgucG5n-microsoft-entra-oauth.png)
 
-The user can click **Connect to Microsoft Outlook**, with no auth required. An **Account connected** message should appear
+用户可以点击 **Connect to Microsoft Outlook**，无需任何认证。应会出现 **Account connected** 提示。
 
-If the **Managed OAuth 2** option doesn't appear, the environment variable wasn't applied correctly. Check that the file path in the volume mount matches the value of `CREDENTIALS_OVERWRITE_DATA_FILE`.
+如果 **Managed OAuth 2** 选项没有出现，说明环境变量没有正确生效。请检查卷挂载中的文件路径是否与 `CREDENTIALS_OVERWRITE_DATA_FILE` 的值一致。
 
 ## Kubernetes <a id="kubernetes"></a>
 
-For Kubernetes deployments, replace the Docker volume mount with Kubernetes-native primitives. The approach differs by cloud provider. Choose the section that matches your environment.
+对于 Kubernetes 部署，用 Kubernetes 原生机制替代 Docker 卷挂载。具体做法因云服务商而异，请选择与你的环境匹配的小节。
 
-### Plain Kubernetes Secret (EKS / AKS / GKE) <a id="plain-kubernetes-secret-eks-aks-gke"></a>
+### 原生 Kubernetes Secret（EKS / AKS / GKE） <a id="plain-kubernetes-secret-eks-aks-gke"></a>
 
-This approach works across all three managed Kubernetes providers without additional dependencies.
+这种方式在三家托管 Kubernetes 服务上都可用，无需额外依赖。
 
-**1. Create the Secret:**
+**1. 创建 Secret：**
 
 ```yaml
 apiVersion: v1
@@ -121,7 +121,7 @@ stringData:
   credentials-overwrite.json: '{"microsoftOutlookOAuth2Api":{"clientId":"YOUR_CLIENT_ID","clientSecret":"YOUR_CLIENT_SECRET"}}'
 ```
 
-**2. Mount the Secret in your Deployment:**
+**2. 在 Deployment 中挂载 Secret：**
 
 ```yaml
 spec:
@@ -143,12 +143,12 @@ spec:
         secretName: n8n-credentials-overwrite
 ```
 
-The `subPath` field is important. Without it, Kubernetes replaces the entire `/run/secrets/` directory rather than mounting just the single file.
+`subPath` 字段很重要。没有它，Kubernetes 会替换整个 `/run/secrets/` 目录，而不是只挂载这一个文件。
 
 :::note
-**Alternative: inline environment variable**
+**替代方案：内联环境变量**
 
-To skip the volume mount entirely, reference the Secret directly as an environment variable:
+想完全跳过卷挂载，可以把 Secret 直接作为环境变量引用：
 
 ```yaml
 env:
@@ -164,20 +164,20 @@ stringData:
   credentials-json: '{"microsoftOutlookOAuth2Api":{"clientId":"...","clientSecret":"..."}}'
 ```
 
-This is cleaner for single-service setups, but note that some Kubernetes environments restrict environment variable size (for example, to 128KB per variable). The file-based approach is safer if you have many credential overwrites.
+这种方式对单服务部署更简洁，但注意某些 Kubernetes 环境会限制环境变量的大小（例如每个变量最多 128KB）。如果凭据覆盖项很多，基于文件的方式更稳妥。
 :::
 
-### AWS Secrets Manager (EKS) <a id="aws-secrets-manager-eks"></a>
+### AWS Secrets Manager（EKS） <a id="aws-secrets-manager-eks"></a>
 
-This approach uses the [AWS Secrets Store CSI Driver](https://docs.aws.amazon.com/secretsmanager/latest/userguide/integrating_csi_driver.html) to mount a secret from AWS Secrets Manager directly into the pod. It adds rotation support, CloudTrail audit logging, and centralised secret management.
+这种方式使用 [AWS Secrets Store CSI Driver](https://docs.aws.amazon.com/secretsmanager/latest/userguide/integrating_csi_driver.html) 把 AWS Secrets Manager 中的密钥直接挂载到 Pod，并带来轮换支持、CloudTrail 审计日志和集中式密钥管理。
 
-**Prerequisites:**
+**前提条件：**
 
-* Secrets Store CSI Driver and ASCP (AWS Secrets and Configuration Provider) installed on the cluster
-* IAM OIDC provider configured for the cluster (required for IRSA)
-* An IAM role with `secretsmanager:GetSecretValue` and `secretsmanager:DescribeSecret` permissions
+* 集群上已安装 Secrets Store CSI Driver 和 ASCP（AWS Secrets and Configuration Provider）
+* 已为集群配置 IAM OIDC provider（IRSA 需要）
+* 一个具有 `secretsmanager:GetSecretValue` 和 `secretsmanager:DescribeSecret` 权限的 IAM 角色
 
-**1. Create the secret in AWS Secrets Manager:**
+**1. 在 AWS Secrets Manager 中创建密钥：**
 
 ```bash
 aws secretsmanager create-secret \
@@ -186,7 +186,7 @@ aws secretsmanager create-secret \
   --secret-string '{"microsoftOutlookOAuth2Api":{"clientId":"YOUR_CLIENT_ID","clientSecret":"YOUR_CLIENT_SECRET"}}'
 ```
 
-**2. Create an IAM policy:**
+**2. 创建 IAM 策略：**
 
 ```json
 {
@@ -210,7 +210,7 @@ aws iam create-policy \
   --policy-document file://policy.json
 ```
 
-**3. Create a service account with IRSA:**
+**3. 用 IRSA 创建服务账号：**
 
 ```bash
 eksctl create iamserviceaccount \
@@ -221,7 +221,7 @@ eksctl create iamserviceaccount \
   --approve
 ```
 
-**4. Create the SecretProviderClass:**
+**4. 创建 SecretProviderClass：**
 
 ```yaml
 apiVersion: secrets-store.csi.x-k8s.io/v1
@@ -238,7 +238,7 @@ spec:
         objectAlias: "credentials-overwrite.json"
 ```
 
-**5. Update your n8n Deployment:**
+**5. 更新你的 n8n Deployment：**
 
 ```yaml
 apiVersion: apps/v1
@@ -270,9 +270,9 @@ spec:
               secretProviderClass: n8n-credentials-overwrite
 ```
 
-**Rotating the secret:**
+**轮换密钥：**
 
-To update the credentials, update the value in Secrets Manager:
+要更新凭据，更新 Secrets Manager 中的值即可：
 
 ```bash
 aws secretsmanager update-secret \
@@ -280,20 +280,20 @@ aws secretsmanager update-secret \
   --secret-string '{"microsoftOutlookOAuth2Api":{"clientId":"NEW_CLIENT_ID","clientSecret":"NEW_CLIENT_SECRET"}}'
 ```
 
-The CSI driver syncs the updated value on its polling interval (default two minutes). Restart the n8n pod for n8n to read the updated file, as n8n reads the credentials file at startup.
+CSI 驱动会按其轮询间隔（默认两分钟）同步更新后的值。由于 n8n 在启动时读取凭据文件，需要重启 n8n Pod 才能读到更新后的文件。
 
-### Azure Key Vault (AKS) <a id="azure-key-vault-aks"></a>
+### Azure Key Vault（AKS） <a id="azure-key-vault-aks"></a>
 
-This approach uses the [Azure Key Vault Provider for the Secrets Store CSI Driver](https://learn.microsoft.com/en-us/azure/aks/csi-secrets-store-driver) to mount secrets from Azure Key Vault into the pod.
+这种方式使用 [Secrets Store CSI Driver 的 Azure Key Vault Provider](https://learn.microsoft.com/en-us/azure/aks/csi-secrets-store-driver) 把 Azure Key Vault 中的密钥挂载到 Pod。
 
-**Prerequisites:**
+**前提条件：**
 
-* Secrets Store CSI Driver and Azure Key Vault Provider addon enabled on the AKS cluster
-* An Azure Key Vault instance
-* A managed identity or service principal with access to the vault
-* Workload Identity enabled on the cluster (recommended over pod identity)
+* AKS 集群上已启用 Secrets Store CSI Driver 和 Azure Key Vault Provider 插件
+* 一个 Azure Key Vault 实例
+* 一个有权访问该保管库的托管标识或服务主体
+* 集群上已启用 Workload Identity（建议优先于 pod identity 使用）
 
-**1. Create or use an existing Key Vault:**
+**1. 创建或使用现有的 Key Vault：**
 
 ```bash
 az keyvault create \
@@ -302,7 +302,7 @@ az keyvault create \
   --location your-region
 ```
 
-**2. Create the secret in Key Vault:**
+**2. 在 Key Vault 中创建密钥：**
 
 ```bash
 az keyvault secret set \
@@ -311,9 +311,9 @@ az keyvault secret set \
   --value '{"microsoftOutlookOAuth2Api":{"clientId":"YOUR_CLIENT_ID","clientSecret":"YOUR_CLIENT_SECRET"}}'
 ```
 
-**3. Set up Workload Identity:**
+**3. 配置 Workload Identity：**
 
-Create a managed identity and establish the federated credential:
+创建托管标识并建立联合凭据：
 
 ```bash
 # Create a managed identity <a id="create-a-managed-identity"></a>
@@ -349,7 +349,7 @@ az identity credential create \
   --audience api://AzureADTokenExchange
 ```
 
-**4. Create the Kubernetes ServiceAccount:**
+**4. 创建 Kubernetes ServiceAccount：**
 
 ```yaml
 apiVersion: v1
@@ -363,7 +363,7 @@ metadata:
     azure.workload.identity/use: "true"
 ```
 
-**5. Create the SecretProviderClass:**
+**5. 创建 SecretProviderClass：**
 
 ```yaml
 apiVersion: secrets-store.csi.x-k8s.io/v1
@@ -387,7 +387,7 @@ spec:
     tenantId: "YOUR_TENANT_ID"
 ```
 
-**6. Update your n8n Deployment:**
+**6. 更新你的 n8n Deployment：**
 
 ```yaml
 apiVersion: apps/v1
@@ -419,7 +419,7 @@ spec:
               secretProviderClass: n8n-credentials-overwrite
 ```
 
-**Rotating the secret:**
+**轮换密钥：**
 
 ```bash
 az keyvault secret set \
@@ -428,26 +428,26 @@ az keyvault secret set \
   --value '{"microsoftOutlookOAuth2Api":{"clientId":"NEW_CLIENT_ID","clientSecret":"NEW_CLIENT_SECRET"}}'
 ```
 
-The CSI driver syncs on its polling interval (default two minutes). Restart the n8n pod afterward for n8n to pick up the updated file.
+CSI 驱动会按其轮询间隔（默认两分钟）同步。之后重启 n8n Pod，让 n8n 读到更新后的文件。
 
-### Google Secret Manager (GKE) <a id="google-secret-manager-gke"></a>
+### Google Secret Manager（GKE） <a id="google-secret-manager-gke"></a>
 
-This approach uses the [GCP provider for the Secrets Store CSI Driver](https://github.com/GoogleCloudPlatform/secrets-store-csi-driver-provider-gcp) to mount secrets from Google Secret Manager into the pod.
+这种方式使用 [Secrets Store CSI Driver 的 GCP provider](https://github.com/GoogleCloudPlatform/secrets-store-csi-driver-provider-gcp) 把 Google Secret Manager 中的密钥挂载到 Pod。
 
-**Prerequisites:**
+**前提条件：**
 
-* A GKE cluster with Workload Identity Federation enabled
-* The Secret Manager API enabled on the project
-* A Google service account with the `secretmanager.secretAccessor` role
+* 一个启用了 Workload Identity Federation 的 GKE 集群
+* 项目上已启用 Secret Manager API
+* 一个具有 `secretmanager.secretAccessor` 角色的 Google 服务账号
 
-**1. Enable the Secret Manager API:**
+**1. 启用 Secret Manager API：**
 
 ```bash
 gcloud services enable secretmanager.googleapis.com \
   --project your-project-id
 ```
 
-**2. Create the secret:**
+**2. 创建密钥：**
 
 ```bash
 echo -n '{"microsoftOutlookOAuth2Api":{"clientId":"YOUR_CLIENT_ID","clientSecret":"YOUR_CLIENT_SECRET"}}' | \
@@ -456,7 +456,7 @@ echo -n '{"microsoftOutlookOAuth2Api":{"clientId":"YOUR_CLIENT_ID","clientSecret
     --project your-project-id
 ```
 
-**3. Set up Workload Identity Federation:**
+**3. 配置 Workload Identity Federation：**
 
 ```bash
 # Create a Google service account <a id="create-a-google-service-account"></a>
@@ -477,7 +477,7 @@ gcloud iam service-accounts add-iam-policy-binding \
   --member="serviceAccount:your-project-id.svc.id.goog[your-namespace/n8n-sa]"
 ```
 
-**4. Create the Kubernetes ServiceAccount:**
+**4. 创建 Kubernetes ServiceAccount：**
 
 ```yaml
 apiVersion: v1
@@ -489,7 +489,7 @@ metadata:
     iam.gke.io/gcp-service-account: n8n-secret-reader@your-project-id.iam.gserviceaccount.com
 ```
 
-**5. Install the CSI Driver and GCP provider:**
+**5. 安装 CSI Driver 和 GCP provider：**
 
 ```bash
 # Install the CSI driver <a id="install-the-csi-driver"></a>
@@ -501,7 +501,7 @@ helm install csi-secrets-store secrets-store-csi-driver/secrets-store-csi-driver
 kubectl apply -f https://raw.githubusercontent.com/GoogleCloudPlatform/secrets-store-csi-driver-provider-gcp/main/deploy/provider-gcp-plugin.yaml
 ```
 
-**6. Create the SecretProviderClass:**
+**6. 创建 SecretProviderClass：**
 
 ```yaml
 apiVersion: secrets-store.csi.x-k8s.io/v1
@@ -517,7 +517,7 @@ spec:
         path: "credentials-overwrite.json"
 ```
 
-**7. Update your n8n Deployment:**
+**7. 更新你的 n8n Deployment：**
 
 ```yaml
 apiVersion: apps/v1
@@ -549,9 +549,9 @@ spec:
               secretProviderClass: n8n-credentials-overwrite
 ```
 
-**Rotating the secret:**
+**轮换密钥：**
 
-Create a new version of the secret:
+创建密钥的新版本：
 
 ```bash
 echo -n '{"microsoftOutlookOAuth2Api":{"clientId":"NEW_CLIENT_ID","clientSecret":"NEW_CLIENT_SECRET"}}' | \
@@ -560,9 +560,8 @@ echo -n '{"microsoftOutlookOAuth2Api":{"clientId":"NEW_CLIENT_ID","clientSecret"
     --project your-project-id
 ```
 
-Because the SecretProviderClass references `versions/latest`, the CSI driver picks up the new version on its next sync. Restart the n8n pod for n8n to read the updated file.
+由于 SecretProviderClass 引用的是 `versions/latest`，CSI 驱动会在下一次同步时获取新版本。重启 n8n Pod，让 n8n 读到更新后的文件。
 
-## Related resources
+## 相关资源
 
-* [Configuration examples](/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/)
-
+* [配置示例](/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/)

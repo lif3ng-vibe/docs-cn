@@ -34,7 +34,7 @@ Run the same n8n version on every main instance. During a rolling deploy, an old
 If you roll back from n8n 2.51.0 or later to a version from 2.41.0 to 2.50.x, set `N8N_SCHEDULER_ENABLED=true` and `N8N_SCHEDULER_SYSTEM_TASKS_ENABLED=true` on that version. Otherwise that version skips each system task that it can run on the durable scheduler, and those tasks stop running.
 :::
 
-A durable system task is also a scheduler task. The [durable scheduler metrics](/deploy/host-n8n/configure-n8n/durable-scheduler/#observability) report it with the `task_type` label `system:<task-name>`, for example `system:insights-compaction`. The metrics on this page cover all three modes under the same names.
+A durable system task is also a scheduler task. The [durable scheduler metrics](/deploy/host-n8n/configure-n8n/durable-scheduler/#可观测性) report it with the `task_type` label `system:<task-name>`, for example `system:insights-compaction`. The metrics on this page cover all three modes under the same names.
 
 ## Observability
 
@@ -94,7 +94,7 @@ The series for a durable or instance timer task appear as soon as n8n routes the
 
 ### In-memory scheduling
 
-These series only cover timer runs. The durable path has its own equivalents in the [durable scheduler metrics](/deploy/host-n8n/configure-n8n/durable-scheduler/#observability): `n8n_scheduler_task_retries_total` for retries and `n8n_scheduler_dispatch_lag_seconds` for lag.
+These series only cover timer runs. The durable path has its own equivalents in the [durable scheduler metrics](/deploy/host-n8n/configure-n8n/durable-scheduler/#可观测性): `n8n_scheduler_task_retries_total` for retries and `n8n_scheduler_dispatch_lag_seconds` for lag.
 
 | Metric                               | Type      | What it tells you                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | ------------------------------------ | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

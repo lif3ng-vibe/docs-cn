@@ -1,32 +1,32 @@
 ---
-title: "Basic configuration"
-description: "How to set environment variables for n8n."
+title: "基础配置"
+description: "如何为 n8n 设置环境变量。"
 ---
 
 
-How to set environment variables for n8n.
+如何为 n8n 设置环境变量。
 
-You can change n8n's settings using environment variables. For a full list of available configurations see [Environment variables](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/).
+你可以用环境变量修改 n8n 的设置。所有可用配置的完整列表请参阅[环境变量](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/)。
 
-## Set environment variables by command line <a id="set-environment-variables-by-command-line"></a>
+## 通过命令行设置环境变量 <a id="set-environment-variables-by-command-line"></a>
 
 ### npm <a id="npm"></a>
 
-For npm, set your desired environment variables in terminal. The command depends on your command line.
+使用 npm 时，在终端中设置所需的环境变量。具体命令取决于你的命令行环境。
 
-Bash CLIs:
+Bash 类命令行：
 
 ```bash
 export <variable>=<value>
 ```
 
-In cmd.exe:
+在 cmd.exe 中：
 
 ```bash
 set <variable>=<value>
 ```
 
-In PowerShell:
+在 PowerShell 中：
 
 ```powershell
 $env:<variable>=<value>
@@ -34,7 +34,7 @@ $env:<variable>=<value>
 
 ### Docker <a id="docker"></a>
 
-In Docker you can use the `-e` flag from the command line:
+在 Docker 中，你可以在命令行使用 `-e` 标志：
 
 ```bash
 docker run -it --rm \
@@ -44,11 +44,11 @@ docker run -it --rm \
  n8nio/n8n
 ```
 
-## Docker Compose file <a id="docker-compose-file"></a>
+## Docker Compose 文件 <a id="docker-compose-file"></a>
 
-In Docker, you can set your environment variables in the `n8n: environment:` element of your `docker-compose.yaml` file.
+使用 Docker 时，你可以在 `docker-compose.yaml` 文件的 `n8n: environment:` 元素中设置环境变量。
 
-For example:
+例如：
 
 ```yaml
 n8n:
@@ -56,13 +56,13 @@ n8n:
       - N8N_TEMPLATES_ENABLED=false
 ```
 
-## Keeping sensitive data in separate files <a id="keeping-sensitive-data-in-separate-files"></a>
+## 把敏感数据保存在单独的文件中 <a id="keeping-sensitive-data-in-separate-files"></a>
 
-You can append `_FILE` to individual environment variables to provide their configuration in a separate file, enabling you to avoid passing sensitive details using environment variables. n8n loads the data from the file with the given name, making it possible to load data from [Docker secrets](https://docs.docker.com/engine/swarm/secrets/) and [Kubernetes secrets](https://kubernetes.io/docs/concepts/configuration/secret/).
+你可以在单个环境变量名后追加 `_FILE`，把该变量的配置放到单独的文件里，避免通过环境变量直接传递敏感信息。n8n 会从指定名称的文件中加载数据，因此可以从 [Docker secrets](https://docs.docker.com/engine/swarm/secrets/) 和 [Kubernetes secrets](https://kubernetes.io/docs/concepts/configuration/secret/) 读取数据。
 
-Refer to [Environment variables](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/) for details on each variable.
+每个变量的详细信息请参阅[环境变量](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/)。
 
-While most environment variables can use the `_FILE` suffix, it's more beneficial for sensitive data such as credentials[^1] and database configuration. Here are some examples:
+大多数环境变量都支持 `_FILE` 后缀，但它对凭据[^1]和数据库配置这类敏感数据更有价值。以下是一些示例：
 
 ```yaml
 CREDENTIALS_OVERWRITE_DATA_FILE=/path/to/credentials_data
@@ -79,14 +79,13 @@ DB_POSTGRESDB_SSL_KEY_FILE=/path/to/ssl_key
 DB_POSTGRESDB_SSL_REJECT_UNAUTHORIZED_FILE=/path/to/ssl_reject_unauth
 ```
 
-## In this section
+## 本节内容
 
-* [Environment variables](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/): reference for every environment variable n8n supports.
-* [Configuration examples](/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/): examples for how to configure n8n to solve particular use cases.
+* [环境变量](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/)：n8n 支持的所有环境变量参考。
+* [配置示例](/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/)：针对特定用例配置 n8n 的示例。
 
-## Related resources
+## 相关资源
 
-* [Configure n8n](/deploy/host-n8n/configure-n8n/)
+* [配置 n8n](/deploy/host-n8n/configure-n8n/)
 
-[^1]: In n8n, credentials store authentication information to connect with specific apps and services. After creating credentials with your authentication information (username and password, API key, OAuth secrets, etc.), you can use the associated app node to interact with the service.
-
+[^1]: 在 n8n 中，凭据（credential）保存连接特定应用和服务所需的认证信息。创建包含你的认证信息（用户名和密码、API 密钥、OAuth 密钥等）的凭据后，即可使用对应的应用节点与服务交互。

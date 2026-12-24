@@ -1,238 +1,238 @@
 ---
-title: "Durable scheduler"
-description: "How the durable scheduler runs time-based workflows from a database-backed queue for your self-hosted n8n instance."
+title: "持久化调度器"
+description: "持久化调度器如何从基于数据库的队列为自托管 n8n 实例运行基于时间的定时工作流。"
 ---
 
 
-How the durable scheduler runs time-based workflows from a database-backed queue for your self-hosted n8n instance.
+持久化调度器如何从基于数据库的队列为自托管 n8n 实例运行基于时间的定时工作流。
 
-The durable scheduler runs time-based workflows, such as those that start with a Schedule Trigger node, from a database-backed queue instead of from each instance's memory. It's on by default from n8n 2.45.0. This page explains what it changes, how to configure it, and how to [use the in-memory scheduler](#use-the-in-memory-scheduler). For the environment variables that configure it, see [Scheduler environment variables](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/scheduler/).
+持久化调度器从基于数据库的队列运行基于时间的定时工作流（例如以 Schedule Trigger 节点开始的工作流），而不是从每个实例的内存运行。自 n8n 2.45.0 起默认开启。本页说明它带来了哪些变化、如何配置，以及如何[使用内存调度器](#使用内存调度器)。配置它的环境变量请参阅[调度器环境变量](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/scheduler/)。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-The durable scheduler is available from n8n 2.36.0. Earlier versions back to n8n 2.32.0 include it as a Preview feature. Before n8n 2.45.0, it's off by default. From n8n 2.45.0, it's on by default for both new and existing instances, unless you explicitly turn it off.
+持久化调度器自 n8n 2.36.0 起可用。更早的版本（从 n8n 2.32.0 起）以预览功能的形式包含它。n8n 2.45.0 之前默认关闭；自 n8n 2.45.0 起，无论新建还是已有实例都默认开启，除非你显式将其关闭。
 :::
 
-## In-memory scheduler compared to the durable scheduler <a id="in-memory-vs-durable"></a>
+## 内存调度器与持久化调度器的对比 <a id="in-memory-vs-durable"></a>
 
-The in-memory scheduler was the default before n8n 2.45.0. It works out when its active schedules should fire and holds those timers in the main instance's process. This works well for a single instance, but it has limits:
+内存调度器是 n8n 2.45.0 之前的默认调度器。它计算活跃调度应在何时触发，并将这些定时器保存在 main 实例的进程中。这对单实例运行良好，但存在局限：
 
-* **Restarts lose pending runs.** When an instance stops, its in-memory timers go with it. n8n skips any run whose time passed during the downtime rather than catching it up.
-* **Multiple instances need a leader.** In a multi-main setup, only the leader fires schedules. If leadership changes at the wrong moment, timing can slip.
+* **重启会丢失待运行的运行**。实例停止时，其内存定时器也随之消失。对于停机期间错过时刻的运行，n8n 会直接跳过，而不是补跑。
+* **多实例需要 leader**。在多 main 部署中，只有 leader 触发调度。如果 leader 更替发生在错误的时刻，时间可能会偏移。
 
-The durable scheduler addresses both by moving scheduling into the database:
+持久化调度器把调度移入数据库，从而同时解决这两个问题：
 
-* **Runs survive restarts.** The scheduler records each upcoming run in the database before it's due. A restart doesn't drop it. A run whose time passed while the instance was down still fires late when the instance comes back, as long as it's within its grace period; beyond that, the trigger's [misfire policy](#misfire-policy) decides what happens to it.
-* **One instance claims each run.** Every main instance shares the same queue and claims runs from it. Only one instance holds each run at a time, so the work spreads across your mains instead of depending on a single leader.
+* **运行能在重启后存活**。调度器会在每个即将到来的运行到期前将其记录到数据库中，重启不会丢失它。只要仍在宽限期内，实例停机期间错过时刻的运行会在实例恢复后延迟触发；超过宽限期后，则由触发器的 [misfire 策略](#misfire-policy)决定如何处理。
+* **每个运行只由一个实例认领**。所有 main 实例共享同一个队列并从中认领运行。任一时刻每个运行只被一个实例持有，因此工作会分摊到各个 main 上，而不是依赖单一 leader。
 
-### What changes functionally <a id="functional-changes"></a>
+### 功能上的变化 <a id="functional-changes"></a>
 
-When you upgrade to n8n 2.45.0 or turn on the durable scheduler, these behaviors apply:
+升级到 n8n 2.45.0 或开启持久化调度器后，会有以下行为：
 
-* **Timing stays precise.** Runs still fire at their scheduled instant, as they do on the in-memory scheduler.
-* **Fixed intervals are the default from n8n 2.45.0.** "Every N seconds" and "every N minutes" schedules run at uniform intervals measured from workflow publication. Set `N8N_SCHEDULER_TRIGGER_NODE_MODE=legacy` to keep clock-aligned timing. See [Schedule Trigger timing](#trigger-node-mode).
-* **Missed runs follow a misfire policy.** Because the scheduler records runs in advance, a run missed during downtime stays on record. Within its grace period it still fires, late; beyond that, the trigger's [misfire policy](#misfire-policy) decides whether n8n discards it or runs a catch-up run.
+* **计时依然精确**。运行仍会在计划时刻触发，与内存调度器一致。
+* **固定间隔是自 n8n 2.45.0 起的默认方式**。"每 N 秒"和"每 N 分钟"调度以工作流发布时间为起点、按统一间隔运行。设为 `N8N_SCHEDULER_TRIGGER_NODE_MODE=legacy` 可保持与时钟对齐的计时。参阅[Schedule Trigger 计时](#trigger-node-mode)。
+* **错过的运行遵循 misfire 策略**。由于调度器会提前记录运行，停机期间错过的运行仍保留在记录中。在宽限期内它会延迟触发；超过宽限期后，由触发器的 [misfire 策略](#misfire-policy)决定 n8n 是丢弃它还是补跑一次。
 
-## Configure the durable scheduler <a id="turn-on"></a>
+## 配置持久化调度器 <a id="turn-on"></a>
 
-From n8n 2.45.0, `N8N_SCHEDULER_ENABLED` defaults to `true`, so you don't need to set it. If you set it to `false` before upgrading, keep it to stay on the in-memory scheduler, or remove it and restart n8n to use the durable scheduler. Before n8n 2.45.0, set it to `true` to opt in.
+自 n8n 2.45.0 起，`N8N_SCHEDULER_ENABLED` 默认为 `true`，无需设置。如果升级前把它设为 `false`，保留它即可继续使用内存调度器；删除该变量并重启 n8n 即可改用持久化调度器。n8n 2.45.0 之前，需将其设为 `true` 才会启用。
 
 :::caution
-The durable scheduler only takes over Schedule Trigger nodes when the workflow publication service is also on. `N8N_USE_WORKFLOW_PUBLICATION_SERVICE` is on by default. If you set it to `false`, n8n logs a warning and Schedule Trigger nodes keep running on the in-memory scheduler, even when `N8N_SCHEDULER_ENABLED` is `true`.
+只有工作流发布服务也开启时，持久化调度器才会接管 Schedule Trigger 节点。`N8N_USE_WORKFLOW_PUBLICATION_SERVICE` 默认开启。如果将其设为 `false`，n8n 会记录警告，且即使 `N8N_SCHEDULER_ENABLED` 为 `true`，Schedule Trigger 节点仍会在内存调度器上运行。
 :::
 
-The [remaining variables](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/scheduler/) only take effect while the scheduler is on. The defaults suit most instances, so change them only to tune timing precision, storage, or load across instances. All durations are in seconds unless stated otherwise.
+其余[变量](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/scheduler/)只在调度器开启时生效。默认值适合大多数实例，只有在需要调整计时精度、存储或实例间负载时才需要修改。除特别说明外，所有时长单位均为秒。
 
-### Use the in-memory scheduler
+### 使用内存调度器
 
 :::caution
-**Feature availability**
+**功能可用性**
 
-The in-memory scheduler and `N8N_SCHEDULER_ENABLED` are deprecated from n8n 2.45.0. They remain available as a fallback, but a future version will remove them.
+内存调度器和 `N8N_SCHEDULER_ENABLED` 自 n8n 2.45.0 起弃用。它们仍可作为回退方案使用，但未来版本将移除。
 :::
 
-To keep or restore in-memory scheduling, set this environment variable and restart n8n:
+要保留或恢复内存调度，请设置此环境变量并重启 n8n：
 
 ```bash
 export N8N_SCHEDULER_ENABLED=false
 ```
 
-This applies to all Schedule Trigger and legacy Cron nodes on the instance. In a multi-main setup, use the same value on every main instance.
+这适用于实例上的所有 Schedule Trigger 和旧版 Cron 节点。在多 main 部署中，每个 main 实例都要使用相同的值。
 
-If you set `N8N_SCHEDULER_ENABLED` or `N8N_SCHEDULER_TRIGGER_NODE_MODE`, n8n logs a deprecation warning at startup. If the value matches the new default, remove the variable.
+如果你设置了 `N8N_SCHEDULER_ENABLED` 或 `N8N_SCHEDULER_TRIGGER_NODE_MODE`，n8n 会在启动时记录一条弃用警告。如果取值与新的默认值一致，请移除该变量。
 
-The **Skip Durable Scheduler** node setting and `N8N_ENV_FEAT_SKIP_DURABLE_SCHEDULER` are removed from n8n 2.45.0. Existing node settings no longer keep individual triggers in memory. Use `N8N_SCHEDULER_ENABLED=false` to switch the whole instance instead.
+**跳过持久化调度器**节点设置和 `N8N_ENV_FEAT_SKIP_DURABLE_SCHEDULER` 已在 n8n 2.45.0 中移除。现有节点设置不再能让单个触发器保留在内存中，请改用 `N8N_SCHEDULER_ENABLED=false` 切换整个实例。
 
-### Poll triggers and system tasks
+### 轮询触发器与系统任务
 
-Poll triggers (trigger nodes with a **Poll Times** parameter, such as Google Sheets Trigger or Airtable Trigger) stay on the in-memory scheduler unless you also opt them in with [`N8N_SCHEDULER_POLL_TRIGGERS_ENABLED`](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/scheduler/#enable-vars), available from n8n 2.33.0. Poll trigger support isn't 100% stable yet, so keep it off in production unless you're prepared to keep a close watch on your polling workflows. For how polls behave under the durable scheduler, and for the [durable poll cursors](#durable-poll-cursors) that n8n recommends turning on together with `N8N_SCHEDULER_POLL_TRIGGERS_ENABLED`, see [Poll triggers](#poll-triggers).
+轮询触发器（带 **Poll Times** 参数的触发器节点，例如 Google Sheets Trigger 或 Airtable Trigger）默认仍留在内存调度器上，除非你通过 [`N8N_SCHEDULER_POLL_TRIGGERS_ENABLED`](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/scheduler/#enable-vars)（自 n8n 2.33.0 起可用）将其纳入持久化调度器。轮询触发器的支持尚未 100% 稳定，因此除非你准备好密切监控轮询工作流，否则请在生产环境保持关闭。轮询在持久化调度器下的行为，以及 n8n 建议与 `N8N_SCHEDULER_POLL_TRIGGERS_ENABLED` 一起开启的[持久化轮询游标](#持久化轮询游标)，请参阅[轮询触发器](#轮询触发器)。
 
-n8n's internal maintenance jobs that support durable mode also run on the durable scheduler from n8n 2.51.0, and the rest keep their timer mode. In earlier versions, from n8n 2.45.0, they stay on in-process timers unless you set [`N8N_SCHEDULER_SYSTEM_TASKS_ENABLED`](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/scheduler/#enable-vars) to `true`. To opt out, set it to `false`. See [Run system tasks on the durable scheduler](/deploy/host-n8n/configure-n8n/system-tasks/#run-system-tasks-on-the-durable-scheduler).
+自 n8n 2.51.0 起，支持持久化模式的 n8n 内部维护任务也运行在持久化调度器上，其余任务保持各自的定时器模式。在更早的版本中（自 n8n 2.45.0 起），除非你将 [`N8N_SCHEDULER_SYSTEM_TASKS_ENABLED`](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/scheduler/#enable-vars) 设为 `true`，它们会留在进程内定时器上。要退出，设为 `false` 即可。参阅[在持久化调度器上运行系统任务](/deploy/host-n8n/configure-n8n/system-tasks/#run-system-tasks-on-the-durable-scheduler)。
 
-## How the durable scheduler works <a id="how-it-works"></a>
+## 持久化调度器的工作方式 <a id="how-it-works"></a>
 
-These terms make the environment variables easier to reason about:
+理解这些术语有助于理清各环境变量：
 
-* **Schedule**: a recurring rule, such as a Schedule Trigger node's "every 15 minutes" setting. The scheduler stores each schedule in the database.
-* **Run**: a single firing of a schedule at a specific time. The scheduler records upcoming runs ahead of time as individual rows.
+* **调度（schedule）**：一条循环规则，例如 Schedule Trigger 节点的"每 15 分钟"设置。调度器会把每条调度存入数据库。
+* **运行（run）**：一条调度在特定时刻的一次触发。调度器会提前把即将到来的运行记录为单独的行。
 
-The scheduler runs five stages, and each stage has its own [environment variables](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/scheduler/):
+调度器运行五个阶段，每个阶段都有各自的[环境变量](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/scheduler/)：
 
-1. **Materialization.** The scheduler scans your active schedules and records the runs coming up soon (within the *materialization window*). This commits runs to the database before they're due. If a run is already past its [misfire grace](#misfire-policy) when materialization catches it, the schedule's misfire policy handles it instead of the scheduler recording it as-is.
-2. **Execution.** The scheduler claims each recorded run up to one check interval before its time, so no other instance takes it, and starts the workflow at the scheduled instant.
-3. **Recovery.** If an instance claims a run but stops before finishing (for example after a crash), the *reaper* releases the run so another instance can pick it up.
-4. **Retention.** The scheduler keeps finished runs for a while as recent history, then deletes them to keep its tables small.
-5. **Owner reconciliation.** Every schedule has an owner, such as the workflow that created it. The scheduler periodically checks that each owner still exists and retires the schedules whose owner no longer exists. See the [owner reconciliation environment variables](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/scheduler/#owner-reconciliation).
+1. **物化（materialization）**。调度器扫描你的活跃调度，并记录即将到来的运行（在*物化窗口*内）。这会在运行到期前将其提交到数据库。如果物化捕获某个运行时它已超出 [misfire 宽限期](#misfire-policy)，则由该调度的 misfire 策略处理，而不是按原样记录。
+2. **执行（execution）**。调度器会提前最多一个检查间隔认领每条已记录的运行，确保其他实例无法夺取，并在计划时刻启动工作流。
+3. **恢复（recovery）**。如果实例认领了某个运行却在完成前停止（例如崩溃后），*清理器（reaper）*会释放该运行，让其他实例可以接手。
+4. **保留（retention）**。调度器会把已完成的运行作为近期历史保留一段时间，然后删除，以保持表体积可控。
+5. **所有者对账（owner reconciliation）**。每条调度都有所有者，例如创建它的工作流。调度器会定期检查每个所有者是否仍然存在，并退役所有者已不存在的调度。参阅[所有者对账环境变量](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/scheduler/#所有者对账)。
 
-Across multiple instances, every main runs all five stages. Claiming keeps this safe: because only one instance claims each run, running the loops everywhere shares the load rather than duplicating work.
+在多实例场景下，每个 main 都会运行全部五个阶段。认领机制保证了这一点是安全的：由于每个运行只由一个实例认领，到处运行这些循环是在分摊负载，而不是重复工作。
 
-## Misfire policy <a id="misfire-policy"></a>
+## Misfire 策略 <a id="misfire-policy"></a>
 
-A run counts as missed once it's later than its grace period. The grace period defaults to `N8N_SCHEDULER_MISFIRE_GRACE` (one minute by default); from n8n 2.36.0, a Schedule Trigger node added from that version on can set its own with the **Missed Execution Grace Period (Seconds)** node option. n8n raises a node's grace period to an instance-derived minimum (based on `N8N_SCHEDULER_EXECUTOR_INTERVAL` and `N8N_SCHEDULER_MATERIALIZATION_WINDOW`) when set below it, and caps it at 30 days.
+运行一旦晚于其宽限期就算作错过（misfire）。宽限期默认取 `N8N_SCHEDULER_MISFIRE_GRACE`（默认一分钟）；自 n8n 2.36.0 起，从该版本开始添加的 Schedule Trigger 节点可以通过 **Missed Execution Grace Period (Seconds)** 节点选项设置自己的宽限期。当设置值低于实例推导出的最小值（基于 `N8N_SCHEDULER_EXECUTOR_INTERVAL` 和 `N8N_SCHEDULER_MATERIALIZATION_WINDOW`）时，n8n 会将其提升到该最小值，并限制其上限为 30 天。
 
-What happens to a missed run, and to any backlog behind it, depends on the trigger's misfire policy:
+错过的运行以及其后积压的运行如何处理，取决于触发器的 misfire 策略：
 
-* **Don't Run Missed Executions** (default). n8n discards the backlog of missed runs entirely, and the schedule resumes from its next run. This matches the in-memory scheduler, which never runs a missed occurrence late.
-* **Run the Most Recent Missed Execution.** The backlog collapses into a single catch-up run for the node, at the most recent missed time across all its trigger rules, then the schedule resumes.
-* **Run the Most Recent Missed Execution Per Rule.** Like the previous policy, but each trigger rule catches up on its own, so a node with several trigger rules can fire one catch-up run per rule.
+* **不运行错过的执行**（默认）。n8n 完全丢弃错过的运行积压，调度从它的下一次运行继续。这与内存调度器一致，后者从不会延迟补跑错过的触发。
+* **运行最近一次错过的执行**。积压会合并为该节点的一次补跑，时间取其所有触发规则中最晚的错过时刻，然后调度继续。
+* **按规则运行最近一次错过的执行**。与上一策略类似，但每条触发规则各自补跑，因此拥有多条触发规则的节点可以每条规则补跑一次。
 
-From n8n 2.36.0, a Schedule Trigger node added from that version on chooses the policy with the **If Execution Is Missed** node option; see the [Schedule Trigger node documentation](/integrations/builtin/core-nodes/n8n-nodes-base-scheduletrigger/#node-options). Trigger nodes that poll (such as Google Sheets Trigger or Airtable Trigger) always skip missed runs, and polling resumes from the next scheduled run.
+自 n8n 2.36.0 起，从该版本开始添加的 Schedule Trigger 节点可以用 **If Execution Is Missed** 节点选项选择策略；参见 [Schedule Trigger 节点文档](/integrations/builtin/core-nodes/n8n-nodes-base-scheduletrigger/#node-options)。轮询类触发节点（例如 Google Sheets Trigger 或 Airtable Trigger）总是跳过错过的运行，轮询从下一次计划运行继续。
 
-Whatever the policy, the schedule's clock advances past the backlog: no policy replays it run by run. A one-off schedule has no next occurrence to resume from, so a catch-up policy still runs it late, while skipping discards it for good.
-
-:::note
-To pick a grace period, start from the floor: keep `N8N_SCHEDULER_MISFIRE_GRACE` above `N8N_SCHEDULER_EXECUTOR_INTERVAL` and at least `N8N_SCHEDULER_MATERIALIZATION_WINDOW` (n8n warns at startup if it isn't). Above that floor, set it to the longest delay a run should tolerate before it counts as missed, such as the time a restart or a leadership change takes on your instance. With the defaults, that's 60 seconds or more.
-:::
-
-## Schedule Trigger timing (deviations) <a id="trigger-node-mode"></a>
-
-Under the durable scheduler, most Schedule Trigger schedules fire the same way they did in memory. The instance-wide changes above still apply: missed runs follow a misfire policy, and one instance claims each run. On top of that, two cadences fire differently from the in-memory scheduler in specific cases:
-
-* **"Every N seconds" and "every N minutes".** `N8N_SCHEDULER_TRIGGER_NODE_MODE` controls how these fire. It's the only cadence the setting affects.
-* **"Every N hours", "days", "weeks", or "months".** These fire as before in everyday use, under either mode. The durable scheduler handles a few rare calendar edge cases more correctly than the in-memory scheduler: leap years, the 53rd week of a year, and daylight-saving transitions, where the in-memory scheduler could be off by one period.
-
-`N8N_SCHEDULER_TRIGGER_NODE_MODE` has two values:
-
-* `new` (default from n8n 2.45.0): runs fire a fixed number of seconds apart, counted from the moment you published the workflow instead of from clock boundaries. For example, publishing at 7 seconds past the minute places "every 30 seconds" runs at :37, then :07 of the next minute, and so on. The gap stays at the interval you set, including across minute boundaries, so "every 7 seconds" never drifts.
-* `legacy` (default before n8n 2.45.0): runs fire on clock boundaries, the same as the in-memory scheduler. "Every 30 seconds" fires at :00 and :30 of each minute. The pattern restarts at the top of every minute, so an interval that doesn't divide evenly into 60 leaves an uneven gap at the minute boundary. "Every 7 seconds" fires at :00, :07, :14, and so on up to :56, then jumps back to :00, a 4-second gap instead of 7.
-
-To keep clock-aligned timing, set `N8N_SCHEDULER_TRIGGER_NODE_MODE=legacy`. This keeps the durable scheduler on. n8n 2.45.0 deprecates the `legacy` mode and this variable. A future version will remove them. If you already set the variable to `new`, you can remove it.
+无论采用哪种策略，调度的时钟都会越过积压继续前进：没有任何策略会逐个重放积压。一次性调度没有下一次触发可供继续，因此补跑策略仍会延迟运行它，而跳过策略则会将其永久丢弃。
 
 :::note
-`N8N_SCHEDULER_TRIGGER_NODE_MODE` only affects "every N seconds" and "every N minutes" schedules. Every other cadence, including raw cron expressions, fires the same way under either value.
+选择宽限期时，先从下限入手：`N8N_SCHEDULER_MISFIRE_GRACE` 应高于 `N8N_SCHEDULER_EXECUTOR_INTERVAL`，且至少为 `N8N_SCHEDULER_MATERIALIZATION_WINDOW`（不满足时 n8n 会在启动时发出警告）。在下限之上，把它设置为运行在被判为错过之前可容忍的最长延迟，例如你的实例上重启或 leader 更替所需的时间。按默认值，这是 60 秒或更多。
 :::
 
-## Poll triggers
+## Schedule Trigger 计时（偏差） <a id="trigger-node-mode"></a>
 
-When [`N8N_SCHEDULER_POLL_TRIGGERS_ENABLED`](#turn-on) is on, each of a poll trigger's poll times runs as its own durable schedule: polls survive restarts and spread across instances like any other run. Three behaviors are specific to poll triggers:
+在持久化调度器下，大多数 Schedule Trigger 调度的触发方式与内存中相同。上述实例级变化仍然适用：错过的运行遵循 misfire 策略，每个运行只由一个实例认领。在此基础上，有两种节奏在特定情况下与内存调度器不同：
 
-* **Missed polls are always skipped.** A poll fetches everything new since it last ran, so a catch-up poll would repeat the same fetch. See [Misfire policy](#misfire-policy).
-* **A poll can occasionally run twice.** The scheduler guarantees each dispatched poll runs at least once, not that it runs only once. A poll can repeat, for example when an instance stalls and another takes over. Turn on [durable poll cursors](#durable-poll-cursors) so a repeated poll can't drop or duplicate items.
-* **A poll that runs too long is abandoned.** From n8n 2.37.0, a poll that runs longer than [`N8N_SCHEDULER_POLL_TIMEOUT`](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/scheduler/#poll-triggers) (45 seconds by default) is abandoned. n8n stops waiting for it and records nothing: the cursor stays put, so the next poll covers the same ground and no data goes missing. This guards against a poll stuck on a service that never answers. A poll that keeps timing out counts as failing. n8n re-polls it at a widening interval instead of hammering a service that can't keep up. Keep the timeout below `N8N_SCHEDULER_LEASE_DURATION`, so an abandoned poll can't still be running when another instance takes its run over. n8n warns at startup when the timeout reaches the lease duration.
+* **"每 N 秒"和"每 N 分钟"**。`N8N_SCHEDULER_TRIGGER_NODE_MODE` 控制这些调度的触发方式。这是该设置唯一影响的节奏。
+* **"每 N 小时""天""周"或"月"**。这两种模式下，它们在日常使用中的触发方式与之前相同。持久化调度器能比内存调度器更正确地处理几个罕见的日历边界情况：闰年、一年的第 53 周，以及夏令时切换——在这些情况下内存调度器可能会偏移一个周期。
 
-### Durable poll cursors
+`N8N_SCHEDULER_TRIGGER_NODE_MODE` 有两个取值：
 
-Each poll trigger node keeps a cursor: its record of how far it has already read, so each poll only fetches what's new. By default, n8n stores the cursor in the workflow's static data and saves it separately from the execution the poll produced. If the instance crashes between the two saves, or two instances poll the same node at once, the cursor and the execution fall out of step, and the workflow either skips items or processes them twice.
+* `new`（自 n8n 2.45.0 起为默认值）：运行之间间隔固定的秒数，从你发布工作流的时刻起算，而不是按时钟边界。例如，在每分钟第 7 秒发布，"每 30 秒"的运行会落在 :37、下一分钟的 :07，以此类推。间隔始终保持为你设置的值，包括跨分钟边界，因此"每 7 秒"不会漂移。
+* `legacy`（n8n 2.45.0 之前的默认值）：运行按时钟边界触发，与内存调度器相同。"每 30 秒"在每分钟的 :00 和 :30 触发。该模式在每分钟开头重新开始，因此不能整除 60 的间隔会在分钟边界处留下不均匀的间隙。"每 7 秒"在 :00、:07、:14 一直到 :56 触发，然后跳回 :00，形成 4 秒而不是 7 秒的间隙。
 
-From n8n 2.36.0, set `N8N_POLLER_DURABLE_CURSORS_ENABLED` to `true` to prevent this. n8n then keeps each node's cursor in its own database table and saves it together with the execution, so a poll round either fully happened or didn't happen at all. n8n recommends turning it on whenever poll triggers run on the durable scheduler.
+要保持与时钟对齐的计时，请设置 `N8N_SCHEDULER_TRIGGER_NODE_MODE=legacy`。这会保持持久化调度器开启。n8n 2.45.0 弃用了 `legacy` 模式和此变量，未来版本将移除它们。如果你已把该变量设为 `new`，可以直接移除。
 
-From n8n 2.37.0, the setting only takes effect when `N8N_SCHEDULER_ENABLED`, `N8N_SCHEDULER_POLL_TRIGGERS_ENABLED`, and `N8N_USE_WORKFLOW_PUBLICATION_SERVICE` are all on. If any of them is off, n8n logs a warning at startup and cursors stay in workflow static data.
+:::note
+`N8N_SCHEDULER_TRIGGER_NODE_MODE` 只影响"每 N 秒"和"每 N 分钟"调度。其他所有节奏（包括原生 cron 表达式）在两种取值下的触发方式都相同。
+:::
 
-What to expect when you turn it on:
+## 轮询触发器
 
-* **The switch is safe.** The node's next poll carries its current cursor over to the new table, so nothing is fetched twice or skipped.
-* **n8n checks your workflows first (n8n 2.36 only).** At startup, n8n scans every active workflow's published version for duplicate or missing trigger node ids. If it finds any, or can't scan a workflow, it turns off durable poll cursors, keeps poll triggers on the in-memory scheduler for the whole instance, and logs an error naming the affected workflows and how to fix them.
-* **Turning it back off doesn't undo it.** Cursors stay in their table; they just stop saving together with the execution.
-* **You can watch cursor saves.** Turn on the [poll trigger metrics](#poll-trigger-metrics) with `N8N_METRICS_INCLUDE_POLL_TRIGGER_METRICS`.
+开启 [`N8N_SCHEDULER_POLL_TRIGGERS_ENABLED`](#turn-on) 后，轮询触发器的每个轮询时刻都会作为一条独立的持久化调度运行：轮询与任何其他运行一样能在重启后存活，并分摊到各实例。轮询触发器有三个特有行为：
+
+* **错过的轮询总是被跳过**。轮询会获取自上次运行以来的所有新数据，补跑轮询只会重复同样的获取。参阅[Misfire 策略](#misfire-policy)。
+* **轮询偶尔可能运行两次**。调度器保证每个派发的轮询至少运行一次，但不保证只运行一次。轮询可能重复，例如某实例停滞而由另一实例接管时。请开启[持久化轮询游标](#持久化轮询游标)，让重复的轮询不会丢失或重复处理条目。
+* **运行过久的轮询会被放弃**。自 n8n 2.37.0 起，运行时间超过 [`N8N_SCHEDULER_POLL_TIMEOUT`](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/scheduler/#轮询触发器)（默认 45 秒）的轮询会被放弃。n8n 不再等待它，也不记录任何内容：游标保持原位，下一次轮询会覆盖同样的范围，因此不会丢失数据。这可以防止轮询卡在一个永不响应的服务上。持续超时的轮询会被视为失败，n8n 会以逐渐拉大的间隔重新轮询，而不是不断冲击一个跟不上节奏的服务。请将超时保持在 `N8N_SCHEDULER_LEASE_DURATION` 以下，这样被放弃的轮询就不可能在其他实例接管其运行时仍在运行。超时达到租约时长时，n8n 会在启动时发出警告。
+
+### 持久化轮询游标
+
+每个轮询触发器节点都维护一个游标：记录它已经读取到哪里，使每次轮询只获取新数据。默认情况下，n8n 把游标存储在工作流的静态数据中，并与轮询产生的执行分开保存。如果实例在两次保存之间崩溃，或者两个实例同时轮询同一个节点，游标和执行就会失去同步，工作流要么跳过条目，要么重复处理。
+
+自 n8n 2.36.0 起，将 `N8N_POLLER_DURABLE_CURSORS_ENABLED` 设为 `true` 可以避免这种情况。此时 n8n 会把每个节点的游标保存在各自的数据库表中，并与执行一起保存，因此一轮轮询要么完整发生，要么根本没有发生。只要轮询触发器运行在持久化调度器上，n8n 就建议开启它。
+
+自 n8n 2.37.0 起，该设置只有在 `N8N_SCHEDULER_ENABLED`、`N8N_SCHEDULER_POLL_TRIGGERS_ENABLED` 和 `N8N_USE_WORKFLOW_PUBLICATION_SERVICE` 全部开启时才生效。任何一项关闭时，n8n 会在启动时记录警告，游标仍保留在工作流静态数据中。
+
+开启后可以预期：
+
+* **切换是安全的**。节点下一次轮询会把它当前的游标迁移到新表中，不会重复获取或跳过任何数据。
+* **n8n 会先检查你的工作流（仅 n8n 2.36）**。启动时，n8n 会扫描每个活跃工作流的已发布版本，查找重复或缺失的触发器节点 ID。如果发现问题，或无法扫描某个工作流，n8n 会关闭持久化轮询游标，让整个实例的轮询触发器留在内存调度器上，并记录一条错误，指出受影响的工作流及修复方法。
+* **重新关闭不会回退**。游标仍留在各自的表中，只是不再与执行一起保存。
+* **可以观察游标保存**。通过 `N8N_METRICS_INCLUDE_POLL_TRIGGER_METRICS` 开启[轮询触发器指标](#轮询触发器指标)。
 
 :::caution
-Turn on `N8N_POLLER_DURABLE_CURSORS_ENABLED` together with `N8N_SCHEDULER_POLL_TRIGGERS_ENABLED`. Running poll triggers on the durable scheduler while cursors still live in workflow static data risks dropped or duplicated items.
+请将 `N8N_POLLER_DURABLE_CURSORS_ENABLED` 与 `N8N_SCHEDULER_POLL_TRIGGERS_ENABLED` 一起开启。在游标仍存于工作流静态数据的情况下让轮询触发器运行在持久化调度器上，会有条目丢失或重复的风险。
 :::
 
-## Observability
+## 可观测性
 
-The durable scheduler exposes Prometheus metrics on the `/metrics` endpoint, so you can tell whether runs start on time, whether they succeed, and whether the queue is draining. Turn them on with two environment variables:
+持久化调度器在 `/metrics` 端点上暴露 Prometheus 指标，让你能判断运行是否按时启动、是否成功，以及队列是否在消化。用两个环境变量开启：
 
 ```bash
 export N8N_METRICS=true
 export N8N_METRICS_INCLUDE_SCHEDULER_METRICS=true
 ```
 
-Only main instances emit scheduler metrics. To set up the endpoint itself, see [Enable Prometheus metrics](/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/enable-prometheus-metrics/). To chart the metrics, see [Visualize metrics with Grafana](/deploy/host-n8n/keep-n8n-running/visualize-metrics-with-grafana/); n8n publishes a [ready-made durable scheduler dashboard](https://github.com/n8n-io/n8n-observability/tree/main/dashboards/grafana/n8n-scheduler) with a suggested action for each panel.
+只有 main 实例会发出调度器指标。端点本身的搭建请参阅[启用 Prometheus 指标](/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/enable-prometheus-metrics/)。指标的图表化请参阅[用 Grafana 可视化指标](/deploy/host-n8n/keep-n8n-running/visualize-metrics-with-grafana/)；n8n 发布了一个[现成的持久化调度器仪表盘](https://github.com/n8n-io/n8n-observability/tree/main/dashboards/grafana/n8n-scheduler)，每个面板都附带建议操作。
 
-n8n's own maintenance tasks have their own metric set, behind `N8N_METRICS_INCLUDE_SYSTEM_TASK_METRICS`. It covers them whether they run on the durable scheduler or on an in-memory timer. See [System tasks](/deploy/host-n8n/configure-n8n/system-tasks/).
+n8n 自身的维护任务有独立的指标集，由 `N8N_METRICS_INCLUDE_SYSTEM_TASK_METRICS` 控制。无论它们运行在持久化调度器还是内存定时器上，都会被覆盖。参阅[系统任务](/deploy/host-n8n/configure-n8n/system-tasks/)。
 
-Two words in the metric names need translating. A *task* is a run the scheduler recorded in the database. An *occurrence* is a run it computed from a schedule, which becomes a task once materialization records it. Most series carry a `task_type` label, either `workflow:schedule-trigger` or `workflow:poll-trigger`, so you can tell Schedule Trigger nodes and poll triggers apart.
+指标名中有两个词需要解释一下。*task* 是调度器记录在数据库中的运行；*occurrence* 是调度器从某条调度计算出来的运行，一旦被物化记录就成为 task。大多数序列都带一个 `task_type` 标签，取值为 `workflow:schedule-trigger` 或 `workflow:poll-trigger`，便于区分 Schedule Trigger 节点和轮询触发器。
 
-### Queue health
+### 队列健康
 
-These four gauges are a snapshot of the queue, read fresh on each scrape. They describe the whole cluster, so every main reports the same values: aggregate them with `max` or `avg`, never `sum`.
+这四个仪表（gauge）是队列的快照，每次抓取都会重新读取。它们描述的是整个集群，因此每个 main 报告的值相同：聚合时用 `max` 或 `avg`，绝不要用 `sum`。
 
-| Metric                                     | What it tells you                                                                                                                                                |
+| 指标                                       | 含义                                                                                                                                                             |
 | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `n8n_scheduler_tasks_pending`              | How many recorded runs are waiting. This tracks how many schedules you have, so watch the trend rather than the number.                                          |
-| `n8n_scheduler_tasks_due`                  | How many recorded runs are already past their time and still haven't started. Should sit near zero.                                                              |
-| `n8n_scheduler_tasks_running`              | How many runs instances across the cluster have claimed and are running right now.                                                                               |
-| `n8n_scheduler_oldest_pending_age_seconds` | How far behind the oldest due run is. The clearest backlog signal: `0` means nothing is due and waiting, and a climbing value means the scheduler can't keep up. |
+| `n8n_scheduler_tasks_pending`              | 有多少已记录的运行在等待。它反映的是你有多少条调度，因此要看趋势而不是绝对数值。                                                                                      |
+| `n8n_scheduler_tasks_due`                  | 有多少已记录的运行已过时刻但尚未开始。应接近零。                                                                                                                  |
+| `n8n_scheduler_tasks_running`              | 当前集群各实例已认领并正在运行的运行数量。                                                                                                                        |
+| `n8n_scheduler_oldest_pending_age_seconds` | 最早到期的运行落后了多少。这是最清晰的积压信号：`0` 表示没有到期等待的运行，数值攀升表示调度器跟不上了。                                                          |
 
-Each scrape queries the database once for all four gauges. `N8N_METRICS_SCHEDULER_INTERVAL` (20 seconds by default) caches that query, so a tight scrape interval doesn't hammer the tables the scheduler reads.
+每次抓取只对数据库查询一次以获取这四个仪表。`N8N_METRICS_SCHEDULER_INTERVAL`（默认 20 秒）会缓存该查询，因此过密的抓取间隔也不会反复冲击调度器读取的表。
 
-### Run throughput and failures
+### 运行吞吐量与失败
 
-Counters and the histogram record each main's own work, so sum them across your mains for cluster totals.
+计数器和直方图记录的是每个 main 自身的工作，要求集群总量时请在各 main 之间求和。
 
-| Metric                                    | Type      | What it tells you                                                                                                                                                                                                                                                                                       |
+| 指标                                      | 类型      | 说明                                                                                                                                                                                                                                                                                                    |
 | ----------------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `n8n_scheduler_tasks_dispatched_total`    | Counter   | How many runs the scheduler handed to a handler to start. Your scheduling throughput.                                                                                                                                                                                                                   |
-| `n8n_scheduler_tasks_completed_total`     | Counter   | How many runs reached a final outcome, split by a `result` label of `success` or `failure`. A rising failure share points at the workflow or the database, not at the scheduler.                                                                                                                        |
-| `n8n_scheduler_task_retries_total`        | Counter   | How many failed runs the scheduler queued for another attempt.                                                                                                                                                                                                                                          |
-| `n8n_scheduler_tasks_reclaimed_total`     | Counter   | How many runs the reaper took back from an instance that claimed one and stopped. A rising count means instances are crashing or losing their claim mid-run.                                                                                                                                            |
-| `n8n_scheduler_tasks_lease_lost_total`    | Counter   | How many runs finished after another instance had already reclaimed their claim, so the same run may have executed twice. Split by `task_type`. For poll triggers this is the cross-instance overlap signal, and [durable poll cursors](#durable-poll-cursors) keep the cursor correct when it happens. |
-| `n8n_scheduler_tasks_dead_lettered_total` | Counter   | How many runs n8n gave up on after `N8N_SCHEDULER_MAX_ATTEMPTS` attempts. Every one is a run that never happened, so treat any increase as an alert.                                                                                                                                                    |
-| `n8n_scheduler_dispatch_lag_seconds`      | Histogram | How long each run waited between falling due and starting. Watch the high percentiles: a p99 pulling away from the p50 means a subset of runs stalls rather than the whole queue slowing down.                                                                                                          |
+| `n8n_scheduler_tasks_dispatched_total`    | Counter   | 调度器交给处理器启动的运行数量，即你的调度吞吐量。                                                                                                                                                                                                                                                      |
+| `n8n_scheduler_tasks_completed_total`     | Counter   | 达到最终结果的运行数量，按 `result` 标签分为 `success` 或 `failure`。失败占比上升指向工作流或数据库的问题，而不是调度器。                                                                                                                                                                               |
+| `n8n_scheduler_task_retries_total`        | Counter   | 调度器排入队列等待再次尝试的失败运行数量。                                                                                                                                                                                                                                                              |
+| `n8n_scheduler_tasks_reclaimed_total`     | Counter   | 清理器从已认领但中途停止的实例那里收回的运行数量。数值上升意味着实例正在崩溃或在运行中途丢失认领。                                                                                                                                                                                                       |
+| `n8n_scheduler_tasks_lease_lost_total`    | Counter   | 在另一个实例已收回其认领之后才完成的运行数量，因此同一运行可能已执行两次。按 `task_type` 拆分。对轮询触发器而言，这是跨实例重叠的信号；发生时[持久化轮询游标](#持久化轮询游标)能保持游标正确。                                                                                                          |
+| `n8n_scheduler_tasks_dead_lettered_total` | Counter   | n8n 在 `N8N_SCHEDULER_MAX_ATTEMPTS` 次尝试后放弃的运行数量。每一个都是从未发生的运行，因此任何增长都应视为警报。                                                                                                                                                                                        |
+| `n8n_scheduler_dispatch_lag_seconds`      | Histogram | 每个运行从到期到启动之间等待了多久。关注高百分位：p99 与 p50 拉开差距，说明是一部分运行停滞了，而不是整个队列变慢。                                                                                                                                                                                     |
 
-### Background passes
+### 后台过程
 
-These counters cover the [five stages](#how-it-works) that keep the queue moving. They're most useful when a stage stops doing its job.
+这些计数器覆盖让队列持续运转的[五个阶段](#how-it-works)。当某个阶段停止工作时它们最有用。
 
-| Metric                                         | Type    | What it tells you                                                                                                                                                                                                                  |
+| 指标                                           | 类型    | 说明                                                                                                                                                                                                                               |
 | ---------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `n8n_scheduler_occurrences_materialized_total` | Counter | How many upcoming runs the scheduler wrote to the database. Flat at zero while you have published schedules means materialization stopped.                                                                                         |
-| `n8n_scheduler_jobs_deferred_total`            | Counter | How many schedules materialization couldn't plan and will retry, such as one with an expression it can't read.                                                                                                                     |
-| `n8n_scheduler_occurrences_misfired_total`     | Counter | How many due runs a [misfire policy](#misfire-policy) discarded instead of recording, split by `task_type` and by the `policy` that discarded them. Expect a spike after downtime; steady growth means runs routinely arrive late. |
-| `n8n_scheduler_occurrences_retired_total`      | Counter | How many recorded runs the scheduler dropped because a catch-up run superseded them.                                                                                                                                               |
-| `n8n_scheduler_occurrences_missed_total`       | Counter | How many recorded runs went past their deadline unclaimed and the reaper marked missed.                                                                                                                                            |
-| `n8n_scheduler_tasks_pruned_total`             | Counter | How many finished runs retention deleted. If it never rises, the scheduler tables keep growing.                                                                                                                                    |
-| `n8n_scheduler_jobs_quarantined_total`         | Counter | How many schedules owner reconciliation stopped because their owner no longer exists. Available from n8n 2.39.0.                                                                                                                   |
-| `n8n_scheduler_orphaned_jobs_deleted_total`    | Counter | How many stopped schedules owner reconciliation deleted after their owner stayed missing past the quarantine grace. Available from n8n 2.39.0.                                                                                     |
-| `n8n_scheduler_jobs_revived_total`             | Counter | How many stopped schedules owner reconciliation resumed because their owner turned out to exist after all. Available from n8n 2.39.0.                                                                                              |
+| `n8n_scheduler_occurrences_materialized_total` | Counter | 调度器写入数据库的即将到来的运行数量。在有已发布调度的情况下一直停在 0，说明物化已停止。                                                                                                                                           |
+| `n8n_scheduler_jobs_deferred_total`            | Counter | 物化无法规划并将重试的调度数量，例如包含无法读取的表达式的调度。                                                                                                                                                                   |
+| `n8n_scheduler_occurrences_misfired_total`     | Counter | 被 [Misfire 策略](#misfire-policy)丢弃而没有记录的到期运行数量，按 `task_type` 和丢弃它们的 `policy` 拆分。停机后会出现尖峰；持续增长则说明运行经常迟到。                                                                          |
+| `n8n_scheduler_occurrences_retired_total`      | Counter | 调度器因被补跑运行取代而丢弃的已记录运行数量。                                                                                                                                                                                     |
+| `n8n_scheduler_occurrences_missed_total`       | Counter | 超过截止时刻仍无人认领、被清理器标记为错过的已记录运行数量。                                                                                                                                                                       |
+| `n8n_scheduler_tasks_pruned_total`             | Counter | 保留策略删除的已完成运行数量。如果一直不增长，调度器表会持续膨胀。                                                                                                                                                                 |
+| `n8n_scheduler_jobs_quarantined_total`         | Counter | 因所有者已不存在而被所有者对账停止的调度数量。自 n8n 2.39.0 起可用。                                                                                                                                                               |
+| `n8n_scheduler_orphaned_jobs_deleted_total`    | Counter | 所有者持续缺失并超过隔离宽限期后，被所有者对账删除的已停止调度数量。自 n8n 2.39.0 起可用。                                                                                                                                         |
+| `n8n_scheduler_jobs_revived_total`             | Counter | 因所有者最终确实存在而被所有者对账恢复的已停止调度数量。自 n8n 2.39.0 起可用。                                                                                                                                                     |
 
-### Poll trigger metrics
+### 轮询触发器指标
 
-Poll triggers have their own metric set behind a separate switch, `N8N_METRICS_INCLUDE_POLL_TRIGGER_METRICS`, independent of the scheduler metrics above:
+轮询触发器有自己的指标集，由独立开关 `N8N_METRICS_INCLUDE_POLL_TRIGGER_METRICS` 控制，与上面的调度器指标相互独立：
 
 ```bash
 export N8N_METRICS=true
 export N8N_METRICS_INCLUDE_POLL_TRIGGER_METRICS=true
 ```
 
-Only main instances emit them. They come from the poll engine itself, not the scheduler, so they work even when the durable scheduler doesn't dispatch your polls. Like the scheduler counters, they record each main's own polls: sum across mains for cluster totals. n8n publishes a [ready-made poll triggers dashboard](https://github.com/n8n-io/n8n-observability/tree/main/dashboards/grafana/n8n-poll-triggers) for them.
+只有 main 实例会发出这些指标。它们来自轮询引擎本身而非调度器，因此即使持久化调度器没有派发你的轮询也能工作。与调度器计数器一样，它们记录每个 main 自身的轮询：求集群总量时请在各 main 之间求和。n8n 为它们发布了一个[现成的轮询触发器仪表盘](https://github.com/n8n-io/n8n-observability/tree/main/dashboards/grafana/n8n-poll-triggers)。
 
-| Metric                                            | Type      | What it tells you                                                                                                                                                                                                                                                                                                                                                                                          |
+| 指标                                              | 类型      | 说明                                                                                                                                                                                                                                                                                                                                                                                                       |
 | ------------------------------------------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `n8n_poll_trigger_duration_seconds`               | Histogram | How long each poll takes, split by `node_type` and `status`. A poll that grows slower over time is drifting toward its own interval. Once the duration crosses that interval, polls start overlapping.                                                                                                                                                                                                     |
-| `n8n_poll_trigger_errors_total`                   | Counter   | How many polls threw, split by `node_type` and a `kind` label of `auth`, `rate_limited`, or `thrown`. `auth` points at a broken credential, `rate_limited` at polling faster than the service allows.                                                                                                                                                                                                      |
-| `n8n_poll_trigger_overlapping_ticks_total`        | Counter   | How many polls started while the previous poll for the same node was still running in the same process. Overlap across instances shows up in `n8n_scheduler_tasks_lease_lost_total` instead.                                                                                                                                                                                                               |
-| `n8n_poll_trigger_timeouts_total`                 | Counter   | How many polls the durable scheduler abandoned because they ran longer than `N8N_SCHEDULER_POLL_TIMEOUT`, split by `node_type`. An abandoned poll records nothing, and the next poll covers the same window. Steady growth means a polled service answers slower than the timeout. Only the durable scheduler abandons polls, so this stays at zero on the in-memory scheduler. Available from n8n 2.37.0. |
-| `n8n_poll_trigger_cursor_commits_total`           | Counter   | How many cursor saves settled, split by `operation` (`with_execution` or `cursor_only`) and `result`. A `result` of `fence_rejected` means a stale poll lost its claim and wasn't allowed to advance the cursor, which is the protection doing its job. A `result` of `failure` means the save itself failed.                                                                                              |
-| `n8n_poll_trigger_cursor_commit_duration_seconds` | Histogram | How long each cursor save takes, with the same `operation` and `result` labels.                                                                                                                                                                                                                                                                                                                            |
+| `n8n_poll_trigger_duration_seconds`               | Histogram | 每次轮询耗时，按 `node_type` 和 `status` 拆分。耗时随时间变长的轮询正在逼近自己的间隔。一旦耗时越过该间隔，轮询就开始重叠。                                                                                                                                                                                                                |
+| `n8n_poll_trigger_errors_total`                   | Counter   | 抛出错误的轮询数量，按 `node_type` 和 `kind` 标签（`auth`、`rate_limited` 或 `thrown`）拆分。`auth` 指向失效的凭据，`rate_limited` 指向轮询频率超过服务允许的上限。                                                                                                                                                                        |
+| `n8n_poll_trigger_overlapping_ticks_total`        | Counter   | 在同一进程中上一个轮询尚未结束时就开始的轮询数量。跨实例的重叠则体现在 `n8n_scheduler_tasks_lease_lost_total` 中。                                                                                                                                                                                                                          |
+| `n8n_poll_trigger_timeouts_total`                 | Counter   | 持久化调度器因运行时间超过 `N8N_SCHEDULER_POLL_TIMEOUT` 而放弃的轮询数量，按 `node_type` 拆分。被放弃的轮询不记录任何内容，下一次轮询会覆盖同样的窗口。持续增长说明被轮询的服务响应慢于超时。只有持久化调度器会放弃轮询，因此在内存调度器上该值始终为 0。自 n8n 2.37.0 起可用。 |
+| `n8n_poll_trigger_cursor_commits_total`           | Counter   | 已完成的游标保存次数，按 `operation`（`with_execution` 或 `cursor_only`）和 `result` 拆分。`result` 为 `fence_rejected` 表示一个过期的轮询失去了认领、未被允许推进游标，这正是保护机制在起作用；`result` 为 `failure` 表示保存本身失败。                                                                                                     |
+| `n8n_poll_trigger_cursor_commit_duration_seconds` | Histogram | 每次游标保存耗时，带有相同的 `operation` 和 `result` 标签。                                                                                                                                                                                                                                                                                                                                                |
 
-The two cursor metrics track the dedicated cursor table. A node starts reporting them with its first poll after you turn on [durable poll cursors](#durable-poll-cursors). It keeps reporting them after you turn the setting off, because its cursor stays in the table.
+这两个游标指标跟踪专用游标表。开启[持久化轮询游标](#持久化轮询游标)后，节点会从它的第一次轮询起开始报告这些指标。关闭该设置后它们仍会继续报告，因为节点的游标仍留在表中。
 
-All names above assume the default `n8n_` metrics prefix. If you set `N8N_METRICS_PREFIX`, substitute your own.
+以上所有名称均假设使用默认的 `n8n_` 指标前缀。如果你设置了 `N8N_METRICS_PREFIX`，请替换为你自己的前缀。
 
-## Related resources
+## 相关资源
 
-* [Configure n8n](/deploy/host-n8n/configure-n8n/)
+* [配置 n8n](/deploy/host-n8n/configure-n8n/)
 

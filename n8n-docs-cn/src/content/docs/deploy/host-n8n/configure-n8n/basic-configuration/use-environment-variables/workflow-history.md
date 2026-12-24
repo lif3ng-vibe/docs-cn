@@ -1,16 +1,16 @@
 ---
-title: "Workflow history"
-description: "Environment variables to configure workflow history in n8n."
+title: "工作流历史"
+description: "用于配置 n8n 中工作流历史的环境变量。"
 ---
 
 
-Environment variables to configure workflow history in n8n.
+用于配置 n8n 中工作流历史的环境变量。
 
-| Variable                          | Type   | Default | Description                                                                                                                              |
+| 变量                              | 类型   | 默认值 | 说明                                                                                                                                     |
 | --------------------------------- | ------ | ------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `N8N_WORKFLOW_HISTORY_PRUNE_TIME` | Number | `-1`    | How long to keep workflow history versions before automatically deleting them (in hours). Set to `-1` to keep all versions indefinitely. |
+| `N8N_WORKFLOW_HISTORY_PRUNE_TIME` | Number | `-1`    | 工作流历史版本在自动删除前的保留时长（小时）。设为 `-1` 可无限期保留所有版本。                                                            |
 
-## Related resources
+## 相关资源
 
-* [Environment variables](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/)
+* [环境变量](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/)
 

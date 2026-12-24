@@ -1,22 +1,21 @@
 ---
-title: "Set the timezone"
-description: "Change the default timezone for your self-hosted n8n instance."
+title: "设置时区"
+description: "更改自托管 n8n 实例的默认时区。"
 ---
 
 
-Change the default timezone for your self-hosted n8n instance.
+更改自托管 n8n 实例的默认时区。
 
-The default timezone is America/New\_York. For instance, the Schedule node uses it to know at what time the workflow should start. To set a different default timezone, set `GENERIC_TIMEZONE` to the appropriate value. For example, if you want to set the timezone to Berlin (Germany):
+默认时区为 America/New\_York。例如，Schedule 节点会依据它判断工作流应该在什么时间启动。要设置不同的默认时区，把 `GENERIC_TIMEZONE` 设为相应的值。例如，想把时区设为柏林（德国）：
 
 ```bash
 export GENERIC_TIMEZONE=Europe/Berlin
 ```
 
-Refer to [the list of timezone names](https://momentjs.com/timezone/) to find your timezone.
+时区名称的完整列表请参阅[时区名称列表](https://momentjs.com/timezone/)，找到你所在的时区。
 
-Refer to [Environment variables reference](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/timezone-and-localization/) for more information on this variable.
+关于该变量的更多信息，请参阅[环境变量参考](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/timezone-and-localization/)。
 
-## Related resources
+## 相关资源
 
-* [Configuration examples](/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/)
-
+* [配置示例](/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/)

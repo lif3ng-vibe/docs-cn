@@ -10,8 +10,8 @@
 | 批次 | 范围 | 页数 | 状态 | commit |
 |---|---|---|---|---|
 | B0 | 工程搭建 + 全量导入（EN 基线入库）+ 基线构建 | 1471 | ✅ | 50a63785 |
-| B1 | 入门+杂项（index/choose-how-to-use/build-first-*/learning-paths/glossary/enterprise-hub/privacy/community-license） | 13 | ✅ | （本提交） |
-| B2 | Deploy① cloud+hosting 安装 | ~50 | ⬜ | |
+| B1 | 入门+杂项（index/choose-how-to-use/build-first-*/learning-paths/glossary/enterprise-hub/privacy/community-license） | 13 | ✅ | 485d0771 |
+| B2 | Deploy① host-n8n 配置/运维（use-env-vars 全系+scaling 等） | 60 | ✅ | （本提交） |
 | B3 | Deploy② configure+troubleshoot | ~50 | ⬜ | |
 | B4 | Deploy③ 剩余 | ~52 | ⬜ | |
 | B5 | Build① understand-workflows+ways-of-building+manage-workflows | ~55 | ⬜ | |
@@ -30,6 +30,7 @@
 
 - B1（13 页）：index.md、choose-how-to-use-n8n.md、build-your-first-workflow.md、build-your-first-agent.md、learning-paths.md、key-concept-glossary.md、enterprise-hub.md、integrations.md、n8n-community-license/community-license.md（+license-faq.md）、privacy-and-security/{incident-response,privacy,what-you-can-do}.md
 - B1 附加：post-import-fixes（HTML CDN 图补下载 96 张+改写 158、图标清除 15、非 .md 内链归化 10）、跨页锚点回修 v2（自动配对 152 条）
+- B2（60 页）：deploy/host-n8n 全系配置与运维（环境变量参考 30 页、配置示例 15 页、scaling/队列模式/持久化调度器等 15 页）
 
 ## 锚点状态
 
@@ -43,5 +44,5 @@
 
 ## 下一步
 
-1. B2 起按批次表推进（文件清单在 /tmp/batch-*.txt）：每批 2 并发子代理 → post-fix → 回修 → 构建校验（锚点差分+粗体扫描+残留分诊）→ commit+push+回帖
+1. B3（deploy/use-n8n-cloud+troubleshooting，43 页，清单 /tmp/batch-deploy-3.txt）起继续；每批链 = 2 并发子代理 → post-fix → fix-bold-cjk → 构建 → repair-inbound-anchors → 重建校验（锚点差分+粗体+残留分诊）→ commit+push+回帖
 2. 全部批次完 → 阶段 B（`DOCS_BASE=/docs-cn/n8n/` 构建演练）→ 阶段 C 五处同步 → done

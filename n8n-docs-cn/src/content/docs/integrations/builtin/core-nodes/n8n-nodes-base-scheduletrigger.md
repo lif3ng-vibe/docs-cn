@@ -68,7 +68,7 @@ From node version 1.3, the node checks each interval when you publish the workfl
 :::note
 **Default timing from n8n 2.45.0**
 
-Schedule Trigger nodes use the durable scheduler by default, as long as `N8N_USE_WORKFLOW_PUBLICATION_SERVICE` stays on (its default). The Seconds and Minutes trigger intervals run at uniform intervals measured from workflow publication, rather than on clock boundaries. Custom (Cron) intervals keep their timing. See [Schedule Trigger timing](/deploy/host-n8n/configure-n8n/durable-scheduler/#trigger-node-mode) for clock-aligned timing, or [Use the in-memory scheduler](/deploy/host-n8n/configure-n8n/durable-scheduler/#use-the-in-memory-scheduler) to switch schedulers.
+Schedule Trigger nodes use the durable scheduler by default, as long as `N8N_USE_WORKFLOW_PUBLICATION_SERVICE` stays on (its default). The Seconds and Minutes trigger intervals run at uniform intervals measured from workflow publication, rather than on clock boundaries. Custom (Cron) intervals keep their timing. See [Schedule Trigger timing](/deploy/host-n8n/configure-n8n/durable-scheduler/#trigger-node-mode) for clock-aligned timing, or [Use the in-memory scheduler](/deploy/host-n8n/configure-n8n/durable-scheduler/#使用内存调度器) to switch schedulers.
 :::
 
 ### Seconds trigger interval <a id="seconds-trigger-interval"></a>

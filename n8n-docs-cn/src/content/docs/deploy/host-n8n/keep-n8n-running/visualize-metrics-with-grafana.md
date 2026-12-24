@@ -149,11 +149,11 @@ Form submissions don't include a `method` label because n8n only accepts form da
 
 ## Durable scheduler observability
 
-n8n exposes queue-depth, scheduling-lag, dispatch, retry, and dead-letter metrics for the [durable scheduler](/deploy/host-n8n/configure-n8n/durable-scheduler/). Enable them with `N8N_METRICS_INCLUDE_SCHEDULER_METRICS`, then see [Durable scheduler observability](/deploy/host-n8n/configure-n8n/durable-scheduler/#observability) for what each metric means. n8n publishes a [ready-to-use dashboard](https://github.com/n8n-io/n8n-observability/tree/main/dashboards/grafana/n8n-scheduler) for them.
+n8n exposes queue-depth, scheduling-lag, dispatch, retry, and dead-letter metrics for the [durable scheduler](/deploy/host-n8n/configure-n8n/durable-scheduler/). Enable them with `N8N_METRICS_INCLUDE_SCHEDULER_METRICS`, then see [Durable scheduler observability](/deploy/host-n8n/configure-n8n/durable-scheduler/#可观测性) for what each metric means. n8n publishes a [ready-to-use dashboard](https://github.com/n8n-io/n8n-observability/tree/main/dashboards/grafana/n8n-scheduler) for them.
 
 ## Poll trigger observability
 
-n8n exposes poll-duration, poll-error, overlap, and cursor-commit metrics for [poll triggers](/deploy/host-n8n/configure-n8n/durable-scheduler/#poll-triggers). Enable them with `N8N_METRICS_INCLUDE_POLL_TRIGGER_METRICS`, then see [Poll trigger metrics](/deploy/host-n8n/configure-n8n/durable-scheduler/#poll-trigger-metrics) for what each metric means. n8n publishes a [ready-to-use dashboard](https://github.com/n8n-io/n8n-observability/tree/main/dashboards/grafana/n8n-poll-triggers) for them.
+n8n exposes poll-duration, poll-error, overlap, and cursor-commit metrics for [poll triggers](/deploy/host-n8n/configure-n8n/durable-scheduler/#轮询触发器). Enable them with `N8N_METRICS_INCLUDE_POLL_TRIGGER_METRICS`, then see [Poll trigger metrics](/deploy/host-n8n/configure-n8n/durable-scheduler/#轮询触发器指标) for what each metric means. n8n publishes a [ready-to-use dashboard](https://github.com/n8n-io/n8n-observability/tree/main/dashboards/grafana/n8n-poll-triggers) for them.
 
 ## System task observability
 

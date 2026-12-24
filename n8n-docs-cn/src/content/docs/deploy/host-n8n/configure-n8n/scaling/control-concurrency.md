@@ -1,52 +1,52 @@
 ---
-title: "Control concurrency"
+title: "控制并发"
 ---
 
 
 :::note
-**Only for self-hosted n8n**
+**仅适用于自托管 n8n**
 
-This document is for self-hosted concurrency control. Read [Cloud concurrency](/deploy/use-n8n-cloud/understand-concurrency/) to learn how concurrency works with n8n Cloud accounts.
+本文介绍自托管版本的并发控制。n8n Cloud 账户的并发机制请参阅[Cloud 并发](/deploy/use-n8n-cloud/understand-concurrency/)。
 :::
 
-In regular mode, n8n doesn't limit how many production executions may run at the same time. This can lead to a scenario where too many concurrent executions thrash the event loop, causing performance degradation and unresponsiveness.
+在常规模式下，n8n 不限制可以同时运行的生产执行数量。这可能导致并发执行过多、事件循环被反复冲击，造成性能下降和无响应。
 
-To prevent this, you can set a concurrency limit for production executions in regular mode. Use this to control how many production executions run concurrently, and queue up any concurrent production executions over the limit. These executions remain in the queue until concurrency capacity frees up, and are then processed in FIFO order.
+为避免这种情况，你可以为常规模式下的生产执行设置并发上限。用它控制同时运行的生产执行数量，超出上限的并发生产执行会进入队列。这些执行会留在队列中，直到并发容量腾出来，再按先进先出（FIFO）顺序处理。
 
-Concurrency control is disabled by default. To enable it:
+并发控制默认关闭。启用方式：
 
 ```sh
 export N8N_CONCURRENCY_PRODUCTION_LIMIT=20
 ```
 
-Keep in mind:
+请注意：
 
-* Concurrency control applies only to production executions: those started from a webhook or trigger[^1] node. It doesn't apply to any other kinds, such as manual executions, sub-workflow executions, error executions, or started from CLI.
-* You can't retry queued executions. Cancelling or deleting a queued execution also removes it from the queue.
-* On instance startup, n8n resumes queued executions up to the concurrency limit and re-enqueues the rest.
-* To monitor concurrency control, watch logs for executions being added to the queue and released. In a future version, n8n will show concurrency control in the UI.
+* 并发控制只适用于生产执行：即由 Webhook 或触发器[^1]节点启动的执行。不适用于其他类型，例如手动执行、子工作流执行、错误执行，或从 CLI 启动的执行。
+* 无法重试排队中的执行。取消或删除排队中的执行也会将其移出队列。
+* 实例启动时，n8n 会恢复排队中的执行，直到达到并发上限，其余的重新入队。
+* 要监控并发控制，请观察日志中执行被加入队列和释放的记录。未来版本中，n8n 会在 UI 中展示并发控制。
 
-When you enable concurrency control, you can view the number of active executions and the configured limit at the top of a project's or workflow's executions tab.
+启用并发控制后，你可以在项目或工作流的执行标签页顶部查看活跃执行数量和配置的上限。
 
-## Comparison to queue mode <a id="comparison-to-queue-mode"></a>
+## 与队列模式的对比 <a id="comparison-to-queue-mode"></a>
 
-In queue mode, you can control how many jobs a worker may run concurrently using the [`--concurrency` flag](/deploy/host-n8n/configure-n8n/scaling/enable-queue-mode/#configure-worker-concurrency).
+在队列模式下，你可以使用 [`--concurrency` 标志](/deploy/host-n8n/configure-n8n/scaling/enable-queue-mode/#configure-worker-concurrency)控制一个 worker 可以并发运行多少个任务。
 
-Concurrency control in queue mode is a separate mechanism from concurrency control in regular mode, but the environment variable `N8N_CONCURRENCY_PRODUCTION_LIMIT` controls both of them. In queue mode, n8n takes the limit from this variable if set to a value other than `-1`, falling back to the `--concurrency` flag or its default.
+队列模式下的并发控制与常规模式下的并发控制是相互独立的机制，但环境变量 `N8N_CONCURRENCY_PRODUCTION_LIMIT` 同时控制两者。在队列模式下，如果该变量设置为 `-1` 以外的值，n8n 会采用该值作为上限，否则回退到 `--concurrency` 标志或其默认值。
 
-## Evaluation concurrency <a id="evaluation-concurrency"></a>
+## 评估并发 <a id="evaluation-concurrency"></a>
 
-Evaluation test runs use a separate concurrency limit from production executions. By default, the limit follows the instance's license tier (Community/Pro 1, Business 3, Enterprise 5). Override it with [`N8N_CONCURRENCY_EVALUATION_LIMIT`](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/executions/). Refer to [Metric-based evaluations](/build/integrate-ai/test-and-improve-ai-workflows/use-metrics-to-measure-quality/#run-test-cases-in-parallel) for how the slider behaves in the UI.
+评估测试运行使用与生产执行不同的并发上限。默认情况下，上限取决于实例的许可级别（Community/Pro 为 1，Business 为 3，Enterprise 为 5）。可以用 [`N8N_CONCURRENCY_EVALUATION_LIMIT`](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/executions/) 覆盖。UI 中滑块的行为请参阅[基于指标的评估](/build/integrate-ai/test-and-improve-ai-workflows/use-metrics-to-measure-quality/#run-test-cases-in-parallel)。
 
-## Related resources
+## 相关资源
 
-* [Scaling](/deploy/host-n8n/configure-n8n/scaling/)
-* [Measure performance](/deploy/host-n8n/configure-n8n/scaling/measure-performance/)
-* [Enable queue mode](/deploy/host-n8n/configure-n8n/scaling/enable-queue-mode/)
-* [Manage execution data](/deploy/host-n8n/configure-n8n/scaling/manage-execution-data/)
-* [Handle binary data](/deploy/host-n8n/configure-n8n/scaling/handle-binary-data/)
-* [Use external storage](/deploy/host-n8n/configure-n8n/scaling/use-external-storage/)
-* [Fix memory issues](/deploy/host-n8n/configure-n8n/scaling/fix-memory-issues/)
+* [扩缩容](/deploy/host-n8n/configure-n8n/scaling/)
+* [测量性能](/deploy/host-n8n/configure-n8n/scaling/measure-performance/)
+* [启用队列模式](/deploy/host-n8n/configure-n8n/scaling/enable-queue-mode/)
+* [管理执行数据](/deploy/host-n8n/configure-n8n/scaling/manage-execution-data/)
+* [处理二进制数据](/deploy/host-n8n/configure-n8n/scaling/handle-binary-data/)
+* [使用外部存储](/deploy/host-n8n/configure-n8n/scaling/use-external-storage/)
+* [解决内存问题](/deploy/host-n8n/configure-n8n/scaling/fix-memory-issues/)
 
-[^1]: A trigger node is a special node responsible for executing the workflow in response to certain conditions. All production workflows need at least one trigger to determine when the workflow should run.
+[^1]: 触发器节点是一种特殊节点，负责在满足特定条件时执行工作流。所有生产工作流都至少需要一个触发器来决定工作流何时运行。
 

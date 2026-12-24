@@ -1,36 +1,36 @@
 ---
-title: "Enable Prometheus metrics"
-description: "Enable Prometheus metrics endpoint."
+title: "启用 Prometheus 指标"
+description: "启用 Prometheus 指标端点。"
 ---
 
 
-Enable Prometheus metrics endpoint.
+启用 Prometheus 指标端点。
 
-To collect and expose metrics, n8n uses the [prom-client](https://www.npmjs.com/package/prom-client) library.
+为了收集和暴露指标，n8n 使用 [prom-client](https://www.npmjs.com/package/prom-client) 库。
 
-The `/metrics` endpoint is disabled by default, but it's possible to enable it using the `N8N_METRICS` environment variable.
+`/metrics` 端点默认关闭，可以通过 `N8N_METRICS` 环境变量启用。
 
 :::caution
-**Don't expose the metrics endpoint publicly**
+**不要把指标端点暴露到公网**
 
-Only expose the `/metrics` endpoint to internal services that consume the Prometheus data. Don't make it accessible on the public internet, as it can reveal sensitive operational data about your n8n instance.
+只应把 `/metrics` 端点暴露给消费 Prometheus 数据的内部服务。不要让它能从公共互联网访问，否则可能泄露 n8n 实例的敏感运维数据。
 :::
 
 ```bash
 export N8N_METRICS=true
 ```
 
-Refer to the respective [Environment Variables](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/endpoints/) (`N8N_METRICS_INCLUDE_*`) for configuring which metrics and labels should get exposed.
+关于暴露哪些指标和标签的配置，请参阅相应的[环境变量](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/endpoints/)（`N8N_METRICS_INCLUDE_*`）。
 
-Both `main` and `worker` instances are able to expose metrics.
+`main` 和 `worker` 实例都可以暴露指标。
 
-For guidance on connecting Grafana to Prometheus to visualize n8n metrics, refer to [Grafana](/deploy/host-n8n/keep-n8n-running/visualize-metrics-with-grafana/).
+关于连接 Grafana 与 Prometheus 以可视化 n8n 指标的指南，请参阅 [Grafana](/deploy/host-n8n/keep-n8n-running/visualize-metrics-with-grafana/)。
 
-## Queue metrics <a id="queue-metrics"></a>
+## 队列指标 <a id="queue-metrics"></a>
 
-To enable queue metrics, set the `N8N_METRICS_INCLUDE_QUEUE_METRICS` env var to `true`. You can adjust the refresh rate with `N8N_METRICS_QUEUE_METRICS_INTERVAL`.
+要启用队列指标，把 `N8N_METRICS_INCLUDE_QUEUE_METRICS` 环境变量设为 `true`。可以用 `N8N_METRICS_QUEUE_METRICS_INTERVAL` 调整刷新频率。
 
-n8n gathers these metrics from Bull and exposes them on the main instances. On multi-main setups, when aggregating queries, you can identify the leader using the `instance_role_leader` gauge, set to `1` for the leader main and `0` otherwise.
+n8n 从 Bull 收集这些指标，并在 main 实例上暴露。在 multi-main 部署中做聚合查询时，你可以用 `instance_role_leader` gauge 识别主节点：leader main 上为 `1`，其余为 `0`。
 
 ```
 # HELP n8n_scaling_mode_queue_jobs_active Current number of jobs being processed across all workers in scaling mode. <a id="help-n8nscalingmodequeuejobsactive-current-number-of-jobs-being-processed-across-all-workers-in-scaling-mode"></a>
@@ -50,9 +50,8 @@ n8n_scaling_mode_queue_jobs_failed 0
 n8n_scaling_mode_queue_jobs_waiting 0
 ```
 
-If you deploy n8n on AWS using the [terraform-aws-n8n](https://github.com/n8n-io/terraform-aws-n8n) module, see [Configure Enterprise features on AWS](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-aws-with-terraform/use-enterprise-features-on-aws/#prometheus-metrics) for the module-specific setup, including Bull queue depth metrics.
+如果你使用 [terraform-aws-n8n](https://github.com/n8n-io/terraform-aws-n8n) 模块在 AWS 上部署 n8n，包括 Bull 队列深度指标在内的模块专属配置请参阅[在 AWS 上配置企业版功能](/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-aws-with-terraform/use-enterprise-features-on-aws/#prometheus-metrics)。
 
-## Related resources
+## 相关资源
 
-* [Configuration examples](/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/)
-
+* [配置示例](/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/)

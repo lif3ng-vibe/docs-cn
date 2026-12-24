@@ -1,32 +1,31 @@
 ---
-title: "Set a custom encryption key"
-description: "Set a custom encryption key for n8n to securely encrypt credentials."
+title: "设置自定义加密密钥"
+description: "为 n8n 设置自定义加密密钥，安全地加密凭据。"
 ---
 
 
-Set a custom encryption key for n8n to securely encrypt credentials.
+为 n8n 设置自定义加密密钥，安全地加密凭据。
 
-n8n creates a random encryption key automatically on the first launch and saves it in the `~/.n8n` folder. n8n uses that key to encrypt the credentials before they get saved to the database. If the key isn't yet in the settings file, you can set it using an environment variable, so that n8n uses your custom key instead of generating a new one.
+n8n 会在首次启动时自动创建一个随机加密密钥，并保存在 `~/.n8n` 文件夹中。在凭据写入数据库之前，n8n 用这个密钥对其进行加密。如果设置文件中还没有该密钥，你可以通过环境变量设置它，让 n8n 使用你的自定义密钥而不是重新生成。
 
-In [queue mode](/deploy/host-n8n/configure-n8n/scaling/enable-queue-mode/), you must specify the encryption key environment variable for all workers.
+在[队列模式](/deploy/host-n8n/configure-n8n/scaling/enable-queue-mode/)下，必须为所有 worker 指定加密密钥环境变量。
 
 ```bash
 export N8N_ENCRYPTION_KEY=<SOME RANDOM STRING>
 ```
 
-Refer to [Environment variables reference](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/deployment/) for more information on this variable.
+关于该变量的更多信息，请参阅[环境变量参考](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/deployment/)。
 
-## Protect the encryption key
+## 保护加密密钥
 
-For production instances:
+生产实例应做到：
 
-* **Generate a strong key.** For example, run `openssl rand -hex 32`.
-* **Use the same key on every n8n process** that connects to the same database: main instances, workers, and webhook processors.
-* **Use a different key in each environment.** Don't share a key between development, staging, and production.
-* **Back up the key in a different location from the instance**, such as a secrets manager. If you lose the key, n8n can't decrypt your stored credentials and you must re-create them.
-* **Don't change the key on an existing database.** n8n can't re-encrypt existing data with a new instance key, and it won't start with a different key. To rotate the data encryption key, use [encryption key rotation](/deploy/host-n8n/configure-n8n/security/rotate-encryption-keys/) instead. If the instance key itself is compromised, [migrate to a new database and instance](/deploy/host-n8n/configure-n8n/security/rotate-encryption-keys/#replace-a-compromised-instance-encryption-key).
+* **生成强密钥。** 例如运行 `openssl rand -hex 32`。
+* **每个连接同一数据库的 n8n 进程都使用同一个密钥**：main 实例、worker 和 webhook 处理器。
+* **每个环境使用不同的密钥。** 不要在开发、预发布和生产之间共用密钥。
+* **把密钥备份在与实例不同的位置**，例如密钥管理服务。密钥丢失后，n8n 无法解密已存储的凭据，你必须重新创建它们。
+* **不要在已有数据库上更换密钥。** n8n 无法用新的实例密钥重新加密已有数据，也不会以不同的密钥启动。要轮换数据加密密钥，请使用[加密密钥轮换](/deploy/host-n8n/configure-n8n/security/rotate-encryption-keys/)。如果实例密钥本身已泄露，请[迁移到新的数据库和实例](/deploy/host-n8n/configure-n8n/security/rotate-encryption-keys/#replace-a-compromised-instance-encryption-key)。
 
-## Related resources
+## 相关资源
 
-* [Configuration examples](/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/)
-
+* [配置示例](/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/)

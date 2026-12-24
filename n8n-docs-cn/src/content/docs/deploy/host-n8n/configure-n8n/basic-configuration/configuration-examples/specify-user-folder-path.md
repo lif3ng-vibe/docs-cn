@@ -1,20 +1,19 @@
 ---
-title: "Specify user folder path"
-description: "Specify location of the folder that stores user-specific data."
+title: "指定用户文件夹路径"
+description: "指定存储用户数据的文件夹位置。"
 ---
 
 
-Specify location of the folder that stores user-specific data.
+指定存储用户数据的文件夹位置。
 
-n8n saves user-specific data like the encryption key, SQLite database file, and the ID of the tunnel (if used) in the subfolder `.n8n` of the user who started n8n. It's possible to overwrite the user-folder using an environment variable.
+n8n 会把加密密钥、SQLite 数据库文件、隧道 ID（如使用）等用户数据保存在启动 n8n 的用户目录下的 `.n8n` 子文件夹中。你可以用环境变量覆盖该用户文件夹。
 
 ```bash
 export N8N_USER_FOLDER=/home/jim/n8n
 ```
 
-Refer to [Environment variables reference](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/deployment/) for more information on this variable.
+关于该变量的更多信息，请参阅[环境变量参考](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/deployment/)。
 
-## Related resources
+## 相关资源
 
-* [Configuration examples](/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/)
-
+* [配置示例](/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/)

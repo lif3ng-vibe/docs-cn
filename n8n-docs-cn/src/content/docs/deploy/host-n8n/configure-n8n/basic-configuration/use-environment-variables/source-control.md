@@ -1,24 +1,24 @@
 ---
-title: "Source control"
-description: "Environment variable to set the default SSH key type for source control setup."
+title: "源码管理"
+description: "用于设置源码管理配置中默认 SSH 密钥类型的环境变量。"
 ---
 
 
-Environment variable to set the default SSH key type for source control setup.
+用于设置源码管理配置中默认 SSH 密钥类型的环境变量。
 
 :::note
-**File-based configuration**
+**基于文件的配置**
 
-You can add `_FILE` to individual variables to provide their configuration in a separate file. Refer to [Keeping sensitive data in separate files](/deploy/host-n8n/configure-n8n/basic-configuration/#keeping-sensitive-data-in-separate-files) for more details.
+你可以为单个变量添加 `_FILE` 后缀，将其配置放在单独的文件中提供。详情请参阅[将敏感数据保存在单独的文件中](/deploy/host-n8n/configure-n8n/basic-configuration/#keeping-sensitive-data-in-separate-files)。
 :::
 
-n8n uses Git-based source control to support environments. Refer to [Source control and environments](/administer/use-source-control-and-environments/set-up-source-control/) for more information on how to link a Git repository to an n8n instance and configure your source control.
+n8n 使用基于 Git 的源码管理来支持多环境。有关如何将 Git 仓库链接到 n8n 实例并配置源码管理的更多信息，请参阅[源码管理与环境](/administer/use-source-control-and-environments/set-up-source-control/)。
 
-| Variable                                 | Type   | Default   | Description                                                                                                                                                                |
+| 变量                                     | 类型   | 默认值    | 说明                                                                                                                                                                       |
 | ---------------------------------------- | ------ | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `N8N_SOURCECONTROL_DEFAULT_SSH_KEY_TYPE` | String | `ed25519` | Set to `rsa` to make RSA the default SSH key type for [Source control setup](/administer/use-source-control-and-environments/set-up-source-control/). |
+| `N8N_SOURCECONTROL_DEFAULT_SSH_KEY_TYPE` | String | `ed25519` | 设为 `rsa` 可让 RSA 成为[源码管理配置](/administer/use-source-control-and-environments/set-up-source-control/)中默认的 SSH 密钥类型。 |
 
-## Related resources
+## 相关资源
 
-* [Environment variables](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/)
+* [环境变量](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/)
 

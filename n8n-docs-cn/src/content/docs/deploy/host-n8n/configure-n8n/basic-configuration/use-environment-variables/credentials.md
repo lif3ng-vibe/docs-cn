@@ -1,37 +1,36 @@
 ---
-title: "Credentials"
-description: "Manage default credentials and override them through environment variables your self-hosted n8n instance."
+title: "凭据"
+description: "管理自托管 n8n 实例的默认凭据，并通过环境变量覆盖它们。"
 ---
 
 
-Manage default credentials and override them through environment variables your self-hosted n8n instance.
+管理自托管 n8n 实例的默认凭据，并通过环境变量覆盖它们。
 
 :::note
-**File-based configuration**
+**基于文件的配置**
 
-You can add `_FILE` to individual variables to provide their configuration in a separate file. Refer to [Keeping sensitive data in separate files](/deploy/host-n8n/configure-n8n/basic-configuration/#keeping-sensitive-data-in-separate-files) for more details.
+你可以为单个变量名追加 `_FILE`，把它的配置放到单独的文件里。详情请参阅[把敏感数据保存在单独的文件中](/deploy/host-n8n/configure-n8n/basic-configuration/#keeping-sensitive-data-in-separate-files)。
 :::
 
-Enable credential overwrites using the following environment variables. Refer to [Credential overwrites](/administer/manage-credentials/credential-overwrites/) for details.
+使用以下环境变量启用凭据覆盖。详情请参阅[凭据覆盖](/administer/manage-credentials/credential-overwrites/)。
 
 | Variable                                                                 | Type    | Default          | Description                                                                                                                                                               |
 | ------------------------------------------------------------------------ | ------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <p><code>CREDENTIALS\_OVERWRITE\_DATA</code><br>/<code>\_FILE</code></p> | \*      | -                | Overwrites for credentials.                                                                                                                                               |
-| `CREDENTIALS_OVERWRITE_ENDPOINT`                                         | String  | -                | The API endpoint to fetch credentials.                                                                                                                                    |
-| `CREDENTIALS_OVERWRITE_PERSISTENCE`                                      | Boolean | `false`          | Enable database persistence for credential overwrites. Required for multi-instance or queue mode to propagate overwrites to workers through a publish/subscribe approach. |
-| `N8N_MANAGED_OAUTH_SHOW_SCOPES`                                          | String  | -                | Comma-separated list of managed OAuth credential types for which users can configure scope fields.                                                                        |
-| `CREDENTIALS_DEFAULT_NAME`                                               | String  | `My credentials` | The default name for credentials.                                                                                                                                         |
+| <p><code>CREDENTIALS\_OVERWRITE\_DATA</code><br>/<code>\_FILE</code></p> | \*      | -                | 凭据覆盖内容。                                                                                                                                               |
+| `CREDENTIALS_OVERWRITE_ENDPOINT`                                         | String  | -                | 获取凭据的 API 端点。                                                                                                                                    |
+| `CREDENTIALS_OVERWRITE_PERSISTENCE`                                      | Boolean | `false`          | 为凭据覆盖启用数据库持久化。多实例或队列模式下需要它，才能通过发布/订阅方式把覆盖传播到 worker。 |
+| `N8N_MANAGED_OAUTH_SHOW_SCOPES`                                          | String  | -                | 托管 OAuth 凭据类型的逗号分隔列表，这些类型允许用户配置权限范围（scope）字段。                                                                        |
+| `CREDENTIALS_DEFAULT_NAME`                                               | String  | `My credentials` | 凭据的默认名称。                                                                                                                                         |
 
-## OAuth client registration
+## OAuth 客户端注册
 
-Configure how n8n identifies itself to OAuth2 servers when a credential registers its client automatically. Refer to [Automatic OAuth client registration](/img/N0cmF0aW9u-automatic-oauth-client-registration.png) for details.
+当凭据自动注册其客户端时，配置 n8n 向 OAuth2 服务器表明自身身份的方式。详情请参阅[自动 OAuth 客户端注册](/img/N0cmF0aW9u-automatic-oauth-client-registration.png)。
 
 | Variable                        | Type    | Default | Description                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | ------------------------------- | ------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `N8N_OAUTH_CIMD_ENABLED`        | Boolean | `false` | Set to `true` to let n8n identify itself with a Client ID Metadata Document (CIMD) when a credential registers its client automatically. Only turn this on if OAuth2 servers can download the document over HTTPS, from this instance or from `N8N_OAUTH_CLIENT_METADATA_URL`. If a server doesn't support CIMD, n8n uses Dynamic Client Registration (DCR). If the server supports neither, n8n shows an error. Available from n8n 2.47.0 and n8n 3.1.0. |
-| `N8N_OAUTH_CLIENT_METADATA_URL` | String  | -       | HTTPS URL of a client metadata document that n8n sends as its client ID instead of its own. The URL needs a path, such as `https://example.com/client-metadata.json`, or n8n falls back to DCR. The document must list this instance's OAuth callback URL. When unset, n8n uses the document it serves at `/rest/oauth2-credential/client-metadata.json`. Available from n8n 2.47.0 and n8n 3.1.0.                                                        |
+| `N8N_OAUTH_CIMD_ENABLED`        | Boolean | `false` | 设为 `true` 后，当凭据自动注册其客户端时，n8n 会以客户端 ID 元数据文档（Client ID Metadata Document，CIMD）表明自身。只有当 OAuth2 服务器能通过 HTTPS 从本实例或 `N8N_OAUTH_CLIENT_METADATA_URL` 下载该文档时才应开启。如果服务器不支持 CIMD，n8n 会改用动态客户端注册（Dynamic Client Registration，DCR）。两者都不支持时，n8n 会显示错误。自 n8n 2.47.0 和 n8n 3.1.0 起可用。 |
+| `N8N_OAUTH_CLIENT_METADATA_URL` | String  | -       | 一个客户端元数据文档的 HTTPS URL，n8n 会把它作为自己的客户端 ID 发送，而不是用自身的。该 URL 必须带路径，例如 `https://example.com/client-metadata.json`，否则 n8n 会回退到 DCR。文档中必须列出本实例的 OAuth 回调 URL。未设置时，n8n 使用它在 `/rest/oauth2-credential/client-metadata.json` 提供的文档。自 n8n 2.47.0 和 n8n 3.1.0 起可用。                                                        |
 
-## Related resources
+## 相关资源
 
-* [Environment variables](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/)
-
+* [环境变量](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/)

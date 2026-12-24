@@ -1,60 +1,59 @@
 ---
-title: "External data storage"
-description: "Environment variables to configure external data storage for your self-hosted n8n instance."
+title: "外部数据存储"
+description: "为自托管 n8n 实例配置外部数据存储的环境变量。"
 ---
 
 
-Environment variables to configure external data storage for your self-hosted n8n instance.
+为自托管 n8n 实例配置外部数据存储的环境变量。
 
 :::note
-**File-based configuration**
+**基于文件的配置**
 
-You can add `_FILE` to individual variables to provide their configuration in a separate file. Refer to [Keeping sensitive data in separate files](/deploy/host-n8n/configure-n8n/basic-configuration/#keeping-sensitive-data-in-separate-files) for more details.
+你可以为单个变量名追加 `_FILE`，把它的配置放到单独的文件里。详情请参阅[把敏感数据保存在单独的文件中](/deploy/host-n8n/configure-n8n/basic-configuration/#keeping-sensitive-data-in-separate-files)。
 :::
 
-Refer to [External storage](/deploy/host-n8n/configure-n8n/scaling/use-external-storage/) for more information on using external storage for binary data and execution data.
+使用外部存储存放二进制数据和执行数据的更多信息请参阅[外部存储](/deploy/host-n8n/configure-n8n/scaling/use-external-storage/)。
 
 | Variable                                   | Type    | Default | Description                                                                                                                                                                                                                                                                                     |
 | ------------------------------------------ | ------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `N8N_EXTERNAL_STORAGE_S3_HOST`             | String  | -       | Host of the n8n bucket in S3-compatible external storage. For example, `s3.us-east-1.amazonaws.com`                                                                                                                                                                                             |
-| `N8N_EXTERNAL_STORAGE_S3_BUCKET_NAME`      | String  | -       | Name of the n8n bucket in S3-compatible external storage.                                                                                                                                                                                                                                       |
-| `N8N_EXTERNAL_STORAGE_S3_BUCKET_REGION`    | String  | -       | Region of the n8n bucket in S3-compatible external storage. For example, `us-east-1`                                                                                                                                                                                                            |
-| `N8N_EXTERNAL_STORAGE_S3_ACCESS_KEY`       | String  | -       | Access key in S3-compatible external storage                                                                                                                                                                                                                                                    |
-| `N8N_EXTERNAL_STORAGE_S3_ACCESS_SECRET`    | String  | -       | Access secret in S3-compatible external storage.                                                                                                                                                                                                                                                |
-| `N8N_EXTERNAL_STORAGE_S3_AUTH_AUTO_DETECT` | Boolean | -       | Use automatic credential detection to authenticate S3 calls for external storage. This will ignore the access key and access secret and use the default [credential provider chain](https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/setting-credentials-node.html#credchain). |
+| `N8N_EXTERNAL_STORAGE_S3_HOST`             | String  | -       | S3 兼容外部存储中 n8n 存储桶的主机。例如 `s3.us-east-1.amazonaws.com`                                                                                                                                                                                             |
+| `N8N_EXTERNAL_STORAGE_S3_BUCKET_NAME`      | String  | -       | S3 兼容外部存储中 n8n 存储桶的名称。                                                                                                                                                                                                                                       |
+| `N8N_EXTERNAL_STORAGE_S3_BUCKET_REGION`    | String  | -       | S3 兼容外部存储中 n8n 存储桶的区域。例如 `us-east-1`                                                                                                                                                                                                            |
+| `N8N_EXTERNAL_STORAGE_S3_ACCESS_KEY`       | String  | -       | S3 兼容外部存储的访问密钥。                                                                                                                                                                                                                                                    |
+| `N8N_EXTERNAL_STORAGE_S3_ACCESS_SECRET`    | String  | -       | S3 兼容外部存储的访问密钥（secret）。                                                                                                                                                                                                                                                |
+| `N8N_EXTERNAL_STORAGE_S3_AUTH_AUTO_DETECT` | Boolean | -       | 使用自动凭据检测对外部存储的 S3 调用进行认证。启用后会忽略访问密钥（access key）和访问密钥（secret），改用默认的[凭据提供程序链](https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/setting-credentials-node.html#credchain)。 |
 
 ## Azure Blob Storage <a id="azure-blob-storage"></a>
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Storing execution data or binary data in Azure Blob Storage is available on:
+在 Azure Blob Storage 中存储执行数据或二进制数据可用于：
 
-* **Self-hosted:** Business, Enterprise
+* **自托管：** Business、Enterprise
 
-It isn't available on n8n Cloud. Add your [license key](/deploy/host-n8n/configure-n8n/manage-your-license/) to unlock this feature.
+n8n Cloud 上不可用。添加你的[许可证密钥](/deploy/host-n8n/configure-n8n/manage-your-license/)以解锁该功能。
 :::
 
-To store execution data in Azure Blob Storage, set `N8N_EXECUTION_DATA_STORAGE_MODE` to `azure`. To store binary data in Azure Blob Storage, set `N8N_DEFAULT_BINARY_DATA_MODE` to `azure` (refer to [External storage](/deploy/host-n8n/configure-n8n/scaling/use-external-storage/#storing-n8ns-binary-data-in-azure-blob-storage)). A single container can hold both. Configure the variables below; `N8N_EXTERNAL_STORAGE_AZURE_CONTAINER_NAME` is always required.
+要把执行数据存入 Azure Blob Storage，把 `N8N_EXECUTION_DATA_STORAGE_MODE` 设为 `azure`。要把二进制数据存入 Azure Blob Storage，把 `N8N_DEFAULT_BINARY_DATA_MODE` 设为 `azure`（请参阅[外部存储](/deploy/host-n8n/configure-n8n/scaling/use-external-storage/#storing-n8ns-binary-data-in-azure-blob-storage)）。同一个容器可以同时存放两者。配置以下变量；`N8N_EXTERNAL_STORAGE_AZURE_CONTAINER_NAME` 始终必填。
 
-For authentication, choose one of these three options. n8n checks them in this order:
+认证方式在以下三种中任选其一。n8n 按此顺序检查：
 
-1. **Connection string**: set `N8N_EXTERNAL_STORAGE_AZURE_CONNECTION_STRING`. This takes precedence over the other options, so n8n ignores the account name, key, and auto-detect when you set it. It's the simplest option and works well for local testing with Azurite.
-2. **Auto-detect**: set `N8N_EXTERNAL_STORAGE_AZURE_ACCOUNT_NAME` and set `N8N_EXTERNAL_STORAGE_AZURE_AUTH_AUTO_DETECT` to `true`. n8n authenticates through Azure's `DefaultAzureCredential` chain (managed identity, environment, or Azure CLI), so no key lives in your n8n configuration. Best for production on Azure.
-3. **Account name and key**: set `N8N_EXTERNAL_STORAGE_AZURE_ACCOUNT_NAME` and `N8N_EXTERNAL_STORAGE_AZURE_ACCOUNT_KEY`.
+1. **连接字符串**：设置 `N8N_EXTERNAL_STORAGE_AZURE_CONNECTION_STRING`。它的优先级最高，设置后 n8n 会忽略账户名、密钥和自动检测。这是最简单的方式，很适合配合 Azurite 做本地测试。
+2. **自动检测**：设置 `N8N_EXTERNAL_STORAGE_AZURE_ACCOUNT_NAME` 并把 `N8N_EXTERNAL_STORAGE_AZURE_AUTH_AUTO_DETECT` 设为 `true`。n8n 会通过 Azure 的 `DefaultAzureCredential` 链（托管标识、环境或 Azure CLI）认证，因此你的 n8n 配置中不含任何密钥。最适合在 Azure 上的生产环境使用。
+3. **账户名和密钥**：设置 `N8N_EXTERNAL_STORAGE_AZURE_ACCOUNT_NAME` 和 `N8N_EXTERNAL_STORAGE_AZURE_ACCOUNT_KEY`。
 
-Set `N8N_EXTERNAL_STORAGE_AZURE_ENDPOINT` only if you use a custom endpoint, such as Azurite or a sovereign cloud.
+只有使用自定义端点（例如 Azurite 或主权云）时才需要设置 `N8N_EXTERNAL_STORAGE_AZURE_ENDPOINT`。
 
 | Variable                                       | Type    | Default | Description                                                                                                                                              |
 | ---------------------------------------------- | ------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `N8N_EXTERNAL_STORAGE_AZURE_CONNECTION_STRING` | String  | -       | Connection string for Azure Blob Storage. Takes precedence over the account name and key when set.                                                       |
-| `N8N_EXTERNAL_STORAGE_AZURE_ACCOUNT_NAME`      | String  | -       | Storage account name. Use with an account key or managed identity.                                                                                       |
-| `N8N_EXTERNAL_STORAGE_AZURE_ACCOUNT_KEY`       | String  | -       | Storage account key. Use with the account name.                                                                                                          |
-| `N8N_EXTERNAL_STORAGE_AZURE_CONTAINER_NAME`    | String  | -       | Name of the blob container to store execution data and/or binary data in. Required for Azure Blob Storage.                                               |
-| `N8N_EXTERNAL_STORAGE_AZURE_ENDPOINT`          | String  | -       | Custom blob endpoint, for example for Azurite or sovereign clouds.                                                                                       |
-| `N8N_EXTERNAL_STORAGE_AZURE_AUTH_AUTO_DETECT`  | Boolean | `false` | Authenticate via `DefaultAzureCredential` (managed identity, environment, or Azure CLI) instead of an account key. Ignores the account key when enabled. |
+| `N8N_EXTERNAL_STORAGE_AZURE_CONNECTION_STRING` | String  | -       | Azure Blob Storage 的连接字符串。设置后优先于账户名和密钥。                                                       |
+| `N8N_EXTERNAL_STORAGE_AZURE_ACCOUNT_NAME`      | String  | -       | 存储账户名。与账户密钥或托管标识配合使用。                                                                                       |
+| `N8N_EXTERNAL_STORAGE_AZURE_ACCOUNT_KEY`       | String  | -       | 存储账户密钥。与账户名配合使用。                                                                                                          |
+| `N8N_EXTERNAL_STORAGE_AZURE_CONTAINER_NAME`    | String  | -       | 用于存放执行数据和/或二进制数据的 blob 容器名称。Azure Blob Storage 必填。                                               |
+| `N8N_EXTERNAL_STORAGE_AZURE_ENDPOINT`          | String  | -       | 自定义 blob 端点，例如用于 Azurite 或主权云。                                                                                       |
+| `N8N_EXTERNAL_STORAGE_AZURE_AUTH_AUTO_DETECT`  | Boolean | `false` | 通过 `DefaultAzureCredential`（托管标识、环境或 Azure CLI）认证，而不是账户密钥。启用后会忽略账户密钥。 |
 
-## Related resources
+## 相关资源
 
-* [Environment variables](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/)
-
+* [环境变量](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/)

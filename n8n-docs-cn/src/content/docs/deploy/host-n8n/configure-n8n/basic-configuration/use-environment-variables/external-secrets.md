@@ -1,26 +1,26 @@
 ---
-title: "External secrets"
-description: "Configure the update interval and the connect and refresh timeouts for external secrets in a self-hosted n8n instance."
+title: "外部密钥"
+description: "配置自托管 n8n 实例中外部密钥的更新间隔以及连接和刷新超时时间。"
 ---
 
 
-Configure the update interval and the connect and refresh timeouts for external secrets in a self-hosted n8n instance.
+配置自托管 n8n 实例中外部密钥的更新间隔以及连接和刷新超时时间。
 
 :::note
-**File-based configuration**
+**基于文件的配置**
 
-You can add `_FILE` to individual variables to provide their configuration in a separate file. Refer to [Keeping sensitive data in separate files](/deploy/host-n8n/configure-n8n/basic-configuration/#keeping-sensitive-data-in-separate-files) for more details.
+你可以为单个变量添加 `_FILE` 后缀，将其配置放在单独的文件中提供。详情请参阅[将敏感数据保存在单独的文件中](/deploy/host-n8n/configure-n8n/basic-configuration/#keeping-sensitive-data-in-separate-files)。
 :::
 
-You can use an external secrets store to manage credentials for n8n. Refer to [External secrets](/administer/manage-credentials/use-external-secret-stores/) for details.
+你可以使用外部密钥存储（external secrets store）来管理 n8n 的凭据。详情请参阅[外部密钥](/administer/manage-credentials/use-external-secret-stores/)。
 
-| Variable                               | Type   | Default           | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| 变量                                   | 类型   | 默认值            | 说明                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | -------------------------------------- | ------ | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `N8N_EXTERNAL_SECRETS_UPDATE_INTERVAL` | Number | `300` (5 minutes) | How often (in seconds) to check for secret updates.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| `N8N_EXTERNAL_SECRETS_CONNECT_TIMEOUT` | Number | `20`              | Maximum time (in seconds) n8n waits for a secrets vault to connect. If the vault doesn't answer in time, n8n marks it as errored, retries the connection in the background with increasing delays, and startup continues without its secrets. Available from n8n 2.41.0.                                                                                                                                                                                                                                                                                                                                                                       |
-| `N8N_EXTERNAL_SECRETS_REFRESH_TIMEOUT` | Number | `20`              | Maximum time (in seconds) n8n waits for a secrets vault to deliver its secrets, at startup and on each update interval. If the fetch takes longer, n8n stops waiting and the fetch keeps running in the background. When it completes successfully, n8n stores the secrets. At startup, workflows that use secrets from that vault fail until the first fetch completes. On an update interval, the previously fetched secrets stay available. Increase this value for vaults with many secrets. For HashiCorp Vault and Infisical, n8n also cancels each single HTTP request after the larger of the two timeouts. Available from n8n 2.41.0. |
+| `N8N_EXTERNAL_SECRETS_UPDATE_INTERVAL` | Number | `300` (5 minutes) | 检查密钥更新的频率（以秒为单位）。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `N8N_EXTERNAL_SECRETS_CONNECT_TIMEOUT` | Number | `20`              | n8n 等待密钥保管库（vault）完成连接的最长时间（以秒为单位）。如果保管库未在时限内响应，n8n 会将其标记为出错，在后台以递增的延迟重试连接，并在没有其密钥的情况下继续启动。自 n8n 2.41.0 起可用。                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `N8N_EXTERNAL_SECRETS_REFRESH_TIMEOUT` | Number | `20`              | n8n 等待密钥保管库交付其密钥的最长时间（以秒为单位），适用于启动时和每个更新间隔。如果拉取耗时超过该时限，n8n 会停止等待，拉取继续在后台进行。拉取成功完成后，n8n 会保存这些密钥。在启动时，使用该保管库密钥的工作流会在首次拉取完成前一直失败；在更新间隔时，之前拉取的密钥仍然可用。对于包含大量密钥的保管库，请调高此值。对于 HashiCorp Vault 和 Infisical，n8n 还会在两个超时中较长的一个之后取消每个单独的 HTTP 请求。自 n8n 2.41.0 起可用。 |
 
-## Related resources
+## 相关资源
 
-* [Environment variables](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/)
+* [环境变量](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/)
 

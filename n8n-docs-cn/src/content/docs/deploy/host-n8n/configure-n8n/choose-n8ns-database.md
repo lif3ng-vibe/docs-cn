@@ -1,53 +1,53 @@
 ---
-title: "Choose n8n's database"
+title: "选择 n8n 的数据库"
 ---
 
 
-By default, n8n uses SQLite to save credentials, past executions, and workflows. n8n also supports PostgresDB. Refer to [Supported PostgreSQL versions](#supported-postgresql-versions) for n8n's PostgreSQL version policy.
+默认情况下，n8n 使用 SQLite 保存凭据、历史执行和工作流。n8n 也支持 PostgresDB。n8n 的 PostgreSQL 版本策略请参阅[支持的 PostgreSQL 版本](#supported-postgresql-versions)。
 
-## Database type by n8n installation <a id="database-type-by-n8n-installation"></a>
+## 不同 n8n 安装方式使用的数据库类型 <a id="database-type-by-n8n-installation"></a>
 
-The database type used varies depending on your n8n installation:
+所用数据库类型取决于你的 n8n 安装方式：
 
-### Self-hosted n8n <a id="self-hosted-n8n"></a>
+### 自托管 n8n <a id="self-hosted-n8n"></a>
 
-By default, self-hosted installations use **SQLite**. You can optionally configure PostgreSQL by setting the appropriate environment variables (see [PostgresDB configuration](#postgresdb)).
+默认情况下，自托管安装使用 **SQLite**。你也可以通过设置相应的环境变量来配置 PostgreSQL（参见 [PostgresDB 配置](#postgresdb)）。
 
 ### n8n Cloud <a id="n8n-cloud"></a>
 
-n8n Cloud installations use different databases depending on your plan tier:
+n8n Cloud 安装使用的数据库取决于你的套餐级别：
 
-* **SQLite**: Starter, Pro, and legacy Enterprise plans
-* **PostgreSQL**: Enterprise Scaling plans only
+* **SQLite**：Starter、Pro 和旧版 Enterprise 套餐
+* **PostgreSQL**：仅 Enterprise Scaling 套餐
 
-## Shared settings <a id="shared-settings"></a>
+## 共享设置 <a id="shared-settings"></a>
 
-The following environment variables get used by all databases:
+以下环境变量会被所有数据库使用：
 
-* `DB_TABLE_PREFIX` (default: -) - Prefix for table names
+* `DB_TABLE_PREFIX` (default: -) - 表名前缀
 
 ## PostgresDB <a id="postgresdb"></a>
 
-### Supported PostgreSQL versions <a id="supported-postgresql-versions"></a>
+### 支持的 PostgreSQL 版本 <a id="supported-postgresql-versions"></a>
 
-n8n supports:
+n8n 支持：
 
-* The latest two actively maintained PostgreSQL major versions (**17** and **18**, as of July 2026).
-* One additional major version for compatibility (**16**).
+* 最新两个仍在积极维护的 PostgreSQL 大版本（截至 2026 年 7 月为 **17** 和 **18**）。
+* 为兼容性额外保留的一个大版本（**16**）。
 
 :::caution
-PostgreSQL 16 support ends when PostgreSQL 19.1 comes out, expected in February 2027. After that, n8n supports PostgreSQL 18 and 19, with 17 for compatibility. Upgrade to PostgreSQL 17 or newer before then.
+PostgreSQL 16 的支持将在 PostgreSQL 19.1 发布时终止，预计在 2027 年 2 月。此后 n8n 支持 PostgreSQL 18 和 19，并保留 17 以供兼容。请在此之前升级到 PostgreSQL 17 或更新版本。
 :::
 
-Run the latest minor release within your major version.
+请在大版本内运行最新的次要版本。
 
-Amazon Aurora PostgreSQL is **experimental**. n8n's hosting templates offer it for high-availability setups, where Aurora recovers faster when the primary database goes down. n8n doesn't test or certify Aurora, and n8n's PostgreSQL version support doesn't extend to it. Use upstream PostgreSQL unless you specifically need what Aurora offers.
+Amazon Aurora PostgreSQL 属于**实验性**支持。n8n 的托管模板在高可用场景下提供该选项，因为主数据库宕机时 Aurora 恢复得更快。n8n 不对 Aurora 做测试或认证，n8n 的 PostgreSQL 版本支持也不涵盖它。除非你明确需要 Aurora 提供的特性，否则请使用上游 PostgreSQL。
 
-n8n doesn't support other PostgreSQL-compatible derivatives, such as AlloyDB, CockroachDB, or YugabyteDB.
+n8n 不支持其他 PostgreSQL 兼容衍生产品，例如 AlloyDB、CockroachDB 或 YugabyteDB。
 
-n8n's supported version range shifts once a year, when a new PostgreSQL major version gets its first minor release. In most years, this happens in November. Check this page for the current supported versions, rather than relying on a specific version number you've seen elsewhere.
+n8n 支持的版本范围每年变动一次，时间是新 PostgreSQL 大版本发布首个次要版本时。多数情况下这发生在 11 月。请以本页列出的当前支持版本为准，不要依赖你在别处看到的具体版本号。
 
-To use PostgresDB as the database, you can provide the following environment variables:
+要使用 PostgresDB 作为数据库，可以提供以下环境变量：
 
 * `DB_TYPE=postgresdb`
 * `DB_POSTGRESDB_DATABASE` (default: 'n8n')
@@ -56,10 +56,10 @@ To use PostgresDB as the database, you can provide the following environment var
 * `DB_POSTGRESDB_USER` (default: 'postgres')
 * `DB_POSTGRESDB_PASSWORD` (default: empty)
 * `DB_POSTGRESDB_SCHEMA` (default: 'public')
-* `DB_POSTGRESDB_SSL_CA` (default: undefined): Path to the server's CA certificate used to validate the connection (opportunistic encryption isn't supported)
-* `DB_POSTGRESDB_SSL_CERT` (default: undefined): Path to the client's TLS certificate
-* `DB_POSTGRESDB_SSL_KEY` (default: undefined): Path to the client's private key corresponding to the certificate
-* `DB_POSTGRESDB_SSL_REJECT_UNAUTHORIZED` (default: true): If TLS connections that fail validation should be rejected
+* `DB_POSTGRESDB_SSL_CA` (default: undefined)：用于验证连接的服务器 CA 证书路径（不支持机会性加密）
+* `DB_POSTGRESDB_SSL_CERT` (default: undefined)：客户端 TLS 证书的路径
+* `DB_POSTGRESDB_SSL_KEY` (default: undefined)：与证书对应的客户端私钥路径
+* `DB_POSTGRESDB_SSL_REJECT_UNAUTHORIZED` (default: true)：是否拒绝未通过验证的 TLS 连接
 
 ```bash
 export DB_TYPE=postgresdb
@@ -77,11 +77,11 @@ export DB_POSTGRESDB_SSL_REJECT_UNAUTHORIZED=false
 n8n start
 ```
 
-### Required permissions <a id="required-permissions"></a>
+### 所需权限 <a id="required-permissions"></a>
 
-n8n needs to create and modify the schemas of the tables it uses.
+n8n 需要创建并修改其所用表的结构。
 
-Recommended permissions:
+推荐权限：
 
 ```sql
 CREATE DATABASE n8n-db;
@@ -91,19 +91,19 @@ GRANT ALL PRIVILEGES ON DATABASE n8n-db TO n8n-user;
 
 ### TLS <a id="tls"></a>
 
-You can choose between these configurations:
+可以在以下配置中选择：
 
-* Not declaring (default): Connect with `SSL=off`
-* Declaring only the CA and unauthorized flag: Connect with `SSL=on` and verify the server's signature
-* Declaring `_{CERT,KEY}` and the above: Use the certificate and key for client TLS authentication
+* 不声明（默认）：以 `SSL=off` 连接
+* 只声明 CA 和 unauthorized 标志：以 `SSL=on` 连接并验证服务器签名
+* 声明 `_{CERT,KEY}` 及上述内容：使用证书和密钥进行客户端 TLS 身份验证
 
 ## SQLite <a id="sqlite"></a>
 
-This is the default database that gets used if nothing is defined.
+如果未做任何定义，这就是默认使用的数据库。
 
-The database file is located at: `~/.n8n/database.sqlite`
+数据库文件位于：`~/.n8n/database.sqlite`
 
-## Related resources
+## 相关资源
 
-* [Configure n8n](/deploy/host-n8n/configure-n8n/)
+* [配置 n8n](/deploy/host-n8n/configure-n8n/)
 

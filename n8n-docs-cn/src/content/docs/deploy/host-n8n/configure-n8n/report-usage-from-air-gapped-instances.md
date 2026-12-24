@@ -1,49 +1,49 @@
 ---
-title: "Report usage from air-gapped instances"
-description: "Set up n8n-airgap-monitoring to collect daily usage reports from self-hosted n8n instances in an air-gapped network, then share the report with n8n."
+title: "从物理隔离实例上报用量"
+description: "设置 n8n-airgap-monitoring，从物理隔离网络中的自托管 n8n 实例收集每日用量报告，然后与 n8n 分享该报告。"
 ---
 
 
-Set up n8n-airgap-monitoring to collect daily usage reports from self-hosted n8n instances in an air-gapped network, then share the report with n8n.
+设置 n8n-airgap-monitoring，从物理隔离网络中的自托管 n8n 实例收集每日用量报告，然后与 n8n 分享该报告。
 
-To report usage from n8n instances that can't reach the internet, you run the n8n-airgap-monitoring service inside your network, point every n8n instance at it and share the resulting usage report with n8n once per month.
+要上报无法访问互联网的 n8n 实例的用量，你需要在网络内运行 n8n-airgap-monitoring 服务，让每个 n8n 实例都指向它，然后每月一次把生成的用量报告分享给 n8n。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Air-gapped usage reporting is available on:
+物理隔离用量上报在以下方案中可用：
 
-* **Self-hosted:** Enterprise
+* **自托管**：Enterprise
 
-It isn't available on n8n Cloud.
+n8n Cloud 不提供此功能。
 
-Air-gapped usage reporting is available from n8n version 2.49.0 or 3.3.0.
+物理隔离用量上报自 n8n 2.49.0 或 3.3.0 版本起可用。
 
-Air-gapped licenses cost more than standard licenses.
+物理隔离许可证的价格高于标准许可证。
 :::
 
-This page gives an overview and the n8n configuration. The [n8n-airgap-monitoring user guide](https://github.com/n8n-io/n8n-airgap-monitoring/blob/main/docs/USER_GUIDE.md) on GitHub covers deploying the service, the report format, troubleshooting, and the full reference.
+本页提供概览和 n8n 配置。GitHub 上的 [n8n-airgap-monitoring 用户指南](https://github.com/n8n-io/n8n-airgap-monitoring/blob/main/docs/USER_GUIDE.md)涵盖服务部署、报告格式、故障排查和完整参考。
 
-## Check whether you need an air-gapped license
+## 检查你是否需要物理隔离许可证
 
-Most self-hosted n8n instances don't need to be air-gapped. With a standard license key, a self-hosted instance only contacts the n8n license server to activate and renew its license. On renewal, it sends:
+大多数自托管 n8n 实例并不需要物理隔离。使用标准许可证密钥时，自托管实例只在激活和续期许可证时联系 n8n 许可证服务器。续期时会发送：
 
-| Field               | Description                                                                                                                                                                                                               |
+| 字段                | 说明                                                                                                                                                                                                                      |
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `consumerId`        | Part of the license that n8n issued.                                                                                                                                                                                      |
-| `renewalToken`      | The renewal secret that n8n issued inside the license.                                                                                                                                                                    |
-| `tenantId`          | The license tenant number, `1` by default.                                                                                                                                                                                |
-| `deviceFingerprint` | The instance ID: a SHA-256 hash derived from the instance's encryption key, or an ID you set. The hash is one-way and contains no hardware or user data.                                                                  |
-| `productIdentifier` | The n8n version, for example `n8n-2.46.0`.                                                                                                                                                                                |
-| Usage counts        | Numbers only: `activeWorkflows`, `totalWorkflows`, `enabledUsers`, `totalUsers`, `totalCredentials`, `productionExecutions`, `productionRootExecutions`, `manualExecutions`, `activeWorkflowTriggers`, and `evaluations`. |
+| `consumerId`        | n8n 签发的许可证的一部分。                                                                                                                                                                                                |
+| `renewalToken`      | n8n 在许可证中签发的续期密钥。                                                                                                                                                                                            |
+| `tenantId`          | 许可证租户编号，默认为 `1`。                                                                                                                                                                                              |
+| `deviceFingerprint` | 实例 ID：由实例加密密钥派生的 SHA-256 哈希，或你设置的 ID。该哈希是单向的，不包含任何硬件或用户数据。                                                                                                                      |
+| `productIdentifier` | n8n 版本，例如 `n8n-2.46.0`。                                                                                                                                                                                             |
+| 用量计数            | 仅数字：`activeWorkflows`、`totalWorkflows`、`enabledUsers`、`totalUsers`、`totalCredentials`、`productionExecutions`、`productionRootExecutions`、`manualExecutions`、`activeWorkflowTriggers` 和 `evaluations`。         |
 
-The license server receives no workflows, execution data, credentials, or personal data.
+许可证服务器不会收到任何工作流、执行数据、凭据或个人数据。
 
-If your instances can't send this data, or can't reach the internet at all, you need an air-gapped license, and the rest of this page applies. Otherwise, a standard license key is simpler to run. See [Manage your license](/deploy/host-n8n/configure-n8n/manage-your-license/).
+如果你的实例无法发送这些数据，或完全无法访问互联网，你需要物理隔离许可证，本页其余内容适用。否则，标准许可证密钥更易于运行。参阅[管理你的许可证](/deploy/host-n8n/configure-n8n/manage-your-license/)。
 
-## How your air-gapped usage data reaches n8n
+## 你的物理隔离用量数据如何到达 n8n
 
-Your n8n instances send usage reports to the n8n-airgap-monitoring service inside your network, and a browser on your side sends the monthly usage to n8n.
+你的 n8n 实例把用量报告发送到你网络内的 n8n-airgap-monitoring 服务，然后由你这边的一台浏览器把每月用量发送给 n8n。
 
 ```mermaid
 flowchart LR
@@ -67,68 +67,68 @@ flowchart LR
     browser -- "send monthly usage" --> n8n
 ```
 
-The diagram shows three n8n instances, but the setup is the same for a single one.
+图中画了三个 n8n 实例，但只有一个实例时部署方式相同。
 
-Nothing inside your air-gapped environment opens a connection to the outside:
+物理隔离环境内的任何组件都不会向外部发起连接：
 
-1. Each n8n instance sends one usage report a day to the monitoring service.
-2. The monitoring service stores the reports. It only answers requests and makes no outbound requests.
-3. Once a month, someone on your team opens the monitoring service's submit page in a browser that can reach both the monitoring service and n8n. The submit page is at the root URL of the monitoring service and asks for your read token.
-4. The browser reads the usage of every finished month from the monitoring service and sends it to n8n.
+1. 每个 n8n 实例每天向监控服务发送一次用量报告。
+2. 监控服务存储这些报告。它只响应请求，不发起任何出站请求。
+3. 每月一次，由你的团队某人在一台既能访问监控服务又能访问 n8n 的浏览器中打开监控服务的提交页面。提交页面位于监控服务的根 URL，会要求输入你的读取令牌。
+4. 浏览器从监控服务读取每个已结束月份的用量，并发送给 n8n。
 
-The submit page lists each month with its status: **In progress** for the current month, **Pending** for a finished month that has not been submitted yet, and **Sent** for a month that n8n has received.
+提交页面列出每个月份及其状态：当前月份显示**进行中**，已结束但尚未提交的月份显示**待提交**，n8n 已接收的月份显示**已发送**。
 
 <figure><img src="/img/NhZ2UucG5n-airgap-monitoring-submit-usage.png" alt="Submit usage to n8n page listing each month with its status" width="450"><figcaption></figcaption></figure>
 
-This flow needs a browser that can reach both the monitoring service and n8n. If your environment doesn't allow that, you can still use air-gapped usage reporting. You can discuss the details of an alternative reporting channel with your n8n contact.
+这一流程需要一台既能访问监控服务又能访问 n8n 的浏览器。如果你的环境不允许，仍然可以使用物理隔离用量上报，可以与你的 n8n 联系人商议替代上报渠道的细节。
 
-## How air-gapped usage reporting works
+## 物理隔离用量上报的工作方式
 
-Air-gapped usage reporting has three parts:
+物理隔离用量上报由三部分组成：
 
-* **The n8n-airgap-monitoring service.** A small service that you host in your own network. It runs as one container with one volume and stores the reports it receives.
-* **The `instance-reporting` module.** An opt-in module in n8n. Once you enable it, an n8n instance sends one usage report a day to the monitoring service.
-* **The usage report.** A JSON payload you can share with n8n directly from your n8n-airgap-monitoring instance using your browser's internet connection (n8n-airgap-monitoring makes no outbound network requests itself). It lists every reporting instance and its billable execution counts.
+* **n8n-airgap-monitoring 服务**。由你在自己的网络中托管的小型服务。它以单个容器加一个卷的方式运行，存储收到的报告。
+* **`instance-reporting` 模块**。n8n 中的可选模块。启用后，n8n 实例每天向监控服务发送一次用量报告。
+* **用量报告**。一份 JSON 载荷，你可以用浏览器的互联网连接直接从你的 n8n-airgap-monitoring 实例分享给 n8n（n8n-airgap-monitoring 自身不发起任何出站网络请求）。它列出每个上报实例及其计费执行数。
 
-No data leaves your network unless you send the report to n8n yourself. The report contains execution counts, instance IDs, n8n versions, and the labels you choose. It doesn't contain workflows, execution data, or credentials.
+除非你亲自把报告发送给 n8n，否则没有任何数据离开你的网络。报告包含执行计数、实例 ID、n8n 版本以及你选择的标签，不包含工作流、执行数据或凭据。
 
-## Before you begin
+## 开始之前
 
-You need:
+你需要：
 
-* n8n instances from n8n version 2.49.0 or 3.3.0. Each instance needs an Enterprise license certificate set in `N8N_LICENSE_CERT`.
-* The `insights` module enabled on every instance. It's enabled by default.
-* A place to run one container with a persistent volume, such as Docker or Kubernetes.
-* A private network path from every n8n instance to the monitoring service.
+* n8n 2.49.0 或 3.3.0 及以上版本的 n8n 实例。每个实例都需要在 `N8N_LICENSE_CERT` 中设置企业版许可证证书。
+* 每个实例都启用 `insights` 模块。该模块默认启用。
+* 一个可以运行带持久卷的容器的地方，例如 Docker 或 Kubernetes。
+* 从每个 n8n 实例到监控服务的私有网络路径。
 
-## Set up air-gapped usage reporting
+## 设置物理隔离用量上报
 
-1. **Deploy the monitoring service.** Run the `ghcr.io/n8n-io/n8n-airgap-monitoring` image with a persistent volume and two required environment variables:
+1. **部署监控服务**。带持久卷运行 `ghcr.io/n8n-io/n8n-airgap-monitoring` 镜像，并设置两个必需的环境变量：
 
-   * `N8N_MONITORING_READ_TOKEN`: a secret string you generate. The submit page asks for it each time you open it.
-   * `N8N_MONITORING_REPORT_DESTINATION_URL`: the URL the submit page sends your monthly usage to.
+   * `N8N_MONITORING_READ_TOKEN`：你生成的机密字符串。每次打开提交页面都会要求输入它。
+   * `N8N_MONITORING_REPORT_DESTINATION_URL`：提交页面把每月用量发送到的 URL。
 
-   Follow [Self-host n8n-airgap-monitoring](https://github.com/n8n-io/n8n-airgap-monitoring/blob/main/docs/USER_GUIDE.md#1-self-host-n8n-airgap-monitoring) in the user guide, or use the [Helm chart](https://github.com/n8n-io/n8n-airgap-monitoring/blob/main/docs/charts/airgap-monitoring/README.md) on Kubernetes.
+   按用户指南中的[自托管 n8n-airgap-monitoring](https://github.com/n8n-io/n8n-airgap-monitoring/blob/main/docs/USER_GUIDE.md#1-self-host-n8n-airgap-monitoring)操作，或在 Kubernetes 上使用 [Helm chart](https://github.com/n8n-io/n8n-airgap-monitoring/blob/main/docs/charts/airgap-monitoring/README.md)。
 
-   <div data-gb-custom-block data-tag="hint" data-style="info" class="hint hint-info"><p>Your n8n contact shares the <code>N8N_MONITORING_REPORT_DESTINATION_URL</code> value with you.</p></div>
-2. **Enable reporting on every n8n instance.** Set the environment variables in [Enable reporting on every n8n instance](#enable-reporting-on-every-n8n-instance).
-3. **Share the usage report with n8n once per month.** Your n8n-airgap-monitoring service offers a web page that submits the collected data to n8n from a computer with internet access. See [How your air-gapped usage data reaches n8n](#how-your-air-gapped-usage-data-reaches-n8n).
+   <div data-gb-custom-block data-tag="hint" data-style="info" class="hint hint-info"><p>你的 n8n 联系人会向你提供 <code>N8N_MONITORING_REPORT_DESTINATION_URL</code> 的值。</p></div>
+2. **在每个 n8n 实例上启用上报**。设置[在每个 n8n 实例上启用上报](#在每个-n8n-实例上启用上报)中列出的环境变量。
+3. **每月一次与 n8n 分享用量报告**。你的 n8n-airgap-monitoring 服务提供一个网页，可以从有互联网接入的计算机把收集到的数据提交给 n8n。参见[你的物理隔离用量数据如何到达 n8n](#你的物理隔离用量数据如何到达-n8n)。
 
-## Keep the monitoring service off the public internet
+## 不要把监控服务暴露在公共互联网上
 
 :::danger
-Only your own n8n instances must be able to reach the monitoring service's write endpoint. Never expose it to the public internet.
+必须只允许你自己的 n8n 实例访问监控服务的写入端点。绝不要把它暴露在公共互联网上。
 :::
 
-The monitoring service accepts reports from any licensed n8n instance, so it can't tell your instances apart from anyone else's. Restrict access at the network level, for example with a private network or firewall rules. If you can't, [authenticate instances with a write token](https://github.com/n8n-io/n8n-airgap-monitoring/blob/main/docs/USER_GUIDE.md#alternative-authenticate-instances-with-a-write-token) instead. See [Network exposure](https://github.com/n8n-io/n8n-airgap-monitoring/blob/main/docs/USER_GUIDE.md#network-exposure) in the user guide for the options.
+监控服务接受来自任何持有许可证的 n8n 实例的报告，因此它无法把你的实例与别人的实例区分开。请在网络层面限制访问，例如使用私有网络或防火墙规则。如果做不到，可以改为[用写入令牌对实例进行身份验证](https://github.com/n8n-io/n8n-airgap-monitoring/blob/main/docs/USER_GUIDE.md#alternative-authenticate-instances-with-a-write-token)。各选项详见用户指南中的[网络暴露](https://github.com/n8n-io/n8n-airgap-monitoring/blob/main/docs/USER_GUIDE.md#network-exposure)。
 
-## Enable reporting on every n8n instance
+## 在每个 n8n 实例上启用上报
 
 :::caution
-Enable reporting on every n8n instance you run. An instance without these settings doesn't report, and n8n can't see its usage.
+必须在你运行的每个 n8n 实例上启用上报。没有这些设置的实例不会上报，n8n 也看不到它的用量。
 :::
 
-On each n8n instance, set these environment variables and restart the instance:
+在每个 n8n 实例上设置这些环境变量并重启实例：
 
 ```bash
 N8N_ENABLED_MODULES=instance-reporting
@@ -136,18 +136,18 @@ N8N_INSTANCE_REPORTING_BASE_URL=https://<monitoring-service-host>
 N8N_INSTANCE_REPORTING_LABEL=<optional-label>
 ```
 
-* `N8N_INSTANCE_REPORTING_BASE_URL` is the origin of the monitoring service only, without a path.
-* `N8N_INSTANCE_REPORTING_LABEL` is an optional name that helps you tell instances apart in the report.
-* If `N8N_ENABLED_MODULES` already lists other modules, add `instance-reporting` to the comma-separated list rather than replacing it.
-* In [queue mode](/deploy/host-n8n/configure-n8n/scaling/enable-queue-mode/) with multiple main instances, set the variables on every main instance.
+* `N8N_INSTANCE_REPORTING_BASE_URL` 只填监控服务的源（origin），不带路径。
+* `N8N_INSTANCE_REPORTING_LABEL` 是可选名称，帮助你在报告中区分实例。
+* 如果 `N8N_ENABLED_MODULES` 已经列出了其他模块，请把 `instance-reporting` 追加到这个逗号分隔列表中，而不是替换它。
+* 在多个 main 实例的[队列模式](/deploy/host-n8n/configure-n8n/scaling/enable-queue-mode/)下，每个 main 实例都要设置这些变量。
 
-Each instance then reports once a day. To check that every instance is reporting, see [Monitoring the health of n8n-airgap-monitoring](https://github.com/n8n-io/n8n-airgap-monitoring/blob/main/docs/USER_GUIDE.md#monitoring-the-health-of-n8n-airgap-monitoring) in the user guide.
+之后每个实例每天上报一次。要确认每个实例都在上报，请参阅用户指南中的[监控 n8n-airgap-monitoring 的健康状况](https://github.com/n8n-io/n8n-airgap-monitoring/blob/main/docs/USER_GUIDE.md#monitoring-the-health-of-n8n-airgap-monitoring)。
 
-## Related resources
+## 相关资源
 
-* [Configure n8n](/deploy/host-n8n/configure-n8n/)
-* [Manage your license](/deploy/host-n8n/configure-n8n/manage-your-license/)
-* [n8n-airgap-monitoring user guide](https://github.com/n8n-io/n8n-airgap-monitoring/blob/main/docs/USER_GUIDE.md)
+* [配置 n8n](/deploy/host-n8n/configure-n8n/)
+* [管理你的许可证](/deploy/host-n8n/configure-n8n/manage-your-license/)
+* [n8n-airgap-monitoring 用户指南](https://github.com/n8n-io/n8n-airgap-monitoring/blob/main/docs/USER_GUIDE.md)
 * [n8n-airgap-monitoring Helm chart](https://github.com/n8n-io/n8n-airgap-monitoring/blob/main/docs/charts/airgap-monitoring/README.md)
-* [n8n-airgap-monitoring on GitHub](https://github.com/n8n-io/n8n-airgap-monitoring)
+* [GitHub 上的 n8n-airgap-monitoring](https://github.com/n8n-io/n8n-airgap-monitoring)
 

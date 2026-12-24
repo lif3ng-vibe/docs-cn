@@ -1,15 +1,15 @@
 ---
-title: "Enable modules in Code node"
-description: "Allow the use of both built-in and external modules within the Code node."
+title: "在 Code 节点中启用模块"
+description: "允许在 Code 节点中同时使用内置模块和外部模块。"
 ---
 
 
-Allow the use of both built-in and external modules within the Code node.
+允许在 Code 节点中同时使用内置模块和外部模块。
 
-For security reasons, the Code node restricts importing modules. It's possible to lift that restriction for built-in and external modules by setting the following environment variables:
+出于安全考虑，Code 节点限制了模块导入。通过设置以下环境变量，可以为内置模块和外部模块解除这一限制：
 
-* `NODE_FUNCTION_ALLOW_BUILTIN`: For built-in modules
-* `NODE_FUNCTION_ALLOW_EXTERNAL`: For external modules sourced from n8n/node\_modules directory. External module support is disabled when an environment variable isn't set.
+* `NODE_FUNCTION_ALLOW_BUILTIN`：针对内置模块
+* `NODE_FUNCTION_ALLOW_EXTERNAL`：针对来自 n8n/node\_modules 目录的外部模块。未设置该环境变量时，外部模块支持处于禁用状态。
 
 ```bash
 # Allows usage of all builtin modules <a id="allows-usage-of-all-builtin-modules"></a>
@@ -26,14 +26,13 @@ export NODE_FUNCTION_ALLOW_EXTERNAL=moment,lodash
 ```
 
 :::note
-**If using Task Runners**
+**如果启用了任务运行器**
 
-If n8n instance is setup with [Task Runners](/deploy/host-n8n/configure-n8n/set-up-task-runners/), add the environment variables to the Task Runners instead to the main n8n node.
+如果 n8n 实例配置了[任务运行器（Task Runners）](/deploy/host-n8n/configure-n8n/set-up-task-runners/)，请把这些环境变量加到任务运行器上，而不是加到主 n8n 节点上。
 :::
 
-Refer to [Environment variables reference](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/nodes/) for more information on these variables.
+关于这些变量的更多信息，请参阅[环境变量参考](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/nodes/)。
 
-## Related resources
+## 相关资源
 
-* [Configuration examples](/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/)
-
+* [配置示例](/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/)

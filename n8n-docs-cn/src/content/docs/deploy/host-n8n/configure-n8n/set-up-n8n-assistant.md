@@ -328,7 +328,7 @@ N8N_INSTANCE_AI_MODEL_API_FORMAT=chat
 | `N8N_INSTANCE_AI_MODEL_HEADERS`    | Extra HTTP headers for every model request, as a JSON object of header names and values. n8n doesn't send them for Google Vertex AI, Amazon Bedrock, Microsoft Foundry, or OpenRouter models, or for a model connection saved in **Instance settings > Assistant**. n8n ignores a value that isn't a JSON object. |
 | `N8N_INSTANCE_AI_MODEL_API_FORMAT` | API format for an `openai/` model on a custom endpoint. `auto` (default) tries the Responses API first and then Chat Completions. `responses` uses the Responses API only. `chat` uses Chat Completions.                                                                                                          |
 
-For request labels and stream timeouts, see [Custom endpoints and model gateways](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/n8n-assistant/#custom-endpoints-and-model-gateways). For output token limits, see [Model](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/n8n-assistant/#model).
+For request labels and stream timeouts, see [Custom endpoints and model gateways](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/n8n-assistant/#自定义端点与模型网关). For output token limits, see [Model](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/n8n-assistant/#模型).
 
 ### Use Google Vertex AI
 
