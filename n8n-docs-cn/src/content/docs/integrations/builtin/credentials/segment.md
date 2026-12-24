@@ -1,31 +1,30 @@
 ---
-title: "Segment credentials"
+title: "Segment 凭据"
 ---
 
 
-Documentation for Segment credentials. Use these credentials to authenticate Segment in n8n, a workflow automation platform.
+Segment 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Segment 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Segment](/integrations/builtin/app-nodes/n8n-nodes-base-segment/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Segment](https://segment.com/) account.
+创建一个 [Segment](https://segment.com/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Segment's Sources documentation](https://segment.com/docs/connections/sources/) for more information about the service.
+更多关于该服务的信息，参见 [Segment 的 Sources 文档](https://segment.com/docs/connections/sources/)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* A **Write Key**: To get a Write Key, go to **Sources > Add Source**. Add a **Node.js** source and copy that write key to add to your n8n credential.
+* 一个 **Write Key**：要获取 Write Key，前往 **Sources > Add Source**。添加一个 **Node.js** 源，并复制其 write key 填入你的 n8n 凭据。
 
-Refer to [Locate your Write Key](https://segment.com/docs/connections/find-writekey/) for more information.
-
+更多信息参见 [Locate your Write Key](https://segment.com/docs/connections/find-writekey/)。

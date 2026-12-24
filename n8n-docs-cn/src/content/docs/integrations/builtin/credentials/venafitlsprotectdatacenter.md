@@ -1,37 +1,36 @@
 ---
-title: "Venafi TLS Protect Datacenter credentials"
+title: "Venafi TLS Protect Datacenter 凭据"
 ---
 
 
-Documentation for Venafi TLS Protect Datacenter credentials. Use these credentials to authenticate Venafi TLS Protect Datacenter in n8n, a workflow automation platform.
+Venafi TLS Protect Datacenter 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Venafi TLS Protect Datacenter 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Venafi TLS Protect Datacenter node](/integrations/builtin/app-nodes/n8n-nodes-base-venafitlsprotectdatacenter/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-* Create a Venafi [TLS Protect Datacenter](https://www.paloaltonetworks.com/network-security/next-gen-trust-security/certificate-manager) account.
-* Set the expiration and refresh time for tokens. Refer to [Setting up token authentication](https://docs.venafi.com/Docs/current/TopNav/Content/SDK/AuthSDK/t-SDKa-Setup-OAuth.php) for more information.
-* Create an [API integration](https://docs.venafi.com/Docs/current/TopNav/Content/API-ApplicationIntegration/c-APIAppIntegrations-about.php) in **API > Integrations**. Refer to [Integrating other systems with Venafi products](https://docs.venafi.com/Docs/current/TopNav/Content/API-ApplicationIntegration/t-APIAppIntegrations-creating.php) for detailed instructions.
-  * Take note of the Client ID for your integration.
-  * Choose the scopes needed for the operations you want to perform within n8n. Refer to the scopes table in [Integrating other systems with Venafi products](https://docs.venafi.com/Docs/current/TopNav/Content/API-ApplicationIntegration/t-APIAppIntegrations-creating.php) for more details on available scopes.
+* 创建一个 Venafi [TLS Protect Datacenter](https://www.paloaltonetworks.com/network-security/next-gen-trust-security/certificate-manager) 账户。
+* 设置 token 的过期时间和刷新时间。更多信息参见 [Setting up token authentication](https://docs.venafi.com/Docs/current/TopNav/Content/SDK/AuthSDK/t-SDKa-Setup-OAuth.php)。
+* 在 **API > Integrations** 中创建一个 [API integration](https://docs.venafi.com/Docs/current/TopNav/Content/API-ApplicationIntegration/c-APIAppIntegrations-about.php)。详细步骤参见 [Integrating other systems with Venafi products](https://docs.venafi.com/Docs/current/TopNav/Content/API-ApplicationIntegration/t-APIAppIntegrations-creating.php)。
+  * 记下你集成的 Client ID。
+  * 选择你在 n8n 中要执行的操作所需的 scope。可用 scope 的更多细节，参见 [Integrating other systems with Venafi products](https://docs.venafi.com/Docs/current/TopNav/Content/API-ApplicationIntegration/t-APIAppIntegrations-creating.php) 中的 scope 表。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API integration
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Venafi's API integration documentation](https://docs.venafi.com/Docs/currentSDK/TopNav/Content/SDK/WebSDK/c-sdk-AboutThisGuide.php) for more information about the service.
+更多关于该服务的信息，参见 [Venafi 的 API integration 文档](https://docs.venafi.com/Docs/currentSDK/TopNav/Content/SDK/WebSDK/c-sdk-AboutThisGuide.php)。
 
-## Using API integration <a id="using-api-integration"></a>
+## 使用 API integration <a id="using-api-integration"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* A **Domain**: Enter your Venafi TLS Protect Datacenter domain.
-* A **Client ID**: Enter the **Client ID** from your API integration. Refer to the information and links in [Prerequisites](#prerequisites) for more information on creating an API integration.
-* A **Username**: Enter your username.
-* A **Password**: Enter your password.
-* **Allow Self-Signed Certificates**: If turned on, the credential will allow self-signed certificates.
-
+* **Domain**（域名）：填入你的 Venafi TLS Protect Datacenter 域名。
+* **Client ID**：填入来自你 API integration 的 **Client ID**。创建 API integration 的更多信息参见 [前置条件](#prerequisites) 中的说明和链接。
+* **Username**（用户名）：填入你的用户名。
+* **Password**（密码）：填入你的密码。
+* **Allow Self-Signed Certificates**：开启后，凭据将允许自签名证书。

@@ -1,60 +1,59 @@
 ---
-title: "MQTT credentials"
+title: "MQTT 凭据"
 ---
 
 
-Documentation for MQTT credentials. Use these credentials to authenticate MQTT in n8n, a workflow automation platform.
+MQTT 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 MQTT 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [MQTT](/integrations/builtin/app-nodes/n8n-nodes-base-mqtt/)
 * [MQTT Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-mqtttrigger/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Install an [MQTT broker](https://mqtt.org/).
+安装一个 [MQTT broker](https://mqtt.org/)。
 
-MQTT provides a list of Servers/Brokers at [MQTT Software](https://mqtt.org/software/).
+MQTT 在 [MQTT Software](https://mqtt.org/software/) 页面提供了服务器/broker 清单。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * Broker connection
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [MQTT's documentation](https://mqtt.org/) for more information about the MQTT protocol.
+更多关于 MQTT 协议的信息，参见 [MQTT 的文档](https://mqtt.org/)。
 
-Refer to your broker provider's documentation for more detailed configuration and details.
+更详细的配置和细节参见你的 broker 提供商的文档。
 
-## Using broker connection <a id="using-broker-connection"></a>
+## 使用 broker connection <a id="using-broker-connection"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* Your MQTT broker's **Protocol**
-* The **Host**
-* The **Port**
-* A **Username** and **Password** to authenticate with
-* If you're using **SSL**, the relevant certificates and keys
+* 你的 MQTT broker 的 **Protocol**
+* **Host**
+* **Port**
+* 用于身份验证的 **Username** 和 **Password**
+* 如果使用 **SSL**，还需要相关证书和密钥
 
-To set things up:
+设置步骤：
 
-1. Select the broker's **Protocol**, which determines the URL n8n uses. Options include:
-   * **Mqtt**: Begin the URL with the standard `mqtt:` protocol.
-   * **Mqtts**: Begin the URL with the secure `mqtts:` protocol.
-   * **Ws**: Begin the URL with the WebSocket `ws:` protocol.
-2. Enter your broker **Host**.
-3. Enter the **Port** number n8n should use to connect to the broker host.
-4. Enter the **Username** to log into the broker as.
-5. Enter that user's **Password**.
-6. If you want to receive QoS 1 and 2 messages while offline, turn off the **Clean Session** toggle.
-7. Enter a **Client ID** you'd like the credential to use. If you leave this blank, n8n will generate one for you. You can use a fixed or expression-based Client ID.
-   * Client IDs can be useful to identify and track connection access. n8n recommends using something with `n8n` in it for easier auditing.
-8. If your MQTT broker uses SSL, turn the **SSL** toggle on. Once you turn it on:
-   1. Select whether to use **Passwordless** connection with certificates, which is like the SASL mechanism EXTERNAL. If turned on:
-      1. Select whether to **Reject Unauthorized Certificate**: If turned off, n8n will connect even if the certificate validation fails.
-      2. Add an SSL **Client Certificate**.
-      3. Add an SSL **Client Key** for the Client Certificate.
-   2. One or more SSL **CA Certificates**.
+1. 选择 broker 的 **Protocol**，它决定 n8n 使用的 URL。选项包括：
+   * **Mqtt**：URL 以标准 `mqtt:` 协议开头。
+   * **Mqtts**：URL 以安全的 `mqtts:` 协议开头。
+   * **Ws**：URL 以 WebSocket 的 `ws:` 协议开头。
+2. 输入 broker 的 **Host**。
+3. 输入 n8n 连接 broker 主机要用的 **Port** 端口号。
+4. 输入登录 broker 要用的 **Username**。
+5. 输入该用户的 **Password**。
+6. 如果你想在离线时也接收 QoS 1 和 QoS 2 消息，请关闭 **Clean Session** 开关。
+7. 输入你想让凭据使用的 **Client ID**。留空则 n8n 会自动生成一个。可以使用固定的或基于表达式的 Client ID。
+   * Client ID 有助于识别和追踪连接访问。n8n 建议使用包含 `n8n` 字样的名称，便于审计。
+8. 如果你的 MQTT broker 使用 SSL，请打开 **SSL** 开关。打开后：
+   1. 选择是否使用带证书的 **Passwordless** 连接，类似 SASL 的 EXTERNAL 机制。如果开启：
+      1. 选择是否 **Reject Unauthorized Certificate**：关闭时，即使证书验证失败 n8n 也会继续连接。
+      2. 添加一个 SSL **Client Certificate**。
+      3. 为 Client Certificate 添加一个 SSL **Client Key**。
+   2. 一个或多个 SSL **CA Certificates**。
 
-Refer to your MQTT broker provider's documentation for more detailed configuration instructions.
-
+更详细的配置说明参见你的 MQTT broker 提供商的文档。

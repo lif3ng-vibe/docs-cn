@@ -64,7 +64,7 @@ n8n 在每次构建时都会检查版本 2 的原生组件能否在官方 n8n Do
 * **恢复导出文件**：取消发布版本 2 工作流。然后把切换步骤 1 中的文件导入一个新的空工作流（**Workflow menu** > **Import JSON**），或者（如果你的套餐保留了历史记录）从[工作流历史](/build/manage-workflows/view-change-history/)恢复上一个版本。如果导入清除了凭据，请重新选择 Kafka 凭据，然后发布恢复后的工作流。
 * **编辑工作流 JSON**：取消发布版本 2 工作流并导出它（**Workflow menu** > **Export JSON**）。在该文件的副本中，为 Kafka 节点设置 `"typeVersion": 1`，然后把该副本导入一个新的空工作流。如果导入清除了凭据，请重新选择 Kafka 凭据，然后发布恢复后的工作流。从节点面板添加的节点是版本 2，因此新增节点并不能让你回退。
 
-要用版本 2 消费消息（包括如何选择 consumer group ID），参见 [Kafka Trigger version 2](/integrations/builtin/trigger-nodes/n8n-nodes-base-kafkatrigger/#kafka-trigger-version-2)。
+要用版本 2 消费消息（包括如何选择 consumer group ID），参见 [Kafka Trigger version 2](/integrations/builtin/trigger-nodes/n8n-nodes-base-kafkatrigger/#kafka-trigger-版本-2-)。
 
 ## 模板与示例 <a id="templates-and-examples"></a>
 

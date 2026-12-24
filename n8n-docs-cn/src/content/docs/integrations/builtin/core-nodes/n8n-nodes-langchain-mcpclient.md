@@ -14,7 +14,7 @@ MCP Client 节点是一个 [Model Context Protocol（MCP）](https://modelcontex
 :::note
 **凭据**
 
-MCP Client 节点支持 [Bearer](/integrations/builtin/credentials/httprequest/#using-bearer-auth)、通用 [header](/integrations/builtin/credentials/httprequest/#using-header-auth)、多 header 和 [OAuth2](/integrations/builtin/credentials/mcp/#using-oauth2) 身份验证方法。
+MCP Client 节点支持 [Bearer](/integrations/builtin/credentials/httprequest/#using-bearer-auth)、通用 [header](/integrations/builtin/credentials/httprequest/#using-header-auth)、多 header 和 [OAuth2](/integrations/builtin/credentials/mcp/#使用-oauth2-) 身份验证方法。
 :::
 
 ## 节点参数 <a id="node-parameters"></a>
@@ -23,7 +23,7 @@ MCP Client 节点支持 [Bearer](/integrations/builtin/credentials/httprequest/#
 
 * **Server Transport**：要连接的 MCP Server 端点使用的传输协议。
 * **MCP Endpoint URL**：外部 MCP Server 的 URL。例如 `https://mcp.notion.com/mcp`。
-* **Authentication**：连接 MCP 服务器的身份验证方法。MCP Client 节点支持 [bearer](/integrations/builtin/credentials/httprequest/#using-bearer-auth)、通用 [header](/integrations/builtin/credentials/httprequest/#using-header-auth)、多 header 和 [OAuth2](/integrations/builtin/credentials/mcp/#using-oauth2) 身份验证。选择 **None** 则尝试不进行身份验证直接连接。
+* **Authentication**：连接 MCP 服务器的身份验证方法。MCP Client 节点支持 [bearer](/integrations/builtin/credentials/httprequest/#using-bearer-auth)、通用 [header](/integrations/builtin/credentials/httprequest/#using-header-auth)、多 header 和 [OAuth2](/integrations/builtin/credentials/mcp/#使用-oauth2-) 身份验证。选择 **None** 则尝试不进行身份验证直接连接。
   * **Multiple Headers Auth**：当 MCP 服务器需要多个 header（例如一个 API key 和一个用户名）时使用。在凭据中把每个 header 添加为一对 **Name** 和 **Value**。可以按需添加任意数量的 header。
 * **Tool**：选择节点中要使用的工具。工具列表会自动从外部 MCP 服务器获取。
 * **Input Mode**：

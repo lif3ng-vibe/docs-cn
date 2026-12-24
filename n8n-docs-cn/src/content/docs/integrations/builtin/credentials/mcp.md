@@ -30,7 +30,7 @@ MCP 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据�
 * **Resource URL**：可选。MCP 服务器要求的确切受保护资源 URL。留空则让 n8n 自动从服务器发现。
 
 :::note
-**自动注册遇到问题？**
+**自动注册遇到问题**？
 
 如果 OAuth2 流程中出现与重定向 URI 不匹配或无效相关的错误，请仔细检查你的 MCP 服务器的 Dynamic Client Registration 端点是否配置为接受凭据中显示的 n8n OAuth Redirect URL（必须完全一致）。
 

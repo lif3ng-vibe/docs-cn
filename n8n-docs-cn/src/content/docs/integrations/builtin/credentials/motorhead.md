@@ -1,48 +1,47 @@
 ---
-title: "Motorhead credentials"
+title: "Motorhead 凭据"
 ---
 
 
-Documentation for the Motorhead credentials. Use these credentials to authenticate Motorhead in n8n, a workflow automation platform.
+Motorhead 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Motorhead 的身份验证。
 
 :::caution
-**Feature availability**
+**功能可用性**
 
-The Motorhead project is no longer maintained. The [Motorhead node](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-memorymotorhead/) is deprecated from n8n 2.8.0, and will be removed in a future version. See [Deprecated and versioned nodes](/integrations/builtin/deprecated-nodes/) for details.
+Motorhead 项目已不再维护。[Motorhead 节点](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-memorymotorhead/)自 n8n 2.8.0 起已弃用，并将在未来版本中移除。详情参见 [Deprecated and versioned nodes](/integrations/builtin/deprecated-nodes/)。
 :::
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Motorhead](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-memorymotorhead/)
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Motorhead's API documentation](https://docs.getmetal.io/rest-api/introduction) for more information about the service.
+更多关于该服务的信息，参见 [Motorhead 的 API 文档](https://docs.getmetal.io/rest-api/introduction)。
 
-View n8n's [Advanced AI](/build/integrate-ai/) documentation.
+查看 n8n 的 [Advanced AI](/build/integrate-ai/) 文档。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need a [Motorhead](https://www.metal.ai/) account and:
+要配置此凭据，你需要一个 [Motorhead](https://www.metal.ai/) 账户，以及：
 
-* Your **Host** URL
-* An **API Key**
-* A **Client ID**
+* 你的 **Host** URL
+* 一个 **API Key**
+* 一个 **Client ID**
 
-To set it up, you'll generate an API key:
+设置时需要先生成一个 API key：
 
-1. If you're self-hosting Motorhead, update the **Host** URL to match your Motorhead URL.
-2. In Motorhead, go to **Settings > Organization**.
-3. In the **API Keys** section, select **Create**.
-4. Enter a **Name** for your API Key, like `n8n integration`.
-5. Select **Generate**.
-6. Copy the **apiKey** and enter it in your n8n credential.
-7. Return to the API key list.
-8. Copy the **clientID** for the key and enter it as the **Client ID** in your n8n credential.
+1. 如果你自托管 Motorhead，把 **Host** URL 改成你的 Motorhead URL。
+2. 在 Motorhead 中，前往 **Settings > Organization**。
+3. 在 **API Keys** 部分，选择 **Create**。
+4. 为 API key 输入一个 **Name**，例如 `n8n integration`。
+5. 选择 **Generate**。
+6. 复制 **apiKey**，填入你的 n8n 凭据。
+7. 回到 API key 列表。
+8. 复制该 key 的 **clientID**，填入 n8n 凭据的 **Client ID**。
 
-Refer to [Generate an API key](https://docs.getmetal.io/guides/misc-get-keys) for more information.
-
+更多信息参见 [Generate an API key](https://docs.getmetal.io/guides/misc-get-keys)。

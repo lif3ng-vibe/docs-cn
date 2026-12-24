@@ -1,32 +1,31 @@
 ---
-title: "SyncroMSP credentials"
+title: "SyncroMSP 凭据"
 ---
 
 
-Documentation for SyncroMSP credentials. Use these credentials to authenticate SyncroMSP in n8n, a workflow automation platform.
+SyncroMSP 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 SyncroMSP 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [SyncroMSP](/integrations/builtin/app-nodes/n8n-nodes-base-syncromsp/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [SyncroMSP](https://syncromsp.com/) account.
+创建一个 [SyncroMSP](https://syncromsp.com/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [SyncroMSP's API documentation](https://api-docs.syncromsp.com/) for more information about the service.
+更多关于该服务的信息，参见 [SyncroMSP 的 API 文档](https://api-docs.syncromsp.com/)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* An **API Key**: Called an **API token** in SyncroMSP. To create an API token, go to your **user menu > Profile/Password > API Tokens** and select the option to **Create New Token**. Select **Custom Permissions** to enter a name for your token and adjust the permissions to match your requirements.
-* Your **Subdomain**: Enter your SyncroMSP subdomain. This is visible in the URL of your SyncroMSP, located between `https://` and `.syncromsp.com`. If your full URL is `https://n8n-instance.syncromsp.com`, you'd enter `n8n-instance` as the subdomain.
+* **API Key**：在 SyncroMSP 中称为 **API token**。要创建 API token，前往你的 **user menu > Profile/Password > API Tokens**，选择 **Create New Token** 选项。选择 **Custom Permissions** 可为 token 命名，并按你的需求调整权限。
+* **Subdomain**（子域名）：填入你的 SyncroMSP 子域名。它显示在 SyncroMSP 的 URL 中，位于 `https://` 和 `.syncromsp.com` 之间。如果你的完整 URL 是 `https://n8n-instance.syncromsp.com`，则子域名填 `n8n-instance`。
 
-Refer to [API Tokens](https://docs.syncromsp.com/imported/api-tokens) for more information on creating new tokens.
-
+创建新 token 的更多信息参见 [API Tokens](https://docs.syncromsp.com/imported/api-tokens)。

@@ -1,30 +1,29 @@
 ---
-title: "Rundeck credentials"
+title: "Rundeck 凭据"
 ---
 
 
-Documentation for Rundeck credentials. Use these credentials to authenticate Rundeck in n8n, a workflow automation platform.
+Rundeck 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Rundeck 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Rundeck](/integrations/builtin/app-nodes/n8n-nodes-base-rundeck/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a user account on a [Rundeck](https://www.rundeck.com/) server.
+在 [Rundeck](https://www.rundeck.com/) 服务器上创建一个用户账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API token
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Rundeck's API documentation](https://docs.rundeck.com/docs/api/) for more information about the service.
+更多关于该服务的信息，参见 [Rundeck 的 API 文档](https://docs.rundeck.com/docs/api/)。
 
-## Using API token <a id="using-api-token"></a>
+## 使用 API token <a id="using-api-token"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* Your **URL**: Enter the base URL of your Rundeck server, for example `http://myserver:4440`. Refer to [URLs](https://docs.rundeck.com/docs/api/#urls) for more information.
-* A user API **Token**: To generate a user API token, go to your **Profile > User API Tokens**. Refer to [User API tokens](https://docs.rundeck.com/docs/manual/10-user.html#user-api-tokens) for more information.
-
+* 你的 **URL**：输入 Rundeck 服务器的基础 URL，例如 `http://myserver:4440`。更多信息参见 [URLs](https://docs.rundeck.com/docs/api/#urls)。
+* 一个用户 API **Token**：要生成用户 API token，前往你的 **Profile > User API Tokens**。更多信息参见 [User API tokens](https://docs.rundeck.com/docs/manual/10-user.html#user-api-tokens)。

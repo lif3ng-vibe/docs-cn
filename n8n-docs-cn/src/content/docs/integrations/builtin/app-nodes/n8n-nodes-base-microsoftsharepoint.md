@@ -21,7 +21,7 @@ title: "Microsoft SharePoint"
 节点的版本 2 通过 **Authentication** 下拉框提供两种登录方式：
 
 * **Microsoft OAuth2 (Graph)**：以个人身份登录，使用通用的 [Microsoft OAuth2 凭据](/integrations/builtin/credentials/microsoft/)。在凭据的 **Scope** 字段中填入节点需要的 scope：读取用 `Sites.Read.All`，写入用 `Sites.ReadWrite.All`。还要包含 `openid offline_access`，凭据才能刷新 token。例如，要执行此节点的全部操作，可填写：`openid offline_access Sites.ReadWrite.All`。如果你的组织按站点逐一授权，请改用 `openid offline_access Sites.Selected`，并参见[按站点授权](#按站点授权)。
-* **Microsoft Entra Service Principal (App-Only)**：以应用身份登录，适用于没有用户在场的无人值守工作流，使用 [Microsoft Entra Service Principal 凭据](/integrations/builtin/credentials/microsoftentraserviceprincipal/)。为应用注册授予 `Sites.Read.All` 应用程序权限（读取）和 `Sites.ReadWrite.All`（写入），并取得管理员同意。如果只想让应用访问特定站点，请改为授予 `Sites.Selected`，并[按站点授予访问权限](/integrations/builtin/credentials/microsoftentraserviceprincipal/#grant-access-per-site)。
+* **Microsoft Entra Service Principal (App-Only)**：以应用身份登录，适用于没有用户在场的无人值守工作流，使用 [Microsoft Entra Service Principal 凭据](/integrations/builtin/credentials/microsoftentraserviceprincipal/)。为应用注册授予 `Sites.Read.All` 应用程序权限（读取）和 `Sites.ReadWrite.All`（写入），并取得管理员同意。如果只想让应用访问特定站点，请改为授予 `Sites.Selected`，并[按站点授予访问权限](/integrations/builtin/credentials/microsoftentraserviceprincipal/#逐站点授予访问权-)。
 
 节点的版本 1 使用节点专用的 [Microsoft SharePoint 凭据](/integrations/builtin/credentials/microsoft/#sharepoint)。版本 2 不再提供该凭据：它的 token 面向较旧的 SharePoint REST API，无法用于 Microsoft Graph。
 :::
@@ -70,7 +70,7 @@ title: "Microsoft SharePoint"
 
 设置按站点授权：
 
-* **以应用身份登录**：给应用注册授予 `Sites.Selected` 应用程序权限并取得管理员同意，然后为每个站点授予应用 `read` 或 `write` 访问权限。参见 [Grant access per site](/integrations/builtin/credentials/microsoftentraserviceprincipal/#grant-access-per-site)，或 [Provision a SharePoint app registration with the Azure CLI](/integrations/builtin/credentials/microsoftentraserviceprincipal-sharepoint/)——后者提供包含权限清单的复制即用配置。
+* **以应用身份登录**：给应用注册授予 `Sites.Selected` 应用程序权限并取得管理员同意，然后为每个站点授予应用 `read` 或 `write` 访问权限。参见 [Grant access per site](/integrations/builtin/credentials/microsoftentraserviceprincipal/#逐站点授予访问权-)，或 [Provision a SharePoint app registration with the Azure CLI](/integrations/builtin/credentials/microsoftentraserviceprincipal-sharepoint/)——后者提供包含权限清单的复制即用配置。
 * **以个人身份登录**：把凭据的 **Scope** 字段设为 `openid offline_access Sites.Selected`。按站点的授权同样要授予应用注册，且已登录的账户也需要能访问该站点。
 
 ## 与版本 1 相比的变更
@@ -86,7 +86,7 @@ title: "Microsoft SharePoint"
 * **按站点权限下站点搜索失败**。只有按站点访问权限的凭据无法通过 Microsoft Graph 列出站点。请把 **Site** 字段切换到 **By URL** 或 **By ID** 模式；如果需要搜索，则授予租户级读取权限（`Sites.Read.All` 或 `Sites.ReadWrite.All`）。
 * **403 错误指明了缺失的权限**。节点的权限错误会指出该操作所需的 Microsoft Graph 权限，例如 `Sites.ReadWrite.All (or Sites.Selected granted with write access for this site)`。授予该权限（应用程序权限需要管理员同意），然后重试。使用按站点授权时，还要确认应用已被授权访问你正在使用的站点。
 * **Service Principal 凭据测试通过但操作失败**。自 n8n 2.40.0 起，连接测试只检查应用注册能否登录，不检查它持有哪些权限。请确认 SharePoint 应用程序权限已取得管理员同意；使用按站点授权时，还要确认应用已被授权访问该站点。参见 [Microsoft Entra Service Principal 凭据文档](/integrations/builtin/credentials/microsoftentraserviceprincipal/)。
-* **连接凭据时报 AADSTS 错误码**。Microsoft 拒绝了登录或 token 交换，例如 AADSTS7000215（客户端密钥无效）、AADSTS7000222（客户端密钥过期）或 AADSTS700027（证书断言被拒绝）。参见 [Microsoft Entra Service Principal 凭据文档中的常见问题](/integrations/builtin/credentials/microsoftentraserviceprincipal/#common-issues)。
+* **连接凭据时报 AADSTS 错误码**。Microsoft 拒绝了登录或 token 交换，例如 AADSTS7000215（客户端密钥无效）、AADSTS7000222（客户端密钥过期）或 AADSTS700027（证书断言被拒绝）。参见 [Microsoft Entra Service Principal 凭据文档中的常见问题](/integrations/builtin/credentials/microsoftentraserviceprincipal/#常见问题)。
 * **上传超过 250 MB 的文件失败**。**File: Upload** 和 **File: Update** 在单个请求中发送内容，上限为 250 MB。目前不支持分段上传更大的文件。
 * **过滤大列表失败**。SharePoint 只对超过 5,000 条的列表在索引列上过滤。请在 SharePoint 中添加索引（**List settings** > **Indexed columns**），或改用已建索引的列过滤。
 * **创建或更新条目时报唯一性约束错误**。列表中的某列强制唯一值，而你要写入的值已存在于另一个条目上。请更改该值，或在 SharePoint 中放宽该列的 **Enforce unique values**。

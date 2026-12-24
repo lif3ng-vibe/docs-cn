@@ -1,29 +1,28 @@
 ---
-title: "Travis CI credentials"
+title: "Travis CI 凭据"
 ---
 
 
-Documentation for Travis CI credentials. Use these credentials to authenticate Travis CI in n8n, a workflow automation platform.
+Travis CI 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Travis CI 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Travis CI](/integrations/builtin/app-nodes/n8n-nodes-base-travisci/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Travis CI](https://travis-ci.com/) account.
+创建一个 [Travis CI](https://travis-ci.com/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API token
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Travis CI's API documentation](https://docs.travis-ci.com/user/developer/) for more information about the service.
+更多关于该服务的信息，参见 [Travis CI 的 API 文档](https://docs.travis-ci.com/user/developer/)。
 
-## Using API token <a id="using-api-token"></a>
+## 使用 API token <a id="using-api-token"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* An **API Token**: Get your API token from **Account Settings >** [**API Token**](https://packagecloud.io/api_token) or generate one through the Travis CI [command line client](https://github.com/travis-ci/travis.rb#installation) .
-
+* **API Token**：从 **Account Settings >** [**API Token**](https://packagecloud.io/api_token) 获取，或通过 Travis CI [命令行客户端](https://github.com/travis-ci/travis.rb#installation)生成。

@@ -235,7 +235,7 @@ Service principal secret 的有效期最长为 730 天。secret 过期后，凭�
 
 ## 为 Data API 设置 Lakebase <a id="set-up-lakebase-for-the-data-api"></a>
 
-[Databricks 节点](/integrations/builtin/app-nodes/n8n-nodes-base-databricks/#lakebase-operations)上的 **Lakebase** 资源通过 Lakebase Data API 读写数据行。该 API 默认关闭，而且凭据所认证的身份必须先拥有一个 Postgres 角色，任何操作才能正常工作。请按以下顺序执行步骤。各步骤的作用范围不同：Data API 和 OpenAPI specification 每个项目只需开启一次；Postgres 角色及其到 `authenticator` 的授予每个分支只需创建一次；`databricks_auth` 扩展以及表和函数上的授权，则要为节点访问的每个数据库各安装/授予一次。
+[Databricks 节点](/integrations/builtin/app-nodes/n8n-nodes-base-databricks/#lakebase-操作)上的 **Lakebase** 资源通过 Lakebase Data API 读写数据行。该 API 默认关闭，而且凭据所认证的身份必须先拥有一个 Postgres 角色，任何操作才能正常工作。请按以下顺序执行步骤。各步骤的作用范围不同：Data API 和 OpenAPI specification 每个项目只需开启一次；Postgres 角色及其到 `authenticator` 的授予每个分支只需创建一次；`databricks_auth` 扩展以及表和函数上的授权，则要为节点访问的每个数据库各安装/授予一次。
 
 :::note
 **Data API 不接受 personal access token**

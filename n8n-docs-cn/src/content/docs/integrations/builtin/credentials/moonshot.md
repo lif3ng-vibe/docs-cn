@@ -1,39 +1,38 @@
 ---
-title: "Moonshot credentials"
+title: "Moonshot 凭据"
 ---
 
 
-Documentation for Moonshot credentials. Use these credentials to authenticate Moonshot in n8n, a workflow automation platform.
+Moonshot 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Moonshot 的身份验证。
 
 :::note
-On n8n Cloud, you can skip setting up Moonshot credentials by selecting **Use Gateway credits** in the credential field of nodes that support it. Refer to [Gateway credits](/deploy/use-n8n-cloud/gateway-credits/) for details.
+在 n8n Cloud 上，在支持该功能的节点的凭据字段中选择 **Use Gateway credits**，即可跳过 Moonshot 凭据的设置。详情参见 [Gateway credits](/deploy/use-n8n-cloud/gateway-credits/)。
 :::
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Moonshot Kimi](/integrations/builtin/app-nodes/n8n-nodes-langchain-moonshot/)
 * [Moonshot Kimi Chat Model](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatmoonshot/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Kimi API Platform account](https://platform.kimi.ai/).
+创建一个 [Kimi API Platform 账户](https://platform.kimi.ai/)。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Moonshot's documentation](https://platform.kimi.ai/docs/) for more information about the service.
+更多关于该服务的信息，参见 [Moonshot 的文档](https://platform.kimi.ai/docs/)。
 
-View n8n's [Advanced AI](/build/integrate-ai/) documentation.
+查看 n8n 的 [Advanced AI](/build/integrate-ai/) 文档。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need a [Kimi API Platform](https://platform.kimi.ai/) account and an API key:
+要配置此凭据，你需要一个 [Kimi API Platform](https://platform.kimi.ai/) 账户和一个 API key：
 
-1. In the [Kimi API Platform console](https://platform.kimi.ai/console/api-keys), select **API Keys**.
-2. Select **Create API Key**.
-3. Enter a **name** and **project** for the API key.
-4. Copy the API key and enter it in your n8n credential.
-
+1. 在 [Kimi API Platform 控制台](https://platform.kimi.ai/console/api-keys)中，选择 **API Keys**。
+2. 选择 **Create API Key**。
+3. 为 API key 输入一个 **name** 和 **project**。
+4. 复制 API key，填入你的 n8n 凭据。

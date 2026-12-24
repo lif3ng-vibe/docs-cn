@@ -1,62 +1,61 @@
 ---
-title: "Zoom credentials"
+title: "Zoom 凭据"
 ---
 
 
-Documentation for Zoom credentials. Use these credentials to authenticate Zoom in n8n, a workflow automation platform.
+Zoom 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Zoom 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Zoom](/integrations/builtin/app-nodes/n8n-nodes-base-zoom/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Zoom](https://zoom.us/) account. Your account must have one of the following permissions:
+创建一个 [Zoom](https://zoom.us/) 账户。你的账户必须具备以下权限之一：
 
-* Account owner
-* Account admin
-* Zoom for developers role
+* Account owner（账户所有者）
+* Account admin（账户管理员）
+* Zoom for developers 角色
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API JWT token
 * OAuth2
 
 :::caution
-**Feature availability**
+**功能可用性**
 
-Zoom removed support for JWT access tokens in June 2023. You must use OAuth2 for all new credentials.
+Zoom 已于 2023 年 6 月移除对 JWT access token 的支持。所有新建凭据都必须使用 OAuth2。
 :::
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Zoom's API documentation](https://developers.zoom.us/docs/api/) for more information about the service.
+更多关于该服务的信息，参见 [Zoom 的 API 文档](https://developers.zoom.us/docs/api/)。
 
-## Using API JWT token <a id="using-api-jwt-token"></a>
+## 使用 API JWT token <a id="using-api-jwt-token"></a>
 
-This authentication method has been fully deprecated by Zoom. Don't create new credentials with it.
+这种身份验证方式已被 Zoom 完全弃用。不要用它创建新凭据。
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* A **JWT token**: To create a JWT token, create a new JWT app in the [Zoom App Marketplace](https://marketplace.zoom.us/).
+* **JWT token**：要创建 JWT token，需在 [Zoom App Marketplace](https://marketplace.zoom.us/) 中创建一个新的 JWT 应用。
 
-## Using OAuth2 <a id="using-oauth2"></a>
+## 使用 OAuth2 <a id="using-oauth2"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* A **Client ID**: Generated when you create an OAuth app on the Zoom App Marketplace.
-* A **Client Secret**: Generated when you create an OAuth app.
+* **Client ID**：在 Zoom App Marketplace 上创建 OAuth 应用时生成。
+* **Client Secret**：创建 OAuth 应用时生成。
 
-To generate your **Client ID** and **Client Secret**, [create an OAuth app](https://developers.zoom.us/docs/integrations/create/).
+生成 **Client ID** 和 **Client Secret** 的方法是[创建一个 OAuth 应用](https://developers.zoom.us/docs/integrations/create/)。
 
-Use these settings for your OAuth app:
+为你的 OAuth 应用使用以下设置：
 
-* Select **User-managed app** for **Select how the app is managed**.
-* Copy the **OAuth Callback URL** from n8n and enter it as an **OAuth Redirect URL** in Zoom.
-* If your n8n credential displays a **Whitelist URL**, also enter that URL as a an **OAuth Redirect URL**.
-* Enter **Scopes** for the scopes you plan to use. For all functionality in the [Zoom](/integrations/builtin/app-nodes/n8n-nodes-base-zoom/) node, select:
+* **Select how the app is managed** 选择 **User-managed app**。
+* 从 n8n 复制 **OAuth Callback URL**，在 Zoom 中填入为 **OAuth Redirect URL**。
+* 如果你的 n8n 凭据显示了一个 **Whitelist URL**，也要把该 URL 填入为 **OAuth Redirect URL**。
+* 为你计划使用的 scope 填入 **Scopes**。要使用 [Zoom](/integrations/builtin/app-nodes/n8n-nodes-base-zoom/) 节点的全部功能，请选择：
   * `meeting:read`
   * `meeting:write`
-  * Refer to [OAuth scopes | Meeting scopes](https://developers.zoom.us/docs/integrations/oauth-scopes/#meeting-scopes) for more information on meeting scopes.
-* Copy the **Client ID** and **Client Secret** provided in the Zoom app and enter them in your n8n credential.
-
+  * 会议 scope 的更多信息参见 [OAuth scopes | Meeting scopes](https://developers.zoom.us/docs/integrations/oauth-scopes/#meeting-scopes)。
+* 复制 Zoom 应用中提供的 **Client ID** 和 **Client Secret**，填入你的 n8n 凭据。

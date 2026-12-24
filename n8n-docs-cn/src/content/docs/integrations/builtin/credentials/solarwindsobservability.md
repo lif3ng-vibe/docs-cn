@@ -1,26 +1,25 @@
 ---
-title: "SolarWinds Observability SaaS credentials"
+title: "SolarWinds Observability SaaS 凭据"
 ---
 
 
-Documentation for the SolarWinds Observability SaaS credential, Use these credentials to authenticate SolarWinds Observability SaaS in n8n, a workflow automation platform
+SolarWinds Observability SaaS 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 SolarWinds Observability SaaS 的身份验证。
 
-You can use these credentials to authenticate when using the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to make a [Custom API call](/integrations/builtin/custom-api-actions-for-existing-nodes/).
+使用 [HTTP Request 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)发起 [Custom API call](/integrations/builtin/custom-api-actions-for-existing-nodes/) 时，可用这些凭据完成身份验证。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API Token
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [SolarWinds Observability SaaS's API documentation](https://documentation.solarwinds.com/en/success_center/observability/content/api/api-swagger.htm) for more information about the service.
+更多关于该服务的信息，参见 [SolarWinds Observability SaaS 的 API 文档](https://documentation.solarwinds.com/en/success_center/observability/content/api/api-swagger.htm)。
 
-## Using API Token <a id="using-api-token"></a>
+## 使用 API Token <a id="using-api-token"></a>
 
-To configure this credential, you'll need a SolarWinds Observability SaaS account and:
+配置此凭据需要一个 SolarWinds Observability SaaS 账户，以及：
 
-* **URL**: The URL you use to access the SolarWinds Observability SaaS platform
-* **API Token**: An API token found in the SolarWinds Observability SaaS platform under **Settings > Api Tokens**
+* **URL**：你访问 SolarWinds Observability SaaS 平台所用的 URL
+* **API Token**：在 SolarWinds Observability SaaS 平台的 **Settings > Api Tokens** 中获取的 API token
 
-Refer to [SolarWinds Observability SaaS's API documentation](https://documentation.solarwinds.com/en/success_center/observability/content/settings/api-tokens.htm) for more information about authenticating to the service.
-
+关于如何向该服务进行身份验证的更多信息，参见 [SolarWinds Observability SaaS 的 API 文档](https://documentation.solarwinds.com/en/success_center/observability/content/settings/api-tokens.htm)。

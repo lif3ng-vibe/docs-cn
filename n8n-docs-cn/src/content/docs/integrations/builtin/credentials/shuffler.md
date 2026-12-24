@@ -1,29 +1,28 @@
 ---
-title: "Shuffler credentials"
+title: "Shuffler 凭据"
 ---
 
 
-Documentation for the Shuffler credentials. Use these credentials to authenticate Shuffle in n8n, a workflow automation platform.
+Shuffler 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Shuffle 的身份验证。
 
-You can use these credentials to authenticate when using the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to make a [Custom API call](/integrations/builtin/custom-api-actions-for-existing-nodes/).
+使用 [HTTP Request 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)发起 [Custom API call](/integrations/builtin/custom-api-actions-for-existing-nodes/) 时，可用这些凭据完成身份验证。
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Shuffler](https://shuffler.io) account on either a cloud or self-hosted instance.
+在云端或自托管实例上创建一个 [Shuffler](https://shuffler.io) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Shuffler's documentation](https://shuffler.io/docs/API#authentication) for more information about the service.
+更多关于该服务的信息，参见 [Shuffler 的文档](https://shuffler.io/docs/API#authentication)。
 
-This is a credential-only node. Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) to learn more. View [example workflows and related content](https://n8n.io/integrations/shuffler/) on n8n's website.
+这是一个仅提供凭据的节点。更多信息参见 [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/)。在 n8n 网站上查看[示例工作流与相关内容](https://n8n.io/integrations/shuffler/)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* An **API Key**: Get your API key from the **Settings** page.
-
+* 一个 **API Key**：在 **Settings** 页面获取你的 API key。

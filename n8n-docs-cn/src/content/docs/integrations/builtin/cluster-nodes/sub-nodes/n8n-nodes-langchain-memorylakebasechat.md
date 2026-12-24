@@ -12,7 +12,7 @@ title: "Databricks Lakebase Chat Memory"
 :::note
 **凭据**
 
-本节点的身份验证信息参见 [Databricks 凭据文档](/integrations/builtin/credentials/databricks/)。节点只接受 Databricks OAuth2 凭据，使用[用户登录](/integrations/builtin/credentials/databricks/#using-oauth2-with-user-login)或[服务主体](/integrations/builtin/credentials/databricks/#using-oauth2-service-principal)。项目所有者无法使用 Data API，因此请以不是 Lakebase 项目所有者的身份进行身份验证。
+本节点的身份验证信息参见 [Databricks 凭据文档](/integrations/builtin/credentials/databricks/)。节点只接受 Databricks OAuth2 凭据，使用[用户登录](/integrations/builtin/credentials/databricks/#使用-oauth2用户登录-)或[服务主体](/integrations/builtin/credentials/databricks/#using-oauth2-service-principal)。项目所有者无法使用 Data API，因此请以不是 Lakebase 项目所有者的身份进行身份验证。
 :::
 
 :::note
@@ -29,7 +29,7 @@ title: "Databricks Lakebase Chat Memory"
 
 与 [Postgres Chat Memory](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-memorypostgreschat/) 节点不同，此节点不会自行创建数据表。Data API 无法执行 `CREATE TABLE`，所以你要在首次执行之前，在 Lakebase SQL 编辑器中运行一次 SQL。如果节点运行时数据表缺失，错误描述会打印出这些相同的语句，并自动填入你的 **Schema** 和 **Table Name**。
 
-设置要用到两个身份。Lakebase SQL 编辑器中的身份是项目所有者或管理员：由它创建角色和数据表。凭据所用的身份不是所有者：它获得角色，并对数据表进行读写。在创建数据表之前，请先按照[为 Data API 设置 Lakebase](/integrations/builtin/credentials/databricks/#set-up-lakebase-for-the-data-api) 操作：开启 Data API、为凭据身份创建一个 Postgres 角色，并将其授予 `authenticator`。你可以跳过 OpenAPI 规范步骤，以及[把角色授予 authenticator](/integrations/builtin/credentials/databricks/#grant-the-role-to-authenticator)下的第二个 SQL 块：此节点不会列出数据表，下面的 SQL 已包含它需要的授权。然后以创建角色的那个身份，在 Lakebase SQL 编辑器中运行以下语句。该身份将成为数据表所有者，这是 `GRANT` 语句所必需的：
+设置要用到两个身份。Lakebase SQL 编辑器中的身份是项目所有者或管理员：由它创建角色和数据表。凭据所用的身份不是所有者：它获得角色，并对数据表进行读写。在创建数据表之前，请先按照[为 Data API 设置 Lakebase](/integrations/builtin/credentials/databricks/#为-data-api-设置-lakebase-) 操作：开启 Data API、为凭据身份创建一个 Postgres 角色，并将其授予 `authenticator`。你可以跳过 OpenAPI 规范步骤，以及[把角色授予 authenticator](/integrations/builtin/credentials/databricks/#把角色授予-authenticator)下的第二个 SQL 块：此节点不会列出数据表，下面的 SQL 已包含它需要的授权。然后以创建角色的那个身份，在 Lakebase SQL 编辑器中运行以下语句。该身份将成为数据表所有者，这是 `GRANT` 语句所必需的：
 
 ```sql
 CREATE TABLE "public"."n8n_chat_histories" (id SERIAL PRIMARY KEY, session_id VARCHAR(255) NOT NULL, message JSONB NOT NULL);
@@ -80,6 +80,6 @@ GRANT USAGE ON SEQUENCE "public"."n8n_chat_histories_id_seq" TO "your-role";
 
 ### 设置错误 <a id="setup-errors"></a>
 
-`invalid token permissions`（`PGRST301`）、`permission denied to set role`（`42501`）、Data API 未暴露的 schema（`PGRST106`）以及 `The branch has no read-write compute endpoint` 都来自 Data API 设置，而不是数据表。参见 Databricks 节点页面上的[常见 Lakebase 问题](/integrations/builtin/app-nodes/n8n-nodes-base-databricks/#common-lakebase-issues)。
+`invalid token permissions`（`PGRST301`）、`permission denied to set role`（`42501`）、Data API 未暴露的 schema（`PGRST106`）以及 `The branch has no read-write compute endpoint` 都来自 Data API 设置，而不是数据表。参见 Databricks 节点页面上的[常见 Lakebase 问题](/integrations/builtin/app-nodes/n8n-nodes-base-databricks/#lakebase-常见问题)。
 
 [^1]: 在 AI 语境中，记忆让 AI 工具能在多次交互之间保持消息上下文。这样你就可以与智能体持续对话，而无需在每条消息中都附带上文。在 n8n 中，AI 智能体节点可以使用记忆，但 AI 链不能。

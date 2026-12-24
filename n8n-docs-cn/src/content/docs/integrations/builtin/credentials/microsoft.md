@@ -236,7 +236,7 @@ Microsoft Teams 凭据默认使用以下作用域：
 
 `TeamMember.Read.All` 需要管理员同意。在 n8n 2.45.0 之前连接的凭据，重新连接时会申请该作用域。重新连接之前，必须有 Microsoft Entra 管理员对该作用域表示同意，否则登录会失败，详见[新作用域需要重新批准](#new-scopes-need-a-new-approval)。如果凭据使用 **Custom Scopes**，请把该作用域加入 **Enabled Scopes**（如果还没有），然后重新连接。
 
-每个 Microsoft Teams Trigger 事件所需的权限，参见 Microsoft Teams Trigger 文档中的[所需作用域](/integrations/builtin/trigger-nodes/n8n-nodes-base-microsoftteamstrigger/#required-scopes)。
+每个 Microsoft Teams Trigger 事件所需的权限，参见 Microsoft Teams Trigger 文档中的[所需作用域](/integrations/builtin/trigger-nodes/n8n-nodes-base-microsoftteamstrigger/#所需作用域-)。
 
 ### 服务专属设置 <a id="service-specific-settings"></a>
 
@@ -290,7 +290,7 @@ SharePoint 需要以下权限：
 
 在 n8n Cloud 上，组织中的 Microsoft Entra 管理员需要先一次性批准托管 Microsoft Teams 凭据的权限，非管理员的用户才能连接或重新连接它。
 
-[Microsoft Teams 的默认作用域](#default-scopes-for-microsoft-teams)中有几项是只有管理员才能授予的权限。当你选择 **Connect my account** 时，n8n 会申请这些权限，而 Microsoft 把该申请视为要么全部批准、要么全部拒绝：如果你的租户没有批准所有申请的权限，登录会失败，n8n 拿不到 token。管理员代表组织批准这些权限后，你的 n8n Cloud 实例的用户就可以直接连接，不会再看到提示。Microsoft Teams 节点和 Microsoft Teams Trigger 使用的是同一个凭据。每个 Trigger 事件所需的作用域，参见 Microsoft Teams Trigger 文档中的[所需作用域](/integrations/builtin/trigger-nodes/n8n-nodes-base-microsoftteamstrigger/#required-scopes)。
+[Microsoft Teams 的默认作用域](#default-scopes-for-microsoft-teams)中有几项是只有管理员才能授予的权限。当你选择 **Connect my account** 时，n8n 会申请这些权限，而 Microsoft 把该申请视为要么全部批准、要么全部拒绝：如果你的租户没有批准所有申请的权限，登录会失败，n8n 拿不到 token。管理员代表组织批准这些权限后，你的 n8n Cloud 实例的用户就可以直接连接，不会再看到提示。Microsoft Teams 节点和 Microsoft Teams Trigger 使用的是同一个凭据。每个 Trigger 事件所需的作用域，参见 Microsoft Teams Trigger 文档中的[所需作用域](/integrations/builtin/trigger-nodes/n8n-nodes-base-microsoftteamstrigger/#所需作用域-)。
 
 ### 为什么仅重新连接不起作用
 

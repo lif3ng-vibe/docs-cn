@@ -1,77 +1,76 @@
 ---
-title: "X (formerly Twitter) credentials"
+title: "X (formerly Twitter) 凭据"
 ---
 
 
-Documentation for X credentials. Use these credentials to authenticate X in n8n, a workflow automation platform.
+X 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 X 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [X (formerly Twitter)](/integrations/builtin/app-nodes/n8n-nodes-base-twitter/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-* Create an [X developer](https://developer.x.com) account.
-* Create a [Twitter app](https://docs.x.com/fundamentals/developer-apps) or use the default project and app created when you sign up for the developer portal. Refer to each supported authentication method below for more details on the app's configuration.
+* 创建一个 [X developer](https://developer.x.com) 账户。
+* 创建一个 [Twitter 应用](https://docs.x.com/fundamentals/developer-apps)，或者使用注册开发者门户时自动创建的默认项目和应用。应用配置的更多细节参见下文各身份验证方式。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * OAuth2
 
 :::caution
-**Feature availability**
+**功能可用性**
 
-n8n used to support an **OAuth** authentication method, which used X's [OAuth 1.0a](https://docs.x.com/fundamentals/authentication/oauth-1-0a/overview) authentication method. n8n deprecated this method from n8n 0.236.0, with the release of V2 of the X node.
+n8n 曾支持一种 **OAuth** 身份验证方式，它基于 X 的 [OAuth 1.0a](https://docs.x.com/fundamentals/authentication/oauth-1-0a/overview) 身份验证。随着 X 节点 V2 发布，n8n 自 0.236.0 起弃用了该方式。
 :::
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [X's API documentation](https://docs.x.com/x-api/introduction) for more information about the service. Refer to [X's API authentication documentation](https://docs.x.com/fundamentals/authentication/overview) for more information about authenticating with the service.
+更多关于该服务的信息，参见 [X 的 API 文档](https://docs.x.com/x-api/introduction)。关于该服务身份验证的更多信息，参见 [X 的 API 身份验证文档](https://docs.x.com/fundamentals/authentication/overview)。
 
-Refer to [Application-only Authentication](https://docs.x.com/fundamentals/authentication/oauth-2-0/application-only) for more information about app-only authentication.
+应用级（application-only）身份验证的更多信息参见 [Application-only Authentication](https://docs.x.com/fundamentals/authentication/oauth-2-0/application-only)。
 
-## Using OAuth2 <a id="using-oauth2"></a>
+## 使用 OAuth2 <a id="using-oauth2"></a>
 
-This OAuth2 method is available from n8n 0.236.0.
+此 OAuth2 方式自 n8n 0.236.0 起可用。
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* A **Client ID**
-* A **Client Secret**
+* **Client ID**
+* **Client Secret**
 
-To generate your Client ID and Client Secret:
+生成 Client ID 和 Client Secret 的步骤：
 
-1. In the Twitter [developer portal](https://developer.x.com/en/portal/dashboard), open your project.
-2. On the project's **Overview** tab, find the **Apps** section and select **Add App**.
-3. Give your app a **Name** and select **Next**.
-4. Go to the **App Settings**.
-5. In the **User authentication settings**, select **Set Up**.
-6. Set the **App permissions**. Choose **Read and write and Direct message** if you want to use all functions of the n8n X node.
-7. In the **Type of app** section, select **Web App, Automated App or Bot**.
-8. In n8n, copy the **OAuth Redirect URL**.
-9. In your X app, find the **App Info** section and paste that URL in as the **Callback URI / Redirect URL**.
-10. Add a **Website URL**.
-11. Save your changes.
-12. Copy the **Client ID** and **Client Secret** displayed in X and add them to the corresponding fields in your n8n credential.
+1. 在 Twitter 的 [developer portal](https://developer.x.com/en/portal/dashboard) 中打开你的项目。
+2. 在项目的 **Overview** 标签页中找到 **Apps** 区域，选择 **Add App**。
+3. 为应用输入 **Name**，选择 **Next**。
+4. 进入 **App Settings**。
+5. 在 **User authentication settings** 中选择 **Set Up**。
+6. 设置 **App permissions**。如果想使用 n8n X 节点的全部功能，选择 **Read and write and Direct message**。
+7. 在 **Type of app** 区域，选择 **Web App, Automated App or Bot**。
+8. 在 n8n 中复制 **OAuth Redirect URL**。
+9. 在你的 X 应用中找到 **App Info** 区域，把该 URL 粘贴为 **Callback URI / Redirect URL**。
+10. 添加一个 **Website URL**。
+11. 保存更改。
+12. 复制 X 中显示的 **Client ID** 和 **Client Secret**，添加到 n8n 凭据的对应字段中。
 
-Refer to X's [OAuth 2.0 Authentication documentation](https://docs.x.com/fundamentals/authentication/oauth-2-0/overview) for more information on working with this authentication method.
+使用此身份验证方式的更多信息，参见 X 的 [OAuth 2.0 Authentication 文档](https://docs.x.com/fundamentals/authentication/oauth-2-0/overview)。
 
 :::note
-**X rate limits**
+**X 速率限制**
 
-This credential uses the OAuth 2.0 Bearer Token authentication method, so you'll be subject to app rate limits. Refer to [X rate limits](#x-rate-limits) below for more information.
+此凭据使用 OAuth 2.0 Bearer Token 身份验证方式，因此你会受到应用级速率限制的约束。更多信息参见下文的 [X 速率限制](#x-rate-limits)。
 :::
 
-## X rate limits <a id="x-rate-limits"></a>
+## X 速率限制 <a id="x-rate-limits"></a>
 
-X has time-based rate limits per endpoint based on your developer access plan level. X calculates app rate limits and user rate limits independently. Refer to [Rate limits](https://docs.x.com/fundamentals/rate-limits) for the access plan level rate limits and guidance on avoiding hitting them.
+X 按端点、依你的开发者接入套餐级别设定基于时间的速率限制。X 分别独立计算应用级速率限制和用户级速率限制。接入套餐级别的速率限制以及避免触顶的指引，参见 [Rate limits](https://docs.x.com/fundamentals/rate-limits)。
 
-Use the guidance below for calculating rate limits:
+计算速率限制时请参考以下指引：
 
-* If you're using the deprecated OAuth method, user rate limits apply. You'll have one limit per time window for each set of users' access tokens.
-* If you're [Using OAuth2](#using-oauth2), app rate limits apply. You'll have a limit per time window for requests made by your app.
+* 如果你使用已弃用的 OAuth 方式，适用用户级速率限制。每组用户的 access token 在每个时间窗口内各有一个限额。
+* 如果你[使用 OAuth2](#using-oauth2)，适用应用级速率限制。你的应用发出的请求在每个时间窗口内共享一个限额。
 
-X calculates user rate limits and app rate limits independently.
+X 会分别独立计算用户级速率限制和应用级速率限制。
 
-Refer to X's [Rate limits and authentication methods](https://docs.x.com/fundamentals/rate-limits) for more information about these rate limit types.
-
+这些速率限制类型的更多信息，参见 X 的 [Rate limits and authentication methods](https://docs.x.com/fundamentals/rate-limits)。

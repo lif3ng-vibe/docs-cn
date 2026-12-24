@@ -1,29 +1,28 @@
 ---
-title: "VirusTotal credentials"
+title: "VirusTotal 凭据"
 ---
 
 
-Documentation for the VirusTotal credentials. Use these credentials to authenticate VirusTotal in n8n, a workflow automation platform.
+VirusTotal 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 VirusTotal 的身份验证。
 
-You can use these credentials to authenticate when using the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to make a [Custom API call](/integrations/builtin/custom-api-actions-for-existing-nodes/).
+将 [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) 用于 [Custom API call](/integrations/builtin/custom-api-actions-for-existing-nodes/) 时，可以用这些凭据完成身份验证。
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [VirusTotal](https://www.virustotal.com) account.
+创建一个 [VirusTotal](https://www.virustotal.com) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [VirusTotal's documentation](https://docs.virustotal.com/reference/overview) for more information about the service.
+更多关于该服务的信息，参见 [VirusTotal 的文档](https://docs.virustotal.com/reference/overview)。
 
-This is a credential-only node. Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) to learn more. View [example workflows and related content](https://n8n.io/integrations/virustotal/) on n8n's website.
+这是一个仅凭据节点。更多信息参见 [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/)。在 n8n 官网上查看[示例工作流与相关内容](https://n8n.io/integrations/virustotal/)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* An **API Token**: Go to your **user account menu > API key** to get your API key. Enter this as the **API Token** in your n8n credential. Refer to [API authentication](https://docs.virustotal.com/reference/authentication) for more information.
-
+* **API Token**：前往你的 **user account menu > API key** 获取 API key，将其作为 **API Token** 填入你的 n8n 凭据。更多信息参见 [API authentication](https://docs.virustotal.com/reference/authentication)。

@@ -1,31 +1,30 @@
 ---
-title: "Sysdig credentials"
+title: "Sysdig 凭据"
 ---
 
 
-Documentation for the Sysdig credentials. Use these credentials to authenticate Sysdig in n8n, a workflow automation platform.
+Sysdig 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Sysdig 的身份验证。
 
-You can use these credentials to authenticate when using the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to make a [Custom API call](/integrations/builtin/custom-api-actions-for-existing-nodes/).
+将 [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) 用于 [Custom API call](/integrations/builtin/custom-api-actions-for-existing-nodes/) 时，可以用这些凭据完成身份验证。
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Sysdig](https://sysdig.com) account or configure a local instance.
+创建一个 [Sysdig](https://sysdig.com) 账户，或配置一个本地实例。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * Access Key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Sysdig's documentation](https://docs.sysdig.com/en/docs/developer-tools/sysdig-api/) for more information about the service.
+更多关于该服务的信息，参见 [Sysdig 的文档](https://docs.sysdig.com/en/docs/developer-tools/sysdig-api/)。
 
-This is a credential-only node. Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) to learn more.
+这是一个仅凭据节点。更多信息参见 [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/)。
 
-## Using API access key <a id="using-api-access-key"></a>
+## 使用 API access key <a id="using-api-access-key"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* An **Access Key**
+* 一个 **Access Key**
 
-Refer to the [Sysdig Agent Access Keys documentation](https://docs.sysdig.com/en/docs/administration/agent_access_key/) for instructions on obtaining the Access Key from the application.
-
+如何从应用中获取 Access Key，参见 [Sysdig Agent Access Keys documentation](https://docs.sysdig.com/en/docs/administration/agent_access_key/)。

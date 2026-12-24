@@ -1,32 +1,31 @@
 ---
-title: "Rapid7 InsightVM credentials"
+title: "Rapid7 InsightVM 凭据"
 ---
 
 
-Documentation for the Rapid7 InsightVM credentials. Use these credentials to authenticate Rapid7 InsightVm in n8n, a workflow automation platform.
+Rapid7 InsightVM 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Rapid7 InsightVm 的身份验证。
 
-You can use these credentials to authenticate when using the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to make a [Custom API call](/integrations/builtin/custom-api-actions-for-existing-nodes/).
+使用 [HTTP Request 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)发起 [Custom API call](/integrations/builtin/custom-api-actions-for-existing-nodes/) 时，可用这些凭据完成身份验证。
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Rapid7 InsightVM](https://www.rapid7.com/products/insightvm/) account.
+创建一个 [Rapid7 InsightVM](https://www.rapid7.com/products/insightvm/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Rapid7 InsightVM's API documentation](https://help.rapid7.com/insightvm/en-us/api/integrations.html) for more information about the service.
+更多关于该服务的信息，参见 [Rapid7 InsightVM 的 API 文档](https://help.rapid7.com/insightvm/en-us/api/integrations.html)。
 
-This is a credential-only node. Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) to learn more. View [example workflows and related content](https://n8n.io/integrations/rapid7-insight-platform/) on n8n's website.
+这是一个仅提供凭据的节点。更多信息参见 [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/)。在 n8n 网站上查看[示例工作流与相关内容](https://n8n.io/integrations/rapid7-insight-platform/)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need a [Rapid7 InsightVM](https://www.rapid7.com/products/insightvm/) account and:
+配置此凭据需要一个 [Rapid7 InsightVM](https://www.rapid7.com/products/insightvm/) 账户，以及：
 
-* A **URL**: The API endpoint URL where the resource or data you are requesting lives. You can find more information about the expected format in the [endpoint section of the Rapid7's API overview](https://docs.rapid7.com/insight/api-overview/#endpoint).
-* An **API Key**: Refer to [Rapid7's Managing Platform API Keys documentation](https://docs.rapid7.com/insight/managing-platform-api-keys/) to create an API key.
+* 一个 **URL**：你所请求的资源或数据所在的 API 端点 URL。关于预期格式的更多信息，参见 [Rapid7 API 概览的端点部分](https://docs.rapid7.com/insight/api-overview/#endpoint)。
+* 一个 **API Key**：创建 API key 的方法参见 [Rapid7 的 Managing Platform API Keys 文档](https://docs.rapid7.com/insight/managing-platform-api-keys/)。
 
-Refer to [Rapid7 InsightVM's API documentation](https://help.rapid7.com/insightvm/en-us/api/integrations.html) for more information about authenticating to the service.
-
+关于如何向该服务进行身份验证的更多信息，参见 [Rapid7 InsightVM 的 API 文档](https://help.rapid7.com/insightvm/en-us/api/integrations.html)。

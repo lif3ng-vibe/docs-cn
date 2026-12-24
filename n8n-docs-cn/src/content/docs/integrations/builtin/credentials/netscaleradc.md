@@ -1,33 +1,32 @@
 ---
-title: "Netscaler ADC credentials"
+title: "Netscaler ADC 凭据"
 ---
 
 
-Documentation for Netscaler ADC credentials. Use these credentials to authenticate Netscaler ADC in n8n, a workflow automation platform.
+Netscaler ADC 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Netscaler ADC 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
-* [Netscaler ADC node](/integrations/builtin/app-nodes/n8n-nodes-base-netscaleradc/)
+* [Netscaler ADC 节点](/integrations/builtin/app-nodes/n8n-nodes-base-netscaleradc/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Install a [NetScaler/Citrix ADC appliance](https://docs.netscaler.com/en-us/citrix-adc/current-release/getting-started-with-citrix-adc).
+安装一台 [NetScaler/Citrix ADC appliance](https://docs.netscaler.com/en-us/citrix-adc/current-release/getting-started-with-citrix-adc)。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * Basic auth
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Netscaler ADC's 14.1 NITRO API documentation](https://developer-docs.netscaler.com/en-us/adc-nitro-api/current-release) for more information about the service.
+更多关于该服务的信息，参见 [Netscaler ADC 的 14.1 NITRO API 文档](https://developer-docs.netscaler.com/en-us/adc-nitro-api/current-release)。
 
-## Using basic auth <a id="using-basic-auth"></a>
+## 使用 Basic auth <a id="using-basic-auth"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* A **URL**: Enter the URL of your NetScaler/Citrix ADC instance.
-* A **Username**: Enter your NetScaler/Citrix ADC username.
-* A **Password**: Enter your NetScaler/Citrix ADC password.
+* 一个 **URL**：输入你的 NetScaler/Citrix ADC 实例的 URL。
+* 一个 **Username**：输入你的 NetScaler/Citrix ADC 用户名。
+* 一个 **Password**：输入你的 NetScaler/Citrix ADC 密码。
 
-Refer to [Performing Basic Netscaler ADC Operations](https://developer-docs.netscaler.com/en-us/adc-nitro-api/current-release/performing-basic-netscaler-operations) for more information.
-
+更多信息参见 [Performing Basic Netscaler ADC Operations](https://developer-docs.netscaler.com/en-us/adc-nitro-api/current-release/performing-basic-netscaler-operations)。

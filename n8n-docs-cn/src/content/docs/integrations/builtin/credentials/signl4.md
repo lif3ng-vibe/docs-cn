@@ -1,29 +1,28 @@
 ---
-title: "SIGNL4 credentials"
+title: "SIGNL4 凭据"
 ---
 
 
-Documentation for SIGNL4 credentials. Use these credentials to authenticate SIGNL4 in n8n, a workflow automation platform.
+SIGNL4 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 SIGNL4 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [SIGNL4](/integrations/builtin/app-nodes/n8n-nodes-base-signl4/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [SIGNL4](https://www.signl4.com/) account.
+创建一个 [SIGNL4](https://www.signl4.com/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * Webhook secret
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [SIGNL4's Inbound Webhook documentation](https://connect.signl4.com/webhook/docs/index.html) for more information about the service.
+更多关于该服务的信息，参见 [SIGNL4 的 Inbound Webhook 文档](https://connect.signl4.com/webhook/docs/index.html)。
 
-## Using webhook secret <a id="using-webhook-secret"></a>
+## 使用 webhook secret <a id="using-webhook-secret"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* A **Team Secret**: SIGNL4 includes this secret in the "✅ Sign up complete" email as the last part of the webhook URL. If your webhook URL is `https://connect.signl4.com/webhook/helloworld`, your team secret would be `helloworld`.
-
+* 一个 **Team Secret**：SIGNL4 会把这个 secret 放在 "✅ Sign up complete" 邮件里，作为 webhook URL 的最后一段。如果你的 webhook URL 是 `https://connect.signl4.com/webhook/helloworld`，那么你的 team secret 就是 `helloworld`。

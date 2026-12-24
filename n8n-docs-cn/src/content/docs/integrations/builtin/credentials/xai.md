@@ -1,31 +1,30 @@
 ---
-title: "xAI credentials"
+title: "xAI 凭据"
 ---
 
 
-Documentation for xAI credentials. Use these credentials to authenticate xAI in n8n, a workflow automation platform.
+xAI 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 xAI 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Chat xAI Grok](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatxaigrok/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create an [xAI](https://accounts.x.ai/sign-up) account.
+创建一个 [xAI](https://accounts.x.ai/sign-up) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [xAI's API documentation](https://docs.x.ai/docs/api-reference) for more information about the service.
+更多关于该服务的信息，参见 [xAI 的 API 文档](https://docs.x.ai/docs/api-reference)。
 
-## Using API key <a id="using-api-key"></a>
+更多信息参见 [The Hitchhiker's Guide to Grok | xAI](https://docs.x.ai/docs/tutorial)。
 
-To configure this credential, you'll need:
+## 使用 API key <a id="using-api-key"></a>
 
-* An **API Key**: You can create a new API key on the [xAI Console API Keys page](https://console.x.ai/team/default/api-keys).
+配置此凭据需要：
 
-Refer to the [The Hitchhiker's Guide to Grok | xAI](https://docs.x.ai/docs/tutorial) for more information.
-
+* **API Key**：你可以在 [xAI Console API Keys 页面](https://console.x.ai/team/default/api-keys)创建一个新的 API key。

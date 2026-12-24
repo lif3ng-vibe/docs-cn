@@ -1,32 +1,31 @@
 ---
-title: "Okta credentials"
+title: "Okta 凭据"
 ---
 
 
-Documentation for the Okta credentials. Use these credentials to authenticate Okta in n8n, a workflow automation platform.
+Okta 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Okta 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Okta](/integrations/builtin/app-nodes/n8n-nodes-base-okta/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create an [Okta free trial](https://www.okta.com/free-trial/) or create an admin account on an existing Okta org.
+创建一个 [Okta 免费试用](https://www.okta.com/free-trial/)，或在现有的 Okta org 上创建一个管理员账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * SSWS API Access token
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Okta's documentation](https://developer.okta.com/docs/reference/) for more information about the service.
+更多关于该服务的信息，参见 [Okta 的文档](https://developer.okta.com/docs/reference/)。
 
-## Using SSWS API access token <a id="using-ssws-api-access-token"></a>
+## 使用 SSWS API access token <a id="using-ssws-api-access-token"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* The **URL**: The base URL of your Okta org, also referred to as your unique subdomain. There are two quick ways to access it:
-  1. In the Admin Console, select your **Profile**, hover over the domain listed below your username, and select the **Copy** icon. Paste this into n8n, but be sure to add `https://` before it.
-  2. Copy the base URL of your Admin Console URL, for example `https://dev-123456-admin.okta.com`. Paste it into n8n and remove `-admin`, for example: `https://dev-123456.okta.com`.
-* An **SSWS Access Token**: Create a token by going to **Security > API > Tokens > Create token**. Refer to [Create Okta API tokens](https://help.okta.com/en-us/content/topics/security/api.htm?cshid=ext-create-api-token#create-okta-api-token) for more information.
-
+* **URL**：你的 Okta org 的基础 URL，也就是你的唯一子域。有两种快捷方式可以获取它：
+  1. 在 Admin Console 中选择你的 **Profile**，把鼠标悬停在用户名下方列出的域上，点击 **Copy** 图标。把它粘贴到 n8n 中，注意前面要加上 `https://`。
+  2. 复制 Admin Console URL 的基础 URL，例如 `https://dev-123456-admin.okta.com`。粘贴到 n8n 中并去掉 `-admin`，例如：`https://dev-123456.okta.com`。
+* 一个 **SSWS Access Token**：前往 **Security > API > Tokens > Create token** 创建 token。更多信息参见 [Create Okta API tokens](https://help.okta.com/en-us/content/topics/security/api.htm?cshid=ext-create-api-token#create-okta-api-token)。

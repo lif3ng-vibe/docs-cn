@@ -1,30 +1,29 @@
 ---
-title: "Pushcut credentials"
+title: "Pushcut 凭据"
 ---
 
 
-Documentation for Pushcut credentials. Use these credentials to authenticate Pushcut in n8n, a workflow automation platform.
+Pushcut 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Pushcut 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Pushcut](/integrations/builtin/app-nodes/n8n-nodes-base-pushcut/)
 * [Pushcut Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-pushcuttrigger/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Download the [Pushcut](https://www.pushcut.io) app.
+下载 [Pushcut](https://www.pushcut.io) 应用。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Pushcut's Guides documentation](https://www.pushcut.io/guides) for more information about the service.
+更多关于该服务的信息，参见 [Pushcut 的 Guides 文档](https://www.pushcut.io/guides)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* An **API Key**: To generate an API key, go to **Account > Integrations > Add API Key**. Refer to [Create an API key](https://www.pushcut.io/guides/homekit-api-schedule-cancel#step_2) for more information.
-
+* 一个 **API Key**：要生成 API key，前往 **Account > Integrations > Add API Key**。更多信息参见 [Create an API key](https://www.pushcut.io/guides/homekit-api-schedule-cancel#step_2)。

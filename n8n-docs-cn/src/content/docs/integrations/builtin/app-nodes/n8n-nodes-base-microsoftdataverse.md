@@ -196,7 +196,7 @@ Microsoft Dataverse 节点不支持 FetchXML 分页。**FetchXML Query** 搭配 
 
 ### 表或列选项无法加载
 
-检查选择器中显示的 HTTP 状态码和 Dataverse 错误。验证环境 URL 和凭据的访问权限，包括对表元数据的访问。参见 [Microsoft Dataverse 凭据故障排查](/integrations/builtin/credentials/microsoftdataverse/#common-issues)。
+检查选择器中显示的 HTTP 状态码和 Dataverse 错误。验证环境 URL 和凭据的访问权限，包括对表元数据的访问。参见 [Microsoft Dataverse 凭据故障排查](/integrations/builtin/credentials/microsoftdataverse/#常见问题-)。
 
 如果你知道表的实体集名称，可以通过 **Table Name or ID** > **By ID** 手动输入。这不会绕过 Dataverse 的权限。
 

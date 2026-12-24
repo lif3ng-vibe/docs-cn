@@ -1,15 +1,15 @@
 ---
-title: "OpenAI credentials"
+title: "OpenAI 凭据"
 ---
 
 
-Documentation for OpenAI credentials. Use these credentials to authenticate with OpenAI in n8n.
+OpenAI 凭据的文档。在 n8n 中使用这些凭据完成 OpenAI 的身份验证。
 
 :::note
-On n8n Cloud, you can skip setting up OpenAI credentials by selecting **Use Gateway credits** in the credential field of nodes that support it. Refer to [Gateway credits](/deploy/use-n8n-cloud/gateway-credits/) for details.
+在 n8n Cloud 上，在支持该功能的节点的凭据字段中选择 **Use Gateway credits**，即可跳过 OpenAI 凭据的设置。详情参见 [Gateway credits](/deploy/use-n8n-cloud/gateway-credits/)。
 :::
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [OpenAI](/integrations/builtin/app-nodes/n8n-nodes-langchain-openai/)
 * [Chat OpenAI](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatopenai/)
@@ -18,38 +18,37 @@ You can use these credentials to authenticate the following nodes:
 * [Custom Model Endpoint](/integrations/builtin/app-nodes/n8n-nodes-langchain-custommodelendpoint/)
 * [Custom Endpoint Chat Model](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatcustomendpoint/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create an [OpenAI](https://platform.openai.com/signup/) account.
+创建一个 [OpenAI](https://platform.openai.com/signup/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [OpenAI's API documentation](https://platform.openai.com/docs/introduction) for more information about the service.
+更多关于该服务的信息，参见 [OpenAI 的 API 文档](https://platform.openai.com/docs/introduction)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* An **API Key**
-* An **Organization ID**: Required if you belong to multiple organizations; otherwise, leave this blank.
+* 一个 **API Key**
+* 一个 **Organization ID**：属于多个组织时必填；否则留空。
 
-To generate your API Key:
+生成 API Key 的步骤：
 
-1. Log in to your OpenAI account or [create](https://platform.openai.com/signup/) an account.
-2. Open your [API keys](https://platform.openai.com/api-keys) page.
-3. Select **Create new secret key** to create an API key, optionally naming the key.
-4. Copy your key and add it as the **API Key** in n8n.
+1. 登录你的 OpenAI 账户，或[创建](https://platform.openai.com/signup/)一个账户。
+2. 打开你的 [API keys](https://platform.openai.com/api-keys) 页面。
+3. 选择 **Create new secret key** 创建 API key，可以为 key 起个名字（可选）。
+4. 复制你的 key，填入 n8n 作为 **API Key**。
 
-Refer to the [Developer quickstart documentation](https://platform.openai.com/docs/quickstart) for more information.
+更多信息参见 [Developer quickstart 文档](https://platform.openai.com/docs/quickstart)。
 
-To find your Organization ID:
+查找你的 Organization ID：
 
-1. Go to your [Organization Settings](https://platform.openai.com/account/organization) page.
-2. Copy your Organization ID and add it as the **Organization ID** in n8n.
+1. 前往你的 [Organization Settings](https://platform.openai.com/account/organization) 页面。
+2. 复制你的 Organization ID，填入 n8n 作为 **Organization ID**。
 
-Refer to [Setting up your organization](https://platform.openai.com/docs/guides/production-best-practices/setting-up-your-organization) for more information. Note that API requests made using an Organization ID will count toward the organization's subscription quota.
-
+更多信息参见 [Setting up your organization](https://platform.openai.com/docs/guides/production-best-practices/setting-up-your-organization)。注意：使用 Organization ID 发起的 API 请求会计入该组织的订阅额度。

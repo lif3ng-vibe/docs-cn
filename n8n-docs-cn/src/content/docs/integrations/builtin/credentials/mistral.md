@@ -1,49 +1,48 @@
 ---
-title: "Mistral Cloud credentials"
+title: "Mistral Cloud 凭据"
 ---
 
 
-Documentation for the Mistral Cloud credentials. Use these credentials to authenticate Mistral Cloud in n8n, a workflow automation platform.
+Mistral Cloud 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Mistral Cloud 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Mistral AI](/integrations/builtin/app-nodes/n8n-nodes-base-mistralai/)
 * [Mistral Cloud](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatmistralcloud/)
 * [Embeddings Mistral Cloud](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-embeddingsmistralcloud/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-* Create a [Mistral](https://mistral.ai/) La Plateforme account.
-* You must add payment information in **Workspace >** [**Billing**](https://admin.mistral.ai/organization/billing) and activate payments to enable API keys. Refer to [Account setup](https://docs.mistral.ai/getting-started/quickstart/#account-setup) for more information.
+* 创建一个 [Mistral](https://mistral.ai/) La Plateforme 账户。
+* 必须在 **Workspace >** [**Billing**](https://admin.mistral.ai/organization/billing) 中添加支付信息并激活付款，才能启用 API key。更多信息参见 [Account setup](https://docs.mistral.ai/getting-started/quickstart/#account-setup)。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Mistral's API documentation](https://docs.mistral.ai/api/) for more information about the APIs.
+更多关于这些 API 的信息，参见 [Mistral 的 API 文档](https://docs.mistral.ai/api/)。
 
-View n8n's [Advanced AI](/build/integrate-ai/) documentation.
+查看 n8n 的 [Advanced AI](/build/integrate-ai/) 文档。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* An **API Key**
+* 一个 **API Key**
 
-Once you've added payment information to your Mistral Cloud account:
+向 Mistral Cloud 账户添加支付信息后：
 
-1. Sign in to your [Mistral account](https://console.mistral.ai/home).
-2. Go to the **API Keys** page.
-3. Select **Create new key**.
-4. Copy the API key and enter it in your n8n credential.
+1. 登录你的 [Mistral 账户](https://console.mistral.ai/home)。
+2. 前往 **API Keys** 页面。
+3. 选择 **Create new key**。
+4. 复制 API key，填入你的 n8n 凭据。
 
-Refer to [Account setup](https://docs.mistral.ai/getting-started/quickstart/#account-setup) for more information.
+更多信息参见 [Account setup](https://docs.mistral.ai/getting-started/quickstart/#account-setup)。
 
 :::note
-**Paid account required**
+**需要付费账户**
 
-Mistral requires you to add payment information and activate payments to use API keys. Refer to the [Prerequisites](#prerequisites) section above for more information.
+Mistral 要求添加支付信息并激活付款才能使用 API key。更多信息参见上方的[前置条件](#prerequisites)部分。
 :::
-

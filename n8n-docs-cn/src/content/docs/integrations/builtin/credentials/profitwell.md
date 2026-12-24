@@ -1,29 +1,28 @@
 ---
-title: "ProfitWell credentials"
+title: "ProfitWell 凭据"
 ---
 
 
-Documentation for ProfitWell credentials. Use these credentials to authenticate ProfitWell in n8n, a workflow automation platform.
+ProfitWell 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 ProfitWell 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [ProfitWell](/integrations/builtin/app-nodes/n8n-nodes-base-profitwell/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [ProfitWell](https://www2.profitwell.com/signup/start) account.
+创建一个 [ProfitWell](https://www2.profitwell.com/signup/start) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API token
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Profitwell's API documentation](https://profitwellapiv2.docs.apiary.io/) for more information about the service.
+更多关于该服务的信息，参见 [Profitwell 的 API 文档](https://profitwellapiv2.docs.apiary.io/)。
 
-## Using API token <a id="using-api-token"></a>
+## 使用 API token <a id="using-api-token"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* An **API Token**: To get an API key or token, go to **Account Settings > Integrations** and select **ProfitWell API**.
-
+* 一个 **API Token**：要获取 API key 或 token，前往 **Account Settings > Integrations** 并选择 **ProfitWell API**。

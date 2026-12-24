@@ -1,48 +1,47 @@
 ---
-title: "Xero credentials"
+title: "Xero 凭据"
 ---
 
 
-Documentation for Xero credentials. Use these credentials to authenticate Xero in n8n, a workflow automation platform.
+Xero 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Xero 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Xero](/integrations/builtin/app-nodes/n8n-nodes-base-xero/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Xero](https://www.xero.com/) account.
+创建一个 [Xero](https://www.xero.com/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * OAuth2
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Zero's API documentation](https://developer.xero.com/documentation/api/accounting/overview) for more information about the service.
+更多关于该服务的信息，参见 [Zero 的 API 文档](https://developer.xero.com/documentation/api/accounting/overview)。
 
-## Using OAuth2 <a id="using-oauth2"></a>
+## 使用 OAuth2 <a id="using-oauth2"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* A **Client ID**: Generated when you create a new app for a custom connection.
-* A **Client Secret**: Generated when you create a new app for a custom connection.
+* **Client ID**：为自定义连接创建新应用时生成。
+* **Client Secret**：为自定义连接创建新应用时生成。
 
-To generate your Client ID and Client Secret, [create an OAuth2 custom connection app](https://developer.xero.com/documentation/guides/oauth2/custom-connections/) in your Xero developer portal [**My Apps**](https://developer.xero.com/app/manage).
+生成 Client ID 和 Client Secret 的方法是，在你的 Xero 开发者门户 [**My Apps**](https://developer.xero.com/app/manage) 中[创建一个 OAuth2 custom connection 应用](https://developer.xero.com/documentation/guides/oauth2/custom-connections/)。
 
-Use these settings for your app:
+为你的应用使用以下设置：
 
 :::note
 **Xero App Name**
 
-Xero doesn't support app instances within the Xero Developer Centre that contain `n8n` in their name.
+Xero 不支持在 Xero Developer Centre 中创建名称包含 `n8n` 的应用实例。
 :::
 
-* Select **Web app** as the **Integration Type**.
-* For the **Company or Application URL**, enter the URL of your n8n server or reverse proxy address. For cloud users, for example, this is: `https://your-username.app.n8n.cloud/`.
-* Copy the **OAuth Redirect URL** from n8n and add it as an **OAuth 2.0 redirect URI** in your app.
-* Select appropriate **scopes** for your app. Refer to [OAuth2 Scopes](https://developer.xero.com/documentation/guides/oauth2/scopes/) for more information.
-  * To use all functionality in the [Xero](/integrations/builtin/app-nodes/n8n-nodes-base-xero/) node, add the `accounting.contacts` and `accounting.transactions` scopes.
+* **Integration Type** 选择 **Web app**。
+* **Company or Application URL** 填入你的 n8n 服务器或反向代理地址的 URL。例如对 cloud 用户而言，它是：`https://your-username.app.n8n.cloud/`。
+* 从 n8n 复制 **OAuth Redirect URL**，在你的应用中添加为 **OAuth 2.0 redirect URI**。
+* 为你的应用选择合适的 **scope**。更多信息参见 [OAuth2 Scopes](https://developer.xero.com/documentation/guides/oauth2/scopes/)。
+  * 要使用 [Xero](/integrations/builtin/app-nodes/n8n-nodes-base-xero/) 节点的全部功能，请添加 `accounting.contacts` 和 `accounting.transactions` scope。
 
-Refer to Xero's [OAuth Custom Connections](https://developer.xero.com/documentation/guides/oauth2/custom-connections) documentation for more information.
-
+更多信息参见 Xero 的 [OAuth Custom Connections](https://developer.xero.com/documentation/guides/oauth2/custom-connections) 文档。

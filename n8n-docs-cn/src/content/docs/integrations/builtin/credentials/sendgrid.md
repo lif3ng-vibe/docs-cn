@@ -1,36 +1,35 @@
 ---
-title: "SendGrid credentials"
+title: "SendGrid 凭据"
 ---
 
 
-Documentation for SendGrid credentials. Use these credentials to authenticate SendGrid in n8n, a workflow automation platform.
+SendGrid 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 SendGrid 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [SendGrid](/integrations/builtin/app-nodes/n8n-nodes-base-sendgrid/)
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [SendGrid's API documentation](https://www.twilio.com/docs/sendgrid/api-reference) for more information about the service.
+更多关于该服务的信息，参见 [SendGrid 的 API 文档](https://www.twilio.com/docs/sendgrid/api-reference)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need a [SendGrid](https://sendgrid.com) account and:
+配置此凭据需要一个 [SendGrid](https://sendgrid.com) 账户，以及：
 
-* An **API Key**
+* 一个 **API Key**
 
-To create an API key:
+创建 API key 的步骤：
 
-1. In the Twilio SendGrid app, go to **Settings >** [**API Keys**](https://app.sendgrid.com/settings/api_keys).
-2. Select **Create API Key**.
-3. Enter a **Name** for your API key, like `n8n integration`.
-4. Select **Full Access**.
-5. Select **Create & View**.
-6. Copy the key and enter it in your n8n credential.
+1. 在 Twilio SendGrid 应用中，前往 **Settings >** [**API Keys**](https://app.sendgrid.com/settings/api_keys)。
+2. 选择 **Create API Key**。
+3. 为你的 API key 输入一个 **Name**，例如 `n8n integration`。
+4. 选择 **Full Access**。
+5. 选择 **Create & View**。
+6. 复制该 key，并填入你的 n8n 凭据。
 
-Refer to [Create API Keys](https://www.twilio.com/docs/sendgrid/api-reference/api-keys/create-api-keys) for more information.
-
+更多信息参见 [Create API Keys](https://www.twilio.com/docs/sendgrid/api-reference/api-keys/create-api-keys)。

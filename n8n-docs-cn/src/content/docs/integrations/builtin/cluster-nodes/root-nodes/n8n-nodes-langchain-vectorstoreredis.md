@@ -42,7 +42,7 @@ Redis 查询过滤器和 **Metadata Schema** 选项从 Redis Vector Store 节点
 * [**Redis Software**](https://redis.io/software/?utm_source=n8n\&utm_medium=docs)：自管部署
 
 :::note
-**如果你还没有索引，n8n 会自动创建一个新索引。**
+**如果你还没有索引，n8n 会自动创建一个新索引**。
 
 提前自建索引只在你需要自定义索引 schema 或复用已有索引时才有必要。否则，你可以跳过这一步，让节点根据你指定的选项为你创建一个新索引。
 :::

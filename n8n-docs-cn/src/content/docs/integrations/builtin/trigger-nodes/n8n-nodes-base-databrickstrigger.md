@@ -66,7 +66,7 @@ title: "Databricks Trigger"
 | ------------------- | --- |
 | `event`             | `runStarted`、`runSucceeded` 或 `runFailed`。 |
 | `job.id`            | 作业 ID。 |
-| `run.id`            | 运行 ID。把它传给 Databricks 节点的 **Get Run** 或 **Get Run Output** 操作，示例参见 [示例：作业运行失败时发送通知](/integrations/builtin/app-nodes/n8n-nodes-base-databricks/#example-notify-when-a-job-run-fails)。 |
+| `run.id`            | 运行 ID。把它传给 Databricks 节点的 **Get Run** 或 **Get Run Output** 操作，示例参见 [示例：作业运行失败时发送通知](/integrations/builtin/app-nodes/n8n-nodes-base-databricks/#示例作业运行失败时发送通知-)。 |
 | `run.name`          | 运行名称。 |
 | `run.url`           | Databricks 中该运行的页面 URL。 |
 | `run.trigger`       | 启动这次运行的方式，例如 `ONE_TIME`。 |
@@ -179,7 +179,7 @@ title: "Databricks Trigger"
 
 ### 授予 CAN VIEW
 
-凭据的身份需要对你监控的每个作业或管道拥有 **CAN VIEW** 权限。这是两者的最低权限级别。要在作业上授予该权限，在 Databricks 中打开该作业，在 **Job details** 窗格中选择 **Edit permissions**。选择用户或服务主体，把权限设为 **Can View**，然后选择 **Add** 和 **Save**。对管道，则在管道的权限设置中授予。可参考 Databricks 关于 [job permissions](https://docs.databricks.com/aws/en/jobs/privileges) 和 [pipeline access control list](https://docs.databricks.com/aws/en/security/auth/access-control/#lakeflow-pipelines-acls) 的文档。[所需的 Databricks 权限](/integrations/builtin/credentials/databricks/#required-databricks-privileges)表列出了凭据所需的其他权限。
+凭据的身份需要对你监控的每个作业或管道拥有 **CAN VIEW** 权限。这是两者的最低权限级别。要在作业上授予该权限，在 Databricks 中打开该作业，在 **Job details** 窗格中选择 **Edit permissions**。选择用户或服务主体，把权限设为 **Can View**，然后选择 **Add** 和 **Save**。对管道，则在管道的权限设置中授予。可参考 Databricks 关于 [job permissions](https://docs.databricks.com/aws/en/jobs/privileges) 和 [pipeline access control list](https://docs.databricks.com/aws/en/security/auth/access-control/#lakeflow-pipelines-acls) 的文档。[所需的 Databricks 权限](/integrations/builtin/credentials/databricks/#所需的-databricks-权限-)表列出了凭据所需的其他权限。
 
 ## 用 Webhook 在数秒内获取事件
 
@@ -242,7 +242,7 @@ title: "Databricks Trigger"
 * 检查 **Events** 选择。**Run Started** 和 **Update Started** 默认未选中。
 * 连续型管道永远不会产生 **Update Completed**。参见[通过作业监控管道](#通过作业监控管道)。
 * 仍在进行的运行只会产生 **Run Started**。等 Databricks 上报它结束后，最终事件才会出现。
-* 凭据已过期。服务主体密钥最长有效 730 天，用户登录连接会在其刷新令牌（refresh token）过期后失效。参见 [OAuth secrets expire](/integrations/builtin/credentials/databricks/#create-a-service-principal-and-oauth-secret) 和 [Configure token lifetimes](/integrations/builtin/credentials/databricks/#configure-token-lifetimes)。
+* 凭据已过期。服务主体密钥最长有效 730 天，用户登录连接会在其刷新令牌（refresh token）过期后失效。参见 [OAuth secrets expire](/integrations/builtin/credentials/databricks/#create-a-service-principal-and-oauth-secret) 和 [Configure token lifetimes](/integrations/builtin/credentials/databricks/#配置-token-有效期-)。
 
 ### 作业或管道不在列表中
 

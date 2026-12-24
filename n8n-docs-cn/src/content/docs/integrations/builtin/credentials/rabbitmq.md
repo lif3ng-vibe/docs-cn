@@ -1,55 +1,54 @@
 ---
-title: "RabbitMQ credentials"
+title: "RabbitMQ 凭据"
 ---
 
 
-Documentation for RabbitMQ credentials. Use these credentials to authenticate RabbitMQ in n8n, a workflow automation platform.
+RabbitMQ 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 RabbitMQ 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [RabbitMQ](/integrations/builtin/app-nodes/n8n-nodes-base-rabbitmq/)
 * [RabbitMQ Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-rabbitmqtrigger/)
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * User connection
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [RabbitMQ's Connections documentation](https://www.rabbitmq.com/docs/connections) for more information about the service.
+更多关于该服务的信息，参见 [RabbitMQ 的 Connections 文档](https://www.rabbitmq.com/docs/connections)。
 
-## Using user connection <a id="using-user-connection"></a>
+## 使用 user connection <a id="using-user-connection"></a>
 
-To configure this credential, you'll need to have a [RabbitMQ broker](https://www.rabbitmq.com/) installed and:
+配置此凭据需要先安装一个 [RabbitMQ broker](https://www.rabbitmq.com/)，然后：
 
-1. Enter the **Hostname** for the RabbitMQ broker.
-2. Enter the **Port** the connection should use.
-3. Enter a **User** the connection should use to log in as.
-   * The default is `guest`. RabbitMQ recommends using a different user in production environments. Refer to [Access Control | The Basics](https://www.rabbitmq.com/docs/access-control#basics) for more information. If you're using the `guest` account with a non-localhost connection, refer to [`guest` user issues](#guest-user-issues) below for troubleshooting tips.
-4. Enter the user's **Password**.
-   * The default password for the `guest` user is `guest`.
-5. Enter the [virtual host](https://www.rabbitmq.com/docs/vhosts) the connection should use as the **Vhost**. The default virtual host is `/`.
-6. Select whether the connection should use **SSL**. If turned on, also set:
-   * **Passwordless**: Select whether the SSL certificate connection users SASL mechanism EXTERNAL (turned off) or doesn't use a password (turned on). If turned on, you'll also need to enter:
-     * The **Client Certificate**: Paste the text of the SSL client certificate to use.
-     * The **Client Key**: Paste the SSL client key to use.
-     * The **Passphrase**: Paste the SSL passphrase to use.
-   * **CA Certificates**: Paste the text of the SSL CA certificates to use.
+1. 输入 RabbitMQ broker 的 **Hostname**。
+2. 输入连接要使用的 **Port**。
+3. 输入连接用于登录的 **User**。
+   * 默认为 `guest`。RabbitMQ 建议在生产环境中使用其他用户。更多信息参见 [Access Control | The Basics](https://www.rabbitmq.com/docs/access-control#basics)。如果你在非 localhost 连接中使用 `guest` 账户，可参考下方的 [`guest` 用户问题](#guest-user-issues)进行故障排查。
+4. 输入该用户的 **Password**。
+   * `guest` 用户的默认密码为 `guest`。
+5. 在 **Vhost** 中输入连接要使用的[虚拟主机（virtual host）](https://www.rabbitmq.com/docs/vhosts)。默认虚拟主机为 `/`。
+6. 选择连接是否使用 **SSL**。开启后还需设置：
+   * **Passwordless**：选择 SSL 证书连接是使用 SASL EXTERNAL 机制（关闭时）还是不使用密码（开启时）。开启时还需要填写：
+     * **Client Certificate**：粘贴要使用的 SSL 客户端证书文本。
+     * **Client Key**：粘贴要使用的 SSL 客户端密钥。
+     * **Passphrase**：粘贴要使用的 SSL 口令。
+   * **CA Certificates**：粘贴要使用的 SSL CA 证书文本。
 
-## guest user issues <a id="guest-user-issues"></a>
+## guest 用户问题 <a id="guest-user-issues"></a>
 
-If you use the `guest` user for the credential and you try to access a remote host, you may see a connection error. The RabbitMQ logs show an error like this:
+如果凭据使用 `guest` 用户并尝试访问远程主机，你可能会看到连接错误。RabbitMQ 日志中会出现类似这样的报错：
 
 ```
 [error] <0.918.0> PLAIN login refused: user 'guest' can only connect via localhost
 ```
 
-This happens because RabbitMQ prohibits the default `guest` user from connecting from remote hosts. It can only connect over the `localhost`.
+这是因为 RabbitMQ 禁止默认的 `guest` 用户从远程主机连接，它只能通过 `localhost` 连接。
 
-To resolve this error, you can:
+要解决这个错误，你可以：
 
-* Update the `guest` user to allow it remote host access.
-* Create or use a different user to connect to the remote host. The `guest` user is the only user limited by default.
+* 更新 `guest` 用户，允许它访问远程主机。
+* 创建或使用其他用户连接远程主机。`guest` 是默认情况下唯一受限的用户。
 
-Refer to ["guest" user can only connect from localhost](https://www.rabbitmq.com/docs/access-control#loopback-users) for more information.
-
+更多信息参见 ["guest" user can only connect from localhost](https://www.rabbitmq.com/docs/access-control#loopback-users)。

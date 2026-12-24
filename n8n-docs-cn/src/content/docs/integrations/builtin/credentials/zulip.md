@@ -1,31 +1,30 @@
 ---
-title: "Zulip credentials"
+title: "Zulip 凭据"
 ---
 
 
-Documentation for Zulip credentials. Use these credentials to authenticate Zulip in n8n, a workflow automation platform.
+Zulip 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Zulip 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Zulip](/integrations/builtin/app-nodes/n8n-nodes-base-zulip/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Zulip](https://zulip.com/) account.
+创建一个 [Zulip](https://zulip.com/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Zulip's API documentation](https://zulip.com/api/) for more information about the service.
+更多关于该服务的信息，参见 [Zulip 的 API 文档](https://zulip.com/api/)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* A **URL**: Enter the URL of your Zulip domain.
-* An **Email** address: Enter the email address you use to log in to Zulip.
-* An **API Key**: Get your API key in the **Gear cog > Personal Settings > Account & privacy > API Key**. Refer to [API Keys](https://zulip.com/api/api-keys) for more information.
-
+* **URL**：填入你的 Zulip 域名的 URL。
+* **Email**（邮箱地址）：填入你登录 Zulip 用的邮箱地址。
+* **API Key**：在 **Gear cog > Personal Settings > Account & privacy > API Key** 中获取你的 API key。更多信息参见 [API Keys](https://zulip.com/api/api-keys)。

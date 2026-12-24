@@ -1,32 +1,31 @@
 ---
-title: "Mist credentials"
+title: "Mist 凭据"
 ---
 
 
-Documentation for the Mist credentials. Use these credentials to authenticate Mist in n8n, a workflow automation platform.
+Mist 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Mist 的身份验证。
 
-You can use these credentials to authenticate when using the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to make a [Custom API call](/integrations/builtin/custom-api-actions-for-existing-nodes/).
+在 [HTTP Request 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)中发起 [Custom API call](/integrations/builtin/custom-api-actions-for-existing-nodes/) 时，可以使用这些凭据完成身份验证。
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Mist](https://www.mist.com/) account and organization. Refer to [Create a Mist account and Organization](https://www.mist.com/documentation/create-mist-org/) for detailed instructions.
+创建一个 [Mist](https://www.mist.com/) 账户和组织。详细操作说明参见 [Create a Mist account and Organization](https://www.mist.com/documentation/create-mist-org/)。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API token
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Mist's documentation](https://www.mist.com/documentation/mist-api-introduction/) for more information about the service. If you're logged in to your Mist account, go to <https://api.mist.com/api/v1/docs/Home> to view the full API documentation.
+更多关于该服务的信息，参见 [Mist 的文档](https://www.mist.com/documentation/mist-api-introduction/)。如果你已登录 Mist 账户，可前往 <https://api.mist.com/api/v1/docs/Home> 查看完整的 API 文档。
 
-This is a credential-only node. Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) to learn more. View [example workflows and related content](https://n8n.io/integrations/mist/) on n8n's website.
+这是一个仅凭据节点。更多信息参见 [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/)。在 n8n 网站上查看[示例工作流与相关内容](https://n8n.io/integrations/mist/)。
 
-## Using API token <a id="using-api-token"></a>
+## 使用 API token <a id="using-api-token"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* An **API Token**: You can use either a User API token or an Org API token. Refer to [How to generate a user API token](https://www.mist.com/documentation/using-postman/) for instructions on generating a User API token. Refer to [Org API token](https://www.mist.com/documentation/org-api-token/) for instructions on generating an Org API token.
-* Select the **Region** you're in. Options include:
-  * **Europe**: Select this option if your cloud environment is in any of the EMEA regions.
-  * **Global**: Select this option if your cloud environment is in any of the global regions.
-
+* 一个 **API Token**：可以使用 User API token 或 Org API token。生成 User API token 的操作说明参见 [How to generate a user API token](https://www.mist.com/documentation/using-postman/)。生成 Org API token 的操作说明参见 [Org API token](https://www.mist.com/documentation/org-api-token/)。
+* 选择你所在的 **Region**。选项包括：
+  * **Europe**：如果你的云环境位于 EMEA 区域，选择此选项。
+  * **Global**：如果你的云环境位于任一全球区域，选择此选项。

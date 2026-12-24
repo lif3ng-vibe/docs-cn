@@ -1,50 +1,49 @@
 ---
-title: "Webflow credentials"
+title: "Webflow 凭据"
 ---
 
 
-Documentation for Webflow credentials. Use these credentials to authenticate Webflow in n8n, a workflow automation platform.
+Webflow 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Webflow 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Webflow](/integrations/builtin/app-nodes/n8n-nodes-base-webflow/)
 * [Webflow Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-webflowtrigger/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-* Create a [Webflow](https://webflow.com/) account.
-* [Create a site](https://developers.webflow.com/data/reference/structure-1#sites): Required for API access token authentication only.
+* 创建一个 [Webflow](https://webflow.com/) 账户。
+* [创建一个站点](https://developers.webflow.com/data/reference/structure-1#sites)：仅使用 API access token 身份验证时需要。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API access token
 * OAuth2
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Webflow's API documentation](https://developers.webflow.com/data/reference/rest-introduction) for more information about the service.
+更多关于该服务的信息，参见 [Webflow 的 API 文档](https://developers.webflow.com/data/reference/rest-introduction)。
 
-## Using API access token <a id="using-api-access-token"></a>
+## 使用 API access token <a id="using-api-access-token"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* A Site **Access Token**: Access tokens are site-specific. Go to your site's **Site Settings > Apps & integrations > API access** and select **Generate API token**. Refer to [Get a Site Token](https://developers.webflow.com/data/v1.0.0/docs/get-a-site-token) for more information.
+* 站点的 **Access Token**：access token 是站点级别的。前往你站点的 **Site Settings > Apps & integrations > API access**，选择 **Generate API token**。更多信息参见 [Get a Site Token](https://developers.webflow.com/data/v1.0.0/docs/get-a-site-token)。
 
-## Using OAuth2 <a id="using-oauth2"></a>
+## 使用 OAuth2 <a id="using-oauth2"></a>
 
 :::note
-**Note for n8n Cloud users**
+**n8n Cloud 用户须知**
 
-n8n Cloud users don't need to provide connection details. Select **Connect my account** to connect through your browser.
+n8n Cloud 用户无需提供连接详情。选择 **Connect my account**，通过浏览器完成连接。
 :::
 
-If you need to configure OAuth2 from scratch, [register an application](https://developers.webflow.com/data/docs/register-an-app) in your workspace.
+如果你需要从零开始配置 OAuth2，请在你所在的工作区[注册一个应用](https://developers.webflow.com/data/docs/register-an-app)。
 
-Use these settings for your application:
+为你的应用使用以下设置：
 
-* Copy the **OAuth callback URL** from n8n and add it as a **Redirect URI** in your application.
-* Once you've created your application, copy the **Client ID** and **Client Secret** and enter them in your n8n credential.
-* The Webflow Data API V1 is deprecated. If you're using it, enable the **Legacy** toggle. Otherwise, leave this inactive.
+* 从 n8n 复制 **OAuth callback URL**，在你的应用中添加为 **Redirect URI**。
+* 创建应用后，复制 **Client ID** 和 **Client Secret**，填入你的 n8n 凭据。
+* Webflow Data API V1 已弃用。如果你仍在使用，请开启 **Legacy** 开关；否则保持关闭。
 
-Refer to [OAuth](https://developers.webflow.com/data/reference/oauth-app) for more information on Webflow's OAuth web flow.
-
+Webflow OAuth web flow 的更多信息参见 [OAuth](https://developers.webflow.com/data/reference/oauth-app)。

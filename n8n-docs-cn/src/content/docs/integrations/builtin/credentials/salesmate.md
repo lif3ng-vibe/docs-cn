@@ -1,30 +1,29 @@
 ---
-title: "Salesmate credentials"
+title: "Salesmate 凭据"
 ---
 
 
-Documentation for Salesmate credentials. Use these credentials to authenticate Salesmate in n8n, a workflow automation platform.
+Salesmate 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Salesmate 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Salesmate](/integrations/builtin/app-nodes/n8n-nodes-base-salesmate/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Salesmate](https://salesmate.io/) account.
+创建一个 [Salesmate](https://salesmate.io/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API token
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Salesmate's API documentation](https://apidocs.salesmate.io/?version=latest) for more information about the service.
+更多关于该服务的信息，参见 [Salesmate 的 API 文档](https://apidocs.salesmate.io/?version=latest)。
 
-## Using API token <a id="using-api-token"></a>
+## 使用 API token <a id="using-api-token"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* A **Session Token**: An **Access Key**. Generate an access key in **My Account > Access Key**. Refer to [Access Rights and Keys](https://apidocs.salesmate.io/?version=latest#ac8296ec-cb44-4937-a860-5ae032397ca0) for more information.
-* A **URL**: Your Salesmate domain name/base URL, for example `n8n.salesmate.io`.
-
+* 一个 **Session Token**：即 **Access Key**。在 **My Account > Access Key** 中生成访问密钥。更多信息参见 [Access Rights and Keys](https://apidocs.salesmate.io/?version=latest#ac8296ec-cb44-4937-a860-5ae032397ca0)。
+* 一个 **URL**：你的 Salesmate 域名/基础 URL，例如 `n8n.salesmate.io`。

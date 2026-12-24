@@ -1,48 +1,47 @@
 ---
-title: "Zammad credentials"
+title: "Zammad 凭据"
 ---
 
 
-Documentation for Zammad credentials. Use these credentials to authenticate Zammad in n8n, a workflow automation platform.
+Zammad 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Zammad 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Zammad](/integrations/builtin/app-nodes/n8n-nodes-base-zammad/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-* Create a hosted [Zammad](https://zammad.com/) account or set up your own Zammad instance.
-* For token authentication, enable **API Token Access** in **Settings > System > API**. Refer to [Zammad API introduction](https://docs.zammad.org/en/latest/api/intro.html) for more information.
+* 创建一个托管的 [Zammad](https://zammad.com/) 账户，或者搭建你自己的 Zammad 实例。
+* 若使用 token 身份验证，请在 **Settings > System > API** 中启用 **API Token Access**。更多信息参见 [Zammad API introduction](https://docs.zammad.org/en/latest/api/intro.html)。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * Basic auth
-* Token auth: Zammad recommends using this authentication method.
+* Token auth：Zammad 推荐使用这种身份验证方式。
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Zammad's API Authentication documentation](https://docs.zammad.org/en/latest/api/intro.html?#authentication) for more information about authenticating with the service.
+关于该服务身份验证的更多信息，参见 [Zammad 的 API Authentication 文档](https://docs.zammad.org/en/latest/api/intro.html?#authentication)。
 
-## Using basic auth <a id="using-basic-auth"></a>
+## 使用 basic auth <a id="using-basic-auth"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* A **Base URL**: Enter the URL of your Zammad instance.
-* An **Email** address: Enter the email address you use to log in to Zammad.
-* A **Password**: Enter your Zammad password.
-* **Ignore SSL Issues**: When turned on, n8n will connect even if SSL certificate validation fails.
+* **Base URL**：填入你的 Zammad 实例的 URL。
+* **Email**（邮箱地址）：填入你登录 Zammad 用的邮箱地址。
+* **Password**（密码）：填入你的 Zammad 密码。
+* **Ignore SSL Issues**：开启后，即使 SSL 证书校验失败，n8n 也会继续连接。
 
-## Using token auth <a id="using-token-auth"></a>
+## 使用 token auth <a id="using-token-auth"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* A **Base URL**: Enter the URL of your Zammad instance.
-* An **Access Token**: Once **API Token Access** is enabled for the Zammad instance, any user with the `user_preferences.access_token` permission can generate an **Access Token** by going to your **avatar > Profile > Token Access** and **Create** a new token.
-  * The access token permissions depend on what actions you'd like to complete with this credential. For all functionality within the [Zammad](/integrations/builtin/app-nodes/n8n-nodes-base-zammad/) node, select:
+* **Base URL**：填入你的 Zammad 实例的 URL。
+* **Access Token**：为 Zammad 实例启用 **API Token Access** 后，任何拥有 `user_preferences.access_token` 权限的用户都可以前往 **avatar > Profile > Token Access** 并 **Create** 一个新 token 来生成 **Access Token**。
+  * access token 的权限取决于你想用这套凭据完成哪些操作。要使用 [Zammad](/integrations/builtin/app-nodes/n8n-nodes-base-zammad/) 节点内的全部功能，请选择：
     * `admin.group`
     * `admin.organization`
     * `admin.user`
     * `ticket.agent`
     * `ticket.customer`
-* **Ignore SSL Issues**: When turned on, n8n will connect even if SSL certificate validation fails.
-
+* **Ignore SSL Issues**：开启后，即使 SSL 证书校验失败，n8n 也会继续连接。

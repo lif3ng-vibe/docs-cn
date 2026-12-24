@@ -1,70 +1,69 @@
 ---
-title: "Microsoft SQL credentials"
+title: "Microsoft SQL 凭据"
 ---
 
 
-Documentation for Microsoft SQL credentials. Use these credentials to authenticate Microsoft SQL in n8n, a workflow automation platform.
+Microsoft SQL 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Microsoft SQL 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Microsoft SQL](/integrations/builtin/app-nodes/n8n-nodes-base-microsoftsql/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a user account on a [Microsoft SQL server](https://learn.microsoft.com/en-us/sql/sql-server/what-is-sql-server) database.
+在 [Microsoft SQL server](https://learn.microsoft.com/en-us/sql/sql-server/what-is-sql-server) 数据库上创建一个用户账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * SQL database connection
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Microsoft's Connect to SQL Server documentation](https://learn.microsoft.com/en-us/sql/sql-server/connect-to-database-engine?view=sql-server-ver16\&tabs=sqldb#connect-to-sql-server) for more information about connecting to the service.
+更多关于连接到该服务的信息，参见 Microsoft 的 [Connect to SQL Server 文档](https://learn.microsoft.com/en-us/sql/sql-server/connect-to-database-engine?view=sql-server-ver16\&tabs=sqldb#connect-to-sql-server)。
 
-## Using SQL database connection <a id="using-sql-database-connection"></a>
+## 使用 SQL database connection <a id="using-sql-database-connection"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* The **Server** name
-* The **Database** name
-* Your **User** account/ID
-* Your **Password**
-* The **Port** to use for the connection
-* The **Domain** name
-* Whether to use **TLS**
-* Whether to **Ignore SSL Issues**
-* The **Connect Timeout**
-* The **Request Timeout**
-* The **TDS Version** the connection should use
+* **Server** 名称
+* **Database** 名称
+* 你的 **User** 账户/ID
+* 你的 **Password**
+* 连接要用的 **Port**
+* **Domain** 名称
+* 是否使用 **TLS**
+* 是否启用 **Ignore SSL Issues**
+* **Connect Timeout**
+* **Request Timeout**
+* 连接要使用的 **TDS Version**
 
-To set up the database connection:
+设置数据库连接：
 
-1. Enter the SQL Server Host Name as the **Server**. In an existing SQL Server connection, the host name comes before the instance name in the format `HOSTNAME\INSTANCENAME`. Find the host name:
-   * In the **Object Explorer** pane as the top-level object for your database.
-   * In the footer of a query window.
-   * Viewing the current connection **Properties** and looking for **Name** or **Display Name**.
-   * Refer to [Find SQL Server Instance Name | When you're connected to SQL Server](https://learn.microsoft.com/en-us/sql/ssms/tutorials/ssms-tricks?view=sql-server-ver16#when-youre-connected-to-sql-server) for more information. You can also find the information in the [Error logs](https://learn.microsoft.com/en-us/sql/ssms/tutorials/ssms-tricks?view=sql-server-ver16#before-you-connect-to-sql-server).
-2. Enter the SQL Server Instance Name as the **Database** name. Find this name using the same steps listed above for finding the host name.
-   * If you don't see an instance name in any of these places, then your database uses the default `MSSQLSERVER` instance name.
-3. Enter your **User** account name or ID.
-4. Enter your **Password**.
-5. For the **Port**:
-   * SQL Server defaults to `1433`.
-   * If you can't connect over port 1433, check the [Error logs](https://learn.microsoft.com/en-us/sql/ssms/tutorials/ssms-tricks?view=sql-server-ver16#before-you-connect-to-sql-server) for the phrase `Server is listening on` to identify the port number you should enter.
-6. You only need to enter the **Domain** name if users in multiple domains access your database. Run this SQL query to get the domain name:
+1. 在 **Server** 中输入 SQL Server 主机名。在现有的 SQL Server 连接中，主机名位于实例名之前，格式为 `HOSTNAME\INSTANCENAME`。按以下方式找到主机名：
+   * 在 **Object Explorer** 窗格中，它是数据库的顶层对象。
+   * 在查询窗口的底部。
+   * 查看当前连接的 **Properties**，寻找 **Name** 或 **Display Name**。
+   * 更多信息参见 [Find SQL Server Instance Name | When you're connected to SQL Server](https://learn.microsoft.com/en-us/sql/ssms/tutorials/ssms-tricks?view=sql-server-ver16#when-youre-connected-to-sql-server)。也可以在 [Error logs](https://learn.microsoft.com/en-us/sql/ssms/tutorials/ssms-tricks?view=sql-server-ver16#before-you-connect-to-sql-server) 中找到这些信息。
+2. 在 **Database** 名称中输入 SQL Server 实例名。用上面找主机名的同样步骤来找到它。
+   * 如果在这些地方都看不到实例名，说明你的数据库使用默认的 `MSSQLSERVER` 实例名。
+3. 输入你的 **User** 账户名或 ID。
+4. 输入你的 **Password**。
+5. 关于 **Port**：
+   * SQL Server 默认使用 `1433`。
+   * 如果无法通过 1433 端口连接，在 [Error logs](https://learn.microsoft.com/en-us/sql/ssms/tutorials/ssms-tricks?view=sql-server-ver16#before-you-connect-to-sql-server) 中查找 `Server is listening on` 字样，确定应输入的端口号。
+6. 只有当多个域的用户都访问你的数据库时才需要填写 **Domain** 名称。运行这条 SQL 查询获取域名：
 
    ```sql
    SELECT DEFAULT_DOMAIN()[DomainName];
    ```
-7. Select whether to use **TLS**.
-8. Select whether to **Ignore SSL Issues**: If turned on, the credential will connect even if SSL certificate validation fails.
-9. Enter the number of milliseconds n8n should attempt the initial connection to complete before disconnecting as the **Connect Timeout**. Refer to the [SqlConnection.ConnectionTimeout property documentation](https://learn.microsoft.com/en-us/dotnet/api/system.data.sqlclient.sqlconnection.connectiontimeout) for more information.
-   * SQL Server stores this timeout as seconds, while n8n stores it as milliseconds. If you're copying your SQL Server defaults, multiple by 100 before entering the number here.
-10. Enter the number of milliseconds n8n should wait on a given request before timing out as the **Request Timeout**. This is basically a query timeout parameter. Refer to [Troubleshoot query time-out errors](https://learn.microsoft.com/en-us/troubleshoot/sql/database-engine/performance/troubleshoot-query-timeouts#explanation) for more information.
-11. Select the Tabular Data Stream (TDS) protocol to use from the **TDS Version** dropdown. If the server doesn't support the version you select here, the connection uses a negotiated alternate version. Refer to [Appendix A: Product Behavior](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-tds/135d0ebe-5c4c-4a94-99bf-1811eccb9f4a) for a more detailed breakdown of the TDS versions' compatibility with different SQL Server versions and .NET frameworks. Options include:
-    * **7\_4 (SQL Server 2012 \~ 2019)**: TDS version 7.4.
-    * **7\_3\_B (SQL Server 2008R2)**: TDS version 7.3.B.
-    * **7\_3\_A (SQL Server 2008)**: TDS version 7.3.A.
-    * **7\_2 (SQL Server 2005)**: TDS version 7.2.
-    * **7\_1 (SQL Server 2000)**: TDS version 7.1.
-
+7. 选择是否使用 **TLS**。
+8. 选择是否启用 **Ignore SSL Issues**：启用后，即使 SSL 证书验证失败，凭据也会继续连接。
+9. 在 **Connect Timeout** 中输入 n8n 等待初始连接完成的毫秒数，超时即断开。更多信息参见 [SqlConnection.ConnectionTimeout 属性文档](https://learn.microsoft.com/en-us/dotnet/api/system.data.sqlclient.sqlconnection.connectiontimeout)。
+   * SQL Server 以秒为单位存储这个超时值，而 n8n 以毫秒为单位。如果要照搬 SQL Server 的默认值，先乘以 100 再填到这里。
+10. 在 **Request Timeout** 中输入 n8n 等待单个请求完成的毫秒数，超时报错。它基本上就是查询超时参数。更多信息参见 [Troubleshoot query time-out errors](https://learn.microsoft.com/en-us/troubleshoot/sql/database-engine/performance/troubleshoot-query-timeouts#explanation)。
+11. 从 **TDS Version** 下拉列表中选择要使用的表格数据流（Tabular Data Stream，TDS）协议。如果服务器不支持你在该处选择的版本，连接会使用协商出的替代版本。TDS 各版本与不同 SQL Server 版本和 .NET 框架兼容性的更详细拆解，参见 [Appendix A: Product Behavior](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-tds/135d0ebe-5c4c-4a94-99bf-1811eccb9f4a)。选项包括：
+    * **7\_4 (SQL Server 2012 \~ 2019)**：TDS 版本 7.4。
+    * **7\_3\_B (SQL Server 2008R2)**：TDS 版本 7.3.B。
+    * **7\_3\_A (SQL Server 2008)**：TDS 版本 7.3.A。
+    * **7\_2 (SQL Server 2005)**：TDS 版本 7.2。
+    * **7\_1 (SQL Server 2000)**：TDS 版本 7.1。

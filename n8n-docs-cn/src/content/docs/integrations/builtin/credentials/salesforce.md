@@ -1,77 +1,77 @@
 ---
-title: "Salesforce credentials"
+title: "Salesforce 凭据"
 ---
 
 
-Documentation for Salesforce credentials. Use these credentials to authenticate Salesforce in n8n, a workflow automation platform.
+Salesforce 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Salesforce 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Salesforce](/integrations/builtin/app-nodes/n8n-nodes-base-salesforce/)
 * [Salesforce trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-salesforcetrigger/)
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * JWT
 * OAuth2
 
 :::note
-**Use JWT for unattended integrations**
+**无人值守的集成请使用 JWT**
 
-Use JWT for workflows that run without a person watching or that run only now and then. JWT doesn't use a refresh token, so Salesforce's 30-day idle limit for refresh tokens doesn't apply to it. The Salesforce node and the Salesforce Trigger node support JWT. The [**HTTP Request**](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) node can also use the **Salesforce JWT API** credential as a predefined credential type.
+对于无人值守、或只是偶尔运行的工作流，请使用 JWT。JWT 不使用刷新令牌（refresh token），因此 Salesforce 对刷新令牌的 30 天闲置限制不适用于它。Salesforce 节点和 Salesforce Trigger 节点都支持 JWT。[**HTTP Request**](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) 节点也可以把 **Salesforce JWT API** 凭据用作预定义凭据类型。
 :::
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Salesforce's developer documentation](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_intro.htm) for more information about the service.
+更多关于该服务的信息，参见 [Salesforce 的开发者文档](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_intro.htm)。
 
 :::caution
-**Feature availability**
+**功能可用性**
 
-Salesforce is deprecating Connected Apps in favor of External Client Apps. Check Salesforce's own documentation for the retirement timeline. Both methods work with n8n. If you're creating a new integration, use External Client Apps. Existing Connected Apps will continue to work.
+Salesforce 正在弃用 Connected Apps，转而推荐 External Client Apps。退役时间表请查阅 Salesforce 自己的文档。两种方式都可以与 n8n 配合使用。如果你要创建新集成，请使用 External Client Apps。已有的 Connected Apps 会继续可用。
 :::
 
-## Using JWT <a id="using-jwt"></a>
+## 使用 JWT <a id="using-jwt"></a>
 
-To configure this credential, you'll need a [Salesforce](https://www.salesforce.com/) account and:
+配置此凭据需要一个 [Salesforce](https://www.salesforce.com/) 账户，以及：
 
-* Your **Environment Type** (Production or Sandbox)
-* A **Client ID**: Generated when you create an external client app or connected app.
-* Your Salesforce **Username**
-* A **Private Key** for a self-signed digital certificate
-* Your **My Domain URL** (optional): Required if your org is on Salesforce's Spring '26 release or later.
+* 你的 **Environment Type**（Production 或 Sandbox）
+* 一个 **Client ID**：创建 external client app 或 connected app 时生成。
+* 你的 Salesforce **Username**
+* 一个自签名数字证书的 **Private Key**
+* 你的 **My Domain URL**（可选）：如果你的 org 位于 Salesforce Spring '26 及之后的版本，则必填。
 
-If you set **My Domain URL**, n8n uses it as the JWT audience and requests the access token from the token endpoint at that URL, for example `https://mycompany.my.salesforce.com/services/oauth2/token`. If you leave it blank, n8n uses the default for your **Environment Type**: `https://login.salesforce.com` for Production or `https://test.salesforce.com` for Sandbox. Salesforce's Spring '26 release stopped redirecting these default hostnames, so if your org is on that release or later, JWT authentication fails without **My Domain URL**.
+如果设置了 **My Domain URL**，n8n 会把它用作 JWT 受众（audience），并从该 URL 的令牌端点请求 access token，例如 `https://mycompany.my.salesforce.com/services/oauth2/token`。如果留空，n8n 会使用 **Environment Type** 对应的默认值：Production 为 `https://login.salesforce.com`，Sandbox 为 `https://test.salesforce.com`。Salesforce 的 Spring '26 版本已停止重定向这些默认主机名，因此如果你的 org 位于该版本或之后，没有 **My Domain URL** 时 JWT 身份验证会失败。
 
-Enter the full URL, for example `https://mycompany.my.salesforce.com`, or `https://mycompany--uat.sandbox.my.salesforce.com` for a sandbox. To find it in Salesforce, go to **Setup** and search for `My Domain` in the **Quick Find** box.
+请输入完整 URL，例如 `https://mycompany.my.salesforce.com`；Sandbox 则为 `https://mycompany--uat.sandbox.my.salesforce.com`。要在 Salesforce 中找到它，前往 **Setup**，在 **Quick Find** 框中搜索 `My Domain`。
 
-### Create an External Client App (recommended) <a id="create-an-external-client-app-recommended"></a>
+### 创建 External Client App（推荐） <a id="create-an-external-client-app-recommended"></a>
 
-To set things up, first you'll create a private key and certificate, then an external client app:
+设置时，你需要先创建私钥和证书，然后创建 external client app：
 
-1. In n8n, select the **Environment Type** for your connection. Choose the option that best describes your environment from **Production** or **Sandbox**.
-2. Enter your Salesforce **Username**.
-3. Log in to your org in Salesforce.
-4. You'll need a private key and certificate issued by a certification authority. Use your own key/cert or use OpenSSL to create a key and a self-signed digital certificate. Refer to the Salesforce [Create a Private Key and Self-Signed Digital Certificate documentation](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_auth_key_and_cert.htm) for instructions on creating your own key and certificate.
-5. From **Setup** in Salesforce, enter `App Manager` in the Quick Find box, then select **App Manager**.
-6. On the App Manager page, select **New External Client App**.
-7. Enter the required **Basic Info** for your external client app, including a **Name** and **Contact Email address**.
-8. Under **API (Enable OAuth Settings)**, select **Enable OAuth**.
-9. In the **Callback URL** box, add the callback URL: `http://localhost:1717/OauthRedirect` (or your n8n instance URL if self-hosting).
-10. In the **OAuth Scopes** section, select these scopes:
+1. 在 n8n 中选择连接的 **Environment Type**。从 **Production** 和 **Sandbox** 中选择最符合你环境的一项。
+2. 输入你的 Salesforce **Username**。
+3. 登录你在 Salesforce 中的 org。
+4. 你需要一个由证书颁发机构签发的私钥和证书。可以使用你自己的密钥/证书，或用 OpenSSL 创建密钥和自签名数字证书。创建自己的密钥和证书的操作说明参见 Salesforce 的 [Create a Private Key and Self-Signed Digital Certificate 文档](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_auth_key_and_cert.htm)。
+5. 在 Salesforce 的 **Setup** 中，在 Quick Find 框输入 `App Manager`，然后选择 **App Manager**。
+6. 在 App Manager 页面上，选择 **New External Client App**。
+7. 填写你的 external client app 必需的 **Basic Info**，包括 **Name** 和 **Contact Email address**。
+8. 在 **API (Enable OAuth Settings)** 下，选择 **Enable OAuth**。
+9. 在 **Callback URL** 框中添加回调 URL：`http://localhost:1717/OauthRedirect`（自托管时则为你自己的 n8n 实例 URL）。
+10. 在 **OAuth Scopes** 部分选择以下 scopes：
     * **Full access (full)**
     * **Perform requests at any time (refresh\_token, offline\_access)**
-11. In the **Flow Enablement** section, select **Enable JWT Bearer Flow**.
-12. Select **Upload Files** and upload the file that contains your digital certificate, such as `server.crt`.
-13. Under **OAuth Policies**, make sure the following settings are **unchecked**:
+11. 在 **Flow Enablement** 部分，选择 **Enable JWT Bearer Flow**。
+12. 选择 **Upload Files**，上传包含你的数字证书的文件，例如 `server.crt`。
+13. 在 **OAuth Policies** 下，确保以下设置**未勾选**：
     * **Require Secret for Web Server Flow**
     * **Require Secret for Refresh Token Flow**
     * **Require Proof Key for Code Exchange (PKCE) Extension for Supported Authorization Flows**
-14. Select **Save**, then **Continue**.
-15. Copy the **Consumer Key** and add it to your n8n credential as the **Client ID**.
-16. Enter the contents of the private key file in n8n as **Private Key**.
-    * Use the multi-line editor in n8n.
-    * Enter the private key in standard PEM key format:
+14. 选择 **Save**，然后 **Continue**。
+15. 复制 **Consumer Key**，作为 **Client ID** 添加到你的 n8n 凭据中。
+16. 把私钥文件的内容作为 **Private Key** 填入 n8n。
+    * 使用 n8n 的多行编辑器。
+    * 按 PEM 密钥的标准格式输入私钥：
 
       ```
       -----BEGIN PRIVATE KEY-----
@@ -79,38 +79,38 @@ To set things up, first you'll create a private key and certificate, then an ext
       -----END PRIVATE KEY-----
       ```
 
-Refer to Salesforce's [External Client App Basics](https://help.salesforce.com/s/articleView?id=sf.external_client_app_about.htm\&type=5) documentation for more information.
+更多信息参见 Salesforce 的 [External Client App Basics](https://help.salesforce.com/s/articleView?id=sf.external_client_app_about.htm\&type=5) 文档。
 
-### Create a Connected App (legacy) <a id="create-a-connected-app-legacy"></a>
+### 创建 Connected App（旧版） <a id="create-a-connected-app-legacy"></a>
 
 :::caution
-**Feature availability**
+**功能可用性**
 
-Salesforce is deprecating Connected Apps in favor of External Client Apps. Check Salesforce's own documentation for the retirement timeline. Use External Client Apps instead for new integrations.
+Salesforce 正在弃用 Connected Apps，转而推荐 External Client Apps。退役时间表请查阅 Salesforce 自己的文档。新集成请改用 External Client Apps。
 :::
 
-To set things up, first you'll create a private key and certificate, then a connected app:
+设置时，你需要先创建私钥和证书，然后创建 connected app：
 
-1. In n8n, select the **Environment Type** for your connection. Choose the option that best describes your environment from **Production** or **Sandbox**.
-2. Enter your Salesforce **Username**.
-3. Log in to your org in Salesforce.
-4. You'll need a private key and certificate issued by a certification authority. Use your own key/cert or use OpenSSL to create a key and a self-signed digital certificate. Refer to the Salesforce [Create a Private Key and Self-Signed Digital Certificate documentation](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_auth_key_and_cert.htm) for instructions on creating your own key and certificate.
-5. From **Setup** in Salesforce, enter `App Manager` in the Quick Find box, then select **App Manager**.
-6. On the App Manager page, select **New Connected App**.
-7. Enter the required **Basic Info** for your connected app, including a **Name** and **Contact Email address**. Refer to Salesforce's [Configure Basic Connected App Settings](https://help.salesforce.com/s/articleView?id=sf.connected_app_create_basics.htm\&type=5) documentation for more information.
-8. Check the box to **Enable OAuth Settings**.
-9. For the **Callback URL**, enter `http://localhost:1717/OauthRedirect`.
-10. Check the box to **Use digital signatures**.
-11. Select **Choose File** and upload the file that contains your digital certificate, such as `server.crt`.
-12. Add these **OAuth scopes**:
+1. 在 n8n 中选择连接的 **Environment Type**。从 **Production** 和 **Sandbox** 中选择最符合你环境的一项。
+2. 输入你的 Salesforce **Username**。
+3. 登录你在 Salesforce 中的 org。
+4. 你需要一个由证书颁发机构签发的私钥和证书。可以使用你自己的密钥/证书，或用 OpenSSL 创建密钥和自签名数字证书。创建自己的密钥和证书的操作说明参见 Salesforce 的 [Create a Private Key and Self-Signed Digital Certificate 文档](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_auth_key_and_cert.htm)。
+5. 在 Salesforce 的 **Setup** 中，在 Quick Find 框输入 `App Manager`，然后选择 **App Manager**。
+6. 在 App Manager 页面上，选择 **New Connected App**。
+7. 填写你的 connected app 必需的 **Basic Info**，包括 **Name** 和 **Contact Email address**。更多信息参见 Salesforce 的 [Configure Basic Connected App Settings](https://help.salesforce.com/s/articleView?id=sf.connected_app_create_basics.htm\&type=5) 文档。
+8. 勾选 **Enable OAuth Settings**。
+9. **Callback URL** 填入 `http://localhost:1717/OauthRedirect`。
+10. 勾选 **Use digital signatures**。
+11. 选择 **Choose File**，上传包含你的数字证书的文件，例如 `server.crt`。
+12. 添加以下 **OAuth scopes**：
     * **Full access (full)**
     * **Perform requests at any time (refresh\_token, offline\_access)**
-13. Select **Save**, then **Continue**. The **Manage Connected Apps** page should open to the app you just created.
-14. In the **API (Enable OAuth Settings)** section, select **Manage Consumer Details**.
-15. Copy the **Consumer Key** and add it to your n8n credential as the **Client ID**.
-16. Enter the contents of the private key file in n8n as **Private Key**.
-    * Use the multi-line editor in n8n.
-    * Enter the private key in standard PEM key format:
+13. 选择 **Save**，然后 **Continue**。此时应会打开 **Manage Connected Apps** 页面，定位到你刚创建的应用。
+14. 在 **API (Enable OAuth Settings)** 部分，选择 **Manage Consumer Details**。
+15. 复制 **Consumer Key**，作为 **Client ID** 添加到你的 n8n 凭据中。
+16. 把私钥文件的内容作为 **Private Key** 填入 n8n。
+    * 使用 n8n 的多行编辑器。
+    * 按 PEM 密钥的标准格式输入私钥：
 
       ```
       -----BEGIN PRIVATE KEY-----
@@ -118,128 +118,127 @@ To set things up, first you'll create a private key and certificate, then a conn
       -----END PRIVATE KEY-----
       ```
 
-These steps are what's required on the n8n side. Salesforce recommends setting session policies and OAuth policies too:
+以上是 n8n 侧所需的步骤。Salesforce 还建议设置会话策略（session policy）和 OAuth 策略：
 
-17. In Salesforce, select **Back to Manage Connected Apps**.
-18. Select **Manage**.
-19. Select **Edit Policies**.
-20. In the **Session Policies** section, Salesforce recommends setting **Timeout Value** to 15 minutes.
-21. In the **OAuth Policies** section, select **Admin approved users are pre-authorized for permitted users** for **Permitted Users**, and select **OK**.
-22. Select **Save**.
-23. Select **Manage Profiles**, select the profiles that are pre-authorized to use this connected app, and select **Save**.
-24. Select **Manage Permission Sets** to select the permission sets. Create permission sets if necessary.
+17. 在 Salesforce 中，选择 **Back to Manage Connected Apps**。
+18. 选择 **Manage**。
+19. 选择 **Edit Policies**。
+20. 在 **Session Policies** 部分，Salesforce 建议把 **Timeout Value** 设为 15 分钟。
+21. 在 **OAuth Policies** 部分，把 **Permitted Users** 设为 **Admin approved users are pre-authorized for permitted users**，然后选择 **OK**。
+22. 选择 **Save**。
+23. 选择 **Manage Profiles**，勾选预授权使用此 connected app 的 profiles，然后选择 **Save**。
+24. 选择 **Manage Permission Sets** 来选择权限集（permission sets）。必要时可创建新的权限集。
 
-Refer to Salesforce's [Create a Connected App in Your Org](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_auth_connected_app.htm) documentation for more information.
+更多信息参见 Salesforce 的 [Create a Connected App in Your Org](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_auth_connected_app.htm) 文档。
 
-## Using OAuth2 <a id="using-oauth2"></a>
+## 使用 OAuth2 <a id="using-oauth2"></a>
 
-To configure this credential, you'll need a [Salesforce](https://www.salesforce.com/) account.
+配置此凭据需要一个 [Salesforce](https://www.salesforce.com/) 账户。
 
-You will need to select your **Environment Type**. Choose between **Production** and **Sandbox**.
+你需要选择 **Environment Type**，在 **Production** 和 **Sandbox** 之间选择。
 
-### Create an External Client App (recommended) <a id="create-an-external-client-app-recommended"></a>
+### 创建 External Client App（推荐） <a id="create-an-external-client-app-recommended"></a>
 
-If you're [self-hosting](/deploy/host-n8n/) n8n, you'll need to configure OAuth2 from scratch by creating an external client app:
+如果你在[自托管](/deploy/host-n8n/) n8n，则需要通过创建 external client app 从零开始配置 OAuth2：
 
-1. In n8n, select the **Environment Type** for your connection. Choose the option that best describes your environment from **Production** or **Sandbox**.
-2. Enter your Salesforce **Username**.
-3. Log in to your org in Salesforce.
-4. From **Setup** in Salesforce, enter `App Manager` in the Quick Find box, then select **App Manager**.
-5. On the App Manager page, select **New External Client App**.
-6. Enter the required **Basic Info** for your external client app, including a **Name** and **Contact Email address**.
-7. Under **API (Enable OAuth Settings)**, select **Enable OAuth**.
-8. In the **Callback URL** box, add your n8n OAuth callback URL (for example, `https://your-n8n-instance.com/rest/oauth2-credential/callback`. For n8n Cloud, this will be `https://oauth.n8n.cloud/oauth2/callback`).
-9. In the **OAuth Scopes** section, select these scopes:
+1. 在 n8n 中选择连接的 **Environment Type**。从 **Production** 和 **Sandbox** 中选择最符合你环境的一项。
+2. 输入你的 Salesforce **Username**。
+3. 登录你在 Salesforce 中的 org。
+4. 在 Salesforce 的 **Setup** 中，在 Quick Find 框输入 `App Manager`，然后选择 **App Manager**。
+5. 在 App Manager 页面上，选择 **New External Client App**。
+6. 填写你的 external client app 必需的 **Basic Info**，包括 **Name** 和 **Contact Email address**。
+7. 在 **API (Enable OAuth Settings)** 下，选择 **Enable OAuth**。
+8. 在 **Callback URL** 框中添加你的 n8n OAuth 回调 URL（例如 `https://your-n8n-instance.com/rest/oauth2-credential/callback`；n8n Cloud 则为 `https://oauth.n8n.cloud/oauth2/callback`）。
+9. 在 **OAuth Scopes** 部分选择以下 scopes：
    * **Full access (full)**
    * **Perform requests at any time (refresh\_token, offline\_access)**
-10. In the **Flow Enablement** section, select **Enable Authorization Code and Credentials Flow**.
-11. Under **OAuth Policies**, make sure the following settings are **checked**:
+10. 在 **Flow Enablement** 部分，选择 **Enable Authorization Code and Credentials Flow**。
+11. 在 **OAuth Policies** 下，确保以下设置**已勾选**：
     * **Require Secret for Web Server Flow**
     * **Require Secret for Refresh Token Flow**
     * **Require Proof Key for Code Exchange (PKCE) Extension for Supported Authorization Flows**
-12. Select **Save**, then **Continue**.
-13. Copy the **Consumer Key** and add it to your n8n credential as the **Client ID**.
-14. Copy the **Consumer Secret** and add it to your n8n credential as the **Client Secret**.
+12. 选择 **Save**，然后 **Continue**。
+13. 复制 **Consumer Key**，作为 **Client ID** 添加到你的 n8n 凭据中。
+14. 复制 **Consumer Secret**，作为 **Client Secret** 添加到你的 n8n 凭据中。
 
-Refer to Salesforce's [External Client App Basics](https://help.salesforce.com/s/articleView?id=sf.external_client_app_about.htm\&type=5) documentation for more information.
+更多信息参见 Salesforce 的 [External Client App Basics](https://help.salesforce.com/s/articleView?id=sf.external_client_app_about.htm\&type=5) 文档。
 
-### Create a Connected App (legacy) <a id="create-a-connected-app-legacy"></a>
+### 创建 Connected App（旧版） <a id="create-a-connected-app-legacy"></a>
 
 :::caution
-**Feature availability**
+**功能可用性**
 
-Salesforce is deprecating Connected Apps in favor of External Client Apps. Check Salesforce's own documentation for the retirement timeline. Use External Client Apps instead for new integrations.
+Salesforce 正在弃用 Connected Apps，转而推荐 External Client Apps。退役时间表请查阅 Salesforce 自己的文档。新集成请改用 External Client Apps。
 :::
 
-If you're [self-hosting](/deploy/host-n8n/) n8n, you can also configure OAuth2 by creating a connected app:
+如果你在[自托管](/deploy/host-n8n/) n8n，也可以通过创建 connected app 来配置 OAuth2：
 
-1. In n8n, select the **Environment Type** for your connection. Choose the option that best describes your environment from **Production** or **Sandbox**.
-2. Enter your Salesforce **Username**.
-3. Log in to your org in Salesforce.
-4. From **Setup** in Salesforce, enter `App Manager` in the Quick Find box, then select **App Manager**.
-5. On the App Manager page, select **New Connected App**.
-6. Enter the required **Basic Info** for your connected app, including a **Name** and **Contact Email address**. Refer to Salesforce's [Configure Basic Connected App Settings](https://help.salesforce.com/s/articleView?id=sf.connected_app_create_basics.htm\&type=5) documentation for more information.
-7. Check the box to **Enable OAuth Settings**.
-8. For the **Callback URL**, enter `http://localhost:1717/OauthRedirect`.
-9. Add these **OAuth scopes**:
+1. 在 n8n 中选择连接的 **Environment Type**。从 **Production** 和 **Sandbox** 中选择最符合你环境的一项。
+2. 输入你的 Salesforce **Username**。
+3. 登录你在 Salesforce 中的 org。
+4. 在 Salesforce 的 **Setup** 中，在 Quick Find 框输入 `App Manager`，然后选择 **App Manager**。
+5. 在 App Manager 页面上，选择 **New Connected App**。
+6. 填写你的 connected app 必需的 **Basic Info**，包括 **Name** 和 **Contact Email address**。更多信息参见 Salesforce 的 [Configure Basic Connected App Settings](https://help.salesforce.com/s/articleView?id=sf.connected_app_create_basics.htm\&type=5) 文档。
+7. 勾选 **Enable OAuth Settings**。
+8. **Callback URL** 填入 `http://localhost:1717/OauthRedirect`。
+9. 添加以下 **OAuth scopes**：
    * **Full access (full)**
    * **Perform requests at any time (refresh\_token, offline\_access)**
-10. Make sure the following settings are unchecked:
+10. 确保以下设置未勾选：
     * **Require Proof Key for Code Exchange (PKCE) Extension for Supported Authorization Flows**
     * **Require Secret for Web Server Flow**
     * **Require Secret for Refresh Token Flow**
-11. Select **Save**, then **Continue**. The **Manage Connected Apps** page should open to the app you just created.
-12. In the **API (Enable OAuth Settings)** section, select **Manage Consumer Details**.
-13. Copy the **Consumer Key** and add it to your n8n credential as the **Client ID**.
-14. Copy the **Consumer Secret** and add it to your n8n credential as the **Client Secret**.
+11. 选择 **Save**，然后 **Continue**。此时应会打开 **Manage Connected Apps** 页面，定位到你刚创建的应用。
+12. 在 **API (Enable OAuth Settings)** 部分，选择 **Manage Consumer Details**。
+13. 复制 **Consumer Key**，作为 **Client ID** 添加到你的 n8n 凭据中。
+14. 复制 **Consumer Secret**，作为 **Client Secret** 添加到你的 n8n 凭据中。
 
-These steps are what's required on the n8n side. Salesforce recommends setting refresh token policies and session policies, too:
+以上是 n8n 侧所需的步骤。Salesforce 还建议设置刷新令牌策略和会话策略：
 
-15. In Salesforce, select **Back to Manage Connected Apps**.
-16. Select **Manage**.
-17. Select **Edit Policies**.
-18. Review the **Refresh Token Policy** field. Salesforce also invalidates any refresh token that isn't used for 30 days. Refer to [Refresh token idle limit](#refresh-token-idle-limit) for what this means in n8n.
-19. In the **Session Policies** section, Salesforce recommends setting **Timeout Value** to 15 minutes.
+15. 在 Salesforce 中，选择 **Back to Manage Connected Apps**。
+16. 选择 **Manage**。
+17. 选择 **Edit Policies**。
+18. 查看 **Refresh Token Policy** 字段。Salesforce 会同时使 30 天未使用的刷新令牌失效。这对 n8n 意味着什么，参见 [刷新令牌闲置限制](#refresh-token-idle-limit)。
+19. 在 **Session Policies** 部分，Salesforce 建议把 **Timeout Value** 设为 15 分钟。
 
-Refer to Salesforce's [Create a Connected App in Your Org](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_auth_connected_app.htm) documentation for more information.
+更多信息参见 Salesforce 的 [Create a Connected App in Your Org](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_auth_connected_app.htm) 文档。
 
-### Refresh token idle limit
+### 刷新令牌闲置限制 <a id="refresh-token-idle-limit"></a>
 
-Salesforce invalidates an OAuth2 refresh token that isn't used for 30 days, and the credential then stops working. Salesforce enforces this limit from October 21, 2026 in sandboxes and from November 4, 2026 in production. Refer to Salesforce's [security updates](https://help.salesforce.com/s/articleView?id=005461287\&language=en_US\&type=1) and the [FAQ](https://help.salesforce.com/s/articleView?id=005387798\&language=en_US\&type=1) for details.
+Salesforce 会使 30 天未使用的 OAuth2 刷新令牌失效，此后凭据将停止工作。Salesforce 自 2026 年 10 月 21 日起在 sandbox 中、自 2026 年 11 月 4 日起在生产环境中强制执行该限制。详情参见 Salesforce 的 [security updates](https://help.salesforce.com/s/articleView?id=005461287\&language=en_US\&type=1)和 [FAQ](https://help.salesforce.com/s/articleView?id=005387798\&language=en_US\&type=1)。
 
-n8n uses the refresh token only when Salesforce rejects a request with a `401` error. It doesn't refresh the token on a schedule. A request that succeeds uses the access token, not the refresh token, so regular API calls don't reset the 30-day window.
+只有当 Salesforce 以 `401` 错误拒绝请求时，n8n 才会使用刷新令牌。n8n 不会按计划定时刷新令牌。成功的请求使用的是 access token 而不是刷新令牌，因此常规 API 调用不会重置这个 30 天窗口。
 
-If the refresh token has expired, Salesforce rejects the refresh with an `invalid_grant` error. The node then fails with the error `The credential "<credential-name>" needs to be reconnected.` To fix it, open the credential in n8n and reconnect it. Set up an [error workflow](/build/flow-logic/handle-errors-gracefully/) so you know as soon as a workflow fails for this reason.
+如果刷新令牌已过期，Salesforce 会以 `invalid_grant` 错误拒绝刷新。节点随后会报错 `The credential "<credential-name>" needs to be reconnected.`。要修复，请在 n8n 中打开该凭据并重新连接。建议设置一个[错误工作流](/build/flow-logic/handle-errors-gracefully/)，以便工作流因此失败时你能第一时间知道。
 
-To avoid this, use [JWT](#using-jwt) for workflows that run unattended or only now and then.
+要避免这种情况，对于无人值守或只是偶尔运行的工作流，请使用 [JWT](#using-jwt)。
 
-## Common issues <a id="common-issues"></a>
+## 常见问题 <a id="common-issues"></a>
 
-### Connection issues when authenticating with Salesforce from n8n Cloud <a id="connection-issues-when-authenticating-with-salesforce-from-n8n-cloud"></a>
+### 从 n8n Cloud 向 Salesforce 进行身份验证时的连接问题 <a id="connection-issues-when-authenticating-with-salesforce-from-n8n-cloud"></a>
 
-If you encounter connection issues when authenticating with Salesforce from n8n Cloud, you might need to enable a specific system permission in your Salesforce user profiles:
+如果你在从 n8n Cloud 向 Salesforce 进行身份验证时遇到连接问题，可能需要在你的 Salesforce 用户 profile 中启用一个特定的系统权限：
 
-1. In Salesforce, go to **Setup**.
-2. In the **Quick Find** box, search for `Profiles`.
-3. Select the profile used by the user connecting to n8n (for example, System Administrator or the relevant profile).
-4. Click **Edit** or use the new **Profile** interface if it's available.
-5. Locate the **Administrative Permissions** section.
-6. Enable the checkbox for **Approve Connected Apps for Non-Admins**. This checkbox might also appear as **Approve apps connected not installed** depending on your Salesforce language or translation.
-7. Click **Save**.
+1. 在 Salesforce 中，前往 **Setup**。
+2. 在 **Quick Find** 框中搜索 `Profiles`。
+3. 选择连接 n8n 的用户所使用的 profile（例如 System Administrator 或相关 profile）。
+4. 点击 **Edit**，或使用新的 **Profile** 界面（如可用）。
+5. 找到 **Administrative Permissions** 部分。
+6. 勾选 **Approve Connected Apps for Non-Admins** 复选框。根据你的 Salesforce 语言或翻译，该复选框也可能显示为 **Approve apps connected not installed**。
+7. 点击 **Save**。
 
-This permission isn't enabled by default, even for administrator profiles, and must be manually activated. Without this permission, you might experience authentication failures when trying to connect n8n to Salesforce.
+即使对于管理员 profile，该权限默认也不会启用，必须手动开启。没有这个权限时，尝试把 n8n 连接到 Salesforce 可能会遇到身份验证失败。
 
-### JWT credential fails with `app_not_found`
+### JWT 凭据失败并报 `app_not_found` 错误
 
-If the **Salesforce JWT API** credential fails with an `app_not_found` error and your org is on Salesforce's Spring '26 release or later, one cause is the JWT audience. Salesforce stopped redirecting `login.salesforce.com` and `test.salesforce.com` in that release, and External Client Apps in an affected org reject them as the audience.
+如果 **Salesforce JWT API** 凭据报 `app_not_found` 错误，且你的 org 位于 Salesforce Spring '26 及之后的版本，原因之一可能是 JWT 受众。Salesforce 在该版本中停止了 `login.salesforce.com` 和 `test.salesforce.com` 的重定向，受影响 org 中的 External Client Apps 会拒绝把它们作为受众。
 
-To fix it, open the credential, fill in **My Domain URL**, for example `https://mycompany.my.salesforce.com`, and test the credential again. Refer to [Using JWT](#using-jwt) for how to find the URL.
+要修复，打开凭据，填写 **My Domain URL**（例如 `https://mycompany.my.salesforce.com`），然后重新测试凭据。如何找到该 URL，参见 [使用 JWT](#using-jwt)。
 
-### Credential needs to be reconnected after a period of inactivity
+### 凭据闲置一段时间后需要重新连接
 
-An OAuth2 credential stops working when n8n hasn't used its refresh token for 30 days, because Salesforce then invalidates the refresh token. The node fails with the error `The credential "<credential-name>" needs to be reconnected.`
+当 n8n 超过 30 天未使用某个 OAuth2 凭据的刷新令牌时，该凭据会停止工作，因为 Salesforce 此时会使其刷新令牌失效。节点会报错 `The credential "<credential-name>" needs to be reconnected.`
 
-To fix it, open the credential in n8n and reconnect it. Regular successful API calls don't keep the refresh token alive, because n8n uses the refresh token only after Salesforce rejects a request with a `401` error. Refer to [Refresh token idle limit](#refresh-token-idle-limit) for details.
+要修复，在 n8n 中打开该凭据并重新连接。常规的成功 API 调用无法让刷新令牌保持有效，因为 n8n 只有在 Salesforce 以 `401` 错误拒绝请求后才会使用刷新令牌。详情参见 [刷新令牌闲置限制](#refresh-token-idle-limit)。
 
-To stop it from happening again, switch to [JWT](#using-jwt). JWT doesn't use a refresh token, so the 30-day idle limit doesn't apply.
-
+要避免再次发生，请改用 [JWT](#using-jwt)。JWT 不使用刷新令牌，因此不受 30 天闲置限制的影响。

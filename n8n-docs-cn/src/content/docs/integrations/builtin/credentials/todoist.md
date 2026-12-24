@@ -1,62 +1,61 @@
 ---
-title: "Todoist credentials"
+title: "Todoist 凭据"
 ---
 
 
-Documentation for Todoist credentials. Use these credentials to authenticate Todoist in n8n, a workflow automation platform.
+Todoist 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Todoist 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Todoist](/integrations/builtin/app-nodes/n8n-nodes-base-todoist/)
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 * OAuth2
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Todoist's REST API documentation](https://developer.todoist.com/rest/v2/#overview) for more information about the service.
+更多关于该服务的信息，参见 [Todoist 的 REST API 文档](https://developer.todoist.com/rest/v2/#overview)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need a [Todoist](https://todoist.com/) account and:
+配置此凭据需要一个 [Todoist](https://todoist.com/) 账户，以及：
 
-* An **API Key**
+* 一个 **API Key**
 
-To get your **API Key**:
+获取 **API Key** 的步骤：
 
-1. In Todoist, open your [**Settings > Integrations**](https://app.todoist.com/app/settings/integrations).
-2. Select the **Developer** tab.
-3. Copy your **API token** and enter it as the **API Key** in your n8n credential.
+1. 在 Todoist 中打开你的 [**Settings > Integrations**](https://app.todoist.com/app/settings/integrations)。
+2. 选择 **Developer** 标签页。
+3. 复制你的 **API token**，作为 **API Key** 填入 n8n 凭据。
 
-Refer to [Find your API token](https://todoist.com/help/articles/find-your-api-token-Jpzx9IIlB) for more information.
+更多信息参见 [Find your API token](https://todoist.com/help/articles/find-your-api-token-Jpzx9IIlB)。
 
-## Using OAuth2 <a id="using-oauth2"></a>
+## 使用 OAuth2 <a id="using-oauth2"></a>
 
 :::note
-**Note for n8n Cloud users**
+**n8n Cloud 用户须知**
 
-n8n Cloud users don't need to provide connection details. Select **Connect my account** to connect through your browser.
+n8n Cloud 用户无需提供连接详情。选择 **Connect my account**，通过浏览器完成连接。
 :::
 
-If you're [self-hosting](/deploy/host-n8n/) n8n, you can connect without a Todoist app of your own. Select **Automatic (recommended)**, then **Connect my account**, and n8n registers itself with Todoist. The **Automatic (recommended)** option is available from n8n 2.49.0 and n8n 3.2.2. New credentials start on this option. Existing credentials stay on **Custom OAuth2** until you switch them. Refer to [Automatic OAuth client registration](/administer/manage-credentials/automatic-oauth-client-registration/).
+如果你在[自托管](/deploy/host-n8n/) n8n，也可以不用自己的 Todoist 应用直接连接。选择 **Automatic (recommended)**，再选择 **Connect my account**，n8n 会自动在 Todoist 完成注册。**Automatic (recommended)** 选项自 n8n 2.49.0 与 n8n 3.2.2 起可用。新建凭据默认使用该选项。既有凭据会保持 **Custom OAuth2**，直到你手动切换。更多信息参见 [Automatic OAuth client registration](/administer/manage-credentials/automatic-oauth-client-registration/)。
 
-To use your own Todoist app instead, select **Custom OAuth2**. You'll need a [Todoist](https://todoist.com/) account and:
+如果要改用你自己的 Todoist 应用，请选择 **Custom OAuth2**。此时需要一个 [Todoist](https://todoist.com/) 账户，以及：
 
-* A **Client ID**
-* A **Client Secret**
+* **Client ID**
+* **Client Secret**
 
-Get both by creating an application:
+两者都通过创建一个应用获得：
 
-1. Open the Todoist [App Management Console](https://developer.todoist.com/appconsole.html).
-2. Select **Create a new app**.
-3. Enter an **App name** for your app, like `n8n integration`.
-4. Select **Create app**.
-5. Copy the n8n **OAuth Redirect URL** and enter it as the **OAuth redirect URL** in Todoist.
-6. Copy the **Client ID** from Todoist and enter it in your n8n credential.
-7. Copy the **Client Secret** from Todoist and enter it in your n8n credential.
-8. Configure the rest of your Todoist app as it makes sense for your use case.
+1. 打开 Todoist 的 [App Management Console](https://developer.todoist.com/appconsole.html)。
+2. 选择 **Create a new app**。
+3. 为应用输入 **App name**，例如 `n8n integration`。
+4. 选择 **Create app**。
+5. 复制 n8n 的 **OAuth Redirect URL**，填入 Todoist 的 **OAuth redirect URL**。
+6. 从 Todoist 复制 **Client ID**，填入你的 n8n 凭据。
+7. 从 Todoist 复制 **Client Secret**，填入你的 n8n 凭据。
+8. 根据你的使用场景配置 Todoist 应用的其余部分。
 
-Refer to the Todoist [Authorization Guide](https://developer.todoist.com/guides/#authorization) for more information.
-
+更多信息参见 Todoist 的 [Authorization Guide](https://developer.todoist.com/guides/#authorization)。

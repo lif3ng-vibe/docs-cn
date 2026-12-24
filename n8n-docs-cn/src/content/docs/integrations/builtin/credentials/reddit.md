@@ -1,42 +1,41 @@
 ---
-title: "Reddit credentials"
+title: "Reddit 凭据"
 ---
 
 
-Documentation for Reddit credentials. Use these credentials to authenticate Reddit in n8n, a workflow automation platform.
+Reddit 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Reddit 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Reddit](/integrations/builtin/app-nodes/n8n-nodes-base-reddit/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Reddit](https://reddit.com/) account.
+创建一个 [Reddit](https://reddit.com/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * OAuth2
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Reddit's developer documentation](https://support.reddithelp.com/hc/en-us/articles/14945211791892-Developer-Platform-Accessing-Reddit-Data) for more information about the service.
+更多关于该服务的信息，参见 [Reddit 的开发者文档](https://support.reddithelp.com/hc/en-us/articles/14945211791892-Developer-Platform-Accessing-Reddit-Data)。
 
-## Using OAuth2 <a id="using-oauth2"></a>
+## 使用 OAuth2 <a id="using-oauth2"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* A **Client ID**
-* A **Client Secret**
+* 一个 **Client ID**
+* 一个 **Client Secret**
 
 :::caution
-**API access requires pre-approval**
+**API 访问需要预先批准**
 
-Reddit closed self-service access to their public data API in November 2025. Now, Reddit require manual approval before you can create new apps. Review Reddit's [Responsible Builder Policy](https://support.reddithelp.com/hc/en-us/articles/42728983564564-Responsible-Builder-Policy) and submit a request via [Reddit's Developer Support form](https://support.reddithelp.com/hc/en-us/requests/new?ticket_form_id=14868593862164).
+Reddit 已于 2025 年 11 月关闭了公开数据 API 的自助访问。现在，创建新应用前需要 Reddit 人工审批。请阅读 Reddit 的 [Responsible Builder Policy](https://support.reddithelp.com/hc/en-us/articles/42728983564564-Responsible-Builder-Policy)，并通过 [Reddit 的 Developer Support 表单](https://support.reddithelp.com/hc/en-us/requests/new?ticket_form_id=14868593862164)提交申请。
 :::
 
-Once approved, create a [third-party app](https://www.reddit.com/prefs/apps). Visit the previous link, or go to your **profile > Settings > Privacy > Third-party app authorizations > are you a developer? create an app**. and use these settings:
+获批后，创建一个[第三方应用](https://www.reddit.com/prefs/apps)。访问上面的链接，或前往你的 **profile > Settings > Privacy > Third-party app authorizations > are you a developer? create an app**，并使用以下设置：
 
-* Copy the **OAuth Callback URL** from n8n and use it as your app's **redirect uri**.
-* The app's client ID displays underneath your app name. Copy that and add it as your n8n **Client ID**.
-* Copy the app's **secret** and add it as your n8n **Client Secret**.
-
+* 把 n8n 的 **OAuth Callback URL** 复制过来，作为应用的 **redirect uri**。
+* 应用的 client ID 会显示在应用名称下方。复制它，并填入 n8n 的 **Client ID**。
+* 复制应用的 **secret**，并填入 n8n 的 **Client Secret**。

@@ -1,74 +1,73 @@
 ---
-title: "Microsoft Work IQ credentials"
+title: "Microsoft Work IQ 凭据"
 ---
 
 
-Documentation for Microsoft Work IQ credentials. Use these credentials to connect an n8n agent to the Work IQ MCP server.
+Microsoft Work IQ 凭据的文档。使用这些凭据把 n8n 智能体连接到 Work IQ MCP 服务器。
 
-You can use these credentials to connect an AI agent to the **Work IQ MCP** server in n8n's [MCP servers](/build/integrate-ai/mcp-servers/) registry. [Work IQ MCP](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/overview) gives agents access to Microsoft 365 mail, calendar, Teams, files, and Copilot through one MCP endpoint.
+你可以使用这些凭据把 AI 智能体连接到 n8n [MCP servers](/build/integrate-ai/mcp-servers/) 注册表中的 **Work IQ MCP** 服务器。[Work IQ MCP](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/overview) 让智能体通过一个 MCP 端点访问 Microsoft 365 的邮件、日历、Teams、文件和 Copilot。
 
-## Prerequisites
+## 前置条件
 
-* A Microsoft 365 work or school account. Personal Microsoft accounts can't use Work IQ.
-* A Microsoft administrator has [enabled Work IQ in your organization](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/enable-work-iq).
-* A Microsoft Entra app registration with the Work IQ permissions you need, and admin consent for each of them. Refer to [Set up the app registration](#set-up-the-app-registration).
+* 一个 Microsoft 365 工作或学校账户。个人 Microsoft 账户无法使用 Work IQ。
+* Microsoft 管理员已在你的组织中[启用 Work IQ](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/enable-work-iq)。
+* 一个包含所需 Work IQ 权限并逐项获得管理员同意的 Microsoft Entra 应用注册。参见[设置应用注册](#set-up-the-app-registration)。
 
-## Supported authentication methods
+## 支持的身份验证方式
 
 * OAuth2
 
-## Related resources
+## 相关资源
 
-Refer to Microsoft's [Work IQ MCP overview](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/overview) and [Work IQ API permissions reference](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/permissions) for more information about the service.
+更多关于该服务的信息，参见 Microsoft 的 [Work IQ MCP 概述](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/overview)和 [Work IQ API 权限参考](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/permissions)。
 
-## Using OAuth2
+## 使用 OAuth2
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* A **Tenant ID**
-* A **Client ID**
-* A **Client Secret**, or a certificate
-* An **Access Level**
+* 一个 **Tenant ID**
+* 一个 **Client ID**
+* 一个 **Client Secret**，或证书
+* 一个 **Access Level**
 
-### Set up the app registration
+### 设置应用注册 <a id="set-up-the-app-registration"></a>
 
-1. Open the [Microsoft Application Registration Portal](https://aka.ms/appregistrations) and select **New registration**.
-2. Enter a **Name** for your app.
-3. In **Supported account types**, select **Accounts in any organizational directory** for a multi-tenant app, or **Accounts in this organizational directory only** for a single-tenant app. Don't include personal Microsoft accounts: they can't use Work IQ.
-4. In **Redirect URI**, select **Web** and paste the **OAuth Redirect URL** from your n8n credential.
-5. Select **Register**.
-6. Copy the **Application (client) ID** and enter it in n8n as the **Client ID**.
-7. Go to **API permissions** > **Add a permission** > **APIs my organization uses**, search for **Work IQ**, and select **Delegated permissions**.
-8. Select the permissions for the access level you want. Refer to [Access level](#access-level).
-9. Select **Add permissions**.
-10. Select **Grant admin consent** for your tenant. Each Work IQ permission needs admin consent.
-11. Create a client secret and enter it in n8n as the **Client Secret**. Refer to [Generate a client secret](/integrations/builtin/credentials/microsoft/#generate-a-client-secret). To use a certificate instead, refer to [Authenticate with a certificate](/integrations/builtin/credentials/microsoft/#authenticate-with-a-certificate).
+1. 打开 [Microsoft 应用注册门户](https://aka.ms/appregistrations)，选择 **New registration**。
+2. 为你的应用输入一个 **Name**。
+3. 在 **Supported account types** 中，多租户应用选 **Accounts in any organizational directory**，单租户应用选 **Accounts in this organizational directory only**。不要包含个人 Microsoft 账户：它们无法使用 Work IQ。
+4. 在 **Redirect URI** 中选择 **Web**，并粘贴 n8n 凭据中的 **OAuth Redirect URL**。
+5. 选择 **Register**。
+6. 复制 **Application (client) ID**，填入 n8n 作为 **Client ID**。
+7. 前往 **API permissions** > **Add a permission** > **APIs my organization uses**，搜索 **Work IQ**，并选择 **Delegated permissions**。
+8. 选择你想要的访问级别对应的权限。参见 [Access level](#access-level)。
+9. 选择 **Add permissions**。
+10. 为你的租户选择 **Grant admin consent**。每个 Work IQ 权限都需要管理员同意。
+11. 创建一个客户端机密，填入 n8n 作为 **Client Secret**。生成方法参见[生成客户端机密](/integrations/builtin/credentials/microsoft/#generate-a-client-secret)。要改用证书，参见[使用证书进行身份验证](/integrations/builtin/credentials/microsoft/#authenticate-with-a-certificate)。
 
-If **Work IQ** doesn't appear in **APIs my organization uses**, the Work IQ service principal may not exist in your tenant yet. Refer to [Enable Work IQ](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/enable-work-iq).
+如果 **APIs my organization uses** 中没有出现 **Work IQ**，说明你的租户中可能还没有 Work IQ 服务主体。参见 [Enable Work IQ](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/enable-work-iq)。
 
 ### Tenant ID
 
-Enter your Microsoft Entra tenant ID (a GUID) or a verified domain, such as `contoso.onmicrosoft.com`. Find it in the [Microsoft Entra admin center](https://entra.microsoft.com/) under **Overview**.
+输入你的 Microsoft Entra 租户 ID（GUID）或已验证的域名，例如 `contoso.onmicrosoft.com`。可以在 [Microsoft Entra 管理中心](https://entra.microsoft.com/)的 **Overview** 下找到它。
 
-Keep the default, `organizations`, for a multi-tenant app registration. Use your tenant ID or domain for a single-tenant app registration.
+多租户应用注册保留默认值 `organizations`。单租户应用注册使用你的租户 ID 或域名。
 
-### Access level
+### Access level <a id="access-level"></a>
 
-The **Access Level** decides which Work IQ permissions n8n requests when you sign in:
+**Access Level** 决定你登录时 n8n 申请哪些 Work IQ 权限：
 
-| Access Level                  | Permissions requested               | What the agent can do                             |
+| Access Level                  | 申请的权限                          | 智能体能做什么                             |
 | ----------------------------- | ----------------------------------- | ------------------------------------------------- |
-| **Agent Only** (default)      | `WorkIQAgent.Ask`                   | Ask Work IQ agents questions.                     |
-| **Agent Plus Direct Read**    | `WorkIQAgent.Ask` and `WorkIQ.Read` | Also read Microsoft 365 data directly.            |
-| **Agent Plus Direct Changes** | `WorkIQAgent.Ask` and `WorkIQ.Act`  | Also read and change Microsoft 365 data directly. |
+| **Agent Only**（默认）      | `WorkIQAgent.Ask`                   | 向 Work IQ 智能体提问。                     |
+| **Agent Plus Direct Read**    | `WorkIQAgent.Ask` 和 `WorkIQ.Read` | 还能直接读取 Microsoft 365 数据。            |
+| **Agent Plus Direct Changes** | `WorkIQAgent.Ask` 和 `WorkIQ.Act`  | 还能直接读取和更改 Microsoft 365 数据。 |
 
-n8n also requests `offline_access`, so the credential can refresh its token.
+n8n 还会申请 `offline_access`，让凭据能够刷新 token。
 
-The app registration needs admin consent for every permission the access level requests. If one is missing, sign-in fails with the error `AADSTS65001`. To fix it, add the missing permission to the app registration and grant admin consent, or choose a lower access level.
+应用注册需要对访问级别申请的每个权限都有管理员同意。缺一个，登录就会失败，报错 `AADSTS65001`。解决方法：把缺失的权限加到应用注册并授予管理员同意，或者选择更低的访问级别。
 
 :::caution
-**Asking a Work IQ agent isn't read-only**
+**向 Work IQ 智能体提问并非只读操作**
 
-Microsoft documents `WorkIQAgent.Ask`, which every access level requests, as including read and write access to the Microsoft 365 resources a Work IQ agent can reach.
+Microsoft 在文档中说明，每个访问级别都会申请的 `WorkIQAgent.Ask` 包含对 Work IQ 智能体可访问的 Microsoft 365 资源的读写权限。
 :::
-

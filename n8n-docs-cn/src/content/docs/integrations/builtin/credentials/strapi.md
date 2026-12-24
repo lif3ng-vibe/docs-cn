@@ -1,101 +1,100 @@
 ---
-title: "Strapi credentials"
+title: "Strapi 凭据"
 ---
 
 
-Documentation for Strapi credentials. Use these credentials to authenticate Strapi in n8n, a workflow automation platform.
+Strapi 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Strapi 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Strapi](/integrations/builtin/app-nodes/n8n-nodes-base-strapi/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Strapi](https://strapi.io/) admin account with:
+创建一个 [Strapi](https://strapi.io/) 管理员账户，需满足：
 
-* Access to an existing Strapi project.
-* At least one collection type within that project.
-* Published data within that collection type.
+* 能访问一个已有的 Strapi 项目。
+* 该项目中至少有一个 collection type（集合类型）。
+* 该 collection type 中已有已发布的数据。
 
-Refer to the Strapi developer [Quick Start Guide](https://docs.strapi.io/dev-docs/quick-start) for more information.
+更多信息参见 Strapi 开发者的 [Quick Start Guide](https://docs.strapi.io/dev-docs/quick-start)。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
-* API user account: Requires a user account with appropriate content permissions.
-* API token: Requires an admin account.
+* API user account：需要一个具有相应内容权限的用户账户。
+* API token：需要一个管理员账户。
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Strapi's documentation](https://docs.strapi.io/dev-docs/api/rest) for more information about the service.
+更多关于该服务的信息，参见 [Strapi 的文档](https://docs.strapi.io/dev-docs/api/rest)。
 
-## Using API user account <a id="using-api-user-account"></a>
+## 使用 API user account <a id="using-api-user-account"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* A user **Email**: Must be for a user account, not an admin account. Refer to the more detailed instructions below.
-* A user **Password**: Must be for a user account, not an admin account. Refer to the more detailed instructions below.
-* The **URL**: Use the public URL of your Strapi server, defined in `./config/server.js` as the `url` parameter. Strapi recommends using an absolute URL.
-  * For Strapi Cloud projects, use the URL of your Cloud project, for example: `https://my-strapi-project-name.strapiapp.com`
-* The **API Version**: Select the version of the API you want your calls to use. Options include:
+* 一个用户 **Email**：必须是用户账户的，而不是管理员账户的。更详细的说明见下文。
+* 一个用户 **Password**：必须是用户账户的，而不是管理员账户的。更详细的说明见下文。
+* **URL**：使用你的 Strapi 服务器的公开 URL，即在 `./config/server.js` 中定义为 `url` 参数的值。Strapi 建议使用绝对 URL。
+  * Strapi Cloud 项目使用你的 Cloud 项目 URL，例如：`https://my-strapi-project-name.strapiapp.com`
+* **API Version**：选择调用要使用的 API 版本。可选值包括：
   * **Version 3**
   * **Version 4**
 
-In Strapi, the configuration involves two steps:
+在 Strapi 中，配置分为两步：
 
-1. [Configure a role](#configure-a-role).
-2. [Create a user account](#create-a-user-account).
+1. [配置角色](#configure-a-role)。
+2. [创建用户账户](#create-a-user-account)。
 
-Refer to the more detailed instructions below for each step.
+每个步骤的详细说明见下文。
 
-### Configure a role <a id="configure-a-role"></a>
+### 配置角色 <a id="configure-a-role"></a>
 
-For API access, use the Users & Permissions Plugin in **Settings > Users & Permissions Plugin**.
+要通过 API 访问，请在 **Settings > Users & Permissions Plugin** 中使用 Users & Permissions Plugin。
 
-Refer to [Configuring Users & Permissions Plugin](https://docs.strapi.io/cms/features/users-permissions#admin-panel-configuration) for more information on the plugin. Refer to [Configuring end-user roles](https://docs.strapi.io/cms/features/users-permissions#roles) for more information on roles.
+关于该插件的更多信息，参见 [Configuring Users & Permissions Plugin](https://docs.strapi.io/cms/features/users-permissions#admin-panel-configuration)。关于角色的更多信息，参见 [Configuring end-user roles](https://docs.strapi.io/cms/features/users-permissions#roles)。
 
-For the n8n credential, the user must have a role that grants them API permissions on the collection type. For the role, you can either:
+对于 n8n 凭据，用户必须拥有一个在该 collection type 上授予其 API 权限的角色。对于该角色，你可以：
 
-* Update the default **Authenticated** role to include the permissions and assign the user to that role. Refer to [Editing a role](https://docs.strapi.io/cms/features/users-permissions#editing-a-role) for more information.
-* Create a new role to include the permissions and assign the user to that role. Refer to [Creating a new role](https://docs.strapi.io/cms/features/users-permissions#creating-a-new-role) for more information.
+* 更新默认的 **Authenticated** 角色以包含这些权限，并把用户分配到该角色。更多信息参见 [Editing a role](https://docs.strapi.io/cms/features/users-permissions#editing-a-role)。
+* 创建一个包含这些权限的新角色，并把用户分配到该角色。更多信息参见 [Creating a new role](https://docs.strapi.io/cms/features/users-permissions#creating-a-new-role)。
 
-For either option, once you open the role:
+无论采用哪种方式，打开该角色后：
 
-1. Go to the **Permissions** section.
-2. Open the section for the relevant collection type.
-3. Select the permissions for the collection type that the role should have. Options include:
-   * `create` (POST)
-   * `find` and `findone` (GET)
-   * `update` (PUT)
-   * `delete` (DELETE)
-4. Repeat for all relevant collection types.
-5. Save the role.
+1. 进入 **Permissions** 部分。
+2. 打开相关 collection type 的部分。
+3. 选择该角色应拥有的 collection type 权限。可选值包括：
+   * `create`（POST）
+   * `find` 和 `findone`（GET）
+   * `update`（PUT）
+   * `delete`（DELETE）
+4. 对所有相关的 collection type 重复上述操作。
+5. 保存角色。
 
-Refer to [Endpoints](https://docs.strapi.io/dev-docs/api/rest#endpoints) for more information on the permission options.
+关于权限选项的更多信息，参见 [Endpoints](https://docs.strapi.io/dev-docs/api/rest#endpoints)。
 
-### Create a user account <a id="create-a-user-account"></a>
+### 创建用户账户 <a id="create-a-user-account"></a>
 
-Now that you have an appropriate role, create an end-user account and assign the role to it:
+角色配置好后，创建一个最终用户账户并为其分配该角色：
 
-1. Go to **Content Manager > Collection Types > User**.
-2. Select **Add new entry**.
-3. Fill in the user details. The n8n credential requires these fields, though your Strapi project may have more custom required fields:
-   * **Username**: Required for all Strapi users.
-   * **Email**: Enter in Strapi and use as the **Email** in the n8n credential.
-   * **Password**: Enter in Strapi and use as the **Password** in the n8n credential.
-   * **Role**: Select the role you set up in the previous step.
+1. 前往 **Content Manager > Collection Types > User**。
+2. 选择 **Add new entry**。
+3. 填写用户详情。n8n 凭据需要以下字段，不过你的 Strapi 项目可能还有更多自定义必填字段：
+   * **Username**：所有 Strapi 用户都必填。
+   * **Email**：在 Strapi 中填写，并用作 n8n 凭据中的 **Email**。
+   * **Password**：在 Strapi 中填写，并用作 n8n 凭据中的 **Password**。
+   * **Role**：选择你在上一步中设置的角色。
 
-Refer to [Managing end-user accounts](https://docs.strapi.io/cms/features/users-permissions#usage) for more information.
+更多信息参见 [Managing end-user accounts](https://docs.strapi.io/cms/features/users-permissions#usage)。
 
-## Using API token <a id="using-api-token"></a>
+## 使用 API token <a id="using-api-token"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* An **API Token**: Create an API token from **Settings > Global Settings > API Tokens**. Refer to Strapi's [Creating a new API token documentation](https://docs.strapi.io/cms/features/api-tokens#creating-a-new-api-token) for more details and information on regenerating API tokens.<br>
+* 一个 **API Token**：在 **Settings > Global Settings > API Tokens** 中创建 API token。更多细节以及重新生成 API token 的信息，参见 Strapi 的 [Creating a new API token 文档](https://docs.strapi.io/cms/features/api-tokens#creating-a-new-api-token)。<br>
 
-  <div data-gb-custom-block data-tag="hint" data-style="info" class="hint hint-info"><p><strong>API tokens permission</strong></p><p>If you don't see the <strong>API tokens</strong> option in <strong>Global settings</strong>, your account doesn't have the <strong>API tokens > Read</strong> permission.</p></div>
-* The **URL**: Use the public URL of your Strapi server, defined in `./config/server.js` as the `url` parameter. Strapi recommends using an absolute URL.
-  * For Strapi Cloud projects, use the URL of your Cloud project, for example: `https://my-strapi-project-name.strapiapp.com`
-* The **API Version**: Select the version of the API you want your calls to use. Options include:
+  <div data-gb-custom-block data-tag="hint" data-style="info" class="hint hint-info"><p><strong>API tokens 权限</strong></p><p>如果你在 <strong>Global settings</strong> 中没有看到 <strong>API tokens</strong> 选项，说明你的账户没有 <strong>API tokens > Read</strong> 权限。</p></div>
+* **URL**：使用你的 Strapi 服务器的公开 URL，即在 `./config/server.js` 中定义为 `url` 参数的值。Strapi 建议使用绝对 URL。
+  * Strapi Cloud 项目使用你的 Cloud 项目 URL，例如：`https://my-strapi-project-name.strapiapp.com`
+* **API Version**：选择调用要使用的 API 版本。可选值包括：
   * **Version 3**
   * **Version 4**
-

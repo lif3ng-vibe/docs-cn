@@ -1,51 +1,50 @@
 ---
-title: "WooCommerce credentials"
+title: "WooCommerce 凭据"
 ---
 
 
-Documentation for WooCommerce credentials. Use these credentials to authenticate WooCommerce in n8n, a workflow automation platform.
+WooCommerce 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 WooCommerce 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [WooCommerce](/integrations/builtin/app-nodes/n8n-nodes-base-woocommerce/)
 * [WooCommerce Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-woocommercetrigger/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-* Install the [WooCommerce](https://woocommerce.com/) plugin on your WordPress website.
-* In WordPress, go to **Settings > Permalinks** and set your WordPress permalinks to use something other than **Plain**.
+* 在你的 WordPress 网站上安装 [WooCommerce](https://woocommerce.com/) 插件。
+* 在 WordPress 中，前往 **Settings > Permalinks**，把 WordPress 固定链接设置为 **Plain** 以外的任意选项。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [WooCommerce's REST API documentation](https://developer.woocommerce.com/docs/getting-started-with-the-woocommerce-rest-api/) for more information about the service.
+更多关于该服务的信息，参见 [WooCommerce 的 REST API 文档](https://developer.woocommerce.com/docs/getting-started-with-the-woocommerce-rest-api/)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* A **Consumer Key**: Created when you generate an API key.
-* A **Consumer Secret**: Created when you generate an API key.
-* A **WooCommerce URL**
+* **Consumer Key**：生成 API key 时创建。
+* **Consumer Secret**：生成 API key 时创建。
+* **WooCommerce URL**
 
-To generate an API key and set up your credential:
+生成 API key 并设置凭据的步骤：
 
-1. Go to **WooCommerce > Settings > Advanced > Rest API > Add key**.
-2. Select **Read/Write** from the **Permissions** dropdown.
-3. Copy the generated **Consumer Key** and **Consumer Secret** and enter them into your n8n credentials.
-4. Enter your WordPress site URL as the **WooCommerce URL**.
-5. By default, n8n passes your credential details in the Authorization header. If you need to pass them as query string parameters instead, turn on **Include Credentials in Query**.
+1. 前往 **WooCommerce > Settings > Advanced > Rest API > Add key**。
+2. 在 **Permissions** 下拉菜单中选择 **Read/Write**。
+3. 复制生成的 **Consumer Key** 和 **Consumer Secret**，填入你的 n8n 凭据。
+4. 把你的 WordPress 站点 URL 填入 **WooCommerce URL**。
+5. 默认情况下，n8n 通过 Authorization header 传递你的凭据信息。如果需要改为以查询字符串参数传递，请开启 **Include Credentials in Query**。
 
-Refer to [Generate Keys](https://developer.woocommerce.com/docs/getting-started-with-the-woocommerce-rest-api/#3-generate-keys) for more information.
+更多信息参见 [Generate Keys](https://developer.woocommerce.com/docs/getting-started-with-the-woocommerce-rest-api/#3-generate-keys)。
 
-## Resolve "Consumer key is missing" error <a id="resolve-consumer-key-is-missing-error"></a>
+## 解决 "Consumer key is missing" 错误 <a id="resolve-consumer-key-is-missing-error"></a>
 
-When you try to connect your credentials, you may receive an error like this: `Consumer key is missing`.
+尝试连接凭据时，你可能会收到这样的错误：`Consumer key is missing`。
 
-This occurs when the server can't parse the Authorization header details when authenticating over SSL.
+这是因为通过 SSL 进行身份验证时，服务器无法解析 Authorization header 中的信息。
 
-To resolve it, turn on the **Include Credentials in Query** toggle to pass the consumer key/secret as query string parameters instead and retry the credential.
-
+要解决此问题，请开启 **Include Credentials in Query** 开关，改为以查询字符串参数传递 consumer key/secret，然后重试凭据。

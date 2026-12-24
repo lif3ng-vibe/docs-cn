@@ -1,40 +1,39 @@
 ---
-title: "Qdrant credentials"
+title: "Qdrant 凭据"
 ---
 
 
-Documentation for the Qdrant credentials. Use these credentials to authenticate Qdrant in n8n, a workflow automation platform.
+Qdrant 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Qdrant 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Qdrant Vector Store](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-vectorstoreqdrant/)
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Qdrant's documentation](https://qdrant.tech/documentation/) for more information.
+更多信息参见 [Qdrant 的文档](https://qdrant.tech/documentation/)。
 
-View n8n's [Advanced AI](/build/integrate-ai/) documentation.
+查看 n8n 的 [Advanced AI](/build/integrate-ai/) 文档。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need a [Qdrant cluster](https://qdrant.tech/documentation/cloud/create-cluster/) and:
+配置此凭据需要一个 [Qdrant 集群](https://qdrant.tech/documentation/cloud/create-cluster/)，以及：
 
-* An **API Key**
-* Your **Qdrant URL**
+* 一个 **API Key**
+* 你的 **Qdrant URL**
 
-To set it up:
+设置步骤：
 
-1. Go to the [Cloud Dashboard](https://qdrant.to/cloud).
-2. Select **Access Management** to display available API keys (or go to the **API Keys** section of the **Cluster detail** page).
-3. Select **Create**.
-4. Select the cluster you want the key to have access to in the dropdown.
-5. Select **OK**.
-6. Copy the API Key and enter it in your n8n credential.
-7. Enter the URL for your Qdrant cluster in the **Qdrant URL**. Refer to [Qdrant Web UI](https://qdrant.tech/documentation/interfaces/web-ui/) for more information.
+1. 前往 [Cloud Dashboard](https://qdrant.to/cloud)。
+2. 选择 **Access Management**，显示可用的 API key（或进入 **Cluster detail** 页面的 **API Keys** 部分）。
+3. 选择 **Create**。
+4. 在下拉框中选择要授权该 key 访问的集群。
+5. 选择 **OK**。
+6. 复制 API Key，并填入你的 n8n 凭据。
+7. 在 **Qdrant URL** 中填入你的 Qdrant 集群 URL。更多信息参见 [Qdrant Web UI](https://qdrant.tech/documentation/interfaces/web-ui/)。
 
-Refer to [Qdrant's authentication documentation](https://qdrant.tech/documentation/cloud/authentication/) for more information on creating and using API keys.
-
+关于创建和使用 API key 的更多信息，参见 [Qdrant 的身份验证文档](https://qdrant.tech/documentation/cloud/authentication/)。

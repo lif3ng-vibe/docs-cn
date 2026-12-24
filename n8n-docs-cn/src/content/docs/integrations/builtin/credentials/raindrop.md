@@ -1,39 +1,38 @@
 ---
-title: "Raindrop credentials"
+title: "Raindrop 凭据"
 ---
 
 
-Documentation for Raindrop credentials. Use these credentials to authenticate Raindrop in n8n, a workflow automation platform.
+Raindrop 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Raindrop 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Raindrop](/integrations/builtin/app-nodes/n8n-nodes-base-raindrop/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Raindrop](https://raindrop.io/) account.
+创建一个 [Raindrop](https://raindrop.io/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * OAuth2
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Raindrop's API documentation](https://developer.raindrop.io/) for more information about the service.
+更多关于该服务的信息，参见 [Raindrop 的 API 文档](https://developer.raindrop.io/)。
 
-## Using OAuth <a id="using-oauth"></a>
+## 使用 OAuth <a id="using-oauth"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* A **Client ID**
-* A **Client Secret**
+* 一个 **Client ID**
+* 一个 **Client Secret**
 
-Generate both by creating a Raindrop app.
+两者都通过创建 Raindrop 应用生成。
 
-To create an app, go to **Settings >** [**Integrations**](https://app.raindrop.io/settings/integrations) and select **+ Create new app** in the **For Developers** section.
+要创建应用，前往 **Settings >** [**Integrations**](https://app.raindrop.io/settings/integrations)，并在 **For Developers** 部分选择 **+ Create new app**。
 
-Use these settings for your app:
+为你的应用使用以下设置：
 
-* Copy the **OAuth Redirect URL** from n8n and add it as a **Redirect URI** in your app.
-* Copy the **Client ID** and **Client Secret** from the Raindrop app and enter them in your n8n credential.
-
+* 把 n8n 的 **OAuth Redirect URL** 复制过来，作为 **Redirect URI** 添加到你的应用中。
+* 从 Raindrop 应用中复制 **Client ID** 和 **Client Secret**，填入你的 n8n 凭据。

@@ -3,33 +3,32 @@ title: "Yahoo"
 ---
 
 
-Documentation for Yahoo Send Email credentials. Use these credentials to authenticate Send Email with Yahoo in n8n, a workflow automation platform.
+Yahoo Send Email 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据为 Yahoo 上的 Send Email 完成身份验证。
 
-Follow these steps to configure the Send Email credentials with a Yahoo account.
+按照以下步骤，使用 Yahoo 账户配置 Send Email 凭据。
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-To follow these instructions, you must first generate an app password:
+要按以下说明操作，你必须先生成一个应用专用密码：
 
-1. Log in to your Yahoo account [Security page](https://login.yahoo.com/account/security).
-2. Select **Generate app password** or **Generate and manage app passwords**.
-3. Select **Get Started**.
-4. Enter an **App name** for your new app password, like `n8n credential`.
-5. Select **Generate password**.
-6. Copy the generated app password. You'll use this in your n8n credential.
+1. 登录你的 Yahoo 账户的[安全页面](https://login.yahoo.com/account/security)。
+2. 选择 **Generate app password** 或 **Generate and manage app passwords**。
+3. 选择 **Get Started**。
+4. 为新应用专用密码输入一个 **App name**，例如 `n8n credential`。
+5. 选择 **Generate password**。
+6. 复制生成的应用专用密码，稍后用它配置你的 n8n 凭据。
 
-Refer to Yahoo's [Generate and manage 3rd-party app passwords](https://help.yahoo.com/kb/generate-manage-third-party-passwords-sln15241.html) for more information.
+更多信息参见 Yahoo 的 [Generate and manage 3rd-party app passwords](https://help.yahoo.com/kb/generate-manage-third-party-passwords-sln15241.html)。
 
-## Set up the credential <a id="set-up-the-credential"></a>
+## 设置凭据 <a id="set-up-the-credential"></a>
 
-To configure the Send Email credential to use Yahoo Mail:
+设置使用 Yahoo Mail 的 Send Email 凭据：
 
-1. Enter your Yahoo email address as the **User**.
-2. Enter the app password you generated above as the **Password**.
-3. Enter `smtp.mail.yahoo.com` as the **Host**.
-4. For the **Port** and the **SSL/TLS** toggle, use one of these pairs:
-   * Keep the default `465` and turn on **SSL/TLS**.
-   * Enter `587` and turn off **SSL/TLS**. The connection then upgrades with STARTTLS.
+1. 在 **User** 中输入你的 Yahoo 电子邮件地址。
+2. 在 **Password** 中输入上面生成的应用专用密码。
+3. 在 **Host** 中输入 `smtp.mail.yahoo.com`。
+4. **Port** 与 **SSL/TLS** 开关使用以下组合之一：
+   * 保持默认值 `465`，并打开 **SSL/TLS**。
+   * 输入 `587`，并关闭 **SSL/TLS**。连接随后会通过 STARTTLS 升级。
 
-Refer to [IMAP server settings for Yahoo Mail](https://help.yahoo.com/kb/sln4075.html) for more information. If the settings above don't work for you, check with your email administrator.
-
+更多信息参见 [IMAP server settings for Yahoo Mail](https://help.yahoo.com/kb/sln4075.html)。如果上述设置对你不起作用，请咨询你的电子邮件管理员。

@@ -1,30 +1,29 @@
 ---
-title: "uProc credentials"
+title: "uProc 凭据"
 ---
 
 
-Documentation for uProc credentials. Use these credentials to authenticate uProc in n8n, a workflow automation platform.
+uProc 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 uProc 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [uProc](/integrations/builtin/app-nodes/n8n-nodes-base-uproc/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [uProc](https://uproc.io) account.
+创建一个 [uProc](https://uproc.io) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [uProc's API documentation](https://docs.uproc.io/api/) for more information about the service.
+更多关于该服务的信息，参见 [uProc 的 API 文档](https://docs.uproc.io/api/)。
 
-## Using API Key <a id="using-api-key"></a>
+## 使用 API Key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* An **Email** address: Enter the email address you use to log in to uProc. This is also displayed in **Settings > Integrations > API Credentials**.
-* An **API Key**: Go to **Settings > Integrations > API Credentials**. Copy the **API Key (real)** from the **API Credentials** section and enter it in your n8n credential.
-
+* **Email**（邮箱地址）：填入你登录 uProc 用的邮箱地址。它也会显示在 **Settings > Integrations > API Credentials** 中。
+* **API Key**：前往 **Settings > Integrations > API Credentials**，从 **API Credentials** 区域复制 **API Key (real)**，填入你的 n8n 凭据。

@@ -1,31 +1,30 @@
 ---
-title: "Venafi TLS Protect Cloud credentials"
+title: "Venafi TLS Protect Cloud 凭据"
 ---
 
 
-Documentation for Venafi TLS Protect Cloud credentials. Use these credentials to authenticate Venafi TLS Protect Cloud in n8n, a workflow automation platform.
+Venafi TLS Protect Cloud 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Venafi TLS Protect Cloud 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Venafi TLS Protect Cloud node](/integrations/builtin/app-nodes/n8n-nodes-base-venafitlsprotectcloud/)
 * [Venafi TLS Protect Cloud Trigger node](/integrations/builtin/trigger-nodes/n8n-nodes-base-venafitlsprotectcloudtrigger/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a Venafi TLS Protect Cloud account. Palo Alto Networks now offers this service as [Next-Generation Trust Security](https://www.paloaltonetworks.com/network-security/next-gen-trust-security/certificate-manager).
+创建一个 Venafi TLS Protect Cloud 账户。Palo Alto Networks 现在以 [Next-Generation Trust Security](https://www.paloaltonetworks.com/network-security/next-gen-trust-security/certificate-manager) 的名义提供这项服务。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Venafi TLS Protect Cloud's API documentation](https://docs.venafi.cloud/api/vaas-rest-api/) for more information about the service.
+更多关于该服务的信息，参见 [Venafi TLS Protect Cloud 的 API 文档](https://docs.venafi.cloud/api/vaas-rest-api/)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* A **Region**: Select the region that matches your business needs. Choose **EU** if you're located in the European Union. Otherwise, choose **US**.
-* An **API Key**: Go to your **avatar > Preferences > API Keys** to get your API key. You can also use VCert to get your API key. Refer to [Obtaining an API Key](https://docs.venafi.cloud/api/obtaining-api-key/) for more information.
-
+* **Region**（区域）：选择符合你业务需求的区域。如果你位于欧盟，选择 **EU**；否则选择 **US**。
+* **API Key**：前往你的 **avatar > Preferences > API Keys** 获取 API key。也可以用 VCert 获取 API key。更多信息参见 [Obtaining an API Key](https://docs.venafi.cloud/api/obtaining-api-key/)。

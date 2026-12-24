@@ -1,30 +1,29 @@
 ---
-title: "Sendy credentials"
+title: "Sendy 凭据"
 ---
 
 
-Documentation for Sendy credentials. Use these credentials to authenticate Sendy in n8n, a workflow automation platform.
+Sendy 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Sendy 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Sendy](/integrations/builtin/app-nodes/n8n-nodes-base-sendy/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Host a [Sendy](https://sendy.co/get-started) application.
+部署一个 [Sendy](https://sendy.co/get-started) 应用。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Sendy's API documentation](https://sendy.co/api) for more information about the service.
+更多关于该服务的信息，参见 [Sendy 的 API 文档](https://sendy.co/api)。
 
-## Using API Key <a id="using-api-key"></a>
+## 使用 API Key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* A **URL**: The URL of your Sendy application.
-* An **API Key**: Get your API key from your user profile > **Settings > Your API Key**.
-
+* 一个 **URL**：你的 Sendy 应用的 URL。
+* 一个 **API Key**：在用户资料 > **Settings > Your API Key** 中获取。

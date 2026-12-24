@@ -1,32 +1,31 @@
 ---
-title: "Vonage credentials"
+title: "Vonage 凭据"
 ---
 
 
-Documentation for Vonage credentials. Use these credentials to authenticate Vonage in n8n, a workflow automation platform.
+Vonage 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Vonage 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Vonage](/integrations/builtin/app-nodes/n8n-nodes-base-vonage/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Vonage developer](https://developer.vonage.com) account.
+创建一个 [Vonage developer](https://developer.vonage.com) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Vonage's SMS API documentation](https://developer.vonage.com/en/api/sms) for more information about the service.
+更多关于该服务的信息，参见 [Vonage 的 SMS API 文档](https://developer.vonage.com/en/api/sms)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* An **API Key**
-* An **API Secret**
+* **API Key**
+* **API Secret**
 
-Get your **API Key** and **API Secret** from your [developer dashboard](https://dashboard.nexmo.com/) **user account > Settings > API Settings**. Refer to [Retrieve your account information](https://developer.vonage.com/en/account/guides/dashboard-management#retrieve-your-account-information) for more information.
-
+从你的 [developer dashboard](https://dashboard.nexmo.com/) 的 **user account > Settings > API Settings** 获取 **API Key** 和 **API Secret**。更多信息参见 [Retrieve your account information](https://developer.vonage.com/en/account/guides/dashboard-management#retrieve-your-account-information)。

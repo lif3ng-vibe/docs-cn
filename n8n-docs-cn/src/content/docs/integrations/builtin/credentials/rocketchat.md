@@ -1,34 +1,33 @@
 ---
-title: "Rocket.Chat credentials"
+title: "Rocket.Chat 凭据"
 ---
 
 
-Documentation for Rocket.Chat credentials. Use these credentials to authenticate Rocket.Chat in n8n, a workflow automation platform.
+Rocket.Chat 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Rocket.Chat 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Rocket.Chat](/integrations/builtin/app-nodes/n8n-nodes-base-rocketchat/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-* Create a [Rocket.Chat](https://rocket.chat/) account.
-* Your account must have the `create-personal-access-tokens` permission to generate personal access tokens.
+* 创建一个 [Rocket.Chat](https://rocket.chat/) 账户。
+* 你的账户必须拥有 `create-personal-access-tokens` 权限，才能生成个人访问令牌。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API access token
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Rocket.Chat's API documentation](https://developer.rocket.chat/reference/api/rest-api) for more information about the service.
+更多关于该服务的信息，参见 [Rocket.Chat 的 API 文档](https://developer.rocket.chat/reference/api/rest-api)。
 
-## Using API access token <a id="using-api-access-token"></a>
+## 使用 API access token <a id="using-api-access-token"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* Your **User ID**: Displayed when you generate an access token.
-* An **Auth Key**: Your personal access token. To generate an access token, go to your **avatar > Account > Personal Access Tokens**. Copy the token and add it as the n8n **Auth Key**.
-* Your Rocket.Chat **Domain**: Also known as your default URL or workspace URL.
+* 你的 **User ID**：生成访问令牌时会显示。
+* 一个 **Auth Key**：即你的个人访问令牌。要生成访问令牌，前往你的 **avatar > Account > Personal Access Tokens**。复制令牌，并填入 n8n 的 **Auth Key**。
+* 你的 Rocket.Chat **Domain**：也称为默认 URL 或工作区 URL。
 
-Refer to [Personal Access Tokens](https://docs.rocket.chat/docs/manage-your-account-settings#personal-access-tokens) for more information.
-
+更多信息参见 [Personal Access Tokens](https://docs.rocket.chat/docs/manage-your-account-settings#personal-access-tokens)。

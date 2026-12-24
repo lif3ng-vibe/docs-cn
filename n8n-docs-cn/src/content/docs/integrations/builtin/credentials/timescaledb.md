@@ -1,40 +1,39 @@
 ---
-title: "TimescaleDB credentials"
+title: "TimescaleDB 凭据"
 ---
 
 
-Documentation for TimescaleDB credentials. Use these credentials to authenticate TimescaleDB in n8n, a workflow automation platform.
+TimescaleDB 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 TimescaleDB 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [TimescaleDB](/integrations/builtin/app-nodes/n8n-nodes-base-timescaledb/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-An available instance of [TimescaleDB](https://www.timescale.com/).
+一个可用的 [TimescaleDB](https://www.timescale.com/) 实例。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
-* Database connection
+* 数据库连接
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to the [Timescale documentation](https://docs.timescale.com/) for more information about the service.
+更多关于该服务的信息，参见 [Timescale 文档](https://docs.timescale.com/)。
 
-## Using database connection <a id="using-database-connection"></a>
+## 使用数据库连接 <a id="using-database-connection"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* The **Host**: The fully qualified server name or IP address of your TimescaleDB server.
-* The **Database**: The name of the database to connect to.
-* A **User**: The user name you want to log in with.
-* A **Password**: Enter the password for the database user you are connecting to.
-* **Ignore SSL Issues**: If turned on, n8n will connect even if SSL certificate validation fails and you won't see the **SSL** selector.
-* **SSL**: This setting controls the `ssl-mode` connection string for the connection. Options include:
-  * **Allow**: Sets the `ssl-mode` parameter to `allow`. First try a non-SSL connection; if that fails, try an SSL connection.
-  * **Disable**: Sets the `ssl-mode` parameter to `disable`. Only try a non-SSL connection.
-  * **Require**: Sets the `ssl-mode` parameter to `require`, which is the default for TimescaleDB connection strings. Only try an SSL connection. If a root CA file is present, verify that a trusted certificate authority (CA) issued the server certificate.
-* **Port**: The port number of the TimescaleDB server.
+* **Host**（主机）：TimescaleDB 服务器的全限定域名或 IP 地址。
+* **Database**（数据库）：要连接的数据库的名称。
+* **User**（用户）：用于登录的用户名。
+* **Password**（密码）：填入你要连接的数据库用户的密码。
+* **Ignore SSL Issues**：开启后，即使 SSL 证书校验失败，n8n 也会继续连接，且不会显示 **SSL** 选择器。
+* **SSL**：此设置控制连接的 `ssl-mode` 连接字符串。选项包括：
+  * **Allow**：将 `ssl-mode` 参数设为 `allow`。先尝试非 SSL 连接，失败后再尝试 SSL 连接。
+  * **Disable**：将 `ssl-mode` 参数设为 `disable`。只尝试非 SSL 连接。
+  * **Require**：将 `ssl-mode` 参数设为 `require`，这是 TimescaleDB 连接字符串的默认值。只尝试 SSL 连接。如果存在根 CA 文件，会校验服务器证书是否由受信任的证书颁发机构（CA）签发。
+* **Port**（端口）：TimescaleDB 服务器的端口号。
 
-Refer to the [Timescale connection settings documentation](https://docs.tigerdata.com/integrations/latest/find-connection-details/) for more information about the non-SSL fields. Refer to [Connect with a stricter SSL](https://docs.tigerdata.com/use-timescale/latest/security/strict-ssl/) for more information about the SSL options.
-
+非 SSL 相关字段的更多信息参见 [Timescale connection settings 文档](https://docs.tigerdata.com/integrations/latest/find-connection-details/)。SSL 选项的更多信息参见 [Connect with a stricter SSL](https://docs.tigerdata.com/use-timescale/latest/security/strict-ssl/)。

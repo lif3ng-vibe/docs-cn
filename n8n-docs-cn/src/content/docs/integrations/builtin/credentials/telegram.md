@@ -1,48 +1,47 @@
 ---
-title: "Telegram credentials"
+title: "Telegram 凭据"
 ---
 
 
-Documentation for Telegram credentials. Use these credentials to authenticate with Telegram in n8n.
+Telegram 凭据的文档。在 n8n 中使用这些凭据完成 Telegram 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Telegram](/integrations/builtin/app-nodes/n8n-nodes-base-telegram/)
 * [Telegram Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-telegramtrigger/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Telegram](https://telegram.org/) account.
+创建一个 [Telegram](https://telegram.org/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API bot access token
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Telegram's Bot API documentation](https://core.telegram.org/bots/api) for more information about the service.
+更多关于该服务的信息，参见 [Telegram 的 Bot API 文档](https://core.telegram.org/bots/api)。
 
-Refer to the [Telegram Bot Features](https://core.telegram.org/bots/features) documentation for more information on creating and working with bots.
+创建和使用机器人的更多信息，参见 [Telegram Bot Features](https://core.telegram.org/bots/features) 文档。
 
-## Using API bot access token <a id="using-api-bot-access-token"></a>
+## 使用 API bot access token <a id="using-api-bot-access-token"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* A bot **Access Token**
+* 机器人的 **Access Token**
 
-To generate your access token:
+生成 access token 的步骤：
 
-1. Start a chat with the [BotFather](https://telegram.me/BotFather).
-2. Enter the `/newbot` command to create a new bot.
-3. The BotFather will ask you for a name and username for your new bot:
-   * The **name** is the bot's name displayed in contact details and elsewhere. You can change the bot name later.
-   * The **username** is a short name used in search, mentions, and t.me links. Use these guidelines when creating your username:
-     * Must be between 5 and 32 characters long.
-     * Not case sensitive.
-     * May only include Latin characters, numbers, and underscores.
-     * Must end in `bot`, like `tetris_bot` or `TetrisBot`.
-     * You can't change the username later.
-4. Copy the bot **token** the BotFather generates and add it as the **Access Token** in n8n.
+1. 与 [BotFather](https://telegram.me/BotFather) 开始聊天。
+2. 输入 `/newbot` 命令创建一个新机器人。
+3. BotFather 会询问新机器人的名称和用户名：
+   * **name**（名称）是机器人显示在联系人详情等处的名称。之后可以修改机器人名称。
+   * **username**（用户名）是用于搜索、提及和 t.me 链接的短名称。创建用户名时请遵循以下规则：
+     * 长度必须在 5 到 32 个字符之间。
+     * 不区分大小写。
+     * 只能包含拉丁字母、数字和下划线。
+     * 必须以 `bot` 结尾，例如 `tetris_bot` 或 `TetrisBot`。
+     * 之后无法修改用户名。
+4. 复制 BotFather 生成的机器人 **token**，作为 **Access Token** 添加到 n8n 中。
 
-Refer to the [BotFather Create a new bot documentation](https://core.telegram.org/bots/features#creating-a-new-bot) for more information.
-
+更多信息参见 [BotFather Create a new bot documentation](https://core.telegram.org/bots/features#creating-a-new-bot)。

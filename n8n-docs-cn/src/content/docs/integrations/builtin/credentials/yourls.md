@@ -1,30 +1,29 @@
 ---
-title: "Yourls credentials"
+title: "Yourls 凭据"
 ---
 
 
-Documentation for Yourls credentials. Use these credentials to authenticate Yourls in n8n, a workflow automation platform.
+Yourls 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Yourls 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Yourls](/integrations/builtin/app-nodes/n8n-nodes-base-yourls/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Install [Yourls](https://github.com/YOURLS/YOURLS) on your server.
+在你的服务器上安装 [Yourls](https://github.com/YOURLS/YOURLS)。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Yourl's documentation](https://yourls.org/docs) for more information about the service.
+更多关于该服务的信息，参见 [Yourl 的文档](https://yourls.org/docs)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* A **Signature** token: Go to **Tools > Secure passwordless API call** to get your **Signature** token. Refer to [Yourl's Passworldess API documentation](https://yourls.org/docs/guide/advanced/passwordless-api) for more information.
-* A **URL**: Enter the URL of your Yourls instance.
-
+* **Signature** token：前往 **Tools > Secure passwordless API call** 获取你的 **Signature** token。更多信息参见 [Yourl 的 Passworldess API 文档](https://yourls.org/docs/guide/advanced/passwordless-api)。
+* **URL**：填入你的 Yourls 实例的 URL。

@@ -1,53 +1,52 @@
 ---
-title: "Sentry.io credentials"
+title: "Sentry.io 凭据"
 ---
 
 
-Documentation for Sentry.io credentials. Use these credentials to authenticate Sentry.io in n8n, a workflow automation platform.
+Sentry.io 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Sentry.io 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Sentry.io](/integrations/builtin/app-nodes/n8n-nodes-base-sentryio/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Sentry.io](https://sentry.io/) account.
+创建一个 [Sentry.io](https://sentry.io/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API token
 * OAuth2
-* Server API token: Use for [self-hosted Sentry](https://develop.sentry.dev/self-hosted/).
+* Server API token：用于[自托管的 Sentry](https://develop.sentry.dev/self-hosted/)。
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Sentry.io's API documentation](https://docs.sentry.io/api/) for more information about the service.
+更多关于该服务的信息，参见 [Sentry.io 的 API 文档](https://docs.sentry.io/api/)。
 
-## Using API token <a id="using-api-token"></a>
+## 使用 API token <a id="using-api-token"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* An API **Token**: Generate a [**User Auth Token**](https://sentry.io/settings/account/api/auth-tokens/) in **Account > Settings > User Auth Tokens**. Refer to [User Auth Tokens](https://docs.sentry.io/account/auth-tokens/#user-auth-tokens) for more information.
+* 一个 API **Token**：在 **Account > Settings > User Auth Tokens** 中生成 [**User Auth Token**](https://sentry.io/settings/account/api/auth-tokens/)。更多信息参见 [User Auth Tokens](https://docs.sentry.io/account/auth-tokens/#user-auth-tokens)。
 
-## Using OAuth <a id="using-oauth"></a>
+## 使用 OAuth <a id="using-oauth"></a>
 
 :::note
-**Note for n8n Cloud users**
+**n8n Cloud 用户须知**
 
-n8n Cloud users don't need to provide connection details. Select **Connect my account** to connect through your browser.
+n8n Cloud 用户无需提供连接详情。选择 **Connect my account** 即可通过浏览器完成连接。
 :::
 
-If you need to configure OAuth2 from scratch, [create an integration](https://docs.sentry.io/organization/integrations/integration-platform/#creating-an-integration) with these settings:
+如果你需要从零开始配置 OAuth2，请按以下设置[创建一个集成](https://docs.sentry.io/organization/integrations/integration-platform/#creating-an-integration)：
 
-* Copy the n8n **OAuth Callback URL** and add it as an **Authorized Redirect URI**.
-* Copy the **Client ID** and **Client Secret** and add them to your n8n credential.
+* 复制 n8n 的 **OAuth Callback URL**，将其添加为 **Authorized Redirect URI**。
+* 复制 **Client ID** 和 **Client Secret**，填入你的 n8n 凭据。
 
-Refer to [Public integrations](https://docs.sentry.io/organization/integrations/integration-platform/public-integration/) for more information on creating the integration.
+关于创建集成的更多信息，参见 [Public integrations](https://docs.sentry.io/organization/integrations/integration-platform/public-integration/)。
 
-## Using Server API token <a id="using-server-api-token"></a>
+## 使用 Server API token <a id="using-server-api-token"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* An API **Token**: Generate a [**User Auth Token**](https://sentry.io/settings/account/api/auth-tokens/) in **Account > Settings > User Auth Tokens**. Refer to [User Auth Tokens](https://docs.sentry.io/account/auth-tokens/#user-auth-tokens) for more information.
-* The **URL** of your self-hosted Sentry instance.
-
+* 一个 API **Token**：在 **Account > Settings > User Auth Tokens** 中生成 [**User Auth Token**](https://sentry.io/settings/account/api/auth-tokens/)。更多信息参见 [User Auth Tokens](https://docs.sentry.io/account/auth-tokens/#user-auth-tokens)。
+* 你的自托管 Sentry 实例的 **URL**。

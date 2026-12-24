@@ -1,31 +1,30 @@
 ---
-title: "One Simple API credentials"
+title: "One Simple API 凭据"
 ---
 
 
-Documentation for One Simple API credentials. Use these credentials to authenticate One Simple API in n8n, a workflow automation platform.
+One Simple API 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 One Simple API 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [One Simple API](/integrations/builtin/app-nodes/n8n-nodes-base-onesimpleapi/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [One Simple API](https://onesimpleapi.com/register) account.
+创建一个 [One Simple API](https://onesimpleapi.com/register) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API token
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [One Simple API's documentation](https://onesimpleapi.com/docs) for more information about the service.
+更多关于该服务的信息，参见 [One Simple API 的文档](https://onesimpleapi.com/docs)。
 
-## Using API token <a id="using-api-token"></a>
+## 使用 API token <a id="using-api-token"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* An **API token**: Create a new API token on the [API Tokens](https://onesimpleapi.com/user/api-tokens) page. Be sure you select appropriate permissions for the token.
+* 一个 **API token**：在 [API Tokens](https://onesimpleapi.com/user/api-tokens) 页面上创建新的 API token。务必为 token 选择合适的权限。
 
-You can also access the API Tokens page by selecting your **Profile > API Tokens**.
-
+也可以通过选择 **Profile > API Tokens** 进入 API Tokens 页面。

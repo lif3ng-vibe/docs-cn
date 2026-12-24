@@ -12,14 +12,14 @@ n8n 的 [MCP 服务器](/build/integrate-ai/mcp-servers/)注册表中的 **Datab
 :::note
 **凭据**
 
-该磁贴使用带用户登录的 [Databricks OAuth2 凭据](/integrations/builtin/credentials/databricks/#using-oauth2-with-user-login)。它不支持服务主体（service principal）或个人访问令牌。
+该磁贴使用带用户登录的 [Databricks OAuth2 凭据](/integrations/builtin/credentials/databricks/#使用-oauth2用户登录-)。它不支持服务主体（service principal）或个人访问令牌。
 :::
 
 ## 前置条件
 
-* Databricks 账户管理员已[创建自定义 OAuth 应用连接](/integrations/builtin/credentials/databricks/#create-a-custom-oauth-app-connection)，其 scope 覆盖该磁贴的请求。磁贴请求 `ai-gateway` 和 `offline_access` 两个 scope。只包含这两个 scope 的应用连接是权限最小的配置；如果该连接只服务于 Genie，n8n 推荐这样做。在 n8n 的测试中，**All APIs** 选项并不涵盖 `ai-gateway`，因此如果该连接同时还要服务 Databricks 节点或 Databricks Chat Model 节点，就需要同时勾选 **All APIs** 和 `ai-gateway`。如果连接或运行智能体时报 `ai-gateway` scope 错误，管理员需要[给应用连接添加 `ai-gateway` scope](/integrations/builtin/credentials/databricks/#add-the-ai-gateway-scope-for-the-genie-one-mcp-server)，然后你重新连接凭据。
-* 对于 Genie One 要用来回答问题的每个 Genie Agent，你需要 **CAN RUN** 权限；至少一个 SQL 仓库需要 **CAN USE** 权限；`system.ai.genie_one_mcp` 需要 **EXECUTE** 权限。参见 [Databricks 所需权限](/integrations/builtin/credentials/databricks/#required-databricks-privileges)。
-* 一个能可靠调用工具的聊天模型。n8n 推荐使用 [Databricks Chat Model](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatdatabricks/) 节点搭配 Llama 3.3 70B 或 Qwen 3.5。参见[为智能体选择模型](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatdatabricks/#choose-a-model-for-agents)。
+* Databricks 账户管理员已[创建自定义 OAuth 应用连接](/integrations/builtin/credentials/databricks/#创建自定义-oauth-app-connection-)，其 scope 覆盖该磁贴的请求。磁贴请求 `ai-gateway` 和 `offline_access` 两个 scope。只包含这两个 scope 的应用连接是权限最小的配置；如果该连接只服务于 Genie，n8n 推荐这样做。在 n8n 的测试中，**All APIs** 选项并不涵盖 `ai-gateway`，因此如果该连接同时还要服务 Databricks 节点或 Databricks Chat Model 节点，就需要同时勾选 **All APIs** 和 `ai-gateway`。如果连接或运行智能体时报 `ai-gateway` scope 错误，管理员需要[给应用连接添加 `ai-gateway` scope](/integrations/builtin/credentials/databricks/#为-genie-one-mcp-server-添加-ai-gateway-scope-)，然后你重新连接凭据。
+* 对于 Genie One 要用来回答问题的每个 Genie Agent，你需要 **CAN RUN** 权限；至少一个 SQL 仓库需要 **CAN USE** 权限；`system.ai.genie_one_mcp` 需要 **EXECUTE** 权限。参见 [Databricks 所需权限](/integrations/builtin/credentials/databricks/#所需的-databricks-权限-)。
+* 一个能可靠调用工具的聊天模型。n8n 推荐使用 [Databricks Chat Model](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatdatabricks/) 节点搭配 Llama 3.3 70B 或 Qwen 3.5。参见[为智能体选择模型](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatdatabricks/#为智能体选择模型-)。
 
 :::caution
 **2026 年 10 月 30 日的端点变更**
@@ -100,7 +100,7 @@ Databricks 要求基于 Genie 的集成标明 Genie 身份。在 n8n 中：
 access_denied: Scopes 'ai-gateway' are not assigned to the client <client-id>
 ```
 
-在另一些 Databricks 账户上，连接能成功，但智能体一运行就失败并报 `Invalid scope, required scopes: ai-gateway`，因为 n8n 需要连接 Genie One 来加载它的工具。无论哪种情况，都是自定义 OAuth 应用连接缺少 `ai-gateway` scope，而 **All APIs** 选项并不能替代它。Databricks 账户管理员需要在账户控制台的 scope 选择器中（或用 Databricks CLI）[给应用连接添加 `ai-gateway` scope](/integrations/builtin/credentials/databricks/#add-the-ai-gateway-scope-for-the-genie-one-mcp-server)。然后重新连接凭据，n8n 才能拿到带新 scope 的令牌。
+在另一些 Databricks 账户上，连接能成功，但智能体一运行就失败并报 `Invalid scope, required scopes: ai-gateway`，因为 n8n 需要连接 Genie One 来加载它的工具。无论哪种情况，都是自定义 OAuth 应用连接缺少 `ai-gateway` scope，而 **All APIs** 选项并不能替代它。Databricks 账户管理员需要在账户控制台的 scope 选择器中（或用 Databricks CLI）[给应用连接添加 `ai-gateway` scope](/integrations/builtin/credentials/databricks/#为-genie-one-mcp-server-添加-ai-gateway-scope-)。然后重新连接凭据，n8n 才能拿到带新 scope 的令牌。
 
 ### 已有凭据出现 ai-gateway scope 错误
 
@@ -110,7 +110,7 @@ access_denied: Scopes 'ai-gateway' are not assigned to the client <client-id>
 Could not connect to your MCP server. Authentication failed. Streamable HTTP error: Error POSTing to endpoint: Invalid scope, required scopes: ai-gateway
 ```
 
-该凭据持有的令牌带有磁贴迁移到 AI Gateway 端点之前的 `genie` scope。Databricks 只会签发应用连接允许的 scope，因此修复分两步：Databricks 账户管理员先[给应用连接添加 `ai-gateway` scope](/integrations/builtin/credentials/databricks/#add-the-ai-gateway-scope-for-the-genie-one-mcp-server)，然后你在 n8n 中打开凭据，选择 **Switch account**，重新登录。在管理员添加 scope 之前重连没有用：同意页面可能显示 `ai-gateway`，但 n8n 拿到的令牌仍然缺少它，同样的错误会再次出现。
+该凭据持有的令牌带有磁贴迁移到 AI Gateway 端点之前的 `genie` scope。Databricks 只会签发应用连接允许的 scope，因此修复分两步：Databricks 账户管理员先[给应用连接添加 `ai-gateway` scope](/integrations/builtin/credentials/databricks/#为-genie-one-mcp-server-添加-ai-gateway-scope-)，然后你在 n8n 中打开凭据，选择 **Switch account**，重新登录。在管理员添加 scope 之前重连没有用：同意页面可能显示 `ai-gateway`，但 n8n 拿到的令牌仍然缺少它，同样的错误会再次出现。
 
 ### 达到最大迭代次数
 
@@ -121,7 +121,7 @@ Could not connect to your MCP server. Authentication failed. Streamable HTTP err
 智能体把迭代全部用完，却没有一次工具调用。两种原因在执行日志里看起来一样：
 
 * 你的系统消息点名了工具，例如 `genie_ask`。模型会调用短名称，它们与 n8n 注册的带前缀名称不符，结果没有任何工具被调用。请像[为 Genie 配置智能体](#为-genie-配置智能体)中那样，不点名工具地描述流程。
-* 聊天模型没有返回智能体能执行的工具调用。换一个能可靠调用工具的模型，例如通过 [Databricks Chat Model](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatdatabricks/#choose-a-model-for-agents) 节点使用 Llama 3.3 70B 或 Qwen 3.5。
+* 聊天模型没有返回智能体能执行的工具调用。换一个能可靠调用工具的模型，例如通过 [Databricks Chat Model](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatdatabricks/#为智能体选择模型-) 节点使用 Llama 3.3 70B 或 Qwen 3.5。
 
 ### Genie 报告 SQL 或权限错误
 

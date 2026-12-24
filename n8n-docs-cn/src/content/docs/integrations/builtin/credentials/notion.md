@@ -1,115 +1,114 @@
 ---
-title: "Notion credentials"
+title: "Notion 凭据"
 ---
 
 
-Documentation for Notion credentials. Use these credentials to authenticate Notion in n8n, a workflow automation platform.
+Notion 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Notion 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Notion](/integrations/builtin/app-nodes/n8n-nodes-base-notion/)
 * [Notion Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-notiontrigger/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Notion](https://notion.so) account with admin level access.
+创建一个具有管理员权限的 [Notion](https://notion.so) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
-* API integration token: Used for internal integrations.
-* OAuth2: Used for public integrations.
+* API integration token：用于内部集成（internal integrations）。
+* OAuth2：用于公开集成（public integrations）。
 
 :::note
-**Integration type**
+**集成类型**
 
-Not sure which integration type to use? Refer to [Internal vs. public integrations](#internal-vs-public-integrations) below for more information.
+不确定该用哪种集成类型？更多信息参见下方的[内部集成与公开集成](#internal-vs-public-integrations)。
 :::
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Notion's API documentation](https://developers.notion.com/reference/intro) for more information about the service.
+更多关于该服务的信息，参见 [Notion 的 API 文档](https://developers.notion.com/reference/intro)。
 
-## Using API integration token <a id="using-api-integration-token"></a>
+## 使用 API integration token <a id="using-api-integration-token"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* An **Internal Integration Secret**: Generated once you create a Notion integration.
+* 一个 **Internal Integration Secret**：创建 Notion 集成后生成。
 
-To generate an integration secret, [create a Notion integration](https://developers.notion.com/docs/create-a-notion-integration#create-your-integration-in-notion) and grab the integration secret from the **Secrets** tab:
+生成集成密钥的方法是[创建一个 Notion 集成](https://developers.notion.com/docs/create-a-notion-integration#create-your-integration-in-notion)，然后从 **Secrets** 标签页获取集成密钥：
 
-1. Go to your Notion [integration dashboard](https://www.notion.com/my-integrations).
-2. Select the **+ New integration** button.
-3. Enter a **Name** for your integration, for example `n8n integration`. If desired, add a **Logo**.
-4. Select **Submit** to create your integration.
-5. Open the **Capabilities** tab. Select these capabilities:
+1. 前往你的 Notion [集成仪表板](https://www.notion.com/my-integrations)。
+2. 选择 **+ New integration** 按钮。
+3. 为你的集成输入一个 **Name**，例如 `n8n integration`。需要的话可以添加一个 **Logo**。
+4. 选择 **Submit** 创建集成。
+5. 打开 **Capabilities** 标签页，选择以下能力：
    * `Read content`
    * `Update content`
    * `Insert content`
    * `User information without email addresses`
-6. Be sure to **Save changes**.
-7. Select the **Secrets** tab.
-8. Copy the **Internal Integration Token** and add it as your n8n **Internal Integration Secret**.
+6. 记得 **Save changes**。
+7. 选择 **Secrets** 标签页。
+8. 复制 **Internal Integration Token**，填入 n8n 作为 **Internal Integration Secret**。
 
-Refer to the [Internal integration auth flow setup documentation](https://developers.notion.com/docs/authorization#internal-integration-auth-flow-set-up) for more information about authenticating to the service.
+更多关于该服务身份验证的信息，参见[内部集成身份验证流程设置文档](https://developers.notion.com/docs/authorization#internal-integration-auth-flow-set-up)。
 
-### Share Notion page(s) with the integration <a id="share-notion-pages-with-the-integration"></a>
+### 与集成共享 Notion 页面 <a id="share-notion-pages-with-the-integration"></a>
 
-For your integration to interact with Notion, you must [give your integration page permission](https://developers.notion.com/docs/create-a-notion-integration#give-your-integration-page-permissions) to interact with page(s) in your Notion workspace:
+要让集成与 Notion 交互，你必须[给集成授予页面权限](https://developers.notion.com/docs/create-a-notion-integration#give-your-integration-page-permissions)，让它可以操作 Notion 工作区中的页面：
 
-1. Visit the page in your Notion workspace.
-2. Select the triple dot menu at the top right of a page.
-3. In **Connections**, select **Connect to**.
-4. Use the search bar to find and select your integration from the dropdown list.
+1. 在 Notion 工作区中打开该页面。
+2. 点击页面右上角的三点菜单。
+3. 在 **Connections** 中选择 **Connect to**。
+4. 用搜索栏在下拉列表中找到并选择你的集成。
 
-Once you share at least one page with the integration, you can start making API requests. If the page isn't shared, any API requests made will respond with an error.
+与集成共享至少一个页面后，就可以开始发起 API 请求了。如果页面没有共享，任何 API 请求都会返回错误。
 
-Refer to [Integration permissions](https://developers.notion.com/docs/authorization#integration-permissions) for more information.
+更多信息参见 [Integration permissions](https://developers.notion.com/docs/authorization#integration-permissions)。
 
-## Using OAuth2 <a id="using-oauth2"></a>
+## 使用 OAuth2 <a id="using-oauth2"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* A **Client ID**: Generated once you configure a public integration.
-* A **Client Secret**: Generated once you configure a public integration.
+* 一个 **Client ID**：配置公开集成后生成。
+* 一个 **Client Secret**：配置公开集成后生成。
 
-You must [create a Notion integration](https://developers.notion.com/docs/create-a-notion-integration#create-your-integration-in-notion) and set it to public distribution:
+你必须[创建一个 Notion 集成](https://developers.notion.com/docs/create-a-notion-integration#create-your-integration-in-notion)并将其设为公开分发：
 
-1. Go to your Notion [integration dashboard](https://www.notion.so/my-integrations).
-2. Select the **+ New integration** button.
-3. Enter a **Name** for your integration, for example `n8n integration`. If desired, add a **Logo**.
-4. Select **Submit** to create your integration.
-5. Open the **Capabilities** tab. Select these capabilities:
+1. 前往你的 Notion [集成仪表板](https://www.notion.so/my-integrations)。
+2. 选择 **+ New integration** 按钮。
+3. 为你的集成输入一个 **Name**，例如 `n8n integration`。需要的话可以添加一个 **Logo**。
+4. 选择 **Submit** 创建集成。
+5. 打开 **Capabilities** 标签页，选择以下能力：
    * `Read content`
    * `Update content`
    * `Insert content`
    * `User information without email addresses`
-6. Select **Save changes**.
-7. Go to the **Distribution** tab.
-8. Turn on the **Do you want to make this integration public?** control.
-9. Enter your company name and website in the **Organization Information** section.
-10. Copy the n8n **OAuth Redirect URL** and add it to as a **Redirect URI** in the Notion integration's **OAuth Domain & URLs** section.
-11. Go to the **Secrets** tab.
-12. Copy the **Client ID** and **Client Secret** and add them to your n8n credential.
+6. 选择 **Save changes**。
+7. 前往 **Distribution** 标签页。
+8. 打开 **Do you want to make this integration public?** 开关。
+9. 在 **Organization Information** 部分填写你的公司名称和网站。
+10. 复制 n8n 的 **OAuth Redirect URL**，作为 **Redirect URI** 添加到 Notion 集成的 **OAuth Domain & URLs** 部分中。
+11. 前往 **Secrets** 标签页。
+12. 复制 **Client ID** 和 **Client Secret**，添加到你的 n8n 凭据中。
 
-Refer to Notion's [public integration auth flow setup](https://developers.notion.com/docs/authorization#public-integration-auth-flow-set-up) for more information about authenticating to the service.
+更多关于该服务身份验证的信息，参见 Notion 的[公开集成身份验证流程设置](https://developers.notion.com/docs/authorization#public-integration-auth-flow-set-up)。
 
-## Internal vs. public integrations <a id="internal-vs-public-integrations"></a>
+## 内部集成与公开集成 <a id="internal-vs-public-integrations"></a>
 
-**Internal** integrations are:
+**内部**（internal）集成：
 
-* Specific to a single workspace.
-* Accessible only to members of that workspace.
-* Ideal for custom workspace enhancements.
+* 仅属于单个工作区。
+* 只有该工作区的成员可以使用。
+* 适合自定义的工作区增强功能。
 
-Internal integrations use a simpler authentication process (the integration secret) and don't require any security review before publishing.
+内部集成使用更简单的身份验证流程（集成密钥），发布前不需要任何安全审查。
 
-**Public** integrations are:
+**公开**（public）集成：
 
-* Usable across multiple, unrelated Notion workspaces.
-* Accessible by any Notion user, regardless of their workspace.
-* Ideal for catering to broad use cases.
+* 可以在多个互不相关的 Notion 工作区中使用。
+* 任何 Notion 用户都可以使用，不受工作区限制。
+* 适合面向广泛的使用场景。
 
-Public integrations use the OAuth 2.0 protocol for authentication. They require a Notion security review before publishing.
+公开集成使用 OAuth 2.0 协议进行身份验证，发布前需要通过 Notion 的安全审查。
 
-For a more detailed breakdown of the two integration types, refer to Notion's [Internal vs. Public Integrations documentation](https://developers.notion.com/docs/getting-started#internal-vs-public-integrations).
-
+两种集成类型的更详细对比，参见 Notion 的 [Internal vs. Public Integrations 文档](https://developers.notion.com/docs/getting-started#internal-vs-public-integrations)。

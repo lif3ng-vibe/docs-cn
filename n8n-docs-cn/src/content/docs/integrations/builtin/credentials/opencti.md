@@ -1,29 +1,28 @@
 ---
-title: "OpenCTI credentials"
+title: "OpenCTI 凭据"
 ---
 
 
-Documentation for the OpenCTI credentials. Use these credentials to authenticate OpenCTI in n8n, a workflow automation platform.
+OpenCTI 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 OpenCTI 的身份验证。
 
-You can use these credentials to authenticate when using the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to make a [Custom API call](/integrations/builtin/custom-api-actions-for-existing-nodes/).
+在 [HTTP Request 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)中发起 [Custom API call](/integrations/builtin/custom-api-actions-for-existing-nodes/) 时，可以使用这些凭据完成身份验证。
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create an [OpenCTI](https://filigran.io/solutions/open-cti/) developer account.
+创建一个 [OpenCTI](https://filigran.io/solutions/open-cti/) 开发者账户。
 
-## Authentication methods <a id="authentication-methods"></a>
+## 身份验证方式 <a id="authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [OpenCTI's documentation](https://docs.opencti.io/latest/) for more information about the service.
+更多关于该服务的信息，参见 [OpenCTI 的文档](https://docs.opencti.io/latest/)。
 
-This is a credential-only node. Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) to learn more. View [example workflows and related content](https://n8n.io/integrations/opencti/) on n8n's website.
+这是一个仅凭据节点。更多信息参见 [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/)。在 n8n 网站上查看[示例工作流与相关内容](https://n8n.io/integrations/opencti/)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* An **API Key**: To get your API key, go to your **Profile > API access**. Refer to the OpenCTI [Integrations Authentication documentation](https://docs.opencti.io/latest/deployment/integrations/#authentication) for more information.
-
+* 一个 **API Key**：前往 **Profile > API access** 获取你的 API key。更多信息参见 OpenCTI 的 [Integrations Authentication 文档](https://docs.opencti.io/latest/deployment/integrations/#authentication)。

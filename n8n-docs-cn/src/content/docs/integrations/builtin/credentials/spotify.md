@@ -1,42 +1,41 @@
 ---
-title: "Spotify credentials"
+title: "Spotify 凭据"
 ---
 
 
-Documentation for Spotify credentials. Use these credentials to authenticate Spotify in n8n, a workflow automation platform.
+Spotify 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Spotify 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Spotify](/integrations/builtin/app-nodes/n8n-nodes-base-spotify/)
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * OAuth2
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Spotify's Web API documentation](https://developer.spotify.com/documentation/web-api) for more information about the service.
+更多关于该服务的信息，参见 [Spotify 的 Web API 文档](https://developer.spotify.com/documentation/web-api)。
 
-## Using OAuth2 <a id="using-oauth2"></a>
+## 使用 OAuth2 <a id="using-oauth2"></a>
 
 :::note
-**Note for n8n Cloud users**
+**n8n Cloud 用户须知**
 
-n8n Cloud users don't need to provide connection details. Select **Connect my account** to connect through your browser.
+n8n Cloud 用户无需提供连接详情。选择 **Connect my account** 即可通过浏览器完成连接。
 :::
 
-If you're [self-hosting](/deploy/host-n8n/) n8n, you'll need a [Spotify Developer](https://developer.spotify.com/) account so you can create a Spotify app:
+如果你在[自托管](/deploy/host-n8n/) n8n，则需要一个 [Spotify Developer](https://developer.spotify.com/) 账户来创建 Spotify 应用：
 
-1. Open the [Spotify developer dashboard](https://developer.spotify.com/dashboard).
-2. Select **Create an app**.
-3. Enter an **App name**, like `n8n integration`.
-4. Enter an **App description**.
-5. Copy the **OAuth Redirect URL** from n8n and enter it as the **Redirect URI** in your Spotify app.
-6. Check the box to agree to the Spotify Terms of Service and Branding Guidelines.
-7. Select **Create**. The **App overview** page opens.
-8. Copy the **Client ID** and enter it in your n8n credential.
-9. Copy the **Client Secret** and enter it in your n8n credential.
-10. Select **Connect my account** and follow the on-screen prompts to finish authorizing the credential.
+1. 打开 [Spotify 开发者控制台](https://developer.spotify.com/dashboard)。
+2. 选择 **Create an app**。
+3. 输入一个 **App name**，例如 `n8n integration`。
+4. 输入 **App description**。
+5. 复制 n8n 的 **OAuth Redirect URL**，将其作为 **Redirect URI** 填入你的 Spotify 应用。
+6. 勾选同意 Spotify Terms of Service 和 Branding Guidelines 的复选框。
+7. 选择 **Create**。此时会打开 **App overview** 页面。
+8. 复制 **Client ID**，填入你的 n8n 凭据。
+9. 复制 **Client Secret**，填入你的 n8n 凭据。
+10. 选择 **Connect my account**，按照屏幕提示完成凭据授权。
 
-Refer to [Spotify Apps](https://developer.spotify.com/documentation/web-api/concepts/apps) for more information.
-
+更多信息参见 [Spotify Apps](https://developer.spotify.com/documentation/web-api/concepts/apps)。

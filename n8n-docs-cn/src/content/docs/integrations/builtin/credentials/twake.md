@@ -1,46 +1,45 @@
 ---
-title: "Twake credentials"
+title: "Twake 凭据"
 ---
 
 
-Documentation for Twake credentials. Use these credentials to authenticate Twake in n8n, a workflow automation platform.
+Twake 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Twake 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Twake](/integrations/builtin/app-nodes/n8n-nodes-base-twake/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Twake](https://twake.app/) account.
+创建一个 [Twake](https://twake.app/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * Cloud API key
 * Server API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Twake's documentation](https://help.twake.app/en/latest/) for more information about the service.
+更多关于该服务的信息，参见 [Twake 的文档](https://help.twake.app/en/latest/)。
 
-## Using Cloud API key <a id="using-cloud-api-key"></a>
+## 使用 Cloud API key <a id="using-cloud-api-key"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* A **Workspace Key**: Generated when you install the **n8n** application to your Twake Cloud environment and select **Configure**. Refer to [How to connect n8n to Twake](https://help.twake.app/en/latest/applications/connectors/index.html#how-to-connect-n8n-to-twake) for more detailed instructions.
+* **Workspace Key**：在把 **n8n** 应用安装到你的 Twake Cloud 环境并选择 **Configure** 时生成。更详细的步骤参见 [How to connect n8n to Twake](https://help.twake.app/en/latest/applications/connectors/index.html#how-to-connect-n8n-to-twake)。
 
-## Using Server API key <a id="using-server-api-key"></a>
+## 使用 Server API key <a id="using-server-api-key"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* A **Host URL**: The URL of your Twake self-hosted instance.
-* A **Public ID**: Generated when you create an app.
-* A **Private API Key**: Generated when you create an app.
+* **Host URL**：你的 Twake 自托管实例的 URL。
+* **Public ID**：创建应用时生成。
+* **Private API Key**：创建应用时生成。
 
-To generate your **Public ID** and **Private API Key**, create a Twake application:
+生成 **Public ID** 和 **Private API Key** 的方法是创建一个 Twake 应用：
 
-1. Go to **Workspace Settings > Applications and connectors > Access your applications and connectors > Create an application**.
-2. Enter appropriate details.
-3. Once you've created your app, view its **API Details**.
-4. Copy the **Public identifier** and add it as the n8n **Public ID**.
-5. Copy the **Private key** and add it as the n8n **Private API Key**.
-
+1. 前往 **Workspace Settings > Applications and connectors > Access your applications and connectors > Create an application**。
+2. 填写合适的信息。
+3. 创建应用后，查看它的 **API Details**。
+4. 复制 **Public identifier**，作为 n8n 的 **Public ID** 填入。
+5. 复制 **Private key**，作为 n8n 的 **Private API Key** 填入。

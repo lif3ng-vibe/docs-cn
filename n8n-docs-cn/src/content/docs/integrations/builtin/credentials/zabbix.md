@@ -1,32 +1,31 @@
 ---
-title: "Zabbix credentials"
+title: "Zabbix 凭据"
 ---
 
 
-Documentation for the Zabbix credentials. Use these credentials to authenticate Zabbix in n8n, a workflow automation platform.
+Zabbix 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Zabbix 的身份验证。
 
-You can use these credentials to authenticate when using the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to make a [Custom API call](/integrations/builtin/custom-api-actions-for-existing-nodes/).
+将 [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) 用于 [Custom API call](/integrations/builtin/custom-api-actions-for-existing-nodes/) 时，可以用这些凭据完成身份验证。
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Zabbix Cloud](https://www.zabbix.com/) account or self-host your own Zabbix server.
+创建一个 [Zabbix Cloud](https://www.zabbix.com/) 账户，或者自行托管你自己的 Zabbix 服务器。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Zabbix's API documentation](https://www.zabbix.com/documentation/current/en/manual/api) for more information about the service.
+更多关于该服务的信息，参见 [Zabbix 的 API 文档](https://www.zabbix.com/documentation/current/en/manual/api)。
 
-This is a credential-only node. Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) to learn more. View [example workflows and related content](https://n8n.io/integrations/zabbix/) on n8n's website.
+这是一个仅凭据节点。更多信息参见 [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/)。在 n8n 官网上查看[示例工作流与相关内容](https://n8n.io/integrations/zabbix/)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* an **API Token**: An API key for your Zabbix user.
-* the **URL**: The URL of your Zabbix server. Don't include `/zabbix` as part of the URL.
+* **API Token**：你 Zabbix 用户的 API key。
+* **URL**：你的 Zabbix 服务器的 URL。URL 中不要包含 `/zabbix`。
 
-Refer to [Zabbix's API documentation](https://www.zabbix.com/documentation/current/en/manual/api#authentication) for more information about authenticating to the service.
-
+关于该服务身份验证的更多信息，参见 [Zabbix 的 API 文档](https://www.zabbix.com/documentation/current/en/manual/api#authentication)。

@@ -1,30 +1,29 @@
 ---
-title: "npm credentials"
+title: "npm 凭据"
 ---
 
 
-Documentation for the npm credentials. Use these credentials to authenticate npm in n8n, a workflow automation platform.
+npm 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 npm 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [npm](/integrations/builtin/app-nodes/n8n-nodes-base-npm/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create an [npm](https://www.npmjs.com/) account.
+创建一个 [npm](https://www.npmjs.com/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API access token
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [npm's external integrations documentation](https://docs.npmjs.com/integrations/integrating-npm-with-external-services) for more information about the service.
+更多关于该服务的信息，参见 [npm 的外部集成文档](https://docs.npmjs.com/integrations/integrating-npm-with-external-services)。
 
-## Using API access token <a id="using-api-access-token"></a>
+## 使用 API access token <a id="using-api-access-token"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* An **Access Token**: Create an access token by selecting **Access Tokens** from your profile menu. Refer to [npm's Creating and viewing access tokens documentation](https://docs.npmjs.com/creating-and-viewing-access-tokens) for more detailed instructions.
-* A **Registry URL**: If you're using a custom npm registry, update the **Registry URL** to that custom registry. Otherwise, keep the public registry value.
-
+* 一个 **Access Token**：在个人菜单中选择 **Access Tokens** 创建 access token。更详细的操作说明参见 npm 的 [Creating and viewing access tokens 文档](https://docs.npmjs.com/creating-and-viewing-access-tokens)。
+* 一个 **Registry URL**：如果你使用自定义 npm registry，把 **Registry URL** 更新为该自定义 registry。否则保留公共 registry 的值。

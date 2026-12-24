@@ -1,36 +1,35 @@
 ---
-title: "Serp credentials"
+title: "Serp 凭据"
 ---
 
 
-Documentation for the Serp credentials. Use these credentials to authenticate Serp in n8n, a workflow automation platform.
+Serp 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Serp 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Serp](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-toolserpapi/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [SerpApi](https://serpapi.com/) account.
+创建一个 [SerpApi](https://serpapi.com/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Serp's API documentation](https://serpapi.com/search-api) for more information about the service.
+更多关于该服务的信息，参见 [Serp 的 API 文档](https://serpapi.com/search-api)。
 
-View n8n's [Advanced AI](/build/integrate-ai/) documentation.
+查看 n8n 的 [Advanced AI](/build/integrate-ai/) 文档。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* An **API Key**
+* 一个 **API Key**
 
-To get your API key:
+获取 API key 的步骤：
 
-1. Go to **Your Account >** [**API Key**](https://serpapi.com/manage-api-key).
-2. Copy **Your Private API Key** and enter it as the **API Key** in your n8n credential.
-
+1. 前往 **Your Account >** [**API Key**](https://serpapi.com/manage-api-key)。
+2. 复制 **Your Private API Key**，作为 **API Key** 填入你的 n8n 凭据。

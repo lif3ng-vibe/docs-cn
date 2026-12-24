@@ -1,48 +1,47 @@
 ---
-title: "Weaviate credentials"
+title: "Weaviate 凭据"
 ---
 
 
-Documentation for Weaviate credentials. Use these credentials to authenticate Weaviate in n8n, a workflow automation platform.
+Weaviate 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Weaviate 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Weaviate Vector Store](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-vectorstoreweaviate/)
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Weaviate's connection documentation](https://docs.weaviate.io/weaviate/connections)for more information on how to connect to Weaviate.
+如何连接 Weaviate 的更多信息，参见 [Weaviate 的 connection 文档](https://docs.weaviate.io/weaviate/connections)。
 
-View n8n's [Advanced AI](/build/integrate-ai/) documentation.
+查看 n8n 的 [Advanced AI](/build/integrate-ai/) 文档。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-### Connection type: Weaviate Cloud <a id="connection-type-weaviate-cloud"></a>
+### 连接类型：Weaviate Cloud <a id="connection-type-weaviate-cloud"></a>
 
-Create your [Weaviate Cloud Database](https://docs.weaviate.io/cloud/quickstart) and [follow these instructions get the following parameter values](https://docs.weaviate.io/cloud/quickstart#13-connect-to-your-weaviate-cloud-instance) from your Weaviate Cloud Database:
+创建你的 [Weaviate Cloud Database](https://docs.weaviate.io/cloud/quickstart)，并[按照这些说明](https://docs.weaviate.io/cloud/quickstart#13-connect-to-your-weaviate-cloud-instance)从你的 Weaviate Cloud Database 中获取以下参数值：
 
 * **Weaviate Cloud Endpoint**
 * **Weaviate Api Key**
 
-Note: Weaviate provides a free sandbox option for testing.
+注意：Weaviate 提供免费的 sandbox 选项，可用于测试。
 
-### Connection type: Custom Connection <a id="connection-type-custom-connection"></a>
+### 连接类型：Custom Connection <a id="connection-type-custom-connection"></a>
 
-For this Connection Type, you need to [deploy Weaviate](https://docs.weaviate.io/deploy) on your own server, configured so n8n can access it. Refer to [Weaviate's authentication documentation](https://docs.weaviate.io/deploy/configuration/authentication#api-key-authentication) for information on creating and using API keys.
+使用此连接类型时，你需要在服务器上自行[部署 Weaviate](https://docs.weaviate.io/deploy)，并配置成 n8n 可访问的形式。创建和使用 API key 的信息参见 [Weaviate 的身份验证文档](https://docs.weaviate.io/deploy/configuration/authentication#api-key-authentication)。
 
-You can then provide the arguments for your custom connection:
+然后即可为自定义连接提供以下参数：
 
-* **Weaviate Api Key**: Your Weaviate API key.
-* **Custom Connection HTTP Host**: The domain name or IP address of your Weaviate instance to use for HTTP API calls.
-* **Custom Connection HTTP Port**: The port your Weaviate instance is running on for HTTP API calls. By default, this is 8080.
-* **Custom Connection HTTP Secure**: Whether to connect to the Weaviate through HTTPS for HTTP API calls.
-* **Custom Connection gRPC Host**: The hostname or IP address of your Weaviate instance to use for gRPC.
-* **Custom Connection gRPC Port**: The gRPC API port for your Weaviate instance. By default, this is 50051.
-* **Custom Connection gRPC Secure**: Whether to connect to the Weaviate through HTTPS for gRPC.
+* **Weaviate Api Key**：你的 Weaviate API key。
+* **Custom Connection HTTP Host**：你的 Weaviate 实例用于 HTTP API 调用的域名或 IP 地址。
+* **Custom Connection HTTP Port**：你的 Weaviate 实例用于 HTTP API 调用的端口。默认为 8080。
+* **Custom Connection HTTP Secure**：是否通过 HTTPS 连接 Weaviate 执行 HTTP API 调用。
+* **Custom Connection gRPC Host**：你的 Weaviate 实例用于 gRPC 的主机名或 IP 地址。
+* **Custom Connection gRPC Port**：你的 Weaviate 实例的 gRPC API 端口。默认为 50051。
+* **Custom Connection gRPC Secure**：是否通过 HTTPS 连接 Weaviate 执行 gRPC。
 
-For community support, refer to [Weaviate Forums](https://forum.weaviate.io/).
-
+社区支持参见 [Weaviate Forums](https://forum.weaviate.io/)。

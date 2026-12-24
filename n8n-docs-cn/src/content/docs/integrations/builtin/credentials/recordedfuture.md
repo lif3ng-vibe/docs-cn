@@ -1,31 +1,30 @@
 ---
-title: "Recorded Future credentials"
+title: "Recorded Future 凭据"
 ---
 
 
-Documentation for the Recorded Future credentials. Use these credentials to authenticate Recorded Future in n8n, a workflow automation platform.
+Recorded Future 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Recorded Future 的身份验证。
 
-You can use these credentials to authenticate when using the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to make a [Custom API call](/integrations/builtin/custom-api-actions-for-existing-nodes/).
+使用 [HTTP Request 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)发起 [Custom API call](/integrations/builtin/custom-api-actions-for-existing-nodes/) 时，可用这些凭据完成身份验证。
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Recorded Future](https://www.recordedfuture.com) account.
+创建一个 [Recorded Future](https://www.recordedfuture.com) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API access token
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Recorded Future's documentation](https://api.recordedfuture.com/index.html) for more information about the service. The rest of Recorded Future's help center requires a paid account.
+更多关于该服务的信息，参见 [Recorded Future 的文档](https://api.recordedfuture.com/index.html)。Recorded Future 帮助中心的其余部分需要付费账户。
 
-This is a credential-only node. Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) to learn more. View [example workflows and related content](https://n8n.io/integrations/recorded-future/) on n8n's website.
+这是一个仅提供凭据的节点。更多信息参见 [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/)。在 n8n 网站上查看[示例工作流与相关内容](https://n8n.io/integrations/recorded-future/)。
 
-## Using API access token <a id="using-api-access-token"></a>
+## 使用 API access token <a id="using-api-access-token"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* An API **Access Token**
+* 一个 API **Access Token**
 
-Refer to the [Recorded Future APIs documentation](https://support.recordedfuture.com/hc/en-us/categories/16372120363539-Recorded-Future-APIs) for more information on getting your API access token.
-
+关于获取 API access token 的更多信息，参见 [Recorded Future APIs 文档](https://support.recordedfuture.com/hc/en-us/categories/16372120363539-Recorded-Future-APIs)。

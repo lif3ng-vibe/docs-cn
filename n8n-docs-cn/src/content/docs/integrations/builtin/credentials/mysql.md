@@ -1,85 +1,84 @@
 ---
-title: "MySQL credentials"
+title: "MySQL 凭据"
 ---
 
 
-Documentation for MySQL credentials. Use these credentials to authenticate MySQL in n8n, a workflow automation platform.
+MySQL 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 MySQL 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [MySQL](/integrations/builtin/app-nodes/n8n-nodes-base-mysql/)
 * [Agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/)
 
 :::note
-**Agent node users**
+**Agent 节点用户**
 
-The Agent node doesn't support SSH tunnels.
+Agent 节点不支持 SSH 隧道。
 :::
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a user account on a [MySQL](https://www.mysql.com/) server database.
+在 [MySQL](https://www.mysql.com/) 服务器数据库上创建一个用户账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * Database connection
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [MySQL's documentation](https://dev.mysql.com/doc/refman/8.3/en/) for more information about the service.
+更多关于该服务的信息，参见 [MySQL 的文档](https://dev.mysql.com/doc/refman/8.3/en/)。
 
-## Using database connection <a id="using-database-connection"></a>
+## 使用 Database connection <a id="using-database-connection"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* The server **Host**: The database's host name or IP address.
-* The **Database** name.
-* A **User** name.
-* A **Password** for that user.
-* The **Port** number used by the MySQL server.
-* **Connect Timeout**: The number of milliseconds during the initial database connection before a timeout occurs.
-* **SSL**: If your database is using SSL, turn this on and add details for the SSL certificate.
-* **SSH Tunnel**: Choose whether to connect over an SSH tunnel. An SSH tunnel lets un-encrypted traffic pass over an encrypted connection and enables authorized remote access to servers protected from outside connections by a firewall.
+* 服务器 **Host**：数据库的主机名或 IP 地址。
+* **Database** 名称。
+* **User** 名称。
+* 该用户的 **Password**。
+* MySQL 服务器使用的 **Port** 端口号。
+* **Connect Timeout**：初始数据库连接在超时前等待的毫秒数。
+* **SSL**：如果你的数据库使用 SSL，开启此项并填写 SSL 证书信息。
+* **SSH Tunnel**：选择是否通过 SSH 隧道连接。SSH 隧道让未加密的流量通过加密连接传输，并支持以授权方式远程访问受防火墙保护、无法从外部连接的服务器。
 
-To set up your database connection credential:
+设置数据库连接凭据：
 
-1. Enter your database's hostname as the **Host** in your n8n credential. Run this query to confirm the hostname:
+1. 在 n8n 凭据的 **Host** 中输入数据库主机名。运行这条查询确认主机名：
 
    ```
    SHOW VARIABLES WHERE Variable_name = 'hostname';
    ```
-2. Enter your database's name as the **Database** in your n8n credential. Run this query to confirm the database name:
+2. 在 n8n 凭据的 **Database** 中输入数据库名称。运行这条查询确认数据库名：
 
    ```
    SHOW DATABASES;
    ```
-3. Enter the username of a **User** in the database. This user should have appropriate permissions for whatever actions you want n8n to perform.
-4. Enter the **Password** for that user.
-5. Enter the **Port** number used by the MySQL server (default is `3306`). Run this query to confirm the port number:
+3. 输入数据库中某个 **User** 的用户名。该用户应具有 n8n 要执行的操作所需的相应权限。
+4. 输入该用户的 **Password**。
+5. 输入 MySQL 服务器使用的 **Port** 端口号（默认为 `3306`）。运行这条查询确认端口号：
 
    ```
    SHOW VARIABLES WHERE Variable_name = 'port';
    ```
-6. Enter the **Connect Timeout** you'd like the node to use. The Connect Timeout is the number of milliseconds during the initial database connection the node should wait before timing out. n8n defaults to `10000` which is the default used by MySQL of 10 seconds. If you want to match your database's `connect_timeout`, run this query to get it, then multiply by 1000 before entering it in n8n:
+6. 输入你希望节点使用的 **Connect Timeout**。Connect Timeout 是初始数据库连接阶段节点在超时前应等待的毫秒数。n8n 默认为 `10000`，对应 MySQL 默认的 10 秒。如果想与数据库的 `connect_timeout` 保持一致，运行这条查询获取它，然后乘以 1000 再填入 n8n：
 
    ```
    SHOW VARIABLES WHERE Variable_name = 'connect_timeout';
    ```
-7. If your database uses SSL and you'd like to use **SSL** for the connection, turn this option on in the credential. If you turn it on, enter the information from your MySQL SSL certificate in these fields:
-   1. Enter the `ca.pem` file contents in the **CA Certificate** field.
-   2. Enter the `client-key.pem` file contents in the **Client Private Key** field.
-   3. Enter the `client-cert.pem` file contents in the **Client Certificate** field.
-8. If you want to use **SSH Tunnel** for the connection, turn this option on in the credential. Otherwise, skip it. If you turn it on:
-   1. Select the **SSH Authenticate with** to set the SSH Tunnel type to build:
-      * Select **Password** if you want to connect to SSH using a password.
-      * Select **Private Key** if you want to connect to SSH using an identity file (private key) and a passphrase.
-   2. Enter the **SSH Host**. n8n uses this host to create the SSH URI formatted as: `[user@]host:port`.
-   3. Enter the **SSH Port**. n8n uses this port to create the SSH URI formatted as: `[user@]host:port`.
-   4. Enter the **SSH User** to connect with. n8n uses this user to create the SSH URI formatted as: `[user@]host:port`.
-   5. If you selected **Password** for **SSH Authenticate with**, add the **SSH Password**.
-   6. If you selected **Private Key** for **SSH Authenticate with**:
-      1. Add the contents of the **Private Key** or identity file used for SSH. This is the same as using the `ssh-identity-file` option with the `shell-connect()` command in MySQL.
-      2. If the **Private Key** was created with a passphrase, enter that **Passphrase**. This is the same as using the `ssh-identity-pass` option with the `shell-connect()` command in MySQL. If the **Private Key** has no passphrase, leave this field blank.
+7. 如果你的数据库使用 SSL，并且你想在连接中使用 **SSL**，在凭据中开启此选项。开启后，把 MySQL SSL 证书的信息填入以下字段：
+   1. 把 `ca.pem` 文件内容填入 **CA Certificate** 字段。
+   2. 把 `client-key.pem` 文件内容填入 **Client Private Key** 字段。
+   3. 把 `client-cert.pem` 文件内容填入 **Client Certificate** 字段。
+8. 如果想在连接中使用 **SSH Tunnel**，在凭据中开启此选项；否则跳过。开启后：
+   1. 选择 **SSH Authenticate with**，设定要构建的 SSH 隧道类型：
+      * 用密码连接 SSH 时选择 **Password**。
+      * 用身份文件（私钥）和口令连接 SSH 时选择 **Private Key**。
+   2. 输入 **SSH Host**。n8n 用这个主机构造格式为 `[user@]host:port` 的 SSH URI。
+   3. 输入 **SSH Port**。n8n 用这个端口构造格式为 `[user@]host:port` 的 SSH URI。
+   4. 输入用于连接的 **SSH User**。n8n 用这个用户构造格式为 `[user@]host:port` 的 SSH URI。
+   5. 如果 **SSH Authenticate with** 选择的是 **Password**，填写 **SSH Password**。
+   6. 如果 **SSH Authenticate with** 选择的是 **Private Key**：
+      1. 填写用于 SSH 的 **Private Key** 或身份文件内容。效果等同于在 MySQL 中把 `ssh-identity-file` 选项与 `shell-connect()` 命令配合使用。
+      2. 如果 **Private Key** 创建时设置了口令，填写该 **Passphrase**。效果等同于在 MySQL 中把 `ssh-identity-pass` 选项与 `shell-connect()` 命令配合使用。**Private Key** 没有口令的话，此字段留空。
 
-Refer to [MySQL | Creating SSL and RSA Certificates and Keys](https://dev.mysql.com/doc/refman/8.0/en/creating-ssl-rsa-files.html) for more information on working with SSL certificates in MySQL. Refer to [MySQL | Using an SSH Tunnel](https://dev.mysql.com/doc/mysql-shell/8.0/en/mysql-shell-connection-ssh.html) for more information on working with SSH tunnels in MySQL.
-
+在 MySQL 中使用 SSL 证书的更多信息参见 [MySQL | Creating SSL and RSA Certificates and Keys](https://dev.mysql.com/doc/refman/8.0/en/creating-ssl-rsa-files.html)。在 MySQL 中使用 SSH 隧道的更多信息参见 [MySQL | Using an SSH Tunnel](https://dev.mysql.com/doc/mysql-shell/8.0/en/mysql-shell-connection-ssh.html)。

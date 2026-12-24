@@ -1,31 +1,30 @@
 ---
-title: "Wekan credentials"
+title: "Wekan 凭据"
 ---
 
 
-Documentation for Wekan credentials. Use these credentials to authenticate Wekan in n8n, a workflow automation platform.
+Wekan 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Wekan 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Wekan](/integrations/builtin/app-nodes/n8n-nodes-base-wekan/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Install [Wekan](https://github.com/wekan/wekan/wiki) on your server.
+在你的服务器上安装 [Wekan](https://github.com/wekan/wekan/wiki)。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * Basic auth
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Wekan's API documentation](https://github.com/wekan/wekan/wiki/REST-API) for more information about authenticating with the service.
+关于该服务身份验证的更多信息，参见 [Wekan 的 API 文档](https://github.com/wekan/wekan/wiki/REST-API)。
 
-## Using basic auth <a id="using-basic-auth"></a>
+## 使用 basic auth <a id="using-basic-auth"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* A **Username**: Enter your Wekan username.
-* A **Password**: Enter your Wekan password.
-* A **URL**: Enter your Wekan domain.
-
+* **Username**（用户名）：填入你的 Wekan 用户名。
+* **Password**（密码）：填入你的 Wekan 密码。
+* **URL**：填入你的 Wekan 域名。

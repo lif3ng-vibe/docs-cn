@@ -90,7 +90,7 @@ title: "Databricks AI Agent"
 
 * [AI Agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/) 和 [Tools Agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/tools-agent/)：智能体的选项与常见问题
 * [Databricks Chat Model](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatdatabricks/)
-* [Databricks Vector Store](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-vectorstoredatabricks/)，其中包括一个智能体从 Databricks 索引回答问题的[完整示例](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-vectorstoredatabricks/#example-answer-questions-from-a-databricks-index-with-an-ai-agent)
+* [Databricks Vector Store](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-vectorstoredatabricks/)，其中包括一个智能体从 Databricks 索引回答问题的[完整示例](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-vectorstoredatabricks/#示例用-ai-智能体回答-databricks-索引的问题-)
 * [Embeddings Databricks](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-embeddingsdatabricks/)
 * [Databricks Genie One MCP server](/integrations/builtin/cluster-nodes/sub-nodes/n8n-mcp-registry-databricksgenie/)
 * [Databricks 凭据](/integrations/builtin/credentials/databricks/)
@@ -115,7 +115,7 @@ Databricks 注册了追踪但拒绝了 span 上传，因此追踪列表里该次
 
 ### 智能体问题
 
-智能体本身的问题（例如模型不调用工具或触发速率限制），参见 Databricks Chat Model 页面的 [Choose a model for agents](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatdatabricks/#choose-a-model-for-agents) 和 AI Agent 的[常见问题](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/common-issues/)。
+智能体本身的问题（例如模型不调用工具或触发速率限制），参见 Databricks Chat Model 页面的 [Choose a model for agents](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatdatabricks/#为智能体选择模型-) 和 AI Agent 的[常见问题](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/common-issues/)。
 
 [^1]: AI 智能体是能够响应用户请求、做出决策并执行现实任务的人工智能系统。它们使用大语言模型（LLM）解读用户输入，并根据手头的信息和资源决定如何最好地处理请求。
 

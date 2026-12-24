@@ -1,41 +1,40 @@
 ---
-title: "TheHive credentials"
+title: "TheHive 凭据"
 ---
 
 
-Documentation for TheHive credentials. Use these credentials to authenticate TheHive in n8n, a workflow automation platform.
+TheHive 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 TheHive 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [TheHive](/integrations/builtin/app-nodes/n8n-nodes-base-thehive/)
 
 :::note
-**TheHive and TheHive 5**
+**TheHive 与 TheHive 5**
 
-n8n provides two nodes for TheHive. Use these credentials with TheHive node for TheHive 3 or TheHive 4. If you're using TheHive5 node, use [TheHive 5 credentials](/integrations/builtin/credentials/thehive5/).
+n8n 为 TheHive 提供了两个节点。TheHive 3 或 TheHive 4 请在 TheHive 节点上使用这套凭据。如果你用的是 TheHive5 节点，请改用 [TheHive 5 凭据](/integrations/builtin/credentials/thehive5/)。
 :::
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Install [TheHive](https://docs.strangebee.com/thehive/installation/installation-methods/) on your server.
+在你的服务器上安装 [TheHive](https://docs.strangebee.com/thehive/installation/installation-methods/)。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to the [TheHive 5 API documentation](https://docs.strangebee.com/thehive/api-docs/) and [TheHive's documentation](https://docs.strangebee.com/) for more information about the services. The API docs for TheHive 3 and 4 are no longer online.
+更多关于这些服务的信息，参见 [TheHive 5 API 文档](https://docs.strangebee.com/thehive/api-docs/)与 [TheHive 的文档](https://docs.strangebee.com/)。TheHive 3 和 4 的 API 文档已不再在线。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* An **API Key**: Create an API key from **Organization > Create API Key**. Refer to the [TheHive 5 API documentation](https://docs.strangebee.com/thehive/api-docs/) for more information.
-* Your **URL**: The URL of your TheHive server.
-* An **API Version**: Choose between:
+* **API Key**：从 **Organization > Create API Key** 创建 API key。更多信息参见 [TheHive 5 API 文档](https://docs.strangebee.com/thehive/api-docs/)。
+* **URL**：你的 TheHive 服务器 URL。
+* **API Version**：在以下选项中选择：
   * **TheHive 3 (api v0)**
   * **TheHive 4 (api v1)**
-  * For TheHive 5, use [TheHive 5 credentials](/integrations/builtin/credentials/thehive5/) instead.
-* **Ignore SSL Issues**: When turned on, n8n will connect even if SSL certificate validation fails.
-
+  * TheHive 5 请改用 [TheHive 5 凭据](/integrations/builtin/credentials/thehive5/)。
+* **Ignore SSL Issues**：开启后，即使 SSL 证书校验失败，n8n 也会继续连接。

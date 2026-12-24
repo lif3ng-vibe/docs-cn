@@ -29,7 +29,7 @@ title: "Embeddings Databricks"
 
 * 一个启用了 Unity AI Gateway 的 Databricks 工作区。
 * n8n 中的一个 [Databricks OAuth2 凭据](/integrations/builtin/credentials/databricks/#supported-authentication-methods)，使用服务主体或用户登录。
-* 凭据所用的身份需要对承载模型服务的目录和架构（schema）拥有 **USE CATALOG** 和 **USE SCHEMA** 权限，并对模型服务拥有 **EXECUTE** 权限。Databricks 默认把 `system.ai` 模型服务的 **EXECUTE** 权限授予所有工作区用户。参见 [Databricks 所需权限](/integrations/builtin/credentials/databricks/#required-databricks-privileges)。
+* 凭据所用的身份需要对承载模型服务的目录和架构（schema）拥有 **USE CATALOG** 和 **USE SCHEMA** 权限，并对模型服务拥有 **EXECUTE** 权限。Databricks 默认把 `system.ai` 模型服务的 **EXECUTE** 权限授予所有工作区用户。参见 [Databricks 所需权限](/integrations/builtin/credentials/databricks/#所需的-databricks-权限-)。
 
 ## 设置节点
 
@@ -45,7 +45,7 @@ title: "Embeddings Databricks"
 * **托管索引**（带 Databricks 嵌入模型的 Delta Sync 索引）：Databricks 会用索引自带的模型自行嵌入查询。Embeddings Databricks 节点必须连接，但不会被调用，因此任何模型服务都可以。
 * **自管索引**（Direct Access 索引，或自带向量列的 Delta Sync 索引）：Embeddings Databricks 节点会嵌入每一条搜索查询，在 Direct Access 索引上还会嵌入每一条插入的文档。请选择构建索引时使用的模型和维度。用 `databricks-gte-large-en`（1024 维）构建的索引需要 `system.ai.gte-large-en` 模型服务。换用其他模型，搜索时会报 `query vector dimension <n> does not match index vector dimension <m>`，插入时会报 `Databricks rejected the upsert into <index>. Failed primary keys: ...`。
 
-向量存储节点如何决定发送哪种查询形式，参见 Databricks Vector Store 页面上的[索引类型与嵌入](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-vectorstoredatabricks/#index-types-and-embeddings)。
+向量存储节点如何决定发送哪种查询形式，参见 Databricks Vector Store 页面上的[索引类型与嵌入](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-vectorstoredatabricks/#索引类型与嵌入-)。
 
 该节点是标准的嵌入子节点，因此也能与 n8n 中的其他向量存储节点搭配，例如 [Simple Vector Store](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-vectorstoreinmemory/)。
 

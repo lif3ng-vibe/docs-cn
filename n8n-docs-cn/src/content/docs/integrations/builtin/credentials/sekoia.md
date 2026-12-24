@@ -1,29 +1,28 @@
 ---
-title: "Sekoia credentials"
+title: "Sekoia 凭据"
 ---
 
 
-Documentation for the Sekoia credentials. Use these credentials to authenticate Sekoia in n8n, a workflow automation platform.
+Sekoia 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Sekoia 的身份验证。
 
-You can use these credentials to authenticate when using the [HTTP Request node](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/) to make a [Custom API call](/integrations/builtin/custom-api-actions-for-existing-nodes/).
+使用 [HTTP Request 节点](/integrations/builtin/core-nodes/n8n-nodes-base-httprequest/)发起 [Custom API call](/integrations/builtin/custom-api-actions-for-existing-nodes/) 时，可用这些凭据完成身份验证。
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Sekoia SOC platform](https://www.sekoia.io/en/homepage/) account.
+创建一个 [Sekoia SOC platform](https://www.sekoia.io/en/homepage/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Sekoia's documentation](https://docs.sekoia.io/getting_started/) for more information about the service.
+更多关于该服务的信息，参见 [Sekoia 的文档](https://docs.sekoia.io/getting_started/)。
 
-This is a credential-only node. Refer to [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/) to learn more. View [example workflows and related content](https://n8n.io/integrations/sekoia/) on n8n's website.
+这是一个仅提供凭据的节点。更多信息参见 [Custom API operations](/integrations/builtin/custom-api-actions-for-existing-nodes/)。在 n8n 网站上查看[示例工作流与相关内容](https://n8n.io/integrations/sekoia/)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* An **API Key**: To generate an API key, select **+ API Key**. Refer to [Create an API key](https://docs.sekoia.io/getting_started/manage_api_keys/#create-an-api-key) for more information.
-
+* 一个 **API Key**：要生成 API key，选择 **+ API Key**。更多信息参见 [Create an API key](https://docs.sekoia.io/getting_started/manage_api_keys/#create-an-api-key)。

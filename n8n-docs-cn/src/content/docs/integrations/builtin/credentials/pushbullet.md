@@ -1,40 +1,39 @@
 ---
-title: "Pushbullet credentials"
+title: "Pushbullet 凭据"
 ---
 
 
-Documentation for Pushbullet credentials. Use these credentials to authenticate Pushbullet in n8n, a workflow automation platform.
+Pushbullet 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Pushbullet 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Pushbullet](/integrations/builtin/app-nodes/n8n-nodes-base-pushbullet/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Pushbullet](https://www.pushbullet.com/) account.
+创建一个 [Pushbullet](https://www.pushbullet.com/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * OAuth2
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Pushbullet's API documentation](https://docs.pushbullet.com/) for more information about the service.
+更多关于该服务的信息，参见 [Pushbullet 的 API 文档](https://docs.pushbullet.com/)。
 
-## Using OAuth2 <a id="using-oauth2"></a>
+## 使用 OAuth2 <a id="using-oauth2"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* A **Client ID**: Generated when you create a Pushbullet app, also known as an OAuth client.
-* A **Client Secret**: Generated when you create a Pushbullet app, also known as an OAuth client.
+* 一个 **Client ID**：创建 Pushbullet 应用（即 OAuth 客户端）时生成。
+* 一个 **Client Secret**：创建 Pushbullet 应用（即 OAuth 客户端）时生成。
 
-To generate the **Client ID** and **Client Secret**, go to the [create client](https://www.pushbullet.com/create-client) page. Copy the **OAuth Redirect URL** from n8n and add this as your **redirect\_uri** for the app/client. Use the **client\_id** and **client\_secret** from the OAuth Client in your n8n credential.
+要生成 **Client ID** 和 **Client Secret**，前往 [create client](https://www.pushbullet.com/create-client) 页面。把 n8n 中的 **OAuth Redirect URL** 复制过来，填入该应用/客户端的 **redirect\_uri**。然后把 OAuth Client 中的 **client\_id** 和 **client\_secret** 填进你的 n8n 凭据。
 
-Refer to Pushbullet's [OAuth2 Guide](https://docs.pushbullet.com/#oauth2) for more information.
+更多信息参见 Pushbullet 的 [OAuth2 Guide](https://docs.pushbullet.com/#oauth2)。
 
 :::note
-**Pushbullet OAuth test link**
+**Pushbullet OAuth 测试链接**
 
-Pushbullet offers a test link during the client creation process described above. This link isn't compatible with n8n. To verify the authentication works, use the **Connect my account** button in n8n.
+在上述客户端创建过程中，Pushbullet 会提供一个测试链接。该链接与 n8n 不兼容。要验证身份验证是否正常，请使用 n8n 中的 **Connect my account** 按钮。
 :::
-

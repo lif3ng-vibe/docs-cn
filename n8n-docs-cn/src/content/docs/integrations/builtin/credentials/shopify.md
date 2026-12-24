@@ -1,119 +1,118 @@
 ---
-title: "Shopify credentials"
+title: "Shopify 凭据"
 ---
 
 
-Documentation for Shopify credentials. Use these credentials to authenticate Shopify in n8n, a workflow automation platform.
+Shopify 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Shopify 的身份验证。
 
-You can use these credentials to authenticate the following nodes with Shopify.
+这些凭据可用于以下节点的 Shopify 身份验证。
 
 * [Shopify](/integrations/builtin/app-nodes/n8n-nodes-base-shopify/)
 * [Shopify Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-shopifytrigger/)
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
-* Access token (recommended): For private apps/single store use. Can be created by regular admins.
-* OAuth2: For public apps. Must be created by partner accounts.
-* API key: Deprecated. Use Access token instead.
+* Access token（推荐）：用于私有应用/单店铺场景。普通管理员即可创建。
+* OAuth2：用于公开应用。必须由 partner 账户创建。
+* API key：已弃用。请改用 Access token。
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Shopify's authentication documentation](https://shopify.dev/docs/apps/auth) for more information about the service.
+更多关于该服务的信息，参见 [Shopify 的身份验证文档](https://shopify.dev/docs/apps/auth)。
 
-## Using access token <a id="using-access-token"></a>
+## 使用 access token <a id="using-access-token"></a>
 
-To configure this credential, you'll need a [Shopify](https://shopify.com/) admin account and:
+配置此凭据需要一个 [Shopify](https://shopify.com/) 管理员账户，以及：
 
-* Your **Shop Subdomain**
-* An **Access Token**: Generated when you create a custom app.
-* An **APP Secret Key**: Generated when you create a custom app.
+* 你的 **Shop Subdomain**
+* 一个 **Access Token**：创建 custom app 时生成。
+* 一个 **APP Secret Key**：创建 custom app 时生成。
 
-To set up the credential, you'll need to create and install a custom app:
+设置此凭据需要创建并安装一个 custom app：
 
-1. Enter your **Shop Subdomain**.
-   * Your subdomain is within the URL: `https://<subdomain>.myshopify.com`. For example, if the full URL is `https://n8n.myshopify.com`, the Shop Subdomain is `n8n`.
-2. In Shopify, go to **Admin > Settings >** [**Apps and sales channels**](https://admin.shopify.com/settings/apps).
-3. Select **Develop apps**.
-4. Select **Create a custom app**.<br>
+1. 输入你的 **Shop Subdomain**。
+   * 子域包含在 URL 中：`https://<subdomain>.myshopify.com`。例如，完整 URL 为 `https://n8n.myshopify.com` 时，Shop Subdomain 就是 `n8n`。
+2. 在 Shopify 中，前往 **Admin > Settings >** [**Apps and sales channels**](https://admin.shopify.com/settings/apps)。
+3. 选择 **Develop apps**。
+4. 选择 **Create a custom app**。<br>
 
-   <div data-gb-custom-block data-tag="hint" data-style="info" class="hint hint-info"><p><strong>Don't see this option?</strong></p><p>If you don't see this option, your store probably doesn't have custom app development enabled. Refer to <a href="#enable-custom-app-development">Enable custom app development</a> for more information.</p></div>
-5. In the modal window, enter the **App name**.
-6. Select an **App developer**. The app developer can be the store owner or any account with the **Develop apps** permission.
-7. Select **Create app**.
-8. Select **Select scopes**. In the **Admin API access scopes** section, select the API scopes you want for your app.
-   * To use all functionality in the [Shopify](/integrations/builtin/app-nodes/n8n-nodes-base-shopify/) node, add the `read_orders`, `write_orders`, `read_products`, and `write_products` scopes.
-   * Refer to [Shopify API Access Scopes](https://shopify.dev/docs/api/usage/access-scopes) for more information on the available scopes.
-9. Select **Save**.
-10. Select **Install app**.
-11. In the modal window, select **Install app**.
-12. Open the app's **API Credentials** section.
-13. Copy the **Admin API Access Token**. Enter this in your n8n credential as the **Access Token**.
-14. Copy the **API Secret Key**. Enter this in your n8n credential as the **APP Secret Key**.
+   <div data-gb-custom-block data-tag="hint" data-style="info" class="hint hint-info"><p><strong>看不到这个选项？</strong></p><p>如果看不到这个选项，你的店铺很可能没有启用 custom app 开发。更多信息参见 <a href="#enable-custom-app-development">启用 custom app 开发</a>。</p></div>
+5. 在弹窗中输入 **App name**。
+6. 选择一个 **App developer**。App developer 可以是店铺所有者，也可以是任何拥有 **Develop apps** 权限的账户。
+7. 选择 **Create app**。
+8. 选择 **Select scopes**。在 **Admin API access scopes** 部分选择你的应用所需的 API scopes。
+   * 要使用 [Shopify](/integrations/builtin/app-nodes/n8n-nodes-base-shopify/) 节点的全部功能，请添加 `read_orders`、`write_orders`、`read_products` 和 `write_products` scopes。
+   * 关于可用 scopes 的更多信息，参见 [Shopify API Access Scopes](https://shopify.dev/docs/api/usage/access-scopes)。
+9. 选择 **Save**。
+10. 选择 **Install app**。
+11. 在弹窗中选择 **Install app**。
+12. 打开该应用的 **API Credentials** 部分。
+13. 复制 **Admin API Access Token**，作为 **Access Token** 填入你的 n8n 凭据。
+14. 复制 **API Secret Key**，作为 **APP Secret Key** 填入你的 n8n 凭据。
 
-Refer to [Creating a custom app](https://help.shopify.com/en/manual/apps/app-types/custom-apps) and [Generate access tokens for custom apps in the Shopify admin](https://shopify.dev/docs/apps/build/authentication-authorization/access-token-types/generate-app-access-tokens-admin) for more information on these steps.
+关于这些步骤的更多信息，参见 [Creating a custom app](https://help.shopify.com/en/manual/apps/app-types/custom-apps)和 [Generate access tokens for custom apps in the Shopify admin](https://shopify.dev/docs/apps/build/authentication-authorization/access-token-types/generate-app-access-tokens-admin)。
 
-## Using OAuth2 <a id="using-oauth2"></a>
+## 使用 OAuth2 <a id="using-oauth2"></a>
 
-To configure this credential, you'll need a [Shopify partner](https://www.shopify.com/partners) account and:
+配置此凭据需要一个 [Shopify partner](https://www.shopify.com/partners) 账户，以及：
 
-* A **Client ID**: Generated when you create a custom app.
-* A **Client Secret**: Generated when you create a custom app.
-* Your **Shop Subdomain**
+* 一个 **Client ID**：创建 custom app 时生成。
+* 一个 **Client Secret**：创建 custom app 时生成。
+* 你的 **Shop Subdomain**
 
-To set up the credential, you'll need to create and install a custom app:
+设置此凭据需要创建并安装一个 custom app：
 
 :::note
-**Custom app development**
+**Custom app 开发**
 
-Shopify provides templates for creating new apps. The instructions below only cover the elements necessary to set up your n8n credential. Refer to Shopify's [Build dev docs](https://shopify.dev/docs/apps/build) for more information on building apps and working with app templates.
+Shopify 为创建新应用提供了模板。下面的说明只涵盖设置 n8n 凭据所需的要素。关于构建应用和使用应用模板的更多信息，参见 Shopify 的 [Build dev docs](https://shopify.dev/docs/apps/build)。
 :::
 
-1. Open your [Shopify Partner dashboard](https://partners.shopify.com/).
-2. Select **Apps** from the left navigation.
-3. Select **Create app**.
-4. In the **Use Shopify Partners** section, enter an **App name**.
-5. Select **Create app**.
-6. When the app details open, copy the **Client ID**. Enter this in your n8n credential.
-7. Copy the **Client Secret**. Enter this in your n8n credential.
-8. In the left menu, select **Configuration**.
-9. In n8n, copy the **OAuth Redirect URL** and paste it into the **Allowed redirection URL(s)** in the **URLs** section.
-10. In the **URLs** section, enter an **App URL** for your app. The host entered here needs to match the host for the **Allowed redirection URL(s)**, like the base URL for your n8n instance.
-11. Select **Save and release**.
-12. Select **Overview** from the left menu. At this point, you can choose to **Test your app** by installing it to one of your stores, or **Choose distribution** to distribute it publicly.
-13. In n8n, enter the **Shop Subdomain** of the store you installed the app to, either as a test or as a distribution.
-    * Your subdomain is within the URL: `https://<subdomain>.myshopify.com`. For example, if the full URL is `https://n8n.myshopify.com`, the Shop Subdomain is `n8n`.
+1. 打开你的 [Shopify Partner 控制台](https://partners.shopify.com/)。
+2. 在左侧导航中选择 **Apps**。
+3. 选择 **Create app**。
+4. 在 **Use Shopify Partners** 部分输入一个 **App name**。
+5. 选择 **Create app**。
+6. 应用详情打开后，复制 **Client ID**，填入你的 n8n 凭据。
+7. 复制 **Client Secret**，填入你的 n8n 凭据。
+8. 在左侧菜单中选择 **Configuration**。
+9. 在 n8n 中复制 **OAuth Redirect URL**，粘贴到 **URLs** 部分的 **Allowed redirection URL(s)** 中。
+10. 在 **URLs** 部分为你的应用输入一个 **App URL**。这里填写的主机必须与 **Allowed redirection URL(s)** 的主机一致，比如你的 n8n 实例的基础 URL。
+11. 选择 **Save and release**。
+12. 在左侧菜单中选择 **Overview**。此时你可以选择把应用安装到你的某个店铺来 **Test your app**，或选择 **Choose distribution** 将其公开发布。
+13. 在 n8n 中输入你安装该应用的店铺的 **Shop Subdomain**（无论是测试安装还是公开发布）。
+    * 子域包含在 URL 中：`https://<subdomain>.myshopify.com`。例如，完整 URL 为 `https://n8n.myshopify.com` 时，Shop Subdomain 就是 `n8n`。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
 :::caution
-**Feature availability**
+**功能可用性**
 
-Shopify no longer generates API keys with passwords. Use the [Access token](#using-access-token) method instead.
+Shopify 不再生成带密码的 API key。请改用 [Access token](#using-access-token) 方式。
 :::
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* An **API Key**
-* A **Password**
-* Your **Shop Subdomain**: Your subdomain is within the URL: `https://<subdomain>.myshopify.com`. For example, if the full URL is `https://n8n.myshopify.com`, the Shop Subdomain is `n8n`.
-* *Optional:* A **Shared Secret**
+* 一个 **API Key**
+* 一个 **Password**
+* 你的 **Shop Subdomain**：子域包含在 URL 中：`https://<subdomain>.myshopify.com`。例如，完整 URL 为 `https://n8n.myshopify.com` 时，Shop Subdomain 就是 `n8n`。
+* *可选：*一个 **Shared Secret**
 
-## Common issues <a id="common-issues"></a>
+## 常见问题 <a id="common-issues"></a>
 
-Here are some common issues setting up the Shopify credential and steps to resolve or troubleshoot them.
+以下是设置 Shopify 凭据时的一些常见问题，以及解决或排查它们的步骤。
 
-### Enable custom app development <a id="enable-custom-app-development"></a>
+### 启用 custom app 开发 <a id="enable-custom-app-development"></a>
 
-If you don't see the option to **Create a custom app**, no one's enabled custom app development for your store.
+如果你看不到 **Create a custom app** 选项，说明还没有人为你的店铺启用 custom app 开发。
 
-To enable custom app development, you must log in either as a store owner or as a user with the **Enable app development** permission:
+要启用 custom app 开发，你必须以店铺所有者或拥有 **Enable app development** 权限的用户身份登录：
 
-1. In Shopify, go to **Admin > Settings >** [**Apps and sales channels**](https://admin.shopify.com/settings/apps).
-2. Select **Develop apps**.
-3. Select **Allow custom app development**.
-4. Read the warning and information provided and select **Allow custom app development**.
+1. 在 Shopify 中，前往 **Admin > Settings >** [**Apps and sales channels**](https://admin.shopify.com/settings/apps)。
+2. 选择 **Develop apps**。
+3. 选择 **Allow custom app development**。
+4. 阅读显示的警告与说明，然后选择 **Allow custom app development**。
 
-### Forbidden credentials error <a id="forbidden-credentials-error"></a>
+### Forbidden 凭据错误 <a id="forbidden-credentials-error"></a>
 
-If you get a **Couldn't connect with these settings / Forbidden - perhaps check your credentials** warning when you test the credentials, this may be due to your app's [access scope](https://shopify.dev/docs/api/usage/access-scopes) dependencies. For example, the `read_orders` scope also requires `read_products` scope. Review the scopes you have assigned and the action you're trying to complete.
-
+如果你在测试凭据时看到 **Couldn't connect with these settings / Forbidden - perhaps check your credentials** 警告，可能是应用的 [access scope](https://shopify.dev/docs/api/usage/access-scopes) 依赖问题。例如，`read_orders` scope 同时还需要 `read_products` scope。请检查你分配的 scopes 以及你要执行的操作。

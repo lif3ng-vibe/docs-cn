@@ -1,52 +1,51 @@
 ---
-title: "Zendesk credentials"
+title: "Zendesk 凭据"
 ---
 
 
-Documentation for Zendesk credentials. Use these credentials to authenticate Zendesk in n8n, a workflow automation platform.
+Zendesk 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Zendesk 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Zendesk](/integrations/builtin/app-nodes/n8n-nodes-base-zendesk/)
 * [Zendesk Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-zendesktrigger/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-* Create a [Zendesk](https://zendesk.com/) account.
-* For API token authentication, enable token access to the API in Admin Center under **Apps and integrations > APIs > Zendesk APIs**.
+* 创建一个 [Zendesk](https://zendesk.com/) 账户。
+* 若使用 API token 身份验证，请在 Admin Center 的 **Apps and integrations > APIs > Zendesk APIs** 下启用 API 的 token 访问。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API token
 * OAuth2
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Zendesk's API documentation](https://developer.zendesk.com/api-reference/) for more information about the service.
+更多关于该服务的信息，参见 [Zendesk 的 API 文档](https://developer.zendesk.com/api-reference/)。
 
-## Using API token <a id="using-api-token"></a>
+## 使用 API token <a id="using-api-token"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* Your **Subdomain**: Your Zendesk subdomain is the portion of the URL between `https://` and `.zendesk.com`. For example, if the Zendesk URL is `https://n8n-example.zendesk.com/agent/dashboard`, the subdomain is `n8n-example`.
-* An **Email** address: Enter the email address you use to log in to Zendesk.
-* An **API Token**: Generate an API token in **Apps and integrations > APIs > Zendesk API**. Refer to [API token](https://developer.zendesk.com/api-reference/introduction/security-and-auth/#api-token) for more information.
+* 你的 **Subdomain**（子域名）：你的 Zendesk 子域名是 URL 中 `https://` 和 `.zendesk.com` 之间的部分。例如，如果 Zendesk URL 是 `https://n8n-example.zendesk.com/agent/dashboard`，那么子域名就是 `n8n-example`。
+* **Email**（邮箱地址）：填入你登录 Zendesk 用的邮箱地址。
+* **API Token**：在 **Apps and integrations > APIs > Zendesk API** 中生成 API token。更多信息参见 [API token](https://developer.zendesk.com/api-reference/introduction/security-and-auth/#api-token)。
 
-## Using OAuth2 <a id="using-oauth2"></a>
+## 使用 OAuth2 <a id="using-oauth2"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* A **Client ID**: Generated when you create a new OAuth client.
-* A **Client Secret**: Generated when you create a new OAuth client.
-* Your **Subdomain**: Your Zendesk subdomain is the portion of the URL between `https://` and `.zendesk.com`. For example, if the Zendesk URL is `https://n8n-example.zendesk.com/agent/dashboard`, the subdomain is `n8n-example`.
+* **Client ID**：创建新的 OAuth client 时生成。
+* **Client Secret**：创建新的 OAuth client 时生成。
+* 你的 **Subdomain**（子域名）：你的 Zendesk 子域名是 URL 中 `https://` 和 `.zendesk.com` 之间的部分。例如，如果 Zendesk URL 是 `https://n8n-example.zendesk.com/agent/dashboard`，那么子域名就是 `n8n-example`。
 
-To create a new OAuth client, go to **Apps and integrations > APIs > Zendesk API > OAuth Clients**.
+创建新的 OAuth client 时，前往 **Apps and integrations > APIs > Zendesk API > OAuth Clients**。
 
-Use these settings:
+使用以下设置：
 
-* Copy the **OAuth Redirect URL** from n8n and enter it as a **Redirect URL** in the OAuth client.
-* Copy the **Unique identifier** for the Zendesk client and enter this as your n8n **Client ID**.
-* Copy the **Secret** from Zendesk and enter this as your n8n **Client Secret**
+* 从 n8n 复制 **OAuth Redirect URL**，填入 OAuth client 的 **Redirect URL**。
+* 复制 Zendesk client 的 **Unique identifier**，作为 n8n 的 **Client ID** 填入。
+* 从 Zendesk 复制 **Secret**，作为 n8n 的 **Client Secret** 填入。
 
-Refer to [Registering your application with Zendesk](https://support.zendesk.com/hc/en-us/articles/4408845965210-Using-OAuth-authentication-with-your-application#topic_s21_lfs_qk) for more information.
-
+更多信息参见 [Registering your application with Zendesk](https://support.zendesk.com/hc/en-us/articles/4408845965210-Using-OAuth-authentication-with-your-application#topic_s21_lfs_qk)。

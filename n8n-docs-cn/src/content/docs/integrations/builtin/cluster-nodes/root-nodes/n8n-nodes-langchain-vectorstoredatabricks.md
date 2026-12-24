@@ -36,7 +36,7 @@ title: "Databricks Vector Store"
   * 对 Embeddings Databricks 节点所用嵌入模型服务所在的 catalog 和 schema 拥有 **USE CATALOG** 和 **USE SCHEMA**，并对服务拥有 **EXECUTE**。Databricks 默认向所有用户授予 `system.ai` 服务的 **EXECUTE** 权限。
   * 如果使用 **Metadata Filter**，还需要对承载索引的 Vector Search 端点拥有读权限。节点每次执行会读取一次端点类型，检查过滤器是否适用。工作区用户默认拥有该权限。
 
-服务主体必须是拥有 **Workspace access** 权限的工作区成员。只存在于账户级别的服务主体会在工作区令牌端点处报错 `invalid_client`，看起来像是 client secret 错误。完整权限清单参见 [Required Databricks privileges](/integrations/builtin/credentials/databricks/#required-databricks-privileges)。
+服务主体必须是拥有 **Workspace access** 权限的工作区成员。只存在于账户级别的服务主体会在工作区令牌端点处报错 `invalid_client`，看起来像是 client secret 错误。完整权限清单参见 [Required Databricks privileges](/integrations/builtin/credentials/databricks/#所需的-databricks-权限-)。
 
 ## 索引类型与嵌入 <a id="index-types-and-embeddings"></a>
 
@@ -186,7 +186,7 @@ Databricks 索引的两个属性决定了节点能对它做什么：行如何进
 * **Metadata Filter 仅限 Standard 端点**：Storage Optimized 端点接受的是节点尚不支持的 SQL 过滤字符串。在这类端点上带过滤的查询会在运行前失败。
 * **混合搜索每次查询最多返回 200 条结果**。
 * **严格的过滤器可能返回少于 Limit 的行**，因为 Databricks 在取最近候选之后才过滤。
-* **按 token 计费的速率限制**：一次嵌入大批文档可能触发嵌入模型服务的工作区速率限制。如何规避参见 Embeddings Databricks 页面的 [Rate limits](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-embeddingsdatabricks/#rate-limits)。
+* **按 token 计费的速率限制**：一次嵌入大批文档可能触发嵌入模型服务的工作区速率限制。如何规避参见 Embeddings Databricks 页面的 [Rate limits](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-embeddingsdatabricks/#速率限制-)。
 
 ### No score threshold <a id="no-score-threshold"></a>
 
@@ -203,7 +203,7 @@ Databricks 索引的两个属性决定了节点能对它做什么：行如何进
 5. 在 **Memory** 连接点上点击 **+**，添加一个 [Simple Memory](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-memorybufferwindow/) 节点，让后续提问保留上下文。
 6. 在 **Tool** 连接点上点击 **+**，添加一个 **Databricks Vector Store** 节点。把节点命名为 `handbook`。将 **Operation Mode** 设为 **Retrieve Documents (As Tool for AI Agent)**，在 **Index** 中选择 `main.docs.handbook_index`，把 **Content Column** 留空以便节点使用嵌入源列，并把 **Description** 设为 `Company handbook. Use it for any question about internal policies and processes.` **Limit** 保持 `4`。
 7. 在向量存储的 **Embedding** 连接点上点击 **+**，添加一个使用相同凭据和嵌入模型服务（例如 `system.ai.gte-large-en`）的 [Embeddings Databricks](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-embeddingsdatabricks/) 节点。该索引是托管的，因此 Databricks 会嵌入查询、这个节点不会被调用，但节点仍需要这条连接。
-8. 可选：在智能体节点中选择 Databricks 凭据并开启 **Export Traces to MLflow**，以便在 [MLflow Tracing](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-databricksaiagent/#what-the-node-exports) 中查看每次运行，包括手册搜索。
+8. 可选：在智能体节点中选择 Databricks 凭据并开启 **Export Traces to MLflow**，以便在 [MLflow Tracing](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-databricksaiagent/#节点导出的内容-) 中查看每次运行，包括手册搜索。
 9. 打开聊天，提一个手册能回答的问题。执行结果会显示一次对 `handbook` 工具的调用，带智能体的搜索查询和它返回的文档。
 
 要改用自管索引，请在向量存储节点上设置 **Content Column**，并在 Embeddings Databricks 节点中选择生成索引向量的那个模型。要把智能体限制在索引的一部分上，可以在向量存储节点的选项中添加一个 **Metadata Filter**，例如 `{"source": "handbook"}`。
@@ -261,7 +261,7 @@ Databricks 索引的两个属性决定了节点能对它做什么：行如何进
 
 ### 插入时达到速率限制
 
-嵌入模型服务拒绝了某个批次，报错 `REQUEST_LIMIT_EXCEEDED`。触发限制的那个分块没有被写入，但此前写入的分块仍留在索引中，所以重试前请先检查索引。参见 Embeddings Databricks 页面的 [Rate limits](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-embeddingsdatabricks/#rate-limits)。
+嵌入模型服务拒绝了某个批次，报错 `REQUEST_LIMIT_EXCEEDED`。触发限制的那个分块没有被写入，但此前写入的分块仍留在索引中，所以重试前请先检查索引。参见 Embeddings Databricks 页面的 [Rate limits](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-embeddingsdatabricks/#速率限制-)。
 
 ### The Metadata Filter works on STANDARD endpoints only
 

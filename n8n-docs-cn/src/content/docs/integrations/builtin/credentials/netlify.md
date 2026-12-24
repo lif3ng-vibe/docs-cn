@@ -1,30 +1,29 @@
 ---
-title: "Netlify credentials"
+title: "Netlify 凭据"
 ---
 
 
-Documentation for Netlify credentials. Use these credentials to authenticate Netlify in n8n, a workflow automation platform.
+Netlify 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Netlify 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Netlify](/integrations/builtin/app-nodes/n8n-nodes-base-netlify/)
 * [Netlify Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-netlifytrigger/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Netlify](https://netlify.com/) account.
+创建一个 [Netlify](https://netlify.com/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API access token
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Netlify's API documentation](https://docs.netlify.com/api/get-started/) for more information about the service.
+更多关于该服务的信息，参见 [Netlify 的 API 文档](https://docs.netlify.com/api/get-started/)。
 
-## Using API access token <a id="using-api-access-token"></a>
+## 使用 API access token <a id="using-api-access-token"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* An **Access Token**: Generate an Access Token in **Applications > Personal Access Tokens**. Refer to [Netlify API Authentication](https://docs.netlify.com/api/get-started/#authentication) for more detailed instructions.
-
+* 一个 **Access Token**：在 **Applications > Personal Access Tokens** 中生成 Access Token。更详细的操作说明参见 [Netlify API Authentication](https://docs.netlify.com/api/get-started/#authentication)。

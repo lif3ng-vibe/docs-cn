@@ -16,7 +16,7 @@ title: "Microsoft SharePoint Trigger"
 
 该节点支持 [Microsoft OAuth2 凭据](/integrations/builtin/credentials/microsoft/)和 [Microsoft Entra Service Principal 凭据](/integrations/builtin/credentials/microsoftentraserviceprincipal/)，不支持 Microsoft SharePoint 凭据。
 
-对于 OAuth2 凭据，在 **Scope** 字段中输入 `openid offline_access Sites.Read.All`。对于 Service Principal 凭据，请为应用注册授予 `Sites.Read.All` [应用程序权限](/integrations/builtin/credentials/microsoftentraserviceprincipal/#required-application-permissions-by-node)。如果你的组织按站点逐一授权，请改用 `Sites.Selected`，并且需要管理员[授予应用访问每个站点的权限](/integrations/builtin/credentials/microsoftentraserviceprincipal/#grant-access-per-site)。
+对于 OAuth2 凭据，在 **Scope** 字段中输入 `openid offline_access Sites.Read.All`。对于 Service Principal 凭据，请为应用注册授予 `Sites.Read.All` [应用程序权限](/integrations/builtin/credentials/microsoftentraserviceprincipal/#各节点所需的应用程序权限-)。如果你的组织按站点逐一授权，请改用 `Sites.Selected`，并且需要管理员[授予应用访问每个站点的权限](/integrations/builtin/credentials/microsoftentraserviceprincipal/#逐站点授予访问权-)。
 
 即使没有用户登录，触发器也会持续检查，因此在生产环境中请使用 Service Principal 凭据。当用户的会话被撤销时，用户凭据就会失效。
 :::

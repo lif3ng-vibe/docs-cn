@@ -90,11 +90,11 @@ Microsoft Graph 对一个账户的所有聊天中的消息允许 10 个订阅。
 
 在节点中列出团队需要 `Team.ReadBasic.All`，列出频道需要 `Channel.ReadBasic.All`。`ChannelMessage.Read.All` 和 `TeamMember.Read.All` 需要 Microsoft Entra 管理员的管理员同意。`Team`、`Channel` 和 `Chat` 权限则不需要。
 
-从 n8n 2.45.0 起，**Teams OAuth2** 凭据默认覆盖所有事件：`TeamMember.Read.All` 是其 [Microsoft Teams 默认作用域](/integrations/builtin/credentials/microsoft/#default-scopes-for-microsoft-teams)之一。
+从 n8n 2.45.0 起，**Teams OAuth2** 凭据默认覆盖所有事件：`TeamMember.Read.All` 是其 [Microsoft Teams 默认作用域](/integrations/builtin/credentials/microsoft/#microsoft-teams-的默认作用域-)之一。
 
 该凭据默认的 `User.Read.All` 和 `Group.ReadWrite.All` 作用域是更高特权的替代选项，同样覆盖团队列表、频道列表和 **New Channel** 订阅。凭据无需为它们额外申请授权。`User.Read.All` 和 `Group.ReadWrite.All` 需要管理员同意。
 
-在 n8n 2.45.0 之前连接的凭据，重新连接时会请求 `TeamMember.Read.All`。在重新连接之前，必须有 Microsoft Entra 管理员对该作用域表示同意，否则登录会失败。管理员如何在 n8n Cloud 上批准，参见 Microsoft 凭据文档中的[新作用域需要重新批准](/integrations/builtin/credentials/microsoft/#new-scopes-need-a-new-approval)。如果凭据使用 **Custom Scopes**，请把该作用域加入 **Enabled Scopes**（如果还没有），然后重新连接。在 n8n 2.45.0 之前，请在凭据中开启 **Custom Scopes**（从 n8n 2.6.0 起可用），把该作用域加入 **Enabled Scopes**，然后重新连接。
+在 n8n 2.45.0 之前连接的凭据，重新连接时会请求 `TeamMember.Read.All`。在重新连接之前，必须有 Microsoft Entra 管理员对该作用域表示同意，否则登录会失败。管理员如何在 n8n Cloud 上批准，参见 Microsoft 凭据文档中的[新作用域需要重新批准](/integrations/builtin/credentials/microsoft/#新作用域需要重新批准-)。如果凭据使用 **Custom Scopes**，请把该作用域加入 **Enabled Scopes**（如果还没有），然后重新连接。在 n8n 2.45.0 之前，请在凭据中开启 **Custom Scopes**（从 n8n 2.6.0 起可用），把该作用域加入 **Enabled Scopes**，然后重新连接。
 
 使用 **Microsoft OAuth2 (Graph)** 凭据时，请在凭据的 **Scope** 字段中输入作用域。请包含 `openid offline_access`，这样凭据才能刷新令牌。例如，要用最小特权作用域覆盖所有事件：
 
@@ -102,7 +102,7 @@ Microsoft Graph 对一个账户的所有聊天中的消息允许 10 个订阅。
 openid offline_access Team.ReadBasic.All Channel.ReadBasic.All Chat.Read ChannelMessage.Read.All TeamMember.Read.All
 ```
 
-**Service Principal (App-Only)** 凭据改用应用程序权限。每个事件需要的权限参见 Microsoft Entra Service Principal 凭据文档中的[按节点列出的所需应用程序权限](/integrations/builtin/credentials/microsoftentraserviceprincipal/#required-application-permissions-by-node)。聊天事件不能与该凭据一起使用。
+**Service Principal (App-Only)** 凭据改用应用程序权限。每个事件需要的权限参见 Microsoft Entra Service Principal 凭据文档中的[按节点列出的所需应用程序权限](/integrations/builtin/credentials/microsoftentraserviceprincipal/#各节点所需的应用程序权限-)。聊天事件不能与该凭据一起使用。
 
 ## 过滤器
 

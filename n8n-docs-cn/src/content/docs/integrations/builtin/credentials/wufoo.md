@@ -1,30 +1,29 @@
 ---
-title: "Wufoo credentials"
+title: "Wufoo 凭据"
 ---
 
 
-Documentation for Wufoo credentials. Use these credentials to authenticate Wufoo in n8n, a workflow automation platform.
+Wufoo 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Wufoo 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Wufoo Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-wufootrigger/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Wufoo](https://wufoo.com) account.
+创建一个 [Wufoo](https://wufoo.com) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Wufoo's API documentation](https://wufoo.github.io/docs/) for more information about the service.
+更多关于该服务的信息，参见 [Wufoo 的 API 文档](https://wufoo.github.io/docs/)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* An **API Key**: Get your API key from the [Wufoo Form Manager](https://app.wufoo.com/#/form-manager). To the right of a form, select **More > API Information**. Refer to [Using API Information and Webhooks](https://help.surveymonkey.com/en/wufoo/integrations/wufoo-api/) for more information.
-* A **Subdomain**: Your subdomain is the part of your Wufoo URL that comes after `https://` and before `wufoo.com`. So if the full domain is `https://n8n.wufoo.com`, the subdomain is `n8n`. Admins can view the subdomain in the [**Account Manager**](https://help.surveymonkey.com/en/wufoo/account/account-manager/). Refer to [Your Subdomain](https://help.surveymonkey.com/en/wufoo/account/your-subdomain/) for more information.
-
+* **API Key**：在 [Wufoo Form Manager](https://app.wufoo.com/#/form-manager) 中获取你的 API key。在某个表单右侧选择 **More > API Information**。更多信息参见 [Using API Information and Webhooks](https://help.surveymonkey.com/en/wufoo/integrations/wufoo-api/)。
+* **Subdomain**（子域名）：你的子域名是 Wufoo URL 中 `https://` 之后、`wufoo.com` 之前的部分。因此如果完整域名是 `https://n8n.wufoo.com`，子域名就是 `n8n`。管理员可以在 [**Account Manager**](https://help.surveymonkey.com/en/wufoo/account/account-manager/) 中查看子域名。更多信息参见 [Your Subdomain](https://help.surveymonkey.com/en/wufoo/account/your-subdomain/)。

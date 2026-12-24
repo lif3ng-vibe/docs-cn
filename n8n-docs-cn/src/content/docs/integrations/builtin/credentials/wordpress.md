@@ -1,108 +1,107 @@
 ---
-title: "WordPress credentials"
+title: "WordPress 凭据"
 ---
 
 
-Documentation for WordPress credentials. Use these credentials to authenticate WordPress in n8n, a workflow automation platform.
+WordPress 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 WordPress 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [WordPress](/integrations/builtin/app-nodes/n8n-nodes-base-wordpress/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-* **Basic auth**: Create a [WordPress](https://wordpress.com/) account or deploy WordPress on a server.
-* **OAuth2**: Create a [WordPress.com](https://wordpress.com/) account with access to the [developer portal](https://developer.wordpress.com/apps/).
+* **Basic auth**：创建一个 [WordPress](https://wordpress.com/) 账户，或在服务器上部署 WordPress。
+* **OAuth2**：创建一个能访问 [developer portal](https://developer.wordpress.com/apps/) 的 [WordPress.com](https://wordpress.com/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * Basic auth
 * OAuth2
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [WordPress's API documentation](https://developer.wordpress.com/docs/api/) for more information about the service.
+更多关于该服务的信息，参见 [WordPress 的 API 文档](https://developer.wordpress.com/docs/api/)。
 
-## Using basic auth <a id="using-basic-auth"></a>
+## 使用 basic auth <a id="using-basic-auth"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* Your WordPress **Username**
-* A WordPress application **Password**
-* Your **WordPress URL**
-* Decide whether to **Ignore SSL Issues**
+* 你的 WordPress **Username**（用户名）
+* 一个 WordPress 应用 **Password**（密码）
+* 你的 **WordPress URL**
+* 决定是否**忽略 SSL 问题**
 
-Using this credential involves three steps:
+使用这套凭据共分三步：
 
-1. [Enable two-step authentication](#enable-two-step-authentication).
-2. [Create an application password](#create-an-application-password).
-3. [Set up the credential](#set-up-the-credential).
+1. [启用两步验证](#enable-two-step-authentication)。
+2. [创建应用密码](#create-an-application-password)。
+3. [设置凭据](#set-up-the-credential)。
 
-Refer to the detailed instructions below for each step.
+每一步的详细说明见下文。
 
-### Enable two-step authentication <a id="enable-two-step-authentication"></a>
+### 启用两步验证 <a id="enable-two-step-authentication"></a>
 
-To generate an application password, you must first enable Two-Step Authentication in WordPress. If you've already done this, [skip to the next section](#create-an-application-password).
+要生成应用密码，必须先在 WordPress 中启用两步验证（Two-Step Authentication）。如果你已经启用，可[跳到下一节](#create-an-application-password)。
 
-1. Open your WordPress [profile](https://wordpress.com/me).
-2. Select **Security** from the left menu.
-3. Select **Two-Step Authentication**. The **Two-Step Authentication** page opens.
-4. If Two-Step Authentication isn't enabled, you must enable it.
-5. Choose whether to enable it using an authenticator app or SMS codes and follow the on-screen instructions.
+1. 打开你的 WordPress [profile](https://wordpress.com/me)。
+2. 在左侧菜单中选择 **Security**。
+3. 选择 **Two-Step Authentication**，会打开 **Two-Step Authentication** 页面。
+4. 如果两步验证尚未启用，你必须先启用它。
+5. 选择用身份验证器应用还是短信验证码来启用，然后按屏幕说明操作。
 
-Refer to WordPress's [Enable Two-Step Authentication](https://wordpress.com/support/security/two-step-authentication/) for detailed instructions.
+详细步骤参见 WordPress 的 [Enable Two-Step Authentication](https://wordpress.com/support/security/two-step-authentication/)。
 
-### Create an application password <a id="create-an-application-password"></a>
+### 创建应用密码 <a id="create-an-application-password"></a>
 
-With Two-Step Authentication enabled, you can now generate an application password:
+启用两步验证后，就可以生成应用密码了：
 
-1. From the WordPress **Security >** [**Two-Step Authentication**](https://wordpress.com/me/security/two-step) page, select **+ Add new application password** in the **Application passwords** section.
-2. Enter an **Application name**, like `n8n integration`.
-3. Select **Generate Password**.
-4. Copy the password it generates. You'll use this in your n8n credential.
+1. 在 WordPress 的 **Security >** [**Two-Step Authentication**](https://wordpress.com/me/security/two-step) 页面，在 **Application passwords** 区域选择 **+ Add new application password**。
+2. 输入 **Application name**，例如 `n8n integration`。
+3. 选择 **Generate Password**。
+4. 复制生成的密码，稍后在 n8n 凭据中使用。
 
-### Set up the credential <a id="set-up-the-credential"></a>
+### 设置凭据 <a id="set-up-the-credential"></a>
 
-1. Enter your WordPress **Username** in your n8n credential.
-2. Enter the application password you copied above as the **Password** in your n8n credential.
-3. Enter the URL of your WordPress site as the **WordPress URL**.
-4. Optional: Use **Ignore SSL Issues** to choose whether you want the n8n credential to connect even if SSL certificate validation fails (turned on) or whether to respect SSL certificate validation (turned off).
+1. 在 n8n 凭据中填入你的 WordPress **Username**。
+2. 把上面复制的应用密码作为 **Password** 填入 n8n 凭据。
+3. 把你的 WordPress 站点 URL 填入 **WordPress URL**。
+4. 可选：用 **Ignore SSL Issues** 选择 n8n 凭据在 SSL 证书校验失败时是否仍继续连接（开启）或遵循 SSL 证书校验（关闭）。
 
-## Using OAuth2 <a id="using-oauth2"></a>
+## 使用 OAuth2 <a id="using-oauth2"></a>
 
 :::note
-**WordPress.com only**
+**仅限 WordPress.com**
 
-OAuth2 authentication works with WordPress.com-hosted sites only. For self-hosted WordPress, use basic auth instead.
+OAuth2 身份验证只适用于 WordPress.com 托管的站点。自托管的 WordPress 请改用 basic auth。
 :::
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* A **Client ID**: Generated when you create a WordPress.com developer application.
-* A **Client Secret**: Generated when you create a WordPress.com developer application.
-* Your **WordPress.com Site**: Your `.wordpress.com` subdomain or custom domain (for example, `myblog.wordpress.com` or `myblog.com`).
+* **Client ID**：创建 WordPress.com 开发者应用时生成。
+* **Client Secret**：创建 WordPress.com 开发者应用时生成。
+* 你的 **WordPress.com Site**：你的 `.wordpress.com` 子域名或自定义域名（例如 `myblog.wordpress.com` 或 `myblog.com`）。
 
-Creating this credential involves two steps:
+创建这套凭据分两步：
 
-1. [Create a developer application](#create-a-developer-application).
-2. [Set up the OAuth2 credential](#set-up-the-oauth2-credential).
+1. [创建开发者应用](#create-a-developer-application)。
+2. [设置 OAuth2 凭据](#set-up-the-oauth2-credential)。
 
-### Create a developer application <a id="create-a-developer-application"></a>
+### 创建开发者应用 <a id="create-a-developer-application"></a>
 
-1. Go to your WordPress.com [developer applications](https://developer.wordpress.com/apps/) page.
-2. Select **Create New Application**.
-3. Enter a **Name** for your application, for example `n8n integration`.
-4. Copy the **OAuth Redirect URL** from the **OAuth2 (WordPress.com)** credential screen in n8n. Paste it into the **Redirect URLs** field in WordPress.
-5. Fill out the **Description**, **Website URL**, and other fields as appropriate for your application.
-6. Select **Create** to save the application.
-7. Return to your WordPress.com [developer applications](https://developer.wordpress.com/apps/) page, and click the integration you just created.
-8. Copy the **Client ID** and **Client Secret**.
+1. 前往你的 WordPress.com [developer applications](https://developer.wordpress.com/apps/) 页面。
+2. 选择 **Create New Application**。
+3. 为你的应用输入 **Name**，例如 `n8n integration`。
+4. 从 n8n 的 **OAuth2 (WordPress.com)** 凭据界面复制 **OAuth Redirect URL**，粘贴到 WordPress 的 **Redirect URLs** 字段。
+5. 按你的应用情况填写 **Description**、**Website URL** 和其他字段。
+6. 选择 **Create** 保存应用。
+7. 回到你的 WordPress.com [developer applications](https://developer.wordpress.com/apps/) 页面，点击刚创建的集成。
+8. 复制 **Client ID** 和 **Client Secret**。
 
-### Set up the OAuth2 credential <a id="set-up-the-oauth2-credential"></a>
+### 设置 OAuth2 凭据 <a id="set-up-the-oauth2-credential"></a>
 
-1. In the n8n **OAuth2 (WordPress.com)** credential screen, paste the **Client ID** and **Client Secret** from the previous step.
-2. Enter your WordPress.com site identifier in the **WordPress.com Site** field, for example, `myblog.wordpress.com`.
-3. Click **Connect to WordPress**.
+1. 在 n8n 的 **OAuth2 (WordPress.com)** 凭据界面中，粘贴上一步的 **Client ID** 和 **Client Secret**。
+2. 在 **WordPress.com Site** 字段中填入你的 WordPress.com 站点标识，例如 `myblog.wordpress.com`。
+3. 点击 **Connect to WordPress**。
 
-Refer to WordPress's [OAuth2 authentication documentation](https://developer.wordpress.com/docs/oauth2/) for more information.
-
+更多信息参见 WordPress 的 [OAuth2 身份验证文档](https://developer.wordpress.com/docs/oauth2/)。

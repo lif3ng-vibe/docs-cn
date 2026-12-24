@@ -1,54 +1,53 @@
 ---
-title: "PagerDuty credentials"
+title: "PagerDuty 凭据"
 ---
 
 
-Documentation for PagerDuty credentials. Use these credentials to authenticate PagerDuty in n8n, a workflow automation platform.
+PagerDuty 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 PagerDuty 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [PagerDuty](/integrations/builtin/app-nodes/n8n-nodes-base-pagerduty/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [PagerDuty](https://pagerduty.com/) account.
+创建一个 [PagerDuty](https://pagerduty.com/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API token
 * OAuth2
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [PagerDuty's API documentation](https://developer.pagerduty.com/docs/531092d4c6658-rest-api-v2-overview) for more information about the service.
+更多关于该服务的信息，参见 [PagerDuty 的 API 文档](https://developer.pagerduty.com/docs/531092d4c6658-rest-api-v2-overview)。
 
-## Using API token <a id="using-api-token"></a>
+## 使用 API token <a id="using-api-token"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* A general access **API Token**: To generate an API token, go to **Integrations > Developer Tools > API Access Keys > Create New API Key**. Refer to [Generate a General Access REST API key](https://support.pagerduty.com/docs/api-access-keys#generate-a-general-access-rest-api-key) for more information.
+* 一个通用访问 **API Token**：前往 **Integrations > Developer Tools > API Access Keys > Create New API Key** 生成 API token。更多信息参见 [Generate a General Access REST API key](https://support.pagerduty.com/docs/api-access-keys#generate-a-general-access-rest-api-key)。
 
-## Using OAuth2 <a id="using-oauth2"></a>
+## 使用 OAuth2 <a id="using-oauth2"></a>
 
 :::note
-**Note for n8n Cloud users**
+**n8n Cloud 用户须知**
 
-n8n Cloud users don't need to provide connection details. Select **Connect my account** to connect through your browser.
+n8n Cloud 用户无需提供连接详细信息。选择 **Connect my account**，即可通过浏览器完成连接。
 :::
 
-If you need to configure OAuth2 from scratch, [register a new Pagerduty app](https://developer.pagerduty.com/docs/dd91fbd09a1a1-register-an-app).
+如果需要从零开始配置 OAuth2，请[注册一个新的 PagerDuty 应用](https://developer.pagerduty.com/docs/dd91fbd09a1a1-register-an-app)。
 
-Use these settings for registering your app:
+注册应用时使用以下设置：
 
-* In the **Category** dropdown list, select **Infrastructure Automation**.
-* In the **Functionality** section, select **OAuth 2.0**.
+* 在 **Category** 下拉列表中，选择 **Infrastructure Automation**。
+* 在 **Functionality** 部分，选择 **OAuth 2.0**。
 
-Once you **Save** your app, open the app details and [edit your app configuration](https://developer.pagerduty.com/docs/dd91fbd09a1a1-register-an-app#editing-your-app-configuration) to use these settings:
+**Save** 应用后，打开应用详情并[编辑应用配置](https://developer.pagerduty.com/docs/dd91fbd09a1a1-register-an-app#editing-your-app-configuration)，使用以下设置：
 
-* Within the **OAuth 2.0** section, select **Add**.
-* Copy the **OAuth Callback URL** from n8n and paste it into the **Redirect URL** field.
-* Copy the **Client ID** and **Client Secret** from PagerDuty and add these to your n8n credentials.
-* Select **Read/Write** from the **Set Permission Scopes** dropdown list.
+* 在 **OAuth 2.0** 部分，选择 **Add**。
+* 复制 n8n 的 **OAuth Callback URL**，粘贴到 **Redirect URL** 字段中。
+* 从 PagerDuty 复制 **Client ID** 和 **Client Secret**，添加到你的 n8n 凭据中。
+* 从 **Set Permission Scopes** 下拉列表中选择 **Read/Write**。
 
-Refer to the instructions in [App functionality](https://developer.pagerduty.com/docs/b25fd1b8acb1b-app-functionality) for more information on available functionality. Refer to the PagerDuty [OAuth Functionality documentation](https://developer.pagerduty.com/docs/f59fdbd94ceab-o-auth-functionality) for more information on the OAuth flow.
-
+可用功能的更多信息参见 [App functionality](https://developer.pagerduty.com/docs/b25fd1b8acb1b-app-functionality) 中的说明。OAuth 流程的更多信息参见 PagerDuty 的 [OAuth Functionality 文档](https://developer.pagerduty.com/docs/f59fdbd94ceab-o-auth-functionality)。

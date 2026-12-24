@@ -1,77 +1,76 @@
 ---
-title: "Odoo credentials"
+title: "Odoo 凭据"
 ---
 
 
-Documentation for Odoo credentials. Use these credentials to authenticate Odoo in n8n, a workflow automation platform.
+Odoo 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Odoo 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Odoo](/integrations/builtin/app-nodes/n8n-nodes-base-odoo/)
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
-* API key (Recommended)
+* API key（推荐）
 * Password
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Odoo's External API documentation](https://www.odoo.com/documentation/17.0/developer/reference/external_api.html) for more information about the service.
+更多关于该服务的信息，参见 [Odoo 的 External API 文档](https://www.odoo.com/documentation/17.0/developer/reference/external_api.html)。
 
-Refer to the Odoo [Getting Started tutorial](https://www.odoo.com/slides/getting-started-15) if you're new to Odoo.
+如果你刚接触 Odoo，可以看看 Odoo 的 [Getting Started 教程](https://www.odoo.com/slides/getting-started-15)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need a user account on an [Odoo](https://www.odoo.com/) database and:
+要配置此凭据，你需要一个 [Odoo](https://www.odoo.com/) 数据库上的用户账户，以及：
 
-* Your **Site URL**
-* Your **Username**
-* An **API key**
-* Your **Database name**
+* 你的 **Site URL**
+* 你的 **Username**
+* 一个 **API key**
+* 你的 **Database name**
 
-To set up the credential with an API key:
+使用 API key 设置凭据：
 
-1. Enter your Odoo server or site URL as the **Site URL**.
-2. Enter your **Username** as it's displayed on your **Change password** screen in Odoo.
-3. To use an API key, go to **Your Profile > Preferences > Account Security > Developer API Keys**.
-   * If you don't have this option, you may need to upgrade your Odoo plan. Refer to [Required plan type](#required-plan-type) for more information.
-4. Select **New API Key**.
-5. Enter a **Description** for the key, like `n8n integration`.
-6. Select **Generate Key**.
-7. Copy the key and enter it as the **Password or API key** in your n8n credential.
-8. Enter your Odoo **Database name**, also known as the instance name.
+1. 在 **Site URL** 中输入你的 Odoo 服务器或站点 URL。
+2. **Username** 按你在 Odoo 的 **Change password** 界面上看到的填写。
+3. 要使用 API key，前往 **Your Profile > Preferences > Account Security > Developer API Keys**。
+   * 如果没有这个选项，你可能需要升级 Odoo 套餐。更多信息参见[所需的套餐类型](#required-plan-type)。
+4. 选择 **New API Key**。
+5. 为 key 输入一个 **Description**，例如 `n8n integration`。
+6. 选择 **Generate Key**。
+7. 复制 key，填入 n8n 凭据的 **Password or API key**。
+8. 输入你的 Odoo **Database name**，也叫实例名。
 
-Refer to [Odoo API Keys](https://www.odoo.com/documentation/15.0/developer/reference/external_api.html?#api-keys) for more information.
+更多信息参见 [Odoo API Keys](https://www.odoo.com/documentation/15.0/developer/reference/external_api.html?#api-keys)。
 
-## Using password <a id="using-password"></a>
+## 使用密码 <a id="using-password"></a>
 
-To configure this credential, you'll need a user account on an [Odoo](https://www.odoo.com/) database and:
+要配置此凭据，你需要一个 [Odoo](https://www.odoo.com/) 数据库上的用户账户，以及：
 
-* Your **Site URL**
-* Your **Username**
-* Your **Password**
-* Your **Database name**
+* 你的 **Site URL**
+* 你的 **Username**
+* 你的 **Password**
+* 你的 **Database name**
 
-To set up the credential with a password:
+使用密码设置凭据：
 
-1. Enter your Odoo server or site URL as the **Site URL**.
-2. Enter your **Username** as it's displayed on your **Change password** screen in Odoo.
-3. To use a password, enter your user password in the **Password or API key** field.
-4. Enter your Odoo **Database name**, also known as the instance name.
-
-:::note
-**Password compatibility**
-
-If you try a password credential and it doesn't work for a specific node function, try switching to an API key. Odoo requires an API key for certain modules or based on certain settings.
-:::
-
-## Required plan type <a id="required-plan-type"></a>
+1. 在 **Site URL** 中输入你的 Odoo 服务器或站点 URL。
+2. **Username** 按你在 Odoo 的 **Change password** 界面上看到的填写。
+3. 使用密码时，在 **Password or API key** 字段中输入你的用户密码。
+4. 输入你的 Odoo **Database name**，也叫实例名。
 
 :::note
-**Required plan type**
+**密码兼容性**
 
-Access to the external API is only available on a **Custom** Odoo plan. (The One App Free or Standard plans won't give you access.)
-
-Refer to [Odoo Pricing Plans](https://www.odoo.com/pricing-plan) for more information.
+如果密码凭据对某个节点功能不起作用，试着换成 API key。某些模块或某些设置下，Odoo 要求使用 API key。
 :::
 
+## 所需的套餐类型 <a id="required-plan-type"></a>
+
+:::note
+**所需的套餐类型**
+
+外部 API 仅在 **Custom** Odoo 套餐中可用（One App Free 或 Standard 套餐无法访问）。
+
+更多信息参见 [Odoo Pricing Plans](https://www.odoo.com/pricing-plan)。
+:::

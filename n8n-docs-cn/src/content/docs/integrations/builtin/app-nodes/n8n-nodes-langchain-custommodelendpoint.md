@@ -267,7 +267,7 @@ Value: {{ $json.department }}
 
 这些端点遵循的请求与响应格式参见 OpenAI API 参考：默认格式见 [Chat Completions](https://platform.openai.com/docs/api-reference/chat)，把 **API Format** 设为 **Responses** 时见 [Responses](https://platform.openai.com/docs/api-reference/responses)。
 
-要把使用 Base URL 覆盖的现有工作流从 OpenAI 节点迁移过来，参见[从使用自定义 Base URL 的 OpenAI 节点迁移](/integrations/builtin/credentials/custommodelendpoint/#moving-from-the-openai-node-with-a-custom-base-url)。
+要把使用 Base URL 覆盖的现有工作流从 OpenAI 节点迁移过来，参见[从使用自定义 Base URL 的 OpenAI 节点迁移](/integrations/builtin/credentials/custommodelendpoint/#从带自定义-base-url-的-openai-节点迁移-)。
 
 ### 操作不受支持时怎么办 <a id="what-to-do-if-your-operation-isnt-supported"></a>
 

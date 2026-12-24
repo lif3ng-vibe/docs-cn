@@ -1,19 +1,19 @@
 ---
-title: "Webhook credentials"
+title: "Webhook 凭据"
 ---
 
 
-Documentation for Webhook credentials. Use these credentials to authenticate Webhook in n8n, a workflow automation platform.
+Webhook 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Webhook 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Webhook](/integrations/builtin/core-nodes/n8n-nodes-base-webhook/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-You must use the authentication method required by the app or service you want to query.
+必须使用你要查询的应用或服务所要求的身份验证方式。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * Basic auth
 * Header auth
@@ -21,31 +21,30 @@ You must use the authentication method required by the app or service you want t
 * n8n User Auth (OAuth2)
 * None
 
-### Using basic auth <a id="using-basic-auth"></a>
+### 使用 basic auth <a id="using-basic-auth"></a>
 
-Use this generic authentication if your app or service supports basic authentication.
+如果你的应用或服务支持 basic 身份验证，请使用这种通用身份验证方式。
 
-To configure this credential, enter:
+配置此凭据时，输入：
 
-* The **Username** you use to access the app or service your HTTP Request is targeting
-* The **Password** that goes with that username
+* 访问 HTTP Request 所指向的应用或服务时使用的 **Username**（用户名）
+* 该用户名对应的 **Password**（密码）
 
-### Using header auth <a id="using-header-auth"></a>
+### 使用 header auth <a id="using-header-auth"></a>
 
-Use this generic authentication if your app or service supports header authentication.
+如果你的应用或服务支持 header 身份验证，请使用这种通用身份验证方式。
 
-To configure this credential, enter:
+配置此凭据时，输入：
 
-* The header **Name** you need to pass to the app or service your HTTP request is targeting
-* The **Value** for the header
+* 传给 HTTP request 所指向的应用或服务所需的 header **Name**（名称）
+* 该 header 的 **Value**（值）
 
-Read more about [HTTP headers](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers#authentication)
+了解更多关于 [HTTP headers](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers#authentication) 的信息
 
-## Using n8n User Auth (OAuth2)
+## 使用 n8n User Auth (OAuth2)
 
-This method doesn't use a credential. By default, only users of this n8n instance can call the webhook. Each call needs an OAuth2 bearer token that the instance issues, and the workflow runs as the calling user. Refer to [Using n8n User Auth (OAuth2)](/integrations/builtin/core-nodes/n8n-nodes-base-webhook/#使用-n8n-user-auth-oauth2) to set it up, and to [Calling a webhook that uses n8n User Auth (OAuth2)](/integrations/builtin/core-nodes/n8n-nodes-base-webhook/#调用使用-n8n-user-auth-oauth2-的-webhook) to call the webhook from your own application.
+这种方式不使用凭据。默认情况下，只有本 n8n 实例的用户才能调用该 webhook。每次调用都需要一个由实例签发的 OAuth2 bearer token，工作流会以调用者的身份运行。如何设置参见 [Using n8n User Auth (OAuth2)](/integrations/builtin/core-nodes/n8n-nodes-base-webhook/#使用-n8n-user-auth-oauth2)；如何在自己的应用中调用该 webhook 参见 [Calling a webhook that uses n8n User Auth (OAuth2)](/integrations/builtin/core-nodes/n8n-nodes-base-webhook/#调用使用-n8n-user-auth-oauth2-的-webhook)。
 
-## Using JWT auth <a id="using-jwt-auth"></a>
+## 使用 JWT auth <a id="using-jwt-auth"></a>
 
-[**JWT Auth**](https://jwt.io/introduction/) is a method of authentication that uses JSON Web Tokens (JWT) to digitally sign data. This authentication method uses the **JWT credential** and can use either a **Passphrase** or **PEM Key** as key type. Refer to [JWT credential](/integrations/builtin/credentials/jwt/) for more information.
-
+[**JWT Auth**](https://jwt.io/introduction/) 是一种使用 JSON Web Token（JWT）对数据进行数字签名的身份验证方式。这种身份验证方式使用 **JWT credential**，key 类型可选 **Passphrase** 或 **PEM Key**。更多信息参见 [JWT credential](/integrations/builtin/credentials/jwt/)。

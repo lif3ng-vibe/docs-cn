@@ -1,38 +1,37 @@
 ---
-title: "OpenRouter credentials"
+title: "OpenRouter 凭据"
 ---
 
 
-Documentation for OpenRouter credentials. Use these credentials to authenticate OpenRouter in n8n, a workflow automation platform.
+OpenRouter 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 OpenRouter 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Chat OpenRouter](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatopenrouter/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [OpenRouter](https://openrouter.ai/) account.
+创建一个 [OpenRouter](https://openrouter.ai/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [OpenRouter's API documentation](https://openrouter.ai/docs/quick-start) for more information about the service.
+更多关于该服务的信息，参见 [OpenRouter 的 API 文档](https://openrouter.ai/docs/quick-start)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* An **API Key**
+* 一个 **API Key**
 
-To generate your API Key:
+生成 API Key 的步骤：
 
-1. Login to your OpenRouter account or [create](https://openrouter.ai/) an account.
-2. Open your [API keys](https://openrouter.ai/keys) page.
-3. Select **Create new secret key** to create an API key, optionally naming the key.
-4. Copy your key and add it as the **API Key** in n8n.
+1. 登录你的 OpenRouter 账户，或[创建](https://openrouter.ai/)一个账户。
+2. 打开你的 [API keys](https://openrouter.ai/keys) 页面。
+3. 选择 **Create new secret key** 创建 API key，可以为 key 起个名字（可选）。
+4. 复制你的 key，填入 n8n 作为 **API Key**。
 
-Refer to the [OpenRouter Quick Start](https://openrouter.ai/docs/quick-start) page for more information.
-
+更多信息参见 [OpenRouter Quick Start](https://openrouter.ai/docs/quick-start) 页面。

@@ -1,29 +1,28 @@
 ---
-title: "Peekalink credentials"
+title: "Peekalink 凭据"
 ---
 
 
-Documentation for Peekalink credentials. Use these credentials to authenticate Peekalink in n8n, a workflow automation platform.
+Peekalink 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Peekalink 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Peekalink](/integrations/builtin/app-nodes/n8n-nodes-base-peekalink/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Peekalink](https://www.peekalink.io/) account.
+创建一个 [Peekalink](https://www.peekalink.io/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Peekalink's API documentation](https://docs.peekalink.io/) for more information about the service.
+更多关于该服务的信息，参见 [Peekalink 的 API 文档](https://docs.peekalink.io/)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* An **API Key**: To get your API key, access your Peekalink [dashboard](https://peekalink.io/app) and copy the key in the **Your API Key** section. Refer to [Get your API key](https://docs.peekalink.io/quickstart#1-get-your-api-key) for more information.
-
+* 一个 **API Key**：打开你的 Peekalink [dashboard](https://peekalink.io/app)，复制 **Your API Key** 部分中的 key。更多信息参见 [Get your API key](https://docs.peekalink.io/quickstart#1-get-your-api-key)。

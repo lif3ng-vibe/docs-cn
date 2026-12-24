@@ -222,43 +222,43 @@ AI agent（工具）→ Vector Store Question Answer Tool（Vector Store）→ A
 
 Azure AI Search 使用 [OData 语法](https://learn.microsoft.com/azure/search/search-query-odata-filter)进行过滤。元数据字段用 `metadata/fieldName` 格式访问。
 
-**按文档 ID 过滤：**
+**按文档 ID 过滤**：
 
 ```
 id eq '3da6491a-f930-4a4e-9471-c05dcd450ba0'
 ```
 
-**按元数据字段过滤：**
+**按元数据字段过滤**：
 
 ```
 metadata/source eq 'user-guide'
 ```
 
-**复杂 AND 过滤：**
+**复杂 AND 过滤**：
 
 ```
 metadata/category eq 'technology' and metadata/author eq 'John'
 ```
 
-**复杂 OR 过滤：**
+**复杂 OR 过滤**：
 
 ```
 metadata/source eq 'user-guide' or metadata/rating ge 4
 ```
 
-**数值比较：**
+**数值比较**：
 
 ```
 metadata/rating ge 4 and metadata/rating lt 10
 ```
 
-**带 NOT 的字符串匹配：**
+**带 NOT 的字符串匹配**：
 
 ```
 metadata/category eq 'technology' and metadata/title ne 'Deprecated'
 ```
 
-**支持的 OData 运算符：**
+**支持的 OData 运算符**：
 
 * 比较：`eq`、`ne`、`gt`、`ge`、`lt`、`le`
 * 逻辑：`and`、`or`、`not`

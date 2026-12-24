@@ -15,7 +15,7 @@ title: "Microsoft Teams"
 自节点版本 2 起，**Authentication** 下拉框提供三个选项：
 
 * **Teams OAuth2**：Microsoft Teams 专用的 OAuth2 凭据（默认）。其默认 scope 覆盖本页的所有资源，包括聊天成员和聊天消息所需的 `Chat.ReadWrite`（自 n8n 2.39.0）、联机会议所需的 `OnlineMeetings.ReadWrite`，以及团队标签提及所需的 `TeamworkTag.Read`（自 n8n 2.41.0）。
-* **Microsoft OAuth2 (Graph)**：通用的 Microsoft Graph 凭据，可在其他 Microsoft 节点之间复用。选择此选项时，请为凭据授予此节点所需的 scope。完整清单参见 [Default scopes for Microsoft Teams](/integrations/builtin/credentials/microsoft/#default-scopes-for-microsoft-teams)。
+* **Microsoft OAuth2 (Graph)**：通用的 Microsoft Graph 凭据，可在其他 Microsoft 节点之间复用。选择此选项时，请为凭据授予此节点所需的 scope。完整清单参见 [Default scopes for Microsoft Teams](/integrations/builtin/credentials/microsoft/#microsoft-teams-的默认作用域-)。
 * **Service Principal (App-Only)**：通过 Microsoft Entra 应用注册实现的应用级访问，无需已登录用户。部分资源需要已登录用户，此凭据不可用。参见本页的 [Service Principal 凭据支持](#service-principal-凭据支持)，以及 [Microsoft Entra Service Principal 凭据](/integrations/builtin/credentials/microsoftentraserviceprincipal/)了解设置方式和所需的应用程序权限。
 
 如果你在 n8n 2.39.0 之前连接过 Teams OAuth2 凭据，请重新连接，让它获得 `OnlineMeetings.ReadWrite`。如果凭据使用 **Custom Scopes**，请改为把该 scope 加到 **Enabled Scopes**。
@@ -226,7 +226,7 @@ Chat 和 Chat Member 资源不适用于 **Service Principal (App-Only)** 凭据�
 * **Chat**：不可用。仅应用的 Microsoft Graph 没有已登录用户，无法列出、获取或创建其聊天。
 * **Chat Member**：不可用。节点的聊天选择器列出的是已登录用户的聊天，仅应用访问做不到，因此节点屏蔽了整个资源，包括按 ID 给出的聊天。
 * **Chat Message**：不可用。节点以已登录用户身份发送和读取聊天消息。
-* **Online Meeting**：所有操作，代表你在 **Organizer** 字段中选择的用户执行——选择此凭据时节点会显示该字段。可从列表中选择组织者，或输入其用户主体名或对象 ID。应用注册需要 `OnlineMeetings.ReadWrite.All` 应用程序权限（Get 用 `OnlineMeetings.Read.All` 即可）、`User.Read.All`（用于从列表或按用户主体名选择组织者），以及一条允许应用操作组织者会议的 Microsoft Teams 应用程序访问策略。缺少该策略时操作会报 403 错误。设置方式参见 [Allow app-only online meetings](/integrations/builtin/credentials/microsoftentraserviceprincipal/#allow-app-only-online-meetings)。
+* **Online Meeting**：所有操作，代表你在 **Organizer** 字段中选择的用户执行——选择此凭据时节点会显示该字段。可从列表中选择组织者，或输入其用户主体名或对象 ID。应用注册需要 `OnlineMeetings.ReadWrite.All` 应用程序权限（Get 用 `OnlineMeetings.Read.All` 即可）、`User.Read.All`（用于从列表或按用户主体名选择组织者），以及一条允许应用操作组织者会议的 Microsoft Teams 应用程序访问策略。缺少该策略时操作会报 403 错误。设置方式参见 [Allow app-only online meetings](/integrations/builtin/credentials/microsoftentraserviceprincipal/#允许仅应用的联机会议-)。
 * **Task**：所有操作。Get Many 总是列出某个计划的任务：节点会隐藏 **Tasks For** 选项，因此 **Group Member** 不可用。节点还会隐藏 **Team** 选择器，**Plan**、**Bucket** 和 **Assigned To** 字段只接受 ID。
 
 每个操作所需的应用程序权限参见 [Microsoft Entra Service Principal 凭据](/integrations/builtin/credentials/microsoftentraserviceprincipal/)。
@@ -264,7 +264,7 @@ Activity Notification 的 **Send** 操作会向某个用户的活动动态（act
 
 #### 授予 Microsoft Graph 权限
 
-* **Service Principal (App-Only)**：在 [Microsoft Entra 管理中心](https://entra.microsoft.com/)打开应用注册，选择 **API permissions** > **Add a permission** > **Microsoft Graph** > **Application permissions**，添加 `TeamsActivity.Send`，并授予管理员同意。参见 [Add application permissions](/integrations/builtin/credentials/microsoftentraserviceprincipal/#add-application-permissions)。要从列表中选择接收者，还需添加 `User.Read.All`。
+* **Service Principal (App-Only)**：在 [Microsoft Entra 管理中心](https://entra.microsoft.com/)打开应用注册，选择 **API permissions** > **Add a permission** > **Microsoft Graph** > **Application permissions**，添加 `TeamsActivity.Send`，并授予管理员同意。参见 [Add application permissions](/integrations/builtin/credentials/microsoftentraserviceprincipal/#添加应用程序权限)。要从列表中选择接收者，还需添加 `User.Read.All`。
 * **Teams OAuth2**：凭据自 n8n 2.42.0 起默认请求委托的 `TeamsActivity.Send` scope。如果你在 n8n 2.42.0 之前连接过凭据，请重新连接以获得该 scope。如果凭据使用 **Custom Scopes**，请先把 `TeamsActivity.Send` 加到 **Enabled Scopes**。
 * **Microsoft OAuth2 (Graph)**：把 `TeamsActivity.Send` 加到凭据的 **Scope** 字段并重新连接。
 

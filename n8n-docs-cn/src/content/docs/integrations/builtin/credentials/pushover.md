@@ -1,29 +1,28 @@
 ---
-title: "Pushover credentials"
+title: "Pushover 凭据"
 ---
 
 
-Documentation for Pushover credentials. Use these credentials to authenticate Pushover in n8n, a workflow automation platform.
+Pushover 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Pushover 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Pushover](/integrations/builtin/app-nodes/n8n-nodes-base-pushover/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Pushover](https://pushover.net) account.
+创建一个 [Pushover](https://pushover.net) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Pushover's API documentation](https://pushover.net/api) for more information about authenticating with the service.
+关于如何使用该服务进行身份验证，参见 [Pushover 的 API 文档](https://pushover.net/api)。
 
-## Using API Key <a id="using-api-key"></a>
+## 使用 API Key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* An **API Key**: Generated when you [register an application](https://pushover.net/apps/build). Refer to [Application Registration](https://pushover.net/api#registration) for more information.
-
+* 一个 **API Key**：[注册应用](https://pushover.net/apps/build)时生成。更多信息参见 [Application Registration](https://pushover.net/api#registration)。

@@ -1,75 +1,74 @@
 ---
-title: "Typeform credentials"
+title: "Typeform 凭据"
 ---
 
 
-Documentation for Typeform credentials. Use these credentials to authenticate Typeform in n8n, a workflow automation platform.
+Typeform 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Typeform 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Typeform Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-typeformtrigger/)
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API token
 * OAuth2
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Typeform's API documentation](https://www.typeform.com/developers/get-started/) for more information about the service.
+更多关于该服务的信息，参见 [Typeform 的 API 文档](https://www.typeform.com/developers/get-started/)。
 
-## Using API token <a id="using-api-token"></a>
+## 使用 API token <a id="using-api-token"></a>
 
-To configure this credential, you'll need a [Typeform](https://typeform.com/) account and:
+配置此凭据需要一个 [Typeform](https://typeform.com/) 账户，以及：
 
-* A personal **Access Token**
+* 一个个人 **Access Token**
 
-To get your personal access token:
+获取个人 access token 的步骤：
 
-1. Log into your Typeform account.
-2. Select your profile avatar in the upper right and go to **Account > Your settings >** [**Personal Tokens**](https://admin.typeform.com/user/tokens).
-3. Select **Generate a new token**.
-4. Give your token a **Name**, like `n8n integration`.
-5. For **Scopes**, select **Custom scopes**. Select these scopes:
+1. 登录你的 Typeform 账户。
+2. 选择右上角的个人头像，前往 **Account > Your settings >** [**Personal Tokens**](https://admin.typeform.com/user/tokens)。
+3. 选择 **Generate a new token**。
+4. 为 token 输入 **Name**，例如 `n8n integration`。
+5. **Scopes** 选择 **Custom scopes**，然后选择这些 scope：
    * Forms: Read
    * Webhooks: Read, Write
-6. Select **Generate token**.
-7. Copy the token and enter it in your n8n credential.
+6. 选择 **Generate token**。
+7. 复制该 token，填入你的 n8n 凭据。
 
-Refer to Typeform's [Personal access token documentation](https://www.typeform.com/developers/get-started/personal-access-token/) for more information.
+更多信息参见 Typeform 的 [Personal access token 文档](https://www.typeform.com/developers/get-started/personal-access-token/)。
 
-## Using OAuth2 <a id="using-oauth2"></a>
+## 使用 OAuth2 <a id="using-oauth2"></a>
 
-To configure this credential, you'll need a [Typeform](https://typeform.com/) account and:
+配置此凭据需要一个 [Typeform](https://typeform.com/) 账户，以及：
 
-* A **Client ID**: Generated when you register an app.
-* A **Client Secret**: Generated when you register an app.
+* **Client ID**：注册应用时生成。
+* **Client Secret**：注册应用时生成。
 
-To get your Client ID and Client Secret, register a new Typeform app:
+获取 Client ID 和 Client Secret 的方法是注册一个新的 Typeform 应用：
 
-1. Log into your Typeform account.
-2. In the upper left, select the dropdown for your organization and select **Developer apps**.
-3. Select **Register a new app**.
-4. Enter an **App Name** that makes sense, like `n8n OAuth2 integration`.
-5. Enter your n8n base URL as the **App website**, for example `https://n8n-sample.app.n8n.cloud/`.
-6. From n8n, copy the **OAuth Redirect URL**. Enter this in Typeform as the **Redirect URI(s)**.
-7. Select **Register app**.
-8. Copy the **Client Secret** and enter it in your n8n credential.
-9. In Typeform, select **Got it** to close the Client Secret modal.
-10. The **Developer apps** panel displays your new app. Copy the **Client ID** and enter it in your n8n credential.
-11. Once you enter both the **Client ID** and **Client Secret** in n8n, select **Connect my account** and follow the on-screen prompts to finish authorizing the app.
+1. 登录你的 Typeform 账户。
+2. 在左上角选择组织下拉菜单，选择 **Developer apps**。
+3. 选择 **Register a new app**。
+4. 输入一个有意义的 **App Name**，例如 `n8n OAuth2 integration`。
+5. 把你的 n8n 基础 URL 填入 **App website**，例如 `https://n8n-sample.app.n8n.cloud/`。
+6. 从 n8n 复制 **OAuth Redirect URL**，填入 Typeform 的 **Redirect URI(s)**。
+7. 选择 **Register app**。
+8. 复制 **Client Secret**，填入你的 n8n 凭据。
+9. 在 Typeform 中选择 **Got it**，关闭 Client Secret 弹窗。
+10. **Developer apps** 面板会显示你的新应用。复制 **Client ID**，填入你的 n8n 凭据。
+11. 在 n8n 中填好 **Client ID** 和 **Client Secret** 后，选择 **Connect my account**，按屏幕提示完成应用授权。
 
-Refer to [Create applications that integrate with Typeform's APIs](https://www.typeform.com/developers/get-started/applications/#1-create-an-application-in-the-typeform-admin-panel) for more information.
+更多信息参见 [Create applications that integrate with Typeform's APIs](https://www.typeform.com/developers/get-started/applications/#1-create-an-application-in-the-typeform-admin-panel)。
 
-## Setting custom scopes <a id="setting-custom-scopes"></a>
+## 设置自定义 scope <a id="setting-custom-scopes"></a>
 
-Typeform OAuth2 credentials use the following scopes by default:
+Typeform OAuth2 凭据默认使用以下 scope：
 
 * `forms:read`
 * `webhooks:read`
 * `webhooks:write`
 
-To select different scopes for your credentials, enable the **Custom Scopes** toggle and edit the **Enabled Scopes** field. Take care when removing a default scope, as this can stop the [Typeform Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-typeformtrigger/) node from working.
+要为凭据选择其他 scope，请开启 **Custom Scopes** 开关并编辑 **Enabled Scopes** 字段。移除默认 scope 时务必小心，否则可能导致 [Typeform Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-typeformtrigger/) 节点无法工作。
 
-Refer to Typeform's [Scopes documentation](https://www.typeform.com/developers/get-started/scopes/) for the full list of available scopes.
-
+可用 scope 的完整列表参见 Typeform 的 [Scopes 文档](https://www.typeform.com/developers/get-started/scopes/)。

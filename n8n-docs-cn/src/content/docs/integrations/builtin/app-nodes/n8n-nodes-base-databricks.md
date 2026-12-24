@@ -170,7 +170,7 @@ Databricks 把作业与它的运行（run）分开，也把运行与它的任务
 | **Get**, **Get Run**, **Get Run Output** | **CAN VIEW**          |
 | **Run**                                  | **CAN MANAGE RUN**    |
 
-**CAN MANAGE** 和 **IS OWNER** 包含上述两种权限。Databricks 只返回该身份拥有 **CAN VIEW** 权限的作业和运行，因此 **Job** 和 **Run** 列表也只提供这些。用 **Run** 启动的运行会以作业的 run-as 身份执行，而不是以凭据身份执行。**Get** 会把这个身份作为 `run_as_user_name` 返回。默认情况下，这是作业的所有者。节点其他资源所需的权限参见 [Databricks 所需权限](/integrations/builtin/credentials/databricks/#required-databricks-privileges)。
+**CAN MANAGE** 和 **IS OWNER** 包含上述两种权限。Databricks 只返回该身份拥有 **CAN VIEW** 权限的作业和运行，因此 **Job** 和 **Run** 列表也只提供这些。用 **Run** 启动的运行会以作业的 run-as 身份执行，而不是以凭据身份执行。**Get** 会把这个身份作为 `run_as_user_name` 返回。默认情况下，这是作业的所有者。节点其他资源所需的权限参见 [Databricks 所需权限](/integrations/builtin/credentials/databricks/#所需的-databricks-权限-)。
 
 缺少权限时，Databricks 会以 `PERMISSION_DENIED` 拒绝请求。n8n 把 Databricks 的消息显示为错误，消息中会指出缺少哪个权限。n8n 还会在错误描述中附加以下提示之一：
 
@@ -213,7 +213,7 @@ Grant at least Can Manage Run on the job to the signed-in user or service princi
 :::note
 **在 Databricks 中完成一次性设置**
 
-Data API 默认关闭，而且凭据所用的身份需要在节点读写的每个分支（branch）上都拥有一个 Postgres 角色。使用这些操作前，请先按[为 Data API 设置 Lakebase](/integrations/builtin/credentials/databricks/#set-up-lakebase-for-the-data-api)操作。Data API 会拒绝个人访问令牌（personal access token），因此要把节点的 **Authentication** 设为 **OAuth2**，并选择一个 Databricks OAuth2 凭据。**Authentication** 默认为 **Access Token**。
+Data API 默认关闭，而且凭据所用的身份需要在节点读写的每个分支（branch）上都拥有一个 Postgres 角色。使用这些操作前，请先按[为 Data API 设置 Lakebase](/integrations/builtin/credentials/databricks/#为-data-api-设置-lakebase-)操作。Data API 会拒绝个人访问令牌（personal access token），因此要把节点的 **Authentication** 设为 **OAuth2**，并选择一个 Databricks OAuth2 凭据。**Authentication** 默认为 **Access Token**。
 :::
 
 ### 选择表
@@ -386,7 +386,7 @@ Lakebase 是真正的 Postgres，因此行级安全（row-level security）同�
 | `Lakebase requires OAuth2 authentication`                                                                                                                | 节点的 **Authentication** 被设成了 **Access Token**。节点在调用 Data API 前会检查这一点，所以 **Table** 和 **Function** 列表也会以同样方式失败。把 **Authentication** 设为 **OAuth2**，并选择一个 Databricks OAuth2 凭据。                                                                                            |
 | `invalid token permissions`（`PGRST301`）                                                                                                                 | 该身份在此分支上没有 Postgres 角色。用 `databricks_create_role` 创建一个。如果是凭据本身过期了，请重新连接。                                                                                                                                                                                                        |
 | `permission denied to set role`（`42501`）                                                                                                                | 该角色未被授予给 Data API。以该角色的创建者身份执行 `GRANT "<role>" TO authenticator`。项目所有者完全无法使用 Data API，因此请连接一个非所有者身份。                                                                                                                                                               |
-| `permission denied for table`、`for schema`、`for sequence` 或 `for function`（`42501`）                                                                 | 角色能连上 Data API，但对对象没有任何授权。执行[为 Data API 设置 Lakebase](/integrations/builtin/credentials/databricks/#set-up-lakebase-for-the-data-api)中的数据授权步骤。节点对所有 `42501` 都显示同样的 `authenticator` 提示，所以要看 Postgres 的消息而不是提示。 |
+| `permission denied for table`、`for schema`、`for sequence` 或 `for function`（`42501`）                                                                 | 角色能连上 Data API，但对对象没有任何授权。执行[为 Data API 设置 Lakebase](/integrations/builtin/credentials/databricks/#为-data-api-设置-lakebase-)中的数据授权步骤。节点对所有 `42501` 都显示同样的 `authenticator` 提示，所以要看 Postgres 的消息而不是提示。 |
 | `new row violates row-level security policy`（`42501`）                                                                                                   | 表上的某个策略拒绝了该角色的写入。添加一个允许该写入的策略，或改用策略允许的角色来写入。                                                                                                                                                                                                                          |
 | 报错 `Turn on the "OpenAPI specification" setting of the Data API` 的 **Table**、**Function** 或列列表，或空的 **Columns** 映射器 | 项目没有提供 schema 文档。开启 **Data API** > **API** > **Advanced settings** > **OpenAPI specification**。在此之前，**Table** 和 **Function** 选择 **By ID**，并用表达式输入列名。                                                                                                         |
 | 空的 **Arguments** 映射器                                                                                                                            | schema 文档中没有列出该函数的参数。要么函数本来就没有参数，要么项目没有提供文档。如果仍要传参，把 **Specify Arguments** 设为 **Using JSON**。                                                                                                                                         |
@@ -401,7 +401,7 @@ Lakebase 是真正的 Postgres，因此行级安全（row-level security）同�
 | `Could not find the function`（`PGRST202`）                                                                                                               | **Execute Function** 找不到该函数。检查函数名，以及角色是否拥有它的 `EXECUTE` 权限。                                                                                                                                                                                                                                               |
 | **Table** 列表里缺了某张表                                                                                                                  | 开启 **Follow privileges** 时，schema 文档会隐藏角色没有授权的对象。授予该角色访问权限，或选择 **By ID** 并手动输入名称。                                                                                                                                                                                           |
 
-这些错误信息指向的角色与授权步骤，参见[为 Data API 设置 Lakebase](/integrations/builtin/credentials/databricks/#set-up-lakebase-for-the-data-api)。
+这些错误信息指向的角色与授权步骤，参见[为 Data API 设置 Lakebase](/integrations/builtin/credentials/databricks/#为-data-api-设置-lakebase-)。
 
 ## 模板与示例 <a id="templates-and-examples"></a>
 

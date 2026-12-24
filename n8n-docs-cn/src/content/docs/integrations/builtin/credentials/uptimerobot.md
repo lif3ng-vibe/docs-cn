@@ -1,39 +1,38 @@
 ---
-title: "UptimeRobot credentials"
+title: "UptimeRobot 凭据"
 ---
 
 
-Documentation for UptimeRobot credentials. Use these credentials to authenticate UptimeRobot in n8n, a workflow automation platform.
+UptimeRobot 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 UptimeRobot 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [UptimeRobot](/integrations/builtin/app-nodes/n8n-nodes-base-uptimerobot/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create an [UptimeRobot](https://uptimerobot.com/) account.
+创建一个 [UptimeRobot](https://uptimerobot.com/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [UptimeRobot's API documentation](https://uptimerobot.com/api/) for more information about the service.
+更多关于该服务的信息，参见 [UptimeRobot 的 API 文档](https://uptimerobot.com/api/)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* An **API Key**: Get your API Key from **My Settings > API Settings**. Create a **Main API Key** and enter this key in your n8n credential.
+* **API Key**：从 **My Settings > API Settings** 获取你的 API Key。创建一个 **Main API Key**，把该 key 填入你的 n8n 凭据。
 
-### API key types <a id="api-key-types"></a>
+### API key 类型 <a id="api-key-types"></a>
 
-UptimeRobot supports three API key types:
+UptimeRobot 支持三种 API key 类型：
 
-* **Account-specific** (also known as **main**): Pulls data for multiple monitors.
-* **Monitor-specific**: Pulls data for a single monitor.
-* **Read-only**: Only runs `GET` API calls.
+* **Account-specific**（也称 **main**）：拉取多个监控项的数据。
+* **Monitor-specific**：拉取单个监控项的数据。
+* **Read-only**：只能执行 `GET` API 调用。
 
-To complete all of the operations in the UptimeRobot node, use the **Main** or **Account-specific** API key type. Refer to [API authentication](https://uptimerobot.com/api/#auth) for more information.
-
+要完成 UptimeRobot 节点中的全部操作，请使用 **Main** 或 **Account-specific** API key 类型。更多信息参见 [API authentication](https://uptimerobot.com/api/#auth)。

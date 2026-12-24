@@ -1,31 +1,30 @@
 ---
-title: "NASA credentials"
+title: "NASA 凭据"
 ---
 
 
-Documentation for NASA credentials. Use these credentials to authenticate NASA in n8n, a workflow automation platform.
+NASA 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 NASA 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [NASA](/integrations/builtin/app-nodes/n8n-nodes-base-nasa/)
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to the **Browse APIs** section of the [NASA Open APIs](https://api.nasa.gov/) for more information about the service.
+更多关于该服务的信息，参见 [NASA Open APIs](https://api.nasa.gov/) 的 **Browse APIs** 部分。
 
-## Using an API key <a id="using-an-api-key"></a>
+## 使用 API key <a id="using-an-api-key"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* An **API Key**
+* 一个 **API Key**
 
-To generate an API key:
+生成 API key 的步骤：
 
-1. Go to the [NASA Open APIs](https://api.nasa.gov/) page.
-2. Complete the fields in the **Generate API Key** section.
-3. Copy the **API Key** and enter it in your n8n credential.
-
+1. 前往 [NASA Open APIs](https://api.nasa.gov/) 页面。
+2. 填写 **Generate API Key** 部分的字段。
+3. 复制 **API Key**，填入你的 n8n 凭据。

@@ -27,17 +27,17 @@ title: "Migrate from the community package"
 | **Index Name**（文本）                       | **Index**                   | 选择 **From List**，或在 **Name** 中输入完整名称。在 **Insert Documents** 模式下，列表只显示 Direct Access 索引。                                                                          |
 | **Text Column**（默认 `text`）              | **Content Column**          | 从索引的列中选取。在托管索引上留空即可使用嵌入源列。                                                                                                                                      |
 | **Metadata Columns**（逗号分隔文本）        | **Metadata Columns** 选项   | 一个多选控件。留空则返回除主键、内容列和向量列之外的每一列。                                                                                                                              |
-| **Score Threshold**（默认 `0.8`）           | 无                          | 请改用 **Limit**。原因参见 [No score threshold](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-vectorstoredatabricks/#no-score-threshold)。 |
+| **Score Threshold**（默认 `0.8`）           | 无                          | 请改用 **Limit**。原因参见 [No score threshold](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-vectorstoredatabricks/#no-score-threshold-)。 |
 | 无                                          | **Search Mode** 选项        | **Vector** 或 **Hybrid**。                                                                                                                                                                |
 | 无                                          | **Metadata Filter** 选项    | 一个以 `filters_json` 发送的 JSON 过滤器。                                                                                                                                                |
 
 ## 需要预期的行为变化
 
-* **托管索引上的搜索可以正常工作。** 社区节点总是发送 `query_vector`，因此凡是在由 Databricks 计算嵌入的 Delta Sync 索引上的搜索都会失败。内置节点会按索引要求发送 `query_text` 或 `query_vector`。参见 [Index types and embeddings](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-vectorstoredatabricks/#index-types-and-embeddings)。
-* **不再有结果被阈值丢弃。** 社区节点的 **Score Threshold** 默认为 `0.8`，会把相似度得分远低于该值的索引上的所有结果都丢弃。内置节点返回得分最高的 **Limit** 条结果。
+* **托管索引上的搜索可以正常工作**。 社区节点总是发送 `query_vector`，因此凡是在由 Databricks 计算嵌入的 Delta Sync 索引上的搜索都会失败。内置节点会按索引要求发送 `query_text` 或 `query_vector`。参见 [Index types and embeddings](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-vectorstoredatabricks/#索引类型与嵌入-)。
+* **不再有结果被阈值丢弃**。 社区节点的 **Score Threshold** 默认为 `0.8`，会把相似度得分远低于该值的索引上的所有结果都丢弃。内置节点返回得分最高的 **Limit** 条结果。
 * **混合搜索和元数据过滤** 在所有搜索模式下都可用，包括智能体把索引当作工具使用的场景。
-* **插入操作会在请求前做校验。** 如果是 Delta Sync 索引或选错了 **Content Column**，会返回一条指出问题的错误消息，而不是原始的 API 报错。
-* **智能体不会偏离。** 内置 Databricks AI Agent 运行 AI Agent 节点自身的代码而不是某个分支版本，因此它拥有相同的选项，也能获得相同的修复。
+* **插入操作会在请求前做校验**。 如果是 Delta Sync 索引或选错了 **Content Column**，会返回一条指出问题的错误消息，而不是原始的 API 报错。
+* **智能体不会偏离**。 内置 Databricks AI Agent 运行 AI Agent 节点自身的代码而不是某个分支版本，因此它拥有相同的选项，也能获得相同的修复。
 * **追踪数据仍落在同一个实验里**，你在现有工作流中替换智能体节点时也是如此，因为默认实验路径包含工作流 ID。
 
 ## 相关资源

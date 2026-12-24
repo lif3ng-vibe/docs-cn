@@ -1,37 +1,36 @@
 ---
-title: "Xata credentials"
+title: "Xata 凭据"
 ---
 
 
-Documentation for the Xata credentials. Use these credentials to authenticate Xata in n8n, a workflow automation platform.
+Xata 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Xata 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Xata](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-memoryxata/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Xata](https://xata.io/) database or an account on an existing database.
+创建一个 [Xata](https://xata.io/) 数据库，或在既有数据库上注册一个账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Xata's documentation](https://xata.io/docs/rest-api/authentication) for more information about the service.
+更多关于该服务的信息，参见 [Xata 的文档](https://xata.io/docs/rest-api/authentication)。
 
-View n8n's [Advanced AI](/build/integrate-ai/) documentation.
+查看 n8n 的 [Advanced AI](/build/integrate-ai/) 文档。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* The **Database Endpoint**: The Workspace API requires that you identify the database you're requesting information from using this format: `https://{workspace-display-name}-{workspace-id}.{region}.xata.sh/db/{dbname}`. Refer to [Workspace API](https://xata.io/docs/rest-api#workspace-api) for more information.
-  * `{workspace-display-name}`: The workspace display name is an optional identifier you can include in your Database Endpoint. The API ignores it, but including it can make it easier to figure out which workspace this database is in if you're saving multiple credentials.
-  * `{workspace-id}`: The unique ID of the workspace, 6 alphanumeric characters.
-  * `{region}`: The hosting region for the database. This value must match the database region configuration.
-  * `{dbname}`: The name of the database you're interacting with.
-* A **Branch**: Enter the name of the GitHub branch for your database.
-* An **API Key**: To generate an API key, go to [**Account Settings**](https://app.xata.io/settings) and select **+ Add a key**. Refer to [Generate an API Key](https://xata.io/docs/rest-api#generate-an-api-key) for more information.
-
+* **Database Endpoint**（数据库端点）：Workspace API 要求你按以下格式标明要请求数据的数据库：`https://{workspace-display-name}-{workspace-id}.{region}.xata.sh/db/{dbname}`。更多信息参见 [Workspace API](https://xata.io/docs/rest-api#workspace-api)。
+  * `{workspace-display-name}`：工作区显示名是一个可选标识符，可以包含在 Database Endpoint 中。API 会忽略它，但加上它可以在你保存多个凭据时更容易分辨这个数据库属于哪个工作区。
+  * `{workspace-id}`：工作区的唯一 ID，6 位字母数字字符。
+  * `{region}`：数据库的托管区域。该值必须与数据库的区域配置一致。
+  * `{dbname}`：你要交互的数据库的名称。
+* **Branch**（分支）：填入你数据库对应的 GitHub 分支名称。
+* **API Key**：要生成 API key，前往 [**Account Settings**](https://app.xata.io/settings) 并选择 **+ Add a key**。更多信息参见 [Generate an API Key](https://xata.io/docs/rest-api#generate-an-api-key)。

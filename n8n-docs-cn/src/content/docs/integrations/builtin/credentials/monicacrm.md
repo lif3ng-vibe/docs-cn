@@ -1,32 +1,31 @@
 ---
-title: "Monica CRM credentials"
+title: "Monica CRM 凭据"
 ---
 
 
-Documentation for Monica CRM credentials. Use these credentials to authenticate Monica CRM in n8n, a workflow automation platform.
+Monica CRM 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Monica CRM 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Monica CRM](/integrations/builtin/app-nodes/n8n-nodes-base-monicacrm/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Sign up for a [Monica CRM](https://www.monicahq.com/) account or self-host an instance.
+注册一个 [Monica CRM](https://www.monicahq.com/) 账户，或自托管一个实例。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API token
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Monica's documentation](https://docs.monicahq.com/) for more information about the service.
+更多关于该服务的信息，参见 [Monica 的文档](https://docs.monicahq.com/)。
 
-## Using API token <a id="using-api-token"></a>
+## 使用 API token <a id="using-api-token"></a>
 
-To configure this credential, you'll need:
+要配置此凭据，你需要：
 
-* Your **Environment**:
-  * Select **Cloud-Hosted** if you access your Monica instance through Monica.
-  * Select **Self-Hosted** if you have self-hosted Monica on your own server. Provide your **Self-Hosted Domain**.
-* An **API Token**: Generate a token in **Settings > API**.
-
+* 你的 **Environment**：
+  * 如果通过 Monica 官方服务访问你的 Monica 实例，选择 **Cloud-Hosted**。
+  * 如果你在自己的服务器上自托管了 Monica，选择 **Self-Hosted**，并提供你的 **Self-Hosted Domain**。
+* 一个 **API Token**：在 **Settings > API** 中生成 token。

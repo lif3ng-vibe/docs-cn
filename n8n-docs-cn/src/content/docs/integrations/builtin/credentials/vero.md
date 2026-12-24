@@ -1,29 +1,28 @@
 ---
-title: "Vero credentials"
+title: "Vero 凭据"
 ---
 
 
-Documentation for Vero credentials. Use these credentials to authenticate Vero in n8n, a workflow automation platform.
+Vero 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Vero 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Vero](/integrations/builtin/app-nodes/n8n-nodes-base-vero/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Vero](https://getvero.com/) account.
+创建一个 [Vero](https://getvero.com/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API auth token
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Vero's API documentation](https://developers.getvero.com/track-api-reference/#/) for more information about the service.
+更多关于该服务的信息，参见 [Vero 的 API 文档](https://developers.getvero.com/track-api-reference/#/)。
 
-## Using API auth token <a id="using-api-auth-token"></a>
+## 使用 API auth token <a id="using-api-auth-token"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* An **Auth Token**: Get your auth token from your Vero account [settings](https://app.getvero.com/settings/project). Refer to [API authentication](https://developers.getvero.com/track-api-reference/#/#authentication) for more information.
-
+* **Auth Token**：在你的 Vero 账户 [settings](https://app.getvero.com/settings/project) 中获取 auth token。更多信息参见 [API authentication](https://developers.getvero.com/track-api-reference/#/#authentication)。

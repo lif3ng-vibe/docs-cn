@@ -50,7 +50,7 @@ title: "Databricks Chat Model"
 
 当智能体需要以你自己的 Databricks 权限运行，并在 Databricks 审计日志中显示为你的身份时，请使用用户登录。
 
-1. 让 Databricks 账户管理员[创建自定义 OAuth 应用连接](/integrations/builtin/credentials/databricks/#create-a-custom-oauth-app-connection)，并把它的 client ID 和 secret 分享给你。
+1. 让 Databricks 账户管理员[创建自定义 OAuth 应用连接](/integrations/builtin/credentials/databricks/#创建自定义-oauth-app-connection-)，并把它的 client ID 和 secret 分享给你。
 2. 在 n8n 凭据中，把工作区 URL 填入 **Host**，把 **Grant Type** 设为 **Authorization Code (User)**，并填入 **Client ID** 和 **Client Secret**。
 3. 选择 **Connect** 并登录 Databricks。
 4. 在节点中选择该凭据。n8n 会在长时间执行期间刷新访问令牌，因此智能体的运行时间可以超过一小时的令牌有效期。
@@ -114,4 +114,4 @@ title: "Databricks Chat Model"
 
 ### 凭据此前可用，但请求出现 403 失败 <a id="requests-fail-with-403-after-the-credential-worked-before"></a>
 
-对用户登录凭据，刷新令牌或 OAuth 应用的绝对会话生存期已过期。在 n8n 中打开该凭据，选择 **Switch account**，然后重新登录。要避免定时工作流出现此问题，请使用服务主体，或让管理员[延长令牌生存期](/integrations/builtin/credentials/databricks/#configure-token-lifetimes)。
+对用户登录凭据，刷新令牌或 OAuth 应用的绝对会话生存期已过期。在 n8n 中打开该凭据，选择 **Switch account**，然后重新登录。要避免定时工作流出现此问题，请使用服务主体，或让管理员[延长令牌生存期](/integrations/builtin/credentials/databricks/#配置-token-有效期-)。

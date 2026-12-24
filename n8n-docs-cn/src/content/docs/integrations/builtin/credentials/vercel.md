@@ -1,50 +1,49 @@
 ---
-title: "Vercel AI Gateway credentials"
+title: "Vercel AI Gateway 凭据"
 ---
 
 
-Documentation for the Vercel AI Gateway credentials. Use these credentials to authenticate the Vercel AI Gateway in n8n, a workflow automation platform.
+Vercel AI Gateway 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Vercel AI Gateway 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Chat Vercel AI Gateway](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatvercel/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Vercel](https://vercel.com/) account.
+创建一个 [Vercel](https://vercel.com/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 * OIDC token
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to the [Vercel AI Gateway documentation](https://vercel.com/docs/ai-gateway) for more information about the service.
+更多关于该服务的信息，参见 [Vercel AI Gateway 文档](https://vercel.com/docs/ai-gateway)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* An **API Key**
+* 一个 **API Key**
 
-To generate your API Key:
+生成 API Key 的步骤：
 
-1. [Login to Vercel](https://vercel.com/login) or [create an account](https://vercel.com/signup).
-2. Go to the Vercel dashboard and select the **AI Gateway** tab.
-3. Select **API keys** on the left side bar.
-4. Select **Add key** and proceed with **Create key** from the Dialog.
-5. Copy your key and add it as the **API Key** in n8n.
+1. [登录 Vercel](https://vercel.com/login) 或[创建一个账户](https://vercel.com/signup)。
+2. 进入 Vercel dashboard，选择 **AI Gateway** 标签页。
+3. 在左侧边栏选择 **API keys**。
+4. 选择 **Add key**，然后在对话框中继续 **Create key**。
+5. 复制你的 key，作为 **API Key** 添加到 n8n 中。
 
-## Using OIDC token <a id="using-oidc-token"></a>
+## 使用 OIDC token <a id="using-oidc-token"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* An **OIDC token**
+* 一个 **OIDC token**
 
-To generate your OIDC token:
+生成 OIDC token 的步骤：
 
-1. In local development, link your application to a Vercel project with the `vc link` command.
-2. Run the `vercel env pull` command to pull the environment variables from Vercel.
-3. Copy your token and add it as the **OIDC TOKEN** in n8n.
-
+1. 在本地开发中，用 `vc link` 命令把你的应用关联到一个 Vercel 项目。
+2. 运行 `vercel env pull` 命令，从 Vercel 拉取环境变量。
+3. 复制你的 token，作为 **OIDC TOKEN** 添加到 n8n 中。

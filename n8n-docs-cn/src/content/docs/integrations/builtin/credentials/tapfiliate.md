@@ -1,31 +1,30 @@
 ---
-title: "Tapfiliate credentials"
+title: "Tapfiliate 凭据"
 ---
 
 
-Documentation for Tapfiliate credentials. Use these credentials to authenticate Tapfiliate in n8n, a workflow automation platform.
+Tapfiliate 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Tapfiliate 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Tapfiliate](/integrations/builtin/app-nodes/n8n-nodes-base-tapfiliate/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create a [Tapfiliate](https://tapfiliate.com/) account.
+创建一个 [Tapfiliate](https://tapfiliate.com/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Tapfiliate's API documentation](https://tapfiliate.com/docs/rest/) for more information about the service.
+更多关于该服务的信息，参见 [Tapfiliate 的 API 文档](https://tapfiliate.com/docs/rest/)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* An **API Key**: Get your API Key from your [**Profile Settings**](https://app.tapfiliate.com/a/profile/) **> API Key**.
+* **API Key**：在你的 [**Profile Settings**](https://app.tapfiliate.com/a/profile/) **> API Key** 中获取。
 
-Refer to [How to find Account ID and API key](https://support.tapfiliate.com/en/articles/12793297-how-to-find-account-id-and-api-key) for more information.
-
+更多信息参见 [How to find Account ID and API key](https://support.tapfiliate.com/en/articles/12793297-how-to-find-account-id-and-api-key)。

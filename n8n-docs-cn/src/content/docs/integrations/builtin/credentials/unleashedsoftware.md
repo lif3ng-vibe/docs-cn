@@ -1,38 +1,37 @@
 ---
-title: "Unleashed Software credentials"
+title: "Unleashed Software 凭据"
 ---
 
 
-Documentation for Unleashed Software credentials. Use these credentials to authenticate Unleashed Software in n8n, a workflow automation platform.
+Unleashed Software 凭据的文档。在自动化工作流平台 n8n 中，使用这些凭据完成 Unleashed Software 的身份验证。
 
-You can use these credentials to authenticate the following nodes:
+这些凭据可用于以下节点的身份验证：
 
 * [Unleashed Software](/integrations/builtin/app-nodes/n8n-nodes-base-unleashedsoftware/)
 
-## Prerequisites <a id="prerequisites"></a>
+## 前置条件 <a id="prerequisites"></a>
 
-Create an [Unleashed Software](https://www.unleashedsoftware.com/) account.
+创建一个 [Unleashed Software](https://www.unleashedsoftware.com/) 账户。
 
-## Supported authentication methods <a id="supported-authentication-methods"></a>
+## 支持的身份验证方式 <a id="supported-authentication-methods"></a>
 
 * API key
 
-## Related resources <a id="related-resources"></a>
+## 相关资源 <a id="related-resources"></a>
 
-Refer to [Unleashed's API documentation](https://apidocs.unleashedsoftware.com/) for more information about the service.
+更多关于该服务的信息，参见 [Unleashed 的 API 文档](https://apidocs.unleashedsoftware.com/)。
 
-## Using API key <a id="using-api-key"></a>
+## 使用 API key <a id="using-api-key"></a>
 
-To configure this credential, you'll need:
+配置此凭据需要：
 
-* An **API ID**: Go to **Integrations > Unleashed API Access** to find your **API ID**.
-* An **API Key**: Go to **Integrations > Unleashed API Access** to find your **API Key**.
+* **API ID**：前往 **Integrations > Unleashed API Access** 查看你的 **API ID**。
+* **API Key**：前往 **Integrations > Unleashed API Access** 查看你的 **API Key**。
 
-Refer to [Unleashed API Access](https://support.unleashedsoftware.com/hc/en-us/articles/4402393233689-Unleashed-API-Access) for more information.
+更多信息参见 [Unleashed API Access](https://support.unleashedsoftware.com/hc/en-us/articles/4402393233689-Unleashed-API-Access)。
 
 :::note
-**Account owner required**
+**需要账户所有者**
 
-You must log in as an Unleashed account owner to view the API ID and API Key.
+必须以 Unleashed 账户所有者的身份登录才能查看 API ID 和 API Key。
 :::
-
