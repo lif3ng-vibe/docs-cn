@@ -22,7 +22,7 @@ description: "在 n8n 中创建你的第一个智能体，并学习一些关键�
 :::note
 **Preview 状态**
 
-智能体目前处于 Preview（预览）阶段，未来版本可能会有变化。Preview 的含义参见[理解功能可用性](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed)。
+智能体目前处于 Preview（预览）阶段，未来版本可能会有变化。Preview 的含义参见[理解功能可用性](/administer/understand-feature-availability/#功能成熟度previewgadeprecated-与-removed)。
 :::
 
 工作流每次运行都遵循相同的固定步骤。智能体则会读取每个请求并自行决定要做什么，比如查哪个城市、给出什么建议。这让智能体比工作流更灵活，但可预测性更低。

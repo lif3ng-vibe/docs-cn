@@ -41,7 +41,7 @@ n8n 建议你让 Cloud 版本保持最新。在 n8n Cloud 控制台的 **实例�
 * **Beta**：新版本一就绪就推送。想第一时间试用最新功能就选 Beta。
 * **Stable**：同一版本更晚、经过更多验证的补丁，在 Beta 通道上运行一段时间后裁出。n8n 建议所有关键业务负载使用 Stable。
 
-你可以随时在两条通道之间切换。n8n 版本和功能可用性如何随发布通道变化，请参阅[了解功能可用性](/administer/understand-feature-availability/#feature-availability-by-n8n-version)。
+你可以随时在两条通道之间切换。n8n 版本和功能可用性如何随发布通道变化，请参阅[了解功能可用性](/administer/understand-feature-availability/#按-n8n-版本划分的功能可用性)。
 
 ## 更新节奏
 

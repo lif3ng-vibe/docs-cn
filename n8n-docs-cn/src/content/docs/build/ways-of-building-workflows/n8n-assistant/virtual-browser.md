@@ -25,7 +25,7 @@ description: "让 n8n Assistant 在云端虚拟浏览器中执行浏览器任务
 :::note
 **预览状态**
 
-虚拟浏览器处于[预览（Preview）](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed)阶段，可能发生变化。请勿在生产工作中依赖它。
+虚拟浏览器处于[预览（Preview）](/administer/understand-feature-availability/#功能成熟度previewgadeprecated-与-removed)阶段，可能发生变化。请勿在生产工作中依赖它。
 :::
 
 ## 虚拟浏览器与本地浏览器

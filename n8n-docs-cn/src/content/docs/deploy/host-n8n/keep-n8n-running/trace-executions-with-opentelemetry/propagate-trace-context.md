@@ -11,7 +11,7 @@ n8n 会延续入站请求发起的追踪，并把追踪传递给你的工作流�
 :::note
 **预览状态**
 
-OpenTelemetry 追踪处于预览（Preview）阶段，后续版本可能变化。请避免在生产工作流中依赖它。Preview 的含义请参阅[了解功能可用性](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed)。
+OpenTelemetry 追踪处于预览（Preview）阶段，后续版本可能变化。请避免在生产工作流中依赖它。Preview 的含义请参阅[了解功能可用性](/administer/understand-feature-availability/#功能成熟度previewgadeprecated-与-removed)。
 :::
 
 ## n8n 如何传播追踪上下文

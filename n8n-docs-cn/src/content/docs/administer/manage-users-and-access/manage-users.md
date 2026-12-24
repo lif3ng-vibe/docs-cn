@@ -13,8 +13,8 @@ description: "在 n8n 中设置用户管理、邀请用户和删除用户。"
 
 用户管理（包括添加和移除用户）在以下套餐可用：
 
-* **n8n Cloud：**Starter、Pro、企业版
-* **自托管：**社区版、注册社区版、Business、企业版
+* **n8n Cloud**：Starter、Pro、企业版
+* **自托管**：社区版、注册社区版、Business、企业版
   :::
 
 ## 谁可以管理用户 <a id="who-can-manage-users"></a>

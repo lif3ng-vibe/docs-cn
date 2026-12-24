@@ -15,18 +15,18 @@ n8n 有三个内置项目角色：Admin、Editor 和 Viewer。在企业版中，
 
 **Project Admin** 角色在以下可用：
 
-* **n8n Cloud：**Starter、Pro、企业版
-* **自托管：**Business、企业版
+* **n8n Cloud**：Starter、Pro、企业版
+* **自托管**：Business、企业版
 
 **Project Editor** 角色在以下可用：
 
-* **n8n Cloud：**Pro、企业版
-* **自托管：**Business、企业版
+* **n8n Cloud**：Pro、企业版
+* **自托管**：Business、企业版
 
 **Project Viewer** 角色在以下可用：
 
-* **n8n Cloud：**企业版
-* **自托管：**Business、企业版
+* **n8n Cloud**：企业版
+* **自托管**：Business、企业版
 
 社区版和注册社区版不提供任何项目角色。
 :::

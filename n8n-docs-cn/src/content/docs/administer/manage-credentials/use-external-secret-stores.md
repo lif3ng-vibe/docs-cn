@@ -11,8 +11,8 @@ description: "在 n8n 中使用外部密钥保险库。"
 
 外部密钥在以下套餐可用：
 
-* **n8n Cloud：**企业版
-* **自托管：**企业版
+* **n8n Cloud**：企业版
+* **自托管**：企业版
   :::
 
 n8n 支持以下密钥提供方：1Password（通过 [Connect Server](https://developer.1password.com/docs/connect/get-started/)）、AWS Secrets Manager、Azure Key Vault、GCP Secrets Manager、HashiCorp Vault 和 Infisical。n8n 不支持 [HashiCorp Vault Secrets](https://developer.hashicorp.com/hcp/docs/vault-secrets)。

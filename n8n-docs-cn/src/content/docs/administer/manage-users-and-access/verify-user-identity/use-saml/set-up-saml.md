@@ -64,7 +64,7 @@ n8n 会检查每个 SAML 响应是否属于你的实例：
 
 如果 n8n 在这些字段中显示的域不对，请把 `N8N_EDITOR_BASE_URL` 设为你 n8n 实例的公开 URL。
 
-SSO 登录失败时，实例所有者仍可用邮箱和密码登录。错误代码参见 [SAML SSO 故障排查](/administer/manage-users-and-access/verify-user-identity/use-saml/troubleshoot-saml/#sign-in-errors)。
+SSO 登录失败时，实例所有者仍可用邮箱和密码登录。错误代码参见 [SAML SSO 故障排查](/administer/manage-users-and-access/verify-user-identity/use-saml/troubleshoot-saml/#登录错误)。
 :::
 
 ## 通用 IdP 设置 <a id="generic-idp-setup"></a>

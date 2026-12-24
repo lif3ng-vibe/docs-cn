@@ -13,8 +13,8 @@ description: "把变更从一个项目或整个 n8n 实例晋升到该实例晋�
 
 环境在以下套餐可用：
 
-* **n8n Cloud：**企业版
-* **自托管：**企业版
+* **n8n Cloud**：企业版
+* **自托管**：企业版
 
 环境自 n8n 2.47.0 起可用。本页介绍的是环境（Environments），而不是当前默认的源码管理功能[环境（Classic）](/administer/use-source-control-and-environments/)。
 :::
@@ -22,7 +22,7 @@ description: "把变更从一个项目或整个 n8n 实例晋升到该实例晋�
 :::note
 **预览状态**
 
-环境目前处于预览（Preview）阶段，未来版本可能发生变化。在为生产实例配置之前，请先在测试实例上试用。关于预览阶段的含义，参见[了解功能可用性](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed)。
+环境目前处于预览（Preview）阶段，未来版本可能发生变化。在为生产实例配置之前，请先在测试实例上试用。关于预览阶段的含义，参见[了解功能可用性](/administer/understand-feature-availability/#功能成熟度previewgadeprecated-与-removed)。
 :::
 
 开始之前，先添加本实例要晋升变更到的环境。参见[规划你的环境](/administer/environments/plan-your-environments/)。
@@ -41,7 +41,7 @@ description: "把变更从一个项目或整个 n8n 实例晋升到该实例晋�
 
 如果页面打开期间你编辑了工作流，请先选择**刷新**再晋升，让页面显示你的最新变更。
 
-来自其他项目的子工作流只会被引用而不会被包含，因此它们必须已存在于目标实例上。参见[跨项目依赖](/administer/environments/known-limitations/#cross-project-dependencies)。
+来自其他项目的子工作流只会被引用而不会被包含，因此它们必须已存在于目标实例上。参见[跨项目依赖](/administer/environments/known-limitations/#跨项目依赖)。
 
 n8n 绝不会把凭据密钥、数据表行或执行数据写入仓库。凭据传输的是其 ID、名称、类型和使用表达式的字段。变量会连同其取值一起传输。变量只是一个名称加一个取值，因此与凭据不同，它没有 n8n 可以刻意略去的密钥部分。请把密钥放在凭据里，不要放在变量里。
 
@@ -70,11 +70,11 @@ n8n 把提交作者设为你的 n8n 名称和邮箱。Git 托管服务会把推�
 
 ### 工作流或文件夹被移到了另一个项目
 
-项目晋升无法在项目之间移动工作流或文件夹。n8n 会列出该条目和两个项目的名称。请改用实例晋升。项目内部的移动没有问题，移动到个人项目则不受支持。参见[在项目之间移动工作流和文件夹](/administer/environments/known-limitations/#moving-workflows-and-folders-between-projects)。
+项目晋升无法在项目之间移动工作流或文件夹。n8n 会列出该条目和两个项目的名称。请改用实例晋升。项目内部的移动没有问题，移动到个人项目则不受支持。参见[在项目之间移动工作流和文件夹](/administer/environments/known-limitations/#在项目之间移动工作流和文件夹)。
 
 ### 个人项目中的工作流
 
-如果某个工作流引用了个人项目中的工作流（例如子工作流或错误工作流），实例晋升会失败。n8n 会显示"**工作流依赖未包含在包中，导出已中止**"。把被引用的工作流移到团队项目里，或移除该引用，然后再次晋升。参见[个人项目](/administer/environments/known-limitations/#personal-projects)。
+如果某个工作流引用了个人项目中的工作流（例如子工作流或错误工作流），实例晋升会失败。n8n 会显示"**工作流依赖未包含在包中，导出已中止**"。把被引用的工作流移到团队项目里，或移除该引用，然后再次晋升。参见[个人项目](/administer/environments/known-limitations/#个人项目)。
 
 ## 相关资源
 

@@ -22,7 +22,7 @@ description: "把工作流、数据表和智能体连接到 n8n 应用，设置�
 :::note
 **预览状态**
 
-应用目前处于预览（Preview）阶段，未来版本可能发生变化。请避免在生产环境中依赖它。预览阶段的含义请参见[了解功能可用性](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed)。
+应用目前处于预览（Preview）阶段，未来版本可能发生变化。请避免在生产环境中依赖它。预览阶段的含义请参见[了解功能可用性](/administer/understand-feature-availability/#功能成熟度previewgadeprecated-与-removed)。
 :::
 
 :::note
@@ -34,7 +34,7 @@ description: "把工作流、数据表和智能体连接到 n8n 应用，设置�
 * **RBAC 与项目范围限定**
 * **队列模式与多 main**
 
-其他企业版能力要么不适用于应用，要么应用尚不支持。完整的企业版能力列表请参见[了解功能可用性](/administer/understand-feature-availability/#enterprise-capabilities)。
+其他企业版能力要么不适用于应用，要么应用尚不支持。完整的企业版能力列表请参见[了解功能可用性](/administer/understand-feature-availability/#企业能力)。
 :::
 
 ## 连接如何工作

@@ -11,7 +11,7 @@ description: "使用 n8n UI 为团队项目设置自己的节点与凭据策略�
 :::note
 **预览状态**
 
-节点类型策略和凭据类型策略目前处于预览（Preview）阶段，未来版本可能发生变化。请避免在生产环境中依赖它们。Preview 的含义参见 [了解功能可用性](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed)。
+节点类型策略和凭据类型策略目前处于预览（Preview）阶段，未来版本可能发生变化。请避免在生产环境中依赖它们。Preview 的含义参见 [了解功能可用性](/administer/understand-feature-availability/#功能成熟度previewgadeprecated-与-removed)。
 :::
 
 :::note
@@ -20,7 +20,7 @@ description: "使用 n8n UI 为团队项目设置自己的节点与凭据策略�
 项目策略页面自 n8n 3.7.0 起可用。n8n 3.4.1 到 3.5 中存在这些页面的功能较少的早期版本。在 n8n 3.6 中，请使用 [public API](/administer/policies-and-limits/control-node-availability/set-a-policy-with-the-api/) 设置项目策略。
 :::
 
-只有实例所有者和管理员可以使用这些页面。拥有项目 **Admin** 角色的用户可以用 [public API](/administer/policies-and-limits/control-node-availability/set-a-policy-with-the-api/) 设置自己项目的策略。个人项目始终遵循实例策略，不能有自己的策略。完整规则参见 [实例策略与项目策略如何叠加](/administer/policies-and-limits/control-node-availability/#how-instance-and-project-policies-combine)，实例策略参见 [在 UI 中设置实例策略](/administer/policies-and-limits/control-node-availability/set-a-policy-in-the-ui/)。
+只有实例所有者和管理员可以使用这些页面。拥有项目 **Admin** 角色的用户可以用 [public API](/administer/policies-and-limits/control-node-availability/set-a-policy-with-the-api/) 设置自己项目的策略。个人项目始终遵循实例策略，不能有自己的策略。完整规则参见 [实例策略与项目策略如何叠加](/administer/policies-and-limits/control-node-availability/#实例策略与项目策略如何叠加)，实例策略参见 [在 UI 中设置实例策略](/administer/policies-and-limits/control-node-availability/set-a-policy-in-the-ui/)。
 
 ## 添加项目策略
 
@@ -60,7 +60,7 @@ n8n 会打开该项目的策略页面。在你为项目更改任何内容之前�
 
 ### 在项目中收紧类型前先确认更改
 
-当你要收紧此项目中的工作流正在使用的类型时，n8n 会在保存更改前打开一个确认对话框。它与[实例策略页面的确认对话框](/administer/policies-and-limits/control-node-availability/set-a-policy-in-the-ui/#review-a-change-before-you-restrict)类似，但只统计此项目中的使用量。选择 **Restrict** 保存更改，或选择 **Cancel** 保留原来的访问状态。
+当你要收紧此项目中的工作流正在使用的类型时，n8n 会在保存更改前打开一个确认对话框。它与[实例策略页面的确认对话框](/administer/policies-and-limits/control-node-availability/set-a-policy-in-the-ui/#收紧前先确认更改)类似，但只统计此项目中的使用量。选择 **Restrict** 保存更改，或选择 **Cancel** 保留原来的访问状态。
 
 ## 删除项目策略
 
@@ -100,13 +100,13 @@ n8n 会打开该项目的策略页面。在你为项目更改任何内容之前�
 * **Set by this project**：由项目策略中的某条规则决定。
 * **From the instance**：该项目在此类型上遵循实例策略。
 
-**Global instance policy** 页面从另一个角度展示同样的信息：它的 **Projects** 列统计每个类型被多少团队项目收紧。参见 [查找节点或凭据类型](/administer/policies-and-limits/control-node-availability/set-a-policy-in-the-ui/#find-a-node-or-credential-type)。
+**Global instance policy** 页面从另一个角度展示同样的信息：它的 **Projects** 列统计每个类型被多少团队项目收紧。参见 [查找节点或凭据类型](/administer/policies-and-limits/control-node-availability/set-a-policy-in-the-ui/#查找节点或凭据类型)。
 
 ## 项目中的构建者会看到什么
 
-当项目策略收紧了某个节点或凭据类型时，该项目中的构建者会看到它处于受限状态。他们无法添加它、无法发布使用它的工作流，也无法运行该工作流。构建者在编辑器中看到的内容，参见 [节点类型策略](/administer/policies-and-limits/control-node-availability/node-type-policies/#what-users-see-when-a-node-is-blocked-in-the-editor)和 [凭据类型策略](/administer/policies-and-limits/control-node-availability/credential-type-policies/#what-users-see-when-a-credential-type-is-blocked)。
+当项目策略收紧了某个节点或凭据类型时，该项目中的构建者会看到它处于受限状态。他们无法添加它、无法发布使用它的工作流，也无法运行该工作流。构建者在编辑器中看到的内容，参见 [节点类型策略](/administer/policies-and-limits/control-node-availability/node-type-policies/#节点在编辑器中被阻止时用户会看到什么)和 [凭据类型策略](/administer/policies-and-limits/control-node-availability/credential-type-policies/#凭据类型被阻止时用户会看到什么)。
 
-构建者可以联系管理员申请访问权限。对于被项目策略收紧的类型，或实例交给项目决定的类型，他们会看到 **Contact project admin**，n8n 会列出项目中拥有 **Admin** 角色的成员。如果项目中没有这样的成员，n8n 会改为列出实例所有者和管理员。所有情形参见 [向管理员申请被阻止类型的访问权限](/administer/policies-and-limits/control-node-availability/#ask-an-admin-for-access-to-a-blocked-type)。
+构建者可以联系管理员申请访问权限。对于被项目策略收紧的类型，或实例交给项目决定的类型，他们会看到 **Contact project admin**，n8n 会列出项目中拥有 **Admin** 角色的成员。如果项目中没有这样的成员，n8n 会改为列出实例所有者和管理员。所有情形参见 [向管理员申请被阻止类型的访问权限](/administer/policies-and-limits/control-node-availability/#向管理员申请被阻止类型的访问权限)。
 
 ## 相关资源
 

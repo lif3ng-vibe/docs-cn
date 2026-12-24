@@ -17,7 +17,7 @@ description: "添加护栏来约束 n8n 智能体的行为，设置支出预算�
 :::note
 **预览状态**
 
-智能体护栏和审批目前处于预览（Preview）阶段，未来版本可能发生变化。请避免在生产环境中依赖它们。参见[了解功能可用性](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed)。
+智能体护栏和审批目前处于预览（Preview）阶段，未来版本可能发生变化。请避免在生产环境中依赖它们。参见[了解功能可用性](/administer/understand-feature-availability/#功能成熟度previewgadeprecated-与-removed)。
 :::
 
 护栏是附加到智能体上的规则。它们作用于整个智能体，因此你只需设置一次，而不用在每个工具上分别设置。当护栏检查的事件违反某条规则时，智能体执行你在**触发时**（When it triggers）下配置的响应：**阻止执行**（Block execution）、**遮蔽匹配内容**（Redact the match）或**送交审核**（Send to review）。审批会让智能体暂停，直到某个人或某个审批工作流决定下一步如何处理。审批可以来自护栏，也可以来自工具调用，或两者兼用。

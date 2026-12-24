@@ -34,6 +34,6 @@ This credential extends n8n's generic [OAuth2 API credential](/integrations/buil
 
 If you see errors related to a mismatched or invalid redirect URI during the OAuth2 flow, double-check that your MCP server's Dynamic Client Registration endpoint is configured to accept n8n's OAuth Redirect URL exactly as shown in the credential.
 
-If the MCP server shows an error on its own page after you turn on CIMD on a self-hosted instance, the server probably can't download n8n's client metadata document. For this and other errors, refer to [Troubleshoot automatic registration](/administer/manage-credentials/automatic-oauth-client-registration/#troubleshoot-automatic-registration).
+If the MCP server shows an error on its own page after you turn on CIMD on a self-hosted instance, the server probably can't download n8n's client metadata document. For this and other errors, refer to [Troubleshoot automatic registration](/administer/manage-credentials/automatic-oauth-client-registration/#排查自动注册问题).
 :::
 

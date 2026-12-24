@@ -13,8 +13,8 @@ description: "通过环境（environments）将工作流及其依赖从开发推
 
 环境在以下套餐可用：
 
-* **n8n Cloud：**企业版
-* **自托管：**企业版
+* **n8n Cloud**：企业版
+* **自托管**：企业版
 
 环境自 n8n 2.47.0 起可用。本页介绍的是环境（Environments），而不是当前默认的源码管理功能[环境（Classic）](/administer/use-source-control-and-environments/)。
 
@@ -24,21 +24,21 @@ description: "通过环境（environments）将工作流及其依赖从开发推
 :::note
 **预览状态**
 
-环境目前处于预览（Preview）阶段，未来版本可能发生变化。在为生产实例配置之前，请先在测试实例上试用。关于预览阶段的含义，参见[了解功能可用性](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed)。
+环境目前处于预览（Preview）阶段，未来版本可能发生变化。在为生产实例配置之前，请先在测试实例上试用。关于预览阶段的含义，参见[了解功能可用性](/administer/understand-feature-availability/#功能成熟度previewgadeprecated-与-removed)。
 :::
 
 :::note
 **企业就绪程度有限**
 
-环境的**企业就绪程度有限**。它们尚未支持的 Enterprise 能力参见[企业就绪程度](/administer/environments/known-limitations/#enterprise-readiness)。
+环境的**企业就绪程度有限**。它们尚未支持的 Enterprise 能力参见[企业就绪程度](/administer/environments/known-limitations/#企业就绪程度)。
 :::
 
 ## 为什么要用环境
 
 把环境分开，你就能在不影响生产中正在运行的工作流的情况下修改工作流。一种常见配置：
 
-* **开发：**构建和修改工作流。
-* **生产：**运行线上工作流。
+* **开发**：构建和修改工作流。
+* **生产**：运行线上工作流。
 
 ## 环境如何工作
 
@@ -71,8 +71,8 @@ description: "通过环境（environments）将工作流及其依赖从开发推
 
 你可以在两个层级进行晋升或应用：
 
-* **项目：**晋升或应用一个团队项目。你可以选择要包含哪些变更。
-* **实例：**晋升或应用实例上的所有团队项目。
+* **项目**：晋升或应用一个团队项目。你可以选择要包含哪些变更。
+* **实例**：晋升或应用实例上的所有团队项目。
 
 :::caution
 实例级应用会覆盖实例上的所有团队项目以匹配环境。它还会删除环境中不存在的项目。
@@ -82,7 +82,7 @@ description: "通过环境（environments）将工作流及其依赖从开发推
 
 工作流是晋升的基本单元。当你选择工作流时，n8n 会一并包含它们的依赖项：凭据、变量、数据表和标签。n8n 绝不会把凭据密钥、数据表行或执行数据写入仓库。变量会连同其取值一起传输。
 
-晋升和应用使用 [n8n 包](/build/manage-workflows/n8n-packages/)来导出和导入内容。要了解实例上的"应用变更"具体做什么，参见[应用变更](/administer/environments/apply-changes/#what-apply-changes-on-the-instance)。
+晋升和应用使用 [n8n 包](/build/manage-workflows/n8n-packages/)来导出和导入内容。要了解实例上的"应用变更"具体做什么，参见[应用变更](/administer/environments/apply-changes/#apply-在实例上更改了什么)。
 
 ### 晋升模型
 

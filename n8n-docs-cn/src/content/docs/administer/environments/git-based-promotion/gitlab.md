@@ -13,8 +13,8 @@ GitLab 提供方把环境连接到 GitLab.com 或自管理 GitLab 实例上的�
 
 环境在以下套餐可用：
 
-* **n8n Cloud：**企业版
-* **自托管：**企业版
+* **n8n Cloud**：企业版
+* **自托管**：企业版
 
 环境自 n8n 2.47.0 起可用。本页介绍的是环境（Environments），而不是当前默认的源码管理功能[环境（Classic）](/administer/use-source-control-and-environments/)。
 :::
@@ -22,7 +22,7 @@ GitLab 提供方把环境连接到 GitLab.com 或自管理 GitLab 实例上的�
 :::note
 **预览状态**
 
-环境目前处于预览（Preview）阶段，未来版本可能发生变化。在为生产实例配置之前，请先在测试实例上试用。关于预览阶段的含义，参见[了解功能可用性](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed)。
+环境目前处于预览（Preview）阶段，未来版本可能发生变化。在为生产实例配置之前，请先在测试实例上试用。关于预览阶段的含义，参见[了解功能可用性](/administer/understand-feature-availability/#功能成熟度previewgadeprecated-与-removed)。
 :::
 
 ## GitLab 支持哪些功能
@@ -66,11 +66,11 @@ n8n 只需要一个 GitLab 令牌。可以创建 classic 访问令牌或细粒�
 2. 选择**继续**。
 3. 在环境设置中，从列表里挑选**仓库**和**分支**。
 
-对于位于内网或使用私有证书颁发机构的自管理 GitLab 实例，参见[基于 Git 的晋升](/administer/environments/git-based-promotion/#self-hosted-n8n)。
+对于位于内网或使用私有证书颁发机构的自管理 GitLab 实例，参见[基于 Git 的晋升](/administer/environments/git-based-promotion/#自托管的-n8n)。
 
 ## 以合并请求进行晋升审查
 
-要以合并请求的形式审查晋升，请在你晋升到的环境上开启**在 GitLab 中打开合并请求**。关于如何审查和批准它们，参见[使用 GitLab 的晋升审查](/administer/environments/promotion-reviews/#promotion-reviews-with-gitlab)。
+要以合并请求的形式审查晋升，请在你晋升到的环境上开启**在 GitLab 中打开合并请求**。关于如何审查和批准它们，参见[使用 GitLab 的晋升审查](/administer/environments/promotion-reviews/#配合-gitlab-使用晋升审查)。
 
 ## 相关资源
 

@@ -66,7 +66,7 @@ n8n 支持[给执行添加自定义数据](/build/understand-workflows/understan
 
 如果某次执行使用了你无权使用的凭据，n8n 会向你隐藏它的数据。你仍然能看到该执行的状态和耗时。这包括来自使用了该凭据的子工作流的数据，即使父工作流本身并没有使用它。通过公共 API 或 n8n MCP 服务器读取的执行同样适用这些规则。
 
-详情请参阅[在项目中使用个人凭据](/administer/manage-credentials/use-personal-credentials-in-projects/#execution-data-from-credentials-you-cant-use)。
+详情请参阅[在项目中使用个人凭据](/administer/manage-credentials/use-personal-credentials-in-projects/#你无权使用的凭据的执行数据)。
 
 ## 相关资源
 

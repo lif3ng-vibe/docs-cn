@@ -11,8 +11,8 @@ description: "在 n8n 中使用 LDAP。"
 
 LDAP 在以下可用：
 
-* **n8n Cloud：**企业版
-* **自托管：**Business、企业版
+* **n8n Cloud**：企业版
+* **自托管**：Business、企业版
 
 你需要能访问 n8n 实例的所有者账户。
 :::

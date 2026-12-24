@@ -22,7 +22,7 @@ description: "把工作流、智能体、节点和技能打包成你自己的 MC
 :::note
 **预览状态**
 
-自定义 MCP 服务器目前处于[预览（Preview）](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed)阶段，后续版本可能发生变化。它们尚未出现在每个实例上。请避免在生产环境中依赖它们。
+自定义 MCP 服务器目前处于[预览（Preview）](/administer/understand-feature-availability/#功能成熟度previewgadeprecated-与-removed)阶段，后续版本可能发生变化。它们尚未出现在每个实例上。请避免在生产环境中依赖它们。
 :::
 
 ## 自定义 MCP 服务器用来做什么

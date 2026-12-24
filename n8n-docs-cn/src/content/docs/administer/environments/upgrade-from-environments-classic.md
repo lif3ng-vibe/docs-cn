@@ -13,8 +13,8 @@ description: "对比环境与环境（Classic）、迁移你的 n8n 实例，并
 
 环境在以下套餐可用：
 
-* **n8n Cloud：**企业版
-* **自托管：**企业版
+* **n8n Cloud**：企业版
+* **自托管**：企业版
 
 环境自 n8n 2.47.0 起可用。本页对比环境与[环境（Classic）](/administer/use-source-control-and-environments/)（当前默认的源码管理功能）。
 :::
@@ -22,7 +22,7 @@ description: "对比环境与环境（Classic）、迁移你的 n8n 实例，并
 :::note
 **预览状态**
 
-环境目前处于预览（Preview）阶段，未来版本可能发生变化。在为生产实例配置之前，请先在测试实例上试用。关于预览阶段的含义，参见[了解功能可用性](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed)。
+环境目前处于预览（Preview）阶段，未来版本可能发生变化。在为生产实例配置之前，请先在测试实例上试用。关于预览阶段的含义，参见[了解功能可用性](/administer/understand-feature-availability/#功能成熟度previewgadeprecated-与-removed)。
 :::
 
 ## 对比 Classic 与环境
@@ -49,7 +49,7 @@ description: "对比环境与环境（Classic）、迁移你的 n8n 实例，并
 * **自动发布**：Classic 可以在拉取时发布工作流。应用不会改变工作流的发布状态。自动发布已在计划中。
 * **实例颜色**：Classic 允许为实例设置颜色。环境没有这个设置。
 * **选择依赖项**：Classic 允许单独推送凭据和数据表。环境会包含所选工作流的每一个依赖项，你无法自行挑选依赖项。自主选择依赖项已在计划中。
-* **跨项目移动**：Classic 的拉取会把工作流移动到 Git 中它所属的项目。项目晋升和项目应用无法在项目之间移动工作流或文件夹，因此请使用实例晋升加实例应用。参见[在项目之间移动工作流和文件夹](/administer/environments/known-limitations/#moving-workflows-and-folders-between-projects)。
+* **跨项目移动**：Classic 的拉取会把工作流移动到 Git 中它所属的项目。项目晋升和项目应用无法在项目之间移动工作流或文件夹，因此请使用实例晋升加实例应用。参见[在项目之间移动工作流和文件夹](/administer/environments/known-limitations/#在项目之间移动工作流和文件夹)。
 * **工作流描述**：Classic 会同步它们。环境不会。
 * **凭据设置**：Classic 会同步凭据是否与所有用户和项目共享，以及每个用户是否各自连接自己的账户。环境不会，因此请在目标实例上重新设置这些选项。
 
@@ -68,13 +68,13 @@ Classic 与环境以不同的格式在 Git 中存储内容，因此应用无法�
 1. 把调用公共 API Classic 端点的 CI 流水线切换到晋升端点。升级只改变 UI，那些端点仍会执行 Classic 的推送和拉取。n8n 计划在使用环境的实例上禁用它们。
 2. 在每个实例上（例如开发和生产），进入**实例设置** > **环境**（会打开**环境（Classic）**），选择**升级**并确认。
 3. 为 Production 环境创建一个新仓库或一个空分支。
-4. 添加环境配置，参见[开发与生产](/administer/environments/plan-your-environments/#development-and-production)。分支为空时不要在生产上执行应用。
+4. 添加环境配置，参见[开发与生产](/administer/environments/plan-your-environments/#开发与生产)。分支为空时不要在生产上执行应用。
 
 然后，用以下两种方式之一填充分支。
 
 ### 从开发开始
 
-如果开发实例上没有你还没准备好带到生产的变更，请按照[你的第一次晋升](/administer/environments/first-promotion/#promote-and-apply)从第 3 步开始执行。
+如果开发实例上没有你还没准备好带到生产的变更，请按照[你的第一次晋升](/administer/environments/first-promotion/#晋升与应用)从第 3 步开始执行。
 
 ### 从生产开始
 
@@ -82,8 +82,8 @@ Classic 与环境以不同的格式在 Git 中存储内容，因此应用无法�
 
 ![生产实例把整个实例晋升到它的 Git 分支一次，开发实例晋升变更，然后生产实例应用它们](/img/NzaWMucG5n-environments-migrate-from-classic.png)
 
-1. 在生产上，添加一个指向相同仓库和分支的 Production 晋升环境配置，并执行一次[实例晋升](/administer/environments/promote-changes/#instance-promote)。然后把该晋升环境配置从生产上移除。
-2. 从此以后，开发上的变更就绪时，用[项目晋升](/administer/environments/promote-changes/#project-promote)晋升它们。实例晋升会把还没就绪的变更也一并发送。
+1. 在生产上，添加一个指向相同仓库和分支的 Production 晋升环境配置，并执行一次[实例晋升](/administer/environments/promote-changes/#实例晋升)。然后把该晋升环境配置从生产上移除。
+2. 从此以后，开发上的变更就绪时，用[项目晋升](/administer/environments/promote-changes/#项目晋升)晋升它们。实例晋升会把还没就绪的变更也一并发送。
 3. 在生产上[应用](/administer/environments/apply-changes/)这些变更。
 
 无论哪种方式，Classic 的拉取都保留了源端的 ID，因此应用会就地更新生产上的内容。工作流保留其版本历史和执行记录，变量保留其取值，凭据保留其密钥。完成后，请[保护生产实例](/administer/environments/protect-a-production-instance/)。

@@ -26,7 +26,7 @@ Assistant 会读取失败的执行、排查原因并提出修改。发布什么�
 :::note
 **Preview 状态**
 
-自愈工作流处于 [Preview](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed) 阶段，可能变动。不要依赖自愈来做生产环境恢复。
+自愈工作流处于 [Preview](/administer/understand-feature-availability/#功能成熟度previewgadeprecated-与-removed) 阶段，可能变动。不要依赖自愈来做生产环境恢复。
 :::
 
 在 n8n Cloud 上，每次排查会消耗 [Assistant 额度](/deploy/use-n8n-cloud/assistant-credits/)；在自托管实例上则消耗你的 AI 提供商的 token。即使 Assistant 最终拿不出修复方案，用量照算。

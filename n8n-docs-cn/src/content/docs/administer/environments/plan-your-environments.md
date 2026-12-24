@@ -13,8 +13,8 @@ description: "在配置环境之前，先确定 n8n 实例、环境和 Git 分�
 
 环境在以下套餐可用：
 
-* **n8n Cloud：**企业版
-* **自托管：**企业版
+* **n8n Cloud**：企业版
+* **自托管**：企业版
 
 环境自 n8n 2.47.0 起可用。本页介绍的是环境（Environments），而不是当前默认的源码管理功能[环境（Classic）](/administer/use-source-control-and-environments/)。
 :::
@@ -22,15 +22,15 @@ description: "在配置环境之前，先确定 n8n 实例、环境和 Git 分�
 :::note
 **预览状态**
 
-环境目前处于预览（Preview）阶段，未来版本可能发生变化。在为生产实例配置之前，请先在测试实例上试用。关于预览阶段的含义，参见[了解功能可用性](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed)。
+环境目前处于预览（Preview）阶段，未来版本可能发生变化。在为生产实例配置之前，请先在测试实例上试用。关于预览阶段的含义，参见[了解功能可用性](/administer/understand-feature-availability/#功能成熟度previewgadeprecated-与-removed)。
 :::
 
 ## 实例与环境的关系
 
 每个实例都属于一个环境，并向下一个环境晋升。你在每个实例上分别配置，位置在**实例设置** > **环境**，最多可配置两个环境配置项：
 
-* **应用：**该实例所属的环境。实例从这个环境应用变更。
-* **晋升：**下一个环境。实例把变更晋升到这个环境。
+* **应用**：该实例所属的环境。实例从这个环境应用变更。
+* **晋升**：下一个环境。实例把变更晋升到这个环境。
 
 采用[基于 Git 的晋升](/administer/environments/git-based-promotion/)时，每个环境配置使用一个提供方、一个仓库和一个分支。它们不必在方向之间或实例之间保持一致，多个配置也可以共用一个提供方。一个实例可以从一个仓库应用变更、向另一个仓库晋升变更，或者使用同一个仓库的不同分支。一旦变更进入某实例应用来源的那个分支，无论是由 n8n 直接提交，还是有人合并进去，这些变更就会到达该实例。要在变更到达分支之前进行批准，可配合 GitLab 使用[晋升审查](/administer/environments/promotion-reviews/)。
 
@@ -67,7 +67,7 @@ Staging 和 Production 可以是同一个仓库里的两个分支（如上表所
 
 ## 设置新的目标实例
 
-要第一次把你的工作带到新的目标实例，请遵循[你的第一次晋升](/administer/environments/first-promotion/)。如果你的实例使用环境（Classic），请遵循[从环境（Classic）迁移](/administer/environments/upgrade-from-environments-classic/#migrate-from-environments-classic)。
+要第一次把你的工作带到新的目标实例，请遵循[你的第一次晋升](/administer/environments/first-promotion/)。如果你的实例使用环境（Classic），请遵循[从环境（Classic）迁移](/administer/environments/upgrade-from-environments-classic/#从环境classic迁移)。
 
 ## 保护只做应用的实例
 

@@ -38,7 +38,7 @@ description: "保存 n8n Assistant 和已连接的 MCP 客户端在每次为你�
 * **队列模式与多 main**
 * **环境与源码管理**
 
-其他企业版能力要么不适用于偏好设置，要么尚不支持。完整的企业版能力列表请参见[了解功能可用性](/administer/understand-feature-availability/#enterprise-capabilities)。
+其他企业版能力要么不适用于偏好设置，要么尚不支持。完整的企业版能力列表请参见[了解功能可用性](/administer/understand-feature-availability/#企业能力)。
 :::
 
 ## 偏好设置的用途

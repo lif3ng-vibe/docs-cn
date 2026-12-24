@@ -15,13 +15,13 @@ n8n 实例角色
 
 **Owner** 和 **Member** 实例角色在以下可用：
 
-* **n8n Cloud：**所有套餐
-* **自托管：**所有版本
+* **n8n Cloud**：所有套餐
+* **自托管**：所有版本
 
 **Admin** 和 **Chat user** 实例角色在以下可用：
 
-* **n8n Cloud：**Pro、企业版
-* **自托管：**Business、企业版
+* **n8n Cloud**：Pro、企业版
+* **自托管**：Business、企业版
 
 Chat user 角色需要启用聊天（Chat）功能。
 :::

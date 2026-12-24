@@ -1,76 +1,75 @@
 ---
-title: "Work with environments"
-description: "Understand the concepts behind environments in n8n."
+title: "使用环境"
+description: "了解 n8n 中环境背后的概念。"
 ---
 
 
-Understand the concepts behind environments in n8n.
+了解 n8n 中环境背后的概念。
 
-Environments (Classic) in n8n let you change and test workflows in a development instance without breaking production: each environment is an n8n instance linked to a Git branch.
+n8n 的环境（经典版）让你在开发实例中修改和测试工作流，而不影响生产环境：每个环境就是一个连接到某个 Git 分支的 n8n 实例。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-Environments (Classic) are available on:
+环境（经典版）可用于：
 
-* **n8n Cloud:** Enterprise
-* **Self-hosted:** Business, Enterprise
+* **n8n Cloud**：企业版
+* **自托管**：Business、企业版
 
-Environments (Classic) are available from n8n 1.1.0.
+环境（经典版）自 n8n 1.1.0 起可用。
 :::
 
 :::note
-**New version available**
+**新版本已推出**
 
-These pages cover Environments (Classic). For the new version, see [Environments](/administer/environments/). Environments are available on n8n Cloud Enterprise and self-hosted Enterprise from n8n 2.47.0. Environments are in Preview and may change in future releases. To compare the versions and upgrade an instance, see [Upgrade from Environments (Classic)](/administer/environments/upgrade-from-environments-classic/).
+这些页面介绍的是环境（经典版）。新版本参见 [环境](/administer/environments/)。环境自 n8n 2.47.0 起在 n8n Cloud 企业版和自托管企业版上可用。环境目前处于 Preview 阶段，未来版本可能变化。要对比两个版本并升级实例，参见 [从环境（经典版）升级](/administer/environments/upgrade-from-environments-classic/)。
 :::
 
-n8n has built its environments feature on top of Git, a version control software. This document helps you understand:
+n8n 的环境功能构建在版本控制软件 Git 之上。本文档帮助你了解：
 
-* The purpose of environments.
-* How environments work in n8n.
+* 环境的用途。
+* 环境在 n8n 中如何运作。
 
-## Environments: What and why <a id="environments-what-and-why"></a>
+## 环境：是什么、为什么 <a id="environments-what-and-why"></a>
 
-In software development, the environment is all the infrastructure and tooling around the code, including the tools that run the software, and the specific configuration of those tools. For a more detailed introduction to environments in software development, refer to [Codecademy | Environments](https://www.codecademy.com/article/environments).
+在软件开发中，环境是围绕代码的全部基础设施与工具，包括运行软件的工具，以及这些工具的具体配置。想更深入地了解软件开发中的环境，参见 [Codecademy | Environments](https://www.codecademy.com/article/environments)。
 
-Low-code development in n8n is similar. n8n is where you build and run your workflows. Your instance may have particular configurations: on Cloud, n8n determines the configuration. On self-hosted instances, there are extensive [configuration options](/deploy/host-n8n/configure-n8n/basic-configuration/). You may also have made changes to the settings of your instance. This combination of n8n and your instance's specific configuration and settings is the environment your workflows run in.
+n8n 中的低代码开发与此类似。n8n 是你构建和运行工作流的地方。你的实例可能有特定的配置：在 Cloud 上，配置由 n8n 决定；在自托管实例上，则有大量[配置选项](/deploy/host-n8n/configure-n8n/basic-configuration/)可供调整。你自己也可能改过实例的设置。n8n 加上你实例的特定配置和设置，就构成了你的工作流运行所处的环境。
 
-There are advantages to having more than one environment. A common pattern is to have different environments for development and production:
+拥有多个环境有不少好处。一种常见模式是为开发和生产设置不同的环境：
 
-* Development: do work and make changes.
-* Production: the live environment.
+* 开发：开展工作并做出修改。
+* 生产：线上运行的环境。
 
-A setup like this helps you make changes to workflows without breaking workflows that are in use.
+这样的设置让你可以修改工作流，而不破坏正在使用的工作流。
 
-## Environments in n8n <a id="environments-in-n8n"></a>
+## n8n 中的环境 <a id="environments-in-n8n"></a>
 
-In n8n, an environment comprises two parts, an n8n instance and a Git branch:
+在 n8n 中，环境由两部分组成：一个 n8n 实例和一个 Git 分支：
 
-* The n8n instance is where you build and run workflows.
-* The Git branch stores copies of the workflows, as well as tags, and variable and credential stubs.
+* n8n 实例是你构建和运行工作流的地方。
+* Git 分支存储工作流的副本，以及标签、变量存根和凭据存根。
 
-n8n doesn't sync credentials and variable values with Git. You must set up the credentials and variable values manually when setting up a new instance. For more information, refer to [Push and pull | What gets committed](/administer/use-source-control-and-environments/push-and-pull-changes/#what-gets-committed).
+n8n 不会把凭据和变量值同步到 Git。你在设置新实例时必须手动配置凭据和变量值。更多信息参见 [推送与拉取 | 什么会被提交](/administer/use-source-control-and-environments/push-and-pull-changes/#what-gets-committed)。
 
-How you copy work between environments depends on your branch and n8n instance configuration:
+如何在环境之间复制工作，取决于你的分支和 n8n 实例配置：
 
-* Multiple instances, one branch: you can push from one instance to the Git branch, then pull the work to another instance.
-* Multiple instances, multiple branches: you need to create a pull request and merge in your Git provider. For example, if you have development, test, and production branches, each linked to their own instance, you need to merge the development branch into test to make the work from the development instance available on the test instance. Refer to [Copy work between environments](/administer/use-source-control-and-environments/move-work-between-environments/) for more information, including steps to partially automate the process.
+* 多实例、单分支：你可以从一个实例推送到 Git 分支，再把工作拉取到另一个实例。
+* 多实例、多分支：你需要在 Git 提供商处创建 pull request 并合并。例如，如果你有开发、测试和生产分支，各自连接一个实例，就需要把开发分支合并到测试分支，才能让开发实例的工作在测试实例上可用。更多信息（包括部分自动化这一过程的步骤）参见 [在环境之间迁移工作](/administer/use-source-control-and-environments/move-work-between-environments/)。
 
-For detailed guidance on pushing and pulling work, refer to [Push and pull](/administer/use-source-control-and-environments/push-and-pull-changes/).
+要了解推送与拉取工作的详细指引，参见 [推送与拉取](/administer/use-source-control-and-environments/push-and-pull-changes/)。
 
-Refer to [Set up source control](/administer/use-source-control-and-environments/set-up-source-control/) to learn more about linking your n8n instance to Git, or follow the [Tutorial: Create environments with source control](/administer/use-source-control-and-environments/tutorial-create-environments-with-source-control/) to set up your environments using one of n8n's recommended configurations.
+参见 [设置源码管理](/administer/use-source-control-and-environments/set-up-source-control/) 进一步了解如何把 n8n 实例连接到 Git，或按照 [教程：使用源码管理创建环境](/administer/use-source-control-and-environments/tutorial-create-environments-with-source-control/)，用 n8n 推荐的配置之一搭建你的环境。
 
-## Related resources
+## 相关资源
 
-* [Use source control and environments](/administer/use-source-control-and-environments/)
-* [Understand source control](/administer/use-source-control-and-environments/understand-source-control/)
-* [Use Git in n8n](/administer/use-source-control-and-environments/use-git-in-n8n/)
-* [Choose branching patterns](/administer/use-source-control-and-environments/choose-branching-patterns/)
-* [Set up source control](/administer/use-source-control-and-environments/set-up-source-control/)
-* [Push and pull changes](/administer/use-source-control-and-environments/push-and-pull-changes/)
-* [Compare versions](/administer/use-source-control-and-environments/compare-versions/)
-* [Move work between environments](/administer/use-source-control-and-environments/move-work-between-environments/)
-* [Use environments programmatically with the public API](/administer/use-source-control-and-environments/use-environments-via-api/)
-* [Tutorial: Create environments with source control](/administer/use-source-control-and-environments/tutorial-create-environments-with-source-control/)
-
+* [使用源码管理与环境](/administer/use-source-control-and-environments/)
+* [了解源码管理](/administer/use-source-control-and-environments/understand-source-control/)
+* [在 n8n 中使用 Git](/administer/use-source-control-and-environments/use-git-in-n8n/)
+* [选择分支模式](/administer/use-source-control-and-environments/choose-branching-patterns/)
+* [设置源码管理](/administer/use-source-control-and-environments/set-up-source-control/)
+* [推送与拉取更改](/administer/use-source-control-and-environments/push-and-pull-changes/)
+* [比较版本](/administer/use-source-control-and-environments/compare-versions/)
+* [在环境之间迁移工作](/administer/use-source-control-and-environments/move-work-between-environments/)
+* [通过 public API 以编程方式使用环境](/administer/use-source-control-and-environments/use-environments-via-api/)
+* [教程：使用源码管理创建环境](/administer/use-source-control-and-environments/tutorial-create-environments-with-source-control/)

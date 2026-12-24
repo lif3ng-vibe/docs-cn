@@ -22,7 +22,7 @@ n8n Cloud Enterprise 不提供应用。应用自 n8n 3.7.0 起可用。
 :::note
 **预览状态**
 
-应用目前处于预览（Preview）阶段，未来版本可能变化。请勿在生产中依赖它。预览的含义请参阅 [理解功能可用性](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed)。
+应用目前处于预览（Preview）阶段，未来版本可能变化。请勿在生产中依赖它。预览的含义请参阅 [理解功能可用性](/administer/understand-feature-availability/#功能成熟度previewgadeprecated-与-removed)。
 :::
 
 :::note
@@ -34,7 +34,7 @@ n8n Cloud Enterprise 不提供应用。应用自 n8n 3.7.0 起可用。
 * **RBAC 与项目范围限定**
 * **队列模式与多 main**
 
-其他企业版能力要么不适用于应用，要么应用尚不支持。企业版能力完整列表请参阅 [理解功能可用性](/administer/understand-feature-availability/#enterprise-capabilities)。
+其他企业版能力要么不适用于应用，要么应用尚不支持。企业版能力完整列表请参阅 [理解功能可用性](/administer/understand-feature-availability/#企业能力)。
 :::
 
 ## 应用需要什么

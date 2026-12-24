@@ -13,8 +13,8 @@ description: "谁可以使用环境晋升、应用和批准变更，以及可以
 
 环境在以下套餐可用：
 
-* **n8n Cloud：**企业版
-* **自托管：**企业版
+* **n8n Cloud**：企业版
+* **自托管**：企业版
 
 环境自 n8n 2.47.0 起可用。本页介绍的是环境（Environments），而不是当前默认的源码管理功能[环境（Classic）](/administer/use-source-control-and-environments/)。项目级晋升权限自 n8n 3.8.0 起可用。在更早的版本中，只有实例所有者和实例管理员可以晋升、应用和审查晋升。
 :::
@@ -22,7 +22,7 @@ description: "谁可以使用环境晋升、应用和批准变更，以及可以
 :::note
 **预览状态**
 
-环境目前处于预览（Preview）阶段，未来版本可能发生变化。在为生产实例配置之前，请先在测试实例上试用。关于预览阶段的含义，参见[了解功能可用性](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed)。
+环境目前处于预览（Preview）阶段，未来版本可能发生变化。在为生产实例配置之前，请先在测试实例上试用。关于预览阶段的含义，参见[了解功能可用性](/administer/understand-feature-availability/#功能成熟度previewgadeprecated-与-removed)。
 :::
 
 ## 实例级与项目级操作
@@ -85,7 +85,7 @@ n8n 用八个作用域控制晋升。前四个是实例级的，属于实例所�
 
 ## 审查可见性与批准
 
-更改[晋升审查设置](/administer/environments/promotion-reviews/#promotion-reviews-settings)需要 `promotions:manageEnvironments`。
+更改[晋升审查设置](/administer/environments/promotion-reviews/#晋升审查设置)需要 `promotions:manageEnvironments`。
 
 谁能看到并批准一次晋升审查，取决于审查所属的项目：
 

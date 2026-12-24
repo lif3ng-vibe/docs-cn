@@ -335,7 +335,7 @@ Follow the [numbers guidance](#numbers-dates-and-times), plus for n8n instance v
 
 ### Preview status
 
-A Preview feature may change in breaking ways, including API shapes, exports, node parameters, or execution outcomes, and n8n may remove it. Don't rely on it in production workflows. For the full lifecycle, see [Understand feature availability](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed).
+A Preview feature may change in breaking ways, including API shapes, exports, node parameters, or execution outcomes, and n8n may remove it. Don't rely on it in production workflows. For the full lifecycle, see [Understand feature availability](/administer/understand-feature-availability/#功能成熟度previewgadeprecated-与-removed).
 
 Capitalize "Preview" as the maturity label ("is in Preview", "a Preview feature", "In Preview from n8n 2.20.0"). Use "Preview", not "beta". Leave unrelated senses of the word (a link preview, a UI preview action) lowercase. Frontmatter and tag values stay lowercase (`status: preview`, `tag: preview`) as literal identifiers, not prose.
 
@@ -378,14 +378,14 @@ The Data table node is in Preview and may change in future releases.
 
 ### Enterprise readiness
 
-For what Enterprise ready and Limited enterprise readiness mean, and how they differ from Preview, see [Understand feature availability](/administer/understand-feature-availability/#enterprise-readiness).
+For what Enterprise ready and Limited enterprise readiness mean, and how they differ from Preview, see [Understand feature availability](/administer/understand-feature-availability/#企业版就绪度).
 
 Write "Enterprise ready" for a feature that meets every Enterprise requirement that applies to it, and "Limited enterprise readiness" (lowercase "enterprise", the literal label in the n8n interface) for one that doesn't. An Enterprise ready feature carries nothing in the docs, so don't add a hint for it. A feature that isn't available on Enterprise at all doesn't carry this label. That's a plan or platform limit, so use a **Feature availability** hint instead.
 
 **Page or section:** title the hint `**Limited enterprise readiness**`, not `**Feature availability**` or `**Preview status**`.
 
 * Name the feature in the first sentence.
-* List the Enterprise capabilities the feature supports, in a bullet list. Use the names from the [Enterprise capabilities](/administer/understand-feature-availability/#enterprise-capabilities) list.
+* List the Enterprise capabilities the feature supports, in a bullet list. Use the names from the [Enterprise capabilities](/administer/understand-feature-availability/#企业能力) list.
 * If every listed capability has the same level of readiness, say so in the sentence ("partially supports the following Enterprise capabilities") and list the names alone, as on the n8n Assistant page. If the levels differ, put **Full** or **Partial** after each name, as in the example below.
 * End with a sentence saying other Enterprise capabilities either don't apply to the feature or it doesn't support them yet, followed by "See [Understand feature availability](https://github.com/n8n-io/n8n-docs/tree/main/docs/contribute/contribution-guide-for-n8n-docs/link/README.md) for the full list of Enterprise capabilities." Don't list the unsupported or non-applicable capabilities, and don't say whether n8n plans to close a gap.
 

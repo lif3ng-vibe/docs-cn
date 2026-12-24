@@ -3,7 +3,7 @@ title: "Deprecated nodes"
 ---
 
 
-n8n improves its node library over time. This page lists removed nodes (fully removed), deprecated nodes (retired but still functional), and versioned nodes (active with multiple versions available). For what Deprecated and Removed mean for any n8n feature, not just nodes, see [Understand feature availability](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed).
+n8n improves its node library over time. This page lists removed nodes (fully removed), deprecated nodes (retired but still functional), and versioned nodes (active with multiple versions available). For what Deprecated and Removed mean for any n8n feature, not just nodes, see [Understand feature availability](/administer/understand-feature-availability/#功能成熟度previewgadeprecated-与-removed).
 
 ## Deprecated nodes <a id="deprecated-nodes"></a>
 

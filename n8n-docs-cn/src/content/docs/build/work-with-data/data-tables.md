@@ -69,7 +69,7 @@ description: "在项目边界内为工作流提供结构化表格数据管理"
 * 当你的数据表占用接近存储上限的 80% 时，n8n 会显示警告。达到存储上限时会再次出现最终警告。超出上限将禁止向表手动添加数据，并导致工作流在尝试插入或更新数据时执行出错。
 * 默认情况下，在项目中创建的数据表对该项目的所有成员可见。
 * 管理员（Admin）和所有者（Owner）可以查看所有用户（User）的数据表。
-* 每个数据表只属于一个项目。与工作流和凭据不同，数据表不能单独共享。Data Table 节点只会使用与工作流同项目的数据表，会拒绝来自其他项目的表，即使你有权访问那个项目。关于项目隔离了哪些内容，请参考[在项目中组织工作](/administer/manage-users-and-access/organize-work-in-projects/#what-projects-isolate-and-what-they-dont)。
+* 每个数据表只属于一个项目。与工作流和凭据不同，数据表不能单独共享。Data Table 节点只会使用与工作流同项目的数据表，会拒绝来自其他项目的表，即使你有权访问那个项目。关于项目隔离了哪些内容，请参考[在项目中组织工作](/administer/manage-users-and-access/organize-work-in-projects/#项目隔离什么不隔离什么)。
 * 不支持从 Code 节点直接以编程方式访问数据表。你无法通过内置方法或变量访问数据表的值。
 
 ## 数据表与变量的对比 <a id="data-tables-versus-variables"></a>

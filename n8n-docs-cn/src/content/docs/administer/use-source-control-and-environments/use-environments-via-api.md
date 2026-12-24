@@ -104,7 +104,7 @@ curl --request GET \
 * 开发实例的 API key 拥有 `sourceControl:read` 和 `sourceControl:push`。
 * 生产实例的 API key 拥有 `sourceControl:read` 和 `sourceControl:pull`。
 
-**1. 在开发实例上预览更改。**调用 `status` 并带上 `direction=push`，查看 n8n 会提交哪些内容：
+**1. 在开发实例上预览更改**。调用 `status` 并带上 `direction=push`，查看 n8n 会提交哪些内容：
 
 ```curl
 curl --request GET \
@@ -112,7 +112,7 @@ curl --request GET \
 	--header 'X-N8N-API-KEY: <DEV-API-KEY>'
 ```
 
-**2. 从开发环境推送到 Git。**发送一条提交信息以及要推进的文件，在 `fileNames` 中以 `id`/`type` 对列出。要整体推进就包含第 1 步 `status` 响应中的每个文件；要推进一部分就选一个子集：
+**2. 从开发环境推送到 Git**。发送一条提交信息以及要推进的文件，在 `fileNames` 中以 `id`/`type` 对列出。要整体推进就包含第 1 步 `status` 响应中的每个文件；要推进一部分就选一个子集：
 
 ```curl
 curl --request POST \
@@ -130,7 +130,7 @@ curl --request POST \
 	}'
 ```
 
-**3. 在生产实例上预览更改。**在 n8n 真正动手之前，调用 `status` 并带上 `direction=pull`，查看它将应用哪些内容：
+**3. 在生产实例上预览更改**。在 n8n 真正动手之前，调用 `status` 并带上 `direction=pull`，查看它将应用哪些内容：
 
 ```curl
 curl --request GET \
@@ -138,7 +138,7 @@ curl --request GET \
 	--header 'X-N8N-API-KEY: <PROD-API-KEY>'
 ```
 
-**4. 拉取到生产环境。**生产实例读取同一个分支并应用更改。用 `force` 接受传入的版本，并设置 `autoPublish` 让工作流在到达时即发布：
+**4. 拉取到生产环境**。生产实例读取同一个分支并应用更改。用 `force` 接受传入的版本，并设置 `autoPublish` 让工作流在到达时即发布：
 
 ```curl
 curl --request POST \
@@ -163,7 +163,7 @@ curl --request POST \
 
 要按计划把实例版本化到 Git，可以获取所有符合条件的文件，并定时把全部内容推送上去。通过 cron 任务、CI 流水线，或使用 [Schedule Trigger](/integrations/builtin/core-nodes/n8n-nodes-base-scheduletrigger/) 的 n8n 工作流来运行
 
-**1. 获取所有符合条件的文件。**调用 `status` 并带上 `direction=push`：
+**1. 获取所有符合条件的文件**。调用 `status` 并带上 `direction=push`：
 
 ```curl
 curl --request GET \
@@ -171,7 +171,7 @@ curl --request GET \
 	--header 'X-N8N-API-KEY: <YOUR-API-KEY>'
 ```
 
-**2. 推送完整列表。**把 `status` 响应返回的每个文件映射到它的 `id` 和 `type`，并作为 `fileNames` 传入。与推进流程不同，这个任务无人值守运行，并把 `force` 设为 `true`。这会跳过冲突检查，总是用实例当前状态覆盖分支。请确保每次定时运行之前，实例上保存的都是你想要的版本，否则可能会覆盖 Git 中更新的更改。
+**2. 推送完整列表**。把 `status` 响应返回的每个文件映射到它的 `id` 和 `type`，并作为 `fileNames` 传入。与推进流程不同，这个任务无人值守运行，并把 `force` 设为 `true`。这会跳过冲突检查，总是用实例当前状态覆盖分支。请确保每次定时运行之前，实例上保存的都是你想要的版本，否则可能会覆盖 Git 中更新的更改。
 
 ```curl
 curl --request POST \

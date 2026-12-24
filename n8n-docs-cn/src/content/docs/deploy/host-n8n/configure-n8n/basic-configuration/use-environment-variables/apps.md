@@ -17,7 +17,7 @@ description: "在自托管 n8n 实例上配置 n8n 应用的环境变量，包�
 :::note
 **Preview 状态**
 
-应用处于 Preview 阶段，未来版本中可能变化。请不要在生产环境中依赖它。Preview 的含义请参阅[了解功能可用性](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed)。
+应用处于 Preview 阶段，未来版本中可能变化。请不要在生产环境中依赖它。Preview 的含义请参阅[了解功能可用性](/administer/understand-feature-availability/#功能成熟度previewgadeprecated-与-removed)。
 :::
 
 "在每个 main 实例中"生效的限额在 multi-main 部署中按每个 main 实例分别计算。例如，在有两个 main 实例时，按默认的 `N8N_APPS_API_MAX_CONCURRENT_RUNS`，整个实例最多可同时运行 40 个应用工作流。

@@ -115,7 +115,7 @@ n8n 工作流可以调用自己实例的 n8n API，例如使用 **n8n** 节点�
 
 在设置或通过 API 所做的更改会立即生效，无需重启 n8n。
 
-在设置或通过 API 开启、关闭速率限制，或修改某个限制或窗口时，n8n 会向订阅了它的每个日志流目标发送一条审计事件。参阅[公共 API 速率限制事件](/administer/observe-and-log/stream-logs-to-external-systems/#public-api-rate-limit-events)。
+在设置或通过 API 开启、关闭速率限制，或修改某个限制或窗口时，n8n 会向订阅了它的每个日志流目标发送一条审计事件。参阅[公共 API 速率限制事件](/administer/observe-and-log/stream-logs-to-external-systems/#public-api-速率限制事件)。
 
 ### 在 n8n 设置中
 

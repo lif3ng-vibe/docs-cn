@@ -59,7 +59,7 @@ For deeper Microsoft 365 integration, the [Microsoft Agent 365 Trigger node](#mi
 :::caution
 **Preview status**
 
-n8n Agents, and the Microsoft Teams channel, are in [Preview](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed). Test before you publish, and require approval on tools that write to your systems.
+n8n Agents, and the Microsoft Teams channel, are in [Preview](/administer/understand-feature-availability/#功能成熟度previewgadeprecated-与-removed). Test before you publish, and require approval on tools that write to your systems.
 :::
 
 Learn more in [Connect an agent to Microsoft Teams](/build/build-and-manage-agents/microsoft-teams/).
@@ -141,7 +141,7 @@ A few things to know about the channel:
 :::caution
 **Preview status**
 
-n8n Agents and the WhatsApp channel are in [Preview](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed). They can make mistakes, and their behavior may change while they're in development. Test before you publish, and require approval on tools that write to your systems.
+n8n Agents and the WhatsApp channel are in [Preview](/administer/understand-feature-availability/#功能成熟度previewgadeprecated-与-removed). They can make mistakes, and their behavior may change while they're in development. Test before you publish, and require approval on tools that write to your systems.
 :::
 
 Learn more in [Connect an Agent to WhatsApp](/build/build-and-manage-agents/whatsapp/).
@@ -155,7 +155,7 @@ You can now see how many tokens each turn of an agent session used, and what it 
 :::caution
 **Preview status**
 
-Agents are in [Preview](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed) and may change. Avoid relying on them in production.
+Agents are in [Preview](/administer/understand-feature-availability/#功能成熟度previewgadeprecated-与-removed) and may change. Avoid relying on them in production.
 :::
 
 Learn more in [Build and manage agents](/build/build-and-manage-agents/).
@@ -195,7 +195,7 @@ Learn more in [Connect an agent to your app with the API channel](/build/build-a
 :::caution
 **Preview status**
 
-n8n Agents and the API channel are in [Preview](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed). They can make mistakes, and their behavior may change while they're in development. Test before you publish, and require approval on tools that write to your systems.
+n8n Agents and the API channel are in [Preview](/administer/understand-feature-availability/#功能成熟度previewgadeprecated-与-removed). They can make mistakes, and their behavior may change while they're in development. Test before you publish, and require approval on tools that write to your systems.
 :::
 
 ## Archive and restore agents
@@ -215,7 +215,7 @@ On the n8n MCP server, the `archive_agent` tool replaces `delete_agent`. For pac
 :::caution
 **Preview status**
 
-Agents, including archive and restore, are in [Preview](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed) and may change. Avoid relying on them in production.
+Agents, including archive and restore, are in [Preview](/administer/understand-feature-availability/#功能成熟度previewgadeprecated-与-removed) and may change. Avoid relying on them in production.
 :::
 
 Learn more in [Build and manage agents](/build/build-and-manage-agents/).
@@ -263,7 +263,7 @@ You can now set a Slack agent to reply only when someone @mentions it. Until now
 :::caution
 **Preview status**
 
-Agents are in [Preview](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed) and may change. Avoid relying on them in production.
+Agents are in [Preview](/administer/understand-feature-availability/#功能成熟度previewgadeprecated-与-removed) and may change. Avoid relying on them in production.
 :::
 
 Learn more in [Reach agents from other places](/build/build-and-manage-agents/#从其他地方访问智能体).
@@ -316,7 +316,7 @@ When a promotion opens a merge request, reviewers open the review in n8n and see
 
 The merge request gate is optional per environment. Turn on Open a merge request in GitLab when you want a review step before changes reach the branch, or leave it off to commit directly. Nothing about your repository setup changes either way.
 
-Learn more in the [GitLab setup](/administer/environments/git-based-promotion/gitlab/) and [Promotion reviews with GitLab](/administer/environments/promotion-reviews/#promotion-reviews-with-gitlab).
+Learn more in the [GitLab setup](/administer/environments/git-based-promotion/gitlab/) and [Promotion reviews with GitLab](/administer/environments/promotion-reviews/#配合-gitlab-使用晋升审查).
 
 :::caution
 **Preview feature**
@@ -337,7 +337,7 @@ You can now run agents on Gemini models through Google Vertex AI, which helps te
 :::caution
 **Preview status**
 
-Agents are in [Preview](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed) and may change. Avoid relying on them in production.
+Agents are in [Preview](/administer/understand-feature-availability/#功能成熟度previewgadeprecated-与-removed) and may change. Avoid relying on them in production.
 :::
 
 ## Control how agents fill workflow tool inputs
@@ -355,7 +355,7 @@ Existing tools keep working, because inputs default to the agent filling them. T
 :::caution
 **Preview status**
 
-Agents are in [Preview](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed) and may change. Avoid relying on them in production.
+Agents are in [Preview](/administer/understand-feature-availability/#功能成熟度previewgadeprecated-与-removed) and may change. Avoid relying on them in production.
 :::
 
 Learn more in [Add tools](/build/build-and-manage-agents/#添加工具).

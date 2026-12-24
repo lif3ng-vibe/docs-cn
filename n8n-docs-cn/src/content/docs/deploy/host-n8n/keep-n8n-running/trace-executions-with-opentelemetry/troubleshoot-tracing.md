@@ -11,7 +11,7 @@ description: "解决用 OpenTelemetry 追踪 n8n 时追踪、span 和属性缺�
 :::note
 **预览状态**
 
-OpenTelemetry 追踪处于预览（Preview）阶段，后续版本可能变化。请避免在生产工作流中依赖它。Preview 的含义请参阅[了解功能可用性](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed)。
+OpenTelemetry 追踪处于预览（Preview）阶段，后续版本可能变化。请避免在生产工作流中依赖它。Preview 的含义请参阅[了解功能可用性](/administer/understand-feature-availability/#功能成熟度previewgadeprecated-与-removed)。
 :::
 
 ## 后端中没有出现追踪 <a id="no-traces-appear-in-your-backend"></a>

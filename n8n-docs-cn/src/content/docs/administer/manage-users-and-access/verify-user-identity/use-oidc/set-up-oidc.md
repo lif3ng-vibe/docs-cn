@@ -239,7 +239,7 @@ curl -H "Authorization: Bearer <access-token>" https://<your-okta-domain>/oauth2
    * **Client ID**：在 **Settings** 标签页中找到。
    * **Client Secret**：在 **Settings** 标签页中找到。
    * **Discovery Endpoint**：`https://{your-auth0-domain}.auth0.com/.well-known/openid-configuration`。
-4. **在 n8n 中完成 OIDC 配置：**
+4. **在 n8n 中完成 OIDC 配置**：
    * **Discovery Endpoint**：填入来自 Auth0 的发现端点 URL。
    * **Client ID**：填入你在 Auth0 设置中找到的 client ID。
    * **Client Secret**：填入你在 Auth0 设置中找到的 client secret。

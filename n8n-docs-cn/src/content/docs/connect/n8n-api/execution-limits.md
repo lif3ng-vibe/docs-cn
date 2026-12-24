@@ -11,7 +11,7 @@ description: "使用 n8n 公共 API 设置实例、项目和个人项目的执�
 :::note
 **预览状态**
 
-执行限制与用量端点目前处于预览（Preview）阶段，后续版本可能在不进行大版本变更的情况下调整。请勿在生产环境中依赖它们。Preview 的含义详见[了解功能可用性](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed)。
+执行限制与用量端点目前处于预览（Preview）阶段，后续版本可能在不进行大版本变更的情况下调整。请勿在生产环境中依赖它们。Preview 的含义详见[了解功能可用性](/administer/understand-feature-availability/#功能成熟度previewgadeprecated-与-removed)。
 :::
 
 :::note
@@ -109,7 +109,7 @@ n8n 在每次计入的工作流执行之前检查两个限制：实例限制和�
 
 ## 设置实例限制
 
-你也可以在 n8n UI 中设置实例限制。参阅[在实例设置中设置实例限制](/administer/policies-and-limits/limit-workflow-executions/#set-the-instance-limit-in-instance-settings)。
+你也可以在 n8n UI 中设置实例限制。参阅[在实例设置中设置实例限制](/administer/policies-and-limits/limit-workflow-executions/#在-instance-settings-中设置实例限制)。
 
 以下请求将实例限制为每月 100,000 次执行。通过 `PUT /api/v1/execution-limits/instance` 发送：
 
@@ -242,7 +242,7 @@ n8n 在每次计入的工作流执行之前检查两个限制：实例限制和�
 * **周期按 UTC 计算**。一天从 UTC 00:00 开始。一周从周一 UTC 00:00 开始。一个月即 UTC 日历月。
 * **计数可能滞后约 10 秒**。计数尚未包含最近发生的执行。
 * **计数从执行限制开启时开始**。n8n 从实例开启执行限制那一刻起开始统计执行。第一个周期可能不完整。
-* **只有工作流执行计入**。智能体消息和智能体执行不计入。完整的计入清单参阅[哪些执行计入限制](/administer/policies-and-limits/limit-workflow-executions/#what-counts-toward-a-limit)。
+* **只有工作流执行计入**。智能体消息和智能体执行不计入。完整的计入清单参阅[哪些执行计入限制](/administer/policies-and-limits/limit-workflow-executions/#什么会计入限制)。
 * **无限制即 `null`**。当实例或项目没有上限时，`maxExecutions` 和 `remaining` 为 `null`。
 * **用量可能超过上限**。`workflowExecutions` 可能高于 `maxExecutions`，例如在你调低限制之后。此时 `remaining` 为 0，永不为负。
 

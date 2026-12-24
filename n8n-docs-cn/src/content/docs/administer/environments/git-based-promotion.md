@@ -13,8 +13,8 @@ description: "环境如何使用 Git 仓库和分支、n8n 支持哪些 Git 提�
 
 环境在以下套餐可用：
 
-* **n8n Cloud：**企业版
-* **自托管：**企业版
+* **n8n Cloud**：企业版
+* **自托管**：企业版
 
 环境自 n8n 2.47.0 起可用。本页介绍的是环境（Environments），而不是当前默认的源码管理功能[环境（Classic）](/administer/use-source-control-and-environments/)。
 :::
@@ -22,7 +22,7 @@ description: "环境如何使用 Git 仓库和分支、n8n 支持哪些 Git 提�
 :::note
 **预览状态**
 
-环境目前处于预览（Preview）阶段，未来版本可能发生变化。在为生产实例配置之前，请先在测试实例上试用。关于预览阶段的含义，参见[了解功能可用性](/administer/understand-feature-availability/#feature-maturity-preview-ga-deprecated-and-removed)。
+环境目前处于预览（Preview）阶段，未来版本可能发生变化。在为生产实例配置之前，请先在测试实例上试用。关于预览阶段的含义，参见[了解功能可用性](/administer/understand-feature-availability/#功能成熟度previewgadeprecated-与-removed)。
 :::
 
 ## n8n 会向仓库写入什么
@@ -71,8 +71,8 @@ GitHub、Bitbucket 和其他 Git 托管服务通过 Generic Git 接入，不支�
 
 对于通过 HTTPS 访问的自托管 GitLab，请按[自托管的 n8n](#自托管的-n8n)的说明把两项都配置好：
 
-* **Git 操作：**设置 `GIT_SSL_CAINFO` 或 `GIT_SSL_CAPATH`。n8n 不会把其他 Git SSL 变量（例如 `GIT_SSL_NO_VERIFY`）传给 Git。
-* **GitLab API 调用：**配置自定义证书颁发机构。
+* **Git 操作**：设置 `GIT_SSL_CAINFO` 或 `GIT_SSL_CAPATH`。n8n 不会把其他 Git SSL 变量（例如 `GIT_SSL_NO_VERIFY`）传给 Git。
+* **GitLab API 调用**：配置自定义证书颁发机构。
 
 Git 证书失败只会显示为"Could not complete the Git operation"。这些设置不适用于 SSH 远程仓库。不要关闭证书校验。
 

@@ -26,7 +26,7 @@ description: "在 n8n 中把工作流和凭据在项目或用户之间移动，�
 4. 确认你了解移动的影响：如果目标项目中没有工作流所需的凭据，工作流可能停止运行，且 n8n 会移除当前所有单独共享。
 5. 确认移动。
 
-把工作流移动到另一个项目时，[工作流执行限制](/administer/policies-and-limits/limit-workflow-executions/#what-happens-when-you-move-a-workflow-to-another-project)会把过去的执行计入原项目。目标项目的限额从下一次执行开始生效。
+把工作流移动到另一个项目时，[工作流执行限制](/administer/policies-and-limits/limit-workflow-executions/#把工作流移动到其他项目时会发生什么)会把过去的执行计入原项目。目标项目的限额从下一次执行开始生效。
 
 ## 相关资源
 

@@ -13,8 +13,8 @@ description: "在 n8n Cloud 或自托管 n8n 实例上设置用户管理。"
 
 用户管理（包括添加和移除用户）在以下套餐可用：
 
-* **n8n Cloud：**Starter、Pro、企业版
-* **自托管：**社区版、注册社区版、Business、企业版
+* **n8n Cloud**：Starter、Pro、企业版
+* **自托管**：社区版、注册社区版、Business、企业版
   :::
 
 ## 在 n8n Cloud 上设置用户管理 <a id="set-up-user-management-on-n8n-cloud"></a>

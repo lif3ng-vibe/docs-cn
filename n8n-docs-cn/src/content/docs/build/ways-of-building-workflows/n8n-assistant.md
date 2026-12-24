@@ -34,7 +34,7 @@ n8n Assistant 属于"企业级能力有限"状态。它对以下企业版能力�
 * **队列模式与多主节点**
 * **环境与源码管理**
 
-其他企业版能力要么不适用于 n8n Assistant，要么它尚未支持。完整的企业版能力列表请参考[了解功能可用性](/administer/understand-feature-availability/#enterprise-capabilities)。
+其他企业版能力要么不适用于 n8n Assistant，要么它尚未支持。完整的企业版能力列表请参考[了解功能可用性](/administer/understand-feature-availability/#企业能力)。
 :::
 
 n8n Assistant 可能出错。在把生成的工作流用于生产之前，请务必先审查。
