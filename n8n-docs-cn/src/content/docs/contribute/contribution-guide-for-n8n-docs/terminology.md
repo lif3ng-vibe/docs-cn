@@ -1,147 +1,146 @@
 ---
-title: "Terminology and naming"
-description: "The official n8n terms to use in documentation, with the non-official terms to avoid."
+title: "术语与命名"
+description: "应当使用的 n8n 官方术语，以及应避免的非官方说法。"
 ---
 
 
-The official n8n terms to use in documentation, with the non-official terms to avoid.
+应当使用的 n8n 官方术语，以及应避免的非官方说法。
 
-This page is a companion to the [style guide](/contribute/contribution-guide-for-n8n-docs/style-guide-for-n8n-docs/): the style guide covers writing style, formatting, and structure, and this page is the source of truth for product terminology.
+本页是[风格指南](/contribute/contribution-guide-for-n8n-docs/style-guide-for-n8n-docs/)的配套页：风格指南涵盖写作风格、排版和结构，本页则是产品术语的权威来源。
 
-n8n Docs aims to use the same term for the same concept on every page, and to prefer the official product term over a plausible synonym. Consistent terminology helps our readers, and directly improves how AI tools (search, the docs assistant, and coding agents) find and use the docs.
+n8n Docs 致力于在每一页对同一概念使用同一个术语，并优先采用官方产品术语，而不是貌似合理的同义词。一致的术语能帮助读者，也直接改善 AI 工具（搜索、文档助手和编码智能体）查找和使用文档的效果。
 
-## Casing
+## 大小写
 
-* **In prose, use sentence case:** "Add a trigger node", "create a sub-workflow".
-* **For a literal UI label or node name, use bold with the product's exact casing:** "Select **Add trigger**", "the **HTTP Request** node". Match what the interface shows.
-* **Write the product name as `n8n`,** always lowercase, even at the start of a sentence.
+* **行文使用句首大写**（sentence case）："Add a trigger node"、"create a sub-workflow"。
+* **逐字引用 UI 标签或节点名时，用加粗并保留产品的原始大小写**："Select **Add trigger**"、"the **HTTP Request** node"。与界面显示保持一致。
+* **产品名一律写作 `n8n`**，始终小写，即使出现在句首。
 
-## Core concepts
+## 核心概念
 
-| Do use                            | Don't use                                                                 |
-| --------------------------------- | ------------------------------------------------------------------------- |
-| workflow                          | flow, automation (as a noun for the whole thing), scenario, pipeline, zap |
-| node                              | step, block, action, module                                               |
-| execution (one run of a workflow) | run (as a noun), job, invocation                                          |
+| 应使用 | 避免使用 |
+| --- | --- |
+| workflow | flow, automation（指代整体时的名词用法）, scenario, pipeline, zap |
+| node | step, block, action, module |
+| execution（工作流的一次运行） | run（作名词时）, job, invocation |
 
-## Workflow lifecycle
+## 工作流生命周期
 
-| Do use                                            | Don't use                                                       |
-| ------------------------------------------------- | --------------------------------------------------------------- |
+| 应使用 | 避免使用 |
+| --- | --- |
 | publish, unpublish a workflow; published workflow | activate, deactivate, enable, disable, turn on, go live, deploy |
-| run, execute a workflow (verb)                    | kick off, fire                                                  |
-| pin data; pinned data                             | mock data, freeze data, lock data, sample data                  |
+| run, execute a workflow（作动词） | kick off, fire |
+| pin data; pinned data | mock data, freeze data, lock data, sample data |
 
-## Nodes
+## 节点
 
-| Do use                                                       | Don't use                                                               |
-| ------------------------------------------------------------ | ----------------------------------------------------------------------- |
-| app node                                                     | integration node, service node                                          |
-| core node                                                    | system node                                                             |
-| cluster node; root node; sub-node                            | parent node, child node, super node                                     |
-| community node (installable, community-published)            | custom node, third-party node, plugin, add-on                           |
-| Execute Sub-workflow Trigger node; Execute Sub-workflow node | Execute Workflow Trigger node, Execute Workflow node (deprecated names) |
-| AI Agent node                                                | Agent node (bare)                                                       |
+| 应使用 | 避免使用 |
+| --- | --- |
+| app node | integration node, service node |
+| core node | system node |
+| cluster node; root node; sub-node | parent node, child node, super node |
+| community node（可安装、由社区发布的节点） | custom node, third-party node, plugin, add-on |
+| Execute Sub-workflow Trigger node; Execute Sub-workflow node | Execute Workflow Trigger node, Execute Workflow node（已弃用名称） |
+| AI Agent node | Agent node（不带 AI 的裸称） |
 
-## Credentials and connections
+## 凭据与连线
 
-| Do use                                                   | Don't use                                  |
-| -------------------------------------------------------- | ------------------------------------------ |
-| credential (stores authentication details for a service) | connection (as a synonym for a credential) |
-| connection (a link between two nodes on the canvas)      | wire, link                                 |
+| 应使用 | 避免使用 |
+| --- | --- |
+| credential（存储某个服务的身份验证信息） | connection（作为 credential 的同义词时） |
+| connection（画布上两个节点之间的连线） | wire, link |
 
-n8n's own interface sometimes labels a credential's authentication link as a "connection" (for example, a private credential's sharing message). In docs, keep the two separate: a **credential** authenticates with a service; a **connection** joins nodes on the canvas.
+n8n 自己的界面有时会把凭据的认证链接标记为"connection"（例如私有凭据的共享提示消息）。在文档中要把这两个概念区分开：**凭据**（credential）负责向服务进行身份验证；**连线**（connection）负责在画布上连接节点。
 
-## Canvas and editor
+## 画布与编辑器
 
-Two casing rules: **bold** a term only when it's the direct target of a select/click/open instruction, not when it's just naming a location. **Capitalize** only the head word of a defined element's name (for example "Workflow menu", never "Workflow Menu").
+两条大小写规则：仅当术语是选择/点击/打开操作的直接对象时才**加粗**，仅仅指明位置时不要加粗。已定义元素的名称只**将首词大写**（例如"Workflow menu"，而不是"Workflow Menu"）。
 
-| Do use                                                                                                                                | Don't use                                                                    |
-| ------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| canvas                                                                                                                                | editor board, diagram, workspace, graph                                      |
-| sticky note                                                                                                                           | comment, annotation, label, memo                                             |
-| sub-workflow                                                                                                                          | subworkflow, sub workflow, subflow, child workflow, nested workflow          |
-| left menu (app-wide left nav containing Overview, Projects, Favorites, etc.)                                                          | sidebar, left sidebar, navigation menu, main menu                            |
-| Canvas header (top bar of the canvas, containing project/workflow name, Workflow menu, editor/executions/evaluations toggle, Publish) | top navigation bar, top menu                                                 |
-| Workflow menu (horizontal ⋯ icon) situated in the Canvas header                                                                       | three dots icon, the three dots, Options (reserved for the vertical icon)    |
-| Options menu (vertical ⋮ icon; a per-row/per-item menu, not a canvas element)                                                         | three-dot menu (ambiguous orientation), three dots menu                      |
-| Nodes panel (opens from the canvas's **+** button)                                                                                    | Node Panel (capitalized singular), add node menu, "What happens next?" panel |
-| Node details view (opens by double-clicking a node)                                                                                   | node editor view, NDV (without defining it first)                            |
-| input panel; output panel (the Node details view's side panes)                                                                        | Input panel/Output panel (capitalized), INPUT/OUTPUT pane                    |
-| Logs panel (bottom of canvas)                                                                                                         | bottom panel, bottom menu, canvas footer                                     |
+| 应使用 | 避免使用 |
+| --- | --- |
+| canvas | editor board, diagram, workspace, graph |
+| sticky note | comment, annotation, label, memo |
+| sub-workflow | subworkflow, sub workflow, subflow, child workflow, nested workflow |
+| left menu（应用级左侧导航，包含 Overview、Projects、Favorites 等） | sidebar, left sidebar, navigation menu, main menu |
+| Canvas header（画布顶栏，包含项目/工作流名称、Workflow menu、编辑器/执行/评估切换开关以及 Publish） | top navigation bar, top menu |
+| Workflow menu（水平 ⋯ 图标），位于 Canvas header 中 | three dots icon, the three dots, Options（该词保留给垂直图标） |
+| Options menu（垂直 ⋮ 图标；针对单行/单条目的菜单，而非画布元素） | three-dot menu（方向含义不明确）, three dots menu |
+| Nodes panel（从画布的 **+** 按钮打开） | Node Panel（大写单数形式）, add node menu, "What happens next?" panel |
+| Node details view（双击节点打开） | node editor view, NDV（未先定义时不要使用） |
+| input panel; output panel（Node details view 的侧边面板） | Input panel/Output panel（大写形式）, INPUT/OUTPUT pane |
+| Logs panel（画布底部） | bottom panel, bottom menu, canvas footer |
 
-+The Workflow menu icon is `three-dots-horizontal.png`; the Options menu icon is `three-dot-options-menu.png`. Use these inline when referring to these menus. See the [style guide](/contribute/contribution-guide-for-n8n-docs/style-guide-for-n8n-docs/#images) for how to format an inline icon.
++Workflow 菜单的图标文件是 `three-dots-horizontal.png`；Options 菜单的图标文件是 `three-dot-options-menu.png`。提到这些菜单时，请内联使用相应图标。内联图标的格式参见[风格指南](/contribute/contribution-guide-for-n8n-docs/style-guide-for-n8n-docs/#图片)。
 
-## AI and agents
+## AI 与智能体
 
-| Do use    | Don't use             |
-| --------- | --------------------- |
+| 应使用 | 避免使用 |
+| --- | --- |
 | sub-agent | subagent, child agent |
 
-n8n has several distinct AI-powered features for building workflows. Each is a specific n8n product name, not a generic description, so don't use them interchangeably:
+n8n 有多个用于构建工作流的 AI 驱动功能。每一个都是特定的 n8n 产品名，而不是泛泛的描述，因此不要把它们混用：
 
-| Do use                                                                                          | Don't use                                            |
-| ----------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| n8n Assistant (chat-based agent: creates, edits, tests, and publishes workflows and agents)     | assistant, the AI, chatbot, AI Assistant             |
-| AI Workflow Builder (legacy, generates and refines a single workflow from a prompt)             | workflow builder, builder                            |
-| Ask n8n AI (legacy help assistant, no longer actively developed, point readers to AI Assistant) | AI assistant (as a synonym for this), help assistant |
+| 应使用 | 避免使用 |
+| --- | --- |
+| n8n Assistant（基于对话的智能体：创建、编辑、测试并发布工作流和智能体） | assistant, the AI, chatbot, AI Assistant |
+| AI Workflow Builder（旧版功能，根据提示词生成并打磨单个工作流） | workflow builder, builder |
+| Ask n8n AI（旧版帮助助手，已不再积极开发，应引导读者使用 AI Assistant） | AI assistant（作为它的同义词时）, help assistant |
 
-## Feature maturity
+## 功能成熟度
 
-| Do use                                            | Don't use                 |
-| ------------------------------------------------- | ------------------------- |
-| Preview (a feature's maturity label, capitalized) | beta, alpha, early access |
+| 应使用 | 避免使用 |
+| --- | --- |
+| Preview（功能的成熟度标签，首字母大写） | beta, alpha, early access |
 
-## Platform and deployment
+## 平台与部署
 
-| Do use                                                                                                                             | Don't use                                                            |
-| ---------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| self-hosted                                                                                                                        | self hosted, on-premise, on-premises, on-prem                        |
-| n8n Cloud                                                                                                                          | Cloud, hosted version, SaaS, the cloud, managed n8n                  |
-| instance (a running n8n system)                                                                                                    | server, box, deployment (as a noun for the running system)           |
-| Enterprise (plan)                                                                                                                  | enterprise edition, premium, paid tier                               |
-| Cloud console (the n8n Cloud web app at app.n8n.cloud where the instance owner manages their instance, plan, billing, and credits) | admin dashboard, admin panel, Cloud dashboard, Cloud admin dashboard |
+| 应使用 | 避免使用 |
+| --- | --- |
+| self-hosted | self hosted, on-premise, on-premises, on-prem |
+| n8n Cloud | Cloud, hosted version, SaaS, the cloud, managed n8n |
+| instance（一个运行中的 n8n 系统） | server, box, deployment（作为名词指运行中的系统时） |
+| Enterprise（套餐） | enterprise edition, premium, paid tier |
+| Cloud console（app.n8n.cloud 上的 n8n Cloud 网页应用，实例所有者在这里管理自己的实例、套餐、账单和额度） | admin dashboard, admin panel, Cloud dashboard, Cloud admin dashboard |
 
-"Deployment" isn't banned outright: it's correct for the act of deploying ("deployment methods", "the deployment finishes") and for a Kubernetes `Deployment` resource. Only replace it with "instance" when it's used as a noun for the running n8n system itself.
+"Deployment"并没有被一刀切地禁用：表示部署这个动作时（"deployment methods"、"the deployment finishes"），以及指 Kubernetes 的 `Deployment` 资源时，它都是正确的。只有当它作为名词指运行中的 n8n 系统本身时，才改用"instance"。
 
-Write "n8n Cloud console" on first mention in a page, to tell it apart from other vendors' consoles such as Google Cloud Console, then "Cloud console" after that. Call the n8n Cloud system the owner manages there an "instance", not a "workspace". The n8n editor's left menu labels its link to the Cloud console **Admin Panel**: use that exact label only in a step that tells the reader to select it.
+在页面内首次提及时写作"n8n Cloud console"，以便与 Google Cloud Console 等其他厂商的控制台区分开，之后再写"Cloud console"。把所有者在其中管理的 n8n Cloud 系统称为"instance"，而不是"workspace"。n8n 编辑器左侧菜单中指向 Cloud console 的链接标签是 **Admin Panel**：只有在指示读者选择它的操作步骤中，才使用这个确切标签。
 
-### Plans and tiers
+### 套餐与版本
 
-Use these exact, capitalized plan names, low to high. Don't invent alternate names for them (for example, "professional plan" or "team tier"):
+请按从低到高的顺序使用这些确切的、首字母大写的套餐名。不要为它们另造名称（例如"professional plan"或"team tier"）：
 
-* **n8n Cloud:** Starter, Pro, Enterprise
-* **Self-hosted:** Community, Registered Community, Business, Enterprise
+* **n8n Cloud**：Starter, Pro, Enterprise
+* **自托管**：Community, Registered Community, Business, Enterprise
 
-To refer to every tier at once, write "All plans" or "All editions" rather than listing them.
+要同时指代所有版本时，写"All plans"或"All editions"，而不是逐一列举。
 
-## Features
+## 功能
 
-| Do use                                                                                  | Don't use                                                                              |
-| --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| project                                                                                 | workspace, team space                                                                  |
-| folder                                                                                  | directory (in the app), group                                                          |
-| environment variable                                                                    | env (as a noun), config var                                                            |
-| data table                                                                              | database table, datatable, the table feature                                           |
-| Environments (the feature); Environments (Classic) (the earlier source control feature) | Environments v2, promotions (as the feature name), Git connections                     |
-| environment (a step in your release process, together with the instance that runs it)   | promotion target, stage (for an environment)                                           |
-| promote to, apply from (an environment)                                                 | promote from, apply to, and push, pull, deploy, or sync as names for promote and apply |
-| provider (connects and authenticates n8n to a Git host)                                 | Git connection, connection (for a provider)                                            |
-| promotion review (the n8n approval step)                                                | merge request or pull request (except when naming the Git host object)                 |
-| Git-based promotion                                                                     | Git sync                                                                               |
+| 应使用 | 避免使用 |
+| --- | --- |
+| project | workspace, team space |
+| folder | directory（在应用内）, group |
+| environment variable | env（作名词时）, config var |
+| data table | database table, datatable, the table feature |
+| Environments（该功能）；Environments (Classic)（较早的源码管理功能） | Environments v2, promotions（作为该功能的名称时）, Git connections |
+| environment（发布流程中的一个环节，连同运行它的实例） | promotion target, stage（指环境时） |
+| promote to, apply from（针对环境时） | promote from, apply to, 以及 push、pull、deploy 或 sync（不要把它们用作 promote 和 apply 的名称） |
+| provider（把 n8n 连接并认证到 Git 托管平台） | Git connection, connection（指 provider 时） |
+| promotion review（n8n 的审批环节） | merge request or pull request（命名 Git 托管平台上的对象时除外） |
+| Git-based promotion | Git sync |
 
-Use "instance" for a running n8n system. Pair the actions with the environment only: you promote to an environment and apply from an environment. For the instances, write "the instance that promotes" (the source instance) and "the instance that applies" (the target instance), not "the instance you promote from" or "the instance you apply to".
+运行中的 n8n 系统一律用"instance"称呼。这些动作只与环境搭配使用：promote to 一个环境、apply from 一个环境。涉及实例时，写"the instance that promotes"（执行 promote 的实例，即源实例）和"the instance that applies"（执行 apply 的实例，即目标实例），而不是"the instance you promote from"或"the instance you apply to"。
 
-## Product and brand names
+## 产品与品牌名称
 
-| Do use                          | Don't use                      |
-| ------------------------------- | ------------------------------ |
-| n8n (lowercase, always)         | N8n, N8N, n8N                  |
+| 应使用 | 避免使用 |
+| --- | --- |
+| n8n（始终小写） | N8n, N8N, n8N |
 | GitHub, npm, JavaScript, OAuth2 | Github, NPM, Javascript, oAuth |
 
-## Related resources
+## 相关资源
 
-* [Contribution guide for n8n Docs](/contribute/contribution-guide-for-n8n-docs/)
-* [Style guide for n8n Docs](/contribute/contribution-guide-for-n8n-docs/style-guide-for-n8n-docs/)
-* [Agent-friendly docs](/contribute/contribution-guide-for-n8n-docs/agent-friendly-docs/)
-
+* [n8n Docs 贡献指南](/contribute/contribution-guide-for-n8n-docs/)
+* [n8n Docs 风格指南](/contribute/contribution-guide-for-n8n-docs/style-guide-for-n8n-docs/)
+* [对智能体友好的文档](/contribute/contribution-guide-for-n8n-docs/agent-friendly-docs/)

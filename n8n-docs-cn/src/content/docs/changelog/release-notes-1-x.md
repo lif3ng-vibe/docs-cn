@@ -1,7 +1,14 @@
 ---
-title: "Release notes 1.x"
-description: "Release notes detailing new features and bug fixes for n8n."
+title: "发布说明 1.x"
+description: "n8n 1.x 的历史发布说明存档（英文原文保留不译）。"
 ---
+
+:::note
+**中文导读（非官方翻译注）**
+
+本页为 n8n 1.x 历史发布说明存档（英文原文保留不译）：逐版本记录当时的新功能与缺陷修复。当前版本的中文功能摘要参见 [Changelog](/changelog/)。
+:::
+
 
 
 Release notes detailing new features and bug fixes for n8n.

@@ -1,7 +1,14 @@
 ---
-title: "Release notes"
-description: "A running log of feature-level updates from each n8n release, newest first."
+title: "发布说明（Release notes）"
+description: "按版本从新到旧列出 n8n 每次发布的功能级更新。"
 ---
+
+:::note
+**中文导读（非官方翻译注）**
+
+本页为 n8n 官方发布说明列表（英文原文保留不译）：按版本从新到旧逐条列出每次发布的功能级更新。当前版本的中文功能摘要参见 [Changelog](/changelog/)；每个版本的完整代码级变更（含缺陷修复与次要改动）见 [GitHub releases](https://github.com/n8n-io/n8n/releases)。
+:::
+
 
 
 A running log of feature-level updates from each n8n release, newest first.

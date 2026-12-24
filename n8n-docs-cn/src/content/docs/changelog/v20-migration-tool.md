@@ -1,118 +1,117 @@
 ---
-title: "v2.0 Migration tool"
-description: "Tool to help you migrate to n8n 2.0"
+title: "v2.0 迁移工具"
+description: "帮助你迁移到 n8n 2.0 的工具"
 ---
 
 
-Tool to help you migrate to n8n 2.0
+帮助你迁移到 n8n 2.0 的工具
 
-The migration tool helps you prepare your n8n instance for upgrading to n8n 2.0 by identifying workflows and configurations that need attention before the upgrade.
+迁移工具（migration tool）会识别出需要在升级前处理的工作流和配置，帮助你为将 n8n 实例升级到 n8n 2.0 做好准备。
 
-![Migration compatibility report showing a workflow-compatible count and Workflow issues / Instance issues tabs](/img/G9vbC5wbmc-migration-tool.png)
+![迁移兼容性报告，显示兼容工作流的数量以及 Workflow issues / Instance issues 标签页](/img/G9vbC5wbmc-migration-tool.png)
 
-You can see all breaking changes for n8n 2.0 [on this page](/changelog/v20-breaking-changes/).
+你可以在[本页](/changelog/v20-breaking-changes/)查看 n8n 2.0 的所有破坏性变更。
 
-## Accessing the Tool <a id="accessing-the-tool"></a>
+## 访问工具 <a id="accessing-the-tool"></a>
 
-Navigate to **Settings > Migration Report** to view your compatibility status.
+导航到 **Settings > Migration Report**（设置 > 迁移报告）即可查看你的兼容状态。
 
 :::note
-**User role access**
+**用户角色权限**
 
-The migration tool is available for global admins only.
+迁移工具仅对全局管理员开放。
 :::
 
-## Understanding Your Migration Status <a id="understanding-your-migration-status"></a>
+## 了解你的迁移状态 <a id="understanding-your-migration-status"></a>
 
-At the top of the page, you'll see:
+页面顶部会显示：
 
-"X out of Y workflows are compatible with n8n 2.0"
+"Y 个工作流中有 X 个与 n8n 2.0 兼容"
 
-This tells you how many workflows will continue working without changes after upgrading. Your goal is to address the issues preventing the remaining workflows from being compatible, as well as global instance issues.
+它告诉你有多少工作流在升级后无需修改即可继续正常运行。你的目标是解决阻碍其余工作流兼容的问题，以及全局的实例问题。
 
-## Viewing Issues <a id="viewing-issues"></a>
+## 查看问题 <a id="viewing-issues"></a>
 
-The tool organizes potential problems into two categories:
+该工具将潜在问题分为两类：
 
-### Workflow Issues Tab <a id="workflow-issues-tab"></a>
+### Workflow Issues 标签页 <a id="workflow-issues-tab"></a>
 
-Shows breaking changes that affect specific workflows in your instance. What you'll see for each issue:
+显示影响你实例中特定工作流的破坏性变更。每个问题会显示：
 
-* **Issue title:** A clear name for the problem
-* **Severity badge (Critical/Medium/Low):** How urgent this is to fix
-  * **Critical:** Fix before upgrading or workflows will fail
-  * **Medium:** May cause unexpected behavior or require attention soon
-  * **Low:** Minor changes or deprecations that won't break functionality
-* **Description:** Explanation of what's changing and why it matters
-* **Documentation link:** Click to read detailed migration explanations
-* **Affected workflow count:** How many of your workflows have this issue
+* **问题标题**：对问题的清晰命名
+* **严重度徽章**（Critical/Medium/Low）：修复的紧迫程度
+  * **Critical**：升级前必须修复，否则工作流会失败
+  * **Medium**：可能导致意外行为，或需要尽快处理
+  * **Low**：不会破坏功能的次要变更或弃用
+* **描述**：说明变更内容及其重要性
+* **文档链接**：点击查看详细的迁移说明
+* **受影响工作流数量**：你的工作流中有多少存在此问题
 
-#### Workflow Issue Detail Page <a id="workflow-issue-detail-page"></a>
+#### 工作流问题详情页 <a id="workflow-issue-detail-page"></a>
 
-Click **X workflows affected** to see all affected workflows. What you'll see for each workflow:
+点击 **X workflows affected**（受影响的 X 个工作流）查看所有受影响的工作流。每个工作流会显示：
 
-* **Name:** The workflow name. Click on the name to open the workflow editor.
-* **State:** Whether workflow is published or not
-* **Node affected:** The list of all the workflow nodes affected by the issue. You can click on each to open the workflow editor with the specific node view opened.
-* **Number of executions:** The total number of executions of the workflow
-* **Last executed:** The date the workflow was last executed
-* **Last updated:** The date the workflow was last updated
+* **名称**：工作流名称。点击名称可打开工作流编辑器。
+* **状态**：工作流是否已发布
+* **受影响节点**：受此问题影响的全部工作流节点列表。点击其中任意节点，可在打开工作流编辑器的同时定位到该节点的视图。
+* **执行次数**：该工作流的执行总次数
+* **最近执行**：工作流最近一次执行的日期
+* **最近更新**：工作流最近一次更新的日期
 
-### Instance Issues Tab <a id="instance-issues-tab"></a>
+### Instance Issues 标签页 <a id="instance-issues-tab"></a>
 
-Shows configuration changes that affect your entire n8n instance, not specific workflows. What you'll see for each issue:
+显示影响整个 n8n 实例（而非特定工作流）的配置变更。每个问题会显示：
 
-* Same information as workflow issues (title, severity, description, docs)
-* **No workflow count:** These are global settings that apply instance-wide
+* 与工作流问题相同的信息（标题、严重度、描述、文档）
+* **无工作流数量**：这些是应用于整个实例的全局设置
 
-The n8n 2.0 migration tool scans your n8n instance to identify potential compatibility issues and configuration changes required for upgrading to n8n 2.0. This reference details each check the tool performs, explains the impact of detected issues, and provides recommendations to prepare your instance for migration.
+n8n 2.0 迁移工具会扫描你的 n8n 实例，识别升级到 n8n 2.0 需要处理的潜在兼容性问题和配置变更。本参考文档详细说明工具执行的每项检查，解释检测到的问题会产生什么影响，并为让实例做好迁移准备提供建议。
 
-## Understanding Empty States <a id="understanding-empty-states"></a>
+## 了解空状态 <a id="understanding-empty-states"></a>
 
-### No Workflow Issues Found <a id="no-workflow-issues-found"></a>
+### 未发现工作流问题 <a id="no-workflow-issues-found"></a>
 
-All your workflows are compatible with n8n 2.0. Check the **Instance Issues** tab to ensure your server configuration is also ready.
+你的所有工作流都与 n8n 2.0 兼容。请检查 **Instance Issues** 标签页，确认服务器配置也已就绪。
 
-### No Instance Issues Found <a id="no-instance-issues-found"></a>
+### 未发现实例问题 <a id="no-instance-issues-found"></a>
 
-Your instance configuration is compatible with n8n 2.0. Check the **Workflow Issues** tab to ensure all workflows are also ready.
+你的实例配置与 n8n 2.0 兼容。请检查 **Workflow Issues** 标签页，确认所有工作流也已就绪。
 
-### Both Tabs Empty <a id="both-tabs-empty"></a>
+### 两个标签页均为空 <a id="both-tabs-empty"></a>
 
-Your n8n instance is fully ready to upgrade to n8n 2.0.
+你的 n8n 实例已完全准备好升级到 n8n 2.0。
 
-## Recommended Workflow <a id="recommended-workflow"></a>
+## 推荐流程 <a id="recommended-workflow"></a>
 
-### Initial Assessment <a id="initial-assessment"></a>
+### 初步评估 <a id="initial-assessment"></a>
 
-* Review the compatibility summary
-* Browse all issues in both tabs to understand the scope
+* 查看兼容性摘要
+* 浏览两个标签页中的所有问题，了解整体范围
 
-### Sort by Severity <a id="sort-by-severity"></a>
+### 按严重度排序 <a id="sort-by-severity"></a>
 
-* Start with Critical issues (they'll break workflows)
-* Move to Medium issues (may cause problems)
-* Address Low issues last (deprecation warnings)
+* 先处理 Critical 级问题（它们会破坏工作流）
+* 再处理 Medium 级问题（可能引发故障）
+* 最后处理 Low 级问题（弃用警告）
 
-### Fix Workflow Issues <a id="fix-workflow-issues"></a>
+### 修复工作流问题 <a id="fix-workflow-issues"></a>
 
-* Click into each issue to see affected workflows
-* Read the documentation for fix instructions
-* Update each workflow as needed
-* Test workflows in a development environment
+* 点进每个问题，查看受影响的工作流
+* 阅读文档中的修复说明
+* 按需更新每个工作流
+* 在开发环境中测试工作流
 
-### Address Instance Issues <a id="address-instance-issues"></a>
+### 处理实例问题 <a id="address-instance-issues"></a>
 
-* Update environment variables or server configuration
-* Follow documentation for each instance-level change
+* 更新环境变量或服务器配置
+* 按文档逐项处理实例级变更
 
-### Verify Your Work <a id="verify-your-work"></a>
+### 验证你的工作 <a id="verify-your-work"></a>
 
-* Click **Refresh** to re-scan. If you don't see any **Refresh** button, just reload the page to re-scan.
-* Confirm that unresolved issues don't remain
-* Verify compatibility count matches total workflows
+* 点击 **Refresh** 重新扫描。如果没有看到 **Refresh** 按钮，直接重新加载页面即可重新扫描。
+* 确认没有遗留未解决的问题
+* 确认兼容数量与工作流总数一致
 
-### Proceed with Upgrade <a id="proceed-with-upgrade"></a>
+### 开始升级 <a id="proceed-with-upgrade"></a>
 
-After addressing all issues, you're ready to upgrade to n8n 2.0
-
+处理完所有问题后，你就可以升级到 n8n 2.0 了

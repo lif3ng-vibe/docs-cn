@@ -1,309 +1,308 @@
 ---
-title: "v3.0 Breaking changes"
-description: "Breaking changes in n8n 3.0 and the actions to take when you upgrade from n8n 2.x"
+title: "v3.0 破坏性变更"
+description: "n8n 3.0 的破坏性变更，以及从 n8n 2.x 升级时需要采取的措施"
 ---
 
 
-Breaking changes in n8n 3.0 and the actions to take when you upgrade from n8n 2.x
+n8n 3.0 的破坏性变更，以及从 n8n 2.x 升级时需要采取的措施
 
-n8n 3.0 includes important changes. This page lists the breaking changes and the actions to take when you upgrade from n8n 2.x. These updates improve security, simplify configuration, and remove legacy features.
+n8n 3.0 包含一些重要变更。本页列出这些破坏性变更（breaking changes）以及从 n8n 2.x 升级时需要采取的措施。这些更新提升了安全性、简化了配置，并移除了旧版功能。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-n8n 3.0 is the stable release from n8n 3.4.1, released on November 26, 2026. Earlier 3.x versions were beta releases.
+n8n 3.0 是在 2026 年 11 月 26 日发布的 n8n 3.4.1 基础上形成的稳定版本。更早的 3.x 版本均为 beta 版。
 :::
 
-Before you upgrade from n8n 2.x, use the [n8n 3.0 migration tool](/changelog/v30-migration-tool/) at **Settings > Migration Report** on your 2.x instance. From n8n 3.5.0, n8n 3.x instances don't show the migration report. The tool lists the workflows and instance settings on your own instance that need attention, so you don't have to check every change on this page by hand.
+在从 n8n 2.x 升级之前，请在你的 2.x 实例上使用 [n8n 3.0 迁移工具](/changelog/v30-migration-tool/)，入口为 **Settings > Migration Report**（设置 > 迁移报告）。从 n8n 3.5.0 起，n8n 3.x 实例不再显示迁移报告。该工具会列出你的实例上需要关注的工作流和实例设置，因此你不必逐条手动核对本页的每一项变更。
 
-## Deployment <a id="deployment"></a>
+## 部署 <a id="deployment"></a>
 
-### Docker-based deployment required for self-hosted n8n <a id="docker-based-deployment-required-for-self-hosted-n8n"></a>
+### 自托管 n8n 必须使用基于 Docker 的部署 <a id="docker-based-deployment-required-for-self-hosted-n8n"></a>
 
-Self-hosted n8n requires a Docker-based deployment. n8n 3.0 no longer supports installations run using `npm` or `npx n8n`, and n8n 3.0 doesn't publish a runnable `n8n` package to npm.
+自托管的 n8n 必须采用基于 Docker 的部署。n8n 3.0 不再支持使用 `npm` 或 `npx n8n` 运行的安装方式，也不再向 npm 发布可运行的 `n8n` 包。
 
-**What to do:** If you run n8n with [npm](/deploy/host-n8n/install-options/install-with-npm/) or `npx n8n`, move to a Docker-based deployment before you upgrade to n8n 3.0. The fastest path is the [one-line setup](/deploy/host-n8n/install-options/one-line-setup/), which checks Docker, writes the configuration files, and starts a new n8n instance with a single command:
+**该怎么做**：如果你目前使用 [npm](/deploy/host-n8n/install-options/install-with-npm/) 或 `npx n8n` 运行 n8n，请在升级到 n8n 3.0 之前迁移到基于 Docker 的部署。最快的路径是[一行命令安装](/deploy/host-n8n/install-options/one-line-setup/)：只需一条命令，它就会检查 Docker、写入配置文件并启动新的 n8n 实例：
 
 ```bash
 curl -fsSL https://get.n8n.io | sh
 ```
 
-If you already run your own Docker Compose file, you don't need to switch. For a team or production instance, [Install using Docker Compose](/deploy/host-n8n/install-options/install-using-docker-compose/) covers running n8n with Postgres instead of the bundled SQLite database.
+如果你已经在使用自己的 Docker Compose 文件，则无需切换。对于团队或生产实例，[使用 Docker Compose 安装](/deploy/host-n8n/install-options/install-using-docker-compose/)介绍了如何搭配 Postgres（而非内置的 SQLite 数据库）运行 n8n。
 
-## Community node development
+## 社区节点开发
 
-### `defaults.color` removed from the node description
+### `defaults.color` 已从节点描述中移除
 
-n8n 3.0 removes the deprecated `defaults.color` property from the node description type. It only tinted Font Awesome icons (`icon: 'fa:...'`). Community nodes that still set it keep working, but the editor shows a Font Awesome icon in a neutral color. Nodes with a file icon (`icon: 'file:...'`) aren't affected, because n8n never tints file icons.
+n8n 3.0 从节点描述（node description）类型中移除了已弃用的 `defaults.color` 属性。它只对 Font Awesome 图标（`icon: 'fa:...'`）起染色作用。仍设置该属性的社区节点可以继续工作，但编辑器会以中性颜色显示 Font Awesome 图标。使用文件图标（`icon: 'file:...'`）的节点不受影响，因为 n8n 从不染色文件图标。
 
-**What to do:** Remove `defaults.color`. If your node uses a Font Awesome icon, replace it with an SVG or PNG file icon, as the [standard parameters](/connect/create-nodes/build-your-node/reference/base-files/standard-parameters/#icon) reference recommends.
+**该怎么做**：移除 `defaults.color`。如果你的节点使用 Font Awesome 图标，请按[标准参数](/connect/create-nodes/build-your-node/reference/base-files/standard-parameters/#icon)参考文档的建议，改用 SVG 或 PNG 文件图标。
 
-The remaining changes affect the [`n8n-node dev`](/connect/create-nodes/build-your-node/using-the-n8n-node-tool/) test loop only. `n8n-node build`, `n8n-node lint`, `n8n-node release`, and `npm create @n8n/node` are unchanged.
+其余变更只影响 [`n8n-node dev`](/connect/create-nodes/build-your-node/using-the-n8n-node-tool/) 的测试流程。`n8n-node build`、`n8n-node lint`、`n8n-node release` 和 `npm create @n8n/node` 均保持不变。
 
-### n8n-node dev requires Docker or Podman
+### n8n-node dev 需要 Docker 或 Podman
 
-`n8n-node dev` started n8n with `npx n8n@latest`. n8n 3.0 doesn't publish a runnable `n8n` package to npm, so the command now runs the official image in a container.
+`n8n-node dev` 过去通过 `npx n8n@latest` 启动 n8n。由于 n8n 3.0 不再向 npm 发布可运行的 `n8n` 包，该命令现在改为在容器中运行官方镜像。
 
-**What to do:** For the default container path, install Docker or Podman. To use an externally managed instance instead, run `n8n-node dev --external-n8n` and start that instance with `N8N_DEV_RELOAD=true`. To pin a version on the container path, pass the tag: `n8n-node dev --n8n-image docker.n8n.io/n8nio/n8n:<n8n-version>`. Hot reload only works on images that serve `POST /rest/dev/reload`, so older tags load your node but need a restart to pick up changes.
+**该怎么做**：使用默认的容器路径时，请安装 Docker 或 Podman。若要改用由你自己运行的实例，请执行 `n8n-node dev --external-n8n`，并以 `N8N_DEV_RELOAD=true` 启动该实例。若要在容器路径上固定版本，请传入镜像标签：`n8n-node dev --n8n-image docker.n8n.io/n8nio/n8n:<n8n-version>`。热重载只对提供 `POST /rest/dev/reload` 的镜像有效，因此较旧的标签虽然能加载你的节点，但需要重启才能应用变更。
 
-### n8n-node dev test data moves to a per-image container volume
+### n8n-node dev 测试数据移至按镜像独立的容器卷
 
-Workflows and credentials you create while testing your node now live in a `n8n-node-cli-data-<image>` container volume, not in `~/.n8n-node-cli/.n8n`. Each `--n8n-image` gets its own volume, because n8n only migrates a database forward. Switching images gives you an empty instance rather than a database an older n8n version can't read.
+测试节点时创建的工作流和凭据现在保存在 `n8n-node-cli-data-<image>` 容器卷中，而不是 `~/.n8n-node-cli/.n8n`。每个 `--n8n-image` 都有自己独立的卷，因为 n8n 的数据库只支持向前迁移。切换镜像会得到一个空实例，而不是一个旧版 n8n 无法读取的数据库。
 
 :::caution
-**Test data from earlier versions doesn't carry over**
+**早期版本的测试数据不会自动延续**
 
-Export any test workflows you want to keep before you upgrade the CLI or change images.
+升级 CLI 或更换镜像之前，请先导出你想保留的测试工作流。
 :::
 
-**What to do:** Export the test workflows you want to keep. To list and reset the volumes, use `docker volume ls --filter name=n8n-node-cli-data` and `docker volume rm <volume>`, or the `podman` equivalents.
+**该怎么做**：导出你想保留的测试工作流。要列出和重置这些卷，可使用 `docker volume ls --filter name=n8n-node-cli-data` 和 `docker volume rm <volume>`，或使用 `podman` 的对应命令。
 
-### `--custom-user-folder` only applies with `--external-n8n`
+### `--custom-user-folder` 仅在与 `--external-n8n` 搭配时生效
 
-The flag used to set where the CLI linked your node. It now names the `N8N_USER_FOLDER` of the instance you run yourself and has no effect in container mode.
+这个标志过去用于设置 CLI 把你的节点链接到哪里。现在它指定你自行运行的实例的 `N8N_USER_FOLDER`，在容器模式下不起作用。
 
-**What to do:** If you pass `--custom-user-folder`, add `--external-n8n` and start that instance with the same `N8N_USER_FOLDER`.
+**该怎么做**：如果你传入了 `--custom-user-folder`，请加上 `--external-n8n`，并使用相同的 `N8N_USER_FOLDER` 启动该实例。
 
-## Removed nodes and helpers <a id="removed-nodes-and-helpers"></a>
+## 移除的节点与辅助方法 <a id="removed-nodes-and-helpers"></a>
 
-n8n 3.0 removes older nodes, modes, and helpers that newer patterns have replaced.
+n8n 3.0 移除了已被更新模式取代的旧节点、旧模式和辅助方法。
 
-### Removed nodes <a id="removed-nodes"></a>
+### 已移除的节点 <a id="removed-nodes"></a>
 
-Workflows that use a removed node fail when they run. If such a workflow is published, it doesn't activate when n8n 3.0 starts, so its triggers stop firing. Before you upgrade, **Settings > Migration Report** lists the affected workflows on your instance, and the [Deprecated and versioned nodes](/integrations/builtin/deprecated-nodes/) page tracks the final version of every node listed here.
+使用已移除节点的工作流在运行时会失败。如果这类工作流已发布，它在 n8n 3.0 启动时不会被激活，其触发器也会停止触发。升级之前，**Settings > Migration Report** 会列出你的实例上受影响的工作流，[Deprecated and versioned nodes](/integrations/builtin/deprecated-nodes/) 页面则记录了这里列出的每个节点的最终版本。
 
-* **Function** node (legacy)
-* **Function Item** node (legacy)
-* **Item Lists** node (legacy)
-* **LangChain Code** node (legacy)
-* **Cron** and **Interval** nodes
-* **HTML Extract** node
-* **iCalendar** node
-* **Convert to/from binary data** node
-* **Read Binary File**, **Read Binary Files**, and **Write Binary File** nodes
-* **Read PDF** node
-* **Workflow Trigger** node
-* **Orbit** node
-* **OpenAI** node (legacy). The current **OpenAI** node in the AI section stays.
-* **OpenAI Assistant** and **OpenAI Model** nodes
-* **HTTP Request Tool** node (legacy). Using the **HTTP Request** node as a tool stays.
-* **SerpApi (Google Search)** node
-* **Manual Chat Trigger** node
-* **Chat Messages Retriever** node
-* **Motorhead** and **Zep** memory nodes
-* **Binary Input Loader**, **JSON Input Loader**, and **GitHub Document Loader** nodes
-* **In Memory Vector Store Insert**, **In Memory Vector Store Load**, **Pinecone: Insert**, **Pinecone: Load**, **Supabase: Insert**, **Supabase: Load**, **Zep Vector Store**, **Zep Vector Store: Insert**, and **Zep Vector Store: Load** nodes
-* **AI Transform** node: You can no longer add or run an **AI Transform** node. To keep existing nodes working, migrate them to [Code](/integrations/builtin/core-nodes/n8n-nodes-base-code/) nodes from **Settings > Migration Report**. The migration keeps the generated JavaScript, so the workflow runs the same code. n8n doesn't migrate these nodes on upgrade. If an **AI Transform** node never generated code, the report can't migrate it, so replace it with a **Code** node by hand.
-* **What to do:** Migrate affected workflows to the current recommended alternatives before upgrading:
-  * Replace **Function** and **Function Item** nodes with the [Code](/integrations/builtin/core-nodes/n8n-nodes-base-code/) node. Use **Run Once for All Items** mode in place of **Function**, and **Run Once for Each Item** mode in place of **Function Item**.
-  * Replace the **Item Lists** node with the node matching the operation you use: [Split Out](/integrations/builtin/core-nodes/n8n-nodes-base-splitout/), [Aggregate](/integrations/builtin/core-nodes/n8n-nodes-base-aggregate/), [Sort](/integrations/builtin/core-nodes/n8n-nodes-base-sort/), [Limit](/integrations/builtin/core-nodes/n8n-nodes-base-limit/), [Remove Duplicates](/integrations/builtin/core-nodes/n8n-nodes-base-removeduplicates/), or [Summarize](/integrations/builtin/core-nodes/n8n-nodes-base-summarize/).
-  * Replace **Cron** and **Interval** with the [Schedule Trigger](/integrations/builtin/core-nodes/n8n-nodes-base-scheduletrigger/) node.
-  * Replace **HTML Extract** with the [HTML](/integrations/builtin/core-nodes/n8n-nodes-base-html/) node's **Extract HTML Content** operation.
-  * Replace **iCalendar** with the [Convert to File](/integrations/builtin/core-nodes/n8n-nodes-base-converttofile/) node's **Convert to ICS** operation.
-  * Replace **Convert to/from binary data** with the [Convert to File](/integrations/builtin/core-nodes/n8n-nodes-base-converttofile/) or [Extract from File](/integrations/builtin/core-nodes/n8n-nodes-base-extractfromfile/) node.
-  * Replace **Read Binary File**, **Read Binary Files**, and **Write Binary File** with the [Read/Write Files from Disk](/integrations/builtin/core-nodes/n8n-nodes-base-readwritefile/) node.
-  * Replace **Read PDF** with the [Extract from File](/integrations/builtin/core-nodes/n8n-nodes-base-extractfromfile/) node's **Extract From PDF** operation.
-  * Replace **Workflow Trigger** with the [n8n Trigger](/integrations/builtin/core-nodes/n8n-nodes-base-n8ntrigger/) node.
-  * Replace the legacy **OpenAI** node and the **OpenAI Assistant** node with the [OpenAI](/integrations/builtin/app-nodes/n8n-nodes-langchain-openai/) node. For assistants, use its **Assistant** resource.
-  * Replace **OpenAI Model** with the [OpenAI Chat Model](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatopenai/) node.
-  * Replace the legacy **HTTP Request Tool** with the **HTTP Request** node connected to the **Tool** input of the **AI Agent** node.
-  * Replace **Manual Chat Trigger** with the [Chat Trigger](/integrations/builtin/core-nodes/n8n-nodes-langchain-chattrigger/) node.
-  * Replace **Chat Messages Retriever** with the [Chat Memory Manager](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-memorymanager/) node, or load previous sessions in the **Chat Trigger** node.
-  * Replace **Binary Input Loader**, **JSON Input Loader**, and **GitHub Document Loader** with the [Default Data Loader](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-documentdefaultdataloader/) node. For GitHub content, fetch it with the **GitHub** node first.
-  * Replace the **Insert** and **Load** vector store nodes with the single node for that store: [Simple Vector Store](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-vectorstoreinmemory/), [Pinecone Vector Store](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-vectorstorepinecone/), or [Supabase Vector Store](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-vectorstoresupabase/). Pick the operation (**Insert Documents**, **Get Many**, or **Retrieve Documents**) in the node.
-  * [**LangChain Code**](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-code/) has no direct replacement.
-  * **Motorhead**, **Zep**, and the **Zep Vector Store** nodes have no direct replacement. Use another supported [memory](/integrations/builtin/cluster-nodes/sub-nodes/) or [vector store](/integrations/builtin/cluster-nodes/root-nodes/) node.
-  * **SerpApi (Google Search)** has no direct replacement. Call the SerpApi REST API with the **HTTP Request** node connected as a tool, or use a verified [community node](/integrations/community-nodes/installation-and-management/).
-  * **Orbit** has no replacement. The Orbit service shut down.
+* **Function** 节点（旧版）
+* **Function Item** 节点（旧版）
+* **Item Lists** 节点（旧版）
+* **LangChain Code** 节点（旧版）
+* **Cron** 和 **Interval** 节点
+* **HTML Extract** 节点
+* **iCalendar** 节点
+* **Convert to/from binary data** 节点
+* **Read Binary File**、**Read Binary Files** 和 **Write Binary File** 节点
+* **Read PDF** 节点
+* **Workflow Trigger** 节点
+* **Orbit** 节点
+* **OpenAI** 节点（旧版）。AI 板块中当前的 **OpenAI** 节点保留不变。
+* **OpenAI Assistant** 和 **OpenAI Model** 节点
+* **HTTP Request Tool** 节点（旧版）。把 **HTTP Request** 节点用作工具的用法保留不变。
+* **SerpApi (Google Search)** 节点
+* **Manual Chat Trigger** 节点
+* **Chat Messages Retriever** 节点
+* **Motorhead** 和 **Zep** 记忆节点
+* **Binary Input Loader**、**JSON Input Loader** 和 **GitHub Document Loader** 节点
+* **In Memory Vector Store Insert**、**In Memory Vector Store Load**、**Pinecone: Insert**、**Pinecone: Load**、**Supabase: Insert**、**Supabase: Load**、**Zep Vector Store**、**Zep Vector Store: Insert** 和 **Zep Vector Store: Load** 节点
+* **AI Transform** 节点：你无法再添加或运行 **AI Transform** 节点。为了让现有节点继续工作，请在 **Settings > Migration Report** 中把它们迁移为 [Code](/integrations/builtin/core-nodes/n8n-nodes-base-code/) 节点。迁移会保留已生成的 JavaScript，因此工作流仍运行同样的代码。n8n 不会在升级时自动迁移这些节点。如果某个 **AI Transform** 节点从未生成过代码，报告就无法迁移它，此时请手动用 **Code** 节点替换。
+* **该怎么做**：升级前，请把受影响的工作流迁移到当前推荐的替代方案：
+  * 用 [Code](/integrations/builtin/core-nodes/n8n-nodes-base-code/) 节点替换 **Function** 和 **Function Item** 节点。用 **Run Once for All Items**（为所有条目运行一次）模式替代 **Function**，用 **Run Once for Each Item**（为每个条目运行一次）模式替代 **Function Item**。
+  * 根据你使用的操作，用对应的节点替换 **Item Lists** 节点：[Split Out](/integrations/builtin/core-nodes/n8n-nodes-base-splitout/)、[Aggregate](/integrations/builtin/core-nodes/n8n-nodes-base-aggregate/)、[Sort](/integrations/builtin/core-nodes/n8n-nodes-base-sort/)、[Limit](/integrations/builtin/core-nodes/n8n-nodes-base-limit/)、[Remove Duplicates](/integrations/builtin/core-nodes/n8n-nodes-base-removeduplicates/) 或 [Summarize](/integrations/builtin/core-nodes/n8n-nodes-base-summarize/)。
+  * 用 [Schedule Trigger](/integrations/builtin/core-nodes/n8n-nodes-base-scheduletrigger/) 节点替换 **Cron** 和 **Interval**。
+  * 用 [HTML](/integrations/builtin/core-nodes/n8n-nodes-base-html/) 节点的 **Extract HTML Content**（提取 HTML 内容）操作替换 **HTML Extract**。
+  * 用 [Convert to File](/integrations/builtin/core-nodes/n8n-nodes-base-converttofile/) 节点的 **Convert to ICS**（转换为 ICS）操作替换 **iCalendar**。
+  * 用 [Convert to File](/integrations/builtin/core-nodes/n8n-nodes-base-converttofile/) 或 [Extract from File](/integrations/builtin/core-nodes/n8n-nodes-base-extractfromfile/) 节点替换 **Convert to/from binary data**。
+  * 用 [Read/Write Files from Disk](/integrations/builtin/core-nodes/n8n-nodes-base-readwritefile/) 节点替换 **Read Binary File**、**Read Binary Files** 和 **Write Binary File**。
+  * 用 [Extract from File](/integrations/builtin/core-nodes/n8n-nodes-base-extractfromfile/) 节点的 **Extract From PDF**（从 PDF 中提取）操作替换 **Read PDF**。
+  * 用 [n8n Trigger](/integrations/builtin/core-nodes/n8n-nodes-base-n8ntrigger/) 节点替换 **Workflow Trigger**。
+  * 用 [OpenAI](/integrations/builtin/app-nodes/n8n-nodes-langchain-openai/) 节点替换旧版 **OpenAI** 节点和 **OpenAI Assistant** 节点。对于助手场景，请使用其 **Assistant** 资源。
+  * 用 [OpenAI Chat Model](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-lmchatopenai/) 节点替换 **OpenAI Model**。
+  * 用连接到 **AI Agent**（智能体）节点 **Tool** 输入的 **HTTP Request** 节点，替换旧版 **HTTP Request Tool**。
+  * 用 [Chat Trigger](/integrations/builtin/core-nodes/n8n-nodes-langchain-chattrigger/) 节点替换 **Manual Chat Trigger**。
+  * 用 [Chat Memory Manager](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-memorymanager/) 节点替换 **Chat Messages Retriever**，或在 **Chat Trigger** 节点中加载之前的会话。
+  * 用 [Default Data Loader](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-documentdefaultdataloader/) 节点替换 **Binary Input Loader**、**JSON Input Loader** 和 **GitHub Document Loader**。对于 GitHub 内容，请先用 **GitHub** 节点获取。
+  * 用对应存储的单一节点替换 **Insert** 和 **Load** 向量存储节点：[Simple Vector Store](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-vectorstoreinmemory/)、[Pinecone Vector Store](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-vectorstorepinecone/) 或 [Supabase Vector Store](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-vectorstoresupabase/)。在节点中选择具体操作：**Insert Documents**（插入文档）、**Get Many**（获取多项）或 **Retrieve Documents**（检索文档）。
+  * [**LangChain Code**](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-code/) 没有直接替代品。
+  * **Motorhead**、**Zep** 和 **Zep Vector Store** 节点没有直接替代品。请改用其他受支持的[记忆](/integrations/builtin/cluster-nodes/sub-nodes/)或[向量存储](/integrations/builtin/cluster-nodes/root-nodes/)节点。
+  * **SerpApi (Google Search)** 没有直接替代品。可以把 **HTTP Request** 节点作为工具连接来调用 SerpApi REST API，或使用已验证的[社区节点](/integrations/community-nodes/installation-and-management/)。
+  * **Orbit** 没有替代品。Orbit 服务已停运。
 
-### Removed expression helpers <a id="removed-expression-helpers"></a>
+### 已移除的表达式辅助方法 <a id="removed-expression-helpers"></a>
 
-n8n 3.0 removes the deprecated `$getPairedItem` expression helper. Expressions that still call it fail when the node runs.
+n8n 3.0 移除了已弃用的 `$getPairedItem` 表达式辅助方法。仍在调用它的表达式会在节点运行时失败。
 
-**What to do:** Use n8n's standard [item linking](/build/work-with-data/reference-data/link-data-items/how-items-link-through-workflows/) instead. Three forms replace `$getPairedItem`:
+**该怎么做**：改用 n8n 标准的[条目链接](/build/work-with-data/reference-data/link-data-items/how-items-link-through-workflows/)机制。以下三种写法可以替代 `$getPairedItem`：
 
-* `$('<node-name>').item` returns the item in `<node-name>` that the current item links back to.
-* `$('<node-name>').itemMatching(<item-index>)` returns the item in `<node-name>` that the input item at `<item-index>` links back to.
-* `$('<node-name>').pairedItem(<item-index>)` returns the paired item for `<item-index>` directly.
+* `$('<node-name>').item` 返回 `<node-name>` 中与当前条目建立链接的条目。
+* `$('<node-name>').itemMatching(<item-index>)` 返回 `<node-name>` 中与 `<item-index>` 位置上的输入条目建立链接的条目。
+* `$('<node-name>').pairedItem(<item-index>)` 直接返回 `<item-index>` 对应的配对条目。
 
-### Execute Sub-workflow node: Local File and URL sources removed
+### Execute Sub-workflow 节点：Local File 和 URL 来源已移除
 
-n8n 3.0 removes the **Local File** and **URL** options from the **Source** parameter of the [Execute Sub-workflow](/integrations/builtin/core-nodes/n8n-nodes-base-executeworkflow/) node. Only node versions 1.1 and older offered them. Nodes that still use one of these sources fail with an error.
+n8n 3.0 从 [Execute Sub-workflow](/integrations/builtin/core-nodes/n8n-nodes-base-executeworkflow/) 节点的 **Source**（来源）参数中移除了 **Local File** 和 **URL** 选项。只有节点版本 1.1 及更早版本提供这些选项。仍在使用这两种来源之一的节点会报错。
 
-**What to do:** Import the sub-workflow into your instance and select it with the **Database** source, or paste its JSON with the **Define Below** source (**Parameter** on node versions 1.1 and older). Before you upgrade, go to **Settings > Migration Report** to identify the affected nodes.
+**该怎么做**：把子工作流导入你的实例，并用 **Database** 来源选中它；或者用 **Define Below** 来源粘贴其 JSON（节点版本 1.1 及更早版本中为 **Parameter**）。升级之前，请前往 **Settings > Migration Report** 确认受影响的节点。
 
-### `$evaluateExpression()` removed from the Code node
+### `$evaluateExpression()` 已从 Code 节点中移除
 
-n8n 3.0 removes the `$evaluateExpression()` convenience method from the [Code](/integrations/builtin/core-nodes/n8n-nodes-base-code/) node (JavaScript). Only [task runners](/deploy/host-n8n/configure-n8n/set-up-task-runners/) in insecure mode (`N8N_RUNNERS_INSECURE_MODE=true`) are affected. Secure-mode runners, the default since n8n 2.0, already fail on this call.
+n8n 3.0 从 [Code](/integrations/builtin/core-nodes/n8n-nodes-base-code/) 节点（JavaScript）中移除了 `$evaluateExpression()` 便捷方法。只有处于不安全模式（`N8N_RUNNERS_INSECURE_MODE=true`）的[任务运行器](/deploy/host-n8n/configure-n8n/set-up-task-runners/)受影响。自 n8n 2.0 起默认采用的安全模式运行器本就会让这个调用失败。
 
-**What to do:** Evaluate the expression in a node field instead, for example in an [Edit Fields (Set)](/integrations/builtin/core-nodes/n8n-nodes-base-set/) node before the **Code** node, and read the result from the input item. `$evaluateExpression()` continues to work in `{{ }}` expression fields.
+**该怎么做**：改为在节点字段中求出表达式的值，例如在 **Code** 节点之前的 [Edit Fields (Set)](/integrations/builtin/core-nodes/n8n-nodes-base-set/) 节点中求值，然后从输入条目中读取结果。`$evaluateExpression()` 在 `{{ }}` 表达式字段中仍可使用。
 
-### AI Agent node: Older agent modes removed <a id="ai-agent-node-older-agent-modes-removed"></a>
+### AI Agent 节点：旧的智能体模式已移除 <a id="ai-agent-node-older-agent-modes-removed"></a>
 
-Version 1 of the **AI Agent** node supported several agent type modes, including **SQL Agent**, **Conversational Agent**, **OpenAI Functions Agent**, **Plan and Execute Agent**, and **ReAct Agent**. n8n 3.0 removes version 1 of the node, along with these modes.
+**AI Agent** 节点版本 1 支持多种智能体类型模式，包括 **SQL Agent**、**Conversational Agent**、**OpenAI Functions Agent**、**Plan and Execute Agent** 和 **ReAct Agent**。n8n 3.0 移除了该节点的版本 1，这些模式也随之移除。
 
-**What to do:** Update any workflows and templates that use version 1 of the [AI Agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/) node to the latest version. The latest version replaces all the removed modes with **Tools Agent**, and workflows already set to **Tools Agent** continue to behave the same after you update. For **SQL Agent** use cases, replace it with a [Postgres](/integrations/builtin/app-nodes/n8n-nodes-base-postgres/) or [MySQL](/integrations/builtin/app-nodes/n8n-nodes-base-mysql/) tool sub-node paired with a recent **AI Agent** node.
+**该怎么做**：把所有使用 [AI Agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/) 节点版本 1 的工作流和模板更新到最新版本。最新版本用 **Tools Agent** 取代了所有被移除的模式，而已经设置为 **Tools Agent** 的工作流在更新后行为保持不变。对于 **SQL Agent** 场景，请用一个 [Postgres](/integrations/builtin/app-nodes/n8n-nodes-base-postgres/) 或 [MySQL](/integrations/builtin/app-nodes/n8n-nodes-base-mysql/) 工具子节点搭配较新的 **AI Agent** 节点来替代。
 
-### Edit Image node: Node versions 1 and 1.1 removed
+### Edit Image 节点：节点版本 1 和 1.1 已移除
 
-n8n 3.0 removes support for deprecated node versions 1 and 1.1 of the [Edit Image](/integrations/builtin/core-nodes/n8n-nodes-base-editimage/) node. Workflows that still use these versions fail with an error until you upgrade the node.
+n8n 3.0 移除了对 [Edit Image](/integrations/builtin/core-nodes/n8n-nodes-base-editimage/) 节点已弃用的版本 1 和 1.1 的支持。仍在使用这些版本的工作流会报错，直到你升级该节点为止。
 
-Node version 2 uses a different image-processing library, so image output can change. The migration converts blur settings, but removes **Sigma**. Text placement can change. **Get Information** returns a normalized result. PNG and TIFF output ignores the **Quality** setting. Resize operations with zero or negative dimensions fail.
+节点版本 2 使用不同的图像处理库，因此图像输出可能发生变化。迁移会转换模糊设置，但会移除 **Sigma**。文本位置可能发生变化。**Get Information**（获取信息）返回的结果经过归一化。PNG 和 TIFF 输出会忽略 **Quality**（质量）设置。尺寸为零或负数的缩放操作会失败。
 
-**What to do:** Before you upgrade, go to **Settings > Migration Report** to identify affected workflows. Migrate them from the report, or update each **Edit Image** node to node version 2 by hand. Then test the output, especially workflows that blur or resize images, add text, read image information, or set PNG or TIFF quality.
+**该怎么做**：升级之前，请前往 **Settings > Migration Report** 确认受影响的工作流。从报告中迁移它们，或者手动把每个 **Edit Image** 节点更新到节点版本 2。然后测试输出结果，尤其是涉及模糊或缩放图像、添加文本、读取图像信息或设置 PNG/TIFF 质量的工作流。
 
-## Behavior changes
+## 行为变更
 
-n8n 3.0 changes how some nodes and credentials behave. These nodes stay available, but existing workflows can produce different results.
+n8n 3.0 改变了部分节点和凭据的行为。这些节点仍然可用，但现有工作流可能产生不同的结果。
 
-### Always Output Data on nodes with several outputs
+### 多输出节点上的 Always Output Data
 
-With [**Always Output Data**](/build/understand-workflows/workflow-components/work-with-nodes/) on, nodes with multiple outputs, for example [If](/integrations/builtin/core-nodes/n8n-nodes-base-if/) and [Switch](/integrations/builtin/core-nodes/n8n-nodes-base-switch/), now add an empty item only when every output is empty. Previously, each empty output got an empty item, so branches ran when they shouldn't have.
+开启 [**Always Output Data**（始终输出数据）](/build/understand-workflows/workflow-components/work-with-nodes/)后，具有多个输出的节点（例如 [If](/integrations/builtin/core-nodes/n8n-nodes-base-if/) 和 [Switch](/integrations/builtin/core-nodes/n8n-nodes-base-switch/)）现在只有在所有输出都为空时才会添加一个空条目。以前，每个空输出都会得到一个空条目，导致本不该运行的分支也运行了。
 
-**What to do:** Before you upgrade, go to **Settings > Migration Report** to identify the nodes this change affects. Review each node and adjust the setting to match your intent.
+**该怎么做**：升级之前，请前往 **Settings > Migration Report** 确认此变更影响的节点。逐一检查这些节点，并按你的实际意图调整设置。
 
-### Gmail Trigger node: Older versions run as version 1.4
+### Gmail Trigger 节点：旧版本按版本 1.4 运行
 
-n8n 3.0 removes the separate behavior of **Gmail Trigger** node versions 1 to 1.3. Workflows that use these versions keep loading, but the node runs with the version 1.4 behavior:
+n8n 3.0 移除了 **Gmail Trigger** 节点版本 1 到 1.3 的独立行为。使用这些版本的工作流仍能正常加载，但节点会按版本 1.4 的行为运行：
 
-* **Max Emails per Poll** applies to every poll. The default is 10 emails, and you can set up to 50. The node picks up the remaining emails in later polls.
-* The node skips drafts unless you turn on the **Include Drafts** filter. Versions 1 and 1.1 included drafts by default.
-* Sent emails that aren't in the inbox, and scheduled emails, no longer trigger the workflow.
+* **Max Emails per Poll**（每次轮询的最大邮件数）适用于每次轮询。默认值为 10 封邮件，最多可设置为 50。节点会在后续轮询中收取剩余邮件。
+* 除非你开启 **Include Drafts**（包含草稿）过滤器，否则节点会跳过草稿。版本 1 和 1.1 默认包含草稿。
+* 不在收件箱中的已发送邮件，以及定时发送的邮件，不再触发工作流。
 
-**What to do:** Review workflows with a **Gmail Trigger** node below version 1.4. Before you upgrade, go to **Settings > Migration Report** to identify the affected nodes. If a workflow relies on drafts, turn on **Include Drafts**. If a workflow relies on sent or scheduled emails, replace the trigger with a [Schedule Trigger](/integrations/builtin/core-nodes/n8n-nodes-base-scheduletrigger/) node followed by the [Gmail](/integrations/builtin/app-nodes/n8n-nodes-base-gmail/) node's **Get Many** messages operation.
+**该怎么做**：检查使用低于版本 1.4 的 **Gmail Trigger** 节点的工作流。升级之前，请前往 **Settings > Migration Report** 确认受影响的节点。如果工作流依赖草稿，请开启 **Include Drafts**。如果工作流依赖已发送或定时发送的邮件，请把触发器替换为 [Schedule Trigger](/integrations/builtin/core-nodes/n8n-nodes-base-scheduletrigger/) 节点，后面接 [Gmail](/integrations/builtin/app-nodes/n8n-nodes-base-gmail/) 节点的 **Get Many** 消息操作。
 
-### Webflow OAuth2 credential: Legacy toggle off by default
+### Webflow OAuth2 凭据：Legacy 开关默认关闭
 
-The **Legacy** toggle on the [Webflow OAuth2 API](/integrations/builtin/credentials/webflow/) credential defaults to off. New credentials request the Webflow v2 API scopes (`cms:read cms:write sites:read forms:read`). Existing credentials that never saved an explicit **Legacy** value request these scopes the next time you reconnect them. Connected credentials keep working. n8n doesn't touch stored tokens, and token refresh doesn't send scopes.
+[Webflow OAuth2 API](/integrations/builtin/credentials/webflow/) 凭据上的 **Legacy**（旧版）开关默认关闭。新凭据会请求 Webflow v2 API 的权限范围（`cms:read cms:write sites:read forms:read`）。从未保存过显式 **Legacy** 值的现有凭据，会在你下次重新连接时请求这些权限范围。已连接的凭据继续正常工作。n8n 不会改动已存储的令牌，令牌刷新时也不会发送权限范围。
 
-**What to do:** If you still use the deprecated Webflow v1 Data API, for example with a legacy Webflow OAuth app or the [Webflow](/integrations/builtin/app-nodes/n8n-nodes-base-webflow/) node at version 1, turn on **Legacy** on the credential before you reconnect it. Webflow rejects the connection if the requested scopes aren't configured on your app.
+**该怎么做**：如果你仍在使用已弃用的 Webflow v1 Data API，例如通过旧版 Webflow OAuth 应用或版本 1 的 [Webflow](/integrations/builtin/app-nodes/n8n-nodes-base-webflow/) 节点，请在重新连接之前开启凭据上的 **Legacy**。如果你的应用未配置所请求的权限范围，Webflow 会拒绝连接。
 
-### Chat Trigger node: WebSocket messages are JSON frames
+### Chat Trigger 节点：WebSocket 消息为 JSON 帧
 
-The chat WebSocket endpoint that the [Chat Trigger](/integrations/builtin/core-nodes/n8n-nodes-langchain-chattrigger/) node uses in the **Using Response Nodes** response mode, where the **Chat** node sends replies, now sends every frame as a JSON object with a `type` field: `heartbeat`, `continue`, `error`, `message`, or `with-buttons`. Before, control frames and plain text replies were raw strings. A text reply is now `{ "type": "message", "text": "..." }`. The client acknowledges heartbeats with `{ "type": "heartbeat-ack" }`, and n8n ignores incoming frames that aren't JSON.
+[Chat Trigger](/integrations/builtin/core-nodes/n8n-nodes-langchain-chattrigger/) 节点在 **Using Response Nodes**（使用响应节点）响应模式下使用的聊天 WebSocket 端点（由 **Chat** 节点发送回复）现在会把每一帧都作为带有 `type` 字段的 JSON 对象发送：`heartbeat`、`continue`、`error`、`message` 或 `with-buttons`。以前，控制帧和纯文本回复是原始字符串。文本回复现在是 `{ "type": "message", "text": "..." }`。客户端用 `{ "type": "heartbeat-ack" }` 确认心跳，而非 JSON 的传入帧会被 n8n 忽略。
 
-The n8n chat widget (`@n8n/chat`) understands both formats from version 1.31.0, and the hosted chat page always loads a current widget.
+n8n 聊天小组件（`@n8n/chat`）从 1.31.0 版起同时支持两种格式，托管的聊天页面始终会加载最新版本的小组件。
 
-**What to do:** If you built a custom chat client that talks to the chat WebSocket directly, parse every frame as JSON and switch on `type`. If you embed `@n8n/chat` yourself, update it to version 1.31.0 or later before you upgrade n8n.
+**该怎么做**：如果你自建了直接与聊天 WebSocket 通信的自定义聊天客户端，请把每一帧都按 JSON 解析，并根据 `type` 分支处理。如果你自行嵌入 `@n8n/chat`，请在升级 n8n 之前把它更新到 1.31.0 或更高版本。
 
-## Security <a id="security"></a>
+## 安全 <a id="security"></a>
 
-Security defaults are getting stronger to make n8n safer by default. These changes may affect existing workflows or credentials.
+安全默认值正在加强，让 n8n 在默认情况下更加安全。这些变更可能影响现有的工作流或凭据。
 
-### Encryption key rotation on by default
+### 默认开启加密密钥轮换
 
-n8n 3.0 turns on [encryption key rotation](/deploy/host-n8n/configure-n8n/security/rotate-encryption-keys/) by default. Before, self-hosted instances had to opt in to the feature. With it on, n8n keeps a data encryption key that you can rotate from **Settings > Data Encryption Keys**. Credentials and other data encrypted before the upgrade stay readable, and n8n re-encrypts each record to the current key the next time you update it.
+n8n 3.0 默认开启[加密密钥轮换](/deploy/host-n8n/configure-n8n/security/rotate-encryption-keys/)。以前，自托管实例必须手动选择启用该功能。开启后，n8n 会保存一个数据加密密钥，你可以在 **Settings > Data Encryption Keys**（设置 > 数据加密密钥）中轮换它。升级前加密的凭据和其他数据仍可读取，n8n 会在你下次更新某条记录时把它重新加密为当前密钥。
 
-Turning the feature on used to be permanent. From n8n 2.40.3, you can turn it off again.
+过去一旦开启该功能就无法关闭。从 n8n 2.40.3 起，你可以重新关闭它。
 
-**What to do:** Nothing. As with any upgrade, back up your database first.
+**该怎么做**：无需任何操作。与任何升级一样，请先备份你的数据库。
 
-### Slack API credential requires the signing secret
+### Slack API 凭据要求签名密钥
 
-n8n 3.0 requires a signing secret on the **Slack API** credential. The [Slack Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-slacktrigger/) node verifies incoming requests against it. When a workflow with a **Slack Trigger** node is published or n8n starts, n8n checks the credential and stops the activation if the secret is missing.
+n8n 3.0 要求 **Slack API** 凭据提供签名密钥（signing secret）。[Slack Trigger](/integrations/builtin/trigger-nodes/n8n-nodes-base-slacktrigger/) 节点会用它来验证传入请求。当带有 **Slack Trigger** 节点的工作流发布或 n8n 启动时，n8n 会检查该凭据，如果缺少密钥则停止激活。
 
-When you need to act depends on how you use the credential:
+你需要采取行动的时点取决于凭据的使用方式：
 
-* **Workflows with a Slack Trigger node:** Add the secret before you upgrade. Until you do, the workflow fails to publish. Already published workflows don't activate after the upgrade and stop receiving events.
-* **Every other Slack workflow:** Add the secret the next time you edit the credential.
+* **带 Slack Trigger 节点的工作流**：升级前先添加密钥。在此之前，该工作流无法发布。已发布的工作流在升级后不会被激活，并停止接收事件。
+* **其他所有 Slack 工作流**：下次编辑凭据时添加密钥即可。
 
 :::caution
-**Add the secret before you upgrade**
+**升级前先添加密钥**
 
-Workflows with a **Slack Trigger** node stop receiving events until the **Slack API** credential has a signing secret.
+在 **Slack API** 凭据配置签名密钥之前，带有 **Slack Trigger** 节点的工作流会停止接收事件。
 :::
 
-**What to do:**
+**该怎么做**：
 
-1. In your Slack app settings, open **Basic Information** and copy the **Signing Secret**.
-2. Paste it into the **Signature Secret** field of the **Slack API** [credential](/integrations/builtin/credentials/slack/) in n8n.
-3. Publish the workflow again.
+1. 在你的 Slack 应用设置中，打开 **Basic Information**（基本信息），复制 **Signing Secret**（签名密钥）。
+2. 把它粘贴到 n8n 中 **Slack API** [凭据](/integrations/builtin/credentials/slack/)的 **Signature Secret** 字段。
+3. 重新发布工作流。
 
-### Larger default SSRF block list
+### 默认 SSRF 屏蔽列表扩大
 
-When `N8N_SSRF_PROTECTION_ENABLED` is `true` and `N8N_SSRF_BLOCKED_IP_RANGES` contains `default`, n8n 3.0 adds four ranges to the built-in default list:
+当 `N8N_SSRF_PROTECTION_ENABLED` 为 `true` 且 `N8N_SSRF_BLOCKED_IP_RANGES` 包含 `default` 时，n8n 3.0 会向内置默认列表添加四个网段：
 
-| Range           | Description                              |
+| 网段            | 说明                                     |
 | --------------- | ---------------------------------------- |
-| `::/128`        | IPv6 unspecified address                 |
-| `100.64.0.0/10` | Shared address space (carrier-grade NAT) |
+| `::/128`        | IPv6 未指定地址                          |
+| `100.64.0.0/10` | 共享地址空间（运营商级 NAT）             |
 | `2002::/16`     | 6to4                                     |
-| `64:ff9b::/96`  | NAT64 well-known prefix                  |
+| `64:ff9b::/96`  | NAT64 熟知前缀                           |
 
-Requests to hosts in these ranges fail.
+对这些网段内主机的请求会失败。
 
-**What to do:** If your workflows call hosts in these ranges, add their IP ranges to `N8N_SSRF_ALLOWED_IP_RANGES`, or their hostnames to `N8N_SSRF_ALLOWED_HOSTNAMES`. Keep `default` in `N8N_SSRF_BLOCKED_IP_RANGES`: it's the keyword for the whole built-in list, including localhost, private networks, and the cloud metadata endpoint. If you replace it with literal ranges, you must list every range from the current built-in list yourself. See [Enable SSRF protection](/deploy/host-n8n/configure-n8n/security/enable-ssrf-protection/) and the [SSRF protection environment variables](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/ssrf-protection/).
+**该怎么做**：如果你的工作流会调用这些网段内的主机，请把它们的 IP 网段添加到 `N8N_SSRF_ALLOWED_IP_RANGES`，或把主机名添加到 `N8N_SSRF_ALLOWED_HOSTNAMES`。请保留 `N8N_SSRF_BLOCKED_IP_RANGES` 中的 `default`：它是整个内置列表的关键字，涵盖 localhost、私有网络和云元数据端点。如果用具体网段替换它，你必须自行列出当前内置列表中的每一个网段。参见[启用 SSRF 防护](/deploy/host-n8n/configure-n8n/security/enable-ssrf-protection/)和 [SSRF 防护环境变量](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/ssrf-protection/)。
 
-### Lower Compression node decompression limits
+### Compression 节点解压上限降低
 
-The default `N8N_COMPRESSION_NODE_MAX_DECOMPRESSED_SIZE_BYTES` drops from 2 GiB to 256 MiB, and the default `N8N_COMPRESSION_NODE_MAX_ZIP_ENTRIES` drops from 5,000 to 1,000. The [Compression](/integrations/builtin/core-nodes/n8n-nodes-base-compression/) node fails on archives above either limit.
+`N8N_COMPRESSION_NODE_MAX_DECOMPRESSED_SIZE_BYTES` 的默认值从 2 GiB 降至 256 MiB，`N8N_COMPRESSION_NODE_MAX_ZIP_ENTRIES` 的默认值从 5,000 降至 1,000。超过任一上限的压缩包会让 [Compression](/integrations/builtin/core-nodes/n8n-nodes-base-compression/) 节点失败。
 
-**What to do:** If your workflows decompress archives larger than 256 MiB or with more than 1,000 entries, set these variables explicitly to their previous values (2147483648 and 5000) before upgrading to n8n 3.0. See the [node environment variables](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/nodes/) reference.
+**该怎么做**：如果你的工作流需要解压超过 256 MiB 或包含超过 1,000 个条目的压缩包，请在升级到 n8n 3.0 之前，把这些变量显式设置为原有值（2147483648 和 5000）。参见[节点环境变量](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/nodes/)参考。
 
-### Content Security Policy enforced by default
+### 默认强制实施内容安全策略（CSP）
 
-n8n 3.0 enforces a Content Security Policy by default. The default policy is `script-src <nonce> 'strict-dynamic' 'unsafe-eval'; object-src 'none'; base-uri 'none'`.
+n8n 3.0 默认强制实施内容安全策略（Content Security Policy，CSP）。默认策略为 `script-src <nonce> 'strict-dynamic' 'unsafe-eval'; object-src 'none'; base-uri 'none'`。
 
-* `N8N_CONTENT_SECURITY_POLICY` changes from unset to the default policy.
-* `N8N_CONTENT_SECURITY_POLICY_REPORT_ONLY` changes from the default policy to unset.
+* `N8N_CONTENT_SECURITY_POLICY` 从未设置变为默认策略。
+* `N8N_CONTENT_SECURITY_POLICY_REPORT_ONLY` 从默认策略变为未设置。
 
-Existing instances start enforcing the policy when they upgrade, unless you already set `N8N_CONTENT_SECURITY_POLICY`.
+现有实例升级后即开始强制实施该策略，除非你已经设置过 `N8N_CONTENT_SECURITY_POLICY`。
 
-The default policy blocks inline scripts without n8n's nonce and all inline event handlers, such as `onclick`. It also blocks scripts that a proxy or CDN injects, such as NGINX `sub_filter` or Cloudflare Rocket Loader. If your reverse proxy adds its own `Content-Security-Policy` header, browsers enforce both policies. The editor, webhooks, forms, and iframe embedding keep working.
+默认策略会阻止没有 n8n nonce 的内联脚本，以及所有内联事件处理器（例如 `onclick`）。它还会阻止由代理或 CDN 注入的脚本，例如 NGINX `sub_filter` 或 Cloudflare Rocket Loader。如果你的反向代理添加了自己的 `Content-Security-Policy` 头，浏览器会同时强制实施两份策略。编辑器、Webhook、表单和 iframe 嵌入均不受影响，可继续使用。
 
-**What to do:** Before you upgrade, remove proxy-injected scripts and conflicting proxy `Content-Security-Policy` headers. To turn off enforcement, set `N8N_CONTENT_SECURITY_POLICY` to `{}`, or set it to your own policy. To test a policy first, set `N8N_CONTENT_SECURITY_POLICY` to `{}` and `N8N_CONTENT_SECURITY_POLICY_REPORT_ONLY` to your policy. Refer to [Security environment variables](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/security/).
+**该怎么做**：升级之前，请移除代理注入的脚本以及与代理冲突的 `Content-Security-Policy` 头。要关闭强制实施，可把 `N8N_CONTENT_SECURITY_POLICY` 设为 `{}`，或设为你自己的策略。要先测试某个策略，可把 `N8N_CONTENT_SECURITY_POLICY` 设为 `{}`，并把 `N8N_CONTENT_SECURITY_POLICY_REPORT_ONLY` 设为该策略。参见[安全环境变量](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/security/)。
 
-## Configuration
+## 配置变更
 
-n8n 3.0 changes some defaults and removes settings that only kept older behavior alive. n8n logs a deprecation warning at startup on 2.x for each of these when your instance is affected.
+n8n 3.0 更改了一些默认值，并移除了一些只为保留旧行为而存在的设置。当你的实例受影响时，n8n 会在 2.x 启动时为其中每一项记录一条弃用警告。
 
-### Remove N8N\_PRE\_EXECUTE\_ERROR\_CREATES\_EXECUTION
+### 移除 N8N\_PRE\_EXECUTE\_ERROR\_CREATES\_EXECUTION
 
-n8n 3.0 removes the `N8N_PRE_EXECUTE_ERROR_CREATES_EXECUTION` environment variable. If a `workflow.preExecute` [external hook](/deploy/host-n8n/configure-n8n/external-hooks/) throws, n8n never creates an execution record. The run never starts, so it doesn't count toward Insights or license usage. There's no way to keep the old behavior.
+n8n 3.0 移除了 `N8N_PRE_EXECUTE_ERROR_CREATES_EXECUTION` 环境变量。如果 `workflow.preExecute` [外部钩子](/deploy/host-n8n/configure-n8n/external-hooks/)抛出异常，n8n 不会创建执行记录。这次运行根本不会开始，因此不计入洞察（Insights）或许可证用量。没有办法保留旧行为。
 
-**What to do:** If you set `N8N_PRE_EXECUTE_ERROR_CREATES_EXECUTION=true` to still create a failed execution when the hook throws, remove the variable before you upgrade to n8n 3.0. After you upgrade, n8n ignores the variable. If you rely on those failed execution records for alerting, move the alert to the external hook itself. Before you upgrade, **Settings > Migration Report** shows whether this instance sets the variable.
+**该怎么做**：如果你设置 `N8N_PRE_EXECUTE_ERROR_CREATES_EXECUTION=true` 是为了在钩子抛出异常时仍创建一条失败的执行记录，请在升级到 n8n 3.0 之前移除该变量。升级后，n8n 会忽略该变量。如果你依赖这些失败执行记录做告警，请把告警逻辑移到外部钩子本身。升级之前，**Settings > Migration Report** 会显示该实例是否设置了此变量。
 
-### Storage directory renamed
+### 存储目录更名
 
-On first start, n8n 3.0 renames `~/.n8n/binaryData` to `~/.n8n/storage` and removes `N8N_MIGRATE_FS_STORAGE_PATH`.
+首次启动时，n8n 3.0 会把 `~/.n8n/binaryData` 重命名为 `~/.n8n/storage`，并移除 `N8N_MIGRATE_FS_STORAGE_PATH`。
 
 :::caution
-**n8n won't start if both directories exist**
+**两个目录同时存在时 n8n 无法启动**
 
-If `~/.n8n/binaryData` and `~/.n8n/storage` both exist, n8n 3.0 stops with an error instead of guessing which one to use.
+如果 `~/.n8n/binaryData` 和 `~/.n8n/storage` 同时存在，n8n 3.0 会报错停止，而不会猜测该使用哪一个。
 :::
 
-**What to do:** If you mount a volume at `~/.n8n/binaryData`, mount it at `~/.n8n/storage` instead, or set `N8N_STORAGE_PATH` to the old path to keep it. If both directories exist, move the contents of `~/.n8n/binaryData` into `~/.n8n/storage`, remove `~/.n8n/binaryData`, then start n8n again. Nothing to do if you use the default paths without a volume mount. See [Handle binary data](/deploy/host-n8n/configure-n8n/scaling/handle-binary-data/).
+**该怎么做**：如果你把卷挂载在 `~/.n8n/binaryData`，请改为挂载到 `~/.n8n/storage`，或者把 `N8N_STORAGE_PATH` 设置为旧路径以保持不变。如果两个目录同时存在，请把 `~/.n8n/binaryData` 的内容移动到 `~/.n8n/storage`，删除 `~/.n8n/binaryData`，然后重新启动 n8n。如果你使用默认路径且没有挂载卷，则无需任何操作。参见[处理二进制数据](/deploy/host-n8n/configure-n8n/scaling/handle-binary-data/)。
 
-### In-memory binary data mode removed
+### 移除内存中的二进制数据模式
 
-`N8N_DEFAULT_BINARY_DATA_MODE=default` is no longer valid. Instances that still use it switch to `filesystem` on upgrade.
+`N8N_DEFAULT_BINARY_DATA_MODE=default` 不再是有效值。仍在使用该值的实例会在升级时切换到 `filesystem`。
 
-**What to do:** Set `N8N_DEFAULT_BINARY_DATA_MODE` to `filesystem`, `s3`, `azure`, or `database`, and check that your container's mounted disk has room for binary data. See the [binary data environment variables](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/binary-data/) reference.
+**该怎么做**：把 `N8N_DEFAULT_BINARY_DATA_MODE` 设置为 `filesystem`、`s3`、`azure` 或 `database`，并确认容器挂载的磁盘有足够空间存放二进制数据。参见[二进制数据环境变量](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/binary-data/)参考。
 
-### Changed defaults and removed variables
+### 默认值变更与移除的变量
 
-* **Unverified community packages off by default.** The default for `N8N_UNVERIFIED_PACKAGES_ENABLED` changes from `true` to `false`. After the upgrade, you can't install unverified community nodes from npm, and installed ones stop loading.
-  * **What to do:** Set `N8N_UNVERIFIED_PACKAGES_ENABLED=true` to keep installing unverified community nodes from npm, or move to [verified community nodes](/integrations/community-nodes/installation-and-management/install-verified-community-nodes/).
-* **Shorter task runner timeout.** The default for `N8N_RUNNERS_TASK_TIMEOUT` drops from `300` (5 minutes) to `60` (1 minute). Code node tasks that run longer fail.
-  * **What to do:** Set `N8N_RUNNERS_TASK_TIMEOUT` explicitly if your tasks need more than a minute. See the [task runner environment variables](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/task-runners/).
-* **Manual executions always run on workers in queue mode.** `OFFLOAD_MANUAL_EXECUTIONS_TO_WORKERS` is removed.
-  * **What to do:** Remove the variable. Review the memory you give to workers, which now also handle manual executions. See [Enable queue mode](/deploy/host-n8n/configure-n8n/scaling/enable-queue-mode/).
-* **`N8N_DB_PING_TIMEOUT` removed.** n8n no longer falls back to this variable.
-  * **What to do:** Set `DB_PING_TIMEOUT_MS` instead. See the [database environment variables](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/database/).
-* **`N8N_WORKFLOW_TAGS_DISABLED` removed.** Workflow tags are always on, and n8n ignores the variable. n8n kept your tag data while tags were off, so existing tags appear again in the editor and API after the upgrade.
-  * **What to do:** Remove the variable from your configuration.
+* **未验证社区包默认关闭**。`N8N_UNVERIFIED_PACKAGES_ENABLED` 的默认值从 `true` 变为 `false`。升级后，你无法再从 npm 安装未验证的社区节点，已安装的节点也会停止加载。
+  * **该怎么做**：设置 `N8N_UNVERIFIED_PACKAGES_ENABLED=true` 以继续从 npm 安装未验证的社区节点，或改用[已验证社区节点](/integrations/community-nodes/installation-and-management/install-verified-community-nodes/)。
+* **任务运行器超时时间缩短**。`N8N_RUNNERS_TASK_TIMEOUT` 的默认值从 `300`（5 分钟）降至 `60`（1 分钟）。运行时间更长的 Code 节点任务会失败。
+  * **该怎么做**：如果你的任务需要超过一分钟，请显式设置 `N8N_RUNNERS_TASK_TIMEOUT`。参见[任务运行器环境变量](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/task-runners/)。
+* **队列模式下手动执行始终在 worker 上运行**。`OFFLOAD_MANUAL_EXECUTIONS_TO_WORKERS` 已被移除。
+  * **该怎么做**：移除该变量。检查分配给 worker 的内存，它们现在还要处理手动执行。参见[启用队列模式](/deploy/host-n8n/configure-n8n/scaling/enable-queue-mode/)。
+* **`N8N_DB_PING_TIMEOUT` 已移除**。n8n 不再回退到该变量。
+  * **该怎么做**：改用 `DB_PING_TIMEOUT_MS`。参见[数据库环境变量](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/database/)。
+* **`N8N_WORKFLOW_TAGS_DISABLED` 已移除**。工作流标签始终开启，n8n 会忽略该变量。标签关闭期间 n8n 一直保留着你的标签数据，因此升级后现有标签会重新出现在编辑器和 API 中。
+  * **该怎么做**：从你的配置中移除该变量。
 
-## Retired capabilities <a id="retired-capabilities"></a>
+## 已停用的功能 <a id="retired-capabilities"></a>
 
-n8n 3.0 retires some legacy or lower-usage product capabilities. n8n will provide guidance where a migration path or alternative exists.
+n8n 3.0 停用了一些旧版或使用率较低的产品功能。凡是存在迁移路径或替代方案的地方，n8n 都会提供相应指引。
 
-* **Chat Hub**: n8n 3.0 turns off the [Chat Hub](/build/ways-of-building-workflows/chat-hub/) module by default. The **Chat** section disappears from the navigation and the Chat Hub endpoints stop responding. Your chat sessions, agents, and messages stay in the database. n8n 4.0 removes the feature.
-  * **What to do:** If you still need Chat Hub, add `chat-hub` to the `N8N_ENABLED_MODULES` environment variable. The variable holds a comma-separated list, so keep the modules that you already enable, for example `N8N_ENABLED_MODULES=agents,chat-hub`. This keeps Chat Hub available for the n8n 3.x line only, and n8n prints a deprecation warning at startup. Before you upgrade, go to **Settings > Migration Report** and see how this change affects every instance that uses Chat Hub.
-* **Workflow import from URL in the editor**: n8n 3.0 removes this. The **Import from URL** option disappears from the editor UI menu.
-  * **What to do:** Use another [import method](/build/manage-workflows/export-and-import/): copy-paste, **Import JSON** in the editor UI menu, the CLI, or the n8n API. If you automate imports from a URL, fetch the workflow JSON with the **HTTP Request** node and create the workflow through the n8n API.
-* **Enable external secrets for project roles setting**: n8n 3.0 removes this. Project editors and admins now get external-secrets access in their projects by default. This applies to n8n Enterprise, where external secrets are available.
-  * **What to do:** If you used this setting to restrict which project roles reach external secrets, create [custom project roles](/administer/manage-users-and-access/set-permissions-and-roles-rbac/create-custom-project-roles/) with the access you want before you upgrade. Otherwise every project editor and admin gains external-secrets access on upgrade.
-* **Ask AI tab in the Code node**: n8n 3.0 removes the **Ask AI** tab from the [Code](/integrations/builtin/core-nodes/n8n-nodes-base-code/) node. Code you already generated with it stays in the node and keeps running.
-  * **What to do:** Write JavaScript or Python directly in the **Code** tab.
-
+* **Chat Hub**：n8n 3.0 默认关闭 [Chat Hub](/build/ways-of-building-workflows/chat-hub/) 模块。导航中的 **Chat** 板块消失，Chat Hub 端点停止响应。你的聊天会话、智能体和消息仍保留在数据库中。n8n 4.0 将彻底移除该功能。
+  * **该怎么做**：如果你仍需要 Chat Hub，请把 `chat-hub` 加入 `N8N_ENABLED_MODULES` 环境变量。该变量是一个逗号分隔的列表，因此请保留你已启用的模块，例如 `N8N_ENABLED_MODULES=agents,chat-hub`。这只在 n8n 3.x 系列中让 Chat Hub 保持可用，且 n8n 会在启动时打印一条弃用警告。升级之前，请前往 **Settings > Migration Report**，查看此变更对每个使用 Chat Hub 的实例有何影响。
+* **编辑器中从 URL 导入工作流**：n8n 3.0 移除了此功能。编辑器 UI 菜单中的 **Import from URL** 选项消失。
+  * **该怎么做**：改用其他[导入方式](/build/manage-workflows/export-and-import/)：复制粘贴、编辑器 UI 菜单中的 **Import JSON**、CLI 或 n8n API。如果你通过 URL 自动导入，请用 **HTTP Request** 节点获取工作流 JSON，然后通过 n8n API 创建工作流。
+* **为项目角色启用外部密钥的设置**：n8n 3.0 移除了此设置。项目编辑者和管理员现在默认在其项目中拥有外部密钥访问权限。这仅适用于提供外部密钥功能的 n8n 企业版（Enterprise）。
+  * **该怎么做**：如果你曾用此设置限制哪些项目角色可以访问外部密钥，请在升级之前创建具有所需访问权限的[自定义项目角色](/administer/manage-users-and-access/set-permissions-and-roles-rbac/create-custom-project-roles/)。否则，升级后每个项目编辑者和管理员都会获得外部密钥访问权限。
+* **Code 节点中的 Ask AI 标签页**：n8n 3.0 从 [Code](/integrations/builtin/core-nodes/n8n-nodes-base-code/) 节点中移除了 **Ask AI** 标签页。你之前用它生成的代码仍保留在节点中并继续运行。
+  * **该怎么做**：直接在 **Code** 标签页中编写 JavaScript 或 Python。

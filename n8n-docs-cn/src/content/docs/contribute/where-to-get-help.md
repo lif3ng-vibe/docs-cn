@@ -1,55 +1,54 @@
 ---
-title: "Where to get help"
-description: "How to get help and support with n8n."
+title: "获取帮助的途径"
+description: "如何获取 n8n 的帮助与支持。"
 ---
 
 
-How to get help and support with n8n.
+如何获取 n8n 的帮助与支持。
 
-## Where to get help <a id="where-to-get-help"></a>
+## 获取帮助的途径 <a id="where-to-get-help"></a>
 
-n8n provides different support options depending on your plan and the nature of your problem.
+n8n 会根据你的套餐（plan）和问题的性质，提供不同的支持选项。
 
-### n8n community forum <a id="n8n-community-forum"></a>
+### n8n 社区论坛 <a id="n8n-community-forum"></a>
 
-n8n provides free community support for all n8n users through the [forum](https://community.n8n.io/).
+n8n 通过[论坛（forum）](https://community.n8n.io/)为所有 n8n 用户提供免费的社区支持。
 
-This is the best source for answers of all kinds, as both the n8n support team and community members can help.
+无论什么类型的问题，这里都是获取解答的最佳渠道，因为 n8n 支持团队和社区成员都能帮你。
 
-### Email support <a id="email-support"></a>
+### 邮件支持 <a id="email-support"></a>
 
-n8n offers email support through the <help@n8n.io> for the following plans:
+n8n 通过 <help@n8n.io> 为以下套餐提供邮件支持：
 
-* [n8n Cloud Enterprise and self-hosted Enterprise](https://n8n.io/enterprise/) plans can use email support with an SLA for technical, account, billing, and other inquiries.
-* Other [n8n Cloud plans](https://n8n.io/pricing/) can use email support for admin and billing issues. For technical support, please refer to the forum.
+* [n8n Cloud 企业版和自托管企业版](https://n8n.io/enterprise/)套餐可以使用带 SLA 的邮件支持，涵盖技术、账户、账单及其他咨询。
+* 其他 [n8n Cloud 套餐](https://n8n.io/pricing/)可以使用邮件支持处理管理与账单问题。技术支持请前往论坛。
 
-## What to include in your message <a id="what-to-include-in-your-message"></a>
+## 消息中应包含哪些内容 <a id="what-to-include-in-your-message"></a>
 
-When posting to the forum or emailing customer support, you'll get help faster if you provide details in your first message about your n8n instance and the issue you're experiencing.
+在论坛发帖或给客户支持发邮件时，如果第一条消息就写明你的 n8n 实例（instance）信息和遇到的问题，就能更快获得帮助。
 
-### Your n8n instance details <a id="your-n8n-instance-details"></a>
+### 你的 n8n 实例信息 <a id="your-n8n-instance-details"></a>
 
-To collect basic information about your n8n instance:
+收集 n8n 实例的基本信息：
 
-1. Select your name or avatar at the bottom of the left menu.
-2. Select **Help** > **About n8n**. The **About n8n** modal opens with your version and instance details.
-3. Select **Copy** next to **Debug information**.
-4. Include this information in your forum post or support email.
+1. 在左侧菜单底部选择你的名字或头像。
+2. 选择 **帮助** > **关于 n8n**。会打开 **关于 n8n** 弹窗，显示你的版本和实例信息。
+3. 选择 **调试信息**（Debug information）旁的 **复制**。
+4. 把这些信息放进你的论坛帖子或支持邮件中。
 
-### Details about your problem <a id="details-about-your-problem"></a>
+### 关于问题的详细信息 <a id="details-about-your-problem"></a>
 
-To help resolve your issues more efficiently, here are some things you can include to provide more context:
+为了更高效地解决问题，你可以在消息中补充以下内容，提供更多背景：
 
-* 🎥 **Screenshots or video recordings**: A quick Loom or screen recording that shows what's happening.
-* 📚 **Relevant documentation**: If you've followed any guides or documentation, include links to them in your message.
-* ☁️ **n8n Cloud workspace (if possible)**: If contacting support, provide the workspace URL for your n8n Cloud instance. It looks something like `https://xxxxx.n8n.app.cloud`.
-* 📝 **Steps to reproduce the issue**: A simple step-by-step outline of what you did before encountering the issue.
-* 📂 **Workflow or Configuration files**: Sharing relevant workflows or configuration files can be a huge help.
+* 🎥 **截图或录屏**：一段简短的 Loom 或屏幕录制，展示实际发生了什么。
+* 📚 **相关文档**：如果你参考过任何指南或文档，请在消息中附上链接。
+* ☁️ **n8n Cloud 工作区**（如可能）：如果联系支持，请提供你 n8n Cloud 实例的工作区 URL，形如 `https://xxxxx.n8n.app.cloud`。
+* 📝 **复现步骤**：简要列出你在遇到问题之前的操作步骤。
+* 📂 **工作流或配置文件**：分享相关的工作流或配置文件会非常有帮助。
 
-It may also be helpful to include a [HAR (HTTP Archive) file](https://en.wikipedia.org/wiki/HAR_\(file_format\)) in your message. You can learn how to generate a HAR file in your browser and how to redact sensitive details before posting using the [Har Analizer](https://toolbox.googleapps.com/apps/har_analyzer/).
+在消息中附上 [HAR（HTTP Archive）文件](https://en.wikipedia.org/wiki/HAR_\(file_format\))也可能有帮助。你可以借助 [Har Analizer](https://toolbox.googleapps.com/apps/har_analyzer/) 了解如何在浏览器中生成 HAR 文件，以及如何在发布前抹除其中的敏感信息。
 
-## Related resources
+## 相关资源
 
-* [Contribute to n8n](/contribute/contribute-to-n8n/)
-* [Contribution guide for n8n Docs](/contribute/contribution-guide-for-n8n-docs/)
-
+* [为 n8n 做贡献](/contribute/contribute-to-n8n/)
+* [n8n Docs 贡献指南](/contribute/contribution-guide-for-n8n-docs/)

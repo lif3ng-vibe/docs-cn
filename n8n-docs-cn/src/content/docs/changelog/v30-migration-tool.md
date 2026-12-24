@@ -1,223 +1,222 @@
 ---
-title: "v3.0 Migration tool"
-description: "Use the migration report in n8n to find the workflows and instance settings that need attention before you upgrade from n8n 2.x to n8n 3.0."
+title: "v3.0 迁移工具"
+description: "在从 n8n 2.x 升级到 n8n 3.0 之前，使用 n8n 中的迁移报告找出需要关注的工作流和实例设置。"
 ---
 
 
-Use the migration report in n8n to find the workflows and instance settings that need attention before you upgrade from n8n 2.x to n8n 3.0.
+在从 n8n 2.x 升级到 n8n 3.0 之前，可以使用 n8n 中的迁移报告（migration report）找出需要关注的工作流和实例设置。
 
-The migration tool scans your n8n instance and lists the workflows and instance settings that n8n 3.0 changes, so you can fix them before you upgrade. You open it in the editor as the migration report, at **Settings > Migration Report**.
+迁移工具（migration tool）会扫描你的 n8n 实例（instance），列出 n8n 3.0 所变更的工作流和实例设置，让你能在升级前把它们处理妥当。你可以在编辑器中以迁移报告的形式打开它，入口为 **Settings > Migration Report**（设置 > 迁移报告）。
 
 :::note
-**Feature availability**
+**功能可用性**
 
-The migration report is available on n8n 2.x instances. From n8n 3.5.0, n8n 3.x instances don't show it. Run the report on your 2.x instance before you upgrade to n8n 3.0.
+迁移报告在 n8n 2.x 实例上可用。从 n8n 3.5.0 起，n8n 3.x 实例不再显示迁移报告。升级到 n8n 3.0 之前，请先在你的 2.x 实例上运行报告。
 :::
 
-For the full list of changes, refer to [v3.0 breaking changes](/changelog/v30-breaking-changes/).
+完整的变更清单见 [v3.0 破坏性变更](/changelog/v30-breaking-changes/)。
 
-![The migration report showing the compatibility progress bar, the Workflow issues and Instance issues tabs, the Export CSV and Refresh buttons, and a list of workflow issues with impact badges](/img/mlldy5wbmc-n8n-v3-migration-report-overview.png)
+![迁移报告，显示兼容性进度条、Workflow issues 与 Instance issues 标签页、Export CSV 与 Refresh 按钮，以及带影响级别徽章的工作流问题列表](/img/mlldy5wbmc-n8n-v3-migration-report-overview.png)
 
-## Who can use the migration report
+## 谁可以使用迁移报告
 
-All users can open the migration report, but what they see depends on their permissions.
+所有用户都可以打开迁移报告，但能看到的内容取决于各自的权限。
 
-|                                 | Instance owner and admins          | Other users                 |
-| ------------------------------- | ---------------------------------- | --------------------------- |
-| See workflow issues             | For every workflow on the instance | For workflows they can edit |
-| See the **Instance issues** tab | Yes                                | No, the tab isn't shown     |
-| Refresh the report              | Yes                                | No                          |
-| Notify workflow owners          | Yes, if you set up email (SMTP)    | No                          |
+|                                 | 实例所有者和管理员                    | 其他用户                    |
+| ------------------------------- | ------------------------------------- | --------------------------- |
+| 查看工作流问题                  | 实例上的所有工作流                    | 他们可以编辑的工作流        |
+| 查看 **Instance issues** 标签页 | 是                                    | 否，不显示该标签页          |
+| 刷新报告                        | 是                                    | 否                          |
+| 通知工作流负责人                | 可以，前提是你已设置电子邮件（SMTP）  | 否                          |
 
-Other users see a note at the top of the page: "This report only includes the workflows you can edit."
+其他用户会在页面顶部看到一条提示："此报告仅包含你可以编辑的工作流。"
 
-## Read the compatibility summary
+## 阅读兼容性摘要
 
-At the top of the page, a progress bar shows how many of your workflows are compatible with n8n 3.0. A compatible workflow keeps working after the upgrade without changes. Your goal is to resolve the issues that stop the remaining workflows from being compatible, and the instance issues.
+页面顶部的进度条会显示你的工作流中有多少与 n8n 3.0 兼容。兼容的工作流在升级后无需任何修改即可继续正常运行。你的目标是解决阻碍其余工作流达到兼容的问题，以及各项实例问题。
 
-n8n re-checks a workflow when you save it, so the report stays current as you fix issues. **Last updated** shows when n8n last ran a full scan. To run a full scan yourself, select **Refresh**.
+保存工作流时 n8n 会重新检查它，因此在你修复问题的过程中，报告会保持最新。**Last updated**（最近更新）显示 n8n 上次运行完整扫描的时间。要自己运行一次完整扫描，请选择 **Refresh**。
 
-The tool organizes issues into two tabs.
+该工具将问题分为两个标签页。
 
-### Workflow issues
+### Workflow issues 标签页
 
-The **Workflow issues** tab lists the changes that affect workflows on your instance. Each issue shows:
+**Workflow issues** 标签页列出影响你实例中工作流的变更。每个问题会显示：
 
-* **Title and description:** What changes and why it matters.
-* **Impact badge:** How the change affects your workflows. Hover over the badge for details. Refer to [Impact levels](#impact-levels).
-* **Workflow count:** How many workflows have the issue. Select it to open the issue's detail page.
-* **Open count:** How many of those workflows still need a fix. A count of workflows marked won't fix appears next to it when there are any.
-* **Documentation:** A link to the matching section of [v3.0 breaking changes](/changelog/v30-breaking-changes/).
+* **标题和描述**：变更了什么，为什么重要。
+* **影响级别徽章**：该变更如何影响你的工作流。将鼠标悬停在徽章上可查看详情。参见[影响级别](#影响级别)。
+* **工作流数量**：存在此问题的工作流数量。选择它可打开该问题的详情页。
+* **待处理数量**：其中仍需修复的工作流数量。如果存在被标记为不再修复（Won't fix）的工作流，旁边会显示相应的数量。
+* **文档**：指向 [v3.0 破坏性变更](/changelog/v30-breaking-changes/)中对应章节的链接。
 
-### Instance issues
+### Instance issues 标签页
 
-The **Instance issues** tab lists configuration changes that affect the whole instance, for example environment variables and deployment settings. Instance issues have a title, description, impact badge, and documentation link, but no workflow count, because they apply to the whole instance. Only instance owners and admins see this tab.
+**Instance issues** 标签页列出影响整个实例的配置变更，例如环境变量和部署设置。实例问题同样有标题、描述、影响级别徽章和文档链接，但没有工作流数量，因为它们作用于整个实例。只有实例所有者和管理员能看到该标签页。
 
-### Impact levels
+### 影响级别
 
-Each issue has one of five impact levels.
+每个问题都属于五种影响级别（impact level）之一。
 
-| Impact                    | Meaning                                                                                                      |
+| 影响级别                  | 含义                                                                                                         |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| **Upgrade blocked**       | The upgrade can't proceed, or the instance may not start after it. Fix this first.                           |
-| **Executions will fail**  | Affected workflows or the instance fail after the upgrade. Update or replace the affected nodes or settings. |
-| **Executions might fail** | A default changes, so executions might fail. Read the recommendation to keep the current value.              |
-| **Behavior changes**      | Affected workflows keep running, but they behave differently. Review and test them before you upgrade.       |
-| **Capability removed**    | Executions aren't affected, but a feature your workflows or instance use is no longer available.             |
+| **Upgrade blocked**       | 升级无法继续进行，或者升级后实例可能无法启动。请优先处理此类问题。                                           |
+| **Executions will fail**  | 受影响的工作流或实例在升级后会失败。请更新或替换受影响的节点或设置。                                         |
+| **Executions might fail** | 某个默认值发生了变化，因此执行可能会失败。请阅读建议，以保留当前值。                                         |
+| **Behavior changes**      | 受影响的工作流仍会继续运行，但行为会有所不同。升级前请先审查并测试它们。                                     |
+| **Capability removed**    | 执行不受影响，但你的工作流或实例所使用的某项功能不再可用。                                                   |
 
-## Work through a workflow issue
+## 处理工作流问题
 
-Select the workflow count on an issue to open its detail page. The page lists every affected workflow with:
+选择某个问题上的工作流数量即可打开其详情页。页面会列出每个受影响的工作流，包括：
 
-* **Name:** Select it to open the workflow in the editor.
-* **Owner:** The person responsible for the fix. Refer to [Assign an owner](#assign-an-owner).
-* **Nodes affected:** The nodes with the issue. Select a node to open the workflow with that node in view.
-* **State:** Whether the finding is **Open**, **Notified**, or **Won't fix**.
-* **Published:** Whether the workflow is live, and the date of its last update.
-* **Usage:** The number of executions and the date of the last run.
+* **名称**：选择它可在编辑器中打开该工作流。
+* **负责人**：负责修复该问题的人。参见[指定负责人](#指定负责人)。
+* **受影响节点**：存在此问题的节点。选择某个节点，可在打开工作流的同时定位到该节点。
+* **状态**：该发现处于 **Open**（待处理）、**Notified**（已通知）还是 **Won't fix**（不再修复）状态。
+* **是否已发布**：工作流是否已上线，以及最近一次更新的日期。
+* **使用情况**：执行次数以及最近一次运行的日期。
 
-To act on several workflows at once, select the checkbox next to each one. A bulk action bar appears with **Migrate**, **Notify owners**, **Mark won't fix**, **Reopen**, and **Clear selection**. Some actions only appear when they apply, for example **Migrate** for issues that n8n can migrate automatically.
+要一次处理多个工作流，请勾选每个工作流旁边的复选框。页面会出现一条批量操作栏（bulk action bar），包含 **Migrate**、**Notify owners**、**Mark won't fix**、**Reopen** 和 **Clear selection**。某些操作只在适用时才会出现，例如 n8n 可自动迁移的问题才会显示 **Migrate**。
 
-![Item Lists issue detail page with two workflows selected and the bulk action bar](/img/RhaWwucG5n-n8n-v3-migration-report-detail.png)
+![Item Lists 问题详情页，已选中两个工作流并显示批量操作栏](/img/RhaWwucG5n-n8n-v3-migration-report-detail.png)
 
-### Find the workflows to fix first
+### 找出需要优先修复的工作流
 
-To narrow the list, use the search box, the sort menu, and the quick filters (**Assigned to me**, **Open**, **Won't fix**, **Unassigned**). Select **Filters** to filter by:
+要缩小列表范围，可以使用搜索框、排序菜单和快捷过滤器（**Assigned to me**、**Open**、**Won't fix**、**Unassigned**）。选择 **Filters** 可按以下条件过滤：
 
-* State
-* Last run
-* Last updated
-* Number of executions
-* Status (published or not)
-* Owner
-* Project
+* 状态
+* 最近运行
+* 最近更新
+* 执行次数
+* 发布状态（是否已发布）
+* 负责人
+* 项目
 
-Sort by most runs to fix your busiest workflows first. If a workflow hasn't run in over 12 months, a banner offers to mark it as won't fix, so it stays out of the way.
+按运行次数从多到少排序，可以优先修复使用最频繁的工作流。如果某个工作流超过 12 个月没有运行，页面会显示横幅，建议你将其标记为不再修复，免得它一直碍事。
 
-### Migrate workflows automatically
+### 自动迁移工作流
 
-For some issues, n8n can rewrite the affected nodes for you. When an issue supports this, a **Migrate** button appears on each row. For example, n8n can replace a Cron node with a Schedule Trigger node.
+对于某些问题，n8n 可以替你重写受影响的节点。当问题支持此功能时，每一行都会出现 **Migrate** 按钮。例如，n8n 可以把 Cron 节点替换为 Schedule Trigger 节点。
 
-To migrate a workflow:
+迁移工作流的步骤：
 
-1. Select **Migrate**, or select several workflows and select **Migrate** in the bulk action bar.
-2. Review the list of nodes n8n changes, then confirm.
-3. n8n saves the result as a new version of the workflow. A published workflow keeps running its current version until you publish the new one.
-4. Select **Publish** to make the migrated version live, or **Skip publishing** to review it first.
+1. 选择 **Migrate**，或选中多个工作流后在批量操作栏中选择 **Migrate**。
+2. 检查 n8n 将要修改的节点列表，然后确认。
+3. n8n 会把结果保存为工作流的一个新版本。已发布的工作流会继续运行当前版本，直到你发布新版本。
+4. 选择 **Publish** 上线迁移后的版本，或选择 **Skip publishing** 先行审查。
 
-Test migrated workflows before you publish them. The automatic migration covers the node changes only, so check the workflow's output still matches what you expect.
+发布之前请先测试迁移后的工作流。自动迁移只覆盖节点变更，因此请检查工作流的输出是否仍符合预期。
 
-Sometimes the automatic migration can't rewrite a node, for example an **Item Lists** or **AI Transform** node it can't map. n8n then changes nothing in the workflow. If n8n Assistant is available on your instance, select **Continue in n8n Assistant** in the same dialog. Otherwise, fix the workflow by hand or from an MCP client. Refer to [Fix issues with AI](#fix-issues-with-ai).
+有时自动迁移无法重写某个节点，例如它无法映射的 **Item Lists** 或 **AI Transform** 节点。此时 n8n 不会改动工作流中的任何内容。如果你的实例上可以使用 n8n Assistant，请在同一个对话框中选择 **Continue in n8n Assistant**。否则，请手动修复工作流，或通过 MCP 客户端修复。参见[用 AI 修复问题](#用-ai-修复问题)。
 
-### Assign an owner
+### 指定负责人
 
-Each workflow can have an owner, the person who's responsible for fixing it. n8n suggests the last user who worked on the workflow, or an owner of the workflow's project if no single user stands out. To change it, select the owner in the **Owner** column and pick another user.
+每个工作流都可以有一个负责人，即负责修复它的人。n8n 会建议最近在该工作流上工作过的用户；如果没有明显的单一用户，则建议该工作流所属项目的所有者之一。要更改负责人，请在 **Owner** 列中选择当前负责人，然后另选一位用户。
 
-### Notify owners
+### 通知负责人
 
-Instance owners and admins can email workflow owners about an issue. Select **Notify owner** on a row, or select several workflows and select **Notify owners**. The workflow's state changes to **Notified**. To send the email again, select **Remind**.
+实例所有者和管理员可以就某个问题向工作流负责人发送电子邮件。在相应行上选择 **Notify owner**，或选中多个工作流后选择 **Notify owners**。工作流的状态会变为 **Notified**。要再次发送邮件，请选择 **Remind**。
 
-Notifications need email (SMTP) set up on your instance and an owner with an email address on the workflow. A notification doesn't resolve the issue. The workflow still counts as unresolved until you fix it or mark it as won't fix.
+发送通知需要实例上已设置电子邮件（SMTP），并且工作流的负责人填有电子邮件地址。通知本身不会解决问题。在你修复工作流或将其标记为不再修复之前，它仍会被计为未解决。
 
-### Mark a workflow as won't fix
+### 将工作流标记为不再修复
 
-If you don't plan to fix a workflow, for example because it's obsolete, set its state to **Won't fix**. It then counts as resolved and no longer shows as open. Select **Reopen** to undo this. If you later fix the issue, n8n removes it from the report.
+如果你不打算修复某个工作流，例如它已经过时，可以将其状态设置为 **Won't fix**。之后它会被计为已解决，不再显示为待处理。选择 **Reopen** 可撤销此操作。如果你之后修复了该问题，n8n 会把它从报告中移除。
 
-## Fix issues with AI
+## 用 AI 修复问题
 
-Besides fixing workflows by hand or with **Migrate**, you can use AI to work through the report:
+除了手动修复工作流或使用 **Migrate** 之外，你还可以借助 AI 来处理报告：
 
-* **n8n Assistant**, from the migration report in the editor.
-* **An MCP client**, such as Claude or ChatGPT, connected to your instance through [instance-level MCP access](/connect/connect-to-n8n-mcp-server/).
+* **n8n Assistant**：从编辑器中的迁移报告使用。
+* **MCP 客户端**：例如 Claude 或 ChatGPT，通过[实例级 MCP 访问](/connect/connect-to-n8n-mcp-server/)连接到你的实例。
 
-Both options are available from n8n 2.48.0. They're part of the migration report, so use them on your n8n 2.x instance before you upgrade. From n8n 3.5.0, n8n 3.x instances don't show the migration report.
+两种方式都从 n8n 2.48.0 起可用。它们是迁移报告的一部分，因此请在升级前于 n8n 2.x 实例上使用。从 n8n 3.5.0 起，n8n 3.x 实例不再显示迁移报告。
 
-Both options only change workflows you can edit. Neither publishes a workflow without asking you first, so review and test the changes before you publish them. If your instance requires workflow reviews, a fixed workflow may need an approved review before you can publish it.
+两种方式都只会修改你可以编辑的工作流。两者都不会在未经你确认的情况下发布工作流，因此发布前请先审查并测试这些变更。如果你的实例要求工作流评审，修复后的工作流可能需要先通过一项已批准的评审才能发布。
 
-### Fix issues with n8n Assistant
+### 用 n8n Assistant 修复问题
 
-For some issues, a **Fix** or **Review** button appears on each row of the issue's detail page. Select it to open [n8n Assistant](/build/ways-of-building-workflows/n8n-assistant/) on that workflow, with the issue already loaded.
+对于某些问题，问题详情页的每一行都会出现 **Fix** 或 **Review** 按钮。选择它即可在该工作流上打开 [n8n Assistant](/build/ways-of-building-workflows/n8n-assistant/)，问题会自动载入。
 
-* **Fix:** The change lives in the workflow and has a clear replacement, for example a **Function** node that becomes a **Code** node. n8n Assistant makes the change for you to review.
-* **Review:** The right change depends on what the workflow should do, for example a setting whose default changes, or a removed node with no direct replacement. n8n Assistant explains what changes for the workflow and asks you what to do before it edits anything.
+* **Fix**：变更就在工作流内部，并且有明确的替代方案，例如 **Function** 节点转换为 **Code** 节点。n8n Assistant 会完成修改，供你审查。
+* **Review**：正确的处理方式取决于工作流应该做什么，例如默认值发生变化的设置，或是没有直接替代品的已移除节点。n8n Assistant 会解释工作流会发生哪些变化，并在动手编辑之前询问你如何处理。
 
-Issues where the fix is outside the workflow, such as instance settings, don't have either button.
+修复点位于工作流之外的问题（例如实例设置）不会显示这两个按钮。
 
-If n8n Assistant fixes a published workflow, the published version keeps running until you publish the fix. n8n Assistant tells you this and offers to publish it.
+如果 n8n Assistant 修复的是已发布的工作流，已发布版本会继续运行，直到你发布修复。n8n Assistant 会向你说明这一点，并主动提议帮你发布。
 
-n8n Assistant needs to be available on your instance. On self-hosted instances, an admin needs to [set up n8n Assistant](/deploy/host-n8n/configure-n8n/set-up-n8n-assistant/) first.
+你的实例上需要能够使用 n8n Assistant。在自托管实例上，需要由管理员先[设置 n8n Assistant](/deploy/host-n8n/configure-n8n/set-up-n8n-assistant/)。
 
-### Fix issues from an MCP client
+### 从 MCP 客户端修复问题
 
-The n8n MCP server includes tools to read the migration report and fix workflows. Connect a client to your instance, then ask it about the upgrade in plain language.
+n8n MCP 服务器包含用于读取迁移报告和修复工作流的工具。把客户端连接到你的实例，然后用日常语言向它询问升级相关的事项。
 
-| Tool                           | What it does                                                                                                                                                                                                    |
+| 工具                           | 作用                                                                                                                                                                                                            |
 | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `get_migration_report`         | Lists the issues on your instance, highest impact first. Workflow issues can be fixed by editing workflows. Instance issues need configuration or deployment changes, and come with links to the documentation. |
-| `get_migration_findings`       | Lists the workflows and nodes an issue affects, or every issue that affects one workflow.                                                                                                                       |
-| `migrate_workflow`             | Applies the automatic migration to one workflow, for issues that support **Migrate**. Saves the result as a new version and never publishes it.                                                                 |
-| `set_migration_finding_status` | Marks an issue on a workflow as won't fix, or reopens it.                                                                                                                                                       |
+| `get_migration_report`         | 列出实例上的问题，按影响从高到低排序。工作流问题可以通过编辑工作流来修复；实例问题则需要修改配置或部署，并附有文档链接。                                                                                         |
+| `get_migration_findings`       | 列出某个问题影响的工作流和节点，或影响某个工作流的所有问题。                                                                                                                                                     |
+| `migrate_workflow`             | 对支持 **Migrate** 的问题，将自动迁移应用到单个工作流。结果会保存为新版本，并且绝不发布。                                                                                                                        |
+| `set_migration_finding_status` | 将某个工作流上的问题标记为不再修复，或重新打开它。                                                                                                                                                               |
 
-For example, you can ask:
+例如，你可以这样问：
 
-* "What do I need to change on my n8n instance to upgrade to v3?"
-* "Migrate the Help Center Q\&A workflow to v3."
-* "Migrate every workflow that uses the Cron node."
+* "要把 n8n 实例升级到 v3，我需要修改哪些内容？"
+* "把 Help Center Q\&A 工作流迁移到 v3。"
+* "把所有使用 Cron 节点的工作流都迁移到 v3。"
 
-For issues that **Migrate** doesn't support, the client follows the issue's recommendation and edits the workflow with the other workflow tools, such as `update_workflow`. If a workflow was published, the client asks before it publishes the fixed version.
+对于 **Migrate** 不支持的问题，客户端会遵循问题的建议，并使用其他工作流工具（例如 `update_workflow`）来编辑工作流。如果工作流此前已发布，客户端会在发布修复后的版本之前先征得你的同意。
 
 :::caution
-**Turn on MCP access for each workflow you want to fix**
+**为每个想要修复的工作流开启 MCP 访问**
 
-An MCP client can see which of the workflows you can edit have issues, but it can only see a workflow's issues, and change the workflow, when MCP access is on for that workflow. The client tells you when a workflow needs MCP access, but you need to turn it on yourself.
+MCP 客户端可以看到你可以编辑的工作流中哪些存在问题，但只有当某个工作流开启了 MCP 访问时，它才能查看该工作流的问题并修改该工作流。客户端会告诉你哪些工作流需要开启 MCP 访问，但开关需要你自己打开。
 
-To turn on MCP access for many workflows at once, use **Manage MCP access** on a project or folder. Refer to [Exposing workflows to MCP clients](/connect/connect-to-n8n-mcp-server/#exposing-workflows-to-mcp-clients).
+要一次为多个工作流开启 MCP 访问，请使用项目或文件夹上的 **Manage MCP access**。参见[向 MCP 客户端开放工作流](/connect/connect-to-n8n-mcp-server/#exposing-workflows-to-mcp-clients)。
 :::
 
-## Export the report
+## 导出报告
 
-Select **Export CSV** to download the overview as a CSV file. Use it to share your migration progress, for example with n8n support. The export includes the same workflows and issues you see in the report.
+选择 **Export CSV** 可将概览下载为 CSV 文件。可以用它来分享你的迁移进度，例如发给 n8n 支持团队。导出内容包含与你在报告中看到的完全相同的工作流和问题。
 
-The file has one row for each issue. The instance totals repeat on every row, so the file opens in a spreadsheet as is. The columns are:
+文件中每个问题占一行。实例级的汇总数字会在每一行重复出现，因此该文件可以直接用电子表格打开。各列如下：
 
-| Column                    | Description                                                                  |
-| ------------------------- | ---------------------------------------------------------------------------- |
-| `target_version`          | The n8n version the report checks against.                                   |
-| `current_version`         | The n8n version your instance runs.                                          |
-| `synced_at`               | When n8n last ran a full scan.                                               |
-| `total_workflows`         | The number of workflows in the report.                                       |
-| `affected_workflows`      | The number of workflows with at least one unresolved issue.                  |
-| `affected_instance_rules` | The number of instance issues.                                               |
-| `rule_kind`               | Whether the row is a workflow issue or an instance issue.                    |
-| `rule_id`                 | The issue's ID.                                                              |
-| `rule_title`              | The issue's title.                                                           |
-| `impact`                  | The impact level as an identifier, for example `executionsFail`.             |
-| `impact_label`            | The impact level as shown in the report, for example "Executions will fail". |
-| `unresolved_workflows`    | The number of workflows where the issue is open or notified.                 |
-| `wont_fix_workflows`      | The number of workflows marked as won't fix.                                 |
+| 列                        | 说明                                                                                  |
+| ------------------------- | ------------------------------------------------------------------------------------- |
+| `target_version`          | 报告进行检查时所对照的 n8n 版本。                                                      |
+| `current_version`         | 你的实例当前运行的 n8n 版本。                                                         |
+| `synced_at`               | n8n 上次运行完整扫描的时间。                                                          |
+| `total_workflows`         | 报告中的工作流总数。                                                                  |
+| `affected_workflows`      | 存在至少一个未解决问题的工作流数量。                                                  |
+| `affected_instance_rules` | 实例问题的数量。                                                                      |
+| `rule_kind`               | 该行是工作流问题还是实例问题。                                                        |
+| `rule_id`                 | 该问题的 ID。                                                                         |
+| `rule_title`              | 该问题的标题。                                                                        |
+| `impact`                  | 影响级别的标识符，例如 `executionsFail`。                                             |
+| `impact_label`            | 报告中显示的影响级别，例如 "Executions will fail"。                                   |
+| `unresolved_workflows`    | 问题处于待处理或已通知状态的工作流数量。                                              |
+| `wont_fix_workflows`      | 被标记为不再修复的工作流数量。                                                        |
 
-## What an empty report means
+## 空报告意味着什么
 
-| Tab                 | Empty means                                                                                                                                                           |
-| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Workflow issues** | All your workflows are compatible with n8n 3.0. Check **Instance issues** next.                                                                                       |
-| **Instance issues** | Your instance configuration is ready for n8n 3.0. Check **Workflow issues** next.                                                                                     |
-| Both                | The tool found nothing to fix. Review [v3.0 breaking changes](/changelog/v30-breaking-changes/) for changes the tool can't detect, then upgrade. |
+| 标签页              | 为空时表示                                                                                                                                    |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Workflow issues** | 你的所有工作流都与 n8n 3.0 兼容。接下来请检查 **Instance issues**。                                                                           |
+| **Instance issues** | 你的实例配置已为 n8n 3.0 准备就绪。接下来请检查 **Workflow issues**。                                                                         |
+| 两者                | 该工具没有发现需要修复的内容。请查阅 [v3.0 破坏性变更](/changelog/v30-breaking-changes/)，了解该工具无法检测到的变更，然后再进行升级。 |
 
-## Recommended workflow
+## 推荐流程
 
-1. **Assess.** Check the compatibility summary, then browse both tabs to see how much work there is.
-2. **Start with the highest impact.** Fix **Upgrade blocked** and **Executions will fail** issues first, then **Executions might fail**, **Behavior changes**, and **Capability removed**.
-3. **Fix workflow issues.** Open each issue, migrate or edit the affected workflows, and test them in a development environment.
-4. **Fix instance issues.** Update environment variables and server configuration as each issue describes.
-5. **Verify.** Instance owners and admins select **Refresh** to run a full scan. Other users reload the report, which reflects the workflows they saved. Confirm that no unresolved issues remain and that the compatibility count matches the total workflow count in the report.
-6. **Upgrade.** Upgrade to n8n 3.0.
+1. **评估**：查看兼容性摘要，然后浏览两个标签页，看看工作量有多大。
+2. **从影响级别最高的开始**：先修复 **Upgrade blocked** 和 **Executions will fail** 的问题，再依次处理 **Executions might fail**、**Behavior changes** 和 **Capability removed**。
+3. **修复工作流问题**：逐个打开问题，迁移或编辑受影响的工作流，并在开发环境中进行测试。
+4. **修复实例问题**：按照每个问题的说明更新环境变量和服务器配置。
+5. **验证**：实例所有者和管理员选择 **Refresh** 运行一次完整扫描；其他用户重新加载报告即可，报告会反映他们已保存的工作流。确认没有遗留的未解决问题，且兼容数量与报告中的工作流总数一致。
+6. **升级**：升级到 n8n 3.0。
 
-## Related resources
+## 相关资源
 
-* [Changelog](/changelog/readme/)
-* [v3.0 breaking changes](/changelog/v30-breaking-changes/)
-* [v2.0 migration tool](/changelog/v20-migration-tool/)
-* [v2.0 breaking changes](/changelog/v20-breaking-changes/)
-* [v1.0 migration guide](/changelog/v10-migration-guide/)
-
+* [更新日志](/changelog/readme/)
+* [v3.0 破坏性变更](/changelog/v30-breaking-changes/)
+* [v2.0 迁移工具](/changelog/v20-migration-tool/)
+* [v2.0 破坏性变更](/changelog/v20-breaking-changes/)
+* [v1.0 迁移指南](/changelog/v10-migration-guide/)

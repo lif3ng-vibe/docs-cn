@@ -1,148 +1,147 @@
 ---
-title: "v1.0 Migration guide"
-description: "What's new in n8n 1.0"
+title: "v1.0 迁移指南"
+description: "n8n 1.0 的新特性"
 ---
 
 
-What's new in n8n 1.0
+n8n 1.0 的新特性
 
-This document provides a summary of what you should be aware of before updating to n8n 1.0.
+本文档汇总了在更新到 n8n 1.0 之前你需要了解的内容。
 
-The release of n8n 1.0 marks a milestone in n8n's journey to make n8n available for demanding production environments. n8n 1.0 represents the hard work invested over the last four years to make n8n the most accessible, powerful, and versatile automation tool. n8n 1.0 is now ready for use in production.
+n8n 1.0 的发布标志着 n8n 迈向一个里程碑：让 n8n 可以用于严苛的生产环境。n8n 1.0 凝聚了过去四年里为把 n8n 打造成最易用、最强大、最灵活的自动化工具而付出的努力。n8n 1.0 现已可用于生产环境。
 
-## New features <a id="new-features"></a>
+## 新特性 <a id="new-features"></a>
 
-### Python support in the Code node <a id="python-support-in-the-code-node"></a>
+### Code 节点中的 Python 支持 <a id="python-support-in-the-code-node"></a>
 
-Although JavaScript remains the default language, you can now also select Python as an option in the [Code node](/build/code-in-n8n/using-the-code-node/) and even make use of [many Python modules](https://pyodide.org/en/stable/usage/packages-in-pyodide.html#packages-in-pyodide). Note that Python is unavailable in Code nodes added to a workflow before n8n 1.0.
+虽然 JavaScript 仍是默认语言，但你现在也可以在 [Code 节点](/build/code-in-n8n/using-the-code-node/)中选择 Python 作为选项，甚至使用[众多 Python 模块](https://pyodide.org/en/stable/usage/packages-in-pyodide.html#packages-in-pyodide)。请注意，在 n8n 1.0 之前添加到工作流中的 Code 节点无法使用 Python。
 
-[PR #4295](https://github.com/n8n-io/n8n/pull/4295), [PR #6209](https://github.com/n8n-io/n8n/pull/6209)
+[PR #4295](https://github.com/n8n-io/n8n/pull/4295)、[PR #6209](https://github.com/n8n-io/n8n/pull/6209)
 
-### Execution order <a id="execution-order"></a>
+### 执行顺序 <a id="execution-order"></a>
 
-n8n 1.0 introduces a new execution order for multi-branch workflows:
+n8n 1.0 为多分支工作流引入了新的执行顺序：
 
-In multi-branch workflows, n8n needs to determine the order in which to execute nodes on branches. Previously, n8n executed the first node of each branch, then the second of each branch, and so on (breadth-first). The new execution order ensures that each branch executes completely before starting the next one (depth-first). Branches execute based on their position on the canvas, from top to bottom. If two branches are at the same height, the leftmost one executes first.
+在多分支工作流中，n8n 需要确定各分支上节点的执行顺序。过去，n8n 会先执行每个分支的第一个节点，再执行每个分支的第二个节点，依此类推（广度优先）。新的执行顺序确保每个分支完整执行完毕后才开始下一个分支（深度优先）。分支按照它们在画布上的位置自上而下执行。如果两个分支处于同一高度，最左边的分支先执行。
 
-n8n used to execute multi-input nodes as long as they received data on their first input. Nodes connected to the second input of multi-input nodes automatically executed regardless of whether they received data. The new execution order introduced in n8n 1.0 simplifies this behavior: Nodes are now executed only when they receive data, and multi-input nodes require data on at least one of their inputs to execute.
+过去，多输入节点只要在第一个输入上收到数据就会持续执行。连接到多输入节点第二个输入的节点不管是否收到数据都会自动执行。n8n 1.0 引入的新执行顺序简化了这一行为：现在，节点只有在收到数据时才会执行，多输入节点至少需要在一个输入上收到数据才能执行。
 
-Your existing workflows will use the legacy order, while new workflows will execute using the n8n 1.0 order. You can configure the execution order for each workflow in [workflow settings](/build/manage-workflows/configure-workflow-settings/).
+你现有的工作流会继续沿用旧顺序，而新工作流将按照 n8n 1.0 的顺序执行。你可以在[工作流设置](/build/manage-workflows/configure-workflow-settings/)中为每个工作流配置执行顺序。
 
-[PR #4238](https://github.com/n8n-io/n8n/pull/4238), [PR #6246](https://github.com/n8n-io/n8n/pull/6246), [PR #6507](https://github.com/n8n-io/n8n/pull/6507)
+[PR #4238](https://github.com/n8n-io/n8n/pull/4238)、[PR #6246](https://github.com/n8n-io/n8n/pull/6246)、[PR #6507](https://github.com/n8n-io/n8n/pull/6507)
 
-## Deprecations <a id="deprecations"></a>
+## 弃用 <a id="deprecations"></a>
 
-### MySQL and MariaDB <a id="mysql-and-mariadb"></a>
+### MySQL 与 MariaDB <a id="mysql-and-mariadb"></a>
 
-n8n has deprecated support for MySQL and MariaDB as storage backends for n8n. These database systems are used by only a few users, yet they require continuous development and maintenance efforts. n8n recommends migrating to PostgreSQL for better compatibility and long-term support.
+n8n 已弃用对 MySQL 和 MariaDB 作为 n8n 存储后端的支持。这些数据库系统的用户很少，却需要持续的开发与维护投入。n8n 建议迁移到 PostgreSQL，以获得更好的兼容性和长期支持。
 
 [PR #6189](https://github.com/n8n-io/n8n/pull/6189)
 
-### EXECUTIONS\_PROCESS and "own" mode <a id="executionsprocess-and-own-mode"></a>
+### EXECUTIONS\_PROCESS 与 "own" 模式 <a id="executionsprocess-and-own-mode"></a>
 
-Previously, you could use the `EXECUTIONS_PROCESS` environment variable to specify whether executions should run in the `main` process or in their `own` processes. This option and `own` mode are now deprecated and will be removed in a future version of n8n. This is because it led to increased code complexity while offering marginal benefits. Starting from n8n 1.0, `main` will be the new default.
+过去，你可以使用 `EXECUTIONS_PROCESS` 环境变量指定执行是在 `main` 进程中运行，还是在各自的 `own` 进程中运行。该选项和 `own` 模式现已弃用，并将在未来的 n8n 版本中移除。原因是它增加了代码复杂度，带来的收益却微乎其微。从 n8n 1.0 开始，`main` 将成为新的默认值。
 
-Note that executions start much faster in `main` mode than in `own` mode. However, if a workflow consumes more memory than is available, it might crash the entire n8n application instead of just the worker thread. To mitigate this, make sure to allocate enough system resources or configure [queue mode](/deploy/host-n8n/configure-n8n/scaling/enable-queue-mode/) to distribute executions among multiple workers.
+请注意，`main` 模式下的执行启动速度远快于 `own` 模式。但如果工作流占用的内存超过可用内存，它可能会让整个 n8n 应用崩溃，而不仅仅是其中的 worker 线程。为缓解这一风险，请确保分配足够的系统资源，或配置[队列模式](/deploy/host-n8n/configure-n8n/scaling/enable-queue-mode/)将执行分配到多个 worker（工作进程）上。
 
 [PR #6196](https://github.com/n8n-io/n8n/pull/6196)
 
-## Breaking changes <a id="breaking-changes"></a>
+## 破坏性变更 <a id="breaking-changes"></a>
 
 ### Docker <a id="docker"></a>
 
-#### Permissions change <a id="permissions-change"></a>
+#### 权限变更 <a id="permissions-change"></a>
 
-When using Docker-based deployments, the n8n process is now run by the user `node` instead of `root`. This change increases security.
+使用基于 Docker 的部署时，n8n 进程现在由用户 `node` 运行，而不是 `root`。这一变更提升了安全性。
 
-If permission errors appear in your n8n container logs when starting n8n, you may need to update the permissions by executing the following command on the Docker host:
+如果在启动 n8n 时容器日志中出现权限错误，你可能需要在 Docker 主机上执行以下命令来更新权限：
 
 ```bash
 docker run --rm -it --user root -v ~/.n8n:/home/node/.n8n --entrypoint chown n8nio/base:16 -R node:node /home/node/.n8n
 ```
 
-#### Image removal <a id="image-removal"></a>
+#### 镜像移除 <a id="image-removal"></a>
 
-We've removed the Debian and RHEL images. If you were using these you need to change the image you use. This shouldn't result in any errors unless you were making a custom image based on one of those images.
+我们已移除 Debian 和 RHEL 镜像。如果你之前使用的是这些镜像，就需要更换所用镜像。除非你基于其中某个镜像制作了自定义镜像，否则不应出现任何错误。
 
-#### Entrypoint change <a id="entrypoint-change"></a>
+#### 入口点变更 <a id="entrypoint-change"></a>
 
-The entrypoint for the container has changed and you no longer need to specify the n8n command. If you were previously running `n8n worker --concurrency=5` it's now `worker --concurrency=5`
+容器的入口点已变更，你不再需要指定 n8n 命令。如果你之前运行的是 `n8n worker --concurrency=5`，现在则为 `worker --concurrency=5`。
 
 [PR #6365](https://github.com/n8n-io/n8n/pull/6365)
 
-### Workflow failures due to expression errors <a id="workflow-failures-due-to-expression-errors"></a>
+### 表达式错误导致的工作流失败 <a id="workflow-failures-due-to-expression-errors"></a>
 
-Workflow executions may fail due to syntax or runtime errors in expressions, such as those that reference non-existent nodes. While expressions already throw errors on the frontend, this change ensures that n8n also throws errors on the backend, where they were previously silently ignored. To receive notifications of failing workflows, n8n recommends setting up an "error workflow" under workflow settings.
+工作流执行可能因表达式中的语法错误或运行时错误而失败，例如引用了不存在的节点。虽然表达式此前已在前端抛出错误，但这一变更确保 n8n 在后端也抛出错误——此前这些错误在后端会被静默忽略。为了接收工作流失败的通知，n8n 建议在工作流设置中配置"错误工作流"（error workflow）。
 
 [PR #6352](https://github.com/n8n-io/n8n/pull/6352)
 
-### Mandatory owner account <a id="mandatory-owner-account"></a>
+### 强制所有者账户 <a id="mandatory-owner-account"></a>
 
-This change makes [User Management](/administer/manage-users-and-access/) mandatory and removes support for other authentication methods, such as BasicAuth and External JWT. Note that the number of permitted users on [n8n.cloud](https://n8n.cloud/) or custom plans still varies depending on your subscription.
+此变更使[用户管理](/administer/manage-users-and-access/)成为强制要求，并移除对其他身份验证方法（如 BasicAuth 和 External JWT）的支持。请注意，[n8n.cloud](https://n8n.cloud/) 或自定义套餐允许的用户数量仍取决于你的订阅。
 
 [PR #6362](https://github.com/n8n-io/n8n/pull/6362)
 
-### Directory for installing custom nodes <a id="directory-for-installing-custom-nodes"></a>
+### 自定义节点的安装目录 <a id="directory-for-installing-custom-nodes"></a>
 
-n8n will no longer load custom nodes from its global `node_modules` directory. Instead, you must install (or link) them to `~/.n8n/custom` (or a directory defined by `N8N_CUSTOM_EXTENSIONS`). Custom nodes that are npm packages will be located in `~/.n8n/nodes`. If you have custom nodes that were linked using `npm link` into the global `node_modules` directory, you need to link them again, into `~/.n8n/nodes` instead.
+n8n 将不再从其全局 `node_modules` 目录加载自定义节点。相反，你必须将它们安装（或链接）到 `~/.n8n/custom`（或由 `N8N_CUSTOM_EXTENSIONS` 定义的目录）。作为 npm 包的自定义节点将位于 `~/.n8n/nodes`。如果你有通过 `npm link` 链接到全局 `node_modules` 目录的自定义节点，需要重新链接，改为链接到 `~/.n8n/nodes`。
 
 [PR #6396](https://github.com/n8n-io/n8n/pull/6396)
 
 ### WebSockets <a id="websockets"></a>
 
-The `N8N_PUSH_BACKEND` environment variable can be used to configure one of two available methods for pushing updates to the user interface: `sse` and `websocket`. Starting with n8n 1.0, `websocket` is the default method.
+`N8N_PUSH_BACKEND` 环境变量可用于配置向用户界面推送更新的两种可用方法之一：`sse` 和 `websocket`。从 n8n 1.0 开始，默认方法为 `websocket`。
 
 [PR #6196](https://github.com/n8n-io/n8n/pull/6196)
 
-### Date transformation functions <a id="date-transformation-functions"></a>
+### 日期转换函数 <a id="date-transformation-functions"></a>
 
-n8n provides various transformation functions that operate on dates. These functions may return either a JavaScript `Date` or a Luxon `DateTime` object. With the new behavior, the return type always matches the input. If you call a date transformation function on a `Date`, it returns a `Date`. Similarly, if you call it on a `DateTime` object, it returns a `DateTime` object.
+n8n 提供多种作用于日期的转换函数。这些函数可能返回 JavaScript `Date` 或 Luxon `DateTime` 对象。在新行为下，返回类型始终与输入一致：对 `Date` 调用日期转换函数会返回 `Date`；对 `DateTime` 对象调用则会返回 `DateTime` 对象。
 
-To identify any workflows and nodes that might be impacted by this change, you can use this [utility workflow](https://n8n.io/workflows/1929-v1-helper-find-params-with-affected-expressions/).
+要找出可能受此变更影响的工作流和节点，可以使用这个[实用工作流](https://n8n.io/workflows/1929-v1-helper-find-params-with-affected-expressions/)。
 
-For more information about date transformation functions, please refer to the [official documentation](/build/work-with-data/transform-data/expression-reference/).
+更多关于日期转换函数的信息，请参阅[官方文档](/build/work-with-data/transform-data/expression-reference/)。
 
 [PR #6435](https://github.com/n8n-io/n8n/pull/6435)
 
-### Execution data retention <a id="execution-data-retention"></a>
+### 执行数据保留 <a id="execution-data-retention"></a>
 
-Starting from n8n 1.0, all successful, failed, and manual workflow executions will be saved by default. These settings can be modified for each workflow under "Workflow Settings," or globally using the respective environment variables. Additionally, the `EXECUTIONS_DATA_PRUNE` setting will be enabled by default, with `EXECUTIONS_DATA_PRUNE_MAX_COUNT` set to 10,000. These default settings are designed to prevent performance degradation when using SQLite. Make sure to configure them according to your individual requirements and system capacity.
+从 n8n 1.0 开始，所有成功、失败和手动的工作流执行默认都会保存。这些设置可以在每个工作流的"工作流设置"（Workflow Settings）中修改，也可以通过相应的环境变量进行全局配置。此外，`EXECUTIONS_DATA_PRUNE` 设置将默认启用，`EXECUTIONS_DATA_PRUNE_MAX_COUNT` 设为 10,000。这些默认设置旨在防止使用 SQLite 时性能下降。请务必根据自身需求和系统容量进行配置。
 
 [PR #6577](https://github.com/n8n-io/n8n/pull/6577)
 
-### Removed N8N\_USE\_DEPRECATED\_REQUEST\_LIB <a id="removed-n8nusedeprecatedrequestlib"></a>
+### 移除 N8N\_USE\_DEPRECATED\_REQUEST\_LIB <a id="removed-n8nusedeprecatedrequestlib"></a>
 
-The legacy `request` library has been deprecated for some time now. As of n8n 1.0, the ability to fall back to it in the HTTP Request node by setting the `N8N_USE_DEPRECATED_REQUEST_LIB` environment variable has been fully removed. The HTTP Request node will now always use the new `HttpRequest` interface.
+旧版 `request` 库已被弃用一段时间了。从 n8n 1.0 起，通过设置 `N8N_USE_DEPRECATED_REQUEST_LIB` 环境变量在 HTTP Request 节点中回退到该库的能力已被完全移除。HTTP Request 节点现在始终使用新的 `HttpRequest` 接口。
 
-If you build custom nodes, refer to [HTTP request helpers](/connect/create-nodes/build-your-node/reference/http-request-helpers/) for more information on migrating to the new interface.
+如果你开发自定义节点，请参阅 [HTTP 请求辅助函数](/connect/create-nodes/build-your-node/reference/http-request-helpers/)了解迁移到新接口的更多信息。
 
 [PR #6413](https://github.com/n8n-io/n8n/pull/6413)
 
-### Removed WEBHOOK\_TUNNEL\_URL <a id="removed-webhooktunnelurl"></a>
+### 移除 WEBHOOK\_TUNNEL\_URL <a id="removed-webhooktunnelurl"></a>
 
-As of n8n 0.227.0, n8n has renamed the `WEBHOOK_TUNNEL_URL` configuration option to `WEBHOOK_URL`. In n8n 1.0, `WEBHOOK_TUNNEL_URL` has been removed. Update your setup to reflect the new name. For more information about this configuration option, refer to [the docs](/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/configure-webhook-urls-with-reverse-proxy/).
+从 n8n 0.227.0 起，n8n 已将 `WEBHOOK_TUNNEL_URL` 配置选项重命名为 `WEBHOOK_URL`。在 n8n 1.0 中，`WEBHOOK_TUNNEL_URL` 已被移除。请更新你的配置以改用新名称。有关此配置选项的更多信息，请参阅[相关文档](/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/configure-webhook-urls-with-reverse-proxy/)。
 
 [PR #1408](https://github.com/n8n-io/n8n/pull/1408)
 
-### Remove Node 16 support <a id="remove-node-16-support"></a>
+### 移除 Node 16 支持 <a id="remove-node-16-support"></a>
 
-n8n now requires Node 18.17.0 or above.
+n8n 现在要求 Node 18.17.0 或更高版本。
 
-## Updating to n8n 1.0 <a id="updating-to-n8n-10"></a>
+## 更新到 n8n 1.0 <a id="updating-to-n8n-10"></a>
 
-1. Create a full backup of n8n.
-2. n8n recommends updating to the latest n8n 0.x release before updating to n8n 1.x. This will allow you to pinpoint any potential issues to the correct release. Once you have verified that n8n 0.x starts up without any issues, proceed to the next step.
-3. Carefully read the [Deprecations](#deprecations) and [Breaking Changes](#breaking-changes) sections above to assess how they may affect your setup.
-4. Update to n8n 1.0:
-   * During beta (before July 24th 2023): If using Docker, pull the `next` Docker image.
-   * After July 24th 2023: If using Docker, pull the `latest` Docker image.
-5. If you encounter any issues, redeploy the previous n8n version and restore the backup.
+1. 对 n8n 进行完整备份。
+2. n8n 建议在更新到 n8n 1.x 之前先更新到最新的 n8n 0.x 版本。这样你可以把潜在问题准确定位到具体的发布版本。确认 n8n 0.x 能正常启动后，再进行下一步。
+3. 仔细阅读上文的[弃用](#deprecations)和[破坏性变更](#breaking-changes)章节，评估它们可能对你的部署造成的影响。
+4. 更新到 n8n 1.0：
+   * Beta 阶段（2023 年 7 月 24 日之前）：如果使用 Docker，拉取 `next` Docker 镜像。
+   * 2023 年 7 月 24 日之后：如果使用 Docker，拉取 `latest` Docker 镜像。
+5. 如果遇到任何问题，重新部署之前的 n8n 版本并恢复备份。
 
-## Reporting issues <a id="reporting-issues"></a>
+## 报告问题 <a id="reporting-issues"></a>
 
-If you encounter any issues during the process of updating to n8n 1.0, please seek help in the community [forum](https://community.n8n.io/).
+如果在更新到 n8n 1.0 的过程中遇到任何问题，请在社区[论坛](https://community.n8n.io/)寻求帮助。
 
-## Thank you <a id="thank-you"></a>
+## 致谢 <a id="thank-you"></a>
 
-We would like to take a moment to express our gratitude to all of our users for their continued support and feedback. Your contributions are invaluable in helping us make n8n the best possible automation tool. We're excited to continue working with you as we move forward with the release of n8n 1.0 and beyond. Thank you for being a part of our journey!
-
+我们想借此机会向所有用户一直以来的支持和反馈表示感谢。你们的贡献对我们把 n8n 打造成最好的自动化工具来说无比宝贵。随着 n8n 1.0 及后续版本的发布，我们期待继续与你们携手前行。感谢你成为我们旅程的一部分！

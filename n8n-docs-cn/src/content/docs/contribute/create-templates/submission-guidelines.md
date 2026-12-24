@@ -1,105 +1,104 @@
 ---
-title: "Template submission guidelines"
-description: "Requirements for useful, original, tested, and documented n8n workflow templates."
+title: "模板提交指南"
+description: "实用、原创、经过测试且有文档说明的 n8n 工作流模板需要满足的要求。"
 ---
 
 
-Requirements for useful, original, tested, and documented n8n workflow templates.
+实用、原创、经过测试且有文档说明的 n8n 工作流模板需要满足的要求。
 
-Submit an original workflow that solves a practical problem, works after import, and includes the instructions someone else needs to use it.
+请提交原创的工作流（workflow）：它能解决实际问题，导入后可以直接运行，并附带他人使用它所需的说明。
 
-## Solve a useful problem
+## 解决有用的问题
 
-Choose a specific audience and outcome. Explain the task your template handles and why that result helps someone.
+选定明确的目标人群和产出结果。说明你的模板处理什么任务，以及这个结果能帮到什么人。
 
-Search the [template library](https://n8n.io/workflows/) before building. Your submission should fill a gap or make a meaningful improvement to an existing approach.
+动手之前，先在[模板库](https://n8n.io/workflows/)里搜一搜。你的提交应该填补一个空白，或对现有方案做出有意义的改进。
 
-Templates need enough substance to save someone work. A trigger connected to a single action, a default chatbot, or an isolated API request needs more context or reusable logic to qualify. Develop the use case into a complete solution with the data handling, decisions, and setup it needs.
+模板必须有足够的实质内容，才能真正为他人省去工作量。一个触发器（trigger）接一个动作、一个默认的聊天机器人，或一次孤立的 API 请求，都需要补充更多上下文或可复用的逻辑才能达标。请把用例（use case）打磨成完整的解决方案，补齐所需的数据处理、判断逻辑和配置步骤。
 
-For example, a lead intake template could check required fields, match existing contacts, route qualified leads, and explain what happens to incomplete records.
+例如，一个线索（lead）录入模板可以检查必填字段、匹配已有联系人、分流合格的线索，并说明不完整的记录会如何处理。
 
-Keep the design as simple as the problem allows. Extra nodes don't make a template more useful. A focused workflow can qualify when it handles a specific problem well and provides reusable logic or knowledge.
+在问题允许的范围内保持设计尽量简单。节点多并不意味着模板更有用。只要能很好地解决一个具体问题，并提供可复用的逻辑或知识，聚焦的工作流同样可以达标。
 
-## Review AI-assisted submissions
+## 审查 AI 辅助的提交
 
 :::note
-**You can submit AI-assisted work**
+**你可以提交 AI 辅助完成的作品**
 
-AI-generated workflows, code, expressions, and setup instructions are welcome when you've reviewed and tested them. You must understand how the workflow works and verify its claims before submitting it.
+AI 生成的工作流、代码、表达式和配置说明都欢迎提交，前提是你已经审查并测试过。提交之前，你必须理解这个工作流的运行方式，并验证其内容属实。
 :::
 
-Review generated content before submitting:
+提交前，请审查生成的内容：
 
-* Check every node, expression, code snippet, API endpoint, and dependency. Replace invented or unsupported settings.
-* Run the workflow with representative inputs. Inspect its output, including AI responses, for accuracy and usefulness.
-* Make setup instructions match the workflow. Remove invented features, unsupported claims, generic filler, and instructions that don't apply.
-* Check links, spelling, and formatting. Rewrite text that repeats information without helping someone set up or use the template.
+* 检查每一个节点、表达式、代码片段、API 端点和依赖项。替换掉凭空捏造或缺乏依据的设置。
+* 用有代表性的输入运行工作流。检查输出（包括 AI 的响应）是否准确、有用。
+* 确保配置说明与工作流一致。删掉凭空编造的功能、缺乏依据的说法、泛泛的套话，以及不适用的说明。
+* 检查链接、拼写和格式。重写那些重复信息却无助于配置或使用模板的文字。
 
-Don't submit unreviewed AI output, batches of near-identical workflows, or generic examples with only names, prompts, or app choices changed. These are low-effort submissions and don't meet the quality requirements.
+不要提交未经审查的 AI 产出、成批几乎一模一样的工作流，或只改了名称、提示词（prompt）或应用选择的通用示例。这类提交属于低工作量内容，不满足质量要求。
 
-## Submit original work
+## 提交原创作品
 
-Create your own templates. Don't copy, repost, or resell someone else's workflow. Plagiarism will result in an account ban.
+请创建自己的模板。不要复制、转载或转售他人的工作流。抄袭会导致账号被封禁。
 
-If you build on an existing approach, explain your contribution and respect the original author's license and permissions.
+如果你在现有方案的基础上构建，请说明你的贡献，并尊重原作者的许可证和授权。
 
-## Make the workflow understandable
+## 让工作流易于理解
 
-* Rename nodes to describe their purpose, such as **Find existing contact** or **Route incomplete submissions**.
-* Arrange nodes so someone can follow the execution path.
-* Follow the [sticky note guidelines](/contribute/create-templates/sticky-note-guidelines/). Include one overview note and section notes where required.
-* Group values that someone needs to change in an **Edit Fields (Set)** node where practical. Explain each value and use clear placeholders.
-* Document required credentials, permissions, external resources, and dependencies such as sub-workflows or community nodes.
-* Include the error handling the use case needs. Explain any limitations or failures that need manual attention.
+* 重命名节点以描述其用途，例如 **查找已有联系人** 或 **分流未完成的提交**。
+* 合理排布节点，让别人能看清执行路径。
+* 遵循[便签编写规范](/contribute/create-templates/sticky-note-guidelines/)。提供一张概览便签，并在需要时添加分区便签。
+* 尽量把需要修改的值集中放在 **Edit Fields (Set)** 节点里。说明每个值的用途，并使用清晰的占位符。
+* 用文档记录所需的凭据（credential）、权限、外部资源，以及子工作流（sub-workflow）或社区节点（community node）等依赖。
+* 加入该用例所需的错误处理。说明任何需要人工介入的限制或失败情况。
 
-Assume someone may be new to n8n. Keep required instructions with the template. You can link to detailed setup guides or add a walkthrough video as a supplement.
+要假设使用者可能是 n8n 新手。必要的说明要随模板一起提供。你可以链接到详细的配置指南，或补充一段操作演示视频。
 
-## Remove secrets and personal data
+## 移除密钥与个人数据
 
-Use n8n credentials for authentication. Don't put API keys, tokens, passwords, or authorization headers directly in node parameters, code, expressions, or notes.
+身份验证请使用 n8n 凭据。不要把 API 密钥、令牌（token）、密码或授权头（authorization header）直接写进节点参数、代码、表达式或便签里。
 
-Review the exported JSON before submitting. Remove credential names and IDs that identify your accounts, personal email addresses, chat IDs, spreadsheet IDs, webhook URLs, and other private resource identifiers. Replace configurable resource values with placeholders and explain how to set them.
+提交前请检查导出的 JSON。删除能识别你账号的凭据名称和 ID、个人邮箱地址、聊天 ID、表格 ID、Webhook URL 以及其他私密资源标识符。把可配置的资源值替换为占位符，并说明如何设置。
 
-Remove sensitive sample data and pinned execution data. If the workflow needs example input, include synthetic data that demonstrates the expected structure.
+删除敏感的示例数据和固定的执行数据（pinned execution data）。如果工作流需要示例输入，请提供能展示预期结构的合成数据。
 
-## Test the template before submitting
+## 提交前测试模板
 
-Test the exact JSON file you plan to submit. A workflow that works only in your original instance isn't ready to share.
+请测试你打算提交的那份 JSON 文件本身。只在你的原始实例里能跑通的工作流，还不具备分享条件。
 
-1. Export the workflow and import it into a fresh workflow.
-2. Follow your setup instructions. Configure credentials and replace placeholders without relying on resources that only exist in your original workflow.
-3. Run the complete workflow with representative input. Check the final result in the destination service, not just the execution status.
-4. Exercise each documented branch. Test missing or empty input, multiple records, and failed service calls where they apply.
-5. Check repeated executions. If the workflow creates records or sends notifications, verify its duplicate handling or explain when repeats can occur.
-6. Confirm that it doesn't depend on pinned data, missing sub-workflows, local files, or undocumented resources.
-7. For AI workflows, try varied inputs and review the responses. Confirm that downstream nodes handle the output format and expected failure cases.
-8. Check that sticky notes, screenshots, and setup links match the tested workflow.
+1. 导出工作流，再导入到一个全新的工作流中。
+2. 按照你写的配置说明操作。配置凭据并替换占位符，全程不依赖只存在于你原始工作流中的资源。
+3. 用有代表性的输入完整运行工作流。在目标服务里核对最终结果，而不是只看执行状态。
+4. 遍历每一条已写明的分支。在适用的情况下，测试缺失或空输入、多条记录，以及服务调用失败的情形。
+5. 检查重复执行的情况。如果工作流会创建记录或发送通知，请验证它的去重处理，或说明何时可能出现重复。
+6. 确认工作流不依赖固定数据、缺失的子工作流、本地文件或未写明的资源。
+7. 对于 AI 工作流，尝试多样化的输入并审查响应。确认下游节点能处理输出格式以及预期内的失败情形。
+8. 确认便签、截图和配置链接与经过测试的工作流一致。
 
-State the n8n release you tested when the workflow depends on version-specific behavior. Document required node or package versions and any platform restrictions. Don't claim compatibility you haven't checked.
+如果工作流依赖特定版本的行为，请注明你测试时所用的 n8n 版本。写明所需的节点或软件包版本，以及任何平台限制。不要声称自己没有验证过的兼容性。
 
-## Templates with community nodes
+## 包含社区节点的模板
 
-Name each community node package, document the version you tested, and link to its installation instructions.
+写明每个社区节点软件包的名称，记录你测试过的版本，并链接到它的安装说明。
 
-Verified community nodes can be available on n8n Cloud and self-hosted instances. Unverified community nodes require self-hosting. Check the specific package and describe the supported setup. See [community node installation](/integrations/community-nodes/installation-and-management/).
+经过验证（verified）的社区节点可以在 n8n Cloud 和自托管（self-hosted）实例上使用。未经验证的社区节点则需要自托管。请核对具体的软件包，并描述其支持的部署方式。参见[社区节点的安装与管理](/integrations/community-nodes/installation-and-management/)。
 
-Include an image of the workflow when it uses community nodes, so someone can inspect the workflow if its preview doesn't render. Include the setup instructions in text as well.
+使用社区节点的工作流请附上工作流截图，以便在预览无法渲染时，他人仍能查看工作流。同时也要以文字形式提供配置说明。
 
-## Submission checklist
+## 提交清单
 
-Before you [submit your template](/contribute/create-templates/#submit-a-template), confirm that:
+在[提交模板](/contribute/create-templates/#提交模板)之前，请确认：
 
-* It solves a practical problem and adds value to the library.
-* It's your work, and you've reviewed any AI-generated content.
-* The exported JSON works after import using the documented setup steps.
-* You've checked the expected output and relevant failure cases.
-* You've removed secrets, private identifiers, and sensitive data.
-* Nodes have descriptive names, and the required sticky notes are present.
-* The workflow's sticky notes state requirements, setup steps, behavior, and limitations.
+* 它解决实际问题，并为模板库增加价值。
+* 它是你的原创作品，且所有 AI 生成的内容都经过你的审查。
+* 按照文档中的配置步骤操作，导出的 JSON 导入后可以正常运行。
+* 你已经核对过预期输出和相关失败情形。
+* 你已经移除密钥、私密标识符和敏感数据。
+* 节点名称具有描述性，所需的便签都已就位。
+* 工作流的便签写明了要求、配置步骤、行为和限制。
 
-## Related resources
+## 相关资源
 
-* [Create workflow templates](/contribute/create-templates/)
-* [Add sticky notes to templates](/contribute/create-templates/sticky-note-guidelines/)
-* [Workflow template ideas](/contribute/create-templates/workflow-template-ideas/)
-
+* [创建工作流模板](/contribute/create-templates/)
+* [为模板添加便签](/contribute/create-templates/sticky-note-guidelines/)
+* [工作流模板创意](/contribute/create-templates/workflow-template-ideas/)

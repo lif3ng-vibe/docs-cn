@@ -1,26 +1,26 @@
 ---
-title: "Add sticky notes to templates"
-description: "Document template behavior, setup, and workflow sections with sticky notes."
+title: "为模板添加便签"
+description: "用便签记录模板的行为、配置和工作流分区。"
 ---
 
 
-Document template behavior, setup, and workflow sections with sticky notes.
+用便签记录模板的行为、配置和工作流分区。
 
-Add sticky notes so someone can understand and set up your template from the workflow canvas.
+添加便签，让他人在工作流画布上就能理解并配置你的模板。
 
-Every template needs one main overview note. Workflows with four or more nodes also need section notes to group related nodes.
+每个模板都需要一张主概览便签。包含四个及以上节点的工作流还需要分区便签，用来给相关节点分组。
 
-## Add the main overview note
+## 添加主概览便签
 
-Use one yellow note in the top-left corner of the canvas. Write from 100 to 300 words, using these headings:
+在画布左上角使用一张黄色便签。写 100 到 300 个词，并使用以下标题：
 
-* `### How it works`: Describe the workflow's purpose, trigger, main stages, and result.
-* `### Setup`: List required accounts, credentials, resources, and values to configure.
-* `### Customization`: Optionally explain useful changes someone can make.
+* `### How it works`：描述工作流的用途、触发器、主要阶段和结果。
+* `### Setup`：列出所需的账号、凭据（credential）、资源以及需要配置的值。
+* `### Customization`：可选地说明他人可以做的实用修改。
 
-Include enough context to use the workflow without returning to its library page. Explain who the workflow helps, what result it produces, and any limitations.
+要提供足够的上下文，让人不必回到模板库页面就能使用该工作流。说明这个工作流能帮到谁、会产生什么结果，以及有哪些限制。
 
-The following example shows the structure for a lead intake workflow. Adapt it to your own workflow and verify every step:
+下面的示例展示了一个线索收集工作流的结构。请根据你自己的工作流进行调整，并验证每一个步骤：
 
 ```markdown
 ### How it works
@@ -42,34 +42,33 @@ Change the qualification rules to match your sales process. Update the Slack
 message to include the fields your team uses when reviewing a lead.
 ```
 
-## Group nodes with section notes
+## 用分区便签为节点分组
 
-For workflows with four or more nodes, use white notes, which appear gray in dark mode, to identify related sections.
+对于包含四个及以上节点的工作流，使用白色便签（在深色模式下显示为灰色）来标识相关的分区。
 
-Stretch each note to cover or label multiple nodes. Use a short heading, such as `## Validate lead data`, and up to two short lines if needed. Keep each note under 50 words.
+拉伸每张便签，使其覆盖或标注多个节点。使用简短的标题，例如 `## Validate lead data`，必要时最多再写两行简短说明。每张便签保持在 50 个词以内。
 
-Explain the purpose of a section rather than repeating every node's name. For example, describe which records qualify for a branch or why the workflow transforms a field.
+解释分区的用途，而不是重复罗列每个节点的名称。例如，说明哪些记录符合某个分支的条件，或者工作流为什么要转换某个字段。
 
-## Highlight a critical setup step
+## 突出显示关键的配置步骤
 
-You can use a red warning note to draw attention to a critical setup step or risk. Place it over the single node it concerns. Use warning notes sparingly.
+你可以用红色警告便签来提醒人们注意关键的配置步骤或风险。把它放在它所针对的那一个节点上方。警告便签要少用。
 
-For example, explain that someone must change a destination before running a node that sends a message.
+例如，说明在运行发送消息的节点之前，必须先修改目标地址。
 
-## Add a walkthrough video
+## 添加操作演示视频
 
-For a complex workflow or one aimed at beginners, consider adding a setup video. Keep the written instructions complete so someone can use the template without watching it.
+对于复杂的工作流或面向初学者的模板，可以考虑添加一个配置演示视频。书面说明仍要保持完整，让人不看视频也能使用该模板。
 
-To embed a YouTube video in a sticky note, use `@[youtube](RScKsGfrhs4)`, replacing `RScKsGfrhs4` with your video's ID.
+要在便签中嵌入 YouTube 视频，使用 `@[youtube](RScKsGfrhs4)`，并把 `RScKsGfrhs4` 替换成你的视频 ID。
 
-You can use the [sticky note generation workflow](https://n8n.io/workflows/13868-auto-generate-sticky-notes-and-rename-nodes/) as a starting point. Review generated notes and node names against these requirements before submitting.
+你可以把[便签生成工作流](https://n8n.io/workflows/13868-auto-generate-sticky-notes-and-rename-nodes/)作为起点。提交前，请按照这些要求检查生成的便签和节点名称。
 
-After adding notes, follow the [submission guidelines](/contribute/create-templates/submission-guidelines/) to test and prepare your template.
+添加便签后，按照[提交指南](/contribute/create-templates/submission-guidelines/)来测试并准备你的模板。
 
-## Related resources
+## 相关资源
 
-* [Create workflow templates](/contribute/create-templates/)
-* [Template submission guidelines](/contribute/create-templates/submission-guidelines/)
-* [Workflow template ideas](/contribute/create-templates/workflow-template-ideas/)
-* [Add notes and documentation](/build/understand-workflows/workflow-components/add-notes-and-documentation/)
-
+* [创建工作流模板](/contribute/create-templates/)
+* [模板提交指南](/contribute/create-templates/submission-guidelines/)
+* [工作流模板创意](/contribute/create-templates/workflow-template-ideas/)
+* [添加注释与文档](/build/understand-workflows/workflow-components/add-notes-and-documentation/)

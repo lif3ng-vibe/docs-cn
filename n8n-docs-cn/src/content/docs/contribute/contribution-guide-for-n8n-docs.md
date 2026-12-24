@@ -1,212 +1,211 @@
 ---
-title: "Contribution guide for n8n Docs"
+title: "n8n 文档贡献指南"
 ---
 
 
-n8n Docs welcomes contributions from everyone. This guide covers the contribution process, and the guidelines to follow.
+n8n Docs 欢迎所有人的贡献。本指南涵盖贡献流程以及需要遵循的各项规范。
 
-## Introduction
+## 简介
 
-n8n Docs is the official documentation for [n8n](https://n8n.io), covering everything from getting started to advanced workflow automation. It's maintained by the n8n team, but community contributions can help by improving explanations, updating content, fixing errors, and more.
+n8n Docs 是 [n8n](https://n8n.io) 的官方文档，内容涵盖从入门到高级工作流自动化的方方面面。它由 n8n 团队维护，但社区贡献可以帮助改进讲解、更新内容、修复错误等。
 
-All contributions must adhere to our [Code of Conduct](https://github.com/n8n-io/n8n-docs/blob/main/CODE_OF_CONDUCT.md), and follow the standards set out in this contribution guide, as well as the style guide. This ensures quality and consistency across n8n Docs.
+所有贡献都必须遵守我们的[行为准则](https://github.com/n8n-io/n8n-docs/blob/main/CODE_OF_CONDUCT.md)，并遵循本贡献指南以及风格指南中规定的标准。这能确保 n8n Docs 的质量与一致性。
 
-n8n Docs content is managed on our [GitHub](https://github.com/n8n-io/n8n-docs) repository. The site is generated with [GitBook](/img/Lw-image.png). Pages are written in [Markdown](https://commonmark.org/) with GitBook-specific components like callouts, tabs, and structured page elements.
+n8n Docs 的内容托管在我们的 [GitHub](https://github.com/n8n-io/n8n-docs) 仓库中。站点由 [GitBook](/img/Lw-image.png) 生成。页面使用 [Markdown](https://commonmark.org/) 编写，并带有 callouts、tabs 和结构化页面元素等 GitBook 专属组件。
 
-## In this section
+## 本节内容
 
-* [Style guide for n8n Docs](/contribute/contribution-guide-for-n8n-docs/style-guide-for-n8n-docs/): writing style, formatting, and structure rules to follow.
-* [Terminology and naming](/contribute/contribution-guide-for-n8n-docs/terminology/): the official n8n terms to use, and the non-official terms to avoid.
-* [Agent-friendly docs](/contribute/contribution-guide-for-n8n-docs/agent-friendly-docs/): what n8n Docs means by agent-friendly documentation, and how it relates to the style guide.
+* [n8n Docs 风格指南](/contribute/contribution-guide-for-n8n-docs/style-guide-for-n8n-docs/)：需要遵循的写作风格、排版格式和结构规则。
+* [术语与命名](/contribute/contribution-guide-for-n8n-docs/terminology/)：应当使用的 n8n 官方术语，以及应避免的非官方说法。
+* [对智能体友好的文档](/contribute/contribution-guide-for-n8n-docs/agent-friendly-docs/)：n8n Docs 所说的"对智能体友好"的文档是什么，以及它与风格指南的关系。
 
-## Types of contribution
+## 贡献类型
 
-Here are the main ways to get involved:
+以下是参与贡献的主要方式：
 
-**Fix typos and small errors** Correct typos, broken links, or minor inaccuracies.
+**修正错别字和小错误** 更正错别字、失效链接或细微的不准确之处。
 
-**Improve an existing page** If an explanation is unclear, content is outdated, or a page is missing important information, you can suggest modifications and additions.
+**改进现有页面** 如果某处讲解不清晰、内容已过时，或页面缺少重要信息，你可以提出修改和补充建议。
 
-**Propose new pages** Let us know if you think something is missing entirely from the documentation. Open an issue to describe the required content, before writing anything. This lets the team confirm the content is in scope, and avoids duplicating work that's already in progress. If you'd like to write the content yourself once approved, make sure to mention that in the issue.
+**提议新页面** 如果你认为文档完全缺失了某部分内容，请告诉我们。在动笔之前，先提交一个 issue 来描述所需的内容。这样团队可以确认该内容在范围内，也避免与正在进行的工作重复。如果你希望在获批后亲自撰写这些内容，请务必在 issue 中说明。
 
-**Update docs alongside a code change** If you're opening a PR on the [main n8n repository](https://github.com/n8n-io/n8n) — for example, to add a node, change a configuration option, or fix a bug that affects documented behaviour — open a docs PR to reflect the change.
+**随代码变更一起更新文档** 如果你要在 [n8n 主仓库](https://github.com/n8n-io/n8n)上提交 PR——例如添加节点、修改配置选项，或修复一个影响已记载行为的 bug——请同时提交一个文档 PR 来反映该变更。
 
-**Report a problem** Maybe you've identified a problem in the docs, but you're not able to fix it yourself. Open an issue to describe what's wrong, and the n8n Docs team will handle it.
+**报告问题** 也许你发现了文档中的问题，但无法自行修复。可以提交一个 issue 描述问题所在，n8n Docs 团队会处理。
 
-## What not to submit
+## 不予受理的提交
 
-We don't accept the following types of contributions:
+我们不接受以下类型的贡献：
 
-* Modifications to **fully-generated pages**. These pages are automatically generated and kept up to date via n8n workflows. If you spot a problem, open an issue instead of editing the page directly. You can identify fully-generated pages by the `generated: true` field in their frontmatter.
-* **Promotional or commercial content** of any kind, including adding a provider or tool to a curated list of compatible options. Such lists in the doc usually cover only the most widely-used options and are not exhaustive directories — we aim to be vendor-neutral and only expand them when there's a clear reason to do so.
-* **Personal preference changes** — edits that substitute your preferred phrasing or style for content that already follows our style guide.
-* **Contributions that ignore these guidelines.** If it's clear a submission hasn't made any attempt to follow our style guide or contribution guidelines, we may close it without review.
+* 对**完全生成的页面**的修改。这类页面由 n8n 工作流自动生成并保持更新。如果发现问题，请提交 issue，而不要直接编辑页面。可以通过页面 frontmatter 中的 `generated: true` 字段识别完全生成的页面。
+* 任何形式的**推广或商业内容**，包括把某个提供方或工具添加到兼容选项精选列表中。文档中的这类列表通常只涵盖最常用的选项，并不是详尽无遗的目录——我们力求保持供应商中立，只有在有明确理由时才会扩充这些列表。
+* **个人偏好类修改**——用你偏好的措辞或风格，去替换已符合风格指南的内容。
+* **无视这些规范的贡献**。如果提交内容明显没有做出任何遵循风格指南或贡献规范的尝试，我们可能不经审核直接关闭。
 
-## Writing guidance
+## 写作指南
 
-n8n Docs uses plain, direct language in the second person ("you"), present tense, and active voice, following the [Microsoft Writing Style Guide](https://learn.microsoft.com/en-us/style-guide/welcome/). Keep sentences short and jargon-free, and use contractions.
+n8n Docs 遵循 [Microsoft Writing Style Guide](https://learn.microsoft.com/en-us/style-guide/welcome/)，使用平实、直接的语言，采用第二人称（"you"）、现在时态和主动语态。句子要简短、避免行话，并使用缩略形式。
 
-Refer to the n8n style guide for full details.
+完整细节请参阅 n8n 风格指南。
 
-## Content types
+## 内容类型
 
-n8n Docs uses a few distinct page types. Understanding which type you're working with helps you follow the right structure and use the correct template. Each type has a template in the [`document-templates/`](https://github.com/n8n-io/n8n-docs/tree/main/document-templates/README.md) folder:
+n8n Docs 使用几种不同的页面类型。了解自己在处理哪种类型，有助于你采用正确的结构并使用合适的模板。每种类型在 [`document-templates/`](https://github.com/n8n-io/n8n-docs/tree/main/document-templates/README.md) 文件夹中都有一个模板：
 
-* **Integration nodes**: reference docs for a node. Use the template matching the node type — [app](https://github.com/n8n-io/n8n-docs/blob/main/document-templates/app-nodes.md), [core](https://github.com/n8n-io/n8n-docs/blob/main/document-templates/core-nodes.md), [trigger](https://github.com/n8n-io/n8n-docs/blob/main/document-templates/trigger-nodes.md), or [cluster](https://github.com/n8n-io/n8n-docs/blob/main/document-templates/cluster-nodes.md) node.
-* **Credentials**: how to authenticate an integration ([template](https://github.com/n8n-io/n8n-docs/blob/main/document-templates/credentials.md)).
-* **Common issues**: known problems and fixes for a node ([template](https://github.com/n8n-io/n8n-docs/blob/main/document-templates/common-issues.md)).
-* **Feature**: how-to and reference docs for an n8n feature ([template](https://github.com/n8n-io/n8n-docs/blob/main/document-templates/feature.md)).
-* **Tutorial**: step-by-step guide to build something ([template](https://github.com/n8n-io/n8n-docs/blob/main/document-templates/tutorial.md)).
+* **集成节点**：某个节点的参考文档。使用与节点类型匹配的模板——[app](https://github.com/n8n-io/n8n-docs/blob/main/document-templates/app-nodes.md)、[core](https://github.com/n8n-io/n8n-docs/blob/main/document-templates/core-nodes.md)、[trigger](https://github.com/n8n-io/n8n-docs/blob/main/document-templates/trigger-nodes.md) 或 [cluster](https://github.com/n8n-io/n8n-docs/blob/main/document-templates/cluster-nodes.md) 节点。
+* **凭据**：如何为集成做身份验证（[模板](https://github.com/n8n-io/n8n-docs/blob/main/document-templates/credentials.md)）。
+* **常见问题**：某个节点的已知问题与解决方法（[模板](https://github.com/n8n-io/n8n-docs/blob/main/document-templates/common-issues.md)）。
+* **功能**：n8n 某项功能的操作指南与参考文档（[模板](https://github.com/n8n-io/n8n-docs/blob/main/document-templates/feature.md)）。
+* **教程**：分步讲解如何构建某样东西的指南（[模板](https://github.com/n8n-io/n8n-docs/blob/main/document-templates/tutorial.md)）。
 
-## Using AI to draft contributions
+## 使用 AI 起草贡献
 
-Using AI tools to help draft or improve contributions is fine and welcome.
+使用 AI 工具帮助起草或改进贡献是允许且受欢迎的。
 
-We recommend using the n8n Docs skill file at [`skills/n8n-docs-author/SKILL.md`](https://github.com/n8n-io/n8n-docs/tree/main/skills/n8n-docs-author/README.md) alongside your AI tool of choice. It's a distillation of our style guide, providing context for agents about n8n's style and documentation conventions. This produces better output from the start and reduces editing afterwards.
+我们建议在你选定的 AI 工具之外，同时使用 [`skills/n8n-docs-author/SKILL.md`](https://github.com/n8n-io/n8n-docs/tree/main/skills/n8n-docs-author/README.md) 处的 n8n Docs skill 文件。它是我们风格指南的精炼版，为智能体提供关于 n8n 风格与文档惯例的上下文。这能让输出从一开始就更好，并减少后续的编辑工作。
 
-**How it works**
+**工作原理**
 
-If you use an AI coding agent from within a local fork of the n8n Docs GitHub repo, the skill can load automatically. For example, the `CLAUDE.md` file at the repo root points Claude Code at the skill, so you don't need to do anything extra.
+如果你在 n8n Docs GitHub 仓库的本地 fork 中使用 AI 编码智能体，skill 可以自动加载。例如，仓库根目录下的 `CLAUDE.md` 文件会让 Claude Code 找到这个 skill，因此你无需任何额外操作。
 
-If you haven't forked the repo, or you're using a tool that doesn't load the skill automatically, you can still use it. Copy the contents of [`SKILL.md`](https://github.com/n8n-io/n8n-docs/blob/main/skills/n8n-docs-author/SKILL.md), [reference.md](https://github.com/n8n-io/n8n-docs/blob/main/skills/n8n-docs-author/reference.md) and the style guide into your agent's context, then ask it to follow that guidance when it writes or reviews your doc contribution.
+如果你没有 fork 仓库，或者使用的工具不会自动加载 skill，也依然可以使用它。将 [`SKILL.md`](https://github.com/n8n-io/n8n-docs/blob/main/skills/n8n-docs-author/SKILL.md)、[reference.md](https://github.com/n8n-io/n8n-docs/blob/main/skills/n8n-docs-author/reference.md) 和风格指南的内容复制到你的智能体上下文中，然后让它在你撰写或审阅文档贡献时遵循这些指引。
 
-**How to use it**
+**如何使用**
 
-Ask your agent to write or review docs as you normally would. To be explicit about the mode:
+像平时一样让智能体撰写或审阅文档即可。若想明确指定模式：
 
-* **Write:** "Write a trigger node page for X."
-* **Edit:** "Edit this page to fix style guide violations."
-* **Review:** "Review this page against the style guide."
+* **撰写**："为 X 编写一个触发器节点页面。"
+* **编辑**："编辑此页面，修复违反风格指南的地方。"
+* **审阅**："按照风格指南审阅此页面。"
 
-For a review, the agent returns a table of issues grouped by severity, with suggested fixes.
+如果是审阅，智能体会返回一张按严重程度分组的问题表格，并附上修复建议。
 
-## Contribution methods
+## 贡献方式
 
-You can make contributions in a variety of different ways:
+你可以通过多种不同的方式进行贡献：
 
-### Edit a page in your browser
+### 在浏览器中编辑页面
 
-This method is best for quick edits to a single page. GitHub will guide you through making your changes and opening a pull request (aka PR - a formal proposal to add your changes to the docs).
+这种方式最适合对单个页面做快速编辑。GitHub 会引导你完成修改并创建 pull request（也叫 PR，即把你的修改加入文档的正式提议）。
 
-**Prerequisites:** A [GitHub](https://github.com/) account.
+**前提条件**：一个 [GitHub](https://github.com/) 账号。
 
-1. Open the **Copy** dropdown at the top of any n8n Docs page, and select **Edit on GitHub**. This takes you to the page in the [n8n Docs GitHub repository](https://github.com/n8n-io/n8n-docs).
-2. Click the pencil icon to edit the page.
+1. 在任意 n8n Docs 页面顶部打开 **Copy** 下拉菜单，选择 **Edit on GitHub**。这会带你前往 [n8n Docs GitHub 仓库](https://github.com/n8n-io/n8n-docs)中的该页面。
+2. 点击铅笔图标编辑页面。
 
-If you're an external contributor, GitHub will prompt you to fork the repository before making changes. Click **Fork this repository** and GitHub automatically creates a fork for you.
+如果你是外部贡献者，GitHub 会在你修改之前提示你 fork 该仓库。点击 **Fork this repository**，GitHub 会自动为你创建一个 fork。
 
-3. Make your edits in the text editor, and click **Commit changes** > **Propose changes**.
+3. 在文本编辑器中进行修改，然后点击 **Commit changes** > **Propose changes**。
 
-GitHub prepares a [pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests) for you.
+GitHub 会为你准备好一个 [pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests)。
 
-4. Check the title and description of your pull request, and edit if necessary. When you're happy, click **Create pull request**.
+4. 检查 pull request 的标题和描述，必要时进行编辑。确认无误后，点击 **Create pull request**。
 
-Ensure you've followed the general checklist, and edit your PR as necessary if you missed anything. The n8n Docs team will review your pull request, and merge it (publish your suggested modifications) if it is accepted.
+请确保你已遵循通用清单，如有遗漏，对 PR 做必要的修改。n8n Docs 团队会审核你的 pull request，如果通过，就会将其合并（发布你建议的修改）。
 
-### Fork the repository locally
+### 在本地 fork 仓库
 
-This method is suitable for larger changes, new pages, or work that spans multiple files.
+这种方式适用于较大的改动、新页面，或涉及多个文件的工作。
 
-**Prerequisites:** A [GitHub account](https://github.com/), [Git](https://git-scm.com/), and a text editor or IDE installed locally.
+**前提条件**：一个 [GitHub 账号](https://github.com/)、[Git](https://git-scm.com/)，以及本地安装的文本编辑器或 IDE。
 
-1. [Fork the n8n Docs repository](https://github.com/n8n-io/n8n-docs/fork) on GitHub and [clone it locally](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository).
-2. Create a new branch for your changes.
-3. Make your changes in the relevant page(s). If you add a new page, add it to the space's `SUMMARY.md` file so it appears in the navigation. See the style guide's Page navigation section.
-4. Lint your prose with [Vale](https://vale.sh). Install it (`brew install vale` on macOS — see the [Vale install guide](https://vale.sh/docs/install) for other systems), then run it from the root of the repository:
+1. 在 GitHub 上 [fork n8n Docs 仓库](https://github.com/n8n-io/n8n-docs/fork)，并[将其克隆到本地](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository)。
+2. 为你的修改创建一个新分支。
+3. 在相关页面中进行修改。如果新增页面，请把它添加到所属 space 的 `SUMMARY.md` 文件中，使其出现在导航里。具体参见风格指南中的 Page navigation 部分。
+4. 用 [Vale](https://vale.sh) 对文字做 lint。先安装（macOS 上用 `brew install vale`——其他系统参见 [Vale 安装指南](https://vale.sh/docs/install)），然后在仓库根目录运行：
 
    ```bash
-   vale docs/                 # lint a directory
-   vale docs/path/to/file.md  # lint a single file
+   vale docs/                 # 对一个目录做 lint
+   vale docs/path/to/file.md  # 对单个文件做 lint
    ```
 
-   The Vale style rules ship with the repository, so no extra setup is needed. Fix any errors and warnings before continuing.
-5. Commit and push your branch to GitHub.
-6. Open a [pull request](https://github.com/n8n-io/n8n-docs/pulls) from your fork towards `main`.
+   Vale 的风格规则随仓库一起提供，因此无需额外配置。继续之前请先修复所有错误和警告。
+5. 提交你的分支并将其推送到 GitHub。
+6. 从你的 fork 向 `main` 分支发起一个 [pull request](https://github.com/n8n-io/n8n-docs/pulls)。
 
-Ensure you've followed the general checklist, and edit your PR as necessary if you missed anything. The n8n Docs team will review your pull request and merge it if accepted.
+请确保你已遵循通用清单，如有遗漏，对 PR 做必要的修改。n8n Docs 团队会审核你的 pull request，如果通过就会合并。
 
-**Preview your changes**
+**预览你的修改**
 
-When you open a pull request, GitBook automatically builds a preview of your changes and links it from the PR. On the PR's **Conversation** tab, find the checks section at the bottom and click **Check the live preview on your docs site** for the space you edited:
+当你创建 pull request 时，GitBook 会自动为你的修改构建预览，并在 PR 中附上链接。在 PR 的 **Conversation** 标签页中，找到底部的 checks 区域，点击你所编辑 space 对应的 **Check the live preview on your docs site**：
 
-![GitBook preview link on a pull request](/img/Gluay5wbmc-gitbook-preview-link.png)
+![PR 上的 GitBook 预览链接](/img/Gluay5wbmc-gitbook-preview-link.png)
 
-You can then check how your changes render on the docs site.
+然后你就可以查看你的修改在文档站点上的渲染效果。
 
-Once the preview finishes building, a bot also posts a **GitBook page previews** comment on your PR with a direct link to each page you changed, so you don't have to find them in the navigation. The comment updates on every push.
+预览构建完成后，机器人还会在你的 PR 上发布一条 **GitBook page previews** 评论，附上你所改每个页面的直接链接，省得你去导航里逐个寻找。该评论会在每次推送时更新。
 
-![GitBook page previews comment on a pull request](/img/WVudC5wbmc-gitbook-preview-links-comment.png)
+![PR 上的 GitBook page previews 评论](/img/WVudC5wbmc-gitbook-preview-links-comment.png)
 
-It's not possible to build the site locally.
+无法在本地构建站点。
 
-### Open an issue
+### 提交 issue
 
-If you've spotted a problem but don't want to edit the content yourself, or you want to propose new content before writing it, you can open a GitHub issue instead.
+如果你发现了问题但不想自己修改内容，或者想在动笔之前先提议新内容，可以改为提交 GitHub issue。
 
-1. Go to the [n8n Docs issues page](https://github.com/n8n-io/n8n-docs/issues).
-2. Check whether the issue already exists by searching the open issues before creating a new one.
-3. Click **New issue** and choose the most relevant issue type.
-4. Fill in the title and description. Include as much detail as you can — the page URL, what's wrong or missing, and any suggestions you have.
-5. Click **Submit new issue**.
+1. 前往 [n8n Docs issues 页面](https://github.com/n8n-io/n8n-docs/issues)。
+2. 在创建新 issue 之前，先搜索已开启的 issue，确认它是否已存在。
+3. 点击 **New issue**，并选择最相关的 issue 类型。
+4. 填写标题和描述。尽量提供详细信息——页面 URL、哪里有问题或缺了什么，以及你的任何建议。
+5. 点击 **Submit new issue**。
 
-The n8n Docs team will triage your issue and follow up if they need more information.
+n8n Docs 团队会对你的 issue 进行分类处理，如果需要更多信息会跟进。
 
-## General checklist
+## 通用清单
 
-Before submitting a pull request to modify n8n Docs, make sure your contribution ticks all these boxes:
+在提交用于修改 n8n Docs 的 pull request 之前，请确保你的贡献满足以下各项：
 
-* All necessary files and images are included.
-* Any new pages are added to the space's `SUMMARY.md` so they appear in the navigation.
-* All formatting follows the style guide.
-* Your changes pass [Vale](https://vale.sh) prose linting with no errors (if you contributed locally — see Fork the repository locally).
-* All links are working and direct to the right location.
-* The PR explains the changes you made and why they're necessary.
-* You haven't made an unaccepted submission type
-* You have read and accepted the [code of conduct](https://github.com/n8n-io/n8n-docs/blob/main/CODE_OF_CONDUCT.md) and [contributor license agreement](https://github.com/n8n-io/n8n-docs/blob/main/CONTRIBUTOR_LICENSE_AGREEMENT.md).
+* 已包含所有必要的文件和图片。
+* 所有新页面都已添加到所属 space 的 `SUMMARY.md` 中，以便出现在导航里。
+* 所有排版格式都符合风格指南。
+* 你的修改通过 [Vale](https://vale.sh) 文字 lint 且无错误（如果你是本地贡献——参见"在本地 fork 仓库"）。
+* 所有链接均可正常访问并指向正确位置。
+* PR 说明了你所做的修改，以及这些修改为什么必要。
+* 你没有提交不予受理的提交类型
+* 你已阅读并接受[行为准则](https://github.com/n8n-io/n8n-docs/blob/main/CODE_OF_CONDUCT.md)和[贡献者许可协议](https://github.com/n8n-io/n8n-docs/blob/main/CONTRIBUTOR_LICENSE_AGREEMENT.md)。
 
-## Review process
+## 审核流程
 
-Once you open a pull request, the n8n Docs team will review it and either merge it, request changes, or close it. Here's what to expect:
+创建 pull request 后，n8n Docs 团队会对其进行审核，可能合并、要求修改或关闭。大致流程如下：
 
-**Timeline** The team aims to review pull requests as quickly as possible. Complex or large contributions may take longer. Contributions linked to a PR int the main code base will not be reviewed until the main PR Is merged.
+**时间安排** 团队会尽快审核 pull request。复杂或大型的贡献可能需要更长时间。与主代码库 PR 相关联的贡献，要等主 PR 合并后才会审核。
 
-**Labels** The team uses labels to communicate the status of your PR:
+**标签** 团队使用标签来传达你 PR 的状态：
 
-| Label                       | Meaning                                                                                                                                                 |
+| 标签                        | 含义                                                                                                                                                 |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `action:awaiting-author`    | The team has left feedback and is waiting for you to respond or make edits                                                                              |
-| `action:needs-review`       | Your PR is in the queue and waiting for a technical writer to review it                                                                                 |
-| `action:needs-sme`          | Your PR requires review from a subject matter expert before it can be merged                                                                            |
-| `status:pending-dev`        | Your PR is linked to an unmerged code change and will be reviewed once that merges                                                                      |
-| `status:awaiting-release`   | The linked code change has merged, but not yet been released. Your PR will be reviewed shortly                                                          |
-| `status:dev-cancelled`      | The code change your PR was linked to has been cancelled — the docs PR will be closed                                                                   |
-| `status:duplicate`          | Your PR covers the same ground as an existing PR or issue - the PR will be closed                                                                       |
-| `status:outdated`           | Your PR has been overtaken by subsequent changes to the docs - the PR will be closed                                                                    |
-| `quality:low-effort-usable` | Your PR is acceptable but only just — consider improving it before it's reviewed                                                                        |
-| `quality:unusable`          | Your PR doesn't meet the contribution guidelines and will be closed. If you make multiple contributions that are given this label, you will be blocked. |
-| `quality:disruptive`        | Your PR introduces changes that would actively damage the docs. You will be immediately blocked from making further contributions.                      |
+| `action:awaiting-author`    | 团队已留下反馈，正在等待你回复或进行修改                                                                              |
+| `action:needs-review`       | 你的 PR 已进入队列，正在等待技术作者审核                                                                                 |
+| `action:needs-sme`          | 你的 PR 需要领域专家审核后才能合并                                                                            |
+| `status:pending-dev`        | 你的 PR 关联着一个尚未合并的代码变更，待其合并后会进行审核                                                                      |
+| `status:awaiting-release`   | 关联的代码变更已合并，但尚未发布。你的 PR 很快就会审核                                                          |
+| `status:dev-cancelled`      | 你的 PR 所关联的代码变更已取消——该文档 PR 将被关闭                                                                   |
+| `status:duplicate`          | 你的 PR 与现有 PR 或 issue 内容重复——该 PR 将被关闭                                                                       |
+| `status:outdated`           | 你的 PR 已被文档后续的变更取代——该 PR 将被关闭                                                                    |
+| `quality:low-effort-usable` | 你的 PR 勉强可用——建议在审核前加以改进                                                                        |
+| `quality:unusable`          | 你的 PR 不符合贡献规范，将被关闭。如果你多次提交被打上此标签的贡献，你将被封禁。 |
+| `quality:disruptive`        | 你的 PR 引入了会切实损害文档的变更。你将被立即禁止继续贡献。                      |
 
-See our full label set [on our GitHub repo](https://github.com/n8n-io/n8n-docs/labels)
+完整标签集参见[我们的 GitHub 仓库](https://github.com/n8n-io/n8n-docs/labels)。
 
-**Why a PR might be closed** Pull requests may be closed without merging if the content is out of scope, duplicates existing documentation, doesn't meet the style or contribution guidelines, or hasn't been updated after changes were requested. If you think a PR was closed in error, you're welcome to comment and ask for clarification.
+**PR 可能被关闭的原因** 如果内容超出范围、与现有文档重复、不符合风格或贡献规范，或者在被要求修改后没有更新，PR 可能不经合并直接关闭。如果你认为某个 PR 被误关，欢迎评论并要求说明。
 
-By opening a pull request, you agree to the terms described in License.
+创建 pull request 即表示你同意"许可证"一节所述的条款。
 
-## License
+## 许可证
 
-n8n is fair-code licensed. By contributing to n8n Docs, your contributions are made under the same license. For more information, refer to the license documentation.
+n8n 采用 fair-code 许可。向 n8n Docs 贡献即表示你的贡献同样基于该许可证发布。更多信息请参阅许可证文档。
 
-## Get help
+## 获取帮助
 
-If you have questions about contributing, there are a few places to get help:
+如果你对贡献有疑问，可以通过以下几个途径获取帮助：
 
-* [**Community forum**](https://community.n8n.io/)**:** Post in the documentation category for questions about content, style, or the contribution process.
-* [**Discord**](https://discord.gg/n8n)**:** Join the `#docs` channel for more informal questions or quick feedback.
+* [**社区论坛**](https://community.n8n.io/)：在 documentation 分类中发帖，咨询内容、风格或贡献流程相关的问题。
+* [**Discord**](https://discord.gg/n8n)：加入 `#docs` 频道，进行更随意的提问或获取快速反馈。
 
-To get the attention of the docs team specifically, tag `@n8n-io/docs` in your pull request or issue.
+若要专门引起文档团队的注意，请在你的 pull request 或 issue 中标记 `@n8n-io/docs`。
 
-## Related resources
+## 相关资源
 
-* [Contribute to n8n](/contribute/contribute-to-n8n/)
-* [Where to get help](/contribute/where-to-get-help/)
-
+* [参与 n8n 贡献](/contribute/contribute-to-n8n/)
+* [在哪里获取帮助](/contribute/where-to-get-help/)

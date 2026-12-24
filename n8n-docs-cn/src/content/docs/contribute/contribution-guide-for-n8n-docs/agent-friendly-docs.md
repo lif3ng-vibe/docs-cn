@@ -1,67 +1,66 @@
 ---
-title: "Agent-friendly docs"
-description: "What n8n Docs means by agent-friendly documentation, and how the standard relates to the style guide."
+title: "对智能体友好的文档"
+description: "n8n Docs 所说的“对智能体友好”的文档是什么，以及该标准与风格指南的关系。"
 ---
 
 
-What n8n Docs means by agent-friendly documentation, and how the standard relates to the style guide.
+n8n Docs 所说的“对智能体友好”（agent-friendly）的文档是什么，以及该标准与风格指南的关系。
 
-People and AI agents both read n8n Docs. What each user type needs from documentation overlaps more than it diverges. However, agents have some particular needs for effectively parsing and navigating the documentation.
+人类和智能体（AI agent）都会阅读 n8n Docs。两类用户对文档的需求，重合之处远多于分歧。不过，智能体在高效解析和浏览文档方面有一些特殊需求。
 
-This page sets out what agent-friendly means to n8n Docs, and why it matters. These guidelines are useful to contributors writing for the docs, or any user interested in n8n Docs' approach.
+本页说明“对智能体友好”对 n8n Docs 意味着什么，以及它为什么重要。这些准则对为文档撰稿的贡献者，以及任何想了解 n8n Docs 理念的用户都有参考价值。
 
-## Why this matters for n8n Docs
+## 为什么这对 n8n Docs 很重要
 
-Two overlapping audiences use n8n Docs through an agent instead of a browser:
+有两类相互重叠的读者通过智能体而非浏览器使用 n8n Docs：
 
-* **People ask an AI agent instead of searching.** A growing share of documentation traffic comes from AI assistants and search agents retrieving pages to answer a question, not from a person clicking through the site's navigation to look at a page directly.
-* **People build with n8n using a coding agent.** Someone writing a workflow, a node, or an integration increasingly does so with AI coding tools. These tools retrieve n8n Docs directly to ground their work in current, accurate information instead of outdated training data.
+* **人们向智能体提问，而不是自行搜索**。越来越多的文档访问量来自 AI 助手和搜索智能体，它们抓取页面来回答问题，而不是由用户点击站点导航、直接查看某个页面。
+* **人们使用编码智能体（coding agent）基于 n8n 进行开发**。编写工作流、节点或集成的人，越来越多地借助 AI 编码工具完成。这些工具会直接检索 n8n Docs，让自己的工作建立在最新、准确的信息之上，而不是过时的训练数据。
 
-## What "agent-friendly" means
+## 什么才算对智能体友好
 
-The standard breaks down into four layers.
+该标准分为四个层次。
 
-### Machine-readable delivery
+### 机器可读的交付方式
 
-Agents need a way to fetch content without rendering a full web page. n8n Docs provides several routes in:
+智能体需要一种无需渲染完整网页就能获取内容的方式。n8n Docs 提供了以下几条途径：
 
-* **Markdown:** Every page is available as clean Markdown, not just rendered HTML.
-* **llms.txt:** [`llms.txt`](https://docs.n8n.io/llms.txt) and [`llms-full.txt`](https://docs.n8n.io/llms-full.txt) list every published page for agents that support the format.
-* **MCP server:** An MCP server exposes docs directly to MCP clients. See [Connect to the n8n docs MCP server](/connect/connect-to-n8n-docs-mcp-server/).
-* **AI search:** AI-powered search (Kapa.ai) answers questions directly from docs, the blog, and the community forum.
-* **Context7:** [Context7](https://context7.com/) indexes n8n Docs so in-editor coding agents can retrieve current docs while someone builds.
+* **Markdown**：每个页面都以干净的 Markdown 提供，而不仅仅是渲染后的 HTML。
+* **llms.txt**：[`llms.txt`](https://docs.n8n.io/llms.txt) 和 [`llms-full.txt`](https://docs.n8n.io/llms-full.txt) 列出了所有已发布的页面，供支持该格式的智能体使用。
+* **MCP 服务器**：MCP 服务器把文档直接提供给 MCP 客户端。参见[连接 n8n Docs MCP 服务器](/connect/connect-to-n8n-docs-mcp-server/)。
+* **AI 搜索**：AI 驱动的搜索（Kapa.ai）直接基于文档、博客和社区论坛回答问题。
+* **Context7**：[Context7](https://context7.com/) 为 n8n Docs 建立索引，让编辑器内的编码智能体可以在开发过程中随时检索最新文档。
 
-### Site-wide consistency
+### 全站一致性
 
-* **Terminology:** n8n Docs uses the same term for the same concept everywhere. This reduces confusion for both human users and agents. See [Terminology and naming](/contribute/contribution-guide-for-n8n-docs/terminology/).
-* **Stable URLs:** URLs stay stable across a page rename, with a redirect in place whenever a URL does change.
-* **Feature availability:** A fact that depends on an n8n version or plan is placed at the scope it applies to: a hint for a whole page or section, an inline mention in passing, or a table cell for a table row. This means an agent that retrieves only a fragment of a page still sees the correct context. See [Feature availability](/contribute/contribution-guide-for-n8n-docs/style-guide-for-n8n-docs/#feature-availability).
-* **Review process:** New pages and modifications are reviewed for consistency and technical accuracy before they're published, on n8n Docs' [open-access GitHub repository](https://github.com/n8n-io/n8n-docs), by both human reviewers and n8n Docs' AI-reviewer [cubic](https://www.cubic.dev/).
+* **术语**：n8n Docs 在所有地方对同一概念使用同一个术语。这能同时减少人类用户和智能体的困惑。参见[术语与命名](/contribute/contribution-guide-for-n8n-docs/terminology/)。
+* **URL 稳定**：页面重命名后 URL 保持不变；即使某个 URL 确实发生了变化，也会配置重定向。
+* **功能可用性**：依赖 n8n 版本或套餐的信息，会放在它所适用的作用域上：适用于整页或整节的，用提示框（hint）标注；顺带一提的，用行内文字；适用于表格某一行的，放在对应的单元格中。这样，只检索到页面片段的智能体也能看到正确的上下文。参见[功能可用性](/contribute/contribution-guide-for-n8n-docs/style-guide-for-n8n-docs/#功能可用性)。
+* **审核流程**：新页面和修改在发布前，会在 n8n Docs 的[公开 GitHub 仓库](https://github.com/n8n-io/n8n-docs)上经过一致性与技术准确性审核，由人工审核者和 n8n Docs 的 AI 审核工具 [cubic](https://www.cubic.dev/) 共同完成。
 
-### Structure and navigation
+### 结构与导航
 
-* **Page length:** n8n Docs splits content into focused pages, short enough for an agent to retrieve without truncation. Search and the docs assistant chunk content on `##`/`###` headings, retrieving one section at a time. A page or section that's too small gets merged with unrelated neighbours instead. Over-splitting a topic across small pages measurably lowers answer quality. See [Page length and granularity](/contribute/contribution-guide-for-n8n-docs/style-guide-for-n8n-docs/#page-length-and-granularity).
-* **Self-contained sections:** Each section stands on its own, without relying on information "as mentioned above". Agents may retrieve only a chunk or section of a page, not the full content, sometimes just a heading. See [Keep each section self-contained](/contribute/contribution-guide-for-n8n-docs/style-guide-for-n8n-docs/#keep-each-section-self-contained).
-* **Answer-first opening:** Each page opens with a one-sentence plain-language answer directly after the H1. AI assistants and search surfaces often show just this line as the citation, so a concrete opening increases both citation rate and answer accuracy. See [Lead with a one-sentence answer](/contribute/contribution-guide-for-n8n-docs/style-guide-for-n8n-docs/#lead-with-a-one-sentence-answer).
-* **Cross-linking:** Pages link explicitly to prerequisites, next steps, and related topics, so an agent can follow a path instead of guessing a URL. Interlinked pages also form a topic cluster that AI search reads as a signal of depth and cites far more than standalone pages. See [Link to related pages, prerequisites, and next steps](/contribute/contribution-guide-for-n8n-docs/style-guide-for-n8n-docs/#link-to-related-pages-prerequisites-and-next-steps).
+* **页面长度**：n8n Docs 把内容拆分成聚焦的页面，长度足够短，智能体检索时不会被截断。搜索和文档助手会按 `##`/`###` 标题对内容分块，一次检索一节。而过小的页面或小节，会被合并进不相关的相邻内容。把一个主题过度拆分到多个小页面，会明显降低回答质量。参见[页面长度与粒度](/contribute/contribution-guide-for-n8n-docs/style-guide-for-n8n-docs/#页面长度与粒度)。
+* **小节自包含**：每一节都独立成立，不依赖“如上文所述”之类的信息。智能体可能只检索到页面的某个分块或小节，而不是完整内容，有时甚至只有一个标题。参见[让每一节自包含](/contribute/contribution-guide-for-n8n-docs/style-guide-for-n8n-docs/#让每个小节自成一体)。
+* **开门见山的开头**：每个页面在 H1 之后紧跟一句通俗易懂的回答。AI 助手和搜索入口常常只显示这一句作为引用来源，因此具体的开头能同时提高引用率和回答准确性。参见[以一句话回答开头](/contribute/contribution-guide-for-n8n-docs/style-guide-for-n8n-docs/#开头给出单句答案)。
+* **交叉链接**：页面会明确链接到前置条件、后续步骤和相关主题，让智能体可以沿路径浏览，而不必猜测 URL。相互链接的页面还会形成主题簇（topic cluster），AI 搜索会把这视为内容深度的信号，其被引用的频率远高于孤立页面。参见[链接相关页面、前置条件和后续步骤](/contribute/contribution-guide-for-n8n-docs/style-guide-for-n8n-docs/#链接相关页面前置条件与后续步骤)。
 
-### Content and examples
+### 内容与示例
 
-* **Text over images:** Instructions live in easily-parseable text, not images. Agents and screen readers receive only an image's alt text and file path, not the picture itself. Screenshots can only confirm what the reader already knows from the words on the page. They never carry meaning alone. See [Images](/contribute/contribution-guide-for-n8n-docs/style-guide-for-n8n-docs/#images).
-* **Worked examples:** n8n Docs strives to provide worked examples for features with code, expression, or configuration surfaces. Cover the common case and cases that break, because agents copy examples directly and can't infer what isn't shown. See [Show worked examples for each feature](/contribute/contribution-guide-for-n8n-docs/style-guide-for-n8n-docs/#show-worked-examples-for-each-feature).
-* **Tabbed content:** Tabbed content stays sparse and short, since a person sees one tab but an agent reads every one. See [Tabbed content](/contribute/contribution-guide-for-n8n-docs/style-guide-for-n8n-docs/#tabbed-content).
+* **文字优先于图片**：操作说明应写在易于解析的文字里，而不是放在图片中。智能体和屏幕阅读器只能拿到图片的替代文字（alt text）和文件路径，看不到图片本身。截图只能印证读者已经从页面文字中了解的内容，本身永远不能独立承载含义。参见[图片](/contribute/contribution-guide-for-n8n-docs/style-guide-for-n8n-docs/#图片)。
+* **完整的示例**：n8n Docs 尽力为具有代码、表达式或配置界面的功能提供完整示例。既要覆盖常见情形，也要覆盖会出错的情形，因为智能体会直接照抄示例，无法推断未展示的部分。参见[为每个功能提供完整示例](/contribute/contribution-guide-for-n8n-docs/style-guide-for-n8n-docs/#为每个功能给出可运行的示例)。
+* **标签页内容**：标签页内容应保持少而短，因为人只会看到一个标签页，而智能体会读所有标签页。参见[标签页内容](/contribute/contribution-guide-for-n8n-docs/style-guide-for-n8n-docs/#标签页内容)。
 
-## How this relates to the style guide
+## 这与风格指南的关系
 
-This page explains the reasoning. The [contribution guide](/contribute/contribution-guide-for-n8n-docs/) covers the contribution process, and the [style guide](/contribute/contribution-guide-for-n8n-docs/style-guide-for-n8n-docs/) has the specific rules to follow. Several of those rules, including page length, self-contained sections, internal linking, feature availability, images, and tabbed content, exist specifically because they make docs work for agents as well as people. If you're contributing, follow the style guide directly. Come back to this page when you want the reasoning behind a rule, or when you're weighing whether something new is worth adding as a rule at all.
+本页解释背后的原因。[贡献指南](/contribute/contribution-guide-for-n8n-docs/)介绍贡献流程，[风格指南](/contribute/contribution-guide-for-n8n-docs/style-guide-for-n8n-docs/)列出需要遵循的具体规则。其中若干条规则——包括页面长度、小节自包含、内部链接、功能可用性、图片和标签页内容——正是因为能让文档同时服务于智能体和人类才存在的。如果你要贡献内容，直接遵循风格指南即可。想了解某条规则背后的原因，或者正在权衡某个新做法是否值得立为规则时，再回到本页。
 
-## Where this is still evolving
+## 仍在演进的部分
 
-Not every guideline has a settled answer yet. n8n Docs is continuously testing and researching what makes agent-friendly documentation, and developing new systems to help meet these standards. Agent-friendliness is a fast-moving area of documentation practice, and this page will change as the practice matures.
+并非每条准则都已有定论。n8n Docs 在持续测试和研究怎样才算对智能体友好的文档，并开发新的系统来帮助达成这些标准。对智能体友好是文档实践中变化很快的领域，本页也会随着实践的成熟而更新。
 
-## Related resources
+## 相关资源
 
-* [Contribution guide for n8n Docs](/contribute/contribution-guide-for-n8n-docs/)
-* [Style guide for n8n Docs](/contribute/contribution-guide-for-n8n-docs/style-guide-for-n8n-docs/)
-* [Terminology and naming](/contribute/contribution-guide-for-n8n-docs/terminology/)
-
+* [n8n Docs 贡献指南](/contribute/contribution-guide-for-n8n-docs/)
+* [n8n Docs 风格指南](/contribute/contribution-guide-for-n8n-docs/style-guide-for-n8n-docs/)
+* [术语与命名](/contribute/contribution-guide-for-n8n-docs/terminology/)

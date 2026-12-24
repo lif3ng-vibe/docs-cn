@@ -1,91 +1,89 @@
 ---
-title: "Workflow template ideas"
-description: "Choose a practical use case and develop it into a useful n8n workflow template."
+title: "工作流模板创意"
+description: "选择一个实用的用例，并将其打磨成有用的 n8n 工作流模板。"
 ---
 
 
-Choose a practical use case and develop it into a useful n8n workflow template.
+选择一个实用的用例，并将其打磨成有用的 n8n 工作流模板。
 
-This page lists use cases and suggested scopes you can build into workflow templates for the n8n template library.
+本页列出了一些用例和建议的实现范围，你可以把它们做成提交给 n8n 模板库的工作流模板。
 
-Use these ideas as starting points. You can submit other use cases, roles, and app combinations. An idea's inclusion here doesn't guarantee approval.
+把这些创意当作起点。你也可以提交其他用例、角色和应用组合。创意被列在本页并不代表一定会通过审核。
 
-## Develop an idea into a template
+## 把创意打磨成模板
 
-Search the [template library](https://n8n.io/workflows/) to see what already exists. Define the audience, expected input, useful output, and setup requirements before building.
+先在[模板库](https://n8n.io/workflows/)里搜一搜，看看已经有哪些现成的模板。动手之前，先明确目标人群、预期输入、有用的输出以及配置要求。
 
-A generic prompt or a single API call needs context and reusable logic to become a useful template. Add the logic the use case needs, such as validation, matching, routing, duplicate handling, or review. Keep the workflow focused.
+一个泛泛的提示词（prompt）或一次单独的 API 调用，需要补充上下文和可复用的逻辑，才能成为有用的模板。请加入该用例所需的逻辑，例如校验、匹配、分流、去重处理或人工审查。保持工作流聚焦。
 
-For AI workflows, define what the model should do, how you check its output, and what happens when it can't produce a useful answer.
+对于 AI 工作流，要定义清楚模型应该做什么、你如何检查它的输出，以及它给不出有用答案时该怎么处理。
 
-## Explore use cases
+## 浏览用例
 
-The examples describe possible scope, not tested workflows. Check service APIs, permissions, and dependencies before choosing apps. Build and test the implementation yourself.
+以下示例描述的是可能的实现范围，并非经过测试的工作流。选定应用之前，请先核实服务的 API、权限和依赖。实现要靠你自己搭建和测试。
 
-| Audience                              | Template idea                                        | Suggested scope                                                                                                            |
+| 目标人群 | 模板创意 | 建议范围 |
 | ------------------------------------- | ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| Product                               | Notify teams about matching database users           | Filter users by documented criteria, send only new matches to Slack, and record which users you've already reported.       |
-| Marketing, AI                         | Draft a blog post from a new YouTube video           | Retrieve the transcript, create a source-linked draft, and route it for review before publishing.                          |
-| Product, Support, Sales               | Classify support requests and create follow-up tasks | Classify tickets, route uncertain results for review, and create linked tasks without duplicates.                          |
-| Sales                                 | Find decision-makers at listed companies             | Read a company list, match relevant roles, record sources, and flag missing or uncertain matches.                          |
-| AI, Engineering                       | Generate code from a structured request              | Check the request, generate code for a defined task, and return checks and limitations for human review.                   |
-| AI, Engineering                       | Convert vector files                                 | Accept supported input formats, convert files through a configured service, and report unsupported formats or failures.    |
-| AI, Engineering                       | Convert code between supported languages             | Accept a defined source and target language, preserve input context, and return output with validation results for review. |
-| Support                               | Send a digest of n8n release notes                   | Track new releases, format relevant changes, and send a digest without repeating releases already reported.                |
-| Sales, Marketing                      | Find companies from matching job postings            | Filter new postings by role and location, deduplicate companies, and save source links to Google Sheets.                   |
-| IT Ops                                | Support employee account recovery                    | Verify an authorized recovery request, route it through the required approval, and record the outcome.                     |
-| Product                               | Collect product ideas through a Slack command        | Check the submission, store its context in Notion, and return a confirmation with a link to the idea.                      |
-| Sales                                 | Find competitors for a list of companies             | Resolve company identities, gather sourced competitor suggestions, and flag uncertain matches for review.                  |
-| Marketing                             | Monitor competitor reviews                           | Collect new reviews, group them by theme, and send a source-linked summary without repeating older reviews.                |
-| Sales, AI                             | Draft outreach from a lead's social activity         | Collect relevant source material, draft a message grounded in it, and require review before sending.                       |
-| Sales                                 | Sync Calendly meetings with a CRM                    | Match attendees to contacts, create meeting records, and handle reschedules or cancellations without duplicate events.     |
-| Marketing, AI                         | Turn customer reviews into follow-up tasks           | Identify actionable feedback, link each task to its source, and avoid creating repeated tasks.                             |
-| Sales                                 | Sync Notion call notes with Pipedrive                | Match the contact or deal, map note fields, and report notes without a matching record.                                    |
-| Marketing, Sales                      | Score newsletter subscribers and route leads         | Enrich subscribers, apply documented scoring rules, and sync qualifying contacts without duplicate records.                |
-| Sales, Product, Support               | Look up CRM contacts through Slack                   | Check the requester's access, resolve ambiguous matches, and return only the permitted contact fields.                     |
-| Engineering                           | Sync Freshdesk tickets with Linear                   | Map ticket status and ownership, link corresponding records, and prevent updates from looping between systems.             |
-| Marketing, AI                         | Draft social posts and queue them in Buffer          | Generate posts from defined source material, send them for review, and queue approved versions.                            |
-| Sales                                 | Review inactive CRM deals                            | Check deal activity against a defined period, flag stale records, and confirm which deals should close.                    |
-| Marketing, Engineering, Product       | Combine data sources in Google Sheets                | Normalize source fields, merge by stable keys, and report conflicts or missing records.                                    |
-| IT Ops                                | Remove a departing employee's access                 | Process an approved departure, revoke the intended access, and record each completed or failed action.                     |
-| IT Ops                                | Onboard an employee                                  | Use an approved employee record to provision the required resources and report incomplete setup.                           |
-| Marketing                             | Republish approved WordPress content                 | Map content to the destination format, preserve source attribution, and prevent duplicate publication.                     |
-| Product                               | Send a product signup summary                        | Apply a clear reporting window and timezone, calculate signup totals, and send a summary including zero-signup days.       |
-| Product, Customer Success, Support    | Manage subscription changes                          | Process subscription events, update the relevant CRM records, and handle repeated or out-of-order notifications.           |
-| Sales                                 | Update CRM contacts through Slack                    | Check permissions, show the proposed change for confirmation, and record the update result.                                |
-| Sales, Marketing, AI                  | Score new CRM contacts with AI                       | Use defined criteria and source fields, check structured scores, and route uncertain results for review.                   |
-| Sales, AI                             | Enrich Typeform leads with AI                        | Use reliable source data, preserve its provenance, and flag unsupported information instead of inventing contact details.  |
-| Sales, Marketing, AI                  | Draft replies to social comments                     | Classify incoming comments, draft relevant replies, and route sensitive or uncertain replies for review.                   |
-| Sales                                 | Respond to high-priority form submissions            | Check required fields, apply priority rules, and route the response while handling duplicate submissions.                  |
-| Sales, Support, Marketing             | Prepare personalized follow-ups and reminders        | Draft messages from recorded interactions, schedule reminders, and stop reminders when the contact responds.               |
-| Sales, Marketing                      | Verify and enrich email addresses in a spreadsheet   | Check addresses, record enrichment sources and confidence, and separate failures from confirmed results.                   |
-| Product, Sales, Customer Success, Ops | Answer database questions through Slack              | Restrict queries to permitted read operations, enforce access, and return traceable results or a clear failure.            |
-| Marketing, Product, Sales             | Route website interest to the relevant sales owner   | Match permitted visitor signals to CRM records, apply routing rules, and prepare relevant outreach for review.             |
-| Sales, AI                             | Classify contacts by function and seniority          | Use defined categories, keep source fields, and flag low-confidence classifications for review.                            |
-| Sales                                 | Track companies that raise funding                   | Collect sourced funding events, resolve company identities, and add only new matches to the tracking sheet.                |
-| Marketing                             | Enrich a company list with traffic estimates         | Match domains, retrieve estimates for a defined period, and report missing data and service limits.                        |
-| Sales                                 | Notify sales about high-priority leads               | Check incoming form data, apply explicit priority rules, and send the owner a notification with the CRM record.            |
-| Product, Sales, AI                    | Turn lead responses into follow-up tasks             | Classify incoming replies, map them to the right deal, and create the next action with a source link.                      |
-| Sales                                 | Enrich a company list with AI                        | Use sourced company information, check the output schema, and separate missing data from confirmed facts.                  |
-| Engineering, Product                  | Route bug reports to the right team                  | Classify issue content, apply explicit routing rules, and leave uncertain reports for triage.                              |
-| Ops, Engineering                      | Transfer files from FTP to Google Drive              | Track transferred files, handle naming conflicts, and report incomplete uploads without re-uploading completed files.      |
-| Sales                                 | Analyze hiring activity for target companies         | Match job postings to listed companies, summarize relevant needs, and save source links with the analysis.                 |
-| Marketing, AI                         | Draft pages from structured content records          | Create useful drafts from distinct source records, detect duplicates, and require editorial review before publication.     |
-| Marketing                             | Draft a post from a new product record               | Select relevant source fields, create a grounded draft, and send it for review with a link to the original record.         |
-| Product                               | Sync product feedback requests with Linear           | Map request fields and status, link corresponding records, and prevent repeated updates or sync loops.                     |
-| Sales                                 | Enrich a list of professional profile URLs           | Resolve permitted profile data, record sources, and flag unavailable or ambiguous profiles.                                |
-| Sales                                 | Verify email addresses with fallback providers       | Try providers in a defined order, normalize results, and stop once the workflow reaches a documented confidence level.     |
-| Marketing                             | Send a newsletter subscriber summary                 | Calculate additions for a defined period, handle empty results, and send totals without exposing subscriber details.       |
-| Marketing                             | Sync incoming leads to HubSpot                       | Check lead fields, match existing contacts, and create or update records while recording sync failures.                    |
-| Sales, Customer Success               | Sync HubSpot contacts with Google Sheets             | Map fields by stable contact IDs, document sync direction, and handle updates without adding duplicate rows.               |
+| 产品 | 通知团队有匹配的数据库用户 | 按既定标准筛选用户，只把新匹配发送到 Slack，并记录哪些用户已经上报过。 |
+| 市场营销、AI | 根据新的 YouTube 视频起草博客文章 | 获取字幕文本，创建带原文链接的草稿，并在发布前送审。 |
+| 产品、支持、销售 | 对支持请求分类并创建跟进任务 | 对工单分类，把不确定的结果送审，并创建关联任务且不产生重复。 |
+| 销售 | 查找目标公司的决策者 | 读取公司名单，匹配相关职位，记录来源，并标记缺失或不确定的匹配结果。 |
+| AI、工程 | 根据结构化请求生成代码 | 检查请求，为已定义的任务生成代码，并返回校验结果和限制，供人工审查。 |
+| AI、工程 | 转换矢量文件 | 接受受支持的输入格式，通过所配置的服务转换文件，并报告不支持的格式或失败情况。 |
+| AI、工程 | 在受支持的语言之间转换代码 | 接受已定义的源语言和目标语言，保留输入上下文，并返回带校验结果的输出供审查。 |
+| 支持 | 发送 n8n 发布说明摘要 | 追踪新版本发布，整理相关变更，发送摘要时不重复已上报过的版本。 |
+| 销售、市场营销 | 从匹配的招聘信息中找出公司 | 按职位和地点筛选新发布的招聘信息，对公司去重，并把来源链接保存到 Google Sheets。 |
+| IT 运维 | 协助员工找回账号 | 验证经授权的找回请求，按所需流程走审批，并记录处理结果。 |
+| 产品 | 通过 Slack 命令收集产品创意 | 检查提交内容，把上下文存入 Notion，并返回确认信息及创意链接。 |
+| 销售 | 为公司名单查找竞争对手 | 确认公司身份，收集有来源依据的竞争对手信息，并把不确定的匹配结果标记出来供审查。 |
+| 市场营销 | 监控竞争对手的评价 | 收集新评价，按主题分组，发送带来源链接的摘要，且不重复旧评价。 |
+| 销售、AI | 根据线索的社交媒体动态起草触达信息 | 收集相关素材，据此起草有依据的信息，并在发送前要求审查。 |
+| 销售 | 将 Calendly 会议同步到 CRM | 把参会者匹配到联系人，创建会议记录，并处理改期或取消而不产生重复日程。 |
+| 市场营销、AI | 把客户评价转化为跟进任务 | 识别可操作的反馈，把每个任务链接到其来源，并避免创建重复任务。 |
+| 销售 | 将 Notion 通话笔记同步到 Pipedrive | 匹配联系人或商机（deal），映射笔记字段，并报告没有匹配记录的笔记。 |
+| 市场营销、销售 | 为订阅用户评分并分流线索 | 丰富订阅者信息，应用既定评分规则，并同步符合条件的联系人且不产生重复记录。 |
+| 销售、产品、支持 | 通过 Slack 查询 CRM 联系人 | 检查请求者的访问权限，处理模糊的匹配结果，只返回被允许查看的联系人字段。 |
+| 工程 | 将 Freshdesk 工单同步到 Linear | 映射工单状态和负责人，关联对应记录，并防止更新在两个系统之间来回循环。 |
+| 市场营销、AI | 起草社交媒体帖子并加入 Buffer 队列 | 根据既定素材生成帖子，送审，并把通过审核的版本加入发布队列。 |
+| 销售 | 审查不活跃的 CRM 商机 | 对照既定时间段检查商机动态，标记长期无进展的记录，并确认哪些商机应当结案。 |
+| 市场营销、工程、产品 | 在 Google Sheets 中合并多个数据源 | 规范化源字段，按稳定键合并，并报告冲突或缺失记录。 |
+| IT 运维 | 移除离职员工的访问权限 | 处理已批准的离职流程，撤销相应权限，并记录每一步已完成或失败的操作。 |
+| IT 运维 | 办理员工入职 | 使用已批准的员工记录开通所需资源，并报告未完成的配置项。 |
+| 市场营销 | 转载已获批准的 WordPress 内容 | 把内容映射为目标格式，保留来源署名，并防止重复发布。 |
+| 产品 | 发送产品注册情况汇总 | 明确统计窗口和时区，计算注册总数，发送包含零注册日的汇总。 |
+| 产品、客户成功、支持 | 管理订阅变更 | 处理订阅事件，更新相应的 CRM 记录，并处理重复或乱序到达的通知。 |
+| 销售 | 通过 Slack 更新 CRM 联系人 | 检查权限，展示拟议变更以供确认，并记录更新结果。 |
+| 销售、市场营销、AI | 用 AI 为新 CRM 联系人评分 | 使用既定标准和源字段，检查结构化评分，并把不确定的结果送审。 |
+| 销售、AI | 用 AI 丰富 Typeform 线索信息 | 使用可靠的源数据并保留其出处，标记缺乏依据的信息，而不是凭空编造联系方式。 |
+| 销售、市场营销、AI | 起草社交媒体评论的回复 | 对收到的评论分类，起草相关回复，并把敏感或不确定的回复送审。 |
+| 销售、支持、市场营销 | 准备个性化的跟进与提醒 | 根据已记录的互动起草信息，安排提醒，并在联系人回复后停止提醒。 |
+| 销售、市场营销 | 校验并丰富表格中的邮箱地址 | 检查地址，记录增强来源和置信度，并把失败与已确认的结果区分开。 |
+| 产品、销售、客户成功、运维 | 通过 Slack 回答数据库相关问题 | 把查询限制在允许的只读操作内，执行访问控制，并返回可追溯的结果或明确的失败信息。 |
+| 市场营销、产品、销售 | 把网站意向分流给对应的销售负责人 | 把获准使用的访客信号匹配到 CRM 记录，应用分流规则，并准备相关触达信息供审查。 |
+| 销售、AI | 按职能和职级对联系人分类 | 使用既定类别，保留源字段，并把低置信度的分类结果标记出来供审查。 |
+| 销售 | 追踪获得融资的公司 | 收集有来源依据的融资事件，确认公司身份，只把新匹配加入追踪表格。 |
+| 市场营销 | 用流量估算数据丰富公司名单 | 匹配域名，获取既定时间段的估算值，并报告缺失数据和达到的服务上限。 |
+| 销售 | 向销售通知高优先级线索 | 检查传入的表单数据，应用明确的优先级规则，并连同 CRM 记录一起通知负责人。 |
+| 产品、销售、AI | 把线索回复转化为跟进任务 | 对收到的回复分类，把它们映射到对应的商机，并创建带来源链接的下一步动作。 |
+| 销售 | 用 AI 丰富公司名单 | 使用有来源依据的公司信息，检查输出 schema，并把缺失数据与已确认的事实区分开。 |
+| 工程、产品 | 把缺陷报告分流给正确的团队 | 对问题内容分类，应用明确的分流规则，并把不确定的报告留给后续分拣处理。 |
+| 运维、工程 | 把文件从 FTP 传输到 Google Drive | 追踪已传输的文件，处理命名冲突，报告未完成的上传，且不重复上传已完成的文件。 |
+| 销售 | 分析目标公司的招聘动向 | 把招聘信息匹配到名单中的公司，总结相关需求，并在分析结果中保存来源链接。 |
+| 市场营销、AI | 根据结构化内容记录起草页面 | 从各条独立的源记录生成有用的草稿，检测重复，并在发布前要求编辑审查。 |
+| 市场营销 | 根据新产品记录起草帖子 | 挑选相关的源字段，生成有依据的草稿，并连同原记录链接一起送审。 |
+| 产品 | 将产品反馈请求同步到 Linear | 映射请求字段和状态，关联对应记录，并防止重复更新或同步循环。 |
+| 销售 | 丰富职业档案 URL 名单 | 解析获准使用的档案数据，记录来源，并标记不可用或含糊不清的档案。 |
+| 销售 | 通过备用服务商校验邮箱地址 | 按既定顺序尝试各服务商，规范化结果，并在达到文档载明的置信度后停止。 |
+| 市场营销 | 发送邮件订阅用户汇总 | 计算既定时间段内的新增数量，处理空结果，发送总数时不暴露订阅者细节。 |
+| 市场营销 | 把传入的线索同步到 HubSpot | 检查线索字段，匹配已有联系人，创建或更新记录，同时记录同步失败。 |
+| 销售、客户成功 | 将 HubSpot 联系人同步到 Google Sheets | 按稳定的联系人 ID 映射字段，写明同步方向，并处理更新而不添加重复行。 |
 
-## Prepare your submission
+## 准备提交
 
-Use the [submission guidelines](/contribute/create-templates/submission-guidelines/) to check originality, testing, and setup requirements. Add [sticky notes](/contribute/create-templates/sticky-note-guidelines/) that explain the workflow you tested, then [submit your template](/contribute/create-templates/#submit-a-template). The Creator portal generates the title and description automatically.
+请按照[模板提交指南](/contribute/create-templates/submission-guidelines/)核对原创性、测试和配置要求。添加能说明你所测试工作流的[便签](/contribute/create-templates/sticky-note-guidelines/)，然后[提交模板](/contribute/create-templates/#提交模板)。Creator portal 会自动生成标题和描述。
 
-## Related resources
+## 相关资源
 
-* [Create workflow templates](/contribute/create-templates/)
-* [Template submission guidelines](/contribute/create-templates/submission-guidelines/)
-* [Add sticky notes to templates](/contribute/create-templates/sticky-note-guidelines/)
-
+* [创建工作流模板](/contribute/create-templates/)
+* [模板提交指南](/contribute/create-templates/submission-guidelines/)
+* [为模板添加便签](/contribute/create-templates/sticky-note-guidelines/)

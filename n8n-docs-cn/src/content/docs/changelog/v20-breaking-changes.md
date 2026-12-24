@@ -1,217 +1,216 @@
 ---
-title: "v2.0 Breaking changes"
-description: "Breaking changes coming in n8n 2.0"
+title: "v2.0 破坏性变更"
+description: "n8n 2.0 即将带来的破坏性变更"
 ---
 
 
-Breaking changes coming in n8n 2.0
+n8n 2.0 即将带来的破坏性变更
 
-n8n 2.0 has been released, and with it came some important changes. This document highlights breaking changes and actions you should take to prepare for the transition. These updates improve security, simplify configuration, and remove legacy features.
+n8n 2.0 已经发布，随之而来的是一些重要变更。本文档重点介绍这些破坏性变更（breaking changes），以及你在过渡前应当采取的措施。这些更新提升了安全性、简化了配置，并移除了旧版功能。
 
-The release of n8n 2.0 continues n8n's commitment to providing a secure, reliable, and production-ready automation platform. This major version includes important security enhancements and cleanup of deprecated features.
+n8n 2.0 的发布延续了 n8n 的一贯承诺：提供安全、可靠、可直接投入生产的自动化平台。这个大版本包含重要的安全增强，并清理了已弃用的功能。
 
-## Behavior changes <a id="behavior-changes"></a>
+## 行为变更 <a id="behavior-changes"></a>
 
-### Return expected sub-workflow data when the sub-workflow resumes from waiting (waiting for webhook, forms, HITL, etc.) <a id="return-expected-sub-workflow-data-when-the-sub-workflow-resumes-from-waiting-waiting-for-webhook-for"></a>
+### 子工作流从等待状态恢复时返回预期的子工作流数据（等待 Webhook、表单、人在回路等） <a id="return-expected-sub-workflow-data-when-the-sub-workflow-resumes-from-waiting-waiting-for-webhook-for"></a>
 
-Previously, when an execution (parent) called a sub-execution (child) that contained a node that causes the sub-execution to enter the waiting state and the parent-execution is set up to wait for the sub-execution's completion, the parent-execution would receive incorrect results.
+此前，当某次执行（父执行）调用的子执行（child）中包含一个会使子执行进入等待状态的节点，并且父执行被设置为等待子执行完成时，父执行会收到错误的结果。
 
-Entering the waiting state would happen for example if the sub-execution contains a Wait node with a timeout higher than 65 seconds or a webhook call or a form submission, or a human-in-the-loop node, like the slack node.
+进入等待状态的情况包括：子执行中包含超时时间超过 65 秒的 Wait 节点、Webhook 调用、表单提交，或人在回路（human-in-the-loop）节点，例如 Slack 节点。
 
-Parent-Workflow: ![Parent workflow with a Manual Trigger connected to an Execute Workflow node](/img/xvdzEucG5n-parentworkflow1.png)
+父工作流：![包含 Manual Trigger 并连接到 Execute Workflow 节点的父工作流](/img/xvdzEucG5n-parentworkflow1.png)
 
-Sub-Workflow: ![Sub-workflow triggered by Execute Workflow Trigger, running a Wait node followed by an Edit Fields node](/img/mxvdy5wbmc-subworkflow.png)
+子工作流：![由 Execute Workflow Trigger 触发、先运行 Wait 节点再运行 Edit Fields 节点的子工作流](/img/mxvdy5wbmc-subworkflow.png)
 
-n8n 1.0: The parent-execution reproduces the sub-execution's input as its output.: ![n8n 1.0: Parent execution won't receive the result of the child execution](/img/cmUxLnBuZw-before1.png)
+n8n 1.0：父执行会把子执行的输入原样复现为自己的输出：![n8n 1.0：父执行不会收到子执行的结果](/img/cmUxLnBuZw-before1.png)
 
-n8n 2.0: The parent execution receives the result of the child execution: ![n8n 2.0: Parent execution will receive the result of the child execution](/img/RlcjEucG5n-after1.png)
+n8n 2.0：父执行会收到子执行的结果：![n8n 2.0：父执行将收到子执行的结果](/img/RlcjEucG5n-after1.png)
 
-This allows using human-in-the-loop nodes in the sub-workflow and use the results (for example approving or declining an action) in the parent-workflow.
+这样就可以在子工作流中使用人在回路节点，并在父工作流中使用其结果（例如批准或拒绝某个操作）。
 
-**Migration path:** Review any workflows that call sub-workflows and expect to receive the input to the sub-workflow. Update these workflows to handle the new behavior, where the parent-workflow receives the output from the end of the child-workflow instead.
+**迁移路径**：检查所有调用子工作流、并期望收到子工作流输入的工作流。更新这些工作流以适配新行为——现在父工作流收到的是子工作流末端的输出。
 
-### Start node removed <a id="start-node-removed"></a>
+### Start 节点已移除 <a id="start-node-removed"></a>
 
-The Start node is no longer supported. This node was the original way to begin workflows but more specific trigger nodes now replace it.
+Start 节点已不再受支持。该节点是最初启动工作流的方式，但现在已被更具体的触发器节点取代。
 
-**Migration path:** Replace the Start node based on how you use your workflow:
+**迁移路径**：根据工作流的用途替换 Start 节点：
 
-* **Manual executions:** Replace the Start node with a [Manual Trigger](/integrations/builtin/core-nodes/n8n-nodes-base-manualworkflowtrigger/) node.
-* **Sub-workflows:** If another workflow calls this workflow as a sub-workflow, replace the Start node with an [Execute Workflow Trigger](/integrations/builtin/core-nodes/n8n-nodes-base-executeworkflowtrigger/) node and activate the workflow.
-* **Disabled Start nodes:** If the Start node is disabled, delete it from the workflow.
+* **手动执行**：将 Start 节点替换为 [Manual Trigger](/integrations/builtin/core-nodes/n8n-nodes-base-manualworkflowtrigger/) 节点。
+* **子工作流**：如果其他工作流将此工作流作为子工作流调用，请将 Start 节点替换为 [Execute Workflow Trigger](/integrations/builtin/core-nodes/n8n-nodes-base-executeworkflowtrigger/) 节点，并激活该工作流。
+* **已禁用的 Start 节点**：如果 Start 节点已被禁用，直接从工作流中删除它。
 
-### Saving and publishing workflows <a id="saving-and-publishing-workflows"></a>
+### 保存与发布工作流 <a id="saving-and-publishing-workflows"></a>
 
-The new workflow publishing system replaces the previous active/inactive toggle. This means that the old "Activate/Deactivate" toggles become the new "Publish/Unpublish" buttons. This change gives you better control over when your workflow changes go live, reducing the risk of accidentally deploying work-in-progress changes to production. More information can be found here: [Saving and publishing workflows.](/build/understand-workflows/save-and-publish-workflows/)
+新的工作流发布系统取代了原先的激活/未激活切换开关。也就是说，旧的 "Activate/Deactivate"（激活/停用）切换开关变成了新的 "Publish/Unpublish"（发布/取消发布）按钮。这一变更让你能更好地掌控工作流变更何时上线，降低了把进行中的改动意外部署到生产环境的风险。更多信息见：[保存与发布工作流](/build/understand-workflows/save-and-publish-workflows/)。
 
-### Removed nodes for retired services <a id="removed-nodes-for-retired-services"></a>
+### 因服务停用而移除的节点 <a id="removed-nodes-for-retired-services"></a>
 
-The following nodes have been removed because the external services they connect to are no longer available:
+以下节点已被移除，因为它们连接的外部服务已不再可用：
 
-* Spontit node
-* crowd.dev node
-* Kitemaker node
-* Automizy node
+* Spontit 节点
+* crowd.dev 节点
+* Kitemaker 节点
+* Automizy 节点
 
-**Migration path:** If your workflows use any of these nodes, update or remove those workflows to avoid errors.
+**迁移路径**：如果你的工作流使用了其中任何节点，请更新或移除这些工作流，以避免报错。
 
-## Security <a id="security"></a>
+## 安全 <a id="security"></a>
 
-### Block environment variable access from Code Node by default <a id="block-environment-variable-access-from-code-node-by-default"></a>
+### 默认禁止 Code 节点访问环境变量 <a id="block-environment-variable-access-from-code-node-by-default"></a>
 
-To improve security, n8n will block access to environment variables from the Code node by default. The default value for `N8N_BLOCK_ENV_ACCESS_IN_NODE` is now set to `true`.
+为提升安全性，n8n 将默认禁止从 Code 节点访问环境变量。`N8N_BLOCK_ENV_ACCESS_IN_NODE` 的默认值现在设为 `true`。
 
-**Migration path:** If your workflows require access to environment variables in Code nodes, set `N8N_BLOCK_ENV_ACCESS_IN_NODE=false` in your environment configuration. For sensitive data, use credentials or other secure methods instead of environment variables.
+**迁移路径**：如果你的工作流需要在 Code 节点中访问环境变量，请在环境配置中设置 `N8N_BLOCK_ENV_ACCESS_IN_NODE=false`。对于敏感数据，请改用凭据（credential）或其他安全方式，而不要使用环境变量。
 
-### Enforce settings file permissions <a id="enforce-settings-file-permissions"></a>
+### 强制实施设置文件权限 <a id="enforce-settings-file-permissions"></a>
 
-n8n will require strict file permissions for configuration files to improve security. By default, configuration files must use `0600` permissions, which means only the file owner can read and write them. This approach is similar to how SSH protects private keys.
+为提升安全性，n8n 将对配置文件要求严格的文件权限。默认情况下，配置文件必须使用 `0600` 权限，即只有文件所有者可以读写。这种做法类似于 SSH 保护私钥的方式。
 
-**Migration path:** To test this behavior before n8n 2.0, set `N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true`. If your environment doesn't support file permissions (for example, on Windows), set `N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=false` to disable this requirement.
+**迁移路径**：如需在 n8n 2.0 之前测试此行为，请设置 `N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true`。如果你的环境不支持文件权限（例如 Windows），请设置 `N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=false` 以禁用该要求。
 
-### Enable task runners by default <a id="enable-task-runners-by-default"></a>
+### 默认启用任务运行器 <a id="enable-task-runners-by-default"></a>
 
-n8n will enable [task runners](/deploy/host-n8n/configure-n8n/set-up-task-runners/) by default to improve security and isolation. All Code node executions will run on task runners.
+为提升安全性和隔离性，n8n 将默认启用[任务运行器](/deploy/host-n8n/configure-n8n/set-up-task-runners/)（task runner）。所有 Code 节点的执行都将运行在任务运行器上。
 
-**Migration path:** Before upgrading to n8n 2.0, set N8N\_RUNNERS\_ENABLED=true to test this behavior. Make sure your infrastructure meets the requirements for running task runners. For additional security, consider using [external mode](/deploy/host-n8n/configure-n8n/set-up-task-runners/#external-mode).
+**迁移路径**：在升级到 n8n 2.0 之前，请设置 N8N\_RUNNERS\_ENABLED=true 来测试此行为。确保你的基础设施满足运行任务运行器的要求。如需更高的安全性，可以考虑使用[外部模式](/deploy/host-n8n/configure-n8n/set-up-task-runners/#external-mode)（external mode）。
 
-### `$evaluateExpression` no longer works in the Code node <a id="dollarevaluateexpression-no-longer-works-in-the-code-node"></a>
+### `$evaluateExpression` 在 Code 节点中不再可用 <a id="dollarevaluateexpression-no-longer-works-in-the-code-node"></a>
 
-Because Code node executions now run on task runners in secure mode by default, the `$evaluateExpression()` convenience method no longer works inside the Code node. Secure mode disables evaluating strings as code, which is the mechanism expressions rely on, so `$evaluateExpression()` calls in a Code node return `null` or error. Expressions in regular node fields, such as the Edit Fields (Set) node, aren't affected.
+由于 Code 节点的执行现在默认运行在安全模式下的任务运行器上，`$evaluateExpression()` 这个便捷方法在 Code 节点内部不再可用。安全模式会禁用"将字符串当作代码求值"，而这正是表达式赖以工作的机制，因此在 Code 节点中调用 `$evaluateExpression()` 会返回 `null` 或直接报错。普通节点字段中的表达式不受影响，例如 Edit Fields (Set) 节点里的表达式。
 
-**Migration path:** Move the expression evaluation out of the Code node, in order of preference:
+**迁移路径**：将表达式求值移出 Code 节点，按优先顺序可选以下方式：
 
-* Write the logic directly in JavaScript instead of calling `$evaluateExpression()`.
-* Evaluate the expression in an Edit Fields (Set) node before the Code node, then read the result from the incoming item.
-* If you have no other option, set `N8N_RUNNERS_INSECURE_MODE=true` to re-enable the disabled JavaScript features. This turns off the task runner's security measures and is discouraged for production use.
+* 直接用 JavaScript 编写该逻辑，而不调用 `$evaluateExpression()`。
+* 在 Code 节点之前的 Edit Fields (Set) 节点中求出表达式的值，然后从传入的条目（item）中读取结果。
+* 如果确实没有其他选择，可设置 `N8N_RUNNERS_INSECURE_MODE=true` 来重新启用被禁用的 JavaScript 功能。这会关闭任务运行器的安全措施，不建议在生产环境使用。
 
-`$evaluateExpression()` in the Code node may be removed entirely in a future version, so treat `N8N_RUNNERS_INSECURE_MODE=true` as a temporary workaround rather than a permanent solution.
+未来版本可能会彻底移除 Code 节点中的 `$evaluateExpression()`，因此请把 `N8N_RUNNERS_INSECURE_MODE=true` 视为临时变通方案，而非长期解决方案。
 
-### Remove task runner from `n8nio/n8n` docker image <a id="remove-task-runner-from-n8nion8n-docker-image"></a>
+### 从 `n8nio/n8n` Docker 镜像中移除任务运行器 <a id="remove-task-runner-from-n8nion8n-docker-image"></a>
 
-Starting with n8n 2.0, the main `n8nio/n8n` Docker image will no longer include the task runner for external mode. You must use the separate `n8nio/runners` Docker image to run task runners in external mode.
+从 n8n 2.0 开始，主镜像 `n8nio/n8n` 将不再包含用于外部模式的任务运行器。若要在外部模式下运行任务运行器，必须使用单独的 `n8nio/runners` Docker 镜像。
 
-**Migration path:** If you run task runners in Docker with external mode, update your setup to use the `n8nio/runners` image instead of `n8nio/n8n`.
+**迁移路径**：如果你在 Docker 中以外部模式运行任务运行器，请更新你的部署，改用 `n8nio/runners` 镜像替代 `n8nio/n8n`。
 
-### Remove Pyodide-based Python Code node and tool <a id="remove-pyodide-based-python-code-node-and-tool"></a>
+### 移除基于 Pyodide 的 Python Code 节点和工具 <a id="remove-pyodide-based-python-code-node-and-tool"></a>
 
-n8n will remove the Pyodide-based Python Code node and tool and replace them with a [task runner-based](/deploy/host-n8n/configure-n8n/set-up-task-runners/) implementation that uses native Python for better security and performance. Starting in n8n 2.0, you can only use Python Code nodes with task runners in [external mode](/deploy/host-n8n/configure-n8n/set-up-task-runners/#external-mode) and native Python tools.
+n8n 将移除基于 Pyodide 的 Python Code 节点和工具，替换为[基于任务运行器](/deploy/host-n8n/configure-n8n/set-up-task-runners/)、使用原生 Python 的实现，以获得更好的安全性和性能。从 n8n 2.0 开始，Python Code 节点只能配合[外部模式](/deploy/host-n8n/configure-n8n/set-up-task-runners/#external-mode)的任务运行器使用，Python 工具也只能使用原生 Python 工具。
 
-The native Python Code node doesn't support built-in variables like `_input` or dot access notation, which were available in the Pyodide-based version. For details, see the [Code node documentation](/integrations/builtin/core-nodes/n8n-nodes-base-code/#python-native).
+原生 Python Code 节点不再支持 Pyodide 版本中可用的 `_input` 等内置变量，也不支持点号访问记法。详情参见 [Code 节点文档](/integrations/builtin/core-nodes/n8n-nodes-base-code/#python-native)。
 
-The native Python tool supports `_query` for the input string that the AI Agent passes to the tool when it calls it.
+原生 Python 工具支持 `_query`，对应 AI Agent（智能体）调用该工具时传给它的输入字符串。
 
-**Migration path:** To continue using Python in Code nodes, set up task runners in external mode and review your existing Python Code nodes and tools for compatibility.
+**迁移路径**：如果要在 Code 节点中继续使用 Python，请以外部模式配置任务运行器，并检查现有的 Python Code 节点和工具是否兼容。
 
-### Disable ExecuteCommand and LocalFileTrigger nodes by default <a id="disable-executecommand-and-localfiletrigger-nodes-by-default"></a>
+### 默认禁用 ExecuteCommand 和 LocalFileTrigger 节点 <a id="disable-executecommand-and-localfiletrigger-nodes-by-default"></a>
 
-n8n will disable the `ExecuteCommand` and `LocalFileTrigger` nodes by default because they pose security risks. These nodes allow users to run arbitrary commands and access the file system.
+n8n 将默认禁用 `ExecuteCommand` 和 `LocalFileTrigger` 节点，因为它们存在安全风险。这些节点允许用户运行任意命令并访问文件系统。
 
-**Migration path:** If you need to use these nodes, remove them from the disabled nodes list in your n8n configuration by updating the `NODES_EXCLUDE` environment variable. For example, set `NODES_EXCLUDE="[]"` to enable all nodes, or remove only the specific nodes you need.
+**迁移路径**：如果需要使用这些节点，请更新 `NODES_EXCLUDE` 环境变量，将它们从 n8n 配置的禁用节点列表中移除。例如，设置 `NODES_EXCLUDE="[]"` 可启用所有节点，或者只移除你需要的特定节点。
 
-### Require authentication on OAuth callback URLs by default <a id="require-authentication-on-oauth-callback-urls-by-default"></a>
+### 默认要求 OAuth 回调 URL 进行身份验证 <a id="require-authentication-on-oauth-callback-urls-by-default"></a>
 
-n8n will require authentication for OAuth callback endpoints by default. The default value for `N8N_SKIP_AUTH_ON_OAUTH_CALLBACK` will change from `true` (no authentication required) to `false` (authentication required).
+n8n 将默认要求对 OAuth 回调端点进行身份验证。`N8N_SKIP_AUTH_ON_OAUTH_CALLBACK` 的默认值将从 `true`（无需身份验证）改为 `false`（需要身份验证）。
 
-**Migration path:** Before upgrading to n8n 2.0, set `N8N_SKIP_AUTH_ON_OAUTH_CALLBACK=false` and test your OAuth integrations to ensure they work with authentication enabled.
+**迁移路径**：在升级到 n8n 2.0 之前，请设置 `N8N_SKIP_AUTH_ON_OAUTH_CALLBACK=false`，并测试你的 OAuth 集成，确保它们在启用身份验证后仍能正常工作。
 
-### Set default value for N8N\_RESTRICT\_FILE\_ACCESS\_TO <a id="set-default-value-for-n8nrestrictfileaccessto"></a>
+### 为 N8N\_RESTRICT\_FILE\_ACCESS\_TO 设置默认值 <a id="set-default-value-for-n8nrestrictfileaccessto"></a>
 
-n8n will set a default value for `N8N_RESTRICT_FILE_ACCESS_TO` to control where file operations can occur. This affects the `ReadWriteFile` and `ReadBinaryFiles` nodes. By default, these nodes can only access files in the `~/.n8n-files` directory.
+n8n 将为 `N8N_RESTRICT_FILE_ACCESS_TO` 设置默认值，以控制文件操作可以发生在哪些位置。这会影响 `ReadWriteFile` 和 `ReadBinaryFiles` 节点。默认情况下，这些节点只能访问 `~/.n8n-files` 目录中的文件。
 
-**Migration path:** Review your workflows that use file nodes and make sure they only access files in the allowed directory. If you need to allow access to other directories, set the `N8N_RESTRICT_FILE_ACCESS_TO` environment variable to your desired path.
+**迁移路径**：检查使用文件节点的工作流，确保它们只访问允许目录中的文件。如果需要允许访问其他目录，请将 `N8N_RESTRICT_FILE_ACCESS_TO` 环境变量设置为你要的路径。
 
-### Change the default value of N8N\_GIT\_NODE\_DISABLE\_BARE\_REPOS to true <a id="change-the-default-value-of-n8ngitnodedisablebarerepos-to-true"></a>
+### 将 N8N\_GIT\_NODE\_DISABLE\_BARE\_REPOS 的默认值改为 true <a id="change-the-default-value-of-n8ngitnodedisablebarerepos-to-true"></a>
 
-By default, the Git node will now block bare repositories for security reasons. The default value for `N8N_GIT_NODE_DISABLE_BARE_REPOS` is set to `true`, which means bare repositories are disabled unless you change this setting.
+出于安全考虑，Git 节点默认将阻止裸仓库（bare repository）。`N8N_GIT_NODE_DISABLE_BARE_REPOS` 的默认值设为 `true`，即除非你修改此设置，否则裸仓库会被禁用。
 
-**Migration path:** If your workflows need to use bare repositories, set `N8N_GIT_NODE_DISABLE_BARE_REPOS=false` in your environment configuration to enable them.
+**迁移路径**：如果你的工作流需要使用裸仓库，请在环境配置中设置 `N8N_GIT_NODE_DISABLE_BARE_REPOS=false` 来启用它们。
 
-## Data <a id="data"></a>
+## 数据 <a id="data"></a>
 
-### Drop MySQL/MariaDB support <a id="drop-mysqlmariadb-support"></a>
+### 停止支持 MySQL/MariaDB <a id="drop-mysqlmariadb-support"></a>
 
-n8n will no longer support MySQL and MariaDB as storage backends. This support was deprecated from n8n 1.0. For best compatibility and long-term support, use PostgreSQL. MySQL node will continue to be supported as before.
+n8n 将不再支持 MySQL 和 MariaDB 作为存储后端。这项支持自 n8n 1.0 起已被弃用。为获得最佳兼容性和长期支持，请使用 PostgreSQL。MySQL 节点将继续像以前一样受支持。
 
-**Migration path:** Before upgrading to n8n 2.0, use the database migration tool to move your data from MySQL or MariaDB to PostgreSQL or SQLite.
+**迁移路径**：在升级到 n8n 2.0 之前，请使用数据库迁移工具把数据从 MySQL 或 MariaDB 迁移到 PostgreSQL 或 SQLite。
 
-### Remove SQLite legacy driver <a id="remove-sqlite-legacy-driver"></a>
+### 移除 SQLite 旧版驱动 <a id="remove-sqlite-legacy-driver"></a>
 
-n8n will remove the legacy SQLite driver due to reliability issues. The pooling driver will become the default and only SQLite driver. The pooling driver uses WAL mode, a single write connection, and a pool of read connections. Our benchmarks show it can be up to 10 times faster.
+由于可靠性问题，n8n 将移除 SQLite 旧版驱动。池化驱动（pooling driver）将成为默认且唯一的 SQLite 驱动。池化驱动采用 WAL 模式、单个写连接和一个读连接池。我们的基准测试显示，速度最高可提升 10 倍。
 
-**Migration path:** The `sqlite-pooled` driver will become the default automatically. You can enable pooling now by setting `DB_SQLITE_POOL_SIZE` to a value greater than `0`. The default pool size will be set to `2`.
+**迁移路径**：`sqlite-pooled` 驱动将自动成为默认驱动。你现在就可以把 `DB_SQLITE_POOL_SIZE` 设置为大于 `0` 的值来启用池化。默认池大小将设为 `2`。
 
-### Remove in-memory binary data mode <a id="remove-in-memory-binary-data-mode"></a>
+### 移除内存中的二进制数据模式 <a id="remove-in-memory-binary-data-mode"></a>
 
-n8n will remove the `default` mode for `N8N_DEFAULT_BINARY_DATA_MODE`, which keeps execution binary data in memory during execution. For better performance and stability the following options will be available starting from n8n 2.0:
+n8n 将移除 `N8N_DEFAULT_BINARY_DATA_MODE` 的 `default` 模式，该模式会在执行期间把二进制数据（binary data）保存在内存中。为了获得更好的性能和稳定性，从 n8n 2.0 起将提供以下选项：
 
-* `filesystem`: Binary data is stored in the filesystem. Default option in regular mode.
-* `database`: Binary data is stored in the database. Default option in queue mode.
-* `s3`: Binary data is stored in S3 compatible store.
+* `filesystem`：二进制数据存储在文件系统中。常规模式下的默认选项。
+* `database`：二进制数据存储在数据库中。队列模式下的默认选项。
+* `s3`：二进制数据存储在兼容 S3 的存储中。
 
-The `N8N_AVAILABLE_BINARY_DATA_MODES` setting will also be removed, so the mode is now determined only by `N8N_DEFAULT_BINARY_DATA_MODE`.
+`N8N_AVAILABLE_BINARY_DATA_MODES` 设置也将被移除，此后模式仅由 `N8N_DEFAULT_BINARY_DATA_MODE` 决定。
 
-**Migration path:** Filesystem or database mode will be used automatically based on configuration. Make sure your n8n instance has enough disk space to store binary data. For details, see the [binary data configuration](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/binary-data/).
+**迁移路径**：系统会根据配置自动使用文件系统或数据库模式。请确保你的 n8n 实例有足够的磁盘空间来存储二进制数据。详情参见[二进制数据配置](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/binary-data/)。
 
-## Configuration & Environment <a id="configuration-and-environment"></a>
+## 配置与环境 <a id="configuration-and-environment"></a>
 
-### Upgrade dotenv <a id="upgrade-dotenv"></a>
+### 升级 dotenv <a id="upgrade-dotenv"></a>
 
-n8n loads environment configuration from a `.env` file using the `dotenv` library. The library will be upgraded from version 8.6.0 to the latest version, which may change how `.env` files are parsed. Key breaking changes include:
+n8n 使用 `dotenv` 库从 `.env` 文件加载环境配置。该库将从 8.6.0 版本升级到最新版本，这可能会改变 `.env` 文件的解析方式。主要的破坏性变更包括：
 
-* Backtick support ([#615](https://github.com/motdotla/dotenv/pull/615)): If your values contain backticks, wrap them in single or double quotes.
-* Multiline support: You can now use multiline values.
-* `#` marks the beginning of a comment: Lines starting with # are treated as comments.
+* 支持反引号（[#615](https://github.com/motdotla/dotenv/pull/615)）：如果你的值中包含反引号，请用单引号或双引号包裹。
+* 支持多行：现在可以使用跨多行的值。
+* `#` 表示注释的开始：以 # 开头的行会被视为注释。
 
-**Migration path:** Review the [dotenv changelog](https://github.com/motdotla/dotenv/blob/master/CHANGELOG.md) and update your `.env` file to ensure compatibility with the new version.
+**迁移路径**：查阅 [dotenv 更新日志](https://github.com/motdotla/dotenv/blob/master/CHANGELOG.md)，并更新你的 `.env` 文件以确保与新版兼容。
 
-### Remove `n8n --tunnel` option <a id="remove-n8n-tunnel-option"></a>
+### 移除 `n8n --tunnel` 选项 <a id="remove-n8n-tunnel-option"></a>
 
-The `n8n --tunnel` command-line option will be removed from n8n 2.0.
+`n8n --tunnel` 命令行选项将从 n8n 2.0 中移除。
 
-**Migration path:** If you currently use the `--tunnel` option for development or testing, switch to an alternative tunneling solution such as ngrok, localtunnel, or Cloudflare Tunnel. Update your workflow and documentation to reflect this change.
+**迁移路径**：如果你目前在开发或测试中使用 `--tunnel` 选项，请改用其他隧道方案，例如 ngrok、localtunnel 或 Cloudflare Tunnel。同时更新你的工作流和文档以反映这一变更。
 
-### Remove QUEUE\_WORKER\_MAX\_STALLED\_COUNT <a id="remove-queueworkermaxstalledcount"></a>
+### 移除 QUEUE\_WORKER\_MAX\_STALLED\_COUNT <a id="remove-queueworkermaxstalledcount"></a>
 
-The `QUEUE_WORKER_MAX_STALLED_COUNT` environment variable and the Bull retry mechanism for stalled jobs will be removed because they often caused confusion and didn't work reliably.
+`QUEUE_WORKER_MAX_STALLED_COUNT` 环境变量以及针对已卡住任务（stalled jobs）的 Bull 重试机制将被移除，因为它们常常造成困惑，且工作不可靠。
 
-**Migration path:** Delete this environment variable from your configuration. After upgrading, n8n will no longer automatically retry stalled jobs. If you need to handle stalled jobs, consider implementing your own retry logic or monitoring.
+**迁移路径**：从配置中删除这个环境变量。升级后，n8n 将不再自动重试卡住的任务。如果你需要处理卡住的任务，可以考虑实现自己的重试逻辑或监控。
 
-### Remove N8N\_CONFIG\_FILES <a id="remove-n8nconfigfiles"></a>
+### 移除 N8N\_CONFIG\_FILES <a id="remove-n8nconfigfiles"></a>
 
-The `N8N_CONFIG_FILES` environment variable has been removed.
+`N8N_CONFIG_FILES` 环境变量已被移除。
 
-**Migration path:** Delete this environment variable from your configuration. Move configuration into environment variables, an `.env` file or [`_FILE`](/deploy/host-n8n/configure-n8n/basic-configuration/#keeping-sensitive-data-in-separate-files) based configuration.
+**迁移路径**：从配置中删除这个环境变量。将配置改为使用环境变量、`.env` 文件或基于 [`_FILE`](/deploy/host-n8n/configure-n8n/basic-configuration/#keeping-sensitive-data-in-separate-files) 的方式来管理。
 
-## CLI & Workflow <a id="cli-and-workflow"></a>
+## CLI 与工作流 <a id="cli-and-workflow"></a>
 
-### Replace CLI command update:workflow <a id="replace-cli-command-updateworkflow"></a>
+### 替换 CLI 命令 update:workflow <a id="replace-cli-command-updateworkflow"></a>
 
-The `update:workflow` CLI command will be deprecated and replaced by two new commands to deliver similar functionality and more clarity:
+`update:workflow` CLI 命令将被弃用，取而代之的是两个新命令，在提供类似功能的同时更加清晰：
 
-* `publish:workflow` with parameters `id` and `versionId` (optional)
-  * The `--all` parameter will be removed to prevent accidental publishing of workflows in production environments
-* `unpublish:workflow` with parameters `id` and `all`
+* `publish:workflow`，参数为 `id` 和 `versionId`（可选）
+  * `--all` 参数将被移除，以防止在生产环境中意外发布工作流
+* `unpublish:workflow`，参数为 `id` 和 `all`
 
-**Migration path:** Use the new `publish:workflow` command to publish workflows individually by ID, optionally specifying a version. For unpublishing, use the new `unpublish:workflow` command. This provides better clarity and control over workflow publishing states.
+**迁移路径**：使用新的 `publish:workflow` 命令按 ID 逐个发布工作流，并可选指定版本。取消发布则使用新的 `unpublish:workflow` 命令。这样能更清晰地掌控工作流的发布状态。
 
-## External Hooks <a id="external-hooks"></a>
+## 外部钩子 <a id="external-hooks"></a>
 
-### Deprecated frontend workflow hooks <a id="deprecated-frontend-workflow-hooks"></a>
+### 弃用前端工作流钩子 <a id="deprecated-frontend-workflow-hooks"></a>
 
-The hooks `workflow.activeChange` and `workflow.activeChangeCurrent` will be deprecated. These will be replaced by a new hook `workflow.published`. The new hook will be triggered when any version of a workflow is published.
+钩子 `workflow.activeChange` 和 `workflow.activeChangeCurrent` 将被弃用，由新钩子 `workflow.published` 取代。只要工作流的某个版本被发布，新钩子就会触发。
 
-**Migration path:** Update your code to use the new `workflow.published` hook instead of `workflow.activeChange` and `workflow.activeChangeCurrent`. This hook provides more consistent behavior and will be triggered whenever a workflow version is published.
+**迁移路径**：更新你的代码，改用新的 `workflow.published` 钩子，替代 `workflow.activeChange` 和 `workflow.activeChangeCurrent`。这个钩子行为更一致，只要工作流版本被发布就会触发。
 
-## Release channels <a id="release-channels"></a>
+## 发布渠道 <a id="release-channels"></a>
 
-n8n has renamed the release channels from `latest` and `next` to `stable` and `beta`, respectively.
+n8n 已将发布渠道从 `latest` 和 `next` 分别更名为 `stable` 和 `beta`。
 
-The `stable` tag designates the latest stable release, and the `beta` tag designates the latest experimental release. These tags are available on both npm and Docker Hub. For now, n8n will continue to tag releases as `latest` and `next`. These tags will be removed in a future major version.
+`stable` 标签指向最新的稳定版本，`beta` 标签指向最新的实验性版本。这些标签在 npm 和 Docker Hub 上均可用。目前 n8n 仍会继续用 `latest` 和 `next` 标记发布版本。这些标签将在未来的大版本中移除。
 
-**Recommendation:** Pin your n8n version to a specific version number, for example, `2.0.0`.
+**建议**：将你的 n8n 版本固定为具体的版本号，例如 `2.0.0`。
 
-## Reporting issues <a id="reporting-issues"></a>
+## 报告问题 <a id="reporting-issues"></a>
 
-If you run into any problems while updating to n8n 2.0, visit the community [forum](https://community.n8n.io/) for help and support.
-
+如果你在升级到 n8n 2.0 的过程中遇到任何问题，请访问社区[论坛](https://community.n8n.io/)寻求帮助和支持。

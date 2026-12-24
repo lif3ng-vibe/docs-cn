@@ -1,69 +1,68 @@
 ---
-title: "Contribute to n8n"
-description: "Learn how to contribute to n8n."
+title: "为 n8n 做贡献"
+description: "了解如何为 n8n 做贡献。"
 ---
 
 
-Learn how to contribute to n8n.
+了解如何为 n8n 做贡献。
 
-You can contribute to n8n in several ways, depending on your skills and interests. Each form of contribution is valuable to n8n.
+你可以根据自己的技能与兴趣，通过多种方式为 n8n 做贡献。每一种贡献形式对 n8n 来说都很有价值。
 
-## Share some love: Review n8n <a id="share-some-love-review-us"></a>
+## 表达喜爱：评价 n8n <a id="share-some-love-review-us"></a>
 
-* Star n8n on [GitHub](https://github.com/n8n-io/n8n) and [Docker Hub](https://hub.docker.com/r/n8nio/n8n).
-* Follow n8n on [Twitter](https://twitter.com/n8n_io), [LinkedIn](https://www.linkedin.com/company/28491094), and [Facebook](https://www.facebook.com/n8nio/).
-* Upvote n8n on [AlternativeTo](https://alternativeto.net/software/n8n-io/) and [Alternative.me](https://alternative.me/n8n-io).
-* Add n8n to your stack on [Stackshare](https://stackshare.io/n8n).
-* Write a review about n8n on [G2](https://www.g2.com/products/n8n/reviews) and [Capterra](https://www.capterra.com/p/198028/n8n-io/).
+* 在 [GitHub](https://github.com/n8n-io/n8n) 和 [Docker Hub](https://hub.docker.com/r/n8nio/n8n) 上为 n8n 点星。
+* 在 [Twitter](https://twitter.com/n8n_io)、[LinkedIn](https://www.linkedin.com/company/28491094) 和 [Facebook](https://www.facebook.com/n8nio/) 上关注 n8n。
+* 在 [AlternativeTo](https://alternativeto.net/software/n8n-io/) 和 [Alternative.me](https://alternative.me/n8n-io) 上为 n8n 投赞成票。
+* 在 [Stackshare](https://stackshare.io/n8n) 上将 n8n 添加到你的技术栈。
+* 在 [G2](https://www.g2.com/products/n8n/reviews) 和 [Capterra](https://www.capterra.com/p/198028/n8n-io/) 上写一篇关于 n8n 的评价。
 
-## Help out the community <a id="help-out-the-community"></a>
+## 帮助社区 <a id="help-out-the-community"></a>
 
-You can join the [forum](https://community.n8n.io/) and help other community members with their questions.
+你可以加入[论坛（forum）](https://community.n8n.io/)，帮助其他社区成员解答问题。
 
-When sharing workflows in the community forum for debugging, use code blocks. Use triple backticks ` ``` ` to wrap the workflow JSON in a code block.
+在社区论坛分享工作流以便排查问题时，请使用代码块。用三个反引号 ` ``` ` 将工作流 JSON 包裹在代码块中。
 
-The following video demonstrates the steps of sharing workflows on the community forum:
+下面的视频演示了在社区论坛分享工作流的步骤：
 
-[▶ Embedded video / content](https://www.youtube.com/embed/dVC8yLqUvCE)
+[▶ 嵌入视频 / 内容](https://www.youtube.com/embed/dVC8yLqUvCE)
 
-## Contribute a workflow template <a id="contribute-a-workflow-template"></a>
+## 贡献工作流模板 <a id="contribute-a-workflow-template"></a>
 
-Share a workflow that solves a practical problem in the [n8n template library](https://n8n.io/workflows/). See [Create workflow templates](/contribute/create-templates/) for quality requirements, testing, and submission steps.
+在 [n8n 模板库](https://n8n.io/workflows/)分享一个能解决实际问题的工作流。质量要求、测试与提交步骤见[创建工作流模板](/contribute/create-templates/)。
 
-## Build a node <a id="build-a-node"></a>
+## 构建节点 <a id="build-a-node"></a>
 
-Create an integration for a third-party service. Check out [the node creation docs](/connect/create-nodes/overview/) for guidance on how to create and publish a community node.
+为第三方服务创建集成。如何创建并发布社区节点，请参阅[节点创建文档](/connect/create-nodes/overview/)。
 
-## Contribute to the code <a id="contribute-to-the-code"></a>
+## 参与代码贡献 <a id="contribute-to-the-code"></a>
 
-There are different ways in which you can contribute to the n8n code base:
+你可以通过多种方式为 n8n 代码库做贡献：
 
-* Fix [issues](https://github.com/n8n-io/n8n/issues) reported on GitHub. The [CONTRIBUTING guide](https://github.com/n8n-io/n8n/blob/master/CONTRIBUTING.md) will help you get your development environment ready in minutes.
-* Add functionality to an existing third-party integration.
-* Add a new feature to n8n.
+* 修复 GitHub 上报告的[问题（issue）](https://github.com/n8n-io/n8n/issues)。[CONTRIBUTING 指南](https://github.com/n8n-io/n8n/blob/master/CONTRIBUTING.md)可以帮助你在几分钟内准备好开发环境。
+* 为现有的第三方集成添加功能。
+* 为 n8n 添加新功能。
 
-## Contribute to the docs <a id="contribute-to-the-docs"></a>
+## 参与文档贡献 <a id="contribute-to-the-docs"></a>
 
-You can contribute to the n8n documentation, for example by documenting nodes or fixing issues. See the [contribution guide for n8n Docs](/contribute/contribution-guide-for-n8n-docs/) for content types and the PR process, and the [style guide for n8n Docs](/contribute/contribution-guide-for-n8n-docs/style-guide-for-n8n-docs/) for writing conventions.
+你可以为 n8n 文档做贡献，例如编写节点文档或修复问题。内容类型与 PR（pull request）流程见 [n8n Docs 贡献指南](/contribute/contribution-guide-for-n8n-docs/)，写作规范见 [n8n Docs 风格指南](/contribute/contribution-guide-for-n8n-docs/style-guide-for-n8n-docs/)。
 
-The [n8n-docs repository](https://github.com/n8n-io/n8n-docs) hosts the source, with additional [contribution guidelines](https://github.com/n8n-io/n8n-docs/blob/master/CONTRIBUTING.md) for the pull request process.
+文档源码托管在 [n8n-docs 仓库](https://github.com/n8n-io/n8n-docs)中，其中还提供了关于 PR 流程的[贡献指南](https://github.com/n8n-io/n8n-docs/blob/master/CONTRIBUTING.md)。
 
-## Contribute to community tutorials <a id="contribute-to-community-tutorials"></a>
+## 贡献社区教程 <a id="contribute-to-community-tutorials"></a>
 
-Share your own video or written guides in the [community-driven, searchable library of n8n tutorials and training materials](https://community.n8n.io/t/how-to-share-your-tutorials/48398). Tag them for easy discovery, and post in your language’s subcategory. Follow the contribution guidelines to help keep the library high-quality and accessible to everyone.
+在社区共建、可检索的 n8n 教程与培训资料库中分享你自己的视频或文字指南。为教程打上标签，方便他人检索，并用你的语言发布到对应的子版块。请遵循贡献指南，帮助保持资料库的高质量，让所有人都能轻松使用。
 
-## Refer a candidate <a id="refer-a-candidate"></a>
+## 推荐候选人 <a id="refer-a-candidate"></a>
 
-Do you know someone who would be a great fit for one of n8n's [open positions](https://n8n.io/careers)? Refer them to n8n. In return, n8n pays you €1,000 when the referral passes their probationary period.
+你身边有非常适合 n8n [在招职位](https://n8n.io/careers)的人吗？把他推荐给 n8n。作为回报，只要被推荐人通过试用期，n8n 就会向你支付 €1,000。
 
-Here's how this works:
+具体流程如下：
 
-1. **Search**: Have a look at the description and requirements of each role, and consider if someone you know would be a great fit.
-2. **Referral**: Once you've identified a potential candidate, send an email to [Jobs at n8n](mailto:jobs@n8n.io) with the subject line *Employee referral - \[job title]* and a short description of the person you're referring (and the reason why). Also, tell your referral to apply for the job through the careers page.
-3. **Evaluation**: n8n screens the application and informs you about the next steps in the hiring process.
-4. **Reward**: As soon as your referral finishes the probationary period, n8n transfers the €1,000 to your bank account.
+1. **搜索**：查看每个职位的描述与要求，想想你认识的人中是否有非常合适的人选。
+2. **推荐**：确定潜在人选后，发送邮件至 [Jobs at n8n](mailto:jobs@n8n.io)，主题为 *员工推荐 - \[职位名称]*，并附上对被推荐人的简短介绍（以及推荐理由）。同时，请让被推荐人通过招聘页面申请该职位。
+3. **评估**：n8n 会筛选申请，并告知你招聘流程的后续步骤。
+4. **奖励**：一旦被推荐人完成试用期，n8n 就会把 €1,000 转入你的银行账户。
 
-## Get help
+## 获取帮助
 
-If you run into a problem while using n8n, see [Where to get help](/contribute/where-to-get-help/) for the support options available for your plan.
-
+如果你在使用 n8n 时遇到问题，请参阅[获取帮助的途径](/contribute/where-to-get-help/)，了解你的套餐（plan）可用的支持选项。
