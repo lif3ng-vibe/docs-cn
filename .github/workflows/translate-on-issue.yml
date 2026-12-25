@@ -32,6 +32,13 @@ name: Translate docs site (issue 触发)
 # - 硬超时 timeout-minutes: 350（GitHub job 上限 360，留余量）
 # - claude 走自定义中转端点：secrets ANTHROPIC_BASE_URL / ANTHROPIC_AUTH_TOKEN
 #   （可选 ANTHROPIC_MODEL 指定中转端模型名）
+# - subagent 并发上限可调（issue #33）：取值优先级 workflow_dispatch 表单 max_subagents
+#   （单次临时调速）> repo variable CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS（持久调速，本地
+#   gh variable set 即可改，Settings → Secrets and variables → Actions → Variables 页也有
+#   UI）> 都不设 = CLI 内建默认（与既往行为一致）。CLI 在准备分发 subagent 时读
+#   CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS 作并发信号量（上限，不强制开满）。归一化步写
+#   GITHUB_ENV，同 job 全部 claude 步（翻译 + 对照登记）继承。env 随 run 启动定格：改值
+#   对在跑 run 不生效，生效点 = 下一次 run
 
 on:
   issues:
@@ -54,6 +61,10 @@ on:
           - design
           - compare
           - probe
+      max_subagents:
+        description: 'claude subagent 并发上限（正整数，仅本 run 生效；留空=repo variable CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS，也未设=CLI 内建默认）'
+        required: false
+        type: string
 
 concurrency:
   group: translate
@@ -410,6 +421,37 @@ jobs:
       - name: 安装 Claude Code CLI
         if: env.DOCS_RUN != 'false'
         run: npm install -g @anthropic-ai/claude-code
+
+      - name: 归一化 subagent 并发上限（表单 > repo variable > CLI 默认）
+        # issue #33。CLI 在准备分发 subagent 时读 CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS 作并发
+        # 信号量（上限，不强制开满）。归一化取值优先级：workflow_dispatch 表单 max_subagents
+        # （单次临时调速）> repo variable CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS（持久调速）>
+        # 都不设 = CLI 内建默认（不注入，行为与既往逐字节一致）。合法值写 GITHUB_ENV 后同 job
+        # 全部 claude 步（翻译 + 对照登记）直接继承（claude 步零 shell 改动）。不设 DOCS_RUN
+        # 门禁：probe 等不进 claude 的 run 也打日志头，零 token 即可验证注入链路。非法值不注入
+        env:
+          RAW_MAX_SUBAGENTS_INPUT: ${{ inputs.max_subagents }}
+          RAW_MAX_SUBAGENTS_VAR: ${{ vars.CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS }}
+        run: |
+          set -euo pipefail
+          if [ -z "${RAW_MAX_SUBAGENTS_INPUT}" ] && [ -z "${RAW_MAX_SUBAGENTS_VAR}" ]; then
+            echo "subagent 并发上限：未配置（表单与 repo variable 均空）→ 不注入，用 CLI 内建默认"
+            exit 0
+          fi
+          if [ -n "${RAW_MAX_SUBAGENTS_INPUT}" ]; then
+            RAW="${RAW_MAX_SUBAGENTS_INPUT//[[:space:]]/}"
+            SRC="workflow_dispatch 表单 max_subagents（单次临时）"
+          else
+            RAW="${RAW_MAX_SUBAGENTS_VAR//[[:space:]]/}"
+            SRC="repo variable CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS（持久）"
+          fi
+          if ! [[ "$RAW" =~ ^[1-9][0-9]*$ ]]; then
+            echo "::warning::subagent 并发上限值「${RAW}」非法（须为正整数）→ 忽略，用 CLI 内建默认"
+            exit 0
+          fi
+          echo "CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS=$RAW" >> "$GITHUB_ENV"
+          echo "✅ subagent 并发上限 = $RAW（来源：$SRC）——本 run 全部 claude 步生效"
+          echo "subagent 并发上限 = $RAW（来源：$SRC）" >> "$GITHUB_STEP_SUMMARY"
 
       - name: 运行翻译（阶段 A+B+C，按 publishing-docs-cn CI 模式）
         if: env.DOCS_RUN != 'false' && env.COMPARE_ONLY != 'true'
