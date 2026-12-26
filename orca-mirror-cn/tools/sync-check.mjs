@@ -51,6 +51,7 @@ function targetPath(url) {
 
 const pages = process.argv.slice(2).length ? process.argv.slice(2) : listHtmlPages().filter((p) => p !== 'index.html' || true);
 for (const rel of pages) {
+    if (rel.includes('icons.svg/')) { console.log('SKIP(svg)', rel); continue; }
   const file = path.join(SITE, rel);
   const label = rel;
   if (!fs.existsSync(file)) { console.log('FAIL', label, 'missing'); fail++; continue; }

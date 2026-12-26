@@ -1,1 +1,1 @@
-(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,78692,a=>{a.q("/_next/static/media/clay.2f7qgrnd8x8dq.webp")}]);
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,78692,a=>{a.q("/docs-cn/orca-mirror/_next/static/media/clay.2f7qgrnd8x8dq.webp")}]);

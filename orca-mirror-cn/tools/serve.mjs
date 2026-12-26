@@ -33,9 +33,16 @@ http.createServer((req, res) => {
     res.writeHead(404); return res.end('not under ' + BASE);
   }
   let fp = path.join(ROOT, urlPath.slice(BASE.length));
-  if (fp.endsWith(path.sep)) fp += 'index.html';
-  if (!path.extname(fp) && fs.existsSync(fp) && fs.statSync(fp).isDirectory()) fp = path.join(fp, 'index.html');
-  if (!fs.existsSync(fp)) { res.writeHead(404); return res.end('404 ' + urlPath); }
+  try {
+    if (fs.existsSync(fp) && fs.statSync(fp).isDirectory()) fp = path.join(fp, 'index.html');
+    else if (fp.endsWith(path.sep)) fp += 'index.html';
+    if (!fs.existsSync(fp)) {
+      // 兼容 GH Pages 的目录 301：/changelog → /changelog/
+      const alt = fp + path.sep + 'index.html';
+      if (fs.existsSync(alt) && fs.statSync(alt).isFile()) { fp = alt; }
+      else { res.writeHead(404); return res.end('404 ' + urlPath); }
+    }
+  } catch { res.writeHead(404); return res.end('404 ' + urlPath); }
   res.writeHead(200, { 'Content-Type': MIME[path.extname(fp)] || 'application/octet-stream' });
   res.end(fs.readFileSync(fp));
 }).listen(PORT, () => console.log(`preview: http://localhost:${PORT}${BASE}/`));

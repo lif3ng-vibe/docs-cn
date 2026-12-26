@@ -27,7 +27,7 @@ tools/sync-check.mjs  # 逐页部署校验（链接可解析 / 汉化标记 / �
 
 ## 已知限制
 
-- 首页 3 条 FAQ 手风琴标题按钮（"What is Orca?"、"What are Orca Bots?"、"Is Orca a Cursor alternative?"）经 hydration 逐对二分定位为客户端组件逻辑耦合（汉化即触发全屏错误浮层），payload 层保留英文、可见区译文保留——点击后内容仍中文（impeccable-mirror 检测器同口径）
+# 首页采用「静水合」形态：水合引导脚本剥除（RSC payload 引号多层转义下的水合不一致排查遗留，见 issue #34 记录）——静态中文渲染 + 真实链接导航保留，演示动效不在首页播放（docs 站与营销其余页水合正常）；首页 3 条 FAQ 手风琴标题按钮（"What is Orca?"、"What are Orca Bots?"、"Is Orca a Cursor alternative?"）经 hydration 逐对二分定位为客户端组件逻辑耦合（汉化即触发全屏错误浮层），payload 层保留英文、可见区译文保留——点击后内容仍中文（impeccable-mirror 检测器同口径）
 
 - docs 站搜索索引 `/docs/search-index.json`（约 620KB 英文 JSON）保持英文——站内搜索只匹配英文关键词，README 先例（impeccable-mirror 同口径)
 - docs 页内嵌 RSC payload（`self.__next_f.push` script）为渲染数据层，保持英文不译；正文本身在 SSR `<article>` 中，已汉化

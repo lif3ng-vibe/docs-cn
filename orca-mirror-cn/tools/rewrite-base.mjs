@@ -33,20 +33,26 @@ const LOCAL_PREFIXES = [
   '/logo.svg', '/og-image.png', '/manifest.webmanifest',
   '/robots.txt', '/sitemap.xml',
 ];
-// 站点根链接（"/"、"/#xxx"）→ 镜像根
-const ROOT_RE = /^\/(?:#.*)?$/;
+// 站点根链接（"/"、"/#xxx"）→ 镜像根；用字符串构造正则（字面量经工具写盘会反斜杠翻倍）
+const ROOT = new RegExp('^(\\\\' + '/)(?:#.*)?$');
+void ROOT;
 
 const API_RE = /\/api\/[A-Za-z0-9_@/.-]+/g;
 // 外域 release 重定向端点（302 → GitHub Releases）不入镜像，一律指官方绝对 URL
 const REDIRECT_EXTERNAL = new Set(['/download/android']);
-const BIN_RE = /^\/[^"'()\s]+\.(?:dmg|exe|msi|pkg|zip|tar\.gz|rpm|deb|appimage|snappkg|ipa)(?:\?[^"'()\s]*)?$/
-;
+const BIN_EXT_RE = /\.(?:dmg|exe|msi|pkg|zip|tar\.gz|rpm|deb|appimage|snappkg|ipa)(?:\?.*)?$/i;
+function isBinUrl(clean) { return BIN_EXT_RE.test(clean.split('#')[0]); }
+
+function isRootUrl(url) {
+  // "/"、"/#xxx" → 真；零依赖正则
+  return url === '/' || (url.startsWith('/#') && !url.slice(2).includes('/'));
+}
 
 function prefixLocal(url) {
   const clean = url.split('#')[0].split('?')[0];
   if (clean === BASE || clean.startsWith(BASE + '/')) return null; // 已改写
   if (clean === '') return null;
-  if (ROOT_RE.test(url)) return BASE + url.replace(/#/, '/#');
+  if (isRootUrl(url)) return BASE + (url === '/' ? '/' : url.replace('/#', '/#'));
   const isLocal = LOCAL_PREFIXES.some((p) => clean === p || clean.startsWith(p));
   if (!isLocal) return null;
   if (clean.startsWith('/api/')) return null;
@@ -74,6 +80,8 @@ function rewriteOptUrls(text, counts) {
 
 function rewrite(text, fileLabel, counts, ext) {
   let out = text;
+  // Cloudflare email-decode 外部脚本：静态托管无 /cdn-cgi/scripts，标签剥除（impeccable 先例）
+  out = out.replace(/<script[^>]*src="[^"]*\/cdn-cgi\/scripts\/[^"]*email-decode[^"]*"[^>]*>\s*<\/script>/gi, () => { countOf(counts, 'cdn', 1); return ''; });
 
   // Cloudflare RUM beacon（cloudflareinsights.com）：出站回源 /cdn-cgi/rum 在静态
   // 托管 501 → Next 全局错误浮层，标签整体剥除（impeccable cdn-cgi 剥除先例）
@@ -88,7 +96,7 @@ function rewrite(text, fileLabel, counts, ext) {
   out = out.replace(/"(\/[^"*\n]+)"/g, (m, url) => {
     if (url.startsWith('//')) return m;
     const pathOnly = url.split('#')[0].split('?')[0];
-    if (BIN_RE.test(pathOnly) || REDIRECT_EXTERNAL.has(pathOnly)) { countOf(counts, 'bin', 1); return `"${OFFICIAL}${url}"`; }
+    if (isBinUrl(pathOnly) || REDIRECT_EXTERNAL.has(pathOnly)) { countOf(counts, 'bin', 1); return `"${OFFICIAL}${url}"`; }
     if (pathOnly.startsWith('/api/')) { countOf(counts, 'api', 1); return `"${OFFICIAL}${url}"`; }
     const p = prefixLocal(url);
     if (p && p !== url) { countOf(counts, 'base', 1); return `"${p}"`; }
@@ -98,7 +106,7 @@ function rewrite(text, fileLabel, counts, ext) {
   out = out.replace(/'(\/[^'\n]+)'/g, (m, url) => {
     if (url.startsWith('//')) return m;
     const pathOnly = url.split('#')[0].split('?')[0];
-    if (BIN_RE.test(pathOnly) || REDIRECT_EXTERNAL.has(pathOnly)) { countOf(counts, 'bin', 1); return `'${OFFICIAL}${url}'`; }
+    if (isBinUrl(pathOnly) || REDIRECT_EXTERNAL.has(pathOnly)) { countOf(counts, 'bin', 1); return `'${OFFICIAL}${url}'`; }
     if (pathOnly.startsWith('/api/')) { countOf(counts, 'api', 1); return `'${OFFICIAL}${url}'`; }
     const p = prefixLocal(url);
     if (p && p !== url) { countOf(counts, 'base', 1); return `'${p}'`; }
@@ -107,7 +115,7 @@ function rewrite(text, fileLabel, counts, ext) {
   // css url(...)
   out = out.replace(/url\(\s*(['"]?)(\/[^)'"]+)\1\s*\)/g, (m, _q, url) => {
     const clean = url.split('#')[0].split('?')[0];
-    if (BIN_RE.test(clean) || REDIRECT_EXTERNAL.has(clean)) { countOf(counts, 'bin', 1); return `url(${OFFICIAL}${url})`; }
+    if (isBinUrl(clean) || REDIRECT_EXTERNAL.has(clean)) { countOf(counts, 'bin', 1); return `url(${OFFICIAL}${url})`; }
     if (clean.startsWith('/api/')) { countOf(counts, 'api', 1); return `url(${OFFICIAL}${url})`; }
     const p = prefixLocal(url);
     if (p && p !== url) { countOf(counts, 'base', 1); return `url(${p})`; }
@@ -119,7 +127,7 @@ function rewrite(text, fileLabel, counts, ext) {
     const nv = val.split(',').map((part) => {
       const t = part.trim().split(/\s+/);
       if (!t[0].startsWith('/') || t[0].startsWith('/_next/image')) return part;
-      if (BIN_RE.test(t[0].split('?')[0])) { changed = true; return OFFICIAL + t[0] + ' ' + t.slice(1).join(' '); }
+      if (isBinUrl(t[0].split('?')[0])) { changed = true; return OFFICIAL + t[0] + ' ' + t.slice(1).join(' '); }
       const p = prefixLocal(t[0]);
       if (p && p !== t[0]) { changed = true; return [p, ...t.slice(1)].join(' '); }
       return part;
@@ -141,10 +149,11 @@ function walk(dir) {
     const p = path.join(dir, f);
     if (fs.statSync(p).isDirectory()) { walk(p); continue; }
     const ext = path.extname(p).toLowerCase().slice(1);
-    if (!['.html', '.css', '.js', '.json', '.xml', '.txt', '.webmanifest', '.svg'].includes(ext)) continue;
+    if (!['html', 'css', 'js', 'json', 'xml', 'txt', 'webmanifest', 'svg'].includes(ext)) continue;
     const t = fs.readFileSync(p, 'utf8');
     const counts = {};
     const out = rewrite(t, p, counts, ext);
+    if (process.env.DBG) console.log('DBG', path.relative(OUT,p), JSON.stringify(counts));
     const summary = Object.entries(counts).map(([k, v]) => `${k}=${v}`).join(' ');
     if (out !== t) { fs.writeFileSync(p, out); }
     files++;
