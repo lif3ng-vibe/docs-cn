@@ -7,7 +7,8 @@
 | 项目 | 目录 | 原站 | 上游仓库 | 快照日期 |
 |---|---|---|---|---|
 | codegraph | `codegraph-docs-cn/` | https://colbymchenry.github.io/codegraph/ | https://github.com/colbymchenry/codegraph | 2026-08-18 |
-| Orca | `orca-docs-cn/` | https://www.onorca.dev/docs | https://github.com/stablyai/orca | 2026-08-19 |
+| Orca | `orca-docs-cn/` | https://orca.dev/docs | https://github.com/stablyai/orca | 2026-12-13 |
+| Orca（线上镜像） | `orca-mirror-cn/` | https://orca.dev/ | https://github.com/stablyai/orca（线上构建产物 2026-12-26 快照，营网站源未开源） | 2026-12-26 |
 | Matt Pocock Skills | `mattpocock-skills-docs-cn/` | https://www.aihero.dev/skills | https://github.com/mattpocock/skills | 2026-08-20 |
 | Agency Agents | `agency-agents-docs-cn/` | 无（仓库即源） | https://github.com/msitarzewski/agency-agents（快照 `f99f6aa`） | 2026-10-08 |
 | Agency Agents (EN) | `agency-agents-docs-en/` | 无（仓库即源，对照 origin 侧） | https://github.com/msitarzewski/agency-agents（快照 `f99f6aa`） | 2026-10-08 |
@@ -87,7 +88,7 @@ node scripts/build.cjs all            # 全部子站 + 入口页
 ```
 
 - 本地产物为**根相对路径**（不带 `/docs-cn/` 前缀），直接预览即可；部署前缀、正文 sed 与 `_site` 组装由 CI（deploy-pages.yml）负责。
-- `tester-army-e2e` 需要 CI 凭据（MINT_CONFIG），本地不可构建；`impeccable-mirror` 无构建系统，`site/` 即产物。
+- `tester-army-e2e` 需要 CI 凭据（MINT_CONFIG），本地不可构建；`impeccable-mirror`、`orca-mirror` 无构建系统，`site/` 即产物（orca-mirror 的 rewrite-base/serve/residue-check/hydration-check 在其 tools/）。
 - 入口页的视觉与交互改 `scripts/index/` 模板三件套（template.html / styles.css / app.js），改完跑 `node scripts/gen-index.cjs`（或 `build.cjs index`）重新生成单文件产物。
 
 ## 翻译说明
@@ -128,6 +129,7 @@ docs-cn/
 ├── .github/workflows/     # Pages 部署 CI
 ├── codegraph-docs-cn/     # codegraph 中文文档（Starlight）
 ├── orca-docs-cn/          # Orca 中文文档（Starlight）
+├── orca-mirror-cn/                     # Orca 官网线上镜像中文版（Next.js 产物原位翻译，docs 75 页 + 营销/changelog/插件）
 ├── mattpocock-skills-docs-cn/          # Matt Pocock Skills 中文文档（Starlight）
 ├── agency-agents-docs-cn/              # Agency Agents 中文版（Starlight，18 部门 326 篇 + NEXUS 战略手册）
 ├── agency-agents-docs-en/              # Agency Agents 英文镜像（Starlight，与中文站 1:1 配对）
@@ -225,6 +227,7 @@ npm run build        # dist/ 可直接用 npm run preview 预览
 - 入口：https://lif3ng-vibe.github.io/docs-cn/
 - codegraph：https://lif3ng-vibe.github.io/docs-cn/codegraph/
 - Orca：https://lif3ng-vibe.github.io/docs-cn/orca/
+- Orca（线上镜像）：https://lif3ng-vibe.github.io/docs-cn/orca-mirror/
 - Matt Pocock Skills：https://lif3ng-vibe.github.io/docs-cn/mattpocock-skills/
 - AI 编码词典：https://lif3ng-vibe.github.io/docs-cn/ai-coding-dictionary/
 - ai-memory：https://lif3ng-vibe.github.io/docs-cn/ai-memory/

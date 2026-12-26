@@ -26,7 +26,7 @@
       "ai-agent",
       "multi-agent"
     ],
-    "orig": "https://www.onorca.dev/docs",
+    "orig": "https://orca.dev/docs",
     "repo": "https://github.com/stablyai/orca",
     "meta": {
       "stack": "Starlight",
@@ -35,6 +35,25 @@
       "updatedAt": "2026-12-13",
       "upstreamSha": "8f08ab945d29b53a81daa00ac4e9144989e88853"
     }
+  },
+  {
+    "name": "Orca（线上镜像）",
+    "slug": "orca-mirror",
+    "desc": "orca.dev 官网全站镜像汉化（非官方翻译）——营销页/docs 文档站/changelog/插件目录逐页翻译，Next.js 渲染产物原位汉化，交互与水合零损伤。",
+    "tags": [
+      "ai-agent",
+      "multi-agent"
+    ],
+    "orig": "https://orca.dev/",
+    "repo": "https://github.com/stablyai/orca",
+    "meta": {
+      "pages": "206 页（docs 75 + 营销/法务/下载/插件约 53 + changelog 25 + 平台页 6 等）",
+      "stack": "构建产物镜像（Next.js SSR + RSC payload 原位翻译）",
+      "snap": "2026-12-26",
+      "translatedAt": "2026-12-26",
+      "updatedAt": "2026-12-26"
+    },
+    "check": "html"
   },
   {
     "name": "Matt Pocock Skills",

@@ -200,6 +200,15 @@ jobs:
           mkdir -p _site
           cp -r context-mode-docs-cn/site _site/context-mode
 
+      # orca-mirror 是 orca.dev（Orca 桌面应用官网，Next.js SSR + RSC payload 站；
+      # 上游开源仓库为 app monorepo，营销官网站源未开源）。线上构建产物镜像汉化：
+      # 产物入库（site/ 资源与内链已改带 /docs-cn/orca-mirror 前缀，二进制下载与
+      # /_next/image 外域引用指官方），CI 纯拷贝零构建（同 herdr/diagram-design 先例）。
+      - name: Deploy orca-mirror-cn from repo
+        run: |
+          mkdir -p _site
+          cp -r orca-mirror-cn/site _site/orca-mirror
+
       # ag-ui 是 Mintlify 站（docs.ag-ui.com，源 ag-ui-protocol/ag-ui 仓库 docs/ 目录整拷）。
       # 匿名 npx mintlify export 出静态站（同 claude-mem/pi 先例，mintlify@4.2.992 同版），
       # prefix-dist.mjs 加 /docs-cn/ag-ui 前缀（含水合 assetPrefix 修补 + 删 air-gap 启动器）。
