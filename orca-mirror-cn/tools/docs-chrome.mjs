@@ -21,6 +21,7 @@ const HERE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DOCS_DIR = path.join(HERE, 'site', 'docs');
 const DRY = process.argv.includes('--verify');
 const CHUNKS = process.argv.includes('--chunks');
+const MARKETING = process.argv.includes('--marketing');
 
 // chunk 修补：--chunks 时额外扫两棵 Next 树的 .js，把对子以「引号精确值」
 // 形态替换（"EN" / 'EN' / 反引号 `EN`），杜绝撞上 DocsIcon 之类的标识符
@@ -144,7 +145,13 @@ const files = [];
     if (fs.statSync(p).isDirectory()) walk(p);
     else if (CHUNKS ? p.endsWith('.js') : p.endsWith('.html')) files.push(p);
   }
-})(CHUNKS ? path.join(HERE, 'site') : DOCS_DIR);
+})(CHUNKS ? path.join(HERE, 'site') : MARKETING ? path.join(HERE, 'site') : DOCS_DIR);
+if (MARKETING) {
+  // 排除 docs/ 与脚本树：只留营销/插件/changelog 页
+  const kept = files.filter((p) => !p.includes(`${path.sep}docs${path.sep}`) && !p.includes('_next') && !p.includes('docs-static'));
+  files.length = 0;
+  files.push(...kept);
+}
 
 for (const file of files) {
   const rel = path.relative(HERE, file);

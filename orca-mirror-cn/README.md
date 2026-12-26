@@ -27,6 +27,8 @@ tools/sync-check.mjs  # 逐页部署校验（链接可解析 / 汉化标记 / �
 
 ## 已知限制
 
+- 首页 3 条 FAQ 手风琴标题按钮（"What is Orca?"、"What are Orca Bots?"、"Is Orca a Cursor alternative?"）经 hydration 逐对二分定位为客户端组件逻辑耦合（汉化即触发全屏错误浮层），payload 层保留英文、可见区译文保留——点击后内容仍中文（impeccable-mirror 检测器同口径）
+
 - docs 站搜索索引 `/docs/search-index.json`（约 620KB 英文 JSON）保持英文——站内搜索只匹配英文关键词，README 先例（impeccable-mirror 同口径)
 - docs 页内嵌 RSC payload（`self.__next_f.push` script）为渲染数据层，保持英文不译；正文本身在 SSR `<article>` 中，已汉化
 - 插件封面图经 `/_next/image` 优化器引用外域 `raw.githubusercontent.com`（stablyai/orca-plugins 仓库），改写为直指源文件绝对 URL——在线可用；离线环境该图不加载
