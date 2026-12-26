@@ -43,9 +43,10 @@ function textNodes(html) {
 
 function headVersion(gitPath) {
   try {
-    return execFileSync('git', ['-C', PROJECT, 'show', `HEAD:${gitPath}`], { maxBuffer: 1 << 28 }).toString();
+    const ref = process.env.PAYLOAD_BASE_REF || 'HEAD';
+    return execFileSync('git', ['-C', PROJECT, 'show', `${ref}:${gitPath}`], { maxBuffer: 1 << 28 }).toString();
   } catch {
-    return null; // 新文件，无 HEAD 版
+    return null; // 新文件，无基线版
   }
 }
 
@@ -109,8 +110,9 @@ for (const rel of process.argv.slice(2)) {
       const long = en0.length >= 24;
       for (let v = 0; v < variants.length; v++) {
         const cn = cnVariants[Math.min(v, cnVariants.length - 1)];
-        // 引号整值 + 首尾空白容差（payload 元素串可能带前导/尾随空格）
-        const re = new RegExp(`((?:\\\\)+)"\\s*${escRe(variants[v])}\\s*((?:\\\\)*)"`, 'g');
+        // 引号整值 + 首尾空白容差（payload 元素串可能带前导/尾随空格）；
+        // 前导转义 0+（零转义 = 脚本内嵌 JSON/flight 文本行形态）
+        const re = new RegExp(`((?:\\\\)*)"\\s*${escRe(variants[v])}\\s*((?:\\\\)*)"`, 'g');
         const hits = (s.match(re) || []).length;
         if (hits) s = s.replace(re, (_w, g1, g2) => `${g1}"${cn}${g2}"`);
         let m = hits;
