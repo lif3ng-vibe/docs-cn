@@ -16,7 +16,9 @@ const TREES = [
   { dir: path.join(ROOT, 'docs-static', '_next'), base: '/docs-static/_next' },
 ];
 
-const RE = /static\/(?:chunks|media)\/[A-Za-z0-9._-]+\.(?:css|js|woff2?)/g;
+const RE = /static\/(?:chunks|media)\/[A-Za-z0-9._%-]+\.(?:css|js|woff2?)/g;
+// CSS chunk 内的相对资源引用：url(../media/...woff2)、url(../chunks/...)
+const RE_CSS_REL = /\.\.\/((?:media|chunks|js)\/[A-Za-z0-9._%-]+\.(?:css|js|woff2?))/g;
 
 async function fetchIt(p) {
   const res = await fetch(ORIGIN + p, { headers: { 'User-Agent': 'Mozilla/5.0 Chrome/131' }, redirect: 'manual' });
@@ -40,6 +42,7 @@ for (const tree of TREES) {
         if (fs.statSync(p).isDirectory()) walk(p);
         else if (/\.(js|css|json|html)$/i.test(f)) {
           for (const m of fs.readFileSync(p, 'utf8').matchAll(RE)) refs.add(m[0]);
+          for (const m of fs.readFileSync(p, 'utf8').matchAll(RE_CSS_REL)) refs.add('static/' + m[1]);
         }
       }
     })(tree.dir);

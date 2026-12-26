@@ -75,6 +75,13 @@ function rewriteOptUrls(text, counts) {
 function rewrite(text, fileLabel, counts, ext) {
   let out = text;
 
+  // Cloudflare RUM beacon（cloudflareinsights.com）：出站回源 /cdn-cgi/rum 在静态
+  // 托管 501 → Next 全局错误浮层，标签整体剥除（impeccable cdn-cgi 剥除先例）
+  out = out.replace(/<script[^>]*cloudflareinsights[^>]*>\s*<\/script>/gi, (m) => {
+    countOf(counts, 'cfbeacon', 1);
+    return '';
+  });
+
   out = rewriteOptUrls(out, counts);
 
   // 双引号根相对 URL（html 属性、js 字符串、json）
