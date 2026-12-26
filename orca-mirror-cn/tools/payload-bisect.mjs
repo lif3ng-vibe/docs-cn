@@ -121,7 +121,7 @@ async function main() {
     if (batch <= 1) batch = BASE_BATCH;
   }
   fs.writeFileSync(file, current);
-  fs.writeFileSync(path.join('/tmp', 'poison-pairs.json'), JSON.stringify(poison));
+  fs.writeFileSync(process.env.POISON_OUT || '/tmp/poison-pairs.json', JSON.stringify(poison));
   const last = await probe();
   console.log(`done: kept=${kept.length} poison=${poison.length} final toast=${last.toast} cjk=${last.cjk}`);
   chrome.kill('SIGKILL');
