@@ -11,8 +11,8 @@
 | 批 | 内容 | 页数 | 状态 | commit |
 |---|---|---|---|---|
 | B1 | 新增智能体：electrical-engineer、fea-abaqus-engineer | 2 | ✅ | 见 git log B1 |
-| B2 | 集成+根级页：mcode、trae（新增，子代理进行中）；integrations/index、aider、hermes、qwen、vibe、contributing（已就地改完）；catalog（子代理待发）；SPONSORS→sponsors（已译，含映射+侧边栏）；快照已更新到 fd23acf | 10 | ⬜ | - |
-| B3 | engineering modified 14 篇 | 14 | ⬜ | - |
+| B2 | 集成+根级页：mcode、trae、sponsors 新增；integrations/index、aider、hermes、qwen、vibe、contributing、catalog 就地增量；astro.config 侧边栏+sponsors；落地页计数 326→331 | 10 | ✅ | 见 git log B2 |
+| B3 | engineering modified 14 篇（frontend/pdf/data/database 已完成；两组小 hunk 进行中） | 14 | ⬜ | - |
 | B4 | marketing 3 + paid-media 1 + product 1 + project-management 2 | 7 | ⬜ | - |
 | B5 | security 6 + testing 4 | 10 | ⬜ | - |
 | B6 | support 5 + specialized 6 | 11 | ⬜ | - |

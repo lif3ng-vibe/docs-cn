@@ -20,6 +20,9 @@ title: '🔌 集成'
 - **[Mistral Vibe](/integrations/vibe/)**——`.toml` 智能体 + 提示词文件生成在 `vibe/`
 - **Osaurus**——`SKILL.md` 技能生成在 `osaurus/`
 - **[Hermes](/integrations/hermes/)**——lazy-router 插件生成在 `hermes/`
+- **[DeepSeek Harness](#deepseek-harness)**——`SKILL.md` 技能在 `dsh/`，安装到 `~/.dsh/skills/`
+- **[Trae](#trae)**——`SKILL.md` 技能在 `trae/`，安装到 `~/.trae/skills/`
+- **[MiniMax Code](#minimax-code)**——`SKILL.md` 技能在 `mcode/`，安装到 `~/.minimax/skills/`
 
 ## 快速安装
 
@@ -261,3 +264,51 @@ cd /your/project && /path/to/agency-agents/scripts/install.sh --tool qwen
 ```
 
 详见 [codex/README.md](/integrations/codex/)。
+
+---
+
+## DeepSeek Harness
+
+每个智能体变成一个 DeepSeek Harness（DSH）技能——一个以
+`agency-` 为前缀的 `SKILL.md`，安装到 `~/.dsh/skills/`（可用
+`DSH_HOME` 覆盖）。想要项目级技能，在你的项目根目录用
+`DSH_SKILLS_DIR=.dsh/skills` 运行安装器。
+
+```bash
+./scripts/convert.sh --tool dsh
+./scripts/install.sh --tool dsh
+```
+
+详见 [dsh/README.md](/integrations/dsh/)。
+
+---
+
+## Trae
+
+每个智能体变成一个 Trae 技能 `agency-<slug>/SKILL.md`，
+安装到 `~/.trae/skills/`（当只存在 `~/.trae-cn` 时则安装到
+`~/.trae-cn/skills/`）。想要项目级技能，在你的项目根目录
+用完整路径运行安装器，并设置 `TRAE_SKILLS_DIR=.trae/skills`。
+
+```bash
+./scripts/convert.sh --tool trae
+./scripts/install.sh --tool trae
+```
+
+详见 [trae/README.md](/integrations/trae/)。
+
+---
+
+## MiniMax Code
+
+每个智能体变成一个 MiniMax Code 技能 `agency-<slug>/SKILL.md`，
+安装到 `${MINIMAX_DATA_DIR:-~/.minimax}/skills/`。想要项目级
+技能，在你的项目根目录用完整路径运行安装器，并加
+`--path .minimax/skills`。
+
+```bash
+./scripts/convert.sh --tool mcode
+./scripts/install.sh --tool mcode
+```
+
+详见 [mcode/README.md](/integrations/mcode/)。
