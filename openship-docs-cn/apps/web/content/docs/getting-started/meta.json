@@ -4,6 +4,9 @@
     "quickstart",
     "installation",
     "first-deployment",
-    "core-concepts"
-  ]
+    "core-concepts",
+    "manual-installation"
+  ],
+  "defaultOpen": true,
+  "collapsible": false
 }

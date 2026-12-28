@@ -3,8 +3,7 @@
 - 基线：069bbcfa（2026-09-30 首轮快照，sites.json meta.upstreamSha）→ 7bfece6d（sync-changes.json，2026-12-28 生成）
 - 页级口径：md/mdx；新增 docs 90 页 + 新增 resources base 36 篇 + 修改 docs 121 页 + 修改 resources 3 篇；删除 0 页（上游唯一 removed md 为 repo 级 docs/cloud-product-analytics.md，不在镜像范围）
 - 非 md 变更：仅参考不译——含上游营销站整体重构为 [locale] 路由（~90 个旧 (site) tsx 被删，非 md 页面，镜像保持基线形态不跟随）与 repo 级 md（README/CHANGELOG/docs/*.md 等，不在镜像）
-- RESUME=0 全新开工；RUN_STARTED=2026-12-28T18:01:02Z；DEPLOY_MODE=auto
-- 本 run 只做了勘察与批方案（OVER_THRESHOLD=1 协议）：方案已回帖 issue #38，等用户 /reply 确认后按批执行
+- RESUME=1 续跑（上一 run 勘察+批方案，用户已 /reply 确认 8 批方案）；RUN_STARTED=2026-12-28T18:13:44Z；DEPLOY_MODE=auto
 - 上游核对方法：`git fetch --filter=blob:none origin <sha>` 部分克隆 + 双 worktree（/tmp/openship-up@7bfece6d 与 /tmp/openship-base@069bbcfa）做内容 diff；续跑 run 重新克隆即可
 
 ## 勘察结论（执行 run 直接采用）
@@ -21,7 +20,7 @@
 
 | 批 | 内容 | 页数 | 规模 | 状态 | commit |
 |---|---|---|---|---|---|
-| B1 | 基建：17 新图 + docs 组件移植注册（含缺的截图资源）+ meta.json 68 个移植汉化 + 构建验证 | - | 解锁后续 | ⬜ | - |
+| B1 | 基建：17 新图 + docs 组件移植注册（含缺的截图资源）+ meta.json 68 个移植汉化 + 构建验证 | - | 解锁后续 | ✅ | 见下方 commit |
 | B2 | 主文档新增：api 6 + getting-started 1 + dashboard 6 + cloud 11 | 24 | ~25.8k 词 | ⬜ | - |
 | B3 | guides 新增 | 16 | ~21.6k 词 | ⬜ | - |
 | B4 | CLI reference 新增：cli/reference 48 + cli/cloud + cli/operations | 50 | ~26.2k 词 | ⬜ | - |

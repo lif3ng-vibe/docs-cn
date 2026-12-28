@@ -1,5 +1,6 @@
 {
   "title": "架构",
+  "icon": "network",
   "pages": [
     "overview",
     "runtime-model",

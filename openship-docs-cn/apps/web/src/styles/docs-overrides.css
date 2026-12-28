@@ -11,3 +11,43 @@
 #nd-sidebar [role="button"] {
   cursor: pointer;
 }
+
+/* DocsScreenshot（上游增量移植）：亮暗两图按主题切换展示 */
+.docs-screenshot {
+  margin: 28px 0;
+}
+.docs-screenshot a {
+  display: block;
+  overflow: hidden;
+  border-radius: 24px;
+  cursor: zoom-in;
+}
+.docs-screenshot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border: 0;
+}
+.docs-screenshot .docs-screenshot-dark,
+.dark .docs-screenshot .docs-screenshot-light {
+  display: none;
+}
+.dark .docs-screenshot .docs-screenshot-dark {
+  display: block;
+}
+.docs-screenshot figcaption {
+  margin-top: 12px;
+  color: var(--color-fd-muted-foreground);
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+}
+@media print {
+  .dark .docs-screenshot .docs-screenshot-light {
+    display: block;
+  }
+  .dark .docs-screenshot .docs-screenshot-dark {
+    display: none;
+  }
+}

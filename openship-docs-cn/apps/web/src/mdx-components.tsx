@@ -2,6 +2,7 @@ import defaultMdxComponents from "fumadocs-ui/mdx";
 import { Tab, Tabs } from "fumadocs-ui/components/tabs";
 import type { MDXComponents } from "mdx/types";
 import { InstallTabs } from "@/components/install-tabs";
+import { DocsScreenshot } from "@/components/docs/screenshot";
 
 // Native Fumadocs MDX components (Cards, Callouts, code blocks with copy, etc.),
 // plus our own components usable in .mdx without an explicit import. Tabs/Tab are
@@ -13,6 +14,7 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     Tab,
     Tabs,
     InstallTabs,
+    DocsScreenshot,
     ...components,
   };
 }

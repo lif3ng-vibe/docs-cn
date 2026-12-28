@@ -1,0 +1,10 @@
+{
+  "title": "聊天应用",
+  "pages": [
+    "index",
+    "slack",
+    "discord",
+    "telegram",
+    "teams"
+  ]
+}

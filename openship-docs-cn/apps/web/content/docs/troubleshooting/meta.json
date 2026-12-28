@@ -1,5 +1,6 @@
 {
   "title": "故障排查",
+  "icon": "help-circle",
   "pages": [
     "index",
     "deployments",
