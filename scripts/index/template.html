@@ -15,6 +15,7 @@
 					if (p.skin) r.dataset.skin = p.skin;
 					if (p.cardStyle) r.dataset.cardStyle = p.cardStyle;
 					if (p.tagLang) r.dataset.tagLang = p.tagLang;
+					if (p.sort) r.dataset.sort = p.sort; // 排序徽标防闪烁；脏值无 CSS 匹配，主脚本会回落
 					['desc', 'tags', 'meta', 'btns'].forEach(function (k) {
 						if (k in p) {
 							r.dataset['show' + k.charAt(0).toUpperCase() + k.slice(1)] = p[k] ? '1' : '0';
@@ -106,6 +107,10 @@
 			<fieldset>
 				<legend>关键词搜索</legend>
 				<div class="seg">{{SEARCH_MODE_RADIOS}}</div>
+			</fieldset>
+			<fieldset>
+				<legend>排序</legend>
+				<div class="seg">{{SORT_RADIOS}}</div>
 			</fieldset>
 			<fieldset>
 				<legend>卡片显示</legend>
