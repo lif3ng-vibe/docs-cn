@@ -91,6 +91,9 @@ ORDER BY month DESC;
 ```
 
 ### 客户分层分析
+
+输入行可能对应单条订单明细（order line）：计算购买频次时，应按客户对收入求和，并对订单 ID 去重计数。
+
 ```python
 import pandas as pd
 import numpy as np
@@ -107,7 +110,7 @@ def customer_segmentation_analysis(df):
     current_date = df['date'].max()
     rfm = df.groupby('customer_id').agg({
         'date': lambda x: (current_date - x.max()).days,  # Recency
-        'order_id': 'count',                               # Frequency
+        'order_id': 'nunique',                             # Frequency: distinct orders
         'revenue': 'sum'                                   # Monetary
     }).rename(columns={
         'date': 'recency',
@@ -138,10 +141,10 @@ def customer_segmentation_analysis(df):
             return 'Potential Loyalists'
         elif row['rfm_score'] in ['512', '511', '422', '421', '412', '411', '311']:
             return 'New Customers'
-        elif row['rfm_score'] in ['155', '154', '144', '214', '215', '115', '114']:
-            return 'At Risk'
-        elif row['rfm_score'] in ['155', '154', '144', '214', '215', '115', '114']:
+        elif row['r_score'] <= 2 and row['f_score'] == 5:
             return 'Cannot Lose Them'
+        elif row['r_score'] <= 2 and row['f_score'] in (3, 4):
+            return 'At Risk'
         else:
             return 'Others'
     
@@ -164,6 +167,8 @@ def generate_customer_insights(rfm_df):
     }
     return insights
 ```
+
+本示例的流失规则把最近消费得分为 1–2、频次为 5 的顶级频次流失客户，与频次为 3–4 的其他流失高频客户区分开，且不受 monetary 档位影响。原先两段完全相同的分支列表会让 `Cannot Lose Them` 分支永远无法命中。这些是示例中的显式阈值，并非普适的营销活动判定标准；请结合客户生命周期加以校验。
 
 ### 营销效果仪表盘
 ```javascript
