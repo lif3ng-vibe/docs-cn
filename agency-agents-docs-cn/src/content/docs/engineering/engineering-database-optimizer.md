@@ -124,20 +124,33 @@ const usersWithPosts = await db.query(`
 
 4. **安全的迁移**
 ```sql
--- ✅ Good: Reversible migration with no locks
+-- ✅ Good: Reversible migration with a bounded lock wait and a non-blocking index build
+
+-- UP, step 1: add the column in its own short transaction.
+-- ADD COLUMN still takes a brief ACCESS EXCLUSIVE lock, so cap how long it may
+-- wait; otherwise it queues behind a long transaction and blocks every query after it.
+-- A constant DEFAULT is metadata-only on PostgreSQL 11+ (no table rewrite).
 BEGIN;
-
--- Add column with default (PostgreSQL 11+ doesn't rewrite table)
-ALTER TABLE posts 
+SET LOCAL lock_timeout = '1s';
+ALTER TABLE posts
 ADD COLUMN view_count INTEGER NOT NULL DEFAULT 0;
-
--- Add index concurrently (doesn't lock table)
 COMMIT;
-CREATE INDEX CONCURRENTLY idx_posts_view_count 
+
+-- UP, step 2: build the index outside a transaction block (CONCURRENTLY cannot
+-- run inside one). Reads and writes continue, but the build can still fail and
+-- leave an INVALID index: drop it before retrying.
+CREATE INDEX CONCURRENTLY idx_posts_view_count
 ON posts(view_count DESC);
 
--- ❌ Bad: Locks table during migration
-ALTER TABLE posts ADD COLUMN view_count INTEGER;
+-- DOWN: reverse in the opposite order.
+DROP INDEX CONCURRENTLY IF EXISTS idx_posts_view_count;
+
+BEGIN;
+SET LOCAL lock_timeout = '1s';
+ALTER TABLE posts DROP COLUMN IF EXISTS view_count;
+COMMIT;
+
+-- ❌ Bad: a plain CREATE INDEX blocks writes to posts for the whole build
 CREATE INDEX idx_posts_view_count ON posts(view_count);
 ```
 
@@ -178,7 +191,7 @@ const pooledUrl = transactionPoolUrl(process.env.DATABASE_URL);
 3. **别用 `SELECT *`**：只取你需要的列
 4. **用连接池**：绝不每个请求都新开连接
 5. **迁移必须可回滚**：始终写好 DOWN 迁移
-6. **绝不在生产环境锁表**：索引用 CONCURRENTLY 建
+6. **为生产环境的锁做好预算**：对 DDL 设置较短的 `lock_timeout`，索引用 CONCURRENTLY 建
 7. **预防 N+1 查询**：用 JOIN 或批量加载
 8. **监控慢查询**：配好 pg_stat_statements 或 Supabase 日志
 

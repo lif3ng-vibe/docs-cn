@@ -573,12 +573,13 @@ export const CVPageViewportScaler: React.FC<ScalerProps> = ({
 
 ### 5. 可访问标记 PDF 与 PDF/A-2b 后处理流水线（`pikepdf` Python）
 
-用 `pikepdf` 做非破坏性元数据后处理，附加 PDF/A-2b 与 PDF/UA-1 XMP 元数据包、强制 sRGB Output Intent，并做线性化以支持 Web 即时流式读取：
+需要 `pikepdf[pdfa] >= 10.14`。更新描述性元数据、安装真正的 sRGB 输出意图（output intent），并且只有当 PDF/A-2b 保存校验器接受写入的文档后才返回字节。仅凭元数据声明并不能确立合规；此辅助函数不会建立或声明 PDF/UA-1 合规。
 
 ```python
 # pdf_post_processor.py
 import io
 import pikepdf
+from pikepdf import pdfa
 
 def post_process_pdf_a2b(
     pdf_bytes: bytes,
@@ -586,38 +587,22 @@ def post_process_pdf_a2b(
     author: str = "System",
     subject: str = "Standard Report"
 ) -> bytes:
-    """Post-process a Chromium tagged PDF into compliant PDF/A-2b and PDF/UA-1."""
-    pdf = pikepdf.open(io.BytesIO(pdf_bytes))
+    """Return a validated PDF/A-2b candidate, or raise pdfa.PdfaError."""
+    with pikepdf.open(io.BytesIO(pdf_bytes)) as pdf:
+        with pdf.open_metadata() as meta:
+            meta["dc:title"] = title
+            meta["dc:creator"] = [author]
+            meta["dc:description"] = subject
 
-    # 1. Update Document Info Dictionary
-    with pdf.open_metadata() as meta:
-        meta["dc:title"] = title
-        meta["dc:creator"] = [author]
-        meta["dc:description"] = subject
-        meta["pdfaid:part"] = "2"
-        meta["pdfaid:conformance"] = "B"
-        meta["pdfuaid:part"] = "1"
-
-    # 2. Attach sRGB Output Intent if not present
-    if "/OutputIntents" not in pdf.Root:
-        icc_profile_data = b"..." # Embed standard sRGB2014 ICC profile stream
-        icc_stream = pdf.make_stream(icc_profile_data)
-        icc_stream["/N"] = 3
-
-        output_intent = pdf.make_indirect({
-            "/Type": pikepdf.Name("/OutputIntent"),
-            "/S": pikepdf.Name("/GTS_PDFA1"),
-            "/OutputConditionIdentifier": pikepdf.String("sRGB IEC61966-2.1"),
-            "/Info": pikepdf.String("sRGB IEC61966-2.1"),
-            "/DestOutputProfile": icc_stream
-        })
-        pdf.Root["/OutputIntents"] = pdf.make_array([output_intent])
-
-    # 3. Save linearized (Fast Web View)
-    out_buf = io.BytesIO()
-    pdf.save(out_buf, linearize=True)
-    return out_buf.getvalue()
+        out_buf = io.BytesIO()
+        # save supplies a valid built-in ICC profile, prepares metadata,
+        # reopens the written bytes and rejects violations or unchecked constructs.
+        # It does not embed missing fonts or convert page colours/content.
+        pdfa.save(pdf, out_buf, "2b", output_intent="sRGB", linearize=True)
+        return out_buf.getvalue()
 ```
+
+将 `pdfa.PdfaError` 视为导出关卡失败，保留其报告以便整改。用合适的转换器修复不支持的内容，而不是往上面硬盖合规标识。在做出无障碍声明之前，用 [veraPDF](https://verapdf.org/) 做权威的 PDF/A 校验，并另行运行独立的 PDF/UA 校验流程。参见 [pikepdf 的校验与修复契约](https://pikepdf.readthedocs.io/en/latest/topics/pdfa.html)。
 
 ### 6. 自动化 PDF 矢量与文本完整性审计器（Python）
 
@@ -684,7 +669,7 @@ class PDFVectorIntegrityAuditor:
    - 等待 `document.fonts.ready`。
    - 调用 `page.pdf({ width, height, preferCSSPageSize: true, printBackground: true, tagged: true })`。
 5. **第 5 步：元数据后处理与审计关卡**：
-   - 把原始 PDF 过一遍 `pikepdf`，附加 PDF/A-2b 与 PDF/UA-1 XMP 元数据包。
+   - 把原始 PDF 过一遍经过校验的 PDF/A-2b 保存关卡；对失败进行整改，并在声称 PDF/UA 无障碍之前先行独立校验。
    - 执行 `PDFVectorIntegrityAuditor`，确认矢量文本操作符并验证零栅格化回退。
 
 ## 💭 你的沟通风格
