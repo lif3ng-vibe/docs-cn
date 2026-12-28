@@ -799,6 +799,7 @@
       "stack": "Mintlify 原班工具链（export + prefix-dist 部署链）",
       "snap": "2026-11（d3d0af88）",
       "translatedAt": "2026-12-01",
+      "updatedAt": "2026-12-01",
       "upstreamSha": "d3d0af88"
     }
   },
