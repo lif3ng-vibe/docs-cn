@@ -1,15 +1,15 @@
 ---
 title: 项目
-description: 项目列表与九个标签页的项目详情页——你在这里找到部署过的每一个应用，并管理它的域名、部署、配置、日志和备份。
+description: 找到已部署的应用，并管理它们的域名、部署、工作流、配置、日志与备份。
 ---
 
-一个**项目**（project）就是一个 OpenShip 知道如何构建和运行的应用。这里是所有已部署应用的集合，你可以钻进其中任何一个调整它的运行方式。共有两个界面：**Projects 列表**（一眼看全）和**项目详情**页（单个项目，九个标签页）。
+一个**项目**（project）把一个应用或多服务工作栈与它的环境、部署和域名归组在一起。这里是所有已部署应用的集合，你可以钻进其中任何一个调整它的运行方式。共有两个界面：**Projects 列表**（一眼看全）和**项目详情**页（单个项目及其管理标签页）。
 
 ## Projects 列表
 
 从左侧导航打开 **Projects**。这个界面是一份可直接浏览的清单，列出工作区内的每个项目——每个项目占一行。
 
-每行从左到右依次显示：应用图标（其 favicon 或框架 logo）、**名称**及其在运行的版本徽标、主**域名**、检测到的**框架**、托管位置（**Cloud**、按名称显示的某台 **Server**，或 **Local**）、来源（GitHub 仓库或本地文件夹）、构建形态（**Services**、**Static** 或 **Standalone**）、距上次变更多久，以及一个**状态胶囊**（Live、Building、Failed、Draft 等）。点击行内任意位置即可打开该项目。
+每行从左到右依次显示：项目图标（在 **Settings → Project Info** 中设置）或其应用/框架 logo、**名称**及其在运行的版本徽标、主**域名**、检测到的**框架**、托管位置（**Cloud**、按名称显示的某台 **Server**，或 **Local**）、来源（GitHub 仓库或本地文件夹）、构建形态（**Services**、**Static** 或 **Standalone**）、距上次变更多久，以及一个**状态胶囊**（Live、Building、Failed、Draft 等）。点击行内任意位置即可打开该项目。
 
 ### 新建项目
 
@@ -37,7 +37,7 @@ description: 项目列表与九个标签页的项目详情页——你在这里�
 切换器旁的三点（**⋮**）菜单是**帮助菜单**——Contact Support、Report Issue、Send Feedback、Documentation、Join Community。真正改变项目状态的操作（暂停/启用、删除项目）在 **Advanced** 标签里，下文有述。
 </Callout>
 
-## 九个标签页
+## 项目标签页
 
 每个标签在 `/projects/{id}/…` 下都有自己的 URL，可以直接链接过去。**仅服务型**（services-only）项目（多个 compose 服务、没有单一 app）会隐藏 **Configuration** 标签，因为每个服务都在 **Services** 下自带构建配置。
 
@@ -47,7 +47,11 @@ description: 项目列表与九个标签页的项目详情页——你在这里�
 
 ### Services
 
-`…/services`——面向多服务（docker-compose / monorepo）项目。列出每个服务，可对其分别执行启动、停止、重启和配置。参见[Compose 与多服务](/docs/guides/compose-multi-service)。
+`…/services`——项目中的应用与服务。单个应用与 Compose 栈里的服务使用同一套运行时管理流程：查看状态与日志、编辑环境与资源设置，并执行受支持的服务操作。参见[Compose 与多服务](/docs/guides/compose-multi-service)。
+
+### Topology
+
+项目拓扑把当前环境的应用、服务、路由和连接以图的形式呈现。选中某个资源即可查看它，并打开项目其他地方通用的同一批配置与操作面板。可用操作取决于资源与运行时，包括副本变更、数据库操作和共享卷管理。移动卡片只会改变视图，不会改变部署或其数据。
 
 ### Domains
 
@@ -57,9 +61,15 @@ description: 项目列表与九个标签页的项目详情页——你在这里�
 
 `…/deployments`——完整的部署历史。该项目的每一次构建及其状态，以及**重新部署**（redeploy）最新版本或**回滚**（rollback）到较早版本的控制项。参见[回滚与重新部署](/docs/guides/rollback-redeploy)。
 
+### Actions
+
+`…/actions`——关联到本项目的工作流、它们的运行，以及项目的部署规则。添加工作流使用与 **Actions → New workflow** 相同的设置：选择一个仓库文件或独立 YAML，预览任务拓扑，然后选择 runner 与触发器。
+
+自动部署可选择 **Manual**、**On push** 或 **After Actions pass**。最后一项会等待所有选中的必需工作流针对确切的提交和部署分支全部通过。失败的检查会保留在这里，并附重试与取消控件；**Deployments** 中仍可发起手动部署。仓库推送规则需要可达的控制面，必需检查需要其已连接的 GitHub App。输入、计划与鉴权 Webhook 参见 [Openship Actions](/docs/guides/actions)。
+
 ### Source
 
-`…/source`——已连接的 git 仓库：从哪个仓库、哪个分支部署，最近的提交，以及每次推送时触发重建的**自动部署**（auto-deploy）开关。上传/本地项目在这里显示为"连接仓库"引导。参见[推送即自动部署](/docs/guides/auto-deploy)。
+`…/source`——已连接的 git 仓库：从哪个仓库、哪个分支部署，最近的提交，以及自动部署设置。打开 **Actions** 可选择必须在推送部署之前通过的工作流。上传/本地项目在这里显示为"连接仓库"引导。参见[推送即自动部署](/docs/guides/auto-deploy)。
 
 ### Configuration
 

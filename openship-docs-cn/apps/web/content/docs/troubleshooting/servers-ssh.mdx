@@ -26,6 +26,19 @@ import { Step, Steps } from 'fumadocs-ui/components/steps';
 
 ## SSH 连接失败
 
+### 密钥交换算法不匹配
+
+SSH 服务器有应答，但双方无法就连接的加密方式达成一致。这发生在登录之前，轮换你的登录密钥解决不了它。
+
+**SSH Key** 和 **Password** 在两端都支持时会自动协商 `mlkem768x25519-sha256`。它把 ML-KEM 与 X25519 结合起来。只提供传统 SSH 的服务器仍然可以连接。你现有的登录密钥与服务器指纹继续有效。
+
+- 用安装脚本装的 OpenShip，请运行 `openship update`。像 v2.1.2 这样较旧的更新器可能在新的 Node 运行时就绪之前就切换了 CLI。如果下载失败，请恢复网络后再次运行 `openship update`，即使 CLI 版本已经变了也要重跑。运行时检查在服务重启之前执行。
+- npm、SDK 或源码安装，请在运行 OpenShip API 的机器上检查 `node --version`。要用 ML-KEM 请使用 Node.js 24.7 或更新版本。更换运行时后重启 API。
+- 桌面应用或运维者自有自托管工作区上，**Servers → Authentication → Agent** 使用系统 OpenSSH 客户端。如果该客户端支持，这同样适用于要求其他交换算法（如 SNTRUP）的服务器。在 OpenShip 主机上试试 `ssh -Q kex` 查看它的可选项。
+- 云托管连接使用服务自己的 SSH 客户端和你提供的凭据。它们用不了你笔记本上的 agent 或 SSH 配置。
+
+重试 **Test Connection**。如果仍失败，请把 SSH 服务器允许的 `KexAlgorithms` 与客户端支持的清单对照。服务器的安全策略请保持原样。
+
 ### 认证失败
 
 <Callout type="error">
@@ -50,7 +63,7 @@ passphrase, or whether the server accepts this key.`
 
 - **Password**——服务器必须允许密码登录（sshd 配置里 `PasswordAuthentication yes`）。很多云镜像把它禁了。
 - **SSH Key**——**Key Path** 必须指向运行 Openship 的机器能读的**私钥**（如 `~/.ssh/id_rsa`），且对应的公钥在服务器的 `~/.ssh/authorized_keys` 里。密钥有口令就填 **Passphrase**。
-- **Agent**——使用宿主机上运行的 `ssh-agent`；参见 [Agent 认证找不到密钥](#agent-认证找不到密钥)。
+- **Agent**——使用 OpenShip 宿主机的系统 OpenSSH 客户端与本地 SSH 配置。参见 [Agent 认证找不到密钥](#agent-认证找不到密钥)。
 </Step>
 
 <Step>
@@ -140,7 +153,7 @@ Cloudflare 和跳板机是两种独立的连接选择。裸 `ProxyCommand` 和�
 选了 **Agent**，但连接失败的表现就像没提供任何密钥——通常以认证失败的形式出现。
 </Callout>
 
-**含义**。Agent 认证的方式与你在终端里 `ssh <host>` 完全一致：通过宿主机的 `ssh-agent`。Openship 在 `SSH_AUTH_SOCK` 里找 agent 套接字；由于 GUI 启动的桌面应用常常继承不到这个变量，它会回退到 macOS 的 `launchctl getenv SSH_AUTH_SOCK` 和 Linux 的 `systemctl --user show-environment`。找不到 agent（或没有已加载的密钥）时，这次登录无凭据可提供，只能失败。Agent 路径还是非交互的（`BatchMode=yes`），从不提示输密码或口令——它必须只靠 agent/密钥成功。
+**含义**。OpenShip 以批处理模式运行系统 SSH 客户端。它可以使用已加载的 agent 密钥、默认身份，或运行 OpenShip 的机器上 `~/.ssh/config` 里配置的身份。它不会提示输入密码或口令。从菜单启动的桌面应用，其 `SSH_AUTH_SOCK` 可能与你的终端不同。
 
 **修复方法**：
 
@@ -151,7 +164,7 @@ Cloudflare 和跳板机是两种独立的连接选择。裸 `ProxyCommand` 和�
 </Step>
 
 <Step>
-在同一台机器上确认裸 `ssh <user>@<host>` 能通。如果它通而 Openship 不通，就是没找到 agent 套接字——从一个设了 `SSH_AUTH_SOCK` 的 shell 重启 Openship，或改用 **SSH Key** 认证直接指向密钥文件。
+在同一台机器上、用同样的端口和用户运行 `ssh -o BatchMode=yes <user>@<host>`。如果它成功，请检查 OpenShip 是否以同一账号运行，且能访问同一个 agent 套接字。
 </Step>
 
 <Step>
@@ -194,6 +207,53 @@ docker` 让它开机自启）。
 <Callout title="Docker 只装在 Linux 上" type="warn">
 自动安装 Docker（和 OpenResty）只针对 Linux 服务器。在非 Linux 主机上你会看到 `Docker installation is only supported on Linux servers`——自己装好 Docker，然后 Re-check。
 </Callout>
+
+### Docker 已安装，但该连接无权使用其 socket
+
+<Callout type="error">
+``Docker is installed but this connection is not allowed to use its socket — add the login user to the
+`docker` group, or connect as root — permission denied while trying to connect to the Docker API at
+unix:///var/run/docker.sock``
+</Callout>
+
+**含义**。SSH 正常、Docker 已安装，但 Openship 登录用的用户可能无法与 Docker 守护进程通信。`/var/run/docker.sock` 归 `root` 和 `docker` 组所有，因此不在该组的非 root 用户会被拒绝。这不说明守护进程有没有在跑——权限检查发生在那之前。
+
+**修复方法**：
+
+<Steps>
+
+<Step>
+在服务器上以那个登录用户的身份，确认你是谁、在哪些组里：
+
+```bash
+whoami
+id
+```
+
+如果 `groups=` 列表里没有 `docker`，原因就是它。
+</Step>
+
+<Step>
+把用户加入 `docker` 组：
+
+```bash
+sudo usermod -aG docker "$USER"
+```
+
+也可以跳过这步，改为把服务器编辑成以 `root` 登录。
+</Step>
+
+<Step>
+按 **Re-check**（或 `openship server check <serverId>`）。组成员变更只对新登录会话生效；Openship 会发现自己既有的 SSH 会话早于这次变更，并在再次检查之前重连，因此你不需要移除再重加服务器。
+</Step>
+
+</Steps>
+
+<Callout title="docker 组等同 root" type="warn">
+任何能用 Docker socket 的人都能启动一个挂载宿主机文件系统的容器，所以加入 `docker` 组等于在那台服务器上拿到与 `root` 同样的权力。只添加你信得过能给 `root` 的用户。
+</Callout>
+
+如果服务器就是 **Openship 自己运行的那台机器**，就没有 SSH 会话可换：Openship 自己的进程保留它启动时的组，Docker 那一行会追加 `Restart Openship to apply the updated user group membership.`。请重启 Openship 服务（先 `openship stop`，再 `openship up`）。桌面应用则先注销桌面会话再重新登录，然后重开应用——它的组继承自你的登录会话。
 
 ### 组件装了但“不健康”
 

@@ -1,14 +1,58 @@
 ---
 title: 服务器
-description: 通过 SSH 接入你自己的服务器，由 Openship 安装部署所需的一切，并管理每台服务器的健康状况、速率限制、端口转发和实时终端。
+description: 在 Plans & billing 下找到你的云托管资源，或通过 SSH 接入并管理你自己的服务器。
 ---
 
-**Servers** 分区是把 OpenShip 要部署的机器接入进来的地方。你把已拥有的机器——一台 VPS、裸金属服务器或虚拟机——通过 SSH 交给 OpenShip，它就会安装并检查部署所需的一切（Docker、OpenResty、Git）。服务器连接之后，你可以把它选为[部署流程](/docs/guides/deploy-from-github)里的部署目标，并在它自己的详情页对它进行管理。
+部署在哪里管理，取决于基础设施由谁提供。
 
-<Callout title="入口位置">
-列表在 **`/servers`**，添加服务器在 **`/servers/new`**，每台服务器的详情页是
-**`/servers/<serverId>`**。概念层面的完整讲解参见[部署到你自己的服务器](/docs/guides/custom-servers)。
-</Callout>
+| 目的地 | 前往何处 | 你能控制什么 |
+| --- | --- | --- |
+| OpenShip Cloud | **Plans & billing → 你的套餐** | 已分配的项目、容量、用量与计费 |
+| 你自己的服务器 | **Servers → 你的服务器** | SSH 连接、主机设置、组件与监控 |
+
+从同一个选择器把项目部署到任一目的地。你也可以把 [Cloud 账号连接](/docs/guides/cloud-workspaces#从自托管-openship-使用-cloud)到桌面或自托管控制台，复用已有的 Cloud 套餐。
+
+组织所有者和管理员还可以从 **Servers → Compute destinations** 在自己的 AWS、Azure 或 Cloudflare 账号里开通一个目的地。[连接云账号](/docs/guides/cloud-account-destinations)。
+
+## Openship Cloud 上的托管服务器
+
+付款之后，OpenShip 会为你的 Cloud Space 置备算力。如果这是唯一兼容的目的地，OpenShip 会在部署时自动选中它。
+
+打开 [Plans & billing](/docs/dashboard/billing) 并选择套餐。**Overview** 显示已分配的项目与容量。**Usage** 显示实测消耗。**Payments & invoices** 保存付款历史与续订控件。**Activity** 显示置备与扩缩容进度、日志和重试选项。指向托管服务器的旧链接也会打开套餐视图。
+
+### 我能控制底层服务器吗？
+
+OpenShip 负责维护主机镜像与边缘路由。应用设置、日志、域名与部署请在各项目中管理。在可用时，**Manage in Oblien** 会打开所选 Cloud Space 的提供方控制台。
+
+要自动化，[托管服务器 API](/docs/api/servers#托管服务器访问与原生进程)记录了可用操作与权限，包括 SSH。主机级变更会影响同一 Cloud Space 里的每个项目。如果你需要自己选择并维护操作系统，请[接入你自己的服务器](/docs/guides/custom-servers)。
+
+### 出站连接
+
+[服务器 API](/docs/api/servers#托管云服务器)暴露受支持的出站设置。一次更改会作用于 Cloud Space 里的每个项目。切换地址之前，先检查任何外部 IP 白名单。公开域名仍留在项目设置中。
+
+自定义代理需要**公网 IPv4 地址**、端口和 HTTP 或 HTTPS 协议。主机名和私有地址会被拒绝。启用了认证时，用户名和密码都要填写；OpenShip 绝不返回这些凭据，也不会把它们写进审计事件。替换带认证的代理时需要重新输入。提供方会自行执行连接预检，并在底层 Cloud 账号上强制代理可用。
+
+超时之后，先读取当前设置再重试。提供方会拒绝过期的 revision，即使只改密码也一样。
+
+在 SDK 中使用 `ship.servers.managedOutbound(id)`、`ship.servers.managedOutboundOptions(id)` 和 `ship.servers.setManagedOutbound(id, input)`，或使用 CLI。
+
+```bash
+openship server managed outbound get srv_production
+openship server managed outbound options srv_production
+openship server managed outbound set srv_production reviewed-outbound.json
+```
+
+JSON 里包含 `mode`、读取得到的 `expectedRevision` 和 `confirm: true`。managed 模式可选地带上一个列表中的 `ip`；custom 模式则带上 `proxy`，含 `host`、`port`、`protocol`，以及成对提供或成对省略的凭据。含密钥的 JSON 请从私有文件或 stdin 读取，不要把凭据放进 shell 参数。已连接的自托管安装使用其所属 Cloud 服务器的同一批操作。
+
+### 套餐变更与恢复
+
+用 **Change plan** 调整当前 Cloud Space 的规格。**Add plan** 开启一份独立的订阅。确认之前，先核对应付金额和可能重启的项目清单。如果容量还需要应用，在 **Apply plan capacity** 下查看最新详情。磁盘可以原地扩容。换用更小的磁盘则需要迁移。
+
+生命周期细节参见[托管 Cloud 服务器指南](/docs/guides/cloud-workspaces)，自动化参见 [Servers API 与 SDK](/docs/api/servers)。
+
+## 自托管 Openship 上的已连接服务器
+
+以下控件作用于你自己接入的机器。你可以在自托管 OpenShip、桌面应用或带服务器管理的 Cloud 账号中使用它们。先[接入 VPS、裸金属服务器或虚拟机](/docs/guides/custom-servers)，然后在[部署流程](/docs/guides/deploy-from-github)中选中它。
 
 ## Servers 列表
 
@@ -23,14 +67,7 @@ and infrastructure"，右上角有 **Add Server** 按钮。
 在桌面应用中，服务器卡片还可能显示一个 **\{n} forwarding** 徽标——即该服务器处于活动状态的[端口转发](#ports-标签端口转发)数量。托管实例上不会出现该徽标。
 </Callout>
 
-如果还没有任何服务器，空态页面会说明自动设置会配置什么，带一个 **Add Your First Server** 按钮，以及在 "What gets configured" 下方的四张卡片：
-
-| 卡片 | 含义 |
-|---|---|
-| **Docker** | 容器运行时 |
-| **OpenResty** | 反向代理与 SSL |
-| **Monitoring** | 健康检查 |
-| **Git** | 源部署 |
+如果还没有任何服务器，空态页面会简要说明：通过 SSH 接入之后，OpenShip 会替你处理 Docker、路由、SSL 和部署。用 **Add Your First Server** 开始。
 
 ## 添加服务器
 
@@ -93,10 +130,24 @@ and choose an auth method"，右侧的 **Getting Started** 面板列出所需条
 
 ### Overview 标签
 
-服务器的实时控制面板。四张统计卡片分别显示 **CPU**（带负载均值）、**Memory**、**Disk**
+服务器的实时控制面板。四张统计卡片分别显示 **CPU**（带逻辑 CPU 数与负载均值）、**Memory**、**Disk**
 （各带一根用量条，超过 70% 变琥珀色、超过 90% 变红色）和 **Uptime**（在线率）。卡片下方，一张
 **Components** 卡片列出每个已安装组件及 **Healthy** / **Unhealthy** 标记和版本。页眉摘要显示 "All systems
 operational" 或 "\{n} of \{m} unhealthy"。关于如何解读这些信号，更多内容参见[日志与监控](/docs/guides/logs-monitoring)。
+
+### Activity 标签
+
+在已连接的服务器上，打开 **Activity**，或在 Overview 标签上选择 **CPU**、**Memory** 或 **Disk**。展开一行可查看其详情。用过滤器在列表中查找名称或进程 ID。**Pause** 会在你对比数值时保持当前读数。离开 Activity 或隐藏浏览器标签页都会停止新的读数。
+
+![一台示例 Linux 服务器上按核心划分的 CPU 用量，以及一个展开的 Docker 项目](/docs/images/server-activity.png)
+
+- **CPU** 与 **Memory** 共用一路数据流。在两者之间切换只是对同一批读数重新排序。OpenShip 两次读数之间等待 10 秒。展开一个项目可以对比它的各个容器。Linux 进程详情在可用时包含线程数与累计 CPU 时间。一个进程也可以被计入某个项目的总量。
+- **CPU cores** 在实时 Linux 服务器上显示每个逻辑 CPU。单个繁忙的 CPU 可以达到 100%，而整体用量仍然不高。例如，一个占满四核中一核的进程，大约使用服务器 CPU 容量的 25%。
+- **Disk** 按项目显示可写层与独占卷。单独的 Docker 总量包含镜像与构建缓存。Docker 之外的宿主机文件可以解释它与 Disk 总量之间的差额。OpenShip 两次盘点之间等待 35 秒。
+
+在运行中的项目容器超过 32 个时，OpenShip 会在可用时使用最近一次的监控采样。请查看时间戳和任何部分结果提示。宿主机进程是只读的。受限成员和限定范围的令牌只能看到它们可访问的项目；Activity 与用量历史都会对他们隐藏宿主机进程详情。
+
+如果你有权限，可以展开一个项目，在项目设置里查看 **Stop** 或 **Delete**。停止会让该环境中的所有服务下线。删除需要输入项目名称，并单独选择是否清除卷。如果部署发生了变化，请回到 Activity 核对新发布后再确认。
 
 ### Components 标签
 
@@ -144,13 +195,15 @@ Security 标签还有一个 **Scan ports** 操作，列出服务器上真正处�
 **Remove** 和 **Open on startup** 开关。要添加一条转发，填入**远程端口**（1–65535）和可选的**本地端口**
 （**Local (auto)**，`0` 表示自动，或 1–65535），然后按 **Add**。
 
+服务的 **Open on localhost** 操作复用同一批已保存的转发。私有服务使用其活动容器 IP 和配置的 TCP 端口，因此不需要公开域名或发布宿主机端口。如果没有配置 TCP 端口，提示时请输入该服务监听的端口。服务在运行且其地址已知时该操作才可用。对数据库而言，用数据库的正常凭据把客户端连到分配的 localhost 端口即可。
+
 <Callout title="仅桌面端" type="info">
 托管实例上隐藏此标签——端口转发只有在 OpenShip 编排器就是你自己机器时才有意义。
 </Callout>
 
 ### Terminal 标签
 
-直达该服务器的实时 SSH shell，就在浏览器里，经由 WebSocket 运行。最多可同时打开 **3 个**shell 标签页，选中文本即复制。只有在本标签处于激活状态时 shell 才保持连接。
+直达该服务器的实时 shell，就在浏览器里。页眉显示配置的会话上限（已连接服务器默认 3 个）。选中文本即复制。离开标签页会断开浏览器连接，并把 shell 短暂停放以便重连；显式关闭 shell 则会终止它。
 
 ## 编辑与移除服务器
 

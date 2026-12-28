@@ -16,6 +16,20 @@ GitHub、新部署默认落在哪里、与你的 API 通信的令牌（token）�
 
 首个标签包含语言、界面偏好和自托管的构建偏好。
 
+## 外观
+
+打开 **Settings → General** 即可使用现有的 Light、Dim、Dark 和 System 切换；切换预设立即生效。选择 **Customize** 会在 General 保持选中的情况下内联打开编辑器（`/settings?tab=general&view=appearance`），选择 **Back to General** 返回。内置预设保持不变；在编辑器里编辑某个预设会创建一份个人副本。System 跟随设备：深色的桌面环境用 Dim，Web 上用 Dark。
+
+编辑器把所有已注册的设计令牌（token）分组为表面（surfaces）、文本、控件、状态、效果和量表。可以按令牌名搜索、编辑其颜色或数值，并重置单个覆盖项。排版（Typography）控制界面与等宽字体，以及字号、字重和行高。上传的 WOFF2 文件会内嵌进主题 JSON，因此自定义字体随导出一起走。
+
+编辑会立即在整个控制台预览，包括已打开的终端，且不重启它们的会话。**Save** 把主题持久化到已连接实例上的当前认证用户。**Discard** 恢复已保存的外观。底部控件保留一套可读的基础配色；**Reset** 预览默认的 Light 外观，并且只有在你保存时才清空个人库。离开页面会丢弃未保存的预览；完整刷新会提示有未保存的更改。
+
+可以导入 JSON 文件、粘贴 JSON，或加载一个允许浏览器 CORS 请求的公开 HTTPS JSON URL。URL 导入不携带凭据，只抓取一次，不会持续跟随远端变更。单主题导入会替换匹配的主题 ID 或把它加入库；库导入则替换草稿库。在保存之前什么都不会持久化。
+
+**Download theme** 导出当前主题；**Download all** 导出个人库。带版本号的格式最多支持 32 个主题、每个主题两枚 WOFF2 字体（各 256 KiB）、总计 1 MiB。不受支持的令牌、非法值、循环令牌引用和不兼容版本都会被拒绝。这些偏好只影响本账号的控制台，不影响已部署的应用或其他成员。
+
+[外观 API 与 CLI](/docs/api/settings#个人外观) 使用同一格式。保存需要支持外观端点的 API 版本；设置读取失败时会保持可见并阻止保存，直到重试成功。
+
 ## Git
 
 **Git** 标签掌管出站源代码管理访问。在自托管实例上，工作区 owner 首先看到
@@ -81,8 +95,11 @@ GitHub 或 GitHub Enterprise App、管理安装、轮换凭据、验证健康状
 
 - **Active members**——所有有访问权的人、其角色，以及 **Remove member** 操作。
 - **Pending invitations**——你已发出但尚未被接受的邀请。
-- **Invite member**——通过邮件发送加入链接。选一个角色：**Member**（对一切可读可写）、**Admin**
+- **Invite member**——通过实例配置的邮件服务发送邀请，或创建一个可复制的链接。选一个角色：**Member**（对一切可读可写）、**Admin**
   （Member 加上管理成员和计费）或 **Restricted**（默认无任何访问——你精确指定开放哪些资源）。Restricted 邀请会打开资源选择器。
+
+两种投递方式使用同一封绑定邮箱的邀请。链接在创建后即显示，并保留在 Pending invitations 里，也可以在那里吊销。从已连接的桌面端复制的链接指向远端实例。受邀者使用自己的账号，接受后进入被邀请的组织。
+自托管的受邀者可以在邀请页选择 **Open in Desktop**，确认实例，然后在应用里走同样的登录与接受流程。该页面还提供一条可复制的邀请 URL，用于手动连接。加入永远不会获得超出所授角色与资源范围的权限；仅打开链接并不等于加入工作区。
 
 如果你在个人工作区上，这个标签还会提供 **Create team** 去创建一个独立隔离的团队组织。
 
@@ -102,7 +119,7 @@ GitHub 或 GitHub Enterprise App、管理安装、轮换凭据、验证健康状
 
 ## Cloud
 
-*(仅限自托管与桌面端。)* 把本实例连接到 Openship Cloud，以解锁云端部署、托管 SSL 和全球 CDN。按 **Connect to Openship Cloud** 并登录；连接后卡片显示你的云账户，并带 **Disconnect** 选项。也是这条连接让你能把实例迁移到云端——参见[连接 Cloud 与迁移](/docs/guides/cloud-connect-migration)。
+*(仅限自托管与桌面端。)* 把本实例连接到 Openship Cloud，以解锁云端部署、托管 SSL 和全球 CDN。按 **Connect to Openship Cloud**，登录，并在授权之前核对账号与组织。授权页对两者都有 **Switch** 操作。连接后卡片显示你的云账户，并带 **Disconnect** 选项。这条连接也让你能把实例迁移到云端——参见[连接 Cloud 与迁移](/docs/guides/cloud-connect-migration)。
 
 ## Instance
 
@@ -115,7 +132,13 @@ Auth** 或 **Local Auth**）和登录用户。在零认证的桌面安装上，�
 *(仅限自托管与桌面端。)* 显示当前版本和是否有更新的发行版，带
 **Check now** / **Update now**、一个 **Automatic updates** 开关（默认关闭），以及一个 **Update & security notifications** 开关。OpenShip 只从公开的 GitHub releases *拉取*这份数据——没有任何东西能向你的安装推送更新。更多内容参见[更新 OpenShip](/docs/guides/updating)。
 
-### 导出与导入数据（Export / Import）
+### 实例位置
+
+在一张卡片里于桌面与已连接或托管的服务器之间搬迁。可选仅 API 或 API + 控制台，也可以把桌面端连接到已有的远端实例而不复制其数据。搬迁会保留工作区与凭据，在切换之前校验接收端，并让源端此后保持非活动。**Move back to Desktop** 会传送远端最新的状态。[实例搬迁指南参见](/docs/guides/migrate-control-plane)。
+
+卡片显示当前位置及其主要操作。**More instance options** 菜单包含连接既有实例、搬迁码和返回先前的服务器。活动中的服务器直接提供 **Connect a Desktop**；已退役的服务器提供 **Move an instance here**。
+
+### 备份与恢复
 
 *(仅限自托管与桌面端，且仅限实例管理员。)* **Export instance or projects** 会下载一份可移植的 JSON 文件。可以选整个实例，或批量勾选若干项目及单个环境。同一个项目级导出入口在 **Project → Advanced → Export project**，默认勾选该项目的全部环境。
 
@@ -133,7 +156,7 @@ Cloud 项目要求目标工作区连接到**同一个 Openship Cloud 账户**。
 
 导出内容包含控制面元数据。卷内容、数据库数据、源文件夹和主机的 TLS 文件仍留在各自的服务器上。继续使用那台服务器，或用迁移/备份恢复把运行时数据搬走。控制面地址变化时，重新连接本地源文件夹并更新 Git/Webhook（网络回调）回调 URL。导入结果里保留了这些后续注意事项。
 
-直连传输（direct transfer）用于整实例搬运。项目级的挑选请用导出文件，这样在应用之前可以在目标端审查冲突与服务器映射。
+整块控制面的实时搬迁请用 **Instance location**。项目级的挑选请用导出文件，这样在应用之前可以审查冲突与服务器映射。
 
 <Callout title="导入可能抹掉本实例" type="warn">
 实例压缩档提供合并或整体替换两种方式。替换会

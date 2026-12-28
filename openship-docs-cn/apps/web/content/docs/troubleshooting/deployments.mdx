@@ -50,8 +50,27 @@ import { Step, Steps } from 'fumadocs-ui/components/steps';
 </Steps>
 
 <Callout type="info" title="静态站点不会运行 start 命令">
-如果你的项目是静态站点，多出来的 start 命令无害——会被忽略，部署继续，文件从边缘提供服务。
+如果你的项目是静态站点，它的应用启动命令会被忽略。基于文件的发布由边缘提供服务；受管的 Docker 部署则由生成的 web 容器提供构建好的文件。
 </Callout>
+
+## Dockerfile 镜像报 `bun`、`npm` 或其他命令找不到
+
+所选项目根目录里含有 `Dockerfile` 时，检测会选择 Dockerfile 构建。构建指令与镜像的 `ENTRYPOINT`/`CMD` 就是默认值——即使仓库里还有框架配置、package 脚本或 lockfile 也一样。默认端口来自 `EXPOSE`；镜像并不运行的那个 package 脚本决定不了端口。
+
+把 **Start command** 留空即可使用镜像的默认命令。项目设置或 `openship.json` 里显式的启动命令会覆盖 `CMD`，并且必须存在于最终的运行时镜像里。monorepo 里的 Dockerfile 应用同样如此。留空的覆盖不会把镜像变成静态站点：镜像仍然运行它自己的进程。
+
+已保存的命令和之前的部署快照保持不变。如果较早的导入保存了一条推断出来的包管理器命令，请清除该覆盖或设置你想要的命令，然后重新部署。更新 Openship 不会重建已有的容器。
+
+## 静态构建成功了，但输出目录不见了
+
+**Output Directory** 相对的是 **Root Directory**——构建命令运行的地方。站点在 `apps/site`、构建产物在 `apps/site/out` 时，这样设置：
+
+| 设置 | 值 |
+|---|---|
+| Root Directory | `apps/site` |
+| Output Directory | `out` |
+
+不要在 Output Directory 里重复写 `apps/site`。请确认构建确实创建了这个文件夹以及预期要公开的文件。发布会把这个解析出的路径保存下来，用于路由和回滚；构建产物缺失时，不会拿仓库根目录顶替发布。
 
 ## 缺少必需的命令（或端口）
 
@@ -82,12 +101,12 @@ import { Step, Steps } from 'fumadocs-ui/components/steps';
 ## 应用没有监听在正确的端口上
 
 <Callout type="error">
-构建完成后，部署在收尾时失败，报：
-`Health check failed: the app never accepted a connection on port 3000 within 45s — it likely crashed on
-startup (check the runtime logs).`
+构建完成后，已启用的就绪检查报告：应用在配置的超时时间内从未在发布地址上应答。
 </Callout>
 
-**含义**——启动你的应用之后，Openship 最多等 45 秒，看它是否在配置的端口（默认 `3000`）上接受连接。如果始终没有响应，要么应用启动即崩，要么它监听的端口与 Openship 期待的*不一样*。这道就绪检查只在 **Local** 部署上运行；在远端 **Server** 或 **Cloud** 上，症状则表现为应用构建、启动都正常，但 URL 永远无响应。
+**含义**——`readiness.enabled` 为 `true` 时，Openship 会等待你的应用接受一条 TCP 连接，或在配置的 `path` 上返回低于 500 的 HTTP 状态。默认超时 45 秒。如果没有任何应答，应用可能已崩溃、仍在启动，或监听在另一个端口上。对单应用部署，检查在 **Local** 和 **Server** 目标上运行，用的是部署主机自己的连接。默认的 `onFailure: "warn"` 下，部署带着警告继续在线。只有 `onFailure: "fail"` 才会通过既有的回滚处理拒绝这次部署。
+
+如果 SSH 失败或探测无法运行，日志会明确报告检查被**跳过**，部署保持未验证状态。这不能证明应用不健康：请检查部署主机的 SSH 连接并重试。这个单应用探测在 **Cloud** 和**集群**目标上不运行。
 
 **修复方法**
 
@@ -108,8 +127,20 @@ startup (check the runtime logs).`
 </Steps>
 
 <Callout type="warn" title="另一种“端口”问题：端口已被占用">
-在 Local 或 Server 部署上，如果另一个进程已占着端口，部署会暂停并询问怎么处理——一个 **Port In Use** 提示，内容为 *"Port 3000 is occupied by … This may not be a previous deployment."*，附带 **Free Port & Continue** 或 **Cancel Deploy**。只有当你认得占用者是某个残留部署时才选 *Free Port*；否则取消并换端口。如果释放不了，你会看到 *"Deploy aborted: port 3000 is in use by …"*。
+在 Local 或 Server 部署上，如果另一个工作负载已占着端口，部署会暂停并弹出 **Port In Use** 对话框。对使用环回宿主机端口的单应用 Docker 部署，当另一个端口可以核实为可用时，还会提供 **Use port 20002**（数字视情况而定）选项。这样既让现有工作负载继续运行，又用已构建的镜像继续部署。应用的内部端口保持不变；选定的宿主机端口在部署成功后保存下来，供以后的重新部署使用。
+
+Openship 会同时检查实时监听与已保存的端口预留，并在你选择建议端口时再次核实它。如果它已不可用，对话框会再问一次。它绝不会未经你选择就擅自换成别的端口。无法核实可用性时，不会提供这个备选项。
+
+既有的 **Stop … & Continue**、**I Freed It — Re-check** 与 **Cancel Deploy** 操作在适用的场合继续可用。只有当你认得占用者且有意停掉它时才选择停止类操作。直连（Bare）应用仍然使用其配置的应用端口；需要改动请改配置。取消则保留当前端口。
 </Callout>
+
+## 部署在运行，但应用只在容器内部监听
+
+一个只监听 `127.0.0.1` 或 `::1` 的已暴露 Docker 应用，无法通过它发布的端口收到流量。Openship 会在部署既有的端口复查界面和监控里显示 **Action required**。这适用于你服务器上和 Openship Cloud 上的 Docker 部署。部署继续运行；这条警告不会扣住发布，也不会触发回滚。
+
+用 **Open settings** 检查应用的启动命令或配置。如果它应当接收路由流量，请把它配置成监听 `0.0.0.0` 并重新部署。如果它有意绑在代理后面的环回上，那就把流量路由到那个代理。只改端口号或重试路由都不会改变应用的绑定地址。**Skip** 只是关掉这次部署的警告；它不会修复也不会暴露应用。
+
+这条警告需要确认监听确实只落在环回上。socket 表读取不完整或探测不可用都不能构成结论。裸应用合法地使用宿主机环回，不会收到这条 Docker 警告。修好应用后，打开 **Domains** 做一次新的端口检查。
 
 ## 应用需要比这台更大的机器
 
@@ -163,6 +194,34 @@ startup (check the runtime logs).`
 </Step>
 
 </Steps>
+
+## 构建因 10 分钟无输出而被取消
+
+<Callout type="error">
+构建没了动静——安静十分钟后停止，报 `Docker build produced no output for 10 minutes and was cancelled.`。等待期间，构建界面每分钟记录一次 `Still building... (no output for Xm)`。
+</Callout>
+
+**含义**——Openship 会监视 Docker 构建的输出，静默十分钟后将其取消——无论构建运行在服务器自己的 Docker socket 上，还是运行在通过 SSH 连接的服务器上。任何输出都会重置这个窗口。这道护栏针对的是真正卡死的构建——等待输入的进程、镜像仓库或 DNS 故障、停滞的 Docker 守护进程——但健康的构建也可能表现得一样：首次拉取大型基础镜像，或包仓库响应迟缓时，它在干活期间不会产出增量输出。
+
+### 单台 VPS 上的大型构建
+
+`next build` 结束后，Docker 可能还在写入或解包镜像层。请检查 Docker 数据卷的剩余空间与 inode、内存压力以及 Docker 守护进程日志。如果守护进程在静默期间确实在推进，就调高 API 的无活动上限。更大的超时治不了磁盘满。
+
+标准 OpenShip Compose 安装上，编辑 `~/.openship/compose/.env`。要 30 分钟窗口，把其中一行设为 `OPENSHIP_BUILD_IDLE_TIMEOUT_MS=1800000`。这是**实例级的 API 设置**，项目环境变量不起作用。默认 10 分钟。超出 60,000 到 86,400,000 毫秒范围的值回退到默认值。
+
+等正在进行的部署结束。在安装目录里只重建 API，让 Compose 读到更新后的环境。重启则保留旧值。
+
+```sh
+cd ~/.openship/compose
+docker compose up -d --no-deps --force-recreate api
+docker compose exec -T api printenv OPENSHIP_BUILD_IDLE_TIMEOUT_MS
+```
+
+最后一条命令应当输出 `1800000`。如果你用的是自定义安装，请沿用你惯用的 Compose 文件与项目名。重建期间 API 会短暂不可用。参见[自托管运维](/docs/guides/self-hosted-operations)。
+
+**This Server** 使用本地 Docker socket。这种场景请保持 `OPENSHIP_DOCKER_BUILD_DRIVER` 不设置。把它设为 `docker` 只会为符合条件、且未设构建资源限制的自托管 SSH 构建选择原生驱动。驱动设置不会延长无活动窗口。
+
+如果安静的阶段是大型基础镜像拉取，请在构建主机上预先拉取确切的镜像再重试。静态导出也可以改为[部署一个预构建的文件夹](/docs/guides/deploy-local-folder)。
 
 ## 缺少构建期环境变量
 
@@ -221,7 +280,7 @@ startup (check the runtime logs).`
 ## 其他可能碰到的几种情况
 
 <Callout type="warn" title="“A deployment is already in progress”">
-`A deployment is already in progress (dep_…). Cancel it first or wait for it to complete.`——Openship 同一时间每个项目只跑一个部署。等当前的完成，或在构建界面取消它，然后再试。
+`A deployment is already in progress (dep_…). Cancel it first or wait for it to complete.`——Openship 同一时间每个项目只跑一个部署。等当前的完成，或在构建界面取消它，然后再试。期间到来的 GitHub 推送会排队，之后再部署。
 </Callout>
 
 <Callout type="warn" title="“Docker build failed…” / 非零退出码">
