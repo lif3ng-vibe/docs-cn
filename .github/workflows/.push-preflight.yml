@@ -1,8 +1,0 @@
-name: push-preflight (temp, 随后移除)
-on:
-  workflow_dispatch:
-jobs:
-  noop:
-    runs-on: ubuntu-latest
-    steps:
-      - run: echo "preflight 占位，不会被触发"
