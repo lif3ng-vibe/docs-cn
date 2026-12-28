@@ -5,9 +5,7 @@ description: 邀请其他人加入你的 Openship 工作区，给他们合适的
 
 import { Step, Steps } from 'fumadocs-ui/components/steps';
 
-Openship 起初是一个人的空间：你自己。但真正的工作大多要和别人一起——负责部署应用的队友、只是想看看的设计师、与你共同拥有这一切的联合创始人。本指南介绍如何邀请别人加入，并决定每个人能做什么。
-
-可以把工作区（workspace）想象成一间共享办公室。你可以把钥匙交出去（邀请某人），每把钥匙能打开的门不同（即其**角色**）。有的钥匙打开所有门；有的只能开一个房间。
+邀请成员加入组织、分配角色，并授予其工作所需的访问权限。在授予服务器、机密、计费或部署操作的访问时，请审视相应的资源权限。
 
 <Callout title="前置要求">
 - 一个 Openship 账户，且在控制台（dashboard）中能看到一个工作区。
@@ -16,6 +14,10 @@ Openship 起初是一个人的空间：你自己。但真正的工作大多要�
 </Callout>
 
 ## 邀请某人
+
+如果你在本地使用桌面端，请先打开 **Settings → Instance → Move to a server**（设置 → 实例 → 迁移到服务器）。仅 API 安装选择 **Use through Desktop**（通过桌面端使用）；要同时发布控制台则选择 **Desktop + browser**（桌面端 + 浏览器）。桌面端会保持连接同一份远程数据，你的电脑离线时，邀请与 Webhook 也由那台服务器处理。参见[迁移你的控制面](/docs/guides/migrate-control-plane)。
+
+对仅 API 的实例，邀请页面会说明如何打开桌面端，并把邀请链接粘贴到 **Settings → Instance → More instance options → Connect to an instance**（设置 → 实例 → 更多实例选项 → 连接到实例）。接收者用自己的账号登录、接受邀请，并以分配的角色加入团队。该团队会出现在组织切换器中。
 
 <Steps>
 
@@ -51,16 +53,16 @@ Openship 起初是一个人的空间：你自己。但真正的工作大多要�
 
 ### 发送邀请
 
-按 **Send invite**（发送邀请）。Openship 会向该地址发送一封加入该组织的链接邮件。在对方接受之前，新人会显示在 **Pending invitations**（待接受邀请）之下。
+选择 **Email**（邮件）经由实例已配置的邮件服务发送，或选择 **Copy link**（复制链接）自行分享邀请。两种方式邀请的都是同一邮箱地址、同一所选角色。当邮件不可用时，会自动为你选中 **Copy link**。
 
-如果所选邮件通道不可用，操作会变为 **Create invite link**（创建邀请链接）。创建后，使用待接受邀请旁边的 **Copy**（复制）并自行发送链接。
+按 **Send invite**（发送邀请）或 **Create invite link**（创建邀请链接）。面板会显示可分享的链接；在被接受或撤销之前，邀请一直停留在 **Pending invitations**（待接受邀请）之下。
 
 </Step>
 
 </Steps>
 
 <Callout title="在自托管 Openship？" type="info">
-在自托管的安装上，邀请窗口还会多出一个 **Send via**（发送方式）选择：**Your mail server**（你自己运行的邮件服务器）或 **Openship Cloud**。只有当你配置过自己的邮件服务器时才选“Your mail server”；否则由“Openship Cloud”替你发送邀请。在 Openship Cloud 上不会出现这个选择——邀请总是替你发出。
+在 **Email** 模式下，投递菜单会显示由哪个邮件服务发送邀请。使用你已配置的邮件服务，或在已连接时使用 Openship Cloud。所选服务不可用时，面板会链接到相应设置。可复制的链接使用实例已发布的地址，从桌面端管理时也一样。
 </Callout>
 
 ## 每种角色能做什么
@@ -98,9 +100,9 @@ Owner、Admin 和 Member 是**粗粒度的高信任角色**。**Member** 可以�
 
 <Step>
 
-### 打开邮件中的链接
+### 打开邀请链接
 
-邀请邮件里有一条链接。点击后会打开一页，显示 **You're invited**（你被邀请了）（登录后则显示 **Join [workspace name]**）。
+从邮件或邀请你的人那里打开链接。它会打开一页，显示 **You're invited**（你被邀请了）（登录后则显示 **Join [workspace name]**）。
 
 </Step>
 
@@ -146,7 +148,7 @@ Owner、Admin 和 Member 是**粗粒度的高信任角色**。**Member** 可以�
 </Callout>
 
 <Callout title="邀请邮件一直没到" type="warn">
-先查垃圾箱。如果你在自托管并选择了 **Your mail server** 作为发送方式却没配置过，就把邀请改为 **Openship Cloud** 再发一次。也可以用 **Create invite link**，从待接受邀请旁 **Copy** 并直接发送。
+先检查垃圾邮件文件夹，再检查实例所选的邮件服务。你可以直接从 **Pending invitations**（待接受邀请）复制现有链接并发送，无需再创建一条邀请。发起新邀请时，若邮件投递不可用，请选择 **Copy link**。
 </Callout>
 
 <Callout title="“Failed to send invite”" type="error">

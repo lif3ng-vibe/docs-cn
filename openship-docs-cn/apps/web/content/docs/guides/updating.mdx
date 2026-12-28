@@ -5,9 +5,9 @@ description: 让你的 Openship 保持最新——一键桌面更新器、CLI �
 
 import { Step, Steps } from 'fumadocs-ui/components/steps';
 
-Openship 的新版本会不时发布——缺陷修复、新功能，偶尔还有安全补丁。更新是你获取它们的方式。可以把它想成手机上的更新按钮：Openship 检查是否有更新的版本，如果有，就把旧的换成新的。
+把桌面端或自托管安装更新到已发布的 OpenShip 版本。先审阅发布说明，备份安装数据与机密，更新之后核验服务健康状态。托管 Cloud 的更新由 OpenShip 代为操作。
 
-Openship 获取这些更新只有一个来源：项目的 **GitHub 公开发布页**。它**拉取**这些信息——向 GitHub 询问“有没有更新的版本？”。任何东西都不会被推到你的安装里，也没有任何 Openship 运营的服务器能伸进来改动你的应用。何时更新（以及是否更新）始终由你掌控。
+自托管的更新发现读取的是 GitHub 公开发布页。实际安装则经由你主动发起或显式启用的更新流程进行。
 
 <Callout title="值得知道">
 - **自动更新默认关闭**。有更新时 Openship 会告诉你；但不会背着你擅自安装（桌面应用可以，前提是你打开了该开关）。
@@ -33,6 +33,10 @@ Openship 获取这些更新只有一个来源：项目的 **GitHub 公开发布�
 <Tab value="Desktop app">
 
 桌面应用自己会更新——你只要点头同意。
+
+<Callout title="桌面端 0.8.0 与 0.8.1：需要手动更新一次" type="warn">
+如果更新器报告 **“Redirect was cancelled”**，请从 [GitHub releases](https://github.com/oblien/openship/releases) 下载修复后的 **0.8.2 或更新**版本的安装包。退出 Openship 并替换应用，不要删除其应用数据。你本地的项目、服务器与设置都会保留。严重安全公告走同一个下载器，因此把更新标记为严重也修不好这些较旧的已装版本。服务器/CLI 的更新不受此桌面端缺陷影响。
+</Callout>
 
 <Steps>
 
@@ -70,37 +74,23 @@ Openship 获取这些更新只有一个来源：项目的 **GitHub 公开发布�
 
 <Tab value="Self-hosted server (CLI)">
 
-自托管服务器（用 CLI 安装的）从终端更新。`openship update` 命令会把 CLI——它捆绑了 API 服务器——更新到最新发布。
+<Callout type="warn" title="更新之前先开一个独立的 SSH 会话">
+从你自己的终端连接服务器，或使用 VPS 提供方的控制台。OpenShip 内置的终端依赖本次更新要替换的 API。会话关闭时，较旧的更新器可能中途停下。即使已安装的更新器支持恢复，也请用独立的终端跟踪进度。
+</Callout>
 
-<Steps>
-
-<Step>
-
-### 运行更新命令
+使用与安装时相同的 Linux 账户和 `OPENSHIP_HOME`。先备份数据库与安装设置。在 Docker Compose 上，API、控制台与边缘容器重启期间会有短暂中断，请预留好。
 
 ```bash
 openship update
 ```
 
-Openship 检查 GitHub，如果有更新的版本就原地自我更新。如果你用的是**安装脚本**（默认方式），它会重新下载经校验和验证的发布包并替换进来——若某次发布需要更新的 Node 运行时，会先刷新运行时。如果你安装的是 **npm 包**，它会用你的包管理器重装（有 **bun** 就用 bun，否则用 **npm**）。如果你已是最新，它只会如实告知然后停下。
+对脚本安装，CLI 会下载并校验发布包；对 npm 安装则更新全局包。在 Compose 上，CLI 随后拉取镜像、重建控制面并等待就绪。这一步期间，已打开的控制台可能短暂显示 API 错误。在 Linux 上，即使 SSH 会话掉线，替换过程也会独立继续。用 `openship status` 查看运行中的服务。
 
-</Step>
+在改动运行中的 Compose 技术栈之前，更新器会保存一个私有的恢复检查点。拉取失败时它会还原配置；替换未通过就绪检查时，更新器会尝试从本地 Docker 缓存找回之前的控制面镜像，并把这次更新报告为失败。这不会撤销数据库迁移、不会恢复数据卷，也不会降级 CLI。请另行保留备份。
 
-<Step>
+更新会应用你的 [`docker-compose.override.yml`](/docs/guides/self-hosted-operations#自定义-compose-技术栈)。如果替换未通过就绪检查，回滚会恢复之前的 API、控制台与边缘镜像，但保留 override 的其余内容，下一次 `openship up` 会再次使用 override 中的镜像。如果是 override 里的某项设置导致失败，回滚也会失败。请修复或移除该设置，然后按[故障排查](#故障排查)所述运行 `openship update --recover`。
 
-### 在新版本上重启服务
-
-更新只是替换文件，但已在运行的服务器会继续跑旧版本，直到你重启它。把它拉起来：
-
-```bash
-openship up
-```
-
-这会在新发布上重启常驻服务，并自动获取匹配的控制台。
-
-</Step>
-
-</Steps>
+更新成功后，重新加载原先的控制台 URL 并打开 **Projects**（项目）。Compose 更新成功后无需再单独运行 `openship up`。即使 CLI 已是最新，再次运行 `openship update` 仍可能重建容器。
 
 <Callout title="只想知道有没有更新？" type="info">
 不做任何改动地检查一下：
@@ -124,18 +114,47 @@ openship update --via npm    # 或：--via bun
 
 ## 关于常开服务
 
-如果你用 `openship up` 启动过 Openship，它就以**常驻服务**的形式运行：机器重启后它再次启动，崩溃时也自我重启。这保证你的应用时刻在线。
-
-它**不会**做的是自行变更版本。它会一直跑启动时的版本，因此 `openship update` 之后，你要再运行 `openship up` 让它在新的发布上重启（`openship stop` 则把它停下来）。完整的服务命令见[安装](/docs/getting-started/installation)。
+对非 Compose 安装，CLI 会尝试重启已安装的系统服务。如果 CLI 要求你手动启动服务器，请用你原有的设置运行 `openship up`。服务命令见[安装](/docs/getting-started/installation)。
 
 ## 故障排查
+
+### 更新之后控制台无法连接 API，或登录失败
+
+命令结束后，请用最初的 Linux 账户检查安装。如果改过默认值，请使用 `docker compose ps` 显示的已发布地址与端口。
+
+```bash
+openship --version
+df -h / "$(docker info --format '{{.DockerRootDir}}')"
+cd "${OPENSHIP_HOME:-$HOME/.openship}/compose" || exit
+docker compose ps -a
+curl -sS --max-time 5 -o /dev/null -w 'API %{http_code}\n' http://127.0.0.1:4000/api/health
+curl -sS --max-time 5 -o /dev/null -w 'Dashboard proxy %{http_code}\n' http://127.0.0.1:3001/api/proxy/api/health
+```
+
+- 如果 API 检查失败，检查剩余空间以及 API、PostgreSQL 与 Redis 的状态。
+- 如果 API 返回 200 而代理失败，检查控制台日志与容器版本。
+- 如果两者都返回 200，用你常用的控制台 URL 打开 `/api/proxy/api/health`；若失败，检查为该 URL 服务的边缘、反向代理或隧道。
+- 如果三者都返回 200，用同一 URL 的浏览器无痕窗口再试。在开发者工具中打开 **Network**（网络），检查 `sign-in/email` 与 `get-session` 的状态。
+
+在本地查看最近的日志。分享时只提供打码后的错误行与状态码；密码、令牌、cookie、请求体与 `.env` 请保密。排查故障期间保留既有的卷与机密。
+
+```bash
+docker compose logs --since=30m --tail=80 api dashboard postgres redis edge
+```
 
 <Callout title="“Could not reach GitHub to check for updates”" type="warn">
 Openship 直接从 GitHub 拉取更新，所以检查需要联网——而且 GitHub 会限制同一地址的询问频率。稍等片刻再按 **Check now**，或稍后运行 `openship update`。如果一直失败，用你当初的安装方式手动重装（见[安装](/docs/getting-started/installation)）。
 </Callout>
 
 <Callout title="CLI 更新中途失败" type="error">
-`openship update` 要么重新下载经验证的发布包（安装脚本安装），要么用 bun 或 npm 重装全局包。这一步报错时，它会打印出需要手动运行的确切命令——复制并自己执行。然后用 `openship up` 重启。
+CLI 版本可能领先于运行中的容器。如果你的 CLI 在 `openship update --help` 中列出了 `--recover`，请用最初的安装账户、从独立的 SSH 会话运行以下命令。
+
+```bash
+openship update --recover
+openship status
+```
+
+恢复可以离线进行。当替换从未启动且原件仍在时，它会重试已保存的回滚，或修复较旧 Compose 更新遗留的重复容器。对含糊的重复它会拒绝处理。恢复失败时，保留检查点与本地镜像，查看服务日志并解决报告的错误后再重试。不要手动删除容器、卷或安装目录。
 </Callout>
 
 <Callout title="更新停止，提及 POSTGRES_PASSWORD 或 BETTER_AUTH_SECRET" type="error">
@@ -143,7 +162,7 @@ Compose 安装的生成机密只保存在 `~/.openship/compose/.env`。如果更
 </Callout>
 
 <Callout title="我更新了却还看到旧版本" type="warn">
-运行中的服务器还没重启。自托管服务器上重新运行 `openship up` 以在新版本上重启。桌面应用如果没自行重启，就彻底退出后再打开。
+对 Compose，把 `docker compose ps -a` 中 API、控制台与边缘的镜像标签与 `openship --version` 对比。若不一致，查看更新输出找出失败的步骤。桌面端如果没自行重启，就彻底退出后再打开。
 </Callout>
 
 ## 相关指南

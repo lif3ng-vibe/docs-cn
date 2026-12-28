@@ -1,19 +1,15 @@
 ---
 title: 定时任务
-description: 按计划运行维护操作——既有 Openship 代你管理的内置系统任务，也有你自己的定时命令。
+description: 在已连接或托管的服务器上运行命令，支持计划、重试、日志与通知。
 ---
 
-任务（job）是在你的实例上**按计划**运行的工作：既有 Openship 自动替你完成的维护操作，也有你想自己运行的命令。在控制台（dashboard）的 **Jobs**（任务）版块中可以找到它们。
-
-<Callout title="仅限自托管" type="info">
-任务功能存在于自托管（self-hosted）实例上。在 Openship Cloud 上，平台会替你处理这些维护工作，因此没有 Jobs 标签页。
-</Callout>
+任务（job）**按计划**、一次性、按需或在事件之后运行命令或已保存的 Actions 工作流。在自托管 Openship 与 Openship Cloud 中都可以在 **Jobs**（任务）下找到它们。
 
 每次运行都会被记录——上次运行时间、是否成功、耗时多久，以及输出内容。
 
 ## 内置任务
 
-Openship 自带一组系统任务，并替你保持其运行——无需任何设置：
+自托管安装还会显示 Openship 替你运行的系统任务。Cloud 的维护工作由平台单独管理；Cloud 客户看到的是自己的命令任务与已授权的备份计划。
 
 | 任务 | 作用 | 默认计划 |
 |---|---|---|
@@ -23,7 +19,7 @@ Openship 自带一组系统任务，并替你保持其运行——无需任何�
 | 审计日志清理 | 按你的保留设置修剪旧的审计记录 | 每天 |
 | 部署对账 | 收尾因连接中断而搁浅的部署 | 每 10 分钟 |
 
-对其中任何一个任务，你都可以**修改计划**、**启用/停用**、**立即运行**（Run now），并查看其**运行历史**。内置任务无法删除（它是 Openship 的一部分）——改为停用即可。
+实例管理员可以**修改计划**、**启用/停用**、**立即运行**（Run now），并查看其**运行历史**。内置任务无法删除（它是 Openship 的一部分）——改为停用即可。
 
 ## 自定义任务
 
@@ -34,6 +30,24 @@ Openship 自带一组系统任务，并替你保持其运行——无需任何�
 3. 保存。它会按计划自动运行，你随时可以**立即运行**。
 
 任务运行过程中可以实时查看其**输出**，每次运行都会连同结果一起保留在历史记录中。
+
+### 运行工作流
+
+在新建任务表单中选择 **Run workflow**（运行工作流），或在 Actions 工作流中选择 **Schedule with Jobs**（用 Jobs 排期）。选择一个启用了 `workflow_dispatch` 的工作流，填写它声明的输入，再选择计划或事件。runner 选择、机密与存储仍由工作流决定；Jobs 只负责控制它何时启动。
+
+历史与通知使用原始的 Actions 运行记录。打开该执行即可查看其依赖图、步骤日志与取消控件。成功依赖（success dependencies）会在工作流完成且其 worker 清理结束后触发。重放的定时器或依赖投递会复用其执行标识。停用工作流或撤销对它的访问授权，会阻止新的授权执行。
+
+runner 配置、触发器与项目部署规则参见 [Openship Actions](/docs/guides/actions)。
+
+### 在托管的 Openship 中选择服务器
+
+可以选择一台托管的 Cloud 服务器，或通过 Openship Manage 接入的自有服务器。用 **Add server**（添加服务器）接入你自己的服务器，或创建一台专用 Cloud 服务器。同一组织内可以选中多台服务器，让命令在每台服务器上都运行一遍。
+
+在 Cloud 服务器上，任务使用所选服务器的容量与用量额度。服务器必须处于运行状态，且其订阅与余额必须允许新的工作。任务绝不会自动开通或唤醒服务器。当计费阻止执行时，**立即运行**（Run now）会打开该服务器的套餐选项；计划触发的尝试则会把失败记录进运行历史。需要时可在 **Servers**（服务器）中开通或唤醒付费服务器。
+
+在 Manage 服务器上，命令经由已保存的 SSH 连接运行，并使用你服务器的资源。每个目标服务器的 Manage 访问都必须处于生效状态；每次尝试与重试都会重新检查访问。SSH 失败会让这次运行直接失败，命令不会落到 Openship 的控制面上执行。Manage 访问过期后，你仍可以查看、停用或删除已保存的任务。
+
+命令在服务器本机执行。要运行临时的容器任务，可在装有 Docker 的服务器上使用 `docker run --rm <image> <command>`。任务拥有该服务器命令的权限，因此配置或读取一个任务，除了 Jobs 权限之外，还需要对其所有目标服务器的管理访问权限。
 
 ## 计划（cron 表达式）通俗解释
 
@@ -64,7 +78,7 @@ Openship 自带一组系统任务，并替你保持其运行——无需任何�
 
 ## CLI
 
-在自托管的连接上下文中使用 `openship job`（别名 `jobs`）：
+在 Cloud 或自托管的连接上下文中使用 `openship job`（别名 `jobs`）：
 
 ```bash
 openship job list
@@ -83,6 +97,6 @@ openship job delete <key> --yes
 
 请使用 `list` 或 `create` 返回的任务 **key**，而不是其数据库 ID。一次性任务传 `--schedule once --at <ISO-timestamp>`；仅手动执行的任务传 `--schedule manual`；周期性任务使用 `--cron`。
 
-`create` 和 `update` 都接受 `--file <path>` 参数，内容为 Jobs API 的 JSON 请求体。可用它指定 `env`、`secrets`、`serverIds`、`retry`、`timeoutMs`、`dependsOn`、`triggerEvents` 或 `notifyConfig`，也可以用它提供完整的任务配置。命令行显式参数优先于文件中的值；更新时只发送已提供的字段。含密钥（secrets）的文件请妥善保管。API 会对静态存储的密钥加密。
+`create` 和 `update` 都接受 `--file <path>` 参数，内容为 Jobs API 的 JSON 请求体。可用它指定 `workflowId` 与 `inputs`，或 `env`、`secrets`、`serverIds`、`retry`、`timeoutMs`、`dependsOn`、`triggerEvents` 或 `notifyConfig`，也可以用它提供完整的任务配置。命令行显式参数优先于文件中的值；更新时只发送已提供的字段。含密钥（secrets）的文件请妥善保管。API 会对静态存储的密钥加密。
 
 `--json` 返回不带信封（envelope）的 API 数据。跟随的运行会以 JSON 事件流式输出。不带 `--follow` 时，`run` 会立即返回一个自定义运行 ID；带 `--follow` 时，CLI 会等待运行结果，失败或输出流中断时以非零状态码退出。内置任务直接返回其摘要。`logs` 不带 `--follow` 时显示已存储的输出，带 `--json` 时显示完整的运行记录。

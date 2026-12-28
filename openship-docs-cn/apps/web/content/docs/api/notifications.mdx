@@ -239,16 +239,16 @@ openship notification subscription set application.failure:proj_123 --channel ch
 openship notification subscription list
 ```
 
-项目订阅不会停用既有的工作区级订阅。你的应用还需要[写入一条结构化的失败行](/docs/guides/logs-monitoring#application-failure-alerts)。
+项目订阅不会停用既有的工作区级订阅。你的应用还需要[写入一条结构化的失败行](/docs/guides/logs-monitoring#应用故障告警)。
 
 如果一次扫描中同一项目有多个失败分组到期，OpenShip 会为每个已订阅渠道发送一条告警。主失败保留其惯用的 `level`、`journey`、`code` 与 `count` 字段。
-错误的优先级高于警告，其次按更高计数优先。Webhook 消费方可以在 `payload.additionalFailures` 中读取其他最多 63 个分组的同样四个字段。只有一个失败分组时会省略该数组。`payload.scannedAtMs` 是以 Unix 毫秒计的扫描时间。参见[提醒计划](/docs/guides/logs-monitoring#when-you-get-a-reminder)。
+错误的优先级高于警告，其次按更高计数优先。Webhook 消费方可以在 `payload.additionalFailures` 中读取其他最多 63 个分组的同样四个字段。只有一个失败分组时会省略该数组。`payload.scannedAtMs` 是以 Unix 毫秒计的扫描时间。参见[提醒计划](/docs/guides/logs-monitoring#提醒计划)。
 
 ### 慢响应订阅
 
 先在项目上启用 **Top Paths**。工作区使用 `application.slow`，单个项目使用 `application.slow:proj_123`。每条通知会归组到期的路由。
 `payload.route`、`payload.maxMs` 与 `payload.count` 描述最慢的那条。`payload.additionalRoutes` 列出其余的。
-参见[慢响应告警](/docs/guides/logs-monitoring#slow-response-alerts)。
+参见[慢响应告警](/docs/guides/logs-monitoring#慢响应告警)。
 
 ## 组织默认项
 

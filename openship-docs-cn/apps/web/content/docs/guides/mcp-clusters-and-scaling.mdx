@@ -5,6 +5,17 @@ description: 通过现有引擎工作流连接服务器、扩缩容应用与数�
 
 Openship 的 MCP 工具与控制台（dashboard）和 SDK 使用相同的 HTTP 路由、授权与引擎操作。获取 `cluster-and-scale` 提示可获得一份按顺序编排的工作流；用 `tools/list` 可查看你的实例上可用的确切输入 schema。[生成的目录](/docs/api/mcp-tools)列出了每个工具，并解释了仅限 HTTP 的路由。
 
+## 在 Topology → Scale 中选择目标
+
+打开 Scale 不会动你当前的部署。当你希望调度器维持特定的实例数量时，就选择一个目标。单台 VPS 可以运行多个实例，但它们都依赖这台机器。
+
+| 你要运行的内容 | 从哪里入手 | 限制 |
+| --- | --- | --- |
+| 单台 VPS 上的 Docker Web 应用 | 在该服务器上接入一台已有的 Swarm 管理节点。符合条件的应用可以原地迁入。 | 为切换预留备用容量。本地文件无法随应用一起迁移。 |
+| 新的 Docker Compose 项目 | 在首次部署之前选择 Swarm。 | 副本数只作用于无状态服务。带本地卷的服务会以单实例留在管理节点上。 |
+| 需要共享存储的应用或 worker，或托管的 PostgreSQL / Redis 数据库 | 准备一个 K3s 集群。共享卷与数据库分别单独配置。 | 数据库复制有自己的一套控制。K3s 无法把 Compose 项目作为一个整体来安置。 |
+| 静态站点或由提供方管理的发布 | 保持其现有的托管目的地。 | 应用副本控制不适用。 |
+
 ## 支持的功能
 
 | 能力 | 当前行为 |
@@ -15,20 +26,72 @@ Openship 的 MCP 工具与控制台（dashboard）和 SDK 使用相同的 HTTP �
 | 应用扩缩容 | 为单个应用或 worker 设置 1–100 个副本，无需重新构建镜像。支持项目自有的共享文件。 |
 | 共享文件 | 保留两到三份独立副本、跨服务器挂载、扩容、安排外部备份，以及恢复到新卷。 |
 | 恢复 | 检查日志与观测到的 pod、重试失败的安装、重新部署或回滚保留的应用镜像，并按依赖顺序移除资源。 |
-| 托管数据库 | PostgreSQL 副本、Redis 分片、备份、恢复与导入到新数据库，还包括 PostgreSQL 17 升级到 18 的升级副本，以及显式的连接替换。 |
+| 托管数据库 | PostgreSQL 主库/读副本、带 Sentinel 的 Redis 复制或分片式 Redis Cluster、备份、恢复与导入到新数据库，还包括 PostgreSQL 17 升级到 18 的升级副本，以及显式的连接替换。 |
 | 策略驱动的自动扩缩容 | **未实现**。CPU/流量阈值、自动节点置备和持续运行的自动扩缩容控制器均不可用。 |
 | 在线变更 worker | **未实现**。变更集群成员需要先移除其运行时。 |
-| Compose 应用扩缩容 | **此集群应用路径不支持**。节点本地 bind mount 与 Docker 私有链接也需要单独迁移。托管数据库有各自的生命周期。 |
+| Compose 应用扩缩容 | 在已接入的 Docker Swarm 管理节点上受支持；**Kubernetes 应用路径不支持**。节点本地 bind mount 与 Docker 私有链接也需要单独迁移。托管数据库有各自的生命周期。 |
 
 Kubernetes 可以在准备好的集群内替换失败的应用 pod。该恢复行为不会开通新服务器，也不会实现 Openship 的自动扩缩容策略。
 
+## 从拓扑快速扩缩容
+
+在 **Project → Topology**（项目 → 拓扑）中选中一个应用节点并选择 **Scale**（扩缩容）。修改实例数量，核对当前数量与请求数量，然后应用。随后会打开常规的部署进度，并复用现有镜像。活跃发布或配置发生变化时需要重新审视一遍。ready 实例的数量来自运行时观测，而不是请求的数量。
+
+对需要安装运行时的既有计算集群，**Prepare scaling**（准备扩缩容）会在当前界面内联打开共享的安装面板。关闭会保留该操作；重新打开会读取已保存的进度。**Continue with this cluster**（继续使用此集群）会重新检查就绪状态，并带着工作负载草稿返回而不部署它。新建网络与新建计算集群仍走各自的基础设施安装流程。
+
+托管数据库节点有 **Scale**（扩缩容）视图。PostgreSQL 公开的是读副本数量：2 表示一个主库加两个副本。由操作符管理的独立 PostgreSQL 数据库可以原地增加副本，并保留其标识、写入地址、凭据与主库数据。每个副本有自己的磁盘，运行在另一台所选服务器上。这不会把任意的 Docker、Compose 或外部管理的数据库转换成原生集群；那些数据库需要显式的数据导入与连接切换。
+
+Redis **Replication**（复制）使用单一主库、若干副本和三个 Sentinel 投票者；**Redis Cluster** 把数据按分片划分，并要求客户端兼容。在这两种模式之间切换，会基于一份经过验证的备份创建一个独立的数据库。变更分片数量需要一份备份和一次经过审核的再平衡。支持增加 Redis 副本；减少其数量则被阻止，因为当选的主库可能正占用一个仅按数量缩减时会被移除的实例。
+
+PostgreSQL 集群保留既有的必选同步副本策略。只有一个读副本时，失去它可能导致写入暂停；两个读副本能提供更多余量。副本端点可能有延迟，由应用自行决定哪些查询走读连接。扩缩容不会自动拆分 SQL 查询。
+
+桌面版与自托管控制器可以为已注册的 Linux 服务器组建集群。OpenShip Cloud 支持在通过组织的[云账号目标](/docs/guides/cloud-account-destinations)开通的就绪 AWS 与 Azure 虚拟机上组建集群。创建集群前，先用网络能力检查符合条件的 server ID。应用扩缩容改变的是所选服务器上的副本数量；额外的机器需要显式开通。Kubernetes 扩缩容单个应用；Docker Swarm 还支持 Compose 项目。
+
 ## 前提条件与工作区
 
-使用自托管或桌面版 Openship 控制器，并已注册可通过 SSH 访问的 Linux 服务器。网络与运行时变更需要服务器舰队管理权限以及对每台所选服务器的访问权限。仅授予一台服务器的授权并不能授权整个集群的操作。这些工具在托管版 Cloud 控制器上不可用；桌面控制器仍可管理远程服务器。
+网络与运行时变更需要服务器舰队（fleet）管理权限以及对每台所选服务器的访问权限。自托管与桌面版安装通过 SSH 使用已注册的 Linux 服务器。在 Cloud 上，请先核对符合条件的服务器列表。普通的 Cloud 工作区应用保持其托管部署路径不变。
 
 先调用 `get_permissions_workspaces`。在**每次**工具调用的顶层传入所选的 `organizationId`。绑定到某组织的凭据无法选择其他工作区。私有网络 ID、计算集群 ID、运行时 ID、项目 ID 和部署 ID 标识的是不同的资源。
 
 若从源码构建，请配置所有集群节点都能使用的镜像仓库与[镜像仓库凭据](/docs/api/credentials)。构建服务器必须能够推送镜像，每个节点必须能够拉取镜像。
+
+## 已有的 Docker Swarm
+
+符合条件的控制器可以接入一台已有的 Linux Swarm 管理节点，而无需安装 Kubernetes，也不会改动其已有的技术栈。在 **Servers**（服务器）中打开该管理节点的 **Docker Swarm** 卡片并选择 **Use for deployments**（用于部署）。API 与 CLI 使用同一操作：
+
+```bash
+openship server swarm SERVER_ID --details
+openship server connect-swarm SERVER_ID --name "Production Swarm"
+```
+
+MCP 暴露 `post_system_servers_by_id_swarm_connect`；在请求体中提供服务 `id`、显示 `name` 和 UUID `requestId`。响应丢失后复用同一请求 ID。注册会校验管理节点、机器与集群身份并把它们一起保存。它不会初始化 Swarm、加入节点、导入技术栈或改动外部服务。
+
+### 在单台 VPS 上运行多个实例
+
+一个活跃的 Swarm 管理节点就足够了。在单节点 Swarm 上，所有实例共享这台 VPS 的 CPU、内存与可用性。第二个实例可以承接更多请求，但主机一旦故障，整个应用仍会一起下线。之后如果增加 worker，Swarm 可以把实例安置到其他符合条件的节点上。
+
+1. 如上所述，在 **Servers**（服务器）中接入管理节点。
+2. 把新项目存为草稿。打开 **Topology → Scale**（拓扑 → 扩缩容），在 **Run on**（运行于）下选择已接入的 Swarm。如果项目的服务器本身就是已接入的管理节点，可以直接选择它的 Swarm。
+3. 设置实例数量，确认安置规则，然后选择 **Review deployment**（审视部署）。源码构建需要镜像仓库；预构建镜像使用其仓库摘要（digest）。
+4. 后续变更时，在同一标签页调整 **Instances**（实例数），核对数量并应用。部署完成后检查 **Ready instances**（就绪实例）。数量保持固定，直到你再次修改。
+
+### 把运行中的 Docker 应用迁到 Swarm
+
+对于已注册的自托管或桌面版服务器上的单个无状态 Web 容器，把同一台服务器接入为 Swarm 管理节点。在 **Topology → Scale** 中选择它的 Swarm、设置数量，并确认应用把重要数据存放在外部。本地构建的镜像需要指定一个所有节点都能访问的仓库，并审视谁有权限从中拉取镜像。选择 **Review migration**（审视迁移），再选择 **Move to Swarm**（迁移到 Swarm）。
+
+OpenShip 会检查运行中的容器、镜像与挂载。它复用当前镜像，启动新实例并验证路由，然后才退役 Docker 原来的容器。请为两个发布预留足够的空闲内存与 CPU。切换期间流量可能短暂中断。项目、域名与部署历史保持不变。当前集群上的发布支持回滚。
+
+如果检查失败，查看部署日志并确认原有 URL 仍然可用。若无法确认路由已恢复，请先检查两个发布再决定移除哪一个。OpenShip 不会复制容器内的文件。Compose 技术栈、数据库、挂载的存储、worker、附属服务、上传内容、没有活跃发布的项目，以及迁往另一台服务器，都需要单独的迁移方案。
+
+API 与 MCP 客户端应先读取项目的集群状态。仅当 `canMigrateToSwarm` 为 true 时，才把审视过的 `expectedUpdatedAt`、`expectedDeploymentId` 与 `replicas` 提交给现有的扩缩容操作，并在其中附带 `migration`：所选的 `clusterId`、`stateless: true`、`acknowledgeDowntime: true` 以及必填的 `imageRepository`。然后轮询返回的部署 ID。常规的目标编辑无法移动有部署历史的项目。
+
+对项目集群 API，选择 Swarm 时要发送 `acknowledgePlacement: true`；Kubernetes 则使用 `stateless: true`。
+
+Swarm 复用共享的环境变量解析、构建、部署记录、路由、日志、副本变更与回滚工作流。带命名卷或镜像声明卷的服务保持单实例并固定在已接入的管理节点上。无状态服务按所选实例数量分布在镜像架构相符的符合条件的 Linux 节点上。配置文件以发布专属的 Swarm secret 形式挂载。现有 Edge 通过私有的管理节点网关访问任务，不会自动发布集群范围的 ingress。
+
+此后的 Swarm 替换会先停止旧服务再启动新服务，因此要预期一次短暂中断。就绪检查失败时，只有确认候选服务已停止后才会恢复旧服务。如果管理节点没有确认候选服务已创建，自动恢复会让旧服务保持停止状态；重试前请先检查失败的部署与管理节点。回滚恢复的是先前的**镜像与配置**，而不是先前的数据库内容。删除项目会保留卷，除非你显式选择擦除。断开集群前必须先移除其 Openship 项目与保留的部署；它绝不会运行 `swarm leave`。
+
+当前版本不提供集群/节点管理、既有技术栈的迁移、global/job 调度模式、原生滚动更新策略、共享/分布式存储、GPU 调度、按服务的 swap 控制、主机 bind mount、共享的进程/网络命名空间、任务终端，或任务资源的聚合度量。静态文件部署必须使用一个提供服务的容器。有状态数据不会故障转移到其他节点。成员管理请使用 Docker 自己的集群工具，数据恢复请使用备份。Openship 既有的 Kubernetes 数据库操作符与存储工具仍仅限 Kubernetes。
 
 ## 1. 检查或准备私有网络
 
@@ -197,7 +260,15 @@ Kubernetes 可以在准备好的集群内替换失败的应用 pod。该恢复�
 
 ## 数据库与备份工作流
 
+PostgreSQL 模板支持 Kubernetes 1.34、1.35 和 1.36。新集群会安装 1.36 通道中最新的 K3s 补丁版本。如果你的集群已经在跑 1.37，请为 PostgreSQL 在受支持的版本上另行开通一个集群。重试运行时安装会使用该集群已保存的版本。
+
 托管 PostgreSQL/Redis 操作请获取 `cluster-database` 提示。数据库副本与应用副本相互独立。数据库变更使用 `expectedSequence`；创建使用稳定的 UUID `requestId`。连接变更会保存环境变量值，应用这些值需要单独重新部署应用。
+
+要共享一个就绪的原生 PostgreSQL 或 Redis 数据库，打开它的面板并选择 **Use in a project**（在项目中使用）。在同一组织、同一原生集群内选择一个消费方项目。你需要对两个项目都有写权限。OpenShip 会保存一条加密的连接 URL 和一个显式的数据库引用，然后授予消费方应用的命名空间对数据库端口的私有访问。源项目保留数据库、备份与存储的所有权。
+
+现有的 SDK、HTTP 与 CLI 连接操作使用同一流程。读取源端的 `projects.getAppConnection(sourceProjectId)`，选择带 `sourceDatabaseId` 的输出；把它的 `id` 连同 `mode: "internal"` 传给 `projects.createConnection(targetProjectId, input)` 或 `projects.connectBundle(targetProjectId, input)`。[CLI 连接命令](/docs/cli/reference/project/connections)接受同样的 JSON 输入。凭据保存在机密环境变量中；只复制私有 URL 而不创建连接，并不会授权另一个原生项目访问。
+
+如果网络策略更新失败，操作会报告失败。用相同的输入重试即可对齐已保存的授权而不会重复创建。断开连接会先撤销私有访问，再移除引用及其环境变量值。重新部署消费方项目，以从其运行中的发布里移除旧的连接值。Kubernetes 网络策略并不保证终止已建立的数据库会话。只要仍有连接或运行中的托管应用引用数据库，删除数据库就会被阻止；把消费方移到其他目的地之前，需要先断开其原生数据库链接。
 
 PostgreSQL 和 Redis 备份使用符合条件的 S3 备份目标。在用 `restoreFrom.databaseId` 和 `restoreFrom.backupName` 创建**新**数据库之前，先确认原生备份已完成。Redis 快照的一致性以分片为单位，而不是跨整个集群的事务。变更 Redis 分片数量需要一份经过验证的近期备份，并在审视变更后传 `confirmRedisRebalance: true`。
 
@@ -214,3 +285,32 @@ PostgreSQL 和 Redis 备份使用符合条件的 S3 备份目标。在用 `resto
 扩缩容发布门禁在一次性基础设施上设有应用、共享存储和数据库三条独立验证路径。应用路径会驱动 MCP 请求穿过认证、引擎、镜像仓库、Kubernetes 和 OpenShip Edge。存储路径使用 Linux/systemd/SSH 主机进行安装、共享写入、备份/恢复和磁盘复制重建。数据库测试则演练真实的操作符、数据、副本/分片变更、恢复、Docker 导入和升级副本。
 
 最新的原生存储与数据库验证路径尚未完成本地验收。专项检查和较早一次应用路径通过并不能证明已达到生产就绪。测试夹具也无法证明提供方防火墙、每一种 Linux 发行版、真实的 WireGuard 置备、ACME 或生产故障域。发布之前请先运行原生发布任务和基础设施验收。
+
+## 写入与读取数据库连接
+
+带副本的 PostgreSQL 数据库提供一个写入端点和一个读取端点。主库可以同时服务读与写；读取端点会选择副本。可以通过一次操作、用不同的生产环境变量把两者都连接上：
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 6,
+  "method": "tools/call",
+  "params": {
+    "name": "post_projects_by_id_cluster_databases_connect",
+    "arguments": {
+      "organizationId": "org_example",
+      "id": "project_id",
+      "body": {
+        "databaseId": "database_id",
+        "expectedSequence": 7,
+        "envKey": "DATABASE_URL",
+        "readEnvKey": "DATABASE_READ_URL"
+      }
+    }
+  }
+}
+```
+
+使用数据库当前的 sequence 以及既有的 `connectClusterDatabase` SDK 操作或其生成的 MCP 工具。省略 `readEnvKey` 可保留既有的读绑定；传 `null` 则断开它。默认连接仍是写入端。值会被加密；更新会拒绝与不属于该数据库连接的变量发生冲突。按常规审视部署，把变更后的环境变量交付给运行中的应用。
+
+**Use in project**（在项目中使用）会为同一原生集群、同一组织内的另一个项目分别暴露读取与写入输出。连接授权在部署与恢复时会重新校验。只要本地或共享的读连接仍然存在，移除最后一个 PostgreSQL 副本就会被阻止；先断开或改接这些消费方并部署其更新后的连接，然后再缩回单实例。在移除最后一个读副本之前，运行时也会检查应用的活动引用。

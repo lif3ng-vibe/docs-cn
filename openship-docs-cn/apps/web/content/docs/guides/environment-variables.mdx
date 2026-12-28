@@ -1,17 +1,17 @@
 ---
 title: 环境变量与机密
-description: 给应用配置设置项与机密——在 Configuration 标签页或 CLI 里添加，敏感值保持遮蔽，改动生效无需完整重建。
+description: 配置共享的构建输入与服务运行时覆盖，保护机密，并把改动应用到目标工作负载。
 ---
 
 import { Step, Steps } from "fumadocs-ui/components/steps";
 
-大多数应用跑起来都需要几条信息：数据库地址、API 密钥、一个"我在生产环境吗？"的旗标。这些就是**环境变量（environment variable）**——应用启动时读取的一小撮有名字的设置。把它们想成你递给应用的便利贴：`DATABASE_URL = ...`、`STRIPE_KEY = ...`。Openship 替你保管这些便签，每次构建与运行时递给你的应用，并把敏感的藏起来，让别人没法从你背后偷看。
+管理构建输入和运行时配置，而无需把机密提交进源码。共享的项目值、Compose 值与服务覆盖各有各的作用域。轮换一个被多个服务使用的值之前，先确认它的作用域和生效方式。
 
 <Callout title="先准备好这些">
 
 - 一个已在 Openship 创建的项目（还没有的话，从[从 GitHub 部署](/docs/guides/deploy-from-github)开始）。
 - 你想设置的名字与值——比如 `DATABASE_URL` 和它的连接字符串。
-- 别的不需要。Openship 替你加密并存储这些值。
+- 编辑项目或服务的权限，以及一套套用或重建受影响工作负载的计划。
 
 </Callout>
 
@@ -21,9 +21,13 @@ import { Step, Steps } from "fumadocs-ui/components/steps";
 
 <Step>
 
-### 打开 Configuration 标签页
+<span id="open-the-configuration-tab" />
 
-前往你的项目并打开 **Configuration** 标签页。找到 **Environment variables** 卡片，点 **Edit**。面板会展开，显示你已有的变量（空着也没关系——全新应用往往没有）。
+### 选择环境作用域
+
+对运行中的工作负载，打开 **Services → 选一个服务 → Environment**。单应用与 Compose 服务使用同一个编辑器。
+
+对于共享的构建输入，打开项目设置中的 **Project environment**。单应用的快捷入口会打开它的服务编辑器。编辑一个继承来的值之前，先看清每行的来源。
 
 </Step>
 
@@ -31,9 +35,15 @@ import { Step, Steps } from "fumadocs-ui/components/steps";
 
 ### 添加一个变量
 
+在项目环境中，选择 **Build & runtime**、**Build only** 或 **Runtime only**。新环境默认打开 **Build & runtime**。新增行、粘贴文本和拖入 `.env` 文件都使用当前选中的标签页。
+
 点 **Add variable**。你得到一行两个框：左边是 **KEY**（名字，如 `DATABASE_URL`），右边是**值**。两个都填上。
 
 需要多少行就加多少行。要删一行，点行末的垃圾桶图标。
+
+**Add variable** 也在顶部工具栏里，会在长列表的顶部插入一行。选择 **Edit as text** 可以把这个卡片切换为所选作用域的 `.env` 文本域。它接受 `KEY=value` 条目、注释和带引号的多行值。**Edit as rows** 切换回来。编辑后选择 **Apply changes** 回到行视图，然后照常保存或部署。移除一个条目即移除该变量。
+
+已保存的值保持为 `••••••••` 遮蔽。把该占位符留在原来的键上即保留已存值；也可以输入替换值，包括空值。打开文本编辑不会揭示机密。由连接管理的变量必须保持不变。语法无效或重名会阻止 Apply，Cancel 会丢弃文本草稿。
 
 </Step>
 
@@ -69,6 +79,25 @@ import { Step, Steps } from "fumadocs-ui/components/steps";
   保存的修改立即入库，但**正在运行的应用在下一次部署前仍然用着旧值**。如果已有东西在线上，Openship 提供一条捷径把改动立刻推出去——见下文[不重建就生效](#不重建就生效)。否则新值在你下次部署时生效。
 </Callout>
 
+## 把运行时变量链接到 OpenBao 或 Infisical
+
+1. 在 **Settings → Connections** 中添加 **OpenBao** 或 **Infisical**。为其机器身份授予对这些工作负载可能用到的机密路径的读取权限。OpenBao 需要输入 AppRole role ID、secret ID 和 KV v2 挂载；Infisical 需要输入 Universal Auth 的 client ID 与 secret、project ID 和 environment slug。
+2. 把该连接授予具体的 Openship 项目和环境。该项目的编辑者可以选择机器身份可读的机密。两个项目需要不同访问权限时，使用不同的身份。Openship Cloud 要求一个公网可达的 HTTPS 源；自托管与桌面安装可以使用控制端可达的私有 HTTPS 源。
+3. 在项目或服务的 **Environment** 编辑器中选择 **Link external secret**。例如，把应用变量 `DATABASE_URL` 链接到 OpenBao 机密 `payments/database` 的 `url` 字段。Infisical 则输入文件夹路径和机密名称。
+4. 重新部署该工作负载。一次全新部署读取当前版本；轮换在下一次部署时生效。重试保留的构建或回滚则请求为该发布记录的版本。如果访问已被撤销或该版本已被删除，部署会在替换运行中的工作负载之前停止。
+
+应用在运行时环境中拿到解析后的值。构建和控制台只使用引用。在提供方处保留历史版本的时长，以你需要回滚的时间为准。撤销授权会阻止未来的读取。要移除已注入的值，请替换或停止已在运行的工作负载。
+
+## 构建日志与 Docker secrets
+
+生成的 Docker 构建通过临时的 BuildKit secret 挂载传递环境变量。工作区准备、安装和构建命令可以使用这些值，而不会把它们嵌进生成的 Dockerfile 或镜像历史。构建主机上必须可用 BuildKit。Cloud 与受保护的 SSH 构建使用现有 worker；使用原生 BuildKit 的受信任 SSH 服务器同样会收到 secret 挂载。带显式 CPU/内存限制的 Docker Engine API 构建必须使用受保护的服务器 worker，因为 Engine API 在 BuildKit 下无法强制这些限制。
+
+部署日志在实时流式输出和存储之前就遮蔽已配置的环境变量值，包括在编辑器中未标记为机密的值。失败摘要与通知采用同样的保护。Shell 引号包裹、JSON 转义和多行值都被覆盖；应用自己对值做的编码或转换无法可靠识别。请避免在应用代码里打印凭据。
+
+仓库里的 Dockerfile 保持其既有的构建参数行为。Docker 的 `ARG` 和 `ENV` 可能把值留在镜像元数据或层里，因此不应承载私密的仅运行时值。框架也可能有意把公开的构建变量烙进浏览器资产。日志遮蔽不会让那些资产变私密，也不会改变你的构建能拿到哪些变量。
+
+这层保护只适用于新构建。如果更早的构建暴露过凭据，请轮换那些凭据，并删除受影响的历史部署日志以及保留在通知或备份中的副本。
+
 ## 你的应用何时能见到这些值
 
 项目级变量在**两个时刻**可用：
@@ -82,6 +111,13 @@ import { Step, Steps } from "fumadocs-ui/components/steps";
 ARG NEXT_PUBLIC_API_URL
 ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
 RUN npm run build
+```
+
+对 Git 源，Openship 还会传入 `OPENSHIP_COMMIT_SHA`：本次部署所构建的提交，手动与自动部署一视同仁。它优先于同名变量，因此请用它而不是存储的字面量来标记镜像的修订版本：
+
+```dockerfile
+ARG OPENSHIP_COMMIT_SHA
+LABEL org.opencontainers.image.revision=$OPENSHIP_COMMIT_SHA
 ```
 
 项目环境是共享的构建/运行时层。多服务项目的 `services[].env` 不同：它在运行时只属于那个服务本身，绝不会泄进镜像构建。当某个镜像需要明确的仅构建期值，或者你想记录它继承了哪个共享键时，在 `openship.json` 中添加 `services[].buildArgs`：
@@ -109,7 +145,13 @@ RUN npm run build
 
 打开 **Services → 选一个服务 → Environment**，可以看到它生效的已保存变量。列表包括 Compose 值、共享项目变量与显式的服务覆盖，每行带一个来源标签。这些值由 Openship 存储；部署服务器离线时列表依然可用。
 
-编辑一个继承来的值，等于为该服务创建一条覆盖。保存只改动你编辑过的行；不会把其他继承值复制成覆盖。移除一条覆盖会恢复继承值（如果存在）。要移除继承的键，请到它的 Compose 或项目源上移除。其他会话产生的冲突修改在保存前会被拒绝。
+当你编辑一个继承的项目值或直接的 Compose 引用（如 `TOKEN: ${TOKEN}`）时，**Save** 会显示受影响的服务。选择 **Only this service** 创建一条覆盖，或选择在共享项目源处更新某些值。派生值（比如使用该令牌的连接 URL）也会进入审核。既有的服务覆盖保持独立。
+
+共享变更会与你其他的编辑一起保存。如果审核之后配置又变了，Openship 会请你再审一次。保存不会重启容器：请用 **Apply & restart** 或逐个重新部署受影响的服务。镜像构建期间使用的设置需要重建。
+
+这里编辑的是 Openship 里存储的配置，而不是你仓库里的文件。字面量 Compose 值和已展开的导入不会构成共享源；名字或值相同也绝不自动建立关联。想要一个共享可编辑的值，请使用项目变量和 Compose 引用。
+
+保存只改动你编辑过的行；不会把其他继承值复制成覆盖。移除一条覆盖会恢复继承值（如果存在）。要移除继承的键，请到它的 Compose 或项目源上移除。其他会话产生的冲突修改在保存前会被拒绝。
 
 在一次普通的服务部署中，最高优先级的值按此序取胜：
 
@@ -143,9 +185,9 @@ Openship 的变量**按环境分开保存**，所以测试配置与线上配置�
 
 ## 不重建就生效
 
-为了改个设置就重建应用太慢了——你的*代码*什么都没变。所以当你保存了一个环境变量改动而项目已经部署过，编辑器会出现一个 **Apply (restart, no rebuild)** 按钮。
+仅运行时的变更可以复用现有镜像。保存这些值，然后对该工作负载使用可用的套用操作。构建期间消费的值需要重建。
 
-按下它，Openship 用它已构建好的镜像重建运行中的容器，把新值注入。不用 git clone，不用构建——只是一次快速重启。这是推出一个改过的键或轮换过的机密最快的方式。
+按下它，Openship 用它已构建好的镜像重建运行中的容器，把新值注入。不用 git clone，不用构建——只是一次快速重启。适用于不改变构建产物的运行时配置或凭据变更。
 
 在终端里，`openship deploy --refresh`（见下文）通过一次部署应用环境变量变更，不重新构建。
 
@@ -245,3 +287,19 @@ openship service env set web -p my-stack -e preview API_URL=https://staging.exam
     description="给 docker-compose 技术栈里的每个服务各配各的变量。"
   />
 </Cards>
+
+## 构建期变量与命令迁移
+
+已保存的项目变量会提供给安装与构建命令以及运行时进程。服务变量为该服务覆盖项目值。这适用于所有托管技术栈构建器，包括 Node/Bun、Python、PHP、Ruby 和编译型技术栈。自定义 Dockerfile 必须自己声明并消费它的构建参数。面向浏览器的变量（如 `NEXT_PUBLIC_*` 和 `VITE_*`）会被编译进客户端资产：改动后请重建，并且绝不要把机密放进去。
+
+构建设置会对出现在命令开头或位于 `&&`、`;` 等 shell 分隔符之后的内嵌变量给出警告。**Move to Environment** 会在一次事务中移除字面量的前导赋值并保存其值。链式赋值需要手工编辑以保留其作用域。值相等的既有条目保留；值冲突或并发编辑命令会中止迁移。Shell 展开和命令替换需要手工编辑。值会被加密并遮蔽；警告与审计记录只包含变量名。项目保存之前，导入向导也支持同样的操作。
+
+安装之前，托管构建器会检查所选应用的 `.env.example` 中的空声明，并对未配置的名字给出警告。这只是建议性的，因为空示例可能是可选的。该文件从不被执行。Compose 的必需变量表达式保留其现有的阻塞式校验。
+
+## 托管产物与构建缓存
+
+Next.js standalone 构建使用生成的 manifest 定位应用服务器，保留完整的追踪工作区，并把 `.next/static` 和 `public` 复制到该服务器旁边。默认启动会自动选择正确的入口和工作目录。Nuxt 通过同一个技术栈注册表使用其自包含的 `.output` 服务器。其他技术栈保留各自注册的运行时命令；自定义命令仍然优先。无效的根目录会在安装前失败；显式指定的 Next standalone 服务器路径无效时，会给出清除该覆盖的指引。
+
+受支持的 Docker 构建器使用托管的包与框架缓存。构建设置会检测旧式的手工缓存挂载，并且只有在一次使用相应托管缓存路径的部署成功之后，才提供 **Use managed caches**。迁移会移除配置挂载并保留既有的卷数据。普通的应用数据挂载不在其列。缓存路径来自各个包管理器和技术栈定义，因此这也覆盖 Python、PHP、Ruby、Go、Rust、Java 和其他已注册的构建器。
+
+构建日志会报告观测到的 Docker 层缓存命中与未命中、托管缓存路径，以及在有先前耗时可用的构建期对比。层的复用并不能证明运行中的构建步骤里有包缓存命中。不受支持的构建器保留其原有缓存行为和手工挂载。
