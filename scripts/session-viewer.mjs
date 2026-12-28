@@ -392,7 +392,7 @@ export function extractBranchTree({ workdir, branch = DEFAULT_BRANCH, maxRuns = 
     return r;
   };
   const fetch = git(['fetch', '--quiet', '--depth=1', 'origin', branch], true);
-  if (!fetch) return null;
+  if (!fetch || fetch.status !== 0 || fetch.error) return null;
   const sha = git(['rev-parse', '--quiet', '--verify', 'FETCH_HEAD'], true)?.stdout?.trim();
   if (!sha || !/^[0-9a-f]{6,}$/.test(sha)) return null;
   const listing = git(['ls-tree', '-r', '--name-only', sha])?.stdout?.split('\n').filter(Boolean) || [];
@@ -434,18 +434,25 @@ export function extractBranchTree({ workdir, branch = DEFAULT_BRANCH, maxRuns = 
   }
 
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'claude-sess-view-'));
-  const tar = path.join(tmp, '..extract.tar');
-  const arch = spawnSync('git', ['archive', '--format=tar', sha, '--', ...[...wanted]], {
-    cwd: workdir,
-    maxBuffer: 1024 * 1024,
-    stdio: ['ignore', 'pipe', 'inherit'],
-  });
-  if (arch.status !== 0 || !arch.stdout?.length) {
+  const tar = path.join(tmp, 'extract.tar');
+  // git archive 输出直接落盘（stdio 重定向）——spawnSync 管道受 maxBuffer 硬上限约束，
+  // 归档树含多 MB 会话 JSONL 必超限（实录：单 run 目录 1.3MB，子进程被杀 → status=null
+  // → 恒渲染空态页，2026-12-28 线上空态事故）。文件重定向免疫体量
+  const fd = fs.openSync(tar, 'w');
+  let arch;
+  try {
+    arch = spawnSync('git', ['archive', '--format=tar', sha, '--', ...[...wanted]], {
+      cwd: workdir,
+      stdio: ['ignore', fd, 'inherit'],
+    });
+  } finally {
+    fs.closeSync(fd);
+  }
+  if (arch.status !== 0 || arch.error || !fs.existsSync(tar) || fs.statSync(tar).size === 0) {
     fs.rmSync(tmp, { recursive: true, force: true });
     return null;
   }
-  fs.writeFileSync(tar, arch.stdout);
-  const untar = spawnSync('tar', ['-xf', path.basename(tar), '-C', '.'], { cwd: tmp });
+  const untar = spawnSync('tar', ['-xf', tar, '-C', tmp]);
   fs.rmSync(tar, { force: true });
   if (untar.status !== 0) {
     fs.rmSync(tmp, { recursive: true, force: true });

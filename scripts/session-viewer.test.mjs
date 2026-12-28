@@ -277,6 +277,43 @@ test('CLI build：从 claude-sessions 分支 git 抽取渲染；分支缺失出�
   }
 });
 
+test('CLI build：大体量归档（>1MB）照常抽取渲染——git archive 必须落盘不走管道（2026-12-28 线上空态事故回归）', () => {
+  const remote = mkdtempSync(path.join(tmpdir(), 'sessv-big-remote-'));
+  execFileSync('git', ['init', '-q', '--bare', remote]);
+  const repo = mkdtempSync(path.join(tmpdir(), 'sessv-big-repo-'));
+  const src = mkdtempSync(path.join(tmpdir(), 'sessv-big-src-'));
+  const archiveScript = new URL('./session-archive.mjs', import.meta.url).pathname;
+  try {
+    execFileSync('git', ['init', '-q', repo]);
+    execFileSync('git', ['-C', repo, 'remote', 'add', 'origin', remote]);
+    // 单条会话 >1MB（旧实现管道 maxBuffer=1MB 必杀，表现为恒空态页）
+    mkdirSync(path.join(src, '-home-repo-docs'));
+    const huge = 'x'.repeat(2 * 1024 * 1024);
+    writeFileSync(
+      path.join(src, '-home-repo-docs', 'big-session.jsonl'),
+      JSON.stringify({ type: 'assistant', sessionId: '1' }) + '\n' +
+        JSON.stringify({ type: 'user', sessionId: '1', message: { content: huge } }) + '\n',
+    );
+    execFileSync(process.execPath, [archiveScript, 'archive', '--src', src, '--workdir', repo, '--workflow', 'request', '--issue', '35', '--run-id', '950', '--phase', 'execute'], { encoding: 'utf8' });
+
+    const out = mkdtempSync(path.join(tmpdir(), 'sessv-bigout-'));
+    try {
+      const j = JSON.parse(runCli(['build', '--out', out, '--workdir', repo]).trim().split('\n').at(-1));
+      assert.equal(j.empty, false, '>1MB 归档必须渲染成功（不能落空态）');
+      assert.equal(j.renderedRuns, 1);
+      const sess = readFileSync(path.join(out, 'request/issue-35/950/-home-repo-docs/big-session.html'), 'utf8');
+      assert.match(sess, /截断，完整内容见分支原始 JSONL/, '2MB 单条消息被块级 cap 截断并注明');
+      assert.match(sess, /共 1 条消息/, '块级截断不算页级截断（rendered == total；无消息体 assistant 行不计入）');
+    } finally {
+      rmSync(out, { recursive: true, force: true });
+    }
+  } finally {
+    rmSync(remote, { recursive: true, force: true });
+    rmSync(repo, { recursive: true, force: true });
+    rmSync(src, { recursive: true, force: true });
+  }
+});
+
 test('CLI build：缺 --out 退 2', () => {
   let code = 0;
   let threw = false;
