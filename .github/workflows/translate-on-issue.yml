@@ -422,6 +422,28 @@ jobs:
         if: env.DOCS_RUN != 'false'
         run: npm install -g @anthropic-ai/claude-code
 
+      - name: 恢复上一 run 会话（issue #35：/continue 续跑时回灌 claude-sessions 分支的会话）
+        # 仅翻译类模式续跑（compare-only 不进 claude 不需要）。phase 按模式归类
+        # （sync/design/run），与归档步同口径；无匹配 run 空转退化为新会话
+        if: env.DOCS_RUN != 'false' && env.COMPARE_ONLY != 'true' && env.RESUME == '1'
+        run: |
+          set -euo pipefail
+          if [ ! -f scripts/session-archive.mjs ]; then
+            echo "⚠️ 分支上没有 session-archive.mjs——跳过会话恢复，走既有新会话行为"
+            exit 0
+          fi
+          TPHASE=run
+          [ "${SYNC_MODE:-false}" = "true" ] && TPHASE=sync
+          [ "${DESIGN_MODE:-false}" = "true" ] && TPHASE=design
+          R="$(node scripts/session-archive.mjs restore --dest "$HOME/.claude/projects" --workflow translate --issue "$ISSUE_NUMBER" --phase "$TPHASE" --workdir "$PWD" --env-file "$GITHUB_ENV")" \
+            || { echo "::warning::会话恢复失败（退化新会话，不挡管线）"; exit 0; }
+          echo "restore: $R"
+          if [ "$(printf '%s' "$R" | sed -n 's/.*"restored":\([0-9]\+\).*/\1/p')" != "0" ]; then
+            echo "✅ 会话已回灌，CLAUDE_RESUME_SESSION_ID 已写（翻译步接线 --resume … --fork-session）"
+          else
+            echo "无会话可恢复（该 issue 首次归档前）——本 run 用新会话"
+          fi
+
       - name: 归一化 subagent 并发上限（表单 > repo variable > CLI 默认）
         # issue #33。CLI 在准备分发 subagent 时读 CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS 作并发
         # 信号量（上限，不强制开满）。归一化取值优先级：workflow_dispatch 表单 max_subagents
@@ -477,6 +499,8 @@ jobs:
           OVER_THRESHOLD: ${{ env.OVER_THRESHOLD }}
           ISSUE_NUMBER: ${{ env.ISSUE_NUMBER }}
           RESUME: ${{ env.RESUME }}
+          # issue #35：恢复步写回的最新主会话 id（无则空 = 不接线，行为不变）
+          CLAUDE_RESUME_SESSION_ID: ${{ env.CLAUDE_RESUME_SESSION_ID }}
         run: |
           set -o pipefail
           if [ "${SYNC_MODE:-false}" = "true" ]; then
@@ -583,6 +607,11 @@ jobs:
           fi
           ARGS=(--dangerously-skip-permissions)
           if [ -n "${ANTHROPIC_MODEL:-}" ]; then ARGS+=(--model "$ANTHROPIC_MODEL"); fi
+          # issue #35：RESUME=1 且恢复步拿到会话 id 时接续旧会话（fork 派生新 id，原会话不改写）
+          if [ "${RESUME:-0}" = "1" ] && [ -n "${CLAUDE_RESUME_SESSION_ID:-}" ]; then
+            ARGS+=(--resume "$CLAUDE_RESUME_SESSION_ID" --fork-session)
+            echo "↩️ resume 接线：--resume $CLAUDE_RESUME_SESSION_ID --fork-session"
+          fi
           set +e
           claude -p "$PROMPT" "${ARGS[@]}" 2>&1 | tee claude-run.log
           CODE="${PIPESTATUS[0]}"
@@ -590,6 +619,28 @@ jobs:
           echo "CLAUDE_CODE=$CODE" >> "$GITHUB_ENV"
           # 无论成败都继续跑后续回帖步骤，成败判定在下方各步 if 里
           exit 0
+
+      - name: 会话归档（issue #35：翻译会话 → claude-sessions 分支，成功失败都归档）
+        # 与 request 管线同款：claude 步后 always()，phase 按模式归类（sync/design/run）。
+        # compare-only run 没进 claude（~/.claude/projects 为空）→ 脚本自然 no-sessions 空转。
+        # 脚本缺失/归档失败只警告不挡主流程；job 硬超时强杀形态会话随 run 丢失（已登记限制）
+        if: always() && env.DOCS_RUN != 'false' && env.ISSUE_NUMBER != ''
+        run: |
+          set -euo pipefail
+          if [ ! -f scripts/session-archive.mjs ]; then
+            echo "::warning::分支上没有 session-archive.mjs——跳过会话归档"
+            exit 0
+          fi
+          TPHASE=run
+          [ "${SYNC_MODE:-false}" = "true" ] && TPHASE=sync
+          [ "${DESIGN_MODE:-false}" = "true" ] && TPHASE=design
+          if OUT="$(node scripts/session-archive.mjs archive --src "$HOME/.claude/projects" --workdir "$PWD" \
+                --workflow translate --issue "$ISSUE_NUMBER" --run-id "${{ github.run_id }}" \
+                --phase "$TPHASE")"; then
+            echo "archive: $OUT"
+          else
+            echo "::warning::会话归档失败（不挡主流程）：$OUT"
+          fi
 
       - name: 读取状态契约（done / paused:*）
         if: success() && startsWith(env.CLAUDE_CODE, '0') && env.COMPARE_ONLY != 'true'
@@ -937,6 +988,24 @@ jobs:
           set -e
           echo "COMPARE_CODE=$CODE" >> "$GITHUB_ENV"
           exit 0
+
+      - name: 会话归档（对照登记会话 → claude-sessions 分支）
+        # 对照登记步的 claude 会话同样归档（phase=compare）；登记工作副本在 docs-compare-work，
+        # 会话会落进其 cwd 派生的独立 projectKey 目录，归档扫全树自然覆盖。失败只警告
+        if: always() && env.DOCS_RUN != 'false' && env.ISSUE_NUMBER != '' && env.COMPARE_ACCESS == 'ok'
+        run: |
+          set -euo pipefail
+          if [ ! -f scripts/session-archive.mjs ]; then
+            echo "::warning::分支上没有 session-archive.mjs——跳过会话归档"
+            exit 0
+          fi
+          if OUT="$(node scripts/session-archive.mjs archive --src "$HOME/.claude/projects" --workdir "$PWD" \
+                --workflow translate --issue "$ISSUE_NUMBER" --run-id "${{ github.run_id }}" \
+                --phase compare)"; then
+            echo "archive: $OUT"
+          else
+            echo "::warning::对照登记会话归档失败（不挡主流程）：$OUT"
+          fi
 
       - name: 对照登记失败回帖
         if: always() && env.COMPARE_ACCESS == 'ok' && env.COMPARE_CODE != '' && env.COMPARE_CODE != '0'
