@@ -1,0 +1,160 @@
+---
+title: 云账号目标
+description: 从一个已连接的账号部署到 EC2、Azure VM、Google Compute Engine 或 Cloudflare Workers。
+---
+
+在 **Settings → Integrations** 中，展开 **Cloud** 下面的某个提供方即可查看它的账号。组织所有者与管理员可以选择 **Add account**、验证已有连接或轮换其凭据。每个命名的连接都属于其所在工作区。关联账号本身不会创建任何资源。
+
+要添加服务器，可打开 **Infrastructure → Cloud providers**，选择 AWS、Azure 或 Google Cloud，选定一个账号后点击 **Add Server**；或打开 **Servers → Add Server**，选择提供方与账号。可以新建一台 VM，也可以选择已有实例。提供方费用记在已连接的账号上。在 OpenShip Cloud 上，一台提供方 VM 还会占用一个服务器管理名额。
+
+## Amazon Web Services
+
+在目标 AWS 账号中选择 **Amazon Web Services → Add account → Copy command and open Cloud Shell**。在 Bash 里运行该命令。它会创建或更新这个工作区的 IAM 访问栈。对已有栈重跑设置会保留其部署角色 ARN。
+
+- **已配置 OpenShip 控制器角色时**，把 CloudShell 里的部署角色 ARN 粘贴进 OpenShip。控制器使用自己的 AWS 凭据。
+- **未配置控制器角色时**，命令会创建一个专用 IAM 用户，并签发一把只能代入（assume）本工作区部署角色的密钥。把 CloudShell 输出的那一行 JSON 粘贴进 **Credentials**，然后选择 **Verify and connect**。AWS 只在签发密钥的那一刻显示 secret。重复运行时，命令会先询问再签发第二把密钥。在 OpenShip 里验证过替换密钥后，请到 IAM 中从该工作区用户上移除旧密钥。删除访问栈之前，先移除它签发的密钥。
+
+提交 **Create a VM** 后即开始开通。想使用已有的部署角色，请选择 **Manual entry**。
+
+1. 复制 **Deployment role ARN** 下方显示的外部 ID。
+2. 在目标 AWS 账号中创建一个 IAM 角色。授予你的源 IAM 主体对该角色调用 `sts:AssumeRole` 的权限。在目标角色的信任策略里，允许这个确切的主体，并要求 `sts:ExternalId` 等于刚才复制的值。可以使用表单里显示的控制器角色，也可以用 Desktop 或自托管环境下的本地 AWS 凭据链，或你自己录入的源凭据。运维者可以通过设置 `OPENSHIP_AWS_PROVISIONER_ROLE_ARN` 来展示控制器的公开角色 ARN。轮换控制器的 `BETTER_AUTH_SECRET` 也会改变每个组织的外部 ID；轮换后请在受影响的角色上更新受信任的值。参见 [AWS 关于外部 ID 的指引](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-user_externalid.html)。
+3. 给该角色授予创建、描述、更新与删除目标账号 `os-*` CloudFormation 栈以及读取栈事件的权限。该角色还需要管理由栈创建的 EC2 实例、加密 EBS 根盘、网络接口、安全组、VPC、子网、路由表、互联网网关与弹性 IP。对 Canonical Ubuntu 公共 AMI 参数，允许 EC2 describe 操作、`ec2:GetConsoleOutput` 与 `ssm:GetParameter`。使用一个专用的部署账号更容易把这些权限圈在边界内。
+4. 填入角色 ARN。选择一个商用 AWS 区域和一个兼容的 x86-64 EC2 实例规格，默认是基于 Nitro 的 `t3.small`。控制器通过经过认证的 AWS API 从 EC2 控制台输出中读取来宾机的首个 SSH 主机密钥。
+5. 要在 Route 53 中管理公网 DNS，请在该连接上启用 **Custom-domain DNS**。允许 `route53:ListHostedZonesByName`，并在所选托管区域（hosted zone）上允许 `route53:ListResourceRecordSets` 与 `route53:ChangeResourceRecordSets`。DNS 是可选的。OpenShip 会保留同一记录名下的其他值。
+
+### Lambda Web Functions 的私有网络访问
+
+运维者可以为某一个项目的新 Node.js 与 Next.js 修订附加一个已有的 [AWS 网络连接器](https://docs.aws.amazon.com/lambda/latest/dg/web-functions-networking.html)。默认情况下 OpenShip 不附加任何连接器。部署角色需要对所选连接器持有 `lambda:PassNetworkConnector`。
+
+这三个值都要设置在 OpenShip 控制器及其部署 worker 上。使用目标对应的组织与项目 ID，以及同一 AWS 账号与区域中带版本号的连接器。
+
+```dotenv
+OPENSHIP_AWS_EGRESS_ORGANIZATION_ID=org_example
+OPENSHIP_AWS_EGRESS_PROJECT_ID=proj_example
+OPENSHIP_AWS_EGRESS_NETWORK_CONNECTOR_ARN=arn:aws:lambda:us-east-1:111122223333:network-connector:nc-0a1b2c3d4e5f6a7b8:4
+```
+
+重启控制器与 worker，然后发起一次新的部署。请把部署到该项目的所有代码都视为拥有该连接器的网络访问能力，并据此收紧连接器的安全组。应用的环境变量无法启用这项权限。移除这些设置只影响新修订；已有修订保留其原有的网络配置。
+
+### AWS 托管部署上的自定义域名
+
+部署到 Lambda 的静态站点与 Node.js 或 Next.js 应用会得到一个 CloudFront HTTPS 地址。在 **Routing** 中选择一个 DNS 提供方来挑选你的某个域名，或选择 **Manual DNS setup** 手动输入主机名。对已上线的项目，打开 **Domains & Routes → Add domain**，即可在不重新构建应用的情况下添加主机名。
+
+在向导中选定了 DNS 提供方时，OpenShip 会为所选主机名处理证书验证记录与路由。手动设置时，OpenShip 会在 **US East (N. Virginia, us-east-1)** 区域中寻找一张已签发、能覆盖新主机名与该 distribution 现有别名的 AWS Certificate Manager 证书。如果缺少证书，CloudFront 地址仍然可用。请先申请并验证证书，再从 **Domains & Routes** 关联主机名。参见 [CloudFront 证书要求](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cnames-and-https-requirements.html)
+
+在已有的 distribution 上，AWS 验证新主机名期间发布也可以照常上线。其进度可在 **Domains & Routes** 中跟踪。在 CloudFront 激活该主机名、且已连接的 DNS 提供方确认流量记录之前，OpenShip 会一直保留当前的生产链接。如果设置失败，用 **Retry routing** 即可重试未完成的域名，无需重新构建应用。
+
+如果一次部署混合了自动与手动 DNS，请为每个手动主机名打开 **DNS records**。把其中显示的证书验证 CNAME 加上，并保持代理关闭，续期期间也把它留在原地。CloudFront 激活主机名后，再到你的 DNS 提供方处添加独立的流量记录；如果已连接的 zone 支持也可以选择 **Create DNS record**。裸域请使用 alias 或摊平（flattened）的 CNAME。
+
+## Microsoft Azure
+
+选择 **Microsoft Azure → Add account → Copy command and open Cloud Shell**。把命令粘贴到目标订阅的 Bash 中并回车。只有一个资源组时命令会直接使用它；有多个时会让你从列表中选择。如果 Azure 无法列出资源组，就手动输入组名。默认情况下，该命令会在当前订阅上授予新服务主体 **Owner**（所有者）。所选资源组就是 VM 部署的目的地。若想改为在该组上授予 **Contributor**（参与者），请在复制命令之前关掉 **Azure subscription Owner**。把生成的 JSON 粘贴进 **Credentials** 并选择 **Verify and connect**。这份 JSON 包含新的客户端 secret。每次运行都会创建一个新身份。关联账号与创建计费 VM 是两个独立的动作。参见 [Azure 角色分配范围](https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments)。
+
+想使用已有的服务主体，请选择 **Enter credentials manually**。
+
+1. 为这些目标创建一个资源组。在订阅中注册 Compute 与 Network 资源提供程序。创建一个 Entra 应用与服务主体。在 OpenShip 中填入租户 ID、订阅 ID、资源组、应用 ID 与客户端 secret。
+2. 要完全访问，就在订阅上分配 Owner。要受限访问，则关掉 **Azure subscription Owner**，在所选资源组上分配 Contributor。该主体需要能读取资源组、管理部署栈与 ARM 部署，并管理其中的 VM、磁盘、VM 运行命令、虚拟网络、网络接口、安全组与公网 IP 地址。把 Contributor 限定在一个专用资源组上即可支撑这套流程。OpenShip 使用关闭了 deny 设置的部署栈，移除目标时会保留资源组。参见 [Azure 部署栈与权限](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/deployment-stacks)。
+3. 选择一个受支持的 Azure 区域与 x86-64 VM 规格。OpenShip 通过经过认证的 Azure 运行命令读取 SSH 主机密钥。
+4. 要管理 Azure DNS，请启用 **Custom-domain DNS**，并对所选组中的公网 DNS zone 授予 DNS 写权限。DNS 记录变更会使用记录集当前的 ETag 来检测并发编辑。
+
+## Google Cloud
+
+选择 **Google Cloud → Add account → Copy command and open Cloud Shell**。确认 Cloud Shell 处于你想关联的项目中，粘贴命令并回车。若没有活动项目，在提示时输入其项目 ID。该命令会启用所需的 API、创建一个专用服务账号，并默认在该项目上授予它 **Owner**（所有者）。若想改为授予 **Compute Admin**，请在复制命令之前关掉 **Google Cloud project Owner**。等出现 **Google Cloud credentials** 标题后，把那一行私有 JSON 复制到 OpenShip 的 **Credentials** 里，然后选择 **Verify and connect**。
+
+每次成功运行都会创建一个独立的服务账号与密钥。如果 Google 还没应用完访问授权，就用你手头已有的 JSON 重试验证。对已有的服务账号，**Manual entry** 接受目标项目 ID 与一个经过批准的服务账号 JSON 密钥。项目必须启用 Compute Engine API。托管 VM 创建要求项目允许 SSH 密钥。OpenShip 会在开通之前检查项目的 OS Login 设置。参见 [项目 IAM 角色与服务账号所有权](https://docs.cloud.google.com/resource-manager/reference/rest/v1/projects/setIamPolicy) · [Compute Engine IAM 角色](https://docs.cloud.google.com/compute/docs/access/iam)
+
+选择一个区域以及可用的 E2、N1、N2 或 N2D 规格。OpenShip 创建的 Ubuntu VM 带有均衡型持久化启动盘、一个专用网络与一个预留的外部 IPv4 地址。页面上有 Google Cloud 价格计算器的链接，可用来估算费用。停止 VM 会保留其磁盘与预留地址；通过 OpenShip 删除则会连同其托管网络一起释放这两者。
+
+## 关联已有的 VM
+
+验证完成后，OpenShip 会把已有的 Linux VM 以卡片形式列出，显示名称、区域与规格。如果第一次读取清单没有发现 VM，会自动打开 **Create a VM**。你可以在两个选项之间切换，或从页头菜单里选择其他账号。AWS 列出所选区域中的 EC2 实例；Azure 列出已连接资源组中的 Linux VM；Google Cloud 显示所选区域中的实例。选中一台机器会打开常规的 SSH 表单，核对其地址与登录用户并填入 SSH 凭据。私有地址必须能从 OpenShip 控制器访问。保存后会继续进入常规的服务器组件设置。这台 VM、它的磁盘及其提供方网络仍归你的账号管理。
+
+AWS 清单需要直接的 `ec2:DescribeInstances` 访问权。如果你是用旧版 OpenShip CloudShell 命令关联的账号，请在同一个账号中重跑当前命令以更新已有的访问栈。对手动管理的角色，则把该读权限授予 `*`。
+
+## 创建 VM
+
+1. 在 **Server details** 中填写名称与区域。
+2. 在 **Resources** 中打开 **Machine size** 比较该区域的机型。可以按工作负载过滤，或按 SKU、CPU 数量、内存搜索。选择 **Choose size**，然后设置根盘容量。AWS 使用 `ec2:DescribeInstanceTypes`；如果角色缺少这条读权限，OpenShip 会改读 AWS 公开的区域目录。Azure 读取订阅的 Compute SKU 目录。Google Cloud 从所选区域的 zone 中读取机型。目录请求失败时，可以重试或手动输入自定义 SKU。真正开通时提供方会检查可用性。
+3. 在 **Review** 中核对你的账号、区域、规格与磁盘。对 AWS 与 Azure，OpenShip 会按公开的 Linux 按需价格（美元）估算 720 小时的月成本，包含启动盘与一个公网 IPv4 地址。用量费用、折扣与税费都可能改变账单。价格不可用时可以重试估算。选择 **Create a VM** 即可在你的账号中开通。
+
+## 部署并管理工作负载
+
+Linux 启动且 OpenShip 验证 SSH 之后，新 VM 会出现在 **Servers** 中。OpenShip 会打开标准的服务器设置流程。选 **Automatic Setup** 让它检查并安装缺失的部署前提，或选 **Skip for Now** 稍后再配置服务器。
+
+设置完成后，在项目部署里按名称选择这台服务器。仓库应用、镜像、Compose 服务、卷、Edge、自定义域名、备份与监控使用的控制项与其他 SSH 服务器相同。副本扩缩容沿用现有的项目或集群流程。在这台 VM 的 **Cloud providers** 资源页上更改其规格会改变其容量，并可能中断工作负载。
+
+要跨机器扩缩容，先创建这些目标，再打开 **Servers → Networking** 用私有网络把它们连起来。使用 WireGuard 覆盖网时，要在另一端目标上放行来自每个对端公网 IP 的所选 UDP 端口。从这些主机创建集群，准备好其运行时，然后在项目的扩缩容设置里选择它。在 OpenShip Cloud 上，集群可以包含当前组织已有的现成提供方 VM。
+
+托管防火墙只对公网 Edge 放行 HTTP 与 HTTPS。SSH 限定为控制器的公网出口 IPv4 地址。如果存在 NAT 网关或控制器有多个网络接口，请把 `OPENSHIP_COMPUTE_MANAGEMENT_IP` 设为实际的出口地址；出口变化后请使用该目标的管理地址刷新功能。只有当工作负载确实需要直接监听时，才添加 TCP 或 UDP 端口与来源网络。提供方配额与区域限制仍然可能生效，包括出站 SMTP 限制。
+
+修正失败的操作后用 **Retry** 重试。OpenShip 会针对原目标继续执行。移除之前，请先迁走工作负载、备份持久化数据并解除域名绑定。移除 VM 会销毁它的提供方资源，包括根盘。在移除完成之前，请保持该提供方连接可用。要在替换后的控制器上恢复对这些提供方资源的管理，请还原原来的控制面数据库及其加密配置。实例的 JSON 导出不含提供方开通归属与待处理操作。
+
+## Cloudflare Workers 与静态站点
+
+### 关联 Cloudflare 账号
+
+需要你的 OpenShip 管理员先[注册一个 OAuth 客户端](#设置-cloudflare-oauth)，之后才会出现 **Connect Cloudflare**。如果你只看到 **API token**，也仍然可以用账号 ID 加一个限定作用域的 Cloudflare API 令牌来关联。
+
+1. 打开 **Infrastructure → Cloud providers → Cloudflare → Add account**，为该连接取一个名字。
+2. 只读访问选 **Browse resources**；要发布则选 **Deploy Workers**。仅做发现的安装会以浏览模式打开。DNS 管理使用单独的授权。
+3. 选择 **Connect Cloudflare**，登录 Cloudflare 并为你的账号批准这些权限。如果你授权了多个账号，回到 OpenShip 时再选其中一个。每多一个账号或访问级别，就再添加一个命名连接。
+
+账号页面会加载 Workers、D1 数据库、KV 命名空间、R2 存储桶、Queues、Durable Objects、Hyperdrive、Vectorize、Workflows、Worker 自定义域名与 DNS zone。选择一个类别即可按名称或 ID 过滤。**0** 表示列表为空；短横线表示列表未能加载。检查该类别对应的权限，然后选择 **Refresh**。页面可见期间，OpenShip 也会每五分钟自动刷新一次。
+
+浏览只列出元数据，不会改动已有的 Workers、项目与 DNS 记录。某些 Cloudflare 存储读权限同时也允许读取存储的数据。对用不到的服务，你可以拒绝其可选项权限。
+
+### 设置 Cloudflare OAuth
+
+如果你是 OpenShip 的运营者，请为你的安装注册一个 [Cloudflare OAuth 客户端](https://developers.cloudflare.com/fundamentals/oauth/create-an-oauth-client/)。此后工作区所有者与管理员就能授权自己的账号，而无需经手客户端 secret。
+
+1. 在 Cloudflare 中选中账号，打开 **Manage Account → OAuth clients → Create client**。响应类型选 **Code**，并启用 **Authorization Code** 与 **Refresh Token**。
+2. 为用户发起连接的那个控制台注册确切的回调 URL。你的安装请使用下表的设置。
+3. 为你想支持的模式添加权限。把特定产品的权限标记为可选，让用户可以拒绝。
+4. 在 **OpenShip API server** 上设置环境变量并重启它。客户端 secret 不要放进应用仓库、Worker 变量或浏览器端配置。
+
+| 安装方式 | 回调 URL | 令牌认证与 API 设置 |
+| --- | --- | --- |
+| 本地浏览器 | `http://localhost:3001/connections/callback` | 选择 **None (PKCE)**，并把 `OPENSHIP_LOCAL_CLOUDFLARE_PUBLIC_CLIENT_ID` 设为客户端 ID。 |
+| 托管的控制台 | `https://openship.example.com/connections/callback` | 把示例 origin 换成你的公网控制台 origin。选择 **Client Secret Basic**，并设置 `OPENSHIP_CONNECTION_CLOUDFLARE_CLIENT_ID` 与 `OPENSHIP_CONNECTION_CLOUDFLARE_CLIENT_SECRET`。 |
+
+私有客户端只对注册它的那个 Cloudflare 账号的成员有效。要让其他 Cloudflare 用户也能授权它，请遵循 Cloudflare 的[公共客户端与域名验证要求](https://developers.cloudflare.com/fundamentals/oauth/create-an-oauth-client/#private-and-public-clients)。
+
+| 访问模式 | 需注册的 scope |
+| --- | --- |
+| Browse resources（浏览资源） | `offline_access`、`account-settings.read` 与 `workers-scripts.metadata_read` |
+| 额外的资源清单 | `zone.read`、`query-cache.read`（Hyperdrive）、`vectorize.read`、`d1.read`、`workers-kv-storage.read`、`workers-r2.read` 与 `queues.read` |
+| Deploy Workers（部署 Workers） | 另外注册 `workers-scripts.edit`、`workers-routes.read`、`dns.read`、`d1.write`、`workers-kv-storage.write`、`workers-r2.write` 与 `queues.write`。对同时支持浏览的客户端，把 edit 与 write scope 标记为可选。 |
+
+`OPENSHIP_CLOUDFLARE_WORKER_OAUTH=read` 表示仅做发现。默认值 `deploy` 同时提供浏览与部署。已有的[仅 DNS OAuth 客户端](/docs/api/dns)则用 `off`。已配置的托管客户端优先于本地客户端。
+
+如果回调失败，请检查注册的 URL 是否与控制台的协议、主机名、端口和路径完全一致。如果你设置了 `OPENSHIP_PUBLIC_URL`，请使用控制台 origin（例如 `https://openship.example.com`），不要带上回调路径。
+
+### 发布 Worker
+
+1. 选择一个带 **Deploy Workers** 权限、且配置好 `workers.dev` 子域名的连接。使用 API 令牌的话，请授予 [Workers Scripts Write](https://developers.cloudflare.com/api/resources/workers/subresources/domains/methods/update/)。
+2. 创建一个 Workers 目标。发布一个打包后的 JavaScript 模块、一个静态资源目录，或两者兼有。每次发布的上限为 3 MB 与 512 个资源文件。包含资源时，模块可以使用 `ASSETS` 绑定。OpenShip 会返回发布后的 `workers.dev` 地址。参见 [Cloudflare 静态资源上传](https://developers.cloudflare.com/workers/static-assets/direct-upload/)。
+3. 要绑定自定义主机名，在该目标上填入主机名及其 Cloudflare zone ID。移除 Worker 之前先解绑主机名。
+
+Workers 运行与 Cloudflare 兼容的 JavaScript 并托管静态文件。需要 Docker、Compose、持久化磁盘、后台进程或 VM 级管理时，请从已连接的 VM 提供方中选一台服务器。
+
+## 云账号资源与账单
+
+打开 **Infrastructure → Cloud providers**，选择一个提供方，再选中一个连接，即可查看其登记的服务器、Workers 与开通历史。由 OpenShip 创建的 VM 可以从它的服务器菜单或其账号资源页删除。迁走工作负载后，输入其名称确认。它的磁盘与受管的公网 IP 会随 VM 一起删除。部署目标立即退役，资源会留在账号里，直到提供方确认删除。如果清理失败，修正报告的问题后在同一资源上重试。断开从已有提供方账号中发现的服务器时，VM 会留在该账号中。
+
+## 已连接提供方的计费
+
+打开 **Billing → Connected providers**，选择一个账号，再选择当月或过去十二个月中的某个月。管理员可以在连接设置中启用 **Provider billing**，然后选择 **Check access and import**。打开已保存的报告不会向提供方发起新的计费请求。
+
+报告包含所选账号或范围内 OpenShip 之外的活动。**Overview** 会按币种分开，并在有数据时显示每日费用与服务成本。**Usage** 按服务与单位汇总用量。**Invoices** 列出账单引用与可用总额。要看原始单据，选择 **Open provider billing**。
+
+| 提供方 | 访问权与覆盖范围 |
+| --- | --- |
+| AWS | 为[费用与用量数据](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_GetCostAndUsage.html)授予 `ce:GetCostAndUsage`，为[账单](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_invoicing_ListInvoiceSummaries.html)授予 `invoicing:ListInvoiceSummaries`。导入只包含可完全归属于已连接账号的账单；合并账单请到 AWS 中查看。[Cost Explorer 请求可能产生费用](https://aws.amazon.com/aws-cost-management/aws-cost-explorer/pricing/)。 |
+| Azure | 可选择某个资源组或整个订阅，并在该范围授予 [Cost Management 访问权](https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/assign-access-acm-data)。订阅账单需要单独的计费访问权，且取决于计费协议。订阅总额已包含其资源组。 |
+| Cloudflare | 提供账号 ID 与一个带 Billing Read 的令牌。[按量计费成本](https://developers.cloudflare.com/api/billing/usage/methods/get-v1/)仅覆盖受支持的用量；固定费用可能出现在账单上。[账号历史](https://developers.cloudflare.com/api/accounts/billing/history/methods/list/)会分列显示费用、抵扣点数与账单引用。 |
+| DigitalOcean | 使用带 [account:read](https://docs.digitalocean.com/reference/api/reference/account/) 与 [billing:read](https://docs.digitalocean.com/reference/api/reference/billing/) 的团队令牌。当月没有已出账单时，当月估算取自账单预览；用量来自账单明细行。 |
+| Google Cloud 与 Oblien | 从该账号打开提供方的计费门户。 |
+
+Cloudflare OAuth 连接与 DigitalOcean DNS OAuth 连接会打开提供方门户。要导入数据，请另外添加一个带计费访问权的令牌连接。对仅用于计费的令牌，你可以把 DNS 访问关掉。
+
+选择 **Refresh report** 可以重新检查访问权。某个部分失败时，会保留它上一次成功的数值并显示其原始日期。当月数据可能变化。断开一个凭据会停止通过它的新导入，其已保存的报告仍保留在工作区中。

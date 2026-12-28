@@ -1,0 +1,98 @@
+---
+title: Cloudflare Tunnel 接入
+description: 经由服务器自有的 Cloudflare Tunnel 发布自定义域名，可选配 Cloudflare Access 策略，清理时逐项核对所有权。
+---
+
+当你的自托管服务器通过 `cloudflared` 而不是开放的入站 Web 端口接收流量时，就用得上本指南。Openship 可以管理每个自定义主机名的隧道规则、代理的 DNS CNAME，以及可选的 Cloudflare Access 应用。
+
+这适用于自托管安装以及从 Desktop 控制的 SSH 服务器。Openship Cloud 托管服务器保持其现有的 Cloud 路由。这套集成发布的是项目域名；它不会暴露 Openship 控制面，也不会创建匿名的 `trycloudflare.com` 快速隧道。
+
+## 连接之前
+
+- 把部署服务器加入 Openship，并确认其边缘代理工作正常。
+- 使用一个处于活跃 Cloudflare DNS zone 中的域名。
+- 把一个 Cloudflare API 令牌保存在 **Settings → Credentials**，或在设置过程中就地添加。把它限定到所需的账号与 zone，并带 **Zone:Read**、**DNS:Edit** 与 **Cloudflare Tunnel:Edit** 权限；如果要用 Access，再加上 **Access: Apps and Policies:Edit**。
+- 要用 Access，先在 Cloudflare 中创建一个可复用的 **Allow** 或 **Service Auth** 策略。Openship 只是引用该策略，绝不会删除这个可复用策略。
+- 放行连接器到 Cloudflare 的出站连接。隧道通常使用 UDP 或 TCP 的 `7844` 端口。不需要任何公网入站 Web 端口。
+
+连接由 Openship 管理员配置。限定资源的令牌还需要对所选服务器的管理权限，以及对其要改动的域名的写权限。已保存的仅 DNS 令牌需要先补上 Tunnel/Access 权限才能在这里使用。
+
+## 连接服务器
+
+打开 **Servers → 你的服务器 → Security → Cloudflare Tunnel**。
+
+1. 选择一个已保存的凭据及其 Cloudflare 账号。
+2. 选择一个已有的命名隧道，或新建一个。
+3. 如果这台服务器上已经在跑 `cloudflared`，选择 **Use an existing connector**。它必须把所选隧道连接到这台服务器，因为主机名规则指向的是 `http://127.0.0.1:80` 的本地边缘。高级设置可以更改这个边缘端口。
+4. 或者选择 **Install connector on this server**。自动安装支持具备 root 或免密 sudo 的 Linux x86-64 与 ARM64。它会优先使用加固的 systemd 服务；在 systemd 不可用或版本过旧时，改用版本固定、无特权的 Docker 容器。该容器只挂载令牌文件，绝不挂载 Docker socket。
+5. 选择新的自定义域名是否自动使用这条连接，并可选地为其指定默认的可复用 Access 策略。
+6. 点击连接，然后等待状态变为 **Configured**。设置出错会保持可见，并附 **Retry setup**。
+
+仅支持远程管理的命名隧道。由本地配置文件管理的隧道要先在 Cloudflare 中转换。Openship 会保留已有规则与最后的 catch-all 规则；对冲突或遮蔽（shadowing）的规则它会拒绝接手，而不是取而代之。
+
+## 发布域名
+
+启用自动纳入后，从部署向导、项目或服务的域名表单中新增的自定义域名都会加入隧道。保存之前表单会标明本服务器是默认项。已有域名、免费的 Openship 子域名以及手动配置的外部接入保持不变。
+
+对已有的自定义域名，打开其 **External ingress → Manage** 操作，把它连接到该服务器的隧道。选择一个 Access 策略，或保持不启用保护。发布完成之前，项目必须已有一次部署。
+
+每个精确主机名都是独立的。多个域名、服务主机名与一个 `www` 伴侣域名会各自获得独立的 DNS 与隧道条目，它们已有的重定向设置继续生效。不支持泛域名纳入：请添加精确主机名，或先关闭自动纳入再手动配置泛域名。
+
+Openship 先准备好 Access，应用项目的 HTTP 边缘路由，然后发布隧道规则与 DNS。公网 HTTPS 由 Cloudflare 终结；本地边缘不会申请证书，也不会把隧道的 HTTP 源站重定向回 HTTPS。受保护的规则还要求 `cloudflared` 侧具备 Access audience。
+
+已保存的域名与其连接显示同一份持久化的设置结果。**Verify** 也走这套流程。失败的工作会在 API 重启后按退避策略重试；已就绪的主机名则以更低的频率做漂移检查。提供方故障不可能被呈现为发布成功。
+
+## 变更或移除一条连接
+
+更改服务器默认值只影响之后的域名。已有主机名的 Access 策略保持不变，直到你在该域名的 **Manage** 对话框里改动它。
+
+断开一个主机名会移除其名下的 DNS 记录、隧道规则与 Access 应用。它的域名会以外部接入的形式留在项目中，所以请再配置一条接入路径，或移除该域名。把项目迁到另一台服务器时，需要先断开旧的主机名连接，再连接新服务器。
+
+删除域名会排入同样的清理队列，即使其项目已被移除。断开服务器隧道会停止新的纳入，并在移除 Openship 安装的连接器及该设置创建的任何隧道之前，先清空其主机名。你自带的已有隧道或连接器会被保留。清理必须完成之后，才能移除其已保存的凭据或服务器。
+
+属于别人的 DNS 记录或 Access 应用绝不会被收编，即使它们指向同一个目的地。如果名下的对象在别处被改动过，Openship 会停下来并展示冲突供人工审阅，而不是覆盖或删除它。隧道更新在 Openship 内部是串行的，但 Cloudflare 的配置写入与其控制台之间没有共享锁：对账期间请避免在其控制台编辑同一条隧道。
+
+整实例导出会保留所有权台账与加密凭据。项目的域名仍处于绑定状态时，单个项目无法迁移；请先断开它们，以免另一套实例继承到不完整的清理所有权。
+
+## SDK、API 与 CLI
+
+在远程与原生 SDK 客户端中都使用现有的 `dns` 命名空间。接入负载携带的是已保存的凭据 ID，绝不会是 API 令牌。例如：
+
+```ts
+const setup = await client.dns.connectIngress({
+  serverId: "srv_your_server",
+  credentialId: "cred_your_cloudflare_credential",
+  accountId: "your_cloudflare_account_id",
+  name: "Production ingress",
+  tunnelId: "your_remotely_managed_tunnel_id",
+  connector: "existing",
+  defaultForDomains: true,
+});
+
+await client.dns.listIngressConnections({ serverId: "srv_your_server" });
+await client.dns.getDomainIngress({ domainId: "dom_your_domain" });
+await client.dns.setDomainIngress({
+  domainId: "dom_your_domain",
+  connectionId: setup.id,
+  accessPolicyId: null,
+});
+```
+
+HTTP 入口是 `/api/dns/ingress`。发现、默认值、重试、断开与域名操作请查阅 [DNS API 参考](/docs/api/dns)。
+
+同样的操作也可以通过 CLI 完成：
+
+```bash
+openship dns ingress list --server srv_your_server
+openship dns ingress discover discovery.json
+openship dns ingress connect connection.json
+openship dns ingress defaults defaults.json
+openship dns ingress retry igc_your_connection
+openship dns ingress domain get dom_your_domain
+openship dns ingress domain set domain.json
+openship dns ingress disconnect igc_your_connection --yes
+```
+
+JSON 文件使用 SDK 操作的输入。`connectionId` 为 `null` 时，`domain set` 需要加 `--yes`。命令细节见 [CLI 参考](/docs/cli)。
+
+Cloudflare 另有[隧道配置](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/)与 [Access 策略](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/)的官方文档。
