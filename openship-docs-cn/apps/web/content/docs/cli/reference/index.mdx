@@ -11,6 +11,10 @@ description: 按任务分组收录每一条公开的 CLI 命令、参数与选�
 | --- | --- |
 | `-V, --version` | 输出版本号 |
 | `--json` | 机器可读的 JSON 输出（仅 stdout 数据） |
+| `--context <name>` | 为本条命令使用一个已保存的连接，而不改变默认值 |
+| `--api-url <url>` | 为本条命令使用远程 API；用 OPENSHIP_TOKEN 认证 |
+| `--local` | 使用本机的安装及其私有管理员凭据 |
+| `--organization <id>` | 为 SDK 资源命令使用固定的组织作用域（仅限远程） |
 | `--native-config <file>` | 使用显式受信任的 JavaScript 配置运行 SDK 命令 |
 | `-h, --help` | 显示命令帮助 |
 
@@ -20,10 +24,14 @@ description: 按任务分组收录每一条公开的 CLI 命令、参数与选�
 
 | 命令 | 用途 |
 | --- | --- |
-| [`openship login`](/docs/cli/reference/login) | 使用个人访问令牌（Personal Access Token）进行认证（在控制台设置中创建） |
+| [`openship login`](/docs/cli/reference/login) | 使用个人访问令牌（Personal Access Token）连接 Cloud 或自托管的 Openship |
 | [`openship logout`](/docs/cli/reference/logout) | 移除已存储的 Openship 令牌 |
 | [`openship context`](/docs/cli/reference/context) | 管理连接上下文（list/use/add/rm） |
 | [`openship token`](/docs/cli/reference/token) | 管理个人访问令牌 |
+| [`openship access`](/docs/cli/reference/access) | 管理工作区、成员、邀请与资源授权 |
+| [`openship credential`](/docs/cli/reference/credential) | 管理已存储的镜像仓库与 DNS 凭据；读取时密钥以掩码返回 |
+| [`openship git`](/docs/cli/reference/git) | 通过已连接的 Git 提供方浏览并更新源 |
+| [`openship github`](/docs/cli/reference/github) | 连接 GitHub、浏览仓库并管理部署源 |
 | [`openship api`](/docs/cli/reference/api) | 向任意 Openship API 路由发起已认证的请求（类似 `gh api`） |
 
 ## 部署
@@ -32,7 +40,8 @@ description: 按任务分组收录每一条公开的 CLI 命令、参数与选�
 | --- | --- |
 | [`openship init`](/docs/cli/reference/init) | 将当前目录关联到 Openship 项目（.openship/project.json） |
 | [`openship config`](/docs/cli/reference/config) | 编写并校验 openship.json（声明式部署配置） |
-| [`openship deploy`](/docs/cli/reference/deploy) | 为当前项目触发一次部署 |
+| [`openship launch`](/docs/cli/reference/launch) | 配置好本机，并打开某个应用或仓库的部署向导 |
+| [`openship deploy`](/docs/cli/reference/deploy) | 部署项目，或在没有 Git 连接的情况下上传本地源码 |
 | [`openship deployment`](/docs/cli/reference/deployment) | 管理部署（list、inspect、redeploy、rollback 等） |
 | [`openship logs`](/docs/cli/reference/logs) | 查看或流式跟踪一次部署的日志 |
 
@@ -44,16 +53,35 @@ description: 按任务分组收录每一条公开的 CLI 命令、参数与选�
 | [`openship app`](/docs/cli/reference/app) | 浏览、安装并配置目录中的应用 |
 | [`openship service`](/docs/cli/reference/service) | 管理 Compose 堆栈（多服务项目）中的服务 |
 | [`openship domain`](/docs/cli/reference/domain) | 管理自定义域名、DNS 验证与 SSL 证书 |
+| [`openship dns`](/docs/cli/reference/dns) | 管理 DNS 提供方与区域（zone）访问权限 |
+
+## 运维
+
+| 命令 | 用途 |
+| --- | --- |
+| [`openship monitoring`](/docs/cli/reference/monitoring) | 使用平台的监控操作检查问题与工作负载健康状况 |
+| [`openship notification`](/docs/cli/reference/notification) | 管理通知渠道、订阅与投递 |
+| [`openship webhook`](/docs/cli/reference/webhook) | 管理传入的部署与任务 webhook |
+| [`openship audit`](/docs/cli/reference/audit) | 查看审计事件与保留设置 |
+| [`openship analytics`](/docs/cli/reference/analytics) | 读取项目流量、部署与运行时资源度量数据 |
+| [`openship settings`](/docs/cli/reference/settings) | 管理所选 Openship 实例上的用户偏好设置 |
+
+## Cloud
+
+| 命令 | 用途 |
+| --- | --- |
+| [`openship billing`](/docs/cli/reference/billing) | 管理 Cloud 套餐、服务器订阅、用量与支付结账 |
 
 ## 基础设施
 
 | 命令 | 用途 |
 | --- | --- |
 | [`openship job`](/docs/cli/reference/job) | 管理自托管的任务（job）、调度与运行日志 |
-| [`openship server`](/docs/cli/reference/server) | 管理自托管的 SSH 服务器 |
+| [`openship server`](/docs/cli/reference/server) | 管理 Cloud 与自托管的部署服务器 |
 | [`openship backup`](/docs/cli/reference/backup) | 管理备份：策略、运行、恢复与目标 |
 | [`openship edge`](/docs/cli/reference/edge) | 安装并管理 OpenResty 边缘（反向代理、TLS 与按路由划分的规则） |
 | [`openship mail`](/docs/cli/reference/mail) | 自托管邮件服务器（iRedMail）的搭建与管理 [self-host] |
+| [`openship migration`](/docs/cli/reference/migration) | 在已授权的服务器（包括 Cloud）之间发现、导入、迁移与复制 Docker 工作负载 |
 | [`openship system`](/docs/cli/reference/system) | 实例设置、初始引导、迁移与数据传输 |
 
 ## 本地安装

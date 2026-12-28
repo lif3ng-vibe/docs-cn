@@ -25,12 +25,12 @@ openship edge [options] [command]
 | [`rules`](/docs/cli/reference/edge/rules#openship-edge-rules) | 逐路由的边缘规则：速率限制、封禁、访问控制 |
 | [`domains\|domain`](/docs/cli/reference/edge#openship-edge-domains) | 经边缘层路由的域名：列出、注册到端口、验证 SSL、移除 |
 | [`traffic [options]`](/docs/cli/reference/edge#openship-edge-traffic) | 项目的流量总览（请求数、带宽、按小时区间） |
-| [`analytics [options]`](/docs/cli/reference/edge#openship-edge-analytics) | 项目逐域名的分析数据：访客、国家、热门路径 |
+| [`analytics [options]`](/docs/cli/reference/edge#openship-edge-analytics) | 项目逐域名的分析数据：访客、国家、热门路径、慢路由 |
 | [`logs [options]`](/docs/cli/reference/edge#openship-edge-logs) | 边缘层为项目捕获的近期 HTTP 请求日志 |
 
 ## openship edge analytics
 
-项目逐域名的分析数据：访客、国家、热门路径
+项目逐域名的分析数据：访客、国家、热门路径、慢路由
 
 ```text
 openship edge analytics [options]
@@ -54,12 +54,12 @@ openship edge domains|domain [options] [command]
 | 子命令 | 用途 |
 | --- | --- |
 | [`list [options]`](/docs/cli/reference/edge#openship-edge-domains-list) | 列出项目经边缘层路由的域名 |
-| [`add [options] <hostname>`](/docs/cli/reference/edge#openship-edge-domains-add) | 在边缘层注册一个主机名并绑定到端口（自动验证 SSL） |
+| [`add [options] <hostname>`](/docs/cli/reference/edge#openship-edge-domains-add) | 注册一个主机名，在下一次部署时接入路由（自动验证 SSL） |
 | [`rm [options] <hostname>`](/docs/cli/reference/edge#openship-edge-domains-rm) | 从边缘层移除一个主机名 |
 
 ## openship edge domains add
 
-在边缘层注册一个主机名并绑定到端口（自动验证 SSL）
+注册一个主机名，在下一次部署时接入路由（自动验证 SSL）
 
 ```text
 openship edge domains add [options] <hostname>
@@ -74,7 +74,7 @@ openship edge domains add [options] <hostname>
 | `-p, --project <id>` | 挂载到一个既有项目（使用其目标端口） |
 | `--port <n>` | 将新建的跟踪项目绑定到 127.0.0.1:&lt;n&gt; |
 | `--primary` | 将该域名标记为项目的主域名（默认：false） |
-| `--no-verify` | 跳过 DNS 验证与 SSL 签发（仅认领该主机名） |
+| `--no-verify` | 跳过 DNS 验证与 SSL 签发（仍会配置路由） |
 
 ## openship edge domains list
 
@@ -116,7 +116,7 @@ openship edge logs [options]
 | --- | --- |
 | `-p, --project <id>` | 项目 ID |
 | `--limit <n>` | 要获取的近期条目数（最多 200）（默认：50） |
-| `--follow` | 轮询新条目并随到达逐条打印（默认：false） |
+| `--follow` | 通过 SDK 已授权的 Cloud 或自托管连接流式获取新条目（默认：false） |
 
 ## openship edge migrate
 
@@ -176,8 +176,8 @@ openship edge traffic [options]
 | --- | --- |
 | `-p, --project <id>` | 项目 ID |
 | `--domain <host>` | 限定到单个已跟踪的域名 |
-| `--from <ts>` | 窗口起点（ISO 8601 或 epoch 分钟） |
-| `--to <ts>` | 窗口终点（ISO 8601 或 epoch 分钟） |
+| `--from <ts>` | 窗口起点（ISO 8601） |
+| `--to <ts>` | 窗口终点（ISO 8601） |
 
 ## openship edge up
 

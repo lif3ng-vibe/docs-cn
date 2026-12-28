@@ -11,7 +11,7 @@ description: 启动本地安装实例、检查它并管理其生命周期。
 openship
 ```
 
-在新机器上，交互式命令会引导你完成安装。在已安装的机器上，它会打开管理面板（admin panel）或恢复中断的安装。
+在新机器上，选择 **Install Openship on this machine** 即可进入交互式安装。同一菜单也可以连接 Cloud 或既有的自托管安装实例。在已安装的机器上，`openship` 会打开本地管理面板（admin panel）或恢复中断的安装。
 
 若要直接启动：
 
@@ -22,6 +22,8 @@ openship open
 ```
 
 `up` 会安装或启动一个常驻服务。`status` 报告本地服务状态以及激活上下文的 API 健康状况。`open` 打开控制台（dashboard）。需要前台附着进程时使用 `openship up --foreground`。包括 Docker Compose 配置在内的全部启动选项参见[启动选项](/docs/cli/reference/up)。
+
+安装实例的所有者无需创建或粘贴令牌即可使用 `openship --local project list`。本地资源命令使用安装实例受保护的凭据完成认证；公开 API 仍需要认证。参见[本地与远程访问](/docs/cli/access)。
 
 ## 停止与更新
 
