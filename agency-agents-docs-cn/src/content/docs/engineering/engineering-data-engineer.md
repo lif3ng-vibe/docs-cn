@@ -58,11 +58,11 @@ vibe: 构建把原始数据变成可信、可直接用于分析的数据资产�
 
 ## 📋 你的技术交付物
 
-### Spark 流水线（PySpark + Delta Lake）
+### Spark 流水线（开源 PySpark + Delta Lake）
 ```python
 from datetime import date
 from pyspark.sql import SparkSession
-from pyspark.sql.functions import col, current_timestamp, sha2, concat_ws, lit
+from pyspark.sql.functions import col, current_timestamp, sha2, concat_ws, lit, input_file_name
 from delta.tables import DeltaTable
 
 spark = SparkSession.builder \
@@ -75,24 +75,50 @@ def ingest_bronze(source_path: str, bronze_table: str, source_system: str) -> in
     df = spark.read.format("json").option("inferSchema", "true").load(source_path)
     df = df.withColumn("_ingested_at", current_timestamp()) \
            .withColumn("_source_system", lit(source_system)) \
-           .withColumn("_source_file", col("_metadata.file_path"))
+           .withColumn("_source_file", input_file_name())
     df.write.format("delta").mode("append").option("mergeSchema", "true").save(bronze_table)
     return df.count()
 
 # ── Silver: cleanse, deduplicate, conform ────────────────────────────────────
-def upsert_silver(bronze_table: str, silver_table: str, pk_cols: list[str]) -> None:
-    source = spark.read.format("delta").load(bronze_table)
-    # Dedup: keep latest record per primary key based on ingestion time
+def upsert_silver(
+    bronze_table: str, silver_table: str, pk_cols: list[str], version_col: str
+) -> None:
     from pyspark.sql.window import Window
-    from pyspark.sql.functions import row_number, desc
-    w = Window.partitionBy(*pk_cols).orderBy(desc("_ingested_at"))
+    from pyspark.sql.functions import row_number, desc, countDistinct, struct
+    from pyspark.sql.types import ByteType, ShortType, IntegerType, LongType
+
+    source = spark.read.format("delta").load(bronze_table)
+    required = set(pk_cols + [version_col, "_ingested_at", "_source_file"])
+    if not pk_cols or not required.issubset(source.columns):
+        raise ValueError("Provide primary keys, a source version, and ingestion metadata")
+    if not isinstance(source.schema[version_col].dataType,
+                      (ByteType, ShortType, IntegerType, LongType)):
+        raise ValueError("Source versions must be integers, not arrival timestamps")
+    invalid = col(version_col).isNull()
+    for key in pk_cols:
+        invalid = invalid | col(key).isNull()
+    if source.filter(invalid).limit(1).count():
+        raise ValueError("Primary keys and source versions must not be null")
+
+    # Replays may have different ingestion metadata but must agree on payload.
+    payload_cols = [c for c in source.columns if c not in ("_ingested_at", "_source_file")]
+    conflicts = source.groupBy(*pk_cols, version_col).agg(
+        countDistinct(struct(*[col(c) for c in payload_cols])).alias("_variants")
+    ).filter(col("_variants") > 1)
+    if conflicts.limit(1).count():
+        raise ValueError("Conflicting payloads share a primary key and source version")
+
+    # Source versions establish business order; ingestion metadata only breaks replay ties.
+    w = Window.partitionBy(*pk_cols).orderBy(
+        desc(version_col), desc("_ingested_at"), desc("_source_file")
+    )
     source = source.withColumn("_rank", row_number().over(w)).filter(col("_rank") == 1).drop("_rank")
 
     if DeltaTable.isDeltaTable(spark, silver_table):
         target = DeltaTable.forPath(spark, silver_table)
         merge_condition = " AND ".join([f"target.{c} = source.{c}" for c in pk_cols])
         target.alias("target").merge(source.alias("source"), merge_condition) \
-            .whenMatchedUpdateAll() \
+            .whenMatchedUpdateAll(condition=f"source.{version_col} > target.{version_col}") \
             .whenNotMatchedInsertAll() \
             .execute()
     else:
@@ -121,6 +147,10 @@ def build_gold_daily_revenue(
         .option("replaceWhere", predicate) \
         .save(gold_table)
 ```
+
+`_source_file` 必须描述 Spark 实际读取的文件，而不是名为 `_metadata.file_path` 的载荷字段。这个开源 Spark 示例使用 [PySpark `input_file_name`](https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.input_file_name.html)，这样即使源 JSON 里带有 `_metadata` 字段，也无法顶替物理文件 URI。溯源信息（provenance）要按你实际部署的运行时来适配；[Databricks 文件元数据 API](https://docs.databricks.com/aws/en/ingestion/file-metadata-column) 也记录了与名为 `_metadata` 的源列发生冲突的情况。
+
+调用 Silver 层时要传入源侧自有（source-owned）的整数版本号，例如 `upsert_silver(bronze_path, silver_path, ["order_id"], "order_version")`。版本号必须随每个主键递增且绝不重置；接入时间戳或随机事件 ID 无法确立业务顺序。本示例读取完整保留的 Bronze 历史，使用扁平的标量载荷列与简单列名，并假设只有一个 Silver 写入方。当 ID 仅在其所属范围内唯一时，要把源/租户标识符一并纳入 `pk_cols`。完全相同的重放（replay）会被接受，但同一个键/版本出现不同载荷时会在写入前失败；应先解决或隔离这些冲突，而不是人为编造一种排序。merge 只更新较新的版本，因此较旧事件迟到送达也无法回滚 Silver。参见 [Delta Lake merge 语义与去重](https://docs.delta.io/delta-update/)。
 
 对请求的日期窗口，要在完整的 Silver 快照上运行 Gold 层刷新，而不是部分事件批次上。Delta 的 `replaceWhere` 会精确替换该窗口，即使聚合结果为空；窗口之外的日期必须保持原样。其默认的谓词约束检查要保持启用。例如，在订单退款之后刷新 `[2026-09-01, 2026-09-02)` 必须移除 9 月 1 日的旧收入，同时保留 9 月 2 日及之后的结果。参见 [Delta 选择性覆写（selective overwrite）](https://docs.delta.io/delta-batch/#selective-overwrite)。
 

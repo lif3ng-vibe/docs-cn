@@ -10,8 +10,8 @@
 | Orca | `orca-docs-cn/` | https://orca.dev/docs | https://github.com/stablyai/orca | 2026-12-13 |
 | Orca（线上镜像） | `orca-mirror-cn/` | https://orca.dev/ | https://github.com/stablyai/orca（线上构建产物 2026-12-26 快照，营网站源未开源） | 2026-12-26 |
 | Matt Pocock Skills | `mattpocock-skills-docs-cn/` | https://www.aihero.dev/skills | https://github.com/mattpocock/skills | 2026-08-20 |
-| Agency Agents | `agency-agents-docs-cn/` | 无（仓库即源） | https://github.com/msitarzewski/agency-agents（快照 `f99f6aa`） | 2026-10-08 |
-| Agency Agents (EN) | `agency-agents-docs-en/` | 无（仓库即源，对照 origin 侧） | https://github.com/msitarzewski/agency-agents（快照 `f99f6aa`） | 2026-10-08 |
+| Agency Agents | `agency-agents-docs-cn/` | 无（仓库即源） | https://github.com/msitarzewski/agency-agents（快照 `fd23acf`） | 2026-10-08 |
+| Agency Agents (EN) | `agency-agents-docs-en/` | 无（仓库即源，对照 origin 侧） | https://github.com/msitarzewski/agency-agents（快照 `fd23acf`） | 2026-10-08 |
 | AI 编码词典 | `ai-coding-dictionary-docs-cn/` | https://www.aihero.dev/ai-coding-dictionary | https://github.com/mattpocock/dictionary-of-ai-coding | 2026-08-20 |
 | ai-memory | `ai-memory-docs-cn/` | 无（仓库即源） | https://github.com/akitaonrails/ai-memory | 2026-08-21 |
 | ai-memory (EN) | `ai-memory-docs-en/` | 无（仓库即源） | https://github.com/akitaonrails/ai-memory | 2026-08-25 |
@@ -131,7 +131,7 @@ docs-cn/
 ├── orca-docs-cn/          # Orca 中文文档（Starlight）
 ├── orca-mirror-cn/                     # Orca 官网线上镜像中文版（Next.js 产物原位翻译，docs 75 页 + 营销/changelog/插件）
 ├── mattpocock-skills-docs-cn/          # Matt Pocock Skills 中文文档（Starlight）
-├── agency-agents-docs-cn/              # Agency Agents 中文版（Starlight，18 部门 326 篇 + NEXUS 战略手册）
+├── agency-agents-docs-cn/              # Agency Agents 中文版（Starlight，18 部门 331 篇 + NEXUS 战略手册）
 ├── agency-agents-docs-en/              # Agency Agents 英文镜像（Starlight，与中文站 1:1 配对）
 ├── ai-coding-dictionary-docs-cn/       # AI 编码词典中文版（Starlight）
 ├── ai-memory-docs-cn/                  # ai-memory 中文文档（Starlight，36 篇）

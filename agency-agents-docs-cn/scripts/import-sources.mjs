@@ -23,6 +23,7 @@ function mapPath(rel) {
   if (rel === 'CONTRIBUTING.md') return 'contributing.md';
   if (rel === 'CONTRIBUTING_zh-CN.md') return 'contributing-zh-cn.md';
   if (rel === 'SECURITY.md') return 'security.md';
+  if (rel === 'SPONSORS.md') return 'sponsors.md';
   if (rel === 'integrations/README.md') return 'integrations/index.md';
   if (rel.startsWith('integrations/') && rel.endsWith('README.md')) {
     return rel.replace('README.md', 'index.md');

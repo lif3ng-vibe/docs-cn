@@ -9,7 +9,7 @@ title: 'Hermes 的 agency-agents 路由插件'
 是一个固定的小工具面，而完整的代理公司名册存储在磁盘上的
 `data/agents.json` 中，按需惰性搜索/加载。
 
-生成智能体数量：279
+生成智能体数量：284
 
 ## 暴露给 Hermes 的工具
 
