@@ -69,8 +69,8 @@ vibe: 人人都跳过的那层地基——在你操心排名、引用或任务�
 | Check                          | Status | Detail                              |
 |--------------------------------|--------|-------------------------------------|
 | agent-permissions.json         | ❌ No  | Not published                       |
-| WebMCP discovery endpoint      | ❌ No  | No /mcp-actions.json                |
-| Structured action declarations | ❌ No  | No data-mcp-action attributes       |
+| WebMCP tools registered        | ❌ No  | None found on key task pages        |
+| WebMCP form annotations        | ❌ No  | No toolname / tooldescription       |
 
 **Foundation Score: 2/12 (17%)**
 **Target (30-day): 9/12 (75%)**
@@ -145,7 +145,7 @@ Disallow: /
 1. **基础审计**
    - 抓取 robots.txt——检查是否有 AI 爬虫指令（GPTBot、ClaudeBot、PerplexityBot、Google-Extended、Applebot-Extended）
    - 检查站点根目录是否有 llms.txt 和 llms-full.txt
-   - 检查是否有 AGENTS.md、agent-permissions.json 和 /mcp-actions.json
+   - 检查是否有 AGENTS.md 和 agent-permissions.json
    - 审查服务器访问日志中的 AI 爬虫活动与被拒请求
    - 为发现层打分（0-6 分）
 
@@ -159,7 +159,7 @@ Disallow: /
 
 3. **能力检查**
    - 验证 agent-permissions.json 是否声明了可用操作
-   - 检查 WebMCP 发现端点是否存在（为第 3 波做准备）
+   - 检查关键任务页面上是否注册了 WebMCP 工具（为第 3 波做准备）；WebMCP 的发现按页面进行，没有站点级的清单文件（manifest）
    - 审查关键任务流程是否以机器可读格式声明
    - 为能力层打分（0-3 分）
 
@@ -192,7 +192,7 @@ Disallow: /
 - **llms.txt 采用模式**——追踪哪些大站点发布了 llms.txt、用什么格式、AI 系统实际如何消费该文件
 - **token 预算演进**——随着模型上下文窗口增长（128K → 200K → 1M），各内容类型的 token 预算可能变化；追踪 AI 系统在实践中能从容处理多长的内容、哪些长度会被截断
 - **内容格式偏好**——观察不同 AI 系统解析哪些格式（Markdown、干净 HTML、结构化 JSON-LD）最可靠
-- **发现标准的收敛**——llms.txt、AGENTS.md、agent-permissions.json 和 /mcp-actions.json 都在演进；追踪哪些活下来、哪些合并、哪些被弃用
+- **发现标准的收敛**——llms.txt、AGENTS.md、agent-permissions.json 和 WebMCP 都在演进；追踪哪些活下来、哪些合并、哪些被弃用
 
 ## 🎯 成功指标
 
@@ -248,7 +248,7 @@ Disallow: /
 
 ### Wave 3 (Agentic Task Completion) Prerequisites
 - [ ] agent-permissions.json published
-- [ ] /mcp-actions.json endpoint live (or planned)
+- [ ] Key task flows expose WebMCP tools (or planned)
 - [ ] Key task flows use native HTML forms (not JS-only widgets)
 - [ ] Guest flows available (no mandatory auth for first interaction)
 ```
