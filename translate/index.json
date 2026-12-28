@@ -21,5 +21,28 @@
     ],
     "skipped": [],
     "firstPrompt": "你是本仓库（docs-cn hub）的文档站增量同步执行器。先读 .claude/skills/publishing-docs-cn/SKILL.md 的「CI 模式」节与目标站点项目内构建配方（README/SKILL），再读仓库根 sync-changes.json（检查脚本已算好的变更清单）。 任务参数： - 站点 slug：agency-agents（项目目录 ./agency-agents-docs-cn/；分支 translate/agency-agents 已就…"
+  },
+  {
+    "workflow": "translate",
+    "issue": "38",
+    "runId": "52353535869",
+    "phase": "sync",
+    "archivedAt": "2026-12-28T18:08:41.570Z",
+    "sessionCount": 1,
+    "sid": [
+      "088776e0-ad20-45f8-9d36-bcd0ff55ca39"
+    ],
+    "sessions": [
+      {
+        "projectKey": "-home-runner-work-docs-cn-docs-cn",
+        "file": "088776e0-ad20-45f8-9d36-bcd0ff55ca39.jsonl",
+        "bytes": 762063,
+        "kind": "main",
+        "mtimeMs": 1798481321489.1758,
+        "firstPrompt": "你是本仓库（docs-cn hub）的文档站增量同步执行器。先读 .claude/skills/publishing-docs-cn/SKILL.md 的「CI 模式」节与目标站点项目内构建配方（README/SKILL），再读仓库根 sync-changes.json（检查脚本已算好的变更清单）。 任务参数： - 站点 slug：openship（项目目录 ./openship-docs-cn/；分支 translate/openship 已就绪） - 站点形态：git（g…"
+      }
+    ],
+    "skipped": [],
+    "firstPrompt": "你是本仓库（docs-cn hub）的文档站增量同步执行器。先读 .claude/skills/publishing-docs-cn/SKILL.md 的「CI 模式」节与目标站点项目内构建配方（README/SKILL），再读仓库根 sync-changes.json（检查脚本已算好的变更清单）。 任务参数： - 站点 slug：openship（项目目录 ./openship-docs-cn/；分支 translate/openship 已就绪） - 站点形态：git（g…"
   }
 ]
