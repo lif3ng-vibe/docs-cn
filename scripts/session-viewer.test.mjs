@@ -51,8 +51,8 @@ function fixtureTree(root, { workflows = ['request'], runs = 2 } = {}) {
       writeFileSync(path.join(dir, '-home-repo-docs', `main-${runId}.jsonl`), fixtureLines({ prompt: `${wf} 提示词 ${runId}`, rich: true }));
       writeFileSync(path.join(dir, '-side-project', `side.jsonl`), fixtureLines({ prompt: '子代理任务', sidechain: true }));
       const sessions = [
-        { projectKey: '-home-repo-docs', file: `main-${runId}.jsonl`, bytes: 2048, kind: 'main', mtimeMs: 1, firstPrompt: `${wf} 提示词 ${runId}` },
-        { projectKey: '-side-project', file: 'side.jsonl', bytes: 512, kind: 'sidechain', mtimeMs: 2, firstPrompt: '子代理任务' },
+        { projectKey: '-home-repo-docs', file: `main-${runId}.jsonl`, bytes: 2048, kind: 'main', mtimeMs: 1798474600000 + i, firstPrompt: `${wf} 提示词 ${runId}` },
+        { projectKey: '-side-project', file: 'side.jsonl', bytes: 512, kind: 'sidechain', mtimeMs: 1798474700000 + i, firstPrompt: '子代理任务' },
       ];
       entries.push({ workflow: wf, issue, runId, phase: i === runs ? 'execute' : 'propose', archivedAt: `2026-12-28T1${i}:00:00Z`, sessionCount: 2, sid: sessions.map((s) => s.file.replace(/\.jsonl$/, '')), sessions, skipped: [], firstPrompt: sessions[0].firstPrompt });
     }
@@ -154,14 +154,28 @@ test('buildViewer：列表页/run 页/会话页齐备；相对链接成立；HTM
     assert.match(list, /execute/);
     assert.ok(list.includes('href="request/issue-35/200/index.html"'), '相对链接指向 run 页');
 
+    // 时区化（issue #35 修改）：archivedAt 服务端渲染 UTC 兜底 + data-ts 供前端按浏览器时区改写
+    assert.match(list, /data-ts="1798\d{9}"/, 'run 归档时间带 data-ts');
+    assert.match(list, /2026-12-28 11:00:00 UTC/, 'UTC 文本兜底（无 JS 可读）');
+    assert.match(list, /title="UTC 2026-12-28 11:00:00 UTC"/, 'title 悬停看 UTC 原值');
+    assert.match(list, /时间按浏览器本地时区显示/, '时区说明');
+    assert.match(list, /querySelectorAll\('time\[data-ts\]'\)/, '本地时区改写脚本内联');
+
     // run 页：主会话 + 子代理徽章与链接
     const run = readFileSync(path.join(out, 'request/issue-35/200/index.html'), 'utf8');
     assert.match(run, /run 200/);
     assert.match(run, /子代理/);
     assert.match(run, /href="-home-repo-docs\/main-200\.html"/, 'run 页相对链接指向会话页');
 
+    // 各会话独立更新时间（issue #35 修改）：run 页表格「更新」列，mtime 逐会话独立
+    assert.match(run, /<th>更新<\/th>/);
+    assert.match(run, /data-ts="1798474600002"/, '主会话 mtime 进 data-ts');
+    assert.match(run, /data-ts="1798474700002"/, '子代理会话各自的 mtime 进 data-ts');
+
     // 会话页：消息渲染 + 侧链标注 + 截断说明 + 分支原文链接
     const sess = readFileSync(path.join(out, 'request/issue-35/200/-home-repo-docs/main-200.jsonl'.replace('.jsonl', '.html')), 'utf8');
+    assert.match(sess, /更新 <time data-ts="1798474600002"/, '会话页头部显示自身更新时间');
+    assert.match(sess, /<time data-ts="/, '消息时间同走时区化');
     assert.match(sess, /提示词 200/);
     assert.match(sess, /工具调用 · Bash/);
     assert.match(sess, /内部思考过程/, 'thinking 与 text/tool_use 同条消息时也渲染');

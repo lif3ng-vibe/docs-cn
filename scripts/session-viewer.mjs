@@ -86,9 +86,31 @@ export function classifyEntry(e) {
   return 'other';
 }
 
-function ts(e) {
+// ---------- 时间工具（issue #35 修改：时间按访问者浏览器时区显示） ----------
+// 静态站拿不到访问者时区 → 服务端渲染 UTC 文本兜底（无 JS 可读、可悬停看原值），
+// 页内小脚本按浏览器时区改写 <time data-ts> 的文本。三个入口统一走 timeEl：
+// run 归档时间（archivedAt ISO）、会话更新时间（mtimeMs）、消息时间（timestamp ISO）
+
+function isoToMs(iso) {
+  const t = Date.parse(String(iso || ''));
+  return Number.isFinite(t) ? t : 0;
+}
+
+function fmtUtc(ms) {
+  if (!ms) return '';
+  return new Date(ms).toISOString().replace('T', ' ').slice(0, 19) + ' UTC';
+}
+
+// UTC 兜底文本 + data-ts 供前端改写；无有效时间戳渲染占位符
+function timeEl(ms) {
+  ms = Number(ms) || 0;
+  if (!ms) return '—';
+  return `<time data-ts="${ms}" title="UTC ${fmtUtc(ms)}">${fmtUtc(ms)}</time>`;
+}
+
+function tsMs(e) {
   const t = typeof e?.timestamp === 'string' ? e.timestamp : '';
-  return /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/.test(t) ? t.replace('T', ' ').slice(0, 19) + ' UTC' : '';
+  return /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/.test(t) ? isoToMs(t) : 0;
 }
 
 // ---------- 单条渲染 ----------
@@ -102,8 +124,8 @@ function pre(title, cls, body, open = false) {
 // 同一条消息可混合产出多种块。
 export function renderEntry(e) {
   if (!e || typeof e !== 'object') return null;
-  const when = ts(e);
-  const t = when ? ` <time>${escapeHtml(when)}</time>` : '';
+  const when = tsMs(e);
+  const t = when ? ` ${timeEl(when)}` : '';
   if (e.type === 'user') {
     const c = e.message?.content;
     if (Array.isArray(c) && c.some((b) => b?.type === 'tool_result')) {
@@ -223,8 +245,22 @@ function page({ title, crumbs, body, generatedAt, repoUrl = DEFAULT_REPO_URL, br
 <main>
 <nav class="crumbs">${crumbs}</nav>
 ${body}
-<p class="foot">数据源 <a href="${escapeHtml(repoUrl)}/tree/${escapeHtml(branch)}" target="_blank" rel="noopener">claude-sessions 分支</a> · CI 归档自动渲染${generatedAt ? ` · 渲染于 ${escapeHtml(generatedAt)}` : ''} · 非官方内部工具页</p>
+<p class="foot">数据源 <a href="${escapeHtml(repoUrl)}/tree/${escapeHtml(branch)}" target="_blank" rel="noopener">claude-sessions 分支</a> · CI 归档自动渲染${generatedAt ? ` · 渲染于 ${timeEl(isoToMs(generatedAt)) || escapeHtml(generatedAt)}` : ''} · 非官方内部工具页</p>
 </main>
+<script>
+// 时间按浏览器本地时区显示（issue #35 修改）：服务端已渲染 UTC 文本兜底，这里改写文本；
+// title 属性保留 UTC 原值可悬停对照
+(function () {
+  var els = document.querySelectorAll('time[data-ts]');
+  for (var i = 0; i < els.length; i++) {
+    var ms = Number(els[i].getAttribute('data-ts'));
+    if (!isFinite(ms) || !ms) continue;
+    var d = new Date(ms);
+    var p = function (n) { return (n < 10 ? '0' : '') + n; };
+    els[i].textContent = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds()) + ' 本地时区';
+  }
+})();
+</script>
 </body>
 </html>
 `;
@@ -236,7 +272,7 @@ const branchUrl = (repoUrl, branch, rel) => `${repoUrl}/tree/${branch}/${encodeU
 // ---------- 会话页 / run 页 ----------
 
 // 单会话 JSONL → 会话页 HTML；超预算截断并给分支原文链接
-export function renderSessionPage({ workflow, issue, runId, projectKey, file, bytes, kind, firstPrompt, content, maxHtmlBytes, repoUrl, branch, listRel }) {
+export function renderSessionPage({ workflow, issue, runId, projectKey, file, bytes, mtimeMs, kind, firstPrompt, content, maxHtmlBytes, repoUrl, branch, listRel }) {
   const lines = String(content || '').split('\n');
   const parts = [];
   let used = 0;
@@ -270,7 +306,7 @@ export function renderSessionPage({ workflow, issue, runId, projectKey, file, by
       : `<p class="meta-line">共 ${total} 条消息${malformedNote} · ${formatBytes(bytes)} · <a href="${escapeHtml(`${repoUrl}/blob/${branch}/${encodeURI(rawRel)}`)}" target="_blank" rel="noopener">原始 JSONL</a></p>`;
   const body = `
 <h1>${escapeHtml(file.replace(/\.jsonl$/, ''))}</h1>
-<p class="sub"><span class="badge${kind === 'sidechain' ? ' side' : ''}">${kind === 'sidechain' ? '子代理会话' : '主会话'}</span>${escapeHtml(projectKey)} · ${formatBytes(bytes)}</p>
+<p class="sub"><span class="badge${kind === 'sidechain' ? ' side' : ''}">${kind === 'sidechain' ? '子代理会话' : '主会话'}</span>${escapeHtml(projectKey)} · ${formatBytes(bytes)} · 更新 ${timeEl(mtimeMs)}</p>
 ${firstPrompt ? `<p class="meta-line">首条提示：${escapeHtml(String(firstPrompt).slice(0, 240))}</p>` : ''}
 ${cutNote}
 ${parts.join('\n')}
@@ -307,12 +343,15 @@ function scanRunDir(src, runRel) {
     }
     for (const f of files.filter((x) => x.endsWith('.jsonl'))) {
       let bytes = 0;
+      let mtimeMs = 0;
       try {
-        bytes = fs.statSync(path.join(abs, d.name, f)).size;
+        const st = fs.statSync(path.join(abs, d.name, f));
+        bytes = st.size;
+        mtimeMs = st.mtimeMs;
       } catch {
         /* 按 0 处理 */
       }
-      out.push({ projectKey: d.name, file: f, bytes, kind: 'main' });
+      out.push({ projectKey: d.name, file: f, bytes, mtimeMs, kind: 'main' });
     }
   }
   return out;
@@ -471,7 +510,7 @@ export function buildViewer({
   maxHtmlBytes = DEFAULT_MAX_HTML_BYTES,
   repoUrl = DEFAULT_REPO_URL,
   branch = DEFAULT_BRANCH,
-  now = new Date().toISOString().replace('T', ' ').slice(0, 16) + ' UTC',
+  now = new Date().toISOString(),
   log = (m) => console.log(m),
 }) {
   fs.mkdirSync(out, { recursive: true });
@@ -545,6 +584,7 @@ export function buildViewer({
               projectKey: s.projectKey,
               file: s.file,
               bytes: s.bytes,
+              mtimeMs: s.mtimeMs,
               kind: s.kind || 'main',
               firstPrompt: s.firstPrompt,
               content,
@@ -555,7 +595,7 @@ export function buildViewer({
             }),
           );
           sessionPages++;
-          return `<tr><td><span class="badge${(s.kind === 'sidechain' ? ' side' : '')}">${s.kind === 'sidechain' ? '子代理' : '主会话'}</span><a href="${escapeHtml(relHref(runRel, sessRel))}">${escapeHtml(s.file.replace(/\.jsonl$/, ''))}</a></td><td>${escapeHtml(s.projectKey)}</td><td>${formatBytes(s.bytes)}</td><td>${escapeHtml(String(s.firstPrompt || '').slice(0, 120))}</td></tr>`;
+          return `<tr><td><span class="badge${(s.kind === 'sidechain' ? ' side' : '')}">${s.kind === 'sidechain' ? '子代理' : '主会话'}</span><a href="${escapeHtml(relHref(runRel, sessRel))}">${escapeHtml(s.file.replace(/\.jsonl$/, ''))}</a></td><td>${escapeHtml(s.projectKey)}</td><td>${formatBytes(s.bytes)}</td><td>${timeEl(s.mtimeMs)}</td><td>${escapeHtml(String(s.firstPrompt || '').slice(0, 120))}</td></tr>`;
         })
         .filter(Boolean)
         .join('');
@@ -570,9 +610,9 @@ export function buildViewer({
           branch,
           body: `
 <h1>run ${escapeHtml(String(entry.runId))}</h1>
-<p class="sub"><span class="phase${entry.phase === 'compare' ? ' compare' : ''}">${escapeHtml(String(entry.phase || '未标 phase'))}</span> issue <a href="${escapeHtml(`${repoUrl}/issues/${encodeURIComponent(String(entry.issue))}`)}" target="_blank" rel="noopener">#${escapeHtml(String(entry.issue))}</a> · 归档于 ${escapeHtml(String(entry.archivedAt || ''))} · <a href="${escapeHtml(rawDir)}" target="_blank" rel="noopener">分支目录</a></p>
+<p class="sub"><span class="phase${entry.phase === 'compare' ? ' compare' : ''}">${escapeHtml(String(entry.phase || '未标 phase'))}</span> issue <a href="${escapeHtml(`${repoUrl}/issues/${encodeURIComponent(String(entry.issue))}`)}" target="_blank" rel="noopener">#${escapeHtml(String(entry.issue))}</a> · 归档于 ${timeEl(isoToMs(entry.archivedAt))} · <a href="${escapeHtml(rawDir)}" target="_blank" rel="noopener">分支目录</a></p>
 ${entry.firstPrompt ? `<p class="meta-line">首条提示：${escapeHtml(String(entry.firstPrompt).slice(0, 300))}</p>` : ''}
-<div class="sess-list"><table><thead><tr><th>会话</th><th>项目目录</th><th>体积</th><th>首条提示</th></tr></thead><tbody>${links || '<tr><td colspan="4">（索引里没有会话明细）</td></tr>'}</tbody></table></div>`,
+<div class="sess-list"><table><thead><tr><th>会话</th><th>项目目录</th><th>体积</th><th>更新</th><th>首条提示</th></tr></thead><tbody>${links || '<tr><td colspan="5">（索引里没有会话明细）</td></tr>'}</tbody></table></div>`,
         }),
       );
       runPages++;
@@ -587,7 +627,7 @@ ${entry.firstPrompt ? `<p class="meta-line">首条提示：${escapeHtml(String(e
           ? `<a href="${escapeHtml(relHref(listRel, `${dir}/index.html`))}">预览</a>`
           : '';
         const bytes = (e.sessions || []).reduce((a, s) => a + (Number(s.bytes) || 0), 0);
-        return `<tr><td><a href="${escapeHtml(relHref(listRel, `${dir}/index.html`))}">${escapeHtml(String(e.runId))}</a></td><td><a href="${escapeHtml(`${repoUrl}/issues/${encodeURIComponent(String(e.issue))}`)}" target="_blank" rel="noopener">#${escapeHtml(String(e.issue))}</a></td><td><span class="phase${e.phase === 'compare' ? ' compare' : ''}">${escapeHtml(String(e.phase || '—'))}</span></td><td>${escapeHtml(String(e.archivedAt || ''))}</td><td>${e.sessionCount ?? (e.sessions || []).length} 个 · ${formatBytes(bytes)}</td><td>${escapeHtml(String(e.firstPrompt || '').slice(0, 140))}</td><td>${where || `<a href="${escapeHtml(branchUrl(repoUrl, branch, dir))}" target="_blank" rel="noopener">分支</a>`}</td></tr>`;
+        return `<tr><td><a href="${escapeHtml(relHref(listRel, `${dir}/index.html`))}">${escapeHtml(String(e.runId))}</a></td><td><a href="${escapeHtml(`${repoUrl}/issues/${encodeURIComponent(String(e.issue))}`)}" target="_blank" rel="noopener">#${escapeHtml(String(e.issue))}</a></td><td><span class="phase${e.phase === 'compare' ? ' compare' : ''}">${escapeHtml(String(e.phase || '—'))}</span></td><td>${timeEl(isoToMs(e.archivedAt))}</td><td>${e.sessionCount ?? (e.sessions || []).length} 个 · ${formatBytes(bytes)}</td><td>${escapeHtml(String(e.firstPrompt || '').slice(0, 140))}</td><td>${where || `<a href="${escapeHtml(branchUrl(repoUrl, branch, dir))}" target="_blank" rel="noopener">分支</a>`}</td></tr>`;
       })
       .join('');
     wfSections.push(`<div class="wf"><h2>${escapeHtml(wf.name)}（${wf.entries.length} 个 run）</h2><table><thead><tr><th>run</th><th>issue</th><th>phase</th><th>归档时间</th><th>会话</th><th>首条提示</th><th>查看</th></tr></thead><tbody>${rows}</tbody></table></div>`);
@@ -602,7 +642,7 @@ ${entry.firstPrompt ? `<p class="meta-line">首条提示：${escapeHtml(String(e
       generatedAt: now,
       body: `
 <h1>CI Claude 会话预览</h1>
-<p class="sub">request 提案/执行、translate 翻译/对照登记的全部 claude 会话归档（数据源 <a href="${escapeHtml(`${repoUrl}/tree/${branch}`)}" target="_blank" rel="noopener">${escapeHtml(branch)} 分支</a>）。仅最近 ${maxRuns} 个 run 渲染会话全文，更早的 run 走分支查看。</p>
+<p class="sub">request 提案/执行、translate 翻译/对照登记的全部 claude 会话归档（数据源 <a href="${escapeHtml(`${repoUrl}/tree/${branch}`)}" target="_blank" rel="noopener">${escapeHtml(branch)} 分支</a>）。仅最近 ${maxRuns} 个 run 渲染会话全文，更早的 run 走分支查看。时间按浏览器本地时区显示（悬停看 UTC）。</p>
 <div class="stats"><span>${wfs.length} 条 workflow 线</span><span>${totalRuns} 个 run</span><span>${totalSessions} 个会话文件</span></div>
 ${wfSections.join('\n')}`,
       repoUrl,
