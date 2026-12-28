@@ -286,6 +286,30 @@ jobs:
         if: env.DOCS_RUN != 'false'
         run: npm install -g @anthropic-ai/claude-code
 
+      - name: 恢复上一 run 会话（issue #35：claude-sessions 分支 → ~/.claude/projects 原位回灌）
+        # 执行阶段从 claude-sessions 分支拉本 issue 最近一次 run 的会话 JSONL（同 phase 优先，
+        # 无则兜底任意 phase——首跑执行阶段续上提案会话），原位还原到 ~/.claude/projects/<projectKey>/
+        # （project key = runner cwd 派生，跨 run 稳定），并解析最新主会话 id 写
+        # CLAUDE_RESUME_SESSION_ID。restore 失败/无分支/无该 issue 数据 = 正常空转退化为新会话
+        # （主流程零依赖），只警告不挡管线。脚本以分支工作树为准（此时已检出 request 分支）
+        if: env.DOCS_RUN != 'false' && env.REQUEST_PHASE == 'execute'
+        run: |
+          set -euo pipefail
+          PROJ="$HOME/.claude/projects"
+          if [ ! -f scripts/session-archive.mjs ]; then
+            echo "⚠️ 分支上没有 session-archive.mjs（老分支未带本功能）——跳过会话恢复，走既有新会话行为"
+            exit 0
+          fi
+          R="$(node scripts/session-archive.mjs restore --dest "$PROJ" --workflow request --issue "$ISSUE_NUMBER" --phase "$REQUEST_PHASE" --workdir "$PWD" --env-file "$GITHUB_ENV")" \
+            || { echo "::warning::会话恢复失败（退化新会话，不挡管线）"; exit 0; }
+          echo "restore: $R"
+          # GITHUB_ENV 只对后续步生效：CLAUDE_RESUME_SESSION_ID 由运行需求管线步接线
+          if [ "$(printf '%s' "$R" | sed -n 's/.*"restored":\([0-9]\+\).*/\1/p')" != "0" ]; then
+            echo "✅ 会话已回灌，resume id 已写 CLAUDE_RESUME_SESSION_ID（下一步接线 --resume … --fork-session）"
+          else
+            echo "无会话可恢复（该 issue 首次归档前）——本 run 用新会话"
+          fi
+
       - name: 归一化 subagent 并发上限（表单 > repo variable > CLI 默认）
         # issue #33。CLI 在准备分发 subagent 时读 CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS 作并发
         # 信号量（上限，不强制开满）。归一化取值优先级：workflow_dispatch 表单 max_subagents
@@ -332,6 +356,8 @@ jobs:
           DEPLOY_MODE: ${{ env.DEPLOY_MODE }}
           RESUME: ${{ env.RESUME }}
           BRANCH: ${{ env.BRANCH }}
+          # issue #35：恢复步写回的本 issue 最近一次 run 的最新主会话 id（无则空 = 不接线）
+          CLAUDE_RESUME_SESSION_ID: ${{ env.CLAUDE_RESUME_SESSION_ID }}
         run: |
           set -o pipefail
           if [ "$REQUEST_PHASE" = "propose" ]; then
@@ -400,6 +426,13 @@ jobs:
           fi
           ARGS=(--dangerously-skip-permissions)
           if [ -n "${ANTHROPIC_MODEL:-}" ]; then ARGS+=(--model "$ANTHROPIC_MODEL"); fi
+          # issue #35：恢复步拿到会话 id 就接续（不限定 RESUME——首跑执行阶段 RESUME=0 时
+          # 也可续上提案会话上下文）。--fork-session 从旧会话派生新 id，原会话 JSONL 不被
+          # 改写，归档溯源链完整；无恢复 id = 既有新会话行为，逐字节不变
+          if [ -n "${CLAUDE_RESUME_SESSION_ID:-}" ]; then
+            ARGS+=(--resume "$CLAUDE_RESUME_SESSION_ID" --fork-session)
+            echo "↩️ resume 接线：--resume $CLAUDE_RESUME_SESSION_ID --fork-session"
+          fi
           set +e
           claude -p "$PROMPT" "${ARGS[@]}" 2>&1 | tee claude-run.log
           CODE="${PIPESTATUS[0]}"
@@ -407,6 +440,28 @@ jobs:
           echo "CLAUDE_CODE=$CODE" >> "$GITHUB_ENV"
           # 无论成败都继续跑后续回帖步骤，成败判定在下方各步 if 里
           exit 0
+
+      - name: 会话归档（issue #35：~/.claude/projects → claude-sessions 分支，成功失败都归档）
+        # claude 步之后 always()：正常终态与中途挂掉（非零退出/静默退出）的会话都留存，
+        # 供 issue 页面直览与下一次 continue 的 -resume 恢复。job 级硬超时强杀时本步来不及
+        # 跑（GitHub 限制，整 job 终止全部后续步）——该形态会话随 run 丢失，已登记限制。
+        # 脚本缺失（老分支/门禁早期失败）只警告；归档/推送失败同样只警告不挡主流程回帖
+        if: always() && env.DOCS_RUN != 'false' && env.ISSUE_NUMBER != ''
+        run: |
+          set -euo pipefail
+          if [ ! -f scripts/session-archive.mjs ]; then
+            echo "::warning::分支上没有 session-archive.mjs（老分支未带本功能）——跳过会话归档"
+            exit 0
+          fi
+          PHASE="${REQUEST_PHASE:-}"
+          [ -n "$PHASE" ] || PHASE=unknown
+          if OUT="$(node scripts/session-archive.mjs archive --src "$HOME/.claude/projects" --workdir "$PWD" \
+                --workflow request --issue "$ISSUE_NUMBER" --run-id "${{ github.run_id }}" \
+                --phase "$PHASE")"; then
+            echo "archive: $OUT"
+          else
+            echo "::warning::会话归档失败（不挡主流程）：$OUT"
+          fi
 
       - name: 读取状态契约 + 终态判定
         if: success() && startsWith(env.CLAUDE_CODE, '0')
