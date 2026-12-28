@@ -20,6 +20,11 @@
  *   lang:"en" 镜像条目自动继承中文站标签并附加 unofficial-en。
  * 搜索：按名称/描述匹配（大小写不敏感），命中片段 mark 高亮；过滤/仅高亮两种模式；
  *   筛选与搜索词同步 URL（?tags=&q=，replaceState），刷新/分享不丢。
+ * 排序（issue #37）：设置弹窗「排序」单选组（SORTS 注册表，default=现状原序），
+ *   gen-index 给每张卡注入 data-added/data-updated（sortDates：translatedAt /
+ *   updatedAt，后者缺失回落前者），客户端按所选排序重排；纯逻辑在
+ *   index-sort-lib.cjs（构建期与浏览器 {{SORT_LIB}} 内联共用一份源码）。
+ *   metaLine 追加「收录/更新」日期段（缺段跳过），排序键与卡片显示对得上。
  */
 'use strict';
 
@@ -27,6 +32,9 @@ const fs = require('fs');
 const path = require('path');
 
 const sites = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'sites.json'), 'utf8'));
+
+// 排序纯逻辑（SORTS 注册表 / sortDates 日期提取回落），见 index-sort-lib.cjs 头注释。
+const { SORTS, sortDates } = require('./index-sort-lib.cjs');
 
 // 标签注册表：slug → 双语对照（sites.json 里用 slug，入口页展示中文）。
 // 新增站点先从这里选标签；覆盖不了新主题时先补注册表再打标。
@@ -165,17 +173,29 @@ function cardTags(s) {
 		.join('');
 }
 
-// 元数据行：meta 三段各取所需，全空则返回空串（模板侧不渲染）。
+// 元数据行：meta 各段各取所需，全空则返回空串（模板侧不渲染）——不虚构数据。
+// 收录/更新段（issue #37）包 span.m-added / .m-updated：排序激活时 CSS 徽标化
+// 高亮当前排序键的日期（data-sort 落 <html>），用户能把排序结果对上显示；
+// 按字段原样缺段跳过，不回落（回落只发生在排序键 data-* 上）。
 function metaLine(s) {
 	const m = s.meta || {};
-	return [m.pages, m.stack, m.snap ? `快照 ${m.snap}` : ''].filter(Boolean).join(' · ');
+	return [
+		m.pages,
+		m.stack,
+		m.snap ? `快照 ${m.snap}` : '',
+		m.translatedAt ? `<span class="m-added">收录 ${m.translatedAt}</span>` : '',
+		m.updatedAt ? `<span class="m-updated">更新 ${m.updatedAt}</span>` : '',
+	]
+		.filter(Boolean)
+		.join(' · ');
 }
 
 const cards = sites
 	.map((s) => {
 		const meta = metaLine(s);
+		const dates = sortDates(s.meta);
 		return `
-				<article class="item" id="s-${s.slug}" data-tags="${(s.tags || []).join(',')}">
+				<article class="item" id="s-${s.slug}" data-tags="${(s.tags || []).join(',')}" data-added="${dates.added}" data-updated="${dates.updated}">
 					<a class="row" href="${siteHref(s)}" target="_blank" rel="noopener">
 						<div class="row-main">
 							<h2 class="name">${s.name}</h2>
@@ -189,6 +209,20 @@ const cards = sites
 				</article>`;
 	})
 	.join('');
+
+// 数据缺口提示（warn 不阻塞生成）：缺日期的站排序键为空/回落，见 index-sort-lib.cjs
+const noAdded = sites.filter((s) => !sortDates(s.meta).added);
+if (noAdded.length) {
+	console.warn(
+		`[gen-index] 以下站点缺 meta.translatedAt（排序 added 键为空，恒沉底）: ${noAdded.map((s) => s.slug).join(', ')}`
+	);
+}
+const noUpdated = sites.filter((s) => !(s.meta && s.meta.updatedAt));
+if (noUpdated.length) {
+	console.warn(
+		`[gen-index] 以下站点缺 meta.updatedAt（排序 updated 键回落 translatedAt）: ${noUpdated.map((s) => s.slug).join(', ')}`
+	);
+}
 
 const filterChips = [
 	'<button class="chip active" data-filter="all">全部</button>',
@@ -223,6 +257,13 @@ const searchModeRadios = Object.entries(SEARCH_MODES)
 	.map(
 		([id, zh]) =>
 			`<label class="seg-item"><input type="radio" name="search-mode" value="${id}">${zh}</label>`
+	)
+	.join('');
+
+const sortRadios = Object.entries(SORTS)
+	.map(
+		([id, c]) =>
+			`<label class="seg-item"><input type="radio" name="sort" value="${id}">${c.zh}</label>`
 	)
 	.join('');
 
@@ -280,6 +321,7 @@ const html = fill(
 		APP_JS: fill(
 			loadAsset('app.js'),
 			{
+				SORT_LIB: fs.readFileSync(path.join(__dirname, 'index-sort-lib.cjs'), 'utf8'),
 				SKIN_IDS: JSON.stringify(Object.keys(SKINS)),
 				CARD_STYLE_IDS: JSON.stringify(Object.keys(CARD_STYLES)),
 				TAG_LANG_IDS: JSON.stringify(Object.keys(TAG_LANGS)),
@@ -295,6 +337,7 @@ const html = fill(
 		CARD_STYLE_RADIOS: cardStyleRadios,
 		TAG_LANG_RADIOS: tagLangRadios,
 		SEARCH_MODE_RADIOS: searchModeRadios,
+		SORT_RADIOS: sortRadios,
 		SHOW_CHECKS: showChecks,
 		SITE_COUNT: String(sites.length),
 		LAST_SNAP: lastSnap ? lastSnap.slice(0, 7) : '',

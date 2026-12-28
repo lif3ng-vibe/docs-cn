@@ -1,10 +1,9 @@
-#!/usr/bin/env node
 /**
  * index-sort-lib.cjs — 入口页卡片排序的纯逻辑（无 DOM / 无 IO），两处共用一份源码：
  *   1. gen-index.cjs：require 本模块 → SORTS 生成设置弹窗单选组、sortDates 注入
  *      卡片 data-added / data-updated；
  *   2. 浏览器：gen-index 构建时把本文件源码原样内联进 app.js IIFE 顶部
- *      （{{SORT_LIB}} 占位），客户端排序走同一实现——构建期与运行期口径一致。
+ *      （SORT_LIB 占位），客户端排序走同一实现——构建期与运行期口径一致。
  *      末尾 module.exports 挂在 typeof 守卫下，浏览器侧无 module 自动跳过。
  *
  * 排序键口径（与 sites.json 既有语义对齐，见 scripts/check-upstream.mjs）：
