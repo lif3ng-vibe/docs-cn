@@ -1,0 +1,188 @@
+---
+title: settings
+description: openship settings 的命令、参数与选项。
+cliGroup: openship settings
+---
+
+示例请参见[工作流指南](/docs/cli/operations)。`--json` 等全局 flag 放在命令之前；参见[全局选项](/docs/cli/reference#全局选项)。
+
+## openship settings
+
+管理所选 Openship 实例上的用户偏好设置
+
+```text
+openship settings [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`get`](/docs/cli/reference/settings#openship-settings-get) | 读取部署、克隆与传输偏好 |
+| [`update <file>`](/docs/cli/reference/settings#openship-settings-update) | 更新受支持的用户偏好 |
+| [`build-mode <value>`](/docs/cli/reference/settings#openship-settings-build-mode) | 设置默认的 build-mode |
+| [`route-strategy <value>`](/docs/cli/reference/settings#openship-settings-route-strategy) | 设置默认的 route-strategy |
+| [`clone-strategy <value>`](/docs/cli/reference/settings#openship-settings-clone-strategy) | 设置默认的 clone-strategy |
+| [`deploy-defaults <file>`](/docs/cli/reference/settings#openship-settings-deploy-defaults) | 设置部署目标默认值 |
+| [`clone-token [options] <file>`](/docs/cli/reference/settings#openship-settings-clone-token) | 保存一个克隆凭据；响应不会泄露令牌 |
+| [`clear-clone-token`](/docs/cli/reference/settings#openship-settings-clear-clone-token) | 移除已保存的克隆凭据 |
+| [`transfer [options]`](/docs/cli/reference/settings#openship-settings-transfer) | 设置卷传输偏好 |
+| [`git-forwarding <state>`](/docs/cli/reference/settings#openship-settings-git-forwarding) | 控制是否把 git 身份转发给构建服务器 |
+| [`appearance`](/docs/cli/reference/settings#openship-settings-appearance) | 管理所选实例上的个人主题 JSON |
+
+## openship settings appearance
+
+管理所选实例上的个人主题 JSON
+
+```text
+openship settings appearance [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`get`](/docs/cli/reference/settings#openship-settings-appearance-get) | 导出已保存的外观 JSON |
+| [`set <file>`](/docs/cli/reference/settings#openship-settings-appearance-set) | 导入并保存一个个人主题库 |
+| [`reset`](/docs/cli/reference/settings#openship-settings-appearance-reset) | 清除已保存的个人外观 |
+
+## openship settings appearance get
+
+导出已保存的外观 JSON
+
+```text
+openship settings appearance get [options]
+```
+
+## openship settings appearance reset
+
+清除已保存的个人外观
+
+```text
+openship settings appearance reset [options]
+```
+
+## openship settings appearance set
+
+导入并保存一个个人主题库
+
+```text
+openship settings appearance set [options] <file>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `file` | 外观 JSON 文件，或用 `-` 表示 stdin |
+
+## openship settings build-mode
+
+设置默认的 build-mode
+
+```text
+openship settings build-mode [options] <value>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `value` | auto \| server \| local |
+
+## openship settings clear-clone-token
+
+移除已保存的克隆凭据
+
+```text
+openship settings clear-clone-token [options]
+```
+
+## openship settings clone-strategy
+
+设置默认的 clone-strategy
+
+```text
+openship settings clone-strategy [options] <value>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `value` | prompt \| local \| remote-with-token |
+
+## openship settings clone-token
+
+保存一个克隆凭据；响应不会泄露令牌
+
+```text
+openship settings clone-token [options] <file>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `file` | 令牌文件，或用 `-` 表示 stdin |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--default` | 克隆时默认使用此令牌 |
+
+## openship settings deploy-defaults
+
+设置部署目标默认值
+
+```text
+openship settings deploy-defaults [options] <file>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `file` | 含 JSON 的 defaultDeployTarget 与 defaultServerId；null 表示清除，用 `-` 从 stdin 读取 |
+
+## openship settings get
+
+读取部署、克隆与传输偏好
+
+```text
+openship settings get [options]
+```
+
+## openship settings git-forwarding
+
+控制是否把 git 身份转发给构建服务器
+
+```text
+openship settings git-forwarding [options] <state>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `state` | on \| off |
+
+## openship settings route-strategy
+
+设置默认的 route-strategy
+
+```text
+openship settings route-strategy [options] <value>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `value` | auto \| loopback-port \| container-ip |
+
+## openship settings transfer
+
+设置卷传输偏好
+
+```text
+openship settings transfer [options]
+```
+
+| 选项 | 含义 |
+| --- | --- |
+| `--mode <mode>` | 传输方式（可选值："auto"、"stream"、"direct"、"rsync"） |
+| `--compression <format>` | 压缩方式（可选值："auto"、"zstd"、"gzip"、"none"） |
+
+## openship settings update
+
+更新受支持的用户偏好
+
+```text
+openship settings update [options] <file>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `file` | JSON 格式的设置补丁，或用 `-` 表示 stdin |

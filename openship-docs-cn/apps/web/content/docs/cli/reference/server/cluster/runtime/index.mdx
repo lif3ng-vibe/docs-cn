@@ -1,0 +1,102 @@
+---
+title: server cluster runtime
+description: openship server cluster runtime 的命令、参数与选项。
+cliGroup: openship server cluster runtime
+---
+
+示例请参见[工作流指南](/docs/cli/self-host)。`--json` 等全局 flag 放在命令之前；参见[全局选项](/docs/cli/reference#全局选项)。
+
+## openship server cluster runtime
+
+安装或恢复共享的扩缩容运行时
+
+```text
+openship server cluster runtime [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`get <id>`](/docs/cli/reference/server/cluster/runtime#openship-server-cluster-runtime-get) | 读取运行时状态与序号 |
+| [`setup [options] [file]`](/docs/cli/reference/server/cluster/runtime#openship-server-cluster-runtime-setup) | 使用已审阅的集群修订版本与请求 ID 安装运行时 |
+| [`retry [options] <id>`](/docs/cli/reference/server/cluster/runtime#openship-server-cluster-runtime-retry) | 按所审阅的序号重试运行时 |
+| [`remove [options] <id>`](/docs/cli/reference/server/cluster/runtime#openship-server-cluster-runtime-remove) | 按所审阅的序号移除运行时 |
+| [`events [options] <id>`](/docs/cli/reference/server/cluster/runtime#openship-server-cluster-runtime-events) | 流式输出运行时进度 |
+
+## openship server cluster runtime events
+
+流式输出运行时进度
+
+```text
+openship server cluster runtime events [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 计算集群 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--timeout <ms>` | 到达此时限后停止 |
+
+## openship server cluster runtime get
+
+读取运行时状态与序号
+
+```text
+openship server cluster runtime get [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 计算集群 ID |
+
+## openship server cluster runtime remove
+
+按所审阅的序号移除运行时
+
+```text
+openship server cluster runtime remove [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 计算集群 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--sequence <number>` | `runtime get` 返回的当前序号 |
+| `-y, --yes` | 确认主机变更 |
+
+## openship server cluster runtime retry
+
+按所审阅的序号重试运行时
+
+```text
+openship server cluster runtime retry [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 计算集群 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--sequence <number>` | `runtime get` 返回的当前序号 |
+| `-y, --yes` | 确认主机变更 |
+
+## openship server cluster runtime setup
+
+使用已审阅的集群修订版本与请求 ID 安装运行时
+
+```text
+openship server cluster runtime setup [options] [file]
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `file` | JSON 输入文件，或用 `-` 表示 stdin |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--schema` | 打印接受的 JSON schema，不发起请求 |
+| `-y, --yes` | 确认此操作 |

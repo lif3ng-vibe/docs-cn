@@ -1,0 +1,120 @@
+---
+title: server network operation
+description: openship server network operation 的命令、参数与选项。
+cliGroup: openship server network operation
+---
+
+示例请参见[工作流指南](/docs/cli/self-host)。`--json` 等全局 flag 放在命令之前；参见[全局选项](/docs/cli/reference#全局选项)。
+
+## openship server network operation
+
+审阅并执行确切的托管网络计划
+
+```text
+openship server network operation [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`plan [options] [file]`](/docs/cli/reference/server/network/operation#openship-server-network-operation-plan) | 以幂等的请求 ID 规划托管网络的配置或移除 |
+| [`get <id>`](/docs/cli/reference/server/network/operation#openship-server-network-operation-get) | 读取一份计划、其哈希与执行进度 |
+| [`apply [options] <id>`](/docs/cli/reference/server/network/operation#openship-server-network-operation-apply) | 应用、续跑或回滚一份已审阅的计划，无需重新构建 |
+| [`discard [options] [file]`](/docs/cli/reference/server/network/operation#openship-server-network-operation-discard) | 使用计划的确切哈希将其丢弃 |
+| [`remove-member [options] [file]`](/docs/cli/reference/server/network/operation#openship-server-network-operation-remove-member) | 使用该操作确切计划哈希与序号移除一台主机 |
+| [`events [options] <id>`](/docs/cli/reference/server/network/operation#openship-server-network-operation-events) | 流式输出计划执行与恢复进度 |
+
+## openship server network operation apply
+
+应用、续跑或回滚一份已审阅的计划，无需重新构建
+
+```text
+openship server network operation apply [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 操作 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--plan-hash <hash>` | 你所审阅的计划的确切哈希 |
+| `--action <action>` | 执行动作（可选值："apply"、"resume"、"rollback"，默认："apply"） |
+| `-y, --yes` | 确认此计划的主机变更 |
+
+## openship server network operation discard
+
+使用计划的确切哈希将其丢弃
+
+```text
+openship server network operation discard [options] [file]
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `file` | JSON 输入文件，或用 `-` 表示 stdin |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--schema` | 打印接受的 JSON schema，不发起请求 |
+| `-y, --yes` | 确认此操作 |
+
+## openship server network operation events
+
+流式输出计划执行与恢复进度
+
+```text
+openship server network operation events [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 操作 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--timeout <ms>` | 到达此时限后停止 |
+
+## openship server network operation get
+
+读取一份计划、其哈希与执行进度
+
+```text
+openship server network operation get [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 操作 ID |
+
+## openship server network operation plan
+
+以幂等的请求 ID 规划托管网络的配置或移除
+
+```text
+openship server network operation plan [options] [file]
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `file` | JSON 输入文件，或用 `-` 表示 stdin |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--schema` | 打印接受的 JSON schema，不发起请求 |
+
+## openship server network operation remove-member
+
+使用该操作确切计划哈希与序号移除一台主机
+
+```text
+openship server network operation remove-member [options] [file]
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `file` | JSON 输入文件，或用 `-` 表示 stdin |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--schema` | 打印接受的 JSON schema，不发起请求 |
+| `-y, --yes` | 确认此操作 |

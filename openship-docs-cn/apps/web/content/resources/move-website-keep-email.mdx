@@ -1,0 +1,37 @@
+---
+title: "怎么搬网站，还不弄坏邮件"
+description: "改网站的 IP 地址之前，先查清 MX 记录到底指向哪里。"
+date: "2026-12-16"
+category: "指南"
+imageAlt: "OpenShip Mail 控制面板中的示例域名邮箱"
+author: "Openship 团队"
+---
+
+网站和收件箱可以共用同一个域名，却住在不同的服务器上。大多数时候你可以只搬网站。但先检查一下邮件交换记录是不是恰恰指向你即将改动的那个名字。MX 记录原封不动，搬家之后邮件也可能落到一个不同的 IP 上。
+
+## 顺着邮件交换记录找到它的地址
+
+把下面的命令换成你自己的域名。从左到右读 MX 响应：数字是优先级，后面的名字是一台邮件服务器。把返回的每台邮件服务器的地址都查一遍，并把结果和旧的 web 记录放在一起保存。这个只读检查只覆盖公开应答。完整的 zone 也要从你的 DNS 提供方那里导出一份。
+
+```sh
+domain=example.com
+dig +short MX "$domain"
+dig +short A "$domain"
+dig +short AAAA "$domain"
+dig +short TXT "$domain"
+dig +short TXT "_dmarc.$domain"
+```
+
+## 认出有风险的那种情况
+
+如果是 `10 example.com.`，那么改根 A 记录的同时也改掉了入站邮件用到的一个地址。如果是 `10 mail.example.com.`，要检查这个名字有没有自己合适的地址。如果根本没有 MX，先和提供方确认邮件是怎么投递的，再去动根地址。
+
+## 两个方向都验证
+
+把邮件提供方的验证记录、DKIM selector、SPF 策略和 DMARC 策略都保留好。检查 SPF 的 `a` 机制是否依赖旧的 web 地址。如果这次迁移还更换了 nameserver，那就要把整个 zone 都复查一遍。
+
+用一个独立的提供方给你的域名地址发一封信，再从这个邮箱回一封。在接收方提供方的邮件头里查看认证结果。最后，通过网站的联系表单提交一次测试。它往往用单独的一套凭据，即使日常邮件一切正常，它仍可能失败。
+
+[在 OpenShip 里添加网站域名](/docs/guides/custom-domains)
+
+参考 · [Cloudflare 邮件记录](https://developers.cloudflare.com/dns/manage-dns-records/how-to/email-records/)
