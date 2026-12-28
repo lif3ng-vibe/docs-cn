@@ -917,6 +917,19 @@ jobs:
           mkdir -p ../_site
           mv apps/web-app/dist ../_site/agentic-awesome-skills
 
+      # Claude 会话预览（issue #35 方案3 增量）：从 claude-sessions 分支按需抽取最近
+      # 若干 run 的归档会话，渲染成静态浏览站挂到 /docs-cn/sessions/（hub 入口页页脚
+      # 有链接）。分支尚不存在（首次归档前）渲染空态页，入口链接永不 404；渲染失败
+      # 也兜底空态页——只警告，不挡部署主流程。
+      - name: Render claude session viewer
+        run: |
+          if ! node scripts/session-viewer.mjs build --out _site/sessions --workdir "$PWD"; then
+            echo "::warning::会话预览渲染失败——兜底空态页"
+            rm -rf _site/sessions
+            EMPTY=$(mktemp -d)
+            node scripts/session-viewer.mjs build --out _site/sessions --src "$EMPTY"
+          fi
+
       - name: Assemble Pages artifact
         run: |
           # 入口页由 sites.json 生成（加新站点改 sites.json 即可）；
